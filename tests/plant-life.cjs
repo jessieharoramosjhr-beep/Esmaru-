@@ -89,3 +89,37 @@ assert.equal(extra.rec[0].k, 'fig');
 assert.equal(extra.future, undefined);
 
 console.log('PASS plant life rules: habitat, grazing, dispersal distance, growth, season, wind, excluded species, old-save unpack');
+
+assert(Math.abs(R.PERSON_WU - 1.78 * 0.85) < 1e-9);
+assert(R.wu(R.PERSON_M) > 1.5 && R.wu(R.PERSON_M) < 1.53);
+const pineH = R.stature('islpine', { stage: 3, phase: 'live', grow: 1 }, { h: 1, g: 1, c: 1, lean: 0 }).h;
+assert(Math.abs(pineH * R.M_PER_WU - 22) < 0.05, 'a full-grown pine reads about 22 m');
+const palmH = R.stature('palm', { stage: 3, phase: 'live', grow: 1 }, { h: 1, g: 1, c: 1, lean: 0 }).h;
+assert(palmH * R.M_PER_WU > 14 && palmH * R.M_PER_WU < 16);
+assert(R.lifeState('heath', 100).stage > R.lifeState('dragon', 100).stage, 'heath grows through its stages faster than a dragon tree');
+assert.equal(R.lifeState('dragon', 10).stage, 0);
+assert.equal(R.lifeState('dragon', 500).stage, 3);
+assert.equal(R.lifeState('islpine', 800).stage, 4);
+assert.equal(R.lifeState('islpine', 1700).phase, 'snag');
+assert.equal(R.lifeState('islpine', 1700 + 90).phase, 'fallen');
+assert.equal(R.lifeState('islpine', 1700 + 90 + 50).phase, 'gone');
+assert.equal(R.lifeState('dragonold', 5000).phase, 'live');
+assert.equal(R.formMesh('dragonold', R.lifeState('dragonold', 5000)), 'dragold82');
+assert.equal(R.formMesh('islpine', { stage: 0, phase: 'live' }), 'pineS0');
+assert.equal(R.formMesh('islpine', { stage: 4, phase: 'snag' }), 'snag11');
+assert(R.stature('islpine', { stage: 0, phase: 'live', grow: 1 }, { h: 1, g: 1, c: 1, lean: 0 }).bend > R.stature('islpine', { stage: 4, phase: 'live', grow: 1 }, { h: 1, g: 1, c: 1, lean: 0 }).bend);
+let runt = 0, big = 0;
+for (let i = 0; i < 400; i++) { const s = R.sizeOf('islpine', i * 3.1, 80 + i * 1.7); if (s.h < 0.75) runt++; if (s.h > 1.2) big++; const a = R.sizeOf('islpine', i * 3.1, 80 + i * 1.7); assert.equal(a.h, s.h); }
+assert(runt > 8 && big > 8, 'the same species has runts and big trees');
+const ages = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, snag: 0, fallen: 0 };
+for (let i = 0; i < 300; i++) { const st = R.lifeState('laurel', R.bornAge('laurel', i * 2.2, 40 + i)); if (st.phase === 'live') ages[st.stage]++; else ages[st.phase]++; }
+assert(ages[0] > 0 && ages[3] > ages[0] && ages[4] > 0, 'a new stand is mixed, and not all mature');
+const oldSave = R.unpack({ v: 1, eco: 3, seq: 1, rec: [['a', 'laurel', 1, 2, 0, .2]], hold: [] });
+assert.equal(oldSave.stand, null);
+assert.equal(oldSave.rec[0].k, 'laurel');
+const withStand = R.pack({ ecoDay: 9, seq: 1, rec: [], hold: [], stand: [{ x: 12.34, z: 8, k: 'islpine', born: -400, u: .5, flag: 1 }] });
+assert.equal(withStand.v, 1);
+const backStand = R.unpack(withStand);
+assert.equal(backStand.stand[0].k, 'islpine');
+assert.equal(backStand.stand[0].born, -400);
+console.log('PASS real height, uneven ages, death, size variation, old saves without a stand');

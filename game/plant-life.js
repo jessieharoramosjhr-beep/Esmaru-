@@ -164,6 +164,119 @@
     const knd = stageName === 'seedling' ? .42 : .16;
     return Math.min(.5, S.palate * hit * knd);
   }
+  /* A standing person is 1.78 * 0.85 = 1.513 world units. That rig is an adult of about 1.70 m
+     (the code's 1.78 m body, shrunk by HSC, inside Jessie's 1.6–1.75 m band). */
+  const PERSON_M = 1.70;
+  const PERSON_WU = 1.78 * 0.85;
+  const M_PER_WU = PERSON_M / PERSON_WU;
+  function wu(m) { return m / M_PER_WU; }
+  function h01(x, z, s) {
+    let h = Math.imul(x | 0, 374761393) ^ Math.imul(z | 0, 668265263) ^ Math.imul(s | 0, 1274126177);
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  }
+  /* h: metres at the end of each stage (seedling, sapling, young, mature, old).
+     mesh: how tall that stage's mesh is, in world units, before the instance scale.
+     at: game day the stage begins. die / snag / fall: days after which it is a snag, a fallen trunk, then gone.
+     rad, crown: trunk radius and crown radius as a fraction of height.
+     bend / stiff: wind multipliers. Young plants bend more. Old ones are stiffer.
+     The ancient dragon is not in this table's death clock. */
+  const BEND = [1.7, 1.38, 1.12, 1, 0.7];
+  const STIFF = [0.6, 0.76, 0.9, 1, 1.28];
+  const LIFE = {
+    islpine:  { name: 'pineS', h: [0.4, 3.2, 9, 22, 27], mesh: [0.45, 3.1, 10, 10, 10], at: [0, 56, 180, 360, 780], die: 1700, snag: 90, fall: 50, rad: 0.038, crown: 0.34, salt: 1 },
+    palm:     { name: 'palmS', h: [1.1, 3.5, 8, 15, 19], mesh: [1.3, 3.4, 7.2, 10.5, 12.4], at: [0, 72, 220, 440, 900], die: 2000, snag: 80, fall: 45, rad: 0.05, crown: 0.42, salt: 2 },
+    dragon:   { name: 'dragS', h: [0.45, 1.7, 4.2, 9, 12], mesh: [0.75, 1.9, 3.4, 5.2, 8.2], at: [0, 110, 260, 480, 1100], die: 3200, snag: 140, fall: 70, rad: 0.055, crown: 0.4, salt: 3 },
+    dragonold:{ name: 'dragold82', h: [17, 17, 17, 17, 17], mesh: [13, 13, 13, 13, 13], at: [0, 1, 2, 3, 4], die: 1e9, snag: 1, fall: 1, rad: 0.09, crown: 0.45, salt: 4, fixed: 4 },
+    laurel:   { name: 'laurS', h: [0.8, 2.4, 6, 14, 18], mesh: [1.5, 2.8, 5.2, 7, 9], at: [0, 40, 110, 220, 520], die: 1400, snag: 70, fall: 40, rad: 0.06, crown: 0.38, salt: 5 },
+    heath:    { name: 'heathS', h: [0.5, 1.4, 3, 5.5, 8], mesh: [0.7, 1.6, 3.2, 4.4, 6.2], at: [0, 14, 42, 88, 200], die: 520, snag: 40, fall: 24, rad: 0.08, crown: 0.4, salt: 6 },
+    sabina:   { name: 'sabS', h: [0.6, 1.4, 2.4, 3.6, 4.8], mesh: [0.7, 1.5, 2.4, 3.6, 4.4], at: [0, 70, 200, 420, 800], die: 1800, snag: 100, fall: 50, rad: 0.07, crown: 0.45, salt: 7 },
+    cardon:   { name: 'cardS', h: [0.35, 0.8, 1.4, 2.2, 3], mesh: [0.5, 1, 1.7, 2.4, 3.1], at: [0, 90, 260, 540, 1000], die: 2600, snag: 200, fall: 80, rad: 0.22, crown: 0.35, salt: 8 },
+    tabaiba:  { name: 'tabS', h: [0.25, 0.6, 1, 1.5, 2], mesh: [0.3, 0.55, 0.75, 0.9, 1.15], at: [0, 36, 100, 220, 420], die: 900, snag: 50, fall: 20, rad: 0.2, crown: 0.45, salt: 9 },
+    rush:     { name: 'rushS', h: [0.3, 0.7, 1, 1.25, 1.5], mesh: [0.4, 0.8, 1.05, 1.3, 1.45], at: [0, 12, 28, 52, 120], die: 280, snag: 20, fall: 12, rad: 0.18, crown: 0.3, salt: 10 },
+    bracken:  { name: 'brackS', h: [0.25, 0.6, 1, 1.5, 2], mesh: [0.35, 0.7, 1.05, 1.1, 1.35], at: [0, 8, 16, 32, 70], die: 160, snag: 16, fall: 10, rad: 0.12, crown: 0.4, salt: 11 },
+    tajinaste:{ name: 'tajS', h: [0.3, 0.8, 2.2, 2.6, 2.2], mesh: [0.4, 0.9, 2.4, 2.8, 2.5], at: [0, 20, 48, 96, 130], die: 150, snag: 18, fall: 12, rad: 0.08, crown: 0.25, salt: 12 },
+    fig:      { name: 'figS', h: [0.8, 2, 4, 6, 8], mesh: [0.9, 1.8, 2.6, 3.2, 3.8], at: [0, 40, 120, 240, 500], die: 1200, snag: 60, fall: 30, rad: 0.08, crown: 0.4, salt: 13 },
+    olive:    { name: 'olivS', h: [0.7, 1.8, 3.5, 6, 8], mesh: [0.8, 1.6, 2.6, 3.2, 4], at: [0, 48, 140, 280, 600], die: 1600, snag: 80, fall: 40, rad: 0.07, crown: 0.38, salt: 14 },
+    vine:     { name: 'vineS', h: [0.4, 0.9, 1.4, 1.7, 2], mesh: [0.5, 0.9, 1.3, 1.5, 1.7], at: [0, 20, 50, 100, 180], die: 400, snag: 20, fall: 12, rad: 0.04, crown: 0.2, salt: 15 },
+    darnel:   { name: 'wheaS', h: [0.15, 0.4, 0.8, 1.1, 0.5], mesh: [0.2, 0.45, 0.9, 1.2, 0.6], at: [0, 4, 10, 18, 26], die: 32, snag: 4, fall: 3, rad: 0.05, crown: 0.15, salt: 16 },
+    cereal:   { name: 'wheaS', h: [0.2, 0.5, 0.9, 1.15, 0.55], mesh: [0.25, 0.55, 1, 1.2, 0.65], at: [0, 6, 14, 24, 34], die: 40, snag: 4, fall: 3, rad: 0.04, crown: 0.12, salt: 17 },
+    cane:     { name: 'caneS', h: [0.4, 1.2, 2.2, 3.2, 4], mesh: [0.5, 1.3, 2.2, 3, 3.6], at: [0, 16, 40, 80, 140], die: 200, snag: 14, fall: 8, rad: 0.04, crown: 0.2, salt: 18 }
+  };
+  const KIND = { islpine: 1, dragon: 2, dragonold: 2, palm: 3, laurel: 4, heath: 5, cardon: 6, fig: 7, vine: 8, sabina: 9, tabaiba: 10, olive: 11, bracken: 12, tajinaste: 13 };
+  function vary(u) {
+    if (u < 0.06) return 0.58 + (u / 0.06) * 0.14;
+    if (u > 0.94) return 1.16 + ((u - 0.94) / 0.06) * 0.26;
+    return 0.8 + ((u - 0.06) / 0.88) * 0.36;
+  }
+  function sizeOf(k, x, z) {
+    const L = LIFE[k];
+    const s = L ? L.salt : 0;
+    const ix = Math.round(x * 2), iz = Math.round(z * 2);
+    const size = { h: vary(h01(ix, iz, 11 + s)), g: vary(h01(ix, iz, 29 + s)), c: vary(h01(ix, iz, 47 + s)), lean: h01(ix, iz, 71 + s) * 2 - 1 };
+    if (k === 'dragonold') { size.h = 0.96 + h01(ix, iz, 3) * 0.08; size.g = 0.96 + h01(ix, iz, 5) * 0.08; size.c = size.h; size.lean *= 0.15; }
+    return size;
+  }
+  /* Age already elapsed on day 1, so a new world is an uneven stand. A few are snags or fallen. */
+  function bornAge(k, x, z) {
+    const L = LIFE[k];
+    if (!L) return 0;
+    if (L.fixed != null) return L.at[4] + 800;
+    const u = h01(Math.round(x * 2), Math.round(z * 2), 90 + L.salt);
+    if (u < 0.08) return (u / 0.08) * L.at[1];
+    if (u < 0.2) return L.at[1] + ((u - 0.08) / 0.12) * (L.at[2] - L.at[1]);
+    if (u < 0.36) return L.at[2] + ((u - 0.2) / 0.16) * (L.at[3] - L.at[2]);
+    if (u < 0.74) return L.at[3] + ((u - 0.36) / 0.38) * Math.max(1, L.at[4] - L.at[3]);
+    if (u < 0.92) return L.at[4] + ((u - 0.74) / 0.18) * Math.max(1, L.die - L.at[4]);
+    if (u < 0.97) return L.die + ((u - 0.92) / 0.05) * L.snag;
+    return L.die + L.snag + ((u - 0.97) / 0.03) * L.fall * 0.99;
+  }
+  function lifeState(k, age) {
+    const L = LIFE[k];
+    const a = Math.max(0, age);
+    if (!L) return { stage: 3, phase: 'live', grow: 1, age: a };
+    if (L.fixed != null) return { stage: L.fixed, phase: 'live', grow: 1, age: a };
+    if (a >= L.die + L.snag + L.fall) return { stage: 4, phase: 'gone', grow: 1, age: a };
+    if (a >= L.die + L.snag) return { stage: 4, phase: 'fallen', grow: 1, age: a };
+    if (a >= L.die) return { stage: 4, phase: 'snag', grow: 1, age: a };
+    let stage = 0;
+    for (let i = 0; i < L.at.length; i++) if (a >= L.at[i]) stage = i;
+    const a0 = L.at[stage];
+    const a1 = stage < L.at.length - 1 ? L.at[stage + 1] : L.die;
+    const grow = a1 <= a0 ? 1 : Math.max(0, Math.min(1, (a - a0) / (a1 - a0)));
+    return { stage, phase: 'live', grow, age: a };
+  }
+  function stature(k, st, size) {
+    const L = LIFE[k];
+    const stage = st ? st.stage : 3;
+    const grow = st && st.phase === 'live' ? (0.74 + 0.26 * st.grow) : 1;
+    const sz = size || { h: 1, g: 1, c: 1, lean: 0 };
+    if (!L) return { sy: 1, sx: 1, sz: 1, h: 4, rad: 0.3, crown: 1.2, lean: 0, mesh: null, phase: 'live' };
+    const meshH = L.mesh[stage] || L.mesh[3];
+    const base = wu(L.h[stage]) / meshH * grow;
+    const sy = base * sz.h;
+    const sx = base * sz.g;
+    const szz = base * sz.c;
+    const h = wu(L.h[stage]) * grow * sz.h;
+    return {
+      sy, sx, sz: szz, h,
+      rad: Math.max(0.08, h * L.rad * (0.65 + 0.35 * sz.g)),
+      crown: h * L.crown * sz.c,
+      lean: sz.lean * (stage >= 4 ? 1.4 : stage <= 1 ? 0.45 : 1) * (1.15 - Math.min(1, stage / 4) * 0.35),
+      meshH, phase: st ? st.phase : 'live', stage,
+      bend: BEND[stage] || 1, stiff: STIFF[stage] || 1
+    };
+  }
+  function formMesh(k, st) {
+    const L = LIFE[k];
+    if (!L) return null;
+    if (k === 'dragonold') return 'dragold82';
+    if (!st || st.phase === 'live') return L.name + (st ? st.stage : 3);
+    if (st.phase === 'snag') return 'snag11';
+    if (st.phase === 'fallen') return 'fall11';
+    return null;
+  }
   function pack(state) {
     const rec = [];
     for (const r of state.rec || []) {
@@ -171,7 +284,16 @@
       rec.push([String(r.id).slice(0, 24), r.k, Math.round(r.x * 100) / 100, Math.round(r.z * 100) / 100, r.day | 0, Math.round((r.seed || 0) * 10000) / 10000]);
     }
     const hold = (state.hold || []).slice(0, 400).map(h => [Math.round(h.x * 10) / 10, Math.round(h.z * 10) / 10, h.until | 0, Math.round(h.r * 10) / 10]);
-    return { v: 1, eco: state.ecoDay | 0, seq: state.seq | 0, rec, hold };
+    const stand = [];
+    for (const s of state.stand || []) {
+      if (!s || stand.length >= 2400) break;
+      const x = Math.round(s.x * 10) / 10, z = Math.round(s.z * 10) / 10, born = s.born | 0;
+      if (!isFinite(x) || !isFinite(z)) continue;
+      const k = String(s.k || '').slice(0, 16);
+      if (s.h != null) stand.push([x, z, k, born, Math.round(s.h * 1000) / 1000, Math.round((s.g == null ? 1 : s.g) * 1000) / 1000, Math.round((s.c == null ? 1 : s.c) * 1000) / 1000, Math.round((s.lean || 0) * 1000) / 1000, s.flag | 0]);
+      else stand.push([x, z, k, born, Math.round((s.u || 0) * 1000) / 1000, s.flag | 0]);
+    }
+    return { v: 1, eco: state.ecoDay | 0, seq: state.seq | 0, rec, hold, stand };
   }
   function unpack(raw) {
     if (!raw || raw.v !== 1 || !Array.isArray(raw.rec)) return null;
@@ -193,7 +315,16 @@
       hold.push({ x, z, until, r: Math.min(12, r) });
       if (hold.length >= 400) break;
     }
-    return { ecoDay: raw.eco | 0, seq: raw.seq | 0, rec, hold };
+    const stand = [];
+    if (Array.isArray(raw.stand)) for (const row of raw.stand) {
+      if (!Array.isArray(row) || row.length < 4) continue;
+      const x = +row[0], z = +row[1], k = String(row[2] || ''), born = row[3] | 0;
+      if (!isFinite(x) || !isFinite(z) || !k) continue;
+      if (row.length >= 9) stand.push({ x, z, k, born, h: +row[4], g: +row[5], c: +row[6], lean: +row[7], flag: row[8] | 0 });
+      else stand.push({ x, z, k, born, u: row.length > 4 && isFinite(+row[4]) ? +row[4] : 0, flag: row.length > 5 ? (row[5] | 0) : 0 });
+      if (stand.length >= 2400) break;
+    }
+    return { ecoDay: raw.eco | 0, seq: raw.seq | 0, rec, hold, stand: Array.isArray(raw.stand) ? stand : null };
   }
-  return { YEAR, MAX_TOTAL, WIND, SPECIES, HELD, EXCLUDED, stage, seasonOk, castDist, habitat, beltFit, establishP, browseP, pack, unpack };
+  return { YEAR, MAX_TOTAL, WIND, SPECIES, HELD, EXCLUDED, LIFE, KIND, BEND, STIFF, PERSON_M, PERSON_WU, M_PER_WU, wu, stage, seasonOk, castDist, habitat, beltFit, establishP, browseP, pack, unpack, h01, vary, sizeOf, bornAge, lifeState, stature, formMesh };
 });

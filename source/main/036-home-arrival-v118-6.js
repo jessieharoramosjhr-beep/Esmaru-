@@ -788,10 +788,12 @@ const path119 = (a, b, c, n, r0, r1) => { const P = []; for (let i = 0; i <= n; 
 
 /* ---------- island pine: straight trunk, thick red-brown plates with ink fissures, fire scar, upswept candelabra
    branches, drooping pompoms of very long needles in threes, glaucous sprouts straight from the bark ---------- */
-function pine119(s0, seed, lite) {
-  const H = 10, rnd = k => hash81(Math.floor(seed * 1000) + 13, k, 119), age = seed < .4 ? 0 : seed < .7 ? 1 : 2;
+function pine119(s0, seed, lite, stage) {
+  const rnd = k => hash81(Math.floor(seed * 1000) + 13, k, 119);
+  if ((stage === 0 || stage === 1) && typeof pineYoung119 === 'function') { pineYoung119(s0, seed, lite, stage); return; }
+  const H = 10, age = stage == null ? (seed < .4 ? 0 : seed < .7 ? 1 : 2) : (stage <= 2 ? 0 : stage >= 4 ? 2 : 1);
   const s = shade119(s0, (x, y, z) => { const r = Math.hypot(x, z); return y > 4 ? cl119(.62 + r * .16 + (y - 4) * .03) : 1; });
-  const lean = [(rnd(1) - .5) * .35, (rnd(2) - .5) * .35], tp = t => [lean[0] * t * t + Math.sin(t * 4 + seed * 9) * .05, t * H, lean[1] * t * t + Math.cos(t * 3 + seed * 7) * .05];
+  const gnarl = stage >= 4 ? 2.4 : 1, lean = [(rnd(1) - .5) * .35 * gnarl, (rnd(2) - .5) * .35 * gnarl], tp = t => [lean[0] * t * t + Math.sin(t * 4 + seed * 9) * .05, t * H, lean[1] * t * t + Math.cos(t * 3 + seed * 7) * .05];
   const rr = t => (.36 * (1 - t * .8) + .04) * (1 + .5 * Math.pow(Math.max(0, 1 - t * 9), 2));
   const scarA = rnd(3) * 6.2832, scarH = age === 2 ? 2.8 : age === 1 ? 1.6 : 0;
   const bark = (p, n) => {
@@ -846,8 +848,9 @@ function pine119(s0, seed, lite) {
    a dense round crown of arching feather fronds with leaflets in two planes, spines at the base, yellow-orange
    stalks, a skirt of dead fronds. The dates hang as their own mesh (pdate119) so they can be picked. ---------- */
 const PALMH119 = 8.6;
-function palm119(s0, seed, lite) {
-  const H = PALMH119, rnd = k => hash81(Math.floor(seed * 1000) + 17, k, 219), R0 = .44;
+function palm119(s0, seed, lite, stage) {
+  if ((stage === 0 || stage === 1) && typeof palmYoung119 === 'function') { palmYoung119(s0, seed, lite, stage); return; }
+  const H = stage >= 4 ? 12.2 : stage === 2 ? 7.2 : PALMH119, rnd = k => hash81(Math.floor(seed * 1000) + 17, k, 219), R0 = .44 * (H / PALMH119);
   const s = shade119(s0, (x, y, z) => y > H - .4 ? cl119(.55 + Math.hypot(x, z) * .12 + Math.max(0, y - H) * .06) : 1);
   const tp = t => [Math.sin(t * 2.2 + seed * 5) * .06, t * H, Math.cos(t * 1.7 + seed * 3) * .05], rr = t => R0 * (1 + .55 * Math.pow(Math.max(0, 1 - t * 8), 2)) * (1 - t * .06);
   const bark = (p, n) => {
@@ -901,7 +904,8 @@ function pdate119(s, seed) {
 
 /* ---------- sabina juniper: trunk bent hard by the trade wind, twisted red-brown fibrous bark with silver dead wood
    on the windward side, flat dense pads of scale leaves all streaming downwind (+x), red-brown berries ---------- */
-function sabina119(s0, seed, lite) {
+function sabina119(s0, seed, lite, stage) {
+  if ((stage === 0 || stage === 1) && typeof sabYoung119 === 'function') { sabYoung119(s0, seed, lite, stage); return; }
   const rnd = k => hash81(Math.floor(seed * 1000) + 19, k, 319), bend = .9 + rnd(1) * .9;
   const s = shade119(s0, (x, y, z) => y > 1.2 ? cl119(.6 + Math.abs(z) * .12 + (x > 0 ? x * .06 : 0) + y * .04) : 1);
   const tp = t => [bend * 2.4 * t * t + Math.sin(t * 6 + seed) * .08, (1.2 + rnd(2) * .6) * Math.sin(t * 1.35) * 2.2, Math.sin(t * 4 + seed * 3) * .2];
@@ -932,12 +936,12 @@ function sabina119(s0, seed, lite) {
 
 /* ---------- laurel (laurisilva): several mossy green-grey stems from one stool with suckers, beard lichen hanging
    from the limbs, a dense dark crown of glossy lance leaves with pale midribs, black berries ---------- */
-function laurel119(s0, seed, lite) {
-  const H = 7, rnd = k => hash81(Math.floor(seed * 1000) + 23, k, 419);
+function laurel119(s0, seed, lite, stage) {
+  const H = stage == null ? 7 : [1.5, 2.8, 5.2, 7, 9][stage] || 7, rnd = k => hash81(Math.floor(seed * 1000) + 23, k, 419);
   const s = shade119(s0, (x, y, z) => { const r = Math.hypot(x, z); return y > 2.6 ? cl119(.45 + r * .2 + (y - 2.6) * .07) : cl119(.7 + y * .1); });
   const bark = (p, n) => { const li = fbm82(p[0] * 3 + seed, p[1] * 3, p[2] * 3), moss = n[2] > .1 && p[1] < 3 ? cl119((vn82(p[0] * 5, p[1] * 5, p[2] * 5) - .35) * 3) : 0;
     let c = mix82([.3, .31, .26], [.44, .45, .38], vn82(p[0] * 8, p[1] * 2, p[2] * 8)); if (li > .58) c = mix82(c, [.66, .7, .58], cl119((li - .58) * 6)); if (moss) c = mix82(c, [.24, .4, .1], moss * .9); return c; };
-  const stems = lite ? 2 : 3 + Math.floor(rnd(1) * 2), tips = [];
+  const stems = stage == null ? (lite ? 2 : 3 + Math.floor(rnd(1) * 2)) : (stage <= 0 ? 5 : stage === 1 ? 3 : stage >= 4 ? 6 : 4), tips = [];
   for (let i = 0; i < stems; i++) {
     const a = i / stems * 6.2832 + rnd(2) * 2, lean = .25 + rnd(3 + i) * .3, h = H * (.62 + rnd(5 + i) * .2);
     const b = [Math.cos(a) * .15, 0, Math.sin(a) * .15], m = [Math.cos(a) * lean * 1.6, h * .5, Math.sin(a) * lean * 1.6], e = [Math.cos(a) * lean * 2.4, h, Math.sin(a) * lean * 2.4];
@@ -969,12 +973,12 @@ function laurel119(s0, seed, lite) {
 
 /* ---------- tree heath (brezo): coppiced, many slender stems from a woody stool, pale bark peeling in long strips
    over red wood, feathery plumes of fine light-green needles, white bell flowers on the flowering form ---------- */
-function heath119(s0, seed, lite) {
-  const H = 4.4, rnd = k => hash81(Math.floor(seed * 1000) + 29, k, 519), flw = seed > .62;
+function heath119(s0, seed, lite, stage) {
+  const H = stage == null ? 4.4 : [0.7, 1.6, 3.2, 4.4, 6.2][stage] || 4.4, rnd = k => hash81(Math.floor(seed * 1000) + 29, k, 519), flw = stage == null ? seed > .62 : stage === 2 || stage === 3;
   const s = shade119(s0, (x, y, z) => cl119(.62 + Math.hypot(x, z) * .22 + y * .05));
   const bark = (p, n, t, a) => { const st = Math.sin((a || 0) * 6 + vn82(p[0] * 3, p[1] * .6, p[2] * 3) * 5); return st > .55 ? mix82([.55, .24, .14], [.66, .32, .18], vn82(p[0] * 9, p[1] * 9, 1)) : mix82([.64, .58, .5], [.78, .72, .64], vn82(p[0] * 7, p[1] * 3, p[2] * 7)); };
   lump82(s, { x: 0, y: .12, z: 0, rx: .38, ry: .2, rz: .38, seg: 8, ring: 4, rough: .4, seed, col: (q, n) => mix82([.26, .18, .12], [.44, .34, .24], Math.max(0, n[1])) });
-  const NS = lite ? 4 : 7 + Math.floor(rnd(1) * 3);
+  const NS = stage == null ? (lite ? 4 : 7 + Math.floor(rnd(1) * 3)) : (stage <= 0 ? 8 : stage === 1 ? 5 : stage >= 4 ? 11 : 7);
   for (let i = 0; i < NS; i++) {
     const a = i / NS * 6.2832 + rnd(2 + i) * .5, sp = .35 + rnd(10 + i) * .4, h = H * (.55 + rnd(20 + i) * .25);
     const b = [Math.cos(a) * .2, .15, Math.sin(a) * .2], m = [Math.cos(a) * sp * 1.4, h * .5, Math.sin(a) * sp * 1.4], e = [Math.cos(a) * sp * 2.2, h, Math.sin(a) * sp * 2.2];
@@ -997,11 +1001,12 @@ function heath119(s0, seed, lite) {
    a dense umbrella of stiff blue-green swords with dead skirts below, red resin where the bark splits,
    strands of orange berries on the fruiting form. The old tree (El Drago) is a bundle of fused aerial roots
    with a hollow you could step into, clay offerings inside, and a cut that bleeds red. ---------- */
-function dragon119(s0, seed, old, lite) {
+function dragon119(s0, seed, old, lite, stage) {
+  if (!old && (stage === 0 || stage === 1) && typeof dragonYoung119 === 'function') { dragonYoung119(s0, seed, lite, stage); return; }
   const rnd = k => hash81(Math.floor(seed * 1000) + 7, k, old ? 905 : 903), fruit = !old && seed > .55;
   const s = shade119(s0, (x, y, z) => { const r = Math.hypot(x, z), top = old ? 10 : 3.6; return y > top ? cl119(.55 + r * (old ? .045 : .13) + (y - top) * .05) : 1; });
   const bark = (p, n) => { const st = vn82(p[0] * 2.6 + seed * 9, p[1] * .55, p[2] * 2.6); let c = scl82([.62, .61, .56], .76 + st * .3); c = jit119(c, .18, p[0] * 12, p[1] * 12, p[2] * 12); if (p[1] < .8) c = mix82(c, [.42, .38, .32], (.8 - p[1]) / .8 * .5); return c; };
-  const H0 = old ? 3.4 : 1.7, R0 = old ? 1.05 : .26, seg = lite ? 6 : old ? 26 : 12;
+  const H0 = old ? 3.4 : stage >= 4 ? 2.5 : stage === 2 ? 1.15 : 1.7, R0 = old ? 1.05 : stage >= 4 ? .42 : stage === 2 ? .16 : .26, seg = lite ? 6 : old ? 26 : 12;
   const tp = t => [Math.sin(seed * 3 + t * 2) * .05 * (old ? 2.5 : 1), t * H0, Math.cos(seed * 2 + t * 2) * .04 * (old ? 2.5 : 1)], rr = t => R0 * (1 + (old ? 1.1 : .5) * Math.pow(1 - t, 3)) * (1 - t * .16);
   const trunk = []; for (let i = 0; i <= (lite ? 4 : 10); i++) { const t = i / (lite ? 4 : 10); trunk.push({ p: tp(t), r: rr(t) }); }
   tube82(s, trunk, { seg, col: bark, rf: old ? (a, t) => 1 + .14 * Math.sin(a * 13 + seed) * (1 - t * .3) + .07 * Math.sin(a * 29 + 1) : (a, t) => 1 + .05 * Math.sin(a * 5 + seed) });
@@ -1050,17 +1055,17 @@ function dragon119(s0, seed, old, lite) {
       nd = nrm82([nd[0], Math.max(.3, nd[1]), nd[2]]); grow(end, nd, r * .74, len * (.82 + rnd(i * 3 + depth) * .14), depth - 1);
     }
   };
-  grow([0, H0, 0], [0, 1, 0], R0 * .8, old ? 1.5 : .8, old ? 4 : 3);
+  grow([0, H0, 0], [0, 1, 0], R0 * .8, old ? 1.5 : stage >= 4 ? 1.15 : stage === 2 ? .65 : .8, old ? 4 : stage >= 4 ? 4 : stage === 2 ? 1 : 3);
 }
 
 /* ---------- cardón: a candelabra clump of four-ribbed columns rising from one base, glaucous green going silver-grey
    with age, brown ridge edges with paired dark spines, dark red flowers and capsules at the tips ---------- */
-function cardon119(s0, seed, lite) {
-  const rnd = k => hash81(Math.floor(seed * 1000) + 31, k, 619), N = lite ? 14 : 32 + Math.floor(rnd(1) * 10);
+function cardon119(s0, seed, lite, stage) {
+  const rnd = k => hash81(Math.floor(seed * 1000) + 31, k, 619), N = stage == null ? (lite ? 14 : 32 + Math.floor(rnd(1) * 10)) : [5, 10, 18, 28, 40][stage] || 20;
   const s = shade119(s0, (x, y, z) => cl119(.55 + Math.hypot(x, z) * .45 + y * .08));
   lump82(s, { x: 0, y: .06, z: 0, rx: .55, ry: .2, rz: .55, seg: 10, ring: 4, rough: .3, seed, col: (q, n) => mix82([.34, .38, .3], [.5, .54, .42], Math.max(0, n[1])) });
   for (let i = 0; i < N; i++) {
-    const a = i * 2.39996 + rnd(2) * 3, f0 = Math.sqrt(i / N), r0 = .05 + f0 * .32, out = .04 + f0 * f0 * .75 + rnd(10 + i) * .12, h = (3.1 - f0 * 1.7) * (.8 + rnd(20 + i) * .4), tw = (rnd(30 + i) - .5) * 1.2, R = .07 + rnd(40 + i) * .022;
+    const a = i * 2.39996 + rnd(2) * 3, f0 = Math.sqrt(i / N), hk = stage == null ? 1 : [0.16, 0.32, 0.55, 0.78, 1][stage] || 1, r0 = (.05 + f0 * .32) * (.55 + hk * .45), out = (.04 + f0 * f0 * .75 + rnd(10 + i) * .12) * (.4 + hk * .6), h = (3.1 - f0 * 1.7) * (.8 + rnd(20 + i) * .4) * hk, tw = (rnd(30 + i) - .5) * 1.2, R = (.07 + rnd(40 + i) * .022) * (.6 + hk * .4);
     const b = [Math.cos(a) * r0 * .5, .02, Math.sin(a) * r0 * .5], m = [Math.cos(a) * (r0 + out), .12 + f0 * .25, Math.sin(a) * (r0 + out)], e = [Math.cos(a) * (r0 + out * 1.1), h, Math.sin(a) * (r0 + out * 1.1)];
     const pts = []; for (let j = 0; j <= (lite ? 4 : 10); j++) { const t = j / (lite ? 4 : 10), q = t < .3 ? bez119(b, m, m, t / .3) : [m[0] + (e[0] - m[0]) * (t - .3) / .7, m[1] + (e[1] - m[1]) * (t - .3) / .7, m[2] + (e[2] - m[2]) * (t - .3) / .7]; pts.push({ p: q, r: R * (t > .94 ? .55 + (1 - t) * 7 : 1) }); }
     const rib = (aa, t) => 1 + .32 * Math.cos(4 * aa + tw * t * 3);
@@ -1076,7 +1081,7 @@ function cardon119(s0, seed, lite) {
 }
 /* ---------- tabaiba dulce: a low rounded dome of grey knotty stems forking two by two, leaf-scar rings, rosettes of
    narrow glaucous leaves at every tip, small yellow-green flowers; the summer form has dropped most leaves ---------- */
-function tabaiba119(s0, seed, lite) {
+function tabaiba119(s0, seed, lite, stage) {
   const rnd = k => hash81(Math.floor(seed * 1000) + 37, k, 719), bare = seed > .7;
   const s = shade119(s0, (x, y, z) => cl119(.55 + Math.hypot(x, z) * .5 + y * .2));
   const bark = (p, n) => jit119(bare ? mix82([.56, .42, .34], [.66, .54, .46], vn82(p[0] * 8, p[1] * 8, p[2] * 8)) : mix82([.54, .54, .5], [.7, .7, .66], vn82(p[0] * 8, p[1] * 8, p[2] * 8)), .2, p[0] * 13, p[1] * 13, p[2] * 13);
@@ -1098,7 +1103,7 @@ function tabaiba119(s0, seed, lite) {
       let nd = nrm82([d[0] * cs + (ax[0] * ca + ay[0] * sa) * ss, d[1] * cs + (ax[1] * ca + ay[1] * sa) * ss, d[2] * cs + (ax[2] * ca + ay[2] * sa) * ss]); nd = nrm82([nd[0], Math.max(.15, nd[1]), nd[2]]);
       grow(end, nd, r * .78, len * .8, depth - 1); }
   };
-  const D = lite ? 3 : 4, n0 = 4 + Math.floor(rnd(1) * 2);
+  const D = stage == null ? (lite ? 3 : 4) : [1, 2, 3, 4, 4][stage] || 3, n0 = stage == null ? 4 + Math.floor(rnd(1) * 2) : [3, 4, 5, 6, 7][stage] || 4;
   for (let i = 0; i < n0; i++) { const a = i / n0 * 6.2832 + rnd(3) * 2; grow([Math.cos(a) * .05, 0, Math.sin(a) * .05], nrm82([Math.cos(a) * .7, .8, Math.sin(a) * .7]), .055, .22, D); }
 }
 /* ---------- spiny rush: a stiff dome-shaped tussock of sharp green and brown stems, glossy red-brown capsules in
@@ -1123,8 +1128,8 @@ function rushb119(s) {
 }
 /* ---------- bracken: fronds rise on bare stalks then bend flat, triangular blades cut three times over, an inked
    rachis down every pinna; russet in the dry season, a fiddlehead uncurling on the young form ---------- */
-function brack119(s0, seed, rus, lite, mid) {
-  const rnd = k => hash81(Math.floor(seed * 1000) + 43, k, 919), NF = lite ? 3 : mid ? 3 : 5;
+function brack119(s0, seed, rus, lite, mid, stage) {
+  const rnd = k => hash81(Math.floor(seed * 1000) + 43, k, 919), NF = stage == null ? (lite ? 3 : mid ? 3 : 5) : [1, 2, 3, 5, 6][stage] || 3;
   const s = shade119(s0, (x, y, z) => cl119(.6 + y * .45));
   const G0 = rus ? [.5, .27, .11] : [.2, .4, .12], G1 = rus ? [.8, .52, .24] : [.5, .7, .26], ink = rus ? [.2, .09, .04] : [.05, .12, .04];
   for (let f = 0; f < NF; f++) {
@@ -1167,20 +1172,22 @@ function orchil119(s, seed, lite) {
 
 /* ---------- colony crops (heir's time): vine on its stake with grapes, olive tree, onion bed, cabbage bed,
    new (Castilian) wheat, sugar cane ---------- */
-function vine119(s, seed, lite) {
-  tube82(s, [{ p: [0, 0, 0], r: .03 }, { p: [0, 1.5, 0], r: .025 }], { seg: 5, col: (p) => jit119([.5, .4, .28], .3, p[0] * 9, p[1] * 9, 1) });
-  const tr = []; for (let i = 0; i <= 8; i++) { const t = i / 8; tr.push({ p: [Math.sin(t * 7) * .07, t * 1.3, Math.cos(t * 5) * .06], r: .04 * (1 - t * .5) }); } tube82(s, tr, { seg: 5, col: (p) => jit119([.36, .24, .16], .3, p[0] * 9, p[1] * 9, 2) });
+function vine119(s, seed, lite, stage) {
+  const vs = stage == null ? 1 : [0.4, 0.6, 0.8, 1, 1.12][stage] || 1;
+  tube82(s, [{ p: [0, 0, 0], r: .03 }, { p: [0, 1.5 * vs, 0], r: .025 }], { seg: 5, col: (p) => jit119([.5, .4, .28], .3, p[0] * 9, p[1] * 9, 1) });
+  const tr = []; for (let i = 0; i <= 8; i++) { const t = i / 8; tr.push({ p: [Math.sin(t * 7) * .07, t * 1.3 * vs, Math.cos(t * 5) * .06], r: .04 * (1 - t * .5) }); } tube82(s, tr, { seg: 5, col: (p) => jit119([.36, .24, .16], .3, p[0] * 9, p[1] * 9, 2) });
   for (let i = 0; i < (lite ? 6 : 22); i++) { const a = i * 2.39996 + seed, h = .7 + (i % 6) * .14, p = [Math.cos(a) * .14, h, Math.sin(a) * .14], d = nrm82([Math.cos(a), .4, Math.sin(a)]);
     if (lite) { blade82(s, { p, d, len: .3, w: .14, seg: 1, shape: 'leaf', c0: [.24, .38, .14], c1: [.4, .52, .2] }); continue; }
     leaf119(s, { p, d, len: .22, w: .11, seg: 2, shape: 'oval', cols: 7, c0: [.2, .36, .12], c1: [.38, .54, .2], vein: [.6, .7, .36], ink: [.05, .1, .03], keel: .25, upN: .6 }); }
-  for (let g = 0; g < (lite ? 2 : 5); g++) { const a = g * 1.3 + seed, c = [Math.cos(a) * .16, .82 - (g % 2) * .12, Math.sin(a) * .16];
+  for (let g = 0; g < ((stage != null && stage < 2) ? 0 : lite ? 2 : 5); g++) { const a = g * 1.3 + seed, c = [Math.cos(a) * .16, .82 - (g % 2) * .12, Math.sin(a) * .16];
     for (let b = 0; b < (lite ? 3 : 16); b++) { const y = -b * .012, r = .045 * (1 - b / 18); lump82(s, { x: c[0] + Math.cos(b * 2.4) * r, y: c[1] + y - (b % 3) * .015, z: c[2] + Math.sin(b * 2.4) * r, rx: .016, ry: .018, rz: .016, seg: 5, ring: 3, seed: b, col: (q, n) => mix82([.22, .08, .2], [.48, .26, .44], Math.max(0, n[1]) * .7) }); } }
 }
-function olive119(s0, seed, lite) {
+function olive119(s0, seed, lite, stage) {
   const s = shade119(s0, (x, y, z) => y > 1.4 ? cl119(.6 + Math.hypot(x, z) * .2) : 1);
   const bark = (p, n, t, a) => { const tw = Math.sin((a || 0) * 3 + p[1] * 6); return mix82([.36, .34, .3], [.56, .54, .5], tw * .5 + .5); };
   const tr = []; for (let i = 0; i <= 6; i++) { const t = i / 6; tr.push({ p: [Math.sin(t * 4 + seed) * .12, t * 1.5, Math.cos(t * 3) * .1], r: .18 * (1 - t * .45) }); } tube82(s, tr, { seg: lite ? 6 : 10, col: bark, rf: (a, t) => 1 + .25 * Math.sin(a * 3 + t * 5) });
-  for (let i = 0; i < (lite ? 4 : 7); i++) { const a = i * 2.39996 + seed, b = [0, 1.4, 0], e = [Math.cos(a) * 1.1, 2.2 + (i % 3) * .3, Math.sin(a) * 1.1]; tube82(s, path119(b, [e[0] * .5, 2, e[2] * .5], e, 3, .07, .02), { seg: 5, col: bark });
+  const NB = stage == null ? (lite ? 4 : 7) : [2, 3, 5, 7, 8][stage] || 4;
+  for (let i = 0; i < NB; i++) { const a = i * 2.39996 + seed, sc = stage == null ? 1 : [0.45, 0.65, 0.85, 1, 1.15][stage] || 1, b = [0, 1.4 * sc, 0], e = [Math.cos(a) * 1.1 * sc, (2.2 + (i % 3) * .3) * sc, Math.sin(a) * 1.1 * sc]; tube82(s, path119(b, [e[0] * .5, 2 * sc, e[2] * .5], e, 3, .07, .02), { seg: 5, col: bark });
     lump82(s, { x: e[0], y: e[1] + .15, z: e[2], rx: .55, ry: .52, rz: .55, seg: lite ? 6 : 9, ring: lite ? 4 : 6, rough: .55, seed: i, col: (q, n) => { const sp = vn82(q[0] * 12, q[1] * 12, q[2] * 12); return sp > .55 ? mix82([.6, .66, .56], [.76, .8, .7], sp) : mix82([.3, .36, .26], [.46, .52, .4], Math.max(0, n[1]) * .5 + sp * .3); } });
     if (!lite) for (let l = 0; l < 26; l++) { const u = hash81(i, l, 3), v = hash81(i, l, 5), th = Math.acos(1 - 1.5 * u), ph = v * 6.2832, nn = [Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)];
       leaf119(s, { p: [e[0] + nn[0] * .58, e[1] + .1 + nn[1] * .36, e[2] + nn[2] * .58], d: nrm82([nn[0], nn[1] + .2, nn[2]]), len: .14, w: .022, seg: 2, c0: l % 2 ? [.26, .32, .22] : [.56, .62, .54], c1: l % 2 ? [.4, .46, .32] : [.72, .76, .68], ink: [.08, .1, .07] });
@@ -1456,17 +1463,20 @@ function drawFlora119() {
     if (!cityPlant1205(f)) return; /* codex 120.5: full plant radius clears streets and door approaches */
     const dx = f.x - camEx, dz = f.z - camEz, d2 = dx * dx + dz * dz; if (d2 > R2 || (d2 > RS2 && SMALL119.has(f.kind))) return;
     if (f.crop && (f.kind === 'onion' || f.kind === 'cabbage' || f.kind === 'wheat') && gone119(f)) return;
-    const Hc = (TALL119[f.kind] || 1.2) * f.s; if (!frusSphere(f.x, f.y + Hc * .5, f.z, Hc * .62 + 1)) return; if (!bmOn && d2 < (Hc * .32 + (CINE84.on ? 1.7 : .55)) ** 2 && camEy < f.y + Hc + .3) return; /* claudeA 119.3: a plant the follow camera is inside is not drawn (and in a cinematic, one brushing the lens) */
-    let mesh = plantMesh119(f); if (f.kind === 'bracken' && bracken119(f)) mesh = 'brackr119' + (f.v || 0);
+    let dress = null; try { if (typeof plFloraDress === 'function') dress = plFloraDress(f); } catch (_) {}
+    if (dress && dress.hide) return;
+    const scx = dress ? dress.sx : f.s, scy = dress ? dress.sy : f.s, scz = dress ? dress.sz : f.s;
+    const Hc = Math.max((TALL119[f.kind] || 1.2) * f.s, scy * ((TALL119[f.kind] || 1.2))); if (!frusSphere(f.x, f.y + Hc * .5, f.z, Hc * .62 + 1)) return; if (!bmOn && d2 < (Math.min(Hc, 6) * .32 + (CINE84.on ? 1.7 : .55)) ** 2 && camEy < f.y + Hc + .3 && Hc < 4) return; /* claudeA 119.3: a low plant the follow camera is inside is not drawn. Tall crowns stay, or the camera would erase the tree you are standing under. */
+    let mesh = (dress && dress.mesh) || plantMesh119(f); if (!dress && f.kind === 'bracken' && bracken119(f)) mesh = 'brackr119' + (f.v || 0);
     let ox = 0, oz = 0; const sh = F119.shake.get(f.id); if (sh) { const k = (now - sh) / .7; if (k > 1) F119.shake.delete(f.id); else { ox = Math.sin(now * 38) * .06 * (1 - k); oz = Math.cos(now * 31) * .05 * (1 - k); } }
-    ibAdd(mesh, f.x + ox, f.y - .03, f.z + oz, f.rot, f.s, f.s, f.s, 1, 1, 1, 1, 0, 1, 0); F119.st.drawn++;
-    if (f.kind === 'palm' && !gone119(f) && dx * dx + dz * dz < 32 * 32) ibAdd('drag82pdate', f.x + ox, f.y - .03, f.z + oz, f.rot, f.s, f.s, f.s, 1, 1, 1, 1, 0, 1, 0);
+    ibAdd(mesh, f.x + ox, f.y - .03, f.z + oz, f.rot, scx, scy, scz, 1, 1, 1, 1, 0, 1, 0); F119.st.drawn++;
+    if (f.kind === 'palm' && !gone119(f) && dx * dx + dz * dz < 40 * 40 && (!dress || dress.mesh === 'palmS3' || dress.mesh === 'palmS4')) ibAdd('drag82pdate', f.x + ox, f.y - .03, f.z + oz, f.rot, scx, scy, scz, 1, 1, 1, 1, 0, 1, 0);
   };
   const safe = f => { try { one(f); } catch (e) { if (!F119.err) { F119.err = String(e && e.message); logErr?.(F119.err, 'flora119 draw'); } } };
   for (const f of F) safe(f); if (C) for (const f of C) safe(f); for (const f of F119.extra || []) safe(f);
   /* dates on the palms that are real trees (same base, scale and turn as the tree itself) */
   for (const t of treeCanopies) { if (t.sp !== 'palm119' || t._fell) continue; const dx = t.x - camEx, dz = t.z - camEz; if (dx * dx + dz * dz > 50 * 50) continue; const tall = treeTall(t); if (!tall || tall < t.h) continue;
-    const id = 'tpalm:' + Math.round(t.x * 2) + ':' + Math.round(t.z * 2); if (gone119({ id }) || dx * dx + dz * dz > 32 * 32) continue; const k = t.h / 10.5; ibAdd('drag82pdate', t.x, t.y, t.z, 0, k, k, k, 1, 1, 1, 1, 0, 1, 0); }
+    const id = 'tpalm:' + Math.round(t.x * 2) + ':' + Math.round(t.z * 2); if (gone119({ id }) || t._phase !== 'live' || dx * dx + dz * dz > 40 * 40) continue; const k = t._sy || t.h / 10.5; ibAdd('drag82pdate', t.x, t.y, t.z, 0, k, k, k, 1, 1, 1, 1, 0, 1, 0); }
 }
 /* the island mesh pass flushes inside the tree pass, which runs for the reflection and the main view alike:
    queue the plants there so every view gets them (queued later in the frame, the reflection would take them) */

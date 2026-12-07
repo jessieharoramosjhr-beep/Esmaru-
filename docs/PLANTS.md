@@ -25,7 +25,7 @@ Art direction for the twelve native organisms and six crops is the field atlas `
 
 ## What the atlas changed
 
-Wind is still one gust rolling across the stand (`sin` of position minus time). Each species now has its own stiffness, phase, leaf flutter and recoil on top of that gust:
+Wind used to be one gust plus a single bend. That bend has been replaced. See “Height, age and the ink” below for the gust that is in the game now. The species notes that follow are still why each plant is stiff or loose:
 
 - Palm, bracken and wheat bend a lot, and they droop and spring back (recoil).
 - Pine and heath keep a stiff trunk and a fast needle or twig flutter.
@@ -38,10 +38,22 @@ The vertex shader layers trunk, branch, twig and leaf. A second leaf octave and 
 
 New seedlings use the atlas belts, with a soft edge: windward pine about 1,150–2,050 m, leeward pine from about 850 m, laurel about 450–1,250 m on the wet side, cardón and sweet tabaiba about 0–320 m windward and 0–520 m leeward, red tajinaste about 1,650–2,100 m in the open, rush only on low wet ground. A seed in the middle of its belt is more likely to take than one on the rim. The forest that was already generated is not moved.
 
+## Height, age and the ink
+
+A standing adult is `1.78 * 0.85` = 1.513 world units, and that body is about 1.70 m. So one world unit is about 1.12 m. Mature heights in `PlantLifeRules.LIFE` are the atlas ranges in those units: a full Canary pine about 22 m, a palm about 15 m, a dragon about 9 m, the one ancient dragon about 17 m, a forest laurel about 14 m, heath about 5.5 m and taller when old, sabina a few metres, cardón up to about 3 m. Within one age, each plant also draws a deterministic height, girth and crown, including runts and the odd giant. Girth is pulled in where a fatter trunk would sit on a house plot. The trees are not moved.
+
+The old single sway (`h * h * uSway`, one sine for the whole mesh) is gone. The instanced shader now bends trunk, branch and twig on a gust made of three travelling waves, with a second leaf octave and palm-frond twist only at default and high quality. Young plants use a larger bend and a lower stiffness. Old plants are stiffer. Tip travel grows with the tree, so a tall pine leans through about the same angle as a shorter one.
+
+Each age is its own mesh, not only a scale. Pine: a grassy tuft, a slim cone, a young tree, a high-crowned adult, an old gnarled tree with a fire scar. Dragon: a rosette with no trunk, one stem and one head, a first fork, the umbrella, then a heavier forked tree. The Icod tree stays the one ancient giant and does not die. Palm: a fountain of fronds, a short scarred trunk, then a tall trunk. Laurel and heath: a low many-stemmed shrub, then a tall coppice. Cardón: a few short columns, then a wide candelabra. Tajinaste: a rosette, a spike, a red spike, then a dead spike. The others (sabina, tabaiba, rush, bracken, fig, olive, vine, wheat, cane) change stem count, height and, for the vine, whether it has fruit.
+
+A new world is already mixed. Age is `dayCount` minus a birth day stored on the plant. Old saves have no stand list; the first load assigns those birth days from the plant’s place, and the next save writes them in `plantLife11.stand`. The field is optional. Version stays 1, so an old save still loads. When a plant is older than its species allows it stands as a bare snag, then a fallen trunk, then it is gone and the logs are cleared so a seed can land. Heath and bracken turn over much faster than a dragon tree.
+
+Ink lines are drawn in the fragment shader from the mesh’s own position and normal, in the same dark-line manner as the existing strokes. No photographs. At default and high quality: reddish plates and fissures on pine bark, ring scars and branch scars on the dragon trunk, a midrib on its swords, diamond leaf scars and a frond midrib on the palm, veins on laurel, fig and vine, fine twigs on heath, ribs and spine rows on the cardón. Canopies darken inside. Trunk feet get a soft contact darkening. Laurel and heath trunks on the windward side pick up a little moss and a wet sheen. Phone quality keeps a light canopy darkening and the foot shadow, and skips the line patterns and the second leaf octave.
+
+The Anaga clip labelled as old-growth forest wind, from about 5:00 to 6:30, is a sunny village walk with a light breeze. It was not used as the cloud-forest wind.
+
 ## What the atlas asked for that this pass did not do
 
-- Pine models of 15–30 m, and palms of 10–20 m, on top of a forest whose meshes are already about 8–12 m. Scaling every existing tree would change collisions, paths and the frame cost. Recruits stay near the size of the trees already standing.
-- A grasslike pine seedling and a rosette-only dragon seedling. The only cheap growth is scale of the adult mesh.
 - A leafless summer tabaiba and a bare winter vine, as separate models.
 - Fog, dripping laurel, and a second laurisilva species mix. The atlas says a laurel stand is not only *Laurus*.
 - Irrigation hardware, modern trellises, American cacti and agaves. They were already out, and they stay out.
