@@ -20,7 +20,7 @@ function skPerk(k){const l=SK.lv[k];if(k==='charisma')return'Prices are '+Math.r
 {const _a=attack;attack=function(e){if(e&&e.type!=='villager')addXP('martial',2);return _a(e)}}
 {const _c=craft;craft=function(r){const before=JSON.stringify(inv);_c(r);if(JSON.stringify(inv)!==before){const out=r&&(r.out||r.id||'');addXP(/axe|pick|sword|ingot|iron/.test(String(out))?'smithing':'strength',3)}}}
 {const _bu=bpUse;bpUse=function(bp){const r=_bu(bp);addXP('strength',2);return r}}
-{const _p=plantSaplingAtTarget;plantSaplingAtTarget=function(){const r=_p();addXP('gardening',4);return r}}
+
 /* ---------- prices: honor, renown and Charisma (also used by the service rooms) ---------- */
 function repMul(){return clamp(1-skill('charisma')*.015-(standing('settlers')/100)*.12-((town.reputation??50)-50)/100*.1,.7,1.35)}
 function svcPrice(n){return isCreative()?0:Math.max(1,Math.round(n*repMul()))}
@@ -189,9 +189,7 @@ function openSearch(g){if(document.pointerLockElement)document.exitPointerLock()
 /* ---------- errands (simple paid favours) ---------- */
 const ERRAND_ITEMS=['log','berries','fiber','stick','cobble','wheat','raw_meat'];
 function errandFor(e){const v=e.v;if(law.errand&&law.errand.who===v.name)return law.errand;return null}
-function offerErrand(e){const v=e.v;if(law.errand){npcSay(e,'You are already helping '+law.errand.who+'. Finish that first.',3000);return}if(law.errandDay===dayCount&&(law.errandN||0)>=3){npcSay(e,'Nothing today, thank you kindly.',2500);return}
-  if(Math.random()<.25){npcSay(e,'Not today, but ask again tomorrow.',2500);return}const id=pick(ERRAND_ITEMS.filter(q=>ITEMS[q]));const n=2+((Math.random()*4)|0);const payN=Math.round((n*itemValue(id)*2+4)*(1+skill('charisma')*.05));
-  law.errand={who:v.name,id,n,pay:payN,d:dayCount};npcSay(e,'Could you bring me '+n+' '+ITEMS[id].label+'? I will pay '+payN+' coins.',4500);toast('errand','Errand: bring '+n+' '+ITEMS[id].label+' to '+v.name+' for '+payN+' coins.',4500)}
+function offerErrand(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:1862 */
 function finishErrand(e){const r=law.errand;if(!r)return;const have=(inv[r.id]||0)-stolenN(r.id);if(have<r.n){npcSay(e,'You still need '+(r.n-have)+' more '+ITEMS[r.id].label+'.'+(stolenN(r.id)?' And I will not take stolen goods.':''),3000);return}
   takeItem(r.id,r.n);townPays(r.pay,'errands');addStanding(groupOf(e),2,'helping a neighbour',{witnesses:[e]});law.earned=(law.earned||0)+r.pay;law.errand=null;law.errandDay=dayCount;law.errandN=(law.errandDay===dayCount?(law.errandN||0):0)+1;law.rel[e.v.name]=(law.rel[e.v.name]||0)+3;addRenown(.3);addXP('charisma',4);
   npcSay(e,'Thank you! Here are your '+r.pay+' coins.',3000)}
@@ -565,18 +563,9 @@ const careAge=e=>(e.v.age??30)<10;
 function householdOf(e){const b=propById(e.v.home);if(!b)return[];return villagers().filter(o=>o.v.home===b.id)}
 function careMood(e){const v=e.v,R=[];if(careAge(e)){const c=v.care??60;if(c<30)R.push([-10,'Nobody is minding them']);else if(c>70)R.push([5,'Well looked after'])}
   else if((v.age??30)>=18){const kids=householdOf(e).filter(o=>(o.v.age??30)<6);if(kids.length){const[hx,hz]=homeOf(e);if(covered('childcare',hx,hz))R.push([3,'The dame minds the children']);else if(kids.some(k=>(k.v.care??60)<30))R.push([-5,'Worried about the little ones'])}}return R}
-function careDaily(){const V=villagers();const neglected=[];
-  for(const e of V){if(!careAge(e))continue;const v=e.v;let c=(v.care??60)*.45;const H=householdOf(e);const[hx,hz]=homeOf(e);
-    if(covered('childcare',hx,hz)){c+=45;if((v.age??0)>=3)v.schoolT=(v.schoolT||0)+8}
-    if(H.some(o=>o!==e&&(o.v.age??30)>=18&&(!o.v.job||(o.v.age??30)>=55)))c+=35;
-    if(H.some(o=>{const a=o.v.age??30;return o!==e&&a>=10&&a<16}))c+=15;
-    if(isKid(e)){if(FAM.nanny){const fee=nannyFee();if(isCreative()||law.purse>=fee){if(!isCreative()){law.purse-=fee;town.coin+=fee;ledger('spent',fee)}c+=60}else{FAM.nanny=false;toast('nanny','You could not pay the nursemaid, so she left.',3500)}}
-      if(partnerEnt()&&!partnerEnt().v.job)c+=30;c+=v.careToday||0}
-    v.careToday=0;v.care=clamp(Math.round(c),0,100);if(isKid(e)&&v.care<25)neglected.push(e)}
-  if(neglected.length){FAM.neglect=(FAM.neglect||0)+1;addStandings({settlers:-1},'neglecting your children',{public:true});toast('neglect',neglected.map(e=>e.v.name).join(' and ')+' '+(neglected.length>1?'are':'is')+' not being looked after. Spend time with them, hire a nursemaid or build a Dame\'s Nursery.',5000);
-    if(FAM.neglect>=3){for(const e of neglected)e.v.care=55;FAM.neglect=0;addStandings({settlers:-4},'the parish stepping in',{public:true});crier('The parish women have taken in '+FAM.me+'\'s children for a while. Tongues are wagging.')}}else FAM.neglect=0}
+function careDaily(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:2171 */
 function nannyFee(){return svcPrice(3+2*myKids().filter(careAge).length)}
-function careUp(e,n,line){e.v.care=clamp((e.v.care??60)+n,0,100);e.v.careToday=(e.v.careToday||0)+n*.5;P.social=Math.min(100,(P.social||0)+5);addStanding('settlers',.2,'care',{witnesses:[e]});if(line)npcSay(e,line,2500)}
+function careUp(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:1966 */
 /* player childcare actions, added to your children's menu */
 {famActs=HH.host("famActs",famActs,"famActs#2");
 HH.on("famActs:filter",function(o,e){if(!isKid(e)||!careAge(e))return o;const v=e.v;
@@ -715,8 +704,7 @@ if(o.murdered){for(const k of o.H){k.v.grief=dayCount;if(o.seen){law.rel[k.v.nam
 if(o.seen)for(const f of villagers())if((law.rel[f.v.name]||0)>0&&Math.random()<.5)law.rel[f.v.name]-=15}
 if(FAM.partner===v.name){FAM.partner='';toast('widow','Your spouse '+v.name+' is dead.',4000)}
 const adults=o.H.filter(k=>!isChild(k));for(const k of o.H)if(isChild(k)&&!adults.length){k.v.orphan=dayCount;crier(k.v.name+' has been left an orphan.')}}
-const bodies=()=>props.filter(q=>q.tid==='body');let bodyT=0;function bodyTick(dt){bodyT-=dt;if(bodyT>0)return;bodyT=3;const B=bodies();if(!B.length)return;for(const p of B){if(!p.found&&villagers().some(e=>!e.hidden&&Math.hypot(e.x-p.cx,e.z-p.cz)<6))bodyFound(p)}
-const yards=props.filter(q=>q.t.svc&&q.t.svc.t==='deathcare'&&svcWorks(q)&&staffOf(q).length);if(!yards.length)return;town.hearseT=(town.hearseT||0)-3;if(town.hearseT>0)return;town.hearseT=40;const p=B.filter(q=>q.found).sort((a,b)=>(a.dayDied||0)-(b.dayDied||0))[0];if(!p)return;const y=yards.sort((a,b)=>Math.hypot(a.cx-p.cx,a.cz-p.cz)-Math.hypot(b.cx-p.cx,b.cz-p.cz))[0];const a=nearestNode(y.cx,y.cz,14),bn=nearestNode(p.cx,p.cz,14);if(a&&bn&&a!==bn)spawnRig('cart',a,bn,{cargo:'goods',hearse:true,coat:[.12,.1,.1]});collectBody(p,'the sexton')}
+const bodies=()=>props.filter(q=>q.tid==='body');let bodyT=0;function bodyTick(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:2235 */
 function collectBody(p,who){removeProp(p,false);if(!(town.burials||[]).includes(p.victim))town.burials=(town.burials||[]).concat([p.victim]).slice(-8);if(who)crier(who.charAt(0).toUpperCase()+who.slice(1)+' carried '+p.victim+' to the churchyard.')}
 function bodyDaily(){for(const p of bodies()){const age=dayCount-(p.dayDied||dayCount);if(age<2)continue;town.fear=Math.min(100,(town.fear||0)+2);for(const e of villagers())if(Math.hypot(e.x-p.cx,e.z-p.cz)<15&&Math.random()<.12&&!(e.v.sick>0)){e.v.sick=3}}}
 function bodyMood(e){const[hx,hz]=homeOf(e);return bodies().some(p=>p.found&&Math.hypot(hx-p.cx,hz-p.cz)<12)?[[-8,'A body lies unburied nearby']]:[]}
@@ -932,20 +920,15 @@ computeZoneGrid=zcBuild;
   return _pz(out,kind)}}
 function zcZoneOf(C){const n={};let best=0,bk=0;for(const i of C.w){const k=zone[i];if(!k)continue;n[k]=(n[k]||0)+1;if(n[k]>best){best=n[k];bk=k}}return best*2>=C.w.length?bk:0}
 /* drawing: the white Skylines grid while you zone or build roads, coloured cells once zoned */
-function zcQuad(a,P,col){const y=P.map(p=>surfAt(p[0],p[1])+.07);a.push(P[0][0],y[0],P[0][1],...col,P[1][0],y[1],P[1][1],...col,P[2][0],y[2],P[2][1],...col,P[0][0],y[0],P[0][1],...col,P[2][0],y[2],P[2][1],...col,P[3][0],y[3],P[3][1],...col)}
-drawZoneGrid=function(a){if(zgDirty)computeZoneGrid();const show=bmOn&&(bm.tool==='road'||bm.tool==='zone');
-  for(const C of ZC.cells){if(C.dead)continue;if(C.w.some(i=>lotAt[i]>0))continue;const k=zcZoneOf(C);const col=k&&k!==2&&ZCOL[k]?ZCOL[k]:null;if(!col&&!show)continue;
-    const q=C.q,cx=C.c[0],cz=C.c[1];const ins=(p,f)=>[p[0]+(cx-p[0])*f,p[1]+(cz-p[1])*f];
-    zcQuad(a,q.map(p=>ins(p,.06)),col?[col[0],col[1],col[2],.62]:[1,1,1,.07]);
-    const e=col?[col[0]*.6,col[1]*.6,col[2]*.6,.9]:[1,1,1,.42];for(let m=0;m<4;m++){const A=q[m],B2=q[(m+1)&3];zcQuad(a,[ins(A,.04),ins(B2,.04),ins(B2,.13),ins(A,.13)],e)}}
-  if(!net.segs.length&&show)for(let z=0;z<SZ;z++)for(let x=0;x<SX;x++){const i=x+z*SX;if(!zgrid[i]||lotAt[i]||zone[i])continue;const g=groundY(x,z);if(g<SEA+1)continue;quad(a,x+.07,g+1.035,z+.07,[1,1,1,.2],.86)}}
+function zcQuad(){} /* 1.10.2: replaced; the working version is at 009-level-up-v25-talk-life-sky-games-outlaws-decor.js:927 */
+
 
 
 const FEEL_K=['anger','hurt','fear','warm'];const gtime=()=>dayCount+(tod||0);function feelRate(e,k){const base={anger:28,hurt:16,fear:22,warm:14}[k];let m=1;if(k==='anger'){if(hasT(e,'kind'))m=1.7;if(hasT(e,'grumpy')||hasT(e,'hotheaded'))m*=.6}if(k==='hurt'&&hasT(e,'shy'))m=.7;if(k==='fear'&&hasT(e,'timid'))m=.6;return base*m}
 function feel(e){const v=e.v;if(!v.feel||typeof v.feel!=='object')v.feel={anger:0,hurt:0,fear:0,warm:0,t:gtime(),why:'',who:'',rep:{}};const f=v.feel;const now=gtime();const dt=Math.max(0,now-(f.t||now));if(dt>0){for(const k of FEEL_K)f[k]=Math.max(0,(f[k]||0)-feelRate(e,k)*dt);f.t=now;if(f.anger+f.hurt+f.fear<5)f.why=''}f.rep=f.rep||{};return f}
 function bumpFeel(e,k,n,why,who){if(!e||!e.v)return;const f=feel(e);f[k]=clamp((f[k]||0)+n,0,100);if(why&&n>0&&k!=='warm'){f.why=why;f.who=who||'';f.whyT=gtime()}}
 const sore=e=>{const f=feel(e);return f.anger+f.hurt*.6};const MEMORY_LINES={insult:{any:['After what you said to me earlier? No.','You insulted me today. Do not pretend you didn\'t.','Funny how nice you are now, after that mouth of yours.'],Romance:['You insulted me and now you want to flirt? Unbelievable.','Sweet words from the same mouth that cursed me? No.'],greet:['Don\'t you "good day" me after that.']},mock:{any:['Oh, now you want to be nice? You were laughing at me a moment ago.','Laugh at me some more, why don\'t you.'],Romance:['You mocked me in front of everyone. Flirt with someone else.']},shove:{any:['You shoved me in the street. Keep your hands to yourself.','Touch me again and I call the constable.'],Romance:['You put your hands on me. Not like that. Never like that.']},attack:{any:['You attacked me! Get away from me!','Stay back! I still have the bruises!']},rob:{any:['You robbed me! I am not talking to a thief.','Give me back my coin first.']},theft:{any:['You had your hand in my purse. Do not speak to me.']},heard:{any:['I heard what you did to {who}. I want nothing to do with you.','{who} told me all about you.'],Romance:['After how you treated {who}? Not a chance.']},cheat:{any:['I saw you with {who}. Don\'t touch me.','Go and talk to {who}, since you like them so much.'],Romance:['Flirt with me after I saw you with {who}? No.']},saw:{any:['I saw what you did. Stay away from me.','I know what you are.']},pester:{any:['Enough! Leave me be.','I said no. Stop.']}};function memoryLine(e,cat,id){const f=feel(e);const L=MEMORY_LINES[f.why]||MEMORY_LINES.pester;const arr=(id==='greet'&&L.greet)||L[cat]||L.any;return pick(arr).replace(/\{who\}/g,f.who||'my friend')}
-function spreadWord(e,k,n,why){const v=e.v;for(const o of villagers()){if(o===e||o.dead)continue;const ov=o.v;const fam=(v.home&&ov.home===v.home)||(ov.parent&&ov.parent===v.name)||(v.parent&&v.parent===ov.name);const close=fam||(ov.best&&v.best)||(Math.hypot(o.x-e.x,o.z-e.z)<8&&hasT(o,'gossip'));if(close)bumpFeel(o,k,n*(fam?.5:.3),'heard',v.name)}}
+function spreadWord(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:2132 */
 {const _an=antagonize;antagonize=function(e,how){bumpFeel(e,'anger',how==='mock'?38:46,how==='mock'?'mock':'insult');bumpFeel(e,'hurt',hasT(e,'shy')||hasT(e,'timid')?26:14);if(hasT(e,'timid'))bumpFeel(e,'fear',15);spreadWord(e,'anger',20,'heard');return _an(e,how)}}
 {const _pu=punch;punch=function(e){if(e&&e.v){bumpFeel(e,'anger',48,'shove');bumpFeel(e,'fear',hasT(e,'timid')?40:18);bumpFeel(e,'hurt',10);spreadWord(e,'anger',26,'heard')}return _pu(e)}}
 {const _st=strike;strike=function(e){if(e&&e.v){bumpFeel(e,'anger',70,'attack');bumpFeel(e,'fear',55);spreadWord(e,'fear',30,'heard')}return _st(e)}}

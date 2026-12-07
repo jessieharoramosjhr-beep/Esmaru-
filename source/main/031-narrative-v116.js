@@ -943,7 +943,7 @@ function c117Stick(d) { mbCyl(d, [0, 0, 0], [0, .3, 0], .018, .014, 5, K117.oakL
 function c117Quill(d) { mbCyl(d, [0, 0, 0], [0, .2, 0], .004, .003, 4, [.86, .84, .8]); mbQuad(d, [0, .06, 0], [.012, .08, 0], [.02, .2, 0], [0, .21, 0], [.9, .88, .84]); }
 function c117Book(d) { mbBox(d, 0, 0, 0, .3, .03, .22, K117.leather); mbBox(d, 0, .02, 0, .28, .02, .2, K117.paper); }
 function c117Paper(d) { mbBox(d, 0, 0, 0, .22, .003, .3, K117.paper); for (let i = 0; i < 7; i++) mbBox(d, 0, .002, -.11 + i * .033, .16, .002, .005, K117.ink); }
-function c117CoinOne(d, stained) { mbCyl(d, [0, 0, 0], [0, .005, 0], .018, .018, 12, stained ? [.85, .38, .16] : K117.gold, true); if (stained) mbEll(d, [.004, .005, -.003], [.01, .002, .008], K117.stain, 5, .3, 3); }
+function c117CoinOne() {} /* 1.10.2: replaced; the working version is at 041-outlaw-v119-1.js:577 */
 const C117_BUILD = {
   caravel: d => { C117.R = c117Caravel(d); }, caravelSet: d => { c117CaravelSails(d, C117.R || c117Caravel([]), true); }, caravelFurl: d => { c117CaravelSails(d, C117.R || c117Caravel([]), false); },
   slaver: d => { C117.RS = c117Caravel(d, { dark: true, scale: .8 }); }, slaverSet: d => { c117CaravelSails(d, C117.RS || c117Caravel([], { dark: true, scale: .8 }), true, true); }, slaverFurl: d => { c117CaravelSails(d, C117.RS || c117Caravel([], { dark: true, scale: .8 }), false, true); },

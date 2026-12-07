@@ -113,15 +113,7 @@ function piece03CensusFood() {
   return { pop: pop, food: food, beds: beds, scarce: piece03FoodScarce(), thin: piece03FoodThin(), crowded: crowded, weather: weather };
 }
 
-function piece03SpendFood() {
-  try {
-    if (typeof foodInBag === 'function' && foodInBag()) return true;
-  } catch (e) {}
-  try {
-    if (typeof eatFromStock === 'function' && eatFromStock()) return true;
-  } catch (e) {}
-  return false;
-}
+function piece03SpendFood() {} /* 1.10.2: replaced; the working version is at 022-piece-05b.js:232 */
 
 function piece03NoteScarce() {
   const d = piece03Data();

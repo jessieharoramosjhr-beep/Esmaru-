@@ -44,14 +44,7 @@ function cmpRiseTick() {
 { const old = bbGo113; bbGo113 = function () { const r = old.apply(this, arguments); try { if (isCreative() && gp.on && gp.kind === 'bp') toast('gp', 'Aim at the ground. Rotate, then Place. In Creative it rises at once.', 2600); } catch (_) {} return r; }; }
 { const old = gpPlace; gpPlace = function () { const n = bps.length, key = gp.key, kind = gp.kind; const r = old.apply(this, arguments); try { if (isCreative() && kind === 'bp' && bps.length > n) toast('bp', ((BP_DEF[key] || {}).label || 'The building') + ' is going up.', 2400); } catch (_) {} return r; }; }
 /* spawners catch up on the hours a skip passed over (they used to add one person per skip, whatever its length) */
-cmxSpawnerTick = function () {
-  const hk = dayCount * 24 + Math.floor(gameHour()); for (const p of props) { if (p.tid !== 'cmx_spawner') continue; const S = cmxSp(p); if (S.on && S.last < 0 && cmxSpAlive(S) < S.cap) { const e = cmxSpawn(S, p.cx, p.cz, { spawner: String(p.id), r: 4 }); if (e && e.v && e.v.dna) S.made.push(e.v.dna.uid); S.last = hk; } } /* a new spawner shows its first person straight away */
-  if (hk === CMX.hourKey) return; const steps = CMX.hourKey < 0 ? 1 : Math.max(1, Math.min(48, hk - CMX.hourKey)); CMX.hourKey = hk;
-  const was = CMP.bulk; if (steps > 1) CMP.bulk = true;
-  try { for (const p of props) { if (p.tid !== 'cmx_spawner') continue; const S = cmxSp(p); if (!S.on) continue;
-      for (let s = steps - 1; s >= 0; s--) { const h = hk - s; if (cmxSpAlive(S) >= S.cap) break; if (S.last >= 0 && h - S.last < S.every) continue; const e = cmxSpawn(S, p.cx, p.cz, { spawner: String(p.id), r: 4 }); if (e && e.v && e.v.dna) S.made.push(e.v.dna.uid); S.last = h; } } }
-  finally { CMP.bulk = was; }
-};
+
 
 /* ---------- 2. a person arrives ---------- */
 const CMP_HELLO = {
@@ -553,14 +546,7 @@ const CUL_EURO = {
     f: { top: ['gown', 'gown', 'dress'], topC: [WD.gownG, WD.gownG, WD.cotte, 9], bottom: ['skirt'], botC: [WD.gownG], head: ['coif', 'coif'], headC: [WD.apronU, WD.toca], accC: [WD.apronU], apron: .85, cloak: .06, shoeC: [WD.hoodB, 2] } },
   english: { m: { top: ['tunic', 'tunic', 'vest'], topC: [WD.gownE, WD.gownE, WD.doublet, 1], bottom: ['hose'], botC: [WD.hoseR, WD.hoseR, WD.doublet], head: ['cap', 'cap', 'straw'], headC: [WD.kirtle, WD.doublet, 5], accC: [WD.doublet, 15], cloak: .1, belt: 1, shoeC: [WD.doublet, 2], sleeves: 'short' },
     f: { top: ['kirtle', 'kirtle', 'dress'], topC: [WD.kirtle, WD.kirtle, WD.gownE, 3], bottom: ['skirt'], botC: [WD.kirtle], head: ['coif'], headC: [WD.apronP, WD.toca], accC: [WD.apronP], apron: .8, cloak: .06, shoeC: [WD.doublet, 2] } } };
-function culEuroOut(dn, nats, fem, seed) {
-  const r = cmxR(seed), pk = a => a[Math.floor(r() * a.length) % a.length], side = () => CUL_EURO[pk(nats)][fem ? 'f' : 'm'];
-  const out = randomOutfits(fem), ev = out.everyday; const A = side(), B = side(), C = side(); /* each slot from one side: a little of each */
-  ev.top = pk(A.top); ev.topC = pk(A.topC); ev.bottom = pk(B.bottom); ev.botC = pk(B.botC); ev.head = pk(C.head); ev.headC = pk(C.headC); ev.cloak = r() < A.cloak; ev.apron = r() < (B.apron || 0); ev.sleeves = 'long';
-  ev.accC = pk((ev.apron ? B : A).accC || [2]); ev.belt = !!(A.belt || ev.apron); ev.shoes = 'shoes'; ev.shoeC = pk(A.shoeC || [2]); /* low leather shoes, a belt or girdle, the apron in linen */
-  for (const k of ['work', 'feast', 'cold']) if (out[k]) Object.assign(out[k], { top: ev.top, topC: k === 'feast' ? ev.topC : out[k].topC ?? ev.topC, bottom: ev.bottom, botC: ev.botC, head: k === 'work' && ev.head === 'veil' ? 'coif' : ev.head, headC: ev.headC });
-  if (out.work) out.work.topC = ev.topC; return out;
-}
+function culEuroOut() {} /* 1.10.2: replaced; the working version is at 047-creative-v120.js:867 */
 /* the peoples someone belongs to, by blood (a tenth or more) and by how they were raised; communities count as their parent peoples */
 function culShares(anc) { const sh = {}; const add = (k, w, d) => { const G = CMX_G[k]; if (!G || d > 3) return; if (G.kind === 'founding') { sh[k] = (sh[k] || 0) + w; return; } const of = G.of || []; for (const q of of) add(q, w / of.length, d + 1); };
   for (const [k, w] of Object.entries(anc || {})) add(k, w, 0); return sh; }
@@ -606,28 +592,7 @@ const CUL_ACC = { integration: 'Both ways (integrated)', assimilation: 'Took up 
     const ps = box.querySelectorAll('p.small'); (ps[2] || ps[ps.length - 1] || box).after(p); culTop(); } catch (err) { culErr('person', err); } return r; }; }
 
 /* maps zoom to where people live (a town of 150 used to be a dozen dots on the whole island), name the wards and towns, and keep the key beside the map */
-cmxMapPanel = function (layer, whole) {
-  const V = ents.filter(e => !e.dead && (e.type === 'villager' && e.v || ['wanderer', 'husk', 'burster'].includes(e.type)));
-  cmxRender('Maps', () => '<div class="row">' + [['culture', 'Peoples'], ['tongue', 'First tongues'], ['faith', 'Faiths'], ['acc', 'Living with the law'], ['mood', 'Mood & unrest'], ['danger', 'Danger']].map(([k, n]) => cx(n, () => cmxMapPanel(k, whole), layer === k)).join('') + cx(whole ? 'Whole island' : 'Where people live', () => cmxMapPanel(layer, !whole), true) + '</div><div style="display:flex;gap:.6rem;align-items:flex-start"><canvas id="cmxMapCv" width="520" height="520" style="width:min(calc(100vh - 175px),58vw);margin:0;flex:none"></canvas><p class="small" id="cmxMapKey" style="flex:1;margin:0"></p></div>', cmxBack);
-  try { const cv = document.getElementById('cmxMapCv'), g = cv.getContext('2d'), W = 520;
-    let x0 = 0, z0 = 0, sz = Math.max(SX, SZ); const ppl = V.filter(e => e.type === 'villager');
-    if (!whole && ppl.length) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const e of ppl) { a = Math.min(a, e.x); b = Math.min(b, e.z); c = Math.max(c, e.x); d = Math.max(d, e.z); } const m = 14; sz = Math.max(40, c - a + m * 2, d - b + m * 2); x0 = clamp((a + c) / 2 - sz / 2, 0, Math.max(0, SX - sz)); z0 = clamp((b + d) / 2 - sz / 2, 0, Math.max(0, SZ - sz)); }
-    const k = W / sz, X = x => (x - x0) * k, Z = z => (z - z0) * k;
-    try { const T = map8Terrain(); g.drawImage(T, x0 / SX * T.width, z0 / SZ * T.height, sz / SX * T.width, sz / SZ * T.height, 0, 0, W, W); } catch (_) { g.fillStyle = '#2a2418'; g.fillRect(0, 0, W, W); } g.fillStyle = '#0007'; g.fillRect(0, 0, W, W);
-    /* wards and the towns people founded */
-    try { const acc = {}; for (let z = Math.floor(z0); z < Math.min(SZ, z0 + sz); z += 3) for (let x = Math.floor(x0); x < Math.min(SX, x0 + sz); x += 3) { const id = dist[x + z * SX]; if (!id) continue; const q = acc[id] ||= { x: 0, z: 0, n: 0 }; q.x += x; q.z += z; q.n++; g.fillStyle = '#c9a24f22'; g.fillRect(X(x), Z(z), 3 * k, 3 * k); }
-      g.font = 'bold 15px Georgia'; g.textAlign = 'center'; for (const [id, q] of Object.entries(acc)) { const w = wardById(+id); if (!w || q.n < 4) continue; g.fillStyle = '#000a'; g.fillText(w.name, X(q.x / q.n) + 1, Z(q.z / q.n) + 1); g.fillStyle = '#f3e6c8'; g.fillText(w.name, X(q.x / q.n), Z(q.z / q.n)); } } catch (_) {}
-    const key = {}, keys = []; const val = e => layer === 'culture' ? cmxRaisedOf(e) : layer === 'tongue' ? (e.v.cmxT ? e.v.cmxT.first : 'castilian') : layer === 'faith' ? cmxFaithOf(e) : layer === 'acc' ? (e.v.cmx && e.v.cmx.acc) || 'none' : null;
-    const ACOL = { integration: '#60c060', assimilation: '#6f8fd0', separation: '#e0a030', marginal: '#e04030', none: '#888' };
-    for (const e of V) { let col = null; const j = ((e.v && e.v.dna && e.v.dna.uid) || 7) % 97, jx = (j % 9 - 4) * .45, jz = (Math.floor(j / 9) % 9 - 4) * .45;
-      if (e.type === 'villager') { if (layer === 'mood') { const m = e.v.mood ?? 60; col = m < 30 ? '#e04030' : m < 50 ? '#e0a030' : '#60c060'; } else if (layer === 'danger') col = e.v.hybrid120 ? '#d0d0ff' : cmxHeld(e) ? '#e0a030' : null; else if (layer === 'acc') { const q = val(e); if (!(q in key)) { key[q] = keys.length; keys.push(q); } col = ACOL[q]; } else { const q = val(e); if (!(q in key)) { key[q] = keys.length; keys.push(q); } col = cmxColOf(q, key[q]); } }
-      else if (layer === 'danger') col = '#ffffff';
-      if (col) { g.fillStyle = col; g.beginPath(); g.arc(X(e.x + jx), Z(e.z + jz), Math.max(2.6, Math.min(5, k * .9)), 0, 6.283); g.fill(); } }
-    g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(X(P.x), Z(P.z), 7, 0, 6.283); g.stroke();
-    const cnt = q => ppl.filter(e => val(e) === q).length;
-    const K = document.getElementById('cmxMapKey'); if (K) K.innerHTML = (layer === 'mood' ? 'Green content · amber unhappy · red miserable (riots when a ward stays red, if Unrest is on).' : layer === 'danger' ? 'White: Pale Ones · pale blue: hybrids · amber: people held.' : keys.map((q, i) => '<span style="color:' + (layer === 'acc' ? ACOL[q] : cmxColOf(q, i)) + '">●</span> ' + cmxH(layer === 'tongue' ? (CMX_TONGUE[q] || q) : layer === 'faith' ? cmxFaithName(q) : layer === 'acc' ? ((CUL_ACC[q] || 'no tongue law')) : (CMX_G[q] || { n: q }).n) + ' ' + cnt(q)).join('<br>')) + '<br>○ you · ' + ppl.length + ' people' + (whole ? '' : ' (zoomed to where they live)');
-  } catch (err) { culErr('map', err); }
-};
+
 /* every Creative panel opens at its top (the pad focus used to scroll the first button into view and hide the summary) */
 function culTop() { const box = document.querySelector('#screen .cmx120'); if (!box) return; const f = () => { try { const b = box.querySelector('.cmxb'); if (b && typeof padFocus === 'function' && PAD.on) padFocus(b); } catch (_) {} box.scrollTop = 0; }; f(); setTimeout(f, 0); setTimeout(f, 80); }
 { const old = cmxPanel; cmxPanel = function () { const r = old.apply(this, arguments); try { culTop(); } catch (_) {} return r; }; }

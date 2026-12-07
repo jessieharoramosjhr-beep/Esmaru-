@@ -395,18 +395,7 @@ const GUIDE_WILD_PROPS=['bonfire','spiketrap','raincol'];
 function guideCard(k){const d=guideDef(k);const isBP=d.kind==='bp';const c=isBP?bpCost(k):d.cost;const lk=isBP&&planLocked(d);
   const info=isBP?[d.W+' x '+d.D,d.F>1?d.F+' storeys':'',d.beds?d.beds+(d.beds>1?' beds':' bed'):'',d.theme||''].filter(Boolean).join(' · '):'';
   return`<div class="gc"><div><b>${d.label}</b>${info?'<div class="need">'+info+'</div>':''}<div class="need">${d.desc||''}</div><div class="need">${lk?'Unlocks at '+TOWN_LEVELS[d.tier-1].n:costTxt(c)}</div></div><button class="btn sm ${lk?'':'pri'}" data-gp="${k}" ${lk?'disabled':''}>Place</button></div>`}
-function openGuide(){if(!running)return;if(document.pointerLockElement)document.exitPointerLock();inMenu=true;paused=true;setHud(false);
-  const tabs=[['wild','Wild']].concat(PLAN_CATS.filter(([c])=>c!=='wild'));
-  const keys=guideTab==='wild'?PLAN_BY_CAT('wild').map(d=>d.id).concat(GUIDE_WILD_PROPS):PLAN_BY_CAT(guideTab).map(d=>d.id);
-  const cards=keys.map(guideCard).join('');
-  const mine=bps.length?'<h3>Your blueprints</h3>'+bps.map(b=>`<div class="note">${BP_DEF[b.type].label}: ${b.list.length-bpLeft(b)} of ${b.list.length} placed${b.auto?' (town builders)':''}</div>`).join(''):'';
-  showScreen(`<div class="panel wide"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Survival Guide</h2><button class="btn sm" data-a="close">Close</button></div>
-  <div class="tabs">${tabs.map(([k,l])=>`<button data-gt="${k}" class="${guideTab===k?'on':''}">${l}</button>`).join('')}</div>
-  <p>Pick a build and place its blueprint. Bring materials and press USE on the marker flag, and it rises piece by piece. Every plan here is the same one the town builders use, so a house you start by hand can be handed to the builders from its marker, and it will level up later just like a grown one.</p>${cards}${mine}
-  <p class="small">Want roads, zones and houses that grow on their own? Tap Town for the overhead view.</p></div>`);
-  scr.onclick=e=>{const b=e.target.closest('button');if(!b)return;sfx.ui();if(b.dataset.a==='close'){closePanel();return}
-    if(b.dataset.gt){guideTab=b.dataset.gt;openGuide();return}
-    if(b.dataset.gp){const k=b.dataset.gp;closePanel();gp.on=true;gp.key=k;gp.kind=guideDef(k).kind;gp.rot=0;gp.blocks=null;$('#gbar').classList.remove('hidden');toast('gp','Aim at the ground. Rotate, then Place.',3000)}}}
+function openGuide(){} /* 1.10.2: replaced; the working version is at 004-landscaping-in-town-view-cities-skylines-style.js:949 */
 /* ---------- going home, Skylines style: villagers walk to the front door and go inside ---------- */
 /* Homes are closed buildings. Beds set how many people live there; nobody needs to path to a bed.
    Shops, taverns, chapels and public buildings stay open and walkable. */
@@ -671,7 +660,7 @@ function rumours(){const R=[];
   if(!R.length)R.push('Quiet times. Nothing worth repeating.');return R}
 /* ---------- catalogue ---------- */
 function shopKind(p){return p&&(p.t.shop||SHOP_OF[p.tid])||null}
-function keeperOf(p){const hr=gameHour();for(const e of villagers()){const j=e.v.job;if(j&&j.pid===p.id&&e.v.cur==='work'&&Math.hypot(e.x-p.cx,e.z-p.cz)<7)return e}return null}
+function keeperOf(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:2112 */
 function shopGoods(kind){const L=town.level;const g=[];const add=(id,price,src,minL)=>{if(ITEMS[id]&&(!minL||L>=minL))g.push({id,price,src:src||null})};
   if(kind==='general'){add('bread',4,'stock');add('berries',2,'stock');add('wheat',2,'stock');add('log',2,'stock');add('planks',1,'stock');add('cobble',2,'stock');add('fiber',1,'stock');add('rope',4);add('stick',1);add('thatch',2);add('torch',3);add('sapling',3)}
   else if(kind==='tavern'){add('ale',3);add('stew',6);add('bread',4,'stock')}
@@ -765,16 +754,7 @@ function openArrest(e,hue){if(inMenu)return;law.arrestT=25;if(hue&&!(town.bounty
     else if(a==='jail'){closePanel();goToJail(null)}
     else{closePanel();addStandings({settlers:-1,crown:-2},'resisting arrest',{public:true});law.wanted=60;npcSay(e,'Stop in the name of the Crown!',2500)}}}
 /* ---------- villager brain additions: reporting, chasing, fleeing, greeting ---------- */
-function lawBrain(e,dt){const v=e.v;
-  if(v.report){v.report.t-=dt;v.act='Running to tell the constable';
-    const desk=props.find(q=>q.tid==='constable')||props.find(q=>q.tid==='watch')||town.hall;const gx=desk.cx,gz=desk.cz,gy=desk.y||groundY(Math.floor(gx),Math.floor(gz))+1;
-    goTo(e,'report',()=>({goal:nearGoal(gx,gz,gy,2.5),gx:Math.floor(gx),gy,gz:Math.floor(gz)}),dt*1.4);
-    if(v.report.t<=0){const k=v.report.kind;v.report=null;v.cur=null;reportCrime(k,e,false)}return true}
-  if(law.hue>0&&law.huers&&law.huers.has(e.id)&&!v.sleeping&&!bmOn){const d=Math.hypot(P.x-e.x,P.z-e.z);if(d<30){v.act='Joining the hue and cry';steer(e,P.x,P.z,e.def.speed*1.3,dt);if(d<1.6&&law.arrestT<=0)openArrest(e,true);return true}}
-  if(law.wanted>0&&town.bounty>0&&v.job&&(v.job.k==='constable'||v.job.k==='guard')&&!v.sleeping){const d=Math.hypot(P.x-e.x,P.z-e.z);
-    if(d<28){v.act='Chasing you down';steer(e,P.x,P.z,e.def.speed*1.35,dt);if(d<1.8&&law.arrestT<=0&&!bmOn)openArrest(e);return true}}
-  if(town.bounty>=40&&!v.job?.k?.match(/constable|guard/)){const d=Math.hypot(P.x-e.x,P.z-e.z);if(d<6&&!v.sleeping&&!bmOn){v.act='Keeping away from you';steer(e,e.x-(P.x-e.x)*2,e.z-(P.z-e.z)*2,e.def.speed*1.2,dt);return true}}
-  return false}
+function lawBrain(){} /* 1.10.2: replaced; the working version is at 008-combat-v104.js:409 */
 /* when the player is close, villagers say something now and then */
 function greetTick(dt){law.sayT-=dt;if(law.sayT>0||bmOn||inMenu)return;law.sayT=2.5;
   let best=null,bd=4.5;for(const e of villagers()){if(e.v.sleeping||e.v.report)continue;const d=Math.hypot(e.x-P.x,e.z-P.z);if(d<bd){bd=d;best=e}}
@@ -1008,9 +988,7 @@ function drawRoadTool(a){if(!(bmOn&&bm.tool==='road'))return;const blue=[.35,.75
     const y=surfAt(e[0],e[1])+.2;discQ(a,e[0],y,e[1],.45,blue);ringQ(a,e[0],y,e[1],Math.max(2.4,T.w*.9+1.2),[.35,.75,1,.35],.12)}
   else if(cur){const sn=snapPoint(cellC(cur));const y=surfAt(sn.p[0],sn.p[1])+.2;ringQ(a,sn.p[0],y,sn.p[1],1.1,blue,.14);if(sn.node||sn.seg)discQ(a,sn.p[0],y,sn.p[1],.35,blue)}}
 /* the white grid next to roads */
-function drawZoneGrid(a){if(!(bmOn&&(bm.tool==='road'||bm.tool==='zone')))return;if(zgDirty)computeZoneGrid();
-  for(let z=0;z<SZ;z++)for(let x=0;x<SX;x++){const i=x+z*SX;if(!zgrid[i]||lotAt[i])continue;const zi=zone[i];if(zi&&zi!==5)continue;const g=groundY(x,z);if(g<SEA+1)continue;
-    quad(a,x+.07,g+1.035,z+.07,[1,1,1,.2],.86)}}
+function drawZoneGrid(){} /* 1.10.2: replaced; the working version is at 009-level-up-v25-talk-life-sky-games-outlaws-decor.js:609 */
 /* ---------- zone painting: brush, fill, rectangle ---------- */
 function zoneCellsBrush(c){const r=bm.zoneBrush??1;const out=[];for(let dz=-r;dz<=r;dz++)for(let dx=-r;dx<=r;dx++)out.push([c[0]+dx,c[1]+dz]);return out}
 function zoneFill(c){if(zgDirty)computeZoneGrid();const i0=c[0]+c[1]*SX;if(!zgrid[i0])return[];const out=[],seen=new Set([i0]),q=[i0];

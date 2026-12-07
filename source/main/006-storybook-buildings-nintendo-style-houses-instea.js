@@ -355,12 +355,7 @@ function patronOdds(e){const v=e.v;const a=v.age??30;if(a<18||sexOf(e)==='f'&&Ma
 function stewMood(e){const v=e.v,R=[];if((v.age??30)<18)return R;const[hx,hz]=homeOf(e);if(!stewsNear(hx,hz))return R;
   if(hasT(e,'pious'))R.push([-4,'A den of sin nearby']);else if(v.stewT===dayCount-1||v.stewT===dayCount)R.push([4,'A merry night at the stews']);else if(v.job&&v.job.k==='hostess')R.push([v.freed?0:-1,'Long nights at the stews']);return R}
 {const _cm=careMood;careMood=function(e){return _cm(e).concat(stewMood(e))}}
-function stewsDaily(){const S2=svcCache.vice||[];if(!S2.length)return;let visits=0,sick=0,brawls=0;const healed=p=>covered('health',p.cx,p.cz);
-  for(const e of villagers()){const[hx,hz]=homeOf(e);if(!stewsNear(hx,hz))continue;if(Math.random()<patronOdds(e)){visits++;e.v.stewT=dayCount;
-      const p=S2[0];if(!healed(p)&&Math.random()<.08){e.v.sick=Math.max(e.v.sick||0,3);sick++}if(!covered('safety',p.cx,p.cz)&&Math.random()<.04)brawls++}}
-  const fee=4;const coin=Math.round(visits*fee*[.25,.35,.45][town.tax??1]);if(coin){town.coin+=coin;ledger('vice',coin)}
-  if(brawls){town.fear=Math.min(100,(town.fear||0)+brawls*2);(town.lawEvents=town.lawEvents||[]).push({d:dayCount,t:'A brawl at the stews.'})}
-  town.vice={visits,coin,sick,brawls,day:dayCount};if(sick>=2)crier(sick+' patrons of the stews have come down with a fever. A healer nearby would help.')}
+function stewsDaily(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:2006 */
 {const _tp=trepParts;trepParts=function(){const P_=_tp();const v=town.vice;if(v&&dayCount-v.day<=2){P_.Health=clamp(P_.Health-v.sick*3,0,100);P_.Safety=clamp(P_.Safety-v.brawls*3,0,100);P_.Happiness=clamp(P_.Happiness+Math.min(4,v.visits*.4),0,100)}return P_}}
 /* ---------- being seen going in ---------- */
 MEMORY_LINES.stews={any:['I saw you going into the stews. Don\'t come near me.','Fresh from the stews, are we?'],Romance:['After you went to the stews? You must be joking.']};

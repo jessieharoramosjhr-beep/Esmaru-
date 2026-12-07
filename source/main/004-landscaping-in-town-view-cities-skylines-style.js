@@ -214,14 +214,7 @@ function checkConnected(){if(!net.gate||!town.hall){town.connected=false;return}
 function connectedSpawn(){if(!town.connected||!net.gate)return null;const h=town.hall;const cand=[];for(const s of net.segs){const[a,c,b]=segEnds(s);for(let k=0;k<=8;k++){const p=bez(a,c,b,k/8);const d=Math.hypot(p[0]-h.cx,p[1]-h.cz);if(d>18&&d<34)cand.push(p)}}
   if(!cand.length)return null;const p=cand[(Math.random()*cand.length)|0];const g=groundY(Math.floor(p[0]),Math.floor(p[1]));if(g<=SEA)return null;return p}
 /* trade with the realm, once a day */
-function realmDaily(){if(isCreative()||!town.hall)return;const V=villagers().length;const lines=[];let earned=0,spent=0;
-  if(town.connected){const reserve={log:120,cobble:120,wheat:V*4,bread:V*4};const price={log:.35,cobble:.35,wheat:.6,bread:1};
-    for(const k of['log','cobble','wheat','bread']){const sur=(town.stock[k]||0)-reserve[k];if(sur>=8){const n=Math.floor(sur*.25);const c=Math.round(n*price[k]);if(c>0){stockAdd(k,-n);earned+=c;lines.push(n+' '+ITEMS[k].label)}}}
-    if(earned){town.coin+=earned;for(const l of lines)realmQueue.push({out:true,cargo:/Log/.test(l)?'log':/Cobble/.test(l)?'cobble':/Wheat/.test(l)?'grain':'bread'})}
-    const food=foodCount();if(food<V*2&&V>0){const want=V*3-food;const cost=want*2;if(town.coin>=cost){town.coin-=cost;stockAdd('bread',want);spent=cost;realmQueue.push({out:false,cargo:'bread'});toast('import','Merchants from '+net.gate.name+' brought '+want+' bread for '+cost+' coins.',4000)}}
-    if(earned)toast('export','Carters sold '+lines.join(', ')+' to '+net.gate.name+' for '+earned+' coins.',4000)}
-  else if(dayCount%4===0&&V>0){const food=foodCount();if(food<V*2&&town.coin>=24){town.coin-=24;stockAdd('bread',8);spent=24;toast('pedlar','A pedlar found the village and sold 8 bread for 24 coins. A road to the realm would bring better prices.',4500)}}
-  realm.lastTrade={d:dayCount,earned,spent,lines}}
+function realmDaily(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:2062 */
 function realmMood(){return town.connected?[[2,'News and goods from the Ferry Road']]:[]}
 /* the realm panel */
 function realmHTML(){const g=net.gate;if(!g)return'<p>The realm is far away.</p>';const n=nodeById(g.node);const h=town.hall;const dist=n&&h?Math.round(Math.hypot(n.x-h.cx,n.z-h.cz)):0;
@@ -255,11 +248,7 @@ const MODEL_CART=[{p:[0,.78,1.55],s:[1.1,.14,1.4],c:[.5,.34,.2]},{p:[-.55,.95,1.
  {p:[-.3,.95,.62],s:[.06,.06,1.1],c:[.4,.27,.16]},{p:[.3,.95,.62],s:[.06,.06,1.1],c:[.4,.27,.16]}];
 const MODEL_CANOPY=[{p:[0,1.5,1.55],s:[1.1,.85,1.3],c:[.92,.88,.76]}];
 const CARGO_COL={log:[.45,.3,.17],cobble:[.55,.55,.53],iron:[.4,.42,.46],grain:[.86,.74,.4],goods:[.6,.42,.3],bread:[.78,.58,.32]};
-function drawParts(mdl,x,y,z,yaw,anim,mvf,o){o=o||{};setTRS(tC,x,y,z,yaw,1,1,1);
-  for(const p of mdl){let rx=0,pivot=false;if(p.sw!==undefined||p.fix!==undefined||p.arm){pivot=true;rx=p.fix!==undefined?p.fix:(p.sw?Math.sin(anim)*.75*p.sw*mvf:0)}
-    transM(tA,p.p[0],p.p[1]+(o.dy||0),p.p[2]+(o.dz||0));rotXm(tB,rx);mmul(tD,tA,tB);setTRS(tA,0,pivot?-p.s[1]/2:0,0,0,p.s[0],p.s[1],p.s[2]);mmul(tB,tD,tA);mmul(tA,tC,tB);
-    let c=p.c;if(p.tint===1&&o.tint)c=o.tint;else if(p.tint===2&&o.hat)c=o.hat;else if(p.hc&&o.coat)c=p.s[1]>.8&&p.sw?[o.coat[0]*.7,o.coat[1]*.7,o.coat[2]*.7]:o.coat;else if(o.cargo&&p.cargo)c=o.cargo;
-    gl.uniformMatrix4fv(progE.u.uModel,false,tA);gl.uniform4f(progE.u.uColor,c[0],c[1],c[2],1);gl.uniform1f(progE.u.uEmit,p.em?1:0);gl.drawArrays(gl.TRIANGLES,0,cubeV.length/6)}}
+function drawParts(){} /* 1.10.2: replaced; the working version is at 006-storybook-buildings-nintendo-style-houses-instea.js:214 */
 /* ---------- the road graph for vehicles ---------- */
 function nearestNode(x,z,maxd){let best=null,bd=maxd||12;for(const n of net.nodes){if(net.gate&&n.id===net.gate.edge)continue;const d=Math.hypot(n.x-x,n.z-z);if(d<bd){bd=d;best=n}}return best}
 function segLoadMul(s){const T=RT[s.t];const r=(s.load||0)/Math.max(1,T.cap/3);return 1+Math.max(0,r-.5)*1.6}
@@ -289,16 +278,7 @@ function rigArrive(r){if(r.owner){const e=r.owner;const p=r.pts[r.pts.length-1];
   if(r.kind==='wagon'&&r.import&&!r.back){const back=spawnRig('wagon',nodeById(r.to),nodeById(r.from),{back:true,coat:r.coat});if(back)back.wait=6}}
 /* trips that create traffic: deliveries, restocking, exports, imports, travellers, the watch */
 const realmQueue=[];
-function rigTripsTick(dt){rigT-=dt;if(rigT>0||!town.hall||!net.segs.length)return;rigT=1;const hr=gameHour();const day=hr>=7&&hr<19;const hn=nearestNode(town.hall.cx,town.hall.cz,16);
-  const lotNode=l=>nearestNode(l.x+l.W/2,l.z+l.D/2,10);
-  if(day&&hn){for(const l of lots){if(l.state!=='done'||!l.lin)continue;l.tripT=(l.tripT??(Math.random()*30))-1;if(l.tripT>0)continue;
-    if(l.lin==='timber'||l.lin==='stone'||l.lin==='forge'){const workers=villagers().filter(e=>e.v.job&&propById(e.v.job.pid)&&propById(e.v.job.pid).lot===l.id).length;if(!workers){l.tripT=20;continue}
-      l.tripT=40/Math.min(3,workers)+Math.random()*15;const n=lotNode(l);if(n&&n!==hn)spawnRig('cart',n,hn,{cargo:l.lin==='timber'?'log':l.lin==='stone'?'cobble':'iron'})}
-    else if(['general','bazaar','tavern','tailor','apothecary'].includes(l.lin)){l.tripT=55+Math.random()*30;const n=lotNode(l);if(n&&n!==hn)spawnRig('cart',hn,n,{cargo:l.lin==='tavern'?'grain':'goods'})}}}
-  if(town.connected&&net.gate){const edge=nodeById(net.gate.edge);
-    if(realmQueue.length&&hn&&Math.random()<.25){const q=realmQueue.shift();if(q.out)spawnRig('wagon',hn,edge,{cargo:q.cargo,canopy:true});else spawnRig('wagon',edge,hn,{cargo:q.cargo,canopy:true,import:true})}
-    if(day&&Math.random()<travellerRate()){const dest=lots.filter(l=>l.state==='done'&&['tavern','general','bazaar','chapel'].includes(l.lin));const l=dest.length?dest[(Math.random()*dest.length)|0]:null;const n=l?lotNode(l):hn;if(n)spawnRig('traveller',edge,n,{tint:[Math.random()*.6+.2,Math.random()*.4+.2,Math.random()*.4+.2],hat:[.3,.25,.2]})}}
-  if(!day&&hn&&lawmen().length&&Math.random()<.05){const ns=net.nodes.filter(n=>!net.gate||n.id!==net.gate.edge);const t=ns[(Math.random()*ns.length)|0];if(t)spawnRig('patrol',hn,t,{tint:[.25,.3,.45],hat:[.2,.2,.25]})}}
+function rigTripsTick(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:2060 */
 function travellerRate(){let lv=0,n=0;for(const l of lots)if(l.state==='done'){lv+=landAt(l.x,l.z);n++}const a=n?lv/n:30;let r=.02+a/2500;if(marketDay())r*=2;if(fairDay())r*=4;return r}
 /* join or leave a road anywhere along it, not only at junctions */
 function boardAt(x,z,maxd){let best=null;for(const s of net.segs){if(s.t===1)continue;const r=closestOnSeg(s,[x,z]);if(r.d<=(maxd||10)&&(!best||r.d<best.d))best={s,t:r.t,d:r.d}}return best}
@@ -318,14 +298,7 @@ function horseOwnership(dt){ownT-=dt;if(ownT>0)return;ownT=5;const byLot=new Map
   for(const[id,res]of byLot){const l=lotOf(id);const d=l&&BP_DEF[l.plan];const ok=d&&!d.dens&&d.lvl>=1&&covered('stable',l.x+(l.W>>1),l.z+(l.D>>1));const n=ok?(d.lvl>=3?2:1):0;res.forEach((e,i)=>e.v.horse=i<n)}}
 function horseMood(e){return e.v.horse?[[2,'Keeps a horse in the stable']]:[]}
 /* ---------- drawing vehicles ---------- */
-function drawRigs(){const far2=90*90;
-  for(const r of rigs){if(r.wait>0)continue;const dx=r.x-camEx,dz=r.z-camEz;if(dx*dx+dz*dz>far2)continue;gl.uniform1f(progE.u.uSunF,sunFrac(Math.floor(r.x),Math.floor(r.y+1),Math.floor(r.z)));gl.uniform1f(progE.u.uBL,0);
-    drawParts(MODEL_HORSE,r.x,r.y,r.z,r.yaw,r.anim,1,{coat:r.coat});
-    if(r.kind==='cart'||r.kind==='wagon'){const parts=MODEL_CART.concat(r.cargo&&!r.back?[{p:[0,1.02,1.55],s:[.9,.32,1.1],c:CARGO_COL[r.cargo]||CARGO_COL.goods}]:[]).concat(r.kind==='wagon'?MODEL_CANOPY:[]);drawParts(parts,r.x,r.y,r.z,r.yaw,r.anim,1,{});
-      drawParts(MODEL_RIDER,r.x,r.y-.1,r.z,r.yaw,0,0,{dy:.35,dz:.95,tint:[.4,.35,.28],hat:[.35,.3,.2]})}
-    else{drawParts(MODEL_SADDLE,r.x,r.y,r.z,r.yaw,0,0,{});drawParts(MODEL_RIDER,r.x,r.y,r.z,r.yaw,0,0,{dy:.72,dz:.05,tint:r.tint,hat:r.hat})}}
-  if(myHorse&&!(P.riding&&!bmOn)){const h=myHorse;gl.uniform1f(progE.u.uSunF,sunFrac(Math.floor(h.x),Math.floor(h.y+1),Math.floor(h.z)));drawParts(MODEL_HORSE,h.x,h.y,h.z,h.yaw,h.anim,h.mv||0,{coat:h.coat});drawParts(MODEL_SADDLE,h.x,h.y,h.z,h.yaw,0,0,{})}
-  if(myHorse&&P.riding){const h=myHorse;gl.uniform1f(progE.u.uSunF,sunFrac(Math.floor(P.x),Math.floor(P.y+1),Math.floor(P.z)));drawParts(MODEL_HORSE,P.x,P.y,P.z,P.yaw,h.anim,h.mv||0,{coat:h.coat});drawParts(MODEL_SADDLE,P.x,P.y,P.z,P.yaw,0,0,{})}}
+function drawRigs(){} /* 1.10.2: replaced; the working version is at 010-combat-phase-2-v48-horses-and-riders-red-dead-st.js:86 */
 /* traffic view: roads coloured by load, like the Skylines traffic info view */
 function drawTrafficRibbons(a){if(!(bmOn&&bm.view==='traffic'))return;for(const s of net.segs){const T=RT[s.t];const r=Math.min(1.4,(s.load||0)/Math.max(1,T.cap/3));const col=r<.5?[.35,.85,.4,.55]:r<.9?[.95,.8,.3,.6]:[.95,.35,.3,.65];const[A,C,Bp]=segEnds(s);ribbonQ(a,A,C,Bp,T.w+.2,col,.22)}}
 /* ---------- the player's own horse ---------- */
@@ -360,18 +333,7 @@ defLin('stable',{name:'Stables',plot:[8,6],zone:4,fkey:'stall',cat:'shop'},[
  {n:'Coaching Inn Stables',lv:52,tier:4,wall:'plaster',top:'plaster',corner:'beam',roof:'slate',floor:'cpath',lvb:2,inc:10,cust:12,needs:['water','safety'],fin:[['stablepost',2,1,0,2],['hay',5,1,0,0],['banner',6,3,0,0]],desc:'A busy coaching yard on the road. Messengers change horses here.'},
  {n:'Royal Mews',lv:68,tier:6,wall:'stone_brick',top:'stone_brick',corner:'stone_brick',roof:'slate',floor:'tfloor',win:'glass',lvb:4,inc:16,cust:16,needs:['water','safety','faith'],fin:[['stablepost',2,1,0,2],['banner',1,3,0,0],['banner',6,3,0,0]],desc:'The Crown\'s own stables. The finest horses in the realm.'}]);
 SHOP_OF.stablepost='stable';SHOP_NAME.stable='Stables';
-function openStable(p){if(document.pointerLockElement)document.exitPointerLock();inMenu=true;paused=true;setHud(false);const e=keeperOf(p);const L=p.lot?lotOf(p.lot):null;
-  const rows=Object.entries(HORSE_BREEDS).map(([k,b])=>{const lk=!isCreative()&&town.level<b.lvl;const pr=isCreative()?0:Math.round(b.price*priceMul(e,p.id));
-    return`<div class="recipe"><div><b>${b.n}</b><div class="need">${b.d} Gallop ${b.gallop}.</div></div><span>${lk?`<small>${TOWN_LEVELS[b.lvl-1].n}</small>`:`<button data-horse="${k}" data-price="${pr}">${myHorse&&myHorse.breed===k?'Owned':'Buy '+pr}</button>`}</span></div>`}).join('');
-  showScreen(`<div class="panel wide"><div style="display:flex;justify-content:space-between;align-items:center"><h2>${(L&&L.name)||'Stables'}</h2><button class="btn sm" data-a="close">Leave</button></div>
-  ${e?`<p><b>${e.v.name}</b>, the groom: "${greetLine(e)}"</p>`:'<p>The groom is out. You can still look at the horses.</p>'}
-  <div class="stats"><div><b>${isCreative()?'free':law.purse}</b><span>your purse</span></div>${myHorse?`<div><b>${myHorse.name}</b><span>${HORSE_BREEDS[myHorse.breed].n} · bond ${Math.round(myHorse.bond*100)}%</span></div>`:''}</div>
-  ${myHorse?'<p><button class="btn" data-a="brush">Brush and feed '+myHorse.name+' (2)</button><button class="btn" data-a="fetch">Have the groom bring '+myHorse.name+' here</button></p>':''}
-  <h3>Horses for sale</h3>${rows}<p class="small">${myHorse?'Buying a new horse sends '+myHorse.name+' to graze in the Royal pastures.':'Your horse will wait outside. Press Y to mount; click the left stick to gallop.'}</p></div>`);
-  scr.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;sfx.ui();const d=b.dataset;if(d.a==='close'){closePanel();return}
-    if(d.horse){if(myHorse&&myHorse.breed===d.horse)return;if(!pay(+d.price))return;town.coin+=isCreative()?0:Math.ceil(+d.price*.5);buyHorse(d.horse);closePanel();toast('horse','Meet '+myHorse.name+', your new '+HORSE_BREEDS[d.horse].n+'. Tap MOUNT to ride.',4500);G.horse=1;return}
-    if(d.a==='brush'){if(!pay(2))return;myHorse.bond=Math.min(1,myHorse.bond+.06);myHorse.stam=100;openStable(p);return}
-    if(d.a==='fetch'){myHorse.x=P.x+1.5;myHorse.z=P.z+1.5;const g=groundY(Math.floor(myHorse.x),Math.floor(myHorse.z));myHorse.y=g>0?g+1:P.y;syncHorseBtn();closePanel()}}}
+function openStable(){} /* 1.10.2: replaced; the working version is at 010-combat-phase-2-v48-horses-and-riders-red-dead-st.js:219 */
 
 /* ===================== CIVIC LIFE: AGE, SCHOOL, HEALTH, DEATH, RUBBISH, PARKS (Cities: Skylines 1 style) ===================== */
 /* In Cities: Skylines a home's level reflects its residents' education, the land value and the services that reach it.
@@ -388,7 +350,7 @@ PROP_TYPES.schoolhouse.parts=PROP_TYPES.schoolhouse.parts.map(q=>q.slice());Obje
 defP('rubbish','Rubbish Heap','Hidden',1,1,1,{block:false,desc:'Rubbish nobody has collected. Place a Refuse Pit or Compost Yard nearby.'},[bx(-.15,0,0,.4,.35,.4,[.36,.3,.22]),bx(.2,0,.15,.35,.28,.35,[.3,.26,.2]),bx(0,.3,.05,.3,.2,.3,[.42,.36,.26])]);
 PROP_TYPES.rubbish.parts=PROP_TYPES.rubbish.parts.map(q=>q.slice());
 /* ---------- where things are ---------- */
-function nearestSvc(t,x,z,maxd){let best=null,bd=maxd||60;for(const p of props){const s=p.t.svc;if(!s||s.t!==t||!svcLinked(p))continue;const d=Math.hypot(p.cx-x,p.cz-z);if(d<bd&&d<=(s.r||20)*1.6){bd=d;best=p}}return best}
+function nearestSvc(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:1831 */
 const homeOf=e=>{const b=propById(e.v.home);return b?[b.cx,b.cz]:[e.x,e.z]};
 /* ---------- what villagers want to do, by age and health ---------- */
 function civicWant(e,want,hr){const v=e.v;const st=lifeStage(e);
@@ -818,7 +780,7 @@ function actTick(dt){const a=ACT.cur;if(!a)return;const[kx,kz]=kbMove();if(Math.
 function actUI(){let q=$('#actq');if(!q){q=document.createElement('div');q.id='actq';q.innerHTML='<b></b><span></span><i><u></u></i><button aria-label="Cancel">&#10005;</button>';$('#hud').appendChild(q);q.querySelector('button').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();stopAct(false)})}
   const a=ACT.cur;q.classList.toggle('hidden',!a);if(a){q.querySelector('b').innerHTML=a.icon||'&#9679;';q.querySelector('span').textContent=a.name+(a.dur?'':' (move to stop)')}}
 /* ---------- what you can do with things (pie menu options) ---------- */
-function foodInBag(){let best=null;for(const id in inv){const it=ITEMS[id];if(it&&it.kind==='food'&&inv[id]>0&&(!best||it.food.hunger>best.food.hunger))best=it}return best}
+function foodInBag(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:2033 */
 function actionsFor(){const o=[];const ent=tgtEnt,t=tgt;
   if(ent&&ent.type==='villager'&&!ent.dead){const e=ent,v=e.v;o.name=v.name;o.icon='';
     for(const w of witnessActs(e))o.push(w);for(const f of famActs(e))o.push(f);

@@ -147,7 +147,7 @@ function campSpot(){if(PALE.camp)return PALE.camp;const h=town.hall||{cx:P.x,cz:
 function campProps(){const c=PALE.camp;if(!c||c.made)return;c.made=1;const put=(id,dx,dz)=>{const x=c.x+dx,z=c.z+dz;const g=groundY(x,z);const t=PROP_TYPES[id];if(!t)return;if(canPlaceProp(t,x,g+1,z,0)===null)addProp(id,x,g+1,z,0,{camp:1})};put('cage',0,0);put('campfire_c',3,1);put('effigy',-3,2);put('effigy',2,-3);put('effigy',-2,-3)}
 defP('cage','Bone Cage','Hidden',2,2,2,{block:true,desc:'A cage of lashed bones and sticks. People are kept here.'},[bx(-.85,0,-.85,.12,1.8,.12,K.white),bx(.85,0,-.85,.12,1.8,.12,K.white),bx(-.85,0,.85,.12,1.8,.12,K.white),bx(.85,0,.85,.12,1.8,.12,K.white),bx(0,1.8,0,1.9,.12,1.9,K.woodD),bx(0,0,0,1.9,.1,1.9,K.woodD),bx(-.5,0,-.85,.06,1.8,.06,K.woodD),bx(-.5,0,.85,.06,1.8,.06,K.woodD),bx(-.85,0,-.5,.06,1.8,.06,K.woodD),bx(.85,0,-.5,.06,1.8,.06,K.woodD),bx(-.15,0,-.85,.06,1.8,.06,K.woodD),bx(-.15,0,.85,.06,1.8,.06,K.woodD),bx(-.85,0,-.15,.06,1.8,.06,K.woodD),bx(.85,0,-.15,.06,1.8,.06,K.woodD),bx(.2,0,-.85,.06,1.8,.06,K.woodD),bx(.2,0,.85,.06,1.8,.06,K.woodD),bx(-.85,0,.2,.06,1.8,.06,K.woodD),bx(.85,0,.2,.06,1.8,.06,K.woodD),bx(.55,0,-.85,.06,1.8,.06,K.woodD),bx(.55,0,.85,.06,1.8,.06,K.woodD),bx(-.85,0,.55,.06,1.8,.06,K.woodD),bx(.85,0,.55,.06,1.8,.06,K.woodD),bx(0,1.2,.88,1.6,.08,.08,K.white),bx(0,.6,.88,1.6,.08,.08,K.white)]);PROP_TYPES.cage.parts=PROP_TYPES.cage.parts.map(q=>q.slice());defP('campfire_c','Pale Fire','Hidden',1,1,1,{block:false,light:1,emit:8,desc:'A low fire ringed with bones.'},[bx(0,0,0,.9,.15,.9,K.stoneD||K.stone),bx(0,.15,0,.4,.35,.4,K.flame,1),bx(.35,.05,.2,.2,.08,.08,K.white),bx(-.3,.05,-.25,.2,.08,.08,K.white)]);function taken(c){const v=c.v;const i=ents.indexOf(c);if(i>=0)ents.splice(i,1);const cp=campSpot();PALE.captives.push({v:Object.assign({},v,{captive:0,cur:'idle'}),day:dayCount,x:c.x,z:c.z});const kid=(v.age??30)<13;town.fear=Math.min(100,(town.fear||0)+12);for(const o of villagers()){const fam=o.v.home&&o.v.home===v.home;if(fam){o.v.mood=Math.max(0,(o.v.mood||60)-25);o.v.grief=dayCount}}
 toast('taken',v.name+(kid?', a child,':'')+' has been carried into the forest. The Pale Ones keep their captives at a camp to the '+dirTo(cp.x,cp.z)+'. You have three days.',8000);crier(v.name+' was taken by the Pale Ones. '+(kid?'The family is beside themselves.':'Their house stands empty.'));assignHomes();assignJobs()}
-function captivesDaily(){const keep=[];for(const q of PALE.captives){if(dayCount-q.day>=3){(town.deadNames=town.deadNames||[]).push(q.v.name);crier(q.v.name+' was never seen again.');toast('lost',q.v.name+' was never seen again. The family lights a candle at the window every night.',6000);for(const o of villagers())if(o.v.home&&o.v.home===q.v.home){o.v.grief=dayCount;o.v.mood=Math.max(0,(o.v.mood||60)-30)}if(q.v.name===FAM.partner)FAM.partner='';const ki=FAM.kids.indexOf(q.v.name);if(ki>=0)FAM.kids.splice(ki,1);continue}keep.push(q)}PALE.captives=keep}
+function captivesDaily(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:1185 */
 function nearCage(){const c=PALE.camp;if(!c||!PALE.captives.length)return false;return Math.hypot(P.x-(c.x+1),P.z-(c.z+1))<3.2}
 function freeCaptives(){const c=PALE.camp;const guards=ents.filter(e=>!e.dead&&(e.type==='husk'||e.type==='wanderer')&&Math.hypot(e.x-c.x,e.z-c.z)<12);if(guards.length&&Math.random()<.5){toast('cage','The cage is lashed tight, and the guards have seen you!',3000);for(const g of guards){g.prov=40;g.sm='attack';g.state='hunt'}return}
 const names=[];for(const q of PALE.captives){const y=groundY(c.x+2,c.z+2)+1;const e=spawnMob('villager',c.x+2+Math.random(),y,c.z+2+Math.random());initVillager(e,q.v);e.v.captive=0;e.v.cur='idle';addFriend(e,20);bumpFeel&&bumpFeel(e,'warm',50);names.push(e.v.name)}
@@ -209,9 +209,9 @@ const bn=i=>typeof padName71==='function'?padName71(i):(PAD.ps?PS_NAMES:XB_NAMES
 addEventListener('gamepadconnected',e=>{PAD.idx=e.gamepad.index;PAD.on=true;PAD.ps=typeof padLabelsPS71==='function'?padLabelsPS71(e.gamepad):/054c|dualsense|dualshock|playstation/i.test(e.gamepad.id);document.body.classList.add('pad');
   toast('pad',(PAD.ps?'DualSense':'Controller')+' connected. Press the touchpad'+(PAD.ps?'':' (or View)')+' any time to see what every button does.',5000);if(!PAD.guideSeen&&S.padGuideAuto!==false)setTimeout(()=>openPadGuide(true),600)});
 addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index===PAD.idx){PAD.on=false;PAD.idx=null;document.body.classList.remove('pad');padFocus(null);toast('pad','Controller disconnected. Reconnect it to keep playing.',3500);if(PAD.ownMove){inp.mx=inp.mz=0;PAD.ownMove=false}}});
-function padGet(){if(!navigator.getGamepads)return null;const all=navigator.getGamepads();if(PAD.idx!==null&&all[PAD.idx])return all[PAD.idx];for(const g of all)if(g&&g.connected){PAD.idx=g.index;if(!PAD.on){PAD.on=true;document.body.classList.add('pad')}return g}return null}
+function padGet(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:880 */
 const dz=(v,d)=>{d=d??(typeof padDeadzone71==='function'?padDeadzone71():.16);return Math.abs(v)<d?0:(v-Math.sign(v)*d)/(1-d)};
-function rumble(strong,weak,ms){const g=padGet();const a=g&&g.vibrationActuator;if(a&&a.playEffect){try{a.playEffect('dual-rumble',{duration:ms||160,strongMagnitude:strong,weakMagnitude:weak})}catch(_){}}}
+function rumble(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:908 */
 {const _dp=damagePlayer;damagePlayer=function(n,src,fx,fz){const r=_dp(n,src,fx,fz);if(PAD.on)rumble(Math.min(1,.3+n/20),.4,180);return r}}
 /* what the game is showing decides what the buttons do */
 function vis(el){if(!el)return false;if(el.classList.contains('hidden'))return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden'}
@@ -487,17 +487,7 @@ function ibFlush(L){const ext=IB.ext;let any=false;for(const k in IB.q)if(IB.q[k
   gl.useProgram(progE.p);enableAttrs(progE.a.aPos,progE.a.aNor);gl.bindBuffer(gl.ARRAY_BUFFER,cubeBuf);gl.vertexAttribPointer(progE.a.aPos,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(progE.a.aNor,3,gl.FLOAT,false,24,12)}
 /* ---------- trees: two instanced draws instead of hundreds ---------- */
 function treeTall(tr){if(tr._tv===worldVer)return tr._tall;tr._tv=worldVer;return tr._tall=treeTrunkHeight(tr)}
-function drawTreesI(far,sk,amb,fogNear,fogFar,fogCol){if(!IB.ext)return false;const F2=(far+8)*(far+8);const season=Math.floor(((Math.max(1,dayCount)-1)%32)/8);
-  for(const tr of treeCanopies){const dx=tr.x-camEx,dz=tr.z-camEz;if(dx*dx+dz*dz>F2)continue;if(!frusSphere(tr.x,tr.y+tr.h*.6,tr.z,tr.h*.6+2.2))continue;const tall=treeTall(tr);if(!tall)continue;
-    const bark=.88+tr.seed*.18;ibAdd('trunk',tr.x,tr.y,tr.z,0,1,tall,1,.34*bark,.22*bark,.115*bark,1,0,1,0);
-    if(tall<tr.h)continue;const size=.91+tr.seed*.19;
-    if(tr.pine){for(let tier=0;tier<3;tier++){const f=(1-tier*.22)*size;const sh=.86+tier*.045+(tr.seed-.5)*.12;const pp=tr.seed>.66?[.12,.30,.12]:[.15,.36,.16];ibAdd('crown',tr.x,tr.y+tr.h*.52+tier*tr.h*.17,tr.z,0,1.05*f,tr.h*.34*size,1.05*f,pp[0]*sh,pp[1]*sh,pp[2]*sh,1,0,1,0)}}
-    else{const s=tr.seed,green=.9+s*.18;const seasonal=[[.23,.43,.17],[.16,.39,.13],[.48,.30,.10],[.30,.34,.25]][season];const pal=season===2?(s<.34?[.57,.28,.10]:s<.68?[.68,.38,.12]:[.49,.36,.14]):season===3?(s<.5?[.27,.32,.25]:[.36,.34,.27]):s<.34?seasonal:[seasonal[0]+.035,seasonal[1]+.01,seasonal[2]];
-      const ws=season===3?.82:1;const L=TREE_LOBES;for(let j=0;j<4;j++){if(season===3&&j>1)continue;const q=L[j];const shade=green*(1-j*.055)*(season===3?.92:1);
-        ibAdd('crown',tr.x+q[0]*size*ws,tr.y+tr.h+q[1],tr.z+q[2]*size*ws,0,q[3]*size*ws,q[4]*size*ws,q[5]*size*ws,pal[0]*shade,pal[1]*shade,pal[2]*shade,1,0,1,0)}}}
-  const S2=(far+6)*(far+6);for(const sap of treeSaplings){const x=Math.floor(sap.x),z=Math.floor(sap.z),g=groundY(x,z),dx=sap.x-camEx,dz=sap.z-camEz;if(g<0||dx*dx+dz*dz>S2)continue;if(!frusSphere(sap.x,g+.6,sap.z,1))continue;
-    ibAdd('trunk',sap.x,g,sap.z,0,.16,.48,.16,.32,.21,.11,1,0,1,0);ibAdd('crown',sap.x,g+.52,sap.z,0,.34,.42,.34,.19,.43,.15,1,0,1,0)}
-  ibFlush({sk,amb,fogNear,fogFar,fogCol,noCull:true});return true}
+function drawTreesI(){} /* 1.10.2: replaced; the working version is at 008-combat-v104.js:718 */
 /* crown lobes, with heights relative to the top of the tree (same numbers as before) */
 const TREE_LOBES=[[0,-.8,0,1.65,1.55,1.6],[.82,-1.15,.18,1.22,1.25,1.2],[-.72,-1.25,-.22,1.25,1.2,1.25],[.05,-.25,.58,1.22,1.15,1.18]];
 /* ---------- props: one instanced draw ---------- */
@@ -542,9 +532,7 @@ function drawDeco(vis,sk,amb,fogNear,fogFar,fogCol){const pr=vProg();gl.useProgr
 /* ---------- people: off screen people are skipped, far people use lighter bodies ---------- */
 const HU_TIERS=[1,.6,.42];
 function huTier(d2){return d2<49?0:d2<256?1:2}
-function huPick(dn,age,ok,eff,tier){const base=HU.res;const want=Math.max(.3,base*HU_TIERS[tier]);HU.res=want;let ready=HU.cache.has(huKey(dn,age,ok,eff));HU.res=base;if(ready)return want;
-  for(let t=0;t<3;t++){if(t===tier)continue;const r=Math.max(.3,base*HU_TIERS[t]);HU.res=r;const has=HU.cache.has(huKey(dn,age,ok,eff));HU.res=base;if(has){if(HU.builds<2){HU.builds++;return want}return r}}
-  if(HU.builds>=2)return 0;HU.builds++;return want}
+function huPick(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:517 */
 /* Queue visible humans at their selected mesh resolution; keep the replacement behind an immutable hook host. */
 humanDraw=HH.host('humanDraw',function(e,mvf,fadeA,sunF,bl){if(S.people===false||!HU.frame)return false;const dx=e.x-camEx,dz=e.z-camEz;const d2=dx*dx+dz*dz;const R=bmOn?55:HU.lod;if(d2>R*R)return false;
   if(!frusSphere(e.x,e.y+.9,e.z,1.2))return true;

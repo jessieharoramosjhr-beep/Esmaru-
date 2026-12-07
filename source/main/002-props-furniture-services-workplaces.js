@@ -104,8 +104,8 @@ const N6=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
 const stockAdd=(id,n)=>{town.stock[id]=(town.stock[id]||0)+n;if(town.stock[id]<=0)delete town.stock[id]};
 const idxXYZ=i=>{const y=(i/(SX*SZ))|0,r=i-y*SX*SZ,z=(r/SX)|0;return[r-z*SX,y,z]};
 const gameHour=()=>(phaseOf(tod)*24+6)%24;
-function foodCount(){let n=0;for(const f of FOODS)n+=town.stock[f]||0;return n}
-function eatFromStock(){if(polOn('reserve')&&Math.random()<.2)return true;for(const f of FOODS)if(town.stock[f]>0){stockAdd(f,-1);return true}return false}
+function foodCount(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:2033 */
+function eatFromStock(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:2033 */
 /* ---- ground helpers ---- */
 const GROUNDB=new Set([GRASS,DIRT,STONE,SAND,BID.path,BID.cpath,BID.farm0,BID.farm1,BID.farm2,BID.farm3,BID.coal_ore,BID.iron_ore]);
 function groundY(x,z){if(x<0||z<0||x>=SX||z>=SZ)return-1;for(let y=Math.min(SY-1,topAny[x+z*SX]);y>=0;y--)if(GROUNDB.has(world[IDX(x,y,z)]))return y;return-1}

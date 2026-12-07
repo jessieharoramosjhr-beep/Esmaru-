@@ -258,24 +258,8 @@ function writeTreeBlocks(tr){
     }}
   }
 }
-function growPlantedTree(sap){
-  const x=Math.floor(sap.x),z=Math.floor(sap.z),g=groundY(x,z);if(g<1||g+12>=SY)return false;
-  const at=IDX(x,g+1,z);if(get(x,g+1,z)!==BID.bush)return false;
-  saplingCellSet.delete(at);setBlock(x,g+1,z,AIR);const pine=!!sap.pine,th=pine?6+((hash3(x,z,6,SEED)*4)|0):4+((hash3(x,z,6,SEED)*3)|0);
-  const tr={x:x+.5,y:g,z:z+.5,h:th,pine,seed:Number.isFinite(sap.seed)?sap.seed:hash3(x,z,7,SEED),planted:true};treeCanopies.push(tr);writeTreeBlocks(tr);return true
-}
-function plantSaplingAtTarget(){
-  if(!tgt||tgt.none){toast('saplingtarget','Aim at a patch of open ground to plant a sapling.',2000);return false}
-  let x=Math.floor(tgt.x),z=Math.floor(tgt.z),g=-1;
-  if(tgt.ny===1){g=tgt.y}else{ x=Math.floor(tgt.x+(tgt.nx||0));z=Math.floor(tgt.z+(tgt.nz||0));g=groundY(x,z)}
-  if(x<2||z<2||x>=SX-2||z>=SZ-2){toast('saplingedge','There is not enough room to plant here.',1800);return false}
-  if(g<0)g=groundY(x,z);if(g<0||g>=SY-12){toast('saplingground','Saplings need open ground with room to grow.',2000);return false}
-  const soil=get(x,g,z),above=get(x,g+1,z);
-  if(![GRASS,DIRT,SAND].includes(soil)||above!==0||roadG[x+z*SX]||lotAt[x+z*SX]>0){toast('saplingground','Plant on open grass, dirt, or sand—not roads, water, or building sites.',2400);return false}
-  if(treeSaplings.some(s=>Math.floor(s.x)===x&&Math.floor(s.z)===z)){toast('saplingalready','A sapling is already planted here.',1600);return false}
-  setBlock(x,g+1,z,BID.bush);saplingCellSet.add(IDX(x,g+1,z));const seed=hash3(x,z,dayCount+17,SEED+Math.floor(Math.random()*9999));treeSaplings.push({x:x+.5,z:z+.5,plantedDay:dayCount,pine:seed>.68,seed});
-  if(!isCreative())takeItem('sapling',1);sfx.place();toast('saplingplanted','Sapling planted. It grows after three nights; nearby trees also improve land value.',2800);return true
-}
+function growPlantedTree(){} /* 1.10.2: replaced; the working version is at 008-combat-v104.js:778 */
+function plantSaplingAtTarget(){} /* 1.10.2: replaced; the working version is at 008-combat-v104.js:773 */
 function forestSleepAdvance(){
   let changed=false;
   // The Forest-inspired rule: each sleep gives a felled tree with its base stump intact a 10% chance to regrow.

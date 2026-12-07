@@ -149,17 +149,7 @@ function piece05PartySize() {
   return 1 + (n >= 45 ? 1 : 0);
 }
 
-function piece05ShipReady() {
-  try {
-    if (typeof campaignOn70 === 'function' && !campaignOn70()) return false;
-    const p4 = piece05P4().flags || {};
-    if (p4.strangerSeen || p4.letterSeen || p4.scoutHint || p4.cureKnown || p4.strangerChoice || p4.letterChoice) return true;
-    const s = piece05Story();
-    if ((s.notoriety || 0) >= 35 || s.informant || (s.hunters && s.hunters.arrived)) return true;
-    if (typeof dayCount === 'number' && dayCount >= 4 && (p4.cureHeard || (piece05P1().flags || {}).firstNightDone)) return true;
-  } catch (e) {}
-  return false;
-}
+function piece05ShipReady() {} /* 1.10.2: replaced; the working version is at 022-piece-05b.js:204 */
 
 function piece05SickMod() {
   const d = piece05Data();

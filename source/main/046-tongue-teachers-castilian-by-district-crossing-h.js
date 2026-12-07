@@ -283,7 +283,7 @@ function cmxClass(e, cls, raised) {
 }
 
 /* ---------- making a person ---------- */
-function cmxSpot(x, z, r) { for (let k = 0; k < 14; k++) { const a = Math.random() * 6.283, d = (r || 2) * Math.random(); const X = clamp(x + Math.cos(a) * d, 4, SX - 4), Z = clamp(z + Math.sin(a) * d, 4, SZ - 4); const g = groundY(Math.floor(X), Math.floor(Z)); if (g > 0 && (typeof SEA === 'undefined' || g >= SEA)) return [X, g + 1, Z]; } return [x, groundY(Math.floor(x), Math.floor(z)) + 1, z]; }
+function cmxSpot() {} /* 1.10.2: replaced; the working version is at 048-creative-wardrobe-v120-1.js:916 */
 function cmxSpawn(mix, x, z, o) {
   o = o || {}; const seed = 'cmx:' + (typeof SEED !== 'undefined' ? SEED : 0) + ':' + dayCount + ':' + (CMX.seq = (CMX.seq || 0) + 1) + ':' + Math.random();
   const r = cmxR(seed), sex = o.sex || (mix.sex === 'f' || mix.sex === 'm' ? mix.sex : r() < .5 ? 'f' : 'm');
@@ -325,11 +325,7 @@ try {
 { const old = bbSections113; bbSections113 = function (tab) { const out = old.apply(this, arguments); try { if (isCreative() && tab === 'tools' && PROP_TYPES.cmx_spawner) out.unshift({ title: 'Creative: people', items: [{ key: 'r:cmx_spawner', t: PROP_TYPES.cmx_spawner }] }); } catch (_) {} return out; }; }
 function cmxSp(p) { const k = String(p.id); return CMX.spawners[k] || (CMX.spawners[k] = Object.assign(JSON.parse(JSON.stringify(CMX.mix || cmxMixDefault())), { on: true, made: [], last: -1 })); }
 function cmxSpAlive(S) { const set = new Set(S.made); return villagers().filter(e => e.v && !e.dead && e.v.dna && set.has(e.v.dna.uid)).length; }
-function cmxSpawnerTick() {
-  const hk = dayCount * 24 + Math.floor(gameHour()); if (hk === CMX.hourKey) return; const steps = CMX.hourKey < 0 ? 1 : Math.min(48, hk - CMX.hourKey); CMX.hourKey = hk;
-  for (const p of props) { if (p.tid !== 'cmx_spawner') continue; const S = cmxSp(p); if (!S.on) continue;
-    for (let s = 0; s < steps; s++) { if (cmxSpAlive(S) >= S.cap) break; if (S.last >= 0 && hk - S.last < S.every) break; const e = cmxSpawn(S, p.cx, p.cz, { spawner: String(p.id), r: 4 }); if (e && e.v && e.v.dna) S.made.push(e.v.dna.uid); S.last = hk; } }
-}
+function cmxSpawnerTick() {} /* 1.10.2: replaced; the working version is at 048-creative-wardrobe-v120-1.js:925 */
 HH.on('actionsFor:filter', function (a) {
   try { if (!isCreative() || !Array.isArray(a)) return a; const t = tgt;
     if (t && t.prop && t.prop.tid === 'cmx_spawner') { const p = t.prop, S = cmxSp(p); a.length = 0; a.name = 'Village spawner'; a.icon = '';
@@ -392,41 +388,12 @@ function cmxMain(e) { return cmxRaisedOf(e); }
 function cmxTalk(a, b) { const ka = (a.v.cmxT && a.v.cmxT.know) || { [CMX_G[cmxMain(a)] ? CMX_G[cmxMain(a)].tongue : 'castilian']: 100 }, kb = (b.v.cmxT && b.v.cmxT.know) || { [CMX_G[cmxMain(b)] ? CMX_G[cmxMain(b)].tongue : 'castilian']: 100 }; let best = 0; for (const t in ka) if (kb[t]) best = Math.max(best, Math.min(ka[t], kb[t])); return best / 100; }
 function cmxHeld(e) { try { return (e.v.cmx && e.v.cmx.cls === 'enslaved') || p118Held(e); } catch (_) { return false; } }
 function cmxRank(e) { const c = e.v.cmx && e.v.cmx.cls; return c && CMX_CLASS[c] && CMX_CLASS[c].rank != null ? CMX_CLASS[c].rank : 0; }
-function cmxPairOdds(a, b) {
-  const ga = cmxMain(a), gb = cmxMain(b), mixed = ga !== gb; let w = 1;
-  const [ha, hb] = [homeOf(a), homeOf(b)], d = Math.hypot(ha[0] - hb[0], ha[1] - hb[1]); w *= d < 14 ? 1.6 : d < 30 ? 1 : d < 60 ? .45 : .1;
-  try { if (wardIdAt(ha[0], ha[1]) && wardIdAt(ha[0], ha[1]) === wardIdAt(hb[0], hb[1])) w *= 1.3; } catch (_) {}
-  try { if (a.v.job && b.v.job && a.v.job.k === b.v.job.k) w *= 1.3; } catch (_) {}
-  w *= .25 + cmxTalk(a, b) * .9; /* people who cannot talk court less, and learn */
-  if (mixed) { w *= .35; const L = cmxLawAt(ha[0], ha[1]); w *= L.wed === 'banned' ? 0 : L.wed === 'rewarded' ? 1.8 : 1;
-    const settler = x => ['castilian', 'french', 'english'].includes(cmxMain(x)), nobleA = (a.v.cmx && a.v.cmx.cls === 'noble') || (b.v.cmx && b.v.cmx.cls === 'noble');
-    const other = x => !settler(x); if ((settler(a) && other(b)) || (settler(b) && other(a))) w *= L.casta === 'abolished' ? .75 : .45; if (nobleA) w *= .4;
-    if ((cmxMain(a) === 'keilan' && settler(b)) || (cmxMain(b) === 'keilan' && settler(a))) w *= .7; }
-  w *= Math.max(.25, 1 - Math.abs(cmxRank(a) - cmxRank(b)) * .22); return w;
-}
-function cmxCourtDaily() {
-  const V = villagers().filter(e => !e.dead && e.v && (e.v.age ?? 30) >= 18 && (e.v.age ?? 30) <= 55 && !e.hidden);
-  const single = V.filter(e => !cmxPartnerOf(e) && !e.v.spouse); if (single.length < 2) return;
-  const settled = e => !(e.v.castId112 && campaignOn70()) && dayCount - ((e.v.cmx && e.v.cmx.made) ?? (CMX.startDay ?? 1)) >= 6; /* newcomers settle in first; the story's own cast keep their canon */
-  for (const a of single) { if (cmxPartnerOf(a) || !settled(a) || Math.random() > .035) continue; let best = null, bw = 0;
-    for (const b of single) { if (b === a || cmxPartnerOf(b) || !settled(b) || sexOf(b) === sexOf(a) && Math.random() > .12) continue; const w = cmxPairOdds(a, b) * (.5 + Math.random()); if (w > bw) { bw = w; best = b; } }
-    if (!best || bw < .35) continue; const held = cmxHeld(a) !== cmxHeld(best);
-    /* canon: a holder and someone held is never courting. Where slavery stands it happens anyway, as coercion, and the book says nothing */
-    if (held) { const h = cmxHeld(a) ? best : a, q = h === a ? best : a; let slavery = true; try { const C = CITY112.eng; slavery = !C || C.laws().slavery !== 'abolished'; } catch (_) {} const L = cmxLawAt(homeOf(q)[0], homeOf(q)[1]);
-      if (!slavery || L.free || (CMX.sw && CMX.sw.coercion === false) || sexOf(h) === sexOf(q)) continue;
-      q.v.cmxHeldBy = h.v.dna.uid; h.v.cmxHolds = q.v.dna.uid; cmxLog('coercion', h.v.name + ' holds ' + q.v.name + '. What happens in that house is not courting, and nobody will call it anything.'); continue; }
-    a.v.cmxPartner = best.v.dna.uid; best.v.cmxPartner = a.v.dna.uid; try { a.v.partner66 = uid68(best); best.v.partner66 = uid68(a); } catch (_) {}
-    CMX.couples++; const mixed = cmxMain(a) !== cmxMain(best);
-    cmxLog('couple', mixed ? a.v.name + ' (' + CMX_G[cmxMain(a)].n + ') and ' + best.v.name + ' (' + CMX_G[cmxMain(best)].n + ') are courting, and the town has opinions.' : a.v.name + ' and ' + best.v.name + ' are courting.'); }
-  /* couples have children: about one a year between 18 and 42 */
-  const yr = typeof yearsPerDay === 'number' ? yearsPerDay : .125;
-  for (const f of V) { if (sexOf(f) !== 'f' || (f.v.age ?? 30) > 42 || f.v.pendingBirth64) continue; const m = cmxPartnerOf(f); if (m && sexOf(m) === 'm' && !m.dead) { if (Math.random() < yr * .4) cmxChild(f, m, { quiet: true }); continue; }
-    if (f.v.cmxHeldBy) { const h = villagers().find(q => q.v.dna && q.v.dna.uid === f.v.cmxHeldBy && !q.dead); if (h && sexOf(h) === 'm' && cmxHeld(f) && Math.random() < yr * .5) cmxChild(f, h, { quiet: true, coerced: true }); } }
-}
+function cmxPairOdds() {} /* 1.10.2: replaced; the working version is at 047-creative-v120.js:123 */
+function cmxCourtDaily() {} /* 1.10.2: replaced; the working version is at 047-creative-v120.js:135 */
 
 /* ---------- new communities: mixed children who come of age together become a people ---------- */
 const CMX_KNOWN_COMM = [[['keilan', 'castilian'], 'keistila'], [['keilan', 'ndasaro'], 'nasi'], [['keilan', 'talowe'], 'nasi'], [['keilan', 'hirombe'], 'nasi'], [['keilan', 'bigbaka'], 'nasi'], [['castilian', 'ndasaro'], 'ladino'], [['castilian', 'talowe'], 'ladino'], [['castilian', 'hirombe'], 'ladino'], [['castilian', 'bigbaka'], 'ladino'], [['keistila', 'ndasaro'], 'meiskeila'], [['keistila', 'bigbaka'], 'meiskeila'], [['ndasaro', 'talowe'], 'bigbaka'], [['ndasaro', 'hirombe'], 'bigbaka'], [['talowe', 'hirombe'], 'bigbaka']];
-function cmxCommName(a, b) { const s = k => (CMX_G[k] ? CMX_G[k].n : k).replace(/[^A-Za-zÁÉÍÓÚáéíóú]/g, ''); const x = s(a).slice(0, 3), y = s(b).slice(-4).toLowerCase(); return x + y; }
+function cmxCommName() {} /* 1.10.2: replaced; the working version is at 047-creative-v120.js:167 */
 function cmxCommDaily() {
   const by = {}; for (const e of villagers()) { if (e.dead || !e.v.cmx || !e.v.cmx.born120 || (e.v.age ?? 0) < 16) continue; const top = cmxTop(e.v.cmx.anc).slice(0, 2); if (top.length < 2 || e.v.cmx.anc[top[1]] < .2) continue;
     const key = top.slice().sort().join('+'); (by[key] ||= []).push(e); }
@@ -510,7 +477,7 @@ const CMX_BELIEFS = {
   tongues: { n: 'Every tongue is holy', d: 'They learn tongues faster and keep banned ones alive.' },
   freedom: { n: 'No one owns another', d: 'Followers who hold people free them. The held who follow run.' }
 };
-function cmxFaithOf(e) { if (e.v.cmx && e.v.cmx.faith) return e.v.cmx.faith; const r = cmxRaisedOf(e); return ['castilian', 'french', 'english', 'keistila', 'ladino'].includes(r) ? 'church' : r === 'keilan' || r === 'nasi' || r === 'meiskeila' ? 'keilan' : 'own'; }
+function cmxFaithOf() {} /* 1.10.2: replaced; the working version is at 047-creative-v120.js:341 */
 const CMX_FAITH0 = { church: 'The Church', keilan: 'The Keilan way', own: 'Their own gods' };
 function cmxFaithName(k) { return CMX_FAITH0[k] || (CMX.faiths && CMX.faiths[k] ? CMX.faiths[k].name : k); }
 function cmxNewFaith(o) { CMX.faiths ||= {}; const id = 'f' + (Object.keys(CMX.faiths).length + 1); CMX.faiths[id] = Object.assign({ id, name: 'The New Way', mark: '✶', col: '#c9a24f', beliefs: ['feast'], holy: 7, roots: [], prophet: null, made: dayCount, shrines: [] }, o || {}); cmxLog('faith', 'A new faith is spoken of: ' + CMX.faiths[id].name + '.'); CMX.goalsDone = Object.assign(CMX.goalsDone || {}, { newWay: dayCount }); return CMX.faiths[id]; }
@@ -590,16 +557,7 @@ function cmxRaidTick(dt) { for (const e of ents) { if (!e.raid120 || e.dead) con
 /* ---------- time: skip days, or jump years ---------- */
 function cmxSkipDays(n, done) { let i = 0; inMenu = false; paused = false; hideScreen(); toast('cmx', 'Skipping ' + n + ' day' + (n > 1 ? 's' : '') + '…', 2000);
   const step = () => { if (i++ >= n) { cmxLog('time', n + ' day' + (n > 1 ? 's' : '') + ' passed.'); toast('cmx', 'Day ' + dayCount + '.', 2400); if (done) done(); return; } dayCount++; tod = .02; try { for (let k = 0; k < 6; k++) { vibeTick(1 / 30); tick(1 / 30); } } catch (err) { cmxErr('skip', err); } cmxDaily(true); setTimeout(step, 30); }; step(); }
-function cmxJumpYears(Y) {
-  const ypd = typeof yearsPerDay === 'number' ? yearsPerDay : .125, days = Math.round(Y / ypd); let deaths = 0, births = 0;
-  for (let y = 0; y < Y; y++) { for (const e of villagers().slice()) { if (e.dead || !e.v) continue; e.v.age = (e.v.age ?? 20) + 1; const a = e.v.age, p = a > 80 ? .3 : a > 70 ? .12 : a > 60 ? .05 : a > 45 ? .012 : .004;
-      if (Math.random() < p) { deaths++; cmxLog('death', e.v.name + ' died, aged ' + Math.floor(a) + '.'); try { e.dead = true; const i = ents.indexOf(e); if (i >= 0) ents.splice(i, 1); (CEM63 && CEM63.graves || []).push && CEM63.graves.push({ name: e.v.name, day: dayCount, age: a }); } catch (_) {} } }
-    const b0 = CMX.born; for (let k = 0; k < Math.round(1 / ypd); k++) { dayCount++; if (cmxSw().mixing) cmxCourtDaily(); cmxLawDaily(); } cmxCommDaily(); cmxFaithDaily(); births += CMX.born - b0;
-    for (const k of villagers()) if (k.v.cmx && k.v.cmx.born120 && (k.v.age ?? 0) < 1 && k.v.cmx.bornDay < dayCount - 2) k.v.age = Math.max(k.v.age ?? 0, (dayCount - k.v.cmx.bornDay) * ypd);
-    FAM.age = (FAM.age || 20) + 1; }
-  tod = .1; try { assignHomes(); assignJobs(); } catch (_) {}
-  cmxLog('time', Y + ' year' + (Y > 1 ? 's' : '') + ' passed: ' + births + ' born, ' + deaths + ' died. ' + villagers().filter(e => !e.dead).length + ' living.'); toast('cmx', Y + ' years on. ' + births + ' born, ' + deaths + ' died.', 5000); cmxHit('jump');
-}
+function cmxJumpYears() {} /* 1.10.2: replaced; the working version is at 047-creative-v120.js:179 */
 
 /* ---------- possess anyone; the life you leave goes on ---------- */
 function cmxPossess(e) {
@@ -693,21 +651,7 @@ function cmxPeopleHub() { const M = CMX.mix || (CMX.mix = cmxMixDefault());
     '<p class="small">Current mix: ' + cmxH(cmxMixText(M)) + '</p><h3>Spawners on the island</h3>' + (props.filter(p => p.tid === 'cmx_spawner').map(p => { const S = cmxSp(p); return '<div class="row"><span class="lab">' + cmxH(cmxMixText(S)) + ' · ' + cmxSpAlive(S) + '/' + S.cap + '</span>' + cx('Settings', () => cmxMixPanel(S, 'Village spawner', cmxPeopleHub, p)) + cx('Go there', () => { P.x = p.cx + 2; P.z = p.cz + 2; P.y = groundY(Math.floor(P.x), Math.floor(P.z)) + 1.1; closePanel(); }) + '</div>'; }).join('') || '<p class="small">None yet.</p>'), cmxBack); }
 function cmxMixText(M) { const s = Object.entries(M.shares || {}).filter(([, v]) => v > 0); const t = s.reduce((a, [, v]) => a + v, 0) || 1; return s.map(([k, v]) => Math.round(v / t * 100) + '% ' + (CMX_G[k] ? CMX_G[k].n : k)).join(' · ') + (M.raised && M.raised !== 'auto' ? ', raised ' + (CMX_G[M.raised] || { n: M.raised }).n : '') + (M.cls && M.cls !== 'auto' ? ', ' + CMX_CLASS[M.cls].n.toLowerCase() : ''); }
 function cmxGroupKeys() { return CMX_ORDER.concat(Object.keys(CMX_G).filter(k => !CMX_ORDER.includes(k))); }
-function cmxMixPanel(M, title, back, prop) {
-  const again = () => cmxMixPanel(M, title, back, prop); const G = cmxGroupKeys(); const sh = M.shares, tot = Object.values(sh).reduce((a, v) => a + (v > 0 ? v : 0), 0) || 1;
-  cmxRender(title, () => {
-    let h = '<h3>Ancestry shares</h3><p class="small">Up to every people at once. The game builds 8 great-grandparents to match, then breeds down so looks really come from them.</p>';
-    h += '<div class="grid2">'; for (const k of G) { const v = sh[k] || 0; h += '<div class="row"><span class="lab" style="min-width:7.5rem">' + cmxH(CMX_G[k].n) + ' · ' + Math.round(v / tot * 100) + '%</span>' + cx('−', () => { sh[k] = Math.max(0, v - 10); if (!sh[k]) delete sh[k]; again(); }) + cx('+', () => { sh[k] = v + 10; again(); }) + cx('Only', () => { for (const q in sh) delete sh[q]; sh[k] = 100; again(); }) + '</div>'; } h += '</div>';
-    h += '<h3>Family tree (optional)</h3><p class="small">Set any parent, grandparent or great-grandparent by hand. Empty slots follow the shares.</p>' + cmxTreeEditor(M, again);
-    h += '<h3>Raised in</h3><div class="row">' + [['auto', 'From the family']].concat(G.map(k => [k, CMX_G[k].n])).map(([k, n]) => cx(cmxH(n), () => { M.raised = k; again(); }, M.raised === k)).join('') + '</div><p class="small">Blood sets the looks. Where they were raised sets their first tongue, faith and dress; the law can still ban or force those.</p>';
-    h += '<h3>Class</h3><div class="row">' + Object.entries(CMX_CLASS).map(([k, c]) => cx(cmxH(c.n), () => { M.cls = k; again(); }, M.cls === k)).join('') + '</div>';
-    h += '<h3>Who</h3><div class="row"><span class="lab">Sex</span>' + [['any', 'Any'], ['f', 'Women'], ['m', 'Men']].map(([k, n]) => cx(n, () => { M.sex = k; again(); }, M.sex === k)).join('') + '</div>';
-    h += '<div class="row"><span class="lab">Age ' + M.age[0] + '–' + M.age[1] + '</span>' + cx('Younger', () => { M.age = [Math.max(16, M.age[0] - 5), Math.max(18, M.age[1] - 5)]; again(); }) + cx('Older', () => { M.age = [Math.min(70, M.age[0] + 5), Math.min(85, M.age[1] + 5)]; again(); }) + cx('Children instead', () => { M.kids = !M.kids; again(); }, M.kids) + '</div>';
-    h += '<div class="row"><span class="lab">The Pale</span>' + [['none', 'Human'], ['some', 'Some hybrids'], ['hybrid', 'All hybrids'], ['pale', 'Pale Ones']].map(([k, n]) => cx(n, () => { M.pale = k; again(); }, M.pale === k)).join('') + '</div>';
-    if (prop) { h += '<h3>This spawner</h3><div class="row"><span class="lab">One every ' + M.every + ' h, up to ' + M.cap + '</span>' + cx('Faster', () => { M.every = Math.max(1, M.every - 1); again(); }) + cx('Slower', () => { M.every = Math.min(48, M.every + 1); again(); }) + cx('Cap −', () => { M.cap = Math.max(1, M.cap - 2); again(); }) + cx('Cap +', () => { M.cap = Math.min(200, M.cap + 2); again(); }) + cx(M.on ? 'Spawning: on' : 'Spawning: off', () => { M.on = !M.on; again(); }, M.on) + '</div>'; }
-    h += '<div class="row">' + cx('Preview one', () => { const t = cmxTree(M, 'preview' + Math.random()); toast('cmx', cmxAncText(t.anc) + ' · raised ' + ((CMX_G[M.raised !== 'auto' ? M.raised : cmxRaisedAuto(t)] || {}).n || ''), 4200); }) + cx('Spawn one now', () => { closePanel(); const [x, z] = prop ? [prop.cx, prop.cz] : cmxAim(3); const e = cmxSpawn(M, x, z, prop ? { spawner: String(prop.id), r: 4 } : {}); if (prop && e && e.v && e.v.dna) M.made.push(e.v.dna.uid); }) + cx('Copy to the spawn item', () => { CMX.mix = Object.assign(JSON.parse(JSON.stringify(M)), { made: undefined }); toast('cmx', 'The spawn item uses this mix now.', 2000); }) + '</div>';
-    return h; }, back);
-}
+function cmxMixPanel() {} /* 1.10.2: replaced; the working version is at 048-creative-wardrobe-v120-1.js:887 */
 function cmxTreeEditor(M, again) {
   const T = M.tree || (M.tree = { p: [null, null], gp: [null, null, null, null], ggp: Array(8).fill(null) }); const G = cmxGroupKeys();
   const cyc = (arr, i) => () => { const cur = arr[i], j = cur == null ? 0 : G.indexOf(cur) + 1; arr[i] = j >= G.length ? null : G[j]; again(); };
@@ -754,18 +698,7 @@ function cmxPersonPanel(e, back) {
 /* ---------- maps ---------- */
 const CMX_COL = { keilan: '#c8743a', castilian: '#c9a24f', french: '#6f8fd0', english: '#c85a6a', ndasaro: '#5aa070', talowe: '#8a6ac8', hirombe: '#3aa0a8', bigbaka: '#e0c060', keistila: '#d89a50', nasi: '#a06a3a', ladino: '#b0b0b0', meiskeila: '#c87aa0' };
 function cmxColOf(k, i) { return CMX_COL[k] || (CMX.cultures && CMX.cultures[k] && CMX.cultures[k].col) || (CMX.faiths && CMX.faiths[k] && CMX.faiths[k].col) || ['#9ad', '#d9a', '#ad9', '#da9', '#9da', '#a9d'][i % 6]; }
-function cmxMapPanel(layer) {
-  cmxRender('Maps', () => '<div class="row">' + [['culture', 'Peoples'], ['tongue', 'First tongues'], ['faith', 'Faiths'], ['mood', 'Mood & unrest'], ['danger', 'Danger: the Pale and the held']].map(([k, n]) => cx(n, () => cmxMapPanel(k), layer === k)).join('') + '</div><canvas id="cmxMapCv" width="512" height="512"></canvas><p class="small" id="cmxMapKey"></p>', cmxBack);
-  try { const cv = document.getElementById('cmxMapCv'), g = cv.getContext('2d'); try { const T = map8Terrain(); g.drawImage(T, 0, 0, 512, 512); } catch (_) { g.fillStyle = '#2a2418'; g.fillRect(0, 0, 512, 512); } g.fillStyle = '#0006'; g.fillRect(0, 0, 512, 512);
-    const sx = 512 / SX, sz = 512 / SZ, key = {}, keys = []; const val = e => layer === 'culture' ? cmxRaisedOf(e) : layer === 'tongue' ? (e.v.cmxT ? e.v.cmxT.first : 'castilian') : layer === 'faith' ? cmxFaithOf(e) : null;
-    for (const e of ents) { if (e.dead) continue; let col = null;
-      if (e.type === 'villager' && e.v) { if (layer === 'mood') { const m = e.v.mood ?? 60; col = m < 30 ? '#e04030' : m < 50 ? '#e0a030' : '#60c060'; } else if (layer === 'danger') col = e.v.hybrid120 ? '#d0d0ff' : cmxHeld(e) ? '#e0a030' : null; else { const k = val(e); if (!(k in key)) { key[k] = keys.length; keys.push(k); } col = cmxColOf(k, key[k]); } }
-      else if (layer === 'danger' && ['wanderer', 'husk', 'burster'].includes(e.type)) col = '#ffffff';
-      if (col) { g.fillStyle = col; g.beginPath(); g.arc(e.x * sx, e.z * sz, layer === 'danger' && e.type !== 'villager' ? 5 : 3.2, 0, 6.283); g.fill(); } }
-    g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(P.x * sx, P.z * sz, 6, 0, 6.283); g.stroke();
-    const K = document.getElementById('cmxMapKey'); if (K) K.innerHTML = layer === 'mood' ? 'Green content · amber unhappy · red miserable (riots when a ward stays red, if Unrest is on).' : layer === 'danger' ? 'White: Pale Ones · pale blue: hybrids · amber: people held.' : keys.map((k, i) => '<span style="color:' + cmxColOf(k, i) + '">●</span> ' + cmxH(layer === 'tongue' ? (CMX_TONGUE[k] || k) : layer === 'faith' ? cmxFaithName(k) : (CMX_G[k] || { n: k }).n)).join(' · ') + ' · ○ you';
-  } catch (err) { cmxErr('map', err); }
-}
+function cmxMapPanel() {} /* 1.10.2: replaced; the working version is at 047-creative-v120.js:673 */
 function cmxChronicle(page) { const L = CMX.log.slice().reverse(), per = 25; cmxRender('Chronicle', () => '<div class="log">' + (L.slice(page * per, page * per + per).map(q => '<p><b>Day ' + q.d + '</b> · ' + cmxH(q.t) + '</p>').join('') || '<p>Nothing written yet.</p>') + '</div><div class="row">' + (page > 0 ? cx('Newer', () => cmxChronicle(page - 1)) : '') + ((page + 1) * per < L.length ? cx('Older', () => cmxChronicle(page + 1)) : '') + '</div>', cmxBack); }
 
 /* ---------- faith and culture designer ---------- */
