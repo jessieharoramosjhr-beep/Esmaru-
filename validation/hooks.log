@@ -1,0 +1,1 @@
+PASS: public API, 0–24 arguments, 20 differential chain cases, capture barriers, exceptions and discarded returns.

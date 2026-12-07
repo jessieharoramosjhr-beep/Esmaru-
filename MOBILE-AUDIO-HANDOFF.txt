@@ -1,0 +1,25 @@
+Esmaru 1.10 · mobile runtime audio handoff
+
+This archive contains game-ready audio assets. Merge its esmaru/ folder with the
+code package at the same root. Existing URLs and recording IDs are unchanged.
+No executable game code or listening page is bundled here.
+
+Main score: AAC-LC, 96 kbps, 32 kHz. Pause: 128 kbps, 44.1 kHz.
+Existing compact recordings, the 30-second aftermath cues and ambience retain
+their current encoding. Channel count, arrangements and playback order remain.
+These are lossy encodings of the shipped recordings, not new mixes or masters.
+Keep the original-quality sources for future music production.
+
+The current audio manifest contains updated hashes and per-track encoding data.
+The existing 1.10 player does not enforce the inline JavaScript hash fields;
+drop-in playback uses the same URLs. When integrating a release, regenerate
+soundtrack/recorded-manifest.js from audio/music/current/manifest.json and update
+the release's audio validation list. Bump the game's service-worker/cache build
+or its audio URLs so an installed PWA does not continue using cached originals.
+The mobile archive does not change the playable site's cache automatically.
+
+This reduces transfer/storage size. The phone player already decodes one
+24-kHz mono track at a time; no new device-FPS improvement is claimed.
+
+If forwarding limits block the full ZIP, send every small runtime-audio ZIP part.
+Each is a normal ZIP and extracts into the same esmaru/game/audio/ root.

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    "A new Creative world is the single natural empty sandbox, without the retired scenario dispatch",
+    "Controller Menu starts the complete current pause track through one recorded player",
+    "Controller can enter the Build Book without refetching or decoding the same pause music",
+    "Music level zero stops the current menu source without an old decoder or gain hook",
+    "Controller B exits the Build Book and releases the pause track safely",
+    "openCreativeGuide64 shows current instructions and supports controller Back",
+    "openSurvivalGuide66 shows current instructions and supports controller Back",
+    "openCampaignGuide71 shows current instructions and supports controller Back",
+    "Backgrounding cancels recorded menu playback and releases its decoded buffer"
+  ],
+  "sourceHash": "c2d648587d6094482f6157b9301c084b03c15f7a0ac142510b360fc9aaa2c092"
+}

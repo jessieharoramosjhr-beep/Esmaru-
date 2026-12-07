@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "text": "An actual local food shortage creates a neighbourhood request after the first settlement chapter",
+      "detail": {
+        "group": "colony",
+        "population": 21
+      }
+    },
+    {
+      "text": "Controller support spends four actual bag portions and adds them to the common meal"
+    },
+    {
+      "text": "The election records one ballot per actual eligible adult, and player support does not create food or force a winner",
+      "detail": {
+        "winner": "Samuel",
+        "tally": {
+          "156751": 0,
+          "198747": 18,
+          "620910": 1
+        }
+      }
+    },
+    {
+      "text": "Rejecting the elected assembly records the decision and makes free neighbours refuse new voluntary building work"
+    },
+    {
+      "text": "Neighbours actually walk to their common meal; only arrived residents get a recorded portion",
+      "detail": {
+        "served": 5,
+        "foodBefore": 4,
+        "foodAfter": 0
+      }
+    },
+    {
+      "text": "Cancelling an actual hand delivery spends no food and cannot falsely serve an injured resident"
+    },
+    {
+      "text": "A physical handover consumes exactly one real portion for the injured resident"
+    },
+    {
+      "text": "The full food request resolves only after actual communal meals or hand deliveries reach every current member; the refusal then ends",
+      "detail": {
+        "handDeliveries": 15
+      }
+    },
+    {
+      "text": "Controller Creative switching pauses community deadlines and retains the actual election"
+    },
+    {
+      "text": "Controller B cancels work without granting its reward and hands the stick back to walking"
+    },
+    {
+      "text": "A missing restraint target clears its transient lock without spending rope"
+    },
+    {
+      "text": "Actual Continue retains votes, elected spokesperson, portions and community memory"
+    }
+  ],
+  "sourceHash": "c2d648587d6094482f6157b9301c084b03c15f7a0ac142510b360fc9aaa2c092"
+}

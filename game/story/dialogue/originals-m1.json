@@ -1,0 +1,3690 @@
+{
+ "version": 1,
+ "author": "Claude B",
+ "schema": "docs/story/DIALOGUE-SCHEMA.md",
+ "status": "proposed scripts for Jessie review; structure for A to bind",
+ "routeNote": "These are First Light introductions and land hearings (M1). Dark Path first meetings happen as takings and hostage scenes, authored separately.",
+ "tokens": {
+  "{name}": "the missing or dead person’s settler name"
+ },
+ "scenes": [
+  {
+   "sceneId": "intro.willa-reed",
+   "actorId": "orig.willa-reed",
+   "kind": "intro",
+   "chapter": 1,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.willa-reed",
+     "text": "You brought eight mouths, one chest and a paper. Tell me which of those is going to feed us.",
+     "gesture": "resolve"
+    },
+    {
+     "speaker": "orig.willa-reed",
+     "text": "Nera meisilma aatha.",
+     "gesture": "count",
+     "keilanPhrase": "fifteen"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "willa.intro.honest",
+     "slot": "top",
+     "intent": "admit the charter is wrong",
+     "text": "The paper says this place is empty. I can see it isn’t.",
+     "response": [
+      {
+       "speaker": "orig.willa-reed",
+       "text": "Then you read better than whoever wrote it. Keep reading. The door is the next word."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.willa-reed": 5
+      },
+      "learn": [
+       "f.willa.fifteen"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "willa.intro.useful",
+     "slot": "left",
+     "intent": "offer the supplies",
+     "text": "The chest is food and tools. Tell me who needs them first.",
+     "response": [
+      {
+       "speaker": "orig.willa-reed",
+       "text": "Lina, for cloth. Amara, for the table. Me, last. Bring it before dark, not after."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.willa-reed": 3
+      },
+      "promise": [
+       "p.willa.beforeDark"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "willa.intro.charter",
+     "slot": "right",
+     "intent": "assert the charter",
+     "text": "The charter makes me steward here. I’ll decide who needs what.",
+     "response": [
+      {
+       "speaker": "orig.willa-reed",
+       "text": "Steward. A word for a man who keeps someone else’s house. Whose house do you think this is?",
+       "gesture": "guarded"
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.willa-reed": -8
+      },
+      "grievance": {
+       "orig.willa-reed": 5
+      },
+      "standing": {
+       "settlers": 2
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "willa.intro.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Not now.",
+     "response": [
+      {
+       "speaker": "orig.willa-reed",
+       "text": "Then not now. The light goes at the same time either way."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "free"
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "land.willa-reed",
+   "actorId": "orig.willa-reed",
+   "kind": "land",
+   "chapter": 2,
+   "route": "firstLight",
+   "conditions": {
+    "quest": "land hearing open",
+    "chapterMin": 2
+   },
+   "lines": [
+    {
+     "speaker": "orig.willa-reed",
+     "text": "You want to put a settler door where I can see it from mine."
+    },
+    {
+     "speaker": "orig.willa-reed",
+     "text": "At night a door is a promise. Whose promise will that one be?",
+     "gesture": "resolve"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "willa.land.terms",
+     "slot": "top",
+     "intent": "accept her condition",
+     "text": "Their door stays shut after dusk. I’ll answer for it.",
+     "response": [
+      {
+       "speaker": "orig.willa-reed",
+       "text": "Then you answer for it. If it opens at night, I come to you, not to them."
+      }
+     ],
+     "effects": {
+      "land": {
+       "house0.yard": "agree"
+      },
+      "promise": [
+       "p.willa.shutAfterDusk"
+      ],
+      "regard": {
+       "orig.willa-reed": 4
+      }
+     },
+     "exit": "close",
+     "callbacks": [
+      {
+       "when": "p.willa.shutAfterDusk broken",
+       "line": "It opened. I heard it. You said you would answer, so answer."
+      }
+     ]
+    },
+    {
+     "choiceId": "willa.land.trade",
+     "slot": "left",
+     "intent": "pay for consent",
+     "text": "Lamp oil for your door every night this year, from our stores.",
+     "response": [
+      {
+       "speaker": "orig.willa-reed",
+       "text": "Light I can use. It is not the same as agreement. Take it to Soren. I will not stand against it."
+      }
+     ],
+     "effects": {
+      "land": {
+       "house0.yard": "notOpposed"
+      },
+      "promise": [
+       "p.willa.oil"
+      ],
+      "cost": {
+       "oil": "daily"
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "willa.land.charter",
+     "slot": "right",
+     "intent": "take it by the charter",
+     "text": "The charter gives me the land. I’m telling you as a courtesy.",
+     "response": [
+      {
+       "speaker": "orig.willa-reed",
+       "text": "Then I will answer as a courtesy. No.",
+       "gesture": "guarded"
+      }
+     ],
+     "effects": {
+      "land": {
+       "house0.yard": "refuse"
+      },
+      "grievance": {
+       "orig.willa-reed": 15
+      },
+      "darkPath": {
+       "land": {
+        "house0.yard": "taken"
+       }
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "willa.land.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "I’ll think about it.",
+     "response": [
+      {
+       "speaker": "orig.willa-reed",
+       "text": "The yard will be here. So will I."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "Not offered again until the circumstance changes: trust band rises, a promise to this person is kept, or the request itself changes."
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "intro.ivo-reed",
+   "actorId": "orig.ivo-reed",
+   "kind": "intro",
+   "chapter": 1,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.ivo-reed",
+     "text": "Your boots. Show me the bottom of them.",
+     "gesture": "resolve"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "ivo.intro.honest",
+     "slot": "top",
+     "intent": "let him look",
+     "text": "Lift a boot and let him look.",
+     "response": [
+      {
+       "speaker": "orig.ivo-reed",
+       "text": "Nailed. Castilian. I will know you in the dark now."
+      },
+      {
+       "speaker": "orig.ivo-reed",
+       "text": "That is not a kindness. It is so I do not hit you."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.ivo-reed": 5
+      },
+      "learn": [
+       "f.ivo.boots"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "ivo.intro.useful",
+     "slot": "left",
+     "intent": "ask to learn",
+     "text": "Teach me what you’re reading.",
+     "response": [
+      {
+       "speaker": "orig.ivo-reed",
+       "text": "Later. First you learn to stand still. Most people who die here were walking."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.ivo-reed": 3
+      },
+      "opens": [
+       "lessons.ivo"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "ivo.intro.charter",
+     "slot": "right",
+     "intent": "refuse inspection",
+     "text": "I’m not here to be inspected.",
+     "response": [
+      {
+       "speaker": "orig.ivo-reed",
+       "text": "Then walk where I cannot see you, and see how long that lasts."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.ivo-reed": -5
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "ivo.intro.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Walk on.",
+     "response": [
+      {
+       "speaker": "orig.ivo-reed",
+       "text": "Walk on. I will know which way you went."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "free"
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "land.ivo-reed",
+   "actorId": "orig.ivo-reed",
+   "kind": "land",
+   "chapter": 2,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.ivo-reed",
+     "text": "That line you staked cuts my route to the east treeline."
+    },
+    {
+     "speaker": "orig.ivo-reed",
+     "text": "If I cannot walk it, I cannot see what walks it.",
+     "gesture": "resolve"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "ivo.land.terms",
+     "slot": "top",
+     "intent": "leave a gate he holds",
+     "text": "Leave a gap and a gate. You keep the key.",
+     "response": [
+      {
+       "speaker": "orig.ivo-reed",
+       "text": "A gate I hold. Fine. Your people do not open it after dark, whatever they hear. Whatever it sounds like."
+      }
+     ],
+     "effects": {
+      "land": {
+       "east.palisade": "agree"
+      },
+      "promise": [
+       "p.ivo.gate"
+      ],
+      "regard": {
+       "orig.ivo-reed": 4
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "ivo.land.trade",
+     "slot": "left",
+     "intent": "share the watch",
+     "text": "Put my people on the route with you. Arkaitz first.",
+     "response": [
+      {
+       "speaker": "orig.ivo-reed",
+       "text": "Arkaitz walks like a man counting his pay. Bring him. I will teach him quiet or send him back."
+      }
+     ],
+     "effects": {
+      "land": {
+       "east.palisade": "agree"
+      },
+      "promise": [
+       "p.ivo.jointWatch"
+      ],
+      "opens": [
+       "q.ivo.footsteps"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "ivo.land.charter",
+     "slot": "right",
+     "intent": "put the line anyway",
+     "text": "The line goes where I put it.",
+     "response": [
+      {
+       "speaker": "orig.ivo-reed",
+       "text": "Then you will learn the east treeline from the inside. At night."
+      }
+     ],
+     "effects": {
+      "land": {
+       "east.palisade": "refuse"
+      },
+      "grievance": {
+       "orig.ivo-reed": 15
+      },
+      "threat": {
+       "pale": 3
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "ivo.land.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "We’ll talk again.",
+     "response": [
+      {
+       "speaker": "orig.ivo-reed",
+       "text": "At dusk. On the route. Not here."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "Not offered again until the circumstance changes: trust band rises, a promise to this person is kept, or the request itself changes."
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "intro.toma-fen",
+   "actorId": "orig.toma-fen",
+   "kind": "intro",
+   "chapter": 1,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.toma-fen",
+     "text": "Mind the shelf. Those are still soft.",
+     "gesture": "count"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "toma.intro.honest",
+     "slot": "top",
+     "intent": "ask about the glaze",
+     "text": "Whose glaze is the green-brown?",
+     "response": [
+      {
+       "speaker": "orig.toma-fen",
+       "text": "My father’s mix. I am still getting it wrong.",
+       "gesture": "listen"
+      },
+      {
+       "speaker": "orig.toma-fen",
+       "text": "Pick up the plain one if you want to help. Not that one."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.toma-fen": 4
+      },
+      "learn": [
+       "f.toma.glaze"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "toma.intro.useful",
+     "slot": "left",
+     "intent": "offer trade",
+     "text": "We need bowls. We can pay.",
+     "response": [
+      {
+       "speaker": "orig.toma-fen",
+       "text": "Pay in wood. Coin does not fire a kiln."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.toma-fen": 3
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "toma.intro.charter",
+     "slot": "right",
+     "intent": "belittle the work",
+     "text": "Pots. Is that what passes for work here?",
+     "response": [
+      {
+       "speaker": "orig.toma-fen",
+       "text": "Everything you eat out of tonight, I made. Eat out of your hands, then."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.toma-fen": -6
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "toma.intro.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "I’ll let you work.",
+     "response": [
+      {
+       "speaker": "orig.toma-fen",
+       "text": "Good. Most people don’t."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "free"
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "land.toma-fen",
+   "actorId": "orig.toma-fen",
+   "kind": "land",
+   "chapter": 2,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.toma-fen",
+     "text": "You want the stream bank for your houses."
+    },
+    {
+     "speaker": "orig.toma-fen",
+     "text": "My clay is in that bank. So was my father’s.",
+     "gesture": "count"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "toma.land.terms",
+     "slot": "top",
+     "intent": "build above the clay",
+     "text": "Build above the clay. Your pit stays open.",
+     "response": [
+      {
+       "speaker": "orig.toma-fen",
+       "text": "Above it. And nobody digs there for their own walls. Clay remembers who takes it."
+      }
+     ],
+     "effects": {
+      "land": {
+       "stream.bank": "agree"
+      },
+      "promise": [
+       "p.toma.pit"
+      ],
+      "regard": {
+       "orig.toma-fen": 4
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "toma.land.trade",
+     "slot": "left",
+     "intent": "pay in wood",
+     "text": "A share of every tree we fell goes to your kiln.",
+     "response": [
+      {
+       "speaker": "orig.toma-fen",
+       "text": "Then we are partners in smoke. I like that better than neighbours."
+      }
+     ],
+     "effects": {
+      "land": {
+       "stream.bank": "agree"
+      },
+      "promise": [
+       "p.toma.wood"
+      ],
+      "cost": {
+       "wood": "weekly"
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "toma.land.charter",
+     "slot": "right",
+     "intent": "take the bank",
+     "text": "The bank is ours now. Dig your clay somewhere else.",
+     "response": [
+      {
+       "speaker": "orig.toma-fen",
+       "text": "There is nowhere else. You will eat off settler tin, then, when it comes."
+      }
+     ],
+     "effects": {
+      "land": {
+       "stream.bank": "refuse"
+      },
+      "grievance": {
+       "orig.toma-fen": 12
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "toma.land.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Let me look at the bank first.",
+     "response": [
+      {
+       "speaker": "orig.toma-fen",
+       "text": "Look. Do not dig."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "Not offered again until the circumstance changes: trust band rises, a promise to this person is kept, or the request itself changes."
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "intro.nessa-clay",
+   "actorId": "orig.nessa-clay",
+   "kind": "intro",
+   "chapter": 1,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.nessa-clay",
+     "text": "You are the one with the paper. Everyone has told me about you.",
+     "gesture": "guarded"
+    },
+    {
+     "speaker": "orig.nessa-clay",
+     "text": "Nobody has told me what you want."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "nessa.intro.honest",
+     "slot": "top",
+     "intent": "say what he wants",
+     "text": "A place to live that nobody takes from me.",
+     "response": [
+      {
+       "speaker": "orig.nessa-clay",
+       "text": "Then we want the same thing. That is not the same as wanting it together."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.nessa-clay": 4
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "nessa.intro.useful",
+     "slot": "left",
+     "intent": "trade for hides",
+     "text": "Hides. We’ll need a lot, and we’ll pay in salt.",
+     "response": [
+      {
+       "speaker": "orig.nessa-clay",
+       "text": "Salt I will take. Ask before you touch the racks. Ask every time."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.nessa-clay": 3
+      },
+      "promise": [
+       "p.nessa.racks"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "nessa.intro.charter",
+     "slot": "right",
+     "intent": "refuse to explain",
+     "text": "I don’t need to explain myself.",
+     "response": [
+      {
+       "speaker": "orig.nessa-clay",
+       "text": "No. You will explain yourself to everyone later, by what you do. I will be listening."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.nessa-clay": -4
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "nessa.intro.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Another time.",
+     "response": [
+      {
+       "speaker": "orig.nessa-clay",
+       "text": "There is always another time. Until there is not."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "free"
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "land.nessa-clay",
+   "actorId": "orig.nessa-clay",
+   "kind": "land",
+   "chapter": 2,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.nessa-clay",
+     "text": "Your fields go to the trees."
+    },
+    {
+     "speaker": "orig.nessa-clay",
+     "text": "The trees are where some of us leave things. You do not need to know what.",
+     "gesture": "guarded"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "nessa.land.terms",
+     "slot": "top",
+     "intent": "stop short of the trees",
+     "text": "The treeline stays. My fields stop a stone’s throw short.",
+     "response": [
+      {
+       "speaker": "orig.nessa-clay",
+       "text": "Then I will not have to tell you why. That is the best agreement there is."
+      }
+     ],
+     "effects": {
+      "land": {
+       "treeline.band": "agree"
+      },
+      "promise": [
+       "p.nessa.treeline"
+      ],
+      "regard": {
+       "orig.nessa-clay": 5
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "nessa.land.trade",
+     "slot": "left",
+     "intent": "ask for the places",
+     "text": "Tell me where, and I’ll keep my people away from those places only.",
+     "response": [
+      {
+       "speaker": "orig.nessa-clay",
+       "text": "No. If I tell you where, it is written somewhere by tomorrow."
+      }
+     ],
+     "effects": {
+      "land": {
+       "treeline.band": "refuse"
+      },
+      "learn": [
+       "f.nessa.feeding"
+      ],
+      "blocksChoice": "nessa.land.trade"
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "nessa.land.charter",
+     "slot": "right",
+     "intent": "clear to the trees",
+     "text": "We clear to the trees. The charter says the land is empty.",
+     "response": [
+      {
+       "speaker": "orig.nessa-clay",
+       "text": "Then it will look empty. The things we leave will move further in. So will what eats them."
+      }
+     ],
+     "effects": {
+      "land": {
+       "treeline.band": "refuse"
+      },
+      "grievance": {
+       "orig.nessa-clay": 10
+      },
+      "threat": {
+       "pale": 5
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "nessa.land.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Leave it for now.",
+     "response": [
+      {
+       "speaker": "orig.nessa-clay",
+       "text": "I will. The trees will not."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "Not offered again until the circumstance changes: trust band rises, a promise to this person is kept, or the request itself changes."
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "intro.lina-fen",
+   "actorId": "orig.lina-fen",
+   "kind": "intro",
+   "chapter": 1,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.lina-fen",
+     "text": "Put this over your mouth. No, over your nose as well. You are not here to be admired.",
+     "gesture": "care"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "lina.intro.honest",
+     "slot": "top",
+     "intent": "wear the cloth",
+     "text": "Put the cloth on properly. Like this?",
+     "response": [
+      {
+       "speaker": "orig.lina-fen",
+       "text": "Like that. Now I can talk to you."
+      },
+      {
+       "speaker": "orig.lina-fen",
+       "text": "You want to know if it is catching. It is. We are alive because we behaved as if it was.",
+       "gesture": "care",
+       "keilanPhrase": "bloomCustom"
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.lina-fen": 6
+      },
+      "learn": [
+       "f.lina.catching"
+      ],
+      "exposure": {
+       "cloth": true
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "lina.intro.useful",
+     "slot": "left",
+     "intent": "introduce Samuel",
+     "text": "Our physician, Samuel, will want to meet you.",
+     "response": [
+      {
+       "speaker": "orig.lina-fen",
+       "text": "He already looked at my herbs through the shutter. Tell him to knock."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.lina-fen": 2
+      },
+      "opens": [
+       "q.lina.apprentice"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "lina.intro.charter",
+     "slot": "right",
+     "intent": "scoff",
+     "text": "Superstition doesn’t keep anyone alive.",
+     "response": [
+      {
+       "speaker": "orig.lina-fen",
+       "text": "Then you will be the first of your people to test it. Lie down near the coughing ones. I will write down what happens."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.lina-fen": -6
+      },
+      "exposure": {
+       "mockedCloth": true
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "lina.intro.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "I’ll come back.",
+     "response": [
+      {
+       "speaker": "orig.lina-fen",
+       "text": "Come back with the cloth on."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "free"
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "land.lina-fen",
+   "actorId": "orig.lina-fen",
+   "kind": "land",
+   "chapter": 2,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.lina-fen",
+     "text": "The slope above this house is the only place sameli grows thick."
+    },
+    {
+     "speaker": "orig.lina-fen",
+     "text": "You want it for wheat.",
+     "gesture": "care"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "lina.land.terms",
+     "slot": "top",
+     "intent": "build a care house instead",
+     "text": "Then the care house goes on the slope’s edge and the herbs stay.",
+     "response": [
+      {
+       "speaker": "orig.lina-fen",
+       "text": "A care house. With a door that shuts, and nobody sleeping two to a bed. Yes."
+      }
+     ],
+     "effects": {
+      "land": {
+       "herb.slope": "agreeEdge"
+      },
+      "promise": [
+       "p.lina.careHouse"
+      ],
+      "regard": {
+       "orig.lina-fen": 6
+      },
+      "opens": [
+       "q.lina.apprentice"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "lina.land.trade",
+     "slot": "left",
+     "intent": "move the herbs",
+     "text": "We’ll grow the herbs somewhere else for you.",
+     "response": [
+      {
+       "speaker": "orig.lina-fen",
+       "text": "Sameli does not move. It is like me. Find another slope for your wheat."
+      }
+     ],
+     "effects": {
+      "land": {
+       "herb.slope": "refuse"
+      },
+      "blocksChoice": "lina.land.trade"
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "lina.land.charter",
+     "slot": "right",
+     "intent": "bread over smoke",
+     "text": "Bread feeds more people than smoke.",
+     "response": [
+      {
+       "speaker": "orig.lina-fen",
+       "text": "Until the bloom. Then smoke feeds more people than bread. Remember I said so."
+      }
+     ],
+     "effects": {
+      "land": {
+       "herb.slope": "refuse"
+      },
+      "grievance": {
+       "orig.lina-fen": 12
+      },
+      "learn": [
+       "f.lina.bloomWarning"
+      ]
+     },
+     "exit": "close",
+     "callbacks": [
+      {
+       "when": "first bloom with settler deaths",
+       "line": "I said so. Write it down this time."
+      }
+     ]
+    },
+    {
+     "choiceId": "lina.land.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Let me think.",
+     "response": [
+      {
+       "speaker": "orig.lina-fen",
+       "text": "Think quickly. I am eighty-one."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "Not offered again until the circumstance changes: trust band rises, a promise to this person is kept, or the request itself changes."
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "intro.amara-vale",
+   "actorId": "orig.amara-vale",
+   "kind": "intro",
+   "chapter": 1,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.amara-vale",
+     "text": "Sit wherever you like.",
+     "gesture": "welcome"
+    },
+    {
+     "speaker": "orig.amara-vale",
+     "text": "Except there. That one is taken."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "amara.intro.honest",
+     "slot": "top",
+     "intent": "ask who it is for",
+     "text": "Who is it for?",
+     "response": [
+      {
+       "speaker": "orig.amara-vale",
+       "text": "Someone who might come. Eat first. Questions are better on a full stomach."
+      },
+      {
+       "speaker": "orig.amara-vale",
+       "text": "Mine are.",
+       "gesture": "welcome"
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.amara-vale": 4
+      },
+      "learn": [
+       "f.amara.place"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "amara.intro.useful",
+     "slot": "left",
+     "intent": "bring food",
+     "text": "We brought food. Where do you want it?",
+     "response": [
+      {
+       "speaker": "orig.amara-vale",
+       "text": "On the table, where everyone can see you brought it. People here remember who brings.",
+       "gesture": "welcome",
+       "keilanPhrase": "toTable"
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.amara-vale": 5
+      },
+      "standing": {
+       "originals": 1
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "amara.intro.charter",
+     "slot": "right",
+     "intent": "sit where he wants",
+     "text": "Move toward the empty place.",
+     "response": [
+      {
+       "speaker": "orig.amara-vale",
+       "text": "Not there.",
+       "gesture": "guarded"
+      },
+      {
+       "speaker": "orig.amara-vale",
+       "text": "I’m being polite. Notice that I’m being polite."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.amara-vale": -8
+      },
+      "learn": [
+       "f.amara.place"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "amara.intro.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "I won’t stay.",
+     "response": [
+      {
+       "speaker": "orig.amara-vale",
+       "text": "Nobody stays the first time. Everybody comes back."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "free"
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "land.amara-vale",
+   "actorId": "orig.amara-vale",
+   "kind": "land",
+   "chapter": 2,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.amara-vale",
+     "text": "This ground is where we eat together."
+    },
+    {
+     "speaker": "orig.amara-vale",
+     "text": "You want a storehouse on it.",
+     "gesture": "welcome"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "amara.land.terms",
+     "slot": "top",
+     "intent": "eat together",
+     "text": "The storehouse goes behind, and we eat here with you.",
+     "response": [
+      {
+       "speaker": "orig.amara-vale",
+       "text": "With us. Then every evening the table is set, a settler sits at it. Not just you. Your people."
+      }
+     ],
+     "effects": {
+      "land": {
+       "commons": "agreeBehind"
+      },
+      "promise": [
+       "p.amara.settlerAtTable"
+      ],
+      "regard": {
+       "orig.amara-vale": 5
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "amara.land.trade",
+     "slot": "left",
+     "intent": "give a bigger table",
+     "text": "We’ll build you a new table, bigger, wherever you like.",
+     "response": [
+      {
+       "speaker": "orig.amara-vale",
+       "text": "A bigger table is a good gift. This ground is not the gift you think it is. Build your store by the landing."
+      }
+     ],
+     "effects": {
+      "land": {
+       "commons": "refuse"
+      },
+      "regard": {
+       "orig.amara-vale": 2
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "amara.land.charter",
+     "slot": "right",
+     "intent": "move the table",
+     "text": "We need the store here. Eat somewhere else.",
+     "response": [
+      {
+       "speaker": "orig.amara-vale",
+       "text": "We have eaten here since before your grandfather’s grandfather.",
+       "gesture": "guarded"
+      },
+      {
+       "speaker": "orig.amara-vale",
+       "text": "I will remember who moved the table."
+      }
+     ],
+     "effects": {
+      "land": {
+       "commons": "refuse"
+      },
+      "grievance": {
+       "orig.amara-vale": 15
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "amara.land.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Let’s talk after supper.",
+     "response": [
+      {
+       "speaker": "orig.amara-vale",
+       "text": "After supper, then. Everyone is kinder after supper."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "Not offered again until the circumstance changes: trust band rises, a promise to this person is kept, or the request itself changes."
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "intro.soren-moss",
+   "actorId": "orig.soren-moss",
+   "kind": "intro",
+   "chapter": 1,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.soren-moss",
+     "text": "Guests stop at the door. Not out of fear. So the house can see them.",
+     "gesture": "listen"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "soren.intro.honest",
+     "slot": "top",
+     "intent": "stop and be seen",
+     "text": "Stop at the door and wait.",
+     "response": [
+      {
+       "speaker": "orig.soren-moss",
+       "text": "Good. Now the house has seen you. Say who you are."
+      },
+      {
+       "speaker": "pc.founder",
+       "text": "Álvaro de Lerma."
+      },
+      {
+       "speaker": "orig.soren-moss",
+       "text": "That is a name. I asked who you are.",
+       "gesture": "listen"
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.soren-moss": 5
+      },
+      "learn": [
+       "f.soren.nameDoubt"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "soren.intro.useful",
+     "slot": "left",
+     "intent": "raise land",
+     "text": "I’m here to talk about land.",
+     "response": [
+      {
+       "speaker": "orig.soren-moss",
+       "text": "Everyone is, eventually. Land is talked about at my door, with both hearths present. Bring them, or bring nothing."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.soren-moss": 3
+      },
+      "opens": [
+       "hearing.first"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "soren.intro.charter",
+     "slot": "right",
+     "intent": "walk past",
+     "text": "Walk past Soren into the house.",
+     "response": [
+      {
+       "speaker": "orig.soren-moss",
+       "text": "Then the house will see you anyway, from inside. It remembers that better."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.soren-moss": -6
+      },
+      "standing": {
+       "originals": -2
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "soren.intro.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Step back.",
+     "response": [
+      {
+       "speaker": "orig.soren-moss",
+       "text": "The door will be here. It is usually where I am."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "free"
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "land.soren-moss",
+   "actorId": "orig.soren-moss",
+   "kind": "land",
+   "chapter": 2,
+   "route": "firstLight",
+   "conditions": {
+    "requires": "two affected households agreed or notOpposed"
+   },
+   "lines": [
+    {
+     "speaker": "orig.soren-moss",
+     "text": "Two hearths have spoken. Now the council asks one thing of you.",
+     "gesture": "listen"
+    },
+    {
+     "speaker": "orig.soren-moss",
+     "text": "What do you give back when the land is done with?"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "soren.land.terms",
+     "slot": "top",
+     "intent": "follow island law",
+     "text": "Unused land returns to the hearth that worked it, as your law says.",
+     "response": [
+      {
+       "speaker": "orig.soren-moss",
+       "text": "You learned that. Then the council agrees, while it stays true."
+      }
+     ],
+     "effects": {
+      "land": {
+       "council": "agree"
+      },
+      "promise": [
+       "p.council.return"
+      ],
+      "regard": {
+       "orig.soren-moss": 6
+      },
+      "standing": {
+       "originals": 3
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "soren.land.trade",
+     "slot": "left",
+     "intent": "offer a tithe",
+     "text": "A tenth of every harvest from it, to the hearths.",
+     "response": [
+      {
+       "speaker": "orig.soren-moss",
+       "text": "A tithe. Your priests take those. We will see if you take less than they do."
+      }
+     ],
+     "effects": {
+      "land": {
+       "council": "agree"
+      },
+      "promise": [
+       "p.council.tenth"
+      ],
+      "cost": {
+       "harvest": 0.1
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "soren.land.charter",
+     "slot": "right",
+     "intent": "give nothing back",
+     "text": "Nothing. The charter grants it outright.",
+     "response": [
+      {
+       "speaker": "orig.soren-moss",
+       "text": "Then it is not land. It is a taking, and the council does not hear takings."
+      }
+     ],
+     "effects": {
+      "land": {
+       "council": "refuse"
+      },
+      "grievance": {
+       "orig.soren-moss": 10
+      },
+      "route": "route.displace.considered"
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "soren.land.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "The council can wait.",
+     "response": [
+      {
+       "speaker": "orig.soren-moss",
+       "text": "The council has waited fifty years. It is good at it."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "Not offered again until the circumstance changes: trust band rises, a promise to this person is kept, or the request itself changes."
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "intro.dara-wren",
+   "actorId": "orig.dara-wren",
+   "kind": "intro",
+   "chapter": 1,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.dara-wren",
+     "text": "Say how you know things when you talk to me.",
+     "gesture": "recall"
+    },
+    {
+     "speaker": "orig.dara-wren",
+     "text": "I saw it. I was told it. I worked it out. Pick one, every time."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "dara.intro.honest",
+     "slot": "top",
+     "intent": "answer her way",
+     "text": "I was told the island was empty. I can see it isn’t.",
+     "response": [
+      {
+       "speaker": "orig.dara-wren",
+       "text": "Good. Two kinds of knowing in one sentence, and you said which was which. Most of your people cannot."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.dara-wren": 6
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "dara.intro.useful",
+     "slot": "left",
+     "intent": "ask about the landing",
+     "text": "What happened at this landing?",
+     "response": [
+      {
+       "speaker": "orig.dara-wren",
+       "text": "I saw my brother tie up the ferry. The ledger says it never came back.",
+       "gesture": "recall",
+       "keilanPhrase": "lieMarks"
+      },
+      {
+       "speaker": "orig.dara-wren",
+       "text": "Write the first part down somewhere."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.dara-wren": 3
+      },
+      "learn": [
+       "f.dara.oswin"
+      ],
+      "opens": [
+       "q.dara.ledger"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "dara.intro.charter",
+     "slot": "right",
+     "intent": "dismiss her",
+     "text": "Everyone just says things.",
+     "response": [
+      {
+       "speaker": "orig.dara-wren",
+       "text": "Your charter just says things. Look where it got you."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.dara-wren": -5
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "dara.intro.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Another day.",
+     "response": [
+      {
+       "speaker": "orig.dara-wren",
+       "text": "I will be here. I am usually here."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "free"
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "land.dara-wren",
+   "actorId": "orig.dara-wren",
+   "kind": "land",
+   "chapter": 2,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.dara-wren",
+     "text": "A wharf here. Ships tying up where Oswin tied up.",
+     "gesture": "recall"
+    },
+    {
+     "speaker": "orig.dara-wren",
+     "text": "You want me to say yes to that."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "dara.land.terms",
+     "slot": "top",
+     "intent": "name it for Oswin",
+     "text": "We name it Oswin’s Landing, in writing, in the colony record.",
+     "response": [
+      {
+       "speaker": "orig.dara-wren",
+       "text": "In writing. In your hand and the friar’s. Then yes."
+      }
+     ],
+     "effects": {
+      "land": {
+       "landing": "agree"
+      },
+      "promise": [
+       "p.dara.nameLanding"
+      ],
+      "regard": {
+       "orig.dara-wren": 6
+      },
+      "needsAlso": "orig.oren-clay"
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "dara.land.trade",
+     "slot": "left",
+     "intent": "offer first pick of cargo",
+     "text": "You’d have first pick of everything that lands.",
+     "response": [
+      {
+       "speaker": "orig.dara-wren",
+       "text": "You are paying me for my brother’s water. No."
+      }
+     ],
+     "effects": {
+      "land": {
+       "landing": "refuse"
+      },
+      "regard": {
+       "orig.dara-wren": -3
+      },
+      "blocksChoice": "dara.land.trade"
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "dara.land.charter",
+     "slot": "right",
+     "intent": "take the landing",
+     "text": "Ships need a landing. This is the landing.",
+     "response": [
+      {
+       "speaker": "orig.dara-wren",
+       "text": "Then you can have it without me. Oren will not say yes either."
+      }
+     ],
+     "effects": {
+      "land": {
+       "landing": "refuse"
+      },
+      "grievance": {
+       "orig.dara-wren": 12
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "dara.land.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "I’ll come back.",
+     "response": [
+      {
+       "speaker": "orig.dara-wren",
+       "text": "Come back knowing something."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "Not offered again until the circumstance changes: trust band rises, a promise to this person is kept, or the request itself changes."
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "intro.oren-clay",
+   "actorId": "orig.oren-clay",
+   "kind": "intro",
+   "chapter": 1,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.oren-clay",
+     "text": "Drink. It’s not a trick.",
+     "gesture": "guarded"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "oren.intro.honest",
+     "slot": "top",
+     "intent": "drink the milk",
+     "text": "Drink.",
+     "response": [
+      {
+       "speaker": "orig.oren-clay",
+       "text": "There. Now you’ve had something from me."
+      },
+      {
+       "speaker": "orig.oren-clay",
+       "text": "People here keep track of that. I’m telling you plainly so you know."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.oren-clay": 5
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "oren.intro.useful",
+     "slot": "left",
+     "intent": "ask to buy goats",
+     "text": "Could we buy goats from you?",
+     "response": [
+      {
+       "speaker": "orig.oren-clay",
+       "text": "Two. Not the lead nanny. Ask Inés to bargain. She’s better at it than you."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.oren-clay": 3
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "oren.intro.charter",
+     "slot": "right",
+     "intent": "refuse the cup",
+     "text": "I don’t drink from strangers.",
+     "response": [
+      {
+       "speaker": "orig.oren-clay",
+       "text": "No. You only take land from them.",
+       "gesture": "guarded"
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.oren-clay": -4
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "oren.intro.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Maybe later.",
+     "response": [
+      {
+       "speaker": "orig.oren-clay",
+       "text": "The goats will be here."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "free"
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "land.oren-clay",
+   "actorId": "orig.oren-clay",
+   "kind": "land",
+   "chapter": 2,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.oren-clay",
+     "text": "If the wheat goes up there, the herd comes down here. Into your houses."
+    },
+    {
+     "speaker": "orig.oren-clay",
+     "text": "Goats don’t read charters."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "oren.land.terms",
+     "slot": "top",
+     "intent": "split the slope",
+     "text": "Wheat on the lower half, grazing above, and we build the wall between.",
+     "response": [
+      {
+       "speaker": "orig.oren-clay",
+       "text": "You build it. I’ll tell you where the goats will go over it."
+      }
+     ],
+     "effects": {
+      "land": {
+       "upper.slope": "agree"
+      },
+      "promise": [
+       "p.oren.wall"
+      ],
+      "regard": {
+       "orig.oren-clay": 4
+      },
+      "needsAlso": "orig.mira-vale"
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "oren.land.trade",
+     "slot": "left",
+     "intent": "buy the herd’s produce",
+     "text": "We’ll buy your milk and meat at a fair price, every week.",
+     "response": [
+      {
+       "speaker": "orig.oren-clay",
+       "text": "Then you need the herd fed. Then you need the grass. Good. You understand."
+      }
+     ],
+     "effects": {
+      "land": {
+       "upper.slope": "agree"
+      },
+      "promise": [
+       "p.oren.buy"
+      ],
+      "needsAlso": "orig.mira-vale"
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "oren.land.charter",
+     "slot": "right",
+     "intent": "claim the slope",
+     "text": "The slope belongs to the colony.",
+     "response": [
+      {
+       "speaker": "orig.oren-clay",
+       "text": "Then the herd is the colony’s problem tonight."
+      }
+     ],
+     "effects": {
+      "land": {
+       "upper.slope": "refuse"
+      },
+      "grievance": {
+       "orig.oren-clay": 10
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "oren.land.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "We’ll talk again.",
+     "response": [
+      {
+       "speaker": "orig.oren-clay",
+       "text": "Mm."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "Not offered again until the circumstance changes: trust band rises, a promise to this person is kept, or the request itself changes."
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "intro.mira-vale",
+   "actorId": "orig.mira-vale",
+   "kind": "intro",
+   "chapter": 1,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.mira-vale",
+     "text": "Buenas tardes, Don Álvaro.",
+     "gesture": "resolve"
+    },
+    {
+     "speaker": "orig.mira-vale",
+     "text": "Yes, I speak it. My father did. Don’t look so relieved."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "mira.intro.honest",
+     "slot": "top",
+     "intent": "ask about her father",
+     "text": "Your father was Castilian?",
+     "response": [
+      {
+       "speaker": "orig.mira-vale",
+       "text": "One of six. The paper you carry was written as if he never landed either."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.mira-vale": 5
+      },
+      "learn": [
+       "f.mira.father"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "mira.intro.useful",
+     "slot": "left",
+     "intent": "ask her to translate",
+     "text": "Would you translate for us?",
+     "response": [
+      {
+       "speaker": "orig.mira-vale",
+       "text": "I will translate. I will not soften. If you say something stupid, they will hear exactly how stupid."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.mira-vale": 4
+      },
+      "opens": [
+       "q.mira.names"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "mira.intro.charter",
+     "slot": "right",
+     "intent": "use her as a mouthpiece",
+     "text": "Good. Then you can tell them what I’ve decided.",
+     "response": [
+      {
+       "speaker": "orig.mira-vale",
+       "text": "Tell them yourself. I will tell them what you meant."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.mira-vale": -6
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "mira.intro.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Hasta luego.",
+     "response": [
+      {
+       "speaker": "orig.mira-vale",
+       "text": "Your accent is from the wagon roads. Interesting."
+      }
+     ],
+     "effects": {
+      "secretRisk": {
+       "pc.trueName": 3
+      }
+     },
+     "exit": "close",
+     "returnRule": "free"
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "land.mira-vale",
+   "actorId": "orig.mira-vale",
+   "kind": "land",
+   "chapter": 2,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.mira-vale",
+     "text": "Sela kept this hearth. Now I do.",
+     "gesture": "resolve"
+    },
+    {
+     "speaker": "orig.mira-vale",
+     "text": "It is the first thing I have kept that nobody gave me with a condition. You want the rush beds."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "mira.land.terms",
+     "slot": "top",
+     "intent": "first cut is hers",
+     "text": "The Reed House cuts first each season. We cut after.",
+     "response": [
+      {
+       "speaker": "orig.mira-vale",
+       "text": "First cut is mine. In writing. Your writing, my witness."
+      }
+     ],
+     "effects": {
+      "land": {
+       "rush.beds": "agree"
+      },
+      "promise": [
+       "p.mira.firstCut"
+      ],
+      "regard": {
+       "orig.mira-vale": 5
+      },
+      "learn": [
+       "f.mira.reedHouse"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "mira.land.trade",
+     "slot": "left",
+     "intent": "pay in paper",
+     "text": "Paper and ink, as much as you want, from every ship.",
+     "response": [
+      {
+       "speaker": "orig.mira-vale",
+       "text": "That is a dangerous gift to give me. Yes."
+      }
+     ],
+     "effects": {
+      "land": {
+       "rush.beds": "agree"
+      },
+      "promise": [
+       "p.mira.paper"
+      ],
+      "learn": [
+       "f.mira.reedHouse"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "mira.land.charter",
+     "slot": "right",
+     "intent": "deny her hearth",
+     "text": "The charter doesn’t recognise a woman’s house.",
+     "response": [
+      {
+       "speaker": "orig.mira-vale",
+       "text": "Your charter doesn’t recognise anything it didn’t write.",
+       "gesture": "guarded"
+      },
+      {
+       "speaker": "orig.mira-vale",
+       "text": "Ask the house whether it recognises your charter."
+      }
+     ],
+     "effects": {
+      "land": {
+       "rush.beds": "refuse"
+      },
+      "grievance": {
+       "orig.mira-vale": 15
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "mira.land.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Later.",
+     "response": [
+      {
+       "speaker": "orig.mira-vale",
+       "text": "Later. I will write down that you said later."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "Not offered again until the circumstance changes: trust band rises, a promise to this person is kept, or the request itself changes."
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "intro.tobin-moss",
+   "actorId": "orig.tobin-moss",
+   "kind": "intro",
+   "chapter": 1,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.tobin-moss",
+     "text": "Don’t stand there, the thatch drips. No, there. Better.",
+     "gesture": "restless"
+    },
+    {
+     "speaker": "orig.tobin-moss",
+     "text": "You’re the steward? You look like you’ve never been on a roof."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "tobin.intro.honest",
+     "slot": "top",
+     "intent": "admit it",
+     "text": "I haven’t.",
+     "response": [
+      {
+       "speaker": "orig.tobin-moss",
+       "text": "Honest. Come up sometime."
+      },
+      {
+       "speaker": "orig.tobin-moss",
+       "text": "Not that house. Any house but that one.",
+       "gesture": "guarded"
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.tobin-moss": 5
+      },
+      "learn": [
+       "f.tobin.notThatHouse"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "tobin.intro.useful",
+     "slot": "left",
+     "intent": "ask for roofs",
+     "text": "We’ll need roofs. Lots.",
+     "response": [
+      {
+       "speaker": "orig.tobin-moss",
+       "text": "You’ll need roofs that don’t fall in at the first storm. That’s different. I’ll teach your builders."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.tobin-moss": 4
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "tobin.intro.charter",
+     "slot": "right",
+     "intent": "order him down",
+     "text": "Get down here when you talk to me.",
+     "response": [
+      {
+       "speaker": "orig.tobin-moss",
+       "text": "I’m working. The roof doesn’t come down to listen either."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.tobin-moss": -4
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "tobin.intro.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Carry on.",
+     "response": [
+      {
+       "speaker": "orig.tobin-moss",
+       "text": "Always do."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "free"
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "land.tobin-moss",
+   "actorId": "orig.tobin-moss",
+   "kind": "land",
+   "chapter": 2,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.tobin-moss",
+     "text": "Your builders want a watch platform on the Reed House roof.",
+     "gesture": "restless"
+    },
+    {
+     "speaker": "orig.tobin-moss",
+     "text": "It’s the highest roof. I know. I built it."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "tobin.land.terms",
+     "slot": "top",
+     "intent": "put it elsewhere",
+     "text": "Then it goes on the Weaver’s House, and you raise it.",
+     "response": [
+      {
+       "speaker": "orig.tobin-moss",
+       "text": "Done. I’ll raise it myself. Better than anyone else up there."
+      }
+     ],
+     "effects": {
+      "land": {
+       "watch.platform": "agreeElsewhere"
+      },
+      "promise": [
+       "p.tobin.noReedRoof"
+      ],
+      "regard": {
+       "orig.tobin-moss": 6
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "tobin.land.trade",
+     "slot": "left",
+     "intent": "pay double",
+     "text": "We’ll pay you double to do it on the Reed House.",
+     "response": [
+      {
+       "speaker": "orig.tobin-moss",
+       "text": "Not for triple. Ask me anything else."
+      }
+     ],
+     "effects": {
+      "land": {
+       "watch.platform": "refuse"
+      },
+      "blocksChoice": "tobin.land.trade",
+      "clue": "clue.reedRoof.refusal"
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "tobin.land.charter",
+     "slot": "right",
+     "intent": "insist",
+     "text": "The colony needs that roof.",
+     "response": [
+      {
+       "speaker": "orig.tobin-moss",
+       "text": "The colony can have any roof I build. Not that one.",
+       "gesture": "guarded"
+      },
+      {
+       "speaker": "orig.tobin-moss",
+       "text": "You’ll have to take it from me."
+      }
+     ],
+     "effects": {
+      "land": {
+       "watch.platform": "refuse"
+      },
+      "grievance": {
+       "orig.tobin-moss": 20
+      },
+      "clue": "clue.reedRoof.refusal"
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "tobin.land.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Never mind.",
+     "response": [
+      {
+       "speaker": "orig.tobin-moss",
+       "text": "Never minding. Good."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "Not offered again until the circumstance changes: trust band rises, a promise to this person is kept, or the request itself changes."
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "intro.asha-wren",
+   "actorId": "orig.asha-wren",
+   "kind": "intro",
+   "chapter": 1,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.asha-wren",
+     "text": "Don’t stop on my account. Oh. You did.",
+     "gesture": "listen"
+    },
+    {
+     "speaker": "orig.asha-wren",
+     "text": "Settlers always stop. Like the song is for them."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "asha.intro.honest",
+     "slot": "top",
+     "intent": "ask who it is for",
+     "text": "It sounded like it was for someone.",
+     "response": [
+      {
+       "speaker": "orig.asha-wren",
+       "text": "Everything is for someone. That one is for whoever is listening that I can’t see."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.asha-wren": 5
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "asha.intro.useful",
+     "slot": "left",
+     "intent": "ask to learn it",
+     "text": "Teach me some of it?",
+     "response": [
+      {
+       "speaker": "orig.asha-wren",
+       "text": "The first verse. Never the last.",
+       "gesture": "listen",
+       "keilanPhrase": "song"
+      },
+      {
+       "speaker": "orig.asha-wren",
+       "text": "Say it back."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.asha-wren": 4
+      },
+      "learn": [
+       "f.asha.firstVerse"
+      ],
+      "keilanLesson": "song"
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "asha.intro.charter",
+     "slot": "right",
+     "intent": "bring up the friar",
+     "text": "Our friar will want to hear your songs. To judge them.",
+     "response": [
+      {
+       "speaker": "orig.asha-wren",
+       "text": "Your friar called my hearth sin on the beach. He can judge from where he stands."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.asha-wren": -6
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "asha.intro.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Keep singing.",
+     "response": [
+      {
+       "speaker": "orig.asha-wren",
+       "text": "I was going to."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "free"
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "land.asha-wren",
+   "actorId": "orig.asha-wren",
+   "kind": "land",
+   "chapter": 2,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.asha-wren",
+     "text": "Your new fields want the water off my terraces.",
+     "gesture": "listen"
+    },
+    {
+     "speaker": "orig.asha-wren",
+     "text": "Barley here, or wheat there. Not both."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "asha.land.terms",
+     "slot": "top",
+     "intent": "share the water",
+     "text": "Share it. Your terraces first, our fields after.",
+     "response": [
+      {
+       "speaker": "orig.asha-wren",
+       "text": "First, every day, even in a drought."
+      },
+      {
+       "speaker": "orig.asha-wren",
+       "text": "Say it again, so I remember you said it."
+      }
+     ],
+     "effects": {
+      "land": {
+       "terrace.water": "agree"
+      },
+      "promise": [
+       "p.asha.waterFirst"
+      ],
+      "regard": {
+       "orig.asha-wren": 5
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "asha.land.trade",
+     "slot": "left",
+     "intent": "dig her a channel",
+     "text": "We’ll dig you a new channel from the stream.",
+     "response": [
+      {
+       "speaker": "orig.asha-wren",
+       "text": "Dig it first. Then ask me."
+      }
+     ],
+     "effects": {
+      "land": {
+       "terrace.water": "conditional"
+      },
+      "promise": [
+       "p.asha.channel"
+      ],
+      "task": "dig.channel"
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "asha.land.charter",
+     "slot": "right",
+     "intent": "wheat over barley",
+     "text": "Wheat feeds more mouths.",
+     "response": [
+      {
+       "speaker": "orig.asha-wren",
+       "text": "Wheat feeds your mouths. Remember which ones I am feeding."
+      }
+     ],
+     "effects": {
+      "land": {
+       "terrace.water": "refuse"
+      },
+      "grievance": {
+       "orig.asha-wren": 12
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "asha.land.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Let me look at the stream.",
+     "response": [
+      {
+       "speaker": "orig.asha-wren",
+       "text": "Look. It’s been there longer than both of us."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "Not offered again until the circumstance changes: trust band rises, a promise to this person is kept, or the request itself changes."
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "intro.kellan-fen",
+   "actorId": "orig.kellan-fen",
+   "kind": "intro",
+   "chapter": 1,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.kellan-fen",
+     "text": "Stand still. Eight of you. Seven and one.",
+     "gesture": "count"
+    },
+    {
+     "speaker": "orig.kellan-fen",
+     "text": "You’re the one."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "kellan.intro.honest",
+     "slot": "top",
+     "intent": "ask what he counts",
+     "text": "Counting us?",
+     "response": [
+      {
+       "speaker": "orig.kellan-fen",
+       "text": "Always. You will be counting us soon. Better I count first."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.kellan-fen": 4
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "kellan.intro.useful",
+     "slot": "left",
+     "intent": "offer a joint census",
+     "text": "Help us keep a census, then.",
+     "response": [
+      {
+       "speaker": "orig.kellan-fen",
+       "text": "I will keep my count. You keep yours. We will see whose is true."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.kellan-fen": 3
+      },
+      "learn": [
+       "f.kellan.twoCounts"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "kellan.intro.charter",
+     "slot": "right",
+     "intent": "refuse to be counted",
+     "text": "We don’t need counting.",
+     "response": [
+      {
+       "speaker": "orig.kellan-fen",
+       "text": "Everyone who comes here says that. They all get counted, one way or another."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.kellan-fen": -3
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "kellan.intro.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Count away.",
+     "response": [
+      {
+       "speaker": "orig.kellan-fen",
+       "text": "Eight. Still eight. Good."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "free"
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "land.kellan-fen",
+   "actorId": "orig.kellan-fen",
+   "kind": "land",
+   "chapter": 2,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.kellan-fen",
+     "text": "Your people will die here. Where will you put them?",
+     "gesture": "count"
+    },
+    {
+     "speaker": "orig.kellan-fen",
+     "text": "Not on top of mine."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "kellan.land.terms",
+     "slot": "top",
+     "intent": "a new walled ground",
+     "text": "A new ground beside yours, with a wall. You carve the stones for both, if you want.",
+     "response": [
+      {
+       "speaker": "orig.kellan-fen",
+       "text": "I will carve for anyone who is actually dead."
+      }
+     ],
+     "effects": {
+      "land": {
+       "burial.ground": "agree"
+      },
+      "promise": [
+       "p.kellan.newGround"
+      ],
+      "regard": {
+       "orig.kellan-fen": 5
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "kellan.land.trade",
+     "slot": "left",
+     "intent": "pay him to keep the burial count",
+     "text": "We’ll pay you to keep the burial count for the colony.",
+     "response": [
+      {
+       "speaker": "orig.kellan-fen",
+       "text": "Then I keep two counts officially. Fine. The other one stays mine."
+      }
+     ],
+     "effects": {
+      "land": {
+       "burial.ground": "agree"
+      },
+      "learn": [
+       "f.kellan.twoCounts"
+      ],
+      "job": "kellan.burialCounter"
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "kellan.land.charter",
+     "slot": "right",
+     "intent": "use the churchyard",
+     "text": "We’ll use the churchyard. It’s Christian ground.",
+     "response": [
+      {
+       "speaker": "orig.kellan-fen",
+       "text": "Some of the stones mark the fed, not the buried."
+      },
+      {
+       "speaker": "orig.kellan-fen",
+       "text": "Dig there and you will find out which."
+      }
+     ],
+     "effects": {
+      "land": {
+       "burial.ground": "refuse"
+      },
+      "grievance": {
+       "orig.kellan-fen": 8
+      },
+      "threat": {
+       "pale": 5
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "kellan.land.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "We’ll decide later.",
+     "response": [
+      {
+       "speaker": "orig.kellan-fen",
+       "text": "Somebody will die before later. They always do."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "Not offered again until the circumstance changes: trust band rises, a promise to this person is kept, or the request itself changes."
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "intro.bram-vale",
+   "actorId": "orig.bram-vale",
+   "kind": "intro",
+   "chapter": 1,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.bram-vale",
+     "text": "You ride like a muleteer, not a hidalgo.",
+     "gesture": "resolve"
+    },
+    {
+     "speaker": "orig.bram-vale",
+     "text": "Don’t worry. Nobody here knows the difference except me."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "bram.intro.honest",
+     "slot": "top",
+     "intent": "ask what he’ll do with it",
+     "text": "And what will you do with that?",
+     "response": [
+      {
+       "speaker": "orig.bram-vale",
+       "text": "Nothing, today. Everyone on this island is pretending to be someone."
+      },
+      {
+       "speaker": "orig.bram-vale",
+       "text": "You’re just new at it."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.bram-vale": 3
+      },
+      "learn": [
+       "f.bram.suspectsName"
+      ],
+      "secretRisk": {
+       "pc.trueName": 5
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "bram.intro.useful",
+     "slot": "left",
+     "intent": "talk about the road",
+     "text": "We’ll need a road from the landing.",
+     "response": [
+      {
+       "speaker": "orig.bram-vale",
+       "text": "I have wanted to build that road for thirty years. Nobody needed it before."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.bram-vale": 5
+      },
+      "opens": [
+       "q.bram.road"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "bram.intro.charter",
+     "slot": "right",
+     "intent": "warn him off",
+     "text": "Mind your business.",
+     "response": [
+      {
+       "speaker": "orig.bram-vale",
+       "text": "This is my business. The horses are."
+      }
+     ],
+     "effects": {
+      "regard": {
+       "orig.bram-vale": -4
+      },
+      "learn": [
+       "f.bram.suspectsName"
+      ]
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "bram.intro.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "Adiós.",
+     "response": [
+      {
+       "speaker": "orig.bram-vale",
+       "text": "Adiós, Don Álvaro."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "free"
+    }
+   ],
+   "animationCues": []
+  },
+  {
+   "sceneId": "land.bram-vale",
+   "actorId": "orig.bram-vale",
+   "kind": "land",
+   "chapter": 3,
+   "route": "firstLight",
+   "conditions": {},
+   "lines": [
+    {
+     "speaker": "orig.bram-vale",
+     "text": "The road from the landing goes through Lina’s slope, or Asha’s terraces, or the long way round the kesmun grove.",
+     "gesture": "resolve"
+    },
+    {
+     "speaker": "orig.bram-vale",
+     "text": "Choose."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "bram.land.terms",
+     "slot": "top",
+     "intent": "the long way",
+     "text": "The long way. It costs us days.",
+     "response": [
+      {
+       "speaker": "orig.bram-vale",
+       "text": "The long way. The island will notice you took it."
+      }
+     ],
+     "effects": {
+      "land": {
+       "road.landing": "agreeLong"
+      },
+      "promise": [
+       "p.bram.longWay"
+      ],
+      "standing": {
+       "originals": 3
+      },
+      "cost": {
+       "buildDays": "more"
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "bram.land.trade",
+     "slot": "left",
+     "intent": "through the slope, paying Lina",
+     "text": "Through the slope, and we pay Lina.",
+     "response": [
+      {
+       "speaker": "orig.bram-vale",
+       "text": "Then you had better ask Lina, not me. I’ll carry the message."
+      }
+     ],
+     "effects": {
+      "land": {
+       "road.landing": "needs:orig.lina-fen"
+      }
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "bram.land.charter",
+     "slot": "right",
+     "intent": "through the grove",
+     "text": "Straight through the grove. It’s the shortest.",
+     "response": [
+      {
+       "speaker": "orig.bram-vale",
+       "text": "Through the kesmun. I won’t ride it. Find another roadman."
+      }
+     ],
+     "effects": {
+      "land": {
+       "road.landing": "refuse"
+      },
+      "grievance": {
+       "orig.bram-vale": 15
+      },
+      "kesmun": true
+     },
+     "exit": "close"
+    },
+    {
+     "choiceId": "bram.land.leave",
+     "slot": "leave",
+     "intent": "leave without deciding",
+     "text": "I’ll think on the route.",
+     "response": [
+      {
+       "speaker": "orig.bram-vale",
+       "text": "Think on horseback. It’s faster."
+      }
+     ],
+     "effects": {},
+     "exit": "close",
+     "returnRule": "Not offered again until the circumstance changes: trust band rises, a promise to this person is kept, or the request itself changes."
+    }
+   ],
+   "animationCues": []
+  }
+ ],
+ "promises": {
+  "p.willa.beforeDark": {
+   "owner": "orig.willa-reed",
+   "text": "Bring what you owe before dark, never after.",
+   "weight": 10,
+   "keptWhen": "Deliveries to the Hearth House arrive before dusk.",
+   "brokenWhen": "A delivery or visit to Willa after dusk."
+  },
+  "p.willa.shutAfterDusk": {
+   "owner": "orig.willa-reed",
+   "text": "The settler door near hers stays shut after dusk; Mateo answers for it.",
+   "weight": 20,
+   "keptWhen": "No night opening of that house’s door for a season.",
+   "brokenWhen": "That door opens at night."
+  },
+  "p.willa.oil": {
+   "owner": "orig.willa-reed",
+   "text": "Lamp oil for her door every night this year.",
+   "weight": 15,
+   "keptWhen": "Oil delivered each evening.",
+   "brokenWhen": "Three evenings missed."
+  },
+  "p.ivo.gate": {
+   "owner": "orig.ivo-reed",
+   "text": "The palisade leaves a gate on the east route; Ivo holds the key and nobody opens it after dark.",
+   "weight": 20,
+   "keptWhen": "Gate exists and stays shut at night.",
+   "brokenWhen": "The gate is opened after dark, or removed."
+  },
+  "p.ivo.jointWatch": {
+   "owner": "orig.ivo-reed",
+   "text": "Arkaitz and the soldiers walk the night routes with Ivo.",
+   "weight": 15,
+   "keptWhen": "Joint watch kept.",
+   "brokenWhen": "Soldiers patrol without Ivo, or strike an Original on a route."
+  },
+  "p.toma.pit": {
+   "owner": "orig.toma-fen",
+   "text": "Houses go above the clay; the pit stays open and nobody digs it for walls.",
+   "weight": 15,
+   "keptWhen": "No digging in the pit.",
+   "brokenWhen": "Settlers dig the clay bank."
+  },
+  "p.toma.wood": {
+   "owner": "orig.toma-fen",
+   "text": "A share of every felled tree goes to Toma’s kiln.",
+   "weight": 10,
+   "keptWhen": "Kiln wood delivered weekly.",
+   "brokenWhen": "Two weeks without kiln wood."
+  },
+  "p.nessa.treeline": {
+   "owner": "orig.nessa-clay",
+   "text": "Fields stop a stone’s throw short of the treeline.",
+   "weight": 25,
+   "keptWhen": "No clearing inside the treeline band.",
+   "brokenWhen": "Trees felled or fields laid inside the band."
+  },
+  "p.nessa.racks": {
+   "owner": "orig.nessa-clay",
+   "text": "Ask before touching the drying racks.",
+   "weight": 10,
+   "keptWhen": "No settler takes from the racks unasked.",
+   "brokenWhen": "Racks used or moved without asking."
+  },
+  "p.lina.careHouse": {
+   "owner": "orig.lina-fen",
+   "text": "A care house on the edge of the herb slope, with a door that shuts and nobody two to a bed.",
+   "weight": 25,
+   "keptWhen": "Care house built before the first bloom.",
+   "brokenWhen": "First bloom arrives with no care house, or herbs destroyed."
+  },
+  "p.amara.settlerAtTable": {
+   "owner": "orig.amara-vale",
+   "text": "A settler sits at the shared table every evening, not only Mateo.",
+   "weight": 15,
+   "keptWhen": "Settlers attend the shared supper.",
+   "brokenWhen": "Ten evenings without a settler at the table."
+  },
+  "p.council.return": {
+   "owner": "orig.soren-moss",
+   "text": "Unused land returns to the hearth that last worked it.",
+   "weight": 25,
+   "keptWhen": "Abandoned settler plots returned.",
+   "brokenWhen": "A plot left unworked for a year and kept."
+  },
+  "p.council.tenth": {
+   "owner": "orig.soren-moss",
+   "text": "A tenth of every harvest from hearth land goes to the hearths.",
+   "weight": 20,
+   "keptWhen": "Tenth delivered each harvest.",
+   "brokenWhen": "A harvest without the tenth."
+  },
+  "p.dara.nameLanding": {
+   "owner": "orig.dara-wren",
+   "text": "The wharf is recorded as Oswin’s Landing, in Mateo’s hand and Fray Tomás’s.",
+   "weight": 25,
+   "keptWhen": "The chronicle records the name.",
+   "brokenWhen": "The record names it anything else."
+  },
+  "p.oren.wall": {
+   "owner": "orig.oren-clay",
+   "text": "Wheat below, grazing above, with a wall between that Mateo builds.",
+   "weight": 15,
+   "keptWhen": "Wall built before sowing.",
+   "brokenWhen": "Fields sown above the line or the wall never built."
+  },
+  "p.oren.buy": {
+   "owner": "orig.oren-clay",
+   "text": "The colony buys milk and meat from the herd at a fair price every week.",
+   "weight": 10,
+   "keptWhen": "Weekly purchase.",
+   "brokenWhen": "Three weeks without."
+  },
+  "p.mira.firstCut": {
+   "owner": "orig.mira-vale",
+   "text": "The Reed House takes the first cut of the rush beds each season, in writing.",
+   "weight": 15,
+   "keptWhen": "Settlers cut after the Reed House.",
+   "brokenWhen": "Settlers cut first."
+  },
+  "p.mira.paper": {
+   "owner": "orig.mira-vale",
+   "text": "Paper and ink for Mira from every ship.",
+   "weight": 10,
+   "keptWhen": "Paper delivered per ship.",
+   "brokenWhen": "Two ships without."
+  },
+  "p.tobin.noReedRoof": {
+   "owner": "orig.tobin-moss",
+   "text": "No watch platform, loft or settler work on the Reed House roof.",
+   "weight": 30,
+   "keptWhen": "Reed House roof untouched by settlers.",
+   "brokenWhen": "Anyone works on or climbs the Reed House roof."
+  },
+  "p.asha.waterFirst": {
+   "owner": "orig.asha-wren",
+   "text": "The barley terraces get the water first, every day, even in drought.",
+   "weight": 20,
+   "keptWhen": "Terraces watered first.",
+   "brokenWhen": "Fields watered first in a dry week."
+  },
+  "p.asha.channel": {
+   "owner": "orig.asha-wren",
+   "text": "Dig a new channel from the stream before asking for terrace water.",
+   "weight": 15,
+   "keptWhen": "Channel dug.",
+   "brokenWhen": "Terrace water taken before the channel exists."
+  },
+  "p.kellan.newGround": {
+   "owner": "orig.kellan-fen",
+   "text": "The settlers bury their dead in a new walled ground, not in the old churchyard.",
+   "weight": 15,
+   "keptWhen": "New ground used.",
+   "brokenWhen": "A settler buried in the old churchyard."
+  },
+  "p.bram.longWay": {
+   "owner": "orig.bram-vale",
+   "text": "The road from the landing goes the long way round the kesmun grove.",
+   "weight": 15,
+   "keptWhen": "Road built on the long route.",
+   "brokenWhen": "Road cut through the grove."
+  }
+ },
+ "facts": {
+  "f.willa.fifteen": {
+   "text": "Willa says there are fifteen of them. Kellan’s count says fourteen.",
+   "knownBy": [
+    "pc.founder"
+   ]
+  },
+  "f.ivo.boots": {
+   "text": "Ivo knows Mateo’s boot print and will recognise it at night.",
+   "knownBy": [
+    "orig.ivo-reed"
+   ]
+  },
+  "f.toma.glaze": {
+   "text": "The green-brown glaze is Toma’s father’s mix.",
+   "knownBy": [
+    "pc.founder"
+   ]
+  },
+  "f.nessa.feeding": {
+   "text": "Some households leave food at the treeline. Nessa will not say who.",
+   "knownBy": [
+    "pc.founder"
+   ]
+  },
+  "f.lina.catching": {
+   "text": "Lina says the sickness is catching and the island survived by acting as if it was.",
+   "knownBy": [
+    "pc.founder"
+   ]
+  },
+  "f.lina.bloomWarning": {
+   "text": "Lina warned that in the bloom, smoke feeds more people than bread.",
+   "knownBy": [
+    "pc.founder"
+   ]
+  },
+  "f.amara.place": {
+   "text": "Amara keeps an empty place at the table that is not to be sat in.",
+   "knownBy": [
+    "pc.founder"
+   ]
+  },
+  "f.soren.nameDoubt": {
+   "text": "Soren asked who Mateo is, not what his name is.",
+   "knownBy": [
+    "orig.soren-moss"
+   ]
+  },
+  "f.dara.oswin": {
+   "text": "Dara saw Oswin tie up the ferry. The ledger says it never came back.",
+   "knownBy": [
+    "pc.founder"
+   ]
+  },
+  "f.mira.father": {
+   "text": "Mira’s father was one of the six abandoned Castilians.",
+   "knownBy": [
+    "pc.founder"
+   ]
+  },
+  "f.mira.reedHouse": {
+   "text": "Mira keeps the Reed House now; Sela left it to her.",
+   "knownBy": [
+    "pc.founder"
+   ]
+  },
+  "f.tobin.notThatHouse": {
+   "text": "Tobin will take anyone onto any roof except the Reed House.",
+   "knownBy": [
+    "pc.founder"
+   ]
+  },
+  "f.asha.firstVerse": {
+   "text": "Asha taught Mateo the first verse of a song and warned him never to learn the last line.",
+   "knownBy": [
+    "pc.founder"
+   ]
+  },
+  "f.kellan.twoCounts": {
+   "text": "Kellan keeps two counts: the true one and the one he shows.",
+   "knownBy": [
+    "pc.founder"
+   ]
+  },
+  "f.bram.suspectsName": {
+   "text": "Bram can tell Mateo rides like a muleteer, not a hidalgo.",
+   "knownBy": [
+    "orig.bram-vale"
+   ]
+  }
+ },
+ "reactions": {
+  "orig.willa-reed": {
+   "repeat": {
+    "low": "You again. Say what you want from the step. Not inside.",
+    "mid": "Sit. Not that stool. That was Sela’s.",
+    "high": "Keilasa nasi. You heard me. Do not make me say it twice."
+   },
+   "growth": {
+    "60": "Forty new mouths. I counted them off the boat. I count everything that comes off boats now.",
+    "150": "There are more of you than there ever were of us. I knew that day would come. I did not know it would be on a washing day.",
+    "300": "Children in the lanes who do not know which door not to open. Teach them, or the island will.",
+    "500": "Five hundred. When I was a girl, five hundred was everyone who had ever lived here."
+   },
+   "promiseBroken": "You said it. I heard you say it. That is how promises work here: someone has to have heard.",
+   "missing": {
+    "worried": "{name} did not come in at dusk. {name} always comes in at dusk.",
+    "searching": "I have been to every door but one. Do not ask me which.",
+    "known": "Say it plainly. Did you see it, or were you told? I will not grieve for a rumour.",
+    "expect": "{name} is late. I will count to a hundred. Then I will count again.",
+    "checkWork": "Not at the work either. Two places. Two nothings.",
+    "ask": "You. When did you see {name}? Say the hour.",
+    "askNo": "Nobody. That is three people who saw nothing.",
+    "askClue": "By the trees, and not alone. Who was with {name}? Say it.",
+    "suspect": "Someone here knows. I am old. I can wait at a door longer than they can.",
+    "found": "{name}. Inside. Now. You can tell me where later.",
+    "confront": "You. You were the last one near {name}. Tell me what you brought back.",
+    "unresolved": "I set the bowl anyway. Fifteen. I will keep saying fifteen."
+   },
+   "law": {
+    "abolition": "So nobody owns anybody. Good. Now tell me who owns the land.",
+    "marriage": "Your law says a settler who marries one of us falls. Fall, then. We have caught people before."
+   },
+   "legacy": "He brought eight mouths and a paper. Look what he made of the paper. Now you have to make something of the mouths."
+  },
+  "orig.ivo-reed": {
+   "repeat": {
+    "low": "Your feet are loud. They were loud yesterday too.",
+    "mid": "Stand where I showed you. Better.",
+    "high": "I walked your route last night. Nothing on it. You can sleep."
+   },
+   "growth": {
+    "60": "Forty new pairs of boots. I am learning them. Tell them not to walk at night until I have.",
+    "150": "I cannot know everyone’s footsteps any more. That is how people go missing.",
+    "300": "Your soldiers walk in step. The Pale learn step too.",
+    "500": "Five hundred. Someone in this city is walking where they should not tonight. I just do not know who."
+   },
+   "promiseBroken": "You opened it. Or let it be opened. Same thing, at night.",
+   "missing": {
+    "worried": "{name}’s tracks go out. I have not found them coming back.",
+    "searching": "I walked every route twice. Ask your soldiers where they walked.",
+    "known": "I found where it happened. I am telling you what I saw, nothing else.",
+    "expect": "{name} should be on the path by now. I will wait at the edge.",
+    "checkWork": "Not here. The tools are where they were left. Cold.",
+    "ask": "Did you see {name} walk out? Which way. Show me.",
+    "askNo": "Nothing. Again. I will ask again.",
+    "askClue": "With someone, by the trees. Two sets of feet, then. I will find them.",
+    "suspect": "Tracks do not lie. People do. Someone here walked that route.",
+    "found": "{name}. You came back on your own feet. Good. Next time, tell me where you go.",
+    "confront": "Your feet. I know your feet. They were on {name}’s route.",
+    "unresolved": "I will walk it again at first light. And the night after."
+   },
+   "law": {
+    "abolition": "Good. Free people walk differently. You will hear it.",
+    "marriage": "Your law will punish you for marrying us. I have been punished for less."
+   },
+   "legacy": "He learned to stand still, in the end. Most do not. You walk like him, a little. Stop that."
+  },
+  "orig.toma-fen": {
+   "repeat": {
+    "low": "Shelf’s full. Come back with wood.",
+    "mid": "That bowl is yours. Don’t drop it, it’s good.",
+    "high": "I fired one in his glaze last night. It came out right. First time."
+   },
+   "growth": {
+    "60": "Forty more bowls. I can do forty. Tell me before the next forty.",
+    "150": "Your traders want my pots on the ship. They want me to sign them. I don’t sign things.",
+    "300": "So many people eating. Nobody watching anybody eat. I like a crowd, it turns out.",
+    "500": "There’s a kiln on the other side of the city now that isn’t mine. Good. Someone else can be looked at."
+   },
+   "promiseBroken": "They dug it. A wall full of my clay. I’ll know it every time I walk past.",
+   "missing": {
+    "worried": "{name} didn’t come for their bowl. They always come for their bowl.",
+    "searching": "I left food out. Ours, not the other kind. It wasn’t touched.",
+    "known": "Who saw it? Don’t tell me what people are saying. Who saw it?",
+    "expect": "{name}’s late. I’ll throw one more pot. Then I’ll worry.",
+    "checkWork": "Not at the work. The clay’s gone dry where they left it.",
+    "ask": "You seen {name}? Today, I mean. Not the usual way.",
+    "askNo": "No. Nobody. My hands won’t keep still.",
+    "askClue": "By the trees. With someone. Which someone?",
+    "suspect": "Somebody’s lying to me. I can hear it, like a crack in a firing.",
+    "found": "{name}! Sit. Eat. Don’t tell me yet, just eat.",
+    "confront": "You. Look at me, not at my hands. What happened to {name}?",
+    "unresolved": "I leave a bowl at the treeline. Ours. If it’s gone in the morning, I’ll know something."
+   },
+   "law": {
+    "abolition": "Then the people on the ship can make their own pots. I’ll show them the clay.",
+    "marriage": "You’d lose rank to marry one of us. Funny. You’d lose rank to marry me twice over, if they knew."
+   },
+   "legacy": "He kept the kiln lit, mostly. You keep it lit. That’s all I ask of anybody now."
+  },
+  "orig.nessa-clay": {
+   "repeat": {
+    "low": "I heard you were looking for me. I hear most things.",
+    "mid": "Salt came. You asked about the racks. You learn.",
+    "high": "Someone asked me who feeds at the trees. I told them to ask you. You did well."
+   },
+   "growth": {
+    "60": "Forty strangers. Forty more pairs of eyes on the treeline.",
+    "150": "Your people talk in the market about bowls in the woods. I hear it. So does everyone.",
+    "300": "The feeders have moved twice this year. Your city keeps arriving where they were.",
+    "500": "So many people. It is easier to hide in a crowd. Remember that I said that kindly."
+   },
+   "promiseBroken": "Your men cut inside the line. I know which trees. I know which houses lost their place.",
+   "missing": {
+    "worried": "{name} went out after dusk. I know why. I will not tell you.",
+    "searching": "I asked the people who leave things. Nobody has seen {name}. Nobody who would say.",
+    "known": "I know who did it. Whether I tell you depends on what you have done with what I told you before.",
+    "expect": "{name} is late. Is that worth saying out loud yet?",
+    "checkWork": "Not at the work. Did you expect them to be?",
+    "ask": "When did you last see {name}? Who else was there?",
+    "askNo": "No one saw. Or no one will say. Which is it, do you think?",
+    "askClue": "With someone, near the trees. Did you see the face, or only the shape?",
+    "suspect": "I know who walked out that way. Do you want me to tell you, or do you already know?",
+    "found": "You came back. Where were you? No. Tell me at home.",
+    "confront": "Why were you near {name} that night? I am asking once.",
+    "unresolved": "I leave a light where the path turns. Does that seem foolish to you?"
+   },
+   "law": {
+    "abolition": "Good. Now your people have one less thing to sell.",
+    "marriage": "A law about who may marry whom. Your people write a law for everything they are afraid of."
+   },
+   "legacy": "He kept a promise about the trees. Not all of them, but that one. Keep it too, or I will be very quiet at you."
+  },
+  "orig.lina-fen": {
+   "repeat": {
+    "low": "Cloth. I will not say it again. I will say it again.",
+    "mid": "Sit by the smoke. You look grey.",
+    "high": "Your Samuel is not a fool. Do not tell him I said so."
+   },
+   "growth": {
+    "60": "Forty new bodies who have never seen a bloom. I am making more cloth.",
+    "150": "Your people die in the bloom like we died the first year. They do not have fifty years of practice.",
+    "300": "I have an apprentice, or I do not. Either way I will not live to see five hundred.",
+    "500": "Five hundred. I counted coughs tonight instead. It is the same number, nearly."
+   },
+   "promiseBroken": "No care house, and the bloom came. I will not say I told you. I will just stand here.",
+   "missing": {
+    "worried": "{name} missed the smoke tonight. People who miss the smoke are either well or very sick.",
+    "searching": "I looked in the sick house first. That is where everyone looks last.",
+    "known": "Was it the sickness, or a person? It matters to how I mourn.",
+    "expect": "{name} is late. Late is a symptom. Of what, I do not know yet.",
+    "checkWork": "Not at the work. No cough on the air either.",
+    "ask": "Have you seen {name}? Coughing, limping, cheerful. Any of those.",
+    "askNo": "No. At my age you stop being surprised and start being tired.",
+    "askClue": "With someone, near the trees. That is not a fever. That is a person.",
+    "suspect": "This is not the sickness. The sickness does not hide what it did.",
+    "found": "{name}. Sit by the smoke. Let me see your eyes. Then I will shout at you.",
+    "confront": "You were near {name}. I have heard sick people lie for sixty years. Try again.",
+    "unresolved": "I keep a bed made in the sick house. Somebody always comes for it. Maybe {name}."
+   },
+   "law": {
+    "abolition": "Freedom is good for the lungs. I mean that as medicine.",
+    "marriage": "Marry who keeps you alive. Your law can keep itself."
+   },
+   "legacy": "He wore the cloth, in the end. You will wear it from the beginning. Sit. Let me look at your eyes."
+  },
+  "orig.amara-vale": {
+   "repeat": {
+    "low": "There is food. There is always food. Sit somewhere sensible.",
+    "mid": "You brought bread. You remembered.",
+    "high": "Sit by me tonight. Not because I like you. Because I like you."
+   },
+   "growth": {
+    "60": "Forty new people and not one has sat at my table. Bring them.",
+    "150": "We set two tables now. I like it. I like it more than I thought.",
+    "300": "Settler children ask me why the place is empty. I tell them it is for their grandmother. They believe me.",
+    "500": "Five hundred. I cannot feed five hundred. I can still keep one place."
+   },
+   "promiseBroken": "An empty bench where your people said they would sit. I counted. I always count the benches.",
+   "missing": {
+    "worried": "{name} didn’t come to supper. {name} always comes to supper.",
+    "searching": "I kept a place for {name} tonight. I know what that means here. I did it anyway.",
+    "known": "Tell me who saw it. Then tell me where. I need to know where to leave the bowl.",
+    "expect": "{name} is late for supper. Nobody is late for my supper.",
+    "checkWork": "Not at the work. I brought bread for nothing.",
+    "ask": "Have you seen {name}? Sit, eat, then tell me. No. Tell me first.",
+    "askNo": "Nobody. I will set the place anyway.",
+    "askClue": "With someone, by the trees. I want a name. I will feed whoever gives it to me.",
+    "suspect": "Somebody at my table knows. I can tell by who stopped eating.",
+    "found": "{name}. Sit. There is food. There is always food. Then tell me everything.",
+    "confront": "You ate at my table. You were near {name}. Bring me the truth instead of bread.",
+    "unresolved": "The place stays set. My mother’s, and now {name}’s. I am running out of table."
+   },
+   "law": {
+    "abolition": "Then everyone who sits at a table here sits there free. Good. Pass the salt.",
+    "marriage": "You lose rank for marrying one of us. You gain a table. Do your sums."
+   },
+   "legacy": "He came back to the table. Most do. Sit. Not there. You know where not."
+  },
+  "orig.soren-moss": {
+   "repeat": {
+    "low": "Stop at the door.",
+    "mid": "The house has seen you. Come in.",
+    "high": "Sit on my side of the door. Few people do."
+   },
+   "growth": {
+    "60": "More people than doors. That is when quarrels start. Bring them to me before they start.",
+    "150": "Two settler households quarrel over a fence. They came to my door. I did not expect that.",
+    "300": "Your city has a court now. It does not stop at the door. We will see what it remembers.",
+    "500": "I have carried more dead this year than in the ten before. The bell rope needs younger hands."
+   },
+   "promiseBroken": "The land came back to no one. The council heard that. The council always hears.",
+   "missing": {
+    "worried": "{name} has not been to the door in two days.",
+    "searching": "I walked the inland paths. I walked the ones I do not show anyone.",
+    "known": "The council will hear what was seen, and who saw it. Not before.",
+    "expect": "One of ours is late to the door. The house notices.",
+    "checkWork": "Not at their work. The house and the work have both been asked.",
+    "ask": "Child. Have you seen the one who keeps that house? Speak slowly.",
+    "askNo": "No one. The island is large and the council is patient.",
+    "askClue": "With another, by the trees. The council will want to know which other.",
+    "suspect": "Someone carries this and has not set it down. The house waits for them to stop at the door.",
+    "found": "You came back to the door. Stop there. Let the house see you. Now come in.",
+    "confront": "Stop at the door. You were near the one we lost. The council will hear it from you, now.",
+    "unresolved": "The door stays unbarred one more night. Then another. That is how we wait."
+   },
+   "law": {
+    "abolition": "A law that gives people back to themselves. The council has no objection. Several of us have wept.",
+    "marriage": "Your law makes marriage a door with a toll. Our doors do not charge."
+   },
+   "legacy": "They stopped at the door, at the end. Not out of fear. You, stop at the door. The house wants to see you."
+  },
+  "orig.dara-wren": {
+   "repeat": {
+    "low": "What did you see today? Not what you heard.",
+    "mid": "You said “I was told” to Fray Tomás yesterday. I heard. Good.",
+    "high": "Asha asked if I would come home. I said I would ask you about the water first. Then I said yes anyway."
+   },
+   "growth": {
+    "60": "A ship tied up. I watched the rope. It was tied from outside.",
+    "150": "Your people write everything. Half of it nobody saw.",
+    "300": "There are children here who will only ever know what they were told. Teach them the endings.",
+    "500": "Five hundred. I saw every one of them arrive. That is not a figure of speech."
+   },
+   "promiseBroken": "The record says something else. I read it. Mira read it to me. Twice.",
+   "missing": {
+    "worried": "{name} is not where {name} said. I saw {name} go. I did not see {name} come back.",
+    "searching": "I am asking everyone the same question. What did you see. Nobody saw.",
+    "known": "Say “I saw it” or say nothing.",
+    "expect": "{name} said dusk. I heard it. It is past dusk.",
+    "checkWork": "Not at the work. I checked myself. I am not repeating anyone.",
+    "ask": "Did you see {name} today? Saw. Not heard.",
+    "askNo": "Nobody saw. Then nobody can say. Remember that.",
+    "askClue": "You saw {name} by the trees, with someone? You saw it? Then say it to the council.",
+    "suspect": "I have a shape and a place. Not a face. That is not enough to say. It is enough to watch.",
+    "found": "{name}. I see you. I am saying it out loud so it counts.",
+    "confront": "I saw you near {name}. I am saying I saw. You know what that means here.",
+    "unresolved": "Missing. Not dead. Nobody saw. I will not let anyone say more than that."
+   },
+   "law": {
+    "abolition": "I saw it written. I saw them read it to the ship people. Good.",
+    "marriage": "Your law is told, not seen. I will believe it when I see someone lose a house over it."
+   },
+   "legacy": "I saw him die. That is a sentence I can say properly. I will tell you the rest when you ask the right way."
+  },
+  "orig.oren-clay": {
+   "repeat": {
+    "low": "Mm.",
+    "mid": "Milk’s by the door. Take it.",
+    "high": "I went to the church last night. I’ll tell you what I found when I can say it."
+   },
+   "growth": {
+    "60": "New people want milk. Good. The goats are busy.",
+    "150": "Someone’s dog went for the herd. I didn’t hurt the dog. Tell them.",
+    "300": "Your butchers buy from Battista now. Cheaper. Not better.",
+    "500": "Five hundred people. One herd. You do the sums."
+   },
+   "promiseBroken": "No wall. Goats in the wheat. Settlers shouting at me. I told you where they’d go.",
+   "missing": {
+    "worried": "{name} didn’t come for milk.",
+    "searching": "I looked where I’d look for a lost goat. That’s everywhere.",
+    "known": "I carried them home. Don’t ask me what I carried.",
+    "expect": "Mm. {name}’s late.",
+    "checkWork": "Not here.",
+    "ask": "{name}. Seen them?",
+    "askNo": "No. Mm.",
+    "askClue": "Trees. With someone. I’ll go.",
+    "suspect": "Someone knows. I carry things. I know what heavy looks like.",
+    "found": "{name}. Here. Milk. Drink it.",
+    "confront": "You. You were there. Don’t make me carry this too.",
+    "unresolved": "I leave the milk by the door. Every morning. In case."
+   },
+   "law": {
+    "abolition": "Good.",
+    "marriage": "Your people make love into rank. Ours just make it."
+   },
+   "legacy": "He drank the milk, the first day. Here. That’s yours now."
+  },
+  "orig.mira-vale": {
+   "repeat": {
+    "low": "Don Álvaro. Is there something to translate?",
+    "mid": "I read Fray Tomás’s chronicle. He likes you more on paper.",
+    "high": "Sit. Tell me your real accent’s town. I won’t write it down."
+   },
+   "growth": {
+    "60": "I wrote forty names in the register. I wrote them the way they said them, not the way the clerk spelled them.",
+    "150": "Your people want to know our names for the register. I give them the settler ones. You know why.",
+    "300": "Children speak both now, badly. I am delighted.",
+    "500": "Five hundred names. Fourteen of them are ours. I counted twice."
+   },
+   "promiseBroken": "You cut first. I wrote it down that you would not. Paper remembers, Don Álvaro. You taught us that.",
+   "missing": {
+    "worried": "{name} is not in the house. I checked the register as if that would help.",
+    "searching": "I asked in Castilian and in Keilan. Different people answered.",
+    "known": "I will write it down when I know who saw it. Not before. I know what paper does.",
+    "expect": "{name} is late. I have written the hour. I will write the next one too.",
+    "checkWork": "Not at the work. Nobody has signed for them since morning.",
+    "ask": "Have you seen {name}? ¿Has visto a {name}? Answer in either.",
+    "askNo": "Nothing in Keilan, nothing in Castilian. Nada.",
+    "askClue": "With someone, by the trees. Who? Dime quién. Say the name.",
+    "suspect": "Somebody’s story has changed twice. I keep the first one. Paper remembers.",
+    "found": "{name}. You are back. I am crossing it out. Look, I am crossing it out.",
+    "confront": "Usted. You were near {name}. I wrote down where you said you were. It does not match.",
+    "unresolved": "I will not write dead. I write not yet found. I write it every morning."
+   },
+   "law": {
+    "abolition": "I translated it for the ship people myself. Every word. I did not soften it.",
+    "marriage": "A settler who marries us falls. My father fell. He seemed happy at the bottom."
+   },
+   "legacy": "His name was never his. You know that by now. Do you want to know what we called him, inside?"
+  },
+  "orig.tobin-moss": {
+   "repeat": {
+    "low": "Busy. Up here. Shout.",
+    "mid": "Your builders are getting better. Don’t tell them.",
+    "high": "There is no loft. Thank you for not asking."
+   },
+   "growth": {
+    "60": "Forty roofs. Your builders think thatch is just grass on top. It’s not.",
+    "150": "I’ve roofed more settler houses than island ones now. They hold. I’m a bit proud.",
+    "300": "Tile, now. From the mainland. I hate tile. It’s very good.",
+    "500": "I can see the whole city from up here. Every roof. I know who’s under most of them."
+   },
+   "promiseBroken": "Someone was on the Reed House roof. Don’t tell me who. Just don’t.",
+   "missing": {
+    "worried": "{name} isn’t home. The house is too quiet. Quieter than it should be.",
+    "searching": "I checked every roof. Every one I can get onto.",
+    "known": "Who saw it? From where? I’ll go and stand there.",
+    "expect": "{name}’s late. Probably on a roof. Not mine. I’d know.",
+    "checkWork": "Not at the work. Not on the ridge either. I looked up first. I always look up.",
+    "ask": "Seen {name}? Up, down, anywhere. I’ll take anywhere.",
+    "askNo": "Nobody. Right. Fine. I’ll go higher and look.",
+    "askClue": "By the trees, with someone? That’s not a joke. I’m not joking.",
+    "suspect": "Somebody’s keeping a secret. I know what that looks like from the inside. Never mind.",
+    "found": "{name}! You. Never mind. You’re back. Come down from wherever you were.",
+    "confront": "You. Don’t change the subject. That’s my trick. Where’s {name}?",
+    "unresolved": "I go up at dusk and look for a lamp that isn’t there. Then I come down. Then I go up."
+   },
+   "law": {
+    "abolition": "Good. Free people build better. They want the house to stand.",
+    "marriage": "Your rules about marrying are like tile. Heavy, and they slide off eventually."
+   },
+   "legacy": "He never went up the Reed House. I want you to know that. You won’t either."
+  },
+  "orig.asha-wren": {
+   "repeat": {
+    "low": "Not singing. You can go.",
+    "mid": "First verse. Go on. Better.",
+    "high": "Dara might come home. Don’t look at me like that. Like that is fine."
+   },
+   "growth": {
+    "60": "Your sailors sing at night. Badly. Arkaitz sings well. Don’t tell him.",
+    "150": "Settler children are singing my first verse in the lanes. Wrong. I could cry.",
+    "300": "I hear the song in three languages now. Nobody has finished it. Yet.",
+    "500": "A city that sings. I didn’t think I would live to complain about it."
+   },
+   "promiseBroken": "The water went to your fields first. In a dry week. I heard you say it twice.",
+   "missing": {
+    "worried": "{name} didn’t come to the quern. I sang louder. Nothing answered.",
+    "searching": "If the woods sing back tonight, I will know. I don’t want to know that way.",
+    "known": "Sing it to me. No. Tell it. Tell it plainly.",
+    "expect": "{name} is late. I’ll sing the long verse. They’ll come by the end of it.",
+    "checkWork": "Not at the work. The quern’s quiet. I hate a quiet quern.",
+    "ask": "Have you seen {name}? Don’t sing it. Just say.",
+    "askNo": "Nobody. Then I sing louder.",
+    "askClue": "With someone, by the trees. Say the rest plain. I can’t sing this one.",
+    "suspect": "Somebody here has a verse they won’t finish. I know the sound.",
+    "found": "{name}, {name}, home again. Don’t laugh, I’m singing. I get to.",
+    "confront": "You. No song for this. Where is {name}?",
+    "unresolved": "I sing the first verse at the treeline every night. I stop before the last line. You know why."
+   },
+   "law": {
+    "abolition": "There is a song for this. Nobody’s needed it in fifty years.",
+    "marriage": "Dara and I don’t need your law. We need the same roof."
+   },
+   "legacy": "He learned the first verse. Here, I’ll teach you. Never the last line. You know why now."
+  },
+  "orig.kellan-fen": {
+   "repeat": {
+    "low": "Still one. Still the one.",
+    "mid": "Your count says sixty-one. Mine says sixty. One of us is kind.",
+    "high": "Thirteen bowls tonight. Do not write it down."
+   },
+   "growth": {
+    "60": "Sixty. I counted them off the boat and then I counted them again at supper. Two went missing between. Ask why.",
+    "150": "Your register and my tally disagree by one. They always will.",
+    "300": "I cannot count this many by eye any more. That frightens me more than the dark.",
+    "500": "Five hundred. In my count, five hundred and one. You know who."
+   },
+   "promiseBroken": "Someone went into the old ground. I know because the stones are counted, and one moved.",
+   "missing": {
+    "worried": "{name} is not in the count tonight. I counted three times.",
+    "searching": "Missing is not dead. Missing is a number with no answer. I hate those.",
+    "known": "I will carve the stone when someone has seen it. Not when someone has said it.",
+    "expect": "{name} is late. Two lamps lit since. I am counting the third.",
+    "checkWork": "Not at the work. Two places checked. The count does not change.",
+    "ask": "Have you seen {name}? When. A number, please. Morning is not a number.",
+    "askNo": "Nobody. That is four people who saw nothing. Four is not an answer.",
+    "askClue": "With someone, by the trees. One and one. I want the second one.",
+    "suspect": "The numbers do not add up, and numbers are honest. People are the remainder.",
+    "found": "{name}. Back. The count is right again. Do not do that to my count.",
+    "confront": "You were near {name}. I counted you on that path. I count everyone.",
+    "unresolved": "Missing is not dead. I keep {name} on the count. One more bowl. Do not write it down."
+   },
+   "law": {
+    "abolition": "One count, now. Free. I have wanted to carve that word for fifty years.",
+    "marriage": "Your law counts a marriage as a loss. Your law is bad at arithmetic."
+   },
+   "legacy": "I carved his stone. Plain. One mark. You will want to know whether it is a fed stone. Ask me properly."
+  },
+  "orig.bram-vale": {
+   "repeat": {
+    "low": "Don Álvaro.",
+    "mid": "You’re sitting a horse better. Muleteers learn fast.",
+    "high": "Battista offered me passage. I said I’d think. I’m thinking at you."
+   },
+   "growth": {
+    "60": "A ship came. I stood on the beach and didn’t get on it.",
+    "150": "The road is busy. I hate it. I built it. I’m very proud of it.",
+    "300": "Your soldiers ride my horses badly. One of them rides well. I noticed.",
+    "500": "Five hundred people, and I still know every way off this island. I just don’t take them."
+   },
+   "promiseBroken": "You cut the grove. I rode the long way anyway. I’m the only one.",
+   "missing": {
+    "worried": "{name} took a horse and the horse came back alone.",
+    "searching": "I rode every road. Then the ones that aren’t roads.",
+    "known": "Who saw it? I want to ride there and see it too.",
+    "expect": "{name} is late. The horses are back. That is the part I do not like.",
+    "checkWork": "Not at the work. Nadie. Nobody has seen them since the road.",
+    "ask": "You. Have you seen {name}? On the road, off the road, anywhere.",
+    "askNo": "Nobody. Of course. Claro que no.",
+    "askClue": "With someone, by the trees. Dime quién. Quietly.",
+    "suspect": "Alguien miente. Someone is lying. I have ridden with liars. They sit a horse differently.",
+    "found": "{name}. Gracias a Dios. Now get on the horse. I’ll shout at you on the way.",
+    "confront": "Usted sabe. You know what happened to {name}. Say it in either language.",
+    "unresolved": "I ride the long road every morning. In case. The horse knows the way now."
+   },
+   "law": {
+    "abolition": "Good. I’ll tell the people on the ship myself. In Castilian. Slowly.",
+    "marriage": "Your law has never had a word for me. I have managed."
+   },
+   "legacy": "He wasn’t Álvaro de Lerma. I knew from the first day. Ask me what his name was, if you want. I might know."
+  }
+ },
+ "missingOthers": {
+  "_note": "v112 Mantecas, in Claude B's voice: lines for searchers outside the fixed cast (settlers, crew without their own set). Settlers grieve on a rumour (KNOWLEDGE-AND-SEARCH §3). Same keys as reactions.*.missing.",
+  "settler": {
+   "expect": "{name} said before dark. It is dark.",
+   "worried": "Where is {name}? This isn’t like them.",
+   "searching": "{name}? Are you in there? Open up.",
+   "checkWork": "Not at the work either. Nobody’s seen them all day.",
+   "ask": "Have you seen {name}? Today, I mean.",
+   "askNo": "Nobody. Nobody ever sees anything here.",
+   "askClue": "By the trees, with someone? Who? Who was it?",
+   "suspect": "Somebody here knows where {name} went. I’ll find out who.",
+   "edge": "{name}! {name}, answer me!",
+   "unresolved": "I’ll look again at first light. And every light after.",
+   "known": "No. Not {name}. Not here, not like this.",
+   "found": "{name}! God be thanked. Where were you?",
+   "confront": "You. You know what happened to {name}. Say it."
+  }
+ }
+}

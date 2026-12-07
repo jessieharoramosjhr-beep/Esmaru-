@@ -1,0 +1,70 @@
+{
+  "version": "1.10",
+  "build": "esmaru-1.10-neighbours1",
+  "deployed_js_sha256": "c2d648587d6094482f6157b9301c084b03c15f7a0ac142510b360fc9aaa2c092",
+  "source_sha256": "fe1c059b1b3469f5f15b15fb580bc45f8b4e5fc79edc81fb4f61b3e5cf0db995",
+  "neighbourhood_module_sha256": "e1ab0242081a15944d4879cd6e67eabe81a8bcd1ed85b556c0894938a760bbac",
+  "checks": [
+    {
+      "name": "chapter-controller",
+      "passed": 14
+    },
+    {
+      "name": "controller",
+      "passed": 19
+    },
+    {
+      "name": "journey",
+      "passed": 8
+    },
+    {
+      "name": "save-controller",
+      "passed": 5
+    },
+    {
+      "name": "cleanup-controller",
+      "passed": 9
+    },
+    {
+      "name": "neighbours-controller",
+      "passed": 12
+    },
+    {
+      "name": "sites-crowds-controller",
+      "passed": 6
+    },
+    {
+      "name": "Readable-source regression groups",
+      "passed": 21
+    },
+    {
+      "name": "Hook differential/API checks",
+      "passed": true
+    },
+    {
+      "name": "PWA cache groups",
+      "passed": 3
+    },
+    {
+      "name": "Pure election/eligibility/deadline model groups",
+      "passed": 2
+    }
+  ],
+  "audio_files": 139,
+  "current_recordings": 101,
+  "audio_changed": false,
+  "limitations": [
+    "Real Chromium WebGL with a simulated standard Xbox gamepad; no physical iPhone 13, Safari, Chromebook or controller measurement.",
+    "Positions, resources, clocks and some resident duties/medical states are staged in targeted browser fixtures. Wildlife is disabled in the prolonged assembly fixture to isolate civic decisions.",
+    "Crowd test measures submitted bodies and scheduling priority; it is not FPS, GPU timing or a physical memory measurement.",
+    "Fresh opening, community mechanics, shore/canoe, menus and current Save/Continue were exercised; not every later story branch or ending.",
+    "Old-world conversion is not a release goal; browser saves are not automatically erased."
+  ],
+  "distribution_omissions": [
+    "audio/music/acoustic1191.mp3",
+    "audio/music/culture1192.mp3",
+    "audio/music/island-nylon1190.mp3",
+    "audio/music/polished2/manifest.json"
+  ],
+  "runtime_recordings_unchanged": true
+}

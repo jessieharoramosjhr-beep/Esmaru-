@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "s": "The settlement dialogue leads to repairing the actual Original door with real timber"
+    },
+    {
+      "s": "Negotiation records retained title and moves the same chapter into real construction"
+    },
+    {
+      "s": "Controller Build Book placement shows real beds, dimensions, foundation, entrance and approach before placing the promised house"
+    },
+    {
+      "s": "Three controller work shifts build the real house over one game day, with material use and visible construction stages"
+    },
+    {
+      "s": "Inspection requires an actual route from the finished entrance to the working well"
+    },
+    {
+      "s": "Named crew navigate from their real positions to their reserved doorway before arrival is recorded",
+      "data": [
+        {
+          "name": "Inés",
+          "x": 135.2857808882776,
+          "z": 129.1292298411126
+        },
+        {
+          "name": "Arkaitz",
+          "x": 146.18986487548145,
+          "z": 128.47911971324638
+        }
+      ]
+    },
+    {
+      "s": "Controller invitation brings the real household to its door and consumes a portion per actual eater"
+    },
+    {
+      "s": "A volunteer walks to the real well and home, delivering exactly two jugs once per day"
+    },
+    {
+      "s": "The cook reaches a real hearth and converts one actual fish and log into food"
+    },
+    {
+      "s": "The chapter leads into the existing funded night watch and Gil’s concrete opposition"
+    },
+    {
+      "s": "The morning account uses actual observed light, present watch and household survival"
+    },
+    {
+      "s": "The morning conversation completes the settlement chapter and leads to the next real civic work"
+    },
+    {
+      "s": "The complete chapter, work days, meal, night and memories persist in the actual save"
+    },
+    {
+      "s": "Controller disconnect clears held movement and actions"
+    }
+  ],
+  "state": {
+    "game": [],
+    "chapter": [],
+    "craft": []
+  },
+  "housingHash": "10d3a81e402786f18c96bcdc3a26c815e02d52df56498ac7cdd1a45702670ffb",
+  "sourceHash": "c2d648587d6094482f6157b9301c084b03c15f7a0ac142510b360fc9aaa2c092",
+  "civicHash": "15f8867ff97a3202a6868fa31eca0aa1aa523322eaa9ed7f40f74033ea5834e3"
+}

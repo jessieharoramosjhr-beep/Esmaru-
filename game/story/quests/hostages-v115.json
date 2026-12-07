@@ -1,0 +1,869 @@
+{
+ "version": 1,
+ "author": "Claude B",
+ "route": "darkPath",
+ "note": "First words of each Original held captive on Dark Path, and how they answer kindness, work and cruelty. Keilan lines are existing KEILAN72 phrases.",
+ "hostages": {
+  "orig.willa-reed": {
+   "sceneId": "hostage.willa-reed",
+   "actorId": "orig.willa-reed",
+   "lines": [
+    {
+     "speaker": "orig.willa-reed",
+     "text": "You took my house. Now you want my voice. You may have neither."
+    },
+    {
+     "speaker": "orig.willa-reed",
+     "text": "Keila silvu aatha.",
+     "keilanPhrase": "coldHearth"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "willa.hostage.kind",
+     "slot": "left",
+     "text": "Food and water. You will not die here.",
+     "response": [
+      {
+       "speaker": "orig.willa-reed",
+       "text": "You fed us. I counted it. It does not make us even."
+      }
+     ],
+     "effects": {
+      "regard": 5,
+      "grievance": -5
+     }
+    },
+    {
+     "choiceId": "willa.hostage.work",
+     "slot": "top",
+     "text": "You will work for this house, and be fed for it.",
+     "response": [
+      {
+       "speaker": "orig.willa-reed",
+       "text": "I will cook, because the others are hungry. Not for you."
+      }
+     ],
+     "effects": {
+      "regard": -3
+     }
+    },
+    {
+     "choiceId": "willa.hostage.cruel",
+     "slot": "right",
+     "text": "Behave, or your kin pay for it.",
+     "response": [
+      {
+       "speaker": "orig.willa-reed",
+       "text": "Do what you like. My sister heard worse at the door."
+      }
+     ],
+     "effects": {
+      "regard": -10,
+      "grievance": 25,
+      "standing": {
+       "settlers": 1
+      }
+     }
+    }
+   ]
+  },
+  "orig.ivo-reed": {
+   "sceneId": "hostage.ivo-reed",
+   "actorId": "orig.ivo-reed",
+   "lines": [
+    {
+     "speaker": "orig.ivo-reed",
+     "text": "Untie my hands and say that again."
+    },
+    {
+     "speaker": "orig.ivo-reed",
+     "text": "Kastila thaal ma tensitha.",
+     "keilanPhrase": "notKnowLand"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "ivo.hostage.kind",
+     "slot": "left",
+     "text": "Food and water. You will not die here.",
+     "response": [
+      {
+       "speaker": "orig.ivo-reed",
+       "text": "Water. Thank you. I still know your boots."
+      }
+     ],
+     "effects": {
+      "regard": 5,
+      "grievance": -5
+     }
+    },
+    {
+     "choiceId": "ivo.hostage.work",
+     "slot": "top",
+     "text": "You will work for this house, and be fed for it.",
+     "response": [
+      {
+       "speaker": "orig.ivo-reed",
+       "text": "I will carry. I will not fight for you. Ever."
+      }
+     ],
+     "effects": {
+      "regard": -3
+     }
+    },
+    {
+     "choiceId": "ivo.hostage.cruel",
+     "slot": "right",
+     "text": "Behave, or your kin pay for it.",
+     "response": [
+      {
+       "speaker": "orig.ivo-reed",
+       "text": "You think I fear pain. I fear what walks at night. You are small."
+      }
+     ],
+     "effects": {
+      "regard": -10,
+      "grievance": 25,
+      "standing": {
+       "settlers": 1
+      }
+     }
+    }
+   ]
+  },
+  "orig.toma-fen": {
+   "sceneId": "hostage.toma-fen",
+   "actorId": "orig.toma-fen",
+   "lines": [
+    {
+     "speaker": "orig.toma-fen",
+     "text": "Let me keep my hands warm. I need them for the clay."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "toma.hostage.kind",
+     "slot": "left",
+     "text": "Food and water. You will not die here.",
+     "response": [
+      {
+       "speaker": "orig.toma-fen",
+       "text": "You let me work the kiln. I will remember that, and the rest."
+      }
+     ],
+     "effects": {
+      "regard": 5,
+      "grievance": -5
+     }
+    },
+    {
+     "choiceId": "toma.hostage.work",
+     "slot": "top",
+     "text": "You will work for this house, and be fed for it.",
+     "response": [
+      {
+       "speaker": "orig.toma-fen",
+       "text": "Pots, then. Your people eat out of my work either way."
+      }
+     ],
+     "effects": {
+      "regard": -3
+     }
+    },
+    {
+     "choiceId": "toma.hostage.cruel",
+     "slot": "right",
+     "text": "Behave, or your kin pay for it.",
+     "response": [
+      {
+       "speaker": "orig.toma-fen",
+       "text": "Hurt my hands and you will eat off the ground."
+      }
+     ],
+     "effects": {
+      "regard": -10,
+      "grievance": 25,
+      "standing": {
+       "settlers": 1
+      }
+     }
+    }
+   ]
+  },
+  "orig.nessa-clay": {
+   "sceneId": "hostage.nessa-clay",
+   "actorId": "orig.nessa-clay",
+   "lines": [
+    {
+     "speaker": "orig.nessa-clay",
+     "text": "I hear your men talk. I hear everything. That is all you need to know about me."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "nessa.hostage.kind",
+     "slot": "left",
+     "text": "Food and water. You will not die here.",
+     "response": [
+      {
+       "speaker": "orig.nessa-clay",
+       "text": "Salt and water. You are learning. Too late."
+      }
+     ],
+     "effects": {
+      "regard": 5,
+      "grievance": -5
+     }
+    },
+    {
+     "choiceId": "nessa.hostage.work",
+     "slot": "top",
+     "text": "You will work for this house, and be fed for it.",
+     "response": [
+      {
+       "speaker": "orig.nessa-clay",
+       "text": "Hides, then. I will scrape them slowly."
+      }
+     ],
+     "effects": {
+      "regard": -3
+     }
+    },
+    {
+     "choiceId": "nessa.hostage.cruel",
+     "slot": "right",
+     "text": "Behave, or your kin pay for it.",
+     "response": [
+      {
+       "speaker": "orig.nessa-clay",
+       "text": "Go on. Silence is the one thing I am better at than you."
+      }
+     ],
+     "effects": {
+      "regard": -10,
+      "grievance": 25,
+      "standing": {
+       "settlers": 1
+      }
+     }
+    }
+   ]
+  },
+  "orig.lina-fen": {
+   "sceneId": "hostage.lina-fen",
+   "actorId": "orig.lina-fen",
+   "lines": [
+    {
+     "speaker": "orig.lina-fen",
+     "text": "I am eighty-one. Whatever you do, do it quickly. I have patients."
+    },
+    {
+     "speaker": "orig.lina-fen",
+     "text": "Ruvei aikonka.",
+     "keilanPhrase": "bloomComes"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "lina.hostage.kind",
+     "slot": "left",
+     "text": "Food and water. You will not die here.",
+     "response": [
+      {
+       "speaker": "orig.lina-fen",
+       "text": "Thank you for the blanket. It does not change the bloom."
+      }
+     ],
+     "effects": {
+      "regard": 5,
+      "grievance": -5
+     }
+    },
+    {
+     "choiceId": "lina.hostage.work",
+     "slot": "top",
+     "text": "You will work for this house, and be fed for it.",
+     "response": [
+      {
+       "speaker": "orig.lina-fen",
+       "text": "I will tend your sick. They are still sick people."
+      }
+     ],
+     "effects": {
+      "regard": -3
+     }
+    },
+    {
+     "choiceId": "lina.hostage.cruel",
+     "slot": "right",
+     "text": "Behave, or your kin pay for it.",
+     "response": [
+      {
+       "speaker": "orig.lina-fen",
+       "text": "You will need my smoke in the bloom. Remember who you did this to."
+      }
+     ],
+     "effects": {
+      "regard": -10,
+      "grievance": 25,
+      "standing": {
+       "settlers": 1
+      }
+     }
+    }
+   ]
+  },
+  "orig.amara-vale": {
+   "sceneId": "hostage.amara-vale",
+   "actorId": "orig.amara-vale",
+   "lines": [
+    {
+     "speaker": "orig.amara-vale",
+     "text": "Am I to set your table now? In my own house?"
+    },
+    {
+     "speaker": "orig.amara-vale",
+     "text": "Nen thusa aatha.",
+     "keilanPhrase": "hunger"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "amara.hostage.kind",
+     "slot": "left",
+     "text": "Food and water. You will not die here.",
+     "response": [
+      {
+       "speaker": "orig.amara-vale",
+       "text": "You brought bread. My mother would have laughed."
+      }
+     ],
+     "effects": {
+      "regard": 5,
+      "grievance": -5
+     }
+    },
+    {
+     "choiceId": "amara.hostage.work",
+     "slot": "top",
+     "text": "You will work for this house, and be fed for it.",
+     "response": [
+      {
+       "speaker": "orig.amara-vale",
+       "text": "I will cook. You will taste everything I make before your men do."
+      }
+     ],
+     "effects": {
+      "regard": -3
+     }
+    },
+    {
+     "choiceId": "amara.hostage.cruel",
+     "slot": "right",
+     "text": "Behave, or your kin pay for it.",
+     "response": [
+      {
+       "speaker": "orig.amara-vale",
+       "text": "Careful what you threaten. I am very hungry, and very polite."
+      }
+     ],
+     "effects": {
+      "regard": -10,
+      "grievance": 25,
+      "standing": {
+       "settlers": 1
+      }
+     }
+    }
+   ]
+  },
+  "orig.soren-moss": {
+   "sceneId": "hostage.soren-moss",
+   "actorId": "orig.soren-moss",
+   "lines": [
+    {
+     "speaker": "orig.soren-moss",
+     "text": "The door one does not kneel. Not for keepers, not for walkers, not for you."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "soren.hostage.kind",
+     "slot": "left",
+     "text": "Food and water. You will not die here.",
+     "response": [
+      {
+       "speaker": "orig.soren-moss",
+       "text": "You stopped at the door this time. Why now?"
+      }
+     ],
+     "effects": {
+      "regard": 5,
+      "grievance": -5
+     }
+    },
+    {
+     "choiceId": "soren.hostage.work",
+     "slot": "top",
+     "text": "You will work for this house, and be fed for it.",
+     "response": [
+      {
+       "speaker": "orig.soren-moss",
+       "text": "I will carry your dead. Someone must."
+      }
+     ],
+     "effects": {
+      "regard": -3
+     }
+    },
+    {
+     "choiceId": "soren.hostage.cruel",
+     "slot": "right",
+     "text": "Behave, or your kin pay for it.",
+     "response": [
+      {
+       "speaker": "orig.soren-moss",
+       "text": "Strike me. The house remembers it either way."
+      }
+     ],
+     "effects": {
+      "regard": -10,
+      "grievance": 25,
+      "standing": {
+       "settlers": 1
+      }
+     }
+    }
+   ]
+  },
+  "orig.dara-wren": {
+   "sceneId": "hostage.dara-wren",
+   "actorId": "orig.dara-wren",
+   "lines": [
+    {
+     "speaker": "orig.dara-wren",
+     "text": "I saw you take the house. I will say so to anyone who asks, for the rest of my life."
+    },
+    {
+     "speaker": "orig.dara-wren",
+     "text": "Kastila sulokitha kithiltha.",
+     "keilanPhrase": "lieMarks"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "dara.hostage.kind",
+     "slot": "left",
+     "text": "Food and water. You will not die here.",
+     "response": [
+      {
+       "speaker": "orig.dara-wren",
+       "text": "Water. I saw you bring it yourself. Noted."
+      }
+     ],
+     "effects": {
+      "regard": 5,
+      "grievance": -5
+     }
+    },
+    {
+     "choiceId": "dara.hostage.work",
+     "slot": "top",
+     "text": "You will work for this house, and be fed for it.",
+     "response": [
+      {
+       "speaker": "orig.dara-wren",
+       "text": "I will row. I know the water better than your men."
+      }
+     ],
+     "effects": {
+      "regard": -3
+     }
+    },
+    {
+     "choiceId": "dara.hostage.cruel",
+     "slot": "right",
+     "text": "Behave, or your kin pay for it.",
+     "response": [
+      {
+       "speaker": "orig.dara-wren",
+       "text": "Do it where I can see. I testify to everything."
+      }
+     ],
+     "effects": {
+      "regard": -10,
+      "grievance": 25,
+      "standing": {
+       "settlers": 1
+      }
+     }
+    }
+   ]
+  },
+  "orig.oren-clay": {
+   "sceneId": "hostage.oren-clay",
+   "actorId": "orig.oren-clay",
+   "lines": [
+    {
+     "speaker": "orig.oren-clay",
+     "text": "Mm."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "oren.hostage.kind",
+     "slot": "left",
+     "text": "Food and water. You will not die here.",
+     "response": [
+      {
+       "speaker": "orig.oren-clay",
+       "text": "You remembered the milk. Mm."
+      }
+     ],
+     "effects": {
+      "regard": 5,
+      "grievance": -5
+     }
+    },
+    {
+     "choiceId": "oren.hostage.work",
+     "slot": "top",
+     "text": "You will work for this house, and be fed for it.",
+     "response": [
+      {
+       "speaker": "orig.oren-clay",
+       "text": "I will carry. That is what I do."
+      }
+     ],
+     "effects": {
+      "regard": -3
+     }
+    },
+    {
+     "choiceId": "oren.hostage.cruel",
+     "slot": "right",
+     "text": "Behave, or your kin pay for it.",
+     "response": [
+      {
+       "speaker": "orig.oren-clay",
+       "text": "Hit me. The goats will still need milking."
+      }
+     ],
+     "effects": {
+      "regard": -10,
+      "grievance": 25,
+      "standing": {
+       "settlers": 1
+      }
+     }
+    }
+   ]
+  },
+  "orig.mira-vale": {
+   "sceneId": "hostage.mira-vale",
+   "actorId": "orig.mira-vale",
+   "lines": [
+    {
+     "speaker": "orig.mira-vale",
+     "text": "Hablo castellano. So you understand exactly what I think of you."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "mira.hostage.kind",
+     "slot": "left",
+     "text": "Food and water. You will not die here.",
+     "response": [
+      {
+       "speaker": "orig.mira-vale",
+       "text": "Paper. You remembered. That is a dangerous gift."
+      }
+     ],
+     "effects": {
+      "regard": 5,
+      "grievance": -5
+     }
+    },
+    {
+     "choiceId": "mira.hostage.work",
+     "slot": "top",
+     "text": "You will work for this house, and be fed for it.",
+     "response": [
+      {
+       "speaker": "orig.mira-vale",
+       "text": "I will write your letters. I will write them very precisely."
+      }
+     ],
+     "effects": {
+      "regard": -3
+     }
+    },
+    {
+     "choiceId": "mira.hostage.cruel",
+     "slot": "right",
+     "text": "Behave, or your kin pay for it.",
+     "response": [
+      {
+       "speaker": "orig.mira-vale",
+       "text": "Hurt me and your letters stop. Nobody else here writes."
+      }
+     ],
+     "effects": {
+      "regard": -10,
+      "grievance": 25,
+      "standing": {
+       "settlers": 1
+      }
+     }
+    }
+   ]
+  },
+  "orig.tobin-moss": {
+   "sceneId": "hostage.tobin-moss",
+   "actorId": "orig.tobin-moss",
+   "lines": [
+    {
+     "speaker": "orig.tobin-moss",
+     "text": "Do not send anyone onto the Reed House roof. Ever. That is my only word to you."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "tobin.hostage.kind",
+     "slot": "left",
+     "text": "Food and water. You will not die here.",
+     "response": [
+      {
+       "speaker": "orig.tobin-moss",
+       "text": "You kept your men off the Reed House. I noticed."
+      }
+     ],
+     "effects": {
+      "regard": 5,
+      "grievance": -5
+     }
+    },
+    {
+     "choiceId": "tobin.hostage.work",
+     "slot": "top",
+     "text": "You will work for this house, and be fed for it.",
+     "response": [
+      {
+       "speaker": "orig.tobin-moss",
+       "text": "Roofs, then. Yours will hold. I am too proud to build badly."
+      }
+     ],
+     "effects": {
+      "regard": -3
+     }
+    },
+    {
+     "choiceId": "tobin.hostage.cruel",
+     "slot": "right",
+     "text": "Behave, or your kin pay for it.",
+     "response": [
+      {
+       "speaker": "orig.tobin-moss",
+       "text": "Push me off a roof, then. I have fallen before."
+      }
+     ],
+     "effects": {
+      "regard": -10,
+      "grievance": 25,
+      "standing": {
+       "settlers": 1
+      }
+     }
+    }
+   ]
+  },
+  "orig.asha-wren": {
+   "sceneId": "hostage.asha-wren",
+   "actorId": "orig.asha-wren",
+   "lines": [
+    {
+     "speaker": "orig.asha-wren",
+     "text": "I will not sing for you."
+    },
+    {
+     "speaker": "orig.asha-wren",
+     "text": "Nunun laume orilitha.",
+     "keilanPhrase": "song"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "asha.hostage.kind",
+     "slot": "left",
+     "text": "Food and water. You will not die here.",
+     "response": [
+      {
+       "speaker": "orig.asha-wren",
+       "text": "Water and quiet. Fine. One verse. Not the last."
+      }
+     ],
+     "effects": {
+      "regard": 5,
+      "grievance": -5
+     }
+    },
+    {
+     "choiceId": "asha.hostage.work",
+     "slot": "top",
+     "text": "You will work for this house, and be fed for it.",
+     "response": [
+      {
+       "speaker": "orig.asha-wren",
+       "text": "I will grind your barley. I will hum while I do it. You will not like the tune."
+      }
+     ],
+     "effects": {
+      "regard": -3
+     }
+    },
+    {
+     "choiceId": "asha.hostage.cruel",
+     "slot": "right",
+     "text": "Behave, or your kin pay for it.",
+     "response": [
+      {
+       "speaker": "orig.asha-wren",
+       "text": "Hurt me and Dara will never stop. Neither will I."
+      }
+     ],
+     "effects": {
+      "regard": -10,
+      "grievance": 25,
+      "standing": {
+       "settlers": 1
+      }
+     }
+    }
+   ]
+  },
+  "orig.kellan-fen": {
+   "sceneId": "hostage.kellan-fen",
+   "actorId": "orig.kellan-fen",
+   "lines": [
+    {
+     "speaker": "orig.kellan-fen",
+     "text": "Count me, then. One. That is all I will ever be in your book."
+    },
+    {
+     "speaker": "orig.kellan-fen",
+     "text": "Aan, tavi, meis, kathu, ilma.",
+     "keilanPhrase": "count"
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "kellan.hostage.kind",
+     "slot": "left",
+     "text": "Food and water. You will not die here.",
+     "response": [
+      {
+       "speaker": "orig.kellan-fen",
+       "text": "Bread. One loaf. I will count it as one loaf."
+      }
+     ],
+     "effects": {
+      "regard": 5,
+      "grievance": -5
+     }
+    },
+    {
+     "choiceId": "kellan.hostage.work",
+     "slot": "top",
+     "text": "You will work for this house, and be fed for it.",
+     "response": [
+      {
+       "speaker": "orig.kellan-fen",
+       "text": "I will keep your tallies. Both of them."
+      }
+     ],
+     "effects": {
+      "regard": -3
+     }
+    },
+    {
+     "choiceId": "kellan.hostage.cruel",
+     "slot": "right",
+     "text": "Behave, or your kin pay for it.",
+     "response": [
+      {
+       "speaker": "orig.kellan-fen",
+       "text": "I have counted worse men than you into the ground."
+      }
+     ],
+     "effects": {
+      "regard": -10,
+      "grievance": 25,
+      "standing": {
+       "settlers": 1
+      }
+     }
+    }
+   ]
+  },
+  "orig.bram-vale": {
+   "sceneId": "hostage.bram-vale",
+   "actorId": "orig.bram-vale",
+   "lines": [
+    {
+     "speaker": "orig.bram-vale",
+     "text": "In Castilian, so you understand: I tried to leave this island once. You are why I should have."
+    }
+   ],
+   "choices": [
+    {
+     "choiceId": "bram.hostage.kind",
+     "slot": "left",
+     "text": "Food and water. You will not die here.",
+     "response": [
+      {
+       "speaker": "orig.bram-vale",
+       "text": "You let me see the horses. That is the first decent thing."
+      }
+     ],
+     "effects": {
+      "regard": 5,
+      "grievance": -5
+     }
+    },
+    {
+     "choiceId": "bram.hostage.work",
+     "slot": "top",
+     "text": "You will work for this house, and be fed for it.",
+     "response": [
+      {
+       "speaker": "orig.bram-vale",
+       "text": "I will see to your horses. They did nothing to me."
+      }
+     ],
+     "effects": {
+      "regard": -3
+     }
+    },
+    {
+     "choiceId": "bram.hostage.cruel",
+     "slot": "right",
+     "text": "Behave, or your kin pay for it.",
+     "response": [
+      {
+       "speaker": "orig.bram-vale",
+       "text": "You ride like a muleteer and threaten like one too."
+      }
+     ],
+     "effects": {
+      "regard": -10,
+      "grievance": 25,
+      "standing": {
+       "settlers": 1
+      }
+     }
+    }
+   ]
+  }
+ }
+}

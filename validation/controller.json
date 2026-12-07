@@ -1,0 +1,123 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "First Light starts at the reachable coast with seven real crew, finite cargo, canoe and uncharted inland town",
+      "data": {
+        "x": 187.5,
+        "y": 19.52010000000001,
+        "z": 179.5
+      }
+    },
+    {
+      "name": "Hollow-log canoe mesh renders in ordinary WebGL gameplay"
+    },
+    {
+      "name": "Controller landing menu unloads real cargo once without duplicating food"
+    },
+    {
+      "name": "Controller builds the real windbreak and cooking fire from landing supplies"
+    },
+    {
+      "name": "Distant watcher is visibly spotted, reacts and runs along actual world navigation",
+      "data": {
+        "from": {
+          "x": 165.5,
+          "z": 164.5
+        },
+        "to": {
+          "x": 158.3212793273018,
+          "z": 164.5
+        }
+      }
+    },
+    {
+      "name": "Controller first contact uses Keilan and visible gestures without secretly accepting a land agreement"
+    },
+    {
+      "name": "Only the canon bilingual household members interpret; proximity matters and controller can request an escort"
+    },
+    {
+      "name": "Water search finishes at an actual well and supplies a real filled jug"
+    },
+    {
+      "name": "Controller boards, paddles with the left stick and coasts on release",
+      "data": {
+        "from": {
+          "v": 1,
+          "x": 191.5,
+          "z": 179.5,
+          "y": 17.818716895453733,
+          "yaw": 0,
+          "vx": 0,
+          "vz": 0,
+          "turn": 0,
+          "phase": 0,
+          "pitch": 0.0005918628601121248,
+          "roll": 0.0004969694337986681,
+          "vy": -0.016690659334401097,
+          "time": 0.11666666666666665,
+          "blocked": false
+        },
+        "to": {
+          "v": 1,
+          "x": 191.5,
+          "z": 176.66894268699852,
+          "y": 17.823101948858493,
+          "yaw": 0,
+          "vx": 0,
+          "vz": -1.230948757870385,
+          "turn": 0,
+          "phase": 2.3400000000000003,
+          "pitch": -0.0026229545031241567,
+          "roll": -0.005256802651880621,
+          "vy": 0.008213620427009532,
+          "time": 2.7833333333333283,
+          "blocked": false
+        }
+      }
+    },
+    {
+      "name": "Third-person canoe view renders a seated player rather than hiding the entire body"
+    },
+    {
+      "name": "Paddling retains the player camera choice"
+    },
+    {
+      "name": "Controller handline catches and removes an actual fish only after the float bite"
+    },
+    {
+      "name": "Net crafting rejects missing material without a phantom reward"
+    },
+    {
+      "name": "Cancelling net work retains all materials"
+    },
+    {
+      "name": "Controller casts the woven net, waits for it to open and hauls in three measured pulls"
+    },
+    {
+      "name": "Real save contains canoe occupancy, gear, discovery, water and shore narrative state"
+    },
+    {
+      "name": "Creative flight does not reveal unexplored map cells"
+    },
+    {
+      "name": "Actual visited ground reveals its local area without revealing a teleport corridor"
+    },
+    {
+      "name": "New gameplay and rendering produce no recorded JavaScript errors"
+    }
+  ],
+  "state": {
+    "game": [],
+    "shore": [],
+    "canoe": [],
+    "fish": [],
+    "contact": []
+  },
+  "hash": "c2d648587d6094482f6157b9301c084b03c15f7a0ac142510b360fc9aaa2c092",
+  "limitations": [
+    "Simulated standard Xbox controller in Chromium SwiftShader; not a physical iPhone test.",
+    "Actors, supplies, fishing agents and some positions are staged to exercise mechanics."
+  ]
+}

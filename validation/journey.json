@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "Dark Path also lands at the shore, and controller B safely skips the new actual-world arrival film"
+    },
+    {
+      "name": "Controller sticks walk the complete shore-to-water path without jumps, recovery warps or teleportation",
+      "data": {
+        "node": 98,
+        "total": 98,
+        "frames": 3196,
+        "stalled": 0,
+        "maxJump": 0.06350786488825508,
+        "jumps": [],
+        "P": {
+          "x": 134.62909182148516,
+          "y": 28.0001,
+          "z": 135.03082249258807
+        }
+      }
+    },
+    {
+      "name": "Walking the inland route charts its actual corridor"
+    },
+    {
+      "name": "Controller B steps onto a real bank and restores ordinary walking and eye height"
+    },
+    {
+      "name": "Controller sets a real marked basket and cannot collect it before four game hours"
+    },
+    {
+      "name": "Retrieving an unsoaked basket refunds its frame without an instant fish exploit"
+    },
+    {
+      "name": "Actual Continue restores the occupied canoe and charted journey without relocating the saved town"
+    },
+    {
+      "name": "Death clears boat ownership and restores eye/input state instead of trapping the player in a vehicle"
+    }
+  ],
+  "errors": {
+    "game": [],
+    "boat": [],
+    "contact": []
+  },
+  "hash": "c2d648587d6094482f6157b9301c084b03c15f7a0ac142510b360fc9aaa2c092"
+}

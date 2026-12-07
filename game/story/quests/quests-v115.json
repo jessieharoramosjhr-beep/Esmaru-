@@ -1,0 +1,2314 @@
+{
+ "version": 1,
+ "author": "Claude B",
+ "status": "proposed scripts; outcomes wired in [NARRATIVE v115]",
+ "quests": [
+  {
+   "questId": "q.willa.scarf",
+   "owner": "orig.willa-reed",
+   "title": "The Scarf",
+   "route": "firstLight",
+   "summary": "The knocker at Willa’s door speaks as Sela. Bury her scarf properly, leave it, or burn it.",
+   "stages": [
+    {
+     "stageId": "s1",
+     "talkTo": "orig.willa-reed",
+     "label": "Ask Willa about the knocking",
+     "when": {
+      "met": "orig.willa-reed",
+      "days": 2
+     },
+     "lines": [
+      {
+       "speaker": "orig.willa-reed",
+       "text": "You heard it. Everyone hears it. It knocks, and it says my name in her voice."
+      },
+      {
+       "speaker": "orig.willa-reed",
+       "text": "Sela taught me to keep the door. Now she is the one outside it."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "willa.q.understand",
+       "slot": "left",
+       "text": "Help me understand who it is.",
+       "response": [
+        {
+         "speaker": "orig.willa-reed",
+         "text": "It is what ate her. It learned her voice the way children learn a song. Kellan knows where her scarf lies."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.willa-reed": 3
+        }
+       },
+       "next": "s2"
+      },
+      {
+       "choiceId": "willa.q.stop",
+       "slot": "top",
+       "text": "Do you want it to stop?",
+       "response": [
+        {
+         "speaker": "orig.willa-reed",
+         "text": "I want her buried. Properly. Her scarf is in the ground and she is not. Ask Kellan where."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.willa-reed": 5
+        }
+       },
+       "next": "s2"
+      },
+      {
+       "choiceId": "willa.q.open",
+       "slot": "right",
+       "text": "Open the door once and look. Then you will know.",
+       "response": [
+        {
+         "speaker": "orig.willa-reed",
+         "text": "Get out of my house."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.willa-reed": -10
+        },
+        "grievance": {
+         "orig.willa-reed": 10
+        },
+        "pale": 5
+       },
+       "outcome": "refused"
+      }
+     ]
+    },
+    {
+     "stageId": "s2",
+     "talkTo": "orig.kellan-fen",
+     "label": "Ask Kellan where Sela’s scarf lies",
+     "when": {
+      "days": 0
+     },
+     "lines": [
+      {
+       "speaker": "orig.kellan-fen",
+       "text": "Under the third fed stone from the gate. I carved it. Sela taught me how, then she was the first I carved for."
+      },
+      {
+       "speaker": "orig.kellan-fen",
+       "text": "Fed stones mark the eaten, not the buried. Willa knows that. She does not like to know it."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "kellan.q.show",
+       "slot": "left",
+       "text": "Will you show Willa?",
+       "response": [
+        {
+         "speaker": "orig.kellan-fen",
+         "text": "She knows where it is. She needs someone to stand there with her. Not me. I count. I do not hold hands."
+        }
+       ],
+       "effects": {},
+       "next": "s3"
+      },
+      {
+       "choiceId": "kellan.q.why",
+       "slot": "top",
+       "text": "Why tell me and not her?",
+       "response": [
+        {
+         "speaker": "orig.kellan-fen",
+         "text": "I told her fifty times. Telling is not the problem."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.kellan-fen": 2
+        }
+       },
+       "next": "s3"
+      },
+      {
+       "choiceId": "kellan.q.burn",
+       "slot": "right",
+       "text": "Could we dig it up and burn it? End it.",
+       "response": [
+        {
+         "speaker": "orig.kellan-fen",
+         "text": "Burn it and the thing at her door has nothing of Sela left to wear. Or it stops being careful. I do not know which."
+        }
+       ],
+       "effects": {
+        "flag": {
+         "scarfBurnIdea": 1
+        }
+       },
+       "next": "s3"
+      }
+     ]
+    },
+    {
+     "stageId": "s3",
+     "talkTo": "orig.willa-reed",
+     "label": "Go to the fed stones with Willa",
+     "when": {
+      "days": 0,
+      "hour": [
+       6,
+       18
+      ]
+     },
+     "lines": [
+      {
+       "speaker": "orig.willa-reed",
+       "text": "Third stone. I can see it from here. I have been able to see it for years."
+      },
+      {
+       "speaker": "orig.willa-reed",
+       "text": "If we dig, I bury her. If we do not, I keep hearing her."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "willa.q.dig",
+       "slot": "left",
+       "text": "Dig. I will stand with you.",
+       "response": [
+        {
+         "speaker": "orig.willa-reed",
+         "text": "Then stand. Do not talk."
+        },
+        {
+         "speaker": "orig.willa-reed",
+         "text": "There. Sela. Go into the ground like a person."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.willa-reed": 8
+        },
+        "grievance": {
+         "orig.willa-reed": -15
+        },
+        "flag": {
+         "selaBuried": 1
+        },
+        "toast": "The knocking still comes at night. It no longer says her name."
+       },
+       "outcome": "dug"
+      },
+      {
+       "choiceId": "willa.q.wait",
+       "slot": "top",
+       "text": "Leave it. You decide when.",
+       "response": [
+        {
+         "speaker": "orig.willa-reed",
+         "text": "Then I decide not yet. Thank you for not deciding for me."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.willa-reed": 5
+        }
+       },
+       "outcome": "waited"
+      },
+      {
+       "choiceId": "willa.q.burnit",
+       "slot": "right",
+       "text": "Dig it up and burn it. End it.",
+       "response": [
+        {
+         "speaker": "orig.willa-reed",
+         "text": "Burn her. Yes. Do it, before I change my mind."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.willa-reed": 2
+        },
+        "pale": 10,
+        "flag": {
+         "scarfBurned": 1
+        }
+       },
+       "outcome": "burned"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "questId": "q.ivo.footsteps",
+   "owner": "orig.ivo-reed",
+   "title": "Footsteps",
+   "route": "firstLight",
+   "summary": "New boots walk the night routes. Find out whose, and decide what Ivo is allowed to know.",
+   "stages": [
+    {
+     "stageId": "s1",
+     "talkTo": "orig.ivo-reed",
+     "label": "Walk the night route with Ivo",
+     "when": {
+      "met": "orig.ivo-reed",
+      "days": 2,
+      "hour": [
+       20,
+       5
+      ]
+     },
+     "lines": [
+      {
+       "speaker": "orig.ivo-reed",
+       "text": "Quiet. Count the feet. Ours. Goats. Something that walks like it is remembering how."
+      },
+      {
+       "speaker": "orig.ivo-reed",
+       "text": "And these. Nailed boots. Not yours. Someone from your boat walks here at night."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "ivo.q.whose",
+       "slot": "left",
+       "text": "Whose are they?",
+       "response": [
+        {
+         "speaker": "orig.ivo-reed",
+         "text": "You tell me. Heavy heel, long stride. Stops at the store, then at the treeline. Every night."
+        }
+       ],
+       "effects": {},
+       "next": "s2"
+      },
+      {
+       "choiceId": "ivo.q.find",
+       "slot": "top",
+       "text": "I will find out who it is.",
+       "response": [
+        {
+         "speaker": "orig.ivo-reed",
+         "text": "Good. Find out before I do. I am less polite."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.ivo-reed": 3
+        }
+       },
+       "next": "s2"
+      },
+      {
+       "choiceId": "ivo.q.mine",
+       "slot": "right",
+       "text": "My people walk where they like.",
+       "response": [
+        {
+         "speaker": "orig.ivo-reed",
+         "text": "Then your people will die where they like."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.ivo-reed": -6
+        }
+       },
+       "outcome": "dismissed"
+      }
+     ]
+    },
+    {
+     "stageId": "s2",
+     "talkTo": "crew.gil",
+     "label": "Ask Gil where he walks at night",
+     "when": {
+      "days": 0
+     },
+     "lines": [
+      {
+       "speaker": "crew.gil",
+       "text": "Walking. Selling. The friar buys nothing, the islanders buy less, and Battista pays in promises."
+      },
+      {
+       "speaker": "crew.gil",
+       "text": "There is a man at the treeline who pays in silver. Old silver. Castilian. Do not ask me how."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "gil.q.show",
+       "slot": "left",
+       "text": "A Castilian at the treeline? Show me.",
+       "response": [
+        {
+         "speaker": "crew.gil",
+         "text": "He does not show. He leaves silver and takes salt. Ask Diego. He went white when I told him."
+        }
+       ],
+       "effects": {
+        "flag": {
+         "hiddenManClue": 1
+        }
+       },
+       "next": "s3"
+      },
+      {
+       "choiceId": "gil.q.stop",
+       "slot": "top",
+       "text": "Stop walking at night. Ivo will kill you.",
+       "response": [
+        {
+         "speaker": "crew.gil",
+         "text": "Ivo can try. Fine. For you, Steward."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "crew.gil": 2
+        }
+       },
+       "next": "s3"
+      },
+      {
+       "choiceId": "gil.q.half",
+       "slot": "right",
+       "text": "Keep doing it. Bring me half the silver.",
+       "response": [
+        {
+         "speaker": "crew.gil",
+         "text": "Now you sound like a partner."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "crew.gil": 5
+        },
+        "flag": {
+         "gilSilver": 1
+        }
+       },
+       "next": "s3"
+      }
+     ]
+    },
+    {
+     "stageId": "s3",
+     "talkTo": "orig.ivo-reed",
+     "label": "Tell Ivo about the footsteps",
+     "when": {
+      "days": 0
+     },
+     "lines": [
+      {
+       "speaker": "orig.ivo-reed",
+       "text": "Well? Whose feet?"
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "ivo.q.gil",
+       "slot": "left",
+       "text": "Gil’s. He trades at the treeline. I told him to stop.",
+       "response": [
+        {
+         "speaker": "orig.ivo-reed",
+         "text": "Told. We will see if telling works on your people."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.ivo-reed": 4,
+         "crew.gil": -2
+        }
+       },
+       "outcome": "told"
+      },
+      {
+       "choiceId": "ivo.q.watch",
+       "slot": "top",
+       "text": "Walk with Arkaitz. Share the watch. Nobody walks without you knowing.",
+       "response": [
+        {
+         "speaker": "orig.ivo-reed",
+         "text": "Bring him tonight. If he is loud, I send him back."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.ivo-reed": 6
+        },
+        "promise": [
+         "p.ivo.jointWatch"
+        ]
+       },
+       "outcome": "watch"
+      },
+      {
+       "choiceId": "ivo.q.nobody",
+       "slot": "right",
+       "text": "Nobody. You are hearing things.",
+       "response": [
+        {
+         "speaker": "orig.ivo-reed",
+         "text": "I have never heard things. I hear feet."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.ivo-reed": -8
+        },
+        "grievance": {
+         "orig.ivo-reed": 10
+        }
+       },
+       "outcome": "lied"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "questId": "q.toma.glaze",
+   "owner": "orig.toma-fen",
+   "title": "His Father’s Glaze",
+   "route": "firstLight",
+   "summary": "Toma is a hybrid who does not need flesh. Samuel wants to examine him. Shield him, ask him, or expose him.",
+   "stages": [
+    {
+     "stageId": "s1",
+     "talkTo": "orig.toma-fen",
+     "label": "Ask Toma about the bowl that came back",
+     "when": {
+      "met": "orig.toma-fen",
+      "days": 3
+     },
+     "lines": [
+      {
+       "speaker": "orig.toma-fen",
+       "text": "It came back last night. My father’s glaze, on the step, with a finger mark in it."
+      },
+      {
+       "speaker": "orig.toma-fen",
+       "text": "Nobody else on this island glazes like that. He still knows it. He knows nothing else."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "toma.q.knows",
+       "slot": "left",
+       "text": "Does he know you?",
+       "response": [
+        {
+         "speaker": "orig.toma-fen",
+         "text": "He knows the kiln. Some nights that is the same thing."
+        }
+       ],
+       "effects": {},
+       "next": "s2"
+      },
+      {
+       "choiceId": "toma.q.leave",
+       "slot": "top",
+       "text": "Leave him a bowl back. Your best one.",
+       "response": [
+        {
+         "speaker": "orig.toma-fen",
+         "text": "I always do. You are the first to tell me to."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.toma-fen": 6
+        }
+       },
+       "next": "s2"
+      },
+      {
+       "choiceId": "toma.q.danger",
+       "slot": "right",
+       "text": "If it is on the step, it is close to the house. That is dangerous.",
+       "response": [
+        {
+         "speaker": "orig.toma-fen",
+         "text": "Everything on this island is close to a house. You are close to my house."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.toma-fen": -3
+        }
+       },
+       "next": "s2"
+      }
+     ]
+    },
+    {
+     "stageId": "s2",
+     "talkTo": "crew.samuel",
+     "label": "Ask Samuel what he wants with Toma",
+     "when": {
+      "days": 1
+     },
+     "lines": [
+      {
+       "speaker": "crew.samuel",
+       "text": "His hands are cold in the noon sun. He never flushes. He sleeps three hours a night."
+      },
+      {
+       "speaker": "crew.samuel",
+       "text": "I think he carries what the Pale carry and does not turn. Let me examine him. It could matter for the cure."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "samuel.q.private",
+       "slot": "left",
+       "text": "Ask him yourself, privately. If he says no, it is no.",
+       "response": [
+        {
+         "speaker": "crew.samuel",
+         "text": "Privately. Yes. That is fair."
+        }
+       ],
+       "effects": {},
+       "next": "s3"
+      },
+      {
+       "choiceId": "samuel.q.leave",
+       "slot": "top",
+       "text": "Leave him alone.",
+       "response": [
+        {
+         "speaker": "crew.samuel",
+         "text": "Then I leave a door shut that might have a cure behind it. I will do as you say."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.toma-fen": 4
+        }
+       },
+       "outcome": "shielded"
+      },
+      {
+       "choiceId": "samuel.q.public",
+       "slot": "right",
+       "text": "Examine him in front of everyone. Let the town see what we are dealing with.",
+       "response": [
+        {
+         "speaker": "crew.samuel",
+         "text": "In public? He will never forgive either of us."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.toma-fen": -20
+        },
+        "grievance": {
+         "orig.toma-fen": 35
+        },
+        "pale": 20,
+        "standing": {
+         "settlers": 2
+        },
+        "flag": {
+         "tomaExposed": 1
+        },
+        "toast": "The whole town watched Samuel hold Toma’s cold hands to the light."
+       },
+       "outcome": "exposed"
+      }
+     ]
+    },
+    {
+     "stageId": "s3",
+     "talkTo": "orig.toma-fen",
+     "label": "Tell Toma what Samuel asked",
+     "when": {
+      "days": 0
+     },
+     "lines": [
+      {
+       "speaker": "orig.toma-fen",
+       "text": "He wants to look at me like a pot that came out of the kiln wrong."
+      },
+      {
+       "speaker": "orig.toma-fen",
+       "text": "If I say yes, will it help anyone?"
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "toma.q.stay",
+       "slot": "left",
+       "text": "It might help a cure. I will stay with you.",
+       "response": [
+        {
+         "speaker": "orig.toma-fen",
+         "text": "Then stay. And do not let him write my name."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.toma-fen": 6
+        },
+        "flag": {
+         "tomaExamined": 1
+        }
+       },
+       "outcome": "examined"
+      },
+      {
+       "choiceId": "toma.q.no",
+       "slot": "top",
+       "text": "Say no. I will back you.",
+       "response": [
+        {
+         "speaker": "orig.toma-fen",
+         "text": "No, then. Thank you."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.toma-fen": 5
+        }
+       },
+       "outcome": "refused"
+      },
+      {
+       "choiceId": "toma.q.owe",
+       "slot": "right",
+       "text": "You owe the town this.",
+       "response": [
+        {
+         "speaker": "orig.toma-fen",
+         "text": "I owe the town every bowl it eats from. Not my hands."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.toma-fen": -8
+        },
+        "grievance": {
+         "orig.toma-fen": 10
+        }
+       },
+       "outcome": "pressed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "questId": "q.nessa.treeline",
+   "owner": "orig.nessa-clay",
+   "title": "The Treeline List",
+   "route": "firstLight",
+   "summary": "Settlers found food at the treeline. Protect the feeders, move them, or demand a name.",
+   "stages": [
+    {
+     "stageId": "s1",
+     "talkTo": "orig.nessa-clay",
+     "label": "Hear what Nessa wants",
+     "when": {
+      "met": "orig.nessa-clay",
+      "popOrDays": [
+       30,
+       4
+      ]
+     },
+     "lines": [
+      {
+       "speaker": "orig.nessa-clay",
+       "text": "A settler woman found a bowl of food at the treeline and took it to your friar. Now he asks who left it."
+      },
+      {
+       "speaker": "orig.nessa-clay",
+       "text": "Tomorrow he will ask you. What will you say?"
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "nessa.q.mine",
+       "slot": "left",
+       "text": "I will say it was mine. An offering, the island way.",
+       "response": [
+        {
+         "speaker": "orig.nessa-clay",
+         "text": "You would lie to your own priest for us. Interesting. He will believe you once."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.nessa-clay": 8
+        },
+        "standing": {
+         "settlers": -2
+        }
+       },
+       "outcome": "protected"
+      },
+      {
+       "choiceId": "nessa.q.move",
+       "slot": "top",
+       "text": "Tell the feeders to move their place. Quietly.",
+       "response": [
+        {
+         "speaker": "orig.nessa-clay",
+         "text": "Moving costs. What eats there will go hungry one night, and come looking."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.nessa-clay": 3
+        },
+        "pale": 5
+       },
+       "outcome": "moved"
+      },
+      {
+       "choiceId": "nessa.q.name",
+       "slot": "right",
+       "text": "Give me a name and I will handle it.",
+       "response": [
+        {
+         "speaker": "orig.nessa-clay",
+         "text": "No. And now I know what you are."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.nessa-clay": -15
+        },
+        "grievance": {
+         "orig.nessa-clay": 15
+        }
+       },
+       "outcome": "demanded"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "questId": "q.lina.apprentice",
+   "owner": "orig.lina-fen",
+   "title": "Smoke and Samuel",
+   "route": "firstLight",
+   "summary": "Lina needs an apprentice before she dies. Choose who learns the smoke.",
+   "stages": [
+    {
+     "stageId": "s1",
+     "talkTo": "orig.lina-fen",
+     "label": "Ask Lina about an apprentice",
+     "when": {
+      "met": "orig.lina-fen",
+      "days": 3
+     },
+     "lines": [
+      {
+       "speaker": "orig.lina-fen",
+       "text": "I am eighty-one. When I die, the smoke dies with me unless someone learns it."
+      },
+      {
+       "speaker": "orig.lina-fen",
+       "text": "Your Samuel wants my recipes. I want hands that will still be here in thirty years."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "lina.q.amara",
+       "slot": "left",
+       "text": "Teach Amara. She feeds everyone already.",
+       "response": [
+        {
+         "speaker": "orig.lina-fen",
+         "text": "Amara. Hm. She has the patience. She has other hungers too. Yes."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.lina-fen": 5,
+         "orig.amara-vale": 3
+        },
+        "flag": {
+         "apprentice": "amara"
+        }
+       },
+       "outcome": "amara"
+      },
+      {
+       "choiceId": "lina.q.ines",
+       "slot": "top",
+       "text": "Teach a settler. Inés would learn, and our people would trust it.",
+       "response": [
+        {
+         "speaker": "orig.lina-fen",
+         "text": "A settler with island smoke. They will call it witchcraft until it saves them. Send her."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.lina-fen": 4,
+         "crew.ines": 3
+        },
+        "standing": {
+         "settlers": 1
+        },
+        "flag": {
+         "apprentice": "ines"
+        }
+       },
+       "outcome": "ines"
+      },
+      {
+       "choiceId": "lina.q.samuel",
+       "slot": "right",
+       "text": "Give Samuel the recipes. He can write them down.",
+       "response": [
+        {
+         "speaker": "orig.lina-fen",
+         "text": "Written down, it is his. Taught, it would have been ours. No."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.lina-fen": -6
+        },
+        "grievance": {
+         "orig.lina-fen": 5
+        },
+        "flag": {
+         "apprentice": "none"
+        }
+       },
+       "outcome": "refused"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "questId": "q.amara.table",
+   "owner": "orig.amara-vale",
+   "title": "The Place at the Table",
+   "route": "firstLight",
+   "summary": "Amara is a hybrid who needs human flesh. Keep her secret, help her take from the dead under custom, or expose her.",
+   "stages": [
+    {
+     "stageId": "s1",
+     "talkTo": "orig.amara-vale",
+     "label": "Sit with Amara after supper",
+     "when": {
+      "met": "orig.amara-vale",
+      "regard": 10,
+      "hour": [
+       18,
+       23
+      ]
+     },
+     "lines": [
+      {
+       "speaker": "orig.amara-vale",
+       "text": "You sat in the right place tonight. You have earned one true thing."
+      },
+      {
+       "speaker": "orig.amara-vale",
+       "text": "I am my mother’s daughter in every way. I need what she needs. Not often. But I need it."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "amara.q.how",
+       "slot": "left",
+       "text": "Then tell me how you get it, and I will keep it safe.",
+       "response": [
+        {
+         "speaker": "orig.amara-vale",
+         "text": "From the dead, with the grave keepers’ silence. Your graveyard is filling. That is my problem, and now yours."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.amara-vale": 4
+        }
+       },
+       "next": "s2"
+      },
+      {
+       "choiceId": "amara.q.keep",
+       "slot": "top",
+       "text": "I will keep your secret. That is all you need from me.",
+       "response": [
+        {
+         "speaker": "orig.amara-vale",
+         "text": "That is all I asked. Thank you."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.amara-vale": 8
+        }
+       },
+       "outcome": "kept"
+      },
+      {
+       "choiceId": "amara.q.tell",
+       "slot": "right",
+       "text": "I have to tell Samuel. And the friar.",
+       "response": [
+        {
+         "speaker": "orig.amara-vale",
+         "text": "Then I hope you enjoy your supper tonight."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.amara-vale": -20
+        },
+        "grievance": {
+         "orig.amara-vale": 35
+        },
+        "pale": 20,
+        "flag": {
+         "amaraExposed": 1
+        }
+       },
+       "outcome": "exposed"
+      }
+     ]
+    },
+    {
+     "stageId": "s2",
+     "talkTo": "orig.amara-vale",
+     "label": "Talk to Amara about the settler graves",
+     "when": {
+      "days": 2
+     },
+     "lines": [
+      {
+       "speaker": "orig.amara-vale",
+       "text": "A settler grave was opened last night. Not by me. Someone is already watching the ground."
+      },
+      {
+       "speaker": "orig.amara-vale",
+       "text": "Help me, or let me starve politely."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "amara.q.custom",
+       "slot": "left",
+       "text": "I will ask Kellan to let you take from the island’s dead, under custom.",
+       "response": [
+        {
+         "speaker": "orig.amara-vale",
+         "text": "Under custom. With a stone carved after. That is how it should be done."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.amara-vale": 8,
+         "orig.kellan-fen": 2
+        },
+        "grievance": {
+         "orig.amara-vale": -10
+        }
+       },
+       "outcome": "custom"
+      },
+      {
+       "choiceId": "amara.q.cannot",
+       "slot": "top",
+       "text": "I cannot help with this. I will not stop you either.",
+       "response": [
+        {
+         "speaker": "orig.amara-vale",
+         "text": "Honest. Hungry, but honest."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.amara-vale": 2
+        }
+       },
+       "outcome": "neutral"
+      },
+      {
+       "choiceId": "amara.q.starve",
+       "slot": "right",
+       "text": "Starve, then.",
+       "response": [
+        {
+         "speaker": "orig.amara-vale",
+         "text": "I will try. When I fail, remember you chose it."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.amara-vale": -10
+        },
+        "grievance": {
+         "orig.amara-vale": 15
+        },
+        "pale": 10
+       },
+       "outcome": "starve"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "questId": "q.soren.council",
+   "owner": "orig.soren-moss",
+   "title": "The Door One’s Judgement",
+   "route": "firstLight",
+   "summary": "Sit as witness to a quarrel between hearths, then choose who carries the bell rope after Soren.",
+   "stages": [
+    {
+     "stageId": "s1",
+     "talkTo": "orig.soren-moss",
+     "label": "Sit as witness at Soren’s door",
+     "when": {
+      "met": "orig.soren-moss",
+      "days": 4
+     },
+     "lines": [
+      {
+       "speaker": "orig.soren-moss",
+       "text": "Two hearths quarrel. The Weaver’s House says the terrace water was stolen. The Hearth House says borrowed."
+      },
+      {
+       "speaker": "orig.soren-moss",
+       "text": "You will sit as witness. Say what you saw, or say that you saw nothing."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "soren.q.nothing",
+       "slot": "left",
+       "text": "I saw nothing. I will not pretend I did.",
+       "response": [
+        {
+         "speaker": "orig.soren-moss",
+         "text": "Good. The council trusts the witness who admits his eyes."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.soren-moss": 6
+        },
+        "standing": {
+         "originals": 2
+        }
+       },
+       "next": "s2"
+      },
+      {
+       "choiceId": "soren.q.pay",
+       "slot": "top",
+       "text": "Settle it with our water. We will dig a new channel.",
+       "response": [
+        {
+         "speaker": "orig.soren-moss",
+         "text": "You solve a quarrel by paying. It works. It also teaches them to quarrel near you."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.soren-moss": 2
+        },
+        "standing": {
+         "originals": 1
+        }
+       },
+       "next": "s2"
+      },
+      {
+       "choiceId": "soren.q.side",
+       "slot": "right",
+       "text": "Asha is lying. Willa would not steal.",
+       "response": [
+        {
+         "speaker": "orig.soren-moss",
+         "text": "You were not there. Now Asha’s hearth will remember that you chose."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.soren-moss": -4,
+         "orig.asha-wren": -6
+        },
+        "grievance": {
+         "orig.asha-wren": 10
+        }
+       },
+       "next": "s2"
+      }
+     ]
+    },
+    {
+     "stageId": "s2",
+     "talkTo": "orig.soren-moss",
+     "label": "Ask Soren about the bell rope",
+     "when": {
+      "days": 4
+     },
+     "lines": [
+      {
+       "speaker": "orig.soren-moss",
+       "text": "I am eighty-six. The bell rope needs younger hands. Whoever holds it carries our dead."
+      },
+      {
+       "speaker": "orig.soren-moss",
+       "text": "Who would you trust to carry yours?"
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "soren.q.oren",
+       "slot": "left",
+       "text": "Oren. He already carries everything.",
+       "response": [
+        {
+         "speaker": "orig.soren-moss",
+         "text": "Oren. Yes. He will say no three times and then take it."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.soren-moss": 4,
+         "orig.oren-clay": 4
+        },
+        "flag": {
+         "bellRope": "oren"
+        }
+       },
+       "outcome": "oren"
+      },
+      {
+       "choiceId": "soren.q.dara",
+       "slot": "top",
+       "text": "Dara. She sees and remembers.",
+       "response": [
+        {
+         "speaker": "orig.soren-moss",
+         "text": "Dara would carry the dead and testify about each one. Perhaps that is right."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.soren-moss": 4,
+         "orig.dara-wren": 4
+        },
+        "flag": {
+         "bellRope": "dara"
+        }
+       },
+       "outcome": "dara"
+      },
+      {
+       "choiceId": "soren.q.none",
+       "slot": "right",
+       "text": "Nobody. Let it end with you.",
+       "response": [
+        {
+         "speaker": "orig.soren-moss",
+         "text": "Then the dead will be carried by whoever is closest. That is how the sickness spread the first time."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.soren-moss": -6
+        },
+        "pale": 5,
+        "flag": {
+         "bellRope": "none"
+        }
+       },
+       "outcome": "none"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "questId": "q.dara.ledger",
+   "owner": "orig.dara-wren",
+   "title": "The True Ledger",
+   "route": "firstLight",
+   "summary": "Get Fray Tomás to record what really happened at the ferry, against the Crown’s version.",
+   "stages": [
+    {
+     "stageId": "s1",
+     "talkTo": "orig.dara-wren",
+     "label": "Ask Dara what she saw at the landing",
+     "when": {
+      "met": "orig.dara-wren",
+      "regard": 5,
+      "days": 2
+     },
+     "lines": [
+      {
+       "speaker": "orig.dara-wren",
+       "text": "I saw Oswin bring the ferry in. I saw him tie it, two half hitches, the way he always did."
+      },
+      {
+       "speaker": "orig.dara-wren",
+       "text": "Then the men from your king’s ship took him off the jetty and threw him in. I saw that too."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "dara.q.write",
+       "slot": "left",
+       "text": "I will get it written down. Your words.",
+       "response": [
+        {
+         "speaker": "orig.dara-wren",
+         "text": "Then ask Oren first. He will tell it differently, and you need both."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.dara-wren": 4
+        }
+       },
+       "next": "s2"
+      },
+      {
+       "choiceId": "dara.q.why",
+       "slot": "top",
+       "text": "Why did they throw him in?",
+       "response": [
+        {
+         "speaker": "orig.dara-wren",
+         "text": "He was sick, they said. I saw a sick man tie a perfect knot."
+        }
+       ],
+       "effects": {},
+       "next": "s2"
+      },
+      {
+       "choiceId": "dara.q.mine",
+       "slot": "right",
+       "text": "That was before my time. It is not my business.",
+       "response": [
+        {
+         "speaker": "orig.dara-wren",
+         "text": "It is the ground you are standing on."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.dara-wren": -6
+        }
+       },
+       "outcome": "refused"
+      }
+     ]
+    },
+    {
+     "stageId": "s2",
+     "talkTo": "orig.oren-clay",
+     "label": "Ask Oren about the ferry",
+     "when": {
+      "days": 0
+     },
+     "lines": [
+      {
+       "speaker": "orig.oren-clay",
+       "text": "We carried an empty coat. That is what I say."
+      },
+      {
+       "speaker": "orig.oren-clay",
+       "text": "The weight shifted at the church door. I did not look. I will not look now."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "oren.q.say",
+       "slot": "left",
+       "text": "Will you say that to Fray Tomás, for the record?",
+       "response": [
+        {
+         "speaker": "orig.oren-clay",
+         "text": "If Dara is there. Mm."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.oren-clay": 2
+        }
+       },
+       "next": "s3"
+      },
+      {
+       "choiceId": "oren.q.back",
+       "slot": "top",
+       "text": "Did he come back?",
+       "response": [
+        {
+         "speaker": "orig.oren-clay",
+         "text": "Something came back. It is in the church, or it is not."
+        }
+       ],
+       "effects": {
+        "flag": {
+         "coatHint": 1
+        }
+       },
+       "next": "s3"
+      },
+      {
+       "choiceId": "oren.q.half",
+       "slot": "right",
+       "text": "Then I will write Dara’s version only.",
+       "response": [
+        {
+         "speaker": "orig.oren-clay",
+         "text": "Then the record is half true. That is your kind of truth."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.oren-clay": -4
+        }
+       },
+       "next": "s3"
+      }
+     ]
+    },
+    {
+     "stageId": "s3",
+     "talkTo": "crew.fray-tomas",
+     "label": "Ask Fray Tomás to record the ferry",
+     "when": {
+      "days": 0
+     },
+     "lines": [
+      {
+       "speaker": "crew.fray-tomas",
+       "text": "The mainland record says the ferry never came back. You want me to write that it did?"
+      },
+      {
+       "speaker": "crew.fray-tomas",
+       "text": "I can write two accounts. The Church likes two accounts. It can choose later."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "tomas.q.both",
+       "slot": "left",
+       "text": "Write both, and name the landing Oswin’s Landing.",
+       "response": [
+        {
+         "speaker": "crew.fray-tomas",
+         "text": "Both, then. Your hand beside mine."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.dara-wren": 10,
+         "orig.oren-clay": 4
+        },
+        "grievance": {
+         "orig.dara-wren": -15
+        },
+        "keep": [
+         "p.dara.nameLanding"
+        ]
+       },
+       "outcome": "both"
+      },
+      {
+       "choiceId": "tomas.q.dara",
+       "slot": "top",
+       "text": "Write only Dara’s.",
+       "response": [
+        {
+         "speaker": "crew.fray-tomas",
+         "text": "One account, against the Crown’s. Brave of you."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.dara-wren": 6,
+         "orig.oren-clay": -4
+        },
+        "standing": {
+         "crown": -3
+        }
+       },
+       "outcome": "dara"
+      },
+      {
+       "choiceId": "tomas.q.none",
+       "slot": "right",
+       "text": "Write nothing. Let the old record stand.",
+       "response": [
+        {
+         "speaker": "crew.fray-tomas",
+         "text": "It stands, then."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.dara-wren": -12
+        },
+        "grievance": {
+         "orig.dara-wren": 20
+        },
+        "break": [
+         "p.dara.nameLanding"
+        ]
+       },
+       "outcome": "none"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "questId": "q.oren.coat",
+   "owner": "orig.oren-clay",
+   "title": "What Was in the Coat",
+   "route": "firstLight",
+   "summary": "Oren carried something into the church in Oswin’s coat. Find out what, and decide what Dara learns.",
+   "stages": [
+    {
+     "stageId": "s1",
+     "talkTo": "orig.oren-clay",
+     "label": "Go to the church with Oren",
+     "when": {
+      "met": "orig.oren-clay",
+      "days": 3,
+      "hour": [
+       20,
+       5
+      ]
+     },
+     "lines": [
+      {
+       "speaker": "orig.oren-clay",
+       "text": "Here. Behind the font. I put it here and never came back for it."
+      },
+      {
+       "speaker": "orig.oren-clay",
+       "text": "Open it. I cannot."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "oren.q.open",
+       "slot": "left",
+       "text": "Open the coat.",
+       "response": [
+        {
+         "speaker": "orig.oren-clay",
+         "text": "His ferry knot. And his hand. Only the hand."
+        },
+        {
+         "speaker": "orig.oren-clay",
+         "text": "Then the rest of him walked away. Then he is out there."
+        }
+       ],
+       "effects": {
+        "learn": [
+         "f.oren.hand"
+        ]
+       },
+       "next": "s2"
+      },
+      {
+       "choiceId": "oren.q.together",
+       "slot": "top",
+       "text": "We open it together.",
+       "response": [
+        {
+         "speaker": "orig.oren-clay",
+         "text": "His ferry knot. And his hand. Only the hand."
+        },
+        {
+         "speaker": "orig.oren-clay",
+         "text": "Then the rest of him walked away."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.oren-clay": 4
+        },
+        "learn": [
+         "f.oren.hand"
+        ]
+       },
+       "next": "s2"
+      },
+      {
+       "choiceId": "oren.q.shut",
+       "slot": "right",
+       "text": "Leave it. Some things stay shut.",
+       "response": [
+        {
+         "speaker": "orig.oren-clay",
+         "text": "Mm. Thank you."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.oren-clay": 3
+        }
+       },
+       "outcome": "shut"
+      }
+     ]
+    },
+    {
+     "stageId": "s2",
+     "talkTo": "orig.oren-clay",
+     "label": "Decide with Oren what to tell Dara",
+     "when": {
+      "days": 0
+     },
+     "lines": [
+      {
+       "speaker": "orig.oren-clay",
+       "text": "Dara thinks her brother drowned whole. Do I tell her he walks?"
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "oren.q.truth",
+       "slot": "left",
+       "text": "Tell her the truth. Both of you, together.",
+       "response": [
+        {
+         "speaker": "orig.oren-clay",
+         "text": "Together, then. She will hate me for a while."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.oren-clay": 4,
+         "orig.dara-wren": 6
+        },
+        "flag": {
+         "daraKnowsOswin": 1
+        }
+       },
+       "outcome": "told"
+      },
+      {
+       "choiceId": "oren.q.keep",
+       "slot": "top",
+       "text": "Let her keep her version.",
+       "response": [
+        {
+         "speaker": "orig.oren-clay",
+         "text": "Mm. One of us should sleep."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.oren-clay": 2
+        }
+       },
+       "outcome": "kept"
+      },
+      {
+       "choiceId": "oren.q.town",
+       "slot": "right",
+       "text": "Tell her, and the town. If Oswin walks, people need to know.",
+       "response": [
+        {
+         "speaker": "orig.oren-clay",
+         "text": "Then they will hunt him."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.oren-clay": -15
+        },
+        "grievance": {
+         "orig.oren-clay": 20,
+         "orig.dara-wren": 20
+        },
+        "pale": 10
+       },
+       "outcome": "town"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "questId": "q.mira.names",
+   "owner": "orig.mira-vale",
+   "title": "Names on Paper",
+   "route": "firstLight",
+   "summary": "The colony needs a register. Decide what names go on paper.",
+   "stages": [
+    {
+     "stageId": "s1",
+     "talkTo": "orig.mira-vale",
+     "label": "Ask Mira about the colony register",
+     "when": {
+      "met": "orig.mira-vale",
+      "popOrDays": [
+       30,
+       4
+      ]
+     },
+     "lines": [
+      {
+       "speaker": "orig.mira-vale",
+       "text": "Your ships want a register: who lives here, what they own. I can write it. Fray Tomás wants baptismal names."
+      },
+      {
+       "speaker": "orig.mira-vale",
+       "text": "Whatever goes on paper, the Crown will read."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "mira.q.settler",
+       "slot": "left",
+       "text": "Write the names they already use. Nothing more.",
+       "response": [
+        {
+         "speaker": "orig.mira-vale",
+         "text": "Willa Reed, Ivo Reed. Words, not names. Safe enough."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.mira-vale": 6
+        },
+        "flag": {
+         "register": "settler"
+        }
+       },
+       "outcome": "settler"
+      },
+      {
+       "choiceId": "mira.q.true",
+       "slot": "top",
+       "text": "Write their true names. Let the Crown see real people.",
+       "response": [
+        {
+         "speaker": "orig.mira-vale",
+         "text": "The esen? You would hand the Crown the one thing we never say aloud. No. I will not."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.mira-vale": -10
+        },
+        "grievance": {
+         "orig.mira-vale": 10
+        },
+        "flag": {
+         "register": "refused"
+        }
+       },
+       "outcome": "refused"
+      },
+      {
+       "choiceId": "mira.q.baptise",
+       "slot": "right",
+       "text": "Let Fray Tomás baptise them on paper.",
+       "response": [
+        {
+         "speaker": "orig.mira-vale",
+         "text": "María, Juan, Isabel. The island renamed by a pen. I will write it. I will hate every line."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.mira-vale": -6,
+         "crew.fray-tomas": 4
+        },
+        "standing": {
+         "crown": 3
+        },
+        "grievance": {
+         "orig.mira-vale": 10
+        },
+        "flag": {
+         "register": "baptismal"
+        }
+       },
+       "outcome": "baptismal"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "questId": "q.tobin.loft",
+   "owner": "orig.tobin-moss",
+   "title": "There Is No Loft",
+   "route": "firstLight",
+   "summary": "Something paces in the Reed House roof. Find Linnet.",
+   "stages": [
+    {
+     "stageId": "s1",
+     "talkTo": "orig.tobin-moss",
+     "label": "Ask Tobin about the pacing",
+     "when": {
+      "met": "orig.tobin-moss",
+      "days": 3
+     },
+     "lines": [
+      {
+       "speaker": "orig.tobin-moss",
+       "text": "Pacing? There is no loft. Tell the pacing."
+      },
+      {
+       "speaker": "orig.tobin-moss",
+       "text": "Sorry. Habit. You heard it in the Reed House, didn’t you."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "tobin.q.quiet",
+       "slot": "left",
+       "text": "I heard it. I will not say anything.",
+       "response": [
+        {
+         "speaker": "orig.tobin-moss",
+         "text": "Then come at night. Alone. Bring nothing that clinks."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.tobin-moss": 4
+        }
+       },
+       "next": "s2"
+      },
+      {
+       "choiceId": "tobin.q.who",
+       "slot": "top",
+       "text": "Who is up there, Tobin?",
+       "response": [
+        {
+         "speaker": "orig.tobin-moss",
+         "text": "Someone who has never been counted. Come at night, and she decides if you can know."
+        }
+       ],
+       "effects": {},
+       "next": "s2"
+      },
+      {
+       "choiceId": "tobin.q.count",
+       "slot": "right",
+       "text": "I will tell Kellan to count the Reed House properly.",
+       "response": [
+        {
+         "speaker": "orig.tobin-moss",
+         "text": "Kellan knows. Kellan has always known. You are the one who does not."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.tobin-moss": -6
+        }
+       },
+       "next": "s2"
+      }
+     ]
+    },
+    {
+     "stageId": "s2",
+     "talkTo": "orig.tobin-moss",
+     "label": "Meet whoever is in the Reed House roof",
+     "when": {
+      "days": 0,
+      "hour": [
+       20,
+       5
+      ]
+     },
+     "lines": [
+      {
+       "speaker": "hidden.linnet",
+       "text": "Tobin says you are the one with the paper."
+      },
+      {
+       "speaker": "hidden.linnet",
+       "text": "I have never been outside in the day. Is it loud?"
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "linnet.q.loud",
+       "slot": "left",
+       "text": "Loud and bright. You would hate it, then love it.",
+       "response": [
+        {
+         "speaker": "hidden.linnet",
+         "text": "Then one day. Not today."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.tobin-moss": 5
+        },
+        "flag": {
+         "linnetMet": 1
+        }
+       },
+       "outcome": "met"
+      },
+      {
+       "choiceId": "linnet.q.hidden",
+       "slot": "top",
+       "text": "Do you want to stay hidden?",
+       "response": [
+        {
+         "speaker": "hidden.linnet",
+         "text": "I want to be counted by someone who will not hunt me."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.tobin-moss": 4
+        },
+        "flag": {
+         "linnetMet": 1
+        }
+       },
+       "outcome": "met"
+      },
+      {
+       "choiceId": "linnet.q.samuel",
+       "slot": "right",
+       "text": "You are a hybrid. Samuel needs to see you.",
+       "response": [
+        {
+         "speaker": "orig.tobin-moss",
+         "text": "She is going back up. You can go now."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.tobin-moss": -15
+        },
+        "grievance": {
+         "orig.tobin-moss": 20
+        },
+        "flag": {
+         "linnetMet": 1,
+         "linnetThreatened": 1
+        }
+       },
+       "outcome": "threatened"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "questId": "q.kellan.thirteen",
+   "owner": "orig.kellan-fen",
+   "title": "Thirteen Bowls",
+   "route": "firstLight",
+   "summary": "The colony census reaches the Reed House. Keep Linnet off the paper, count her, or expose her.",
+   "stages": [
+    {
+     "stageId": "s1",
+     "talkTo": "orig.kellan-fen",
+     "label": "Help Kellan with the island count",
+     "when": {
+      "flag": "linnetMet",
+      "popOrDays": [
+       100,
+       20
+      ]
+     },
+     "lines": [
+      {
+       "speaker": "orig.kellan-fen",
+       "text": "Your census reaches the Reed House tomorrow. Twelve marks. Thirteen bowls."
+      },
+      {
+       "speaker": "orig.kellan-fen",
+       "text": "What do I write?"
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "kellan.q.twelve",
+       "slot": "left",
+       "text": "Write twelve. Keep her off the paper.",
+       "response": [
+        {
+         "speaker": "orig.kellan-fen",
+         "text": "Twelve. As always."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.kellan-fen": 6,
+         "orig.tobin-moss": 4
+        },
+        "keep": [
+         "p.tobin.noReedRoof"
+        ],
+        "flag": {
+         "linnet": "hidden"
+        }
+       },
+       "outcome": "hidden"
+      },
+      {
+       "choiceId": "kellan.q.counted",
+       "slot": "top",
+       "text": "Write thirteen. Her name is Linnet, and she is under my protection.",
+       "response": [
+        {
+         "speaker": "orig.kellan-fen",
+         "text": "Linnet. Counted. God help her, as your friar says."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.tobin-moss": 2,
+         "orig.kellan-fen": 2
+        },
+        "standing": {
+         "originals": 2
+        },
+        "flag": {
+         "linnet": "counted"
+        }
+       },
+       "outcome": "counted"
+      },
+      {
+       "choiceId": "kellan.q.what",
+       "slot": "right",
+       "text": "Write thirteen, and write what she is.",
+       "response": [
+        {
+         "speaker": "orig.kellan-fen",
+         "text": "Then I have carved her stone already."
+        }
+       ],
+       "effects": {
+        "pale": 20,
+        "grievance": {
+         "orig.tobin-moss": 35,
+         "orig.kellan-fen": 35
+        },
+        "break": [
+         "p.tobin.noReedRoof"
+        ],
+        "flag": {
+         "linnet": "exposed"
+        }
+       },
+       "outcome": "exposed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "questId": "q.asha.lastline",
+   "owner": "orig.asha-wren",
+   "title": "The Last Line",
+   "route": "firstLight",
+   "summary": "A settler child is singing Asha’s song to the end. Teach it properly, stop it, or let the last line be sung.",
+   "stages": [
+    {
+     "stageId": "s1",
+     "talkTo": "orig.asha-wren",
+     "label": "Ask Asha about the settler singing",
+     "when": {
+      "met": "orig.asha-wren",
+      "popOrDays": [
+       40,
+       5
+      ]
+     },
+     "lines": [
+      {
+       "speaker": "orig.asha-wren",
+       "text": "A settler child is singing my song by the well. Wrong, and all the way to the end."
+      },
+      {
+       "speaker": "orig.asha-wren",
+       "text": "Someone taught her the last line, or she guessed it. Either way, the woods will hear."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "asha.q.teach",
+       "slot": "left",
+       "text": "Teach her properly. First verse only.",
+       "response": [
+        {
+         "speaker": "orig.asha-wren",
+         "text": "Properly. Yes. Bring her to the quern."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.asha-wren": 6
+        },
+        "flag": {
+         "songTaught": 1
+        }
+       },
+       "outcome": "taught"
+      },
+      {
+       "choiceId": "asha.q.stop",
+       "slot": "top",
+       "text": "I will tell her mother to stop her.",
+       "response": [
+        {
+         "speaker": "orig.asha-wren",
+         "text": "Your people do not stop children. They stop us."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.asha-wren": 2
+        }
+       },
+       "outcome": "stopped"
+      },
+      {
+       "choiceId": "asha.q.let",
+       "slot": "right",
+       "text": "It is a song. Let her sing it.",
+       "response": [
+        {
+         "speaker": "orig.asha-wren",
+         "text": "Then listen tonight. You will hear who answers."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.asha-wren": -12
+        },
+        "grievance": {
+         "orig.asha-wren": 15
+        },
+        "pale": 20,
+        "flag": {
+         "lastLineSung": 1
+        },
+        "toast": "That night, something in the trees sings the last line back."
+       },
+       "outcome": "sung"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "questId": "q.bram.road",
+   "owner": "orig.bram-vale",
+   "title": "The Road Out",
+   "route": "firstLight",
+   "summary": "Battista offers Bram passage off the island. Give him a reason to stay, or let him go.",
+   "stages": [
+    {
+     "stageId": "s1",
+     "talkTo": "orig.bram-vale",
+     "label": "Ask Bram about Battista’s offer",
+     "when": {
+      "met": "orig.bram-vale",
+      "popOrDays": [
+       40,
+       6
+      ]
+     },
+     "lines": [
+      {
+       "speaker": "orig.bram-vale",
+       "text": "Battista offered me passage on the next ship. Thirty years I wanted that. Now I have to decide if I still do."
+      },
+      {
+       "speaker": "orig.bram-vale",
+       "text": "Tell me what there is to stay for, Álvaro. Or do not."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "bram.q.road",
+       "slot": "left",
+       "text": "Stay and be roadmaster. Build the road you always wanted.",
+       "response": [
+        {
+         "speaker": "orig.bram-vale",
+         "text": "Roadmaster. A Castilian word for a thing I already do. Fine. I stay."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.bram-vale": 6
+        },
+        "flag": {
+         "bram": "roadmaster"
+        }
+       },
+       "outcome": "roadmaster"
+      },
+      {
+       "choiceId": "bram.q.go",
+       "slot": "top",
+       "text": "Go. You have earned it.",
+       "response": [
+        {
+         "speaker": "orig.bram-vale",
+         "text": "I have. Adiós, Álvaro. I will tell nobody your real name. Probably."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.bram-vale": 4
+        },
+        "depart": "orig.bram-vale",
+        "flag": {
+         "bram": "gone"
+        }
+       },
+       "outcome": "gone"
+      },
+      {
+       "choiceId": "bram.q.stay",
+       "slot": "right",
+       "text": "Arkaitz would miss you. So would I.",
+       "response": [
+        {
+         "speaker": "orig.bram-vale",
+         "text": "Arkaitz. You noticed. Then I stay, and we will see what your friar says about it."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "orig.bram-vale": 8,
+         "crew.arkaitz": 3
+        },
+        "flag": {
+         "bram": "stayedFor"
+        }
+       },
+       "outcome": "stayed",
+       "requires": {
+        "alive": [
+         "crew.arkaitz"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "questId": "q.gil.share",
+   "owner": "crew.gil",
+   "title": "Gil’s Share",
+   "route": "both",
+   "summary": "Mateo owes Gil half the robbery. Unpaid by the end of the first year, or after Mateo turns on him, Gil sells the real name to the Crown.",
+   "stages": [
+    {
+     "stageId": "s1",
+     "talkTo": "crew.gil",
+     "label": "Settle Gil’s share",
+     "when": {
+      "days": 6
+     },
+     "lines": [
+      {
+       "speaker": "crew.gil",
+       "text": "Half a chest, Mateo. I have been patient for a whole island."
+      },
+      {
+       "speaker": "crew.gil",
+       "text": "Coin, now. Or land with my name on it, in that register of yours."
+      }
+     ],
+     "choices": [
+      {
+       "choiceId": "gil.share.coin",
+       "slot": "left",
+       "text": "Here. Part of it now, the rest as it comes.",
+       "response": [
+        {
+         "speaker": "crew.gil",
+         "text": "Partial. Good. The rest before the year turns, or we talk differently."
+        }
+       ],
+       "effects": {
+        "gilPay": 40
+       },
+       "outcome": "paying"
+      },
+      {
+       "choiceId": "gil.share.land",
+       "slot": "top",
+       "text": "Land. Your name on the register.",
+       "response": [
+        {
+         "speaker": "crew.gil",
+         "text": "Land I can stand on. That will do. For now."
+        }
+       ],
+       "effects": {
+        "gilSettle": "land",
+        "regard": {
+         "crew.gil": 6
+        }
+       },
+       "outcome": "land"
+      },
+      {
+       "choiceId": "gil.share.later",
+       "slot": "right",
+       "text": "You will get it when I say.",
+       "response": [
+        {
+         "speaker": "crew.gil",
+         "text": "Careful. I know a name the Crown would pay for."
+        }
+       ],
+       "effects": {
+        "regard": {
+         "crew.gil": -6
+        },
+        "flag": {
+         "gilThreatened": 1
+        }
+       },
+       "outcome": "refused"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": {
+  "f.oren.hand": "Oswin’s coat holds his ferry knot and one hand. The rest of him walked away."
+ },
+ "gil": {
+  "owed": 80,
+  "deadlineDay": 32,
+  "regardFloor": -25,
+  "sold": "A man off the last ship says the steward’s real name is not Álvaro de Lerma. He says Gil told him, for silver.",
+  "paid": "Gil counts the last coins twice. “Square. Do not make me regret it.”"
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "passed": 3,
+  "checks": [
+    "Current core and build-tagged assets install offline",
+    "Old caches retire while manifest/save identity is preserved",
+    "Music loads on demand and is available offline after use"
+  ]
+}

@@ -1,0 +1,660 @@
+{
+  "profile": "esmaru-1.10-runtime-audio-mobile1",
+  "files": [
+    {
+      "file": "audio/READ-ME.txt",
+      "sha256": "89d5fdb1b8a3a53b544c82bd3be6fc94cb8a88dad5dbb69383b6e024ebaef86f",
+      "bytes": 680
+    },
+    {
+      "file": "audio/amb/MANIFEST.json",
+      "sha256": "4b43d4bd9e244e4bbfabbe594313097d66157238f37a580726cc107636651fe7",
+      "bytes": 17279
+    },
+    {
+      "file": "audio/amb/activity-foley.mp3",
+      "sha256": "1700531b70648314f66e8034d41f6dec29c242e844c0259ad8e10d4ea75eb9ba",
+      "bytes": 61964
+    },
+    {
+      "file": "audio/amb/bird-robin.mp3",
+      "sha256": "61ebf1a3507d73006f06640c425e0c2c3329e217047f12404412d6adae19bd8e",
+      "bytes": 32084
+    },
+    {
+      "file": "audio/amb/dawn-chorus.mp3",
+      "sha256": "09ffcf19b36f236ddddd503eb7f84687f9405199f614488f899521bd907e0bec",
+      "bytes": 140804
+    },
+    {
+      "file": "audio/amb/day-insects.mp3",
+      "sha256": "6d1c4cbadc137d04474f9fa23a3b90aefe3041f5a8524bb503d53ae8977dc879",
+      "bytes": 121004
+    },
+    {
+      "file": "audio/amb/drips-well.mp3",
+      "sha256": "637701c7bb6a28123d5ba0848880949f454e6e45dfea3b066b73aaca435100ae",
+      "bytes": 128780
+    },
+    {
+      "file": "audio/amb/fire.mp3",
+      "sha256": "0293382ee14ff52e21a89778cebf40e298d68bcf13816bc924b0351702ad9cfd",
+      "bytes": 112652
+    },
+    {
+      "file": "audio/amb/goats.mp3",
+      "sha256": "ad404ff4034411026f1015eea456feda58672aed94089263b5411cb3e1b0df3d",
+      "bytes": 80684
+    },
+    {
+      "file": "audio/amb/gulls.mp3",
+      "sha256": "644ad64c0c3e3e3ce6ca87ae782839c33a23768a082c7a108386d0713026ad08",
+      "bytes": 121004
+    },
+    {
+      "file": "audio/amb/leaves.mp3",
+      "sha256": "cd94b5f181bad3d9711b2181cc91b8a2e6f56bf509ca55cf4fc1ad403f7dfd42",
+      "bytes": 80684
+    },
+    {
+      "file": "audio/amb/night-frog.mp3",
+      "sha256": "a912329fb9a64b72ed9b66ae0217689533d754f92b4f7c5ec2cc7c851e26b585",
+      "bytes": 115820
+    },
+    {
+      "file": "audio/amb/night-insects.mp3",
+      "sha256": "90221cadbf1aadf46f0ef395512a71fd7373c3bbce0cb00ab41989b260c153f4",
+      "bytes": 140804
+    },
+    {
+      "file": "audio/amb/rain.mp3",
+      "sha256": "763fcbe29a4f1d2e750d43944f245550ba086567ebac88ba89d1351a9444ff6b",
+      "bytes": 112652
+    },
+    {
+      "file": "audio/amb/surf-shingle.mp3",
+      "sha256": "1a3d3ee6d8858c3db99bb883ecd5ae388a40882883f0dfc37fce768c3e8314c2",
+      "bytes": 112652
+    },
+    {
+      "file": "audio/amb/wind-door.mp3",
+      "sha256": "9e1b3d5d4f9824b08792f525d6c5b61d1ef2d912ca50c550fba2479b19401589",
+      "bytes": 96812
+    },
+    {
+      "file": "audio/amb/wind-trees.mp3",
+      "sha256": "f8cfbbbf619f1466a16e4b56b89c8d6d8949df0a5dfb7f0151105618d4c4a998",
+      "bytes": 96812
+    },
+    {
+      "file": "audio/music/GeneralUser-GS-license.txt",
+      "sha256": "7b32efefdf95ce38a043799f0659853ddc00fbaa14d8c50f0aca16b9b8b405be",
+      "bytes": 2317
+    },
+    {
+      "file": "audio/music/Gogodze-CC0-license.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048
+    },
+    {
+      "file": "audio/music/VCSL-CC0-license.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048
+    },
+    {
+      "file": "audio/music/VSCO-CC0-license.txt",
+      "sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "bytes": 6555
+    },
+    {
+      "file": "audio/music/acoustic1191-credits.txt",
+      "sha256": "f558db5c2404435709a4d476369b02fb864f26fd2c4bbe833de9496ba2cb8dc3",
+      "bytes": 1257
+    },
+    {
+      "file": "audio/music/conscience12/CREDITS.txt",
+      "sha256": "dfbd56c22632177b7626c2fb7f8acb0daa2721c9403c6f80d09100605631635d",
+      "bytes": 1151
+    },
+    {
+      "file": "audio/music/conscience12/bigbaka.m4a",
+      "sha256": "77a867450abfa18a11dd8615c84696079c8b229557eb6e94352c35d70cc3d080",
+      "bytes": 737752
+    },
+    {
+      "file": "audio/music/conscience12/castilian.m4a",
+      "sha256": "9dc0cdc0a52a3709642a93e18870f1dbd5d00a214d37987844913cf197439c24",
+      "bytes": 458028
+    },
+    {
+      "file": "audio/music/conscience12/english.m4a",
+      "sha256": "106ad903095508d01b63c3e0ed533884018f56ac54ae5b847d448be64b077bc2",
+      "bytes": 725278
+    },
+    {
+      "file": "audio/music/conscience12/french.m4a",
+      "sha256": "604778a1a383e00bcd04aab535456c94c17caa45a9da337676ee8e6e09baa005",
+      "bytes": 728951
+    },
+    {
+      "file": "audio/music/conscience12/hirombe.m4a",
+      "sha256": "21c2565a17c383a8c1881655dcae477a0b454619dca5d49f3d671c18d2fbcb46",
+      "bytes": 731612
+    },
+    {
+      "file": "audio/music/conscience12/keilan.m4a",
+      "sha256": "36cd044c044e6d4b9e4a6fb81ad82ff544e6bd2806473fac1d9aff186db59475",
+      "bytes": 299510
+    },
+    {
+      "file": "audio/music/conscience12/keistila.m4a",
+      "sha256": "8f6fbc812a619b68572fd152397a30a4391bf7994440bb6beb68889c52f37675",
+      "bytes": 274653
+    },
+    {
+      "file": "audio/music/conscience12/ladino.m4a",
+      "sha256": "cc5a7b8e2fc837ecf7604ba417e54038b5e00fc4c9c35a32d21ef9235fc212b6",
+      "bytes": 274652
+    },
+    {
+      "file": "audio/music/conscience12/manifest.json",
+      "sha256": "c169efe09bffcb706c2e7e5bd47749cfde491431f04cbba8e49eed81f014d91f",
+      "bytes": 6302
+    },
+    {
+      "file": "audio/music/conscience12/meiskeila.m4a",
+      "sha256": "5c506a10892a65dfc80cac3618ce4a90cb07db25122c99def2f35d55ae679d51",
+      "bytes": 259080
+    },
+    {
+      "file": "audio/music/conscience12/nasi.m4a",
+      "sha256": "43534f15731e9c58be473c29167b9f08a8bb7f93f1a2a6f54e8d5fa58eac71a1",
+      "bytes": 250945
+    },
+    {
+      "file": "audio/music/conscience12/ndasaro.m4a",
+      "sha256": "df7921103a278cef6286df91199ba49a06b55d1e89d8d99af6584b2d5ae9831c",
+      "bytes": 734676
+    },
+    {
+      "file": "audio/music/conscience12/talowe.m4a",
+      "sha256": "595c090de755ef7ca7f926691ec2752e8ee81fe2b9c0c75ce8bd1c5a761aea87",
+      "bytes": 727275
+    },
+    {
+      "file": "audio/music/culture1192-credits.txt",
+      "sha256": "df108afe2893ce23f2ba5f5aad829f79b0e9fa1d36c4516a23651260293ac9b4",
+      "bytes": 969
+    },
+    {
+      "file": "audio/music/current/CREDITS.txt",
+      "sha256": "dfbd56c22632177b7626c2fb7f8acb0daa2721c9403c6f80d09100605631635d",
+      "bytes": 1151
+    },
+    {
+      "file": "audio/music/current/PAUSE-CREDITS.md",
+      "sha256": "36fb69f949ebf77677c47baaa69a4a5d87a7715083f22317d4f8d65a79435908",
+      "bytes": 9478
+    },
+    {
+      "file": "audio/music/current/RESEARCH-AND-CREDITS.md",
+      "sha256": "fc1a18b8e53fbd69a5e24c3aab37739190847da451250a5e9e743e53e5143c38",
+      "bytes": 12839
+    },
+    {
+      "file": "audio/music/current/manifest.json",
+      "sha256": "a3f0e8f8aba75ce40d7b6bbe8c31276d7d34c17a4df07b52bc48df0648336e59",
+      "bytes": 75727
+    },
+    {
+      "file": "audio/music/polished2/RESEARCH-AND-CREDITS.md",
+      "sha256": "2dfbfd58b10afbe70521e119a4793178a2a4deffefac200b57d37e9b199c261b",
+      "bytes": 7861
+    },
+    {
+      "file": "audio/music/polished2/bigbaka-children.m4a",
+      "sha256": "2bd32717c14844ec8273cae7b46d8825d9b0044477311c6214a8c98d2c1f1167",
+      "bytes": 1728260
+    },
+    {
+      "file": "audio/music/polished2/bigbaka-hearth.m4a",
+      "sha256": "4ac74400c26e2d3a8c61a81a034af7cab3a5c358f15b8f7281befc887567a0a4",
+      "bytes": 1620187
+    },
+    {
+      "file": "audio/music/polished2/hirombe-reference.m4a",
+      "sha256": "30af5eb1786adfac0c29b5632e24f69e564281c13821432045bcf47f46a7d800",
+      "bytes": 1302875
+    },
+    {
+      "file": "audio/music/polished2/keilan-gathering.m4a",
+      "sha256": "a559a2b8c7fe1df1b540eed00834941a2552c0c70bb5231b7baca204c1b4781d",
+      "bytes": 921311
+    },
+    {
+      "file": "audio/music/polished2/ladino-door.m4a",
+      "sha256": "1c164a00217704cde032d7e576787b4bbd8d06de1c946d68d54960fc33cf6fbb",
+      "bytes": 1988833
+    },
+    {
+      "file": "audio/music/polished2/ladino-hall.m4a",
+      "sha256": "57c8de425a038eaae48f37d010352851d6a5cad3b465ecacd45715736f489900",
+      "bytes": 1424056
+    },
+    {
+      "file": "audio/music/polished2/ladino-name.m4a",
+      "sha256": "1d067354b202a7af70fadfdd311e323b2dbe47e10ea444ca21f87e1f5275687c",
+      "bytes": 1886217
+    },
+    {
+      "file": "audio/music/polished2/ladino-street.m4a",
+      "sha256": "5c055568c7c97a86c13feb62948310596b0603affa5e839d3222aaa367d0030d",
+      "bytes": 1721251
+    },
+    {
+      "file": "audio/music/polished2/ndasaro-reference.m4a",
+      "sha256": "6185206f707498779b85a70aee649d073228bb2f54964ff69d87a185cb08c38b",
+      "bytes": 1334290
+    },
+    {
+      "file": "audio/music/polished2/pause.m4a",
+      "sha256": "37741ce8af80aba8740072fee5e4d939837fe311e3ab6fe5eed64c5cc0e338bc",
+      "bytes": 4974157
+    },
+    {
+      "file": "audio/music/polished2/score-arrival.m4a",
+      "sha256": "b37eb1e3cf0fc8f9128889212aeb816d415d1f5658ae4b0ed232db903d756b5e",
+      "bytes": 652681
+    },
+    {
+      "file": "audio/music/polished2/score-brawl.m4a",
+      "sha256": "e5321333782ca6712ef4221242c89ce276b66b813cf40dc99c9d666b30b7a5db",
+      "bytes": 474684
+    },
+    {
+      "file": "audio/music/polished2/score-brawlEnd.m4a",
+      "sha256": "524161128b84d2dba7496692f733cf485de5268ebc38e1e42f82fa0a30e09bd9",
+      "bytes": 510300
+    },
+    {
+      "file": "audio/music/polished2/score-brawlPeak.m4a",
+      "sha256": "d26adf7b7092bf2b764a59e59ade4a04faf5cad8fbcc6e0f37a8106d906e5632",
+      "bytes": 408326
+    },
+    {
+      "file": "audio/music/polished2/score-catchHeld.m4a",
+      "sha256": "15bd6e61077a612d0ecb8550b124fba06f864a7ec80b89c6e6008405ae3ab2fa",
+      "bytes": 503547
+    },
+    {
+      "file": "audio/music/polished2/score-community_ladino.m4a",
+      "sha256": "a1a8abfe27cc536a98eec1ac0cb52f4ef126f60068adaa8347f8a62daa3ec0ab",
+      "bytes": 915536
+    },
+    {
+      "file": "audio/music/polished2/score-community_meiskeila.m4a",
+      "sha256": "77a53437c0ac3ef001bcd9f771150f1c158da46a33bc00f3ee9e47cd26c35f52",
+      "bytes": 884738
+    },
+    {
+      "file": "audio/music/polished2/score-community_nasi.m4a",
+      "sha256": "152ad32346ae3c0dbff1975f4e2b1616c42c5aa126bfc6ef4a8d2a06b6ed6861",
+      "bytes": 892653
+    },
+    {
+      "file": "audio/music/polished2/score-contact_keilan_castilian.m4a",
+      "sha256": "42bfbf3e65d7f9c46801dc403b073451159f945dfca2e8746774e6198a0cccaa",
+      "bytes": 496308
+    },
+    {
+      "file": "audio/music/polished2/score-contact_keilan_english.m4a",
+      "sha256": "edb5eb806de1276b0b3393e2aecde8d76aff657b40491e2d12fc662d7f108676",
+      "bytes": 492380
+    },
+    {
+      "file": "audio/music/polished2/score-contact_keilan_french.m4a",
+      "sha256": "1456c0c26a844b38162cf1758363d20976cab0c78872ac759b78b21307891bf0",
+      "bytes": 495393
+    },
+    {
+      "file": "audio/music/polished2/score-contact_keilan_hirombe.m4a",
+      "sha256": "bd3e7f825ffbb20199d622fa4ce44078217c551c4a3f96eb13104f9af1a2d570",
+      "bytes": 449678
+    },
+    {
+      "file": "audio/music/polished2/score-contact_keilan_ndasaro.m4a",
+      "sha256": "24eb478d3ed096125eb30a3913a699254286146c3ab8120f9790d38e7fabbc58",
+      "bytes": 493268
+    },
+    {
+      "file": "audio/music/polished2/score-contact_keilan_talowe.m4a",
+      "sha256": "b16c40796c95715146042a7d758b90c1ccca9c9d71566930a7726a4020131ab0",
+      "bytes": 486401
+    },
+    {
+      "file": "audio/music/polished2/score-culture_castilian_arrival.m4a",
+      "sha256": "80795a0f0c3c6334cb9612c4a4e121fe9bfc5858929c42b32071d8964938d990",
+      "bytes": 897525
+    },
+    {
+      "file": "audio/music/polished2/score-culture_castilian_danger.m4a",
+      "sha256": "a0d33e9c081243a87a2d1e578c163e9a6e947daebe7697c645adcda9d153c382",
+      "bytes": 457879
+    },
+    {
+      "file": "audio/music/polished2/score-culture_castilian_grief.m4a",
+      "sha256": "974cdbcf7646e09895afd85bce22802988f6e5b0edebd76c9fb3f340fc6f93d9",
+      "bytes": 540868
+    },
+    {
+      "file": "audio/music/polished2/score-culture_castilian_hearth.m4a",
+      "sha256": "5d912c99d4de8bed3293fb0ce78811316a06cc86aa550109f8f139694048bd4a",
+      "bytes": 683093
+    },
+    {
+      "file": "audio/music/polished2/score-culture_castilian_hope.m4a",
+      "sha256": "9e382873c18affa5a14576b8a56b194b28e2bbcac48fc9e5296f355dec2eccbd",
+      "bytes": 633718
+    },
+    {
+      "file": "audio/music/polished2/score-culture_castilian_work.m4a",
+      "sha256": "f27851d1ff250824b4d5ee6a8a2e0b98a8406b5e0441fb792aedbb2551995945",
+      "bytes": 495129
+    },
+    {
+      "file": "audio/music/polished2/score-culture_keilan_arrival.m4a",
+      "sha256": "fa44b3ce3ba65f48a7dd93d239a2aaf698edd8525e195412e78e630c79ef27ea",
+      "bytes": 833496
+    },
+    {
+      "file": "audio/music/polished2/score-culture_keilan_danger.m4a",
+      "sha256": "5a8b3d76bcb6967cdf7bc4e87d49708a351fa6f65e0f8afdcd5124133231571a",
+      "bytes": 414805
+    },
+    {
+      "file": "audio/music/polished2/score-culture_keilan_grief.m4a",
+      "sha256": "34e62eefc4281d6505adf41db0046a0254bc406945ee5c2de643bdaa13d044f9",
+      "bytes": 534234
+    },
+    {
+      "file": "audio/music/polished2/score-culture_keilan_hearth.m4a",
+      "sha256": "1d9635c07ef3daa1b772ecfabe89be1676f5416ebaa3d903f1eab42f6e97f1f0",
+      "bytes": 450028
+    },
+    {
+      "file": "audio/music/polished2/score-culture_keilan_hope.m4a",
+      "sha256": "8b770a0fd9e6cc5d3c40d7b974123e6a1af74b17b940e63960d69de7d757c54d",
+      "bytes": 776956
+    },
+    {
+      "file": "audio/music/polished2/score-culture_keilan_work.m4a",
+      "sha256": "529d23665cbaa6c60b9c844e8cd9539e3bb8a9a225f8297068b044ba60c0c68d",
+      "bytes": 737437
+    },
+    {
+      "file": "audio/music/polished2/score-customization.m4a",
+      "sha256": "9871c84d2fbc995c34daa2ad5fa517f13e05a7e5a0aae9b78738fa72c8a536ad",
+      "bytes": 2828518
+    },
+    {
+      "file": "audio/music/polished2/score-danger.m4a",
+      "sha256": "65a0acf20ca4deb4d1c04dd0b6ab6aef7ec876bfc6c010be34daf495a12bdb3c",
+      "bytes": 456417
+    },
+    {
+      "file": "audio/music/polished2/score-dawn.m4a",
+      "sha256": "701718ea6472e6ac746fb7d37e5077827408ad1c24ef4df6113f062d64078f25",
+      "bytes": 618553
+    },
+    {
+      "file": "audio/music/polished2/score-day.m4a",
+      "sha256": "6e0fb74ee0f0d0cde439f31404c280e6e1102acc06636682bc6ab56fb30ca588",
+      "bytes": 536625
+    },
+    {
+      "file": "audio/music/polished2/score-dusk.m4a",
+      "sha256": "ca1a40ef8de06a5bb141f0876b4993865cd1273d71d48b798a56cd2726f1ed06",
+      "bytes": 538520
+    },
+    {
+      "file": "audio/music/polished2/score-extraPlace.m4a",
+      "sha256": "40807e81009b120334c5115069b9514d462f0d02ab00bd81da2d4ebbaff41e3d",
+      "bytes": 478860
+    },
+    {
+      "file": "audio/music/polished2/score-firstKnock.m4a",
+      "sha256": "7f7343430c2fc916ddd50965e59d76bb18a7500895c4c749ed949d396af8339c",
+      "bytes": 326981
+    },
+    {
+      "file": "audio/music/polished2/score-forest.m4a",
+      "sha256": "176599b24d634e35367e7cd654793919345d318ca564dfb43b3fbe82d2625063",
+      "bytes": 637475
+    },
+    {
+      "file": "audio/music/polished2/score-grief.m4a",
+      "sha256": "fc97c3b9965a3811303728abbcc1f6241175b2e85eef97b4752f5b0b428cf0fc",
+      "bytes": 497556
+    },
+    {
+      "file": "audio/music/polished2/score-grown_keilan_castilian.m4a",
+      "sha256": "a506d17eb798f82e24ebf930daeae7b45a48a8128addd1d2a13a2d5eeb741b99",
+      "bytes": 925509
+    },
+    {
+      "file": "audio/music/polished2/score-grown_keilan_english.m4a",
+      "sha256": "50247728ad751a5c32ad06d7bb9cb7ff8da898d336d7d0e0bdf36513441817ec",
+      "bytes": 682837
+    },
+    {
+      "file": "audio/music/polished2/score-grown_keilan_french.m4a",
+      "sha256": "de2cb2c191a8d6bd2af1bb7b15306e143687bce364f808d6097514d50dee2255",
+      "bytes": 760460
+    },
+    {
+      "file": "audio/music/polished2/score-grown_keilan_hirombe.m4a",
+      "sha256": "6f5d9c6470e77846bb574bf247226e797378ae29f542e7f7dd24c44ea563ccb6",
+      "bytes": 923236
+    },
+    {
+      "file": "audio/music/polished2/score-grown_keilan_ndasaro.m4a",
+      "sha256": "773c5246ffbf7ce0b76ed578ea083b1df6767148f11d7772b09d41063fabd778",
+      "bytes": 913378
+    },
+    {
+      "file": "audio/music/polished2/score-grown_keilan_talowe.m4a",
+      "sha256": "e31a6c5278f1404a58e0830e8a5e1827ee1c3a4cbc9952013b590c49fddcc0f8",
+      "bytes": 901349
+    },
+    {
+      "file": "audio/music/polished2/score-hearth.m4a",
+      "sha256": "05b7bb4e1003cbeda8be0b346f127970ff88f7e923a32b369079e16ee8571cd2",
+      "bytes": 466931
+    },
+    {
+      "file": "audio/music/polished2/score-heritage_castilian.m4a",
+      "sha256": "6cbf0128d34a04bf8a40bc993a591f88d514d4b46ba5aada334128ddfaaa7e66",
+      "bytes": 739449
+    },
+    {
+      "file": "audio/music/polished2/score-heritage_keilan.m4a",
+      "sha256": "08f7401f919f35b1d7a9aa86d5628e1c39bd12b15abc207e5b8ba4e552ead8a5",
+      "bytes": 897269
+    },
+    {
+      "file": "audio/music/polished2/score-hope.m4a",
+      "sha256": "4ec0f2862d12968204a6af097487c077cafec0661f1ab24c43c135250b1e9295",
+      "bytes": 558974
+    },
+    {
+      "file": "audio/music/polished2/score-inhabited.m4a",
+      "sha256": "0bda3582b964d93c222fd6c34e7ebd6dd983a0f0dad4b3e134361fa7007c4e64",
+      "bytes": 551257
+    },
+    {
+      "file": "audio/music/polished2/score-keeping.m4a",
+      "sha256": "1c316fc0de0d7ba7cd4151e561eed5fc6adca7c4275b9beaa0391376e8045053",
+      "bytes": 534397
+    },
+    {
+      "file": "audio/music/polished2/score-knockerVisit.m4a",
+      "sha256": "d5c52d621d8905fb4a92c2a13b27c630f45a8e794436a45e5341a89266bdd783",
+      "bytes": 484871
+    },
+    {
+      "file": "audio/music/polished2/score-mix_castilian_english.m4a",
+      "sha256": "a9e744cf546a4bfb8657faab49af96410ce1df9a657ce1e617b53c75da758481",
+      "bytes": 887971
+    },
+    {
+      "file": "audio/music/polished2/score-mix_castilian_french.m4a",
+      "sha256": "df05c2a60089eadb028d85f0ca2208f49e9d6102ad16629d3cfa8d9b2aca9e58",
+      "bytes": 742306
+    },
+    {
+      "file": "audio/music/polished2/score-mix_castilian_hirombe.m4a",
+      "sha256": "13adc5719301ce163325c100393a292fe139d820c4183df77d076bcaafb542dd",
+      "bytes": 964209
+    },
+    {
+      "file": "audio/music/polished2/score-mix_castilian_ndasaro.m4a",
+      "sha256": "e012d3a13819dc95aaf3da2b2add427e7f9b6b40c9f458ed75f1a076eeb22fe1",
+      "bytes": 929726
+    },
+    {
+      "file": "audio/music/polished2/score-mix_castilian_talowe.m4a",
+      "sha256": "dd1a263b602c6b69a7823f5738bb115c8c919d2f346242e5ae90ae495b3cf8c8",
+      "bytes": 876853
+    },
+    {
+      "file": "audio/music/polished2/score-mix_keilan_castilian.m4a",
+      "sha256": "0fa7cf8728a1ab5a45fef811c4764ed3039353fbf511bdbd38dbfc9f1498bd39",
+      "bytes": 925879
+    },
+    {
+      "file": "audio/music/polished2/score-mix_keilan_english.m4a",
+      "sha256": "492f8e80de74fde95dabebf1186ecadefa262cf7df899e7bae37b78411a67ac8",
+      "bytes": 684109
+    },
+    {
+      "file": "audio/music/polished2/score-mix_keilan_french.m4a",
+      "sha256": "4bb87e887caa5bc498473643eff3cb07321ad58eb5c7550f5bf5589fe1f73e00",
+      "bytes": 759766
+    },
+    {
+      "file": "audio/music/polished2/score-mix_keilan_hirombe.m4a",
+      "sha256": "64238cdf1c70d4ce0c8365e2222a33a2edbd1ccd04eea6e4cb981976ee9f3d30",
+      "bytes": 920571
+    },
+    {
+      "file": "audio/music/polished2/score-mix_keilan_ndasaro.m4a",
+      "sha256": "fd40616c05dd6b3140f8022d39aee4a6e7a0afa2f54a686946b43376b12d546c",
+      "bytes": 915156
+    },
+    {
+      "file": "audio/music/polished2/score-mix_keilan_talowe.m4a",
+      "sha256": "bcff13aec87f2beff0794c54276b1a1bf7c36755b33cf96eaa3fcfa424dd6b3f",
+      "bytes": 894174
+    },
+    {
+      "file": "audio/music/polished2/score-night.m4a",
+      "sha256": "e491da9a674305a82aa1513720fa17f2f5d5eb6667bf2982ae709285935b39ab",
+      "bytes": 626249
+    },
+    {
+      "file": "audio/music/polished2/score-nightFall.m4a",
+      "sha256": "4f6cc1c1a0c5cc4efdb05b5e1fdc5fe983dfc5b9648e4a6e691f333affa13bc6",
+      "bytes": 479053
+    },
+    {
+      "file": "audio/music/polished2/score-public_keilan_castilian.m4a",
+      "sha256": "706b39b52c80b70cc42d52aac02e36cfbed19443b1659aa2e1a9d0ca0e73fa43",
+      "bytes": 725183
+    },
+    {
+      "file": "audio/music/polished2/score-public_keilan_english.m4a",
+      "sha256": "0d15de0c2dda15ff37a5dc5ac08734e0e63630f59d7a170512dff613b611cbd4",
+      "bytes": 563805
+    },
+    {
+      "file": "audio/music/polished2/score-public_keilan_french.m4a",
+      "sha256": "6e3c297cd10f752079ba64c0741751eea1263d3b74e5f44ef610b36885a18fdd",
+      "bytes": 566799
+    },
+    {
+      "file": "audio/music/polished2/score-public_keilan_hirombe.m4a",
+      "sha256": "39517678478ecbf7e8195057d784f97a86f48a916a92d5f695c899f83a2a4835",
+      "bytes": 733404
+    },
+    {
+      "file": "audio/music/polished2/score-public_keilan_ndasaro.m4a",
+      "sha256": "0b43d94a39a417df799e74d3873d6d8eab5c5a24127d8b62d2d5f293a8369540",
+      "bytes": 714802
+    },
+    {
+      "file": "audio/music/polished2/score-public_keilan_talowe.m4a",
+      "sha256": "b4ff5b7db3f7c707ff1e5d8999a164b3086c6c1d5964fc693bf28dd2ed73d925",
+      "bytes": 713072
+    },
+    {
+      "file": "audio/music/polished2/score-raid.m4a",
+      "sha256": "cd4af8823020e67ef3f05a8cbba6286dc48cd87caf27e47f449bc0ca289969f9",
+      "bytes": 423750
+    },
+    {
+      "file": "audio/music/polished2/score-rain.m4a",
+      "sha256": "edee0e5f3283e034ecc660da1a4c6ebf7f5d6665bfc25d3774cf434d66a896f9",
+      "bytes": 575717
+    },
+    {
+      "file": "audio/music/polished2/score-recovery.m4a",
+      "sha256": "b3d9b6a13ee753f367a5feb4d8a3fb9c57347419221f3e73b96353eabe1703e4",
+      "bytes": 689343
+    },
+    {
+      "file": "audio/music/polished2/score-remembrance.m4a",
+      "sha256": "e4c65da3b4654998d24a2d06470286ca385573f9700170083cf002af8b00866a",
+      "bytes": 788771
+    },
+    {
+      "file": "audio/music/polished2/score-seams.m4a",
+      "sha256": "ed75e3b052af524c582c36afc6144ba463d8bc352cea3cac4a474d77c7a19b26",
+      "bytes": 604110
+    },
+    {
+      "file": "audio/music/polished2/score-shore.m4a",
+      "sha256": "5b20fa4a2c5b5cbcf38c4a412f88b9fc505639833aa33b3bee36093e47ae6c01",
+      "bytes": 733796
+    },
+    {
+      "file": "audio/music/polished2/score-storyFight.m4a",
+      "sha256": "24a42d57aebaca341020da4fb6e5d3e80a765d62fc2679694e7c60853e640f52",
+      "bytes": 559886
+    },
+    {
+      "file": "audio/music/polished2/score-tension.m4a",
+      "sha256": "0a46b1c737653d69318373902d5cddf90fd90fa0f60cb20a5a089d6761dd5929",
+      "bytes": 550596
+    },
+    {
+      "file": "audio/music/polished2/score-thirteen.m4a",
+      "sha256": "4fe6afdf5cf897168c4452b72687ee2275dc616593a92d8477a03ffcbe509590",
+      "bytes": 486648
+    },
+    {
+      "file": "audio/music/polished2/score-wagons.m4a",
+      "sha256": "ded56f52a190b785fd8bef47ccbdf964d1a42cacb52e48d228a98fc05fefe3ff",
+      "bytes": 629174
+    },
+    {
+      "file": "audio/music/polished2/score-work.m4a",
+      "sha256": "fc04b54fbe4cf45b55814a030fc7db9d0b88145c813ea80ea10600b023cd050e",
+      "bytes": 494667
+    },
+    {
+      "file": "audio/music/polished2/talowe-reference.m4a",
+      "sha256": "c74f8a6977fe80785622746aedd6f9e6c0027d3d1ffdb976dd97b61f24b21851",
+      "bytes": 1271199
+    }
+  ]
+}

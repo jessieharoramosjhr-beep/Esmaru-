@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "text": "Controller Build Book places an upright mainland home on a surveyed hillside",
+      "detail": {
+        "grade": 2,
+        "lot": 1
+      }
+    },
+    {
+      "text": "The finished hillside home exposes a usable outside entrance on the shared support model",
+      "detail": {
+        "x": 45.5,
+        "y": 26.14469940185547,
+        "z": 81.5
+      }
+    },
+    {
+      "text": "A blocked blueprint marker rolls back terrain cells, surface heights and saved edits instead of leaving a scar",
+      "detail": {
+        "result": false,
+        "changed": 0,
+        "levels": 0,
+        "treesSame": true,
+        "floraSame": true,
+        "overridesSame": true,
+        "editsSame": true
+      }
+    },
+    {
+      "text": "The phone budget stays active during a dense conversation and always reserves the actual speaker",
+      "detail": {
+        "unbounded": 48,
+        "bounded": 24,
+        "speaker": true,
+        "budget": 24
+      }
+    },
+    {
+      "text": "Controller B leaves the crowded conversation and returns to the world"
+    },
+    {
+      "text": "Distant ordinary residents use cheaper updates while an injured resident keeps urgent updates",
+      "detail": {
+        "calmUpdates": 2,
+        "calmDeferred": 58,
+        "urgentUpdates": 60
+      }
+    }
+  ],
+  "sourceHash": "c2d648587d6094482f6157b9301c084b03c15f7a0ac142510b360fc9aaa2c092"
+}

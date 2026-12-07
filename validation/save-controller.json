@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": [
+    "Actual Continue keeps the completed chapter, meal, report and household; transient pose/navigation data is cleared",
+    "Controller journal remains within 844x390 with a reachable focused action",
+    "Controller journal remains within 390x844 with a reachable focused action",
+    "Controller journal remains within 1280x800 with a reachable focused action",
+    "Controller Creative/Survival switching preserves the home, title, roles and completed story"
+  ],
+  "sourceHash": "c2d648587d6094482f6157b9301c084b03c15f7a0ac142510b360fc9aaa2c092"
+}
