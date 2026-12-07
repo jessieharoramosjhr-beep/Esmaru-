@@ -1,0 +1,1071 @@
+/* ===================== [HUMAN GROUND v118.9] END ===================== */
+
+/* ===================== [BAR WORK v118.9] BEGIN ===================== */
+/* owner codex. Ale, baths and voluntary work have distinct roles; employment is not private-company consent. */
+(function(){
+ if(HH.barwork1189)return;
+ JOBNAME.hostess='bar and bath attendant';JOBACT.hostess='Serving ale and preparing baths';
+ const reasons=[
+  'A room and supper cost more than field wages. I chose the evening shift because it leaves coin after both.',
+  'I came without a household to share the rent. I pour the ale, keep my tips and decide what work I take.',
+  'The other places offered promises until the harvest. This one pays for a finished shift. I cannot eat a promise.',
+  'I know how to keep a busy room moving. I would rather be paid for that than wait for somebody to arrange my life.',
+  'There is washing, hot water and a bar to keep. People hear the name of the house and imagine only one kind of work.',
+  'I am saving for a room of my own. Ask me about the price of timber if you want to know why I am still here.'
+ ];
+ function choice(e,application=false){
+   if(!familyAdult66(e)||(!application&&e.v.job?.k!=='hostess'))return null;
+   if(!e.v.workChoice1189){const need=!e.v.home||(e.v.mood??60)<40;
+     e.v.workChoice1189={applied:e.v.job?.k==='hostess'||Math.random()<(need?.65:.25),day:dayCount,reason:reasons[Math.abs(familyId66(e))%reasons.length],privateCompany:e.v.privateWork66!==false&&!hasT(e,'pious')&&Math.random()<(need?.35:.15)};
+   }
+   return e.v.workChoice1189;
+ }
+ eligible=HH.host('eligible',eligible,'eligible#barwork1189');
+ HH.on('eligible:filter',function(ok,e,k){if(e.carried63||e.hold63||e.v.captive)return false;if(k!=='hostess')return ok;
+   if(!familyAdult66(e)||hasT(e,'pious'))return false;
+   return !!choice(e,true)?.applied;
+ },{id:'codex1189/voluntary-bar-job-applications',owner:'codex',stage:'eligible#barwork1189'});
+ privateWorker66=HH.host('privateWorker66',privateWorker66,'privateWorker66#barwork1189');
+ HH.on('privateWorker66:filter',function(ok,e){const c=choice(e);return !!(ok&&c?.privateCompany&&!HH.stews1189.coerced(e));},
+  {id:'codex1189/voluntary-private-work',owner:'codex',stage:'privateWorker66#barwork1189'});
+ staffOf=HH.host('staffOf',staffOf,'staffOf#barwork1189');
+ HH.on('staffOf:filter',function(a,p){return p?.tid==='stews'?a.filter(e=>!HH.stews1189.coerced(e)):a;},
+  {id:'codex1189/kitchen-is-not-private-staff',owner:'codex',stage:'staffOf#barwork1189'});
+ function speak(e,line,choices){
+   if(IN.on){say(e.v.name+' · bar and bath attendant',[line],choices?.map(c=>({t:c.text,fn:c.run})));return true;}
+   return playStoryScene69({id:'barwork1189',actor:e,title:e.v.name+' · bar and bath attendant',line,choices:choices||[{id:'leaveBar1189',text:'Thank you. I should go.',run:()=>endStoryScene69()}]});
+ }
+ function ale(e){
+   if(FAM.age<18||!familyAdult66(e)||e.v.job?.k!=='hostess')return false;
+   const cost=svcPrice(3);if(!isCreative()&&law.purse<cost){speak(e,'A cup costs '+cost+' coins.');return false;}
+   if(!isCreative()){law.purse-=cost;town.coin+=cost;ledger('services',cost);}
+   giveItem('ale',1,true);speak(e,'One cup. Take your time with it.');return true;
+ }
+ function talk(e){const c=choice(e);if(!c)return false;
+   return speak(e,c.reason,[
+    {id:'aleBar1189',text:'Buy ale ('+svcPrice(3)+' coins)',run:()=>ale(e)},
+    {id:'workBar1189',text:'What work have you chosen?',run:()=>speak(e,(c.privateCompany?'The bar, baths, and private company when I choose it. An evening wage does not buy every answer.':'The bar and baths. Private company is not part of my work.')+' A sound room and another living would let more of us choose where to stay.')},
+    {id:'leaveBar1189',text:'I should go. Thank you.',run:()=>IN.on?closeDlg():endStoryScene69()}
+   ]);
+ }
+ courtesanTalk=HH.host('courtesanTalk',courtesanTalk,'courtesanTalk#barwork1189');
+ HH.on('courtesanTalk:gate',function(n){if(n?.e&&!privateWorker66(n.e)){talk(n.e);return false;}return true;},
+  {id:'codex1189/bar-only-dialogue',owner:'codex',stage:'courtesanTalk#barwork1189'});
+ HH.on('actionsFor:filter',function(a){const e=tgtEnt;if(Array.isArray(a)&&e&&nearStoryActor69(e)&&choice(e)&&!BODY63.carry&&!BODY63.phase)a.push({n:'Ask about work and wages',ic:'',fn:()=>talk(e)});return a;},
+  {id:'codex1189/work-and-wages',owner:'codex',order:1195});
+ HH.on('extSave:filter',function(d){if(d)d.barwork1189=villagers().filter(e=>e.v.workChoice1189).map(e=>[familyId66(e),e.v.workChoice1189]);return d;},
+  {id:'codex1189/bar-work-save',owner:'codex'});
+ HH.on('extLoad:after',function(d){for(const[id,c]of d?.barwork1189||[]){const e=familyPerson66(id);if(e)e.v.workChoice1189=c;}},
+  {id:'codex1189/bar-work-load',owner:'codex',order:1202});
+ HH.barwork1189={choice,talk,ale};
+})();
+/* ===================== [BAR WORK v118.9] END ===================== */
+
+/* ===================== [SWIM v119] BEGIN · claudeA · swimming, breath, diving, a sea deep enough to dive in =====================
+   Jessie (26 Nov): better swimming physics, health and oxygen in the water, dive and rise.
+   Physics, from how a person actually floats and swims:
+   - Lungs full, a body floats with the head just out (positive buoyancy). Going down, water pressure squeezes the lungs and the
+     lift falls away, to neutral at roughly 10 to 12 m for a freediver; below that you sink. Here the lift fades to zero at about
+     9 m (SW119.NEUTRAL blocks) and turns slightly negative past it, so a deep dive is work going down and a free ride up.
+   - Water drag grows with speed (linear plus quadratic), so a stroke surges you forward and you coast and slow between strokes.
+     Breaststroke at the surface and underwater; a front crawl when you sprint at the surface, a dolphin kick when you sprint below.
+   - Breath: an untrained adult holds 30 to 90 seconds. At rest here it lasts 60 s (110 s in Calm), swimming hard uses it faster,
+     and holding still under water slows it a little (the dive reflex). Out of air you take water: health drops in gulps each second.
+     Surface and you gasp; the air comes back over a few seconds.
+   Controls: rise = JUMP (touch, labelled RISE in water), Space, controller LB. Dive = DIVE (touch), C or Ctrl, controller B held.
+   Underwater the stick swims where you look. Swim at a ledge and rise to haul yourself out.
+   The sea: the old world floor was a flat shelf about 5 m down. Offshore it now drops to about 14 m, so there is somewhere to dive.
+   The river's own current (st116, Jessie's design) is untouched: when it takes you, this block stands aside. */
+const SW119 = { o2: 100, under: 0, swim: false, wade: false, surf: null, s: 0, ph: 0, f: 0, stroke: 0, mode: 'tread', duck: 0, padB: false,
+  drownT: 0, gaspT: 0, heartT: 0, warned: 0, enterT: -9, lastSplash: 0, pitchB: 0, still: 0, calmHold: 0, ui: null, ov: null, bub: [], snow: [], rings: [], drops: [], ringT: 0, t: 0,
+  NEUTRAL: 9, hold() { return mode === 'calm' ? 110 : 60; } };
+function sw119Smooth(a, b, x) { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+
+/* ---------- 1. a sea deep enough to dive in ---------- */
+{ const _hA = heightAt; heightAt = function (x, z) { const h = _hA(x, z); if (h >= SEA - 1) return h; if (x < 3 || z < 3 || x > SX - 4 || z > SZ - 4) return 3; /* the last metres meet the floor beyond the edge */
+    const dx = (x - SX / 2 + .5) / (SX / 2), dz = (z - SZ / 2 + .5) / (SZ / 2); let d = Math.sqrt(dx * dx + dz * dz); d += (fbm2(x * .035, z * .035, SEED + 5, 3) - .5) * .42;
+    const off = sw119Smooth(.9, 1.22, d); if (off <= 0) return h;
+    try { if (typeof riverDist === 'function') { const [rd] = riverDist(x, z); if (rd < 9) return h; } } catch (_) {}
+    /* a drop-off, as round a volcanic island: a narrow shelf, then the bottom falls away; boulder ridges keep it from being a bowl */
+    const n = fbm2(x * .06 + 17, z * .06, SEED + 91, 3), ridge = Math.max(0, fbm2(x * .13 + 5, z * .13, SEED + 93, 2) - .6) * 9;
+    return Math.max(3, Math.round(h - off * (6.5 + n * 5) + ridge * (1 - off * .5))); } }
+seaFloor = function (drawM) { if (!SEAF.m) { const y = 3.97, R = SX * 7; const V = [], I = []; const e = 4 * 7; const Q = (x0, z0, x1, z1) => { const b = V.length / 8; for (const [x, z] of [[x0, z1], [x1, z1], [x1, z0], [x0, z0]]) V.push(x, y, z, -2, e, 1, 0, .55); I.push(b, b + 1, b + 2, b, b + 2, b + 3); }; Q(-R, -R, SX + R, 0); Q(-R, SZ, SX + R, SZ + R); Q(-R, 0, 0, SZ); Q(SX, 0, SX + R, SZ); SEAF.m = upload(null, V, I); }
+  if (SEAF.m) drawM(SEAF.m); };
+
+/* ---------- 2. where the water is ---------- */
+function sw119Surface(x, y, z) { const X = Math.floor(x), Z = Math.floor(z); if (X < 0 || Z < 0 || X >= SX || Z >= SZ) return null; let yy = Math.floor(y);
+  if (get(X, yy, Z) !== WATER) { let k = 0; while (k < 3 && get(X, yy, Z) !== WATER) { yy--; k++; } if (get(X, yy, Z) !== WATER) return null; }
+  while (yy < SY - 1 && get(X, yy + 1, Z) === WATER) yy++; return yy + .88; }
+function sw119Bed(x, z, top) { const X = Math.floor(x), Z = Math.floor(z); let y = Math.floor(top); while (y > 0 && get(X, y, Z) === WATER) y--; return y + 1; }
+/* the swell: long Atlantic swell at the island, a few centimetres in a pond; it moves the body, the camera rides it */
+function sw119Swell(x, z, t, sea) { const a = sea ? 1 : .25, w = Math.min(1.8, (typeof windNow === 'function' ? windNow() : .5)); return a * (.05 + .03 * w) * Math.sin(t * .72 + x * .11 + z * .07) + a * .025 * Math.sin(t * 1.9 + x * .37 - z * .29); }
+function sw119Ok() { return running && !P.flying && !(typeof riding === 'function' && riding()) && !IN.on && !bmOn && !P._swept116 && !P.dead
+  && !(typeof LAW !== 'undefined' && (LAW.hands > 0 || LAW.cuff)) && !(typeof BODY63 !== 'undefined' && (BODY63.carry || BODY63.phase)) && !(typeof CAP64 !== 'undefined' && CAP64.phase); }
+
+/* ---------- 3. the swimming body ---------- */
+function sw119Update(dt) {
+  const t = SW119.t; const surf = SW119.surf, sea = surf != null && surf < SEA + 1.5;
+  const recovering = typeof body106Recovering === 'function' && body106Recovering(P);
+  const [kx, kz] = kbMove(); let ix = recovering ? 0 : inp.mx + kx, iz = recovering ? 0 : inp.mz + kz; const mag = Math.min(1, Math.hypot(ix, iz)); if (mag > 1e-3 && Math.hypot(ix, iz) > 1) { const l = Math.hypot(ix, iz); ix /= l; iz /= l; }
+  const rise = !recovering && (inp.jump || keys.Space), dive = !recovering && (inp.down || keys.ControlLeft || keys.KeyC || SW119.padB);
+  const sy = Math.sin(P.yaw), cy = Math.cos(P.yaw), fx = -sy, fz = -cy, rx = cy, rz = -sy;
+  const s = surf - P.y, sf0 = P.eye - .24; const tired = P.stam < 6;
+  const sf = sf0 + sw119Swell(P.x, P.z, t, sea) + (tired && mag < .1 ? .16 : 0);
+  const atSurface = s < sf + .55 && SW119.duck <= 0 && !dive;
+  const surv = !isCreative(); const sprint = P.sprint && mag > .05 && (!surv || P.stam > 4);
+  /* thrust direction */
+  let dx = 0, dy = 0, dz = 0;
+  if (atSurface) { dx = fx * iz + rx * ix; dz = fz * iz + rz * ix; }
+  else { const cp = Math.cos(P.pitch), sp = Math.sin(P.pitch); dx = fx * iz * cp + rx * ix; dz = fz * iz * cp + rz * ix; dy = iz * sp; }
+  if (!atSurface || dive) dy += (rise ? 1 : 0) - (dive ? 1 : 0);
+  const dl = Math.hypot(dx, dy, dz), want = dl > .05; if (dl > 1) { dx /= dl; dy /= dl; dz /= dl; }
+  /* stroke rhythm: phase advances with effort; thrust comes in the pull of each stroke, then you glide */
+  const md = !want ? 'tread' : atSurface ? 'crawl' : (sprint ? 'dolphin' : 'under');
+  const hz = { tread: .55, breast: .82, crawl: sprint ? .95 : .7, under: .78, dolphin: 1.15 }[md];
+  const vt = { tread: 0, breast: 2.4, crawl: sprint ? 3.7 : 2.6, under: 2.1, dolphin: 3.0 }[md] * (tired ? .6 : 1) * (typeof carrySpeed78 === 'function' ? Math.max(.55, carrySpeed78()) : 1);
+  SW119.mode = md; SW119.ph = (SW119.ph + hz * dt) % 1;
+  const pulse = md === 'crawl' ? .5 + .9 * Math.pow(Math.abs(Math.sin(Math.PI * 2 * SW119.ph)), 1.5) : .3 + 1.5 * Math.pow(Math.max(0, Math.sin(Math.PI * 2 * SW119.ph)), 2);
+  SW119.stroke = pulse;
+  const C1 = 1.4, C2 = .9, avg = md === 'crawl' ? .5 + .9 * .6 : .3 + 1.5 * .25;
+  const T = want ? vt * (C1 + C2 * vt) / avg * Math.min(1, dl) : 0;
+  let ax = dx * T * pulse, ay = dy * T * pulse, az = dz * T * pulse;
+  /* buoyancy: a spring to the floating height near the top; deeper, lift that fades with depth and turns negative past neutral */
+  const L0 = 1.7; const dc = s - sf; let lift;
+  if (s < sf) lift = -14 * (sf - s);
+  else lift = Math.min(14 * dc, L0 * (1 - Math.max(0, dc - .3) / SW119.NEUTRAL));
+  if (dive && !want) ay -= 3.4; /* holding dive alone: a head-first kick down */
+  ay += lift;
+  /* drag, stronger across the body than along it, and a vertical damping that settles the float */
+  const v = Math.hypot(P.vx, P.vy, P.vz), dr = C1 + C2 * v;
+  ax -= P.vx * dr; az -= P.vz * dr; ay -= P.vy * (dr + (atSurface ? 2.2 : .6));
+  /* the trade wind and the swell set a surface swimmer drifting a little */
+  if (atSurface && sea) { const w = (typeof windNow === 'function' ? windNow() : .5); ax += .18 * w; az += .1 * w; }
+  P.vx += ax * dt; P.vy += ay * dt; P.vz += az * dt;
+  if (P.vy < -4.5) P.vy = -4.5; if (P.vy > 4) P.vy = 4;
+  /* effort: stamina */
+  if (surv) { if ((md === 'crawl' && sprint) || md === 'dolphin') P.stam = Math.max(0, P.stam - 9 * dt); else if (want) P.stam = Math.max(0, P.stam - 2.2 * dt); else P.stam = Math.min(100, P.stam + 6 * dt); }
+  else P.stam = 100;
+  if (surv && P.stam <= 0 && P.sprint) { P.sprint = false; try { $('#bSprint').classList.remove('on'); } catch (_) {} }
+  /* duck dive: at the surface, a tap of dive tips you head first and down */
+  if (dive && !SW119.diveWas && s < sf + .8) { SW119.duck = .55; P.vy = Math.min(P.vy, -3.1); sw119Sfx('duck'); }
+  SW119.diveWas = dive; if (SW119.duck > 0) SW119.duck -= dt;
+  const x0 = P.x, z0 = P.z;
+  moveBody(P, P.vx * dt, P.vy * dt, P.vz * dt, P.hw, P.h);
+  if (P.hitX) P.vx *= -.15; if (P.hitZ) P.vz *= -.15; if (P.onGround && P.vy < 0) P.vy = 0;
+  /* haul out: at the surface, pushing into a ledge whose top is near the water, rise (or keep swimming into it) and climb */
+  if ((P.hitX || P.hitZ) && s < sf + .7 && (rise || iz > .5)) { const ax2 = Math.floor(P.x + fx * .55), az2 = Math.floor(P.z + fz * .55); const g = typeof groundY === 'function' ? groundY(ax2, az2) : null;
+    const top = g != null ? g + 1 : null; if (top != null && top - surf < 1.45 && top > surf - .5 && !coll(P.x, top + .05, P.z, P.hw, P.h)) { P.vy = 6.4; P.vx += fx * 1.4; P.vz += fz * 1.4; SW119.haul = .4; sw119Sfx('haul'); } }
+  if (SW119.haul > 0) { SW119.haul -= dt; P.vy = Math.max(P.vy, 2.4); }
+  const bx = P.hw + .2; P.x = clamp(P.x, bx, SX - bx); P.z = clamp(P.z, bx, SZ - bx);
+  /* splashes on the stroke at the surface */
+  if (want && SW119.ph < SW119.lastPh) { SW119.cyc = (SW119.cyc || 0) + 1; if (atSurface) { sw119Sfx('stroke'); sw119Splash(-1); } } if (atSurface && want && SW119.lastPh < .5 && SW119.ph >= .5) { sw119Sfx('stroke'); sw119Splash(1); } SW119.lastPh = SW119.ph;
+  if (atSurface && (want || Math.random() < dt * .6)) { SW119.ringT -= dt; if (SW119.ringT <= 0) { SW119.ringT = want ? .32 : 1.4; SW119.rings.push({ x: P.x + fx * .9, z: P.z + fz * .9, y: surf, t: 0, k: want ? 1 : .5 }); } }
+  P.onGround = false; if (P.hurtT > 0) P.hurtT -= dt; P.bob = 0;
+  SW119.still = want ? 0 : SW119.still + dt; SW119.moved = Math.hypot(P.x - x0, P.z - z0) / Math.max(dt, 1e-3);
+}
+
+/* wading and swimming: who is swimming is decided here, every frame */
+function sw119Classify() {
+  SW119.surf = sw119Surface(P.x, P.y + Math.min(P.eye, 1.2), P.z);
+  if (SW119.surf == null) SW119.surf = sw119Surface(P.x, P.y + .3, P.z);
+  if (SW119.surf == null) { SW119.swim = false; SW119.wade = false; return; }
+  const s = SW119.surf - P.y, bed = sw119Bed(P.x, P.z, SW119.surf), deep = SW119.surf - bed;
+  /* you swim once the water is past the chest and you are not standing on the bottom, or the bottom is out of reach */
+  const was = SW119.swim; const enter = deep > P.eye * .92 || (s > P.eye * .8 && !P.onGround), stay = deep > P.eye * .78 || s > P.eye * .7;
+  SW119.swim = was ? stay : enter; SW119.wade = !SW119.swim && s > .25; SW119.s = s;
+  if (SW119.swim && !was) { SW119.enterT = SW119.t; const hit = Math.min(1, Math.abs(P.vy) / 14); sw119Sfx('enter', hit); P.vy *= .35; P.vx *= .6; P.vz *= .6; sw119Burst(P.x, P.y + .5, P.z, 10 + hit * 20); }
+}
+{ const _up = updatePlayer; updatePlayer = function (dt) {
+    SW119.t += dt;
+    if (!sw119Ok()) { SW119.swim = false; const r = _up.apply(this, arguments); sw119Breath(dt); return r; }
+    sw119Classify();
+    if (!SW119.swim) { const r = _up.apply(this, arguments); sw119Breath(dt); return r; }
+    sw119Update(dt);
+    P.inWater = true; P.headWater = waterAt(P.x, P.y + P.eye, P.z);
+    try { if (typeof accessTick63 === 'function') accessTick63(dt); } catch (_) {}
+    sw119Breath(dt);
+  }; }
+
+/* ---------- 4. breath ---------- */
+function sw119Breath(dt) {
+  const under = !!P.headWater && !P.flying && running && !IN.on && !bmOn;
+  if (isCreative()) { SW119.o2 = 100; SW119.under = under ? SW119.under + dt : 0; return; }
+  if (under) {
+    let rate = 1; const m = SW119.mode; if (m === 'under' || m === 'breast') rate += .35; if (m === 'dolphin' || m === 'crawl') rate += 1.0; if (P.stam < 20) rate += .4;
+    if (SW119.still > 4) rate *= .82; /* the dive reflex: still and calm, the heart slows */
+    SW119.o2 = Math.max(0, SW119.o2 - 100 / SW119.hold() * rate * dt); SW119.under += dt;
+    if (SW119.o2 < 30 && SW119.warned < 1) { SW119.warned = 1; toast('sw119', 'Your chest burns. Get to the surface.', 2600); }
+    if (SW119.o2 <= 0) { SW119.drownT -= dt; if (SW119.drownT <= 0) { SW119.drownT = 1; const hp0 = P.hp; damagePlayer(mode === 'survival' ? 11 : 7, 'drown'); sw119Sfx('gulp'); sw119Burst(camEx, camEy - .1, camEz, 14);
+        if (P.hp <= 0 && hp0 > 0) { try { HH.run('story:drowned', { who: 'player', sea: SW119.surf != null && SW119.surf < SEA + 1.5 }); } catch (_) {} } } }
+    else SW119.drownT = 0;
+    /* breath leaves you in bubbles: a few with each stroke, a stream when the air is nearly gone */
+    if (Math.random() < dt * (SW119.o2 < 25 ? 3.5 : SW119.mode === 'tread' ? .5 : 1.2)) sw119Burst(camEx + Math.sin(-P.yaw) * .15, camEy - .12, camEz - Math.cos(P.yaw) * .15, SW119.o2 < 25 ? 5 : 2);
+    if (SW119.o2 < 35) { SW119.heartT -= dt; if (SW119.heartT <= 0) { SW119.heartT = .45 + SW119.o2 / 60; sw119Sfx('heart'); } }
+  } else {
+    if (SW119.under > 2.5 && SW119.o2 < 85) { sw119Sfx('gasp', 1 - SW119.o2 / 100); SW119.gaspT = 1; }
+    SW119.under = 0; SW119.warned = 0; SW119.drownT = 0;
+    const r = SW119.o2 < 30 ? 8 : 13; SW119.o2 = Math.min(100, SW119.o2 + r * dt);
+  }
+  if (SW119.gaspT > 0) SW119.gaspT -= dt;
+}
+
+/* ---------- 5. sound: splash in, stroke, duck dive, bubbles, heart, the gasp ---------- */
+function sw119Sfx(k, a) { try { if (!fxOK()) return; const now = performance.now();
+  if (k === 'enter') { fxN({ t: 'lowpass', f: 1800, f2: 300, v: .1 + .2 * (a || 0), d: .45 + .4 * (a || 0), a: .01 }); fxN({ t: 'bandpass', f: 3200, q: .7, v: .05 + .08 * (a || 0), d: .3, a: .005 }); }
+  else if (k === 'stroke') { if (now - SW119.lastSplash < 250) return; SW119.lastSplash = now; fxN({ t: 'bandpass', f: 1400 + Math.random() * 900, q: .9, v: .045 + Math.random() * .02, d: .22, a: .02 }); fxN({ t: 'lowpass', f: 500, v: .03, d: .25, a: .04, dl: .05 }); }
+  else if (k === 'duck') { fxN({ t: 'lowpass', f: 900, f2: 200, v: .12, d: .5, a: .02 }); fxO({ f: 320, f2: 900, v: .02, d: .18, dl: .12 }); }
+  else if (k === 'haul') { fxN({ t: 'bandpass', f: 1100, q: .6, v: .1, d: .5, a: .01 }); fxN({ t: 'highpass', f: 2600, v: .05, d: .7, a: .1, dl: .15 }); }
+  else if (k === 'bubble') { fxO({ f: 380 + Math.random() * 500, f2: 1300 + Math.random() * 900, v: .012 + Math.random() * .012, d: .06 + Math.random() * .05 }); }
+  else if (k === 'heart') { const o2 = SW119.o2; fxO({ f: 62, f2: 40, v: .16 + .12 * (1 - o2 / 35), d: .13 }); fxO({ f: 58, f2: 38, v: .11 + .1 * (1 - o2 / 35), d: .11, dl: .2 }); }
+  else if (k === 'gulp') { fxN({ t: 'lowpass', f: 700, f2: 180, v: .18, d: .35, a: .01 }); fxO({ f: 210, f2: 90, v: .06, d: .22, type: 'triangle' }); }
+  else if (k === 'gasp') { const v = fxPlayerVoice(); fxN({ t: 'bandpass', f: 1100 * v.fs, q: .9, v: .12 + .12 * (a || 0), d: .55, a: .07 }); fxN({ t: 'bandpass', f: 700 * v.fs, q: 1.2, v: .07, d: .45, a: .05, dl: .7 }); fxN({ t: 'bandpass', f: 900 * v.fs, q: 1, v: .05, d: .4, a: .05, dl: 1.25 }); }
+  } catch (_) {} }
+
+/* splashes: the hand entering ahead throws a little spray; rings spread from the swimmer and the wake trails behind */
+function sw119Splash(side) { const sy = Math.sin(P.yaw), cy = Math.cos(P.yaw), fx = -sy, fz = -cy, rx = cy, rz = -sy; const x = P.x + fx * 1.15 + rx * side * .28, z = P.z + fz * 1.15 + rz * side * .28, y = (SW119.surf ?? SEA + .88);
+  for (let i = 0; i < 9 && SW119.drops.length < 120; i++) SW119.drops.push({ x, y: y + .02, z, vx: (Math.random() - .5) * 1.4 + fx * .6, vy: 1.2 + Math.random() * 1.6, vz: (Math.random() - .5) * 1.4 + fz * .6, t: 0, r: .015 + Math.random() * .02 });
+  SW119.rings.push({ x, z, y, t: 0, k: .7 }); }
+function sw119Surf2(dt) { for (const r of SW119.rings) r.t += dt; SW119.rings = SW119.rings.filter(r => r.t < 2.2).slice(-40);
+  for (const d of SW119.drops) { d.t += dt; d.vy -= 9.8 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.z += d.vz * dt; } SW119.drops = SW119.drops.filter(d => d.t < 1.5 && d.y > (SW119.surf ?? SEA + .88) - .05); }
+
+/* ---------- 6. bubbles and floating motes, in the world (so a third-person view sees them too) ---------- */
+function sw119Burst(x, y, z, n) { const B = SW119.bub; for (let i = 0; i < n && B.length < 160; i++) B.push({ x: x + (Math.random() - .5) * .14, y: y + (Math.random() - .5) * .1, z: z + (Math.random() - .5) * .14, r: .012 + Math.random() * .03, vy: .45 + Math.random() * .5, ph: Math.random() * 6, t: 0 }); if (n > 3 && Math.random() < .6) sw119Sfx('bubble'); }
+function sw119Particles(dt) {
+  const B = SW119.bub; for (const b of B) { b.t += dt; b.r = Math.min(.09, b.r * (1 + dt * .25)); b.vy = Math.min(1.6, b.vy + dt * .9); b.y += b.vy * dt; b.x += Math.sin(b.t * 7 + b.ph) * .12 * dt; b.z += Math.cos(b.t * 6 + b.ph) * .12 * dt;
+    const top = sw119Surface(b.x, b.y, b.z); b.dead = top == null || b.y > top - .02 || b.t > 9; }
+  SW119.bub = B.filter(b => !b.dead);
+  /* marine snow: motes hanging in the water round the camera, drifting with the surge */
+  const S2 = SW119.snow, want = P.headWater ? 70 : 0;
+  while (S2.length < want) S2.push({ x: camEx + (Math.random() - .5) * 10, y: camEy + (Math.random() - .5) * 6, z: camEz + (Math.random() - .5) * 10, s: .3 + Math.random(), ph: Math.random() * 6 });
+  if (!want) S2.length = 0;
+  const sx = Math.sin(SW119.t * .6) * .25;
+  for (const p of S2) { p.x += (sx + Math.sin(SW119.t * .4 + p.ph) * .05) * dt; p.y += (-.02 + Math.sin(SW119.t * .7 + p.ph) * .03) * dt;
+    if (Math.abs(p.x - camEx) > 5 || Math.abs(p.z - camEz) > 5 || Math.abs(p.y - camEy) > 3) { p.x = camEx + (Math.random() - .5) * 10; p.y = camEy + (Math.random() - .5) * 6; p.z = camEz + (Math.random() - .5) * 10; } }
+}
+
+/* ---------- 7. the look under water: light from above, shafts, motes, bubbles, a closing dark when the air runs out ---------- */
+function sw119Overlay() {
+  let cv = SW119.ov; if (!cv) { cv = SW119.ov = document.createElement('canvas'); cv.id = 'sw119ov'; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0'; const g = document.getElementById('gl'); (g && g.parentNode || document.body).insertBefore(cv, g ? g.nextSibling : null); }
+  const under = !!P.headWater && running && !IN.on && !bmOn && !(typeof CAS !== 'undefined' && CAS.on);
+  const low = SW119.o2 < 35 && SW119.under > 0, show = under || SW119.gaspT > 0 || (SW119.bub.length > 0 || SW119.rings.length > 0 || SW119.drops.length > 0) && SW119.swim;
+  if (!show) { if (cv.style.display !== 'none') { cv.style.display = 'none'; } return; }
+  cv.style.display = ''; const k = innerWidth > 900 ? 3 : 2; const W = Math.max(64, Math.round(innerWidth / k)), H = Math.max(48, Math.round(innerHeight / k)); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); const t = SW119.t;
+  const sk = typeof skyState === 'function' ? skyState() : { day: 1 }; const day = Math.max(.08, sk.day ?? 1);
+  if (under) {
+    const depth = Math.max(0, (SW119.surf ?? (SEA + .88)) - camEy), dk = Math.min(1, depth / 13);
+    /* light from above: the horizon of the screen follows the camera pitch */
+    const hy = H * (.5 + Math.max(-.5, Math.min(.5, P.pitch * .9)));
+    let g = c.createLinearGradient(0, hy - H * .9, 0, hy + H * .6);
+    g.addColorStop(0, `rgba(${120 * day | 0},${200 * day | 0},${215 * day | 0},${.22 * (1 - dk * .6)})`); g.addColorStop(.55, `rgba(20,${70 * day | 0},${95 * day | 0},${.1 + .2 * dk})`); g.addColorStop(1, `rgba(2,12,28,${.3 + .4 * dk})`);
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    /* sun shafts: soft wedges from above that sway with the surface */
+    if (day > .25 && !S.reduce) { c.save(); c.globalCompositeOperation = 'lighter'; const n = 7; for (let i = 0; i < n; i++) { const u = (i + .5) / n, x0 = W * (u + .07 * Math.sin(t * .35 + i * 1.7)), sw = W * (.025 + .02 * Math.sin(t * .6 + i)), top = hy - H * 1.1, bot = hy + H * .5;
+        const a = (.09 + .06 * Math.sin(t * .9 + i * 2.1)) * day * (1 - dk * .85) * sw119Smooth(-.6, .2, P.pitch + .4);
+        const gr = c.createLinearGradient(0, top, 0, bot); gr.addColorStop(0, `rgba(210,240,235,${a})`); gr.addColorStop(1, 'rgba(210,240,235,0)'); c.fillStyle = gr;
+        c.beginPath(); c.moveTo(x0 - sw * .4, top); c.lineTo(x0 + sw * .4, top); c.lineTo(x0 + sw * 2.4 + W * .05, bot); c.lineTo(x0 - sw * 2.4 + W * .05, bot); c.closePath(); c.fill(); } c.restore(); }
+  }
+  /* world-space motes and bubbles, projected with the frame's own view-projection */
+  const M = mVP, proj = (x, y, z) => { const X = M[0] * x + M[4] * y + M[8] * z + M[12], Y = M[1] * x + M[5] * y + M[9] * z + M[13], Wc = M[3] * x + M[7] * y + M[11] * z + M[15]; if (Wc < .05) return null; return [(X / Wc * .5 + .5) * W, (1 - (Y / Wc * .5 + .5)) * H, Wc]; };
+  if (under) { c.fillStyle = `rgba(215,230,215,${.35 * day + .1})`; for (const p of SW119.snow) { const q = proj(p.x, p.y, p.z); if (!q) continue; const r = Math.max(.4, p.s * 2.2 / q[2]); c.globalAlpha = Math.min(1, 2.5 / q[2]); c.fillRect(q[0], q[1], r, r); } c.globalAlpha = 1; }
+  if (!under) { c.lineCap = 'round'; for (const r of SW119.rings) { const rad = .25 + r.t * 1.05, a = (1 - r.t / 2.2) * .32 * r.k; let first = true; c.beginPath();
+      for (let i = 0; i <= 28; i++) { const an = i / 28 * 6.283, q = proj(r.x + Math.cos(an) * rad, r.y + .01, r.z + Math.sin(an) * rad); if (!q) { first = true; continue; } if (first) { c.moveTo(q[0], q[1]); first = false; } else c.lineTo(q[0], q[1]); }
+      c.strokeStyle = `rgba(240,250,250,${a})`; c.lineWidth = 1.2; c.stroke(); c.strokeStyle = `rgba(20,40,45,${a * .35})`; c.lineWidth = .6; c.stroke(); }
+    for (const d of SW119.drops) { const q = proj(d.x, d.y, d.z); if (!q || q[2] < .3) continue; const rr = Math.max(.6, Math.min(3, d.r * H * 1.2 / q[2])); c.fillStyle = 'rgba(245,252,255,.85)'; c.beginPath(); c.arc(q[0], q[1], rr, 0, 6.283); c.fill(); c.strokeStyle = 'rgba(20,40,45,.35)'; c.lineWidth = .5; c.stroke(); } }
+  for (const b of SW119.bub) { const q = proj(b.x, b.y, b.z); if (!q || q[2] > 18 || q[2] < .35) continue; const r = Math.min(H * .035, Math.max(.8, b.r * H * 1.3 / q[2]));
+    c.strokeStyle = 'rgba(25,40,45,.55)'; c.lineWidth = Math.max(.6, r * .18); c.beginPath(); c.arc(q[0], q[1], r, 0, 6.283); c.stroke();
+    c.fillStyle = 'rgba(210,240,245,.18)'; c.fill(); c.fillStyle = 'rgba(255,255,255,.75)'; c.beginPath(); c.arc(q[0] - r * .35, q[1] - r * .35, r * .28, 0, 6.283); c.fill(); }
+  /* the air running out: the edges close in, and redden as you take water */
+  if (under && (low || SW119.o2 <= 0)) { const f = SW119.o2 <= 0 ? 1 : 1 - SW119.o2 / 35; const pulse = .5 + .5 * Math.sin(t * (4 + 5 * f)); const g2 = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * (.5 - .32 * f), W / 2, H / 2, Math.max(W, H) * .62);
+    g2.addColorStop(0, 'rgba(0,0,0,0)'); g2.addColorStop(1, SW119.o2 <= 0 ? `rgba(70,0,6,${.75 + .2 * pulse})` : `rgba(0,4,10,${.5 + .4 * f + .08 * pulse})`); c.fillStyle = g2; c.fillRect(0, 0, W, H); }
+  /* surfacing: water streams off, a brief bright blur at the top */
+  if (!under && SW119.gaspT > 0) { const a = SW119.gaspT; const g3 = c.createLinearGradient(0, 0, 0, H); g3.addColorStop(0, `rgba(220,240,240,${.22 * a})`); g3.addColorStop(.5, `rgba(220,240,240,${.05 * a})`); g3.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g3; c.fillRect(0, 0, W, H);
+    c.strokeStyle = `rgba(230,245,245,${.35 * a})`; c.lineWidth = 1; for (let i = 0; i < 14; i++) { const x = (i * 97 % W), y = ((t * 60 * (1 + i % 3) + i * 37) % H); c.beginPath(); c.moveTo(x, y); c.lineTo(x + 1, y + H * .06); c.stroke(); } }
+}
+
+
+/* ---------- 7b. the surface seen from below: Snell's window ----------
+   From under water the surface is a mirror everywhere except a circle overhead, about 97 degrees across (light leaving water
+   bends; past 48.6 degrees from straight up it reflects back instead). Inside the circle: the sky, bright, wobbling with the
+   ripples, brightest at its rim. Outside: the dark water reflected. Drawn in the world, so the seabed and anything in the water
+   stand in front of it. */
+const SWS119 = { prog: null, buf: null, n: 0 };
+function sw119SurfProg() { if (SWS119.prog) return SWS119.prog;
+  SWS119.prog = mkProg(`attribute vec2 aQ;uniform mat4 uVP;uniform highp vec3 uC;uniform highp vec2 uO;uniform highp float uY,uR;varying highp vec3 vW;void main(){vec3 w=vec3(uO.x+aQ.x*uR,uY,uO.y+aQ.y*uR);vW=w;gl_Position=uVP*vec4(w,1.);}`,
+  `precision mediump float;varying highp vec3 vW;uniform highp vec3 uC;uniform vec3 uSky,uHor,uDeep,uFog,uSunD;uniform float uT,uDay,uFn,uFf,uMode;uniform highp vec2 uO;
+  void main(){vec3 d=normalize(vW-uC);vec2 p=vW.xz;
+  float a=sin(p.x*3.1+uT*1.6+sin(p.y*2.3+uT*1.1))*sin(p.y*2.7-uT*1.4+sin(p.x*1.9+uT*.8));float b=sin(p.x*6.3-uT*2.4+p.y*4.1)*sin(p.y*5.7+uT*2.1-p.x*2.3);float c=sin(p.x*13.+uT*3.7)*sin(p.y*11.-uT*3.1);
+  vec3 n=normalize(vec3(a*.03+b*.018+c*.01,1.,b*.03-a*.014+c*.01));
+  if(uMode>.5){vec3 V=-d;float fr=pow(1.-max(dot(V,n),0.),3.);vec3 col=mix(vec3(.05,.19,.21),uHor*.85,.08+.55*fr);vec3 Hh=normalize(V+uSunD);float sp=pow(max(dot(n,Hh),0.),220.)*3.*uDay+pow(max(dot(n,Hh),0.),30.)*.12*uDay;col+=vec3(1.,.97,.88)*sp;
+  float r=length(vW.xz-uO);float a=(.3+.4*fr)*(1.-smoothstep(1.6,3.4,r));gl_FragColor=vec4(col*a+vec3(1.,.97,.88)*sp*.4*a,a);return;}
+  float ci=clamp(dot(d,n),0.,1.);float st=1.333*sqrt(max(0.,1.-ci*ci));
+  float win=1.-smoothstep(.965,1.,st);float rim=smoothstep(.86,.985,st)*(1.-smoothstep(.985,1.01,st));
+  vec3 rd=vec3(d.x-n.x*ci,0.,d.z-n.z*ci)*1.333;rd.y=sqrt(max(0.,1.-dot(rd.xz,rd.xz)));
+  float sun=pow(max(dot(rd,uSunD),0.),60.)*1.6+pow(max(dot(rd,uSunD),0.),6.)*.25;
+  vec3 sky=mix(uHor,uSky,rd.y*rd.y)*(.95+.25*rd.y)*(.55+.45*uDay)+vec3(1.,.97,.88)*sun*uDay;
+  float cr=pow(1.-abs(sin((a+b*.6)*2.3)),10.)*(.6+.4*b);float fl=.86+.1*a+.06*b+.28*cr;vec3 col=mix(uDeep*(.55+.2*fl+.25*cr*.4),sky*fl,win)+vec3(.9,1.,.95)*rim*.45*uDay;
+  float dist=length(vW-uC);float f=clamp((dist-uFn)/(uFf-uFn),0.,1.);col=mix(col,uFog,f*f*(3.-2.*f));
+  gl_FragColor=vec4(col,1.);}`);
+  const N = 48, V = []; const cell = 2 / N; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x0 = -1 + i * cell, z0 = -1 + j * cell, x1 = x0 + cell, z1 = z0 + cell; V.push(x0, z0, x1, z0, x1, z1, x0, z0, x1, z1, x0, z1); }
+  SWS119.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, SWS119.buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW); SWS119.n = V.length / 2; return SWS119.prog; }
+function sw119SurfDraw() {
+  if (!P.headWater || bmOn || IN.on || !running) return; const y = SW119.surf ?? sw119Surface(camEx, camEy, camEz); if (y == null || y < camEy) return;
+  const pr = sw119SurfProg(); const sk = typeof skyState === 'function' ? skyState() : null; const day = Math.max(.05, sk ? sk.day ?? 1 : 1);
+  const k = .3 + .7 * day, fog = [.09 * k, .28 * k, .46 * k], sc = sk && sk.sc ? sk.sc : [.6, .75, .95];
+  let sd = [.4, .8, -.45]; try { if (typeof sunDir === 'function') sd = sunDir(); } catch (_) {} const sl = Math.hypot(sd[0], sd[1], sd[2]) || 1;
+  gl.useProgram(pr.p); const wasB = gl.isEnabled(gl.BLEND), wasC = gl.isEnabled(gl.CULL_FACE); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST);
+  const loc = pr.a.aQ; enableAttrs(loc); gl.bindBuffer(gl.ARRAY_BUFFER, SWS119.buf); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uC, camEx, camEy, camEz); gl.uniform2f(pr.u.uO, camEx, camEz); gl.uniform1f(pr.u.uMode, 0); gl.uniform1f(pr.u.uY, y - .02); gl.uniform1f(pr.u.uR, 70); gl.uniform1f(pr.u.uT, SW119.t); gl.uniform1f(pr.u.uDay, day);
+  const top = sk && sk.top ? sk.top : [.3, .6, 1], hor = sk && sk.hor ? sk.hor : [.7, .84, .95]; gl.uniform3f(pr.u.uSky, Math.min(1, top[0] * 1.1 + .1), Math.min(1, top[1] * 1.1 + .1), Math.min(1.05, top[2])); gl.uniform3f(pr.u.uHor, Math.min(1, hor[0] * 1.12), Math.min(1, hor[1] * 1.12), Math.min(1, hor[2] * 1.08)); gl.uniform3f(pr.u.uDeep, .05 * k, .2 * k, .3 * k); gl.uniform3f(pr.u.uFog, fog[0], fog[1], fog[2]); gl.uniform3f(pr.u.uSunD, sd[0] / sl, Math.abs(sd[1]) / sl, sd[2] / sl);
+  gl.uniform1f(pr.u.uFn, .5); gl.uniform1f(pr.u.uFf, 24);
+  gl.drawArrays(gl.TRIANGLES, 0, SWS119.n); if (wasB) gl.enable(gl.BLEND); if (wasC) gl.enable(gl.CULL_FACE); }
+
+/* the water over a swimmer seen from above: drawn after the body (which the game draws late), so what is under the surface is
+   seen through rippled, glinting water, and what is above it is not */
+function sw119FilmDraw() {
+  const y = SW119.surf; if (y == null || camEy < y || !SW119.swim) return; const pr = sw119SurfProg(); const sk = typeof skyState === 'function' ? skyState() : null; const day = Math.max(.05, sk ? sk.day ?? 1 : 1);
+  let sd = [.4, .8, -.45]; try { if (typeof sunDir === 'function') sd = sunDir(); } catch (_) {} const sl = Math.hypot(sd[0], sd[1], sd[2]) || 1; const hor = sk && sk.hor ? sk.hor : [.7, .84, .95];
+  gl.useProgram(pr.p); const wasB = gl.isEnabled(gl.BLEND), wasC = gl.isEnabled(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST);
+  const loc = pr.a.aQ; enableAttrs(loc); gl.bindBuffer(gl.ARRAY_BUFFER, SWS119.buf); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uC, camEx, camEy, camEz); gl.uniform2f(pr.u.uO, P.x, P.z); gl.uniform1f(pr.u.uMode, 1); gl.uniform1f(pr.u.uY, y + .01); gl.uniform1f(pr.u.uR, 3.6); gl.uniform1f(pr.u.uT, SW119.t); gl.uniform1f(pr.u.uDay, day);
+  gl.uniform3f(pr.u.uHor, hor[0], hor[1], hor[2]); gl.uniform3f(pr.u.uSunD, sd[0] / sl, Math.abs(sd[1]) / sl, sd[2] / sl);
+  gl.drawArrays(gl.TRIANGLES, 0, SWS119.n); gl.depthMask(true); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (!wasB) gl.disable(gl.BLEND); if (wasC) gl.enable(gl.CULL_FACE); }
+
+HH.on('drawAmbient:after', function () { try { sw119SurfDraw(); } catch (e) { SWS119.err = String(e && e.message || e); } }, { id: 'swim119:surface', owner: 'claudeA', order: 30 });
+
+/* ---------- 8. the readout: breath as bubbles, and health, while you are in the water ---------- */
+function sw119UI() {
+  let el = SW119.ui; if (!el) { const st = document.createElement('style'); st.textContent = '#sw119{position:fixed;z-index:9;left:50%;top:calc(env(safe-area-inset-top) + 54px);transform:translateX(-50%);padding:7px 12px 8px;border:1px solid #b9a77d;border-radius:12px;background:#1d2a2bdd;color:#f0e5ca;font:700 11px system-ui;letter-spacing:.06em;display:none;gap:6px;flex-direction:column;align-items:center;pointer-events:none;transition:opacity .4s}'
+      + '#sw119 .row{display:flex;align-items:center;gap:8px}#sw119 .lb{width:46px;text-align:right;opacity:.85}#sw119 .bb{display:flex;gap:3px}#sw119 .bb i{width:13px;height:13px;border-radius:50%;border:1.5px solid #e9f3ef;background:radial-gradient(circle at 35% 32%,#fff 0 18%,#bfe5e9 22%,#6fb3c1 70%);box-shadow:0 0 0 1px #0006;transition:transform .25s,opacity .25s}'
+      + '#sw119 .bb i.e{background:none;opacity:.35;transform:scale(.55)}#sw119 .bb i.h{background:radial-gradient(circle at 35% 32%,#fff 0 18%,#bfe5e9 22%,#6fb3c1 70%);opacity:.75;transform:scale(.8)}#sw119 .hb{width:146px;height:9px;border-radius:5px;background:#0007;border:1px solid #e9f3ef55;overflow:hidden}#sw119 .hb u{display:block;height:100%;background:linear-gradient(#e2574a,#a3291f);transition:width .3s}'
+      + '#sw119.low .bb{animation:sw119p .6s infinite alternate}#sw119.drown{border-color:#e2574a}@keyframes sw119p{to{transform:scale(1.06)}}body.tv #sw119,body.inside #sw119{display:none!important}';
+    document.head.appendChild(st); el = SW119.ui = document.createElement('div'); el.id = 'sw119'; el.setAttribute('role', 'status');
+    el.innerHTML = '<div class="row"><span class="lb">BREATH</span><span class="bb">' + '<i></i>'.repeat(10) + '</span></div><div class="row"><span class="lb">HEALTH</span><span class="hb"><u></u></span></div>'; document.body.appendChild(el); }
+  const show = running && !IN.on && !bmOn && !inMenu && (SW119.swim || P.headWater || SW119.o2 < 99.5) && !(typeof CAS !== 'undefined' && CAS.on);
+  el.style.display = show ? 'flex' : 'none'; if (!show) return;
+  const n = SW119.o2 / 10, B = el.querySelectorAll('.bb i'); B.forEach((b, i) => { b.className = i + 1 <= n ? '' : i < n ? 'h' : 'e'; });
+  el.querySelector('.hb u').style.width = Math.max(0, Math.min(100, P.hp)) + '%';
+  el.classList.toggle('low', SW119.o2 < 30 && SW119.under > 0); el.classList.toggle('drown', SW119.o2 <= 0 && SW119.under > 0);
+}
+
+/* ---------- 9. controls: RISE and DIVE on the touch screen, controller B held to dive, keys C / Ctrl ---------- */
+function sw119Controls() {
+  const j = document.getElementById('bJump'), d = document.getElementById('bDown'); if (!j || !d) return;
+  const on = SW119.swim && running && !IN.on && !bmOn;
+  if (on !== SW119.btnOn) { SW119.btnOn = on; j.textContent = on ? 'RISE' : 'JUMP'; d.textContent = on ? 'DIVE' : 'DOWN'; d.classList.toggle('hidden', !on && !P.flying); }
+  try { const g = typeof padGet === 'function' ? padGet() : null; SW119.padB = !!(on && g && g.buttons && g.buttons[1] && g.buttons[1].pressed); } catch (_) { SW119.padB = false; }
+}
+/* controller B crouches on land; in the water it is dive, so the crouch toggle stands aside */
+{ const _cr = crouch111; crouch111 = function (on) { if (SW119.swim && on) return; return _cr.apply(this, arguments); }; }
+{ const _uf = updateFlyUI; updateFlyUI = function () { const r = _uf.apply(this, arguments); if (SW119.swim) { const d = document.getElementById('bDown'); if (d) d.classList.remove('hidden'); } return r; }; }
+
+/* ---------- 10. the swimming body (third person and anyone watching) and the arms in first person ---------- */
+HH.on('poseBones:pose', function (A, D, dn, o) {
+  if (!o || !o.player63 || o.armsOnly63 || o.viewmodel63 || !SW119.swim || o.fight) return;
+  const ph = SW119.ph * Math.PI * 2, m = SW119.mode, t = SW119.t;
+  /* body angle: upright treading water, flat for strokes, along the swim direction under water */
+  const vh = Math.hypot(P.vx, P.vz), ang = Math.atan2(P.vy, Math.max(.2, vh));
+  const target = m === 'tread' ? -.18 : m === 'breast' || m === 'crawl' ? -1.45 : -Math.PI / 2 - Math.max(-1.1, Math.min(1.1, ang)) * .9 + (SW119.duck > 0 ? -.8 : 0);
+  const pdt = Math.min(.25, Math.max(0, t - (SW119.poseT ?? t))); SW119.poseT = t; SW119.pitchB += (target - SW119.pitchB) * Math.min(1, 6 * pdt); /* the whole body tilts in poseBones below; here the hips stay level */
+  A.T1[0] = m === 'breast' ? .25 + .1 * Math.sin(ph) : 0; A.H1[0] = m === 'tread' ? 0 : m === 'breast' || m === 'crawl' ? -.55 : -.15;
+  if (m === 'tread') { const a = Math.sin(t * 3.4); A.la = .55 + a * .25; A.ra = .55 - a * .25; A.lz = -.9 + a * .2; A.rz = .9 + a * .2; A.lf = A.rf = .5; A.legs = [Math.sin(t * 2.6) * .4 - .2, -.6, -Math.sin(t * 2.6) * .4 - .2, -.6]; }
+  else if (m === 'crawl') { /* front crawl: each arm a full circle, entering ahead, pulling under, recovering over the back with a high elbow; the head turns to breathe as the right arm recovers, every second stroke */
+    const arm = (u, side) => { const a = Math.PI * (1 - 2 * u); const rec = u > .5 ? Math.sin((u - .5) * 2 * Math.PI) : 0; return [a, (side < 0 ? -1 : 1) * (.18 + .55 * rec), .15 + 1.3 * rec]; };
+    const uL = SW119.ph, uR = (SW119.ph + .5) % 1; const L = arm(uL, -1), R = arm(uR, 1);
+    A.la = L[0]; A.lz = L[1]; A.lf = L[2]; A.ra = R[0]; A.rz = R[1]; A.rf = R[2];
+    const br = (SW119.cyc || 0) % 2 === 0 ? Math.max(0, Math.sin((uR - .45) * 2 * Math.PI)) : 0; A.H1[1] = .95 * br; A.H1[0] = -.45; A.T1[1] = Math.sin(ph) * .22; A.P0[3] = Math.sin(ph) * .25;
+    const k = Math.sin(ph * 3); A.legs = [k * .32, -.12 - .1 * Math.max(0, k), -k * .32, -.12 - .1 * Math.max(0, -k)]; A.kl = -.25 - .25 * Math.max(0, k); A.kr = -.25 - .25 * Math.max(0, -k); }
+  else if (m === 'dolphin') { const w = Math.sin(ph); A.la = A.ra = 2.9; A.lz = -.1; A.rz = .1; A.lf = A.rf = 0; A.legs = [w * .45, -.25 - .2 * w, w * .45, -.25 - .2 * w]; }
+  else { /* breaststroke: glide, out and round, hands in under the chin, shoot forward; frog kick behind */
+    const u = SW119.ph; const pull = sw119Smooth(.05, .45, u) * (1 - sw119Smooth(.55, .75, u)), tuck = sw119Smooth(.45, .62, u) * (1 - sw119Smooth(.72, .92, u));
+    A.la = A.ra = 2.85 - pull * 1.1 - tuck * 1.2; A.lz = -(.15 + pull * 1.05 - tuck * .6); A.rz = -A.lz; A.lf = A.rf = .1 + pull * .6 + tuck * 1.5;
+    const kick = sw119Smooth(.5, .7, u) * (1 - sw119Smooth(.78, 1, u)); A.legs = [-.15 - kick * .9, -.2 - kick * 1.5, -.15 - kick * .9, -.2 - kick * 1.5]; A.kl = A.kr = -kick * 1.8; }
+}, { id: 'swim119:pose', owner: 'claudeA', order: 900 });
+
+{ const _vm = drawViewModel; drawViewModel = function (vb, sk, amb, fogNear, fogFar, fogCol) {
+    if (!SW119.swim || bmOn || IN.on || !running || S.viewmodel === false || (typeof CB !== 'undefined' && (CB.lock || CB.swing || CB.grap)) || (typeof thirdPerson63 === 'function' && thirdPerson63() && CAMERA63.dist >= .55)) { const r = _vm.apply(this, arguments); if (SW119.swim && typeof thirdPerson63 === 'function' && thirdPerson63()) { try { sw119FilmDraw(); } catch (e) { SWS119.err = String(e && e.message || e); } } return r; }
+    try { sw119Arms(vb, sk, amb, fogCol); } catch (_) {} }; }
+function sw119Arms(vb, sk, amb, fogCol) {
+  gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(progE.p); enableAttrs(progE.a.aPos, progE.a.aNor); gl.bindBuffer(gl.ARRAY_BUFFER, cubeBuf); gl.vertexAttribPointer(progE.a.aPos, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(progE.a.aNor, 3, gl.FLOAT, false, 24, 12);
+  gl.uniformMatrix4fv(progE.u.uVP, false, mVP); gl.uniform3f(progE.u.uCam, camEx, camEy, camEz); gl.uniform3fv(progE.u.uSkyCol, sk.sc); gl.uniform1f(progE.u.uSkyLevel, sk.lvl); gl.uniform1f(progE.u.uAmb, amb);
+  gl.uniform1f(progE.u.uSunF, P.headWater ? .55 : 1); gl.uniform1f(progE.u.uBL, 0); setFogU(progE, 200, 400, fogCol);
+  const skin = skinCol(playerDNA()), sleeve = [.42, .32, .22], cuff = [.3, .22, .15]; const u = SW119.ph, m = SW119.mode, t = SW119.t, wet = P.headWater ? [.75, .88, .95] : [1, 1, 1];
+  const sk2 = [skin[0] * wet[0], skin[1] * wet[1], skin[2] * wet[2]], sl2 = [sleeve[0] * wet[0], sleeve[1] * wet[1], sleeve[2] * wet[2]];
+  for (const side of [-1, 1]) { let h, el;
+    if (m === 'tread') { const a = t * 3.4 + (side > 0 ? Math.PI : 0); h = [side * (.26 + .06 * Math.cos(a)), -.34 + .03 * Math.sin(a), .36 + .05 * Math.sin(a)]; el = [side * .1, -.12, -.24]; }
+    else if (m === 'crawl') { const a = (u + (side > 0 ? .5 : 0)) % 1; if (a > .55) continue; const k = a / .55; h = [side * (.14 - .02 * k), -.04 - .5 * k, .62 - .5 * k]; el = [side * .12, .05 - .1 * k, -.26]; }
+    else { const pull = sw119Smooth(.05, .45, u) * (1 - sw119Smooth(.55, .75, u)), tuck = sw119Smooth(.45, .62, u) * (1 - sw119Smooth(.72, .92, u));
+      const glide = [side * .05, -.12, .64], out = [side * .36, -.16, .48], under = [side * .08, -.3, .26];
+      h = glide.map((g, i) => g + (out[i] - g) * pull + (under[i] - g) * tuck); el = [side * (.06 + .1 * pull), -.08 - .08 * tuck, -.26 + .06 * tuck]; }
+    vmArm(h, side, el, sk2, sl2, cuff, vb);
+    try { const G = { p: h, R: vmEuler(-.2 - .3 * (m === 'tread' ? 1 : 0), side * (.35 - .3 * (m === 'breast' || m === 'under' ? sw119Smooth(.05, .45, u) : 0)), side * -1.2) }; vmHand105(G, side, sk2, vb); } catch (_) {} }
+}
+
+/* tilt the whole body round the hips (the rig does not hang the torso off the pelvis, so the pelvis angle alone only bends the hips) */
+const SWB119 = { R: new Float32Array(16), O: new Float32Array(16) };
+{ const _pb = poseBones; poseBones = function (base, D, dn, anim, mvf, t, o) {
+    if (o && o.player63 && !o.armsOnly63 && !o.viewmodel63 && SW119.swim && !o.fight && base && D) { try {
+      const th = SW119.pitchB, hp = (D.legLen || .9), R = SWB119.R; hTRS(R, 0, 0, 0, th, 0, 0);
+      const lift = Math.min(1, Math.abs(th) / 1.3) * (SW119.mode === 'breast' || SW119.mode === 'crawl' ? .42 : .15);
+      R[12] = -R[4] * hp; R[13] = hp - R[5] * hp + lift; R[14] = -R[6] * hp; hMul(SWB119.O, base, R); base.set(SWB119.O); } catch (_) {} }
+    return _pb.apply(this, arguments); }; }
+
+/* a tool is put away while you swim (it is still in your bag and comes back when you stand) */
+{ if (typeof handTool63 === 'function') { const _ht = handTool63; handTool63 = function () { if (SW119.swim) return; return _ht.apply(this, arguments); }; } }
+
+/* ---------- 11. ticking, saving, resetting ---------- */
+HH.on('drawAmbient:after', function () { try { const dt = Math.min(.05, Math.max(0, performance.now() / 1000 - (SW119.lastT || 0))); SW119.lastT = performance.now() / 1000; sw119Particles(dt); sw119Surf2(dt); sw119Controls(); sw119UI(); } catch (_) {} }, { id: 'swim119:tick', owner: 'claudeA', order: 40 });
+{ const _r = render; render = function () { const r = _r.apply(this, arguments); try { sw119Overlay(); } catch (_) {} return r; }; }
+HH.on('startGame:before', function () { Object.assign(SW119, { o2: 100, under: 0, swim: false, wade: false, bub: [], snow: [], duck: 0, drownT: 0, gaspT: 0, warned: 0, haul: 0 }); }, { id: 'swim119:reset', owner: 'claudeA', order: 40 });
+window.SWIM119 = { state: () => ({ swim: SW119.swim, mode: SW119.mode, o2: +SW119.o2.toFixed(1), s: +(SW119.s || 0).toFixed(2), surf: SW119.surf, y: +P.y.toFixed(2), vy: +P.vy.toFixed(2), head: P.headWater, hp: +P.hp.toFixed(1), stam: +P.stam.toFixed(1) }) };
+/* ===================== [SWIM v119] END ===================== */
+
+/* ===================== [GROUND v119] BEGIN · claudeA · sand, lava, picón, basalt and grass, placed as on the real islands =====================
+   Jessie (26 Nov): research Canary grass and sand and make the world replicate them; black basalt sand, golden dunes, picón and
+   lava, grass by climate that changes with the seasons; placed like the real islands; footprints and walking speed. From her
+   photos (Playa Jardín, El Julan, La Dehesa, Nisdafe, Maspalomas, picón at El Cuervo, Malpaís de la Corona, Güímar, Caldera
+   Blanca, the sea arch and pebble shore) and her underwater photos.
+   Placement (north is -z, east +x; the trade wind comes from the north-east):
+   - beaches: black basalt sand on the windward north and west coasts, golden sand on the sheltered south-east, rounded basalt
+     pebbles (callaos) where the shore is steep or a ravine comes down; golden dunes behind the south-east beach.
+   - lava: two fresh flows (malpaís) run from cinder cones on the dry south-west slopes down to the sea, one ending in rope lava
+     (pahoehoe); the cones and the high dry ground are picón (black and rust cinder).
+   - rock: basalt where the ground is steep; cliff faces show columnar joints and the red baked layers between flows.
+   - grass: green where the trade-wind cloud reaches (north-east), golden straw on the dry south; the dry side greens with the
+     winter rains and burns gold through summer.
+   - seabed: pale sand with ripple marks, basalt reef with algae, seagrass (sebadal) on the sheltered south-east bottoms.
+   Everything under the surface is lit by moving caustics and loses its red with depth (red is mostly gone by about 10 m).
+   How it is drawn: a material map (three small textures) and an extra ground() in the terrain shader, re-linked in place the
+   same way [LIGHT v116] does it. Detail fades with distance and with the Quality setting. */
+const G119 = { key: '', A: null, B: null, C: null, tex: [], on: true, err: null, linked: false, flows: [], cones: [], walk: 1 };
+const G119U = [10, 11, 12];
+
+/* ---------- 1. the seabed: one sand surface (the old random dirt top made a checkerboard down there) ---------- */
+{ const _gen = generate; generate = function (seed) { const r = _gen.apply(this, arguments); try { for (let z = 0; z < SZ; z++) for (let x = 0; x < SX; x++) { const h = terrainHeights[x + z * SX]; if (h < SEA - 1 && h >= 0) { const i = IDX(x, h, z); if (world[i] === DIRT) world[i] = SAND; } } } catch (_) {} G119.key = ''; return r; }; }
+
+/* ---------- 2. the material map ---------- */
+function g119Noise(x, z, s) { return vn82(x * s, 3.3, z * s); }
+function g119Dist(isLand) { /* chessboard-ish distance from every cell to the nearest cell of the other kind, up to 18 */
+  const N = SX * SZ, D = new Uint8Array(N).fill(255), q = new Int32Array(N); let h0 = 0, t = 0;
+  for (let z = 0; z < SZ; z++) for (let x = 0; x < SX; x++) { const i = x + z * SX, land = terrainHeights[i] > SEA; if (land !== isLand) { D[i] = 0; q[t++] = i; } }
+  while (h0 < t) { const i = q[h0++], d = D[i]; if (d >= 18) continue; const x = i % SX, z = (i / SX) | 0; for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, nz = z + dz; if (nx < 0 || nz < 0 || nx >= SX || nz >= SZ) continue; const j = nx + nz * SX; if (D[j] > d + 1) { D[j] = d + 1; q[t++] = j; } } }
+  return D; }
+function g119Flows(I) { /* fresh lava: from cinder cones on the dry south-west slopes, down the steepest way to the sea */
+  const r = rng90(SEED * 7 + 1191), out = [], cones = [], cand = [];
+  for (let z = 6; z < SZ - 6; z += 3) for (let x = 6; x < SX - 6; x += 3) { const h = terrainHeights[x + z * SX]; if (!(h > SEA + 6 && h < SY)) continue; const ox = (x - I.cx) / I.r, oz = (z - I.cz) / I.r; const sw = -ox * .7071 + oz * .7071; if (sw < .2) continue; const rh = relH119(x, z); if (rh < .3) continue; cand.push([x, z, rh + sw * .6 + r() * .3]); }
+  cand.sort((a, b) => b[2] - a[2]);
+  const trace = (x, z) => { const path = [[x, z]]; const seen = new Set();
+    for (let s = 0; s < 420; s++) { const h = terrainHeights[x + z * SX]; if (!(h > SEA)) break; seen.add(x + z * SX); let best = null, bh = h + .6;
+      for (let rr = 1; rr <= 3 && !best; rr++) for (let dz = -rr; dz <= rr; dz++) for (let dx = -rr; dx <= rr; dx++) { const nx = x + dx, nz = z + dz; if (nx < 2 || nz < 2 || nx >= SX - 2 || nz >= SZ - 2) continue; const j = nx + nz * SX; if (seen.has(j)) continue; const nh = terrainHeights[j] + (r() - .5) * .9 + Math.hypot(dx, dz) * .05; if (nh < bh) { bh = nh; best = [nx, nz]; } }
+      if (!best) break; x = best[0]; z = best[1]; path.push([x, z]); }
+    const end = path[path.length - 1]; return { path, sea: !(terrainHeights[end[0] + end[1] * SX] > SEA + 1) }; };
+  for (const c of cand) { if (out.length >= 3) break; if (cones.some(k => Math.hypot(k[0] - c[0], k[1] - c[1]) < SX * .14)) continue; const t = trace(c[0], c[1]); if (t.path.length < 28 || !t.sea) continue; cones.push([c[0], c[1]]); out.push({ path: t.path, rope: out.length === 1 }); }
+  G119.cones = cones; return out; }
+function g119Build() {
+  const I = isl119(), N = SX * SZ; const A = new Uint8Array(N * 4), B = new Uint8Array(N * 4), C = new Uint8Array(N * 4);
+  const toSea = g119Dist(true), toLand = g119Dist(false); const flows = G119.flows = g119Flows(I);
+  const lava = new Float32Array(N), rope = new Float32Array(N), pic = new Float32Array(N), fdir = new Float32Array(N).fill(-1);
+  for (const fl of flows) { const L = fl.path.length; for (let k = 0; k < L; k++) { const [px, pz] = fl.path[k], u = k / Math.max(1, L - 1), nx2 = fl.path[Math.min(L - 1, k + 3)], ang = Math.atan2(nx2[1] - pz, nx2[0] - px), rad = 1.6 + u * 4.2 + (u > .8 ? (u - .8) * 14 : 0);
+      for (let dz = -Math.ceil(rad) - 1; dz <= Math.ceil(rad) + 1; dz++) for (let dx = -Math.ceil(rad) - 1; dx <= Math.ceil(rad) + 1; dx++) { const x = px + dx, z = pz + dz; if (x < 0 || z < 0 || x >= SX || z >= SZ) continue; const d = Math.hypot(dx, dz) / (rad * (.8 + .45 * g119Noise(x, z, .35))); if (d > 1) continue; const i = x + z * SX, w = Math.min(1, (1 - d) * 2.4);
+        lava[i] = Math.max(lava[i], w); if (fl.rope && u > .45) rope[i] = Math.max(rope[i], w); if (w > .3) fdir[i] = (ang / 6.2832 + 1) % 1; } } }
+  for (const [cx, cz] of G119.cones) for (let dz = -13; dz <= 13; dz++) for (let dx = -13; dx <= 13; dx++) { const x = cx + dx, z = cz + dz; if (x < 0 || z < 0 || x >= SX || z >= SZ) continue; const d = Math.hypot(dx, dz) / (11 * (.8 + .4 * g119Noise(x, z, .2))); if (d < 1) pic[x + z * SX] = Math.max(pic[x + z * SX], Math.min(1, (1 - d) * 2)); }
+  let heirFields = []; try { const cp = typeof cropPlan119 === 'function' ? cropPlan119() : null; if (cp) heirFields = (cp.fields || cp).filter(f => f && (f.kind === 'vine' || f.kind === 'onion')); } catch (_) {}
+  const clampB = v => Math.max(0, Math.min(255, Math.round(v * 255)));
+  for (let z = 0; z < SZ; z++) for (let x = 0; x < SX; x++) { const i = x + z * SX, h = terrainHeights[i], o = i * 4; const ox = (x - I.cx) / I.r, oz = (z - I.cz) / I.r, ol = Math.hypot(ox, oz) || 1;
+    const se = (ox * .7071 + oz * .7071) / ol + (g119Noise(x, z, .05) - .5) * .5; const n1 = g119Noise(x, z, .09), n2 = g119Noise(x + 50, z, .23);
+    let bs = 0, gs = 0, pc = 0, lv = 0, rk = 0, sg = 0, pb = 0, wet = .5, rp = 0, en = 0, alg = 0;
+    if (h > SEA && h < SY) { /* land */
+      const Z = zone119(x, z); wet = Z.wet; const sl = slope119(x, z), ds = toSea[i];
+      if (h <= SEA + 2 && ds <= 4) { const w = Math.min(1, (4.5 - ds) / 3); const steep = sl >= 2 || Z.ravine || (se < -.1 && n2 > .74); if (steep) pb = w; else if (se > .18) gs = w; else bs = w; }
+      if (se > .35 && ds <= 16 && h <= SEA + 6 && sl <= 1 && n1 > .4) gs = Math.max(gs, Math.min(1, (n1 - .4) * 4) * (1 - ds / 17));
+      lv = lava[i]; rp = rope[i]; pc = Math.max(pic[i], Z.alt > 1150 && Z.wet < .46 && n1 > .55 ? Math.min(1, (n1 - .55) * 5) : 0) * (1 - lv);
+      rk = Z.cliff || sl >= 3 ? 1 : sl >= 2 ? .55 : Z.ridge && Z.wet < .45 ? .35 : 0; rk *= 1 - lv;
+      for (const f of heirFields) { const fx = f.x ?? f.cx, fz = f.z ?? f.cz; if (fx == null || Math.abs(x - fx) > 3 || Math.abs(z - fz) > 3) continue; const d = Math.hypot(x + .5 - fx, z + .5 - fz); if (d < 2.4) en = Math.max(en, Math.min(1, (2.4 - d) / 1.2)); }
+    } else if (h >= 0) { /* seabed */
+      const dl = toLand[i], depth = SEA - h; let sl = 0; for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = Math.min(SX - 1, Math.max(0, x + dx)), nz = Math.min(SZ - 1, Math.max(0, z + dz)); sl = Math.max(sl, Math.abs(terrainHeights[nx + nz * SX] - h)); }
+      rk = sl >= 2 || (dl <= 6 && n2 > .6) || (se < 0 && dl <= 3 && n1 > .45) ? 1 : 0; alg = rk ? Math.max(0, 1 - depth / 12) : 0;
+      if (!rk && se > .05 && depth >= 2 && depth <= 9 && n1 > .38) sg = Math.min(1, (n1 - .38) * 4);
+      if (se < .18 && dl <= 4) bs = Math.min(1, (5 - dl) / 4) * (1 - rk);
+      wet = .5;
+    }
+    A[o] = clampB(bs); A[o + 1] = clampB(gs); A[o + 2] = clampB(pc); A[o + 3] = clampB(lv);
+    B[o] = clampB(rk); B[o + 1] = clampB(sg); B[o + 2] = clampB(pb); B[o + 3] = clampB(wet);
+    C[o] = clampB(rp); C[o + 1] = clampB(en); C[o + 2] = clampB(alg); C[o + 3] = clampB(fdir[i] >= 0 ? fdir[i] : n2); }
+  G119.A = A; G119.B = B; G119.C = C;
+  const up = (k, data) => { let t = G119.tex[k]; if (!t) t = G119.tex[k] = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + G119U[k]); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, SX, SZ, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); };
+  up(0, A); up(1, B); up(2, C); gl.activeTexture(gl.TEXTURE0);
+}
+function g119At(x, z) { if (!G119.A) return null; const X = Math.max(0, Math.min(SX - 1, Math.floor(x))), Z = Math.max(0, Math.min(SZ - 1, Math.floor(z))), o = (X + Z * SX) * 4, A = G119.A, B = G119.B, C = G119.C;
+  return { black: A[o] / 255, gold: A[o + 1] / 255, picon: A[o + 2] / 255, lava: A[o + 3] / 255, rock: B[o] / 255, grass: B[o + 1] / 255, pebble: B[o + 2] / 255, wet: B[o + 3] / 255, rope: C[o] / 255, field: C[o + 1] / 255 }; }
+
+/* ---------- 3. the shader ---------- */
+const G119GLSL = (W) => `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+#define G9Q highp
+#else
+#define G9Q mediump
+#endif
+uniform sampler2D uG9A,uG9B,uG9C;uniform float uG9T,uG9Dry,uG9Sea,uG9Day,uG9On,uG9Det,uG9Wn;uniform vec2 uG9Wd;
+G9Q float g9h(G9Q vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+float g9n(G9Q vec2 p){G9Q vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.-2.*f);return mix(mix(g9h(i),g9h(i+vec2(1.,0.)),f.x),mix(g9h(i+vec2(0.,1.)),g9h(i+vec2(1.,1.)),f.x),f.y);}
+float g9f(G9Q vec2 p){return g9n(p)*.55+g9n(p*2.13+3.1)*.3+g9n(p*4.7+7.3)*.15;}
+vec3 g9v(G9Q vec2 p){G9Q vec2 i=floor(p);vec2 f=fract(p);float d1=8.,d2=8.,id=0.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));vec2 o=vec2(g9h(i+g),g9h(i+g+19.7));float d=length(g+o-f);if(d<d1){d2=d1;d1=d;id=g9h(i+g+7.1);}else if(d<d2)d2=d;}return vec3(d1,d2-d1,id);}
+float g9line(float v,float w){return 1.-smoothstep(0.,w,abs(v));}
+vec3 g9black(G9Q vec3 w,float nr,float hi){vec3 c=mix(vec3(.07,.066,.062),vec3(.2,.19,.18),hi);c*=.85+.3*g9n(w.xz*1.7);
+ float r=sin(dot(w.xz,uG9Wd)*6.5+g9n(w.xz*.6)*4.);c*=1.-.12*g9line(r-.9,.12)*nr;
+ G9Q vec2 gp=floor(w.xz*22.);float s=g9h(gp);if(s>.982&&nr>.05){float tw=.5+.5*sin(uG9T*2.6+s*97.);c+=mix(vec3(.35,.5,.24),vec3(.75,.75,.7),step(.992,s))*tw*nr*1.2;}return c;}
+vec3 g9gold(G9Q vec3 w,float nr){vec3 c=mix(vec3(.86,.69,.42),vec3(.74,.55,.32),g9f(w.xz*.21));float ph=dot(w.xz,uG9Wd)*5.2+g9n(w.xz*.55)*4.5-uG9T*.06;float r=sin(ph);
+ c*=.86+.16*smoothstep(-.3,.7,r);c=mix(c,vec3(.5,.36,.2),g9line(r-.92,.1)*.55*nr);c+=vec3(.08,.06,.03)*g9line(r-.6,.25)*nr;
+ vec2 wp=vec2(-uG9Wd.y,uG9Wd.x);float st=g9n(vec2(dot(w.xz,uG9Wd)*1.6-uG9T*2.2,dot(w.xz,wp)*7.));c+=vec3(.12,.1,.07)*smoothstep(.62,.92,st)*uG9Wn*nr;return c;}
+vec3 g9picon(G9Q vec3 w,float nr,float red){vec3 v=g9v(w.xz*9.);vec3 c=mix(vec3(.1,.065,.055),mix(vec3(.3,.15,.1),vec3(.48,.22,.12),red),v.z*v.z);
+ c*=.7+.5*(1.-v.x);c*=mix(1.,.45,(1.-smoothstep(0.,.07,v.y))*nr);c=mix(c*.8,c,g9f(w.xz*.4));return c;}
+vec3 g9lava(G9Q vec3 w,float nr,float rp,float fd){float big=g9f(w.xz*.45);vec3 c=mix(vec3(.075,.07,.066),vec3(.24,.15,.1),smoothstep(.35,.85,big));
+ float lump=g9f(w.xz*2.6+big*2.);float pit=g9n(w.xz*7.3);c*=.62+.65*lump;c=mix(c,vec3(.02,.018,.016),smoothstep(.62,.72,pit)*nr*.9);
+ float ed=abs(g9n(w.xz*3.7)-.5);c=mix(c,vec3(.025),(1.-smoothstep(0.,.035,ed))*nr*.6);c+=vec3(.06,.05,.045)*smoothstep(.72,.9,lump)*nr;
+ float li=smoothstep(.8,.86,g9f(w.xz*1.9+5.))*smoothstep(.4,.7,g9n(w.xz*11.));c=mix(c,vec3(.46,.49,.43),li*.55);
+ if(rp>.02){float an=fd*6.2832;vec2 d=vec2(cos(an),sin(an)),pp=vec2(-d.y,d.x);float al=dot(w.xz,d),pe=dot(w.xz,pp);float lobe=fract(pe*.22+g9n(vec2(al*.08,pe*.05))*.6)-.5;
+  float ar=sin((al-lobe*lobe*7.)*7.5+g9n(w.xz*1.4)*1.2);vec3 pr=vec3(.12,.115,.11)*(.8+.3*smoothstep(-.2,1.,ar));pr=mix(pr,vec3(.02),g9line(ar+.9,.12)*nr*.75);pr+=vec3(.07,.068,.065)*smoothstep(.8,1.,ar)*nr;
+  pr=mix(pr,vec3(.03),g9line(abs(lobe)-.48,.02)*nr*.6);c=mix(c,pr,rp);}return c;}
+vec3 g9rock(G9Q vec3 w,float nr,float coast){vec3 c=mix(vec3(.15,.145,.15),vec3(.27,.25,.23),g9f(w.xz*.7));float j1=abs(fract(w.x*.6+g9n(w.xz*.4)*.4)-.5),j2=abs(fract(w.z*.55+g9n(w.zx*.4+2.)*.4)-.5);
+ c*=1.-.45*nr*max(g9line(j1,.03),g9line(j2,.03));float lc=smoothstep(.62,.7,g9f(w.xz*1.3+9.));c=mix(c,mix(vec3(.55,.58,.5),vec3(.82,.55,.15),coast),lc*.7);return c;}
+vec3 g9pebble(G9Q vec3 w,float nr){vec3 v=g9v(w.xz*2.4);float dome=1.-v.x*v.x*1.6;vec3 c=mix(vec3(.18,.18,.19),vec3(.42,.4,.38),v.z)*(.55+.6*max(dome,0.));c=mix(c,vec3(.05,.045,.04),(1.-smoothstep(0.,.09,v.y))*nr);return c;}
+vec3 g9cliff(G9Q vec3 w,float nr,float coast){float col=w.x*.85+w.z*.85;float jit=g9n(vec2(floor(col),floor(w.y*.5)))*.35;float cj=abs(fract(col+jit)-.5);
+ float band=fract(w.y*.31+g9n(w.xz*.08)*.7);vec3 c=mix(vec3(.13,.125,.13),vec3(.25,.23,.22),g9f(vec2(col*.6,w.y*.9)));c=mix(c,vec3(.45,.2,.12),smoothstep(.88,.91,band)*(1.-smoothstep(.95,.98,band)));
+ c*=1.-.55*nr*g9line(cj-.5+.03,.035);c*=1.-.35*nr*g9line(band-.5,.012);float lc=smoothstep(.64,.72,g9f(vec2(col,w.y)*1.2));c=mix(c,mix(vec3(.5,.53,.45),vec3(.8,.55,.15),coast),lc*.55);return c;}
+vec3 g9grass(G9Q vec3 w,float nr,float wetc){float dry=clamp(smoothstep(.62,.3,wetc)*.8+uG9Dry*(.25+.7*(1.-wetc))-.08+(g9f(w.xz*.12)-.5)*.35,0.,1.);
+ vec3 c=mix(mix(vec3(.17,.31,.09),vec3(.3,.4,.13),g9n(w.xz*.33)),mix(vec3(.64,.53,.28),vec3(.52,.4,.2),g9n(w.xz*.4)),dry);c*=.82+.3*g9f(w.xz*1.1);
+ float a=g9h(floor(w.xz*3.))*6.283;vec2 d=vec2(cos(a),sin(a));G9Q vec2 f=fract(w.xz*3.)-.5;float s=g9line(dot(f,vec2(-d.y,d.x)),.035)*step(abs(dot(f,d)),.3);
+ c=mix(c,c*.45,s*nr*.75);float fl=step(.993,g9h(floor(w.xz*7.)))*(1.-dry)*(1.-uG9Dry);c=mix(c,vec3(.95,.82,.2),fl*nr);return c;}
+vec3 g9seabed(G9Q vec3 w,float nr,float rk,float sg,float alg,float bs){vec3 c=mix(vec3(.76,.71,.56),vec3(.66,.6,.46),g9f(w.xz*.3));float r=sin(dot(w.xz,vec2(.7,.71))*4.4+g9n(w.xz*.5)*3.);c*=.9+.1*smoothstep(-.4,.8,r);c=mix(c,c*.72,g9line(r-.9,.12)*nr*.6);
+ c=mix(c,g9black(w,nr,.3),bs);
+ if(rk>.02){vec3 v=g9v(w.xz*1.2);vec3 rc=mix(vec3(.14,.13,.13),vec3(.3,.27,.25),v.z)*(.65+.5*(1.-v.x));rc=mix(rc,vec3(.04),(1.-smoothstep(0.,.07,v.y))*nr*.8);
+  float cy=smoothstep(.45,.6,g9f(w.xz*.9+3.))*alg;rc=mix(rc,mix(vec3(.3,.28,.1),vec3(.44,.38,.12),g9n(w.xz*3.)),cy);
+  float as=smoothstep(.72,.78,g9f(w.xz*1.7+11.))*alg;rc=mix(rc,vec3(.78,.36,.42),as*.8);float bar=(1.-alg)*smoothstep(.5,.6,g9f(w.xz*.6));rc=mix(rc,vec3(.62,.5,.52),bar*.6);c=mix(c,rc,rk);}
+ if(sg>.02){vec3 gc=mix(vec3(.16,.3,.1),vec3(.3,.45,.14),g9n(w.xz*2.3));gc*=.8+.3*g9line(sin(w.x*9.+g9n(w.xz*3.)*3.),.6);c=mix(c,gc,sg);}return c;}
+float g9wa(){if(uCut<.01&&vUV.x>-.5&&uCamF.y>vP.y+.05){vec3 V=normalize(uCamF-vP);float fr=pow(1.-max(V.y,0.),3.);return .4+.6*fr;}return 1.;}
+vec3 ground(vec3 p,vec2 u){vec3 c0=ground0(p,u);if(uG9On<.5)return c0;G9Q vec3 w=${W};float k=-u.x-1.;float sk=vG.w,sl=vG.x;
+ G9Q vec2 uv=w.xz/float(SXF);vec4 A=texture2D(uG9A,uv),B=texture2D(uG9B,uv),C=texture2D(uG9C,uv);
+ float nr=(1.-smoothstep(16.,46.,vD))*uG9Det;float sea=uG9Sea;float coast=1.-smoothstep(sea+.5,sea+5.,w.y);vec3 c;
+ if(w.y<sea-.35&&sk<.5){c=g9seabed(w,nr,B.r,B.g,C.b,A.r);}
+ else if(sk>.5){c=g9cliff(w,nr,coast);c=mix(c,g9lava(w,nr,0.,0.),A.a*.8);}
+ else{c=mix(c0,g9grass(w,nr,B.a),k<.5||k>2.5?.82:.25);float rk=max(B.r,k>1.5&&k<2.5?.7:0.);
+  c=mix(c,g9rock(w,nr,coast),rk);c=mix(c,g9picon(w,nr,smoothstep(.3,.9,g9f(w.xz*.05))),A.b);c=mix(c,g9lava(w,nr,C.r,C.a),A.a);
+  float hi=smoothstep(sea+.6,sea+2.,w.y);c=mix(c,g9black(w,nr,hi),A.r);c=mix(c,g9gold(w,nr),A.g);c=mix(c,g9pebble(w,nr),B.b);
+  if(C.g>.02)c=mix(c,mix(g9picon(w,nr,.2),vec3(.06,.05,.045),.35),C.g);}
+ if(w.y<sea+1.3&&sk<.5&&w.y>sea-.6){float sw=sea+.32+.22*sin(uG9T*.42+w.x*.07+w.z*.05)+.08*sin(uG9T*1.13+w.x*.21);float wet=1.-smoothstep(sw-.02,sw+.1,w.y);
+  c*=1.-.38*wet;float fo=g9line(w.y-sw-.02,.035)*smoothstep(.35,.7,g9n(w.xz*4.+uG9T*.3));c=mix(c,vec3(.92,.94,.92),fo*.8);}
+ if(w.y<sea){float dw=sea-w.y;G9Q vec2 q=w.xz*1.25;float t=uG9T*.7;float c1=abs(sin(q.x+sin(q.y*1.31+t)*1.3+t*.8)),c2=abs(sin(q.y*1.13+sin(q.x*1.71-t*1.1)*1.2-t*.6)),c3=abs(sin((q.x+q.y)*.83+sin(q.x*.9-q.y*1.4+t)*1.1+t));
+  float ca=pow(1.-min(min(c1,c2),c3),7.)*uG9Day*exp(-dw*.11)*smoothstep(0.,.5,dw);c*=1.+ca*1.25;c*=exp(-vec3(.25,.05,.03)*dw*.5)*exp(-dw*.085);c=mix(c,vec3(.06,.42,.48)*(.55+.45*uG9Day)*exp(-dw*.06),1.-exp(-dw*.07));}
+ return c;}
+`;
+function g119Relink() {
+  const pr = progT; if (!pr || !pr.p) return false;
+  const sh = gl.getAttachedShaders(pr.p); if (!sh || sh.length < 2) return false; let vs = null, fs = null;
+  for (const s of sh) { const t = gl.getShaderParameter(s, gl.SHADER_TYPE), src = gl.getShaderSource(s); if (t === gl.VERTEX_SHADER) vs = src; else fs = src; }
+  if (fs.indexOf('vec3 ground0(') >= 0) { G119.linked = true; return true; }
+  const head = 'vec3 ground(vec3 p,vec2 u){', at = fs.indexOf(head), ins = fs.indexOf('uniform vec4 uDT,uGS;'); if (at < 0 || ins < 0) { G119.err = 'ground() not found'; return false; }
+  const W = fs.indexOf('vL116W') >= 0 ? 'vL116W' : 'vP';
+  /* the water: nearly clear looking straight down, reflective toward the horizon (Fresnel), so the shallows show their bottom */
+  fs = fs.replace('gl_FragColor=vec4(c,mix(t.a*uAlpha,1.,', 'gl_FragColor=vec4(c,mix(t.a*uAlpha*g9wa(),1.,').replace('gl_FragColor=vec4(c,t.a*uAlpha);', 'gl_FragColor=vec4(c,t.a*uAlpha*g9wa());');
+  let f2 = fs.slice(0, at) + 'vec3 ground0(vec3 p,vec2 u){' + fs.slice(at + head.length);
+  const ins2 = f2.indexOf('uniform vec4 uDT,uGS;'); f2 = f2.slice(0, ins2) + G119GLSL(W).replace('float(SXF)', SX.toFixed(1)) + '\n' + f2.slice(ins2);
+  if (typeof FOG119 !== 'undefined' && FOG119.patchT) f2 = FOG119.patchT(f2, W); /* [FOG v119]: cloud shadows in the ground light */
+  /* compile and link, keeping attribute locations and every uniform value */
+  const mk = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  let np; try { np = gl.createProgram(); gl.attachShader(np, mk(gl.VERTEX_SHADER, vs)); gl.attachShader(np, mk(gl.FRAGMENT_SHADER, f2));
+    for (const [n, loc] of Object.entries(pr.a || {})) if (loc >= 0) gl.bindAttribLocation(np, loc, n);
+    gl.linkProgram(np); if (!gl.getProgramParameter(np, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(np)); } catch (e) { G119.err = String(e && e.message || e).slice(0, 500); return false; }
+  const old = pr.p, n = gl.getProgramParameter(old, gl.ACTIVE_UNIFORMS), keep = [];
+  gl.useProgram(old); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(old, i); if (a.size > 1) continue; const loc = gl.getUniformLocation(old, a.name); if (loc) keep.push([a, gl.getUniform(old, loc)]); }
+  const u = {}; const nu = gl.getProgramParameter(np, gl.ACTIVE_UNIFORMS); for (let i = 0; i < nu; i++) { const a = gl.getActiveUniform(np, i); u[a.name] = gl.getUniformLocation(np, a.name); if (a.size > 1 && a.name.endsWith('[0]')) u[a.name.slice(0, -3)] = u[a.name]; }
+  const at2 = {}; const na = gl.getProgramParameter(np, gl.ACTIVE_ATTRIBUTES); for (let i = 0; i < na; i++) { const a = gl.getActiveAttrib(np, i); at2[a.name] = gl.getAttribLocation(np, a.name); }
+  gl.useProgram(np);
+  for (const [a, val] of keep) { const loc = u[a.name]; if (!loc || val == null) continue; const T = a.type;
+    try { if (T === gl.FLOAT) gl.uniform1f(loc, val); else if (T === gl.FLOAT_VEC2) gl.uniform2fv(loc, val); else if (T === gl.FLOAT_VEC3) gl.uniform3fv(loc, val); else if (T === gl.FLOAT_VEC4) gl.uniform4fv(loc, val);
+      else if (T === gl.INT || T === gl.SAMPLER_2D || T === gl.BOOL) gl.uniform1i(loc, +val); else if (T === gl.FLOAT_MAT4) gl.uniformMatrix4fv(loc, false, val); else if (T === gl.FLOAT_MAT3) gl.uniformMatrix3fv(loc, false, val); } catch (_) {} }
+  if (u.uG9A) gl.uniform1i(u.uG9A, G119U[0]); if (u.uG9B) gl.uniform1i(u.uG9B, G119U[1]); if (u.uG9C) gl.uniform1i(u.uG9C, G119U[2]);
+  for (const k of Object.keys(pr)) { if (k === 'p' || k === 'u' || k === 'a') continue; if (typeof WebGLUniformLocation !== 'undefined' && pr[k] instanceof WebGLUniformLocation) pr[k] = gl.getUniformLocation(np, k); }
+  try { if (typeof L116 !== 'undefined' && L116.progs) { const i = L116.progs.indexOf(pr); if (i < 0 && pr.l116) L116.progs.push(pr); } } catch (_) {}
+  pr.p = np; pr.u = u; pr.a = at2; gl.deleteProgram(old); G119.linked = true; return true;
+}
+
+/* ---------- 4. every frame: textures bound, time, season, wind, sea level, detail ---------- */
+function g119Dry() { /* 0 green .. 1 burnt gold, through the year: the dry side greens with the winter rains (Nov-Mar) and goes gold by late summer */
+  const y = typeof dayOfYear === 'function' ? dayOfYear() / 8 : 1; const pts = [[0, .2], [.5, .3], [1, .62], [1.6, .9], [2.2, .78], [2.8, .45], [3.2, .2], [3.7, .12], [4, .2]];
+  for (let i = 0; i < pts.length - 1; i++) if (y >= pts[i][0] && y <= pts[i + 1][0]) { const t = (y - pts[i][0]) / (pts[i + 1][0] - pts[i][0]); return pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t; } return .3; }
+function g119Frame() {
+  if (!running || typeof progT === 'undefined') return;
+  const heir = (() => { try { return heir119() ? 1 : 0; } catch (_) { return 0; } })(); const key = SEED + ':' + SX + ':' + heir + ':' + (typeof generation !== 'undefined' ? generation : 0);
+  if (G119.key !== key) { G119.key = key; try { g119Build(); } catch (e) { G119.err = 'build: ' + (e && e.message || e); } }
+  if (!G119.linked) { if (!g119Relink()) { G119.on = false; return; } }
+  const pr = progT, u = pr.u; if (!u.uG9On) return;
+  for (let k = 0; k < 3; k++) { gl.activeTexture(gl.TEXTURE0 + G119U[k]); gl.bindTexture(gl.TEXTURE_2D, G119.tex[k]); } gl.activeTexture(gl.TEXTURE0);
+  gl.useProgram(pr.p); const sk = typeof skyState === 'function' ? skyState() : { day: 1 };
+  gl.uniform1f(u.uG9On, G119.on ? 1 : 0); gl.uniform1f(u.uG9T, performance.now() / 1000 % 3600); gl.uniform1f(u.uG9Dry, g119Dry()); gl.uniform1f(u.uG9Sea, SEA + .88);
+  gl.uniform1f(u.uG9Day, Math.max(.06, sk.day ?? 1)); const q = typeof S !== 'undefined' ? +S.quality : 2; gl.uniform1f(u.uG9Det, q <= 0 ? .4 : q === 1 ? .75 : 1);
+  gl.uniform2f(u.uG9Wd, .8, .6); gl.uniform1f(u.uG9Wn, Math.min(1, Math.max(0, (typeof windNow === 'function' ? windNow() : .4) - .3) * 1.4));
+}
+{ const _r = render; render = function () { try { g119Frame(); } catch (e) { G119.err = 'frame: ' + (e && e.message || e); } return _r.apply(this, arguments); }; }
+
+/* ---------- 5. walking: soft sand and loose cinder slow you, rough lava more ---------- */
+function g119Walk(x, z) { const g = g119At(x, z); if (!g || P.inWater) return 1; let f = 1; f -= g.gold * .22 + g.black * .12 + g.picon * .1 + g.lava * (1 - g.rope) * .26 + g.lava * g.rope * .1 + g.pebble * .18; return Math.max(.66, f); }
+{ const _kb = kbMove; kbMove = function () { const r = _kb.apply(this, arguments); const f = G119.kbF || 1; if (f >= .999) return r; const l = Math.hypot(r[0], r[1]); const n = l > 1 ? 1 / l : 1; return [r[0] * n * f, r[1] * n * f]; }; }
+{ const _up = updatePlayer; updatePlayer = function (dt) {
+    if (P.inWater || P.flying || (typeof riding === 'function' && riding()) || IN.on || bmOn) { G119.kbF = 1; return _up.apply(this, arguments); }
+    G119.walk += (g119Walk(P.x, P.z) - G119.walk) * Math.min(1, dt * 4); const f = G119.walk; G119.kbF = f; const mx = inp.mx, mz = inp.mz; inp.mx *= f; inp.mz *= f;
+    try { return _up.apply(this, arguments); } finally { inp.mx = mx; inp.mz = mz; G119.kbF = 1; } }; }
+
+/* ---------- 6. footprints: soft sand and loose cinder take a print; the sea and the wind smooth them away ---------- */
+const FP119 = { list: [], prog: null, buf: null, ib: null, d: 0, side: 1, lx: null, lz: null, npc: new Map() };
+function fp119Soft(x, z) { const g = g119At(x, z); if (!g) return 0; const top = (() => { try { const X = Math.floor(x), Z = Math.floor(z), h = terrainHeights[X + Z * SX]; return world[IDX(X, h, Z)]; } catch (_) { return 0; } })();
+  return Math.max(g.gold, g.black, g.picon * .8, top === SAND ? .8 : 0, g.field * .7) * (1 - g.rock) * (1 - g.lava * (1 - g.rope * .3)); }
+function fp119Step(who, x, z, yaw, size) { const soft = fp119Soft(x, z); if (soft < .3) return; const y = (typeof groundY === 'function' ? groundY(Math.floor(x), Math.floor(z)) : null); if (y == null) return; const L = FP119.list; L.push({ x, z, y: (typeof naturalCornerY === 'function' ? y + 1 : y + 1), yaw, t: 0, s: size || 1, k: soft, wet: y + 1 < SEA + 1.3 }); if (L.length > 160) L.shift(); }
+function fp119Track(dt) { /* the player and the people walking near you */
+  const walk = (key, o, x, z, yaw, size, child) => { let s = FP119.npc.get(key); if (!s) { s = { lx: x, lz: z, d: 0, side: 1 }; FP119.npc.set(key, s); } const d = Math.hypot(x - s.lx, z - s.lz); if (d > 3) { s.lx = x; s.lz = z; return; } s.d += d; s.lx = x; s.lz = z;
+    const stride = child ? .45 : .68; if (s.d > stride) { s.d = 0; s.side = -s.side; const ox = Math.cos(yaw) * .11 * s.side, oz = -Math.sin(yaw) * .11 * s.side; fp119Step(key, x + ox, z + oz, yaw, size); } };
+  if (!P.flying && !P.inWater && P.onGround !== false && !IN.on && !bmOn) walk('P', P, P.x, P.z, (typeof WKC119 !== 'undefined' && WKC119.yawB != null) ? WKC119.yawB : P.yaw, 1);
+  try { for (const e of ents) { if ((e.type !== 'villager' && e.type !== 'reeve') || e.dead || e.hidden || e.v?.inside) continue; if (Math.abs(e.x - camEx) > 30 || Math.abs(e.z - camEz) > 30) continue; walk(e, e, e.x, e.z, e.yaw || 0, (e.v?.age ?? 30) < 12 ? .7 : 1, (e.v?.age ?? 30) < 12); } } catch (_) {}
+  for (const f of FP119.list) f.t += dt * (f.wet ? 9 : 1) * (1 + (typeof windNow === 'function' ? Math.max(0, windNow() - .5) : 0)); FP119.list = FP119.list.filter(f => f.t < 120); }
+function fp119Draw() {
+  if (!FP119.list.length || bmOn || IN.on || !IB.ext) return; const ext = IB.ext;
+  if (!FP119.prog) { FP119.prog = mkProg(`attribute vec2 aQ;attribute vec4 iP,iA;uniform mat4 uVP;varying vec2 vQ;varying float vA;void main(){float c=cos(iP.w),s=sin(iP.w);vec2 q=aQ*vec2(.1,.16)*iA.y;vec3 w=vec3(iP.x+q.x*c+q.y*s,iP.y+.025,iP.z-q.x*s+q.y*c);vQ=aQ;vA=iA.x;gl_Position=uVP*vec4(w,1.);}`,
+    `precision mediump float;varying vec2 vQ;varying float vA;void main(){float w=.4+.16*smoothstep(-.7,.5,vQ.y)-.07*smoothstep(.3,-.1,abs(vQ.y+.1));float d=length(vec2(vQ.x/w,max(abs(vQ.y)-.5,0.)*2.2));float m=1.-smoothstep(.82,1.,d);float rim=smoothstep(.95,1.08,d)*(1.-smoothstep(1.08,1.35,d));float toe=smoothstep(.25,.55,vQ.y)*(.5+.5*sin(vQ.x*22.));vec3 c=mix(vec3(1.),vec3(.55,.51,.47)+toe*.06,m*vA);c=mix(c,vec3(1.1,1.08,1.04),rim*vA*.7);gl_FragColor=vec4(c,1.);}`);
+    FP119.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, FP119.buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]), gl.STATIC_DRAW); FP119.ib = gl.createBuffer(); }
+  const D = []; for (const f of FP119.list) { if (Math.abs(f.x - camEx) > 40 || Math.abs(f.z - camEz) > 40) continue; const fade = Math.max(0, 1 - f.t / 120) * f.k; if (fade < .03) continue; D.push(f.x, f.y, f.z, f.yaw + Math.PI, fade, f.s, 0, 0); }
+  if (!D.length) return; const pr = FP119.prog; gl.useProgram(pr.p); enableAttrs(pr.a.aQ, pr.a.iP, pr.a.iA); gl.bindBuffer(gl.ARRAY_BUFFER, FP119.buf); gl.vertexAttribPointer(pr.a.aQ, 2, gl.FLOAT, false, 0, 0);
+  gl.bindBuffer(gl.ARRAY_BUFFER, FP119.ib); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(D), gl.DYNAMIC_DRAW); gl.vertexAttribPointer(pr.a.iP, 4, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(pr.a.iA, 4, gl.FLOAT, false, 32, 16); ext.vertexAttribDivisorANGLE(pr.a.iP, 1); ext.vertexAttribDivisorANGLE(pr.a.iA, 1);
+  gl.uniformMatrix4fv(pr.u.uVP, false, mVP); const wasB = gl.isEnabled(gl.BLEND); gl.enable(gl.BLEND); gl.blendFunc(gl.DST_COLOR, gl.ZERO); gl.depthMask(false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -2); const wasC = gl.isEnabled(gl.CULL_FACE); gl.disable(gl.CULL_FACE);
+  ext.drawArraysInstancedANGLE(gl.TRIANGLES, 0, 6, D.length / 8); ext.vertexAttribDivisorANGLE(pr.a.iP, 0); ext.vertexAttribDivisorANGLE(pr.a.iA, 0);
+  if (wasC) gl.enable(gl.CULL_FACE); gl.disable(gl.POLYGON_OFFSET_FILL); gl.depthMask(true); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (!wasB) gl.disable(gl.BLEND); }
+HH.on('drawAmbient:after', function () { try { const now = performance.now() / 1000, dt = Math.min(.1, Math.max(0, now - (FP119.lt || now))); FP119.lt = now; fp119Track(dt); fp119Draw(); } catch (e) { FP119.err = String(e && e.message || e); } }, { id: 'ground119:prints', owner: 'claudeA', order: 34 });
+HH.on('startGame:before', function () { FP119.list = []; FP119.npc = new Map(); }, { id: 'ground119:printsreset', owner: 'claudeA', order: 40 });
+
+window.GROUND119 = { at: g119At, state: () => ({ linked: G119.linked, on: G119.on, err: G119.err, cones: G119.cones, flows: G119.flows.map(f => ({ n: f.path.length, rope: f.rope, from: f.path[0], to: f.path[f.path.length - 1] })), walk: +G119.walk.toFixed(2), dry: +g119Dry().toFixed(2) }), toggle: v => { G119.on = v !== false; }, prints: () => FP119.list.length };
+/* ===================== [GROUND v119] END ===================== */
+
+/* ===================== [WALK v119] BEGIN · claudeA · the camera and the walk, after Jessie's clip =====================
+   Jessie (26 Nov): "replicate the body movements and the way the camera moves as the character walks"; "make switching first and
+   third person D-pad right and X at the same time".
+   1. Camera switch on the controller: press D-pad right and X together (within a quarter second). Both presses are swallowed, so
+      no Eagle Eye, whistle, clean view or punch goes off with it; D-pad right on its own is unchanged ([CLEANVIEW v118]: tap Eagle
+      Eye, double-tap clean view, hold whistle). V on the keyboard and the Pause menu button still work. */
+const WK119 = { t15: -9, t2: -9, r15: false, r2: false, mask: new Set(), fired: false };
+function wk119Toggle() { try { setCamera63(S.camera63 === 'third' ? 'first' : 'third'); toast('cam119', S.camera63 === 'third' ? 'Third person' : 'First person', 1300); if (PAD.on) rumble(.12, .1, 60); } catch (_) {} }
+{ const _pg = padGet; padGet = function () {
+    const g = _pg.apply(this, arguments); if (!g || !g.buttons) return g;
+    const b = i => !!(g.buttons[i] && (g.buttons[i].pressed || g.buttons[i].value > .5)); const now = performance.now() / 1000, d15 = b(15), d2 = b(2);
+    if (d15 && !WK119.r15) WK119.t15 = now; if (d2 && !WK119.r2) WK119.t2 = now; WK119.r15 = d15; WK119.r2 = d2;
+    const ok = running && !inMenu && !bmOn && (typeof padMode === 'function' ? padMode() === 'walk' : true) && !(typeof MAP113 !== 'undefined' && MAP113.open);
+    if (ok && d15 && d2 && !WK119.fired && Math.abs(WK119.t15 - WK119.t2) < .25) { WK119.fired = true; WK119.mask.add(15); WK119.mask.add(2); try { RDP.rT = null; RDP.xw = null; if (PAD.xhold) { PAD.xhold = false; inp.mine = false; } } catch (_) {}
+      /* [CLEANVIEW v118] (claudeB) reads D-pad right itself: tap = Eagle Eye, double-tap = clean view, hold = whistle. This press was the camera, so it does none of those. */
+      try { if (typeof CLEAN118 !== 'undefined') { CLEAN118.held = true; CLEAN118.b15 = true; CLEAN118.tap = 0; clearTimeout(CLEAN118.eagleT); } } catch (_) {} wk119Toggle(); }
+    if (!d15 && !d2) { WK119.fired = false; WK119.mask.clear(); }
+    if (!WK119.mask.size) return g;
+    const buttons = Array.from(g.buttons, (x, i) => WK119.mask.has(i) ? { pressed: false, touched: false, value: 0 } : x);
+    return { id: g.id, index: g.index, mapping: g.mapping, connected: g.connected, timestamp: g.timestamp, axes: g.axes, buttons, vibrationActuator: g.vibrationActuator, hapticActuators: g.hapticActuators };
+  }; }
+/* the Pause menu button names the shortcuts */
+HH.on('openPause:filter', function (r) { setTimeout(() => { try { const b = document.getElementById('cameraMode63'); if (b && !b.dataset.wk119) { b.dataset.wk119 = '1'; const lab = () => 'Camera · ' + (S.camera63 === 'third' ? 'Third person' : 'First person') + ' (V · D-pad right + X)'; b.textContent = lab(); b.addEventListener('click', () => setTimeout(() => { b.textContent = lab(); }, 0)); } } catch (_) {} }, 0); return r; }, { id: 'walk119:pausecam', owner: 'claudeA', order: 12000 });
+
+/* 2. The walk, for everyone (Jessie's two clips: a man and a woman walking). What the clips show and the old walk lacked:
+   the body slides over the standing foot each step (weight shift), the hips roll and swivel more (more for women, whose feet
+   also land nearer one line), the shoulders turn back against the hips and stay level, the head stays steady, elbows stay soft
+   and a woman's arms swing closer to the body. Added on top of the existing gait (gait99, claudeB/codex), only while walking or
+   jogging and never over fights, carrying, riding, ropes, the hanging scene or authored poses. */
+function wk119Fem(dn) { if (!dn) return false; if (dn.sex === 'f') return true; if (dn.sex === 'm') return false; return (dn.frame ?? .7) <= .5; }
+function wk119Skip(o) { return !o || o.fight || o.carry63 || o.hang110 || o.pose117 || o.rope118 || o.baby118 || o.drums118 || o.viewmodel63 || o.armsOnly63 || o.corpse63 || (o.player63 && typeof SW119 !== 'undefined' && SW119.swim); }
+HH.on('poseBones:pose', function (A, D, dn, o) { try {
+  if (wk119Skip(o) || !(A.m > .12)) return; const fem = wk119Fem(dn), run = typeof gait99RunAmt === 'function' ? gait99RunAmt(o.spd, A.m) : 0, k = A.m * (1 - run * .55);
+  const s = Math.sin(A.ph || 0), c = Math.cos(A.ph || 0);
+  const roll = s * (fem ? .065 : .035) * k, yaw = -s * (fem ? .035 : .05) * k;
+  A.P0[3] += roll; A.P0[2] += yaw; A.T1[1] -= yaw * .95; A.T1[2] -= roll * .75; A.H1[2] -= roll * .3; A.H1[1] -= yaw * .4;
+  const fl = .2 + .12 * Math.max(0, c); A.lf = Math.max(A.lf || 0, fl * (1 + run)); A.rf = Math.max(A.rf || 0, (.2 + .12 * Math.max(0, -c)) * (1 + run));
+  /* arm swing: amplify the swing the base gait already makes (its arms already oppose the legs), more for a man, less and closer for a woman */
+  const d = ((A.la || 0) - (A.ra || 0)) * .5, g = (fem ? .55 : .9) * k; A.la = (A.la || 0) + d * g; A.ra = (A.ra || 0) - d * g;
+  if (fem) { A.lz = (A.lz || 0) * .7; A.rz = (A.rz || 0) * .7; }
+} catch (_) {} }, { id: 'walk119:gait', owner: 'claudeA', order: 300 });
+/* the weight shift itself: the whole body slides a few centimetres toward the standing foot */
+const WKB119 = { T: new Float32Array(16), O: new Float32Array(16) };
+{ const _pb = poseBones; poseBones = function (base, D, dn, anim, mvf, t, o) {
+    try { const m = Math.min(1, mvf || 0); if (base && m > .12 && !wk119Skip(o)) { const fem = wk119Fem(dn), sh = Math.sin(anim || 0) * (fem ? .032 : .02) * m * (1 - Math.min(1, Math.max(0, ((o && o.spd) || 0) - 2.8))), T = WKB119.T;
+      T.fill(0); T[0] = T[5] = T[10] = T[15] = 1; T[12] = sh; hMul(WKB119.O, base, T); base.set(WKB119.O); } } catch (_) {}
+    return _pb.apply(this, arguments); }; }
+
+/* 3. The follow camera (Jessie's clip): over the right shoulder (the character a little left of centre), about 3.2 m back and a
+   little above, looking slightly down; it follows with a soft lag on start, stop and turn, and holds steady instead of bobbing
+   with each step. At the surface of the water it comes down near the waterline. Collisions still pull it in ([CAMERA v63]).
+   Fights, aiming and authored cameras keep their own framing. */
+const WKC119 = { x: null, y: 0, z: 0, by: 0, t: 0, off: .42, yawB: null };
+function wk119Plain() { try { return !(CB.lock || CB.aim || CB.draw || CB.grap || CB.choke) && !P.riding && !(typeof KC !== 'undefined' && KC.on); } catch (_) { return true; } }
+{ const _cf = cameraFrame63; cameraFrame63 = function () {
+    const r = _cf.apply(this, arguments);
+    try { if (!CAMERA63.active || !wk119Plain() || CAMERA63.dist < .9) { WKC119.x = null; return r; }
+      const d = lookDir(), dist = CAMERA63.dist, ex = camEx + d[0] * dist, ey = camEy + d[1] * dist, ez = camEz + d[2] * dist; /* the eye the original pulled back from */
+      const now = performance.now() / 1000, dt = Math.min(.1, Math.max(.001, now - (WKC119.t || now))); WKC119.t = now;
+      if (WKC119.x === null || Math.hypot(ex - WKC119.x, ez - WKC119.z) > 4 || Math.abs(ey - WKC119.y) > 3 || S.reduce) { WKC119.x = ex; WKC119.y = ey; WKC119.z = ez; }
+      else { const kh = 1 - Math.exp(-11 * dt), kv = 1 - Math.exp(-6 * dt); WKC119.x += (ex - WKC119.x) * kh; WKC119.z += (ez - WKC119.z) * kh; WKC119.y += (ey - WKC119.y) * kv; }
+      let py = WKC119.y + .12; if (typeof SW119 !== 'undefined' && SW119.swim && SW119.surf != null && !P.headWater) py = Math.max(SW119.surf + .35, py - .45);
+      const rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw); let off = WKC119.off; const back = Math.min(dist, 3.2 + (P.sprint ? .35 : 0));
+      let cx = WKC119.x + rx * off - d[0] * back, cy = py - d[1] * back, cz = WKC119.z + rz * off - d[2] * back;
+      for (let i = 0; i < 4 && (cameraBlocked63(cx, cy, cz) || (typeof camSolid106 === 'function' && camSolid106(cx, cy, cz, .2))); i++) { off *= .5; cx = WKC119.x + rx * off - d[0] * back; cz = WKC119.z + rz * off - d[2] * back; }
+      if (cameraBlocked63(cx, cy, cz)) return r; camEx = cx; camEy = cy; camEz = cz;
+    } catch (_) {} return r; }; }
+
+/* 4. The body faces where it walks (third person): it turns smoothly toward the direction of travel instead of always facing the
+   camera; standing still it keeps its heading. In a fight, aiming or riding it faces where you look, as before. */
+function wk119BodyYaw(dt) { const sp = Math.hypot(P.vx || 0, P.vz || 0); if (WKC119.yawB === null || !wk119Plain() || !(typeof thirdPerson63 === 'function' && thirdPerson63())) { WKC119.yawB = P.yaw; return; }
+  if (sp > .35) { const tgt = Math.atan2(-P.vx, -P.vz); let dd = tgt - WKC119.yawB; while (dd > Math.PI) dd -= 2 * Math.PI; while (dd < -Math.PI) dd += 2 * Math.PI; WKC119.yawB += dd * (1 - Math.exp(-(sp > 3 ? 12 : 9) * dt)); } }
+{ const _vm2 = drawViewModel; drawViewModel = function () {
+    if (!(typeof thirdPerson63 === 'function' && thirdPerson63()) || WKC119.yawB === null || !wk119Plain()) return _vm2.apply(this, arguments);
+    const y0 = P.yaw; P.yaw = WKC119.yawB; try { return _vm2.apply(this, arguments); } finally { P.yaw = y0; } }; }
+HH.on('drawAmbient:before', function () { try { const now = performance.now() / 1000, dt = Math.min(.1, Math.max(.001, now - (WKC119.tb || now))); WKC119.tb = now; wk119BodyYaw(dt); } catch (_) {} }, { id: 'walk119:bodyyaw', owner: 'claudeA', order: 40 });
+/* ===================== [WALK v119] END ===================== */
+
+/* ===================== [SEA v119] BEGIN · claudeA · the island's sea: plants, fish, turtles, rays, seals and the shore =====================
+   Jessie (26-27 Nov): sea animals of the Canaries at that time; sea plants; research how they move and look; colour, movement and
+   lighting; gather and fish, real hazards, animals that react; monk seals fade with the eras. Reference: sea-ref.md (claudeA) and
+   her photos (angel shark on sand, seagrass edge, basalt reefs, green turtle).
+   Who lives where (all placed from the ground map of [GROUND v119]):
+   - basalt reef in the shallows: vieja (scarlet females with a grey shoulder and yellow tail saddle, grey males), a moray in a
+     crevice, octopus, Diadema urchins, red starfish; Cystoseira bushes on the shallowest rock, pink Asparagopsis and Padina fans.
+   - pale sand: angel sharks lying flat with only their eyes showing, stingrays gliding.
+   - seagrass (sebadal) on the sheltered south-east bottoms: swaying Cymodocea, Caulerpa, grazing green turtles.
+   - open water: bogue schools over the reef, a barracuda school deeper; a bottlenose dolphin pod offshore.
+   - the shore: red rock crabs at the waterline, limpets and winkles on the rocks, monk seals hauled out on a quiet beach
+     (a colony in the Originals' time, a few once the colony stands, none in the heir's time: they were hunted out by about 1500).
+   How they move (from the swimming studies): fish bend in a travelling wave whose amplitude grows toward the tail (quadratic
+   envelope, wavelength about one body, tail-tip swing about a fifth of the length) and go faster by beating faster; morays ripple
+   their whole length; turtles flap their front flippers like wings and glide; stingrays ripple their fin margins (more than one
+   wave), dolphins beat their flukes up and down; seagrass and algae swing passively with the wave orbit, tips lagging the base.
+   Light: below the surface colour is absorbed with depth (red first) and caustics play over everything; seen from above,
+   anything under the surface is tinted by the water it is seen through. Inked outlines match the rest of the island. */
+const SEA119 = { built: '', groups: [], plants: [], fx: [], prog: null, mesh: {}, inst: null, iBuf: null, near: [], ink: [], t0: performance.now() / 1000, hurtT: 0, sealsEra: -1, err: null, gath: [] };
+function sea119Hash(a, b, c) { return hash81(Math.floor(a), Math.floor(b), c); }
+function sea119Bed(x, z) { const X = Math.max(0, Math.min(SX - 1, Math.floor(x))), Z = Math.max(0, Math.min(SZ - 1, Math.floor(z))); return terrainHeights[X + Z * SX] + 1; }
+const SEA119S = SEA + .88;
+
+/* ---------- 1. meshes, built from life ---------- */
+/* vertex: pos3 nor3 col3 w2 (w.x = along body 0 head .. 1 tail, or height 0 base .. 1 tip; w.y = part: 0 body, 1 limb/fin that flaps, 2 tail fin, 3 spine) */
+function seaM() { return { v: [] }; }
+function seaTri(m, a, b, c, col, wa, wb, wc) { const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2]; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
+  const ca = typeof col[0] === 'number' ? [col, col, col] : col; for (const [p, cc, w] of [[a, ca[0], wa], [b, ca[1], wb], [c, ca[2], wc]]) m.v.push(p[0], p[1], p[2], nx, ny, nz, cc[0], cc[1], cc[2], w[0], w[1]); }
+function seaQuad(m, a, b, c, d, col, wa, wb, wc, wd) { if (typeof col[0] === 'number') { seaTri(m, a, b, c, col, wa, wb, wc); seaTri(m, a, c, d, col, wa, wc, wd); } else { seaTri(m, a, b, c, [col[0], col[1], col[2]], wa, wb, wc); seaTri(m, a, c, d, [col[0], col[2], col[2]], wa, wc, wd); } }
+/* a lofted body along +z (head at +z): rings of 10 around an ellipse; colF(s, ang, x, y) gives the colour (ang 0 = top) */
+function seaLoft(m, L, prof, colF, part) { const R = 10, rings = [];
+  for (const [s, w, h, yo] of prof) { const z = L * (.5 - s), ring = []; for (let i = 0; i < R; i++) { const a = i / R * 6.2832, x = Math.sin(a) * w * L, y = Math.cos(a) * h * L + (yo || 0) * L; ring.push([[x, y, z], colF(s, a, x, y), [s, part || 0]]); } rings.push(ring); }
+  for (let r = 0; r < rings.length - 1; r++) for (let i = 0; i < R; i++) { const A = rings[r][i], B = rings[r][(i + 1) % R], C = rings[r + 1][(i + 1) % R], D = rings[r + 1][i];
+    seaTri(m, A[0], B[0], C[0], [A[1], B[1], C[1]], A[2], B[2], C[2]); seaTri(m, A[0], C[0], D[0], [A[1], C[1], D[1]], A[2], C[2], D[2]); } return m; }
+function seaFin(m, pts, col, ws) { /* a flat fin from a polygon fan, double sided */ for (let i = 1; i < pts.length - 1; i++) { seaTri(m, pts[0], pts[i], pts[i + 1], col, ws[0], ws[i], ws[i + 1]); seaTri(m, pts[0], pts[i + 1], pts[i], col, ws[0], ws[i + 1], ws[i]); } }
+function seaMix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+function seaFish(kind) { const m = seaM();
+  if (kind === 'viejaF' || kind === 'viejaM') { const F = kind === 'viejaF';
+    seaLoft(m, 1, [[0, .02, .03], [.06, .1, .13, -.01], [.2, .15, .2], [.42, .15, .2], [.64, .11, .15], [.82, .055, .08], [.9, .035, .055]], (s, a, x, y) => {
+      const belly = Math.cos(a) < -.35; let c = F ? [.86, .14, .1] : [.42, .45, .44];
+      if (F && s < .38 && Math.cos(a) > -.2) c = seaMix(c, [.5, .5, .52], .85); if (F && s > .72 && s < .88) c = [.98, .78, .12]; if (!F && s > .28 && s < .4 && Math.abs(x) > .1) c = [.12, .12, .14];
+      if (belly) c = seaMix(c, F ? [.95, .5, .4] : [.7, .7, .66], .6); if (s < .07) c = F ? [.82, .3, .2] : [.36, .38, .37]; return c; }, 0);
+    const tail = F ? [.9, .2, .14] : [.35, .38, .38]; seaFin(m, [[0, 0, -.38], [0, .16, -.52], [0, .02, -.47], [0, -.14, -.52]], tail, [[.9, 2], [1, 2], [1, 2], [1, 2]]);
+    seaFin(m, [[0, .19, .2], [0, .26, .05], [0, .24, -.15], [0, .15, -.28]], F ? [.8, .2, .15] : [.38, .4, .42], [[.3, 0], [.45, 0], [.65, 0], [.78, 0]]);
+    for (const sx of [-1, 1]) seaFin(m, [[sx * .14, -.03, .2], [sx * .26, -.06, .1], [sx * .2, -.08, .06]], F ? [.95, .55, .3] : [.5, .5, .5], [[.3, 1], [.4, 1], [.42, 1]]); }
+  else if (kind === 'bogue') { seaLoft(m, 1, [[0, .01, .02], [.06, .07, .08], [.25, .1, .11], [.55, .09, .1], [.8, .045, .05], [.9, .025, .03]], (s, a, x, y) => { const up = Math.cos(a); let c = up > .4 ? [.25, .42, .45] : up > -.3 ? [.78, .8, .8] : [.95, .95, .92]; const band = Math.abs(y - .02) < .012 || Math.abs(y + .03) < .01; if (band && up > -.3) c = [.85, .72, .32]; if (s < .06) c = [.5, .55, .55]; return c; }, 0);
+    seaFin(m, [[0, 0, -.38], [0, .12, -.53], [0, 0, -.46], [0, -.12, -.53]], [.6, .65, .62], [[.9, 2], [1, 2], [1, 2], [1, 2]]); }
+  else if (kind === 'barracuda') { seaLoft(m, 1, [[0, .005, .01], [.08, .035, .04], [.3, .05, .055], [.65, .045, .05], [.88, .022, .026], [.94, .015, .016]], (s, a, x, y) => { const up = Math.cos(a); let c = up > .35 ? [.32, .38, .4] : up > -.4 ? [.75, .78, .8] : [.92, .93, .92]; if (up > -.2 && Math.abs(((s * 18) % 1) - .5) < .07 && s > .2 && s < .8) c = seaMix(c, [.2, .22, .25], .7); return c; }, 0);
+    seaFin(m, [[0, 0, -.42], [0, .08, -.52], [0, 0, -.48], [0, -.08, -.52]], [.4, .45, .45], [[.95, 2], [1, 2], [1, 2], [1, 2]]); }
+  else if (kind === 'moray') { seaLoft(m, 1, [[0, .01, .015], [.03, .035, .045], [.1, .042, .05], [.5, .04, .046], [.85, .03, .04], [1, .004, .02]], (s, a, x, y) => { const sp = sea119Hash(s * 40, a * 3, 77) > .72; let c = seaMix([.32, .24, .14], [.5, .4, .22], sea119Hash(s * 9, a, 7)); if (sp) c = [.05, .04, .03]; if (Math.cos(a) < -.4) c = seaMix(c, [.6, .55, .38], .4); return c; }, 0); }
+  else if (kind === 'dolphin') { seaLoft(m, 1, [[0, .006, .008], [.05, .03, .028, -.005], [.12, .06, .06], [.4, .1, .11], [.7, .07, .07], [.9, .025, .025], [.95, .015, .015]], (s, a) => { const up = Math.cos(a); return up > .1 ? [.42, .46, .5] : up > -.45 ? [.6, .64, .66] : [.86, .88, .88]; }, 0);
+    seaFin(m, [[0, .1, .05], [0, .22, -.1], [0, .1, -.18]], [.4, .44, .48], [[.4, 0], [.55, 0], [.6, 0]]); seaFin(m, [[0, 0, -.44], [.13, 0, -.53], [0, 0, -.48], [-.13, 0, -.53]].map(p => [p[0], p[1], p[2]]), [.4, .44, .48], [[.95, 2], [1, 2], [1, 2], [1, 2]]);
+    for (const sx of [-1, 1]) seaFin(m, [[sx * .06, -.04, .2], [sx * .17, -.08, .1], [sx * .06, -.05, .12]], [.45, .48, .5], [[.2, 1], [.3, 1], [.3, 1]]); }
+  return m; }
+function seaTurtle() { const m = seaM(); const shell = (s, a, x, y) => { const up = Math.cos(a); if (up < -.2) return [.86, .8, .5]; const sc = (Math.abs(((s * 4.2) % 1) - .5) < .06 || Math.abs(((a * 2.4) % 1) - .5) < .05) ? .55 : 1; return seaMix([.36, .3, .16], [.5, .42, .22], sea119Hash(s * 6, a * 2, 3)).map(v => v * sc + (1 - sc) * .2); };
+  seaLoft(m, 1, [[0, .05, .02, -.02], [.06, .2, .07], [.3, .3, .14], [.6, .28, .12], [.85, .17, .06], [.95, .05, .02]], shell, 0);
+  seaLoft(m, .4, [[0, .04, .05], [.3, .1, .1], [.7, .09, .09], [1, .08, .07]].map(([s, w, h]) => [s, w, h, 0]), (s, a) => (sea119Hash(s * 9, a * 5, 9) > .6 ? [.3, .26, .14] : [.62, .55, .32]), 0);
+  for (const v of m.v.length ? [] : []) v; /* (head is offset below) */
+  const head = m.v.length; /* shift the last loft (the head) forward */ for (let i = m.v.length - 10 * 6 * 11 * 3; i < m.v.length; i += 11) { if (i < 0) continue; m.v[i + 2] += .52; m.v[i + 1] -= .01; }
+  const fcol = [.42, .36, .2], fedge = [.85, .8, .6];
+  for (const sx of [-1, 1]) { seaFin(m, [[sx * .22, 0, .22], [sx * .7, -.03, .08], [sx * .78, -.04, -.08], [sx * .25, 0, .08]], [fcol, fedge, fedge, fcol].length ? fcol : fcol, [[.25, 1], [.3, 1], [.35, 1], [.3, 1]]);
+    seaFin(m, [[sx * .18, -.01, -.3], [sx * .36, -.02, -.42], [sx * .2, -.01, -.44]], fcol, [[.8, 3], [.9, 3], [.9, 3]]); } return m; }
+function seaRay(kind) { const m = seaM(), N = 12; /* a disc, thicker in the middle; 'sting' grey-brown, 'angel' the angel shark */
+  const ang = kind === 'angel'; const W = ang ? .3 : .5, Lz = ang ? .55 : .5;
+  const half = z => ang ? (z > .15 ? W * (1 - (z - .15) * .9) : z > -.35 ? W * (1 - Math.abs(z - .15) * .3) : W * .32 * (1 - (-.35 - z) * .6)) : W * (1 - Math.abs(z) * .85);
+  const P = (u, v, top) => { const x = (u - .5) * 2, z = (v - .5) * 2, hw = Math.max(.02, half(z)); const xx = x * hw, th = Math.max(0, (1 - x * x)) * (1 - z * z * .7) * (ang ? .055 : .04) * (top ? 1 : -.45); return [xx, th, z * Lz]; };
+  const col = (p, top) => { if (!top) return [.9, .88, .84]; if (ang) { const n1 = sea119Hash(p[0] * 30, p[2] * 30, 11), n2 = sea119Hash(p[0] * 9, p[2] * 9, 13); let c = seaMix([.64, .52, .34], [.5, .39, .24], n2); if (n1 > .83) c = seaMix(c, [.86, .78, .62], .8); if (n1 < .14) c = seaMix(c, [.3, .22, .13], .8); return c; } return seaMix([.36, .33, .3], [.45, .41, .36], sea119Hash(p[0] * 8, p[2] * 8, 21)); };
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const u0 = i / N, u1 = (i + 1) / N, v0 = j / N, v1 = (j + 1) / N; for (const top of [true, false]) { const a = P(u0, v0, top), b = P(u1, v0, top), c = P(u1, v1, top), d = P(u0, v1, top); const wa = [1 - v0, 0], wb = [1 - v0, 0], wc = [1 - v1, 0], wd = [1 - v1, 0];
+    if (top) { seaTri(m, a, d, c, [col(a, 1), col(d, 1), col(c, 1)], wa, wd, wc); seaTri(m, a, c, b, [col(a, 1), col(c, 1), col(b, 1)], wa, wc, wb); } else { seaTri(m, a, b, c, col(a, 0), wa, wb, wc); seaTri(m, a, c, d, col(a, 0), wa, wc, wd); } } }
+  for (let i = 0; i < m.v.length; i += 11) { m.v[i + 10] = 10 + Math.min(1, Math.abs(m.v[i]) / W); }
+  if (ang) { seaFin(m, [[0, .04, -.5], [0, .11, -.66], [0, .03, -.72]], [.55, .44, .28], [[.9, 2], [1, 2], [1, 2]]); seaFin(m, [[0, 0, -.74], [.09, .01, -.86], [0, 0, -.82], [-.09, .01, -.86]], [.5, .4, .26], [[1, 2], [1, 2], [1, 2], [1, 2]]);
+    for (const sx of [-1, 1]) { seaTri(m, [sx * .05, .058, .34], [sx * .075, .058, .31], [sx * .05, .066, .3], [.06, .05, .04], [0, 0], [0, 0], [0, 0]); seaTri(m, [sx * .05, .058, .34], [sx * .05, .066, .3], [sx * .075, .058, .31], [.06, .05, .04], [0, 0], [0, 0], [0, 0]); } }
+  else { seaFin(m, [[0, .01, -.5], [.012, .01, -1.15], [-.012, .01, -1.15]], [.3, .28, .25], [[1, 0], [1, 0], [1, 0]]); }
+  return m; }
+function seaUrchin() { const m = seaM(); seaLoft(m, .09, [[0, .001, .001], [.15, .3, .3], [.5, .5, .42], [.85, .3, .3], [1, .001, .001]], () => [.05, .05, .07], 0); for (let i = 0; i < m.v.length; i += 11) { const z = m.v[i + 2]; m.v[i + 2] = 0; m.v[i + 1] = z + .03; }
+  for (let i = 0; i < 26; i++) { const a = i * 2.39996, el = .25 + (i % 7) / 7 * 1.2, L = .17 + (i % 3) * .04, dx = Math.cos(a) * Math.cos(el), dy = Math.sin(el), dz = Math.sin(a) * Math.cos(el); const b = [dx * .04, .03 + dy * .035, dz * .04], t = [b[0] + dx * L, b[1] + dy * L, b[2] + dz * L], s = [-dz * .005, 0, dx * .005];
+    seaTri(m, [b[0] + s[0], b[1], b[2] + s[2]], [b[0] - s[0], b[1], b[2] - s[2]], t, [[.05, .05, .07], [.05, .05, .07], [.12, .1, .16]], [0, 3], [0, 3], [1, 3]); seaTri(m, [b[0] - s[0], b[1], b[2] - s[2]], [b[0] + s[0], b[1], b[2] + s[2]], t, [.05, .05, .07], [0, 3], [0, 3], [1, 3]); }
+  for (let i = 0; i < 5; i++) { const a = i * 1.2566; seaTri(m, [Math.cos(a) * .035, .07, Math.sin(a) * .035], [Math.cos(a + .2) * .03, .072, Math.sin(a + .2) * .03], [Math.cos(a) * .02, .078, Math.sin(a) * .02], [.2, .45, .9], [0, 0], [0, 0], [0, 0]); } return m; }
+function seaStar() { const m = seaM(); const c0 = [.78, .2, .1], c1 = [.62, .14, .08]; for (let k = 0; k < 5; k++) { const a = k * 1.2566, b = a + .628; const tip = [Math.cos(a) * .12, .008, Math.sin(a) * .12], l = [Math.cos(a - .5) * .03, .015, Math.sin(a - .5) * .03], r = [Math.cos(a + .5) * .03, .015, Math.sin(a + .5) * .03];
+    seaTri(m, [0, .025, 0], l, tip, [c0, c1, c1], [0, 0], [.5, 0], [1, 0]); seaTri(m, [0, .025, 0], tip, r, [c0, c1, c1], [0, 0], [1, 0], [.5, 0]); } return m; }
+function seaOctopus() { const m = seaM(); const mc = (s, a) => seaMix([.55, .25, .16], [.7, .42, .28], sea119Hash(s * 8, a * 3, 31)); seaLoft(m, .22, [[0, .01, .01], [.2, .3, .3], [.55, .38, .32], [.85, .28, .22], [1, .1, .1]], mc, 0);
+  for (let i = 0; i < m.v.length; i += 11) { const z = m.v[i + 2]; m.v[i + 2] = -m.v[i + 1] * .6; m.v[i + 1] = z * .9 + .09; }
+  for (let k = 0; k < 8; k++) { const a = k * .785 + .2; const prof = [[0, .055, .055], [.4, .035, .035], [.8, .015, .015], [1, .003, .003]]; const arm = seaM(); seaLoft(arm, .32, prof.map(p => [p[0], p[1], p[2], 0]), (s, b) => Math.cos(b) < -.3 ? [.85, .7, .6] : mc(s, b), 1);
+    for (let i = 0; i < arm.v.length; i += 11) { const x = arm.v[i], y = arm.v[i + 1], z = -arm.v[i + 2] + .16; const ca = Math.cos(a), sa = Math.sin(a); m.v.push(ca * z - sa * x, y + .02 - z * .12, sa * z + ca * x, arm.v[i + 3], arm.v[i + 4], arm.v[i + 5], arm.v[i + 6], arm.v[i + 7], arm.v[i + 8], arm.v[i + 9], 1); } } return m; }
+function seaSeal() { const m = seaM(); seaLoft(m, 1, [[0, .02, .02], [.06, .06, .06, .02], [.14, .08, .08, .01], [.3, .14, .13], [.6, .15, .12], [.85, .08, .06], [.95, .04, .02]], (s, a, x, y) => { const up = Math.cos(a); if (up < -.5 && s > .3 && s < .65) return [.85, .82, .74]; return seaMix([.15, .13, .12], [.3, .26, .22], sea119Hash(s * 10, a * 2, 41) * .7); }, 0);
+  for (const sx of [-1, 1]) { seaFin(m, [[sx * .12, -.08, .2], [sx * .26, -.12, .12], [sx * .14, -.11, .08]], [.14, .12, .11], [[.3, 1], [.35, 1], [.35, 1]]); seaFin(m, [[sx * .02, -.02, -.44], [sx * .14, -.02, -.58], [sx * .04, -.02, -.56]], [.14, .12, .11], [[.95, 2], [1, 2], [1, 2]]); }
+  for (const sx of [-1, 1]) seaTri(m, [sx * .035, .045, .49], [sx * .05, .03, .48], [sx * .03, .03, .5], [.02, .02, .02], [0, 0], [0, 0], [0, 0]); return m; }
+function seaCrab() { const m = seaM(); const c = [.72, .16, .08], d = [.45, .1, .05]; seaLoft(m, .09, [[0, .3, .08], [.2, .5, .18], [.8, .5, .18], [1, .3, .08]].map(p => [p[0], p[1], p[2], 0]), (s, a) => Math.cos(a) > 0 ? c : d, 0); for (let i = 0; i < m.v.length; i += 11) m.v[i + 1] += .02;
+  for (const sx of [-1, 1]) for (let k = 0; k < 4; k++) { const z = .03 - k * .02; seaTri(m, [sx * .035, .02, z], [sx * .09, .03, z - .01], [sx * .1, 0, z - .02], d, [0, 1], [.5, 1], [1, 1]); }
+  for (const sx of [-1, 1]) seaTri(m, [sx * .03, .025, .04], [sx * .05, .035, .085], [sx * .015, .03, .08], c, [0, 1], [1, 1], [1, 1]); return m; }
+function seaStone() { const m = seaM(); seaLoft(m, 1, [[0, .2, .16, -.02], [.2, .46, .38], [.55, .5, .42, .02], [.85, .42, .34], [1, .18, .14]], (sv, a) => seaMix([.2, .19, .19], [.36, .34, .32], sea119Hash(sv * 7, a * 3, 81)), 0);
+  for (let i = 0; i < m.v.length; i += 11) { const x = m.v[i], y = m.v[i + 1], z = m.v[i + 2]; m.v[i] = x * .9 + Math.sin(z * 9 + y * 7) * .03; m.v[i + 1] = y * .75 + .16; m.v[i + 2] = z * .8; } return m; }
+function seaLimpet() { const m = seaM(); seaLoft(m, .05, [[0, .001, .001], [.45, .25, .18], [1, .6, .5]], (s, a) => (Math.abs(((a * 3) % 1) - .5) < .12 ? [.48, .44, .36] : [.68, .64, .55]), 0); for (let i = 0; i < m.v.length; i += 11) { const z = m.v[i + 2]; m.v[i + 2] = m.v[i + 1]; m.v[i + 1] = .025 - z; } return m; }
+/* plants: w.x = height fraction (the sway grows with it), w.y = 5 */
+function seaBlades(m, n, H, col, tipCol, width, seed, spread) { for (let i = 0; i < n; i++) { const a = (i / n) * 6.2832 + sea119Hash(seed, i, 51) * 1.2, h = H * (.6 + .5 * sea119Hash(i, seed, 52)), bx = Math.cos(a) * spread, bz = Math.sin(a) * spread, lean = .15 + .2 * sea119Hash(i, seed, 53), tx = Math.cos(a) * lean * h, tz = Math.sin(a) * lean * h; const w = width, px = -Math.sin(a) * w, pz = Math.cos(a) * w; const segs = 4;
+    for (let s = 0; s < segs; s++) { const t0 = s / segs, t1 = (s + 1) / segs, y0 = h * t0, y1 = h * t1, x0 = bx + tx * t0 * t0, x1 = bx + tx * t1 * t1, z0 = bz + tz * t0 * t0, z1 = bz + tz * t1 * t1, w0 = 1 - t0 * .55, w1 = 1 - t1 * .55; const c0 = seaMix(col, tipCol, t0), c1 = seaMix(col, tipCol, t1);
+      seaQuad(m, [x0 - px * w0, y0, z0 - pz * w0], [x0 + px * w0, y0, z0 + pz * w0], [x1 + px * w1, y1, z1 + pz * w1], [x1 - px * w1, y1, z1 - pz * w1], [c0, c0, c1].concat([]).slice(0, 3), [t0, 5], [t0, 5], [t1, 5], [t1, 5]); } } return m; }
+function seaPlant(kind) { const m = seaM();
+  if (kind === 'seagrass') { seaBlades(m, 9, .55, [.16, .32, .1], [.42, .55, .2], .012, 1, .03); seaBlades(m, 5, .38, [.2, .36, .12], [.55, .58, .3], .011, 2, .05); }
+  else if (kind === 'cystoseira') { for (let b = 0; b < 7; b++) seaBlades(m, 3, .32, [.28, .25, .08], [.45, .4, .12], .018, b * 7, .04 + b * .01); for (let i = 0; i < m.v.length; i += 11) { if (m.v[i + 9] > .7) { m.v[i + 6] = .3; m.v[i + 7] = .5; m.v[i + 8] = .55; } } }
+  else if (kind === 'asparagopsis') { seaBlades(m, 18, .16, [.62, .22, .3], [.95, .55, .62], .006, 3, .015); }
+  else if (kind === 'padina') { for (let f = 0; f < 4; f++) { const a = f * 1.6 + .3, ca = Math.cos(a), sa = Math.sin(a); for (let r = 0; r < 4; r++) { const r0 = r * .025, r1 = (r + 1) * .025; const band = r % 2 ? [.72, .58, .38] : [.88, .84, .72];
+      for (let k = 0; k < 5; k++) { const t0 = -.7 + k * .28, t1 = t0 + .28; const P = (rr, t) => [ca * rr * Math.cos(t) * 1.4 - sa * rr * Math.sin(t) * 1.4, rr * 1.6 + .01, sa * rr * Math.cos(t) * 1.4 + ca * rr * Math.sin(t) * 1.4]; seaQuad(m, P(r0, t0), P(r1, t0), P(r1, t1), P(r0, t1), band, [r0 * 6, 5], [r1 * 6, 5], [r1 * 6, 5], [r0 * 6, 5]); seaQuad(m, P(r0, t0), P(r0, t1), P(r1, t1), P(r1, t0), band, [r0 * 6, 5], [r0 * 6, 5], [r1 * 6, 5], [r1 * 6, 5]); } } } }
+  else if (kind === 'caulerpa') { for (let f = 0; f < 6; f++) { const a = f * 1.05, ca = Math.cos(a), sa = Math.sin(a); for (let s = 0; s < 3; s++) { const y0 = s * .045, y1 = (s + 1) * .045, w = .018; const c = [.25 + s * .05, .6, .18]; seaQuad(m, [ca * .02 - sa * w, y0, sa * .02 + ca * w], [ca * .02 + sa * w, y0, sa * .02 - ca * w], [ca * .05 + sa * w, y1, sa * .05 - ca * w], [ca * .05 - sa * w, y1, sa * .05 + ca * w], c, [y0 * 6, 5], [y0 * 6, 5], [y1 * 6, 5], [y1 * 6, 5]); } } }
+  return m; }
+/* kinds for the shader: 0 fish (sideways body wave), 1 eel, 2 turtle, 3 ray (margin ripple), 5 plant, 6 still, 7 seal, 8 octopus, 9 dolphin (up-and-down) */
+const SEA119K = { viejaF: [0, 'fish'], viejaM: [0, 'fish'], bogue: [0, 'fish'], barracuda: [0, 'fish'], moray: [1], turtle: [2], sting: [3], angel: [3], urchin: [6], star: [6], crab: [6], limpet: [6], octopus: [8], seal: [7], dolphin: [9],
+  stone: [6], seagrass: [5], cystoseira: [5], asparagopsis: [5], padina: [5], caulerpa: [5] };
+function sea119Mesh(name) { let M = SEA119.mesh[name]; if (M) return M;
+  const m = name === 'stone' ? seaStone() : name === 'turtle' ? seaTurtle() : name === 'sting' || name === 'angel' ? seaRay(name) : name === 'urchin' ? seaUrchin() : name === 'star' ? seaStar() : name === 'octopus' ? seaOctopus() : name === 'seal' ? seaSeal() : name === 'crab' ? seaCrab() : name === 'limpet' ? seaLimpet() : SEA119K[name] && SEA119K[name][0] === 5 ? seaPlant(name) : seaFish(name);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(m.v), gl.STATIC_DRAW); M = SEA119.mesh[name] = { buf, n: m.v.length / 11 }; return M; }
+
+/* ---------- 2. the shader ---------- */
+function sea119Prog() { if (SEA119.prog) return SEA119.prog;
+  const vs = `attribute vec3 aP,aN,aC;attribute vec2 aW;attribute vec4 iP,iA,iK;uniform mat4 uVP;uniform float uT,uInk;varying vec3 vC,vW,vN;varying float vK;
+  void main(){vec3 p=aP;float k=iK.x,s=aW.x,part=aW.y,ph=iA.y,f=iA.z,am=iA.w;float T=uT*6.2832;
+   if(k<.5){float env=.02+.04*s+.16*s*s;if(part>1.5&&part<2.5)env+=.06;p.x+=am*env*sin(6.2832*(s-f*uT)+ph);}
+   else if(k<1.5){p.x+=am*(.05+.1*s)*sin(6.2832*(s/.55-f*uT)+ph);p.y+=am*.02*sin(6.2832*(s/.7-f*uT)+ph+1.);}
+   else if(k<2.5){if(part>.5&&part<1.5){float fl=sin(T*f+ph);p.y+=fl*abs(p.x)*.9*am;p.z+=cos(T*f+ph)*abs(p.x)*.28*am;}else if(part>2.5){p.y+=sin(T*f+ph+1.)*.06*am;}}
+   else if(k<3.5){float mx=part>9.5?part-10.:0.;p.y+=am*pow(mx,1.3)*.12*sin(6.2832*(s*1.25-f*uT)+ph);if(part>1.5&&part<2.5)p.x+=am*.05*sin(T*f*.5+ph);}
+   else if(k<5.5){float h=s*s;vec2 d=vec2(cos(iK.y),sin(iK.y));float sw=sin(T*f+ph+dot(iP.xz,vec2(.31,.23)))*am*h;float cr=sin(T*f*1.7+ph*1.3)*am*.35*h;p.xz+=d*sw+vec2(-d.y,d.x)*cr;}
+   else if(k<6.5){if(part>2.5)p.xz+=vec2(sin(T*.4+ph+p.y*20.),cos(T*.35+ph))*.006*s;}
+   else if(k<7.5){p.y+=am*(.02+.05*s*s)*sin(6.2832*(s*.8-f*uT)+ph);if(part>.5&&part<1.5)p.y+=sin(T*f+ph)*.04*am;if(part>1.5)p.x+=am*.05*sin(T*f+ph);}
+   else if(k<8.5){if(part>.5){float r=length(p.xz);p.y+=sin(r*14.-T*f+ph+atan(p.z,p.x)*2.)*.03*am*r*4.;p.xz*=1.+.12*sin(T*f*.5+ph)*am;}}
+   else{p.y+=am*(.01+.05*s*s)*sin(6.2832*(s-f*uT)+ph);}
+   vec3 n=aN;if(uInk>.5)p+=n*(.012/max(iA.x,.05))*(1.+.5*step(4.5,k)*step(k,5.5));
+   float sc=iA.x,cy=cos(iP.w),sy=sin(iP.w),cp=cos(iK.z),sp=sin(iK.z);
+   if(k<4.5||k>5.5){p=vec3(p.x,p.y*cp+p.z*sp,-p.y*sp+p.z*cp);n=vec3(n.x,n.y*cp+n.z*sp,-n.y*sp+n.z*cp);}
+   vec3 w=vec3(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy)*sc+iP.xyz;vN=vec3(n.x*cy+n.z*sy,n.y,-n.x*sy+n.z*cy);vW=w;vC=aC*mix(1.,.82+.36*fract(iK.w*7.13),step(.001,iK.w));vK=k;gl_Position=uVP*vec4(w,1.);}`;
+  const fs = `precision mediump float;varying vec3 vC,vW,vN;varying float vK;uniform vec3 uCam,uSun,uSunC,uSky,uFogC,uUFog;uniform highp float uT,uInk;uniform float uSea,uDay,uFn,uFf;
+  void main(){vec3 c;vec3 n=normalize(vN);vec3 V=normalize(uCam-vW);if(dot(n,V)<0.)n=-n;
+   if(uInk>.5){c=vec3(.04,.035,.03);}else{float di=max(dot(n,uSun),0.);c=vC*(uSky*(.42+.25*n.y)+uSunC*di*.75);c+=vC*uSunC*pow(max(dot(reflect(-uSun,n),V),0.),24.)*.15;}
+   float dw=uSea-vW.y;
+   if(dw>0.){vec2 q=vW.xz*1.25;float t=uT*.7;float c1=abs(sin(q.x+sin(q.y*1.31+t)*1.3+t*.8)),c2=abs(sin(q.y*1.13+sin(q.x*1.71-t*1.1)*1.2-t*.6));float ca=pow(1.-min(c1,c2),7.)*uDay*exp(-dw*.11)*max(n.y,0.);
+    if(uInk<.5)c*=1.+ca*1.1;c*=exp(-vec3(.25,.05,.03)*dw*.5)*exp(-dw*.085);
+    if(uCam.y>uSea){vec3 d=vW-uCam;float te=(uSea-uCam.y)/d.y;vec3 e=uCam+d*clamp(te,0.,1.);float path=length(vW-e);c=mix(c,mix(uUFog,vec3(.1,.42,.5),.45)*(.6+.4*uDay),1.-exp(-path*(uInk>.5?.45:.12)));}
+    else{float path=length(vW-uCam);float f=clamp((path-uFn)/(uFf-uFn),0.,1.);if(uInk>.5)f=max(f,1.-exp(-path*.12));c=mix(c,uUFog,f*f*(3.-2.*f));}}
+   else{float d=length(vW-uCam);float f=clamp((d-60.)/120.,0.,1.);c=mix(c,uFogC,f);}
+   gl_FragColor=vec4(c,1.);}`;
+  SEA119.prog = mkProg(vs, fs); return SEA119.prog; }
+
+/* ---------- 3. who lives where ---------- */
+function sea119Era() { try { if (heir119()) return 2; const A = colonyAnchors119(); return A.length >= 3 ? 1 : 0; } catch (_) { return 0; } }
+function sea119Build() {
+  if (!G119.A) return false; const r = rng90(SEED * 13 + 1192), groups = [], plants = [], gath = [];
+  const cells = { reef: [], sand: [], grass: [], deep: [], shoreRock: [], beach: [] };
+  for (let z = 3; z < SZ - 3; z += 2) for (let x = 3; x < SX - 3; x += 2) { const h = terrainHeights[x + z * SX], g = g119At(x, z); if (!g) continue; const depth = SEA - h;
+    if (h < SEA) { if (g.rock > .5 && depth >= 1 && depth <= 10) cells.reef.push([x, z, depth]); else if (g.grass > .5) cells.grass.push([x, z, depth]); else if (depth >= 2 && depth <= 11) cells.sand.push([x, z, depth]); if (depth >= 9) cells.deep.push([x, z, depth]); }
+    else if (h <= SEA + 2) { let nearW = false; for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]]) if (terrainHeights[(x + dx) + (z + dz) * SX] < SEA) nearW = true; if (!nearW) continue;
+      if (g.rock > .3 || g.pebble > .3 || g.lava > .3) cells.shoreRock.push([x, z]); else if (g.black > .4 || g.gold > .4) cells.beach.push([x, z]); } }
+  const pickSpaced = (L, n, min) => { const out = []; const idx = L.map((_, i) => i).sort(() => r() - .5); for (const i of idx) { if (out.length >= n) break; const c = L[i]; if (out.some(o => Math.hypot(o[0] - c[0], o[1] - c[1]) < min)) continue; out.push(c); } return out; };
+  const at = (x, z, lift) => [x, sea119Bed(x, z) + (lift || 0), z];
+  /* reefs */
+  for (const [x, z, d] of pickSpaced(cells.reef, 16, 11)) { const site = { x, z };
+    const nf = 3 + Math.floor(r() * 4); groups.push({ type: 'vieja', home: [x + .5, z + .5], n: nf, list: [] });
+    if (r() < .75) groups.push({ type: 'moray', home: [x + .5 + (r() - .5) * 3, z + .5 + (r() - .5) * 3] });
+    if (r() < .5) groups.push({ type: 'octopus', home: [x + .5 + (r() - .5) * 4, z + .5 + (r() - .5) * 4] });
+    const nu = 5 + Math.floor(r() * 9); for (let i = 0; i < nu; i++) { const ux = x + .5 + (r() - .5) * 5, uz = z + .5 + (r() - .5) * 5; if (terrainHeights[Math.floor(ux) + Math.floor(uz) * SX] >= SEA) continue; groups.push({ type: 'urchin', home: [ux, uz], yaw: r() * 6.28 }); }
+    for (let i = 0; i < 3; i++) { const ux = x + .5 + (r() - .5) * 6, uz = z + .5 + (r() - .5) * 6; if (terrainHeights[Math.floor(ux) + Math.floor(uz) * SX] >= SEA) continue; groups.push({ type: 'star', home: [ux, uz], yaw: r() * 6.28 }); }
+    const shallow = d <= 4; for (let i = 0; i < 26; i++) { const px = x + .5 + (r() - .5) * 8, pz = z + .5 + (r() - .5) * 8, hh = terrainHeights[Math.floor(px) + Math.floor(pz) * SX]; if (hh >= SEA) continue; const dd = SEA - hh, gg = g119At(px, pz); if (!gg || gg.rock < .3) continue;
+      const kind = dd <= 3.5 && r() < .55 ? 'cystoseira' : r() < .45 ? 'asparagopsis' : 'padina'; plants.push({ kind, x: px, z: pz, y: sea119Bed(px, pz), s: .8 + r() * .7, yaw: r() * 6.28 }); } }
+  /* sand */
+  for (const [x, z] of pickSpaced(cells.sand, 4, 30)) groups.push({ type: 'angel', home: [x + .5, z + .5], yaw: r() * 6.28 });
+  for (const [x, z] of pickSpaced(cells.sand, 5, 22)) groups.push({ type: 'sting', home: [x + .5, z + .5] });
+  /* seagrass */
+  SEA119.grassCells = cells.grass; for (const [x, z] of pickSpaced(cells.grass, 3, 26)) groups.push({ type: 'turtle', home: [x + .5, z + .5] });
+  for (const [x, z] of pickSpaced(cells.grass, 40, 6)) for (let i = 0; i < 4; i++) plants.push({ kind: 'caulerpa', x: x + .5 + (r() - .5) * 3, z: z + .5 + (r() - .5) * 3, s: .9 + r() * .5, yaw: r() * 6.28, y: 0 });
+  /* schools and pods */
+  for (const [x, z] of pickSpaced(cells.reef.concat(cells.sand), 3, 30)) groups.push({ type: 'school', fish: 'bogue', home: [x + .5, z + .5], n: 22 + Math.floor(r() * 10) });
+  for (const [x, z] of pickSpaced(cells.deep, 1, 40)) groups.push({ type: 'school', fish: 'barracuda', home: [x + .5, z + .5], n: 12 });
+  if (cells.deep.length) { const c = cells.deep[Math.floor(r() * cells.deep.length)]; groups.push({ type: 'dolphins', home: [c[0] + .5, c[1] + .5], n: 5 }); }
+  /* shore */
+  for (const [x, z] of pickSpaced(cells.shoreRock, 26, 5)) groups.push({ type: 'crab', home: [x + .5, z + .5] });
+  for (const [x, z] of pickSpaced(cells.shoreRock, 34, 4)) { const kind = r() < .65 ? 'limpet' : 'winkle'; gath.push({ id: 'sea:' + kind + ':' + x + ':' + z, kind, x: x + .5, z: z + .5, s: 1 }); }
+  for (const [x, z] of pickSpaced(cells.shoreRock, 10, 14)) gath.push({ id: 'sea:pool:' + x + ':' + z, kind: 'pool', x: x + .5, z: z + .5, s: 1 });
+  /* the seal beach: a quiet stretch, away from the village */
+  const I = isl119(); let sb = null, best = -1; for (const c of cells.beach) { let far = 1e9; try { for (const a of colonyAnchors119()) far = Math.min(far, Math.hypot(a[0] - c[0], a[1] - c[1])); } catch (_) {} far = Math.min(far, Math.hypot(spawnPt.x - c[0], spawnPt.z - c[1])); const sc = far + r() * 6; if (sc > best) { best = sc; sb = c; } }
+  if (sb) groups.push({ type: 'seals', home: [sb[0] + .5, sb[1] + .5], n: 8 });
+  SEA119.groups = groups; SEA119.plants = plants; SEA119.gath = gath; sea119Spawn(); sea119Gather(); sea119Walls(); return true; }
+
+
+/* ---------- the heir's fields: dry-stone walls round every field, and half-moon walls (zocos) sheltering each vine in its pit of black picón,
+   as at La Geria; built from basalt cleared off the fields ---------- */
+function sea119Walls() { const out = []; let C = null; try { C = heir119() ? cropPlan119() : null; } catch (_) {} if (!C || !C.length) { SEA119.walls = out; return; }
+  const left = C.slice(), groups = []; while (left.length) { const g = [left.pop()]; for (let i = 0; i < g.length; i++) for (let j = left.length - 1; j >= 0; j--) if (left[j].kind === g[i].kind && Math.hypot(left[j].x - g[i].x, left[j].z - g[i].z) < 2.8) g.push(left.splice(j, 1)[0]); groups.push(g); }
+  let cx = 0, cz = 0; try { const A = colonyAnchors119(); for (const a of A) { cx += a[0]; cz += a[1]; } cx /= Math.max(1, A.length); cz /= Math.max(1, A.length); } catch (_) {}
+  const r = rng90(SEED * 3 + 1193);
+  for (const g of groups) { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const c of g) { x0 = Math.min(x0, c.x); x1 = Math.max(x1, c.x); z0 = Math.min(z0, c.z); z1 = Math.max(z1, c.z); } const pad = g[0].kind === 'olive' ? 2.4 : 1.1; x0 -= pad; x1 += pad; z0 -= pad; z1 += pad;
+    const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, gateSide = Math.abs(cx - mx) > Math.abs(cz - mz) ? (cx > mx ? 1 : 3) : (cz > mz ? 2 : 0);
+    const edges = [[x0, z0, x1, z0], [x1, z0, x1, z1], [x1, z1, x0, z1], [x0, z1, x0, z0]];
+    edges.forEach(([ax, az, bx, bz], k) => { const L = Math.hypot(bx - ax, bz - az), n = Math.max(2, Math.round(L / .36)); for (let i = 0; i <= n; i++) { const u = i / n; if (k === gateSide && Math.abs(u - .5) * L < .85) continue; const x = ax + (bx - ax) * u, z = az + (bz - az) * u; const y = sea119Bed(x, z);
+        for (let row = 0; row < 3; row++) out.push([x + (r() - .5) * .08, y + row * .26 - .05, z + (r() - .5) * .08, r() * 6.28, .32 + r() * .1 - row * .03]); } });
+    if (g[0].kind === 'vine') for (const c of g) { const base = Math.atan2(-.7071, .7071); for (let i = 0; i < 9; i++) { const a = base - 1.2 + i * .3, x = c.x + Math.sin(a) * .72, z = c.z + Math.cos(a) * .72, y = sea119Bed(x, z); for (let row = 0; row < 2; row++) out.push([x, y + row * .22 - .06, z, r() * 6.28, .24 + r() * .06]); } } }
+  SEA119.walls = out; }
+
+/* animals: each a little agent */
+function sea119Agent(type, x, y, z, o) { return Object.assign({ type, x, y, z, yaw: Math.random() * 6.28, pitch: 0, sp: 0, vx: 0, vy: 0, vz: 0, ph: Math.random() * 6.28, f: 1, am: 1, st: 'idle', t: Math.random() * 5, tint: Math.random() }, o || {}); }
+function sea119Spawn() { const A = []; const era = sea119Era(); SEA119.sealsEra = era;
+  for (const g of SEA119.groups) { const [hx, hz] = g.home, bed = sea119Bed(hx, hz);
+    if (g.type === 'vieja') for (let i = 0; i < g.n; i++) A.push(sea119Agent(Math.random() < .35 ? 'viejaM' : 'viejaF', hx + (Math.random() - .5) * 3, bed + .4 + Math.random() * .8, hz + (Math.random() - .5) * 3, { home: g.home, scale: .26 + Math.random() * .16, f: 1.6 }));
+    else if (g.type === 'moray') A.push(sea119Agent('moray', hx, bed + .15, hz, { home: g.home, scale: .85 + Math.random() * .3, f: .7, am: .4, pitch: -.35 }));
+    else if (g.type === 'octopus') A.push(sea119Agent('octopus', hx, bed + .02, hz, { home: g.home, scale: .9 + Math.random() * .4, f: .5, am: .5 }));
+    else if (g.type === 'urchin') A.push(sea119Agent('urchin', hx, bed, hz, { scale: .9 + Math.random() * .4, still: 1, yaw: g.yaw }));
+    else if (g.type === 'star') A.push(sea119Agent('star', hx, bed + .005, hz, { scale: .9 + Math.random() * .4, still: 1, yaw: g.yaw }));
+    else if (g.type === 'angel') A.push(sea119Agent('angel', hx, bed + .02, hz, { home: g.home, scale: 1.25 + Math.random() * .3, f: .4, am: .15, yaw: g.yaw, st: 'rest' }));
+    else if (g.type === 'sting') A.push(sea119Agent('sting', hx, bed + .3, hz, { home: g.home, scale: .8 + Math.random() * .4, f: .55, am: 1 }));
+    else if (g.type === 'turtle') A.push(sea119Agent('turtle', hx, bed + .5, hz, { home: g.home, scale: .85 + Math.random() * .25, f: .45, am: 1, breathT: 40 + Math.random() * 60 }));
+    else if (g.type === 'school') { const school = { fish: g.fish, home: g.home, m: [] }; for (let i = 0; i < g.n; i++) { const a = sea119Agent(g.fish, hx + (Math.random() - .5) * 3, Math.min(SEA119S - .8, bed + 1.2 + Math.random() * 2), hz + (Math.random() - .5) * 3, { school, scale: g.fish === 'barracuda' ? .8 + Math.random() * .3 : .18 + Math.random() * .06, f: g.fish === 'barracuda' ? 1.3 : 3 }); school.m.push(a); A.push(a); } }
+    else if (g.type === 'dolphins') { const pod = { home: g.home, ang: Math.random() * 6.28, m: [] }; for (let i = 0; i < g.n; i++) { const a = sea119Agent('dolphin', hx + i * 1.5, SEA119S - 1.2, hz + (Math.random() - .5) * 3, { pod, scale: 2.2 + Math.random() * .5, f: 1.1, am: 1, k: i }); pod.m.push(a); A.push(a); } }
+    else if (g.type === 'crab') A.push(sea119Agent('crab', hx, sea119Bed(hx, hz), hz, { home: g.home, scale: .9 + Math.random() * .4, still: 1 }));
+    else if (g.type === 'seals') { const n = era === 0 ? g.n : era === 1 ? 3 : 0; for (let i = 0; i < n; i++) { const sx = hx + (Math.random() - .5) * 6, sz = hz + (Math.random() - .5) * 6; A.push(sea119Agent('seal', sx, sea119Bed(sx, sz), sz, { home: [sx, sz], scale: 2.2 + Math.random() * .4, f: .25, am: .4, st: 'haul' })); } } }
+  SEA119.agents = A; }
+
+/* ---------- 4. living: behaviour every frame (near the camera) ---------- */
+function sea119Inwater(x, y, z) { return y < SEA119S - .15 && y > sea119Bed(x, z) + .05; }
+function sea119Steer(a, tx, ty, tz, sp, dt, turn) { const dx = tx - a.x, dy = ty - a.y, dz = tz - a.z, l = Math.hypot(dx, dy, dz) || 1; const want = Math.atan2(dx, dz); let dd = want - a.yaw; while (dd > Math.PI) dd -= 6.2832; while (dd < -Math.PI) dd += 6.2832; a.yaw += Math.max(-turn * dt, Math.min(turn * dt, dd));
+  a.pitch += (Math.max(-.6, Math.min(.6, -Math.asin(Math.max(-1, Math.min(1, dy / l))))) - a.pitch) * Math.min(1, dt * 3); a.sp += (sp - a.sp) * Math.min(1, dt * 2.5);
+  a.x += Math.sin(a.yaw) * a.sp * dt * Math.cos(a.pitch); a.z += Math.cos(a.yaw) * a.sp * dt * Math.cos(a.pitch); a.y -= Math.sin(a.pitch) * a.sp * dt;
+  const bed = sea119Bed(a.x, a.z); if (a.y < bed + .2) a.y = bed + .2; if (a.y > SEA119S - .3 && a.type !== 'dolphin' && a.type !== 'turtle') a.y = SEA119S - .3; }
+function sea119Live(dt) {
+  if (dt > 0) { const mv = SEA119.pLast ? Math.hypot(P.x - SEA119.pLast[0], P.z - SEA119.pLast[1]) / dt : 0; SEA119.pSpd = (SEA119.pSpd || 0) + (Math.min(mv, 12) - (SEA119.pSpd || 0)) * Math.min(1, dt * 6); } SEA119.pLast = [P.x, P.z];
+  const A = SEA119.agents || [], px = P.x, py = P.y + .7, pz = P.z, swim = typeof SW119 !== 'undefined' && SW119.swim, inW = P.inWater, t = SEA119.time;
+  /* schools: separation, alignment, cohesion, a pull home, and a scatter from the swimmer */
+  const schools = new Set(); for (const a of A) if (a.school) schools.add(a.school);
+  for (const s of schools) { const M = s.m; let cx = 0, cy = 0, cz = 0; for (const a of M) { cx += a.x; cy += a.y; cz += a.z; } cx /= M.length; cy /= M.length; cz /= M.length; if (Math.hypot(cx - camEx, cz - camEz) > 70) continue;
+    const pd = Math.hypot(cx - px, cy - py, cz - pz), threat = (inW || swim) && pd < 7; if (!s.goal || Math.random() < dt * .08) s.goal = [s.home[0] + (Math.random() - .5) * 14, s.home[1] + (Math.random() - .5) * 14];
+    for (const a of M) { let fx = 0, fy = 0, fz = 0, ax = 0, ay = 0, az = 0, n = 0; for (const b of M) { if (b === a) continue; const dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z, d = Math.hypot(dx, dy, dz); if (d < 4 * a.scale + .3) { const w = 1 / Math.max(.05, d); fx += dx * w; fy += dy * w; fz += dz * w; } if (d < 2.5) { ax += Math.sin(b.yaw); az += Math.cos(b.yaw); n++; } }
+      let tx = a.x + (cx - a.x) * .3 + fx * .5 + (n ? ax / n : 0) * 1.6 + (s.goal[0] - cx) * .08, ty = a.y + (cy - a.y) * .3 + fy * .3, tz = a.z + (cz - a.z) * .3 + fz * .5 + (n ? az / n : 0) * 1.6 + (s.goal[1] - cz) * .08; let sp = s.fish === 'barracuda' ? .9 : 1.1, turn = 2.4;
+      if (threat) { const dx = a.x - px, dz = a.z - pz, d = Math.hypot(dx, dz) || 1; if (d < 6) { tx += dx / d * 5; tz += dz / d * 5; sp = s.fish === 'barracuda' ? 2.6 : 3.4; turn = 6; } }
+      if (!sea119Inwater(tx, ty, tz)) { tx = s.home[0]; tz = s.home[1]; ty = sea119Bed(tx, tz) + 1.5; }
+      sea119Steer(a, tx, ty, tz, sp, dt, turn); a.f = (s.fish === 'barracuda' ? .8 : 1.6) + a.sp * 1.4; } }
+  for (const a of A) { if (a.school) continue; const dC = Math.hypot(a.x - camEx, a.z - camEz); if (dC > 70 && a.type !== 'dolphin') continue; const dP = Math.hypot(a.x - px, a.y - py, a.z - pz); a.t += dt;
+    if (a.type === 'viejaF' || a.type === 'viejaM') { /* grazing parrotfish: drift between rocks, tip down to scrape algae, bolt from a swimmer */
+      if (!a.goal || a.t > a.next) { a.t = 0; a.next = 2 + Math.random() * 4; a.goal = [a.home[0] + (Math.random() - .5) * 6, a.home[1] + (Math.random() - .5) * 6]; a.graze = Math.random() < .45; }
+      let gy = sea119Bed(a.goal[0], a.goal[1]) + (a.graze ? .18 : .6), sp = a.graze ? .25 : .55; if ((inW || swim) && dP < 2.6) { const dx = a.x - px, dz = a.z - pz, d = Math.hypot(dx, dz) || 1; a.goal = [a.x + dx / d * 4, a.z + dz / d * 4]; sp = 2.2; a.graze = false; }
+      sea119Steer(a, a.goal[0], gy, a.goal[1], sp, dt, 3); a.f = 1 + a.sp * 2.5; if (a.graze && Math.hypot(a.x - a.goal[0], a.z - a.goal[1]) < .5) a.pitch = .5 + .15 * Math.sin(a.t * 6); }
+    else if (a.type === 'moray') { /* in its crevice: head out, mouth working (breathing); pulls back from a close swimmer, bites a hand reaching in */
+      const out = dP < 1.6 ? .1 : .55 + .1 * Math.sin(a.t * .7); a.ext = (a.ext ?? .5) + (out - (a.ext ?? .5)) * Math.min(1, dt * 3); a.y = sea119Bed(a.home[0], a.home[1]) + .1 + a.ext * .15; a.x = a.home[0]; a.z = a.home[1]; a.am = .3 + .2 * Math.sin(a.t * 2.2);
+      if (dP < .95 && SEA119.hurtT <= 0 && (inW || swim)) { SEA119.hurtT = 4; sea119Hurt(9, 'A moray darts out of the rock and bites your hand. Morays keep their crevices.'); } }
+    else if (a.type === 'octopus') { /* camouflaged on the rock; a swimmer close by: a flash of colour, a jet and a cloud of ink */
+      if (!a.flee && (inW || swim) && dP < 1.8) { a.flee = 1.2; a.tint = Math.random(); const dx = a.x - px, dz = a.z - pz, d = Math.hypot(dx, dz) || 1; a.jet = [dx / d, dz / d]; for (let i = 0; i < 14; i++) SEA119.fx.push({ x: a.x, y: a.y + .1, z: a.z, vx: (Math.random() - .5) * .4 - a.jet[0] * .5, vy: Math.random() * .2, vz: (Math.random() - .5) * .4 - a.jet[1] * .5, r: .08 + Math.random() * .1, t: 0, ink: 1 }); }
+      if (a.flee) { a.flee -= dt; a.x += a.jet[0] * dt * 2.2 * a.flee; a.z += a.jet[1] * dt * 2.2 * a.flee; a.y = sea119Bed(a.x, a.z) + .03 + Math.max(0, a.flee) * .3; a.f = 2.5; if (a.flee <= 0) { a.flee = 0; a.home = [a.x, a.z]; } } else { a.f = .4; a.y = sea119Bed(a.x, a.z) + .02; } }
+    else if (a.type === 'angel') { /* lies flat in the sand all day; only if you come right over it does it lift off and swim away low */
+      if (a.st === 'rest' && (inW || swim) && dP < 1.4) { a.st = 'go'; a.t = 0; a.yaw = Math.atan2(a.x - px, a.z - pz); }
+      if (a.st === 'go') { sea119Steer(a, a.x + Math.sin(a.yaw) * 3, sea119Bed(a.x, a.z) + .25, a.z + Math.cos(a.yaw) * 3, 1.4, dt, 1); a.f = 1.2; a.am = 1; if (a.t > 3) { a.st = 'rest'; a.y = sea119Bed(a.x, a.z) + .02; a.am = .15; a.sp = 0; } } }
+    else if (a.type === 'sting') { /* glides low over the sand, rippling its fins; rests half-buried in the shallows; stings a careless foot */
+      if (!a.goal || a.t > a.next) { a.t = 0; a.next = 6 + Math.random() * 8; a.rest = Math.random() < .35; a.goal = [a.home[0] + (Math.random() - .5) * 14, a.home[1] + (Math.random() - .5) * 14]; }
+      /* the stingray shuffle: a swimmer, or someone wading slowly or crouched, is felt coming and the ray glides off; a quick stride lands on it */
+      const shuffle = swim || (typeof CB !== 'undefined' && CB.crouch) || (SEA119.pSpd || 0) < 1.6;
+      if ((inW || swim) && dP < 2.2 && shuffle) { const dx = a.x - px, dz = a.z - pz, d = Math.hypot(dx, dz) || 1; a.goal = [a.x + dx / d * 5, a.z + dz / d * 5]; a.rest = false; }
+      if (a.rest) { a.sp *= .9; a.y += (sea119Bed(a.x, a.z) + .03 - a.y) * dt * 2; a.am = .15; } else { sea119Steer(a, a.goal[0], sea119Bed(a.goal[0], a.goal[1]) + .3, a.goal[1], .5, dt, .9); a.am = 1; a.pitch = Math.min(a.pitch, -.08); }
+      a.f = .45 + a.sp * .9; if (a.rest && !swim && P.inWater && Math.hypot(a.x - P.x, a.z - P.z) < .55 && Math.abs(P.y - a.y) < .8 && SEA119.hurtT <= 0) { SEA119.hurtT = 6; a.rest = false; sea119Hurt(14, 'A stingray’s tail whips into your ankle. Shuffle your feet through the shallows and they swim off first.'); } }
+    else if (a.type === 'turtle') { /* grazes the seagrass, flies off slowly from a swimmer, rises to breathe every minute or two */
+      a.breathT -= dt; if (a.breathT < 0 && !a.up) { a.up = 1; } if (!a.goal || a.t > a.next) { a.t = 0; a.next = 5 + Math.random() * 6; a.goal = [a.home[0] + (Math.random() - .5) * 16, a.home[1] + (Math.random() - .5) * 16]; }
+      let ty = sea119Bed(a.goal[0], a.goal[1]) + .45, sp = .35; if (a.up) { ty = SEA119S - .15; sp = .55; if (a.y > SEA119S - .35) { a.up += dt; if (a.up > 4) { a.up = 0; a.breathT = 60 + Math.random() * 60; } } }
+      if ((inW || swim) && dP < 3) { const dx = a.x - px, dz = a.z - pz, d = Math.hypot(dx, dz) || 1; a.goal = [a.x + dx / d * 6, a.z + dz / d * 6]; sp = .9; }
+      sea119Steer(a, a.goal[0], ty, a.goal[1], sp, dt, .8); if (a.y > SEA119S - .5) a.y = Math.min(a.y, SEA119S - .12); a.f = .3 + a.sp * .7; a.am = a.sp > .2 ? 1 : .3; }
+    else if (a.type === 'dolphin') { /* a pod circling offshore, breaking the surface in arcs; a swimmer in the water draws them in to look */
+      const pod = a.pod; if (a.k === 0) { pod.ang += dt * .05; } const R = 18; let tx = pod.home[0] + Math.cos(pod.ang) * R + Math.cos(a.k * 1.3) * 2.5, tz = pod.home[1] + Math.sin(pod.ang) * R + Math.sin(a.k * 1.3) * 2.5;
+      if (swim && Math.hypot(pod.home[0] - px, pod.home[1] - pz) < 40) { const an = t * .4 + a.k * 1.25; tx = px + Math.cos(an) * 5; tz = pz + Math.sin(an) * 5; }
+      a.arc = (a.arc || 0) + dt * (.5 + a.k * .03); const ty = SEA119S - .7 + Math.sin(a.arc + a.k) * .9; sea119Steer(a, tx, ty, tz, 2.2, dt, 1.2); if (a.y > SEA119S + .3) a.y = SEA119S + .3; a.f = .9 + a.sp * .3;
+      if (a.y > SEA119S - .1 && !a.splashed) { a.splashed = 1; if (typeof SW119 !== 'undefined' && dC < 40) SW119.rings.push({ x: a.x, z: a.z, y: SEA119S, t: 0, k: .9 }); } if (a.y < SEA119S - .4) a.splashed = 0; }
+    else if (a.type === 'crab') { /* sits at the waterline; scuttles sideways from you */
+      if (dP < 2.2 && !a.run) { a.run = 1.2; a.dir = Math.atan2(a.x - px, a.z - pz); a.yaw = a.dir + Math.PI / 2; }
+      if (a.run) { a.run -= dt; const nx = a.x + Math.sin(a.dir) * dt * 1.6, nz = a.z + Math.cos(a.dir) * dt * 1.6; if (terrainHeights[Math.floor(nx) + Math.floor(nz) * SX] <= SEA + 3) { a.x = nx; a.z = nz; } a.y = sea119Bed(a.x, a.z); if (a.run <= 0) a.run = 0; } }
+    else if (a.type === 'seal') { /* hauled out: dozing, a head lifted now and then; a person within a stone's throw sends them humping to the sea */
+      if (a.st === 'haul') { a.y = sea119Bed(a.x, a.z); a.pitch = Math.sin(a.t * .3 + a.ph) > .9 ? -.25 : 0; if (dP < 7) { a.st = 'flee'; a.t = 0; } }
+      else if (a.st === 'flee') { let best = null, bd = 1e9; for (let r2 = 1; r2 < 12 && !best; r2++) for (let k = 0; k < 12; k++) { const an = k / 12 * 6.28, x = a.x + Math.cos(an) * r2, z = a.z + Math.sin(an) * r2; if (terrainHeights[Math.floor(x) + Math.floor(z) * SX] < SEA - 1) { const d = Math.hypot(x - px, z - pz); if (-d < bd) { bd = -d; best = [x, z]; } } }
+        if (best) { const onLand = terrainHeights[Math.floor(a.x) + Math.floor(a.z) * SX] >= SEA; sea119Steer(a, best[0], onLand ? sea119Bed(a.x, a.z) : SEA119S - .6, best[1], onLand ? .8 : 1.8, dt, 2); if (onLand) a.y = sea119Bed(a.x, a.z); a.f = onLand ? 1.4 : .9; a.am = 1; } if (a.t > 25) { a.st = 'swim'; a.t = 0; } }
+      else if (a.st === 'swim') { if (!a.goal || Math.random() < dt * .1) a.goal = [a.home[0] + (Math.random() - .5) * 20, a.home[1] + (Math.random() - .5) * 20]; if (dP > 25 && a.t > 40) { a.st = 'haul'; a.x = a.home[0]; a.z = a.home[1]; a.y = sea119Bed(a.x, a.z); a.pitch = 0; } else { const tx = a.goal[0], tz = a.goal[1]; if (terrainHeights[Math.floor(tx) + Math.floor(tz) * SX] < SEA - 1) sea119Steer(a, tx, SEA119S - .8, tz, 1.2, dt, 1.5); } } }
+    else if (a.type === 'urchin' && SEA119.hurtT <= 0 && (dP < .5 || (Math.hypot(a.x - P.x, a.z - P.z) < .45 && P.y - a.y < .55 && P.y - a.y > -.3)) && (P.inWater || swim)) { SEA119.hurtT = 5; sea119Hurt(5, 'Diadema spines break off in your skin. They hurt for days. Watch where you put your hands and feet among the rocks.'); }
+  }
+  /* ink clouds and splashes */
+  for (const f of SEA119.fx) { f.t += dt; f.x += f.vx * dt; f.y += f.vy * dt; f.z += f.vz * dt; f.r += dt * .25; f.vx *= .97; f.vz *= .97; } SEA119.fx = SEA119.fx.filter(f => f.t < 5);
+  if (SEA119.hurtT > 0) SEA119.hurtT -= dt;
+}
+function sea119Hurt(n, msg) { try { damagePlayer(n, 'sea'); toast('sea119', msg, 4200); if (PAD.on) rumble(.4, .3, 140); } catch (_) {} }
+
+/* ---------- 5. drawing ---------- */
+function sea119Draw() {
+  if (!SEA119.agents || bmOn || IN.on || !IB.ext) return; const ext = IB.ext, pr = sea119Prog(); const cx = camEx, cz = camEz, R = 64, R2 = R * R, under = P.headWater;
+  const by = {}; const add = (mesh, x, y, z, yaw, sc, ph, f, am, kind, pitch, alt, tint) => { (by[mesh] || (by[mesh] = [])).push(x, y, z, yaw, sc, ph, f, am, kind, pitch, alt, tint || 0); };
+  const t = SEA119.time;
+  for (const a of SEA119.agents) { const dx = a.x - cx, dz = a.z - cz; if (dx * dx + dz * dz > R2) continue; if (!frusSphere(a.x, a.y, a.z, 2 * (a.scale || 1))) continue; const K = SEA119K[a.type]; if (!K) continue;
+    if (a.type === 'moray') { add('moray', a.x, a.y, a.z, a.yaw, a.scale, a.ph, a.f, a.am, 1, -.6 + (a.ext || .5) * .2, 0); continue; }
+    add(a.type, a.x, a.y, a.z, a.yaw, a.scale || 1, a.ph, a.f, a.am, K[0], a.pitch || 0, 0, a.type === 'octopus' && a.flee ? .1 + a.tint * .5 : a.type === 'viejaF' || a.type === 'viejaM' || a.school ? a.tint * .15 + .001 : 0); }
+  /* plants, and the seagrass meadow drawn densely round the camera */
+  const orb = Math.atan2(cz - isl119().cz, cx - isl119().cx), swell = .55;
+  for (const p of SEA119.plants) { const dx = p.x - cx, dz = p.z - cz; if (dx * dx + dz * dz > R2 * .5) continue; const y = p.y || sea119Bed(p.x, p.z); if (p.kind === 'caulerpa' && !p.y) p.y = y; add(p.kind, p.x, y, p.z, p.yaw, p.s, (p.x * 1.7 + p.z * 2.3) % 6.28, swell * (p.kind === 'padina' ? .7 : 1), p.kind === 'cystoseira' ? .12 : p.kind === 'seagrass' ? .16 : .05, 5, orb, 0); }
+  if (SEA119.grassCells) for (const c of SEA119.grassCells) { const dx = c[0] - cx, dz = c[1] - cz; if (dx * dx + dz * dz > 900) continue; for (let i = 0; i < 6; i++) { const gx = c[0] + sea119Hash(c[0], c[1] + i, 61) * 2, gz = c[1] + sea119Hash(c[1], c[0] + i, 62) * 2; const g = g119At(gx, gz); if (!g || g.grass < .4) continue;
+    add('seagrass', gx, sea119Bed(gx, gz), gz, sea119Hash(gx * 3, gz * 3, 63) * 6.28, .8 + sea119Hash(gx, gz, 64) * .6, (gx * 1.7 + gz * 2.3) % 6.28, swell, .2, 5, orb, 0); } }
+  /* limpets and winkles on their rocks (gone while they regrow) */
+  for (const g of SEA119.gath) { if (g.kind === 'pool') continue; const dx = g.x - cx, dz = g.z - cz; if (dx * dx + dz * dz > 900) continue; if (typeof gone119 === 'function' && gone119(g)) continue; for (let i = 0; i < (g.kind === 'limpet' ? 5 : 7); i++) { const x = g.x + (sea119Hash(g.x, i, 71) - .5) * .9, z = g.z + (sea119Hash(g.z, i, 72) - .5) * .9;
+    add('limpet', x, sea119Bed(x, z) + .005, z, 0, g.kind === 'limpet' ? 1.1 + sea119Hash(i, g.x, 73) * .4 : .55, 0, 0, 0, 6, 0, 0, g.kind === 'winkle' ? .3 : 0); } }
+  for (const w of SEA119.walls || []) { const dx = w[0] - cx, dz = w[2] - cz; if (dx * dx + dz * dz > 3600) continue; add('stone', w[0], w[1], w[2], w[3], w[4], 0, 0, 0, 6, 0, 0, 0); }
+  const names = Object.keys(by); if (!names.length) return;
+  const data = []; for (const n of names) data.push(...by[n]); const F = new Float32Array(data);
+  if (!SEA119.iBuf) SEA119.iBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, SEA119.iBuf); gl.bufferData(gl.ARRAY_BUFFER, F, gl.DYNAMIC_DRAW);
+  gl.useProgram(pr.p); const A = pr.a, U = pr.u; enableAttrs(A.aP, A.aN, A.aC, A.aW, A.iP, A.iA, A.iK);
+  const sk = skyState(), day = Math.max(.06, sk.day ?? 1), k = .3 + .7 * day; let sd = [.4, .8, -.45]; try { sd = sunDir(); } catch (_) {} const sl = Math.hypot(sd[0], sd[1], sd[2]) || 1;
+  gl.uniformMatrix4fv(U.uVP, false, mVP); gl.uniform1f(U.uT, t); gl.uniform3f(U.uCam, camEx, camEy, camEz); gl.uniform3f(U.uSun, sd[0] / sl, Math.max(.05, sd[1] / sl), sd[2] / sl);
+  const sc = sk.sc || [1, .97, .9]; gl.uniform3f(U.uSunC, sc[0] * day, sc[1] * day, sc[2] * day); gl.uniform3f(U.uSky, .55 * k + .08, .62 * k + .1, .7 * k + .12); gl.uniform3f(U.uFogC, (sk.hor || [.7, .8, .9])[0], (sk.hor || [.7, .8, .9])[1], (sk.hor || [.7, .8, .9])[2]);
+  gl.uniform3f(U.uUFog, .09 * k, .28 * k, .46 * k); gl.uniform1f(U.uSea, SEA119S); gl.uniform1f(U.uDay, day); gl.uniform1f(U.uFn, .5); gl.uniform1f(U.uFf, 24);
+  const wasBlend = gl.isEnabled(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+  let off = 0; const stride = 48;
+  for (const n of names) { const M = sea119Mesh(n), cnt = by[n].length / 12; gl.bindBuffer(gl.ARRAY_BUFFER, M.buf); gl.vertexAttribPointer(A.aP, 3, gl.FLOAT, false, 44, 0); gl.vertexAttribPointer(A.aN, 3, gl.FLOAT, false, 44, 12); gl.vertexAttribPointer(A.aC, 3, gl.FLOAT, false, 44, 24); gl.vertexAttribPointer(A.aW, 2, gl.FLOAT, false, 44, 36);
+    gl.bindBuffer(gl.ARRAY_BUFFER, SEA119.iBuf); gl.vertexAttribPointer(A.iP, 4, gl.FLOAT, false, stride, off * stride); gl.vertexAttribPointer(A.iA, 4, gl.FLOAT, false, stride, off * stride + 16); gl.vertexAttribPointer(A.iK, 4, gl.FLOAT, false, stride, off * stride + 32);
+    ext.vertexAttribDivisorANGLE(A.iP, 1); ext.vertexAttribDivisorANGLE(A.iA, 1); ext.vertexAttribDivisorANGLE(A.iK, 1);
+    const plant = SEA119K[n] && SEA119K[n][0] === 5;
+    if (!plant) { gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); gl.uniform1f(U.uInk, 1); ext.drawArraysInstancedANGLE(gl.TRIANGLES, 0, M.n, cnt); gl.cullFace(gl.BACK); }
+    gl.disable(gl.CULL_FACE); gl.uniform1f(U.uInk, 0); ext.drawArraysInstancedANGLE(gl.TRIANGLES, 0, M.n, cnt); off += cnt; }
+  ext.vertexAttribDivisorANGLE(A.iP, 0); ext.vertexAttribDivisorANGLE(A.iA, 0); ext.vertexAttribDivisorANGLE(A.iK, 0); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); if (wasBlend) gl.enable(gl.BLEND);
+  SEA119.drawn = off; }
+/* ink clouds, drawn in the swimming overlay (soft dark puffs) */
+{ const _ov = sw119Overlay; sw119Overlay = function () { _ov.apply(this, arguments); try { if (!SEA119.fx.length || !SW119.ov || SW119.ov.style.display === 'none') return; const c = SW119.ov.getContext('2d'), W = SW119.ov.width, H = SW119.ov.height, M = mVP;
+    for (const f of SEA119.fx) { const X = M[0] * f.x + M[4] * f.y + M[8] * f.z + M[12], Y = M[1] * f.x + M[5] * f.y + M[9] * f.z + M[13], Wc = M[3] * f.x + M[7] * f.y + M[11] * f.z + M[15]; if (Wc < .2) continue; const sx = (X / Wc * .5 + .5) * W, sy = (1 - (Y / Wc * .5 + .5)) * H, r = f.r * H * 1.2 / Wc;
+      const g = c.createRadialGradient(sx, sy, 0, sx, sy, r); g.addColorStop(0, `rgba(12,8,14,${.55 * (1 - f.t / 5)})`); g.addColorStop(1, 'rgba(12,8,14,0)'); c.fillStyle = g; c.beginPath(); c.arc(sx, sy, r, 0, 6.283); c.fill(); } } catch (_) {} }; }
+
+/* ---------- 6. the shore's food: limpets, winkles, rock-pool fishing, and stunning a pool with tabaiba milk ---------- */
+defI('limpet119', 'Limpets', 'food', { food: { hunger: 5, thirst: 0, hp: 0 }, cook: 'limpetc119' }); defI('limpetc119', 'Roast Limpets', 'food', { food: { hunger: 10, thirst: 0, hp: 1 } });
+defI('winkle119', 'Winkles', 'food', { food: { hunger: 3, thirst: 0, hp: 0 }, cook: 'limpetc119' });
+defI('fish119', 'Fresh Fish', 'food', { food: { hunger: 6, thirst: 0, hp: 0 }, cook: 'fishc119' }); defI('fishc119', 'Grilled Fish', 'food', { food: { hunger: 18, thirst: 0, hp: 2 } });
+Object.assign(GATHER119, {
+  limpet: { verb: 'Prise limpets off the rock', give: [['limpet119', 3]], days: 5, msg: 'Big sun limpets, prised off with a stone edge before they clamp down. The Originals left whole hills of their shells by the sea.', col: [.6, .58, .5] },
+  winkle: { verb: 'Pick winkles', give: [['winkle119', 4]], days: 3, msg: 'Black winkles from the wet rock, for the cooking pot.', col: [.2, .2, .22] },
+  pool: { verb: 'Fish the rock pool', give: [['fish119', 1]], days: 1, msg: 'A cane, a bone hook and patience. Something takes the bait among the weed.', col: [.3, .5, .6] },
+  poolgum: { verb: 'Stun the pool with tabaiba milk', give: [['fish119', 3]], days: 3, msg: 'The milk clouds the pool and the fish float up, dazed. You lift them out by hand, as the Originals did. (1 tabaiba gum used)', col: [.95, .95, .9] } });
+function sea119Gather() { try { F119.extra = (F119.extra || []).filter(e => !/^sea:/.test(e.id)); } catch (_) {} }
+{ const _fg = findGather119; findGather119 = function () { let g = _fg.apply(this, arguments); try {
+    if (running && !inMenu && !bmOn && !IN.on && !P.dead) { const fx = -Math.sin(P.yaw || 0), fz = -Math.cos(P.yaw || 0); let bd = g ? (g.x - P.x) ** 2 + (g.z - P.z) ** 2 : 9;
+      for (const s of SEA119.gath) { if (typeof gone119 === 'function' && gone119(s)) continue; const dx = s.x - P.x, dz = s.z - P.z, d2 = dx * dx + dz * dz; if (d2 > 2.6) continue; const d = Math.sqrt(d2) || .01; if (d > .8 && (dx * fx + dz * fz) / d < .2) continue; if (d2 < bd) { bd = d2; g = { id: s.id, kind: s.kind, x: s.x, z: s.z, obj: s }; } } } if (g && g.kind === 'pool' && (inv.tabgum119 || 0) > 0) return Object.assign({}, g, { kind: 'poolgum' }); if (g && g.kind === 'pool' && skyDay() < .25) return Object.assign({}, g, { night: 1 }); } catch (_) {} return g; }; }
+{ const _ga = gather119; gather119 = function (g) { g = g || F119.near; try { if (g && g.kind === 'poolgum') { if (!((inv.tabgum119 || 0) > 0)) return false; takeItem('tabgum119', 1); g = Object.assign({}, g, { id: g.id }); } } catch (_) {} return _ga.call(this, g); }; }
+{ const old = iconURL; iconURL = function (id) { if (!/^(limpet|limpetc|winkle|fish|fishc)119$/.test(id) || iconCache[id]) return old.apply(this, arguments);
+    const c = document.createElement('canvas'); c.width = c.height = 16; const x = c.getContext('2d'), px = (a, b, col, w, h) => { x.fillStyle = col; x.fillRect(a, b, w || 1, h || 1); };
+    if (id === 'limpet119' || id === 'limpetc119') { for (let i = 0; i < 3; i++) { px(2 + i * 4, 8, id === 'limpetc119' ? '#8a5a2a' : '#a8a28e', 4, 3); px(3 + i * 4, 7, '#d8d2c0', 2, 1); } }
+    else if (id === 'winkle119') { for (let i = 0; i < 4; i++) { px(2 + i * 3, 6 + (i % 2) * 2, '#2a2a30', 3, 3); px(3 + i * 3, 6 + (i % 2) * 2, '#5a5a66', 1, 1); } }
+    else { const cook = id === 'fishc119'; px(3, 7, cook ? '#a0602a' : '#9aa8b0', 9, 3); px(2, 8, cook ? '#704018' : '#d04030', 1, 1); px(12, 6, cook ? '#704018' : '#7a8a94', 2, 5); px(5, 7, cook ? '#5a3010' : '#ffffff', 1, 1); }
+    iconCache[id] = c.toDataURL(); return iconCache[id]; }; }
+
+/* ---------- 7. ticking ---------- */
+HH.on('drawAmbient:after', function () { try {
+    if (!running || typeof G119 === 'undefined' || !G119.A) return; const key = SEED + ':' + SX + ':' + G119.key; if (SEA119.built !== key) { SEA119.built = key; sea119Build(); }
+    if (sea119Era() !== SEA119.sealsEra) sea119Spawn();
+    const now = performance.now() / 1000, dt = Math.min(.1, Math.max(0, now - (SEA119.lt || now))); SEA119.lt = now; SEA119.time = now - SEA119.t0;
+    if (SEA119.lastFrame !== now) { SEA119.lastFrame = now; sea119Live(dt); }
+    sea119Draw(); } catch (e) { SEA119.err = String(e && e.stack || e).slice(0, 400); } }, { id: 'sea119:draw', owner: 'claudeA', order: 35 });
+window.SEA_119 = { stats: () => { const c = {}; for (const a of SEA119.agents || []) c[a.type] = (c[a.type] || 0) + 1; const p = {}; for (const q of SEA119.plants) p[q.kind] = (p[q.kind] || 0) + 1; return { agents: c, plants: p, grassCells: (SEA119.grassCells || []).length, gather: SEA119.gath.length, drawn: SEA119.drawn, era: SEA119.sealsEra, err: SEA119.err }; }, agents: () => SEA119.agents };

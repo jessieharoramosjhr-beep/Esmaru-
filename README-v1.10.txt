@@ -7,7 +7,7 @@ Start a new First Light, Dark Path or Empty Sandbox world.
 Current Save/Continue works. Old-world conversion is not a release target.
 Browser saves are not automatically deleted.
 
-Edit source/hollow-hearth.js directly; run python build.py.
+Edit the files in source/main/ (see source/main/INDEX.md); run python build.py.
 Install esbuild on PATH or set ESBUILD to its executable.
 The new pure neighbourhood model is source/neighbourhood-stories.js.
 Run node check-assemblies.cjs for its model checks.
