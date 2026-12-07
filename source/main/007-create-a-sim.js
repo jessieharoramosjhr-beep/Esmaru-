@@ -475,7 +475,7 @@ function ibFlush(L){const ext=IB.ext;let any=false;for(const k in IB.q)if(IB.q[k
   gl.useProgram(pr.p);const A=pr.a;enableAttrs(A.aPos,A.aNor,A.iA,A.iB,A.iC,A.iD);
   gl.uniformMatrix4fv(pr.u.uVP,false,L.vp||mVP);gl.uniform3f(pr.u.uCam,camEx,camEy,camEz);gl.uniform3fv(pr.u.uSkyCol,L.sk.sc);gl.uniform1f(pr.u.uSkyLevel,L.sk.lvl);gl.uniform1f(pr.u.uAmb,L.amb);setFogU(pr,L.fogNear,L.fogFar,L.fogCol);
   const hadCull=gl.isEnabled(gl.CULL_FACE);gl.disable(gl.CULL_FACE);
-  gl.uniform1f(pr.u.uTime,(performance.now()/1000)%600);for(const k in IB.q){const q=IB.q[k];if(!q.n)continue;const M=IB.meshes[k]();gl.uniform1f(pr.u.uSway,((IB.sw&&IB.sw[k]!==undefined)?IB.sw[k]:(k==='crown'?1:0))*windNow());if(pr.u.uHt)gl.uniform4f(pr.u.uHt,k==='crown'&&typeof treeHaunt831==='function'?treeHaunt831('crown'):0,0,0,0);gl.uniform1f(pr.u.uFoliage64,k==='crown'?1:0);
+  gl.uniform1f(pr.u.uTime,(performance.now()/1000)%600);for(const k in IB.q){const q=IB.q[k];if(!q.n)continue;const Mfn=IB.meshes[k];if(typeof Mfn!=='function'){q.n=0;continue}const M=Mfn();gl.uniform1f(pr.u.uSway,((IB.sw&&IB.sw[k]!==undefined)?IB.sw[k]:(k==='crown'?1:0))*windNow());if(pr.u.uHt)gl.uniform4f(pr.u.uHt,k==='crown'&&typeof treeHaunt831==='function'?treeHaunt831('crown'):0,0,0,0);gl.uniform1f(pr.u.uFoliage64,k==='crown'?1:0);
     gl.bindBuffer(gl.ARRAY_BUFFER,M.buf);gl.vertexAttribPointer(A.aPos,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(A.aNor,3,gl.FLOAT,false,24,12);
     gl.bindBuffer(gl.ARRAY_BUFFER,IB.buf);gl.bufferData(gl.ARRAY_BUFFER,q.d.subarray(0,q.n*14),gl.STREAM_DRAW);
     gl.vertexAttribPointer(A.iA,4,gl.FLOAT,false,56,0);gl.vertexAttribPointer(A.iB,4,gl.FLOAT,false,56,16);gl.vertexAttribPointer(A.iC,4,gl.FLOAT,false,56,32);gl.vertexAttribPointer(A.iD,2,gl.FLOAT,false,56,48);
