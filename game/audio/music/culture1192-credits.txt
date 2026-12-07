@@ -1,0 +1,6 @@
+Esmaru: Those Who Come Home v119.2, Cultural Voices
+Additional recorded pipe and human handclaps: Versilian Community Sample Library, Versilian Studios, CC0 1.0.
+https://github.com/sgossner/VCSL
+Exact revisions, filenames and hashes: culture1192-sources.json.
+The sampled instrument is a modern recording of a Baroque tenor recorder. It is used as a sound source for a fictional Keilan pipe, not evidence of a Guanche/Keilan archaeological instrument or a reconstruction of 1450 performance. Nylon guitar is a production proxy for the fictional Ndasaro short-necked lute and Castilian gut-string writing, not a historical kora. The existing recorded percussion is also a modern source palette. Research, dates, uncertainty and composition decisions are documented in the updated culture guide.
+All melodies and musical patterns in this update are original game compositions; no commercial ethnographic recordings, sacred chants or invented-language vocals are sampled.

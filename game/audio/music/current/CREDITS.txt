@@ -1,0 +1,18 @@
+ESMARU — THE WEIGHT OF A LIFE
+Original composition, arrangement, sample programming and mix prepared with Codex
+for the Esmaru: Those Who Come Home project, December 2026.
+Worldbuilding, fictional peoples, languages and religious canon: the user's supplied
+Esmaru v1.1 Game Bible and accompanying briefs. Cultural guilt is an artistic reading,
+not a claim that every individual holds one belief or responds identically to death.
+
+Recorded acoustic sources:
+Versilian Studios / Sam Gossner and contributors: VSCO 2 CE and VCSL (CC0).
+Karoryfer / Gogodze Phu Vol I bobobo recordings (CC0).
+S. Christian Collins: GeneralUser GS 2.0.3 nylon guitar (included license).
+Source URLs, immutable revisions and file hashes: sources/recordings.json.
+GeneralUser SoundFont hash and provenance: sources/generaluser.json.
+
+No raw sample library or SoundFont bank is included in this delivery. Licenses and
+source references accompany the rendered compositions. Instrument descriptions in
+the notes identify modern production proxies; the audio is not a historical funeral
+reconstruction or a traditional/sacred field recording. No invented-language text is sung.

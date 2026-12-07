@@ -1,0 +1,2012 @@
+{
+  "version": "1.4.1",
+  "build": "esmaru-1.10-runtime-audio-mobile1",
+  "source_catalogue_revision": 11,
+  "tracks": {
+    "pause": {
+      "id": "pause",
+      "file": "audio/music/polished2/pause.m4a",
+      "title": "What the Tide Keeps",
+      "culture": "Island & story",
+      "group": "general",
+      "seconds": 300.0,
+      "sha256": "37741ce8af80aba8740072fee5e4d939837fe311e3ab6fe5eed64c5cc0e338bc",
+      "source_catalogue": "recorded-polish-2/pause.m4a",
+      "source_sha256": "03696949ea460436e783d3f5b3478a3ae7ec67d0f08b3165828276bc44d3bf4e",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 2,
+        "bit_rate": 131200,
+        "duration": 300.001995,
+        "bytes": 4974157
+      }
+    },
+    "score:arrival": {
+      "id": "score:arrival",
+      "file": "audio/music/polished2/score-arrival.m4a",
+      "title": "Across the Grey Water",
+      "culture": "Castilian \u00b7 Keilan \u00b7 Keistila",
+      "group": "general",
+      "seconds": 53.333333333333336,
+      "sha256": "b37eb1e3cf0fc8f9128889212aeb816d415d1f5658ae4b0ed232db903d756b5e",
+      "source_catalogue": "recorded-polish-2/score-arrival.m4a",
+      "source_sha256": "ab47295180129d4875b5ddba6f05dd0d7fb8077658743954a0393d97163700ec",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96541,
+        "duration": 53.337,
+        "bytes": 652681
+      }
+    },
+    "score:day": {
+      "id": "score:day",
+      "file": "audio/music/polished2/score-day.m4a",
+      "title": "A Door Left Open",
+      "culture": "Keilan \u00b7 Hirombe \u00b7 French \u00b7 Nasi",
+      "group": "general",
+      "seconds": 43.636371882086166,
+      "sha256": "6e0fb74ee0f0d0cde439f31404c280e6e1102acc06636682bc6ab56fb30ca588",
+      "source_catalogue": "recorded-polish-2/score-day.m4a",
+      "source_sha256": "a398ff63292c28877d59c834cc1b0b32b5fdf7d75526dd0cad072f78c5e6b85c",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96909,
+        "duration": 43.654,
+        "bytes": 536625
+      }
+    },
+    "score:hearth": {
+      "id": "score:hearth",
+      "file": "audio/music/polished2/score-hearth.m4a",
+      "title": "The Place We Keep",
+      "culture": "Keilan \u00b7 Castilian \u00b7 Keistila \u00b7 Meiskeila",
+      "group": "general",
+      "seconds": 37.89473922902494,
+      "sha256": "05b7bb4e1003cbeda8be0b346f127970ff88f7e923a32b369079e16ee8571cd2",
+      "source_catalogue": "recorded-polish-2/score-hearth.m4a",
+      "source_sha256": "ed08a8c5b16d3c6946665d1a3e66af7933c9b12de634677ce49485059dda64f7",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97074,
+        "duration": 37.895,
+        "bytes": 466931
+      }
+    },
+    "score:night": {
+      "id": "score:night",
+      "file": "audio/music/polished2/score-night.m4a",
+      "title": "Names at the Treeline",
+      "culture": "Keilan \u00b7 Nasi",
+      "group": "general",
+      "seconds": 60.0,
+      "sha256": "e491da9a674305a82aa1513720fa17f2f5d5eb6667bf2982ae709285935b39ab",
+      "source_catalogue": "recorded-polish-2/score-night.m4a",
+      "source_sha256": "936c5593d5843bc59f0b6e5d60b8490ec1a61de12787474bebbe131b90134272",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 82191,
+        "duration": 60.001,
+        "bytes": 626249
+      }
+    },
+    "score:tension": {
+      "id": "score:tension",
+      "file": "audio/music/polished2/score-tension.m4a",
+      "title": "The Unfinished Line",
+      "culture": "Castilian \u00b7 Keilan \u00b7 Keistila",
+      "group": "general",
+      "seconds": 48.0,
+      "sha256": "0a46b1c737653d69318373902d5cddf90fd90fa0f60cb20a5a089d6761dd5929",
+      "source_catalogue": "recorded-polish-2/score-tension.m4a",
+      "source_sha256": "42c2556ff39ab8300c622cc3bc74c453bd0c45bd6598b5b3982a1e24525ced88",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 90340,
+        "duration": 48.019,
+        "bytes": 550596
+      }
+    },
+    "score:danger": {
+      "id": "score:danger",
+      "file": "audio/music/polished2/score-danger.m4a",
+      "title": "Hold the Door",
+      "culture": "Keilan \u00b7 T\u00e1lowe \u00b7 Bigbaka \u00b7 Meiskeila",
+      "group": "general",
+      "seconds": 36.92308390022676,
+      "sha256": "65a0acf20ca4deb4d1c04dd0b6ab6aef7ec876bfc6c010be34daf495a12bdb3c",
+      "source_catalogue": "recorded-polish-2/score-danger.m4a",
+      "source_sha256": "0a62ed7e5cc9ca04e1ae33a170a528f41490c10c06e7aae1a21316733f486a57",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97325,
+        "duration": 36.943,
+        "bytes": 456417
+      }
+    },
+    "score:grief": {
+      "id": "score:grief",
+      "file": "audio/music/polished2/score-grief.m4a",
+      "title": "The Thirteenth Bed",
+      "culture": "Keilan \u00b7 Hirombe \u00b7 French",
+      "group": "general",
+      "seconds": 51.42857142857143,
+      "sha256": "fc97c3b9965a3811303728abbcc1f6241175b2e85eef97b4752f5b0b428cf0fc",
+      "source_catalogue": "recorded-polish-2/score-grief.m4a",
+      "source_sha256": "3fb1ec3226a61f1638546798193266e7ad6873ca6d32b20c396dd8fa495d6f17",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 76036,
+        "duration": 51.433,
+        "bytes": 497556
+      }
+    },
+    "score:recovery": {
+      "id": "score:recovery",
+      "file": "audio/music/polished2/score-recovery.m4a",
+      "title": "The Ember Still Lives",
+      "culture": "Castilian \u00b7 Nasi \u00b7 English \u00b7 Keistila",
+      "group": "general",
+      "seconds": 56.470589569161,
+      "sha256": "b3d9b6a13ee753f367a5feb4d8a3fb9c57347419221f3e73b96353eabe1703e4",
+      "source_catalogue": "recorded-polish-2/score-recovery.m4a",
+      "source_sha256": "a5638e568670c3eb70ddb958c4b22bddeaaa307d507041f35ad2af3002ccae03",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96321,
+        "duration": 56.471,
+        "bytes": 689343
+      }
+    },
+    "score:hope": {
+      "id": "score:hope",
+      "file": "audio/music/polished2/score-hope.m4a",
+      "title": "Something for Tomorrow",
+      "culture": "Bigbaka \u00b7 Ladino \u00b7 Keistila \u00b7 Meiskeila",
+      "group": "general",
+      "seconds": 45.714285714285715,
+      "sha256": "4ec0f2862d12968204a6af097487c077cafec0661f1ab24c43c135250b1e9295",
+      "source_catalogue": "recorded-polish-2/score-hope.m4a",
+      "source_sha256": "46791f2551895eef3cfdb6c31e25c81fd52ae2d80e64b9332c0c77defedd8c25",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96393,
+        "duration": 45.721,
+        "bytes": 558974
+      }
+    },
+    "score:dawn": {
+      "id": "score:dawn",
+      "file": "audio/music/polished2/score-dawn.m4a",
+      "title": "When the Mist Lets Go",
+      "culture": "Keilan \u00b7 Hirombe \u00b7 Nasi \u00b7 English",
+      "group": "general",
+      "seconds": 53.333333333333336,
+      "sha256": "701718ea6472e6ac746fb7d37e5077827408ad1c24ef4df6113f062d64078f25",
+      "source_catalogue": "recorded-polish-2/score-dawn.m4a",
+      "source_sha256": "25274fa7d436d3a26d5ae5dc92c0118010322a740f917958a85480d4174a8970",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 91426,
+        "duration": 53.337,
+        "bytes": 618553
+      }
+    },
+    "score:dusk": {
+      "id": "score:dusk",
+      "file": "audio/music/polished2/score-dusk.m4a",
+      "title": "What the Light Leaves Behind",
+      "culture": "English \u00b7 Castilian \u00b7 Ladino \u00b7 Keilan",
+      "group": "general",
+      "seconds": 43.636371882086166,
+      "sha256": "ca1a40ef8de06a5bb141f0876b4993865cd1273d71d48b798a56cd2726f1ed06",
+      "source_catalogue": "recorded-polish-2/score-dusk.m4a",
+      "source_sha256": "dc6fd5adbf9021f80cef85c4d9e2107833d67d919e0f76db4396991352f184cd",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97253,
+        "duration": 43.654,
+        "bytes": 538520
+      }
+    },
+    "score:rain": {
+      "id": "score:rain",
+      "file": "audio/music/polished2/score-rain.m4a",
+      "title": "Rain on the Palm Roof",
+      "culture": "Keilan \u00b7 Hirombe \u00b7 Castilian \u00b7 Nasi",
+      "group": "general",
+      "seconds": 46.82927437641723,
+      "sha256": "edee0e5f3283e034ecc660da1a4c6ebf7f5d6665bfc25d3774cf434d66a896f9",
+      "source_catalogue": "recorded-polish-2/score-rain.m4a",
+      "source_sha256": "d246b15bb542867b8e4a1e0acb5a4e66d6c49ac200cf3a2f4a17750023152a67",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96935,
+        "duration": 46.835,
+        "bytes": 575717
+      }
+    },
+    "score:shore": {
+      "id": "score:shore",
+      "file": "audio/music/polished2/score-shore.m4a",
+      "title": "Where the Ship Disappeared",
+      "culture": "Castilian \u00b7 Ndasaro \u00b7 English \u00b7 Nasi",
+      "group": "general",
+      "seconds": 60.0,
+      "sha256": "5b20fa4a2c5b5cbcf38c4a412f88b9fc505639833aa33b3bee36093e47ae6c01",
+      "source_catalogue": "recorded-polish-2/score-shore.m4a",
+      "source_sha256": "7d84246d367ba849f10822ec04502c07658efb43285d82abe7fcbbaf01f8da1c",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96522,
+        "duration": 60.001,
+        "bytes": 733796
+      }
+    },
+    "score:forest": {
+      "id": "score:forest",
+      "file": "audio/music/polished2/score-forest.m4a",
+      "title": "Under the Old Tree",
+      "culture": "Keilan \u00b7 Hirombe \u00b7 Ndasaro",
+      "group": "general",
+      "seconds": 54.857142857142854,
+      "sha256": "176599b24d634e35367e7cd654793919345d318ca564dfb43b3fbe82d2625063",
+      "source_catalogue": "recorded-polish-2/score-forest.m4a",
+      "source_sha256": "09bc1b1d5bc167066761aeb2142696ec3d4f75c4adc8f640a1b9bb97d6f4a513",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 91603,
+        "duration": 54.869,
+        "bytes": 637475
+      }
+    },
+    "score:work": {
+      "id": "score:work",
+      "file": "audio/music/polished2/score-work.m4a",
+      "title": "Hands That Build Tomorrow",
+      "culture": "Hirombe \u00b7 T\u00e1lowe \u00b7 Ndasaro \u00b7 Bigbaka",
+      "group": "general",
+      "seconds": 40.0,
+      "sha256": "fc04b54fbe4cf45b55814a030fc7db9d0b88145c813ea80ea10600b023cd050e",
+      "source_catalogue": "recorded-polish-2/score-work.m4a",
+      "source_sha256": "3b5feb9c6710690fe195f1011ff73558cef8d1baa4324c59d167d8d1d2b4751e",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97438,
+        "duration": 40.008,
+        "bytes": 494667
+      }
+    },
+    "score:wagons": {
+      "id": "score:wagons",
+      "file": "audio/music/polished2/score-wagons.m4a",
+      "title": "After the Wagons",
+      "culture": "Castilian",
+      "group": "general",
+      "seconds": 51.8918820861678,
+      "sha256": "ded56f52a190b785fd8bef47ccbdf964d1a42cacb52e48d228a98fc05fefe3ff",
+      "source_catalogue": "recorded-polish-2/score-wagons.m4a",
+      "source_sha256": "26bd97f15734a8be0f31928444399a1274f1b25d53bfda2f1ea28921ca8a6502",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 95625,
+        "duration": 51.897,
+        "bytes": 629174
+      }
+    },
+    "score:seams": {
+      "id": "score:seams",
+      "file": "audio/music/polished2/score-seams.m4a",
+      "title": "Blood in the Seams",
+      "culture": "Castilian \u00b7 Ladino",
+      "group": "general",
+      "seconds": 49.23077097505669,
+      "sha256": "ed75e3b052af524c582c36afc6144ba463d8bc352cea3cac4a474d77c7a19b26",
+      "source_catalogue": "recorded-polish-2/score-seams.m4a",
+      "source_sha256": "0974ab686fbee5c9b0a38542fb48994d01093c2c4779424740a9cf60e3d5267c",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96746,
+        "duration": 49.25,
+        "bytes": 604110
+      }
+    },
+    "score:inhabited": {
+      "id": "score:inhabited",
+      "file": "audio/music/polished2/score-inhabited.m4a",
+      "title": "The Word Abandoned",
+      "culture": "Castilian \u00b7 Keilan \u00b7 Hirombe \u00b7 Meiskeila",
+      "group": "general",
+      "seconds": 44.651156462585035,
+      "sha256": "0bda3582b964d93c222fd6c34e7ebd6dd983a0f0dad4b3e134361fa7007c4e64",
+      "source_catalogue": "recorded-polish-2/score-inhabited.m4a",
+      "source_sha256": "349bfd1e0face9f90d27f8902b705eee92651b4231e8b7045176b246aac0721a",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97340,
+        "duration": 44.652,
+        "bytes": 551257
+      }
+    },
+    "score:keeping": {
+      "id": "score:keeping",
+      "file": "audio/music/polished2/score-keeping.m4a",
+      "title": "She Knows This Floor",
+      "culture": "Keilan \u00b7 Keistila",
+      "group": "general",
+      "seconds": 43.636371882086166,
+      "sha256": "1c316fc0de0d7ba7cd4151e561eed5fc6adca7c4275b9beaa0391376e8045053",
+      "source_catalogue": "recorded-polish-2/score-keeping.m4a",
+      "source_sha256": "a5544d98f07076e607d49404fc74349e8202b1933e986192a80a2dccb7d87916",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96500,
+        "duration": 43.654,
+        "bytes": 534397
+      }
+    },
+    "score:extraPlace": {
+      "id": "score:extraPlace",
+      "file": "audio/music/polished2/score-extraPlace.m4a",
+      "title": "One Place Is Not for You",
+      "culture": "Keilan \u00b7 Keistila \u00b7 Nasi",
+      "group": "general",
+      "seconds": 45.714285714285715,
+      "sha256": "40807e81009b120334c5115069b9514d462f0d02ab00bd81da2d4ebbaff41e3d",
+      "source_catalogue": "recorded-polish-2/score-extraPlace.m4a",
+      "source_sha256": "1165b50dd5cf25690406938c650a1c8a068ddffc787d0ada3a27ad6a867b28ad",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 82385,
+        "duration": 45.721,
+        "bytes": 478860
+      }
+    },
+    "score:thirteen": {
+      "id": "score:thirteen",
+      "file": "audio/music/polished2/score-thirteen.m4a",
+      "title": "Twelve Marks, Thirteen Bowls",
+      "culture": "Keilan \u00b7 Castilian",
+      "group": "general",
+      "seconds": 50.526326530612245,
+      "sha256": "4fe6afdf5cf897168c4452b72687ee2275dc616593a92d8477a03ffcbe509590",
+      "source_catalogue": "recorded-polish-2/score-thirteen.m4a",
+      "source_sha256": "76ad79e9e7920836604b4a12f437a3d0980881cfe4ca06aafaa58be44e0563f3",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 75689,
+        "duration": 50.527,
+        "bytes": 486648
+      }
+    },
+    "score:catchHeld": {
+      "id": "score:catchHeld",
+      "file": "audio/music/polished2/score-catchHeld.m4a",
+      "title": "The Catch Held",
+      "culture": "Keilan \u00b7 Castilian \u00b7 Keistila",
+      "group": "general",
+      "seconds": 41.142857142857146,
+      "sha256": "15bd6e61077a612d0ecb8550b124fba06f864a7ec80b89c6e6008405ae3ab2fa",
+      "source_catalogue": "recorded-polish-2/score-catchHeld.m4a",
+      "source_sha256": "416e330496f1d1f6048cb4d3697769bb905830c252e4bfa919e2c12a088931e1",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96446,
+        "duration": 41.146,
+        "bytes": 503547
+      }
+    },
+    "score:raid": {
+      "id": "score:raid",
+      "file": "audio/music/polished2/score-raid.m4a",
+      "title": "At the Edge of the Light",
+      "culture": "Keilan \u00b7 T\u00e1lowe \u00b7 Bigbaka \u00b7 Nasi",
+      "group": "general",
+      "seconds": 34.285714285714285,
+      "sha256": "cd4af8823020e67ef3f05a8cbba6286dc48cd87caf27e47f449bc0ca289969f9",
+      "source_catalogue": "recorded-polish-2/score-raid.m4a",
+      "source_sha256": "3e42565ef08bf641c4fe415b3178df41da8ebdef3cebab8fc41320000c51cb98",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97292,
+        "duration": 34.296,
+        "bytes": 423750
+      }
+    },
+    "score:remembrance": {
+      "id": "score:remembrance",
+      "file": "audio/music/polished2/score-remembrance.m4a",
+      "title": "The Names We Carry",
+      "culture": "Ndasaro \u00b7 Hirombe \u00b7 French \u00b7 Meiskeila",
+      "group": "general",
+      "seconds": 64.0,
+      "sha256": "e4c65da3b4654998d24a2d06470286ca385573f9700170083cf002af8b00866a",
+      "source_catalogue": "recorded-polish-2/score-remembrance.m4a",
+      "source_sha256": "d92097d63f9daf44efc462455cb26e500380435d9027864284788542130bf8c6",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97273,
+        "duration": 64.018,
+        "bytes": 788771
+      }
+    },
+    "score:brawl": {
+      "id": "score:brawl",
+      "file": "audio/music/polished2/score-brawl.m4a",
+      "title": "Fists in the Lane",
+      "culture": "Castilian \u00b7 T\u00e1lowe \u00b7 Keilan \u00b7 Ladino",
+      "group": "general",
+      "seconds": 38.4,
+      "sha256": "e5321333782ca6712ef4221242c89ce276b66b813cf40dc99c9d666b30b7a5db",
+      "source_catalogue": "recorded-polish-2/score-brawl.m4a",
+      "source_sha256": "c126991f4069094620f0a2ef00a9401a950d01e6cb512b75a047960fa087283f",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97384,
+        "duration": 38.406,
+        "bytes": 474684
+      }
+    },
+    "score:brawlPeak": {
+      "id": "score:brawlPeak",
+      "file": "audio/music/polished2/score-brawlPeak.m4a",
+      "title": "Neither Will Yield",
+      "culture": "T\u00e1lowe \u00b7 Castilian \u00b7 Bigbaka \u00b7 Keilan",
+      "group": "general",
+      "seconds": 33.10344671201814,
+      "sha256": "d26adf7b7092bf2b764a59e59ade4a04faf5cad8fbcc6e0f37a8106d906e5632",
+      "source_catalogue": "recorded-polish-2/score-brawlPeak.m4a",
+      "source_sha256": "587087b7208fd4627da45e2a4f81c631c0547f7f59251e79c8996c1b3c4da4e0",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97082,
+        "duration": 33.112,
+        "bytes": 408326
+      }
+    },
+    "score:brawlEnd": {
+      "id": "score:brawlEnd",
+      "file": "audio/music/polished2/score-brawlEnd.m4a",
+      "title": "Dust Settling",
+      "culture": "Castilian \u00b7 Keilan",
+      "group": "general",
+      "seconds": 61.93548752834467,
+      "sha256": "524161128b84d2dba7496692f733cf485de5268ebc38e1e42f82fa0a30e09bd9",
+      "source_catalogue": "recorded-polish-2/score-brawlEnd.m4a",
+      "source_sha256": "55c47d0c0f67403ccc0d6b31afb4221c4232533a488d927a659ad26cd9f4c014",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 64609,
+        "duration": 61.951,
+        "bytes": 510300
+      }
+    },
+    "score:knockerVisit": {
+      "id": "score:knockerVisit",
+      "file": "audio/music/polished2/score-knockerVisit.m4a",
+      "title": "Almost Her Voice",
+      "culture": "Keilan",
+      "group": "general",
+      "seconds": 49.65517006802721,
+      "sha256": "d5c52d621d8905fb4a92c2a13b27c630f45a8e794436a45e5341a89266bdd783",
+      "source_catalogue": "recorded-polish-2/score-knockerVisit.m4a",
+      "source_sha256": "a6a597c6a59ab5864deee2a377e674996ff7d032fef2b9da76143d530a481541",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 76730,
+        "duration": 49.668,
+        "bytes": 484871
+      }
+    },
+    "score:nightFall": {
+      "id": "score:nightFall",
+      "file": "audio/music/polished2/score-nightFall.m4a",
+      "title": "What Waits Outside",
+      "culture": "Keilan \u00b7 Nasi",
+      "group": "general",
+      "seconds": 64.0,
+      "sha256": "4f6cc1c1a0c5cc4efdb05b5e1fdc5fe983dfc5b9648e4a6e691f333affa13bc6",
+      "source_catalogue": "recorded-polish-2/score-nightFall.m4a",
+      "source_sha256": "bf81d2045b10d3556acfb4b526a2ec9a66fc714a1eff2a8033fd30624ccf7222",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 58588,
+        "duration": 64.018,
+        "bytes": 479053
+      }
+    },
+    "score:firstKnock": {
+      "id": "score:firstKnock",
+      "file": "audio/music/polished2/score-firstKnock.m4a",
+      "title": "Wood, Not a Tap",
+      "culture": "Keilan",
+      "group": "general",
+      "seconds": 71.11111111111111,
+      "sha256": "7f7343430c2fc916ddd50965e59d76bb18a7500895c4c749ed949d396af8339c",
+      "source_catalogue": "recorded-polish-2/score-firstKnock.m4a",
+      "source_sha256": "7f7343430c2fc916ddd50965e59d76bb18a7500895c4c749ed949d396af8339c",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 2,
+        "bit_rate": 35173,
+        "duration": 71.110998,
+        "bytes": 326981
+      }
+    },
+    "score:storyFight": {
+      "id": "score:storyFight",
+      "file": "audio/music/polished2/score-storyFight.m4a",
+      "title": "Show Me How You Stand",
+      "culture": "Castilian \u00b7 Keilan",
+      "group": "general",
+      "seconds": 45.714285714285715,
+      "sha256": "24a42d57aebaca341020da4fb6e5d3e80a765d62fc2679694e7c60853e640f52",
+      "source_catalogue": "recorded-polish-2/score-storyFight.m4a",
+      "source_sha256": "84495ab09db38d67778c5c66da52167d6a1d3bc44c54c5105490ec38f2b64fa4",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96553,
+        "duration": 45.721,
+        "bytes": 559886
+      }
+    },
+    "keilan-gathering": {
+      "id": "keilan-gathering",
+      "file": "audio/music/polished2/keilan-gathering.m4a",
+      "title": "The Ground Remembers Our Steps",
+      "culture": "Keilan",
+      "group": "keilan",
+      "seconds": 73.84614512471656,
+      "sha256": "a559a2b8c7fe1df1b540eed00834941a2552c0c70bb5231b7baca204c1b4781d",
+      "source_catalogue": "recorded-polish-2/keilan-gathering.m4a",
+      "source_sha256": "55f068a4f8b2a3aded006eca00f033b8fe9983eff341c3db5d0681748247b7f5",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 98528,
+        "duration": 73.863,
+        "bytes": 921311
+      }
+    },
+    "keilan": {
+      "id": "keilan",
+      "file": "audio/music/conscience12/keilan.m4a",
+      "title": "The Lamp You Left Burning",
+      "culture": "Keilan",
+      "group": "keilan",
+      "seconds": 30.0,
+      "sha256": "36cd044c044e6d4b9e4a6fb81ad82ff544e6bd2806473fac1d9aff186db59475",
+      "source_catalogue": "recorded-polish-2/keilan.m4a",
+      "source_sha256": "36cd044c044e6d4b9e4a6fb81ad82ff544e6bd2806473fac1d9aff186db59475",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 2,
+        "bit_rate": 77902,
+        "duration": 30.0,
+        "bytes": 299510
+      }
+    },
+    "score:heritage_keilan": {
+      "id": "score:heritage_keilan",
+      "file": "audio/music/polished2/score-heritage_keilan.m4a",
+      "title": "The Hearth Before the Answer",
+      "culture": "Keilan",
+      "group": "keilan",
+      "seconds": 72.0,
+      "sha256": "08f7401f919f35b1d7a9aa86d5628e1c39bd12b15abc207e5b8ba4e552ead8a5",
+      "source_catalogue": "recorded-polish-2/score-heritage_keilan.m4a",
+      "source_sha256": "85d4aa42e14d0d84e7610ca394dbe98d21b58705f53a3a4a8ea35650a0c9294f",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 98424,
+        "duration": 72.006,
+        "bytes": 897269
+      }
+    },
+    "score:culture_keilan_arrival": {
+      "id": "score:culture_keilan_arrival",
+      "file": "audio/music/polished2/score-culture_keilan_arrival.m4a",
+      "title": "The Shore Knows Your Name",
+      "culture": "Keilan",
+      "group": "keilan",
+      "seconds": 66.97673469387755,
+      "sha256": "fa44b3ce3ba65f48a7dd93d239a2aaf698edd8525e195412e78e630c79ef27ea",
+      "source_catalogue": "recorded-polish-2/score-culture_keilan_arrival.m4a",
+      "source_sha256": "c7d31ddfe35963faf57be721708fd30372200aa70b89ac2e11a7082e9c85985d",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 98253,
+        "duration": 66.99,
+        "bytes": 833496
+      }
+    },
+    "score:culture_keilan_work": {
+      "id": "score:culture_keilan_work",
+      "file": "audio/music/polished2/score-culture_keilan_work.m4a",
+      "title": "Wood, Ash and Patient Hands",
+      "culture": "Keilan",
+      "group": "keilan",
+      "seconds": 58.775510204081634,
+      "sha256": "529d23665cbaa6c60b9c844e8cd9539e3bb8a9a225f8297068b044ba60c0c68d",
+      "source_catalogue": "recorded-polish-2/score-culture_keilan_work.m4a",
+      "source_sha256": "13b4f8eb36de8aabf17b1338aebd60e194b15bb83e8ff0cdd0ba0ad1fbb2a71a",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 99019,
+        "duration": 58.793,
+        "bytes": 737437
+      }
+    },
+    "score:culture_keilan_hearth": {
+      "id": "score:culture_keilan_hearth",
+      "file": "audio/music/polished2/score-culture_keilan_hearth.m4a",
+      "title": "One Bowl Left Open",
+      "culture": "Keilan",
+      "group": "keilan",
+      "seconds": 53.333333333333336,
+      "sha256": "1d9635c07ef3daa1b772ecfabe89be1676f5416ebaa3d903f1eab42f6e97f1f0",
+      "source_catalogue": "recorded-polish-2/score-culture_keilan_hearth.m4a",
+      "source_sha256": "5ed3cef78174c4b1e90f86dfa14a53f47cd56d2a0b4d9da25715e282886e9e71",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 66164,
+        "duration": 53.337,
+        "bytes": 450028
+      }
+    },
+    "score:culture_keilan_grief": {
+      "id": "score:culture_keilan_grief",
+      "file": "audio/music/polished2/score-culture_keilan_grief.m4a",
+      "title": "The Name Inside the Hearth",
+      "culture": "Keilan",
+      "group": "keilan",
+      "seconds": 71.11111111111111,
+      "sha256": "34e62eefc4281d6505adf41db0046a0254bc406945ee5c2de643bdaa13d044f9",
+      "source_catalogue": "recorded-polish-2/score-culture_keilan_grief.m4a",
+      "source_sha256": "9967641a759ee25e915f535168650285c1dd80fb52bb51c812109736ccef6699",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 58841,
+        "duration": 71.123,
+        "bytes": 534234
+      }
+    },
+    "score:culture_keilan_danger": {
+      "id": "score:culture_keilan_danger",
+      "file": "audio/music/polished2/score-culture_keilan_danger.m4a",
+      "title": "Keep the Children Close",
+      "culture": "Keilan",
+      "group": "keilan",
+      "seconds": 33.10344671201814,
+      "sha256": "5a8b3d76bcb6967cdf7bc4e87d49708a351fa6f65e0f8afdcd5124133231571a",
+      "source_catalogue": "recorded-polish-2/score-culture_keilan_danger.m4a",
+      "source_sha256": "eff9dab1e74712a183c5ee7edefee9087413c091db708efb0c1247793cb163e1",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 98645,
+        "duration": 33.112,
+        "bytes": 414805
+      }
+    },
+    "score:culture_keilan_hope": {
+      "id": "score:culture_keilan_hope",
+      "file": "audio/music/polished2/score-culture_keilan_hope.m4a",
+      "title": "The Door We Leave Unlatched",
+      "culture": "Keilan",
+      "group": "keilan",
+      "seconds": 62.60868480725624,
+      "sha256": "8b770a0fd9e6cc5d3c40d7b974123e6a1af74b17b940e63960d69de7d757c54d",
+      "source_catalogue": "recorded-polish-2/score-culture_keilan_hope.m4a",
+      "source_sha256": "a652ce6e4d8f952271b81989544484810f63e4b945c9254b587511227bc3124b",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97948,
+        "duration": 62.625,
+        "bytes": 776956
+      }
+    },
+    "castilian": {
+      "id": "castilian",
+      "file": "audio/music/conscience12/castilian.m4a",
+      "title": "The Prayer You Cannot Finish",
+      "culture": "Castilian",
+      "group": "castilian",
+      "seconds": 30.0,
+      "sha256": "9dc0cdc0a52a3709642a93e18870f1dbd5d00a214d37987844913cf197439c24",
+      "source_catalogue": "recorded-polish-2/castilian.m4a",
+      "source_sha256": "9dc0cdc0a52a3709642a93e18870f1dbd5d00a214d37987844913cf197439c24",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 2,
+        "bit_rate": 120140,
+        "duration": 30.0,
+        "bytes": 458028
+      }
+    },
+    "score:heritage_castilian": {
+      "id": "score:heritage_castilian",
+      "file": "audio/music/polished2/score-heritage_castilian.m4a",
+      "title": "A Small Room Above the Street",
+      "culture": "Castilian",
+      "group": "castilian",
+      "seconds": 60.0,
+      "sha256": "6cbf0128d34a04bf8a40bc993a591f88d514d4b46ba5aada334128ddfaaa7e66",
+      "source_catalogue": "recorded-polish-2/score-heritage_castilian.m4a",
+      "source_sha256": "582319e36cf5aa0e92aee6d1e1c025ed040da40841d2321bd02ee52238ffd698",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97275,
+        "duration": 60.001,
+        "bytes": 739449
+      }
+    },
+    "score:culture_castilian_arrival": {
+      "id": "score:culture_castilian_arrival",
+      "file": "audio/music/polished2/score-culture_castilian_arrival.m4a",
+      "title": "A Room Beyond the Harbour",
+      "culture": "Castilian",
+      "group": "castilian",
+      "seconds": 72.72727891156462,
+      "sha256": "80795a0f0c3c6334cb9612c4a4e121fe9bfc5858929c42b32071d8964938d990",
+      "source_catalogue": "recorded-polish-2/score-culture_castilian_arrival.m4a",
+      "source_sha256": "87c8f10712e2928810b52134223a8f22192e676574c17ee4d4fb9d81166999f1",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97438,
+        "duration": 72.749,
+        "bytes": 897525
+      }
+    },
+    "score:culture_castilian_work": {
+      "id": "score:culture_castilian_work",
+      "file": "audio/music/polished2/score-culture_castilian_work.m4a",
+      "title": "Thread Through the New Cloth",
+      "culture": "Castilian",
+      "group": "castilian",
+      "seconds": 40.0,
+      "sha256": "f27851d1ff250824b4d5ee6a8a2e0b98a8406b5e0441fb792aedbb2551995945",
+      "source_catalogue": "recorded-polish-2/score-culture_castilian_work.m4a",
+      "source_sha256": "dc6dccdd0b91a4283951c7b3914fa7efb26178f1b45adb20b6fbc0855eb70be6",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97530,
+        "duration": 40.008,
+        "bytes": 495129
+      }
+    },
+    "score:culture_castilian_hearth": {
+      "id": "score:culture_castilian_hearth",
+      "file": "audio/music/polished2/score-culture_castilian_hearth.m4a",
+      "title": "The Street Above the Hearth",
+      "culture": "Castilian",
+      "group": "castilian",
+      "seconds": 55.384625850340136,
+      "sha256": "5d912c99d4de8bed3293fb0ce78811316a06cc86aa550109f8f139694048bd4a",
+      "source_catalogue": "recorded-polish-2/score-culture_castilian_hearth.m4a",
+      "source_sha256": "d02ef9b016d590215d64675575c85e73a3b40469043d9d168050eca56eaeece5",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97293,
+        "duration": 55.403,
+        "bytes": 683093
+      }
+    },
+    "score:culture_castilian_grief": {
+      "id": "score:culture_castilian_grief",
+      "file": "audio/music/polished2/score-culture_castilian_grief.m4a",
+      "title": "A Letter Never Carried",
+      "culture": "Castilian",
+      "group": "castilian",
+      "seconds": 66.66666666666667,
+      "sha256": "974cdbcf7646e09895afd85bce22802988f6e5b0edebd76c9fb3f340fc6f93d9",
+      "source_catalogue": "recorded-polish-2/score-culture_castilian_grief.m4a",
+      "source_sha256": "71f0c7a731fede5dc5242d90ab3aabc62339f76839cd4f63efef96733b9c86ab",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 63615,
+        "duration": 66.688,
+        "bytes": 540868
+      }
+    },
+    "score:culture_castilian_danger": {
+      "id": "score:culture_castilian_danger",
+      "file": "audio/music/polished2/score-culture_castilian_danger.m4a",
+      "title": "Beside the Harbour Gate",
+      "culture": "Castilian",
+      "group": "castilian",
+      "seconds": 36.92308390022676,
+      "sha256": "a0d33e9c081243a87a2d1e578c163e9a6e947daebe7697c645adcda9d153c382",
+      "source_catalogue": "recorded-polish-2/score-culture_castilian_danger.m4a",
+      "source_sha256": "5a99cfdd03e2b8be4659e421259afddff89383cee0930d87f6c84ccf762ecbf5",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97639,
+        "duration": 36.943,
+        "bytes": 457879
+      }
+    },
+    "score:culture_castilian_hope": {
+      "id": "score:culture_castilian_hope",
+      "file": "audio/music/polished2/score-culture_castilian_hope.m4a",
+      "title": "Bread for Another Morning",
+      "culture": "Castilian",
+      "group": "castilian",
+      "seconds": 51.42857142857143,
+      "sha256": "9e382873c18affa5a14576b8a56b194b28e2bbcac48fc9e5296f355dec2eccbd",
+      "source_catalogue": "recorded-polish-2/score-culture_castilian_hope.m4a",
+      "source_sha256": "eb28e599db053cc4016147d812141a2bfc64f54d3fa7eb069e1f30e9e2ad0924",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97201,
+        "duration": 51.433,
+        "bytes": 633718
+      }
+    },
+    "ndasaro": {
+      "id": "ndasaro",
+      "file": "audio/music/conscience12/ndasaro.m4a",
+      "title": "A Name Missing from the Line",
+      "culture": "Ndasaro",
+      "group": "ndasaro",
+      "seconds": 30.0,
+      "sha256": "df7921103a278cef6286df91199ba49a06b55d1e89d8d99af6584b2d5ae9831c",
+      "source_catalogue": "recorded-polish-2/ndasaro.m4a",
+      "source_sha256": "df7921103a278cef6286df91199ba49a06b55d1e89d8d99af6584b2d5ae9831c",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 2,
+        "bit_rate": 193855,
+        "duration": 30.0,
+        "bytes": 734676
+      }
+    },
+    "talowe": {
+      "id": "talowe",
+      "file": "audio/music/conscience12/talowe.m4a",
+      "title": "The Returned Are Listening",
+      "culture": "T\u00e1lowe",
+      "group": "talowe",
+      "seconds": 30.0,
+      "sha256": "595c090de755ef7ca7f926691ec2752e8ee81fe2b9c0c75ce8bd1c5a761aea87",
+      "source_catalogue": "recorded-polish-2/talowe.m4a",
+      "source_sha256": "595c090de755ef7ca7f926691ec2752e8ee81fe2b9c0c75ce8bd1c5a761aea87",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 2,
+        "bit_rate": 191884,
+        "duration": 30.0,
+        "bytes": 727275
+      }
+    },
+    "hirombe": {
+      "id": "hirombe",
+      "file": "audio/music/conscience12/hirombe.m4a",
+      "title": "A Moon Without an Answer",
+      "culture": "Hirombe",
+      "group": "hirombe",
+      "seconds": 30.0,
+      "sha256": "21c2565a17c383a8c1881655dcae477a0b454619dca5d49f3d671c18d2fbcb46",
+      "source_catalogue": "recorded-polish-2/hirombe.m4a",
+      "source_sha256": "21c2565a17c383a8c1881655dcae477a0b454619dca5d49f3d671c18d2fbcb46",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 2,
+        "bit_rate": 193040,
+        "duration": 30.0,
+        "bytes": 731612
+      }
+    },
+    "french": {
+      "id": "french",
+      "file": "audio/music/conscience12/french.m4a",
+      "title": "The Vigil After Your Hand",
+      "culture": "French",
+      "group": "french",
+      "seconds": 30.0,
+      "sha256": "604778a1a383e00bcd04aab535456c94c17caa45a9da337676ee8e6e09baa005",
+      "source_catalogue": "recorded-polish-2/french.m4a",
+      "source_sha256": "604778a1a383e00bcd04aab535456c94c17caa45a9da337676ee8e6e09baa005",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 2,
+        "bit_rate": 192331,
+        "duration": 30.0,
+        "bytes": 728951
+      }
+    },
+    "english": {
+      "id": "english",
+      "file": "audio/music/conscience12/english.m4a",
+      "title": "Someone Will Keep Their Candle",
+      "culture": "English",
+      "group": "english",
+      "seconds": 30.0,
+      "sha256": "106ad903095508d01b63c3e0ed533884018f56ac54ae5b847d448be64b077bc2",
+      "source_catalogue": "recorded-polish-2/english.m4a",
+      "source_sha256": "106ad903095508d01b63c3e0ed533884018f56ac54ae5b847d448be64b077bc2",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 2,
+        "bit_rate": 191351,
+        "duration": 30.0,
+        "bytes": 725278
+      }
+    },
+    "keistila": {
+      "id": "keistila",
+      "file": "audio/music/conscience12/keistila.m4a",
+      "title": "Ash That Will Not Wash Away",
+      "culture": "Keistila",
+      "group": "keistila",
+      "seconds": 30.0,
+      "sha256": "8f6fbc812a619b68572fd152397a30a4391bf7994440bb6beb68889c52f37675",
+      "source_catalogue": "recorded-polish-2/keistila.m4a",
+      "source_sha256": "8f6fbc812a619b68572fd152397a30a4391bf7994440bb6beb68889c52f37675",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 2,
+        "bit_rate": 71278,
+        "duration": 30.0,
+        "bytes": 274653
+      }
+    },
+    "bigbaka": {
+      "id": "bigbaka",
+      "file": "audio/music/conscience12/bigbaka.m4a",
+      "title": "One Ship, One Name Less",
+      "culture": "Bigbaka",
+      "group": "bigbaka",
+      "seconds": 30.0,
+      "sha256": "77a867450abfa18a11dd8615c84696079c8b229557eb6e94352c35d70cc3d080",
+      "source_catalogue": "recorded-polish-2/bigbaka.m4a",
+      "source_sha256": "77a867450abfa18a11dd8615c84696079c8b229557eb6e94352c35d70cc3d080",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 2,
+        "bit_rate": 194676,
+        "duration": 30.0,
+        "bytes": 737752
+      }
+    },
+    "ladino": {
+      "id": "ladino",
+      "file": "audio/music/conscience12/ladino.m4a",
+      "title": "The Name Beneath the Saint",
+      "culture": "Ladino",
+      "group": "ladino",
+      "seconds": 30.0,
+      "sha256": "cc5a7b8e2fc837ecf7604ba417e54038b5e00fc4c9c35a32d21ef9235fc212b6",
+      "source_catalogue": "recorded-polish-2/ladino.m4a",
+      "source_sha256": "cc5a7b8e2fc837ecf7604ba417e54038b5e00fc4c9c35a32d21ef9235fc212b6",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 2,
+        "bit_rate": 71278,
+        "duration": 30.0,
+        "bytes": 274652
+      }
+    },
+    "score:community_ladino": {
+      "id": "score:community_ladino",
+      "file": "audio/music/polished2/score-community_ladino.m4a",
+      "title": "The Name Kept Behind the Saint",
+      "culture": "Ladino",
+      "group": "ladino",
+      "seconds": 73.84614512471656,
+      "sha256": "a1a8abfe27cc536a98eec1ac0cb52f4ef126f60068adaa8347f8a62daa3ec0ab",
+      "source_catalogue": "recorded-polish-2/score-community_ladino.m4a",
+      "source_sha256": "6f7c7324289f0e303702e8d06a19491dcf6336ac8c64418860875cb2f518b6d3",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97902,
+        "duration": 73.863,
+        "bytes": 915536
+      }
+    },
+    "nasi": {
+      "id": "nasi",
+      "file": "audio/music/conscience12/nasi.m4a",
+      "title": "The Shore Lamp Waits",
+      "culture": "Nasi",
+      "group": "nasi",
+      "seconds": 30.0,
+      "sha256": "43534f15731e9c58be473c29167b9f08a8bb7f93f1a2a6f54e8d5fa58eac71a1",
+      "source_catalogue": "recorded-polish-2/nasi.m4a",
+      "source_sha256": "43534f15731e9c58be473c29167b9f08a8bb7f93f1a2a6f54e8d5fa58eac71a1",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 2,
+        "bit_rate": 64962,
+        "duration": 30.0,
+        "bytes": 250945
+      }
+    },
+    "score:community_nasi": {
+      "id": "score:community_nasi",
+      "file": "audio/music/polished2/score-community_nasi.m4a",
+      "title": "The Lamp Where Two Seas Meet",
+      "culture": "Nasi",
+      "group": "nasi",
+      "seconds": 73.84614512471656,
+      "sha256": "152ad32346ae3c0dbff1975f4e2b1616c42c5aa126bfc6ef4a8d2a06b6ed6861",
+      "source_catalogue": "recorded-polish-2/score-community_nasi.m4a",
+      "source_sha256": "dc8be79fb8ae10159b65b9f580e35841ba9b2522207afd59d928d51262223195",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 95425,
+        "duration": 73.863,
+        "bytes": 892653
+      }
+    },
+    "meiskeila": {
+      "id": "meiskeila",
+      "file": "audio/music/conscience12/meiskeila.m4a",
+      "title": "An Empty Place at Three Hearths",
+      "culture": "Meiskeila",
+      "group": "meiskeila",
+      "seconds": 30.0,
+      "sha256": "5c506a10892a65dfc80cac3618ce4a90cb07db25122c99def2f35d55ae679d51",
+      "source_catalogue": "recorded-polish-2/meiskeila.m4a",
+      "source_sha256": "5c506a10892a65dfc80cac3618ce4a90cb07db25122c99def2f35d55ae679d51",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 44100,
+        "channels": 2,
+        "bit_rate": 67127,
+        "duration": 30.0,
+        "bytes": 259080
+      }
+    },
+    "score:community_meiskeila": {
+      "id": "score:community_meiskeila",
+      "file": "audio/music/polished2/score-community_meiskeila.m4a",
+      "title": "Three Fires, One Door",
+      "culture": "Meiskeila",
+      "group": "meiskeila",
+      "seconds": 72.0,
+      "sha256": "77a53437c0ac3ef001bcd9f771150f1c158da46a33bc00f3ee9e47cd26c35f52",
+      "source_catalogue": "recorded-polish-2/score-community_meiskeila.m4a",
+      "source_sha256": "a09cef8d445769384046d8dff6c3a2bd700f199077f0df1c6392b3e1d401ecc8",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97033,
+        "duration": 72.006,
+        "bytes": 884738
+      }
+    },
+    "score:mix_keilan_castilian": {
+      "id": "score:mix_keilan_castilian",
+      "file": "audio/music/polished2/score-mix_keilan_castilian.m4a",
+      "title": "Ash Between Two Hearths",
+      "culture": "Keilan & Castilian",
+      "group": "keilan-and-castilian",
+      "seconds": 75.78947845804989,
+      "sha256": "0fa7cf8728a1ab5a45fef811c4764ed3039353fbf511bdbd38dbfc9f1498bd39",
+      "source_catalogue": "recorded-polish-2/score-mix_keilan_castilian.m4a",
+      "source_sha256": "1d8774e0cdf410696ab28941cb95ab253f66d5b32e1e0e6d0844cfd5c2876929",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96480,
+        "duration": 75.79,
+        "bytes": 925879
+      }
+    },
+    "score:contact_keilan_castilian": {
+      "id": "score:contact_keilan_castilian",
+      "file": "audio/music/polished2/score-contact_keilan_castilian.m4a",
+      "title": "An Answer from Castilian",
+      "culture": "Keilan & Castilian",
+      "group": "keilan-and-castilian",
+      "seconds": 42.35294784580499,
+      "sha256": "42bfbf3e65d7f9c46801dc403b073451159f945dfca2e8746774e6198a0cccaa",
+      "source_catalogue": "recorded-polish-2/score-contact_keilan_castilian.m4a",
+      "source_sha256": "b01af6afd16a7ef3139e62fb0289649f76ded4e8b614ce5cab5ad71a0d169a21",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 92301,
+        "duration": 42.354,
+        "bytes": 496308
+      }
+    },
+    "score:grown_keilan_castilian": {
+      "id": "score:grown_keilan_castilian",
+      "file": "audio/music/polished2/score-grown_keilan_castilian.m4a",
+      "title": "What Our Children Make of It: Castilian",
+      "culture": "Keilan & Castilian",
+      "group": "keilan-and-castilian",
+      "seconds": 75.78947845804989,
+      "sha256": "a506d17eb798f82e24ebf930daeae7b45a48a8128addd1d2a13a2d5eeb741b99",
+      "source_catalogue": "recorded-polish-2/score-grown_keilan_castilian.m4a",
+      "source_sha256": "a35d0a578d60c3d75dba827fa6982d2595be71ee6966bc9eb6ea3dad46a41b58",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96440,
+        "duration": 75.79,
+        "bytes": 925509
+      }
+    },
+    "score:public_keilan_castilian": {
+      "id": "score:public_keilan_castilian",
+      "file": "audio/music/polished2/score-public_keilan_castilian.m4a",
+      "title": "The Tune They Let Us Play: Castilian",
+      "culture": "Keilan & Castilian",
+      "group": "keilan-and-castilian",
+      "seconds": 61.93548752834467,
+      "sha256": "706b39b52c80b70cc42d52aac02e36cfbed19443b1659aa2e1a9d0ca0e73fa43",
+      "source_catalogue": "recorded-polish-2/score-public_keilan_castilian.m4a",
+      "source_sha256": "8a91b74dd82bb6d0241645112dd5f408eda14d4f5e943ecc881eb61298054325",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 92341,
+        "duration": 61.951,
+        "bytes": 725183
+      }
+    },
+    "score:mix_keilan_ndasaro": {
+      "id": "score:mix_keilan_ndasaro",
+      "file": "audio/music/polished2/score-mix_keilan_ndasaro.m4a",
+      "title": "The River Finds the Hearth",
+      "culture": "Keilan & Ndasaro",
+      "group": "keilan-and-ndasaro",
+      "seconds": 75.78947845804989,
+      "sha256": "fd40616c05dd6b3140f8022d39aee4a6e7a0afa2f54a686946b43376b12d546c",
+      "source_catalogue": "recorded-polish-2/score-mix_keilan_ndasaro.m4a",
+      "source_sha256": "cbb68a276332374e01a8ca7597f4f26e0aad48de80359fb6bc3164416956b2c7",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 95349,
+        "duration": 75.79,
+        "bytes": 915156
+      }
+    },
+    "score:contact_keilan_ndasaro": {
+      "id": "score:contact_keilan_ndasaro",
+      "file": "audio/music/polished2/score-contact_keilan_ndasaro.m4a",
+      "title": "An Answer from Ndasaro",
+      "culture": "Keilan & Ndasaro",
+      "group": "keilan-and-ndasaro",
+      "seconds": 42.35294784580499,
+      "sha256": "24eb478d3ed096125eb30a3913a699254286146c3ab8120f9790d38e7fabbc58",
+      "source_catalogue": "recorded-polish-2/score-contact_keilan_ndasaro.m4a",
+      "source_sha256": "d5ed3ae5d0b068850d960bdd6bc5eeafc13c79798ce144bff4a06f74116d0fb9",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 91728,
+        "duration": 42.354,
+        "bytes": 493268
+      }
+    },
+    "score:grown_keilan_ndasaro": {
+      "id": "score:grown_keilan_ndasaro",
+      "file": "audio/music/polished2/score-grown_keilan_ndasaro.m4a",
+      "title": "What Our Children Make of It: Ndasaro",
+      "culture": "Keilan & Ndasaro",
+      "group": "keilan-and-ndasaro",
+      "seconds": 75.78947845804989,
+      "sha256": "773c5246ffbf7ce0b76ed578ea083b1df6767148f11d7772b09d41063fabd778",
+      "source_catalogue": "recorded-polish-2/score-grown_keilan_ndasaro.m4a",
+      "source_sha256": "833e120dfff1a202db0bfe5e1154d75499e9b1484cb5853ca5036fb59f73bee7",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 95160,
+        "duration": 75.79,
+        "bytes": 913378
+      }
+    },
+    "score:public_keilan_ndasaro": {
+      "id": "score:public_keilan_ndasaro",
+      "file": "audio/music/polished2/score-public_keilan_ndasaro.m4a",
+      "title": "The Tune They Let Us Play: Ndasaro",
+      "culture": "Keilan & Ndasaro",
+      "group": "keilan-and-ndasaro",
+      "seconds": 61.93548752834467,
+      "sha256": "0b43d94a39a417df799e74d3873d6d8eab5c5a24127d8b62d2d5f293a8369540",
+      "source_catalogue": "recorded-polish-2/score-public_keilan_ndasaro.m4a",
+      "source_sha256": "fe0810299f68919c732814b136ba7cc36145d38eb74ce7821b4f8143a4b1c0ce",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 91001,
+        "duration": 61.951,
+        "bytes": 714802
+      }
+    },
+    "score:mix_keilan_talowe": {
+      "id": "score:mix_keilan_talowe",
+      "file": "audio/music/polished2/score-mix_keilan_talowe.m4a",
+      "title": "A Courtyard Around the Old Fire",
+      "culture": "Keilan & T\u00e1lowe",
+      "group": "keilan-and-talowe",
+      "seconds": 73.84614512471656,
+      "sha256": "bcff13aec87f2beff0794c54276b1a1bf7c36755b33cf96eaa3fcfa424dd6b3f",
+      "source_catalogue": "recorded-polish-2/score-mix_keilan_talowe.m4a",
+      "source_sha256": "1bfc369b20409c49c9e3b4e69b2e5555bccb96ab3085190b6506dec760d0fb42",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 95589,
+        "duration": 73.863,
+        "bytes": 894174
+      }
+    },
+    "score:contact_keilan_talowe": {
+      "id": "score:contact_keilan_talowe",
+      "file": "audio/music/polished2/score-contact_keilan_talowe.m4a",
+      "title": "An Answer from T\u00e1lowe",
+      "culture": "Keilan & T\u00e1lowe",
+      "group": "keilan-and-talowe",
+      "seconds": 42.35294784580499,
+      "sha256": "b16c40796c95715146042a7d758b90c1ccca9c9d71566930a7726a4020131ab0",
+      "source_catalogue": "recorded-polish-2/score-contact_keilan_talowe.m4a",
+      "source_sha256": "0ff4f4a0b5ae18892ee00b240ab23e256a36a38498d40389e22567f73b25c708",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 90432,
+        "duration": 42.354,
+        "bytes": 486401
+      }
+    },
+    "score:grown_keilan_talowe": {
+      "id": "score:grown_keilan_talowe",
+      "file": "audio/music/polished2/score-grown_keilan_talowe.m4a",
+      "title": "What Our Children Make of It: T\u00e1lowe",
+      "culture": "Keilan & T\u00e1lowe",
+      "group": "keilan-and-talowe",
+      "seconds": 73.84614512471656,
+      "sha256": "e31a6c5278f1404a58e0830e8a5e1827ee1c3a4cbc9952013b590c49fddcc0f8",
+      "source_catalogue": "recorded-polish-2/score-grown_keilan_talowe.m4a",
+      "source_sha256": "b129d4d535c819dd8c3f1be84d7222b5a7e5dcdbede9ff7e2e055e7bf9a671b1",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96366,
+        "duration": 73.863,
+        "bytes": 901349
+      }
+    },
+    "score:public_keilan_talowe": {
+      "id": "score:public_keilan_talowe",
+      "file": "audio/music/polished2/score-public_keilan_talowe.m4a",
+      "title": "The Tune They Let Us Play: T\u00e1lowe",
+      "culture": "Keilan & T\u00e1lowe",
+      "group": "keilan-and-talowe",
+      "seconds": 61.93548752834467,
+      "sha256": "b4ff5b7db3f7c707ff1e5d8999a164b3086c6c1d5964fc693bf28dd2ed73d925",
+      "source_catalogue": "recorded-polish-2/score-public_keilan_talowe.m4a",
+      "source_sha256": "7d07717691e199ee8025f0ab096518e0f68836df3e5dcc0926d02ab709651180",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 90778,
+        "duration": 61.951,
+        "bytes": 713072
+      }
+    },
+    "score:mix_keilan_hirombe": {
+      "id": "score:mix_keilan_hirombe",
+      "file": "audio/music/polished2/score-mix_keilan_hirombe.m4a",
+      "title": "Seed Beside the Ash",
+      "culture": "Keilan & Hirombe",
+      "group": "keilan-and-hirombe",
+      "seconds": 75.78947845804989,
+      "sha256": "64238cdf1c70d4ce0c8365e2222a33a2edbd1ccd04eea6e4cb981976ee9f3d30",
+      "source_catalogue": "recorded-polish-2/score-mix_keilan_hirombe.m4a",
+      "source_sha256": "9f211bea52f283a175f019d0454cc3cf1fb6fe94ac3bc3160e657f484642a9dc",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 95921,
+        "duration": 75.79,
+        "bytes": 920571
+      }
+    },
+    "score:contact_keilan_hirombe": {
+      "id": "score:contact_keilan_hirombe",
+      "file": "audio/music/polished2/score-contact_keilan_hirombe.m4a",
+      "title": "An Answer from Hirombe",
+      "culture": "Keilan & Hirombe",
+      "group": "keilan-and-hirombe",
+      "seconds": 42.35294784580499,
+      "sha256": "bd3e7f825ffbb20199d622fa4ce44078217c551c4a3f96eb13104f9af1a2d570",
+      "source_catalogue": "recorded-polish-2/score-contact_keilan_hirombe.m4a",
+      "source_sha256": "a6ae54484490d51ecb90d2a72874f254d39b2a391c767019363690bd74445f71",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 83501,
+        "duration": 42.354,
+        "bytes": 449678
+      }
+    },
+    "score:grown_keilan_hirombe": {
+      "id": "score:grown_keilan_hirombe",
+      "file": "audio/music/polished2/score-grown_keilan_hirombe.m4a",
+      "title": "What Our Children Make of It: Hirombe",
+      "culture": "Keilan & Hirombe",
+      "group": "keilan-and-hirombe",
+      "seconds": 75.78947845804989,
+      "sha256": "6f5d9c6470e77846bb574bf247226e797378ae29f542e7f7dd24c44ea563ccb6",
+      "source_catalogue": "recorded-polish-2/score-grown_keilan_hirombe.m4a",
+      "source_sha256": "f8ed8f8880d20e31f3400a56b7c4c8ebbfcbe8ad3339c699ce95cb9a24170d4f",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96200,
+        "duration": 75.79,
+        "bytes": 923236
+      }
+    },
+    "score:public_keilan_hirombe": {
+      "id": "score:public_keilan_hirombe",
+      "file": "audio/music/polished2/score-public_keilan_hirombe.m4a",
+      "title": "The Tune They Let Us Play: Hirombe",
+      "culture": "Keilan & Hirombe",
+      "group": "keilan-and-hirombe",
+      "seconds": 61.93548752834467,
+      "sha256": "39517678478ecbf7e8195057d784f97a86f48a916a92d5f695c899f83a2a4835",
+      "source_catalogue": "recorded-polish-2/score-public_keilan_hirombe.m4a",
+      "source_sha256": "ab9af763995d7bc56d6b9a009e1e7c42812c96cb98810dd4c2cd6b9beaeb6b98",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 93402,
+        "duration": 61.951,
+        "bytes": 733404
+      }
+    },
+    "score:mix_keilan_french": {
+      "id": "score:mix_keilan_french",
+      "file": "audio/music/polished2/score-mix_keilan_french.m4a",
+      "title": "Laurel and Apple Blossom",
+      "culture": "Keilan & French",
+      "group": "keilan-and-french",
+      "seconds": 61.714285714285715,
+      "sha256": "4bb87e887caa5bc498473643eff3cb07321ad58eb5c7550f5bf5589fe1f73e00",
+      "source_catalogue": "recorded-polish-2/score-mix_keilan_french.m4a",
+      "source_sha256": "10f2466c1af04dee0b7fadc419964c317dffe6e7967066b97f7fb71e7bededc9",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97173,
+        "duration": 61.719,
+        "bytes": 759766
+      }
+    },
+    "score:contact_keilan_french": {
+      "id": "score:contact_keilan_french",
+      "file": "audio/music/polished2/score-contact_keilan_french.m4a",
+      "title": "An Answer from French",
+      "culture": "Keilan & French",
+      "group": "keilan-and-french",
+      "seconds": 42.35294784580499,
+      "sha256": "1456c0c26a844b38162cf1758363d20976cab0c78872ac759b78b21307891bf0",
+      "source_catalogue": "recorded-polish-2/score-contact_keilan_french.m4a",
+      "source_sha256": "a4d8a1d1fa4aeab94bad8c9be8ed591012e9d025379d949a5f4300001f525e50",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 92129,
+        "duration": 42.354,
+        "bytes": 495393
+      }
+    },
+    "score:grown_keilan_french": {
+      "id": "score:grown_keilan_french",
+      "file": "audio/music/polished2/score-grown_keilan_french.m4a",
+      "title": "What Our Children Make of It: French",
+      "culture": "Keilan & French",
+      "group": "keilan-and-french",
+      "seconds": 61.714285714285715,
+      "sha256": "de2cb2c191a8d6bd2af1bb7b15306e143687bce364f808d6097514d50dee2255",
+      "source_catalogue": "recorded-polish-2/score-grown_keilan_french.m4a",
+      "source_sha256": "d76a90c19f284e460a2d4c38f4dd8ae655b0bd496b47be8b36319c12fe77d9f9",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97262,
+        "duration": 61.719,
+        "bytes": 760460
+      }
+    },
+    "score:public_keilan_french": {
+      "id": "score:public_keilan_french",
+      "file": "audio/music/polished2/score-public_keilan_french.m4a",
+      "title": "The Tune They Let Us Play: French",
+      "culture": "Keilan & French",
+      "group": "keilan-and-french",
+      "seconds": 46.45160997732426,
+      "sha256": "6e3c297cd10f752079ba64c0741751eea1263d3b74e5f44ef610b36885a18fdd",
+      "source_catalogue": "recorded-polish-2/score-public_keilan_french.m4a",
+      "source_sha256": "ecf5cabebd234bac7ee2b6e90458767ca0e9d1b8d9c6d5d0a97ccd2ddf1f00ee",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96182,
+        "duration": 46.464,
+        "bytes": 566799
+      }
+    },
+    "score:mix_keilan_english": {
+      "id": "score:mix_keilan_english",
+      "file": "audio/music/polished2/score-mix_keilan_english.m4a",
+      "title": "A Window Toward the Same Sea",
+      "culture": "Keilan & English",
+      "group": "keilan-and-english",
+      "seconds": 55.384625850340136,
+      "sha256": "492f8e80de74fde95dabebf1186ecadefa262cf7df899e7bae37b78411a67ac8",
+      "source_catalogue": "recorded-polish-2/score-mix_keilan_english.m4a",
+      "source_sha256": "8eb242c092625a21c34c4b66288fd9a32a1c91b74d6917363006eb9477c796cc",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97439,
+        "duration": 55.403,
+        "bytes": 684109
+      }
+    },
+    "score:contact_keilan_english": {
+      "id": "score:contact_keilan_english",
+      "file": "audio/music/polished2/score-contact_keilan_english.m4a",
+      "title": "An Answer from English",
+      "culture": "Keilan & English",
+      "group": "keilan-and-english",
+      "seconds": 42.35294784580499,
+      "sha256": "edb5eb806de1276b0b3393e2aecde8d76aff657b40491e2d12fc662d7f108676",
+      "source_catalogue": "recorded-polish-2/score-contact_keilan_english.m4a",
+      "source_sha256": "5d96431789895da50c25529296816a8c59a5f9b6269e8bbc993261ab9cd259bc",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 91560,
+        "duration": 42.354,
+        "bytes": 492380
+      }
+    },
+    "score:grown_keilan_english": {
+      "id": "score:grown_keilan_english",
+      "file": "audio/music/polished2/score-grown_keilan_english.m4a",
+      "title": "What Our Children Make of It: English",
+      "culture": "Keilan & English",
+      "group": "keilan-and-english",
+      "seconds": 55.384625850340136,
+      "sha256": "50247728ad751a5c32ad06d7bb9cb7ff8da898d336d7d0e0bdf36513441817ec",
+      "source_catalogue": "recorded-polish-2/score-grown_keilan_english.m4a",
+      "source_sha256": "4a1d00398ddbb1dffad53fbb807e8547125639a121daa1d2197adfb4a5b6e9f4",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97254,
+        "duration": 55.403,
+        "bytes": 682837
+      }
+    },
+    "score:public_keilan_english": {
+      "id": "score:public_keilan_english",
+      "file": "audio/music/polished2/score-public_keilan_english.m4a",
+      "title": "The Tune They Let Us Play: English",
+      "culture": "Keilan & English",
+      "group": "keilan-and-english",
+      "seconds": 46.45160997732426,
+      "sha256": "0d15de0c2dda15ff37a5dc5ac08734e0e63630f59d7a170512dff613b611cbd4",
+      "source_catalogue": "recorded-polish-2/score-public_keilan_english.m4a",
+      "source_sha256": "c2d149ce0211fe52def6f54833e579d67780ad1ec320289a530cbdcda2f78932",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 95666,
+        "duration": 46.464,
+        "bytes": 563805
+      }
+    },
+    "score:mix_castilian_ndasaro": {
+      "id": "score:mix_castilian_ndasaro",
+      "file": "audio/music/polished2/score-mix_castilian_ndasaro.m4a",
+      "title": "A Name Beyond the Ledger",
+      "culture": "Castilian & Ndasaro",
+      "group": "castilian-and-ndasaro",
+      "seconds": 75.78947845804989,
+      "sha256": "e012d3a13819dc95aaf3da2b2add427e7f9b6b40c9f458ed75f1a076eeb22fe1",
+      "source_catalogue": "recorded-polish-2/score-mix_castilian_ndasaro.m4a",
+      "source_sha256": "6c08d739e009a5a6269c5bf6b1ae2b7ca8f637557caee9d22011d9df772a401b",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96886,
+        "duration": 75.79,
+        "bytes": 929726
+      }
+    },
+    "score:mix_castilian_talowe": {
+      "id": "score:mix_castilian_talowe",
+      "file": "audio/music/polished2/score-mix_castilian_talowe.m4a",
+      "title": "The Street and the Courtyard",
+      "culture": "Castilian & T\u00e1lowe",
+      "group": "castilian-and-talowe",
+      "seconds": 72.0,
+      "sha256": "dd1a263b602c6b69a7823f5738bb115c8c919d2f346242e5ae90ae495b3cf8c8",
+      "source_catalogue": "recorded-polish-2/score-mix_castilian_talowe.m4a",
+      "source_sha256": "83bfc1d02f9b7ea6a470450adbe459584d5b16ea5487021aa91ff9b395642299",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96157,
+        "duration": 72.006,
+        "bytes": 876853
+      }
+    },
+    "score:mix_castilian_hirombe": {
+      "id": "score:mix_castilian_hirombe",
+      "file": "audio/music/polished2/score-mix_castilian_hirombe.m4a",
+      "title": "Grain Kept in Two Hands",
+      "culture": "Castilian & Hirombe",
+      "group": "castilian-and-hirombe",
+      "seconds": 77.83784580498866,
+      "sha256": "13adc5719301ce163325c100393a292fe139d820c4183df77d076bcaafb542dd",
+      "source_catalogue": "recorded-polish-2/score-mix_castilian_hirombe.m4a",
+      "source_sha256": "7c4d2e791ed7e043c6247e94e798c015f66b654cdcf45ba1f27b16d527e98863",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97831,
+        "duration": 77.857,
+        "bytes": 964209
+      }
+    },
+    "score:mix_castilian_french": {
+      "id": "score:mix_castilian_french",
+      "file": "audio/music/polished2/score-mix_castilian_french.m4a",
+      "title": "Two Orchards on the Wind",
+      "culture": "Castilian & French",
+      "group": "castilian-and-french",
+      "seconds": 60.0,
+      "sha256": "df05c2a60089eadb028d85f0ca2208f49e9d6102ad16629d3cfa8d9b2aca9e58",
+      "source_catalogue": "recorded-polish-2/score-mix_castilian_french.m4a",
+      "source_sha256": "feb5a4a937fe45b9ab184448813dd6c210a50520f2af66b99dfa3b3fc7c61a91",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97656,
+        "duration": 60.001,
+        "bytes": 742306
+      }
+    },
+    "score:mix_castilian_english": {
+      "id": "score:mix_castilian_english",
+      "file": "audio/music/polished2/score-mix_castilian_english.m4a",
+      "title": "Cloth Along the Harbour",
+      "culture": "Castilian & English",
+      "group": "castilian-and-english",
+      "seconds": 72.0,
+      "sha256": "a9e744cf546a4bfb8657faab49af96410ce1df9a657ce1e617b53c75da758481",
+      "source_catalogue": "recorded-polish-2/score-mix_castilian_english.m4a",
+      "source_sha256": "8b1c27f8173e2e6ec28a4a53a1e2d5190342257c91c75b6c8ac5f8c31daffb53",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 97392,
+        "duration": 72.006,
+        "bytes": 887971
+      }
+    },
+    "score:customization": {
+      "id": "score:customization",
+      "file": "audio/music/polished2/score-customization.m4a",
+      "title": "A Home I Have Not Found",
+      "culture": "All cultures",
+      "group": "shared",
+      "seconds": 232.72727891156464,
+      "sha256": "9871c84d2fbc995c34daa2ad5fa517f13e05a7e5a0aae9b78738fa72c8a536ad",
+      "source_catalogue": "recorded-polish-2/score-customization.m4a",
+      "source_sha256": "d9cadae21b3ad387d506e36aa56c5bbd717446a9316ef0fb4b5f245386f9c4bd",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 96145,
+        "duration": 232.734,
+        "bytes": 2828518
+      }
+    },
+    "ndasaro-reference": {
+      "id": "ndasaro-reference",
+      "file": "audio/music/polished2/ndasaro-reference.m4a",
+      "title": "Every Name Along the Saro",
+      "culture": "Ndasaro",
+      "group": "ndasaro",
+      "seconds": 102.85714285714286,
+      "sha256": "6185206f707498779b85a70aee649d073228bb2f54964ff69d87a185cb08c38b",
+      "source_catalogue": "recorded-polish-2/ndasaro-reference.m4a",
+      "source_sha256": "fe6aa4580162d84971ce6c016447e01557f4872741858713805ce7b8aa6ddc55",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 102583,
+        "duration": 102.865,
+        "bytes": 1334290
+      }
+    },
+    "talowe-reference": {
+      "id": "talowe-reference",
+      "file": "audio/music/polished2/talowe-reference.m4a",
+      "title": "The Fourth-Day Square",
+      "culture": "T\u00e1lowe",
+      "group": "talowe",
+      "seconds": 100.0,
+      "sha256": "c74f8a6977fe80785622746aedd6f9e6c0027d3d1ffdb976dd97b61f24b21851",
+      "source_catalogue": "recorded-polish-2/talowe-reference.m4a",
+      "audio_license": "CC-BY-SA-4.0",
+      "source_sha256": "945e766a1944adab2bfc5151d9e360a52973416caa9af74077a83a0f48b5c013",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 100488,
+        "duration": 100.009,
+        "bytes": 1271199
+      }
+    },
+    "hirombe-reference": {
+      "id": "hirombe-reference",
+      "file": "audio/music/polished2/hirombe-reference.m4a",
+      "title": "Evening Beyond the Rice Dykes",
+      "culture": "Hirombe",
+      "group": "hirombe",
+      "seconds": 99.31034013605442,
+      "sha256": "30af5eb1786adfac0c29b5632e24f69e564281c13821432045bcf47f46a7d800",
+      "source_catalogue": "recorded-polish-2/hirombe-reference.m4a",
+      "source_sha256": "0d6bfe8b864ed21d17c6695c9d5c715add96f7806f1397f1d88958d3e90a2d88",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 103757,
+        "duration": 99.312,
+        "bytes": 1302875
+      }
+    },
+    "ladino-street": {
+      "id": "ladino-street",
+      "file": "audio/music/polished2/ladino-street.m4a",
+      "title": "The Street Knows Our Names",
+      "culture": "Ladino",
+      "group": "ladino",
+      "seconds": 134.73684807256237,
+      "sha256": "5c055568c7c97a86c13feb62948310596b0603affa5e839d3222aaa367d0030d",
+      "source_catalogue": "recorded-polish-2/ladino-street.m4a",
+      "source_sha256": "234f055bf9ced1070b42c447b6e26b0beabd575086f815410af6b1c0f0a32c61",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 101050,
+        "duration": 134.746,
+        "bytes": 1721251
+      }
+    },
+    "ladino-door": {
+      "id": "ladino-door",
+      "file": "audio/music/polished2/ladino-door.m4a",
+      "title": "A Door We Keep Open",
+      "culture": "Ladino",
+      "group": "ladino",
+      "seconds": 160.0,
+      "sha256": "1c164a00217704cde032d7e576787b4bbd8d06de1c946d68d54960fc33cf6fbb",
+      "source_catalogue": "recorded-polish-2/ladino-door.m4a",
+      "source_sha256": "5aa769cc888fe2449896ad6278d71cb00dbd0f0aa384540a7603767fce015ce4",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 98316,
+        "duration": 160.009,
+        "bytes": 1988833
+      }
+    },
+    "ladino-hall": {
+      "id": "ladino-hall",
+      "file": "audio/music/polished2/ladino-hall.m4a",
+      "title": "Dressed for Their Hall",
+      "culture": "Ladino",
+      "group": "ladino",
+      "seconds": 112.0,
+      "sha256": "57c8de425a038eaae48f37d010352851d6a5cad3b465ecacd45715736f489900",
+      "source_catalogue": "recorded-polish-2/ladino-hall.m4a",
+      "source_sha256": "007c67c0a995526a42f20552c2f18fdac2a3d38166ece05354b0c0598e710445",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 100534,
+        "duration": 112.014,
+        "bytes": 1424056
+      }
+    },
+    "ladino-name": {
+      "id": "ladino-name",
+      "file": "audio/music/polished2/ladino-name.m4a",
+      "title": "The Name They Couldn\u2019t Take",
+      "culture": "Ladino",
+      "group": "ladino",
+      "seconds": 151.57895691609977,
+      "sha256": "1d067354b202a7af70fadfdd311e323b2dbe47e10ea444ca21f87e1f5275687c",
+      "source_catalogue": "recorded-polish-2/ladino-name.m4a",
+      "source_sha256": "893b89e10b97fe85eb7861f5ed13bc748b0a889994f91e196ae30c660786628c",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 98423,
+        "duration": 151.58,
+        "bytes": 1886217
+      }
+    },
+    "bigbaka-hearth": {
+      "id": "bigbaka-hearth",
+      "file": "audio/music/polished2/bigbaka-hearth.m4a",
+      "title": "Many Roads, Our Hearth",
+      "culture": "Bigbaka",
+      "group": "bigbaka",
+      "seconds": 124.44444444444444,
+      "sha256": "4ac74400c26e2d3a8c61a81a034af7cab3a5c358f15b8f7281befc887567a0a4",
+      "source_catalogue": "recorded-polish-2/bigbaka-hearth.m4a",
+      "source_sha256": "baf8b15f55824d3125a6e10df0ef6c840674652a25ffdf2e540850129ab9a96a",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 102987,
+        "duration": 124.459,
+        "bytes": 1620187
+      }
+    },
+    "bigbaka-children": {
+      "id": "bigbaka-children",
+      "file": "audio/music/polished2/bigbaka-children.m4a",
+      "title": "What Our Children Carry",
+      "culture": "Bigbaka",
+      "group": "bigbaka",
+      "seconds": 132.41378684807256,
+      "sha256": "2bd32717c14844ec8273cae7b46d8825d9b0044477311c6214a8c98d2c1f1167",
+      "source_catalogue": "recorded-polish-2/bigbaka-children.m4a",
+      "source_sha256": "cdf1259e11848dcb86322b399991e653ac5f63920b7753f5f556547a1e5c2580",
+      "encoding": {
+        "codec": "aac",
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 103262,
+        "duration": 132.424,
+        "bytes": 1728260
+      }
+    }
+  },
+  "scenes": {
+    "arrival": "score:arrival",
+    "day": "score:day",
+    "hearth": "score:hearth",
+    "night": "score:night",
+    "tension": "score:tension",
+    "danger": "score:danger",
+    "grief": "score:grief",
+    "recovery": "score:recovery",
+    "hope": "score:hope",
+    "dawn": "score:dawn",
+    "dusk": "score:dusk",
+    "rain": "score:rain",
+    "shore": "score:shore",
+    "forest": "score:forest",
+    "work": "score:work",
+    "wagons": "score:wagons",
+    "seams": "score:seams",
+    "inhabited": "score:inhabited",
+    "keeping": "score:keeping",
+    "extraPlace": "score:extraPlace",
+    "thirteen": "score:thirteen",
+    "catchHeld": "score:catchHeld",
+    "raid": "score:raid",
+    "remembrance": "score:remembrance",
+    "brawl": "score:brawl",
+    "brawlPeak": "score:brawlPeak",
+    "brawlEnd": "score:brawlEnd",
+    "knockerVisit": "score:knockerVisit",
+    "nightFall": "score:nightFall",
+    "firstKnock": "score:firstKnock",
+    "storyFight": "score:storyFight",
+    "heritage_keilan": "score:heritage_keilan",
+    "culture_keilan_arrival": "score:culture_keilan_arrival",
+    "culture_keilan_work": "score:culture_keilan_work",
+    "culture_keilan_hearth": "score:culture_keilan_hearth",
+    "culture_keilan_grief": "score:culture_keilan_grief",
+    "culture_keilan_danger": "score:culture_keilan_danger",
+    "culture_keilan_hope": "score:culture_keilan_hope",
+    "heritage_castilian": "score:heritage_castilian",
+    "culture_castilian_arrival": "score:culture_castilian_arrival",
+    "culture_castilian_work": "score:culture_castilian_work",
+    "culture_castilian_hearth": "score:culture_castilian_hearth",
+    "culture_castilian_grief": "score:culture_castilian_grief",
+    "culture_castilian_danger": "score:culture_castilian_danger",
+    "culture_castilian_hope": "score:culture_castilian_hope",
+    "community_ladino": "score:community_ladino",
+    "community_nasi": "score:community_nasi",
+    "community_meiskeila": "score:community_meiskeila",
+    "mix_keilan_castilian": "score:mix_keilan_castilian",
+    "contact_keilan_castilian": "score:contact_keilan_castilian",
+    "grown_keilan_castilian": "score:grown_keilan_castilian",
+    "public_keilan_castilian": "score:public_keilan_castilian",
+    "mix_keilan_ndasaro": "score:mix_keilan_ndasaro",
+    "contact_keilan_ndasaro": "score:contact_keilan_ndasaro",
+    "grown_keilan_ndasaro": "score:grown_keilan_ndasaro",
+    "public_keilan_ndasaro": "score:public_keilan_ndasaro",
+    "mix_keilan_talowe": "score:mix_keilan_talowe",
+    "contact_keilan_talowe": "score:contact_keilan_talowe",
+    "grown_keilan_talowe": "score:grown_keilan_talowe",
+    "public_keilan_talowe": "score:public_keilan_talowe",
+    "mix_keilan_hirombe": "score:mix_keilan_hirombe",
+    "contact_keilan_hirombe": "score:contact_keilan_hirombe",
+    "grown_keilan_hirombe": "score:grown_keilan_hirombe",
+    "public_keilan_hirombe": "score:public_keilan_hirombe",
+    "mix_keilan_french": "score:mix_keilan_french",
+    "contact_keilan_french": "score:contact_keilan_french",
+    "grown_keilan_french": "score:grown_keilan_french",
+    "public_keilan_french": "score:public_keilan_french",
+    "mix_keilan_english": "score:mix_keilan_english",
+    "contact_keilan_english": "score:contact_keilan_english",
+    "grown_keilan_english": "score:grown_keilan_english",
+    "public_keilan_english": "score:public_keilan_english",
+    "mix_castilian_ndasaro": "score:mix_castilian_ndasaro",
+    "mix_castilian_talowe": "score:mix_castilian_talowe",
+    "mix_castilian_hirombe": "score:mix_castilian_hirombe",
+    "mix_castilian_french": "score:mix_castilian_french",
+    "mix_castilian_english": "score:mix_castilian_english",
+    "customization": "score:customization",
+    "keilan_gathering": "keilan-gathering"
+  },
+  "preload": "on demand",
+  "phone": "One serialized 24-kHz mono current-track decode; no soundtrack-wide decoded cache",
+  "source_build": "esmaru-1.4.1-music2",
+  "encoding_profile": "AAC-LC music at 96 kbps / 32 kHz, pause 128 kbps / 44.1 kHz; compact aftermath and ambience retained"
+}

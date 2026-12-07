@@ -1,0 +1,16 @@
+Esmaru: Those Who Come Home v119.1: Acoustic Ground
+Original game compositions and fictional community arrangements. New sampler, orchestration and phrasing by Codex.
+
+Recorded bowed strings, harp, marimba, conga, log drums, claves, metal bell and seed shaker:
+VS Chamber Orchestra Community Edition (VSCO 2 CE), Sam Gossner / Versilian Studios and Simon Dalzell; sample cutting by Elan Hickler / Soundemote.
+https://github.com/sgossner/VSCO-2-CE
+CC0 1.0. Pinned source revision and individual file hashes in acoustic1191-sources.json.
+
+Recorded bobobo bass, tenor and treble hand drums:
+Gogodze Phu Vol I, Karoryfer Samples. Ghanaian bobobo drums recorded by Pj Daauthor.
+https://github.com/sfzinstruments/karoryfer.gogodze-phu-vol-i
+CC0 1.0. Full license included.
+
+Nylon-string guitar: GeneralUser GS 2.0.3, S. Christian Collins; existing guitar bank and license retained. The pause recording is unchanged.
+
+Source instrument names describe the recordings. These arrangements are newly written interpretations for fictional communities, not authentic performances, reconstructions of early music, or newly recorded live players. No imitation vocal synthesis or invented-language lyrics are used in the new underscore or replacement camp instrumentation.

@@ -1,0 +1,428 @@
+{
+  "title": "Esmaru: Those Who Come Home v106 sourced nature ambience",
+  "created": "2026-11-16",
+  "bundle": "amb/",
+  "raw": "raw/ (originals; do not include in the game zip)",
+  "format": "MP3 CBR, mono, 32 kHz, 64 or 80 kbps, for iPhone Safari",
+  "loudness_target_lufs": -18,
+  "total_bytes": 1555212,
+  "total_mb": 1.555,
+  "license_note": "Every game-ready file is derived from a BigSoundBank recording whose page states CC0 (public domain / CC0 / WTFPL equivalent), confirmed on https://bigsoundbank.com/licenses.html. Attribution is not required but is included. Files are bundled locally and must not be streamed. No BBC Sound Effects were used.",
+  "processing": "Trimmed to 3\u201316 s. Looping beds use a 0.35\u20131.4 s crossfade of the start onto the end. Converted to mono 32 kHz, high-passed around 40\u201380 Hz, loudness-normalized toward -18 LUFS, encoded with libmp3lame.",
+  "files": [
+    {
+      "file": "amb/day-insects.mp3",
+      "use": "day insects bed (cicadas)",
+      "loop": true,
+      "duration": 12.06,
+      "bytes": 121004,
+      "bitrate_kbps": 80,
+      "sample_rate": 32000,
+      "channels": 1,
+      "loudness_lufs": -18.9,
+      "true_peak_dbtp": -6.3,
+      "source_url": "https://bigsoundbank.com/cicadas-s3002.html",
+      "author": "Clarisse",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Cicadas\" by Clarisse \u2014 https://bigsoundbank.com/cicadas-s3002.html \u2014 CC0 1.0",
+      "note": "Many cicadas in nature. Trimmed and crossfade-looped from the original 49 s stereo recording.",
+      "source_file": "raw/cicadas-s3002.wav"
+    },
+    {
+      "file": "amb/night-insects.mp3",
+      "use": "night insects bed (field crickets, distant frogs)",
+      "loop": true,
+      "duration": 14.04,
+      "bytes": 140804,
+      "bitrate_kbps": 80,
+      "sample_rate": 32000,
+      "channels": 1,
+      "loudness_lufs": -18.8,
+      "true_peak_dbtp": -1.9,
+      "source_url": "https://bigsoundbank.com/campaign-at-night-4-s1880.html",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Campaign at Night #4\" by Joseph Sardin \u2014 https://bigsoundbank.com/campaign-at-night-4-s1880.html \u2014 CC0 1.0",
+      "note": "Evening meadow in France, 10 p.m. on 5 May 2020. Field crickets and rare frogs. No traffic or voices in the used section.",
+      "source_file": "raw/campaign-at-night-4-s1880.ogg"
+    },
+    {
+      "file": "amb/night-frog.mp3",
+      "use": "night frog calls (one-shot or occasional layer)",
+      "loop": false,
+      "duration": 14.436,
+      "bytes": 115820,
+      "bitrate_kbps": 64,
+      "sample_rate": 32000,
+      "channels": 1,
+      "loudness_lufs": -17.9,
+      "true_peak_dbtp": -1.5,
+      "source_url": "https://bigsoundbank.com/one-frog-s0819.html",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"One frog\" by Joseph Sardin \u2014 https://bigsoundbank.com/one-frog-s0819.html \u2014 CC0 1.0",
+      "note": "One frog singing near a small pond at night. Short fades applied; not looped, so it can be triggered now and then over the night-insects bed.",
+      "source_file": "raw/one-frog-s0819.wav"
+    },
+    {
+      "file": "amb/dawn-chorus.mp3",
+      "use": "dawn chorus / morning birds bed",
+      "loop": true,
+      "duration": 14.04,
+      "bytes": 140804,
+      "bitrate_kbps": 80,
+      "sample_rate": 32000,
+      "channels": 1,
+      "loudness_lufs": -19.9,
+      "true_peak_dbtp": -3.8,
+      "source_url": "https://bigsoundbank.com/birds-waking-4-s1906.html",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Birds Waking #4\" by Joseph Sardin \u2014 https://bigsoundbank.com/birds-waking-4-s1906.html \u2014 CC0 1.0",
+      "note": "Countryside dawn, 5:30 a.m. on 18 May 2020 in France during lockdown, so there is little or no traffic.",
+      "source_file": "raw/birds-waking-4-s1906.ogg"
+    },
+    {
+      "file": "amb/bird-robin.mp3",
+      "use": "distinct garden bird call (European robin)",
+      "loop": false,
+      "duration": 3.168,
+      "bytes": 32084,
+      "bitrate_kbps": 80,
+      "sample_rate": 32000,
+      "channels": 1,
+      "loudness_lufs": -18.1,
+      "true_peak_dbtp": -5.0,
+      "source_url": "https://bigsoundbank.com/robin-4-s1670.html",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Robin #4\" by Joseph Sardin \u2014 https://bigsoundbank.com/robin-4-s1670.html \u2014 CC0 1.0",
+      "note": "A short robin song from a tree. One-shot; under the usual 4 s trim because that is the whole recording.",
+      "source_file": "raw/robin-4-s1670.wav"
+    },
+    {
+      "file": "amb/gulls.mp3",
+      "use": "gulls at the shore",
+      "loop": true,
+      "duration": 12.06,
+      "bytes": 121004,
+      "bitrate_kbps": 80,
+      "sample_rate": 32000,
+      "channels": 1,
+      "loudness_lufs": -18.4,
+      "true_peak_dbtp": -1.8,
+      "source_url": "https://bigsoundbank.com/gulls-on-the-harbor-s2573.html",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Gulls on the Harbor\" by Joseph Sardin \u2014 https://bigsoundbank.com/gulls-on-the-harbor-s2573.html \u2014 CC0 1.0",
+      "note": "Gulls crying at a small fishing port. High-passed at 80 Hz to reduce distant harbor rumble. No voices in the used section.",
+      "source_file": "raw/gulls-on-the-harbor-s2573.ogg"
+    },
+    {
+      "file": "amb/surf-shingle.mp3",
+      "use": "surf and waves on a shingle / pebble beach",
+      "loop": true,
+      "duration": 14.04,
+      "bytes": 112652,
+      "bitrate_kbps": 64,
+      "sample_rate": 32000,
+      "channels": 1,
+      "loudness_lufs": -19.4,
+      "true_peak_dbtp": -1.7,
+      "source_url": "https://bigsoundbank.com/sea-of-the-beach-of-dellec-3-s2566.html",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Sea of the beach of Dellec #3\" by Joseph Sardin \u2014 https://bigsoundbank.com/sea-of-the-beach-of-dellec-3-s2566.html \u2014 CC0 1.0",
+      "note": "Pebble beach at Dellec, near Brest, on the Atlantic coast of France.",
+      "source_file": "raw/dellec-pebbles-s2566.ogg"
+    },
+    {
+      "file": "amb/wind-trees.mp3",
+      "use": "wind through trees",
+      "loop": true,
+      "duration": 12.06,
+      "bytes": 96812,
+      "bitrate_kbps": 64,
+      "sample_rate": 32000,
+      "channels": 1,
+      "loudness_lufs": -18.8,
+      "true_peak_dbtp": -1.8,
+      "source_url": "https://bigsoundbank.com/forest-wind-in-the-trees-s0904.html",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Wind in the Trees\" by Joseph Sardin \u2014 https://bigsoundbank.com/forest-wind-in-the-trees-s0904.html \u2014 CC0 1.0",
+      "note": "Microphones pointed at the canopy in the forest of Rambouillet, France.",
+      "source_file": "raw/wind-in-the-trees-s0904.ogg"
+    },
+    {
+      "file": "amb/wind-door.mp3",
+      "use": "wind at a door / heard from inside a house",
+      "loop": true,
+      "duration": 12.06,
+      "bytes": 96812,
+      "bitrate_kbps": 64,
+      "sample_rate": 32000,
+      "channels": 1,
+      "loudness_lufs": -18.4,
+      "true_peak_dbtp": -3.8,
+      "source_url": "https://bigsoundbank.com/wind-from-inside-3-s1716.html",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Wind from Inside #3\" by Joseph Sardin \u2014 https://bigsoundbank.com/wind-from-inside-3-s1716.html \u2014 CC0 1.0",
+      "note": "Storm Ciara heard from inside an outbuilding. A real recording, not the site's foley wind effects.",
+      "source_file": "raw/wind-from-inside-3-s1716.ogg"
+    },
+    {
+      "file": "amb/rain.mp3",
+      "use": "rain bed (no thunder)",
+      "loop": true,
+      "duration": 14.04,
+      "bytes": 112652,
+      "bitrate_kbps": 64,
+      "sample_rate": 32000,
+      "channels": 1,
+      "loudness_lufs": -20.0,
+      "true_peak_dbtp": -2.8,
+      "source_url": "https://bigsoundbank.com/rain-and-storm-s0124.html",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Rain and Thunder #1\" by Joseph Sardin \u2014 https://bigsoundbank.com/rain-and-storm-s0124.html \u2014 CC0 1.0",
+      "note": "Heavy rain taken from the start of the recording, before the thunderstorm at the end.",
+      "source_file": "raw/rain-and-thunder-1-s0124.wav"
+    },
+    {
+      "file": "amb/drips-well.mp3",
+      "use": "water dripping in a cave or well",
+      "loop": true,
+      "duration": 16.056,
+      "bytes": 128780,
+      "bitrate_kbps": 64,
+      "sample_rate": 32000,
+      "channels": 1,
+      "loudness_lufs": -21.0,
+      "true_peak_dbtp": -1.5,
+      "source_url": "https://bigsoundbank.com/drops-of-water-1-s1384.html",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Drops of water #1\" by Joseph Sardin \u2014 https://bigsoundbank.com/drops-of-water-1-s1384.html \u2014 CC0 1.0",
+      "note": "Recorded water drops, with a light echo added to suggest a stone well or cave. The site's ready-made cave beds were computer-assembled from other sounds and were not used.",
+      "source_file": "raw/drops-of-water-1-s1384.wav"
+    },
+    {
+      "file": "amb/fire.mp3",
+      "use": "crackling camp fire",
+      "loop": true,
+      "duration": 14.04,
+      "bytes": 112652,
+      "bitrate_kbps": 64,
+      "sample_rate": 32000,
+      "channels": 1,
+      "loudness_lufs": -22.0,
+      "true_peak_dbtp": -1.3,
+      "source_url": "https://bigsoundbank.com/big-branching-fire-1-s0987.html",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Big Branching Fire #1\" by Joseph Sardin \u2014 https://bigsoundbank.com/big-branching-fire-1-s0987.html \u2014 CC0 1.0",
+      "note": "A large wood fire. The original has a very high crest factor (quiet roar, loud cracks), so it was compressed and sits a little under -18 LUFS to keep the pops from clipping. Foley fireplace recordings on the same site were not used.",
+      "source_file": "raw/big-branching-fire-1-s0987.wav"
+    },
+    {
+      "file": "amb/leaves.mp3",
+      "use": "leaves rustling",
+      "loop": true,
+      "duration": 10.044,
+      "bytes": 80684,
+      "bitrate_kbps": 64,
+      "sample_rate": 32000,
+      "channels": 1,
+      "loudness_lufs": -19.4,
+      "true_peak_dbtp": -3.0,
+      "source_url": "https://bigsoundbank.com/wind-in-shrub-s0907.html",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Wind in shrub\" by Joseph Sardin \u2014 https://bigsoundbank.com/wind-in-shrub-s0907.html \u2014 CC0 1.0",
+      "note": "Wind in a countryside shrub; a close foliage rustle.",
+      "source_file": "raw/wind-in-shrub-s0907.ogg"
+    },
+    {
+      "file": "amb/goats.mp3",
+      "use": "distant livestock (goats with bells)",
+      "loop": true,
+      "duration": 10.044,
+      "bytes": 80684,
+      "bitrate_kbps": 64,
+      "sample_rate": 32000,
+      "channels": 1,
+      "loudness_lufs": -21.2,
+      "true_peak_dbtp": -1.4,
+      "source_url": "https://bigsoundbank.com/small-herd-of-goats-s0821.html",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Small herd of goats\" by Joseph Sardin \u2014 https://bigsoundbank.com/small-herd-of-goats-s0821.html \u2014 CC0 1.0",
+      "note": "A herd of 13 goats, six adults with bells (period-appropriate). No engines or voices in the used section. Sits a little under -18 LUFS so it can play as distant livestock.",
+      "source_file": "raw/small-herd-of-goats-s0821.ogg"
+    },
+    {
+      "file": "amb/activity-foley.mp3",
+      "use": "v110 activity foley sprite (one-shots, not a loop): bowstring release, six arrows into a straw target, three small stone splashes, four canvas-bag drops. Played as slices by soundtrack/hearth-soundscape.js [AUDIO v110] (SPRITE110).",
+      "loop": false,
+      "duration": 7.7,
+      "bytes": 61964,
+      "bitrate_kbps": 64,
+      "sample_rate": 32000,
+      "channels": 1,
+      "segments_s": {
+        "twang": [
+          [
+            0.05,
+            0.33
+          ]
+        ],
+        "thunk": [
+          [
+            0.5,
+            0.355
+          ],
+          [
+            0.975,
+            0.355
+          ],
+          [
+            1.45,
+            0.355
+          ],
+          [
+            1.925,
+            0.355
+          ],
+          [
+            2.4,
+            0.355
+          ],
+          [
+            2.875,
+            0.21
+          ]
+        ],
+        "plop": [
+          [
+            3.205,
+            0.95
+          ],
+          [
+            4.275,
+            0.32
+          ],
+          [
+            4.715,
+            0.31
+          ]
+        ],
+        "bag": [
+          [
+            5.145,
+            0.51
+          ],
+          [
+            5.775,
+            0.51
+          ],
+          [
+            6.405,
+            0.51
+          ],
+          [
+            7.035,
+            0.51
+          ]
+        ]
+      },
+      "peak_note": "each slice peak-normalised to -3 to -5 dBFS before encoding; 0.12 s of silence between slices",
+      "added": "2026-11-23 (v110, Mantecas)",
+      "sources": [
+        {
+          "source_url": "https://bigsoundbank.com/archery-s0549.html",
+          "title": "Archery",
+          "author": "Joseph Sardin",
+          "license": "CC0 1.0 Universal",
+          "used": "twang (0.58-0.91 s of the original)"
+        },
+        {
+          "source_url": "https://bigsoundbank.com/an-arrow-on-a-target-s0548.html",
+          "title": "An arrow on a target",
+          "author": "Joseph Sardin",
+          "license": "CC0 1.0 Universal",
+          "used": "thunk 0-5 (all six arrows)"
+        },
+        {
+          "source_url": "https://bigsoundbank.com/splash-small-3-s1531.html",
+          "title": "Splash, small #3",
+          "author": "Joseph Sardin",
+          "license": "CC0 1.0 Universal",
+          "used": "plop 0 (the sink)"
+        },
+        {
+          "source_url": "https://bigsoundbank.com/splash-small-1-s1529.html",
+          "title": "Splash, Small #1",
+          "author": "Joseph Sardin",
+          "license": "CC0 1.0 Universal",
+          "used": "plop 1 (a skip)"
+        },
+        {
+          "source_url": "https://bigsoundbank.com/splash-small-4-s1532.html",
+          "title": "Splash, small #4",
+          "author": "Joseph Sardin",
+          "license": "CC0 1.0 Universal",
+          "used": "plop 2 (a skip)"
+        },
+        {
+          "source_url": "https://bigsoundbank.com/canvas-bag-on-floor-s0576.html",
+          "title": "Canvas bag on floor",
+          "author": "Joseph Sardin",
+          "license": "CC0 1.0 Universal",
+          "used": "bag 0-3"
+        }
+      ],
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Archery\" (s0549), \"An arrow on a target\" (s0548), \"Splash, small\" #1/#3/#4 (s1529, s1531, s1532) and \"Canvas bag on floor\" (s0576) by Joseph Sardin, BigSoundBank, CC0 1.0"
+    }
+  ],
+  "unused_raw": [
+    {
+      "file": "raw/insect-song-4-s3187.wav",
+      "source_url": "https://bigsoundbank.com/insect-song-4-s3187.html",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0 Universal",
+      "reason": "Close-up night grasshopper/katydid, easy to loop. Held back to stay under the 1.5 MB budget; night-insects already covers the night bed."
+    },
+    {
+      "file": "raw/sea-waves-terns-s0267.ogg",
+      "source_url": "https://bigsoundbank.com/sea-waves-and-seagulls-s0267.html",
+      "author": "Denis Chardonnet",
+      "license": "CC0 1.0 Universal",
+      "reason": "Atlantic surf with Sandwich tern calls, no voices. Unused because surf-shingle and gulls already cover shore and seabirds."
+    },
+    {
+      "file": "raw/rain-on-puddle-s1290.ogg",
+      "source_url": "https://bigsoundbank.com/rain-on-puddle-s1290.html",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0 Universal",
+      "reason": "Rain falling on puddles. Unused; rain and drips-well already cover rain and drips."
+    }
+  ]
+}

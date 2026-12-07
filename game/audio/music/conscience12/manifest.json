@@ -1,0 +1,222 @@
+{
+  "pack": "Esmaru · The Weight of a Life",
+  "version": "1.2.2",
+  "cue_type": "player_caused_human_npc_death",
+  "culture_basis": "current_player_lived_or_upbringing_culture",
+  "sample_rate": 44100,
+  "channels": 2,
+  "bits": 16,
+  "loop_start_seconds": 0,
+  "loop_end_seconds": 30,
+  "loop_frames": 1323000,
+  "aliases": {
+    "kastila": "castilian",
+    "castile": "castilian",
+    "fr": "french",
+    "en": "english",
+    "original": "keilan",
+    "originals": "keilan",
+    "abla": "ladino",
+    "vaana nasi": "nasi",
+    "vaana_nasi": "nasi",
+    "tolvaana": "keistila",
+    "keistila-main": "keistila",
+    "meisvaana": "meiskeila"
+  },
+  "tracks": [
+    {
+      "id": "keilan",
+      "culture": "Keilan",
+      "title": "The Lamp You Left Burning",
+      "roots": [
+        "keilan"
+      ],
+      "file": "audio/music/conscience12/keilan.m4a",
+      "duration": 30,
+      "sha256": "36cd044c044e6d4b9e4a6fb81ad82ff544e6bd2806473fac1d9aff186db59475",
+      "bytes": 488325,
+      "integrated_lufs": -21.0,
+      "true_peak_dbtp": -11.59,
+      "revision": "recorded-polish-2"
+    },
+    {
+      "id": "castilian",
+      "culture": "Castilian",
+      "title": "The Prayer You Cannot Finish",
+      "roots": [
+        "castilian"
+      ],
+      "file": "audio/music/conscience12/castilian.m4a",
+      "duration": 30,
+      "sha256": "9dc0cdc0a52a3709642a93e18870f1dbd5d00a214d37987844913cf197439c24",
+      "bytes": 491876,
+      "integrated_lufs": -21.0,
+      "true_peak_dbtp": -5.14,
+      "revision": "recorded-polish-2"
+    },
+    {
+      "id": "ndasaro",
+      "culture": "Ndasaro",
+      "title": "A Name Missing from the Line",
+      "roots": [
+        "ndasaro"
+      ],
+      "file": "audio/music/conscience12/ndasaro.m4a",
+      "duration": 30,
+      "sha256": "df7921103a278cef6286df91199ba49a06b55d1e89d8d99af6584b2d5ae9831c",
+      "bytes": 491945,
+      "integrated_lufs": -21.0,
+      "true_peak_dbtp": -5.65,
+      "revision": "recorded-polish-2"
+    },
+    {
+      "id": "talowe",
+      "culture": "Tálowe",
+      "title": "The Returned Are Listening",
+      "roots": [
+        "talowe"
+      ],
+      "file": "audio/music/conscience12/talowe.m4a",
+      "duration": 30,
+      "sha256": "595c090de755ef7ca7f926691ec2752e8ee81fe2b9c0c75ce8bd1c5a761aea87",
+      "bytes": 493916,
+      "integrated_lufs": -21.0,
+      "true_peak_dbtp": -4.01,
+      "revision": "recorded-polish-2"
+    },
+    {
+      "id": "hirombe",
+      "culture": "Hirombe",
+      "title": "A Moon Without an Answer",
+      "roots": [
+        "hirombe"
+      ],
+      "file": "audio/music/conscience12/hirombe.m4a",
+      "duration": 30,
+      "sha256": "21c2565a17c383a8c1881655dcae477a0b454619dca5d49f3d671c18d2fbcb46",
+      "bytes": 489108,
+      "integrated_lufs": -21.0,
+      "true_peak_dbtp": -9.0,
+      "revision": "recorded-polish-2"
+    },
+    {
+      "id": "french",
+      "culture": "French",
+      "title": "The Vigil After Your Hand",
+      "roots": [
+        "french"
+      ],
+      "file": "audio/music/conscience12/french.m4a",
+      "duration": 30,
+      "sha256": "604778a1a383e00bcd04aab535456c94c17caa45a9da337676ee8e6e09baa005",
+      "bytes": 487854,
+      "integrated_lufs": -21.0,
+      "true_peak_dbtp": -10.5,
+      "revision": "recorded-polish-2"
+    },
+    {
+      "id": "english",
+      "culture": "English",
+      "title": "Someone Will Keep Their Candle",
+      "roots": [
+        "english"
+      ],
+      "file": "audio/music/conscience12/english.m4a",
+      "duration": 30,
+      "sha256": "106ad903095508d01b63c3e0ed533884018f56ac54ae5b847d448be64b077bc2",
+      "bytes": 487843,
+      "integrated_lufs": -21.0,
+      "true_peak_dbtp": -10.14,
+      "revision": "recorded-polish-2"
+    },
+    {
+      "id": "bigbaka",
+      "culture": "Bigbaka",
+      "title": "One Ship, One Name Less",
+      "roots": [
+        "ndasaro",
+        "talowe",
+        "hirombe"
+      ],
+      "file": "audio/music/conscience12/bigbaka.m4a",
+      "duration": 30,
+      "sha256": "77a867450abfa18a11dd8615c84696079c8b229557eb6e94352c35d70cc3d080",
+      "bytes": 494840,
+      "integrated_lufs": -21.0,
+      "true_peak_dbtp": -4.29,
+      "revision": "recorded-polish-2"
+    },
+    {
+      "id": "ladino",
+      "culture": "Ladino / Abla",
+      "title": "The Name Beneath the Saint",
+      "roots": [
+        "castilian",
+        "ndasaro",
+        "talowe",
+        "hirombe"
+      ],
+      "file": "audio/music/conscience12/ladino.m4a",
+      "duration": 30,
+      "sha256": "cc5a7b8e2fc837ecf7604ba417e54038b5e00fc4c9c35a32d21ef9235fc212b6",
+      "bytes": 489674,
+      "integrated_lufs": -21.0,
+      "true_peak_dbtp": -3.23,
+      "revision": "recorded-polish-2"
+    },
+    {
+      "id": "nasi",
+      "culture": "Vaana Nasi",
+      "title": "The Shore Lamp Waits",
+      "roots": [
+        "keilan",
+        "ndasaro",
+        "talowe",
+        "hirombe"
+      ],
+      "file": "audio/music/conscience12/nasi.m4a",
+      "duration": 30,
+      "sha256": "43534f15731e9c58be473c29167b9f08a8bb7f93f1a2a6f54e8d5fa58eac71a1",
+      "bytes": 489709,
+      "integrated_lufs": -21.0,
+      "true_peak_dbtp": -6.41,
+      "revision": "recorded-polish-2"
+    },
+    {
+      "id": "keistila",
+      "culture": "Keistila / Tolvaana",
+      "title": "Ash That Will Not Wash Away",
+      "roots": [
+        "keilan",
+        "castilian"
+      ],
+      "file": "audio/music/conscience12/keistila.m4a",
+      "duration": 30,
+      "sha256": "8f6fbc812a619b68572fd152397a30a4391bf7994440bb6beb68889c52f37675",
+      "bytes": 490447,
+      "integrated_lufs": -21.0,
+      "true_peak_dbtp": -6.74,
+      "revision": "recorded-polish-2"
+    },
+    {
+      "id": "meiskeila",
+      "culture": "Meiskeila / Meisvaana",
+      "title": "An Empty Place at Three Hearths",
+      "roots": [
+        "keilan",
+        "castilian",
+        "ndasaro",
+        "talowe",
+        "hirombe"
+      ],
+      "file": "audio/music/conscience12/meiskeila.m4a",
+      "duration": 30,
+      "sha256": "5c506a10892a65dfc80cac3618ce4a90cb07db25122c99def2f35d55ae679d51",
+      "bytes": 492555,
+      "integrated_lufs": -21.0,
+      "true_peak_dbtp": -4.85,
+      "revision": "recorded-polish-2"
+    }
+  ],
+  "format": "AAC in M4A, 44.1 kHz stereo, about 128 kbps (the lossless FLAC masters are kept outside the game)"
+}

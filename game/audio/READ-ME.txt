@@ -1,0 +1,7 @@
+Esmaru 1.10 — mobile runtime audio assets
+
+Extract into the same location as the code package. The directory esmaru/game/audio/ and every runtime recording filename remain unchanged. This is game data for integration, not a separate listening album.
+
+All 101 current recordings and the existing ambience remain. Main score uses AAC-LC at 96 kbps / 32 kHz; pause uses 128 kbps / 44.1 kHz. Existing short aftermath cues and ambience remain unchanged. Channel count is preserved. Source attribution and required licences remain. Comparison WAVs, production sources and listening-page files are not included.
+
+See esmaru/MOBILE-AUDIO-HANDOFF.txt for cache and manifest integration.
