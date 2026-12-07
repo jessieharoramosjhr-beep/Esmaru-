@@ -2,7 +2,7 @@
   "name": "Esmaru: Those Who Come Home",
   "short_name": "Esmaru",
   "description": "Build a home and a town on a living island. First Light, Dark Path, families, and one empty Creative sandbox.",
-  "start_url": "./play-esmaru-v1.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

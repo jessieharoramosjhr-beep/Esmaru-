@@ -66886,7 +66886,7 @@ function specialHouse1205(l){return !!(BP_DEF[l.plan]?.city1205||/^(castile(?:[1
     if (BUF[id]) return BUF[id];
     if (loadingWeight13[id]) return loadingWeight13[id];
     loadingWeight13[id] = (async () => {
-      const r = await fetch('audio/music/conscience12/' + id + '.m4a?hh_build=esmaru-1.10-neighbours1');
+      const r = await fetch('audio/music/conscience12/' + id + '.m4a?hh_build=esmaru-1.10.1-tidy1');
       if (!r.ok) throw Error('Conscience music ' + id + ' ' + r.status);
       const a = await r.arrayBuffer();
       const buffer = await (window.EsmaruPerf131 ? window.EsmaruPerf131.decodeAudio(a, AC) : new Promise((res, rej) => { try { const p = AC.decodeAudioData(a, res, rej); if (p && p.then) p.then(res, rej); } catch (x) { rej(x); } }));
@@ -69831,7 +69831,7 @@ body.wg12-quiet #job13,body.wg12-quiet #hud,body.wg12-quiet #pr70,body.wg12-quie
  HH.on('extLoad:after',d=>{M=API.create(d?.neighbours110?.model);seen={...d?.neighbours110?.seen};known={...d?.neighbours110?.known};affiliations={...d?.neighbours110?.affiliations};track=d?.neighbours110?.track||null;groups=[];tasks.clear();cached.clear();clearRoles();scanT=0;},{id:'codex110/neighbourhood-load',owner:'codex',order:200010});
  HH.on('extReset:after',()=>{M=API.create();seen={};known={};affiliations={};track=null;groups=[];tasks.clear();cached.clear();clearRoles();scanT=0;},{id:'codex110/neighbourhood-reset',owner:'codex',order:200010});
  HH.neighbours110={enabled,scan,panel,talk,shouldTalk,donate,recognize,work,nearest,groups:()=>groups.map(g=>({id:g.id,name:g.name,place:g.place,people:g.people})),state:()=>M.state(),model:()=>M,share,waiting,tasks,errors};
- Object.assign(RELEASE83,{version:1,point:10,label:'1.10 · Neighbours and Common Ground',source:'esmaru-1.10-neighbours1'});window.Esmaru1=Object.freeze({version:'1.10',title:'Esmaru: Those Who Come Home',build:'esmaru-1.10-neighbours1'});
+ Object.assign(RELEASE83,{version:1,point:10,label:'1.10 · Neighbours and Common Ground',source:'esmaru-1.10.1-tidy1'});window.Esmaru1=Object.freeze({version:'1.10',title:'Esmaru: Those Who Come Home',build:'esmaru-1.10.1-tidy1'});
  const screen0=showScreen;showScreen=function(){const r=screen0.apply(this,arguments);M.mode(clock(),isCreative()||!enabled());const v=scr.querySelector('#m94 .ttl .ver');if(v)v.textContent='Version 1.10';return r;};const label=scr.querySelector('#m94 .ttl .ver');if(label)label.textContent='Version 1.10';
 })();
 /* ===================== [NEIGHBOURS AND COMMON GROUND v1.10] END ===================== */
