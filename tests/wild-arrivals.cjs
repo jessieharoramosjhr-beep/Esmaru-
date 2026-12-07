@@ -1,0 +1,67 @@
+/* Wild arrivals check: starts a world, places a ship cat beside an ember lizard, ship rats, a barrow rat and rabbits in front of
+   the player, lets them live for a while and fails on any error. Also checks that every animal voice file loads and decodes.
+   Run from the project folder:  node tests/wild-arrivals.cjs ["The Heir’s Time"]
+   SHOTS=/some/folder saves close-up screenshots. */
+const http = require('http'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.join(__dirname, '..', 'game');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg', '.css': 'text/css' };
+const MODE = process.argv[2] || 'The Heir’s Time';
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
+  const f = path.join(ROOT, path.normalize(p)); if (!f.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
+  fs.readFile(f, (err, data) => { if (err) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(data); });
+});
+module.exports = (async () => {
+  await new Promise(r => server.listen(0, r));
+  const url = `http://localhost:${server.address().port}/index.html`;
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, serviceWorkers: 'block', deviceScaleFactor: process.env.POSE || process.env.START_ONLY ? 2 : 1 });
+  const page = await ctx.newPage(), errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
+  await page.goto(url, { waitUntil: 'load', timeout: 120000 });
+  await page.waitForFunction(() => !document.getElementById('boot110') && /First Light/.test(document.body.innerText), null, { timeout: 120000 });
+  const pick = m => [...document.querySelectorAll('#screen button')].find(b => b.textContent.replace(/\s+/g, ' ').includes(m));
+  for (let i = 0; i < 60; i++) { if (await page.evaluate(`!!(${pick})(${JSON.stringify(MODE)})`)) break; await page.waitForTimeout(250); }
+  await page.evaluate(`setTimeout(() => (${pick})(${JSON.stringify(MODE)}).click(), 50)`);
+  for (let i = 0; i < 12; i++) { await page.waitForTimeout(800); const c = await page.evaluate(() => { const b = document.querySelector('#hr3start #hr3opts button, #cu3go'); if (b) b.click(); return !!b; }).catch(() => true); if (!c && i > 2) break; }
+  await page.waitForTimeout(15000);
+  /* story panels pause the world: press on through them */
+  for (let i = 0; i < 20; i++) { const n = await page.evaluate(() => { const s = document.getElementById('screen'); if (!s || s.classList.contains('hidden')) return 0; const b = [...s.querySelectorAll('button')].find(b => /^(Go on|Continue|Begin|Close|OK|Carry on|Later)/i.test(b.textContent.trim())); if (b) { b.click(); return 1; } return 2; }).catch(() => 0); if (n !== 1) break; await page.waitForTimeout(900); }
+  for (let i = 0; i < 120; i++) { const r = await page.evaluate(() => { const b = document.querySelector('#hr3madeOk') || [...document.querySelectorAll('button, .btn, [role=button]')].find(b => /^(Go on|Continue|Begin|Close|OK|Carry on|Later|Skip)/i.test(b.textContent.trim()) && b.getClientRects().length), open = !!b; if (b) { b.click(); b.dispatchEvent(new MouseEvent('pointerup', { bubbles: true })); } const st = window.__wild111?.state(); return { open, run: st && st.running && !st.inMenu && !st.talk }; }).catch(() => ({})); if (r.run && !r.open) break; await page.waitForTimeout(1000); }
+  console.log('buttons', await page.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.getClientRects().length).map(b => (b.id || '') + ':' + b.textContent.trim().slice(0, 20)).join(' | ')));
+  console.log('screen', await page.evaluate(() => { const s = document.getElementById('screen'); return s && !s.classList.contains('hidden') ? s.innerText.slice(0, 160) : 'clear'; }));
+  await page.mouse.click(640, 360).catch(() => {});
+  if (process.env.START_ONLY) { await page.waitForTimeout(4000); await page.evaluate(() => { document.querySelector('#hr3madeOk')?.click(); for (const b of document.querySelectorAll('button')) if (b.textContent.trim() === 'Resume' && b.getClientRects().length) b.click(); }).catch(() => {}); await page.waitForTimeout(800); return { page, browser, server, errors }; }
+  const out = await page.evaluate(async () => {
+    const W = window.__wild111; if (!W) return { fail: 'no __wild111 hook' };
+    const files = ['cat-meow', 'cat-growl', 'rat-nibble', 'rodent-squeak', 'rabbit-thump', 'goat-bleat', 'goat-kid', 'cattle-low', 'pig-grunt'];
+    const dec = {}; const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    for (const f of files) { try { const b = await (await fetch('audio/fauna/' + f + '.mp3')).arrayBuffer(); const a = await ctx.decodeAudioData(b); dec[f] = Math.round(a.duration * 100) / 100; } catch (e) { dec[f] = 'ERR ' + e.message; } }
+    return { era: W.era(), decoded: dec };
+  });
+  console.log('era', out.era, 'decoded', JSON.stringify(out.decoded));
+  /* place the animals with the game's own test hook, a few metres in front of the camera */
+  const place = async (type, fwd, side) => page.evaluate(([type, fwd, side]) => { try { return !!window.__wild111.place(type, fwd, side); } catch (e) { return e.message; } }, [type, fwd, side]);
+  await page.waitForTimeout(4000); await page.evaluate(() => { document.querySelector('#hr3madeOk')?.click(); for (const b of document.querySelectorAll('button')) if (b.textContent.trim() === 'Resume' && b.getClientRects().length) b.click(); }).catch(() => {}); await page.waitForTimeout(800); console.log('paused?', JSON.stringify(await page.evaluate(() => window.__wild111.state()).then(s => [s.running, s.inMenu])));
+  const res = {};
+  if (process.env.POSE) await page.evaluate(() => window.__wild111.crouch(true));
+  const LAYOUT = process.env.POSE ? [['lizard72', 2.6, .9], ['cat111', 3.4, -.2], ['shiprat111', 2.2, -1.0], ['rat72', 2.3, 1.9], ['rabbit', 3.0, 2.6]] : null;
+  for (const [t, f, s] of LAYOUT || [['lizard72', 3.2, .6], ['cat111', 4.6, -.4], ['shiprat111', 2.4, -1.1], ['shiprat111', 2.6, -1.5], ['rat72', 2.8, 1.4], ['rabbit', 4.2, 1.6], ['auk72', 5, -2]]) res[t + f] = await place(t, f, s);
+  console.log('placed', JSON.stringify(res));
+  const shots = process.env.SHOTS;
+  for (let i = 0; i < 6; i++) {
+    await page.waitForTimeout(2500);
+    await page.evaluate(() => { for (const b of document.querySelectorAll('#hr3madeOk, #screen .panel button')) if (/^(Go on|Continue|Close|OK|Carry on|Later|Resume)/i.test(b.textContent.trim())) { b.click(); break; } for (const b of document.querySelectorAll('button')) if (b.textContent.trim() === 'Resume' && b.getClientRects().length) { b.click(); break; } }).catch(() => {});
+    const st = await page.evaluate(() => window.__wild111.near());
+    console.log('t+' + (i + 1) * 2.5 + 's', JSON.stringify(st));
+    await page.evaluate(p => window.__wild111.aim(p), process.env.POSE ? -.42 : -.62).catch(() => {});
+    if (shots) await page.screenshot({ path: path.join(shots, 'wild-' + i + '.png'), timeout: 60000 }).catch(() => console.log('(shot timed out)'));
+  }
+  const fin = await page.evaluate(() => { let log = []; try { log = JSON.parse(localStorage.getItem('hh_errors') || '[]'); } catch (_) {} return { log: log.map(e => e.m + ' @ ' + e.w), st: window.__wild111.state() }; });
+  console.log('state', JSON.stringify(fin.st));
+  const all = errors.concat(fin.log), bad = Object.values(out.decoded || {}).filter(v => typeof v !== 'number');
+  console.log(all.length || bad.length || fin.st.err ? 'FAIL' : 'PASS', MODE); for (const e of all.slice(0, 10)) console.log('   ', e); if (fin.st.err) console.log('    module error:', fin.st.err);
+  await browser.close(); server.close(); process.exit(all.length || bad.length || fin.st.err ? 1 : 0);
+})();

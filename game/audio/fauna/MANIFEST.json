@@ -1,0 +1,92 @@
+{
+  "title": "Esmaru v1.11 animal voices (wild arrivals)",
+  "created": "2026-12-07",
+  "bundle": "fauna/",
+  "format": "MP3, mono, 32 kHz, 64 kbps, peak -3 dB",
+  "license_note": "All BigSoundBank recordings are CC0 per their pages and https://bigsoundbank.com/licenses.html; attribution is not required but is given. The pig grunt is CC BY 3.0 and must be credited. Several BigSoundBank \"pig\" files are people imitating pigs or a toy and were not used. Files are bundled locally.",
+  "played_by": "source/main/054-wild-arrivals-v1-11.js (voice111), positioned at the animal through the master volume",
+  "files": [
+    {
+      "file": "cat-meow.mp3",
+      "bytes": 25101,
+      "seconds": 3.1,
+      "source": "BigSoundBank 1889 (cat meowing), 0 to 3.05 s",
+      "url": "https://bigsoundbank.com/sound-1889-cat.html",
+      "author": "Joseph Sardin",
+      "license": "CC0"
+    },
+    {
+      "file": "cat-growl.mp3",
+      "bytes": 15021,
+      "seconds": 1.84,
+      "source": "BigSoundBank 1885 (cat growling)",
+      "url": "https://bigsoundbank.com/sound-1885-cat.html",
+      "author": "Joseph Sardin",
+      "license": "CC0"
+    },
+    {
+      "file": "rat-nibble.mp3",
+      "bytes": 24813,
+      "seconds": 3.06,
+      "source": "BigSoundBank 0185 (a pet rat eating), 5.0 to 8.0 s",
+      "url": "https://bigsoundbank.com/sound-0185-rat.html",
+      "author": "Joseph Sardin",
+      "license": "CC0"
+    },
+    {
+      "file": "rodent-squeak.mp3",
+      "bytes": 19053,
+      "seconds": 2.34,
+      "source": "BigSoundBank 0459 (a mouse squeaking), 0.3 to 2.6 s; stands in for a rat squeak",
+      "url": "https://bigsoundbank.com/sound-0459-mouse.html",
+      "author": "Joseph Sardin",
+      "license": "CC0"
+    },
+    {
+      "file": "rabbit-thump.mp3",
+      "bytes": 8685,
+      "seconds": 1.04,
+      "source": "BigSoundBank 1376 (rabbits in a hutch), 19.2 to 20.2 s: a hind-foot stamp",
+      "url": "https://bigsoundbank.com/sound-1376-rabbits.html",
+      "author": "Joseph Sardin",
+      "license": "CC0"
+    },
+    {
+      "file": "goat-bleat.mp3",
+      "bytes": 10989,
+      "seconds": 1.33,
+      "source": "BigSoundBank 0279 (goat)",
+      "url": "https://bigsoundbank.com/sound-0279-goat.html",
+      "author": "DenisChardonnet",
+      "license": "CC0"
+    },
+    {
+      "file": "goat-kid.mp3",
+      "bytes": 6669,
+      "seconds": 0.79,
+      "source": "BigSoundBank 1378 (kid goat)",
+      "url": "https://bigsoundbank.com/sound-1378-kid.html",
+      "author": "Joseph Sardin",
+      "license": "CC0"
+    },
+    {
+      "file": "cattle-low.mp3",
+      "bytes": 21357,
+      "seconds": 2.63,
+      "source": "BigSoundBank 2382 (cow mooing); played slowed to 0.78 for the aurochs",
+      "url": "https://bigsoundbank.com/sound-2382-cow.html",
+      "author": "Joseph Sardin",
+      "license": "CC0"
+    },
+    {
+      "file": "pig-grunt.mp3",
+      "bytes": 6093,
+      "seconds": 0.72,
+      "source": "Wikimedia Commons, \"Pig grunt - Erdie.ogg\"",
+      "url": "https://commons.wikimedia.org/wiki/File:Pig_grunt_-_Erdie.ogg",
+      "author": "erdie",
+      "license": "CC BY 3.0 (attribution required: \"Pig grunt\" by erdie, CC BY 3.0)"
+    }
+  ],
+  "not_found": "Eagle owl, Scopoli's / Cory's shearwater, swamphen and common crane recordings (CC0 on Wikimedia) could not be downloaded this session (rate limited); still wanted."
+}
