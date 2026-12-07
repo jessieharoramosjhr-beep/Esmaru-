@@ -281,9 +281,13 @@ if(QA102)window.FIGHT106=FIGHT106;
 /* ===== [OPENING v106] BEGIN · owner-supplied art, skippable reels · codex ===== */
 const OPENING_ART106=[{"tag":"ruts","src":"images/opening/01-ruts.jpg","dur":8},{"tag":"stained-gold","src":"images/opening/02-stained-gold.jpg","dur":8},{"tag":"charter-thumb","src":"images/opening/03-charter-thumb.jpg","dur":8},{"tag":"gil-share","src":"images/opening/04-gil-share.jpg","dur":8},{"tag":"sea-chest","src":"images/opening/05-sea-chest.jpg","dur":8},{"tag":"seven-hands","src":"images/opening/06-seven-hands.jpg","dur":8},{"tag":"green-shoulder","src":"images/opening/07-green-shoulder.jpg","dur":8},{"tag":"name-taken","src":"images/opening/08-name-taken.jpg","dur":8},{"tag":"to-shore","src":"images/opening/09-to-shore.jpg","dur":8},{"tag":"landfall","src":"images/opening/10-landfall.jpg","dur":8},{"tag":"willa-door","src":"images/opening/11-willa-door.jpg","dur":8},{"tag":"boat-away","src":"images/opening/12-boat-away.jpg","dur":8},{"tag":"title","src":"images/opening/13-title.jpg","dur":7}];
 const OPENING_IMAGES106=new Map();
-for(const shot of OPENING_ART106){const im=new Image();im.decoding='async';im.src=shot.src;OPENING_IMAGES106.set(shot.tag,im);
+/* 1.10.1: the 13 opening pictures (~780 KB) download after the title screen is up, not during startup.
+   A picture asked for earlier (the player starts First Light at once) starts the download straight away. */
+function openingLoad106(){for(const shot of OPENING_ART106){const im=OPENING_IMAGES106.get(shot.tag);if(im&&!im.getAttribute('src'))im.src=shot.src}}
+addEventListener('load',()=>setTimeout(openingLoad106,1500),{once:true});
+for(const shot of OPENING_ART106){const im=new Image();im.decoding='async';OPENING_IMAGES106.set(shot.tag,im);
   PL86.plates[shot.tag]=(c,w,h,t,u)=>{
-    c.fillStyle='#0d0a08';c.fillRect(0,0,w,h);if(!im.complete||!im.naturalWidth)return;
+    c.fillStyle='#0d0a08';c.fillRect(0,0,w,h);if(!im.getAttribute('src'))openingLoad106();if(!im.complete||!im.naturalWidth)return;
     const z=S.reduce?1:1+.018*Math.sin(Math.min(1,u)*Math.PI/2),scale=Math.min(w/im.naturalWidth,h/im.naturalHeight)*z;
     const iw=im.naturalWidth*scale,ih=im.naturalHeight*scale,dx=S.reduce?0:(u-.5)*Math.max(0,iw-w)*.2;
     c.drawImage(im,(w-iw)/2+dx,(h-ih)/2,iw,ih);

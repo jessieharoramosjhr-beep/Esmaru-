@@ -5,15 +5,30 @@
 
 Needs esbuild: put it on PATH (npm i -g esbuild) or set ESBUILD to its path.
 Run:  python build.py
+      python build.py --release 1.10.2   also gives this build a new version tag. Do this for every change you
+                                         publish: installed copies only update when the tag changes.
 """
 from pathlib import Path
-import subprocess, os, shutil
+import subprocess, os, shutil, sys, re, time
 
 B = Path(__file__).parent
 D = B / 'game'
 e = os.environ.get('ESBUILD') or shutil.which('esbuild')
 if not e:
     raise SystemExit('Install esbuild on PATH or set ESBUILD to its executable.')
+
+# 0. Optional: stamp a new build tag everywhere it appears (index.html, sw.js, the main source).
+if '--release' in sys.argv:
+    version = sys.argv[sys.argv.index('--release') + 1]
+    old = re.search(r"const BUILD = '(esmaru-[^']+)'", (D / 'sw.js').read_text(encoding='utf-8')).group(1)
+    new = 'esmaru-' + version + '-' + time.strftime('%Y%m%d%H%M')
+    olds, news = old[len('esmaru-'):], new[len('esmaru-'):]
+    for f in [D / 'index.html', D / 'sw.js', *sorted((B / 'source/main').glob('*.js'))]:
+        text = f.read_text(encoding='utf-8')
+        changed = text.replace('esmaru-v' + olds, 'esmaru-v' + news).replace('esmaru-' + olds, 'esmaru-' + news)
+        if changed != text:
+            f.write_text(changed, encoding='utf-8', newline='')
+    print(f'Build tag {old} -> {new}')
 
 # 1. Join the main pieces in order into one readable script.
 parts = sorted((B / 'source/main').glob('*.js'))

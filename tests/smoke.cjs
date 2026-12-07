@@ -1,0 +1,63 @@
+/* Esmaru smoke test: starts the game in a real browser and checks that each mode opens without errors.
+   Run from the project folder:   node tests/smoke.cjs
+   Needs Node 18+ and Playwright (npm i playwright; npx playwright install chromium).
+   Optional: node tests/smoke.cjs "First Light"   to test one mode only. */
+const http = require('http'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.join(__dirname, '..', 'game');
+const TYPES = { '.html':'text/html', '.js':'text/javascript', '.json':'application/json', '.jpg':'image/jpeg', '.png':'image/png', '.m4a':'audio/mp4', '.mp3':'audio/mpeg', '.css':'text/css' };
+const MODES = process.argv[2] ? [process.argv[2]] : ['First Light', 'The Dark Path', 'The Heir’s Time', 'A Life on the Island', 'Empty Sandbox'];
+
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
+  const f = path.join(ROOT, path.normalize(p));
+  if (!f.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
+  fs.readFile(f, (err, data) => { if (err) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(data); });
+});
+
+(async () => {
+  await new Promise(r => server.listen(0, r));
+  const url = `http://localhost:${server.address().port}/index.html`;
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
+  let failed = 0;
+  for (const mode of MODES) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, serviceWorkers: 'block' });
+    const page = await ctx.newPage(), errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
+    const t0 = Date.now();
+    await page.goto(url, { waitUntil: 'load', timeout: 120000 });
+    await page.waitForFunction(() => !document.getElementById('boot110') && /First Light/.test(document.body.innerText), null, { timeout: 120000 });
+    const titleMs = Date.now() - t0;
+    // Click the menu button directly: the title menu animates and is rebuilt, so waiting for it to be "stable" can time out.
+    // Some buttons are added a second or two after the menu appears, so wait for this one.
+    const pick = m => [...document.querySelectorAll('#screen button')].find(b => b.textContent.replace(/\s+/g, ' ').includes(m));
+    let found = false;
+    for (let i = 0; i < 60 && !found; i++) { found = await page.evaluate(`!!(${pick})(${JSON.stringify(mode)})`); if (!found) await page.waitForTimeout(250); }
+    // Starting a world can block the page for a while, so click without waiting for an answer.
+    if (found) await page.evaluate(`setTimeout(() => (${pick})(${JSON.stringify(mode)}).click(), 50)`);
+    if (!found) { console.log(`FAIL  ${mode.padEnd(22)} no such button on the title screen`, await page.evaluate(() => [...document.querySelectorAll('#screen button')].map(b => b.textContent.slice(0, 20)).join(' | ')).catch(e => e.message)); failed++; await ctx.close(); continue; }
+    for (let i = 0; i < 12; i++) {
+      await page.waitForTimeout(800);
+      // The Heir's Time asks a few questions; A Life on the Island opens a character sheet with a Begin button.
+      const clicked = await page.evaluate(() => { const b = document.querySelector('#hr3start #hr3opts button, #cu3go'); if (b) b.click(); return !!b; }).catch(() => true);
+      if (!clicked && i > 2) break;
+    }
+    await page.waitForTimeout(20000);
+    const state = await page.evaluate(() => {
+      let log = []; try { log = JSON.parse(localStorage.getItem('hh_errors') || '[]'); } catch (_) {}
+      const c = document.getElementById('gl');
+      return { problemLog: log.map(e => e.m + ' @ ' + e.w), canvas: !!c && c.width > 0, titleStillShowing: /The Dark Path/.test(document.getElementById('screen')?.innerText || '') && !document.getElementById('screen').classList.contains('hidden'), creator: !!document.querySelector('#cas:not(.hidden), .cu3, #cu3') };
+    });
+    const all = errors.concat(state.problemLog);
+    const ok = all.length === 0 && state.canvas && (!state.titleStillShowing || state.creator);
+    if (!ok) failed++;
+    console.log(`${ok ? 'PASS' : 'FAIL'}  ${mode.padEnd(22)} title in ${titleMs} ms${state.titleStillShowing ? (state.creator ? '  · character creator open' : '  · did not leave the title screen') : ''}`);
+    for (const e of all.slice(0, 8)) console.log('      ' + e);
+    if (process.env.SHOTS) await page.screenshot({ timeout: 60000, path: path.join(process.env.SHOTS, mode.replace(/\W+/g, '-') + '.png') }).catch(() => console.log('      (screenshot timed out)'));
+    await ctx.close();
+  }
+  await browser.close(); server.close();
+  console.log(failed ? `\n${failed} of ${MODES.length} modes had problems.` : `\nAll ${MODES.length} modes started without errors.`);
+  process.exit(failed ? 1 : 0);
+})().catch(e => { console.error(e); server.close(); process.exit(2); });
