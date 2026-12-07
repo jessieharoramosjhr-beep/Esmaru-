@@ -496,6 +496,30 @@ body.killcam #kcBars{display:block}body.killcam #hud,body.killcam #touch,body.ki
 </style>
 </head>
 <body>
+<!-- 1.10.1: loading screen, shown while the game files download; removed when the title menu appears. -->
+<div id="boot110"><img src="images/esmaru-cover-1.0.jpg" alt="Esmaru: Those Who Come Home"><div class="bar"><i></i></div><p id="boot110msg">Loading the island…</p></div>
+<style>
+#boot110{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;background:#231a14;color:#e9dcc4;font:500 1rem/1.4 Georgia,"Times New Roman",serif;text-align:center;padding:1rem;transition:opacity .5s}
+#boot110 img{width:min(78vw,560px,95vh);height:auto;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
+#boot110 .bar{width:min(60vw,320px);height:4px;border-radius:2px;background:rgba(233,220,196,.18);overflow:hidden}
+#boot110 .bar i{display:block;width:35%;height:100%;border-radius:2px;background:#e9be6e;animation:boot110 1.4s ease-in-out infinite}
+#boot110 p{margin:0;max-width:30rem;opacity:.85}
+#boot110.done{opacity:0;pointer-events:none}
+@keyframes boot110{0%{transform:translateX(-100%)}100%{transform:translateX(290%)}}
+@media (prefers-reduced-motion:reduce){#boot110 .bar i{animation:none;width:100%;opacity:.5}}
+</style>
+<script>
+(function(){
+  var el=document.getElementById('boot110'),msg=document.getElementById('boot110msg'),gone=false;
+  function done(){if(gone)return;gone=true;el.classList.add('done');setTimeout(function(){el.remove()},600)}
+  function ready(){var sc=document.getElementById('screen'),wf=document.getElementById('wglfail');
+    return (sc&&!sc.classList.contains('hidden'))||(wf&&getComputedStyle(wf).display!=='none')}
+  var t=setInterval(function(){if(ready()){clearInterval(t);done()}},150);
+  setTimeout(function(){if(!gone)msg.textContent='Still loading. The first visit downloads about 6 MB; after that the game opens much faster.'},8000);
+  setTimeout(function(){if(!gone)msg.innerHTML='This is taking longer than it should. Check your connection, then <a href="" style="color:#e9be6e">reload</a>.'},60000);
+  window.addEventListener('load',function(){setTimeout(function(){if(!gone&&document.getElementById('screen')){clearInterval(t);done()}},15000)});
+})();
+</script>
 <canvas id="gl"></canvas>
 <div id="look"></div>
 <div id="hud" class="hidden">

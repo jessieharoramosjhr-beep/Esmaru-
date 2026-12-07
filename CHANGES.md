@@ -1,5 +1,9 @@
 # Esmaru changes
 
+## Unreleased
+
+- **Loading screen.** While the game downloads (about 6 MB on a first visit, measured with GitHub's compression), players see the cover art and a moving bar instead of a blank blue screen. After 8 seconds it explains that the first visit is the slow one; after a minute it suggests reloading. It disappears when the title menu or the "can't run 3D" message appears.
+
 ## 1.10.1 · Tidy (build `esmaru-1.10.1-tidy1`)
 
 No gameplay changes. Saves are untouched.
