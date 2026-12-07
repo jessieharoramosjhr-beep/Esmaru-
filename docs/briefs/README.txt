@@ -1,0 +1,1 @@
+Current Bible, reference art, mainland peoples, language, music catalogue, gameplay/controller brief, development notes and separate screenshot document. Current update sections take precedence for this release; original research and canon follow intact as archival reference.
