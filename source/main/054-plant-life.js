@@ -40,15 +40,27 @@ function plWindKey(name) {
 }
 /* Birch and willow already use the whippy leaf mesh, spruce the stiff cone, broadleaf crowns one shared mesh. */
 try { if (typeof IB !== 'undefined' && IB.sw) { IB.sw.leafW = 2.4; IB.sw.cone = .34; IB.sw.branch = .16; IB.sw.crown = .92; } } catch (_) {}
+function plHex(h) { const n = parseInt(String(h || '#888').slice(1), 16) || 0x888888; const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255, m = Math.max(r, g, b, .2); return [r / m, g / m, b / m]; }
 { const old = mkProg; mkProg = function (vs, fs) {
   if (PLR && typeof vs === 'string' && vs.indexOf('uTime,uSway,uShW') >= 0 && vs.indexOf('uTime*1.1') >= 0 && vs.indexOf('uWn9') < 0) {
-    vs = vs.replace('uniform float uTime,uSway,uShW;', 'uniform float uTime,uSway,uShW,uAmp9,uHn9;uniform vec4 uWn9;');
+    if (vs.indexOf('precision') < 0) vs = 'precision mediump float;' + vs;
+    vs = vs.replace('uniform float uTime,uSway,uShW;', 'uniform float uTime,uSway,uShW,uAmp9,uHn9;uniform vec4 uWn9,uLf9,uFx9;uniform vec3 uPal9;');
+    vs = vs.replace('varying vec2 vShU;', 'varying vec2 vShU;varying float vLf;');
+    vs = vs.replace('void main(){float c=cos(iA.w)', 'void main(){vLf=0.;float c=cos(iA.w)');
     const gust = vs.indexOf('float g1=sin(dot(iA.xz,vec2(.19,.12))-uTime*1.6)') >= 0;
     const from = gust
       ? 'float h=max(q.y,0.);float g1=sin(dot(iA.xz,vec2(.19,.12))-uTime*1.6);float gu=smoothstep(-.1,1.,g1)*(.65+.35*sin(uTime*.31+iA.x*.04));float sw=(sin(uTime*1.1+iA.x*.37+iA.z*.23)*.65+.3*sin(uTime*2.3+iA.z*.5)+gu*1.25)*h*h*uSway;wp.x+=sw*.6;wp.z+=sw*.4;'
       : 'float h=max(q.y,0.);float sw=(sin(uTime*1.1+iA.x*.37+iA.z*.23)+.35*sin(uTime*2.3+iA.z*.5))*h*h*uSway;wp.x+=sw*.6;wp.z+=sw*.4;';
-    const to = 'float h=max(q.y,0.);float fq=max(uWn9.x,.15);float g1=sin(dot(iA.xz,vec2(.19,.12))-uTime*1.6*fq);float gu=smoothstep(-.1,1.,g1)*(.65+.35*sin(uTime*.31*fq+iA.x*.04));float ph=iA.x*.37+iA.z*.23;float osc=sin(uTime*1.1*fq+ph)*.65+.3*sin(uTime*2.3*fq+iA.z*.5)+gu*uWn9.y;float frac=clamp(h/max(uHn9*max(iB.y,.05),.05),0.,1.35);float bend=pow(max(frac,.001),clamp(uWn9.w,.5,4.5));float sw=osc*bend*uAmp9*max(iB.y,.12);float fl=sin(uTime*(4.2+fq*2.8)+aPos.x*11.+aPos.z*8.+iA.z)*uWn9.z*bend;vec2 wd=normalize(vec2(-.72,.68));wp.xz+=wd*(sw+fl);';
+    /* Shared gust, then trunk, branch, twig and leaf, each with its own stiffness and phase.
+       uWn9 = freq, gust, flutter, trunk exp. uLf9 = phase, recoil, leaf scale, dry-season cut.
+       uFx9.w is graphics quality (0 phone, 1 default, 2 high). */
+    const to = 'float h=max(q.y,0.);float fq=max(uWn9.x,.12);float ph0=uLf9.x;float g1=sin(dot(iA.xz,vec2(.19,.12))-uTime*1.35*fq+ph0);float gu=smoothstep(-.2,1.,g1)*(.5+.5*sin(uTime*.29*fq+iA.x*.05+ph0));float frac=clamp(h/max(uHn9*max(iB.y,.05),.05),0.,1.35);float stiff=clamp(uWn9.w,.45,4.6);float qv=clamp(uFx9.w,0.,2.);float grn=smoothstep(.012,.1,aCol.g-max(aCol.r*.92,aCol.b));float trunk=pow(max(frac,.001),stiff)*sin(uTime*.68*fq+ph0+iA.x*.11);float branch=pow(max(frac,.001),max(stiff*.62,.95))*sin(uTime*1.22*fq+ph0+aPos.x*1.6+aPos.z*.9+1.2);float twig=pow(max(frac,.001),max(stiff*.42,.75))*sin(uTime*2.05*fq+aPos.x*3.4+aPos.z*2.6+ph0);float fl=sin(uTime*(5.1+fq*2.2)+aPos.x*13.+aPos.z*9.+iA.z+ph0)*grn;float fl2=qv>.5?sin(uTime*(8.8+fq*2.6)+aPos.y*16.+aPos.x*5.5)*grn:0.;float flex=(trunk*.5+branch*.9+twig*(.28+.22*qv))*(.5+gu*uWn9.y);flex*=mix(1.,.6+.75*smoothstep(-.15,.85,gu),clamp(uLf9.y,0.,1.));float leaf=(fl+.5*fl2)*uWn9.z*uLf9.z*(.35+gu*1.35)*mix(1.,.3,clamp(uLf9.w,0.,1.));vec2 wd=normalize(vec2(-.72,.68));vec2 side=vec2(wd.y,-wd.x);float amp=uAmp9*max(iB.y,.12);float tor=uLf9.y*sin(uTime*.85*fq+aPos.x*2.+ph0)*frac*frac;wp.xz+=wd*(flex*amp+leaf)+side*(tor*amp*.35+leaf*.22);wp.y-=abs(flex)*amp*uLf9.y*.2*frac;vec3 sdir=length(uSun.xyz)>.1?normalize(uSun.xyz):normalize(vec3(.45,.75,.35));vLf=grn*pow(max(dot(normalize(uCam-wp),sdir),0.),1.15);';
     if (vs.indexOf(from) >= 0) { vs = vs.replace(from, to); PL.shader = true; }
+    if (typeof fs === 'string' && fs.indexOf('gl_FragColor=vec4(post(vC*lit,vD),1.);') >= 0 && fs.indexOf('uFx9') < 0 && fs.indexOf('uShK') >= 0) {
+      fs = fs.replace('varying vec2 vShU;', 'varying vec2 vShU;varying float vLf;uniform vec4 uFx9;uniform vec3 uPal9;');
+      fs = fs.replace('vec3 lit=(max(uSkyCol*uSkyLevel*vSun*(1.-shv),vec3(.80,.88,1.)*uAmb*(1.-shv*.35))+vec3(1.,.74,.44)*vBl)*vS;gl_FragColor=vec4(post(vC*lit,vD),1.);',
+        'vec3 lit=(max(uSkyCol*uSkyLevel*vSun*(1.-shv),vec3(.80,.88,1.)*uAmb*(1.-shv*.35))+vec3(1.,.74,.44)*vBl)*vS;float leaf=clamp(vLf,0.,1.);vec3 col=vC*lit;col+=vec3(.22,.5,.16)*leaf*uFx9.x;col+=vec3(.7,.78,.5)*smoothstep(.45,.92,1.-vS)*leaf*uFx9.y;col=mix(col,col*uPal9,.14*uFx9.z);gl_FragColor=vec4(post(col,vD),1.);');
+    }
   }
   return old.call(this, vs, fs);
 }; }
@@ -57,18 +69,64 @@ try { if (typeof IB !== 'undefined' && IB.sw) { IB.sw.leafW = 2.4; IB.sw.cone = 
   try {
     if (!PLR || !PL.shader || !F119.inFlush || !IB82.prog || !IB82.prog.p) return m;
     const p = IB82.prog.p;
-    if (!PL.loc || PL.loc.p !== p) PL.loc = { p, amp: gl.getUniformLocation(p, 'uAmp9'), hn: gl.getUniformLocation(p, 'uHn9'), wn: gl.getUniformLocation(p, 'uWn9') };
+    if (!PL.loc || PL.loc.p !== p) PL.loc = { p, amp: gl.getUniformLocation(p, 'uAmp9'), hn: gl.getUniformLocation(p, 'uHn9'), wn: gl.getUniformLocation(p, 'uWn9'), lf: gl.getUniformLocation(p, 'uLf9'), fx: gl.getUniformLocation(p, 'uFx9'), pal: gl.getUniformLocation(p, 'uPal9') };
     const L = PL.loc; if (!L.amp) return m;
     const key = plWindKey(name);
-    const W = (key && PLR.WIND[key]) || { freq: 1, gust: 1.25, flutter: m.sway ? .02 : 0, exp: 2, amp: m.sway || 0 };
+    const W = (key && PLR.WIND[key]) || { freq: 1, gust: 1.1, flutter: m.sway ? .02 : 0, exp: 2, amp: m.sway || 0, recoil: .15, phase: 0, leaf: .6, trans: .2, sheen: .1, pal: '#688050' };
     const wind = F119.wind || (typeof windNow === 'function' ? windNow() : .4);
-    const amp = (S.motion84 === false) ? 0 : W.amp * wind;
+    const q = (S.quality | 0);
+    const qScale = q <= 0 ? .72 : 1;
+    let dry = 0; try { if (W.dry && treeSeason() === 1) dry = 1; } catch (_) {}
+    const amp = (S.motion84 === false) ? 0 : W.amp * wind * qScale;
+    const flutter = (S.motion84 === false) ? 0 : W.flutter * (q <= 0 ? .45 : 1) * (dry ? .35 : 1);
     gl.uniform1f(L.amp, amp);
     gl.uniform1f(L.hn, m.H || 1);
-    gl.uniform4f(L.wn, W.freq, W.gust, W.flutter * (.45 + wind), W.exp);
+    gl.uniform4f(L.wn, W.freq, W.gust, flutter, W.exp);
+    if (L.lf) gl.uniform4f(L.lf, W.phase || 0, W.recoil || 0, W.leaf == null ? 1 : W.leaf, dry);
+    const pal = plHex(W.pal);
+    if (L.pal) gl.uniform3f(L.pal, pal[0], pal[1], pal[2]);
+    if (L.fx) gl.uniform4f(L.fx, (W.trans || 0) * (q <= 0 ? .3 : 1), (W.sheen || 0) * (q <= 0 ? .35 : 1), q <= 0 ? .08 : .2, q);
   } catch (err) { PL.note = String(err && err.message || err); }
   return m;
 }; }
+PL.motes = [];
+function plFall(dtIn) {
+  const now = (typeof performance !== 'undefined' ? performance.now() : 0) / 1000;
+  const dt = dtIn || Math.min(.05, Math.max(.012, now - (PL.fallT || now)));
+  PL.fallT = now;
+  if (!PL.motes) PL.motes = [];
+  const q = (typeof S !== 'undefined' ? S.quality : 1) | 0;
+  if (q < 1 || (typeof S !== 'undefined' && S.motion84 === false) || typeof P === 'undefined') { PL.motes.length = 0; return; }
+  const wind = typeof windNow === 'function' ? windNow() : .4;
+  const cap = q >= 2 ? 40 : 18;
+  if (wind > .55 && PL.motes.length < cap && typeof treeCanopies !== 'undefined') {
+    let host = null, bd = 26 * 26;
+    for (const t of treeCanopies) {
+      if (!t || t._fell) continue;
+      const sp = t.isl119 || t.sp;
+      if (sp !== 'islpine' && sp !== 'palm119' && sp !== 'heath') continue;
+      const d = (t.x - P.x) ** 2 + (t.z - P.z) ** 2;
+      if (d < bd) { bd = d; host = t; }
+    }
+    if (host && Math.random() < dt * (q >= 2 ? 10 : 5) * wind) {
+      const pine = (host.isl119 || host.sp) === 'islpine';
+      PL.motes.push({ x: host.x + (Math.random() - .5) * 3, y: host.y + (host.h || 6) * (.6 + Math.random() * .35), z: host.z + (Math.random() - .5) * 3, vy: -.4 - Math.random() * .8, a: Math.random() * 6, pine, life: 2.4 + Math.random() });
+    }
+  }
+  for (let i = PL.motes.length - 1; i >= 0; i--) {
+    const m = PL.motes[i];
+    m.life -= dt; m.vy -= 1.6 * dt; m.y += m.vy * dt; m.x += wind * dt * .8; m.a += dt * 2;
+    let gy = 0; try { gy = surfY(m.x, m.z); } catch (_) { gy = 0; }
+    if (m.life <= 0 || (gy && m.y < gy + .05)) PL.motes.splice(i, 1);
+  }
+}
+function plDrawFall() {
+  if (!PL.motes || !PL.motes.length || typeof ibAdd !== 'function') return;
+  for (const m of PL.motes) {
+    const c = m.pine ? [.55, .42, .22] : [.72, .58, .28];
+    try { ibAdd('cube', m.x, m.y, m.z, m.a, .018, .07, .01, c[0], c[1], c[2], 1, 0, 1, 0); } catch (_) {}
+  }
+}
 function plSeason() { try { return treeSeason(); } catch (_) { return 0; } }
 function plParents() {
   const out = [];
@@ -217,7 +275,8 @@ function plStep(day) {
     const x = parent.x + Math.cos(ang) * dist, z = parent.z + Math.sin(ang) * dist;
     const site = plSite(x, z);
     if (!PLR.habitat(child, site)) continue;
-    if (rng() > PLR.establishP(child, plPressure(x, z, grazers, 1))) continue;
+    const fit = PLR.beltFit ? PLR.beltFit(child, site) : 1;
+    if (rng() > PLR.establishP(child, plPressure(x, z, grazers, 1)) * fit) continue;
     if (plTooClose(x, z, child)) continue;
     let y = null; try { y = surfY(x, z); } catch (_) {}
     if (y == null) continue;
@@ -285,8 +344,9 @@ function plButton() {
 try { const old = doUse; doUse = function () { if (!bmOn && !IN.on && PL.near && !(window.FLORA119 && window.FLORA119.near && window.FLORA119.near()) && plClear()) return; return old.apply(this, arguments); }; } catch (_) {}
 try { const old = treeFallStart; treeFallStart = function (tr) { try { if (tr) plHold(tr.x, tr.z, 5.5, 4 * (PLR ? PLR.YEAR : 32)); } catch (_) {} return old.apply(this, arguments); }; } catch (_) {}
 try { const old = plantSaplingAtTarget; plantSaplingAtTarget = function () { const r = old.apply(this, arguments); try { if (r && typeof tgt !== 'undefined' && tgt && !tgt.none) { const x = tgt.x + .5, z = tgt.z + .5; PL.hold = PL.hold.filter(h => Math.hypot(h.x - x, h.z - z) > 2.2); for (let i = PL.rec.length - 1; i >= 0; i--) if (Math.hypot(PL.rec[i].x - x, PL.rec[i].z - z) < 1.6) PL.rec.splice(i, 1); } } catch (_) {} return r; }; } catch (_) {}
-try { const old = scatterDraw82; scatterDraw82 = function () { const r = old.apply(this, arguments); try { plDraw(); } catch (e) { PL.note = String(e && e.message || e); } return r; }; } catch (_) {}
-HH.on('tick:after', function () { try { plCatch(); PL.near = plNearest(); plButton(); } catch (e) { PL.note = String(e && e.message || e); } }, { id: 'plantlife-tick', owner: 'lead', order: 211000 });
+try { const old = scatterDraw82; scatterDraw82 = function () { const r = old.apply(this, arguments); try { plDraw(); plDrawFall(); } catch (e) { PL.note = String(e && e.message || e); } return r; }; } catch (_) {}
+HH.on('tick:after', function (dt) { try { plCatch(); plFall(typeof dt === 'number' ? dt : 0); PL.near = plNearest(); plButton(); } catch (e) { PL.note = String(errNote(e)); } }, { id: 'plantlife-tick', owner: 'lead', order: 211000 });
+function errNote(e) { return String(e && e.message || e); }
 HH.on('extSave:filter', function (d) { try { if (PLR && d) d.plantLife11 = PLR.pack(PL); } catch (_) {} return d; }, { id: 'plantlife-save', owner: 'lead', order: 211000 });
 HH.on('extLoad:filter', function (r, d) { try { const q = PLR && d && PLR.unpack(d.plantLife11); if (q) { PL.ecoDay = q.ecoDay; PL.seq = q.seq || 1; PL.rec = q.rec; PL.hold = q.hold; PL.loaded = true; } } catch (_) {} return r; }, { id: 'plantlife-load', owner: 'lead', order: 211000 });
 try { const old = extReset; extReset = function () { const r = old.apply(this, arguments); PL.ecoDay = 0; PL.seq = 1; PL.rec = []; PL.hold = []; PL.ready = false; PL.loaded = false; return r; }; } catch (_) {}

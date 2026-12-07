@@ -2,6 +2,54 @@
 
 How the island’s plants move in the wind, and how they sow themselves. The species are the ones already in the game. Nothing here replaces the dragon tree, the Canary pine, the laurel, the sabina, the spurges, or the other native plants with something else.
 
+Art direction for the twelve native organisms and six crops is the field atlas `docs/reference/Esmaru-Canary-Islands-Plant-Reference.pdf` (18 pages). Its elevations, scales, palettes and wind notes are targets, not measurements. The PDF has no embedded photographs and no account details. It does name photographers in credits (for example Gerda Arendt, CC0, for the El Pinar pine). Those are citations, so the file is kept in the repo.
+
+## Names, checked against the atlas
+
+| Atlas | Game id | Mesh |
+|---|---|---|
+| Island pine, *Pinus canariensis* | `islpine` | `pine82` |
+| Dragon tree, *Dracaena draco* | `dragon`, and `dragonold` for the one ancient tree | `drag82`, `dragold82` |
+| Island palm, *Phoenix canariensis* | `palm` / `palm119` | `drag82palm` |
+| Canary laurel, *Laurus novocanariensis* | `laurel` | `drag82laur` |
+| Cardón, *Euphorbia canariensis* | `cardon` | `card119` |
+| Sweet tabaiba, *Euphorbia balsamifera* | `tabaiba` | `tab119` (the mesh comment already says tabaiba dulce, not the bitter tabaiba) |
+| Tree heath, *Erica arborea* | `heath` | `drag82heath` |
+| Sabina, *Juniperus turbinata* | `sabina` / `sabina119` | `drag82sab` (the older source comment says *J. canariensis*; the atlas uses *J. turbinata*. Same plant in the game.) |
+| Bracken, *Pteridium aquilinum* | `bracken` | `brack119` |
+| Spiny rush, *Juncus acutus* | `rush` | `rush119` |
+| Orchil, *Roccella tinctoria* | `orchil` | `orch119` (an older comment said *R. canariensis*. The atlas’s name is the one used here.) |
+| Red tajinaste, *Echium wildpretii* | `tajinaste` | `taj9` |
+| Fig, vine, olive, wheat, cane | `fig`, `vine`, `olive`, `wheatc119`, `cane` | existing crop meshes |
+| Almond | drawn only if an `alm1193` mesh is on screen | no wild spread |
+
+## What the atlas changed
+
+Wind is still one gust rolling across the stand (`sin` of position minus time). Each species now has its own stiffness, phase, leaf flutter and recoil on top of that gust:
+
+- Palm, bracken and wheat bend a lot, and they droop and spring back (recoil).
+- Pine and heath keep a stiff trunk and a fast needle or twig flutter.
+- Dragon tree and sabina move at the tips. The sabina’s lean is still the mesh, not the animation.
+- Cardón and orchil stay almost still. A tiny tip deflection remains so a storm is not a freeze-frame.
+- Laurel keeps a small branch flex, per-leaf flutter, a stronger waxy rim, and more backlight through the leaf.
+- Sweet tabaiba’s leaves twitch less in summer, and recruits draw a little smaller then. There is no separate bare mesh.
+
+The vertex shader layers trunk, branch, twig and leaf. A second leaf octave and falling needles or seeds run only at medium and high graphics quality (`S.quality` 1 and 2). Phone quality (`0`) keeps one flutter, a weaker backlight, and no falling needles. The atlas foliage hue is mixed in lightly (about 14% at default quality, less on phones) so the inked meshes stay themselves.
+
+New seedlings use the atlas belts, with a soft edge: windward pine about 1,150–2,050 m, leeward pine from about 850 m, laurel about 450–1,250 m on the wet side, cardón and sweet tabaiba about 0–320 m windward and 0–520 m leeward, red tajinaste about 1,650–2,100 m in the open, rush only on low wet ground. A seed in the middle of its belt is more likely to take than one on the rim. The forest that was already generated is not moved.
+
+## What the atlas asked for that this pass did not do
+
+- Pine models of 15–30 m, and palms of 10–20 m, on top of a forest whose meshes are already about 8–12 m. Scaling every existing tree would change collisions, paths and the frame cost. Recruits stay near the size of the trees already standing.
+- A grasslike pine seedling and a rosette-only dragon seedling. The only cheap growth is scale of the adult mesh.
+- A leafless summer tabaiba and a bare winter vine, as separate models.
+- Fog, dripping laurel, and a second laurisilva species mix. The atlas says a laurel stand is not only *Laurus*.
+- Irrigation hardware, modern trellises, American cacti and agaves. They were already out, and they stay out.
+- Baking the reference photographs into textures. The atlas says viewing them is not a license to do that. Palettes are a tint only.
+- Almond as a spreading crop. The atlas says to check the island date before treating it as established in 1449, so it still does not sow itself. Sugar cane still does not leave the field. The atlas dates a Gran Canaria push to 1483.
+
+Photo and video links that opened are listed with the comparison shots. Search-page links are queries, not clips, and were not treated as footage.
+
 The numbers the game actually uses live in `source/plant-life.js` (`PlantLifeRules`). `source/main/054-plant-life.js` applies them. A game year is 32 days, the same calendar the existing tree seasons use (`treeSeason`).
 
 Research on introductions, grazing and what must not appear before 1492 is in [INVASIVES.md](INVASIVES.md).
@@ -117,7 +165,17 @@ The browser pass is a real WebGL load of Empty Sandbox, seed `123456789`, in hea
 | Dense forest | 5400 ms | 5450 ms |
 | Settlement | 4800 ms | 4816 ms |
 
-The forest means were 5481 ms before and 5493 ms after. The slowest forest frame was about 7.0 s both times. On this sample the shader change does not move the frame time by more than the noise. The spread pass is not in those frames: it runs on the day change, at most twice a frame, and the timed scenes had not grown a crop of recruits yet (`shader: true`, `plants: 0`, no page errors).
+The forest means were 5481 ms before and 5493 ms after. The slowest forest frame was about 7.0 s both times. On this sample the first shader change does not move the frame time by more than the noise. The spread pass is not in those frames: it runs on the day change, at most twice a frame, and the timed scenes had not grown a crop of recruits yet (`shader: true`, `plants: 0`, no page errors).
+
+The atlas retune (layered sway, backlight, a light palette tint, and needle fall only above phone quality) was timed the same way, in the same forest, after giving each graphics tier twelve seconds to settle. Software GL on this machine stalled, so most tiers produced only one or two frames in the six-second sample. The new shader compiled (`shader: true`, no page error).
+
+| Graphics quality | Canvas | Before, median | After, median |
+|---|---|---:|---:|
+| 0, phone | about 600×340 before, 921×518 after | 2650 ms | 2120 ms |
+| 1, default | 1088×612 before, 921×518 after | 2070 ms | 4680 ms |
+| 2, high | 1280×720 | 6350 ms (one frame) | 4030 ms |
+
+An earlier warm sample at high quality, before this retune, also showed a median of 17 ms across 39 short frames, with a few stalls. The same scene later sat in the multi-second band. These medians are the cost of a stalled software renderer, not a phone. They do not show a new, steady tax from the extra leaf octave. Phone quality still skips that octave and the falling needles.
 
 After the timing, the same world was asked to run 12 game years of sowing (`PLANTLIFE.grow`). It placed 70 young plants and then stopped at the caps: bracken 24, heath 16, rush 14, laurel 5, Canary pine 4, sabina 4, tabaiba 2, dragon tree 1. That mix matches the rules. Pine is common as adults but rarely recruits under a closed crown. Dragon tree is slow and scarce. Cardón, palm, fig, olive, vine and darnel placed none in that particular 12 years. Cardón and palm need open dry ground or a wet ravine, and most rolls miss. Fig, olive, vine and darnel have no parents in a fresh sandbox: their parents are the heir-time yards and fields, which this sandbox had not built. Those rules are covered by `tests/plant-life.cjs`, not by this world.
 

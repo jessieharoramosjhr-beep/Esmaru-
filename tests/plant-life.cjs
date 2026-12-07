@@ -19,6 +19,11 @@ assert(!R.habitat('darnel', { ...open, alt: 200 }));
 assert(R.habitat('darnel', { ...open, alt: 200, disturbed: true, fieldEdge: true }));
 assert(!R.habitat('fig', { ...open, alt: 600, wet: .7, canopy: 2 }));
 assert(R.habitat('fig', { ...open, alt: 300, wet: .4, canopy: 1 }));
+assert(!R.habitat('islpine', { ...open, alt: 400, wet: .4, canopy: 0 }));
+assert(!R.habitat('tajinaste', { ...open, alt: 900, wet: .4, canopy: 0 }));
+assert(R.habitat('tajinaste', { ...open, alt: 1900, wet: .35, canopy: 0 }));
+assert(R.beltFit('islpine', { ...open, alt: 1600, wet: .7 }) > R.beltFit('islpine', { ...open, alt: 1180, wet: .7 }));
+assert(!R.habitat('cardon', { ...open, alt: 700, wet: .3, canopy: 0 }));
 assert(!R.habitat('vine', { ...open, alt: 200, canopy: 0 }));
 assert(R.habitat('vine', { ...open, alt: 200, disturbed: true, canopy: 0 }));
 
@@ -53,7 +58,11 @@ assert(summer > winter * 5, 'cardón capsules open in the heat');
 assert(R.WIND.dragon.exp > R.WIND.islpine.exp);
 assert(R.WIND.dragon.flutter < R.WIND.islpine.flutter);
 assert(R.WIND.dragon.amp < R.WIND.palm.amp);
-assert(R.WIND.cardon.flutter === 0);
+assert(R.WIND.cardon.flutter < .01);
+assert(R.WIND.orchil.amp < .01);
+assert(R.WIND.palm.recoil > R.WIND.dragon.recoil);
+assert(R.WIND.bracken.amp > R.WIND.laurel.amp);
+assert(R.WIND.cereal.recoil > .5);
 assert(R.WIND.palm.flutter > R.WIND.sabina.flutter);
 assert(R.WIND.cereal.freq > R.WIND.olive.freq);
 
