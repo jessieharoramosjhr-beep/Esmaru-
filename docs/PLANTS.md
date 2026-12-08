@@ -1,0 +1,194 @@
+# Plants and trees
+
+How the island’s plants move in the wind, and how they sow themselves. The species are the ones already in the game. Nothing here replaces the dragon tree, the Canary pine, the laurel, the sabina, the spurges, or the other native plants with something else.
+
+Art direction for the twelve native organisms and six crops is the field atlas `docs/reference/Esmaru-Canary-Islands-Plant-Reference.pdf` (18 pages). Its elevations, scales, palettes and wind notes are targets, not measurements. The PDF has no embedded photographs and no account details. It does name photographers in credits (for example Gerda Arendt, CC0, for the El Pinar pine). Those are citations, so the file is kept in the repo.
+
+## Names, checked against the atlas
+
+| Atlas | Game id | Mesh |
+|---|---|---|
+| Island pine, *Pinus canariensis* | `islpine` | `pine82` |
+| Dragon tree, *Dracaena draco* | `dragon`, and `dragonold` for the one ancient tree | `drag82`, `dragold82` |
+| Island palm, *Phoenix canariensis* | `palm` / `palm119` | `drag82palm` |
+| Canary laurel, *Laurus novocanariensis* | `laurel` | `drag82laur` |
+| Cardón, *Euphorbia canariensis* | `cardon` | `card119` |
+| Sweet tabaiba, *Euphorbia balsamifera* | `tabaiba` | `tab119` (the mesh comment already says tabaiba dulce, not the bitter tabaiba) |
+| Tree heath, *Erica arborea* | `heath` | `drag82heath` |
+| Sabina, *Juniperus turbinata* | `sabina` / `sabina119` | `drag82sab` (the older source comment says *J. canariensis*; the atlas uses *J. turbinata*. Same plant in the game.) |
+| Bracken, *Pteridium aquilinum* | `bracken` | `brack119` |
+| Spiny rush, *Juncus acutus* | `rush` | `rush119` |
+| Orchil, *Roccella tinctoria* | `orchil` | `orch119` (an older comment said *R. canariensis*. The atlas’s name is the one used here.) |
+| Red tajinaste, *Echium wildpretii* | `tajinaste` | `taj9` |
+| Fig, vine, olive, wheat, cane | `fig`, `vine`, `olive`, `wheatc119`, `cane` | existing crop meshes |
+| Almond | drawn only if an `alm1193` mesh is on screen | no wild spread |
+
+## What the atlas changed
+
+Wind used to be one gust plus a single bend. That bend has been replaced. See “Height, age and the ink” below for the gust that is in the game now. The species notes that follow are still why each plant is stiff or loose:
+
+- Palm, bracken and wheat bend a lot, and they droop and spring back (recoil).
+- Pine and heath keep a stiff trunk and a fast needle or twig flutter.
+- Dragon tree and sabina move at the tips. The sabina’s lean is still the mesh, not the animation.
+- Cardón and orchil stay almost still. A tiny tip deflection remains so a storm is not a freeze-frame.
+- Laurel keeps a small branch flex, per-leaf flutter, a stronger waxy rim, and more backlight through the leaf.
+- Sweet tabaiba’s leaves twitch less in summer, and recruits draw a little smaller then. There is no separate bare mesh.
+
+The vertex shader layers trunk, branch, twig and leaf. A second leaf octave and falling needles or seeds run only at medium and high graphics quality (`S.quality` 1 and 2). Phone quality (`0`) keeps one flutter, a weaker backlight, and no falling needles. The atlas foliage hue is mixed in lightly (about 14% at default quality, less on phones) so the inked meshes stay themselves.
+
+New seedlings use the atlas belts, with a soft edge: windward pine about 1,150–2,050 m, leeward pine from about 850 m, laurel about 450–1,250 m on the wet side, cardón and sweet tabaiba about 0–320 m windward and 0–520 m leeward, red tajinaste about 1,650–2,100 m in the open, rush only on low wet ground. A seed in the middle of its belt is more likely to take than one on the rim. The forest that was already generated is not moved.
+
+## Height, age and the ink
+
+A standing adult is `1.78 * 0.85` = 1.513 world units, and that body is about 1.70 m. So one world unit is about 1.12 m. Mature heights in `PlantLifeRules.LIFE` are the atlas ranges in those units: a full Canary pine about 22 m, a palm about 15 m, a dragon about 9 m, the one ancient dragon about 17 m, a forest laurel about 14 m, heath about 5.5 m and taller when old, sabina a few metres, cardón up to about 3 m. Within one age, each plant also draws a deterministic height, girth and crown, including runts and the odd giant. Girth is pulled in where a fatter trunk would sit on a house plot. The trees are not moved.
+
+The old single sway (`h * h * uSway`, one sine for the whole mesh) is gone. The instanced shader now bends trunk, branch and twig on a gust made of three travelling waves, with a second leaf octave and palm-frond twist only at default and high quality. Young plants use a larger bend and a lower stiffness. Old plants are stiffer. Tip travel grows with the tree, so a tall pine leans through about the same angle as a shorter one.
+
+Each age is its own mesh, not only a scale. Pine: a grassy tuft, a slim cone, a young tree, a high-crowned adult, an old gnarled tree with a fire scar. Dragon: a rosette with no trunk, one stem and one head, a first fork, the umbrella, then a heavier forked tree. The Icod tree stays the one ancient giant and does not die. Palm: a fountain of fronds, a short scarred trunk, then a tall trunk. Laurel and heath: a low many-stemmed shrub, then a tall coppice. Cardón: a few short columns, then a wide candelabra. Tajinaste: a rosette, a spike, a red spike, then a dead spike. The others (sabina, tabaiba, rush, bracken, fig, olive, vine, wheat, cane) change stem count, height and, for the vine, whether it has fruit.
+
+A new world is already mixed. Age is `dayCount` minus a birth day stored on the plant. Old saves have no stand list; the first load assigns those birth days from the plant’s place, and the next save writes them in `plantLife11.stand`. The field is optional. Version stays 1, so an old save still loads. When a plant is older than its species allows it stands as a bare snag, then a fallen trunk, then it is gone and the logs are cleared so a seed can land. Heath and bracken turn over much faster than a dragon tree.
+
+Ink lines are drawn in the fragment shader from the mesh’s own position and normal, in the same dark-line manner as the existing strokes. No photographs. At default and high quality: reddish plates and fissures on pine bark, ring scars and branch scars on the dragon trunk, a midrib on its swords, diamond leaf scars and a frond midrib on the palm, veins on laurel, fig and vine, fine twigs on heath, ribs and spine rows on the cardón. Canopies darken inside. Trunk feet get a soft contact darkening. Laurel and heath trunks on the windward side pick up a little moss and a wet sheen. Phone quality keeps a light canopy darkening and the foot shadow, and skips the line patterns and the second leaf octave.
+
+The Anaga clip labelled as old-growth forest wind, from about 5:00 to 6:30, is a sunny village walk with a light breeze. It was not used as the cloud-forest wind.
+
+## What the atlas asked for that this pass did not do
+
+- A leafless summer tabaiba and a bare winter vine, as separate models.
+- Fog, dripping laurel, and a second laurisilva species mix. The atlas says a laurel stand is not only *Laurus*.
+- Irrigation hardware, modern trellises, American cacti and agaves. They were already out, and they stay out.
+- Baking the reference photographs into textures. The atlas says viewing them is not a license to do that. Palettes are a tint only.
+- Almond as a spreading crop. The atlas says to check the island date before treating it as established in 1449, so it still does not sow itself. Sugar cane still does not leave the field. The atlas dates a Gran Canaria push to 1483.
+
+Photo and video links that opened are listed with the comparison shots. Search-page links are queries, not clips, and were not treated as footage.
+
+The numbers the game actually uses live in `source/plant-life.js` (`PlantLifeRules`). `source/main/054-plant-life.js` applies them. A game year is 32 days, the same calendar the existing tree seasons use (`treeSeason`).
+
+Research on introductions, grazing and what must not appear before 1492 is in [INVASIVES.md](INVASIVES.md).
+
+## Wind
+
+Every island plant is already an instanced mesh. The vertex shader bends it. There is no per-plant object on the CPU. Once a frame, while that mesh is drawn, the game sets four numbers: how fast it rocks, how hard a gust grabs it, how much the leaves flutter, and how stiff the trunk is. Tip travel is `amp × wind`. `windNow()` is the game’s existing wind: a calm base, plus gusts, plus rain and storm. A storm therefore bends everything more, and a stiff plant still bends less than a soft one.
+
+The bend is stronger toward the tip (`pow(height, exp)`). A high exponent means the trunk barely moves and only the top gives. A low exponent means the whole plant whips. The lean is down the trade wind, toward the south-west, which is the same wind the sabina meshes were already built leaning away from.
+
+People and animals already push through low plants. That code is unchanged: the player, the nearest villagers and the nearest animals bend rush, bracken, tabaiba, heath and grass. Dragon tree and cardón do not part (their push is effectively zero). Cardón still scratches the player if you walk into it.
+
+Settler broadleaf crowns (oak, beech, apple, poplar, Scots pine) share one mesh, so they share one sway. Birch and willow use the whippy hanging-leaf mesh (`leafW`, sway 2.4). Spruce uses the stiff cone (sway 0.34). Branches sway a little (0.16). Trunks do not. That is as far as those shared meshes can go without a new vertex format.
+
+`amp` is metres of tip travel when `windNow()` is 1. Calm weather is about 0.3–0.5, a storm about 1.2–1.6.
+
+| Plant | Why it moves like this | freq | gust | flutter | exp | amp |
+|---|---|---:|---:|---:|---:|---:|
+| Dragon tree | A massive succulent trunk. Sword leaves only chatter. Sympodial forks after flowering do not whip. | 0.42 | 0.28 | 0.012 | 3.3 | 0.09 |
+| Ancient dragon | Heavier again. The famous old trees barely rock. | 0.28 | 0.16 | 0.006 | 3.7 | 0.045 |
+| Canary pine | Stiff trunk, long needles in threes that stream in a gust. The wing of the seed is adnate, but that is dispersal, not sway. | 0.78 | 1.65 | 0.085 | 1.65 | 0.32 |
+| Canary palm | The crown is a head of leaf stalks. Fronds arch and the leaflets flutter. The scarred trunk does not. | 0.58 | 1.40 | 0.13 | 1.40 | 0.58 |
+| Sabina | Already grown bent by the trade wind. Scale-leaves shiver. The wood does not straighten. | 0.38 | 0.32 | 0.012 | 2.9 | 0.05 |
+| Laurel | Coppice stems give a little. Glossy lance leaves flutter. Not a whip. | 0.95 | 1.05 | 0.07 | 1.85 | 0.16 |
+| Tree heath | Fine plumes on many thin stems. They flick. | 1.50 | 1.35 | 0.075 | 1.40 | 0.22 |
+| Cardón | A cactus-like candelabra full of caustic latex. It does not sway. Spines do not flutter. | 0.22 | 0.10 | 0 | 3.9 | 0.012 |
+| Sweet tabaiba | Low woody dome. A small shiver in the rosettes. | 0.80 | 0.50 | 0.018 | 2.35 | 0.05 |
+| Spiny rush | Stiff culms that whip from the tussock and spring back. | 1.75 | 1.70 | 0.02 | 1.15 | 0.16 |
+| Bracken | Fronds on thin stalks. They bend flat and flutter. In winter the game draws them russet and, for spread plants, smaller. | 1.20 | 1.45 | 0.055 | 1.45 | 0.12 |
+| Orchil | Lichen on a rock. Still. | — | 0 | 0 | — | 0 |
+| Tajinaste | A stiff spike. The stalk leans. The leaf rosette does not flap like a palm. | 0.65 | 0.70 | 0.02 | 2.05 | 0.07 |
+| Fig | Broad leaves that flap. The grey limbs move less. | 0.82 | 1.15 | 0.09 | 1.70 | 0.15 |
+| Olive | Small hard leaves shimmer more than the tree bends. | 0.70 | 0.55 | 0.04 | 2.25 | 0.10 |
+| Vine | Tied to its stake. Leaves flutter. The cane barely travels. | 0.85 | 0.40 | 0.065 | 2.55 | 0.05 |
+| Wheat and darnel | Culms and heads nod. They share the wheat mesh, so they share this motion. | 1.85 | 1.75 | 0.035 | 1.12 | 0.22 |
+| Sugar cane | Tall jointed stems. Leaves stream. It does not leave the field. | 1.05 | 1.35 | 0.07 | 1.55 | 0.26 |
+| Cabbage / onion | A tight head, and soft leaves. Little travel. | 0.50 / 1.05 | low | low | stiff / medium | 0.02 / 0.06 |
+| Shrub, broom, grass | Low cover. Grass and broom flick. Shrubs rock as a lump. | 0.9–1.7 | 0.7–1.5 | small | 1.2–1.9 | 0.05–0.10 |
+
+Sources for the shapes, not for these exact shader numbers (the numbers are a game fit to those shapes): see the species table below. Reduce-motion does not freeze this. The existing “drawn motion” switch does: if `S.motion84` is off, amplitude is zero.
+
+## What each species does
+
+“Mature” below means the adult mesh has grown to full scale. The game has no separate seedling sculpture, so a seedling is a small copy of the adult. Real trees of timber size take longer than these spans. That limit is stated again at the bottom.
+
+Distances are in the game’s metres (a person is about two metres tall). Most seeds land toward the short end of the range (`pow` on the random number). Five tries a day, and only if the season weight allows it. Caps stop a species filling the island.
+
+| Species | Real plant | Dispersal in the game | Growth to full scale | Where a seed may land |
+|---|---|---|---|---|
+| Canary pine `islpine` | *Pinus canariensis*. Winged seeds, the wing stuck to the seed (adnate). In genetic studies, mean dispersal about 60 m in a dense stand and hundreds of metres in an open one. Seedlings keep a juvenile habit for years. Wet provenances keep closed cones (serotiny). | Wind, 6–55 m, mostly nearer. Best in autumn. | Seedling 1.5 y, sapling 5 y, full scale 10 y. Cap 28. | About 650–2050 m equivalent altitude. Not in deep shade, not on roads, roofs, fields or held clearings. Goats take the seedlings. |
+| Laurel `laurel` | *Laurus novocanariensis*. Black drupes, eaten by birds in the laurel forest, including the laurel pigeons. Coppices from the stool. Needs the wet trade-wind belt. | Birds, 4–22 m. Autumn and winter. | 1 y, 3 y, about 6 y. Cap 24. | Wet mid-slopes (about 350–1350 m). Shade is allowed. Open dry ground is not. Highly palatable: goats stop regeneration. |
+| Tree heath `heath` | *Erica arborea*. Dust seeds on the wind. It is the pioneer that fills cut laurel (fayal-brezal) and the high ridges. | Wind, 4–36 m. Spring and summer. | About 5 months, 1.3 y, 2.5 y. Cap 22. | Mid to high ground, not under a closed crown. Goats browse it, less than laurel. |
+| Dragon tree `dragon` | *Dracaena draco*. Orange berries. Blackbirds can swallow them; the white-tailed pigeon can move viable seeds. Wild trees are close to gone where goats reach the seedlings. In gardens, first flowering is often 9–19 years and a young trunk may add about a quarter-metre a year; wild trees are slower. After flowering the tip is replaced and the crown forks. | Birds, 4–18 m. Late summer and autumn. | Still a seedling at 3 y, a sapling at 7.5 y, a young tree at 15 y (scale 0.85, not the ancient tree). Cap 8. | Dry and middle ground up to about 850 m, not inside closed wet laurel. Very sensitive to goats. |
+| Ancient dragon | The one great tree (El Drago’s role). It does not become a second ancient tree. Its berries follow the dragon-tree rule. | — | — | — |
+| Canary palm `palm` | *Phoenix canariensis*. Dates fall under the crown. Birds move some. A seedling is a stemless rosette for years; the game can only scale the adult mesh. | Dates, 2–16 m, mostly under the parent. Autumn. | 2 y, about 6 y, 12.5 y. Cap 10. | Ravines, the coast, and other damp low ground, below about 650 m. |
+| Sabina `sabina` | *Juniperus canariensis* (often treated as *J. turbinata* subsp. *canariensis*). Fleshy cones, moved by birds. Trunks on windy slopes are trained horizontal. | Birds, 3–20 m. Autumn. | 2 y, 6 y, 12.5 y. Cap 12. | Dry thermophilous belt, about 20–950 m, not the wet forest. |
+| Cardón `cardon` | *Euphorbia canariensis*. Three-part capsules burst in the heat and throw seeds a few metres. Caustic latex. Goats leave it, and other plants hide in it. | Burst, 1.2–8 m. Summer. | 2.5 y, 7.5 y, about 16 y. Cap 16. | Dry low ground, open, not the wet belt. Almost ungrazed. |
+| Sweet tabaiba `tabaiba` | *Euphorbia balsamifera*. Capsules can throw seed on the order of 20 m; wild pigeons also take seed. Latex was chewed; it is much less armed than cardón. | Burst, 1.5–14 m. Summer. | 1.3 y, about 4 y, about 8 y. Cap 20. | Coastal and low dry scrub, up to about 800 m. Goats only nip it. |
+| Spiny rush `rush` | *Juncus acutus*. A sharp tussock of wet ground and the shore. Tiny seeds move on wind and water. | 1–12 m. Most of the year. | A few months to full scale. Cap 14. | Ravines, coast, or plainly wet ground. |
+| Bracken `bracken` | *Pteridium aquilinum*. Spreads by rhizomes into clearings. Fronds die back in the dry season and winter. Stock avoid it. | 1.2–5.5 m, like a rhizome, not a spore crossing the island. Spring. | Weeks, then a smaller winter frond. Cap 24. | Wet mid-slopes, in the edge of the wood, not in a closed crown and not on a path. |
+| Tajinaste `tajinaste` | *Echium* of the high and middle slopes (the red spike is the high one). Dust seeds. Goats eat the rosettes, which is why many wild spikes are on cliffs. | Wind, 2–18 m. Spring. | About 3 months, 1.3 y, 3 y. Cap 12. | Open slopes about 500–2200 m. Not under trees. |
+| Fig `fig` | *Ficus carica*. Already on the islands with the indigenous Amazigh settlers, centuries before 1440, not a 1492 arrival. Birds move the fruit. | Birds, 4–24 m, from fig trees the game has already placed (yards in the heir’s time). | About 1.3 y, 4 y, 7.5 y. Cap 10. | Warm slopes below about 800 m. Not into closed wet laurel. |
+| Olive `olive` | The settlers’ grove olive. (The wild acebuche is a different, native olive; the game’s olive is the planted one.) Birds move the fruit slowly. | 3–16 m, only from olive trees already planted. Autumn. | 1.5 y, about 4 y, about 9 y. Cap 8. | Thermophilous ground, not the wet laurel. |
+| Vine `vine` | Brought by the European colonists (the vineyard story on the real islands follows the first settlers; sugar came slightly later). It does not invade forest. | 1.5–7 m from existing vines, and only onto disturbed ground. | Months to a full vine. Cap 8. | Field edges and paths. Not closed canopy. |
+| Darnel `darnel` | *Lolium temulentum*, the classic weed of wheat seed. It rides in the grain and then drops beside the plot. It is an annual. | 0.6–6 m from wheat, onto the edge of the plot or a path, not onto the wheat itself. Spring. Dies after 26 days. Cap 36. | A few days to a head. | Disturbed ground only. Goats eat it. |
+| Orchil | *Roccella canariensis*, the sea-cliff dye lichen. | Does not spread in this system. It is too slow and too stuck to rock. | — | Placed by the existing flora plan only. |
+
+Goats (`goat72`) lower the chance a palatable seed lands, and they can eat a seedling or sapling that is already up (at most three plants a day, so a herd does not delete the forest in one frame). Cardón and tabaiba barely notice. Laurel, dragon tree and pine do. A goat that is shut in the existing pen, and not out with the herd, only affects the inside of that pen. Rabbits and hares count only within 48 m of a colony building: they are a European arrival, not part of the indigenous herds. Pigs and boar disturb a smaller circle.
+
+Clearing: stand next to a plant this system grew and press the clear button (or Y, when you are not already gathering). That patch refuses the same kind of recruit for eight game years. Felling a tree holds 5.5 m around the stump for four years, so the spread system does not immediately fill the gap. Planting a sapling with the existing tree tool lifts a hold on that spot. Roads, doorways, building plots, floors and crop cells are refused on every try. The existing flora plan is untouched, so an old forest does not rearrange itself.
+
+The save field is `plantLife11`. It is optional. An old save has no such field and loads as an island with no extra recruits and no holds. Records whose species is not in the table are dropped, which is what keeps American plants out even if a save is hand-edited.
+
+`PLANTLIFE.grow(days)` runs the daily rolls without moving the story clock. It is for a time-lapse. Ordinary play advances with `dayCount`, at most two ecology days per frame if time jumped, so a long sleep does not stall a frame and does catch up.
+
+## Sources
+
+- Navascués, Emerson et al., high seed dispersal of *Pinus canariensis* (dense stand ~60 m, open stand much further; adnate wing). Forest Systems, 2015. https://doi.org/10.5424/fs/2015241-06351
+- Climent, López, González Martínez, Gil. The Canary pine’s long juvenile phase and serotiny. *Ecosistemas*. https://revistaecosistemas.net/index.php/ecosistemas/article/download/447/430/859
+- González-Castro, Pérez-Pérez, and colleagues. Seed dispersal of wild *Dracaena draco*: blackbird, blackcap, white-tailed pigeon. *Frontiers in Ecology and Evolution*, 2019. https://doi.org/10.3389/fevo.2019.00039
+- Krawczyszyn and Krawczyszyn. *Dracaena draco* in cultivation: about 0.26 m/year and first flowering at 9–19 years depending on sun. *Trees*, 2016. https://doi.org/10.1007/s00468-015-1307-z
+- Sympodial branching after the terminal flower: Tomlinson and Zimmermann, summarised in “The Growth of Dracaena draco”. https://doi.org/10.5962/p.324713
+- *Euphorbia balsamifera* capsules thrown on the order of 20 m, and pigeons: Gobierno de Canarias school sheet, and Otto, Fernández-Palacios and colleagues, Vieraea 2003, on cardón and tabaiba on El Hierro. https://www3.gobiernodecanarias.org/medusa/mediateca/ecoescuela/?attachment_id=6100 and https://dialnet.unirioja.es/servlet/oaiart?codigo=2222823
+- *Euphorbia canariensis* bursting capsules, and cardón as a spiny shelter from stock: Flora de Canarias, species and cardonal-tabaibal pages. https://www.floracanaria.com/canary_islands_flora/species/euphorbiaceae/Euphorbia_canariensis.html and https://www.floracanaria.com/canary_islands_flora/ecosystems/cardonal_tabaibal.html
+- Herbivores (goat, rabbit, barbary sheep) suppressing seedlings, including in pine forest and summit scrub: Irl and colleagues, exclosures on La Palma, and the legume sowing study in Caldera de Taburiente. https://www.biogeo.uni-bayreuth.de/biogeo/en/pub/vp/detail.php?id_obj=109854
+- Laurel forest structure, and sugar and vines as the colonial crops that replaced it: Wildpret de la Torre and Martín Osorio, *Tropics* 6, 1997. https://www.jstage.jst.go.jp/article/tropics/6/4/6_4_371/_pdf
+- Indigenous crop package (barley, durum wheat, lentil, bean, pea, fig) and goats, sheep, pigs: Morales and colleagues, *Vegetation History and Archaeobotany*, 2023. https://doi.org/10.1007/s00334-023-00920-6
+
+The shader amplitudes are not field measurements. They are chosen so a dragon tree reads as stiff, a palm as a crown of fronds, a pine as needles in a gust, and a cardón as still, using the forms in those sources and in the meshes already in the game (flora v119, “drawn from life”).
+
+## Known limits
+
+- Seedlings are scaled adult meshes. A dragon seedling has a forked crown too early. A palm seedling has a trunk too early.
+- “Full scale” is faster than a real timber tree or a wild dragon tree. The 15-year dragon is a young tree, not the ancient one.
+- Canary pine’s long-distance tail (hundreds of metres in open country) is shortened to 55 m so one tree cannot pepper the whole map. Serotiny and fire germination are not simulated.
+- Laurel pigeons are not separate animal agents. Bird dispersal is a random landing in habitat, not a bird you can watch carry a fruit.
+- Scots pine, oak, beech, birch, spruce, willow, poplar and apple do not sow themselves. They stay the colony trees the game already drew. Apple has no cheap mesh of its own for a wild sapling.
+- Sugar cane, onion and cabbage do not escape their beds. Cane’s real damage was the wood cut to boil it, which the story already plays when the laurel is granted to the mill. This pass does not add a second deforestation model.
+- Orchil does not spread.
+- Castor (*Ricinus*), bramble, and any American plant are not spawned. Reasons are in INVASIVES.md.
+- Ecology runs at most twice a frame. A multi-year sleep catches up over later frames. `PLANTLIFE.grow` is the way to see a long span in one go.
+- At most 160 recruits, and a per-species cap. Past that, nothing new lands until something is cleared, eaten or (for darnel) dies.
+- Grazing uses goats, penned goats, pigs, boar, and rabbits near a colony. It does not model sheep as a separate mesh if the game has not spawned one, and it does not build new fence geometry. The pen that already exists is the fence.
+
+## What was tested
+
+Rule tests, with no graphics: `node tests/plant-life.cjs`. They check habitat, goat pressure (laurel seedlings fail where cardón does not), pine seed travelling further than a cardón capsule, growth stages, summer versus winter for cardón, the wind table (dragon stiffer and quieter than pine, palm looser than sabina), the excluded American species, and that a save without the new field — and a save that names prickly pear — does not create those plants.
+
+The browser pass is a real WebGL load of Empty Sandbox, seed `123456789`, in headless Chrome with SwiftShader (the same kind of software GL the project’s smoke test asks for). This machine has no fast GPU. A frame here takes several seconds, so each sample is only three or four frames and the reading is coarse. Default settings: quality 1, view distance 1. The world has 1210 trees. The forest camera stood in the densest patch (184, 200): 146 trees within 40 m, 402 within 80 m. The settlement camera stood by the hall (141, 146) with 16 or 17 living people and animals within 40 m.
+
+| Scene | Before, median frame | After, median frame |
+|---|---:|---:|
+| Dense forest | 5400 ms | 5450 ms |
+| Settlement | 4800 ms | 4816 ms |
+
+The forest means were 5481 ms before and 5493 ms after. The slowest forest frame was about 7.0 s both times. On this sample the first shader change does not move the frame time by more than the noise. The spread pass is not in those frames: it runs on the day change, at most twice a frame, and the timed scenes had not grown a crop of recruits yet (`shader: true`, `plants: 0`, no page errors).
+
+The atlas retune (layered sway, backlight, a light palette tint, and needle fall only above phone quality) was timed the same way, in the same forest, after giving each graphics tier twelve seconds to settle. Software GL on this machine stalled, so most tiers produced only one or two frames in the six-second sample. The new shader compiled (`shader: true`, no page error).
+
+| Graphics quality | Canvas | Before, median | After, median |
+|---|---|---:|---:|
+| 0, phone | about 600×340 before, 921×518 after | 2650 ms | 2120 ms |
+| 1, default | 1088×612 before, 921×518 after | 2070 ms | 4680 ms |
+| 2, high | 1280×720 | 6350 ms (one frame) | 4030 ms |
+
+An earlier warm sample at high quality, before this retune, also showed a median of 17 ms across 39 short frames, with a few stalls. The same scene later sat in the multi-second band. These medians are the cost of a stalled software renderer, not a phone. They do not show a new, steady tax from the extra leaf octave. Phone quality still skips that octave and the falling needles.
+
+After the timing, the same world was asked to run 12 game years of sowing (`PLANTLIFE.grow`). It placed 70 young plants and then stopped at the caps: bracken 24, heath 16, rush 14, laurel 5, Canary pine 4, sabina 4, tabaiba 2, dragon tree 1. That mix matches the rules. Pine is common as adults but rarely recruits under a closed crown. Dragon tree is slow and scarce. Cardón, palm, fig, olive, vine and darnel placed none in that particular 12 years. Cardón and palm need open dry ground or a wet ravine, and most rolls miss. Fig, olive, vine and darnel have no parents in a fresh sandbox: their parents are the heir-time yards and fields, which this sandbox had not built. Those rules are covered by `tests/plant-life.cjs`, not by this world.
+
+Not done: the five-mode smoke browser (`node tests/smoke.cjs` wants Playwright’s own Chromium, which is not installed here; the game was opened in system Chrome instead), a phone, and a play-through long enough for a real in-game year without `grow`. `grow` advances the plant calendar only. It does not fast-forward the story.

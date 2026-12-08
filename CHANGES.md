@@ -1,6 +1,17 @@
 # Esmaru changes
 
-## Unreleased (build tag `esmaru-1.10.2-…`)
+## 1.11.2 · Building shifts (build `esmaru-1.11.2-202612080422`)
+
+- **Building shifts: with a crew, the crew supplies the materials.** On any building site (not only homes), in every survival world (all story modes, and Empty Sandbox with Creative off), Y offers a shift panel. An eight-hour shift fast-forwards the real world simulation the way sleeping does. Your hired crew works the shift with you at any hour: crew members far across the island meet you at the site, everyone walks out to fell trees or cut stone, and they haul it back and build. Each haul brings enough to keep pace with the shift's work, so a crew shift never needs materials from your bag. Felled trees and quarry pits stay in the world. While you work, villagers walking past no longer accuse you of following them or take offence at being stared at, and a scuffle between two villagers nearby no longer stops your shift; anyone actually fighting you, or any damage you take, still does. If there are no trees or stone within reach, the end-of-shift message says so. Outside your shifts the crew keeps its usual hours (6:30 to 18:00). Helping in normal time, or building by yourself, still uses real materials. Homes keep their one-game-day rule. Creative is unchanged.
+
+## 1.11.0 · Plants (build `esmaru-1.11.0-202612072032`)
+
+- **Each island plant moves like itself.** Dragon tree and cardón stay stiff. Pine needles and palm fronds take the gust. Laurel leaves flutter. Heath, rush and wheat whip. The bend is in the existing instanced shader, and it follows the wind and storms the game already has. People and animals still push through the low plants.
+- **The woods sow themselves.** Pine on the wind, laurel and dragon and palm and sabina and fig by birds, cardón and tabaiba by bursting capsules, heath and tajinaste by dust, bracken by a short rhizome, darnel from the wheat. Seedlings are small at first and grow over game years. They will not take roads, buildings, fields, or ground you have cleared. Goats eat the palatable seedlings; a goat shut in the pen does not. Old saves have no `plantLife11` field and load unchanged.
+- **Nothing from after 1492.** Prickly pear, agave, tree tobacco, fountain grass and eucalyptus are not in the game. Notes and sources: `docs/PLANTS.md`, `docs/INVASIVES.md`.
+- **Installed copies update.** Cache name is `esmaru-v1.11.0-202612072032`.
+
+## 1.10.2 · Faster start (build tag `esmaru-1.10.2-…`)
 
 - **First visit uses about 40% less data.** Measured on a fresh browser: the server sent 14.8 MB before, 8.6 MB now. The offline install used to download the two biggest game files a second time (`cache: 'reload'`); it now reuses the copies the page just downloaded and only re-checks everything else.
 - **Faster to the title screen.** The 13 opening-story pictures (780 KB) now download just after the title screen appears instead of competing with the game files during startup (title needs 5.5 MB instead of 6.3 MB). If First Light is started immediately, they start downloading straight away.
