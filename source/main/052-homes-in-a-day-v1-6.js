@@ -5,25 +5,31 @@
  'use strict';
  const B16={work:null,guide:true,seen:0,focus:null,last:.0};
  const clock=()=>Math.max(0,dayCount+tod);
- const story=()=>running&&!isCreative()&&campaignOn70();
+ /* 1.10.2: timed homes, shifts and the crew-materials rule apply in every survival world (all story modes and a
+    sandbox with Creative off), not only the story campaigns. Creative keeps its free, instant building. */
+ const survival=()=>running&&!isCreative();
  const managed=bp=>!!(bp?.dayBuild16&&BP_DEF[bp.type]?.beds);
  const elapsed=bp=>bp.dayBuild16.start==null?0:Math.max(0,clock()-bp.dayBuild16.start);
  const completeCount=bp=>bp.done.reduce((n,x)=>n+(x?1:0),0);
  function allowance(bp){const f=elapsed(bp);return f>=1?bp.list.length:Math.min(bp.list.length-1,Math.floor(bp.list.length*(.12+.88*f)));}
  function phase(bp){const p=completeCount(bp)/Math.max(1,bp.list.length);return p<.3?'foundation':p<.72?'frame and walls':'roof and weatherproofing';}
  function begin(bp){if(bp.dayBuild16.start==null)bp.dayBuild16.start=clock();}
- function register(bp){if(story()&&BP_DEF[bp?.type]?.beds&&!bp.dayBuild16){bp.dayBuild16={v:1,start:null,player:0,crew:0};B16.focus=bp.id;toast('build16','A home takes one game day once work begins. Press Y at its marker to work a shift, help without skipping time, or inspect the crew.',6500);}return bp;}
+ function register(bp){if(survival()&&BP_DEF[bp?.type]?.beds&&!bp.dayBuild16){bp.dayBuild16={v:1,start:null,player:0,crew:0};B16.focus=bp.id;toast('build16','A home takes one game day once work begins. Press Y at its marker to work a shift, help without skipping time, or inspect the crew.',6500);}return bp;}
  const oldPlace=placeBP;placeBP=function(){const n=bps.length,r=oldPlace.apply(this,arguments);if(r&&bps.length>n)register(bps.at(-1));return r;};
  const oldStartLot=startPlanLot;startPlanLot=function(){return register(oldStartLot.apply(this,arguments));};
  function order(bp){if(!bp._order16||bp._order16.length!==bp.list.length)bp._order16=bp.list.map((_,i)=>i).sort((a,b)=>bp.list[a][1]-bp.list[b][1]);return bp._order16;}
- function build(bp,n,manual){
+ /* 1.10.2: materials rule. Working an eight-hour shift WITH a hired crew needs no materials from you: the crew
+    fetches them during those hours (the clock jump does not simulate their gathering trips, so they are supplied here).
+    Helping without skipping time, or building by yourself, uses real materials from your bag and the town store. */
+ const crewSupplied16=(bp,skip)=>!!(skip&&BB113.sites[bp.id]&&BB113.sites[bp.id].k!=='self');
+ function build(bp,n,manual,supplied){
   if(!bps.includes(bp))return 0;begin(bp);let placed=0;const cap=Math.min(allowance(bp)-completeCount(bp),n);if(cap<=0)return 0;
   for(const i of order(bp)){if(placed>=cap)break;if(bp.done[i])continue;const [x,y,z,b,it]=bp.list[i];
    if(B[b]?.solid&&overlapsPlayer(x,y,z)){bp.wait='Step outside the unfinished walls';break;}
    const prop=pcell.get(IDX(x,y,z));if(prop&&prop.tid!=='bpmark'){bp.wait='An object is in the way';break;}
    const current=get(x,y,z);
    if(b!==AIR&&current!==b&&it){
-    if(manual){const crew=BB113.sites[bp.id];if(crew&&crew.k!=='self'){const raw=BB_RAW113[it]||'log',acc=(bp.acc[it]||0)+EFF_AUTO;if(acc>=1){if(!bbTake113(bp,it)){if(raw!=='dirt'&&haveAny(raw)<1){bp.wait=ITEMS[raw]?.label||raw;break;}if(raw!=='dirt')takeItem(raw,1);}}bp.acc[it]=acc>=1?acc-1:acc;}else{if(haveAny(it)<1){bp.wait=ITEMS[it]?.label||it;break;}takeItem(it,1);}}
+    if(manual){const crew=BB113.sites[bp.id];if(crew&&crew.k!=='self'){const raw=BB_RAW113[it]||'log',acc=(bp.acc[it]||0)+EFF_AUTO;if(acc>=1){if(!bbTake113(bp,it)&&!supplied){if(raw!=='dirt'&&haveAny(raw)<1){bp.wait=ITEMS[raw]?.label||raw;break;}if(raw!=='dirt')takeItem(raw,1);}}bp.acc[it]=acc>=1?acc-1:acc;}else{if(haveAny(it)<1){bp.wait=ITEMS[it]?.label||it;break;}takeItem(it,1);}}
     else{const acc=(bp.acc[it]||0)+EFF_AUTO;if(acc>=1&&!bbTake113(bp,it)){bp.wait=ITEMS[it]?.label||it;break;}bp.acc[it]=acc>=1?acc-1:acc;}
    }
    if(placeOne(bp,i)===null)break;placed++;bp.wait=null;
@@ -52,15 +58,16 @@
   if(P.stam<12||P.hunger<12||P.thirst<12){toast('build16','Eat, drink and catch your breath before working a building shift.',4500);return false;}
   const remaining=order(bp).map(i=>({i,q:bp.list[i]})).find(({i,q})=>!bp.done[i]&&q[4]&&q[3]!==AIR&&get(q[0],q[1],q[2])!==q[3])?.q;
   if(remaining&&!BB113.sites[bp.id]&&haveAny(remaining[4])<1){toast('build16','Bring '+(ITEMS[remaining[4]]?.label||remaining[4])+'. Your bag and the town store both count.',4500);return false;}
+  if(crewSupplied16(bp,skip)){bp.wait=null;const s=BB113.sites[bp.id];if(s)s.need=null;}
   closePanel();begin(bp);const dur=skip?8:5,start=clock(),hours=skip?8:0;
   B16.work={bp:bp.id,start,target:start+hours/24,dur,advanced:0};
   startAct({name:(skip?'Working an eight-hour shift: ':'Helping with the ')+phase(bp)+(skip?'':' · time passes normally'),dur,build16:true,
    tick(dt){if(!safe(bp)){stopAct(false);return;}const W=B16.work;if(!W)return;
     if(skip){const step=Math.min(W.target-clock(),hours/24*Math.max(0,dt)/dur);if(step>0){const prev=dayCount;let next=clock()+step;dayCount=Math.floor(next);tod=next-dayCount;W.advanced+=step;if(dayCount!==prev)computeLandValue();}}
     P.stam=Math.max(0,P.stam-dt*(skip?1.1:.8));P.hunger=Math.max(0,P.hunger-dt*(skip?.45:.12));P.thirst=Math.max(0,P.thirst-dt*(skip?.65:.18));
-    build(bp,Math.max(1,Math.ceil(bp.list.length/(dur*60))),true);
+    build(bp,Math.max(1,Math.ceil(bp.list.length/(dur*60))),true,crewSupplied16(bp,skip));
    },end(){const W=B16.work;if(W&&skip&&clock()<W.target){const old=dayCount,next=W.target;dayCount=Math.floor(next);tod=next-dayCount;if(dayCount!==old)computeLandValue();}
-    build(bp,Math.ceil(bp.list.length*.4),true);B16.work=null;
+    build(bp,Math.ceil(bp.list.length*.4),true,crewSupplied16(bp,skip));B16.work=null;
     if(bps.includes(bp))toast('build16',BP_DEF[bp.type].label+': '+Math.round(completeCount(bp)/bp.list.length*100)+'% built. '+(bp.wait?'Still needs '+bp.wait+'.':elapsed(bp)<1?'The next stage takes time. You can help again or leave the crew working.':'Bring the remaining materials to finish.'),6000);
    }});return true;
  }
@@ -83,7 +90,7 @@
   if(bp.wait)h+='<p>Still needed: '+htmlText67(bp.wait)+'.</p>';
   if(crew)h+=cx('Deliver raw materials to this crew',()=>{deliver(bp);panel(bp);});
   h+=cx('Work a shift · advance eight game hours',()=>work(bp,true));h+=cx('Help for a while · keep normal time',()=>work(bp,false));
-  h+='<p class="small">Work costs stamina, food, water and real materials. Eight-hour shifts also advance the island clock, including other promises and dangers. B stops work; the time already spent stays spent.</p>';
+  h+='<p class="small">Work costs stamina, food and water. '+(crew?'On an eight-hour shift the crew brings the materials. Helping for a while uses real materials.':'Building by yourself uses real materials from your bag and the town store.')+' Eight-hour shifts also advance the island clock, including other promises and dangers. B stops work; the time already spent stays spent.</p>';
   if(!crew)for(const opt of bbCrewOpts113(bp.type).filter(x=>x.k!=='self'&&x.ok))h+=cx(opt.label+' · '+opt.fee+' coins',()=>{if(bbPay113(opt.fee)){bbAssign113(bp,opt.k,opt.fee);panel(bp);}else toast('build16','You need '+opt.fee+' coins.',3500);});
   if(crew)h+=cx('Release the crew and finish by hand',()=>{delete BB113.sites[bp.id];bbWho113();bp.auto=false;const l=lotOf(bp.lot);if(l){l.auto=false;l.manual=true;}panel(bp);});
   h+=cx('Cancel this building plan',()=>cmxRender('Clear this building site?',()=>'<p>Already used materials and paid wages will not be returned. The unfinished building and site will be cleared.</p>'+cx('Clear the unfinished site',()=>{const lot=lotOf(bp.lot),i=bps.indexOf(bp);if(i>=0)bps.splice(i,1);delete BB113.sites[bp.id];bbWho113();if(lot)clearForPlayer68(lot);town.anaVer=-1;worldVer++;ovDirty=true;B16.focus=null;closePanel();}),()=>panel(bp)));
@@ -117,7 +124,7 @@
   {id:'next',text:page+1<lines.length?'Explain the next step.':'What about building a home?',run:()=>teach(e,page+1<lines.length?type:'home',page+1<lines.length?page+1:0)},
   {id:'leave',text:'Let me try it.',run:endStoryScene69}]});}
  HH.on('actionsFor:filter',function(a){const site=tgt?.prop?.bpid&&bps.find(b=>b.id===tgt.prop.bpid);if(Array.isArray(a)&&managed(site)&&!isCreative())a.unshift({n:'Work on this house',fn:()=>requestPanel(site)});const e=tgtEnt;if(Array.isArray(a)&&e?.v&&!e.dead&&!e.hold63&&!e.carried63&&!e.ko72&&!e.v.captive&&(e.v.age??30)>=18){a.push({n:'Teach me how to build our town',story105:true,fn:()=>{const q=HH.civic15.state().projects.slice().reverse().find(q=>q.completed==null);teach(e,q?.type||'home');}});}return a;},{id:'codex16/building-lessons',owner:'codex',order:160000});
- const oldDetail=bbDetail113;bbDetail113=function(it){let h=oldDetail.apply(this,arguments);if(story()&&it?.d?.beds)h=h.replace('<div class="bbCrewT">','<p class="bbWarn">Story homes take one game day of construction. Y at the marker offers player work shifts, normal-time help and crew progress.</p><div class="bbCrewT">');return h;};
+ const oldDetail=bbDetail113;bbDetail113=function(it){let h=oldDetail.apply(this,arguments);if(survival()&&it?.d?.beds)h=h.replace('<div class="bbCrewT">','<p class="bbWarn">Homes take one game day of construction. Press Y at the marker to work an eight-hour shift (with a crew, they bring the materials), help in normal time, or check the crew. Building by yourself uses your own materials.</p><div class="bbCrewT">');return h;};
  HH.on('extSave:filter',d=>{d.buildGuide16={guide:B16.guide,focus:B16.focus,lastHome:B16.lastHome||null};return d;},{id:'codex16/guide-save',owner:'codex',order:160000});
  HH.on('extLoad:after',d=>{B16.guide=d?.buildGuide16?.guide!==false;B16.focus=d?.buildGuide16?.focus||null;B16.lastHome=d?.buildGuide16?.lastHome||null;B16.work=null;},{id:'codex16/guide-load',owner:'codex',order:160000});
  HH.build16={clock,allowance,elapsed,phase,work,panel,teach,lesson,state:B16,register,build,deliver};
