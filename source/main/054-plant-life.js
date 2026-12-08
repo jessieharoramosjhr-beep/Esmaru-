@@ -637,5 +637,3 @@ if (typeof def119 === 'function' && PLR && PLR.LIFE) {
   for (let st = 0; st <= 4; st++) for (const suf of ['', 'L', 'M']) { const M = IB82.M['sabS' + st + suf]; if (M) M.yaw = false; }
 }
 /* ===================== [PLANT LIFE] END ===================== */
-
-})();

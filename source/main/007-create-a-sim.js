@@ -630,7 +630,7 @@ function sndTick(dt){if(!AC||S.volume<=0||!running)return;sndInit();if(!SND.on)r
   SND.chkT-=dt;if(SND.chkT<=0){SND.chkT=1;const px=camEx|0,pz=camEz|0;let w=0;if(!inside&&!tv)for(let k=0;k<14;k++){const a=k*.45,rr=2+k*.4,x=(px+Math.cos(a)*rr)|0,z=(pz+Math.sin(a)*rr)|0;if(x>=0&&z>=0&&x<SX&&z<SZ&&world[IDX(x,Math.max(0,topAny[x+z*SX]),z)]===WATER){w++}}
     SND.near.water=Math.min(1,w/5);let fd=99;if(!tv)for(const L of lights.values()){const d=Math.hypot(L.x-P.x,L.z-P.z);if(d<fd)fd=d}SND.near.fire=inside?.5:fd<6?1-fd/6:0;
     let site=0;if(!inside)for(const l of lots)if(l.state==='site'&&Math.hypot(l.x-camEx,l.z-camEz)<26)site++;SND.near.site=site}
-  setG(SND.water,SND.near.water*.06*out,1);
+  setG(SND.water,SND.recordedWater?0:SND.near.water*.06*out,1);
   if(SND.near.fire>0){SND.fireT-=dt;if(SND.fireT<=0){SND.fireT=.05+Math.random()*.35;crackle(.05*SND.near.fire)}}
   if(!inside&&WX.r<.4){if(sd>.45&&se!==3){SND.birdT-=dt*(se===1?1.2:1);if(SND.birdT<=0){SND.birdT=1.2+Math.random()*4.5;bird()}}
     else if(sd<.3&&se!==3){SND.crkT-=dt;if(SND.crkT<=0){SND.crkT=.35+Math.random()*1.4;cricket()}SND.owlT-=dt;if(SND.owlT<=0){SND.owlT=35+Math.random()*60;owl()}}}

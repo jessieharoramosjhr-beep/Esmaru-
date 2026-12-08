@@ -1,0 +1,22 @@
+{
+  "version": "1.12",
+  "assets": 50,
+  "slices": 102,
+  "bytes": 1283800,
+  "decodedBytes": 12310484,
+  "renderedLevels": [
+    0.0018989439851569746,
+    0.007595775940627898
+  ],
+  "checks": [
+    "decode",
+    "recorded routing",
+    "variation",
+    "mute",
+    "voice cleanup",
+    "missing assets",
+    "menu deduplication",
+    "species routing",
+    "offline"
+  ]
+}
