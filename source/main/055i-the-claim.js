@@ -25,11 +25,15 @@
   const stand = (g, n, why) => { try { if (!isCreative()) addStanding(g, n, why, { public: true }); } catch (_) {} };
   const scene = q => playStoryScene69(q);
   const day = () => gameHour() >= 7 && gameHour() < 19;
+  /* 052 turns any scene with a Keilan speaker into the gesture exchange when nobody can translate, unless its id starts
+     contact18-. With no interpreter the claim is still read, untranslated, so those scenes carry that prefix. */
+  const heard = a => { try { return !HH.contact18 || HH.contact18.canUnderstand(a); } catch (_) { return true; } };
+  const sid = (a, id) => (heard(a) ? '' : 'contact18-') + id;
   function household() { const o = owner(); if (!o) return []; let h = null; try { h = H().homeOf(o); } catch (_) {}
     return villagers().filter(e => e && e.v && !e.dead && !e.hidden && !e.v.captive && (e === o || (h && (() => { const p = propById(e.v.home); return p && p.x >= h.x - 1 && p.x < h.x + h.W + 1 && p.z >= h.z - 1 && p.z < h.z + h.D + 1; })()))).slice(0, 5); }
   function onField() { if (!K.on || !K.plot) return []; return household().filter(e => Math.hypot(e.x - K.plot.x, e.z - K.plot.z) < K.plot.r + 2); }
   function bring(o) { /* the owner comes up the path when word reaches them */
-    try { if (!o || Math.hypot(o.x - P.x, o.z - P.z) < 6) return; const a = P.yaw || 0; for (const r of [3, 4, 5]) for (let k = 0; k < 8; k++) { const ang = a + k * .785, x = P.x - Math.sin(ang) * r, z = P.z - Math.cos(ang) * r, y = groundY(Math.floor(x), Math.floor(z)) + 1; if (y > SEA && standOK(Math.floor(x), y, Math.floor(z))) { Object.assign(o, { x, y: y + .02, z, vx: 0, vz: 0 }); o.v.path = null; o.v.gk = null; return; } } } catch (_) {}
+    try { if (!o) return; try { if (nearStoryActor69(o)) return; } catch (_) {} const a = P.yaw || 0; for (const r of [2.5, 3, 4]) for (let k = 0; k < 8; k++) { const ang = a + k * .785, x = P.x - Math.sin(ang) * r, z = P.z - Math.cos(ang) * r, y = groundY(Math.floor(x), Math.floor(z)) + 1; if (y > SEA && Math.abs(y - P.y) < 2 && standOK(Math.floor(x), y, Math.floor(z))) { Object.assign(o, { x, y: y + .02, z, vx: 0, vz: 0 }); o.v.path = null; o.v.gk = null; return; } } } catch (_) {}
   }
   function backOut(o, at) { K.tried = dayCount || 1; stand('originals', -3, 'Threatened a household with a claim on its used ground');
     try { addFriend(o, -6); remember68(o, 'claimthreat', 'The steward read a claim to our field, then rolled it up again.', P); } catch (_) {}
@@ -41,6 +45,16 @@
     const st = Q(), o = owner(); if (!st || !o) { bypass = true; try { return H().confirmSeize(); } finally { bypass = false; } }
     bring(o);
     const soft = (() => { try { return HH.contact1125 && HH.contact1125.state().interp === 'soften'; } catch (_) { return false; } })();
+    let ok = false; try { ok = safeSceneActor69(o); } catch (_) {}
+    if (!ok) { bypass = true; try { return H().confirmSeize(); } finally { bypass = false; } } /* nobody safe to read to: the plain panel, as before */
+    if (!heard(o)) { let k = ''; try { const p = phrase72('welcome'); k = p.k + '\n\n'; } catch (_) {}
+      return scene({ id: sid(o, 'claim1125-read'), actor: o, title: o.v.name + ' · the claim', gesture: 'palm',
+        line: '(You unroll the charter at the edge of the field and read it aloud in Castilian. ' + first(o) + ' watches your mouth, not the paper. Not one word of it reaches them. On these islands claims like this were read exactly so, to people who could not understand them.)\n\n' + k +
+          '(They say something. You do not understand it either.)',
+        choices: [
+          { id: 'post', text: 'Post the claim anyway. Nobody here can tell them what it says.', run: () => commit(o) },
+          { id: 'stop', text: 'Roll the charter up again.', run: () => backOut(o, 'start') }
+        ] }); }
     return scene({ id: 'claim1125-read', actor: o, title: o.v.name + ' · the claim', gesture: 'palm',
       line: '(You unroll the charter at the edge of the field. The words are Castilian and the seal is a king’s. Behind you the household’s goats go on grazing.)\n\n' +
         'Word came up the path that you mean to read us a paper. Go on, then. Read it to the field.',
@@ -68,15 +82,16 @@
     note('The claim on ' + first(o) + '’s field was posted under the charter. The household did not leave.');
     try { saveGame(false); } catch (_) {}
     setTimeout(() => { try { closePanel(); } catch (_) {}
-      scene({ id: 'claim1125-after', actor: o, title: o.v.name + ' · the claim', gesture: 'listen',
-        line: 'Then we will be here at dawn with the goats, the way we were before your ship came.\n\nYour paper can sleep in the field with us.',
+      scene({ id: sid(o, 'claim1125-after'), actor: o, title: o.v.name + ' · the claim', gesture: 'listen',
+        line: heard(o) ? 'Then we will be here at dawn with the goats, the way we were before your ship came.\n\nYour paper can sleep in the field with us.'
+          : '(You drive the claim stakes in at the corners. ' + first(o) + ' watches every one go in. Then they sit down on the field, among the goats, and do not get up.)',
         choices: [{ id: 'ok', text: 'Leave them standing in the field.', run: () => { endStoryScene69(); toast('claim1125', 'The claim is posted, and ' + first(o) + '’s household is still on its land. A claim is only words until someone makes it true.', 7500); } }] }); }, 140);
     return true;
   }
   /* making it true, or not */
   function order(a) { const o = owner() || a;
-    return scene({ id: 'claim1125-order', actor: a, title: a.v.name + ' · the field', gesture: 'palm',
-      line: a === o ? 'No.\n\n(' + first(a) + ' does not raise their voice. The others step closer to them.)' : 'Ask ' + first(o) + '. Then ask the rest of us. The answer is no.',
+    return scene({ id: sid(a, 'claim1125-order'), actor: a, title: a.v.name + ' · the field', gesture: 'palm',
+      line: !heard(a) ? '(' + first(a) + ' plants their feet and shakes their head. No interpreter is needed for this.)' : a === o ? 'No.\n\n(' + first(a) + ' does not raise their voice. The others step closer to them.)' : 'Ask ' + first(o) + '. Then ask the rest of us. The answer is no.',
       choices: [
         { id: 'force', text: 'Have the crew drive them off the field.', run: () => drive(a) },
         { id: 'writ', text: K.writ ? 'Wait for the Crown writ.' : 'Send to the Crown magistrate for a writ · 20 coin', run: () => { endStoryScene69(); askWrit(); } },

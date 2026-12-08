@@ -549,7 +549,7 @@
 /* owner codex. A persistent hollow-log craft with hand-held paddle, shore access and ordinary-world rendering. */
 (function(){
  'use strict';const Motion=window.EsmaruCanoeMotion;if(!Motion)return;const fresh=()=>({v:1,boat:null,on:false,moor:null,eye:null,side:1});let R=fresh(),transfer=null,move=0;const errors=[];
- const surface=(x,z,t)=>SEA+.88+Math.sin(t*.85+x*.22)*.027+Math.sin(t*1.15+z*.18)*.016;
+ const surface=(x,z,t)=>(typeof tideSurf1125==='function'?tideSurf1125():SEA+.88)+Math.sin(t*.85+x*.22)*.027+Math.sin(t*1.15+z*.18)*.016;
  function floatable(x,z,yaw){const cs=Math.cos(yaw),sn=Math.sin(yaw);for(const u of [-3.3,-1.65,0,1.65,3.3])for(const v of [-.5,0,.5]){const X=x+v*cs+u*sn,Z=z-v*sn+u*cs,ix=Math.floor(X),iz=Math.floor(Z);if(ix<2||iz<2||ix>=SX-2||iz>=SZ-2||groundY(ix,iz)+1>SEA+.53||get(ix,SEA,iz)!==WATER)return false;const deck=HH.city1205?.deck(X,Z,.2);if(Number.isFinite(deck)&&deck>SEA+.7&&deck<SEA+3)return false;for(let dy=0;dy<=2;dy++){const p=pcell.get(IDX(ix,SEA+dy,iz));if(p?.t.block)return false;}}return true;}
  function install(o){R={...fresh(),boat:Motion.create({x:o.x,z:o.z,y:SEA+.82,yaw:o.yaw}),moor:{...o.land}};return true;}
  const near=()=>R.boat&&!IN.on&&!P.dead&&Math.hypot(P.x-R.boat.x,P.z-R.boat.z)<8;
@@ -680,7 +680,7 @@
  const safe=a=>!!(a?.v&&!a.dead&&!a.hidden&&!a.v.sleeping&&!a.v.captive&&!a.hold63&&!a.carried63&&!a.ko72&&!a.brawl&&!a.flee&&!a.v.report&&!a.v.wound11&&!(a.v.sick>0));
  const person=id=>villagers().find(a=>String(uid68(a))===String(id));
  const nearby=a=>safe(a)&&Math.hypot(P.x-a.x,P.z-a.z)<7&&Math.abs(P.y-a.y)<3;
- function bridge(a){if(interpreters.has(a?.v?.name))return safe(a)?a:null;return villagers().find(b=>interpreters.has(b.v.name)&&nearby(b)&&Math.hypot(a.x-b.x,a.z-b.z)<7)||null;}
+ function bridge(a){if(interpreters.has(a?.v?.name))return safe(a)?a:null;return villagers().find(b=>(interpreters.has(b.v.name)||!!(HH.two1125&&HH.two1125.lengua(b)))&&nearby(b)&&Math.hypot(a.x-b.x,a.z-b.z)<7)||null;}/* v1.12.5: the sisters from Gran Canaria interpret once they have listened (055l) */
  function canUnderstand(a){return !active()||!a?.v?.native63||keilanSkill72()>=35||!!bridge(a);}
  function water(){const a=props.filter(p=>p.tid==='well');return a.sort((a,b)=>Math.hypot(a.cx-P.x,a.cz-P.z)-Math.hypot(b.cx-P.x,b.cz-P.z))[0]||null;}
  function point(){const w=water();if(w)return{x:w.cx,y:w.y,z:w.cz};return HH.shore18.state().route.at(-1);}
@@ -1027,6 +1027,6 @@
  HH.on('extLoad:after',d=>{M=API.create(d?.neighbours110?.model);seen={...d?.neighbours110?.seen};known={...d?.neighbours110?.known};affiliations={...d?.neighbours110?.affiliations};track=d?.neighbours110?.track||null;groups=[];tasks.clear();cached.clear();clearRoles();scanT=0;},{id:'codex110/neighbourhood-load',owner:'codex',order:200010});
  HH.on('extReset:after',()=>{M=API.create();seen={};known={};affiliations={};track=null;groups=[];tasks.clear();cached.clear();clearRoles();scanT=0;},{id:'codex110/neighbourhood-reset',owner:'codex',order:200010});
  HH.neighbours110={enabled,scan,panel,talk,shouldTalk,donate,recognize,work,nearest,groups:()=>groups.map(g=>({id:g.id,name:g.name,place:g.place,people:g.people})),state:()=>M.state(),model:()=>M,share,waiting,tasks,errors};
- Object.assign(RELEASE83,{version:1,point:12,label:'1.12 · Island Sounds',source:'esmaru-1.12.4-202612081807'});window.Esmaru1=Object.freeze({version:'1.12',title:'Esmaru: Those Who Come Home',build:'esmaru-1.12.4-202612081807'});
+ Object.assign(RELEASE83,{version:1,point:12,label:'1.12 · Island Sounds',source:'esmaru-1.12.5-202612082352'});window.Esmaru1=Object.freeze({version:'1.12',title:'Esmaru: Those Who Come Home',build:'esmaru-1.12.5-202612082352'});
  const screen0=showScreen;showScreen=function(){const r=screen0.apply(this,arguments);M.mode(clock(),isCreative()||!enabled());const v=scr.querySelector('#m94 .ttl .ver');if(v)v.textContent='Version 1.12';return r;};const label=scr.querySelector('#m94 .ttl .ver');if(label)label.textContent='Version 1.12';
 })();

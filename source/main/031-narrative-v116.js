@@ -377,6 +377,7 @@ if(dot(d,uL116MD)>.94&&uL116MI>.01){vec2 p=l116pl(d,uL116MD);float R=.05;vec2 q=
     float term=(1.-smoothstep(0.,.07,abs(dot(n,L))))*disc*.35;col-=vec3(.12,.1,.06)*term;
     float vis=clamp(uL116MI*1.7,0.,1.)*above*(1.-uL116W*.7);vec3 mc=mix(col,vec3(.36,.4,.52),outline*.6);c=mix(c,mc,max(disc,outline*.55)*vis);
     c+=vec3(.55,.66,.95)*(1.-smoothstep(1.,1.7,r))*(1.-disc)*.09*(.3+.7*ill)*vis;}}}
+if(y<0.){vec3 sf=mix(uTop*vec3(.45,.65,.8),uHor,.35);c=mix(sf*mix(.8,1.,smoothstep(-.35,0.,y)),c,smoothstep(-.025,0.,y));} /* v1.12.5: the open sea runs to the horizon */
 gl_FragColor=vec4(c,1.);}`;
 function l116Sky() {
   try { const sh = gl.getAttachedShaders(progS.p); let vs = null; for (const s of sh) if (gl.getShaderParameter(s, gl.SHADER_TYPE) === gl.VERTEX_SHADER) vs = gl.getShaderSource(s); if (!vs) return;

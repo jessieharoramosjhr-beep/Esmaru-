@@ -67,10 +67,19 @@
     try { sfx.brk && sfx.brk(b); } catch (_) {} try { worldVer++; } catch (_) {}
     try { burstCol(x + .5, y + .6, z + .5, [.5, .48, .44], 10, 3); } catch (_) {}
   }
+  /* the old houses are drawn as round houses with a turf berm, wider than their blocks: test the line of the swing against
+     the house as it looks, about 6 m across, not only the blocks it was made from */
+  function rayVale(maxD) { try { const d = lookDir(), ox = P.x, oy = P.y + P.eye, oz = P.z; let best = null;
+      for (const h of (VALE63.structures || [])) { if (!h || h.removed) continue; const cx = h.x + h.W / 2, cz = h.z + h.D / 2, r = Math.max(h.W, h.D) / 2 + 1.6;
+        if (Math.hypot(cx - ox, cz - oz) > r + maxD) continue;
+        for (let k = .3; k <= maxD; k += .2) { const x = ox + d[0] * k, y = oy + d[1] * k, z = oz + d[2] * k; if (y < h.y + .6 || y > h.y + 7.5) continue;
+          if (Math.hypot(x - cx, z - cz) <= r) { if (!best || k < best.d) best = { h, d: k }; break; } } }
+      return best; } catch (_) { return null; } }
   const old = wbUse;
   wbUse = function () {
     try {
       if (WB.tool === 'sledge' && !WB.busy1125) { const t = tgt;
+        { const hv = rayVale(5.5); if (hv && !(t && t.prop) && !(t && !t.none && lotHere(t.x, t.z)) && (!t || t.none || t.t == null || hv.d <= t.t + .6)) { askVale(hv.h); return; } }
         if (t && !t.none) {
           if (t.prop) { const p = t.prop; if (p.tid === 'hall') return old.apply(this, arguments);
             if (p.lot) { askLot(lotOf(p.lot)); return; }
@@ -84,6 +93,33 @@
     } catch (err) { try { console.warn('sledge1125', err); } catch (_) {} }
     return old.apply(this, arguments);
   };
-  HH.sledge1125 = { askLot, askVale, breakStone, lotHere, valeHere, stoneHere };
+  HH.sledge1125 = { askLot, askVale, breakStone, lotHere, valeHere, stoneHere, rayVale };
 })();
+/* With a hand tool out (room, door, window, paint, sledgehammer), Y uses the tool. Before, Y went to whatever "Interact" prompt
+   was near (a camp fire, a person) first, so with a controller the hammer never swung. Talking to someone you look at still works. */
+if (typeof interact111 === 'function') { const old = interact111;
+  interact111 = function (L, focusV) { try { if (WB.tool && !bmOn && !(focusV && L && L.v)) { wbUse(); return; } } catch (err) { try { console.warn('tool1125', err); } catch (_) {} } return old.apply(this, arguments); }; }
+/* Build Book with a controller: A on an entry shows it on the right page; A again on the same entry uses it.
+   Tools have nothing to choose, so they start at once. Plans and props move the focus to the button on the right page. */
+{ const oldOpen = bbOpen113;
+  bbOpen113 = function () {
+    const r = oldOpen.apply(this, arguments);
+    try {
+      if (!BB113.open) return r;
+      const prev = scr.onclick;
+      scr.onclick = ev => {
+        const b = ev.target && ev.target.closest && ev.target.closest('button');
+        if (b && b.dataset.bbsel && b.dataset.bbsel === BB113.sel && b.classList.contains('on')) {
+          const it = bbFind113(BB113.sel);
+          if (it && it.tool) { try { sfx.ui && sfx.ui(); } catch (_) {} bbGo113(it); return; }
+          const go = scr.querySelector('#bbRight113 .bbCrew.on, #bbRight113 .bbGo:not([disabled]), #bbRight113 button:not([disabled])');
+          if (go) { try { go.focus({ preventScroll: false }); } catch (_) {} if (PAD.on) padFocus(go); return; }
+        }
+        return prev ? prev.call(scr, ev) : undefined;
+      };
+      const hint = scr.querySelector('#book1203-hint'); if (hint) hint.textContent = 'A selects, A again uses it · B closes · LB/RB categories · Right stick scrolls';
+    } catch (err) { try { console.warn('book1125', err); } catch (_) {} }
+    return r;
+  };
+}
 /* ===================== [SLEDGEHAMMER v1.12.5] END ===================== */

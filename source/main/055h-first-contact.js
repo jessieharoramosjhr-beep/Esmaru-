@@ -49,14 +49,20 @@
   /* 2. the interpreter */
   function interp(a) { C.step = 2; const t = interpreters.has(a.v.name) ? a : bridgeOf(a);
     if (!t || !ok(t)) return ground(a);
-    const line = (t === a ? 'You are wondering why I speak your tongue. ' : 'You are wondering why ' + first(a) + '’s words come to you in Castilian. ') +
+    /* v1.12.5: one of the sisters from the boat (055l) can be the one carrying the words; her story is her own */
+    const sis = !interpreters.has(t.v.name) && !!(HH.two1125 && HH.two1125.isSister(t)), sh = sis && HH.two1125.isHeld(t);
+    const line = sis ? '(' + first(t) + ' speaks for ' + first(a) + ' slowly, in a child’s Keilan that grows surer as she goes.)\n\nYou are wondering how I understand them. I was born on this island. A ship took my sister and me from the goat cliffs when we were children. ' + (sh ? 'You know that. You bought us for it.' : 'I did not know it was this island until I heard them speak.') + '\n\nSo understand what I am. If I carry your words, I carry them exactly. Both ways.' : (t === a ? 'You are wondering why I speak your tongue. ' : 'You are wondering why ' + first(a) + '’s words come to you in Castilian. ') +
       'My father was taken from this coast when he was twelve and sold in Seville. Eight years later a captain bought him, gave him a saint’s name, and brought him back to talk for the ship. ' +
       'He talked for them until he could walk away. He taught us Castilian so that no one could ever lie to us in it again.\n\n' +
       'So understand what I am. If I carry your words, I carry them exactly. Both ways.';
-    return say(t, 'interp', 'the interpreter', line, [
-      { id: 'exact', text: '“Then carry them exactly, even when I say something you won’t like.”', run: () => { C.interp = 'exact'; regard(t, 3); stand(1, 'Asked the interpreter for exact words'); note('You asked ' + first(t) + ' to translate you exactly, both ways.'); reply(t, 'Good. Then I will.', () => ground(a)); } },
-      { id: 'pay', text: '“Translating is work. I will pay you for it from our store.”', run: () => { C.interp = 'pay'; regard(t, 2); try { const n = Math.min(4, town.stock.bread || 0); if (n && !isCreative()) stockAdd('bread', -n); } catch (_) {} note('You paid ' + first(t) + ' in bread for interpreting.'); reply(t, 'My father was never paid. I will take it.', () => ground(a)); } },
-      { id: 'soften', text: '“Leave out anything that would make them angry.”', run: () => { C.interp = 'soften'; regard(t, -4); stand(-2, 'Asked an interpreter to soften the words'); note('You asked ' + first(t) + ' to soften your words. They refused.'); reply(t, 'No. That is exactly what they made my father do. I will tell ' + (t === a ? 'my people' : first(a)) + ' that you asked.', () => ground(a)); } }
+    /* ok() reaches 7 steps but a scene needs its speaker within 5: from farther off she calls the words across, and the
+       Keilan speaker holds the scene, so "Go on." never sticks on a scene that could not open */
+    let near = false; try { near = safeSceneActor69(t); } catch (_) {}
+    const tr = (line, next) => reply(near ? t : a, (near ? '' : '(' + first(t) + ':) ') + line, next);
+    return say(near ? t : a, 'interp', near ? 'the interpreter' : 'how they understand you', (near ? line : sis ? line.replace(' slowly, in a child', ' from a few steps away, slowly, in a child') : '(' + first(t) + ' calls this across from a few steps away.)\n\n' + line), [
+      { id: 'exact', text: '“Then carry them exactly, even when I say something you won’t like.”', run: () => { C.interp = 'exact'; regard(t, 3); stand(1, 'Asked the interpreter for exact words'); note('You asked ' + first(t) + ' to translate you exactly, both ways.'); tr('Good. Then I will.', () => ground(a)); } },
+      { id: 'pay', text: '“Translating is work. I will pay you for it from our store.”', run: () => { C.interp = 'pay'; regard(t, 2); try { const n = Math.min(4, town.stock.bread || 0); if (n && !isCreative()) stockAdd('bread', -n); } catch (_) {} note('You paid ' + first(t) + ' in bread for interpreting.'); tr(sis ? (sh ? 'Pay me? You own me. Pay for my sister’s freedom.' : 'Wages. That is what the letter is for.') : 'My father was never paid. I will take it.', () => ground(a)); } },
+      { id: 'soften', text: '“Leave out anything that would make them angry.”', run: () => { C.interp = 'soften'; regard(t, -4); stand(-2, 'Asked an interpreter to soften the words'); note('You asked ' + first(t) + ' to soften your words. They refused.'); tr((sis ? 'No. In the lord’s kitchen I said only what pleased. I will not do it to my own people.' : 'No. That is exactly what they made my father do.') + ' I will tell ' + (t === a ? 'my people' : first(a)) + ' that you asked.', () => ground(a)); } }
     ]);
   }
   /* 3. the ground */

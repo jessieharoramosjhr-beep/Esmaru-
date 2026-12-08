@@ -476,8 +476,8 @@ function g119Build() {
     let bs = 0, gs = 0, pc = 0, lv = 0, rk = 0, sg = 0, pb = 0, wet = .5, rp = 0, en = 0, alg = 0;
     if (h > SEA && h < SY) { /* land */
       const Z = zone119(x, z); wet = Z.wet; const sl = slope119(x, z), ds = toSea[i];
-      if (h <= SEA + 2 && ds <= 4) { const w = Math.min(1, (4.5 - ds) / 3); const steep = sl >= 2 || Z.ravine || (se < -.1 && n2 > .74); if (steep) pb = w; else if (se > .18) gs = w; else bs = w; }
-      if (se > .35 && ds <= 16 && h <= SEA + 6 && sl <= 1 && n1 > .4) gs = Math.max(gs, Math.min(1, (n1 - .4) * 4) * (1 - ds / 17));
+      if (h <= SEA + 2 && ds <= 4) { const w = Math.min(1, (4.5 - ds) / 3); const steep = sl >= 2 || Z.ravine || (se < -.1 && n2 > .74); if (steep) pb = w; else { bs = w; if (ds >= 3 || n2 > .64 || (se > .18 && n1 > .55)) pb = w * .9; } } /* v1.12.5: the 1490s coast is black sand and callao (rounded basalt stones); the gold sand of Las Teresitas was shipped from the Sahara in 1973 */
+      /* v1.12.5: no gold dunes; see above */
       lv = lava[i]; rp = rope[i]; pc = Math.max(pic[i], Z.alt > 1150 && Z.wet < .46 && n1 > .55 ? Math.min(1, (n1 - .55) * 5) : 0) * (1 - lv);
       rk = Z.cliff || sl >= 3 ? 1 : sl >= 2 ? .55 : Z.ridge && Z.wet < .45 ? .35 : 0; rk *= 1 - lv;
       for (const f of heirFields) { const fx = f.x ?? f.cx, fz = f.z ?? f.cz; if (fx == null || Math.abs(x - fx) > 3 || Math.abs(z - fz) > 3) continue; const d = Math.hypot(x + .5 - fx, z + .5 - fz); if (d < 2.4) en = Math.max(en, Math.min(1, (2.4 - d) / 1.2)); }
@@ -602,7 +602,7 @@ function g119Frame() {
   const pr = progT, u = pr.u; if (!u.uG9On) return;
   for (let k = 0; k < 3; k++) { gl.activeTexture(gl.TEXTURE0 + G119U[k]); gl.bindTexture(gl.TEXTURE_2D, G119.tex[k]); } gl.activeTexture(gl.TEXTURE0);
   gl.useProgram(pr.p); const sk = typeof skyState === 'function' ? skyState() : { day: 1 };
-  gl.uniform1f(u.uG9On, G119.on ? 1 : 0); gl.uniform1f(u.uG9T, performance.now() / 1000 % 3600); gl.uniform1f(u.uG9Dry, g119Dry()); gl.uniform1f(u.uG9Sea, SEA + .88);
+  gl.uniform1f(u.uG9On, G119.on ? 1 : 0); gl.uniform1f(u.uG9T, performance.now() / 1000 % 3600); gl.uniform1f(u.uG9Dry, g119Dry()); gl.uniform1f(u.uG9Sea, typeof tideSurf1125 === 'function' ? tideSurf1125() : SEA + .88);
   gl.uniform1f(u.uG9Day, Math.max(.06, sk.day ?? 1)); const q = typeof S !== 'undefined' ? +S.quality : 2; gl.uniform1f(u.uG9Det, q <= 0 ? .4 : q === 1 ? .75 : 1);
   gl.uniform2f(u.uG9Wd, .8, .6); gl.uniform1f(u.uG9Wn, Math.min(1, Math.max(0, (typeof windNow === 'function' ? windNow() : .4) - .3) * 1.4));
 }
