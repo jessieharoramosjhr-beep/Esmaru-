@@ -56,7 +56,10 @@
   }
  };
  const oldFinish=bpFinish;bpFinish=function(bp){if(managed(bp)&&!bps.includes(bp))return false;if(managed(bp)&&!isCreative()&&(bp.dayBuild16.start==null||elapsed(bp)<1||bpLeft(bp)>0))return false;const report=managed(bp)&&!isCreative(),r=oldFinish.apply(this,arguments);if(report){B16.lastHome={lot:bp.lot,day:dayCount};hearthEvent63('community','A home was completed after a full building day. Its household now needs shared water, a usable street and a food reserve.');toast('build16','Your home is ready. Talk to a neighbour about streets and supplies: the household needs water, a joined path and food.',6500);}return r;};
- function safe(bp){return bps.includes(bp)&&!P.dead&&!SURV63.pending&&!CINE69.scene&&!CINE84.on&&!IN.on&&!realFight837()&&!P.inWater&&Math.hypot(P.x-(bp.x0+BP_DEF[bp.type].W/2),P.z-(bp.z0+BP_DEF[bp.type].D/2))<24;}
+ /* a fight stops work only when it involves you: two villagers scuffling nearby do not (damage to you still stops it, below) */
+ const npcFight=e=>!!(e&&e._hhFight&&!e._hhFight.done&&e.v&&e.v.foe&&e.v.foe!==P);
+ function threat(){const E=CB.engaged,L=CB.lock;return !!(E&&fightActive75(E)&&!npcFight(E)||L&&fightActive75(L)&&(cbHostile(L)||L.brawl)&&!npcFight(L));}
+ function safe(bp){return bps.includes(bp)&&!P.dead&&!SURV63.pending&&!CINE69.scene&&!CINE84.on&&!IN.on&&!threat()&&!P.inWater&&Math.hypot(P.x-(bp.x0+BP_DEF[bp.type].W/2),P.z-(bp.z0+BP_DEF[bp.type].D/2))<24;}
  function work(bp,skip){
   if(!safe(bp)){toast('build16','Work from a safe place beside the building.',3500);return false;}
   if(P.stam<12||P.hunger<12||P.thirst<12){toast('build16','Eat, drink and catch your breath before working a building shift.',4500);return false;}
@@ -78,7 +81,7 @@
     if(!bps.includes(bp))return;
     const pct=Math.round(completeCount(bp)/bp.list.length*100),label=BP_DEF[bp.type].label;
     const sh=crew&&crew.short,note=bp.wait?(crewOnly?(sh?'The crew found no '+(sh==='log'?'trees':'stone')+' within reach of the site.':'The crew is still gathering '+bp.wait+'. They carry on from 6:30 to 18:00, or work another shift with them.'):'Still needs '+bp.wait+'.')
-      :timed&&elapsed(bp)<1?'The next stage takes time. You can help again or leave the crew working.'
+      :timed&&elapsed(bp)<1?'The next stage takes time. '+(crew?'You can help again or leave the crew working.':'Come back and work on it again later.')
       :timed?'Bring the remaining materials to finish.':crew?'Work another shift or leave the crew building.':'Keep going when you have more materials.';
     toast('build16',label+': '+pct+'% built. '+note,6000);
    }});return true;
@@ -113,6 +116,8 @@
  }
  const oldNotebook=open105HoldNotebook;open105HoldNotebook=function(){if(!CINE84.on&&bps.some(managed)){OPEN105.hold=false;uncover105();return true;}return oldNotebook.apply(this,arguments);};
  HH.on('tick:before',()=>{if(!CINE84.on&&bps.some(managed)&&OPEN105.hold){OPEN105.hold=false;uncover105();}},{id:'codex16/work-focus',owner:'codex',order:-160000});
+ /* standing at a building site while the crew walks past is not following anyone: no 'why are you following me' quarrels during work */
+ const oldReact=reactTick;reactTick=function(){if(ACT.cur?.build16){REACT.fol=null;REACT.folT=0;}return oldReact.apply(this,arguments);};
  const oldDamage=damagePlayer;damagePlayer=function(){const hp=P.hp,r=oldDamage.apply(this,arguments);if(P.hp<hp&&ACT.cur?.build16)stopAct(false);return r;};
  const oldHuman=humanDraw;humanDraw=function(e){const n=HU.q.length,r=oldHuman.apply(this,arguments),sid=e?.v&&BB113.who.get(bbUid113(e)),bp=sid!=null&&bps.find(b=>b.id===sid);if(managed(bp)&&e.working&&e.v.cur==='bb113'&&HU.q.length>n){const q=HU.q.at(-1);if(q.e===e&&!q.o.fight&&!q.o.carry63){q.o.work=false;q.o.act=null;q.o.builder16=true;q.o.obj106={kind:'mallet16'};}}return r;};
  const oldBuilderRig=rig97Write;rig97Write=function(base,L,D,dn,o,A){if(o?.builder16&&!o.fight&&!o.carry63){const p=Math.sin((A.t||0)*5.2),lift=S.reduce?0:Math.max(0,p);A.T1[0]=-.13;A.H1[0]=.18;A.la=-.58;A.lf=-1.15;A.lz=.12;A.ra=-.75-lift*.33;A.rf=-.75-lift*.40;A.rz=-.12;A.P0[0]-=.025;}return oldBuilderRig.apply(this,arguments);};
