@@ -1,3 +1,22 @@
+# 1.12.1 — Animal life, sounds and building shifts together (build `esmaru-1.12.1-202612081338`)
+
+One release holding three lines of work that had been apart: the 1.12 recorded sounds, the 1.11.2 building shifts and plant life from `main`, and animal life 1.11 with its fixes.
+
+- **Animal life:** ship cats, ship rats and rabbits arriving by era; real sizes, ages and families; island balance; pets and the four strays redrawn; staged skinning by each animal's real method, and what the carcass is used for.
+- **Fixes:** sleeping on a controller reaches the morning instead of dropping to a menu. Castilian houses no longer get a second, old roof and empty window frames. Stone walls, terraces and ruins are drawn as rubble with ragged tops and broken ends instead of blocks. Path junctions and bends are drawn smooth, and a walked path carries straight on from the end of an old one.
+- **One closing file:** the main script now closes in `source/main/056-close-and-service-worker.js`, loaded last, so plant life, recorded effects and animal life all run inside the game.
+- **Installed copies update:** the cache name is `esmaru-v1.12.1-202612081338`.
+
+# 1.12.0 — Recorded effects and menu feedback
+
+- Add 50 researched, locally bundled recordings (102 slices, about 1.28 MB) for wildlife, movement, water, insects, material/weapon contact and menus. Individual source descriptions, licenses and historical limits are in `docs/AUDIO-RESEARCH.md` and `game/audio/sfx/MANIFEST.json`.
+- Connect nearby cats, dogs, pigs, hens, donkeys and vocal wildlife to positioned audio. Rabbit movement and rat feeding have state/distance checks; nocturnal species stay time-gated. Unsupported/extinct exact voices are not invented.
+- Terrain selects grass, stone, timber, sand, gravel/picón, mud, leaves and wading; quiet/crouched and sprinting contacts have different levels, with a separate grass running recording. Actual hand splashes support swim strokes; recorded sea bubbles support dives.
+- Preserve weapon identity through combat events, separating soft-body, wood, pottery and metal contact. Add recorded woodworking, stone impacts and weapon swishes.
+- Add separate quiet focus and selection sounds for pointer, keyboard and controller menus; deduplicate global/local click handlers. Respect master mute and work on the paused/title menus.
+- Add two-at-a-time loading and a 12 MiB decoded-sample LRU; retain immediate existing fallbacks while samples load. No delayed replay of world actions. Precache the compact effects for offline play and update the PWA build tag.
+- Restore readable soundscape source under `source/soundtrack/`, built by `build.py`; reproducible asset cuts and checksums live in `tools/`. Sound credits and research are linked from Sound balance in Settings.
+
 # Esmaru changes
 
 ## 1.11.2 · Building shifts (build `esmaru-1.11.2-202612080422`)

@@ -1,0 +1,1765 @@
+{
+  "version": "1.12",
+  "sources": {
+    "horse": {
+      "title": "horse neighing 3",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/horse-neighing-3-s0863.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0863.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "One horse neighing.",
+      "sha256": "09a8a94883a861e22815e9cef78a5f709bde9a9125fec9a380e8117ee57787d8",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual horse; intact neigh at natural pitch. Modern recording of the same domesticated species, not proof of a historical breed.",
+      "supporting_references": []
+    },
+    "goat": {
+      "title": "bleating goat 1",
+      "author": "DenisChardonnet",
+      "source_url": "https://bigsoundbank.com/bleating-goat-1-s0279.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0279.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Bleating of a goat.",
+      "sha256": "68b59319138cd0f6c2be2551e86a35bf0f03df6a14c464071b60797920b5ea0e",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual goat bleat. Domestic goat analogue for the fictional cliff goat.",
+      "supporting_references": []
+    },
+    "hen": {
+      "title": "annoyed hen",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/annoyed-hen-s0453.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0453.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Short little cry from a bantam hen (or rooster) when it’s annoyed or feels threatened (by my microphone in this case).",
+      "sha256": "58081118e443154ebc4d0bef41e3e8bc447156fdcd7bb8fb3943c5a6621b3c7e",
+      "retrieved": "2026-12-08",
+      "research_note": "Real bantam call, used sparsely for domestic hens. Not used for the reedhen, which is a rail.",
+      "supporting_references": []
+    },
+    "donkey": {
+      "title": "donkey braying 1",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/donkey-braying-1-s1549.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/1549.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Braying of donkey. A breath of horse at the end.",
+      "sha256": "ff8043f0163dcd5674b5b8b5a3c4576db7b05e5481ab2389b21ef2af684dc2e4",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual donkey; cut before the horse breath at the end noted by recordist.",
+      "supporting_references": []
+    },
+    "cat": {
+      "title": "meow cat 2",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/meow-cat-2-s1890.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/1890.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "A meowing cat.",
+      "sha256": "87fb2d293e3d6ac6bf36b3d2910bc11df9155fe8b196fc273e2e4e52b950f4a2",
+      "retrieved": "2026-12-08",
+      "research_note": "Real domestic cat, natural pitch. Only awake nearby cats call.",
+      "supporting_references": []
+    },
+    "dog": {
+      "title": "barking of a spitz",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/barking-of-a-spitz-s0682.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0682.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Growling and barking of a small dog.",
+      "sha256": "296170ccb200d8e6e0f741faba0a2b764c18553d48546a3ec042307c01cf5cd2",
+      "retrieved": "2026-12-08",
+      "research_note": "Real small dog. Species/size analogue for the strays, not a claim that a modern Spitz breed existed in this setting.",
+      "supporting_references": []
+    },
+    "horse-breath": {
+      "title": "breath horse 4",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/breath-horse-4-s1543.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/1543.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "A horse's breath.",
+      "sha256": "7f3f576c541371f6898bbd7510b2698402df9bdcb5682f11361f2ff1f70c7d5c",
+      "retrieved": "2026-12-08",
+      "research_note": "Real equine breath, kept separate from the whinny.",
+      "supporting_references": []
+    },
+    "cattle": {
+      "title": "cow moos",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/cow-moos-s0546.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0546.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "5 mooing of a cow. It seemed to call goats with which I walked. Slight background noise.",
+      "sha256": "5071e2c254ffdff8f8ebea1b5b8d3b84e09ed6248892b7e85e74554efc614a34",
+      "retrieved": "2026-12-08",
+      "research_note": "Real domestic cattle. Explicit living-relative analogue for extinct aurochs; never described as an authentic aurochs call.",
+      "supporting_references": []
+    },
+    "rabbit-move": {
+      "title": "bunny hutch",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/bunny-hutch-s1376.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/1376.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Several rabbits move about in their hutches. They stamp their feet.",
+      "sha256": "89e05b90401ba603af3c45a321571854f9a6e7c1e25e9a302eb35aebbbf55acd",
+      "retrieved": "2026-12-08",
+      "research_note": "Real rabbits moving and stamping. Used only for nearby moving rabbit/hare bodies, not as routine screams. Hare is an acknowledged movement analogue.",
+      "supporting_references": []
+    },
+    "rat-feed": {
+      "title": "rat nibbling",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/rat-nibbling-s0185.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0185.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "A rat nibbling a cereal. This is the recording of a real pet rat and not a sound effect.",
+      "sha256": "32862008082410a889a223a9dceb157b1527ce837a70c8ce4798906d0aed6ddf",
+      "retrieved": "2026-12-08",
+      "research_note": "Recordist explicitly identifies a real pet rat, not foley. Feeding cue only when grazing/eating, at close range; analogue for fictional extinct giant rats.",
+      "supporting_references": []
+    },
+    "step-grass": {
+      "title": "steps in the grass slow",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/steps-in-the-grass-slow-s1253.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/1253.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Many slow steps in the grass. Easy to loop.",
+      "sha256": "186359f399c6ff06a5b23bb31e3741bcc2f2209baa2b358340d5779a2bfea7f4",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual slow steps on grass. Quiet and normal gait use lower gains; footwear unspecified, so no exact medieval-sole claim.",
+      "supporting_references": []
+    },
+    "step-grass-run": {
+      "title": "steps in the grass quick",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/1254.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Many fast steps in the grass. Easy to loop.",
+      "sha256": "324080b56ff54a25184ec2959528f43383e8f655c769b0ba9b2aa642866ee907",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual fast steps on grass. Used for sprinting; keeps vegetation crunch instead of a universal click.",
+      "supporting_references": []
+    },
+    "step-gravel": {
+      "title": "footsteps on gravels 4",
+      "author": "Joseph SARDIN & Axeline T.",
+      "source_url": "https://bigsoundbank.com/footsteps-on-gravels-4-s3216.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/3216.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "A large number of steps on a mountain path. Recorded in first person.",
+      "sha256": "d185033aa281a69678423e9193718284cfeea98d6c12dfdec9f80f4cb2dc9683",
+      "retrieved": "2026-12-08",
+      "research_note": "Mountain-path gravel steps. Granular analogue for picón and pebbles, not a recording of volcanic cinder.",
+      "supporting_references": []
+    },
+    "step-mud": {
+      "title": "steps in the mud",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/steps-in-the-mud-s0495.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0495.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "The sound of human footsteps in the very liquid mud.",
+      "sha256": "1652290a116c594111499c6c9131ead2309595455be7ff20a569a506c5e37ce4",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual footsteps in very liquid mud; restricted to wet ground/wading, not a dry road.",
+      "supporting_references": []
+    },
+    "step-wood": {
+      "title": "steps on a wooden floor 1",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/steps-on-a-wooden-floor-1-s1515.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/1515.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Many steps, in shoes, on a wooden floor. A few rustling clothes.",
+      "sha256": "71366c8b1dd96250a9ae2e932a6d86dd3c6b9b8dfeb75fc4990394a9ccfd14b7",
+      "retrieved": "2026-12-08",
+      "research_note": "Shoes on a wooden floor with cloth rustle. Timber contact is appropriate; unspecified modern shoe soles remain a limitation.",
+      "supporting_references": []
+    },
+    "step-stone": {
+      "title": "step shoe on stone staircase",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/step-shoe-on-stone-staircase-s0606.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0606.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Steps of shoes on a stone staircase.",
+      "sha256": "3101db26b1be0b2dab203bbb8a57ed8fd260113a070ed548206c0851e536eb86",
+      "retrieved": "2026-12-08",
+      "research_note": "Shoes on stone; reduced high-frequency heel clicks. Surviving stone is a material reference, not a period footwear reconstruction.",
+      "supporting_references": []
+    },
+    "step-leaves": {
+      "title": "feet in leaves",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/feet-in-leaves-s0137.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0137.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Footsteps in dry leaves.",
+      "sha256": "d04a253702aa04b9b461583eda49d5b0bbd1ee345631e3a7041046d53f95362a",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual footsteps in dry leaves; used where a leaf-litter surface is selected, not for swimming.",
+      "supporting_references": []
+    },
+    "hoof": {
+      "title": "horse walking on a path",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/horse-walking-on-a-path-s1854.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/1854.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "A horse walking on a path. Thanks to Thorgal.",
+      "sha256": "ada8f40d1ef7068fd0cbbb99959ae0a44b91b3f1ad69e8f3a73204ed83f3a094",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual hoofbeats on a path. Mounted gait controls timing; same path sample cannot reproduce every historical shoe or surface.",
+      "supporting_references": []
+    },
+    "splash-entry": {
+      "title": "splash big 1",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/splash-big-1-s1519.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/1519.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Big 'splash' of a big stone thrown in a big water tank.",
+      "sha256": "17b3b966bca3129077fb1d2be72c9ce60aaa32327ef1168b74016335aa460cf1",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual large stone splashing in a water tank; physical water-entry analogue, not a human dive or an open-sea field recording.",
+      "supporting_references": []
+    },
+    "water-hand": {
+      "title": "splash.wav",
+      "author": "03Thib",
+      "source_url": "https://freesound.org/people/03Thib/sounds/488507/",
+      "download_url": "https://cdn.freesound.org/previews/488/488507_9195864-hq.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "water splashed with a hand",
+      "sha256": "4ae6a78897a24866f3067ab56bb91d75ea6e6fc471b310350e347a39b9c771ce",
+      "retrieved": "2026-12-08",
+      "research_note": "Recorded hand splashing water: close match for hand entry in swimming; no pool voices, pumps or announcements. Also supports wading/hauling splashes.",
+      "supporting_references": []
+    },
+    "underwater": {
+      "title": "Sea waves underwater, back and forth, close to the rocks with water bubbles",
+      "author": "felix.blume",
+      "source_url": "https://freesound.org/people/felix.blume/sounds/705058/",
+      "download_url": "https://cdn.freesound.org/previews/705/705058_1661766-hq.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Sea waves underwater, back and forth, close to rocks with water bubbles. Ilo harbor, Peru. Schoeps CCM41, Sound Devices 744T.",
+      "sha256": "8e7ec5a27617122e0a2a262584fcc55713c59f1166bef2562a84c33730d04b73",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual sea water and bubbles recorded beside rocks. Use briefly underwater, not straw-in-a-mug bubble foley or a synthesized diving tank.",
+      "supporting_references": []
+    },
+    "step-sand": {
+      "title": "Footsteps-Sand-Pebbles-Rocks",
+      "author": "NapierFreesound",
+      "source_url": "https://freesound.org/people/NapierFreesound/sounds/710859/",
+      "download_url": "https://cdn.freesound.org/previews/710/710859_15363503-hq.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Footsteps slow and fast on soft sand, pebbles and rocks. Recorded with MKH416 on SoundDevices MixPre3 at Granton beach in Edinburgh.",
+      "sha256": "1b45603eaccb75f56500d50fabc7d942ba34034f44d76dbd900bb66541dd01d8",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual sand/pebble/rock beach footsteps. This mixed substrate is an approximation for sand-only beaches; no claim of exact historic footwear.",
+      "supporting_references": []
+    },
+    "step-water": {
+      "title": "Footsteps on beach, sand and water",
+      "author": "YannSauvin",
+      "source_url": "https://freesound.org/people/YannSauvin/sounds/777609/",
+      "download_url": "https://cdn.freesound.org/previews/777/777609_6921828-hq.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Footsteps on beach, sand and water.",
+      "sha256": "e0c0f06abf16a5f4240a55270ec6890ac049ba3ea21089a0c752be20b2009473",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual footsteps at beach sand and water. Wading texture; not a swim stroke and not land footwear certification.",
+      "supporting_references": []
+    },
+    "fist-light": {
+      "title": "punch 5",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/punch-5-s2460.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/2460.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Punch. Thanks to Kellian F. and Yoann B.",
+      "sha256": "862936cddb0a21a03a9b96ac89e0519545ab0668983e6e9b09f3659f5ebd1666",
+      "retrieved": "2026-12-08",
+      "research_note": "Recordist identifies a punch, credited to Kellian F. and Yoann B. A restrained contact sound; not forensic evidence of injury.",
+      "supporting_references": []
+    },
+    "fist-heavy": {
+      "title": "punch 6",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/punch-6-s2461.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/2461.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Punch. Thanks to Kellian F. and Yoann B.",
+      "sha256": "86d000fbf2f16e8ca05d70d8486c2f9ad1e015118dcae599e6b5f3a6f6a22439",
+      "retrieved": "2026-12-08",
+      "research_note": "A separate recorded punch, with higher gameplay gain for heavy contact. No added gunshot or explosive bass. Also the soft-body weight of an axe hit, with a separate short cutting accent; no claim of an actual wound recording.",
+      "supporting_references": []
+    },
+    "fist-variants": {
+      "title": "punches",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/punches-s0444.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0444.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "9 sounds of punches.",
+      "sha256": "4bea9cd5daa2e31936b7b00891f6e6937fa3fac0405967e64976f56cf4d77498",
+      "retrieved": "2026-12-08",
+      "research_note": "Nine recorded punch sounds; four isolated impacts supply variation. Used for flesh/cloth contact and fist blocks, not metal clashes.",
+      "supporting_references": []
+    },
+    "metal": {
+      "title": "sword",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/sword-s0129.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0129.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Sound of a sword that slides over the blade of a sword or other metal object.",
+      "sha256": "a671096b30c26e582692bf6598e25f93af22968667c9c1bdeb7eb373415766d1",
+      "retrieved": "2026-12-08",
+      "research_note": "Sword sliding against another blade/metal. Short contact used for parries/metal blocks; never automatically layered on every flesh hit.",
+      "supporting_references": [
+        "https://www.metmuseum.org/art/collection/search/23367",
+        "https://www.metmuseum.org/art/collection/search/23205"
+      ]
+    },
+    "blade": {
+      "title": "sword that cuts",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/sword-that-cuts-s0127.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0127.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Sound of a sword cutting something soft. Learn to make your own sound effects of swords https://lasonotheque.org/dossiers/techniques-bruitage-f112.html#22",
+      "sha256": "2867f16da4713714c34d4163f16dadfc05d8c35ebd65fb98810ba2aa9c40afa6",
+      "retrieved": "2026-12-08",
+      "research_note": "Recordist labels sword cutting soft material and links a foley tutorial. Physical foley interpretation, not an actual wound recording or a verified 1474 sword test.",
+      "supporting_references": [
+        "https://www.metmuseum.org/art/collection/search/23367",
+        "https://www.metmuseum.org/art/collection/search/23205"
+      ]
+    },
+    "swish": {
+      "title": "sword through the air",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/sword-through-the-air-s0128.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0128.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Sound of a sword that cuts through the air. Learn to make your own sound effects of swords…",
+      "sha256": "e686fb0b7513e0a15257a29413e2a394ee0847927cb9483dc53ebcf408460e22",
+      "retrieved": "2026-12-08",
+      "research_note": "Recorded/foley sword air movement. Low level, no fantasy sustained ringing.",
+      "supporting_references": [
+        "https://www.metmuseum.org/art/collection/search/23367",
+        "https://www.metmuseum.org/art/collection/search/23205"
+      ]
+    },
+    "wood-tap": {
+      "title": "gavel 1 blow",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/gavel-1-blow-s1588.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/1588.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "A wooden hammer and his pile. The judges use it.",
+      "sha256": "2781f1bf8d9f2b2ade243ea1044686cf8790eafcb55b2501762ea700a7227ec4",
+      "retrieved": "2026-12-08",
+      "research_note": "Wooden hammer striking wood. Neutral material tap for menu selection/timber contact, not a claim about medieval judicial gavels.",
+      "supporting_references": []
+    },
+    "wood-break": {
+      "title": "broken twigs 1",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/broken-twigs-1-s1299.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/1299.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Several twigs broken by hand. A record in the forest.",
+      "sha256": "56823dcfc7f56edc6bdb5d4c9fa240ac4c55567513df6f4d174c0cde93c17640",
+      "retrieved": "2026-12-08",
+      "research_note": "Real twigs snapped by hand. Short crack analogue for breakable wood, not evidence that an entire stool sounds like a twig.",
+      "supporting_references": []
+    },
+    "hammer": {
+      "title": "nail and hammer 1",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/nail-and-hammer-1-s0005.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0005.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Planted nail with a hammer on a wooden board.",
+      "sha256": "5d82e54640f4fb0d9c533c4ab8355aecbfcf2e0bd35b608aa76dbb39b14310b4",
+      "retrieved": "2026-12-08",
+      "research_note": "Hammer driving a nail into board. Used for nearby woodworking; period material/hand-tool analogue, not a named historic workshop recording.",
+      "supporting_references": []
+    },
+    "clay-break": {
+      "title": "broken plate 1",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/broken-plate-1-s1643.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/1643.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "A plate dropped on a concrete floor, which breaks.",
+      "sha256": "8260644dd13976af28094d2b3d2464eb9825dbd2f451db7c07066371b6879750",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual plate breaking on concrete. Ceramic-fracture analogue for jars; exact ceramic body and floor differ from historic earthenware.",
+      "supporting_references": []
+    },
+    "clay-tap": {
+      "title": "cup on a table",
+      "author": "cecilegatina",
+      "source_url": "https://bigsoundbank.com/cup-on-a-table-s0627.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0627.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Bouncing a cup on a table.",
+      "sha256": "7df9020013eef48851760d08ccad0ef80e289b9c4e5f3fce11fb18b5922930b7",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual cup bouncing on a table. Short ceramic contact analogue; source does not establish medieval ceramic composition.",
+      "supporting_references": []
+    },
+    "stone-impact": {
+      "title": "fall of stone",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/fall-of-stone-s1022.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/1022.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Many noises of pebbles falling. They are between 1 and 3 kg each and fall about 50 cm on a pile of stone.",
+      "sha256": "6a6dc3a460ac04616c2d038f04a6416a76821018b5024960bcd32cf0b43350bb",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual 1–3 kg pebbles dropped 50 cm onto stone. Stone-on-stone material contact for rocks and mining, not metal hammer or explosive sound.",
+      "supporting_references": []
+    },
+    "page": {
+      "title": "turned page",
+      "author": "DavidGreck",
+      "source_url": "https://bigsoundbank.com/turned-page-s0164.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0164.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Page of a book being turned.",
+      "sha256": "bbfe308e17db4bcd402d07c69447c31ec351dc9d4143f8d93c4e567d4c1ac8d5",
+      "retrieved": "2026-12-08",
+      "research_note": "Book page turned. Getty documents parchment and later paper books. This source does not identify parchment: use as quiet menu/book foley, not an authentic parchment claim.",
+      "supporting_references": [
+        "https://www.getty.edu/art/exhibitions/making/"
+      ]
+    },
+    "cricket": {
+      "title": "field cricket",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/field-cricket-s1020.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/1020.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Singing a field cricket. Present in France, the field cricket digs a hole in the sunny plains and sings to seduce the female.",
+      "sha256": "6dca346c4e802868236445e7e1005a77d0889e2e93d1e3a136cff3ecc46690b7",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual French field cricket. Broad Mediterranean field-insect analogue; not a Canary endemic species identification.",
+      "supporting_references": []
+    },
+    "insect-buzz": {
+      "title": "bumblebee 1",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/bumblebee-1-s1000.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/1000.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "A bumblebee looking for a flower or a hole to make his nest. It can be a fly or a bee. Birds in the distance.",
+      "sha256": "2b9d315c811a5cf6c6577eaf77dec21eaa70af9ad12068647d13273cd27dd1d0",
+      "retrieved": "2026-12-08",
+      "research_note": "Recordist says bumblebee, possibly bee or fly, with distant birds. Labelled only as an insect fly-by; sparse warm dry daytime cue.",
+      "supporting_references": []
+    },
+    "stream": {
+      "title": "small stream 4",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/small-stream-4-s1354.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/1354.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "A small mountain stream.",
+      "sha256": "29c6c0498b18e24d00776d99f7be35d6e35f64c2f203dee6a1d0434f9f45a927",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual small mountain stream; short crossfading bed by inland water, not played as seawater.",
+      "supporting_references": []
+    },
+    "pig": {
+      "title": "Mudchute pig 1.ogg",
+      "author": "Secretlondon",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mudchute_pig_1.ogg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Mudchute_pig_1.ogg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "evidence": "Recording of a pig \"oink\" at Mudchute City Farm, London. These were recorded using a cheap microphone and a mini disk recorder and processed for tux paint. Breed: Tamworth.",
+      "sha256": "f057e30313a5d7519618babac527166e23e3d931dd925d83df4ac43a589a0a5c",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual Tamworth pig oink; living domestic-pig analogue for black/feral pigs, not the same breed. Rejects BigSoundBank s1658, a human imitation.",
+      "supporting_references": []
+    },
+    "wolf": {
+      "title": "Wolf howls.ogg",
+      "author": "US Fish and Wildlife Service",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Wolf_howls.ogg",
+      "license": "Public domain",
+      "license_url": "https://en.wikipedia.org/wiki/Public_domain",
+      "evidence": "US Fish and Wildlife Service, wolves howling; file page credits http://www.fws.gov/video/sound.htm.",
+      "sha256": "98129d715778d3a46476784090d92c1ff3a74957838ec88de187d6ab603188fd",
+      "retrieved": "2026-12-08",
+      "research_note": "US Fish and Wildlife Service wolf howl. Living wolf analogue for the fictional Ash wolf; never a recording of the extinct Falklands wolf.",
+      "supporting_references": []
+    },
+    "dove": {
+      "title": "Dove cooing.ogg",
+      "author": "mary905",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dove_cooing.ogg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Dove_cooing.ogg",
+      "license": "Public domain",
+      "license_url": "https://en.wikipedia.org/wiki/Public_domain",
+      "evidence": "\nTitle dove cooing\nArtist mary905\nOriginal mp3 data Length:0:08 minutes (34.84 KB) Format:MP3 Mono 22kHz 32Kbps (CBR)\nUser tags Bird, Birdsong, calling, cooing, Dove, Pigeon, Roof\nType Single Subject\nPDSounds record number 503\nComment Dove cooing, recorded 30th april 2008.",
+      "sha256": "84d92584f22b0655f78fe59aaff026e792300c4e63d45a69d48c907400bacc23",
+      "retrieved": "2026-12-08",
+      "research_note": "Real dove coo; species unspecified. Explicit pigeon-family analogue for the fictional extinct ground dove, not a reconstructed dodo voice.",
+      "supporting_references": []
+    },
+    "shearwater": {
+      "title": "Calonectris borealis calling at night.flac",
+      "author": "Amada44",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Calonectris_borealis_calling_at_night.flac",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Calonectris_borealis_calling_at_night.flac",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "evidence": "Calonectris borealis (Cory's shearwater) calling at night on the Canary Islands",
+      "sha256": "3521f364b1bb0929f10e68681075e69b0e8b80634ba0e6149a0a7326b3aedde2",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual Cory's shearwater calling at night in the Canary Islands: the strongest geographic match. Only nearby night shearwaters trigger it.",
+      "supporting_references": []
+    },
+    "crane": {
+      "title": "Grus grus - Common Crane XC594758.mp3",
+      "author": "Pálos Lőrinc",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Grus_grus_-_Common_Crane_XC594758.mp3",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Grus_grus_-_Common_Crane_XC594758.mp3",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "evidence": ":A small flock of 15-20 cranes (adults and juveniles) flying together from the feeding grounds to their night rest lake. Just about 10 meters over my head. The birds make a few weeks rest in Hungary before continuing their migration to south. The high pitch 'feep' sounds are the juveniles.\nRecorded with a simple Sony XZ1 mobile phone in hand without external microphone. No editing just cut out from a little longer recording to eliminate initial noise.\nbird-seen:yes\nplayback-used:no\nCommon name: Common Crane\nType: adult, flight call, juvenile, sex uncertain\nGenus: Grus\nSpecies: grus\nLocation: Tiszacsege, Balmazújváros District, Hajdú-Bihar\nCountry: Hungary\nElevation: 90 m",
+      "sha256": "2e960ef5a7b9776b6381dcd0e4bb9f186f50c9904583a1297ba2cc03011a880b",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual common cranes, adults and juveniles, flight calls. Sparse general crane-family analogue; not a ground feeding vocalization claim.",
+      "supporting_references": []
+    },
+    "reedhen": {
+      "title": "Porphyrio porphyrio - Western Swamphen XC574903.mp3",
+      "author": "Pascal Christe",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Porphyrio_porphyrio_-_Western_Swamphen_XC574903.mp3",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Porphyrio_porphyrio_-_Western_Swamphen_XC574903.mp3",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "evidence": ":bird-seen:yes\nplayback-used:no\nCommon name: Western Swamphen\nType: adult, call\nGenus: Porphyrio\nSpecies: porphyrio\nLocation: Chavornay, Jura-Nord vaudois, Vaud\nCountry: Switzerland\nElevation: 440 m",
+      "sha256": "16e5463f6cf48d75f447f27eeec59180cd7ad457e497af4077732fab380dc55f",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual Western swamphen adult call, matching the blue reedhen's stated swamphen basis; not a domestic chicken.",
+      "supporting_references": []
+    },
+    "owl": {
+      "title": "Bubo bubo - Eurasian Eagle-Owl XC461330.mp3",
+      "author": "Mirko Tomasi",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bubo_bubo_-_Eurasian_Eagle-Owl_XC461330.mp3",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Bubo_bubo_-_Eurasian_Eagle-Owl_XC461330.mp3",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "evidence": ":bird-seen:yes\nplayback-used:no\nCommon name: Eurasian Eagle-Owl\nType: call, male\nGenus: Bubo\nSpecies: bubo\nLocation: Varese, Varese, Lombardy\nCountry: Italy\nElevation: 380 m",
+      "sha256": "1354a5e9a5d6537a2467f04e7b2ecde821c1bd08a13cf8af5d45c942f5b6c927",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual male Eurasian eagle-owl call, matching the Bone owl's stated eagle-owl basis. No artificial pitch shifting.",
+      "supporting_references": []
+    },
+    "eagle": {
+      "title": "Golden Eagle (Aquila chrysaetos) (W1CDR0001387 BD6).ogg",
+      "author": "British Library",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Golden_Eagle_(Aquila_chrysaetos)_(W1CDR0001387_BD6).ogg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Golden_Eagle_%28Aquila_chrysaetos%29_%28W1CDR0001387_BD6%29.ogg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "evidence": "The call of a Golden Eagle, recorded at Kinlochewe, Scotland\n",
+      "sha256": "06ffbfe56e17985329c072ca9fa50d180a6c68dd8ff3fc5eec4cfe19e150578a",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual golden eagle call (British Library, Kinlochewe). Explicit living-eagle analogue for extinct Haast-inspired Storm eagle; no hawk scream as a purported exact extinct call.",
+      "supporting_references": []
+    },
+    "deer": {
+      "title": "Red Deer (Cervus elaphus) (W1CDR0001424 BD3).ogg",
+      "author": "British Library",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Red_Deer_(Cervus_elaphus)_(W1CDR0001424_BD3).ogg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Red_Deer_%28Cervus_elaphus%29_%28W1CDR0001424_BD3%29.ogg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "evidence": "Two male Red Deer calling, recorded in the UK\n",
+      "sha256": "6c8a6cccd3b027bdda0d62dd8d4e931d364c890965ae437ff6b086d24dcda0d0",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual male red deer calling. Sparse generic deer analogue; rut call not a universal all-day deer voice. No sika-deer substitution.",
+      "supporting_references": []
+    },
+    "lynx": {
+      "title": "Wild Cats - Siberian Lynx, Huff",
+      "author": "TheKingOfGeeks360",
+      "source_url": "https://freesound.org/people/TheKingOfGeeks360/sounds/844316/",
+      "download_url": "https://cdn.freesound.org/previews/844/844316_15895934-hq.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Recorded with an LG Stylus 2022 at Hope Ranch GVS. A Siberian lynx huffing/growling.",
+      "sha256": "e2bf3ed6a74fd0bd9360245becc7158e7096564823a596eacc73ce5226d0c20d",
+      "retrieved": "2026-12-08",
+      "research_note": "Actual Siberian lynx huff from the recordist; living lynx analogue, not a domestic-cat meow. Sparse nighttime use.",
+      "supporting_references": []
+    },
+    "rooster": {
+      "title": "Cock song #1",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/cock-song-1-s0440.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0440.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "A rooster “cock-a-doodle-doo” only. He wouldn’t sing anymore once I started the recorder.",
+      "sha256": "b05c4e29c2f2d74f9f868352a338cfab2dc27d85cf10c74ce2d5a6b3adda8bee",
+      "retrieved": "2026-12-08",
+      "research_note": "A real domestic rooster crow, retained at natural pitch. Replaces the authored dawn rooster synthesizer; not used for the swamphen or fictional wild birds.",
+      "supporting_references": []
+    }
+  },
+  "assets": {
+    "horse": {
+      "source": "horse",
+      "clips": [
+        [
+          0,
+          3.144
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/horse.mp3",
+      "raw_name": "horse-neighing-3-s0863.mp3"
+    },
+    "goat": {
+      "source": "goat",
+      "clips": [
+        [
+          0,
+          1.228
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/goat.mp3",
+      "raw_name": "bleating-goat-1-s0279.mp3"
+    },
+    "hen": {
+      "source": "hen",
+      "clips": [
+        [
+          0,
+          3
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/hen.mp3",
+      "raw_name": "annoyed-hen-s0453.mp3"
+    },
+    "donkey": {
+      "source": "donkey",
+      "clips": [
+        [
+          0,
+          6
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/donkey.mp3",
+      "raw_name": "donkey-braying-1-s1549.mp3"
+    },
+    "cat": {
+      "source": "cat",
+      "clips": [
+        [
+          0,
+          2.373
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/cat.mp3",
+      "raw_name": "meow-cat-2-s1890.mp3"
+    },
+    "dog": {
+      "source": "dog",
+      "clips": [
+        [
+          0,
+          1.344
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/dog.mp3",
+      "raw_name": "barking-of-a-spitz-s0682.mp3"
+    },
+    "horse-breath": {
+      "source": "horse-breath",
+      "clips": [
+        [
+          0,
+          0.687
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/horse-breath.mp3",
+      "raw_name": "breath-horse-4-s1543.mp3"
+    },
+    "cattle": {
+      "source": "cattle",
+      "clips": [
+        [
+          3.82,
+          4
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/cattle.mp3",
+      "raw_name": "cow-moos-s0546.mp3"
+    },
+    "rabbit-move": {
+      "source": "rabbit-move",
+      "clips": [
+        [
+          19.15,
+          1
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/rabbit-move.mp3",
+      "raw_name": "bunny-hutch-s1376.mp3"
+    },
+    "rat-feed": {
+      "source": "rat-feed",
+      "clips": [
+        [
+          6.36,
+          1.4
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/rat-feed.mp3",
+      "raw_name": "rat-nibbling-s0185.mp3"
+    },
+    "step-grass": {
+      "source": "step-grass",
+      "clips": [
+        [
+          3.2,
+          0.4
+        ],
+        [
+          4.98,
+          0.4
+        ],
+        [
+          10.86,
+          0.4
+        ],
+        [
+          12.04,
+          0.4
+        ],
+        [
+          13.06,
+          0.4
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 6000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/step-grass.mp3",
+      "raw_name": "steps-in-the-grass-slow-s1253.mp3"
+    },
+    "step-grass-run": {
+      "source": "step-grass-run",
+      "clips": [
+        [
+          8.85,
+          0.4
+        ],
+        [
+          11.63,
+          0.4
+        ],
+        [
+          14.55,
+          0.4
+        ],
+        [
+          15.3,
+          0.4
+        ],
+        [
+          16.96,
+          0.4
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 6000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/step-grass-run.mp3",
+      "raw_name": "steps-in-the-grass-quick-s1254.mp3"
+    },
+    "step-gravel": {
+      "source": "step-gravel",
+      "clips": [
+        [
+          0.32,
+          0.4
+        ],
+        [
+          3.11,
+          0.4
+        ],
+        [
+          4.42,
+          0.4
+        ],
+        [
+          9.43,
+          0.4
+        ],
+        [
+          14.23,
+          0.4
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 6000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/step-gravel.mp3",
+      "raw_name": "footsteps-on-gravels-4-s3216.mp3"
+    },
+    "step-mud": {
+      "source": "step-mud",
+      "clips": [
+        [
+          1.51,
+          0.4
+        ],
+        [
+          6.56,
+          0.4
+        ],
+        [
+          7.2,
+          0.4
+        ],
+        [
+          7.93,
+          0.4
+        ],
+        [
+          8.49,
+          0.4
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 6000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/step-mud.mp3",
+      "raw_name": "steps-in-the-mud-s0495.mp3"
+    },
+    "step-wood": {
+      "source": "step-wood",
+      "clips": [
+        [
+          5.7,
+          0.4
+        ],
+        [
+          8.58,
+          0.4
+        ],
+        [
+          11.55,
+          0.4
+        ],
+        [
+          15.01,
+          0.4
+        ],
+        [
+          15.93,
+          0.4
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 6000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/step-wood.mp3",
+      "raw_name": "steps-on-a-wooden-floor-1-s1515.mp3"
+    },
+    "step-stone": {
+      "source": "step-stone",
+      "clips": [
+        [
+          1.47,
+          0.4
+        ],
+        [
+          9.78,
+          0.4
+        ],
+        [
+          11.18,
+          0.4
+        ],
+        [
+          11.94,
+          0.4
+        ],
+        [
+          15.46,
+          0.4
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 6000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/step-stone.mp3",
+      "raw_name": "step-shoe-on-stone-staircase-s0606.mp3"
+    },
+    "step-leaves": {
+      "source": "step-leaves",
+      "clips": [
+        [
+          0.27,
+          0.4
+        ],
+        [
+          1.87,
+          0.4
+        ],
+        [
+          5.47,
+          0.4
+        ],
+        [
+          15.29,
+          0.4
+        ],
+        [
+          16.65,
+          0.4
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 6000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/step-leaves.mp3",
+      "raw_name": "feet-in-leaves-s0137.mp3"
+    },
+    "hoof": {
+      "source": "hoof",
+      "clips": [
+        [
+          3.5,
+          0.4
+        ],
+        [
+          9.51,
+          0.4
+        ],
+        [
+          10.58,
+          0.4
+        ],
+        [
+          12.62,
+          0.4
+        ],
+        [
+          13.8,
+          0.4
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/hoof.mp3",
+      "raw_name": "horse-walking-on-a-path-s1854.mp3"
+    },
+    "splash-entry": {
+      "source": "splash-entry",
+      "clips": [
+        [
+          0,
+          2
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/splash-entry.mp3",
+      "raw_name": "splash-big-1-s1519.mp3"
+    },
+    "water-hand": {
+      "source": "water-hand",
+      "clips": [
+        [
+          0,
+          0.66
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/water-hand.mp3",
+      "raw_name": "fs-488507.mp3"
+    },
+    "underwater": {
+      "source": "underwater",
+      "clips": [
+        [
+          6.45,
+          2
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/underwater.mp3",
+      "raw_name": "fs-705058.mp3"
+    },
+    "step-sand": {
+      "source": "step-sand",
+      "clips": [
+        [
+          6.37,
+          0.4
+        ],
+        [
+          7.11,
+          0.4
+        ],
+        [
+          8.88,
+          0.4
+        ],
+        [
+          14.01,
+          0.4
+        ],
+        [
+          14.75,
+          0.4
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 6000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/step-sand.mp3",
+      "raw_name": "fs-710859.mp3"
+    },
+    "step-water": {
+      "source": "step-water",
+      "clips": [
+        [
+          2.25,
+          0.4
+        ],
+        [
+          4.04,
+          0.4
+        ],
+        [
+          7.29,
+          0.4
+        ],
+        [
+          11.08,
+          0.4
+        ],
+        [
+          12.57,
+          0.4
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 6000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/step-water.mp3",
+      "raw_name": "fs-777609.mp3"
+    },
+    "fist-light": {
+      "source": "fist-light",
+      "clips": [
+        [
+          0,
+          0.888
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/fist-light.mp3",
+      "raw_name": "punch-5-s2460.mp3"
+    },
+    "fist-heavy": {
+      "source": "fist-heavy",
+      "clips": [
+        [
+          0,
+          0.936
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/fist-heavy.mp3",
+      "raw_name": "punch-6-s2461.mp3"
+    },
+    "fist-variants": {
+      "source": "fist-variants",
+      "clips": [
+        [
+          3.2,
+          0.5
+        ],
+        [
+          5.27,
+          0.5
+        ],
+        [
+          6.37,
+          0.5
+        ],
+        [
+          7.4,
+          0.5
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/fist-variants.mp3",
+      "raw_name": "punches-s0444.mp3"
+    },
+    "metal": {
+      "source": "metal",
+      "clips": [
+        [
+          0,
+          1.045
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/metal.mp3",
+      "raw_name": "sword-s0129.mp3"
+    },
+    "blade": {
+      "source": "blade",
+      "clips": [
+        [
+          0,
+          0.836
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/blade.mp3",
+      "raw_name": "sword-that-cuts-s0127.mp3"
+    },
+    "swish": {
+      "source": "swish",
+      "clips": [
+        [
+          0,
+          0.522
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/swish.mp3",
+      "raw_name": "sword-through-the-air-s0128.mp3"
+    },
+    "wood-tap": {
+      "source": "wood-tap",
+      "clips": [
+        [
+          0,
+          0.318
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/wood-tap.mp3",
+      "raw_name": "gavel-1-blow-s1588.mp3"
+    },
+    "wood-break": {
+      "source": "wood-break",
+      "clips": [
+        [
+          0.21,
+          0.5
+        ],
+        [
+          1.09,
+          0.5
+        ],
+        [
+          1.94,
+          0.5
+        ],
+        [
+          3.7,
+          0.5
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/wood-break.mp3",
+      "raw_name": "broken-twigs-1-s1299.mp3"
+    },
+    "hammer": {
+      "source": "hammer",
+      "clips": [
+        [
+          5.21,
+          0.5
+        ],
+        [
+          6.46,
+          0.5
+        ],
+        [
+          7.12,
+          0.5
+        ],
+        [
+          9.04,
+          0.5
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/hammer.mp3",
+      "raw_name": "nail-and-hammer-1-s0005.mp3"
+    },
+    "clay-break": {
+      "source": "clay-break",
+      "clips": [
+        [
+          0,
+          1.739
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/clay-break.mp3",
+      "raw_name": "broken-plate-1-s1643.mp3"
+    },
+    "clay-tap": {
+      "source": "clay-tap",
+      "clips": [
+        [
+          0,
+          2.038
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/clay-tap.mp3",
+      "raw_name": "cup-on-a-table-s0627.mp3"
+    },
+    "stone-impact": {
+      "source": "stone-impact",
+      "clips": [
+        [
+          1.68,
+          0.5
+        ],
+        [
+          11.66,
+          0.5
+        ],
+        [
+          13.2,
+          0.5
+        ],
+        [
+          16.52,
+          0.5
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/stone-impact.mp3",
+      "raw_name": "fall-of-stone-s1022.mp3"
+    },
+    "page": {
+      "source": "page",
+      "clips": [
+        [
+          0,
+          0.627
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/page.mp3",
+      "raw_name": "turned-page-s0164.mp3"
+    },
+    "cricket": {
+      "source": "cricket",
+      "clips": [
+        [
+          9.21,
+          2
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/cricket.mp3",
+      "raw_name": "field-cricket-s1020.mp3"
+    },
+    "insect-buzz": {
+      "source": "insect-buzz",
+      "clips": [
+        [
+          1.52,
+          2
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/insect-buzz.mp3",
+      "raw_name": "bumblebee-1-s1000.mp3"
+    },
+    "stream": {
+      "source": "stream",
+      "clips": [
+        [
+          66.28,
+          8
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/stream.mp3",
+      "raw_name": "small-stream-4-s1354.mp3"
+    },
+    "pig": {
+      "source": "pig",
+      "clips": [
+        [
+          0,
+          0.36
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/pig.mp3",
+      "raw_name": "Mudchute_pig_1.ogg"
+    },
+    "wolf": {
+      "source": "wolf",
+      "clips": [
+        [
+          0,
+          8
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/wolf.mp3",
+      "raw_name": "Wolf_howls.ogg"
+    },
+    "dove": {
+      "source": "dove",
+      "clips": [
+        [
+          3.23,
+          4
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/dove.mp3",
+      "raw_name": "Dove_cooing.ogg"
+    },
+    "shearwater": {
+      "source": "shearwater",
+      "clips": [
+        [
+          2.63,
+          5
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/shearwater.mp3",
+      "raw_name": "Calonectris_borealis_calling_at_night.flac"
+    },
+    "crane": {
+      "source": "crane",
+      "clips": [
+        [
+          3.99,
+          4
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/crane.mp3",
+      "raw_name": "Grus_grus_Common_Crane_XC594758.mp3"
+    },
+    "reedhen": {
+      "source": "reedhen",
+      "clips": [
+        [
+          9.95,
+          3
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/reedhen.mp3",
+      "raw_name": "Porphyrio_porphyrio_Western_Swamphen_XC574903.mp3"
+    },
+    "owl": {
+      "source": "owl",
+      "clips": [
+        [
+          0.99,
+          4
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/owl.mp3",
+      "raw_name": "Bubo_bubo_Eurasian_Eagle_Owl_XC461330.mp3"
+    },
+    "eagle": {
+      "source": "eagle",
+      "clips": [
+        [
+          11.84,
+          3
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/eagle.mp3",
+      "raw_name": "Golden_Eagle_Aquila_chrysaetos_W1CDR0001387_BD6_.ogg"
+    },
+    "deer": {
+      "source": "deer",
+      "clips": [
+        [
+          33.23,
+          4
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/deer.mp3",
+      "raw_name": "Red_Deer_Cervus_elaphus_W1CDR0001424_BD3_.ogg"
+    },
+    "lynx": {
+      "source": "lynx",
+      "clips": [
+        [
+          0,
+          2.406
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/lynx.mp3",
+      "raw_name": "fs-844316.mp3"
+    },
+    "rooster": {
+      "source": "rooster",
+      "clips": [
+        [
+          0,
+          2.25
+        ]
+      ],
+      "highpass_hz": 55,
+      "lowpass_hz": 11000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/rooster.mp3",
+      "raw_name": "rooster.mp3"
+    }
+  },
+  "cues": {
+    "horse": [
+      "horse"
+    ],
+    "horseBreath": [
+      "horse-breath"
+    ],
+    "goat": [
+      "goat"
+    ],
+    "goatFret": [
+      "goat"
+    ],
+    "goatCalm": [
+      "goat"
+    ],
+    "hen": [
+      "hen"
+    ],
+    "donkey": [
+      "donkey"
+    ],
+    "cat": [
+      "cat"
+    ],
+    "dog": [
+      "dog"
+    ],
+    "pig": [
+      "pig"
+    ],
+    "wolf": [
+      "wolf"
+    ],
+    "dove": [
+      "dove"
+    ],
+    "shearwater": [
+      "shearwater"
+    ],
+    "crane": [
+      "crane"
+    ],
+    "reedhen": [
+      "reedhen"
+    ],
+    "owl": [
+      "owl"
+    ],
+    "eagle": [
+      "eagle"
+    ],
+    "deer": [
+      "deer"
+    ],
+    "lynx": [
+      "lynx"
+    ],
+    "cattle": [
+      "cattle"
+    ],
+    "rabbitMove": [
+      "rabbit-move"
+    ],
+    "ratFeed": [
+      "rat-feed"
+    ],
+    "stepGrass": [
+      "step-grass"
+    ],
+    "stepGrassRun": [
+      "step-grass-run"
+    ],
+    "stepGravel": [
+      "step-gravel"
+    ],
+    "stepWood": [
+      "step-wood"
+    ],
+    "stepStone": [
+      "step-stone"
+    ],
+    "stepMud": [
+      "step-mud"
+    ],
+    "stepLeaves": [
+      "step-leaves"
+    ],
+    "stepSand": [
+      "step-sand"
+    ],
+    "stepWater": [
+      "step-water"
+    ],
+    "stepHoof": [
+      "hoof"
+    ],
+    "swimStroke": [
+      "water-hand"
+    ],
+    "swimEnter": [
+      "splash-entry"
+    ],
+    "swimDuck": [
+      "underwater"
+    ],
+    "swimBubble": [
+      "underwater"
+    ],
+    "swimHaul": [
+      "water-hand"
+    ],
+    "hitFist": [
+      "fist-light",
+      "fist-variants"
+    ],
+    "hitFistHeavy": [
+      "fist-heavy"
+    ],
+    "block": [
+      "fist-variants"
+    ],
+    "hitBlade": [
+      "blade"
+    ],
+    "hitKnife": [
+      "blade"
+    ],
+    "hitAxe": [
+      "fist-heavy"
+    ],
+    "swingWeapon": [
+      "swish"
+    ],
+    "parry": [
+      "metal"
+    ],
+    "hitMetal": [
+      "metal"
+    ],
+    "hitWood": [
+      "wood-tap"
+    ],
+    "hitLog": [
+      "wood-tap"
+    ],
+    "hitStool": [
+      "wood-tap"
+    ],
+    "hitClay": [
+      "clay-tap"
+    ],
+    "breakClay": [
+      "clay-break"
+    ],
+    "breakWood": [
+      "wood-break"
+    ],
+    "hitStone": [
+      "stone-impact"
+    ],
+    "woodWork": [
+      "hammer"
+    ],
+    "twig": [
+      "wood-break"
+    ],
+    "page": [
+      "page"
+    ],
+    "cricket": [
+      "cricket"
+    ],
+    "insectBuzz": [
+      "insect-buzz"
+    ],
+    "stream": [
+      "stream"
+    ],
+    "uiFocus": [
+      "page"
+    ],
+    "uiSelect": [
+      "wood-tap"
+    ],
+    "rooster": [
+      "rooster"
+    ]
+  }
+}

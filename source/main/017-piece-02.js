@@ -186,7 +186,8 @@ if(window.HearthScore){
     const trees=[];let sacred=false;
     if(!IN.on)for(const tree of treeCanopies){const d=Math.hypot(tree.x-P.x,tree.z-P.z);if(d<15){trees.push(tree);if(tree.sacred81)sacred=true;if(trees.length>=6)break;}}
     let animal=null,best=23;
-    if(!IN.on&&!bmOn)for(const e of ents){if(e.dead||e.hidden||!['goat72','horse','deer'].includes(e.type))continue;const d=Math.hypot(e.x-P.x,e.z-P.z);if(d<best){best=d;animal=e;}}
+    if(!IN.on&&!bmOn)for(const e of ents){if(e.dead||e.hidden||!animalSound112(e))continue;const d=Math.hypot(e.x-P.x,e.z-P.z);if(d<best){best=d;animal=e;}}
+    if(!IN.on&&!bmOn&&typeof STRAY107!=='undefined')for(const e of STRAY107.list){if(e.hp<=0||['sleep','loaf','sprawl'].includes(e.st))continue;const d=Math.hypot(e.x-P.x,e.z-P.z);if(d<best){best=d;animal=e;}}
     surroundings={forest:sacred||trees.length>=3,shore:(SND.near.water||0)>.2&&P.y<SEA+5,animal,trees};
   }
   function dangerNow(){return COMBAT66.active||PALE.raidOn||LAW.st==='wanted'||ents.some(e=>e.type==='husk'&&!e.dead&&!e.hidden&&(e.sm==='attack'||e.prov>0)&&Math.hypot(e.x-P.x,e.z-P.z)<12);}
@@ -224,7 +225,8 @@ if(window.HearthScore){
       islandEngine.update({enabled:!!(running&&S.volume>0&&!document.hidden&&(!paused||bmOn||cinematic||now<storyTailUntil)),
         nature:S.soundscape!==false&&(!paused||bmOn||cinematic),pale:S.paleVoices!==false&&(!paused||cinematic),story:S.storyAudio!==false,
         natureLevel:S.natureLevel*(ducked?live106.natureDuck:1),paleLevel:S.paleLevel,storyLevel:S.storyLevel,inside:IN.on,zone:live106.zone,site:live106.site?live106.site.id:null/* v110 mantecas: local site beds */,phase:live106.phase,night106:live106.night?Math.max(.15,live106.tension):0,hush:live106.hush,sea:live106.sea,underwater:P.headWater,overhead:bmOn,daylight:skyDay(),hour:gameHour(),rain:WX.r,water:SND.near.water,shore:surroundings.shore,forest:surroundings.forest,threat:urgent,authoredFilm:film.active&&film.name==='cin-01-wagons',worldGain:film.active&&film.name==='cin-01-wagons'?0:1,
-        animal:a?{kind:a.type==='goat72'?'goat':a.type,...position(a)}:null});
+        animal:a?{kind:animalSound112(a),...position(a)}:null});
+      SND.recordedWater=islandEngine.covers('stream')||islandEngine.covers('shoreWash');
     }
   }
   const alias106={return:'selaVoice',tapping:'knock'}; // older story code still asks for the pre-C-6 names
@@ -348,7 +350,7 @@ const EV106={hit:'combat:hit',grab:'combat:grab',guard:'combat:guard',ko:'combat
   nightStart:'night:start',knock:'night:knock',voice:'night:voice',choice:'night:choice',bar:'door:bar',lamp:'lamp:light',gutter:'lamp:gutter',breach:'night:breach',nightEnd:'night:end',
   phase:'time:phase',place:'place:enter',beat:'cine:beat',down:'combat:down',parry:'combat:parry',dodge:'combat:dodge'};
 const MUSIC106={brawl:'brawl',brawlPeak:'brawlPeak',brawlEnd:'brawlEnd',storyFight:'storyFight',nightFall:'nightFall',firstKnock:'firstKnock',knockerVisit:'knockerVisit',dawn:'dawn'};
-const HIT106={fist:'hitFist',fists:'hitFist',stool:'hitStool',jar:'hitJar',log:'hitLog',blade:'hitBlade',knife:'hitBlade',dagger:'hitBlade',sword:'hitBlade',axe:'hitBlade',heavy:'hitLog',club:'hitLog',blunt:'hitLog',staff:'hitStool',stone:'hitJar',throw:'bodyDown'}; // Originals: staff is wood on wood, a thrown stone cracks like clay, a throw lands as a body
+const HIT106={fist:'hitFist',fists:'hitFist',stool:'hitStool',jar:'hitJar',log:'hitLog',blade:'hitBlade',knife:'hitBlade',dagger:'hitBlade',sword:'hitBlade',axe:'hitBlade',heavy:'hitLog',club:'hitLog',blunt:'hitLog',staff:'hitStool',stone:'hitStone',throw:'bodyDown'}; // Contact follows the named material: timber, stone, or a body landing.
 /* ---- Opening reels and staged moments: sounds placed on each shot by tag. Times are anchors, never seconds, so they
    follow Claude A's timings: 'cut' (shot starts), 'cap'/'cap2' (a caption appears, read from the caption itself),
    a fraction 0-1 of the shot, 'end' (the fade begins), or 'beat:<name>' (a cine:beat event). 'accent' puts one note
@@ -420,7 +422,7 @@ on(EV106.hit,d=>{marks();const pos=spot(d),item=itemOf(d.item||d.weapon),heavy=!
   if(d.dodged)return;
   if(d.parried){snd('parry',pos,{cooldown:.15,key:'parry106'});} // shares a key with combat:parry so one parry sounds once
   else if(d.blocked){fight.blockAt=performance.now();snd('block',pos,{item,cooldown:0});}
-  else{snd(HIT106[item]||'hitFist',pos,{heavy,zone:d.zone,broke:!!d.broke,cooldown:0,level:heavy?1:.85});
+  else{snd(HIT106[item]||'hitFist',pos,{item,heavy,zone:d.zone,broke:!!d.broke,cooldown:0,level:heavy?1:.85});
     if(heavy&&fight.witnesses>=2&&now()>fight.gaspAt){fight.gaspAt=now()+4;snd('crowdGasp',pos,{level:.45,cooldown:0});}
     fight.struck=true;} // the first real blow brings the drums in (brawl)
   fightOn(d,false);note('hit',{item,heavy,blocked:!!d.blocked,parried:!!d.parried});},'hit');

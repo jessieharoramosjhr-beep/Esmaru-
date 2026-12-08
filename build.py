@@ -62,3 +62,9 @@ print(f'Built game/hollow-hearth.js from {len(parts)} files in source/main/.')
 # 3. Copy the standalone modules.
 for module in (B / 'source').glob('*.js'):
     shutil.copy2(module, D / module.name)
+
+# 4. Keep the readable soundscape canonical, just like the main game.
+for module in (B / 'source/soundtrack').glob('*.js'):
+    subprocess.run([e, str(module), '--minify-whitespace', '--legal-comments=none',
+                    '--charset=utf8', '--log-level=error',
+                    '--outfile=' + str(D / 'soundtrack' / module.name)], check=True)
