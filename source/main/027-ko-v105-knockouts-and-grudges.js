@@ -530,7 +530,7 @@ HH.on('openWorlds:after',function(){const p=scr.querySelector('.panel');if(!p)re
 const darkAPI107={
  state:()=>DP107?.snapshot()||null,
  setIntent:value=>dpReady107()&&DP107.intent(value),
- prepareDoor:door=>dpReady107()?DP107.prepare(door,JSON.parse(JSON.stringify(worldSnapshot63()))):null,
+ prepareDoor:door=>dpReady107()?DP107.prepare(door,worldSnapshot63()):null, /* v1.12.5 claudeA: the engine deep-copies the snapshot itself; a second full copy here doubled the memory spike at a killing */
  cross:(ticket,evidence)=>{if(!dpReady107()||!campaignOn70())return{ok:false,reason:'not-campaign'};const result=DP107.cross(ticket,evidence,dayCount);if(result.ok)HH.run('darkPath:cross',result);return result},
  /* v112 claudeA: a new story begun directly on the Dark Path (TEAM-PLAN §2/§3) */
  begin:()=>{if(!dpReady107()||!campaignOn70())return{ok:false,reason:'not-campaign'};const result=DP107.begin(dayCount);if(result.ok)HH.run('darkPath:cross',result);return result},
