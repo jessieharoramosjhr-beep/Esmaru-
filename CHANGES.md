@@ -1,3 +1,11 @@
+# 1.12.3 — The Heir’s Time after First Light (build `esmaru-1.12.3-202612081559`)
+
+- **The Heir’s Time can follow First Light.** Starting The Heir’s Time now asks first which story came before. The Dark Path start is unchanged. After First Light, you choose what became of the terms with the Keilan (they held, or they wore thin), what was spoken in the town, and who the heir is. The founder’s first chapters are set as lived (the landing, first contact, the first account and the place at the fire), the founder dies of the coast fever, and First Light’s own handover runs: eighteen years, the ships, the burials, and you play as the child. The years panel tells what the terms and the tongues came to, and how the Keilan regard you follows from it.
+- The years panel names the child who was still at the breast, instead of always saying “his daughter”.
+- Building in an heir’s world no longer brings the First Light “unasked ground” scene meant for the first days.
+- Save points and world saves made in The Heir’s Time are named “The Heir’s Time”, whichever story came before.
+- **Installed copies update:** the cache name is `esmaru-v1.12.3-202612081559`.
+
 # 1.12.2 — Crews that build, First Light that remembers, save points (build `esmaru-1.12.2-202612081535`)
 
 - **Crews build.** A hired crew now really builds, at normal time and through the night, until the building is finished. Villagers who have to walk a long way to a site no longer give up when the path is long: they walk it in stages. Villagers busy with the story (the landing company, a guide or a scout) are not hired away from it.

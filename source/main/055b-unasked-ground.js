@@ -9,7 +9,7 @@
  'use strict';
  const fresh=()=>({v:1,seen:[],sites:{},pause:{},refuse:false,amends:false,water:null,waterDay:0,waterBy:''});
  let G=fresh(),init=true,scan=0;
- const fl=()=>{try{return running&&!isCreative()&&!!HH.shore18&&HH.shore18.active()}catch(_){return false}};
+ const fl=()=>{try{return running&&!isCreative()&&!!HH.shore18&&HH.shore18.active()&&(FAM.gen||1)<2&&!(P118.hr3s&&P118.hr3s.past)}catch(_){return false}};
  const early=()=>{try{return HH.shore18.early()}catch(_){return false}};
  const housingIdle=()=>{try{return HH.housing17.model().state().stage==='idle'}catch(_){return true}};
  const approached=()=>{try{return !!HH.contact18.state().approached}catch(_){return false}};
