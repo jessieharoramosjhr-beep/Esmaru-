@@ -47,9 +47,13 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const before = await G('net.segs.length');
     await skip(); if (await G('inMenu')) { await skip(); await page.waitForTimeout(800); }   /* a tour card that popped up mid-walk */
     console.log('before finishing', JSON.stringify(await G('({ walk: !!BB113.walk, inMenu, paused })')));
+    /* what the finish will see: the pieces and each one's check, and every message the game shows */
+    console.log('pieces', JSON.stringify(await G(`(() => { if (!BB113.walk) return 'no walk'; const pcs = bbRoadPieces113(BB113.walk);
+      return pcs.map(q => { const ck = roadCheck(q[0], q[1], q[2], BB113.walk.type); return { a: q[0].map(v => +v.toFixed(1)), b: q[2].map(v => +v.toFixed(1)), cost: ck.cost, rule: ck.rule || '', lots: ck.lots || 0 }; }); })()`)));
+    await G(`(() => { window.__tl = []; const o = toast; toast = function () { window.__tl.push([...arguments].slice(0, 2).join(': ')); return o.apply(this, arguments); }; })()`);
     await press(3);                                                          /* Y: finish */
     await page.waitForTimeout(1500);
-    const after = await G('net.segs.length'); console.log('segments', before, '->', after, 'toast:', JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('.toast, #toasts > *')].map(t => t.innerText).join(' | ').slice(0, 200))));
+    const after = await G('net.segs.length'); console.log('segments', before, '->', after, 'walk now', await G('!!BB113.walk'), 'messages:', JSON.stringify(await page.evaluate(() => window.__tl || [])));
     if (after <= before) fails.push('Y did not lay the extension (' + before + ' -> ' + after + ')');
   }
   /* the join where the extension leaves the old path: the two tangents should run on, not kink */
@@ -67,7 +71,15 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   if (!st.finite) fails.push('the road mesh has bad numbers');
   if (st.nodes3 && st.patches < st.nodes3) fails.push('a junction got no join');
   /* pictures: from above the T and the bend, and along the extension */
-  for (const [k, x, z, yaw, pitch, up] of [['1-junction', X - 3, Z + 7, Math.PI, -.75, 5], ['2-bend', X + 6, Z - 1, Math.PI * .75, -.7, 5], ['3-extension', X - 2, Z + 4, -Math.PI * .6, -.55, 4], ['4-lane', X - 13, Z + 4, -Math.PI / 2, -.7, 4]]) {
+  /* aim at the real junction and the real extension, looking down on them from high enough to clear the trees */
+  const aim = await G(`(() => { const deg = new Map(); for (const g of net.segs) for (const id of [g.a, g.b]) deg.set(id, (deg.get(id) || 0) + 1);
+    const j = net.nodes.find(n => (deg.get(n.id) || 0) >= 3), e = net.segs[net.segs.length - 1], ee = e && segEnds(e);
+    return { j: j ? [j.x, j.z] : null, e: ee ? [(ee[0][0] + ee[2][0]) / 2, (ee[0][1] + ee[2][1]) / 2] : null }; })()`);
+  console.log('aim', JSON.stringify(aim));
+  const views = [['2-bend', X + 6, Z - 1, Math.PI * .75, -.7, 5], ['4-lane', X - 13, Z + 4, -Math.PI / 2, -.7, 4]];
+  if (aim.j) views.unshift(['1-junction', aim.j[0] - .5, aim.j[1] - .5, Math.PI, -1.35, 11]);
+  if (aim.e) views.push(['3-extension', aim.e[0] - .5, aim.e[1] - .5, Math.PI, -1.35, 11]);
+  for (const [k, x, z, yaw, pitch, up] of views) {
     await G(`(() => { P.x = ${x} + .5; P.z = ${z} + .5; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + ${up}; P.vx = P.vy = P.vz = 0; P.flying = true; P.yaw = ${yaw}; P.pitch = ${pitch}; })()`);
     await page.waitForTimeout(2500); await skip(); if (await G('inMenu')) { await press(1); await page.waitForTimeout(600); } await shot(k); }
   const fin = await page.evaluate(() => { let log = []; try { log = JSON.parse(localStorage.getItem('hh_errors') || '[]'); } catch (_) { } return log.map(e => e.m + ' @ ' + e.w).slice(-6); });

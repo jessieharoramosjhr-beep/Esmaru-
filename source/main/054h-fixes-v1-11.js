@@ -105,7 +105,7 @@ function stwScan111() {
   for (const [i0] of cand) { if (done.has(i0)) continue; const cells = [], q = [i0]; done.add(i0);
     while (q.length) { const i = q.pop(); cells.push(i); const [x, y, z] = idxXYZ(i);
       for (let dy = -1; dy <= 1; dy++) for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) { const X = x + dx, Y = y + dy, Z = z + dz; if (!inB(X, Y, Z)) continue; const j = IDX(X, Y, Z); if (cand.has(j) && !done.has(j)) { done.add(j); q.push(j); } } }
-    if (cells.length < 3) continue;
+    /* every group, even a lone fallen stone: a group left out would stay a raw cube */
     let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const i of cells) { const [x, , z] = idxXYZ(i); x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
     const lg = logs.find(L => (L[0] === 'wall' || L[0] === 'terrace') && L[1] >= x0 - 1 && L[1] <= x1 + 1 && L[2] >= z0 - 1 && L[2] <= z1 + 1);
     feats.push({ id: feats.length, kind: lg ? lg[0] : 'ruin', cells, blocks: cells.map(i => cand.get(i)), box: [x0, z0, x1, z1], seed: (cells[0] * 2654435761) >>> 0 }); }
@@ -137,12 +137,15 @@ function stwMesh111(F) {
   const add = (p, v, k) => [p[0] + v[0] * k, p[1] + v[1] * k, p[2] + v[2] * k];
   const pick = shade => { const c = STW_COL111[Math.floor(R() * STW_COL111.length)], k = (.86 + R() * .26) * shade; const l = R() < .12 ? [.06, .07, .02] : [0, 0, 0]; return [Math.min(1, c[0] * k + l[0]), Math.min(1, c[1] * k + l[1]), Math.min(1, c[2] * k)]; };
   /* one stone: o = lower-left on the face plane, u along, v up, n out */
-  const stone = (o, u, v, n, w, h, col, bat) => { const g = .03, p = .02 + R() * .1 + (bat || 0), dp = .2, j = () => (R() - .5) * .07;
+  const stone = (o, u, v, n, w, h, col, bat, sides) => { const g = .03, p = .02 + R() * .1 + (bat || 0), dp = .2, j = () => (R() - .5) * .07;
     const c = [[g + j(), g + j()], [w - g + j(), g + j()], [w - g + j(), h - g + j()], [g + j(), h - g + j()]].map(([a, b]) => add(add(add(o, u, a), v, b), n, p + (R() - .5) * .03));
     const bk = c.map(q => add(q, n, -(p + dp))), m = add(add(add(o, u, w / 2), v, h / 2), n, p + .03 + R() * .03);
     for (let k = 0; k < 4; k++) tri(c[k], c[(k + 1) % 4], m, col, n);
     /* only the top edge, where the light catches it: the other sides sit in the dark joints and cost a phone more than they show */
     quad(c[2], c[3], bk[3], bk[2], [col[0] * .9, col[1] * .9, col[2] * .9], v);
+    /* at a corner or a broken end the side shows edge-on: close it, or the joints read as a saw-tooth */
+    if (sides & 1) quad(c[3], c[0], bk[0], bk[3], [col[0] * .78, col[1] * .78, col[2] * .78], [-u[0], -u[1], -u[2]]);
+    if (sides & 2) quad(c[1], c[2], bk[2], bk[1], [col[0] * .78, col[1] * .78, col[2] * .78], u);
     STW111.stones++; };
   /* a loose stone on the ground or on a wall top: a squat, jittered box */
   /* a loose or capping stone: a rounded boulder, eight sides, a shoulder ring and a flattened crown, never a point */
@@ -153,7 +156,19 @@ function stwMesh111(F) {
     STW111.stones++; };
   const tuft = (x, y, z, s) => { const c = R() < .5 ? [.36, .42, .18] : [.45, .44, .22]; for (let k = 0; k < 3; k++) { const a = R() * 6.28, dx = Math.cos(a) * .12 * s, dz = Math.sin(a) * .12 * s; tri([x - dz, y, z + dx], [x + dz, y, z - dx], [x + dx * 1.6 + (R() - .5) * .1, y + (.25 + R() * .2) * s, z + dz * 1.6], c, [dx, .2, dz], -1); } };
   const groundAt = (vx, vz, fb) => { try { return naturalCornerY(vx, vz, fb); } catch (_) { return fb; } };
-  const ruin = F.kind === 'ruin';
+  const ruin = F.kind === 'ruin', isT = F.kind === 'terrace', ph = R() * 6.28;
+  /* the outline, so a wall never reads as a box: the free ends of a run step down (a lone pillar becomes a cairn) and the
+     whole top wanders a little, by world position, so the two faces of a wall and its top all agree */
+  const colTop = new Map(); for (const i of F.cells) { const [x, y, z] = idxXYZ(i), k = x + ',' + z; colTop.set(k, Math.max(colTop.get(k) ?? -1, y)); }
+  const ends = new Map(), ch_ = (x, z) => colTop.has(x + ',' + z);
+  for (const k of colTop.keys()) { const [x, z] = k.split(',').map(Number), xm = !ch_(x - 1, z), xp = !ch_(x + 1, z), zm = !ch_(x, z - 1), zp = !ch_(x, z + 1);
+    ends.set(k, (xm && zm && zp ? 1 : 0) | (xp && zm && zp ? 2 : 0) | (zm && xm && xp ? 4 : 0) | (zp && xm && xp ? 8 : 0) | (xm && zm ? 16 : 0) | (xp && zm ? 32 : 0) | (xm && zp ? 64 : 0) | (xp && zp ? 128 : 0)); }
+  const sm = t => t * t * (3 - 2 * t), tp = d => .45 * (1 - sm(Math.min(1, Math.max(0, d) / .6)));
+  const drop = (cx, cz, lx, lz) => { const e = ends.get(cx + ',' + cz) || 0; let d = 0; if (e & 1) d += tp(lx); if (e & 2) d += tp(1 - lx); if (e & 4) d += tp(lz); if (e & 8) d += tp(1 - lz);
+    /* outer corners round off */
+    const cr = (px, pz) => .3 * (1 - sm(Math.min(1, Math.hypot(lx - px, lz - pz) / .75))); if (e & 16) d += cr(0, 0); if (e & 32) d += cr(1, 0); if (e & 64) d += cr(0, 1); if (e & 128) d += cr(1, 1);
+    const wx = cx + lx, wz = cz + lz; return Math.min(.62, d) + (isT ? .025 : .08) * (.5 + .5 * Math.sin(wx * 2.1 + wz * 1.3 + ph) * Math.cos(wx * .9 - wz * 2.4 + ph * .7)); };
+  const bulge = (wx, wz) => .045 * (1 + Math.sin(wx * 1.7 + wz * 1.1 + ph * 1.3));
   /* faces: gather every open side of every cell, by plane */
   const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]], planes = new Map();
   for (const i of F.cells) { const [x, y, z] = idxXYZ(i);
@@ -167,25 +182,31 @@ function stwMesh111(F) {
     const as = [...P.cols.keys()].sort((a, b) => a - b); let lo = 1e9, hi = -1e9;
     for (const a of as) { const C = P.cols.get(a); if (C.foot < 1e9) C.lo = Math.min(C.lo, C.foot); const cx = nx ? (nx > 0 ? P.pc - 1 : P.pc) : a, cz = nx ? a : (nz > 0 ? P.pc - 1 : P.pc); C.top = C.hi - (cut.get(cx + ',' + cz) || 0); lo = Math.min(lo, C.lo); hi = Math.max(hi, C.top); }
     const at = (a, y) => nx ? [P.pc, y, a] : [a, y, P.pc];
-    /* dark joints behind the stones */
-    for (const a of as) { const C = P.cols.get(a); quad(at(a, C.lo), add(at(a, C.lo), u, 1), add(at(a, C.top), u, 1), at(a, C.top), [.15, .13, .11], n); }
+    const topAt = q => { const a = Math.floor(q), C = P.cols.get(a); if (!C) return -1e9; const f = q - a, cx = nx ? (nx > 0 ? P.pc - 1 : P.pc) : a, cz = nx ? a : (nz > 0 ? P.pc - 1 : P.pc);
+      return Math.max(C.lo + .2, C.top - drop(cx, cz, nx ? (nx > 0 ? 1 : 0) : f, nx ? f : (nz > 0 ? 1 : 0))); };
+    /* dark joints behind the stones, following the ragged top */
+    for (const a of as) { const C = P.cols.get(a); for (let s4 = 0; s4 < 4; s4++) { const q0 = a + s4 / 4, q1 = a + (s4 + 1) / 4;
+      quad(at(q0, C.lo), at(q1, C.lo), at(q1, topAt(q1 - .001)), at(q0, topAt(q0 + .001)), [.15, .13, .11], n); } }
     /* courses that run across the cells */
     let y = lo, row = 0; while (y < hi - .05) { const ch = Math.min(hi - y, .2 + R() * .15), mid = y + ch / 2;
       let a = as[0] - (row % 2 ? .35 : 0) + (R() * .2);
-      const inCol = q => { const C = P.cols.get(Math.floor(q)); return C && mid >= C.lo && mid <= C.top; };
+      const inCol = q => { const C = P.cols.get(Math.floor(q)); return C && mid >= C.lo && mid <= topAt(q); };
       while (a < as[as.length - 1] + 1) { let w = .28 + R() * .32; const a0 = Math.max(a, Math.floor(a)); if (!inCol(a0 + .01)) { a = Math.floor(a0) + 1; continue; }
         let a1 = Math.min(a0 + w, as[as.length - 1] + 1); if (!inCol(a1 - .01)) a1 = Math.floor(a0) + 1;
         if (inCol(a1 + .01) && !inCol(a1 + .16)) a1 = Math.floor(a1) + 1; /* no sliver left before a gap */
-        const C0 = P.cols.get(Math.floor(a0)), C1 = P.cols.get(Math.floor(a1 - .01)) || C0, top = Math.min(C0.top, C1.top), y1 = Math.min(y + ch, top);
-        if (y1 - y > .06 && a1 - a0 > .08) stone(at(a0, y), u, v, n, a1 - a0, y1 - y, pick(mid < lo + .6 ? .82 : 1), .16 * Math.max(0, 1 - (mid - lo) / Math.max(.8, hi - lo)));
+        const top = Math.min(topAt(a0 + .01), topAt((a0 + a1) / 2), topAt(a1 - .01)), y1 = Math.min(y + ch, top), wp = at((a0 + a1) / 2, 0);
+        const sides = (!inCol(a0 - .05) ? 1 : 0) | (!inCol(a1 + .05) ? 2 : 0);
+        if (y1 - y > .06 && a1 - a0 > .08) stone(at(a0, y), u, v, n, a1 - a0, y1 - y, pick(mid < lo + .6 ? .82 : 1), .16 * Math.max(0, 1 - (mid - lo) / Math.max(.8, hi - lo)) + bulge(wp[0], wp[2]), sides);
         a = Math.max(a1, a0 + .05); }
       y += ch; row++; }
   }
   /* tops */
   for (const i of F.cells) { const [x, y, z] = idxXYZ(i); if (has(x, y + 1, z) || !open(x, y + 1, z)) continue; const t = y + 1 - (cut.get(x + ',' + z) || 0);
-    quad([x, t, z], [x + 1, t, z], [x + 1, t, z + 1], [x, t, z + 1], [.2, .18, .15], [0, 1, 0]);
-    if (F.kind === 'terrace') { for (let k = 0; k < 2; k++) for (let m = 0; m < 2; m++) { const c = pick(1.05); stone([x + k * .5, t, z + m * .5 + .5], [1, 0, 0], [0, 0, -1], [0, 1, 0], .5, .5, c); } }
-    else { const nC = ruin ? 1 + Math.floor(R() * 3) : 3; for (let k = 0; k < nC; k++) lump(x + .2 + R() * .6, t - .02, z + .2 + R() * .6, .16 + R() * .14, pick(1), ruin); }
+    const ht = (lx, lz) => t - drop(x, z, lx, lz) - .01, tc = pick(.66);
+    for (let gi = 0; gi < 3; gi++) for (let gj = 0; gj < 3; gj++) { const a = gi / 3, b = (gi + 1) / 3, c = gj / 3, d = (gj + 1) / 3;
+      quad([x + a, ht(a, c), z + c], [x + b, ht(b, c), z + c], [x + b, ht(b, d), z + d], [x + a, ht(a, d), z + d], tc, [0, 1, 0]); }
+    if (isT) { for (let k = 0; k < 2; k++) for (let m = 0; m < 2; m++) { const c = pick(1.05), h0 = ht(k * .5 + .25, m * .5 + .25) + .01; stone([x + k * .5, h0, z + m * .5 + .5], [1, 0, 0], [0, 0, -1], [0, 1, 0], .5, .5, c); } }
+    else { const nC = ruin ? 2 + Math.floor(R() * 3) : 4; for (let k = 0; k < nC; k++) { const lx = .15 + R() * .7, lz = .15 + R() * .7; lump(x + lx, ht(lx, lz) - .03, z + lz, .17 + R() * .15, pick(1), ruin); } }
     if (R() < (ruin ? .45 : .12)) tuft(x + .2 + R() * .6, t + .05, z + .2 + R() * .6, ruin ? 1.3 : .9); }
   /* fallen stones and tufts at the foot */
   for (const i of F.cells) { const [x, y, z] = idxXYZ(i); if (has(x, y - 1, z)) continue;
@@ -198,7 +219,7 @@ function stwMesh111(F) {
 function stwSkins111() {
   const out = [], cs = new Set(); STW111.cellSet = cs; if (!STW111.feats.length || (typeof S !== 'undefined' && S.story === false)) return out;
   for (const F of STW111.feats) { let n = 0; const live = []; for (let k = 0; k < F.cells.length; k++) if (world[F.cells[k]] === F.blocks[k]) { live.push(F.cells[k]); n++; }
-    if (n < 2) continue; const sig = 'stw111:' + F.id + ':' + n + ':' + (live.length ? live[live.length - 1] : 0);
+    if (n < 1) continue; const sig = 'stw111:' + F.id + ':' + n + ':' + (live.length ? live[live.length - 1] : 0);
     if (F.msig !== sig) { const G = { ...F, cells: live }; try { STW111.stones = 0; F.mesh = stwMesh111(G); F.msig = sig; F.live = live; STW111.built++; } catch (err) { fixErr111('stone mesh', err); continue; } }
     for (const c of F.live) cs.add(c);
     const [x0, z0, x1, z1] = F.box; out.push({ sig, lot: { id: 111000 + F.id, x: x0 - 2, z: z0 - 2, W: x1 - x0 + 5, D: z1 - z0 + 5, rot: 0, y: 0, state: 'done', stone111: F, islSig81: sig }, st: null, d: null, cells: F.live }); }
@@ -310,15 +331,19 @@ try { const old = HH.routes1208.roads; HH.routes1208.roads = function () { try {
    left as walked (the player meant a corner) and gets the rounded elbow above. */
 function endTangent111(p) { const n = nodeNear(p, .08); if (!n) return null; const segs = net.segs.filter(s => (s.a === n.id || s.b === n.id) && RT[s.t] && !RT[s.t].wall); if (segs.length !== 1) return null;
   const s = segs[0], d = bezD(...segEnds(s), s.a === n.id ? 0 : 1), L = Math.hypot(d[0], d[1]) || 1; return s.a === n.id ? [-d[0] / L, -d[1] / L] : [d[0] / L, d[1] / L]; }
-function smoothEnds111(out) { if (!Array.isArray(out) || !out.length) return out; const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], cosTo = (t, v) => (t[0] * v[0] + t[1] * v[1]) / (Math.hypot(v[0], v[1]) || 1);
+function smoothEnds111(out, type) { if (!Array.isArray(out) || !out.length) return out; const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], cosTo = (t, v) => (t[0] * v[0] + t[1] * v[1]) / (Math.hypot(v[0], v[1]) || 1);
+  /* an eased piece must pass the same check the finish runs, or the whole route is refused ("Road segment too short") */
+  const ok = q => { if (Math.hypot(q[2][0] - q[0][0], q[2][1] - q[0][1]) < 3.2) return false; try { return !roadCheck(q[0], q[1], q[2], type || 1).rule; } catch (_) { return true; } };
+  /* try the split; if a half is too short or too sharp, bend the one piece; if that fails too, keep what was walked */
+  const ease = (i, split, single) => { const a = split(), b = single(); if (a.every(ok)) { res.splice(i, 1, ...a); RJ111.eased = (RJ111.eased || 0) + 1; } else if (ok(b)) { res.splice(i, 1, b); RJ111.eased = (RJ111.eased || 0) + 1; } };
   let res = out.map(q => q.slice());
   { const [A, C, B] = res[0], t = endTangent111(A), Cq = C || mid(A, B), L = Math.hypot(B[0] - A[0], B[1] - A[1]);
-    if (t && L >= 3 && cosTo(t, [Cq[0] - A[0], Cq[1] - A[1]]) > .26) { const k = Math.min(4, .5 * Math.hypot(Cq[0] - A[0], Cq[1] - A[1])), c0 = [A[0] + t[0] * k, A[1] + t[1] * k], M = mid(c0, Cq);
-      res.splice(0, 1, [A, c0, M], [M, Cq, B]); RJ111.eased = (RJ111.eased || 0) + 1; } }
+    if (t && L >= 3 && cosTo(t, [Cq[0] - A[0], Cq[1] - A[1]]) > .26) { const d = Math.hypot(Cq[0] - A[0], Cq[1] - A[1]), k = Math.min(4, .5 * d), c0 = [A[0] + t[0] * k, A[1] + t[1] * k], M = mid(c0, Cq), k1 = Math.min(L * .5, d), c1 = [A[0] + t[0] * k1, A[1] + t[1] * k1];
+      ease(0, () => [[A, c0, M], [M, Cq, B]], () => [A, c1, B]); } }
   { const i = res.length - 1, [A, C, B] = res[i], t = endTangent111(B), Cq = C || mid(A, B), L = Math.hypot(B[0] - A[0], B[1] - A[1]);
-    if (t && L >= 3 && cosTo([-t[0], -t[1]], [B[0] - Cq[0], B[1] - Cq[1]]) > .26) { const k = Math.min(4, .5 * Math.hypot(B[0] - Cq[0], B[1] - Cq[1])), c1 = [B[0] + t[0] * k, B[1] + t[1] * k], M = mid(Cq, c1);
-      res.splice(i, 1, [A, Cq, M], [M, c1, B]); RJ111.eased = (RJ111.eased || 0) + 1; } }
+    if (t && L >= 3 && cosTo([-t[0], -t[1]], [B[0] - Cq[0], B[1] - Cq[1]]) > .26) { const d = Math.hypot(B[0] - Cq[0], B[1] - Cq[1]), k = Math.min(4, .5 * d), c1 = [B[0] + t[0] * k, B[1] + t[1] * k], M = mid(Cq, c1), k1 = Math.min(L * .5, d), c2 = [B[0] + t[0] * k1, B[1] + t[1] * k1];
+      ease(i, () => [[A, Cq, M], [M, c1, B]], () => [A, c2, B]); } }
   return res; }
-{ const old = bbRoadPieces113; bbRoadPieces113 = function () { const out = old.apply(this, arguments); try { return smoothEnds111(out); } catch (err) { fixErr111('route ends', err); return out; } }; }
+{ const old = bbRoadPieces113; bbRoadPieces113 = function (w) { const out = old.apply(this, arguments); try { return smoothEnds111(out, w && w.type); } catch (err) { fixErr111('route ends', err); return out; } }; }
 try { if (typeof window !== 'undefined' && window.__HH_TEST) window.__fix111 = { ev: s => eval(s), get err() { return FIX111.err; }, stone: () => ({ feats: STW111.feats.map(F => ({ kind: F.kind, n: F.cells.length, box: F.box, verts: F.mesh ? F.mesh.length / 10 : 0 })), built: STW111.built, err: FIX111.err }) }; } catch (_) {}
 /* ===================== [FIXES v1.11] END ===================== */
