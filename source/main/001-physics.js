@@ -926,5 +926,5 @@ function tick(dt){
   if(AC&&windG){const n=1-skyDay();windG.gain.value=.03+.03*n}
   if(!SLEEP65.simulating)saveT-=dt;if(saveT<=0&&!SLEEP65.simulating){saveT=25;saveGame(false)}}
 function frame(ts){requestAnimationFrame(frame);if(window.EsmaruPerf131&&!window.EsmaruPerf131.acceptFrame(ts))return;let dt=(ts-last)/1000;last=ts;if(!(dt>0))dt=.016;dt=Math.min(dt,.05);if(VB.hs>0){VB.hs-=dt;dt*=.15}if(VB.slow)dt*=VB.slow;HU.builds=0;if(running&&typeof gate72Tick==='function')gate72Tick(dt);try{if(running&&SLEEP65.phase!=='running'){vibeTick(dt);vigTick()}fpsTick(dt)}catch(err){logErr(err&&err.message,'vibe')}try{padTick(dt)}catch(err){console.warn('pad',err)}
-  if(running){perfTick(dt);if(SLEEP65.phase==='running')sleepFrame65(dt);else if(!paused&&!inMenu)tick(dt);else if(inMenu&&!paused){/* sleeping fade */updateEnts(0)}
+  if(running){perfTick(dt);if(SLEEP65.phase==='running')sleepFrame65(dt);else if(!paused&&!inMenu&&HH.build16&&HH.build16.ff(dt)){/* 1.10.2: eight-hour building shift, fast-forwarded */}else if(!paused&&!inMenu)tick(dt);else if(inMenu&&!paused){/* sleeping fade */updateEnts(0)}
     buildBudget();if(!inMenu)tutTick(dt);enterUI(dt);socTick(dt);roadLabels();feelTick(dt);emoteTick();neighbourTick(dt);if(running&&!inMenu)insideDaily();if(!menuSkip())render()}}
