@@ -97,7 +97,7 @@
       const a = await r.arrayBuffer();
       const buffer = await (window.EsmaruPerf131 ? window.EsmaruPerf131.decodeAudio(a, AC) : new Promise((res, rej) => { try { const p = AC.decodeAudioData(a, res, rej); if (p && p.then) p.then(res, rej); } catch (x) { rej(x); } }));
       BUF[id] = buffer;
-      for (const k of Object.keys(BUF)) if (k !== id && Object.keys(BUF).length > 3) delete BUF[k];
+      for (const k of Object.keys(BUF)) if (k !== id) delete BUF[k]; /* one decoded track at a time: each is many megabytes */
       return buffer;
     })();
     try { return await loadingWeight13[id]; } finally { delete loadingWeight13[id]; }
@@ -166,19 +166,37 @@ body.wg12-quiet #job13,body.wg12-quiet #hud,body.wg12-quiet #pr70,body.wg12-quie
         runs += '<g class="run" style="animation-delay:' + (R() * 2.5).toFixed(1) + 's;--len:' + len.toFixed(0) + 'px"><path d="M' + (x2 - w / 2).toFixed(1) + ' ' + y.toFixed(0) + ' C ' + (x2 - w / 2 + wob).toFixed(1) + ' ' + (y + len * .4).toFixed(0) + ',' + (x2 - w * .3).toFixed(1) + ' ' + (y + len * .8).toFixed(0) + ',' + x2.toFixed(1) + ' ' + (y + len).toFixed(0) + ' C ' + (x2 + w * .3).toFixed(1) + ' ' + (y + len * .8).toFixed(0) + ',' + (x2 + w / 2 + wob).toFixed(1) + ' ' + (y + len * .4).toFixed(0) + ',' + (x2 + w / 2).toFixed(1) + ' ' + y.toFixed(0) + 'Z"/><circle cx="' + x2.toFixed(1) + '" cy="' + (y + len).toFixed(0) + '" r="' + (w * .9).toFixed(1) + '"/></g>'; }
     }
     const smear = (x0, dir) => { let g = ''; for (let f = 0; f < 4; f++) { const x = x0 + dir * f * 26, y = H + 10, len = 150 + R() * 70 - f * 18, bend = dir * (20 + f * 10); g += '<path d="M' + x + ' ' + y + ' q ' + bend + ' ' + (-len * .55).toFixed(0) + ' ' + (bend * 1.6).toFixed(0) + ' ' + (-len).toFixed(0) + '" stroke-width="' + (16 - f * 2.2).toFixed(1) + '" stroke-linecap="round" fill="none" opacity="' + (.75 - f * .1).toFixed(2) + '"/>'; } return g; };
-    blood.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><defs>' +
+    /* v1.12.2: the filtered spatter is drawn once into a picture. A live full-screen SVG with turbulence filters,
+       repainted while the runs crawl, ran phones out of graphics memory and the browser reloaded the game. Only the
+       plain runs stay live. */
+    const svgStatic = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><defs>' +
       '<radialGradient id="wgb" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#9b1010"/><stop offset=".55" stop-color="#5e0707"/><stop offset="1" stop-color="#2b0101"/></radialGradient>' +
       '<filter id="wgf" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="' + seed + '"/><feDisplacementMap in="SourceGraphic" scale="22"/><feGaussianBlur stdDeviation=".5"/></filter>' +
       '<filter id="wgs"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="' + (seed + 7) + '"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></defs>' +
       '<g filter="url(#wgf)" fill="url(#wgb)" opacity=".92">' + core + '</g><g filter="url(#wgs)" fill="#5a0606" opacity=".85">' + spray + '</g>' +
-      '<g fill="#4f0505" opacity=".88">' + runs + '</g><g filter="url(#wgs)" stroke="#4a0404">' + smear(60, 1) + smear(W - 60, -1) + '</g></svg>';
+      '<g filter="url(#wgs)" stroke="#4a0404">' + smear(60, 1) + smear(W - 60, -1) + '</g></svg>';
+    paintBlood(svgStatic, '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><g fill="#4f0505" opacity=".88">' + runs + '</g></svg>', W, H);
   }
+  function paintBlood(svgStatic, svgRuns, W, H) {
+    const k = Math.max(.5, Math.min(1, (innerWidth || 1000) * Math.min(1.5, devicePixelRatio || 1) / W));
+    const c = document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k); c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
+    blood.innerHTML = svgRuns; blood.insertBefore(c, blood.firstChild);
+    const draw = (src, fallback) => { const img = new Image(); img.onload = () => { try { c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); } catch (_) { if (fallback) fallback(); } }; img.onerror = () => { if (fallback) fallback(); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src); };
+    draw(svgStatic, () => draw(svgStatic.replace(/ filter="url\(#wg[fs]\)"/g, ''), null));
+  }
+  /* the colour drains inside the renderer (every world shader's saturation), not with a CSS filter on the 3D canvas:
+     a filter on a full-screen WebGL canvas, changed every frame for a minute, is what overloaded phones */
+  WG.sat = 1;
+  { const old = setFogU; setFogU = function (p) { const r = old.apply(this, arguments); try { if (WG.sat < .999 && p && p.u && p.u.uSat) gl.uniform1f(p.u.uSat, (S.soft ?? 1) * WG.sat); } catch (_) {} return r; }; }
+  const dim = document.createElement('div'); dim.style.cssText = 'position:absolute;inset:0;background:#000;opacity:0'; root.insertBefore(dim, root.firstChild);
+  let lastLook = '';
+  function look(sat, darken, bloodOp) { WG.sat = sat; const key = (darken * 50 | 0) + ':' + (bloodOp * 50 | 0); if (key === lastLook) return; lastLook = key; dim.style.opacity = darken.toFixed(2); if (bloodOp !== null) blood.style.opacity = bloodOp.toFixed(2); }
   /* ---------------- the moment ---------------- */
   function moment(e, info) {
     const t0 = performance.now(), M = WG.moment;
     const strength = 1.15; /* never easier: every death the same */
     WG.moment = { t0, until: t0 + 62000, e, beat: 0, name: e.v.name };
-    splatter(strength); blood.style.transition = 'opacity .12s'; blood.style.opacity = '1';
+    lastLook = ''; splatter(strength); blood.style.transition = 'opacity .12s'; blood.style.opacity = '1';
     document.body.classList.add('wg12-quiet'); setTimeout(() => document.body.classList.remove('wg12-quiet'), 16000);
     WG.scale = .32; /* time drags */
     WG.linger = Math.min(1.6, WG.linger + .45);
@@ -208,15 +226,14 @@ body.wg12-quiet #job13,body.wg12-quiet #hud,body.wg12-quiet #pr70,body.wg12-quie
         WG.scale = t < 1.6 ? .32 : t < 3.2 ? .32 + (t - 1.6) / 1.6 * .68 : 1;
         /* the colour drains out, then seeps back to the lingering level */
         const sat = Math.max(.06, .06 + k * k * (1 - .06)), lingerSat = 1 - Math.min(.55, .35 * WG.linger);
-        cv.style.filter = 'saturate(' + Math.min(sat, lingerSat).toFixed(3) + ') contrast(' + (1.12 - .1 * k).toFixed(3) + ') brightness(' + (.82 + .14 * k).toFixed(3) + ')';
+        const bOp = t < 25 ? 1 : Math.max(0, 1 - (t - 25) / 40); blood.style.transition = 'none'; look(Math.min(sat, lingerSat), .18 - .14 * k, bOp);
         /* heartbeat: the edges close in, and the controller thumps */
         const bpm = 58 - 14 * k, period = 60 / bpm, ph = (t % period) / period, pulse = ph < .12 ? ph / .12 : ph < .3 ? 1 - (ph - .12) / .18 : 0;
         vig.style.transition = 'none'; vig.style.opacity = (Math.max(.2, 1 - k * .75) * (.75 + .25 * pulse)).toFixed(3);
         if (t < 30 && Math.floor(t / period) !== lastBeat) { lastBeat = Math.floor(t / period); try { if (S.haptics !== false) { const a = .65 * (1 - t / 34); rumble(a, a * .5, 90); setTimeout(() => rumble(a * .6, a * .3, 70), 200); } } catch (_) {} }
-        blood.style.transition = 'opacity 1s'; blood.style.opacity = t < 25 ? '1' : Math.max(0, 1 - (t - 25) / 40).toFixed(3);
         if (now > M.until) { WG.moment = null; vig.style.transition = 'opacity 3s'; vig.style.opacity = '0'; blood.style.opacity = '0'; }
       }
-      if (!WG.moment) { const L = Math.min(.55, .35 * WG.linger); cv.style.filter = L > .01 ? 'saturate(' + (1 - L).toFixed(3) + ') brightness(' + (1 - .1 * L).toFixed(3) + ')' : ''; }
+      if (!WG.moment) { const L = Math.min(.55, .35 * WG.linger); look(L > .01 ? 1 - L : 1, .1 * L, null); }
     } catch (x) { err('frame', x); }
     if (WG.moment) requestAnimationFrame(frame);
   }
@@ -372,7 +389,7 @@ body.wg12-quiet #job13,body.wg12-quiet #hud,body.wg12-quiet #pr70,body.wg12-quie
     } catch (x) { err('tick', x); }
   }, { id: 'weight12:tick', owner: 'claudeA', order: 45 });
   HH.on('extSave:filter', function (o) { try { o.weight12 = { linger: WG.linger, deaths: WG.deaths.slice(-30), rites: WG.rites.filter(r => !r.done).map(r => ({ name: r.name, cul: r.cul, x: r.x, z: r.z, day: r.day, kin: r.kin })), revenge: WG.revenge.filter(a => !a.done), kills: WG.kills }; } catch (x) { err('save', x); } return o; }, { id: 'weight12:save', owner: 'claudeA', order: 45 });
-  HH.on('extLoad:after', function (o) { try { const s = o && o.weight12; WG.moment = null; WG.music = null; WG.scale = 1; if (!s) return; WG.linger = +s.linger || 0; WG.deaths = s.deaths || []; WG.rites = (s.rites || []).map(r => Object.assign(r, { done: false })); WG.revenge = s.revenge || []; WG.kills = s.kills || 0; } catch (x) { err('load', x); } }, { id: 'weight12:load', owner: 'claudeA', order: 45 });
+  HH.on('extLoad:after', function (o) { try { const s = o && o.weight12; WG.moment = null; WG.music = null; WG.scale = 1; look(1, 0, 0); if (!s) return; WG.linger = +s.linger || 0; WG.deaths = s.deaths || []; WG.rites = (s.rites || []).map(r => Object.assign(r, { done: false })); WG.revenge = s.revenge || []; WG.kills = s.kills || 0; } catch (x) { err('load', x); } }, { id: 'weight12:load', owner: 'claudeA', order: 45 });
   HH.weight12 = { state: WG, peopleOf, playerCulture, verdict, kinOf, LINES, RITES, playWeight, moment, goNear };
 })();
 /* ===================== [THE WEIGHT v1.2] END ===================== */
