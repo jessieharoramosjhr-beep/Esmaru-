@@ -322,6 +322,7 @@ Any animal in the game can now be skinned, pets included. The four strays (Lolo,
 | Animal | Method | Steps |
 |---|---|---|
 | Rabbit | Tear by hand (section 8) | feet, tail, nick, pull, head, gut |
+| Kid (young goat) | Whole, for a zurrón (Canarian herders' way) | bleed from a cut at the throat; cut round the forelegs, the neck and the rear only, never the belly; blow air in under the skin at a leg to loosen it (the kid swells); ease the skin off whole, inside out, rear first; work out the forelegs; draw it off over the neck; gut |
 | Goat, deer | Open skinning, then hung (Jessie's goat video) | bleed into a bowl; roll onto its back, legs up; cut down the inside of each leg; open the belly line from brisket to tail; lower legs off at the knees and hocks; fist the hide off the sides; hang head-down by the hind legs; pull the hide down off the back "like a sweatshirt"; gut hanging and joint |
 | Pig | On its back on the ground (Jessie's pig video) | bleed; lay on its back; cut round each foot, leaving a strip to pull on; down the inside of each leg; the belly line; peel the left side, then the right, the knife skimming the fat; the hide lies spread flat underneath; gut |
 | Bull | As the pig, but the lower legs come off at the knees and hocks; rolled with a pole | same as the pig |
@@ -394,6 +395,7 @@ Skinning is not a dead end: what comes off an animal feeds systems the game alre
 The people around you react:
 
 - **Your own pet:** Skinning one ends it as a pet. Your other animals lose trust in you.
+- **The zurrón:** A kid's whole skin is salted and cures in a week. Then, with a cord, it makes a zurrón, the goatskin bag for gofio.
 - **A herder's goat:** It belongs to the herder. If someone sees you take it, that is theft, and the law follows.
 - **The Originals:** An Original who watches you at this work says what their people thought of it. Guanche embalmers were held unclean and kept apart, and on Gran Canaria the conquerors made captives into butchers as an insult. The game only voices this; it costs you nothing.
 
@@ -406,13 +408,25 @@ Sources for this part:
 
 ### Honest limits
 
-- The carcasses are built from simple shapes. There are no separate muscles, ribs or tendons, and the hide halves are smooth sheets, not cloth.
-- The pig's body follows its living model's barrel, so on its back it looks boxier than a real pig.
-- A hide half still attached stands up beside the body like a low wall until it is peeled.
-- The heads are simple tapered shapes with ears, horns and a closed eye, not the living animals' full heads.
-- The fall is a scripted settle, not real physics. The animal does not tumble down slopes or drape over rocks.
-- Two of the most useful sources could not be read from this environment: a Cornell guide and an old butchery book on Project Gutenberg are both blocked by its network. The bird, snake and seal methods rest on general sources.
-- Guanche goatskin bags (*zurrones*) for gofio are well documented. I found nothing confirming that the Guanches case-skinned whole goats for them, so the game does not claim it.
+Version 1.11 fixed the earlier limits:
+
+- **Bodies:** They are rounded at the shoulder and haunch, deeper than wide at the ribs for goats, deer and cattle, and round with heavy hams for the pig.
+- **Hides:** A peeled hide falls from the body in a soft slope to the ground and lies flat. It is lifted a hair above the grass so it no longer flickers.
+- **Heads:** Carcasses use the living animal's own head, with its ears, horns, beard, muzzle, antlers or tusks. The eyes are shut, the head lies on its cheek on the ground, and the mouth falls open a little.
+- **Dead weight:**
+  - A body keeps the speed it died with and skids to a stop.
+  - On ground steeper than about 35 degrees, it slides.
+  - Fast on a steep slope, it tumbles like a log.
+  - Over a ledge, it drops and lands hard.
+  - It lies tilted to the slope (at most 30 degrees) and stops at the water.
+  - The slope is a plane fitted to the 1 m blocks round the body, so single block steps are not read as cliffs.
+- **The zurrón:** It now follows the Canarian sources (below): a kid skinned whole, without opening the belly.
+
+What remains:
+
+- The carcass is built from shapes, not a full muscle and bone rig. The legs are stiff segments and do not bend over rocks.
+- The sliding is simple physics: one body point on a fitted slope, not a jointed ragdoll. It does not wrap round obstacles, and buildings do not stop it, only terrain and water do.
+- That the Guanches themselves made zurrones this way comes from popular sources (CanariWiki, Enciclopedia Guanche) and living herders' practice, not from a dated archaeological study.
 
 ### Sources
 
@@ -423,3 +437,7 @@ Sources for this part:
 - OpenTextBC *Meat Cutting and Processing* and Ohio State University, on rigor timings.
 - INRA and the University of Guelph, on post-mortem leg paddling.
 - The RAE historical dictionary and tucanarias.com, on the Guanche *zurrón*.
+- [CanariWiki: Zurrón](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Zurr%C3%B3n): a kid skinned whole by blowing air under the skin, without opening the belly, then salted for a week and washed in milk.
+- [Enciclopedia Guanche: Zurrón](https://guanches.org/index.php?title=Zurr%C3%B3n): openings only at the forelegs, neck and rear; worked white with the fists; tied at the neck.
+- [Academia Canaria de la Lengua](https://www.academiacanarialengua.org/diccionario/z/?page=3): *zurrón*, a bag of kid skin for kneading gofio.
+- [Pellagofio: El gofio, al zurrón de cabrito](https://pellagofio.es/islenos/historia-oral/el-gofio-al-zurron-de-cabrito-y-la-leche-al-borracho/): herders' oral history.

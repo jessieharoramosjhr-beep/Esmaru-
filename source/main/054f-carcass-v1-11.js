@@ -50,6 +50,17 @@ const PLANS111 = {
     st111('fore', 'Working the forelegs out of the skin', 3, 'pull'),
     st111('head', 'Easing it off the head: the ears, the eyes, the lips', 4, 'cut', { blade: 1 }),
     st111('gut', 'Opening the belly and cleaning it out', 4, 'cut', { blade: 1 })],
+  /* a kid (baifo) for a zurrón: the skin taken off whole, as Canarian herders did. A cut at the neck to bleed it; cuts only round
+     the forelegs, the neck and the rear, never the belly; air blown in under the skin to loosen it; then it is eased off whole,
+     inside out, from the back end forward (CanariWiki, Enciclopedia Guanche: zurrón) */
+  kid: [
+    st111('bleed', 'Bleeding it from a cut at the throat', 2.5, 'cut', { blade: 1, fresh: 1 }),
+    st111('ring', 'Cutting round the forelegs, the neck and the rear: no cut along the belly', 4, 'cut', { blade: 1 }),
+    st111('blow', 'Blowing air in under the skin at a leg, to loosen it all over', 4, 'blow', { ch: 'blow' }),
+    st111('case', 'Easing the skin off whole, from the rear forward, inside out', 7, 'pull', { tear: 1 }),
+    st111('fore', 'Working the forelegs out of the skin', 3, 'pull'),
+    st111('head', 'Drawing it off over the neck: the skin comes away whole', 3, 'pull'),
+    st111('gut', 'Opening the belly and cleaning it out', 4, 'cut', { blade: 1 })],
   bird: [
     st111('breast', 'Pinching the breast skin and tearing it open', 2.5, 'pinch', { feathers: 1 }),
     st111('skinb', 'Peeling the skin and feathers off the breast and back', 5, 'pull', { feathers: 1, ch: 'case' }),
@@ -80,11 +91,14 @@ const KIND111 = { goat72: 'openhang', deer: 'openhang', boar72: 'flat', aurochs7
   dove72: 'bird', auk72: 'bird', shearwater72: 'bird', crane72: 'bird', owl72: 'bird', vulture72: 'bird', eagle72: 'bird', reedhen72: 'bird', viper72: 'snake', lizard72: 'lizard', seal72: 'seal', tortoise72: 'shell' };
 /* how long it takes against a goat: a bull is a long job */
 const SIZEK111 = { aurochs72: 2.4, boar72: 1.3, deer: 1.2, wolf72: 1.4, lynx72: 1.2, seal72: 1.6, crane72: 1.2, vulture72: 1.2, shiprat111: .5, rat72: .6, dove72: .6, viper72: .8 };
+/* a young goat is skinned whole, for a zurrón; it draws as a cased skin */
+function isKid111(e) { return !!(e && e.type === 'goat72' && (e.young111 || (e.sz111 && e.sz111 < .62))); }
+function kindOf111(e) { return isKid111(e) ? 'cased' : KIND111[e && e.type]; }
 function isStray111(e) { return !!(e && (e.stray107 || e.K && STRAYNAMES111.has(e.K.name) || (e.pet111 && e.pet111.stray) || STRAYNAMES111.has(e.name111))); }
 { const old = skinPlan111; skinPlan111 = function (e) {
   if (!e || !e.carcass72 || isStray111(e)) return null;
   if (e.type === 'rabbit') return old.apply(this, arguments);
-  const k = KIND111[e.type]; if (e.type === 'aurochs72') return PLANS111.bull; if (k) return PLANS111[k];
+  const k = KIND111[e.type]; if (e.type === 'aurochs72') return PLANS111.bull; if (isKid111(e)) return PLANS111.kid; if (k) return PLANS111[k];
   return old.apply(this, arguments); }; }
 SKIN111.bowl = e => { const p = skinPlan111(e); return p ? Math.max(0, p.findIndex(s => s.k === 'back')) : -1; };
 { const old = skinSlow111; skinSlow111 = function (e, st) { const k = (SIZEK111[e.type] || 1) * (st.tear && st.k !== 'down' ? skinStiff111(e) : 1); return old.apply(this, arguments) * k; }; }
@@ -134,6 +148,7 @@ ACTpose('skin111', (A, w, t, D, o) => {
   if (p === 'cut') { lW(A, 'la', -.4, w); lW(A, 'lf', -.5, w); lW(A, 'lz', .12, w); lW(A, 'ra', -.5 + s * .14, w); lW(A, 'rf', -.6 - s * .2, w); lW(A, 'rz', -.05, w); }
   else if (p === 'pinch') { lArms(A, o, w, [-.5 + Math.max(0, c) * .15, -.9, .02, .35]); }
   else if (p === 'pull') { const k = Math.max(0, Math.sin(t * 2.4)); lW(A, 'la', -.4 - k * .3, w); lW(A, 'ra', -.4 - k * .3, w); lW(A, 'lf', -1.2 + k * .9, w); lW(A, 'rf', -1.2 + k * .9, w); lW(A, 'lz', .05 + k * .45, w); lW(A, 'rz', -.05 - k * .45, w); lwA(A.T1, 0, -.68 + k * .2, w); }
+  else if (p === 'blow') { const k = Math.max(0, Math.sin(t * 1.6)); lwA(A.T1, 0, -.95, w); lwA(A.H1, 0, .55 - k * .1, w); lW(A, 'la', -.9, w); lW(A, 'lf', -1.3, w); lW(A, 'ra', -.9, w); lW(A, 'rf', -1.3, w); lW(A, 'lz', .3, w); lW(A, 'rz', -.3, w); } /* mouth to the cut, blowing; the chest rises and falls */
   else if (p === 'twist') { lW(A, 'la', -.45, w); lW(A, 'lf', -.6, w); lW(A, 'ra', -.55, w); lW(A, 'rf', -.9, w); lwO(o, '_ry', -.4 + Math.sin(t * 3.2) * .6, w); }
 });
 
@@ -157,8 +172,15 @@ function fleshCol111(F, belly) {
   };
 }
 /* ---------- geometry helpers ---------- */
-function prof111(o) { /* the barrel of quadMesh72, as a function of z */
-  const L = o.len, g = o.girth, hy = o.belly, R = [[-.5, .35, .45, 1], [-.42, .72, .82, 1], [-.28, .95, 1, .99], [-.1, 1, .97, 1], [.12, .98, .95, 1.02], [.3, .95, .98, 1.03], [.44, .72, .8, 1.02], [.5, .3, .4, 1]];
+/* the body's cross-section along its length, per kind of animal: deeper than wide at the ribs for goats, deer and cattle,
+   round with heavy hams for the pig, rounded at both ends (shoulder and haunch) rather than cut off flat */
+const PROFT111 = new WeakMap();
+const PROFS111 = {
+  base: [[-.5, .1, .14, 1], [-.47, .5, .6, 1], [-.4, .78, .9, 1], [-.28, .9, 1.05, .99], [-.1, .93, 1.08, 1], [.1, .9, 1.0, 1.02], [.28, .85, .94, 1.03], [.4, .84, .9, 1.02], [.47, .55, .62, 1], [.5, .1, .14, 1]],
+  boar72: [[-.5, .12, .12, 1], [-.46, .6, .62, 1], [-.36, .92, .95, 1], [-.15, 1.0, 1.0, 1], [.1, 1.0, .98, 1.01], [.3, 1.04, 1.0, 1.02], [.42, .9, .88, 1.01], [.48, .5, .5, 1], [.5, .1, .1, 1]],
+  aurochs72: [[-.5, .12, .16, 1], [-.45, .6, .78, 1], [-.35, .88, 1.12, .98], [-.15, .95, 1.14, .99], [.1, .9, 1.0, 1.01], [.3, .88, .95, 1.02], [.42, .82, .86, 1.02], [.48, .5, .55, 1], [.5, .1, .14, 1]] };
+function prof111(o) { /* the barrel, as a function of z */
+  const L = o.len, g = o.girth, hy = o.belly, R = PROFS111[PROFT111.get(o)] || PROFS111.base;
   return z => { const u = z / L; let i = 0; while (i < R.length - 2 && u > R[i + 1][0]) i++; const a = R[i], b = R[i + 1], k = Math.max(0, Math.min(1, (u - a[0]) / (b[0] - a[0]))), s = k * k * (3 - 2 * k);
     return { rx: g * (a[1] + (b[1] - a[1]) * s), ry: g * (a[2] + (b[2] - a[2]) * s), cy: hy * (a[3] + (b[3] - a[3]) * s) }; };
 }
@@ -175,7 +197,7 @@ function dyn111(key, arr) { let m = DYN111[key]; if (!m) m = DYN111[key] = { b: 
 function carcMeshes111(type, o, F) {
   const key = 'carc111_' + type; if (FUR111.M[key]) return FUR111.M[key];
   const K = {}, pf = prof111(o), L = o.len, rings = [];
-  for (let i = 0; i <= 16; i++) { const z = -L * .5 + L * i / 16, q = pf(z); rings.push({ t: z, rx: q.rx * .93, ry: q.ry * .93, cy: q.cy }); }
+  for (let i = 0; i <= 28; i++) { const z = -L * .5 + L * i / 28, q = pf(z); rings.push({ t: z, rx: q.rx * .93, ry: q.ry * .93, cy: q.cy }); }
   K.body = part111(V => loft111(V, rings, 'z', 24, fleshCol111(F, true), 3, 1));
   K.cavity = part111(V => ell111(V, [0, 0, 0], [1, 1, 1], 14, 7, () => [.32, .04, .05, 3], 3));
   K.unit = part111(V => loft111(V, [{ t: 0, rx: 1, rz: 1 }, { t: -1, rx: .78, rz: .78 }], 'y', 10, fleshCol111(F, false), 3, 1)); /* a bare leg segment */
@@ -197,27 +219,38 @@ function coatBlob111(c) { const key = 'coatb111_' + c.map(v => v.toFixed(2)).joi
 
 /* ---------- the hide: two halves, rebuilt each frame as they peel away and drape ---------- */
 const HIDEBUF111 = new Float32Array(17 * 23 * 6 * 12 * 2);
+/* the free flap's fall from where it leaves the body to the ground: a soft S (it rolls over, slopes, and settles flat),
+   sampled by arc length; h is the drop, the curve reaches out about as far as it falls */
+const DRAPE111 = new Map();
+function drape111(h) { const key = Math.round(h * 200); if (DRAPE111.has(key)) return DRAPE111.get(key); h = key / 200;
+  const w = h * 1.5 + .01, P = []; for (let i = 0; i <= 16; i++) { const t = i / 16, u = 1 - t; /* bezier (0,0) (w*.45,h*.25) (w*.62,h) (w,h): it leaves the body sloping, not straight down */
+    P.push([3 * u * u * t * w * .45 + 3 * u * t * t * w * .62 + t * t * t * w, 3 * u * u * t * h * .25 + 3 * u * t * t * h + t * t * t * h]); }
+  const Ls = [0]; for (let i = 1; i < P.length; i++) Ls.push(Ls[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+  const len = Ls[Ls.length - 1], at = s => { let i = 1; while (i < Ls.length - 1 && Ls[i] < s) i++; const k = (s - Ls[i - 1]) / ((Ls[i] - Ls[i - 1]) || 1); return [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * k, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * k]; };
+  const r = { len, w, at }; if (DRAPE111.size > 400) DRAPE111.clear(); DRAPE111.set(key, r); return r; }
 function hideHalf111(o, sd, D, zc, mode, coat, dk, F, inside) {
-  const pf = prof111(o), L = o.len, g = o.girth, hy = o.belly, NZ = 16, NA = 22, yG = hy + g * .98, P = [], th = .006 + g * .02;
+  const pf = prof111(o), L = o.len, g = o.girth, hy = o.belly, NZ = 16, NA = 22, yG = hy + g * .98 - .012, P = [], th = .006 + g * .02; /* the ground, lifted a hair so the spread hide never fights the grass */
   const zOff = mode === 'hang' ? 1 : 0;
   for (let i = 0; i <= NZ; i++) { const z = -L * .5 + L * i / NZ, q = pf(z), rx = q.rx * 1.035, ry = q.ry * 1.035, row = [];
-    const ph = Math.PI * (1 - D), Hx = sd * Math.sin(ph) * rx, Hy = q.cy + Math.cos(ph) * ry, ar = (rx + ry) * .5;
+    const ph = Math.PI * (1 - D), Hx = sd * Math.sin(ph) * rx, Hy = q.cy + Math.cos(ph) * ry, ar = Math.max((rx + ry) * .5, g * .8); /* a hide is wider than the neck and rump it covered: the free flap keeps its width to the ends */
     for (let j = 0; j <= NA; j++) { const phi = Math.PI * j / NA;
       if (phi <= ph + 1e-4) { row.push([sd * Math.sin(phi) * rx, q.cy + Math.cos(phi) * ry, z]); continue; }
       /* a detached flap: out from the hinge, then hanging under gravity (to the ground, or down past the head when hung) */
       let s = (phi - ph) * ar; const xo = sd * Math.max(Math.abs(Hx) + .02, rx * 1.12), l1 = Math.abs(xo - Hx);
       if (s <= l1) { row.push([Hx + sd * s, Hy, z]); continue; } s -= l1;
       if (zOff) { row.push([xo + sd * s * .15, Hy, z - s]); continue; }
-      const l2 = Math.max(0, yG - Hy); if (s <= l2) { row.push([xo + sd * s * .12, Hy + s, z]); continue; } s -= l2;
-      row.push([xo + sd * (l2 * .12 + s), yG, z]); }
+      const C2 = drape111(Math.max(0, yG - Hy)); if (s <= C2.len) { const [dx, dy] = C2.at(s); row.push([xo + sd * dx, Hy + dy, z]); continue; } s -= C2.len;
+      row.push([xo + sd * (C2.w + s), yG, z]); }
     P.push(row); }
   let n = 0; const B = HIDEBUF111, put = (p, nn, c, kind, u, v) => { B[n++] = p[0]; B[n++] = p[1]; B[n++] = p[2]; B[n++] = nn[0]; B[n++] = nn[1]; B[n++] = nn[2]; B[n++] = c[0]; B[n++] = c[1]; B[n++] = c[2]; B[n++] = u; B[n++] = v; B[n++] = kind; };
-  const N = (i, j) => { const a = P[Math.min(NZ, i + 1)][j], b = P[Math.max(0, i - 1)][j], c2 = P[i][Math.min(NA, j + 1)], d = P[i][Math.max(0, j - 1)]; const t1 = [a[0] - b[0], a[1] - b[1], a[2] - b[2]], t2 = [c2[0] - d[0], c2[1] - d[1], c2[2] - d[2]]; return nrm111([t1[1] * t2[2] - t1[2] * t2[1], t1[2] * t2[0] - t1[0] * t2[2], t1[0] * t2[1] - t1[1] * t2[0]]).map(v => v * sd); };
+  const N = (i, j) => { const a = P[Math.min(NZ, i + 1)][j], b = P[Math.max(0, i - 1)][j], c2 = P[i][Math.min(NA, j + 1)], d = P[i][Math.max(0, j - 1)]; const t1 = [a[0] - b[0], a[1] - b[1], a[2] - b[2]], t2 = [c2[0] - d[0], c2[1] - d[1], c2[2] - d[2]]; return nrm111([t1[1] * t2[2] - t1[2] * t2[1], t1[2] * t2[0] - t1[0] * t2[2], t1[0] * t2[1] - t1[1] * t2[0]]).map(v => v * fl); };
+  /* which way is out: where the hide still lies on the body its normal must point away from the body's axis (mirroring a half flips the cross product) */
+  const fl = (() => { const i = NZ >> 1, p = P[i][0], q = pf(p[2]); let fl0 = 1; const a = P[Math.min(NZ, i + 1)][0], b = P[Math.max(0, i - 1)][0], c2 = P[i][1], d = P[i][0]; const t1 = [a[0] - b[0], a[1] - b[1], a[2] - b[2]], t2 = [c2[0] - d[0], c2[1] - d[1], c2[2] - d[2]]; const nn = [t1[1] * t2[2] - t1[2] * t2[1], t1[2] * t2[0] - t1[0] * t2[2], t1[0] * t2[1] - t1[1] * t2[0]]; if (nn[0] * p[0] + nn[1] * (p[1] - q.cy) < 0) fl0 = -1; return fl0; })();
   const outC = (p, j) => { const k = .88 + .24 * noise111(p[0] * 40, p[1] * 40, p[2] * 40), dark = sst111(.75, 1, j / NA) * .25; return mul111(mix111(coat, dk, dark), k); }; /* paler or darker toward the belly */
   const inC = p => { const sp = hash111(p[0] * 500 | 0, p[1] * 500 | 0, p[2] * 500 | 0) > .975 ? .55 : 0; return mix111(mul111(F.inner, .94 + .1 * noise111(p[0] * 50, p[1] * 50, p[2] * 50)), [.5, .06, .06], sp); };
   for (let i = 0; i < NZ; i++) { const zi = -L * .5 + L * i / NZ, zi1 = -L * .5 + L * (i + 1) / NZ; if (zc != null && zi1 > zc + 1e-4) continue;
     for (let j = 0; j < NA; j++) {
-      const q = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]];
+      const q0 = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]], q = sd < 0 ? [q0[0], q0[2], q0[1], q0[3], q0[5], q0[4]] : q0; /* a mirrored half winds the other way: swap so each face shows on its own side */
       for (const [a, b] of q) { const p = P[a][b], nn = N(a, b); if (inside) put(p, nn, inC(p), 3, a * .05, b * .05); else put(p, nn, outC(p, b), 0, a * L / NZ, b * .03); }
       for (const [a, b] of [q[0], q[2], q[1], q[3], q[5], q[4]]) { const p = P[a][b], nn = N(a, b); const pi = [p[0] - nn[0] * th, p[1] - nn[1] * th, p[2] - nn[2] * th]; if (inside) put(pi, nn.map(v => -v), outC(p, b), 0, a * .05, b * .03); else put(pi, nn.map(v => -v), inC(p), 3, a * .05, b * .05); } } }
   return B.subarray(0, n);
@@ -247,21 +280,52 @@ function headParts111(W, type, hp, hd, o, coat, dk, K, side, hung) {
   }
   if (coat) for (const s2 of [-1, 1]) fd111(seg111(W, at(Lh * .985, s2 * R * .14, R * .1), hd, R * .07, .01), K.line); /* nostrils */
 }
+/* the animal's own head and neck on the carcass (the living model's meshes): on its back the neck reaches forward and down
+   to the ground and the head lies turned on its cheek; hanging, it hangs straight down. Eyes shut, ears fallen back. */
+function neckDir111(hung) { return hung ? [0, 0, -1] : [0, .41, -.91]; }
+function livingHead111(W, e, M, coat, dk, hung, side, neckToo) {
+  const o = M._o, X = M._x, B = M; if (!B.head || !B.neck) return false;
+  if (typeof HMS !== 'undefined' && !HMS.on && !hmBegin(e.x, e.y, e.z)) return false;
+  let c = coat, d = dk; if (X === 'goat' && typeof GOATCOAT82 !== 'undefined' && e.coat82 != null) { const k = GOATCOAT82[e.coat82]; if (k) { c = k[0]; d = k[1]; } }
+  const N = mM(W, mT(0, o.belly * 1.05, -o.len * .42), mRx(hung ? -Math.PI / 2 : -1.15));
+  if (neckToo) hm(N, null, B.neck, c, .3);
+  if (X === 'aurochs' && neckToo) hm(mM(N, mT(0, o.neck * .2, .12)), null, B.dewlap, c, .2);
+  const Hd = hung ? mM(N, mT(0, o.neck, 0), mRx(Math.PI / 2)) : mM(N, mT(0, o.neck, 0), mRx(Math.PI / 2 + .25), mRz(side * 1.3));
+  hm(Hd, null, B.head, c, .3);
+  if (X === 'aurochs') { hm(mM(Hd, mT(0, -o.headR * .12, -o.head * .88)), null, B.muzzle, [.38, .35, .32], .25); hm(mM(Hd, mT(0, o.headR * .85, -o.head * .02)), null, B.curl, [.16, .11, .08], .1); }
+  if (X === 'wolf' && B.muzzle) hm(mM(Hd, mT(0, -o.headR * .35, -o.head * .7)), null, B.muzzle, mix111(c, [.72, .68, .6], .6), .2);
+  if (X === 'goat' && B.beard) hm(mM(Hd, mT(0, -o.headR * .7, -o.head * .72), mRx(.5)), null, B.beard, d, .1);
+  const herd = X === 'goat' && (e.penHome82 || e.herd81 || e.coat82);
+  for (const sd of [-1, 1]) {
+    hm(mM(Hd, mT(sd * o.headR * .5, o.headR * .35, -o.head * .35), mS(1.15, .3, 1.1)), null, B.eye, mul111(c, .55), .2); /* the lid, shut */
+    if (B.ear) hm(mM(Hd, mT(sd * o.headR * .55, o.headR * .62, o.head * .1), mRz(-sd * .9), mRx(.75)), null, B.ear, c, .2); /* fallen back */
+    if (X === 'aurochs' && B.hornR) hm(mM(Hd, mT(sd * o.headR * .62, o.headR * .78, -o.head * .05), mRz(-sd * 1.5708)), null, sd > 0 ? B.hornR : B.hornL, [.8, .74, .6], .35);
+    else if (X === 'goat' && B.hornR) hm(mM(Hd, mT(sd * o.headR * .35, o.headR * .9, o.head * .05), mRz(-sd * .25)), null, herd ? (sd > 0 ? B.hornRs : B.hornLs) : (sd > 0 ? B.hornR : B.hornL), [.42, .36, .28], .3);
+    else if (X === 'deer' && B.beam && (e.q72 || 1) > 1) { const big = (e.q72 || 1) === 3, Bm = mM(Hd, mT(sd * o.headR * .45, o.headR * .9, o.head * .05), mRz(-sd * .42), mRx(.35)), sc = big ? 1 : .45; hm(mM(Bm, mS(sc, sc, sc)), null, B.beam, [.78, .72, .6], .3); if (big) for (const [k, a] of [[.12, -.9], [.26, -.75], [.4, -.6]]) hm(mM(Bm, mT(0, k, 0), mRx(a)), null, B.tine, [.78, .72, .6], .3); }
+    else if (e.type === 'boar72' && B.horn) hm(mM(Hd, mT(sd * o.snoutR * .9, -o.headR * .15, -o.head * .78), mRz(-sd * .35), mRx(-.25)), null, B.horn, [.9, .86, .76], .3); /* the tusks, at the snout */
+  }
+  /* the tongue, just showing (a dead animal's mouth falls open a little) */
+  if (B.eye) hm(mM(Hd, mT(0, -o.headR * .42, -o.head * .86), mS(.9, .35, 1.4)), null, B.eye, [.62, .32, .34], .4);
+  return true;
+}
 /* ---------- the big carcass, drawn with the fur shader through the whole job ---------- */
 function drawBigCarc111(e, M, coat, dk, t) {
-  const o = M._o, C = chans111(e), S = e.skin111, plan = KIND111[e.type] || 'openhang', F = FLESH111[FLESHOF111[e.type] || 'goat'], K = carcMeshes111(e.type, o, F);
+  const o = M._o; if (!PROFT111.has(o)) PROFT111.set(o, PROFS111[e.type] ? e.type : 'base'); const C = chans111(e), S = e.skin111, plan = kindOf111(e) || 'openhang', F = FLESH111[FLESHOF111[e.type] || 'goat'], K = carcMeshes111(e.type, o, F);
   const L = o.len, g = o.girth, hy = o.belly, side = e.side72 || 1, yaw = e.yaw || 0, sz = typeof size111 === 'function' ? size111(e) : 1;
   const roll = C.roll != null ? ease111(C.roll) : 1, hung = S.hang && (C.hang || 0) > .12, a = side * (1.45 + (Math.PI - 1.45) * roll);
   /* where it lies: on its side rolling onto its back; or hanging head-down from the branch */
-  const groundW = (x, y, z) => mM(mT(x, y, z), mRy(yaw), mS(sz, sz, sz));
+  const groundW = (x, y, z) => e.tilt111 && !hung0 ? mM(mT(x, y, z), e.tilt111, mRy(yaw), mS(sz, sz, sz)) : mM(mT(x, y, z), mRy(yaw), mS(sz, sz, sz)), hung0 = S.hang && (C.hang || 0) > .12;
   let W = hung ? mM(mT(S.hang.x, S.hang.y + (L * .5 + .62) * sz + Math.sin(t * .9) * .005, S.hang.z), mRy(yaw + Math.sin(t * .7) * .04), mS(sz, sz, sz), mRx(-Math.PI / 2), mT(0, -hy, -L * .5))
     : mM(groundW(e.x, e.y, e.z), mT(0, g * .98, 0), mRz(a), mT(0, -hy, 0));
+  const Cg = C, headBareG = plan === 'cased' && (Cg.head || 0) > .6, neckBareG = plan === 'cased' ? (Cg.head || 0) > .2 : hung && (Cg.back || 0) > .8;
+  let livingHead = false; if (!headBareG) { try { livingHead = livingHead111(W, e, M, coat, dk, hung, side, !neckBareG); } catch (err) { CARC111.err = String(err && err.message || err); } }
   if (!furBegin111(e)) return false;
   try {
     const sides = C.sides != null ? C.sides : 0, Dl = Math.max(sides * .72, C.sideL || 0, (C.back || 0) * 1), Dr = Math.max(sides * .72, C.sideR || 0, (C.back || 0) * 1);
     const open = C.belly || 0, gap = Math.min(.06, open * .03 + Math.min(Dl, Dr) * 0);
     const zc = plan === 'cased' ? L * .55 - (L * 1.1) * ease111((C.case || 0) * .8 + (C.fore || 0) * .2) : (hung && plan === 'openhang') ? L * .55 - L * 1.15 * ease111(C.back || 0) : null;
     const mode = hung ? 'hang' : 'ground', spreadK = C.spread || 0;
+    const blow = isKid111(e) ? Math.min(1, C.blow || 0) * (1 - Math.min(1, (C.case || 0) * 1.5)) : 0; if (blow > 0) { const k = 1 + blow * .16 + Math.sin(t * 9) * .01 * blow; W = mM(W, mT(0, hy, 0), mS(k, k, 1 + blow * .05), mT(0, -hy, 0)); }
     fd111(W, K.body);
     /* the hide halves (left, right), outer and flesh side */
     const hideOn = !(plan === 'openhang' && (C.gut || 0) > 0) && !(plan === 'cased' && (C.head || 0) > .9);
@@ -287,14 +351,16 @@ function drawBigCarc111(e, M, coat, dk, t) {
       /* the cut down the inside of the leg, growing hoof to body */
       const lc = plan === 'cased' ? 0 : Math.min(1, (C.legs || 0) * 4 - li); if (lc > 0 && legsBare < .45) { const st = [knee[0] - sd * r2 * 1.02, knee[1], knee[2]]; fd111(seg111(W, [hip[0] - sd * r1, hip[1], hip[2]], d1, .0035, l1 * lc), K.line); if (lc > .5) fd111(seg111(W, st, dd, .003, l2 * .9), K.line); }
       /* ringed feet (cased: the hind feet) */
-      if (plan === 'cased' && !fr && (C.ring || 0) > (sd < 0 ? .1 : .55)) fd111(seg111(W, [knee[0] + dd[0] * l2 * .7, knee[1] + dd[1] * l2 * .7, knee[2] + dd[2] * l2 * .7], dd, r2 * 1.08, .006), K.line);
+      if (plan === 'cased' && (!fr || isKid111(e)) && (C.ring || 0) > (fr ? (sd < 0 ? .2 : .4) : (sd < 0 ? .6 : .8))) fd111(seg111(W, [knee[0] + dd[0] * l2 * .7, knee[1] + dd[1] * l2 * .7, knee[2] + dd[2] * l2 * .7], dd, r2 * 1.08, .006), K.line);
     }
+    if (isKid111(e) && (C.ring || 0) > .1 && (C.head || 0) < .5) fd111(seg111(W, [0, hy * 1.05, -L * .42], neckDir111(hung), o.neckR * 1.12, .006), K.line); /* the cut round the neck */
     /* neck and head: furred until the head is skinned (cased); a big head lies turned on its cheek */
     const nb = [0, hy + g * .2, -L * .48], hd = hung ? nrm111([0, .05, -1]) : nrm111([side * .5, .2, -1]);
     const headBare = plan === 'cased' && (C.head || 0) > .6, neckBare = plan === 'cased' ? (C.head || 0) > .2 : hung && (C.back || 0) > .8;
-    fd111(seg111(W, nb, hd, o.neckR * 1.05, o.neck + .06), neckBare ? K.unit : coatUnit111(coat));
-    const hp = [nb[0] + hd[0] * (o.neck + .06), nb[1] + hd[1] * (o.neck + .06), nb[2] + hd[2] * (o.neck + .06)];
-    headParts111(W, e.type, hp, hd, o, headBare ? null : coat, dk, K, side, hung);
+    if (livingHead) { if (neckBare) fd111(seg111(W, [0, hy * 1.05, -L * .42], neckDir111(hung), o.neckR * .95, o.neck), K.unit); }
+    else { fd111(seg111(W, nb, hd, o.neckR * 1.05, o.neck + .06), neckBare ? K.unit : coatUnit111(coat));
+      const hp = [nb[0] + hd[0] * (o.neck + .06), nb[1] + hd[1] * (o.neck + .06), nb[2] + hd[2] * (o.neck + .06)];
+      headParts111(W, e.type, hp, hd, o, headBare ? null : coat, dk, K, side, hung); }
     /* the open belly and the guts beside it */
     const gut = C.gut || 0; if (gut > 0) { const q = pf(0); fd111(mM(W, mT(0, q.cy - q.ry * .86, L * .02), mS(g * .3 * Math.min(1, gut * 2), g * .14, L * .36 * Math.min(1, gut * 3))), K.cavity);
       const G = hung ? groundW(S.hang.x, surfaceY(S.hang.x, S.hang.z), S.hang.z) : groundW(e.x, e.y, e.z), gk = Math.min(1, gut * 1.6), off = hung ? 0 : g * 1.9 * side;
@@ -327,7 +393,7 @@ const LEN111 = { cat111: [-.32, .24], shiprat111: [-.12, .1], rat72: [-.14, .12]
   const S = e && e.skin111;
   if (S && e.carcass72 && e.type !== 'rabbit' && M) {
     try {
-      if (M._o && (KIND111[e.type] === 'openhang' || KIND111[e.type] === 'flat' || (KIND111[e.type] === 'cased' && !LEN111[e.type]))) { if (drawBigCarc111(e, M, coat, dk, t)) return; }
+      if (M._o && (kindOf111(e) === 'openhang' || kindOf111(e) === 'flat' || (kindOf111(e) === 'cased' && !LEN111[e.type]))) { if (drawBigCarc111(e, M, coat, dk, t)) return; }
       else if (LEN111[e.type]) { const C = chans111(e), k = ease111((C.case || 0) * .75 + (C.fore || 0) * .1 + (C.head || 0) * .15), [zh, zr] = LEN111[e.type], s = typeof size111 === 'function' ? size111(e) : 1;
         const hx = -B[8], hy = -B[9], hz = -B[10], l = Math.hypot(hx, hy, hz) || 1, n = [hx / l, hy / l, hz / l], zc = (zr + (zh - .04 - zr) * k) * s; /* the line, from the tail toward (and past) the nose */
         const cx = B[12] + n[0] * -zc, cy = B[13] + n[1] * -zc, cz = B[14] + n[2] * -zc, F = FLESH111.small;
@@ -352,6 +418,7 @@ const RAG111 = { cur: null,
   if (!e || !down) { if (e) e.rag111 = null; return old.apply(this, arguments); }
   const now = performance.now(); if (!e.rag111) e.rag111 = { t0: now, dead: !!e.carcass72 };
   const r = e.rag111, a = (now - r.t0) / 1000, sd = e.side72 || (e.side72 = Math.random() < .5 ? 1 : -1);
+  if (e.carcass72) { try { ragPhys111(e, r, now); } catch (err) { CARC111.err = String(err && err.message || err); } } RAG111.ent = e;
   /* the fall: the legs go, it drops onto its side with a heavy little bounce */
   let f = a < .38 ? (a / .38) * (a / .38) : 1 + .07 * Math.sin((a - .38) * 17) * Math.exp(-(a - .38) * 7);
   /* carried or dragged: hangs limp and swings with your steps */
@@ -360,6 +427,45 @@ const RAG111 = { cur: null,
   if (e.skin111 || f === 1) { RAG111.cur = r.dead ? e : null; try { return old.apply(this, arguments); } finally { RAG111.cur = null; } }
   e.side72 = sd * f; RAG111.cur = r.dead ? e : null;
   try { return old.apply(this, arguments); } finally { e.side72 = sd; RAG111.cur = null; } }; }
+/* dead weight on real ground: a body keeps the speed it died with and skids to a stop; on ground steeper than it can grip
+   (about 35 degrees) it slides, and fast on a steep slope it tumbles over and over; it lies tilted to the slope; it stops at
+   the water. Stepped where it is drawn, from real time (a carcass nobody sees does not need to move). */
+function rotAxis111(ax, ang) { const [x, y, z] = nrm111(ax), c = Math.cos(ang), s = Math.sin(ang), t = 1 - c;
+  return m4111([t * x * x + c, t * x * y + s * z, t * x * z - s * y, 0, t * x * y - s * z, t * y * y + c, t * y * z + s * x, 0, t * x * z + s * y, t * y * z - s * x, t * z * z + c, 0, 0, 0, 0, 1]); }
+/* the ground is 1 m blocks: the slope is a plane fitted to the block tops round the body (5 by 5), not one step's edge */
+function grad111(x, z) { const h0 = surfaceY(x, z); let sx = 0, sz = 0, n = 0;
+  for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { if (!i && !j) continue; let h = surfaceY(x + i, z + j); if (h < 0) continue; h = Math.max(h0 - 3, Math.min(h0 + 3, h)); sx += i * (h - h0); sz += j * (h - h0); n++; }
+  return n ? [sx / 20, sz / 20] : [0, 0]; }
+function ragPhys111(e, r, now) {
+  const dt = Math.min(.05, Math.max(0, (now - (r.last || now)) / 1000)); r.last = now;
+  if (r.vx == null) { const sp = Math.hypot(e.vx || 0, e.vz || 0), k = sp > 6 ? 6 / sp : 1; r.vx = (e.vx || 0) * k; r.vz = (e.vz || 0) * k; r.tum = 0; r.n = [0, 1, 0]; }
+  const held = (typeof CARRY72 !== 'undefined' && CARRY72.e === e) || e.drag72 || e.carried63 || e.onHorse72 || e.hold111 || (e.skin111 && (e.skin111.i > 0 || e.skin111.p > 0));
+  const [gx, gz] = grad111(e.x, e.z), sl = Math.hypot(gx, gz);
+  if (!held && dt > 0) {
+    const G = 9.8, cosT = 1 / Math.sqrt(1 + sl * sl), sinT = sl * cosT, sp = Math.hypot(r.vx, r.vz), muS = .7, muK = .5;
+    if (!r.air && (sp > .02 || sl > muS)) { /* downhill pull minus sliding friction */
+      const dx = sl > 1e-4 ? -gx / sl : 0, dz = sl > 1e-4 ? -gz / sl : 0; r.vx += dx * G * sinT * dt; r.vz += dz * G * sinT * dt;
+      const sp2 = Math.hypot(r.vx, r.vz), fr = muK * G * cosT * dt; if (sp2 <= fr) { r.vx = r.vz = 0; } else { r.vx -= r.vx / sp2 * fr; r.vz -= r.vz / sp2 * fr; } }
+    const nx = e.x + r.vx * dt, nz = e.z + r.vz * dt, ny = surfaceY(nx, nz), gy = surfaceY(e.x, e.z);
+    if (ny < SEA - .3 || ny > (r.air ? e.y : gy) + .55) { r.vx *= .2; r.vz *= .2; if (Math.hypot(r.vx, r.vz) < .05) r.vx = r.vz = 0; } /* the water's edge, or a step up it cannot climb */
+    else { e.x = nx; e.z = nz; }
+    /* over a ledge it drops under its own weight, and lands with a thud (and a roll if it came down hard) */
+    const floor = surfaceY(e.x, e.z); if (floor >= 0) { if (e.y > floor + .02) { r.air = 1; r.vy = (r.vy || 0) - G * dt; e.y = Math.max(floor, e.y + r.vy * dt); if (e.y <= floor) { r.air = 0; if (r.vy < -3) r.tum += Math.sign(r.vx || 1) * .9; r.vy = 0; } } else { e.y = floor; r.air = 0; r.vy = 0; } }
+    const v = Math.hypot(r.vx, r.vz); if (v > 1.6 && sl > .55) r.tum += v * dt / Math.max(.12, ((e.def && e.def.w) || .3) * .5); /* rolling like a log */
+    else if (r.tum) { const k = Math.round(r.tum / Math.PI) * Math.PI; r.tum += (k - r.tum) * Math.min(1, dt * 6); } /* comes to rest on its side or its back */
+  }
+  /* lie along the ground: the slope's normal, eased */
+  const cl = Math.min(1, .58 / Math.max(1e-4, sl)), n = nrm111([-gx * cl, 1, -gz * cl]); r.n = nrm111([r.n[0] + (n[0] - r.n[0]) * .2, r.n[1] + (n[1] - r.n[1]) * .2, r.n[2] + (n[2] - r.n[2]) * .2]);
+  let T = null; const ang = Math.acos(Math.max(-1, Math.min(1, r.n[1])));
+  if (ang > .01) T = rotAxis111([r.n[2], 0, -r.n[0]], ang);
+  if (Math.abs(r.tum % (2 * Math.PI)) > .01) { const v = Math.hypot(r.vx, r.vz) || 1, R = rotAxis111([-(r.vz || 0) / v || 1, 0, (r.vx || 0) / v], r.tum); T = T ? mM(T, R) : R; }
+  e.tilt111 = T; }
+/* the tilt, put under any animal's drawing: about the point where it lies */
+const tiltB111 = (e, B) => { const T = e && e.tilt111; if (!T) return B; const h = ((e.def && e.def.w) || .3) * .3; return mM(mT(e.x, e.y + h, e.z), T, mT(-e.x, -e.y - h, -e.z), B); };
+for (const nm of ['drawQuad72', 'drawBird72', 'drawSeal72', 'drawTortoise72', 'drawSerpent72', 'drawLizard72']) { try {
+  const old = eval(nm); if (typeof old !== 'function') continue;
+  const w = function (B) { const e = arguments[4] && typeof arguments[4] === 'object' ? arguments[4] : RAG111.ent; if (e && e.tilt111 && e.carcass72 && !e.skin111) { const a = Array.prototype.slice.call(arguments); a[0] = tiltB111(e, B); return old.apply(this, a); } return old.apply(this, arguments); };
+  eval(nm + ' = w'); } catch (err) { CARC111.err = 'tilt ' + nm + ': ' + (err && err.message || err); } }
 /* the legs paddle for a few seconds after death (reflexes; seen in every kill), dying away: the fur models' jointed limbs... */
 { const old = limb111; limb111 = function (B, at, segs, lens, net, tint) { const e = RAG111.cur; if (e) { const k = RAG111.amp(e); if (k > .01) { const t = performance.now() / 1000, j = (at[0] * 37 + at[2] * 53); net = net.map((v, i) => v + Math.sin(t * (9 + i * 2) + j) * .45 * k * (i ? .6 : 1)); } } return old.call(this, B, at, segs, lens, net, tint); }; }
 /* ...and the older models' legs */
@@ -378,8 +484,13 @@ const RAG111 = { cur: null,
 /* test hook */
 window.__carc111 = {
   err: () => CARC111.err, kinds: () => Object.assign({}, KIND111),
-  lay: (type, i, p, d, side) => { for (const q of ents.slice()) if (q.skin111 && q.test111) removeEnt72(q); window.__wild111.closeup(type, 'down', d ?? .7, side || 0, {}); const r = ents.find(q => q.test111 && !q.dead && q.type === type); if (!r) return null; if (!r.carcass72) { r.hp = 0; makeCarcass72(r, null); } r.carcass72.at = now71(); delete r.hold111; r.skin111 = { i: i || 0, p: p || 0, torn: 0 }; SKIN111.laid = r; const pl = skinPlan111(r); return pl ? pl.map(s => s.k).join(',') : 'no plan'; },
+  lay: (type, i, p, d, side, young) => { for (const q of ents.slice()) if (q.skin111 && q.test111) removeEnt72(q); window.__wild111.closeup(type, 'down', d ?? .7, side || 0, {}); const r = ents.find(q => q.test111 && !q.dead && q.type === type); if (!r) return null; if (!r.carcass72) { r.hp = 0; makeCarcass72(r, null); } r.carcass72.at = now71(); delete r.hold111; if (young) { r.young111 = true; r.sz111 = .55; } r.skin111 = { i: i || 0, p: p || 0, torn: 0 }; SKIN111.laid = r; const pl = skinPlan111(r); return pl ? pl.map(s => s.k).join(',') : 'no plan'; },
   kill: (type, d, side) => { window.__wild111.closeup(type, 'walk', d ?? .7, side || 0, {}); const r = ents.find(q => q.test111 && !q.dead && q.type === type); if (!r) return null; delete r.hold111; r.hp = 0; makeCarcass72(r, null); return true; },
-  stray: name => isStray111({ K: { name } })
+  stray: name => isStray111({ K: { name } }),
+  /* drop one dead on the steepest ground near you, to watch it slide; then where it got to */
+  slope: (type, min) => { let best = null; for (let i = 0; i < 400; i++) { const a = i * 2.39996, r = 3 + (i % 40) * .6, x = P.x + Math.cos(a) * r, z = P.z + Math.sin(a) * r, y = surfaceY(x, z); if (y < SEA) continue; const [gx, gz] = grad111(x, z), sl = Math.hypot(gx, gz); if (sl > (min || .8) && sl < 2.2 && (!best || sl > best.sl)) best = { x, z, sl }; } if (!best) return null;
+    window.__wild111.closeup(type, 'walk', .7, 0, {}); const e = ents.find(q => q.test111 && !q.dead && q.type === type); if (!e) return null; delete e.hold111; e.x = best.x; e.z = best.z; e.y = surfaceY(best.x, best.z); e.hp = 0; makeCarcass72(e, null); CARC111.slid = { e, x: e.x, z: e.z, y: e.y };
+    P.x = best.x + 2.5; P.z = best.z + 2.5; P.y = surfaceY(P.x, P.z) + .05; return { sl: +best.sl.toFixed(2), deg: +(Math.atan(best.sl) * 57.3).toFixed(1) }; },
+  slid: () => { const S = CARC111.slid; if (!S) return null; const e = S.e, r = e.rag111 || {}; return { moved: +Math.hypot(e.x - S.x, e.z - S.z).toFixed(2), drop: +(S.y - e.y).toFixed(2), v: +Math.hypot(r.vx || 0, r.vz || 0).toFixed(2), tumble: +((r.tum || 0)).toFixed(2), tilt: !!e.tilt111 }; }
 };
 /* ===================== [CARCASS v1.11] END ===================== */

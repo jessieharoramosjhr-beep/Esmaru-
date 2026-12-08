@@ -16,7 +16,19 @@ module.exports = (async () => {
   await new Promise(r => server.listen(0, r));
   const url = `http://localhost:${server.address().port}/index.html`;
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, serviceWorkers: 'block', deviceScaleFactor: process.env.POSE || process.env.START_ONLY ? 2 : 1 });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, serviceWorkers: 'block', ...(process.env.TOUCH ? { hasTouch: true, isMobile: true } : {}), deviceScaleFactor: (process.env.POSE || process.env.START_ONLY) && !process.env.PAD ? 2 : 1 });
+  await ctx.addInitScript(() => { window.__HH_TEST = 1; });
+  /* PAD=1: a virtual standard gamepad the game reads like a real one; tests press it with window.__padPress(button, ms) */
+  if (process.env.PAD) await ctx.addInitScript(() => {
+    const B = Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 }));
+    const pad = window.__pad = { id: 'Xbox Wireless Controller (STANDARD GAMEPAD Vendor: 045e Product: 0b13)', index: 0, connected: true, mapping: 'standard', timestamp: 1, axes: [0, 0, 0, 0], buttons: B, vibrationActuator: null };
+    navigator.getGamepads = () => [pad, null, null, null];
+    window.__padDown = (i, on) => { B[i].pressed = B[i].touched = !!on; B[i].value = on ? 1 : 0; pad.timestamp++; };
+    /* a press lasts at least ms and at least 3 drawn frames (the test GPU is slow), then waits 3 frames released */
+    const frames = n => new Promise(r => { const f = () => (--n <= 0 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+    window.__padPress = async (i, ms) => { window.__padDown(i, true); await Promise.all([frames(3), new Promise(r => setTimeout(r, ms || 160))]); window.__padDown(i, false); await frames(3); };
+    window.__padAxis = (a, v) => { pad.axes[a] = v; pad.timestamp++; };
+  });
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
