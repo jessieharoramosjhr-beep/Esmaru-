@@ -710,7 +710,7 @@
   }
   function playerBusy() {
     try { if (!running || inMenu || paused || bmOn || P.dead) return true; if (CB.lock || (CB.swing) || CB.grap) return true; if (typeof BODY63 !== 'undefined' && (BODY63.carry || BODY63.phase)) return true;
-      if (typeof CINE84 !== 'undefined' && CINE84.on) return true; if (typeof CINE69 !== 'undefined' && CINE69.scene) return true; if (typeof DLG !== 'undefined' && DLG) return true; } catch (_) {}
+      if (typeof CINE84 !== 'undefined' && CINE84.on) return true; if (typeof CINE69 !== 'undefined' && CINE69.scene) return true; if (typeof DLG !== 'undefined' && DLG) return true; if (ACT.cur && ACT.cur.build16) return true; /* 1.10.2: working a building shift */ } catch (_) {}
     return false;
   }
   function rec(e) { const v = e.v; if (!v.temper11 || typeof v.temper11 !== 'object') v.temper11 = { bump: 0, stare: 0, lvl: 0, t: 0, cd: 0 }; return v.temper11; }
