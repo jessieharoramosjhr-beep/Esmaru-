@@ -8,6 +8,22 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await skipTour(); await page.waitForTimeout(600); await skipTour();
   console.log('clear', JSON.stringify(await page.evaluate(() => window.__strays111.clear())));
   await page.waitForTimeout(1500);
+  if (process.env.BIG) { /* the goat: on its back, peeled, hanging; then the player at each pose */
+    const BS = (process.env.BIGSTEPS || '1:.9,3:.6,5:.6,6:.5,7:.4').split(',');
+    for (const s of BS) {
+      const [i, p] = s.split(':').map(Number);
+      await page.evaluate(a => window.__wild111.aim(a), +(process.env.AIM || -.35));
+      if (i >= 6) { console.log('tree', JSON.stringify(await page.evaluate(() => window.__skin111.nearTree()))); await page.waitForTimeout(1500); }
+      const r = await page.evaluate(([i, p]) => { const ok = window.__skin111.layBig('goat72', i, p, .7); const h = i >= 6 ? window.__skin111.hangHere() : null; window.__skin111.start(); return [ok, h]; }, [i, p]);
+      await page.waitForTimeout(1500); await skipTour();
+      console.log('big', s, JSON.stringify(r), JSON.stringify(await page.evaluate(() => window.__skin111.state())));
+      await page.screenshot({ path: path.join(shots, 'goat-' + s.replace(/[:.]/g, '_') + '.png'), timeout: 60000 }).catch(() => {});
+      await page.evaluate(() => window.__skin111.stop());
+    }
+    const fin = await page.evaluate(() => ({ err: window.__skin111.err(), wild: window.__wild111.state().err }));
+    console.log(JSON.stringify(fin), errors.slice(0, 5));
+    await browser.close(); server.close(); process.exit(fin.err || fin.wild || errors.length ? 1 : 0);
+  }
   const STEPS = (process.env.STEPS || '0:0,0:.6,2:.8,3:.35,3:.8,4:.9,5:.6').split(',');
   for (const s of STEPS) {
     const [i, p] = s.split(':').map(Number);

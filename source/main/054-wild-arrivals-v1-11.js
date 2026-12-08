@@ -176,17 +176,20 @@ const FUR111 = { prog: null, fail: false, M: {} };
 function furProg111() {
   if (FUR111.prog || FUR111.fail) return FUR111.prog;
   try {
-    FUR111.prog = mkProg(`attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;attribute vec3 aF;uniform mat4 uVP,uModel;uniform vec3 uCam;varying vec3 vN,vV,vC,vF;varying float vD;
-void main(){vec4 wp=uModel*vec4(aPos,1.);gl_Position=uVP*wp;vN=normalize((uModel*vec4(aNor,0.)).xyz);vV=uCam-wp.xyz;vD=length(vV);vC=aCol;vF=aF;}`,
-`precision mediump float;uniform vec4 uColor;uniform vec3 uSkyCol,uSunD,uSunC;uniform float uSkyLevel,uAmb,uSunF,uBL,uShade,uSunUp,uInk,uNight;uniform vec4 uRim;varying vec3 vN,vV,vC,vF;varying float vD;${FOGF}
+    FUR111.prog = mkProg(`attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;attribute vec3 aF;uniform mat4 uVP,uModel;uniform vec3 uCam;varying vec3 vN,vV,vC,vF,vW;varying float vD;
+void main(){vec4 wp=uModel*vec4(aPos,1.);vW=wp.xyz;gl_Position=uVP*wp;vN=normalize((uModel*vec4(aNor,0.)).xyz);vV=uCam-wp.xyz;vD=length(vV);vC=aCol;vF=aF;}`,
+`precision mediump float;uniform vec4 uColor;uniform vec3 uSkyCol,uSunD,uSunC;uniform float uSkyLevel,uAmb,uSunF,uBL,uShade,uSunUp,uInk,uNight;uniform vec4 uRim,uFlesh,uFlesh2,uPeel;varying vec3 vN,vV,vC,vF,vW;varying float vD;${FOGF}
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 void main(){vec3 n=normalize(vN);vec3 V=normalize(vV);float facing=dot(n,V);if(facing<0.){n=-n;facing=-facing;}
 vec3 L=length(uSunD)>.1?normalize(uSunD):normalize(vec3(.4,.8,-.45));float key=uShade*uSunUp;float ndl=dot(n,L);float kind=vF.z;
+float fd=dot(vW,uPeel.xyz)+uPeel.w;float fm=uFlesh.a*smoothstep(-.002,.002,fd);float lip=uFlesh.a*(1.-smoothstep(0.,.024,-fd))*step(fd,0.);if(fm>.5)kind=3.;
 float fur=1.-step(.5,kind);float near=1.-smoothstep(2.5,9.,vD);
 vec2 g=vec2(vF.x*160.,vF.y*100.);vec2 cell=floor(g);float r=h21(cell);vec2 f=fract(g);
 float stroke=fur*near*step(.38,r)*smoothstep(0.,.2,f.x)*(1.-smoothstep(.6,1.,f.x))*(1.-smoothstep(.05,.3,abs(f.y-.5+(r-.5)*.5)));
 float grain=mix(1.,.94+.12*h21(floor(vec2(vF.x*260.,vF.y*170.))),fur*near);
 vec3 alb=vC*uColor.rgb*grain*(1.-stroke*.3)+vC*uColor.rgb*fur*near*.08*step(.95,r)*smoothstep(.3,.0,abs(f.x-.4));
+if(uFlesh.a>0.){float mv=.86+.26*sin(vW.x*95.+sin(vW.z*61.+vW.y*40.)*2.4)*sin(vW.y*73.+vW.z*35.);float fas=smoothstep(.9,1.,abs(sin(vW.z*52.+vW.x*21.+sin(vW.y*30.))));float spot=step(.985,h21(floor(vW.xz*260.)));
+vec3 fl=mix(uFlesh.rgb*mv,uFlesh2.rgb,fas*uFlesh2.a);fl=mix(fl,vec3(.42,.04,.05),spot*.8);alb=mix(alb,fl,fm);alb=mix(alb,alb*.55+vec3(.06,.05,.05),lip*.85);}
 float d=clamp((ndl+.35)/1.35,0.,1.);float s=.46+.54*d*key+.26*(1.-key)*(n.y*.5+.5);
 vec3 hemi=mix(vec3(.72,.66,.58),vec3(1.04,1.04,1.07),n.y*.5+.5);
 vec3 lit=max(uSkyCol*uSkyLevel*uSunF,vec3(.8,.88,1.)*uAmb)+vec3(1.,.74,.44)*uBL;

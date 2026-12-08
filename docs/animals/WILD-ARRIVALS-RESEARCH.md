@@ -312,3 +312,114 @@ Honest limits:
 - The carcass model is built from the living rabbit's parts, so the skinned body is a simplification. It has no separate ribs or muscles.
 - The legs of the lying carcass still sit a little stiffly.
 - The method in the video is a modern hunters' method. How the first islanders or the colonists skinned rabbits is not documented in what I found; the steps are generic and fit any hand method.
+
+## 9. Skinning every animal (Jessie's goat, pig and bull videos, and research)
+
+Any animal in the game can now be skinned, pets included. The four strays (Lolo, Sofia, Mantecas and Cheto) are the only exceptions: they never show the action. Each kind of animal is skinned the way it is really done (`054f-carcass-v1-11.js`). The progress bar names every step, the carcass changes at each one, and the player's pose matches the work.
+
+### The methods
+
+| Animal | Method | Steps |
+|---|---|---|
+| Rabbit | Tear by hand (section 8) | feet, tail, nick, pull, head, gut |
+| Goat, deer | Open skinning, then hung (Jessie's goat video) | bleed into a bowl; roll onto its back, legs up; cut down the inside of each leg; open the belly line from brisket to tail; lower legs off at the knees and hocks; fist the hide off the sides; hang head-down by the hind legs; pull the hide down off the back "like a sweatshirt"; gut hanging and joint |
+| Pig | On its back on the ground (Jessie's pig video) | bleed; lay on its back; cut round each foot, leaving a strip to pull on; down the inside of each leg; the belly line; peel the left side, then the right, the knife skimming the fat; the hide lies spread flat underneath; gut |
+| Bull | As the pig, but the lower legs come off at the knees and hocks; rolled with a pole | same as the pig |
+| Cat, rat, hare, lynx, wolf | Case skinning, as trappers do furbearers | ring the hind feet; cut heel to heel past the vent; peel the skin down inside out like a sock; work out the forelegs; ease off the head; gut |
+| Birds | Breast torn open; skin peeled with the feathers | breast; skin; wings off; feet and head off; gut |
+| Snake | Head off; skin peeled down like a sock | head; peel; gut |
+| Lizard | Slit along the belly; skin worked back | open; peel; gut |
+| Seal | Opened jaw to tail and flensed: hide and blubber come off together | back; open; peel left; peel right; gut |
+| Tortoise | Cut free of its shell | shell; gut |
+
+### What you see
+
+- **The hide.**
+  - The hide comes away in two halves from the belly line, each one rolling back over a thick lip.
+  - Each half has its hair on the outside and a pale, fat-streaked flesh side on the inside.
+  - A pig's or bull's hide ends up spread flat on the ground under the carcass like a sheet.
+  - A goat's hide hangs down over its shoulders once it is hung.
+- **The lines.**
+  - The belly cut grows from the brisket towards the tail as you work, and each leg gets its own cut line.
+  - Ring cuts show round the feet, and the pig keeps its strips of skin on the feet.
+  - A knife sits at the tip of the cut being made, and blood beads where it goes.
+- **The flesh.**
+  - **Goat and deer:** dark red meat under a shining purple-white membrane (the fell).
+  - **Pig:** white fat streaked with pink.
+  - **Bull:** cream fat in patches over dark red meat, with silvery membrane.
+  - **Seal:** thick blubber.
+  - The fur shader paints a "flesh plane" on small furred animals. Behind it the body is skinned: there is marbling, faint fascia lines, a few blood spots, and a darker band at the edge where the skin is still lifting.
+- **The cavity.**
+  - Gutting opens the body. Ruminants (goat, deer, bull) drop a big pale rumen first, then coils of gut, the dark liver and the pink lungs.
+- **The player's poses:**
+  - stooping;
+  - stooping to cut, sawing with the right hand and holding the skin back with the left;
+  - fisting, with a punching push between hide and meat;
+  - flaying, with long knife strokes against the fat;
+  - hauling on the rope to hang the carcass;
+  - cutting while it hangs;
+  - pinching, pulling and twisting for the small animals.
+
+### Dead animals (the ragdoll)
+
+- **The fall:** An animal that dies drops like dead weight. The body rolls onto its side in about half a second, bounces once and settles.
+- **The paddling:** For the next seven seconds the legs paddle and jerk, fading away. These are reflexes after death, not life: real animals paddle for seconds to minutes after death, and cattle for up to about three minutes after bleeding.
+- **Carried:** A carried carcass hangs limp and sways with your steps.
+- **Blood:** A pool spreads out under the body and darkens as it dries.
+
+### Freshness and toughness
+
+- How easily a carcass skins depends on how long it has been dead.
+- The game uses real rigor timings. Rigor sets in at:
+  - 15 minutes to 3 hours for pork;
+  - 6 to 12 hours for beef and lamb;
+  - about 5 to 6 hours for rabbit.
+- A carcass skinned warm is quick. One skinned in rigor is slow and tears more.
+- A bull takes about 2.4 times as long as a goat.
+
+
+### How skinning connects to the rest of the game (`054g-carcass-uses-v1-11.js`)
+
+Skinning is not a dead end: what comes off an animal feeds systems the game already has.
+
+| What you get | Where it goes |
+|---|---|
+| **Meat** by the animal's real size: goat 4, pig 6, bull 14, seal 5, cat 1. It scales with the kill's grade. | Food and cooking, as before; the butcher. |
+| **Hides** as goatskins of the carcass's grade: a goat 1, a bull 3 (an oxhide is several goatskins' worth of leather), a pig 1 rough, a wolf or seal 1. A torn hide drops a grade. | **Dressmaking** already sews the Originals' tamarco from goatskins; the hide market (butcher, market, tannery); and a new **zurrón** (goatskin + cord), the Originals' bag for gofio. |
+| **Fat**: tallow (goat, deer, bull), lard (pig), blubber (seal). | Sells with the hides. |
+| **Offal** | Food (it cooks to meat), and it is what the **pets and the strays** are fed first, before your own meat, as scraps always were. |
+| **Blood on you** (more for bigger animals) | The **hygiene** system: people smell it until you wash at a well, basin, tub or the steam. |
+| **Remains** (a gut pile and bones) left where you worked, drying over two days | The **rats** come to it, as they come to any carcass left out (the island-life scavenging), which feeds the rat side of the ecology. |
+
+The people around you react:
+
+- **Your own pet:** Skinning one ends it as a pet. Your other animals lose trust in you.
+- **A herder's goat:** It belongs to the herder. If someone sees you take it, that is theft, and the law follows.
+- **The Originals:** An Original who watches you at this work says what their people thought of it. Guanche embalmers were held unclean and kept apart, and on Gran Canaria the conquerors made captives into butchers as an insult. The game only voices this; it costs you nothing.
+
+Sources for this part:
+
+- [RAE historical dictionary of Canarian Spanish: *cairamo*](https://www.rae.es/tdhle/cairamo): a zurrón of goatskin for food, milk or kneading gofio. The same dictionary gives *tasufa*, an uncured, hairless bag for milk.
+- [ULPGC, *La tecnología: piel y cuero*](https://accedacris.ulpgc.es/bitstream/10553/24250/4/La_tecnolog%c3%ada_piel_y_cuero.pdf): the Canarian aboriginal skin-working tradition (I could not read its tanning detail).
+- [Wikipedia: Guanche mummies](https://en.wikipedia.org/wiki/Guanche_mummies) and [National Geographic](https://www.nationalgeographic.com/history/article/meet-the-mummies-youve-never-heard-of): embalmers were considered unclean, and the dead were sewn into cured goatskins.
+- A ULPGC document citing A. Sedeño on Telde: captives were made butchers, "a great insult". This is a secondary citation. I did not check the original wording, so the game does not quote it.
+
+### Honest limits
+
+- The carcasses are built from simple shapes. There are no separate muscles, ribs or tendons, and the hide halves are smooth sheets, not cloth.
+- The pig's body follows its living model's barrel, so on its back it looks boxier than a real pig.
+- A hide half still attached stands up beside the body like a low wall until it is peeled.
+- The heads are simple tapered shapes with ears, horns and a closed eye, not the living animals' full heads.
+- The fall is a scripted settle, not real physics. The animal does not tumble down slopes or drape over rocks.
+- Two of the most useful sources could not be read from this environment: a Cornell guide and an old butchery book on Project Gutenberg are both blocked by its network. The bird, snake and seal methods rest on general sources.
+- Guanche goatskin bags (*zurrones*) for gofio are well documented. I found nothing confirming that the Guanches case-skinned whole goats for them, so the game does not claim it.
+
+### Sources
+
+- Texas Tech University and Virginia Tech meat science guides on lamb and goat slaughter: the pelt is fisted off, and the fell is left on the meat.
+- Oklahoma State University, Meat & Livestock Australia, and The Provisioner, on beef: open at the brisket, cut down the belly midline, use a cradle. Hide pulling can tear fat off.
+- Montana State University extension, on deer: hung head-down, the hide pulls off like a sweatshirt.
+- Outdoor Life and the Missouri Department of Conservation, on rabbits and case skinning.
+- OpenTextBC *Meat Cutting and Processing* and Ohio State University, on rigor timings.
+- INRA and the University of Guelph, on post-mortem leg paddling.
+- The RAE historical dictionary and tucanarias.com, on the Guanche *zurrón*.
