@@ -398,8 +398,15 @@ function goTo(e,key,mk,dt){const v=e.v;
   if(v.pf){v.pfT+=dt;if(v.pfT>8){v.pf=false;v.path=null;v.pfT=0}return'fail'}
   if(v.riding)return'moving';
   if(!v.path){if(pathBudget<=0)return'wait';pathBudget--;const sp=mk();if(sp&&tryRide(e,sp.gx,sp.gz))return'moving';if(!sp){v.pf=true;return'fail'}
-    const p=findPath(Math.floor(e.x),Math.floor(e.y+.05),Math.floor(e.z),sp.goal,sp.gx,sp.gy,sp.gz,2600);if(p===null){v.pf=true;v.pfN=(v.pfN||0)+1;if(v.pfN>=3){v.pfN=0;rescueVillager(e)}return'fail'}v.pfN=0;v.path=p;v.pi=0}
-  if(v.pi>=v.path.length)return'arrived';followStep(e,dt);return v.pi>=v.path.length?'arrived':'moving'}
+    let p=findPath(Math.floor(e.x),Math.floor(e.y+.05),Math.floor(e.z),sp.goal,sp.gx,sp.gy,sp.gz,2600);v.wp=0;
+    /* 1.12.2: the search above covers about 25-30 blocks. For a longer walk, head for a reachable point on the way and search again from there */
+    if(p===null){p=wayPath1122(e,sp);if(p)v.wp=1}
+    if(p===null){v.pf=true;v.pfN=(v.pfN||0)+1;if(v.pfN>=3){v.pfN=0;rescueVillager(e)}return'fail'}v.pfN=0;v.path=p;v.pi=0}
+  if(v.pi>=v.path.length){if(v.wp){v.wp=0;v.path=null;return'moving'}return'arrived'}followStep(e,dt);if(v.pi>=v.path.length&&v.wp){v.wp=0;v.path=null;return'moving'}return v.pi>=v.path.length?'arrived':'moving'}
+function wayPath1122(e,sp){const sx=Math.floor(e.x),sy=Math.floor(e.y+.05),sz=Math.floor(e.z),dx=sp.gx-e.x,dz=sp.gz-e.z,d=Math.hypot(dx,dz);if(!(d>18))return null;const a0=Math.atan2(dz,dx);
+  for(const r of[17,10])for(const da of[0,.55,-.55,1.1,-1.1]){const a=a0+da,x=Math.floor(e.x+Math.cos(a)*r),z=Math.floor(e.z+Math.sin(a)*r),g=groundY(x,z);if(g<0)continue;let y=g+1;if(!standOK(x,y,z))continue;
+    const p=findPath(sx,sy,sz,nearGoal(x+.5,z+.5,y,1.5),x,y,z,1800);if(p&&p.length)return p}
+  return null}
 function villagerPace103(e,tx,tz){
   if(!e||e.type!=='villager')return null;
   const d=Math.hypot((tx??e.x)-e.x,(tz??e.z)-e.z);
