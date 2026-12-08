@@ -86,6 +86,10 @@
      const pb=document.createElement('button');pb.className='btn sm pts1122';pb.textContent='Save points ('+L.length+')';pb.title=title(L[0]);pb.onclick=ev=>{ev.stopPropagation();panel(n,()=>openWorlds());};b.parentNode.appendChild(pb);}}catch(_){}return r;};}
  /* the pause menu */
  HH.on('openPause:after',function(){try{if(!running||demo94IsSandbox()||document.getElementById('pts1122p'))return;const p=scr.querySelector('.panel');if(!p)return;const b=document.createElement('button');b.id='pts1122p';b.className='btn';b.textContent='Save points: go back to an earlier moment';b.onclick=()=>panel(curSlot,()=>{try{openPause()}catch(_){closePanel()}});p.appendChild(b);}catch(_){}},{id:'points1122/pause',owner:'claudeA',order:1122});
+ /* the pause hub (the menu Start and Escape open now) gets the same button; the old pause panel above is kept for where it still opens */
+ if(HH.handheld1202){const h=HH.handheld1202,old=h.openHub;h.openHub=function(){const r=old.apply(this,arguments);try{const box=document.querySelector('#hh1202-hub .hh1202-buttons');
+   if(running&&!demo94IsSandbox()&&box&&!document.getElementById('pts1122-hub')){const b=document.createElement('button');b.id='pts1122-hub';b.className='btn';const n=list(curSlot).length;b.textContent='Save points'+(n?' ('+n+')':'')+': go back to an earlier moment';
+    b.onclick=()=>h.runWorld(()=>panel(curSlot,()=>{try{closePanel();h.openHub();}catch(_){closePanel();}}));box.appendChild(b);}}catch(_){}return r;};}
  HH.points1122={capture,commit,withRoom,list,all:allPoints,total,remove,goBack,panel};
 })();
 /* ===================== [SAVE POINTS v1.12.2] END ===================== */

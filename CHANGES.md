@@ -1,3 +1,11 @@
+# 1.12.4 — The heir's island is eighteen years on, and the controller reaches it (build `esmaru-1.12.4-202612081807`)
+
+- **The Dark Path heir no longer starts at the landing.** Eighteen years on, the shore cargo still waited to be unloaded and first contact still watched from the trees. Every heir start (the Dark Path, A Life on the Island and First Light) now saves with the landing, first contact and the place at the fire lived, and loads that once, before the founder's fever and the handover. Worlds already in the heir's time pick it up the next time they are saved and loaded.
+- **The heir questions work with a controller.** The panel sat above the title screen, so the d-pad kept moving through the title buttons underneath it. It now takes the d-pad and A like any menu. Checked with a controller through the whole start: title, every question, the years panels, the succession film (A skips it), Toma's question, then walking with the left stick.
+- **Save points are in the pause menu again.** The pause menu Start and Escape open now is the newer hub, and the save points button had only been added to the old pause panel. It is in the hub now and opens the list of save points.
+- The heir start could run twice when the save store was busy: the store's wait for writes now gives up after a few seconds (reads come from memory, so loading in the same page never needed it).
+- **Installed copies update:** the cache name is `esmaru-v1.12.4-202612081807`.
+
 # 1.12.3 — The Heir’s Time after First Light (build `esmaru-1.12.3-202612081559`)
 
 - **The Heir’s Time can follow First Light.** Starting The Heir’s Time now asks first which story came before. The Dark Path start is unchanged. After First Light, you choose what became of the terms with the Keilan (they held, or they wore thin), what was spoken in the town, and who the heir is. The founder’s first chapters are set as lived (the landing, first contact, the first account and the place at the fire), the founder dies of the coast fever, and First Light’s own handover runs: eighteen years, the ships, the burials, and you play as the child. The years panel tells what the terms and the tongues came to, and how the Keilan regard you follows from it.

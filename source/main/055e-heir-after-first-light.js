@@ -43,7 +43,18 @@
  function founderSex(){try{return FAM.sex||(playerDNA().frame<.5?'f':'m');}catch(_){return'm';}}
  function surname(){const w=String(FAM.me||'').trim().split(/\s+/);return w.length>1?w.slice(1).join(' '):'';}
  const oldStaged=hr3StagedStart;
- hr3StagedStart=function(){const A=HR3.start;if(!A||A.past!=='light')return oldStaged.apply(this,arguments);
+ /* the Dark Path heir (and A Life on the Island, which starts the same way) had the same trouble: eighteen years on, the
+    shore landing still waited to be unloaded and the first contact still watched from the trees. Before its own start runs,
+    the world is saved with those chapters lived and loaded once; its start then runs as before. hr3start stays in storage
+    so the start is read again after the load. */
+ hr3StagedStart=function(){const A=HR3.start;if(!A)return oldStaged.apply(this,arguments);
+  if(A.past!=='light'){const h=H();if(h.preSettled)return oldStaged.apply(this,arguments);
+   h.past=A.custom?'custom':'dark';h.preSettled=1;HR3.start=null;
+   /* written again here: on the title screen the live menu world refuses every storage write, so the menu's copy was never kept */
+   try{localStorage.setItem('hr3start',JSON.stringify(A));}catch(_){}
+   try{if(CINE84.on)cine84Stop('heir1193');if(CINE69.scene)endStoryScene69(false);if(inMenu)closePanel();}catch(_){}
+   /* the start is read again from storage once the world has loaded (HR3.started is cleared only then, so it cannot run twice) */
+   setTimeout(()=>{try{saveGame(false);}catch(_){}let gone=false;const st=window.EsmaruStore,go=()=>{if(gone)return;gone=true;HR3.started=0;try{startGame(null,true);}catch(_){}};if(st)st.flush(1500).then(go,go);else go();},200);return true;}
   HR3.start=null;HR3.heirStart=A;try{localStorage.removeItem('hr3start');}catch(_){}
   try{if(CINE84.on)cine84Stop('heir1193');if(CINE69.scene)endStoryScene69(false);if(inMenu)closePanel();}catch(_){}
   try{const h=H();h.past='light';h.terms=A.terms;h.tongue=A.tongue;h.heir=A.heir;h.settle=1;h.fever=1;
@@ -64,11 +75,11 @@
    hr3Hit('lightStart');
   }catch(err){try{live3Err('hr3Light',err);}catch(_){}}
   /* save with the early chapters marked as lived, and load that save, so every chapter reads it the way it reads any save */
-  setTimeout(()=>{try{saveGame(false);}catch(_){}const st=window.EsmaruStore,go=()=>{try{startGame(null,true);}catch(_){}};if(st)st.flush().then(go,go);else go();},200);
+  setTimeout(()=>{try{saveGame(false);}catch(_){}const st=window.EsmaruStore,go=()=>{try{startGame(null,true);}catch(_){}};if(st)st.flush(1500).then(go,go);else go();},200);
   return true;};
  /* the saved chapters of a First Light heir's world: met, unloaded, camped, contact made, the place at the fire settled, no building lessons */
  const oldExtSave=extSave;
- extSave=function(){const d=oldExtSave.apply(this,arguments);try{if(d&&light()){
+ extSave=function(){const d=oldExtSave.apply(this,arguments);try{const h=H();if(d&&(light()||h.preSettled||h.gen1193)){
    d.shore18=Object.assign({},d.shore18,{met:true,metDay:d.shore18&&d.shore18.metDay||dayCount,unloaded:true,camp:true,guiding:false,nightsFrom:0});
    d.contact18=Object.assign({},d.contact18,{prepared:true,approached:true,water:true,following:0,phase:'none'});
    d.chapter19=Object.assign({},d.chapter19,{on:true,completed:true});
@@ -85,6 +96,9 @@
   add.push(h.terms==='worn'?'The terms wore thin. Each ship asked for ground, and '+me+' gave a little every year. The Keilan remember which fields were theirs.':'The terms held. The Keilan kept their houses and their water, and the town grew beside them.');
   add.push(h.tongue==='castilian'?'Castilian is the tongue of the book and the market. The Keilan children learned it to be paid.':'Both tongues are spoken in Ash Vale: Keilan at the well and the fire, Castilian in the book.');
   return add.concat(L);};
+ /* the heir's questions answer to a controller: the panel sits above the title screen, so the controller kept moving
+    through the title buttons underneath it */
+ HH.on('padRoot:filter',function(r){const b=document.getElementById('hr3start');return b&&b.isConnected&&b.querySelector('button')?b:r;},{id:'heir1123/pad',owner:'claudeA',stage:'padRoot#codex1185'});
  /* the heir menu notebook: a First Light heir's time is not the Dark Path */
  HH.heir1123={light,state:()=>Object.assign({},H())};
 })();

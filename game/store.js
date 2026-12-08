@@ -65,5 +65,7 @@
  /* backups: every Esmaru item, big or small, as one JSON file */
  function backup(){const items={};for(let i=0;i<ls.length;i++){const k=ls.key(i);if(k==null||!/^(hh|hr3|esmaru)/i.test(k))continue;const v=P.getItem.call(ls,k);if(v!=null)items[k]=v;}return{format:'esmaru-backup',version:1,made:new Date().toISOString(),items};}
  function restore(data){if(!data||data.format!=='esmaru-backup'||typeof data.items!=='object')throw new Error('This is not an Esmaru backup file.');let n=0;for(const [k,v]of Object.entries(data.items)){if(typeof v!=='string')continue;P.setItem.call(ls,k,v);n++;}return n;}
- window.EsmaruStore={ready:readyP,isReady:()=>ready,usingIndexedDB:()=>ok&&!!db,flush:async()=>{while(running.size)await Promise.all([...running.values()]);},estimate,backup,restore,persist};
+ window.EsmaruStore={ready:readyP,isReady:()=>ready,usingIndexedDB:()=>ok&&!!db,/* wait for the writes in flight, but never forever: with saves arriving all the time the queue may never be empty. Reads come
+   from memory, so a reload in the same page does not need the wait; it only helps before the page closes. */
+ flush:(ms=3000)=>Promise.race([(async()=>{while(running.size)await Promise.all([...running.values()]);})(),new Promise(r=>setTimeout(r,ms))]),estimate,backup,restore,persist};
 })();
