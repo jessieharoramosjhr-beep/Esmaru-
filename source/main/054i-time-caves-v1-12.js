@@ -14,7 +14,7 @@
    - FAR FUTURE: the island has gone under. You tread water in open ocean; dolphins, a whale, shearwaters.
    Saves: optional field timeCaves112 (how many visions, of which kind). Old saves load unchanged.
    Hook for later parts: HH.run('timecave:vision', {era, cave}) when a vision starts. */
-const TC112 = { cells: new Set(), mouth: new Set(), caves: [], err: '', fog: 0, rk: 0, vis: null, seen: 0, eras: { now: 0, past: 0, future: 0 }, hum: null, amb: null, lit: null, sbuf: null, dbuf: null, ov: null, cool: 0, verts: 0, built: 0 };
+const TC112 = { cells: new Set(), mouth: new Set(), caves: [], err: '', fog: 0, rk: 0, vis: null, seen: 0, eras: { now: 0, past: 0, future: 0 }, hum: null, amb: null, lit: null, sbuf: null, dbuf: null, ov: null, cool: 0, verts: 0, built: 0, ms: {} };
 const TC_QA112 = (() => { try { return !!(window.__HH_TEST || /[?&]qa\b/.test(location.search)); } catch (_) { return false; } })();
 function tcErr112(w, e) { TC112.err = w + ': ' + ((e && e.message) || e); try { logErr(TC112.err, 'timecaves112'); } catch (_) {} }
 
@@ -28,6 +28,42 @@ function tcPlace112() {
   /* the founding vale is levelled after the island is made (expandVale63 and the town), so no cave may sit in or near it */
   const sp = (typeof spawn !== 'undefined' && spawn && Number.isFinite(spawn.cx)) ? spawn : null;
   const inVale = (x, z) => sp && x > sp.cx - 38 && x < sp.cx + 40 && z > sp.cz - 33 && z < sp.cz + 40;
+  /* sea caves first: a mouth on the shore, a beach or the surf in front of it, a cliff over the tunnel (the coastal caves of
+     the islands: wave-cut arches in layered rock, a skylight where the roof has fallen in) */
+  const ocean = new Uint8Array(SX * SZ); { const q = []; const add = (x, z) => { const i = x + z * SX; if (!ocean[i] && terrainHeights[i] <= SEA) { ocean[i] = 1; q.push(i); } };
+    for (let x = 0; x < SX; x++) { add(x, 0); add(x, SZ - 1); } for (let z = 0; z < SZ; z++) { add(0, z); add(SX - 1, z); }
+    while (q.length) { const i = q.pop(), x = i % SX, z = (i / SX) | 0; if (x > 0) add(x - 1, z); if (x < SX - 1) add(x + 1, z); if (z > 0) add(x, z - 1); if (z < SZ - 1) add(x, z + 1); } }
+  TC112.ocean = ocean;
+  const free = (x, z, d) => { for (let k = -4; k <= -1; k++) for (let s = -2; s <= 2; s++) { const [a, b] = tcCell112(x, z, d, k, s); if (!inB(a, 0, b)) return false; const h = hA(a, b), j = a + b * SX; if (lotAt[j] > 0 || roadT[j]) return false;
+      for (let y = h + 1; y <= h + 3; y++) { const i = IDX(a, y, b), w = world[i]; if (psolid[i] || (w !== AIR && w !== WATER && w !== LEAVES && w !== LOG && B[w] && B[w].solid)) return false; } } return true; };
+  for (const roof of [5, 4]) { if (caves.length >= 8) break; const cand = [];
+    for (let z = 10; z < SZ - 10; z++) for (let x = 10; x < SX - 10; x++) { const g = hA(x, z); if (g < SEA + 1 || g > SEA + 3) continue;
+      for (let d = 0; d < 4; d++) { let ok = false, sc = 0, n = 0;
+        for (let k = -1; k >= -7 && !ok; k--) { const [a, b] = tcCell112(x, z, d, k, 0); if (inB(a, 0, b) && ocean[a + b * SX]) ok = true; }
+        for (let k = -2; k <= -1 && ok; k++) for (let s = -1; s <= 1 && ok; s++) { const [a, b] = tcCell112(x, z, d, k, s); if (hA(a, b) > g) ok = false; }
+        for (let s = -2; s <= 2 && ok; s++) { const [a, b] = tcCell112(x, z, d, 0, s); if (hA(a, b) < g) ok = false; }
+        for (let k = 3; k <= 8 && ok; k++) for (let s = -2; s <= 2 && ok; s++) { const [a, b] = tcCell112(x, z, d, k, s), h = hA(a, b); if (h < g + (Math.abs(s) < 2 ? roof : roof - 1)) ok = false; sc += h - g; n++; }
+        if (ok && !free(x, z, d)) ok = false;
+        if (ok) { const [ex, ez] = tcCell112(x, z, d, 8, 0); if (inVale(x, z) || inVale(ex, ez)) ok = false; }
+        if (ok) cand.push({ x, z, d, g, len: 8, wide: true, sea: true, sc: sc / n + R() * 3 }); } }
+    cand.sort((a, b) => b.sc - a.sc); TC112.diag.push('sea' + roof + ':' + cand.length);
+    for (const c of cand) { if (caves.length >= 8) break; if (caves.some(o => Math.hypot(o.x - c.x, o.z - c.z) < 30)) continue; caves.push(c); } }
+  /* too few sea cliffs: a rock stack rises from the beach and the sea has cut its cave into it */
+  for (let z = 14; z < SZ - 14 && caves.length < 8; z += 2) for (let x = 14; x < SX - 14 && caves.length < 8; x += 2) { const g = hA(x, z); if (g < SEA + 1 || g > SEA + 2) continue;
+    for (let d = 0; d < 4 && caves.length < 8; d++) { const [dx, dz] = TC_D112[d], cx = x + dx * 7, cz = z + dz * 7;
+      if (caves.some(o => Math.hypot(o.x - x, o.z - z) < 30) || inVale(x, z) || inVale(cx, cz)) continue;
+      let ok = false; for (let k = -1; k >= -6 && !ok; k--) { const [a, b] = tcCell112(x, z, d, k, 0); if (inB(a, 0, b) && ocean[a + b * SX]) ok = true; }
+      if (!ok || !free(x, z, d)) continue;
+      for (let j = -8; j <= 8 && ok; j++) for (let i = -8; i <= 8 && ok; i++) { const xx = cx + i, zz = cz + j; if (!inB(xx, 0, zz)) { ok = false; break; } if (Math.hypot(i, j) > 7.5) continue; const h = hA(xx, zz);
+        if (h > g + 6 || lotAt[xx + zz * SX] > 0 || roadT[xx + zz * SX]) ok = false;
+        for (let y = h + 1; y <= h + 12 && ok; y++) { const ii = IDX(xx, y, zz), w = world[ii]; if (psolid[ii] || treeTrunkCells.has(ii) || (w !== AIR && w !== WATER && w !== LEAVES && B[w] && B[w].solid)) ok = false; } }
+      if (!ok) continue;
+      const RR = 7.5, H = 9 + Math.floor(R() * 3);
+      for (let j = -8; j <= 8; j++) for (let i = -8; i <= 8; i++) { const xx = cx + i, zz = cz + j, r = Math.hypot(i, j) / RR; if (r >= 1) continue;
+        const nh = g + Math.round(H * Math.pow(1 - Math.pow(r, 4), .5) + (tcHash112(xx, zz, 7) - .5) * 1.2); const h0 = hA(xx, zz); if (nh <= h0) continue;
+        for (let y = h0 + 1; y <= nh; y++) world[IDX(xx, y, zz)] = y === nh ? GRASS : STONE;
+        terrainHeights[xx + zz * SX] = nh; try { recalcCol(xx, zz); } catch (_) {} }
+      caves.push({ x, z, d, g, len: 7, wide: true, sea: true, stack: true }); } }
   /* the deepest, highest-roofed caves first; gentler hillsides only if the island has too few cliffs */
   const tiers = [{ len: 8, roof: 5, side: 2, tol: 2, minD: 40 }, { len: 7, roof: 4, side: 1, tol: 2, minD: 30 }, { len: 6, roof: 4, side: 1, tol: 3, minD: 20 }, { len: 5, roof: 4, side: 1, tol: 3, minD: 12 }];
   for (const T of tiers) { if (caves.length >= 8) break; const cand = [];
@@ -77,6 +113,7 @@ function tcFell112(x0, z0, x1, z1, below) {
 }
 function tcCarve112(c) {
   const { x, z, d, g, len, wide } = c;
+  if (c.sea) { tcCarveSea112(c); return; }
   for (let k = 0; k <= len; k++) { const w = wide && k >= len - 3 ? 2 : 1;
     for (let s = -w; s <= w; s++) { const [a, b] = tcCell112(x, z, d, k, s); if (!inB(a, 0, b)) continue;
       const h0 = terrainHeights[a + b * SX], top = h0 >= g + 5 && k >= 3 ? g + 4 : g + 3;   /* a taller chamber only under a thick roof */
@@ -86,11 +123,47 @@ function tcCarve112(c) {
       world[IDX(a, g, b)] = open && k <= 1 ? GRASS : k > 2 ? STONE : DIRT;
       try { recalcCol(a, b); } catch (_) {} } }
 }
+/* a sea cave: an arch at the shore, five wide and five high in the middle; a narrower gallery; a round chamber at the back under
+   a skylight where the roof has fallen through; a sand floor the tide has laid, and a gully the surf runs up into */
+function tcCarveSea112(c) {
+  const { x, z, d, g, len } = c, arch = [3, 4, 5, 4, 3], gal = [0, 3, 4, 3, 0], ch = len - 3;
+  const sk = []; c.sky = null;
+  for (let k = 0; k <= len; k++) for (let s = -2; s <= 2; s++) {
+    const prof = k <= 1 || k >= ch ? arch : gal, up = prof[s + 2]; if (!up) continue;
+    const [a, b] = tcCell112(x, z, d, k, s); if (!inB(a, 0, b)) continue; const j = a + b * SX, h0 = terrainHeights[j];
+    /* keep at least one block of roof: where the cliff is thin the arch is lower */
+    const top = Math.min(g + up, k <= 1 ? Math.max(g + 2, h0 - 1) : Math.max(g + 3, h0 - 1));
+    for (let y = g + 1; y <= top; y++) world[IDX(a, y, b)] = AIR;
+    TC112.cells.add(j); if (h0 <= top) { terrainHeights[j] = g; TC112.mouth.add(j); }
+    world[IDX(a, g, b)] = SAND; if (world[IDX(a, g - 1, b)] === AIR) world[IDX(a, g - 1, b)] = STONE;
+    if (k === len - 1 && Math.abs(s) <= 1 && s >= 0) sk.push([a, b, top]);
+    try { recalcCol(a, b); } catch (_) {} }
+  /* the skylight: where the roof is thin enough, it has fallen in; open to the sky */
+  const thin = sk.length && sk.every(([a, b, top]) => terrainHeights[a + b * SX] - top <= 7);
+  if (thin) { for (const [a, b, top] of sk) { const j = a + b * SX, h0 = terrainHeights[j]; for (let y = top + 1; y <= h0; y++) world[IDX(a, y, b)] = AIR; terrainHeights[j] = g; TC112.mouth.add(j); try { recalcCol(a, b); } catch (_) {} }
+    const [a0, b0] = sk[0], [a1, b1] = sk[sk.length - 1]; c.sky = { x: (a0 + a1) / 2 + .5, z: (b0 + b1) / 2 + .5, y0: Math.max(...sk.map(q => q[2])) + 1, y1: Math.max(...sk.map(([a, b]) => c.g)) }; }
+  /* the gully: sea water runs up the beach and under the arch on one side, level with the sea */
+  if (g <= SEA + 2 && TC112.ocean) { const side = (tcHash112(x, z, 31) < .5 ? -1 : 1) * 2; let met = false;
+    for (let k = 1; k >= -8 && !met; k--) { const [a, b] = tcCell112(x, z, d, k, side); if (!inB(a, 0, b)) break; const j = a + b * SX; if (TC112.ocean[j]) { met = true; break; }
+      if (terrainHeights[j] > g) break;
+      for (let y = SEA + 1; y <= g + 3; y++) if (world[IDX(a, y, b)] !== AIR && y > SEA) world[IDX(a, y, b)] = y <= SEA ? WATER : AIR;
+      world[IDX(a, SEA, b)] = WATER; world[IDX(a, SEA - 1, b)] = SAND; terrainHeights[j] = SEA - 1; if (k >= 0) TC112.mouth.add(j); TC112.cells.add(j); try { recalcCol(a, b); } catch (_) {} }
+    c.gully = met ? side : 0; }
+}
 /* the walked ground is a smooth sheet over the heightmap (terrainPatch111); in a tunnel the heightmap is the roof, so inside a cave
    the body stands on the blocks instead, and the open mouth is drawn as blocks, not as a ramp blended up into the roof */
 { const old = terrainPatch111; terrainPatch111 = function (x, z) { if (TC112.cells.size && TC112.cells.has(x + z * SX)) return null; return old(x, z); }; }
 { const old = natCol; natCol = function (x, z) { if (TC112.mouth.size && x >= 0 && z >= 0 && x < SX && z < SZ && TC112.mouth.has(x + z * SX)) return false; return old(x, z); }; }
-{ const old = generate; generate = function () { const r = old.apply(this, arguments); try { tcPlace112(); } catch (e) { tcErr112('place', e); TC112.caves.length = 0; } return r; }; }
+/* the island as it was made, before anyone built on it: taken when generation ends, or just before the first man-made
+   features are laid at generation (the dry-stone walls, terraces and quay of [PARKOUR v119]); the caves are carved into it too.
+   Every start, a loaded save included, makes the island from its seed first, so this is always the untouched island. */
+function tcSnap112() { TC112.snap = { w: world.slice(), th: terrainHeights.slice(), seed: SEED }; }
+if (typeof pkw119Build === 'function') { const old = pkw119Build; pkw119Build = function () { try { if (!TC112.snap) tcSnap112(); } catch (_) {} return old.apply(this, arguments); }; }
+{ const old = generate; generate = function () { TC112.snap = null; const r = old.apply(this, arguments);
+    let W1 = null, H1 = null; try { if (!TC112.snap) tcSnap112(); W1 = world.slice(); H1 = terrainHeights.slice(); } catch (_) { TC112.snap = null; }
+    try { tcPlace112(); } catch (e) { tcErr112('place', e); TC112.caves.length = 0; }
+    try { const S0 = TC112.snap; if (S0 && W1) { for (let i = 0; i < world.length; i++) if (world[i] !== W1[i]) S0.w[i] = world[i]; for (let i = 0; i < H1.length; i++) if (terrainHeights[i] !== H1[i]) S0.th[i] = terrainHeights[i]; } } catch (_) { TC112.snap = null; }
+    return r; }; }
 
 /* where the player is against a cave: distance to the tunnel line, depth inside, side offset */
 function tcRel112(c, x, z) { const ox = x - c.mx, oz = z - c.mz, t = ox * c.dx + oz * c.dz, s = ox * c.dz - oz * c.dx; const tc = Math.max(0, Math.min(c.len || 8, t)); return { t, s, d: Math.hypot(t - tc, s) }; }
@@ -161,7 +234,7 @@ function tcMB112() {
 }
 
 /* ---------- the ground as it was or will be: the island's own natural shape, with nothing anyone built ---------- */
-function tcH112(x, z) { if (x < 1 || z < 1 || x >= SX - 2 || z >= SZ - 2) return SEA - 6; const x0 = Math.floor(x), z0 = Math.floor(z), fx = x - x0, fz = z - z0, h = (a, b) => terrainHeights[a + b * SX] + 1;
+function tcH112(x, z) { if (x < 1 || z < 1 || x >= SX - 2 || z >= SZ - 2) return SEA - 6; const x0 = Math.floor(x), z0 = Math.floor(z), fx = x - x0, fz = z - z0, G = TC112.hg, h = G ? (a, b) => G[a + b * (SX + 1)] : (a, b) => terrainHeights[a + b * SX] + 1;
   return (h(x0, z0) * (1 - fx) + h(x0 + 1, z0) * fx) * (1 - fz) + (h(x0, z0 + 1) * (1 - fx) + h(x0 + 1, z0 + 1) * fx) * fz; }
 const tcSlope112 = (x, z) => Math.hypot(tcH112(x + 1, z) - tcH112(x - 1, z), tcH112(x, z + 1) - tcH112(x, z - 1)) / 2;
 function tcGround112(M, cx, cz, R, st, colAt) { const sun = M.sun; M.sun = null;   /* the ground takes the shader's own light; a baked sun stripes the steep facets */
@@ -316,111 +389,135 @@ function tcHillHouse112(M, x, z, R) { const w = 4 + R() * 4, d = 4 + R() * 3, g 
   M.vg = [g, yt, .85, 1.02]; M.box(x, g - 1, z, x + w, yt, z + d, c); M.vg = null; M.panel('x', z - .02, -1, x + 1, x + 2, yt - 2.4, yt - 1.2, [.2, .22, .26], tcWin112(R())); M.panel('z', x - .02, -1, z + 1, z + 2, yt - 2.4, yt - 1.2, [.2, .22, .26], tcWin112(R()));
   M.box(x, yt, z, x + w, yt + .5, z + .15, tcJit112(c, .95)); }
 /* a Canary date palm: a thick trunk ringed with leaf scars, a full crown that moves in the wind */
-function tcPalm112(M, x, z, R, h) { const g = tcH112(x, z); h = h || 7 + R() * 6; const lean = (R() - .5) * .8;
+function tcPalm112(M, x, z, R, h, gy) { const g = gy === undefined ? tcH112(x, z) : gy; h = h || 7 + R() * 6; const lean = (R() - .5) * .8;
   for (let k = 0; k < 6; k++) { const a = g + k / 6 * h, b = g + (k + 1) / 6 * h, ox = lean * k / 6, ox2 = lean * (k + 1) / 6; M.quad([x + ox - .42, a, z], [x + ox + .42, a, z], [x + ox2 + .4, b, z], [x + ox2 - .4, b, z], [.46, .38, .3], 0, [0, 0, 1]); M.quad([x + ox, a, z - .42], [x + ox, a, z + .42], [x + ox2, b, z + .4], [x + ox2, b, z - .4], [.42, .35, .28], 0, [1, 0, 0]); }
   const tx = x + lean, ty = g + h; M.blob(tx, ty - .2, z, .7, .6, .7, [.4, .36, .22], 0, 6);
   const n = 16; for (let i = 0; i < n; i++) { const a = i / n * 6.2832 + R() * .2, L = 3.6 + R() * 1.2, up = (i % 2 ? .25 : .6), dx = Math.cos(a), dz = Math.sin(a), px = -dz * .45, pz = dx * .45;
     const m = [tx + dx * L * .55, ty + up, z + dz * L * .55], e = [tx + dx * L, ty - 1.1 - R() * .8, z + dz * L], c = [.23 + R() * .05, .42 + R() * .06, .18];
     M.tri([tx, ty, z], [m[0] + px, m[1], m[2] + pz], [m[0] - px, m[1], m[2] - pz], c, -1); M.tri([m[0] + px, m[1], m[2] + pz], e, [m[0] - px, m[1], m[2] - pz], tcJit112(c, .9), -1.4); } }
-function tcLamp112(M, x, z) { const g = tcH112(x, z); M.box(x - .08, g, z - .08, x + .08, g + 6, z + .08, [.3, .32, .34]); M.box(x - .08, g + 5.8, z - .08, x + 1.3, g + 5.95, z + .08, [.3, .32, .34]); M.box(x + .9, g + 5.6, z - .2, x + 1.4, g + 5.8, z + .2, [.95, .9, .7], 1); (M.lamps || (M.lamps = [])).push([x + 1.15, z]); }
-function tcCarStatic112(M, x, z, alongX, col) { const g = tcH112(x, z), L = 2.15, W = .9; const [a, b] = alongX ? [L, W] : [W, L];
-  M.box(x - a, g + .35, z - b, x + a, g + 1.05, z + b, col); const ca = alongX ? a * .55 : a, cb = alongX ? b : b * .55; M.box(x - ca, g + 1.05, z - cb, x + ca, g + 1.6, z + cb, [.16, .2, .26]); M.box(x - ca + .05, g + 1.6, z - cb + .05, x + ca - .05, g + 1.65, z + cb - .05, col); }
+function tcLamp112(M, x, z, gy) { const g = gy === undefined ? tcH112(x, z) : gy; M.box(x - .08, g, z - .08, x + .08, g + 6, z + .08, [.3, .32, .34]); M.box(x - .08, g + 5.8, z - .08, x + 1.3, g + 5.95, z + .08, [.3, .32, .34]); M.box(x + .9, g + 5.6, z - .2, x + 1.4, g + 5.8, z + .2, [.95, .9, .7], 1); (M.lamps || (M.lamps = [])).push(gy === undefined ? [x + 1.15, z] : [x + 1.15, z, gy]); }
+function tcCarStatic112(M, x, z, alongX, col, gy) { const g = gy === undefined ? tcH112(x, z) : gy, kinds = ['hatch', 'hatch', 'city', 'suv', 'suv', 'jeep', 'van', 'pickup'];
+  mwCar112(M, x, z, g, alongX, 1, kinds[Math.floor(tcHash112(x * 13, z * 13, 5) * kinds.length)], col || MW_CARCOL112[Math.floor(tcHash112(x * 7, z * 7, 6) * MW_CARCOL112.length)]); }
 
-function tcNowStatic112(M, cam, R) {
-  const cx = cam.x, cz = cam.z, Rad = 150, G = 24;
+/* The city the island becomes. It is one city, not a new one each time: every block is laid on the island's own 24 m
+   grid in world coordinates and draws its dice from its own place and the island's seed, so every cave and every visit
+   looks onto the same streets and towers. It stands on the island's real ground (the emptied island, see tcAlt112);
+   parks, steep slopes and the shore stay natural ground with the game's own trees and grass on them. U marks every
+   metre that is paved or built on, where the island's trees, grass and stones are left out. */
+function tcCityStatic112(M) {
+  const G = 24, U = new Uint8Array(SX * SZ), S0 = SEED | 0, sites = [];
+  const rng = (a, b, k) => { let sd = (tcHash112(a, b, S0 + k) * 4294967296) >>> 0 || 7; return () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; }; };
+  const mark = (x0, z0, x1, z1) => { for (let z = Math.max(0, Math.floor(z0)); z < Math.min(SZ, Math.ceil(z1)); z++) for (let x = Math.max(0, Math.floor(x0)); x < Math.min(SX, Math.ceil(x1)); x++) U[x + z * SX] = 1; };
+  const mouths = TC112.caves.filter(c => !c.closed).map(c => ({ x: c.mx - c.dx * 1.2, z: c.mz - c.dz * 1.2, yaw: c.yaw }));
+  const nearMouth = (x, z, r) => mouths.some(m => Math.hypot(x - m.x, z - m.z) < r);
   const roadAt = (x, z) => { const mx = ((x % G) + G) % G, mz = ((z % G) + G) % G; return mx < 6 || mz < 6; };
   const nearSea = (x, z) => { for (const [dx, dz] of [[8, 0], [-8, 0], [0, 8], [0, -8], [16, 0], [-16, 0], [0, 16], [0, -16]]) if (tcH112(x + dx, z + dz) < SEA + .9) return true; return false; };
-  tcGround112(M, cx, cz, 190, 2, (x, z, h, sl) => { const r = tcHash112(x * 7, z * 7, 3);
-    if (h < SEA + 2.4) return tcJit112([.13, .12, .12], .9 + r * .2);                                     /* black volcanic sand */
-    const lf = .5 + .25 * (Math.sin(x * .21 + z * .13) + Math.sin(z * .17 - x * .09));                       /* slow variation, not per-quad noise */
-    if (Math.hypot(x - cx, z - cz) < 10) return tcJit112([.7, .66, .58], .96 + r * .05);                    /* the mirador's paving */
-    if (sl > .55) return tcJit112(tcMix112([.42, .38, .3], [.34, .36, .24], lf), .96 + r * .06);            /* rock and scrub too steep to build */
-    if (h < SEA + 3.6) return [.7, .66, .58];                                                              /* the promenade */
-    if (roadAt(x, z)) { const mx = ((x % G) + G) % G, mz = ((z % G) + G) % G, edge = (mx < 6 && (mx < 1 || mx > 5)) || (mz < 6 && (mz < 1 || mz > 5)); return edge ? [.66, .64, .6] : tcJit112([.2, .2, .22], .95 + r * .1); }
-    return lf < .45 ? tcJit112([.32, .45, .22], .95 + r * .08) : tcJit112([.62, .6, .55], .96 + r * .06); });
-  /* road paint: dashed centre lines and zebra crossings */
-  for (let gx = Math.floor((cx - Rad) / G) * G; gx < cx + Rad; gx += G) for (let gz = Math.floor((cz - Rad) / G) * G; gz < cz + Rad; gz += G) {
-    for (let k = 7; k < G; k += 4) { const zx = gx + 3, zz = gz + k, h = tcH112(zx, zz); if (h > SEA + 3.6 && tcSlope112(zx, zz) < .55 && Math.hypot(zx - cx, zz - cz) > 10) M.quad([zx - .08, h + .04, zz], [zx + .08, h + .04, zz], [zx + .08, h + .04, zz + 2], [zx - .08, h + .04, zz + 2], [.95, .95, .9], 0, [0, 1, 0]);
-      const xx = gx + k, xz = gz + 3, h2 = tcH112(xx, xz); if (h2 > SEA + 3.6 && tcSlope112(xx, xz) < .55 && Math.hypot(xx - cx, xz - cz) > 10) M.quad([xx, h2 + .04, xz - .08], [xx + 2, h2 + .04, xz - .08], [xx + 2, h2 + .04, xz + .08], [xx, h2 + .04, xz + .08], [.95, .95, .9], 0, [0, 1, 0]); }
-    for (let s = 0; s < 6; s++) { const x = gx + 6.4 + s * .7, z = gz + 1, h = tcH112(x, z); if (h > SEA + 3.6 && tcSlope112(x, z) < .55) M.quad([x, h + .05, z], [x + .4, h + .05, z], [x + .4, h + .05, z + 4], [x, h + .05, z + 4], [.94, .94, .92], 0, [0, 1, 0]); }
-    if (R() < .7) tcLamp112(M, gx + 5.6, gz + 12); if (R() < .7) tcLamp112(M, gx + 12, gz + 5.6); }
-  /* blocks: pick the landmarks in front of the viewer first */
+  /* the blocks between the roads, and what each one is */
   const blocks = [];
-  for (let gx = Math.floor((cx - Rad) / G) * G; gx < cx + Rad; gx += G) for (let gz = Math.floor((cz - Rad) / G) * G; gz < cz + Rad; gz += G) {
-    const x0 = gx + 6.5, z0 = gz + 6.5, x1 = gx + G - .5, z1 = gz + G - .5, mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, dist = Math.hypot(mx - cx, mz - cz); if (dist > Rad || dist < 15) continue;
+  for (let gx = 0; gx < SX; gx += G) for (let gz = 0; gz < SZ; gz += G) {
+    const x0 = gx + 6.5, z0 = gz + 6.5, x1 = Math.min(gx + G - .5, SX - 3), z1 = Math.min(gz + G - .5, SZ - 3), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2; if (x1 - x0 < 8 || z1 - z0 < 8) continue;
     let lo = 1e9, hi = -1e9; for (let i = 0; i <= 4; i++) for (let j = 0; j <= 4; j++) { const h = tcH112(x0 + (x1 - x0) * i / 4, z0 + (z1 - z0) * j / 4); lo = Math.min(lo, h); hi = Math.max(hi, h); }
-    const ang = Math.atan2(mx - cx, mz - cz), view = Math.atan2(-Math.sin(cam.yaw), -Math.cos(cam.yaw)), da = Math.abs(((ang - view + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
-    blocks.push({ x0, z0, x1, z1, mx, mz, dist, lo, hi, da, sea: nearSea(mx, mz) });
-  }
-  const flat = b => b.lo > SEA + 3.6 && b.hi - b.lo < 5;
-  const pickLm = (dmin, dmax) => blocks.filter(b => !b.used && flat(b) && b.dist > dmin && b.dist < dmax).sort((a, b) => a.da - b.da)[0];
-  const sites = [];   /* where each building stands, for the photograph check */
-  const tw = pickLm(70, 140); if (tw) { tw.used = 'twin'; tcTwin112(M, tw.mx - 4.5, tw.mz - 3, tw.hi, R, true); tcTwin112(M, tw.mx + 6, tw.mz + 4, tw.hi, R, false); sites.push({ kind: 'twin', x: tw.mx + .75, z: tw.mz + .5, yb: tw.hi, top: tw.hi + 115, w: 26 }); }
-  const rt = pickLm(40, 110); if (rt) { rt.used = 'round'; tcRound112(M, rt.mx, rt.mz, rt.hi, R); sites.push({ kind: 'round', x: rt.mx, z: rt.mz, yb: rt.hi, top: rt.hi + 95, w: 36 }); }
-  let crane = null;
-  for (const b of blocks) { if (b.used) continue; const detail = b.dist < 95;
-    if (b.lo < SEA + 2.4) { if (b.dist < 110) for (let k = 0; k < 10; k++) { const x = b.x0 + R() * (b.x1 - b.x0), z = b.z0 + R() * (b.z1 - b.z0), h = tcH112(x, z); if (h < SEA + 1.1 || h > SEA + 2.5) continue;
+    if (hi < SEA + .5) continue;
+    const b = { gx, gz, x0, z0, x1, z1, mx, mz, lo, hi, sea: nearSea(mx, mz), R: rng(gx, gz, 112) };
+    b.kind = nearMouth(mx, mz, 20) ? 'park' : b.lo < SEA + 2.4 ? 'beach' : b.hi - b.lo > 5 ? 'hill' : null; blocks.push(b); }
+  /* the two landmarks stand on flat blocks the island's seed picks: the twin towers, and the round tower at least 50 m off */
+  const flat = blocks.filter(b => !b.kind).sort((a, b) => tcHash112(a.gx, a.gz, S0 + 7) - tcHash112(b.gx, b.gz, S0 + 7));
+  const tw = flat[0]; if (tw) tw.kind = 'twin'; const rt = flat.find(b => b !== tw && (!tw || Math.hypot(b.mx - tw.mx, b.mz - tw.mz) > 50)); if (rt) rt.kind = 'round';
+  for (const b of blocks) if (!b.kind) { const r = b.R(); b.kind = b.sea && r < .4 ? 'hotel' : r < .34 ? 'slab' : r < .66 ? 'mid' : r < .76 ? 'parking' : r < .86 ? 'plaza' : 'park'; }
+  const paved = { twin: 1, round: 1, hotel: 1, slab: 1, mid: 1, parking: 1, plaza: 1 };
+  const blockAt = (x, z) => { const gx = Math.floor(x / G) * G, gz = Math.floor(z / G) * G; return blocks.find(b => b.gx === gx && b.gz === gz && x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1); };
+  /* the paving: roads, kerbs, pavements, the promenade and each cave's mirador, laid 2 m at a time over the real ground */
+  const st = 2, sun = M.sun; M.sun = null;
+  for (let z = 2; z < SZ - 3; z += st) for (let x = 2; x < SX - 3; x += st) { const cx = x + st / 2, cz = z + st / 2, ha = tcH112(x, z), hb = tcH112(x + st, z), hc = tcH112(x + st, z + st), hd = tcH112(x, z + st), h = (ha + hb + hc + hd) / 4, sl = Math.max(Math.abs(ha - hc), Math.abs(hb - hd)) / st;
+    if (h < SEA + 2.4 || sl > .55) continue; const r = tcHash112(x * 7, z * 7, 3); let col = null;
+    if (nearMouth(cx, cz, 10)) col = tcJit112([.7, .66, .58], .96 + r * .05);
+    else if (h < SEA + 3.6) col = [.7, .66, .58];
+    else if (roadAt(cx, cz)) { const mx = ((cx % G) + G) % G, mz = ((cz % G) + G) % G, edge = (mx < 6 && (mx < 1.2 || mx > 4.8)) || (mz < 6 && (mz < 1.2 || mz > 4.8)); col = edge ? [.66, .64, .6] : tcJit112([.2, .2, .22], .95 + r * .1); }
+    else { const b = blockAt(cx, cz); if (b && paved[b.kind]) continue; }   /* a built block stands on its own level terrace */
+    if (!col) continue; mark(x, z, x + st, z + st); const L = .1;
+    M.quad([x, ha + L, z], [x + st, hb + L, z], [x + st, hc + L, z + st], [x, hd + L, z + st], col, 0, [0, 1, 0]); }
+  M.sun = sun;
+  /* road paint (dashed centre lines, zebra crossings) and the street lamps at the corners */
+  for (let gx = 0; gx < SX; gx += G) for (let gz = 0; gz < SZ; gz += G) { const R = rng(gx, gz, 211), ok = (x, z) => { const h = tcH112(x, z); return h > SEA + 3.6 && tcSlope112(x, z) < .55 && !nearMouth(x, z, 10); };
+    for (let k = 7; k < G; k += 4) { const zx = gx + 3, zz = gz + k, h = tcH112(zx, zz); if (ok(zx, zz) && ok(zx, zz + 2)) M.quad([zx - .08, h + .16, zz], [zx + .08, h + .16, zz], [zx + .08, tcH112(zx, zz + 2) + .16, zz + 2], [zx - .08, tcH112(zx, zz + 2) + .16, zz + 2], [.95, .95, .9], 0, [0, 1, 0]);
+      const xx = gx + k, xz = gz + 3, h2 = tcH112(xx, xz); if (ok(xx, xz) && ok(xx + 2, xz)) M.quad([xx, h2 + .16, xz - .08], [xx + 2, tcH112(xx + 2, xz) + .16, xz - .08], [xx + 2, tcH112(xx + 2, xz) + .16, xz + .08], [xx, h2 + .16, xz + .08], [.95, .95, .9], 0, [0, 1, 0]); }
+    for (let s = 0; s < 6; s++) { const x = gx + 6.4 + s * .7, z = gz + 1, h = tcH112(x, z); if (ok(x, z) && ok(x, z + 4)) M.quad([x, h + .17, z], [x + .4, h + .17, z], [x + .4, tcH112(x + .4, z + 4) + .17, z + 4], [x, tcH112(x, z + 4) + .17, z + 4], [.94, .94, .92], 0, [0, 1, 0]); }
+    if (R() < .7 && ok(gx + 5.6, gz + 12)) tcLamp112(M, gx + 5.6, gz + 12); if (R() < .7 && ok(gx + 12, gz + 5.6)) tcLamp112(M, gx + 12, gz + 5.6); }
+  /* the buildings */
+  let crane = null; const trees = [];
+  for (const b of blocks) { const R = b.R, detail = true;
+    if (b.kind === 'twin') { tcTwin112(M, b.mx - 4.5, b.mz - 3, b.hi, R, true); tcTwin112(M, b.mx + 6, b.mz + 4, b.hi, R, false); sites.push({ kind: 'twin', x: b.mx + .75, z: b.mz + .5, yb: b.hi, top: b.hi + 115, w: 26 }); continue; }
+    if (b.kind === 'round') { tcRound112(M, b.mx, b.mz, b.hi, R); sites.push({ kind: 'round', x: b.mx, z: b.mz, yb: b.hi, top: b.hi + 95, w: 36 }); continue; }
+    if (b.kind === 'park') { /* the island's own ground and trees, a path of benches through it */ continue; }
+    if (b.kind === 'beach') { for (let k = 0; k < 10; k++) { const x = b.x0 + R() * (b.x1 - b.x0), z = b.z0 + R() * (b.z1 - b.z0), h = tcH112(x, z); if (h < SEA + 1.1 || h > SEA + 2.5) continue;
         const uc = [[.9, .2, .2], [.1, .5, .8], [.95, .8, .2], [.95, .95, .95]][Math.floor(R() * 4)]; M.box(x - .04, h, z - .04, x + .04, h + 2.2, z + .04, [.8, .8, .8]); M.cyl(x, z, h + 2.1, h + 2.5, 1.3, 8, uc, 0, .1, true);
-        M.quad([x + .6, h + .03, z - .5], [x + 2.3, h + .03, z - .5], [x + 2.3, h + .03, z + .5], [x + .6, h + .03, z + .5], [[.9, .4, .5], [.3, .7, .9], [.95, .9, .4]][Math.floor(R() * 3)], 0, [0, 1, 0]); }
-      continue; }
-    if (b.hi - b.lo > 5) { if (b.dist < 140) for (let k = 0; k < 6; k++) tcHillHouse112(M, b.x0 + R() * (b.x1 - b.x0 - 6), b.z0 + R() * (b.z1 - b.z0 - 6), R); continue; }
-    const r = R(), pal = TC_PAL112[['ochre', 'beige', 'white', 'salmon', 'red', 'cream', 'yellow', 'terra'][Math.floor(R() * 8)]];
-    if (b.sea && r < .45) { /* a seafront hotel: a slab tower with a pool, loungers, parasols and palms */
-      const yt = tcSlab112(M, b.x0, b.z0, b.x1, b.z0 + 9, b.hi, 9 + Math.floor(R() * 10), pal, R, detail); sites.push({ kind: 'hotel', x: b.mx, z: b.mz, yb: b.hi, top: yt, w: b.x1 - b.x0, dist: b.dist });
-      const py = b.lo + .02, pz0 = b.z0 + 11, pz1 = b.z1 - 1.5; M.box(b.x0 + 2, b.lo - 1, pz0, b.x1 - 2, py + .3, pz1, [.92, .92, .9]); M.quad([b.x0 + 3, py + .34, pz0 + 1], [b.x1 - 3, py + .34, pz0 + 1], [b.x1 - 3, py + .34, pz1 - 1], [b.x0 + 3, py + .34, pz1 - 1], [.25, .7, .86], 0, [0, 1, 0]);
-      for (let u = b.x0 + 3; u < b.x1 - 3; u += 1.6) { M.box(u, py + .3, pz1 - .9, u + .7, py + .55, pz1 - .1, [.96, .96, .95]); }
-      tcPalm112(M, b.x0 + 1, b.z1 - 1, R); tcPalm112(M, b.x1 - 1, b.z1 - 1, R); continue; }
-    if (r < .38) { const along = R() < .5, w = along ? b.x1 - b.x0 : 10 + R() * 4, d = along ? 9 + R() * 3 : b.z1 - b.z0; const x0 = along ? b.x0 : b.x0 + R() * (b.x1 - b.x0 - w), z0 = along ? b.z0 + R() * (b.z1 - b.z0 - d) : b.z0;
-      const yt = tcSlab112(M, x0, z0, x0 + w, z0 + d, b.hi, 10 + Math.floor(R() * 13), pal, R, detail); if (detail) sites.push({ kind: 'slab', x: x0 + w / 2, z: z0 + d / 2, yb: b.hi, top: yt, w: Math.max(w, d), dist: b.dist }); if (!crane && b.dist > 40 && b.dist < 120) crane = { x: b.x1 - 2, z: b.z1 - 2, g: b.hi, h: 60 + R() * 20 }; continue; }
-    if (r < .78) { const split = R() < .5; if (split) { tcMid112(M, b.x0, b.z0, b.x1, b.z0 + 8, b.hi, 4 + Math.floor(R() * 5), pal, R, detail); tcMid112(M, b.x0, b.z1 - 8, b.x1, b.z1, b.hi, 4 + Math.floor(R() * 5), TC_PAL112[['white', 'cream', 'salmon', 'yellow'][Math.floor(R() * 4)]], R, detail); }
-      else tcMid112(M, b.x0, b.z0, b.x1, b.z1, b.hi, 5 + Math.floor(R() * 5), pal, R, detail); if (detail) sites.push({ kind: 'mid', x: b.mx, z: b.mz, yb: b.hi, top: b.hi + 22, w: b.x1 - b.x0, dist: b.dist }); continue; }
-    if (r < .88) { /* a parking lot under trees, as in photos 3 and 4 */
-      for (let u = b.x0 + 1; u < b.x1 - 2; u += 2.6) for (const zz of [b.z0 + 1.5, b.z0 + 7, b.z1 - 7, b.z1 - 1.5]) { const h = tcH112(u, zz); M.quad([u, h + .03, zz - 2.4], [u + .1, h + .03, zz - 2.4], [u + .1, h + .03, zz + 2.4], [u, h + .03, zz + 2.4], [.92, .92, .9], 0, [0, 1, 0]); if (R() < .78) tcCarStatic112(M, u + 1.3, zz, false, TC_CARCOL112[Math.floor(R() * TC_CARCOL112.length)]); }
-      for (let u = b.x0 + 3; u < b.x1; u += 6) { const z = (b.z0 + b.z1) / 2, g = tcH112(u, z); M.cyl(u, z, g, g + 2.2, .2, 6, [.38, .3, .22]); M.blob(u, g + 3.2, z, 1.8, 1.3, 1.8, [.2, .4, .18], -.4, 7); } continue; }
-    /* a plaza: palms, a pool with a fountain, benches, a red bin, lamps */
+        M.quad([x + .6, h + .05, z - .5], [x + 2.3, h + .05, z - .5], [x + 2.3, h + .05, z + .5], [x + .6, h + .05, z + .5], [[.9, .4, .5], [.3, .7, .9], [.95, .9, .4]][Math.floor(R() * 3)], 0, [0, 1, 0]); } continue; }
+    if (b.kind === 'hill') { for (let k = 0; k < 6; k++) { const x = b.x0 + R() * (b.x1 - b.x0 - 6), z = b.z0 + R() * (b.z1 - b.z0 - 6); if (nearMouth(x + 3, z + 3, 16) || tcH112(x, z) < SEA + 3) continue; tcHillHouse112(M, x, z, R); mark(x - 1, z - 1, x + 9, z + 8); } continue; }
+    /* every built block stands on a level terrace of pale stone, its retaining walls down to the lowest ground */
+    M.box(b.x0, b.lo - 1, b.z0, b.x1, b.hi + .12, b.z1, [.66, .63, .57]); mark(b.x0, b.z0, b.x1, b.z1); b.hi += .12;
+    const pal = TC_PAL112[['ochre', 'beige', 'white', 'salmon', 'red', 'cream', 'yellow', 'terra'][Math.floor(R() * 8)]];
+    if (b.kind === 'hotel') { const yt = tcSlab112(M, b.x0, b.z0, b.x1, b.z0 + 9, b.hi, 9 + Math.floor(R() * 10), pal, R, detail); sites.push({ kind: 'hotel', x: b.mx, z: b.mz, yb: b.hi, top: yt, w: b.x1 - b.x0 });
+      const py = b.hi - .3, pz0 = b.z0 + 11, pz1 = b.z1 - 1.5; M.box(b.x0 + 2, b.lo - 1, pz0, b.x1 - 2, py + .3, pz1, [.92, .92, .9]); M.quad([b.x0 + 3, py + .34, pz0 + 1], [b.x1 - 3, py + .34, pz0 + 1], [b.x1 - 3, py + .34, pz1 - 1], [b.x0 + 3, py + .34, pz1 - 1], [.25, .7, .86], 0, [0, 1, 0]);
+      for (let u = b.x0 + 3; u < b.x1 - 3; u += 1.6) M.box(u, py + .3, pz1 - .9, u + .7, py + .55, pz1 - .1, [.96, .96, .95]);
+      tcPalm112(M, b.x0 + 1, b.z1 - 1, R, 0, b.hi); tcPalm112(M, b.x1 - 1, b.z1 - 1, R, 0, b.hi); continue; }
+    if (b.kind === 'slab') { const along = R() < .5, w = along ? b.x1 - b.x0 : 10 + R() * 4, d = along ? 9 + R() * 3 : b.z1 - b.z0; const x0 = along ? b.x0 : b.x0 + R() * (b.x1 - b.x0 - w), z0 = along ? b.z0 + R() * (b.z1 - b.z0 - d) : b.z0;
+      const yt = tcSlab112(M, x0, z0, x0 + w, z0 + d, b.hi, 10 + Math.floor(R() * 13), pal, R, detail); sites.push({ kind: 'slab', x: x0 + w / 2, z: z0 + d / 2, yb: b.hi, top: yt, w: Math.max(w, d) });
+      if (!crane && R() < .5) crane = { x: b.x1 - 2, z: b.z1 - 2, g: b.hi, h: 60 + R() * 20 }; continue; }
+    if (b.kind === 'mid') { const split = R() < .5; if (split) { tcMid112(M, b.x0, b.z0, b.x1, b.z0 + 8, b.hi, 4 + Math.floor(R() * 5), pal, R, detail); tcMid112(M, b.x0, b.z1 - 8, b.x1, b.z1, b.hi, 4 + Math.floor(R() * 5), TC_PAL112[['white', 'cream', 'salmon', 'yellow'][Math.floor(R() * 4)]], R, detail); }
+      else tcMid112(M, b.x0, b.z0, b.x1, b.z1, b.hi, 5 + Math.floor(R() * 5), pal, R, detail); sites.push({ kind: 'mid', x: b.mx, z: b.mz, yb: b.hi, top: b.hi + 22, w: b.x1 - b.x0 }); continue; }
+    if (b.kind === 'parking') { /* a parking lot shaded by a row of the island's own trees */
+      for (let u = b.x0 + 1; u < b.x1 - 2; u += 2.6) for (const zz of [b.z0 + 1.5, b.z0 + 7, b.z1 - 7, b.z1 - 1.5]) { const h = b.hi; M.quad([u, h + .02, zz - 2.4], [u + .1, h + .02, zz - 2.4], [u + .1, h + .02, zz + 2.4], [u, h + .02, zz + 2.4], [.92, .92, .9], 0, [0, 1, 0]); if (R() < .78) tcCarStatic112(M, u + 1.3, zz, false, null, h); }
+      for (let u = b.x0 + 3; u < b.x1; u += 6) trees.push({ x: u, z: (b.z0 + b.z1) / 2, y: b.hi, sp: 'beech', h: 6, seed: R() }); continue; }
+    /* a plaza: palms, a pool with a fountain, benches, a red bin, lamps, and plane trees from the island's own kinds */
     const g = b.hi; M.box(b.x0, b.lo - 1, b.z0, b.x1, g + .15, b.z1, [.74, .7, .64]);
     for (let u = b.x0 + 1; u < b.x1; u += 2) M.quad([u, g + .17, b.z0], [u + .08, g + .17, b.z0], [u + .08, g + .17, b.z1], [u, g + .17, b.z1], [.6, .56, .5], 0, [0, 1, 0]);
     const pw = 7, pcx = b.mx, pcz = b.mz; M.box(pcx - pw, g + .15, pcz - pw / 2, pcx + pw, g + .6, pcz + pw / 2, [.85, .85, .83]); M.quad([pcx - pw + .3, g + .55, pcz - pw / 2 + .3], [pcx + pw - .3, g + .55, pcz - pw / 2 + .3], [pcx + pw - .3, g + .55, pcz + pw / 2 - .3], [pcx - pw + .3, g + .55, pcz + pw / 2 - .3], [.28, .72, .82], 0, [0, 1, 0]);
-    for (const [px, pz] of [[b.x0 + 2, b.z0 + 2], [b.x1 - 2, b.z0 + 2], [b.x0 + 2, b.z1 - 2], [b.x1 - 2, b.z1 - 2], [b.mx, b.z0 + 1.5], [b.mx, b.z1 - 1.5]]) tcPalm112(M, px, pz, R, 9 + R() * 5);
+    for (const [px, pz] of [[b.x0 + 2, b.z0 + 2], [b.x1 - 2, b.z0 + 2], [b.x0 + 2, b.z1 - 2], [b.x1 - 2, b.z1 - 2]]) tcPalm112(M, px, pz, R, 9 + R() * 5, g + .15);
+    for (const [px, pz] of [[b.mx, b.z0 + 1.5], [b.mx, b.z1 - 1.5]]) trees.push({ x: px, z: pz, y: g + .15, sp: 'poplar', h: 7, seed: R() });
     for (let k = 0; k < 4; k++) { const bx = b.x0 + 3 + k * 4, bz = b.z1 - 4; M.box(bx, g + .15, bz, bx + 1.8, g + .6, bz + .5, [.5, .34, .2]); }
-    M.cyl(b.x0 + 1.2, b.mz, g + .15, g + 1.1, .3, 8, [.85, .1, .1]); tcLamp112(M, b.x0 + 1, b.z0 + 6); tcLamp112(M, b.x1 - 1, b.z1 - 6);
+    M.cyl(b.x0 + 1.2, b.mz, g + .15, g + 1.1, .3, 8, [.85, .1, .1]); tcLamp112(M, b.x0 + 1, b.z0 + 6, g + .15); tcLamp112(M, b.x1 - 1, b.z1 - 6, g + .15);
   }
-  /* the promenade: palms in a row, along the edge of the beach */
-  for (let a = 0; a < 6.28; a += .02) for (const rr of [30, 60, 90, 120]) { const x = cx + Math.sin(a) * rr, z = cz + Math.cos(a) * rr, h = tcH112(x, z); if (h > SEA + 2.6 && h < SEA + 3.4 && tcHash112(x | 0, z | 0, 9) < .12) tcPalm112(M, x, z, R, 8 + R() * 4); }
-  /* the viewpoint railing at the cave mouth, which is now a mirador */
-  const yaw = cam.yaw, fx = -Math.sin(yaw), fz = -Math.cos(yaw), sx = Math.cos(yaw), sz = -Math.sin(yaw), g0 = tcH112(cx + fx * 6, cz + fz * 6);
-  for (let s = -6; s <= 6; s += 1.5) { const x = cx + fx * 6 + sx * s, z = cz + fz * 6 + sz * s; M.box(x - .06, g0, z - .06, x + .06, g0 + 1.05, z + .06, [.25, .28, .3]); }
-  M.quad([cx + fx * 6 - sx * 6, g0 + 1.05, cz + fz * 6 - sz * 6], [cx + fx * 6 + sx * 6, g0 + 1.05, cz + fz * 6 + sz * 6], [cx + fx * 6 + sx * 6, g0 + 1.15, cz + fz * 6 + sz * 6], [cx + fx * 6 - sx * 6, g0 + 1.15, cz + fz * 6 - sz * 6], [.25, .28, .3], 0, [fx, 0, fz]);
-  return { crane, sites };
+  /* the promenade: palms in a row along the top of the beach */
+  for (let z = 4; z < SZ - 4; z += 2) for (let x = 4; x < SX - 4; x += 2) { const h = tcH112(x, z); if (h > SEA + 2.6 && h < SEA + 3.4 && tcHash112(x, z, S0 + 9) < .07 && !nearMouth(x, z, 8)) { tcPalm112(M, x, z, rng(x, z, 31), 8 + tcHash112(z, x, S0) * 4); mark(x - 1, z - 1, x + 2, z + 2); } }
+  /* each cave's mouth is a mirador now: a railing six metres out */
+  for (const m of mouths) { const fx = -Math.sin(m.yaw), fz = -Math.cos(m.yaw), sx = Math.cos(m.yaw), sz = -Math.sin(m.yaw), g0 = tcH112(m.x + fx * 6, m.z + fz * 6);
+    for (let s = -6; s <= 6; s += 1.5) { const x = m.x + fx * 6 + sx * s, z = m.z + fz * 6 + sz * s; M.box(x - .06, g0, z - .06, x + .06, g0 + 1.05, z + .06, [.25, .28, .3]); }
+    M.quad([m.x + fx * 6 - sx * 6, g0 + 1.05, m.z + fz * 6 - sz * 6], [m.x + fx * 6 + sx * 6, g0 + 1.05, m.z + fz * 6 + sz * 6], [m.x + fx * 6 + sx * 6, g0 + 1.15, m.z + fz * 6 + sz * 6], [m.x + fx * 6 - sx * 6, g0 + 1.15, m.z + fz * 6 - sz * 6], [.25, .28, .3], 0, [fx, 0, fz]); }
+  for (const t of trees) mark(t.x - 1.5, t.z - 1.5, t.x + 1.5, t.z + 1.5);
+  for (const q of sites) mark(q.x - q.w / 2 - 2, q.z - q.w / 2 - 2, q.x + q.w / 2 + 2, q.z + q.w / 2 + 2);
+  return { crane, sites, U, trees };
 }
 /* things that move in the city: cars and the yellow bus on the roads, walkers on the pavements, tourists at the
    railing with their phones, a tower crane slowly turning, a plane crossing high up */
 function tcNowSetup112(v, R) { const cam = v.cam, G = 24, cars = [], people = [];
   for (let k = 0; k < 70; k++) { const alongX = R() < .5, line = Math.round((alongX ? cam.z : cam.x) / G + (R() - .5) * 10) * G + (R() < .5 ? 2.2 : 3.8), dir = (line % G) < 3 ? 1 : -1;
-    cars.push({ alongX, line, s: (R() - .5) * 280, v: (7 + R() * 7) * dir, col: R() < .06 ? [.96, .8, .1] : TC_CARCOL112[Math.floor(R() * TC_CARCOL112.length)], bus: R() < .06 }); }
-  const shirts = [[.95, .95, .95], [.9, .2, .25], [.2, .5, .9], [.98, .8, .2], [.3, .75, .5], [.95, .5, .65], [.15, .15, .2], [.6, .3, .8]];
-  for (let k = 0; k < 90; k++) { const alongX = R() < .5, line = Math.round((alongX ? cam.z : cam.x) / G + (R() - .5) * 8) * G + (R() < .5 ? .5 : 5.5);
-    people.push({ alongX, line, s: (R() - .5) * 200, v: (1 + R() * .6) * (R() < .5 ? 1 : -1), shirt: shirts[Math.floor(R() * shirts.length)], legs: R() < .6 ? [.85, .8, .7] : [.2, .25, .4], skin: [[.95, .78, .65], [.75, .55, .4], [.45, .3, .22], [.98, .84, .74]][Math.floor(R() * 4)], phone: R() < .35, case_: R() < .12, ph: R() * 6 }); }
+    cars.push({ alongX, line, s: (R() - .5) * 280, v: (7 + R() * 7) * dir, col: MW_CARCOL112[Math.floor(R() * MW_CARCOL112.length)], kind: ['hatch', 'hatch', 'hatch', 'city', 'suv', 'suv', 'jeep', 'van', 'pickup'][Math.floor(R() * 9)], bus: R() < .06 }); }
+  /* the people are the game's own MakeHuman bodies, in the clothes of 2026 */
+  for (let k = 0; k < 48; k++) { const alongX = R() < .5, line = Math.round((alongX ? cam.z : cam.x) / G + (R() - .5) * 6) * G + (R() < .5 ? .6 : 5.4);
+    people.push({ alongX, line, s: (R() - .5) * 140, v: (1.1 + R() * .5) * (R() < .5 ? 1 : -1), dn: tcModernDNA112(R), phone: R() < .3 }); }
   const yaw = cam.yaw, fx = -Math.sin(yaw), fz = -Math.cos(yaw), sx = Math.cos(yaw), sz = -Math.sin(yaw);
-  const tour = [{ x: cam.x + fx * 4.6 + sx * 2.4, z: cam.z + fz * 4.6 + sz * 2.4, face: yaw + Math.PI, phone: true, shirt: [.95, .5, .65] }, { x: cam.x + fx * 5 - sx * 2, z: cam.z + fz * 5 - sz * 2, face: yaw, phone: false, shirt: [.2, .5, .9], point: true }, { x: cam.x + fx * 5.2 - sx * 3.4, z: cam.z + fz * 5.2 - sz * 3.4, face: yaw + Math.PI * .8, phone: true, shirt: [.98, .8, .2] }];
+  const tour = [{ x: cam.x + fx * 4.6 + sx * 2.4, z: cam.z + fz * 4.6 + sz * 2.4, face: yaw + Math.PI, phone: true }, { x: cam.x + fx * 5 - sx * 2, z: cam.z + fz * 5 - sz * 2, face: yaw, point: true }, { x: cam.x + fx * 5.2 - sx * 3.4, z: cam.z + fz * 5.2 - sz * 3.4, face: yaw + Math.PI * .8, phone: true }];
+  for (const p of tour) p.dn = tcModernDNA112(R);
   Object.assign(v, { cars, people, tour, plane: { a: R() * 6.28, y: SEA + 260 } });
 }
-function tcPerson112(M, x, z, face, t, o) { const g = tcH112(x, z), fx = -Math.sin(face), fz = -Math.cos(face), sx = Math.cos(face), sz = -Math.sin(face), sw = Math.sin(t * 7 + (o.ph || 0)) * (o.walk ? .35 : 0);
-  const P_ = (f, s, y) => [x + fx * f + sx * s, g + y, z + fz * f + sz * s], bx = (f0, f1, s0, s1, y0, y1, c) => { const p = [P_(f0, s0, y0), P_(f1, s0, y0), P_(f1, s1, y0), P_(f0, s1, y0)], q = [P_(f0, s0, y1), P_(f1, s0, y1), P_(f1, s1, y1), P_(f0, s1, y1)];
-    M.quad(q[0], q[1], q[2], q[3], c, 0, [0, 1, 0]); for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; M.quad(p[i], p[j], q[j], q[i], tcJit112(c, .9), 0); } };
-  bx(-.08 + sw * .4, .08 + sw * .4, -.2, -.04, 0, .85, o.legs); bx(-.08 - sw * .4, .08 - sw * .4, .04, .2, 0, .85, o.legs);
-  bx(-.13, .13, -.24, .24, .85, 1.45, o.shirt); bx(-.1, .12, -.12, .12, 1.45, 1.72, o.skin || [.9, .75, .62]); bx(-.12, .1, -.13, .13, 1.66, 1.78, [.2, .14, .1]);
-  if (o.phone) { bx(.1, .5, .14, .24, 1.25, 1.5, o.skin || [.9, .75, .62]); bx(.48, .52, .1, .26, 1.45, 1.75, [.08, .08, .1]); } else if (o.point) { bx(.1, .75, .14, .24, 1.35, 1.45, o.skin || [.9, .75, .62]); }
-  else { bx(-.06 - sw * .3, .06 - sw * .3, -.32, -.24, .9, 1.4, o.skin || [.9, .75, .62]); bx(-.06 + sw * .3, .06 + sw * .3, .24, .32, .9, 1.4, o.skin || [.9, .75, .62]); }
-  if (o.case_) bx(-.5, -.25, .3, .55, .1, .75, [.15, .3, .55]); }
+/* someone living here in 2026. Most of the island's people are of European descent or mixed, some darker: skin is
+   0 lightest to 1 darkest on the game's own ramp. Summer clothes: t-shirts, jeans or chinos, skirts and dresses, shoes. */
+function tcModernDNA112(R) { const fem = R() < .5, u = R(), skin = u < .55 ? .04 + R() * .24 : u < .9 ? .32 + R() * .23 : .6 + R() * .25;
+  const d = randomDNA(fem ? 'f' : 'm', { skin }); if (d.hair.style === 'tonsure') d.hair.style = 'short';
+  const out = mwOutfit112(fem, R); if (out.mod.older) { d.hair.col = R() < .6 ? 11 : d.hair.col; }
+  d.out = { everyday: out, work: out, feast: out, sleep: out, cold: out }; return d; }
+/* where each of them is this moment, for the MakeHuman pass */
+function tcPeople112(v, t) { const cam = v.cam, out = [];
+  for (const p of v.people) { let s = p.s + p.v * t; s = ((s + 70) % 140 + 140) % 140 - 70; const x = p.alongX ? cam.x + s : p.line, z = p.alongX ? p.line : cam.z + s; if (tcH112(x, z) < SEA + 2.4 || tcSlope112(x, z) > .55) continue;
+    out.push({ dn: p.dn, x, z, y: tcH112(x, z) + .1, yaw: p.alongX ? (p.v > 0 ? -Math.PI / 2 : Math.PI / 2) : (p.v > 0 ? Math.PI : 0), anim: Math.abs(p.s + p.v * t) * 2.6, mvf: 1, o: p.phone ? { talk: true } : {} }); }
+  for (const p of v.tour) out.push({ dn: p.dn, x: p.x, z: p.z, y: tcH112(p.x, p.z) + .1, yaw: p.face + Math.sin(t * .8) * .15, anim: 0, mvf: 0, o: { talk: true } });
+  return out; }
 function tcNowDyn112(M, v, t) { const cam = v.cam;
   for (const c of v.cars) { let s = c.s + c.v * t; s = ((s + 150) % 300 + 300) % 300 - 150; const x = c.alongX ? cam.x + s : c.line, z = c.alongX ? c.line : cam.z + s, g = tcH112(x, z); if (g < SEA + 3.6 || tcSlope112(x, z) > .55) continue;
+    if (!c.bus) { if (Math.hypot(x - cam.x, z - cam.z) < 160) mwCar112(M, x, z, g + .1, c.alongX, -Math.sign(c.v), c.kind, c.col); continue; }
     const L = c.bus ? 6 : 2.15, W = c.bus ? 1.25 : .9, H = c.bus ? 3.1 : 1.05, a = c.alongX ? L : W, b = c.alongX ? W : L, col = c.bus ? [.97, .8, .08] : c.col;
     M.box(x - a, g + .35, z - b, x + a, g + H, z + b, col); if (c.bus) { M.box(x - a - .02, g + 1.5, z - b - .02, x + a + .02, g + 2.5, z + b + .02, [.15, .2, .26], 1); } else { const ca = c.alongX ? a * .55 : a, cb = c.alongX ? b : b * .55; M.box(x - ca, g + H, z - cb, x + ca, g + H + .55, z + cb, [.16, .2, .26]); }
     const hd = Math.sign(c.v), fx = c.alongX ? x + hd * (a + .02) : x, fz = c.alongX ? z : z + hd * (b + .02); if (c.alongX) M.panel('z', fx, hd, z - b + .1, z + b - .1, g + .6, g + .85, [1, .95, .8], 1); else M.panel('x', fz, hd, x - a + .1, x + a - .1, g + .6, g + .85, [1, .95, .8], 1); }
-  for (const p of v.people) { let s = p.s + p.v * t; s = ((s + 100) % 200 + 200) % 200 - 100; const x = p.alongX ? cam.x + s : p.line, z = p.alongX ? p.line : cam.z + s; if (Math.hypot(x - cam.x, z - cam.z) > 70 || tcH112(x, z) < SEA + 2.4) continue;
-    tcPerson112(M, x, z, p.alongX ? (p.v > 0 ? -Math.PI / 2 : Math.PI / 2) : (p.v > 0 ? Math.PI : 0), t, Object.assign({ walk: true }, p)); }
-  for (const p of v.tour) tcPerson112(M, p.x, p.z, p.face + Math.sin(t * .8) * .15, t, Object.assign({ legs: [.85, .8, .7] }, p));
   if (v.crane) { const c = v.crane, g = c.g, a = t * .12; M.box(c.x - .6, g, c.z - .6, c.x + .6, g + c.h, c.z + .6, [.95, .78, .1]); const ca = Math.cos(a), sa = Math.sin(a), y = g + c.h;
     M.quad([c.x - ca * 10, y, c.z - sa * 10], [c.x + ca * 34, y, c.z + sa * 34], [c.x + ca * 34, y + 1.2, c.z + sa * 34], [c.x - ca * 10, y + 1.2, c.z - sa * 10], [.95, .78, .1], 0, [-sa, 0, ca]);
     M.box(c.x - ca * 9 - .9, y - 1.5, c.z - sa * 9 - .9, c.x - ca * 9 + .9, y, c.z - sa * 9 + .9, [.55, .55, .55]); const hx = c.x + ca * 22, hz = c.z + sa * 22; M.box(hx - .03, y - 18, hz - .03, hx + .03, y, hz + .03, [.2, .2, .2]); M.box(hx - .6, y - 19, hz - .6, hx + .6, y - 18, hz + .6, [.5, .4, .3]); }
@@ -430,27 +527,14 @@ function tcNowDyn112(M, v, t) { const cam = v.cam;
 }
 
 /* ---------- TWO MILLION YEARS AGO ---------- */
-function tcPastStatic112(M, cam, R) { const cx = cam.x, cz = cam.z;
-  tcGround112(M, cx, cz, 190, 2, (x, z, h, sl) => { const r = tcHash112(x * 5, z * 5, 7), wet = Math.sin(x * .021 + z * .013) * .5 + .5;
-    if (h < SEA + 2.2) return tcJit112([.2, .18, .17], .9 + r * .2);
-    if (sl > .8) return tcJit112([.22, .2, .2], .9 + r * .2);                                                   /* bare basalt */
-    if (h > SEA + 18) return tcMix112([.36, .36, .22], [.28, .3, .18], r);                                     /* pine ground */
-    return wet > .45 ? tcMix112([.12, .24, .1], [.16, .3, .13], r) : tcMix112([.48, .48, .26], [.4, .44, .22], r); });
-  let n = 0;
-  for (let z = cz - 120; z < cz + 120; z += 4.5) for (let x = cx - 120; x < cx + 120; x += 4.5) { const jx = x + (tcHash112(x | 0, z | 0, 1) - .5) * 3.5, jz = z + (tcHash112(x | 0, z | 0, 2) - .5) * 3.5, d = Math.hypot(jx - cx, jz - cz); if (d < 7 || d > 120) continue;
-    const h = tcH112(jx, jz), sl = tcSlope112(jx, jz), wet = Math.sin(jx * .021 + jz * .013) * .5 + .5, r = tcHash112(jx * 3 | 0, jz * 3 | 0, 4); if (h < SEA + 2.6 || sl > .9) continue;
-    if (h > SEA + 18 && r < .55) { /* Canary pine: a straight red-brown trunk, tiered needles */ const th = 9 + r * 8; M.cyl(jx, jz, h - .5, h + th, .35, 6, [.45, .27, .17], 0, .18);
-      for (let k = 0; k < 4; k++) { const y = h + th * (.45 + k * .16); M.blob(jx, y, jz, 2.2 - k * .4, .8, 2.2 - k * .4, [.2, .32, .18], -.5, 7); } n++; }
-    else if (wet > .45 && r < .85) { /* laurel forest: dense dark glossy domes on grey trunks */ const th = 3 + r * 4; M.cyl(jx, jz, h - .5, h + th, .25, 5, [.42, .4, .34]);
-      M.blob(jx, h + th + 1.4, jz, 2.6 + r, 2 + r * .6, 2.6 + r, [.12 + r * .05, .27 + r * .05, .12], -.6, 7); if (r < .5) M.blob(jx + 1.4, h + th + .6, jz + .8, 1.8, 1.4, 1.8, [.15, .3, .13], -.6, 6); n++; }
-    else if (wet <= .45 && r < .18) { /* a dragon tree, branching in forks, spiky rosettes */ const th = 3 + r * 10; M.cyl(jx, jz, h - .3, h + th, .7, 7, [.62, .6, .55], 0, .55);
-      for (let k = 0; k < 5; k++) { const a = k / 5 * 6.28 + r * 3, bx = jx + Math.cos(a) * 1.8, bz = jz + Math.sin(a) * 1.8, by = h + th + 1.4; M.quad([jx, h + th, jz], [jx + .2, h + th, jz], [bx + .2, by, bz], [bx, by, bz], [.6, .58, .52], 0);
-        for (let i = 0; i < 9; i++) { const b = i / 9 * 6.28; M.tri([bx, by, bz], [bx + Math.cos(b) * 1.3, by + .5, bz + Math.sin(b) * 1.3], [bx + Math.cos(b + .2) * 1.3, by + .2, bz + Math.sin(b + .2) * 1.3], [.32, .45, .26], -.4); } } n++; }
-    else if (r < .55) { M.blob(jx, h + .5, jz, 1 + r, .7, 1 + r, wet > .45 ? [.2, .34, .16] : [.52, .55, .25], -.3, 6); } }
+/* the island itself, with nothing anyone built and the game's own trees and grass on it (tcAlt112); what was different
+   then is added: the volcano smoking on the island's highest ground */
+function tcPastStatic112(M, cam, R) {
   /* the volcano: a cone inland, its crater glowing; the plume rises in the moving pass */
-  let best = null; for (let k = 0; k < 400; k++) { const x = 20 + R() * (SX - 40), z = 20 + R() * (SZ - 40), h = tcH112(x, z); if (!best || h > best.h) best = { x, z, h }; }
-  const vx = best ? best.x : cx + 80, vz = best ? best.z : cz + 80, vy = best ? best.h : SEA + 20; M.cyl(vx, vz, vy - 6, vy + 26, 34, 14, [.24, .21, .2], 0, 7, true);
-  M.cyl(vx, vz, vy + 25.5, vy + 26.2, 6.8, 14, [.95, .35, .08], 1); return { volcano: [vx, vy + 26, vz], trees: n };
+  /* always the same place: the island's highest ground on a fixed sample, not where it would bury the cave */
+  let best = null; for (let k = 0; k < 400; k++) { const x = 20 + tcHash112(k, 1, SEED | 0) * (SX - 40), z = 20 + tcHash112(k, 2, SEED | 0) * (SZ - 40), h = tcH112(x, z); if (Math.hypot(x - cam.x, z - cam.z) > 45 && (!best || h > best.h)) best = { x, z, h }; }
+  const vx = best ? best.x : cam.x + 80, vz = best ? best.z : cam.z + 80, vy = best ? best.h : SEA + 20; M.cyl(vx, vz, vy - 6, vy + 26, 34, 14, [.24, .21, .2], 0, 7, true);
+  M.cyl(vx, vz, vy + 25.5, vy + 26.2, 6.8, 14, [.95, .35, .08], 1); return { volcano: [vx, vy + 26, vz] };
 }
 function tcPastSetup112(v, R) { const cam = v.cam, beasts = [];
   for (let k = 0; k < 26; k++) { const a = R() * 6.28, d = 8 + R() * 50, x = cam.x + Math.sin(a) * d, z = cam.z + Math.cos(a) * d; if (tcH112(x, z) < SEA + 2.6 || tcSlope112(x, z) > .6) continue;
@@ -511,45 +595,154 @@ function tcFutureDyn112(M, v, t) { const cam = v.cam, st = 2.5, N = 36, base = S
 function tcOverlay112(a) { let o = TC112.ov; if (!o) { o = TC112.ov = document.createElement('div'); o.id = 'tc112'; o.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:60;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.98),rgba(205,222,240,.92) 60%,rgba(150,170,195,.9));transition:none'; document.body.appendChild(o); } o.style.opacity = String(Math.max(0, Math.min(1, a))); o.style.display = a > .001 ? 'block' : 'none'; }
 function tcLitTex112() { if (TC112.lit) return TC112.lit; const d = new Uint8Array(256 * 4); let s = 9; for (let i = 0; i < 256; i++) { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; const on = i === 0 || (s >>> 8) % 100 < 46 ? 255 : 0; d[i * 4] = on; d[i * 4 + 3] = 255; }
   const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, d); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return (TC112.lit = tx); }
-function tcStart112(c, era, elsewhere) {
-  if (TC112.vis) return false; if (!era && TC112.next) { era = TC112.next; elsewhere = false; TC112.next = null; } era = era || ['now', 'past', 'future'][Math.floor(Math.random() * 3)];
-  let x = c.mx - c.dx * .4, z = c.mz - c.dz * .4, yaw = c.yaw;
-  if (elsewhere === undefined ? Math.random() < .2 : elsewhere) { for (let k = 0; k < 300; k++) { const a = 12 + Math.random() * (SX - 24), b = 12 + Math.random() * (SZ - 24); if (terrainHeights[(a | 0) + (b | 0) * SX] > SEA + 4) { x = a; z = b; yaw = Math.random() * 6.28; break; } } }
+/* ---------- the time lens: the same island, drawn by the game's own renderer, at another time ----------
+   Nothing is moved and nothing is recreated. The island's own chunk meshes (terrain, cliffs, sand, the grass blades,
+   flowers and stones on them, the shore water) are built once more by the game's own mesher from a copy of the world
+   with everything anyone built taken out: walls, floors and roofs go, paths and fields go back to grass, the ground
+   under a house closes over as grass. Roads, lots, house skins, levelled pads and road banks are lifted for the
+   rebuild. The island's own trees are drawn by the game's own tree pass, the sea by its own water. The live world is
+   put back exactly as it was before the frame ends; only the copies stay, as GPU buffers. */
+const TC_KEEP112 = new Set(['grass', 'dirt', 'stone', 'sand', 'water', 'leaves', 'coal_ore', 'iron_ore', 'bush'].map(n => BID[n]).filter(Boolean));
+const TC_SOIL112 = new Set(['path', 'cpath', 'farm0', 'farm1', 'farm2', 'farm3'].map(n => BID[n]).filter(Boolean));
+const TC_GROUND112 = new Set([GRASS, DIRT, STONE, SAND, BID.coal_ore, BID.iron_ore]);
+function tcEmpty112(fn) {
+  const W = world.slice(), TH = terrainHeights.slice(), TO = topOpq.slice(), TA = topAny.slice(), RT = roadT.slice(), RG = roadG.slice(), RFt = roadFoot.slice(), LA = lotAt.slice(); let changed = -1;
+  const sk = skinCells, rfw = RF.w, wv = worldVer, lotsS = lots.splice(0), L12 = HH.life1205, wh = L12 && L12.worldHomes, N = SX * SZ, cols = new Set();
+  try {
+    const S0 = TC112.snap && TC112.snap.seed === SEED ? TC112.snap : null;
+    if (S0) { /* the island as it was made; a felled tree's trunk goes with the tree (the trees are drawn from today's) */
+      const MH = [...TC112.mouth].map(i => [i, terrainHeights[i]]); let n = 0; changed = -1; for (let i = 0; i < world.length; i++) { let b = S0.w[i]; if (b === LOG && !treeTrunkCells.has(i)) b = AIR; if (world[i] !== b) n++; world[i] = b; }
+      terrainHeights.set(S0.th); for (const [i, h] of MH) terrainHeights[i] = h; for (let z = 0; z < SZ; z++) for (let x = 0; x < SX; x++) recalcCol(x, z); changed = n; }
+    else for (let i = 0; i < world.length; i++) { const b = world[i]; if (!b || TC_KEEP112.has(b) || (b === LOG && treeTrunkCells.has(i))) continue; world[i] = TC_SOIL112.has(b) ? GRASS : AIR; cols.add(i % N); }
+    if (!S0) for (const ci of cols) { const x = ci % SX, z = (ci / SX) | 0; let top = -1; for (let y = SY - 1; y >= 0; y--) if (TC_GROUND112.has(world[IDX(x, y, z)])) { top = y; break; }
+      if (top >= 0) { if (world[IDX(x, top, z)] === DIRT && world[IDX(x, top + 1, z)] === AIR) world[IDX(x, top, z)] = GRASS; terrainHeights[ci] = top; } recalcCol(x, z); }
+    roadT.fill(0); roadG.fill(0); roadFoot.fill(0); lotAt.fill(0); skinCells = null; RF.w = null; worldVer = -112000 - (TC112.built | 0) - 1;
+    if (L12 && wh) try { L12.worldHomes = () => []; } catch (_) {}
+    return fn(changed >= 0 ? changed : cols.size);
+  } finally {
+    world.set(W); terrainHeights.set(TH); topOpq.set(TO); topAny.set(TA); roadT.set(RT); roadG.set(RG); roadFoot.set(RFt); lotAt.set(LA); skinCells = sk; RF.w = rfw; worldVer = wv; lots.push(...lotsS);
+    if (L12 && wh) try { L12.worldHomes = wh; } catch (_) {}
+  }
+}
+/* the emptied island's ground height at every block corner, as the game's own smoothing draws it */
+function tcGrid112() { const key = SEED + ':' + worldVer + ':' + TC112.caves.length; if (TC112.hgKey === key && TC112.hg) return;
+  const t0 = performance.now(); TC112.hg = null;
+  const hg = tcEmpty112(n => { TC112.cleared = n; const g = new Float32Array((SX + 1) * (SZ + 1)); for (let vz = 0; vz <= SZ; vz++) for (let vx = 0; vx <= SX; vx++) { const cx = Math.min(SX - 1, vx), cz = Math.min(SZ - 1, vz); g[vx + vz * (SX + 1)] = naturalCornerY(vx, vz, terrainHeights[cx + cz * SX] + 1); } return g; });
+  TC112.hg = hg; TC112.hgKey = key; TC112.ms.grid = Math.round(performance.now() - t0); }
+function tcAltFree112() { const A = TC112.alt; if (!A) return; TC112.alt = null;
+  for (const c of A.ch) for (const m of [c.op, c.wt, c.vg, c.deco, c.lod, ...c.rocks, ...c.flowers]) if (m && m.vb) { gl.deleteBuffer(m.vb); if (m.ib) gl.deleteBuffer(m.ib); } }
+/* the chunk meshes of the emptied island; for 2026, U (the city's paved and built ground) drops the grass and stones there */
+function tcAlt112(era, U) { const key = era + ':' + TC112.hgKey; if (TC112.alt && TC112.alt.key === key) return TC112.alt;
+  tcAltFree112(); const t0 = performance.now(), A = { key, ch: [] };
+  tcEmpty112(() => { TC112.altU = U || null; try { for (const c of chunks) { const q = { cx: c.cx, cz: c.cz, op: null, wt: null, vg: null, rocks: [null, null, null], flowers: [null, null, null], built: false }; buildChunkNow(q); A.ch.push(q); } } finally { TC112.altU = null; } });
+  TC112.ms.alt = Math.round(performance.now() - t0); return (TC112.alt = A); }
+{ const old = meshChunk; meshChunk = function (c) { const r = old.apply(this, arguments), U = TC112.altU;
+    if (U && c._dv && c._di && c._di.length) { const V = c._dv, I = c._di, keep = []; for (let k = 0; k < I.length; k += 3) { const p = I[k] * 10, x = Math.floor(V[p]), z = Math.floor(V[p + 2]); if (x >= 0 && z >= 0 && x < SX && z < SZ && U[x + z * SX]) continue; keep.push(I[k], I[k + 1], I[k + 2]); } c._di = new I.constructor(keep); }
+    return r; }; }
+/* the city, built once for the island (and again only when the ground under it or the light changes) */
+function tcCity112() { const key = TC112.hgKey + ':' + Math.round(phaseOf(tod) * 16); let C = TC112.city; if (C && C.key === key) return C;
+  const t0 = performance.now(), M = tcLight112(tcMB112()), r = tcCityStatic112(M), arr = new Float32Array(M.V);
+  if (!TC112.cbuf) TC112.cbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TC112.cbuf); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+  /* each street lamp throws (at night; faded in with the dark when drawn) a warm pool on the ground, drawn as added light */
+  const L = tcMB112(), RR = [0, 1.2, 2.5, 3.8, 5.2, 6.6, 8], KK = [1, .86, .6, .36, .17, .06, 0], SEG = 20;
+  for (const [lx, lz, ly] of M.lamps || []) { const pt = (rr, a) => { const x = lx + Math.sin(a) * rr, z = lz + Math.cos(a) * rr; return [x, (ly === undefined ? tcH112(x, z) + .1 : ly) + .3, z]; }, col = k => [.62 * k, .42 * k, .2 * k];
+    for (let i = 0; i < RR.length - 1; i++) for (let j = 0; j < SEG; j++) { const a0 = j / SEG * 6.2832, a1 = (j + 1) / SEG * 6.2832;
+      L.quad(pt(RR[i], a0), pt(RR[i], a1), pt(RR[i + 1], a1), pt(RR[i + 1], a0), [col(KK[i]), col(KK[i]), col(KK[i + 1]), col(KK[i + 1])], 0, [0, 1, 0]); } }
+  const pa = new Float32Array(L.V); if (!TC112.pbuf) TC112.pbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TC112.pbuf); gl.bufferData(gl.ARRAY_BUFFER, pa, gl.STATIC_DRAW);
+  C = TC112.city = Object.assign(r, { key, n: arr.length / 10, pn: pa.length / 10 }); TC112.ms.city = Math.round(performance.now() - t0); return C; }
+/* the people's bodies are built before the vision opens, while the light is still white */
+function tcWarm112(v) { const base = HU.res; try { for (const p of v.people) { HU.res = Math.max(.3, base * .6); meshFor(p.dn, 30, 'everyday', null); } for (const p of v.tour) { HU.res = base; meshFor(p.dn, 30, 'everyday', null); } } finally { HU.res = base; } }
+/* drawing the island: the game's own passes, with the island's moods (dread fog, sea fog) and anything built held back */
+function tcHold112(fn, U, era, fog) {
+  const sf = setFogU, F = typeof FOG119 !== 'undefined' ? FOG119 : null, fon = F && F.on;
+  const tc = treeCanopies.slice(), ts = treeSaplings.splice(0), segs = net.segs.splice(0), pr = props.splice(0), sci = SC82.items;
+  setFogU = function (p) { tcFogU112(p, fog[0], fog[1], fog[2]); }; if (F) F.on = false;
+  if (U) { treeCanopies.length = 0; for (const t of tc) { const x = Math.floor(t.x), z = Math.floor(t.z); if (!(x >= 0 && z >= 0 && x < SX && z < SZ && U[x + z * SX])) treeCanopies.push(t); } }
+  if (era === 'now') SC82.items = [];   /* the vale's wild scatter would poke through the paving */
+  try { return fn(); } finally { setFogU = sf; if (F) F.on = fon; treeCanopies.length = 0; treeCanopies.push(...tc); treeSaplings.push(...ts); net.segs.push(...segs); props.push(...pr); SC82.items = sci; }
+}
+function tcLand112(v, sk, amb, fn, ff, fc, far) { const A = v.lens; if (!A) return [];
+  const vis = []; for (const c of A.ch) { const x0 = c.cx * CH, z0 = c.cz * CH; if (frusBox(x0, -2, z0, x0 + CH, SY, z0 + CH)) vis.push(c); }
+  const drawM = m => { gl.bindBuffer(gl.ARRAY_BUFFER, m.vb); gl.vertexAttribPointer(progT.a.aPos, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(progT.a.aUV, 2, gl.FLOAT, false, 32, 12); gl.vertexAttribPointer(progT.a.aL, 3, gl.FLOAT, false, 32, 20);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); gl.drawElements(gl.TRIANGLES, m.n, m.idx32 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0); };
+  tcHold112(() => {
+    gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.frontFace(gl.CCW);
+    gl.useProgram(progT.p); enableAttrs(progT.a.aPos, progT.a.aUV, progT.a.aL); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.uniformMatrix4fv(progT.u.uVP, false, mVP); gl.uniform3f(progT.u.uCam, camEx, camEy, camEz); gl.uniform1i(progT.u.uTex, 0);
+    gl.uniform3fv(progT.u.uSkyCol, sk.sc); gl.uniform1f(progT.u.uSkyLevel, sk.lvl); gl.uniform1f(progT.u.uAmb, amb); gl.uniform1f(progT.u.uAlpha, 1); gl.uniform1f(progT.u.uCut, .5); gl.uniform4f(progT.u.uClip, 0, 0, 0, 999);
+    tcFogU112(progT, fn, ff, fc); if (typeof SHD !== 'undefined' && SHD.on) gl.uniform1f(SHD.on, 0); if (progT.u.uDbgP) gl.uniform1f(progT.u.uDbgP, 0);
+    const X = TC112.dbg || {}; if (!X.noTerrain) { for (const c of vis) if (c.op) drawM(c.op); try { seaFloor(drawM); } catch (_) {} }
+    /* grass blades, flowers and stones */
+    const pr = vProg(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aNor, pr.a.aCol, pr.a.aW); gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform1f(pr.u.uTime, (performance.now() / 1000) % 600); gl.uniform1f(pr.u.uWind, windNow()); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz);
+    gl.uniform3fv(pr.u.uSkyCol, sk.sc); gl.uniform1f(pr.u.uSkyLevel, sk.lvl); gl.uniform1f(pr.u.uAmb, amb); gl.uniform1f(pr.u.uSunF, .9); tcFogU112(pr, fn, ff, fc); gl.disable(gl.CULL_FACE);
+    for (const c of vis) { const m = X.noDeco ? null : c.deco; if (!m) continue; const mx = c.cx * CH + 8 - camEx, mz = c.cz * CH + 8 - camEz; if (mx * mx + mz * mz > 90 * 90) continue;
+      gl.bindBuffer(gl.ARRAY_BUFFER, m.vb); gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 40, 0); gl.vertexAttribPointer(pr.a.aNor, 3, gl.FLOAT, false, 40, 12); gl.vertexAttribPointer(pr.a.aCol, 3, gl.FLOAT, false, 40, 24); gl.vertexAttribPointer(pr.a.aW, 1, gl.FLOAT, false, 40, 36);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); gl.drawElements(gl.TRIANGLES, m.n, m.idx32 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0); }
+    gl.enable(gl.CULL_FACE);
+    /* the island's own trees; in 2026, also the city's street trees, of the same kinds and drawn the same way */
+    if (!X.noTrees) drawTreesI(far, sk, amb, fn, ff, fc);
+    if (v.trees && v.trees.length) { const now = performance.now() / 1000, season = treeSeason();
+      for (const t of v.trees) { const dx = t.x - camEx, dz = t.z - camEz; if (dx * dx + dz * dz > far * far || !frusSphere(t.x, (t.y || 0) + t.h * .5, t.z, t.h)) continue;
+        const k = season + ':' + t.sp + ':' + t.h; if (!t._mc || t._mc.k !== k) t._mc = { k, P: treeModel(t.sp, t.h, t.seed, season) }; treeInst(t._mc.P, t.x, t.y === undefined ? tcH112(t.x, t.z) : t.y, t.z, 0, 1, 0, now); }
+      ibFlush({ sk, amb, fogNear: fn, fogFar: ff, fogCol: fc, noCull: true }); }
+  }, v.era === 'now' && TC112.city ? TC112.city.U : null, v.era, [fn, ff, fc]);
+  return vis; }
+function tcWater112(vis, sk, amb, fn, ff, fc) {
+  const drawM = m => { gl.bindBuffer(gl.ARRAY_BUFFER, m.vb); gl.vertexAttribPointer(progT.a.aPos, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(progT.a.aUV, 2, gl.FLOAT, false, 32, 12); gl.vertexAttribPointer(progT.a.aL, 3, gl.FLOAT, false, 32, 20);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); gl.drawElements(gl.TRIANGLES, m.n, m.idx32 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0); };
+  gl.useProgram(progT.p); enableAttrs(progT.a.aPos, progT.a.aUV, progT.a.aL); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniformMatrix4fv(progT.u.uVP, false, mVP); gl.uniform3f(progT.u.uCam, camEx, camEy, camEz);
+  gl.uniform3fv(progT.u.uSkyCol, sk.sc); gl.uniform1f(progT.u.uSkyLevel, sk.lvl); gl.uniform1f(progT.u.uAmb, amb); tcFogU112(progT, fn, ff, fc);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.uniform1f(progT.u.uAlpha, .66); gl.uniform1f(progT.u.uCut, 0);
+  if (progT.uT) gl.uniform1f(progT.uT, (performance.now() / 1000) % 600); if (progT.uCamF) gl.uniform3f(progT.uCamF, camEx, camEy, camEz);
+  for (const c of vis) if (c.wt) drawM(c.wt); try { seaRing(drawM); } catch (_) {}
+  gl.depthMask(true); gl.disable(gl.BLEND); }
+/* the people of 2026, the game's own MakeHuman bodies */
+function tcCrowd112(v, t, sk, amb, fn, ff, fc, nightK) { if (S.people === false || !v.people) return;
+  const list = tcPeople112(v, t).map(p => (p.d2 = (p.x - camEx) * (p.x - camEx) + (p.z - camEz) * (p.z - camEz), p)).filter(p => p.d2 < 60 * 60 && frusSphere(p.x, p.y + .9, p.z, 1.2)).sort((a, b) => a.d2 - b.d2).slice(0, 32);
+  const base = HU.res, sf = setFogU; setFogU = function (p) { tcFogU112(p, fn, ff, fc); };
+  try { for (const p of list) { HU.res = p.d2 < 49 ? base : Math.max(.3, base * .6);
+      drawHumanMesh(p.dn, 30, 'everyday', null, p.x, p.y, p.z, p.yaw, p.anim, p.mvf, t + (p.dn.uid % 100), p.o, { vp: mVP, sc: sk.sc, lvl: sk.lvl, amb, sunF: 1, bl: .35 * nightK, fogNear: fn, fogFar: ff, fogCol: fc, a: 1 }); }
+    TC112.drawn = list.length; } finally { HU.res = base; setFogU = sf; restoreProgE(); } }
+function tcStart112(c, era) {
+  if (TC112.vis) return false; if (!era && TC112.next) { era = TC112.next; TC112.next = null; } era = era || ['now', 'past', 'future'][Math.floor(Math.random() * 3)];
+  /* you stand where you stood, at the mouth of the cave, looking out: only the time is different */
+  const x = c.mx - c.dx * 1.2, z = c.mz - c.dz * 1.2, yaw = c.yaw;
   const v = TC112.vis = { c, era, t0: performance.now(), px: P.x, py: P.y, pz: P.z, show: false, built: false, cam: { x, z, yaw, y: 0 }, seed: (Math.random() * 1e9) | 0, n: 0, hold: !!TC112.holdNext }; TC112.holdNext = false;
-  P.yaw = yaw; P.pitch = era === 'future' ? -.05 : era === 'now' ? -.02 : -.12; try { tcMist112(0); } catch (_) {}
+  P.yaw = yaw; P.pitch = era === 'future' ? -.05 : era === 'now' ? -.02 : -.12; v.vy = P.yaw; v.vp = P.pitch; try { tcMist112(0); } catch (_) {}
   TC112.seen++; TC112.eras[era] = (TC112.eras[era] || 0) + 1; tcHum112(1, .12);
-  try { HH.run('timecave:vision', { era, cave: c.id, elsewhere: !!elsewhere }); } catch (_) {}
+  try { HH.run('timecave:vision', { era, cave: c.id }); } catch (_) {}
   return true;
 }
 /* the light of the hour the vision opens on: the sun by day, the moon (weaker) by night, and the sky the glass reflects */
 function tcLight112(M) { const a = phaseOf(tod) * 6.28318, day = Math.sin(a) > -.05, sx = day ? Math.cos(a) : -Math.cos(a), sz = day ? .3 : -.3, l = Math.hypot(sx, sz) || 1, dd = clamp(skyDay(), 0, 1);
   M.sun = [sx / l, day ? 1 : .45, sz / l]; M.sky = tcMix112([.07, .09, .15], [.58, .7, .84], dd); return M; }
+/* what a vision needs, made while the white light holds: the emptied island, the city on it (2026), the volcano (the
+   past) or the open sea (the far future), and the moving things. Moving things (cars, walkers, beasts) are new each visit. */
 function tcBuild112(v) {
   let sd = v.seed >>> 0; const R = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; };
-  const M = tcLight112(tcMB112()), cam = v.cam;
+  const cam = v.cam; v.lens = null; v.n = 0; v.pn = 0; v.trees = null;
+  if (v.era !== 'future') tcGrid112();
   cam.y = v.era === 'future' ? SEA + 1.35 : tcH112(cam.x, cam.z) + 1.62;
-  let extra = {};
-  if (v.era === 'now') { extra = tcNowStatic112(M, cam, R); tcNowSetup112(v, R); v.crane = extra.crane; v.sites = extra.sites || []; }
-  else if (v.era === 'past') { extra = tcPastStatic112(M, cam, R); tcPastSetup112(v, R); v.volcano = extra.volcano; }
-  else { tcFutureStatic112(M, cam); tcFutureSetup112(v, R); }
-  const arr = new Float32Array(M.V); if (!TC112.sbuf) TC112.sbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TC112.sbuf); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
-  v.n = arr.length / 10; TC112.verts = v.n; TC112.built++; v.built = true;
-  /* each street lamp throws (at night; faded in with the dark when drawn) a warm pool on the ground, drawn as added light (black at the rim adds nothing) */
-  v.pn = 0; if (v.era === 'now' && M.lamps) { const L = tcMB112(), RR = [0, 1.2, 2.5, 3.8, 5.2, 6.6, 8], KK = [1, .86, .6, .36, .17, .06, 0], SEG = 20;
-    for (const [lx, lz] of M.lamps) { if (Math.hypot(lx - cam.x, lz - cam.z) > 170) continue;
-      const pt = (r, a) => { const x = lx + Math.sin(a) * r, z = lz + Math.cos(a) * r; return [x, tcH112(x, z) + .3, z]; }, col = k => [.62 * k, .42 * k, .2 * k];
-      for (let i = 0; i < RR.length - 1; i++) for (let j = 0; j < SEG; j++) { const a0 = j / SEG * 6.2832, a1 = (j + 1) / SEG * 6.2832;
-        L.quad(pt(RR[i], a0), pt(RR[i], a1), pt(RR[i + 1], a1), pt(RR[i + 1], a0), [col(KK[i]), col(KK[i]), col(KK[i + 1]), col(KK[i + 1])], 0, [0, 1, 0]); } }
-    const pa = new Float32Array(L.V); if (!TC112.pbuf) TC112.pbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TC112.pbuf); gl.bufferData(gl.ARRAY_BUFFER, pa, gl.STATIC_DRAW); v.pn = pa.length / 10; }
+  if (v.era === 'now') { const C = tcCity112(); v.crane = C.crane; v.sites = C.sites; v.trees = C.trees; v.pn = C.pn; tcNowSetup112(v, R); v.lens = tcAlt112('now', C.U); tcWarm112(v); }
+  else { const M = tcLight112(tcMB112());
+    if (v.era === 'past') { const extra = tcPastStatic112(M, cam, R); tcPastSetup112(v, R); v.volcano = extra.volcano; v.lens = tcAlt112('past', null); }
+    else { tcFutureStatic112(M, cam); tcFutureSetup112(v, R); }
+    const arr = new Float32Array(M.V); if (!TC112.sbuf) TC112.sbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TC112.sbuf); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); v.n = arr.length / 10; }
+  TC112.verts = v.era === 'now' ? TC112.city.n : v.n; TC112.built++; v.built = true;
 }
 function tcStop112() { const v = TC112.vis; if (!v) return; TC112.vis = null; tcOverlay112(0); tcAmbStop112(); if (v.c) v.c.armed = false; TC112.cool = performance.now() + 15000; }
-/* the clock of a vision: a white flash in, six seconds there, a flash out */
+/* the clock of a vision: a white flash in, six seconds there, a flash out. The making happens inside the white and its
+   time is not taken from the six seconds. */
 function tcTick112() {
   const v = TC112.vis; if (!v) return; if (v.hold && v.show) v.t0 = performance.now() - 3000; const t = (performance.now() - v.t0) / 1000;
   if ((!running || paused || inMenu) && !v.hold) { tcStop112(); return; }
   P.x = v.px; P.y = v.py; P.z = v.pz; P.vx = P.vy = P.vz = 0;
+  /* the view is the vision's: a story event that turns the player (a landing, a cutscene) does not swing it; the sticks do */
+  if (v.vy !== undefined && (Math.abs(P.pitch - v.vp) > .3 || Math.abs(Math.atan2(Math.sin(P.yaw - v.vy), Math.cos(P.yaw - v.vy))) > .45)) { P.yaw = v.vy; P.pitch = v.vp; }
+  v.vy = P.yaw; v.vp = P.pitch;
   if (t < .45) tcOverlay112(t / .45);
-  else if (t < 6.9) { if (!v.show) { try { tcBuild112(v); } catch (e) { tcErr112('build', e); tcStop112(); return; } v.show = true; tcAmb112(v.era); tcHum112(0); } tcOverlay112(t < .95 ? 1 - (t - .45) / .5 : t > 6.45 ? (t - 6.45) / .45 : 0); }
+  else if (t < 6.9) { if (!v.show) { const b0 = performance.now(); try { tcBuild112(v); } catch (e) { tcErr112('build', e); tcStop112(); return; } v.buildMs = performance.now() - b0; v.t0 += v.buildMs; v.show = true; tcAmb112(v.era); tcHum112(0); tcOverlay112(1); return; }
+    tcOverlay112(t < .95 ? 1 - (t - .45) / .5 : t > 6.45 ? (t - 6.45) / .45 : 0); }
   else if (t < 7.4) { if (v.show) { v.show = false; tcAmbStop112(); tcHum112(1, .08); } tcOverlay112(1 - (t - 6.9) / .5); }
   else tcStop112();
 }
@@ -563,7 +756,7 @@ function tcRender112() {
   try { if (typeof l116SetOff === 'function' && typeof L116 !== 'undefined') { l116SetOff(); L116.lastOn = 0; L116.active = false; } } catch (_) {}
   /* the island's sea-fog weather is not the vision's: the sky is read with it off */
   let sk; { const F = typeof FOG119 !== 'undefined' ? FOG119 : null, on = F && F.on; if (F) F.on = false; try { sk = skyState(); } finally { if (F) F.on = on; } }
-  const t = (performance.now() - v.t0) / 1000, cam = v.cam, far = 420, fogCol = sk.hor;
+  const t = (performance.now() - v.t0) / 1000, cam = v.cam, far = v.era === 'future' ? 420 : 300, fogCol = sk.hor;
   const bob = v.era === 'future' ? tcWave112(cam.x, cam.z, t) * .8 : 0, CY = P.yaw, CP = P.pitch + (v.era === 'future' ? Math.sin(t * 1.1) * .03 : 0);
   camEx = cam.x; camEy = cam.y + bob; camEz = cam.z;
   const asp = W / H, fovy = camFovY(asp); persp(mProj, fovy, asp, .08, 2600); const vb = viewM(mView, camEx, camEy, camEz, CY, CP); mmul(mVP, mProj, mView); frusUpdate(mVP); viewM(mVr, 0, 0, 0, CY, CP); mmul(mVPs, mProj, mVr);
@@ -577,20 +770,27 @@ function tcRender112() {
   if (sd[1] > -8) { gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(sd), gl.DYNAMIC_DRAW); gl.uniform1f(progP.u.uSize, Math.min(maxPt, 60 * rScale)); gl.uniform4f(progP.u.uCol, 1, .95, .8, 1); gl.drawArrays(gl.POINTS, 0, 1); }
   if (sd[1] < 8) { gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-sd[0], -sd[1], -sd[2]]), gl.DYNAMIC_DRAW); gl.uniform1f(progP.u.uSize, Math.min(maxPt, 42 * rScale)); gl.uniform4f(progP.u.uCol, .86, .9, 1, .95); gl.drawArrays(gl.POINTS, 0, 1); }
   gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
-  /* the scene: the still part once, the moving part every frame */
+  const nightK = 1 - clamp(skyDay(), 0, 1), amb = Math.max(.09 + S.bright * .34, v.era === 'now' ? .28 * nightK : .14 * nightK), fn = far * (.45 + .3 * nightK), ff = far * (1 + .5 * nightK);
+  /* the island itself: its ground, grass, trees, from the emptied copy */
+  const vis = tcLand112(v, sk, .09 + S.bright * .34, fn, ff, fogCol, far);
+  /* what this time adds: the still part once, the moving part every frame */
   const M = tcLight112(tcMB112()); if (v.era === 'now') tcNowDyn112(M, v, t); else if (v.era === 'past') tcPastDyn112(M, v, t); else tcFutureDyn112(M, v, t);
   const dyn = new Float32Array(M.V); if (!TC112.dbuf) TC112.dbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TC112.dbuf); gl.bufferData(gl.ARRAY_BUFFER, dyn, gl.DYNAMIC_DRAW);
   const pr = hsProg(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aNor, pr.a.aCol, pr.a.aE);
   { const uw = gl.getUniformLocation(pr.p, 'uTmV'); if (uw) gl.uniform1f(uw, (performance.now() / 1000) % 1000); }
-  gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform3fv(pr.u.uSkyCol, sk.sc); gl.uniform1f(pr.u.uSkyLevel, sk.lvl); const nightK = 1 - clamp(skyDay(), 0, 1); gl.uniform1f(pr.u.uAmb, Math.max(.09 + S.bright * .34, v.era === 'now' ? .28 * nightK : .14 * nightK)); gl.uniform1f(pr.u.uSunF, 1);
+  gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform3fv(pr.u.uSkyCol, sk.sc); gl.uniform1f(pr.u.uSkyLevel, sk.lvl); gl.uniform1f(pr.u.uAmb, amb); gl.uniform1f(pr.u.uSunF, 1);
   gl.uniform1f(pr.u.uGlow, clamp(1 - skyDay() * 1.7, 0, 1)); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, tcLitTex112()); gl.uniform1i(pr.u.uLit, 6); gl.uniform1f(pr.u.uTm, (performance.now() / 1000) % 600); gl.activeTexture(gl.TEXTURE0);
-  tcFogU112(pr, far * (.45 + .3 * nightK), far * (1 + .5 * nightK), fogCol); gl.disable(gl.CULL_FACE);
+  tcFogU112(pr, fn, ff, fogCol); gl.disable(gl.CULL_FACE);
   const draw = (buf, n) => { if (!n) return; gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 40, 0); gl.vertexAttribPointer(pr.a.aNor, 3, gl.FLOAT, false, 40, 12); gl.vertexAttribPointer(pr.a.aCol, 3, gl.FLOAT, false, 40, 24); gl.vertexAttribPointer(pr.a.aE, 1, gl.FLOAT, false, 40, 36); gl.drawArrays(gl.TRIANGLES, 0, n); };
-  draw(TC112.sbuf, v.n); draw(TC112.dbuf, dyn.length / 10);
+  /* the paving lies on the real ground: pulled a little toward the eye so the ground does not show through it */
+  if (v.era === 'now') { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-1, -2); if (!(TC112.dbg && TC112.dbg.noCity)) draw(TC112.cbuf, TC112.city.n); gl.disable(gl.POLYGON_OFFSET_FILL); } else draw(TC112.sbuf, v.n);
+  draw(TC112.dbuf, dyn.length / 10);
   if (v.pn && nightK > .03) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.uniform1f(pr.u.uAmb, nightK); gl.uniform1f(pr.u.uSunF, 0); gl.uniform1f(pr.u.uGlow, 0);
     tcFogU112(pr, 1e5, 2e5, [0, 0, 0]); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-1, -2);
     draw(TC112.pbuf, v.pn); gl.disable(gl.POLYGON_OFFSET_FILL); gl.depthMask(true); gl.disable(gl.BLEND); }
   gl.enable(gl.CULL_FACE);
+  if (v.era === 'now') tcCrowd112(v, t, sk, .09 + S.bright * .34, fn, ff, fogCol, nightK);
+  if (vis.length) tcWater112(vis, sk, .09 + S.bright * .34, fn, ff, fogCol);
 }
 { const old = render; render = function () {
     const v = TC112.vis; if (v && v.show && v.built) { try { tcRender112(); return; } catch (e) { tcErr112('render', e); tcStop112(); } }
@@ -669,6 +869,7 @@ if (TC_QA112) window.__tc112 = { caves: () => TC112.caves.map(c => ({ id: c.id, 
         for (const o of v.sites) { if (o === q) continue; const hw = o.w / 2 + 1.5; if (Math.abs(px - o.x) < hw && Math.abs(pz - o.z) < hw && py < o.top + 2) return false; } } return true; };
     let best = null; for (const d of [0, .3, -.3, .6, -.6, .9, -.9, 1.3, -1.3, 1.8, -1.8, 2.4, -2.4, 3.14]) { const a = base + d, x = q.x + Math.sin(a) * dist, z = q.z + Math.cos(a) * dist, y = Math.max(tcH112(x, z) + 1.7, q.yb + h);
       if (clear(x, y, z)) { best = { x, y, z }; break; } if (!best && d === 0) best = { x, y, z, blocked: true }; }
-    v.cam.x = best.x; v.cam.z = best.z; v.cam.y = best.y; P.yaw = Math.atan2(-(q.x - best.x), -(q.z - best.z)); P.pitch = Math.atan2(ty - best.y, Math.hypot(q.x - best.x, q.z - best.z)); return !best.blocked; },
-  vision: (i, era, elsewhere) => { const c = TC112.caves[i | 0]; return !!c && tcStart112(c, era, !!elsewhere); }, stop: tcStop112, ev: s => eval(s) };
+    v.cam.x = best.x; v.cam.z = best.z; v.cam.y = best.y; P.yaw = Math.atan2(-(q.x - best.x), -(q.z - best.z)); P.pitch = Math.atan2(ty - best.y, Math.hypot(q.x - best.x, q.z - best.z)); v.vy = P.yaw; v.vp = P.pitch; return !best.blocked; },
+  look: (yaw, pitch) => { const v = TC112.vis; P.yaw = yaw; P.pitch = pitch; if (v) { v.vy = yaw; v.vp = pitch; } },
+  vision: (i, era) => { const c = TC112.caves[i | 0]; return !!c && tcStart112(c, era); }, stop: tcStop112, ev: s => eval(s) };
 /* [TIME CAVES v1.12] END */
