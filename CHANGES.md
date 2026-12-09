@@ -1,3 +1,17 @@
+# 1.12.13 — The sea's ruin, painted (build `esmaru-1.12.13-202612091507`)
+
+- **A house the sea brought down is drawn like the island's ruins, not as bare blocks.** Jessie painted over the 1.12.12 picture to show how it should look. The ruin is now a model in the same hand-drawn style as the storybook houses and the old ruins, and in the look the house had before. A limewashed *casa terrera* keeps its grey-white lime and stone plinth. A house with a straw roof drops straw.
+- **What you see in it:**
+  - Walls broken off ragged, course by course. The plaster has fallen away in patches to show the stone underneath, with a dark band where the water stood. Stones stick out of the broken ends.
+  - Door and window frames snapped, a lintel thrown outside. Rafters lean from the highest wall into the room.
+  - A slab of curved roof tiles slid off them, with broken tile pieces, heaps of straw and a beam or two across the floor.
+  - Heaps of stone and broken plaster inside, and some spilled on the landward side.
+  - Wet sand on the floor with pools and seaweed. Driftwood, straw and weed lie along the high-water line nearby.
+- **Nothing loose is a block any more.** In 1.12.12 the rubble, sand, beams and wrack were real blocks. Hidden under a drawing, they would have held you up in mid-air. Now only the walls left standing are blocks: they hold you up and keep the house's plan for rebuilding. Everything lying about is part of the drawing.
+- **Rebuilding works as before.** Press Y at the marker to work on it or hire a crew. Once a few blocks are back, it shows as a building site that fills in as it rises. When it is done, the house and its furniture are back.
+- **Ruins from 1.12.12 saves** clear their old rubble and sand blocks inside the house once, and are then drawn the new way. Rubble and driftwood blocks left outside the house stay where they are.
+- **Installed copies update:** the cache name is `esmaru-v1.12.13-202612091507`.
+
 # 1.12.12 — Beaches are dangerous to build on (build `esmaru-1.12.12-202612090816`)
 
 - **The tide brings down houses built on the low beach.** 1.12.11 got this backwards: it stopped the tide touching roads and buildings on a lot. Only the ships' dock, a pier built to stand in the sea, is still left alone. A house laid out on the low beach (ground at the sea's level, where high water reaches) now floods at the big tides. The first tide that stands in it for half an hour spoils what is on its floor (hearth, beds, food); the next big tide brings it down. Small tides at the half moons do not reach it. Real houses take storm tides and years to go this way; the game does it in two big tides.
