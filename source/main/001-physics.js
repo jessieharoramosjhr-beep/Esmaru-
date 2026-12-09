@@ -210,6 +210,7 @@ function updateTarget(){
 
 /* ===================== MINING / PLACING / USING ===================== */
 let mineT=0,mineKey=-1,mineNeed=1,atkCd=0,useCd=0,breakCd=0;
+let TIDE_VP1125=null;
 function mineTime(d){let t=d.hard;const h=held();if(h&&h.kind==='tool'&&d.tool===h.tool.type)t*=[1,.55,.34,.2][h.tool.tier];return t}
 function dropFor(b){const d=B[b];const h=held();const tier=h&&h.kind==='tool'&&h.tool.type==='pick'?h.tool.tier:0;
   if(d.need&&tier<d.need){return{need:true}}
@@ -687,7 +688,7 @@ function render(){if(CAS.on){renderCAS();return}if(IN.on){renderInterior();retur
 
   // water
   gl.useProgram(progT.p);enableAttrs(progT.a.aPos,progT.a.aUV,progT.a.aL);gl.depthMask(false);gl.uniform1f(progT.u.uAlpha,uw?.5:.66);gl.uniform1f(progT.u.uCut,0);gl.uniform1f(progT.uT,(performance.now()/1000)%600);gl.uniform3f(progT.uCamF,camEx,camEy,camEz);
-  if(!window.__skipWt)for(const c of vis)if(c.wt)drawM(c.wt);try{if(!window.__skipWt)seaRing(drawM)}catch(_){}
+  if(!uw){const t=sk.top,h=sk.hor;setFogU(progT,fogNear,fogFar,[t[0]*.45*.65+h[0]*.35,t[1]*.65*.65+h[1]*.35,t[2]*.8*.65+h[2]*.35])}{let tOff=0;try{tOff=typeof tideOff1125==='function'?tideOff1125():0}catch(_){}if(tOff){const M=TIDE_VP1125||(TIDE_VP1125=new Float32Array(16));M.set(mVP);for(let i=0;i<4;i++)M[12+i]+=M[4+i]*tOff;gl.uniformMatrix4fv(progT.u.uVP,false,M)}if(!window.__skipWt)for(const c of vis)if(c.wt)drawM(c.wt);try{if(!window.__skipWt)seaRing(drawM)}catch(_){}try{if(!window.__skipWt&&typeof tideSheet1125==='function')tideSheet1125(drawM)}catch(_){}if(tOff)gl.uniformMatrix4fv(progT.u.uVP,false,mVP)}if(!uw)setFogU(progT,fogNear,fogFar,fogCol);
   gl.depthMask(true);
   if(bmOn)drawOverlays();drawBPOverlay();if(!bmOn)drawViewModel(vb,sk,amb,fogNear,fogFar,fogCol);
   gl.disable(gl.BLEND);

@@ -1,0 +1,102 @@
+{
+  "revision": "1.12.10",
+  "reports": [
+    {
+      "track": "two-voices-sistersHesa",
+      "pending": null,
+      "playing": true,
+      "role": "score",
+      "decodedBytes": 11972160,
+      "loads": 1,
+      "plays": 1,
+      "error": null,
+      "quietUntil": 0,
+      "id": "sistersHesa"
+    },
+    {
+      "track": "two-voices-sistersTavi",
+      "pending": null,
+      "playing": true,
+      "role": "score",
+      "decodedBytes": 11069392,
+      "loads": 2,
+      "plays": 2,
+      "error": null,
+      "quietUntil": 0,
+      "id": "sistersTavi"
+    },
+    {
+      "track": "two-voices-sistersWithheld",
+      "pending": null,
+      "playing": true,
+      "role": "score",
+      "decodedBytes": 12662512,
+      "loads": 3,
+      "plays": 3,
+      "error": null,
+      "quietUntil": 0,
+      "id": "sistersWithheld"
+    },
+    {
+      "track": "two-voices-sistersDuet",
+      "pending": null,
+      "playing": true,
+      "role": "score",
+      "decodedBytes": 11354476,
+      "loads": 4,
+      "plays": 4,
+      "error": null,
+      "quietUntil": 0,
+      "id": "sistersDuet"
+    },
+    {
+      "track": "two-voices-sistersHome",
+      "pending": null,
+      "playing": true,
+      "role": "score",
+      "decodedBytes": 11354476,
+      "loads": 5,
+      "plays": 5,
+      "error": null,
+      "quietUntil": 0,
+      "id": "sistersHome"
+    },
+    {
+      "track": "two-voices-sistersHearth",
+      "pending": null,
+      "playing": true,
+      "role": "score",
+      "decodedBytes": 12307476,
+      "loads": 6,
+      "plays": 6,
+      "error": null,
+      "quietUntil": 0,
+      "id": "sistersHearth"
+    },
+    {
+      "track": "two-voices-sistersRoad",
+      "pending": null,
+      "playing": true,
+      "role": "score",
+      "decodedBytes": 10295588,
+      "loads": 7,
+      "plays": 7,
+      "error": null,
+      "quietUntil": 0,
+      "id": "sistersRoad"
+    }
+  ],
+  "checks": [
+    "file hashes",
+    "loudness bounds",
+    "all phone decodes",
+    "single track memory",
+    "mute",
+    "hidden",
+    "cancellation",
+    "missing-file fallback",
+    "album controls",
+    "seeking",
+    "phone layout"
+  ]
+}

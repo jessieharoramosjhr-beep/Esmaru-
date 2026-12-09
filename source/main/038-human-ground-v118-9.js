@@ -476,8 +476,8 @@ function g119Build() {
     let bs = 0, gs = 0, pc = 0, lv = 0, rk = 0, sg = 0, pb = 0, wet = .5, rp = 0, en = 0, alg = 0;
     if (h > SEA && h < SY) { /* land */
       const Z = zone119(x, z); wet = Z.wet; const sl = slope119(x, z), ds = toSea[i];
-      if (h <= SEA + 2 && ds <= 4) { const w = Math.min(1, (4.5 - ds) / 3); const steep = sl >= 2 || Z.ravine || (se < -.1 && n2 > .74); if (steep) pb = w; else if (se > .18) gs = w; else bs = w; }
-      if (se > .35 && ds <= 16 && h <= SEA + 6 && sl <= 1 && n1 > .4) gs = Math.max(gs, Math.min(1, (n1 - .4) * 4) * (1 - ds / 17));
+      if (h <= SEA + 2 && ds <= 4) { const w = Math.min(1, (4.5 - ds) / 3); const steep = sl >= 2 || Z.ravine || (se < -.1 && n2 > .74); if (steep) pb = w; else { bs = w; if (ds >= 3 || n2 > .64 || (se > .18 && n1 > .55)) pb = w * .9; } } /* v1.12.5: the 1490s coast is black sand and callao (rounded basalt stones); the gold sand of Las Teresitas was shipped from the Sahara in 1973 */
+      /* v1.12.5: no gold dunes; see above */
       lv = lava[i]; rp = rope[i]; pc = Math.max(pic[i], Z.alt > 1150 && Z.wet < .46 && n1 > .55 ? Math.min(1, (n1 - .55) * 5) : 0) * (1 - lv);
       rk = Z.cliff || sl >= 3 ? 1 : sl >= 2 ? .55 : Z.ridge && Z.wet < .45 ? .35 : 0; rk *= 1 - lv;
       for (const f of heirFields) { const fx = f.x ?? f.cx, fz = f.z ?? f.cz; if (fx == null || Math.abs(x - fx) > 3 || Math.abs(z - fz) > 3) continue; const d = Math.hypot(x + .5 - fx, z + .5 - fz); if (d < 2.4) en = Math.max(en, Math.min(1, (2.4 - d) / 1.2)); }
@@ -533,8 +533,8 @@ vec3 g9pebble(G9Q vec3 w,float nr){vec3 v=g9v(w.xz*2.4);float dome=1.-v.x*v.x*1.
 vec3 g9cliff(G9Q vec3 w,float nr,float coast){float col=w.x*.85+w.z*.85;float jit=g9n(vec2(floor(col),floor(w.y*.5)))*.35;float cj=abs(fract(col+jit)-.5);
  float band=fract(w.y*.31+g9n(w.xz*.08)*.7);vec3 c=mix(vec3(.13,.125,.13),vec3(.25,.23,.22),g9f(vec2(col*.6,w.y*.9)));c=mix(c,vec3(.45,.2,.12),smoothstep(.88,.91,band)*(1.-smoothstep(.95,.98,band)));
  c*=1.-.55*nr*g9line(cj-.5+.03,.035);c*=1.-.35*nr*g9line(band-.5,.012);float lc=smoothstep(.64,.72,g9f(vec2(col,w.y)*1.2));c=mix(c,mix(vec3(.5,.53,.45),vec3(.8,.55,.15),coast),lc*.55);return c;}
-vec3 g9grass(G9Q vec3 w,float nr,float wetc){float dry=clamp(smoothstep(.62,.3,wetc)*.8+uG9Dry*(.25+.7*(1.-wetc))-.08+(g9f(w.xz*.12)-.5)*.35,0.,1.);
- vec3 c=mix(mix(vec3(.17,.31,.09),vec3(.3,.4,.13),g9n(w.xz*.33)),mix(vec3(.64,.53,.28),vec3(.52,.4,.2),g9n(w.xz*.4)),dry);c*=.82+.3*g9f(w.xz*1.1);
+vec3 g9grass(G9Q vec3 w,float nr,float wetc){float dry=clamp(smoothstep(.62,.3,wetc)*.8+uG9Dry*(.25+.7*(1.-wetc))-.08+(g9f(w.xz*.12)-.5)*.35,0.,.86);
+ vec3 c=mix(mix(vec3(.17,.31,.09),vec3(.3,.4,.13),g9n(w.xz*.33)),mix(vec3(.45,.43,.23),vec3(.36,.33,.18),g9n(w.xz*.4)),dry);c*=.82+.3*g9f(w.xz*1.1);
  float a=g9h(floor(w.xz*3.))*6.283;vec2 d=vec2(cos(a),sin(a));G9Q vec2 f=fract(w.xz*3.)-.5;float s=g9line(dot(f,vec2(-d.y,d.x)),.035)*step(abs(dot(f,d)),.3);
  c=mix(c,c*.45,s*nr*.75);float fl=step(.993,g9h(floor(w.xz*7.)))*(1.-dry)*(1.-uG9Dry);c=mix(c,vec3(.95,.82,.2),fl*nr);return c;}
 vec3 g9seabed(G9Q vec3 w,float nr,float rk,float sg,float alg,float bs){vec3 c=mix(vec3(.76,.71,.56),vec3(.66,.6,.46),g9f(w.xz*.3));float r=sin(dot(w.xz,vec2(.7,.71))*4.4+g9n(w.xz*.5)*3.);c*=.9+.1*smoothstep(-.4,.8,r);c=mix(c,c*.72,g9line(r-.9,.12)*nr*.6);
@@ -591,8 +591,9 @@ function g119Relink() {
 }
 
 /* ---------- 4. every frame: textures bound, time, season, wind, sea level, detail ---------- */
-function g119Dry() { /* 0 green .. 1 burnt gold, through the year: the dry side greens with the winter rains (Nov-Mar) and goes gold by late summer */
-  const y = typeof dayOfYear === 'function' ? dayOfYear() / 8 : 1; const pts = [[0, .2], [.5, .3], [1, .62], [1.6, .9], [2.2, .78], [2.8, .45], [3.2, .2], [3.7, .12], [4, .2]];
+function g119Dry() { /* 0 green .. 1 dry, through the year: the dry side greens with the winter rains (Nov-Mar) and dries by late summer. v1.12.11: Jessie saw the
+   late-summer grass as gold sand ("the sand is still gold", in the heir's time, which lands in summer): the dry grass is a dull olive straw now, never sand-coloured, and the summer peak is lower */
+  const y = typeof dayOfYear === 'function' ? dayOfYear() / 8 : 1; const pts = [[0, .2], [.5, .28], [1, .48], [1.6, .66], [2.2, .6], [2.8, .4], [3.2, .2], [3.7, .12], [4, .2]];
   for (let i = 0; i < pts.length - 1; i++) if (y >= pts[i][0] && y <= pts[i + 1][0]) { const t = (y - pts[i][0]) / (pts[i + 1][0] - pts[i][0]); return pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t; } return .3; }
 function g119Frame() {
   if (!running || typeof progT === 'undefined') return;
@@ -602,7 +603,7 @@ function g119Frame() {
   const pr = progT, u = pr.u; if (!u.uG9On) return;
   for (let k = 0; k < 3; k++) { gl.activeTexture(gl.TEXTURE0 + G119U[k]); gl.bindTexture(gl.TEXTURE_2D, G119.tex[k]); } gl.activeTexture(gl.TEXTURE0);
   gl.useProgram(pr.p); const sk = typeof skyState === 'function' ? skyState() : { day: 1 };
-  gl.uniform1f(u.uG9On, G119.on ? 1 : 0); gl.uniform1f(u.uG9T, performance.now() / 1000 % 3600); gl.uniform1f(u.uG9Dry, g119Dry()); gl.uniform1f(u.uG9Sea, SEA + .88);
+  gl.uniform1f(u.uG9On, G119.on ? 1 : 0); gl.uniform1f(u.uG9T, performance.now() / 1000 % 3600); gl.uniform1f(u.uG9Dry, g119Dry()); gl.uniform1f(u.uG9Sea, typeof tideSurf1125 === 'function' ? tideSurf1125() : SEA + .88);
   gl.uniform1f(u.uG9Day, Math.max(.06, sk.day ?? 1)); const q = typeof S !== 'undefined' ? +S.quality : 2; gl.uniform1f(u.uG9Det, q <= 0 ? .4 : q === 1 ? .75 : 1);
   gl.uniform2f(u.uG9Wd, .8, .6); gl.uniform1f(u.uG9Wn, Math.min(1, Math.max(0, (typeof windNow === 'function' ? windNow() : .4) - .3) * 1.4));
 }

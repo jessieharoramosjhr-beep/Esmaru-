@@ -1,0 +1,638 @@
+/* ===================== [HANDS v1.12.14] BEGIN ===================== */
+/* owner claudeA. Jessie: "Level up the hand animations please", with photos and two videos of a real hand (reaching, a stove,
+   a relaxed curl, a hammer grip on a kitchen knife, a fist clenching, a punch, a wave, drawing a knife from a block), then the
+   Esmaru art standard for hands: real anatomy, the scene's own light with crisp shadows, visible contact, weight in the timing,
+   anticipation and follow-through, nothing popping between poses.
+   The first-person hand was a mitten of five boxes and spheres (vmHand105). It is now a real hand, built fresh every frame:
+   - a palm with thickness, the thenar and hypothenar pads, the transverse arch that cups round a grip, the metacarpal heads as
+     knuckles; four fingers of three phalanges each and a thumb that sits low on the palm and turns in. Every joint is a rounded
+     bend, so a knuckle swells on the outside and the skin folds on the inside. Short working nails with a pale free edge;
+   - proportions from real hands (index 40/25/19 mm phalanges, middle 45/29/21, ring 42/27/20, little 33/20/18; thumb 44/32/27),
+     sized by the character's frame, height, build and age;
+   - lighting from the scene: the sun (or the moon) and sky the world uses, sun visibility traced through the voxels and the
+     tree shadow map (a hand under a roof or in a cave gets no sun, only what the openings give), a warm lit side, a cool sky
+     side, a red band at the terminator where light passes through skin, darker creases and finger gaps (per-vertex occlusion
+     from the other fingers, the palm and the handle), and crisp cast shadows per pixel from the fingers, thumb, palm and the
+     gripped handle (capsules traced in the fragment shader);
+   - contact: a grip is solved, not posed. Each finger closes joint by joint until its pad meets the handle; the palm's flesh
+     is pressed onto the handle surface by 0.3 mm. HAND1214.contact() measures the gaps for QA;
+   - handles are round now (the gripped part of the axe, sword, dagger, mace, pick, club and staff), so fingers have something
+     round to wrap;
+   - motion: fingers run on springs (index first, little last), lag the wrist and settle; the forearm leads, the hand trails;
+     pose changes blend (heavy tools slower); a tool is drawn up into the hand with an overshoot and a re-grip; a strike rings
+     and settles; the hand sways against fast camera turns; fists clench as they come up; a straight punch corkscrews;
+   - the sleeve is a cloth tube with a rolled cuff, built round the forearm's own cross-section so the arm never comes through
+     it (the clearance is measured every frame, HAND1214.contact().sleeveMM); its slack swings with the arm and settles;
+   - every skin tone the game offers: the nail beds follow the skin, the palm is lighter on deep skin, a sheen from the sky
+     keeps deep skin's shape in shade, and the game's ink hatching (which keyed on dark pixels) no longer strokes the hand;
+   - fists are solved closed (fingertips into the palm, the thumb across the first two fingers); the boxing guard sits up and
+     in with the backs of the hands out, the elbow found from the shoulder and the wrist kept straight along the forearm;
+   - reaching for something on the ground opens and spreads late, touches with the fingertips, pinches thumb to the first two
+     fingers, and lifts the wrist first on the way back; a tool swing cocks the wrist and snaps through as the arm stops.
+   Fallback: any error draws the old mitten for the rest of the session and is logged. */
+const HAND1214 = { on: true, failed: false, err: null, inDVM: 0, f: 0, pend: [], arms: [], skip: null, st: {}, solved: new Map(), qa: null, args: null, prog: null, vbo: null, ibos: new Map(), vis: 1, visT: 0, drew: 0, sway: [0, 0], swv: [0, 0], cam: null, ms: 0 };
+function fpBare1214() { return HAND1214.bare ? HAND1214.bare.apply(null, arguments) : undefined; }
+(function () {
+  'use strict';
+  const H = HAND1214, TAU = Math.PI * 2;
+  if (!H.orig) H.orig = { hand: vmHand105, arm: vmArm, box: vmBox, dvm: drawViewModel, pose: vmPose, cnd: collectNearbyDrop }; /* the originals, kept for the test reloads */
+  const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x, cl = (x, a, b) => x < a ? a : x > b ? b : x;
+  const sm = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const scl = (a, s) => [a[0] * s, a[1] * s, a[2] * s], ma = (a, b, s) => [a[0] + b[0] * s, a[1] + b[1] * s, a[2] + b[2] * s];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const len = a => Math.hypot(a[0], a[1], a[2]), nrm = a => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  const lrp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const orth = (v, n) => nrm(ma(v, n, -dot(v, n)));
+  const easeIO = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const backOut = t => { const c = 1.45; t = clamp01(t) - 1; return 1 + (c + 1) * t * t * t + c * t * t; };
+  /* frames: X across the bone, Y to the back of the hand (or the nail), Z along the bone. flex bends toward the palm side. */
+  const flex = (F, a) => { const c = Math.cos(a), s = Math.sin(a); return { X: F.X, Y: ma(scl(F.Y, c), F.Z, s), Z: ma(scl(F.Z, c), F.Y, -s) }; };
+  const abd = (F, a) => { const c = Math.cos(a), s = Math.sin(a); return { X: ma(scl(F.X, c), F.Z, -s), Y: F.Y, Z: ma(scl(F.Z, c), F.X, s) }; };
+  const fbl = (A, B, t) => { const Z = nrm(lrp(A.Z, B.Z, t)), Y = orth(lrp(A.Y, B.Y, t), Z); return { X: orth(orth(lrp(A.X, B.X, t), Z), Y), Y, Z }; };
+  const segLine = (A, B, C, u) => { const d = sub(B, A), w0 = sub(A, C), a = dot(d, d), b = dot(d, u), dd = dot(d, w0), e = dot(u, w0), den = a - b * b;
+    const s = den > 1e-12 ? clamp01((b * e - dd) / den) : 0, P = ma(A, d, s), t = dot(sub(P, C), u); return len(sub(P, ma(C, u, t))); };
+  const segSeg = (p1, q1, p2, q2) => { const d1 = sub(q1, p1), d2 = sub(q2, p2), r = sub(p1, p2), a = dot(d1, d1), e = dot(d2, d2), f = dot(d2, r); let s, t;
+    if (a < 1e-12) { s = 0; t = clamp01(f / e); } else { const c = dot(d1, r); if (e < 1e-12) { t = 0; s = clamp01(-c / a); } else { const b = dot(d1, d2), den = a * e - b * b;
+      s = den > 1e-12 ? clamp01((b * f - c * e) / den) : 0; t = (b * s + f) / e; if (t < 0) { t = 0; s = clamp01(-c / a); } else if (t > 1) { t = 1; s = clamp01((b - c) / a); } } }
+    return len(sub(ma(p1, d1, s), ma(p2, d2, t))); };
+  const closestOnSeg = (p, a, b) => { const d = sub(b, a), e = dot(d, d); const t = e > 1e-12 ? clamp01(dot(sub(p, a), d) / e) : 0; return ma(a, d, t); };
+
+  /* ---------- anatomy (metres, an adult of average size; scaled per character) ---------- */
+  /* u across the palm (+ toward the thumb), v along it from the wrist, w to the back of the hand. L: phalanx lengths, r: half
+     widths at the base, PIP, DIP and tip. so/sc: splay with the finger open / closed (closed fingers point at the thumb's root). */
+  const FING = [
+    { u: .0265, v: .0900, w: .0008, L: [.0400, .0245, .0190], r: [.0098, .0090, .0079, .0069], so: .11, sc: -.05 },
+    { u: .0082, v: .0942, w: .0018, L: [.0445, .0285, .0205], r: [.0102, .0093, .0082, .0071], so: .02, sc: .02 },
+    { u: -.0105, v: .0890, w: .0002, L: [.0415, .0270, .0200], r: [.0095, .0087, .0077, .0067], so: -.08, sc: .11 },
+    { u: -.0272, v: .0790, w: -.0028, L: [.0325, .0195, .0175], r: [.0084, .0076, .0068, .0060], so: -.19, sc: .22 }];
+  const THUMB = { u: .0205, v: .0175, w: -.0092, L: [.0440, .0320, .0265], r: [.0150, .0116, .0104, .0090] };
+  const RY = .86, PADK = [1.05, 1.05, 1.13];
+  /* poses: [MCP, PIP, DIP] per finger in radians, splay amount, thumb direction (in L, F, D), its roll, MCP and IP */
+  const POSE = {
+    rest: { f: [[.38, .5, .22], [.46, .58, .26], [.54, .64, .3], [.62, .72, .34]], sp: .45, cup: .25, th: { d: [.62, .6, -.5], roll: .25, m: .22, i: .18 } },
+    open: { f: [[.06, .08, .05], [.05, .07, .04], [.07, .08, .05], [.1, .1, .07]], sp: .95, cup: 0, th: { d: [.8, .48, -.36], roll: .1, m: .06, i: .06 } },
+    fist: { f: [[1.4, 1.72, .9], [1.46, 1.78, .92], [1.5, 1.8, .94], [1.55, 1.84, .96]], sp: 0, cup: .7, th: { d: [.3, .62, -.72], roll: .95, m: .62, i: .42 } },
+    claw: { f: [[.7, 1.1, .7], [.75, 1.15, .72], [.8, 1.18, .74], [.86, 1.22, .76]], sp: .55, cup: .45, th: { d: [.5, .6, -.62], roll: .6, m: .38, i: .45 } },
+    cup: { f: [[.16, .22, .12], [.16, .22, .12], [.18, .24, .13], [.2, .26, .14]], sp: .04, cup: .35, th: { d: [.42, .84, -.34], roll: .25, m: .1, i: .08 } },
+    pinch: { f: [[.9, 1.05, .45], [.95, 1.1, .48], [1.05, 1.3, .72], [1.12, 1.36, .76]], sp: .1, cup: .5, th: { d: [.36, .66, -.66], roll: .85, m: .55, i: .2 } }, /* thumb pad on the first two fingertips: 0.6 mm apart on the drawn surface */
+    hook: { f: [[.18, 1.22, .92], [.2, 1.28, .94], [.24, 1.3, .94], [1.0, 1.55, .9]], sp: .2, cup: .3, th: { d: [.46, .7, -.54], roll: .6, m: .52, i: .45 } }
+  };
+  const GRIP_TH = { d: [.52, .5, -.69], roll: .78 };
+  /* round handles, along the grip's local y. r: [y, radius] points; bind: a cord binding [y0, y1, radius, colour];
+     skip: the box or tube the tool drew for the same part [sx, sy, sz, oy, oz], left out once the round one is drawn. */
+  const WOOD = [.4, .27, .14], LEATHER = [.2, .15, .11];
+  const GRIPS = {
+    axe: { yc: 0, r: [[-.13, .0212], [-.112, .0192], [-.09, .0172], [.1, .0166], [.45, .0158], [.57, .0156]], y0: -.13, y1: .57, mat: 4, col: WOOD, skip: [[.042, .04, .7, 0, .22]] },
+    sword: { yc: -.008, r: [[-.1, .0146], [.06, .0146]], y0: -.1, y1: .06, mat: 5, col: LEATHER, skip: [[.035, .16, .035, -.02, 0]] },
+    dagger: { yc: -.034, r: [[-.085, .0128], [.025, .0128]], y0: -.085, y1: .025, mat: 5, col: LEATHER, skip: [[.03, .11, .03, -.03, 0]] },
+    mace: { yc: 0, r: [[-.1, .0164], [.46, .0156]], y0: -.1, y1: .46, mat: 4, col: WOOD, skip: [[.036, .56, .036, .18, 0]] },
+    pick: { yc: 0, r: [[-.1, .0164], [.5, .0156]], y0: -.1, y1: .5, mat: 4, col: WOOD, skip: [[.036, .6, .036, .2, 0]] },
+    club: { yc: 0, r: [[-.08, .0172], [.28, .0214]], y0: -.08, y1: .28, mat: 4, col: [.42, .29, .15], bind: [-.045, .005, .0194, [.78, .68, .48]], skip: [[.038, .36, .038, .1, 0], [.045, .05, .045, -.02, 0]] },
+    staff: { yc: 0, r: [[-.5, .0146], [1, .0142]], y0: -.5, y1: 1, mat: 4, col: [.42, .29, .15], bind: [-.075, -.025, .017, [.78, .68, .48]], skip: [[.03, 1.5, .03, .25, 0], [.038, .05, .038, -.05, 0]] },
+    bow: { yc: 0, r: [[-.055, .0166], [.055, .0166]], y0: -.055, y1: .055, mat: 5, col: [.3, .2, .12], skip: [] } /* a leather wrap round the riser */
+  };
+  const rAt = (g, y) => { if (g.bind && y >= g.bind[0] && y <= g.bind[1]) return g.bind[2]; const R = g.r; if (y <= R[0][0]) return R[0][1]; for (let i = 1; i < R.length; i++) if (y <= R[i][0]) { const k = (y - R[i - 1][0]) / (R[i][0] - R[i - 1][0]); return R[i - 1][1] + (R[i][1] - R[i - 1][1]) * k; } return R[R.length - 1][1]; };
+  const vAtLat = u => { const F = FING; if (u >= F[0].u) return F[0].v - (u - F[0].u) * .35; for (let i = 1; i < 4; i++) if (u >= F[i].u) { const k = (u - F[i].u) / (F[i - 1].u - F[i].u); return F[i].v + (F[i - 1].v - F[i].v) * k; } return F[3].v + (u - F[3].u) * .55; };
+  /* the palm's surface: t from the wrist (0) to the knuckles (1), phi round the section (cos to the thumb side, sin to the back) */
+  function palmPt(t, ph, cup, fl) {
+    const c = Math.cos(ph), s = Math.sin(ph), e = 2 / 2.7, cc = Math.sign(c) * Math.pow(Math.abs(c), e), ss = Math.sign(s) * Math.pow(Math.abs(s), e), tt = clamp01(t);
+    const W = .0262 + .0124 * sm(0, .55, tt) + (c < 0 ? .0016 * sm(.2, .8, tt) : 0);
+    const Td = .0150 - .0032 * tt;
+    let Tp = .0160 - .0032 * sm(.5, 1, tt);
+    Tp += .0084 * Math.exp(-Math.pow((tt - .3) / .22, 2)) * Math.pow(Math.max(0, c), 1.6);
+    Tp += .0046 * Math.exp(-Math.pow((tt - .45) / .28, 2)) * Math.pow(Math.max(0, -c), 1.6);
+    Tp -= .0024 * Math.exp(-Math.pow((tt - .58) / .2, 2)) * Math.max(0, 1 - Math.abs(c) * 1.6);
+    const lat = W * cc; let ver = (s > 0 ? Td : Tp) * ss;
+    ver -= cup * .010 * (lat / W) * (lat / W) * sm(.1, .9, tt);
+    if (s > 0 && t > .7) { let kb = 0; for (let i = 0; i < 4; i++) { const d = (lat - FING[i].u) / .0068; kb += Math.exp(-d * d) * (.35 + .65 * fl[i]); } ver += .0034 * kb * s * s * sm(.72, 1, t); }
+    if (s > 0) { let tb = 0; for (let i = 0; i < 4; i++) { const d = (lat - FING[i].u * (.45 + .55 * tt)) / .0034; tb += Math.exp(-d * d) * (.5 + .5 * fl[i]); } ver += .0007 * tb * s * s * sm(.25, .6, tt) * (1 - sm(.8, .95, tt)); }
+    const vEnd = vAtLat(lat) + (s < 0 ? .0085 * Math.pow(-s, 1.5) : 0);
+    return [lat, ver, tt * vEnd];
+  }
+  const archW = (i, cup) => FING[i].w - cup * [.0016, 0, .0032, .0078][i];
+
+  /* ---------- the vertex buffer: position, normal, colour, (occlusion, material, u, v), s ---------- */
+  const ST = 14, MAXV = 3200, VB = new Float32Array(MAXV * ST), CEN = new Float32Array(MAXV * 3), PART = new Uint8Array(MAXV);
+  let nv = 0; const grids = [];
+  function vput(p, c, col, ao, mat, u, v, s, part) {
+    if (nv >= MAXV) return; const o = nv * ST; VB[o] = p[0]; VB[o + 1] = p[1]; VB[o + 2] = p[2]; VB[o + 6] = col[0]; VB[o + 7] = col[1]; VB[o + 8] = col[2];
+    VB[o + 9] = ao; VB[o + 10] = mat + 10 * part; VB[o + 11] = u; VB[o + 12] = v; VB[o + 13] = s; CEN[nv * 3] = c[0]; CEN[nv * 3 + 1] = c[1]; CEN[nv * 3 + 2] = c[2]; PART[nv] = part; nv++; }
+  const grid = (o, R, M, closed) => grids.push({ o, R, M, closed });
+  function normals() {
+    for (const g of grids) { const { o, R, M, closed } = g;
+      for (let i = 0; i < R; i++) for (let j = 0; j < M; j++) { const id = o + i * M + j;
+        const jm = o + i * M + (closed ? (j + M - 1) % M : Math.max(0, j - 1)), jp = o + i * M + (closed ? (j + 1) % M : Math.min(M - 1, j + 1));
+        const im = o + Math.max(0, i - 1) * M + j, ip = o + Math.min(R - 1, i + 1) * M + j;
+        const tx = VB[jp * ST] - VB[jm * ST], ty = VB[jp * ST + 1] - VB[jm * ST + 1], tz = VB[jp * ST + 2] - VB[jm * ST + 2];
+        const lx = VB[ip * ST] - VB[im * ST], ly = VB[ip * ST + 1] - VB[im * ST + 1], lz = VB[ip * ST + 2] - VB[im * ST + 2];
+        let nx = ly * tz - lz * ty, ny = lz * tx - lx * tz, nz = lx * ty - ly * tx;
+        const ox = VB[id * ST] - CEN[id * 3], oy = VB[id * ST + 1] - CEN[id * 3 + 1], oz = VB[id * ST + 2] - CEN[id * 3 + 2];
+        let l = Math.hypot(nx, ny, nz); if (l < 1e-12) { nx = ox; ny = oy; nz = oz; l = Math.hypot(nx, ny, nz) || 1; }
+        if (nx * ox + ny * oy + nz * oz < 0) l = -l; VB[id * ST + 3] = nx / l; VB[id * ST + 4] = ny / l; VB[id * ST + 5] = nz / l; } } }
+  function indexBuf() {
+    const key = grids.map(g => g.R + ',' + g.M + (g.closed ? 'c' : 'o')).join(';'); let ib = H.ibos.get(key); if (ib) return ib;
+    const I = []; for (const g of grids) { const { o, R, M, closed } = g; const J = closed ? M : M - 1;
+      for (let i = 0; i < R - 1; i++) for (let j = 0; j < J; j++) { const a = o + i * M + j, b = o + i * M + (j + 1) % M, c = o + (i + 1) * M + (j + 1) % M, d = o + (i + 1) * M + j; I.push(a, b, c, a, c, d); } }
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(I), gl.STATIC_DRAW);
+    ib = { b, n: I.length }; if (H.ibos.size > 24) { for (const v of H.ibos.values()) gl.deleteBuffer(v.b); H.ibos.clear(); } H.ibos.set(key, ib); return ib; }
+
+  /* ---------- skin tones from the character's skin ---------- */
+  function tones(sk) {
+    const Lm = .3 * sk[0] + .59 * sk[1] + .11 * sk[2], dark = clamp01(1 - Lm / .62);
+    const palm = lrp(sk, [.86, .64, .56], .16 + .42 * dark), dors = [sk[0] * .975, sk[1] * .945, sk[2] * .925];
+    const knuck = lrp(dors, [dors[0] * .7, dors[1] * .6, dors[2] * .58], .35 + .55 * dark), pad = lrp(palm, [.9, .55, .5], .13);
+    const nail = lrp(sk, [.87, .64, .6], .44 + .1 * (1 - dark)); /* the nail bed follows the skin: pink over fair skin, a pinkish brown over deep skin */
+    return { sk, palm, dors, knuck, pad, nail, dark };
+  }
+
+  /* ---------- a finger or thumb as a tube with rounded bends ---------- */
+  function fillet(out, Jp, Fa, Fb, r, u, ang, del) {
+    const pa = ma(Jp, Fa.Z, -del), pb = ma(Jp, Fb.Z, del), fold = Math.sin(Math.min(1.7, Math.abs(ang)) / 2);
+    for (const t of [0, .5, 1]) out.push({ c: add(add(scl(pa, (1 - t) * (1 - t)), scl(Jp, 2 * t * (1 - t))), scl(pb, t * t)), fr: fbl(Fa, Fb, t), r, u: u + (t - .5) * .1, fold: fold * (t === .5 ? 1 : .5), pad: 0 }); }
+  function digit(ch, rr, Ls, base, u0, part, T, isThumb) {
+    const smp = [], [p0, p1, p2, p3] = ch.p, [Rb, R0, R1, R2] = ch.R, M = 10;
+    smp.push({ c: ma(p0, Rb.Z, isThumb ? -.005 : -.013), fr: Rb, r: rr[0] * (isThumb ? .55 : .9), u: -.3, fold: 0, pad: 0 }); /* buried in the palm (the thumb's root stays under the thenar) */
+    fillet(smp, p0, Rb, R0, rr[0] * 1.03, 0, ch.A[0], .55 * rr[0]);
+    for (const q of [.33, .66]) smp.push({ c: ma(p0, R0.Z, Ls[0] * q), fr: R0, r: (rr[0] + (rr[1] - rr[0]) * q) * .95, u: q, fold: 0, pad: 1 });
+    fillet(smp, p1, R0, R1, rr[1] * 1.05, 1, ch.A[1], .55 * rr[1]);
+    smp.push({ c: ma(p1, R1.Z, Ls[1] * .5), fr: R1, r: (rr[1] + rr[2]) * .5 * .95, u: 1.5, fold: 0, pad: 1 });
+    fillet(smp, p2, R1, R2, rr[2] * 1.04, 2, ch.A[2], .55 * rr[2]);
+    const r3 = rr[3], cz = Ls[2] - r3; smp.push({ c: ma(p2, R2.Z, cz * .55), fr: R2, r: rr[2] + (r3 - rr[2]) * .55, u: 2.3, fold: 0, pad: 2 });
+    const cc = ma(p2, R2.Z, cz), caps = [0, .55, .95, 1.25, 1.47, 1.565];
+    caps.forEach((b, k) => smp.push({ c: ma(cc, R2.Z, r3 * Math.sin(b)), fr: R2, r: r3 * Math.max(.05, Math.cos(b)), u: 2.55 + .45 * k / 5, fold: 0, pad: 2, tip: 1, cb: Math.max(.002, Math.cos(b)) }));
+    const o = nv;
+    for (const q of smp) { const { X, Y } = q.fr; const ry = q.r * RY;
+      for (let j = 0; j < M; j++) { const ph = j / M * TAU, c = Math.cos(ph), s = Math.sin(ph); let lat = q.r * c, ver = ry * s;
+        if (s < 0) { ver *= q.pad ? PADK[q.pad] : 1; ver *= 1 - .13 * q.fold; } else ver *= 1 + .07 * q.fold;
+        if (q.tip) { const kc = Math.max(.05, q.cb); lat *= Math.pow(q.cb, .55) / kc; ver *= s < 0 ? 1.08 : Math.pow(q.cb, .3) / kc * .92; } /* the pulp rounds, the back stays flat under the nail */
+        const p = add(q.c, add(scl(X, lat), scl(Y, ver)));
+        const df = sm(-.3, .35, s); let col = lrp(q.pad === 2 && s < 0 ? T.pad : T.palm, T.dors, df);
+        const jn = Math.max(Math.exp(-Math.pow((q.u - 1) / .12, 2)), Math.exp(-Math.pow((q.u - 2) / .1, 2)) * .8, Math.exp(-Math.pow(q.u / .14, 2)) * .7);
+        if (s > 0) col = lrp(col, T.knuck, jn * sm(.2, .8, s) * .75);
+        const ao = 1 - (s < 0 ? .38 * q.fold * (-s) : 0);
+        vput(p, q.c, col, ao, 0, q.u + (isThumb ? 10 : 0), c, s, part); } }
+    grid(o, smp.length, M, true);
+    /* the nail: a plate over the end of the distal phalanx, sunk into the folds at its sides, running a little past the tip */
+    const no = nv, RA = [0, .12, .3, .5, .7, .86, 1, 1.06, 1.11], NA = 5, z0 = Ls[2] * .42, z1 = cz + r3 * .86;
+    const topAt = z => { const rx = rr[2] + (r3 - rr[2]) * clamp01(z / Ls[2]); if (z <= cz) return rx * RY; const cb = Math.cos(Math.asin(Math.min(1, (z - cz) / r3))); return r3 * RY * Math.pow(Math.max(.002, cb), .3) * .92; };
+    const latAt = z => { if (z <= cz) return rr[2] + (r3 - rr[2]) * clamp01(z / Ls[2]); const cb = Math.cos(Math.asin(Math.min(1, (z - cz) / r3))); return r3 * Math.pow(Math.max(.002, cb), .55); };
+    for (const a of RA) { const z = a <= 1 ? z0 + (z1 - z0) * a : z1 + (a - 1) * r3 * 1.3, zs = Math.min(z, z1), top = topAt(zs) - (a > 1 ? (a - 1) * .006 * r3 / .007 : 0), rx = latAt(zs) * (a > 1 ? 1 - (a - 1) * 2.2 : 1);
+      const wph = .92 * Math.sqrt(clamp01(a / .14 + .08)) * (1 - .4 * sm(.8, 1.11, a)), c0 = ma(p2, R2.Z, z);
+      for (let k = 0; k < NA; k++) { const across = k / (NA - 1) * 2 - 1, ph = Math.PI / 2 + across * wph, lift = .00055 * (1 - across * across) + .00005;
+        const p = add(c0, add(scl(R2.X, (rx * .98 + lift) * Math.cos(ph)), scl(R2.Y, (top + lift) * Math.sin(ph))));
+        vput(p, c0, T.nail, 1, 3, a, across, 1, part); } }
+    grid(no, RA.length, NA, false);
+  }
+  function fingerChain(i, A, sp, cup, O, L, F, D, S) {
+    const f = FING[i], k = clamp01(A[0] / 1.4), spl = f.so * sp * (1 - k) + f.sc * k;
+    const Rb = abd({ X: L, Y: D, Z: F }, spl), p0 = ma(ma(ma(O, L, f.u * S), F, f.v * S), D, archW(i, cup) * S);
+    const R0 = flex(Rb, A[0]), p1 = ma(p0, R0.Z, f.L[0] * S), R1 = flex(R0, A[1]), p2 = ma(p1, R1.Z, f.L[1] * S), R2 = flex(R1, A[2]), p3 = ma(p2, R2.Z, f.L[2] * S);
+    return { p: [p0, p1, p2, p3], R: [Rb, R0, R1, R2], A };
+  }
+  function thumbChain(m, i, d, roll, O, L, F, D, S) {
+    const b = THUMB, p0 = ma(ma(ma(O, L, b.u * S), F, b.v * S), D, b.w * S);
+    const Z = nrm(add(add(scl(L, d[0]), scl(F, d[1])), scl(D, d[2]))), Y0 = orth(add(scl(L, .42), scl(D, .9)), Z), X0 = orth(orth(add(scl(F, -.7), scl(D, -.5)), Z), Y0);
+    const cr = Math.cos(roll), sr = Math.sin(roll), Y = nrm(add(scl(Y0, cr), scl(X0, sr))), X = orth(orth(add(scl(X0, cr), scl(Y0, -sr)), Z), Y);
+    const Rb = { X, Y, Z }, p1 = ma(p0, Z, b.L[0] * S), R1 = flex(Rb, m), p2 = ma(p1, R1.Z, b.L[1] * S), R2 = flex(R1, i), p3 = ma(p2, R2.Z, b.L[2] * S);
+    return { p: [p0, p1, p2, p3], R: [Rb, Rb, R1, R2], A: [0, m, i] };
+  }
+
+  /* ---------- the grip, solved: each joint closes until something touches ---------- */
+  const GA = .2, GVC = .068;
+  function solveGrip(g, S, th) {
+    const key = (g ? g.id : 'none') + ':' + S.toFixed(3) + ':' + th.toFixed(3); let R = H.solved.get(key); if (R) return R;
+    const L = [1, 0, 0], F = [0, 1, 0], D = [0, 0, 1], O = [0, 0, 0], ca = Math.cos(GA), sa = Math.sin(GA), Hd = [ca, sa, 0], cup = .55;
+    const tpc = palmPt(GVC / .09, -Math.PI / 2, cup, [1, 1, 1, 1])[1] * -S, yc = g.yc, r0 = rAt(g, yc), C = [0, GVC * S, -(tpc + r0) + .0008];
+    const rAtF = p => rAt(g, yc + dot(sub(p, C), Hd)), squash = .0004;
+    const out = { f: [], th: null, yc, r0, tpc };
+    for (let i = 0; i < 4; i++) { const A = [.12, .12, .06], MAX = [1.6, 1.9, 1.25], rr = FING[i].r.map(x => x * S * th);
+      const pen = (j) => { const ch = fingerChain(i, A, 0, cup, O, L, F, D, S); for (let q = j; q < 3; q++) { const mid = lrp(ch.p[q], ch.p[q + 1], .5), rad = (rr[q] + rr[q + 1]) * .5 * RY * PADK[q];
+          if (segLine(ch.p[q], ch.p[q + 1], C, Hd) < rAtF(mid) + rad - squash) return true; } return false; };
+      for (let j = 0; j < 3; j++) { if (pen(j)) continue; let hit = -1; const lo = A[j];
+        for (let a = lo + .05; a <= MAX[j] + 1e-9; a += .05) { A[j] = a; if (pen(j)) { hit = a; break; } }
+        if (hit < 0) { A[j] = MAX[j]; continue; } let a0 = hit - .05, a1 = hit; for (let it = 0; it < 12; it++) { const m = (a0 + a1) / 2; A[j] = m; if (pen(j)) a1 = m; else a0 = m; } A[j] = a0; }
+      out.f.push(A.slice()); }
+    /* the thumb wraps the other way round the handle and comes to rest on the index and middle fingers */
+    const ich = fingerChain(0, out.f[0], 0, cup, O, L, F, D, S), mch = fingerChain(1, out.f[1], 0, cup, O, L, F, D, S), irr = FING[0].r.map(x => x * S * th), trr = THUMB.r.map(x => x * S * th);
+    const tA = [0, .05, .05], tpen = j => { const ch = thumbChain(tA[1], tA[2], GRIP_TH.d, GRIP_TH.roll, O, L, F, D, S);
+      for (let q = Math.max(1, j); q < 3; q++) { const rad = (trr[q] + trr[q + 1]) * .5 * RY, mid = lrp(ch.p[q], ch.p[q + 1], .5);
+        if (segLine(ch.p[q], ch.p[q + 1], C, Hd) < rAtF(mid) + rad - squash) return true;
+        for (const fc of [ich, mch]) for (let k = 1; k < 3; k++) if (segSeg(ch.p[q], ch.p[q + 1], fc.p[k], fc.p[k + 1]) < rad + (irr[k] + irr[k + 1]) * .5 * RY - squash) return true; } return false; };
+    for (let j = 1; j < 3; j++) { if (tpen(j)) continue; let hit = -1; for (let a = tA[j] + .05; a <= 1.3; a += .05) { tA[j] = a; if (tpen(j)) { hit = a; break; } }
+      if (hit < 0) { tA[j] = 1.3; continue; } let a0 = hit - .05, a1 = hit; for (let it = 0; it < 12; it++) { const m = (a0 + a1) / 2; tA[j] = m; if (tpen(j)) a1 = m; else a0 = m; } tA[j] = a0; }
+    out.th = { d: GRIP_TH.d, roll: GRIP_TH.roll, m: tA[1], i: tA[2] };
+    if (H.solved.size > 40) H.solved.clear(); H.solved.set(key, out); return out;
+  }
+
+  /* ---------- the fist, solved: the fingers fold until their pads meet the palm, the thumb closes over the index and middle ---------- */
+  function solveFist(S, th) {
+    const key = 'fist:' + S.toFixed(3) + ':' + th.toFixed(3); let R = H.solved.get(key); if (R) return R;
+    const L = [1, 0, 0], F = [0, 1, 0], D = [0, 0, 1], O = [0, 0, 0], cup = POSE.fist.cup, fl = [1, 1, 1, 1], squash = .0004, TH = H.FIST_TH || POSE.fist.th;
+    const palmW = (u, v) => { const t = clamp01(v / vAtLat(u)); let best = 0, bd = 9; for (let k = 1; k < 24; k++) { const q = palmPt(t, -Math.PI + k / 24 * Math.PI, cup, fl), dd = Math.abs(q[0] * th - u); if (dd < bd) { bd = dd; best = q[1] * th; } } return best; };
+    const out = { f: [], th: null };
+    for (let i = 0; i < 4; i++) { const A = [1.5 + .035 * i, 1.78, .3], rr = FING[i].r.map(x => x * S * th);
+      const pen = (from) => { const ch = fingerChain(i, A, 0, cup, O, L, F, D, S); for (let q = from; q < 3; q++) for (const k of [.35, .7, 1]) { const p = lrp(ch.p[q], ch.p[q + 1], k), rad = (rr[q] + (rr[q + 1] - rr[q]) * k) * RY * PADK[q];
+            const v = p[1] / S, u = p[0] / S; if (v < .005 || v > vAtLat(u) + .002) continue; if (p[2] + rad > palmW(u, v) * S - squash) return true; } return false; };
+      while (pen(1) && A[1] > 1.2) A[1] -= .04; /* the middle phalanx folds no further than the palm lets it */
+      { let hit = -1; for (let a = A[2] + .04; a <= 1.45 + 1e-9; a += .04) { A[2] = a; if (pen(2)) { hit = a; break; } } /* then the tip curls until its pad meets the palm */
+        if (hit < 0) A[2] = 1.45; else { let a0 = hit - .04, a1 = hit; for (let it = 0; it < 10; it++) { const m = (a0 + a1) / 2; A[2] = m; if (pen(2)) a1 = m; else a0 = m; } A[2] = a0; } }
+      out.f.push(A.slice()); }
+    const ich = fingerChain(0, out.f[0], 0, cup, O, L, F, D, S), mch = fingerChain(1, out.f[1], 0, cup, O, L, F, D, S), irr = FING[0].r.map(x => x * S * th), trr = THUMB.r.map(x => x * S * th);
+    const tA = [0, .05, .05], tpen = j => { const ch = thumbChain(tA[1], tA[2], TH.d, TH.roll, O, L, F, D, S);
+      for (let q = Math.max(1, j); q < 3; q++) { const rad = (trr[q] + trr[q + 1]) * .5 * RY; for (const fc of [ich, mch]) for (let k = 0; k < 3; k++) if (segSeg(ch.p[q], ch.p[q + 1], fc.p[k], fc.p[k + 1]) < rad + (irr[k] + irr[k + 1]) * .5 * RY - squash) return true; } return false; };
+    for (let j = 1; j < 3; j++) { if (tpen(j)) continue; let hit = -1; for (let a = tA[j] + .05; a <= 1.25; a += .05) { tA[j] = a; if (tpen(j)) { hit = a; break; } }
+      if (hit < 0) { tA[j] = 1.25; continue; } let a0 = hit - .05, a1 = hit; for (let it = 0; it < 10; it++) { const m = (a0 + a1) / 2; tA[j] = m; if (tpen(j)) a1 = m; else a0 = m; } tA[j] = a0; }
+    out.th = { d: TH.d, roll: TH.roll, m: tA[1], i: tA[2] };
+    if (H.solved.size > 40) H.solved.clear(); H.solved.set(key, out); return out;
+  }
+
+  /* ---------- the shader: the scene's sun, sky and torchlight, crisp capsule shadows, creases and nails ---------- */
+  function prog() {
+    if (H.prog) return H.prog;
+    H.prog = mkProg(`attribute vec3 aPos,aNor,aCol;attribute vec4 aX;attribute float aS;uniform mat4 uVP,uM;uniform vec3 uCam;varying vec3 vP,vN,vC;varying vec4 vX;varying float vS,vD;
+void main(){vec4 w=uM*vec4(aPos,1.);vP=aPos;vN=aNor;vC=aCol;vX=aX;vS=aS;vD=length(w.xyz-uCam);gl_Position=uVP*w;}`,
+`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec3 uSunV,uSunC,uSky,uGnd,uBLc,uUpV,uBlV;uniform vec4 uCaps[28];uniform float uNC,uDbg;uniform vec2 uSkG;varying vec3 vP,vN,vC;varying vec4 vX;varying float vS,vD;${FOGF}
+float ln(float x,float c,float w){float d=(x-c)/w;return exp(-d*d);}
+float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+vec2(1.,1.)),f.x),f.y);}
+float shad(vec3 p,vec3 L,float pt){float s=1.;for(int i=0;i<14;i++){if(float(i)>=uNC)break;vec4 A=uCaps[i*2];vec4 B4=uCaps[i*2+1];vec3 B=B4.xyz;vec3 d2=B-A.xyz,r0=p-A.xyz;float e=max(dot(d2,d2),1e-8),b=dot(L,d2),c=dot(L,r0),f=dot(d2,r0);if(abs(B4.w-pt)<.5&&length(r0-d2*clamp(f/e,0.,1.))<A.w*1.5)continue;float dn=e-b*b;float t=dn>1e-9?max((b*f-c*e)/dn,0.):0.;float u=clamp((b*t+f)/e,0.,1.);vec3 q=A.xyz+d2*u;t=max(dot(q-p,L),0.);s=min(s,smoothstep(A.w*.88,A.w*1.06,length(p+L*t-q)));}return s;}
+void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX.x,u=vX.z,v=vX.w,s=vS;vec3 al=vC;float skin=1.-step(2.5,m);float spP=18.,spI=.06;
+ if(m<.5){float th=step(9.5,u);float uu=u-10.*th;float pal=smoothstep(-.12,-.55,s),dor=smoothstep(.25,.8,s);
+  float cr=(1.-th)*(ln(uu,.40,.016)+.75*ln(uu,.45,.012))+ln(uu,.975,.014)+.85*ln(uu,1.03,.012)+.85*ln(uu,1.975,.014);
+  float cu=uu+.035*v*v;float wr=.5+.5*cos(cu*6.2832*26.);float kw=wr*(ln(uu,1.,.065)+.8*ln(uu,2.,.05)+(1.-th)*.5*ln(uu,0.,.07));
+  al*=1.-.34*cr*pal-.16*kw*dor;al*=.97+.05*vn(vec2(uu*38.,atan(s,v)*5.));}
+ else if(m<1.5){float pal=smoothstep(-.2,-.6,s),dor=smoothstep(.2,.7,s);
+  float hrt=ln(v,.80+.12*smoothstep(-1.,.6,u)-.03*u*u,.014)*smoothstep(-1.1,-.6,u)*smoothstep(.75,.45,u);
+  float hd=ln(v,.62+.2*smoothstep(-.7,1.,u),.013)*smoothstep(-.85,-.5,u)*smoothstep(1.05,.8,u);
+  float lf=ln(length(vec2((u-.85)*.85,(v-.22)*1.25)),.6,.016)*step(.05,u)*smoothstep(.06,.18,v)*smoothstep(.95,.75,v);
+  float wc=.55*ln(v,.035,.009)+.4*ln(v,.075,.008);float cal=smoothstep(.86,.97,v)*(.6+.4*vn(vec2(u*9.,v*30.)));
+  al*=1.-pal*(.3*hrt+.3*hd+.32*lf+.22*wc);al=mix(al,al*vec3(1.05,1.02,.9),pal*cal*.5);
+  float td=0.;td+=ln(u,.72,.05)+ln(u,.24,.05)+ln(u,-.26,.05)+ln(u,-.72,.05);al*=1.+dor*.045*td*smoothstep(.25,.85,v);
+  al*=.97+.05*vn(vec2(u*14.,v*40.));}
+ else if(m<2.5){al*=.97+.05*vn(vec2(u*60.,v*7.));}
+ else if(m<3.5){float bed=1.-smoothstep(.97,1.02,u);float lun=(1.-smoothstep(.14,.2,u+.06*v*v))*bed;float cut=1.-smoothstep(.02,.06,u);
+  al=mix(vec3(.93,.89,.81),al,bed);al=mix(al,al*1.07+.03,lun*.6);al*=1.-.25*cut;al*=.96+.04*sin(v*24.);spP=60.;spI=.38;}
+ else if(m<4.5){float g=fract(v*23.+.35*vn(vec2(u*5.,v*7.))+.15*sin(u*9.));al*=.86+.16*smoothstep(.0,.25,g)*smoothstep(1.,.6,g)+.05*vn(vec2(u*40.,v*90.));spP=14.;spI=.05;}
+ else if(m<5.5){float w=fract(u*62.+v*1.);al*=.7+.3*smoothstep(0.,.14,w)*smoothstep(1.,.84,w);spP=26.;spI=.08;}
+ else if(m<6.5){float w=fract(u*170.+v*2.);al*=.72+.28*smoothstep(0.,.3,w)*smoothstep(1.,.7,w);spP=10.;spI=.03;}
+ else{float wv=sin(u*1400.)*sin(v*95.);al*=.94+.05*wv+.07*(vn(vec2(u*300.,v*9.))-.5);spP=6.;spI=.02;}
+ vec3 V=normalize(-vP);float ndl=dot(N,uSunV);float wrp=skin>.5?.32:.06;float dif=clamp((ndl+wrp)/(1.+wrp),0.,1.);
+ float sh=dif>0.?shad(vP+N*.0012,uSunV,pt):0.;
+ vec3 sss=skin*vec3(.95,.3,.2)*max(0.,1.-abs(ndl+.05)*3.)*.26;
+ float hemi=dot(N,uUpV)*.5+.5;vec3 amb=mix(uGnd,uSky,hemi*hemi*(3.-2.*hemi))*ao*ao;
+ vec3 Hh=normalize(uSunV+V);float fr=.04+.96*pow(1.-max(dot(N,V),0.),5.);
+ float spec=pow(max(dot(N,Hh),0.),spP)*spI*(.6+fr)*sh*step(0.,ndl);
+ float bdf=clamp((dot(N,uBlV)+.5)/1.5,0.,1.);vec3 col=al*(amb+uSunC*(dif+sss)*sh+uBLc*ao*(.3+.7*bdf))+uSunC*spec+uSky*ao*(fr*(.09*skin+.1*step(6.5,m))+.03*skin*pow(max(dot(N,normalize(uUpV+V)),0.),4.));
+ float gk=1.-step(3.5,m),lu=dot(col,vec3(.3,.59,.11)),pk=smoothstep(.3,.75,dot(al,vec3(.3,.59,.11))),mx=max(col.r,max(col.g,col.b)),cs=(mx-min(col.r,min(col.g,col.b)))/max(mx,1e-4);col=mix(vec3(lu),col,1.+uSkG.x*gk*(1.-smoothstep(.25,.6,cs)))*(1.-uSkG.y*gk*pk);gl_FragColor=vec4(post(col,vD),1.);if(uDbg>.5){gl_FragColor=uDbg<1.5?vec4(al,1.):uDbg<2.5?vec4((amb+uSunC*(dif+sss)*sh)*.5,1.):uDbg<3.5?vec4(vC,1.):uDbg<4.5?vec4(N*.5+.5,1.):uDbg<5.5?vec4(vec3(vD*.5),1.):vec4(post(al,0.),1.);}}`);
+    return H.prog;
+  }
+  /* sun visibility at the hand: traced through the blocks toward the sun, and the tree and building shadow map */
+  function sunVis(wx, wy, wz, sd) {
+    let x = wx, y = wy, z = wz; const st = .3;
+    for (let i = 0; i < 140; i++) { x += sd[0] * st; y += sd[1] * st; z += sd[2] * st; if (y >= SY || y < 0) return 1; const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
+      if (ix < 0 || iz < 0 || ix >= SX || iz >= SZ) return 1; if (iy > topAny[ix + iz * SX]) continue; const b = world[IDX(ix, iy, iz)]; if (b && B[b] && B[b].opq) return 0; }
+    return 1; }
+  function frameLight(vb) {
+    const A = H.args || [], sk = A[1] || { sc: [.6, .7, .9], lvl: 1 }, amb = A[2] ?? .3;
+    const sun = H.sunOv ? H.sunOv : (typeof LOOK831 !== 'undefined' && LOOK831.sun) ? LOOK831.sun : (() => { const d = sunDir(); return [d[0], d[1], d[2], 1]; })();
+    const sd = nrm([sun[0], sun[1], sun[2]]), str = Math.max(0, sun[3] || 0), now = performance.now() / 1000;
+    const R = vb.r, U = vb.u, Fw = vb.f, org = vb.origin || [camEx, camEy, camEz];
+    const hw = [org[0] + Fw[0] * .5 - U[0] * .2 + R[0] * .14, org[1] + Fw[1] * .5 - U[1] * .2 + R[1] * .14, org[2] + Fw[2] * .5 - U[2] * .2 + R[2] * .14];
+    let vis = 1; try { vis = sunVis(hw[0], hw[1], hw[2], sd); if (typeof shadeAt === 'function' && sd[1] > .1) vis *= clamp01((shadeAt(hw[0], hw[2]) - .15) / .85); } catch (_) {}
+    const dt = Math.min(.2, Math.max(0, now - (H.visT || now))); H.visT = now; H.vis += (vis - H.vis) * (1 - Math.exp(-dt / .09));
+    let sunF = 1, bl = 0, bd = [0, 1, 0]; try { sunF = sunFrac(Math.floor(P.x), Math.floor(P.y + 1.6), Math.floor(P.z)); const bx = Math.floor(P.x), by = Math.floor(P.y + 1), bz = Math.floor(P.z), bA = (x, y, z) => blight[IDX(clamp(x, 0, SX - 1), clamp(y, 0, SY - 1), clamp(z, 0, SZ - 1))];
+      bl = bA(bx, by, bz) / 10; const g = [bA(bx + 1, by, bz) - bA(bx - 1, by, bz), bA(bx, by + 1, bz) - bA(bx, by - 1, bz) + .3, bA(bx, by, bz + 1) - bA(bx, by, bz - 1)]; bd = nrm(g); } catch (_) {}
+    /* firelight as the world has it (falling off with the square of the light level), from the side the fire is on; in full daylight it is lost under the sun */
+    const day = clamp01(sk.lvl * sunF), blE = bl * bl * 1.25 * (1 - .82 * day * day);
+    if (A.sw119) sunF = Math.min(sunF, .55);
+    const E = [Math.max(sk.sc[0] * sk.lvl * sunF, .8 * amb), Math.max(sk.sc[1] * sk.lvl * sunF, .88 * amb), Math.max(sk.sc[2] * sk.lvl * sunF, amb)];
+    const sc = sd[1] > .02 ? sunCol(sd[1]) : [.6, .72, 1], k = str * H.vis * .66, kS = .36 + .14 * (1 - H.vis * Math.min(1, str)); /* a hard sun and a weaker sky, as outdoors; open shade gets the whole sky */
+    return { sunV: [dot(sd, R), dot(sd, U), dot(sd, Fw)], up: [R[1], U[1], Fw[1]], sunC: [E[0] * k * sc[0], E[1] * k * sc[1], E[2] * k * sc[2]],
+      sky: [E[0] * kS * .9, E[1] * kS * .98, E[2] * kS * 1.1], gnd: [E[0] * .15 * 1.04, E[1] * .15 * 1.0, E[2] * .15 * .8], bl: [blE, blE * .74, blE * .44], blV: [dot(bd, R), dot(bd, U), dot(bd, Fw)], org };
+  }
+
+  /* ---------- one hand: frames, joints, mesh, contact, occlusion, draw ---------- */
+  const caps = [], SLV0 = .166; /* where the rolled sleeve begins, up the forearm from the wrist */
+  function build(J) {
+    nv = 0; grids.length = 0; caps.length = 0;
+    const { O, L, F, D, S, T, ang, cup } = J, th = J.thick, fl = [0, 1, 2, 3].map(i => clamp01(ang[i * 3] / 1.4));
+    const Pl = (u, v, w) => [O[0] + (L[0] * u + F[0] * v + D[0] * w) * S, O[1] + (L[1] * u + F[1] * v + D[1] * w) * S, O[2] + (L[2] * u + F[2] * v + D[2] * w) * S];
+    /* forearm and palm: one tube, 16 round. The forearm runs from inside the sleeve down to the wrist: rounder and wider toward
+       the elbow, the brachioradialis swelling on the thumb side, flatter and narrower at the wrist */
+    const M = 24, ad = J.ad, Za = scl(ad, -1), Xa = orth(L, Za), Ya = orth(orth(D, Za), Xa), pf = { X: L, Y: D, Z: F }, af = { X: Xa, Y: Ya, Z: Za };
+    const armR = (d, c0, s0) => { const e = 2 / (2 + .7 * (1 - sm(0, .07, d))), c = Math.sign(c0) * Math.pow(Math.abs(c0), e), s = Math.sign(s0) * Math.pow(Math.abs(s0), e), k = clamp01(d / .2), W = (.0262 + .0075 * Math.pow(k, 1.2)) * th * (1 + .1 * sm(.08, .2, d) * Math.max(0, c) * (.6 + .4 * s)), Td = (.0152 + .0085 * Math.pow(k, 1.3)) * th, Tp = (.0162 + .009 * Math.pow(k, 1.3)) * th; return [W * c, (s > 0 ? Td : Tp) * s]; };
+    const o = nv; let R = 0; const skR = [];
+    for (const d of [.206, .186, .166, .148, .128, .104, .08, .056, .036, .02, .008]) { const fr = d < .06 ? fbl(af, pf, Math.pow(1 - d / .06, 2) * .92) : af, Cc = ma(O, ad, d * S), rr = new Float64Array(M);
+      for (let j = 0; j < M; j++) { const ph = j / M * TAU, c = Math.cos(ph), s = Math.sin(ph), [lat, ver] = armR(d, c, s); rr[j] = Math.hypot(lat, ver);
+        vput(add(Cc, add(scl(fr.X, lat * S), scl(fr.Y, ver * S))), Cc, lrp(T.palm, T.dors, sm(-.4, .4, s)), 1 - .5 * sm(SLV0 - .014, SLV0 + .004, d), 2, d * 8, ph, s, 0); } R++; skR.unshift({ d, r: rr }); }
+    const TS = [0, .1, .22, .35, .48, .6, .71, .8, .88, .94, .98, 1, 1.02, 1.035, 1.045];
+    for (const t of TS) { const cap = t > 1 ? [1, .85, .58, .22][Math.round((t - 1) / .015)] || .22 : 1, Cc = Pl(0, vAtLat(0) * Math.min(1, t), 0);
+      for (let j = 0; j < M; j++) { const ph = j / M * TAU, s = Math.sin(ph); const q = palmPt(Math.min(1, t), ph, cup, fl); let lat = q[0] * th, ver = q[1] * th, vv = q[2];
+        if (t > 1) { lat *= cap; ver = ver * cap + (1 - cap) * .0012; vv = vAtLat(q[0]) + (1 - cap) * .0062 + (s < 0 ? .0085 * Math.pow(-s, 1.5) * cap : 0); }
+        const df = sm(-.3, .3, s); let col = lrp(T.palm, T.dors, df);
+        if (s > 0 && t > .82) { let kb = 0; for (let i = 0; i < 4; i++) kb += Math.exp(-Math.pow((q[0] - FING[i].u) / .0062, 2)); col = lrp(col, T.knuck, Math.min(1, kb) * sm(.82, 1, t) * .55 * s); }
+        vput(Pl(lat, vv, ver), Cc, col, 1, 1, q[0] / .0386, Math.min(1.05, t), s, 0); } R++; }
+    grid(o, R, M, true);
+    /* fingers */
+    const chains = [];
+    for (let i = 0; i < 4; i++) { const ch = fingerChain(i, [ang[i * 3], ang[i * 3 + 1], ang[i * 3 + 2]], J.sp, cup, O, L, F, D, S); chains.push(ch);
+      digit(ch, FING[i].r.map(x => x * S * th), FING[i].L.map(x => x * S), null, 0, 2 + i, T, false); }
+    const tch = thumbChain(ang[12], ang[13], J.thd, J.thr, O, L, F, D, S);
+    if (!H.dbgNoThumb) digit({ p: tch.p, R: tch.R, A: [0, ang[12], ang[13]] }, THUMB.r.map(x => x * S * th), THUMB.L.map(x => x * S), null, 10, 1, T, true);
+    const handEnd = nv;
+    /* the handle */
+    let hg = null;
+    if (J.grip) { const g = J.grip, G = J.G, b = G.R[1], a = G.R[0], c = G.R[2], ho = nv, HM = 16, ys = [];
+      const endK = new Map([[g.y0, .06], [g.y0 + .0007, .72], [g.y0 + .003, .97], [g.y1, .06], [g.y1 - .0007, .72], [g.y1 - .003, .97]]);
+      for (const y of endK.keys()) ys.push(y); for (let y = g.y0 + .008; y < g.y1 - .006; y += (Math.abs(y - g.yc) < .075 ? .0055 : .045)) ys.push(y);
+      if (g.bind) for (const yb of [g.bind[0] - .0003, g.bind[0] + .0003, g.bind[1] - .0003, g.bind[1] + .0003]) ys.push(yb); ys.sort((p, q) => p - q);
+      ys.forEach((y, k) => { const r = rAt(g, y) * (endK.get(y) || 1), Cc = ma(G.p, b, y), inB = g.bind && y > g.bind[0] && y < g.bind[1];
+        for (let j = 0; j < HM; j++) { const ph = j / HM * TAU, dir = add(scl(a, Math.cos(ph)), scl(c, Math.sin(ph)));
+          vput(ma(Cc, dir, r), Cc, inB ? g.bind[3] : g.col, 1, inB ? 6 : g.mat, y, j / HM, 0, 6); } });
+      grid(ho, ys.length, HM, true); hg = { g, G, b }; }
+    /* the sleeve, rolled to mid-forearm: cloth round the arm and never through it. Each ring is the forearm's own cross-section
+       pushed outward along its radius: a rolled cuff with a lip that turns in toward the skin, then the sleeve with slack that
+       hangs to the ground side and swings a little after the arm moves, and folds that bunch toward the elbow. All offsets are
+       outward, so the cloth clears the skin by construction; HAND1214.contact() reports the measured clearance */
+    const slR = [];
+    { const so = nv, dE = J.Ed / S, d1 = Math.max(.3, dE + .12), up = J.up, dn = [-up[0], -up[1], -up[2]], lag = J.clv || [0, 0, 0];
+      const prof = [[-.004, .0013, 2], [-.0028, .0043, 1], [-.001, .0068, 1], [.003, .0078, 1], [.014, .0083, 1], [.026, .0077, 1], [.031, .0063, 1]];
+      const rings = prof.map(q => ({ d: SLV0 + q[0], off: q[1], kind: q[2] })); for (let d = SLV0 + .037; d < d1; d += .014) rings.push({ d, off: .004, kind: 0 }); rings.push({ d: d1, off: .004, kind: 0 });
+      for (const q of rings) { const d = q.d, dd = Math.min(d, .206), Cc = ma(O, ad, d * S), rr = new Float64Array(M), bunch = Math.exp(-Math.pow((d - dE) / .05, 2));
+        for (let j = 0; j < M; j++) { const ph = j / M * TAU, c = Math.cos(ph), s = Math.sin(ph), [lat, ver] = armR(dd, c, s), rl = Math.hypot(lat, ver) || 1e-6, rx = lat / rl, ry = ver / rl;
+          const rd = add(scl(af.X, rx), scl(af.Y, ry)), hang = Math.max(0, dot(rd, dn) * .0045 + dot(rd, lag) / S), fold = Math.pow(.5 + .5 * Math.sin(d * 150 + 1.8 * Math.sin(ph * 2 + .5) + ph), 1.6);
+          const off = q.kind ? q.off + hang * .25 : q.off + hang + fold * (.0013 + .0032 * bunch); rr[j] = rl + off;
+          const col = q.kind === 2 ? scl(J.cuf, .55) : q.kind ? J.cuf : J.slv, ao = q.kind === 2 ? .45 : q.kind ? .92 : .7 + .3 * fold;
+          vput(add(Cc, add(scl(af.X, (lat + rx * off) * S), scl(af.Y, (ver + ry * off) * S))), Cc, col, ao, 7, d, ph, s, 7); }
+        slR.push({ d, r: rr }); }
+      grid(so, rings.length, M, true); }
+    /* the flesh presses onto the handle: no gap, no overlap */
+    const qa = { fingers: [9, 9, 9, 9], thumb: 9, palm: 9, press: .0003, sleeve: 9 };
+    { const radAt = (rs, d, j) => { if (d <= rs[0].d) return rs[0].r[j]; for (let i = 1; i < rs.length; i++) if (d <= rs[i].d) { const a = rs[i - 1], b = rs[i], k = (d - a.d) / (b.d - a.d); return a.r[j] + (b.r[j] - a.r[j]) * k; } return rs[rs.length - 1].r[j]; };
+      const s0 = slR[0].d, k1 = skR[skR.length - 1].d;
+      for (const q of skR) if (q.d >= s0) for (let j = 0; j < M; j++) qa.sleeve = Math.min(qa.sleeve, (radAt(slR, q.d, j) - q.r[j]) * S);
+      for (const q of slR) if (q.d <= k1) for (let j = 0; j < M; j++) qa.sleeve = Math.min(qa.sleeve, (q.r[j] - radAt(skR, q.d, j)) * S); }
+    if (hg) { const { g, G, b } = hg;
+      for (let k = 0; k < handEnd; k++) { const o2 = k * ST, q = [VB[o2] - G.p[0], VB[o2 + 1] - G.p[1], VB[o2 + 2] - G.p[2]], y = dot(q, b);
+        if (y < g.y0 - .004 || y > g.y1 + .004) continue; const rad = sub(q, scl(b, y)), d = len(rad), r = rAt(g, y), gap = d - r, part = PART[k];
+        if (VB[o2 + 10] % 10 !== 3) { if (part >= 2 && part <= 5) qa.fingers[part - 2] = Math.min(qa.fingers[part - 2], gap); else if (part === 1) qa.thumb = Math.min(qa.thumb, gap); else qa.palm = Math.min(qa.palm, gap); }
+        if (gap < -qa.press && d > 1e-6) { const nd = (r - qa.press) / d; VB[o2] = G.p[0] + b[0] * y + rad[0] * nd; VB[o2 + 1] = G.p[1] + b[1] * y + rad[1] * nd; VB[o2 + 2] = G.p[2] + b[2] * y + rad[2] * nd; } } }
+    J.qa = qa;
+    normals();
+    /* casters: the palm, the thumb, each finger's proximal and middle phalanx, the handle */
+    const cap = (a, b, r, part) => caps.push({ a, b, r, part });
+    cap(Pl(FING[0].u, FING[0].v * .9, archW(0, cup)), Pl(FING[3].u, FING[3].v * .9, archW(3, cup)), .0118 * S * th, 0);
+    cap(Pl(.016, .03, -.001), Pl(-.02, .036, -.001), .0148 * S * th, 0);
+    cap(tch.p[0], tch.p[1], .0128 * S * th, 1); cap(tch.p[1], tch.p[3], .0098 * S * th, 1);
+    for (let i = 0; i < 4; i++) { const ch = chains[i], r = FING[i].r; cap(ch.p[0], ch.p[1], r[0] * S * th, 2 + i); cap(ch.p[1], ch.p[2], r[1] * S * th, 2 + i); }
+    cap(ma(O, ad, .206 * S), ma(O, ad, Math.min(J.Ed, .3 * S)), .031 * S * th, 7);
+    if (hg) { const r = rAt(hg.g, hg.g.yc); cap(ma(hg.G.p, hg.b, Math.max(hg.g.y0, hg.g.yc - .14)), ma(hg.G.p, hg.b, Math.min(hg.g.y1, hg.g.yc + .2)), r, 6); }
+    /* occlusion at each vertex from the other parts (dark between the fingers, inside the fist, where the hand meets the handle) */
+    for (let k = 0; k < nv; k++) { const o2 = k * ST, p = [VB[o2], VB[o2 + 1], VB[o2 + 2]], n = [VB[o2 + 3], VB[o2 + 4], VB[o2 + 5]], part = PART[k]; let oc = 1;
+      for (const C of caps) { if (C.part === part) continue; const q = closestOnSeg(p, C.a, C.b), dv = sub(q, p), d = len(dv); if (d > C.r * 5 || d < 1e-6) continue;
+        const cs = dot(n, dv) / d; if (cs <= 0) continue; const x = C.r / Math.max(d, C.r * 1.03); oc *= 1 - Math.min(.8, cs * x * x * .9); }
+      VB[o2 + 9] *= oc; }
+    return { nv };
+  }
+  const CAPU = new Float32Array(28 * 4);
+  function draw(J, Lt) {
+    const pr = prog(); gl.useProgram(pr.p); const at = [pr.a.aPos, pr.a.aNor, pr.a.aCol, pr.a.aX, pr.a.aS].filter(x => x !== undefined && x >= 0); enableAttrs(...at);
+    if (!H.vbo) { H.vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, H.vbo); gl.bufferData(gl.ARRAY_BUFFER, VB.byteLength, gl.DYNAMIC_DRAW); }
+    gl.bindBuffer(gl.ARRAY_BUFFER, H.vbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, VB.subarray(0, nv * ST));
+    const BS = ST * 4; gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, BS, 0); gl.vertexAttribPointer(pr.a.aNor, 3, gl.FLOAT, false, BS, 12); gl.vertexAttribPointer(pr.a.aCol, 3, gl.FLOAT, false, BS, 24);
+    gl.vertexAttribPointer(pr.a.aX, 4, gl.FLOAT, false, BS, 36); gl.vertexAttribPointer(pr.a.aS, 1, gl.FLOAT, false, BS, 52);
+    const ib = indexBuf(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib.b);
+    const vb = J.vb, R = vb.r, U = vb.u, Fw = vb.f, o = Lt.org, Mm = H.Mm || (H.Mm = new Float32Array(16));
+    Mm.set([R[0], R[1], R[2], 0, U[0], U[1], U[2], 0, Fw[0], Fw[1], Fw[2], 0, o[0], o[1], o[2], 1]);
+    const u = pr.u; gl.uniformMatrix4fv(u.uVP, false, mVP); gl.uniformMatrix4fv(u.uM, false, Mm); gl.uniform3f(u.uCam, camEx, camEy, camEz);
+    gl.uniform3fv(u.uSunV, Lt.sunV); gl.uniform3fv(u.uSunC, Lt.sunC); gl.uniform3fv(u.uSky, Lt.sky); gl.uniform3fv(u.uGnd, Lt.gnd); gl.uniform3fv(u.uBLc, Lt.bl); if (u.uBlV) gl.uniform3fv(u.uBlV, Lt.blV); gl.uniform3fv(u.uUpV, Lt.up);
+    const nc = Math.min(14, caps.length); for (let i = 0; i < nc; i++) { const C = caps[i], sr = C.r * .86; CAPU.set([C.a[0], C.a[1], C.a[2], sr, C.b[0], C.b[1], C.b[2], C.part], i * 8); /* a part never shadows itself */ }
+    if (u['uCaps[0]']) gl.uniform4fv(u['uCaps[0]'], CAPU); gl.uniform1f(u.uNC, H.ncOv ?? nc); if (u.uDbg) gl.uniform1f(u.uDbg, H.dbgMode || 0); if (u.uSkG) gl.uniform2f(u.uSkG, ...(H.skG || [.4, .12]));
+    const A = H.args || []; setFogU(pr, 200, 400, A[5] || [.7, .8, .9]); if (u.uShd) gl.uniform1f(u.uShd, 0);
+    const cull = gl.isEnabled(gl.CULL_FACE); if (cull) gl.disable(gl.CULL_FACE);
+    gl.drawElements(gl.TRIANGLES, ib.n, gl.UNSIGNED_SHORT, 0);
+    if (cull) gl.enable(gl.CULL_FACE); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null); restoreProgE();
+  }
+
+  /* ---------- character size ---------- */
+  function sizeOf() { const d = playerDNA(), age = (typeof FAM !== 'undefined' && typeof FAM.age === 'number') ? FAM.age : 25;
+    const grow = age >= 17 ? 1 : Math.max(.66, .66 + (age - 6) / 11 * .34);
+    return { S: grow * (.94 + .1 * (d.frame ?? .5)) * (.965 + .07 * (d.height ?? .5)), th: 1 + .12 * ((d.fat ?? .35) - .35) + .07 * ((d.fit ?? .4) - .4) + .05 * ((d.frame ?? .5) - .5) }; }
+
+  /* ---------- which hand shape the moment asks for ---------- */
+  function poseOf(job) {
+    if (job.pose === 'bow') return { k: 'grip', key: 'grip:bow', ty: 'bow', g: GRIPS.bow };
+    if (job.pose === 'draw') return { k: 'hook', key: 'draw', hook: 1 };
+    if (job.pose) return typeof job.pose === 'string' ? { k: job.pose, key: job.pose } : job.pose;
+    const w = typeof cbWeapon === 'function' ? cbWeapon() : null, ty = w && w.tool && w.tool.type;
+    if (typeof SW119 !== 'undefined' && SW119.swim && !(CB.lock || CB.swing || CB.grap)) return { k: 'cup', key: 'swim', swim: 1 };
+    if (ty && job.side === 1) return { k: 'grip', key: 'grip:' + ty, ty, g: GRIPS[ty] || null };
+    if (!ty) { const s = CB.swing && !CB.swing.kick ? CB.swing : null, blk = CB.block && CB.breakT <= 0;
+      if (CB.choke) return { k: 'claw', key: 'choke' }; if (CB.grap && CB.grap.type === 'hold') return { k: 'claw', key: 'hold' }; if (CB.grap && CB.grap.type === 'held') return { k: 'claw', key: 'held' };
+      return { k: 'fist', key: blk ? 'block' : s ? 'punch' : 'guard', tight: blk || (s && s.side === job.side) ? 1 : .8 }; }
+    return { k: 'rest', key: 'rest' }; }
+
+  /* ---------- per side: springs on every joint, transform blends, velocity ---------- */
+  function stateOf(side) { return H.st[side] || (H.st[side] = { a: new Float64Array(14), v: new Float64Array(14), seen: -9, seenF: -9, key: '', disp: null, blend: null, pp: null, vel: [0, 0, 0], acc: [0, 0, 0], thd: null, thr: 0, sp: .45, cup: .2, pose: '' }); }
+  const OMEGA = [24, 24, 24, 22, 22, 22, 20, 20, 20, 18, 18, 18, 20, 20];
+  function springs(st, tgt, dt, cap) { let t = Math.min(dt, .1); while (t > 1e-6) { const h = Math.min(t, 1 / 120); t -= h;
+      for (let i = 0; i < 14; i++) { const w = OMEGA[i], a = w * w * (tgt[i] - st.a[i]) - 2 * .8 * w * st.v[i]; st.v[i] += a * h; st.a[i] += st.v[i] * h;
+        if (cap && st.a[i] > cap[i]) { st.a[i] = cap[i]; if (st.v[i] > 0) st.v[i] = 0; } } } }
+  function targets(pz, solved) { const T = new Float64Array(14); let th;
+    if ((pz.k === 'grip' || pz.k === 'fist') && solved) { const k = pz.k === 'fist' ? .9 + .1 * (pz.tight ?? 1) : 1; for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) T[i * 3 + j] = solved.f[i][j] * k; th = solved.th; }
+    else { const P0 = POSE[pz.k] || POSE.rest; for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) T[i * 3 + j] = P0.f[i][j] * (pz.k === 'fist' ? .9 + .1 * (pz.tight ?? 1) : 1); th = P0.th; }
+    T[12] = th.m; T[13] = th.i; return { T, th }; }
+  /* R as columns; blend two frames by nlerp of the columns */
+  const Rblend = (A, B, t) => { const c1 = nrm(lrp(A[1], B[1], t)), c2 = orth(lrp(A[2], B[2], t), c1), c0 = orth(orth(lrp(A[0], B[0], t), c1), c2); return [c0, c1, c2]; };
+  const Rmul = (R, Q) => [0, 1, 2].map(k => [R[0][0] * Q[k][0] + R[1][0] * Q[k][1] + R[2][0] * Q[k][2], R[0][1] * Q[k][0] + R[1][1] * Q[k][1] + R[2][1] * Q[k][2], R[0][2] * Q[k][0] + R[1][2] * Q[k][1] + R[2][2] * Q[k][2]]);
+  function drawJob0(job) {
+    const now = performance.now() / 1000, st = stateOf(job.side), pz = poseOf(job), side = job.side, sz = H.sz || (H.sz = sizeOf()), S = sz.S, th = sz.th;
+    const dt = cl(now - (st.t || now), 0, .1); st.t = now; const fresh = st.seenF < H.f - 2 && now - st.seen > .25; st.seen = now; st.seenF = H.f; /* hidden for a frame or more and a quarter second */
+    let G = { p: job.G.p.slice(), R: job.G.R.map(c => c.slice()) };
+    if (!job.pose && pz.k !== 'grip') { const nk = H.near ?? .8; G.p = [G.p[0] * nk, G.p[1] * nk + .01, G.p[2] * nk]; } /* nearer the eye, as for tools (vmPose) */
+    /* the guard up and in, fists about a third of a metre out at mid height as Jessie's boxing clip holds them; the remap fades out
+       with reach, so a jab or cross still lands where it did and the hooks still swing across */
+    if (pz.k === 'fist' && (pz.key === 'guard' || pz.key === 'punch')) { const o = side < 0 ? [-.12, -.11, .48] : [.136, -.142, .424], gN = H.guardP || [.105, -.055, .40, .115, -.07, .37],
+      n = side < 0 ? [-gN[0], gN[1], gN[2]] : [gN[3], gN[4], gN[5]], w = clamp01(1 - Math.max(0, G.p[2] - o[2]) / .35); G.p = add(G.p, scl(sub(n, o), w)); }
+    /* fists, claws and the swimming hand blend between moments and rise into view; tools blend in vmPose so the tool follows */
+    if (pz.k !== 'grip') {
+      if (fresh) st.blend = { p: add(G.p, [side * .03, -.24, -.06]), R: G.R, t0: now, T: .26, rise: 1 };
+      else if (pz.key !== st.key && st.disp) st.blend = { p: st.disp.p, R: st.disp.R, t0: now, T: pz.key === 'punch' || st.key === 'punch' ? .1 : .2 };
+      if (st.blend) { const k = (now - st.blend.t0) / st.blend.T; if (k >= 1) st.blend = null; else { const e = st.blend.rise ? backOut(k) : easeIO(k); G = { p: lrp(st.blend.p, G.p, e), R: Rblend(st.blend.R, G.R, clamp01(e)) }; } }
+      const sw = H.sway; G.p = add(G.p, [sw[0] * .3, sw[1] * .25, 0]);
+      /* a straight punch turns over as it lands; a hook turns in, an uppercut turns up */
+      const s = CB.swing && !CB.swing.kick ? CB.swing : null;
+      /* a fist in guard is turned over part way, the back of the hand up and out (as Jessie holds one); a straight punch and a hook
+         finish palm down, an uppercut palm in */
+      if (pz.k === 'fist') { let rot = H.guardRot ?? 1.3; if (s && s.side === side) { const pre = s.t < s.wind, k = pre ? 0 : Math.min(1, (s.t - s.wind) / Math.max(.05, s.dur - s.wind)), ex = Math.sin(Math.min(1, k * 1.8) * Math.PI / 2), back = k > .55 ? easeIO((k - .55) / .45) : 0;
+          rot += ((s.straight ? 1.55 : s.dir === 0 ? -.2 : 1.45) - rot) * ex * (1 - back); }
+        st.rot = st.rot == null || fresh ? rot : st.rot + (rot - st.rot) * (1 - Math.exp(-dt / .045)); const tw = side * st.rot, c = Math.cos(tw), sn = Math.sin(tw); G.R = Rmul(G.R, [[c, sn, 0], [-sn, c, 0], [0, 0, 1]]); }
+      /* a fist's elbow from the shoulder (upper arm and forearm, the elbow hanging down and out), and the wrist kept nearly
+         straight along the forearm, as a fist is held to punch; a bent wrist read as a claw */
+      if (pz.k === 'fist' && !job.el) { const Sh = H.shoulder ? [side * H.shoulder[0], H.shoulder[1], H.shoulder[2]] : [side * .15, -.21, -.02], a = .24, b = .21, v = sub(G.p, Sh),
+          d = cl(len(v), .08, a + b - .002), u = nrm(v), x = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - x * x)), pole = orth(nrm([side * .55, -1, -.2]), u);
+        st.elb = add(add(Sh, scl(u, x)), scl(pole, h));
+        const Fc = nrm(add(scl(G.R[1], Math.sin(GA)), scl(G.R[2], Math.cos(GA)))), Tg = nrm(sub(G.p, st.elb)), ax = crs(Fc, Tg), sA = len(ax);
+        if (sA > 1e-5) { const k = scl(ax, 1 / sA), th2 = Math.atan2(sA, dot(Fc, Tg)) * (H.wristK ?? .85), cs = Math.cos(th2), sn2 = Math.sin(th2);
+          G.R = G.R.map(v => add(add(scl(v, cs), scl(crs(k, v), sn2)), scl(k, dot(k, v) * (1 - cs)))); } }
+      else st.elb = null;
+    }
+    if (H.inspect && pz.k !== 'grip' && (!H.inspect.side || H.inspect.side === side)) { G = { p: [H.inspect.p[0] * side, H.inspect.p[1], H.inspect.p[2]], R: vmEuler(H.inspect.r[0], H.inspect.r[1] * side, H.inspect.r[2] * side) }; }
+    st.key = pz.key; st.disp = { p: G.p, R: G.R };
+    /* velocity and acceleration of the hand, for the forearm's lead and the fingers' lag */
+    if (st.pp && dt > 0) { const v = scl(sub(G.p, st.pp), 1 / dt), a = scl(sub(v, st.vel), 1 / dt), k = 1 - Math.exp(-dt / .05); st.acc = lrp(st.acc, a.map(x => cl(x, -80, 80)), k); st.vel = lrp(st.vel, v, 1 - Math.exp(-dt / .03)); }
+    st.pp = G.p.slice();
+    /* frames */
+    const g = pz.k === 'grip' ? pz.g : null; let solved = null, fr;
+    if (pz.k === 'grip') solved = solveGrip(g || { id: 'bare', yc: 0, r: [[-1, .018], [1, .018]] }, S, th); else if (pz.k === 'fist') solved = solveFist(S, th);
+    if (g && !g.id) for (const k in GRIPS) GRIPS[k].id = k;
+    if (pz.swim && job.el) { const el = job.el, Fh = nrm(scl(el, -1)), pull = typeof SW119 !== 'undefined' && SW119.mode !== 'tread' ? clamp01(Math.sin((SW119.ph || 0) * Math.PI * 2) * .5 + .5) : .3;
+      const Dh = orth(nrm([-side * .45 * pull, 1, .12]), Fh); let Lh = nrm(crs(Fh, Dh)); if (Lh[0] * side > 0) Lh = scl(Lh, -1); fr = { O: ma(G.p, Fh, -.055 * S), L: Lh, F: Fh, D: Dh }; }
+    else { const ca = Math.cos(GA), sa = Math.sin(GA), R = G.R, toC = v => { const x = v[0] * side; return [R[0][0] * x + R[1][0] * v[1] + R[2][0] * v[2], R[0][1] * x + R[1][1] * v[1] + R[2][1] * v[2], R[0][2] * x + R[1][2] * v[1] + R[2][2] * v[2]]; };
+      const gs = pz.k === 'grip' ? solved : null, tpc = gs ? gs.tpc : .0128 * S, r0 = gs ? gs.r0 : .011, yc = gs ? gs.yc : 0, vc = GVC * S;
+      fr = { O: add(G.p, toC([tpc + r0 - .0008, yc - vc * sa, -vc * ca])), L: toC([0, ca, -sa]), F: toC([0, sa, ca]), D: toC([1, 0, 0]) }; }
+    if (pz.hook) { let m = [0, 0, 0]; for (let i = 0; i < 3; i++) { const ch = fingerChain(i, [st.a[i * 3], st.a[i * 3 + 1], st.a[i * 3 + 2]], st.sp, st.cup, fr.O, fr.L, fr.F, fr.D, S); m = add(m, ma(ch.p[2], ch.R[2].Y, -FING[i].r[2] * S * th * RY * 1.15)); }
+      fr.O = add(fr.O, sub(G.p, scl(m, 1 / 3))); }
+    /* joint targets, finger lag from the hand's acceleration, springs (a grip never closes past the handle) */
+    const { T, th: tht } = targets(pz, solved), lagW = pz.k === 'grip' ? 0 : pz.k === 'fist' ? .2 : 1, lag = cl(-dot(st.acc, fr.D) * .0022, -.3, .3) * lagW;
+    for (let i = 0; i < 4; i++) { T[i * 3] += lag * (1 + i * .15); T[i * 3 + 1] += lag * .7; }
+    if (fresh) { const r0 = POSE.rest; for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { st.a[i * 3 + j] = r0.f[i][j] * (pz.k === 'grip' ? .5 : 1); st.v[i * 3 + j] = 0; } st.a[12] = r0.th.m; st.a[13] = r0.th.i; st.thd = r0.th.d.slice(); st.thr = r0.th.roll; }
+    let capA = null; if (solved) { capA = new Float64Array(14); for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) capA[i * 3 + j] = solved.f[i][j]; capA[12] = solved.th.m; capA[13] = solved.th.i; }
+    springs(st, T, dt, capA);
+    const kk = 1 - Math.exp(-dt * 14), P0 = POSE[pz.k] || POSE.rest; st.thd = lrp(st.thd || tht.d, tht.d, kk); st.thr += (tht.roll - st.thr) * kk; st.sp += ((pz.k === 'grip' ? 0 : P0.sp) - st.sp) * kk; st.cup += ((pz.k === 'grip' ? .55 : P0.cup) - st.cup) * kk;
+    /* the forearm: from the wrist toward the elbow, leading the hand, inside what a wrist can do */
+    const el = job.el || (st.elb ? sub(st.elb, G.p) : [side * .08, -.2, -.2]), E0 = add(add(G.p, el), scl(st.vel, .05)); let ad = nrm(sub(E0, fr.O));
+    { const x = dot(ad, fr.L), y = Math.max(1e-3, -dot(ad, fr.F)), z = dot(ad, fr.D), fx = cl(Math.atan2(z, y), -.95, 1.05), dv = cl(Math.atan2(x, y), -.45, .38);
+      ad = nrm(add(add(scl(fr.F, -1), scl(fr.D, Math.tan(fx))), scl(fr.L, Math.tan(dv)))); }
+    const Edist = Math.max(.22, len(sub(E0, fr.O)));
+    /* the sleeve's slack swings against the arm's acceleration and settles */
+    { if (!st.cl || fresh) { st.cl = [0, 0, 0]; st.clv = [0, 0, 0]; } let tg = scl(st.acc, -.0011); const tl = len(tg); if (tl > .005) tg = scl(tg, .005 / tl);
+      let t = dt; while (t > 1e-6) { const h = Math.min(t, 1 / 120); t -= h; for (let c = 0; c < 3; c++) { const a = 81 * (tg[c] - st.cl[c]) - 2 * .32 * 9 * st.clv[c]; st.clv[c] += a * h; st.cl[c] += st.clv[c] * h; } } }
+    const J = { O: fr.O, L: fr.L, F: fr.F, D: fr.D, S, thick: th, T: tones(H.skinOv || job.skin), ang: st.a, cup: st.cup, sp: st.sp, thd: st.thd, thr: st.thr, ad, vb: job.vb, G, grip: g && pz.k === 'grip' ? g : null,
+      Ed: Edist, up: [job.vb.r[1], job.vb.u[1], job.vb.f[1]], clv: st.cl, slv: job.sleeve || [.42, .32, .22], cuf: job.cuff || [.3, .22, .15] };
+    build(J); const Lt = H.light || (H.light = frameLight(job.vb)); draw(J, Lt);
+    if (H.debug) { let mn = [9, 9, 9], mx = [-9, -9, -9]; for (let k = 0; k < nv; k++) if (PART[k] !== 6) for (let c = 0; c < 3; c++) { mn[c] = Math.min(mn[c], VB[k * ST + c]); mx[c] = Math.max(mx[c], VB[k * ST + c]); }
+      H.dbg = { side, pose: pz.key, Gp: G.p, O: fr.O, L: fr.L, F: fr.F, D: fr.D, ad, nv, mn, mx, hmn: mn, hmx: mx, sunV: Lt.sunV, sunC: Lt.sunC, sky: Lt.sky, vis: H.vis }; }
+    if (J.grip) { H.skip = J.grip.skip; H.qa = { t: now, ty: pz.ty, side, ...J.qa, ang: Array.from(st.a).map(x => +x.toFixed(3)) }; }
+    else if (pz.k !== 'grip') H.qaFree = { t: now, side, pose: pz.k, ...J.qa };
+  }
+  function fail(e) { H.err = String(e && e.stack || e).slice(0, 400); H.failed = true; try { logErr('hands1214: ' + (e && e.message), 'hands1214'); } catch (_) {} }
+  const oldHand = vmHand105, oldArm = vmArm, oldBox = vmBox;
+  function drawJob(job) { try { drawJob0(job); H.drew++; } catch (e) { fail(e); try { restoreProgE(); oldHand(job.G, job.side, job.skin, job.vb); oldArm(job.G.p, job.side, job.el || null, job.skin, job.sleeve || [.42, .32, .22], job.cuff || [.3, .22, .15], job.vb); } catch (_) {} } }
+  const near = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) < 1e-6;
+  const live = () => H.on && !H.failed && H.inDVM > 0 && S.hands1214 !== false;
+  vmHand105 = function (G, side, skin, vb, pose) {
+    if (!live()) return oldHand.apply(this, arguments);
+    const job = { G: { p: G.p.slice(), R: G.R.map(c => c.slice()) }, side, skin: skin.slice(), vb, pose: pose || null };
+    const k = H.arms.findIndex(a => a.side === side && near(a.h, G.p)); if (k >= 0) { const a = H.arms.splice(k, 1)[0]; job.el = a.el; job.sleeve = a.sleeve; job.cuff = a.cuff; drawJob(job); return; }
+    H.pend.push(job); };
+  vmArm = function (h, side, el, skin, sleeve, cuff, vb) {
+    if (!live()) return oldArm.apply(this, arguments);
+    const k = H.pend.findIndex(j => j.side === side && near(j.G.p, h)); if (k >= 0) { const j = H.pend.splice(k, 1)[0]; j.el = el; j.sleeve = sleeve; j.cuff = cuff; drawJob(j); return; }
+    H.arms.push({ h: h.slice(), side, el, skin, sleeve, cuff, vb }); };
+  vmBox = function (G, ox, oy, oz, sx, sy, sz) { const k = H.skip; if (k && H.inDVM > 0) for (const q of k) if (Math.abs(sx - q[0]) < 1e-6 && Math.abs(sy - q[1]) < 1e-6 && Math.abs(sz - q[2]) < 1e-6 && Math.abs(oy - q[3]) < 1e-6 && Math.abs(oz - q[4]) < 1e-6) return; return oldBox.apply(this, arguments); };
+  function flush() {
+    const P0 = H.pend.splice(0), A0 = H.arms.splice(0); if (!P0.length && !A0.length) return; restoreProgE(); gl.depthMask(true);
+    for (const j of P0) drawJob(j); for (const a of A0) try { oldArm(a.h, a.side, a.el, a.skin, a.sleeve, a.cuff, a.vb); } catch (_) {} }
+  /* camera turns: the hand lags, then catches up */
+  function swayTick(dt) { const cy = typeof P !== 'undefined' ? P.yaw || 0 : 0, cp = typeof P !== 'undefined' ? P.pitch || 0 : 0; const c = H.cam; H.cam = [cy, cp]; if (!c || dt <= 0) return;
+    let dy = cy - c[0]; while (dy > Math.PI) dy -= TAU; while (dy < -Math.PI) dy += TAU; const k = S.reduce ? .4 : 1, tx = cl(dy / dt * -.012, -.05, .05) * k, ty = cl((cp - c[1]) / dt * -.012, -.04, .04) * k;
+    let t = Math.min(dt, .1); while (t > 1e-6) { const h = Math.min(t, 1 / 120); t -= h; for (const i of [0, 1]) { const tg = i ? ty : tx, a = 110 * (tg - H.sway[i]) - 2 * .72 * 10.5 * H.swv[i]; H.swv[i] += a * h; H.sway[i] += H.swv[i] * h; } } }
+  const oldDVM = drawViewModel;
+  drawViewModel = function (vb, sk, amb, fogNear, fogFar, fogCol) {
+    const now = performance.now() / 1000, dt = cl(now - (H.tf || now), 0, .1); H.tf = now; H.f++; H.inDVM++; H.pend.length = 0; H.arms.length = 0; H.skip = null; H.light = null; H.sz = null; H.args = arguments;
+    try { swayTick(dt); } catch (_) {}
+    const t0 = performance.now();
+    try { return oldDVM.apply(this, arguments); }
+    finally { try { if (vb && vb.r) { H.light = H.light || null; flush(); } } catch (e) { fail(e); } H.inDVM--; H.skip = null; H.ms = H.ms * .95 + (performance.now() - t0) * .05; } };
+
+  /* ---------- the tool's pose: blends between moments, the draw from the hip, a strike that rings, sway ---------- */
+  const PF = { f: -1, out: null, key: '', from: null, lastT: -9, wid: null, eq: -9, osc: null, lastK: 0, lastC: 0 };
+  const isHeavy = ty => ty === 'axe' || ty === 'pick' || ty === 'mace' || ty === 'club' || ty === 'staff';
+  function branch() { const s = CB.swing && !CB.swing.kick ? CB.swing : null, w = cbWeapon(), ty = w && w.tool.type, axe = ty === 'axe' || ty === 'pick' || ty === 'mace';
+    if (CB.td) return 'td'; if (CB.ex) return 'ex'; if (CB.block && CB.breakT <= 0) return 'block'; if (s && s.kind !== 'punch') return 'swing';
+    if (axe && !CB.lock && (inp.mine || actionMineBurst > 0) && tgt && !tgt.none) return 'chop'; return (CB.lock || CB.recent > 0) ? 'guard' : 'idle'; }
+  function poseFilter(raw) {
+    if (PF.f === H.f && PF.out) return { p: PF.out.p.slice(), r: PF.out.r.slice() };
+    const now = performance.now() / 1000, w = cbWeapon(), ty = w && w.tool.type, id = w ? (w.id || ty) : '', heavy = isHeavy(ty), light = ty === 'dagger', key = ty + ':' + branch();
+    let p = raw.p.slice(), r = raw.r.slice(); const gap = PF.f >= H.f - 2 ? 0 : now - PF.lastT; /* shown last frame: no gap, however slow the frame */
+    /* held nearer the eye, as a real hand is (about 42 cm, not 53): the same place on screen, a quarter larger, nothing rescaled */
+    const nk = H.near ?? .8; p = [p[0] * nk, p[1] * nk + .012, p[2] * nk];
+    if (PF.out && key !== PF.key && gap < .3) PF.from = { p: PF.out.p.slice(), r: PF.out.r.slice(), t0: now, T: heavy ? .3 : light ? .16 : .22 };
+    PF.key = key;
+    if (PF.from) { const k = (now - PF.from.t0) / PF.from.T; if (k >= 1) PF.from = null; else { const e = easeIO(k); p = lrp(PF.from.p, p, e); r = lrp(PF.from.r, r, e); } }
+    if (id !== PF.wid || gap > .5) { PF.eq = now; PF.wid = id; }
+    const eT = heavy ? .58 : light ? .36 : .46, ek = (now - PF.eq) / eT;
+    if (ek < 1) { const o = 1 - backOut(ek); p = ma(p, [.05, -.34, -.1], o); r = ma(r, [.95, .12, .42], o); }
+    /* the wrist: the tool lags the arm, cocking back at the top of a swing and snapping through as the arm stops, as in Jessie's
+       brush clip (a spring on the pitch, held within what a wrist does) */
+    { const dt = Math.min(.05, Math.max(0, now - PF.lastT)); if (PF.lp == null || gap > .3) { PF.lp = r[0]; PF.lv = 0; PF.wg = 0; }
+      let t = dt; while (t > 1e-6) { const h = Math.min(t, 1 / 120); t -= h; const a = 900 * (r[0] - PF.lp) - 2 * .42 * 30 * PF.lv; PF.lv += a * h; PF.lp += PF.lv * h; }
+      const wgT = /:(swing|chop)$/.test(key) ? (S.reduce ? .2 : H.wristG ?? .5) : 0; PF.wg += (wgT - PF.wg) * (1 - Math.exp(-dt / .15)); PF.raw0 = r[0];
+      r[0] += cl(PF.lp - r[0], -.45, .45) * PF.wg; }
+    /* the strike lands and the tool rings, then settles */
+    const s = CB.swing && !CB.swing.kick ? CB.swing : null;
+    if (s && s.kind !== 'punch') { const fast = (s.heavy || heavy) ? .1 : .12, k = (s.t - s.wind) / fast; if (PF.lastK < 1 && k >= 1) PF.osc = { t0: now, A: heavy || s.heavy ? .055 : .032 }; PF.lastK = k; } else PF.lastK = 0;
+    if (key.endsWith(':chop')) { const c = (cbNow() * 1.9) % 1; if (PF.lastC < .72 && c >= .72) PF.osc = { t0: now, A: .05 }; PF.lastC = c; }
+    if (PF.osc) { const t = now - PF.osc.t0; if (t > .5) PF.osc = null; else { const o = PF.osc.A * Math.exp(-t / .1) * Math.sin(TAU * 7.5 * t) * (S.reduce ? .3 : 1); r[0] += o; p[1] += o * .05; } }
+    /* breathing, and the lag against camera turns */
+    if (key.endsWith(':idle') || key.endsWith(':guard')) { const t = now; p[1] += .0022 * Math.sin(t * 1.35); r[0] += .011 * Math.sin(t * 1.05 + 1); r[2] += .009 * Math.sin(t * .8); }
+    const sw = H.sway; p[0] += sw[0] * .3; p[1] += sw[1] * .25; r[1] += sw[0] * .9; r[0] -= sw[1] * .9;
+    if (H.inspect) { p = H.inspect.p.slice(); r = H.inspect.r.slice(); } /* QA: hold the hand up close to look at it */
+    PF.out = { p, r }; PF.f = H.f; PF.lastT = now; return { p: p.slice(), r: r.slice() };
+  }
+  const oldPose = vmPose;
+  vmPose = function () { const raw = oldPose.apply(this, arguments); if (!H.on || H.failed || S.hands1214 === false) return raw; try { return poseFilter(raw); } catch (e) { fail(e); return raw; } };
+
+  /* ---------- nothing in the hand: reach and take, pull up a plant, pound a stone ---------- */
+  H.act = null;
+  const SOFT = new Set(); try { for (const k of ['leaves', 'bush', 'farm1', 'farm2', 'farm3', 'log']) if (BID[k] != null) SOFT.add(BID[k]); } catch (_) {}
+  const lerpK = (a, b, k) => lrp(a, b, easeIO(clamp01(k)));
+  H.bare = function (vb, sk, amb, fogNear, fogFar, fogCol) {
+    if (!H.on || H.failed || S.hands1214 === false) return; const now = performance.now() / 1000;
+    if (H.act && now - H.act.t0 > H.act.dur) H.act = null;
+    const mining = (inp.mine || actionMineBurst > 0) && tgt && !tgt.none && !tgt.prop && !CB.lock && !cbWeapon() && !cbBow();
+    if (!H.act && !mining) return;
+    gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(progE.p); enableAttrs(progE.a.aPos, progE.a.aNor); gl.bindBuffer(gl.ARRAY_BUFFER, cubeBuf); gl.vertexAttribPointer(progE.a.aPos, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(progE.a.aNor, 3, gl.FLOAT, false, 24, 12);
+    gl.uniformMatrix4fv(progE.u.uVP, false, mVP); gl.uniform3f(progE.u.uCam, camEx, camEy, camEz); gl.uniform3fv(progE.u.uSkyCol, sk.sc); gl.uniform1f(progE.u.uSkyLevel, sk.lvl); gl.uniform1f(progE.u.uAmb, amb);
+    try { gl.uniform1f(progE.u.uSunF, sunFrac(Math.floor(P.x), Math.floor(P.y + 1.6), Math.floor(P.z))); gl.uniform1f(progE.u.uBL, blight[IDX(clamp(Math.floor(P.x), 0, SX - 1), clamp(Math.floor(P.y + 1), 0, SY - 1), clamp(Math.floor(P.z), 0, SZ - 1))] / 10); } catch (_) {}
+    setFogU(progE, 200, 400, fogCol);
+    const skin = skinCol(playerDNA()), sleeve = [.42, .32, .22], cuff = [.3, .22, .15], bob = Math.sin(P.bob || 0) * .01; let p, r, k, el = [.1, -.22, -.22], key;
+    if (H.act && H.act.k === 'reach') { const q = (now - H.act.t0) / H.act.dur; key = 'reach';
+      /* as in Jessie's clip of picking up a sock: up from below with the hand relaxed, opening and spreading late as it nears the
+         thing; the fingertips touch first and the thumb pinches against the first two fingers; drawing back, the wrist lifts
+         first and the fingers trail, then the arm drops out of sight */
+      const A = [.2, -.47, .36], T0 = [.07, -.19, .6], T1 = [.07, -.207, .606], L = [.085, -.165, .56], B = [.22, -.52, .34];
+      if (q < .42) { p = lerpK(A, T0, q / .42); r = [-.05 - .25 * sm(.15, .42, q), -.12, 1.3]; k = q < .2 ? 'rest' : 'open'; }
+      else if (q < .56) { const t = (q - .42) / .14; p = lrp(T0, T1, Math.sin(Math.min(1, t * 1.6) * Math.PI / 2)); r = [-.3, -.12, 1.3]; k = t < .3 ? 'open' : 'pinch'; }
+      else if (q < .68) { const t = (q - .56) / .12; p = lerpK(T1, L, t); r = [-.3 - .4 * easeIO(t), -.12, 1.3]; k = 'pinch'; }
+      else { const t = (q - .68) / .32; p = lerpK(L, B, t); r = [-.7 + .3 * easeIO(t), -.12, 1.3]; k = 'pinch'; } }
+    else if (SOFT.has(tgt.b)) { const c = (cbNow() * .87) % 1; key = 'pull';
+      /* reach, take hold, lean back on it with a twist, let go */
+      const out = [.07, -.25, .6], back = [.19, -.17, .43], tr = c > .42 && c < .8 ? Math.sin(cbNow() * 31) * .004 : 0;
+      p = c < .3 ? lerpK(back, out, c / .3) : c < .42 ? out : c < .8 ? lerpK(out, back, (c - .42) / .38) : back; p = [p[0] + tr, p[1] + tr + bob, p[2]];
+      r = [-.3 + (c > .42 && c < .8 ? .25 * easeIO((c - .42) / .38) : 0), -.12, 1.25 - (c > .42 && c < .8 ? .45 * easeIO((c - .42) / .38) : 0)]; k = c < .33 ? 'open' : c < .82 ? 'claw' : 'rest'; }
+    else { const c = (cbNow() * 1.15) % 1; key = 'pound';
+      /* the side of the fist: a slow lift (anticipation), a fast drop, the jolt of the stone */
+      const up = [.2, -.03, .46], dn = [.1, -.33, .66];
+      p = c < .58 ? lerpK(dn, up, c / .58) : c < .7 ? lrp(up, dn, Math.pow((c - .58) / .12, 1.6)) : dn; if (c >= .7) { const t = (c - .7) / .3; p = [p[0], p[1] + Math.exp(-t * 6) * Math.sin(t * 30) * .008, p[2]]; }
+      r = c < .58 ? lerpK([-.9, -.1, .1], [.35, -.1, .15], c / .58) : c < .7 ? lrp([.35, -.1, .15], [-.9, -.1, .1], (c - .58) / .12) : [-.9, -.1, .1]; k = 'fist'; el = [.08, -.24, -.18]; }
+    const G = { p, R: vmEuler(r[0], r[1], r[2]) };
+    vmHand105(G, 1, skin, vb, { k, key, tight: 1 }); vmArm(G.p, 1, el, skin, sleeve, cuff, vb);
+  };
+  { const old = collectNearbyDrop; collectNearbyDrop = function () { const r = old.apply(this, arguments); try { if (r && !cbWeapon() && !cbBow() && !CB.lock) H.act = { k: 'reach', t0: performance.now() / 1000, dur: .9 }; } catch (_) {} return r; }; }
+
+  /* ---------- QA: contact of the hand on the handle, measured on the drawn surface ---------- */
+  H.contact = () => H.qa ? { ty: H.qa.ty, fingers: H.qa.fingers.map(x => +(x * 1000).toFixed(2)), thumb: +(H.qa.thumb * 1000).toFixed(2), palm: +(H.qa.palm * 1000).toFixed(2), pressMM: H.qa.press * 1000, sleeveMM: +(H.qa.sleeve * 1000).toFixed(2), sleeveFreeMM: H.qaFree ? +(H.qaFree.sleeve * 1000).toFixed(2) : null, unit: 'mm, surface gap before the 0.3 mm press (negative = pressing in)', age: +(performance.now() / 1000 - H.qa.t).toFixed(2) } : null;
+  H.solve = ty => ty === 'fist' ? solveFist(1, 1) : solveGrip(GRIPS[ty], 1, 1); H.GRIP_TH = GRIP_TH;
+  H.mesh = () => ({ VB: Array.from(VB.subarray(0, nv * ST)), nv, grids: grids.map(g => [g.o, g.R, g.M]) });
+  H.GRIPS = GRIPS; H.POSE = POSE; H.FING = FING; H.PF = PF;
+  for (const k in GRIPS) GRIPS[k].id = k;
+})();
+/* ===================== [HANDS v1.12.14] END ===================== */

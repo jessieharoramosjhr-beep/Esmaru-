@@ -1,8 +1,8 @@
 /* ===================== [TIME CAVES v1.12] =====================
-   Eight caves, carved into steep slopes when a world is made. Near one: a faint hum and thick fog.
-   Walk in and the spot shows itself in another time for six seconds, usually where you stand, now and then
-   somewhere else on the island:
-   - NOW (2026): the Canarian resort city, after Jessie's photos (Las Palmas, Puerto de la Cruz, Santa Cruz):
+   Eight caves, carved at the shore when a world is made (054k draws them as sea caves). Near one: a faint hum and
+   thick fog. Walk in and the cave mouth shows itself in another time for six seconds: you stand where you stood,
+   looking out, and only the time is different:
+   - NOW (2026): the Canarian resort city, after the reference photographs (Las Palmas, Puerto de la Cruz, Santa Cruz):
      ochre, beige, salmon and white slab towers striped with balcony bands, the twin grey towers with their
      vertical window strips and white crowns, the round tower ringed with balconies under a blue sign band,
      mid-rise blocks with rooftop tanks and dishes, hotels with blue pools, black sand beach and breakwater,
@@ -251,7 +251,7 @@ const tcHash112 = (a, b, c) => { let h = Math.imul(a | 0, 374761393) + Math.imul
 const tcMix112 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const tcJit112 = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
 
-/* ---------- NOW: the city, from Jessie's photographs ---------- */
+/* ---------- NOW: the city, from the reference photographs ---------- */
 const TC_PAL112 = {
   ochre: { body: [.8, .58, .3], band: [.9, .78, .55], rail: [.95, .93, .88], glass: [.16, .2, .27] },
   beige: { body: [.86, .78, .6], band: [.94, .9, .8], rail: [.97, .96, .92], glass: [.18, .22, .28] },

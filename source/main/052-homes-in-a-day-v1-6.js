@@ -21,7 +21,7 @@
  /* 1.10.2: shifts work on EVERY building site, in every survival world (not Creative).
     - An eight-hour shift fast-forwards the real world simulation (like sleeping), so a hired crew really walks out,
       fells trees or cuts stone, hauls it back and builds. Their materials come from those trips, never from your bag.
-      Crews keep their hours (6:30 to 18:00).
+      Crews work through the night until the building is done (1.12.2).
     - Helping for a while (normal time), or building by yourself, uses real materials: the crew's stock, then your own.
     - Homes keep their one-game-day rule (managed); other buildings have no time gate. */
  const shiftable=bp=>!!bp&&bps.includes(bp)&&!!BP_DEF[bp.type]&&!isCreative();
@@ -80,7 +80,7 @@
     if(timed&&!skip)build(bp,Math.ceil(bp.list.length*.4),true,false);
     if(!bps.includes(bp))return;
     const pct=Math.round(completeCount(bp)/bp.list.length*100),label=BP_DEF[bp.type].label;
-    const sh=crew&&crew.short,note=bp.wait?(crewOnly?(sh?'The crew found no '+(sh==='log'?'trees':'stone')+' within reach of the site.':'The crew is still gathering '+bp.wait+'. They carry on from 6:30 to 18:00, or work another shift with them.'):'Still needs '+bp.wait+'.')
+    const sh=crew&&crew.short,note=bp.wait?(crewOnly?(sh?'The crew found no '+(sh==='log'?'trees':'stone')+' within reach of the site.':'The crew is still gathering '+bp.wait+'. They keep working, day and night, or work another shift with them.'):'Still needs '+bp.wait+'.')
       :timed&&elapsed(bp)<1?'The next stage takes time. '+(crew?'You can help again or leave the crew working.':'Come back and work on it again later.')
       :timed?'Bring the remaining materials to finish.':crew?'Work another shift or leave the crew building.':'Keep going when you have more materials.';
     toast('build16',label+': '+pct+'% built. '+note,6000);
@@ -127,7 +127,8 @@
  const oldCineReady=cine84Ok;cine84Ok=function(){return !ACT.cur?.build16&&oldCineReady.apply(this,arguments);};
  const oldPose=playerPose63;playerPose63=function(){const o=oldPose.apply(this,arguments);if(ACT.cur?.build16&&!o.fight&&!o.carry63){o.work=true;o.act={u:'craft',uw:1,ut:ACT.cur.t,ud:ACT.cur.dur,v:0};}return o;};
  function deliver(bp){const crew=BB113.sites[bp.id];if(!crew)return false;const left=bbLeft113(bp),need={};for(const k of ['log','cobble'])need[k]=Math.max(0,(left[k]||0)-(crew.mat[k]||0));const missing=Object.entries(need).filter(([k,n])=>haveAny(k)<n);if(missing.length){toast('build16','Still needed: '+missing.map(([k,n])=>(n-haveAny(k))+' '+(ITEMS[k]?.label||k)).join(', ')+'. Nothing was spent.',5000);return false;}for(const [k,n]of Object.entries(need))if(n){takeItem(k,n);crew.mat[k]=(crew.mat[k]||0)+n;}crew.need=null;crew.short=null;crew.left=bbLeft113(bp);for(const e of villagers())if(crew.who.includes(bbUid113(e)))e.v.bb113={ph:'pick',t:0};toast('build16','Materials delivered. The crew can work at the house instead of gathering.',4000);return true;}
- const oldAI=villagerAI;villagerAI=function(e,dt){const sid=e?.v&&BB113.who.get(bbUid113(e)),bp=sid!=null&&bps.find(q=>q.id===sid),v=e?.v,hr=gameHour(),shift=!!bp&&ffActive()&&B16.work.bp===bp.id;if((managed(bp)||shift)&&(shift||hr>=6.5&&hr<18)&&bbCanWork113(e)&&!e.hidden&&!v.sleeping&&!v.wound11&&!(v.sick>0)&&!e.brawl&&!e.flee&&!e.surr&&!e.ko72&&!e.hold63&&!e.carried63&&!v.captive&&!v.report&&!v.follow13&&!e.cop){const old={x:e.x,y:e.y,z:e.z};v.cur='bb113';e.working=false;const used=bbWork113(e,dt);if(!shift&&Math.hypot(e.x-old.x,e.z-old.z)>3){Object.assign(e,old);if(v.bb113){v.bb113.ph='build';v.bb113.fail=0;}v.act='Cannot reach the house site. Clear its approach.';e.working=false;}if(managed(bp)&&allowance(bp)<=completeCount(bp)){e.working=false;v.act='Checking the frame while the next stage is prepared';}if(used)return;}return oldAI.apply(this,arguments);};
+ const oldAI=villagerAI;villagerAI=function(e,dt){const sid=e?.v&&BB113.who.get(bbUid113(e)),bp=sid!=null&&bps.find(q=>q.id===sid),v=e?.v,hr=gameHour(),shift=!!bp&&ffActive()&&B16.work.bp===bp.id;if((managed(bp)||shift)&&bbCanWork113(e)&&!bbStoryBusy113(e)&&!e.hidden&&!v.sleeping&&!v.wound11&&!(v.sick>0)&&!e.brawl&&!e.flee&&!e.surr&&!e.ko72&&!e.hold63&&!e.carried63&&!v.captive&&!v.report&&!v.follow13&&!e.cop){const old={x:e.x,y:e.y,z:e.z};v.cur='bb113';e.working=false;const used=bbWork113(e,dt);/* a jump while close to the site means the way in is blocked; from far away it is the long-walk fallback */
+   const f16=planFoot(bp),near16=Math.hypot(old.x-(f16.x0+f16.w/2),old.z-(f16.z0+f16.h/2))<Math.max(f16.w,f16.h)/2+10;if(!shift&&near16&&Math.hypot(e.x-old.x,e.z-old.z)>3){Object.assign(e,old);if(v.bb113){v.bb113.ph='build';v.bb113.fail=0;}v.act='Cannot reach the house site. Clear its approach.';e.working=false;}if(managed(bp)&&allowance(bp)<=completeCount(bp)){e.working=false;v.act='Checking the frame while the next stage is prepared';}if(used)return;}return oldAI.apply(this,arguments);};
  function panel(bp){if(!bps.includes(bp))return false;B16.opened=(B16.opened||0)+1;return cmxRender(BP_DEF[bp.type].label+' · building site',()=>{
   const crew=BB113.sites[bp.id],built=Math.round(completeCount(bp)/bp.list.length*100),hours=managed(bp)?Math.max(0,24-elapsed(bp)*24):0;
   const timed=managed(bp);let h='<p>'+built+'% built. '+(!timed?'':bp.dayBuild16.start==null?'One game day of construction begins when work starts.':hours>0?hours.toFixed(1)+' game hours until the full day has passed.':'The full day has passed; finish any remaining work and materials.')+'</p>'+(timed?'<p>Foundation, frame and walls, then roof. The completed home opens only after the day and the actual work are finished.</p>':'');
@@ -548,7 +549,7 @@
 /* owner codex. A persistent hollow-log craft with hand-held paddle, shore access and ordinary-world rendering. */
 (function(){
  'use strict';const Motion=window.EsmaruCanoeMotion;if(!Motion)return;const fresh=()=>({v:1,boat:null,on:false,moor:null,eye:null,side:1});let R=fresh(),transfer=null,move=0;const errors=[];
- const surface=(x,z,t)=>SEA+.88+Math.sin(t*.85+x*.22)*.027+Math.sin(t*1.15+z*.18)*.016;
+ const surface=(x,z,t)=>(typeof tideSurf1125==='function'?tideSurf1125():SEA+.88)+Math.sin(t*.85+x*.22)*.027+Math.sin(t*1.15+z*.18)*.016;
  function floatable(x,z,yaw){const cs=Math.cos(yaw),sn=Math.sin(yaw);for(const u of [-3.3,-1.65,0,1.65,3.3])for(const v of [-.5,0,.5]){const X=x+v*cs+u*sn,Z=z-v*sn+u*cs,ix=Math.floor(X),iz=Math.floor(Z);if(ix<2||iz<2||ix>=SX-2||iz>=SZ-2||groundY(ix,iz)+1>SEA+.53||get(ix,SEA,iz)!==WATER)return false;const deck=HH.city1205?.deck(X,Z,.2);if(Number.isFinite(deck)&&deck>SEA+.7&&deck<SEA+3)return false;for(let dy=0;dy<=2;dy++){const p=pcell.get(IDX(ix,SEA+dy,iz));if(p?.t.block)return false;}}return true;}
  function install(o){R={...fresh(),boat:Motion.create({x:o.x,z:o.z,y:SEA+.82,yaw:o.yaw}),moor:{...o.land}};return true;}
  const near=()=>R.boat&&!IN.on&&!P.dead&&Math.hypot(P.x-R.boat.x,P.z-R.boat.z)<8;
@@ -679,7 +680,7 @@
  const safe=a=>!!(a?.v&&!a.dead&&!a.hidden&&!a.v.sleeping&&!a.v.captive&&!a.hold63&&!a.carried63&&!a.ko72&&!a.brawl&&!a.flee&&!a.v.report&&!a.v.wound11&&!(a.v.sick>0));
  const person=id=>villagers().find(a=>String(uid68(a))===String(id));
  const nearby=a=>safe(a)&&Math.hypot(P.x-a.x,P.z-a.z)<7&&Math.abs(P.y-a.y)<3;
- function bridge(a){if(interpreters.has(a?.v?.name))return safe(a)?a:null;return villagers().find(b=>interpreters.has(b.v.name)&&nearby(b)&&Math.hypot(a.x-b.x,a.z-b.z)<7)||null;}
+ function bridge(a){if(interpreters.has(a?.v?.name))return safe(a)?a:null;return villagers().find(b=>(interpreters.has(b.v.name)||!!(HH.two1125&&HH.two1125.lengua(b)))&&nearby(b)&&Math.hypot(a.x-b.x,a.z-b.z)<7)||null;}/* v1.12.5: the sisters from the landing boat interpret once they have listened (055l) */
  function canUnderstand(a){return !active()||!a?.v?.native63||keilanSkill72()>=35||!!bridge(a);}
  function water(){const a=props.filter(p=>p.tid==='well');return a.sort((a,b)=>Math.hypot(a.cx-P.x,a.cz-P.z)-Math.hypot(b.cx-P.x,b.cz-P.z))[0]||null;}
  function point(){const w=water();if(w)return{x:w.cx,y:w.y,z:w.cz};return HH.shore18.state().route.at(-1);}
@@ -1026,6 +1027,6 @@
  HH.on('extLoad:after',d=>{M=API.create(d?.neighbours110?.model);seen={...d?.neighbours110?.seen};known={...d?.neighbours110?.known};affiliations={...d?.neighbours110?.affiliations};track=d?.neighbours110?.track||null;groups=[];tasks.clear();cached.clear();clearRoles();scanT=0;},{id:'codex110/neighbourhood-load',owner:'codex',order:200010});
  HH.on('extReset:after',()=>{M=API.create();seen={};known={};affiliations={};track=null;groups=[];tasks.clear();cached.clear();clearRoles();scanT=0;},{id:'codex110/neighbourhood-reset',owner:'codex',order:200010});
  HH.neighbours110={enabled,scan,panel,talk,shouldTalk,donate,recognize,work,nearest,groups:()=>groups.map(g=>({id:g.id,name:g.name,place:g.place,people:g.people})),state:()=>M.state(),model:()=>M,share,waiting,tasks,errors};
- Object.assign(RELEASE83,{version:1,point:12,label:'1.12 · Island Sounds',source:'esmaru-1.12.1-202612081338'});window.Esmaru1=Object.freeze({version:'1.12',title:'Esmaru: Those Who Come Home',build:'esmaru-1.12.1-202612081338'});
+ Object.assign(RELEASE83,{version:1,point:12,label:'1.12 · Island Sounds',source:'esmaru-1.12.14-202612091848'});window.Esmaru1=Object.freeze({version:'1.12',title:'Esmaru: Those Who Come Home',build:'esmaru-1.12.14-202612091848'});
  const screen0=showScreen;showScreen=function(){const r=screen0.apply(this,arguments);M.mode(clock(),isCreative()||!enabled());const v=scr.querySelector('#m94 .ttl .ver');if(v)v.textContent='Version 1.12';return r;};const label=scr.querySelector('#m94 .ttl .ver');if(label)label.textContent='Version 1.12';
 })();

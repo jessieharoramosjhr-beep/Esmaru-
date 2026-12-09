@@ -524,7 +524,11 @@ function bbGroup113(e){if(!e||e===P||!e.v||e.dead)return null;try{if(enslaved72(
 const BB_NOJOB113=new Set(['guard','constable','reeve']);
 function bbCanWork113(e){const v=e&&e.v;if(!v||e.dead||e===P||e.type!=='villager')return false;if((v.age??30)<14||v.sick>0||v.captive||e.hold63||e.surr||e.carried63||v.departure69||e._dyT!==undefined)return false;
   if(v.job&&BB_NOJOB113.has(v.job.k))return false;try{if(groupOf(e)==='crown')return false}catch(_){}return true}
-function bbPool113(g){return villagers().filter(e=>bbGroup113(e)===g&&bbCanWork113(e)&&!BB113.who.has(bbUid113(e)))}
+/* 1.12.2: people the story is using right now (the watcher at the landing, an interpreter walking with you, someone
+   following you) are not free to be hired */
+function bbStoryBusy113(e){const v=e&&e.v;if(!v)return true;if(v.follow13||v.report||['watch18','flee18','interpret18','moving19'].includes(v.cur))return true;
+  try{const c=HH.contact18&&HH.contact18.state(),u=String(uid68(e));if(c&&(String(c.following)===u||String(c.scout)===u&&(c.phase==='watching'||c.phase==='fleeing')))return true}catch(_){}return false}
+function bbPool113(g){return villagers().filter(e=>bbGroup113(e)===g&&bbCanWork113(e)&&!bbStoryBusy113(e)&&!BB113.who.has(bbUid113(e)))}
 function bbPieces113(id){const d=BP_DEF[id];if(!d)return 0;if(d._bbN113==null)d._bbN113=d.gen().length;return d._bbN113}
 function bbCrewSize113(id){return Math.max(2,Math.min(6,Math.round(bbPieces113(id)/45)))}
 function bbFee113(id,mul){if(!mul||bbFree113())return 0;return Math.max(2,Math.round((4+bbPieces113(id)*.15)*mul))}
@@ -628,7 +632,8 @@ function bbWork113(e,dt){const v=e.v,sid=BB113.who.get(bbUid113(e)),s=sid!=null&
   if(st.ph==='haul'){v.act='Hauling '+(st.raw==='log'?'logs':'stone')+' to the '+label;const r=goTo(e,'bb113h'+bp.id,site,dt);
     if(r==='arrived'||r==='fail'||Math.hypot(cx-e.x,cz-e.z)<R+3){s.mat[st.raw]=(s.mat[st.raw]||0)+(st.load||0);st.load=0;s.need=null;bp.wait=null;st.ph='pick'}return true}
   st.ph='pick';return true}
-HH.on('civicWant:filter',function(b,e,want,hr){try{if(!e||!e.v||!BB113.who.size||hr<6.5||hr>=18)return b;if(!['work','idle','social','park','isl81','service66'].includes(b))return b;const id=BB113.who.get(bbUid113(e));if(id==null||!bps.some(q=>q.id===id))return b;if(!bbCanWork113(e))return b;return'bb113'}catch(_){return b}},{id:'claudeA-bb113-want',owner:'claudeA',order:99113});
+/* 1.12.2: a hired crew works through the night until the building is done (villagers have no sleep need to break) */
+HH.on('civicWant:filter',function(b,e,want,hr){try{if(!e||!e.v||!BB113.who.size)return b;if(!['work','idle','social','park','isl81','service66','sleep','home','eat','commons63'].includes(b))return b;if(bbStoryBusy113(e))return b;const id=BB113.who.get(bbUid113(e));if(id==null||!bps.some(q=>q.id===id))return b;if(!bbCanWork113(e))return b;return'bb113'}catch(_){return b}},{id:'claudeA-bb113-want',owner:'claudeA',order:99113});
 HH.on('civicCase:filter',function(r,e,dt){try{if(!e||!e.v||e.v.cur!=='bb113')return r;return bbWork113(e,dt)||r}catch(_){return r}},{id:'claudeA-bb113-case',owner:'claudeA',order:113});
 /* ---------- ask for round houses ---------- */
 function bbCaptured113(e){try{if(enslaved72(e))return true}catch(_){}try{if(groupOf112(e)==='enslaved')return true}catch(_){}return!!(e.hold63||e.v.captive||e.surr)}
@@ -705,7 +710,7 @@ function bbSections113(tab){const P=(title,list)=>({title,items:list.map(d=>({ke
   case'furn':return[R('Furniture',bbProps113(['Home'])),R('Decor',bbProps113(['Decor']))];
   case'town':return[P('Shops',bbPlans113(['shop'])),P('Offices',bbPlans113(['office'])),P('Civic',bbPlans113(['civic'])),R('Shop fittings',bbProps113(['Shop'])),R('Camp & town',bbProps113(['Town','Wild']).filter(t=>t.id!=='spiketrap'))];
   case'road':return[{title:'Roads & paths',items:RT.filter(t=>t&&!t.wall&&!t.hidden).map(t=>({key:'road:'+t.id,rt:t}))}];
-  case'tools':return[{title:'Hand tools',items:[['room','Draw a room','Hold USE at one corner, walk to the other. Walls, door and roof are added.'],['door','Cut a door','Aim at a wall you built.'],['window','Window','Swap a wall piece for a window.'],['paint','Paint a wall','Change a whole wall to a new material.'],['sledge','Sledgehammer','Knock down something you built and get half back.'],['tv','Town View','The overhead drafting table: zones, wards, land, budget and every Town View tool.']].map(([k,n,dd])=>({key:'t:'+k,tool:{k,n,d:dd}}))}]}
+  case'tools':return[{title:'Hand tools',items:[['room','Draw a room','Hold USE at one corner, walk to the other. Walls, door and roof are added.'],['door','Cut a door','Aim at a wall you built.'],['window','Window','Swap a wall piece for a window.'],['paint','Paint a wall','Change a whole wall to a new material.'],['sledge','Sledgehammer','Knock down what you built, a whole house, or the old stonework of ruins and walls. You are asked before a house comes down.'],['tv','Town View','The overhead drafting table: zones, wards, land, budget and every Town View tool.']].map(([k,n,dd])=>({key:'t:'+k,tool:{k,n,d:dd}}))}]}
   return[]}
 function bbName113(it){return it.d?it.d.label:it.t?it.t.label:it.rt?it.rt.n:it.tool?it.tool.n:''}
 function bbCostOf113(it){if(it.d)return bbPlanCost113(it.d.id,1);if(it.t)return Object.assign({},it.t.cost||{},it.t.coin?{coin:it.t.coin}:{});if(it.rt)return{coin:it.rt.cost};return{}}
@@ -835,7 +840,7 @@ function bbGo113(it){if(!it)return;
 /* placing: the crew is paid and assigned the moment the blueprint goes down */
 {const old=gpPlace;gpPlace=function(){const pend=BB113.pending,kind=gp.kind,n=bps.length;if(kind==='bp'&&pend&&pend.fee>bbPurse113()){toast('coin','You need '+pend.fee+' coins to pay the crew.',2600);return}
   const r=old.apply(this,arguments);if(kind==='bp'&&pend&&bps.length>n){const bp=bps[bps.length-1];if(bbPay113(pend.fee)){bbAssign113(bp,pend.crew,pend.fee);const s=BB113.sites[bp.id];
-      toast('bp',pend.crew==='self'?BP_DEF[bp.type].label+' blueprint laid. Bring the materials and press USE on the marker flag.':BP_DEF[bp.type].label+' laid'+(pend.fee?', '+pend.fee+' coins paid':'')+'. '+(s&&s.names.length?s.names.slice(0,3).join(', ')+(s.names.length>3?' and others':'')+' will start by day.':'No one could come yet.'),5200)}BB113.pending=null}
+      toast('bp',pend.crew==='self'?BP_DEF[bp.type].label+' blueprint laid. Bring the materials and press USE on the marker flag.':BP_DEF[bp.type].label+' laid'+(pend.fee?', '+pend.fee+' coins paid':'')+'. '+(s&&s.names.length?s.names.slice(0,3).join(', ')+(s.names.length>3?' and others':'')+' are on their way, and will work day and night until it is built.':'No one could come yet.'),5200)}BB113.pending=null}
   else if(kind!=='bp')BB113.pending=null;return r}}
 /* big blueprints: aim out to 40 blocks along the ground, and keep the frame in front of you, never over your feet */
 {const old=updateGP;updateGP=function(){if(!gp.on||gp.kind!=='bp'||!BP_DEF[gp.key])return old.apply(this,arguments);const keep=tgt;try{const d=lookDir();const h=raycast(P.x,P.y+P.eye,P.z,d[0],d[1],d[2],40);

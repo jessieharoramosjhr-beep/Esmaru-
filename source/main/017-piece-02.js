@@ -201,13 +201,15 @@ if(window.HearthScore){
     const actor=CINE69.scene?.actor,emotion=actor&&typeof lifeTag834==='function'?lifeTag834(actor):'ordinary';
     const realRaid=!!(PALE.raidOn&&(gameHour()>=17.5||gameHour()<7)&&ents.some(e=>!e.dead&&e.type==='husk'&&e.raid));
     const snapshot={running,raid:realRaid,dead:!!(P.dead||SURV63.pending),danger:urgent,search:LAW.st==='search'||LAW.st==='invest',storm:WX.kind==='storm'&&WX.r>.6,
-      film:film.active?film.name:null,filmTag:film.tag,dialogue,storyScene:CINE69.scene?.id,emotion,mood:cinematic?storyMood69():'uneasy',
+      film:film.active?film.name:null,filmTag:film.tag,dialogue,storyScene:CINE69.scene?.id,sistersScene:HH.sistersStory?.musicScene(),emotion,mood:cinematic?storyMood69():'uneasy',
       chronicle:dialogue&&CINE69.scene.id?.startsWith('chronicle')?(CAMP70.chronicle?.choice||'draft'):null,
       fight:live106.fight,night106:live106.night?live106.nightScene:null,eventCue:eventCue?.scene,lowHealth:P.hp<22,recovering:now<recoveryUntil,
       working:bmOn||terrainEdit.on||!!(CAMP70.repair.held&&!CAMP70.repair.done&&nearDoor70(campaignHome70(0))),
       inside:IN.on,rain:WX.r,fire:(now-fireAt<3&&fireNear>0)||(SND.near.fire||0)>.15,night:skyDay()<.3,arriving:now<arrivalUntil,hour:gameHour(),shore:surroundings.shore,forest:surroundings.forest};
     let scene=HearthScore.select(snapshot);
-    if(!CAS.on&&manualCue&&(!manualCue.interruptible||(!urgent&&!snapshot.dead)))scene=manualCue.scene==='raid'&&!realRaid?'tension':manualCue.scene;
+    // Character conversations keep their own arrangement over generic, interruptible story tails.
+    const characterScore=!!(snapshot.dialogue&&snapshot.sistersScene&&!urgent&&!snapshot.dead&&!snapshot.night106&&!snapshot.fight&&!snapshot.search&&!snapshot.lowHealth);
+    if(!CAS.on&&manualCue&&(!manualCue.interruptible||(!urgent&&!snapshot.dead))&&!(characterScore&&manualCue.interruptible))scene=manualCue.scene==='raid'&&!realRaid?'tension':manualCue.scene;
     let intensity=manualCue&&Number.isFinite(manualCue.intensity)?manualCue.intensity:urgent?Math.min(1,.55+(P.hp<35?.3:0)+(PALE.raidOn?.2:0)+(LAW.st==='wanted'?.15:0)):snapshot.search?.5:WX.kind==='storm'?Math.max(.2,WX.r):.35;
     if(dialogue&&['fear','anger','hurt','grief'].includes(emotion))intensity=Math.max(intensity,.8);
     const enabled=S.music!==false&&S.volume>0&&!document.hidden&&(CAS.on||!running||!paused||bmOn||cinematic||P.dead||SURV63.pending);

@@ -1,0 +1,62 @@
+{
+  "mode": "The Dark Path",
+  "checks": [
+    "testimony",
+    "correction",
+    "daily limits",
+    "song prerequisites",
+    "repeat limits",
+    "journal",
+    "save/load",
+    "captivity",
+    "crew reactions",
+    "live score",
+    "rendered themes",
+    "danger priority",
+    "personal plans",
+    "paid walks",
+    "family supper",
+    "rehearsal",
+    "personal accounts",
+    "privacy",
+    "freedom copies",
+    "48-bar score"
+  ],
+  "rendered": [
+    {
+      "id": "sistersHesa",
+      "rms": 0.010353174911149145,
+      "peak": 0.03789691999554634
+    },
+    {
+      "id": "sistersTavi",
+      "rms": 0.008101745924660451,
+      "peak": 0.050105392932891846
+    },
+    {
+      "id": "sistersWithheld",
+      "rms": 0.010410956602460308,
+      "peak": 0.03660401701927185
+    },
+    {
+      "id": "sistersDuet",
+      "rms": 0.01463301475632532,
+      "peak": 0.07987755537033081
+    },
+    {
+      "id": "sistersHome",
+      "rms": 0.015474426712465116,
+      "peak": 0.0845140889286995
+    },
+    {
+      "id": "sistersHearth",
+      "rms": 0.008347137526483125,
+      "peak": 0.029687996953725815
+    },
+    {
+      "id": "sistersRoad",
+      "rms": 0.009562934971777121,
+      "peak": 0.04026882350444794
+    }
+  ]
+}

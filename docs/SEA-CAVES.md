@@ -6,12 +6,23 @@ reference photographs. Each section ends with what the game does with it (file: 
 
 Where a point rests on weak evidence (one anecdote, general physics that no source states for caves), it says so.
 
-**Status.** The "In the game" notes are the plan the caves are built to. Built and running without errors, but not yet
-checked in screenshots: the shared beds, plucked and polished walls, the zonation, the light from the openings with
-traced sun, bounce and water light with caustics, the gully surge with spray and boom, slabs, cobbles, limpets, crabs
-and cave seals. Still to do: the crab redrawn from reference photos (small black young; adults with a dark patterned
-shell and crimson, orange-tipped legs; eight jointed legs, two claws, a sideways run with stops and bursts).
+**Status.** The "In the game" notes are the plan the caves are built to. The headland round each cave is one rounded rock
+surface made from the island's blocks, with no block steps. It contains the cliff, arch, gully, skylight and sand floor.
+Checked in screenshots from outside, at the mouth and inside: the mouths are open, the beds and honeycomb show, the
+floors are sand, the ladder rises through the skylight, and the eye adjusts going in. The water in the gully follows
+the island's tide (`055j`).
 
+Not yet checked by eye: the surge, the caustics, and the crabs and seals in the caves.
+
+Known faults:
+- some jagged dark edges where the cave rock meets the island's own ground;
+- interior floors darker than in the photographs;
+- the strata bands too even.
+
+Still to do:
+- the crab redrawn from the reference photos: small black young; adults with a dark patterned shell and crimson,
+  orange-tipped legs; eight jointed legs and two claws; a sideways run with stops and bursts;
+- the monk seal redrawn from the reference videos.
 ---
 
 ## 1. How a sea cave forms

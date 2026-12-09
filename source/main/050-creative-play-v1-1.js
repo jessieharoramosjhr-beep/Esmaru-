@@ -92,12 +92,12 @@
     if (BUF[id]) return BUF[id];
     if (loadingWeight13[id]) return loadingWeight13[id];
     loadingWeight13[id] = (async () => {
-      const r = await fetch('audio/music/conscience12/' + id + '.m4a?hh_build=esmaru-1.12.1-202612081338');
+      const r = await fetch('audio/music/conscience12/' + id + '.m4a?hh_build=esmaru-1.12.14-202612091848');
       if (!r.ok) throw Error('Conscience music ' + id + ' ' + r.status);
       const a = await r.arrayBuffer();
       const buffer = await (window.EsmaruPerf131 ? window.EsmaruPerf131.decodeAudio(a, AC) : new Promise((res, rej) => { try { const p = AC.decodeAudioData(a, res, rej); if (p && p.then) p.then(res, rej); } catch (x) { rej(x); } }));
       BUF[id] = buffer;
-      for (const k of Object.keys(BUF)) if (k !== id && Object.keys(BUF).length > 3) delete BUF[k];
+      for (const k of Object.keys(BUF)) if (k !== id) delete BUF[k]; /* one decoded track at a time: each is many megabytes */
       return buffer;
     })();
     try { return await loadingWeight13[id]; } finally { delete loadingWeight13[id]; }
@@ -166,36 +166,61 @@ body.wg12-quiet #job13,body.wg12-quiet #hud,body.wg12-quiet #pr70,body.wg12-quie
         runs += '<g class="run" style="animation-delay:' + (R() * 2.5).toFixed(1) + 's;--len:' + len.toFixed(0) + 'px"><path d="M' + (x2 - w / 2).toFixed(1) + ' ' + y.toFixed(0) + ' C ' + (x2 - w / 2 + wob).toFixed(1) + ' ' + (y + len * .4).toFixed(0) + ',' + (x2 - w * .3).toFixed(1) + ' ' + (y + len * .8).toFixed(0) + ',' + x2.toFixed(1) + ' ' + (y + len).toFixed(0) + ' C ' + (x2 + w * .3).toFixed(1) + ' ' + (y + len * .8).toFixed(0) + ',' + (x2 + w / 2 + wob).toFixed(1) + ' ' + (y + len * .4).toFixed(0) + ',' + (x2 + w / 2).toFixed(1) + ' ' + y.toFixed(0) + 'Z"/><circle cx="' + x2.toFixed(1) + '" cy="' + (y + len).toFixed(0) + '" r="' + (w * .9).toFixed(1) + '"/></g>'; }
     }
     const smear = (x0, dir) => { let g = ''; for (let f = 0; f < 4; f++) { const x = x0 + dir * f * 26, y = H + 10, len = 150 + R() * 70 - f * 18, bend = dir * (20 + f * 10); g += '<path d="M' + x + ' ' + y + ' q ' + bend + ' ' + (-len * .55).toFixed(0) + ' ' + (bend * 1.6).toFixed(0) + ' ' + (-len).toFixed(0) + '" stroke-width="' + (16 - f * 2.2).toFixed(1) + '" stroke-linecap="round" fill="none" opacity="' + (.75 - f * .1).toFixed(2) + '"/>'; } return g; };
-    blood.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><defs>' +
+    /* v1.12.2: the filtered spatter is drawn once into a picture. A live full-screen SVG with turbulence filters,
+       repainted while the runs crawl, ran phones out of graphics memory and the browser reloaded the game. Only the
+       plain runs stay live. */
+    const svgStatic = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><defs>' +
       '<radialGradient id="wgb" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#9b1010"/><stop offset=".55" stop-color="#5e0707"/><stop offset="1" stop-color="#2b0101"/></radialGradient>' +
       '<filter id="wgf" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="' + seed + '"/><feDisplacementMap in="SourceGraphic" scale="22"/><feGaussianBlur stdDeviation=".5"/></filter>' +
       '<filter id="wgs"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="' + (seed + 7) + '"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></defs>' +
       '<g filter="url(#wgf)" fill="url(#wgb)" opacity=".92">' + core + '</g><g filter="url(#wgs)" fill="#5a0606" opacity=".85">' + spray + '</g>' +
-      '<g fill="#4f0505" opacity=".88">' + runs + '</g><g filter="url(#wgs)" stroke="#4a0404">' + smear(60, 1) + smear(W - 60, -1) + '</g></svg>';
+      '<g filter="url(#wgs)" stroke="#4a0404">' + smear(60, 1) + smear(W - 60, -1) + '</g></svg>';
+    paintBlood(svgStatic, '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><g fill="#4f0505" opacity=".88">' + runs + '</g></svg>', W, H);
   }
+  function paintBlood(svgStatic, svgRuns, W, H) {
+    const k = Math.max(.5, Math.min(1, (innerWidth || 1000) * Math.min(1.5, devicePixelRatio || 1) / W));
+    const c = document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k); c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
+    blood.innerHTML = svgRuns; blood.insertBefore(c, blood.firstChild);
+    const draw = (src, fallback) => { const img = new Image(); img.onload = () => { try { c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); } catch (_) { if (fallback) fallback(); } }; img.onerror = () => { if (fallback) fallback(); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src); };
+    draw(svgStatic, () => draw(svgStatic.replace(/ filter="url\(#wg[fs]\)"/g, ''), null));
+  }
+  /* the colour drains inside the renderer (every world shader's saturation), not with a CSS filter on the 3D canvas:
+     a filter on a full-screen WebGL canvas, changed every frame for a minute, is what overloaded phones */
+  WG.sat = 1;
+  { const old = setFogU; setFogU = function (p) { const r = old.apply(this, arguments); try { if (WG.sat < .999 && p && p.u && p.u.uSat) gl.uniform1f(p.u.uSat, (S.soft ?? 1) * WG.sat); } catch (_) {} return r; }; }
+  const dim = document.createElement('div'); dim.style.cssText = 'position:absolute;inset:0;background:#000;opacity:0'; root.insertBefore(dim, root.firstChild);
+  let lastLook = '';
+  function look(sat, darken, bloodOp) { WG.sat = 1; /* v1.12.5: Jessie did not want the world to go black and white; colour stays */ const key = (darken * 50 | 0) + ':' + (bloodOp * 50 | 0); if (key === lastLook) return; lastLook = key; dim.style.opacity = darken.toFixed(2); if (bloodOp !== null) blood.style.opacity = bloodOp.toFixed(2); }
   /* ---------------- the moment ---------------- */
+  /* v1.12.5 guilt that wears away. Jessie: "if you keep killing people that won't show anymore cause you don't feel guilty".
+     Each killing adds to WG.numb; a quiet day takes a little back. The first death stops time, the second less, and by the
+     fourth or fifth there is nothing: no held breath, no heartbeat, no music, no card. Only the blood on your hands. */
+  function guilt() { return Math.max(0, Math.min(1, 1 - (WG.numb || 0) * .3)); }
   function moment(e, info) {
-    const t0 = performance.now(), M = WG.moment;
-    const strength = 1.15; /* never easier: every death the same */
-    WG.moment = { t0, until: t0 + 62000, e, beat: 0, name: e.v.name };
-    splatter(strength); blood.style.transition = 'opacity .12s'; blood.style.opacity = '1';
-    document.body.classList.add('wg12-quiet'); setTimeout(() => document.body.classList.remove('wg12-quiet'), 16000);
-    WG.scale = .32; /* time drags */
-    WG.linger = Math.min(1.6, WG.linger + .45);
+    const f = guilt(); WG.numb = Math.min(8, (WG.numb || 0) + 1); WG.lastKillDay = dayCount;
     try { hyg107Bloody(P, 70, 'kill'); } catch (_) {}
     try { bloodPool(info.x, info.z, 1.5, .25, info.y); } catch (_) {}
-    playWeight(playerCulture(), 62);
+    if (f < .08) { WG.numbKills = (WG.numbKills || 0) + 1; return; } /* you do not feel it any more */
+    const t0 = performance.now(), M = WG.moment;
+    const strength = .55 + .6 * f;
+    WG.moment = { t0, until: t0 + 62000 * f, e, beat: 0, name: e.v.name, f };
+    lastLook = ''; splatter(strength); blood.style.transition = 'opacity .12s'; blood.style.opacity = f.toFixed(2);
+    document.body.classList.add('wg12-quiet'); setTimeout(() => document.body.classList.remove('wg12-quiet'), 16000 * f);
+    WG.scale = f > .5 ? .32 : f > .25 ? .6 : 1; /* time drags, less each time */
+    WG.linger = Math.min(1.6, WG.linger + .45 * f);
+    if (f > .3) playWeight(playerCulture(), Math.round(62 * f));
     /* who they were */
     const L = LINES[info.cul] || LINES.castilian, last = info.last;
     card.innerHTML = '<div class="n">' + htmlText67(e.v.name) + ' · ' + Math.floor(e.v.age ?? 30) + '</div>' +
       '<div class="l">' + htmlText67([info.job, 'Spoke ' + (TONGUE[info.cul] || 'their own tongue') + '.'].filter(Boolean).join('. ')) + '</div>' +
-      '<div class="l">' + htmlText67(info.family) + '</div>' +
-      (info.orphans ? '<div class="l">' + htmlText67(info.orphans) + '</div>' : '') +
+      (f > .5 ? '<div class="l">' + htmlText67(info.family) + '</div>' : '') +
+      (f > .5 && info.orphans ? '<div class="l">' + htmlText67(info.orphans) + '</div>' : '') +
+      (f > .6 && info.unlived ? '<div class="w" style="font-style:normal">' + htmlText67(info.unlived) + '</div>' : '') +
       '<div class="w">' + htmlText67(last[0]) + '<br><span style="font-size:.85em;opacity:.85">' + htmlText67((() => { try { return HH.heard13 ? HH.heard13.gloss(last) : last[1]; } catch (_) { return last[1]; } })()) + '</span></div>' +
       (info.far ? '<div class="law">' + htmlText67(info.far) + '</div>' : '') +
       '<div class="law">' + htmlText67(info.verdict.line) + '</div>';
     setTimeout(() => { card.style.opacity = '1'; }, 2200);
-    setTimeout(() => { card.style.opacity = '0'; }, 26000);
+    setTimeout(() => { card.style.opacity = '0'; }, 6000 + 20000 * f);
     if (!M) requestAnimationFrame(frame);
   }
   let lastBeat = 0;
@@ -205,18 +230,17 @@ body.wg12-quiet #job13,body.wg12-quiet #hud,body.wg12-quiet #pr70,body.wg12-quie
       if (M) {
         const t = (now - M.t0) / 1000, k = Math.max(0, Math.min(1, t / 60));
         /* time drags for a breath, then comes back */
-        WG.scale = t < 1.6 ? .32 : t < 3.2 ? .32 + (t - 1.6) / 1.6 * .68 : 1;
+        const f = M.f ?? 1, s0 = f > .5 ? .32 : f > .25 ? .6 : 1; WG.scale = t < 1.6 ? s0 : t < 3.2 ? s0 + (t - 1.6) / 1.6 * (1 - s0) : 1;
         /* the colour drains out, then seeps back to the lingering level */
-        const sat = Math.max(.06, .06 + k * k * (1 - .06)), lingerSat = 1 - Math.min(.55, .35 * WG.linger);
-        cv.style.filter = 'saturate(' + Math.min(sat, lingerSat).toFixed(3) + ') contrast(' + (1.12 - .1 * k).toFixed(3) + ') brightness(' + (.82 + .14 * k).toFixed(3) + ')';
+        /* v1.12.5: no colour drain. The light dims a little and the blood stays on your eyes */
+        const bOp = (t < 25 ? 1 : Math.max(0, 1 - (t - 25) / 40)) * f; blood.style.transition = 'none'; look(1, (.16 - .12 * k) * f, bOp);
         /* heartbeat: the edges close in, and the controller thumps */
         const bpm = 58 - 14 * k, period = 60 / bpm, ph = (t % period) / period, pulse = ph < .12 ? ph / .12 : ph < .3 ? 1 - (ph - .12) / .18 : 0;
-        vig.style.transition = 'none'; vig.style.opacity = (Math.max(.2, 1 - k * .75) * (.75 + .25 * pulse)).toFixed(3);
-        if (t < 30 && Math.floor(t / period) !== lastBeat) { lastBeat = Math.floor(t / period); try { if (S.haptics !== false) { const a = .65 * (1 - t / 34); rumble(a, a * .5, 90); setTimeout(() => rumble(a * .6, a * .3, 70), 200); } } catch (_) {} }
-        blood.style.transition = 'opacity 1s'; blood.style.opacity = t < 25 ? '1' : Math.max(0, 1 - (t - 25) / 40).toFixed(3);
+        vig.style.transition = 'none'; vig.style.opacity = (f * Math.max(.2, 1 - k * .75) * (.75 + .25 * pulse)).toFixed(3);
+        if (t < 30 && Math.floor(t / period) !== lastBeat) { lastBeat = Math.floor(t / period); try { if (S.haptics !== false) { const a = .65 * f * (1 - t / 34); rumble(a, a * .5, 90); setTimeout(() => rumble(a * .6, a * .3, 70), 200); } } catch (_) {} }
         if (now > M.until) { WG.moment = null; vig.style.transition = 'opacity 3s'; vig.style.opacity = '0'; blood.style.opacity = '0'; }
       }
-      if (!WG.moment) { const L = Math.min(.55, .35 * WG.linger); cv.style.filter = L > .01 ? 'saturate(' + (1 - L).toFixed(3) + ') brightness(' + (1 - .1 * L).toFixed(3) + ')' : ''; }
+      if (!WG.moment) look(1, 0, null);
     } catch (x) { err('frame', x); }
     if (WG.moment) requestAnimationFrame(frame);
   }
@@ -246,7 +270,12 @@ body.wg12-quiet #job13,body.wg12-quiet #hud,body.wg12-quiet #pr70,body.wg12-quie
         const orph = K.children.filter(c => kid(c) && !K.partner); orph.forEach(c => { c.v.orphan12 = { of: e.v.name, day: dayCount, x, z, sex: e.v.sex }; });
         const kidsLeft = K.children.filter(kid);
         const orphans = orph.length ? (orph.map(c => first(c.v.name)).join(' and ') + (orph.length > 1 ? ' have' : ' has') + ' no one now.') : kidsLeft.length ? kidsLeft.map(c => first(c.v.name)).join(' and ') + (kidsLeft.length > 1 ? ' still have ' : ' still has ') + first(K.partner.v.name) + '.' : '';
-        const info = { x, y, z, cul, job, family: familyLine(e, K), orphans, last, verdict: V, far: near ? '' : first(e.v.name) + ' died away from you, of what you did.' };
+        const fn = first(e.v.name), unlived = kidsLeft.length ? first(kidsLeft[0].v.name) + ' will wait up for ' + fn + ' tonight.'
+          : (K.partner && !K.partner.dead) ? first(K.partner.v.name) + ' will set out two bowls tonight, out of habit.'
+          : job ? fn + ' was the ' + job.toLowerCase() + ' here. In the morning nobody will do that work.'
+          : (K.parents.find(p => p && !p.dead)) ? first(K.parents.find(p => p && !p.dead).v.name) + ' has outlived their child.'
+          : 'Whatever ' + fn + ' meant to do tomorrow, nobody will ever know.';
+        const info = { x, y, z, cul, job, unlived, family: familyLine(e, K), orphans, last, verdict: V, far: near ? '' : first(e.v.name) + ' died away from you, of what you did.' };
         WG.deaths.push({ name: e.v.name, cul, day: dayCount, x, z, kin: [K.partner, ...K.parents, ...K.siblings].filter(Boolean).map(fidOf), verdict: V.kind });
         if (WG.deaths.length > 60) WG.deaths.shift();
         if (V.kind === 'property') { try { law.purse = Math.max(0, (law.purse || 0) - 10); } catch (_) {} }
@@ -365,14 +394,15 @@ body.wg12-quiet #job13,body.wg12-quiet #hud,body.wg12-quiet #pr70,body.wg12-quie
   HH.on('tick:after', function (dt) {
     try {
       if (!running || typeof dt !== 'number') return; clock += Math.min(.1, dt);
-      if (WG.lastDay !== dayCount) { if (WG.lastDay >= 0) WG.linger = Math.max(0, WG.linger * .8 - .02); WG.lastDay = dayCount; }
+      if (WG.lastDay !== dayCount) { if (WG.lastDay >= 0) { WG.linger = Math.max(0, WG.linger * .8 - .02); if (dayCount - (WG.lastKillDay ?? -99) >= 2) WG.numb = Math.max(0, (WG.numb || 0) - .15); } WG.lastDay = dayCount; }
       musicTick(); ritesTick(); revengeTick(); if (Math.random() < .25) fearTick();
       if (!WG.moment && WG.linger > .01 && Math.random() < .02) frame();
       while (PENDING.length && clock - PENDING[0].t > 60) PENDING.shift();
     } catch (x) { err('tick', x); }
   }, { id: 'weight12:tick', owner: 'claudeA', order: 45 });
-  HH.on('extSave:filter', function (o) { try { o.weight12 = { linger: WG.linger, deaths: WG.deaths.slice(-30), rites: WG.rites.filter(r => !r.done).map(r => ({ name: r.name, cul: r.cul, x: r.x, z: r.z, day: r.day, kin: r.kin })), revenge: WG.revenge.filter(a => !a.done), kills: WG.kills }; } catch (x) { err('save', x); } return o; }, { id: 'weight12:save', owner: 'claudeA', order: 45 });
-  HH.on('extLoad:after', function (o) { try { const s = o && o.weight12; WG.moment = null; WG.music = null; WG.scale = 1; if (!s) return; WG.linger = +s.linger || 0; WG.deaths = s.deaths || []; WG.rites = (s.rites || []).map(r => Object.assign(r, { done: false })); WG.revenge = s.revenge || []; WG.kills = s.kills || 0; } catch (x) { err('load', x); } }, { id: 'weight12:load', owner: 'claudeA', order: 45 });
+  HH.on('extSave:filter', function (o) { try { o.weight12 = { linger: WG.linger, deaths: WG.deaths.slice(-30), rites: WG.rites.filter(r => !r.done).map(r => ({ name: r.name, cul: r.cul, x: r.x, z: r.z, day: r.day, kin: r.kin })), revenge: WG.revenge.filter(a => !a.done), kills: WG.kills, numb: WG.numb || 0, lastKillDay: WG.lastKillDay ?? null }; } catch (x) { err('save', x); } return o; }, { id: 'weight12:save', owner: 'claudeA', order: 45 });
+  HH.on('extLoad:after', function (o) { try { const s = o && o.weight12; WG.moment = null; WG.music = null; WG.scale = 1; look(1, 0, 0); WG.numb = 0; WG.lastKillDay = null; if (!s) return; WG.linger = +s.linger || 0; WG.deaths = s.deaths || []; WG.rites = (s.rites || []).map(r => Object.assign(r, { done: false })); WG.revenge = s.revenge || []; WG.kills = s.kills || 0; WG.numb = +s.numb || 0; WG.lastKillDay = s.lastKillDay ?? null; } catch (x) { err('load', x); } }, { id: 'weight12:load', owner: 'claudeA', order: 45 });
+  { const oldR = extReset; extReset = function () { const r = oldR.apply(this, arguments); WG.numb = 0; WG.lastKillDay = null; WG.linger = 0; return r; }; }
   HH.weight12 = { state: WG, peopleOf, playerCulture, verdict, kinOf, LINES, RITES, playWeight, moment, goNear };
 })();
 /* ===================== [THE WEIGHT v1.2] END ===================== */

@@ -1,0 +1,13 @@
+{
+  "browser": "Chromium, simulated installed-app lifecycle",
+  "physicalIPhoneTest": false,
+  "checks": [
+    "trusted activation",
+    "sparse controller slot",
+    "no connection event",
+    "visible but unfocused",
+    "BFCache foreground",
+    "held-button neutral release",
+    "reconnect"
+  ]
+}
