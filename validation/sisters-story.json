@@ -1,0 +1,44 @@
+{
+  "mode": "First Light",
+  "checks": [
+    "testimony",
+    "correction",
+    "daily limits",
+    "song prerequisites",
+    "repeat limits",
+    "journal",
+    "save/load",
+    "captivity",
+    "crew reactions",
+    "live score",
+    "rendered themes",
+    "danger priority"
+  ],
+  "rendered": [
+    {
+      "id": "sistersHesa",
+      "rms": 0.0012297062963819898,
+      "peak": 0.01537142600864172
+    },
+    {
+      "id": "sistersTavi",
+      "rms": 0.003507427705632329,
+      "peak": 0.010727182030677795
+    },
+    {
+      "id": "sistersWithheld",
+      "rms": 0.0010119476721202382,
+      "peak": 0.015383459627628326
+    },
+    {
+      "id": "sistersDuet",
+      "rms": 0.0037862584335512676,
+      "peak": 0.020017266273498535
+    },
+    {
+      "id": "sistersHome",
+      "rms": 0.0037899877450005247,
+      "peak": 0.020254286006093025
+    }
+  ]
+}

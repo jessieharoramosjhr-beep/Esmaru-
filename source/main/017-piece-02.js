@@ -201,7 +201,7 @@ if(window.HearthScore){
     const actor=CINE69.scene?.actor,emotion=actor&&typeof lifeTag834==='function'?lifeTag834(actor):'ordinary';
     const realRaid=!!(PALE.raidOn&&(gameHour()>=17.5||gameHour()<7)&&ents.some(e=>!e.dead&&e.type==='husk'&&e.raid));
     const snapshot={running,raid:realRaid,dead:!!(P.dead||SURV63.pending),danger:urgent,search:LAW.st==='search'||LAW.st==='invest',storm:WX.kind==='storm'&&WX.r>.6,
-      film:film.active?film.name:null,filmTag:film.tag,dialogue,storyScene:CINE69.scene?.id,emotion,mood:cinematic?storyMood69():'uneasy',
+      film:film.active?film.name:null,filmTag:film.tag,dialogue,storyScene:CINE69.scene?.id,sistersScene:HH.sistersStory?.musicScene(),emotion,mood:cinematic?storyMood69():'uneasy',
       chronicle:dialogue&&CINE69.scene.id?.startsWith('chronicle')?(CAMP70.chronicle?.choice||'draft'):null,
       fight:live106.fight,night106:live106.night?live106.nightScene:null,eventCue:eventCue?.scene,lowHealth:P.hp<22,recovering:now<recoveryUntil,
       working:bmOn||terrainEdit.on||!!(CAMP70.repair.held&&!CAMP70.repair.done&&nearDoor70(campaignHome70(0))),

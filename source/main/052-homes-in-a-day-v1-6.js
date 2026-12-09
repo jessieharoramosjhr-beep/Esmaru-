@@ -680,7 +680,7 @@
  const safe=a=>!!(a?.v&&!a.dead&&!a.hidden&&!a.v.sleeping&&!a.v.captive&&!a.hold63&&!a.carried63&&!a.ko72&&!a.brawl&&!a.flee&&!a.v.report&&!a.v.wound11&&!(a.v.sick>0));
  const person=id=>villagers().find(a=>String(uid68(a))===String(id));
  const nearby=a=>safe(a)&&Math.hypot(P.x-a.x,P.z-a.z)<7&&Math.abs(P.y-a.y)<3;
- function bridge(a){if(interpreters.has(a?.v?.name))return safe(a)?a:null;return villagers().find(b=>(interpreters.has(b.v.name)||!!(HH.two1125&&HH.two1125.lengua(b)))&&nearby(b)&&Math.hypot(a.x-b.x,a.z-b.z)<7)||null;}/* v1.12.5: the sisters from Gran Canaria interpret once they have listened (055l) */
+ function bridge(a){if(interpreters.has(a?.v?.name))return safe(a)?a:null;return villagers().find(b=>(interpreters.has(b.v.name)||!!(HH.two1125&&HH.two1125.lengua(b)))&&nearby(b)&&Math.hypot(a.x-b.x,a.z-b.z)<7)||null;}/* v1.12.5: the sisters from the landing boat interpret once they have listened (055l) */
  function canUnderstand(a){return !active()||!a?.v?.native63||keilanSkill72()>=35||!!bridge(a);}
  function water(){const a=props.filter(p=>p.tid==='well');return a.sort((a,b)=>Math.hypot(a.cx-P.x,a.cz-P.z)-Math.hypot(b.cx-P.x,b.cz-P.z))[0]||null;}
  function point(){const w=water();if(w)return{x:w.cx,y:w.y,z:w.cz};return HH.shore18.state().route.at(-1);}
@@ -1027,6 +1027,6 @@
  HH.on('extLoad:after',d=>{M=API.create(d?.neighbours110?.model);seen={...d?.neighbours110?.seen};known={...d?.neighbours110?.known};affiliations={...d?.neighbours110?.affiliations};track=d?.neighbours110?.track||null;groups=[];tasks.clear();cached.clear();clearRoles();scanT=0;},{id:'codex110/neighbourhood-load',owner:'codex',order:200010});
  HH.on('extReset:after',()=>{M=API.create();seen={};known={};affiliations={};track=null;groups=[];tasks.clear();cached.clear();clearRoles();scanT=0;},{id:'codex110/neighbourhood-reset',owner:'codex',order:200010});
  HH.neighbours110={enabled,scan,panel,talk,shouldTalk,donate,recognize,work,nearest,groups:()=>groups.map(g=>({id:g.id,name:g.name,place:g.place,people:g.people})),state:()=>M.state(),model:()=>M,share,waiting,tasks,errors};
- Object.assign(RELEASE83,{version:1,point:12,label:'1.12 · Island Sounds',source:'esmaru-1.12.5-202612082352'});window.Esmaru1=Object.freeze({version:'1.12',title:'Esmaru: Those Who Come Home',build:'esmaru-1.12.5-202612082352'});
+ Object.assign(RELEASE83,{version:1,point:12,label:'1.12 · Island Sounds',source:'esmaru-1.12.6-202612090119'});window.Esmaru1=Object.freeze({version:'1.12',title:'Esmaru: Those Who Come Home',build:'esmaru-1.12.6-202612090119'});
  const screen0=showScreen;showScreen=function(){const r=screen0.apply(this,arguments);M.mode(clock(),isCreative()||!enabled());const v=scr.querySelector('#m94 .ttl .ver');if(v)v.textContent='Version 1.12';return r;};const label=scr.querySelector('#m94 .ttl .ver');if(label)label.textContent='Version 1.12';
 })();

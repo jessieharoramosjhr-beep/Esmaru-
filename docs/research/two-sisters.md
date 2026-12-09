@@ -108,3 +108,39 @@ None of these branches has sexual content, and none implies consent where there 
 - *Le Canarien* and Béthencourt's islander interpreters: https://archive.org/details/canarianorbookof00inbont and https://en.wikipedia.org/wiki/Jean_de_B%C3%A9thencourt
 - Cartas de alhorría in Seville: https://revistas.usc.gal/index.php/ohm/article/view/8741/13090
 - Siete Partidas, Partida IV, Title V, "Slave Marriages": https://muse.jhu.edu/book/21374
+
+## Two voices: first playable continuation (1.12.6)
+
+`source/main/055m-sisters-story.js` continues the landing/reunion system; it does not replace its branches. Progress is stored under `CAMP70.two1125.story` and uses the existing campaign save/load path. Identity comes from the sisters' records, including when their display names are Juana and Ana.
+
+### Hesa: Words Kept
+
+Hesa wants to recognise her name and testimony in the company's book. Read it with her on three separate game days: their names and freedom, the difference between hearing a land request and granting it, and Tavi's memory of the goat on the day they were taken. Faithful entries build Hesa's trust. The final entry gives two unknown Keilan words and +2 Originals standing. Distorting an entry loses trust and blocks the next entry until the false line is visibly corrected. Correcting it does not advance the chapter or allow another entry that day.
+
+Both sisters must be free. This chapter does not grant or withdraw actual land rights; the ground entry records Hesa's explanation of the distinction. The existing land agreement system remains authoritative.
+
+### Tavi: The Other Half
+
+Each sister has a different part of a childhood song. First get to know them (friendship 6), then hear Hesa's call and Tavi's unfinished answer separately. Both must be free. After resolving the Moss reunion, ask to hear them together with both awake, visible, within seven paces of each other and the player. The first completion builds each sister's trust and teaches two unknown Keilan words. Listening restores 8 social need once per game day, with no repeat friendship or vocabulary reward. There is no dexterity or timed-button requirement.
+
+Personal conversations change for captivity, one sister still held, freedom before/after the reunion, chosen marriage, and a bargain marriage. Inés, Battista, Fray Tomás, Tobin and Soren have new responses about the sisters. Friendship gains for the personal introduction and each half-song are one-time, and learning no words because the lexicon is complete does not block progress.
+
+### Finding the chapters
+
+The campaign book and story journal have **Hesa and Tavi · Two voices**, which shows progress, the next requirement, and navigation to either living sister. Their nearby interaction menus expose the personal scenes and chapters. Existing voyage, teaching, marriage, freedom and reunion interactions still work.
+
+### Original character music
+
+Readable score: `source/soundtrack/hearth-sisters.js`, built to `game/soundtrack/hearth-sisters.js` and included in the offline core. These are newly composed fictional instrumental motifs, not historical recordings or a claim to reconstruct indigenous Canary Island music. No external recording or new audio download is needed.
+
+- **Hesa · A Name in the Book:** a low, deliberate plucked call.
+- **Tavi · The Note She Kept:** a higher breath answer with an unfinished fourth phrase.
+- **Behind the Kitchen Door:** an incomplete call with empty answering spaces while either sister is held.
+- **The Other Half:** the call and answer begin to fit together during shared scenes and the reunion.
+- **Two Bowls, Two Voices:** after they complete the song, Tavi's answer finds its home note.
+
+For direct listening, open `game/soundtrack/listen.html?collection=sisters` through the game’s HTTP server; the five pieces have their own collection.
+
+The motifs play during conversations with the sisters and the new conversations about them, including the existing family reunion. They run through the existing music volume, speech ducking, visibility and pause mix. Death, fighting, raids, danger, searching, low health and the authored night sequence retain priority. Other music resumes after the scene ends.
+
+Validation: `CHROMIUM_PATH=/usr/bin/chromium node tests/sisters-story.cjs` checks actual choices, daily/repeat limits, freedom and proximity gates, journal navigation, save/load, live score selection and nonzero audio rendered through the game's instruments.

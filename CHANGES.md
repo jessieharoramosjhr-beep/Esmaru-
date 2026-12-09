@@ -1,3 +1,12 @@
+## 1.12.6 · Hesa and Tavi: Two voices
+
+- Continued the sisters’ existing story with personal dialogue that remembers freedom, captivity, the Moss reunion and marriage circumstances; added conversations about them with Inés, Battista, Fray Tomás, Tobin and Soren.
+- Hesa’s **Words Kept**: record three testimonies over separate days, with trust consequences for altering them and a correction path.
+- Tavi’s **The Other Half**: hear each sister’s part, reunite them with their family, then listen with both nearby. One-time trust/vocabulary rewards and once-daily company.
+- Added progress and navigation to the campaign book/story journal.
+- Added five original character themes to the shared score, with individual phrases, an incomplete captivity arrangement and a completed home duet; preserved danger priority and existing mix controls.
+- Rebuilt the playable bundle and versioned the offline cache. See `docs/research/two-sisters.md` and `tests/sisters-story.cjs`.
+
 # 1.12.5 — The tide, the old houses, and a harder first meeting (build `esmaru-1.12.5-202612082352`)
 
 - **The tide.** The sea now rises and falls twice a day, about 50 minutes later each day, with big tides at the new and full moon and small ones at the half moons, as on the north-east coast of Tenerife. At high water the sea floods the low beach; at low water it pulls back and bares the first step of the sea bed, and the rock pools can only be worked then. Anything you build or set down below the high-water line is warned about when you place it and again as the tide comes in. If the sea stands over it for half an hour it is washed away. The canoe and the wet band on the sand follow the water.
