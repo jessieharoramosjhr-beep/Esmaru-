@@ -188,7 +188,7 @@
       (q.altered ? 'A false entry must be corrected before continuing.' : 'One new entry each day. Ask Hesa to read the company book together.') +
       '</p><p><b>Tavi · The Other Half</b>: Hesa’s call ' + (q.call ? 'heard' : 'unheard') + '; Tavi’s answer ' + (q.answer ? 'heard' : 'unheard') +
       '; song ' + (q.song ? 'whole' : 'unfinished') + '.</p>' +
-      [h, t].filter(Boolean).map(e => cx('Find ' + esc(e.v.name), () => { closePanel(); showStoryPlace69(e); })).join(''));
+      [h, t].filter(Boolean).map(e => cx('Find ' + esc(e.v.name), () => { closePanel(); showStoryPlace69(e); })).join('') + (HH.sistersHome?.journalHTML() || ''));
   }
   HH.on('actionsFor:filter', list => {
     const e = tgtEnt;

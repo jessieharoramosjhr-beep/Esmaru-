@@ -22,7 +22,13 @@ const server = http.createServer((req, res) => {
     await page.goto('http://localhost:' + server.address().port + '/index.html?qa', {timeout:120000});
     await page.waitForFunction(() => window.__fix111 && !document.getElementById('boot110'), null, {timeout:120000});
     const G = code => page.evaluate(s => __fix111.ev(s), code);
-    const choose = async id => { const b = page.locator('[data-choice69="' + id + '"]'); await b.waitFor({state:'visible'}); await b.click({force:true}); };
+    const choose = async id => {
+      const b=page.locator('[data-choice69="'+id+'"]');
+      for(let i=0;i<5&&await b.count()&&!await b.isVisible();i++){
+        const more=page.locator('#scene69 [data-more78]');if(!await more.isVisible())break;await more.click({force:true});
+      }
+      await b.waitFor({state:'visible'});await b.click({force:true});
+    };
     // Start through the real menu; subsequent fixture placement avoids walking the entire island in a regression test.
     await page.evaluate(mode => [...document.querySelectorAll('#screen button')].find(b => b.textContent.includes(mode)).click(),mode);
     await page.waitForFunction(() => __fix111.ev('running && HH.two1125.find().length === 2'), null, {timeout:120000});
@@ -85,7 +91,8 @@ const server = http.createServer((req, res) => {
     await G(`(() => { const e=${t}; society72().enslaved[e.v.dna.uid].status='held'; HH.sistersStory.half(${h}); })()`);
     assert.equal(await page.locator('[data-choice69="keep"]').count(),0); await choose('end');
     await G(`HH.sistersStory.together(${t})`); assert.equal(await page.locator('[data-choice69="listen"]').count(),0); await choose('end');
-    await G(`HH.sistersStory.personal(${t})`); await page.waitForTimeout(500);
+    await page.evaluate(()=>HearthSoundtrack.setCue('keeping',10,{owner:'generic-story-test',interruptible:true}));
+    await G(`HH.sistersStory.personal(${t})`); await page.waitForTimeout(800);
     assert.equal(await page.evaluate(()=>HearthSoundtrack.status.scene),'sistersWithheld');
     await choose('later');
     for(const name of ['Battista','Fray Tomás','Inés']) {
@@ -110,6 +117,50 @@ const server = http.createServer((req, res) => {
       assert.match(await page.locator('.sceneLine69').innerText(), /mother argued/); await choose('end');
     }
     console.log('PASS Moss family reactions carried by a nearby sister');
+    // Each sister sets her own terms; the company pays actual coins and brings actual food.
+    await G(`dayCount=8;tod=.5;CAMP70.two1125.ready=dayCount;HH.sistersHome.plan(${h})`); await choose('agree'); await choose('end');
+    await G(`HH.sistersHome.plan(${t})`); await choose('new'); await choose('end');
+    assert.deepEqual(await G('HH.sistersHome.state().plans'),{hesa:'wages',tavi:'neighbours'});
+    await G(`law.purse=1;HH.sistersHome.hire(${h})`); await choose('pay'); await choose('end');
+    assert.equal(await G('law.purse'),1);
+    await G(`law.purse=10;HH.sistersHome.hire(${h})`); await choose('pay');
+    assert.equal(await G('law.purse'),8);assert.equal(await G(`HH.bondageLife.state(${h}).coins`),2);
+    await G(`delete HH.sistersHome.state().following.hesa;HH.sistersHome.hire(${h})`);
+    assert.equal(await page.locator('[data-choice69="pay"]').count(),0);await choose('end');
+    await G(`HH.sistersHome.invite(${t})`);await choose('walk');
+    assert.deepEqual(await G('HH.sistersHome.state().following'),{hesa:'hearth',tavi:'hearth'});
+    await G(`(() => { const e=${h};e.x=P.x+6;e.z=P.z;paused=false;inMenu=false;pathBudget=5;HH.sistersHome.follow(e,.05); })()`);
+    assert(await G(`Math.hypot(${h}.x-P.x,${h}.z-P.z)>4`),'following must walk, not teleport');
+    await G(`${h}.x=P.x+1;${t}.x=P.x+2; inv.bread=1;town.stock.bread=3;HH.sistersHome.supper(${t})`);
+    await choose('bread');assert.equal(await G("haveAny('bread')"),0);
+    await choose('terms');await choose('end');assert(await G('HH.sistersHome.state().done'));
+    await G(`HH.sistersHome.rehearse(${t})`);await choose('rush');await choose('end');
+    assert.equal(await G('HH.sistersHome.state().practice'),0);
+    await G(`HH.sistersHome.rehearse(${t})`);for(let i=0;i<3;i++)await choose('listen');await choose('end');
+    assert.equal(await G('HH.sistersHome.state().practice'),1);
+    await G(`HH.sistersHome.rehearse(${t})`);assert.equal(await page.locator('[data-choice69="listen"]').count(),0);await choose('end');
+    await G(`inv.bread=2;town.stock.bread=0;HH.bondageLife.account(${t})`);await choose('food');await choose('end');
+    assert.equal(await G(`HH.bondageLife.state(${t}).food`),2);assert.equal(await G("haveAny('bread')"),0);
+    await G(`HH.bondageLife.account(${t})`);await choose('rest');await choose('end');assert(await G(`HH.bondageLife.state(${t}).restUntil>dayCount+tod`));
+    const homeSaved=await G('JSON.stringify(extSave().campaign70.two1125.home127)');
+    await G(`(() => { const d=JSON.parse(JSON.stringify(extSave()));CAMP70.two1125.home127=null;extLoad(d); })()`);
+    assert.equal(await G('JSON.stringify(HH.sistersHome.state())'),homeSaved);
+    console.log('PASS individual plans, real wages and food, no double payments, walking, supper, rehearsal, privacy and save continuity');
+    await G(`(() => { const e=spawnMob('villager',P.x+2,P.y,P.z);initVillager(e);e.v.dna=randomDNA('m');e.v.name='Person Test127';e.v.age=30;e.v.sleeping=false;cmxIdentity(e,'ndasaro',{ndasaro:1},'enslaved',{castilian:50,saro:100});HH.testUid127=e.v.dna.uid; })()`);
+    const captive="villagers().find(e=>e.v.dna?.uid===HH.testUid127)";
+    await G(`law.purse=5;HH.bondageLife.account(${captive})`);await choose('coins');await choose('end');
+    assert.equal(await G('law.purse'),3);assert.equal(await G(`HH.bondageLife.state(${captive}).coins`),2);
+    await G(`HH.bondageLife.account(${captive})`);await choose('rest');await choose('end');
+    assert(['home','idle'].includes(await G(`civicWant(${captive},'work',12)`)));
+    await G(`freeCore72(${captive},false)`);assert.equal(await G(`cmxHeld(${captive})`),false);
+    assert.equal(await G(`HH.bondageLife.state(${captive}).coins`),2);
+    await G(`HH.bondageLife.account(${captive})`);await choose('copy');await choose('end');
+    assert(await G(`HH.bondageLife.state(${captive}).copies`));
+    await G(`HH.bondageLife.account(${captive})`);assert.equal(await page.locator('[data-choice69="copy"]').count(),0);await choose('end');
+    await G(`HH.bondageLife.memory(${h})`);await choose('space');await choose('end');
+    await G(`HH.bondageLife.ordinary(${t})`);await choose('respect');await choose('end');
+    assert(await G(`HH.bondageLife.state(${t}).boundary`));
+    console.log('PASS mainland captive accounts, real payments, rest from work, consistent freed status, persistent earnings and duplicate freedom copies');
     // Render the actual instruments, not just their note metadata.
     const rendered = await page.evaluate(async () => {
       const out=[];
@@ -120,12 +171,18 @@ const server = http.createServer((req, res) => {
         let sum=0,peak=0; for(const v of data){sum+=v*v;peak=Math.max(peak,Math.abs(v));}
         out.push({id,rms:Math.sqrt(sum/data.length),peak}); engine.dispose();
       }
+      const structural=[];
+      for(const id of Object.keys(HearthSistersMusic.titles))for(let bar=0;bar<32;bar++){
+        const notes=HearthScore.compose(id,bar);
+        for(const n of notes)if(!Number.isFinite(n.volume)||!Number.isFinite(n.midi)||n.beat<0||n.beat>=4||n.length<=0||n.beat+n.length>4||n.gateBeats>n.length)structural.push(id+':'+bar);
+      }
       const base={running:true,dialogue:true,sistersScene:'sistersHome'};
-      return {out, danger:HearthScore.select({...base,danger:true}),dead:HearthScore.select({...base,dead:true}),
+      return {out, structural, danger:HearthScore.select({...base,danger:true}),dead:HearthScore.select({...base,dead:true}),
         normalDanger:HearthScore.select({...base,sistersScene:null,danger:true}), normalDead:HearthScore.select({...base,sistersScene:null,dead:true}),
         call:HearthScore.compose('sistersHesa',0).map(x=>x.role), answer:HearthScore.compose('sistersTavi',0).map(x=>x.role),
         duet:HearthScore.compose('sistersHome',9).map(x=>x.role), held:HearthScore.compose('sistersWithheld',0).map(x=>x.role)};
     });
+    assert.deepEqual(rendered.structural,[]);
     assert(rendered.out.every(x=>x.rms>0.00001&&x.peak<1));
     assert.equal(rendered.danger,rendered.normalDanger); assert.equal(rendered.dead,rendered.normalDead);
     assert(rendered.call.includes('hesa-call')&&!rendered.call.includes('tavi-answer'));
@@ -133,17 +190,17 @@ const server = http.createServer((req, res) => {
     assert(rendered.duet.includes('hesa-call')&&rendered.duet.includes('tavi-answer'));
     assert(!rendered.held.includes('tavi-answer'));
     assert.deepEqual(errors,[]);
-    console.log('PASS all five themes render nonzero, unclipped audio; individual/duet motifs and danger priority',rendered.out);
+    console.log('PASS all seven themes render nonzero, unclipped audio; individual/duet motifs and danger priority',rendered.out);
     await page.goto('http://localhost:' + server.address().port + '/soundtrack/listen.html?collection=sisters');
     assert.equal(await page.locator('#culture').inputValue(),'sisters');
-    assert.equal(await page.locator('[data-scene]').count(),5);
+    assert.equal(await page.locator('[data-scene]').count(),7);
     await page.locator('[data-scene="sistersHome"]').click(); await page.waitForTimeout(700);
     assert.equal(await page.evaluate(()=>engine.status.scene),'sistersHome');
     assert(await page.evaluate(()=>engine.status.enabled));
     await page.locator('#stop').click(); await page.waitForTimeout(500);
     assert.equal(await page.evaluate(()=>engine.status.enabled),false);
     if(process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true}); await page.screenshot({path:path.join(process.env.SHOTS,'sisters-music.png'),fullPage:true});}
-    console.log('PASS listening collection: five playable themes and Stop control');
-    fs.writeFileSync(path.resolve(__dirname,'../validation/sisters-story.json'),JSON.stringify({mode,checks:['testimony','correction','daily limits','song prerequisites','repeat limits','journal','save/load','captivity','crew reactions','live score','rendered themes','danger priority'],rendered:rendered.out},null,2)+'\n');
+    console.log('PASS listening collection: seven playable themes and Stop control');
+    fs.writeFileSync(path.resolve(__dirname,'../validation/sisters-story.json'),JSON.stringify({mode,checks:['testimony','correction','daily limits','song prerequisites','repeat limits','journal','save/load','captivity','crew reactions','live score','rendered themes','danger priority','personal plans','paid walks','family supper','rehearsal','personal accounts','privacy','freedom copies','32-bar score'],rendered:rendered.out},null,2)+'\n');
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

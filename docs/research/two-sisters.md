@@ -144,3 +144,7 @@ For direct listening, open `game/soundtrack/listen.html?collection=sisters` thro
 The motifs play during conversations with the sisters and the new conversations about them, including the existing family reunion. They run through the existing music volume, speech ducking, visibility and pause mix. Death, fighting, raids, danger, searching, low health and the authored night sequence retain priority. Other music resumes after the scene ends.
 
 Validation: `CHROMIUM_PATH=/usr/bin/chromium node tests/sisters-story.cjs` checks actual choices, daily/repeat limits, freedom and proximity gates, journal navigation, save/load, live score selection and nonzero audio rendered through the game's instruments.
+
+## Research-led continuation (1.12.7)
+
+See [Captivity, survival and the sisters](captivity-and-survival.md) for the source review, dating limits, survivor interviews, psychological background, new chapter and mechanics. The seven arrangements now have 32-bar arcs; the earlier five are retained and developed.

@@ -207,7 +207,9 @@ if(window.HearthScore){
       working:bmOn||terrainEdit.on||!!(CAMP70.repair.held&&!CAMP70.repair.done&&nearDoor70(campaignHome70(0))),
       inside:IN.on,rain:WX.r,fire:(now-fireAt<3&&fireNear>0)||(SND.near.fire||0)>.15,night:skyDay()<.3,arriving:now<arrivalUntil,hour:gameHour(),shore:surroundings.shore,forest:surroundings.forest};
     let scene=HearthScore.select(snapshot);
-    if(!CAS.on&&manualCue&&(!manualCue.interruptible||(!urgent&&!snapshot.dead)))scene=manualCue.scene==='raid'&&!realRaid?'tension':manualCue.scene;
+    // Character conversations keep their own arrangement over generic, interruptible story tails.
+    const characterScore=!!(snapshot.dialogue&&snapshot.sistersScene&&!urgent&&!snapshot.dead&&!snapshot.night106&&!snapshot.fight&&!snapshot.search&&!snapshot.lowHealth);
+    if(!CAS.on&&manualCue&&(!manualCue.interruptible||(!urgent&&!snapshot.dead))&&!(characterScore&&manualCue.interruptible))scene=manualCue.scene==='raid'&&!realRaid?'tension':manualCue.scene;
     let intensity=manualCue&&Number.isFinite(manualCue.intensity)?manualCue.intensity:urgent?Math.min(1,.55+(P.hp<35?.3:0)+(PALE.raidOn?.2:0)+(LAW.st==='wanted'?.15:0)):snapshot.search?.5:WX.kind==='storm'?Math.max(.2,WX.r):.35;
     if(dialogue&&['fear','anger','hurt','grief'].includes(emotion))intensity=Math.max(intensity,.8);
     const enabled=S.music!==false&&S.volume>0&&!document.hidden&&(CAS.on||!running||!paused||bmOn||cinematic||P.dead||SURV63.pending);

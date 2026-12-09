@@ -261,7 +261,7 @@
   function frayScene(f) {
     const t = T(), H = all().filter(held); if (!H.length) return false; t.fray = 'asked';
     return playStoryScene69({ id: 'two1125-fray', actor: f, title: 'Fray Tomás · the bulls', gesture: 'palm',
-      line: 'Juana and Ana are baptised. I have seen the marks in the Lanzarote book.\n\nPope Eugene wrote it plainly in the year of our Lord fourteen hundred and thirty-five: any baptised islander held as a slave is to be set free within fifteen days, on pain of excommunication. The lords of Lanzarote ignored it. I had hoped you were not a lord of Lanzarote.',
+      line: 'Juana and Ana are baptised. I have seen the marks in the Lanzarote book.\n\nPope Eugene wrote it plainly in the year of our Lord fourteen hundred and thirty-five: the islanders carried off in those raids were to have their liberty and goods restored, without payment. Fifteen days from the letters being published in the place where the holder lived, on pain of excommunication. Baptism alone does not free every captive everywhere. I am speaking of this order, and these women. The lords of Lanzarote ignored it. I had hoped you were not a lord of Lanzarote.',
       choices: [
         { id: 'free', text: '“Write the letters, Fray. Both of them.”', run: () => { t.fray = 'freed'; for (const e of H) freeOne(e, 'fray'); F(f, 8); stand('settlers', 1, 'Freed two baptised islanders when the friar asked');
           note('Fray Tomás wrote letters of freedom for Hesa and Tavi, citing the Pope’s bull.');

@@ -1,3 +1,11 @@
+## 1.12.7 · A Table of Their Own
+
+- Continued Hesa and Tavi’s story through their separate plans, a physical walk and supper with the Moss family, and a new tune they choose how to share.
+- Added paid daylight interpreting with Hesa, personal food/coin accounts, privacy from work, illness-related work refusal and witnessed copies of freedom; choices and accounts persist in saves.
+- Wrote distinct childhood/household memories and optional mainland comparisons using historical sources, survivor interviews and clinical background. See `docs/research/captivity-and-survival.md` for evidence and period limits.
+- Developed all five character themes into 32-bar arrangements and added two family/new-tune pieces, using modeled lute/breath voices and restrained percussion.
+- Added Home Screen app controller recovery after foregrounding, BFCache restoration and trusted taps, preserving mappings and requiring held inputs to be released.
+
 ## 1.12.6 · Hesa and Tavi: Two voices
 
 - Continued the sisters’ existing story with personal dialogue that remembers freedom, captivity, the Moss reunion and marriage circumstances; added conversations about them with Inés, Battista, Fray Tomás, Tobin and Soren.

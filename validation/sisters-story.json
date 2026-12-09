@@ -12,33 +12,51 @@
     "crew reactions",
     "live score",
     "rendered themes",
-    "danger priority"
+    "danger priority",
+    "personal plans",
+    "paid walks",
+    "family supper",
+    "rehearsal",
+    "personal accounts",
+    "privacy",
+    "freedom copies",
+    "32-bar score"
   ],
   "rendered": [
     {
       "id": "sistersHesa",
-      "rms": 0.0012297062963819898,
-      "peak": 0.01537142600864172
+      "rms": 0.0014006585837308438,
+      "peak": 0.01706455647945404
     },
     {
       "id": "sistersTavi",
-      "rms": 0.003507427705632329,
-      "peak": 0.010727182030677795
+      "rms": 0.003314813649935225,
+      "peak": 0.011067834682762623
     },
     {
       "id": "sistersWithheld",
-      "rms": 0.0010119476721202382,
-      "peak": 0.015383459627628326
+      "rms": 0.0010406978905491927,
+      "peak": 0.01442527025938034
     },
     {
       "id": "sistersDuet",
-      "rms": 0.0037862584335512676,
-      "peak": 0.020017266273498535
+      "rms": 0.004622618106529409,
+      "peak": 0.02876681461930275
     },
     {
       "id": "sistersHome",
-      "rms": 0.0037899877450005247,
-      "peak": 0.020254286006093025
+      "rms": 0.004394171165631333,
+      "peak": 0.01870967075228691
+    },
+    {
+      "id": "sistersHearth",
+      "rms": 0.0010942570865038392,
+      "peak": 0.013146739453077316
+    },
+    {
+      "id": "sistersRoad",
+      "rms": 0.0013816234285116186,
+      "peak": 0.01702146604657173
     }
   ]
 }
