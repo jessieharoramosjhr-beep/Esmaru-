@@ -172,7 +172,7 @@ function tcGround112(M, cx, cz, R, st, colAt) { const sun = M.sun; M.sun = null;
     const col = colAt(xa + st / 2, za + st / 2, (ha + hb + hc + hd) / 4, Math.max(Math.abs(ha - hc), Math.abs(hb - hd)) / st);
     M.quad([xa, ha, za], [xb, hb, za], [xb, hc, zb], [xa, hd, zb], col, 0); }
   /* the sea, out to the horizon */
-  const S0 = 1800, sy = SEA + .88; M.quad([cx - S0, sy, cz - S0], [cx + S0, sy, cz - S0], [cx + S0, sy, cz + S0], [cx - S0, sy, cz + S0], [.06, .27, .4], 0, [0, 1, 0]); M.sun = sun;
+  tcSea112(M, cx, cz, SEA + .88, [.06, .27, .4], 1800); M.sun = sun;
 }
 const tcHash112 = (a, b, c) => { let h = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(c | 0, 2147483647); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 const tcMix112 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
@@ -197,15 +197,26 @@ function tcSlab112(M, x0, z0, x1, z1, yb, floors, P_, R, detail) {
   /* ground floor: shop glass, a sign band, awnings */
   const sg = [[.72, .1, .1], [.1, .3, .6], [.15, .45, .25], [.85, .55, .1]][Math.floor(R() * 4)];
   for (const [ax, at, n, u0, u1] of [['x', z0 - .02, -1, x0, x1], ['x', z1 + .02, 1, x0, x1], ['z', x0 - .02, -1, z0, z1], ['z', x1 + .02, 1, z0, z1]]) {
-    M.panel(ax, at, n, u0 + .4, u1 - .4, yb + .3, yb + 3.1, M.refl([.14, .2, .24]), tcWin112(R()));
+    const SG = [.14, .2, .24], we = tcWin112(R()), rf = M.refl(SG), gAt = y => tcMix112(rf[0], rf[2], clamp((y - yb - .3) / 2.8, 0, 1));
+    M.panel(ax, at, n, u0 + .4, u1 - .4, yb + .3, yb + 3.1, rf, we);
+    /* the shopfront frame: a dark kick plate, a transom bar, mullions, and a door with a push bar */
+    const FR = [.2, .2, .21], fo = at + n * .025; M.panel(ax, fo, n, u0 + .4, u1 - .4, yb + .3, yb + .58, [.16, .16, .17]); M.panel(ax, fo, n, u0 + .4, u1 - .4, yb + 2.5, yb + 2.6, FR);
+    const nm = Math.max(2, Math.round((u1 - u0 - .8) / 1.9)), dw = (u1 - u0 - .8) / nm, door = Math.floor(R() * nm);
+    for (let k = 0; k <= nm; k++) { const u = u0 + .4 + k * dw; M.panel(ax, fo, n, u - .05, u + .05, yb + .3, yb + 3.1, FR); }
+    { const da = u0 + .4 + door * dw + .12, db = da + dw - .24; M.panel(ax, fo + n * .005, n, da, db, yb + .3, yb + 2.45, tcMix112(SG, [0, 0, 0], .35), we);
+      M.panel(ax, fo + n * .012, n, da + .15, db - .15, yb + 1.12, yb + 1.18, [.75, .76, .78]); M.panel(ax, fo + n * .012, n, (da + db) / 2 - .03, (da + db) / 2 + .03, yb + .3, yb + 2.45, FR); }
     M.panel(ax, at + n * .02, n, u0 + .3, u1 - .3, yb + 3.2, yb + 4.1, sg);
     M.panel(ax, at + n * .021, n, u0 + .3, u1 - .3, yb + 3.2, yb + 3.32, tcJit112(sg, .55));                              /* the sign's lower edge */
     if (detail) for (let u = u0 + 1.2; u < u1 - 2.4; u += 2.2 + R() * 2) if (R() < .5) M.panel(ax, at + n * .04, n, u, u + 1.6, yb + 3.4, yb + 3.9, [.97, .97, .95]);
     /* awnings over some shopfronts, striped, throwing a shadow on the glass */
     if (detail) for (let u = u0 + 1; u < u1 - 3; u += 3.4 + R() * 3) if (R() < .45) { const ac = [[.85, .2, .15], [.15, .45, .3], [.2, .3, .6], [.9, .7, .2]][Math.floor(R() * 4)], o = at + n * 1.3;
       for (let k = 0; k < 6; k++) { const ua = u + k * .4, ub = ua + .4, cc = k % 2 ? [.96, .95, .92] : ac;
-        if (ax === 'x') M.quad([ua, yb + 3.05, at], [ub, yb + 3.05, at], [ub, yb + 2.45, o], [ua, yb + 2.45, o], cc, 0); else M.quad([at, yb + 3.05, ua], [at, yb + 3.05, ub], [o, yb + 2.45, ub], [o, yb + 2.45, ua], cc, 0); }
-      M.panel(ax, at + n * .03, n, u, u + 2.4, yb + 1.9, yb + 3.05, M.shade([.14, .2, .24], .35)); } }
+        if (ax === 'x') M.quad([ua, yb + 3.05, at], [ub, yb + 3.05, at], [ub, yb + 2.45, o], [ua, yb + 2.45, o], cc, 0, [0, .9, n * .45]); else M.quad([at, yb + 3.05, ua], [at, yb + 3.05, ub], [o, yb + 2.45, ub], [o, yb + 2.45, ua], cc, 0, [n * .45, .9, 0]);
+        M.panel(ax, o, n, ua, ub, yb + 2.18, yb + 2.45, tcJit112(cc, .92)); }                                              /* the hanging valance */
+      for (const ue of [u, u + 2.4]) { const sd = ue === u ? -1 : 1, cc = tcJit112(ac, .8);                                   /* the side cheeks */
+        if (ax === 'x') M.tri([ue, yb + 3.05, at], [ue, yb + 2.45, o], [ue, yb + 2.18, o], cc, 0, [sd, 0, 0]); else M.tri([at, yb + 3.05, ue], [o, yb + 2.45, ue], [o, yb + 2.18, ue], cc, 0, [0, 0, sd]); }
+      /* its shadow on the glass: soft, darkest under the awning, fading into the glass */
+      const y0 = yb + 2.05, y1 = yb + 3.05, sb = gAt(y0), st = gAt(y1).map(c => c * .42); M.panel(ax, at + n * .03, n, u, u + 2.4, y0, y1, [sb, sb, st, st], we); } }
   for (let f = 0; f < floors; f++) { const y = yb + GF + f * FH;
     if (alongX) { for (const [zf, n] of [[z0, -1], [z1, 1]]) { const zo = zf + n * 1.1;
         M.box(x0 + .2, y - .05, Math.min(zf, zo), x1 - .2, y + .2, Math.max(zf, zo), P_.band, 0, false, true);                  /* the balcony slab: the light line, dark beneath */
@@ -311,7 +322,7 @@ function tcPalm112(M, x, z, R, h) { const g = tcH112(x, z); h = h || 7 + R() * 6
   const n = 16; for (let i = 0; i < n; i++) { const a = i / n * 6.2832 + R() * .2, L = 3.6 + R() * 1.2, up = (i % 2 ? .25 : .6), dx = Math.cos(a), dz = Math.sin(a), px = -dz * .45, pz = dx * .45;
     const m = [tx + dx * L * .55, ty + up, z + dz * L * .55], e = [tx + dx * L, ty - 1.1 - R() * .8, z + dz * L], c = [.23 + R() * .05, .42 + R() * .06, .18];
     M.tri([tx, ty, z], [m[0] + px, m[1], m[2] + pz], [m[0] - px, m[1], m[2] - pz], c, -1); M.tri([m[0] + px, m[1], m[2] + pz], e, [m[0] - px, m[1], m[2] - pz], tcJit112(c, .9), -1.4); } }
-function tcLamp112(M, x, z) { const g = tcH112(x, z); M.box(x - .08, g, z - .08, x + .08, g + 6, z + .08, [.3, .32, .34]); M.box(x - .08, g + 5.8, z - .08, x + 1.3, g + 5.95, z + .08, [.3, .32, .34]); M.box(x + .9, g + 5.6, z - .2, x + 1.4, g + 5.8, z + .2, [.95, .9, .7], 1); }
+function tcLamp112(M, x, z) { const g = tcH112(x, z); M.box(x - .08, g, z - .08, x + .08, g + 6, z + .08, [.3, .32, .34]); M.box(x - .08, g + 5.8, z - .08, x + 1.3, g + 5.95, z + .08, [.3, .32, .34]); M.box(x + .9, g + 5.6, z - .2, x + 1.4, g + 5.8, z + .2, [.95, .9, .7], 1); (M.lamps || (M.lamps = [])).push([x + 1.15, z]); }
 function tcCarStatic112(M, x, z, alongX, col) { const g = tcH112(x, z), L = 2.15, W = .9; const [a, b] = alongX ? [L, W] : [W, L];
   M.box(x - a, g + .35, z - b, x + a, g + 1.05, z + b, col); const ca = alongX ? a * .55 : a, cb = alongX ? b : b * .55; M.box(x - ca, g + 1.05, z - cb, x + ca, g + 1.6, z + cb, [.16, .2, .26]); M.box(x - ca + .05, g + 1.6, z - cb + .05, x + ca - .05, g + 1.65, z + cb - .05, col); }
 
@@ -466,7 +477,17 @@ function tcPastDyn112(M, v, t) { const cam = v.cam;
 }
 
 /* ---------- FAR FUTURE: open ocean ---------- */
-function tcFutureStatic112(M, cam) { const S0 = 2500, y = SEA + .2; M.quad([cam.x - S0, y, cam.z - S0], [cam.x + S0, y, cam.z - S0], [cam.x + S0, y, cam.z + S0], [cam.x - S0, y, cam.z + S0], [.04, .2, .34], 0, [0, 1, 0]); return {}; }
+function tcFutureStatic112(M, cam) { tcSea112(M, cam.x, cam.z, SEA + .2, [.04, .2, .34], 2500); return {}; }
+/* The sea as a grid near the eye and wide skirts beyond. Fog is worked out per vertex, so one huge quad took the fog colour
+   at all four far corners and the whole sea looked like sky. Cells grow with distance; a faint swell tints them. */
+function tcSea112(M, cx, cz, y, col, S0) {
+  const edges = []; for (let d = 0; d <= 560; d += d < 120 ? 20 : d < 300 ? 40 : 65) edges.push(d); const E = edges[edges.length - 1], ax = [...edges.slice(1).reverse().map(d => -d), ...edges];
+  const tint = (x, z) => { const w = .5 + .5 * Math.sin(x * .043 + z * .029) * Math.sin(z * .037 - x * .017); return [col[0] * (.92 + .12 * w), col[1] * (.93 + .12 * w), col[2] * (.94 + .1 * w)]; };
+  for (let i = 0; i < ax.length - 1; i++) for (let j = 0; j < ax.length - 1; j++) { const x0 = cx + ax[i], x1 = cx + ax[i + 1], z0 = cz + ax[j], z1 = cz + ax[j + 1];
+    if (Math.hypot((x0 + x1) / 2 - cx, (z0 + z1) / 2 - cz) > 15 && Math.max(tcH112((x0 + x1) / 2, (z0 + z1) / 2), tcH112(x0, z0), tcH112(x1, z1)) > y + 3) continue; /* well under land: skip */
+    M.quad([x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1], tint((x0 + x1) / 2, (z0 + z1) / 2), 0, [0, 1, 0]); }
+  for (const [a, b, c, d] of [[-S0, -S0, S0, -E], [-S0, E, S0, S0], [-S0, -E, -E, E], [E, -E, S0, E]]) M.quad([cx + a, y, cz + b], [cx + c, y, cz + b], [cx + c, y, cz + d], [cx + a, y, cz + d], col, 0, [0, 1, 0]);
+}
 function tcFutureSetup112(v, R) { const cam = v.cam, yaw = cam.yaw, fx = -Math.sin(yaw), fz = -Math.cos(yaw), sx = Math.cos(yaw), sz = -Math.sin(yaw), dol = [];
   for (let k = 0; k < 5; k++) dol.push({ x: cam.x + fx * (16 + k * 3) + sx * (-8 + k * 3.5), z: cam.z + fz * (16 + k * 3) + sz * (-8 + k * 3.5), ph: k * .7 + R(), dir: [sx, sz] });
   const birds = []; for (let k = 0; k < 5; k++) birds.push({ a: R() * 6.28, r: 15 + R() * 30, y: 2 + R() * 6, w: .2 + R() * .2 });
@@ -513,6 +534,13 @@ function tcBuild112(v) {
   else { tcFutureStatic112(M, cam); tcFutureSetup112(v, R); }
   const arr = new Float32Array(M.V); if (!TC112.sbuf) TC112.sbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TC112.sbuf); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
   v.n = arr.length / 10; TC112.verts = v.n; TC112.built++; v.built = true;
+  /* night: each street lamp throws a warm pool on the ground, drawn as added light (black at the rim adds nothing) */
+  v.pn = 0; if (v.era === 'now' && skyDay() < .4 && M.lamps) { const L = tcMB112(), RR = [0, 2.2, 4.6, 7.5], KK = [1, .62, .24, 0], SEG = 18;
+    for (const [lx, lz] of M.lamps) { if (Math.hypot(lx - cam.x, lz - cam.z) > 170) continue;
+      const pt = (r, a) => { const x = lx + Math.sin(a) * r, z = lz + Math.cos(a) * r; return [x, tcH112(x, z) + .12, z]; }, col = k => [1.25 * k, .82 * k, .42 * k];
+      for (let i = 0; i < 3; i++) for (let j = 0; j < SEG; j++) { const a0 = j / SEG * 6.2832, a1 = (j + 1) / SEG * 6.2832;
+        L.quad(pt(RR[i], a0), pt(RR[i], a1), pt(RR[i + 1], a1), pt(RR[i + 1], a0), [col(KK[i]), col(KK[i]), col(KK[i + 1]), col(KK[i + 1])], 0, [0, 1, 0]); } }
+    const pa = new Float32Array(L.V); if (!TC112.pbuf) TC112.pbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TC112.pbuf); gl.bufferData(gl.ARRAY_BUFFER, pa, gl.STATIC_DRAW); v.pn = pa.length / 10; }
 }
 function tcStop112() { const v = TC112.vis; if (!v) return; TC112.vis = null; tcOverlay112(0); tcAmbStop112(); if (v.c) v.c.armed = false; TC112.cool = performance.now() + 15000; }
 /* the clock of a vision: a white flash in, six seconds there, a flash out */
@@ -548,11 +576,14 @@ function tcRender112() {
   const dyn = new Float32Array(M.V); if (!TC112.dbuf) TC112.dbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TC112.dbuf); gl.bufferData(gl.ARRAY_BUFFER, dyn, gl.DYNAMIC_DRAW);
   const pr = hsProg(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aNor, pr.a.aCol, pr.a.aE);
   { const uw = gl.getUniformLocation(pr.p, 'uTmV'); if (uw) gl.uniform1f(uw, (performance.now() / 1000) % 1000); }
-  gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform3fv(pr.u.uSkyCol, sk.sc); gl.uniform1f(pr.u.uSkyLevel, sk.lvl); const nightK = 1 - clamp(skyDay(), 0, 1); gl.uniform1f(pr.u.uAmb, Math.max(.09 + S.bright * .34, v.era === 'now' ? .34 * nightK : .14 * nightK)); gl.uniform1f(pr.u.uSunF, 1);
+  gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform3fv(pr.u.uSkyCol, sk.sc); gl.uniform1f(pr.u.uSkyLevel, sk.lvl); const nightK = 1 - clamp(skyDay(), 0, 1); gl.uniform1f(pr.u.uAmb, Math.max(.09 + S.bright * .34, v.era === 'now' ? .28 * nightK : .14 * nightK)); gl.uniform1f(pr.u.uSunF, 1);
   gl.uniform1f(pr.u.uGlow, clamp(1 - skyDay() * 1.7, 0, 1)); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, tcLitTex112()); gl.uniform1i(pr.u.uLit, 6); gl.uniform1f(pr.u.uTm, (performance.now() / 1000) % 600); gl.activeTexture(gl.TEXTURE0);
   const rk = TC112.rk; TC112.rk = 0; setFogU(pr, far * (.45 + .3 * nightK), far * (1 + .5 * nightK), fogCol); TC112.rk = rk; gl.disable(gl.CULL_FACE);
   const draw = (buf, n) => { if (!n) return; gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 40, 0); gl.vertexAttribPointer(pr.a.aNor, 3, gl.FLOAT, false, 40, 12); gl.vertexAttribPointer(pr.a.aCol, 3, gl.FLOAT, false, 40, 24); gl.vertexAttribPointer(pr.a.aE, 1, gl.FLOAT, false, 40, 36); gl.drawArrays(gl.TRIANGLES, 0, n); };
-  draw(TC112.sbuf, v.n); draw(TC112.dbuf, dyn.length / 10); gl.enable(gl.CULL_FACE);
+  draw(TC112.sbuf, v.n); draw(TC112.dbuf, dyn.length / 10);
+  if (v.pn) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.uniform1f(pr.u.uAmb, 1); gl.uniform1f(pr.u.uSunF, 0); gl.uniform1f(pr.u.uGlow, 0);
+    TC112.rk = 0; setFogU(pr, 1e5, 2e5, [0, 0, 0]); TC112.rk = rk; draw(TC112.pbuf, v.pn); gl.depthMask(true); gl.disable(gl.BLEND); }
+  gl.enable(gl.CULL_FACE);
 }
 { const old = render; render = function () {
     const v = TC112.vis; if (v && v.show && v.built) { try { tcRender112(); return; } catch (e) { tcErr112('render', e); tcStop112(); } }
