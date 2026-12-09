@@ -174,7 +174,7 @@ const server = http.createServer((req, res) => {
       const structural=[];
       for(const id of Object.keys(HearthSistersMusic.titles))for(let bar=0;bar<32;bar++){
         const notes=HearthScore.compose(id,bar);
-        for(const n of notes)if(!Number.isFinite(n.volume)||!Number.isFinite(n.midi)||n.beat<0||n.beat>=4||n.length<=0||n.beat+n.length>4||n.gateBeats>n.length)structural.push(id+':'+bar);
+        for(const n of notes)if(!Number.isFinite(n.volume)||!Number.isFinite(n.midi)||n.beat<0||n.beat>=HearthScore.scenes[id].beats||n.length<=0||n.beat+n.length>HearthScore.scenes[id].beats||n.gateBeats>n.length)structural.push(id+':'+bar);
       }
       const base={running:true,dialogue:true,sistersScene:'sistersHome'};
       return {out, structural, danger:HearthScore.select({...base,danger:true}),dead:HearthScore.select({...base,dead:true}),

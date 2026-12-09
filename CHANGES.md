@@ -1,3 +1,9 @@
+## 1.12.8 · The song before the kitchen
+
+- Re-centred the sisters’ score on a small, childlike Keilan melody: five notes, repeated cells, a three-beat lilt and answering phrases.
+- Made the Castilian influence imposed and audible in captivity: rigid lute attacks against the native rhythm and a cadence that interrupts their ending. Later versions keep a memory of it or reshape it by choice.
+- Kept all seven story-linked arrangements and documented the difference between the fictional score and historical evidence.
+
 ## 1.12.7 · A Table of Their Own
 
 - Continued Hesa and Tavi’s story through their separate plans, a physical walk and supper with the Moss family, and a new tune they choose how to share.

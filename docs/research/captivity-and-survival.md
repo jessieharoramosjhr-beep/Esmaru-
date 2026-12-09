@@ -44,3 +44,11 @@ The two-coin walk, one coin per two observed work hours offered for payment, thr
 `hearth-sisters.js`: seven original arrangements, with distinct tempos, a 32-bar opening/development/bridge/return, lute/breath counterpoint and restrained support. Captivity keeps interrupted phrases and silence, rather than a labour pulse. The two new themes accompany the family table and the newly chosen tune. No recordings of real survivors or sacred/ceremonial performances are sampled.
 
 `055p-controller-resume.js`: independent technical fix for the installed Home Screen app. Foreground/BFCache restoration and trusted taps clear a stale input suspension and synchronously poll the controller. Held controls must return to neutral. The fix is for browser lifecycle behaviour; it does not identify an iPhone model from screen size.
+
+## Musical direction refined with Jessie (1.12.8)
+
+The core is now a **childlike Keilan tune with forced Castilian influences**, as Jessie requested: five notes within a fifth, repeated short–short–long cells, a three-beat lilt and small question/answer phrases. It follows the **existing game's** Keilan 3/4, D-finalis wind/wood palette; this is fictional cultural continuity, not historical ethnomusicology. The adults remember a childhood tune; there are no recordings of children.
+
+In captivity, an exact four-pulse lute pattern presses across their three beats and supplies a C-sharp leading-tone cadence outside the native five-note cell. It interrupts their ending. The arrangement does not present this as a freely chosen equal fusion. Individual themes carry traces of the learned accompaniment; at the family fire it becomes an echo, and the newly chosen verse reshapes it to their lilt. Freedom does not erase the remembered influence.
+
+The rhythm conflict and cadence are expressive inventions. They are **not** evidence that Castilians historically used this exact rhythm to coerce Canary islanders or that a documented Keilan nursery song survives. Medieval Iberian lute evidence supports the general timbral choice only. No Renaissance/baroque piece or later Cape Coast repertoire is passed off as music from 1449.

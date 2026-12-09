@@ -119,8 +119,8 @@
       ? '“That tune belongs to Tavi too. Know us a little before you ask for it.”'
       : '“You have heard me speak. Let that be enough today.”');
     return scene(e, 'half-' + id, e.v.name + ' · The Other Half', id === 'hesa'
-      ? '“Tavi says I remember the tune wrong. I remember singing it so she would stop crying.”\n\n(She taps a low, steady phrase.)\n\n“Two steps out. One step home. Then she would answer.”'
-      : '“Hesa always finishes on the low note. I was supposed to answer from the other side of the room.”\n\n(She tries a higher phrase, lets it rise, and leaves the last note hanging.)\n\n“I cannot remember what came after. I want to hear it where we first sang it.”', [
+      ? '“Tavi says I remember the tune wrong. I remember singing it so she would stop crying.”\n\n(She taps a low, steady phrase.)\n\n“Two steps out. One step home. Then she would answer.”\n\n(The second time she puts a stiff little ending on it.)\n\n“That was the kitchen on Lanzarote. They said our way was wrong. I still put it in without meaning to.”'
+      : '“Hesa always finishes on the low note. I was supposed to answer from the other side of the room.”\n\n(She tries a higher phrase, lets it rise, and leaves the last note hanging.)\n\n“The Castilian words never fitted. We had to fit the tune to them instead. Now I hear their ending before I hear ours.”\n\n“I want to hear it where we first sang it.”', [
       { id: 'keep', text: id === 'hesa' ? 'Listen to Hesa’s call; leave room for Tavi.' : 'Listen to Tavi’s answer; let her choose the ending.', run: () => {
         if (!free()) return;
         if (!q[field]) { q[field] = true; bond(e, 2); event('The Other Half: heard ' + (id === 'hesa' ? 'Hesa’s call.' : 'Tavi’s unfinished answer.')); }
@@ -138,7 +138,7 @@
     if (!near(h, t) || !near(P, h) || !near(P, t)) return reply(e, 'song', '“Both of us, awake and together. Find my sister nearby, then ask again.”');
     return scene(e, 'song', 'Hesa and Tavi · The Other Half', q.song
       ? 'Hesa begins the low phrase. Tavi comes in where the silence used to be. This time neither has to wait for the other to remember.'
-      : 'Hesa starts. Tavi answers too soon, and they both stop.\n\n“You always did that,” Hesa says.\n\n“You always went too slowly.”\n\nThey try again. Hesa leaves a space. Tavi fills it, then finds the last note. For a moment they are laughing too hard to finish.', [
+      : 'Hesa starts. Tavi answers too soon, and they both stop.\n\n“You always did that,” Hesa says.\n\n“You always went too slowly.”\n\nThey try again. Tavi begins the neat kitchen ending, stops, and shakes her head. Hesa leaves a space. Tavi fills it with the small answer she remembers. For a moment they are laughing too hard to finish.', [
       { id: 'listen', text: 'Stay and listen. Let the song belong to them.', run: () => {
         if (!free() || !near(h, t) || !near(P, h) || !near(P, t)) return;
         const first = !q.song; q.song = true;
