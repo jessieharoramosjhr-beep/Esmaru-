@@ -52,3 +52,10 @@ The core is now a **childlike Keilan tune with forced Castilian influences**, as
 In captivity, an exact four-pulse lute pattern presses across their three beats and supplies a C-sharp leading-tone cadence outside the native five-note cell. It interrupts their ending. The arrangement does not present this as a freely chosen equal fusion. Individual themes carry traces of the learned accompaniment; at the family fire it becomes an echo, and the newly chosen verse reshapes it to their lilt. Freedom does not erase the remembered influence.
 
 The rhythm conflict and cadence are expressive inventions. They are **not** evidence that Castilians historically used this exact rhythm to coerce Canary islanders or that a documented Keilan nursery song survives. Medieval Iberian lute evidence supports the general timbral choice only. No Renaissance/baroque piece or later Cape Coast repertoire is passed off as music from 1449.
+
+
+## Performed score and evidence boundary (1.12.10)
+
+The seven themes now have complete 48-bar forms and mastered chamber performances, with phrase breathing, restrained bowed counterlines and an original longer reaching variation. The five-note childlike cell and its imposed accompaniment remain the musical argument; the captivity ending stays withheld. The home and road pieces make room for choice without pretending that remembered learning disappears. This expressive design is not a clinical model of how survivors should sound or recover.
+
+The lute remains a modeled historical color, not a documented coercion technique. A second Met review, Rebecca Arkenberg's [Music in the Renaissance](https://www.metmuseum.org/essays/music-in-the-renaissance), provides broad fifteenth-century context; its later viols, consorts, madrigals and printing are outside the evidence used for the 1449 setting. Full performance and composition notes: [Two Voices](../../game/audio/music/sisters/RESEARCH-AND-CREDITS.md).

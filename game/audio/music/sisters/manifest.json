@@ -1,0 +1,245 @@
+{
+  "title": "Two Voices",
+  "revision": "1.12.10",
+  "method": "Original score, modeled instruments, phrase rubato, chamber reflections, two-pass loudness mastering",
+  "tracks": {
+    "sistersHesa": {
+      "id": "sistersHesa",
+      "title": "Hesa · A Name in the Book",
+      "seconds": 124.71,
+      "revision": "1.12.10",
+      "bars": 48,
+      "tempo": 72,
+      "sections": [
+        "A name remembered",
+        "The learned measure",
+        "An empty answer",
+        "Speaking again",
+        "The whole name",
+        "One voice remains"
+      ],
+      "peak": 0.06460709124803543,
+      "rms": 0.014883920723276892,
+      "maxDelta": 0.010234418325126171,
+      "tailPeak": 0,
+      "file": "audio/music/sisters/sistersHesa.m4a",
+      "bytes": 1873275,
+      "sha256": "d5fac037e1e60bb4a968367e33c891936b37fc5b1d838716018cbf7d0b869414",
+      "encoding": {
+        "codec": "AAC-LC",
+        "sampleRate": 32000,
+        "channels": 2,
+        "bitRate": 128000
+      },
+      "master": {
+        "integratedLUFS": -20.01,
+        "truePeakDBTP": -9.51,
+        "loudnessRangeLU": 6.8
+      }
+    },
+    "sistersTavi": {
+      "id": "sistersTavi",
+      "title": "Tavi · The Note She Kept",
+      "seconds": 115.307,
+      "revision": "1.12.10",
+      "bars": 48,
+      "tempo": 78,
+      "sections": [
+        "A small answer",
+        "Too soon",
+        "The missing ending",
+        "Trying again",
+        "A brighter register",
+        "Still unfinished"
+      ],
+      "peak": 0.06955328583717346,
+      "rms": 0.010843556420771614,
+      "maxDelta": 0.011966810561716557,
+      "tailPeak": 0,
+      "file": "audio/music/sisters/sistersTavi.m4a",
+      "bytes": 1653444,
+      "sha256": "9bd363447491dbc74ba459353e2927988b125160758bae235d6e73ed7276e261",
+      "encoding": {
+        "codec": "AAC-LC",
+        "sampleRate": 32000,
+        "channels": 2,
+        "bitRate": 128000
+      },
+      "master": {
+        "integratedLUFS": -20.02,
+        "truePeakDBTP": -7.64,
+        "loudnessRangeLU": 7.7
+      }
+    },
+    "sistersWithheld": {
+      "id": "sistersWithheld",
+      "title": "Behind the Kitchen Door",
+      "seconds": 131.902,
+      "revision": "1.12.10",
+      "bars": 48,
+      "tempo": 68,
+      "sections": [
+        "Behind the door",
+        "The imposed measure",
+        "Waiting",
+        "A little remembered",
+        "The measure returns",
+        "An ending withheld"
+      ],
+      "peak": 0.047047436237335205,
+      "rms": 0.01083684173138183,
+      "maxDelta": 0.014352457015775144,
+      "tailPeak": 0,
+      "file": "audio/music/sisters/sistersWithheld.m4a",
+      "bytes": 1911837,
+      "sha256": "3114a01110d86521b18309b7175be61bb67f7518225ae81aacc8e65458308ccf",
+      "encoding": {
+        "codec": "AAC-LC",
+        "sampleRate": 32000,
+        "channels": 2,
+        "bitRate": 128000
+      },
+      "master": {
+        "integratedLUFS": -22.01,
+        "truePeakDBTP": -13.31,
+        "loudnessRangeLU": 11
+      }
+    },
+    "sistersDuet": {
+      "id": "sistersDuet",
+      "title": "The Other Half",
+      "seconds": 118.276,
+      "revision": "1.12.10",
+      "bars": 48,
+      "tempo": 76,
+      "sections": [
+        "Calling across",
+        "Answering",
+        "Apart",
+        "Reaching",
+        "The other half",
+        "Together, quietly"
+      ],
+      "peak": 0.10217907279729843,
+      "rms": 0.017572760875559583,
+      "maxDelta": 0.01115086895879358,
+      "tailPeak": 0,
+      "file": "audio/music/sisters/sistersDuet.m4a",
+      "bytes": 1775773,
+      "sha256": "babefe7ec442b16c05889638396d68841c9dd44d8114713d88dda28ebb38034e",
+      "encoding": {
+        "codec": "AAC-LC",
+        "sampleRate": 32000,
+        "channels": 2,
+        "bitRate": 128000
+      },
+      "master": {
+        "integratedLUFS": -20.02,
+        "truePeakDBTP": -7.87,
+        "loudnessRangeLU": 11.6
+      }
+    },
+    "sistersHome": {
+      "id": "sistersHome",
+      "title": "Two Bowls, Two Voices",
+      "seconds": 118.276,
+      "revision": "1.12.10",
+      "bars": 48,
+      "tempo": 76,
+      "sections": [
+        "Two bowls",
+        "Recognition",
+        "Memory at the table",
+        "Room for both",
+        "Arrival",
+        "Their own ending"
+      ],
+      "peak": 0.10825978219509125,
+      "rms": 0.018091417634185602,
+      "maxDelta": 0.011456233798526227,
+      "tailPeak": 0,
+      "file": "audio/music/sisters/sistersHome.m4a",
+      "bytes": 1799307,
+      "sha256": "c91e60043e51c61160e27ff8d3a1aad4876e630f1932c2031eb53de0f856ea24",
+      "encoding": {
+        "codec": "AAC-LC",
+        "sampleRate": 32000,
+        "channels": 2,
+        "bitRate": 128000
+      },
+      "master": {
+        "integratedLUFS": -20.01,
+        "truePeakDBTP": -7.45,
+        "loudnessRangeLU": 11.6
+      }
+    },
+    "sistersHearth": {
+      "id": "sistersHearth",
+      "title": "A Table of Their Own",
+      "seconds": 128.203,
+      "revision": "1.12.10",
+      "bars": 48,
+      "tempo": 70,
+      "sections": [
+        "A quiet table",
+        "Small work",
+        "A remembered cadence",
+        "Listening",
+        "A place for both",
+        "The fire settles"
+      ],
+      "peak": 0.07729639858007431,
+      "rms": 0.01185485036093083,
+      "maxDelta": 0.008028542622923851,
+      "tailPeak": 0,
+      "file": "audio/music/sisters/sistersHearth.m4a",
+      "bytes": 1792740,
+      "sha256": "c7676fafd3ab414dadd491fb879c465977733d041c6214b21b5a717897735cb2",
+      "encoding": {
+        "codec": "AAC-LC",
+        "sampleRate": 32000,
+        "channels": 2,
+        "bitRate": 128000
+      },
+      "master": {
+        "integratedLUFS": -22.02,
+        "truePeakDBTP": -9.6,
+        "loudnessRangeLU": 11.5
+      }
+    },
+    "sistersRoad": {
+      "id": "sistersRoad",
+      "title": "The Tune We Choose",
+      "seconds": 107.246,
+      "revision": "1.12.10",
+      "bars": 48,
+      "tempo": 84,
+      "sections": [
+        "First steps",
+        "A remembered verse",
+        "Looking back",
+        "A chosen pulse",
+        "Walking together",
+        "Another morning"
+      ],
+      "peak": 0.10913178324699402,
+      "rms": 0.01784402062751173,
+      "maxDelta": 0.019315076060593128,
+      "tailPeak": 0,
+      "file": "audio/music/sisters/sistersRoad.m4a",
+      "bytes": 1648900,
+      "sha256": "594290d6ab46513acf22be28ea4c7b0c90b860915f4ef41003f283129de46306",
+      "encoding": {
+        "codec": "AAC-LC",
+        "sampleRate": 32000,
+        "channels": 2,
+        "bitRate": 128000
+      },
+      "master": {
+        "integratedLUFS": -20,
+        "truePeakDBTP": -7.75,
+        "loudnessRangeLU": 11.6
+      }
+    }
+  }
+}

@@ -77,8 +77,9 @@ const server = http.createServer((req, res) => {
     assert.deepEqual(await G(`({h:friendOf(${h}),t:friendOf(${t}),social:P.social})`),before);
     console.log('PASS Tavi: two parts, reunion and proximity gates; no repeat friendship/social rewards');
     await G(`HH.sistersStory.personal(${t})`); await page.waitForTimeout(600);
+    await page.waitForFunction(() => HearthSoundtrack.status.recorded?.playing, null, {timeout:30000});
     const music = await page.evaluate(() => HearthSoundtrack.status);
-    assert.equal(music.scene,'sistersTavi'); assert(music.enabled); assert.equal(music.recorded.playing,false);
+    assert.equal(music.scene,'sistersTavi'); assert(music.enabled); assert.equal(music.recorded.track,'two-voices-sistersTavi'); assert(music.recorded.decodedBytes>0 && music.recorded.decodedBytes<50000000);
     await choose('later');
     await G(`storyJournal69()`); assert.equal(await page.locator('[data-sisters-story]').count(),1);
     await page.locator('[data-sisters-story]').click(); assert.match(await page.locator('#screen').innerText(), /3\/3|3 \/ 3/);
@@ -172,7 +173,7 @@ const server = http.createServer((req, res) => {
         out.push({id,rms:Math.sqrt(sum/data.length),peak}); engine.dispose();
       }
       const structural=[];
-      for(const id of Object.keys(HearthSistersMusic.titles))for(let bar=0;bar<32;bar++){
+      for(const id of Object.keys(HearthSistersMusic.titles))for(let bar=0;bar<HearthSistersMusic.bars;bar++){
         const notes=HearthScore.compose(id,bar);
         for(const n of notes)if(!Number.isFinite(n.volume)||!Number.isFinite(n.midi)||n.beat<0||n.beat>=HearthScore.scenes[id].beats||n.length<=0||n.beat+n.length>HearthScore.scenes[id].beats||n.gateBeats>n.length)structural.push(id+':'+bar);
       }
@@ -195,12 +196,13 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('#culture').inputValue(),'sisters');
     assert.equal(await page.locator('[data-scene]').count(),7);
     await page.locator('[data-scene="sistersHome"]').click(); await page.waitForTimeout(700);
-    assert.equal(await page.evaluate(()=>engine.status.scene),'sistersHome');
-    assert(await page.evaluate(()=>engine.status.enabled));
+    assert.equal(await page.evaluate(()=>scene),'sistersHome');
+    assert.match(await page.locator('#performance').getAttribute('src'), /sistersHome.m4a$/);
+    assert(await page.evaluate(()=>!audio.paused && audio.duration>100));
     await page.locator('#stop').click(); await page.waitForTimeout(500);
-    assert.equal(await page.evaluate(()=>engine.status.enabled),false);
+    assert(await page.evaluate(()=>audio.paused));
     if(process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true}); await page.screenshot({path:path.join(process.env.SHOTS,'sisters-music.png'),fullPage:true});}
     console.log('PASS listening collection: seven playable themes and Stop control');
-    fs.writeFileSync(path.resolve(__dirname,'../validation/sisters-story.json'),JSON.stringify({mode,checks:['testimony','correction','daily limits','song prerequisites','repeat limits','journal','save/load','captivity','crew reactions','live score','rendered themes','danger priority','personal plans','paid walks','family supper','rehearsal','personal accounts','privacy','freedom copies','32-bar score'],rendered:rendered.out},null,2)+'\n');
+    fs.writeFileSync(path.resolve(__dirname,'../validation/sisters-story.json'),JSON.stringify({mode,checks:['testimony','correction','daily limits','song prerequisites','repeat limits','journal','save/load','captivity','crew reactions','live score','rendered themes','danger priority','personal plans','paid walks','family supper','rehearsal','personal accounts','privacy','freedom copies','48-bar score'],rendered:rendered.out},null,2)+'\n');
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

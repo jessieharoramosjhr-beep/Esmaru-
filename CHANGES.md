@@ -1,3 +1,11 @@
+# 1.12.10 — Two Voices: the sisters' performed score
+
+- **Seven complete pieces.** Kept the small Keilan childhood tune and developed each theme into six eight-bar chapters, including a new reaching variation, quiet middle, fuller return and coda. Hesa and Tavi keep distinct voices; the captivity ending is withheld, the shared ending is earned, and the road theme reshapes the learned lute into their own pulse.
+- **More expressive sound.** Soft breath attacks, warm struck wood, delayed vibrato and restrained bowed counterlines. Finished performances add phrase breathing, a close chamber and measured mastering, with quieter captivity and hearth pieces. All music is original modeled sound; historical notes distinguish period inspiration from invented Keilan repertoire and narrative musical coercion.
+- **Listen to Two Voices.** The sisters' collection has all seven audio editions, an album sequence, seeking, volume and downloads. In the game, recordings use the existing music controls and one-track phone decode; the expressive live score remains available when a file cannot load. Audio caches on use.
+- **Claude's 1.12.9 update is included:** graphics recovery, reduced house memory and Report a bug are preserved.
+- **Installed copies update:** the cache name is `esmaru-v1.12.10-202612090351`.
+
 # 1.12.9 — When the phone runs short, and a way to tell us (build `esmaru-1.12.9-202612090306`)
 
 - **The blue screen after a killing on iPhone.** When an iPhone runs short of memory, Safari can take the 3D graphics away from the page. The game never rebuilt them, so the world disappeared behind the canvas's sky-blue backing colour while the text stayed, and the next heavy step (opening the Build Book) crashed the page back to the title. Now, the moment the graphics are lost, the game saves and reopens the same world by itself, tells you it did, and on a phone steps the graphics quality down one notch so it does not keep happening.

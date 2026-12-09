@@ -148,3 +148,18 @@ Validation: `CHROMIUM_PATH=/usr/bin/chromium node tests/sisters-story.cjs` check
 ## Research-led continuation (1.12.7)
 
 See [Captivity, survival and the sisters](captivity-and-survival.md) for the source review, dating limits, survivor interviews, psychological background, new chapter and mechanics. The seven arrangements now have 32-bar arcs; the earlier five are retained and developed.
+
+
+## Two Voices: performed chamber edition (1.12.10)
+
+This supersedes the music descriptions above. The core remains the 1.12.8 five-note Keilan childhood tune, with Hesa's modeled breath call and Tavi's struck-wood answer. Seven distinct 48-bar pieces develop it through opening, development, reduced middle, a newly composed reaching variation, fuller return and coda. Low bowed counterlines, open fifths, individual envelopes, delayed vibrato, phrase-end breathing and a final slowing provide scale without changing the children's tune into a heroic anthem.
+
+The captivity cue stays sparse and denies the native ending; Tavi's solo remains unfinished. The shared pieces approach and separate before returning together. At the hearth there are whole bars for listening. On the road the learned lute is reshaped to a chosen three-beat step. The raised cadence is remembered after freedom, not magically removed.
+
+Seven rendered, mastered AAC editions now route through the game's existing recorded player, using the shared volume, ducking, danger priority, hidden and mute controls. Only the chosen file downloads; the existing phone path retains one 24 kHz mono decode. Missing audio falls back to the same score with the new modeled voices. Album performances use phrase rubato; the live fallback uses the stable game bar clock. No save format or story progression changes.
+
+The listening page now offers the finished performances, a seven-piece sequence, native seeking, volume and individual downloads. Production details, measured loudness, file hashes and sources live in `game/audio/music/sisters/`. See [the composition and historical notes](../../game/audio/music/sisters/RESEARCH-AND-CREDITS.md).
+
+The additional review of Rebecca Arkenberg's [Music in the Renaissance](https://www.metmuseum.org/essays/music-in-the-renaissance) supports only broad period context for independent melodic lines. Later consorts, viol development and printed music in that essay are not treated as evidence for 1449. These are original modern dramatic compositions with period-informed timbres; neither the fictional Keilan melody nor the imposed four-against-three lute rhythm is passed off as documented history. No external recordings or new sample licences.
+
+Rebuild performances: `node tools/music/render-sisters.cjs`; build the game afterwards. Validation: `node tests/sisters-music.cjs`, `node tests/sisters-performances.cjs`, and the real story fixture in both First Light and The Dark Path.
