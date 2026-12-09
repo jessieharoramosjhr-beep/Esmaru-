@@ -53,6 +53,8 @@ function tideSheet1125(drawM) { const H = TIDE1125; if (!H.tidal) return; const 
   /* the shore's food is under water when the tide is in */
   if (typeof findGather119 === 'function') { const old = findGather119; findGather119 = function () { const g = old.apply(this, arguments); try { if (g && /^sea:/.test(String(g.id || '')) && tideSurf1125() > SEA + .55) { if (!T.toldPools || performance.now() - T.toldPools > 20000) { T.toldPools = performance.now(); toast('tide1125', 'The tide is in. The rocks and pools are under the sea until it goes out again.', 3800); } return null; } } catch (_) {} return g; }; }
   const label = p => (p && p.t && p.t.label) || 'things';
+  /* v1.12.11: the ships' dock (011 buildDock72, built for the arrivals at sea level) is the town's, not yours */
+  const onDock = (x, z) => { try { const S = campaignOn70() && society72(), D = S && S.dock72; if (!D) return false; const dx = x - D.x, dz = z - D.z, k = dx * D.dx + dz * D.dz, sd = -dx * D.dz + dz * D.dx; return k >= -1 && k <= D.len + 1 && Math.abs(sd) <= 2; } catch (_) { return false; } };
   const skip = p => !p || !p.t || p.t.cat === 'Hidden' || p.tid === 'body' || p.lot || p.t.fixed || p.tid === 'hall';
   function placedWarn(p) { try { if (!T.ready || skip(p) || !running || demo94IsSandbox()) return; if (p.y > tideHigh1125() + .05 || !tidal(p.cx, p.cz)) return; if (Math.hypot(p.cx - P.x, p.cz - P.z) > 14) return;
       toast('tide1125', 'Below the high-water line. A big tide will reach this ' + label(p).toLowerCase() + ' and the sea will take it.', 5500); } catch (_) {} }
@@ -65,6 +67,8 @@ function tideSheet1125(drawM) { const H = TIDE1125; if (!H.tidal) return; const 
       else { T.wet.delete(k); if (rising && s > p.y - .35 && Math.hypot(p.cx - P.x, p.cz - P.z) < 60 && T.warned.get(k) !== dayCount) { T.warned.set(k, dayCount); toast('tide1125', 'The tide is coming in. Your ' + label(p).toLowerCase() + ' is below the high-water line.', 5000); } } }
     /* blocks you placed on the tidal ground */
     try { let n = 0; for (const [i, b] of edits) { if (!b || b === WATER || (typeof NATURAL !== 'undefined' && NATURAL.has(b))) continue; const y = Math.floor(i / (SX * SZ)); if (y > SEA + 1) continue; const x = i % SX, z = Math.floor(i / SX) % SZ; if (!tidal(x, z) || get(x, y, z) !== b) continue;
+        /* v1.12.11: only what you put down yourself. The tide took the game's own dock ("The tide took 7 blocks" in the heir's first minutes): the ships' dock, roads and buildings on a lot stay */
+        if ((typeof roadG !== 'undefined' && roadG[x + z * SX]) || (typeof lotAt !== 'undefined' && lotAt[x + z * SX]) || onDock(x, z)) continue;
         const k = 'b' + i; if (s > y + .12) { const w = (T.wet.get(k) || 0) + dtH; T.wet.set(k, w); if (w >= .5 && n < 24) { T.wet.delete(k); setBlock(x, y, z, AIR); n++; } } else T.wet.delete(k); } if (n) took.push(n + ' block' + (n > 1 ? 's' : '')); } catch (_) {}
     if (took.length) { const near = true; T.took.push({ day: dayCount, what: took.slice(0, 6) }); if (T.took.length > 20) T.took.shift();
       try { toast('tide1125', 'The tide took ' + (took.length > 3 ? took.slice(0, 3).join(', ') + ' and more' : took.join(', ').replace(/, ([^,]*)$/, ' and $1')) + '.', 6500); } catch (_) {} try { sfx.splash && sfx.splash(); } catch (_) {} try { saveGame(false); } catch (_) {} }
