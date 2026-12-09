@@ -534,8 +534,8 @@ function tcBuild112(v) {
   else { tcFutureStatic112(M, cam); tcFutureSetup112(v, R); }
   const arr = new Float32Array(M.V); if (!TC112.sbuf) TC112.sbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TC112.sbuf); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
   v.n = arr.length / 10; TC112.verts = v.n; TC112.built++; v.built = true;
-  /* night: each street lamp throws a warm pool on the ground, drawn as added light (black at the rim adds nothing) */
-  v.pn = 0; if (v.era === 'now' && skyDay() < .4 && M.lamps) { const L = tcMB112(), RR = [0, 2.2, 4.6, 7.5], KK = [1, .62, .24, 0], SEG = 18;
+  /* each street lamp throws (at night; faded in with the dark when drawn) a warm pool on the ground, drawn as added light (black at the rim adds nothing) */
+  v.pn = 0; if (v.era === 'now' && M.lamps) { const L = tcMB112(), RR = [0, 2.2, 4.6, 7.5], KK = [1, .62, .24, 0], SEG = 18;
     for (const [lx, lz] of M.lamps) { if (Math.hypot(lx - cam.x, lz - cam.z) > 170) continue;
       const pt = (r, a) => { const x = lx + Math.sin(a) * r, z = lz + Math.cos(a) * r; return [x, tcH112(x, z) + .12, z]; }, col = k => [1.25 * k, .82 * k, .42 * k];
       for (let i = 0; i < 3; i++) for (let j = 0; j < SEG; j++) { const a0 = j / SEG * 6.2832, a1 = (j + 1) / SEG * 6.2832;
@@ -581,7 +581,7 @@ function tcRender112() {
   const rk = TC112.rk; TC112.rk = 0; setFogU(pr, far * (.45 + .3 * nightK), far * (1 + .5 * nightK), fogCol); TC112.rk = rk; gl.disable(gl.CULL_FACE);
   const draw = (buf, n) => { if (!n) return; gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 40, 0); gl.vertexAttribPointer(pr.a.aNor, 3, gl.FLOAT, false, 40, 12); gl.vertexAttribPointer(pr.a.aCol, 3, gl.FLOAT, false, 40, 24); gl.vertexAttribPointer(pr.a.aE, 1, gl.FLOAT, false, 40, 36); gl.drawArrays(gl.TRIANGLES, 0, n); };
   draw(TC112.sbuf, v.n); draw(TC112.dbuf, dyn.length / 10);
-  if (v.pn) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.uniform1f(pr.u.uAmb, 1); gl.uniform1f(pr.u.uSunF, 0); gl.uniform1f(pr.u.uGlow, 0);
+  if (v.pn && nightK > .03) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.uniform1f(pr.u.uAmb, nightK); gl.uniform1f(pr.u.uSunF, 0); gl.uniform1f(pr.u.uGlow, 0);
     TC112.rk = 0; setFogU(pr, 1e5, 2e5, [0, 0, 0]); TC112.rk = rk; draw(TC112.pbuf, v.pn); gl.depthMask(true); gl.disable(gl.BLEND); }
   gl.enable(gl.CULL_FACE);
 }
