@@ -408,7 +408,7 @@ function tcCityStatic112(M) {
   const G = 24, U = new Uint8Array(SX * SZ), S0 = SEED | 0, sites = [];
   const rng = (a, b, k) => { let sd = (tcHash112(a, b, S0 + k) * 4294967296) >>> 0 || 7; return () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; }; };
   const mark = (x0, z0, x1, z1) => { for (let z = Math.max(0, Math.floor(z0)); z < Math.min(SZ, Math.ceil(z1)); z++) for (let x = Math.max(0, Math.floor(x0)); x < Math.min(SX, Math.ceil(x1)); x++) U[x + z * SX] = 1; };
-  const mouths = TC112.caves.filter(c => !c.closed).map(c => ({ x: c.mx - c.dx * 1.2, z: c.mz - c.dz * 1.2, yaw: c.yaw }));
+  const mouths = TC112.caves.filter(c => !c.closed).map(c => { const kc = (c.kF || 0) - 1.2; return { x: c.mx + c.dx * kc, z: c.mz + c.dz * kc, yaw: c.yaw }; });
   const nearMouth = (x, z, r) => mouths.some(m => Math.hypot(x - m.x, z - m.z) < r);
   const roadAt = (x, z) => { const mx = ((x % G) + G) % G, mz = ((z % G) + G) % G; return mx < 6 || mz < 6; };
   const nearSea = (x, z) => { for (const [dx, dz] of [[8, 0], [-8, 0], [0, 8], [0, -8], [16, 0], [-16, 0], [0, 16], [0, -16]]) if (tcH112(x + dx, z + dz) < SEA + .9) return true; return false; };
@@ -706,7 +706,7 @@ function tcCrowd112(v, t, sk, amb, fn, ff, fc, nightK) { if (S.people === false 
 function tcStart112(c, era) {
   if (TC112.vis) return false; if (!era && TC112.next) { era = TC112.next; TC112.next = null; } era = era || ['now', 'past', 'future'][Math.floor(Math.random() * 3)];
   /* you stand where you stood, at the mouth of the cave, looking out: only the time is different */
-  const x = c.mx - c.dx * 1.2, z = c.mz - c.dz * 1.2, yaw = c.yaw;
+  const kc = (c.kF || 0) - 1.2, x = c.mx + c.dx * kc, z = c.mz + c.dz * kc, yaw = c.yaw;
   const v = TC112.vis = { c, era, t0: performance.now(), px: P.x, py: P.y, pz: P.z, show: false, built: false, cam: { x, z, yaw, y: 0 }, seed: (Math.random() * 1e9) | 0, n: 0, hold: !!TC112.holdNext }; TC112.holdNext = false;
   P.yaw = yaw; P.pitch = era === 'future' ? -.05 : era === 'now' ? -.02 : -.12; v.vy = P.yaw; v.vp = P.pitch; try { tcMist112(0); } catch (_) {}
   TC112.seen++; TC112.eras[era] = (TC112.eras[era] || 0) + 1; tcHum112(1, .12);
@@ -773,6 +773,7 @@ function tcRender112() {
   const nightK = 1 - clamp(skyDay(), 0, 1), amb = Math.max(.09 + S.bright * .34, v.era === 'now' ? .28 * nightK : .14 * nightK), fn = far * (.45 + .3 * nightK), ff = far * (1 + .5 * nightK);
   /* the island itself: its ground, grass, trees, from the emptied copy */
   const vis = tcLand112(v, sk, .09 + S.bright * .34, fn, ff, fogCol, far);
+  if (v.era !== 'future') try { scDraw112(sk, .09 + S.bright * .34, fn, ff, fogCol, true); } catch (e) { tcErr112('seadraw', e); }
   /* what this time adds: the still part once, the moving part every frame */
   const M = tcLight112(tcMB112()); if (v.era === 'now') tcNowDyn112(M, v, t); else if (v.era === 'past') tcPastDyn112(M, v, t); else tcFutureDyn112(M, v, t);
   const dyn = new Float32Array(M.V); if (!TC112.dbuf) TC112.dbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TC112.dbuf); gl.bufferData(gl.ARRAY_BUFFER, dyn, gl.DYNAMIC_DRAW);
@@ -814,7 +815,7 @@ function tcCheck112() {
 function tcDress112() {
   const M = tcMB112(); let sd = ((SEED | 0) ^ 0x5eed112) >>> 0; const R = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; };
   const pal = [[.36, .37, .4], [.31, .32, .35], [.4, .4, .42], [.34, .34, .36], [.29, .3, .33], [.38, .37, .38]], moss = [.26, .34, .18];
-  for (const c of TC112.caves) { if (c.closed) continue;
+  for (const c of TC112.caves) { if (c.closed || c.sea) continue;
     const at = (k, s, y) => c.dx ? [c.mx + c.dx * k, y, c.mz + s] : [c.mx + s, y, c.mz + c.dz * k];
     const ceil = k => { const [a, b] = tcCell112(c.x, c.z, c.d, Math.max(0, Math.round(k)), 0); return world[IDX(a, c.g + 4, b)] === AIR ? c.g + 5 : c.g + 4; };
     const half = k => c.wide && k >= c.len - 3 ? 2.5 : 1.5;
