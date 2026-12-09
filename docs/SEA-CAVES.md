@@ -6,12 +6,11 @@ reference photographs. Each section ends with what the game does with it (file: 
 
 Where a point rests on weak evidence (one anecdote, general physics that no source states for caves), it says so.
 
-**Status.** The "In the game" notes are the plan the caves are being built to. In the game now: the caves at the cliff
-foot with sand floors, the gully to the sea, the skylight and its shaft of sun with drifting motes, the arch through
-a stack, strata, honeycomb, the wet band and the algae line. Still to build: the shared beds (basalt, tuff,
-ignimbrite) in shape and colour, the plucked and polished walls, the full zonation (barnacles, black and orange
-lichens, orchil), the light from the openings with traced sun, bounce and water light, caustics, the surge, spray and
-boom, cobbles and tabular blocks, and the crabs, limpets and seals.
+**Status.** The "In the game" notes are the plan the caves are built to. Built and running without errors, but not yet
+checked in screenshots: the shared beds, plucked and polished walls, the zonation, the light from the openings with
+traced sun, bounce and water light with caustics, the gully surge with spray and boom, slabs, cobbles, limpets, crabs
+and cave seals. Still to do: the crab redrawn from reference photos (small black young; adults with a dark patterned
+shell and crimson, orange-tipped legs; eight jointed legs, two claws, a sideways run with stops and bursts).
 
 ---
 
