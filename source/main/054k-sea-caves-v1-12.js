@@ -24,6 +24,19 @@
 
 const SC112 = { key: '', parts: [], prog: null, sprog: null, wprog: null, fprog: null, sbuf: null, wbuf: null, fbuf: null, job: null, fx: [], lt: 0, lateT: 0 };
 TC112.floorAt = new Map();
+/* the ground of the caves as drawn, for what stands on it (crabs' feet): the heights of the rock surface's upward faces on a
+   quarter-block grid; a point can hold more than one (the floor, a ledge, the top over the roof) */
+SC112.hg = new Map();
+const SC_HQ112 = 4;
+function scHgAdd112(A, B, C) { const q = SC_HQ112, x0 = Math.ceil(Math.min(A[0], B[0], C[0]) * q - .5), x1 = Math.floor(Math.max(A[0], B[0], C[0]) * q - .5), z0 = Math.ceil(Math.min(A[2], B[2], C[2]) * q - .5), z1 = Math.floor(Math.max(A[2], B[2], C[2]) * q - .5);
+  const d = (B[0] - A[0]) * (C[2] - A[2]) - (C[0] - A[0]) * (B[2] - A[2]); if (Math.abs(d) < 1e-9) return;
+  for (let X = x0; X <= x1; X++) for (let Z = z0; Z <= z1; Z++) { const px = (X + .5) / q, pz = (Z + .5) / q, u = ((px - A[0]) * (C[2] - A[2]) - (C[0] - A[0]) * (pz - A[2])) / d, v = ((B[0] - A[0]) * (pz - A[2]) - (px - A[0]) * (B[2] - A[2])) / d;
+    if (u < -1e-4 || v < -1e-4 || u + v > 1 + 1e-4) continue; const y = A[1] + (B[1] - A[1]) * u + (C[1] - A[1]) * v, k = X + Z * SX * q, L = SC112.hg.get(k); if (L) { if (!L.some(h => Math.abs(h - y) < .05)) L.push(y); } else SC112.hg.set(k, [y]); } }
+/* the drawn cave ground under (x, z) nearest to a height a little over y, or null outside the caves (bilinear over the grid) */
+function scGround112(x, z, y) { if (!SC112.hg.size) return null; const q = SC_HQ112, fx = x * q - .5, fz = z * q - .5, X = Math.floor(fx), Z = Math.floor(fz), u = fx - X, v = fz - Z; let s = 0, w = 0;
+  for (const [dx, dz, ww] of [[0, 0, (1 - u) * (1 - v)], [1, 0, u * (1 - v)], [0, 1, (1 - u) * v], [1, 1, u * v]]) { const L = SC112.hg.get(X + dx + (Z + dz) * SX * q); if (!L) continue; let best = null;
+    for (const h of L) if (h < y + .45 && (best === null || Math.abs(h - y) < Math.abs(best - y))) best = h; if (best === null) continue; s += best * ww; w += ww; }
+  return w > .2 ? s / w : null; }
 
 /* ---------- shared with the shader: the same numbers on both sides, so shape and colour agree ---------- */
 const scWarp112 = (x, z) => .45 * Math.sin(x * .11 + Math.sin(z * .07) * 1.7) + .3 * Math.sin(z * .13 - x * .05) + .12 * Math.sin((x + z) * .37) + .1 * Math.sin(x * 1.1 + z * .3) + .07 * Math.sin(z * 1.7 - x * .8);
@@ -240,6 +253,7 @@ function scCave112(c, rm, M, R) {
       if (ny > .7) { const X = Math.floor(cx), Z = Math.floor(cz); if (X < 0 || Z < 0 || X >= SX || Z >= SZ) return; const j = X + Z * SX;
         if (!(MK[j] === 2 && cy < g + 1.4)) { const top = terrainHeights[j] + 1; if (cy > top - .12 && cy < top + .7) return; } }
       if (!own(cx - nx * .35, cz - nz * .35)) return;
+      if (ny > .4) scHgAdd112(A, B, C);
       const I3 = flip ? [a, cc, b] : [a, b, cc]; rm.triS(I3.map(u => [pos[u * 3], pos[u * 3 + 1], pos[u * 3 + 2]]), I3.map(u => [nor[u * 3], nor[u * 3 + 1], nor[u * 3 + 2]]), I3.map(u => ao[u]), [nx, ny, nz], I3.map(u => -sw[u])); };
     scNets112(fld, emit); }
   /* the skylight: the light shaft's box, and the ladder up it */
@@ -340,7 +354,7 @@ function scLimpet112(M, q, r, h, R) { const n = [q[3], q[4], q[5]], u0 = Math.ab
 
 /* ---------- build every sea cave once per island: a part per cave, drawn only when near ---------- */
 function scBuild112() { const k = SEED + ':' + TC112.caves.length + ':' + TC112.caves.map(c => c.closed ? 0 : 1).join(''); if (SC112.key === k) return; SC112.key = k;
-  for (const pt of SC112.parts) for (const b of [pt.rock, pt.prop, pt.sbuf]) if (b) gl.deleteBuffer(b); SC112.parts = []; SC112.job = null;
+  for (const pt of SC112.parts) for (const b of [pt.rock, pt.prop, pt.sbuf]) if (b) gl.deleteBuffer(b); SC112.parts = []; SC112.job = null; SC112.hg.clear();
   TC112.caves.forEach((c, i) => { if (!c.closed && c.sea) SC112.parts.push({ c, i, vis: null, built: false }); }); }
 /* a cave's meshes, made the first time it comes near (a quarter of a second or so for the field and its surface) */
 function scPart112(pt) { const c = pt.c; pt.built = true; let sd = ((SEED | 0) ^ 0x5ea112 ^ (pt.i * 7919)) >>> 0; const R = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; };
@@ -464,21 +478,21 @@ void main(){vec3 p=vP,n=normalize(vN);
  if(sdw>.001){ /* the sand floor: coarse, gold-grey, peppered with dark grains and bits of shell; darker and glossy where the swash
     has wet it, rippled across the run of the water, a line of drift weed where the highest waves stopped */
   vec2 wd=normalize(vB.xz+vec2(1e-4,0.));vec3 nS=n0,cs;float wS;
-  cs=vec3(.69,.57,.39)*(.88+.14*vn(p*vec3(1.3,0.,1.3)))*(.94+.08*vn(p*vec3(6.,0.,6.)));
-  cs=mix(cs,vec3(.30,.28,.26),smoothstep(.6,.78,vn(p*61.))*aa(61.)*.55);
-  cs=mix(cs,vec3(.93,.9,.83),smoothstep(.8,.87,vn(p*43.+5.))*aa(43.)*.6);
+  cs=vec3(.25,.235,.215)*(.86+.2*vn(p*vec3(1.3,0.,1.3)))*(.94+.08*vn(p*vec3(6.,0.,6.)));
+  cs=mix(cs,vec3(.1,.095,.09),smoothstep(.6,.78,vn(p*61.))*aa(61.)*.55);cs=mix(cs,vec3(.3,.36,.2),smoothstep(.84,.9,vn(p*37.+9.))*aa(37.)*.5);
+  cs=mix(cs,vec3(.72,.7,.64),smoothstep(.82,.88,vn(p*43.+5.))*aa(43.)*.4);
   float ph=dot(p.xz,wd)*78.+vn(p*vec3(3.,0.,3.))*6.,rp=smoothstep(.05,.4,vW)*aa(13.);
   nS=normalize(nS+vec3(wd.x,0.,wd.y)*cos(ph)*.28*rp);cs*=1.-.05*sin(ph)*rp;
   float dl=(1.-smoothstep(.0,.05,abs(vW-.16+(vn(p*1.3)-.5)*.08)))*smoothstep(.45,.65,vn(p*9.+2.));cs=mix(cs,vec3(.17,.14,.09),dl*.8);
   wS=smoothstep(.12,.45,vW+(vn(p*2.)-.5)*.25);cs=mix(cs,cs*vec3(.55,.53,.5),wS*.9);
   c=mix(c,cs,sdw);n=normalize(mix(n,nS,sdw));wet=mix(wet,wS,sdw);pao=mix(pao,1.,sdw);}
  /* light: the sky through the openings, light passed on from wall to wall (warmer each time off the ochre rock), the sun where it
-    gets in, warm light off the sunlit sand, blue-green light off the water; then the eye's own adjustment to the dark */
+    gets in, light off the sunlit sand (dark basalt sand gives little back), blue-green light off the water; then the eye's own adjustment to the dark */
  vec3 Ld=O>1e-4?vB/O:vec3(0.,1.,0.);vec3 sky=max(uSkyCol*uSkyLevel,vec3(.80,.88,1.)*uAmb);float sw=uRkSun.w;
  vec3 E=sky*(O*(.4+.6*max(dot(n,Ld),0.))+.035);
  E+=sky*vec3(1.,.93,.82)*.3*sqrt(O)*(1.-O);
  float ndl=max(dot(n,uRkSun.xyz),0.)*sw*vS;E+=vec3(1.,.93,.8)*uSkyLevel*ndl*.95;
- E+=vec3(.95,.8,.6)*uSkyLevel*sw*O*.2*clamp(.3-.7*n.y,0.,1.);
+ E+=vec3(.55,.5,.45)*uSkyLevel*sw*O*.12*clamp(.3-.7*n.y,0.,1.);
  if(vW>.01){float ca=caus(p,uT)*aa(2.);E+=vec3(.32,.62,.64)*uSkyLevel*sw*vW*clamp(.2-.8*n.y,0.,1.)*(.3+1.6*ca)*.5;}
  E*=vAO*pao;vec3 col=c*E;
  vec3 V=normalize(uCam-p),H=normalize(V+uRkSun.xyz);col+=vec3(1.,.95,.85)*pow(max(dot(n,H),0.),40.)*wet*ndl*.6+sky*wet*O*.05*pow(1.-max(dot(n,V),0.),3.);
@@ -603,18 +617,13 @@ function scLate112(sk, amb, fn, ff, fc) { const now = performance.now() / 1000, 
 /* ---------- life in and round the caves (the sea's own creatures, [SEA v119]) ---------- */
 /* under a roof the sea's creatures stand on the cave floor, not on the cliff top over it */
 if (typeof sea119Bed === 'function') { const old = sea119Bed; sea119Bed = function (x, z) { if (TC112.floorAt.size) { const f = TC112.floorAt.get(Math.floor(x) + Math.floor(z) * SX); if (f !== undefined) return f; } return old(x, z); }; }
-/* the red rock crab of the Canaries is mostly black; the red form is larger and scarce (Grapsus adscensionis) */
-if (typeof seaCrab === 'function' && typeof SEA119K !== 'undefined') { const red = seaCrab; SEA119K.crabR = [6];
-  seaCrab = function () { const m = red(); for (let i = 0; i < m.v.length; i += 11) { const r = m.v[i + 6], g = m.v[i + 7], b = m.v[i + 8], top = r > .6; m.v[i + 6] = top ? .13 : .1; m.v[i + 7] = top ? .12 : .085; m.v[i + 8] = top ? .1 : .07;
-      if (!top && (i / 11) % 5 === 0) { m.v[i + 6] = .45; m.v[i + 7] = .42; m.v[i + 8] = .3; } void g; void b; } return m; };
-  if (typeof sea119Mesh === 'function') { const old = sea119Mesh; sea119Mesh = function (name) { if (name === 'crabR' && !SEA119.mesh.crabR) { const m = red(), buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(m.v), gl.STATIC_DRAW); SEA119.mesh.crabR = { buf, n: m.v.length / 11 }; } return old(name); }; }
-  /* the red ones behave as crabs; they are only drawn with the red mesh */
-  if (typeof sea119Live === 'function') { const old = sea119Live; sea119Live = function (dt) { const A = SEA119.agents || []; for (const a of A) if (a.type === 'crabR') a.type = 'crab';
-      /* a seal startled inside a cave humps out along it to the mouth, not through the rock; out of it, the sea's own code takes it to the water */
-      for (const a of A) { if (!a.cave112 || a.type !== 'seal') continue; const inC = TC112.floorAt.has(Math.floor(a.x) + Math.floor(a.z) * SX);
-        if (a.st === 'flee' && inC) a.st = 'cflee';
-        if (a.st === 'cflee') { if (!inC) { a.st = 'flee'; continue; } const st = (dt || 0) * 1.3; a.yaw = Math.atan2(a.cdir[0], a.cdir[1]); a.x += a.cdir[0] * st; a.z += a.cdir[1] * st; a.y = sea119Bed(a.x, a.z); a.f = 1.4; a.am = 1; a.t = (a.t || 0) + (dt || 0); } }
-      try { return old.apply(this, arguments); } finally { for (const a of A) if (a.red) a.type = 'crabR'; } }; } }
+/* the crabs are drawn and moved by 054l (rock crabs); a seal startled inside a cave humps out along it to the mouth, not
+   through the rock; out of it, the sea's own code takes it to the water */
+if (typeof sea119Live === 'function') { const old = sea119Live; sea119Live = function (dt) { const A = SEA119.agents || [];
+    for (const a of A) { if (!a.cave112 || a.type !== 'seal') continue; const inC = TC112.floorAt.has(Math.floor(a.x) + Math.floor(a.z) * SX);
+      if (a.st === 'flee' && inC) a.st = 'cflee';
+      if (a.st === 'cflee') { if (!inC) { a.st = 'flee'; continue; } const st = (dt || 0) * 1.3; a.yaw = Math.atan2(a.cdir[0], a.cdir[1]); a.x += a.cdir[0] * st; a.z += a.cdir[1] * st; a.y = sea119Bed(a.x, a.z); a.f = 1.4; a.am = 1; a.t = (a.t || 0) + (dt || 0); } }
+    return old.apply(this, arguments); }; }
 function scLife112() { const A = SEA119.agents; if (!A) return; const era = sea119Era(); let sd = ((SEED | 0) ^ 0xc4ab) >>> 0; const R = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; };
   for (let i = A.length - 1; i >= 0; i--) if (A[i].cave112) A.splice(i, 1);
   const caves = TC112.caves.filter(c => c.sea && !c.closed && c.kF !== undefined);

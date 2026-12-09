@@ -189,8 +189,8 @@ function tideSheet1125(drawM) { const H = TIDE1125; if (!H.tidal) return; const 
        high-water line nearby.
      Once the crew or you have put back a few blocks, the house is drawn as a building site again, filling in as it rises. */
   const RP = { lime: [.77, .75, .73], core: [.55, .47, .36], joint: [.24, .21, .17], tile: [.62, .36, .24], tile2: [.53, .3, .2], slate: [.33, .34, .36],
-    timber: [.4, .31, .22], wetwood: [.27, .22, .17], drift: [.55, .5, .43], straw: [.76, .64, .4], straw2: [.6, .49, .3], sand: [.68, .6, .47],
-    wet: [.45, .39, .3], pool: [.31, .38, .38], sheen: [.56, .62, .63], weed: [.19, .21, .09], weed2: [.35, .31, .12], board: [.5, .41, .3] };
+    timber: [.4, .31, .22], wetwood: [.27, .22, .17], drift: [.55, .5, .43], straw: [.76, .64, .4], straw2: [.6, .49, .3], sand: [.25, .235, .215],
+    wet: [.15, .14, .13], pool: [.31, .38, .38], sheen: [.56, .62, .63], weed: [.19, .21, .09], weed2: [.35, .31, .12], board: [.5, .41, .3] };
   const STONES = [[.53, .46, .36], [.48, .44, .37], [.58, .51, .41], [.44, .4, .34], [.55, .48, .38], [.5, .47, .42]];
   const NATR = new Set(['grass', 'dirt', 'sand', 'water', 'leaves', 'bush'].map(n => BID[n]));
   const CS3_E = [.7, .58, .45];

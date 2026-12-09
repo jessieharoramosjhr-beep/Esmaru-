@@ -488,6 +488,7 @@ function g119Build() {
       if (se < .18 && dl <= 4) bs = Math.min(1, (5 - dl) / 4) * (1 - rk);
       wet = .5;
     }
+    if (h >= 0 && h < SY) try { if (get(x, h, z) === SAND) gs = 1; } catch (_) {} /* v1.12: A.g is where the top block is sand (the waterline row included), so the shader blends sand into grass smoothly instead of switching on the block edge */
     A[o] = clampB(bs); A[o + 1] = clampB(gs); A[o + 2] = clampB(pc); A[o + 3] = clampB(lv);
     B[o] = clampB(rk); B[o + 1] = clampB(sg); B[o + 2] = clampB(pb); B[o + 3] = clampB(wet);
     C[o] = clampB(rp); C[o + 1] = clampB(en); C[o + 2] = clampB(alg); C[o + 3] = clampB(fdir[i] >= 0 ? fdir[i] : n2); }
@@ -495,9 +496,10 @@ function g119Build() {
   const up = (k, data) => { let t = G119.tex[k]; if (!t) t = G119.tex[k] = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + G119U[k]); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, SX, SZ, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); };
   up(0, A); up(1, B); up(2, C); gl.activeTexture(gl.TEXTURE0);
+  try { MAP8.terr = null; MM111.terr = null; } catch (_) {} /* the maps paint the shore from this (045) */
 }
 function g119At(x, z) { if (!G119.A) return null; const X = Math.max(0, Math.min(SX - 1, Math.floor(x))), Z = Math.max(0, Math.min(SZ - 1, Math.floor(z))), o = (X + Z * SX) * 4, A = G119.A, B = G119.B, C = G119.C;
-  return { black: A[o] / 255, gold: A[o + 1] / 255, picon: A[o + 2] / 255, lava: A[o + 3] / 255, rock: B[o] / 255, grass: B[o + 1] / 255, pebble: B[o + 2] / 255, wet: B[o + 3] / 255, rope: C[o] / 255, field: C[o + 1] / 255 }; }
+  return { black: A[o] / 255, sand: A[o + 1] / 255, gold: 0, picon: A[o + 2] / 255, lava: A[o + 3] / 255, rock: B[o] / 255, grass: B[o + 1] / 255, pebble: B[o + 2] / 255, wet: B[o + 3] / 255, rope: C[o] / 255, field: C[o + 1] / 255 }; }
 
 /* ---------- 3. the shader ---------- */
 const G119GLSL = (W) => `
@@ -506,7 +508,7 @@ const G119GLSL = (W) => `
 #else
 #define G9Q mediump
 #endif
-uniform sampler2D uG9A,uG9B,uG9C;uniform float uG9T,uG9Dry,uG9Sea,uG9Day,uG9On,uG9Det,uG9Wn;uniform vec2 uG9Wd;
+uniform sampler2D uG9A,uG9B,uG9C;uniform float uG9T,uG9Dry,uG9Sea,uG9Day,uG9On,uG9Det,uG9Wn,uG9Gold;uniform vec2 uG9Wd;
 G9Q float g9h(G9Q vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float g9n(G9Q vec2 p){G9Q vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.-2.*f);return mix(mix(g9h(i),g9h(i+vec2(1.,0.)),f.x),mix(g9h(i+vec2(0.,1.)),g9h(i+vec2(1.,1.)),f.x),f.y);}
 float g9f(G9Q vec2 p){return g9n(p)*.55+g9n(p*2.13+3.1)*.3+g9n(p*4.7+7.3)*.15;}
@@ -533,11 +535,11 @@ vec3 g9pebble(G9Q vec3 w,float nr){vec3 v=g9v(w.xz*2.4);float dome=1.-v.x*v.x*1.
 vec3 g9cliff(G9Q vec3 w,float nr,float coast){float col=w.x*.85+w.z*.85;float jit=g9n(vec2(floor(col),floor(w.y*.5)))*.35;float cj=abs(fract(col+jit)-.5);
  float band=fract(w.y*.31+g9n(w.xz*.08)*.7);vec3 c=mix(vec3(.13,.125,.13),vec3(.25,.23,.22),g9f(vec2(col*.6,w.y*.9)));c=mix(c,vec3(.45,.2,.12),smoothstep(.88,.91,band)*(1.-smoothstep(.95,.98,band)));
  c*=1.-.55*nr*g9line(cj-.5+.03,.035);c*=1.-.35*nr*g9line(band-.5,.012);float lc=smoothstep(.64,.72,g9f(vec2(col,w.y)*1.2));c=mix(c,mix(vec3(.5,.53,.45),vec3(.8,.55,.15),coast),lc*.55);return c;}
-vec3 g9grass(G9Q vec3 w,float nr,float wetc){float dry=clamp(smoothstep(.62,.3,wetc)*.8+uG9Dry*(.25+.7*(1.-wetc))-.08+(g9f(w.xz*.12)-.5)*.35,0.,.86);
- vec3 c=mix(mix(vec3(.17,.31,.09),vec3(.3,.4,.13),g9n(w.xz*.33)),mix(vec3(.45,.43,.23),vec3(.36,.33,.18),g9n(w.xz*.4)),dry);c*=.82+.3*g9f(w.xz*1.1);
+vec3 g9grass(G9Q vec3 w,float nr,float wetc){float dry=clamp(smoothstep(.62,.3,wetc)*.8+uG9Dry*(.25+.7*(1.-wetc))-.08+(g9f(w.xz*.12)-.5)*.35,0.,.72);
+ vec3 c=mix(mix(vec3(.17,.31,.09),vec3(.3,.4,.13),g9n(w.xz*.33)),mix(vec3(.35,.37,.2),vec3(.29,.29,.17),g9n(w.xz*.4)),dry);c*=.82+.3*g9f(w.xz*1.1);
  float a=g9h(floor(w.xz*3.))*6.283;vec2 d=vec2(cos(a),sin(a));G9Q vec2 f=fract(w.xz*3.)-.5;float s=g9line(dot(f,vec2(-d.y,d.x)),.035)*step(abs(dot(f,d)),.3);
  c=mix(c,c*.45,s*nr*.75);float fl=step(.993,g9h(floor(w.xz*7.)))*(1.-dry)*(1.-uG9Dry);c=mix(c,vec3(.95,.82,.2),fl*nr);return c;}
-vec3 g9seabed(G9Q vec3 w,float nr,float rk,float sg,float alg,float bs){vec3 c=mix(vec3(.76,.71,.56),vec3(.66,.6,.46),g9f(w.xz*.3));float r=sin(dot(w.xz,vec2(.7,.71))*4.4+g9n(w.xz*.5)*3.);c*=.9+.1*smoothstep(-.4,.8,r);c=mix(c,c*.72,g9line(r-.9,.12)*nr*.6);
+vec3 g9seabed(G9Q vec3 w,float nr,float rk,float sg,float alg,float bs){vec3 c=mix(mix(vec3(.5,.48,.44),vec3(.42,.4,.37),g9f(w.xz*.3)),mix(vec3(.76,.71,.56),vec3(.66,.6,.46),g9f(w.xz*.3)),uG9Gold);float r=sin(dot(w.xz,vec2(.7,.71))*4.4+g9n(w.xz*.5)*3.);c*=.9+.1*smoothstep(-.4,.8,r);c=mix(c,c*.72,g9line(r-.9,.12)*nr*.6);
  c=mix(c,g9black(w,nr,.3),bs);
  if(rk>.02){vec3 v=g9v(w.xz*1.2);vec3 rc=mix(vec3(.14,.13,.13),vec3(.3,.27,.25),v.z)*(.65+.5*(1.-v.x));rc=mix(rc,vec3(.04),(1.-smoothstep(0.,.07,v.y))*nr*.8);
   float cy=smoothstep(.45,.6,g9f(w.xz*.9+3.))*alg;rc=mix(rc,mix(vec3(.3,.28,.1),vec3(.44,.38,.12),g9n(w.xz*3.)),cy);
@@ -549,9 +551,10 @@ vec3 ground(vec3 p,vec2 u){vec3 c0=ground0(p,u);if(uG9On<.5)return c0;G9Q vec3 w
  float nr=(1.-smoothstep(16.,46.,vD))*uG9Det;float sea=uG9Sea;float coast=1.-smoothstep(sea+.5,sea+5.,w.y);vec3 c;
  if(w.y<sea-.35&&sk<.5){c=g9seabed(w,nr,B.r,B.g,C.b,A.r);}
  else if(sk>.5){c=g9cliff(w,nr,coast);c=mix(c,g9lava(w,nr,0.,0.),A.a*.8);}
- else{c=mix(c0,g9grass(w,nr,B.a),k<.5||k>2.5?.82:.25);float rk=max(B.r,k>1.5&&k<2.5?.7:0.);
+ else{G9Q vec2 jq=w.xz+vec2(g9n(w.xz*.62)-.5,g9n(w.xz*.62+17.3)-.5)*1.3+vec2(g9n(w.xz*2.7+5.)-.5,g9n(w.xz*2.7+41.)-.5)*.35;float sdW=smoothstep(.38,.62,texture2D(uG9A,jq/float(SXF)).g+(g9n(w.xz*3.1+9.)-.5)*.2+(g9n(w.xz*8.3+23.)-.5)*.16*(.3+.7*nr));
+  c=mix(c0,g9grass(w,nr,B.a),k<1.5||k>2.5?.82:.25);float rk=max(B.r,k>1.5&&k<2.5?.7:0.);
   c=mix(c,g9rock(w,nr,coast),rk);c=mix(c,g9picon(w,nr,smoothstep(.3,.9,g9f(w.xz*.05))),A.b);c=mix(c,g9lava(w,nr,C.r,C.a),A.a);
-  float hi=smoothstep(sea+.6,sea+2.,w.y);c=mix(c,g9black(w,nr,hi),A.r);c=mix(c,g9gold(w,nr),A.g);c=mix(c,g9pebble(w,nr),B.b);
+  float hi=smoothstep(sea+.6,sea+2.,w.y);float bk=max(A.r,sdW);c=mix(c,g9black(w,nr,hi),bk*(1.-uG9Gold));c=mix(c,g9gold(w,nr),bk*uG9Gold);c=mix(c,g9pebble(w,nr),B.b);
   if(C.g>.02)c=mix(c,mix(g9picon(w,nr,.2),vec3(.06,.05,.045),.35),C.g);}
  if(w.y<sea+1.3&&sk<.5&&w.y>sea-.6){float sw=sea+.32+.22*sin(uG9T*.42+w.x*.07+w.z*.05)+.08*sin(uG9T*1.13+w.x*.21);float wet=1.-smoothstep(sw-.02,sw+.1,w.y);
   c*=1.-.38*wet;float fo=g9line(w.y-sw-.02,.035)*smoothstep(.35,.7,g9n(w.xz*4.+uG9T*.3));c=mix(c,vec3(.92,.94,.92),fo*.8);}
@@ -569,7 +572,7 @@ function g119Relink() {
   /* the water: nearly clear looking straight down, reflective toward the horizon (Fresnel), so the shallows show their bottom */
   fs = fs.replace('gl_FragColor=vec4(c,mix(t.a*uAlpha,1.,', 'gl_FragColor=vec4(c,mix(t.a*uAlpha*g9wa(),1.,').replace('gl_FragColor=vec4(c,t.a*uAlpha);', 'gl_FragColor=vec4(c,t.a*uAlpha*g9wa());');
   let f2 = fs.slice(0, at) + 'vec3 ground0(vec3 p,vec2 u){' + fs.slice(at + head.length);
-  const ins2 = f2.indexOf('uniform vec4 uDT,uGS;'); f2 = f2.slice(0, ins2) + G119GLSL(W).replace('float(SXF)', SX.toFixed(1)) + '\n' + f2.slice(ins2);
+  const ins2 = f2.indexOf('uniform vec4 uDT,uGS;'); f2 = f2.slice(0, ins2) + G119GLSL(W).replace(/float\(SXF\)/g, SX.toFixed(1)) + '\n' + f2.slice(ins2);
   if (typeof FOG119 !== 'undefined' && FOG119.patchT) f2 = FOG119.patchT(f2, W); /* [FOG v119]: cloud shadows in the ground light */
   /* compile and link, keeping attribute locations and every uniform value */
   const mk = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
@@ -592,7 +595,9 @@ function g119Relink() {
 
 /* ---------- 4. every frame: textures bound, time, season, wind, sea level, detail ---------- */
 function g119Dry() { /* 0 green .. 1 dry, through the year: the dry side greens with the winter rains (Nov-Mar) and dries by late summer. v1.12.11: Jessie saw the
-   late-summer grass as gold sand ("the sand is still gold", in the heir's time, which lands in summer): the dry grass is a dull olive straw now, never sand-coloured, and the summer peak is lower */
+   late-summer grass as gold sand ("the sand is still gold", in the heir's time, which lands in summer): the dry grass is a dull olive straw now, never sand-coloured, and the summer peak is lower. v1.12 (time caves branch): gold sand was still reported
+   on the 1400s shore; the dry grass by the sea was still read as sand (olive-yellow on screen), so the straw is darker and greener and never
+   loses all its green, every sand face on land is black basalt sand, and the shallow seabed is grey; gold sand only in the time caves' 2026 */
   const y = typeof dayOfYear === 'function' ? dayOfYear() / 8 : 1; const pts = [[0, .2], [.5, .28], [1, .48], [1.6, .66], [2.2, .6], [2.8, .4], [3.2, .2], [3.7, .12], [4, .2]];
   for (let i = 0; i < pts.length - 1; i++) if (y >= pts[i][0] && y <= pts[i + 1][0]) { const t = (y - pts[i][0]) / (pts[i + 1][0] - pts[i][0]); return pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t; } return .3; }
 function g119Frame() {
@@ -605,12 +610,13 @@ function g119Frame() {
   gl.useProgram(pr.p); const sk = typeof skyState === 'function' ? skyState() : { day: 1 };
   gl.uniform1f(u.uG9On, G119.on ? 1 : 0); gl.uniform1f(u.uG9T, performance.now() / 1000 % 3600); gl.uniform1f(u.uG9Dry, g119Dry()); gl.uniform1f(u.uG9Sea, typeof tideSurf1125 === 'function' ? tideSurf1125() : SEA + .88);
   gl.uniform1f(u.uG9Day, Math.max(.06, sk.day ?? 1)); const q = typeof S !== 'undefined' ? +S.quality : 2; gl.uniform1f(u.uG9Det, q <= 0 ? .4 : q === 1 ? .75 : 1);
+  if (u.uG9Gold) gl.uniform1f(u.uG9Gold, 0); /* gold sand only in the time caves' 2026 (054i sets it while that is drawn) */
   gl.uniform2f(u.uG9Wd, .8, .6); gl.uniform1f(u.uG9Wn, Math.min(1, Math.max(0, (typeof windNow === 'function' ? windNow() : .4) - .3) * 1.4));
 }
 { const _r = render; render = function () { try { g119Frame(); } catch (e) { G119.err = 'frame: ' + (e && e.message || e); } return _r.apply(this, arguments); }; }
 
 /* ---------- 5. walking: soft sand and loose cinder slow you, rough lava more ---------- */
-function g119Walk(x, z) { const g = g119At(x, z); if (!g || P.inWater) return 1; let f = 1; f -= g.gold * .22 + g.black * .12 + g.picon * .1 + g.lava * (1 - g.rope) * .26 + g.lava * g.rope * .1 + g.pebble * .18; return Math.max(.66, f); }
+function g119Walk(x, z) { const g = g119At(x, z); if (!g || P.inWater) return 1; let f = 1; f -= Math.max(g.sand, g.black) * .12 + g.picon * .1 + g.lava * (1 - g.rope) * .26 + g.lava * g.rope * .1 + g.pebble * .18; return Math.max(.66, f); }
 { const _kb = kbMove; kbMove = function () { const r = _kb.apply(this, arguments); const f = G119.kbF || 1; if (f >= .999) return r; const l = Math.hypot(r[0], r[1]); const n = l > 1 ? 1 / l : 1; return [r[0] * n * f, r[1] * n * f]; }; }
 { const _up = updatePlayer; updatePlayer = function (dt) {
     if (P.inWater || P.flying || (typeof riding === 'function' && riding()) || IN.on || bmOn) { G119.kbF = 1; return _up.apply(this, arguments); }
@@ -620,7 +626,7 @@ function g119Walk(x, z) { const g = g119At(x, z); if (!g || P.inWater) return 1;
 /* ---------- 6. footprints: soft sand and loose cinder take a print; the sea and the wind smooth them away ---------- */
 const FP119 = { list: [], prog: null, buf: null, ib: null, d: 0, side: 1, lx: null, lz: null, npc: new Map() };
 function fp119Soft(x, z) { const g = g119At(x, z); if (!g) return 0; const top = (() => { try { const X = Math.floor(x), Z = Math.floor(z), h = terrainHeights[X + Z * SX]; return world[IDX(X, h, Z)]; } catch (_) { return 0; } })();
-  return Math.max(g.gold, g.black, g.picon * .8, top === SAND ? .8 : 0, g.field * .7) * (1 - g.rock) * (1 - g.lava * (1 - g.rope * .3)); }
+  return Math.max(g.sand, g.black, g.picon * .8, top === SAND ? .8 : 0, g.field * .7) * (1 - g.rock) * (1 - g.lava * (1 - g.rope * .3)); }
 function fp119Step(who, x, z, yaw, size) { const soft = fp119Soft(x, z); if (soft < .3) return; const y = (typeof groundY === 'function' ? groundY(Math.floor(x), Math.floor(z)) : null); if (y == null) return; const L = FP119.list; L.push({ x, z, y: (typeof naturalCornerY === 'function' ? y + 1 : y + 1), yaw, t: 0, s: size || 1, k: soft, wet: y + 1 < SEA + 1.3 }); if (L.length > 160) L.shift(); }
 function fp119Track(dt) { /* the player and the people walking near you */
   const walk = (key, o, x, z, yaw, size, child) => { let s = FP119.npc.get(key); if (!s) { s = { lx: x, lz: z, d: 0, side: 1 }; FP119.npc.set(key, s); } const d = Math.hypot(x - s.lx, z - s.lz); if (d > 3) { s.lx = x; s.lz = z; return; } s.d += d; s.lx = x; s.lz = z;
@@ -872,7 +878,7 @@ function sea119Build() {
   for (let z = 3; z < SZ - 3; z += 2) for (let x = 3; x < SX - 3; x += 2) { const h = terrainHeights[x + z * SX], g = g119At(x, z); if (!g) continue; const depth = SEA - h;
     if (h < SEA) { if (g.rock > .5 && depth >= 1 && depth <= 10) cells.reef.push([x, z, depth]); else if (g.grass > .5) cells.grass.push([x, z, depth]); else if (depth >= 2 && depth <= 11) cells.sand.push([x, z, depth]); if (depth >= 9) cells.deep.push([x, z, depth]); }
     else if (h <= SEA + 2) { let nearW = false; for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]]) if (terrainHeights[(x + dx) + (z + dz) * SX] < SEA) nearW = true; if (!nearW) continue;
-      if (g.rock > .3 || g.pebble > .3 || g.lava > .3) cells.shoreRock.push([x, z]); else if (g.black > .4 || g.gold > .4) cells.beach.push([x, z]); } }
+      if (g.rock > .3 || g.pebble > .3 || g.lava > .3) cells.shoreRock.push([x, z]); else if (g.black > .4 || g.sand > .4) cells.beach.push([x, z]); } }
   const pickSpaced = (L, n, min) => { const out = []; const idx = L.map((_, i) => i).sort(() => r() - .5); for (const i of idx) { if (out.length >= n) break; const c = L[i]; if (out.some(o => Math.hypot(o[0] - c[0], o[1] - c[1]) < min)) continue; out.push(c); } return out; };
   const at = (x, z, lift) => [x, sea119Bed(x, z) + (lift || 0), z];
   /* reefs */

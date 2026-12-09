@@ -305,7 +305,7 @@ function buildAtlas(){
     return jit(base,17,r)});
   tileData('grass_side',(x,y,r,r2)=>{const edge=3+(hash3(x,0,3,5)*3|0);return y<edge?jit([92,158,62],34,r):jit([134,96,66],30,r)});
   tileData('stone',(x,y,r,r2)=>stoneBase(x,y,r));
-  tileData('sand',(x,y,r)=>jit([220,208,158],22,r));
+  tileData('sand',(x,y,r)=>{const g=hash3(x*7+1,y*11+5,413,SEED);return jit(g>.93?[146,140,128]:g<.06?[40,38,36]:[72,68,63],14,r)}); /* v1.12: black basalt sand, as on the island's shores before 1973 */
   tileData('water',(x,y,r)=>[jit([54,112,200],18,r)[0],jit([54,112,200],18,r)[1],jit([54,112,200],18,r)[2],255]);
   tileData('log_side',(x,y,r)=>jit((x%4===1)?[84,62,38]:[104,80,50],22,r));
   tileData('log_top',(x,y,r)=>{const d=Math.max(Math.abs(x-7.5),Math.abs(y-7.5));return jit(d>6.2?[96,72,44]:(Math.floor(d)%2?[170,138,84]:[148,116,68]),16,r)});

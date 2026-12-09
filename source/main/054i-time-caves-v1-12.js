@@ -5,7 +5,7 @@
    - NOW (2026): the Canarian resort city, after the reference photographs (Las Palmas, Puerto de la Cruz, Santa Cruz):
      ochre, beige, salmon and white slab towers striped with balcony bands, the twin grey towers with their
      vertical window strips and white crowns, the round tower ringed with balconies under a blue sign band,
-     mid-rise blocks with rooftop tanks and dishes, hotels with blue pools, black sand beach and breakwater,
+     mid-rise blocks with rooftop tanks and dishes, hotels with blue pools, gold sand beaches (Saharan sand, shipped in since 1973) and breakwater,
      palm plazas, parking lots, street lamps, cars and the yellow bus moving, tourists with phones, a crane turning.
    - TWO MILLION YEARS AGO: the same ground with no people at all. Laurel forest and Canary pine were already
      on the older islands (Anderson et al. 2009, fossil floras of Gran Canaria); giant tortoises (Centrochelys)
@@ -669,9 +669,12 @@ function tcLand112(v, sk, amb, fn, ff, fc, far) { const A = v.lens; if (!A) retu
     gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.frontFace(gl.CCW);
     gl.useProgram(progT.p); enableAttrs(progT.a.aPos, progT.a.aUV, progT.a.aL); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.uniformMatrix4fv(progT.u.uVP, false, mVP); gl.uniform3f(progT.u.uCam, camEx, camEy, camEz); gl.uniform1i(progT.u.uTex, 0);
+    /* the sand is gold only in 2026: the resort beaches' Saharan sand; before, the island's shores are black basalt sand */
+    if (progT.u.uG9Gold) gl.uniform1f(progT.u.uG9Gold, v.era === 'now' ? 1 : 0);
     gl.uniform3fv(progT.u.uSkyCol, sk.sc); gl.uniform1f(progT.u.uSkyLevel, sk.lvl); gl.uniform1f(progT.u.uAmb, amb); gl.uniform1f(progT.u.uAlpha, 1); gl.uniform1f(progT.u.uCut, .5); gl.uniform4f(progT.u.uClip, 0, 0, 0, 999);
     tcFogU112(progT, fn, ff, fc); if (typeof SHD !== 'undefined' && SHD.on) gl.uniform1f(SHD.on, 0); if (progT.u.uDbgP) gl.uniform1f(progT.u.uDbgP, 0);
     const X = TC112.dbg || {}; if (!X.noTerrain) { for (const c of vis) if (c.op) drawM(c.op); try { seaFloor(drawM); } catch (_) {} }
+    if (progT.u.uG9Gold) gl.uniform1f(progT.u.uG9Gold, 0);
     /* grass blades, flowers and stones */
     const pr = vProg(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aNor, pr.a.aCol, pr.a.aW); gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform1f(pr.u.uTime, (performance.now() / 1000) % 600); gl.uniform1f(pr.u.uWind, windNow()); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz);
     gl.uniform3fv(pr.u.uSkyCol, sk.sc); gl.uniform1f(pr.u.uSkyLevel, sk.lvl); gl.uniform1f(pr.u.uAmb, amb); gl.uniform1f(pr.u.uSunF, .9); tcFogU112(pr, fn, ff, fc); gl.disable(gl.CULL_FACE);
@@ -710,6 +713,7 @@ function tcStart112(c, era) {
   const v = TC112.vis = { c, era, t0: performance.now(), px: P.x, py: P.y, pz: P.z, show: false, built: false, cam: { x, z, yaw, y: 0 }, seed: (Math.random() * 1e9) | 0, n: 0, hold: !!TC112.holdNext }; TC112.holdNext = false;
   P.yaw = yaw; P.pitch = era === 'future' ? -.05 : era === 'now' ? -.02 : -.12; v.vy = P.yaw; v.vp = P.pitch; try { tcMist112(0); } catch (_) {}
   TC112.seen++; TC112.eras[era] = (TC112.eras[era] || 0) + 1; tcHum112(1, .12);
+  if (era === 'future') tcMapHold112(true);
   try { HH.run('timecave:vision', { era, cave: c.id }); } catch (_) {}
   return true;
 }
@@ -730,7 +734,10 @@ function tcBuild112(v) {
     const arr = new Float32Array(M.V); if (!TC112.sbuf) TC112.sbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TC112.sbuf); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); v.n = arr.length / 10; }
   TC112.verts = v.era === 'now' ? TC112.city.n : v.n; TC112.built++; v.built = true;
 }
-function tcStop112() { const v = TC112.vis; if (!v) return; TC112.vis = null; tcOverlay112(0); tcAmbStop112(); if (v.c) v.c.armed = false; TC112.cool = performance.now() + 15000; }
+/* the far future has no map: the corner map is put away (and not drawn) while it plays, and the full map will not open */
+function tcMapHold112(on) { try { if (on) MM111.hold.add('timecave-future'); else MM111.hold.delete('timecave-future'); } catch (_) {} }
+if (typeof map8Open === 'function') { const _mo = map8Open; map8Open = function () { if (TC112.vis && TC112.vis.era === 'future') return; return _mo.apply(this, arguments); }; }
+function tcStop112() { const v = TC112.vis; if (!v) return; TC112.vis = null; tcMapHold112(false); tcOverlay112(0); tcAmbStop112(); if (v.c) v.c.armed = false; TC112.cool = performance.now() + 15000; }
 /* the clock of a vision: a white flash in, six seconds there, a flash out. The making happens inside the white and its
    time is not taken from the six seconds. */
 function tcTick112() {

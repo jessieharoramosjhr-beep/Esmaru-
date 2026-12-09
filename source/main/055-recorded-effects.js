@@ -27,7 +27,7 @@ function materialSound112(x, y, z, wet) {
   const g = !IN.on && typeof g119At === 'function' ? g119At(x, z) : null;
   if (g && Math.abs(y - (terrainSupport111(x, z, .1) ?? -999)) < .6) {
     if (Math.max(g.pebble || 0, g.picon || 0) > .4) return 'stepGravel';
-    if (Math.max(g.gold || 0, g.black || 0) > .4) return 'stepSand';
+    if (Math.max(g.sand || 0, g.black || 0) > .4) return 'stepSand';
     if (Math.max(g.rock || 0, g.lava || 0) > .4) return 'stepStone';
   }
   if (STEP.sand.has(b)) return 'stepSand';
