@@ -1,3 +1,35 @@
+# 1.12.14 — Real hands (build `esmaru-1.12.14-202612091848`)
+
+- **The first-person hands are real hands now, not mittens.** They used to be five boxes and balls. Each hand is now built fresh every frame, from Jessie's photos and videos of a real hand:
+  - a palm with thickness and the pads at the base of the thumb and little finger, which cups round a handle;
+  - knuckles that stand up on the back of the hand, with tendons running to them;
+  - four fingers of three bones each, and a thumb that sits low on the palm and turns in;
+  - creases at every bend, and short nails.
+  - The sizes come from real hands, scaled to your character.
+- **The hand holds what it holds.** Each finger closes joint by joint until it meets the handle, so there are no gaps and nothing passes through. The handles of the axe, sword, knife, mace, pick, club and staff are round now, a little thinner, so fingers can wrap them. From the palm side you see the fingertips come round with the nails showing, and the thumb over the top. Each finger's contact is measured on the drawn hand: every finger sits within a millimetre of the handle.
+- **Nearer the eye, as a real hand is.** Hands sit about 42 cm from the eye instead of 53, so they look the right size on a phone.
+- **Fists:**
+  - The fingers fold into the palm and the thumb lies across the first two fingers, as in Jessie's fist photos.
+  - The boxing guard comes up to mid-screen, about a third of a metre out, with the backs of the hands turned out, as in Jessie's boxing clip.
+  - The elbow is placed from the shoulder and the wrist stays straight along the forearm, so a fist no longer bends over like a claw.
+  - The jab and cross still drive straight through the middle and turn palm-down as they land. Hooks still swing across.
+- **Picking something up** follows Jessie's clip of lifting a sock. The hand comes up relaxed, then opens and spreads late as it gets near. The fingertips touch first, then the thumb pinches against the first two fingers. On the way back the wrist lifts first and the fingers trail.
+- **Swinging a tool:** the wrist cocks back as the arm drives down and snaps through as the arm stops, as in Jessie's brush clip. Hits still ring and settle.
+- **Weight:** the fingers run on springs, index first and little finger last. They trail the wrist, the wrist trails the forearm, and everything settles. A tool comes up into the hand with a small overshoot and a re-grip. Poses blend instead of jumping.
+- **The sleeve is cloth, and the arm never comes through it.** It is a tube with a rolled cuff, built round the forearm, and its loose cloth swings with the arm and settles. The gap between arm and sleeve is checked every frame: at least 1.2 mm everywhere.
+- **Lit by the scene:**
+  - The hands take the world's own sun or moon, sky and firelight.
+  - A hand in shade stays in shade, and fingers cast sharp shadows on each other and on the handle.
+  - Near a fire the firelight comes from the fire's side and fades in daylight.
+  - Light shows red through the skin at the edge of a shadow.
+- **Every skin tone works.** The hands were checked in all 13 skin tones in sun, shade, evening and night:
+  - Nails follow the skin: pink over fair skin, pinkish brown over deep skin. Before, they were nearly white on everyone.
+  - Palms are lighter on deep skin.
+  - A soft sheen from the sky keeps deep skin's shape in shade.
+  - The game's ink-shading filter drew pen strokes on anything dark near the camera, so it marked deep skin as shadow even in full sun. It no longer touches anything closer than about a metre: the hands, and a wall you are pressed against.
+- **Not changed:** your body's hands seen in third person are drawn as before. If anything goes wrong drawing the new hands, the game falls back to the old ones and records the error in the bug catcher.
+- **Installed copies update:** the cache name is `esmaru-v1.12.14-202612091848`.
+
 # 1.12.13 — The sea's ruin, painted (build `esmaru-1.12.13-202612091507`)
 
 - **A house the sea brought down is drawn like the island's ruins, not as bare blocks.** Jessie painted over the 1.12.12 picture to show how it should look. The ruin is now a model in the same hand-drawn style as the storybook houses and the old ruins, and in the look the house had before. A limewashed *casa terrera* keeps its grey-white lime and stone plinth. A house with a straw roof drops straw.

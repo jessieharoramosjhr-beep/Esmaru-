@@ -957,7 +957,7 @@ function vmPose(){const s=CB.swing&&!CB.swing.kick?CB.swing:null,dir=1;const bob
     pose=c<.55?{p:lerpA(dn.p,up.p,ease(c/.55)),r:lerpA(dn.r,up.r,ease(c/.55))}:c<.72?{p:lerpA(up.p,dn.p,ease((c-.55)/.17)),r:lerpA(up.r,dn.r,ease((c-.55)/.17))}:dn}
   else{const fight=CB.lock||CB.recent>0;pose=dag?(fight?VMD.guard:{p:[.24,-.3+bob,.6],r:[-1.05,0,-.25]}):fight?VM_GUARD[dir]:{p:[.26,-.205+bob,.6],r:[-.42,-.2,-.3]}}/* v105 claudeB: carried low but in frame, so the hand on the haft shows on a phone screen */
   return pose}
-function drawViewModel(vb,sk,amb,fogNear,fogFar,fogCol){if(bmOn||IN.on||!running||S.viewmodel===false||P.riding&&!CB.lock)return;const w=cbWeapon(),bow=cbBow();const fists=!w&&!bow&&(CB.lock||CB.recent>0||CB.swing||CB.grap);if(!w&&!bow&&!fists)return;
+function drawViewModel(vb,sk,amb,fogNear,fogFar,fogCol){if(bmOn||IN.on||!running||S.viewmodel===false||P.riding&&!CB.lock)return;const w=cbWeapon(),bow=cbBow();const fists=!w&&!bow&&(CB.lock||CB.recent>0||CB.swing||CB.grap);if(!w&&!bow&&!fists){/* v1.12.14 claudeA: an empty hand still reaches, gathers and pounds */if(typeof fpBare1214==='function')fpBare1214(vb,sk,amb,fogNear,fogFar,fogCol);return}
   gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(progE.p);enableAttrs(progE.a.aPos,progE.a.aNor);gl.bindBuffer(gl.ARRAY_BUFFER,cubeBuf);gl.vertexAttribPointer(progE.a.aPos,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(progE.a.aNor,3,gl.FLOAT,false,24,12);
   gl.uniformMatrix4fv(progE.u.uVP,false,mVP);gl.uniform3f(progE.u.uCam,camEx,camEy,camEz);gl.uniform3fv(progE.u.uSkyCol,sk.sc);gl.uniform1f(progE.u.uSkyLevel,sk.lvl);gl.uniform1f(progE.u.uAmb,amb);
   gl.uniform1f(progE.u.uSunF,sunFrac(Math.floor(P.x),Math.floor(P.y+1.6),Math.floor(P.z)));gl.uniform1f(progE.u.uBL,blight[IDX(clamp(Math.floor(P.x),0,SX-1),clamp(Math.floor(P.y+1),0,SY-1),clamp(Math.floor(P.z),0,SZ-1))]/10);setFogU(progE,200,400,fogCol);
@@ -980,16 +980,16 @@ function drawViewModel(vb,sk,amb,fogNear,fogFar,fogCol){if(bmOn||IN.on||!running
     return}
   if(bow){const draw=CB.aim?Math.min(1,CB.aim.t/.85):0;const wood=[.33,.2,.09],str=[.85,.8,.68];const g=[-.17+draw*.07,-.12-(1-draw)*.07,.66];
     const top=[g[0]+.03,g[1]+.33,g[2]-.07],bot=[g[0]+.03,g[1]-.33,g[2]-.07],mt=[g[0]+.01,g[1]+.17,g[2]+.02],mb=[g[0]+.01,g[1]-.17,g[2]+.02];
-    vmSeg(g,mt,.022,wood,vb);vmSeg(mt,top,.016,wood,vb);vmSeg(g,mb,.022,wood,vb);vmSeg(mb,bot,.016,wood,vb);vmBox({p:g,R:vmEuler(0,0,0)},0,0,0,.07,.08,.07,skin,vb);vmArm(g,-1,[-.06,-.2,-.24],skin,sleeve,[.3,.22,.15],vb);
+    vmSeg(g,mt,.022,wood,vb);vmSeg(mt,top,.016,wood,vb);vmSeg(g,mb,.022,wood,vb);vmSeg(mb,bot,.016,wood,vb);vmHand105({p:g,R:vmEuler(0,0,0)},-1,skin,vb,'bow');/* v1.12.14 claudeA: the bow hand closes round a wrapped riser */vmArm(g,-1,[-.06,-.2,-.24],skin,sleeve,[.3,.22,.15],vb);
     const h=[g[0]+.05+draw*.07,g[1]-.01,g[2]-.06-draw*.3];vmSeg(top,h,.004,str,vb);vmSeg(h,bot,.004,str,vb);
     if(draw>.04||CB.aim){vmSeg(h,[g[0]+.005,g[1]+.005,g[2]+.2],.011,[.55,.42,.26],vb);vmSeg([g[0]+.004,g[1]+.004,g[2]+.17],[g[0]+.003,g[1]+.003,g[2]+.23],.022,[.62,.64,.66],vb)}
-    vmBox({p:h,R:vmEuler(-.2,0,0)},0,0,.02,.07,.075,.08,skin,vb);vmArm(h,1,[.12,-.12,-.16],skin,sleeve,[.3,.22,.15],vb);return}
+    vmHand105({p:h,R:vmEuler(-.2,0,0)},1,skin,vb,'draw');/* the string in the crease of three fingers */vmArm(h,1,[.12,-.12,-.16],skin,sleeve,[.3,.22,.15],vb);return}
   const pose=vmPose();const G={p:pose.p,R:vmEuler(pose.r[0],pose.r[1],pose.r[2])};const ty=w.tool.type,tier=w.tool.tier;const metal=tier===1?[.55,.4,.24]:tier===2?[.55,.56,.58]:[.82,.86,.9],wood=[.4,.27,.14],dark=[.2,.16,.12];
   /* v105 claudeB: a mitten hand closed on the grip */vmHand105(G,1,skin,vb);vmArm(G.p,1,null,skin,sleeve,[.3,.22,.15],vb);
   if(ty==='sword'){vmBox(G,0,-.02,0,.035,.16,.035,dark,vb);vmBox(G,0,-.12,0,.05,.045,.05,metal,vb);vmBox(G,0,.07,0,.22,.035,.045,metal,vb);vmBox(G,0,.46,0,.05,.74,.014,metal,vb);vmBox(G,0,.84,0,.03,.05,.012,metal,vb)}
   else if(ty==='axe'){vmBox({p:G.p,R:[G.R[0],[-G.R[2][0],-G.R[2][1],-G.R[2][2]],G.R[1]]},0,0,.22,.042,.04,.7,wood,vb,0,0,vm105().taper);/* v105 claudeB: a round, slightly tapered haft */vmBox(G,0,.53,0,.05,.09,.06,dark,vb);vmBox(G,.075,.53,0,.11,.1,.024,metal,vb);vmBox(G,.14,.5,0,.035,.17,.022,metal,vb);vmBox(G,.115,.44,0,.04,.06,.022,metal,vb);vmBox(G,-.035,.53,0,.035,.05,.04,metal,vb);vmBox(G,.16,.5,0,.008,.17,.026,[.92,.94,.96],vb)}
   else if(ty==='dagger'){vmBox(G,0,-.03,0,.03,.11,.03,dark,vb);vmBox(G,0,-.09,0,.04,.025,.04,metal,vb);vmBox(G,0,.035,0,.1,.022,.03,metal,vb);vmBox(G,0,.15,0,.034,.2,.008,metal,vb);vmBox(G,0,.27,0,.02,.05,.007,metal,vb);vmBox(G,.012,.15,0,.006,.2,.009,[.92,.94,.96],vb);
-    if(!(CB.block&&CB.breakT<=0)){const t=cbNow();const lp=(CB.td||CB.ex)?[-.05,-.06,.64]:[-.15+Math.sin(t*2.1)*.01,-.16,.58];const LG={p:lp,R:vmEuler((CB.td||CB.ex)?-.2:-.12,.12,-.1)};vmBox(LG,0,0,0,.085,.078,.09,skin,vb);vmArm(lp,-1,null,skin,sleeve,[.3,.22,.15],vb)}}
+    if(!(CB.block&&CB.breakT<=0)){const t=cbNow();const lp=(CB.td||CB.ex)?[-.05,-.06,.64]:[-.15+Math.sin(t*2.1)*.01,-.16,.58];const LG={p:lp,R:vmEuler((CB.td||CB.ex)?-.2:-.12,.12,-.1)};vmHand105(LG,-1,skin,vb,'rest');/* v1.12.14 claudeA: a real off hand, relaxed */vmArm(lp,-1,null,skin,sleeve,[.3,.22,.15],vb)}}
   else if(ty==='mace'){vmBox(G,0,.18,0,.036,.56,.036,wood,vb);vmBox(G,0,.5,0,.12,.14,.12,metal,vb);vmBox(G,0,.5,0,.17,.04,.04,metal,vb);vmBox(G,0,.5,0,.04,.04,.17,metal,vb)}
   else if(ty==='pick'){vmBox(G,0,.2,0,.036,.6,.036,wood,vb);vmBox(G,0,.5,0,.36,.05,.04,metal,vb)}}
 /* arrows and the bow's aim zoom ride on the shared instanced pass */
