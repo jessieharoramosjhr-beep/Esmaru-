@@ -74,7 +74,9 @@ const server = http.createServer((req, res) => {
     await choose('listen'); assert(await G('HH.sistersStory.state().song')); await choose('end');
     const before = await G(`({h:friendOf(${h}),t:friendOf(${t}),social:P.social})`);
     await G(`HH.sistersStory.together(${t})`); await choose('listen'); await choose('end');
-    assert.deepEqual(await G(`({h:friendOf(${h}),t:friendOf(${t}),social:P.social})`),before);
+    const again = await G(`({h:friendOf(${h}),t:friendOf(${t}),social:P.social})`);
+    /* social drifts a few hundredths with game time while the scene plays; a repeated reward would add 8 */
+    assert.deepEqual({h:again.h,t:again.t},{h:before.h,t:before.t}); assert(Math.abs(again.social-before.social)<1, `social moved ${before.social} -> ${again.social}`);
     console.log('PASS Tavi: two parts, reunion and proximity gates; no repeat friendship/social rewards');
     await G(`HH.sistersStory.personal(${t})`); await page.waitForTimeout(600);
     await page.waitForFunction(() => HearthSoundtrack.status.recorded?.playing, null, {timeout:30000});

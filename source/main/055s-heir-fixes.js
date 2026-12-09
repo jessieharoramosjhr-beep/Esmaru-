@@ -199,7 +199,21 @@ html body .chapter70.c70split>.c70text>h2:first-child{margin-top:4px}
 @media (max-height:430px),(max-width:900px){
 html body #m94 .col>*{flex-shrink:0}
 html body #m94 .col{max-height:calc(100vh - 12px);max-height:calc(100dvh - max(8px,env(safe-area-inset-bottom)) - max(8px,env(safe-area-inset-top)) - 4px)}
-}`;
+}
+/* v1.12.12: Codex's "Enable controller" button (055p, installed app with no controller found) sat bottom-centre and covered the
+   bottom of the title's menu column on a phone (Jessie's iPhone 13 recording). On the title it moves to the empty bottom-left,
+   under the title and just above the "Pair a controller" line (#padCheck); in the game it stays where 055p puts it. */
+html body.menu94 #controllerWake127{left:max(10px,env(safe-area-inset-left))!important;right:auto!important;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 30px)!important;transform:none!important;width:max-content!important;max-width:calc(48vw - 24px)!important;white-space:normal}`;
  document.head.appendChild(st);
 })();
+/* v1.12.12: a crew hired in the first days at the landing never came. Until the islanders are met, the landing company is
+   sent to keep the camp before anything else is asked of them (052), so hiring them changed nothing: you paid for a crew
+   that sat at the windbreak while the site waited. Someone you hired for a site that is still open goes to it (day and
+   night, as every hired crew does); the rest of the company keeps the camp. */
+(() => { if (typeof civicWant !== 'function' || typeof villagerAI !== 'function') return;
+  const hired = a => { try { if (!a || !a.v || a.dead || typeof BB113 === 'undefined' || !BB113.who || !BB113.who.size) return false; const id = BB113.who.get(bbUid113(a));
+      return id != null && bps.some(q => q.id === id) && bbCanWork113(a) && !bbStoryBusy113(a); } catch (_) { return false; } };
+  const oldWant = civicWant; civicWant = function (a, w, hr) { const r = oldWant.apply(this, arguments); return r === 'shore18' && hired(a) ? 'bb113' : r; };
+  /* the camp keeps its people by not asking them again while they are at it: step a hired one off it first */
+  const oldAI = villagerAI; villagerAI = function (a) { try { if (a && a.v && a.v.cur === 'shore18' && hired(a)) { const v = a.v; v.cur = 'bb113'; v.phase = 0; v.timer = 0; v.gk = null; v.path = null; } } catch (_) {} return oldAI.apply(this, arguments); }; })();
 /* ===================== [THE HEIR'S TIME, PLAYED ON A PHONE v1.12.11] END ===================== */

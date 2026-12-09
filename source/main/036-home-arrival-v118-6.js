@@ -737,7 +737,9 @@ const sub119 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const mul119 = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
 const jit119 = (c, k, a, b, d) => { const n = vn82(a, b, d) - .5; return [cl119(c[0] * (1 + n * k)), cl119(c[1] * (1 + n * k * .8)), cl119(c[2] * (1 + n * k * .6))]; };
 /* a sink wrapper that bakes shade into every vertex colour: ao(x,y,z) returns 0..1 */
-function shade119(s, ao) { return { V: s.V, v(x, y, z, nx, ny, nz, c) { const k = ao(x, y, z); s.v(x, y, z, nx, ny, nz, [c[0] * k, c[1] * k, c[2] * k]); } }; }
+/* v1.12.12: one scratch colour per shader, not a new array for every vertex of every plant (the sinks copy it at once): the
+   plant meshes were the largest source of throwaway memory while the island streams in, which makes a phone's memory swing */
+function shade119(s, ao) { const C = [0, 0, 0]; return { V: s.V, v(x, y, z, nx, ny, nz, c) { const k = ao(x, y, z); C[0] = c[0] * k; C[1] = c[1] * k; C[2] = c[2] * k; s.v(x, y, z, nx, ny, nz, C); } }; }
 /* an ink stroke: a thin three-sided tube, dark, along a path of points */
 function ink119(s, pts, r, col) {
   if (pts.length < 2) return; const c = col || INK119;

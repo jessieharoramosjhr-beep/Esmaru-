@@ -881,7 +881,7 @@ function bpCost(type){const c={};for(const[,,,,it]of BP_DEF[type].gen().map(q=>[
 function bpWorld(bp,u,v){const d=BP_DEF[bp.type];const[ru,rv]=rotUV(u,v,d.W,d.D,bp.rot);return[bp.x0+ru,bp.z0+rv]}
 
 function bpSite(type,rot,cx,cz){const d=BP_DEF[type];const[Wr,Dr]=bpDims(d,rot);const x0=cx-(Wr>>1),z0=cz-(Dr>>1);const gs=[];
-  for(let z=z0;z<z0+Dr;z++)for(let x=x0;x<x0+Wr;x++){const g=groundY(x,z);if(g<SEA+1)return{ok:false,msg:'Too close to the water',x0,z0};if(lotAt[x+z*SX])return{ok:false,msg:'Part of a town lot',x0,z0};if(roadG[x+z*SX])return{ok:false,msg:'A road is here',x0,z0};gs.push(g);
+  for(let z=z0;z<z0+Dr;z++)for(let x=x0;x<x0+Wr;x++){const g=groundY(x,z);/* v1.12.12: the low beach can be built on, at the tide's mercy (055j); only the sea itself is refused */if(g<SEA)return{ok:false,msg:'That is in the sea',x0,z0};if(lotAt[x+z*SX])return{ok:false,msg:'Part of a town lot',x0,z0};if(roadG[x+z*SX])return{ok:false,msg:'A road is here',x0,z0};gs.push(g);
     for(let k=0;k<d.h;k++)if(pcell.has(IDX(x,g+1+k,z)))return{ok:false,msg:'Something is in the way',x0,z0}}
   gs.sort((a,b)=>a-b);if(gs[gs.length-1]-gs[0]>(HH.hills1206?HH.hills1206.lotLimit(type):6))return{ok:false,msg:'The ground is too steep here',x0,z0};if(gs[gs.length>>1]+1+d.h>=SY-2)return{ok:false,msg:'Too tall for the sky here',x0,z0};
   return{ok:true,x0,z0,base:gs[gs.length>>1]+1}}
