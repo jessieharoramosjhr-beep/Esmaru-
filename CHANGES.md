@@ -1,3 +1,10 @@
+# 1.12.9 — When the phone runs short, and a way to tell us (build `esmaru-1.12.9-202612090306`)
+
+- **The blue screen after a killing on iPhone.** When an iPhone runs short of memory, Safari can take the 3D graphics away from the page. The game never rebuilt them, so the world disappeared behind the canvas's sky-blue backing colour while the text stayed, and the next heavy step (opening the Build Book) crashed the page back to the title. Now, the moment the graphics are lost, the game saves and reopens the same world by itself, tells you it did, and on a phone steps the graphics quality down one notch so it does not keep happening.
+- **Less memory for the island houses.** The Keilan round houses and the other cached house shapes were kept as plain lists of numbers, about 70 MB on the First Light island. They are kept at half that size now.
+- **Report a bug.** The game now keeps a record, on your device, of every error (with where it happened in the code), what happened just before it (scenes, fights, the Dark Path, menus, controller connects, failed saves, long freezes, lost graphics) and the last messages on screen. If the game dies while you are playing, the next start notices and offers to send what happened. "Report a bug" is in the pause menu and on the title screen: it shows the whole report, lets you add what you saw, and sends it as an issue on the game's GitHub page (opened ready to submit), through the share sheet, or by copying it. The report includes the controller check, the device and the game's state. It holds no names and no saves. For a controller problem it also shows what the new Home Screen controller recovery (1.12.7) did: whether the game is running as a Home Screen app, how many times it woke the controller and why.
+- **Installed copies update:** the cache name is `esmaru-v1.12.9-202612090306`.
+
 ## 1.12.8 · The song before the kitchen
 
 - Re-centred the sisters’ score on a small, childlike Keilan melody: five notes, repeated cells, a three-beat lilt and answering phrases.

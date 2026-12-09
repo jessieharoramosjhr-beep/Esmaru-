@@ -84,4 +84,6 @@ The files are pieces of one big script, not standalone modules: a function defin
 | `055n-sisters-home.js` | — | A Table of Their Own: individual plans, paid walking interpreter, physical family supper, untimed rehearsal and progress |
 | `055o-captivity-and-personhood.js` | — | Different histories, privacy, personal reserves/earnings, work/rest and witnessed freedom records |
 | `055p-controller-resume.js` | — | Installed-app foreground, BFCache and trusted-tap controller recovery with neutral release |
+| `055q-graphics-lost.js` | 73 | [GRAPHICS LOST v1.12.9]: on webglcontextlost (or isContextLost by poll) save and reopen the same world via hh_auto; steps quality down on iOS; ISLMESH81 cache kept as Float32Array |
+| `055r-bug-catcher.js` | 232 | [BUG CATCHER v1.12.9]: errors with stacks, a trail of scenes/events/menus/controller/freezes, heartbeat crash detection across reloads, Report a bug (pause hub, pause panel, title) to a prefilled GitHub issue, share sheet or clipboard; includes 055p's controller recovery status; window.EsmaruBugs |
 | `056-close-and-service-worker.js` | 4 | closes the script; service worker registration. Loads last so every file before it, plant life and recorded effects included, runs inside the one program |
