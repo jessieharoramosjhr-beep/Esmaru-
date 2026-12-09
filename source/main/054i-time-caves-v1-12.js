@@ -535,10 +535,10 @@ function tcBuild112(v) {
   const arr = new Float32Array(M.V); if (!TC112.sbuf) TC112.sbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TC112.sbuf); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
   v.n = arr.length / 10; TC112.verts = v.n; TC112.built++; v.built = true;
   /* each street lamp throws (at night; faded in with the dark when drawn) a warm pool on the ground, drawn as added light (black at the rim adds nothing) */
-  v.pn = 0; if (v.era === 'now' && M.lamps) { const L = tcMB112(), RR = [0, 2.2, 4.6, 7.5], KK = [1, .62, .24, 0], SEG = 18;
+  v.pn = 0; if (v.era === 'now' && M.lamps) { const L = tcMB112(), RR = [0, 1.2, 2.5, 3.8, 5.2, 6.6, 8], KK = [1, .86, .6, .36, .17, .06, 0], SEG = 20;
     for (const [lx, lz] of M.lamps) { if (Math.hypot(lx - cam.x, lz - cam.z) > 170) continue;
-      const pt = (r, a) => { const x = lx + Math.sin(a) * r, z = lz + Math.cos(a) * r; return [x, tcH112(x, z) + .12, z]; }, col = k => [1.25 * k, .82 * k, .42 * k];
-      for (let i = 0; i < 3; i++) for (let j = 0; j < SEG; j++) { const a0 = j / SEG * 6.2832, a1 = (j + 1) / SEG * 6.2832;
+      const pt = (r, a) => { const x = lx + Math.sin(a) * r, z = lz + Math.cos(a) * r; return [x, tcH112(x, z) + .3, z]; }, col = k => [.62 * k, .42 * k, .2 * k];
+      for (let i = 0; i < RR.length - 1; i++) for (let j = 0; j < SEG; j++) { const a0 = j / SEG * 6.2832, a1 = (j + 1) / SEG * 6.2832;
         L.quad(pt(RR[i], a0), pt(RR[i], a1), pt(RR[i + 1], a1), pt(RR[i + 1], a0), [col(KK[i]), col(KK[i]), col(KK[i + 1]), col(KK[i + 1])], 0, [0, 1, 0]); } }
     const pa = new Float32Array(L.V); if (!TC112.pbuf) TC112.pbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TC112.pbuf); gl.bufferData(gl.ARRAY_BUFFER, pa, gl.STATIC_DRAW); v.pn = pa.length / 10; }
 }
@@ -553,11 +553,17 @@ function tcTick112() {
   else if (t < 7.4) { if (v.show) { v.show = false; tcAmbStop112(); tcHum112(1, .08); } tcOverlay112(1 - (t - 6.9) / .5); }
   else tcStop112();
 }
+/* The vision's fog, set straight on the program. setFogU is wrapped by the island's own moods (the night dread pulls the
+   fog in to a few dozen metres, sea fog thickens it, flying stretches it); none of them belong to another time. */
+function tcFogU112(p, near, far, col) { const u = p.u; gl.uniform3f(u.uFogCol, col[0], col[1], col[2]); gl.uniform1f(u.uFogNear, near); gl.uniform1f(u.uFogFar, far);
+  if (u.uSat) gl.uniform1f(u.uSat, S.soft); if (u.uLk) gl.uniform4f(u.uLk, 0, 0, 0, 0); if (u.uLush) gl.uniform1f(u.uLush, 0); if (u.uShd) gl.uniform1f(u.uShd, 0); }
 function tcRender112() {
   const v = TC112.vis, W = cv.width, H = cv.height; gl.viewport(0, 0, W, H);
   /* the island's own sun shadows (light116) are a map of the present-day world: they must not fall on another time */
   try { if (typeof l116SetOff === 'function' && typeof L116 !== 'undefined') { l116SetOff(); L116.lastOn = 0; L116.active = false; } } catch (_) {}
-  const sk = skyState(), t = (performance.now() - v.t0) / 1000, cam = v.cam, far = 420, fogCol = sk.hor;
+  /* the island's sea-fog weather is not the vision's: the sky is read with it off */
+  let sk; { const F = typeof FOG119 !== 'undefined' ? FOG119 : null, on = F && F.on; if (F) F.on = false; try { sk = skyState(); } finally { if (F) F.on = on; } }
+  const t = (performance.now() - v.t0) / 1000, cam = v.cam, far = 420, fogCol = sk.hor;
   const bob = v.era === 'future' ? tcWave112(cam.x, cam.z, t) * .8 : 0, CY = P.yaw, CP = P.pitch + (v.era === 'future' ? Math.sin(t * 1.1) * .03 : 0);
   camEx = cam.x; camEy = cam.y + bob; camEz = cam.z;
   const asp = W / H, fovy = camFovY(asp); persp(mProj, fovy, asp, .08, 2600); const vb = viewM(mView, camEx, camEy, camEz, CY, CP); mmul(mVP, mProj, mView); frusUpdate(mVP); viewM(mVr, 0, 0, 0, CY, CP); mmul(mVPs, mProj, mVr);
@@ -578,11 +584,12 @@ function tcRender112() {
   { const uw = gl.getUniformLocation(pr.p, 'uTmV'); if (uw) gl.uniform1f(uw, (performance.now() / 1000) % 1000); }
   gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform3fv(pr.u.uSkyCol, sk.sc); gl.uniform1f(pr.u.uSkyLevel, sk.lvl); const nightK = 1 - clamp(skyDay(), 0, 1); gl.uniform1f(pr.u.uAmb, Math.max(.09 + S.bright * .34, v.era === 'now' ? .28 * nightK : .14 * nightK)); gl.uniform1f(pr.u.uSunF, 1);
   gl.uniform1f(pr.u.uGlow, clamp(1 - skyDay() * 1.7, 0, 1)); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, tcLitTex112()); gl.uniform1i(pr.u.uLit, 6); gl.uniform1f(pr.u.uTm, (performance.now() / 1000) % 600); gl.activeTexture(gl.TEXTURE0);
-  const rk = TC112.rk; TC112.rk = 0; setFogU(pr, far * (.45 + .3 * nightK), far * (1 + .5 * nightK), fogCol); TC112.rk = rk; gl.disable(gl.CULL_FACE);
+  tcFogU112(pr, far * (.45 + .3 * nightK), far * (1 + .5 * nightK), fogCol); gl.disable(gl.CULL_FACE);
   const draw = (buf, n) => { if (!n) return; gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 40, 0); gl.vertexAttribPointer(pr.a.aNor, 3, gl.FLOAT, false, 40, 12); gl.vertexAttribPointer(pr.a.aCol, 3, gl.FLOAT, false, 40, 24); gl.vertexAttribPointer(pr.a.aE, 1, gl.FLOAT, false, 40, 36); gl.drawArrays(gl.TRIANGLES, 0, n); };
   draw(TC112.sbuf, v.n); draw(TC112.dbuf, dyn.length / 10);
   if (v.pn && nightK > .03) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.uniform1f(pr.u.uAmb, nightK); gl.uniform1f(pr.u.uSunF, 0); gl.uniform1f(pr.u.uGlow, 0);
-    TC112.rk = 0; setFogU(pr, 1e5, 2e5, [0, 0, 0]); TC112.rk = rk; draw(TC112.pbuf, v.pn); gl.depthMask(true); gl.disable(gl.BLEND); }
+    tcFogU112(pr, 1e5, 2e5, [0, 0, 0]); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-4, -16);
+    draw(TC112.pbuf, v.pn); gl.disable(gl.POLYGON_OFFSET_FILL); gl.depthMask(true); gl.disable(gl.BLEND); }
   gl.enable(gl.CULL_FACE);
 }
 { const old = render; render = function () {
