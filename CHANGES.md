@@ -1,3 +1,9 @@
+# Unreleased — Time caves (easter egg, part 1)
+
+- **Eight time caves.** Each island has eight caves cut into its cliffs at fixed places for its seed. If the island has too few cliffs, a small basalt knoll is raised on open ground and the cave is cut into that. No cave sits in the founding vale, and trees in a cave's way are cleared. Inside, rough basalt bulges from the walls and roof, with drips. Near a cave, fog thickens, a pale mist drifts at the edges of sight, and a faint hum comes up. Walk deep inside and the cave gives a six second vision, usually of the spot you stand on, sometimes of somewhere else on the island. Then it hands you back where you were. Once the vision has shown, it will not show again until you leave the cave and come back.
+- **Three times.** *Now (2026):* the modern city from the reference photographs of Canary cities, with slab towers with balcony bands, the twin grey towers, the round tower with its blue crown, seafront hotels, beach umbrellas, palms, roads, cars, buses, people with phones and suitcases, a turning crane and a plane. Windows light up at night. *Two million years ago:* pine and laurel woods, dragon trees, a giant tortoise and a giant lizard, and a smoking volcanic cone. *Far future:* you are swimming in open sea with the island gone, among dolphins, a whale and shearwaters.
+- **Story and mechanics unchanged.** Visions do not change the story, inventory or time. The count of visions seen is saved (`timeCaves112`); old saves load unchanged.
+
 # 1.12.1 — Animal life, sounds and building shifts together (build `esmaru-1.12.1-202612081338`)
 
 One release holding three lines of work that had been apart: the 1.12 recorded sounds, the 1.11.2 building shifts and plant life from `main`, and animal life 1.11 with its fixes.

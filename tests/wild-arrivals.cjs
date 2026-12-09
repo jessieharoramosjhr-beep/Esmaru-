@@ -16,8 +16,9 @@ module.exports = (async () => {
   await new Promise(r => server.listen(0, r));
   const url = `http://localhost:${server.address().port}/index.html`;
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, serviceWorkers: 'block', ...(process.env.TOUCH ? { hasTouch: true, isMobile: true } : {}), deviceScaleFactor: (process.env.POSE || process.env.START_ONLY) && !process.env.PAD ? 2 : 1 });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, serviceWorkers: 'block', ...(process.env.TOUCH ? { hasTouch: true, isMobile: true } : {}), deviceScaleFactor: process.env.HIRES || ((process.env.POSE || process.env.START_ONLY) && !process.env.PAD) ? 2 : 1 });
   await ctx.addInitScript(() => { window.__HH_TEST = 1; });
+  if (process.env.SEED) await ctx.addInitScript(s => { window.__seed = +s; }, process.env.SEED);   /* a fixed island, for repeatable checks */
   /* PAD=1: a virtual standard gamepad the game reads like a real one; tests press it with window.__padPress(button, ms) */
   if (process.env.PAD) await ctx.addInitScript(() => {
     const B = Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 }));
