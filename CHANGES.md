@@ -171,7 +171,6 @@ First released here (it was numbered 1.12.18 on its branch, before that number w
 - **Not changed:** which hand shape a person uses (relaxed, gripping, fighting and so on) is decided exactly as before.
 - The character lab (`charlab.html`) has close-up hand views for checking: `hand`, `handL`, `handP` (palm), `handT` (thumb side) and `handB` (back).
 
-# Unreleased — Time caves (easter egg, part 1)
 # 1.12.17 — Cars on the ground (build `esmaru-1.12.17-202612100138`)
 
 - **Cars sit on their wheels and springs, like real cars.** Worked from how cars are built: each wheel hangs on its own suspension and follows the ground under it, and the body (the sprung mass) rides above on springs and dampers. Both the black SUV and the city's cars now work this way:
