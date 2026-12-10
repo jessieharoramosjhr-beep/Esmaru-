@@ -113,50 +113,7 @@ function mwKit112(M, D, dn) { const out = dn && dn.out && dn.out.everyday, m = o
     HFX = { D, k: 'cloak' }; const x = D.shH * 1.12, st = MW_PAL112.straw; hEll(M, 1, [x, T * .12, .02], [.04 * K, .14 * K, .13 * K], d => sc3(st, .86 + .14 * ((Math.floor(d[1] * 9) + Math.floor(Math.atan2(d[2], d[0]) * 5)) & 1)), { seg: 12, ring: 8 }); HFX = null;
     hEll(M, 1, [x - .01, T * .62, .02], [.008, T * .42, .008], sc3(st, .7), { seg: 5, ring: 4 }); }
 }
-/* ---------- the cars: body styles from the sheets (hatchbacks, a compact SUV, a square 4x4, a small round city car, a
-   people-carrier van, a pickup). Lofted from side profiles so the roofline, bonnet and tail read; wheels sit in arches;
-   glass all round with the pillars; lights, mirrors, a number plate. No makes, no badges. */
-const MW_CARS112 = {
-  /* [length, width, profile: [x along the car 0 nose .. 1 tail, sill height, roof/beltline height] pairs], wheel radius, glass from, to */
-  hatch: { L: 4.2, W: 1.79, H: 1.47, wr: .32, prof: [[0, .62], [.06, .78], [.27, .92], [.42, 1.42], [.8, 1.47], [.95, 1.3], [1, .98]], g0: .3, g1: .95, belt: .97 },
-  city: { L: 3.6, W: 1.68, H: 1.5, wr: .3, prof: [[0, .62], [.08, .82], [.22, .95], [.36, 1.46], [.78, 1.5], [.94, 1.32], [1, .96]], g0: .26, g1: .95, belt: .98, round: 1 },
-  suv: { L: 4.6, W: 1.86, H: 1.68, wr: .37, prof: [[0, .78], [.06, .95], [.25, 1.08], [.38, 1.62], [.85, 1.68], [.97, 1.5], [1, 1.12]], g0: .34, g1: .97, belt: 1.12 },
-  jeep: { L: 4.3, W: 1.88, H: 1.85, wr: .42, prof: [[0, .82], [.02, 1.15], [.3, 1.2], [.36, 1.82], [.96, 1.85], [1, 1.82]], g0: .35, g1: .99, belt: 1.22, square: 1 },
-  van: { L: 5.1, W: 1.93, H: 1.9, wr: .34, prof: [[0, .7], [.05, .98], [.16, 1.15], [.26, 1.86], [.98, 1.9], [1, 1.85]], g0: .24, g1: .99, belt: 1.15 },
-  pickup: { L: 5.4, W: 1.98, H: 1.9, wr: .42, prof: [[0, .95], [.03, 1.2], [.28, 1.3], [.36, 1.88], [.6, 1.9], [.64, 1.3], [1, 1.25]], g0: .36, g1: .62, belt: 1.32, bed: 1 }
-};
+/* ---------- the cars' paints (the cars themselves are 54o's, made like the black SUV) */
 /* no black: in 2026 a black car means the men from the SUV (54m), and nothing else may look like it */
 const MW_CARCOL112 = [[.92, .93, .92], [.92, .93, .92], [.74, .76, .79], [.74, .76, .79], [.2, .32, .55], [.3, .33, .37], [.55, .12, .1], [.4, .44, .3], [.5, .52, .55], [.96, .96, .95]];
-/* one car into a time-cave mesh builder M (tcMB112): at x,z on the ground g, heading along +x (ax=1) or +z, its colour */
-function mwCar112(M, x, z, g, alongX, sgn, kind, col) { const C = MW_CARS112[kind] || MW_CARS112.hatch, L = C.L, W = C.W, hw = W / 2;
-  const P = (u, h, s) => { const a = (u - .5) * L * sgn; return alongX ? [x + a, g + h, z + s] : [x + s, g + h, z + a]; };   /* u 0 nose .. 1 tail, s across */
-  const prof = C.prof, topAt = u => { for (let i = 0; i < prof.length - 1; i++) if (u <= prof[i + 1][0]) { const t = (u - prof[i][0]) / (prof[i + 1][0] - prof[i][0]); return prof[i][1] + (prof[i + 1][1] - prof[i][1]) * t; } return prof[prof.length - 1][1]; };
-  const N = 18, sill = C.wr * .9, glass = [.12, .15, .19], gl2 = [.3, .36, .44], dark = [.06, .06, .07], tuck = C.round ? .14 : C.square ? .03 : .08;
-  const nrm = (a, b, c) => { const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2]; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz) || 1; return [nx / l, ny / l, nz / l]; };
-  const Q = (a, b, c, d, cl) => M.quad(a, b, c, d, cl, 0, nrm(a, b, c));
-  for (let i = 0; i < N; i++) { const u0 = i / N, u1 = (i + 1) / N, t0 = topAt(u0), t1 = topAt(u1), bl = C.belt;
-    const inG = (u0 + u1) / 2 > C.g0 && (u0 + u1) / 2 < C.g1 && Math.min(t0, t1) > bl + .15;
-    /* the roof narrows over the glasshouse (tumblehome); the body below the beltline is full width */
-    const rw0 = t0 > bl + .15 ? hw - tuck - .12 : hw, rw1 = t1 > bl + .15 ? hw - tuck - .12 : hw, b0 = Math.min(t0, bl), b1 = Math.min(t1, bl);
-    for (const s of [-1, 1]) { /* sides: lower body, then glass or body up to the roof */
-      Q(P(u0, sill, s * hw), P(u1, sill, s * hw), P(u1, b1, s * hw), P(u0, b0, s * hw), col);
-      if (t0 > bl || t1 > bl) Q(P(u0, b0, s * hw), P(u1, b1, s * hw), P(u1, Math.max(b1, t1), s * rw1), P(u0, Math.max(b0, t0), s * rw0), inG ? [glass, glass, gl2, gl2] : col); }
-    /* roof or bonnet/boot top */
-    Q(P(u0, t0, -rw0), P(u0, t0, rw0), P(u1, t1, rw1), P(u1, t1, -rw1), t0 > bl + .15 && t1 > bl + .15 ? (C.bed && u0 > .62 ? dark : col) : (Math.abs(t1 - t0) > .25 ? [glass, glass, gl2, gl2] : col));
-    /* the underside and sills, dark */
-    Q(P(u0, sill, hw), P(u1, sill, hw), P(u1, sill, -hw), P(u0, sill, -hw), dark); }
-  /* nose and tail faces, with lamps and a plate */
-  for (const [u, s] of [[0, 1], [1, -1]]) { const t = topAt(u); Q(P(u, sill, -hw), P(u, sill, hw), P(u, t, hw), P(u, t, -hw), col);
-    const off = (u ? 1 : -1) * .012, lamp = u ? [.75, .08, .06] : [.95, .93, .85], ly = Math.min(t - .08, C.belt - .06);
-    for (const sd of [-1, 1]) Q(P(u + off / L * sgn, ly - .16, sd * (hw - .1)), P(u + off / L * sgn, ly - .16, sd * (hw - .42)), P(u + off / L * sgn, ly, sd * (hw - .42)), P(u + off / L * sgn, ly, sd * (hw - .1)), lamp);
-    Q(P(u + off / L * sgn, sill + .12, -.26), P(u + off / L * sgn, sill + .12, .26), P(u + off / L * sgn, sill + .24, .26), P(u + off / L * sgn, sill + .24, -.26), [.92, .92, .88]);
-    if (!u) Q(P(off / L * sgn, sill + .02, -hw + .15), P(off / L * sgn, sill + .02, hw - .15), P(off / L * sgn, sill + .13, hw - .15), P(off / L * sgn, sill + .13, -hw + .15), dark); }
-  /* wheels in their arches: a dark tyre disc each side with a silver hub */
-  for (const u of [.17, .8]) for (const s of [-1, 1]) { const c = P(u, C.wr, s * (hw + .005)); const R = C.wr, n = 10;
-    for (let k = 0; k < n; k++) { const a0 = k / n * 6.2832, a1 = (k + 1) / n * 6.2832, o = (a, r) => alongX ? [c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r, c[2]] : [c[0], c[1] + Math.sin(a) * r, c[2] + Math.cos(a) * r];
-      M.tri(c, o(a0, R), o(a1, R), [.05, .05, .055], 0, alongX ? [0, 0, s] : [s, 0, 0]); M.tri([c[0] + (alongX ? 0 : s * .01), c[1], c[2] + (alongX ? s * .01 : 0)], o(a0, R * .55), o(a1, R * .55), [.62, .63, .65], 0, alongX ? [0, 0, s] : [s, 0, 0]); } }
-  /* door mirrors */
-  for (const s of [-1, 1]) { const p = P(C.g0 + .02, C.belt + .1, s * (hw + .1)); M.box(p[0] - .07, p[1] - .06, p[2] - .07, p[0] + .07, p[1] + .06, p[2] + .07, col); }
-  if (C.square) { const p = P(1.02, C.belt, 0); M.box(p[0] - .4, p[1] - .4, p[2] - .4, p[0] + .4, p[1] + .4, p[2] + .4, dark); }   /* the 4x4's spare wheel on the tail door */
-}
 /* [MODERN WEAR v1.12] END */

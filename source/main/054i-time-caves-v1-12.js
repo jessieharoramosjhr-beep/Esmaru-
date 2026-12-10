@@ -2,7 +2,11 @@
    Eight caves, carved at the shore when a world is made (054k draws them as sea caves). Near one: a faint hum and
    thick fog. Walk in and the cave mouth shows itself in another time for six seconds: you stand where you stood,
    looking out, and only the time is different:
-   - NOW (2026): the Canarian resort city, after the reference photographs (Las Palmas, Puerto de la Cruz, Santa Cruz):
+   - NOW (2026): in the game's history the island was colonised and is part of the United States by 2026, and it is
+     both, the way Puerto Rico is: American roads (yellow centre lines, white lane lines, US crosswalks and signals on
+     mast arms, utility poles, the traffic) with the signs in Spanish (PARE, CEDA, NO ESTACIONE; speed limits in mph,
+     distances in km), in a Canary resort city (its buildings, plazas, palms and street life), after the reference
+     photographs (Las Palmas, Puerto de la Cruz, Santa Cruz):
      ochre, beige, salmon and white slab towers striped with balcony bands, the twin grey towers with their
      vertical window strips and white crowns, the round tower ringed with balconies under a blue sign band,
      mid-rise blocks with rooftop tanks and dishes, hotels with blue pools, gold sand beaches (Saharan sand, shipped in since 1973) and breakwater,
@@ -390,8 +394,9 @@ function tcHillHouse112(M, x, z, R) { const w = 4 + R() * 4, d = 4 + R() * 3, g 
   M.box(x, yt, z, x + w, yt + .5, z + .15, tcJit112(c, .95)); }
 /* the city's palms are the island's own animated palm (palm119, drawn and swayed by the game's tree renderer, see v.trees) */
 function tcLamp112(M, x, z, gy) { const g = gy === undefined ? tcH112(x, z) : gy; M.box(x - .08, g, z - .08, x + .08, g + 6, z + .08, [.3, .32, .34]); M.box(x - .08, g + 5.8, z - .08, x + 1.3, g + 5.95, z + .08, [.3, .32, .34]); M.box(x + .9, g + 5.6, z - .2, x + 1.4, g + 5.8, z + .2, [.95, .9, .7], 1); (M.lamps || (M.lamps = [])).push(gy === undefined ? [x + 1.15, z] : [x + 1.15, z, gy]); }
-function tcCarStatic112(M, x, z, alongX, col, gy) { const g = gy === undefined ? tcH112(x, z) : gy, kinds = ['hatch', 'hatch', 'city', 'suv', 'suv', 'jeep', 'van', 'pickup'];
-  mwCar112(M, x, z, g, alongX, 1, kinds[Math.floor(tcHash112(x * 13, z * 13, 5) * kinds.length)], col || MW_CARCOL112[Math.floor(tcHash112(x * 7, z * 7, 6) * MW_CARCOL112.length)]); }
+/* a parked car: noted with the city and drawn as one of the city's smooth cars (54o), nose in or out of its bay */
+function tcCarStatic112(M, x, z, alongX, col, gy) { const g = gy === undefined ? bcGround112(x, z) : gy, kinds = ['hatch', 'hatch', 'city', 'suv', 'suv', 'jeep', 'van', 'pickup'];
+  (M.cars || (M.cars = [])).push({ x, z, g, yaw: (alongX ? Math.PI / 2 : 0) + (tcHash112(x * 3, z * 3, 9) < .5 ? 0 : Math.PI), kind: kinds[Math.floor(tcHash112(x * 13, z * 13, 5) * kinds.length)], col: col || MW_CARCOL112[Math.floor(tcHash112(x * 7, z * 7, 6) * MW_CARCOL112.length)] }); }
 
 /* The city the island becomes. It is one city, not a new one each time: every block is laid on the island's own 24 m
    grid in world coordinates and draws its dice from its own place and the island's seed, so every cave and every visit
@@ -505,13 +510,13 @@ function tcModernDNA112(R) { const fem = R() < .5, u = R(), skin = u < .55 ? .04
 function tcPeople112(v, t) { const cam = v.cam, out = [];
   const ox = v.ox ?? cam.x, oz = v.oz ?? cam.z;
   for (const p of v.people) { const c = p.alongX ? cam.x - ox : cam.z - oz; let s = p.s + p.v * t; s = c + ((s - c + 70) % 140 + 140) % 140 - 70; const x = p.alongX ? ox + s : p.line, z = p.alongX ? p.line : oz + s; if (tcH112(x, z) < SEA + 2.4 || tcSlope112(x, z) > .55) continue;
-    out.push({ dn: p.dn, x, z, y: tcH112(x, z) + .1, yaw: p.alongX ? (p.v > 0 ? -Math.PI / 2 : Math.PI / 2) : (p.v > 0 ? Math.PI : 0), anim: Math.abs(p.s + p.v * t) * 2.6, mvf: 1, o: p.phone ? { talk: true } : {} }); }
-  for (const p of v.tour) out.push({ dn: p.dn, x: p.x, z: p.z, y: tcH112(p.x, p.z) + .1, yaw: p.face + Math.sin(t * .8) * .15, anim: 0, mvf: 0, o: { talk: true } });
+    out.push({ dn: p.dn, x, z, y: bcGround112(x, z) + .01, yaw: p.alongX ? (p.v > 0 ? -Math.PI / 2 : Math.PI / 2) : (p.v > 0 ? Math.PI : 0), anim: Math.abs(p.s + p.v * t) * 2.6, mvf: 1, o: p.phone ? { talk: true } : {} }); }
+  for (const p of v.tour) out.push({ dn: p.dn, x: p.x, z: p.z, y: bcGround112(p.x, p.z) + .01, yaw: p.face + Math.sin(t * .8) * .15, anim: 0, mvf: 0, o: { talk: true } });
   return out; }
-function tcNowDyn112(M, v, t) { const cam = v.cam, ox = v.ox ?? cam.x, oz = v.oz ?? cam.z;
+function tcNowDyn112(M, v, t) { const cam = v.cam, ox = v.ox ?? cam.x, oz = v.oz ?? cam.z; v.ccDyn = [];
   for (const c of v.cars) { const cc = c.alongX ? cam.x - ox : cam.z - oz; let s = c.s + c.v * t; s = cc + ((s - cc + 150) % 300 + 300) % 300 - 150; const x = c.alongX ? ox + s : c.line, z = c.alongX ? c.line : oz + s, g = tcH112(x, z);
     if (v.clear && v.clear(x, z)) continue; if (g < SEA + 3.6 || tcSlope112(x, z) > .55) continue;
-    if (!c.bus) { if (Math.hypot(x - cam.x, z - cam.z) < 160) mwCar112(M, x, z, g + .1, c.alongX, -Math.sign(c.v), c.kind, c.col); continue; }
+    if (!c.bus) { if (Math.hypot(x - cam.x, z - cam.z) < 160) v.ccDyn.push({ c, x, z, d: Math.abs(c.v) * t }); continue; }   /* drawn by 54o */
     const L = c.bus ? 6 : 2.15, W = c.bus ? 1.25 : .9, H = c.bus ? 3.1 : 1.05, a = c.alongX ? L : W, b = c.alongX ? W : L, col = c.bus ? [.97, .8, .08] : c.col;
     M.box(x - a, g + .35, z - b, x + a, g + H, z + b, col); if (c.bus) { M.box(x - a - .02, g + 1.5, z - b - .02, x + a + .02, g + 2.5, z + b + .02, [.15, .2, .26], 1); } else { const ca = c.alongX ? a * .55 : a, cb = c.alongX ? b : b * .55; M.box(x - ca, g + H, z - cb, x + ca, g + H + .55, z + cb, [.16, .2, .26]); }
     const hd = Math.sign(c.v), fx = c.alongX ? x + hd * (a + .02) : x, fz = c.alongX ? z : z + hd * (b + .02); if (c.alongX) M.panel('z', fx, hd, z - b + .1, z + b - .1, g + .6, g + .85, [1, .95, .8], 1); else M.panel('x', fz, hd, x - a + .1, x + a - .1, g + .6, g + .85, [1, .95, .8], 1); }
@@ -646,7 +651,7 @@ function tcCity112() { const key = TC112.hgKey + ':' + Math.round(phaseOf(tod) *
     for (let i = 0; i < RR.length - 1; i++) for (let j = 0; j < SEG; j++) { const a0 = j / SEG * 6.2832, a1 = (j + 1) / SEG * 6.2832;
       L.quad(pt(RR[i], a0), pt(RR[i], a1), pt(RR[i + 1], a1), pt(RR[i + 1], a0), [col(KK[i]), col(KK[i]), col(KK[i + 1]), col(KK[i + 1])], 0, [0, 1, 0]); } }
   const pa = new Float32Array(L.V); if (!TC112.pbuf) TC112.pbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TC112.pbuf); gl.bufferData(gl.ARRAY_BUFFER, pa, gl.STATIC_DRAW);
-  C = TC112.city = Object.assign(r, { key, n: arr.length / 10, pn: pa.length / 10 }); TC112.ms.city = Math.round(performance.now() - t0); return C; }
+  C = TC112.city = Object.assign(r, { key, n: arr.length / 10, pn: pa.length / 10, parked: M.cars || [] }); TC112.ms.city = Math.round(performance.now() - t0); return C; }
 /* the people's bodies are built before the vision opens, while the light is still white */
 function tcWarm112(v) { const base = HU.res; try { for (const p of v.people) { HU.res = Math.max(.3, base * .6); meshFor(p.dn, 30, 'everyday', null); } for (const p of v.tour) { HU.res = base; meshFor(p.dn, 30, 'everyday', null); } } finally { HU.res = base; } }
 /* drawing the island: the game's own passes, with the island's moods (dread fog, sea fog) and anything built held back */

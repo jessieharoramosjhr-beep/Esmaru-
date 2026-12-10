@@ -1,4 +1,4 @@
-# 1.12.17 — Real hands on everyone (build `esmaru-1.12.17-202612100139`)
+# 1.12.18 — Real hands on everyone (build `esmaru-1.12.17-202612100139`)
 
 - **The hands you see in third person are real hands now, on your body and on everyone else's.** Villagers, Originals, the crew and your own character all had a mitten: the four fingers moved together as one block, and up close one hand could look like a torn claw. The rig always had bones for every finger; the mesh just didn't use them. Now each body's hand is modelled the way the first-person hand is:
   - a palm that narrows to the wrist and widens to the knuckles, with the pads at the base of the thumb and little finger and a domed back;
@@ -13,6 +13,22 @@
 - The character lab (`charlab.html`) has close-up hand views for checking: `hand`, `handL`, `handP` (palm), `handT` (thumb side) and `handB` (back).
 
 # Unreleased — Time caves (easter egg, part 1)
+
+# 1.12.17 — Cars on the ground (build `esmaru-1.12.17-202612100138`)
+
+- **Cars sit on their wheels and springs, like real cars.** Worked from how cars are built: each wheel hangs on its own suspension and follows the ground under it, and the body (the sprung mass) rides above on springs and dampers. Both the black SUV and the city's cars now work this way:
+  - **Every wheel stands on the ground right under it**, tilted to that ground, whatever the body is doing. Before, the four wheels were fixed to the body, so on uneven ground a wheel could float or sink.
+  - **The body moves on its springs:** it bounces at about 1.3 times a second and settles within a cycle or so. Braking hard (three quarters of g) dips the SUV's nose about a degree and a half; when it stops, the nose rocks back past level and settles. Pulling away squats it a little. When the two men climb out on the right, that side sinks as their weight goes onto the sill, and the car rises about a centimetre once they are off.
+  - **The tyres carry the weight:** each flattens by a couple of centimetres where it meets the road, with its sidewall bulging just above, and the front tyres flatten more while the car brakes and its weight moves forward.
+  - **Contact shadows:** a small, nearly black shadow under each tyre where the rubber presses on the road, and the body's shadow is laid over the ground in a grid so it follows every rise and dip instead of cutting through them.
+- **The city's cars are real cars now.** They were flat-shaded boxes drawn 10 cm above the road, with a flat disc painted on each side for a wheel. There are six kinds, each with its own real proportions (wheelbase and overhangs, ground clearance, belt and roof height, the rake of the windscreen and the tail, tyre size), each one smooth surface:
+  - a family hatchback, a small city car, a compact crossover, a square-cut 4x4 with its spare wheel on the tailgate, a panel van and a double-cab pickup with an open bed;
+  - wheel arches with rolled lips, bumpers, door mirrors, real tyres and alloy wheels that turn as they drive;
+  - clear-coat paint in each car's colour, glass with its frames and B-pillar, headlamps with a lens and a daytime strip, tail lamps, a slim grille and an intake in the bumper, plate, sills, door shut lines and handles; no makes and no badges;
+  - moving cars carry the road's small ride, a few millimetres of heave, pitch and roll; parked cars stand nose in or out of their bays.
+- **Standing on the paving.** The city's roads and kerbs are laid 10 cm over the island's ground. The SUV stood on the ground under the paving, so its tyres sank into the road; the people walking in the city stood 10 cm above the ground wherever there was no paving. Cars and people now stand on whatever is there: the paving, a terrace or the bare ground.
+- **The 2026 setting.** In the game's history the island was colonised and is part of the United States by 2026, and it is both, the way Puerto Rico is: American roads (yellow centre lines, white lane lines, US crosswalks and signals, utility poles, the traffic mix) with the signs in Spanish, in a Canary resort city. The code now says so; the streets are rebuilt to it next.
+
 # 1.12.16 — Time caves (easter egg, part 1) (build `esmaru-1.12.16-202612100050`)
 
 - **Eight time caves.** Each island has eight caves cut into its cliffs at fixed places for its seed. If the island has too few cliffs, a small basalt knoll is raised on open ground and the cave is cut into that. No cave sits in the founding vale, and trees in a cave's way are cleared. Inside, rough basalt bulges from the walls and roof, with drips. Near a cave, fog thickens, a pale mist drifts at the edges of sight, and a faint hum comes up. Walk deep inside and the cave gives a six second vision, usually of the spot you stand on, sometimes of somewhere else on the island. Then it hands you back where you were. Once the vision has shown, it will not show again until you leave the cave and come back.
