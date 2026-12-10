@@ -25,6 +25,8 @@ const bcSmax112 = (a, b, k) => -bcSmin112(-a, -b, k);
 /* the car's own measures, in metres: x across (+x the right side), y up from the ground, z along (+z forward) */
 const BC_AX112 = [[1.62, .485], [-1.38, .49]];   /* axle z, arch radius */
 const BC_WR112 = .415, BC_TRACK112 = .86;
+/* the SUV's measures for the pose and the shadow: track, axles, tyre, the height it pitches about, tyre give, shadow */
+const BC_KSUV112 = { T: BC_TRACK112, zf: BC_AX112[0][0], zr: BC_AX112[1][0], wr: BC_WR112, ph: .62, df: .019, sx: 1.12, sz: 2.75, sh: .85 };
 function bcSdf112(x, y, z) {
   const ax = Math.abs(x);
   /* the tub: rounded in plan at the corners, the fascia leaning back above the bumper, the hood falling a little to the front */
@@ -208,14 +210,19 @@ function bcBuild112() { if (BC112.mesh) return BC112.mesh; const t0 = performanc
   BC112.ms = Math.round(performance.now() - t0); return (BC112.mesh = { vb, ib, I32, parts, nv, ni }); }
 /* ---------- the finish ---------- */
 function bcProg112() { if (BC112.prog) return BC112.prog;
-  BC112.prog = mkProg(`attribute vec3 aPos,aNor;attribute float aM;uniform mat4 uVP,uM;uniform vec3 uCam;varying vec3 vW,vN,vL,vNL;varying float vM,vD;
-void main(){vec4 w=uM*vec4(aPos,1.);vW=w.xyz;vN=(uM*vec4(aNor,0.)).xyz;vL=aPos;vNL=aNor;vM=aM;vD=length(w.xyz-uCam);gl_Position=uVP*w;}`,
+  BC112.prog = mkProg(`attribute vec3 aPos,aNor;attribute float aM;uniform mat4 uVP,uM;uniform vec3 uCam;uniform vec4 uWh;varying vec3 vW,vN,vL,vNL;varying float vM,vD;
+void main(){vec3 p=aPos,q=aNor;
+/* a wheel (uWh.w): it turns about its axle here, then the tyre, carrying the car's weight, flattens where it meets the road (uWh.y the
+   deflection, uWh.z the tyre's radius) and its sidewalls bulge out just above the flat */
+if(uWh.w>.5){float c=cos(uWh.x),s=sin(uWh.x);p=vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);q=vec3(q.x,c*q.y-s*q.z,s*q.y+c*q.z);
+ if(aM>2.5&&aM<3.5){float fl=uWh.y-uWh.z,b=smoothstep(fl+.1,fl,p.y);p.x+=sign(p.x)*uWh.y*.7*b*smoothstep(.06,.13,abs(p.x));if(p.y<fl){p.y=fl;q=normalize(mix(q,vec3(0.,-1.,0.),.85));}}}
+vec4 w=uM*vec4(p,1.);vW=w.xyz;vN=(uM*vec4(q,0.)).xyz;vL=aPos;vNL=aNor;vM=aM;vD=length(w.xyz-uCam);gl_Position=uVP*w;}`,
 `#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec3 uCam,uSun,uSkyCol,uTop,uHor;uniform float uSkyLevel,uAmb,uSunW,uHead,uBrake,uDrl,uSpin;varying vec3 vW,vN,vL,vNL;varying float vM,vD;${FOGF}
+uniform vec3 uCam,uSun,uSkyCol,uTop,uHor,uPaint;uniform vec4 uK1,uK2,uK3,uK4;uniform float uSkyLevel,uAmb,uSunW,uHead,uBrake,uDrl,uSpin,uKind,uShell;varying vec3 vW,vN,vL,vNL;varying float vM,vD;${FOGF}
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
 /* what the car mirrors: the sky, a band of trees and buildings along the horizon, the street below */
@@ -226,10 +233,33 @@ vec3 env(vec3 r){float y=r.y,az=atan(r.z,r.x);vec3 sky=mix(uHor*1.15,uTop*1.1,sm
  vec3 c=mix(sky,tre,band*.92);vec3 grd=mix(uHor*.5,vec3(.07,.075,.07)*(uSkyLevel+.15),smoothstep(-.01,-.25,y));return y<0.?grd:c;}
 float line(float d,float w){return 1.-smoothstep(w*.5,w,abs(d));}
 float box(vec2 p,vec2 c,vec2 h,float r){vec2 q=abs(p-c)-h+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
-void main(){vec3 n=normalize(vN),V=normalize(uCam-vW);float m=floor(vM+.5);bool bk=!gl_FrontFacing;if(bk){n=-n;m=6.;}
+void main(){vec3 n=normalize(vN),V=normalize(uCam-vW);float m=floor(vM+.5);if(uShell>.5)m=vM>5.?10.:0.;/* a city car's shell is only paint or wheel well: no blend between */bool bk=!gl_FrontFacing;if(bk){n=-n;m=6.;}
  vec3 L=vL,NL=normalize(vNL);float ax=abs(L.x),w=.0035+vD*.0007,aa=w;
  vec3 alb=vec3(.016);float f0=.06,rf=1.,sp=1400.,spk=45.,mt=0.,em=0.,ke=1.7;vec3 emc=vec3(0.);
- if(m<.5){/* the body's shell: first, where the glass, lamps, grille and black trim fall on it */
+ if(m<.5&&uKind>.5){/* any other car (54o): the same finish, its lines worked out from its own measures. uK1 belt, roof,
+   half width, half length; uK2 the windscreen (z at the belt, run per height) and the tail (the same); uK3 tumblehome,
+   ground clearance, the pickup's bed, the B-pillar's z; uK4 the axles, the tyre's radius */
+  bool side=abs(NL.x)>.42;float bl=uK1.x,rf0=uK1.y,hwc=uK1.z,hl=uK1.w,cl=uK3.y,dy=max(0.,L.y-bl);
+  float zw=uK2.x-dy*uK2.y,zb=uK2.z+dy*uK2.w,hwy=hwc-.02-dy*uK3.x,g=0.;bool up=L.y>bl+.03&&L.y<rf0-.045&&NL.y<.8;
+  if(up&&side){float e=min(min(zw-.07-L.z,L.z-zb-.07),min(L.y-bl-.045,rf0-.06-L.y));if(e>0.)g=e<.018?2.:1.;if(abs(L.z-uK3.w)<.045)g=2.;}
+  if(up&&NL.z>.25&&L.z>zw-.25){float e=min(hwy-.07-ax,min(L.y-bl-.05,rf0-.07-L.y));if(e>0.)g=e<.03?2.:1.;}
+  if(up&&NL.z<-.25&&L.z<zb+.25){float e=min(hwy-.08-ax,min(L.y-bl-.07,rf0-.08-L.y));if(e>0.)g=e<.03?2.:1.;}
+  if(g>1.5)m=5.;else if(g>.5)m=1.;
+  if(m<.5&&L.z>hl-.4&&NL.z>.3){float hb=box(vec2(ax,L.y),vec2(hwc-.25,bl-.1),vec2(.17,.055),.03);
+   if(hb<0.){m=7.;float d=length(vec2(ax-(hwc-.31),L.y-(bl-.1)))-.035;if(d<0.)m=d>-.008?2.:15.;if(abs(L.y-(bl-.06))<.006)m=12.;}else if(hb<.008)m=2.;
+   else if(ax<hwc-.47&&L.y>bl-.3&&L.y<bl-.15)m=14.;/* a slim upper grille between the lamps */
+   else if(ax<hwc-.36&&L.y>cl+.1&&L.y<cl+.27)m=box(vec2(ax,L.y),vec2(0.,cl+.185),vec2(hwc-.36,.085),.04)<0.?14.:0.;/* the intake in the bumper */
+   else if(L.y<cl+.08)m=5.;}
+  if(m<.5&&L.z<-hl+.4&&NL.z<-.3){float tb=box(vec2(ax,L.y),vec2(hwc-.15,bl-.07),vec2(.12,.08),.02);
+   if(tb<0.)m=8.;else if(ax<.25&&abs(L.y-(cl+.36))<.06)m=9.;else if(L.y<cl+.12)m=5.;}
+  if(m<.5&&side&&L.y<cl+.09)m=5.;
+  if(m<.5){float sd=0.;
+   if(side&&L.y>cl+.06&&L.y<bl+.02){float z1=uK4.x-uK4.z-.12,z3=uK4.y+uK4.z+.16;sd=max(sd,line(L.z-z1,w));sd=max(sd,line(L.z-uK3.w,w));if(uK3.z<.5&&z3<uK3.w-.4)sd=max(sd,line(L.z-z3,w));
+    if(abs(L.y-(bl-.12))<.012&&(abs(L.z-(uK3.w-.15))<.07||abs(L.z-(z3+.12))<.07))sd=max(sd,.8);}
+   if(NL.y>.55&&L.z>zw+.03){sd=max(sd,line(L.z-(zw+.06),w)*step(ax,hwc-.08));}
+   alb=uPaint*(1.-sd);rf=1.-.92*sd;f0=.05;sp=1800.;spk=38.;ke=1.;/* a clear coat's own reflection, not the black SUV's mirror */
+   if(side){float cr=smoothstep(bl-.2,bl-.19,L.y)-smoothstep(bl-.18,bl-.165,L.y);n=normalize(n+vec3(0.,.5,0.)*cr);}}}
+ else if(m<.5){/* the body's shell: first, where the glass, lamps, grille and black trim fall on it */
   bool side=abs(NL.x)>.42;float hw=1.-max(0.,L.y-1.2)*.26,zA=1.17-(L.y-1.27)*1.2097;
   float g=0.,ch=0.;
   if(side&&ax>.6){float dg=max(max(1.292-L.y,L.y-1.812),max(L.z-zA,-2.22-L.z));
@@ -298,21 +328,39 @@ const bcM4112 = { I: () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
   T(x, y, z) { const o = bcM4112.I(); o[12] = x; o[13] = y; o[14] = z; return o; },
   Ry(a) { const c = Math.cos(a), s = Math.sin(a); return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]; },
   Rx(a) { const c = Math.cos(a), s = Math.sin(a); return [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]; },
-  Rz(a) { const c = Math.cos(a), s = Math.sin(a); return [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; } };
+  Rz(a) { const c = Math.cos(a), s = Math.sin(a); return [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; },
+  S(k) { return [k, 0, 0, 0, 0, k, 0, 0, 0, 0, k, 0, 0, 0, 0, 1]; } };
 /* a car's pose: where it stands (x, z, the heading yaw: its nose points along (sin yaw, cos yaw)), the ground under each
    wheel, how far its wheels have turned, how far the nose dips, how wide each right-hand door stands, the lamps */
 function bcPose112(c, groundAt) { const M4 = bcM4112, s = Math.sin(c.yaw), co = Math.cos(c.yaw), at = (lx, lz) => groundAt(c.x + co * lx + s * lz, c.z - s * lx + co * lz);
-  const hf = (at(-BC_TRACK112, 1.62) + at(BC_TRACK112, 1.62)) / 2, hr = (at(-BC_TRACK112, -1.38) + at(BC_TRACK112, -1.38)) / 2, hl = (at(-BC_TRACK112, 1.62) + at(-BC_TRACK112, -1.38)) / 2, hR = (at(BC_TRACK112, 1.62) + at(BC_TRACK112, -1.38)) / 2;
-  const pitch = Math.atan2(hf - hr, 3.0) + (c.dive || 0), roll = Math.atan2(hl - hR, 1.72), y = (hf * 1.38 + hr * 1.62) / 3.0;
-  /* the body rides on its springs: the dive tips it about the middle; the wheels stay on the ground */
-  const W = M4.mul(M4.mul(M4.T(c.x, y, c.z), M4.Ry(c.yaw)), M4.mul(M4.Rx(-Math.atan2(hf - hr, 3.0)), M4.Rz(roll)));
-  const Bd = M4.mul(W, M4.mul(M4.T(0, .02, .12), M4.mul(M4.Rx(-(c.dive || 0)), M4.T(0, 0, -.12))));
+  const K = c.K || BC_KSUV112, T = K.T, zf = K.zf, zr = K.zr, WB = zf - zr, ph = K.ph, wk = K.wr / BC_WR112;
+  const hf = (at(-T, zf) + at(T, zf)) / 2, hr = (at(-T, zr) + at(T, zr)) / 2, hl = (at(-T, zf) + at(-T, zr)) / 2, hR = (at(T, zf) + at(T, zr)) / 2;
+  const rp = Math.atan2(hf - hr, WB), rr = Math.atan2(hl - hR, 2 * T), y = (hf * -zr + hr * zf) / WB, S = c.sus || { h: 0, p: 0, r: 0 };
+  /* the road's plane under the four tyres; the body rides above it on its springs: heave, pitch about a point near its
+     centre of mass (a little ahead of the middle, at about hip height) and roll */
+  const W = M4.mul(M4.mul(M4.T(c.x, y, c.z), M4.Ry(c.yaw)), M4.mul(M4.Rx(-rp), M4.Rz(rr)));
+  const Bd = M4.mul(W, M4.mul(M4.T(0, S.h, .15), M4.mul(M4.T(0, ph, 0), M4.mul(M4.mul(M4.Rx(-S.p), M4.Rz(S.r)), M4.T(0, -ph, -.15)))));
   const out = { body: Bd, wheels: [] };
-  BC_DOORS112.forEach((d, i) => { const a = (c.doors ? c.doors[i] : 0) * d.open; out[d.k] = M4.mul(Bd, M4.mul(M4.T(.99, 0, d.hz), M4.mul(M4.Ry(-a), M4.T(-.99, 0, -d.hz)))); });
-  for (const [za] of BC_AX112) for (const sd of [-1, 1]) { const st = za > 0 ? (c.steer || 0) : 0; out.wheels.push({ k: sd < 0 ? 'wl' : 'wr', m: M4.mul(W, M4.mul(M4.T(sd * BC_TRACK112, BC_WR112, za), M4.mul(M4.Ry(st), M4.Rx(c.spin || 0)))) }); }
-  out.y = y; out.pitch = pitch; return out; }
+  if (!c.K) BC_DOORS112.forEach((d, i) => { const a = (c.doors ? c.doors[i] : 0) * d.open; out[d.k] = M4.mul(Bd, M4.mul(M4.T(.99, 0, d.hz), M4.mul(M4.Ry(-a), M4.T(-.99, 0, -d.hz)))); });
+  /* each wheel on its own: it stands on the ground right under it, tilted to that ground, whatever the body does; the
+     tyre gives under its share of the weight, more at the front as the car brakes and the load moves forward */
+  for (const za of [zf, zr]) for (const sd of [-1, 1]) { const lx = sd * T, wx = c.x + co * lx + s * za, wz = c.z - s * lx + co * za, g = groundAt(wx, wz);
+    const ga = Math.atan2(at(lx, za + .2) - at(lx, za - .2), .4), gc = Math.atan2(at(lx - .12, za) - at(lx + .12, za), .24), st = za > 0 ? (c.steer || 0) : 0;
+    const ld = 1 + (za > 0 ? 1 : -1) * S.p * 9 - sd * S.r * 6, df = Math.max(.006, Math.min(.034, K.df * ld));
+    out.wheels.push({ k: sd < 0 ? 'wl' : 'wr', df, m: M4.mul(M4.mul(M4.T(wx, g, wz), M4.Ry(c.yaw)), M4.mul(M4.mul(M4.Rx(-ga), M4.Rz(gc)), M4.mul(M4.T(0, K.wr - df, 0), M4.mul(M4.Ry(st), M4.S(wk))))), g, x: wx, z: wz, wk }); }
+  out.y = y; out.pitch = rp + S.p; return out; }
+/* the springs: a full-size SUV's body bounces at about 1.3 times a second and settles within a cycle or so (damped to
+   about a third of critical); braking hard (three quarters of g) dips the nose about a degree and a half, and when it
+   stops the nose comes back up past level and settles; pulling away squats it a little; weight getting out of one side
+   dips that side, then the body rises once the weight is off. Worked in small steps so a slow frame cannot blow it up. */
+function bcSusp112(c, dt) { const S = c.sus || (c.sus = { h: 0, hv: 0, p: 0, pv: 0, r: 0, rv: 0, vp: c.v || 0, a: 0, occ: 3 });
+  if (!(dt > 0)) return; const a = ((c.v || 0) - S.vp) / dt; S.vp = c.v || 0; S.a += (a - S.a) * Math.min(1, dt * 30);
+  const pT = S.a < 0 ? -S.a * .0036 : -S.a * .0022, hT = (3 - (c.occ ?? S.occ)) * .0042 - Math.abs(S.a) * .0004, rT = c.lean || 0;
+  const n = Math.min(80, Math.ceil(dt / (1 / 240))), h = dt / n, wp = 7.9, wh = 8.5, wr = 10, zp = .32, zh = .3, zr = .36;
+  for (let i = 0; i < n; i++) { S.pv += (wp * wp * (pT - S.p) - 2 * zp * wp * S.pv) * h; S.p += S.pv * h; S.hv += (wh * wh * (hT - S.h) - 2 * zh * wh * S.hv) * h; S.h += S.hv * h;
+    S.rv += (wr * wr * (rT - S.r) - 2 * zr * wr * S.rv) * h; S.r += S.rv * h; } }
 /* draw one car: sk is the sky (skyState), the fog as the pass has it */
-function bcDraw112(c, sk, amb, fn, ff, fc, groundAt) { const mesh = bcBuild112(); if (!mesh) return; const pr = bcProg112(), Q = bcPose112(c, groundAt);
+function bcDraw112(c, sk, amb, fn, ff, fc, groundAt) { const mesh = c.K ? c.K.mesh : bcBuild112(); if (!mesh) return; const K = c.K || BC_KSUV112; const pr = bcProg112(), Q = bcPose112(c, groundAt);
   const s0 = sunDir(), sl = Math.hypot(s0[0], s0[1], s0[2]) || 1, s = [s0[0] / sl, s0[1] / sl, s0[2] / sl], sw = Math.max(0, Math.min(1, (s[1] - .03) * 4)) * Math.max(0, Math.min(1, skyDay() * 1.4));
   gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aNor, pr.a.aM); gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vb); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ib);
   gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(pr.a.aNor, 3, gl.FLOAT, false, 28, 12); gl.vertexAttribPointer(pr.a.aM, 1, gl.FLOAT, false, 28, 24);
@@ -321,12 +369,18 @@ function bcDraw112(c, sk, amb, fn, ff, fc, groundAt) { const mesh = bcBuild112()
   const night = 1 - Math.max(0, Math.min(1, skyDay() * 1.6)); gl.uniform1f(pr.u.uHead, c.lamps === false ? 0 : night); gl.uniform1f(pr.u.uBrake, c.brake || 0); gl.uniform1f(pr.u.uDrl, c.lamps === false ? 0 : 1); gl.uniform1f(pr.u.uSpin, c.spin || 0);
   setFogU(pr, fn, ff, fc); gl.disable(gl.CULL_FACE);
   const ty = mesh.I32 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, bpe = mesh.I32 ? 4 : 2, part = (k, m) => { const p = mesh.parts[k]; gl.uniformMatrix4fv(pr.u.uM, false, new Float32Array(m)); gl.drawElements(gl.TRIANGLES, p.n, ty, p.off * bpe); };
-  part('body', Q.body); part('fr', Q.fr); part('rr', Q.rr); for (const w of Q.wheels) part(w.k, w.m);
+  gl.uniform1f(pr.u.uKind, c.K ? 1 : 0); if (c.K) { const p = c.col || [.7, .7, .7]; gl.uniform3f(pr.u.uPaint, p[0], p[1], p[2]); gl.uniform4fv(pr.u.uK1, K.u1); gl.uniform4fv(pr.u.uK2, K.u2); gl.uniform4fv(pr.u.uK3, K.u3); gl.uniform4fv(pr.u.uK4, K.u4); }
+  gl.uniform4f(pr.u.uWh, 0, 0, 0, 0); gl.uniform1f(pr.u.uShell, c.K ? 1 : 0); part('body', Q.body); gl.uniform1f(pr.u.uShell, 0); if (!c.K) { part('fr', Q.fr); part('rr', Q.rr); }
+  for (const w of Q.wheels) { gl.uniform4f(pr.u.uWh, c.spin || 0, w.df / w.wk, BC_WR112, 1); part(w.k, w.m); } gl.uniform4f(pr.u.uWh, 0, 0, 0, 0);
   gl.enable(gl.CULL_FACE);
-  /* the shadow: dark right under it, and thrown off along the sun */
-  const sp = bcShadowProg112(), co = Math.cos(c.yaw), sn = Math.sin(c.yaw), SH = [], quad = (ox, oz, sc, al) => { const P = (u, v) => { const lx = u * 1.12 * sc, lz = v * 2.75 * sc, x = c.x + co * lx + sn * lz + ox, z = c.z - sn * lx + co * lz + oz; return [x, groundAt(x, z) + .03, z]; };
-      const q4 = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [P(u, v), u, v]); for (const i of [0, 1, 2, 0, 2, 3]) SH.push(...q4[i][0], q4[i][1], q4[i][2], al); };
-  quad(0, 0, 1, .62); if (sw > .05 && s[1] > .1) { const k = Math.min(3, .85 / s[1]); quad(-s[0] * k, -s[2] * k, 1.04, .34 * sw); }
+  /* the shadow, laid over the ground in a grid so it follows every rise and dip: dark right under the body, thrown off
+     along the sun; and under each tyre a small, nearly black contact shadow where the rubber presses on the road, the
+     crease of shade that makes a car look heavy rather than pasted on */
+  const sp = bcShadowProg112(), co = Math.cos(c.yaw), sn = Math.sin(c.yaw), SH = [];
+  const quad = (cx, cz, hx, hz, ox, oz, al, nu, nv) => { const P = (u, v) => { const lx = u * hx, lz = v * hz, x = cx + co * lx + sn * lz + ox, z = cz - sn * lx + co * lz + oz; return [x, groundAt(x, z) + .025, z, u, v, al]; };
+    for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const u0 = -1 + 2 * i / nu, u1 = -1 + 2 * (i + 1) / nu, v0 = -1 + 2 * j / nv, v1 = -1 + 2 * (j + 1) / nv, A = P(u0, v0), B2 = P(u1, v0), C2 = P(u1, v1), D = P(u0, v1); SH.push(...A, ...B2, ...C2, ...A, ...C2, ...D); } };
+  quad(c.x, c.z, K.sx, K.sz, 0, 0, .62, 4, 10); if (sw > .05 && s[1] > .1) { const k = Math.min(3, K.sh / s[1]); quad(c.x, c.z, K.sx * 1.04, K.sz * 1.04, -s[0] * k, -s[2] * k, .34 * sw, 4, 10); }
+  for (const w of Q.wheels) quad(w.x, w.z, .2 * w.wk, .34 * w.wk, 0, 0, .9, 1, 2);
   gl.useProgram(sp.p); enableAttrs(sp.a.aPos, sp.a.aQ); if (!BC112.sb) BC112.sb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, BC112.sb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(SH), gl.DYNAMIC_DRAW);
   gl.vertexAttribPointer(sp.a.aPos, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(sp.a.aQ, 3, gl.FLOAT, false, 24, 12); gl.uniformMatrix4fv(sp.u.uVP, false, mVP);
   gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -4); gl.disable(gl.CULL_FACE);
@@ -396,7 +450,9 @@ function bcSolid112(x, z, r) { const S = TC112.solid || []; for (const q of S) {
   try { const R = r + .45, g0 = bcGround112(x, z); for (let k = 0; k < 9; k++) { const ox = k ? Math.cos(k * .785) * R : 0, oz = k ? Math.sin(k * .785) * R : 0, X = Math.floor(x + ox), Z = Math.floor(z + oz);
       for (const dy of [1.0, 1.6]) { const Y = Math.floor(g0 + dy); if (inB(X, Y, Z) && TC_GROUND112.has(world[IDX(X, Y, Z)])) return true; } } } catch (_) {}
   return false; }
-function bcGround112(x, z) { let h = tcH112(x, z); for (const t of TC112.terr || []) if (x >= t[0] && x <= t[2] && z >= t[1] && z <= t[3] && t[4] > h) h = t[4]; return h; }
+function bcGround112(x, z) { let h = tcH112(x, z), f = false; for (const t of TC112.terr || []) if (x >= t[0] && x <= t[2] && z >= t[1] && z <= t[3] && t[4] > h) { h = t[4]; f = true; }
+  /* the city's paving (roads, kerbs) is laid 10 cm over the island's ground; a tyre or a shoe stands on the paving */
+  if (!f) { const C = TC112.city, U = C && C.U, i = Math.floor(x) + Math.floor(z) * SX; if (U && U[i] === 1) h += .1; } return h; }
 /* the buildings' footprints, kept as the city is made */
 { const rect = (fn, pick) => { const old = fn; return function (M) { const r = old.apply(this, arguments); try { (TC112.solid || (TC112.solid = [])).push(pick(arguments)); } catch (_) {} return r; }; };
   tcSlab112 = rect(tcSlab112, a => [Math.min(a[1], a[3]), Math.min(a[2], a[4]), Math.max(a[1], a[3]), Math.max(a[2], a[4])]);
@@ -462,17 +518,19 @@ function bcTick112(v) { const now = performance.now(), B = v.bc; let dt = Math.m
   v.vy = P.yaw; v.vp = P.pitch;
   /* the car comes */
   if (B.ph === 'walk' && B.vt > B.tArrive) { const r = bcRoad112(cam.x, cam.z), sStop = r.sP - r.dir * Math.max(.45, r.stopD), s0 = sStop - r.dir * Math.max(26, Math.min(80, r.back));
-    B.car = { r, s: s0, sStop, v: 13, x: 0, z: 0, yaw: bcYaw112(r), spin: 0, steer: 0, dive: 0, doors: [0, 0], brake: 0, t: 0 }; bcCarAt112(B.car); B.ph = 'drive'; B.tPh = B.vt;
+    B.car = { r, s: s0, sStop, v: 13, x: 0, z: 0, yaw: bcYaw112(r), spin: 0, steer: 0, doors: [0, 0], brake: 0, t: 0 }; bcCarAt112(B.car); B.ph = 'drive'; B.tPh = B.vt;
     v.clear = (x, z) => { const c = B.car; if (!c) return false; const q = r.alongX ? [x, z] : [z, x]; return Math.abs(q[1] - r.lane) < 3.6 && Math.abs(q[0] - c.sStop) < 70; }; }
   const C = B.car;
   if (C) { if (B.ph === 'drive') { const sP = C.r.alongX ? cam.x : cam.z, dS = (C.sStop - C.s) * C.r.dir;
       if (dS > 14) { const want = sP - C.r.dir * .45, pv = s => { const x = C.r.alongX ? s : C.r.lane, z = C.r.alongX ? C.r.lane : s; return tcH112(x, z) > SEA + 3.6 && tcSlope112(x, z) < .55; }; if ((want - C.s) * C.r.dir > 8 && (want - C.sStop) * C.r.dir > 0 && [0, 1.2, -1.2, 2.4, -2.4].every(o => pv(want + o))) C.sStop = want; }
       const target = Math.min(13.5, Math.sqrt(2 * 5.2 * Math.max(0, dS))), acc = target < C.v ? -7.5 : 3.2; C.v = Math.max(0, Math.min(target, C.v + acc * dt));
-      C.brake = target < C.v + .3 && dS < 40 ? 1 : 0; C.dive += ((acc < 0 && C.v > .3 ? .022 : 0) - C.dive) * Math.min(1, dt * 6);
+      C.brake = target < C.v + .3 && dS < 40 ? 1 : 0;
       C.s += C.r.dir * C.v * dt; C.spin -= C.v * dt / BC_WR112; if (dS < .25 || (C.v < .05 && dS < 1.5)) { C.v = 0; B.ph = 'stop'; B.tPh = B.vt; bcSnd112('door', null, { cooldown: 0, level: .5 }); } bcCarAt112(C); }
-    else { C.dive += (0 - C.dive) * Math.min(1, dt * 5); C.brake = Math.max(0, C.brake - dt * .5); }
-    const dd = Math.hypot(C.x - cam.x, C.z - cam.z); bcEngine112(true, C.v, dd);
+    else C.brake = Math.max(0, C.brake - dt * .5);
+    bcSusp112(C, dt); const dd = Math.hypot(C.x - cam.x, C.z - cam.z); bcEngine112(true, C.v, dd);
     if (B.ph === 'stop') { const k = B.vt - B.tPh; C.doors[0] = bcSm112(.45, 1.2, k); C.doors[1] = bcSm112(.6, 1.35, k);
+      /* two big men climb out on the right: the right side sinks as their weight goes onto the sill, and the car rises once they are off */
+      C.lean = -.009 * bcSm112(.75, 1.0, k) * (1 - bcSm112(1.25, 1.55, k)); C.occ = k > 1.4 ? 1 : 3;
       if (k > .9 && !B.out) { B.out = true; bcSnd112('door', null, { cooldown: 0, level: .8 });
         B.M = [0, 1].map(i => { const lz = i ? -.9 : .4, p = bcToW112(C, .55, lz); return { i, dn: B.men[i], x: p[0], z: p[1], yaw: C.yaw - Math.PI / 2, anim: 0, mvf: 0, spd: 0, lz, born: B.vt }; }); }
       if (k > 1.5) { B.ph = 'chase'; B.tPh = B.vt; } }
@@ -558,10 +616,10 @@ function bcWake112(cave) { let best = null;
     try { r = old.apply(this, arguments); if (!B || !B.car) return r; return bcVisDraw112(v, B, r); } finally { if (keep) { v.cam.x = keep[0]; v.cam.y = keep[1]; v.cam.z = keep[2]; P.yaw = keep[3]; P.pitch = keep[4]; } } }; }
 function bcVisDraw112(v, B, r) {
     try { let sk; { const F = typeof FOG119 !== 'undefined' ? FOG119 : null, on = F && F.on; if (F) F.on = false; try { sk = skyState(); } finally { if (F) F.on = on; } }
-      const nightK = 1 - clamp(skyDay(), 0, 1), far = 300, fn = far * (.45 + .3 * nightK), ff = far * (1 + .5 * nightK), fc = sk.hor, amb = .09 + S.bright * .34, gA = (x, z) => bcGround112(x, z) + .02;
-      const sf = setFogU; setFogU = function (p) { tcFogU112(p, fn, ff, fc); }; try { bcDraw112(B.car, sk, amb, fn, ff, fc, gA); } finally { setFogU = sf; }
+      const nightK = 1 - clamp(skyDay(), 0, 1), far = 300, fn = far * (.45 + .3 * nightK), ff = far * (1 + .5 * nightK), fc = sk.hor, amb = .09 + S.bright * .34, gC = (x, z) => bcGround112(x, z) - .004;
+      const sf = setFogU; setFogU = function (p) { tcFogU112(p, fn, ff, fc); }; try { bcDraw112(B.car, sk, amb, fn, ff, fc, gC); } finally { setFogU = sf; }
       if (B.M) { const t = (performance.now() - v.t0) / 1000, base = HU.res; setFogU = function (p) { tcFogU112(p, fn, ff, fc); };
-        try { HU.res = base; for (const m of B.M) { const o = { bc112: m.pose, k112: m.k || 0, spd: m.spd || 0 }; drawHumanMesh(m.dn, 34, 'everyday', null, m.x, gA(m.x, m.z) + .08, m.z, m.yaw, m.anim, m.mvf, t + m.i * 7, o, { vp: mVP, sc: sk.sc, lvl: sk.lvl, amb, sunF: 1, bl: .35 * nightK, fogNear: fn, fogFar: ff, fogCol: fc, a: 1 }); } }
+        try { HU.res = base; for (const m of B.M) { const o = { bc112: m.pose, k112: m.k || 0, spd: m.spd || 0 }; drawHumanMesh(m.dn, 34, 'everyday', null, m.x, bcGround112(m.x, m.z) + .01, m.z, m.yaw, m.anim, m.mvf, t + m.i * 7, o, { vp: mVP, sc: sk.sc, lvl: sk.lvl, amb, sunF: 1, bl: .35 * nightK, fogNear: fn, fogFar: ff, fogCol: fc, a: 1 }); } }
         finally { HU.res = base; setFogU = sf; restoreProgE(); } } } catch (e) { BC112.err = 'vdraw: ' + (e && e.message || e); }
     return r; }
 /* QA: a car parked in the present world, to look at it (window.__bc112.park()) */
