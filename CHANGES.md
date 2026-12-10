@@ -1,3 +1,16 @@
+# 1.12.19 — Hidden caves, cave houses, captives kept at home (on the branch; the build id is bumped when it goes to main)
+
+- **The time caves are hidden now.** Three caves instead of eight, each a dark crack low in the island's own sea cliff, not a carved barrel of rock on the open shore. The surface around the mouth is the island's own cliff, so there are no torn shards, no sky through the roof (the mouth keeps two blocks of rock over it) and the red and ochre bands are rare. No cave sits near the town, the farms, the landing or the villages, and the palm that stood in one mouth is gone.
+- **You can reach every cave on foot or by swimming.** A short shelf of sand runs up to each mouth. Swimming in to a shore that shelves under you, you now put your feet down and stand up on the step, and wade out, the way a person does. Before, a swimmer stopped dead against any step in the sea floor 1 m under the water. This applies to every shore, not just the caves.
+- **Building over a cave shows.** A house built over a cave's tunnel keeps its own faces instead of being hidden by the cave rock. (Not yet checked on screen.)
+- **A home built across a cave's mouth is the cave's way in.** It is the same building outside. Inside, the back wall has a rock-cut door into the cave, or a trapdoor in the floor if the house stands over the tunnel. Go out through it into the cave and come back in the same way. Carry someone in by the front door and throw them out of the back, unseen: the cave answers as it does at the mouth.
+- **People can be kept inside homes.** Carry anyone into a home ("Carry them inside") and set them down in the room.
+  - Someone bound is kept there. With a rope they are tied to the house post and the knots hold; without one the knots work loose, as they do outdoors, and they get out and run.
+  - Someone unbound breaks free and runs out of the door; someone you carried with their consent sits down to rest.
+  - A kept person stays in that house, is drawn bound in the room, is hidden from the street, and is still there after saving and loading.
+  - Walk up to them in the room for: pick them up, untie them, and everything the game already offers for a captive (beat, feed, tie the feet, gag, and on the Dark Path the hostage choices: work in the house, mind the children, sit with them, let them go). On the Dark Path a bound adult set down in your house is taken as a hostage.
+- Tested with a controller (Y to use, A to choose, B to leave) on the seed 424242 island: all three caves walked or swum into until the vision began, the cave house both ways, the carry in, the post, pick up and set down, the save, the throw.
+
 # 1.12.18 — Streets and sidewalks (build `esmaru-1.12.18-202612100400`)
 
 - **Real streets, after the street brief and the reference photographs.** The 2026 city's grid is 40 m now, and every street is 16 m wide, in real measures: a 2.6 m sidewalk each side, a 2.2 m parking lane along each kerb and two 3.2 m traffic lanes. Before, a whole street was 6 m and two cars passing touched. Streets go only where a street could be built: not on the shore, not round a cave mouth and not up a cliff. Where one cannot go on, it ends at a kerb.

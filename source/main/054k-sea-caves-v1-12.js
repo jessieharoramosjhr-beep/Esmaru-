@@ -661,3 +661,18 @@ function scLife112() { const A = SEA119.agents; if (!A) return; const era = sea1
       for (let i = 0; i < 2 + Math.floor(R() * 2); i++) { const k = cv.kF + 1.3 + i * 1.5, s = i % 2 ? .6 : -.6, p = scW112(cv, k, s, 0);
         A.push(sea119Agent('seal', p[0], sea119Bed(p[0], p[2]), p[2], { home: [p[0], p[2]], scale: 2.1 + R() * .4, f: .25, am: .4, st: 'haul', yaw: Math.atan2(-cv.dx, -cv.dz) + (R() - .5) * .6, cdir: [-cv.dx, -cv.dz], cave112: 1 })); } } } }
 if (typeof sea119Spawn === 'function') { const old = sea119Spawn; sea119Spawn = function () { const r = old.apply(this, arguments); try { scLife112(); } catch (e) { tcErr112('life', e); } return r; }; }
+/* Standing up out of a swim onto an underwater step. A swimmer floats with the feet about 1.5 m under the surface, and
+   swimming has no step-up, so wherever the sea floor rises by a block from 2 m deep to 1 m (the shelf under a cave's
+   mouth, and any gently shelving shore) a swimmer pushing at it stopped dead: the climb-out (sc3Tick, 041) only takes
+   ledges above the water. Pushing into a step whose top is still under water and at most .9 m above your feet, you put
+   your feet down and stand on it, and wade on. */
+if (typeof sc3Tick === 'function') { const old = sc3Tick; sc3Tick = function (dt) { try {
+      if (running && !inMenu && !SC3.on && typeof SW119 !== 'undefined' && SW119.swim && !P.flying) { const [kx, kz] = kbMove(), ix = inp.mx + kx, iz = inp.mz + kz;
+        if (Math.hypot(ix, iz) >= .4) { const sy = Math.sin(P.yaw), cy = Math.cos(P.yaw); let dx = -sy * iz + cy * ix, dz = -cy * iz - sy * ix; const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl;
+          const ax = Math.floor(P.x + dx * (P.hw + .45)), az = Math.floor(P.z + dz * (P.hw + .45)), fy = Math.floor(P.y + .05), top = fy + 1;
+          if (solidAt(ax, fy, az) && !solidAt(ax, top, az) && !solidAt(ax, top + 1, az) && world[IDX(ax, top, az)] === WATER && top - P.y > 0 && top - P.y <= .9) {
+            SC3.step112 = (SC3.step112 || 0) + dt;
+            if (SC3.step112 > .15) { const bx = ax + .5 - dx * .2, bz = az + .5 - dz * .2; SC3.step112 = 0;
+              if (!coll(bx, top + .02, bz, P.hw, P.h)) { SC3.on = { t: 0, dur: .45, a: [P.x, P.y, P.z], b: [bx, top + .02, bz] }; SC3.push = 0; return; } } }
+          else SC3.step112 = 0; } } } catch (e) { tcErr112('step', e); }
+    return old.apply(this, arguments); }; }

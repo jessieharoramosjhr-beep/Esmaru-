@@ -29,7 +29,7 @@ function chScene112() { const sc = typeof IN !== 'undefined' && IN.on ? IN.sc : 
 const chDoorAt112 = (sc, how) => how === 'trap' ? { x: sc.W / 2, z: Math.max(1.2, sc.D * .32) } : { x: sc.W / 2, z: .25 };
 /* outside the front door of a lot: by its door prop, a step out from the house */
 function chFront112(lot) { try { const cells = lotCells(lot); let cx = 0, cz = 0; for (const [x, z] of cells) { cx += x + .5; cz += z + .5; } cx /= cells.length; cz /= cells.length;
-    const d = props.find(p => p.lot === lot.id && enterTarget(p)); if (!d) return null; let ox = d.cx - cx, oz = d.cz - cz; const l = Math.hypot(ox, oz) || 1; ox /= l; oz /= l;
+    const mine = props.filter(p => p.lot === lot.id), d = mine.find(p => p.tid === 'housedoor' || p.tid === 'door') || mine.find(p => enterTarget(p) && Math.hypot(p.cx - cx, p.cz - cz) > .8); if (!d) return null; let ox = d.cx - cx, oz = d.cz - cz; const l = Math.hypot(ox, oz) || 1; ox /= l; oz /= l;
     const x = d.cx + ox * 1.4, z = d.cz + oz * 1.4; return { x, y: groundY(Math.floor(x), Math.floor(z)) + 1.02, z, yaw: Math.atan2(ox, oz) }; } catch (_) { return null; } }
 /* a few steps into the tunnel from the mouth, facing in */
 function chInCave112(c) { const k = (c.kF || 1) + 1.2, x = c.mx + c.dx * k, z = c.mz + c.dz * k; return { x, y: c.g + 1.02, z, yaw: Math.atan2(-c.dx, -c.dz) }; }

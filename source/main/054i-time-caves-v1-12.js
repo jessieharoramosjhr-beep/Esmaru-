@@ -152,6 +152,11 @@ function tcCarveSea112(c) {
     world[IDX(a, g, b)] = SAND; if (world[IDX(a, g - 1, b)] === AIR) world[IDX(a, g - 1, b)] = STONE;
     if (k === len - 1 && Math.abs(s) <= 1 && s >= 0) sk.push([a, b, top]);
     try { recalcCol(a, b); } catch (_) {} }
+  /* playtest (controller): one mouth stood two blocks over a pool of sea water and could not be climbed into. In front of every
+     mouth the sand is banked into a shelf that steps down a block at a time, so the mouth can be walked up to from the shore */
+  for (let k = -1; k >= -4; k--) for (let s = -1; s <= 1; s++) { const [a, b] = tcCell112(x, z, d, k, s); if (!inB(a, 0, b)) continue; const j = a + b * SX, want = g + 1 + k;
+    if (want <= SEA - 1 || terrainHeights[j] >= want) continue; for (let y = Math.max(1, terrainHeights[j] + 1); y <= want; y++) world[IDX(a, y, b)] = SAND;
+    terrainHeights[j] = want; TC112.mouth.add(j); try { recalcCol(a, b); } catch (_) {} }
   /* the skylight: where the roof is thin enough, it has fallen in; open to the sky */
   const thin = TC_SKY112 && sk.length && sk.every(([a, b, top]) => terrainHeights[a + b * SX] - top <= 7); /* no hole in the cliff top: it gave the cave away from above */
   if (thin) { for (const [a, b, top] of sk) { const j = a + b * SX, h0 = terrainHeights[j]; for (let y = top + 1; y <= h0; y++) world[IDX(a, y, b)] = AIR; terrainHeights[j] = g; TC112.mouth.add(j); try { recalcCol(a, b); } catch (_) {} }
