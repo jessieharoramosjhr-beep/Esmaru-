@@ -559,7 +559,7 @@ for(const k of['villager','husk','wanderer','reeve'])if(MOBS[k]){MOBS[k].h=+(MOB
 for(const id in PROP_TYPES){const t=PROP_TYPES[id];if(!t||!(t.cat==='Home'||t.cat==='Decor')||t._psc)continue;t._psc=1;for(const q of t.parts){q[0]*=PSC;q[1]*=PSC;q[2]*=PSC;q[3]*=PSC;q[4]*=PSC;q[5]*=PSC}}
 function hhResize(ws,a){try{localStorage.setItem('hh_ws',String(ws));sessionStorage.setItem('hh_auto',JSON.stringify(a))}catch(_){return false}loadingScreen(ws>128?'Raising a bigger island…':'Opening your old island…',2);setTimeout(()=>location.reload(),60);return true}
 {/* HH-TODO: Early return before original call (gate or replacement result) (v101:8840). */ const _sg=startGame;startGame=function(newMode,cont){try{if(typeof HH_TV!=='undefined'){const sv0=cont?loadSave():null;HH_TV=cont&&sv0?(sv0.tv||1):3/* v116 claudeB: terrain version 3, the river valley */}}catch(_){}try{if(cont){const sv=loadSave();if(sv){const ws=sv.ws||128;if(ws!==SX&&hhResize(ws,{cont:true,mode:newMode,slot:curSlot}))return}}
-else if(SX!==256&&hhResize(256,{cont:false,mode:newMode,slot:curSlot,name:typeof pendingName==='string'?pendingName:''}))return}catch(_){}
+else if(SX!==HH_NEW_WS&&hhResize(HH_NEW_WS,{cont:false,mode:newMode,slot:curSlot,name:typeof pendingName==='string'?pendingName:''}))return}catch(_){}
 return _sg(newMode,cont)}}
 setTimeout(()=>{let a=null;try{a=JSON.parse(sessionStorage.getItem('hh_auto')||'null');sessionStorage.removeItem('hh_auto')}catch(_){}
 if(!a)return;try{if(a.slot!=null)curSlot=a.slot;if(a.name&&typeof pendingName!=='undefined')pendingName=a.name}catch(_){}startGame(a.mode,!!a.cont)},400);

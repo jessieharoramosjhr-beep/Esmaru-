@@ -214,7 +214,7 @@ try{Object.assign(S,JSON.parse(localStorage.getItem('hh_settings')||'{}'))}catch
 function saveSettings(){try{localStorage.setItem('hh_settings',JSON.stringify(S))}catch(e){}}
 
 /* ===================== WORLD CONSTANTS ===================== */
-const HH_WS=(()=>{try{const w=+localStorage.getItem('hh_ws');return [128,320,384].includes(w)?w:256}catch(_){return 256}})(),HH_WY=(()=>{try{const y=+localStorage.getItem('hh_wy');return [64,80].includes(y)?y:48}catch(_){return 48}})(),HSC=.85,PSC=.9;const SX=HH_WS,SZ=HH_WS,SY=HH_WY,SEA=17,CH=16,NCX=SX/CH,NCZ=SZ/CH;
+const HH_WS=(()=>{try{const w=+localStorage.getItem('hh_ws');return [128,320,384].includes(w)?w:256}catch(_){return 256}})(),HH_WY=(()=>{try{const y=+localStorage.getItem('hh_wy');return [64,80].includes(y)?y:48}catch(_){return 48}})(),HH_NEW_WS=(()=>{try{const w=+localStorage.getItem('hh_new_ws');return [320,384].includes(w)?w:256}catch(_){return 256}})()/* the size a new game is made at; 256 until the bigger island ships (test switch hh_new_ws) */,HSC=.85,PSC=.9;const SX=HH_WS,SZ=HH_WS,SY=HH_WY,SEA=17,CH=16,NCX=SX/CH,NCZ=SZ/CH;
 const world=new Uint8Array(SX*SY*SZ);
 const treeCanopies=[];
 const treeSaplings=[];
