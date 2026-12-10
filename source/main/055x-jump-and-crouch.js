@@ -77,6 +77,17 @@ function jc124Crouch(A, D, mv, ph, t) {
   A.lf = .78 + .1 * Math.max(0, -s) * mv; A.rf = .78 + .1 * Math.max(0, s) * mv;
   A.lz = -.12; A.rz = .12;
 }
+/* turning on the spot (everyone; the turn itself is paced in the naturalism wrapper in 023, which passes o.turn124):
+   the shoulders come round ahead of the hips, and the feet step, one lifted while the other pivots */
+function jc124Turn(A, o) {
+  const T = o.turn124; if (!T || o.fight) return;
+  A.T1[1] += T.chest;
+  if (T.k < .03 || A.legs || (A.m || 0) > .12) return;
+  const k = T.k, c = Math.cos(T.ph), lL = Math.max(0, c) * k, lR = Math.max(0, -c) * k;
+  A.legs = [.3 * lL + .02, -.6 * lL - .07, .3 * lR + .02, -.6 * lR - .07];
+  A.m = .13; A.ph = T.ph;   /* the foot planting follows the step: the lifted foot is free, the other stays down */
+  A.P0[3] += (lR - lL) * .035; A.P0[0] -= .008 * k;
+}
 function jc124Player(A, D, dn, o) {
   const J = JC124.J, now = performance.now() / 1000;
   let skip = !!(P.flying || P.inWater || P.riding || P.dead);
@@ -114,6 +125,7 @@ HH.on('poseBones:pose', function (A, D, dn, o) {
     if (o.viewmodel63 || o.armsOnly63 || o.ol119 || o._an119) return;
     if (o.player63) jc124Player(A, D, dn, o);
     else if (JC124.lab && typeof CHARLAB !== 'undefined' && CHARLAB.on) jc124Lab(A, D, dn, o);
+    jc124Turn(A, o);
     o.air124 = !!A.air124; A.air124 = false;   /* read by the foot planting in rig97Write */
   } catch (err) { try { logErr(err && err.message, 'jc124'); } catch (_) {} }
 }, { id: 'poseBones:pose@jump124', owner: 'claudeA', order: 1195 });

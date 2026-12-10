@@ -1,3 +1,12 @@
+# 1.12.26 — Turning on the spot, from Jessie's standing videos (build `esmaru-1.12.26-202612101642`)
+
+- **People turn like people now.** Before, anyone standing still who turned spun round as one stiff piece, feet
+  sliding in place. Now, measured from Jessie's standing videos (IMG_2437): the head goes first, up to about 35
+  degrees ahead, then the shoulders, then the hips, and the feet take small steps, about one for every 50 degrees.
+- **Timing.** A half-turn takes about 1.3 seconds: it speeds up, peaks around 130 degrees a second, and eases to a
+  stop instead of snapping round at one speed, as in the video.
+- This covers everyone: villagers, your sisters and your own character in third person. Walking turns are unchanged.
+
 # 1.12.25 — Jumping, landing and crouching from Jessie's videos (build `esmaru-1.12.25-202612101540`)
 
 - **Jumps move like a body now.** Before, a jump held one stiff pose the whole way, with the knees bent the wrong way, and
