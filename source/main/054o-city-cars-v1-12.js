@@ -88,9 +88,9 @@ function ccDraw112(v) { if (!CC112.K.hatch) return; let sk; { const F = typeof F
   const nightK = 1 - clamp(skyDay(), 0, 1), far = 300, fn = far * (.45 + .3 * nightK), ff = far * (1 + .5 * nightK), fc = sk.hor, amb = .09 + S.bright * .34;
   const cx = camEx, cz = camEz, Y = BC112.qaCam ? BC112.qaCam.yaw : P.yaw, fx = -Math.sin(Y), fz = -Math.cos(Y), seen = (x, z, r) => { const dx = x - cx, dz = z - cz, d = Math.hypot(dx, dz); return d < r && (d < 9 || dx * fx + dz * fz > -6); };
   const gC = (x, z) => bcGround112(x, z) - .004, sf = setFogU; setFogU = function (p) { tcFogU112(p, fn, ff, fc); };
-  try { for (const e of v.ccDyn || []) { if (!seen(e.x, e.z, 160)) continue; const c = ccMoving112(e); if (c) bcDraw112(c, sk, amb, fn, ff, fc, gC); }
-    const C = TC112.city; for (const p of (C && C.parked) || []) { if (!seen(p.x, p.z, 120)) continue; const K = CC112.K[p.kind]; if (!K) continue;
-      const c = p.cc || (p.cc = { K, x: p.x, z: p.z, yaw: p.yaw, spin: p.x * 3.1 % 6.28, steer: 0, brake: 0, col: p.col, lamps: false, sus: { h: 0, p: 0, r: 0 } }); c.K = K; bcDraw112(c, sk, amb, fn, ff, fc, () => p.g - .004); } }
+  try { for (const e of v.ccDyn || []) { if (!seen(e.x, e.z, 160)) continue; const c = e.st ? Object.assign(e.st, { steer: 0, lamps: nightK > .5 }) : ccMoving112(e); if (c) bcDraw112(c, sk, amb, fn, ff, fc, gC); }
+    const C = TC112.city; for (const p of (C && C.parked) || []) { if (p.hide || !seen(p.x, p.z, 120)) continue; const K = CC112.K[p.kind]; if (!K) continue;
+      const c = p.cc || (p.cc = { K, x: p.x, z: p.z, yaw: p.yaw, spin: p.x * 3.1 % 6.28, steer: 0, brake: 0, col: p.col, lamps: false, sus: { h: 0, p: 0, r: 0 } }); c.K = K; bcDraw112(c, sk, amb, fn, ff, fc, p.g === null ? gC : () => p.g - .004); } }
   finally { setFogU = sf; } }
 { const old = tcRender112; tcRender112 = function () { const r = old.apply(this, arguments), v = TC112.vis; if (!v || v.era !== 'now' || !v.show) return r;
     try { ccDraw112(v); } catch (e) { CC112.err = 'draw: ' + (e && e.message || e); } return r; }; }

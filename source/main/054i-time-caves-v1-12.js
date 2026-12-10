@@ -404,17 +404,16 @@ function tcCarStatic112(M, x, z, alongX, col, gy) { const g = gy === undefined ?
    parks, steep slopes and the shore stay natural ground with the game's own trees and grass on them. U marks every
    metre that is paved or built on, where the island's trees, grass and stones are left out. */
 function tcCityStatic112(M) { TC112.terr = []; TC112.solid = [];
-  const G = 24, U = new Uint8Array(SX * SZ), S0 = SEED | 0, sites = [];
+  const G = ST112.G, U = new Uint8Array(SX * SZ), S0 = SEED | 0, sites = [];
   const rng = (a, b, k) => { let sd = (tcHash112(a, b, S0 + k) * 4294967296) >>> 0 || 7; return () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; }; };
   const mark = (x0, z0, x1, z1) => { for (let z = Math.max(0, Math.floor(z0)); z < Math.min(SZ, Math.ceil(z1)); z++) for (let x = Math.max(0, Math.floor(x0)); x < Math.min(SX, Math.ceil(x1)); x++) U[x + z * SX] = 1; };
   const mouths = TC112.caves.filter(c => !c.closed).map(c => { const kc = (c.kF || 0) - 1.2; return { x: c.mx + c.dx * kc, z: c.mz + c.dz * kc, yaw: c.yaw }; });
   const nearMouth = (x, z, r) => mouths.some(m => Math.hypot(x - m.x, z - m.z) < r);
-  const roadAt = (x, z) => { const mx = ((x % G) + G) % G, mz = ((z % G) + G) % G; return mx < 6 || mz < 6; };
   const nearSea = (x, z) => { for (const [dx, dz] of [[8, 0], [-8, 0], [0, 8], [0, -8], [16, 0], [-16, 0], [0, 16], [0, -16]]) if (tcH112(x + dx, z + dz) < SEA + .9) return true; return false; };
   /* the blocks between the roads, and what each one is */
   const blocks = [];
   for (let gx = 0; gx < SX; gx += G) for (let gz = 0; gz < SZ; gz += G) {
-    const x0 = gx + 6.5, z0 = gz + 6.5, x1 = Math.min(gx + G - .5, SX - 3), z1 = Math.min(gz + G - .5, SZ - 3), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2; if (x1 - x0 < 8 || z1 - z0 < 8) continue;
+    const x0 = gx + ST112.RW + .4, z0 = gz + ST112.RW + .4, x1 = Math.min(gx + G - .4, SX - 3), z1 = Math.min(gz + G - .4, SZ - 3), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2; if (x1 - x0 < 8 || z1 - z0 < 8) continue;
     let lo = 1e9, hi = -1e9; for (let i = 0; i <= 4; i++) for (let j = 0; j <= 4; j++) { const h = tcH112(x0 + (x1 - x0) * i / 4, z0 + (z1 - z0) * j / 4); lo = Math.min(lo, h); hi = Math.max(hi, h); }
     if (hi < SEA + .5) continue;
     const b = { gx, gz, x0, z0, x1, z1, mx, mz, lo, hi, sea: nearSea(mx, mz), R: rng(gx, gz, 112) };
@@ -425,26 +424,10 @@ function tcCityStatic112(M) { TC112.terr = []; TC112.solid = [];
   for (const b of blocks) if (!b.kind) { const r = b.R(); b.kind = b.sea && r < .4 ? 'hotel' : r < .34 ? 'slab' : r < .66 ? 'mid' : r < .76 ? 'parking' : r < .86 ? 'plaza' : 'park'; }
   const paved = { twin: 1, round: 1, hotel: 1, slab: 1, mid: 1, parking: 1, plaza: 1 };
   const blockAt = (x, z) => { const gx = Math.floor(x / G) * G, gz = Math.floor(z / G) * G; return blocks.find(b => b.gx === gx && b.gz === gz && x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1); };
-  /* the paving: roads and kerbs, laid 2 m at a time over the real ground */
-  const st = 2, sun = M.sun; M.sun = null;
-  for (let z = 2; z < SZ - 3; z += st) for (let x = 2; x < SX - 3; x += st) { const cx = x + st / 2, cz = z + st / 2, ha = tcH112(x, z), hb = tcH112(x + st, z), hc = tcH112(x + st, z + st), hd = tcH112(x, z + st), h = (ha + hb + hc + hd) / 4, sl = Math.max(Math.abs(ha - hc), Math.abs(hb - hd)) / st;
-    if (h < SEA + 2.4 || sl > .55) continue; const r = tcHash112(x * 7, z * 7, 3); let col = null;
-    /* no paving round the cave mouths or along the top of the beach: laid in 2 m squares it cut the ground's own smooth
-       grass-to-sand blend into a stepped edge, so the shore and the caves keep the island's ground */
-    if (nearMouth(cx, cz, 10) || h < SEA + 3.6) continue;
-    if (roadAt(cx, cz)) { const mx = ((cx % G) + G) % G, mz = ((cz % G) + G) % G, edge = (mx < 6 && (mx < 1.2 || mx > 4.8)) || (mz < 6 && (mz < 1.2 || mz > 4.8)); col = edge ? [.66, .64, .6] : tcJit112([.2, .2, .22], .95 + r * .1); }
-    else { const b = blockAt(cx, cz); if (b && paved[b.kind]) continue; }   /* a built block stands on its own level terrace */
-    if (!col) continue; mark(x, z, x + st, z + st); const L = .1;
-    M.quad([x, ha + L, z], [x + st, hb + L, z], [x + st, hc + L, z + st], [x, hd + L, z + st], col, 0, [0, 1, 0]); }
-  M.sun = sun;
-  /* road paint (dashed centre lines, zebra crossings) and the street lamps at the corners */
-  for (let gx = 0; gx < SX; gx += G) for (let gz = 0; gz < SZ; gz += G) { const R = rng(gx, gz, 211), ok = (x, z) => { const h = tcH112(x, z); return h > SEA + 3.6 && tcSlope112(x, z) < .55 && !nearMouth(x, z, 10); };
-    for (let k = 7; k < G; k += 4) { const zx = gx + 3, zz = gz + k, h = tcH112(zx, zz); if (ok(zx, zz) && ok(zx, zz + 2)) M.quad([zx - .08, h + .16, zz], [zx + .08, h + .16, zz], [zx + .08, tcH112(zx, zz + 2) + .16, zz + 2], [zx - .08, tcH112(zx, zz + 2) + .16, zz + 2], [.95, .95, .9], 0, [0, 1, 0]);
-      const xx = gx + k, xz = gz + 3, h2 = tcH112(xx, xz); if (ok(xx, xz) && ok(xx + 2, xz)) M.quad([xx, h2 + .16, xz - .08], [xx + 2, tcH112(xx + 2, xz) + .16, xz - .08], [xx + 2, tcH112(xx + 2, xz) + .16, xz + .08], [xx, h2 + .16, xz + .08], [.95, .95, .9], 0, [0, 1, 0]); }
-    for (let s = 0; s < 6; s++) { const x = gx + 6.4 + s * .7, z = gz + 1, h = tcH112(x, z); if (ok(x, z) && ok(x, z + 4)) M.quad([x, h + .17, z], [x + .4, h + .17, z], [x + .4, tcH112(x + .4, z + 4) + .17, z + 4], [x, tcH112(x, z + 4) + .17, z + 4], [.94, .94, .92], 0, [0, 1, 0]); }
-    if (R() < .7 && ok(gx + 5.6, gz + 12)) tcLamp112(M, gx + 5.6, gz + 12); if (R() < .7 && ok(gx + 12, gz + 5.6)) tcLamp112(M, gx + 12, gz + 5.6); }
   /* the buildings */
   let crane = null; const trees = [];
+  /* the streets, their sidewalks, parked cars and street furniture (54p) */
+  stCity112(M, mark, trees);
   for (const b of blocks) { const R = b.R, detail = true;
     if (b.kind === 'twin') { tcTwin112(M, b.mx - 4.5, b.mz - 3, b.hi, R, true); tcTwin112(M, b.mx + 6, b.mz + 4, b.hi, R, false); sites.push({ kind: 'twin', x: b.mx + .75, z: b.mz + .5, yb: b.hi, top: b.hi + 115, w: 26 }); continue; }
     if (b.kind === 'round') { tcRound112(M, b.mx, b.mz, b.hi, R); sites.push({ kind: 'round', x: b.mx, z: b.mz, yb: b.hi, top: b.hi + 95, w: 36 }); continue; }

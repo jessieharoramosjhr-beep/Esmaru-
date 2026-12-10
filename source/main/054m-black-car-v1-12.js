@@ -443,16 +443,21 @@ HH.on('poseBones:pose', function (A, D, dn, o) { const q = o && o.bc112; if (!q)
    Walking: the same sticks and keys, at walking and sprinting pace; you cannot walk into the sea, up a wall or through
    a building (each building and terrace of the city is kept as a footprint when the city is made). The vision does not
    end on its own while you walk, and it stands still while the game is paused. */
-function bcSolid112(x, z, r) { const S = TC112.solid || []; for (const q of S) { if (q.c) { if (Math.hypot(x - q.x, z - q.z) < q.r + r) return true; } else if (x > q[0] - r && x < q[2] + r && z > q[1] - r && z < q[3] + r) return true; }
+function bcSolid112(x, z, r, climb) { const S = TC112.solid || []; for (const q of S) { if (q.c) { if (Math.hypot(x - q.x, z - q.z) < q.r + r) return true; } else if (x > q[0] - r && x < q[2] + r && z > q[1] - r && z < q[3] + r) return true; }
   /* the island's own rock at chest height (the headland over a cave mouth, a cliff): natural ground blocks only, since
      the vision hides everything built in the 1400s */
   /* the cave rock is a smoothed surface that bulges about half a block past the blocks it is made from: keep that far off */
+  if (climb) return false;   /* a man who has been held up long enough goes over it */
   try { const R = r + .45, g0 = bcGround112(x, z); for (let k = 0; k < 9; k++) { const ox = k ? Math.cos(k * .785) * R : 0, oz = k ? Math.sin(k * .785) * R : 0, X = Math.floor(x + ox), Z = Math.floor(z + oz);
+      /* a 2026 street is cut down through that ground (54p grades them): the island's blocks over it are gone there */
+      if (TC112.vis && TC112.vis.era === 'now' && typeof stInfo112 === 'function' && stInfo112(x + ox, z + oz)) continue;
+      /* a step up of a metre and a half (a street's retaining wall, a bank) is climbed, not a wall: only a cliff stops you */
+      if (bcGround112(x + ox, z + oz) - g0 < 1.6) continue;
       for (const dy of [1.0, 1.6]) { const Y = Math.floor(g0 + dy); if (inB(X, Y, Z) && TC_GROUND112.has(world[IDX(X, Y, Z)])) return true; } } } catch (_) {}
   return false; }
 function bcGround112(x, z) { let h = tcH112(x, z), f = false; for (const t of TC112.terr || []) if (x >= t[0] && x <= t[2] && z >= t[1] && z <= t[3] && t[4] > h) { h = t[4]; f = true; }
-  /* the city's paving (roads, kerbs) is laid 10 cm over the island's ground; a tyre or a shoe stands on the paving */
-  if (!f) { const C = TC112.city, U = C && C.U, i = Math.floor(x) + Math.floor(z) * SX; if (U && U[i] === 1) h += .1; } return h; }
+  /* the streets (54p): graded, the sidewalk on its kerb 15 cm over the road; a tyre or a shoe stands on them */
+  if (!f && TC112.city && typeof stSurfY112 === 'function') { const y = stSurfY112(x, z); if (y !== null) h = y; } return h; }   /* graded: cut into the ground or built up over it */
 /* the buildings' footprints, kept as the city is made */
 { const rect = (fn, pick) => { const old = fn; return function (M) { const r = old.apply(this, arguments); try { (TC112.solid || (TC112.solid = [])).push(pick(arguments)); } catch (_) {} return r; }; };
   tcSlab112 = rect(tcSlab112, a => [Math.min(a[1], a[3]), Math.min(a[2], a[4]), Math.max(a[1], a[3]), Math.max(a[2], a[4])]);
@@ -522,7 +527,7 @@ function bcTick112(v) { const now = performance.now(), B = v.bc; let dt = Math.m
     v.clear = (x, z) => { const c = B.car; if (!c) return false; const q = r.alongX ? [x, z] : [z, x]; return Math.abs(q[1] - r.lane) < 3.6 && Math.abs(q[0] - c.sStop) < 70; }; }
   const C = B.car;
   if (C) { if (B.ph === 'drive') { const sP = C.r.alongX ? cam.x : cam.z, dS = (C.sStop - C.s) * C.r.dir;
-      if (dS > 14) { const want = sP - C.r.dir * .45, pv = s => { const x = C.r.alongX ? s : C.r.lane, z = C.r.alongX ? C.r.lane : s; return tcH112(x, z) > SEA + 3.6 && tcSlope112(x, z) < .55; }; if ((want - C.s) * C.r.dir > 8 && (want - C.sStop) * C.r.dir > 0 && [0, 1.2, -1.2, 2.4, -2.4].every(o => pv(want + o))) C.sStop = want; }
+      if (dS > 14) { const want = sP - C.r.dir * .45, pv = s => { const x = C.r.alongX ? s : C.r.lane, z = C.r.alongX ? C.r.lane : s, f = stInfo112(x, z); return !!f && f.k === 1 && f.L !== 2; }; if ((want - C.s) * C.r.dir > 8 && (want - C.sStop) * C.r.dir > 0 && [0, 1.2, -1.2, 2.4, -2.4].every(o => pv(want + o))) C.sStop = want; }
       const target = Math.min(13.5, Math.sqrt(2 * 5.2 * Math.max(0, dS))), acc = target < C.v ? -7.5 : 3.2; C.v = Math.max(0, Math.min(target, C.v + acc * dt));
       C.brake = target < C.v + .3 && dS < 40 ? 1 : 0;
       C.s += C.r.dir * C.v * dt; C.spin -= C.v * dt / BC_WR112; if (dS < .25 || (C.v < .05 && dS < 1.5)) { C.v = 0; B.ph = 'stop'; B.tPh = B.vt; bcSnd112('door', null, { cooldown: 0, level: .5 }); } bcCarAt112(C); }
@@ -556,6 +561,10 @@ function bcInCar112(C, x, z, pad) { const s = Math.sin(C.yaw), co = Math.cos(C.y
 /* the men: out of the doors, round toward you; walking fast, running if you are far or getting away; the first takes
    hold, the second steps in front and hits */
 function bcMen112(v, B, dt) { const cam = v.cam, C = B.car;
+  /* whoever reaches you first takes hold: if the second man is at your side while the first is still held up far behind
+     (a wall, a building in the way), they change places in the plan, and the late one catches up or the holder strikes */
+  if (B.ph === 'chase' && B.M.length === 2) { const d0 = Math.hypot(B.M[0].x - cam.x, B.M[0].z - cam.z), d1 = Math.hypot(B.M[1].x - cam.x, B.M[1].z - cam.z);
+    if (d1 < 1.6 && d0 > 4) { B.M.reverse(); B.M[0].i = 0; B.M[1].i = 1; } }
   for (const m of B.M) { const age = B.vt - m.born;
     if (age < .7) { const k = bcSm112(0, .7, age), p = bcToW112(C, .55 + .95 * k, m.lz); m.x = p[0]; m.z = p[1]; m.yaw = C.yaw - Math.PI / 2; m.mvf = 1; m.spd = 1.4; m.anim += 1.4 * dt * 2.6; m.pose = null; continue; }
     if (B.ph === 'fall' || B.ph === 'black') { m.mvf = 0; m.spd = 0; m.pose = m.i ? m.pose : 'clasp'; continue; }
@@ -566,10 +575,12 @@ function bcMen112(v, B, dt) { const cam = v.cam, C = B.car;
     else if (B.ph !== 'grab') { tx = cam.x - fx * .2 + fz * .9; tz = cam.z - fz * .2 - fx * .9; }
     const dx = tx - m.x, dz = tz - m.z, d = Math.hypot(dx, dz), dp = Math.hypot(cam.x - m.x, cam.z - m.z), late = B.vt - B.tPh > 14;
     let sp = 0; if (B.ph === 'chase' || B.ph === 'stop') sp = dp > 7 || (B.lastD && dp > B.lastD[m.i] + .02) ? (late ? 9 : 6.6) : 2.1; else if (B.ph === 'grab') sp = d > .08 ? (m.i === 1 ? 4 : 2.4) : 0;
-    if (d > .05 && sp > 0) { const st = Math.min(d, sp * dt), nx = m.x + dx / d * st, nz = m.z + dz / d * st;
-      if (!bcSolid112(nx, nz, .3) && !bcInCar112(C, nx, nz, .25)) { m.x = nx; m.z = nz; } else if (!bcSolid112(nx, m.z, .3) && !bcInCar112(C, nx, m.z, .25)) m.x = nx; else if (!bcSolid112(m.x, nz, .3) && !bcInCar112(C, m.x, nz, .25)) m.z = nz;
+    if (d > .05 && sp > 0) { const st = Math.min(d, sp * dt), nx = m.x + dx / d * st, nz = m.z + dz / d * st, x0 = m.x, z0 = m.z, cl = (m.stuck || 0) > 2;
+      if (!bcSolid112(nx, nz, .3, cl) && !bcInCar112(C, nx, nz, .25)) { m.x = nx; m.z = nz; } else if (!bcSolid112(nx, m.z, .3, cl) && !bcInCar112(C, nx, m.z, .25)) m.x = nx; else if (!bcSolid112(m.x, nz, .3, cl) && !bcInCar112(C, m.x, nz, .25)) m.z = nz;
       else { /* blocked both ways: step round it, keeping to one side until clear */ const sd = m.side || (m.side = m.i ? 1 : -1), qx = m.x - dz / d * st * sd, qz = m.z + dx / d * st * sd;
-        if (!bcSolid112(qx, qz, .3) && !bcInCar112(C, qx, qz, .25)) { m.x = qx; m.z = qz; } else m.side = -sd; }
+        if (!bcSolid112(qx, qz, .3, cl) && !bcInCar112(C, qx, qz, .25)) { m.x = qx; m.z = qz; } else m.side = -sd; }
+      /* held up (making less than a fifth of his pace toward you) for two seconds: he climbs over whatever it is */
+      const made = ((m.x - x0) * dx + (m.z - z0) * dz) / d; m.stuck = made < st * .2 ? (m.stuck || 0) + dt : Math.max(0, (m.stuck || 0) - dt * 2);
       m.anim += st * 2.6; m.mvf = 1; m.spd = sp; } else { m.mvf = 0; m.spd = 0; }
     const ly = B.ph === 'grab' || dp < 3 ? Math.atan2(-(cam.x - m.x), -(cam.z - m.z)) : (d > .05 ? Math.atan2(-dx, -dz) : m.yaw); m.yaw += Math.atan2(Math.sin(ly - m.yaw), Math.cos(ly - m.yaw)) * Math.min(1, dt * 9);
     if (B.ph === 'chase' && m.i === 0 && dp < 1.15) { const a = B.M[1]; let gx = a.x - cam.x, gz = a.z - cam.z, L = Math.hypot(gx, gz); if (L < .3) { gx = -Math.sin(P.yaw); gz = -Math.cos(P.yaw); L = 1; }
@@ -594,9 +605,12 @@ function bcWake112(cave) { let best = null;
   for (let k = 0; k < 600 && !best; k++) { const x = 20 + Math.floor(Math.random() * (SX - 40)), z = 20 + Math.floor(Math.random() * (SZ - 40)), h = terrainHeights[x + z * SX]; if (!(h > SEA + 2)) continue;
     let ok = true; for (let dz = -1; dz <= 1 && ok; dz++) for (let dx = -1; dx <= 1; dx++) { const hh = terrainHeights[x + dx + (z + dz) * SX]; if (Math.abs(hh - h) > 1) { ok = false; break; } for (let y = hh + 1; y <= hh + 3; y++) if (world[IDX(x + dx, y, z + dz)] !== AIR) { ok = false; break; } if (!ok) break; }
     if (!ok) continue; try { if (waterAt(x + .5, h + 1.2, z + .5)) continue; } catch (_) {}
-    if (TC112.caves.some(c => Math.hypot(x - c.mx, z - c.mz) < (c === cave ? 150 : 60))) continue; best = { x: x + .5, z: z + .5 }; }
-  if (!best) best = { x: P.x, z: P.z };
-  P.x = best.x; P.z = best.z; P.y = surfY(best.x, best.z) + .05; P.vx = P.vy = P.vz = 0; P.yaw = Math.random() * 6.283; P.pitch = .35;
+    if (TC112.caves.some(c => Math.hypot(x - c.mx, z - c.mz) < (c === cave ? 150 : 60))) continue;
+    /* natural ground the game can stand you on: surfY has no answer on a path, a lot or a road, and an empty answer
+       used to put you at the bottom of the world, under everything, unable to move */
+    let y = null; try { y = surfY(x + .5, z + .5); } catch (_) {} if (!Number.isFinite(y) || y < h - .5 || y > h + 2.5) continue; best = { x: x + .5, z: z + .5, y }; }
+  if (!best) { const i = Math.floor(P.x) + Math.floor(P.z) * SX; let y = null; try { y = surfY(P.x, P.z); } catch (_) {} best = { x: P.x, z: P.z, y: Number.isFinite(y) ? y : terrainHeights[i] + 1 }; }
+  P.x = best.x; P.z = best.z; P.y = best.y + .05; P.vx = P.vy = P.vz = 0; P.yaw = Math.random() * 6.283; P.pitch = .35;
   const hrs = 5 + Math.random() * 4; tod += hrs / 24; while (tod >= 1) { tod -= 1; dayCount++; }
   const dn = playerDNA(), fem = (dn.frame ?? .5) < .5, out = mwOutfit112(fem, Math.random); dn.out112prev = dn.out112prev || dn.out; dn.out = { everyday: out, work: out, feast: out, cold: out, sleep: Object.assign({}, out, { shoes: 'bare' }) }; dn._v = (dn._v || 0) + 1;
   BC112.woke = (BC112.woke || 0) + 1;

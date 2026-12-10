@@ -1498,7 +1498,23 @@ function tw3Mesh() {
     for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; quad(A[i], A[j], B[j], B[i], col, e); } quad(A[3], A[2], A[1], A[0], col, e); quad(B[0], B[1], B[2], B[3], col, e); };
   const box = (x0, y0, z0, x1, y1, z1, col, e) => { const c = [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]];
     quad(c[1], c[0], c[3], c[2], col, e); quad(c[4], c[5], c[6], c[7], col, e); quad(c[0], c[4], c[7], c[3], col, e); quad(c[5], c[1], c[2], c[6], col, e); quad(c[3], c[7], c[6], c[2], col, e); quad(c[0], c[1], c[5], c[4], col, e); };
-  return { V, quad, beam, box, jit, push };
+  /* rounded stones (the round houses' lump82), never boxes: one stone, a stone fitted to a box's extents, a rubble face along a line, and a lathe for pots and querns */
+  const rnd = (i, sd) => { const q = Math.sin(i * 12.9898 + sd * 78.233) * 43758.5453; return q - Math.floor(q); };
+  const stone = (x, y, z, rx, ry, rz, col, seed, yaw, flat) => { const sd = (seed || 0) % 997; if (typeof lump82 !== 'function') return box(x - rx, y - ry, z - rz, x + rx, y + ry, z + rz, col);
+    lump82(hsInto82(V), { x, y, z, rx, ry, rz, yaw: yaw || 0, seg: 7, ring: 4, rough: .22, sq: .72, flat: flat || 0, seed: sd, col: stoneCol82(col, sd, .5) }); };
+  const sbox = (x0, y0, z0, x1, y1, z1, col, seed) => stone((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, Math.abs(x1 - x0) * .58, Math.abs(y1 - y0) * .6, Math.abs(z1 - z0) * .58, col, seed ?? Math.abs(Math.round(x0 * 131 + z0 * 71 + y0 * 37)));
+  /* a rubble face or a dry-stone wall between (ax,az) and (bx,bz) from y0 to y1: courses of stones of varied size, staggered, each set across th of depth */
+  const rubble = (ax, az, bx, bz, y0, y1, col, seed, th, skip) => { const dx = bx - ax, dz = bz - az, L = Math.hypot(dx, dz) || 1, ux = dx / L, uz = dz / L, yaw = Math.atan2(-uz, ux); let y = y0, k = 0;
+    while (y < y1 - .05) { const top = y1 - y, hc = Math.min(top, .2 + rnd(k, seed) * .12); let u = -rnd(k + 50, seed) * .2, j = 0;
+      while (u < L) { const w = .26 + rnd(k * 31 + j, seed) * .26, m = Math.max(0, u) + Math.min(w, L - Math.max(0, u)) / 2, x = ax + ux * m, z = az + uz * m, ww = Math.min(w, L - Math.max(0, u));
+        if (ww > .06 && !(skip && skip(x, z, y))) stone(x, y + hc / 2, z, ww * .56, hc * .58, th * (.85 + rnd(j + k * 7, seed + 3) * .3), M_col(col, k * 13 + j, seed), seed + k * 17 + j, yaw + (rnd(j, seed + k) - .5) * .25, 0);
+        u += w; j++; } y += hc; k++; } };
+  const M_col = (col, i, sd) => jit(col, i + sd * 3, .32);
+  const lathe = (cx, y, cz, prof, col, seg) => { const S = seg || 14, n = prof.length, R = [];
+    for (let i = 0; i < n; i++) { const a = prof[Math.max(0, i - 1)], b = prof[Math.min(n - 1, i + 1)], tr = b[0] - a[0], ty = b[1] - a[1], l = Math.hypot(tr, ty) || 1; R.push([ty / l, -tr / l]); }
+    for (let i = 0; i < n - 1; i++) for (let k = 0; k < S; k++) { const t0 = k / S * 6.2832, t1 = (k + 1) / S * 6.2832, P = (j, t) => [cx + Math.cos(t) * prof[j][0], y + prof[j][1], cz + Math.sin(t) * prof[j][0]], N = (j, t) => [Math.cos(t) * R[j][0], R[j][1], Math.sin(t) * R[j][0]];
+      for (const [j, t] of [[i, t0], [i + 1, t0], [i + 1, t1], [i, t0], [i + 1, t1], [i, t1]]) push(P(j, t), N(j, t), col); } };
+  return { V, quad, beam, box, jit, push, stone, sbox, rubble, lathe };
 }
 const TW3_TILE = [.66, .33, .2], TW3_TILE2 = [.58, .28, .17], TW3_WOOD = [.36, .25, .16], TW3_DARKWOOD = [.24, .17, .11], TW3_IRON = [.16, .15, .14];
 /* a pitched roof along x between xa and xb, eaves at z0 and z1 at height y0, ridge at yr: two tile slopes, barrel courses, ridge tiles, underside */
@@ -1521,13 +1537,13 @@ function tw3DoorMesh(M, x, y, z, nz, w, h) { const d = nz * .06; M.box(x - w / 2
    villa with its own justice raised a stone rollo in the square; a fountain with a trough served the street. Doors are planked on iron
    straps, sometimes with a small wicket (postigo); a stone bench (poyo) sits beside many doors; windows are small, shuttered, and on
    the street floor of a better house barred with an iron reja. */
-function tw3Cobbles(M, cx, cz, r, y, seed, n) { for (let i = 0; i < (n || 90); i++) { const a = (i * 137.5) * Math.PI / 180, d = Math.sqrt(i / (n || 90)) * r, x = cx + Math.cos(a) * d, z = cz + Math.sin(a) * d, w = .14 + ((i * 7) % 5) / 40; M.box(x - w, y, z - w * .8, x + w, y + .06, z + w * .8, M.jit([.55, .52, .47], seed + i, .3)); } }
+function tw3Cobbles(M, cx, cz, r, y, seed, n) { for (let i = 0; i < (n || 90); i++) { const a = (i * 137.5) * Math.PI / 180, d = Math.sqrt(i / (n || 90)) * r, x = cx + Math.cos(a) * d, z = cz + Math.sin(a) * d, w = .14 + ((i * 7) % 5) / 40; M.stone(x, y + .02, z, w * 1.05, .06, w * .85, M.jit([.55, .52, .47], seed + i, .3), seed + i, a, .3); } }
 function tw3Tapial(M, x0, x1, z0, z1, ya, yb, nx, nz, col, seed) { /* lifts and putlog holes on one wall face (nx,nz is the outward normal) */
   const L = nx ? (z1 - z0) : (x1 - x0), at = (u, y, o) => nx ? [nx > 0 ? x1 + o : x0 - o, y, z0 + u] : [x0 + u, y, nz > 0 ? z1 + o : z0 - o];
   for (let y = ya + .8; y < yb - .1; y += .8) { const a = at(0, y, .005), b = at(L, y, .005); M.beam(a, b, .04, .02, M.jit(col, seed + y, .1).map(v => v * .82)); }
   for (let y = ya + .8, k = 0; y < yb - .1; y += .8, k++) for (let u = .5 + (k % 2) * .4; u < L - .3; u += 1.1) { const c = at(u, y + .06, .01); M.box(c[0] - .05, c[1] - .05, c[2] - .05, c[0] + .05, c[1] + .05, c[2] + .05, [.12, .1, .08]); } }
 function tw3Puntido(M, x0, x1, z0, z1, y, seed) { for (let i = 0; i < 80; i++) { const side = i % 4, u = ((i * 47) % 100) / 100, w = .12 + ((i * 11) % 6) / 50, c = M.jit([.6, .57, .52], seed + i, .3);
-    const yy = y + ((i * 13) % 3) * .09; if (side === 0) M.box(x0 + u * (x1 - x0) - w, yy, z1 - .02, x0 + u * (x1 - x0) + w, yy + .12, z1 + .07, c); else if (side === 1) M.box(x0 - .07, yy, z0 + u * (z1 - z0) - w, x0 + .02, yy + .12, z0 + u * (z1 - z0) + w, c); else if (side === 2) M.box(x1 - .02, yy, z0 + u * (z1 - z0) - w, x1 + .07, yy + .12, z0 + u * (z1 - z0) + w, c); else M.box(x0 + u * (x1 - x0) - w, yy, z0 - .07, x0 + u * (x1 - x0) + w, yy + .12, z0 + .02, c); } }
+    const yy = y + ((i * 13) % 3) * .09; if (side === 0) M.sbox(x0 + u * (x1 - x0) - w, yy, z1 - .02, x0 + u * (x1 - x0) + w, yy + .12, z1 + .07, c); else if (side === 1) M.sbox(x0 - .07, yy, z0 + u * (z1 - z0) - w, x0 + .02, yy + .12, z0 + u * (z1 - z0) + w, c); else if (side === 2) M.sbox(x1 - .02, yy, z0 + u * (z1 - z0) - w, x1 + .07, yy + .12, z0 + u * (z1 - z0) + w, c); else M.sbox(x0 + u * (x1 - x0) - w, yy, z0 - .07, x0 + u * (x1 - x0) + w, yy + .12, z0 + .02, c); } }
 /* teja árabe laid properly: canal rows low, cobija rows high over the joints, a doubled eave, ridge tiles, a few tiles slipped */
 function tw3Teja(M, xa, xb, z0, z1, y0, yr, seed) {
   const zm = (z0 + z1) / 2; M.quad([xa, y0, z1], [xb, y0, z1], [xb, yr, zm], [xa, yr, zm], [.48, .26, .17]); M.quad([xb, y0, z0], [xa, y0, z0], [xa, yr, zm], [xb, yr, zm], [.48, .26, .17]);
@@ -1558,7 +1574,7 @@ function tw3CottageMesh(h) {
   if (!stone) { tw3Tapial(M, x0, x1, z0, z1, g + .32, g + wallH, 0, 1, wall, s); tw3Tapial(M, x0, x1, z0, z1, g + .32, g + wallH, -1, 0, wall, s + 1); tw3Tapial(M, x0, x1, z0, z1, g + .32, g + wallH, 1, 0, wall, s + 2); tw3Tapial(M, x0, x1, z0, z1, g + .32, g + wallH, 0, -1, wall, s + 3);
     for (let i = 0; i < 16; i++) { const u = ((i * 41) % 100) / 100, v = ((i * 23) % 100) / 100, w = .25 + v * .5; M.box(x0 + .2 + u * (h.W - 1), g + .5 + v * 1.6, front + .006, x0 + .2 + u * (h.W - 1) + w, g + .5 + v * 1.6 + .1 + u * .25, front + .02, M.jit([.6, .47, .33], i, .2)); } } /* flaked lime showing the earth */
   else for (let i = 0; i < 90; i++) { const side = i % 4, u = ((i * 37) % 100) / 100, v = ((i * 61) % 100) / 100, y = g + .4 + v * (wallH - .5), w = .16 + ((i * 7) % 6) / 30, c = M.jit([.56, .52, .46], i, .28);
-    if (side === 0) M.box(x0 + .1 + u * (h.W - .5), y, front - .02, x0 + .1 + u * (h.W - .5) + w * 2, y + w, front + .04, c); else if (side === 1) M.box(x0 - .04, y, z0 + .1 + u * (h.D - .5), x0 + .02, y + w, z0 + .1 + u * (h.D - .5) + w * 2, c); else if (side === 2) M.box(x1 - .02, y, z0 + .1 + u * (h.D - .5), x1 + .04, y + w, z0 + .1 + u * (h.D - .5) + w * 2, c); else M.box(x0 + .1 + u * (h.W - .5), y, z0 - .04, x0 + .1 + u * (h.W - .5) + w * 2, y + w, z0 + .02, c); }
+    if (side === 0) M.sbox(x0 + .1 + u * (h.W - .5), y, front - .02, x0 + .1 + u * (h.W - .5) + w * 2, y + w, front + .04, c); else if (side === 1) M.sbox(x0 - .04, y, z0 + .1 + u * (h.D - .5), x0 + .02, y + w, z0 + .1 + u * (h.D - .5) + w * 2, c); else if (side === 2) M.sbox(x1 - .02, y, z0 + .1 + u * (h.D - .5), x1 + .04, y + w, z0 + .1 + u * (h.D - .5) + w * 2, c); else M.sbox(x0 + .1 + u * (h.W - .5), y, z0 - .04, x0 + .1 + u * (h.W - .5) + w * 2, y + w, z0 + .02, c); }
   M.box(cx - .62, g + 2.02, front - .02, cx + .62, g + 2.15, front + .07, TW3_DARKWOOD); M.box(cx - .6, g + .3, front, cx + .6, g + .38, front + .35, [.6, .57, .52]); /* lintel, threshold step */
   tw3DoorMesh(M, cx, g + .38, front, 1, 1.0, 1.66); M.box(cx - .25, g + .9, front + .1, cx + .25, g + 1.5, front + .115, TW3_DARKWOOD); /* the postigo */
   tw3Shutter(M, x0 + 1.25, g + 1.5, front, 1, .26, .36); tw3Shutter(M, x1 - 1.25, g + 1.5, front, 1, .26, .36); tw3Shutter(M, x0, g + 1.6, (z0 + z1) / 2, -1, .22, .3);
@@ -1579,7 +1595,7 @@ function tw3TownMesh(h) {
   const stone = [.62, .55, .44], ochre = [.8, .6, .37], sab = [.36, .3, .24] /* sabina, grey-brown */, cx = (x0 + x1) / 2;
   M.box(x0, g, z0, x1, g + gH, z1, [.64, .58, .48]); tw3Puntido(M, x0, x1, z0, z1, g, s);
   for (let i = 0; i < 170; i++) { const side = i % 3, u = ((i * 53) % 101) / 101, v = ((i * 29) % 97) / 97, y = g + .3 + v * (gH - .45), w = .26 + ((i * 7) % 10) / 28, hh = .15 + ((i * 11) % 10) / 55, c = M.jit(stone, i, .32);
-    if (side === 0) M.box(x0 + u * (h.W - w), y, z1 - .01, x0 + u * (h.W - w) + w, y + hh, z1 + .06, c); else if (side === 1) M.box(x0 - .06, y, z0 + u * (h.D - w), x0 + .01, y + hh, z0 + u * (h.D - w) + w, c); else M.box(x1 - .01, y, z0 + u * (h.D - w), x1 + .06, y + hh, z0 + u * (h.D - w) + w, c); }
+    if (side === 0) M.sbox(x0 + u * (h.W - w), y, z1 - .01, x0 + u * (h.W - w) + w, y + hh, z1 + .06, c); else if (side === 1) M.sbox(x0 - .06, y, z0 + u * (h.D - w), x0 + .01, y + hh, z0 + u * (h.D - w) + w, c); else M.sbox(x1 - .01, y, z0 + u * (h.D - w), x1 + .06, y + hh, z0 + u * (h.D - w) + w, c); }
   for (const x of [x0, x1 - .45]) for (let y = g; y < g + gH; y += .45) M.box(x - .03, y, z1 - .45, x + .48, y + .4, z1 + .07, M.jit([.7, .65, .56], x + y, .1)); /* cut quoins at the corners */
   /* the portón: a wide gate under a beam, stone jambs, a postigo in one leaf */
   const gx = cx - 1.2; M.box(gx - .8, g, z1 - .02, gx - .62, g + 2.2, z1 + .1, [.7, .65, .56]); M.box(gx + .62, g, z1 - .02, gx + .8, g + 2.2, z1 + .1, [.7, .65, .56]); M.box(gx - .85, g + 2.2, z1 - .02, gx + .85, g + 2.42, z1 + .14, sab);
@@ -1678,30 +1694,32 @@ function tw3ChapelMesh(h) {
    the yard of a household that grinds gofio and keeps goats. A cross on the gable and a kaisola lamp at the door: both faiths. */
 function tw3HearthMesh(h) {
   const M = tw3Mesh(), g = h.y + 1, x0 = h.x, z0 = h.z, x1 = h.x + h.W, z1 = h.z + h.D, s = (h.x * 7 + h.z * 3) % 97, daub = [.56, .46, .35], lime = [.84, .82, .76], bas = [.3, .29, .28], tea = [.4, .24, .14], wallH = 2.3, t = .38, cx = (x0 + x1) / 2;
-  M.box(x0 - .1, g - .02, z0 - .1, x1 + .1, g + 1.0, z1 + .1, bas); M.box(x0, g + 1.0, z0, x1, g + wallH, z1, M.jit(daub, s, .1));
-  for (let i = 0; i < 140; i++) { const side = i % 4, u = ((i * 41) % 100) / 100, v = ((i * 17) % 100) / 100, y = g + v * .95, w = .2 + ((i * 7) % 6) / 22, hh = .14 + ((i * 3) % 5) / 30, c = M.jit([.34, .33, .31], i, .35); /* basalt rubble */
-    if (side === 0) M.box(x0 + u * (h.W - w), y, z1 + .06, x0 + u * (h.W - w) + w, y + hh, z1 + .14, c); else if (side === 1) M.box(x0 - .14, y, z0 + u * (h.D - w), x0 - .06, y + hh, z0 + u * (h.D - w) + w, c); else if (side === 2) M.box(x1 + .06, y, z0 + u * (h.D - w), x1 + .14, y + hh, z0 + u * (h.D - w) + w, c); else M.box(x0 + u * (h.W - w), y, z0 - .14, x0 + u * (h.W - w) + w, y + hh, z0 - .06, c); }
+  M.box(x0 - .02, g - .02, z0 - .02, x1 + .02, g + 1.0, z1 + .02, [.17, .16, .15]); M.box(x0, g + 1.0, z0, x1, g + wallH, z1, M.jit(daub, s, .1)); /* the dark of the joints behind the stones */
+  { const rb = [.34, .33, .31], e = .1; /* basalt rubble, laid in rough courses, wrapped round the corners */
+    M.rubble(x0 - e, z1 + e, x1 + e, z1 + e, g - .04, g + 1.04, rb, s + 1, .15, (x) => Math.abs(x - cx) < .62); M.rubble(x1 + e, z0 - e, x0 - e, z0 - e, g - .04, g + 1.04, rb, s + 2, .15);
+    M.rubble(x0 - e, z0 - e, x0 - e, z1 + e, g - .04, g + 1.04, rb, s + 3, .15); M.rubble(x1 + e, z1 + e, x1 + e, z0 - e, g - .04, g + 1.04, rb, s + 4, .15); }
   M.box(x0 + .4, g + 1.05, z1 + .005, cx - .6, g + wallH - .1, z1 + .02, M.jit(lime, s, .06)); M.box(x1 - 1.6, g + 1.2, z1 + .005, x1 - .3, g + 2.0, z1 + .02, M.jit(lime, s + 3, .08)); /* lime where it reached */
   for (let i = 0; i < 10; i++) { const u = ((i * 37) % 100) / 100, v = ((i * 59) % 100) / 100, x = x0 + .4 + u * (h.W - 1.2), y = g + 1.15 + v * 1.0; M.box(x, y, z1 + .021, x + .3, y + .18, z1 + .03, M.jit(daub, i, .15).map(c => c * .85)); for (let k = 0; k < 3; k++) M.beam([x + .04 + k * .1, y + .02, z1 + .035], [x + .04 + k * .1, y + .16, z1 + .035], .02, .01, [.45, .35, .22]); } /* daub fallen off the wattle */
   for (const x of [x0 - .05, x1 - .2]) for (const z of [z0 - .05, z1 - .2]) M.beam([x + .12, g + .95, z + .12], [x + .12, g + wallH + .1, z + .12], .2, .2, M.jit(tea, x + z, .12)); /* tea posts */
   M.beam([x0 - .05, g + wallH, z1 + .05], [x1 + .05, g + wallH, z1 + .05], .16, .14, tea);
-  M.box(cx - .55, g - .02, z1 + .1, cx + .55, g + .1, z1 + .45, [.32, .31, .29]); M.box(cx - .5, g + .1, z1 + .1, cx + .5, g + 2.0, z1 + .16, [.1, .08, .06]); M.box(cx - .58, g + 2.0, z1 + .08, cx + .58, g + 2.14, z1 + .2, tea); /* a stone sill, the dark of the doorway, a pine lintel */
+  M.stone(cx, g + .04, z1 + .28, .62, .09, .22, [.36, .35, .33], s + 9, 0, .4); M.box(cx - .5, g + .1, z1 + .1, cx + .5, g + 2.0, z1 + .16, [.1, .08, .06]); M.box(cx - .58, g + 2.0, z1 + .08, cx + .58, g + 2.14, z1 + .2, tea); /* a stone sill, the dark of the doorway, a pine lintel */
   tw3DoorMesh(M, cx, g + .1, z1 + .17, 1, .92, 1.88);
   tw3Shutter(M, x0 + 1.2, g + 1.6, z1, 1, .28, .32); tw3Shutter(M, x1, g + 1.6, (z0 + z1) / 2, 1, .24, .3);
   const yr = g + wallH + 1.7; tw3Gable(M, x0, z0, z1, g + wallH, yr, M.jit(daub, s + 6), -1); tw3Gable(M, x1, z0, z1, g + wallH, yr, M.jit(daub, s + 7), 1);
   tw3Straw(M, x0 - .4, x1 + .4, z0 - .55, z1 + .55, g + wallH - .2, yr + .1, s);
-  const zm = (z0 + z1) / 2; for (let x = x0 + .4; x < x1 - .2; x += 1.15) for (const [ze, sg] of [[z1 + .62, 1], [z0 - .62, -1]]) { M.beam([x, yr + .32, zm], [x, g + wallH - .25, ze], .03, .03, [.36, .3, .2]); M.beam([x, g + wallH - .3, ze + sg * .02], [x, g + wallH - .75, ze + sg * .04], .02, .02, [.36, .3, .2]); M.box(x - .13, g + wallH - .98, ze + sg * .04 - .11, x + .13, g + wallH - .74, ze + sg * .04 + .11, M.jit(bas, x * 9, .3)); } /* ropes and hanging stones */
+  const zm = (z0 + z1) / 2; for (let x = x0 + .4; x < x1 - .2; x += 1.15) for (const [ze, sg] of [[z1 + .62, 1], [z0 - .62, -1]]) { M.beam([x, yr + .32, zm], [x, g + wallH - .25, ze], .03, .03, [.36, .3, .2]); M.beam([x, g + wallH - .3, ze + sg * .02], [x, g + wallH - .75, ze + sg * .04], .02, .02, [.36, .3, .2]); M.stone(x, g + wallH - .86, ze + sg * .04, .13, .12, .11, M.jit(bas, x * 9, .3), Math.round(x * 9) + s); } /* ropes and hanging stones */
   M.beam([x1 + .2, yr - .5, zm], [x1 + .2, yr + .5, zm], .07, .07, TW3_DARKWOOD); M.beam([x1 + .2, yr + .2, zm - .28], [x1 + .2, yr + .2, zm + .28], .06, .06, TW3_DARKWOOD); /* the cross */
   M.box(cx + .64, g + 1.9, z1 + .02, cx + .8, g + 2.08, z1 + .14, [1, .78, .4], 1); M.box(cx + .6, g + 2.08, z1 + .02, cx + .84, g + 2.13, z1 + .16, TW3_IRON); /* the kaisola lamp */
   /* the ramada: four rough posts and a mat of brushwood over the door */
   const ra = x0 + .3, rb = x1 - .3, rz = z1 + 2.4; for (const x of [ra, rb]) { M.beam([x, g, rz], [x, g + 2.15, rz], .13, .13, M.jit(tea, x, .2)); M.beam([x, g + 2.15, rz], [x, g + 2.3, z1 + .05], .1, .1, tea); }
   M.beam([ra, g + 2.17, rz], [rb, g + 2.17, rz], .11, .11, tea); for (let x = ra, i = 0; x <= rb; x += .26, i++) M.beam([x, g + 2.26, rz + .15], [x + ((i * 5) % 3 - 1) * .06, g + 2.36, z1 + .1], .22, .05, M.jit(i % 3 ? [.45, .4, .25] : [.38, .42, .24], s + i, .25));
   /* the yard: a hand quern for gofio, island pots, a fig rack, a dry-stone goat pen at the back */
-  const qx = x0 + .9, qz = z1 + 1.4; M.beam([qx, g, qz], [qx, g + .22, qz], .7, .7, [.36, .35, .33]); M.beam([qx, g + .22, qz], [qx, g + .38, qz], .62, .62, [.4, .39, .36]); M.beam([qx + .2, g + .38, qz], [qx + .2, g + .62, qz], .05, .05, TW3_WOOD);
-  for (let k = 0; k < 3; k++) { const px = x1 - .8 - k * .45, pz = z1 + 1.2 + (k % 2) * .3; M.beam([px, g, pz], [px, g + .42, pz], .34 - k * .04, .34 - k * .04, M.jit([.32, .22, .16], k + s, .15)); M.beam([px, g + .42, pz], [px, g + .5, pz], .2, .2, [.28, .19, .13]); } /* gánigos */
+  const qx = x0 + .9, qz = z1 + 1.4; M.stone(qx, g + .04, qz, .5, .1, .46, [.34, .33, .31], s + 21, .3, .5); /* the bed stone, the lower and the upper quern, the handle */
+  M.lathe(qx, g + .1, qz, [[0, 0], [.33, 0], [.35, .04], [.35, .16], [.32, .2], [0, .21]], [.38, .37, .35], 16); M.lathe(qx, g + .3, qz, [[0, 0], [.31, 0], [.32, .03], [.32, .13], [.29, .16], [.09, .16], [.06, .12], [0, .12]], [.42, .41, .38], 16); M.beam([qx + .2, g + .44, qz], [qx + .21, g + .68, qz], .045, .045, TW3_WOOD);
+  for (let k = 0; k < 3; k++) { const px = x1 - .8 - k * .45, pz = z1 + 1.2 + (k % 2) * .3; const r = .19 - k * .02, c = M.jit([.32, .22, .16], k + s, .15); M.lathe(px, g, pz, [[0, 0], [r * .55, 0], [r * .9, .08], [r, .2], [r * .92, .32], [r * .62, .42], [r * .56, .47], [r * .62, .5], [r * .5, .5], [r * .45, .44], [0, .42]], c, 14); } /* gánigos: round-bellied, a short neck, a lip */
   M.beam([cx + 1.4, g + 1.3, rz - .3], [cx + 2.6, g + 1.3, rz - .3], .04, .04, TW3_WOOD); for (let k = 0; k < 7; k++) M.box(cx + 1.48 + k * .16, g + 1.12, rz - .34, cx + 1.56 + k * .16, g + 1.28, rz - .26, [.42, .3, .24]);
-  const bz = z0 - 3.4; for (let i = 0; i < 70; i++) { const side = i % 3, u = ((i * 29) % 100) / 100, k = (i * 7) % 4, c = M.jit(bas, i, .35), w = .3 + ((i * 3) % 4) / 12;
-    if (side === 0) M.box(x0 + u * (h.W - w), g + k * .24, bz - .2, x0 + u * (h.W - w) + w, g + k * .24 + .25, bz + .2, c); else if (side === 1) M.box(x0 - .2, g + k * .24, bz + u * (z0 - bz - w), x0 + .2, g + k * .24 + .25, bz + u * (z0 - bz - w) + w, c); else M.box(x1 - .2, g + k * .24, bz + u * (z0 - bz - w), x1 + .2, g + k * .24 + .25, bz + u * (z0 - bz - w) + w, c); }
+  const bz = z0 - 3.4, pb = [.33, .32, .3]; /* the goat pen: a dry-stone wall, wider at the foot, a row of flat capstones */
+  for (const [ax, az, bx, bzz, sd] of [[x0, bz, x1, bz, 31], [x0, bz, x0, z0 - .3, 32], [x1, z0 - .3, x1, bz, 33]]) { M.rubble(ax, az, bx, bzz, g - .05, g + .7, pb, s + sd, .22); M.rubble(ax, az, bx, bzz, g + .7, g + .92, pb, s + sd + 40, .17); }
   return M.V;
 }
 /* register: the house blocks above the floor are hidden; the drawn house shows instead */
@@ -1834,11 +1852,11 @@ function tw3FuerteMesh(h) {
    pillars, with a beam and pulley, a paved apron and a trough for the animals. */
 function tw3WellMesh(W, D, y) { const M = tw3Mesh(), g = y + 1, cx = W / 2, cz = D / 2, st = [.66, .62, .55];
   tw3Cobbles(M, cx, cz, Math.min(W, D) / 2 + .2, g - .03, 5, 70);
-  for (const x of [.25, W - .25]) { for (let k = 0; k < 6; k++) M.box(x - .22 - (k % 2) * .03, g + k * .4, cz - .22 - (k % 2) * .03, x + .22 + (k % 2) * .03, g + k * .4 + .39, cz + .22 + (k % 2) * .03, M.jit(st, x + k, .1)); M.box(x - .28, g + 2.4, cz - .28, x + .28, g + 2.52, cz + .28, [.72, .68, .6]); }
+  for (const x of [.25, W - .25]) { for (let k = 0; k < 6; k++) M.stone(x, g + k * .4 + .2, cz, .25 + (k % 2) * .03, .22, .25 + ((k + 1) % 2) * .03, M.jit(st, x + k, .1), Math.round(x * 10) + k, k * .7); M.box(x - .28, g + 2.4, cz - .28, x + .28, g + 2.52, cz + .28, [.72, .68, .6]); }
   M.beam([.25, g + 2.42, cz], [W - .25, g + 2.42, cz], .18, .2, TW3_DARKWOOD); M.beam([cx, g + 2.33, cz - .12], [cx, g + 2.33, cz + .12], .32, .32, TW3_WOOD); /* the pulley */
   M.beam([cx + .16, g + 2.25, cz], [cx + .16, g + 1.1, cz], .025, .025, [.55, .48, .35]); M.beam([cx + .16, g + .95, cz], [cx + .16, g + 1.15, cz], .26, .26, TW3_WOOD); M.box(cx + .02, g + 1.13, cz - .14, cx + .3, g + 1.16, cz + .14, TW3_IRON);
   tw3Teja(M, -.25, W + .25, cz - 1.45, cz + 1.45, g + 2.5, g + 3.3, 7);
-  M.box(.7, g, .05, W - .7, g + .55, .55, [.6, .57, .5]); M.box(.82, g + .45, .15, W - .82, g + .5, .45, [.32, .42, .46], .05); /* the trough */
+  M.stone(W / 2, g + .27, .3, (W - 1.4) / 2 + .06, .29, .28, [.42, .4, .37], 77, 0, .55); M.box(.82, g + .45, .15, W - .82, g + .5, .45, [.32, .42, .46], .05); /* the trough */
   return M.V; }
 try { hallSkins = (old => function () { const r = old.apply(this, arguments); try { for (let i = 0; i < r.length; i++) { const e = r[i], k = +String(e.sig).slice(1).split(':')[0], h = HALL[k]; if (!h || h.tid !== 'well') continue;
       const sig = 'tw3well:' + k + ':' + h.x + ':' + h.z + ':' + h.rot + ':' + h.W + ':' + h.D; if (!ISLMESH81.has(sig)) { try { ISLMESH81.set(sig, Float32Array.from(tw3Xform(tw3WellMesh(h.W, h.D, h.y), { x: h.x, z: h.z, W: h.W, D: h.D, rot: h.rot }))); } catch (err) { live3Err('tw3Well', err); continue; } }

@@ -1033,3 +1033,38 @@ try { map8Quests = (old => function () { const Q = old.apply(this, arguments); t
   if (S.st === 'written' && KST9[e.v.name]) L.push('The heir has a pot on the shelf now, like a proper Keistila house.');
   if (L.length) return { line: live3Pick(L, 'ks9bark') }; } } catch (_) {} return _b.apply(this, arguments); }; }
 
+
+/* ---- The worn tracks are drawn, not stamped (1.12.18) ----
+   Playtest: the tracks through Tavikeila were a staircase of sand squares on every diagonal ("hell no" to blocks). They were the
+   map's routes stamped into the ground as path blocks, cell by cell, so a track running at an angle stepped. The routes are now
+   drawn as a ribbon of worn earth that follows the route's smooth line and the ground's height: a packed middle, a frayed edge
+   where the grass grows back in, a little wider on the Camino Real. Worlds already stamped get their track cells back as grass. */
+function map8Cells(fn) { const R = map8Routes(); for (const r of R) for (let i = 0; i < r.pts.length - 1; i++) { const [x0, z0] = r.pts[i], [x1, z1] = r.pts[i + 1], steps = Math.ceil(Math.hypot(x1 - x0, z1 - z0) * 2);
+  for (let k = 0; k <= steps; k++) { const fx = x0 + (x1 - x0) * k / steps, fz = z0 + (z1 - z0) * k / steps; for (let w = 0; w < (r.w > 1 ? 2 : 1); w++) { const x = Math.floor(fx + (w ? .7 : 0)), z = Math.floor(fz + (w ? .7 : 0)); if (x < 1 || z < 1 || x >= SX - 1 || z >= SZ - 1) continue; fn(x, z); } } } }
+map8Stamp = function () { try { if (!(typeof hr3Heir === 'function' && hr3Heir()) || !BID.path) return; const key = SEED + ':' + SX; if (P118.map8unstamp === key) return; if (!map8Routes().length) return;
+    if (P118.map8stamp === key) { let n = 0; map8Cells((x, z) => { const h = terrainHeights[x + z * SX]; if (world[IDX(x, h, z)] === BID.path) { setBlock(x, h, z, BID.grass); n++; } }); map8Hit('unstamp:' + n); }
+    P118.map8stamp = key; P118.map8unstamp = key; MAP8.terr = null; try { worldVer++; } catch (_) {} } catch (err) { live3Err('map8Unstamp', err); } };
+function map8TrackMesh() { const V = [], R = map8Routes(), hsh = (a, b) => { const q = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return q - Math.floor(q); };
+  const nz = (t, s) => { const i = Math.floor(t), f = t - i, u = f * f * (3 - 2 * f); return hsh(i, s) * (1 - u) + hsh(i + 1, s) * u; };
+  const ok = (x, z) => { const X = Math.floor(x), Z = Math.floor(z); if (X < 1 || Z < 1 || X >= SX - 1 || Z >= SZ - 1) return false; const i = X + Z * SX, h = terrainHeights[i]; if (h < SEA + 1) return false;
+    if (typeof topOpq !== 'undefined' && topOpq[i] > h + 1) return false; try { if (lotAt && lotAt[i]) return false; } catch (_) {} return true; };
+  const yAt = (x, z) => { const y = surfY(x, z); return Number.isFinite(y) ? y : null; };
+  const earth = [.6, .44, .26], dust = [.68, .54, .35], verge = [.5, .5, .25];
+  const push = (p, c) => V.push(p[0], p[1], p[2], 0, 1, 0, c[0], c[1], c[2], 0);
+  for (const r of R) { const P = r.pts; if (!P || P.length < 2) continue; const S = []; /* resample the route every 0.8 m */
+    for (let i = 0; i < P.length - 1; i++) { const [x0, z0] = P[i], [x1, z1] = P[i + 1], L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.ceil(L / .8)); for (let k = 0; k < n; k++) S.push([x0 + (x1 - x0) * k / n, z0 + (z1 - z0) * k / n]); }
+    S.push(P[P.length - 1]); const base = r.w > 1 ? 1.15 : .72, sd = (r.name || '').length * 7.3; let d = 0, prev = null;
+    for (let i = 0; i < S.length; i++) { const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)], tx = b[0] - a[0], tz = b[1] - a[1], l = Math.hypot(tx, tz) || 1, px = -tz / l, pz = tx / l; if (i) d += Math.hypot(S[i][0] - S[i - 1][0], S[i][1] - S[i - 1][1]);
+      const hw = base * (.85 + nz(d * .35, sd) * .3), wl = hw * (1 + (nz(d * 1.3, sd + 5) - .5) * .35), wr = hw * (1 + (nz(d * 1.3, sd + 9) - .5) * .35), [cx, cz] = S[i];
+      const off = [-wl * 1.25, -wl * .7, 0, wr * .7, wr * 1.25], row = []; let good = ok(cx, cz);
+      for (const o of off) { const x = cx + px * o, z = cz + pz * o, y = yAt(x, z); if (y === null) { good = false; break; } row.push([x, y + .045, z]); }
+      const tone = .9 + nz(d * .6, sd + 13) * .2, cols = [verge, earth.map(c => c * tone), dust.map(c => c * tone), earth.map(c => c * tone), verge];
+      const cur = good ? { row, cols } : null;
+      if (cur && prev) for (let k = 0; k < 4; k++) { const A = prev.row[k], B = prev.row[k + 1], C = cur.row[k + 1], D = cur.row[k]; push(A, prev.cols[k]); push(D, cur.cols[k]); push(C, cur.cols[k + 1]); push(A, prev.cols[k]); push(C, cur.cols[k + 1]); push(B, prev.cols[k + 1]); }
+      prev = cur; } }
+  /* the normals: each quad's own, so the ribbon takes the light as the slope does */
+  for (let o = 0; o < V.length; o += 30) { const a = [V[o], V[o + 1], V[o + 2]], b = [V[o + 10], V[o + 11], V[o + 12]], c = [V[o + 20], V[o + 21], V[o + 22]], u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const l = Math.hypot(...n) || 1; n = n.map(q => q / l); if (n[1] < 0) n = n.map(q => -q); for (let k = 0; k < 3; k++) { V[o + k * 10 + 3] = n[0]; V[o + k * 10 + 4] = n[1]; V[o + k * 10 + 5] = n[2]; } }
+  return Float32Array.from(V); }
+try { const old = p118Skins; p118Skins = function () { const r = old.apply(this, arguments); try { if (typeof hr3Heir === 'function' && hr3Heir() && P118.map8unstamp) { const sig = 'map8:tracks:' + (MAP8.rkey || '');
+      if (!ISLMESH81.has(sig)) ISLMESH81.set(sig, map8TrackMesh()); r.push({ sig, lot: { id: 119298, x: 0, z: 0, W: SX, D: SZ, rot: 0, y: SEA, state: 'done', isl81: { r118: 1 }, islSig81: sig }, st: null, d: null, cells: [] }); } } catch (err) { live3Err('map8Tracks', err); } return r; }; } catch (e) { live3Err('map8TracksHook', e); }

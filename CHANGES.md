@@ -1,3 +1,32 @@
+# 1.12.18 — Streets and sidewalks (build `esmaru-1.12.18-202612100400`)
+
+- **Real streets, after the street brief and the reference photographs.** The 2026 city's grid is 40 m now, and every street is 16 m wide, in real measures: a 2.6 m sidewalk each side, a 2.2 m parking lane along each kerb and two 3.2 m traffic lanes. Before, a whole street was 6 m and two cars passing touched. Streets go only where a street could be built: not on the shore, not round a cave mouth and not up a cliff. Where one cannot go on, it ends at a kerb.
+- **Graded like real streets.** A street no longer lies on the hillside. Its level runs smoothly along it, cut into the slope or built up over it, nearly level across with a slight crown, and every crossing is one flat level that both streets meet. Retaining walls stand where the island's ground is higher or lower than the street. Before, the paving followed the ground across as well as along, so cars on a slope leaned hard sideways and looked half sunk into the road.
+- **The cars stand on the road you see.** The road was drawn as flat pieces between points 2 m apart, while each wheel took its height from the ground's curve. Wherever the ground bulged between those points, the tyres sank a few centimetres into the street. A depth offset on the street made it worse. Wheels, shoes and the SUV now stand on the drawn surface itself, and the offset is gone.
+- **The surfaces are painted from where they are (no picture textures):**
+  - charcoal asphalt with its aggregate, patches, cracks, polished wheel paths and oil down each lane;
+  - a concrete gutter pan with storm drains before each corner, and manhole covers;
+  - weathered concrete sidewalk slabs with their joints, cracks, stains, gum and fallen leaves;
+  - a lighter kerb stone, painted yellow near the corners where parking is not allowed;
+  - tree pits;
+  - faded, cracked paint: double yellow centre lines, white parking lines, continental crosswalks, stop lines;
+  - yellow tactile warning domes where the crosswalks meet the kerb.
+- **American roads, Spanish signs (the way Puerto Rico is).**
+  - **Furniture:** signals on mast arms over the lanes coming in; red octagon PARE signs at the four-way stops; street lights on steel poles; wooden utility poles with crossarms, a transformer here and there, and sagging wires; fire hydrants; green street-name blades; the island's laurels in the tree pits, with palms down some streets.
+- **Traffic is driven, not slid along:**
+  - each car keeps to its lane on the right and its distance from the car ahead, easing up and slowing smoothly (the intelligent driver model);
+  - it stops for red and amber, queues and pulls away on green;
+  - at a four-way stop it stops, waits its turn and goes when the crossing is clear;
+  - a dead end is a U-turn;
+  - it rides on 54m's springs, so it dips as it brakes, and its brake lamps light;
+  - it stops for you if you stand in its lane, and the cars behind the black SUV queue behind it.
+- **Parked cars** stand along both kerbs nose to tail, kept off the corners. The kerb is left clear round you and where the SUV will stop, so its men can get out and cross to you. You and they no longer walk through parked cars.
+- **People walk the sidewalks.** They keep to one side, wait at the kerb, and cross on the walk signal, or at a four-way stop when no car is crossing.
+- **Waking after the vision no longer drops you under the world.** The spot you woke on was chosen from the island's block heights, and where the drawn ground had no height there (a lot, a road, a pad), the game put you at the bottom of the map, where you could not move. It now picks a spot only where the drawn ground has a height close to the island's, and stands you on it.
+- **The SUV's men reach you.** The test for rock in their way took the hillside above a street that is cut into the slope for a wall of rock, so they froze beside the car. Streets no longer count as rock, a step of up to 1.6 m can be climbed, a man stuck for two seconds climbs, and if the man meant to hold you starts out behind the car, the two swap.
+- **Tavikeila's stone is stone, not blocks.** The hearth houses' basalt footing, the goat pen's dry-stone wall, the doorstep, the hanging thatch weights, the gofio quern and the clay pots were drawn as boxes. They are now rounded stones laid in rough courses, staggered and wrapped round the corners, with dark joints behind; the quern is two round millstones; the pots are round-bellied with a neck and a lip. The Castilian houses' cobble footings, wall stones and the plaza cobbles are rounded stones too. So are the well's piers and its trough.
+- **The worn tracks are smooth.** The island's routes were stamped into the ground as path blocks, one grid cell at a time, so a track running at an angle was a staircase of sand squares. They are now drawn along the route's own smooth line, on the ground's height: packed, lighter earth in the middle, a frayed edge where the grass grows back, a little wider on the Camino Real. In a world that was already stamped, those cells go back to grass.
+
 # 1.12.17 — Cars on the ground (build `esmaru-1.12.17-202612100138`)
 
 - **Cars sit on their wheels and springs, like real cars.** Worked from how cars are built: each wheel hangs on its own suspension and follows the ground under it, and the body (the sprung mass) rides above on springs and dampers. Both the black SUV and the city's cars now work this way:
