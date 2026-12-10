@@ -1,4 +1,4 @@
-# 1.12.17 — Real hands on everyone (build `esmaru-1.12.17-STAMP`)
+# 1.12.17 — Real hands on everyone (build `esmaru-1.12.17-202612100124`)
 
 - **The hands you see in third person are real hands now, on your body and on everyone else's.** Villagers, Originals, the crew and your own character all had a mitten: the four fingers moved together as one block, and up close one hand could look like a torn claw. The rig always had bones for every finger; the mesh just didn't use them. Now each body's hand is modelled the way the first-person hand is:
   - a palm that narrows to the wrist and widens to the knuckles, with the pads at the base of the thumb and little finger and a domed back;
