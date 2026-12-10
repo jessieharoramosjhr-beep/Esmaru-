@@ -1,3 +1,17 @@
+# 1.12.24 — Walking measured from Jessie's walk (build `esmaru-1.12.24-202612101515`)
+
+- **Everyone walks more like a real person.** Jessie filmed their own walk: toward, away from and across the camera. The
+  motion tracker read the knees, elbows, hips and shoulders, and the game's own walk was filmed in the character lab
+  and measured the same way, so the two could be compared number for number.
+- **Knees.** The swinging leg now folds about 45-50 degrees as it passes under the body (it stopped at about 30, so legs
+  looked stiff), and the standing knee gives a little as the heel takes the weight. Running kicks the heel up higher behind.
+- **Hips.** The hip over the planted foot now stays up and the swinging side dips, a little after the heel lands, the way
+  real hips move. The old walk had it backwards. The tilt is about 3.5 degrees each way, as in Jessie's walk, and the
+  shoulders follow at about three quarters.
+- **Arms.** The arm swings a little further forward than back, and the elbow bends more as the arm comes forward
+  (about 26 degrees on average, up to about 45), as in Jessie's walk.
+- Same for the player, villagers, Originals and everyone else drawn with a body. Cadence and foot planting are unchanged.
+
 # 1.12.23 — Sulks, winks, puffed cheeks, seething and snarls (build `esmaru-1.12.23-202612101425`)
 
 - **Five more faces from Jessie's videos.**
