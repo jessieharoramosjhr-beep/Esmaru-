@@ -1,4 +1,4 @@
-# 1.12.19 — Hidden caves, cave houses, captives kept at home (on the branch; the build id is bumped when it goes to main)
+# 1.12.19 — Hidden caves, cave houses, captives kept at home (build `esmaru-1.12.19-202612101818`)
 
 - **The time caves are hidden now.** Three caves instead of eight, each a dark crack low in the island's own sea cliff, not a carved barrel of rock on the open shore. The surface around the mouth is the island's own cliff, so there are no torn shards, no sky through the roof (the mouth keeps two blocks of rock over it) and the red and ochre bands are rare. No cave sits near the town, the farms, the landing or the villages, and the palm that stood in one mouth is gone.
 - **You can reach every cave on foot or by swimming.** A short shelf of sand runs up to each mouth. Swimming in to a shore that shelves under you, you now put your feet down and stand up on the step, and wade out, the way a person does. Before, a swimmer stopped dead against any step in the sea floor 1 m under the water. This applies to every shore, not just the caves.
