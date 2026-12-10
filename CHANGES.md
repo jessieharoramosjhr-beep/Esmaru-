@@ -1,3 +1,19 @@
+# 1.12.21 — More face muscles, furious and a real surprise (build `esmaru-1.12.21-202612100610`)
+
+- **Faces have many more muscles.** The head everyone wears now uses 40 of its shapes instead of 16. New ones, area by area:
+  - **Brows:** each brow can rise or drop on its own (the sceptical one-brow look), and the outer ends can lift.
+  - **Eyes:** each eye can shut or narrow on its own (a wink, a one-eyed squint), and the upper lids can droop heavy when someone is tired, ill or grieving.
+  - **Cheeks:** they lift up into the eyes in a real smile, and they can puff out or suck in. Dimples show, and the fold from nose to mouth deepens.
+  - **Mouth and lips:** the upper lip can curl, the lower lip can pull down, the chin can push the lip up (the trembling chin of someone holding back tears), and the lips can part, pout or roll out.
+  - **Nose:** the nostrils flare, and a snarl can be one-sided.
+- **Lines on the skin move with the face.** Lines cross the forehead when the brows go up. Two furrows show between the brows in a frown, crow's feet appear at the eye corners in a real smile, and lines cross the top of the nose when it scrunches. They're faint on young faces and deeper on older ones.
+- **Every face uses them, not only captured ones.** A big smile lifts the cheeks, dimples and creases. A hard frown presses the lips and pushes up the chin. Fear parts the lips and drops the lower lip. Rage flares the nostrils and curls the lip. Sorrow pouts. No face is perfectly even: each person lifts one brow, narrows one eye and curls one side of the lip a little more than the other.
+- **Jessie's captured faces drive the new muscles too.** The tracker now also measures each brow and each eye separately, the cheek lift, the chin, the lower lip and how far the lips part. Jessie's happy face lifts the cheeks hard. Scared and sad push the chin up. Mad drops one brow lower than the other, as Jessie's did. The takes so far show little lip curl, pout or nostril flare, so those come from the face's own controls until there's a take that shows them.
+- Phones that can't fit all the new shapes get as many as they can hold, and otherwise keep the faces they had.
+- **Two kinds of anger.** Jessie filmed a fiercer take of mad: the brows come down about twice as far and the eyes glare. Both takes are kept. The first, colder one stays as **mad**, for someone angry with you (Willa about her trees). The new one is **furious**, for anyone actually fighting.
+- **Surprised drops the jaw.** The new take drops the jaw and widens the eyes. Jessie's earlier take raised the brows without the jaw, so surprised now uses both: brows from the first take, jaw and eyes from the new one.
+- The new video was filmed in the dark, so it was brightened before measuring, and each expression was measured against the blank face Jessie made just before it. A small fix too: an open mouth no longer reads as a slight smile, because the corners are now measured with the jaw's drop taken into account.
+
 # 1.12.19 — Faces from Jessie's face (build `esmaru-1.12.19-202612100428`)
 
 - **People's faces now come from Jessie's real expressions.** Jessie filmed their own face on a phone, holding friendly, happy, sad, suspicious, surprised, scared and mad, each starting from a blank face. Every frame was measured: how high the brows sit and how hard they pull together, how open the eyes and jaw are, how far the mouth corners lift or drop, how wide the mouth stretches. Those measurements now drive the faces in the game. Each expression is a short loop of the real take, so a face keeps Jessie's small natural movements instead of freezing.
