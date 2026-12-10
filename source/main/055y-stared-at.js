@@ -1,18 +1,37 @@
-/* ===================== STARED AT v1.12.28 BEGIN · claudeA =====================
+/* ===================== STARED AT v1.12.28 (walking over v1.12.29) BEGIN · claudeA =====================
    What people do when you stare at them, measured from Jessie being stared at (IMG_2446): they notice and turn to look
    back in about half a second, hold your eye about two seconds, look away, look back, look away for less time, look back
    again, and after about ten seconds turn to face you and say something. Each look-away is shorter than the last (about
    one second, then half a second, then a flick). Head only while they walk; standing people turn their whole body at the
-   end. Nothing else changes: no fights start from this, only a small drop in mood if you keep staring after being told. */
+   end. Nothing else changes: no fights start from this, only a small drop in mood if you keep staring after being told.
+   v1.12.29: two more of Jessie's clips (IMG_2452, IMG_2453) end the same way: after enough staring they walk over to
+   you. A shy or timid person first walks a few steps away and stands with their back to you, glancing back over a
+   shoulder now and then, and only comes over after about twenty seconds (IMG_2452); a hotheaded, brave or grumpy one
+   comes over sooner; everyone else holds their ground, checks on you, then comes over (IMG_2446, IMG_2453). They stop
+   an arm's length away and speak. */
 
 const STARE125 = { e: null, on: 0, off: 0, tau: -1, said: 0, gz: new Map(), last: new Map(), dbg: null };
 
-/* Phases after they notice (seconds): look, away, look, away (shorter), look, then face you. */
-const STARE125_PLAN = [[0, 'look'], [2.1, 'away'], [3.5, 'look'], [5.8, 'away'], [6.5, 'look'], [9.5, 'face']];
+/* Phases after they notice (seconds), by temperament. 'leave' walks a few steps away; 'approach' walks over to you. */
+const STARE125_PLANS = {
+  calm: [[0, 'look'], [2.1, 'away'], [3.5, 'look'], [5.8, 'away'], [6.5, 'look'], [9.5, 'face'], [10.4, 'approach']],
+  bold: [[0, 'look'], [2.1, 'away'], [3.0, 'look'], [5.4, 'face'], [6.1, 'approach']],
+  shy: [[0, 'look'], [1.4, 'leave'], [4.2, 'away'], [7.5, 'look'], [8.8, 'away'], [13, 'look'], [14.3, 'away'], [19, 'look'], [21, 'face'], [21.8, 'approach']]
+};
 
-function stare125Phase(tau) {
+function stare125Style(e) {
+  try {
+    if (typeof hasT === 'function') {
+      if (hasT(e, 'shy') || hasT(e, 'timid')) return 'shy';
+      if (hasT(e, 'hotheaded') || hasT(e, 'aggressive') || hasT(e, 'brave') || hasT(e, 'grumpy')) return 'bold';
+    }
+  } catch (_) {}
+  return 'calm';
+}
+
+function stare125Phase(tau, style) {
   let ph = 'none';
-  for (const [t, p] of STARE125_PLAN) if (tau >= t) ph = p;
+  for (const [t, p] of (STARE125_PLANS[style || STARE125.style] || STARE125_PLANS.calm)) if (tau >= t) ph = p;
   return ph;
 }
 
@@ -63,7 +82,7 @@ function stare125Tick(dt) {
     (typeof CINE69 !== 'undefined' && CINE69.scene);
   const tgt = off ? null : stare125Target();
   if (tgt && tgt === S5.e) { S5.on += dt; S5.off = 0; }
-  else if (tgt && (!S5.e || S5.off > 1.2)) { S5.e = tgt; S5.uid = stare125Uid(tgt); S5.on = dt; S5.off = 0; S5.tau = -1; S5.said = 0; }
+  else if (tgt && (!S5.e || S5.off > 1.2)) { S5.e = tgt; S5.uid = stare125Uid(tgt); S5.style = stare125Style(tgt); S5.on = dt; S5.off = 0; S5.tau = -1; S5.said = 0; S5.walkT = 0; S5.arrived = false; }
   else S5.off += dt;
   const e = S5.e;
   if (!e) return;
@@ -78,14 +97,38 @@ function stare125Tick(dt) {
   if (S5.off < .35) S5.tau += dt * (1 - .08 * (uid % 3));
   const ph = stare125Phase(S5.tau);
   const sp = Math.hypot(e.vx || 0, e.vz || 0);
-  if (ph === 'face' && S5.off < .35) {
-    if (sp < .3 && typeof faceTo === 'function') faceTo(e, P.x - e.x, P.z - e.z, 3.2, dt);
-    if (!S5.said && S5.tau > 10.2) { S5.said = 1; S5.saidAt = S5.tau; stare125Say(e, 1); }
+  S5.walk = null;
+  if (S5.off < .35) {
+    if (ph === 'leave') S5.walk = 'away';
+    else if (ph === 'approach' && !S5.arrived) {
+      S5.walkT += dt;
+      /* stop an arm's length away; give up after six seconds or if it is too far to walk straight */
+      if (d < 1.8 || S5.walkT > 6 || d > 10) S5.arrived = true; else S5.walk = 'to';
+    }
+    if ((ph === 'face' || (ph === 'approach' && S5.arrived)) && sp < .3 && typeof faceTo === 'function') faceTo(e, P.x - e.x, P.z - e.z, 3.2, dt);
+    if (!S5.said && ph === 'approach' && S5.arrived) { S5.said = 1; S5.saidAt = S5.tau; stare125Say(e, 1); }
     else if (S5.said === 1 && S5.tau > S5.saidAt + 9) {
       S5.said = 2; stare125Say(e, 2);
       if (e.v) e.v.mood = Math.max(0, (e.v.mood || 60) - 4);
     }
   }
+}
+
+/* Walking away from you, or over to you: the villager's own plans wait while this runs. */
+{ const old = villagerAI;
+  villagerAI = function (e, dt) {
+    try {
+      const S5 = STARE125;
+      if (e === S5.e && S5.walk && !stare125Busy(e) && !e.working && !(e.v && e.v.captive)) {
+        let dx = P.x - e.x, dz = P.z - e.z; const l = Math.hypot(dx, dz) || 1;
+        dx /= l; dz /= l;
+        if (S5.walk === 'away') { dx = -dx; dz = -dz; }
+        e.dirx = dx; e.dirz = dz; e.wantSp = S5.walk === 'away' ? 1.15 : 1.25; e.wind = 0;
+        return;
+      }
+    } catch (_) {}
+    return old.apply(this, arguments);
+  };
 }
 
 /* What the head does for the person being stared at: angle relative to their body, and how hard the stare is. */
@@ -96,6 +139,8 @@ function stare125Look(dn, x, z, yaw) {
   /* After you look away they keep an eye on you for a moment, then go back to what they were doing. */
   if (S5.off > 1.6) ph = S5.off > 2.6 ? 'none' : 'look';
   if (ph === 'none') return null;
+  if (ph === 'approach') ph = 'face';
+  if (ph === 'leave') ph = 'away';
   const a = stare125Wrap(Math.atan2(-(P.x - x), -(P.z - z)) - yaw);
   const toYou = Math.max(-1.25, Math.min(1.25, a));
   const away = -Math.sign(a || 1) * .5;

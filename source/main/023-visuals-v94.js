@@ -682,7 +682,7 @@ function nat96PrepBody(D, dn, anim, mvf, t, o) {
         opts.gaze = (opts.gaze || 0) + lead * (S.reduce ? .45 : 1);
         if (still124) {
           const w = Math.abs(st.bodyW || 0);
-          st.turnPh = (st.turnPh || 0) + w * dt * 3.6;   /* half a step cycle (one step) per 50 degrees of turn */
+          st.turnPh = (st.turnPh || 0) + w * dt * 2.5; /* v1.12.29: IMG_2448, feet in view: a half turn is a pivot and one big step, about two foot moves, not three or four */
           st.turnK = (st.turnK || 0) + ((w > .22 ? Math.min(1, (w - .12) / .9) : 0) - (st.turnK || 0)) * Math.min(1, dt * 7);
           opts.turn124 = { k: st.turnK, ph: st.turnPh, chest: Math.max(-.3, Math.min(.3, lead * .35)), dir: Math.sign(st.bodyW || 0) };
         } else { st.turnK = 0; }
