@@ -472,6 +472,13 @@ function nat95LifeExtra(A, dn, o, t) {
     A.lz += Math.max(0, st.shift) * .4 * g;
     A.rz -= Math.max(0, -st.shift) * .4 * g;
   }
+  /* v1.12.27 claudeA · Jessie (IMG_2442): resting on one leg tilts the hips about 4 degrees while the shoulders stay
+     level, and the people standing in the video settle on a leg and stay there; the older layer tilted about 2.5. */
+  if (st && !o.seat && !o.sit && !o.ride) {
+    A.P0[3] += st.shift * .55 * g;
+    A.T1[2] -= st.shift * .95 * g;
+    A.P0[0] -= Math.abs(st.shift) * .02 * g;
+  }
   if (listen && st && !S.reduce) {
     const now = performance.now() / 1000;
     if (!st.react95T) st.react95T = now + 1.4 + rnd834(u, 400) * 3;
@@ -521,6 +528,9 @@ function nat95LifeExtra(A, dn, o, t) {
   };
 }
 
+/* v1.12.27 claudeA · Jessie spent about a third of their standing time with hands clasped in front (IMG_2442); ordinary
+   people held that pose one time in six before. */
+try { if (typeof MOODPOSE834 !== 'undefined') MOODPOSE834.ordinary = [['rest', 3], ['clasp', 2]]; } catch (_) {}
 try { window.NAT95 = NAT95; } catch (_) {}
 /* ===================== CHARACTER NATURALISM 95.0 END ===================== */
 
@@ -573,25 +583,40 @@ function nat96PrepBody(D, dn, anim, mvf, t, o) {
   const idle = Math.max(0, 1 - m * 2.2);
   if (idle > .15 && !o.fight && !(o.face && (o.face.dead || o.face.lid >= 1))) {
     if (!st.fidT) st.fidT = now + .8 + Math.random() * 2.2;
+    /* v1.12.27 claudeA · timing from Jessie standing (IMG_2442, pants-pulling moments left out): a glance turns the head
+       about 20 degrees in a third of a second, holds 2 to 4 s, and comes back as quickly; now and then they look right
+       round over a shoulder (head about 75 degrees, chest following a little, weight onto the far leg) for 2 to 3 s. */
     if (now > st.fidT) {
-      const r = Math.random();
-      st.fidK = r < .45 ? 'glance' : r < .7 ? 'shift' : r < .88 ? 'wrist' : 'lookdown';
+      const r = Math.random(), F = o.face || {};
+      const calm = !(F.listen834 || F.speak835 || F.talk) && !o.carry63 && !o.work && !o.seat && !o.sit;
+      st.fidK = r < .42 ? 'glance' : r < .64 ? 'shift' : r < .78 ? 'wrist' : r < .9 ? 'lookdown' : calm ? 'behind' : 'glance';
       st.fidT0 = now;
-      st.fidT = now + (st.fidK === 'glance' ? 1.4 : 2.2) + Math.random() * 3.4;
+      st.fidD = st.fidK === 'glance' ? 2 + Math.random() * 2 : st.fidK === 'behind' ? 2.2 + Math.random() * 1.1 : st.fidK === 'shift' ? 1.8 : 1.2;
+      st.fidT = now + st.fidD + .5 + Math.random() * 3.4;
+      st.fidS = Math.random() < .5 ? -1 : 1;
       if (st.fidK === 'glance') {
-        st.fidGx = (Math.random() < .5 ? -1 : 1) * (.35 + Math.random() * .55);
+        st.fidGx = st.fidS * (.35 + Math.random() * .55);
         st.fidGy = (Math.random() - .45) * .4;
       }
     }
     if (st.fidT0 !== undefined) {
-      const q = now - st.fidT0;
+      const q = now - st.fidT0, D = st.fidD || 1.5;
       const env = Math.sin(Math.PI * Math.min(1, q / 1.35));
-      if (st.fidK === 'glance' && q < 1.5) {
+      const ss = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+      if (st.fidK === 'glance' && q < D) {
         st.tx = st.fidGx || 0;
         st.ty = st.fidGy || 0;
-        extra.hy += (st.fidGx || 0) * .12 * env * idle * red;
+        extra.hy += (st.fidGx || 0) * .12 * ss(q / .35) * ss((D - q) / .4) * idle * red;
+      } else if (st.fidK === 'behind' && q < D) {
+        const k = ss(q / .6) * ss((D - q) / .6) * idle * red, sd = st.fidS || 1;
+        st.tx = sd * 1.15 * (q < D - .45 ? 1 : 0);
+        st.ty = 0;
+        extra.hy += sd * .82 * k;
+        extra.ty += sd * .3 * k;
+        extra.tr -= sd * .035 * k;
+        extra.hr += sd * .03 * k;
       } else if (st.fidK === 'shift' && q < 1.8) {
-        extra.tr += Math.sin(Math.PI * Math.min(1, q / 1.8)) * .035 * idle * red;
+        extra.tr += (st.fidS || 1) * Math.sin(Math.PI * Math.min(1, q / 1.8)) * .035 * idle * red;
         extra.hr -= extra.tr * .4;
       } else if (st.fidK === 'lookdown' && q < 1.2) {
         extra.hp -= env * .07 * idle * red;

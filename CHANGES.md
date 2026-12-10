@@ -1,3 +1,16 @@
+# 1.12.27 — Standing around, from Jessie's front-on video (build `esmaru-1.12.27-202612101650`)
+
+- **Glances hold.** A glance aside used to drift out and back in about a second and a half. Now, as in Jessie's video
+  (IMG_2442), the head turns about 20 degrees in a third of a second, holds for 2 to 4 seconds, and comes back as quickly.
+- **Looking over a shoulder.** Now and then someone standing alone looks right round behind them, the head about 70
+  degrees with the chest turning a little, for 2 or 3 seconds. Nobody does this while talking, listening, working or
+  carrying.
+- **Resting on one leg.** When people settle their weight on one leg, the hips now tilt about 4 degrees, as in the video,
+  and the shoulders stay level, so the free knee softens. Before, the tilt was smaller and the shoulders tipped with it.
+- **Hands clasped in front** is now a common way to stand, as Jessie did for about a third of the clip; before, ordinary
+  people stood that way only one time in six.
+- The moments in the videos where Jessie pulls their trousers up were left out of all of these measurements.
+
 # 1.12.26 — Turning on the spot, from Jessie's standing videos (build `esmaru-1.12.26-202612101642`)
 
 - **People turn like people now.** Before, anyone standing still who turned spun round as one stiff piece, feet
