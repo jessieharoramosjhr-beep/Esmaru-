@@ -1,4 +1,4 @@
-# Unreleased — Cars on the ground
+# 1.12.17 — Cars on the ground (build `esmaru-1.12.17-202612100138`)
 
 - **Cars sit on their wheels and springs, like real cars.** Worked from how cars are built: each wheel hangs on its own suspension and follows the ground under it, and the body (the sprung mass) rides above on springs and dampers. Both the black SUV and the city's cars now work this way:
   - **Every wheel stands on the ground right under it**, tilted to that ground, whatever the body is doing. Before, the four wheels were fixed to the body, so on uneven ground a wheel could float or sink.
