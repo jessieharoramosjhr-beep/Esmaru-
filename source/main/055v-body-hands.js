@@ -202,6 +202,8 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
   const FP = {
     rest: [[.05, -.4, .55, .25], [.30, .55, .25, .05], [.36, .68, .30, .015], [.42, .78, .34, -.02], [.50, .85, .38, -.07]],
     talk: [[-.1, -.3, .4, .15], [.14, .20, .12, .07], [.18, .26, .15, .02], [.22, .32, .18, -.02], [.28, .38, .22, -.08]],
+    /* Jessie's third video (v1.12.17): talking hands burst open, fingers fanned wide with a slight claw at the middle joints, thumb well out */
+    spread: [[-.85, -.25, .25, .1], [.12, .24, .12, .32], [.08, .20, .10, .08], [.12, .24, .12, -.14], [.16, .28, .14, -.40]],
     tense: [[-.05, -.1, .8, .4], [.42, .55, .32, .03], [.48, .62, .36, .01], [.55, .70, .40, -.01], [.62, .78, .45, -.04]],
     grip: [[-.3, .25, 1.3, .9], [1.05, 1.25, .62, 0], [1.12, 1.32, .66, 0], [1.18, 1.38, .70, 0], [1.25, 1.42, .72, -.02]],
     fist: [[-.15, .2, 1.2, .8], [1.55, 1.85, 1.15, 0], [1.6, 1.88, 1.15, 0], [1.62, 1.9, 1.15, 0], [1.65, 1.9, 1.15, -.03]],
@@ -228,6 +230,10 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
         const vary = uid != null ? ((uid * 13 + s * 7) % 9) / 9 - .45 : 0;
         const goal = new Float32Array(20);
         for (let f = 0; f < 5; f++) for (let k = 0; k < 4; k++) goal[f * 4 + k] = tgt[f][k];
+        if (kind === 'talk') { /* gesture beats: each person on their own rhythm, hands out of step */
+          const ph = (uid || 0) * 1.37 + s * 2.1, tt = t || now, sp = FP.spread;
+          let g = .55 + .7 * Math.sin(tt * 1.6 + ph) + .45 * Math.sin(tt * 2.7 + ph * 1.9); g = g < 0 ? 0 : g > 1 ? 1 : g * g * (3 - 2 * g);
+          for (let f = 0; f < 5; f++) for (let k = 0; k < 4; k++) goal[f * 4 + k] += (sp[f][k] - goal[f * 4 + k]) * g; }
         if (kind === 'rest' || kind === 'talk') { const br = Math.sin((t || now) * .55 + (uid || 0) * .3 + s) * .03; for (let f = 1; f < 5; f++) { goal[f * 4] += .04 * vary + br; goal[f * 4 + 1] += br * .8; } }
         let a = goal;
         if (!far && uid != null) {
