@@ -14,7 +14,7 @@ const server = http.createServer((req, res) => {
 });
 module.exports = (async () => {
   await new Promise(r => server.listen(0, r));
-  const url = `http://localhost:${server.address().port}/index.html`;
+  const url = `http://localhost:${server.address().port}/index.html${process.env.QS || ''}`;   /* QS="?island=320x80": the island test link */
   const browser = await chromium.launch({ args: [...(process.env.MEM ? ['--enable-precise-memory-info', '--js-flags=--expose-gc'] : []), '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, serviceWorkers: 'block', ...(process.env.TOUCH ? { hasTouch: true, isMobile: true } : {}), deviceScaleFactor: process.env.HIRES || ((process.env.POSE || process.env.START_ONLY) && !process.env.PAD) ? 2 : 1 });
   await ctx.addInitScript(() => { window.__HH_TEST = 1; });

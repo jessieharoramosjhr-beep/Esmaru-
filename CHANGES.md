@@ -1,3 +1,9 @@
+# 1.12.30 — Island test link (build `esmaru-1.12.30-202612102005`)
+
+- **A link for testing the bigger island on a phone.** Opening the game with `?island=320x80` after `index.html` starts a throwaway world 320 m wide and 80 m tall. Other sizes: width 256, 320 or 384, height 48, 64 or 80 (`?island=256x48` is today's island, for comparison). Your settings and controller setup are used as normal. Your saves are hidden and nothing is written to the device, so open the game without the link to get back to them.
+- **Frame time readout.** In test mode a small panel at the bottom shows the median frame time, the 95th percentile and how many frames took over 50 ms during the last 10 seconds of play.
+- The island's shape doesn't change yet: at 320 m the current generator spreads the same low island out. This link measures the cost of the bigger world before it's reshaped (island plan, step 1).
+
 # 1.12.29 — Hidden caves, cave houses, captives kept at home, and the 2026 streets (build `esmaru-1.12.29-202612101824`)
 
 - **The time caves are hidden now.** Three caves instead of eight, each a dark crack low in the island's own sea cliff, not a carved barrel of rock on the open shore. The surface around the mouth is the island's own cliff, so there are no torn shards, no sky through the roof (the mouth keeps two blocks of rock over it) and the red and ochre bands are rare. No cave sits near the town, the farms, the landing or the villages, and the palm that stood in one mouth is gone.

@@ -1,5 +1,15 @@
 
 (()=>{'use strict';
+/* 1.12.30 island test link: index.html?island=320x80 opens a throwaway world of that size (width 256/320/384 m, height 48/64/80 m)
+   for judging frame rate on a phone. Settings and controller setup are read as usual; saves are hidden; nothing at all is written to
+   the device. Reload the link for a fresh island; open the game without it to get your saves back. */
+const ISLAND_TEST=(()=>{try{const m=/[?&]island=(\d+)x(\d+)/.exec(location.search);if(!m)return null;const ws=+m[1],wy=+m[2];
+ if(![256,320,384].includes(ws)||![48,64,80].includes(wy))return null;
+ const P=Storage.prototype,ls=window.localStorage,g=P.getItem,st=P.setItem,rm=P.removeItem,keep=/^(hh_settings|hh_controller71|hh_padguide|hh_hints34)$/,mem=new Map([['hh_ws',String(ws)],['hh_wy',String(wy)],['hh_new_ws',String(ws)]]);
+ P.getItem=function(k){if(this!==ls)return g.call(this,k);k=String(k);if(mem.has(k))return mem.get(k);return keep.test(k)?g.call(this,k):null};
+ P.setItem=function(k,v){if(this!==ls)return st.call(this,k,v);mem.set(String(k),String(v))};
+ P.removeItem=function(k){if(this!==ls)return rm.call(this,k);mem.set(String(k),null)};
+ return{ws,wy}}catch(_){return null}})();
 /* ===================== CORE UTILS ===================== */
 
 /* HH v102 — Codex. Hosts are immutable segments between legacy capture barriers.
