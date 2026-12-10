@@ -33,7 +33,7 @@ function scHgAdd112(A, B, C) { const q = SC_HQ112, x0 = Math.ceil(Math.min(A[0],
   for (let X = x0; X <= x1; X++) for (let Z = z0; Z <= z1; Z++) { const px = (X + .5) / q, pz = (Z + .5) / q, u = ((px - A[0]) * (C[2] - A[2]) - (C[0] - A[0]) * (pz - A[2])) / d, v = ((B[0] - A[0]) * (pz - A[2]) - (px - A[0]) * (B[2] - A[2])) / d;
     if (u < -1e-4 || v < -1e-4 || u + v > 1 + 1e-4) continue; const y = A[1] + (B[1] - A[1]) * u + (C[1] - A[1]) * v, k = X + Z * SX * q, L = SC112.hg.get(k); if (L) { if (!L.some(h => Math.abs(h - y) < .05)) L.push(y); } else SC112.hg.set(k, [y]); } }
 /* the drawn cave ground under (x, z) nearest to a height a little over y, or null outside the caves (bilinear over the grid) */
-function scGround112(x, z, y) { if (!SC112.hg.size) return null; const q = SC_HQ112, fx = x * q - .5, fz = z * q - .5, X = Math.floor(fx), Z = Math.floor(fz), u = fx - X, v = fz - Z; let s = 0, w = 0;
+function scFloor112(x, z, y) { if (!SC112.hg.size) return null; const q = SC_HQ112, fx = x * q - .5, fz = z * q - .5, X = Math.floor(fx), Z = Math.floor(fz), u = fx - X, v = fz - Z; let s = 0, w = 0;
   for (const [dx, dz, ww] of [[0, 0, (1 - u) * (1 - v)], [1, 0, u * (1 - v)], [0, 1, (1 - u) * v], [1, 1, u * v]]) { const L = SC112.hg.get(X + dx + (Z + dz) * SX * q); if (!L) continue; let best = null;
     for (const h of L) if (h < y + .45 && (best === null || Math.abs(h - y) < Math.abs(best - y))) best = h; if (best === null) continue; s += best * ww; w += ww; }
   return w > .2 ? s / w : null; }
@@ -406,8 +406,12 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec3 uSkyCol,uCam;uniform float uSkyLevel,uAmb,uSea,uT,uExp;uniform vec4 uRkSun;varying vec3 vP,vN,vB;varying float vAO,vD,vW,vM,vS;${FOGF}
+uniform vec3 uSkyCol,uCam;uniform float uSkyLevel,uAmb,uSea,uT,uExp,uDry;uniform vec4 uRkSun;varying vec3 vP,vN,vB;varying float vAO,vD,vW,vM,vS;${FOGF}
 float FW;
+/* the island ground's own grass (38, g9grass): the same noise and the same greens, so the headland's grass meets it unseen */
+float scgh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+float scgn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(scgh(i),scgh(i+vec2(1.,0.)),f.x),mix(scgh(i+vec2(0.,1.)),scgh(i+vec2(1.,1.)),f.x),f.y);}
+float scgf(vec2 p){return scgn(p)*.55+scgn(p*2.13+3.1)*.3+scgn(p*4.7+7.3)*.15;}
 float hws(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
 float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(mix(hws(i),hws(i+vec3(1,0,0)),f.x),mix(hws(i+vec3(0,1,0)),hws(i+vec3(1,1,0)),f.x),f.y),mix(mix(hws(i+vec3(0,0,1)),hws(i+vec3(1,0,1)),f.x),mix(hws(i+vec3(0,1,1)),hws(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -474,6 +478,12 @@ void main(){vec3 p=vP,n=normalize(vN);
  c=mix(c,vec3(.86,.5,.13),org*(smoothstep(.58,.7,vn(p*19.))*aa(19.)+.35*smoothstep(.6,.8,vn(p*4.3)))*smoothstep(.4,.65,vn(p*.8+2.))*.9);
  float gry=smoothstep(4.,5.,hh)*sunny;c=mix(c,vec3(.74,.75,.69),gry*smoothstep(.6,.72,vn(p*17.+6.))*aa(17.)*smoothstep(.45,.7,vn(p*.9+4.))*.7);
  c=mix(c,vec3(.24,.30,.14),smoothstep(.6,.95,n.y)*smoothstep(.55,.8,vn(p*1.7+9.))*.55*(1.-wet)*sunny);
+ /* grass over the headland: wherever the surface lies back enough to hold soil, above the shore bands and out in the open,
+    the rock is under turf, as on every headland here; the edge where it gives way to bare rock is ragged, not a line */
+ {float gk=smoothstep(.5,.82,n.y)*smoothstep(2.4,3.6,hh)*smoothstep(.8,.97,O)*(1.-wet);gk=smoothstep(.28,.62,gk+(scgf(p.xz*.6)-.5)*.45);
+  if(gk>.001){float dry=clamp(.16+uDry*.6+(scgf(p.xz*.12)-.5)*.35,0.,.72);
+   vec3 gc=mix(mix(vec3(.17,.31,.09),vec3(.3,.4,.13),scgn(p.xz*.33)),mix(vec3(.35,.37,.2),vec3(.29,.29,.17),scgn(p.xz*.4)),dry);gc*=.82+.3*scgf(p.xz*1.1);
+   c=mix(c,gc,gk);}}
  }
  if(sdw>.001){ /* the sand floor: coarse, gold-grey, peppered with dark grains and bits of shell; darker and glossy where the swash
     has wet it, rippled across the run of the water, a line of drift weed where the highest waves stopped */
@@ -528,7 +538,7 @@ function scDraw112(sk, amb, fn, ff, fc, vision) {
   try { scSunTick112(s); } catch (e) { tcErr112('seasun', e); }
   const fog = vision ? tcFogU112 : setFogU, w = clamp((s[1] - .05) * 4, 0, 1) * clamp(skyDay() * 1.4, 0, 1), ex = scExpo112();
   { const pr = scProg112(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aNor, pr.a.aAO, pr.a.aB, pr.a.aW, pr.a.aM, pr.a.aS);
-    gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform3fv(pr.u.uSkyCol, sk.sc); gl.uniform1f(pr.u.uSkyLevel, sk.lvl); gl.uniform1f(pr.u.uAmb, amb); gl.uniform1f(pr.u.uSea, SEA + .88); gl.uniform1f(pr.u.uExp, ex);
+    gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform3fv(pr.u.uSkyCol, sk.sc); gl.uniform1f(pr.u.uSkyLevel, sk.lvl); gl.uniform1f(pr.u.uAmb, amb); gl.uniform1f(pr.u.uSea, SEA + .88); gl.uniform1f(pr.u.uExp, ex); if (pr.u.uDry) gl.uniform1f(pr.u.uDry, typeof g119Dry === 'function' ? g119Dry() : 0);
     gl.uniform1f(pr.u.uT, (performance.now() / 1000) % 1000); gl.uniform4f(pr.u.uRkSun, s[0], s[1], s[2], w); fog(pr, fn, ff, fc); gl.disable(gl.CULL_FACE);
     for (const pt of SC112.parts) { if (!pt.near || !pt.vis) continue; gl.bindBuffer(gl.ARRAY_BUFFER, pt.rock);
       gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(pr.a.aNor, 3, gl.FLOAT, false, 48, 12); gl.vertexAttribPointer(pr.a.aAO, 1, gl.FLOAT, false, 48, 24);

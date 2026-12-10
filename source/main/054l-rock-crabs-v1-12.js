@@ -64,7 +64,7 @@ function rkTopo112() { if (RK112.T) return RK112.T; const I = []; let nv = 0;
 /* ---------- the ground the feet stand on ---------- */
 function rkSurf112() { try { return typeof tideSurf1125 === 'function' ? tideSurf1125() : SEA + .88; } catch (_) { return SEA + .88; } }
 function rkGround112(x, z, y) {
-  if (typeof scGround112 === 'function') { const c = scGround112(x, z, y); if (c !== null) return c; }
+  if (typeof scFloor112 === 'function') { const c = scFloor112(x, z, y); if (c !== null) return c; }
   const X = Math.floor(x), Z = Math.floor(z); if (X < 0 || Z < 0 || X >= SX || Z >= SZ) return null;
   const masked = typeof SC112 !== 'undefined' && SC112.mask && SC112.mask[X + Z * SX];
   if (!masked) { try { const t = terrainPoint111(x, z); if (t !== null && Number.isFinite(t) && Math.abs(t - y) < 1.6) return t; } catch (_) {} }

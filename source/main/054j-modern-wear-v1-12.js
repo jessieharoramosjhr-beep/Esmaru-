@@ -125,7 +125,8 @@ const MW_CARS112 = {
   van: { L: 5.1, W: 1.93, H: 1.9, wr: .34, prof: [[0, .7], [.05, .98], [.16, 1.15], [.26, 1.86], [.98, 1.9], [1, 1.85]], g0: .24, g1: .99, belt: 1.15 },
   pickup: { L: 5.4, W: 1.98, H: 1.9, wr: .42, prof: [[0, .95], [.03, 1.2], [.28, 1.3], [.36, 1.88], [.6, 1.9], [.64, 1.3], [1, 1.25]], g0: .36, g1: .62, belt: 1.32, bed: 1 }
 };
-const MW_CARCOL112 = [[.92, .93, .92], [.92, .93, .92], [.74, .76, .79], [.74, .76, .79], [.2, .32, .55], [.13, .13, .14], [.55, .12, .1], [.4, .44, .3], [.5, .52, .55], [.96, .96, .95]];
+/* no black: in 2026 a black car means the men from the SUV (54m), and nothing else may look like it */
+const MW_CARCOL112 = [[.92, .93, .92], [.92, .93, .92], [.74, .76, .79], [.74, .76, .79], [.2, .32, .55], [.3, .33, .37], [.55, .12, .1], [.4, .44, .3], [.5, .52, .55], [.96, .96, .95]];
 /* one car into a time-cave mesh builder M (tcMB112): at x,z on the ground g, heading along +x (ax=1) or +z, its colour */
 function mwCar112(M, x, z, g, alongX, sgn, kind, col) { const C = MW_CARS112[kind] || MW_CARS112.hatch, L = C.L, W = C.W, hw = W / 2;
   const P = (u, h, s) => { const a = (u - .5) * L * sgn; return alongX ? [x + a, g + h, z + s] : [x + s, g + h, z + a]; };   /* u 0 nose .. 1 tail, s across */

@@ -552,10 +552,14 @@ vec3 ground(vec3 p,vec2 u){vec3 c0=ground0(p,u);if(uG9On<.5)return c0;G9Q vec3 w
  if(w.y<sea-.35&&sk<.5){c=g9seabed(w,nr,B.r,B.g,C.b,A.r);}
  else if(sk>.5){c=g9cliff(w,nr,coast);c=mix(c,g9lava(w,nr,0.,0.),A.a*.8);}
  else{G9Q vec2 jq=w.xz+vec2(g9n(w.xz*.62)-.5,g9n(w.xz*.62+17.3)-.5)*1.3+vec2(g9n(w.xz*2.7+5.)-.5,g9n(w.xz*2.7+41.)-.5)*.35;float sdW=smoothstep(.38,.62,texture2D(uG9A,jq/float(SXF)).g+(g9n(w.xz*3.1+9.)-.5)*.2+(g9n(w.xz*8.3+23.)-.5)*.16*(.3+.7*nr));
-  c=mix(c0,g9grass(w,nr,B.a),k<1.5||k>2.5?.82:.25);float rk=max(B.r,k>1.5&&k<2.5?.7:0.);
-  c=mix(c,g9rock(w,nr,coast),rk);c=mix(c,g9picon(w,nr,smoothstep(.3,.9,g9f(w.xz*.05))),A.b);c=mix(c,g9lava(w,nr,C.r,C.a),A.a);
-  float hi=smoothstep(sea+.6,sea+2.,w.y);float bk=max(A.r,sdW);c=mix(c,g9black(w,nr,hi),bk*(1.-uG9Gold));c=mix(c,g9gold(w,nr),bk*uG9Gold);c=mix(c,g9pebble(w,nr),B.b);
-  if(C.g>.02)c=mix(c,mix(g9picon(w,nr,.2),vec3(.06,.05,.045),.35),C.g);}
+  /* v1.12 every material's edge, not only the sand's, is read through the same jittered lookup and noise: the map is
+     one value per block, so read straight its rock, grit, lava and pebble patches ended in lines along the block grid */
+  vec4 Aj=texture2D(uG9A,jq/float(SXF)),Bj=texture2D(uG9B,jq/float(SXF)),Cj=texture2D(uG9C,jq/float(SXF));float en=(g9n(w.xz*3.1+9.)-.5)*.2+(g9n(w.xz*8.3+23.)-.5)*.16*(.3+.7*nr);
+  #define G9E(v) smoothstep(.26,.74,(v)+en)
+  c=mix(c0,g9grass(w,nr,B.a),k<1.5||k>2.5?.82:.25);float rk=max(G9E(Bj.r),k>1.5&&k<2.5?.7:0.);
+  c=mix(c,g9rock(w,nr,coast),rk);c=mix(c,g9picon(w,nr,smoothstep(.3,.9,g9f(w.xz*.05))),G9E(Aj.b));c=mix(c,g9lava(w,nr,C.r,C.a),G9E(Aj.a));
+  float hi=smoothstep(sea+.6,sea+2.,w.y);float bk=max(G9E(Aj.r),sdW);c=mix(c,g9black(w,nr,hi),bk*(1.-uG9Gold));c=mix(c,g9gold(w,nr),bk*uG9Gold);c=mix(c,g9pebble(w,nr),G9E(Bj.b));
+  if(Cj.g>.02)c=mix(c,mix(g9picon(w,nr,.2),vec3(.06,.05,.045),.35),G9E(Cj.g));}
  if(w.y<sea+1.3&&sk<.5&&w.y>sea-.6){float sw=sea+.32+.22*sin(uG9T*.42+w.x*.07+w.z*.05)+.08*sin(uG9T*1.13+w.x*.21);float wet=1.-smoothstep(sw-.02,sw+.1,w.y);
   c*=1.-.38*wet;float fo=g9line(w.y-sw-.02,.035)*smoothstep(.35,.7,g9n(w.xz*4.+uG9T*.3));c=mix(c,vec3(.92,.94,.92),fo*.8);}
  if(w.y<sea){float dw=sea-w.y;G9Q vec2 q=w.xz*1.25;float t=uG9T*.7;float c1=abs(sin(q.x+sin(q.y*1.31+t)*1.3+t*.8)),c2=abs(sin(q.y*1.13+sin(q.x*1.71-t*1.1)*1.2-t*.6)),c3=abs(sin((q.x+q.y)*.83+sin(q.x*.9-q.y*1.4+t)*1.1+t));
