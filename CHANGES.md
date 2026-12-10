@@ -1,4 +1,17 @@
-# 1.12.27 — Standing around, from Jessie's front-on video (build `esmaru-1.12.27-202612101650`)
+# 1.12.28 — People notice when you stare at them (build `esmaru-1.12.28-202612101709`)
+
+- **Staring is noticed.** Keep your view on someone and, after a moment (longer when they are far off or busy talking),
+  they turn their head to look back at you, holding your eye with a wary face. Timed from Jessie being stared at
+  (IMG_2446): the look back takes about half a second and holds about two; then they look away, check on you again, look
+  away for less time, and look back again.
+- **Then they say something.** After about ten seconds a standing person turns to face you and asks what you want
+  ("Can I help you?", "Do I know you?", "You're staring."). Someone who already likes you asks with a small smile
+  instead. Keep staring and they tell you to stop, and their mood drops a little. Nothing else happens; no fights.
+- Look away and they keep an eye on you for a moment, then go back to what they were doing. People walking only turn
+  their heads. No one reacts during story scenes, conversations or fights, and the same person won't repeat the line
+  for a minute and a half.
+
+# 1.12.27 — Standing around, from Jessie's front-on video (went live with 1.12.28)
 
 - **Glances hold.** A glance aside used to drift out and back in about a second and a half. Now, as in Jessie's video
   (IMG_2442), the head turns about 20 degrees in a third of a second, holds for 2 to 4 seconds, and comes back as quickly.

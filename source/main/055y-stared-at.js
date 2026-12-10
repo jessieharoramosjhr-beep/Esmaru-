@@ -18,6 +18,11 @@ function stare125Phase(tau) {
 
 function stare125Wrap(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
 
+/* Villagers are drawn with dnaOf(e), which is not always e.v.dna (outfits, island people), so match on that. */
+function stare125Uid(e) {
+  try { const d = typeof dnaOf === 'function' ? dnaOf(e) : e.v.dna; return d && d.uid; } catch (_) { return e && e.v && e.v.dna && e.v.dna.uid; }
+}
+
 function stare125Busy(e) {
   return !e || e.hidden || e.dead || e.brawl || e.flee || e.crawl || (e.v && e.v.sleeping) || e.ko || e.hold63;
 }
@@ -58,18 +63,18 @@ function stare125Tick(dt) {
     (typeof CINE69 !== 'undefined' && CINE69.scene);
   const tgt = off ? null : stare125Target();
   if (tgt && tgt === S5.e) { S5.on += dt; S5.off = 0; }
-  else if (tgt && (!S5.e || S5.off > 1.2)) { S5.e = tgt; S5.on = dt; S5.off = 0; S5.tau = -1; S5.said = 0; }
+  else if (tgt && (!S5.e || S5.off > 1.2)) { S5.e = tgt; S5.uid = stare125Uid(tgt); S5.on = dt; S5.off = 0; S5.tau = -1; S5.said = 0; }
   else S5.off += dt;
   const e = S5.e;
   if (!e) return;
-  if (stare125Busy(e) || S5.off > 3.2 || Math.hypot(e.x - P.x, e.z - P.z) > 14) { S5.e = null; S5.tau = -1; return; }
+  if (stare125Busy(e) || S5.off > 3.2 || Math.hypot(e.x - P.x, e.z - P.z) > 14) { S5.e = null; S5.uid = null; S5.tau = -1; return; }
   /* Noticing takes longer the further away you are, and longer if they are busy talking to someone. */
   const d = Math.hypot(e.x - P.x, e.z - P.z);
   const chatting = e.v && e.v.chatT > performance.now();
   const notice = (.5 + d * .07) * (chatting ? 2 : 1);
   if (S5.tau < 0) { if (S5.on >= notice) S5.tau = 0; else return; }
   /* While you keep staring the sequence runs on; once you look away it holds where it is, then lets go. */
-  const uid = (e.v && e.v.dna && e.v.dna.uid) || 1;
+  const uid = S5.uid || 1;
   if (S5.off < .35) S5.tau += dt * (1 - .08 * (uid % 3));
   const ph = stare125Phase(S5.tau);
   const sp = Math.hypot(e.vx || 0, e.vz || 0);
@@ -86,7 +91,7 @@ function stare125Tick(dt) {
 /* What the head does for the person being stared at: angle relative to their body, and how hard the stare is. */
 function stare125Look(dn, x, z, yaw) {
   const S5 = STARE125, e = S5.e;
-  if (!e || S5.tau < 0 || !e.v || !e.v.dna || e.v.dna.uid !== dn.uid) return null;
+  if (!e || S5.tau < 0 || !e.v || (S5.uid ?? (S5.uid = stare125Uid(e))) !== dn.uid) return null;
   let ph = stare125Phase(S5.tau);
   /* After you look away they keep an eye on you for a moment, then go back to what they were doing. */
   if (S5.off > 1.6) ph = S5.off > 2.6 ? 'none' : 'look';
