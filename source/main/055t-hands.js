@@ -29,6 +29,8 @@
      in with the backs of the hands out, the elbow found from the shoulder and the wrist kept straight along the forearm;
    - reaching for something on the ground opens and spreads late, touches with the fingertips, pinches thumb to the first two
      fingers, and lifts the wrist first on the way back; a tool swing cocks the wrist and snaps through as the arm stops.
+   v1.12.15: fair skin read tan (the deep-skin colour boost saturated it and the highlight cut darkened it). The boost now
+   eases off on pale skin, the cut touches only true highlights, and fair skin keeps its own hue under the warm sun.
    Fallback: any error draws the old mitten for the rest of the session and is logged. */
 const HAND1214 = { on: true, failed: false, err: null, inDVM: 0, f: 0, pend: [], arms: [], skip: null, st: {}, solved: new Map(), qa: null, args: null, prog: null, vbo: null, ibos: new Map(), vis: 1, visT: 0, drew: 0, sway: [0, 0], swv: [0, 0], cam: null, ms: 0 };
 function fpBare1214() { return HAND1214.bare ? HAND1214.bare.apply(null, arguments) : undefined; }
@@ -289,7 +291,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
  vec3 Hh=normalize(uSunV+V);float fr=.04+.96*pow(1.-max(dot(N,V),0.),5.);
  float spec=pow(max(dot(N,Hh),0.),spP)*spI*(.6+fr)*sh*step(0.,ndl);
  float bdf=clamp((dot(N,uBlV)+.5)/1.5,0.,1.);vec3 col=al*(amb+uSunC*(dif+sss)*sh+uBLc*ao*(.3+.7*bdf))+uSunC*spec+uSky*ao*(fr*(.09*skin+.1*step(6.5,m))+.03*skin*pow(max(dot(N,normalize(uUpV+V)),0.),4.));
- float gk=1.-step(3.5,m),lu=dot(col,vec3(.3,.59,.11)),pk=smoothstep(.3,.75,dot(al,vec3(.3,.59,.11))),mx=max(col.r,max(col.g,col.b)),cs=(mx-min(col.r,min(col.g,col.b)))/max(mx,1e-4);col=mix(vec3(lu),col,1.+uSkG.x*gk*(1.-smoothstep(.25,.6,cs))*(1.-.85*pk))*(1.-uSkG.y*gk*pk*smoothstep(.72,1.1,lu));gl_FragColor=vec4(post(col,vD),1.);if(uDbg>.5){gl_FragColor=uDbg<1.5?vec4(al,1.):uDbg<2.5?vec4((amb+uSunC*(dif+sss)*sh)*.5,1.):uDbg<3.5?vec4(vC,1.):uDbg<4.5?vec4(N*.5+.5,1.):uDbg<5.5?vec4(vec3(vD*.5),1.):vec4(post(al,0.),1.);}}`);
+ float gk=1.-step(3.5,m),lu=dot(col,vec3(.3,.59,.11)),pk=smoothstep(.3,.75,dot(al,vec3(.3,.59,.11))),mx=max(col.r,max(col.g,col.b)),cs=(mx-min(col.r,min(col.g,col.b)))/max(mx,1e-4);col=mix(vec3(lu),col,1.+uSkG.x*gk*(1.-smoothstep(.25,.6,cs))*(1.-.85*pk))*(1.-uSkG.y*gk*pk*smoothstep(.72,1.1,lu));{float la=dot(al,vec3(.3,.59,.11)),pp=gk*smoothstep(.6,.85,la),l2=dot(col,vec3(.3,.59,.11));col=mix(col,l2*al/max(la,1e-3),.6*pp)*(1.+.15*pp);}gl_FragColor=vec4(post(col,vD),1.);if(uDbg>.5){gl_FragColor=uDbg<1.5?vec4(al,1.):uDbg<2.5?vec4((amb+uSunC*(dif+sss)*sh)*.5,1.):uDbg<3.5?vec4(vC,1.):uDbg<4.5?vec4(N*.5+.5,1.):uDbg<5.5?vec4(vec3(vD*.5),1.):vec4(post(al,0.),1.);}}`);
     return H.prog;
   }
   /* sun visibility at the hand: traced through the blocks toward the sun, and the tree and building shadow map */
