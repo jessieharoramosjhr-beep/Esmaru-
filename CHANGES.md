@@ -1,3 +1,11 @@
+# 1.12.22 — Disgust and skeptical (build `esmaru-1.12.22-202612101414`)
+
+- **Two new faces from Jessie's video.**
+  - **Disgust:** the nose wrinkles, the upper lip curls up off the teeth, the nostrils flare and the brows come down.
+  - **Skeptical:** the brows knit and the eyes narrow, then one brow drops lower than the other, the "I don't believe you" look.
+- **Where they show.** Someone scoffing at you now curls their lip in disgust (they used to look suspicious). Someone feeling sick wears a faint, queasy version of it. People who dislike you and stand close now look either suspicious or skeptical, depending on the person, so a crowd doesn't all wear the same glare.
+- **These takes trained the new muscles.** Disgust is the first take to really show the curled lip, the flared nostrils and the nose wrinkle, so those muscles now come from Jessie's face rather than the game's guesses. The tracker also now catches nostril flare in the other takes: mad flares a little, as Jessie's did.
+
 # 1.12.21 — More face muscles, furious and a real surprise (build `esmaru-1.12.21-202612100610`)
 
 - **Faces have many more muscles.** The head everyone wears now uses 40 of its shapes instead of 16. New ones, area by area:
