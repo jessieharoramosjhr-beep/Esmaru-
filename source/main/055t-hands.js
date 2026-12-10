@@ -289,7 +289,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
  vec3 Hh=normalize(uSunV+V);float fr=.04+.96*pow(1.-max(dot(N,V),0.),5.);
  float spec=pow(max(dot(N,Hh),0.),spP)*spI*(.6+fr)*sh*step(0.,ndl);
  float bdf=clamp((dot(N,uBlV)+.5)/1.5,0.,1.);vec3 col=al*(amb+uSunC*(dif+sss)*sh+uBLc*ao*(.3+.7*bdf))+uSunC*spec+uSky*ao*(fr*(.09*skin+.1*step(6.5,m))+.03*skin*pow(max(dot(N,normalize(uUpV+V)),0.),4.));
- float gk=1.-step(3.5,m),lu=dot(col,vec3(.3,.59,.11)),pk=smoothstep(.3,.75,dot(al,vec3(.3,.59,.11))),mx=max(col.r,max(col.g,col.b)),cs=(mx-min(col.r,min(col.g,col.b)))/max(mx,1e-4);col=mix(vec3(lu),col,1.+uSkG.x*gk*(1.-smoothstep(.25,.6,cs)))*(1.-uSkG.y*gk*pk);gl_FragColor=vec4(post(col,vD),1.);if(uDbg>.5){gl_FragColor=uDbg<1.5?vec4(al,1.):uDbg<2.5?vec4((amb+uSunC*(dif+sss)*sh)*.5,1.):uDbg<3.5?vec4(vC,1.):uDbg<4.5?vec4(N*.5+.5,1.):uDbg<5.5?vec4(vec3(vD*.5),1.):vec4(post(al,0.),1.);}}`);
+ float gk=1.-step(3.5,m),lu=dot(col,vec3(.3,.59,.11)),pk=smoothstep(.3,.75,dot(al,vec3(.3,.59,.11))),mx=max(col.r,max(col.g,col.b)),cs=(mx-min(col.r,min(col.g,col.b)))/max(mx,1e-4);col=mix(vec3(lu),col,1.+uSkG.x*gk*(1.-smoothstep(.25,.6,cs))*(1.-.85*pk))*(1.-uSkG.y*gk*pk*smoothstep(.72,1.1,lu));gl_FragColor=vec4(post(col,vD),1.);if(uDbg>.5){gl_FragColor=uDbg<1.5?vec4(al,1.):uDbg<2.5?vec4((amb+uSunC*(dif+sss)*sh)*.5,1.):uDbg<3.5?vec4(vC,1.):uDbg<4.5?vec4(N*.5+.5,1.):uDbg<5.5?vec4(vec3(vD*.5),1.):vec4(post(al,0.),1.);}}`);
     return H.prog;
   }
   /* sun visibility at the hand: traced through the blocks toward the sun, and the tree and building shadow map */
