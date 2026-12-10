@@ -1,4 +1,4 @@
-/* ===================== [BODY HANDS v1.12.17] BEGIN ===================== */
+/* ===================== [BODY HANDS v1.12.18] BEGIN ===================== */
 /* owner claudeA. Jessie: "Add the hand animations to third person too", then "Use my hand animations for the npcs too if you
    can or find appropriate". The first-person hands became real hands in v1.12.14; the bodies everyone sees in third person
    (the player's own, every villager, Original and crew member) still had the v104 mitten: the MakeHuman bind hand uncurled
@@ -202,7 +202,7 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
   const FP = {
     rest: [[.05, -.4, .55, .25], [.30, .55, .25, .05], [.36, .68, .30, .015], [.42, .78, .34, -.02], [.50, .85, .38, -.07]],
     talk: [[-.1, -.3, .4, .15], [.14, .20, .12, .07], [.18, .26, .15, .02], [.22, .32, .18, -.02], [.28, .38, .22, -.08]],
-    /* Jessie's third video (v1.12.17): talking hands burst open, fingers fanned wide with a slight claw at the middle joints, thumb well out */
+    /* Jessie's third video (v1.12.18): talking hands burst open, fingers fanned wide with a slight claw at the middle joints, thumb well out */
     spread: [[-.85, -.25, .25, .1], [.12, .24, .12, .32], [.08, .20, .10, .08], [.12, .24, .12, -.14], [.16, .28, .14, -.40]],
     tense: [[-.05, -.1, .8, .4], [.42, .55, .32, .03], [.48, .62, .36, .01], [.55, .70, .40, -.01], [.62, .78, .45, -.04]],
     grip: [[-.3, .25, 1.3, .9], [1.05, 1.25, .62, 0], [1.12, 1.32, .66, 0], [1.18, 1.38, .70, 0], [1.25, 1.42, .72, -.02]],
@@ -262,4 +262,4 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
     } catch (e) { fail(e); try { const LY = layOf(D); for (let s = 0; s < 2; s++) { const base = s ? 41 : 26; for (let f = 0; f < 5; f++) for (let k = 0; k < 3; k++) { const q = LY[s][f][k], p = k ? LY[s][f][k - 1] : [0, 0, 0]; hTRS(L[base + f * 3 + k], q[0] - p[0], q[1] - p[1], q[2] - p[2], 0, 0, 0); } } } catch (_) {} }
   };
 })();
-/* ===================== [BODY HANDS v1.12.17] END ===================== */
+/* ===================== [BODY HANDS v1.12.18] END ===================== */
