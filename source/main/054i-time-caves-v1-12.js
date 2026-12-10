@@ -113,7 +113,7 @@ function tcPlace112() {
       for (let y = h0 + 1; y <= nh; y++) world[IDX(xx, y, zz)] = y === nh && r > .55 ? GRASS : STONE;
       terrainHeights[xx + zz * SX] = nh; try { recalcCol(xx, zz); } catch (_) {} }
     caves.push({ x, z, d, g, len: 6, wide: false, knoll: true }); }
-  caves.forEach(c => { const pts = [tcCell112(c.x, c.z, c.d, -1, -2), tcCell112(c.x, c.z, c.d, c.len + 1, 2)]; tcFell112(Math.min(pts[0][0], pts[1][0]), Math.min(pts[0][1], pts[1][1]), Math.max(pts[0][0], pts[1][0]) + 1, Math.max(pts[0][1], pts[1][1]) + 1, c.g + 5); const q = [tcCell112(c.x, c.z, c.d, -4, -1), tcCell112(c.x, c.z, c.d, -1, 1)]; /* playtest: a palm stood in the mouth itself */ tcFell112(Math.min(q[0][0], q[1][0]), Math.min(q[0][1], q[1][1]), Math.max(q[0][0], q[1][0]) + 1, Math.max(q[0][1], q[1][1]) + 1, c.g + 5); });
+  caves.forEach(c => { const pts = [tcCell112(c.x, c.z, c.d, -1, -2), tcCell112(c.x, c.z, c.d, c.len + 1, 2)]; tcFell112(Math.min(pts[0][0], pts[1][0]), Math.min(pts[0][1], pts[1][1]), Math.max(pts[0][0], pts[1][0]) + 1, Math.max(pts[0][1], pts[1][1]) + 1, c.g + 5); const q = [tcCell112(c.x, c.z, c.d, -4, -2), tcCell112(c.x, c.z, c.d, 0, 2)]; /* playtest: a palm stood in the mouth itself */ tcFell112(Math.min(q[0][0], q[1][0]), Math.min(q[0][1], q[1][1]), Math.max(q[0][0], q[1][0]) + 1, Math.max(q[0][1], q[1][1]) + 1, c.g + 5); });
   caves.forEach((c, i) => { tcCarve112(c); const [dx, dz] = TC_D112[c.d]; Object.assign(c, { id: i, dx, dz, mx: c.x + .5, mz: c.z + .5, yaw: Math.atan2(dx, dz), armed: true }); });
 }
 /* fell the trees rooted in a box below a height (the approach and the tunnel; trees up on the hill above stay) */

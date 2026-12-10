@@ -53,7 +53,7 @@ function ofTaken112(A) { const d = A.w.d, e = A.w.living ? carryEntity63() : nul
   try { town.graves = (town.graves || []).filter(g => g.n !== d.victim); } catch (_) {}
   try { ST116.rec.gone[d.victim] = { how: 'cave', day: dayCount, byPlayer: true, murdered: true, living: A.w.living }; } catch (_) {}
   /* who saw it */
-  let W = []; try { W = st116Seen(P.x, P.z, e) || []; } catch (_) { try { W = lawSeers(P.x, P.z, e) || []; } catch (_) {} }
+  let W = []; if (!A.inside) try { W = st116Seen(P.x, P.z, e) || []; } catch (_) { try { W = lawSeers(P.x, P.z, e) || []; } catch (_) {} }
   if (W.length) { try { npcSay(W[0], A.w.living ? 'You threw them in alive! Where did they go?' : 'What did you just throw into that cave?', 3800); } catch (_) {}
     for (const o of W) { try { bumpFeel(o, 'fear', 30, 'saw someone given to the cave'); law.rel[o.v.name] = (law.rel[o.v.name] || 0) - 5; } catch (_) {}
       try { if (typeof lawOn === 'function' && lawOn()) lawWitness(o, 'murder', P.x, P.z); } catch (_) {} } }
