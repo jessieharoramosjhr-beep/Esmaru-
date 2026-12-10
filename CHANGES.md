@@ -1,11 +1,11 @@
-# 1.12.17 — Real hands on everyone (build `esmaru-1.12.17-202612100124`)
+# 1.12.17 — Real hands on everyone (build `esmaru-1.12.17-202612100127`)
 
 - **The hands you see in third person are real hands now, on your body and on everyone else's.** Villagers, Originals, the crew and your own character all had a mitten: the four fingers moved together as one block, and up close one hand could look like a torn claw. The rig always had bones for every finger; the mesh just didn't use them. Now each body's hand is modelled the way the first-person hand is:
   - a palm that narrows to the wrist and widens to the knuckles, with the pads at the base of the thumb and little finger and a domed back;
   - four fingers of three bones each, with swollen knuckles, creases and pads, and a thumb that leaves the palm low and turns in;
   - short nails that follow the skin.
   - The sizes come from real hands, scaled to each person. The wrist is measured from each body's own forearm, so there is no seam.
-- **Every finger moves on its own.** A relaxed hand curls more from the index to the little finger. A grip wraps the handle with the thumb over it. A fist folds the fingers into the palm with the thumb across the first two fingers. A point keeps the index out. Open hands spread. Fear tenses the hand, and a broken guard leaves it half closed. The thumb angles were solved so the thumb lands where a real one does.
+- **Every finger moves on its own.** A relaxed hand hangs the way it does in Jessie's videos of a hand at the side: the middle joints bend more than the knuckles, the index is straightest and the little finger most curled, and the thumb rests slightly bent in front of the index. A grip wraps the handle with the thumb over it. A fist folds the fingers into the palm with the thumb across the first two fingers. A point keeps the index out. Open hands fan wide, with the thumb far out from the palm, as in Jessie's video of a hand opening. Fear tenses the hand, and a broken guard leaves it half closed. The thumb angles were solved so the thumb lands where a real one does.
 - **The fingers have weight, as in first person.** Within 24 m the fingers run on springs: when someone clenches a fist, the index closes first and the little finger last, with a slight overshoot before settling (about a third of a second). People farther away keep a still, relaxed hand, which saves work.
 - **Every skin tone matches.** The hand takes its colour from the body's own skin. On deep skin the palm side is a little lighter, and the nails are pinkish brown.
 - **No cost to speed or memory.** Each hand is built once per person when their body is built, and the graphics card moves it like the rest of the body. Each body is about 1% bigger than it was with the mitten.

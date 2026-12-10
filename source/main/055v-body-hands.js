@@ -196,15 +196,17 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
 
   /* ---------- the poses: per finger [knuckle, middle joint, end joint, spread]; thumb [flex, out from the palm, knuckle, tip].
      The thumb angles were solved so its tip lands where a real thumb's does: across the middle phalanges of the index and
-     middle fingers in a fist or a point, over the far side of a handle in a grip, beside the index in a relaxed hand. */
+     middle fingers in a fist or a point, over the far side of a handle in a grip, beside the index in a relaxed hand.
+     The relaxed hang and the open spread follow Jessie's videos of a hand at the side and a hand opening (IMG_2375, IMG_2376):
+     at rest the middle joints bend more than the knuckles, index straightest; opened, the fingers fan wide, the thumb far out. */
   const FP = {
-    rest: [[.05, -.4, .5, .2], [.22, .30, .18, .05], [.27, .38, .22, .015], [.32, .45, .26, -.015], [.40, .52, .30, -.06]],
+    rest: [[.05, -.4, .55, .25], [.30, .55, .25, .05], [.36, .68, .30, .015], [.42, .78, .34, -.02], [.50, .85, .38, -.07]],
     talk: [[-.1, -.3, .4, .15], [.14, .20, .12, .07], [.18, .26, .15, .02], [.22, .32, .18, -.02], [.28, .38, .22, -.08]],
     tense: [[-.05, -.1, .8, .4], [.42, .55, .32, .03], [.48, .62, .36, .01], [.55, .70, .40, -.01], [.62, .78, .45, -.04]],
     grip: [[-.3, .25, 1.3, .9], [1.05, 1.25, .62, 0], [1.12, 1.32, .66, 0], [1.18, 1.38, .70, 0], [1.25, 1.42, .72, -.02]],
     fist: [[-.15, .2, 1.2, .8], [1.55, 1.85, 1.15, 0], [1.6, 1.88, 1.15, 0], [1.62, 1.9, 1.15, 0], [1.65, 1.9, 1.15, -.03]],
     point: [[-.05, .15, 1.2, .7], [.05, .06, .03, .04], [1.5, 1.78, 1.02, 0], [1.52, 1.8, 1.04, 0], [1.55, 1.8, 1.05, -.03]],
-    open: [[-.4, -.35, .25, .05], [.04, .05, .03, .14], [.03, .05, .03, .04], [.04, .06, .03, -.05], [.06, .08, .04, -.16]],
+    open: [[-.8, -.2, .3, .05], [.04, .05, .03, .30], [.03, .05, .03, .08], [.04, .06, .03, -.12], [.06, .08, .04, -.36]],
     half: [[-.2, -.15, 1.0, .4], [.62, .75, .42, .02], [.68, .82, .46, 0], [.74, .88, .50, -.02], [.82, .95, .55, -.05]]
   };
   B.poses = FP;
