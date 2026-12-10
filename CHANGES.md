@@ -32,6 +32,31 @@
   - A living person given to a cave is gone for good: no body and no grave, and their family goes on looking. Anyone who sees it is frightened, thinks less of you and reports a killing to the law.
   - While you are carrying someone, or giving them, the cave shows no vision. Offerings are saved (`claudeA112of`).
 
+# 1.12.15 — Willa's wood (build `esmaru-1.12.15-202612100036`)
+
+- **Mending Willa's latch works with a controller, start to finish.** Jessie couldn't get it to work. Here is what was wrong:
+  - The quest sent you to Gil, but pressing Y on Gil fell straight through into his landing board.
+  - His "Buy 3 logs" was hidden behind "Something else".
+  - Logs brought in by canoe go to the shared store, which the door didn't count.
+  - The plain "Mend the latch" button at the door opened the night-lights panel.
+  - The settlement chapter's card said "Bring three logs", but felling trees angers the households, and Willa speaks only Keilan.
+- **The households keep the island's wood, so you ask them.** The Originals tell you not to cut their trees, so the quest no longer says "buy or fell". Willa will give you seasoned windfall from the stack under her eaves (two loads at most). Pressing Y on her offers "Ask Willa for wood for the latch".
+  - If you can't speak Keilan yet, you can point at the broken latch, then at your empty hands, and she understands.
+  - "Where may I gather wood myself?" teaches the customs.
+- **Mending at the door:**
+  - "Mend the latch · 3 logs" now counts the shared store too and takes the logs from there.
+  - The old bare "Mend the latch" button, which actually opened the night lights, is now called "Light and watch".
+- **Gil:**
+  - "Buy 3 logs" is the first choice on his first page again.
+  - Pressing Y on him puts the quest step first.
+  - The same button press no longer also picks the scene's top answer, so nothing jumps ahead.
+- **Pointing the way:** the objective, the map marker, the chapter card and the "Repair the existing home" panel all point to Willa (for wood) and then to her door (to mend). The marker only takes over when the chapter is on the repair step.
+- **Willa notices where the wood came from:**
+  - **Her own windfall:** she is pleased.
+  - **Gil's or the store's logs:** she says the wood did not grow here and remembers it was the ship's timber. Gil's logs came off the boat, so selling them breaks no promise and he keeps selling.
+  - **Logs cut on household land without leave:** she knows. "These came from our land", her friendship drops, and she remembers it.
+- **Light skin looks light on the first-person hands.** Fair skin was coming out tan, because the colour boost meant for deep skin was also saturating pale skin and darkening its highlights. The boost now eases off on pale skin, and the darkening only touches true highlights. Deep skin tones are unchanged.
+
 # 1.12.14 — Real hands (build `esmaru-1.12.14-202612091848`)
 
 - **The first-person hands are real hands now, not mittens.** They used to be five boxes and balls. Each hand is now built fresh every frame, from Jessie's photos and videos of a real hand:
