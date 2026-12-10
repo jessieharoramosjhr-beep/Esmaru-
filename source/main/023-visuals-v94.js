@@ -1287,8 +1287,9 @@ function rig97Write(base, L, D, dn, o, A) {
   /* v106 claudeB: the thigh swings with sin(ph), so a foot is planted while it travels back under the hip: cos(ph) < 0 for the
      left, > 0 for the right. The old sin rule was a quarter step late and pulled the swinging foot down instead. */
   const cPh = Math.cos(ph);
-  const plantL = down106 ? 0 : m < .12 ? 1 : Math.max(0, -cPh);
-  const plantR = down106 ? 0 : m < .12 ? 1 : Math.max(0, cPh);
+  /* v1.12.25 claudeA: in the air (o.air124, set by the jump pose) no foot is planted, or the solver would stretch both legs to the ground */
+  const plantL = down106 || (o && o.air124) ? 0 : m < .12 ? 1 : Math.max(0, -cPh);
+  const plantR = down106 || (o && o.air124) ? 0 : m < .12 ? 1 : Math.max(0, cPh);
   RIG97_PLANT102.thigh = thighL;
   const shinL2 = rig97PlantLeg(7, 8, 22, L, D, plantL, baseY, shinL, thighL, 0, 0, m);
   const thighL2 = RIG97_PLANT102.thigh;

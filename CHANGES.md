@@ -1,3 +1,21 @@
+# 1.12.25 — Jumping, landing and crouching from Jessie's videos (build `esmaru-1.12.25-202612101540`)
+
+- **Jumps move like a body now.** Before, a jump held one stiff pose the whole way, with the knees bent the wrong way, and
+  the feet were stretched down to the ground even in mid-air. Now, from Jessie's jump video: the legs stretch and the arms
+  swing up as you rise, the knees tuck at the top, and the legs reach down with the arms out for balance as you fall.
+- **Running leaps.** Jump while running and it becomes a leap: one leg forward, the other kicked back, arms flung up and
+  out, body upright, as in Jessie's leap.
+- **Landing.** The knees give and the hips drop as you land, deepest about a tenth of a second in, back up within about
+  0.4 seconds. Jessie's small hops dropped about 10 cm; a full game jump lands deeper, a running landing lighter. Big
+  falls still use the parkour landing and roll.
+- **Crouching.** Crouching was one still squat that slid across the ground. Now, from Jessie's two crouch videos: the
+  body leans forward (about 25 degrees still, 40 walking), the head stays up to see ahead, the arms hang with bent
+  elbows, and crouch-walking takes real steps, with the thighs swinging between about 30 and 75 degrees and the knees
+  bending 60 to 115. The hips sit at the height the legs give, so the feet stay on the ground.
+- **Running** was measured too (IMG_2434): the game's run already matches Jessie's closely (elbows about 65 degrees
+  against 60 in the video, the same arm swing), so it is unchanged.
+- Third-person body only; physics, controls and the first-person view are unchanged.
+
 # 1.12.24 — Walking measured from Jessie's walk (build `esmaru-1.12.24-202612101515`)
 
 - **Everyone walks more like a real person.** Jessie filmed their own walk: toward, away from and across the camera. The
