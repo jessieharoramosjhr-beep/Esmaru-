@@ -1,3 +1,21 @@
+# 1.12.23 — Sulks, winks, puffed cheeks, seething and snarls (build `esmaru-1.12.23-202612101425`)
+
+- **Five more faces from Jessie's videos.**
+  - **A sulk:** brows down, the chin pushing the lower lip up and out.
+  - **A wink:** one eye shuts tight, the other half closes, and the cheek lifts with it.
+  - **Puffed cheeks:** lips squeezed narrow, cheeks full of air.
+  - **Seething:** lips pressed tight, brows down, nostrils flaring with each breath.
+  - **A snarl on each side:** the upper lip lifts off the teeth on one side, that brow drops and the nose wrinkles.
+- **Where they show.**
+  - A friend who greets you with a wave, a nod or a tip of the hat sometimes winks, just once (about one person in three).
+  - Someone winded blows out their cheeks, and a sigh puffs them a little.
+  - A hurt child sulks; hurt grown-ups still look sad.
+  - Someone angry with you seethes while you talk to them.
+  - In a fight, every punch or swing comes with bared teeth, each fighter snarling on their own side.
+- **A better pout for everyone.** The head's own "pout" shape actually rounded the lips open, like saying "oo". It's replaced by a real sulky pout with the lips shut. Every sad or sulking face uses it.
+- **Nostril flare is measured better.** The tracker now watches the base of the nostril wings, which catches a flare far better. The earlier takes were all measured again with it: mad flares its nostrils a little more, and disgust much more.
+- Under the hood, a mix-up in the measuring script was found and fixed before it reached the game.
+
 # 1.12.22 — Disgust and skeptical (build `esmaru-1.12.22-202612101414`)
 
 - **Two new faces from Jessie's video.**
