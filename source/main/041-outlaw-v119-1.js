@@ -1374,7 +1374,7 @@ function tw3Site(kind, loose) {
   const avoid = []; try { for (const l of lots) avoid.push([l.x + l.W / 2, l.z + l.D / 2, 30]); for (const h of CAMP70.homes || []) if (h.door) avoid.push([h.door.x, h.door.z, 30]); } catch (_) {}
   for (const V of [P118.forest, P118.quarters, ...(P118.towns1193 || [])]) if (V) avoid.push([V.x, V.z, 70]);
   for (let x = 30; x < SX - 30; x += 6) for (let z = 30; z < SZ - 30; z += 6) {
-    const g = p118Ground(x, z); if (g <= SEA + 2) continue; if (avoid.some(([ax, az, r]) => Math.hypot(ax - x, az - z) < r)) continue;
+    const g = p118Ground(x, z); if (g <= SEA + 2) continue; if (avoid.some(([ax, az, r]) => Math.hypot(ax - x, az - z) < r)) continue; if (tcKeepOut112(x, z, 50)) continue; /* not by a time cave */
     const flat = p118Flat(x, z, 18); if (flat > 1.4) continue; if (!loose && tw3Built(x, z, 24)) continue; /* never on top of someone's walls */ const dh = Math.hypot(x - hall[0], z - hall[1]), df = F ? Math.hypot(x - F.x, z - F.z) : 200;
     if (df < 110) continue; /* far from the forest village */ if (kind === 'kastila' && dh < 70) continue; if (kind === 'keistila' && (dh < 45 || dh > 120)) continue;
     let trees = 0; for (const t of treeCanopies) if (!t.felled && Math.hypot(t.x - x, t.z - z) < 18) trees++;

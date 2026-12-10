@@ -231,7 +231,7 @@ function nc3Site(kind, gap) { gap = gap || 42; const hall = town.hall ? [town.ha
   try { for (const h of CAMP70.homes || []) if (h.door) avoid.push([h.door.x, h.door.z, 26]); } catch (_) {}
   for (const V of [P118.forest, P118.quarters, P118.palenque1193, ...(P118.towns1193 || [])]) if (V) avoid.push([V.x, V.z, V === F ? gap + 8 : gap]);
   const sea = (x, z) => { let m = 99; for (let a = 0; a < 6.28; a += .5) for (let r = 4; r < 22; r += 3) { const g = groundY(Math.floor(x + Math.cos(a) * r), Math.floor(z + Math.sin(a) * r)); if (g <= SEA) { m = Math.min(m, r); break; } } return m; };
-  for (let x = 24; x < SX - 24; x += 4) for (let z = 24; z < SZ - 24; z += 4) { const g = p118Ground(x, z); if (g <= SEA + 2) continue; if (avoid.some(([ax, az, r]) => Math.hypot(ax - x, az - z) < r)) continue;
+  for (let x = 24; x < SX - 24; x += 4) for (let z = 24; z < SZ - 24; z += 4) { const g = p118Ground(x, z); if (g <= SEA + 2) continue; if (avoid.some(([ax, az, r]) => Math.hypot(ax - x, az - z) < r)) continue; if (tcKeepOut112(x, z, 50)) continue;
     const flat = p118Flat(x, z, 14); if (flat > 2.2) continue; if (tw3Built(x, z, 18)) continue; const dh = Math.hypot(x - hall[0], z - hall[1]); if (dh < 40) continue;
     const ds = sea(x, z); let trees = 0; for (const t of treeCanopies) if (!t.felled && Math.hypot(t.x - x, t.z - z) < 14) trees++;
     const sc = kind === 'shore' ? -Math.abs(ds - 9) * 3 - flat * 8 - trees * .6 : kind === 'farm' ? (ds > 20 ? 10 : 0) - flat * 14 - trees * 1.2 - Math.abs(dh - 70) * .3 : kind === 'high' ? g * 3 + dh * .4 - flat * 4 + trees * .3 : -flat * 10 - Math.abs(dh - 55) * .5;

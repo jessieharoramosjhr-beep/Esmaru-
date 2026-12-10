@@ -1059,7 +1059,7 @@ function p118Site(kind) {
   const avoid = []; try { for (const h of CAMP70.homes || []) if (h.door) avoid.push([h.door.x, h.door.z, 26]); for (const l of lots) avoid.push([l.x + l.W / 2, l.z + l.D / 2, 24]); } catch (_) {}
   if (P118.forest) avoid.push([P118.forest.x, P118.forest.z, 60]); if (P118.quarters) avoid.push([P118.quarters.x, P118.quarters.z, 60]);
   for (let x = 24; x < SX - 24; x += 6) for (let z = 24; z < SZ - 24; z += 6) {
-    const g = p118Ground(x, z); if (g <= SEA + 2) continue; if (avoid.some(([ax, az, r]) => Math.hypot(ax - x, az - z) < r)) continue;
+    const g = p118Ground(x, z); if (g <= SEA + 2) continue; if (avoid.some(([ax, az, r]) => Math.hypot(ax - x, az - z) < r)) continue; if (tcKeepOut112(x, z, 50)) continue; /* not by a time cave */
     const dh = Math.hypot(x - hall[0], z - hall[1]), flat = p118Flat(x, z, 16); if (flat > 1.6) continue;
     let trees = 0; for (const t of treeCanopies) if (!t.felled && Math.hypot(t.x - x, t.z - z) < 22) trees++;
     const sc = kind === 'forest' ? dh * .6 + trees * 2.2 - flat * 18 : -Math.abs(dh - 58) * 1.2 - trees * .5 - flat * 20;

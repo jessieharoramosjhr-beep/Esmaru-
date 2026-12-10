@@ -24,14 +24,23 @@ function tcErr112(w, e) { TC112.err = w + ': ' + ((e && e.message) || e); try { 
 
 /* ---------- the caves ---------- */
 const TC_D112 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const TC_N112 = 4, TC_STACKS112 = false, TC_SKY112 = false;
+/* the towns, camps and villages founded later keep away from the caves (p118Site, tw3Site, nc3Site, bg9Site ask this) */
+function tcKeepOut112(x, z, r) { try { return TC112.caves.some(c => Math.hypot(c.mx - x, c.mz - z) < (r || 45)); } catch (_) { return false; } }
 const tcCell112 = (x, z, d, k, s) => { const [dx, dz] = TC_D112[d]; return dx ? [x + dx * k, z + s] : [x + s, z + dz * k]; };
 function tcPlace112() {
+  /* the landing, if it was chosen before the caves (the society can choose it at generation): no cave in sight of the ships */
+  const dockAt = (() => { try { const S = typeof society72 === 'function' ? society72() : null; return S && S.dock72; } catch (_) { return null; } })(), nearDock = (x, z) => !!dockAt && Math.hypot(dockAt.x - x, dockAt.z - z) < 60;
   const caves = TC112.caves; caves.length = 0; TC112.diag = []; TC112.cells.clear(); TC112.mouth.clear();
   let sd = ((SEED | 0) * 2654435761 + 0x7c112) >>> 0; const R = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; };
   const hA = (x, z) => (x < 0 || z < 0 || x >= SX || z >= SZ) ? 0 : terrainHeights[x + z * SX];
   /* the founding vale is levelled after the island is made (expandVale63 and the town), so no cave may sit in or near it */
   const sp = (typeof spawn !== 'undefined' && spawn && Number.isFinite(spawn.cx)) ? spawn : null;
   const inVale = (x, z) => sp && x > sp.cx - 38 && x < sp.cx + 40 && z > sp.cz - 33 && z < sp.cz + 40;
+  /* hidden, as an easter egg should be (playtest: "so obvious and in the open"): at most four, only where the sea has cut into a
+     real cliff, far from the town (its landing is within 90 m of the hall) and from each other; no rock stacks or knolls are raised
+     for them any more, and a cave never goes into an open hillside */
+  const N = TC_N112, hall = (typeof town !== 'undefined' && town.hall) ? [town.hall.cx, town.hall.cz] : sp ? [sp.cx, sp.cz] : [SX / 2, SZ / 2], far = (x, z) => Math.hypot(x - hall[0], z - hall[1]);
   /* sea caves first: a mouth on the shore, a beach or the surf in front of it, a cliff over the tunnel (the coastal caves of
      the islands: wave-cut arches in layered rock, a skylight where the roof has fallen in) */
   const ocean = new Uint8Array(SX * SZ); { const q = []; const add = (x, z) => { const i = x + z * SX; if (!ocean[i] && terrainHeights[i] <= SEA) { ocean[i] = 1; q.push(i); } };
@@ -40,7 +49,7 @@ function tcPlace112() {
   TC112.ocean = ocean;
   const free = (x, z, d) => { for (let k = -4; k <= -1; k++) for (let s = -2; s <= 2; s++) { const [a, b] = tcCell112(x, z, d, k, s); if (!inB(a, 0, b)) return false; const h = hA(a, b), j = a + b * SX; if (lotAt[j] > 0 || roadT[j]) return false;
       for (let y = h + 1; y <= h + 3; y++) { const i = IDX(a, y, b), w = world[i]; if (psolid[i] || (w !== AIR && w !== WATER && w !== LEAVES && w !== LOG && B[w] && B[w].solid)) return false; } } return true; };
-  for (const roof of [5, 4]) { if (caves.length >= 8) break; const cand = [];
+  for (const roof of [6, 5, 4]) { if (caves.length >= N) break; const cand = [];
     for (let z = 10; z < SZ - 10; z++) for (let x = 10; x < SX - 10; x++) { const g = hA(x, z); if (g < SEA + 1 || g > SEA + 3) continue;
       for (let d = 0; d < 4; d++) { let ok = false, sc = 0, n = 0;
         for (let k = -1; k >= -7 && !ok; k--) { const [a, b] = tcCell112(x, z, d, k, 0); if (inB(a, 0, b) && ocean[a + b * SX]) ok = true; }
@@ -48,12 +57,12 @@ function tcPlace112() {
         for (let s = -2; s <= 2 && ok; s++) { const [a, b] = tcCell112(x, z, d, 0, s); if (hA(a, b) < g) ok = false; }
         for (let k = 3; k <= 8 && ok; k++) for (let s = -2; s <= 2 && ok; s++) { const [a, b] = tcCell112(x, z, d, k, s), h = hA(a, b); if (h < g + (Math.abs(s) < 2 ? roof : roof - 1)) ok = false; sc += h - g; n++; }
         if (ok && !free(x, z, d)) ok = false;
-        if (ok) { const [ex, ez] = tcCell112(x, z, d, 8, 0); if (inVale(x, z) || inVale(ex, ez)) ok = false; }
-        if (ok) cand.push({ x, z, d, g, len: 8, wide: true, sea: true, sc: sc / n + R() * 3 }); } }
+        if (ok) { const [ex, ez] = tcCell112(x, z, d, 8, 0); if (inVale(x, z) || inVale(ex, ez) || far(x, z) < 85 || nearDock(x, z)) ok = false; }
+        if (ok) cand.push({ x, z, d, g, len: 8, wide: true, sea: true, sc: sc / n + far(x, z) * .05 + R() * 2 }); } }
     cand.sort((a, b) => b.sc - a.sc); TC112.diag.push('sea' + roof + ':' + cand.length);
-    for (const c of cand) { if (caves.length >= 8) break; if (caves.some(o => Math.hypot(o.x - c.x, o.z - c.z) < 30)) continue; caves.push(c); } }
+    for (const c of cand) { if (caves.length >= N) break; if (caves.some(o => Math.hypot(o.x - c.x, o.z - c.z) < 60)) continue; caves.push(c); } }
   /* too few sea cliffs: a rock stack rises from the beach and the sea has cut its cave into it */
-  for (let z = 14; z < SZ - 14 && caves.length < 8; z += 2) for (let x = 14; x < SX - 14 && caves.length < 8; x += 2) { const g = hA(x, z); if (g < SEA + 1 || g > SEA + 2) continue;
+  if (TC_STACKS112) for (let z = 14; z < SZ - 14 && caves.length < 8; z += 2) for (let x = 14; x < SX - 14 && caves.length < 8; x += 2) { const g = hA(x, z); if (g < SEA + 1 || g > SEA + 2) continue;
     for (let d = 0; d < 4 && caves.length < 8; d++) { const [dx, dz] = TC_D112[d], cx = x + dx * 7, cz = z + dz * 7;
       if (caves.some(o => Math.hypot(o.x - x, o.z - z) < 30) || inVale(x, z) || inVale(cx, cz)) continue;
       let ok = false; for (let k = -1; k >= -6 && !ok; k--) { const [a, b] = tcCell112(x, z, d, k, 0); if (inB(a, 0, b) && ocean[a + b * SX]) ok = true; }
@@ -70,7 +79,7 @@ function tcPlace112() {
       caves.push({ x, z, d, g, len: 7, wide: true, sea: true, stack: true }); } }
   /* the deepest, highest-roofed caves first; gentler hillsides only if the island has too few cliffs */
   const tiers = [{ len: 8, roof: 5, side: 2, tol: 2, minD: 40 }, { len: 7, roof: 4, side: 1, tol: 2, minD: 30 }, { len: 6, roof: 4, side: 1, tol: 3, minD: 20 }, { len: 5, roof: 4, side: 1, tol: 3, minD: 12 }];
-  for (const T of tiers) { if (caves.length >= 8) break; const cand = [];
+  for (const T of tiers) { if (caves.length >= 1) break; const cand = []; /* only on an island with no sea cliff at all: one cave, in the steepest hillside */
     for (let z = 10; z < SZ - 10; z += 2) for (let x = 10; x < SX - 10; x += 2) {
       const g = hA(x, z); if (g <= SEA + 1 || g > SY - 12) continue;
       for (let d = 0; d < 4; d++) {
@@ -86,9 +95,9 @@ function tcPlace112() {
       }
     }
     cand.sort((a, b) => b.sc - a.sc); TC112.diag.push('tier' + T.len + ':' + cand.length);
-    for (const c of cand) { if (caves.length >= 8) break; if (caves.some(o => Math.hypot(o.x - c.x, o.z - c.z) < Math.max(T.minD, o.len >= 8 ? 30 : 12))) continue; caves.push(c); } }
+    for (const c of cand) { if (caves.length >= 1) break; if (far(c.x, c.z) < 60) continue; caves.push(c); } }
   /* still short (a flat island): raise a small basalt knoll on open, level ground and cut the cave into its face */
-  for (let z = 14; z < SZ - 14 && caves.length < 8; z += 3) for (let x = 14; x < SX - 14 && caves.length < 8; x += 3) {
+  if (TC_STACKS112) for (let z = 14; z < SZ - 14 && caves.length < 8; z += 3) for (let x = 14; x < SX - 14 && caves.length < 8; x += 3) {
     const g = hA(x, z); if (g <= SEA + 2 || g > SY - 16) continue; const d = Math.floor(R() * 4), [dx, dz] = TC_D112[d], cx = x + dx * 6, cz = z + dz * 6;
     if (caves.some(o => Math.hypot(o.x - x, o.z - z) < 34) || inVale(x, z) || inVale(cx, cz)) continue;
     /* open, roughly level ground: grass, flowers and leaves may be buried, but no trunk, wall or anything built */
@@ -104,7 +113,7 @@ function tcPlace112() {
       for (let y = h0 + 1; y <= nh; y++) world[IDX(xx, y, zz)] = y === nh && r > .55 ? GRASS : STONE;
       terrainHeights[xx + zz * SX] = nh; try { recalcCol(xx, zz); } catch (_) {} }
     caves.push({ x, z, d, g, len: 6, wide: false, knoll: true }); }
-  caves.forEach(c => { const pts = [tcCell112(c.x, c.z, c.d, -5, -3), tcCell112(c.x, c.z, c.d, c.len + 1, 3)]; tcFell112(Math.min(pts[0][0], pts[1][0]), Math.min(pts[0][1], pts[1][1]), Math.max(pts[0][0], pts[1][0]) + 1, Math.max(pts[0][1], pts[1][1]) + 1, c.g + 5); });
+  caves.forEach(c => { const pts = [tcCell112(c.x, c.z, c.d, -1, -2), tcCell112(c.x, c.z, c.d, c.len + 1, 2)]; tcFell112(Math.min(pts[0][0], pts[1][0]), Math.min(pts[0][1], pts[1][1]), Math.max(pts[0][0], pts[1][0]) + 1, Math.max(pts[0][1], pts[1][1]) + 1, c.g + 5); const q = [tcCell112(c.x, c.z, c.d, -4, -1), tcCell112(c.x, c.z, c.d, -1, 1)]; /* playtest: a palm stood in the mouth itself */ tcFell112(Math.min(q[0][0], q[1][0]), Math.min(q[0][1], q[1][1]), Math.max(q[0][0], q[1][0]) + 1, Math.max(q[0][1], q[1][1]) + 1, c.g + 5); });
   caves.forEach((c, i) => { tcCarve112(c); const [dx, dz] = TC_D112[c.d]; Object.assign(c, { id: i, dx, dz, mx: c.x + .5, mz: c.z + .5, yaw: Math.atan2(dx, dz), armed: true }); });
 }
 /* fell the trees rooted in a box below a height (the approach and the tunnel; trees up on the hill above stay) */
@@ -130,29 +139,30 @@ function tcCarve112(c) {
 /* a sea cave: an arch at the shore, five wide and five high in the middle; a narrower gallery; a round chamber at the back under
    a skylight where the roof has fallen through; a sand floor the tide has laid, and a gully the surf runs up into */
 function tcCarveSea112(c) {
-  const { x, z, d, g, len } = c, arch = [3, 4, 5, 4, 3], gal = [0, 3, 4, 3, 0], ch = len - 3;
+  const { x, z, d, g, len } = c, mouth = [0, 2, 3, 2, 0], arch = [3, 4, 5, 4, 3], gal = [0, 3, 4, 3, 0], ch = len - 3; /* a low crack of a mouth, three wide, that opens out inside */
   const sk = []; c.sky = null;
   for (let k = 0; k <= len; k++) for (let s = -2; s <= 2; s++) {
-    const prof = k <= 1 || k >= ch ? arch : gal, up = prof[s + 2]; if (!up) continue;
+    const prof = k <= 1 ? mouth : k >= ch ? arch : gal, up = prof[s + 2]; if (!up) continue;
     const [a, b] = tcCell112(x, z, d, k, s); if (!inB(a, 0, b)) continue; const j = a + b * SX, h0 = terrainHeights[j];
-    /* keep at least one block of roof: where the cliff is thin the arch is lower */
-    const top = Math.min(g + up, k <= 1 ? Math.max(g + 2, h0 - 1) : Math.max(g + 3, h0 - 1));
+    /* keep two blocks of roof where the cliff allows (playtest: a one-block roof was smoothed away to a hole in the grass above): where the cliff is thin the arch is lower */
+    /* the mouth needs two blocks of roof over two of headroom; where the cliff is lower than that it is a cleft open to the sky */
+    const top = k <= 1 ? (h0 - g < 4 ? h0 : Math.min(g + up, h0 - 2)) : Math.min(g + up, Math.max(g + 2, h0 - 2));
     for (let y = g + 1; y <= top; y++) world[IDX(a, y, b)] = AIR;
     TC112.cells.add(j); if (h0 <= top) { terrainHeights[j] = g; TC112.mouth.add(j); }
     world[IDX(a, g, b)] = SAND; if (world[IDX(a, g - 1, b)] === AIR) world[IDX(a, g - 1, b)] = STONE;
     if (k === len - 1 && Math.abs(s) <= 1 && s >= 0) sk.push([a, b, top]);
     try { recalcCol(a, b); } catch (_) {} }
   /* the skylight: where the roof is thin enough, it has fallen in; open to the sky */
-  const thin = sk.length && sk.every(([a, b, top]) => terrainHeights[a + b * SX] - top <= 7);
+  const thin = TC_SKY112 && sk.length && sk.every(([a, b, top]) => terrainHeights[a + b * SX] - top <= 7); /* no hole in the cliff top: it gave the cave away from above */
   if (thin) { for (const [a, b, top] of sk) { const j = a + b * SX, h0 = terrainHeights[j]; for (let y = top + 1; y <= h0; y++) world[IDX(a, y, b)] = AIR; terrainHeights[j] = g; TC112.mouth.add(j); try { recalcCol(a, b); } catch (_) {} }
     const [a0, b0] = sk[0], [a1, b1] = sk[sk.length - 1]; c.sky = { x: (a0 + a1) / 2 + .5, z: (b0 + b1) / 2 + .5, y0: Math.max(...sk.map(q => q[2])) + 1, y1: Math.max(...sk.map(([a, b]) => c.g)) }; }
   /* the gully: sea water runs up the beach and under the arch on one side, level with the sea */
-  if (g <= SEA + 2 && TC112.ocean) { const side = (tcHash112(x, z, 31) < .5 ? -1 : 1) * 2; let met = false;
+  if (TC_SKY112 && g <= SEA + 2 && TC112.ocean) { const side = (tcHash112(x, z, 31) < .5 ? -1 : 1) * 2; let met = false;
     for (let k = 1; k >= -8 && !met; k--) { const [a, b] = tcCell112(x, z, d, k, side); if (!inB(a, 0, b)) break; const j = a + b * SX; if (TC112.ocean[j]) { met = true; break; }
       if (terrainHeights[j] > g) break;
       for (let y = SEA + 1; y <= g + 3; y++) if (world[IDX(a, y, b)] !== AIR && y > SEA) world[IDX(a, y, b)] = y <= SEA ? WATER : AIR;
       world[IDX(a, SEA, b)] = WATER; world[IDX(a, SEA - 1, b)] = SAND; terrainHeights[j] = SEA - 1; if (k >= 0) TC112.mouth.add(j); TC112.cells.add(j); try { recalcCol(a, b); } catch (_) {} }
-    c.gully = met ? side : 0; }
+    c.gully = met ? side : 0; } else c.gully = 0; /* no channel cut beside the mouth: it widened the opening again */
 }
 /* the walked ground is a smooth sheet over the heightmap (terrainPatch111); in a tunnel the heightmap is the roof, so inside a cave
    the body stands on the blocks instead, and the open mouth is drawn as blocks, not as a ramp blended up into the roof */
@@ -174,7 +184,7 @@ function tcRel112(c, x, z) { const ox = x - c.mx, oz = z - c.mz, t = ox * c.dx +
 function tcNearest112() { let best = null, bd = 1e9; for (const c of TC112.caves) { if (c.closed) continue; const r = tcRel112(c, P.x, P.z); if (r.d < bd) { bd = r.d; best = { c, r }; } } return best; }
 
 /* ---------- fog and hum ---------- */
-function tcFogTarget112() { if (!TC112.caves.length || bmOn || IN.on) return 0; const n = tcNearest112(); if (!n) return 0; const dy = Math.abs(P.y - n.c.g - 1); return (1 - smooth(6, 30, n.r.d)) * (1 - smooth(6, 14, dy)); }
+function tcFogTarget112() { if (!TC112.caves.length || bmOn || IN.on) return 0; const n = tcNearest112(); if (!n) return 0; const dy = Math.abs(P.y - n.c.g - 1); return (1 - smooth(3, 13, n.r.d)) * (1 - smooth(6, 14, dy)); }
 { const old = setFogU; setFogU = function (p, near, far, col) { const k = TC112.rk; if (k > .01) { const day = skyDay(), g = .2 + .62 * day, fc = [g * .96, g * .98, g]; near = near * (1 - .9 * k) + .5 * k; far = far * (1 - k) + 15 * k; col = [col[0] + (fc[0] - col[0]) * k, col[1] + (fc[1] - col[1]) * k, col[2] + (fc[2] - col[2]) * k]; } return old.call(this, p, near, far, col); }; }
 { const old = skyState; skyState = function () { const s = old.apply(this, arguments); const k = TC112.rk; if (k > .01 && s) { const day = skyDay(), g = .2 + .62 * day, m = (a) => a ? [a[0] + (g * .96 - a[0]) * k, a[1] + (g * .98 - a[1]) * k, a[2] + (g - a[2]) * k] : a; return Object.assign({}, s, { top: m(s.top), hor: m(s.hor) }); } return s; }; }
 function tcHum112(k, swell) {

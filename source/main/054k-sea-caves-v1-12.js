@@ -44,7 +44,7 @@ const scFr112 = v => v - Math.floor(v);
 function scHws112(x, y, z) { let a = scFr112(x * .1031), b = scFr112(y * .1031), c = scFr112(z * .1031); const d = a * (c + 31.32) + b * (b + 31.32) + c * (a + 31.32); a += d; b += d; c += d; return scFr112((a + b) * c); }
 /* the beds: thickness from about 0.7 to 2.2 m; each bed is basalt (0), ignimbrite (1) or tuff (2) */
 const scBedU112 = (x, y, z) => { const t = (y + scWarp112(x, z)) * .95; return t + .4 * Math.sin(t * 1.3); };
-const scBedT112 = bi => { const h = scFr112(.6180339 * bi + .0137 * bi * bi + .31); return h < .24 ? 0 : h < .4 ? 1 : 2; };
+const scBedT112 = bi => { const h = scFr112(.6180339 * bi + .0137 * bi * bi + .31); return h < .96 ? 0 : h < .98 ? 1 : 2; }; /* black basalt, like the rest of the island's shore (playtest: coloured beds made the mouth stand out like a painted sign); a thin pale or ochre bed very rarely */
 /* the columns of a basalt flow, seen from above: how far a point is from a joint between two columns */
 function scVor2112(x, z) { const xi = Math.floor(x), zi = Math.floor(z); let m1 = 9, m2 = 9;
   for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const X = xi + a, Z = zi + b, px = X + .1 + .8 * scHws112(X, Z, 7), pz = Z + .1 + .8 * scHws112(X, Z, 13), q = (px - x) ** 2 + (pz - z) ** 2; if (q < m1) { m2 = m1; m1 = q; } else if (q < m2) m2 = q; }
@@ -100,7 +100,7 @@ const scW112 = (c, k, s, y) => [c.mx + c.dx * k + (c.dx ? 0 : s), y, c.mz + c.dz
    How much light reaches a point is judged by how much rock is round it within a metre and a half. The island's own faces
    are not drawn there (scCull112); only the grass on top is still the island's. */
 const SC_H112 = .25;
-function scBox112(c, m) { const k0 = c.gully ? -10 : -6, k1 = c.len + 4, S = 9 - m, P = [[k0 + m, -S], [k0 + m, S], [k1 - m, -S], [k1 - m, S]].map(([k, s]) => scW112(c, k, s, 0));
+function scBox112(c, m) { const k0 = c.gully ? -10 : -3, k1 = c.len + 3, S = 6 - m, /* only the mouth and the tunnel: the island draws its own cliffs round them, as along the rest of its coast */ P = [[k0 + m, -S], [k0 + m, S], [k1 - m, -S], [k1 - m, S]].map(([k, s]) => scW112(c, k, s, 0));
   return { x0: Math.max(1, Math.floor(Math.min(...P.map(p => p[0])))), x1: Math.min(SX - 2, Math.ceil(Math.max(...P.map(p => p[0])))), z0: Math.max(1, Math.floor(Math.min(...P.map(p => p[2])))), z1: Math.min(SZ - 2, Math.ceil(Math.max(...P.map(p => p[2])))) }; }
 /* which columns the caves own: 2 for the cave's own cells (floor, tunnel, cut), 1 for the cliff round it (any column with a drop of
    two blocks or more beside it, and every column touching the cave) */
@@ -109,9 +109,18 @@ function scMask112() { const M = new Uint8Array(SX * SZ); SC112.mask = M;
     for (let X = b.x0; X <= b.x1; X++) for (let Z = b.z0; Z <= b.z1; Z++) { const j = X + Z * SX, h = terrainHeights[j];
       if (TC112.cells.has(j)) { M[j] = 2; continue; }
       let drop = 0, nearCave = false; for (let a = -1; a <= 1; a++) for (let e = -1; e <= 1; e++) { const q = (X + a) + (Z + e) * SX; if (TC112.cells.has(q)) nearCave = true; if (!a || !e) drop = Math.max(drop, h - terrainHeights[q]); }
-      if (world[IDX(X, h, Z)] === SAND && h <= c.g) continue; if (drop >= 2 || nearCave) M[j] = 1; }
-    try { markBox(b.x0 - 1, 0, b.z0 - 1, b.x1 + 1, SY - 1, b.z1 + 1); } catch (_) {} } }
+      void drop; void nearCave; void h; }
+    try { markBox(b.x0 - 1, 0, b.z0 - 1, b.x1 + 1, SY - 1, b.z1 + 1); } catch (_) {} }
+  /* each cave's rock field, kept so the island hides a face only where the cave's rock is there to stand in for it */
+  SC112.flds = []; for (const c of TC112.caves) if (!c.closed && c.sea) try { SC112.flds.push(scField112(c)); } catch (e) { tcErr112('seafield', e); } }
+/* is the cave's rock solid here (false outside every cave's field) */
+function scRockAt112(x, y, z) { for (const f of SC112.flds || []) { if (x < f.X0 || z < f.Z0 || y < f.Y0 || x > f.X0 + f.NX * f.H || y > f.Y0 + f.NY * f.H || z > f.Z0 + f.NZ * f.H) continue; if (f.solid(x, y, z)) return true; } return false; }
 /* the island's own mesh: where a cave owns the column, only the grass on top is kept (a cave's floor is the sand sheet's) */
+/* playtest: a house built on the cliff over a cave was placed but did not show: the cave hid every face in the columns it owns,
+   the house's walls with them. Only the island's own rock is hidden now; anything above the ground the island was made with, or
+   not of its rock, is drawn as anywhere else */
+function scBuilt112(x, z, y) { const X = Math.floor(x), Z = Math.floor(z); if (X < 0 || Z < 0 || X >= SX || Z >= SZ) return false; const S0 = TC112.snap, h0 = S0 && S0.th ? S0.th[X + Z * SX] : terrainHeights[X + Z * SX];
+  if (y > h0 + 1.05) return true; for (const dy of [-.5, .5]) { const Y = Math.floor(y + dy); if (!inB(X, Y, Z)) continue; const b = world[IDX(X, Y, Z)]; if (b && b !== WATER && !TC_GROUND112.has(b) && B[b] && B[b].solid) return true; } return false; }
 function scCull112(r, c) { const M = SC112.mask, V = r.V, I = r.I; if (!M || !I || !I.length) return;
   const own = (x, z) => { const X = Math.floor(x), Z = Math.floor(z); return X >= 0 && Z >= 0 && X < SX && Z < SZ ? M[X + Z * SX] : 0; };
   let any = false; if (c && Number.isFinite(c.cx)) { const x0 = c.cx * CH, z0 = c.cz * CH; for (let zz = z0 - 1; zz <= z0 + CH && !any; zz++) for (let xx = x0 - 1; xx <= x0 + CH; xx++) if (xx >= 0 && zz >= 0 && xx < SX && zz < SZ && M[xx + zz * SX]) { any = true; break; } } else any = true; if (!any) return;
@@ -120,9 +129,14 @@ function scCull112(r, c) { const M = SC112.mask, V = r.V, I = r.I; if (!M || !I 
     sx /= 4; sy /= 4; sz /= 4; let drop = false;
     if (ex || ez) { /* a side: it is the face of whichever of the two columns has rock at its height */
       const ax = sx - (ex ? .5 : 0), az = sz - (ez ? .5 : 0), bx = sx + (ex ? .5 : 0), bz = sz + (ez ? .5 : 0), Y = Math.floor(sy), A = inB(Math.floor(ax), Y, Math.floor(az)) ? world[IDX(Math.floor(ax), Y, Math.floor(az))] : 0;
-      drop = own(A && A !== WATER ? ax : bx, A && A !== WATER ? az : bz) > 0; }
+      const ox = A && A !== WATER ? ax : bx, oz = A && A !== WATER ? az : bz, OB = inB(Math.floor(ox), Y, Math.floor(oz)) ? world[IDX(Math.floor(ox), Y, Math.floor(oz))] : 0;
+      const px2 = ox === ax ? bx : ax, pz2 = oz === az ? bz : az; drop = (own(ox, oz) > 0 || own(px2, pz2) > 0) && TC_GROUND112.has(OB) && !scBuilt112(ox, oz, sy);
+      /* playtest: a thin lip of roof was smoothed away in the cave's rock while its face here was hidden, and the sky showed through:
+         hide the face only where the cave's rock is solid a little behind it */
+      if (drop) { const ix = (ox === ax ? ax - bx : bx - ax), iz = (oz === az ? az - bz : bz - az), il = Math.hypot(ix, iz) || 1; if (!scRockAt112(sx + ix / il * .3, sy, sz + iz / il * .3)) drop = false; } }
     else { const X = Math.floor(sx), Z = Math.floor(sz); if (X >= 0 && Z >= 0 && X < SX && Z < SZ) { const j = X + Z * SX; if (M[j]) { const f = TC112.floorAt.get(j);
-      if (f !== undefined && Math.abs(sy - f) < .6) drop = true; else if (sy < terrainHeights[j] + .5) drop = true; } } }
+      if (f !== undefined && Math.abs(sy - f) < .6) drop = true; else if (sy < terrainHeights[j] + .5) drop = true;
+      if (drop && scBuilt112(sx, sz, sy)) drop = false; } } }
     if (!drop) for (let t = 0; t < 6; t++) K.push(I[q + t]); }
   if (K.length !== I.length) r.I = K;
   /* stones and grass the island scattered on what is now a cave floor */
@@ -252,7 +266,7 @@ function scCave112(c, rm, M, R) {
       /* whose is it: the grass on top is the island's, the cave floor and the sand banks are the sand sheet's, the rest is rock */
       if (ny > .7) { const X = Math.floor(cx), Z = Math.floor(cz); if (X < 0 || Z < 0 || X >= SX || Z >= SZ) return; const j = X + Z * SX;
         if (!(MK[j] === 2 && cy < g + 1.4)) { const top = terrainHeights[j] + 1; if (cy > top - .12 && cy < top + .7) return; } }
-      if (!own(cx - nx * .35, cz - nz * .35)) return;
+      if (!own(cx - nx * .35, cz - nz * .35) && !own(cx + nx * .6, cz + nz * .6)) return;
       if (ny > .4) scHgAdd112(A, B, C);
       const I3 = flip ? [a, cc, b] : [a, b, cc]; rm.triS(I3.map(u => [pos[u * 3], pos[u * 3 + 1], pos[u * 3 + 2]]), I3.map(u => [nor[u * 3], nor[u * 3 + 1], nor[u * 3 + 2]]), I3.map(u => ao[u]), [nx, ny, nz], I3.map(u => -sw[u])); };
     scNets112(fld, emit); }
@@ -284,8 +298,8 @@ function scCave112(c, rm, M, R) {
   const footK = ss => { for (let k = -10; k <= kF + 1; k += .25) if (solidKS(k, ss, g + 1.3)) return k - .1; return 1e9; };
   const placed = c.ladder ? [{ x: c.ladder.b0[0], z: c.ladder.b0[2], r: .9 }] : [];
   const bedOver = (p) => scBedT112(Math.floor(scBedU112(p[0], g + 2.5 + R() * 3, p[2])));
-  const nb = 7 + Math.floor(R() * 4); for (let i = 0, tries = 0; i < nb && tries < 60; tries++) { const inside = i < nb * .55;
-    const r = inside ? .25 + R() * .4 : .3 + R() * .75, sx = r * (1.1 + R() * .5), sz = r * (.8 + R() * .4), sy = r * (.35 + R() * .25), rh = Math.max(sx, sz) * 1.15;
+  const nb = 5 + Math.floor(R() * 3); for (let i = 0, tries = 0; i < nb && tries < 60; tries++) { const inside = i < nb * .55;
+    const r = inside ? .25 + R() * .35 : .22 + R() * .38, /* small: a big slab in front of the mouth read as a dome from the sea */ sx = r * (1.1 + R() * .5), sz = r * (.8 + R() * .4), sy = r * (.35 + R() * .25), rh = Math.max(sx, sz) * 1.15;
     let k, s, yaw;
     if (inside) { k = kF + .8 + R() * (len - kF - 1.8); const sl = slAt(Math.max(kF, Math.min(len, k))), side = R() < .5 ? -1 : 1; if (sl.s1 - sl.s0 < 2 * rh + 1.6) continue;
       s = side < 0 ? sl.s0 + rh + .08 : sl.s1 - rh - .08; yaw = (R() - .5) * .5; if (c.gully && Math.sign(s) === Math.sign(c.gully) && k < 1.6) continue; }
@@ -422,7 +436,7 @@ float cell(vec3 p,out vec3 d1,out float f2){vec3 i=floor(p),f=fract(p);float m1=
 vec2 vor2(vec2 p){vec2 i=floor(p),f=fract(p);float m1=8.,m2=8.,id=0.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o=vec2(float(x),float(y)),c=i+o;vec2 r=o+vec2(hws(vec3(c,7.)),hws(vec3(c,13.)))*.8+.1-f;float q=dot(r,r);if(q<m1){m2=m1;m1=q;id=hws(vec3(c,29.));}else if(q<m2)m2=q;}return vec2(sqrt(m2)-sqrt(m1),id);}
 float warp(vec2 q){return .45*sin(q.x*.11+sin(q.y*.07)*1.7)+.3*sin(q.y*.13-q.x*.05)+.12*sin((q.x+q.y)*.37)+.1*sin(q.x*1.1+q.y*.3)+.07*sin(q.y*1.7-q.x*.8);}
 float bedU(vec3 p){float t=(p.y+warp(p.xz))*.95;return t+.4*sin(t*1.3);}
-float bedT(float b){float h=fract(.6180339*b+.0137*b*b+.31);return h<.24?0.:h<.4?1.:2.;}
+float bedT(float b){float h=fract(.6180339*b+.0137*b*b+.31);return h<.96?0.:h<.98?1.:2.;}
 /* light off moving water gathers into bright lines that shift: two scales of a cell network moving through time */
 float caus(vec3 p,float t){vec3 d;float f2;float f1=cell(vec3(p.x*1.2+p.y*.35,p.z*1.2-p.y*.25,t*.5),d,f2);float a=1.-smoothstep(0.,.07,f2-f1);
  f1=cell(vec3(p.x*2.1-p.y*.2+5.,p.z*2.1+p.y*.3,t*.7+3.),d,f2);return max(a,.6*(1.-smoothstep(0.,.08,f2-f1)));}
@@ -450,7 +464,7 @@ void main(){vec3 p=vP,n=normalize(vN);
  /* almagre: where a lava flow ran over an ash bed it baked the top of it brick-red (the red bands of the Canary cliffs) */
  if(ty>.5&&vM<.5&&bedT(bi+1.)<.5)c=mix(c,vec3(.60,.29,.17)*(.85+.3*vn(p*3.)),smoothstep(.78,.93,bf+(vn(p*vec3(2.,0.,2.))-.5)*.08)*.85);
  if(sdw<.999){
- if(vM<.5){float gr=smoothstep(0.,.025,bf)*smoothstep(1.,.975,bf);c*=mix(1.,mix(.5,1.,gr),aa(30.));}
+ if(vM<.5){float gr=smoothstep(0.,.025,bf)*smoothstep(1.,.975,bf);c*=mix(1.,mix(.75,1.,gr),aa(30.));}
  c*=.92+.16*vn(p*4.)*aa(4.)+.1*(vn(p*11.)-.5)*aa(11.);
  /* honeycomb and tafoni, in the tuff above the surf: hollows with steep walls and a shaded floor, thin lit ribs between them */
  if(ty>1.5){float mask=smoothstep(.55,.8,vn(p*.4+3.))*surf;
