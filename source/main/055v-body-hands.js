@@ -1,4 +1,4 @@
-/* ===================== [BODY HANDS v1.12.16] BEGIN ===================== */
+/* ===================== [BODY HANDS v1.12.17] BEGIN ===================== */
 /* owner claudeA. Jessie: "Add the hand animations to third person too", then "Use my hand animations for the npcs too if you
    can or find appropriate". The first-person hands became real hands in v1.12.14; the bodies everyone sees in third person
    (the player's own, every villager, Original and crew member) still had the v104 mitten: the MakeHuman bind hand uncurled
@@ -74,7 +74,7 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
     /* palm: rings from just above the wrist to the knuckle line, which slopes with the knuckles */
     const knY = z => { const zs = [KNZ[1], KNZ[2], KNZ[3], KNZ[4]].map(v => v * K * S.w), ys = [KNY[1], KNY[2], KNY[3], KNY[4]].map(v => -v * K); if (z <= zs[0]) return ys[0]; if (z >= zs[3]) return ys[3]; for (let i = 0; i < 3; i++) if (z <= zs[i + 1]) return ys[i] + (ys[i + 1] - ys[i]) * (z - zs[i]) / (zs[i + 1] - zs[i]); return ys[3]; };
     const fingerAt = z => { let best = 1, bd = 1e9; for (let f = 1; f < 5; f++) { const d = Math.abs(z - KNZ[f] * K * S.w); if (d < bd) { bd = d; best = f; } } return best; };
-    const NP = N + 6, TS = [-.22, -.1, 0, .14, .3, .46, .62, .78, .9, 1, 1.07];
+    const NP = N + 5, TS = [-.22, -.1, 0, .14, .3, .46, .62, .78, .9, 1, 1.07];
     const rings = [];
     for (const t of TS) {
       const tt = clamp(t, 0, 1);
@@ -120,14 +120,12 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
       const L0 = PH[f][0] * K, L1 = PH[f][1] * K, L2 = PH[f][2] * K;
       const at = (k, s) => add(Jf[k], dir, s);
       if (f === 0) { seq.push([at(0, .1 * L0), rd[0] * .9, b0, hand, .55]); seq.push([at(0, .5 * L0), rd[0], b0, hand, .25]); seq.push([at(0, .85 * L0), rd[1] * 1.05, b0, b0 + 1, .3]); }
-      else { seq.push([at(0, -.009 * K), rd[0] * 1.02, b0, hand, .5]); seq.push([at(0, .25 * L0), rd[0], b0, hand, .15]); seq.push([at(0, .62 * L0), rd[0] * .96, b0, b0, 0]); seq.push([at(0, .88 * L0), rd[1] * 1.0, b0, b0 + 1, .3]); }
+      else { seq.push([at(0, -.009 * K), rd[0] * 1.02, b0, hand, .5]); seq.push([at(0, .45 * L0), rd[0] * .97, b0, hand, .08]); seq.push([at(0, .88 * L0), rd[1] * 1.0, b0, b0 + 1, .3]); }
       seq.push([at(1, 0), rd[1] * 1.07, b0 + 1, b0, .5, 'j']);
-      seq.push([at(1, .2 * L1), rd[1] * .98, b0 + 1, b0, .2]);
-      seq.push([at(1, .6 * L1), rd[1] * .93, b0 + 1, b0 + 1, 0]);
+      seq.push([at(1, .5 * L1), rd[1] * .94, b0 + 1, b0, .06]);
       seq.push([at(1, .88 * L1), rd[2] * 1.0, b0 + 1, b0 + 2, .3]);
       seq.push([at(2, 0), rd[2] * 1.06, b0 + 2, b0 + 1, .5, 'j']);
-      seq.push([at(2, .22 * L2), rd[2] * .98, b0 + 2, b0 + 1, .18, 'n0']);
-      seq.push([at(2, .55 * L2), rd[3] * 1.04, b0 + 2, b0 + 2, 0, 'n']);
+      seq.push([at(2, .5 * L2), rd[3] * 1.04, b0 + 2, b0 + 1, .05, 'n']);
       seq.push([at(2, .82 * L2), rd[3] * .96, b0 + 2, b0 + 2, 0, 'n']);
       seq.push([at(2, .97 * L2), rd[3] * .7, b0 + 2, b0 + 2, 0, 'n1']);
       const R = [];
@@ -173,21 +171,16 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
       if (y < Oh[1] - .02 * K) { const c = col[s]; c[0] += V[o + 6]; c[1] += V[o + 7]; c[2] += V[o + 8]; c[3]++; const m = mcs[s]; m.set(V[o + 12], (m.get(V[o + 12]) || 0) + 1); }
     }
     if (!col[0][3] || !col[1][3]) return; /* no hands on this mesh (a gloved or partial body): leave it alone */
-    const outV = Array.from(V.subarray(0, n * 16));
+    /* every triangle touching the old hand goes (no draw call uses a range inside a body mesh: they all draw 0..n) */
+    const outV = [];
     let cut = 0;
     for (let t = 0; t + 2 < n; t += 3) {
-      if (keep[t] === 2 || keep[t + 1] === 2 || keep[t + 2] === 2) { cut++; keep[t] = keep[t + 1] = keep[t + 2] = 2;
-        for (let k = 1; k < 3; k++) for (let j = 0; j < 3; j++) outV[(t + k) * 16 + j] = outV[t * 16 + j]; /* zero area */
-        for (let k = 0; k < 3; k++) { outV[(t + k) * 16 + 9] = outV[t * 16 + 9]; outV[(t + k) * 16 + 11] = 0; outV[(t + k) * 16 + 10] = outV[t * 16 + 9]; } } /* same point, same bone */
+      if (keep[t] === 2 || keep[t + 1] === 2 || keep[t + 2] === 2) { cut++; continue; }
+      for (let j = t * 16; j < (t + 3) * 16; j++) outV.push(V[j]);
     }
-    /* a triangle that stays but had a vertex on a finger bone would be dragged by the new fingers: pin it to the hand */
-    for (let i = 0; i < n; i++) { const o = i * 16, b = Math.floor(outV[o + 9] + .02); if (b < 26 || b > 55) continue;
-      const t0 = i - i % 3; if (keep[t0] === 2 && keep[t0 + 1] === 2 && keep[t0 + 2] === 2) continue;
-      const h = b >= 41 ? 21 : 19, ob = O[b], oh = O[h]; for (let j = 0; j < 3; j++) outV[o + j] += ob[j] - oh[j];
-      outV[o + 9] = h; outV[o + 10] = h; outV[o + 11] = 0; outV[o + 13] = outV[o + 14] = outV[o + 15] = 0; }
-    /* and a kept vertex blended toward a finger bone keeps only its own bone */
-    for (let i = 0; i < n; i++) { const o = i * 16, b2 = Math.floor(outV[o + 10] + .02); if (b2 >= 26 && b2 <= 55 && outV[o + 11] > 0) { const t0 = i - i % 3; if (keep[t0] === 2 && keep[t0 + 1] === 2 && keep[t0 + 2] === 2) continue; outV[o + 10] = Math.floor(outV[o + 9] + .02); outV[o + 11] = 0; } }
-    const N = (HU.res || 1) >= 1.2 ? 10 : (HU.res || 1) >= .8 ? 8 : 7;
+    /* a kept vertex blended toward a finger bone keeps only its own bone, or the new fingers would drag it */
+    for (let o = 0; o < outV.length; o += 16) { const b2 = Math.floor(outV[o + 10] + .02); if (b2 >= 26 && b2 <= 55 && outV[o + 11] > 0) { outV[o + 10] = Math.floor(outV[o + 9] + .02); outV[o + 11] = 0; } }
+    const N = (HU.res || 1) >= 1.2 ? 8 : (HU.res || 1) >= .8 ? 6 : 5;
     for (let s = 0; s < 2; s++) {
       const c = col[s], sk = [c[0] / c[3], c[1] / c[3], c[2] / c[3]], T = tones(sk);
       let mc = 0, best = -1; for (const [k, v] of mcs[s]) if (v > best) { best = v; mc = k; }
@@ -197,7 +190,7 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
         const sd = s ? 1 : -1; wr = { cx: clamp(-sd * mx, -.01 * K, .01 * K), cz: clamp(mz, -.01 * K, .01 * K), rx: clamp(ax, .013 * K, .028 * K), rz: clamp(az, .018 * K, .036 * K) }; }
       buildHand(outV, O, D, s, T, mc, wr, N);
     }
-    r.v = new Float32Array(outV); r.n = outV.length / 16; r.bhands1216 = { cut, added: r.n - n }; B.built++; B.info = r.bhands1216;
+    r.v = new Float32Array(outV); r.n = outV.length / 16; r.bhands1216 = { cut, n0: n, n: r.n }; B.built++; B.info = r.bhands1216; B.n0 = (B.n0 || 0) + n; B.n1 = (B.n1 || 0) + r.n;
   }
   HH.on('buildHuman:filter', function (r, dn, age, ok) { try { rebuild(r, dn); } catch (e) { fail(e); } return r; }, { id: 'buildHuman@bodyhands1216', owner: 'claudeA', order: 950000 });
 
@@ -261,4 +254,4 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
     } catch (e) { fail(e); try { const LY = layOf(D); for (let s = 0; s < 2; s++) { const base = s ? 41 : 26; for (let f = 0; f < 5; f++) for (let k = 0; k < 3; k++) { const q = LY[s][f][k], p = k ? LY[s][f][k - 1] : [0, 0, 0]; hTRS(L[base + f * 3 + k], q[0] - p[0], q[1] - p[1], q[2] - p[2], 0, 0, 0); } } } catch (_) {} }
   };
 })();
-/* ===================== [BODY HANDS v1.12.16] END ===================== */
+/* ===================== [BODY HANDS v1.12.17] END ===================== */
