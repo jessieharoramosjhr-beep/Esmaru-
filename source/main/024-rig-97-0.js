@@ -1030,6 +1030,10 @@ if (CHARLAB_ON) {
       else if (view === 'talk') { /* the talk close-up: head and shoulders, a little off-axis, eye level */
         fovy = 34; T = [headC[0], headC[1] - .06, headC[2]]; const d = solo ? .84 : 1.2 + spread * 1.6; E = [T[0] + d * .34, T[1] + .03, T[2] - d * .94]; }
       else if (view === 'hands') { fovy = 40; T = handC; E = [T[0], T[1] + .12, T[2] - (solo ? .95 : .9 + spread * .8)]; }
+      else if (view === 'hand' || view === 'handL') { /* v1.12.16 claudeA: one hand filling the frame, for the third-person hand work */
+        fovy = 26; const b = view === 'hand' ? 21 : 19, hc = avg(p => bonePt(p, b, 0, -.06, 0)) || handC, sd = view === 'hand' ? -1 : 1; T = hc; E = [T[0] + sd * .22, T[1] + .1, T[2] - .38]; }
+      else if (view === 'handP' || view === 'handT' || view === 'handB') { /* v1.12.16 claudeA: the right hand from its palm, thumb side or back, in the hand's own frame */
+        fovy = 24; T = avg(p => bonePt(p, 21, 0, -.06, 0)) || handC; const lo = view === 'handP' ? [-.36, -.06, 0] : view === 'handT' ? [0, -.06, -.36] : [.36, -.06, 0]; E = avg(p => bonePt(p, 21, lo[0], lo[1], lo[2])) || [T[0], T[1], T[2] - .4]; }
       else if (view === 'feet') { fovy = 36; T = footC; E = solo ? [T[0] - 1.0, .38, T[2] - .35] : [T[0], .42, T[2] - (1.2 + spread * 1.3)]; }
       else if (view === 'upper') { fovy = 32; T = [headC[0], headC[1] - D.headH * .9 - D.torso * .35, headC[2]]; E = [T[0], T[1] + .05, T[2] - (solo ? 1.55 : 1.4 + spread * 1.0)]; }
       else if (view === 'play') { fovy = 36; T = [cx, D.H * .58, cz]; const d = solo ? 4.35 : 5.1; E = [T[0] + Math.sin(.55) * d, T[1] + .9, T[2] - Math.cos(.55) * d]; }
@@ -1146,7 +1150,7 @@ if (CHARLAB_ON) {
     };
     CHARLAB.states = Object.keys(MOOD).concat(['walk', 'run', 'stop', 'talk', 'listen', 'point', 'turn', 'quirk', 'guard', 'jab', 'strike', 'heavy', 'feint', 'exhausted'], Object.keys(POSE105),
       ['guard-0', 'guard-1', 'guard-2', 'guard-3', 'kofall-back', 'getup-front', 'hold-stool', 'hold-jar', 'hold-log', 'hold-barrel', 'swing-stool', 'swing-log'], ['orig.stance', 'orig.staffStrike', 'orig.staffSweep', 'orig.staffParry', 'orig.staffHeavy', 'orig.clinch', 'orig.throw', 'orig.breakFree', 'orig.stonePick', 'orig.stone', 'orig.wait', 'orig.yield', 'orig.block', 'thrown']); /* v106 claudeB (ORIG_POSES106 is defined later in the file) */
-    CHARLAB.views = ['head', 'talk', 'upper', 'full', 'side', 'hands', 'feet', 'play'];
+    CHARLAB.views = ['head', 'talk', 'upper', 'full', 'side', 'hands', 'hand', 'handL', 'handP', 'handT', 'handB', 'feet', 'play'];
     CHARLAB.subjects = ['all', 'pair', 'cast', 'dress', 'everyone', 0, 1, 2, 3, 4, 5, 6, 7];
 
     { const old = demo94Start; demo94Start = function () { if (CHARLAB_ON) return; return old.apply(this, arguments); }; }
