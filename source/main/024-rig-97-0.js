@@ -448,7 +448,13 @@ const GAIT104 = {
   stepFloor: .30,                    /* shortest step, share of full reach, when barely moving */
   stepFull: 1.70,                    /* m/s where steps reach full length */
   runK: 2.6,                         /* run cadence, rad of cycle per metre (LOCK: 4.2 steps/s at 5.1 m/s) */
-  armRestShift: -.10, armAmp: .22, armBack: -.20
+  armRestShift: -.04, armAmp: .26, armBack: -.20,   /* v1.12.24: arm swings a little further forward than back (Jessie's side-view walk) */
+  /* v1.12.24 claudeA · walk measured from Jessie's videos (IMG_2416, 2417 front/back, IMG_2423 side): the swing knee bends
+     45-60 degrees (the old walk stopped at 29), the stance knee gives about 15 degrees as the heel lands, the elbow bends
+     more as the arm comes forward (25 degrees on average, up to 50), the hips tilt about 3.5 degrees each way and the
+     shoulders follow them at about three quarters. */
+  kneeLift: .95, kneeLiftRun: .60, kneeStance: .06, kneeLoad: .17, elbowFwd: 1.0,
+  pelvisRoll: .058, pelvisYaw: .07, chestRoll: .014
 };
 function gait104StepShare(spd) {
   /* Real people shorten their step and slow their cadence together when they stroll. */
@@ -525,8 +531,10 @@ function gait99Bob(ph, bounce, m, red) {
 function gait99Pelvis(ph, m, sway, o) {
   const s = Math.sin(ph), c = Math.cos(ph);
   const sw = sway || 0;
-  let yaw = -s * (.05 + sw * .10) * m;
-  let roll = s * (.03 + sw * .06) * m;
+  let yaw = -s * (GAIT104.pelvisYaw + sw * .10) * m;
+  /* v1.12.24: the hip over the planted foot stays up and the swinging side dips, most just after the heel lands
+     (the old sign dropped the planted side). Left heel lands at ph = pi/2; the dip peaks about a tenth of a stride later. */
+  let roll = -Math.sin(ph - .63) * (GAIT104.pelvisRoll + sw * .06) * m;
   try {
     const st = (typeof nat95State === 'function') ? nat95State((o && o.manner98 && o.manner98.uid) || 0) : null;
     if (st && typeof st.bodyYaw === 'number' && typeof st.headYaw === 'number') {
@@ -544,7 +552,7 @@ function gait99Chest(ph, m, sway, P0, o) {
   return -pel * .85 - Math.sin(ph) * .01 * m;
 }
 function gait99ChestRoll(ph, m, o) {
-  let r = -Math.sin(ph) * .03 * m;
+  let r = Math.sin(ph - .63) * GAIT104.chestRoll * m;  /* v1.12.24: gives back a quarter of the hip tilt, so the shoulders follow at three quarters */
   if (o && o.turn) r += Math.max(-.18, Math.min(.18, o.turn * .12));
   return r;
 }
@@ -565,13 +573,15 @@ function gait99Knees(ph, m, st, run) {
   const sr = Math.max(0, Math.sin(ph + 1.4 + Math.PI));
   const stK = Math.min(1.05, st || 1);
   const r = run || 0;
-  /* Soft stance flex; swing lift stays low for a walk (foot+toe bones add the rest)
-     and only rises toward a run. */
-  const stance = 0.14 + 0.04 * r;
-  const lift = 0.36 + 0.26 * r;
+  /* v1.12.24: the swing knee folds the way a real one does (about 50 degrees walking, 85 running), and the stance knee
+     gives a little as the heel takes the weight, then straightens under the body. Left heel lands at ph = pi/2. */
+  const K = GAIT104, c = Math.cos(ph), s2 = -Math.sin(2 * ph);
+  const loadL = c < 0 ? Math.max(0, s2) : 0, loadR = c > 0 ? Math.max(0, s2) : 0;
+  const stance = K.kneeStance + .05 * r, load = K.kneeLoad * (1 - .4 * r);
+  const lift = K.kneeLift + K.kneeLiftRun * r;
   return {
-    kl: -(stance + lift * sl) * m * stK,
-    kr: -(stance + lift * sr) * m * stK
+    kl: -(stance + load * loadL + lift * sl) * m * stK,
+    kr: -(stance + load * loadR + lift * sr) * m * stK
   };
 }
 function gait99Arms(ph, m, st, walkArm, o, dn) {
@@ -585,8 +595,8 @@ function gait99Arms(ph, m, st, walkArm, o, dn) {
   const s = Math.sin(ph);
   let la = rest - s * amp;
   let ra = rest + s * amp;
-  let lf = .32 + .06 * m + Math.max(0, la - rest) * .25;
-  let rf = .32 + .06 * m + Math.max(0, ra - rest) * .25;
+  let lf = .32 + .06 * m + Math.max(0, la - rest) * GAIT104.elbowFwd;
+  let rf = .32 + .06 * m + Math.max(0, ra - rest) * GAIT104.elbowFwd;
   if (la < GAIT104.armBack) la = GAIT104.armBack;
   if (ra < GAIT104.armBack) ra = GAIT104.armBack;
   return { la: la, ra: ra, lf: lf, rf: rf };
@@ -1030,6 +1040,10 @@ if (CHARLAB_ON) {
       else if (view === 'talk') { /* the talk close-up: head and shoulders, a little off-axis, eye level */
         fovy = 34; T = [headC[0], headC[1] - .06, headC[2]]; const d = solo ? .84 : 1.2 + spread * 1.6; E = [T[0] + d * .34, T[1] + .03, T[2] - d * .94]; }
       else if (view === 'hands') { fovy = 40; T = handC; E = [T[0], T[1] + .12, T[2] - (solo ? .95 : .9 + spread * .8)]; }
+      else if (view === 'hand' || view === 'handL') { /* v1.12.18 claudeA: one hand filling the frame, for the third-person hand work */
+        fovy = 26; const b = view === 'hand' ? 21 : 19, hc = avg(p => bonePt(p, b, 0, -.06, 0)) || handC, sd = view === 'hand' ? -1 : 1; T = hc; E = [T[0] + sd * .22, T[1] + .1, T[2] - .38]; }
+      else if (view === 'handP' || view === 'handT' || view === 'handB') { /* v1.12.18 claudeA: the right hand from its palm, thumb side or back, in the hand's own frame */
+        fovy = 24; T = avg(p => bonePt(p, 21, 0, -.06, 0)) || handC; const lo = view === 'handP' ? [-.36, -.06, 0] : view === 'handT' ? [0, -.06, -.36] : [.36, -.06, 0]; E = avg(p => bonePt(p, 21, lo[0], lo[1], lo[2])) || [T[0], T[1], T[2] - .4]; }
       else if (view === 'feet') { fovy = 36; T = footC; E = solo ? [T[0] - 1.0, .38, T[2] - .35] : [T[0], .42, T[2] - (1.2 + spread * 1.3)]; }
       else if (view === 'upper') { fovy = 32; T = [headC[0], headC[1] - D.headH * .9 - D.torso * .35, headC[2]]; E = [T[0], T[1] + .05, T[2] - (solo ? 1.55 : 1.4 + spread * 1.0)]; }
       else if (view === 'play') { fovy = 36; T = [cx, D.H * .58, cz]; const d = solo ? 4.35 : 5.1; E = [T[0] + Math.sin(.55) * d, T[1] + .9, T[2] - Math.cos(.55) * d]; }
@@ -1146,7 +1160,7 @@ if (CHARLAB_ON) {
     };
     CHARLAB.states = Object.keys(MOOD).concat(['walk', 'run', 'stop', 'talk', 'listen', 'point', 'turn', 'quirk', 'guard', 'jab', 'strike', 'heavy', 'feint', 'exhausted'], Object.keys(POSE105),
       ['guard-0', 'guard-1', 'guard-2', 'guard-3', 'kofall-back', 'getup-front', 'hold-stool', 'hold-jar', 'hold-log', 'hold-barrel', 'swing-stool', 'swing-log'], ['orig.stance', 'orig.staffStrike', 'orig.staffSweep', 'orig.staffParry', 'orig.staffHeavy', 'orig.clinch', 'orig.throw', 'orig.breakFree', 'orig.stonePick', 'orig.stone', 'orig.wait', 'orig.yield', 'orig.block', 'thrown']); /* v106 claudeB (ORIG_POSES106 is defined later in the file) */
-    CHARLAB.views = ['head', 'talk', 'upper', 'full', 'side', 'hands', 'feet', 'play'];
+    CHARLAB.views = ['head', 'talk', 'upper', 'full', 'side', 'hands', 'hand', 'handL', 'handP', 'handT', 'handB', 'feet', 'play'];
     CHARLAB.subjects = ['all', 'pair', 'cast', 'dress', 'everyone', 0, 1, 2, 3, 4, 5, 6, 7];
 
     { const old = demo94Start; demo94Start = function () { if (CHARLAB_ON) return; return old.apply(this, arguments); }; }

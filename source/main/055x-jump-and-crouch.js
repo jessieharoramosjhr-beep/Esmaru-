@@ -1,0 +1,133 @@
+/* ===================== JUMP AND CROUCH v1.12.25 BEGIN (owner claudeA) =====================
+   The player's body in the air, landing and crouching, measured from Jessie's videos (IMG_2425 jumps and leaps,
+   IMG_2428 deep crouch-walk, IMG_2431 sneaking crouch-walk; MediaPipe pose, side and front views).
+   Before this, a jump held one still pose (with the knees bent backwards) and a crouch was one still squat that slid
+   along the ground.
+   - Jump: legs stretch and the arms swing up as you rise, the knees tuck at the top, the legs reach down and the arms
+     open for balance as you fall. Moving fast it is a leap instead: legs split front and back, arms up and out.
+   - Landing: the knees give and the hips drop, deepest about a tenth of a second in, back up in about 0.4 s
+     (Jessie: knees +20 degrees, hips down about 10 cm for a small hop; a full jump lands deeper). Big falls keep
+     the parkour landing and roll.
+   - Crouch: standing still is a low squat leaning about 25 degrees; crouch-walking steps, with the thighs swinging
+     between about 30 and 75 degrees, the knees bending 60 to 115, the body leaning about 40 degrees forward, the
+     head up to see ahead and the arms hanging with bent elbows.
+   The pelvis height comes from the leg angles, so the feet stay on the ground. Third-person body only; nothing here
+   changes physics, controls or the first-person view. */
+const JC124 = { J: { air: false, t0: 0, vyMin: 0, hv: 0, leadL: true, landT: -9, landK: 0 }, lab: null };
+function jc124S(a, b, x) { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); }
+/* how far the pelvis comes down for these leg angles (thigh .49 and shin .51 of the leg): the longer leg reaches the ground */
+function jc124Drop(D, L) {
+  const h = (a, b) => .49 * Math.cos(a) + .51 * Math.cos(a + b);
+  return (D.legLen || .85) * (1 - Math.max(h(L[0], L[1]), h(L[2], L[3])));
+}
+function jc124Legs(A) { const sw = A.sw || 0; return A.legs ? A.legs.slice() : [sw, A.kl || 0, -sw, A.kr || 0]; }
+/* in the air. s: vy (m/s up), hv (ground speed), ta (seconds in the air), leadL (left leg leads a leap) */
+function jc124Air(A, D, s, fight) {
+  const w = jc124S(0, .09, s.ta);
+  const rise = jc124S(1.5, 6, s.vy), fall = jc124S(1.5, 8, -s.vy), apex = Math.max(0, 1 - rise - fall);
+  const leap = jc124S(2.4, 4.4, s.hv);
+  /* [thighL, shinL, thighR, shinR]: + thigh is forward, - shin bends the knee */
+  const SJ = [[.12, -.18, .06, -.24], [.78, -1.3, .68, -1.2], [.28, -.42, .18, -.32]];
+  const LP = [[.95, -.38, -.55, -1.15], [1.05, -.55, -.45, -1.3], [.62, -.3, -.22, -.85]]; /* lead leg first */
+  const k3 = [rise, apex, fall], cur = jc124Legs(A), legs = [0, 0, 0, 0];
+  for (let i = 0; i < 4; i++) {
+    let sj = 0, lp = 0;
+    for (let p = 0; p < 3; p++) { sj += SJ[p][i] * k3[p]; lp += LP[p][s.leadL ? i : (i + 2) % 4] * k3[p]; }
+    const want = sj * (1 - leap) + lp * leap;
+    legs[i] = cur[i] + (want - cur[i]) * w;
+  }
+  A.legs = legs; if (w > .5) A.air124 = true;
+  /* the trunk: nearly upright, a little forward at the tuck (Jessie's leap stays upright too, about 10 degrees) */
+  const lean = (-.06 * rise - .22 * apex - .1 * fall) * (1 - leap) - .17 * leap;
+  A.T1[0] += (lean - A.T1[0]) * w;
+  A.H1[0] += (.05 * rise + .12 * apex + .06 * fall + .05 * leap) * w;
+  if (fight) return;
+  /* arms: up and forward rising, in at the top, out for balance falling; a leap throws them up and out (Jessie's leap) */
+  const la = (1.0 * rise + .55 * apex + .3 * fall) * (1 - leap) + (1.9 * (rise + apex) + .9 * fall) * leap;
+  const lz = (.12 * rise + .45 * apex + .75 * fall) * (1 - leap) + (.7 * (rise + apex) + .8 * fall) * leap;
+  const lf = (.35 * rise + .55 * apex + .3 * fall) * (1 - leap) + .3 * leap;
+  A.la += (la - A.la) * w; A.ra += (la - A.ra) * w;
+  A.lz += (-lz - A.lz) * w; A.rz += (lz - A.rz) * w;
+  A.lf += (lf - A.lf) * w; A.rf += (lf - A.rf) * w;
+}
+/* landing: u 0..1 through the landing, k how hard */
+function jc124Land(A, D, u, k, fight) {
+  const e = u < .25 ? jc124S(0, .25, u) : 1 - jc124S(.25, 1, u), f = e * k; if (f <= .002) return;
+  const cur = jc124Legs(A), deep = [.88, -1.5, .82, -1.42], L = cur.map((c, i) => c + (deep[i] - c) * f);
+  A.legs = L; A.P0[0] = (D.legLen || .85) - jc124Drop(D, L);
+  A.T1[0] -= .32 * f; A.H1[0] += .22 * f;
+  if (fight) return;
+  A.la += .45 * f; A.ra += .45 * f; A.lz -= .18 * f; A.rz += .18 * f; A.lf += .25 * f; A.rf += .25 * f;
+}
+/* crouching: mv 0..1 how much it is walking, ph the walk cycle */
+function jc124Crouch(A, D, mv, ph, t) {
+  const s = Math.sin(ph), sl = Math.max(0, Math.sin(ph + 1.4)), sr = Math.max(0, Math.sin(ph + 1.4 + Math.PI));
+  const still = [1.02, -1.64, .9, -1.52];
+  const walk = [.92 + .36 * s, -1.38 - .62 * sl + .3 * Math.max(0, s), .92 - .36 * s, -1.38 - .62 * sr + .3 * Math.max(0, -s)];
+  const L = still.map((v, i) => v + (walk[i] - v) * mv);
+  A.legs = L;
+  const breathe = Math.sin((t || 0) * 1.5) * .006 * (1 - mv);
+  A.P0[0] = (D.legLen || .85) - jc124Drop(D, L) + breathe;
+  A.P0[2] = (A.P0[2] || 0) * .5 - s * .08 * mv;   /* the hips turn with each step */
+  A.P0[3] = -Math.sin(ph - .63) * .04 * mv;
+  A.T1[0] = -.45 - .23 * mv; A.T1[1] = s * .05 * mv; A.T1[2] = 0;
+  A.H1[0] = (A.H1[0] || 0) * .3 + .34 + .14 * mv;
+  /* arms hang under the shoulders (forward of the leaning chest), elbows bent, a small swing against the legs */
+  A.la = .48 - .16 * s * mv; A.ra = .48 + .16 * s * mv;
+  A.lf = .78 + .1 * Math.max(0, -s) * mv; A.rf = .78 + .1 * Math.max(0, s) * mv;
+  A.lz = -.12; A.rz = .12;
+}
+/* turning on the spot (everyone; the turn itself is paced in the naturalism wrapper in 023, which passes o.turn124):
+   the shoulders come round ahead of the hips, and the feet step, one lifted while the other pivots */
+function jc124Turn(A, o) {
+  const T = o.turn124; if (!T || o.fight) return;
+  A.T1[1] += T.chest;
+  if (T.k < .03 || A.legs || (A.m || 0) > .12) return;
+  const k = T.k, c = Math.cos(T.ph), lL = Math.max(0, c) * k, lR = Math.max(0, -c) * k;
+  A.legs = [.3 * lL + .02, -.6 * lL - .07, .3 * lR + .02, -.6 * lR - .07];
+  A.m = .13; A.ph = T.ph;   /* the foot planting follows the step: the lifted foot is free, the other stays down */
+  A.P0[3] += (lR - lL) * .035; A.P0[0] -= .008 * k;
+}
+function jc124Player(A, D, dn, o) {
+  const J = JC124.J, now = performance.now() / 1000;
+  let skip = !!(P.flying || P.inWater || P.riding || P.dead);
+  try { if (typeof SW119 !== 'undefined' && SW119.swim) skip = true; } catch (_) {}
+  try { if (typeof PK119 !== 'undefined' && (PK119.a || PK119.fx)) skip = true; } catch (_) {}
+  if (skip) { J.air = false; J.landT = -9; return; }
+  const hv = Math.hypot(P.vx || 0, P.vz || 0);
+  if (!P.onGround) {
+    if (!J.air) { J.air = true; J.t0 = now; J.leadL = Math.sin(A.ph || 0) >= 0; J.vyMin = 0; J.hv = hv; }
+    J.vyMin = Math.min(J.vyMin, P.vy || 0); J.hv += (hv - J.hv) * .2;
+    jc124Air(A, D, { vy: P.vy || 0, hv: J.hv, ta: now - J.t0, leadL: J.leadL }, !!o.fight);
+    return;
+  }
+  if (J.air) {
+    J.air = false;
+    if (now - J.t0 > .18 && J.vyMin < -2.5) { J.landT = now; J.landK = Math.max(.3, Math.min(1, (-J.vyMin - 2) / 7)) * (1 - .45 * jc124S(1.5, 4, hv)); }
+  }
+  let crouch = false; try { crouch = !!(CB.crouch && !o.fight && !o.carry63); } catch (_) {}
+  if (crouch) { jc124Crouch(A, D, jc124S(.05, .45, A.m || 0), A.ph || 0, A.t); return; }
+  const u = (now - J.landT) / .42;
+  if (u >= 0 && u < 1) jc124Land(A, D, u, J.landK, !!o.fight);
+}
+/* the character lab: JC124.lab = { mode: 'jump' | 'leap' | 'crouch', t0 } shows the moves on the lab people (hops in place, 1.5 s loop) */
+function jc124Lab(A, D, dn, o) {
+  const L = JC124.lab; if (!L || !dn || !CHARLAB.people.some(p => p.dn === dn)) return;
+  const now = performance.now() / 1000;
+  if (L.mode === 'crouch') { jc124Crouch(A, D, jc124S(.05, .45, A.m || 0), A.ph || 0, A.t); return; }
+  const tt = L.tt != null ? L.tt : (now - (L.t0 || 0)) % 1.5, T = 2 * 8.4 / 26;
+  if (tt < T) { if (L.lift) A.P0[0] += 8.4 * tt - 13 * tt * tt; jc124Air(A, D, { vy: 8.4 - 26 * tt, hv: L.mode === 'leap' ? 5 : 0, ta: tt, leadL: true }, false); }
+  else if (tt < T + .42) jc124Land(A, D, (tt - T) / .42, L.mode === 'leap' ? .55 : (8.4 - 2) / 7, false);
+}
+HH.on('poseBones:pose', function (A, D, dn, o) {
+  try {
+    if (!o) return; o.air124 = false;
+    if (o.viewmodel63 || o.armsOnly63 || o.ol119 || o._an119) return;
+    if (o.player63) jc124Player(A, D, dn, o);
+    else if (JC124.lab && typeof CHARLAB !== 'undefined' && CHARLAB.on) jc124Lab(A, D, dn, o);
+    jc124Turn(A, o);
+    o.air124 = !!A.air124; A.air124 = false;   /* read by the foot planting in rig97Write */
+  } catch (err) { try { logErr(err && err.message, 'jc124'); } catch (_) {} }
+}, { id: 'poseBones:pose@jump124', owner: 'claudeA', order: 1195 });
+try { if (QA102) window.JC124 = JC124; } catch (_) {}
+/* ===================== JUMP AND CROUCH v1.12.25 END ===================== */

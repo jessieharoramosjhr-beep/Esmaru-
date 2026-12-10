@@ -1,4 +1,4 @@
-# 1.12.19 — Hidden caves, cave houses, captives kept at home (build `esmaru-1.12.19-202612101818`)
+# 1.12.29 — Hidden caves, cave houses, captives kept at home, and the 2026 streets (build `esmaru-1.12.29-202612101824`)
 
 - **The time caves are hidden now.** Three caves instead of eight, each a dark crack low in the island's own sea cliff, not a carved barrel of rock on the open shore. The surface around the mouth is the island's own cliff, so there are no torn shards, no sky through the roof (the mouth keeps two blocks of rock over it) and the red and ochre bands are rare. No cave sits near the town, the farms, the landing or the villages, and the palm that stood in one mouth is gone.
 - **You can reach every cave on foot or by swimming.** A short shelf of sand runs up to each mouth. Swimming in to a shore that shelves under you, you now put your feet down and stand up on the step, and wade out, the way a person does. Before, a swimmer stopped dead against any step in the sea floor 1 m under the water. This applies to every shore, not just the caves.
@@ -11,7 +11,9 @@
   - Walk up to them in the room for: pick them up, untie them, and everything the game already offers for a captive (beat, feed, tie the feet, gag, and on the Dark Path the hostage choices: work in the house, mind the children, sit with them, let them go). On the Dark Path a bound adult set down in your house is taken as a hostage.
 - Tested with a controller (Y to use, A to choose, B to leave) on the seed 424242 island: all three caves walked or swum into until the vision began, the cave house both ways, the carry in, the post, pick up and set down, the save, the throw.
 
-# 1.12.18 — Streets and sidewalks (build `esmaru-1.12.18-202612100400`)
+## Streets and sidewalks
+
+First released here (it was numbered 1.12.18 on its branch, before that number went to the hands).
 
 - **Real streets, after the street brief and the reference photographs.** The 2026 city's grid is 40 m now, and every street is 16 m wide, in real measures: a 2.6 m sidewalk each side, a 2.2 m parking lane along each kerb and two 3.2 m traffic lanes. Before, a whole street was 6 m and two cars passing touched. Streets go only where a street could be built: not on the shore, not round a cave mouth and not up a cliff. Where one cannot go on, it ends at a kerb.
 - **Graded like real streets.** A street no longer lies on the hillside. Its level runs smoothly along it, cut into the slope or built up over it, nearly level across with a slight crown, and every crossing is one flat level that both streets meet. Retaining walls stand where the island's ground is higher or lower than the street. Before, the paving followed the ground across as well as along, so cars on a slope leaned hard sideways and looked half sunk into the road.
@@ -40,6 +42,136 @@
 - **Tavikeila's stone is stone, not blocks.** The hearth houses' basalt footing, the goat pen's dry-stone wall, the doorstep, the hanging thatch weights, the gofio quern and the clay pots were drawn as boxes. They are now rounded stones laid in rough courses, staggered and wrapped round the corners, with dark joints behind; the quern is two round millstones; the pots are round-bellied with a neck and a lip. The Castilian houses' cobble footings, wall stones and the plaza cobbles are rounded stones too. So are the well's piers and its trough.
 - **The worn tracks are smooth.** The island's routes were stamped into the ground as path blocks, one grid cell at a time, so a track running at an angle was a staircase of sand squares. They are now drawn along the route's own smooth line, on the ground's height: packed, lighter earth in the middle, a frayed edge where the grass grows back, a little wider on the Camino Real. In a world that was already stamped, those cells go back to grass.
 
+# 1.12.28 — People notice when you stare at them (build `esmaru-1.12.28-202612101709`)
+
+- **Staring is noticed.** Keep your view on someone and, after a moment (longer when they are far off or busy talking),
+  they turn their head to look back at you, holding your eye with a wary face. Timed from Jessie being stared at
+  (IMG_2446): the look back takes about half a second and holds about two; then they look away, check on you again, look
+  away for less time, and look back again.
+- **Then they say something.** After about ten seconds a standing person turns to face you and asks what you want
+  ("Can I help you?", "Do I know you?", "You're staring."). Someone who already likes you asks with a small smile
+  instead. Keep staring and they tell you to stop, and their mood drops a little. Nothing else happens; no fights.
+- Look away and they keep an eye on you for a moment, then go back to what they were doing. People walking only turn
+  their heads. No one reacts during story scenes, conversations or fights, and the same person won't repeat the line
+  for a minute and a half.
+
+# 1.12.27 — Standing around, from Jessie's front-on video (went live with 1.12.28)
+
+- **Glances hold.** A glance aside used to drift out and back in about a second and a half. Now, as in Jessie's video
+  (IMG_2442), the head turns about 20 degrees in a third of a second, holds for 2 to 4 seconds, and comes back as quickly.
+- **Looking over a shoulder.** Now and then someone standing alone looks right round behind them, the head about 70
+  degrees with the chest turning a little, for 2 or 3 seconds. Nobody does this while talking, listening, working or
+  carrying.
+- **Resting on one leg.** When people settle their weight on one leg, the hips now tilt about 4 degrees, as in the video,
+  and the shoulders stay level, so the free knee softens. Before, the tilt was smaller and the shoulders tipped with it.
+- **Hands clasped in front** is now a common way to stand, as Jessie did for about a third of the clip; before, ordinary
+  people stood that way only one time in six.
+- The moments in the videos where Jessie pulls their trousers up were left out of all of these measurements.
+
+# 1.12.26 — Turning on the spot, from Jessie's standing videos (build `esmaru-1.12.26-202612101642`)
+
+- **People turn like people now.** Before, anyone standing still who turned spun round as one stiff piece, feet
+  sliding in place. Now, measured from Jessie's standing videos (IMG_2437): the head goes first, up to about 35
+  degrees ahead, then the shoulders, then the hips, and the feet take small steps, about one for every 50 degrees.
+- **Timing.** A half-turn takes about 1.3 seconds: it speeds up, peaks around 130 degrees a second, and eases to a
+  stop instead of snapping round at one speed, as in the video.
+- This covers everyone: villagers, your sisters and your own character in third person. Walking turns are unchanged.
+
+# 1.12.25 — Jumping, landing and crouching from Jessie's videos (build `esmaru-1.12.25-202612101540`)
+
+- **Jumps move like a body now.** Before, a jump held one stiff pose the whole way, with the knees bent the wrong way, and
+  the feet were stretched down to the ground even in mid-air. Now, from Jessie's jump video: the legs stretch and the arms
+  swing up as you rise, the knees tuck at the top, and the legs reach down with the arms out for balance as you fall.
+- **Running leaps.** Jump while running and it becomes a leap: one leg forward, the other kicked back, arms flung up and
+  out, body upright, as in Jessie's leap.
+- **Landing.** The knees give and the hips drop as you land, deepest about a tenth of a second in, back up within about
+  0.4 seconds. Jessie's small hops dropped about 10 cm; a full game jump lands deeper, a running landing lighter. Big
+  falls still use the parkour landing and roll.
+- **Crouching.** Crouching was one still squat that slid across the ground. Now, from Jessie's two crouch videos: the
+  body leans forward (about 25 degrees still, 40 walking), the head stays up to see ahead, the arms hang with bent
+  elbows, and crouch-walking takes real steps, with the thighs swinging between about 30 and 75 degrees and the knees
+  bending 60 to 115. The hips sit at the height the legs give, so the feet stay on the ground.
+- **Running** was measured too (IMG_2434): the game's run already matches Jessie's closely (elbows about 65 degrees
+  against 60 in the video, the same arm swing), so it is unchanged.
+- Third-person body only; physics, controls and the first-person view are unchanged.
+
+# 1.12.24 — Walking measured from Jessie's walk (build `esmaru-1.12.24-202612101515`)
+
+- **Everyone walks more like a real person.** Jessie filmed their own walk: toward, away from and across the camera. The
+  motion tracker read the knees, elbows, hips and shoulders, and the game's own walk was filmed in the character lab
+  and measured the same way, so the two could be compared number for number.
+- **Knees.** The swinging leg now folds about 45-50 degrees as it passes under the body (it stopped at about 30, so legs
+  looked stiff), and the standing knee gives a little as the heel takes the weight. Running kicks the heel up higher behind.
+- **Hips.** The hip over the planted foot now stays up and the swinging side dips, a little after the heel lands, the way
+  real hips move. The old walk had it backwards. The tilt is about 3.5 degrees each way, as in Jessie's walk, and the
+  shoulders follow at about three quarters.
+- **Arms.** The arm swings a little further forward than back, and the elbow bends more as the arm comes forward
+  (about 26 degrees on average, up to about 45), as in Jessie's walk.
+- Same for the player, villagers, Originals and everyone else drawn with a body. Cadence and foot planting are unchanged.
+
+# 1.12.23 — Sulks, winks, puffed cheeks, seething and snarls (build `esmaru-1.12.23-202612101425`)
+
+- **Five more faces from Jessie's videos.**
+  - **A sulk:** brows down, the chin pushing the lower lip up and out.
+  - **A wink:** one eye shuts tight, the other half closes, and the cheek lifts with it.
+  - **Puffed cheeks:** lips squeezed narrow, cheeks full of air.
+  - **Seething:** lips pressed tight, brows down, nostrils flaring with each breath.
+  - **A snarl on each side:** the upper lip lifts off the teeth on one side, that brow drops and the nose wrinkles.
+- **Where they show.**
+  - A friend who greets you with a wave, a nod or a tip of the hat sometimes winks, just once (about one person in three).
+  - Someone winded blows out their cheeks, and a sigh puffs them a little.
+  - A hurt child sulks; hurt grown-ups still look sad.
+  - Someone angry with you seethes while you talk to them.
+  - In a fight, every punch or swing comes with bared teeth, each fighter snarling on their own side.
+- **A better pout for everyone.** The head's own "pout" shape actually rounded the lips open, like saying "oo". It's replaced by a real sulky pout with the lips shut. Every sad or sulking face uses it.
+- **Nostril flare is measured better.** The tracker now watches the base of the nostril wings, which catches a flare far better. The earlier takes were all measured again with it: mad flares its nostrils a little more, and disgust much more.
+- Under the hood, a mix-up in the measuring script was found and fixed before it reached the game.
+
+# 1.12.22 — Disgust and skeptical (build `esmaru-1.12.22-202612101414`)
+
+- **Two new faces from Jessie's video.**
+  - **Disgust:** the nose wrinkles, the upper lip curls up off the teeth, the nostrils flare and the brows come down.
+  - **Skeptical:** the brows knit and the eyes narrow, then one brow drops lower than the other, the "I don't believe you" look.
+- **Where they show.** Someone scoffing at you now curls their lip in disgust (they used to look suspicious). Someone feeling sick wears a faint, queasy version of it. People who dislike you and stand close now look either suspicious or skeptical, depending on the person, so a crowd doesn't all wear the same glare.
+- **These takes trained the new muscles.** Disgust is the first take to really show the curled lip, the flared nostrils and the nose wrinkle, so those muscles now come from Jessie's face rather than the game's guesses. The tracker also now catches nostril flare in the other takes: mad flares a little, as Jessie's did.
+
+# 1.12.21 — More face muscles, furious and a real surprise (build `esmaru-1.12.21-202612100610`)
+
+- **Faces have many more muscles.** The head everyone wears now uses 40 of its shapes instead of 16. New ones, area by area:
+  - **Brows:** each brow can rise or drop on its own (the sceptical one-brow look), and the outer ends can lift.
+  - **Eyes:** each eye can shut or narrow on its own (a wink, a one-eyed squint), and the upper lids can droop heavy when someone is tired, ill or grieving.
+  - **Cheeks:** they lift up into the eyes in a real smile, and they can puff out or suck in. Dimples show, and the fold from nose to mouth deepens.
+  - **Mouth and lips:** the upper lip can curl, the lower lip can pull down, the chin can push the lip up (the trembling chin of someone holding back tears), and the lips can part, pout or roll out.
+  - **Nose:** the nostrils flare, and a snarl can be one-sided.
+- **Lines on the skin move with the face.** Lines cross the forehead when the brows go up. Two furrows show between the brows in a frown, crow's feet appear at the eye corners in a real smile, and lines cross the top of the nose when it scrunches. They're faint on young faces and deeper on older ones.
+- **Every face uses them, not only captured ones.** A big smile lifts the cheeks, dimples and creases. A hard frown presses the lips and pushes up the chin. Fear parts the lips and drops the lower lip. Rage flares the nostrils and curls the lip. Sorrow pouts. No face is perfectly even: each person lifts one brow, narrows one eye and curls one side of the lip a little more than the other.
+- **Jessie's captured faces drive the new muscles too.** The tracker now also measures each brow and each eye separately, the cheek lift, the chin, the lower lip and how far the lips part. Jessie's happy face lifts the cheeks hard. Scared and sad push the chin up. Mad drops one brow lower than the other, as Jessie's did. The takes so far show little lip curl, pout or nostril flare, so those come from the face's own controls until there's a take that shows them.
+- Phones that can't fit all the new shapes get as many as they can hold, and otherwise keep the faces they had.
+- **Two kinds of anger.** Jessie filmed a fiercer take of mad: the brows come down about twice as far and the eyes glare. Both takes are kept. The first, colder one stays as **mad**, for someone angry with you (Willa about her trees). The new one is **furious**, for anyone actually fighting.
+- **Surprised drops the jaw.** The new take drops the jaw and widens the eyes. Jessie's earlier take raised the brows without the jaw, so surprised now uses both: brows from the first take, jaw and eyes from the new one.
+- The new video was filmed in the dark, so it was brightened before measuring, and each expression was measured against the blank face Jessie made just before it. A small fix too: an open mouth no longer reads as a slight smile, because the corners are now measured with the jaw's drop taken into account.
+
+# 1.12.19 — Faces from Jessie's face (build `esmaru-1.12.19-202612100428`)
+
+- **People's faces now come from Jessie's real expressions.** Jessie filmed their own face on a phone, holding friendly, happy, sad, suspicious, surprised, scared and mad, each starting from a blank face. Every frame was measured: how high the brows sit and how hard they pull together, how open the eyes and jaw are, how far the mouth corners lift or drop, how wide the mouth stretches. Those measurements now drive the faces in the game. Each expression is a short loop of the real take, so a face keeps Jessie's small natural movements instead of freezing.
+- **Where they show.** Someone angry or fighting looks mad. Someone afraid, running away, surrendering or flinching looks scared. Hurt shows as sad, and grief or mourning as a deeper sad. A friend nearby, a wave or a nod gets a softer version of the friendly smile. Laughing is Jessie's big smile. Scoffing, or someone who dislikes you standing close, looks suspicious. Getting hit, being knocked out, sleeping and dying keep their own faces, and a speaking mouth keeps moving with its words.
+- **The faces can do more.** The head everyone wears comes with 34 expression shapes, and the face only used 12. Four more are in: a broad smile that pulls the mouth corners up and back, pressed lips, the stretched mouth of fright, and a nose scrunch for anger. The squint and sneer the face already had, which only laughing and getting hit used, now work for every expression. These also follow the old controls, so every face gains them: a big smile shows teeth, a hard frown presses the lips, fright stretches the mouth.
+
+# 1.12.18 — Real hands on everyone (build `esmaru-1.12.18-202612100152`)
+
+- **The hands you see in third person are real hands now, on your body and on everyone else's.** Villagers, Originals, the crew and your own character all had a mitten: the four fingers moved together as one block, and up close one hand could look like a torn claw. The rig always had bones for every finger; the mesh just didn't use them. Now each body's hand is modelled the way the first-person hand is:
+  - a palm that narrows to the wrist and widens to the knuckles, with the pads at the base of the thumb and little finger and a domed back;
+  - four fingers of three bones each, with swollen knuckles, creases and pads, and a thumb that leaves the palm low and turns in;
+  - short nails that follow the skin.
+  - The sizes come from real hands, scaled to each person. The wrist is measured from each body's own forearm, so there is no seam.
+- **Every finger moves on its own.** A relaxed hand hangs the way it does in Jessie's videos of a hand at the side: the middle joints bend more than the knuckles, the index is straightest and the little finger most curled, and the thumb rests slightly bent in front of the index. A grip wraps the handle with the thumb over it. A fist folds the fingers into the palm with the thumb across the first two fingers. A point keeps the index out. Open hands fan wide, with the thumb far out from the palm, as in Jessie's video of a hand opening. People who are talking gesture the way Jessie does in their third video: every couple of seconds a hand bursts open with the fingers fanned wide and a slight claw at the middle joints, then eases back. Each person has their own rhythm, and their two hands move out of step. Fear tenses the hand, and a broken guard leaves it half closed. The thumb angles were solved so the thumb lands where a real one does.
+- **The fingers have weight, as in first person.** Within 24 m the fingers run on springs: when someone clenches a fist, the index closes first and the little finger last, with a slight overshoot before settling (about a third of a second). People farther away keep a still, relaxed hand, which saves work.
+- **Every skin tone matches.** The hand takes its colour from the body's own skin. On deep skin the palm side is a little lighter, and the nails are pinkish brown.
+- **No cost to speed or memory.** Each hand is built once per person when their body is built, and the graphics card moves it like the rest of the body. Each body is about 1% bigger than it was with the mitten.
+- **Not changed:** which hand shape a person uses (relaxed, gripping, fighting and so on) is decided exactly as before.
+- The character lab (`charlab.html`) has close-up hand views for checking: `hand`, `handL`, `handP` (palm), `handT` (thumb side) and `handB` (back).
+
+# Unreleased — Time caves (easter egg, part 1)
 # 1.12.17 — Cars on the ground (build `esmaru-1.12.17-202612100138`)
 
 - **Cars sit on their wheels and springs, like real cars.** Worked from how cars are built: each wheel hangs on its own suspension and follows the ground under it, and the body (the sprung mass) rides above on springs and dampers. Both the black SUV and the city's cars now work this way:

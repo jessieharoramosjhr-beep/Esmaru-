@@ -472,6 +472,13 @@ function nat95LifeExtra(A, dn, o, t) {
     A.lz += Math.max(0, st.shift) * .4 * g;
     A.rz -= Math.max(0, -st.shift) * .4 * g;
   }
+  /* v1.12.27 claudeA · Jessie (IMG_2442): resting on one leg tilts the hips about 4 degrees while the shoulders stay
+     level, and the people standing in the video settle on a leg and stay there; the older layer tilted about 2.5. */
+  if (st && !o.seat && !o.sit && !o.ride) {
+    A.P0[3] += st.shift * .55 * g;
+    A.T1[2] -= st.shift * .95 * g;
+    A.P0[0] -= Math.abs(st.shift) * .02 * g;
+  }
   if (listen && st && !S.reduce) {
     const now = performance.now() / 1000;
     if (!st.react95T) st.react95T = now + 1.4 + rnd834(u, 400) * 3;
@@ -521,6 +528,9 @@ function nat95LifeExtra(A, dn, o, t) {
   };
 }
 
+/* v1.12.27 claudeA · Jessie spent about a third of their standing time with hands clasped in front (IMG_2442); ordinary
+   people held that pose one time in six before. */
+try { if (typeof MOODPOSE834 !== 'undefined') MOODPOSE834.ordinary = [['rest', 3], ['clasp', 2]]; } catch (_) {}
 try { window.NAT95 = NAT95; } catch (_) {}
 /* ===================== CHARACTER NATURALISM 95.0 END ===================== */
 
@@ -573,25 +583,40 @@ function nat96PrepBody(D, dn, anim, mvf, t, o) {
   const idle = Math.max(0, 1 - m * 2.2);
   if (idle > .15 && !o.fight && !(o.face && (o.face.dead || o.face.lid >= 1))) {
     if (!st.fidT) st.fidT = now + .8 + Math.random() * 2.2;
+    /* v1.12.27 claudeA · timing from Jessie standing (IMG_2442, pants-pulling moments left out): a glance turns the head
+       about 20 degrees in a third of a second, holds 2 to 4 s, and comes back as quickly; now and then they look right
+       round over a shoulder (head about 75 degrees, chest following a little, weight onto the far leg) for 2 to 3 s. */
     if (now > st.fidT) {
-      const r = Math.random();
-      st.fidK = r < .45 ? 'glance' : r < .7 ? 'shift' : r < .88 ? 'wrist' : 'lookdown';
+      const r = Math.random(), F = o.face || {};
+      const calm = !(F.listen834 || F.speak835 || F.talk) && !o.carry63 && !o.work && !o.seat && !o.sit;
+      st.fidK = r < .42 ? 'glance' : r < .64 ? 'shift' : r < .78 ? 'wrist' : r < .9 ? 'lookdown' : calm ? 'behind' : 'glance';
       st.fidT0 = now;
-      st.fidT = now + (st.fidK === 'glance' ? 1.4 : 2.2) + Math.random() * 3.4;
+      st.fidD = st.fidK === 'glance' ? 2 + Math.random() * 2 : st.fidK === 'behind' ? 2.2 + Math.random() * 1.1 : st.fidK === 'shift' ? 1.8 : 1.2;
+      st.fidT = now + st.fidD + .5 + Math.random() * 3.4;
+      st.fidS = Math.random() < .5 ? -1 : 1;
       if (st.fidK === 'glance') {
-        st.fidGx = (Math.random() < .5 ? -1 : 1) * (.35 + Math.random() * .55);
+        st.fidGx = st.fidS * (.35 + Math.random() * .55);
         st.fidGy = (Math.random() - .45) * .4;
       }
     }
     if (st.fidT0 !== undefined) {
-      const q = now - st.fidT0;
+      const q = now - st.fidT0, D = st.fidD || 1.5;
       const env = Math.sin(Math.PI * Math.min(1, q / 1.35));
-      if (st.fidK === 'glance' && q < 1.5) {
+      const ss = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+      if (st.fidK === 'glance' && q < D) {
         st.tx = st.fidGx || 0;
         st.ty = st.fidGy || 0;
-        extra.hy += (st.fidGx || 0) * .12 * env * idle * red;
+        extra.hy += (st.fidGx || 0) * .12 * ss(q / .35) * ss((D - q) / .4) * idle * red;
+      } else if (st.fidK === 'behind' && q < D) {
+        const k = ss(q / .6) * ss((D - q) / .6) * idle * red, sd = st.fidS || 1;
+        st.tx = sd * 1.15 * (q < D - .45 ? 1 : 0);
+        st.ty = 0;
+        extra.hy += sd * .82 * k;
+        extra.ty += sd * .3 * k;
+        extra.tr -= sd * .035 * k;
+        extra.hr += sd * .03 * k;
       } else if (st.fidK === 'shift' && q < 1.8) {
-        extra.tr += Math.sin(Math.PI * Math.min(1, q / 1.8)) * .035 * idle * red;
+        extra.tr += (st.fidS || 1) * Math.sin(Math.PI * Math.min(1, q / 1.8)) * .035 * idle * red;
         extra.hr -= extra.tr * .4;
       } else if (st.fidK === 'lookdown' && q < 1.2) {
         extra.hp -= env * .07 * idle * red;
@@ -634,12 +659,33 @@ function nat96PrepBody(D, dn, anim, mvf, t, o) {
         let db = yaw - st.bodyYaw;
         while (db > Math.PI) db -= Math.PI * 2;
         while (db < -Math.PI) db += Math.PI * 2;
-        st.bodyYaw += db * (1 - Math.exp(-3.15 * dt));
+        /* v1.12.26 claudeA · turning on the spot, measured from Jessie (IMG_2437): a half turn takes 1.2 to 1.5 s and peaks
+           near 130 degrees a second, smooth at both ends; the head leads by up to 30 degrees, the shoulders lead the hips a
+           little, and the feet step round (one step per 45 to 60 degrees). Walking keeps the old quick follow. */
+        const still124 = (mvf || 0) < .12 && !(opts && (opts.seat || opts.sit || opts.ride || opts.corpse63));
+        if (still124) {
+          const wn = 4.6, acc = wn * wn * db - 2 * wn * (st.bodyW || 0);
+          st.bodyW = Math.max(-2.4, Math.min(2.4, (st.bodyW || 0) + acc * dt));
+          if (Math.abs(db) < .004 && Math.abs(st.bodyW) < .02) st.bodyW = 0;
+          st.bodyYaw += st.bodyW * dt;
+        } else {
+          const k = 1 - Math.exp(-3.15 * dt);
+          st.bodyW = dt > 0 ? db * k / dt : 0;
+          st.bodyYaw += db * k;
+        }
         let lead = st.headYaw - st.bodyYaw;
         while (lead > Math.PI) lead -= Math.PI * 2;
         while (lead < -Math.PI) lead += Math.PI * 2;
+        /* a neck turns about 70 degrees; turning on the spot, Jessie's head stays within about 30 degrees of her shoulders */
+        { const cap = still124 ? .6 : 1.25; if (Math.abs(lead) > cap) { lead = Math.sign(lead) * cap; st.headYaw = st.bodyYaw + lead; } }
         opts = Object.assign({}, opts);
         opts.gaze = (opts.gaze || 0) + lead * (S.reduce ? .45 : 1);
+        if (still124) {
+          const w = Math.abs(st.bodyW || 0);
+          st.turnPh = (st.turnPh || 0) + w * dt * 3.6;   /* half a step cycle (one step) per 50 degrees of turn */
+          st.turnK = (st.turnK || 0) + ((w > .22 ? Math.min(1, (w - .12) / .9) : 0) - (st.turnK || 0)) * Math.min(1, dt * 7);
+          opts.turn124 = { k: st.turnK, ph: st.turnPh, chest: Math.max(-.3, Math.min(.3, lead * .35)), dir: Math.sign(st.bodyW || 0) };
+        } else { st.turnK = 0; }
         yaw = st.bodyYaw;
       }
       /* v118.2 claudeA (A01): bodies stand on the drawn ground. Physics rests a body on the highest corner of its footprint, so on a
@@ -1287,8 +1333,9 @@ function rig97Write(base, L, D, dn, o, A) {
   /* v106 claudeB: the thigh swings with sin(ph), so a foot is planted while it travels back under the hip: cos(ph) < 0 for the
      left, > 0 for the right. The old sin rule was a quarter step late and pulled the swinging foot down instead. */
   const cPh = Math.cos(ph);
-  const plantL = down106 ? 0 : m < .12 ? 1 : Math.max(0, -cPh);
-  const plantR = down106 ? 0 : m < .12 ? 1 : Math.max(0, cPh);
+  /* v1.12.25 claudeA: in the air (o.air124, set by the jump pose) no foot is planted, or the solver would stretch both legs to the ground */
+  const plantL = down106 || (o && o.air124) ? 0 : m < .12 ? 1 : Math.max(0, -cPh);
+  const plantR = down106 || (o && o.air124) ? 0 : m < .12 ? 1 : Math.max(0, cPh);
   RIG97_PLANT102.thigh = thighL;
   const shinL2 = rig97PlantLeg(7, 8, 22, L, D, plantL, baseY, shinL, thighL, 0, 0, m);
   const thighL2 = RIG97_PLANT102.thigh;
