@@ -511,7 +511,10 @@ function handTool63(w,b,L){gl.useProgram(progE.p);enableAttrs(progE.a.aPos,progE
    Nothing here changes saves, the story, prices, combat or audio. */
 const VX84 = { prog: null, bprog: null, tex: null, tw: 0, th: 0, fail: 0, off: false, lt: 0, bolt: null, lastFlash: 0, bbuf: null,
   fires: [], fireT: 0, emb: [], emAcc: {}, fogBase: null, hp: null, moments: { landfall: true }, lfDone: false, lfT: 0, fireEvT: 0 };
-for (const [k, v] of [['drawn84', 'paint'], ['shafts84', true], ['fog84', true], ['flames84', true], ['motion84', true], ['cine84', true]]) if (S[k] === undefined) S[k] = v;
+/* 1.13: the drawn look is off by default and switched off once for everyone (the light, grass and plants carry the look now; it also
+   cost a full-screen pass a frame). Settings > Drawn look still turns it back on, softened. */
+if (!S.real113) { S.real113 = true; S.drawn84 = 'off'; try { saveSettings(); } catch (_) {} }
+for (const [k, v] of [['drawn84', 'off'], ['shafts84', true], ['fog84', true], ['flames84', true], ['motion84', true], ['cine84', true]]) if (S[k] === undefined) S[k] = v;
 const ease84 = (k, u) => { u = u < 0 ? 0 : u > 1 ? 1 : u; return k === 'linear' ? u : k === 'in' ? u * u : k === 'out' ? 1 - (1 - u) * (1 - u) : u * u * (3 - 2 * u); };
 const mix384 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 function inv484(m, o) {
@@ -547,14 +550,14 @@ void main(){vec2 u=vU;vec3 c=texture2D(uF,u).rgb;float z0=texture2D(uD,u).r;floa
 if(uPaint>0.){vec3 m0=vec3(0.),m1=vec3(0.),m2=vec3(0.),m3=vec3(0.),s0=vec3(0.),s1=vec3(0.),s2=vec3(0.),s3=vec3(0.);vec2 r=uPx*uPaint;
  for(int j=0;j<3;j++)for(int i=0;i<3;i++){vec2 o=vec2(float(i),float(j))*r;vec3 a=texture2D(uF,u+vec2(-o.x,-o.y)).rgb,b=texture2D(uF,u+vec2(o.x,-o.y)).rgb,e=texture2D(uF,u+vec2(-o.x,o.y)).rgb,f=texture2D(uF,u+o).rgb;m0+=a;s0+=a*a;m1+=b;s1+=b*b;m2+=e;s2+=e*e;m3+=f;s3+=f*f;}
  m0/=9.;m1/=9.;m2/=9.;m3/=9.;float v0=lum(abs(s0/9.-m0*m0)),v1=lum(abs(s1/9.-m1*m1)),v2=lum(abs(s2/9.-m2*m2)),v3=lum(abs(s3/9.-m3*m3));
- vec3 k=m0;float v=v0;if(v1<v){v=v1;k=m1;}if(v2<v){v=v2;k=m2;}if(v3<v){v=v3;k=m3;}c=mix(c,k,.85*(1.-smoothstep(uWF.x,uWF.y,d)));}
-if(uInk>0.&&z0<.99999){vec2 bo=(vec2(h21(vec2(uBoil,1.3)),h21(vec2(uBoil,7.1)))-.5)*uPx*.9;float w=.95+.55*smoothstep(25.,2.,d);vec2 px=uPx*w;
+ vec3 k=m0;float v=v0;if(v1<v){v=v1;k=m1;}if(v2<v){v=v2;k=m2;}if(v3<v){v=v3;k=m3;}c=mix(c,k,.3*(1.-smoothstep(uWF.x,uWF.y,d)));}
+if(uInk>0.&&z0<.99999){vec2 bo=(vec2(h21(vec2(uBoil,1.3)),h21(vec2(uBoil,7.1)))-.5)*uPx*.35;float w=.95+.55*smoothstep(25.,2.,d);vec2 px=uPx*w;
  float dl=LD(u+bo+vec2(px.x,0.)),dr=LD(u+bo-vec2(px.x,0.)),du=LD(u+bo+vec2(0.,px.y)),dd=LD(u+bo-vec2(0.,px.y));
  float de=max(max(abs(dl-d),abs(dr-d)),max(abs(du-d),abs(dd-d)))/max(d,.2);float e=smoothstep(.06,.17,de)*(.55+.45*smoothstep(.0,.6,de*d));
  float cl=abs(lum(texture2D(uF,u+bo+vec2(px.x,0.)).rgb)-lum(texture2D(uF,u+bo-vec2(px.x,0.)).rgb))+abs(lum(texture2D(uF,u+bo+vec2(0.,px.y)).rgb)-lum(texture2D(uF,u+bo-vec2(0.,px.y)).rgb));
- e=max(e,smoothstep(.2,.38,cl)*.4*smoothstep(22.,5.,d));e*=uInk*(1.-smoothstep(min(28.,uWF.x),uWF.y*.85,d))*(.82+.18*vn(u/uPx*.35+uBoil));
- c=mix(c,c*vec3(.26,.2,.16),e*.9);}
-if(uInk>0.){float g=vn(u/uPx*.42)*.6+vn(u/uPx*.11+3.7)*.4;float fib=vn(vec2(u.x/uPx.x*.9,u.y/uPx.y*.06));c*=.955+.07*g+.025*fib;}
+ e=max(e,smoothstep(.3,.5,cl)*.15*smoothstep(14.,4.,d));e*=uInk*(1.-smoothstep(min(28.,uWF.x),uWF.y*.85,d))*(.82+.18*vn(u/uPx*.35+uBoil));
+ c=mix(c,c*vec3(.34,.29,.25),e*.6);}
+if(uInk>0.){float g=vn(u/uPx*.42)*.6+vn(u/uPx*.11+3.7)*.4;float fib=vn(vec2(u.x/uPx.x*.9,u.y/uPx.y*.06));c*=.98+.035*g+.01*fib;}
 float fa=0.;if(uFog.x>0.){vec4 w=uInv*vec4(u*2.-1.,z0*2.-1.,1.);vec3 p=w.xyz/w.w;float isk=step(.99995,z0);float dist=length(p-uCam);
  float h=clamp((uFog.y+uFog.z-p.y)/uFog.z,0.,1.7);float hc=clamp((uFog.y+uFog.z-uCam.y)/uFog.z,0.,1.7);float dn=max(h,hc*.6);
  dn*=.7+.6*vn(p.xz*.09+vec2(uTm*.035,-uTm*.02));float dk=1.-exp(-min(dist,140.)*uFog.w);fa=clamp(uFog.x*dn*dk,0.,.9)*(1.-isk);}
@@ -613,7 +616,7 @@ function vx84Overlay(lvl) {
   gl.uniform2f(pr.u.uPx, 1 / w, 1 / h); gl.uniform2f(pr.u.uNF, POST.n, POST.f); gl.uniform1f(pr.u.uAsp, w / h);
   const now = performance.now() / 1000; gl.uniform1f(pr.u.uTm, now % 600); gl.uniform1f(pr.u.uBoil, Math.floor(now * (S.reduce ? 3 : 8)) % 97);
   { const L = PF && PF.L; gl.uniform2f(pr.u.uWF, L ? L.fogNear : 28, L ? L.fogFar : 80); }
-  gl.uniform1f(pr.u.uInk, ink && !CAS.on ? (bmOn ? .55 : 1) : 0); gl.uniform1f(pr.u.uPaint, paint ? 1.6 : 0);
+  gl.uniform1f(pr.u.uInk, ink && !CAS.on ? (bmOn ? .55 : 1) : 0); gl.uniform1f(pr.u.uPaint, paint ? 1.1 : 0);
   if (b) { gl.uniform2f(pr.u.uSun, b.uv[0], b.uv[1]); gl.uniform1f(pr.u.uI, b.I * (bmOn ? .5 : 1)); gl.uniform3f(pr.u.uCol, b.col[0], b.col[1], b.col[2]); gl.uniform1f(pr.u.uFlat, b.flat); gl.uniform1f(pr.u.uGlare, b.glare * .9); gl.uniform1f(pr.u.uN, lvl >= 2 ? 28 : 16); }
   else gl.uniform1f(pr.u.uI, 0);
   if (fogA > .004 && inv484(mVP, MINV84)) {

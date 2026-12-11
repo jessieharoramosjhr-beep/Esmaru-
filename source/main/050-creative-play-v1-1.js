@@ -92,7 +92,7 @@
     if (BUF[id]) return BUF[id];
     if (loadingWeight13[id]) return loadingWeight13[id];
     loadingWeight13[id] = (async () => {
-      const r = await fetch('audio/music/conscience12/' + id + '.m4a?hh_build=esmaru-1.12.32-202612111113');
+      const r = await fetch('audio/music/conscience12/' + id + '.m4a?hh_build=esmaru-1.12.33-202612111143');
       if (!r.ok) throw Error('Conscience music ' + id + ' ' + r.status);
       const a = await r.arrayBuffer();
       const buffer = await (window.EsmaruPerf131 ? window.EsmaruPerf131.decodeAudio(a, AC) : new Promise((res, rej) => { try { const p = AC.decodeAudioData(a, res, rej); if (p && p.then) p.then(res, rej); } catch (x) { rej(x); } }));

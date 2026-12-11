@@ -1,3 +1,10 @@
+# 1.12.33 — Grass, plants and light (build `esmaru-1.12.33-202612111143`)
+
+- **Grass looks like a real sward now, the way the sand does.** Up close the ground is tussocks, each its own shade and tint (some yellower, some bluer). Between them are shadowed hollows with soil showing. Fine blades lie in each clump's own direction with lit tips, and dry straw is mixed in more as the summer goes on. The detail fades smoothly with distance, so far off it settles to an even colour with no shimmer. The greens are a little deeper and less yellow.
+- **Every leaf has its own colour.** Leaves on trees and shrubs each take their own brightness and a slight tint (warmer or cooler), so a crown is no longer one flat green. Leaves on the inside of a crown sit in its shade.
+- **The drawn look is off.** The ink outlines, shadow hatching, paper grain and paint filter laid over the picture are now off by default, and switched off once for existing settings, so the light, shadows, grass and plants carry the look. Settings > Drawn look turns it back on, and it is much softer than before: thinner, steadier outlines, light hatching, faint grain and a gentler paint filter. With it off, the game also skips a full-screen pass every frame.
+- Tested with a controller (left stick walks) and in all five modes.
+
 # 1.12.32 — The stray cobble strip in the vale is gone (build `esmaru-1.12.32-202612111113`)
 
 - **The white cobble strip beside the hall is gone.** It was a straight 13 m line of cobble path the island laid down by itself when the vale was made, left over from the game's first concept. It wasn't built from the Build Book and led nowhere. New worlds no longer have it. In a saved world it is lifted once when the game loads, but only if all 13 squares are still there and untouched; a road you built across it stays.
