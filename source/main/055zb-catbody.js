@@ -151,13 +151,12 @@ function headPrims130() {
     P.push(E130([sd * .0102, -.0195, -.0505], [.0115, .0112, .0115], { k: .006, f: .002 }));/* whisker pad */
     P.push(E130([sd * .03, -.016, -.006], [.018, .02, .022], { k: .012, f: .012 }));        /* a tomcat's jowls */
     P.push(E130([sd * .041, -.026, .006], [.016, .026, .026], { k: .015, f: .018, only: 'L' })); /* the longhair's cheek ruff */
-    P.push(E130(EYE130(sd), [.0106, .0106, .0106], { k: .002, op: -1 }));                     /* eye socket */
+    P.push(E130(EYE130(sd), [.0101, .0101, .0101], { k: .0015, op: -1 }));                     /* eye socket */
     P.push(E130([sd * .0032, -.0118, -.0652], [.0016, .0011, .0022], { k: .0008, op: -1 })); /* nostril */
     P.push(C130([0, -.0215, -.0605], [sd * .008, -.0238, -.0565], .0009, .0009, { k: .0009, op: -1 })); /* mouth */
     P.push(C130([sd * .008, -.0238, -.0565], [sd * .0145, -.0218, -.0465], .0009, .0008, { k: .0009, op: -1 }));
   }
   P.push(E130([0, -.042, -.012], [.022, .014, .026], { k: .014, f: .016, only: 'L' }));      /* fluff under the chin */
-  P.push(C130([0, -.0145, -.064], [0, -.0205, -.0612], .0008, .0008, { k: .0008, op: -1 })); /* philtrum */
   return P;
 }
 /* an ear (the right one; the left is its mirror): a thin, curved triangle, hollow in front, with the fold at the outer base */
@@ -316,7 +315,7 @@ function paint130(G, C) {
         if (sdE130(x, y, z, [0, -.0102, -.0612], [.0092, .0068, .006]) < 0 && ln[2] < .3) { c = mul111(C.nose, .95 + .1 * noise111(x * 900, y * 900, z * 900)); kind = 3; if (Math.hypot((Math.abs(x) - .0032) / 1.4, y + .0118, (z + .0652) / 1.4) < .0024) c = [.18, .1, .1]; }
         const md = Math.min(sdC130(x, y, z, [0, -.0145, -.064], [0, -.0215, -.0605], 0, 0), sdC130(Math.abs(x), y, z, [0, -.0215, -.0605], [.008, -.0238, -.0565], 0, 0), sdC130(Math.abs(x), y, z, [.008, -.0238, -.0565], [.0145, -.0218, -.0465], 0, 0));
         if (md < .0018) c = mix111(c, [.22, .15, .14], (1 - md / .0018) * .85);
-        const ed = Math.min(Math.hypot(x - .0195, y - .006, z + .0385), Math.hypot(x + .0195, y - .006, z + .0385)); if (ed < .0128) c = mix111(c, [.16, .11, .09], .7 * (1 - Math.max(0, ed - .0108) / .002)); /* dark lid rims */
+        const ed = Math.min(Math.hypot(x - .0195, y - .006, z + .0385), Math.hypot(x + .0195, y - .006, z + .0385)); if (ed < .0122) c = mix111(c, [.2, .14, .11], .55 * (1 - Math.max(0, ed - .0106) / .0016)); /* thin dark lid rims */
         if (Math.abs(x) > .006 && Math.abs(x) < .021 && y < -.013 && y > -.026 && z < -.044) { const r = Math.round((y + .0165) / -.0023), cc = Math.round((Math.abs(x) - .0105) / .0032); if (r >= 0 && r < 4 && cc >= 0 && cc < 3 && Math.hypot(Math.abs(x) - (.0105 + cc * .0032 + r * .0008), y + .0165 + r * .0023) < .0009) c = mul111(c, .72); } /* whisker roots */
         if (y < -.024 && z < -.03) c = mix111(c, C.white ? C.belly : mix111(C.belly, [1, 1, 1], .3), .5); /* pale chin */ }
       else if (tg === 6) { const [x, y, z] = lp, inner = z < earBowl130(x, y) - .0004 && ln[2] < .2; if (inner) { const fh = noise111(x * 900, y * 300, 1); c = mix111([.86, .62, .6], mix111(C.belly, [1, 1, 1], .2), Math.max(0, Math.min(1, (1 - y / .03) * .8 * fh + .15))); kind = 2; } else c = mix111(C.base, C.stripe, .3 * C.k); }
@@ -365,7 +364,7 @@ vR=aPos;vW=wp.xyz;gl_Position=uVP*wp;vN=wn;vV=uCam-wp.xyz;vD=length(vV);vC=aCol;
     fs = fs.replace('void main(){', 'void main(){if(vSh>0.){if(vF.z>.5)discard;vec3 sg=vR*vec3(720.,760.,700.);vec3 sc=floor(sg);float sr=h21(sc.xy+vec2(17.,3.)+sc.z*vec2(.618,1.732));vec3 sf=fract(sg)-.5;if(sr<vSh*.9||dot(sf,sf)>(1.1-vSh)*(1.1-vSh)*.3)discard;}');
     fs = fs.replace('float ink=smoothstep(.24,.07,facing)*uInk', 'float ink=smoothstep(.24,.07,facing)*uInk*(1.-step(.001,vSh))');
     fs = fs.replace('float stroke=fur*near*', 'float stroke=.3*fur*near*');
-    fs = fs.replace('vec3 alb=vC*uColor.rgb*grain', 'vec3 alb=vC*uColor.rgb*(vSh>0.?.8+.3*vSh:.84)*grain');
+    fs = fs.replace('vec3 alb=vC*uColor.rgb*grain', 'vec3 alb=vC*uColor.rgb*(vSh>0.?.94+.14*vSh:.92)*grain');
     if (fs.indexOf('step(.001,vSh)') < 0 || fs.indexOf('vSh>0.?') < 0 || fs.indexOf('if(vSh>0.){') < 0) throw new Error('fur shader text changed');
     const pr = mkProg(vs, fs); pr.locB = gl.getUniformLocation(pr.p, 'uB[0]') || gl.getUniformLocation(pr.p, 'uB'); CB130.prog = pr;
   } catch (err) { CB130.err = 'shader: ' + (err && err.message); CB130.prog = false; }
