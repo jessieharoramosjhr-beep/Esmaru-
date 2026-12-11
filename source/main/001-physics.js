@@ -865,7 +865,7 @@ function renderBag(){
 
 /* ===================== SAVE / LOAD ===================== */
 function worldSnapshot63(){const flat=[];for(const[i,b]of edits){flat.push(i,b)}
-    return {v:5,ws:SX,tv:HH_TV,drops:worldDrops.map(q=>({...q})),nextDropId,town:townSave(),seed:SEED,mode,tod,dayCount,frozen:timeFrozen,saplings:treeSaplings.map(s=>({...s})),ptrees:treePlantedSave(),P:{x:P.x,y:P.y,z:P.z,yaw:P.yaw,pitch:P.pitch,hp:P.hp,hunger:P.hunger,thirst:P.thirst,stam:P.stam,flying:P.flying},inv,hotbar,sel,G,goalDone,agg:tribe.agg,spawnPt,edits:flat,terrain:Array.from(terrainOverrides).flat()};
+    return {v:5,ws:SX,wy:SY,tv:HH_TV,drops:worldDrops.map(q=>({...q})),nextDropId,town:townSave(),seed:SEED,mode,tod,dayCount,frozen:timeFrozen,saplings:treeSaplings.map(s=>({...s})),ptrees:treePlantedSave(),P:{x:P.x,y:P.y,z:P.z,yaw:P.yaw,pitch:P.pitch,hp:P.hp,hunger:P.hunger,thirst:P.thirst,stam:P.stam,flying:P.flying},inv,hotbar,sel,G,goalDone,agg:tribe.agg,spawnPt,edits:flat,terrain:Array.from(terrainOverrides).flat()};
 }
 function saveGame(msg){if(!running||demo94IsSandbox())return;
   try{if(writeSave(JSON.stringify(worldSnapshot63()))===false)throw new Error('Storage full');if(msg)toast('save','Game saved on this device',1800)}

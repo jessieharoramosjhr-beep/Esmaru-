@@ -19,6 +19,7 @@ module.exports = (async () => {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, serviceWorkers: 'block', ...(process.env.TOUCH ? { hasTouch: true, isMobile: true } : {}), deviceScaleFactor: process.env.HIRES || ((process.env.POSE || process.env.START_ONLY) && !process.env.PAD) ? 2 : 1 });
   await ctx.addInitScript(() => { window.__HH_TEST = 1; });
   if (process.env.LS) await ctx.addInitScript(o => { for (const [k, v] of Object.entries(JSON.parse(o))) localStorage.setItem(k, v); }, process.env.LS);   /* LS='{"hh_ws":"320"}': settings before the game loads */
+  if (process.env.LSONCE) await ctx.addInitScript(o => { if (sessionStorage.getItem('__lsonce')) return; sessionStorage.setItem('__lsonce', '1'); for (const [k, v] of Object.entries(JSON.parse(o))) localStorage.setItem(k, v); }, process.env.LSONCE);   /* LSONCE: the same, on the first load only (survives the game's own reloads) */
   if (process.env.SEED) await ctx.addInitScript(s => { window.__seed = +s; }, process.env.SEED);   /* a fixed island, for repeatable checks */
   /* PAD=1: a virtual standard gamepad the game reads like a real one; tests press it with window.__padPress(button, ms) */
   if (process.env.PAD) await ctx.addInitScript(() => {
@@ -36,6 +37,7 @@ module.exports = (async () => {
   page.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !document.getElementById('boot110') && /First Light/.test(document.body.innerText), null, { timeout: 120000 });
+  if (process.env.BARE) { await page.waitForTimeout(3000); return { page, browser, server, errors }; }   /* BARE: stop at the title menu, touching nothing */
   const pick = m => [...document.querySelectorAll('#screen button')].find(b => b.textContent.replace(/\s+/g, ' ').includes(m));
   for (let i = 0; i < 60; i++) { if (await page.evaluate(`!!(${pick})(${JSON.stringify(MODE)})`)) break; await page.waitForTimeout(250); }
   await page.evaluate(`setTimeout(() => (${pick})(${JSON.stringify(MODE)}).click(), 50)`);

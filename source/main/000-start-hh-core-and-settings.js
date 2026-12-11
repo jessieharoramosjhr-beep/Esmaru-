@@ -5,7 +5,7 @@
    the device. Reload the link for a fresh island; open the game without it to get your saves back. */
 const ISLAND_TEST=(()=>{try{const m=/[?&]island=(\d+)x(\d+)/.exec(location.search);if(!m)return null;const ws=+m[1],wy=+m[2];
  if(![256,320,384].includes(ws)||![48,64,80].includes(wy))return null;
- const P=Storage.prototype,ls=window.localStorage,g=P.getItem,st=P.setItem,rm=P.removeItem,keep=/^(hh_settings|hh_controller71|hh_padguide|hh_hints34)$/,mem=new Map([['hh_ws',String(ws)],['hh_wy',String(wy)],['hh_new_ws',String(ws)]]);
+ const P=Storage.prototype,ls=window.localStorage,g=P.getItem,st=P.setItem,rm=P.removeItem,keep=/^(hh_settings|hh_controller71|hh_padguide|hh_hints34)$/,mem=new Map([['hh_ws',String(ws)],['hh_wy',String(wy)],['hh_new_ws',String(ws)],['hh_new_wy',String(wy)]]);
  P.getItem=function(k){if(this!==ls)return g.call(this,k);k=String(k);if(mem.has(k))return mem.get(k);return keep.test(k)?g.call(this,k):null};
  P.setItem=function(k,v){if(this!==ls)return st.call(this,k,v);mem.set(String(k),String(v))};
  P.removeItem=function(k){if(this!==ls)return rm.call(this,k);mem.set(String(k),null)};
@@ -224,7 +224,7 @@ try{Object.assign(S,JSON.parse(localStorage.getItem('hh_settings')||'{}'))}catch
 function saveSettings(){try{localStorage.setItem('hh_settings',JSON.stringify(S))}catch(e){}}
 
 /* ===================== WORLD CONSTANTS ===================== */
-const HH_WS=(()=>{try{const w=+localStorage.getItem('hh_ws');return [128,320,384].includes(w)?w:256}catch(_){return 256}})(),HH_WY=(()=>{try{const y=+localStorage.getItem('hh_wy');return [64,80].includes(y)?y:48}catch(_){return 48}})(),HH_NEW_WS=(()=>{try{const w=+localStorage.getItem('hh_new_ws');return [320,384].includes(w)?w:256}catch(_){return 256}})()/* the size a new game is made at; 256 until the bigger island ships (test switch hh_new_ws) */,HSC=.85,PSC=.9;const SX=HH_WS,SZ=HH_WS,SY=HH_WY,SEA=17,CH=16,NCX=SX/CH,NCZ=SZ/CH;
+const HH_WS=(()=>{try{const w=+localStorage.getItem('hh_ws');return [128,320,384].includes(w)?w:256}catch(_){return 256}})(),HH_WY=(()=>{try{const y=+localStorage.getItem('hh_wy');return [64,80].includes(y)?y:48}catch(_){return 48}})(),HH_NEW_WS=(()=>{try{const w=+localStorage.getItem('hh_new_ws');return [256,384].includes(w)?w:320}catch(_){return 320}})(),HH_NEW_WY=(()=>{try{const y=+localStorage.getItem('hh_new_wy');return [48,64].includes(y)?y:80}catch(_){return 80}})()/* 1.13: a new game is made 320 m wide and 80 m tall (the island test link can ask for another size); saves keep theirs */,HSC=.85,PSC=.9;const SX=HH_WS,SZ=HH_WS,SY=HH_WY,SEA=17,CH=16,NCX=SX/CH,NCZ=SZ/CH;
 const world=new Uint8Array(SX*SY*SZ);
 const treeCanopies=[];
 const treeSaplings=[];
