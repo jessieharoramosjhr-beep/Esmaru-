@@ -10,6 +10,7 @@
 - **No sea fog in the visions.** The vision read its sky with the island's sea-fog weather off, but drew its ground and everything else with the fog's bank, mist and shadow still set for today's sun. The fog is now off for everything drawn in a vision.
 - **No underwater light over 2026.** A sea cave is walked into through the shallows and the river cave from its pool. When a vision opened with you standing in the water, the underwater effects (moving caustic light, tint) were drawn over the vision, and the hills of 2026 had the sea's caustics playing over them. A vision is now drawn as if you were on dry land.
 - A person's face photo was bound on the same texture unit as one of the island ground's maps, so ground drawn after a person could read the face as its map. Face photos now have their own unit.
+- Checked on a new sandbox world (seed 777, 320 m island): the 2026 vision at all five caves from eye level and from above, with no errors (31 hillside houses, all on dry ground; 1,138 m of street left unbuilt where the ground does not allow it). Walked into the river cave with a controller from 16 m out, through the pool, and the vision opened. All five modes start.
 - Known: from some side angles a thin sliver of sky still shows beside the river cave's rock hood. It comes from the same sea-cave rock mesh as the flat facets at the other cave mouths, which are still to be fixed.
 
 # 1.13.2 — The village by the river
