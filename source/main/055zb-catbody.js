@@ -238,7 +238,7 @@ function* build130(long, G) {
   { const n = mb.P.length / 3, BI = new Uint8Array(n * 4), BW = new Float32Array(n * 4), tag = new Uint8Array(n), AL = new Float32Array(n), AR = new Float32Array(n), U = new Float32Array(n), FL = new Float32Array(n);
     for (let v = 0; v < n; v++) {
       const p = [mb.P[v * 3], mb.P[v * 3 + 1], mb.P[v * 3 + 2]], c = [];
-      for (const [b, a, e] of seg) { const sd = legSide(b); if (sd && p[0] * sd < -.012) continue; const [d, t] = dseg(p, a, e); c.push([b, d, t]); }
+      for (const [b, a, e] of seg) { const sd = legSide(b); if (sd && p[0] * sd < -.012) continue; let [d, t] = dseg(p, a, e); if ((b === 4 || b === 7 || b === 10 || b === 14) && t < .4) d = d * (1.9 - t * 2) + .008 * (1 - t / .4); /* the tops of the legs are inside the body: let the trunk carry its own fur */ c.push([b, d, t]); }
       c.sort((x, y) => x[1] - y[1]); const k4 = c.slice(0, 4); let ws = 0; const w = k4.map(q => { const x = 1 / Math.pow(q[1] + .007, 4); ws += x; return x; });
       for (let q = 0; q < 4; q++) { BI[v * 4 + q] = k4[q] ? k4[q][0] : 0; BW[v * 4 + q] = k4[q] ? w[q] / ws : 0; }
       /* the loose belly skin follows the pouch bone */
