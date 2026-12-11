@@ -306,7 +306,7 @@ function* build130(long, G) {
 
 /* ---------- colour for one coat ---------- */
 function paint130(G, C) {
-  const out = [], cBody = catCol111(C, 'body'), cNeck = catCol111(C, 'neck'), cLeg = catCol111(C, 'leg'), cPaw = catCol111(C, 'paw'), cTail = catCol111(C, 'tail'), cHead = catCol111(C, 'head');
+  const out = [], groups = [[], [], []], cBody = catCol111(C, 'body'), cNeck = catCol111(C, 'neck'), cLeg = catCol111(C, 'leg'), cPaw = catCol111(C, 'paw'), cTail = catCol111(C, 'tail'), cHead = catCol111(C, 'head');
   for (const p of G.parts) {
     const n = p.P.length / 3, A = new Float32Array(n * 21);
     for (let v = 0; v < n; v++) {
@@ -331,10 +331,18 @@ function paint130(G, C) {
       A[o + 6] = c[0]; A[o + 7] = c[1]; A[o + 8] = c[2]; A[o + 9] = p.AL[v]; A[o + 10] = p.AR[v]; A[o + 11] = kind;
       for (let q = 0; q < 4; q++) { A[o + 12 + q] = p.BI[v * 4 + q]; A[o + 16 + q] = p.BW[v * 4 + q]; } A[o + 20] = p.FL[v];
     }
-    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, A, gl.STATIC_DRAW);
-    const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(p.I), gl.STATIC_DRAW);
-    out.push({ b, ib, n: p.I.length, shell: p.shell, name: p.name });
+    groups[p.name === 'body' ? 0 : p.shell ? 1 : 2].push([A, p.I]);
   }
+  /* three buffers: the body, the head with its ears (both with fur shells), and the eyes, lids, whiskers and ear hairs */
+  groups.forEach((g, gi) => {
+    let nv = 0, ni = 0; for (const [A, I] of g) { nv += A.length / 21; ni += I.length; }
+    const AA = new Float32Array(nv * 21), II = new Uint16Array(ni); let ov = 0, oi = 0;
+    for (const [A, I] of g) { AA.set(A, ov * 21); for (let q = 0; q < I.length; q++) II[oi + q] = I[q] + ov; ov += A.length / 21; oi += I.length; }
+    if (nv > 65535) throw new Error('cat mesh too big: ' + nv);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, AA, gl.STATIC_DRAW);
+    const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, II, gl.STATIC_DRAW);
+    out.push({ b, ib, n: ni, shell: gi < 2 });
+  });
   return out;
 }
 
