@@ -58,7 +58,7 @@ const LOOKS1125 = {
     if (v.native63) return 'keilan';
     try { const R = typeof p118Of === 'function' ? p118Of(e) : v.p118; const p = R && (R.people || R.origin); if (p && L[p] && L[p].mainland) return p; if (R && R.born === 'keilan') return null; } catch (_) {}
     try { const S = typeof society72 === 'function' ? society72() : null, r = S && v.dna && S.enslaved && S.enslaved[v.dna.uid]; if (r && r.origin) { const o = String(r.origin);
-        if (/Senegambia/.test(o)) return 'senegambia'; if (/Granada/.test(o)) return 'granada'; if (/Gran Canaria|Tenerife|Ash Vale/.test(o)) return 'canarian';
+        if (/Senegambia/.test(o)) return 'senegambia'; if (/Granada/.test(o)) return 'granada'; if (/Gran Canaria|Tenerife|Valle de la Ceniza/.test(o)) return 'canarian';
         for (const k in (typeof PEOPLES118 !== 'undefined' ? PEOPLES118 : {})) if (PEOPLES118[k].land === o) return k; } } catch (_) {}
     if (v.nc3 && v.nc3.nat === 'en') return 'english'; if (v.nc3 && v.nc3.nat === 'fr') return 'french';
     const n = String(v.name || ''); if (/^Battista\b/.test(n)) return 'genoese'; if (/^Arkaitz\b/.test(n)) return 'basque'; if (/^Samuel\b/.test(n)) return 'sephardic';

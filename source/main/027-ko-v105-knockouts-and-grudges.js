@@ -639,7 +639,7 @@ function darkCineTick108(dt) {
   DARK108.waitT = (DARK108.waitT || 0) + dt;
   if (cine84Ok()) {
     DARK108.cine = false; DARK108.flared = false;
-    DARK108.faceLens = null; const ok = cine84Play('dark108-cross', darkCrossShots108(), { title: 'The Dark Path', subtitle: 'Ash Vale', titleAt: 9.2, titleDur: 3.6, onEnd: () => darkBurn108() });
+    DARK108.faceLens = null; const ok = cine84Play('dark108-cross', darkCrossShots108(), { title: 'The Dark Path', subtitle: 'Valle de la Ceniza', titleAt: 9.2, titleDur: 3.6, onEnd: () => darkBurn108() });
     if (ok && DARK108.faceLens != null && CINE84.saved) CINE84.saved.yaw = DARK108.faceLens;
     if (!ok) darkBurn108();
   } else if (DARK108.waitT > 20) { DARK108.cine = false; darkBurn108(); } /* a fight that will not end: skip the film, never the notebook */
@@ -650,8 +650,8 @@ function darkBurn108() {
   const d = CAMP70.dark; if (!d || d.burned) return; d.burned = true;
   let el = $('#burn108'); if (!el) { el = document.createElement('div'); el.id = 'burn108'; document.body.appendChild(el); }
   const old = ['Mend Willa’s latch before the first night', 'Stand Ivo’s test', 'Join supper', 'Read the count', 'Answer Fray'];
-  el.innerHTML = '<div class="pg old"><small>First Light · Ash Vale</small>' + old.map(t => '<p>' + htmlText67(t || '') + '</p>').join('') + '<i class="fire"></i></div>' +
-    '<div class="pg new"><small>The Dark Path · Ash Vale</small>' + DARK_LIST108.map(([, t], i) => '<p style="animation-delay:' + (4.2 + i * .45).toFixed(2) + 's">' + htmlText67(t) + '</p>').join('') + '</div>';
+  el.innerHTML = '<div class="pg old"><small>First Light · Valle de la Ceniza</small>' + old.map(t => '<p>' + htmlText67(t || '') + '</p>').join('') + '<i class="fire"></i></div>' +
+    '<div class="pg new"><small>The Dark Path · Valle de la Ceniza</small>' + DARK_LIST108.map(([, t], i) => '<p style="animation-delay:' + (4.2 + i * .45).toFixed(2) + 's">' + htmlText67(t) + '</p>').join('') + '</div>';
   el.className = 'on'; clearTimeout(DARK108.burnTo); DARK108.burnTo = setTimeout(() => { el.className = ''; }, 11500);
   try { SFX.bell && SFX.bell(P.x, P.y + 3, P.z, 3); } catch (_) {}
   darkEmit108('notebook', { list: DARK_LIST108.map(r => r[0]) });
@@ -668,7 +668,7 @@ function darkState108(id) {
 function darkNext108() {
   /* v115 claudeB: the Dark Path's first goal is the Originals */ const g115 = typeof st115DarkGoal === 'function' ? st115DarkGoal() : null; if (g115) return g115;
   const d = CAMP70.dark, L = d.list || {};
-  if (!L.house) return { title: 'Take a house', step: 'Pick any home in Ash Vale. Walk up to its door and choose “Take this house”.' };
+  if (!L.house) return { title: 'Take a house', step: 'Pick any home in Valle de la Ceniza. Walk up to its door and choose “Take this house”.' };
   const h = darkHouse108(L.house.s);
   return { title: 'Hold the vale', step: 'The hearths are raised against you. Keep ' + (h ? h.name.replace(/^The /, 'the ') : 'your house') + ' through the night; sleep there to save.' };
 }
@@ -676,7 +676,7 @@ function openDark108() {
   const d = CAMP70.dark, n = darkNext108(), L = d.list || {}, h = L.house ? darkHouse108(L.house.s) : null;
   const rows = DARK_LIST108.map(([id, t, why]) => { const s = darkState108(id);
     return '<div class="dl108 ' + (s === 'done' ? 'done' : s === 'later' ? 'later' : '') + '"><b>' + htmlText67(t) + '</b><span>' + htmlText67(s === 'done' ? 'done' : s === 'later' ? 'not in this build' : s === 'now' ? 'now' : s) + '</span><p>' + htmlText67(why) + '</p></div>'; }).join('');
-  panel70('The Dark Path · Ash Vale',
+  panel70('The Dark Path · Valle de la Ceniza',
     /* [MERGE v112 · sol] direct Dark Path starts have no victim: no "null is dead" line (A-1) */
     (d.victim ? '<div class="ash108"><s>First Light</s> · burned on day ' + d.day + '</div>' +
     '<p>' + htmlText67(d.victim + ' is dead and ' + (d.by ? d.by.split(' ')[0] + ' raised the hearths' : 'the hearths were raised') + '. There is no turning back inside the story; only your saves remember the guest you were.') + '</p>'
@@ -692,7 +692,7 @@ HH.on('openCampaign70:gate', function () { if (dark108On()) { openDark108(); ret
 /* the objective card, the goal chip and the gold marker follow the new list (called from objectiveTick837, renderGoals and stepTarget837) */
 function darkObjective108(el) {
   if (!dark108On()) return false; const n = darkNext108(), key = 'dark|' + n.title + '|' + n.step;
-  if (el.dataset.k !== key) { el.dataset.k = key; el.querySelector('small').textContent = 'The Dark Path · Ash Vale'; el.querySelector('b').textContent = n.title; el.querySelector('p').textContent = n.step; }
+  if (el.dataset.k !== key) { el.dataset.k = key; el.querySelector('small').textContent = 'The Dark Path · Valle de la Ceniza'; el.querySelector('b').textContent = n.title; el.querySelector('p').textContent = n.step; }
   el.classList.add('dark108'); return true;
 }
 function darkChip108() { return 'The Dark Path · ' + darkNext108().title.toLowerCase(); }

@@ -1,7 +1,7 @@
 /* ===================== RIG 97.0 END ===================== */
 
 /* ===================== MANNERISMS 98.0 BEGIN =====================
-   Group body language for Ash Vale originals (e.v.native63 / original
+   Group body language for Valle de la Ceniza originals (e.v.native63 / original
    roots) versus settlers (charter-folk and later newcomers), plus
    deterministic personal quirks. Grounded in the island's fiction:
    hearth watchfulness, Keilan reserve, and the landing's louder

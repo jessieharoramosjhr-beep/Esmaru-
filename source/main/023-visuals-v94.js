@@ -1,7 +1,7 @@
 /* ===================== [VISUALS v94] BEGIN · THE LIVING MAIN MENU =====================
    Visuals agent (Claude), 8 November 2026. Additive wrap of titleScreen; the existing buttons (and every
    click handler other blocks attached to them) are kept and only moved and restyled.
-   Background: Ash Vale painted live in the drawn style. Clouds drift, birds cross, a goat and a hare cross
+   Background: Valle de la Ceniza painted live in the drawn style. Clouds drift, birds cross, a goat and a hare cross
    the path, the fire burns and smokes, banners, grass and flowers move in the wind, and the light runs a slow
    loop through day, golden hour, dusk, a moonlit night with lit doors and fireflies, and dawn (about 2 minutes).
    Layout follows the owner's concept art: serif title with the three-peak emblem top left, icon buttons on the
@@ -61,8 +61,8 @@ function menu94Build() {
   const take = (sel, icon, title, sub) => { const b = p.querySelector(sel); if (!b) return null; const tip = b.querySelector('small') ? b.querySelector('small').textContent : ''; b.dataset.desc94 = tip;
     if (title) b.innerHTML = ICON94[icon] + `<span>${title}${sub ? `<small>${sub}</small>` : ''}</span>`; col.appendChild(b); return b; };
   const cont = p.querySelector('[data-a=continue]'); if (cont) { const nm = cont.childNodes[0] && cont.childNodes[0].textContent ? cont.childNodes[0].textContent.replace(/^Continue:\s*/, '') : ''; take('[data-a=continue]', 'cont', 'Continue', htmlText67(nm)); }
-  const camp = take('#newCampaign70', 'campaign', 'Ash Vale', 'First Light'); if (camp) { camp.dataset.desc94 = 'First Light — Castile, after 1449. You leave as steward with a stolen charter. Fourteen people already live in Ash Vale. Seven shipmates sail with you.'; camp.classList.add('pri'); if (cont) cont.classList.remove('pri'); }
-  const dark112 = take('#newDarkPath112', 'campaign', 'Ash Vale', 'Dark Path'); if (dark112) dark112.dataset.desc94 = 'Dark Path — the same island, the same people. You see easy land and you mean to take it: settlers, soldiers and the power to rule.';
+  const camp = take('#newCampaign70', 'campaign', 'Valle de la Ceniza', 'First Light'); if (camp) { camp.dataset.desc94 = 'First Light — Castile, after 1449. You leave as steward with a stolen charter. Fourteen people already live in Valle de la Ceniza. Seven shipmates sail with you.'; camp.classList.add('pri'); if (cont) cont.classList.remove('pri'); }
+  const dark112 = take('#newDarkPath112', 'campaign', 'Valle de la Ceniza', 'Dark Path'); if (dark112) dark112.dataset.desc94 = 'Dark Path — the same island, the same people. You see easy land and you mean to take it: settlers, soldiers and the power to rule.';
   if (cont) cont.classList.add('pri');
   take('[data-a=worlds]', 'worlds', 'Your Worlds');
   take('[data-a=new-creative]', 'creative', 'Creative Mode', 'Build freely');
@@ -79,7 +79,7 @@ function menu94Build() {
 { const old = hideScreen; hideScreen = function () { try { if (!(typeof DEMO94 !== 'undefined' && DEMO94.on && !DEMO94.live)) menuChrome94(false); } catch (_) {} return old.apply(this, arguments); }; }
 {  HH.on("startGame:before",function(){ try { if (!(typeof DEMO94 !== 'undefined' && DEMO94.on && !DEMO94.live)) menuChrome94(false); } catch (_) {} },{id:"startGame@v101:31004",owner:"lead",order:-31004,stage:"startGame#57",direct:null}); }
 if (!running && inMenu && scr && scr.querySelector('.panel [data-a=new-creative], .panel #newCampaign70') && S.menu94 !== false) { try { menu94Build(); menuChrome94(true); } catch (e) { logErr?.(e && e.message, 'menu94boot'); } }
-/* The title films a creative Ash Vale sandbox. The normal start pipeline replaces its
+/* The title films a creative Valle de la Ceniza sandbox. The normal start pipeline replaces its
    world in place; camera and storage guards retire before real slot actions. */
 /* ===================== [SHELL v105] BEGIN · codex ===================== */
 const DEMO94 = { on: false, live: false, boot: false, starting: false, realStart: false, snap: null, seed: 93093, wait: 0 };

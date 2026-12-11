@@ -141,7 +141,7 @@ const MP1199_OBJ = { k: null, t: 0, quiet: false };
    size dial; time can be skipped by days or years; you can possess anyone; census, family trees, maps and a chronicle show what
    your choices did; groups that share a town court, marry and mix by themselves (canon consent rules), and new communities form;
    the town can grow by itself in the style you built. Reached by the Creator's wheel (hold the touchpad, or C on a keyboard) and
-   the Creative page in the pause menu. Starts from a scenario: classic sandbox, First Light's Ash Vale, the conquest, the heir's time.
+   the Creative page in the pause menu. Starts from a scenario: classic sandbox, First Light's Valle de la Ceniza, the conquest, the heir's time.
    Every piece of the live score has a way to be heard: spawned people carry the exact identity HearthSharedMusic reads.
    Save: extSave d.cmx120. Debug: window.CMX120. */
 const CMX = { v: 1, hits: {}, log: [], spawners: {}, mix: null, law: null, sw: null, grow: null, goals: {}, story: false, dial: 2, hourKey: -1, day: -1, comm: {}, couples: 0, born: 0, seen: {}, music: {} };
@@ -863,7 +863,7 @@ function cmxDarkPanel() {
     '<h3>The Pale (Dark Path: much more hostile)</h3><div class="row">' + [1, 2, 3].map(d => cx(CMX_DIAL[d], () => { CMX.dial = d; cmxSw().pale = true; cmxDarkPanel(); }, CMX.dial === d && cmxSw().pale)) .join('') + cx('Off', () => { cmxSw().pale = false; cmxDarkPanel(); }, !cmxSw().pale) + '</div>' +
     '<h3>The Dark Path’s law on the Originals</h3><div class="row">' + [['criminal', 'Criminals: hunted'], ['subjects', 'Subjects of the Crown'], ['pardoned', 'Pardoned']].map(([k, n]) => cx(n, () => { try { darkRule109().originals = k; } catch (_) { CMX.darkRule = k; } cmxLog('law', 'The Originals are ' + n.toLowerCase() + ' now.'); cmxDarkPanel(); }, (() => { try { return darkRule109().originals === k; } catch (_) { return CMX.darkRule === k; } })())).join('') + '</div>', cmxBack);
 }
-function cmxCrossOver() { try { saveGame(false); } catch (_) {} const C = city112(); if (!C) { toast('cmx', 'This world has no story running (Sandbox). Start Creative in Ash Vale in First Light to cross over.', 4200); return; }
+function cmxCrossOver() { try { saveGame(false); } catch (_) {} const C = city112(); if (!C) { toast('cmx', 'This world has no story running (Sandbox). Start Creative in Valle de la Ceniza in First Light to cross over.', 4200); return; }
   try { C.unlock('story', 'unlock:cmx:' + dayCount + ':' + Math.random(), dayCount, {}); } catch (_) {} closePanel(); let ok = false; try { ok = commitChosen112(); } catch (err) { cmxErr('cross', err); }
   cmxLog('dark', ok ? 'You cross over. There is no going back from this.' : 'The crossing did not take.'); }
 /* spawned captives and hostages, in the Dark Path */

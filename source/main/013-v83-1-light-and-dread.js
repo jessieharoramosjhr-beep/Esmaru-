@@ -383,9 +383,9 @@ function lookReport831() { return { setting: S.look831, n: +LOOK831.n.toFixed(3)
 
 /* ---------- fixes found during the v83.1 pass (not lighting) ----------
    First Light opened with two sandbox toasts that contradict the campaign: "You rowed across from the
-   mainland to escape the king. Open your supply crate..." and "Ash Vale was their village before the
+   mainland to escape the king. Open your supply crate..." and "Valle de la Ceniza was their village before the
    sickness. Gather wood and stone to make it yours." (or, on Continue, "The old homes remember the people
-   who lived here"). In First Light fifteen people still live in Ash Vale and you arrived on a Castilian
+   who lived here"). In First Light fifteen people still live in Valle de la Ceniza and you arrived on a Castilian
    ship with a stolen charter. The sandbox keeps both toasts. */
 /* Also at First Light landfall the city builder announced "Milestone: Village! New buildings are available"
    and "1 of your services moved into proper buildings" before the player had built anything: the islanders'
@@ -931,7 +931,7 @@ function objectiveTick837() {
   const titles = /* v105 bea: chapter titles, one copy */ new Proxy({}, { get: (o, k) => beaLabel105('chapter.' + String(k)) });
   const key = s + '|' + nextStep70(s);
   if (el.dataset.k === key) return; el.dataset.k = key;
-  el.querySelector('small').textContent = 'First Light · Ash Vale';
+  el.querySelector('small').textContent = 'First Light · Valle de la Ceniza';
   el.querySelector('b').textContent = titles[s] || '';
   el.querySelector('p').textContent = nextStep70(s);
 }

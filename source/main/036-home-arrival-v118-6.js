@@ -529,7 +529,7 @@
   function yearsCard1187(heir, years, buried) {
     try { let el = document.getElementById('years1187'); if (!el) { el = document.createElement('div'); el.id = 'years1187'; document.body.appendChild(el); }
       const n = (() => { try { return city112().population().count; } catch (_) { return villagers().filter(e => !e.dead).length; } })();
-      el.innerHTML = '<div><small>The Dark Path · Ash Vale</small><h2>' + H1187(years ? (NUM1187[years] || String(years)) + (years === 1 ? ' year later' : ' years later') : 'After') + '</h2><p>' + H1187(heir.v.name + ' is grown. ' + n + ' people live in the vale now' + (P1187.landed ? ', ' + P1187.landed + (P1187.landed === 1 ? ' ship' : ' ships') + ' came in the years between' : '') + '.' + (buried.length ? ' ' + buried.join(', ') + ' lie in the ground by the dragon tree.' : '') + ((P1187.fates || []).length ? ' ' + P1187.fates.join(' ') : '')) + '</p></div>';
+      el.innerHTML = '<div><small>The Dark Path · Valle de la Ceniza</small><h2>' + H1187(years ? (NUM1187[years] || String(years)) + (years === 1 ? ' year later' : ' years later') : 'After') + '</h2><p>' + H1187(heir.v.name + ' is grown. ' + n + ' people live in the vale now' + (P1187.landed ? ', ' + P1187.landed + (P1187.landed === 1 ? ' ship' : ' ships') + ' came in the years between' : '') + '.' + (buried.length ? ' ' + buried.join(', ') + ' lie in the ground by the dragon tree.' : '') + ((P1187.fates || []).length ? ' ' + P1187.fates.join(' ') : '')) + '</p></div>';
       el.className = 'on'; clearTimeout(P1187.yearsT); P1187.yearsT = setTimeout(() => { el.className = ''; }, 9000);
     } catch (_) {}
   }
@@ -587,7 +587,7 @@
      Development tools (Cheats, storyboards, Cinema mode) are folded into a closed "Development" section, shown only with
      ?dev or ?qa in the address or localStorage hh_dev = 1. */
   const PG1187 = [
-    ['people', 'Your people', b => /^(fam118Btn)$/.test(b.id) || /^(Family book|Ash Vale · people and laws|Drum speech)/.test(t1187(b))],
+    ['people', 'Your people', b => /^(fam118Btn)$/.test(b.id) || /^(Family book|Valle de la Ceniza · people and laws|Drum speech)/.test(t1187(b))],
     ['things', 'Your house and things', b => /^(hhstatus|hhbag|hhtown)$/.test(b.dataset.a || '')],
     ['island', 'The island', b => /^(hhguide)$/.test(b.dataset.a || '') || /^(chapterOpen70|medicalOpen71|watch84|act110notes|lorejournal63)$/.test(b.id) || /^(Cleanliness|Your island notebook|Watch the island|Activity notes|Cinema mode)/.test(t1187(b))], /* lead 119.2: Cinema mode is the player's director mode; it was folded into the dev-only section, so players could not find it */
     ['comfort', 'Comfort and safety', b => /^(quiet)$/.test(b.dataset.a || '') || /^(disp118Pause|cbdiff104|findWay63|afair62)$/.test(b.id) || /^(Adjust screen|Calm break|Fighting ·|Find a way out)/.test(t1187(b))],
@@ -598,7 +598,7 @@
   const devOn1187 = () => { try { return /[?&](dev|qa)\b/.test(location.search) || localStorage.getItem('hh_dev') === '1'; } catch (_) { return false; } };
   function modeLine1187() {
     try { if (dark1187()) { const g = FAM.gen >= 2 ? ' · ' + FAM.me + ', gen ' + FAM.gen : ''; return 'The Dark Path · Day ' + dayCount + g; }
-      if (campaignOn70()) return 'First Light · Ash Vale · Day ' + dayCount; } catch (_) {}
+      if (campaignOn70()) return 'First Light · Valle de la Ceniza · Day ' + dayCount; } catch (_) {}
     return ({ creative: 'Creative', calm: 'Calm survival', survival: 'Survival' }[mode] || 'Esmaru: Those Who Come Home') + ' · Day ' + dayCount;
   }
   function pauseLayout1187() {
@@ -638,14 +638,14 @@
     document.head.appendChild(st); })();
 
   /* ---------- 33. the title menu ----------
-     Review notes: the two stories both read "Ash Vale" in large type, so the choice that matters (which story) was the small line;
+     Review notes: the two stories both read "Valle de la Ceniza" in large type, so the choice that matters (which story) was the small line;
      the sandbox modes had the same weight as the stories; the descriptions used spaced dashes and in landscape on a phone the
      description ran into the "How to play" link; "Update to the latest files" is a developer tool; and the menu filmed the vale
      at noon, bright and cheerful, the opposite of the game. Now: the story names lead ("First Light", "The Dark Path"), the
      sandbox modes sit under their own heading at a smaller size, the copy is rewritten, the update link only shows with ?dev,
      and the menu world is filmed at dusk. */
   const DESC1187 = {
-    newCampaign70: 'Castile, after 1449. You come ashore as a steward with a stolen charter. Fourteen people already live in Ash Vale, and seven shipmates came with you.',
+    newCampaign70: 'Castile, after 1449. You come ashore as a steward with a stolen charter. Fourteen people already live in Valle de la Ceniza, and seven shipmates came with you.',
     newDarkPath112: 'The same island and the same fourteen people. From the ship it looked like easy land, and you mean to take it.'
   };
   function title1187() {
@@ -658,8 +658,8 @@
           b.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); try { audioInit && audioInit(); } catch (_) {} curSlot = n; try { localStorage.setItem('hh_last', n); } catch (_) {} startGame(null, true); });
           col.prepend(b); for (const o of col.querySelectorAll('.btn.pri')) if (o !== b) o.classList.remove('pri'); } }
       const fl = document.getElementById('newCampaign70'), dp = document.getElementById('newDarkPath112');
-      if (fl) { const sp = fl.querySelector('span'); if (sp) sp.innerHTML = 'First Light<small>Ash Vale · a guest on the island</small>'; fl.dataset.desc94 = DESC1187.newCampaign70; }
-      if (dp) { const sp = dp.querySelector('span'); if (sp) sp.innerHTML = 'The Dark Path<small>Ash Vale · you came to take it</small>'; dp.dataset.desc94 = DESC1187.newDarkPath112; dp.classList.add('dark1187');
+      if (fl) { const sp = fl.querySelector('span'); if (sp) sp.innerHTML = 'First Light<small>Valle de la Ceniza · a guest on the island</small>'; fl.dataset.desc94 = DESC1187.newCampaign70; }
+      if (dp) { const sp = dp.querySelector('span'); if (sp) sp.innerHTML = 'The Dark Path<small>Valle de la Ceniza · you came to take it</small>'; dp.dataset.desc94 = DESC1187.newDarkPath112; dp.classList.add('dark1187');
         const ic = dp.querySelector('svg'); if (ic) ic.outerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.6 1.2 2.5 2 2.5-.5-2.5 0-5 1-7z"/><path d="M12 21v-3"/></svg>'; }
       const sand = ['[data-a=new-creative]'].map(q => col.querySelector(q)).filter(Boolean);
       if (sand.length) { const h = document.createElement('div'); h.className = 'sand1187'; h.innerHTML = '<small>Sandbox</small><div></div>'; sand[0].before(h); const box = h.querySelector('div'); for (const b of sand) { b.classList.add('sm1187'); box.appendChild(b); } }

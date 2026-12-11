@@ -74,7 +74,7 @@
   /* ---------- the record, set when the company is cast ---------- */
   function settle(e, w, isDark) {
     const s = S(); if (!s || !e || !e.v || !e.v.dna) return; const uid = e.v.dna.uid; if (s.enslaved[uid] && s.enslaved[uid].two1125) return;
-    s.enslaved[uid] = { imposed: w.imposed, origin: 'Ash Vale', language: 'Keilan', price: 0, bought: 0, owner: 'player', status: isDark ? 'held' : 'freed',
+    s.enslaved[uid] = { imposed: w.imposed, origin: 'Valle de la Ceniza', language: 'Keilan', price: 0, bought: 0, owner: 'player', status: isDark ? 'held' : 'freed',
       ownName: isDark ? false : 1, own115: w.own, two1125: w.key, ship: true, ...(isDark ? {} : { freed: 0, heldDays: 0, redeemed: true, horro1125: true }) };
     e.v.name = isDark ? w.imposed : w.own;
     try { storeTongue72(e, { first: 'keilan', keilan: 45, castilian: 20, shore: 0 }); } catch (_) {}

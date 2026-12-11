@@ -24,7 +24,7 @@
    ['dk','The founder’s daughter, of two hearths','Her other parent is Keilan, and chose the founder.'],
    ['sk','The founder’s son, of two hearths','His other parent is Keilan, and chose the founder.']]}];
  const PAST={title:'Which story came before?',opts:[
-  ['light','First Light','The founder came ashore, learned to be understood and asked before building. Settlers and Keilan share Ash Vale.'],
+  ['light','First Light','The founder came ashore, learned to be understood and asked before building. Settlers and Keilan share Valle de la Ceniza.'],
   ['dark','The Dark Path','Don Álvaro de Lerma took the island, and the Castilians hold it.']]};
  function panelBox(){const box=document.createElement('div');box.id='hr3start';box.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(10,8,6,.72);overflow:auto';return box;}
  function ask(box,head,Q,n,of,pickFn,back){box.innerHTML='<div class="panel" style="max-width:540px"><h2>The heir’s time</h2><p class="small">'+htmlText67(head)+(of?' '+n+' of '+of:'')+'</p><h3>'+htmlText67(Q.title)+'</h3><div id="hr3opts"></div><button class="btn" id="hr3back">Back</button></div>';
@@ -33,7 +33,7 @@
  const oldPanel=hr3StartPanel;
  hr3StartPanel=function(){const box=panelBox();document.body.appendChild(box);const self=this,args=arguments;
   const first=()=>ask(box,'Eighteen years on. The founder is dead of the coast fever, and their child is 18.',PAST,0,0,k=>{if(k==='dark'){box.remove();oldPanel.apply(self,args);return;}lightQ(0,{});},()=>box.remove());
-  const lightQ=(i,ans)=>{const Q=LIGHT_Q[i];ask(box,'First Light, eighteen years on. The founder made terms with the Keilan and built Ash Vale beside them.',Q,i+1,LIGHT_Q.length,k=>{ans[Q.id]=k;if(i+1<LIGHT_Q.length){lightQ(i+1,ans);return;}
+  const lightQ=(i,ans)=>{const Q=LIGHT_Q[i];ask(box,'First Light, eighteen years on. The founder made terms with the Keilan and built Valle de la Ceniza beside them.',Q,i+1,LIGHT_Q.length,k=>{ans[Q.id]=k;if(i+1<LIGHT_Q.length){lightQ(i+1,ans);return;}
     box.remove();const A=Object.assign({},ans,{past:'light'});HR3.start=A;try{localStorage.setItem('hr3start',JSON.stringify(A));}catch(_){}startCampaign70('firstLight');},()=>{if(i>0)lightQ(i-1,ans);else first();});};
   first();};
  /* the menu button no longer says it is the Dark Path only */
@@ -94,7 +94,7 @@
  const oldStory=hr3Story;
  hr3Story=function(Y,me){let L=[];try{L=oldStory.apply(this,arguments)||[];}catch(_){}if(!light())return L;const h=H(),add=[];
   add.push(h.terms==='worn'?'The terms wore thin. Each ship asked for ground, and '+me+' gave a little every year. The Keilan remember which fields were theirs.':'The terms held. The Keilan kept their houses and their water, and the town grew beside them.');
-  add.push(h.tongue==='castilian'?'Castilian is the tongue of the book and the market. The Keilan children learned it to be paid.':'Both tongues are spoken in Ash Vale: Keilan at the well and the fire, Castilian in the book.');
+  add.push(h.tongue==='castilian'?'Castilian is the tongue of the book and the market. The Keilan children learned it to be paid.':'Both tongues are spoken in Valle de la Ceniza: Keilan at the well and the fire, Castilian in the book.');
   return add.concat(L);};
  /* the heir's questions answer to a controller: the panel sits above the title screen, so the controller kept moving
     through the title buttons underneath it */

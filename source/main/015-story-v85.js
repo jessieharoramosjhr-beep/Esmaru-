@@ -658,11 +658,11 @@ function piece01Remember(id, text, silent) {
   if (silent) return;
   try {
     if (typeof toast === 'function') {
-      toast('remember86', 'Ash Vale will remember that. ' + text, 6200);
+      toast('remember86', 'Valle de la Ceniza will remember that. ' + text, 6200);
     }
   } catch (e) {}
   try {
-    if (typeof caption === 'function') caption('Ash Vale will remember that.');
+    if (typeof caption === 'function') caption('Valle de la Ceniza will remember that.');
   } catch (e) {}
   try { if (typeof story85Cue === 'function') story85Cue('tension', 6); } catch (e) {}
 }
@@ -1068,7 +1068,7 @@ function piece01OpenJournal() {
       (typeof htmlText67 === 'function' ? htmlText67(e.body) : e.body) + '</p>';
   }).join('') || '<p>Walk the island. Look closely. Talk. What you keep will be written here.</p>';
   const rem = d.remembers.map(function (e) {
-    return '<li>Ash Vale will remember that ' + (typeof htmlText67 === 'function' ? htmlText67(e.text) : e.text) + '</li>';
+    return '<li>Valle de la Ceniza will remember that ' + (typeof htmlText67 === 'function' ? htmlText67(e.text) : e.text) + '</li>';
   }).join('');
   const rel = Object.keys(d.relations).map(function (name) {
     return '<li>' + name + ' · ' + d.relations[name] + '</li>';
@@ -1076,7 +1076,7 @@ function piece01OpenJournal() {
   const html = '<div class="panel wide" id="piece01journal"><h2>What I have kept</h2>' +
     '<p>Accounts of what I saw or was told. They may disagree. None of them invent a person I have not met.</p>' +
     j +
-    (rem ? '<h3>Ash Vale will remember</h3><ul>' + rem + '</ul>' : '') +
+    (rem ? '<h3>Valle de la Ceniza will remember</h3><ul>' + rem + '</ul>' : '') +
     (rel ? '<h3>How we stand</h3><ul>' + rel + '</ul>' : '') +
     '<button class="btn pri" id="piece01journal-close">Close journal</button></div>';
   try { if (typeof showScreen === 'function') showScreen(html); } catch (e) {

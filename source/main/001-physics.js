@@ -760,7 +760,7 @@ function hideScreen(){scr.classList.add('hidden');scr.innerHTML=''}
 function setHud(on){$('#hud').classList.toggle('hidden',!on||bmOn);$('#tv').classList.toggle('hidden',!(on&&bmOn));const tch=S.touch==='on'||(S.touch==='auto'&&(matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0));$('#touch').classList.toggle('hidden',!(on&&tch));$('#look').style.pointerEvents=on?'auto':'none'}
 const tog=(id,v)=>`<button class="tog${v?' on':''}" data-t="${id}" aria-label="toggle"></button>`;
 function titleScreen(){inMenu=true;paused=true;running=false;setHud(false);const has=slotUsed(curSlot);
-  showScreen(`<div class="panel"><h1>Esmaru: Those Who Come Home</h1><p class="sub">A first-person life on Ash Vale. You are the colony's steward: build a town, survive the nights, or follow First Light — the story that begins on the road from Castile, after 1449.</p>
+  showScreen(`<div class="panel"><h1>Esmaru: Those Who Come Home</h1><p class="sub">A first-person life on Valle de la Ceniza. You are the colony's steward: build a town, survive the nights, or follow First Light — the story that begins on the road from Castile, after 1449.</p>
   ${has?'<button class="btn pri" data-a="continue">Continue your world<small>Pick up the world saved on this device.</small></button>':''}
   <button class="btn ${has?'':'pri'}" data-a="new-creative">Creative mode<small>Build and furnish freely. Unlimited materials and coin, no hunger, no raids.</small></button>
   <button class="btn sm" data-a="settings">Settings</button><button class="btn sm" data-a="how">How to play</button>

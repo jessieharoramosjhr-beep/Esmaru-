@@ -351,7 +351,7 @@ function story93Threads() {
   leads.push(['s93-threads-journal', 'Read what I have kept', piece01OpenJournal],
     ['s93-threads-back', 'Return to the chapter notebook', openCampaign70],
     ['s93-threads-close', 'Return to the island', closePanel]);
-  return panel70('Ash Vale · Unfinished conversations', body, leads);
+  return panel70('Valle de la Ceniza · Unfinished conversations', body, leads);
 }
 
 { const old = openCampaign70;
@@ -359,7 +359,7 @@ function story93Threads() {
     const r = old.apply(this, arguments), box = document.querySelector('#screen .panel');
     if (box && story89Campaign() && !document.getElementById('story93-threads')) {
       const b = document.createElement('button'); b.id = 'story93-threads'; b.className = 'btn';
-      b.textContent = 'Ash Vale · unfinished conversations'; b.onclick = story93Threads; box.appendChild(b);
+      b.textContent = 'Valle de la Ceniza · unfinished conversations'; b.onclick = story93Threads; box.appendChild(b);
     }
     return r;
   };
@@ -814,7 +814,7 @@ const CAPTIONS106={
   'gil-share-m':'GIL — “Walk like you were born with it. They draw faces from memory worse than they think.”',
   'sea-chest':'The lid comes down on the gold. The ship creaks around it.',
   'seven-hands':'Seven others sail with you.',
-  'green-shoulder':'Ash Vale lies ahead. The charter still says no one lives here.',
+  'green-shoulder':'Valle de la Ceniza lies ahead. The charter still says no one lives here.',
   'name-taken':'You will walk under a dead man’s name.',
   'to-shore':'You come as steward, not as lord of this place.',
   'vale-lived':'People already live here.',

@@ -884,7 +884,7 @@ function p118Card(e) {
 /* a small mark per people for the boat's list, so the three read apart at a glance */
 const P118_CHIP = { ndasaro: ['#2f4579', 'Ndasaro'], talowe: ['#8e3b26', 'Tálowe'], hirombe: ['#6f6a2a', 'Hirombe'] };
 function p118Chip(o) { const k = o && (o.people118 || p118PeopleOfLang(o.language)), c = P118_CHIP[k]; return c ? '<span class="p118chip" style="display:inline-block;margin-right:.45em;padding:0 .45em;border-radius:.6em;font-size:.78em;line-height:1.5;color:#f3ead8;background:' + c[0] + '">' + c[1] + '</span>' : ''; }
-/* ---------- 5. the three laws for the enslaved (Ash Vale · people and laws) ---------- */
+/* ---------- 5. the three laws for the enslaved (Valle de la Ceniza · people and laws) ---------- */
 const P118_BTN = { tongue: { allowed: 'Allow their own tongues', banned: 'Ban their tongues: Castilian only' }, faith: { free: 'Leave their gods alone', forced: 'Force baptism' }, pay: { none: 'Stop paying them', low: 'Pay one coin a day' } };
 const P118_LAWS = {
   tongue: { name: 'Their own tongues', v: { allowed: 'Allowed', banned: 'Banned: Castilian only' }, why: { allowed: 'They speak to each other as they like. In the quarters a creole of all three grows (Bigbaka).', banned: 'They speak their tongues only in whispers, and the drums go with them: a Tálowe drum speaks Tálo. What grows instead is Abla: Castilian on the outside, all three peoples inside it. Rings keep time with hands and feet; the drums go to the woods.' } },
@@ -2049,7 +2049,7 @@ const CAL118 = {
   quebrado: { step: 4, word: 'quebrado', en: 'broken colour: island, Castilian and mainland lines at once' },
   membrillo: { step: 3, word: 'membrillo', en: 'quince-coloured: Castilian and mainland lines' },
   tostado: { step: 2.5, word: 'tostado', en: 'toasted: what the book writes a free tizón who lives as a Castilian' },
-  cenizo: { step: 2, word: 'cenizo', en: 'ash-coloured: the scribes\' word for the Originals of Ash Vale' },
+  cenizo: { step: 2, word: 'cenizo', en: 'ash-coloured: the scribes\' word for the Originals of Valle de la Ceniza' },
   brasa: { step: 1.5, word: 'brasa', en: 'a live coal, ash and ember together: Keilan and mainland lines' },
   tizon: { step: 1, word: 'tizón', en: 'a burnt brand: the scribes\' word for the mainland peoples, free or held' } };
 const C118_JOB = { priest: .9, scribe: .8, merchant: .8, master: .75, teacher: .7, constable: .7, warden: .7, trader: .65, smith: .6, miller: .6, shopkeeper: .6, healer: .55, tailor: .5, tanner: .45, stone: .45, guard: .45, tapster: .4, nursemaid: .3, wood: .3, student: .3 };

@@ -293,7 +293,7 @@ for (const id of Object.keys(TK3_SOC)) { const S = typeof SOC !== 'undefined' &&
         const L = o && tk3From(o, w); if (L && L.length && !/^For me\?|Coin!|^\*/.test(r.say)) r.say = tk3Fill(live3Pick(L, 'soc:' + id + ':' + e.v.name), e); } } catch (err) { live3Err('soc ' + id, err); } return r; }; }
 for (const id of ['gift', 'coin', 'shove', 'attack', 'insult', 'mock', 'kiss', 'hands', 'sweet']) { const S = typeof SOC !== 'undefined' && SOC[id]; if (!S || TK3_SOC[id]) continue; const old = S.run; S.run = function (e) { tk3Note(e, id); return old.apply(this, arguments); }; }
 
-/* the news: what is true in Ash Vale today first, then the old rumours */
+/* the news: what is true in Valle de la Ceniza today first, then the old rumours */
 { const _ru = rumours; rumours = function () {
   const R = (_ru.apply(this, arguments) || []).slice(), A = [], s = tk3Situation();
   try { if (s.latch) A.push('Willa’s door shuts properly now. People noticed who mended it.'); } catch (_) {}
@@ -344,7 +344,7 @@ window.TALK_1193 = { stats: () => Object.assign({}, TK3.stats), say: (n) => { co
 /* ---------- 2. fixes found in play (FX3) ---------- */
 const FX3 = { n: {} };
 function fx3Hit(k) { FX3.n[k] = (FX3.n[k] || 0) + 1; }
-/* F1 'Ash Vale will remember that. you put your hands…': the remembered deed starts a sentence */
+/* F1 'Valle de la Ceniza will remember that. you put your hands…': the remembered deed starts a sentence */
 { const _toast = toast; toast = function (kind, text) {
   if (typeof text === 'string') { if (kind === 'remember86') { const t2 = text.replace(/(remember that\.\s+)([a-z])/, (m, a, b) => a + b.toUpperCase()); if (t2 !== text) { fx3Hit('remember'); arguments[1] = t2; } }
   }

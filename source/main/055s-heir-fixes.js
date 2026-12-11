@@ -5,7 +5,7 @@
    Played again by controller on an iPhone-sized screen. What this file fixes:
    - First Light heir: the start was a fresh First Light island seen from the canoe landing: the founder fell ill on the beach in
      front of you, a baby-naming box opened, "Checkpoint saved · At the canoe landing", then the heir stood at the canoe. Now one
-     card ("Eighteen years on") covers the setting-up, the eighteen years build the family a house in Ash Vale (a casa terrera,
+     card ("Eighteen years on") covers the setting-up, the eighteen years build the family a house in Valle de la Ceniza (a casa terrera,
      the one-storey island house), and the heir starts at its door with their mother.
    - The founder's first chapters (the cure, the Crown's hunting party, the night bargains) waited on the day count, so the
      eighteen-year jump fired them all at once in the heir's first minutes. They belong to the founder's years and no longer
@@ -17,7 +17,7 @@
    - The buried kept talking (Kellan Fen, listed as buried, still spoke). The dead are silent.
    - The crew's day-one lines ("Palos to here in eleven days", "Off Sanlúcar the water is brown") have eighteen-years-on lines.
    - The canoe landing panel still said the ship had just left and there was no settlement.
-   - "The Crown is in power" now says what became of the founder's terms and the tongues of Ash Vale.
+   - "The Crown is in power" now says what became of the founder's terms and the tongues of Valle de la Ceniza.
    - "Low health" showed when you took over the heir (the founder's fever, still queued).
    - "Under twenty-five" (the curador for an heir under twenty-five) asked your own person in A Life on the Island, who is not
      the heir.
@@ -37,7 +37,7 @@
  const COVER={el:null,t0:0,timer:0};
  function coverShow(){try{if(COVER.el&&COVER.el.isConnected)return;const d=document.createElement('div');d.id='heir11211cover';
    d.style.cssText='position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0d0a07;color:#efe5d2;text-align:center;pointer-events:none;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;padding:24px';
-   d.innerHTML='<div style="font-size:clamp(24px,4.6vw,40px);letter-spacing:.02em">Eighteen years on</div><div style="font-size:clamp(13px,1.8vw,17px);opacity:.8;max-width:34em">Ash Vale, after First Light. The vale goes on in the years between.</div><div id="heir11211dots" style="margin-top:8px;font-size:22px;letter-spacing:.4em;opacity:.7">·</div>';
+   d.innerHTML='<div style="font-size:clamp(24px,4.6vw,40px);letter-spacing:.02em">Eighteen years on</div><div style="font-size:clamp(13px,1.8vw,17px);opacity:.8;max-width:34em">Valle de la Ceniza, after First Light. The vale goes on in the years between.</div><div id="heir11211dots" style="margin-top:8px;font-size:22px;letter-spacing:.4em;opacity:.7">·</div>';
    document.body.appendChild(d);COVER.el=d;COVER.t0=performance.now();let n=0;
    clearInterval(COVER.timer);COVER.timer=setInterval(()=>{try{n++;const dots=document.getElementById('heir11211dots');if(dots)dots.textContent='···'.slice(0,1+n%3);
      const age=performance.now()-COVER.t0;
@@ -63,7 +63,7 @@
  /* after the reload the founder's fever runs again: keep the card up until the heir is home */
  HH.on('extLoad:after',function(){try{if(light()&&H().settle)coverShow();}catch(_){}},{id:'heir11211/load',owner:'claudeA',order:112311});
 
- /* ---------- the family house in Ash Vale ---------- */
+ /* ---------- the family house in Valle de la Ceniza ---------- */
  function valeCentre(){
   try{const w=props.find(p=>p.tid==='well');if(w)return{x:w.cx,z:w.cz};}catch(_){}
   try{const h=campaignHome70(0);if(h&&h.door)return{x:h.door.x,z:h.door.z};}catch(_){}
@@ -167,7 +167,7 @@
  { const old=panel70;panel70=function(title,body){try{if(title==='The Crown is in power'&&light()){const h=H(),L=[
      'The Crown holds the island now. A governor’s seal is on every paper.',
      h.terms==='worn'?'The founder’s terms with the Keilan are copied into the governor’s book, with the fields given away each year crossed out.':'The founder’s terms with the Keilan are copied into the governor’s book. The Crown keeps them while they cost it nothing.',
-     h.tongue==='castilian'?'Every Crown paper is kept in Castilian, as the book and the market already were.':'Every Crown paper is kept in Castilian. At the well and the fire Ash Vale still speaks Keilan; the governor does not listen to it.',
+     h.tongue==='castilian'?'Every Crown paper is kept in Castilian, as the book and the market already were.':'Every Crown paper is kept in Castilian. At the well and the fire Valle de la Ceniza still speaks Keilan; the governor does not listen to it.',
      'Casta is the Crown’s law: people of both hearths are written below the settlers, and marrying a free settler raises them. The terms do not forbid it, and the governor reads only the terms.',
      'Every other law you inherited stands until you change it.'];
     arguments[1]=L.map(x=>'<p>'+htmlText67(x)+'</p>').join('');}}catch(e){err('crown',e);}return old.apply(this,arguments);}; }

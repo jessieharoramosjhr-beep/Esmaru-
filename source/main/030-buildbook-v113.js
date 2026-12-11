@@ -678,7 +678,7 @@ function st115SlaverOpen() { try { return st114On() && (CAMP70.complete || (st11
 function st115SlaverPace() { try { const S = society72(); if (!S || !st114On()) return; S.slaver.every = st115Dark() ? Math.min(S.slaver.every || 8, 5) : Math.max(S.slaver.every || 8, 10); } catch (_) {} }
 function st115KeepConfirm(o) {
   if (!st114On() || st115Dark() || o.confirm115) return false;
-  panel70('This is the Dark Path', '<p>Buying ' + htmlText67(o.imposed) + ' to keep makes you a slaveholder on Ash Vale. The island will not forgive it, and First Light ends here.</p><p class="small">You enter the Dark Path. Only your saves remember the guest you were.</p>',
+  panel70('This is the Dark Path', '<p>Buying ' + htmlText67(o.imposed) + ' to keep makes you a slaveholder on Valle de la Ceniza. The island will not forgive it, and First Light ends here.</p><p class="small">You enter the Dark Path. Only your saves remember the guest you were.</p>',
     [['b115KeepYes', 'Buy ' + o.imposed + ' and keep them', () => { o.confirm115 = true; closePanel(); if (buyPerson72(o.id, 'purse', 'keep')) slaverPanel72(); else toast('buy72', 'You cannot pay that.', 3000); }], ['b115KeepNo', 'Step back', () => { closePanel(); slaverPanel72(); }]]);
   return true;
 }
@@ -1162,7 +1162,7 @@ function st116CapActs(e) {
 function st116Enslave(e) {
   const H = st116Hold(e), S = society72(); if (!H || !S) return false;
   if (typeof city112CanEnslave === 'function' && !city112CanEnslave()) { toast('cap116', 'Slavery is abolished under your own law. Change the law first.', 3600); return false; }
-  const uid = dnaOf(e).uid, k = st116Key(e); S.enslaved[uid] = { imposed: e.v.name, origin: e.v.native63 ? 'Ash Vale' : (e.v.origin || 'Castile'), language: e.v.native63 ? 'Keilan' : 'Castilian', price: 0, bought: dayCount, owner: 'player', status: 'held', ownName: dayCount, intent: 'keep', taken116: true };
+  const uid = dnaOf(e).uid, k = st116Key(e); S.enslaved[uid] = { imposed: e.v.name, origin: e.v.native63 ? 'Valle de la Ceniza' : (e.v.origin || 'Castile'), language: e.v.native63 ? 'Keilan' : 'Castilian', price: 0, bought: dayCount, owner: 'player', status: 'held', ownName: dayCount, intent: 'keep', taken116: true };
   H.held = false; H.enslaved = dayCount; H.role = 'build'; e.hold63 = null; e.v.captive = 0;
   try { remember68(e, 'b116-enslaved', 'Put to building the newcomers’ houses in chains, for nothing.', playerDNA().uid); addFriend(e, -10); } catch (_) {}
   for (const o of villagers()) if (o !== e && (o.v.native63 || o.v.islandBorn115)) try { addFriend(o, -6); } catch (_) {}

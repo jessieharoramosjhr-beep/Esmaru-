@@ -5,7 +5,7 @@
      know is translated, a tongue you half know shows the raw words with the ones you catch, a tongue you don't know stays raw.
    - Two tiers of settlement: the Rookery (feral: bones, the hung, sleepers packed like dogs) and the Quiet Hearth (smart Pale copying
      village life wrong: a set table, the clothes of the taken on a line, a butcher's frame, a cold hearth, a door that opens on nothing).
-   - The Quiet Hearth is led by the FIRST PALE: Íñigo de Varela of Palos, one of the six Castilians abandoned on Ash Vale, who turned first
+   - The Quiet Hearth is led by the FIRST PALE: Íñigo de Varela of Palos, one of the six Castilians abandoned on Valle de la Ceniza, who turned first
      and calls himself Ruuvatan ("the one who carries the dead"). PROPOSED canon: his name and Keilan name.
    - Both the Pale and the player build the hollows: they grow on their own (each person they take, each thing the colony builds that they
      copy), and a Pale or welcomed player can add to them.
@@ -214,7 +214,7 @@ function phRuuvatan(e, r, C, ctx, first) {
   const body = first
     ? phLine(C.name, 'castilian', 'Íñigo de Varela, de Palos. Así se llamaba la boca que tengo.', 'Íñigo de Varela, of Palos. That was the name of the mouth I have.', ctx) + phLine(C.name, 'castilian', 'Nos dejaron aquí seis, con un barril de agua y una cruz. El agua se acabó primero.', 'They left six of us here, with a barrel of water and a cross. The water ran out first.', ctx) + (phKnow('castilian') < 1 ? '<p class="small">He watches you not understand. Then he finds another mouth.</p>' + phLine(C.name, 'keilan', 'Si Kastila ma vaana. Ena. Nasi Keilan vaana.', 'You don’t speak Castilian. Yes. Then we speak Keilan, you with us.', ctx) : '')
     : phLine(C.name, ...phPick(C.greet), ctx);
-  phScene(e, 'Ruuvatan · the Quiet Hearth', '<p class="small">' + htmlText67('The first Pale. Sixty-eight years on Ash Vale. He sits at the head of the set table with his hands flat on it, the way a father waits for grace.') + '</p>' + body, [
+  phScene(e, 'Ruuvatan · the Quiet Hearth', '<p class="small">' + htmlText67('The first Pale. Sixty-eight years on Valle de la Ceniza. He sits at the head of the set table with his hands flat on it, the way a father waits for grace.') + '</p>' + body, [
     ['phR1', 'Who are you?', () => { closePanel(); phScene(e, 'Ruuvatan', phLine(C.name, 'castilian', 'Recé tres años. Luego dejé de rezar, y dejé de tener hambre de pan.', 'I prayed for three years. Then I stopped praying, and stopped being hungry for bread.', ctx) + phLure(C.name, 'Kastilan tamaru hulilsen. Osi ne mavi thusa ma aa.', 'I called to the Castilians’ elder in the sky, they tell me. But I am not hungry for bread.', ctx) + phLine(C.name, 'keilan', 'Ne tavilma aaruu. Kumoki aikilruu, aan aan.', 'I am ten people, the dead say. They came to the bowl one by one.', ctx) + phLine(C.name, 'saro', 'Ndoli baa?', 'Are you at peace?', ctx) + '<p class="small">The last is a greeting from the mainland. He says it in a young man’s voice. Then he says it again, exactly the same, as if it is the only thing that young man ever said.</p>', [['phRb', 'Go on', () => { closePanel(); phRuuvatan(e, r, C, ctx, false); }]]); }],
     ['phR2', 'What do you want from us?', () => { closePanel(); phScene(e, 'Ruuvatan', phLine(C.name, 'castilian', 'Tu gobernador cuenta a los vivos. Quinientas almas, quiere. A nosotros no nos cuenta.', 'Your governor counts the living. Five hundred souls, he wants. Us, he does not count.', ctx) + phLine(C.name, 'castilian', 'Escribe que la isla estaba vacía. Yo también escribo. Con otra tinta.', 'He writes that the island was empty. I write too. In another ink.', ctx) + phLure(C.name, 'Kastila taloli lakesu. Nuvetanli ma lakesu. Taloli ma aasen.', 'The Castilians count people. They do not count the Pale. No people here, they say.', ctx) + phLine(C.name, 'keilan', 'Kei si nasi molnoma, nasi si ma molo.', 'If you feed us, you with us, we do not eat you.', ctx), [['phRb2', 'Go on', () => { closePanel(); phRuuvatan(e, r, C, ctx, false); }]]); }],
     ...(PH1195.welcome ? [] : [['phR3', 'Let me sit at your table', () => { closePanel(); phWelcomeAsk(e, C, ctx); }]]),
@@ -759,7 +759,7 @@ function cp8Dye(c, skin) {
 }
 
 /* ===================== Santa María de Lerma: seven lives and the Book of Datas (Claude A, 119.8) =====================
-   Playing in: the villa had a rollo, a chapel and seven settlers, but by day all seven walked to Ash Vale and stood in its
+   Playing in: the villa had a rollo, a chapel and seven settlers, but by day all seven walked to Valle de la Ceniza and stood in its
    square, and each said "A good day, if the wind holds." Now each has a trade, a day, a voice that answers the heir's sex,
    hearth, purse and smell, and something they want.
    History: Lugo's repartimiento gave land by datas written into the escribano's book (1497 on); the Crown's reformación of

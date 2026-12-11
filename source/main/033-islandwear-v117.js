@@ -399,7 +399,7 @@ HH.captive118 = { stat: () => Object.assign({}, CAP118.stat), state: e => e && e
    Canon kept: Mateo's stolen charter and name ("Álvaro" in public), Gil's private knowledge (only said where nobody can hear),
    Willa and Ivo share a household and are not mother and son, Sela is dead, Asha and Dara are partners, Nessa's knowledge is
    behind trust, no secret is told by an ambient line, no Keilan word is invented (only KEILAN72's own phrases are used).
-   Count rule: fourteen Originals live in Ash Vale. Every record, crier and narration says fourteen. Willa alone still counts
+   Count rule: fourteen Originals live in Valle de la Ceniza. Every record, crier and narration says fourteen. Willa alone still counts
    fifteen (her sister); she says both ("Fifteen of us. Fourteen at the table.") while the roster is intact. Text fixes for that
    rule are listed in tools/apply_story118.py.
    1  S01 openers: consequence > urgent task > finished task > return acknowledgements > island words > the generic pools.

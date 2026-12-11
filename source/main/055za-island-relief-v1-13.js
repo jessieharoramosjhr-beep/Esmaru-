@@ -8,7 +8,7 @@
    - three barrancos running from below the summit down to coves, narrow and V-shaped high up, wider lower down,
      with a rocky bed; one of them forks;
    - stretches of high sea cliff on the massif's coast with a strip of black beach at the foot, and gentler slopes between;
-   - Ash Vale's ground (the middle of the island) and the river side, where the landing and Camino del Puerto are,
+   - Valle de la Ceniza's ground (the middle of the island) and the river side, where the landing and Camino del Puerto are,
      keep today's gentle shape, so the settlements and routes still find their places.
    Steep faces are bare rock: where the ground drops 3 m or more to a neighbour, the top and the soil under it are stone. */
 const RL113 = { err: [] };
@@ -28,7 +28,7 @@ function rlLift113(x, z, h, d) {
   if (h < SEA + 2) return h;                                              /* shallows and the beach strip keep their shape: the cliff foot */
   const F = rlFrame113(), u = (x - SX / 2 + .5) / (SX / 2), v = (z - SZ / 2 + .5) / (SZ / 2);
   const dc = Math.hypot(u, v), ang = Math.atan2(v, u), dRiver = Math.abs(rlWrap113(ang - F.ra));
-  const keep = rlSm113(.22, .75, dc) * rlSm113(.8, 1.4, dRiver);          /* Ash Vale and the river side stay as they are */
+  const keep = rlSm113(.22, .75, dc) * rlSm113(.8, 1.4, dRiver);          /* Valle de la Ceniza and the river side stay as they are */
   if (keep <= 0) return h;
   const dp = Math.hypot(u - F.px, v - F.pz);
   const ridged = 1 - Math.abs(fbm2(x * .028 + 11, z * .028, SEED + 131, 3) * 2 - 1);
