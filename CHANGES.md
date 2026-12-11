@@ -1,3 +1,8 @@
+# 1.12.32 — The stray cobble strip in the vale is gone (build `esmaru-1.12.32-202612111113`)
+
+- **The white cobble strip beside the hall is gone.** It was a straight 13 m line of cobble path the island laid down by itself when the vale was made, left over from the game's first concept. It wasn't built from the Build Book and led nowhere. New worlds no longer have it. In a saved world it is lifted once when the game loads, but only if all 13 squares are still there and untouched; a road you built across it stays.
+- The flat stepping stones in front of the round house doors are part of each house's doorway and are kept.
+
 # 1.12.30 — Island test link (build `esmaru-1.12.30-202612102005`)
 
 - **A link for testing the bigger island on a phone.** Opening the game with `?island=320x80` after `index.html` starts a throwaway world 320 m wide and 80 m tall. Other sizes: width 256, 320 or 384, height 48, 64 or 80 (`?island=256x48` is today's island, for comparison). Your settings and controller setup are used as normal. Your saves are hidden and nothing is written to the device, so open the game without the link to get back to them.

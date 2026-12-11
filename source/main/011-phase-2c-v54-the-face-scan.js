@@ -1080,7 +1080,7 @@ function makeVale63(){if(VALE63.made||!town.hall)return;VALE63.made=true;expandV
   if(!broken){add('door',W>>1,D-1);add('bed',1,1);add('bed',3,1);add('bed',1,3);add('bed',4,3);add('hearth',W-2,1);add('table',2,3);add('torch',W-2,D-2)}else if(broken===1){add('bed',1,1);add('barrel',3,2)}else add('vale_record',2,2);
   VALE63.structures.push(h)
  }
- for(let x=cx-8;x<=cx+4;x++)if(!pcell.has(IDX(x,g+1,cz+13)))setBlock(x,g,cz+13,BID.cpath);
+ /* 1.13: the straight cobble strip laid here (13 m along the vale) is gone: it was the first concept's lane and led nowhere; paths are built from the Build Book */
  const rec=PROP_TYPES.vale_record;if(canPlaceProp(rec,cx-2,g+1,cz+6,0)===null)addProp(rec.id,cx-2,g+1,cz+6,0,{});
  seedValeResidents63();spawnDrop('coal',2,cx-18,g+1.15,cz+7,{kind:'coal'});HS.sig='';ovDirty=true;town.anaVer=-1
 }
@@ -7151,4 +7151,6 @@ for(const e of villagers()){if(!e.carry81||e.hidden)continue;const dx=e.x-camEx,
 {const old=drawTreesI;drawTreesI=function(far){if(IB.ext)try{islDynamic81(far);}catch(err){logErr(err&&err.message,'isl81');}return old.apply(this,arguments);};}
 {const old=makeVale63;makeVale63=function(){const was=VALE63.made,r=old.apply(this,arguments);if(was||!VALE63.made)return r;VALE63.structures.forEach((h,i)=>rebuildHouse81(h,i===4?1:i===5?2:0));homesFor81();plantSacred81();islandLook81();town.anaVer=-1;ovDirty=true;HS.sig='';return r;};}
 {const save=extSave,load=extLoad,reset=extReset;HH.on("extSave:filter",function(d){d.isl81={sacred:ISL81.sacred,cut:ISL81.cut};return d;},{id:"extSave@v101:17109",owner:"codex",order:17109,stage:"extSave#24",direct:0});HH.on("extLoad:filter",function(__hhResult,d){ISL81.sacred=d?.isl81?.sacred||null;ISL81.cut=d?.isl81?.cut||0;const t=sacredTree81();if(t){t.sacred81=true;t.sp='dragonold';}islandLook81();},{id:"extLoad@v101:17109",owner:"codex",order:17109,stage:"extLoad#48",direct:1});extReset=function(){reset();ISL81.sacred=null;ISL81.cut=0;};}
-
+/* 1.13: worlds made before then still have that cobble strip; lift it once on load if all 13 cells are still there, untouched */
+function staleLane113(){try{if(!spawn||spawn.cx==null)return 0;const cx=spawn.cx,cz=spawn.cz,g=spawn.gy,Z=cz+13;for(let x=cx-8;x<=cx+4;x++)if(get(x,g,Z)!==BID.cpath||lotAt[x+Z*SX]>0)return 0;for(let x=cx-8;x<=cx+4;x++)setBlock(x,g,Z,GRASS);try{if(typeof scanRoads==='function')scanRoads()}catch(_){}return 13}catch(_){return 0}}
+HH.on('extLoad:filter',function(r){setTimeout(staleLane113,0);return r},{id:'staleLane113',owner:'claudeA',order:212001});
