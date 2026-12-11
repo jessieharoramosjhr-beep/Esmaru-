@@ -353,17 +353,18 @@ function prog130() {
     if (gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS) < CB130.nB * 3 + 24) throw new Error('not enough vertex uniforms');
     const vs = `attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;attribute vec3 aF;attribute vec4 aBi;attribute vec4 aBw;attribute float aL;
 uniform mat4 uVP,uModel;uniform vec3 uCam;uniform vec4 uB[${CB130.nB * 3}];uniform float uShell,uSz;uniform vec3 uGrav;
-varying vec3 vN,vV,vC,vF,vW;varying float vD,vSh;
+varying vec3 vN,vV,vC,vF,vW,vR;varying float vD,vSh;
 vec3 bx(float i,vec4 p){int k=int(i+.5)*3;return vec3(dot(uB[k],p),dot(uB[k+1],p),dot(uB[k+2],p));}
 void main(){vec4 p=vec4(aPos,1.),n=vec4(aNor,0.);
 vec3 sp=bx(aBi.x,p)*aBw.x+bx(aBi.y,p)*aBw.y+bx(aBi.z,p)*aBw.z+bx(aBi.w,p)*aBw.w;
 vec3 sn=bx(aBi.x,n)*aBw.x+bx(aBi.y,n)*aBw.y+bx(aBi.z,n)*aBw.z+bx(aBi.w,n)*aBw.w;
 vec4 wp=uModel*vec4(sp,1.);vec3 wn=normalize((uModel*vec4(sn,0.)).xyz+vec3(0.,1e-6,0.));
 float L=aL*uShell*uSz;wp.xyz+=wn*L+uGrav*L*uShell;
-vW=wp.xyz;gl_Position=uVP*wp;vN=wn;vV=uCam-wp.xyz;vD=length(vV);vC=aCol;vF=aF;vSh=uShell;}`;
-    let fs = FRAG130.replace('varying vec3 vN,vV,vC,vF,vW;varying float vD;', 'varying vec3 vN,vV,vC,vF,vW;varying float vD,vSh;');
-    fs = fs.replace('void main(){', 'void main(){if(vSh>0.){if(vF.z>.5)discard;vec2 sg=vec2(vF.x*1400.,vF.y*1700.);float sr=h21(floor(sg)+vec2(17.,3.));vec2 sf=fract(sg)-.5;if(sr<vSh*.95||dot(sf,sf)>(1.05-vSh)*(1.05-vSh)*.22)discard;}');
+vR=aPos;vW=wp.xyz;gl_Position=uVP*wp;vN=wn;vV=uCam-wp.xyz;vD=length(vV);vC=aCol;vF=aF;vSh=uShell;}`;
+    let fs = FRAG130.replace('varying vec3 vN,vV,vC,vF,vW;varying float vD;', 'varying vec3 vN,vV,vC,vF,vW,vR;varying float vD,vSh;');
+    fs = fs.replace('void main(){', 'void main(){if(vSh>0.){if(vF.z>.5)discard;vec3 sg=vR*vec3(720.,760.,700.);vec3 sc=floor(sg);float sr=h21(sc.xy+vec2(17.,3.)+sc.z*vec2(.618,1.732));vec3 sf=fract(sg)-.5;if(sr<vSh*.9||dot(sf,sf)>(1.1-vSh)*(1.1-vSh)*.3)discard;}');
     fs = fs.replace('float ink=smoothstep(.24,.07,facing)*uInk', 'float ink=smoothstep(.24,.07,facing)*uInk*(1.-step(.001,vSh))');
+    fs = fs.replace('float stroke=fur*near*', 'float stroke=.3*fur*near*');
     fs = fs.replace('vec3 alb=vC*uColor.rgb*grain', 'vec3 alb=vC*uColor.rgb*(vSh>0.?.8+.3*vSh:.84)*grain');
     if (fs.indexOf('step(.001,vSh)') < 0 || fs.indexOf('vSh>0.?') < 0 || fs.indexOf('if(vSh>0.){') < 0) throw new Error('fur shader text changed');
     const pr = mkProg(vs, fs); pr.locB = gl.getUniformLocation(pr.p, 'uB[0]') || gl.getUniformLocation(pr.p, 'uB'); CB130.prog = pr;
