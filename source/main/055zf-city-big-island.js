@@ -72,28 +72,41 @@ function cbHouse113(M, x, z, R) {
         if (fl === 0) for (let b = -.5; b <= .51; b += .2) M.panel(ax, o + n * .05, n, m + b - .015, m + b + .015, y0 - .05, y1 + .05, iron); } } });
 }
 if (typeof tcHillHouse112 === 'function') tcHillHouse112 = function (M, x, z, R) { return cbHouse113(M, x, z, R); };
-/* the river cave's mirador. The sea caves' railing stands six metres out on the ground; at the river cave that is the pool
-   and the river, and the railing and the tourists stood in the water. In 2026 the pool has a concrete viewing deck at the
-   level of the cave floor, on four columns, from the mouth out over the pool, clear of the fall, with a railing on the
-   open sides and open to the rock ledge, the way the miradors at the foot of the falls in El Yunque are built */
-const CB_DECK113 = { k0: -6, k1: -.3, f: 2.1, l: 4.2 };
-function cbDeck113(c) { const L = -Math.sign(c.fallS || 4), D = CB_DECK113, y = c.g + 1.15, P = (k, sp) => scW112(c, k, sp * L, 0);
-  const a = P(D.k0, -D.f), b = P(D.k1, D.l); return { x0: Math.min(a[0], b[0]), z0: Math.min(a[2], b[2]), x1: Math.max(a[0], b[0]), z1: Math.max(a[2], b[2]), y, L, P }; }
+/* the mirador over water. The sea caves' railing stands six metres out on the ground; at the river cave that is the pool
+   and the river, and at some sea caves the sea, and the railing and the tourists stood in the water. There the mirador is a
+   concrete viewing deck at the level of the cave floor, on columns, from the mouth out over the water, with a railing round
+   its open sides and a gap by the mouth to step down, the way the miradors at the foot of the falls in El Yunque are built.
+   At the river cave it keeps clear of the fall and is open to the rock ledge */
+const CB_DECK113 = { k0: -6, k1: -.3 };
+function cbNeedsDeck113(c) { if (!c || c.closed) return false; if (c.river) return true; const k0 = c.kF || 0;
+  for (let k = -6; k <= -1; k += 1) for (let s = -3; s <= 3; s += 1.5) { const p = scW112(c, k0 + k, s, 0), X = Math.floor(p[0]), Z = Math.floor(p[2]);
+    if (X < 0 || Z < 0 || X >= SX || Z >= SZ) return true; if (tcH112(p[0], p[2]) < SEA + .9) return true;
+    for (let y = SY - 1; y >= 0; y--) { const b = world[IDX(X, y, Z)]; if (b === WATER) return true; if (b === AIR || b === LEAVES || b === LOG || !B[b] || !B[b].solid) continue; break; } }
+  return false; }
+function cbDeck113(c) { const L = c.river ? -Math.sign(c.fallS || 4) : 1, f = c.river ? 2.1 : 3.4, l = c.river ? 4.2 : 3.4, k0 = c.river ? 0 : (c.kF || 0) - .6, y = c.g + 1.15;
+  const P = (k, sp) => scW112(c, k0 + k, sp * L, 0), D = CB_DECK113, a = P(D.k0, -f), b = P(D.k1, l);
+  return { x0: Math.min(a[0], b[0]), z0: Math.min(a[2], b[2]), x1: Math.max(a[0], b[0]), z1: Math.max(a[2], b[2]), y, L, P, f, l }; }
 function cbMirador113(M) {
-  CB113.n = CB113.houses.length;
-  for (const c of TC112.caves) { if (!c.river || c.closed) continue; const q = cbDeck113(c), D = CB_DECK113, con = [.72, .71, .68], steel = [.25, .28, .3], bed = SEA;
+  CB113.n = CB113.houses.length; CB113.decks = [];
+  for (const c of TC112.caves) { if (!cbNeedsDeck113(c)) continue; const q = cbDeck113(c), D = CB_DECK113, con = [.72, .71, .68], steel = [.25, .28, .3], bed = SEA - 1.5; CB113.decks.push(c.id);
     M.box(q.x0, q.y - .28, q.z0, q.x1, q.y, q.z1, con, 0, false, true); TC112.terr.push([q.x0, q.z0, q.x1, q.z1, q.y]);
-    for (const k of [D.k0 + .3, (D.k0 + D.k1) / 2]) for (const sp of [-D.f + .3, D.l - .3]) { const p = q.P(k, sp); M.box(p[0] - .2, bed - .5, p[2] - .2, p[0] + .2, q.y - .28, p[2] + .2, con); }
-    /* the railing: posts every 1.5 m and a rail; across the outer end, along the fall side, along the ledge side only past the ledge */
+    for (const k of [D.k0 + .3, (D.k0 + D.k1) / 2]) for (const sp of [-q.f + .3, q.l - .3]) { const p = q.P(k, sp); M.box(p[0] - .2, bed, p[2] - .2, p[0] + .2, q.y - .28, p[2] + .2, con); }
+    /* the railing: posts every 1.5 m, a top rail and a middle rail */
     const run = (k0, s0, k1, s1) => { const A = q.P(k0, s0), B = q.P(k1, s1), n = Math.max(1, Math.round(Math.hypot(B[0] - A[0], B[2] - A[2]) / 1.5));
       for (let i = 0; i <= n; i++) { const x = A[0] + (B[0] - A[0]) * i / n, z = A[2] + (B[2] - A[2]) * i / n; M.box(x - .04, q.y, z - .04, x + .04, q.y + 1.05, z + .04, steel); }
       M.box(Math.min(A[0], B[0]) - .04, q.y + 1.02, Math.min(A[2], B[2]) - .04, Math.max(A[0], B[0]) + .04, q.y + 1.1, Math.max(A[2], B[2]) + .04, steel);
       M.box(Math.min(A[0], B[0]) - .02, q.y + .5, Math.min(A[2], B[2]) - .02, Math.max(A[0], B[0]) + .02, q.y + .54, Math.max(A[2], B[2]) + .02, steel); };
-    run(D.k0, -D.f, D.k0, D.l); run(D.k0, -D.f, D.k1, -D.f); run(D.k0, D.l, -4.2, D.l); } }
+    run(D.k0, -q.f, D.k0, q.l);
+    if (c.river) { run(D.k0, -q.f, D.k1, -q.f); run(D.k0, q.l, -4.2, q.l); }
+    else { run(D.k0, -q.f, -2, -q.f); run(D.k0, q.l, -2, q.l); } } }
 if (typeof tcCityStatic112 === 'function') { const old = tcCityStatic112; tcCityStatic112 = function (M) { CB113.houses = []; const r = old.apply(this, arguments); try { cbMirador113(M); } catch (e) { try { tcErr112('mirador113', e); } catch (_) {} } return r; }; }
-/* the tourists at that mirador stand on the deck, at the rail */
+/* the tourists at such a mirador stand on the deck, at the rail */
 if (typeof tcNowSetup112 === 'function') { const old = tcNowSetup112; tcNowSetup112 = function (v) { const r = old.apply(this, arguments);
-  try { const cam = v.cam, c = TC112.caves.find(o => o.river && !o.closed && Math.hypot(o.mx - cam.x, o.mz - cam.z) < 8); if (c && v.tour) { const q = cbDeck113(c);
-      [[-4.9, 2.4, Math.PI], [-5.3, .2, 0], [-5.2, 3.4, Math.PI * .8]].forEach(([k, sp, f], i) => { const p = v.tour[i]; if (!p) return; const w = q.P(k, sp); p.x = w[0]; p.z = w[2]; p.face = cam.yaw + f; }); } } catch (e) { try { tcErr112('tour113', e); } catch (_) {} }
+  try { const cam = v.cam, c = TC112.caves.find(o => Math.hypot(o.mx - cam.x, o.mz - cam.z) < 12 && cbNeedsDeck113(o)); if (c && v.tour) { const q = cbDeck113(c);
+      [[-4.9, Math.min(2.4, q.l - .8), Math.PI], [-5.3, .2, 0], [-5.2, q.l - .6, Math.PI * .8]].forEach(([k, sp, f], i) => { const p = v.tour[i]; if (!p) return; const w = q.P(k, sp); p.x = w[0]; p.z = w[2]; p.face = cam.yaw + f; }); } } catch (e) { try { tcErr112('tour113', e); } catch (_) {} }
   return r; }; }
+/* the dead trees of six hundred years are not left lying in 2026: a fallen trunk or a snag is not drawn in that vision (it
+   was drawn where the tree stood in the 1400s, and with the ground of the city under it, a log hung in the air) */
+if (typeof plDressTree === 'function') { const old = plDressTree; plDressTree = function (tr) { const r = old.apply(this, arguments);
+  try { if (TC112.vis && TC112.vis.era === 'now' && tr && (tr._phase === 'fallen' || tr._phase === 'snag')) { PL.dress = null; return 'gone'; } } catch (_) {} return r; }; }
 /* ===================== [2026 CITY ON THE BIG ISLAND v1.13.3] END ===================== */
