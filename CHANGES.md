@@ -1,3 +1,17 @@
+# 1.13.0 — The bigger island (build `esmaru-1.13.0-202612111433`)
+
+- **New games are made on a bigger, taller island.** The world is 320 m across instead of 256, and 80 m tall instead of 48. The land is about 54,000 m² against 34,000 before.
+- **A volcanic massif.** One mountain stands on the side of the island away from the river, its summit about 48 m above the sea. It rises gently from the edge of Ash Vale, a slope you can still build on, and steeply near the top. Its flanks are ridged, not a smooth cone.
+- **Barrancos.** Three ravines run from below the summit to the sea, narrow and V-shaped high up and wider lower down, with rocky beds; one forks.
+- **Sea cliffs.** Where the massif meets the coast there are high cliffs of bare basalt with a strip of black beach at the foot, and gentler slopes between them.
+- **The vale and the river side keep their shape**, so the hall, the quarters, the landing and Camino del Puerto are where you know them.
+- **Steep ground is one surface.** Cliffs and ravine walls are steep continuous faces (about 70 degrees) instead of stacked stone steps: the ground is never made steeper than it can be drawn smoothly.
+- **Rock is dark basalt** with ochre weathering, and the rounded beach stones (callao) at the shore and in the caves are dark basalt too. They were pale grey and read as paving.
+- **Saves keep their island.** A game saved before 1.13 loads on the island it was made on, at 256 × 48. Only new games get the new island. Starting a new game reloads the page once to set the new size; the campaign you picked carries across (checked for First Light and the Heir's Time).
+- The time caves are re-placed in the new island's cliffs. All four on the test island (seed 424242) were walked into with a controller and gave their vision.
+- The island test link (`?island=320x80`, from 1.12.30) now gives one fixed result per run: after 30 seconds of play it measures the next 30 seconds and shows the median frame time, the 95th percentile and the frames over 50 ms. The panel sits at the top, under the compass.
+- Still to come: islets and sea stacks, and building in the water by era.
+
 # 1.12.33 — Grass, plants and light (build `esmaru-1.12.33-202612111143`)
 
 - **Grass looks like a real sward now, the way the sand does.** Up close the ground is tussocks, each its own shade and tint (some yellower, some bluer). Between them are shadowed hollows with soil showing. Fine blades lie in each clump's own direction with lit tips, and dry straw is mixed in more as the summer goes on. The detail fades smoothly with distance, so far off it settles to an even colour with no shimmer. The greens are a little deeper and less yellow.
@@ -9,11 +23,6 @@
 
 - **The white cobble strip beside the hall is gone.** It was a straight 13 m line of cobble path the island laid down by itself when the vale was made, left over from the game's first concept. It wasn't built from the Build Book and led nowhere. New worlds no longer have it. In a saved world it is lifted once when the game loads, but only if all 13 squares are still there and untouched; a road you built across it stays.
 - The flat stepping stones in front of the round house doors are part of each house's doorway and are kept.
-
-# 1.12.31 — Island test: a fixed result (build `esmaru-1.12.31-202612110906`)
-
-- **The test link now gives one fixed number per run.** After 30 seconds of play it measures the next 30 seconds, then shows a **Result** line that stays put, so two runs are measured the same way whenever you take the screenshot. The live "now" line is still there.
-- The panel moved to the top, under the compass, so it no longer covers the Quest Guide.
 
 # 1.12.30 — Island test link (build `esmaru-1.12.30-202612102005`)
 

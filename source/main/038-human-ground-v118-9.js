@@ -531,7 +531,7 @@ vec3 g9lava(G9Q vec3 w,float nr,float rp,float fd){float big=g9f(w.xz*.45);vec3 
   pr=mix(pr,vec3(.03),g9line(abs(lobe)-.48,.02)*nr*.6);c=mix(c,pr,rp);}return c;}
 vec3 g9rock(G9Q vec3 w,float nr,float coast){vec3 c=mix(vec3(.15,.145,.15),vec3(.27,.25,.23),g9f(w.xz*.7));float j1=abs(fract(w.x*.6+g9n(w.xz*.4)*.4)-.5),j2=abs(fract(w.z*.55+g9n(w.zx*.4+2.)*.4)-.5);
  c*=1.-.45*nr*max(g9line(j1,.03),g9line(j2,.03));float lc=smoothstep(.62,.7,g9f(w.xz*1.3+9.));c=mix(c,mix(vec3(.55,.58,.5),vec3(.82,.55,.15),coast),lc*.7);return c;}
-vec3 g9pebble(G9Q vec3 w,float nr){vec3 v=g9v(w.xz*2.4);float dome=1.-v.x*v.x*1.6;vec3 c=mix(vec3(.18,.18,.19),vec3(.42,.4,.38),v.z)*(.55+.6*max(dome,0.));c=mix(c,vec3(.05,.045,.04),(1.-smoothstep(0.,.09,v.y))*nr);return c;}
+vec3 g9pebble(G9Q vec3 w,float nr){vec3 v=g9v(w.xz*2.4);float dome=1.-v.x*v.x*1.6;vec3 c=mix(vec3(.085,.085,.09),vec3(.24,.23,.22),v.z*v.z)*(.6+.55*max(dome,0.));c=mix(c,c*vec3(1.25,1.05,.8),smoothstep(.8,1.,g9h(floor(w.xz*2.4)+3.))*.5);c=mix(c,vec3(.03,.028,.026),(1.-smoothstep(0.,.12,v.y))*nr);return c;}/* 1.13: callao are dark basalt (brief: rounded cobbles, wet sand #242321), a few rust-weathered; they were pale grey and read as paving */
 vec3 g9cliff(G9Q vec3 w,float nr,float coast){float col=w.x*.85+w.z*.85;float jit=g9n(vec2(floor(col),floor(w.y*.5)))*.35;float cj=abs(fract(col+jit)-.5);
  float band=fract(w.y*.31+g9n(w.xz*.08)*.7);vec3 c=mix(vec3(.13,.125,.13),vec3(.25,.23,.22),g9f(vec2(col*.6,w.y*.9)));c=mix(c,vec3(.45,.2,.12),smoothstep(.88,.91,band)*(1.-smoothstep(.95,.98,band)));
  c*=1.-.55*nr*g9line(cj-.5+.03,.035);c*=1.-.35*nr*g9line(band-.5,.012);float lc=smoothstep(.64,.72,g9f(vec2(col,w.y)*1.2));c=mix(c,mix(vec3(.5,.53,.45),vec3(.8,.55,.15),coast),lc*.55);return c;}
