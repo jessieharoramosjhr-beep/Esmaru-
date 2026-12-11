@@ -1,3 +1,8 @@
+# 1.12.32 — The stray cobble strip in the vale is gone (build `esmaru-1.12.32-202612111113`)
+
+- **The white cobble strip beside the hall is gone.** It was a straight 13 m line of cobble path the island laid down by itself when the vale was made, left over from the game's first concept. It wasn't built from the Build Book and led nowhere. New worlds no longer have it. In a saved world it is lifted once when the game loads, but only if all 13 squares are still there and untouched; a road you built across it stays.
+- The flat stepping stones in front of the round house doors are part of each house's doorway and are kept.
+
 # 1.12.31 — Island test: a fixed result (build `esmaru-1.12.31-202612110906`)
 
 - **The test link now gives one fixed number per run.** After 30 seconds of play it measures the next 30 seconds, then shows a **Result** line that stays put, so two runs are measured the same way whenever you take the screenshot. The live "now" line is still there.
