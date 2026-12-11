@@ -120,4 +120,10 @@ if (typeof tcRender112 === 'function') { const old = tcRender112; tcRender112 = 
   try { const list = (typeof L116 !== 'undefined' && L116.progs) ? L116.progs.slice() : []; if (list.indexOf(progT) < 0) list.push(progT);
     for (const pr of list) if (pr && pr.p && pr.u && pr.u.uF9B) { gl.useProgram(pr.p); fog9Uniforms(pr); }
     return old.apply(this, arguments); } finally { F.on = true; } }; }
+/* the water you stand in now is not the vision's either. The underwater effects (the caustic light, the tint, the surface
+   seen from below: 038) are drawn from the player's own water flags, after the frame, over whatever was drawn; a sea cave
+   is walked into through the shallows and the river cave from its pool, and when the vision opened with you in the water
+   the hills of 2026 had the sea's caustics playing over them. While a vision is on screen the frame is drawn as on dry land */
+{ const old = render; render = function () { const v = typeof TC112 !== 'undefined' && TC112.vis; if (!v || !v.show) return old.apply(this, arguments);
+    const iw = P.inWater, hw = P.headWater; P.inWater = false; P.headWater = false; try { return old.apply(this, arguments); } finally { P.inWater = iw; P.headWater = hw; } }; }
 /* ===================== [2026 CITY ON THE BIG ISLAND v1.13.3] END ===================== */
