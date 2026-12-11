@@ -82,7 +82,7 @@ function field130(prims, long, noisy) {
       if (x < p.lo[0] || y < p.lo[1] || z < p.lo[2] || x > p.hi[0] || y > p.hi[1] || z > p.hi[2]) continue;
       let di = p.t === 'E' ? sdE130(x, y, z, p.c, p.r) : sdC130(x, y, z, p.a, p.b, p.ra, p.rb);
       const fur = long ? p.f : p.g;
-      if (fur) { if (nf < 0) nf = noisy && long ? .45 + .55 * (noise111(x * 70 + 3, y * 70, z * 70) * .6 + noise111(x * 160, y * 160 + 5, z * 160) * .4) * 1.6 : 1; di -= fur * nf; }
+      if (fur) { if (nf < 0) nf = noisy && long ? .78 + .4 * (noise111(x * 38 + 3, y * 38, z * 38) * .75 + noise111(x * 90, y * 90 + 5, z * 90) * .25) : 1; di -= fur * nf; }
       d = smin130(d, di, p.k);
     }
     for (const p of sub) {
@@ -227,7 +227,7 @@ function* build130(long, G) {
   const RB = CB130.RB, H = RB[3], parts = [];
   /* the body */
   const bp = bodyPrims130(RB), bodyF = field130(bp, long, true), mb = {};
-  yield* nets130(bodyF, [-.14, -.012, -.33], [.14, .38, .58], long ? .0052 : .0046, mb);
+  yield* nets130(bodyF, [-.14, -.012, -.33], [.14, .38, .58], long ? .0074 : .0068, mb);
   /* bone segments for skin weights */
   const seg = []; const S = (b, a, c) => seg.push([b, a, c]);
   S(0, [0, .21, .23], [0, .205, .04]); S(1, [0, .205, .03], [0, .215, -.17]); S(2, org130(RB[2]), tp130(RB[2], 0, .08, 0));
@@ -257,7 +257,7 @@ function* build130(long, G) {
     parts.push({ name: 'body', P: mb.P, N: mb.N, LP: mb.P, LN: mb.N, I: mb.I, BI, BW, tag, AL, AR, U, FL, shell: 1 }); }
   /* the head, in finer detail */
   const hf = field130(headPrims130(), long, true), mh = {};
-  yield* nets130(hf, [-.068, -.064, -.074], [.068, .054, .064], .0017, mh);
+  yield* nets130(hf, [-.068, -.064, -.074], [.068, .054, .064], .0024, mh);
   { const n = mh.P.length / 3, P = new Float32Array(n * 3), Nn = new Float32Array(n * 3), BI = new Uint8Array(n * 4), BW = new Float32Array(n * 4), tag = new Uint8Array(n).fill(5), AL = new Float32Array(n), AR = new Float32Array(n), U = new Float32Array(n), FL = new Float32Array(n);
     for (let v = 0; v < n; v++) { const x = mh.P[v * 3], y = mh.P[v * 3 + 1], z = mh.P[v * 3 + 2], q = tp130(H, x, y, z), nn = tn130(H, mh.N[v * 3], mh.N[v * 3 + 1], mh.N[v * 3 + 2]);
       P.set(q, v * 3); Nn.set(nn, v * 3); BI[v * 4] = 3; BW[v * 4] = 1; AL[v] = -z; AR[v] = Math.atan2(y, x) * .03;
@@ -267,7 +267,7 @@ function* build130(long, G) {
       if (v % 3000 === 0) yield; }
     parts.push({ name: 'head', P, N: Nn, LP: mh.P, LN: mh.N, I: mh.I, BI, BW, tag, AL, AR, U, FL, shell: 1 }); }
   /* the ears */
-  const me = {}; yield* nets130(earField130, [-.024, -.005, -.009], [.024, .05, .016], .0007, me);
+  const me = {}; yield* nets130(earField130, [-.024, -.005, -.009], [.024, .05, .016], .0011, me);
   for (const sd of [-1, 1]) {
     const b = sd < 0 ? 28 : 29, M = mM(RB[b], mS(sd, 1, 1)), n = me.P.length / 3, P = new Float32Array(n * 3), Nn = new Float32Array(n * 3), BI = new Uint8Array(n * 4), BW = new Float32Array(n * 4), tag = new Uint8Array(n).fill(6), AL = new Float32Array(n), AR = new Float32Array(n), U = new Float32Array(n), FL = new Float32Array(n);
     for (let v = 0; v < n; v++) { const x = me.P[v * 3], y = me.P[v * 3 + 1], z = me.P[v * 3 + 2]; P.set(tp130(M, x, y, z), v * 3); Nn.set(tn130(M, me.N[v * 3], me.N[v * 3 + 1], me.N[v * 3 + 2]), v * 3); BI[v * 4] = b; BW[v * 4] = 1; AL[v] = y; AR[v] = x; const inner = z < earBowl130(x, y); FL[v] = inner ? (long ? .007 : .003) * Math.max(0, 1 - y / .035) : .0015; }
@@ -363,8 +363,9 @@ float L=aL*uShell*uSz;wp.xyz+=wn*L+uGrav*L*uShell;
 vW=wp.xyz;gl_Position=uVP*wp;vN=wn;vV=uCam-wp.xyz;vD=length(vV);vC=aCol;vF=aF;vSh=uShell;}`;
     let fs = FRAG130.replace('varying vec3 vN,vV,vC,vF,vW;varying float vD;', 'varying vec3 vN,vV,vC,vF,vW;varying float vD,vSh;');
     fs = fs.replace('void main(){', 'void main(){if(vSh>0.){if(vF.z>.5)discard;vec2 sg=vec2(vF.x*1400.,vF.y*1700.);float sr=h21(floor(sg)+vec2(17.,3.));vec2 sf=fract(sg)-.5;if(sr<vSh*.95||dot(sf,sf)>(1.05-vSh)*(1.05-vSh)*.22)discard;}');
+    fs = fs.replace('float ink=smoothstep(.24,.07,facing)*uInk', 'float ink=smoothstep(.24,.07,facing)*uInk*(1.-step(.001,vSh))');
     fs = fs.replace('vec3 alb=vC*uColor.rgb*grain', 'vec3 alb=vC*uColor.rgb*(vSh>0.?.8+.3*vSh:.84)*grain');
-    if (fs.indexOf('vSh>0.?') < 0 || fs.indexOf('if(vSh>0.){') < 0) throw new Error('fur shader text changed');
+    if (fs.indexOf('step(.001,vSh)') < 0 || fs.indexOf('vSh>0.?') < 0 || fs.indexOf('if(vSh>0.){') < 0) throw new Error('fur shader text changed');
     const pr = mkProg(vs, fs); pr.locB = gl.getUniformLocation(pr.p, 'uB[0]') || gl.getUniformLocation(pr.p, 'uB'); CB130.prog = pr;
   } catch (err) { CB130.err = 'shader: ' + (err && err.message); CB130.prog = false; }
   return CB130.prog;
@@ -428,7 +429,7 @@ function catBody130(e, B, Q, t, md, v, dil) {
     if (pr.u.uFlesh) gl.uniform4f(pr.u.uFlesh, 0, 0, 0, 0);
     gl.uniformMatrix4fv(pr.u.uModel, false, B); gl.uniform4f(pr.u.uColor, 1, 1, 1, 1); gl.uniform4fv(pr.locB, BU130);
     const s = Math.hypot(B[0], B[1], B[2]); gl.uniform1f(pr.u.uSz, s); gl.uniform3f(pr.u.uGrav, 0, -.35, 0);
-    const dist = Math.hypot(e.x - camEx, e.z - camEz), shells = dist > 14 ? 0 : (long ? (dist < 5 ? 9 : 5) : (dist < 5 ? 4 : 2));
+    const dist = Math.hypot(e.x - camEx, e.z - camEz), shells = dist > 12 ? 0 : (long ? (dist < 4 ? 6 : 3) : (dist < 4 ? 3 : 1));
     for (const m of M) {
       gl.bindBuffer(gl.ARRAY_BUFFER, m.b); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib);
       gl.vertexAttribPointer(a.aPos, 3, gl.FLOAT, false, 84, 0); gl.vertexAttribPointer(a.aNor, 3, gl.FLOAT, false, 84, 12); gl.vertexAttribPointer(a.aCol, 3, gl.FLOAT, false, 84, 24); gl.vertexAttribPointer(a.aF, 3, gl.FLOAT, false, 84, 36);
@@ -441,5 +442,5 @@ function catBody130(e, B, Q, t, md, v, dil) {
     return true;
   } catch (err) { CB130.err = String(err && err.stack || err).slice(0, 400); CB130.on = false; return false; }
 }
-window.__catbody130 = { boxes: () => { const out = []; for (const [k, G] of Object.entries(CB130.geo)) if (G.ready) for (const p of G.parts) { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let v = 0; v < p.P.length / 3; v++) { const q = [0, 0, 0]; for (let j = 0; j < 4; j++) { const b = p.BI[v * 4 + j], w = p.BW[v * 4 + j]; if (!w) continue; const o = b * 12; for (let r = 0; r < 3; r++) q[r] += w * (BU130[o + r * 4] * p.P[v * 3] + BU130[o + r * 4 + 1] * p.P[v * 3 + 1] + BU130[o + r * 4 + 2] * p.P[v * 3 + 2] + BU130[o + r * 4 + 3]); } for (let r = 0; r < 3; r++) { lo[r] = Math.min(lo[r], q[r]); hi[r] = Math.max(hi[r], q[r]); } } out.push(k + ' ' + p.name + ' ' + lo.map(x => x.toFixed(3)) + ' / ' + hi.map(x => x.toFixed(3))); } return out; }, nan: () => Array.from(BU130).map((x, i) => isFinite(x) ? null : i).filter(x => x !== null), bones: () => Array.from({ length: 37 }, (_, i) => Array.from(BU130.slice(i * 12, i * 12 + 12)).map(x => +x.toFixed(3)).join(',')), prebuild: () => { if (!CB130.RB) CB130.RB = bones130(pz129({ tb: -1.5708, tc1: 0, tc2: 0, tz: 0, tz1: 0, tz2: 0, sh: 0, efL: 0, efR: 0, ep: 0, etL: 0, etR: 0, wag: 0, arc: 0 }), [], {}); CB130.job = null; for (const k of ['L', 'S']) { const G = CB130.geo[k] || (CB130.geo[k] = {}); if (!G.ready) for (const _ of build130(k === 'L', G)); } return CB130.built; }, bench: long => { if (!CB130.RB) CB130.RB = bones130(pz129({ tb: -1.5708, tc1: 0, tc2: 0, tz: 0, tz1: 0, tz2: 0, sh: 0, efL: 0, efR: 0, ep: 0, etL: 0, etR: 0, wag: 0, arc: 0 }), [], {}); const G = {}, t0 = performance.now(), it = build130(!!long, G), marks = []; let n = 0, last = t0; for (;;) { const r = it.next(); n++; const now = performance.now(); if (now - last > 300) { marks.push([n, Math.round(now - t0)]); } last = now; if (r.done) break; } return { ms: Math.round(performance.now() - t0), steps: n, marks: marks.slice(0, 20), parts: G.parts.map(p => p.name + ':' + p.P.length / 3 + '/' + p.I.length / 3) }; }, err: () => CB130.err, built: () => CB130.built, on: v => { CB130.on = v !== false; }, geo: () => Object.fromEntries(Object.entries(CB130.geo).map(([k, G]) => [k, G.ready ? G.parts.map(p => p.name + ':' + p.P.length / 3).join(' ') : 'building'])) };
+window.__catbody130 = { face: (name, yaw) => { const a = STRAY107.list.find(q => q.K.name === name); if (!a) return false; a.yaw = yaw; if (a.hold111) a.hold111.yaw = yaw; return true; }, boxes: () => { const out = []; for (const [k, G] of Object.entries(CB130.geo)) if (G.ready) for (const p of G.parts) { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let v = 0; v < p.P.length / 3; v++) { const q = [0, 0, 0]; for (let j = 0; j < 4; j++) { const b = p.BI[v * 4 + j], w = p.BW[v * 4 + j]; if (!w) continue; const o = b * 12; for (let r = 0; r < 3; r++) q[r] += w * (BU130[o + r * 4] * p.P[v * 3] + BU130[o + r * 4 + 1] * p.P[v * 3 + 1] + BU130[o + r * 4 + 2] * p.P[v * 3 + 2] + BU130[o + r * 4 + 3]); } for (let r = 0; r < 3; r++) { lo[r] = Math.min(lo[r], q[r]); hi[r] = Math.max(hi[r], q[r]); } } out.push(k + ' ' + p.name + ' ' + lo.map(x => x.toFixed(3)) + ' / ' + hi.map(x => x.toFixed(3))); } return out; }, nan: () => Array.from(BU130).map((x, i) => isFinite(x) ? null : i).filter(x => x !== null), bones: () => Array.from({ length: 37 }, (_, i) => Array.from(BU130.slice(i * 12, i * 12 + 12)).map(x => +x.toFixed(3)).join(',')), prebuild: () => { if (!CB130.RB) CB130.RB = bones130(pz129({ tb: -1.5708, tc1: 0, tc2: 0, tz: 0, tz1: 0, tz2: 0, sh: 0, efL: 0, efR: 0, ep: 0, etL: 0, etR: 0, wag: 0, arc: 0 }), [], {}); CB130.job = null; for (const k of ['L', 'S']) { const G = CB130.geo[k] || (CB130.geo[k] = {}); if (!G.ready) for (const _ of build130(k === 'L', G)); } return CB130.built; }, bench: long => { if (!CB130.RB) CB130.RB = bones130(pz129({ tb: -1.5708, tc1: 0, tc2: 0, tz: 0, tz1: 0, tz2: 0, sh: 0, efL: 0, efR: 0, ep: 0, etL: 0, etR: 0, wag: 0, arc: 0 }), [], {}); const G = {}, t0 = performance.now(), it = build130(!!long, G), marks = []; let n = 0, last = t0; for (;;) { const r = it.next(); n++; const now = performance.now(); if (now - last > 300) { marks.push([n, Math.round(now - t0)]); } last = now; if (r.done) break; } return { ms: Math.round(performance.now() - t0), steps: n, marks: marks.slice(0, 20), parts: G.parts.map(p => p.name + ':' + p.P.length / 3 + '/' + p.I.length / 3) }; }, err: () => CB130.err, built: () => CB130.built, on: v => { CB130.on = v !== false; }, geo: () => Object.fromEntries(Object.entries(CB130.geo).map(([k, G]) => [k, G.ready ? G.parts.map(p => p.name + ':' + p.P.length / 3).join(' ') : 'building'])) };
 /* ===================== [CAT BODY v1.12.29] END ===================== */
