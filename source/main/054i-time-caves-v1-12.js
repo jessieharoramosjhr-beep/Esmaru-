@@ -422,7 +422,7 @@ function tcCityStatic112(M) { TC112.terr = []; TC112.solid = [];
   const G = ST112.G, U = new Uint8Array(SX * SZ), S0 = SEED | 0, sites = [];
   const rng = (a, b, k) => { let sd = (tcHash112(a, b, S0 + k) * 4294967296) >>> 0 || 7; return () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; }; };
   const mark = (x0, z0, x1, z1) => { for (let z = Math.max(0, Math.floor(z0)); z < Math.min(SZ, Math.ceil(z1)); z++) for (let x = Math.max(0, Math.floor(x0)); x < Math.min(SX, Math.ceil(x1)); x++) U[x + z * SX] = 1; };
-  const mouths = TC112.caves.filter(c => !c.closed).map(c => { const kc = (c.kF || 0) - 1.2; return { x: c.mx + c.dx * kc, z: c.mz + c.dz * kc, yaw: c.yaw }; });
+  const mouths = TC112.caves.filter(c => !c.closed).map(c => { const kc = (c.kF || 0) - 1.2; return { x: c.mx + c.dx * kc, z: c.mz + c.dz * kc, yaw: c.yaw, river: !!c.river }; });
   const nearMouth = (x, z, r) => mouths.some(m => Math.hypot(x - m.x, z - m.z) < r);
   const nearSea = (x, z) => { for (const [dx, dz] of [[8, 0], [-8, 0], [0, 8], [0, -8], [16, 0], [-16, 0], [0, 16], [0, -16]]) if (tcH112(x + dx, z + dz) < SEA + .9) return true; return false; };
   /* the blocks between the roads, and what each one is */
@@ -478,7 +478,7 @@ function tcCityStatic112(M) { TC112.terr = []; TC112.solid = [];
   /* the promenade: palms in a row along the top of the beach */
   for (let z = 4; z < SZ - 4; z += 2) for (let x = 4; x < SX - 4; x += 2) { const h = tcH112(x, z); if (h > SEA + 2.6 && h < SEA + 3.4 && tcHash112(x, z, S0 + 9) < .07 && !nearMouth(x, z, 8)) { trees.push({ x, z, sp: 'palm119', h: 8 + tcHash112(z, x, S0) * 4, seed: tcHash112(x, z, S0 + 31) }); mark(x - 1, z - 1, x + 2, z + 2); } }
   /* each cave's mouth is a mirador now: a railing six metres out */
-  for (const m of mouths) { const fx = -Math.sin(m.yaw), fz = -Math.cos(m.yaw), sx = Math.cos(m.yaw), sz = -Math.sin(m.yaw), g0 = tcH112(m.x + fx * 6, m.z + fz * 6);
+  for (const m of mouths) { if (m.river) continue;   /* the river cave's mirador is a deck over its pool (055zf) */ const fx = -Math.sin(m.yaw), fz = -Math.cos(m.yaw), sx = Math.cos(m.yaw), sz = -Math.sin(m.yaw), g0 = tcH112(m.x + fx * 6, m.z + fz * 6);
     for (let s = -6; s <= 6; s += 1.5) { const x = m.x + fx * 6 + sx * s, z = m.z + fz * 6 + sz * s; M.box(x - .06, g0, z - .06, x + .06, g0 + 1.05, z + .06, [.25, .28, .3]); }
     M.quad([m.x + fx * 6 - sx * 6, g0 + 1.05, m.z + fz * 6 - sz * 6], [m.x + fx * 6 + sx * 6, g0 + 1.05, m.z + fz * 6 + sz * 6], [m.x + fx * 6 + sx * 6, g0 + 1.15, m.z + fz * 6 + sz * 6], [m.x + fx * 6 - sx * 6, g0 + 1.15, m.z + fz * 6 - sz * 6], [.25, .28, .3], 0, [fx, 0, fz]); }
   for (const t of trees) mark(t.x - 1.5, t.z - 1.5, t.x + 1.5, t.z + 1.5);
