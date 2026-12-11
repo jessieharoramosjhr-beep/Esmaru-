@@ -51,7 +51,7 @@ function bones130(Q, o, X) {
     o[b] = th; o[b + 1] = sh; o[b + 2] = mt; o[b + 3] = mM(mt, mT(0, -.065, 0), mRx(-n2), mRz(-ab), mRx(Q[k + '3'] || 0));
   }
   const N = mM(chest, mT(0, .238, -.17), mRx(Q.na)); o[2] = N;
-  const Hd = mM(N, mT(0, .085, -.004), mRx(-Q.na), mRx(-arc), mRz(-Q.rol), mRx(-Q.pit), mRy(Q.hy), mRx(Q.hp), mRz(Q.hr), mT(0, .016, 0)); o[3] = Hd;
+  const Hd = mM(N, mT(0, .085, -.004), mRx(-Q.na), mRx(-arc), mRz(-Q.rol), mRx(-Q.pit), mRy(Q.hy), mRx(Q.hp), mRz(Q.hr), mT(0, .016, 0), mS(X.hk || 1, X.hk || 1, X.hk || 1)); o[3] = Hd;
   /* the tail: ten joints, the curl and the turn spread smoothly round points a third and two thirds of the way up */
   let T = mM(pelvis, mT(0, .222, .205), mRz(Q.tz), mRx(Q.tb)); const g = (s, m) => Math.exp(-((s - m) * (s - m)) / (2 * .035 * .035)) / (.035 * 2.5066);
   for (let i = 0; i < 10; i++) { o[18 + i] = T; const s = (i + 1) * .03; T = mM(T, mT(0, -.03, 0), mRx((Q.tc1 * g(s, .1) + Q.tc2 * g(s, .2)) * .03), mRz((Q.tz1 * g(s, .1) + Q.tz2 * g(s, .2)) * .03)); }
@@ -104,8 +104,8 @@ function bodyPrims130(R) {
   P.push(E130([0, .2, .118], [.064, .07, .072], { k: .04, f: .02 }));
   P.push(E130([0, .22, .165], [.05, .052, .052], { k: .03, f: .02 }));
   /* the primordial pouch: loose skin and fur hanging low between the back legs, and the belly fringe of a longhair */
-  P.push(E130([0, .13, .05], [.05, .04, .075], { k: .04, f: .022, g: 0, pouch: 1 }));
-  P.push(E130([0, .118, -.01], [.052, .03, .09], { k: .04, f: .03, only: 'L', pouch: 1 }));
+  P.push(E130([0, .142, .05], [.05, .034, .075], { k: .04, f: .02, g: 0, pouch: 1 }));
+  P.push(E130([0, .132, -.01], [.05, .024, .085], { k: .04, f: .024, only: 'L', pouch: 1 }));
   /* neck and the longhair's ruff, a mane round the neck and down the chest */
   P.push(C130(J(1, 0, .235, -.15), J(2, 0, .07, 0), .046, .034, { k: .035, f: .028 }));
   P.push(E130([0, .21, -.165], [.064, .074, .052], { k: .035, f: .03, only: 'L' }));
@@ -120,7 +120,7 @@ function bodyPrims130(R) {
     const t = sd < 0 ? 10 : 14, hip = org130(R[t]), kn = org130(R[t + 1]), hk = org130(R[t + 2]), pw = org130(R[t + 3]);
     P.push(C130(hip, kn, .04, .022, { k: .03, f: .02 }));                                              /* thigh */
     P.push(E130([sd * .042, .168, .128], [.034, .056, .052], { k: .03, f: .022 }));                    /* the big haunch muscles */
-    P.push(E130([sd * .044, .118, .158], [.03, .056, .04], { k: .03, f: .032, only: 'L' }));           /* a longhair's trousers */
+    P.push(E130([sd * .044, .135, .156], [.03, .05, .04], { k: .03, f: .028, only: 'L' }));           /* a longhair's trousers */
     P.push(C130(kn, hk, .019, .0105, { k: .016, f: .012 }));                                           /* shin */
     P.push(E130([kn[0], kn[1] - .03, kn[2] + .012], [.015, .03, .017], { k: .014, f: .01 }));          /* calf */
     P.push(E130([hk[0], hk[1] + .003, hk[2] + .008], [.0085, .011, .0095], { k: .008, f: .006 }));     /* the point of the hock */
@@ -129,7 +129,7 @@ function bodyPrims130(R) {
     for (let k = -1.5; k <= 1.5; k++) P.push(E130([pw[0] + k * .0064, .007, pw[2] - .029], [.005, .0058, .006], { k: .005, f: .003 }));
   }
   /* the tail, thick at the root and plumed on a longhair */
-  const fl = [.02, .032, .042, .044, .036, .02];
+  const fl = [.018, .034, .05, .057, .052, .034];
   for (let i = 0; i < 6; i++) { const a = J(18, 0, 0, 0), z0 = .2 + i * .05, z1 = z0 + .05; P.push(C130([0, a[1], z0], [0, a[1], z1], .0165 - i * .0013, .0165 - (i + 1) * .0013, { k: .02, f: fl[i], g: .002 })); }
   return P;
 }
@@ -418,7 +418,8 @@ function catBody130(e, B, Q, t, md, v, dil) {
     const ck = key + ':' + (typeof v === 'string' ? v : 'c' + v), M = CB130.coat[ck] || (CB130.coat[ck] = paint130(G, C));
     /* bones: the pose, the cat's own size, the belly pouch swinging with the stride */
     const c129 = e.c129, sw = c129 ? Math.min(1, c129.sp / .3) : 0, ph = c129 ? c129.ph * 6.2832 : 0;
-    const cur = bones130(Q, [], { bow: e.kind === 'cream' || e.coat111 === 'cream' ? 1 : 0, dil: dil || 1, pz: Math.sin(ph + 1.2) * .09 * sw, px: Math.sin(ph * 2 + .4) * .05 * sw });
+    const hk = e.young111 ? 1.3 : (e.kind === 'cream' || e.coat111 === 'cream') ? 1.2 : e.male111 ? 1.07 : 1;
+    const cur = bones130(Q, [], { hk,  bow: e.kind === 'cream' || e.coat111 === 'cream' ? 1 : 0, dil: dil || 1, pz: Math.sin(ph + 1.2) * .09 * sw, px: Math.sin(ph * 2 + .4) * .05 * sw });
     for (let i = 0; i < 37; i++) { const m = mM(cur[i], inv130(CB130.RB[i])), o = i * 12; BU130[o] = m[0]; BU130[o + 1] = m[4]; BU130[o + 2] = m[8]; BU130[o + 3] = m[12]; BU130[o + 4] = m[1]; BU130[o + 5] = m[5]; BU130[o + 6] = m[9]; BU130[o + 7] = m[13]; BU130[o + 8] = m[2]; BU130[o + 9] = m[6]; BU130[o + 10] = m[10]; BU130[o + 11] = m[14]; }
     /* the program, lit like the old fur */
     const F = HU.frame; if (!F) return false;
