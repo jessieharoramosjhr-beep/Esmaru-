@@ -536,9 +536,20 @@ vec3 g9cliff(G9Q vec3 w,float nr,float coast){float col=w.x*.85+w.z*.85;float ji
  float band=fract(w.y*.31+g9n(w.xz*.08)*.7);vec3 c=mix(vec3(.13,.125,.13),vec3(.25,.23,.22),g9f(vec2(col*.6,w.y*.9)));c=mix(c,vec3(.45,.2,.12),smoothstep(.88,.91,band)*(1.-smoothstep(.95,.98,band)));
  c*=1.-.55*nr*g9line(cj-.5+.03,.035);c*=1.-.35*nr*g9line(band-.5,.012);float lc=smoothstep(.64,.72,g9f(vec2(col,w.y)*1.2));c=mix(c,mix(vec3(.5,.53,.45),vec3(.8,.55,.15),coast),lc*.55);return c;}
 vec3 g9grass(G9Q vec3 w,float nr,float wetc){float dry=clamp(smoothstep(.62,.3,wetc)*.8+uG9Dry*(.25+.7*(1.-wetc))-.08+(g9f(w.xz*.12)-.5)*.35,0.,.72);
- vec3 c=mix(mix(vec3(.17,.31,.09),vec3(.3,.4,.13),g9n(w.xz*.33)),mix(vec3(.35,.37,.2),vec3(.29,.29,.17),g9n(w.xz*.4)),dry);c*=.82+.3*g9f(w.xz*1.1);
- float a=g9h(floor(w.xz*3.))*6.283;vec2 d=vec2(cos(a),sin(a));G9Q vec2 f=fract(w.xz*3.)-.5;float s=g9line(dot(f,vec2(-d.y,d.x)),.035)*step(abs(dot(f,d)),.3);
- c=mix(c,c*.45,s*nr*.75);float fl=step(.993,g9h(floor(w.xz*7.)))*(1.-dry)*(1.-uG9Dry);c=mix(c,vec3(.95,.82,.2),fl*nr);return c;}
+ vec3 c=mix(mix(vec3(.15,.27,.08),vec3(.25,.35,.11),g9n(w.xz*.33)),mix(vec3(.36,.35,.2),vec3(.3,.28,.17),g9n(w.xz*.4)),dry);c*=.84+.28*g9f(w.xz*1.1);
+ /* 1.13: grass as a sward, not a flat colour: clumps (tussocks) each with their own shade and tint, shadowed gaps with soil
+    between them, fine blades laid in the clump's own direction with lit tips, and dead straw blades among the living ones.
+    Every scale fades into the next with distance, so far off it settles to the clumps' average colour. */
+ if(nr>.02){G9Q vec2 wq=w.xz*2.2+vec2(g9n(w.xz*1.3)-.5,g9n(w.xz*1.3+31.)-.5)*1.4+vec2(g9n(w.xz*4.1+5.)-.5,g9n(w.xz*4.1+9.)-.5)*.5;vec3 v=g9v(wq);float id=v.z;
+  c*=.88+.22*id;c=mix(c,c*vec3(1.08,1.02,.78),smoothstep(.55,1.,id)*.5);c=mix(c,c*vec3(.9,1.02,1.08),smoothstep(.45,0.,id)*.35);
+  c*=1.-.14*nr*smoothstep(.2,.8,v.x);
+  float gap=(1.-smoothstep(0.,.1+.12*g9n(w.xz*3.3),v.y))*smoothstep(.35,.75,g9n(w.xz*.9+13.))*nr;c=mix(c,mix(vec3(.13,.12,.07),vec3(.21,.18,.12),dry),gap*(.25+.25*dry));
+  float a=id*6.283+g9n(w.xz*.5)*1.2;vec2 d=vec2(cos(a),sin(a)),e=vec2(-d.y,d.x);G9Q vec2 r=vec2(dot(w.xz,d),dot(w.xz,e));
+  float hf=1.-smoothstep(5.,16.,vD);float b0=g9n(r*vec2(4.,9.));float b1=mix(b0,g9n(r*vec2(13.,38.)),hf),b2=mix(g9n(r*vec2(6.,13.)+7.7),g9n(r*vec2(21.,60.)+7.7),hf);float bl=b1*.55+b2*.45;
+  float bc=smoothstep(.22,.82,bl);c*=mix(1.,.55+.65*bc,nr*(.45+.55*hf));c=mix(c,c*vec3(.85,1.05,.8),(1.-bc)*.4*nr);
+  float tip=smoothstep(.8,.97,g9h(floor(w.xz*17.)+floor(id*9.)))*nr;c=mix(c,c*1.3+vec3(.035,.04,.005),tip*.55);
+  float straw=smoothstep(.78,.92,b2)*(.12+.9*dry)*nr;c=mix(c,mix(vec3(.43,.39,.24),vec3(.5,.45,.3),b1),straw*.4);}
+ float fl=step(.993,g9h(floor(w.xz*7.)))*(1.-dry)*(1.-uG9Dry);c=mix(c,vec3(.95,.82,.2),fl*nr);return c;}
 vec3 g9seabed(G9Q vec3 w,float nr,float rk,float sg,float alg,float bs){vec3 c=mix(mix(vec3(.5,.48,.44),vec3(.42,.4,.37),g9f(w.xz*.3)),mix(vec3(.76,.71,.56),vec3(.66,.6,.46),g9f(w.xz*.3)),uG9Gold);float r=sin(dot(w.xz,vec2(.7,.71))*4.4+g9n(w.xz*.5)*3.);c*=.9+.1*smoothstep(-.4,.8,r);c=mix(c,c*.72,g9line(r-.9,.12)*nr*.6);
  c=mix(c,g9black(w,nr,.3),bs);
  if(rk>.02){vec3 v=g9v(w.xz*1.2);vec3 rc=mix(vec3(.14,.13,.13),vec3(.3,.27,.25),v.z)*(.65+.5*(1.-v.x));rc=mix(rc,vec3(.04),(1.-smoothstep(0.,.07,v.y))*nr*.8);

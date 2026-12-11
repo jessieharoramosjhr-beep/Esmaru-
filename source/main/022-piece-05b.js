@@ -36,7 +36,7 @@ function setPushers89() {
   if (typeof fs === 'string' && fs.indexOf('uniform sampler2D uF,uC,uD;') >= 0 && fs.indexOf('if(uInk>0.){float g=vn(u/uPx*.42)') >= 0) {
     fs = fs.replace('if(uInk>0.){float g=vn(u/uPx*.42)', 'if(uInk>0.&&z0<.99999){vec2 fc=gl_FragCoord.xy+vec2(uBoil*1.7,uBoil*.9);float L0=lum(c);float fd=(1.-smoothstep(18.,60.,d))*smoothstep(.85,1.05,d);float wob=vn(fc*.05+uBoil)*1.6;'
       + 'float br=step(.32,vn(fc*vec2(.035,.11)));float h1=(1.-smoothstep(.07,.17,abs(fract((fc.x+fc.y+wob)/9.)-.5)))*br;float h2=(1.-smoothstep(.07,.17,abs(fract((fc.x-fc.y+wob)/10.5)-.5)))*step(.3,vn(fc*vec2(.1,.03)+7.));'
-      + 'float k1=smoothstep(.2,.09,L0)*fd,k2=smoothstep(.1,.035,L0)*fd;c*=1.-uInk*(.42*h1*k1+.36*h2*k2);}'
+      + 'float k1=smoothstep(.2,.09,L0)*fd,k2=smoothstep(.1,.035,L0)*fd;c*=1.-uInk*(.2*h1*k1+.15*h2*k2);}'
       + 'if(uInk>0.){float g=vn(u/uPx*.42)');
   }
   return old.call(this, vs, fs); }; }
