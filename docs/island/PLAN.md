@@ -31,3 +31,12 @@ At about 320 m across the island has room for one peak, two or three ravines 10�
 - Mesh data grows about 57% with width. Height adds almost nothing until the terrain uses it.
 - Frame rate cannot be measured here: the headless browser draws in software at 1–9 fps whatever the size. The iPhone 13/14 test decides it.
 - The current generator, given 320 m, makes about 54,000 m² of land but still only 17 m high. Steps 2 and 3 change the shape, not just the size.
+
+## Steps 2, 3 and 6: done in 1.13.0 (source/main/055za-island-relief-v1-13.js)
+- New games are 320 × 320 m and 80 m tall (terrain version 4). Saves keep the size and terrain version they were made with, and the game reloads at that size (checked with a 256 × 48 save).
+- One massif on the side of the island away from the river, summit 46–48 m above the sea on seed 424242, rising gently from the edge of Ash Vale (a buildable saddle) and steeply near the top.
+- Three barrancos (one forks) from below the summit to the sea; high sea cliffs where the massif meets the coast, slopes elsewhere.
+- Ash Vale's middle and the river side keep their old shape, so the hall, the quarters, the landing and Camino del Puerto still find their places.
+- No face is steeper than the ground mesh can draw: land is lowered until it stands at most 3 m above each neighbour (about 70°). Steeper steps were drawn as flat stone walls that stacked into staircases.
+- Steep faces are bare rock; rock is dark basalt with ochre weathering (ART-STANDARDS palette).
+- Still to do: islets and stacks (step 4) and building in water by era (step 5).
