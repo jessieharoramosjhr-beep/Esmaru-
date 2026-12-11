@@ -1,3 +1,13 @@
+# 1.13.1 — Real grass, Valle de la Ceniza, cats from life
+
+- **The little grass triangles and flat flowers are gone.** They were the first grass in the game: every blade one flat triangle, every flower six flat triangles lying on the ground, all one colour. The small yellow squares on the grass are gone too (flowers painted into the ground as square cells), and so are the pale square specks (the lit blade tips were drawn on a square grid; they now follow the blades).
+- **Grass tufts made of real blades** grow over open grass all over the island: thin, tapering, curving blades, each its own length, lean and shade, dark at the foot and lighter to the tip, some dry straw, and on some tufts seed stalks with their heads. They are the olive of the grass ground, so they sit in it rather than on it.
+- **Wildflowers** grow in patches, not evenly: white daisies, yellow and violet heads held just above the grass on short bowed stems, with a rosette of leaves at the foot. They replace the tall pin-like flowers around the village.
+- Tufts and flowers sway in the wind and part when you walk through them. The tufts and flowers where grass meets stone, sand and paths use the same new meshes, and the low creeping mats there are now cushions of small olive leaves instead of flat lime ovals. Drawn within about 46 m (32 m on Balanced, none on Performance); the village keeps its own denser scatter with a lighter tuft.
+- **Ash Vale is Valle de la Ceniza** everywhere: the heading, the map, the places list, dialogue and the journal. Saves, settings and the worlds list made before this are converted when they load.
+- **Cats from life** (from the cats branch): cats walk, eat, greet, sit, loaf and lounge the way the filmed reference cat does, blending from pose to pose, with a one-piece furred body over a real skeleton, slit pupils, blinking lids and a plume tail that curls. **Sitting:** your body sits on chairs, stools and hay bales in third person, timed from a filmed sit. **Stared at:** people react when you stare at them.
+- Checked: all five modes start without errors; the meadow was looked at in First Light (seed 424242) from mid distance and close up; walked with a controller.
+
 # 1.13.0 — The bigger island (build `esmaru-1.13.0-202612111433`)
 
 - **New games are made on a bigger, taller island.** The world is 320 m across instead of 256, and 80 m tall instead of 48. The land is about 54,000 m² against 34,000 before.

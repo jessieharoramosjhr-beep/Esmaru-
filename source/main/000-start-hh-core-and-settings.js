@@ -522,15 +522,11 @@ const chunks=[];for(let i=0;i<NCX*NCZ;i++)chunks.push({cx:i%NCX,cz:(i/NCX)|0,op:
 
 function meshChunk(c){
   const x0=c.cx*CH,z0=c.cz*CH;const V=[],I=[],WV=[],WI=[],EV=[],EI=[],RV=[[],[],[]],RI=[[],[],[]],FV=[[],[],[]],FI=[[],[],[]];let nv=0,wn=0,en=0;
-  // Wildflowers are batched by palette so they remain cheap to draw on mobile.
-  const addFlower=(cx,cy,cz,kind,scale)=>{const v=FV[kind],ix=FI[kind],r=.045*scale,top=cy+.045*scale;for(let j=0;j<6;j++){const a=j*Math.PI/3,aa=a+.38,ab=a-.38;const pts=[[cx,top,cz],[cx+Math.cos(aa)*r*1.55,top+.006*scale,cz+Math.sin(aa)*r*1.55],[cx+Math.cos(ab)*r*1.55,top+.006*scale,cz+Math.sin(ab)*r*1.55]];for(const q of pts)v.push(q[0],q[1],q[2],0,1,0);const n=v.length/6;ix.push(n-3,n-2,n-1)}};
   // Small faceted stones soften the transition between grassy ground, beaches, and exposed rock.
   // They are decorative world-space meshes: no collision, no harvesting, and deterministic per seed.
   const addRock=(cx,cy,cz,rx,ry,rz,kind,rot)=>{const v=RV[kind],ix=RI[kind],cs=Math.cos(rot),sn=Math.sin(rot),base=v.length/6;
     for(let i=0;i<crownV.length;i+=6){const px=crownV[i],py=crownV[i+1],pz=crownV[i+2],nx=crownV[i+3],ny=crownV[i+4],nz=crownV[i+5];
       const rnx=nx*cs-nz*sn,rnz=nx*sn+nz*cs,nl=Math.hypot(rnx,ny,rnz)||1;v.push(cx+(px*rx*cs-pz*rz*sn),cy+py*ry,cz+(px*rx*sn+pz*rz*cs),rnx/nl,ny/nl,rnz/nl);ix.push(base+(i/6));}};
-  // Sparse, crossed grass blades add a natural silhouette without changing collision or harvesting.
-  const addBlade=(cx,cy,cz,ang,h,w)=>{const cs=Math.cos(ang),sn=Math.sin(ang);const bx=cs*w*.5,bz=sn*w*.5;const tipX=cx+sn*w*.08,tipZ=cz-cs*w*.08;const pts=[[cx-bx,cy,cz-bz],[cx+bx,cy,cz+bz],[tipX,cy+h,tipZ]];for(const pt of pts)EV.push(pt[0],pt[1],pt[2],0,1,0);EI.push(en,en+1,en+2);en+=3;};
   for(let y=0;y<SY;y++)for(let z=z0;z<z0+CH;z++)for(let x=x0;x<x0+CH;x++){
     const b=world[IDX(x,y,z)];if(!b||b===LEAVES||(b===BID.bush&&!skipBushLump)||(b===LOG&&treeTrunkCells.has(IDX(x,y,z)))||saplingCellSet.has(IDX(x,y,z))||(skinCells&&skinCells.has(IDX(x,y,z))))continue;const d=B[b];
     if((b===GRASS||b===SAND||b===STONE)&&terrainHeights[x+z*SX]===y&&!roadT[x+z*SX]&&!rfBand(x,z)){
@@ -539,8 +535,7 @@ function meshChunk(c){
         const px=x+.2+hash3(x,z,219,SEED)*.6,pz=z+.2+hash3(x,z,221,SEED)*.6;
         const ground=(naturalCornerY(x,z,y+1)+naturalCornerY(x+1,z,y+1)+naturalCornerY(x,z+1,y+1)+naturalCornerY(x+1,z+1,y+1))*.25+.015;
         const kind=Math.min(2,(hash3(x,z,223,SEED)*3)|0);addRock(px,ground+ry*.58,pz,rx,ry,rz,kind,hash3(x,z,225,SEED)*Math.PI);}}
-    if(b===GRASS&&terrainHeights[x+z*SX]===y&&!roadT[x+z*SX]&&!rfBand(x,z)){const r=hash3(x,z,31,SEED);const ground=(naturalCornerY(x,z,y+1)+naturalCornerY(x+1,z,y+1)+naturalCornerY(x,z+1,y+1)+naturalCornerY(x+1,z+1,y+1))*.25+.035;if(r>.69){const count=r>.93?3:(r>.82?2:1);for(let gi=0;gi<count;gi++){const rr=hash3(x+gi*13,z-gi*7,47,SEED);const gx=x+.18+rr*.64,gz=z+.18+hash3(x,z+gi*17,53,SEED)*.64;const ht=.16+hash3(x+gi,z,61,SEED)*.19;const wd=.075+rr*.045;addBlade(gx,ground,gz,rr*Math.PI,ht,wd);addBlade(gx,ground,gz,rr*Math.PI+Math.PI*.5,ht*.82,wd*.88)}}
-      const fl=hash3(x,z,83,SEED);if(fl>.966){const fx=x+.22+hash3(x,z,89,SEED)*.56,fz=z+.22+hash3(x,z,97,SEED)*.56,kind=Math.min(2,(hash3(x,z,101,SEED)*3)|0),sc=.75+hash3(x,z,103,SEED)*.8;addBlade(fx,ground,fz,hash3(x,z,107,SEED)*Math.PI,.12*sc,.026*sc);addFlower(fx,ground+.105*sc,fz,kind,sc)}}
+    /* 1.13.1: the old flat grass triangles and flat flowers are gone; grass is the ground shader, the swaying tufts and the wildflowers (031, 055zc) */
     if(b===WATER){
       for(let f=0;f<6;f++){const F=FACES[f];const nx=x+F.n[0],ny=y+F.n[1],nz=z+F.n[2];if(ny<0)continue;const nb=get(nx,ny,nz);
         if(nb===WATER)continue;if(nb&&!B[nb].trans)continue;if(nx<0||nz<0||nx>=SX||nz>=SZ)continue;

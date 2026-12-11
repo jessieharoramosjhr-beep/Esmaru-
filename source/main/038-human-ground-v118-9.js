@@ -547,9 +547,9 @@ vec3 g9grass(G9Q vec3 w,float nr,float wetc){float dry=clamp(smoothstep(.62,.3,w
   float a=id*6.283+g9n(w.xz*.5)*1.2;vec2 d=vec2(cos(a),sin(a)),e=vec2(-d.y,d.x);G9Q vec2 r=vec2(dot(w.xz,d),dot(w.xz,e));
   float hf=1.-smoothstep(5.,16.,vD);float b0=g9n(r*vec2(4.,9.));float b1=mix(b0,g9n(r*vec2(13.,38.)),hf),b2=mix(g9n(r*vec2(6.,13.)+7.7),g9n(r*vec2(21.,60.)+7.7),hf);float bl=b1*.55+b2*.45;
   float bc=smoothstep(.22,.82,bl);c*=mix(1.,.55+.65*bc,nr*(.45+.55*hf));c=mix(c,c*vec3(.85,1.05,.8),(1.-bc)*.4*nr);
-  float tip=smoothstep(.8,.97,g9h(floor(w.xz*17.)+floor(id*9.)))*nr;c=mix(c,c*1.3+vec3(.035,.04,.005),tip*.55);
+  float tip=smoothstep(.8,.95,b1)*smoothstep(.4,.7,b0)*hf*nr;c=mix(c,c*1.3+vec3(.035,.04,.005),tip*.55);
   float straw=smoothstep(.78,.92,b2)*(.12+.9*dry)*nr;c=mix(c,mix(vec3(.43,.39,.24),vec3(.5,.45,.3),b1),straw*.4);}
- float fl=step(.993,g9h(floor(w.xz*7.)))*(1.-dry)*(1.-uG9Dry);c=mix(c,vec3(.95,.82,.2),fl*nr);return c;}
+ /* 1.13.1: the painted flower squares are gone; the flowers are real ones now (055zc) */return c;}
 vec3 g9seabed(G9Q vec3 w,float nr,float rk,float sg,float alg,float bs){vec3 c=mix(mix(vec3(.5,.48,.44),vec3(.42,.4,.37),g9f(w.xz*.3)),mix(vec3(.76,.71,.56),vec3(.66,.6,.46),g9f(w.xz*.3)),uG9Gold);float r=sin(dot(w.xz,vec2(.7,.71))*4.4+g9n(w.xz*.5)*3.);c*=.9+.1*smoothstep(-.4,.8,r);c=mix(c,c*.72,g9line(r-.9,.12)*nr*.6);
  c=mix(c,g9black(w,nr,.3),bs);
  if(rk>.02){vec3 v=g9v(w.xz*1.2);vec3 rc=mix(vec3(.14,.13,.13),vec3(.3,.27,.25),v.z)*(.65+.5*(1.-v.x));rc=mix(rc,vec3(.04),(1.-smoothstep(0.,.07,v.y))*nr*.8);
