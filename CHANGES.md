@@ -1,3 +1,9 @@
+# 1.13.2 — The village by the river
+
+- **The village no longer floats over the river.** On the bigger island the village stands about 11 m above the river, and the bank below it had become a rock wall 9-12 m high with the village on top. New games now have a real river valley: the land eases down to the floodplain over up to 34 m, and the ground between the village and the river is shaped into a walkable grassy slope. The village's own ground, the houses, lots, roads and the water are left as they are; trees on ground that moved are cleared, as at the village edge.
+- New games use terrain version 5. Saved games keep the ground they were made with.
+- Checked on a new sandbox world (seed 777) from the river bank where the wall was: the ground rises 18, 21, 22, 23, 25, 26, 28 m from the river to the village. All five modes start; walked with a controller.
+
 # 1.13.1 — Real grass, Valle de la Ceniza, cats from life
 
 - **The little grass triangles and flat flowers are gone.** They were the first grass in the game: every blade one flat triangle, every flower six flat triangles lying on the ground, all one colour. The small yellow squares on the grass are gone too (flowers painted into the ground as square cells), and so are the pale square specks (the lit blade tips were drawn on a square grid; they now follow the blades).
