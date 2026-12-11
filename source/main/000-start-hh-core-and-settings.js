@@ -589,9 +589,9 @@ uniform float uT;uniform vec4 uGR;uniform vec3 uCamF;uniform float uDbgP;uniform
 vec3 ground(vec3 p,vec2 u){float k=-u.x-1.;float sl=vG.x,wet=vG.y,fert=vG.z,sk=vG.w;float hh=p.y-float(${SEA});if(sk>.5){p=vec3(p.x+p.z*.6,p.y,p.y*1.4+p.z*.4);}
 float n1=sin(p.x*.093+sin(p.z*.061)*2.3)*sin(p.z*.087+sin(p.x*.049)*1.9);float n2=sin(p.x*.31+p.z*.17+sin(p.z*.23)*1.4)*sin(p.z*.29-p.x*.13);float n3=sin(p.x*1.7+sin(p.z*1.3))*sin(p.z*1.9+sin(p.x*1.1));float n4=sin(p.x*.021+p.z*.017)*sin(p.z*.024-p.x*.011);
 vec3 g=mix(vec3(.22,.27,.13),vec3(.31,.34,.17),.5+.5*n1);g=mix(g,vec3(.33,.31,.18),smoothstep(.2,.9,n4*.5+.5)*.5);g=mix(g,vec3(.27,.24,.15),smoothstep(.45,.85,n2*.5+.5)*.4);
-vec3 dirt=vec3(.29,.24,.18),rock=vec3(.38,.37,.35),sand=vec3(.48,.44,.35),scree=vec3(.35,.33,.3),mud=vec3(.15,.12,.09),loam=vec3(.19,.24,.1);
+vec3 dirt=vec3(.29,.24,.18),rock=vec3(.25,.255,.25),sand=vec3(.48,.44,.35),scree=vec3(.31,.3,.28),mud=vec3(.15,.12,.09),loam=vec3(.19,.24,.1);
 g=mix(g,mix(loam,vec3(.24,.19,.12),smoothstep(.35,.85,n2*.5+.5)*.5),fert*.8);float st=smoothstep(9.,24.,hh+n4*4.)*(1.-.65*uLush);g=mix(g,mix(vec3(.3,.31,.24),scree,.35+.3*n2),st*.65);g=mix(g,g*vec3(1.02,1.24,.8)+vec3(.0,.022,0.),uLush*.85);
-vec3 c=k<.5?g:k<1.5?mix(sand,dirt,.15+.15*n2):k<2.5?mix(rock,rock*.78,.5+.5*n2):mix(mix(dirt,vec3(.23,.19,.14),.5+.5*n2),loam*.9,fert*.5);
+vec3 c=k<.5?g:k<1.5?mix(sand,dirt,.15+.15*n2):k<2.5?mix(mix(rock,rock*.8,.5+.5*n2),vec3(.42,.35,.26),smoothstep(.55,.95,n3*.5+.5)*smoothstep(-.2,.6,n2)*.55):mix(mix(dirt,vec3(.23,.19,.14),.5+.5*n2),loam*.9,fert*.5);
 if(k<.5||k>2.5){float oc=uLush*smoothstep(.62,.9,n3*.5+.5)*smoothstep(.3,.55,sl);c=mix(c,mix(dirt,scree,st),smoothstep(.3+.32*uLush,.65+.22*uLush,sl+n2*.1));c=mix(c,mix(scree,rock,.5+.5*n3),max(smoothstep(.55+.27*uLush,.8+.15*uLush,sl),oc));c=mix(c,rock,smoothstep(.8+.1*uLush,.98+.02*uLush,sl));}if(k>1.5&&k<2.5)c=mix(c,g*.95,uLush*(1.-smoothstep(.25,.62,sl))*(.5+.4*smoothstep(.3,.7,n2*.5+.5)));
 if(sk>.5){c*=.86+.14*smoothstep(.15,.85,fract(p.y*1.1+n2*.35));c=mix(c,c*vec3(.82,.84,.8),.5+.5*n3);}
 float wt=wet*(1.-.6*smoothstep(.6,1.,sl));c=mix(c,(k>.5&&k<1.5)?c*.6:mix(mud,c*.5,.3),wt*.85);
