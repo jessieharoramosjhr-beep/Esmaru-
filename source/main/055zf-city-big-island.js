@@ -109,4 +109,15 @@ if (typeof tcNowSetup112 === 'function') { const old = tcNowSetup112; tcNowSetup
    was drawn where the tree stood in the 1400s, and with the ground of the city under it, a log hung in the air) */
 if (typeof plDressTree === 'function') { const old = plDressTree; plDressTree = function (tr) { const r = old.apply(this, arguments);
   try { if (TC112.vis && TC112.vis.era === 'now' && tr && (tr._phase === 'fallen' || tr._phase === 'snag')) { PL.dress = null; return 'gone'; } } catch (_) {} return r; }; }
+/* the sea fog of the present day fell on the visions. The island's sea-fog weather (039) feeds every lit program its bank,
+   its mist and the shadow it casts, each frame, with today's sun. The vision read the sky with the fog off but drew its
+   ground with the fog's uniforms still on: when the fog was in and the sun high, the fog's shadow lay over the whole of 2026
+   and the hills came out a flat dark teal (the first vision of a session often escaped it, the next ones did not). While a
+   vision is drawn every lit program is fed the fog as off; the island's own frame feeds it again after */
+if (typeof tcRender112 === 'function') { const old = tcRender112; tcRender112 = function () {
+  const F = typeof FOG119 !== 'undefined' ? FOG119 : null; if (!F || !F.on || typeof fog9Uniforms !== 'function') return old.apply(this, arguments);
+  F.on = false;
+  try { const list = (typeof L116 !== 'undefined' && L116.progs) ? L116.progs.slice() : []; if (list.indexOf(progT) < 0) list.push(progT);
+    for (const pr of list) if (pr && pr.p && pr.u && pr.u.uF9B) { gl.useProgram(pr.p); fog9Uniforms(pr); }
+    return old.apply(this, arguments); } finally { F.on = true; } }; }
 /* ===================== [2026 CITY ON THE BIG ISLAND v1.13.3] END ===================== */
