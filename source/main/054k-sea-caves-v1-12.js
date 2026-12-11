@@ -319,10 +319,10 @@ function scCave112(c, rm, M, R) {
     if (placed.some(q => Math.hypot(q.x - p0[0], q.z - p0[2]) < q.r + rh)) continue;
     rm.mat = R() < .8 ? 1 : 3; scBlock112(rm, p0[0], lo + sy * .4, p0[2], sx, sy, sz, R() * 6.28, 1, .78, 3); rm.mat = 0; placed.push({ x: p0[0], z: p0[2], r: rh }); i++; }
   /* limpets at the waterline, on the wet rock as drawn: each a low cone, its rim pressed to the rock */
-  for (let i = 0, n = Math.min(cand.length, 26); i < n; i++) { const q = cand[Math.floor(R() * cand.length)], rr = .018 + R() * .014, hgt = rr * (.55 + R() * .2);
+  if (!c.river) for (let i = 0, n = Math.min(cand.length, 26); i < n; i++) { const q = cand[Math.floor(R() * cand.length)], rr = .018 + R() * .014, hgt = rr * (.55 + R() * .2);
     scLimpet112(M, q, rr, hgt, R); }
   /* a bleached log washed up at the tide line: it lies on the sand, resting on the highest of it, sunk a little */
-  for (let tries = 0; tries < 12; tries++) { const k = kF - 2.5 - R() * 3, s = (R() < .5 ? -1 : 1) * (2.2 + R() * 3), p = W(k, s, 0), a = R() * 3.1, L = 1.6 + R() * 1.4, r = .11;
+  if (!c.river) for (let tries = 0; tries < 12; tries++) { const k = kF - 2.5 - R() * 3, s = (R() < .5 ? -1 : 1) * (2.2 + R() * 3), p = W(k, s, 0), a = R() * 3.1, L = 1.6 + R() * 1.4, r = .11;
     const A = [p[0] - Math.cos(a) * L / 2, p[2] - Math.sin(a) * L / 2], Bq = [p[0] + Math.cos(a) * L / 2, p[2] + Math.sin(a) * L / 2];
     if (placed.some(q => Math.hypot(q.x - p[0], q.z - p[2]) < q.r + L / 2 + .1)) continue;
     const gs = []; for (let i = 0; i <= 6; i++) { const f = i / 6; gs.push(scGround112(A[0] + (Bq[0] - A[0]) * f, A[1] + (Bq[1] - A[1]) * f, g + 1)); }
@@ -650,7 +650,7 @@ if (typeof sea119Live === 'function') { const old = sea119Live; sea119Live = fun
     return old.apply(this, arguments); }; }
 function scLife112() { const A = SEA119.agents; if (!A) return; const era = sea119Era(); let sd = ((SEED | 0) ^ 0xc4ab) >>> 0; const R = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; };
   for (let i = A.length - 1; i >= 0; i--) if (A[i].cave112) A.splice(i, 1);
-  const caves = TC112.caves.filter(c => c.sea && !c.closed && c.kF !== undefined);
+  const caves = TC112.caves.filter(c => c.sea && !c.river && !c.closed && c.kF !== undefined); /* the river head's cave (055ze) is fresh water: no crabs or seals */
   for (const c of caves) { const n = 3 + Math.floor(R() * 3);
     for (let i = 0, tries = 0; i < n && tries < 30; tries++) { const k = c.kF - 2.5 + R() * 4, s = (R() < .5 ? -1 : 1) * (.8 + R() * 2.8), p = scW112(c, k, s, 0), y = sea119Bed(p[0], p[2]);
       if (y < SEA + .95 || y > c.g + 1.5) continue; const red = R() < .12; A.push(sea119Agent(red ? 'crabR' : 'crab', p[0], y, p[2], { home: [p[0], p[2]], scale: red ? 1.25 + R() * .25 : .85 + R() * .35, still: 1, red, cave112: 1 })); i++; } }

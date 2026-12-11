@@ -34,6 +34,7 @@ function rvRelax113() {
   for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
     const x = X0 + i, z = Z0 + j, c = x + z * SX, k = i + j * NX, th = terrainHeights[c]; H[k] = th;
     if (world[IDX(x, th + 1, z)] === WATER || th < SEA) { wet[k] = 1; fix[k] = 1; continue; }
+    if (typeof rhFixed113 === 'function' && rhFixed113(c)) { wet[k] = 1; fix[k] = 1; continue; }   /* the river head's cliff, pool and cave (055ze) */
     if (x >= cx - 13 && x <= cx + 17 && z >= cz - 9 && z <= cz + 19) { fix[k] = 1; continue; }   /* the village's own ground */
     if (homes.some(([hx, hz]) => Math.hypot(x - hx, z - hz) < 9.5)) { fix[k] = 1; continue; }
     if (lotAt[c] > 0 || (typeof roadT !== 'undefined' && roadT[c]) || (typeof roadG !== 'undefined' && roadG[c])) { fix[k] = 1; continue; }
