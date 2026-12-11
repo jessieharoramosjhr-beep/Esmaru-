@@ -242,7 +242,13 @@ function scCave112(c, rm, M, R) {
   const mouthO = W(kF - .4, front.sc, g + 1 + (front.yc - g - 1) * .5), mouthA = Math.max(2, (front.s1 - front.s0) * (front.yc - g - 1) * .85);
   const skyO = sky ? W(sky.k, sky.s, slAt(len - 1).hs + .4) : null;
   const gul = c.gul;
-  rm.env = p => { const k = kOf(p), s = sOf(p), out = clamp01(((kF - .2) - k) / 1.4);
+  /* playtest (river head cave): the cliff face over a mouth was lit as if it were inside the cave, by the mouth's light alone, and
+     stood black against the sunlit rock round it. A point above the mouth's roof that can see the sky up and outward is outside */
+  const rock = (X, Y, Z) => { X = Math.floor(X); Y = Math.floor(Y); Z = Math.floor(Z); return inB(X, Y, Z) && TC_GROUND112.has(world[IDX(X, Y, Z)]); };
+  const exposed = p => { const lift = clamp01((p[1] - g - 3.4) / 1.2); if (lift <= 0) return 0; let free = 0;
+    for (const [h, v] of [[.5, .87], [.71, .71], [.87, .5]]) { let ok = true; for (let t = .45; t < 12 && ok; t += .35) if (rock(p[0] - dx * h * t, p[1] + v * t, p[2] - dz * h * t)) ok = false; if (ok) free++; }
+    return lift * free / 3; };
+  rm.env = p => { const k = kOf(p), s = sOf(p), out = Math.max(clamp01(((kF - .2) - k) / 1.4), k > kF - 1.8 ? exposed(p) : 0);
     let bx = 0, by = 0, bz = 0, om = 0;
     const add = (o, n, A) => { const vx = o[0] - p[0], vy = o[1] - p[1], vz = o[2] - p[2], d2 = vx * vx + vy * vy + vz * vz, dd = Math.sqrt(d2) || 1, cs = Math.max(0, (vx * n[0] + vy * n[1] + vz * n[2]) / dd), w = A * (.15 + .85 * cs) / (d2 + A * .25);
       bx += vx / dd * w; by += vy / dd * w; bz += vz / dd * w; om += w; };
@@ -386,8 +392,9 @@ function scPart112(pt) { const c = pt.c; pt.built = true; let sd = ((SEED | 0) ^
 function scSunRun112(pt, s, out, from, to) { const U = pt.U, ym = pt.ymax;
   for (let u = from; u < to; u++) { const o = u * 6, nx = U[o + 3], ny = U[o + 4], nz = U[o + 5]; if (nx * s[0] + ny * s[1] + nz * s[2] < -.3) { out[u] = 0; continue; }
     const x = U[o] + nx * .12, y = U[o + 1] + ny * .12, z = U[o + 2] + nz * .12; let v = 1;
-    for (let t = .35; t < 34; t += .3) { const Y = Math.floor(y + s[1] * t); if (Y > ym) break; const X = Math.floor(x + s[0] * t), Z = Math.floor(z + s[2] * t); if (X < 0 || Z < 0 || X >= SX || Z >= SZ || Y < 0) break;
-      const b = world[IDX(X, Y, Z)]; if (TC_GROUND112.has(b) || b === LOG) { v = 0; break; } if (b === LEAVES) { v *= .6; if (v < .2) { v = 0; break; } } }
+    /* the smoothed face lies a little inside the blocks it smooths: a ray that starts in rock counts only once it has been in the open */
+    let open = false; for (let t = .35; t < 34; t += .3) { const Y = Math.floor(y + s[1] * t); if (Y > ym) break; const X = Math.floor(x + s[0] * t), Z = Math.floor(z + s[2] * t); if (X < 0 || Z < 0 || X >= SX || Z >= SZ || Y < 0) break;
+      const b = world[IDX(X, Y, Z)]; if (TC_GROUND112.has(b) || b === LOG) { if (!open && t < 1.1) continue; v = 0; break; } open = true; if (b === LEAVES) { v *= .6; if (v < .2) { v = 0; break; } } }
     out[u] = v; } }
 function scSunUp112(pt) { const a = new Float32Array(pt.rockN), vi = pt.vi, vis = pt.vis; for (let i = 0; i < a.length; i++) a[i] = vis[vi[i]]; gl.bindBuffer(gl.ARRAY_BUFFER, pt.sbuf); gl.bufferData(gl.ARRAY_BUFFER, a, gl.STATIC_DRAW); }
 /* traced again as the sun moves (over a degree), a few thousand points a frame; a cave come into view is traced at once */
@@ -409,6 +416,9 @@ function scRockCols112() { TC112.floorAt.clear(); SC112.key = '';
     for (let kk = 0; kk <= c.len; kk++) for (let ss = -3; ss <= 3; ss++) { const [a, b] = tcCell112(c.x, c.z, c.d, kk, ss); if (inB(a, c.g + 1, b) && world[IDX(a, c.g + 1, b)] === AIR && world[IDX(a, c.g, b)] !== AIR && world[IDX(a, c.g, b)] !== WATER) TC112.floorAt.set(a + b * SX, c.g + 1); } }
   scMask112(); }
 { const old = generate; generate = function () { SC112.mask = null; const r = old.apply(this, arguments); try { scRockCols112(); } catch (e) { tcErr112('seacols', e); } return r; }; }
+/* playtest (river head cave): the check at the start of the game clears a mouth's headroom again, after the rock was measured; the
+   island then hid its faces by the old rock while the cave drew the new, and the sky showed between them. Measure it again */
+{ const old = tcCheck112; tcCheck112 = function () { const r = old.apply(this, arguments); try { if (TC112.caves.some(c => c.reopened && c.sea && !c.closed)) scRockCols112(); } catch (e) { tcErr112('seacheck', e); } return r; }; }
 
 /* ---------- the rock shader ---------- */
 function scProg112() { if (SC112.prog) return SC112.prog;

@@ -43,7 +43,7 @@ function rhPlace113() {
       tried.push(i + '/' + d + ':' + (why || 'ok')); if (!why) { pick = { x, z, d, dx, dz, hx, hz }; break; } } }
   if (!pick) { RH113.diag = 'no room: ' + tried.join(' '); return; }
   const { x, z, d, dx, dz, hx, hz } = pick;
-  const fallS = (tcHash112(x, z, 47) < .5 ? -1 : 1) * 3;
+  const fallS = (tcHash112(x, z, 47) < .5 ? -1 : 1) * 4;
   const keep = RH113.keep, H = (a, b) => terrainHeights[a + b * SX];
   const setCol = (a, b, top, mat) => { const j = a + b * SX, h0 = H(a, b);
     if (top > h0) { if (world[IDX(a, h0, b)] === GRASS) world[IDX(a, h0, b)] = DIRT; for (let y = h0 + 1; y <= top; y++) world[IDX(a, y, b)] = mat; }
@@ -80,10 +80,12 @@ function rhPlace113() {
     for (const [j, t] of T) { const a = j % SX, b = (j / SX) | 0; let m = t; for (const [p, q] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const i = (a + p) + (b + q) * SX; m = Math.min(m, (wet0.has(i) && !T.has(i) ? SEA - 1 : cur(i)) + K); }
       m = Math.max(m, terrainHeights[j]); if (m < t) { T.set(j, m); ch++; } }
     if (!ch) break; }
-  /* the rock straight over the first metres of the tunnel stands full height, so the mouth has a real roof (with only the slope
-     above it, the mouth was a slot open to the sky with a one-block slab hung over it). These columns are the cave's own and are
-     drawn by its smooth rock (054k), so the steep front does not show as a wall of blocks */
-  for (let k = 0; k <= 2; k++) for (let s = -1; s <= 1; s++) { const [a, b] = tcCell112(x, z, d, k, s), j = a + b * SX; const want = Math.max(T.has(j) ? T.get(j) : H(a, b), g + 8); if (want > H(a, b)) { T.set(j, want); back.set(j, k); } }
+  /* the rock straight over the mouth: one block more than the slope gives (g + 4 over the first cell, g + 7 over the second), so
+     the mouth has two blocks of roof. With only the slope it was a slot open to the sky with a one-block slab hung over it; a
+     sheer face any taller read as a dark slab. These columns are the tunnel's own and are drawn by the cave's smooth rock */
+  /* the columns either side of the mouth stand as high, on a one-block step of rock out of the pool, so the face over the mouth is
+     one even slope (a notch the width of the mouth sat in its own shadow and read as a black slab) */
+  for (const [k, want0, w] of [[-1, g + 1, 2], [0, g + 5, 1], [1, g + 7, 1]]) for (let s = -w; s <= w; s++) { if (k === -1 && Math.abs(s) < 2) continue;   /* g + 5 over the mouth itself: the game clears three blocks of headroom (tcCheck112), which left a one-block roof */ const [a, b] = tcCell112(x, z, d, k, s), j = a + b * SX; const want = Math.max(T.has(j) ? T.get(j) : H(a, b), want0); if (want > H(a, b)) { T.set(j, want); back.set(j, k); } }
   const raised = [];
   for (const [j, t] of T) { const a = j % SX, b = (j / SX) | 0; if (t <= H(a, b)) continue; for (let y = H(a, b) + 1; y <= t; y++) if (world[IDX(a, y, b)] === WATER) world[IDX(a, y, b)] = STONE; setCol(a, b, t, STONE); raised.push([a, b, back.get(j)]); }
   /* the top: grass set back from the lip and wherever the ground is no longer steep; bare rock on every face, five deep as
