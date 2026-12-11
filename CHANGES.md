@@ -1,3 +1,8 @@
+# 1.12.31 — Island test: a fixed result (build `esmaru-1.12.31-202612110906`)
+
+- **The test link now gives one fixed number per run.** After 30 seconds of play it measures the next 30 seconds, then shows a **Result** line that stays put, so two runs are measured the same way whenever you take the screenshot. The live "now" line is still there.
+- The panel moved to the top, under the compass, so it no longer covers the Quest Guide.
+
 # 1.12.30 — Island test link (build `esmaru-1.12.30-202612102005`)
 
 - **A link for testing the bigger island on a phone.** Opening the game with `?island=320x80` after `index.html` starts a throwaway world 320 m wide and 80 m tall. Other sizes: width 256, 320 or 384, height 48, 64 or 80 (`?island=256x48` is today's island, for comparison). Your settings and controller setup are used as normal. Your saves are hidden and nothing is written to the device, so open the game without the link to get back to them.
