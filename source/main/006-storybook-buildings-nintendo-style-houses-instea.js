@@ -628,7 +628,7 @@ function buildHuman(dn,age,ok){const D=bodyDims(dn,age);const M=HB();const out=(
   const blush=[.95,.55,.55];const frk=dn.freckles||0;
   const faceCol=d=>{let c=skin;if(dn.blush>0&&d[2]<-.45&&Math.abs(Math.abs(d[0])-.55)<.22&&d[1]<.05&&d[1]>-.35)c=mix3(c,blush,dn.blush*.35*(1-Math.abs(Math.abs(d[0])-.55)/.22));
     /* freckles are small and faint: big dark blotches read as a second skin tone on the face */
-    if(frk>0&&d[2]<-.3&&d[1]>-.3&&d[1]<.25&&Math.sin(d[0]*131+d[1]*97)*Math.sin(d[0]*83-d[1]*151)>.62-frk*.25)c=sc3(c,.93);if(dn.cann){const ae=Math.abs(Math.abs(d[0])-.36);if(d[2]<-.4&&ae<.2&&d[1]>-.05&&d[1]<.3)c=sc3(c,.55+ae*1.5);if(d[2]<-.5&&d[1]<-.35&&Math.abs(d[0])<.35)c=mix3(c,[.42,.08,.06],.55);if(dn.paintC&&Math.sin(d[0]*14+dn.uid%7)>.82&&d[2]<0)c=dn.paintC}
+    if(frk>0&&d[2]<-.3&&d[1]>-.3&&d[1]<.25&&Math.sin(d[0]*131+d[1]*97)*Math.sin(d[0]*83-d[1]*151)>.62-frk*.25)c=sc3(c,.93);if(dn.cann){const ae=Math.abs(Math.abs(d[0])-.36);if(d[2]<-.4&&ae<.2&&d[1]>-.05&&d[1]<.3)c=sc3(c,.72+ae*.85);if(d[2]<-.5&&d[1]<-.35&&Math.abs(d[0])<.35)c=mix3(c,[.42,.08,.06],.22);if(dn.paintC&&Math.sin(d[0]*14+dn.uid%7)>.82&&d[2]<0)c=dn.paintC}
     if(D.elder>0&&d[2]<-.55&&d[1]<-.05&&d[1]>-.2&&Math.abs(d[0])>.22&&Math.abs(d[0])<.5)c=sc3(c,1-D.elder*.12);return c};
   hHead(M,D,dn,faceCol);
   const es=.72+dn.eyeSize*.22;const ex=.3+dn.eyeGap*.14,ey=.05+(dn.eyeY-.5)*.16;const tilt=(dn.eyeTilt-.5)*.5;const ir=EYE_COLS[dn.eye]||EYE_COLS[0];const lashes=D.fm<.5?.008:.004;

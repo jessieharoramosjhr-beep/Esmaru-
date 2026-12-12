@@ -1049,6 +1049,7 @@ if (CHARLAB_ON) {
       else if (view === 'play') { fovy = 36; T = [cx, D.H * .58, cz]; const d = solo ? 4.35 : 5.1; E = [T[0] + Math.sin(.55) * d, T[1] + .9, T[2] - Math.cos(.55) * d]; }
       else if (view === 'side') { fovy = 34; T = [cx, Math.min(D.H * .55, Math.max(.4, headC[1])), cz]; /* v106 claudeB: lying bodies stay in frame */ E = [cx - (solo ? 2.85 : 3.55), T[1], cz]; }
       else { fovy = 32; T = [cx, D.H * .52, cz]; E = [cx, T[1] + .3, cz - (solo ? 2.85 : 2.3 + spread * 1.05)]; }
+      if(CHARLAB.lowPose&&(view==='full'||view==='side')){fovy=44;T=[cx,Math.max(.3,Math.min(.8,headC[1]*.5)),cz-.15];E=view==='side'?[cx-2.7,T[1]+.45,cz-.15]:[cx,T[1]+.7,cz-2.65];}
       const lk = lookFrom(E, T);
       return { cx, cz, fovy, yaw: lk.yaw, pitch: lk.pitch, camEx: E[0], camEy: E[1], camEz: E[2] };
     }

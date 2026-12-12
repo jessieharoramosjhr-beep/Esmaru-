@@ -917,7 +917,7 @@ addEventListener('keydown',e=>{if(e.repeat)return;keys[e.code]=true;if(!running|
   else if(e.code.startsWith('Digit')){const n=+e.code.slice(5);if(n>=1&&n<=8)cbSetSel(n-1)}
   else if(e.code==='KeyQ'){if(!bmOn){inp.keyUse=true;inp.useEdge=true}}});
 addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='Space')inp.jump=false;if(e.code==='ShiftLeft'||e.code==='ShiftRight')P.sprint=false;if(e.code==='KeyQ')inp.keyUse=false});
-document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&running&&!paused&&!inMenu&&!bmOn&&!IN.on&&!IN.entering65&&!(typeof CINE84!=='undefined'&&CINE84.on)&&matchMedia('(pointer:fine)').matches)openPause()});
+document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&running&&!paused&&!inMenu&&!bmOn&&!IN.on&&!IN.entering65&&!(typeof RIVER_BATH!=='undefined'&&RIVER_BATH.active)&&!(typeof CINE84!=='undefined'&&CINE84.on)&&matchMedia('(pointer:fine)').matches)openPause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!inMenu)openPause()});
 function kbMove(){let x=0,z=0;if(keys.KeyW||keys.ArrowUp)z+=1;if(keys.KeyS||keys.ArrowDown)z-=1;if(keys.KeyD||keys.ArrowRight)x+=1;if(keys.KeyA||keys.ArrowLeft)x-=1;return[x,z]}
 

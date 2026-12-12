@@ -66,23 +66,39 @@ const BFACE = { on: true, cap: true, err: null, patched: false, xt: null, dbg: n
     [['expr/nose-left-elevation', 1.2]],                                                 // 36 snarlL    one-sided snarl
     [['expr/nose-right-elevation', 1.2]],                                                // 37 snarlR
     [['expr/eyebrows-left-down', 1]],                                                    // 38 browDnL   one brow lowered
-    [['expr/eyebrows-right-down', 1]]                                                    // 39 browDnR
+    [['expr/eyebrows-right-down', 1]],                                                   // 39 browDnR
+    // IMG_2523: masked targets retain left/right mouth and cheek differences.
+    [['expr/mouth-corner-puller', .7, 1], ['expr/mouth-upward-retraction', .4, 1]],
+    [['expr/mouth-corner-puller', .7, -1], ['expr/mouth-upward-retraction', .4, -1]],
+    [['expr/mouth-depression', 1, 1]], [['expr/mouth-depression', 1, -1]],
+    [['cheek/l-cheek-trans-up', 1.7], ['eyes/l-eye-bag-height-incr', .5]],
+    [['cheek/r-cheek-trans-up', 1.7], ['eyes/r-eye-bag-height-incr', .5]],
+    [['cheek/l-cheek-volume-incr', 1]], [['cheek/r-cheek-volume-incr', 1]],
+    [['cheek/l-cheek-volume-decr', 1]], [['cheek/r-cheek-volume-decr', 1]],
+    [['expr/mouth-compression', 1, 1]], [['expr/mouth-compression', 1, -1]],
+    [['mouth/mouth-lowerlip-middle-down', 1.5, 1], ['mouth/mouth-lowerlip-ext-down', .7, 1]],
+    [['mouth/mouth-lowerlip-middle-down', 1.5, -1], ['mouth/mouth-lowerlip-ext-down', .7, -1]],
+    [['expr/mouth-elevation', 1, 1]], [['expr/mouth-elevation', 1, -1]]
   ];
   try { if (typeof MHX !== 'undefined' && MHX.length === 12) MHX.push(...NEW); } catch (e) { BFACE.err = 'mhx ' + e; }
   BFACE.n = 12;                                                    /* shapes the shader reads: 12 until the patch lands */
-  const texH = n => n > 24 ? 2048 : n > 12 ? 1024 : 512;
+  const texH = n => n > 40 ? 4096 : n > 24 ? 2048 : n > 12 ? 1024 : 512;
 
   /* the shape texture: 40 rows a shape (5000 head vertices / 128 per row) */
   mhXTex = function () {
     if (HMH.xt !== undefined) return HMH.xt; HMH.xt = null;
     try {
       if (!HU.vtf || !mhInit()) return null;
-      const n = MH.n, U = MHX.map(list => { const A = new Float32Array(n * 3); for (const [nm, f] of list) { const t = MH.T[nm]; if (!t) continue;
-        for (let j = 0; j < t.i.length; j++) { const o = t.i[j] * 3; A[o] += t.o[j * 3] * t.s * f; A[o + 1] += t.o[j * 3 + 1] * t.s * f; A[o + 2] += t.o[j * 3 + 2] * t.s * f; } } return A; });
+      const n = MH.n, U = MHX.map(list => { const A = new Float32Array(n * 3); for (const [nm, f, side] of list) { const t = MH.T[nm]; if (!t) continue;
+        for (let j = 0; j < t.i.length; j++) { const o = t.i[j] * 3;
+          // Native +x is the character's left. Blend across the centre to avoid a seam.
+          const mask = side ? Math.max(0,Math.min(1,.5+side*MH.pos[o]/.12)) : 1;
+          A[o] += t.o[j * 3] * t.s * f * mask; A[o + 1] += t.o[j * 3 + 1] * t.s * f * mask; A[o + 2] += t.o[j * 3 + 2] * t.s * f * mask; } } return A; });
       let mx = 1e-6; for (const A of U) for (const v of A) mx = Math.max(mx, Math.abs(v));
+      // Byte 128 means exactly zero; numeric samplers must retain full precision on mobile.
       const W = 128, H = texH(BFACE.n), D = new Uint8Array(W * H * 4).fill(128);
       U.forEach((A, u) => { if (u >= BFACE.n || (u + 1) * 40 > H) return; for (let i = 0; i < n; i++) { const r = Math.floor(i / W), c = i - r * W, o = ((u * 40 + r) * W + c) * 4;
-        for (let k = 0; k < 3; k++) D[o + k] = Math.max(0, Math.min(255, Math.round(A[i * 3 + k] / mx * 127.5 + 127.5))); D[o + 3] = 255; } });
+        for (let k = 0; k < 3; k++) D[o + k] = Math.max(1, Math.min(255, Math.round(A[i * 3 + k] / mx * 127 + 128))); D[o + 3] = 255; } });
       const tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, tx);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, D);
       for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
@@ -103,10 +119,10 @@ const BFACE = { on: true, cap: true, err: null, patched: false, xt: null, dbg: n
     const blk = 'if(abs(vBn-2.)<.5&&skin>.5&&abs(m-5.)>.5&&abs(m-11.)>.5&&dot(uWr,uWr)>.0004){vec2 wq=vec2(abs(vLP.x),vLP.y);float wf=step(vLP.z,.012);float by=uBrwF.y;' +
       'float fh=smoothstep(by+.007,by+.015,wq.y)*(1.-smoothstep(by+.038,by+.054,wq.y))*(1.-smoothstep(uEyeF.x+.006,uEyeF.x+.03,wq.x));' +
       'float fl=smoothstep(.4,1.,sin((wq.y-by)*560.+sin(wq.x*70.)*1.3));' +
-      'float fw=exp(-pow((wq.x-.0058)/.0011,2.))*smoothstep(by-.009,by-.002,wq.y)*(1.-smoothstep(by+.01,by+.019,wq.y));' +
+      'float fw=exp(-(((wq.x-.0058)/.0011)*((wq.x-.0058)/.0011)))*smoothstep(by-.009,by-.002,wq.y)*(1.-smoothstep(by+.01,by+.019,wq.y));' +
       'vec2 dc=wq-vec2(uEyeF.x+.0165*uEyeF.w,uEyeF.y+.001);float rc=length(dc);' +
       'float cf=step(.002,dc.x)*smoothstep(.003,.007,rc)*(1.-smoothstep(.013,.019,rc))*smoothstep(.45,1.,sin(atan(dc.y,dc.x)*10.));' +
-      'float nb=exp(-pow((wq.x-.0055)/.0035,2.))*smoothstep(uEyeF.y-.012,uEyeF.y-.006,wq.y)*(1.-smoothstep(uEyeF.y-.001,uEyeF.y+.004,wq.y))*smoothstep(.5,1.,sin(wq.y*900.-wq.x*300.));' +
+      'float nb=exp(-(((wq.x-.0055)/.0035)*((wq.x-.0055)/.0035)))*smoothstep(uEyeF.y-.012,uEyeF.y-.006,wq.y)*(1.-smoothstep(uEyeF.y-.001,uEyeF.y+.004,wq.y))*smoothstep(.5,1.,sin(wq.y*900.-wq.x*300.));' +
       'cc*=1.-wf*(.16*uWr.x*fh*fl+.26*uWr.y*fw+.2*uWr.z*cf+.16*uWr.w*nb);}';
     return fs.replace(WR_U, WR_U + 'uniform vec4 uWr;').replace(WR_AT, blk + WR_AT);
   }
@@ -114,7 +130,7 @@ const BFACE = { on: true, cap: true, err: null, patched: false, xt: null, dbg: n
   mkProg = function (vs, fs) {
     if (BFACE.on && typeof vs === 'string' && vs.indexOf('uniform vec4 uX0,uX1,uX2,uXS;') >= 0 && vs.indexOf('(u*40.+r+.5)/512.') >= 0 && vs.indexOf('p+=vec3(-d.x*uXS.y') >= 0) {
       let maxT = 4096; try { maxT = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 2048; } catch (_) {}
-      for (const n of [40, 24, 16]) {
+      for (const n of [56, 40, 24, 16]) {
         if (texH(n) > maxT || n > MHX.length) continue;
         const us = []; for (let g = 3; g < n / 4; g++) us.push('uX' + g);
         let add = ''; us.forEach((u, gi) => ['x', 'y', 'z', 'w'].forEach((c, i) => { add += 'if(' + u + '.' + c + '>.001)d+=' + u + '.' + c + '*xmT(' + (12 + gi * 4 + i) + '.,id);'; }));
@@ -138,7 +154,8 @@ const BFACE = { on: true, cap: true, err: null, patched: false, xt: null, dbg: n
      and drops the lower lip; rage bunches the nose, flares it and curls the lip; sorrow pouts. No face is perfectly
      even: each person lifts one brow, narrows one eye and curls one side of the lip a little more than the other. */
   const FIELDS = ['grin', 'press', 'fear', 'scrunch', 'browUpL', 'browUpR', 'outer', 'lipUp', 'pout', 'flare', 'part', 'lipsOut',
-    'eyeCloseL', 'eyeCloseR', 'squintL', 'squintR', 'cheekUp', 'puff', 'suck', 'dimple', 'crease', 'lipDown', 'chinUp', 'droop', 'snarlL', 'snarlR', 'browDnL', 'browDnR'];
+    'eyeCloseL', 'eyeCloseR', 'squintL', 'squintR', 'cheekUp', 'puff', 'suck', 'dimple', 'crease', 'lipDown', 'chinUp', 'droop', 'snarlL', 'snarlR', 'browDnL', 'browDnR',
+    'smileL','smileR','frownL','frownR','cheekL','cheekR','puffL','puffR','suckL','suckR','pressL','pressR','lipDownL','lipDownR','lipUpL','lipUpR'];
   BFACE.fields = FIELDS;
   const cl = (v, a, b) => v < a ? a : v > b ? b : v;
   const z0 = new Array(FIELDS.length).fill(0), G = new Array(FIELDS.length).fill(0);
@@ -171,6 +188,7 @@ const BFACE = { on: true, cap: true, err: null, patched: false, xt: null, dbg: n
     G[23] = t.life834 === 'ill' ? .7 : t.life834 === 'grief' || t.cap119 === 'sad' ? .4 : (t.lid || 0) > .3 && (t.lid || 0) < .9 ? .5 : 0;  /* tired, ill, grieving */
     G[24] = sn * (side ? .5 : .15); G[25] = sn * (side ? .15 : .5);
     G[26] = susp ? (side ? .45 : 0) : 0; G[27] = susp ? (side ? 0 : .45) : 0;
+    for(let i=28;i<FIELDS.length;i++) G[i]=0; // Existing faces retain their original bilateral shapes.
     const V = X.v; for (let i = 0; i < FIELDS.length; i++) { const g = t[FIELDS[i]]; V[i] += ((g ?? G[i]) - V[i]) * k; }
     return V;
   }

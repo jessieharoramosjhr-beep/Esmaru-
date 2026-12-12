@@ -1,3 +1,24 @@
+# 1.14.0 — Pale feeding, river bathing and natural body movement
+
+- Feeding now plays the filmed crouch, reach, braced pull and tool studies through the existing consumption, trust and memory systems. A whole-body gift grants +75 trust on completion. Nearby autonomous meals and interrupted rescues are visible.
+- The existing cut-flesh action produces bagged portions; cooking at a lit fire and raw/cooked gifts preserve their source, so repeated portions cannot duplicate a person's memories. Damage and movement cancel the appropriate actions.
+- Blood/remains persist on the player and clothing until washing. Witnesses remember the suspicion and flee home; odor reuses Jessie's captured disgust. Work/travel dirt and blood reach clothing and first-person sleeves, and a full wash clears their stains.
+- River bathing uses the supplied scrub reference, a back-only camera and Xbox RT/left-stick/tap-or-hold B controls. Full body coverage cleans the player; the four-day hygiene interval and fictional daily-bathing social responses connect to existing systems.
+- Shoulder/elbow skin weights are preserved, forearm/wrist blends meet continuously, and bathing hands use body-relative contact with captured elbow guidance. Saved body proportions remain intact; wet highlights and smooth motion transitions improve the close-up. See `docs/PALE-FEEDING.md` and `docs/RIVER-BATHING.md` for capture limits, research and verification.
+
+# 1.13.7 — A closer face performance (build `esmaru-1.13.7-202612121443`)
+
+- **Lips, cheeks, eyes and brows from the new close-up.** IMG_2523 is tracked at 30 fps, including the side look, recognition, growing smile and its fade. Sixteen extra shapes separate the two sides of the mouth, cheeks and lips; each eye has its own gaze and blink. Resting gaze is calibrated so model bias does not become a downward stare.
+- **Expressions are easier to see.** Lighter colour around the mouth and softer socket paint reveal the lips and eyes. Beardless masculine faces no longer receive a default beard tint.
+- **A subtle performance adjustment.** One smile corner can arrive slightly late and the smile can linger. The studio has four face takes and a Reference timing checkbox. Smaller devices keep a 40-shape fallback. See `docs/PALE-FACES.md` for capture limits, rebuild steps and a proposed explanation rooted in remembered gestures.
+
+# 1.13.6 — The Pale, performed by Jessie (build `esmaru-1.13.6-202612121417`)
+
+- **Your performance is in the Pale Ones.** The watchful stance, sideways head tilts, stalking shoulders, growing grin, left and right rakes, and an occasional bow and surge come from Jessie's IMG_2510, IMG_2511 and IMG_2512. The face follows measured brows, eyelids, mouth and lip asymmetry; the hands follow their own individual finger tracks. Short transitions blend rather than snapping between takes.
+- **The feet still follow the island.** Moving Pale Ones keep the live gait and terrain planting. Old sliding and backwards-knee quirks no longer override their walking legs. The AI still controls movement and damage timing. Carrying, hit reactions and death keep their existing poses; unfilmed attacks keep their body choreography.
+- **A performance studio:** open `pale-lab.html` beside the game to choose a take, scrub it, and inspect the face, hands or full body. The wave and a distinct measured backward walk now appear in hostile encounters: approach, hesitate, wave or back away while facing you, then advance; some come straight in to attack. Timing and small head asymmetries are heightened from the natural reference.
+- The capture is computed offline. The game ships only 619 baked frames and runs no camera or tracking model. Cropped or blurred features are estimates; missing hand/face observations fade toward neutral. Sources, coverage, limitations and rebuild steps are in `docs/PALE-PERFORMANCE.md`.
+
 # 1.13.5 — Onto the boardwalk from the water; up the ruins (build `esmaru-1.13.5-202612120510`)
 
 - **A boardwalk can be climbed from the water, and walked.** A road over the water is drawn as planks on piles, but a swimmer was treated as being under a bridge: the deck only accepts feet already within about 0.65 m of it, and the climb looked only chest-high through the empty space under the planks. On the test island the swimmer went straight under a deck 1.8 m above the water. Swimming or wading up to a boardwalk now hauls you onto the planks, and you walk along them. The same haul reaches a block pier, jetty or landing whose top sits above the chest. A bridge more than 2.55 m above the water still lets you swim underneath, and diving still passes under a low crossing. The stone quay was already climbable from the water and still is.

@@ -791,7 +791,7 @@ function rig97PickCap() {
 function rig97BoneSrc() {
   rig97PickCap();
   if (RIG97.tex) {
-    return 'uniform sampler2D uBoneTex;uniform float uBoneN;' +
+    return 'uniform highp sampler2D uBoneTex;uniform float uBoneN;' +
       'mat4 boneAt(float id){float i=floor(id+.5);float y=(i+.5)/max(uBoneN,1.);' +
       'vec4 c0=texture2D(uBoneTex,vec2(.125,y));vec4 c1=texture2D(uBoneTex,vec2(.375,y));' +
       'vec4 c2=texture2D(uBoneTex,vec2(.625,y));vec4 c3=texture2D(uBoneTex,vec2(.875,y));' +
@@ -926,9 +926,12 @@ function rig97BlendOf(nb, p, D, bOld) {
     return [p[0] < 0 ? 16 : 17, .22 * sm(.78, .95, u) * sm(.4, .75, ax)];
   }
   if ((nb === 0 || bOld === 0) && p[1] > .015) return [11, Math.min(.38, p[1] * 3.4)];
-  if (nb === 18 || nb === 20) return [nb === 18 ? 4 : 6, .35];
+  // The forearm and wrist must meet the preceding bone with weight 1.
+  // Constant weights here left an actual gap when the wrist or elbow bent.
+  const fade = (a, z, x) => { const t = Math.max(0, Math.min(1, (x-a)/(z-a))); return t*t*(3-2*t); };
+  if (nb === 18 || nb === 20) return [nb === 18 ? 4 : 6, 1-fade(.40,.72,-p[1]/D.fa)];
   if (nb === 19 || nb === 21) {
-    if (p[1] > -D.fa * .97) return [nb === 19 ? 18 : 20, .4];
+    return [nb === 19 ? 18 : 20, 1-fade(.88,1.04,-p[1]/D.fa)];
   }
   if (nb === 22 || nb === 24) return [nb === 22 ? 8 : 10, .3];
   if (nb === 23 || nb === 25) return [nb === 23 ? 22 : 24, .35];
@@ -1028,6 +1031,12 @@ function rig97Skin(r, dn) {
         oy = On[1] - Ob[1];
         oz = On[2] - Ob[2];
       }
+    }
+    // Keep the anatomical body's shoulder, elbow and hip blends. The extended
+    // rig used to throw these away, leaving rigid segments with hard seams.
+    if (nb === b && b !== 2 && wOld > .001 && V[o+10] < 11) {
+      b2 = Math.floor(V[o+10]+.02); w = wOld;
+      const Ob = O[b2]; ox = On[0]-Ob[0]; oy = On[1]-Ob[1]; oz = On[2]-Ob[2];
     }
     /* v105 lead · clothing in motion (ANIMATION-LOCK 14, owner: loose and flowing). Skirt, tunic and robe verts below the
        hips used to hang from the pelvis alone, so a stepping thigh passed straight through the cloth. Blend each hanging vert
@@ -1264,8 +1273,8 @@ function rig97Write(base, L, D, dn, o, A) {
   const lt = loc(18), rt = loc(20);
   hTRS(L[18], lt[0], lt[1], lt[2], 0, lTwist, 0);
   hTRS(L[20], rt[0], rt[1], rt[2], 0, rTwist, 0);
-  const wristL = .12 + Math.max(0, lf) * .08 + (1 - m) * .06;
-  const wristR = .12 + Math.max(0, rf) * .08 + (1 - m) * .06;
+  const wristL = o.paleCaptureWrists ? o.paleCaptureWrists[0] : .12 + Math.max(0, lf) * .08 + (1 - m) * .06;
+  const wristR = o.paleCaptureWrists ? o.paleCaptureWrists[1] : .12 + Math.max(0, rf) * .08 + (1 - m) * .06;
   const lh = loc(19), rh = loc(21);
   hTRS(L[19], lh[0], lh[1], lh[2], wristL, 0, 0);
   hTRS(L[21], rh[0], rh[1], rh[2], wristR, 0, 0);
@@ -1334,8 +1343,8 @@ function rig97Write(base, L, D, dn, o, A) {
      left, > 0 for the right. The old sin rule was a quarter step late and pulled the swinging foot down instead. */
   const cPh = Math.cos(ph);
   /* v1.12.25 claudeA: in the air (o.air124, set by the jump pose) no foot is planted, or the solver would stretch both legs to the ground */
-  const plantL = down106 || (o && o.air124) ? 0 : m < .12 ? 1 : Math.max(0, -cPh);
-  const plantR = down106 || (o && o.air124) ? 0 : m < .12 ? 1 : Math.max(0, cPh);
+  const plantL = down106 || (o && o.air124) ? 0 : o.paleCapturePlant ? o.paleCapturePlant[0] : m < .12 ? 1 : Math.max(0, -cPh);
+  const plantR = down106 || (o && o.air124) ? 0 : o.paleCapturePlant ? o.paleCapturePlant[1] : m < .12 ? 1 : Math.max(0, cPh);
   RIG97_PLANT102.thigh = thighL;
   const shinL2 = rig97PlantLeg(7, 8, 22, L, D, plantL, baseY, shinL, thighL, 0, 0, m);
   const thighL2 = RIG97_PLANT102.thigh;
@@ -1355,7 +1364,7 @@ function rig97Write(base, L, D, dn, o, A) {
   }
 
   /* v106 claudeB: planted feet stay where they landed (rig106FootLock) */
-  if (!down106 && !o.fight && !o.seat && !o.ride && !o.carry63 && m > .12 && dn && dn.uid != null) {
+  if (!down106 && !o.paleCapturePlant && !o.fight && !o.seat && !o.ride && !o.carry63 && m > .12 && dn && dn.uid != null) {
     const cur = { ph: ph, tL: Math.abs(shinL2 - shinL) > .002 ? thighL2 : thighL, sL: shinL2, tR: Math.abs(shinR2 - shinR) > .002 ? thighR2 : thighR, sR: shinR2 };
     rig106FootLock(L, D, dn, base, m, sPh, [lt7, ls8, rt9, rs10], [splayL, splayR], cur);
   } else if (dn && dn.uid != null) {
