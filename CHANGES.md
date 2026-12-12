@@ -1,3 +1,18 @@
+# 1.13.4 — Seawater, plant stings, and the coast
+
+- **Seawater is not drinking water.** A river, a well, and a rain collector still restore thirst as before. The sea, and a river mouth the tide has reached, gives almost no relief. For the next three quarters of a minute thirst falls faster, the thirst bar turns a salty blue-grey, and a salt-crystal icon counts down. Another gulp while that lasts costs a little health, and each gulp after that costs more. The view sways gently and stamina comes back more slowly. The line is: “Salt water. It only makes you thirstier.”
+- **The plants already on the island can hurt.** No new species.
+  - Cardón still scratches (−1). Its latex now burns for about twenty seconds, a point of health every few seconds, from walking into it or from cutting into it.
+  - Spiny rush on wet ground or the shore pricks and slows you for a moment.
+  - A young Canary palm, the short-trunked ones, pricks if you push into the crown or take dates from it. A tall palm does not.
+  - Red tajinaste itches and takes a little stamina.
+  - Sweet tabaiba sometimes snaps a branch while you gather. The sap stings. It does not cost health.
+  - Darnel does nothing if you only walk through it. Eaten, or milled into bread, it makes you dizzy and spends a little stamina.
+- **Six hazards of this coast.** A heavier wave set, about every fifth or sixth wave, can knock you off an exposed basalt ledge or the end of a pier. Rip bands off the beach pull a swimmer out and spend stamina fast if you fight them straight on; swimming across the band lets you out. Long-spined urchins in rocky shallows puncture a bare foot and leave a limp. Climbing out onto wet basalt, cobbles, or barnacles scrapes you, and several scrapes in a row leave a sore that seeps. After a windy spell, a few Portuguese man o’ war drift on the windward shore; a touch burns health and stamina for a short time. In a sea cave, a bore running up the gully knocks you back, and a high tide can close a low exit until the water drops. The cave already draws the bore; the new marker is the warning and the tide level.
+- **The HUD** is a short row of icons beside the stat bars (under them on a tall phone, in one row on a short landscape screen), at most six at once, with a timer on each. While one of these effects is on, the health, food, thirst and stamina bars come back even in the clean HUD, so the thirst bar can turn salty blue-grey and the health bar can flash. Damage flashes the edge of the health bar. A sore leaves a mark on that bar. Reduced motion skips the dizzy sway. Inland, the coast drawings are not submitted. Near the sea they are a handful of quads in one draw, fewer on a phone.
+- **Old saves** have no `coast113` field and load with none of these effects. The save version is unchanged.
+- Checked with `node tests/coast-hazards.cjs`, `node tests/smoke.cjs`, and `node check-assemblies.cjs`.
+
 # 1.13.3 — A time cave at the head of the river; the 2026 city on the big island
 
 - **The river rises from a time cave.** On new games the river no longer starts in an open meadow. Its head is now a half-ring of basalt cliff about 10 m high, as the barrancos of Tenerife and La Gomera end. A pool lies at the foot of the cliff, with a flat rock ledge to walk in on, and a fifth time cave opens in the headwall level with the pool. Beside the cave a waterfall runs the wrong way: it lifts off the pool, climbs the rock, goes over the lip and turns to mist, and the drops around its foot fall upward. It is a short walk from the village. Story hook: the six Castilians of 1402 followed the river to its end and went in, and one came back.
