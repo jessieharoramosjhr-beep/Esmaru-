@@ -1264,8 +1264,8 @@ function rig97Write(base, L, D, dn, o, A) {
   const lt = loc(18), rt = loc(20);
   hTRS(L[18], lt[0], lt[1], lt[2], 0, lTwist, 0);
   hTRS(L[20], rt[0], rt[1], rt[2], 0, rTwist, 0);
-  const wristL = .12 + Math.max(0, lf) * .08 + (1 - m) * .06;
-  const wristR = .12 + Math.max(0, rf) * .08 + (1 - m) * .06;
+  const wristL = o.paleCaptureWrists ? o.paleCaptureWrists[0] : .12 + Math.max(0, lf) * .08 + (1 - m) * .06;
+  const wristR = o.paleCaptureWrists ? o.paleCaptureWrists[1] : .12 + Math.max(0, rf) * .08 + (1 - m) * .06;
   const lh = loc(19), rh = loc(21);
   hTRS(L[19], lh[0], lh[1], lh[2], wristL, 0, 0);
   hTRS(L[21], rh[0], rh[1], rh[2], wristR, 0, 0);

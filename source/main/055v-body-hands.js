@@ -235,6 +235,12 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
           let g = .55 + .7 * Math.sin(tt * 1.6 + ph) + .45 * Math.sin(tt * 2.7 + ph * 1.9); g = g < 0 ? 0 : g > 1 ? 1 : g * g * (3 - 2 * g);
           for (let f = 0; f < 5; f++) for (let k = 0; k < 4; k++) goal[f * 4 + k] += (sp[f][k] - goal[f * 4 + k]) * g; }
         if (kind === 'rest' || kind === 'talk') { const br = Math.sin((t || now) * .55 + (uid || 0) * .3 + s) * .03; for (let f = 1; f < 5; f++) { goal[f * 4] += .04 * vary + br; goal[f * 4 + 1] += br * .8; } }
+        /* Baked performance targets keep the existing hand mesh, springs and distance limit. */
+        const captured = !far && o && o.paleCaptureHands && o.paleCaptureHands[s];
+        if (captured && captured.length === 20 && captured.every(Number.isFinite)) {
+          const weight = o.paleCaptureWeight == null ? 1 : o.paleCaptureWeight;
+          for (let i = 0; i < 20; i++) goal[i] += (captured[i] - goal[i]) * weight;
+        }
         let a = goal;
         if (!far && uid != null) {
           const key = uid + ':' + s; let st = B.st.get(key);

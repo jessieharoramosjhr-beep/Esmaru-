@@ -840,7 +840,7 @@ function faceOf(e,o){if(e._faceF)return Object.assign({},e._faceF);const v=e.v||
 function faceUniforms(pr,dn,age,opts){const now=performance.now()/1000;let S2=FST.get(dn.uid);if(!S2){S2={c:Object.assign({},FNEU),nb:now+1+Math.random()*3,bt:-1,lx:0,ly:0,sx:0,sy:0,st:now+1,last:now};FST.set(dn.uid,S2);if(FST.size>400){const k=FST.keys().next().value;FST.delete(k)}}
   const dt=Math.min(.1,Math.max(0,now-S2.last));S2.last=now;const t=Object.assign({},FNEU,(opts&&opts.face)||{});t.smile=(t.smile||0)+(g5(dn,'mouthCorner')-.5)*.5;
   /* micro expressions: a brief brow flash, a pressed lip, a half smile */
-  if(!t.dead&&!(t.lid>=1)){if(!S2.mt||now>S2.mt){S2.mt=now+3.5+Math.random()*6;S2.mk=Math.random()<.55?null:['brow','press','smirk'][(Math.random()*3)|0];S2.m0=now}
+  if(!t.dead&&!(t.lid>=1)&&!(opts&&opts.paleCapture)){if(!S2.mt||now>S2.mt){S2.mt=now+3.5+Math.random()*6;S2.mk=Math.random()<.55?null:['brow','press','smirk'][(Math.random()*3)|0];S2.m0=now}
     const mp=S2.mk?Math.sin(Math.PI*Math.min(1,(now-S2.m0)/.7)):0;if(mp>0){if(S2.mk==='brow')t.brow=(t.brow||0)+.4*mp;else if(S2.mk==='press'){t.smile-=.15*mp;t.jaw=Math.max(0,(t.jaw||0)-.05)}else t.smile+=.25*mp}}
   const c=S2.c;const k=Math.min(1,dt*7);for(const key of['lid','jaw','smile','brow','browIn','wide'])c[key]+=((t[key]||0)-c[key])*k;
   /* blinking */if(!t.dead&&!(t.lid>=1)){if(now>S2.nb&&S2.bt<0){S2.bt=0;const nerv=t.wide>0||t.browIn<-.5;S2.nb=now+(nerv?1:2.2)+Math.random()*(nerv?2:4.5);if(Math.random()<.15)S2.nb=now+.32}}
