@@ -497,7 +497,7 @@ HH.on('drawProps:gate',function(){if(!IB.ext||!PF.L)return;
   const far=(FARS[S.dist]||66)+6;/* v119 claudeA: FARS follows the fog */const fx=bmOn?bm.fx:camEx,fz=bmOn?bm.fz:camEz;const lim=bmOn?Math.max(60,bm.dist*1.6):far;const L2=lim*lim;
   for(const p of props){const dx=p.cx-fx,dz=p.cz-fz;if(dx*dx+dz*dz>L2)continue;if(bmOn&&bm.clipY<900&&p.y>bm.clipY)continue;if(!frusSphere(p.cx,p.y+1,p.cz,Math.max(p.W||1,p.D||1)+2))continue;
     if(p._lv!==worldVer){p._lv=worldVer;p._sun=sunFrac(Math.floor(p.cx),p.y+1,Math.floor(p.cz));p._bl=blight[IDX(clamp(Math.floor(p.cx),0,SX-1),clamp(p.y,0,SY-1),clamp(Math.floor(p.cz),0,SZ-1))]/10}
-    const a=p.rot*Math.PI/2,c=Math.cos(a),s=Math.sin(a);
+    const a=p.visualYaw1??p.rot*Math.PI/2,c=Math.cos(a),s=Math.sin(a);
     for(const q of p.t.parts){const lx=q[0],lz=q[2];const col=q[6];ibAdd('cube',p.cx+c*lx+s*lz,p.y+q[1],p.cz-s*lx+c*lz,a,q[3],q[4],q[5],col[0],col[1],col[2],1,q[7]?1:0,p._sun,p._bl)}}
   ibFlush(PF.L);return false;
 },{id:'drawProps@v105:instances',owner:'codex',stage:'drawProps#instances105'});

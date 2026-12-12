@@ -402,7 +402,7 @@ bbPlanLocked113 = (old => function (d) { if (d && d.nc3nat && !(P118.towns1193 |
 function nc3LotMesh(lot) { const st = NC3_LIN[lot.plan], h = { x: 0, z: 0, y: lot.y, W: lot.W, D: lot.D, seed: lot.id * 7 + 3 }; return tw3Xform(NC3_STYLE[st](h), lot); }
 const NC3_LINRE = /^(english[12]|french[123]|frenchfort1)$/;
 try { const old = p118Skins; p118Skins = function () { const r = old.apply(this, arguments); try { for (const lot of lots) { if (lot.state !== 'done' || !NC3_LINRE.test(lot.plan || '')) continue;
-      const cells = []; for (const [x, z] of lotCells(lot)) for (let y = lot.y + 1; y <= lot.y + 14; y++) { if (!inB(x, y, z)) continue; const b = world[IDX(x, y, z)]; if (b && b !== WATER) cells.push(IDX(x, y, z)); }
+      const cells = hsCellsOf(lot).filter(i => world[i] && world[i] !== WATER);
       const sig = 'nc3lot:' + lot.id + ':' + lot.plan + ':' + lot.rot + ':' + cells.length; if (!ISLMESH81.has(sig)) { try { ISLMESH81.set(sig, Float32Array.from(nc3LotMesh(lot))); } catch (err) { live3Err('nc3Lot', err); continue; } }
       r.push({ sig, lot: { id: 129900 + lot.id, x: lot.x - 3, z: lot.z - 4, W: lot.W + 6, D: lot.D + 9, rot: 0, y: lot.y, state: 'done', isl81: { r118: 1 }, islSig81: sig }, st: null, d: null, cells }); } } catch (err) { live3Err('nc3LotSkins', err); } return r; }; } catch (e) { live3Err('nc3LotHook', e); }
 try { houseSkinned = (old => function (lot) { if (lot && lot.state === 'done' && NC3_LINRE.test(lot.plan || '')) return false; return old.apply(this, arguments); })(houseSkinned); } catch (e) { live3Err('nc3Skinned', e); }

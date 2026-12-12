@@ -1749,6 +1749,7 @@ try { if (typeof defLin === 'function' && !LINS.castile) {
   for (const k of ['castile1', 'castile2', 'castile3', 'castilefort1']) { const d = BP_DEF[k]; if (d) { d.theme = 'Castilian houses'; d.castile1193 = true; } }
 } } catch (e) { live3Err('castileLin', e); }
 function tw3Xform(V, lot) { /* local mesh (0..W, 0..D) to the lot's place and facing, as rotUV does for cells */
+  if(!Number.isInteger(lot.rot)){const out=Array.from(V);for(let i=0;i<out.length;i+=10){const p=FREE_BUILD.point(lot,V[i],V[i+1],V[i+2]),n=FREE_BUILD.normal(lot,V[i+3],V[i+4],V[i+5]);for(let k=0;k<3;k++){out[i+k]=p[k];out[i+3+k]=n[k];}}return out;}
   const r = bpRotOfLot(lot) & 3, W = lot.W, D = lot.D, X = lot.x, Z = lot.z, out = new Array(V.length);
   for (let i = 0; i < V.length; i += 10) { const u = V[i], v = V[i + 2], nu = V[i + 3], nv = V[i + 5]; let pu, pv, qu, qv;
     if (r === 0) { pu = u; pv = v; qu = nu; qv = nv; } else if (r === 1) { pu = D - v; pv = u; qu = -nv; qv = nu; } else if (r === 2) { pu = W - u; pv = D - v; qu = -nu; qv = -nv; } else { pu = v; pv = W - u; qu = nv; qv = -nu; }
@@ -1757,7 +1758,7 @@ function tw3Xform(V, lot) { /* local mesh (0..W, 0..D) to the lot's place and fa
 function tw3LotMesh(lot) { const lv = +String(lot.plan).slice(7) || 1, h = { x: 0, z: 0, y: lot.y, W: lot.W, D: lot.D, seed: lot.id * 7 + 3 };
   const V = lot.plan === 'castilefort1' ? tw3FuerteMesh(h) : lv >= 3 ? tw3TownMesh(h) : (h.poor = lv === 1, tw3CottageMesh(h)); return tw3Xform(V, lot); }
 try { const old = p118Skins; p118Skins = function () { const r = old.apply(this, arguments); try { for (const lot of lots) { if (lot.state !== 'done' || !/^castile(?:[123]|fort1)$/.test(lot.plan || '')) continue;
-      const cells = []; for (const [x, z] of lotCells(lot)) { for (let y = lot.y + 1; y <= lot.y + 13; y++) { if (!inB(x, y, z)) continue; const b = world[IDX(x, y, z)]; if (b && b !== WATER) cells.push(IDX(x, y, z)); } }
+      const cells = hsCellsOf(lot).filter(i => world[i] && world[i] !== WATER);
       const sig = 'tw3lot:' + lot.id + ':' + lot.plan + ':' + lot.rot + ':' + cells.length; if (!ISLMESH81.has(sig)) { try { ISLMESH81.set(sig, tw3LotMesh(lot)); } catch (err) { live3Err('tw3Lot', err); continue; } }
       r.push({ sig, lot: { id: 119900 + lot.id, x: lot.x - 3, z: lot.z - 4, W: lot.W + 6, D: lot.D + 9, rot: 0, y: lot.y, state: 'done', isl81: { r118: 1 }, islSig81: sig }, st: null, d: null, cells }); } } catch (err) { live3Err('tw3LotSkins', err); } return r; }; } catch (e) { live3Err('tw3LotHook', e); }
 /* the generic drawn skin (grey slate, English timber) must not also draw over a finished Castilian house; while it is being raised
@@ -2042,7 +2043,7 @@ try { for (const L of Object.values(LINS)) { if (L && L.name && CS3_THEME[L.name
 /* finished lots: drawn with the Castilian meshes */
 const CS3_RE = /^(cabin|leanto|rustic[1-5]|estate[1-4]|row[1-4]|flats[1-4]|nook[1-3]|pair[1-3]|croft[1-4]|long[1-3]|grange[12]|narrow[12]|terrace[1-3]|block[12])$/;
 try { const old = p118Skins; p118Skins = function () { const r = old.apply(this, arguments); try { for (const lot of lots) { if (lot.state !== 'done' || !CS3_RE.test(lot.plan || '')) continue;
-      const cells = []; for (const [x, z] of lotCells(lot)) for (let y = lot.y + 1; y <= lot.y + 18; y++) { if (!inB(x, y, z)) continue; const b = world[IDX(x, y, z)]; if (b && b !== WATER) cells.push(IDX(x, y, z)); }
+      const cells = hsCellsOf(lot).filter(i => world[i] && world[i] !== WATER);
       const sig = 'cs3lot:' + lot.id + ':' + lot.plan + ':' + lot.rot + ':' + cells.length + ':d' + Math.round((lot.cs3d || 0) * 6); if (!ISLMESH81.has(sig)) { try { ISLMESH81.set(sig, Float32Array.from(cs3LotMesh(lot))); } catch (err) { live3Err('cs3Lot', err); continue; } }
       r.push({ sig, lot: { id: 139900 + lot.id, x: lot.x - 3, z: lot.z - 4, W: lot.W + 6, D: lot.D + 9, rot: 0, y: lot.y, state: 'done', isl81: { r118: 1 }, islSig81: sig }, st: null, d: null, cells }); cs3Hit('skin'); } } catch (err) { live3Err('cs3LotSkins', err); } return r; }; } catch (e) { live3Err('cs3LotHook', e); }
 try { houseSkinned = (old => function (lot) { if (lot && lot.state === 'done' && CS3_RE.test(lot.plan || '')) return false; return old.apply(this, arguments); })(houseSkinned); } catch (e) { live3Err('cs3Skinned', e); }

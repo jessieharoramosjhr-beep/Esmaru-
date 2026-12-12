@@ -160,10 +160,10 @@ function stockTake(it){ // take one unit for the town builders, converting raw s
   return false}
 /* ---------- lots <-> plans ---------- */
 const bpOfLot=l=>l&&l.bpid?bps.find(b=>b.id===l.bpid):null;
-const bpRotOfLot=lot=>(4-lot.rot)&3;
+const bpRotOfLot=lot=>(4-lot.rot)%4;
 function planFoot(bp){const d=BP_DEF[bp.type];const[w,h]=bpDims(d,bp.rot);return{x0:bp.x0,z0:bp.z0,w,h}}
 function lotForBP(bp,o){const d=BP_DEF[bp.type];const[w,h]=bpDims(d,bp.rot);
-  const lot=Object.assign({id:lotSeq++,kind:d.zoneKind||1,x:bp.x0,z:bp.z0,W:d.W,D:d.D,rot:(4-bp.rot)&3,y:bp.base-1,props:[],state:'site',t:0,name:d.label,key:d.fkey,plan:d.id,lin:d.lin,lvl:d.lvl,level:d.rent,doorU:d.W>>1,bpid:bp.id,auto:!!bp.auto,manual:!bp.auto,road:null},o||{});
+  const lot=Object.assign({id:lotSeq++,kind:d.zoneKind||1,x:bp.x0,z:bp.z0,W:d.W,D:d.D,rot:(4-bp.rot)%4,y:bp.base-1,props:[],state:'site',t:0,name:d.label,key:d.fkey,plan:d.id,lin:d.lin,lvl:d.lvl,level:d.rent,doorU:d.W>>1,bpid:bp.id,auto:!!bp.auto,manual:!bp.auto,road:null},o||{});
   lots.push(lot);for(const[x,z]of lotCells(lot))lotAt[x+z*SX]=lot.id;ovDirty=true;return lot}
 function bpMarkerFor(bp){const d=BP_DEF[bp.type];const f=planFoot(bp);const ring=[];
   for(let x=f.x0-1;x<=f.x0+f.w;x++)for(let z=f.z0-1;z<=f.z0+f.h;z++){if(x>=f.x0&&x<f.x0+f.w&&z>=f.z0&&z<f.z0+f.h)continue;ring.push([x,z])}
@@ -190,8 +190,8 @@ function closeHouse(bp,d,lot){if(!props.some(p=>p.tid==='housedoor'&&p.lot===lot
 function residentsOf(lot){return villagers().filter(e=>{const b=propById(e.v.home);return b&&b.lot===lot.id})}
 function assignHomes(){const V=villagers(),cap=new Map(),family=new Set(homeFamily65());let total=0;
   const home=familyHouse65(),familyBed=familyBed65(home);let privateId=0;
-  for(const p of props){if(p.tid==='household'){const l=p.lot?lotOf(p.lot):null;if(!l||l.state!=='done'||l.player)continue;p.room=houseRoom(p);const c=homeCap(p);cap.set(p.id,c);total+=c}
-    else if(p.tid==='bed'&&p.room&&p.room.ok){const l=p.lot?lotOf(p.lot):null;if(l&&l.player)continue;cap.set(p.id,1);total++}}
+  for(const p of props){if(p.tid==='household'){const l=p.lot?lotOf(p.lot):null;if(!l||l.state!=='done'||l.player||l.use?.startsWith('service:'))continue;p.room=houseRoom(p);const c=homeCap(p);cap.set(p.id,c);total+=c}
+    else if(p.tid==='bed'&&p.room&&p.room.ok){const l=p.lot?lotOf(p.lot):null;if(l&&(l.player||l.use?.startsWith('service:')))continue;cap.set(p.id,1);total++}}
   if(familyBed){privateId=familyBed.id;const c=Math.max(family.size,Math.max(1,(BP_DEF[home.plan]?.beds||2)-1));cap.set(privateId,c);familyBed.room=houseRoom(familyBed);
     for(const e of family)if(e.v.home!==privateId){if(e.v.sleeping||e.v.inside)wake(e);e.v.home=privateId;e.v.gk=null;e.v.path=null;e.v.cur=null}}
   const allowed=(e,id)=>id!==privateId||family.has(e),used=new Map();

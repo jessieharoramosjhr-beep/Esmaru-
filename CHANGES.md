@@ -1,3 +1,11 @@
+# 1.14.1 — House services, reliable saves and free building rotation
+
+- European house skins hide the complete construction geometry, including upper roofs on taller houses, so leftover voxel blocks no longer float above them.
+- Build a house, then assign its indoor service through the Build Book or house panel: libraries, schools, the Stews and other existing services keep their staff, visitors, interiors, costs and effects. Occupied homes require a relocation choice. Outdoor facilities retain their existing placement.
+- Both manual Save game buttons keep a durable world snapshot and its picture. Returning to a save restores live health, facing and actor poses as well as the existing world data. Storage failures keep the game open; Save and go to title waits for storage. The redundant corner menu button is hidden.
+- Hold Xbox RB to rotate a building smoothly, release to retain its angle, and use Y to place it. Rotation survives blueprint and lot saves, and house meshes and construction cells share the chosen angle.
+- Healthy canoes stay dry. Damage below 35% hull causes flooding and eventual sinking; patch and bail afloat, or use the Build Book to replace a sunk canoe. Fallen trunks support walking and offer timber-cutting and resting actions.
+
 # 1.14.0 — Pale feeding, river bathing and natural body movement
 
 - Feeding now plays the filmed crouch, reach, braced pull and tool studies through the existing consumption, trust and memory systems. A whole-body gift grants +75 trust on completion. Nearby autonomous meals and interrupted rescues are visible.
