@@ -1,9 +1,24 @@
-# 1.13.4 — Onto the boardwalk from the water; up the ruins (build `esmaru-1.13.4-202612120323`)
+# 1.13.5 — Onto the boardwalk from the water; up the ruins (build `esmaru-1.13.5-202612120510`)
 
 - **A boardwalk can be climbed from the water, and walked.** A road over the water is drawn as planks on piles, but a swimmer was treated as being under a bridge: the deck only accepts feet already within about 0.65 m of it, and the climb looked only chest-high through the empty space under the planks. On the test island the swimmer went straight under a deck 1.8 m above the water. Swimming or wading up to a boardwalk now hauls you onto the planks, and you walk along them. The same haul reaches a block pier, jetty or landing whose top sits above the chest. A bridge more than 2.55 m above the water still lets you swim underneath, and diving still passes under a low crossing. The stone quay was already climbable from the water and still is.
 - **Ruins can be climbed by walking into them.** Generated ruins, dry-stone walls and terraces stopped a walk once the face was over about 1.1 m, because the automatic climb gave up there and only looked that high. Walking into the stone now steps, mantles or climbs it, up to a wall about 3 m, and you can go on along the top. A jump still climbs other walls as before.
-- Saves are unchanged. Nothing extra is kept in memory beyond one set of the stone cells already on the island.
-- Checked on a First Light island (seed 777, 256 m), in an iPhone 14 landscape viewport with a controller: a swim onto the plank Ferry Road, a walk along it, a walk up a dry-stone wall, and the stone quay from the water. The on-screen stick stays hidden; the phone is played with a controller held sideways. All five modes start.
+- Saves are unchanged. Nothing extra is kept in memory beyond one set of the stone cells already on the island. Seawater, plant stings and the coastal hazards from 1.13.4 are unchanged.
+- Checked on a First Light island (seed 777, 256 m), in an iPhone 14 landscape viewport with a controller: a swim onto the plank Ferry Road, a walk along it, a walk up a dry-stone wall, and the stone quay from the water. The on-screen stick stays hidden; the phone is played with a controller held sideways. Coastal hazards still pass `node tests/coast-hazards.cjs`. All five modes start.
+
+# 1.13.4 — Seawater, plant stings, and the coast
+
+- **Seawater is not drinking water.** A river, a well, and a rain collector still restore thirst as before. The sea, and a river mouth the tide has reached, gives almost no relief. For the next three quarters of a minute thirst falls faster, the thirst bar turns a salty blue-grey, and a salt-crystal icon counts down. Another gulp while that lasts costs a little health, and each gulp after that costs more. The view sways gently and stamina comes back more slowly. The line is: “Salt water. It only makes you thirstier.”
+- **The plants already on the island can hurt.** No new species.
+  - Cardón still scratches (−1). Its latex now burns for about twenty seconds, a point of health every few seconds, from walking into it or from cutting into it.
+  - Spiny rush on wet ground or the shore pricks and slows you for a moment.
+  - A young Canary palm, the short-trunked ones, pricks if you push into the crown or take dates from it. A tall palm does not.
+  - Red tajinaste itches and takes a little stamina.
+  - Sweet tabaiba sometimes snaps a branch while you gather. The sap stings. It does not cost health.
+  - Darnel does nothing if you only walk through it. Eaten, or milled into bread, it makes you dizzy and spends a little stamina.
+- **Six hazards of this coast.** A heavier wave set, about every fifth or sixth wave, can knock you off an exposed basalt ledge or the end of a pier. Rip bands off the beach pull a swimmer out and spend stamina fast if you fight them straight on; swimming across the band lets you out. Long-spined urchins in rocky shallows puncture a bare foot and leave a limp. Climbing out onto wet basalt, cobbles, or barnacles scrapes you, and several scrapes in a row leave a sore that seeps. After a windy spell, a few Portuguese man o’ war drift on the windward shore; a touch burns health and stamina for a short time. In a sea cave, a bore running up the gully knocks you back, and a high tide can close a low exit until the water drops. The cave already draws the bore; the new marker is the warning and the tide level.
+- **The HUD** is a short row of icons beside the stat bars (under them on a tall phone, in one row on a short landscape screen), at most six at once, with a timer on each. While one of these effects is on, the health, food, thirst and stamina bars come back even in the clean HUD, so the thirst bar can turn salty blue-grey and the health bar can flash. Damage flashes the edge of the health bar. A sore leaves a mark on that bar. Reduced motion skips the dizzy sway. Inland, the coast drawings are not submitted. Near the sea they are a handful of quads in one draw, fewer on a phone.
+- **Old saves** have no `coast113` field and load with none of these effects. The save version is unchanged.
+- Checked with `node tests/coast-hazards.cjs`, `node tests/smoke.cjs`, and `node check-assemblies.cjs`.
 
 # 1.13.3 — A time cave at the head of the river; the 2026 city on the big island
 
