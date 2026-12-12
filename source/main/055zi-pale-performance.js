@@ -23,6 +23,8 @@ const PALE_CAPTURE = (() => {
   function choose(pale, uid, now) {
     const a = pale && pale.act; if (!a) return null;
     if (['reaction', 'carry', 'snatch'].includes(a.phase) || pale.crying69) return null;
+    if (a.phase === 'wave') return { name: 'beckon', t: a.t || 0, loop: false, body: true };
+    if (a.phase === 'backstep') return { name: 'backstep', t: a.t || 0, loop: true, body: true };
     if (['wind', 'strike', 'recover'].includes(a.phase)) {
       const name = a.attack === 'rakeRight' ? 'rakeRight' : 'rakeLeft', c = data.clips[name];
       const k = clamp(a.k || 0, 0, 1);
@@ -48,13 +50,18 @@ const PALE_CAPTURE = (() => {
     else state.from = null;
     state.last = raw;
     const weight = forced ? 1 : clamp((now - state.since) / .24, 0, 1);
-    const q = unpack(raw); o.paleCapture = { q, body: select.body, clip: select.name, forced, weight };
+    const q = unpack(raw);
+    // The filmed anatomy stays natural; exaggerate timing and small asymmetries for the performance.
+    if (!S.reduce) { q.headRoll = clamp(q.headRoll*1.25,-.65,.65); q.roll *= 1.1; }
+    q.grin = clamp(q.grin*1.12,0,1);
+    o.paleCapture = { q, body: select.body, clip: select.name, forced, weight };
     const face = Object.assign({}, o.face);
     // Keys are named so future face channels cannot accidentally be read as fingers.
     for (const key of ['brow','browIn','smile','jaw','grin','squint','press','browUpL','browUpR','browDnL','browDnR',
       'eyeCloseL','eyeCloseR','squintL','squintR','cheekUp','part','lipUp','snarlL','snarlR','flare','wide']) face[key] = (face[key] || 0) * (1-weight) + q[key] * weight;
     if (face.grin > .3) face.jaw = Math.min(face.jaw, Math.max(.2, .62 - face.grin * .35));
     o.face = face;
+    if (o.pale?.act?.performed) { face.lx=0; face.ly=0; }
     o.paleCaptureWeight = weight;
     o.paleCaptureHands = [Array.from({ length: 20 }, (_, i) => q['left' + i]), Array.from({ length: 20 }, (_, i) => q['right' + i])];
     return o.paleCapture;
@@ -92,12 +99,16 @@ const PALE_CAPTURE = (() => {
       A.legs = null; // Discard the old Pale 'slide' and backwards-knee quirks; let the live gait write these legs.
       A.P0[0] = D.legLen;
     }
-    if ((A.m || 0) < .12 || C.forced && C.clip !== 'stalk') {
+    if ((A.m || 0) < .12 || C.clip === 'backstep' || C.forced && C.clip !== 'stalk') {
       const oldLegs = A.legs || [A.sw || 0,A.kl || 0,-(A.sw || 0),A.kr || 0];
       A.legs = mix(oldLegs,[q.thighL,q.shinL,q.thighR,q.shinR],w);
       const h = (a,b) => .49 * Math.cos(a) + .51 * Math.cos(a+b);
       A.P0[0] = blend(A.P0[0],D.legLen * Math.max(.55, Math.max(h(q.thighL,q.shinL),h(q.thighR,q.shinR))));
       o.splay = blend(o.splay || 0,q.splay);
+      if (C.clip === 'backstep') {
+        const reachL=h(q.thighL,q.shinL),reachR=h(q.thighR,q.shinR),longer=Math.max(reachL,reachR);
+        o.paleCapturePlant=[clamp(1-(longer-reachL)/.04,0,1),clamp(1-(longer-reachR)/.04,0,1)];
+      }
     }
   }, { id: 'poseBones:pose@pale-capture', owner: 'codex', order: 1210 });
   api.sample = (name, time, loop = false) => { const a = at(name, time, loop); return a && unpack(a); };
@@ -111,7 +122,7 @@ const PALE_CAPTURE = (() => {
       const label = document.createElement('strong'); label.textContent = 'The Pale · Jessie’s performance'; panel.append(label);
       const select = document.createElement('select'); select.setAttribute('aria-label','Performance');
       select.style.cssText = 'background:#3b332a;color:#fff;border:1px solid #b39b7a;padding:5px';
-      const names = { watch:'Watch and tilt', stalk:'Stalk', grin:'Growing grin', rakeLeft:'Left rake', rakeRight:'Right rake', surge:'Bow and surge', beckon:'Hand study' };
+      const names = { watch:'Watch and tilt', stalk:'Approach', backstep:'Walk backwards', grin:'Growing grin', rakeLeft:'Left rake', rakeRight:'Right rake', surge:'Bow and surge', beckon:'Wave' };
       for (const key of api.clips) { const op = document.createElement('option'); op.value = key; op.textContent = names[key]; select.append(op); }
       select.value = lab.clip;
       const play = document.createElement('button'); play.textContent = 'Pause';

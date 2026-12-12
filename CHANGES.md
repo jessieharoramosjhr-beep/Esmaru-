@@ -1,9 +1,9 @@
-# 1.13.6 — The Pale, performed by Jessie (build `esmaru-1.13.6-202612120738`)
+# 1.13.6 — The Pale, performed by Jessie (build `esmaru-1.13.6-202612121417`)
 
 - **Your performance is in the Pale Ones.** The watchful stance, sideways head tilts, stalking shoulders, growing grin, left and right rakes, and an occasional bow and surge come from Jessie's IMG_2510, IMG_2511 and IMG_2512. The face follows measured brows, eyelids, mouth and lip asymmetry; the hands follow their own individual finger tracks. Short transitions blend rather than snapping between takes.
 - **The feet still follow the island.** Moving Pale Ones keep the live gait and terrain planting. Old sliding and backwards-knee quirks no longer override their walking legs. The AI still controls movement and damage timing. Carrying, hit reactions and death keep their existing poses; unfilmed attacks keep their body choreography.
-- **A performance studio:** open `pale-lab.html` beside the game to choose a take, scrub it, and inspect the face, hands or full body. The filmed outro wave is kept here as a hand study, rather than appearing during a hostile encounter.
-- The capture is computed offline. The game ships only 528 baked frames and runs no camera or tracking model. Cropped or blurred features are estimates; missing hand/face observations fade toward neutral. Sources, coverage, limitations and rebuild steps are in `docs/PALE-PERFORMANCE.md`.
+- **A performance studio:** open `pale-lab.html` beside the game to choose a take, scrub it, and inspect the face, hands or full body. The wave and a distinct measured backward walk now appear in hostile encounters: approach, hesitate, wave or back away while facing you, then advance; some come straight in to attack. Timing and small head asymmetries are heightened from the natural reference.
+- The capture is computed offline. The game ships only 619 baked frames and runs no camera or tracking model. Cropped or blurred features are estimates; missing hand/face observations fade toward neutral. Sources, coverage, limitations and rebuild steps are in `docs/PALE-PERFORMANCE.md`.
 
 # 1.13.5 — Onto the boardwalk from the water; up the ruins (build `esmaru-1.13.5-202612120510`)
 

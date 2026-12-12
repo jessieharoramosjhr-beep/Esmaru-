@@ -20,6 +20,7 @@ KEYS = BODY + FACE + ['left' + str(i) for i in range(20)] + ['right' + str(i) fo
 TAKES = {
     'watch': ('2510', 10.6, 20.6, True),
     'stalk': ('2511', 2.4, 10.2, True),
+    'backstep': ('2511', 3.4, 9.4, True),
     'grin': ('2511', 13.5, 21.5, True),
     'rakeLeft': ('2512', 11.25, 12.85, False),
     'rakeRight': ('2512', 13.25, 14.85, False),

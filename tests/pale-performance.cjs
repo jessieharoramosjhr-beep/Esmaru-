@@ -39,7 +39,43 @@ const server = http.createServer((req,res) => {
       out.err=C.err;out.applied=C.applied;return out;
     })()`));
     console.log(JSON.stringify(report,null,2)); assert.equal(report.err,null);
-    for(const [clip,time,view] of [['watch',4,'full'],['stalk',1.4,'full'],['grin',4.2,'head'],['rakeLeft',.8,'full'],['rakeRight',.8,'full'],['surge',1.4,'upper'],['beckon',1.2,'hands']]) {
+    const encounters=await page.evaluate(()=>__fix111.ev(`(() => {
+      const step=PALE_ENCOUNTERS.step,base={safe:true,distance:5,canBack:true,variant:1,now:10,dt:.1},s={};
+      if(step(s,base).speed<=0)throw Error('no approach');
+      let c=step(s,{...base,distance:3.5});if(c.speed!==0)throw Error('no hesitation');
+      for(let n=0;n<10;n++)c=step(s,{...base,distance:3.5});
+      if(c.phase!=='wave'||c.speed!==0)throw Error('wave not held');
+      for(let n=0;n<44;n++)c=step(s,{...base,distance:3.5});
+      if(c.phase!=='backstep'||c.speed>=0)throw Error('no backwards motion');
+      c=step(s,{...base,distance:4,canBack:false});if(c.phase!=='stalk'||c.speed<2)throw Error('unsafe retreat not cancelled');
+      if(step(s,{...base,distance:2.6})!==null)throw Error('attack AI not released');
+      if(step({}, {...base,variant:0})!==null)throw Error('direct attacker delayed');
+      for(const safe of [false])if(step({phase:'wave',t:1},{...base,safe})!==null)throw Error('unsafe gesture');
+      const o={pale:{look:0,act:{phase:'backstep',t:1,performed:true}},face:{}};
+      const C=PALE_CAPTURE;C.prepare({uid:99},o,2,false);if(o.paleCapture.clip!=='backstep')throw Error('wrong backstep take');
+      const A={la:0,ra:0,lf:0,rf:0,lz:0,rz:0,P0:[.9,0,0,0],T1:[0,0,0],H1:[0,0,0],m:.6,legs:null,sw:0};
+      HH.run('poseBones:pose',A,{legLen:.9},{uid:99},o);
+      if(!A.legs || !o.paleCapturePlant || A.legs.some(v=>!Number.isFinite(v)))throw Error('backsteps lack measured legs/planting');
+      return {approach:true,wave:true,backstep:true,direct:true,interruption:true,planting:true};
+    })()`));console.log('encounters',JSON.stringify(encounters));
+    const movement=await page.evaluate(()=>__fix111.ev(`(() => {
+      const saved={lawLOS,groundY,waterAt};
+      try {
+        lawLOS=()=>true;groundY=()=>-1;waterAt=()=>false;
+        const e={type:'husk',def:MOBS.husk,cdna:{uid:1},prov:1,hostile:true,x:P.x+5,y:0,z:P.z,yaw:0,hp:80};
+        const tick=(lit=false)=>hh31PaleFight(e,Math.hypot(P.x-e.x,P.z-e.z),P.x-e.x,P.z-e.z,.1,lit,.1);
+        tick();if(!(e.wantSp>0 && e.dirx<0))throw Error('entity not approaching');
+        e.x=P.x+3.5;for(let n=0;n<11;n++)tick();
+        if(paleState63(e,0).phase!=='wave'||e.wantSp!==0)throw Error('entity not waving');
+        for(let n=0;n<44;n++)tick();
+        if(paleState63(e,.5).phase!=='backstep'||e.dirx<=0||!e._faceP)throw Error('entity not backing away facing player');
+        const x=e.x;groundY=()=>-10;tick();
+        if(e.dirx>=0||e.x!==x)throw Error('unsafe backward path or teleport');
+        tick(true);if(paleState63(e,0).performed)throw Error('performed sequence overrides light response');
+        return {approach:true,wave:true,backwards:true,facesPlayer:true,cliffStops:true,noTeleport:true,lightInterrupts:true};
+      } finally {lawLOS=saved.lawLOS;groundY=saved.groundY;waterAt=saved.waterAt;}
+    })()`));console.log('movement',JSON.stringify(movement));
+    for(const [clip,time,view] of [['watch',4,'full'],['stalk',1.4,'full'],['backstep',2,'full'],['grin',4.2,'head'],['rakeLeft',.8,'full'],['rakeRight',.8,'full'],['surge',1.4,'upper'],['beckon',1.2,'hands']]) {
       await page.evaluate(({clip,time,view})=>{__paleCapture.lab.clip=clip;__paleCapture.lab.time=time;CHARLAB.view=view;}, {clip,time,view});
       await page.waitForFunction(()=>CHARLAB.frames>2); await page.waitForTimeout(450);
       const bones=await page.evaluate(()=>({err:__paleCapture.err,ok:CHARLAB.people[0].B && [...CHARLAB.people[0].B].every(Number.isFinite),hands:__fix111.ev('({built:BHANDS.built,err:BHANDS.err,n:BFACE.n})')}));
