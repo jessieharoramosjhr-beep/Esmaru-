@@ -95,9 +95,10 @@ const BFACE = { on: true, cap: true, err: null, patched: false, xt: null, dbg: n
           const mask = side ? Math.max(0,Math.min(1,.5+side*MH.pos[o]/.12)) : 1;
           A[o] += t.o[j * 3] * t.s * f * mask; A[o + 1] += t.o[j * 3 + 1] * t.s * f * mask; A[o + 2] += t.o[j * 3 + 2] * t.s * f * mask; } } return A; });
       let mx = 1e-6; for (const A of U) for (const v of A) mx = Math.max(mx, Math.abs(v));
+      // Byte 128 means exactly zero; numeric samplers must retain full precision on mobile.
       const W = 128, H = texH(BFACE.n), D = new Uint8Array(W * H * 4).fill(128);
       U.forEach((A, u) => { if (u >= BFACE.n || (u + 1) * 40 > H) return; for (let i = 0; i < n; i++) { const r = Math.floor(i / W), c = i - r * W, o = ((u * 40 + r) * W + c) * 4;
-        for (let k = 0; k < 3; k++) D[o + k] = Math.max(0, Math.min(255, Math.round(A[i * 3 + k] / mx * 127.5 + 127.5))); D[o + 3] = 255; } });
+        for (let k = 0; k < 3; k++) D[o + k] = Math.max(1, Math.min(255, Math.round(A[i * 3 + k] / mx * 127 + 128))); D[o + 3] = 255; } });
       const tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, tx);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, D);
       for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
@@ -118,10 +119,10 @@ const BFACE = { on: true, cap: true, err: null, patched: false, xt: null, dbg: n
     const blk = 'if(abs(vBn-2.)<.5&&skin>.5&&abs(m-5.)>.5&&abs(m-11.)>.5&&dot(uWr,uWr)>.0004){vec2 wq=vec2(abs(vLP.x),vLP.y);float wf=step(vLP.z,.012);float by=uBrwF.y;' +
       'float fh=smoothstep(by+.007,by+.015,wq.y)*(1.-smoothstep(by+.038,by+.054,wq.y))*(1.-smoothstep(uEyeF.x+.006,uEyeF.x+.03,wq.x));' +
       'float fl=smoothstep(.4,1.,sin((wq.y-by)*560.+sin(wq.x*70.)*1.3));' +
-      'float fw=exp(-pow((wq.x-.0058)/.0011,2.))*smoothstep(by-.009,by-.002,wq.y)*(1.-smoothstep(by+.01,by+.019,wq.y));' +
+      'float fw=exp(-(((wq.x-.0058)/.0011)*((wq.x-.0058)/.0011)))*smoothstep(by-.009,by-.002,wq.y)*(1.-smoothstep(by+.01,by+.019,wq.y));' +
       'vec2 dc=wq-vec2(uEyeF.x+.0165*uEyeF.w,uEyeF.y+.001);float rc=length(dc);' +
       'float cf=step(.002,dc.x)*smoothstep(.003,.007,rc)*(1.-smoothstep(.013,.019,rc))*smoothstep(.45,1.,sin(atan(dc.y,dc.x)*10.));' +
-      'float nb=exp(-pow((wq.x-.0055)/.0035,2.))*smoothstep(uEyeF.y-.012,uEyeF.y-.006,wq.y)*(1.-smoothstep(uEyeF.y-.001,uEyeF.y+.004,wq.y))*smoothstep(.5,1.,sin(wq.y*900.-wq.x*300.));' +
+      'float nb=exp(-(((wq.x-.0055)/.0035)*((wq.x-.0055)/.0035)))*smoothstep(uEyeF.y-.012,uEyeF.y-.006,wq.y)*(1.-smoothstep(uEyeF.y-.001,uEyeF.y+.004,wq.y))*smoothstep(.5,1.,sin(wq.y*900.-wq.x*300.));' +
       'cc*=1.-wf*(.16*uWr.x*fh*fl+.26*uWr.y*fw+.2*uWr.z*cf+.16*uWr.w*nb);}';
     return fs.replace(WR_U, WR_U + 'uniform vec4 uWr;').replace(WR_AT, blk + WR_AT);
   }

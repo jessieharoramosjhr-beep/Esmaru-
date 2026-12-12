@@ -25,6 +25,14 @@ The shape texture grows to 4096 rows when supported. A device limited to 2048 us
 
 The broad blood-colour wash around the mouth and socket paint are lighter so they do not obscure the expression. A beardless masculine face no longer receives the old default beard tint. Each character keeps their own facial proportions and identity.
 
+### Phone rendering correction (1.13.8)
+
+The reported iPhone screenshot showed missing eyes and broken facial surfaces with the current controls visible. A portrait configuration with the iPhone user agent reproduced it: the phone crowd budget forced `HU.res=.48`, replacing the studio's full head with the 1,800-vertex crowd surface. The studio now retains its requested 1.35 detail. Pale heads in gameplay retain at least the 9,600-vertex facial surface while their bodies keep the phone crowd detail; mesh count/memory limits still apply.
+
+The shader also explicitly requests high precision for the numerical expression/bone textures and facial shading. Expression bytes use signed values centred at 128, so a neutral texel decodes to exactly zero instead of adding a small displacement for every active shape. Squared signed facial coordinates use multiplication: GLSL `pow(x, 2.)` is undefined when `x` is negative. These correct additional portability defects; desktop software rendering cannot establish the outcome on the user's Apple GPU.
+
+The regression check reads the compiled lookup on the GPU at vertex-row boundaries and the final shape, verifying exact neutral and signed increments. A portrait iPhone configuration exercises the iOS canvas options, the 40-shape fallback and float bone textures, checks that the crowd budget remains enabled with a full-detail studio head, and verifies Pale eye geometry with the low-detail body. The studio displays its build version to distinguish updated previews.
+
 ## Original and heightened timing
 
 **Reference timing** uses the baked take without horror timing adjustments. The default delays one mouth corner by 120 ms, lets a smile linger by up to 220 ms and increases its strength by 6%, within shape limits. Brows, gaze, blink, lips and cheeks otherwise keep captured timing. The close-up preview uses a neutral body for comparison. Gameplay maps smiles to grins/waves, and recognition/fading expressions to the other encounters; existing reaction/carry/death safety gates still apply.

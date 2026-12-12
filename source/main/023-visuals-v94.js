@@ -791,7 +791,7 @@ function rig97PickCap() {
 function rig97BoneSrc() {
   rig97PickCap();
   if (RIG97.tex) {
-    return 'uniform sampler2D uBoneTex;uniform float uBoneN;' +
+    return 'uniform highp sampler2D uBoneTex;uniform float uBoneN;' +
       'mat4 boneAt(float id){float i=floor(id+.5);float y=(i+.5)/max(uBoneN,1.);' +
       'vec4 c0=texture2D(uBoneTex,vec2(.125,y));vec4 c1=texture2D(uBoneTex,vec2(.375,y));' +
       'vec4 c2=texture2D(uBoneTex,vec2(.625,y));vec4 c3=texture2D(uBoneTex,vec2(.875,y));' +

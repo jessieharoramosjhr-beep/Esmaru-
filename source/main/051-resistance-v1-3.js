@@ -457,7 +457,8 @@
   const mesh0 = meshFor;
   meshFor = function () {
     if (!enabled()) return mesh0.apply(this, arguments);
-    const res = HU.res; HU.res = CAS.on ? .9 : .48;
+    // A single-character close-up needs the eye/mouth topology that crowd meshes discard.
+    const res = HU.res; HU.res = typeof CHARLAB !== 'undefined' && CHARLAB.on ? Math.max(1.35,res || 1) : CAS.on ? .9 : .48;
     try { const m = mesh0.apply(this, arguments); trimMeshes(m); return m; } finally { HU.res = res; }
   };
   const pick0 = huPick;

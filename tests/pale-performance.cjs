@@ -55,6 +55,32 @@ const server = http.createServer((req,res) => {
       out.asymmetry={smileL:mapped.smileL,smileR:mapped.smileR,browL:mapped.browUpL,browR:mapped.browUpR};
       return out;
     })()`));console.log('face capture',JSON.stringify(face));
+    // Probe the compiled lookup code on the GPU, including the last shape/vertex.
+    // Neutral bytes must not move a vertex, even when many expressions are added.
+    const lookup=await page.evaluate(()=>{
+      const vs=__fix111.ev(`(() => {const p=huProg().p;return gl.getShaderSource(gl.getAttachedShaders(p).find(s=>gl.getShaderParameter(s,gl.SHADER_TYPE)===gl.VERTEX_SHADER));})()`);
+      if(!vs.includes('uniform highp sampler2D uXT;')||(/sampler2D uBoneTex/.test(vs)&&!vs.includes('uniform highp sampler2D uBoneTex;')))throw Error('numeric textures use low precision');
+      const helper=vs.match(/uniform highp sampler2D uXT;vec3 xmT[^}]+}/)?.[0];
+      if(!helper)throw Error('missing compiled face lookup');
+      const g=document.createElement('canvas').getContext('webgl'),p=g.createProgram();
+      const sources=[`precision highp float;attribute vec3 a;varying vec3 d;${helper}void main(){d=xmT(a.x,a.y);gl_Position=vec4(a.z,0.,0.,1.);gl_PointSize=1.;}`,
+        'precision highp float;varying vec3 d;void main(){gl_FragColor=vec4(.5+d*14.,1.);}'];
+      [g.VERTEX_SHADER,g.FRAGMENT_SHADER].forEach((type,i)=>{const s=g.createShader(type);g.shaderSource(s,sources[i]);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s));g.attachShader(p,s);});
+      g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p));g.useProgram(p);
+      const tex=g.createTexture();g.bindTexture(g.TEXTURE_2D,tex);
+      const data=new Uint8Array(128*4096*4).fill(128),probes=[[0,0],[0,127],[0,128],[23,4999],[55,4999]];
+      // One known positive/negative quantum; all other samples are exact neutral.
+      const [shape,id]=probes[4],o=((shape*40+Math.floor(id/128))*128+id%128)*4;data[o+1]=129;data[o+2]=127;
+      g.texImage2D(g.TEXTURE_2D,0,g.RGBA,128,4096,0,g.RGBA,g.UNSIGNED_BYTE,data);
+      g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST);
+      g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+      const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array(probes.flatMap(([u,id],i)=>[u,id,(i+.5)/probes.length*2-1])),g.STATIC_DRAW);
+      const a=g.getAttribLocation(p,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,3,g.FLOAT,false,0,0);g.viewport(0,0,5,1);g.drawArrays(g.POINTS,0,5);
+      const pixels=new Uint8Array(20);g.readPixels(0,0,5,1,g.RGBA,g.UNSIGNED_BYTE,pixels);
+      for(let i=0;i<5;i++)for(let c=0;c<3;c++){const want=127.5+(i===4?(c===1?1:c===2?-1:0):0)*14/127*255;if(Math.abs(pixels[i*4+c]-want)>1)throw Error('face lookup moved neutral/crossed rows '+Array.from(pixels));}
+      const err=g.getError();g.getExtension('WEBGL_lose_context')?.loseContext();if(err)throw Error('lookup GPU error '+err);
+      return {neutral:true,rowBoundaries:true,lastShape:true,signedQuantum:true};
+    });console.log('GPU numeric lookup',JSON.stringify(lookup));
     const encounters=await page.evaluate(()=>__fix111.ev(`(() => {
       const step=PALE_ENCOUNTERS.step,base={safe:true,distance:5,canBack:true,variant:1,now:10,dt:.1},s={};
       if(step(s,base).speed<=0)throw Error('no approach');
@@ -127,16 +153,25 @@ const server = http.createServer((req,res) => {
       return {active:gl.getUniform(pr.p,pr.u.uFaceA)[3],err:BFACE.err};
     })()`));assert.equal(isolation.active,0);assert.equal(isolation.err,null);
     await page.close(); // Release the first software WebGL renderer before the phone fallback.
-    const limited=await browser.newContext({viewport:{width:844,height:390},serviceWorkers:'block'});
+    const limited=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1',serviceWorkers:'block'});
     await limited.addInitScript(()=>{
       window.__HH_TEST=1;
-      for(const type of [window.WebGLRenderingContext,window.WebGL2RenderingContext])if(type){const get=type.prototype.getParameter;type.prototype.getParameter=function(p){const v=get.call(this,p);return p===this.MAX_TEXTURE_SIZE?Math.min(v,2048):v;};}
+      for(const type of [window.WebGLRenderingContext,window.WebGL2RenderingContext])if(type){const get=type.prototype.getParameter;type.prototype.getParameter=function(p){const v=get.call(this,p);return p===this.MAX_TEXTURE_SIZE?Math.min(v,2048):p===this.MAX_VERTEX_UNIFORM_VECTORS?128:v;};}
     });
     const fallback=await limited.newPage();fallback.on('pageerror',e=>errors.push(e.message));
     await fallback.goto(`http://127.0.0.1:${server.address().port}/index.html?charlab&pale=faceSmile`,{timeout:120000,waitUntil:'domcontentloaded'});
     await fallback.waitForFunction(()=>window.__paleCapture?.applied>2,null,{timeout:120000});
-    const phone=await fallback.evaluate(()=>__fix111.ev(`({shapes:BFACE.n,err:BFACE.err,grin:PALE_FACE_CAPTURE.map(PALE_FACE_CAPTURE.sample('faceSmile',2.4),false).grin})`));
-    assert.equal(phone.shapes,40);assert.equal(phone.err,null);assert.ok(phone.grin>0);console.log('phone fallback',JSON.stringify(phone));
+    const phone=await fallback.evaluate(()=>__fix111.ev(`({shapes:BFACE.n,err:BFACE.err,grin:PALE_FACE_CAPTURE.map(PALE_FACE_CAPTURE.sample('faceSmile',2.4),false).grin,ios:iosGpu131,boneTexture:RIG97.tex,headLOD:HMH.lod,crowdBudget:S.phone1202})`));
+    assert.equal(phone.shapes,40);assert.equal(phone.err,null);assert.ok(phone.grin>0);assert.equal(phone.ios,true);assert.equal(phone.boneTexture,true);assert.equal(phone.crowdBudget,true);assert.equal(phone.headLOD,0);console.log('phone fallback',JSON.stringify(phone));
+    await fallback.screenshot({path:path.join(shots,'phone-portrait.png')});
+    const nearPale=await fallback.evaluate(()=>__fix111.ev(`(() => {
+      const res=HU.res;
+      try {HU.res=.48;const dn=Object.assign({},CHARLAB.people[0].dn,{uid:99181,cann:1});const mesh=buildHuman(dn,36,'everyday');
+        if(HMH.lod!==1||!mesh.mh)throw Error('phone Pale lost facial topology');
+        let eyes=0;for(let i=0;i<mesh.n;i++)if(mesh.v[i*16+12]%32===13)eyes++;
+        if(eyes<100)throw Error('missing eye geometry');return {headLOD:HMH.lod,eyeVertices:eyes,bodyDetail:HU.res};
+      }finally{HU.res=res;}
+    })()`));console.log('phone Pale geometry',JSON.stringify(nearPale));
     await limited.close();
     assert.deepEqual(errors,[]); console.log('PASS measured tracks, loop seams, safety gates, live gait, combat selection, WebGL bones and studio controls');
   } finally {if(browser)await browser.close();server.close();}

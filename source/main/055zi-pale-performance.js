@@ -123,6 +123,8 @@ const PALE_CAPTURE = (() => {
       const panel = document.createElement('div'); panel.id = 'pale-performance-controls';
       panel.style.cssText = 'position:fixed;bottom:12px;left:12px;z-index:99999;background:#211d19ed;color:#f6eee1;padding:12px;border:1px solid #b39b7a;border-radius:8px;font:14px system-ui;display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:90vw';
       const label = document.createElement('strong'); label.textContent = 'The Pale · Jessie’s performance'; panel.append(label);
+      const build = document.querySelector('script[src*="hollow-hearth.js"]')?.src.match(/hh_build=esmaru-([\d.]+)-/);
+      if (build) { const version=document.createElement('small');version.textContent='v'+build[1];label.append(' ',version); }
       const select = document.createElement('select'); select.setAttribute('aria-label','Performance');
       select.style.cssText = 'background:#3b332a;color:#fff;border:1px solid #b39b7a;padding:5px';
       const names = { watch:'Watch and tilt', stalk:'Approach', backstep:'Walk backwards', grin:'Growing grin', rakeLeft:'Left rake', rakeRight:'Right rake', surge:'Bow and surge', beckon:'Wave', faceCloseup:'Face · complete take',faceRecognition:'Face · recognition',faceSmile:'Face · smile',faceFade:'Face · smile fades' };
