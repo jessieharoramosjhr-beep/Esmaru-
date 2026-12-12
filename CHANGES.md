@@ -1,3 +1,11 @@
+# 1.14.0 — Pale feeding, river bathing and natural body movement
+
+- Feeding now plays the filmed crouch, reach, braced pull and tool studies through the existing consumption, trust and memory systems. A whole-body gift grants +75 trust on completion. Nearby autonomous meals and interrupted rescues are visible.
+- The existing cut-flesh action produces bagged portions; cooking at a lit fire and raw/cooked gifts preserve their source, so repeated portions cannot duplicate a person's memories. Damage and movement cancel the appropriate actions.
+- Blood/remains persist on the player and clothing until washing. Witnesses remember the suspicion and flee home; odor reuses Jessie's captured disgust. Work/travel dirt and blood reach clothing and first-person sleeves, and a full wash clears their stains.
+- River bathing uses the supplied scrub reference, a back-only camera and Xbox RT/left-stick/tap-or-hold B controls. Full body coverage cleans the player; the four-day hygiene interval and fictional daily-bathing social responses connect to existing systems.
+- Shoulder/elbow skin weights are preserved, forearm/wrist blends meet continuously, and bathing hands use body-relative contact with captured elbow guidance. Saved body proportions remain intact; wet highlights and smooth motion transitions improve the close-up. See `docs/PALE-FEEDING.md` and `docs/RIVER-BATHING.md` for capture limits, research and verification.
+
 # 1.13.7 — A closer face performance (build `esmaru-1.13.7-202612121443`)
 
 - **Lips, cheeks, eyes and brows from the new close-up.** IMG_2523 is tracked at 30 fps, including the side look, recognition, growing smile and its fade. Sixteen extra shapes separate the two sides of the mouth, cheeks and lips; each eye has its own gaze and blink. Resting gaze is calibrated so model bias does not become a downward stare.

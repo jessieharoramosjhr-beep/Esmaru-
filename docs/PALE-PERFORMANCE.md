@@ -5,6 +5,7 @@ Jessie's three supplied December 12 phone videos now drive the Pale Ones' watchf
 Open `game/pale-lab.html` to review the eight body/gesture takes and four close-up face takes. Choose a take, change between the full body, face, hands and side cameras, pause or scrub its timeline. The wave now appears during some hostile encounters, with an added hesitation and a slower delivery.
 
 See `PALE-FACES.md` for the newer IMG_2523 facial capture, separate side controls and Reference timing comparison.
+See `PALE-FEEDING.md` for IMG_2530–2533, visible feeding, preparation, autonomous encounters, secondary effects and research sources.
 
 ## Sources and measurement
 

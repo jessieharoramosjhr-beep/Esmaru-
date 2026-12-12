@@ -165,19 +165,20 @@ function phPopulate() { phGhosts(); for (const H of PH1195.hollows) { const d = 
 function phDied(k, e) { const C = PH_CAST[k]; phHit('died'); if (C && C.lead) { phLog('Ruuvatan is dead. The Quiet Hearth is quiet for the first time in sixty years.'); try { crier('They say the old Pale One who spoke Castilian is dead in the woods. Some of the old Keilan wept. Nobody asked why.'); } catch (_) {} caption('As it dies it says, in a dozen voices at once, the same word: “home”.'); }
   else if (C) caption(C.name + ' dies with somebody else’s name in their mouth.');
   PH1195.regard -= 15; try { paleGrief72(e); } catch (_) {} }
-function phSmart(e) { const r = e && e.ph1195 && PH1195.res[e.ph1195.key]; return !!(r && r.mind >= 2); }
+function phSmart(e) { const r = e && e.ph1195 && PH1195.res[e.ph1195.key]; return !!(r && phMindNow(e,r) >= 2); }
 function phFriendly() { try { return isPalePlayer71() || PH1195.welcome > 0; } catch (_) { return PH1195.welcome > 0; } }
 
 /* ---------------------------------------------------------------- how they move ------------------------------------------------------------------- */
+function phMindNow(e,r){const q=med71()?.people[id71(e)];return q?.role==='pale'?mind72(q.id):(r?.mind||0);}
 { const old = huskBrain; huskBrain = function (e, dist, dx, dz, dt, playerLit, day) {
   try { if (e.ph1195 && phOn()) { const r = PH1195.res[e.ph1195.key], H = PH1195.hollows.find(h => h.id === e.ph1195.h), C = PH_CAST[e.ph1195.key], home = e.home1195 || H, night = phNight();
-      if (!r || !H) return old.apply(this, arguments); e.fade = 0; e.watch = 'hollow1195'; /* the engine burns husks in the sun unless they are watchers; the hollows are shaded homes */
+      if (!r || !H) return old.apply(this, arguments); const cognition = phMindNow(e,r); e.fade = 0; e.watch = 'hollow1195'; /* the engine burns husks in the sun unless they are watchers; the hollows are shaded homes */
       const attack = () => { e.watch = null; e.hostile = true; e.sm = 'attack'; return old.apply(this, [e, dist, dx, dz, dt, playerLit, day]); };
       const provoked = e.prov > 0 || e.hurt > 0 || e.ph1195.angry; if (provoked) { e.ph1195.angry = 1; return attack(); }
       if (typeof spares72 === 'function' && spares72(e)) { e.watch = null; return old.apply(this, arguments); }
       const fromHome = Math.hypot(e.x - home.x, e.z - home.z);
-      if (r.mind < 2 ? phTrulyPale() : (phFriendly() || phTrulyPale())) { /* the welcome is the Quiet Hearth's; the Rookery's feral ones spare only their own kind */ e.hostile = false; e.sm = 'watch'; e.dirx = e.dirz = e.wantSp = 0; if (dist < 8) faceTo(e, P.x - e.x, P.z - e.z, 2, dt); else if (fromHome > 2.5) steer(e, home.x, home.z, e.def.speed * .45, dt); return true; }
-      if (r.mind < 2) { /* feral: day they sleep where they lie; night they hunt the ground around the Rookery */
+      if (cognition < 2 ? phTrulyPale() : (phFriendly() || phTrulyPale())) { /* the welcome is the Quiet Hearth's; the Rookery's feral ones spare only their own kind */ e.hostile = false; e.sm = 'watch'; e.dirx = e.dirz = e.wantSp = 0; if (dist < 8) faceTo(e, P.x - e.x, P.z - e.z, 2, dt); else if (fromHome > 2.5) steer(e, home.x, home.z, e.def.speed * .45, dt); return true; }
+      if (cognition < 2) { /* feral: day they sleep where they lie; night they hunt the ground around the Rookery */
         const wake = night ? 15 : 6; if (dist < wake && !playerLit) return attack();
         e.hostile = false; e.dirx = e.dirz = e.wantSp = 0; if (night) { e.stT -= dt; if (e.stT <= 0) { e.stT = 3 + Math.random() * 4; const a = Math.random() * 6.28; e.rx1195 = H.x + Math.cos(a) * 22; e.rz1195 = H.z + Math.sin(a) * 22; } steer(e, e.rx1195 || H.x, e.rz1195 || H.z, e.def.speed * .5, dt); }
         else if (fromHome > 2) steer(e, home.x, home.z, e.def.speed * .4, dt); return true; }
@@ -238,7 +239,7 @@ function phBuildPanel() { const N = phNear(40); if (!N) return toast('ph', 'You 
 function phCut(p) { if (!p || p.tid !== 'body') return false; const n = p.cut1195 = (p.cut1195 || 0) + 1; giveItem('flesh1195', 2); PH1195.cut++; phHit('cut');
   try { addStandings({ settlers: -3, originals: -3, crown: -2, pale: 2 }, 'you butchered the dead', { witnesses: villagers().filter(o => !o.dead && !o.v.sleeping && Math.hypot(o.x - P.x, o.z - P.z) < 14) }); } catch (_) {}
   caption(n === 1 ? 'You cut. It is like a goat until you see the hand.' : n === 2 ? 'You cut again. You stop looking at the face.' : 'There is not much left to cut.'); if (n >= 3) try { removeProp(p, false, 'butchered1195'); } catch (_) {} return true; }
-function phFeedFlesh(e) { if ((inv.flesh1195 || 0) < 1) return false; inv.flesh1195--; if (inv.flesh1195 <= 0) delete inv.flesh1195; try { refreshHotbar(); } catch (_) {}
+function phFeedFlesh(e,foodId='flesh1195') { if (!['flesh1195','cookedflesh1195'].includes(foodId)||(inv[foodId] || 0) < 1) return false; inv[foodId]--; if (inv[foodId] <= 0) delete inv[foodId]; try { refreshHotbar(); } catch (_) {}
   const r = PH1195.res[e.ph1195 ? e.ph1195.key : ''] ; if (r) r.fed = (r.fed || 0) + 1; PH1195.regard += 4;
   try { const b = bondOf72(e); if (b) { b.bond = Math.min(100, b.bond + Math.max(4, 14 - b.fed * 1.5)); b.fed++; b.lastFed = now71(); } } catch (_) {}
   const C = e.ph1195 && PH_CAST[e.ph1195.key]; caption((C ? C.name : 'The Pale One') + ' takes the meat from your hand with its teeth, very gently, the way a dog is taught. It does not look away from your face.'); phHit('feed');
@@ -369,7 +370,7 @@ try { if (ITEMS.flesh1195) ITEMS.flesh1195.food = { hunger: 0, thirst: 0, hp: 0 
 
 /* eating: flesh is the only thing that feeds a Pale body; bread is theatre for the table */
 { const old = eat; eat = function (h) { try { const S = phPass(), pale = phTrulyPale() && (S.on || isPalePlayer71());
-      if (h && h.id === 'flesh1195') { if (!(inv.flesh1195 > 0)) return; inv.flesh1195--; if (inv.flesh1195 <= 0) delete inv.flesh1195; try { refreshHotbar(); } catch (_) {}
+      if (h && (h.id === 'flesh1195'||h.id==='cookedflesh1195')) { if (!(inv[h.id] > 0)) return; inv[h.id]--; if (inv[h.id] <= 0) delete inv[h.id]; try { refreshHotbar(); } catch (_) {}
         if (pale) { S.fedAt = phHours(); try { const g = governance71(); g.hunger = 0; g.lastStage = 0; } catch (_) {} P.hp = Math.min(100, P.hp + 25); P.hunger = Math.max(P.hunger || 0, 85); caption(phPick(['The hunger goes quiet. Your face in the water bucket is your own again.', 'You eat it quickly, the way they do, and wipe your mouth twice.', 'Warmth comes back into your hands. It will last until tomorrow.'])); phHit('ateFlesh'); }
         else { P.hunger = Math.min(100, (P.hunger || 0) + 18); caption('You eat it. It tastes like pork and you will never be able to eat pork again.'); try { addStandings({ settlers: -2, originals: -3 }, 'you ate human flesh', { witnesses: villagers().filter(o => !o.dead && !o.v.sleeping && Math.hypot(o.x - P.x, o.z - P.z) < 12) }); } catch (_) {} }
         return; }

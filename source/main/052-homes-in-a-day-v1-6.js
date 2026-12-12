@@ -1027,6 +1027,6 @@
  HH.on('extLoad:after',d=>{M=API.create(d?.neighbours110?.model);seen={...d?.neighbours110?.seen};known={...d?.neighbours110?.known};affiliations={...d?.neighbours110?.affiliations};track=d?.neighbours110?.track||null;groups=[];tasks.clear();cached.clear();clearRoles();scanT=0;},{id:'codex110/neighbourhood-load',owner:'codex',order:200010});
  HH.on('extReset:after',()=>{M=API.create();seen={};known={};affiliations={};track=null;groups=[];tasks.clear();cached.clear();clearRoles();scanT=0;},{id:'codex110/neighbourhood-reset',owner:'codex',order:200010});
  HH.neighbours110={enabled,scan,panel,talk,shouldTalk,donate,recognize,work,nearest,groups:()=>groups.map(g=>({id:g.id,name:g.name,place:g.place,people:g.people})),state:()=>M.state(),model:()=>M,share,waiting,tasks,errors};
- Object.assign(RELEASE83,{version:1,point:12,label:'1.12 · Island Sounds',source:'esmaru-1.13.8-202612121459'});window.Esmaru1=Object.freeze({version:'1.12',title:'Esmaru: Those Who Come Home',build:'esmaru-1.13.8-202612121459'});
+ Object.assign(RELEASE83,{version:1,point:12,label:'1.12 · Island Sounds',source:'esmaru-1.14.0-202612121844'});window.Esmaru1=Object.freeze({version:'1.12',title:'Esmaru: Those Who Come Home',build:'esmaru-1.14.0-202612121844'});
  const screen0=showScreen;showScreen=function(){const r=screen0.apply(this,arguments);M.mode(clock(),isCreative()||!enabled());const v=scr.querySelector('#m94 .ttl .ver');if(v)v.textContent='Version 1.12';return r;};const label=scr.querySelector('#m94 .ttl .ver');if(label)label.textContent='Version 1.12';
 })();

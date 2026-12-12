@@ -51,6 +51,7 @@ const PALE_FACE_CAPTURE = (() => {
   function apply(dn,o,now,forced) {
     if(!api.on||!o.paleCapture)return;
     const C=o.paleCapture,lab=forced?PALE_CAPTURE.lab:null;
+    if(PALE_CAPTURE_DATA.clips[C.clip]?.feedingTake)return;
     const named=PALE_CAPTURE_DATA.clips[C.clip]?.faceTake;
     const name=named || (C.clip==='grin'||C.clip==='beckon'?'faceSmile':C.clip==='rakeLeft'||C.clip==='rakeRight'?'faceFade':'faceRecognition');
     const c=D.clips[name],time=named?(lab.time==null?now-lab.t0:lab.time):now+(Number(dn.uid)||0)*.13;

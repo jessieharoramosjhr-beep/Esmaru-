@@ -23,6 +23,7 @@ const PALE_CAPTURE = (() => {
   function choose(pale, uid, now) {
     const a = pale && pale.act; if (!a) return null;
     if (['reaction', 'carry', 'snatch'].includes(a.phase) || pale.crying69) return null;
+    if (a.phase === 'feeding') return {name:a.clip || 'feastFront',t:a.t || 0,loop:true,body:true};
     if (a.phase === 'wave') return { name: 'beckon', t: a.t || 0, loop: false, body: true };
     if (a.phase === 'backstep') return { name: 'backstep', t: a.t || 0, loop: true, body: true };
     if (['wind', 'strike', 'recover'].includes(a.phase)) {
@@ -73,7 +74,7 @@ const PALE_CAPTURE = (() => {
     if (!api.on || !opts || (!opts.pale && !lab)) return draw.apply(this, arguments);
     try {
       const forced = !!(lab && CHARLAB.people.some(p => p.dn === dn));
-      if (forced) {
+      if (forced && lab.clip !== 'prepareBody') {
         let pale = labDNA.get(dn);
         if (!pale) { pale = Object.assign({}, dn, { cann: 1, skinRGB: [.77,.755,.71], eye: EYE_COLS.length - 1, beard: 'none', blush: 0, _v: (Number(dn._v) || 0) + 91000 }); labDNA.set(dn, pale); }
         dn = pale;
@@ -116,6 +117,7 @@ const PALE_CAPTURE = (() => {
   api.prepare = prepare;
   if (lab) {
     CHARLAB.subject = '0';
+    CHARLAB.lowPose=!!data.clips[lab.clip].feedingTake;
     lab.reference=false;
     if (data.clips[lab.clip].faceTake) CHARLAB.view='head';
     const boot = () => {
@@ -127,7 +129,7 @@ const PALE_CAPTURE = (() => {
       if (build) { const version=document.createElement('small');version.textContent='v'+build[1];label.append(' ',version); }
       const select = document.createElement('select'); select.setAttribute('aria-label','Performance');
       select.style.cssText = 'background:#3b332a;color:#fff;border:1px solid #b39b7a;padding:5px';
-      const names = { watch:'Watch and tilt', stalk:'Approach', backstep:'Walk backwards', grin:'Growing grin', rakeLeft:'Left rake', rakeRight:'Right rake', surge:'Bow and surge', beckon:'Wave', faceCloseup:'Face · complete take',faceRecognition:'Face · recognition',faceSmile:'Face · smile',faceFade:'Face · smile fades' };
+      const names = { watch:'Watch and tilt', stalk:'Approach', backstep:'Walk backwards', grin:'Growing grin', rakeLeft:'Left rake', rakeRight:'Right rake', surge:'Bow and surge', beckon:'Wave', faceCloseup:'Face · complete take',faceRecognition:'Face · recognition',faceSmile:'Face · smile',faceFade:'Face · smile fades',feastFront:'Feeding · reach and eat',feastTear:'Feeding · brace and pull',prepareBody:'Preparation · tool study' };
       for (const key of api.clips) { const op = document.createElement('option'); op.value = key; op.textContent = names[key]; select.append(op); }
       select.value = lab.clip;
       const play = document.createElement('button'); play.textContent = 'Pause';
@@ -140,13 +142,13 @@ const PALE_CAPTURE = (() => {
       view.value=CHARLAB.view;
       const slider = document.createElement('input'); slider.type = 'range'; slider.min = 0; slider.step = .01; slider.setAttribute('aria-label','Performance time');
       function reset() { slider.max = data.clips[lab.clip].duration; slider.value = 0; lab.t0 = performance.now()/1000; lab.time = null; play.textContent = 'Pause'; }
-      select.onchange = () => { lab.clip = select.value; if(data.clips[lab.clip].faceTake){CHARLAB.view='head';view.value='head';} reset(); };
+      select.onchange = () => { lab.clip = select.value; CHARLAB.lowPose=!!data.clips[lab.clip].feedingTake;if(data.clips[lab.clip].faceTake){CHARLAB.view='head';view.value='head';} reset(); };
       slider.oninput = () => { lab.time = Number(slider.value); play.textContent = 'Play'; };
       play.onclick = () => { if (lab.time == null) { lab.time = Number(slider.value); play.textContent = 'Play'; } else { lab.t0 = performance.now()/1000-lab.time; lab.time = null; play.textContent = 'Pause'; } };
       const reference=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.setAttribute('aria-label','Reference timing');
       check.onchange=()=>{lab.reference=check.checked;};reference.append(check,document.createTextNode('Reference timing'));
       panel.append(select,view,play,slider,reference); document.body.append(panel); reset();
-      setInterval(() => { select.value = lab.clip; view.value=CHARLAB.view; if (lab.time == null) { const c = data.clips[lab.clip], t = performance.now()/1000-lab.t0; slider.value = c.loop ? t % c.duration : Math.min(t,c.duration); } },100);
+      setInterval(() => { select.value = lab.clip; view.value=CHARLAB.view;CHARLAB.lowPose=!!data.clips[lab.clip].feedingTake;if (lab.time == null) { const c = data.clips[lab.clip], t = performance.now()/1000-lab.t0; slider.value = c.loop ? t % c.duration : Math.min(t,c.duration); } },100);
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',boot,{once:true}); else boot();
   }

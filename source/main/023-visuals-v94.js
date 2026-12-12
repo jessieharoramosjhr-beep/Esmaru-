@@ -926,9 +926,12 @@ function rig97BlendOf(nb, p, D, bOld) {
     return [p[0] < 0 ? 16 : 17, .22 * sm(.78, .95, u) * sm(.4, .75, ax)];
   }
   if ((nb === 0 || bOld === 0) && p[1] > .015) return [11, Math.min(.38, p[1] * 3.4)];
-  if (nb === 18 || nb === 20) return [nb === 18 ? 4 : 6, .35];
+  // The forearm and wrist must meet the preceding bone with weight 1.
+  // Constant weights here left an actual gap when the wrist or elbow bent.
+  const fade = (a, z, x) => { const t = Math.max(0, Math.min(1, (x-a)/(z-a))); return t*t*(3-2*t); };
+  if (nb === 18 || nb === 20) return [nb === 18 ? 4 : 6, 1-fade(.40,.72,-p[1]/D.fa)];
   if (nb === 19 || nb === 21) {
-    if (p[1] > -D.fa * .97) return [nb === 19 ? 18 : 20, .4];
+    return [nb === 19 ? 18 : 20, 1-fade(.88,1.04,-p[1]/D.fa)];
   }
   if (nb === 22 || nb === 24) return [nb === 22 ? 8 : 10, .3];
   if (nb === 23 || nb === 25) return [nb === 23 ? 22 : 24, .35];
@@ -1028,6 +1031,12 @@ function rig97Skin(r, dn) {
         oy = On[1] - Ob[1];
         oz = On[2] - Ob[2];
       }
+    }
+    // Keep the anatomical body's shoulder, elbow and hip blends. The extended
+    // rig used to throw these away, leaving rigid segments with hard seams.
+    if (nb === b && b !== 2 && wOld > .001 && V[o+10] < 11) {
+      b2 = Math.floor(V[o+10]+.02); w = wOld;
+      const Ob = O[b2]; ox = On[0]-Ob[0]; oy = On[1]-Ob[1]; oz = On[2]-Ob[2];
     }
     /* v105 lead · clothing in motion (ANIMATION-LOCK 14, owner: loose and flowing). Skirt, tunic and robe verts below the
        hips used to hang from the pelvis alone, so a stepping thigh passed straight through the cloth. Blend each hanging vert

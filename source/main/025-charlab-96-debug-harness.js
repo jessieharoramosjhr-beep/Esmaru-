@@ -62,7 +62,7 @@ const BODY_DOWN106={kofall:1,getup:1,ko:1,die:1,crawl:1,surrender:1,kneel:1,thro
 function ss106(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
 /* 0 = standing (the knee solver plants the feet); otherwise how strongly a floating body is pulled down onto the ground (a
    body under the ground is always lifted out) */
-function rig106Down(o){const f=o&&o.fight,st=orig106Key(f);if(!f||!BODY_DOWN106[st])return 0;const k=Math.max(0,Math.min(1,f.k||0));
+function rig106Down(o){if(o?.paleFeedingGround)return 1;const f=o&&o.fight,st=orig106Key(f);if(!f||!BODY_DOWN106[st])return 0;const k=Math.max(0,Math.min(1,f.k||0));
   switch(st){case'kofall':return .001+ss106(.45,.85,k);case'ko':return .001+k;case'die':return .001+ss106(.5,1,k);case'crawl':return 1;
     case'getup':return .001+(1-ss106(f.front?.8:.7,.98,k));case'surrender':return .001+ss106(.4,.8,k);case'kneel':return .001+ss106(.1,.3,k);
     case'thrown':return .001+ss106(.75,.95,k)}return .001}

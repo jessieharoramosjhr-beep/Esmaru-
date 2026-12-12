@@ -117,11 +117,60 @@ const server = http.createServer((req,res) => {
         return {approach:true,wave:true,backwards:true,facesPlayer:true,cliffStops:true,noTeleport:true,lightInterrupts:true};
       } finally {lawLOS=saved.lawLOS;groundY=saved.groundY;waterAt=saved.waterAt;}
     })()`));console.log('movement',JSON.stringify(movement));
-    for(const [clip,time,view] of [['watch',4,'full'],['stalk',1.4,'full'],['backstep',2,'full'],['grin',4.2,'head'],['rakeLeft',.8,'full'],['rakeRight',.8,'full'],['surge',1.4,'upper'],['beckon',1.2,'hands'],['faceRecognition',3.2,'head'],['faceSmile',2.4,'head'],['faceFade',5.5,'head']]) {
+    const feeding=await page.evaluate(()=>__fix111.ev(`(() => {
+      const F=PALE_FEEDING,saved={active:CAMP70.active,demo94IsSandbox,medical:CAMP70.medical71,bonds:CAMP70.paleBond72,event71,applyExposure71,loseBearer71,visibleWitnesses71,removeProp,cbWeapon,act:ACT.cur,age:FAM.age,eye:P.eye,eyeS:P.eyeS,sitY:P.sitY,hp:P.hp,x:P.x,z:P.z,flesh:inv.flesh1195,cooked:inv.cookedflesh1195,nearFire78,fireLit78,cut:PH1195.cut,regard:PH1195.regard};
+      const e={type:'husk',x:5,y:1,z:5,hp:80,bodyAge63:30,cdna:{uid:99182},def:MOBS.husk},made=[],actors=[];
+      try {
+        CAMP70.active=true;demo94IsSandbox=()=>false;CAMP70.paleBond72={};const d=CAMP70.medical71={people:{},consumed:{},events:[],seq:1};
+        d.people[99182]={id:99182,alive:true,role:'pale',identity:{age:30,name:'Test Pale',dna:e.cdna},memories:[],hunger:4,fedAt:-99};
+        event71=(kind,o)=>({id:d.seq++,at:now71(),kind,...o});applyExposure71=()=>{};loseBearer71=()=>{};visibleWitnesses71=()=>[];
+        removeProp=b=>{const i=props.indexOf(b);if(i>=0)props.splice(i,1);};
+        const body=id=>{const dna={uid:id},b={tid:'body',t:PROP_TYPES.body,id,x:5,z:5,rot:0,cx:5.6,cz:5,y:1,bodySource63:id,bodyDNA63:dna,bodyAge63:30,palePrepared1:true};
+          d.people[id]={id,alive:false,identity:{name:'Test memory '+id,age:30,dna},memories:[]};props.push(b);made.push(b);return b;};
+        const a=body(99183),s=F.begin(e,a,true);if(!s||F.begin(e,a,true))throw Error('meal reservation');
+        if(CAMP70.paleBond72[99182]?.bond)throw Error('trust before completion');
+        F.step(4);if(d.consumed[99183])throw Error('consumed before completion');e.hp--;F.step(.1);
+        if(F.active.has(e)||d.consumed[99183])throw Error('interrupted meal committed');
+        for(let i=0;i<5;i++){const b=i===0?a:body(99184+i);const s=F.begin(e,b,true);if(!s)throw Error('cannot restart meal');F.step(10.1);if(!d.consumed[b.bodySource63])throw Error('meal not committed');if(F.begin(e,b,true))throw Error('repeat consumption');if(i===0&&CAMP70.paleBond72[99182].bond!==75)throw Error('whole-body trust bonus');}
+        const trust=CAMP70.paleBond72[99182].bond,mind=mind72(99182);if(trust!==100||mind!==5||trust<BOND72.night)throw Error('existing trust/mind/family progression '+trust+'/'+mind);
+        if(phMindNow(e,{mind:0})!==5||phMindNow(e,{mind:0})!==5||d.people[99182].mindBase72)throw Error('brain ignored acquired cognition or inflated its baseline');
+        const b=body(99200),oldTrust=trust;F.begin(e,b,false);F.step(10.1);if(CAMP70.paleBond72[99182].bond!==oldTrust)throw Error('autonomous food credited player');
+        const child=body(99201);child.bodyAge63=12;if(F.begin(e,child,true))throw Error('age gate lost');
+        const prep=body(99202);prep.palePrepared1=false;prep.cx=P.x+.5;prep.cz=P.z;FAM.age=30;P.hp=100;cbWeapon=()=>({tool:{type:'dagger'}});ACT.cur=null;
+        if(!F.prepare(prep))throw Error('preparation unavailable');ACT.cur.t=1;ACT.cur.tick(.1);stopAct(false);if(prep.palePrepared1||!(prep.paleOpened1>0))throw Error('cancelled preparation committed or lost progress');
+        if(!F.prepare(prep))throw Error('cannot resume preparation');ACT.cur.t=ACT.cur.dur;ACT.cur.tick(.1);stopAct(true);
+        if(!prep.palePrepared1||!bodyData63(prep).palePrepared1)throw Error('prepared body/carry state lost');
+        inv.flesh1195=0;if(!phCut(prep))throw Error('existing flesh-cut action unavailable');ACT.cur.t=ACT.cur.dur;ACT.cur.tick(.1);stopAct(true);
+        if(inv.flesh1195!==2||bodyData63(prep).cut1195!==1)throw Error('existing portion yield/carry count changed');
+        P.x=e.x;P.z=e.z;const beforeMind=mind72(99182);if(!phFeedFlesh(e)||inv.flesh1195!==2)throw Error('portion committed too early');F.step(5.1);const firstMind=mind72(99182);
+        if(inv.flesh1195!==1||firstMind!==beforeMind+1)throw Error('source-aware portion cognition');if(!phFeedFlesh(e))throw Error('second portion unavailable');F.step(5.1);
+        if((inv.flesh1195||0)!==0||mind72(99182)!==firstMind)throw Error('repeated portions inflated distinct memories');
+        prep.cx=P.x+.5;prep.cz=P.z;if(!phCut(prep))throw Error('second cut unavailable');ACT.cur.t=ACT.cur.dur;ACT.cur.tick(.1);stopAct(true);
+        nearFire78=()=>true;fireLit78=()=>true;inv.cookedflesh1195=0;if(!F.cookPortion())throw Error('cooking unavailable');nearFire78=()=>false;ACT.cur.tick(.1);if(ACT.cur||inv.flesh1195!==2)throw Error('leaving fire did not cancel');
+        nearFire78=()=>true;if(!F.cookPortion())throw Error('cooking restart');stopAct(true);if(inv.flesh1195!==1||inv.cookedflesh1195!==1||F.fleshQueue('cookedflesh1195')[0]!==99202)throw Error('cooked provenance lost');
+        if(!phFeedFlesh(e,'cookedflesh1195'))throw Error('cooked gift unavailable');F.step(5.1);if((inv.cookedflesh1195||0)!==0||mind72(99182)!==firstMind)throw Error('cooked portion inflated same person');
+        if(!props.includes(a)||!a.paleSpent1)throw Error('physical remains disappeared');
+        const v={type:'villager',x:5.7,y:1,z:5,hp:50,hold63:true,v:{name:'Test captive',age:30,dna:{uid:99300},captive:0}};actors.push(v);ents.push(v);d.people[99300]={id:99300,alive:true,identity:{name:v.v.name,age:30,dna:v.v.dna},memories:[]};
+        if(!offerLiving72(e,v))throw Error('visible living offering unavailable');F.step(1);if(!d.people[99300].alive||d.consumed[99300])throw Error('living meal skipped interruptible interval');e.hp--;F.step(.1);if(v.v.captive!==0||!d.people[99300].alive)throw Error('interrupted living offering lost captive state');
+        let chain=null;for(let i=0;i<300;i++)chain=F.rope(chain,[0,.3,0],[.4,.7,.1],i%5===0?.1:1/60,0);
+        if(chain.some(q=>q.p.some(v=>!Number.isFinite(v))||q.p[1]<0))throw Error('secondary physics unstable');
+        for(const c of Object.values(PALE_FEED_DATA.hands))for(const row of c.frames)if(row.some(v=>!Number.isFinite(v)))throw Error('bad hand study');
+        if(F.gutsVertices(chain).some(v=>!Number.isFinite(v)))throw Error('guts surface invalid');
+        return {interruptible:true,uniqueMeals:true,trust,mind,familyThreshold:true,autonomousNoPlayerCredit:true,preparation:true,carryState:true,remainsRecoverable:true,existingCutFlesh:true,portionMemoryDedup:true,cookingSourceAndCancel:true,livingOfferingInterruptible:true,ropeStable:true,bodyClips:Object.keys(PALE_FEED_DATA.clips)};
+      }finally{
+        for(const s of [...F.active.values()])F.stop(s,'test cleanup');for(const b of made){const i=props.indexOf(b);if(i>=0)props.splice(i,1);}
+        for(const e of actors){const i=ents.indexOf(e);if(i>=0)ents.splice(i,1);}
+        CAMP70.active=saved.active;demo94IsSandbox=saved.demo94IsSandbox;CAMP70.medical71=saved.medical;CAMP70.paleBond72=saved.bonds;event71=saved.event71;applyExposure71=saved.applyExposure71;loseBearer71=saved.loseBearer71;visibleWitnesses71=saved.visibleWitnesses71;removeProp=saved.removeProp;
+        cbWeapon=saved.cbWeapon;ACT.cur=saved.act;FAM.age=saved.age;P.eye=saved.eye;P.eyeS=saved.eyeS;P.sitY=saved.sitY;P.hp=saved.hp;
+        P.x=saved.x;P.z=saved.z;if(saved.flesh===undefined)delete inv.flesh1195;else inv.flesh1195=saved.flesh;if(saved.cooked===undefined)delete inv.cookedflesh1195;else inv.cookedflesh1195=saved.cooked;nearFire78=saved.nearFire78;fireLit78=saved.fireLit78;PH1195.cut=saved.cut;PH1195.regard=saved.regard;
+      }
+    })()`));console.log('feeding gameplay',JSON.stringify(feeding));
+    for(const [clip,time,view] of [['watch',4,'full'],['stalk',1.4,'full'],['backstep',2,'full'],['grin',4.2,'head'],['rakeLeft',.8,'full'],['rakeRight',.8,'full'],['surge',1.4,'upper'],['beckon',1.2,'hands'],['faceRecognition',3.2,'head'],['faceSmile',2.4,'head'],['faceFade',5.5,'head'],['feastFront',3,'full'],['feastTear',4,'side'],['prepareBody',2.1,'full']]) {
       await page.evaluate(({clip,time,view})=>{__paleCapture.lab.clip=clip;__paleCapture.lab.time=time;CHARLAB.view=view;}, {clip,time,view});
       await page.waitForFunction(()=>CHARLAB.frames>2); await page.waitForTimeout(450);
       const bones=await page.evaluate(()=>({err:__paleCapture.err,ok:CHARLAB.people[0].B && [...CHARLAB.people[0].B].every(Number.isFinite),hands:__fix111.ev('({built:BHANDS.built,err:BHANDS.err,n:BFACE.n})')}));
       assert.equal(bones.err,null); assert.ok(bones.ok); assert.equal(bones.hands.err,null);
+      assert.equal(await page.evaluate(()=>__paleFeeding.err),null);
       await page.screenshot({path:path.join(shots,clip+'.png')});
     }
     // Controls actually select and scrub the rendered performance.

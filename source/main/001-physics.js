@@ -447,6 +447,7 @@ function updateEnt(e,dt){
   const playerLit=litAt(P.x,P.y,P.z);
   if(e.snatch&&snatchSteer(e,dt)){}
   else if(body106Recovering(e)&&!b106KO(e)){/* Keep stun clocks and physics running while the recovery pose owns movement. */e.wind=0;if(e.knT>0){e.knT=Math.max(0,e.knT-dt);if(!e.knT&&e.knWake){const wake=e.knWake;e.knWake=null;wake()}}if(e.stunT>0)e.stunT=Math.max(0,e.stunT-dt);if(e.brawl&&e.brawl.st==='stagger'){e.brawl.t-=dt;if(e.brawl.t<=0)e.brawl.st='guard'}}
+  else if(typeof PALE_FEEDING!=='undefined'&&PALE_FEEDING.control(e,dist,dx,dz,dt,playerLit,day)){}
   else if(cbAI(e,dt)){}
   else if(e.type==='rabbit'||e.type==='deer'){
     const scared=dist<def.flee*dpEffects107(P).smell&&(P.sprint||dist<def.flee*.6*dpEffects107(P).smell||e.hurt>0||e.state==='flee');
