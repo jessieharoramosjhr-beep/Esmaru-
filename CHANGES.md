@@ -1,3 +1,9 @@
+# 1.13.7 — A closer face performance (build `esmaru-1.13.7-202612121443`)
+
+- **Lips, cheeks, eyes and brows from the new close-up.** IMG_2523 is tracked at 30 fps, including the side look, recognition, growing smile and its fade. Sixteen extra shapes separate the two sides of the mouth, cheeks and lips; each eye has its own gaze and blink. Resting gaze is calibrated so model bias does not become a downward stare.
+- **Expressions are easier to see.** Lighter colour around the mouth and softer socket paint reveal the lips and eyes. Beardless masculine faces no longer receive a default beard tint.
+- **A subtle performance adjustment.** One smile corner can arrive slightly late and the smile can linger. The studio has four face takes and a Reference timing checkbox. Smaller devices keep a 40-shape fallback. See `docs/PALE-FACES.md` for capture limits, rebuild steps and a proposed explanation rooted in remembered gestures.
+
 # 1.13.6 — The Pale, performed by Jessie (build `esmaru-1.13.6-202612121417`)
 
 - **Your performance is in the Pale Ones.** The watchful stance, sideways head tilts, stalking shoulders, growing grin, left and right rakes, and an occasional bow and surge come from Jessie's IMG_2510, IMG_2511 and IMG_2512. The face follows measured brows, eyelids, mouth and lip asymmetry; the hands follow their own individual finger tracks. Short transitions blend rather than snapping between takes.

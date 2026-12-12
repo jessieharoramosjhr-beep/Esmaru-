@@ -39,6 +39,22 @@ const server = http.createServer((req,res) => {
       out.err=C.err;out.applied=C.applied;return out;
     })()`));
     console.log(JSON.stringify(report,null,2)); assert.equal(report.err,null);
+    const face=await page.evaluate(()=>__fix111.ev(`(() => {
+      const F=PALE_FACE_CAPTURE,D=PALE_FACE_DATA,out={channels:D.keys.length-3,frames:D.frames,detected:D.detected,shapes:BFACE.n};
+      if(out.channels!==52||D.detected!==667)throw Error('capture coverage/channel count');
+      for(const name of F.clips)for(let t=0;t<D.clips[name].duration;t+=1/60)if(Object.values(F.sample(name,t)).some(v=>!Number.isFinite(v)))throw Error('face track nonfinite');
+      const q=F.sample('faceSmile',2.4),mapped=F.map(q,true),fallback=F.map(q,false);
+      if(mapped.smileL===mapped.smileR)throw Error('mouth sides coupled');
+      if(mapped.browUpL===mapped.browUpR)throw Error('brows coupled');
+      if(mapped.smileL===0||fallback.smile<=0||fallback.grin<=0)throw Error('fallback lost smile');
+      if(BFACE.n!==56 || BFACE.err)throw Error('detailed face shader failed '+BFACE.err);
+      const raw=F.performance('faceSmile',1.9,false,3),original=F.sample('faceSmile',1.9);
+      if(JSON.stringify(raw)!==JSON.stringify(original))throw Error('reference timing modified');
+      const heightened=F.performance('faceSmile',1.9,true,3);
+      for(const key of D.keys)if(key!=='mouthSmileLeft'&&key!=='mouthSmileRight'&&heightened[key]!==raw[key])throw Error('unrequested facial distortion '+key);
+      out.asymmetry={smileL:mapped.smileL,smileR:mapped.smileR,browL:mapped.browUpL,browR:mapped.browUpR};
+      return out;
+    })()`));console.log('face capture',JSON.stringify(face));
     const encounters=await page.evaluate(()=>__fix111.ev(`(() => {
       const step=PALE_ENCOUNTERS.step,base={safe:true,distance:5,canBack:true,variant:1,now:10,dt:.1},s={};
       if(step(s,base).speed<=0)throw Error('no approach');
@@ -75,7 +91,7 @@ const server = http.createServer((req,res) => {
         return {approach:true,wave:true,backwards:true,facesPlayer:true,cliffStops:true,noTeleport:true,lightInterrupts:true};
       } finally {lawLOS=saved.lawLOS;groundY=saved.groundY;waterAt=saved.waterAt;}
     })()`));console.log('movement',JSON.stringify(movement));
-    for(const [clip,time,view] of [['watch',4,'full'],['stalk',1.4,'full'],['backstep',2,'full'],['grin',4.2,'head'],['rakeLeft',.8,'full'],['rakeRight',.8,'full'],['surge',1.4,'upper'],['beckon',1.2,'hands']]) {
+    for(const [clip,time,view] of [['watch',4,'full'],['stalk',1.4,'full'],['backstep',2,'full'],['grin',4.2,'head'],['rakeLeft',.8,'full'],['rakeRight',.8,'full'],['surge',1.4,'upper'],['beckon',1.2,'hands'],['faceRecognition',3.2,'head'],['faceSmile',2.4,'head'],['faceFade',5.5,'head']]) {
       await page.evaluate(({clip,time,view})=>{__paleCapture.lab.clip=clip;__paleCapture.lab.time=time;CHARLAB.view=view;}, {clip,time,view});
       await page.waitForFunction(()=>CHARLAB.frames>2); await page.waitForTimeout(450);
       const bones=await page.evaluate(()=>({err:__paleCapture.err,ok:CHARLAB.people[0].B && [...CHARLAB.people[0].B].every(Number.isFinite),hands:__fix111.ev('({built:BHANDS.built,err:BHANDS.err,n:BFACE.n})')}));
@@ -86,6 +102,8 @@ const server = http.createServer((req,res) => {
     await page.getByLabel('Performance',{exact:true}).selectOption('rakeLeft');
     await page.getByLabel('Performance time',{exact:true}).fill('0.7');
     assert.equal(await page.evaluate(()=>__paleCapture.lab.time),.7);
+    await page.getByLabel('Reference timing',{exact:true}).check();
+    assert.equal(await page.evaluate(()=>__paleCapture.lab.reference),true);
     const entity = await page.evaluate(()=>__fix111.ev(`(() => {
       const e={type:'husk',def:MOBS.husk,x:0,y:0,z:0,yaw:0,anim:0,hp:80,rnd:.25};
       const out=[];
@@ -102,6 +120,24 @@ const server = http.createServer((req,res) => {
       return {phases:out,err:PALE_CAPTURE.err};
     })()`));
     assert.equal(entity.err,null); assert.deepEqual(entity.phases,['idle','wind','strike']);console.log('entity renderer',JSON.stringify(entity));
+    const isolation=await page.evaluate(()=>__fix111.ev(`(() => {
+      const pr=huProg(),dn=CHARLAB.people[0].dn;
+      gl.useProgram(pr.p);
+      faceUniforms(pr,dn,36,{face:{}});
+      return {active:gl.getUniform(pr.p,pr.u.uFaceA)[3],err:BFACE.err};
+    })()`));assert.equal(isolation.active,0);assert.equal(isolation.err,null);
+    await page.close(); // Release the first software WebGL renderer before the phone fallback.
+    const limited=await browser.newContext({viewport:{width:844,height:390},serviceWorkers:'block'});
+    await limited.addInitScript(()=>{
+      window.__HH_TEST=1;
+      for(const type of [window.WebGLRenderingContext,window.WebGL2RenderingContext])if(type){const get=type.prototype.getParameter;type.prototype.getParameter=function(p){const v=get.call(this,p);return p===this.MAX_TEXTURE_SIZE?Math.min(v,2048):v;};}
+    });
+    const fallback=await limited.newPage();fallback.on('pageerror',e=>errors.push(e.message));
+    await fallback.goto(`http://127.0.0.1:${server.address().port}/index.html?charlab&pale=faceSmile`,{timeout:120000,waitUntil:'domcontentloaded'});
+    await fallback.waitForFunction(()=>window.__paleCapture?.applied>2,null,{timeout:120000});
+    const phone=await fallback.evaluate(()=>__fix111.ev(`({shapes:BFACE.n,err:BFACE.err,grin:PALE_FACE_CAPTURE.map(PALE_FACE_CAPTURE.sample('faceSmile',2.4),false).grin})`));
+    assert.equal(phone.shapes,40);assert.equal(phone.err,null);assert.ok(phone.grin>0);console.log('phone fallback',JSON.stringify(phone));
+    await limited.close();
     assert.deepEqual(errors,[]); console.log('PASS measured tracks, loop seams, safety gates, live gait, combat selection, WebGL bones and studio controls');
   } finally {if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

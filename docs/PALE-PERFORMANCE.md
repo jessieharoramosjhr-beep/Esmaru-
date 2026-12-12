@@ -2,7 +2,9 @@
 
 Jessie's three supplied December 12 phone videos now drive the Pale Ones' watchful stance, head tilts, stalking upper body, growing grin, left and right rakes, and an occasional bow and surge. The original characters keep their own bodies, clothes, voices and identities. The performance is retargeted onto those bodies.
 
-Open `game/pale-lab.html` to review the eight baked takes. Choose a take, change between the full body, face, hands and side cameras, pause or scrub its timeline. The wave now appears during some hostile encounters, with an added hesitation and a slower delivery.
+Open `game/pale-lab.html` to review the eight body/gesture takes and four close-up face takes. Choose a take, change between the full body, face, hands and side cameras, pause or scrub its timeline. The wave now appears during some hostile encounters, with an added hesitation and a slower delivery.
+
+See `PALE-FACES.md` for the newer IMG_2523 facial capture, separate side controls and Reference timing comparison.
 
 ## Sources and measurement
 

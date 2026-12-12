@@ -730,24 +730,24 @@ function to16(src,mat,out){const n=src.length/10;for(let i=0;i<n;i++){const s=i*
 /* the human shader: skin, cloth, hair, eyes and the face's live shapes on the 56-bone rig */
 var huProg=function(){if(HU.prog)return HU.prog;if(HU.vtf===undefined){try{HU.vtf=gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS)>0}catch(_){HU.vtf=false}}const p=mkProg(`attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;attribute float aB;attribute vec3 aJ;attribute vec3 aO;
 uniform mat4 uVP;${rig97BoneSrc()}uniform vec3 uCam;uniform vec3 uSw;uniform float uFeet;
-uniform vec4 uF0,uF1,uEye,uEye2,uMou,uBrw,uEyeC;uniform float uBeard,uConv;uniform vec4 uX0,uX1,uX2,uXS;
+uniform vec4 uF0,uF1,uEye,uEye2,uMou,uBrw,uEyeC;uniform vec4 uFaceGaze,uFaceLips,uFaceA;uniform float uBeard,uConv;uniform vec4 uX0,uX1,uX2,uXS;
 ${HU.vtf?'uniform sampler2D uXT;vec3 xmT(float u,float id){float r=floor(id/128.);float c=id-r*128.;return texture2D(uXT,vec2((c+.5)/128.,(u*40.+r+.5)/512.)).xyz*2.-1.;}':'vec3 xmT(float u,float id){return vec3(0.);}'}
 varying vec3 vC,vN,vV;varying float vD;varying vec3 vLP;varying float vBn,vM,vH,vLat,vFA;varying vec2 vEQ;varying vec4 vFT;
 void main(){float w=aJ.y;float mc=aJ.z;float mi=floor((mc+.5)/32.);float mt=mc-mi*32.;vec3 p=aPos;float bn=floor(aB+.02);vLat=1.;vFA=1.;vEQ=vec2(0.);vFT=vec4(1.,1.,1.,0.);
-if(abs(bn-2.)<.5&&w<.001){float s=p.x<0.?-1.:1.;float my=uMou.x,mz=uMou.y,mw=uMou.z;
+if(abs(bn-2.)<.5&&w<.001){float s=p.x<0.?-1.:1.;float my=uMou.x,mz=uMou.y,mw=uMou.z;vec2 fg=mix(uF1.zw,s<0.?uFaceGaze.xy:uFaceGaze.zw,uFaceA.w);float flid=mix(uF0.x,s<0.?uFaceA.x:uFaceA.y,uFaceA.w);
   if(mi>.5&&uXS.x>0.){float id=mi-1.;vec3 d=vec3(0.);if(uX0.x>.001)d+=uX0.x*xmT(0.,id);if(uX0.y>.001)d+=uX0.y*xmT(1.,id);if(uX0.z>.001)d+=uX0.z*xmT(2.,id);if(uX0.w>.001)d+=uX0.w*xmT(3.,id);
     if(uX1.x>.001)d+=uX1.x*xmT(4.,id);if(uX1.y>.001)d+=uX1.y*xmT(5.,id);if(uX1.z>.001)d+=uX1.z*xmT(6.,id);if(uX1.w>.001)d+=uX1.w*xmT(7.,id);
-    if(uX2.x>.001)d+=uX2.x*xmT(8.,id);if(uX2.y>.001)d+=uX2.y*xmT(9.,id);if(uX2.z>.001)d+=uX2.z*xmT(10.,id);if(uX2.w>.001)d+=uX2.w*xmT(11.,id);p+=vec3(-d.x*uXS.y,d.y*uXS.z,-d.z*uXS.w)*uXS.x;}
+    if(uX2.x>.001)d+=uX2.x*xmT(8.,id);if(uX2.y>.001)d+=uX2.y*xmT(9.,id);if(uX2.z>.001)d+=uX2.z*xmT(10.,id);if(uX2.w>.001)d+=uX2.w*xmT(11.,id);p+=vec3(-d.x*uXS.y,d.y*uXS.z,-d.z*uXS.w)*uXS.x;}if(uFaceA.w>.5&&mt<.5&&p.z<mz+.035){float fw=exp(-pow(p.x/(mw*1.8),2.)-pow((p.y-my)/.028,2.));float low=1.-smoothstep(my-.005,my+.004,p.y);p.x+=fw*(uFaceLips.x*.004+uFaceLips.y*.004*low);p.z+=fw*(mix(uFaceLips.z,uFaceLips.w,low)*.003-uFaceA.z*.003*low);}
   if(abs(mt-5.)<.5||abs(mt-10.)<.5){vec3 c=vec3(s*uEye.x,uEye.y+s*uEye2.w,uEye.z);vec3 r=vec3(.026*uEye.w*1.1,.019*uEye.w*1.18*uEye2.z,.018);vec3 q=p-c;float a=uEye2.x*s;float ca=cos(a),sa=sin(a);
-    q.xy=vec2(q.x*ca-q.y*sa,q.x*sa+q.y*ca);float e=clamp(mix(uEye2.y,-1.05,uF0.x)+uF1.y*.14-max(0.,-uF1.w)*.18,-1.05,.97);
+    q.xy=vec2(q.x*ca-q.y*sa,q.x*sa+q.y*ca);float e=clamp(mix(uEye2.y,-1.05,flid)+uF1.y*.14-max(0.,-fg.y)*.18,-1.05,.97);
     if(abs(mt-5.)<.5){float lat=max(q.y/r.y,0.);vLat=lat;float l2=e+(1.-e)*lat;float h=sqrt(max(1.-lat*lat,.0004)),h2=sqrt(max(1.-l2*l2,0.));q.y=l2*r.y;q.xz*=h2/h;}
     else{q.y+=(e-uEye2.y)*r.y;q.z-=.003*clamp(uEye2.y-e,0.,1.);}
     q.xy=vec2(q.x*ca+q.y*sa,-q.x*sa+q.y*ca);p=c+q;}
   else if(abs(mt-11.)<.5){vec3 c=vec3(s*uEye.x,uEye.y+s*uEye2.w,uEye.z);vec3 r=vec3(.026*uEye.w*1.08,.019*uEye.w*1.12*uEye2.z,.0165);vec3 q=p-c;float a=uEye2.x*s;float ca=cos(a),sa=sin(a);q.xy=vec2(q.x*ca-q.y*sa,q.x*sa+q.y*ca);
-    float e=clamp(-.72+max(uF0.z,0.)*.32+uF0.x*.25-uF1.y*.2,-.95,.2);float lat=max(-q.y/r.y,0.);vLat=lat;float l2=-e+(1.+e)*lat;float h=sqrt(max(1.-lat*lat,.0004)),h2=sqrt(max(1.-l2*l2,0.));q.y=-l2*r.y;q.xz*=h2/h;q.xy=vec2(q.x*ca+q.y*sa,-q.x*sa+q.y*ca);p=c+q;}
-  else if(abs(mt-13.)<.5){vec3 c=vec3(s*uEyeC.x,uEyeC.y,uEyeC.z);vec3 dd=normalize(p-c);vFA=mix(1.,.58,smoothstep(-.1,.75,dd.y));vec3 g=normalize(vec3(uF1.z*.32,uF1.w*.22,-1.));vEQ=vec2(dot(dd,g),atan(dd.y,dd.x+.0001));}
+    float e=clamp(-.72+max(uF0.z,0.)*.32+flid*.25-uF1.y*.2,-.95,.2);float lat=max(-q.y/r.y,0.);vLat=lat;float l2=-e+(1.+e)*lat;float h=sqrt(max(1.-lat*lat,.0004)),h2=sqrt(max(1.-l2*l2,0.));q.y=-l2*r.y;q.xz*=h2/h;q.xy=vec2(q.x*ca+q.y*sa,-q.x*sa+q.y*ca);p=c+q;}
+  else if(abs(mt-13.)<.5){vec3 c=vec3(s*uEyeC.x,uEyeC.y,uEyeC.z);vec3 dd=normalize(p-c);vFA=mix(1.,.58,smoothstep(-.1,.75,dd.y));vec3 g=normalize(vec3(fg.x*.32,fg.y*.22,-1.));vEQ=vec2(dot(dd,g),atan(dd.y,dd.x+.0001));}
   else if(abs(mt-7.)<.5){vEQ=vec2((p.x-s*uEye.x)*s/(.026*uEye.w),(p.y-uEye.y-s*uEye2.w)/(.019*uEye.w*uEye2.z));}
-  else if(abs(mt-8.)<.5){vEQ=vec2(aPos.x-s*uEye.x,aPos.y-uEye.y-s*uEye2.w)/(.0145*uEye.w);p.x+=uF1.z*.0048*uEye.w-s*(uConv>0.00001?uConv:.00115);p.y+=uF1.w*.0036*uEye.w;}
+  else if(abs(mt-8.)<.5){vEQ=vec2(aPos.x-s*uEye.x,aPos.y-uEye.y-s*uEye2.w)/(.0145*uEye.w);p.x+=fg.x*.0048*uEye.w-s*(uConv>0.00001?uConv:.00115);p.y+=fg.y*.0036*uEye.w;}
   else if(abs(mt-6.)<.5&&mi<.5){float sc=clamp(uF0.y*1.6,0.,1.);p.y=my-uF0.y*.01+(p.y-my)*sc;}
   else if(abs(mt-9.)<.5&&mi<.5){float sc=clamp(uF0.y*1.3,0.,.9);p.y=my+.003+(p.y-(my+.002))*sc;}
   else if(mt<.5||abs(mt-2.)<.5){if(mi<.5||uXS.x<=0.){
@@ -851,7 +851,7 @@ function faceUniforms(pr,dn,age,opts){const now=performance.now()/1000;let S2=FS
   const lm=(typeof faceLMd==='function'?faceLMd:faceLM)(dn,age);const lid=Math.min(1,Math.max(c.lid,blink));const eo=.64-.28*g5(dn,'lidHeavy');S2.lidO=lid;S2.jawO=Math.min(1,jaw);S2.tO=t;
   gl.uniform4f(pr.u.uF0,lid,Math.min(1,jaw),Math.max(-1,Math.min(1,c.smile)),c.brow);gl.uniform4f(pr.u.uF1,c.browIn,c.wide,S2.lx,S2.ly);
   gl.uniform4f(pr.u.uEye,lm.eye[0],lm.eye[1],lm.eye[2],lm.eye[3]);gl.uniform4f(pr.u.uEye2,lm.tilt,eo,lm.eyeV||1,lm.asym||0);gl.uniform4f(pr.u.uMou,lm.mouth[0],lm.mouth[1],lm.mouth[2],lm.mouth[3]);gl.uniform4f(pr.u.uBrw,lm.brow[0],lm.brow[1],lm.brow[2],0);
-  if(pr.u.uBeard){const adult=(age??30)>=17,masc=(dn.frame??.5)>.5;gl.uniform1f(pr.u.uBeard,adult&&masc?(dn.beard==='stubble'?.45:dn.beard==='full'||dn.beard==='short'?.3:.35):0)}
+  if(pr.u.uBeard){const adult=(age??30)>=17,masc=(dn.frame??.5)>.5;gl.uniform1f(pr.u.uBeard,adult&&masc?(dn.beard==='stubble'?.45:dn.beard==='full'||dn.beard==='short'?.3:0):0)}
   if(pr.u.uAge)gl.uniform1f(pr.u.uAge,Math.min(1,Math.max(0,((age??30)-34)/40)+g5(dn,'weather')*.35-.1));if(pr.u.uHeadH)gl.uniform1f(pr.u.uHeadH,lm.headH)}
 {/* HH-TODO: Original call is conditional, scoped, or shares locals across before/after (v101:10156). */ const _dhm=drawHumanMesh;drawHumanMesh=function(dn,age,ok,eff,x,y,z,yaw,anim,mvf,t,opts,L){try{const pr=huProg();gl.useProgram(pr.p);if(pr.u.uF0)faceUniforms(pr,dn,age,opts)}catch(err){console.warn('faceU',err)}
   /* bodies draw both sides: some closed shapes (the feet among them) are wound inside out and vanished when culled */

@@ -64,6 +64,7 @@ const PALE_CAPTURE = (() => {
     if (o.pale?.act?.performed) { face.lx=0; face.ly=0; }
     o.paleCaptureWeight = weight;
     o.paleCaptureHands = [Array.from({ length: 20 }, (_, i) => q['left' + i]), Array.from({ length: 20 }, (_, i) => q['right' + i])];
+    if (typeof PALE_FACE_CAPTURE !== 'undefined') PALE_FACE_CAPTURE.apply(dn,o,now,forced);
     return o.paleCapture;
   }
   const labDNA = new WeakMap();
@@ -115,6 +116,8 @@ const PALE_CAPTURE = (() => {
   api.prepare = prepare;
   if (lab) {
     CHARLAB.subject = '0';
+    lab.reference=false;
+    if (data.clips[lab.clip].faceTake) CHARLAB.view='head';
     const boot = () => {
       if (!document.body) return;
       const panel = document.createElement('div'); panel.id = 'pale-performance-controls';
@@ -122,7 +125,7 @@ const PALE_CAPTURE = (() => {
       const label = document.createElement('strong'); label.textContent = 'The Pale · Jessie’s performance'; panel.append(label);
       const select = document.createElement('select'); select.setAttribute('aria-label','Performance');
       select.style.cssText = 'background:#3b332a;color:#fff;border:1px solid #b39b7a;padding:5px';
-      const names = { watch:'Watch and tilt', stalk:'Approach', backstep:'Walk backwards', grin:'Growing grin', rakeLeft:'Left rake', rakeRight:'Right rake', surge:'Bow and surge', beckon:'Wave' };
+      const names = { watch:'Watch and tilt', stalk:'Approach', backstep:'Walk backwards', grin:'Growing grin', rakeLeft:'Left rake', rakeRight:'Right rake', surge:'Bow and surge', beckon:'Wave', faceCloseup:'Face · complete take',faceRecognition:'Face · recognition',faceSmile:'Face · smile',faceFade:'Face · smile fades' };
       for (const key of api.clips) { const op = document.createElement('option'); op.value = key; op.textContent = names[key]; select.append(op); }
       select.value = lab.clip;
       const play = document.createElement('button'); play.textContent = 'Pause';
@@ -132,13 +135,16 @@ const PALE_CAPTURE = (() => {
         const option = document.createElement('option'); option.value = value; option.textContent = text; view.append(option);
       }
       view.onchange = () => { CHARLAB.view = view.value; };
+      view.value=CHARLAB.view;
       const slider = document.createElement('input'); slider.type = 'range'; slider.min = 0; slider.step = .01; slider.setAttribute('aria-label','Performance time');
       function reset() { slider.max = data.clips[lab.clip].duration; slider.value = 0; lab.t0 = performance.now()/1000; lab.time = null; play.textContent = 'Pause'; }
-      select.onchange = () => { lab.clip = select.value; reset(); };
+      select.onchange = () => { lab.clip = select.value; if(data.clips[lab.clip].faceTake){CHARLAB.view='head';view.value='head';} reset(); };
       slider.oninput = () => { lab.time = Number(slider.value); play.textContent = 'Play'; };
       play.onclick = () => { if (lab.time == null) { lab.time = Number(slider.value); play.textContent = 'Play'; } else { lab.t0 = performance.now()/1000-lab.time; lab.time = null; play.textContent = 'Pause'; } };
-      panel.append(select,view,play,slider); document.body.append(panel); reset();
-      setInterval(() => { select.value = lab.clip; if (lab.time == null) { const c = data.clips[lab.clip], t = performance.now()/1000-lab.t0; slider.value = c.loop ? t % c.duration : Math.min(t,c.duration); } },100);
+      const reference=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.setAttribute('aria-label','Reference timing');
+      check.onchange=()=>{lab.reference=check.checked;};reference.append(check,document.createTextNode('Reference timing'));
+      panel.append(select,view,play,slider,reference); document.body.append(panel); reset();
+      setInterval(() => { select.value = lab.clip; view.value=CHARLAB.view; if (lab.time == null) { const c = data.clips[lab.clip], t = performance.now()/1000-lab.t0; slider.value = c.loop ? t % c.duration : Math.min(t,c.duration); } },100);
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',boot,{once:true}); else boot();
   }
