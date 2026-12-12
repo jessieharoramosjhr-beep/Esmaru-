@@ -85,7 +85,7 @@ const RIVER_BATH=(()=>{
   addEventListener('keydown',e=>{if(!api.active||!['KeyW','KeyA','KeyS','KeyD','Space','KeyQ','Escape'].includes(e.code))return;e.preventDefault();e.stopImmediatePropagation();api.keys[e.code]=true;},true);
   addEventListener('keyup',e=>{if(!api.active||!['KeyW','KeyA','KeyS','KeyD','Space','KeyQ','Escape'].includes(e.code))return;e.preventDefault();e.stopImmediatePropagation();api.keys[e.code]=false;if(e.code==='Escape')end(false);},true);
   addEventListener('mousedown',e=>{if(api.active){e.preventDefault();e.stopImmediatePropagation();}},true);
-  function frame(now){try{if(api.active){const dt=Math.min(.25,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
+  function frame(now){try{if(api.active){const pause=!api.preview&&(paused||inMenu);if(panel)panel.style.visibility=pause?'hidden':'';if(reticle)reticle.style.visibility=pause?'hidden':'';const dt=Math.min(.25,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
     if(generation!==startGeneration105){api.active=false;removeUI();generation=startGeneration105;}else if(!api.preview&&(P.hp<startHp||P.hp<=0||IN.on||bmOn)){end(false);}else if(api.preview||!paused&&!inMenu){
       padInput(padGet(),dt);if(!api.active){requestAnimationFrame(frame);return;}
       const x=(api.keys.KeyD?1:0)-(api.keys.KeyA?1:0)+(api.padX||0),y=(api.keys.KeyS?1:0)-(api.keys.KeyW?1:0)+(api.padY||0);scrubStep(dt,api.scrub||api.padScrub||api.keys.Space,x,y);if(api.keys.KeyQ)circleInput(true,dt);else if(circle&&!api.padCircle)circleInput(false,dt);
