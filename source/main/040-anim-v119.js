@@ -648,7 +648,8 @@ function pk119AirGrab() {
 function pk119WaterOut(pressed) {
   if (!(typeof SW119 !== 'undefined' && (SW119.swim || SW119.wade)) || !running || inMenu || P.flying) return false; if (S.parkour119 === false) return false;
   const f = pk119Stick(); if (f[2] < .3 && !pressed) return false; const surf = SW119.surf != null ? SW119.surf : P.y + 1.2;
-  const p = pk119Probe(f[0], f[1], P.y, 3.0); if (!p || !p.stand || p.top - surf > 1.5 || p.top < surf - .3 || p.H < .4) return false; return pk119Start('wmantle', p);
+  /* 2.55 m above the surface: a plank pier and a stone quay, not a high bridge you swim under */
+  const p = pk119Probe(f[0], f[1], P.y, 3.4); if (!p || !p.stand || p.top - surf > 2.55 || p.top < surf - .3 || p.H < .4) return false; return pk119Start('wmantle', p);
 }
 /* the knee-high step, taken without a press while you walk into it; with the auto jump setting on, a one-block ledge is mantled the same way */
 function pk119AutoStep(dt) {
@@ -683,7 +684,7 @@ function pk119Slide(dt) {
     try { if (PK119.a) { pk119Tick(dt); return; }
       if (pressed) { if (pk119WaterOut(true)) return; if (pk119OnJump()) return; }
       else if (j && !P.onGround && PK119.airT > .08 && pk119AirGrab()) return;
-      if (typeof SW119 !== 'undefined' && SW119.swim && pk119WaterOut(false) && PK119.a) return; } catch (err) { try { logErr(err && err.message, 'pk119'); } catch (_) {} }
+      if (typeof SW119 !== 'undefined' && (SW119.swim || SW119.wade) && pk119WaterOut(false) && PK119.a) return; } catch (err) { try { logErr(err && err.message, 'pk119'); } catch (_) {} }
     const ks = keys.Space, ij = inp.jump, vy0 = P.vy || 0, g0 = P.onGround; if (PK119.eat) { keys.Space = false; inp.jump = false; }
     try { pk119DodgeEdge(); } catch (_) {}
     let r; try { r = old.apply(this, arguments); } finally { if (PK119.eat) { keys.Space = ks; inp.jump = ij; } }
