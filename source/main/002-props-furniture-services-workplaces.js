@@ -45,7 +45,7 @@ function canPlaceProp(t,x,y,z,rot,ignoreFloor){
     if(!ignoreFloor&&B[fb].leaf)return'Needs solid ground';
     for(let k=0;k<t.hc;k++){const b=world[IDX(cx,y+k,cz)];if(b&&!(B[b].bush))return'Something is in the way';if(pcell.has(IDX(cx,y+k,cz)))return'Another object is here'}}
   return null}
-function addProp(id,x,y,z,rot,extra){const t=PROP_TYPES[id];const p=Object.assign({id:propSeq++,tid:id,t,x,y,z,rot:rot&3,cx:0,cz:0,lot:0},extra||{});
+function addProp(id,x,y,z,rot,extra){const t=extra?.houseService1?Object.assign({},PROP_TYPES[id],{w:1,d:1,hc:0,block:false,parts:[],emit:0}):PROP_TYPES[id];const p=Object.assign({id:propSeq++,tid:id,t,x,y,z,rot:rot&3,cx:0,cz:0,lot:0},extra||{});
   const[W,D]=propRotDims(t,p.rot);p.cx=x+W/2;p.cz=z+D/2;p.W=W;p.D=D;
   for(const[cx,cz]of propCells(t,x,z,p.rot))for(let k=0;k<t.hc;k++){const i=IDX(cx,y+k,cz);pcell.set(i,p);if(t.block)psolid[i]=1}
   if(t.emit){const L={x:Math.floor(p.cx),y:y+(t.hc>1?1:0),z:Math.floor(p.cz),r:t.emit};p.lightKey='p'+p.id;lights.set(p.lightKey,L);relight(L.x,L.y,L.z,L.r)}
@@ -57,8 +57,8 @@ function removeProp(p,refund,reason){ /* v105 codex: optional removal reason is 
   const i=props.indexOf(p);if(i>=0){props.splice(i,1);if(reason==='break')HH.run('prop:break',{prop:p,actor:P});}worldVer++; /* v105 codex: report an actual break, not cleanup or moving. */
   if(refund&&!isCreative())for(const k in p.t.cost)giveItem(k,Math.max(1,Math.floor(p.t.cost[k]/2)),true)}
 function clearProps(){props.length=0;pcell.clear();psolid.fill(0);for(const k of[...lights.keys()])if(typeof k==='string')lights.delete(k);propSeq=1}
-function propsToSave(){return props.map(p=>[p.tid,p.x,p.y,p.z,p.rot,p.lot||0,p.ward||0,p.bpid||0,p.slv||1,p.bornDay||0])}
-function propsFromSave(a){for(const q of a||[]){if(PROP_TYPES[q[0]])addProp(q[0],q[1],q[2],q[3],q[4],{lot:q[5]||0,ward:q[6]||0,bpid:q[7]||0,slv:q[8]||1,bornDay:q[9]||0})}}
+function propsToSave(){return props.map(p=>[p.tid,p.x,p.y,p.z,p.rot,p.lot||0,p.ward||0,p.bpid||0,p.slv||1,p.bornDay||0,p.houseService1||0,p.visualYaw1??null])}
+function propsFromSave(a){for(const q of a||[]){if(PROP_TYPES[q[0]])addProp(q[0],q[1],q[2],q[3],q[4],{lot:q[5]||0,ward:q[6]||0,bpid:q[7]||0,slv:q[8]||1,bornDay:q[9]||0,houseService1:q[10]||0,visualYaw1:q[11]??null})}}
 
 function propAtCell(x,y,z){return pcell.get(IDX(x,y,z))||null}
 /* draw */
@@ -66,7 +66,7 @@ function drawProps(){
   const far=(FARS[S.dist]||66)+6;/* v119 claudeA: FARS follows the fog */const fx=bmOn?bm.fx:camEx,fz=bmOn?bm.fz:camEz;const lim=bmOn?Math.max(60,bm.dist*1.6):far;
   for(const p of props){const dx=p.cx-fx,dz=p.cz-fz;if(dx*dx+dz*dz>lim*lim)continue;if(bmOn&&bm.clipY<900&&p.y>bm.clipY)continue;
     gl.uniform1f(progE.u.uSunF,sunFrac(Math.floor(p.cx),p.y+1,Math.floor(p.cz)));gl.uniform1f(progE.u.uBL,blight[IDX(clamp(Math.floor(p.cx),0,SX-1),clamp(p.y,0,SY-1),clamp(Math.floor(p.cz),0,SZ-1))]/10);
-    const a=p.rot*Math.PI/2,c=Math.cos(a),s=Math.sin(a);
+    const a=p.visualYaw1??p.rot*Math.PI/2,c=Math.cos(a),s=Math.sin(a);
     for(const q of p.t.parts){const lx=q[0],lz=q[2];setTRS(tA,p.cx+c*lx+s*lz,p.y+q[1],p.cz-s*lx+c*lz,a,q[3],q[4],q[5]);
       gl.uniformMatrix4fv(progE.u.uModel,false,tA);const col=q[6];gl.uniform4f(progE.u.uColor,col[0],col[1],col[2],1);gl.uniform1f(progE.u.uEmit,q[7]);gl.drawArrays(gl.TRIANGLES,0,cubeV.length/6)}}}
 function drawGhostProp(t,x,y,z,rot,ok){const[W,D]=propRotDims(t,rot);const cx=x+W/2,cz=z+D/2;const a=rot*Math.PI/2,c=Math.cos(a),s=Math.sin(a);gl.uniform1f(progE.u.uEmit,1);
@@ -162,8 +162,8 @@ function spend(c){if(isCreative()||S.buildCost==='free')return;for(const k in c)
 /* ---- lots and auto-growing buildings ---- */
 const HOME_SPEC=[null,{W:5,D:5,cost:{log:5,cobble:3},name:'Cottage'},{W:7,D:6,cost:{log:9,cobble:6},name:'Timber House'},{W:9,D:7,cost:{log:14,cobble:14},name:'Manor'},{W:11,D:8,cost:{log:22,cobble:18},name:'High-density Rowhouse'}];
 
-function lw(lot,u,v){const W=lot.W,D=lot.D;switch(lot.rot){case 0:return[lot.x+u,lot.z+v];case 2:return[lot.x+W-1-u,lot.z+D-1-v];case 1:return[lot.x+v,lot.z+W-1-u];default:return[lot.x+D-1-v,lot.z+u]}}
-function lotCells(lot){const a=[];for(let v=0;v<lot.D;v++)for(let u=0;u<lot.W;u++)a.push(lw(lot,u,v));return a}
+function lw(lot,u,v){if(!Number.isInteger(lot.rot)){const q=FREE_BUILD.cell(u,v,lot.W,lot.D,(4-lot.rot)%4);return[lot.x+q[0],lot.z+q[1]];}const W=lot.W,D=lot.D;switch(lot.rot){case 0:return[lot.x+u,lot.z+v];case 2:return[lot.x+W-1-u,lot.z+D-1-v];case 1:return[lot.x+v,lot.z+W-1-u];default:return[lot.x+D-1-v,lot.z+u]}}
+function lotCells(lot){if(!Number.isInteger(lot.rot))return FREE_BUILD.footprint(lot);const a=[];for(let v=0;v<lot.D;v++)for(let u=0;u<lot.W;u++)a.push(lw(lot,u,v));return a}
 function LB(lot,u,v,y,b){const[x,z]=lw(lot,u,v);setBlock(x,lot.y+y,z,b)}
 function lotProp(lot,id,u,v,er){const t=PROP_TYPES[id];let mx=1e9,mz=1e9;for(let dv=0;dv<t.d;dv++)for(let du=0;du<t.w;du++){const[x,z]=lw(lot,u+du,v+dv);mx=Math.min(mx,x);mz=Math.min(mz,z)}
   const rot=(lot.rot+(er||0))&3;if(canPlaceProp(t,mx,lot.y+1,mz,rot)!==null)return null;const p=addProp(id,mx,lot.y+1,mz,rot,{lot:lot.id});lot.props.push(p.id);return p}
@@ -838,7 +838,7 @@ function extraMood2(e,bed,add){const hx=bed?bed.cx:e.x,hz=bed?bed.cz:e.z;const a
 const bps=[];let bpSeq=1,bpVer=0;
 const BP_ITEM={log:'log',logx:'log',logz:'log',planks:'planks',stake:'stake',cobble:'cobble',thatch:'thatch'};
 const BP_COL={log:[.62,.42,.24],logx:[.62,.42,.24],logz:[.62,.42,.24],planks:[.85,.66,.4],stake:[.5,.36,.22],cobble:[.6,.6,.6],thatch:[.9,.8,.4]};
-function rotUV(u,v,W,D,r){switch(r&3){case 0:return[u,v];case 1:return[D-1-v,u];case 2:return[W-1-u,D-1-v];default:return[v,W-1-u]}}
+function rotUV(u,v,W,D,r){if(!Number.isInteger(r))return FREE_BUILD.cell(u,v,W,D,r);switch(r&3){case 0:return[u,v];case 1:return[D-1-v,u];case 2:return[W-1-u,D-1-v];default:return[v,W-1-u]}}
 const BP_DEF={};
 function defBP(id,label,W,D,desc,gen,o){BP_DEF[id]=Object.assign({id,label,W,D,desc,gen,kind:'bp'},o||{})}
 defBP('cabin','Log Cabin',5,5,'A snug one room cabin. Walls and roof are stacked log by log. It comes with a bed, hearth and door, and villagers can live in it.',()=>{const L=[];
@@ -873,8 +873,8 @@ defP('tower_svc','Lookout Platform','Hidden',1,1,1,{block:false,svc:{t:'safety',
 for(const id of['bonfire','spiketrap','raincol','effigy','bpmark','tower_svc'])PROP_TYPES[id].parts=PROP_TYPES[id].parts.map(q=>q.slice());
 for(const id of['bonfire','spiketrap','raincol'])PROP_TYPES[id].wild=true;
 /* ---- blueprint geometry ---- */
-const bpDims=(d,rot)=>(rot&1)?[d.D,d.W]:[d.W,d.D];
-function bpBuildList(type,rot,x0,z0,base){const d=BP_DEF[type];const L=d.gen();const[Wr,Dr]=bpDims(d,rot);const out=[];
+const bpDims=(d,rot)=>Number.isInteger(rot)?((rot&1)?[d.D,d.W]:[d.W,d.D]):FREE_BUILD.dims(d.W,d.D,rot);
+function bpBuildList(type,rot,x0,z0,base){if(!Number.isInteger(rot))return FREE_BUILD.blocks(type,rot,x0,z0,base);const d=BP_DEF[type];const L=d.gen();const[Wr,Dr]=bpDims(d,rot);const out=[];
   for(const[u,y,v,nm]of L){const[ru,rv]=rotUV(u,v,d.W,d.D,rot);let n=nm;if(rot&1){if(n==='logx')n='logz';else if(n==='logz')n='logx'}out.push([x0+ru,base+y,z0+rv,BID[n],BP_ITEM[nm]])}
   out.sort((a,b)=>a[1]-b[1]);return out}
 function bpCost(type){const c={};for(const[,,,,it]of BP_DEF[type].gen().map(q=>[0,0,0,0,BP_ITEM[q[3]]]))if(it)c[it]=(c[it]||0)+1;/* v113 claudeA: skip free pieces */return c}

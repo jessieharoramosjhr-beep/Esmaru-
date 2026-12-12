@@ -14,8 +14,7 @@
  const clockText=()=>{const h=gameHour(),hh=Math.floor(h),mm=Math.floor((h-hh)*60);return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');};
  /* the screenshot: draw one fresh frame and copy it while the drawing buffer still holds it */
  function shot(){try{if(typeof render==='function')render();const w=320,h=Math.max(1,Math.round(320*cv.height/Math.max(1,cv.width)));const c=document.createElement('canvas');c.width=w;c.height=h;
-   const g=c.getContext('2d');g.drawImage(cv,0,0,w,h);const px=g.getImageData(w>>1,h>>1,1,1).data;if(px[0]+px[1]+px[2]===0){const p2=g.getImageData(w>>2,h>>2,1,1).data;if(p2[0]+p2[1]+p2[2]===0)return null;}
-   return c.toDataURL('image/jpeg',.72);}catch(_){return null;}}
+   const g=c.getContext('2d');g.drawImage(cv,0,0,w,h);   return c.toDataURL('image/jpeg',.72);}catch(_){return null;}}
  /* 15 save points in total, across every world. When all 15 are used, saving asks you to overwrite one with this
     moment, or delete one to make room (or not keep a save point this time). Nothing is ever deleted by itself. */
  /* a save point is named after the story chapter you are in, or the mode when there is no story */
@@ -82,7 +81,7 @@
  /* the worlds screen: the latest picture on each world, and a save points button */
  {const old=openWorlds;openWorlds=function(){const r=old.apply(this,arguments);try{for(const row of scr.querySelectorAll('.wslot')){const b=row.querySelector('[data-play]');if(!b)continue;const n=+b.dataset.play,L=list(n);
      const mt=(metaAll()[n]||{}).title,sm=row.querySelector('small');if(mt&&sm&&!sm.dataset.t1122){sm.dataset.t1122='1';const md=modeName((metaAll()[n]||{}).mode);sm.textContent=sm.textContent.indexOf(md)===0?mt+sm.textContent.slice(md.length):mt+' · '+sm.textContent;}if(!L.length||row.querySelector('.pts1122'))continue;
-     const latest=L.find(p=>p.shot),img=latest&&localStorage.getItem(shotKey(n,latest.id));if(img){const im=document.createElement('img');im.src=img;im.alt='';im.className='pts1122';im.style.cssText='width:96px;height:auto;border-radius:5px;margin-right:.5rem;flex:none';row.insertBefore(im,row.firstChild);}
+     const latest=L.find(p=>p.shot),img=localStorage.getItem('hh_shot_'+n+'_latest')||(latest&&localStorage.getItem(shotKey(n,latest.id)));if(img){const im=document.createElement('img');im.src=img;im.alt='';im.className='pts1122';im.style.cssText='width:96px;height:auto;border-radius:5px;margin-right:.5rem;flex:none';row.insertBefore(im,row.firstChild);}
      const pb=document.createElement('button');pb.className='btn sm pts1122';pb.textContent='Save points ('+L.length+')';pb.title=title(L[0]);pb.onclick=ev=>{ev.stopPropagation();panel(n,()=>openWorlds());};b.parentNode.appendChild(pb);}}catch(_){}return r;};}
  /* the pause menu */
  HH.on('openPause:after',function(){try{if(!running||demo94IsSandbox()||document.getElementById('pts1122p'))return;const p=scr.querySelector('.panel');if(!p)return;const b=document.createElement('button');b.id='pts1122p';b.className='btn';b.textContent='Save points: go back to an earlier moment';b.onclick=()=>panel(curSlot,()=>{try{openPause()}catch(_){closePanel()}});p.appendChild(b);}catch(_){}},{id:'points1122/pause',owner:'claudeA',order:1122});

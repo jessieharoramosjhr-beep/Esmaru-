@@ -689,7 +689,8 @@ function render(){if(CAS.on){renderCAS();return}if(IN.on){renderInterior();retur
 
   // water
   gl.useProgram(progT.p);enableAttrs(progT.a.aPos,progT.a.aUV,progT.a.aL);gl.depthMask(false);gl.uniform1f(progT.u.uAlpha,uw?.5:.66);gl.uniform1f(progT.u.uCut,0);gl.uniform1f(progT.uT,(performance.now()/1000)%600);gl.uniform3f(progT.uCamF,camEx,camEy,camEz);
-  if(!uw){const t=sk.top,h=sk.hor;setFogU(progT,fogNear,fogFar,[t[0]*.45*.65+h[0]*.35,t[1]*.65*.65+h[1]*.35,t[2]*.8*.65+h[2]*.35])}{let tOff=0;try{tOff=typeof tideOff1125==='function'?tideOff1125():0}catch(_){}if(tOff){const M=TIDE_VP1125||(TIDE_VP1125=new Float32Array(16));M.set(mVP);for(let i=0;i<4;i++)M[12+i]+=M[4+i]*tOff;gl.uniformMatrix4fv(progT.u.uVP,false,M)}if(!window.__skipWt)for(const c of vis)if(c.wt)drawM(c.wt);try{if(!window.__skipWt)seaRing(drawM)}catch(_){}try{if(!window.__skipWt&&typeof tideSheet1125==='function')tideSheet1125(drawM)}catch(_){}if(tOff)gl.uniformMatrix4fv(progT.u.uVP,false,mVP)}if(!uw)setFogU(progT,fogNear,fogFar,fogCol);
+  HH.canoe18?.waterBegin?.(progT);
+  if(!uw){const t=sk.top,h=sk.hor;setFogU(progT,fogNear,fogFar,[t[0]*.45*.65+h[0]*.35,t[1]*.65*.65+h[1]*.35,t[2]*.8*.65+h[2]*.35])}{let tOff=0;try{tOff=typeof tideOff1125==='function'?tideOff1125():0}catch(_){}if(tOff){const M=TIDE_VP1125||(TIDE_VP1125=new Float32Array(16));M.set(mVP);for(let i=0;i<4;i++)M[12+i]+=M[4+i]*tOff;gl.uniformMatrix4fv(progT.u.uVP,false,M)}if(!window.__skipWt)for(const c of vis)if(c.wt)drawM(c.wt);try{if(!window.__skipWt)seaRing(drawM)}catch(_){}try{if(!window.__skipWt&&typeof tideSheet1125==='function')tideSheet1125(drawM)}catch(_){}HH.canoe18?.waterEnd?.(progT,drawM);if(tOff)gl.uniformMatrix4fv(progT.u.uVP,false,mVP)}if(!uw)setFogU(progT,fogNear,fogFar,fogCol);
   gl.depthMask(true);
   if(bmOn)drawOverlays();drawBPOverlay();if(!bmOn)drawViewModel(vb,sk,amb,fogNear,fogFar,fogCol);
   gl.disable(gl.BLEND);
@@ -836,7 +837,7 @@ function openPause(){if(!running||(inMenu&&!paused))return;if(document.pointerLo
   <button class="btn" data-a="title">Save and go to title</button></div>`);
   scr.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;audioInit();sfx.ui();const k=a.dataset.a;
     if(k==='resume')resumeGame();else if(k==='bag')openBag();else if(k==='quiet')quietRoom();else if(k==='settings')settingsScreen(openPause);
-    else if(k==='save'){saveGame(true)}else if(k==='title'){saveGame(false);titleScreen()}
+    else if(k==='save'){saveGame(true)}else if(k==='title'){HH.manualSave().then(r=>{if(r.ok)titleScreen()})}
     else if(k.startsWith('t-')){tod=parseFloat(k.slice(2));timeFrozen=timeFrozen;toast('time','Time set',1200)}
     else if(k==='freeze'){timeFrozen=!timeFrozen;openPause()}}}
 function resumeGame(){hideScreen();inMenu=false;paused=false;bagOpen=false;setHud(true);refreshHotbar();renderGoals();clockT=0;if(matchMedia('(pointer:fine)').matches&&!matchMedia('(pointer:coarse)').matches){try{$('#look').requestPointerLock()}catch(_){}}}
@@ -868,9 +869,9 @@ function renderBag(){
 function worldSnapshot63(){const flat=[];for(const[i,b]of edits){flat.push(i,b)}
     return {v:5,ws:SX,wy:SY,tv:HH_TV,drops:worldDrops.map(q=>({...q})),nextDropId,town:townSave(),seed:SEED,mode,tod,dayCount,frozen:timeFrozen,saplings:treeSaplings.map(s=>({...s})),ptrees:treePlantedSave(),P:{x:P.x,y:P.y,z:P.z,yaw:P.yaw,pitch:P.pitch,hp:P.hp,hunger:P.hunger,thirst:P.thirst,stam:P.stam,flying:P.flying},inv,hotbar,sel,G,goalDone,agg:tribe.agg,spawnPt,edits:flat,terrain:Array.from(terrainOverrides).flat()};
 }
-function saveGame(msg){if(!running||demo94IsSandbox())return;
-  try{if(writeSave(JSON.stringify(worldSnapshot63()))===false)throw new Error('Storage full');if(msg)toast('save','Game saved on this device',1800)}
-  catch(e){if(msg)toast('save','Could not save here (storage is blocked or full). Your game still works.',4000)}}
+function saveGame(msg){if(!running||demo94IsSandbox())return false;
+  try{if(writeSave(JSON.stringify(worldSnapshot63()))===false)throw new Error('Storage full');if(msg)toast('save','Game saved on this device',1800);return true}
+  catch(e){if(msg)toast('save','Could not save here (storage is blocked or full). Your game still works.',4000);return false}}
 function loadSave(){return readSave()}
 
 /* ===================== START / LOOP ===================== */

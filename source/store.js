@@ -26,15 +26,15 @@
  function tx(mode){return db.transaction(OS,mode).objectStore(OS);}
  function txDone(t){return new Promise((res,rej)=>{t.oncomplete=()=>res();t.onabort=t.onerror=()=>rej(t.error||new Error('store transaction failed'));});}
  function fail(k,err){try{console.warn('Esmaru store:',k,err);}catch(_){}try{window.dispatchEvent(new CustomEvent('esmaru-store-error',{detail:{key:k,message:String(err&&err.message||err)}}));}catch(_){}}
- async function put(k,v){const rec=await pack(v);const t=db.transaction(OS,'readwrite');t.objectStore(OS).put({k,...rec,t:Date.now(),n:v.length});await txDone(t);}
+ async function put(k,v){const rec=await pack(v);const t=db.transaction(OS,'readwrite');t.objectStore(OS).put({k,...rec,t:Date.now(),n:v.length});await txDone(t);writeErrors.delete(k);}
  async function del(k){const t=db.transaction(OS,'readwrite');t.objectStore(OS).delete(k);await txDone(t);}
  /* One writer per key, and only the newest value waits: the game autosaves often, and queueing every save would pile
     up copies of the world in memory faster than they can be compressed and written. An older save never lands
     after a newer one. (v === null means delete.) */
- const pend=new Map(),running=new Map();
+ const pend=new Map(),running=new Map(),writeErrors=new Map();
  function write(k,v){pend.set(k,v);if(running.has(k))return running.get(k);
   const p=(async()=>{try{while(pend.has(k)){const x=pend.get(k);pend.delete(k);try{if(x===null)await del(k);else{await put(k,x);if(cache.get(k)===x)try{if(rawGet.call(ls,k)!==MARK)rawSet.call(ls,k,MARK)}catch(_){}persist();}}
-     catch(err){fail(k,err);if(x!==null&&cache.get(k)===x){try{rawSet.call(ls,k,x);cache.delete(k);}catch(e2){fail(k,e2);}}}}}finally{running.delete(k);}})();
+     catch(err){fail(k,err);if(x!==null&&cache.get(k)===x){try{rawSet.call(ls,k,x);cache.delete(k);writeErrors.delete(k);}catch(e2){writeErrors.set(k,e2);fail(k,e2);}}}}}finally{running.delete(k);}})();
   running.set(k,p);return p;}
  function persist(){if(persistAsked)return;persistAsked=true;try{navigator.storage&&navigator.storage.persisted&&navigator.storage.persisted().then(y=>{if(!y&&navigator.storage.persist)return navigator.storage.persist();}).catch(()=>{});}catch(_){}}
  function storeBig(k,v){cache.set(k,v);try{if(rawGet.call(ls,k)!==MARK)rawSet.call(ls,k,MARK);}catch(_){}
@@ -67,5 +67,5 @@
  function restore(data){if(!data||data.format!=='esmaru-backup'||typeof data.items!=='object')throw new Error('This is not an Esmaru backup file.');let n=0;for(const [k,v]of Object.entries(data.items)){if(typeof v!=='string')continue;P.setItem.call(ls,k,v);n++;}return n;}
  window.EsmaruStore={ready:readyP,isReady:()=>ready,usingIndexedDB:()=>ok&&!!db,/* wait for the writes in flight, but never forever: with saves arriving all the time the queue may never be empty. Reads come
    from memory, so a reload in the same page does not need the wait; it only helps before the page closes. */
- flush:(ms=3000)=>Promise.race([(async()=>{while(running.size)await Promise.all([...running.values()]);})(),new Promise(r=>setTimeout(r,ms))]),estimate,backup,restore,persist};
+ flush:(ms=3000)=>Promise.race([(async()=>{while(running.size)await Promise.all([...running.values()]);})(),new Promise(r=>setTimeout(r,ms))]),flushStrict:async(keys,ms=15000)=>{await readyP;let timer;try{await Promise.race([(async()=>{while(keys.some(k=>running.has(k)))await Promise.all(keys.map(k=>running.get(k)).filter(Boolean));})(),new Promise((_,reject)=>timer=setTimeout(()=>reject(new Error('Save storage timed out')),ms))]);for(const k of keys)if(writeErrors.has(k))throw writeErrors.get(k);return true;}finally{clearTimeout(timer);}},estimate,backup,restore,persist};
 })();

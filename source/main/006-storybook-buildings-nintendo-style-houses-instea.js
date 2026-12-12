@@ -22,8 +22,8 @@ function hsStyle(lot){const d=BP_DEF[lot.plan];if(!d||!d.lin||!LINS[d.lin])retur
 function houseSkinned(lot){return !!(lot&&S.story!==false&&lot.plan&&hsStyle(lot))}
 /* ---------- geometry, in the lot's own frame: u across the front, v from back (0) to front (D), y up ---------- */
 function hsMesh(lot,stO,dO){const d=dO||BP_DEF[lot.plan],st=stO||hsStyle(lot);const V=[];const W=lot.W,D=lot.D,X=lot.x,Z=lot.z,R=lot.rot&3;
-  const T=(u,y,v)=>R===0?[X+u,y,Z+v]:R===2?[X+W-u,y,Z+D-v]:R===1?[X+v,y,Z+W-u]:[X+D-v,y,Z+u];
-  const N=(a,b,c)=>R===0?[a,b,c]:R===2?[-a,b,-c]:R===1?[c,b,-a]:[-c,b,a];
+  const T=(u,y,v)=>!Number.isInteger(lot.rot)?FREE_BUILD.point(lot,u,y,v):R===0?[X+u,y,Z+v]:R===2?[X+W-u,y,Z+D-v]:R===1?[X+v,y,Z+W-u]:[X+D-v,y,Z+u];
+  const N=(a,b,c)=>!Number.isInteger(lot.rot)?FREE_BUILD.normal(lot,a,b,c):R===0?[a,b,c]:R===2?[-a,b,-c]:R===1?[c,b,-a]:[-c,b,a];
   const pv=(p,n,c,e)=>{const w=T(p[0],p[1],p[2]);V.push(w[0],w[1],w[2],n[0],n[1],n[2],c[0],c[1],c[2],e||0)};
   const quad=(a,b,c,dd,n,col,e,cb)=>{const nn=N(...n);const cB=cb||col;pv(a,nn,col,e);pv(b,nn,col,e);pv(c,nn,cB,e);pv(a,nn,col,e);pv(c,nn,cB,e);pv(dd,nn,cB,e)};
   const tri=(a,b,c,n,col)=>{const nn=N(...n);pv(a,nn,col);pv(b,nn,col);pv(c,nn,col)};
@@ -145,7 +145,16 @@ function hsMesh(lot,stO,dO){const d=dO||BP_DEF[lot.plan],st=stO||hsStyle(lot);co
   if(d.fkey==='home'||d.cat==='home'||d.cat==='dense'||d.chimney){const cu=W/2+W*.2,cv=Math.max(.6,D*.28);const ry=yw+Rh*(1-Math.abs(cu-W/2)/(W/2));const top=yw+Rh+.45;box(cu-.22,ry-.3,cv-.22,cu+.22,top,cv+.22,HS_PAL.stone);box(cu-.3,top,cv-.3,cu+.3,top+.16,cv+.3,dk(HS_PAL.stone,.82))}
   return V}
 /* ---------- which blocks to hide from the block renderer ---------- */
-function hsCellsOf(lot){const st=hsStyle(lot);const d=BP_DEF[lot.plan];const top=lot.y+1+(d.h||8)+2;const out=[];for(const[x,z]of lotCells(lot))for(let y=lot.y+1;y<=Math.min(SY-1,top);y++)out.push(IDX(x,y,z));return out}
+function hsCellsOf(lot){
+  // Use the constructed geometry, including roof overhangs, rather than a guessed height.
+  const d=BP_DEF[lot.plan],base=lot.y+1,out=new Set();
+  const rows=bpBuildList(lot.plan,bpRotOfLot(lot),lot.x,lot.z,base);
+  const bp=bps.find(b=>b.id===lot.bpid);if(bp)rows.push(...bp.list);
+  let top=base+(d.h||8)+2;
+  for(const[x,y,z]of rows){if(x>=0&&z>=0&&x<SX&&z<SZ&&y>=base&&y<SY){out.add(IDX(x,y,z));top=Math.max(top,y);}}
+  for(const[x,z]of lotCells(lot))for(let y=base;y<=Math.min(SY-1,top);y++)out.add(IDX(x,y,z));
+  return [...out];
+}
 function hsSync(force){const now=performance.now();if(!force&&now-HS.t<400)return;HS.t=now;
   const L=lots.filter(houseSkinned);const X2=(typeof hallSkins==='function'?hallSkins():[]).concat(typeof valeSkins63==='function'?valeSkins63():[]);let sig=X2.map(h=>h.sig).join('');for(const l of L){let p='';if(l.state==='site'){const bp=bps.find(b=>b.id===l.bpid);if(bp){let n=0;for(const x of bp.done)if(x)n++;p=Math.floor(n/Math.max(1,bp.list.length)*12)}}sig+=l.id+':'+l.plan+':'+l.state+':'+p+':'+l.rot+':'+l.y+'|'}
   if(sig===HS.sig&&HS.buf)return;HS.sig=sig;HS.slots=L;

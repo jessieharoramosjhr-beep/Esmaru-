@@ -27,7 +27,7 @@ function sit129FindSeat() {
     const cx = p.rx116 ?? p.cx, cz = p.rz116 ?? p.cz, d = Math.hypot(cx - P.x, cz - P.z);
     if (d < bd && Math.abs((p.y || 0) - (P.y || 0)) < 1.2) {
       bd = d;
-      const yaw = p.ryaw116 ?? (p.rot || 0) * Math.PI / 2;
+      const yaw = p.ryaw116 ?? p.visualYaw1 ?? (p.rot || 0) * Math.PI / 2;
       /* sit a little back from the seat's centre, toward the backrest */
       best = { kind: p.tid, top: (p.y || 0) + kind.top - (P.y || 0), back: kind.back, yaw: p.tid === 'chair' ? yaw : P.yaw,
         x: cx + Math.sin(yaw) * (kind.back ? .06 : 0), z: cz + Math.cos(yaw) * (kind.back ? .06 : 0) };
