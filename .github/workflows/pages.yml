@@ -30,7 +30,7 @@ jobs:
         run: |
           npm install --global esbuild@0.25.12
           node tests/don-alvaro-retopo.cjs
-          python build.py --release 1.14.2
+          python build.py --release 1.14.3
           node --check game/hollow-hearth.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

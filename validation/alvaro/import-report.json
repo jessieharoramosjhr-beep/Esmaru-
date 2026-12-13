@@ -10,12 +10,12 @@
     "weightsNormalized": true
   },
   "hair.bin": {
-    "vertices": 65388,
+    "vertices": 42696,
     "finite": true,
     "weightsNormalized": true
   },
   "scalp.bin": {
-    "vertices": 1257,
+    "vertices": 1218,
     "finite": true,
     "weightsNormalized": true
   },
@@ -35,10 +35,18 @@
     "normal.png": [
       2048,
       2048
+    ],
+    "hair-roughness.png": [
+      1024,
+      1024
+    ],
+    "hair-albedo.png": [
+      2048,
+      2048
     ]
   },
   "sourceSHA256": {
-    "hairpiece.glb": "e66f4888f870c2558b89aa63bcb51b50ab5a6ad35cc3203c93b238d8489d4ffc",
+    "hairpiece.glb": "b0b9841024be4cb4d17ddc513618c5d37f11c2c1ce29d6e7be14b16a1e582568",
     "Don_Alvaro_2K.glb": "fc10b33734b9238bb45eba2e7d92da9ce2075c713636d8e00ba79aaffb6d1cec"
   },
   "facialMorphTargets": 0,
