@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Build and check Don Álvaro prototype
+      - name: Build and check Don Álvaro integration
         run: |
           npm install --global esbuild@0.25.12
           node tests/don-alvaro-retopo.cjs

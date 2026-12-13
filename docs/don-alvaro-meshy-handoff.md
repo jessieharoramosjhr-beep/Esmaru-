@@ -1,5 +1,7 @@
 # Don Álvaro — Meshy body integration prototype
 
+This earlier silhouette prototype is superseded for the visible founder by the supplied full body and hairpiece. See [current integration notes](ALVARO-APPEARANCE.md). It remains a loading/error fallback and is skipped once `ALVARO_MESH.ready` is true.
+
 Source: user's Meshy_AI_Character_Reference_Sheet_20261213_generate.fbx. Original: 497,893 vertices and 995,786 triangles, no skeletal deformers detected. The uploaded mesh was decimated locally to 12,000 vertices / 24,000 triangles (OBJ), but neither binary source nor OBJ has been transferred to this branch.
 
 This branch contains a source-measured torso/arm silhouette fit applied to the existing MakeHuman body, not a replacement mesh. It deliberately preserves the original topology, joint positions, facial seam, hair, garments and skin/eye/hair DNA, and targets only the canonical male founder. No changes to heirs or other NPCs are intended. The canonical skin is [0.66, 0.50, 0.36], short hair color index 0, eye index 3 and no beard (CAST_SPEC112).

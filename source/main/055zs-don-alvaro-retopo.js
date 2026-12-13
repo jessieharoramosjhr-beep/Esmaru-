@@ -16,6 +16,7 @@
     return rows[rows.length-1][k];
   }
   function founder(dn,age) {
+    if(typeof window!=='undefined' && window.ALVARO_MESH?.ready) return false; // Full supplied mesh owns the founder after loading.
     try { return FAM.castId112==='pc.founder' && FAM.dna && dn && dn.uid===FAM.dna.uid && (dn.frame??1)>.5 && age>=18 && !dn.casMade && !dn.scan1193 && !dn.photo; } catch (_) { return false; }
   }
   function bounds(P,select,y,step) {
