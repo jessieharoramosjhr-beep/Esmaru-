@@ -1,0 +1,46 @@
+{
+  "mesh.bin": {
+    "vertices": 30000,
+    "finite": true,
+    "weightsNormalized": true
+  },
+  "arms.bin": {
+    "vertices": 6759,
+    "finite": true,
+    "weightsNormalized": true
+  },
+  "hair.bin": {
+    "vertices": 65388,
+    "finite": true,
+    "weightsNormalized": true
+  },
+  "scalp.bin": {
+    "vertices": 1257,
+    "finite": true,
+    "weightsNormalized": true
+  },
+  "textures": {
+    "albedo.png": [
+      2048,
+      2048
+    ],
+    "roughness.png": [
+      2048,
+      2048
+    ],
+    "hair-normal.png": [
+      2048,
+      2048
+    ],
+    "normal.png": [
+      2048,
+      2048
+    ]
+  },
+  "sourceSHA256": {
+    "hairpiece.glb": "e66f4888f870c2558b89aa63bcb51b50ab5a6ad35cc3203c93b238d8489d4ffc",
+    "Don_Alvaro_2K.glb": "fc10b33734b9238bb45eba2e7d92da9ce2075c713636d8e00ba79aaffb6d1cec"
+  },
+  "facialMorphTargets": 0,
+  "heightM": 1.72
+}

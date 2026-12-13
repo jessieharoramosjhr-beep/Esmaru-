@@ -1,3 +1,10 @@
+# 1.14.2 — Don Álvaro's supplied model and hairpiece
+
+- Use the author's full 2K body model and separate wavy hairpiece for the founder. Preserve the supplied face, body proportions, UVs, texture maps and four skin weights; normalize height to 1.72 m and fit the hair to his scalp.
+- Adapt the imported rig to existing game poses and provide a separate first-person arm mesh. Dirt, blood and bathing wetness reach the new material. NPC and heir appearances are preserved.
+- Keep the original GLBs and reproducible exporters. Head/body study routes are `?charlab&alvaro` and `?charlab&alvaro=body`.
+- The supplied body has no facial blendshapes: detailed face mocap requires a new facial rig for this mesh. Clothes/disguise work remain deferred. See `docs/ALVARO-APPEARANCE.md` for source details and controller validation.
+
 # 1.14.1 — House services, reliable saves and free building rotation
 
 - European house skins hide the complete construction geometry, including upper roofs on taller houses, so leftover voxel blocks no longer float above them.

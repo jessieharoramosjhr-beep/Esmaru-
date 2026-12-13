@@ -771,13 +771,41 @@ if(abs(bn-2.)<.5&&w<.001){float s=p.x<0.?-1.:1.;float my=uMou.x,mz=uMou.y,mw=uMo
 mat4 M1=boneAt(aB);mat4 M2=boneAt(aJ.x);vec4 wp=M1*vec4(p,1.);if(w>.001){wp=mix(wp,M2*vec4(p+aO,1.),w);if(uBathWet>.001&&mt<.5){float loss=max(0.,1.-dot(normalize(M1[1].xyz),normalize(M2[1].xyz)));vJointFold=loss*4.*w*(1.-w);vec3 ns=normalize(mix((M1*vec4(aNor,0.)).xyz,(M2*vec4(aNor,0.)).xyz,w));wp.xyz+=ns*.005*vJointFold;}}
 vLP=(abs(bn-2.)<.5&&w<.001&&dot(aO,aO)>0.)?aO:aPos;vBn=bn;/* [119.4 claudeA] the photo and painted features stay on the skin they were laid on when the face is reshaped */vM=mt;float fx=aB-floor(aB+.02);wp.xyz+=uSw*fx*2.4;wp.y+=length(uSw)*fx*.5;gl_Position=uVP*wp;
 vec3 n1=(M1*vec4(aNor,0.)).xyz;if(w>.001)n1=mix(n1,(M2*vec4(aNor,0.)).xyz,w);vN=normalize(n1);vV=uCam-wp.xyz;vD=length(vV);vC=aCol;vH=wp.y-uFeet;}`,
-`precision highp float;uniform float uBathWet;uniform sampler2D uPh;uniform vec4 uPhF,uPhB;uniform float uPhOn;uniform vec3 uSkyCol,uSunD,uSunC;uniform float uSkyLevel,uAmb,uSunF,uBL,uA,uDirt,uBlood,uShade,uSunUp,uAge,uHeadH;uniform vec4 uSk,uSk2,uEyeF,uMouF,uBrwF,uNL,uHL;uniform float uCI,uCF;uniform vec4 uBd0,uBd1,uRim;varying vec3 vC,vN,vV;varying float vD;varying vec3 vLP;varying float vBn,vM,vH,vLat,vFA,vJointFold;varying vec2 vEQ;varying vec4 vFT;${FOGF}
+`precision highp float;uniform float uAlvaro;uniform sampler2D uAlvaroBrow;uniform float uBathWet;uniform sampler2D uPh;uniform vec4 uPhF,uPhB;uniform float uPhOn;uniform vec3 uSkyCol,uSunD,uSunC;uniform float uSkyLevel,uAmb,uSunF,uBL,uA,uDirt,uBlood,uShade,uSunUp,uAge,uHeadH;uniform vec4 uSk,uSk2,uEyeF,uMouF,uBrwF,uNL,uHL;uniform float uCI,uCF;uniform vec4 uBd0,uBd1,uRim;varying vec3 vC,vN,vV;varying float vD;varying vec3 vLP;varying float vBn,vM,vH,vLat,vFA,vJointFold;varying vec2 vEQ;varying vec4 vFT;${FOGF}
 void main(){vec3 n=normalize(vN);vec3 V=normalize(vV);vec3 Ld=length(uSunD)>.1?normalize(uSunD):normalize(vec3(.4,.8,-.45));float nl=dot(n,Ld);float key=uShade*uSunUp;
 float m=floor(vM+.5);float mheye=float(abs(m-13.)<.5);float skin=float(m<.5||abs(m-5.)<.5||abs(m-11.)<.5),cloth=float(abs(m-1.)<.5||abs(m-15.)<.5),hair=float(abs(m-2.)<.5||abs(m-10.)<.5||abs(m-14.)<.5),leather=float(abs(m-3.)<.5),metal=float(abs(m-4.)<.5),eye=float(abs(m-7.)<.5||abs(m-8.)<.5||abs(m-13.)<.5);
+/* The founder gets fine surface relief; material and anatomical masks keep it off NPCs and clothing. */
+if(uAlvaro>.5){
+ float micro=sin(vLP.x*1350.+sin(vLP.z*910.))*sin(vLP.y*1280.-vLP.z*740.);
+ if(skin>.5){n=normalize(n+vec3(cos(vLP.x*1350.),sin(vLP.y*1280.),cos(vLP.z*1190.))*.012*(1.-uBathWet*.7));}
+ if(hair>.5){float strand=sin(vLP.y*1200.+vLP.x*160.+sin(vLP.z*110.)*3.);n=normalize(n+vec3(strand*.025,0.,strand*.017));}
+ nl=dot(n,Ld);
+}
+if(uAlvaro>.5&&abs(m-14.)<.5&&vLP.y<uEyeF.y+.002)discard;
 float wrap=mix(.12,.42,skin);float d=clamp((nl+wrap)/(1.+wrap),0.,1.);
 float s=.46+.54*d*key+.28*(1.-key)*(n.y*.5+.5);vec3 warm=mix(vec3(1.),uSunC,d*key);vec3 hemi=mix(vec3(.80,.74,.66),vec3(1.03,1.03,1.05),n.y*.5+.5);
 vec3 lit=(max(uSkyCol*uSkyLevel*uSunF,vec3(.80,.88,1.)*uAmb)+vec3(1.,.74,.44)*uBL);lit=mix(lit,vec3(dot(lit,vec3(.3,.59,.11)))*vec3(1.05,.985,.93),skin*.5);
 vec3 cc=vC*(1.-skin*uBathWet*.045);float g1=sin(vLP.y*640.)*sin((vLP.x+vLP.z)*610.)*.5+.5;float g2=sin(vLP.y*23.+vLP.x*17.)*sin(vLP.z*19.-vLP.y*11.)*.5+.5;cc*=1.-cloth*(.045*g1+.025*g2);
+if(uAlvaro>.5&&skin>.5){
+ float pores=sin(vLP.x*1390.)*sin(vLP.y*1310.)*sin(vLP.z*1220.);cc*=.99+.012*pores;
+ if(abs(vBn-2.)<.5){float mouthY=uMouF.x,mouthZ=uMouF.y,mw=max(.015,uMouF.z),ax=abs(vLP.x);float lips=exp(-pow((vLP.y-mouthY)/.011,2.))*exp(-pow(ax/(mw*1.15),4.))*step(vLP.z,mouthZ+.008);
+  cc*=1.-lips*.05*(.5+.5*sin(vLP.x*2100.+sin(vLP.y*600.)));
+  float underEye=exp(-pow((vLP.y-(uEyeF.y-.016))/.008,2.))*exp(-pow((ax-uEyeF.x)/.025,2.))*step(vLP.z,uEyeF.z+.015);cc*=1.-underEye*.055;
+  float cheekWarm=exp(-pow((ax-uEyeF.x*1.25)/.029,2.)-pow((vLP.y-(uEyeF.y-.035))/.025,2.));cc*=mix(vec3(1.),vec3(1.025,.985,.97),cheekWarm);
+  float hs=uHeadH/.235,front=1.-smoothstep(-.025,.005,vLP.z);
+  // A fixed right-cheek beauty mark: rest-skin coordinates keep it attached to expressions.
+  vec2 mark=vec2(uEyeF.x+.015*hs,uEyeF.y-.032*hs);
+  float mole=1.-smoothstep(.00065*hs,.00115*hs,length(vLP.xy-mark));
+  cc=mix(cc,cc*vec3(.30,.24,.22),mole*front*.90);
+  // Soft underpainting plus individual curved hairs from the digital brow study.
+  float bu=(ax-(uEyeF.x-.019*hs))/(.052*hs);
+  float by=uEyeF.y+.023*hs+.0045*hs*sin(clamp(bu,0.,1.)*3.14159)-.0035*hs*bu;
+  vec2 browUV=vec2(bu,.5-(vLP.y-by)/(.014*hs));
+  if(browUV.x>0.&&browUV.x<1.&&browUV.y>0.&&browUV.y<1.){
+   vec4 paint=texture2D(uAlvaroBrow,browUV);cc=mix(cc,paint.rgb,paint.a*front*.92);
+  }
+ }
+}
 float st=sin(vLP.x*170.+vLP.z*150.+sin(vLP.y*40.)*3.)*.5+.5;cc*=1.-hair*.16*st;
 if(abs(m-15.)<.5&&uCI>.5&&(gl_FrontFacing==(uCF>.5)))cc*=.42;if(skin>.5){cc*=vFT.rgb;cc*=.975+.025*sin(vLP.x*900.)*sin(vLP.y*870.)*sin(vLP.z*910.);}if(uPhOn>.001&&skin>.5&&abs(vBn-2.)<.5){vec2 fq=vec2(vLP.x/uPhF.z,(uPhF.y-vLP.y)/uPhF.z);vec2 tq=vec2((fq.x-uPhB.x)*uPhB.y,(fq.y-uPhB.z)*uPhB.w);if(tq.x>0.&&tq.x<1.&&tq.y>0.&&tq.y<1.){vec4 tp=texture2D(uPh,tq);float fw=tp.a*smoothstep(-.015,-.055,vLP.z)*uPhOn;cc*=mix(vec3(1.),tp.rgb*2.,fw);}} /* [119.4] the photo on the face */
 cc=mix(cc,cc*vec3(1.06,.9,.86),skin*(1.-d)*.55);
@@ -801,7 +829,7 @@ if(abs(vBn-2.)<.5&&skin>.5&&abs(m-5.)>.5&&abs(m-11.)>.5){vec2 q=vec2(abs(vLP.x),
 float ao=(.7+.3*smoothstep(0.,.5,vH))*vFA*(1.-skin*uBathWet*clamp(vJointFold,0.,1.)*.14);
 float mud=smoothstep(.42,.02,vH)*uDirt*(cloth+leather*.6);cc=mix(cc,vec3(.25,.19,.13),mud*.55);float gr=clamp((uDirt-.4)/.6,0.,1.);float gn=.5+.5*sin(vLP.x*131.+vLP.y*97.)*sin(vLP.z*149.-vLP.y*71.);float gl2=.5+.5*sin(vLP.y*9.+vLP.x*3.);cc=mix(cc,cc*vec3(.58,.51,.43),gr*(.42+.22*gn+.12*gl2)*(cloth+leather+skin*.65));float hb1=sin(vLP.x*97.+vLP.y*13.)*sin(vLP.y*83.-vLP.z*29.)*sin(vLP.z*89.+vLP.x*31.);float hb2=sin(vLP.x*211.-vLP.z*57.)*sin(vLP.y*197.+vLP.x*41.)*sin(vLP.z*223.-vLP.y*17.);float hbs=hb1*.7+hb2*.45;float bfr=.2+.8*smoothstep(.06,-.08,vLP.z);float bbd=smoothstep(.55,.75,vH)*(1.-.8*smoothstep(1.27,1.36,vH));float hbm=.5+.5*sin(vLP.x*6.+vLP.y*4.3)*sin(vLP.y*5.2-vLP.z*7.+1.3)+.25*sin(vLP.x*11.-vLP.z*9.+vLP.y*3.);float bl=uBlood*bfr*bbd*smoothstep(.55-.3*uBlood,.8-.3*uBlood,hbm)*smoothstep(.5-.32*uBlood,.72-.32*uBlood,hbs);cc=mix(cc,vec3(.24,.02,.015)*(.85+.15*hb2),clamp(bl,0.,.9)*(cloth+skin+leather));
 float sn=.5+.25*(sin(vLP.x*41.+vLP.y*29.)+sin(vLP.y*37.-vLP.z*43.+vLP.x*11.));if(abs(vBn-uBd0.x)<.5)cc=mix(cc,vec3(.3,.025,.02),smoothstep(1.-uBd0.y,1.12-uBd0.y,sn)*.92);if(abs(vBn-uBd1.x)<.5)cc=mix(cc,vec3(.3,.025,.02),smoothstep(1.-uBd1.y,1.12-uBd1.y,sn)*.92);
-vec3 Hh=normalize(Ld+V);float sp=max(dot(n,Hh),0.);float spec=skin*pow(sp,mix(16.,58.,uBathWet))*mix(.07,.21,uBathWet)*(1.+vFT.a*2.2)+hair*pow(sp,28.)*.14*(.5+st)+leather*pow(sp,22.)*.16+metal*pow(sp,40.)*.6+eye*pow(sp,60.)*.55;
+vec3 Hh=normalize(Ld+V);float sp=max(dot(n,Hh),0.);float spec=skin*pow(sp,mix(16.,58.,uBathWet))*mix(.07,.21,uBathWet)*(1.+vFT.a*2.2)+hair*pow(sp,28.)*.14*mix(1.,.55,uAlvaro)*(.5+st)+leather*pow(sp,22.)*.16+metal*pow(sp,40.)*.6+eye*pow(sp,60.)*.55;
 float rim=pow(1.-max(dot(n,V),0.),2.6)*(.12+skin*.06);float back=pow(max(dot(-V,Ld),0.),3.)*((1.-max(dot(n,V),0.))*(1.-max(dot(n,V),0.)))*key*(1.-smoothstep(.25,.6,Ld.y));
 vec3 col=cc*lit*(s+rim)*hemi*ao*warm+lit*(spec*step(0.,nl)*key)+cc*uSunC*back*.8*lit;if(uRim.w>0.){float rr=pow(1.-max(dot(n,V),0.),2.2)*max(dot(n,normalize(uRim.xyz)),0.);col+=cc*vec3(1.05,1.,.95)*rr*uRim.w;}
 if(abs(m-6.)<.5)col=vC*lit*.35;if(abs(m-12.)<.5)col=vC*lit*s*.6;if(abs(m-9.)<.5)col=vC*lit*(.45+.25*d);

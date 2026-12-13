@@ -1050,6 +1050,7 @@ if (CHARLAB_ON) {
       else if (view === 'side') { fovy = 34; T = [cx, Math.min(D.H * .55, Math.max(.4, headC[1])), cz]; /* v106 claudeB: lying bodies stay in frame */ E = [cx - (solo ? 2.85 : 3.55), T[1], cz]; }
       else { fovy = 32; T = [cx, D.H * .52, cz]; E = [cx, T[1] + .3, cz - (solo ? 2.85 : 2.3 + spread * 1.05)]; }
       if(CHARLAB.lowPose&&(view==='full'||view==='side')){fovy=44;T=[cx,Math.max(.3,Math.min(.8,headC[1]*.5)),cz-.15];E=view==='side'?[cx-2.7,T[1]+.45,cz-.15]:[cx,T[1]+.7,cz-2.65];}
+      if(CHARLAB.alvaroReference&&view==='full'){fovy=34;T=[cx,D.H*.5,cz];E=[cx,T[1]+.05,cz-3.4];}
       const lk = lookFrom(E, T);
       return { cx, cz, fovy, yaw: lk.yaw, pitch: lk.pitch, camEx: E[0], camEy: E[1], camEz: E[2] };
     }
@@ -1077,7 +1078,7 @@ if (CHARLAB_ON) {
       mmul(mVP, mProj, mView);
       camEx = cam.camEx; camEy = cam.camEy; camEz = cam.camEz;
       try { P.x = cam.camEx; P.y = cam.camEy - 1.5; P.z = cam.camEz; } catch (_) {}
-      try { studioFloor(mVP, [cam.camEx, cam.camEy, cam.camEz]); } catch (_) {}
+      try { if(!CHARLAB.alvaroReference)studioFloor(mVP, [cam.camEx, cam.camEy, cam.camEz]); } catch (_) {}
       /* v105 claudeB: three-point light. Key high from camera left (warm), fill from the sky and ambient, rim from behind right. */
       const lab = { key: [.5, .68, -.54], rim: [-.62, .38, .69, CHARLAB.rim == null ? .85 : CHARLAB.rim] };
       { const l = Math.hypot(...lab.key); lab.key = lab.key.map(v => v / l); }
@@ -1156,6 +1157,7 @@ if (CHARLAB_ON) {
       }
       return CHARLAB.get();
     };
+    CHARLAB.capture=function(){renderCharlab();gl.finish();return cv.toDataURL('image/png');};
     CHARLAB.get = function () {
       return { on: true, ready: CHARLAB.ready, frames: CHARLAB.frames, state: CHARLAB.state, view: CHARLAB.view, subject: CHARLAB.subject, err: CHARLAB.err };
     };
