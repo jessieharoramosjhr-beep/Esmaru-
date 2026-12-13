@@ -1,5 +1,5 @@
 /* River bathing: tracked scrub reference, body coverage and the clip's four controls.
-   Xbox RT: scrub; left stick: move hands; tap B: leave; hold B: leave and dress. */
+   Xbox RT: scrub; left stick: move hands; B: finish bathing and dress again. */
 const RIVER_BATH=(()=>{
   const api={active:false,preview:false,err:null,clean:false,target:[.5,.45],coverage:Array(6).fill(0),phase:0,keys:{},scrub:false,padScrub:false,holdLeave:0};
   const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),bathOut={top:'bare',topC:14,sleeves:'short',bottom:'loin',botC:14,shoes:'bare',shoeC:0,head:'none',headC:14,belt:false,apron:false,cloak:false,accC:0};
@@ -18,10 +18,10 @@ const RIVER_BATH=(()=>{
     pole[0]+=side*.65;pole[1]-=.25;const pn=dot(pole,n),p=norm(pole.map((x,i)=>x-pn*n[i])),e=n.map((x,i)=>x*a+p[i]*h),u=norm(e),f=norm(n.map((x,i)=>x*d-e[i])),bend=Math.acos(cl(dot(u,f),-1,1)),perp=norm(f.map((x,i)=>x-u[i]*Math.cos(bend))),Y=u.map(x=>-x),Z=perp.map(x=>-x),X=cross(Y,Z);
     return {pitch:Math.asin(cl(-Z[1],-1,1)),yaw:Math.atan2(Z[0],Z[2]),roll:Math.atan2(X[1],Y[1]),bend,reach:d};
   }
-  function canStart(){return running&&!IN.on&&!bmOn&&!P.riding&&!P.headWater&&P.hp>0&&!CB.grap&&!CB.swing&&(P.inWater||waterAt(P.x,P.y+.35,P.z));}
+  function canStart(){const surface=sw119Surface(P.x,P.y+.5,P.z);return running&&!IN.on&&!bmOn&&!P.riding&&!P.headWater&&P.hp>0&&!BODY63.carry&&!BODY63.phase&&!CB.grap&&!CB.swing&&(P.inWater||surface!=null&&surface>P.y+.08);}
   function removeUI(){panel?.remove();reticle?.remove();panel=reticle=null;document.body.classList.remove('riverBath');}
-  function end(dress=false){if(!api.active)return false;api.active=false;api.scrub=api.padScrub=false;api.keys={};api.holdLeave=0;circle=false;drag=null;
-    if(!api.preview){state().undressed=!dress;law.outfit=dress?savedOutfit:'bathRiver1';releaseHeldInput();CB.swing=null;P.vx=P.vz=0;setHud(true);}
+  function end(dress=true){if(!api.active)return false;api.active=false;api.scrub=api.padScrub=false;api.keys={};api.holdLeave=0;circle=false;drag=null;
+    if(!api.preview){state().undressed=false;law.outfit=savedOutfit;releaseHeldInput();CB.swing=null;P.vx=P.vz=0;setHud(true);}
     removeUI();return true;}
   function complete(){if(api.clean)return;api.clean=true;state().wetAt=now71();api.finishing=true;try{wash0(P,'water');}finally{api.finishing=false;}toast('riverBathClean','The dirt, blood and remains are washed away.',3500);}
   function begin(preview=false){if(api.active||!preview&&!canStart())return false;const heading=preview?P.yaw:pickYaw();if(heading==null){toast('riverBathRoom','Find a more open stretch of water to bathe.',3000);return false;}generation=startGeneration105;api.active=true;api.preview=preview;api.clean=false;api.target=[.5,.45];api.coverage=Array(6).fill(0);api.phase=0;api.scrub=api.padScrub=api.padCircle=false;api.keys={};api.holdLeave=0;circle=false;lastFrame=performance.now();startHp=P.hp;startYaw=heading;if(!preview){P.yaw=heading;const turn=nat95State(playerDNA().uid);turn.bodyYaw=turn.headYaw=heading;turn.bodyW=0;}
@@ -33,7 +33,7 @@ const RIVER_BATH=(()=>{
     const ease=1-Math.exp(-dt*9);api.motion+=(Number(!!held)-api.motion)*ease;api.phase+=dt*api.motion;api.contact||=api.target.slice();api.contact=api.contact.map((x,i)=>x+(api.target[i]-x)*ease);api.lowerMix+=((api.contact[1]>.55?1:0)-api.lowerMix)*ease;
     if(held){const col=api.target[0]<.5?0:1,row=Math.min(2,Math.floor(api.target[1]*3)),i=row*2+col;api.coverage[i]=cl(api.coverage[i]+dt*.42);if(api.coverage.every(x=>x>=.9))complete();}
   }
-  function circleInput(down,dt){if(down){api.holdLeave+=dt;if(api.holdLeave>=.7){end(true);return;}}else if(circle){end(false);return;}circle=down;}
+  function circleInput(down,dt){if(down){api.holdLeave+=dt;if(api.holdLeave>=.7){end(true);return;}}else if(circle){end(true);return;}circle=down;}
   function padInput(g,dt){if(!api.active)return;api.padScrub=!!g?.buttons?.[7]&&(g.buttons[7].pressed||g.buttons[7].value>.2);api.padX=Math.abs(g?.axes?.[0]||0)>.12?g.axes[0]:0;api.padY=Math.abs(g?.axes?.[1]||0)>.12?g.axes[1]:0;
     const menu=!!g?.buttons?.[9]?.pressed;if(menu&&!api.prevMenu&&!api.preview&&typeof openPause==='function'){api.waitNeutral=true;api.padScrub=false;openPause();}api.prevMenu=menu;
     if(api.waitNeutral){if(g?.buttons?.some(b=>b.pressed||b.value>.2)){api.padScrub=false;return;}api.waitNeutral=false;}
@@ -49,6 +49,8 @@ const RIVER_BATH=(()=>{
   const fov=camFovY;camFovY=function(asp){return api.active&&!api.preview?(asp<1?50:40)*Math.PI/180:fov.apply(this,arguments);};
   const vm=drawViewModel;drawViewModel=function(){if(api.active)return;return vm.apply(this,arguments);};
   const wash0=hyg107Wash;hyg107Wash=function(e,way){if((!e||e===P)&&way==='water'&&!api.finishing){return begin(false);}return wash0.apply(this,arguments);};
+  // Legacy context actions must enter this scene before their timed wash can run.
+  const action=startAct;startAct=function(a){if(/^Washing in the (river|sea)/i.test(a?.name||'')&&!api.finishing)return begin(false);return action.apply(this,arguments);};
   const washScene=wash108;wash108=function(way,how){if(way==='water'&&!api.finishing)return begin(false);return washScene.apply(this,arguments);};
   HH.on('actionsFor:filter',a=>{if(!canStart())return a;let found=false;for(const o of a)if(/^Wash in the (river|sea)|^Wash$/.test(o.n)){o.n='Bathe in the river';o.fn=()=>begin();found=true;}if(!found)a.push({n:'Bathe in the river',ic:'',fn:()=>begin()});return a;},{id:'actionsFor@riverBath',owner:'codex',order:220001});
   HH.on('poseBones:pose',(A,D,dn,o)=>{if(!o?.riverBath)return;const q=sample(api.phase),lower=sample(api.phase,true);for(const k of PALE_BATH_DATA.keys)q[k]+=(lower[k]-q[k])*(api.lowerMix||0);const [u,v]=api.contact||api.target,wave=Math.sin(api.phase*5.5),active=api.motion;
@@ -79,7 +81,7 @@ const RIVER_BATH=(()=>{
     const scrub=make('Scrub','RT');scrub.title='Hold Xbox RT, Space, or this button';scrub.onpointerdown=e=>{e.preventDefault();scrub.setPointerCapture(e.pointerId);api.scrub=true;};scrub.onpointerup=scrub.onpointercancel=()=>api.scrub=false;
     const move=make('Move hands','LS');move.title='Left stick, WASD, or drag this control';move.onpointerdown=e=>{e.preventDefault();move.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,target:api.target.slice()};};move.onpointermove=e=>{if(drag)api.target=[cl(drag.target[0]+(e.clientX-drag.x)/120,.04,.96),cl(drag.target[1]+(e.clientY-drag.y)/120,.04,.96)];};move.onpointerup=move.onpointercancel=()=>drag=null;
     const dress=make('Leave and dress','B');dress.title='Hold Xbox B or Q; tap this button to dress and leave';dress.onpointerdown=e=>{e.preventDefault();end(true);};
-    const leave=make('Leave','B');leave.title='Tap Xbox B or Q to leave undressed';leave.onpointerdown=e=>{e.preventDefault();end(false);};document.body.append(panel);
+    const leave=make('Finish bathing','B');leave.title='Tap Xbox B or Q to dress and leave';leave.onpointerdown=e=>{e.preventDefault();end(false);};document.body.append(panel);
     reticle=document.createElement('div');reticle.className='riverBathTarget';document.body.append(reticle);
   }
   addEventListener('keydown',e=>{if(!api.active||!['KeyW','KeyA','KeyS','KeyD','Space','KeyQ','Escape'].includes(e.code))return;e.preventDefault();e.stopImmediatePropagation();api.keys[e.code]=true;},true);
@@ -94,7 +96,7 @@ const RIVER_BATH=(()=>{
     catch(e){api.err=String(e.stack||e);}requestAnimationFrame(frame);}
   requestAnimationFrame(frame);
   HH.on('extSave:filter',d=>{d.riverBath1=copy69(CAMP70.riverBath1||{people:{}});return d;},{id:'extSave@riverBath',owner:'codex',order:220001});
-  HH.on('extLoad:filter',(r,d)=>{api.active=false;api.scrub=api.padScrub=false;api.keys={};removeUI();CAMP70.riverBath1=d?.riverBath1||{people:{}};bodyKey='';return r;},{id:'extLoad@riverBath',owner:'codex',order:220001});
+  HH.on('extLoad:filter',(r,d)=>{api.active=false;api.scrub=api.padScrub=false;api.keys={};removeUI();CAMP70.riverBath1=d?.riverBath1||{people:{}};if(law.outfit==='bathRiver1')law.outfit=state().savedOutfit||'tunic';state().undressed=false;bodyKey='';return r;},{id:'extLoad@riverBath',owner:'codex',order:220001});
   if(new URLSearchParams(location.search).has('bath')&&CHARLAB.on){const wait=()=>{if(CHARLAB.ready)begin(true);else setTimeout(wait,100);};setTimeout(wait,100);}
   Object.assign(api,{begin,end,canStart,sample,contactArm,bathCamera,pickYaw,scrubStep,circleInput,padInput,state,complete});if(window.__HH_TEST||CHARLAB.on)window.__riverBath=api;return api;
 })();

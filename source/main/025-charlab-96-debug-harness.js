@@ -326,7 +326,7 @@ HH.on('combat:kill',function(ev){try{const a=who105(ev&&ev.attacker);if(a){hyg10
 HH.on('law:death',function(ev){try{if(!ev||ev.offender!==hookId102(P))return;if(performance.now()-(HYG107.killT||-1e9)<1500)return;HYG107.killT=performance.now();hyg107Bloody(P,22,'kill')}catch(_){}},{id:'hygiene107:murder',owner:'claudeB',order:60});
 /* everyone else's day: work and walking dirty them, standing in water cleans them, the Originals bathe at dawn and the crew does not */
 HH.on('tick:after',function(dt){try{if(!running||paused||inMenu||demo94IsSandbox()||typeof villagers!=='function')return;dt=Math.min(+dt||.016,.25);
-  if(P.inWater&&!P.flying){const b=P.blood107||0;if(b>0)P.blood107=Math.max(0,b-dt*15);if(!HYG107.inWaterLast){HYG107.inWaterLast=true;const W=HYG107.WAYS.water;if(W.exposed)HYG107.exposedUntil=performance.now()+W.exposed*1000;if((law.dirt||0)+(P.blood107||0)>30)toast('hyg107',W.line,2600)}
+  if(P.inWater&&!P.flying){/* Player stains clear only after the washing scene completes. */if(!HYG107.inWaterLast){HYG107.inWaterLast=true;const W=HYG107.WAYS.water;if(W.exposed)HYG107.exposedUntil=performance.now()+W.exposed*1000;if((law.dirt||0)+(P.blood107||0)>30)toast('hyg107','Bathe here to scrub away dirt and blood.',2600)}
     P.energy=Math.max(0,(P.energy||0)-dt*.35)}else HYG107.inWaterLast=false;
   const dawn=typeof gameHour==='function'&&gameHour()>=5&&gameHour()<7?dayCount:-1;const bathe=dawn>=0&&dawn!==HYG107.dawn;if(bathe)HYG107.dawn=dawn;
   for(const e of villagers()){if(!e||e.dead||e.hidden)continue;const h=hyg107State(e);let d=h.dirt,b=h.blood;

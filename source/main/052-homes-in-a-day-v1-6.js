@@ -904,7 +904,7 @@
   const T=CARRY63.task;if(T?.e&&(!ents.includes(T.e)||T.e.dead)){cancelLivingTask63();stats.missing++;release();}
   if(ROPE118.task?.e&&(!ents.includes(ROPE118.task.e)||ROPE118.task.e.dead)){ROPE118.task=null;stats.missing++;release();}
   if(CINE69.scene?.actor&&(CINE69.scene.actor.dead||!ents.includes(CINE69.scene.actor))){endStoryScene69(false);stats.missing++;release();}
-  if(BODY63.phase&&!BODY63.target&&!CARRY63.task){BODY63.phase='';BODY63.t=0;release();stats.missing++;}
+  if(BODY63.phase==='lift'&&!BODY63.target&&!CARRY63.task||['lower','bury'].includes(BODY63.phase)&&!BODY63.carry){BODY63.phase='';BODY63.t=0;release();stats.missing++;}
   if(P.dead||SURV63.pending||P.ko72||P.brawl?.ko>0||CB.grap||CB.choke)return;
   const r=P._b106,end=body106RecoveryEnd(P);if(r&&end>0&&end+.7<cbNow()&&!b106KO(P)){
    delete r.down;delete r.up;delete r.thrown;if(DOWN106.eye!=null){P.eye=DOWN106.eye;DOWN106.eye=null;}DOWN106.t=DOWN106.rise=0;DOWN106.pin=null;stats.recovered++;release();
