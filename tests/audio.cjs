@@ -24,7 +24,7 @@ const server = http.createServer((req, res) => {
   const base = 'http://127.0.0.1:' + server.address().port;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required'] });
   try {
-    const page = await browser.newPage({serviceWorkers:'block'}); const errors = [];
+    const page = await browser.newPage({serviceWorkers:'block'}); const errors = []; await pad.install(page.context());
     // The title's optional animated demo starts a separate world. Disable it to keep this audio fixture deterministic.
     await page.addInitScript(() => { try { const settings=JSON.parse(localStorage.getItem('hh_settings') || '{}'); settings.menuWorld94=false; localStorage.setItem('hh_settings',JSON.stringify(settings)); } catch (_) {} });
     page.on('pageerror', e => errors.push(e.message));
@@ -79,8 +79,7 @@ const server = http.createServer((req, res) => {
     assert(levels[0]>0 && levels[1]>levels[0]*2.5); console.log('PASS rendered quiet and loud footsteps produce distinct nonzero output');
     await page.goto(base + '/index.html?qa', {timeout:120000});
     await page.waitForFunction(() => !document.getElementById('boot110') && window.AudioQA112, null, {timeout:120000});
-    // Trusted pointer action unlocks browser audio; title/paused UI must still work.
-    await page.mouse.click(10,10);
+    // Audio starts without a pointer gesture (autoplay flag); title/paused UI must still work.
     await page.evaluate(async () => { const q=AudioQA112; q.menu('uiSelect'); await HearthSfxBank.shared(HearthSoundtrack.engines.context).prime(['uiFocus','uiSelect']); });
     const ui = await page.evaluate(async () => {
       const q=AudioQA112, before=EsmaruAudio.status.ui.length;
@@ -94,18 +93,25 @@ const server = http.createServer((req, res) => {
       return result;
     });
     assert.deepEqual(ui.entries.map(x=>x.kind),['uiFocus','uiSelect']); assert.equal(ui.muteCount,0); assert.equal(ui.state.running,false);
+    /* Controller on the menu: two D-pad moves focus two buttons, A selects once (test buttons stand in for the title list). */
     await page.evaluate(() => {
-      const box=document.createElement('div'); box.id='audio-ui-test'; box.style='position:fixed;left:20px;top:20px;z-index:2147483647;background:black';
-      for (const name of ['one','two']) { const b=document.createElement('button'); b.textContent=name; b.id='audio-'+name; b.style='width:100px;height:50px'; b.onclick=()=>AudioQA112.menu('uiSelect'); box.appendChild(b); } document.body.appendChild(box);
+      const sc=document.getElementById('screen'); window.__audioKeep=[...sc.childNodes]; sc.classList.remove('hidden');
+      const box=document.createElement('div'); box.id='audio-ui-test';
+      for (const name of ['one','two']) { const b=document.createElement('button'); b.className='btn'; b.textContent=name; b.id='audio-'+name; b.style='width:100px;height:50px'; b.onclick=()=>AudioQA112.menu('uiSelect'); box.appendChild(b); }
+      sc.replaceChildren(box); window.__padLive=true;
     });
-    await page.waitForTimeout(120);
+    await page.waitForTimeout(400);
     const uiBefore=await page.evaluate(()=>EsmaruAudio.status.ui.at(-1)?.time ?? -1);
-    await page.locator('#audio-one').hover(); await page.waitForTimeout(120); await page.locator('#audio-one').click();
-    await page.waitForTimeout(120); await page.keyboard.press('Tab'); await page.waitForTimeout(120);
-    await page.evaluate(()=>AudioQA112.padFocus(document.getElementById('audio-one')));
+    const at=()=>page.evaluate(()=>document.querySelector('.padfocus')?.id||'none');
+    const steps=[await at()];
+    for (const d of [pad.DOWN,pad.DOWN,pad.UP]) { await pad.press(page,d,120); await page.waitForTimeout(450); steps.push(await at()); }
+    await pad.press(page,pad.A,120); await page.waitForTimeout(200);
     const nav=await page.evaluate(t=>EsmaruAudio.status.ui.filter(e=>e.time>t),uiBefore);
-    assert.deepEqual(nav.map(e=>e.kind),['uiFocus','uiSelect','uiFocus','uiFocus']);
-    await page.evaluate(()=>document.getElementById('audio-ui-test').remove());
+    console.log('controller ui sounds', steps.join('>'), nav.map(e=>e.kind).join(','));
+    for (let i=1;i<steps.length;i++) assert.notEqual(steps[i],steps[i-1],'D-pad moved focus');
+    assert.deepEqual(nav.map(e=>e.kind),['uiFocus','uiFocus','uiFocus','uiSelect']);
+    await page.evaluate(()=>{ document.getElementById('screen').replaceChildren(...window.__audioKeep); });
+
     await page.waitForTimeout(120);
     const removedClick = await page.evaluate(() => {
       const b=document.createElement('button'); b.textContent='Remove on capture'; document.body.appendChild(b);
@@ -115,7 +121,7 @@ const server = http.createServer((req, res) => {
     });
     assert.deepEqual(removedClick,['uiSelect']);
 
-    console.log('PASS actual pointer hover/click, keyboard Tab, and controller focus feedback without duplicate click sounds');
+    console.log('PASS controller D-pad focus and A select feedback without duplicate click sounds');
     const species = await page.evaluate(() => {
       const q=AudioQA112,p=q.player, at={x:p.x,y:p.y,z:p.z,hp:10};
       return {cat:EsmaruAudio.animal({...at,K:{species:'cat'}}),dead:EsmaruAudio.animal({...at,type:'pig9',dead:true}),hen:EsmaruAudio.animal({...at,type:'hen9'}),quiet:EsmaruAudio.animal({...at,type:'centipede72'}),water:EsmaruAudio.material(p.x,p.y,p.z,true),rat:EsmaruAudio.animal({...at,type:'rat72',graze72:1}),rabbit:EsmaruAudio.animal({...at,type:'rabbit',vx:1})};

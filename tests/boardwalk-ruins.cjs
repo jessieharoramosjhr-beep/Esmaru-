@@ -93,20 +93,6 @@ const phone = {
     await pump(400);
     await wake();
   }
-  async function touchStick(ms) {
-    await page.evaluate(() => { window.__padAxis(0, 0); window.__padAxis(1, 0); try { window.__fix111.ev("PAD.ownMove=false; inp.mx=inp.mz=0; S.touch='on'; setHud(true);"); } catch (_) {} });
-    const box = await page.locator('#joy').boundingBox();
-    if (!box) console.log('joy', JSON.stringify(await page.evaluate(() => { const e = document.getElementById('joy'); const r = e && e.getBoundingClientRect(); return { hidden: document.getElementById('touch').className, r: r && [r.x, r.y, r.width, r.height] }; })));
-    if (!box) { fail('touch stick is not on screen'); return; }
-    const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
-    await page.mouse.move(cx, cy);
-    await page.mouse.down();
-    await page.mouse.move(cx, cy - box.height * 0.34, { steps: 4 });
-    await page.waitForTimeout(ms);
-    await page.mouse.up();
-    await page.evaluate(() => { window.__padLive = true; });
-  }
-
   const place = async code => { await ev(`(() => { PK119.a = null; PK119.eat = false; ${code} })()`); };
   const board = await ev(`(() => { PK119.a = null;
     HH.city1205.ensure();

@@ -1,5 +1,5 @@
 /* Sleep check: in a real campaign, opens the sleep panel the ways a player can (a bed, the home, Wait from Pause), confirms with a
-   real mouse click and watches every half second that the game neither drops to a menu nor closes the panel before morning.
+   controller (A on the focused button) and watches every half second that the game neither drops to a menu nor closes the panel before morning.
    node tests/sleep-check.cjs ["The Heir’s Time"]   SHOTS=dir saves a picture at each stage.  WAYS=bed,wait picks the ways. */
 const path = require('path');
 process.env.START_ONLY = '1';
@@ -24,17 +24,17 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
       if (w === 'bed') return sleepNow({ bed: b });
       /* as a player does it: face the bed, press Use, the action card opens */
       tgtEnt = null; tgt = { prop: b, x: Math.floor(b.cx), y: Math.floor(b.y || 0), z: Math.floor(b.cz) }; walkUse(); return 'pie ' + !!document.querySelector('#pie:not(.hidden)'); })()`);
-    if (way === 'pie') { await page.waitForTimeout(700); const btn = page.locator('#pie .pb', { hasText: 'Sleep and save' }).first(); const bx = await btn.boundingBox().catch(() => null);
-      console.log('  pie button', JSON.stringify(bx));
-      if (bx) { if (process.env.TOUCH) await page.touchscreen.tap(bx.x + bx.width / 2, bx.y + bx.height / 2); else await page.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); } }
+    if (way === 'pie') { await page.waitForTimeout(700);
+      const ok = await page.evaluate(() => window.__padChoose('Sleep and save', '#pie'));
+      console.log('  pie button by controller', ok); }
     await page.waitForTimeout(800);
     const a = await look(); console.log(way, 'opened', JSON.stringify(opened), JSON.stringify(a)); await shot(way + '-0');
     if (!a.panel) { if (opened === true || opened === 'choose') fails.push(way + ': panel vanished at once (' + a.text + ')'); else console.log('   (not available here:', opened, a.text, ')'); continue; }
-    /* the player reads it for a moment, then confirms with a real click */
+    /* the player reads it for a moment, then confirms with the controller */
     await page.waitForTimeout(1500);
     const b = await look(); if (!b.panel) { fails.push(way + ': panel closed before confirming (' + b.text + ')'); await shot(way + '-lost'); continue; }
-    const box = await page.locator('[data-sleep65="start"]').boundingBox().catch(() => null);
-    if (box) await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2); else await G(`document.querySelector('[data-sleep65="start"]').click()`);
+    const chose = await page.evaluate(() => { const b = document.querySelector('[data-sleep65="start"]'); return b ? window.__padChoose('^' + (b.getAttribute('aria-label') || b.textContent).replace(/\s+/g, ' ').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), '#sleep65') : false; });
+    if (!chose) fails.push(way + ': controller could not reach the sleep button');
     let woke = false;
     for (let i = 0; i < 160; i++) { await page.waitForTimeout(500); const s = await look();
       if (i % 10 === 0) console.log('  t+' + (i / 2) + 's', JSON.stringify(s));
