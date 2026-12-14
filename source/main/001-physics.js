@@ -164,10 +164,7 @@ function updatePlayer(dt){
   if(wantSprint&&surv&&!P.flying&&!riding())P.stam=Math.max(0,P.stam-16*dt);else P.stam=Math.min(100,P.stam+(moving?12:24)*dt);
   if(surv&&P.stam<=0&&P.sprint){P.sprint=false;$('#bSprint').classList.remove('on')}
   // Integrate the exponential velocity response over the whole frame.
-  // Carry momentum through the apex. Releasing the stick in mid-air
-  // coasts, while deliberate steering still allows a landing correction.
-  const rate=P.onGround||P.flying||P.inWater?14:(moving?2.6:.65);
-  const k=1-Math.exp(-rate*dt);
+  const rate=P.onGround||P.flying||P.inWater?14:5, k=1-Math.exp(-rate*dt);
   const targetX=wx*speed*Math.min(1,mag), targetZ=wz*speed*Math.min(1,mag);
   const travelX=targetX*dt+(P.vx-targetX)*k/rate;
   const travelZ=targetZ*dt+(P.vz-targetZ)*k/rate;
@@ -190,12 +187,8 @@ function updatePlayer(dt){
     if(!coll(P.x,P.y+1.001,P.z,P.hw,P.h)&&!coll(P.x+wx*.42,P.y+1.01,P.z+wz*.42,P.hw,P.h)){const ax=Math.floor(P.x+wx*.42),az=Math.floor(P.z+wz*.42);if(natStep(ax,az,P.y)){P.y=Math.floor(P.y+.01)+1.001;P.vy=0}else{P.vy=7.9*launchScale1145;P.onGround=false}}}
   if(P.y<-8){P.y=spawnPt.y;P.x=spawnPt.x;P.z=spawnPt.z}
   const bx=P.hw+.2;P.x=clamp(P.x,bx,SX-bx);P.z=clamp(P.z,bx,SZ-bx);
-  // Walking footsteps run after the final acceleration and collision pass.
-  if(P.onGround&&riding()){
-    const distance=Math.hypot(P.vx,P.vz)*dt;
-    P.stepD+=distance;P.bob+=distance*1.9;
-    if(P.stepD>2.1){P.stepD%=2.1;sfx.step()}
-  }
+  // footsteps
+  const hs=Math.hypot(P.vx,P.vz);if(P.onGround&&hs>1){P.stepD+=hs*dt;P.bob+=hs*dt*1.9;if(P.stepD>2.1){P.stepD=0;sfx.step()}}
   if(P.hurtT>0)P.hurtT-=dt;
 }
 

@@ -474,50 +474,21 @@ HH.playfix1194 = PF1194;
   updatePlayer = HH.host('updatePlayer', updatePlayer, 'updatePlayer#sol1194');
   const PW = { vx: 0, vz: 0, acc: 0, accS: 0, brake: 0 };
   function weightOK() { try { return S.weight1194 !== false && running && !inMenu && !paused && P.onGround && !P.inWater && !P.flying && !bmOn && !(typeof IN !== 'undefined' && IN.on) && !(typeof riding === 'function' && riding()) && !(typeof PK119 !== 'undefined' && PK119.a) && !(typeof CB !== 'undefined' && (CB.dodge || CB.grap || CB.swing)) && !(typeof BR119 !== 'undefined' && (BR119.tk || BR119.pko || BR119.dm)) && !(typeof body106Recovering === 'function' && body106Recovering(P)); } catch (_) { return false; } }
-  mvOn('updatePlayer:before', function () { PW.x=P.x; PW.z=P.z; PW.ground=P.onGround; PW.vx = P.vx || 0; PW.vz = P.vz || 0; PW.ok = weightOK(); }, { id: 'updatePlayer:before@move1194', owner: 'sol', stage: 'updatePlayer#sol1194' });
+  mvOn('updatePlayer:before', function () { PW.vx = P.vx || 0; PW.vz = P.vz || 0; PW.ok = weightOK(); }, { id: 'updatePlayer:before@move1194', owner: 'sol', stage: 'updatePlayer#sol1194' });
   mvOn('updatePlayer:after', function (dt) { try { dt = Math.min(.05, Math.max(0, +dt || 0)); if (!dt) return; mvSwimRef(dt); let vx = P.vx || 0, vz = P.vz || 0; const nx = vx, nz = vz; const sb = mvSprintAdd(dt); if (sb) { vx += sb[0]; vz += sb[1]; }
-      if (PW.ok && weightOK()) { const s0 = Math.hypot(PW.vx, PW.vz); let dvx = vx - PW.vx, dvz = vz - PW.vz; const dv = Math.hypot(dvx, dvz);
-        // Separate braking from propulsion. On a cut, first shed speed
-        // along the old heading, leaving a finite budget for lateral grip.
-        if (s0 > .15 && dv > .0001) {
-          const ux=PW.vx/s0, uz=PW.vz/s0;
-          const along=dvx*ux+dvz*uz, side=dvz*ux-dvx*uz;
-          const grip=13-4*smooth(3,8.8,s0);
-          const need=Math.hypot(along/(along<0?17:13),side/grip);
-          const scale=Math.min(1,dt/Math.max(need,1e-6));
-          dvx*=scale; dvz*=scale;
-        } else if(dv>13*dt){dvx*=13*dt/dv;dvz*=13*dt/dv;}
-        vx=PW.vx+dvx; vz=PW.vz+dvz;
+      if (PW.ok && weightOK()) { const s0 = Math.hypot(PW.vx, PW.vz), s1 = Math.hypot(vx, vz); let dvx = vx - PW.vx, dvz = vz - PW.vz; const dv = Math.hypot(dvx, dvz);
+        const rev = s0 > 1.5 && s1 > .2 && (PW.vx * vx + PW.vz * vz) / (s0 * s1) < -.2; /* the stick reversed: plant and pivot */
+        const lim = (rev ? 15 : s1 >= s0 ? 13 : 17) * dt; if (dv > lim) { dvx *= lim / dv; dvz *= lim / dv; } vx = PW.vx + dvx; vz = PW.vz + dvz;
         if (P.hitX) vx = nx; if (P.hitZ) vz = nz;
         /* squared up to someone in a fight and not sprinting: short guarded steps */
         try { if (typeof CB !== 'undefined' && CB.lock && fightActive75(CB.lock) && !P.sprint && Math.hypot(CB.lock.x - P.x, CB.lock.z - P.z) < 4.5) { const s = Math.hypot(vx, vz), cap = MV.cfg.ref ? REF.shuffle : 2.3; if (s > cap) { vx *= cap / s; vz *= cap / s; } } } catch (_) {}
-      }
-      if (vx !== nx || vz !== nz) {
-        P.vx=vx; P.vz=vz;
-        // Correct only the integrated displacement, not an entire frame
-        // at the final speed. Never undo the collision solver's blocked axes.
-        const k=1-Math.exp(-14*dt), span=dt/k-1/14;
-        const dx=P.hitX?0:(vx-nx)*span, dz=P.hitZ?0:(vz-nz)*span;
-        if (dx||dz) moveBody(P,dx,0,dz,P.hw,P.h);
-      }
-      if (PW.ground && P.onGround && !P.flying && !riding() && !PK119.a && !SW119.swim) {
-        const dist=Math.hypot(P.x-PW.x,P.z-PW.z);
-        if (dist>.0001 && dist<Math.max(.4,dt*14)) {
-          const speed=dist/dt;
-          const phase=dist*gait104StrideK(speed);
-          P.bob+=dist*1.9;
-          PW.step=(PW.step||0)+phase;
-          if (PW.step>=Math.PI) { PW.step%=Math.PI;sfx.step(); }
-        }
-      } else PW.step=0;
+        if (vx !== nx || vz !== nz) { P.vx = vx; P.vz = vz; try { moveBody(P, (vx - nx) * dt, 0, (vz - nz) * dt, P.hw, P.h); } catch (_) {} } }
+      else if (vx !== nx || vz !== nz) { P.vx = vx; P.vz = vz; try { moveBody(P, (vx - nx) * dt, 0, (vz - nz) * dt, P.hw, P.h); } catch (_) {} }
       /* Jessie 15:48: stamina per metre stays as before. The game drains 16/s at its 6.4 m/s sprint (2.5 per metre); the extra speed above 6.4 pays the same rate */
       if (sb && MV.cfg.ref && typeof isCreative === 'function' && !isCreative()) { const sp = Math.sqrt(P.vx * P.vx + P.vz * P.vz), extra = Math.max(0, sp - REF.sprint0); if (extra > 0) { const d = REF.stamPerM * extra * dt; P.stam = Math.max(0, P.stam - d); MV.stat.stamExtra = (MV.stat.stamExtra || 0) + d; } }
       /* for the body: forward acceleration along the way you face, smoothed */
       const yaw = typeof BR119 !== 'undefined' && BR119.bodyYaw != null ? BR119.bodyYaw : P.yaw, fx = -Math.sin(yaw), fz = -Math.cos(yaw);
-      const a = ((P.vx - PW.vx) * fx + (P.vz - PW.vz) * fz) / dt; const ease=1-Math.exp(-dt*9);
-      PW.acc += (Math.max(-20, Math.min(20, a)) - PW.acc) * ease;
-      const lateral=((P.vx-PW.vx)*fz-(P.vz-PW.vz)*fx)/dt;
-      PW.bank= (PW.bank||0)+(Math.max(-1,Math.min(1,lateral/10))-(PW.bank||0))*ease;
+      const a = ((P.vx - PW.vx) * fx + (P.vz - PW.vz) * fz) / dt; PW.acc += (Math.max(-20, Math.min(20, a)) - PW.acc) * Math.min(1, dt * 9);
     } catch (err) { try { logErr(err && err.message, 'move1194player'); } catch (_) {} } }, { id: 'updatePlayer:after@move1194', owner: 'sol', stage: 'updatePlayer#sol1194' });
 
   /* ---------- 3. bodies: lean with acceleration, bank into turns, each foot on its own ground ---------- */
@@ -537,7 +508,7 @@ HH.playfix1194 = PF1194;
       if (o.player63) {
         if (typeof thirdPerson63 === 'function' && !thirdPerson63()) return; if (typeof PK119 !== 'undefined' && PK119.a) return; if (typeof RAG119 !== 'undefined' && RAG119.player && RAG119.player.on) return;
         const sp = Math.hypot(P.vx || 0, P.vz || 0), acc = Math.max(-1, Math.min(1, PW.acc / 14));
-        if (P.onGround && !P.inWater) { A.T1[0] -= acc * .16 * red; if (MV.cfg.ref) A.T1[0] -= REF.lean * Math.max(0, Math.min(1, (sp - REF.sprint0 + 1) / (REF.sprint - REF.sprint0 + 1))) * red; const turn = typeof BR119 !== 'undefined' ? (BR119.turn || 0) : 0, bank = Math.max(-.14, Math.min(.14, (turn * sp * .006 + (PW.bank||0)*.105*smooth(1,4,sp)))) * red; A.P0[3] += bank; A.T1[2] += bank * .6;
+        if (P.onGround && !P.inWater) { A.T1[0] -= acc * .16 * red; if (MV.cfg.ref) A.T1[0] -= REF.lean * Math.max(0, Math.min(1, (sp - REF.sprint0 + 1) / (REF.sprint - REF.sprint0 + 1))) * red; const turn = typeof BR119 !== 'undefined' ? (BR119.turn || 0) : 0, bank = Math.max(-.14, Math.min(.14, turn * sp * .012)) * red; A.P0[3] += bank; A.T1[2] += bank * .6;
           feet(A, o, P, typeof BR119 !== 'undefined' && BR119.bodyYaw != null ? BR119.bodyYaw : P.yaw, P.y); }
         /* soft lock-on: chest and head keep turning toward the locked foe when the legs go another way (top-15 #3) */
         const L = typeof CB !== 'undefined' ? CB.lock : null; if (L && !L.dead && !L.hidden) { const by = typeof BR119 !== 'undefined' && BR119.bodyYaw != null ? BR119.bodyYaw : P.yaw, dl = Math.hypot(L.x - P.x, L.z - P.z);

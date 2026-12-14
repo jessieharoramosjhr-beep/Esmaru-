@@ -844,7 +844,7 @@ function poseBones(base,D,dn,anim,mvf,t,o){o=o||{};/* v104 Claude #2 · hook poi
   if(o.pale&&typeof paleGlitch==='function'){const G={la,ra,lf,rf,lz,rz,legs,P0,T1,H1,t,m};paleGlitch(o,G,D);la=G.la;ra=G.ra;lf=G.lf;rf=G.rf;lz=G.lz;rz=G.rz;legs=G.legs}
   const kL=RX?RX.kl:0,kR=RX?RX.kr:0;
   let kl,kr;
-  if(!legs){if(typeof gait99Knees==='function'){const K9=gait99Knees(gph,m,st,(typeof gait99RunAmt==='function')?gait99RunAmt(o.spd,m):0);kl=K9.kl;kr=K9.kr;}else{kl=-(.18+Math.max(0,Math.sin(gph+1.4))*.62)*m*st;kr=-(.18+Math.max(0,Math.sin(gph+1.4+Math.PI))*.62)*m*st}}
+  if(!legs){if(typeof gait99Knees==='function'){const K9=gait99Knees(gph,m,st,(typeof gait99RunAmt==='function')?gait99RunAmt(o.spd,m):0,o);kl=K9.kl;kr=K9.kr;}else{kl=-(.18+Math.max(0,Math.sin(gph+1.4))*.62)*m*st;kr=-(.18+Math.max(0,Math.sin(gph+1.4+Math.PI))*.62)*m*st}}
   if(typeof rig97Write==='function'){
     const A104={P0,T1,H1,la,ra,lf,rf,lz,rz,legs,kL,kR,kl,kr,sw,ph,m,wsh,skirtLong,st,anim,mvf,t};
     /* v104 Claude #2 · hook point: last word on joint angles before the rig is written (combat poses, reactions). Mutate A in place. */

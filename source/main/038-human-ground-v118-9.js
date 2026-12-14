@@ -703,8 +703,8 @@ HH.on('poseBones:pose', function (A, D, dn, o) { try {
   const roll = s * (fem ? .065 : .035) * k, yaw = -s * (fem ? .035 : .05) * k;
   A.P0[3] += roll; A.P0[2] += yaw; A.T1[1] -= yaw * .95; A.T1[2] -= roll * .75; A.H1[2] -= roll * .3; A.H1[1] -= yaw * .4;
   const fl = .2 + .12 * Math.max(0, c); A.lf = Math.max(A.lf || 0, fl * (1 + run)); A.rf = Math.max(A.rf || 0, (.2 + .12 * Math.max(0, -c)) * (1 + run));
-  /* arm swing: amplify the swing the base gait already makes (its arms already oppose the legs), more for a man, less and closer for a woman */
-  const d = ((A.la || 0) - (A.ra || 0)) * .5, g = (fem ? .55 : .9) * k; A.la = (A.la || 0) + d * g; A.ra = (A.ra || 0) - d * g;
+  /* The hand-keyed walk already uses the recorded arm range. Keep the old gain for running and other poses. */
+  const d = ((A.la || 0) - (A.ra || 0)) * .5, g = (fem ? .55 : .9) * k * (1 - walk124Weight(o, A.m)); A.la = (A.la || 0) + d * g; A.ra = (A.ra || 0) - d * g;
   if (fem) { A.lz = (A.lz || 0) * .7; A.rz = (A.rz || 0) * .7; }
 } catch (_) {} }, { id: 'walk119:gait', owner: 'claudeA', order: 300 });
 /* the weight shift itself: the whole body slides a few centimetres toward the standing foot */

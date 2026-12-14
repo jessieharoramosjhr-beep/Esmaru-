@@ -685,21 +685,11 @@ function pk119Slide(dt) {
       if (pressed) { if (pk119WaterOut(true)) return; if (pk119OnJump()) return; }
       else if (j && !P.onGround && PK119.airT > .08 && pk119AirGrab()) return;
       if (typeof SW119 !== 'undefined' && (SW119.swim || SW119.wade) && pk119WaterOut(false) && PK119.a) return; } catch (err) { try { logErr(err && err.message, 'pk119'); } catch (_) {} }
-    const ks = keys.Space, ij = inp.jump, vy0 = P.vy || 0, g0 = P.onGround, y0 = P.y; if (PK119.eat) { keys.Space = false; inp.jump = false; }
+    const ks = keys.Space, ij = inp.jump, vy0 = P.vy || 0, g0 = P.onGround; if (PK119.eat) { keys.Space = false; inp.jump = false; }
     try { pk119DodgeEdge(); } catch (_) {}
     let r; try { r = old.apply(this, arguments); } finally { if (PK119.eat) { keys.Space = ks; inp.jump = ij; } }
     try { pk119Bump(); } catch (_) {}
-    try {
-      if (!P.onGround && PK119.fx?.kind === 'land') PK119.fx = null;
-      if (!g0 && P.onGround && vy0 < 0 && !P.inWater && !P.flying && !riding() && PK119.fx?.kind !== 'roll') {
-        const impact = Math.sqrt(Math.max(0,vy0*vy0 + 2*GRAVITY1145*(y0-P.y)));
-        if (impact > 2.7 && PK119.airT > .08) {
-          const load = smooth(2.7,10,impact);
-          PK119.fx = {kind:'land', t:0, dur:.24+.27*load, load};
-          if (typeof sfx.step === 'function') sfx.step();
-        }
-      }
-      if (g0 && !P.onGround) PK119.leftLead = Math.sin(P.bob || 0) < 0;
+    try { if (!g0 && P.onGround && vy0 < -9 && !P.inWater && !(PK119.fx && PK119.fx.kind === 'roll')) PK119.fx = { kind: 'land', t: 0, dur: vy0 < -13 ? .55 : .38 };
       PK119.airT = P.onGround ? 0 : PK119.airT + dt; if (!PK119.a) { if (!pk119AutoStep(dt)) pk119Scramble(dt); pk119Slide(dt); } } catch (err) { try { logErr(err && err.message, 'pk119b'); } catch (_) {} }
     return r; }; }
 /* you no longer walk through people (playthrough 119.2: walking up to Ivo the player stood inside him): a soft push keeps you
@@ -763,18 +753,7 @@ an119Def('pkRoll', [[0, { y: -.3, pp: -.3, tp: -.4, hp: -.5, la: 1.2, lf: .6, ra
 an119Def('pkScramble', [[0, { y: -.12, tp: -.62, hp: .38, la: 1.55, lf: .3, lz: .12, ra: .85, rf: .9, rz: -.12, L: [1.35, -1.6, .45, -.5] }],
   [.5, { la: .85, lf: .9, ra: 1.55, rf: .3, L: [.45, -.5, 1.35, -1.6] }], [1, { la: 1.55, lf: .3, ra: .85, rf: .9, L: [1.35, -1.6, .45, -.5] }]], { loop: true });
 /* a drop off a wall: the knees take it, the hands come down and out, then up (clip 6, 42 to 44 s) */
-// Feet gather on descent. The lead knee and opposite arm rise together.
-an119Def('air1147', [
-  [0, {tp:-.2,hp:.1,la:-.4,ra:.85,lf:.85,rf:1.1,lz:.2,rz:-.2,L:[1.03,-1.18,-.26,-.86]}],
-  [.5,{tp:-.13,hp:.08,la:.04,ra:.48,lf:.64,rf:.9,lz:.58,rz:-.58,L:[.86,-1.32,.26,-1.21]}],
-  [1, {tp:-.14,hp:.06,la:.33,ra:.3,lf:.52,rf:.5,lz:.45,rz:-.45,L:[.42,-.54,.18,-.42]}]
-]);
-an119Def('pkLand', [
-  [0,{y:-.025,tp:-.14,hp:.06,la:.33,ra:.3,lf:.52,rf:.5,lz:.45,rz:-.45,L:[.42,-.54,.18,-.42]}],
-  [.28,{y:-.29,tp:-.4,hp:.13,la:.74,lf:.66,lz:.36,ra:.69,rf:.61,rz:-.36,L:[.98,-1.59,.84,-1.48]},'out'],
-  [.68,{y:-.09,tp:-.18,hp:.05,la:.34,ra:.28,lz:.2,rz:-.2,L:[.46,-.79,.32,-.7]}],
-  [1,PK_N]
-]);
+an119Def('pkLand', [[0, { y: -.36, tp: -.38, hp: .1, la: .65, lf: .6, lz: .3, ra: .6, rf: .6, rz: -.3, L: [1.2, -1.65, 1.0, -1.45] }], [.45, { y: -.25, tp: -.3 }], [1, PK_N]]);
 an119Def('pkSlide', [[0, { y: -.35, tp: .12, hp: .05, la: .7, lf: .5, lz: .5, ra: .7, rf: .5, rz: -.5, L: [1.2, -1.5, 1.35, -1.6] }]]);
 /* into the water: the first moments of swimming lean forward with the arms reaching ahead */
 an119Def('swimIn', [[0, { tp: -.35, hp: .25, la: 2.7, lf: .2, lz: .1, ra: 2.5, rf: .3, rz: -.1, L: [-.1, -.2, .3, -.5] }]]);
@@ -783,23 +762,7 @@ function pk119Pose(A, D, dn, o) {
     if (a.kind === 'climb' && a.p.H > 3.05 && u < .14) { an119Apply(A, o, 'pkKick', u / .14, 1, dn, D); return true; }
     an119Apply(A, o, { step: 'pkStep', mantle: 'pkMantle', vault: 'pkVault', climb: 'pkClimb', grab: 'pkClimb', wmantle: 'pkWMantle' }[a.kind], a.kind === 'grab' ? .2 + u * .8 : u, 1, dn, D); return true; }
   const f = PK119.fx; if (f && f.kind === 'roll') { an119Apply(A, o, 'pkRoll', Math.min(1, f.t / f.dur), 1, dn, D); return true; }
-  if (!o.fight && S.walk119 !== false && !P.flying && !P.inWater && !P.riding && pk119Free()) {
-    const reduce = S.reduce ? .65 : 1;
-    if (f && f.kind === 'land' && P.onGround) {
-      const u = Math.min(1,f.t/f.dur), load = f.load ?? 1;
-      const w = (.32+.68*load)*(1-smooth(.58,1,u))*reduce;
-      // Keep the existing running foot cycle beneath the landing.
-      const run = smooth(.6,3,Math.hypot(P.vx,P.vz));
-      an119Apply(A,o,'pkLand',u,w*(1-.7*run),dn,D);
-      if (run>0) an119Apply(A,o,'pkLand',u,w*.52*run,dn,D,false,'upper');
-      return true;
-    }
-    if (!P.onGround && PK119.airT > 0 && !SW119.swim) {
-      const u = Math.max(0,Math.min(1,.5-P.vy/10.4));
-      an119Apply(A,o,'air1147',u,smooth(0,.12,PK119.airT)*reduce,dn,D,PK119.leftLead);
-      return true;
-    }
-  }
+  if (f && f.kind === 'land') { an119Apply(A, o, 'pkLand', Math.min(1, f.t / f.dur), 1, dn, D, false, (o.spd || 0) > 1.5 ? 'upper' : 'all'); return true; }
   const now = ol119Now(); if (PK119.scrT && now - PK119.scrT < .18) { an119Apply(A, o, 'pkScramble', (PK119.scrPh || 0) % 1, 1, dn, D); return true; }
   if (PK119.slideT && now - PK119.slideT < .15) { an119Apply(A, o, 'pkSlide', 0, 1, dn, D); A.T1[1] += Math.sin(now * 7) * .04; return true; }
   if (typeof SW119 !== 'undefined' && SW119.swim) { if (!PK119.swimT0) PK119.swimT0 = now; const k = now - PK119.swimT0; if (k < .8 && PK119.wadeT && PK119.swimT0 - PK119.wadeT < .6) { an119Apply(A, o, 'swimIn', 0, 1 - k / .8, dn, D, false, 'upper'); return true; } }

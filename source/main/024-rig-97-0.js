@@ -568,7 +568,28 @@ function gait99StrideK(spd) {
   /* v104: reference-adult cadence; drawn people are re-phased per body in gait104Track. */
   return gait104StrideK(spd);
 }
-function gait99Knees(ph, m, st, run) {
+/* Jessie, IMG_2423, side pass at ~10.33–11.67 s, checked against the
+   return pass and IMG_2416/2417. Hand keys at 1/20 stride intervals,
+   starting with same-side heel contact. Mirror the unobscured step.
+   Knee angles are estimates in radians. The hand trails the leg reversal
+   slightly. Keep the rig's reach-based clock and personal arm range. */
+const WALK124_KNEE = [.09,.18,.25,.22,.16,.11,.08,.07,.09,.14,
+                       .23,.38,.59,.81,.94,.87,.68,.44,.23,.11];
+const WALK124_ARM = [-.93,-1,-.94,-.80,-.59,-.30,.02,.34,.61,.83,
+                      .96,1,.95,.82,.61,.32,.01,-.31,-.59,-.80];
+function walk124Key(keys, ph) {
+  const cycle = ph / (2 * Math.PI) - .25;
+  const x = (cycle - Math.floor(cycle)) * keys.length;
+  const i = Math.floor(x), t = x - i, n = keys.length;
+  const a = keys[(i+n-1)%n], b = keys[i%n], c = keys[(i+1)%n], d = keys[(i+2)%n];
+  return b + .5*t*((c-a) + t*((2*a-5*b+4*c-d) + t*(3*(b-c)+d-a)));
+}
+function walk124Weight(o, m) {
+  if (!m || !o || o.work || o.wave || o.act || o.service66 || o.air124 || o.paleCapturePlant ||
+      o.shoulder119 || o.lasso118 || o.bound63 || o.hold116 || o.ol119 || wk119Skip(o)) return 0;
+  return 1 - gait99RunAmt(o.spd, 1);
+}
+function gait99Knees(ph, m, st, run, o) {
   const sl = Math.max(0, Math.sin(ph + 1.4));
   const sr = Math.max(0, Math.sin(ph + 1.4 + Math.PI));
   const stK = Math.min(1.05, st || 1);
@@ -579,9 +600,15 @@ function gait99Knees(ph, m, st, run) {
   const loadL = c < 0 ? Math.max(0, s2) : 0, loadR = c > 0 ? Math.max(0, s2) : 0;
   const stance = K.kneeStance + .05 * r, load = K.kneeLoad * (1 - .4 * r);
   const lift = K.kneeLift + K.kneeLiftRun * r;
+  const w = walk124Weight(o, m);
+  let left = stance + load * loadL + lift * sl, right = stance + load * loadR + lift * sr;
+  if (w) {
+    left += w * (walk124Key(WALK124_KNEE, ph) - left);
+    right += w * (walk124Key(WALK124_KNEE, ph + Math.PI) - right);
+  }
   return {
-    kl: -(stance + load * loadL + lift * sl) * m * stK,
-    kr: -(stance + load * loadR + lift * sr) * m * stK
+    kl: -left * m * stK,
+    kr: -right * m * stK
   };
 }
 function gait99Arms(ph, m, st, walkArm, o, dn) {
@@ -595,6 +622,11 @@ function gait99Arms(ph, m, st, walkArm, o, dn) {
   const s = Math.sin(ph);
   let la = rest - s * amp;
   let ra = rest + s * amp;
+  const w = walk124Weight(o, m);
+  if (w) {
+    la += w * amp * (walk124Key(WALK124_ARM, ph) + s);
+    ra += w * amp * (walk124Key(WALK124_ARM, ph + Math.PI) - s);
+  }
   let lf = .32 + .06 * m + Math.max(0, la - rest) * GAIT104.elbowFwd;
   let rf = .32 + .06 * m + Math.max(0, ra - rest) * GAIT104.elbowFwd;
   if (la < GAIT104.armBack) la = GAIT104.armBack;
