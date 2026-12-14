@@ -4,6 +4,7 @@
 - Skipping to the heir's eighteenth year no longer fails when the city has no ship arrivals running (`hr3Ships` error in The Heir's Time).
 - The published game keeps its real version number: the Pages deploy re-stamps with the version in `game/sw.js` instead of a fixed 1.14.3.
 - The Xbox canoe test aims at the hull from the swimmer's actual eye height.
+- The audio test sets the new-game world size too, so New Creative no longer resizes and reloads in a loop under the test.
 
 # 1.14.3 — Don Álvaro's supplied model and replacement hairpiece
 
