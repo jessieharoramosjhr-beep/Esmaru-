@@ -593,8 +593,15 @@ float wt=wet*(1.-.6*smoothstep(.6,1.,sl));c=mix(c,(k>.5&&k<1.5)?c*.6:mix(mud,c*.
 vec2 tq=p.xz*.37;vec2 tf=fract(tq);float tw=smoothstep(.0,.25,min(min(tf.x,1.-tf.x),min(tf.y,1.-tf.y)));float tx=mix(dot(texture2D(uTex,uGR.xy+fract(tq+.5)*uGR.zw).rgb,vec3(.333)),dot(texture2D(uTex,uGR.xy+tf*uGR.zw).rgb,vec3(.333)),tw);tx=mix(tx,.55,.35);c*=(.93+.07*n3)*(.84+.32*tx)*1.25;return c;}
 uniform vec4 uDT,uGS;uniform highp vec4 uCanoeHull;uniform float uCanoeDry;
 void main(){vec4 t=vUV.x<-.5?vec4(ground(vP,vUV),1.):texture2D(uTex,vUV);if(t.a<uCut)discard;if(vUV.x>-.5&&uDT.z>0.){vec2 da=(vUV-uDT.xy)/uDT.zw,gb=(vUV-uGS.xy)/uGS.zw;bool inD=da.x>=0.&&da.y>=0.&&da.x<=1.&&da.y<=1.,inG=gb.x>=0.&&gb.y>=0.&&gb.x<=1.&&gb.y<=1.;if(inD||inG){float r=sin(vP.x*2.7+vP.z*1.9)*sin(vP.z*3.1-vP.x*1.3+vP.y*2.);vec3 e=ground(vP,vec2(-4.,0.))*(.86+.08*r);e*=.92+.08*smoothstep(0.,1.,fract(vP.y)*.6+.4);if(inG){float lip=.2+.07*r+.05*sin(vP.x*9.+vP.z*7.);vec3 gr=ground(vP,vec2(-1.,0.));e=mix(gr*.9,e,smoothstep(lip-.04,lip+.05,fract(1.-vP.y+.0001)));}t.rgb=e;}}
-if(uCut<.01&&vUV.x>-.5){if(uCanoeDry>.5){vec2 d=vP.xz-uCanoeHull.xy;vec2 q=vec2(d.x*uCanoeHull.z-d.y*uCanoeHull.w,d.x*uCanoeHull.w+d.y*uCanoeHull.z);float u=(3.7-q.y)/7.4;float width=max(.0,.68*pow(max(.0,sin(clamp(u,0.,1.)*3.141593)),.48)-.055);if(abs(q.y)<3.68&&abs(q.x)<width)discard;}float w=sin(vP.x*1.3+uT*1.1+sin(vP.z*.9+uT*.7))*sin(vP.z*1.1-uT*.9+sin(vP.x*.7+uT*.4));float w2=sin(vP.x*3.1-uT*1.7+vP.z*2.3)*.5;t.rgb=mix(t.rgb*vec3(.5,.58,.6),vec3(.55,.6,.6),.14+.12*w+.05*w2);
-vec3 Vv=normalize(uCamF-vP);float frn=pow(1.-max(Vv.y,0.),2.5);t.rgb=mix(t.rgb,uSkyCol*(.55+.35*uSkyLevel)+vec3(.04),frn*.55);vec3 nw=normalize(vec3(w*.09+w2*.05,1.,w2*.09-w*.04));vec3 Hh=normalize(Vv+normalize(vec3(.4,.8,-.45)));t.rgb+=vec3(1.,.95,.85)*pow(max(dot(nw,Hh),0.),110.)*.55*uSkyLevel;
+if(uCut<.01&&vUV.x>-.5){if(uCanoeDry>.5){vec2 d=vP.xz-uCanoeHull.xy;vec2 q=vec2(d.x*uCanoeHull.z-d.y*uCanoeHull.w,d.x*uCanoeHull.w+d.y*uCanoeHull.z);float u=(3.7-q.y)/7.4;float width=max(.0,.68*pow(max(.0,sin(clamp(u,0.,1.)*3.141593)),.48)-.055);if(abs(q.y)<3.68&&abs(q.x)<width)discard;}float w=sin(vP.x*1.3+uT*1.1+sin(vP.z*.9+uT*.7))*sin(vP.z*1.1-uT*.9+sin(vP.x*.7+uT*.4));
+// Break up parallel ripple bands. Filter small slopes before they alias
+// in distant reflections, retaining the long swell and tide geometry.
+float rippleFade=1.-smoothstep(8.,42.,vD);
+float w2=sin(vP.x*3.1-uT*1.7+vP.z*2.3+1.4*w)*.5*rippleFade;
+float crossSlope=sin(vP.z*5.2-vP.x*3.7+uT*2.45+w)*.032*rippleFade;
+t.rgb=mix(t.rgb*vec3(.5,.58,.6),vec3(.55,.6,.6),.14+.12*w+.05*w2);
+vec3 Vv=normalize(uCamF-vP);float frn=pow(1.-max(Vv.y,0.),2.5);t.rgb=mix(t.rgb,uSkyCol*(.55+.35*uSkyLevel)+vec3(.04),frn*.55);vec3 nw=normalize(vec3(w*.09+w2*.05-crossSlope,1.,w2*.09-w*.04+crossSlope));
+vec3 Hh=normalize(Vv+normalize(vec3(.4,.8,-.45)));t.rgb+=vec3(1.,.95,.85)*pow(max(dot(nw,Hh),0.),110.)*.55*uSkyLevel;
 float foam=vL.z>1.5?1.:0.;float fp=.5+.5*sin(vP.x*2.3+vP.z*1.9+uT*2.2)*sin(vP.z*2.7-uT*1.6);t.rgb=mix(t.rgb,vec3(.78,.8,.78),foam*(.25+.4*fp));}if(vP.y>uClip.w&&distance(vP.xz,uClip.xy)<uClip.z)discard;
 float shv=uShOn>0.?texture2D(uShM,vP.xz*uShW).r*uShOn:0.;vec3 sky=uSkyCol*(vL.x*uSkyLevel)*(1.-shv);vec3 amb=vec3(.80,.88,1.)*uAmb*(1.-shv*.35);vec3 bl=vec3(1.,.74,.44)*(vL.y*vL.y*1.25);
 vec3 lit=(max(sky,amb)+bl)*(vL.z>1.5?vL.z-2.:vL.z);vec3 c=post(t.rgb*lit,vD);gl_FragColor=vec4(c,t.a*uAlpha);if(uDbgP>.5)gl_FragColor=vec4(fract(vP.x/256.),fract(vP.z/256.),vP.y/64.,1.);}`);

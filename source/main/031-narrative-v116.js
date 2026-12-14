@@ -357,6 +357,10 @@ void l116cr(vec3 n,vec3 C,float sz,inout float fl,inout float rim,inout float in
   float e=abs(d-sz);rim+=(1.-smoothstep(0.,sz*.22,e))*clamp(dot(normalize(n-C),vec3(-.6,.7,0.))*.5+.5,0.,1.);ink+=1.-smoothstep(0.,sz*.1,e);}
 void main(){vec3 d=normalize(vDir);float y=d.y;float k=smoothstep(-.02,.55,y);vec3 c=mix(uHor,uTop,k);
 if(uL116On>.5){float mu=max(dot(d,uL116SD),0.);float hz=1.-smoothstep(0.,.5,max(y,0.));float clr=1.-uL116W*.85;
+// Low sun warms only the sunward horizon. Fade with cloud and sunset.
+float twilight=smoothstep(-.09,.015,uL116SD.y)*(1.-smoothstep(.04,.32,uL116SD.y));
+float band=twilight*clr*hz*hz*mu*mu*smoothstep(-.015,.04,y);
+c=mix(c,vec3(1.,.53,.26),.22*band);
 vec3 gl116=uL116SC*(pow(mu,6.)*.09*hz+pow(mu,24.)*.08+pow(mu,240.)*.16*clr);c=c+gl116*(1.-c*.55);c=min(c,vec3(.93));c*=mix(.8,1.,smoothstep(-.28,0.,y));float above=smoothstep(-.012,.012,y);
 if(dot(d,uL116SD)>.94&&uL116SD.y>-.15){vec2 p=l116pl(d,uL116SD);float r=length(p);float a=atan(p.y,p.x);float R=.028*(1.+.02*l116w(a+uL116T*.04));
   float low=1.-smoothstep(0.,.35,uL116SD.y);vec3 hot=mix(vec3(1.,.97,.86),vec3(1.,.5,.2),low);float disc=1.-smoothstep(R*.94,R,r);float limb=sqrt(max(0.,1.-r*r/(R*R)));
