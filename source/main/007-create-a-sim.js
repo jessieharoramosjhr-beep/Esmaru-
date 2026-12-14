@@ -809,7 +809,7 @@ function cbResolve(sw){CB._n=(CB._n||0)+1;const e=cbTarget(sw.reach);if(!e||!cbC
     if(e.brawl.st==='wind'&&(sw.master||combo||sw.heavy||sw.kick||Math.random()<.5)){e.brawl.st='stagger';e.brawl.t=.45}if(combo||sw.master||sw.kick&&sw.heavy||sw.heavy&&Math.random()<.4)cbStagger(e,sw.heavy?.9:1.1);addXP('martial',1);addXP('strength',1);
     try{if(typeof fireCombatHit102==='function')fireCombatHit102(P,e,{zone:HZ.zone,damage:dmg,weapon:cl,item:CB.imp105&&!sw.kick?CB.imp105.label:'fist',heavy:!!sw.heavy,blocked:false,parried:false,lethal:false,move:sw.kick?'kick':sw.kind})}catch(_){}if(e.brawl.hp<=0)cbKO(e);return}
   const base=cl==='fists'?1.4+(skill('strength')||0)*.15:Math.max(1,sw.w.tool.dmg)*sw.cls.mul;const dmg=combatDamage105(base*mul*arm,P,e,cl); /* v105 codex: damage query before subtraction. */
-  e.hp-=dmg;e.hurt=.3;if(e.type==='husk'){e.prov=40;e.sm='attack'}const dx=e.x-P.x,dz=e.z-P.z,l=Math.hypot(dx,dz)||1;const kb=sw.master||combo?7:sw.kick?5.5:cl==='fists'?3:4.5;e.vx+=dx/l*kb;e.vz+=dz/l*kb;if(e.onGround)e.vy=3.2;
+  e.hp-=dmg;e.hurt=.3;if(e.type==='husk'){e.prov=40;e.sm='attack'}const dx=e.x-P.x,dz=e.z-P.z,l=Math.hypot(dx,dz)||1;const kb=sw.master||combo?7:sw.kick?5.5:cl==='fists'?3:4.5;e.vx+=dx/l*kb;e.vz+=dz/l*kb;if(e.onGround)e.vy=3.2*launchScale1145;
   burstCol(e.x,e.y+e.def.h*.6,e.z,[.72,.1,.08],cl==='fists'?2:4,2.4);if(e.type==='wanderer'){tribe.agg=Math.min(1,tribe.agg+.3);e.angry=30}if(e.type==='rabbit'||e.type==='deer')e.state='flee';
   if(winding&&(sw.master||combo||cl==='heavy'||sw.heavy||sw.kick||Math.random()<.35))e.wind=0;if(sw.master||combo)cbStagger(e,1.3);
   if(hk==='heavy'&&e.hp>0&&(e.hp<(e.def.hp||10)*.5||sw.master)&&Math.random()<.65){e.knT=1.7;e.knD=1.7;e.stunT=1.7;e.wind=0;cbMsg(cl==='heavy'?'Knocked down':'Down they go','good')}addXP('martial',1);try{if(typeof fireCombatHit102==='function')fireCombatHit102(P,e,{zone:HZ.zone,damage:dmg,weapon:cl,item:cl==='fists'?'fist':(sw.w&&sw.w.tool.type)||cl,heavy:!!sw.heavy,blocked:false,parried:false,lethal:e.hp<=0,move:sw.kick?'kick':sw.kind})}catch(_){}}
@@ -855,7 +855,7 @@ damagePlayer=function(n,src,fx,fz){if(fx!==undefined&&/pale|hit/i.test(src||''))
     if(at&&cbDefend(at,n,src))return;if(at&&n>0){cbKick((Math.random()<.5?-1:1)*.05,.03);CB.jolt=.3}}return _dpBase(n,src,fx,fz)};
 /* ---------- grapples (Red Dead Triangle, Kingdom Come clinch) ---------- */
 function cbGrapple(){const e=cbTarget(1.9);if(!e||e.type==='rabbit'||e.type==='deer')return;if(!isCreative()&&P.stam<10){cbMsg('Too tired');return}if(!isCreative())P.stam-=12;CBS.grunt();
-  if(CB.grap&&CB.grap.type==='hold'&&CB.grap.e===e){/* second Triangle: throw them */const dx=e.x-P.x,dz=e.z-P.z,l=Math.hypot(dx,dz)||1;e.vx+=dx/l*9;e.vz+=dz/l*9;e.vy=4;CB.grap=null;cbStagger(e,1.2);
+  if(CB.grap&&CB.grap.type==='hold'&&CB.grap.e===e){/* second Triangle: throw them */const dx=e.x-P.x,dz=e.z-P.z,l=Math.hypot(dx,dz)||1;e.vx+=dx/l*9;e.vz+=dz/l*9;e.vy=4*launchScale1145;CB.grap=null;cbStagger(e,1.2);
     if(e.brawl){e.brawl.hp-=14;if(e.brawl.hp<=0)cbKO(e)}else{e.hp-=2}cbMsg('Thrown!','combo');CBS.blunt();return}
   if(e.type==='villager'&&!e.brawl){cbBrawl(e,'player');if(!e.brawl)return;punch(e);e.brawl.hit=1}
   const b=e.brawl;const winding=(e.wind||0)>0||(b&&b.st==='wind');
