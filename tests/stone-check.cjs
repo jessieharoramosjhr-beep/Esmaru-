@@ -1,9 +1,9 @@
 /* Stone works check: finds the dry-stone walls, terraces and ruins the island generated and photographs each from its open side,
    to show the rubble masonry and that the ground meets the wall (no black band, no see-through holes).
-   node tests/stone-check.cjs ["Empty Sandbox"]   SHOTS=dir   N=6 how many to photograph. */
+   node tests/stone-check.cjs ["First Light"]   SHOTS=dir   N=6 how many to photograph. */
 const path = require('path');
 process.env.START_ONLY = '1'; process.env.PAD = '1';
-if (!process.argv[2]) process.argv[2] = 'Empty Sandbox';
+if (!process.argv[2]) process.argv[2] = 'First Light';   /* the Empty Sandbox island has no walls, terraces or ruins */
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
   const shots = process.env.SHOTS, fails = [];
   const G = src => page.evaluate(s => { try { return window.__fix111.ev(s); } catch (e) { return 'ERR ' + e.message; } }, src);

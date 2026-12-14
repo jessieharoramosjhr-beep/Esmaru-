@@ -1,4 +1,4 @@
-/* Time caves check, on the controller: finds the eight caves, stands in front of one, checks the fog and hum come up, walks in with
+/* Time caves check, on the controller: finds the caves (at most four, hidden: TC_N112), stands in front of one, checks the fog and hum come up, walks in with
    the left stick until the vision fires, watches it run its six seconds and hand back; then walks in again for each era (now by day and by night,
    two million years ago, far future), turns with the right stick and photographs them. Fails on any error or a vision that never ends.
    node tests/time-caves.cjs ["Empty Sandbox"]   SHOTS=dir */
@@ -16,13 +16,14 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   for (let i = 0; i < 4; i++) { await skip(); await page.waitForTimeout(800); }
   const caves = await page.evaluate(() => window.__tc112 ? window.__tc112.caves() : null);
   console.log('caves', JSON.stringify(caves));
-  if (!caves || caves.length < 8) fails.push('expected 8 caves, found ' + (caves ? caves.length : 'no hook'));
+  if (!caves || !caves.length) fails.push('no caves found' + (caves ? '' : ' (no hook)'));
   const closed = (caves || []).filter(c => c.closed); if (closed.length) fails.push(closed.length + ' cave(s) closed by later ground work');
   const ci = (caves || []).findIndex(c => !c.closed);
   if (ci >= 0) {
     const c = caves[ci];
     /* stand three steps outside the mouth, facing in */
-    await T(`(() => { const c = TC112.caves[${ci}]; P.flying = false; P.x = c.mx - c.dx * 3; P.z = c.mz - c.dz * 3; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + .02; P.vx = P.vy = P.vz = 0; P.yaw = c.yaw + Math.PI; P.pitch = -.08; TC112.cool = 0; c.armed = true; })()`);
+    await T(`(() => { const c = TC112.caves[${ci}]; P.flying = false; P.x = c.mx - c.dx * 3; P.z = c.mz - c.dz * 3; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + .02; P.vx = P.vy = P.vz = 0; P.yaw = c.yaw + Math.PI; P.pitch = -.08; TC112.cool = 0; c.armed = true; TC112.next = 'past'; })()`);
+    /* the first walk-in shows the past, a vision on a clock: the present (2026) is walked in and ends with the black car (054m), not on a timer */
     await page.waitForTimeout(3500); await skip();
     const near = await st(); console.log('at the mouth', JSON.stringify(near));
     if (!(near.fogT > .3)) fails.push('no fog at the cave mouth (target ' + near.fogT + ')');
@@ -58,6 +59,11 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
       await page.evaluate(() => window.__padAxis(2, 0)); const y1 = await T('P.yaw'); console.log('  right stick turned', (y1 - y0).toFixed(2));
       if (Math.abs(y1 - y0) < .2) fails.push(tag + ': right stick did not turn the view');
       await shot('3-' + tag + '-turned');
+      if (era === 'now') {
+        /* 2026 is walked in and does not end on its own while you walk (the black car comes for you after about half a minute,
+           054m): check it is still live, then close it so the next era can be walked into */
+        if (!(await st()).vis) fails.push(tag + ': the present ended on its own while walking');
+        await T('tcStop112()'); continue; }
       for (let i = 0; i < 40 && (await st()).vis; i++) await page.waitForTimeout(400);
       if ((await st()).vis) fails.push(tag + ': vision never ended'); }
     const fin = await st(); if (fin.err) fails.push('module error: ' + fin.err); console.log('final', JSON.stringify(fin));
