@@ -31,8 +31,9 @@ const PALE_VOICE = (() => {
   }
   function say(key, why) {
     const l = LINES[key], t = now();
-    if (!api.on || !l || !isFounder() || !running || inMenu || paused || P.dead) return false;
-    if (t < busyUntil || t < (l.next || 0)) return false;
+    const no = !api.on ? 'off' : !l ? 'no line' : !isFounder() ? 'not the founder' : !running || inMenu || paused || P.dead ? 'not playing' :
+      t < busyUntil ? 'speaking' : t < (l.next || 0) ? 'resting' : null;
+    if (no) { api.refused = key + ': ' + no; return false; }
     try { audioInit(); } catch (_) {}
     l.next = t + l.rest;
     busyUntil = t + (l.dur || 1.8) + .9;
@@ -49,6 +50,7 @@ const PALE_VOICE = (() => {
     return true;
   }
   api.say = say; api.load = load;
+  api.reset = () => { busyUntil = 0; for (const l of Object.values(LINES)) l.next = 0; api.history.length = 0; };
   PALE_ENCOUNTERS.on((beat, s, i) => { const key = FOR[beat]; if (key) say(key, beat); });
   // Decode early, once sound is allowed, so the first line is not lost to loading.
   { const init = audioInit; audioInit = function () { const r = init.apply(this, arguments); try { if (AC && isFounder()) load(); } catch (_) {} return r; }; }
