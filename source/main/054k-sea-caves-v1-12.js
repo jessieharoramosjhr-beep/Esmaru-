@@ -590,13 +590,13 @@ function scSurge112(c, t) { const g = c.gul, L = g.k1 - g.k0, T = 9.5, tt = t + 
   return { L, n, A, front: Math.min(L, tr * v), th: tr - tHit }; }
 function scWaterProg112() { if (SC112.wprog) return SC112.wprog;
   SC112.wprog = mkProg(`attribute vec3 aPos;attribute vec3 aF;uniform mat4 uVP;uniform vec3 uCam;varying vec3 vF,vP;varying float vD;void main(){vF=aF;vP=aPos;vD=length(aPos-uCam);gl_Position=uVP*vec4(aPos,1.);}`,
-`precision mediump float;uniform vec3 uSkyCol;uniform float uSkyLevel,uAmb,uT,uSun;varying vec3 vF,vP;varying float vD;${FOGF}
+`precision mediump float;uniform vec3 uSkyCol;uniform float uSkyLevel,uAmb,uT,uCaveSunStrength;varying vec3 vF,vP;varying float vD;${FOGF}
 float h2(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5453);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 void main(){float foam=vF.x,eta=vF.y,al=vF.z;vec2 q=vec2(al*2.2,vP.x*3.1+vP.z*3.1);
  float str=smoothstep(.35,.75,n2(q*vec2(1.,1.3)+vec2(uT*.3,0.))*.6+n2(q*3.+vec2(0.,uT*.5))*.4);
  float fo=clamp(foam*(.45+.75*str),0.,1.);
- vec3 lv=max(uSkyCol*uSkyLevel,vec3(.8,.88,1.)*uAmb);vec3 wc=vec3(.10,.30,.31)*(.35+.65*lv)+vec3(.05,.12,.1)*uSun;vec3 fc=vec3(.93,.95,.95)*(.3+.7*lv)*(.85+.15*uSun);
+ vec3 lv=max(uSkyCol*uSkyLevel,vec3(.8,.88,1.)*uAmb);vec3 wc=vec3(.10,.30,.31)*(.35+.65*lv)+vec3(.05,.12,.1)*uCaveSunStrength;vec3 fc=vec3(.93,.95,.95)*(.3+.7*lv)*(.85+.15*uCaveSunStrength);
  float a=clamp(fo*.95+clamp(eta/.12,0.,1.)*.5,0.,1.);if(a<.01)discard;gl_FragColor=vec4(post(mix(wc,fc,fo),vD),a);}`);
   return SC112.wprog; }
 function scSprayProg112() { if (SC112.fprog) return SC112.fprog;
@@ -633,7 +633,7 @@ function scLate112(sk, amb, fn, ff, fc) { const now = performance.now() / 1000, 
       V.push(...P0, ...f0, ...P1, ...f0, ...Q1, ...f1, ...P0, ...f0, ...Q1, ...f1, ...Q0, ...f1); prev = cur; } }
   if (V.length) { const pr = scWaterProg112(), arr = new Float32Array(V); if (!SC112.wbuf) SC112.wbuf = gl.createBuffer(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aF); gl.bindBuffer(gl.ARRAY_BUFFER, SC112.wbuf); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.DYNAMIC_DRAW);
     gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(pr.a.aF, 3, gl.FLOAT, false, 24, 12);
-    gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform3fv(pr.u.uSkyCol, sk.sc); gl.uniform1f(pr.u.uSkyLevel, lv); gl.uniform1f(pr.u.uAmb, amb); gl.uniform1f(pr.u.uT, now % 1000); gl.uniform1f(pr.u.uSun, sunW); setFogU(pr, fn, ff, fc);
+    gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform3fv(pr.u.uSkyCol, sk.sc); gl.uniform1f(pr.u.uSkyLevel, lv); gl.uniform1f(pr.u.uAmb, amb); gl.uniform1f(pr.u.uT, now % 1000); gl.uniform1f(pr.u.uCaveSunStrength, sunW); setFogU(pr, fn, ff, fc);
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.CULL_FACE); gl.drawArrays(gl.TRIANGLES, 0, arr.length / 6); }
   /* spray: thrown up, slowed by the air, falling back; what reaches the roof splashes off it */
   const F = SC112.fx; for (const f of F) { f.t += dt; f.vy -= 9.8 * dt; const dr = Math.pow(.35, dt); f.vx *= dr; f.vz *= dr; f.x += f.vx * dt; f.y += f.vy * dt; f.z += f.vz * dt; if (f.y > f.top) { f.y = f.top; f.vy = -Math.abs(f.vy) * .25; } f.s += dt * .25; }

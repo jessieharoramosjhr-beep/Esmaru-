@@ -31,6 +31,7 @@ blender -b -t 2 --python tools/cheto/export_model.py -- --pet lolo
 
 ## Validation
 
-Current status: build and JavaScript syntax checks pass. All three runtime meshes have finite positions/normals and normalized skin weights, and each reusable GLB contains 37 joints. The latest browser/controller regression has not completed: the sandbox denies Chromium socket access and the escalation tool returns “runtime was replaced.” These changes are not published.
+Build, JavaScript syntax and asset integrity checks pass. The fresh Xbox Gamepad API regression passes carrying, LB release, living/corpse lowering, clothing loot/equip, RT scrubbing, B redressing and finite rig poses. Each exported GLB has 37 joints with normalized finite weights. In-game captures confirm all three imported pet models render. The screenshot check also exposed and fixed non-power-of-two normal-map filtering and scalar/vector sunlight uniform collisions.
+
 
 `tests/controller-carry-bath-clothing.cjs` uses a standard Xbox Gamepad API device, exercising the real Y/A interaction menus, LB release, living/corpse lowering, clothing loot/equip, RT scrubbing and B redressing. Fixtures arrange people and terrain. There is no physical controller attached to the Cloud computer.

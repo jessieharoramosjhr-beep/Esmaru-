@@ -6638,7 +6638,7 @@ function stripHtml78(h) { const d = document.createElement('div'); d.innerHTML =
   openPie = function (o) {
     if (CONV78.collect) { CONV78.collect.push(...(o || [])); return; }
     const e = tgtEnt;
-    if (e?.v && !e.dead && !e.ko72 && !e.hold63 && !e.carried63 && !e.v.sleeping && !(e.brawl?.ko>0) && typeof o?.name === 'string' && o.name.includes(e.v.name) && e.type === 'villager') { openConv78(e); return; }
+    if (!o?.physical63 && e?.v && !e.dead && !e.ko72 && !e.hold63 && !e.carried63 && !e.v.sleeping && !(e.brawl?.ko>0) && typeof o?.name === 'string' && o.name.includes(e.v.name) && e.type === 'villager') { openConv78(e); return; }
     return old.apply(this, arguments);
   };
 }
