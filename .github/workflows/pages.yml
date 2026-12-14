@@ -32,7 +32,11 @@ jobs:
           npm install --global esbuild@0.25.12
           node tests/don-alvaro-retopo.cjs
           node tests/pet-rigs.cjs
-          python build.py --release 1.14.8
+          # Re-stamp with the version already in game/sw.js, so each deploy gets a fresh cache tag
+          # without rolling the published version back to a hard-coded number.
+          version=$(grep -oP "const BUILD = 'esmaru-\K[0-9.]+(?=-)" game/sw.js)
+          test -n "$version"
+          python build.py --release "$version"
           node --check game/hollow-hearth.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
