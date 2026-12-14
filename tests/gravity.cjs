@@ -19,7 +19,7 @@ vm.runInNewContext([
   section('001','function moveBody(','if(typeof HH'),
   section('001','const GRAVITY1145','/* ===================== STATS'),
   section('000','function dropFloor1145','function collectNearbyDrop'),
-  'this.api={updatePlayer,npcStep1145,fallStep1145,updateWorldDrops,landingDamage1145};'
+  'this.api={moveBody,updatePlayer,npcStep1145,fallStep1145,updateWorldDrops,landingDamage1145};'
 ].join('\n'),ctx);
 const {updatePlayer,npcStep1145,fallStep1145,updateWorldDrops,landingDamage1145}=ctx.api;
 function player(height=0){
@@ -57,4 +57,17 @@ near(landingDamage1145(-42,1),(42**2-225)*.06);
 const v={vy:-41};near(fallStep1145(v,.15,42),-42*.15+.5/9.80665);near(v.vy,-42);
 ctx.terrainPoint111=()=>null;ctx.worldDrops[0].id='coal';updateWorldDrops(.1);
 near(ctx.worldDrops[0].y,2.09);
+// A horizontal sprint correction must neither cancel a jump nor invent ground.
+const foot=player();
+ctx.bodyBlocked111=(x,y)=>x<13&&y<2;
+ctx.api.moveBody(foot,.09,0,0,foot.hw,foot.h);
+assert(foot.onGround);
+ctx.inp.jump=true;ctx.api.updatePlayer(1/60);
+assert(!foot.onGround&&foot.vy>0);
+ctx.inp.jump=false;
+const ledge=player();
+ctx.api.moveBody(ledge,1.1,0,0,ledge.hw,ledge.h);
+assert(!ledge.onGround);
+ctx.api.updatePlayer(1/60);
+assert(ledge.vy<0);
 console.log('PASS player, NPC, pickup and impact physics at 15–144 FPS');

@@ -98,6 +98,11 @@ function moveBody(e,dx,dy,dz,hw,h){
       }}
     }
   }
+  // Sprint and acceleration apply a second horizontal correction. Recheck
+  // support at the new feet so this move cannot erase a valid next-frame jump.
+  if(!dy&&wasGround&&!e.flying&&!e.inWater){
+    e.onGround=bodyBlocked111(e.x,e.y-.01,e.z,hw,.01,terrain);
+  }
 }
 if(typeof HH!=='undefined')HH.traversal={version:1,surface:terrainPoint111,support:terrainSupport111,step:traversalStep111,
   blocked:(x,y,z,hw,h)=>bodyBlocked111(x,y,z,hw,h,true),maxSlope:WALK111.slope};
