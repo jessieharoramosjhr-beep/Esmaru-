@@ -3,6 +3,7 @@
 'use strict';
 const assert = require('assert/strict'), http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
+const pad = require('./xbox-pad.cjs');  /* story choices are made on a virtual Xbox controller */
 const mode = process.argv[2] || 'First Light';
 const root = path.resolve(__dirname, '../game');
 const types = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4' };
@@ -17,20 +18,23 @@ const server = http.createServer((req, res) => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required'] });
   try {
     const page = await browser.newPage({ serviceWorkers: 'block', viewport: { width: 1280, height: 800 } }), errors = [];
+    await pad.install(page.context());
     await page.addInitScript(() => { window.__HH_TEST = 1; window.__seed = 12345; localStorage.setItem('hh_ws','256'); localStorage.setItem('hh_new_ws','256'); localStorage.setItem('hh_wy','48'); localStorage.setItem('hh_new_wy','48'); localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,quality:0})); });
     page.on('pageerror', e => errors.push(e.message));
     await page.goto('http://localhost:' + server.address().port + '/index.html?qa', {timeout:120000});
     await page.waitForFunction(() => window.__fix111 && !document.getElementById('boot110'), null, {timeout:120000});
     const G = code => page.evaluate(s => __fix111.ev(s), code);
     const choose = async id => {
+      // D-pad to the control, then A. The exact label of that button (or of "more") is the pattern.
+      const padTo = sel => page.evaluate(async sel => { const el=document.querySelector(sel); const t=(el.getAttribute('aria-label')||el.textContent).replace(/\s+/g,' ').trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); return window.__padChoose('^'+t+'$'); }, sel);
       const b=page.locator('[data-choice69="'+id+'"]');
       for(let i=0;i<5&&await b.count()&&!await b.isVisible();i++){
-        const more=page.locator('#scene69 [data-more78]');if(!await more.isVisible())break;await more.click({force:true});
+        const more=page.locator('#scene69 [data-more78]');if(!await more.isVisible())break;assert.equal(await padTo('#scene69 [data-more78]'),true,'controller could not reach more');await page.waitForTimeout(150);
       }
-      await b.waitFor({state:'visible'});await b.click({force:true});
+      await b.waitFor({state:'visible'});assert.equal(await padTo('[data-choice69="'+id+'"]'),true,'controller could not reach choice '+id);
     };
     // Start through the real menu; subsequent fixture placement avoids walking the entire island in a regression test.
-    await page.evaluate(mode => [...document.querySelectorAll('#screen button')].find(b => b.textContent.includes(mode)).click(),mode);
+    assert.equal(await pad.choose(page, pad.escape(mode), '#screen'), true, 'controller could not start '+mode);
     await page.waitForFunction(() => __fix111.ev('running && HH.two1125.find().length === 2'), null, {timeout:120000});
     await G(`(() => { if (typeof CINE84 !== 'undefined') CINE84.on = false; endStoryScene69(false); closePanel(); paused = false; inMenu = false; })()`);
     const setup = await G(`(() => { const a=HH.two1125.find(); for(let i=0;i<a.length;i++){const e=a[i];e.x=P.x+1+i;e.y=P.y;e.z=P.z;e.hidden=false;e.v.sleeping=false;e.v.foe=null;addFriend(e,20);} P.hp=100; COMBAT66.active=false; return a.map(e=>({name:e.v.name,held:HH.two1125.isHeld(e)})); })()`);
@@ -84,7 +88,7 @@ const server = http.createServer((req, res) => {
     assert.equal(music.scene,'sistersTavi'); assert(music.enabled); assert.equal(music.recorded.track,'two-voices-sistersTavi'); assert(music.recorded.decodedBytes>0 && music.recorded.decodedBytes<50000000);
     await choose('later');
     await G(`storyJournal69()`); assert.equal(await page.locator('[data-sisters-story]').count(),1);
-    await page.locator('[data-sisters-story]').click(); assert.match(await page.locator('#screen').innerText(), /3\/3|3 \/ 3/);
+    assert.equal(await page.evaluate(async()=>{const el=document.querySelector('[data-sisters-story]');const t=(el.getAttribute('aria-label')||el.textContent).replace(/\s+/g,' ').trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return window.__padChoose('^'+t+'$');}),true); assert.match(await page.locator('#screen').innerText(), /3\/3|3 \/ 3/);
     await G('closePanel()');
     const saved = await G('JSON.stringify(extSave().campaign70.two1125.story)');
     await G(`(() => { const d=JSON.parse(JSON.stringify(extSave())); CAMP70.two1125.story=null; extLoad(d); })()`);

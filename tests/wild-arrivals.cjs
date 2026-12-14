@@ -22,16 +22,8 @@ module.exports = (async () => {
   if (process.env.LSONCE) await ctx.addInitScript(o => { if (sessionStorage.getItem('__lsonce')) return; sessionStorage.setItem('__lsonce', '1'); for (const [k, v] of Object.entries(JSON.parse(o))) localStorage.setItem(k, v); }, process.env.LSONCE);   /* LSONCE: the same, on the first load only (survives the game's own reloads) */
   if (process.env.SEED) await ctx.addInitScript(s => { window.__seed = +s; }, process.env.SEED);   /* a fixed island, for repeatable checks */
   /* PAD=1: a virtual standard gamepad the game reads like a real one; tests press it with window.__padPress(button, ms) */
-  if (process.env.PAD) await ctx.addInitScript(() => {
-    const B = Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 }));
-    const pad = window.__pad = { id: 'Xbox Wireless Controller (STANDARD GAMEPAD Vendor: 045e Product: 0b13)', index: 0, connected: true, mapping: 'standard', timestamp: 1, axes: [0, 0, 0, 0], buttons: B, vibrationActuator: null };
-    navigator.getGamepads = () => [pad, null, null, null];
-    window.__padDown = (i, on) => { B[i].pressed = B[i].touched = !!on; B[i].value = on ? 1 : 0; pad.timestamp++; };
-    /* a press lasts at least ms and at least 3 drawn frames (the test GPU is slow), then waits 3 frames released */
-    const frames = n => new Promise(r => { const f = () => (--n <= 0 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
-    window.__padPress = async (i, ms) => { window.__padDown(i, true); await Promise.all([frames(3), new Promise(r => setTimeout(r, ms || 160))]); window.__padDown(i, false); await frames(3); };
-    window.__padAxis = (a, v) => { pad.axes[a] = v; pad.timestamp++; };
-  });
+  /* the game is played on a virtual Xbox controller (PAD=0 for mouse and keyboard) */
+  if (process.env.PAD !== '0') await require('./xbox-pad.cjs').install(ctx);
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
@@ -40,16 +32,18 @@ module.exports = (async () => {
   if (process.env.BARE) { await page.waitForTimeout(3000); return { page, browser, server, errors }; }   /* BARE: stop at the title menu, touching nothing */
   const pick = m => [...document.querySelectorAll('#screen button')].find(b => b.textContent.replace(/\s+/g, ' ').includes(m));
   for (let i = 0; i < 60; i++) { if (await page.evaluate(`!!(${pick})(${JSON.stringify(MODE)})`)) break; await page.waitForTimeout(250); }
-  await page.evaluate(`setTimeout(() => (${pick})(${JSON.stringify(MODE)}).click(), 50)`);
-  for (let i = 0; i < 12; i++) { await page.waitForTimeout(800); const c = await page.evaluate(() => { const b = document.querySelector('#hr3start #hr3opts button, #cu3go'); if (b) b.click(); return !!b; }).catch(() => true); if (!c && i > 2) break; }
+  const escape = m => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (process.env.PAD !== '0') await require('./xbox-pad.cjs').choose(page, escape(MODE), '#screen');
+  else await page.evaluate(`setTimeout(() => (${pick})(${JSON.stringify(MODE)}).click(), 50)`);
+  for (let i = 0; i < 12; i++) { await page.waitForTimeout(800); const c = await page.evaluate(async () => { const b = document.querySelector('#hr3start #hr3opts button, #cu3go'); if (!b) return false; const t = (b.getAttribute('aria-label') || b.textContent).replace(/\s+/g, ' ').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t)) b.click(); return true; }).catch(() => true); if (!c && i > 2) break; }
   await page.waitForTimeout(15000);
   /* story panels pause the world: press on through them */
-  for (let i = 0; i < 20; i++) { const n = await page.evaluate(() => { const s = document.getElementById('screen'); if (!s || s.classList.contains('hidden')) return 0; const b = [...s.querySelectorAll('button')].find(b => /^(Go on|Continue|Begin|Close|OK|Carry on|Later)/i.test(b.textContent.trim())); if (b) { b.click(); return 1; } return 2; }).catch(() => 0); if (n !== 1) break; await page.waitForTimeout(900); }
-  for (let i = 0; i < 120; i++) { const r = await page.evaluate(() => { const b = document.querySelector('#hr3madeOk') || [...document.querySelectorAll('button, .btn, [role=button]')].find(b => /^(Go on|Continue|Begin|Close|OK|Carry on|Later|Skip)/i.test(b.textContent.trim()) && b.getClientRects().length), open = !!b; if (b) { b.click(); b.dispatchEvent(new MouseEvent('pointerup', { bubbles: true })); } const st = window.__wild111?.state(); return { open, run: st && st.running && !st.inMenu && !st.talk }; }).catch(() => ({})); if (r.run && !r.open) break; await page.waitForTimeout(1000); }
+  for (let i = 0; i < 20; i++) { const n = await page.evaluate(async () => { const s = document.getElementById('screen'); if (!s || s.classList.contains('hidden')) return 0; const b = [...s.querySelectorAll('button')].find(b => /^(Go on|Continue|Begin|Close|OK|Carry on|Later)/i.test(b.textContent.trim())); if (b) { if (!window.__padChoose || !await window.__padChoose('^(Go on|Continue|Begin|Close|OK|Carry on|Later)', '#screen')) b.click(); return 1; } return 2; }).catch(() => 0); if (n !== 1) break; await page.waitForTimeout(900); }
+  for (let i = 0; i < 120; i++) { const r = await page.evaluate(async () => { const b = document.querySelector('#hr3madeOk') || [...document.querySelectorAll('button, .btn, [role=button]')].find(b => /^(Go on|Continue|Begin|Close|OK|Carry on|Later|Skip)/i.test(b.textContent.trim()) && b.getClientRects().length), open = !!b; if (b && !(window.__padChoose && await window.__padChoose(b.id === 'hr3madeOk' ? '.' : '^(Go on|Continue|Begin|Close|OK|Carry on|Later|Skip)'))) { b.click(); b.dispatchEvent(new MouseEvent('pointerup', { bubbles: true })); } const st = window.__wild111?.state(); return { open, run: st && st.running && !st.inMenu && !st.talk }; }).catch(() => ({})); if (r.run && !r.open) break; await page.waitForTimeout(1000); }
   console.log('buttons', await page.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.getClientRects().length).map(b => (b.id || '') + ':' + b.textContent.trim().slice(0, 20)).join(' | ')));
   console.log('screen', await page.evaluate(() => { const s = document.getElementById('screen'); return s && !s.classList.contains('hidden') ? s.innerText.slice(0, 160) : 'clear'; }));
-  await page.mouse.click(640, 360).catch(() => {});
-  if (process.env.START_ONLY) { await page.waitForTimeout(4000); await page.evaluate(() => { document.querySelector('#hr3madeOk')?.click(); for (const b of document.querySelectorAll('button')) if (b.textContent.trim() === 'Resume' && b.getClientRects().length) b.click(); }).catch(() => {}); await page.waitForTimeout(800); return { page, browser, server, errors }; }
+  if (process.env.PAD === '0') await page.mouse.click(640, 360).catch(() => {});
+  if (process.env.START_ONLY) { await page.waitForTimeout(4000); await page.evaluate(async () => { const pad = window.__padChoose; if (document.querySelector('#hr3madeOk') && !(pad && await pad('.', '#hr3made, #hr3madeOk'))) document.querySelector('#hr3madeOk')?.click(); for (const b of document.querySelectorAll('button')) if (b.textContent.trim() === 'Resume' && b.getClientRects().length) { if (!(pad && await pad('^Resume$'))) b.click(); break; } }).catch(() => {}); await page.waitForTimeout(800); return { page, browser, server, errors }; }
   const out = await page.evaluate(async () => {
     const W = window.__wild111; if (!W) return { fail: 'no __wild111 hook' };
     const files = ['cat-meow', 'cat-growl', 'rat-nibble', 'rodent-squeak', 'rabbit-thump', 'goat-bleat', 'goat-kid', 'cattle-low', 'pig-grunt'];
@@ -60,7 +54,7 @@ module.exports = (async () => {
   console.log('era', out.era, 'decoded', JSON.stringify(out.decoded));
   /* place the animals with the game's own test hook, a few metres in front of the camera */
   const place = async (type, fwd, side) => page.evaluate(([type, fwd, side]) => { try { return !!window.__wild111.place(type, fwd, side); } catch (e) { return e.message; } }, [type, fwd, side]);
-  await page.waitForTimeout(4000); await page.evaluate(() => { document.querySelector('#hr3madeOk')?.click(); for (const b of document.querySelectorAll('button')) if (b.textContent.trim() === 'Resume' && b.getClientRects().length) b.click(); }).catch(() => {}); await page.waitForTimeout(800); console.log('paused?', JSON.stringify(await page.evaluate(() => window.__wild111.state()).then(s => [s.running, s.inMenu])));
+  await page.waitForTimeout(4000); await page.evaluate(async () => { const pad = window.__padChoose; if (document.querySelector('#hr3madeOk') && !(pad && await pad('.', '#hr3made, #hr3madeOk'))) document.querySelector('#hr3madeOk')?.click(); for (const b of document.querySelectorAll('button')) if (b.textContent.trim() === 'Resume' && b.getClientRects().length) { if (!(pad && await pad('^Resume$'))) b.click(); break; } }).catch(() => {}); await page.waitForTimeout(800); console.log('paused?', JSON.stringify(await page.evaluate(() => window.__wild111.state()).then(s => [s.running, s.inMenu])));
   const res = {};
   if (process.env.POSE) await page.evaluate(() => window.__wild111.crouch(true));
   const LAYOUT = process.env.POSE ? [['lizard72', 2.6, .9], ['cat111', 3.4, -.2], ['shiprat111', 2.2, -1.0], ['rat72', 2.3, 1.9], ['rabbit', 3.0, 2.6]] : null;

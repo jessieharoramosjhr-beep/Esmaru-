@@ -4,7 +4,7 @@
 const path = require('path');
 process.env.START_ONLY = '1';
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
-  const shots = process.env.SHOTS, skip = () => page.evaluate(() => { for (const b of document.querySelectorAll('button')) if (/Skip the tour|^Resume$/.test(b.textContent.trim()) && b.getClientRects().length) b.click(); }).catch(() => {});
+  const shots = process.env.SHOTS, skip = () => page.evaluate(async () => { /* on the controller: D-pad to the button, then A */ for (const b of document.querySelectorAll('button')) if (/Skip the tour|^Resume$/.test(b.textContent.trim()) && b.getClientRects().length) { const t = b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t + '$')) b.click(); break; } }).catch(() => {});
   await skip(); await page.waitForTimeout(600); await skip();
   const ev = (f, ...a) => page.evaluate(f, a).catch(e => 'ERR ' + e.message);
   console.log('clear', JSON.stringify(await ev(() => window.__strays111.clear())));

@@ -10,7 +10,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const T = src => page.evaluate(s => { try { return window.__tc112.ev(s); } catch (e) { return 'ERR ' + e.message; } }, src);
   const st = () => page.evaluate(() => window.__tc112.state());
   const shot = async n => { if (shots) await page.screenshot({ path: path.join(shots, 'cave-' + n + '.png'), timeout: 90000 }).catch(() => console.log('(shot timed out)')); };
-  const skip = () => page.evaluate(() => { for (const b of document.querySelectorAll('button')) if (/Skip the tour|^Skip$|^Resume$|^Go on$|^Close$|^Got it$|^Next$/.test(b.textContent.trim()) && b.getClientRects().length) b.click(); }).catch(() => {});
+  const skip = () => page.evaluate(async () => { /* on the controller: D-pad to the button, then A */ for (const b of document.querySelectorAll('button')) if (/Skip the tour|^Skip$|^Resume$|^Go on$|^Close$|^Got it$|^Next$/.test(b.textContent.trim()) && b.getClientRects().length) { const t = b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t + '$')) b.click(); break; } }).catch(() => {});
   /* the game's own tour panels can open mid-walk and pause play: close them and carry on */
   const unblock = async s => { if (s && s.menu) { await skip(); await page.evaluate(() => window.__padPress && window.__padPress(1, 120)).catch(() => {}); await page.waitForTimeout(500); } };
   for (let i = 0; i < 4; i++) { await skip(); await page.waitForTimeout(800); }

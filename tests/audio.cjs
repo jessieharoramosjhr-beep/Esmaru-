@@ -3,6 +3,7 @@
 'use strict';
 const assert = require('assert/strict'), fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('playwright');
+const pad = require('./xbox-pad.cjs');
 const root = path.resolve(__dirname, '../game');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'audio/sfx/MANIFEST.json')));
 const server = http.createServer((req, res) => {
@@ -123,12 +124,14 @@ const server = http.createServer((req, res) => {
     assert.deepEqual(errors,[]); console.log('PASS paused/title menu selection, hover cue, click deduplication, mute and species/state routing');
     // A separate deterministic 256-cell world avoids title-demo state and keeps the action fixture reproducible.
     // New games are sized by hh_new_ws/hh_new_wy (1.13); set them too, or New Creative resizes, reloads, and this script resets the size in a loop.
-    const livePage=await browser.newPage({serviceWorkers:'block'}); livePage.on('pageerror',e=>errors.push(e.message));
+    const livePage=await browser.newPage({serviceWorkers:'block'}); livePage.on('pageerror',e=>errors.push(e.message)); await pad.install(livePage.context());
     await livePage.addInitScript(()=>{localStorage.setItem('hh_ws','256');localStorage.setItem('hh_new_ws','256');localStorage.setItem('hh_wy','48');localStorage.setItem('hh_new_wy','48');localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,quality:0}));window.__seed=12345;});
     await livePage.goto(base + '/index.html?qa', {timeout:120000});
     await livePage.waitForFunction(() => window.AudioQA112 && document.querySelector('#screen [data-a="new-creative"]'), null, {timeout:120000});
     // The animated menu's hover description changes its layout; activate the actual button without coordinate timing.
-    await livePage.evaluate(()=>document.querySelector('#screen [data-a="new-creative"]').click());
+    // Start the Creative game on the controller: D-pad to the button, then A.
+    const creative = await livePage.evaluate(()=>{const b=document.querySelector('#screen [data-a="new-creative"]');return (b.getAttribute('aria-label')||b.textContent).replace(/\s+/g,' ').trim();});
+    assert.equal(await pad.choose(livePage, '^'+pad.escape(creative), '#screen'), true, 'controller could not start the Creative game');
     await livePage.waitForFunction(()=>window.AudioQA112 && AudioQA112.state().running && !AudioQA112.state().paused && !AudioQA112.state().inMenu, null, {timeout:120000});
     await livePage.waitForTimeout(1500);
     const live = await livePage.evaluate(async () => {

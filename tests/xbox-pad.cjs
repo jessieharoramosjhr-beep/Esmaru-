@@ -1,0 +1,49 @@
+/* A virtual Xbox controller for the browser tests, so they play the game the way a controller player does.
+   The game reads it through the standard Gamepad API (navigator.getGamepads), exactly as it reads a real pad.
+
+     const pad = require('./xbox-pad.cjs');
+     await pad.install(context);                  // before the page loads
+     await pad.choose(page, 'First Light');       // D-pad to the button whose label matches, then A
+     await pad.press(page, pad.B);                // any button, held for a few drawn frames
+
+   A button the controller cannot reach is logged with console.error, so tests that fail on page errors fail. */
+'use strict';
+const A = 0, B = 1, X = 2, Y = 3, LB = 4, RB = 5, VIEW = 8, MENU = 9, UP = 12, DOWN = 13, LEFT = 14, RIGHT = 15;
+
+function install(context) {
+  return context.addInitScript(() => {
+    const buttons = Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 }));
+    const pad = window.__pad = { id: 'Xbox Wireless Controller (STANDARD GAMEPAD Vendor: 045e Product: 0b13)', index: 0, connected: true,
+      mapping: 'standard', timestamp: 1, axes: [0, 0, 0, 0], buttons, vibrationActuator: null };
+    Object.defineProperty(navigator, 'getGamepads', { configurable: true, value: () => [pad, null, null, null] });
+    window.__padDown = (i, on) => { buttons[i].pressed = buttons[i].touched = !!on; buttons[i].value = on ? 1 : 0; pad.timestamp++; };
+    /* a press lasts at least ms and at least 3 drawn frames (the test GPU is slow), then waits 3 frames released */
+    const frames = n => new Promise(r => { const f = () => (--n <= 0 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+    window.__padPress = async (i, ms) => { window.__padDown(i, true); await Promise.all([frames(3), new Promise(r => setTimeout(r, ms || 160))]); window.__padDown(i, false); await frames(3); };
+    window.__padAxis = (a, v) => { pad.axes[a] = v; pad.timestamp++; };
+    /* Move the controller focus with the D-pad until the focused control's label matches, then press A.
+       Tries down, then right, up and left, so lists, rows and grids all work. */
+    window.__padChoose = async (pattern, scope) => {
+      const re = new RegExp(pattern, 'i'), label = el => (el && (el.getAttribute('aria-label') || el.textContent) || '').replace(/\s+/g, ' ').trim();
+      const sel = ['button', '[role=button]', '.btn'].map(s => (scope ? scope + ' ' : '') + s).join(', ');
+      const want = () => [...document.querySelectorAll(sel)].some(b => b.getClientRects().length && re.test(label(b)));
+      if (!want()) return false;
+      for (const dir of [13, 15, 12, 14]) for (let i = 0; i < 40; i++) {
+        const f = document.querySelector('.padfocus');
+        if (f && re.test(label(f))) { await window.__padPress(0); return true; }
+        await window.__padPress(dir, 90);
+      }
+      console.error('Controller could not reach a button matching /' + pattern + '/ (focus: ' + label(document.querySelector('.padfocus')).slice(0, 40) + ')');
+      return false;
+    };
+  });
+}
+const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/* pattern is a regular expression source; pass escape(label) for an exact piece of text */
+/* Pressing A can start a game that reloads the page (a new world is resized), which ends the evaluation: that press worked. */
+const navigated = e => /Execution context was destroyed|Target closed|navigation/i.test(String(e && e.message || e));
+const choose = (page, pattern, scope) => page.evaluate(([p, s]) => window.__padChoose(p, s), [pattern, scope || '']).catch(e => { if (navigated(e)) return true; throw e; });
+const press = (page, button, ms) => page.evaluate(([b, m]) => window.__padPress(b, m), [button, ms || 160]);
+const axis = (page, index, value) => page.evaluate(([i, v]) => window.__padAxis(i, v), [index, value]);
+
+module.exports = { install, choose, press, axis, escape, A, B, X, Y, LB, RB, VIEW, MENU, UP, DOWN, LEFT, RIGHT };

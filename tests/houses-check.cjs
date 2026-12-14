@@ -7,7 +7,7 @@ if (!process.argv[2]) process.argv[2] = 'Empty Sandbox';
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
   const shots = process.env.SHOTS, fails = [];
   const G = src => page.evaluate(s => { try { return window.__fix111.ev(s); } catch (e) { return 'ERR ' + e.message; } }, src);
-  const skip = () => page.evaluate(() => { for (const b of document.querySelectorAll('button')) if (/Skip the tour|^Resume$|^Go on$|^Close$/.test(b.textContent.trim()) && b.getClientRects().length) b.click(); }).catch(() => {});
+  const skip = () => page.evaluate(async () => { /* on the controller: D-pad to the button, then A */ for (const b of document.querySelectorAll('button')) if (/Skip the tour|^Resume$|^Go on$|^Close$/.test(b.textContent.trim()) && b.getClientRects().length) { const t = b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t + '$')) b.click(); break; } }).catch(() => {});
   await skip(); await page.waitForTimeout(800); await skip();
   const plans = (process.env.PLANS || 'rustic2,flats3,cabin,croft4,estate4,rustic4').split(',');
   for (const id of plans) {
