@@ -80,6 +80,8 @@ function l116Patch(vs, fs) {
   if (typeof vs !== 'string' || typeof fs !== 'string') return null;
   if (fs.indexOf('vec3 post(vec3') < 0 || fs.indexOf('nolight116') >= 0 || !/gl_Position\s*=\s*uVP\*/.test(vs)) return null;
   const pm = /precision\s+\w+\s+float\s*;/.exec(fs), mm = /void\s+main\s*\(\s*\)\s*\{/.exec(fs); if (!pm || !mm || mm.index < pm.index) return null;
+  // Custom effects with their own lighting lack the sky uniform required by the shared pass.
+  if (!/uniform\s+(?:(?:lowp|mediump|highp)\s+)?vec3\s+[^;]*\buSkyCol\b/.test(fs.slice(0, mm.index))) return null;
   /* vertex: world position from the clip position (one inverse view-projection per frame), so no world-position name is assumed */
   let v = 'uniform mat4 uL116IVP;uniform float uL116VOn;varying vec3 vL116W;\n' + vs;
   v = v.replace(/clamp\(uSun\.w,0\.,1\.\)/g, 'clamp(uSun.w,0.,1.)*(1.-uL116VOn)');

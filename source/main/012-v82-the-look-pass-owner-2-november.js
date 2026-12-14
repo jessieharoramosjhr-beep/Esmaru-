@@ -151,7 +151,7 @@ float sk=max(dot(n,length(uSun.xyz)>.1?uSun.xyz:normalize(vec3(.5,.7,.35))),0.);
 float crown=smoothstep(.16,.92,u);
 float exposure=crown*(.52+.48*sk);
 vC*=mix(vec3(1.),mix(vec3(.87,.91,.95),vec3(1.11,1.065,1.),exposure),
-        grn*step(.5,kind)*clamp(uSun.w,0.,1.));
+        grn*step(.5,kind)*smoothstep(0.,.85,uSun.w));
 vSun=iB.w;vBl=iC.w;vShU=wp.xz*uShW;vec3 sd=length(uSun.xyz)>.1?normalize(uSun.xyz):normalize(vec3(.45,.75,.35));vLf=vGr*pow(max(dot(normalize(uCam-wp),sd),0.),1.15);gl_Position=uVP*vec4(wp,1.);}`,
 `precision mediump float;uniform vec3 uSkyCol,uPal9,uIsl11;uniform float uSkyLevel,uAmb,uShK;uniform sampler2D uShM;uniform vec4 uLifeC,uLifeD;varying vec3 vC;varying float vS,vD,vSun,vBl;varying vec2 vShU;varying vec3 vMp,vOn;varying vec2 vAt;varying float vLf,vHt,vGr;${FOGF}
 void main(){float shv=uShK>0.?texture2D(uShM,vShU).r*uShK:0.;vec3 lit=(max(uSkyCol*uSkyLevel*vSun*(1.-shv),vec3(.80,.88,1.)*uAmb*(1.-shv*.35))+vec3(1.,.74,.44)*vBl)*vS;float qv=clamp(uLifeC.z,0.,2.);float kind=uLifeC.y;float age=clamp(uLifeC.w,0.,1.);float grn=clamp(vGr,0.,1.);float leaf=clamp(vLf,0.,1.);vec3 col=vC*lit;float lv=fract(sin(dot(floor(vMp*5.3),vec3(12.9898,78.233,37.719))+vAt.x*.37+vAt.y*.11)*43758.5453);col*=mix(1.,.8+.38*lv,grn);col=mix(col,col*vec3(1.1,1.04,.78),grn*smoothstep(.6,1.,lv)*.45);col=mix(col,col*vec3(.86,1.,1.06),grn*smoothstep(.35,0.,lv)*.35);float rr=length(vMp.xz);float inw=rr>.05?-dot(normalize(vOn.xz+vec2(.0001)),vMp.xz/rr):0.;col*=1.-grn*smoothstep(-.1,.8,inw)*.28;
