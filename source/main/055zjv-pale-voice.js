@@ -52,7 +52,7 @@ const PALE_VOICE = (() => {
       src.buffer = buf; g.gain.value = l.gain; src.connect(g); g.connect(master); src.start();
       src.onended = () => { src.disconnect(); g.disconnect(); };
       l.dur = buf.duration; busyUntil = t + buf.duration + .9; api.last.played = true;
-    } else load();
+    } else { api.last.silent = !AC ? 'no audio context' : !master ? 'no master' : !buf ? 'not decoded yet' : S.volume <= 0 ? 'volume 0' : 'page hidden'; load(); }
     try { toast('paleVoice', sub, Math.round(((l.dur || 1.8) + 1.6) * 1000)); } catch (_) {}
     return true;
   }

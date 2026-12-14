@@ -36,6 +36,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const lines = await G(`JSON.stringify(Object.fromEntries(Object.entries(PALE_VOICE.FOR)))`);
     check(lines === JSON.stringify({ notice: 'notice', smile: 'smile', backstep: 'retreat', advance: 'warn', escape: 'escape' }), 'beat → line table ' + lines);
 
+    const clear = async () => { for (let k = 0; k < 8; k++) { const st = await G(`JSON.stringify({ running, inMenu, paused })`); if (!/true,"inMenu":false,"paused":false/.test(st)) {
+        const ok = await page.evaluate(() => window.__padChoose('^(Go on|Continue|Begin|Close|OK|Carry on|Later|Skip|Resume)')); if (!ok) await page.evaluate(() => window.__padPress(9)); await page.waitForTimeout(700); } else return st; } return G(`JSON.stringify({ running, inMenu, paused })`); };
+    console.log('state before speaking', await clear());
     /* 3. lines through the real player: spoken with subtitle, never on top of each other, rested */
     const said = JSON.parse(await page.evaluate(async () => { const ev = window.__fix111.ev, out = [];
       ev('PALE_VOICE.reset()');
@@ -51,26 +54,26 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     check(said[3][1] === true, 'a different line plays once he has finished');
     check(await G(`PALE_VOICE.history.filter(h => h.played).length >= 2`), 'recordings actually played (not subtitle only)');
 
-    /* 4. in the world: a Pale One at night, faced on the controller, then he runs from it on the left stick */
-    const night = await G(`(() => { PALE_VOICE.reset(); let best = tod, low = 9; for (let k = 0; k < 100; k++) { tod = k / 100; const d = skyDay(); if (d < low) { low = d; best = tod; } }
-      tod = best; timeFrozen = true; return JSON.stringify({ tod: best, sky: +skyDay().toFixed(2), lit: litAt(P.x, P.y + 1, P.z) }); })()`);
-    console.log('night', night);
-    const placed = await G(`(() => { try {
-        let spot = null; for (let r = 6; r < 80 && !spot; r += 4) for (let a = 0; a < 6.28; a += .5) { const x = P.x + Math.cos(a) * r, z = P.z + Math.sin(a) * r, y = surfaceY(x, z);
-          if (y > SEA && !litAt(x, y + 1, z) && !litAt(x - Math.sin(P.yaw) * 6, y + 1, z - Math.cos(P.yaw) * 6)) { spot = [x, y, z]; break; } }
-        if (spot) { P.x = spot[0]; P.z = spot[2]; P.y = spot[1] + .05; P.vx = P.vy = P.vz = 0; }
-        const a = P.yaw, x = P.x - Math.sin(a) * 6, z = P.z - Math.cos(a) * 6, y = surfaceY(x, z);
-        const e = spawnMob('husk', x, y + .05, z); e.hostile = true; e.state = 'hunt'; e.sm = 'attack'; e.prov = 1; window.__testPale = e;
-        return JSON.stringify({ ok: true, spot: !!spot, lit: litAt(P.x, P.y + 1, P.z), sky: +skyDay().toFixed(2), d: Math.hypot(e.x - P.x, e.z - P.z).toFixed(1), day: typeof day === 'number' ? day.toFixed(2) : null }); } catch (err) { return JSON.stringify({ ok: false, err: err.message }); } })()`);
+    /* 4. the game's own Pale One brain (hh31PaleFight, wrapped by the encounter) with a real Pale One in the dark:
+       it performs, then he runs clear on the left stick. Day and light are passed as night/unlit; the story clock resets tod. */
+    console.log('state before world', await clear());
+    const placed = await G(`(() => { PALE_VOICE.reset(); const a = P.yaw, x = P.x - Math.sin(a) * 6, z = P.z - Math.cos(a) * 6, y = surfaceY(x, z);
+      const e = spawnMob('husk', x, y + .05, z); e.hostile = true; e.state = 'hunt'; e.sm = 'attack'; e.prov = 1; window.__testPale = e;
+      const S0 = PALE_CAPTURE.on; return JSON.stringify({ capture: S0, d: +Math.hypot(e.x - P.x, e.z - P.z).toFixed(1) }); })()`);
     console.log('pale placed', placed);
-    for (let i = 0; i < 24; i++) { await page.waitForTimeout(500);
-      if (i % 4 === 0) console.log('  t+' + i / 2 + 's', await G(`JSON.stringify({ d: window.__testPale && +Math.hypot(__testPale.x - P.x, __testPale.z - P.z).toFixed(1), said: PALE_VOICE.history.map(h => h.key) })`)); }
-    await page.evaluate(() => window.__padAxis(1, 1));          /* back away / run from it on the left stick */
-    for (let i = 0; i < 16; i++) { await page.waitForTimeout(500); }
+    const brain = async (secs, away) => { let r; for (let q = 0; q < secs; q++) { r = await G(`(() => { const e = __testPale, out = []; for (let k = 0; k < 20; k++) {
+        if (${away}) { const d0 = Math.hypot(P.x - e.x, P.z - e.z) || 1; P.x += (P.x - e.x) / d0 * .4; P.z += (P.z - e.z) / d0 * .4; }
+        const dx = P.x - e.x, dz = P.z - e.z, d = Math.hypot(dx, dz); const r = hh31PaleFight(e, d, dx, dz, .05, false, 0);
+        e.x += (e.vx || 0) * .05; e.z += (e.vz || 0) * .05; if (k % 20 === 0) out.push(+d.toFixed(1)); }
+      return JSON.stringify({ d: out, said: PALE_VOICE.history.map(h => h.key + (h.played ? '' : '(' + (h.silent || 'silent') + ')')), refused: PALE_VOICE.refused }); })()`); await page.waitForTimeout(1000); } return r; };
+    console.log('  meets it', await brain(9, false));
+    await page.evaluate(() => window.__padAxis(1, 1));
+    console.log('  runs clear', await brain(3, true));
     await page.evaluate(() => window.__padAxis(1, 0));
     const world = JSON.parse(await G(`JSON.stringify(PALE_VOICE.history.map(h => [h.key, h.why, !!h.played]))`));
     console.log('world lines', JSON.stringify(world));
-    if (!world.length) console.log('NOTE the spawned Pale One did not perform an encounter here (lighting, path or AI state); beats above are the real step');
+    check(world.some(w => w[0] === 'notice'), 'meeting a real Pale One: "¿Quién anda ahí?"');
+    check(world.length >= 2 && world.every(w => w[2]), 'every world line played its recording (' + world.map(w => w[0]).join(', ') + ')');
     check(errors.length === 0, 'no page errors ' + errors.slice(0, 3).join(' | '));
   } catch (err) { fails.push(err.stack || String(err)); console.log('FAIL', err.stack || err); }
   console.log(fails.length ? 'FAILED ' + fails.length : 'ALL PASS');
