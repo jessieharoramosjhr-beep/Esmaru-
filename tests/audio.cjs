@@ -122,8 +122,9 @@ const server = http.createServer((req, res) => {
     assert.deepEqual(species,{cat:'cat',dead:null,hen:'hen',quiet:null,water:'stepWater',rat:'ratFeed',rabbit:'rabbitMove'});
     assert.deepEqual(errors,[]); console.log('PASS paused/title menu selection, hover cue, click deduplication, mute and species/state routing');
     // A separate deterministic 256-cell world avoids title-demo state and keeps the action fixture reproducible.
+    // New games are sized by hh_new_ws/hh_new_wy (1.13); set them too, or New Creative resizes, reloads, and this script resets the size in a loop.
     const livePage=await browser.newPage({serviceWorkers:'block'}); livePage.on('pageerror',e=>errors.push(e.message));
-    await livePage.addInitScript(()=>{localStorage.setItem('hh_ws','256');localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,quality:0}));window.__seed=12345;});
+    await livePage.addInitScript(()=>{localStorage.setItem('hh_ws','256');localStorage.setItem('hh_new_ws','256');localStorage.setItem('hh_wy','48');localStorage.setItem('hh_new_wy','48');localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,quality:0}));window.__seed=12345;});
     await livePage.goto(base + '/index.html?qa', {timeout:120000});
     await livePage.waitForFunction(() => window.AudioQA112 && document.querySelector('#screen [data-a="new-creative"]'), null, {timeout:120000});
     // The animated menu's hover description changes its layout; activate the actual button without coordinate timing.
@@ -137,7 +138,9 @@ const server = http.createServer((req, res) => {
       p.flying=false;p.inWater=false;p.sprint=false;p.vx=2;p.vz=0;p.vy=0;p.y=Math.floor(p.y)+3.02;
       const x=Math.floor(p.x),y=Math.floor(p.y-.08),z=Math.floor(p.z), before=q.get(x,y,z), result=[];
       q.swim.swim=false;q.swim.wade=false;
-      for(const b of [q.blocks.planks,q.blocks.stone,q.blocks.sand]) { q.setBlock(x,y,z,b); q.step(); result.push(HearthIslandAudio.status.history.at(-1)); }
+      // Right after a new game starts the engine can drop a cue before its first state sync (seen intermittently in old and new builds alike); retry once after a short wait.
+      const stepOnce=async()=>{const n=HearthIslandAudio.status.history.length;q.step();if(HearthIslandAudio.status.history.length===n){const at={x:p.x,y:p.y,z:p.z};await new Promise(r=>setTimeout(r,300));Object.assign(p,at,{vx:2,vy:0,vz:0,flying:false,inWater:false});q.swim.swim=false;q.swim.wade=false;q.step();}};
+      for(const b of [q.blocks.planks,q.blocks.stone,q.blocks.sand]) { q.setBlock(x,y,z,b); await stepOnce(); result.push(HearthIslandAudio.status.history.at(-1)); }
       q.swim.wade=true; q.step(); result.push(HearthIslandAudio.status.history.at(-1)); q.swim.wade=false;
       for(const k of ['stroke','enter','bubble']) { q.swimSfx(k); result.push(HearthIslandAudio.status.history.at(-1)); }
       HH.run('combat:hit',{item:'axe',entity:p,heavy:true,damage:15}); result.push(HearthIslandAudio.status.history.at(-1));

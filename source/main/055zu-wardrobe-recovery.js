@@ -15,7 +15,10 @@ const BORROWED_WEAR=(()=>{
    const base=eff||d.out[ok]||d.out.everyday;if(!base)return bare;const styles={tunic:{top:'tunic',topC:0},cloak:{top:'tunic',topC:5,cloak:true},gambeson:{top:'tunic',topC:0},doublet:{top:'cotehardie',topC:4},noble:{top:'surcoat',topC:10}};return {...base,...styles[law.outfit],bottom:base.bottom==='loin'?'trousers':base.bottom,shoes:base.shoes==='bare'?'shoes':base.shoes};}
   return state().stripped[d.uid]?bare:eff||d.out[ok]||d.out.everyday;
  }
- const draw=drawHumanMesh;drawHumanMesh=function(d,age,ok,eff){if(d?.out){const out=profile(d,ok,eff),key=d.uid+':'+d._v+':'+ok+':'+JSON.stringify(out);let clone=cache.get(key);if(!clone){clone={...d,borrowedBare1:!!state().stripped[d.uid],out:{...d.out,[ok]:out}};cache.set(key,clone);if(cache.size>128)cache.delete(cache.keys().next().value);}const args=[...arguments];args[0]=clone;args[3]=out;return draw.apply(this,args);}return draw.apply(this,arguments);};
+ /* Only substitute a copy when the clothing really differs (the player's wardrobe, or someone whose clothes were taken).
+    Everyone else keeps their own DNA object: other wrappers recognise people by identity (CHARLAB.people[i].dn===dn in the
+    Pale capture and the bath preview), and a copy made them stop matching. */
+ const draw=drawHumanMesh;drawHumanMesh=function(d,age,ok,eff){if(d?.out&&(state().stripped[d.uid]||d.uid===playerDNA().uid&&!CHARLAB.on)){const out=profile(d,ok,eff),key=d.uid+':'+d._v+':'+ok+':'+JSON.stringify(out);let clone=cache.get(key);if(!clone){clone={...d,borrowedBare1:!!state().stripped[d.uid],out:{...d.out,[ok]:out}};cache.set(key,clone);if(cache.size>128)cache.delete(cache.keys().next().value);}const args=[...arguments];args[0]=clone;args[3]=out;return draw.apply(this,args);}return draw.apply(this,arguments);};
  const nativeWear=originalWearPerson;originalWearPerson=function(d){return !d?.borrowedBare1&&nativeWear.apply(this,arguments);};
  const dress=dressContext83;dressContext83=function(d){return d?.borrowedBare1?null:dress.apply(this,arguments);};
  const actions=actionsFor;actionsFor=function(){const a=actions.apply(this,arguments),e=tgtEnt;if(canTake(e))a.push({n:'Take '+e.v.name+'’s clothing',ic:'',fn:()=>take(e)});return a;};

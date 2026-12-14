@@ -17,7 +17,7 @@ const server = http.createServer((req, res) => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required'] });
   try {
     const page = await browser.newPage({ serviceWorkers: 'block', viewport: { width: 1280, height: 800 } }), errors = [];
-    await page.addInitScript(() => { window.__HH_TEST = 1; window.__seed = 12345; localStorage.setItem('hh_ws','256'); localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,quality:0})); });
+    await page.addInitScript(() => { window.__HH_TEST = 1; window.__seed = 12345; localStorage.setItem('hh_ws','256'); localStorage.setItem('hh_new_ws','256'); localStorage.setItem('hh_wy','48'); localStorage.setItem('hh_new_wy','48'); localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,quality:0})); });
     page.on('pageerror', e => errors.push(e.message));
     await page.goto('http://localhost:' + server.address().port + '/index.html?qa', {timeout:120000});
     await page.waitForFunction(() => window.__fix111 && !document.getElementById('boot110'), null, {timeout:120000});
