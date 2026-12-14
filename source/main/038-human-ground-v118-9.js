@@ -171,7 +171,9 @@ function sw119Classify() {
   if (SW119.surf == null) { SW119.swim = false; SW119.wade = false; return; }
   const s = SW119.surf - P.y, bed = sw119Bed(P.x, P.z, SW119.surf), deep = SW119.surf - bed;
   /* you swim once the water is past the chest and you are not standing on the bottom, or the bottom is out of reach */
-  const was = SW119.swim; const enter = deep > P.eye * .92 || (s > P.eye * .8 && !P.onGround), stay = deep > P.eye * .78 || s > P.eye * .7;
+  /* deep water below is not swimming until the feet are in it: a body still falling toward the surface must not
+     take the splash-entry slowdown every frame (with real gravity that held swimmers in the air above a quay) */
+  const was = SW119.swim; const enter = s > .02 && (deep > P.eye * .92 || (s > P.eye * .8 && !P.onGround)), stay = deep > P.eye * .78 || s > P.eye * .7;
   SW119.swim = was ? stay : enter; SW119.wade = !SW119.swim && s > .25; SW119.s = s;
   if (SW119.swim && !was) { SW119.enterT = SW119.t; const hit = Math.min(1, Math.abs(P.vy) / 14); sw119Sfx('enter', hit); P.vy *= .35; P.vx *= .6; P.vz *= .6; sw119Burst(P.x, P.y + .5, P.z, 10 + hit * 20); }
 }

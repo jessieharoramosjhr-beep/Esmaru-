@@ -122,8 +122,9 @@ const server = http.createServer((req, res) => {
     assert.deepEqual(species,{cat:'cat',dead:null,hen:'hen',quiet:null,water:'stepWater',rat:'ratFeed',rabbit:'rabbitMove'});
     assert.deepEqual(errors,[]); console.log('PASS paused/title menu selection, hover cue, click deduplication, mute and species/state routing');
     // A separate deterministic 256-cell world avoids title-demo state and keeps the action fixture reproducible.
+    // New games are sized by hh_new_ws/hh_new_wy (1.13); set them too, or New Creative resizes, reloads, and this script resets the size in a loop.
     const livePage=await browser.newPage({serviceWorkers:'block'}); livePage.on('pageerror',e=>errors.push(e.message));
-    await livePage.addInitScript(()=>{localStorage.setItem('hh_ws','256');localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,quality:0}));window.__seed=12345;});
+    await livePage.addInitScript(()=>{localStorage.setItem('hh_ws','256');localStorage.setItem('hh_new_ws','256');localStorage.setItem('hh_wy','48');localStorage.setItem('hh_new_wy','48');localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,quality:0}));window.__seed=12345;});
     await livePage.goto(base + '/index.html?qa', {timeout:120000});
     await livePage.waitForFunction(() => window.AudioQA112 && document.querySelector('#screen [data-a="new-creative"]'), null, {timeout:120000});
     // The animated menu's hover description changes its layout; activate the actual button without coordinate timing.

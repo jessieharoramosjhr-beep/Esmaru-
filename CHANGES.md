@@ -1,3 +1,10 @@
+# 1.14.9 — Fixes on top of 1.14.8
+
+- Falling toward deep water no longer counts as swimming until the feet are in it. The splash slowdown was applied every frame on the way down, so with real gravity a swimmer hung in the air beside a stone quay and never hauled out.
+- Skipping to the heir's eighteenth year no longer fails when the city has no ship arrivals running (`hr3Ships` error in The Heir's Time).
+- The published game keeps its real version number: the Pages deploy re-stamps with the version in `game/sw.js` instead of a fixed number.
+- Tests: the Xbox canoe test aims at the hull from the swimmer's real eye height; the audio test sets the new-game world size so New Creative does not reload in a loop.
+
 # 1.14.3 — Don Álvaro's supplied model and replacement hairpiece
 
 - Use the author's full 2K body model and the replacement hairpiece from Don_Alvaro_Hair_Codex.zip for the founder. Preserve the supplied face, body proportions, UVs, texture maps and four skin weights; normalize height to 1.72 m and fit the hair to his scalp.

@@ -1169,7 +1169,8 @@ function hr3Years(k) {
   k.v.age = 18; if (k.v.kin === 'child') k.v.kin = 'sibling';
   try { for (const bp of bps.slice()) { if (!bp.list) continue; for (let i = 0; i < bp.list.length; i++) if (!bp.done[i]) { if (placeOne(bp, i) === null) bp.done[i] = 1; } bpFinish(bp); } } catch (_) {}
   let landed = 0; try { const T = window.HollowCity112.TUNING.arrival, step = Math.max(8, T.everyDays || 16), end = was + days; let n = 0;
-    while (dayCount + step < end && n < 4) { dayCount += step; arrivalTick112(); const sh = city112().ships().find(x => x.status === 'expected'); if (sh && sh.day < end) { dayCount = Math.max(dayCount, sh.day); if (landShip112(sh) !== false) landed++; } n++; } } catch (err) { live3Err('hr3Ships', err); }
+    /* no city engine yet (or not a campaign world): there are no ships to land during the skipped years */
+    while (city112() && dayCount + step < end && n < 4) { dayCount += step; arrivalTick112(); const C = city112(); if (!C) break; const sh = C.ships().find(x => x.status === 'expected'); if (sh && sh.day < end) { dayCount = Math.max(dayCount, sh.day); if (landShip112(sh) !== false) landed++; } n++; } } catch (err) { live3Err('hr3Ships', err); }
   dayCount = was + days; HR3.years = { from: was, years, heir: k.v.name, buried, landed }; return HR3.years;
 }
 function hr3Heir1(k, me) {
