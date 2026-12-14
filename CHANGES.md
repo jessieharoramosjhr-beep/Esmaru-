@@ -3,6 +3,7 @@
 - Falling toward deep water no longer counts as swimming until the feet are in it. The splash slowdown was applied every frame on the way down, so with real gravity a swimmer hung in the air beside a stone quay and never hauled out.
 - Skipping to the heir's eighteenth year no longer fails when the city has no ship arrivals running (`hr3Ships` error in The Heir's Time).
 - Taken-clothing support (1.14.8) only swaps in a copy of a person's look when their clothing really differs (the player, or someone stripped). Everyone else keeps their own identity, so the Pale capture and the river-bath preview in the character lab recognise them again.
+- Home Screen app (iPhone): a file that downloaded fine is no longer thrown away when the offline cache is full. The service worker waited for its cache copy and, when the copy failed, returned an error instead of the file, which left the loading screen plain brown once the 1.14.8 character models filled the cache.
 - The published game keeps its real version number: the Pages deploy re-stamps with the version in `game/sw.js` instead of a fixed 1.14.8.
 - Tests: the Xbox canoe test aims at the hull from the swimmer's eye height; the audio and sisters-story tests set the new-game world size so starting a game does not resize-and-reload under them; the audio test retries a footstep dropped in the first moment after a new game starts.
 

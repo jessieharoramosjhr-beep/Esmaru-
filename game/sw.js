@@ -34,7 +34,10 @@ self.addEventListener('fetch', event => {
     if (cached) return cached;
     try {
       const response = await fetch(event.request);
-      if (response.ok) await cache.put(event.request, response.clone());
+      /* Keep a copy in the background, and never let a failed copy fail the request: on an iPhone Home Screen app
+         a full cache (the 1.14.8 character models are 53 MB) made cache.put throw, and the catch below then
+         returned an error for files that had downloaded fine, such as the loading pictures. */
+      if (response.ok) event.waitUntil(cache.put(event.request, response.clone()).catch(() => {}));
       return response;
     } catch (error) {
       if (event.request.mode === 'navigate') return await cache.match('./index.html') || Response.error();
