@@ -17,9 +17,10 @@ function install(context) {
       mapping: 'standard', timestamp: 1, axes: [0, 0, 0, 0], buttons, vibrationActuator: null };
     Object.defineProperty(navigator, 'getGamepads', { configurable: true, value: () => [pad, null, null, null] });
     window.__padDown = (i, on) => { buttons[i].pressed = buttons[i].touched = !!on; buttons[i].value = on ? 1 : 0; pad.timestamp++; };
-    /* a press lasts at least ms and at least 3 drawn frames (the test GPU is slow), then waits 3 frames released */
+    /* A press lasts at least ms and at least 2 drawn frames, then waits 2 frames released, so the game sees the press and the
+       release. The test browser draws in software and can fall below 1 frame a second, so frames, not milliseconds, set the pace. */
     const frames = n => new Promise(r => { const f = () => (--n <= 0 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
-    window.__padPress = async (i, ms) => { window.__padDown(i, true); await Promise.all([frames(3), new Promise(r => setTimeout(r, ms || 160))]); window.__padDown(i, false); await frames(3); };
+    window.__padPress = async (i, ms) => { window.__padDown(i, true); await Promise.all([frames(2), new Promise(r => setTimeout(r, ms || 160))]); window.__padDown(i, false); await frames(2); };
     window.__padAxis = (a, v) => { pad.axes[a] = v; pad.timestamp++; };
     /* Move the controller focus with the D-pad until the focused control's label matches, then press A.
        Tries down, then right, up and left, so lists, rows and grids all work. */

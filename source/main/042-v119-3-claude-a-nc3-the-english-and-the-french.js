@@ -1391,3 +1391,6 @@ const CU5_FEASTS = { 4: { n: 'Holy Week', d: 'Processions behind the cross, no m
   setInterval(() => { try { apply(!!(running && typeof campaignOn70 === 'function' && campaignOn70())); } catch (_) {} }, 1000); })();
 
 window.LIVE_1193 = { state: () => ({ v: LIVE3.v, err: LIVE3.err, talk: TK3.stats }) };
+/* 1.14.11: the A Life on the Island character sheet is its own overlay, outside #screen, so the controller kept moving
+   through the title menu behind it and could never reach the choices or Begin. Give the controller the sheet while it is open. */
+{ const old = padRoot; padRoot = function () { const c = document.getElementById('cu3start'); if (c && c.isConnected) return c; return old.apply(this, arguments); }; }

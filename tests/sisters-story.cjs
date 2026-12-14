@@ -25,8 +25,9 @@ const server = http.createServer((req, res) => {
     await page.waitForFunction(() => window.__fix111 && !document.getElementById('boot110'), null, {timeout:120000});
     const G = code => page.evaluate(s => __fix111.ev(s), code);
     const choose = async id => {
-      // D-pad to the control, then A. The exact label of that button (or of "more") is the pattern.
-      const padTo = sel => page.evaluate(async sel => { const el=document.querySelector(sel); const t=(el.getAttribute('aria-label')||el.textContent).replace(/\s+/g,' ').trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); return window.__padChoose('^'+t+'$'); }, sel);
+      // Press the controller button the scene shows beside the answer (Y top, X left, RB right, A bottom),
+      // held only until the game takes it: the world runs while no scene is open, and the sisters wander.
+      const padTo = sel => page.evaluate(async sel => { const el=document.querySelector(sel); const pos=el&&el.dataset.pos; if(!pos) return false; const i={top:3,left:2,right:5,bottom:0}[pos]; let hit=false; const L=()=>{hit=true;}; el.addEventListener('click',L); window.__padDown(i,true); for(let f=0;f<60&&!hit;f++) await new Promise(r=>requestAnimationFrame(r)); window.__padDown(i,false); el.removeEventListener('click',L); await new Promise(r=>requestAnimationFrame(r)); return hit; }, sel);
       const b=page.locator('[data-choice69="'+id+'"]');
       for(let i=0;i<5&&await b.count()&&!await b.isVisible();i++){
         const more=page.locator('#scene69 [data-more78]');if(!await more.isVisible())break;assert.equal(await padTo('#scene69 [data-more78]'),true,'controller could not reach more');await page.waitForTimeout(150);

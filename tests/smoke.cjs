@@ -31,7 +31,7 @@ const server = http.createServer((req, res) => {
     await page.goto(url, { waitUntil: 'load', timeout: 120000 });
     await page.waitForFunction(() => !document.getElementById('boot110') && /First Light/.test(document.body.innerText), null, { timeout: 120000 });
     const titleMs = Date.now() - t0;
-        // Some buttons are added a second or two after the menu appears, so wait for this one.
+    // Some buttons are added a second or two after the menu appears, so wait for this one.
     const pick = m => [...document.querySelectorAll('#screen button')].find(b => b.textContent.replace(/\s+/g, ' ').includes(m));
     let found = false;
     for (let i = 0; i < 60 && !found; i++) { found = await page.evaluate(`!!(${pick})(${JSON.stringify(mode)})`); if (!found) await page.waitForTimeout(250); }
