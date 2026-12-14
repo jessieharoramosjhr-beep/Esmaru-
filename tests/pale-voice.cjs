@@ -39,12 +39,13 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     /* 3. lines through the real player: spoken with subtitle, never on top of each other, rested */
     const said = JSON.parse(await page.evaluate(async () => { const ev = window.__fix111.ev, out = [];
       ev('PALE_VOICE.reset()');
+      out.push(['who', ev(`JSON.stringify({ cast: FAM.dna && FAM.dna.castId, c112: FAM.castId112, uid: FAM.dna && FAM.dna.uid })`)]);
       for (const k of ['notice', 'smile', 'notice']) { out.push([k, ev(`PALE_VOICE.say(${JSON.stringify(k)}, 'test')`), ev(`(document.getElementById('toast')||document.body).innerText.includes('Álvaro')`)]); await new Promise(r => setTimeout(r, 300)); }
       await new Promise(r => setTimeout(r, 2600));
       out.push(['smile-after', ev(`PALE_VOICE.say('smile', 'test')`)], ['retreat-after', ev(`PALE_VOICE.say('retreat', 'test')`)]);
       return JSON.stringify(out); }));
     console.log('said', JSON.stringify(said), await G('PALE_VOICE.refused'));
-    check(said[0][1] === true, 'first line plays');
+    said.shift(); check(said[0][1] === true, 'first line plays');
     check(said[1][1] === false, 'a second line does not talk over the first');
     check(said[2][1] === false, 'the same line rests before it can repeat');
     check(said[3][1] === true, 'a different line plays once he has finished');
@@ -55,9 +56,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
       tod = best; timeFrozen = true; return JSON.stringify({ tod: best, sky: +skyDay().toFixed(2), lit: litAt(P.x, P.y + 1, P.z) }); })()`);
     console.log('night', night);
     const placed = await G(`(() => { try {
+        let spot = null; for (let r = 6; r < 80 && !spot; r += 4) for (let a = 0; a < 6.28; a += .5) { const x = P.x + Math.cos(a) * r, z = P.z + Math.sin(a) * r, y = surfaceY(x, z);
+          if (y > SEA && !litAt(x, y + 1, z) && !litAt(x - Math.sin(P.yaw) * 6, y + 1, z - Math.cos(P.yaw) * 6)) { spot = [x, y, z]; break; } }
+        if (spot) { P.x = spot[0]; P.z = spot[2]; P.y = spot[1] + .05; P.vx = P.vy = P.vz = 0; }
         const a = P.yaw, x = P.x - Math.sin(a) * 6, z = P.z - Math.cos(a) * 6, y = surfaceY(x, z);
         const e = spawnMob('husk', x, y + .05, z); e.hostile = true; e.state = 'hunt'; e.sm = 'attack'; e.prov = 1; window.__testPale = e;
-        return JSON.stringify({ ok: true, d: Math.hypot(e.x - P.x, e.z - P.z).toFixed(1), day: typeof day === 'number' ? day.toFixed(2) : null }); } catch (err) { return JSON.stringify({ ok: false, err: err.message }); } })()`);
+        return JSON.stringify({ ok: true, spot: !!spot, lit: litAt(P.x, P.y + 1, P.z), sky: +skyDay().toFixed(2), d: Math.hypot(e.x - P.x, e.z - P.z).toFixed(1), day: typeof day === 'number' ? day.toFixed(2) : null }); } catch (err) { return JSON.stringify({ ok: false, err: err.message }); } })()`);
     console.log('pale placed', placed);
     for (let i = 0; i < 24; i++) { await page.waitForTimeout(500);
       if (i % 4 === 0) console.log('  t+' + i / 2 + 's', await G(`JSON.stringify({ d: window.__testPale && +Math.hypot(__testPale.x - P.x, __testPale.z - P.z).toFixed(1), said: PALE_VOICE.history.map(h => h.key) })`)); }

@@ -17,7 +17,14 @@ const PALE_VOICE = (() => {
   const api = { on: true, last: null, history: [], buffers: {}, loading: null, LINES, FOR };
   let busyUntil = 0, ctx = null;
   const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
-  const isFounder = () => { try { return FAM?.dna?.castId === 'pc.founder'; } catch (_) { return false; } };
+  // The DNA's castId can be dropped by later appearance edits, and FAM.castId112 is not cleared for an heir,
+  // so remember the founder's body (dna.uid) while it is marked, as 055zs does.
+  let founderUid = null;
+  const isFounder = () => { try {
+    const d = FAM.dna; if (!d || FAM.castId112 !== 'pc.founder') return false;
+    if (d.castId === 'pc.founder') { if (d.uid != null) founderUid = d.uid; return true; }
+    return founderUid != null && d.uid === founderUid;
+  } catch (_) { return false; } };
   function load() {
     if (!AC) return null;
     if (ctx !== AC) { ctx = AC; api.buffers = {}; api.loading = null; }
@@ -51,6 +58,7 @@ const PALE_VOICE = (() => {
   }
   api.say = say; api.load = load;
   api.reset = () => { busyUntil = 0; for (const l of Object.values(LINES)) l.next = 0; api.history.length = 0; };
+  setInterval(isFounder, 2000);
   PALE_ENCOUNTERS.on((beat, s, i) => { const key = FOR[beat]; if (key) say(key, beat); });
   // Decode early, once sound is allowed, so the first line is not lost to loading.
   { const init = audioInit; audioInit = function () { const r = init.apply(this, arguments); try { if (AC && isFounder()) load(); } catch (_) {} return r; }; }
