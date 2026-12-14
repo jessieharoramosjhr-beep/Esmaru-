@@ -122,6 +122,29 @@ function jambSlide107(e,wx,wz,step){const L=Math.hypot(wx,wz);if(L<.3||step<=0)r
   if(along==='z')moveBody(e,d,0,0,e.hw,e.h);else moveBody(e,0,0,d,e.hw,e.h);e.onGround=true;return true}
 function waterAt(x,y,z){return get(Math.floor(x),Math.floor(y),Math.floor(z))===WATER}
 
+// Free flight uses metres and seconds. Convert legacy take-off speeds and
+// damage thresholds from the old 26-unit acceleration, preserving heights.
+const GRAVITY1145 = 9.80665;
+const launchScale1145 = Math.sqrt(GRAVITY1145 / 26);
+function fallStep1145(body, dt, cap) {
+  const v = Math.max(-cap, body.vy);
+  const t = Math.min(dt, (v + cap) / GRAVITY1145);
+  body.vy = Math.max(-cap, v - GRAVITY1145 * t);
+  return (v + body.vy) * .5 * t - cap * (dt - t);
+}
+function npcStep1145(e, dt, inWater) {
+  if (!inWater) return fallStep1145(e, dt, 40);
+  e.vy = Math.max(-2, e.vy - 6 * dt);
+  if (e.vy < 1.2) e.vy += 7 * dt;
+  return e.vy * dt;
+}
+// Use the distance actually travelled before contact, excluding the
+// unused part of a long frame. Keep the original survival damage curve.
+function landingDamage1145(v, descent) {
+  const impact2 = Math.min(42 * 42 * launchScale1145 ** 2, v * v + 2 * GRAVITY1145 * descent);
+  return Math.max(0, (impact2 * (26 / GRAVITY1145) - 225) * .06);
+}
+
 function updatePlayer(dt){
   const recovering=body106Recovering(P);const[kx,kz]=kbMove();let ix=recovering?0:inp.mx+kx,iz=recovering?0:inp.mz+kz;const mag=Math.hypot(ix,iz);if(mag>1){ix/=mag;iz/=mag}
   const sy=Math.sin(P.yaw),cy=Math.cos(P.yaw);const wx=-sy*iz+cy*ix,wz=-cy*iz-sy*ix;
@@ -132,20 +155,28 @@ function updatePlayer(dt){
   if(wantSprint)speed=riding()?horseGallop():6.4;if(P.flying)speed=wantSprint?15:9;if(P.inWater&&!P.flying)speed*=.55;
   if(wantSprint&&surv&&!P.flying&&!riding())P.stam=Math.max(0,P.stam-16*dt);else P.stam=Math.min(100,P.stam+(moving?12:24)*dt);
   if(surv&&P.stam<=0&&P.sprint){P.sprint=false;$('#bSprint').classList.remove('on')}
-  const k=1-Math.exp(-(P.onGround||P.flying||P.inWater?14:5)*dt);
-  P.vx+=(wx*speed*Math.min(1,mag)-P.vx)*k;P.vz+=(wz*speed*Math.min(1,mag)-P.vz)*k;
+  // Integrate the exponential velocity response over the whole frame.
+  const rate=P.onGround||P.flying||P.inWater?14:5, k=1-Math.exp(-rate*dt);
+  const targetX=wx*speed*Math.min(1,mag), targetZ=wz*speed*Math.min(1,mag);
+  const travelX=targetX*dt+(P.vx-targetX)*k/rate;
+  const travelZ=targetZ*dt+(P.vz-targetZ)*k/rate;
+  P.vx+=(targetX-P.vx)*k;P.vz+=(targetZ-P.vz)*k;
   if(P.flying){P.vy+=(((jumpHeld?1:0)-(downHeld?1:0))*7-P.vy)*Math.min(1,10*dt)}
   else if(P.inWater){P.vy-=7*dt;if(P.vy<-3)P.vy=-3;if(jumpHeld)P.vy+=(3.6-P.vy)*Math.min(1,8*dt)}
-  else{P.vy-=26*dt;if(P.vy<-42)P.vy=-42;if(jumpHeld&&P.onGround){P.vy=8.4;P.onGround=false}}
-  const preVy=P.vy;
-  moveBody(P,P.vx*dt,P.vy*dt,P.vz*dt,P.hw,P.h);
+  else if(jumpHeld&&P.onGround){P.vy=8.4*launchScale1145;P.onGround=false}
+  const airborne=!P.flying&&!P.inWater, startY=P.y, startVy=P.vy;
+  const travelY=airborne?fallStep1145(P,dt,42):P.vy*dt;
+  moveBody(P,travelX,travelY,travelZ,P.hw,P.h);
   /* v107 claudeB: a stick held at a doorway funnels the body through it instead of pinning it on the jamb (Codex engine area). */
   if(moving&&!P.flying&&!riding()&&(P.hitX||P.hitZ))jambSlide107(P,wx,wz,speed*Math.min(1,mag)*dt);
-  if(P.onGround&&preVy<-15&&surv&&mode==='survival'&&!P.inWater){const dmg=(preVy*preVy-225)*.06;if(dmg>1)damagePlayer(dmg,'fall')}
+  if(airborne&&P.onGround&&startVy<0&&surv&&mode==='survival'){
+    const dmg=landingDamage1145(startVy,startY-P.y);
+    if(dmg>1)damagePlayer(dmg,'fall');
+  }
   if(P.onGround&&P.flying&&!jumpHeld){}
   if(P.flying&&P.onGround&&downHeld){P.flying=false;updateFlyUI()}
   if(S.autojump&&moving&&P.onGround&&(P.hitX||P.hitZ)&&!P.flying&&terrainPoint111(P.x,P.z)===null){
-    if(!coll(P.x,P.y+1.001,P.z,P.hw,P.h)&&!coll(P.x+wx*.42,P.y+1.01,P.z+wz*.42,P.hw,P.h)){const ax=Math.floor(P.x+wx*.42),az=Math.floor(P.z+wz*.42);if(natStep(ax,az,P.y)){P.y=Math.floor(P.y+.01)+1.001;P.vy=0}else{P.vy=7.9;P.onGround=false}}}
+    if(!coll(P.x,P.y+1.001,P.z,P.hw,P.h)&&!coll(P.x+wx*.42,P.y+1.01,P.z+wz*.42,P.hw,P.h)){const ax=Math.floor(P.x+wx*.42),az=Math.floor(P.z+wz*.42);if(natStep(ax,az,P.y)){P.y=Math.floor(P.y+.01)+1.001;P.vy=0}else{P.vy=7.9*launchScale1145;P.onGround=false}}}
   if(P.y<-8){P.y=spawnPt.y;P.x=spawnPt.x;P.z=spawnPt.z}
   const bx=P.hw+.2;P.x=clamp(P.x,bx,SX-bx);P.z=clamp(P.z,bx,SZ-bx);
   // footsteps
@@ -497,11 +528,11 @@ function updateEnt(e,dt){
   if(faceP||e._faceP)faceTo(e,dx,dz,e._faceP?12:6,dt);else if(e.dirx||e.dirz)faceTo(e,e.dirx,e.dirz,7,dt);e._faceP=false;
   // physics
   const sp=e.wantSp*(inW?.6:1);const k=1-Math.exp(-10*dt);e.vx+=(e.dirx*sp-e.vx)*k;e.vz+=(e.dirz*sp-e.vz)*k;
-  if(inW){e.vy-=6*dt;e.vy=Math.max(e.vy,-2);if(e.vy<1.2)e.vy+=14*dt*.5}else{e.vy-=26*dt;if(e.vy<-40)e.vy=-40}
+  const travelY=npcStep1145(e,dt,inW);
   // don't walk into lit zones (hostiles)
   if((e.type==='husk'||e.type==='burster'||(e.type==='wanderer'))&&(e.dirx||e.dirz)){const nx=e.x+e.dirx*.8,nz=e.z+e.dirz*.8;if(litAt(nx,e.y,nz)&&!litAt(e.x,e.y,e.z)){e.vx=0;e.vz=0}}
-  moveBody(e,e.vx*dt,e.vy*dt,e.vz*dt,def.w,def.h);
-  if((e.hitX||e.hitZ)&&e.onGround&&(e.dirx||e.dirz)){if(typeof hop837==='function')hop837(e);else e.vy=8}
+  moveBody(e,e.vx*dt,travelY,e.vz*dt,def.w,def.h);
+  if((e.hitX||e.hitZ)&&e.onGround&&(e.dirx||e.dirz)){if(typeof hop837==='function')hop837(e);else e.vy=8*launchScale1145}
   e.anim+=Math.hypot(e.vx,e.vz)*dt*((typeof gait99StrideK==='function')?gait99StrideK(Math.hypot(e.vx,e.vz)):(typeof HU!=='undefined'&&HU.strideK||2.6));
   if(e.y<-5){if(e.type==='villager'&&town.hall){e.x=town.hall.cx;e.z=town.hall.cz+2.5;e.y=town.hall.y+1;e.vy=0}else e.dead=true}
 }
@@ -509,7 +540,7 @@ function explode(e){e.dead=true;const d=Math.hypot(P.x-e.x,P.z-e.z);burstCol(e.x
   if(d<4.4&&hasEnemies())damagePlayer(32*(1-d/4.8),'Spore Burster',e.x,e.z);caption('[pop] A Spore Burster popped')}
 function attack(e){if(e.type==='villager'){openVillager(e);return}const h=held();const dmg=h&&h.kind==='tool'?h.tool.dmg:1;
   if(isCreative()&&!e.def.hostileKind&&(e.type==='rabbit'||e.type==='deer')){return}
-  e.hp-=dmg;e.hurt=.3;if(e.type==='husk'){e.prov=40;e.sm='attack'}const dx=e.x-P.x,dz=e.z-P.z,l=Math.hypot(dx,dz)||1;e.vx+=dx/l*5;e.vz+=dz/l*5;if(e.onGround)e.vy=4.5;sfx.hit();burstCol(e.x,e.y+e.def.h*.6,e.z,[.9,.8,.6],3,2);
+  e.hp-=dmg;e.hurt=.3;if(e.type==='husk'){e.prov=40;e.sm='attack'}const dx=e.x-P.x,dz=e.z-P.z,l=Math.hypot(dx,dz)||1;e.vx+=dx/l*5;e.vz+=dz/l*5;if(e.onGround)e.vy=4.5*launchScale1145;sfx.hit();burstCol(e.x,e.y+e.def.h*.6,e.z,[.9,.8,.6],3,2);
   if(e.type==='wanderer'){tribe.agg=Math.min(1,tribe.agg+.3);e.angry=30}
   if(e.type==='rabbit'||e.type==='deer')e.state='flee';
   if(e.hp<=0){killEnt(e)}}

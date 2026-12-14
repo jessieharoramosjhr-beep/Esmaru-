@@ -146,11 +146,11 @@ function horseCareTick(dt){if(!myHorse)return;const h=myHorse;hFix(h);HSE.dt=dt;
   if(ride&&P.sprint&&sp>6&&!isCreative()){if(h.saddleK==='hunter')h.stam=Math.min(100,h.stam+2.1*dt);if(hLevel(h)>=3)h.stam=Math.min(100,h.stam+1.6*dt);if(h.hunger<20)h.stam=Math.max(0,h.stam-4*dt)}
   if(h.downT>0){h.called=false;h.mv=0;h.downT-=dt;if(h.downT<=0){horseDies(h)}}
   const lv=hLevel(h);if(h._lv&&lv>h._lv){toast('bond','Bond level '+lv+' with '+h.name+'. '+(['','','No longer throws you when struck.','Tires less at a gallop.','Fearless. A little faster, and no longer rears when hit.'][lv]||''),4000)}h._lv=lv}
-function horseDown(h){if(h.downT>0)return;h.downT=90;h.hp=0;if(P.riding){dismount();P.vy=4;try{damagePlayer(6,'fall')}catch(_){}}toast('hdown',h.name+' is down and bleeding. Use a Horse Reviver quickly, or lose them.',6000);cbMsg(h.name+' is down','bad');try{bloodPool(h.x,h.z,.8,.12,h.y)}catch(_){}}
+function horseDown(h){if(h.downT>0)return;h.downT=90;h.hp=0;if(P.riding){dismount();P.vy=4*launchScale1145;try{damagePlayer(6,'fall')}catch(_){}}toast('hdown',h.name+' is down and bleeding. Use a Horse Reviver quickly, or lose them.',6000);cbMsg(h.name+' is down','bad');try{bloodPool(h.x,h.z,.8,.12,h.y)}catch(_){}}
 function horseDies(h){DEADH.push({x:h.x,y:h.y,z:h.z,yaw:h.yaw,coat:h.coat,seed:.7,saddle:true,side:1,t:0});crier(h.name+' is dead.');toast('hdead',h.name+' is dead. You will need another horse.',6000);myHorse=null;try{syncHorseBtn()}catch(_){}}
 /* hits taken in the saddle can land on the horse, and a green horse may throw you */
 {const _ph=cbPlayerHurt;cbPlayerHurt=function(e,dmg,src){if(P.riding&&myHorse&&Math.random()<.4){const h=myHorse;hFix(h);const war=h.saddleK==='war'?.75:1;h.hp-=dmg*1.5*war;if(hLevel(h)<4)h.rearT=.9;try{SFX.neigh&&SFX.neigh()}catch(_){}if(h.hp<=0){horseDown(h);return}
-    if(hLevel(h)<=1&&dmg>6&&Math.random()<.35&&!isCreative()){dismount();P.vy=5;toast('thrown',h.name+' panics and throws you.',2500)}return}return _ph.apply(this,arguments)}}
+    if(hLevel(h)<=1&&dmg>6&&Math.random()<.35&&!isCreative()){dismount();P.vy=5*launchScale1145;toast('thrown',h.name+' panics and throws you.',2500)}return}return _ph.apply(this,arguments)}}
 {const _hs=horseSpeed;horseSpeed=function(){const v=_hs();const h=myHorse;return h?v*(h.saddleK==='fine'?1.05:1)*(hLevel(h)>=4?1.03:1)*(h.hp<30?.85:1):v}}
 {const _hg=horseGallop;horseGallop=function(){const v=_hg();const h=myHorse;return h?v*(h.saddleK==='fine'?1.05:1)*(hLevel(h)>=4?1.03:1)*(h.hp<30?.85:1):v}}
 /* care: tap HORSE twice beside your horse */
@@ -205,7 +205,7 @@ function tameTick(dt){if(!TAME.on)return;const h=TAME.h;TAME.t+=dt;P.x=h.x;P.z=h
 function tameWin(h){TAME.on=false;const i=WILD.list.indexOf(h);if(i>=0)WILD.list.splice(i,1);if(myHorse){if(STB.list.length<3){STB.list.push(myHorse);toast('stb',myHorse.name+' has gone to the stable.',3000)}}
   myHorse={breed:h.breed,name:HORSE_NAMES[(Math.random()*HORSE_NAMES.length)|0],x:h.x,y:h.y,z:h.z,yaw:h.yaw,coat:h.coat,bond:.04,stam:100,hp:100,hunger:70,dirt:.4,anim:0,mv:0,called:false,wild:1,saddled:false};
   mount();toast('tamed','Broken! You call the horse '+myHorse.name+'. Riding bareback until a stable fits a saddle.',5000);cbMsg('Horse broken','master')}
-function tameLose(h){TAME.on=false;P.eye=HSC*1.62;P.vy=5;P.x+=1.2;try{damagePlayer(5,'fall')}catch(_){}h.st='flee';h.t=5;h.fx=(h.x-P.x)||1;h.fz=(h.z-P.z)||0;const l=Math.hypot(h.fx,h.fz)||1;h.fx/=l;h.fz/=l;h.calm=0;toast('thrown','Thrown! It bolts. Find it again and start over.',3000)}
+function tameLose(h){TAME.on=false;P.eye=HSC*1.62;P.vy=5*launchScale1145;P.x+=1.2;try{damagePlayer(5,'fall')}catch(_){}h.st='flee';h.t=5;h.fx=(h.x-P.x)||1;h.fz=(h.z-P.z)||0;const l=Math.hypot(h.fx,h.fz)||1;h.fx/=l;h.fz/=l;h.calm=0;toast('thrown','Thrown! It bolts. Find it again and start over.',3000)}
 function tameUI(){let b=$('#bTame');const w=!P.riding&&!TAME.on?nearWild(4.5):null;if(!b){b=document.createElement('button');b.id='bTame';b.className='hbtn round';b.textContent='CALM';$('#hud').appendChild(b);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audioInit();horseBtn()})}
   b.classList.toggle('hidden',!w);if(w)b.textContent=w.calm>=1?'MOUNT':'CALM'}
 /* loose and dead horses */

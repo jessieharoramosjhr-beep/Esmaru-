@@ -773,14 +773,48 @@ const inv={};let hotbar=[null,null,null,null,null,null,null,null];let sel=0;
 // Physical resource drops: resources remain in the world until the player gathers them.
 const worldDrops=[];let nextDropId=1;
 function spawnDrop(id,n,x,y,z,opts={}){for(let i=0;i<n;i++){worldDrops.push({uid:nextDropId++,id,x:x+(Math.random()-.5)*.7,y:y+i*.04,z:z+(Math.random()-.5)*.7,vx:(Math.random()-.5)*1.8,vy:1.5+Math.random()*1.4,vz:(Math.random()-.5)*1.8,rot:Math.random()*Math.PI*2,spin:(Math.random()-.5)*3,bounces:0,settled:false,life:0,kind:opts.kind||id});}}
-// Resource pieces now arc outward, collide with the local ground, bounce, and roll to a stop before hovering for pickup.
-function updateWorldDrops(dt){for(let i=worldDrops.length-1;i>=0;i--){const d=worldDrops[i];d.life+=dt;const wasSettled=!!d.settled;
-  if(!wasSettled){const oldY=d.y;d.vy-=11.5*dt;d.x+=d.vx*dt;d.z+=d.vz*dt;d.y+=d.vy*dt;d.rot+=(d.spin||0)*dt;
-    d.x=clamp(d.x,.5,SX-.5);d.z=clamp(d.z,.5,SZ-.5);const g=groundY(Math.floor(d.x),Math.floor(d.z));
-    if(g>=0&&d.y<=g+.22&&oldY>=g-.15){d.y=g+.22;if(d.vy<-.7&&d.bounces<2){d.vy=-d.vy*.24;d.bounces=(d.bounces||0)+1;d.vx*=.58;d.vz*=.58;d.spin*=.55}else{d.vy=0;d.vx*=.48;d.vz*=.48;if(Math.hypot(d.vx,d.vz)<.16||d.bounces>=2){d.vx=0;d.vz=0;d.settled=true}}}
-    if(d.y<0){d.y=0;d.vy=0;d.settled=true}
-  }else{const g=groundY(Math.floor(d.x),Math.floor(d.z));if(g>=0)d.y=g+.22+Math.sin(d.life*2.4+d.uid)*.035;d.rot+=(d.spin||0)*dt*.08;d.spin*=Math.pow(.08,dt)}
-  if(d.life>900)worldDrops.splice(i,1)}}
+// Natural terrain is triangular. Block floors end one metre above the
+// block index. Add half the rendered thickness to place the centre.
+function dropFloor1145(d) {
+  const y = terrainPoint111(d.x,d.z);
+  const floor = y ?? (groundY(Math.floor(d.x),Math.floor(d.z)) + 1);
+  return floor + (d.id === 'log' ? .08 : .09);
+}
+function updateWorldDrops(dt) {
+  for(let i=worldDrops.length-1;i>=0;i--){
+    const d=worldDrops[i];
+    d.life+=dt;
+    if(d.life>900){worldDrops.splice(i,1);continue}
+    if(d.settled){
+      const floor=dropFloor1145(d);
+      if(d.y<=floor+.02){d.y=floor;continue}
+      // A support was removed. Let the piece fall again.
+      d.settled=false;d.bounces=0;d.vy=0;
+    }
+    // Only moving pieces need short contact steps during fast-forward.
+    const count=Math.max(1,Math.ceil(dt*60)), step=dt/count;
+    for(let j=0;j<count&&!d.settled;j++){
+      d.x=clamp(d.x+d.vx*step,.5,SX-.5);
+      d.z=clamp(d.z+d.vz*step,.5,SZ-.5);
+      d.y+=fallStep1145(d,step,42);
+      d.rot+=(d.spin||0)*step;
+      const floor=dropFloor1145(d);
+      if(d.y>floor)continue;
+      d.y=floor;
+      if(d.vy>0)continue;
+      if(d.vy<-.7&&d.bounces<2){
+        d.vy*=-.24;d.bounces++;d.vx*=.58;d.vz*=.58;d.spin=(d.spin||0)*.55;
+      }else{
+        d.vy=0;
+        const drag=Math.pow(.48,step*60);
+        d.vx*=drag;d.vz*=drag;
+        if(Math.hypot(d.vx,d.vz)<.16||d.bounces>=2){
+          d.vx=d.vz=d.spin=0;d.settled=true;
+        }
+      }
+    }
+  }
+}
 function collectNearbyDrop(){let bi=-1,bd=2.15;for(let i=0;i<worldDrops.length;i++){const d=worldDrops[i],dist=Math.hypot(d.x-P.x,d.z-P.z, (d.y-(P.y+.6))*.6);if(dist<bd){bd=dist;bi=i}}if(bi<0)return false;const d=worldDrops.splice(bi,1)[0];giveItem(d.id,1);sfx.place();toast('resourcepickup','Collected '+ITEMS[d.id].label+'.',1100);return true}
 const G={log:0,planks:0,bench:0,axe:0,fire:0,eat:0,bed:0,sleep:0,placed:0,cooked:0,crate:0,road:0,zone:0,built:0,svc:0,post:0,furn:0,lot:0,vill:0,tv:0,tvSeen:0,hamlet:0,village:0,mood:0,level:1};
 const tribe={agg:.1};
