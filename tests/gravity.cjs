@@ -71,3 +71,17 @@ assert(!ledge.onGround);
 ctx.api.updatePlayer(1/60);
 assert(ledge.vy<0);
 console.log('PASS player, NPC, pickup and impact physics at 15–144 FPS');
+// A built floor at 5m above lower terrain must not leave an air gap for a frame.
+ctx.natCol=()=>true;
+ctx.terrainSupport111=()=>2;
+ctx.terrainPatch111=()=>({gy:1});
+ctx.bodyBlocked111=(x,y)=>y<5;
+const deck=player();
+deck.y=5.117;deck.onGround=false;deck.vy=-7;
+ctx.api.moveBody(deck,0,-.13,0,deck.hw,deck.h);
+near(deck.y,5.0001);assert(deck.onGround);
+for(let i=0;i<20;i++){
+  ctx.api.moveBody(deck,0,ctx.api.fallStep1145(deck,1/120,42),0,deck.hw,deck.h);
+  assert(deck.onGround);near(deck.y,5.0001);
+}
+console.log('PASS stable landing on a raised block over terrain');

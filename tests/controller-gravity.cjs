@@ -33,5 +33,42 @@ for(const fps of [30,60,120]){
 return rows})()`);
 console.log(JSON.stringify(rows));
 for(const r of rows){assert(Math.abs(r.drift)+Math.abs(r.driftZ)<.01);assert(r.half>0&&r.half<r.walk);assert(r.walk>0&&r.sprint>r.walk&&r.active&&r.stopped);assert(Math.abs(r.look)>.01);assert(r.jump>1.3&&r.jump<1.4&&r.land>1&&r.land<1.15&&Math.abs(r.rest)<.01&&r.released);assert(r.movingPeak>1.3&&r.landed&&r.hp===100)}
+// Verify the actual transient body poses, audio triggers and direction changes.
+const motion=await ev(`(()=>{
+ const dt=1/60,pad=window.__pad,original=sfx.step;
+ let steps=0;
+ const run=n=>{for(let i=0;i<n;i++){padTick(dt);updatePlayer(dt)}};
+ const set=(i,v)=>pad.buttons[i]={pressed:v,touched:v,value:+v};
+ const reset=()=>{pad.axes.fill(0);Object.assign(P,{x:20,z:16,y:SEA+11.0001,yaw:-Math.PI/2,pitch:0,vx:0,vy:0,vz:0,onGround:true,inWater:false,flying:false,stam:100});PK119.fx=null;run(5);steps=0};
+ const pose=()=>{
+   const A={P0:[0,0,0,0],T1:[0,0,0],H1:[0,0,0],legs:[0,0,0,0],la:0,ra:0,lf:0,rf:0,lz:0,rz:0};
+   const ok=pk119Pose(A,{H:1.75},{},{player63:true,spd:0});
+   return {ok,knee:Math.min(A.legs[1],A.legs[3]),y:A.P0[0]};
+ };
+ sfx.step=()=>steps++;
+ try{
+   reset();run(35);const still=steps;
+   pad.axes[1]=-1;run(60);const walking=steps;
+   set(10,true);run(1);set(10,false);run(59);const runningSteps=steps-walking;
+   const before=P.vx;pad.axes[1]=1;run(1);const braking=P.vx;run(45);const reversal=P.vx;
+   reset();set(4,true);run(1);set(4,false);run(28);
+   const apex=pose(),airSteps=steps;
+   run(42);
+   const soft=PK119.fx?.load,landSteps=steps;
+   if(PK119.fx)PK119.fx.t=PK119.fx.dur*.28;
+   const compression=pose();
+   reset();P.onGround=false;P.y+=4;run(65);
+   const heavy=PK119.fx?.load;
+   if(PK119.fx)PK119.fx.t=PK119.fx.dur*.28;
+   const deep=pose();
+   return {still,walking,runningSteps,before,braking,reversal,apex,airSteps,soft,landSteps,compression,heavy,deep};
+ }finally{sfx.step=original}
+})()`);
+console.log('Motion',motion);
+assert(motion.still===0&&motion.walking>0&&motion.runningSteps>motion.walking);
+assert(motion.before>motion.braking&&motion.braking>0&&motion.reversal<0);
+assert(motion.apex.ok&&motion.apex.knee<-.3&&motion.airSteps===0);
+assert(motion.landSteps===1&&motion.heavy>motion.soft);
+assert(motion.deep.y<motion.compression.y&&motion.compression.y<0);
 assert.deepStrictEqual(errors,[]);console.log('PASS simulated DualSense movement, sprint jumping and landing');
 }finally{if(browser)await browser.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
