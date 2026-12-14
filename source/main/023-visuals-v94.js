@@ -1193,16 +1193,31 @@ const RIG97_ROLL1411 = {
   ankle: [.00, -.10, .14, .09, -.26, -.31, -.12, .02, .05, .00],
   toe:   [.26, .00,  .00, .10, .62,  .70,  .22,  .10, .16, .26]
 };
+const RIG97_RUN1411 = {
+  g:         [0,    .05,  .22, .38, .48,  .55,  .65,  .78, .90, 1],
+  ankleBare: [-.14, .04,  .30, .14, -.38, -.44, -.04, .16, .04, -.14],
+  ankleShod: [.08,  -.03, .30, .14, -.38, -.44, -.04, .16, .10, .08],
+  toeBare:   [.04,  .00,  .00, .30, .72,  .55,  .14,  .10, .06, .04],
+  toeShod:   [.20,  .00,  .00, .30, .72,  .55,  .16,  .12, .16, .20]
+};
 function ss1411(a, b, x) { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); }
 function rig97FootRoll(g, run, shoe) {
-  const R = RIG97_ROLL1411; let i = 0; while (i < R.g.length - 2 && g > R.g[i + 1]) i++;
-  const u = Math.max(0, Math.min(1, (g - R.g[i]) / (R.g[i + 1] - R.g[i]))), e = u * u * (3 - 2 * u);
-  let ankle = R.ankle[i] + (R.ankle[i + 1] - R.ankle[i]) * e, toe = R.toe[i] + (R.toe[i + 1] - R.toe[i]) * e;
-  /* the landing differs: barefoot the ankle meets the ground slightly pointed (about 4 degrees) and lowers to about 11; a shoe's
-     raised heel lands with the toes up (about 6 degrees) (fluoroscopy of barefoot and shod walking, Moore et al.) */
-  if (g < .12) { const land = 1 - ss1411(0, .12, g); ankle += shoe === 'bare' ? -.08 * land : .1 * land; }
-  if (ankle < 0) ankle *= 1 + .45 * (run || 0); toe *= 1 + .2 * (run || 0);
-  if (shoe === 'boots') { ankle *= .8; toe *= .45; } else if (shoe === 'shoes') toe *= .65;
+  const key = (G, V, x) => { let i = 0; while (i < G.length - 2 && x > G[i + 1]) i++; const u = ss1411(G[i], G[i + 1], x); return V[i] + (V[i + 1] - V[i]) * u; };
+  const R = RIG97_ROLL1411, bare = shoe === 'bare';
+  /* walking: the table above; the landing differs: barefoot the ankle meets the ground slightly pointed (about 4 degrees) and
+     lowers to about 11; a shoe's raised heel lands with the toes up (about 6 degrees) (fluoroscopy of barefoot and shod walking) */
+  let ankle = key(R.g, R.ankle, g), toe = key(R.g, R.toe, g);
+  if (g < .12) ankle += (bare ? -.08 : .1) * (1 - ss1411(0, .12, g));
+  /* running fits the game's own run (gait99Knees: the swing knee folds from about g .53, push-off at the end of the stance):
+     barefoot the foot lands on its forefoot and midfoot, in shoes on the heel (Lieberman 2010); the shin rolls further over
+     the foot (about 17 degrees), push-off points it harder (about 25) with the toes bent up at the ball, and early in the
+     swing the foot flexes up to clear the ground before it reaches for the next landing */
+  const r = Math.max(0, Math.min(1, run || 0));
+  if (r > 0) {
+    const RR = RIG97_RUN1411, rAnkle = key(RR.g, bare ? RR.ankleBare : RR.ankleShod, g), rToe = key(RR.g, bare ? RR.toeBare : RR.toeShod, g);
+    ankle += (rAnkle - ankle) * r; toe += (rToe - toe) * r;
+  }
+  if (shoe === 'boots') { ankle *= .85; toe *= .45; } else if (shoe === 'shoes') toe *= .65;
   return [ankle, toe];
 }
 
