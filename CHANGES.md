@@ -1,3 +1,10 @@
+# 1.14.7 — Controller fixes: climbing out of the water and the heir's years
+
+- Falling toward deep water no longer counts as swimming until the feet are in it. Before, the splash slowdown was applied every frame on the way down, so with real gravity a swimmer hung in the air beside a stone quay and the haul out of the water never started.
+- Skipping to the heir's eighteenth year no longer fails when the city has no ship arrivals running (`hr3Ships` error in The Heir's Time).
+- The published game keeps its real version number: the Pages deploy re-stamps with the version in `game/sw.js` instead of a fixed 1.14.3.
+- The Xbox canoe test aims at the hull from the swimmer's actual eye height.
+
 # 1.14.3 — Don Álvaro's supplied model and replacement hairpiece
 
 - Use the author's full 2K body model and the replacement hairpiece from Don_Alvaro_Hair_Codex.zip for the founder. Preserve the supplied face, body proportions, UVs, texture maps and four skin weights; normalize height to 1.72 m and fit the hair to his scalp.
