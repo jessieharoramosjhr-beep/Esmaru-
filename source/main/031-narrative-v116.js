@@ -15,7 +15,7 @@
    With uL116On=0 (interiors, character creator, Town View, Settings > Shadows off) every patched expression falls
    back exactly to the old one. Opt a shader out with the comment nolight116 inside a block comment in its fragment source.
    Lights from others: HH.on('light116:lights', list => { list.push({x,y,z,r,c:[r,g,b],i}); return list; }, {id, owner}).
-   Performance quality: a 1024 shadow map, one sample and four lights. Balanced and High: 2048, five samples, eight lights. */
+   Performance quality: a 1024 shadow map, one sample and four lights. Balanced and High: 2048, four or eight samples, eight lights. */
 const L116 = { ok: false, der: false, progs: [], mk0: null, fbo: null, tex: null, rb: null, N: 0, R: 44, D: 110, M: new Float32Array(16),
   ivp: new Float32Array(16), dprog: null, iprog: null, ibuf: null, st: null, pl: new Float32Array(32), pc: new Float32Array(32), np: 0,
   lights: [], lightT: 0, active: false, lastOn: -1, frame: 0, cast: { n: 0 }, sky: null, stat: { casters: 0, ms: 0, lights: 0 } };
@@ -35,11 +35,43 @@ uniform float uL116Rf;uniform vec4 uL116Cp;
 varying L116Q vec3 vL116W;
 vec3 L116K,L116A,L116P,L116B,L116Ld;float L116S;vec4 L116R;vec3 L116Sp;
 L116Q float l116u(L116Q vec4 c){return dot(c,vec4(1.,1./255.,1./65025.,1./16581375.));}
-float l116sh(L116Q vec3 w,vec3 n){L116Q vec4 q=uL116M*vec4(w+n*uL116SP.z,1.);L116Q vec3 p=q.xyz*.5+.5;vec2 e=abs(p.xy-.5)*2.;float ed=max(e.x,e.y);if(ed>=1.||p.z>=1.)return 1.;
-L116Q float b=p.z-uL116SP.w;L116Q float t=uL116SP.x;float s=step(b,l116u(texture2D(uL116Sh,p.xy)));
-if(uL116SP.y>1.5){s+=step(b,l116u(texture2D(uL116Sh,p.xy+vec2(t,t*.45))));s+=step(b,l116u(texture2D(uL116Sh,p.xy+vec2(-t*.45,t))));s+=step(b,l116u(texture2D(uL116Sh,p.xy+vec2(-t,-t*.45))));s+=step(b,l116u(texture2D(uL116Sh,p.xy+vec2(t*.45,-t))));
-if(uL116SP.y>5.5){L116Q float t2=t*2.1;s+=step(b,l116u(texture2D(uL116Sh,p.xy+vec2(t2*.3,t2))));s+=step(b,l116u(texture2D(uL116Sh,p.xy+vec2(-t2,t2*.3))));s+=step(b,l116u(texture2D(uL116Sh,p.xy+vec2(-t2*.3,-t2))));s+=step(b,l116u(texture2D(uL116Sh,p.xy+vec2(t2,-t2*.3))));s*=1./9.;}else s*=.2;}
-return mix(s,1.,smoothstep(.8,1.,ed));}
+// Compare packed depths before interpolating. Linear filtering the packed
+// RGBA texture itself would mix unrelated depths across silhouettes.
+L116Q float l116depth(L116Q vec2 uv){return l116u(texture2D(uL116Sh,uv));}
+float l116sh(L116Q vec3 w,vec3 n){
+  float grazing=1.-abs(clamp(dot(n,uL116D),-1.,1.));
+  L116Q vec4 q=uL116M*vec4(w+n*uL116SP.z*(.24+.76*grazing),1.);
+  L116Q vec3 p=q.xyz*.5+.5;
+  vec2 e=abs(p.xy-.5)*2.;float ed=max(e.x,e.y);
+  if(ed>=1.||p.z>=1.||p.z<=0.)return 1.;
+  L116Q float b=p.z-uL116SP.w*(1.+1.6*grazing);
+  L116Q float t=uL116SP.x;
+  float s;
+  if(uL116SP.y<1.5){
+    s=step(b,l116depth(p.xy));
+  }else{
+    L116Q vec2 f=fract(p.xy/t-.5);
+    L116Q vec2 uv=p.xy-f*t;
+    L116Q vec4 z=vec4(l116depth(uv),l116depth(uv+vec2(t,0.)),
+                       l116depth(uv+vec2(0.,t)),l116depth(uv+vec2(t)));
+    vec4 lit=step(vec4(b),z);
+    vec2 row=mix(lit.xz,lit.yw,f.x);
+    s=mix(row.x,row.y,f.y);
+    if(uL116SP.y>5.5){
+      // Orthographic depth is linear. Estimate blocker separation from
+      // the four inner taps, then widen the outer ring for raised casters.
+      float gap=dot(max(vec4(b)-z,vec4(0.)),vec4(.25));
+      float pen=smoothstep(.0003,.018,gap);
+      L116Q vec2 r=vec2(1.,.42)*t*(1.08+1.25*pen);
+      L116Q vec2 v=vec2(-r.y,r.x);
+      L116Q vec4 outerZ=vec4(l116depth(p.xy+r),l116depth(p.xy-r),
+                            l116depth(p.xy+v),l116depth(p.xy-v));
+      float outerLit=dot(step(vec4(b),outerZ),vec4(.25));
+      s=mix(s,outerLit,.24+.26*pen);
+    }
+  }
+  return mix(s,1.,smoothstep(.8,1.,ed));
+}
 vec3 l116pts(L116Q vec3 w,vec3 n){vec3 s=vec3(0.);for(int i=0;i<${N};i++){vec4 p=uL116PL[i];if(p.w>0.){L116Q vec3 d=p.xyz-w;float r2=dot(d,d);float R2=p.w*p.w;if(r2<R2){float a=1.-r2/R2;a*=a*(1./(1.+r2*.05));float nl=clamp(dot(n,d)*inversesqrt(r2+.0001)*.7+.3,0.,1.);s+=uL116PC[i].rgb*a*nl;}}}return s;}
 vec3 l116fog(vec3 fc){if(uL116On<.5)return fc;vec3 v=normalize(vL116W-uL116Cam);float mu=max(dot(v,uL116SD),0.);return fc+uL116FS*(pow(mu,6.)*.42+pow(mu,40.)*.45);}
 `;
@@ -58,11 +90,15 @@ function l116Patch(vs, fs) {
   /* fragment */
   const smooth = /varying\s+vec3[^;]*\bvN\b/.test(fs), ownKey = fs.indexOf('uShade') >= 0, terrain = fs.indexOf('uCut') >= 0 && fs.indexOf('vUV') >= 0;
   const grass = /attribute\s+float\s+aW/.test(vs), ibFol = fs.indexOf('uFoliage64') >= 0, inst = /attribute\s+vec4\s+iA/.test(vs);
-  const loff = grass ? '.2' : inst ? '.34' : terrain ? '.04' : '.08';
+  const loff = grass ? '.095' : inst ? '.15' : terrain ? '.014' : '.035';
   let head = fs.slice(0, mm.index), body = fs.slice(mm.index + mm[0].length);
   head = head.replace('return mix(c,fc,f*f*(3.-2.*f));', 'fc=l116fog(fc);return mix(c,fc,f*f*(3.-2.*f));');
   body = body.replace(/\buSkyCol\b/g, 'L116K').replace(/vec3\(\.80,\.88,1\.\)\*uAmb/g, '(L116A*uAmb+L116P)').replace(/vec3\(1\.,\.74,\.44\)\*/g, 'L116B*')
     .replace(/uShOn>0\./g, 'uShOn*(1.-uL116On)>0.').replace(/uShK>0\./g, 'uShK*(1.-uL116On)>0.').replace(/normalize\(vec3\(\.4,\.8,-\.45\)\)/g, 'L116Ld');
+  // Local light adds to daylight on terrain and walls even when the sky
+  // is brighter. Leave the fallback and the shadowed ambient floor intact.
+  if (terrain) body = body.replace('(L116A*uAmb+L116P)', '(L116A*uAmb)')
+    .replace('max(sky,amb)+bl', 'max(sky,amb)+bl+L116P');
   let water = '';
   if (terrain && body.indexOf('vec3 Hh=normalize(Vv+L116Ld);') >= 0) {
     water = 'uniform float uL116RfOn;uniform sampler2D uL116RfT;uniform vec2 uL116RfPx;';
@@ -83,7 +119,7 @@ function l116Patch(vs, fs) {
   const hnUse = (terrain || grass) ? `{vec4 hn116=texture2D(uL116Hn,(vL116W.xz+.5)*uL116HW);vec2 q116=hn116.rg*2.-1.;vec3 g116=vec3(q116.x,sqrt(max(0.,1.-dot(q116,q116))),q116.y);` + (grass ? 'n116=g116;}' : 'if(n116.y>.3&&abs(vL116W.y-hn116.b*48.)<.45)n116=g116;}') : '';
   const pro = 'if(uL116Rf>.5&&dot(uL116Cp.xyz,vL116W)+uL116Cp.w<0.)discard;L116R=vec4(0.);L116Sp=vec3(0.);' + 'L116Ld=normalize(vec3(.4,.8,-.45));L116K=uSkyCol;L116A=vec3(.80,.88,1.);L116P=vec3(0.);L116B=vec3(1.,.74,.44);L116S=1.;'
     + `if(uL116On>.5){vec3 n116=${nrm};vec3 V116=uL116Cam-vL116W;if(dot(n116,V116)<0.)n116=-n116;` + hnUse
-    + 'L116Ld=uL116D;float sh116=l116sh(vL116W+uL116D*' + loff + ',n116);L116S=sh116;float up116=clamp(n116.y*.5+.5,0.,1.);vec3 hem116=mix(uL116G,uL116F,up116);' + key
+    + 'L116Ld=uL116D;float sh116=l116sh(vL116W+uL116D*' + loff + ',n116);L116S=sh116;float up116=clamp(n116.y*.5+.5,0.,1.);vec3 hem116=mix(uL116G,uL116F,up116);hem116*=mix(vec3(1.),vec3(.86,.91,.98),up116*(1.-sh116)*clamp(uL116C.r,0.,1.));' + key
     + 'L116A=mix(vec3(.64,.62,.58),vec3(.82,.9,1.06),up116)*(.72+.28*sh116);L116P=l116pts(vL116W,n116);L116B=vec3(1.,.62,.32)*.3*uL116Fl;}';
   let f = head + mm[0] + pro + body;
   f = f.slice(0, pm.index + pm[0].length) + l116Header() + (vnrm ? 'varying vec3 vN116;' : '') + hnU + water + f.slice(pm.index + pm[0].length);
@@ -330,7 +366,10 @@ function l116Reflect() {
 }
 function l116Camera() {
   if (!L116.active) return; const st = L116.st; if (!l116Inv(mVP, L116.ivp)) return;
-  const q = S.quality ?? 1, taps = q === 0 ? 1 : q === 1 ? 5 : 9, tx = 1 / L116.N, bias = q === 0 ? .1 : .07, soft = 1.3 + 1.2 * smooth(.5, .08, Math.abs(st.s));
+  const q = S.quality ?? 1, taps = q === 0 ? 1 : q === 1 ? 4 : 8, tx = 1 / L116.N;
+  // Scale the normal offset in world units and depth offset in light space.
+  const texel = 2 * L116.R * tx, bias = texel * 1.65;
+  const depthBias = texel * .55 / (2 * L116.D);
   const sunDirN = st.sunT;
   const rf = !!L116.refl, rOn = !rf && L116.rfOk ? 1 : 0;
   for (const pr of L116.progs) { const u = pr.u; gl.useProgram(pr.p);
@@ -340,7 +379,7 @@ function l116Camera() {
     if (!u.uL116On) continue;
     gl.uniform1f(u.uL116On, 1); gl.uniform3fv(u.uL116D, st.D); gl.uniform3fv(u.uL116C, st.C); gl.uniform3fv(u.uL116F, st.F); gl.uniform3fv(u.uL116G, st.G);
     gl.uniform3f(u.uL116Cam, camEx, camEy, camEz); if (u.uL116SD) gl.uniform3fv(u.uL116SD, sunDirN); if (u.uL116FS) gl.uniform3fv(u.uL116FS, st.fogS);
-    gl.uniformMatrix4fv(u.uL116M, false, L116.M); gl.uniform1i(u.uL116Sh, 6); gl.uniform4f(u.uL116SP, tx * soft, taps, bias, .0006); if (u.uL116Fl) gl.uniform1f(u.uL116Fl, L116.flick || 1); if (u.uL116Hn) { gl.uniform1i(u.uL116Hn, 7); gl.uniform1f(u.uL116HW, 1 / SX); }
+    gl.uniformMatrix4fv(u.uL116M, false, L116.M); gl.uniform1i(u.uL116Sh, 6); gl.uniform4f(u.uL116SP, tx, taps, bias, depthBias); if (u.uL116Fl) gl.uniform1f(u.uL116Fl, L116.flick || 1); if (u.uL116Hn) { gl.uniform1i(u.uL116Hn, 7); gl.uniform1f(u.uL116HW, 1 / SX); }
     if (u['uL116PL[0]'] || u.uL116PL) { gl.uniform4fv(u['uL116PL[0]'] || u.uL116PL, L116.pl.subarray(0, L116.NL * 4)); gl.uniform4fv(u['uL116PC[0]'] || u.uL116PC, L116.pc.subarray(0, L116.NL * 4)); } }
   gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, rOn ? L116.rfTex : null); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, L116.tex); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, L116.hnTex || null); gl.activeTexture(gl.TEXTURE0);
   gl.useProgram(progT.p);
