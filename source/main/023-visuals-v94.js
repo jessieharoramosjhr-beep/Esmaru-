@@ -1184,6 +1184,28 @@ function rig97PlantLeg(thighI, shinI, footI, L, D, planted, baseY, shinRx0, thig
 }
 const RIG97_PLANT102 = { thigh: 0 };
 
+/* 1.14.11 · one foot through a step. g: 0 heel strike, ~.06 foot flat, ~.3 mid-stance, ~.45 heel rise, ~.6 toe-off, then swing.
+   Returns [ankle, toes] in radians, positive = toes up. Values from normal gait (ankle about 6 degrees down after the heel lands,
+   about 8 up as the shin rolls over, 15 to 20 down at push-off; the toes bend up about 45 degrees at the ball before toe-off) and
+   checked against Jessie's barefoot side views. Running pushes harder; shoes and boots bend less at the ball. */
+const RIG97_ROLL1411 = {
+  g:     [0,   .06,  .30, .45, .55,  .62,  .70,  .80, .90, 1],
+  ankle: [.00, -.10, .14, .09, -.26, -.31, -.12, .02, .05, .00],
+  toe:   [.26, .00,  .00, .10, .62,  .70,  .22,  .10, .16, .26]
+};
+function ss1411(a, b, x) { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); }
+function rig97FootRoll(g, run, shoe) {
+  const R = RIG97_ROLL1411; let i = 0; while (i < R.g.length - 2 && g > R.g[i + 1]) i++;
+  const u = Math.max(0, Math.min(1, (g - R.g[i]) / (R.g[i + 1] - R.g[i]))), e = u * u * (3 - 2 * u);
+  let ankle = R.ankle[i] + (R.ankle[i + 1] - R.ankle[i]) * e, toe = R.toe[i] + (R.toe[i + 1] - R.toe[i]) * e;
+  /* the landing differs: barefoot the ankle meets the ground slightly pointed (about 4 degrees) and lowers to about 11; a shoe's
+     raised heel lands with the toes up (about 6 degrees) (fluoroscopy of barefoot and shod walking, Moore et al.) */
+  if (g < .12) { const land = 1 - ss1411(0, .12, g); ankle += shoe === 'bare' ? -.08 * land : .1 * land; }
+  if (ankle < 0) ankle *= 1 + .45 * (run || 0); toe *= 1 + .2 * (run || 0);
+  if (shoe === 'boots') { ankle *= .8; toe *= .45; } else if (shoe === 'shoes') toe *= .65;
+  return [ankle, toe];
+}
+
 function rig97Write(base, L, D, dn, o, A) {
   const t0 = (typeof performance !== 'undefined') ? performance.now() : 0;
   o = o || {};
@@ -1304,17 +1326,23 @@ function rig97Write(base, L, D, dn, o, A) {
   hTRS(L[10], rs10[0], rs10[1], rs10[2], shinR, 0, 0);
 
   const sPh = Math.sin(ph);
-  const footHi = .11 + .10 * run;
-  const footLo = .14 + .12 * run;
-  const toeAmp = .18 + .22 * run;
-  const footPitchL = (sPh > 0 ? -footHi * sPh : -footLo * sPh) * m * red;
-  const footPitchR = (-sPh > 0 ? -footHi * (-sPh) : -footLo * (-sPh)) * m * red;
-  const toeL = Math.max(0, -sPh) * toeAmp * m * red;
-  const toeR = Math.max(0, sPh) * toeAmp * m * red;
+  /* 1.14.11 · the foot roll of a real step (Jessie's barefoot side views IMG_2574 and IMG_2580, and gait studies): the heel lands
+     with the toes lifted, the foot lowers flat, the shin rolls over it, the heel rises, the toes bend up at the ball of the foot
+     and the push-off points the foot, then it lifts level again to clear the ground. The old sine had the foot pointing down as
+     it reached forward and pulling up at push-off: the reverse. Positive is toes up (dorsiflexion / toe extension).
+     A shoe stiffens it: boots bend about half as far at the ball of the foot. A pose can set A.feet [ankleL, toeL, ankleR, toeR]. */
+  const shoe1411 = (o && o.shoes1411) || 'bare';
+  const gL = (((ph - Math.PI / 2) / (Math.PI * 2)) % 1 + 1) % 1, gR = (gL + .5) % 1;
+  const fL = rig97FootRoll(gL, run, shoe1411), fR = rig97FootRoll(gR, run, shoe1411);
+  const idleToe = shoe1411 === 'bare' && m < .12 && !o.fight ? Math.max(0, Math.sin(t * .7 + ((dn && dn.uid) || 0) % 5)) ** 6 * .22 * red : 0;
+  let footPitchL = fL[0] * m * red, toeL = fL[1] * m * red + idleToe, footPitchR = fR[0] * m * red, toeR = fR[1] * m * red + idleToe * .6;
+  /* feet turn out a little, about 7 degrees each (Jessie walking toward and away from the camera, IMG_2581) */
+  let footYawL = .12, footYawR = -.12;
+  if (A.feet) { footPitchL = A.feet[0]; toeL = A.feet[1]; footPitchR = A.feet[2]; toeR = A.feet[3]; footYawL = A.feet[4] || 0; footYawR = A.feet[5] || 0; }
   const lf22 = loc(22), lt23 = loc(23), rf24 = loc(24), rt25 = loc(25);
-  hTRS(L[22], lf22[0], lf22[1], lf22[2], footPitchL, 0, 0);
+  hTRS(L[22], lf22[0], lf22[1], lf22[2], footPitchL, footYawL, 0);
   hTRS(L[23], lt23[0], lt23[1], lt23[2], toeL, 0, 0);
-  hTRS(L[24], rf24[0], rf24[1], rf24[2], footPitchR, 0, 0);
+  hTRS(L[24], rf24[0], rf24[1], rf24[2], footPitchR, footYawR, 0);
   hTRS(L[25], rt25[0], rt25[1], rt25[2], toeR, 0, 0);
 
   let far = false;
@@ -1343,8 +1371,9 @@ function rig97Write(base, L, D, dn, o, A) {
      left, > 0 for the right. The old sin rule was a quarter step late and pulled the swinging foot down instead. */
   const cPh = Math.cos(ph);
   /* v1.12.25 claudeA: in the air (o.air124, set by the jump pose) no foot is planted, or the solver would stretch both legs to the ground */
-  const plantL = down106 || (o && o.air124) ? 0 : o.paleCapturePlant ? o.paleCapturePlant[0] : m < .12 ? 1 : Math.max(0, -cPh);
-  const plantR = down106 || (o && o.air124) ? 0 : o.paleCapturePlant ? o.paleCapturePlant[1] : m < .12 ? 1 : Math.max(0, cPh);
+  /* 1.14.11: a pose that lifts a foot off the ground (the kick) says which with A.plant [left, right] */
+  const plantL = down106 || (o && o.air124) ? 0 : A.plant ? A.plant[0] : o.paleCapturePlant ? o.paleCapturePlant[0] : m < .12 ? 1 : Math.max(0, -cPh);
+  const plantR = down106 || (o && o.air124) ? 0 : A.plant ? A.plant[1] : o.paleCapturePlant ? o.paleCapturePlant[1] : m < .12 ? 1 : Math.max(0, cPh);
   RIG97_PLANT102.thigh = thighL;
   const shinL2 = rig97PlantLeg(7, 8, 22, L, D, plantL, baseY, shinL, thighL, 0, 0, m);
   const thighL2 = RIG97_PLANT102.thigh;

@@ -1340,7 +1340,7 @@ if(P.riding){o.fight={st:'ride',k:1,gal:P.sprint?1:0,ph:P.bob||0};return o}
 if(CB.grap||CB.choke){o.fight={st:'grab',k:1};return o}
 if(CB.dodge){o.fight={st:'dodge',k:clamp(CB.dodge.t/.4,0,1),side:CB.dodge.side||1};return o}
 if(CB.block){o.fight={st:'block',k:1};return o}
-if(s&&s.kick){/* v111 claudeA: the third-person kick uses Claude B's kick pose (leg out at the contact, back on recovery) */o.fight={st:'kick',k:s.t<s.wind?s.t/s.wind*.99:.99*Math.max(0,1-(s.t-s.wind)/Math.max(.08,s.dur-s.wind)),side:1,dir:2,heavy:!!s.heavy};return o}
+if(s&&s.kick){/* v111 claudeA: the third-person kick uses Claude B's kick pose (leg out at the contact, back on recovery) */o.fight={st:'kick',k:s.t<s.wind?s.t/s.wind*.99:.99*Math.max(0,1-(s.t-s.wind)/Math.max(.08,s.dur-s.wind)),u:clamp(s.t/Math.max(.05,s.dur),0,1),w:clamp(s.wind/Math.max(.05,s.dur),.05,.95),side:1,dir:2,heavy:!!s.heavy};return o}/* 1.14.11: u and w (time through the kick, and the contact) let the pose tell the chamber from the recovery */
 if(s){o.fight={st:s.kind==='punch'?'punch':'swing',k:s.t<s.wind?s.t/s.wind*.7:.7+Math.min(.45,(s.t-s.wind)/Math.max(.08,s.dur-s.wind)*.45),side:s.side,dir:s.dir,straight:s.straight};return o}
 if(CB.aim){o.fight={st:'aim',k:1};return o}
 if(inp.mine||actionMineBurst>0){o.fight={st:'swing',k:(cbNow()*1.8)%1.15,side:1,dir:0};return o}
