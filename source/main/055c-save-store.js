@@ -4,7 +4,17 @@
 (function(){
  'use strict';
  const S=()=>window.EsmaruStore||null;
- {const old=startGame;startGame=function(){const st=S();if(st&&!st.isReady()){const a=arguments,self=this;try{loadingScreen('Opening your saved worlds…',8)}catch(_){}st.ready.then(()=>startGame.apply(self,a));return;}return old.apply(this,arguments);};}
+ /* 1.14.11: the title's live menu world is a creative world started through startGame. While saves were still loading
+    (an iPhone after a reload takes a while), its start waited here like any other and ran later without the menu-world
+    flag, so it became a real Creative game: it replaced the "reopen your island" continue after graphics were lost, put
+    the player in a fresh sandbox instead of First Light, and could autosave over that world's slot. Now the menu world
+    waits for the saves before it starts at all, a waiting start keeps what it was, and only the newest real start runs. */
+ let want=0;
+ {const old=startGame;startGame=function(){const st=S();if(st&&!st.isReady()){const a=arguments,self=this,demo=typeof DEMO94!=='undefined'&&DEMO94.starting;
+   if(!demo){const my=++want;try{loadingScreen('Opening your saved worlds…',8)}catch(_){}st.ready.then(()=>{if(my===want)startGame.apply(self,a);});}
+   else st.ready.then(()=>{if(want||DEMO94.realStart||!DEMO94.on||running)return;DEMO94.starting=true;try{startGame.apply(self,a);}finally{DEMO94.starting=false;}});
+   return;}return old.apply(this,arguments);};}
+ try{const ds=demo94Start;demo94Start=function(){const st=S();if(st&&!st.isReady()){st.ready.then(()=>demo94Start());return;}return ds.apply(this,arguments);};}catch(_){}
  const mb=n=>n>=1e9?(n/1e9).toFixed(1)+' GB':n>=1e6?(n/1e6).toFixed(1)+' MB':Math.max(1,Math.round(n/1e3))+' KB';
  function download(){const st=S();if(!st)return;const data=st.backup(),blob=new Blob([JSON.stringify(data)],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download='esmaru-worlds-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);

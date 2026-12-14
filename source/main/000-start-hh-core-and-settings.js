@@ -565,6 +565,10 @@ function meshChunk(c){
 const cv=$('#gl');
 /* Codex 1.3.1: avoid a multisampled render target on memory-limited iOS devices. */
 const iosGpu131=/iPhone|iPad|iPod/i.test(navigator.userAgent)||/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1;
+/* 1.14.11: a phone's graphics memory is small. The supplied character models (Álvaro, Cheto, Mantecas, Sofia, Lolo) carry
+   2048-pixel maps, about 22 MB of graphics memory each once uploaded; on an iPhone they are drawn at most 1024 pixels
+   (a quarter of that). Pass the loaded image; the result goes straight to texImage2D. */
+function texFit1411(im,max=1024){try{if(!iosGpu131||!(im.width>max||im.height>max))return im;const c=document.createElement('canvas');c.width=Math.min(max,im.width);c.height=Math.min(max,im.height);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c;}catch(_){return im;}}
 const glOptions131={antialias:!iosGpu131,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:false};
 let gl=cv.getContext('webgl',glOptions131)||cv.getContext('experimental-webgl',glOptions131);
 if(!gl){$('#wglfail').style.display='grid';throw new Error('no webgl')}

@@ -4,7 +4,7 @@
    Only Mantecas (the cream stray) wears it; until it has loaded, or if it fails, he keeps the one-piece body of 055zb. */
 const MANTECAS_MESH=(()=>{
  const asset={name:'Mantecas',ready:false,error:null,draws:0};
- asset.loading=CHETO_MESH.loadAsset(asset,'characters/mantecas/');
- const draw=catBody130;catBody130=function(e,B,Q){if(!asset.ready||e.kind!=='cream'||e.K?.name!=='Mantecas')return draw.apply(this,arguments);try{return CHETO_MESH.render(e,B,Q,asset);}catch(error){asset.error=String(error.stack||error);return draw.apply(this,arguments);}};
+ CHETO_MESH.lazy(asset,'characters/mantecas/');
+ const draw=catBody130;catBody130=function(e,B,Q){if(e.kind!=='cream'||e.K?.name!=='Mantecas')return draw.apply(this,arguments);if(!asset.ready){asset.load();return draw.apply(this,arguments);}try{return CHETO_MESH.render(e,B,Q,asset);}catch(error){asset.error=String(error.stack||error);return draw.apply(this,arguments);}};
  window.MANTECAS_MESH=asset;return asset;
 })();
