@@ -11,12 +11,12 @@ const root=path.resolve(__dirname,'../game');const server=http.createServer((req
 
 
  const out='/workspace/pale-capture/pets-in-game';fs.mkdirSync(out,{recursive:true});
- await page.waitForFunction(()=>window.CHETO_MESH?.ready&&Object.values(window.DOG_MESHES?.assets||{}).length===2&&Object.values(DOG_MESHES.assets).every(a=>a.ready),null,{timeout:120000});
+ await page.waitForFunction(()=>window.CHETO_MESH?.ready&&window.MANTECAS_MESH?.ready&&Object.values(window.DOG_MESHES?.assets||{}).length===2&&Object.values(DOG_MESHES.assets).every(a=>a.ready),null,{timeout:120000});
  await ev(`(()=>{let x=55,z=55,y=SEA+4;for(let dx=-6;dx<=6;dx++)for(let dz=-6;dz<=6;dz++)y=Math.max(y,groundY(x+dx,z+dz)+1);y=Math.min(SY-8,y);for(let dx=-6;dx<=6;dx++)for(let dz=-6;dz<=6;dz++)for(let h=y;h<SY-1;h++)setBlock(x+dx,h,z+dz,h===y?GRASS:AIR);window.__petReview={x:x+.5,y:y+1.001,z:z+3.5};Object.assign(P,{...__petReview,yaw:0,pitch:-.58,eye:1.3,vx:0,vy:0,vz:0,onGround:true,flying:false,inWater:false});IN.on=false;bmOn=false;closePanel();inMenu=paused=false;tod=.4;timeFrozen=true;S.dist=1;S.viewmodel=false;S.camera63='first';S.quality=0;HHPhone1202.scale=()=>1;S.autoPerf=false;DR.level=0;DR.scale=1;perfApply();resize();setHud(false);camFovY=()=>20*Math.PI/180;const old=updatePlayer;updatePlayer=function(dt){Object.assign(P,{...__petReview,vx:0,vy:0,vz:0,yaw:0,pitch:-.58,eye:1.3});};})()`);
- for(const [name,api]of [['Cheto','CHETO_MESH'],['Sofia','DOG_MESHES.assets.grey'],['Lolo','DOG_MESHES.assets.blonde']]){
+ for(const [name,api]of [['Cheto','CHETO_MESH'],['Mantecas','MANTECAS_MESH'],['Sofia','DOG_MESHES.assets.grey'],['Lolo','DOG_MESHES.assets.blonde']]){
   await ev(`(()=>{__strays111.free();const a=STRAY107.list.find(a=>a.K.name==='${name}');Object.assign(a,{x:__petReview.x,y:__petReview.y,z:__petReview.z-1.8,yaw:2.4,gone:false});__strays111.pose('${name}','idle');P.pitch=-.58;})()`);
   const start=await ev(`${api}.draws`);await page.waitForFunction(({api,start})=>__fix111.ev(`${api}.draws>${start}+3`),{api,start},{timeout:60000});
-  console.log(name,await ev(`({error:${api}.error,draws:${api}.draws,where:__strays111.where('${name}'),gl:gl.getError()})`));
+  const r=await ev(`({error:${api}.error,draws:${api}.draws,where:__strays111.where('${name}'),gl:gl.getError()})`);console.log(name,r);assert.equal(r.error,null,name+' mesh error');assert.equal(r.gl,0,name+' GL error');
   await page.screenshot({path:out+'/'+name.toLowerCase()+'.png',timeout:120000});
  }
  console.log('Errors',errors);console.log('Saved',out);

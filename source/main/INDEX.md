@@ -120,4 +120,5 @@ The files are pieces of one big script, not standalone modules: a function defin
 | `055zj-pale-encounters.js` | 54 | Hostile approach, pause/wave, backward steps facing the player, fast advance and direct-attack variation; path checks and reaction/combat interruptions; `PALE_ENCOUNTERS` |
 | `055zhb-face-take-data.js` | 3 | IMG_2523: baked 30 Hz face coefficients, neutral calibration, four face studio takes; no raw video/model |
 | `055zk-face-take.js` | 95 | Face retargeting to separate mouth/cheek/lip targets, per-eye gaze/blink, fine lip/jaw geometry, reference/heightened timing and mobile fallback; `PALE_FACE_CAPTURE` |
+| `055zx-mantecas-mesh.js` | 10 | Mantecas wears his supplied Meshy model, rigged to the 37-joint cat skeleton by `tools/mantecas/prepare_model.py` and `tools/cheto/export_model.py --pet mantecas`; drawn by `CHETO_MESH.render`; `MANTECAS_MESH` |
 | `056-close-and-service-worker.js` | 4 | closes the script; service worker registration. Loads last so every file before it, plant life and recorded effects included, runs inside the one program |
