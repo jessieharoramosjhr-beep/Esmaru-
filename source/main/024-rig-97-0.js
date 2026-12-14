@@ -585,7 +585,9 @@ function walk124Key(keys, ph) {
   return b + .5*t*((c-a) + t*((2*a-5*b+4*c-d) + t*(3*(b-c)+d-a)));
 }
 function walk124Weight(o, m) {
-  if (!m || !o || o.work || o.wave || o.act || o.service66 || o.air124 || o.paleCapturePlant ||
+  // lifeAct returns an envelope even on a completely ordinary walk.
+  const a=o?.act, busy=a && (a.raw || a.u && a.uw>0 || a.g && a.gw>0);
+  if (!m || !o || o.work || o.wave || busy || o.service66 || o.air124 || o.paleCapturePlant ||
       o.shoulder119 || o.lasso118 || o.bound63 || o.hold116 || o.ol119 || wk119Skip(o)) return 0;
   return 1 - gait99RunAmt(o.spd, 1);
 }
@@ -672,7 +674,15 @@ function cloth105Sway(dn, x, z, anim, mvf, yaw) {
       /* v104 Claude #2 · cadence: walk phase from this body's own ground speed and leg reach (no foot slide). */
       if ((mvf || 0) > .02 && !opts.armsOnly63 && !opts.viewmodel63) {
         const T = gait104Track(dn, x, z, performance.now() / 1000, anim, mvf, Object.assign({ age104: age }, opts));
-        if (T) { anim = T.ph; opts = Object.assign({}, opts, { spd104: T.spd }); }
+        if (T) {
+          const actor = opts.walkActor11410;
+          if (actor && !opts.player63 && !actor._force) {
+            if(T.R) npcReach11410.set(actor,T.R);
+            // Multiple render passes must read the same simulation phase.
+            T.ph=anim; T.spd=opts.spd;
+          }
+          anim = T.ph; opts = Object.assign({}, opts, { spd104: T.spd });
+        }
       } else if (dn && dn.uid != null && GAIT104_T.has(dn.uid)) {
         const T = GAIT104_T.get(dn.uid); T.x = x; T.z = z; T.t = performance.now() / 1000; T.spd = 0;
       }

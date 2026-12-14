@@ -4,6 +4,7 @@
    No camera or tracker runs in the game. See docs/PALE-PERFORMANCE.md. */
 const PALE_CAPTURE = (() => {
   const data = PALE_CAPTURE_DATA, keys = data.keys, states = new WeakMap();
+  const reactions=new WeakMap();
   const labClip = new URLSearchParams(location.search).get('pale');
   const lab = typeof CHARLAB !== 'undefined' && CHARLAB.on && data.clips[labClip]
     ? { clip: labClip, t0: performance.now() / 1000, time: null } : null;
@@ -41,16 +42,28 @@ const PALE_CAPTURE = (() => {
   }
   function prepare(dn, o, now, forced) {
     if (!api.on || !dn || !o || o.viewmodel63 || o.armsOnly63 || o.corpse63 || o.face?.dead || o.face?.lid >= 1) return null;
+    // A directed reaction owns the body until ragdoll takeover. Keep the
+    // latest recorded posture for the short handoff, never an idle loop.
+    const X=!forced && o.pale && CB.ex;
+    if(X?.ol119 && X.e && X.e===o.walkActor11410){
+      const prior=states.get(dn);
+      if(prior && prior.body && now-prior.time<.3 && X.t<.2)reactions.set(X,unpack(prior.last));
+      o.paleReaction11410=X;o.paleEntry11410=reactions.get(X);
+      states.delete(dn);return null;
+    }
     const select = forced ? { name: lab.clip, t: lab.time == null ? now - lab.t0 : lab.time, loop: data.clips[lab.clip].loop, body: true }
       : choose(o.pale, Number(dn.uid) || 0, now);
     if (!select) { states.delete(dn); return null; }
     let raw = at(select.name, select.t, select.loop), state = states.get(dn);
-    if (!state) { state = { name: select.name, since: now, last: raw }; states.set(dn, state); }
+    if (!state) { state = { name: select.name, since: now, entered: now, last: raw }; states.set(dn, state); }
     if (state.name !== select.name) { state.from = state.last; state.since = now; state.name = select.name; }
-    if (state.from && now - state.since < .24 && !forced) raw = mix(state.from, raw, clamp((now - state.since) / .24, 0, 1));
+    if (state.from && now - state.since < .24 && !forced) {
+      const t=clamp((now-state.since)/.24,0,1);
+      raw=mix(state.from,raw,t*t*(3-2*t));
+    }
     else state.from = null;
-    state.last = raw;
-    const weight = forced ? 1 : clamp((now - state.since) / .24, 0, 1);
+    state.last = raw;state.body=select.body;state.time=now;
+    const weight = forced ? 1 : clamp((now - state.entered) / .24, 0, 1);
     const q = unpack(raw);
     // The filmed anatomy stays natural; exaggerate timing and small asymmetries for the performance.
     if (!S.reduce) { q.headRoll = clamp(q.headRoll*1.25,-.65,.65); q.roll *= 1.1; }
@@ -73,7 +86,7 @@ const PALE_CAPTURE = (() => {
   drawHumanMesh = function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
     if (!api.on || !opts || (!opts.pale && !lab)) return draw.apply(this, arguments);
     try {
-      const forced = !!(lab && CHARLAB.people.some(p => p.dn === dn));
+      const forced = !!(lab && CHARLAB.people.some(p => p.dn === dn || (dn.uid != null && p.dn.uid === dn.uid)));
       if (forced && lab.clip !== 'prepareBody') {
         let pale = labDNA.get(dn);
         if (!pale) { pale = Object.assign({}, dn, { cann: 1, skinRGB: [.77,.755,.71], eye: EYE_COLS.length - 1, beard: 'none', blush: 0, _v: (Number(dn._v) || 0) + 91000 }); labDNA.set(dn, pale); }
@@ -85,7 +98,7 @@ const PALE_CAPTURE = (() => {
     } catch (e) { api.err = String(e && e.stack || e); return draw.apply(this, arguments); }
   };
   HH.on('poseBones:pose', (A, D, dn, o) => {
-    const C = o && o.paleCapture; if (!C || !C.body) return;
+    const C = o && o.paleCapture; if (!C || !C.body || o.ol119) return;
     const q = C.q, red = S.reduce ? .45 : 1, w = C.weight;
     // Replace old glitch angles, including their shoulder twists, rather than adding a second skeleton pose.
     const blend = (a,b) => a+(b-a)*w;
@@ -99,6 +112,12 @@ const PALE_CAPTURE = (() => {
     // Keep the live gait and terrain planting while moving. Still poses use measured knee softening.
     if ((A.m || 0) >= .12 && C.clip === 'stalk') {
       A.legs = null; // Discard the old Pale 'slide' and backwards-knee quirks; let the live gait write these legs.
+      // A previous explicit pose can leave both knees undefined.
+      // Restore Jessie's walk keys instead of the rig's sine fallback.
+      if(!Number.isFinite(A.kl)||!Number.isFinite(A.kr)){
+        const knees=gait99Knees(A.ph||0,A.m,A.st,gait99RunAmt(o.spd,A.m),o);
+        A.kl=knees.kl; A.kr=knees.kr;
+      }
       A.P0[0] = D.legLen;
     }
     if ((A.m || 0) < .12 || C.clip === 'backstep' || C.forced && C.clip !== 'stalk') {

@@ -207,6 +207,7 @@ function lifeOpts(e,o,d2){if(!o)return;const now=performance.now()/1000;const L=
   let dt=now-L.t;L.t=now;if(!(dt>0))dt=.016;dt=Math.min(.1,dt);
   const vx=e.vx||0,vz=e.vz||0,sp=Math.hypot(vx,vz);let dy=(e.yaw||0)-L.y;while(dy>Math.PI)dy-=6.2832;while(dy<-Math.PI)dy+=6.2832;L.y=e.yaw||0;
   L.tr+=(dy/dt-L.tr)*Math.min(1,dt*8);o.turn=L.tr;o.spd=sp;
+  if(e.type==='villager'||e.type==='husk'||e.type==='wanderer')o.walkActor11410=e;
   if(d2<(typeof PQ!=='undefined'?PQ.sway:420)){const W=windVec(now),ph=e.anim||0;const fx=-Math.sin(e.yaw||0),fz=-Math.cos(e.yaw||0);
     let tx=-vx*.055+W[0]+(-fz)*L.tr*.03,tz=-vz*.055+W[1]+fx*L.tr*.03;const fwd=.012+(sp>.25?.018:.008);tx+=fx*fwd;tz+=fz*fwd;if(sp>.3){tx+=-vz/sp*Math.sin(ph)*.034;tz+=vx/sp*Math.sin(ph)*.034}
     const K=58,C=7.5;L.vx+=(K*(tx-L.sx)-C*L.vx)*dt;L.vz+=(K*(tz-L.sz)-C*L.vz)*dt;L.sx+=L.vx*dt;L.sz+=L.vz*dt;

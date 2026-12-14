@@ -16,10 +16,11 @@ const ctx={SX:256,SZ:256,worldDrops:[],inp:{mx:0,mz:0},keys:{},S:{autojump:false
   groundY:()=>1,bodyBlocked111:(x,y)=>y<2};
 vm.runInNewContext([
   'const WALK111={skin:.0001};',
+  section('001','const stepAssist11410=', 'function updateEnt('),
   section('001','function moveBody(','if(typeof HH'),
   section('001','const GRAVITY1145','/* ===================== STATS'),
   section('000','function dropFloor1145','function collectNearbyDrop'),
-  'this.api={moveBody,updatePlayer,npcStep1145,fallStep1145,updateWorldDrops,landingDamage1145};'
+  'this.api={npcTravel11410,moveBody,updatePlayer,npcStep1145,fallStep1145,updateWorldDrops,landingDamage1145};'
 ].join('\n'),ctx);
 const {updatePlayer,npcStep1145,fallStep1145,updateWorldDrops,landingDamage1145}=ctx.api;
 function player(height=0){
@@ -85,3 +86,66 @@ for(let i=0;i<20;i++){
   assert(deck.onGround);near(deck.y,5.0001);
 }
 console.log('PASS stable landing on a raised block over terrain');
+// Same trajectory for a Pale or villager, independent of tick frequency.
+for(const fps of [15,30,60,90,120,144]){
+  const e={onGround:true,vx:0,vy:0,vz:0,dirx:1,dirz:0};
+  let x=0;
+  for(let i=0;i<fps;i++)x+=ctx.api.npcTravel11410(e,1.5,1/fps).x;
+  near(x,1.5*(1-(1-Math.exp(-10))/10));
+  const v=e.vx;e.onGround=false;e.dirx=-1;
+  let y=0,z=0;
+  for(let i=0;i<fps;i++){
+    const d=ctx.api.npcTravel11410(e,1.5,1/fps);
+    z+=d.x;y+=npcStep1145(e,1/fps,false);
+  }
+  near(z,v);near(e.vx,v);near(y,-9.80665/2);
+}
+console.log('PASS ground acceleration and unpowered horizontal flight at 15–144 FPS');
+// Isolate the Verlet integrator for one tick, then re-enable all constraints
+// for a drop onto a level floor. The player retains the previous setting.
+vm.runInNewContext(section('040','const RAG119 =','function rag119Tick(')+
+  'this.rig={step:rag119Step,K:RAG119,links:RAG119_LINKS,radii:RAG119_RAD};',ctx);
+ctx.surfY=()=>0;ctx.solidAt=()=>false;
+const rig=ctx.rig;
+function body(e){
+  const p=[[0,1,0],[0,1.38,0],[0,1.52,0],[0,1.62,0],[0,1.78,0]];
+  for(const d of [-1,1])p.push([d*.19,1.43,0],[d*.24,1.15,0],[d*.25,.9,-.05]);
+  for(const d of [-1,1])p.push([d*.1,1,0],[d*.1,.55,-.04],[d*.1,.1,0]);
+  for(const a of p)a[1]+=2;
+  return {e,p,q:p.map(a=>a.slice()),still:0,rest:rig.links.map(([i,j])=>Math.hypot(...p[i].map((n,k)=>n-p[j][k])))};
+}
+const it=rig.K.IT;rig.K.IT=0;
+for(const e of [ctx.P,{type:'villager'},{type:'husk'}]){
+  const r=body(e);rig.step(r,1/60);near(r.p[0][1],3-(e===ctx.P?12.5:9.80665)/3600);
+}
+rig.K.IT=it;
+const dummy=body({type:'husk'});
+for(let i=0;i<240;i++){
+  rig.step(dummy,1/60);
+  assert(dummy.p.every((a,k)=>a.every(Number.isFinite)&&a[1]>=rig.radii[k]-.00001));
+}
+assert(dummy.p[0][1]<1.2);
+console.log('PASS Pale and villager ragdoll gravity and floor contact');
+// Route the production entity tick across a raised deck, into a wall,
+// and off a ledge. Supply intent only, leaving motion to the real solver.
+vm.runInNewContext(section('001','function updateEnt(','function explode(')+
+  section('024','const GAIT104 =','function gait104LegScale(')+
+  'const npcReach11410=new WeakMap();this.tick=updateEnt;',ctx);
+Object.assign(ctx,{skyDay:()=>.4,litAt:()=>false,faceTo(){},hop837(){},
+  cbAI:e=>{e.dirx=1;e.wantSp=1.6;return true;}});
+for(const type of ['villager','husk']){
+  const e={type,def:{w:.3,h:1.8},t:0,x:10,y:5.0001,z:10,anim:0,
+    vx:0,vy:0,vz:0,onGround:true};
+  ctx.bodyBlocked111=(x,y)=>y<5;
+  for(let i=0;i<60;i++)ctx.tick(e,1/60);
+  assert(e.anim>0&&e.onGround);near(e.x,10+1.6*(1-(1-Math.exp(-10))/10));
+  const phase=e.anim,wall=e.x;
+  ctx.bodyBlocked111=(x,y)=>y<5||x>wall;
+  for(let i=0;i<10;i++)ctx.tick(e,1/60);
+  near(e.anim,phase);near(e.x,wall);
+  ctx.bodyBlocked111=(x,y)=>y<2;
+  e.vx=1.6;
+  for(let i=0;i<24;i++)ctx.tick(e,1/60);
+  near(e.anim,phase);near(e.y,5.0001-.5*9.80665*.4**2);assert(!e.onGround);
+}
+console.log('PASS no villager or Pale stride advance against a wall or in flight');

@@ -48,6 +48,7 @@ const PALE_FACE_CAPTURE = (() => {
     f._capture2523=q;
     return f;
   }
+  const liveFaces=new WeakMap();
   function apply(dn,o,now,forced) {
     if(!api.on||!o.paleCapture)return;
     const C=o.paleCapture,lab=forced?PALE_CAPTURE.lab:null;
@@ -56,7 +57,21 @@ const PALE_FACE_CAPTURE = (() => {
     const name=named || (C.clip==='grin'||C.clip==='beckon'?'faceSmile':C.clip==='rakeLeft'||C.clip==='rakeRight'?'faceFade':'faceRecognition');
     const c=D.clips[name],time=named?(lab.time==null?now-lab.t0:lab.time):now+(Number(dn.uid)||0)*.13;
     const enhance=lab?!lab.reference:api.style==='heightened';
-    const q=performance(name,time,enhance,Number(dn.uid)||0,!named);if(!q)return;
+    const cue=o.pale?.act?.faceTime;
+    const directed=!forced && enhance && !S.reduce && Number.isFinite(cue);
+    const track=directed?'faceCloseup':name;
+    const q=performance(track,directed?cue:time,enhance,Number(dn.uid)||0,!named&&!directed);if(!q)return;
+    if(!forced){
+      let s=liveFaces.get(dn);
+      if(!s || now-s.last>.4 || now<s.last){s={track};liveFaces.set(dn,s);}
+      if(s.track!==track){s.from=s.q;s.start=now;s.track=track;}
+      if(s.from){
+        const t=clamp((now-s.start)/.2),w=t*t*(3-2*t);
+        for(const key of D.keys)q[key]=s.from[key]+(q[key]-s.from[key])*w;
+        if(t>=1)s.from=null;
+      }
+      s.last=now;s.q=q;
+    }
     const mapped=map(q,BFACE.n>=56),weight=C.weight;
     for(const [k,v] of Object.entries(mapped))if(typeof v==='number')o.face[k]=(o.face[k]||0)*(1-weight)+v*weight;
     o.face._capture2523=q;
@@ -66,7 +81,7 @@ const PALE_FACE_CAPTURE = (() => {
     const target=forced?0:clamp(o.pale?.look||0,-.6,.6)*.5;
     o.face.lx=(gazeL[0]+gazeR[0])*.5+target;o.face.ly=(gazeL[1]+gazeR[1])*.5;
     o.face._captureGaze=[gazeL[0]+target,gazeL[1],gazeR[0]+target,gazeR[1]];
-    o.faceCapture={q,name,enhance,weight,forced};
+    o.faceCapture={q,name:track,enhance,weight,forced};
   }
   const uniforms=faceUniforms;
   faceUniforms=function(pr,dn,age,o) {

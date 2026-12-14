@@ -478,6 +478,20 @@ function updateSpawns(dt){
 }
 function steer(e,tx,tz,speed,dt){const dx=tx-e.x,dz=tz-e.z,l=Math.hypot(dx,dz);if(l<.05){e.dirx=e.dirz=0;return}e.dirx=dx/l;e.dirz=dz/l;e.wantSp=speed}
 function faceTo(e,dx,dz,rate,dt){const ty=Math.atan2(-dx,-dz);let d=ty-e.yaw;while(d>Math.PI)d-=6.2832;while(d<-Math.PI)d+=6.2832;e.yaw+=d*Math.min(1,rate*dt)}
+// Ground traction follows the same exponential response as the player.
+// In free flight there is no traction. Contacts still cancel blocked velocity.
+const stepAssist11410=new WeakSet();
+function npcTravel11410(e, speed, dt) {
+  // Route hops need their existing forward assist once the obstruction
+  // clears. Otherwise contact zeroes velocity and the walker hops in place.
+  const grounded=(e.onGround && e.vy<=0) || stepAssist11410.has(e);
+  const k=grounded ? -Math.expm1(-10*dt) : 0;
+  const dx=(e.dirx*speed-e.vx), dz=(e.dirz*speed-e.vz);
+  const a=grounded ? dt-k/10 : 0;
+  const x=e.vx*dt+dx*a, z=e.vz*dt+dz*a;
+  e.vx+=dx*k; e.vz+=dz*k;
+  return {x,z};
+}
 function updateEnt(e,dt){
   const def=e.def;e.t+=dt;if(e.hurt>0)e.hurt-=dt;
   const dx=P.x-e.x,dz=P.z-e.z,dist=Math.hypot(dx,dz);const day=skyDay();
@@ -535,13 +549,26 @@ function updateEnt(e,dt){
   if(e.type==='villager'&&e.hidden){e.vx=e.vz=0;return}
   if(faceP||e._faceP)faceTo(e,dx,dz,e._faceP?12:6,dt);else if(e.dirx||e.dirz)faceTo(e,e.dirx,e.dirz,7,dt);e._faceP=false;
   // physics
-  const sp=e.wantSp*(inW?.6:1);const k=1-Math.exp(-10*dt);e.vx+=(e.dirx*sp-e.vx)*k;e.vz+=(e.dirz*sp-e.vz)*k;
+  const sp=e.wantSp*(inW?.6:1);const person=!inW && (e.type==='villager'||e.type==='husk'||e.type==='wanderer');
+  const travel=person ? npcTravel11410(e,sp,dt) : null;
+  if(!travel){const k=1-Math.exp(-10*dt);e.vx+=(e.dirx*sp-e.vx)*k;e.vz+=(e.dirz*sp-e.vz)*k;}
   const travelY=npcStep1145(e,dt,inW);
   // don't walk into lit zones (hostiles)
-  if((e.type==='husk'||e.type==='burster'||(e.type==='wanderer'))&&(e.dirx||e.dirz)){const nx=e.x+e.dirx*.8,nz=e.z+e.dirz*.8;if(litAt(nx,e.y,nz)&&!litAt(e.x,e.y,e.z)){e.vx=0;e.vz=0}}
-  moveBody(e,e.vx*dt,travelY,e.vz*dt,def.w,def.h);
-  if((e.hitX||e.hitZ)&&e.onGround&&(e.dirx||e.dirz)){if(typeof hop837==='function')hop837(e);else e.vy=8*launchScale1145}
-  e.anim+=Math.hypot(e.vx,e.vz)*dt*((typeof gait99StrideK==='function')?gait99StrideK(Math.hypot(e.vx,e.vz)):(typeof HU!=='undefined'&&HU.strideK||2.6));
+  if((e.type==='husk'||e.type==='burster'||(e.type==='wanderer'))&&(e.dirx||e.dirz)){const nx=e.x+e.dirx*.8,nz=e.z+e.dirz*.8;if(litAt(nx,e.y,nz)&&!litAt(e.x,e.y,e.z)){e.vx=0;e.vz=0;if(travel)travel.x=travel.z=0}}
+  const x0=e.x,z0=e.z,stance=e.onGround && e.vy<=0;
+  moveBody(e,travel?travel.x:e.vx*dt,travelY,travel?travel.z:e.vz*dt,def.w,def.h);
+  if(e.onGround||inW)stepAssist11410.delete(e);
+  if((e.hitX||e.hitZ)&&e.onGround&&(e.dirx||e.dirz)){
+    if(typeof hop837==='function')hop837(e);else e.vy=8*launchScale1145;
+    if(person && e.vy>0)stepAssist11410.add(e);
+  }
+  if(person){
+    // Advance the recorded gait only over actual supported travel.
+    if(stance && e.onGround){
+      const d=Math.hypot(e.x-x0,e.z-z0);
+      if(d>0 && dt>0)e.anim+=d*gait104StrideK(d/dt,npcReach11410.get(e));
+    }
+  }else e.anim+=Math.hypot(e.vx,e.vz)*dt*((typeof gait99StrideK==='function')?gait99StrideK(Math.hypot(e.vx,e.vz)):(typeof HU!=='undefined'&&HU.strideK||2.6));
   if(e.y<-5){if(e.type==='villager'&&town.hall){e.x=town.hall.cx;e.z=town.hall.cz+2.5;e.y=town.hall.y+1;e.vy=0}else e.dead=true}
 }
 function explode(e){e.dead=true;const d=Math.hypot(P.x-e.x,P.z-e.z);burstCol(e.x,e.y+.8,e.z,[.95,.55,.2],S.reduce?10:22,6);burstCol(e.x,e.y+.8,e.z,[.3,.6,.5],S.reduce?6:12,5);noiseHit(.5,.3,500);
@@ -559,9 +586,48 @@ function killEnt(e){e.dead=true;burstCol(e.x,e.y+e.def.h*.5,e.z,[.8,.75,.7],8,3)
   else if(e.type==='wanderer'){giveItem('fiber',2);if(Math.random()<.5)giveItem('coal',1);tribe.agg=Math.min(1,tribe.agg+.15)}
   else if(e.type==='husk'){giveItem('stick',1+((Math.random()*2)|0));if(Math.random()<.4)giveItem('fiber',1)}
   else if(e.type==='burster'){giveItem('coal',1+((Math.random()*2)|0))}}
+// One spatial index per tick for the route followers. No serialised crowd state.
+const footTraffic11410=new Map(), npcReach11410=new WeakMap();
+function indexTraffic11410(people){
+  footTraffic11410.clear();
+  for(const e of people){
+    if(e.type!=='villager'||!e.v||e.dead||e.hidden||e.v.sleeping||e.carried63)continue;
+    const id=Math.floor(e.x/4)+Math.floor(e.z/4)*SX;
+    let cell=footTraffic11410.get(id);
+    if(!cell)footTraffic11410.set(id,cell=[]);
+    cell.push(e);
+  }
+}
+// Predict a crossing over the next second. Ease the pace only, so pathfinding
+// retains ownership of doorways and destinations. Never stop a whole queue.
+function crossingPace11410(e,speed){
+  if(!e.onGround||e.flee||e.brawl||e.v.report||speed<=0||speed>2.75)return speed;
+  const cell=Math.floor(e.x/4)+Math.floor(e.z/4)*SX;
+  let slow=0;
+  for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
+    const near=footTraffic11410.get(cell+j*SX+i);if(!near)continue;
+    for(const b of near){
+      if(b===e||b.dead||b.hidden||Math.abs(e.y-b.y)>.75)continue;
+      const x=b.x-e.x,z=b.z-e.z;
+      if(x*x+z*z>16||x*e.dirx+z*e.dirz<=0)continue;
+      const vx=e.dirx*speed-b.vx,vz=e.dirz*speed-b.vz;
+      const t=(x*vx+z*vz)/Math.max(.001,vx*vx+vz*vz);
+      if(t<=0||t>=1)continue;
+      const gap=Math.hypot(x-vx*t,z-vz*t);
+      if(gap>=1.2)continue;
+      const rel=e.v.dna&&b.v.dna ? LIFE68.relations[pair68(e,b)]||0 : 0;
+      const space=rel>=10?.76:rel<=-10?1.2:.96;
+      if(gap>=space||!lawLOS(e.x,e.y+1,e.z,b.x,b.y+1,b.z))continue;
+      const yieldMore=e.dirx*z-e.dirz*x>0;
+      slow=Math.max(slow,(yieldMore?.48:.32)*(1-t*t)*(1-gap/space));
+    }
+  }
+  return speed*(1-slow);
+}
 function updateEnts(dt){
   tribe.agg=Math.max(.05,tribe.agg-.004*dt*(P.hp>0?1:0));
   if(!hasEnemies())for(const e of ents)if(e.type==='wanderer'||e.type==='husk'||e.type==='burster')e.dead=true;
+  indexTraffic11410(ents);
   for(const e of ents){if(!e.dead)updateEnt(e,dt)}
   for(let i=ents.length-1;i>=0;i--)if(ents[i].dead)ents.splice(i,1);
   updateSpawns(dt);updateParts(dt)}

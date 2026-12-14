@@ -22,6 +22,43 @@ const server = http.createServer((req,res) => {
     const page=await ctx.newPage(),errors=[]; page.on('pageerror',e=>errors.push(e.message));
     await page.goto(`http://127.0.0.1:${server.address().port}/index.html?charlab&pale=watch`,{timeout:120000});
     await page.waitForFunction(()=>window.CHARLAB?.ready && window.__paleCapture?.applied>1,null,{timeout:120000});
+    const performanceChecks=await page.evaluate(()=>__fix111.ev(`(()=>{
+      const saved={ex:CB.ex,los:lawLOS,reduce:S.reduce,relations:LIFE68.relations};
+      try{
+        S.reduce=false;
+        const dn={uid:1432},actor={type:'husk'},C=PALE_CAPTURE;
+        const opts=(phase,t,faceTime)=>({walkActor11410:actor,pale:{look:0,act:{phase,t,faceTime}},face:{}});
+        const watch=opts('idle',0,5);
+        C.prepare(dn,watch,3,false);C.prepare(dn,watch,3.4,false);
+        const wave=opts('wave',0,6);
+        C.prepare(dn,wave,3.4,false);
+        if(wave.paleCapture.weight!==1||wave.paleCapture.q.la!==watch.paleCapture.q.la)throw Error('capture dropped at changeover');
+        const smile=opts('wave',2,9),fade=opts('backstep',2,17);
+        C.prepare(dn,smile,5,false);C.prepare(dn,fade,9,false);
+        if(smile.faceCapture.q.mouthSmileLeft<.8||fade.faceCapture.q.mouthSmileLeft>.2)throw Error('face cue');
+        const pose=()=>({la:0,lf:0,lz:0,ra:0,rf:0,rz:0,T1:[0,0,0],H1:[0,0,0],P0:[.9,0,0,0],m:0,legs:null});
+        CB.ex={e:actor,t:0,dur:1.55,ol119:{back:true}};
+        for(const t of [0,1.09,1.55]){
+          CB.ex.t=t;
+          const o=opts('idle',t),a=pose();
+          C.prepare(dn,o,9.01+t,false);
+          HH.run('poseBones:pose',a,{H:1.75,legLen:.9},dn,o);
+          if(!o.ol119||o.paleCapture||!a.legs?.every(Number.isFinite))throw Error('reaction override');
+          if(!t&&Math.abs(a.la-fade.paleCapture.q.la)>.001)throw Error('reaction lost mocap');
+          if(t===1.09&&a.P0[0]<.9-.2-.5*GRAVITY1145*.07**2-.00001)throw Error('gravity bound');
+          if(t===1.55&&Math.abs(a.P0[0]-.4)>.001)throw Error('handoff height');
+        }
+        const a={type:'villager',x:0,y:0,z:0,vx:1,vz:0,dirx:1,dirz:0,onGround:true,v:{dna:{uid:1}}};
+        const b={...a,x:1,z:.81,vx:0,vz:-.9,v:{dna:{uid:2}}};
+        indexTraffic11410([a,b]);lawLOS=()=>true;
+        LIFE68.relations={'1|2':12};const known=crossingPace11410(a,1.6);
+        LIFE68.relations['1|2']=-12;const wary=crossingPace11410(a,1.6);
+        if(!(wary<known&&wary>0))throw Error('social pace');
+        lawLOS=()=>false;if(crossingPace11410(a,1.6)!==1.6)throw Error('wall');
+        if(walk124Weight({act:{u:null,g:null},spd:1},1)!==1||walk124Weight({act:{g:'limp',gw:1}},1)!==0)throw Error('walk gating');
+        return {known,wary,entry:true};
+      }finally{CB.ex=saved.ex;lawLOS=saved.los;S.reduce=saved.reduce;LIFE68.relations=saved.relations;indexTraffic11410(ents);}
+    })()`));console.log('performance checks',performanceChecks);
     const report=await page.evaluate(()=>window.__fix111.ev(`(() => {
       const C=PALE_CAPTURE, finite=q=>Object.values(q).every(Number.isFinite), out={};
       out.samples=C.clips.map(name=>{const c=PALE_CAPTURE_DATA.clips[name];for(let t=0;t<=c.duration;t+=1/60)if(!finite(C.sample(name,t)))throw Error('nonfinite '+name);return {name,duration:c.duration,frames:c.frames.length};});
@@ -183,14 +220,15 @@ const server = http.createServer((req,res) => {
       const e={type:'husk',def:MOBS.husk,x:0,y:0,z:0,yaw:0,anim:0,hp:80,rnd:.25};
       const out=[];
       for(const state of [null,{phase:'wind',attack:'rakeLeft',t:.3,wind:.55,side:1},{phase:'strike',attack:'rakeRight',t:.12,side:-1}]) {
+        HU.builds=0; // Each synthetic frame gets the normal mesh build budget.
         e._pale63=state;const before=PALE_CAPTURE.applied,n=HU.q.length;
         cannibalDraw(e,0,1,1,0);
-        const q=HU.q[HU.q.length-1];if(!q || HU.q.length<=n || !q.o.pale?.act)throw Error('Pale not queued');
+        const q=HU.q[HU.q.length-1];if(!q || HU.q.length<=n || !q.o.pale?.act || q.o.walkActor11410!==e)throw Error('Pale not queued');
         const phase=q.o.pale.act.phase;flushHumans();
         if(PALE_CAPTURE.applied<=before)throw Error('entity renderer bypassed capture');
         out.push(phase);
       }
-      e.hitT=.2;e.hitDur=.36;e.hitKind='body';const before=PALE_CAPTURE.applied;
+      HU.builds=0;e.hitT=.2;e.hitDur=.36;e.hitKind='body';const before=PALE_CAPTURE.applied;
       cannibalDraw(e,0,1,1,0);flushHumans();if(PALE_CAPTURE.applied!==before)throw Error('captured a hit reaction');
       return {phases:out,err:PALE_CAPTURE.err};
     })()`));

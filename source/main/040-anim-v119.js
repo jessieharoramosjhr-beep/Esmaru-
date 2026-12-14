@@ -51,7 +51,8 @@ function rag119D(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 function rag119Orth(x, y) { const d = rag119D(x, y); return rag119N([x[0] - y[0] * d, x[1] - y[1] * d, x[2] - y[2] * d]); }
 function rag119Ground(x, z) { let g; try { g = surfY(x, z); } catch (_) { g = -1e9; } if (!(g > -1e8)) { try { g = groundY(Math.floor(x), Math.floor(z)) + 1; } catch (_) { g = 0; } } return g; }
 function rag119Step(R, dt) {
-  const p = R.p, q = R.q, n = 17, G = RAG119.G * dt * dt, damp = .992;
+  const gravity=R.e===P ? RAG119.G : -GRAVITY1145;
+  const p = R.p, q = R.q, n = 17, G = gravity * dt * dt, damp = .992;
   for (let i = 0; i < n; i++) { const a = p[i], b = q[i]; const vx = (a[0] - b[0]) * damp, vy = (a[1] - b[1]) * damp, vz = (a[2] - b[2]) * damp; b[0] = a[0]; b[1] = a[1]; b[2] = a[2]; a[0] += vx; a[1] += vy + G; a[2] += vz; }
   const gy = R.gy || (R.gy = new Float32Array(n)); for (let i = 0; i < n; i++) gy[i] = rag119Ground(p[i][0], p[i][2]);
   const L = RAG119_LINKS, rest = R.rest, sc = R.sc || 1;
@@ -924,6 +925,26 @@ HH.on('poseBones:pose', function (A, D, dn, o) { try {
   if (!o || BR119.noPose) return; const now = ol119Now();
   if (o.shoulder119) { ol119ShoulderBody(A, o, now, o.shoulder119.awake); o._an119 = true; o.ol119 = 1; return; }
   if (o.player63) { OL119.pc = (OL119.pc || 0) + 1; OL119.pv = [!!o.viewmodel63, !!o.armsOnly63, thirdPerson63()]; if (!o.viewmodel63 && !o.armsOnly63 && ol119PlayerPose(A, D, dn, o)) { o._an119 = true; o.ol119 = 1; OL119.pl = (OL119.pl || 0) + 1; } return; }
+  // Pale capture and cloth wrappers clone the options, losing WeakMap identity.
+  const scene=o.paleReaction11410;
+  if(scene && scene===CB.ex && scene.ol119){
+    const clip=scene.ol119.back?'stabbedBack':'stabbedFront';
+    const f={...an119Sample(AN119.clips[clip],scene.t)};
+    const q=o.paleEntry11410;
+    if(q && scene.t<.2 && !scene.ol119.down){
+      const t=Math.max(0,scene.t/.2),w=t*t*(3-2*t),red=S.reduce?.45:1;
+      for(const k of ['la','ra','lf','rf','lz','rz'])f[k]=q[k]+(f[k]-q[k])*w;
+      f.tp=q.lean*red*(1-w)+f.tp*w;
+      f.hp=q.headPitch*red*(1-w)+f.hp*w;
+    }
+    // The final knee drop cannot accelerate faster than free fall from
+    // the preceding key. Preserve the original endpoint and event clock.
+    if(scene.t>1.02 && f.y!=null){
+      const start=an119Sample(AN119.clips[clip],1.02).y;
+      f.y=Math.max(f.y,start-.5*GRAVITY1145*(scene.t-1.02)**2*1.75/(D.H||1.75));
+    }
+    an119Write(A,o,D,f,1,'all');o._an119=true;o.ol119=1;return;
+  }
   const e = AN119.who.get(o); if (!e) { ol119Gait(A, dn, o, null); return; }
   const X = CB.ex; if (X && X.ol119 && X.e === e) { an119Apply(A, o, X.ol119.back ? 'stabbedBack' : 'stabbedFront', X.t, 1, dn, D); o._an119 = true; o.ol119 = 1; return; }
   const T = CARRY63.task; if (T && T.kind === 'bind' && T.e === e && BODY63.phase === 'bind') { ol119HogPose(A, o, now + (e.seed72 || 0), true, Math.max(0, Math.min(1, (T.t - .9) / 2.2))); o._an119 = true; o.ol119 = 1; return; }

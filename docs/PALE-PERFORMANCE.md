@@ -55,3 +55,18 @@ CHROMIUM_PATH=/usr/bin/chromium node tests/pale-performance.cjs
 ```
 
 The retargeter writes a source SHA-256/coverage report beside the private tracking files. It expects these 512×910 portrait sources. A different performer, video layout or camera requires new neutral windows and reviewed takes.
+
+## 1.14.10 performance direction
+
+The wave should look almost reassuring until the Pale steps away. The pause before it varies from 0.68 to 1.06 seconds, selected once per encounter. In heightened mode, IMG_2523 runs through recognition at 5–6 seconds, the rising smile at 6–12.6 seconds and its release at 12.6–17.2 seconds as the character retreats. A short retreat can interrupt the release. Direct approaches skip this cue. Reduced motion and reference playback skip the new facial retiming.
+
+The body blends between recorded clips over 240 ms while the facial track blends independently over 200 ms. A switch between two full captures keeps the previous performance visible throughout. For an existing standing stabbing reaction, use a recent captured upper body for the first 200 ms when available, then let the existing reaction take over. Bound the last knee drop by free-fall displacement from the 1.02 second key. Keep hit events and the ragdoll handoff on their original clocks. There is no new recorded stabbing take.
+
+Ground displacement advances the walk cycle. In the air, horizontal momentum persists except for scripted traversal assistance and collisions. NPC free fall and the constrained ragdoll use 9.80665 m/s² before contact and damping. Route followers anticipate close crossings, easing their speed according to existing social relationships. They keep their assigned path.
+
+### Research and interpretation
+
+- [Facial asynchrony and uncanniness](https://pmc.ncbi.nlm.nih.gov/articles/PMC10714471/) found effects that varied with expression and actor. The existing delayed smile corner remains subtle. The new encounter cue lets the smile linger as the body retreats.
+- [Temporal uncertainty during threat anticipation](https://pmc.ncbi.nlm.nih.gov/articles/PMC7548695/) motivated varying the pause. Whether players find this unsettling still needs playtesting.
+- [Pedestrian anticipation](https://pubmed.ncbi.nlm.nih.gov/25526171/) informed the crossing check. The game uses a one-second closest-approach estimate and bounded slowing. [Interpersonal distance research](https://pmc.ncbi.nlm.nih.gov/articles/PMC10836711/) informed the social cue. The clearance values and timing choices are design parameters.
+- [NASA free fall](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/free-fall-without-air-resistance/) describes the constant-acceleration approximation for short falls.

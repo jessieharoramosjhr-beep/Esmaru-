@@ -431,7 +431,7 @@ function safeStandTeleport103(e,x,y,z){
 function followStep(e,dt){const v=e.v;const id=v.path[v.pi];const[x,y,z]=idxXYZ(id);const tx=x+.5,tz=z+.5;
   if(Math.hypot(tx-e.x,tz-e.z)<.38&&Math.abs(e.y-y)<1.5){v.pi++;return}
   const walk=villagerPace103(e,tx,tz);const sp=(walk!=null?walk:e.def.speed)*roadSpeed(x,z)*trafficSlow(x,z)*(v.sick>0?.7:1);
-  steer(e,tx,tz,sp,dt);addTraffic(x,z,dt,e);
+  steer(e,tx,tz,sp,dt);e.wantSp=crossingPace11410(e,e.wantSp);addTraffic(x,z,dt,e);
   v.lt+=dt;if(v.lt>2){const mv=Math.hypot(e.x-v.lx,e.z-v.lz);v.lx=e.x;v.lz=e.z;v.lt=0;if(mv<.4&&dt>0){v.stuck++;if(v.stuck>=2){if(!safeStandTeleport103(e,x,y,z)){e.x=tx;e.z=tz;e.y=y+.02;e.vy=0}v.stuck=0;v.pi++}}else v.stuck=0}}
 const hallGoal=()=>{const h=town.hall;if(!h)return null;/* Esmaru 1.1: no hall in the empty sandbox */return{goal:nearGoal(h.cx,h.cz,h.y,3),gx:h.cx,gy:h.y,gz:h.cz}};
 const propGoal=(p,r)=>()=>({goal:nearGoal(p.cx,p.cz,p.y,r),gx:p.cx,gy:p.y,gz:p.cz});
