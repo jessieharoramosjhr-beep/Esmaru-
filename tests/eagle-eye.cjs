@@ -61,9 +61,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* level III: tracking */
   await G(`(CB.eagle=0,document.body.classList.remove('eagle'),CORE.f=100,EAGLE1.gainXp(160-EAGLE1.S.xp,'test'),1)`);
   ok(await J(`EAGLE1.S.lvl`) === 2, 'level III at 160 experience');
-  await G(`(()=>{const e=__ee.deer;e.dead=false;const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);e.x=P.x+fx*16;e.z=P.z+fz*16;e.y=surfaceY(e.x,e.z);__ee.pale.dead=true;__ee.back.dead=true;P.pitch=-.12;return 1})()`);
+  await G(`(()=>{const e=__ee.deer;e.dead=false;const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);e.x=P.x+fx*16;e.z=P.z+fz*16;e.y=surfaceY(e.x,e.z);__ee.pale.dead=true;__ee.back.dead=true;P.pitch=Math.max(-.5,Math.min(.5,Math.atan2(e.y+1-(P.y+1.6),16)));return 1})()`);
   await page.waitForTimeout(400); await press(); await until(`CB.eagle>0&&EAGLE1.track===__ee.deer`);
-  ok(await J(`EAGLE1.track===__ee.deer`), 'the deer nearest your aim is tracked');
+  ok(await J(`EAGLE1.track===__ee.deer`), 'the deer nearest your aim is tracked ' + JSON.stringify(await J(`(()=>{const k=EAGLE1.track,e=__ee.deer,s=toScreen(e.x,e.y+1,e.z);return {track:k&&k.type,trackD:k&&Math.round(Math.hypot(k.x-P.x,k.z-P.z)),deerD:Math.round(Math.hypot(e.x-P.x,e.z-P.z)),deerScreen:s&&[s[0]|0,s[1]|0],deerDead:e.dead,pitch:+P.pitch.toFixed(2)}})()`)));
   for (let i = 0; i < 10; i++) { await G(`(()=>{const e=__ee.deer,fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);e.x+=fz*1.1;e.z-=fx*1.1;e.y=surfaceY(e.x,e.z);return 1})()`); await page.waitForTimeout(550); }
   await G(`(CB.eagle=.05,1)`); await page.waitForTimeout(800);
   s = await J(`{eagle:CB.eagle,prints:document.querySelectorAll('#eagleMarks em').length,trk:document.querySelectorAll('#eagleMarks span.trk,#eagleMarks u.trk').length,track:EAGLE1.track&&EAGLE1.track.type,deer:EAGLE1.track===__ee.deer}`);
