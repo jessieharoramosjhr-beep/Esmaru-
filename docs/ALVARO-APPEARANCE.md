@@ -20,6 +20,29 @@ The exporters generate the runtime mesh buffers, separate carrying-arm buffer, f
 
 `?charlab&alvaro` shows the supplied founder head; `?charlab&alvaro=body` shows the full supplied model. These views do not modify a saved wardrobe. `node tests/controller-alvaro.cjs` exercises the live Xbox Gamepad API paths for camera switching, movement, first-person camera mode, manual saving and restoration. The controller is emulated; no physical Xbox controller is attached to this environment.
 
+## Clothing: the supplied medieval outfit
+
+The author supplied `medieval_clothing_ass.zip`, a static Meshy FBX of 4,345 vertices with no skeleton: doublet, open coat, sleeves, hose and boots, belt with pouch and dagger, and a flat cap. The original FBX and its maps are kept in `source/characters/don-alvaro/outfit/`. It is now Álvaro's everyday clothing (`alvaroMedieval1`); the earlier note that clothing was deferred no longer applies to him.
+
+`tools/alvaro/export_outfit.py` (Blender or the `bpy` module) fits it to the supplied body:
+- The body's arms are posed 50° below horizontal.
+- The garment is mapped by landmarks (sole, crotch, armhole, shoulder, collar), with one lateral scale. Each sleeve is moved from its own armhole-to-cuff axis onto his shoulder-to-wrist axis.
+- Each vertex's distance from the skin is remapped monotonically, so the layers keep their order and stay outside the body.
+- Weights are blended from the nearest body surface in the right region (sleeves on their arm, hose on the legs).
+- The result is un-skinned to bind and re-skinned to the game's arms-down rest, exactly as the body is.
+
+Like the native garments, hanging cloth carries a sway weight. The coat and doublet skirts grow toward the hem, and the pouch and dagger toward their bottoms. The runtime drives it with the same per-person clothing spring and breeze (`cloth105Sway`, `uSw`). The coat skirt follows the thigh on its side, as native skirts do. This is skinning plus the game's spring sway, not a cloth simulation.
+
+The cap is fitted around the outside of the supplied hairpiece at the brow band and parented to the head joint. While it is worn, hair and scalp above `outfit.brim` are hidden. Skin under the outfit is drawn 1.6 cm inside it, in the cloth's dark under-layer colour, so small gaps read as shadow rather than holes. Feet under the boots are hidden.
+
+At any water's edge, **Look at your reflection** opens a mirrored view from the water. There he changes clothes, takes the cap off or puts it on, and turns the view around himself.
+
+`?charlab&alvaro=body&outfit=on` (or `outfit=nohat`) shows the outfit in the character lab. Rebuild with:
+
+```sh
+python tools/alvaro/export_outfit.py      # after export_model.py and export_hair.py
+```
+
 ## Earlier reference research
 
 The following notes informed the earlier reference study. They are not claims that the supplied AI mesh is an exact historical reconstruction.
