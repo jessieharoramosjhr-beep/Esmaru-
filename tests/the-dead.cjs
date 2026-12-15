@@ -20,8 +20,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(await J(`typeof ROT16==='object'&&!!WEB16.F.built`), 'the dead module is loaded');
   await G(`(S.mortal16=false,1)`);
 
-  /* places: a low coast cell, a high cell, the dry south */
-  const places = await J(`(()=>{const F=WEB16.F;let lo=-1,hi=-1,so=-1,ha=0,ss=1;for(let i=0;i<WEB16.N;i++){if(!F.land[i])continue;const a=F.alt[i];if(a<.2&&lo<0&&WEB16.sideOf(i)>-.1)lo=i;if(a>ha){ha=a;hi=i}const s=WEB16.sideOf(i);if(a<.25&&s<ss){ss=s;so=i}}const c=i=>({x:(i%WEB16.GX)*8+4,z:Math.floor(i/WEB16.GX)*8+4});return{coast:c(lo),peak:c(hi),south:c(so)}})()`);
+  /* places: a low coast cell, a high cell, the dry south (in the open: a body under a bush or tree is shaded and rots instead) */
+  const places = await J(`(()=>{const F=WEB16.F;let lo=-1,hi=-1,so=-1,ha=0,ss=1;for(let i=0;i<WEB16.N;i++){if(!F.land[i])continue;const a=F.alt[i];if(a<.2&&lo<0&&WEB16.sideOf(i)>-.1)lo=i;if(a>ha){ha=a;hi=i}const s=WEB16.sideOf(i);if(a<.25&&s<ss){ss=s;so=i}}const c=i=>({x:(i%WEB16.GX)*8+4,z:Math.floor(i/WEB16.GX)*8+4});const open=i=>{const o=c(i);for(let r=0;r<4;r++)for(let dz=-r;dz<=r;dz++)for(let dx=-r;dx<=r;dx++){const x=o.x+dx,z=o.z+dz;if(sunFrac(x,groundY(x,z)+1.5,z)>=1)return{x,z}}return o};return{coast:c(lo),peak:c(hi),south:open(so)}})()`);
   console.log('    places', JSON.stringify(places));
 
   /* a lone settler dies far away */

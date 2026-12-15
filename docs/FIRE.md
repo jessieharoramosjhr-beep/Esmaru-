@@ -92,6 +92,36 @@ inference from sourced facts. Gaps are named at the end.
 - **Fire as danger.** People caught in a running fire flee downhill and into the wind (the Keilan know this, newcomers
   often don't); those trapped upslope are burned, and the dead stay where they fell (ROT16).
 
+## People on fire, and the burned dead
+
+**Clothes on fire.**
+- **What fire services teach:** stop moving, drop to the ground, cover your face and roll until the flames are out. Running
+  feeds the fire and delays putting it out. A blanket or cloak thrown over a burning person smothers the flames when they
+  can't roll [S: [Phoenix Fire](https://phoenix.gov/fire/safety-information/fire-safety/stopdroproll),
+  [San José Fire](https://sanjoseca.gov/your-government/departments-offices/fire-department/public-education/fire-prevention/stop-drop-roll),
+  [Tennessee State Fire Marshal](https://www.tn.gov/commerce/news/2016/7/19/state-fire-marshal-children-often-get-confused-about-stop-drop-and-roll.html)].
+- **After:** cool the burn with cool running water for a long time (5 to 20 minutes, depending on the source) and cover it
+  with clean cloth; no grease or salves [S: [Cheshire Fire, British Burn Association advice](https://www.cheshirefire.gov.uk/your-safety/in-the-event-of-a-fire/burn-awareness),
+  [St John NZ](https://www.stjohn.org.nz/first-aid/first-aid-library/burns/)]. The rule was taught much later; in the 1400s,
+  whether someone dropped and rolled is down to know-how and luck [G].
+- **In the game [G]:** a burning person with fire know-how drops and rolls (their fire goes out fast and burns them less);
+  the rest panic and run, which feeds it. Rain and water put it out. The player and others can smother the flames.
+
+**The burned dead.**
+- **Pugilistic posture:** heat dries and shortens the muscles, and the flexors overpower the extensors, so the elbows,
+  knees, hips and fingers draw up like a boxer's. It happens whether the person was alive or dead when the heat reached
+  them, so it says nothing about how they died
+  [S: [Cranfield thesis on thermally induced movement](https://dspace.lib.cranfield.ac.uk/items/2b527286-d391-448b-b655-24f5cbd8e80f/full),
+  [ECR 2015 poster, pathophysiology of death in fire](https://epos.myesr.org/poster/esr/ecr2015/C-0859/Findings%20and%20procedure%20details),
+  [AAFS 2003 H38](https://www.aafs.org/sites/default/files/media/documents/AAFS-2003-H38.pdf)].
+- **Not universal:** a 2024 study found some victims' upper limbs end up extended rather than flexed
+  [S: [Harding, Márquez-Grant & Williams 2024, abstract](https://pubmed.ncbi.nlm.nih.gov/38266427/)]. The game varies it:
+  about one body in four keeps its arms out [G].
+- **In the game [G]:** charred dark skin with brown splits (the ROT16 tint), shrunk rather than bloated, slower to decay;
+  belongings name the dead. Muted, at a distance, never gore.
+- **Gap:** I found no source on how a heat-fixed body decays in the open compared with an unburned one; the slower rate
+  (half) is a game choice.
+
 ## Gaps
 - No measured rate of spread for Canarian fuel types; no direct flammability study for broom, heath or succulent scrub.
 - No 15th- or 16th-century Canarian fire ordinance found; the council's forest rules found are about felling and grazing.

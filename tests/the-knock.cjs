@@ -35,7 +35,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(/breath/i.test(look1) && /shaking|soaked/i.test(look1), 'the lamp shows breath in the cold and a soaked, shaking person');
   await page.screenshot({ path: path.join(OUT, '1-a-soaked-stranger.png') });
   await choose('^Keep the bar down');
-  const n1 = await J(`(()=>{const e=${E(ppl[0])},K=KNOCK16.current;for(let i=0;i<48&&!e.dead;i++){KNOCK16.hold(K);MORTAL16.step(e,.25)}tod=.27;KNOCK16.dawn(K);const p=props.find(p=>p.tid==='body'&&p.victim===e.v.name);const a=MORTAL16.weatherAt(e.x,e.z);return{core:+e.v.m16.core.toFixed(1),stage:e.v.m16.stage,wet:+e.v.m16.wet.toFixed(2),t:+a.t.toFixed(1),wind:+a.wind.toFixed(2),rain:+a.rain.toFixed(2),reg:WEB16.W.reg,inside:!!e.v.inside,sleeping:!!e.v.sleeping,hidden:!!e.hidden,fire:+MORTAL16.fireHeat(e.x,e.z).toFixed(1),result:K.result,dead:!!e.dead,atDoor:!!(p&&Math.hypot(p.cx-K.door.x,p.cz-K.door.z)<4),deadAtDoor:KNOCK16.STATS.deadAtDoor}})()`);
+  await J(`(()=>{const e=${E(ppl[0])},K=KNOCK16.current;for(let i=0;i<48&&!e.dead&&!e._m16dying;i++){KNOCK16.hold(K);MORTAL16.step(e,.25)}return 1})()`);
+  await page.waitForTimeout(2500); /* within 40 m the dead fall first (a second of animation), then lie */
+  const n1 = await J(`(()=>{const e=${E(ppl[0])},K=KNOCK16.current;tod=.27;KNOCK16.dawn(K);const p=props.find(p=>p.tid==='body'&&p.victim===e.v.name);const a=MORTAL16.weatherAt(e.x,e.z);return{core:+e.v.m16.core.toFixed(1),stage:e.v.m16.stage,wet:+e.v.m16.wet.toFixed(2),t:+a.t.toFixed(1),wind:+a.wind.toFixed(2),rain:+a.rain.toFixed(2),reg:WEB16.W.reg,inside:!!e.v.inside,sleeping:!!e.v.sleeping,hidden:!!e.hidden,fire:+MORTAL16.fireHeat(e.x,e.z).toFixed(1),result:K.result,dead:!!e.dead,atDoor:!!(p&&Math.hypot(p.cx-K.door.x,p.cz-K.door.z)<4),deadAtDoor:KNOCK16.STATS.deadAtDoor}})()`);
   console.log('    night 1', JSON.stringify(n1));
   ok(n1.dead && n1.atDoor && n1.result === 'dead at the door', 'kept outside in the front, they die, and the body is at the door at dawn');
   await clear();

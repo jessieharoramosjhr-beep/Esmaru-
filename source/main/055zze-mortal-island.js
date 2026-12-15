@@ -48,7 +48,8 @@ const MORTAL16 = (() => {
   /* warm places, refreshed every few seconds (not per frame) */
   let warm = [], warmT = 0;
   function warmList() { const t = performance.now(); if (t - warmT < 4000) return warm; warmT = t; warm = props.filter(p => p.t && (p.t.warm || p.tid === 'hearth' || p.tid === 'campfire' || p.tid === 'hall')); return warm; }
-  function fireHeat(x, z) { let h = 0; const L = warmList(); for (let i = 0; i < L.length; i++) { const p = L[i], d = Math.hypot(p.cx - x, p.cz - z); if (d < 6) h = Math.max(h, 14 * (1 - d / 6)); } return h; }
+  /* FIRE16 (055zzk) keeps the one list of lit fires: placed campfires, burning houses and field fires, lit or not */
+  function fireHeat(x, z) { if (typeof window !== 'undefined' && window.FIRE16) return window.FIRE16.heatAt(x, z); let h = 0; const L = warmList(); for (let i = 0; i < L.length; i++) { const p = L[i], d = Math.hypot(p.cx - x, p.cz - z); if (d < 6) h = Math.max(h, 14 * (1 - d / 6)); } return h; }
   function sheltered(e) {
     const v = e.v; if (v.inside || v.sleeping || e.hidden) return 1;
     try { if (typeof sunFrac === 'function' && sunFrac(Math.floor(e.x), e.y + 1.2, Math.floor(e.z)) === 0) return .8; /* integer cells: a fractional index reads as "roofed" */ } catch (_) {}

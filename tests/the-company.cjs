@@ -42,6 +42,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const stranger = await J(`(()=>{const c=${JSON.stringify(crew)};const e=ents.find(e=>e.type==='villager'&&!e.dead&&e.v&&!c.includes(e.v.name)&&!e.v.native63&&!(typeof FIFTEEN72!=='undefined'&&FIFTEEN72[e.v.name])&&(e.v.age??30)>=16&&(e.v.age??30)<60);if(!e)return null;e.x=P.x-Math.sin(P.yaw)*1.4;e.z=P.z-Math.cos(P.yaw)*1.4;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1;e.v.inside=false;e.v.sleeping=false;e.dirx=e.dirz=0;e.v.kh16=null;e.v.m16=null;const b=MORTAL16.body(e);b.core=33.2;b.wet=.8;b.stage='cold';return e.v.name})()`);
   console.log('    stranger', stranger);
   const pin = () => G(`(()=>{const e=${E(stranger)};e.x=P.x-Math.sin(P.yaw)*1.4;e.z=P.z-Math.cos(P.yaw)*1.4;e.dirx=e.dirz=0;e.v.cur=null;return 1})()`);
+  await G(`(()=>{tod=.42;for(const n of ${JSON.stringify(crew)}){const e=ents.find(e=>e.v&&e.v.name===n);if(e){e.v.sleeping=false;e.hidden=false}}return 1})()`); /* by day: the crew is awake to see it */
   const r0 = await rel();
   await pin();
   await page.evaluate(() => window.__padPress(3, 150)).catch(() => {}); await page.waitForTimeout(1500);
@@ -65,7 +66,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const r2 = await rel(), n2 = await notes(); console.log('    bar', JSON.stringify(r2), JSON.stringify(n2));
   await page.screenshot({ path: path.join(OUT, '2-the-bar-stays-down.png') });
   ok(r2[watcher] > r2a[watcher] && r2[healer] < r2a[healer], 'the watcher approves of the bar; the healer disapproves (' + watcher + ' ' + r2a[watcher] + '>' + r2[watcher] + ', ' + healer + ' ' + r2a[healer] + '>' + r2[healer] + ')');
-  const dawn = await J(`(()=>{const e=${E(vis)},K=KNOCK16.current;for(let i=0;i<96&&!e.dead;i++){KNOCK16.hold(K);MORTAL16.step(e,.25)}tod=.27;KNOCK16.dawn(K);return{dead:!!e.dead,core:+e.v.m16.core.toFixed(1),stage:e.v.m16.stage,fire:MORTAL16.fireHeat(e.x,e.z),result:K.result,log:COMP16.LOG.map(q=>q.kind)}})()`);
+  await J(`(()=>{const e=${E(vis)},K=KNOCK16.current;for(let i=0;i<96&&!e.dead&&!e._m16dying;i++){KNOCK16.hold(K);MORTAL16.step(e,.25)}return 1})()`);
+  await page.waitForTimeout(2500); /* within 40 m the dead fall first, then lie */
+  const dawn = await J(`(()=>{const e=${E(vis)},K=KNOCK16.current;tod=.27;KNOCK16.dawn(K);return{dead:!!e.dead,core:+e.v.m16.core.toFixed(1),stage:e.v.m16.stage,fire:MORTAL16.fireHeat(e.x,e.z),result:K.result,log:COMP16.LOG.map(q=>q.kind)}})()`);
   console.log('    dawn', JSON.stringify(dawn));
   ok(dawn.dead && dawn.log.includes('diedDoor'), 'they die at the door, and the company knows it (' + dawn.log.join(',') + ')');
 

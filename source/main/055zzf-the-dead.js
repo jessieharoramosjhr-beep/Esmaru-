@@ -28,6 +28,8 @@ const ROT16 = (() => {
     L[1] = clamp((a - 30) / 50, 0, 1) * (1 - d * .6) - clamp((a - 130) / 60, 0, 1) * .5;
     L[2] = clamp((a - 70) / 80, 0, 1) * (.4 + d) + clamp((a - 165) / 60, 0, 1) * (d > .55 ? 0 : 1);
     L[3] = clamp((a - 8) / 14, 0, 1) * (1 - clamp((a - 42) / 20, 0, 1)) - clamp((a - 50) / 60, 0, 1) * .8 - d * .3;
+    /* FIRE16: someone killed by fire is charred dark, the skin shrunk tight and split brown, never bloated [S: forensic texts] */
+    if (p.burned16) { L[0] = 0; L[1] = Math.max(L[1], .95); L[2] = Math.max(L[2], .35); L[3] = Math.min(L[3], -.35); }
     return L;
   }
   const uidOf = p => p.bodyDNA63 && p.bodyDNA63.uid;
@@ -44,6 +46,7 @@ const ROT16 = (() => {
     const t = tempAt(p.cx, p.cz), sun = (() => { try { return typeof sunFrac === 'function' ? sunFrac(Math.floor(p.cx), p.y + .5, Math.floor(p.cz)) : 1 } catch (_) { return 1 } })();
     let r = Math.max(0, t - 4) / 24 * dh; /* degree days */
     if (p.eaten72) r *= 2.2; /* scavengers open the body and speed it on */
+    if (p.burned16) r *= .5; /* heat-fixed tissue decays slowly [G] */
     p.add16 = (p.add16 || 0) + r;
     /* strong sun, dry ground and dry wind cure the skin before the rot takes it */
     const dryRate = (dryAt(p.cx, p.cz) * (.4 + sun * .6) - .55) * .03 * dh; if ((p.add16 || 0) < 95) p.dry16 = clamp((p.dry16 || 0) + dryRate, 0, 1);
