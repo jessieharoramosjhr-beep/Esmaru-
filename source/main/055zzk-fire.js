@@ -80,7 +80,7 @@ const FIRE16 = (() => {
   function playerSkill() { const R72 = typeof regard72 === 'function' ? regard72() : null; return clamp((P.fire16 ?? .4) + (R72 && R72.learned && (R72.learned.fire || R72.learned.hearth) ? .15 : 0), .1, .95); }
   function odds(skill, x, y, z, wet) {
     const rain = Math.min(1, WX.r || 0), open = exposed(Math.floor(x), Math.floor(y), Math.floor(z)), wind = Math.min(1.5, windNow());
-    const p = .32 + .55 * skill - (open ? rain * .75 : rain * .1) - wind * .16 - (wet || 0) * .35 + (open ? 0 : .08);
+    const p = .32 + .55 * skill - (open ? rain * .75 : rain * .1) - wind * .16 - (wet || 0) * .18 + /* a tinderbox is carried shut: wet clothes cost less than rain on the open fire site */ (open ? 0 : .08);
     return clamp(p, .03, .97);
   }
   function oddsWord(p) { return p > .8 ? 'easy' : p > .55 ? 'likely' : p > .3 ? 'chancy' : p > .12 ? 'poor' : 'hopeless'; }

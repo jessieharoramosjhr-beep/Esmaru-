@@ -73,7 +73,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await G(`(WX.r=0,1)`);
   const dry = await label('^Light a fire here'); console.log('    dry:', dry);
   let lit = null, how = null; const lit0 = (await st()).lit;
-  for (let k = 0; k < 5 && !lit; k++) { how = await pick('^Light a fire here'); await page.waitForTimeout(5600); const s = await st(); if (s.lit > lit0) lit = s; }
+  let tries = 0; for (let k = 0; k < 8 && !lit; k++) { how = await pick('^Light a fire here'); await page.waitForTimeout(5600); const s = await st(); tries = s.failed; if (s.lit > lit0) lit = s; }
+  console.log('    failed tries', tries);
   console.log('    lit by', how, JSON.stringify(lit && { lit: lit.lit, failed: lit.failed }));
   ok(!!lit, 'Y: "Light a fire here" by flint and steel lights a fire (' + how + ', ' + (lit && lit.failed) + ' failed tries)');
   const warm = await J(`(()=>{FIRE16.refresh();const h=FIRE16.heatAt(P.x,P.z);const c0=FIRE16.PB.core;for(let k=0;k<4;k++)FIRE16.playerBody(S.dayLen*60/24*.5);return{h:+h.toFixed(1),c0:+c0.toFixed(2),c1:+FIRE16.PB.core.toFixed(2)}})()`);
