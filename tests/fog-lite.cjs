@@ -12,10 +12,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const G = s => Promise.race([page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + e.message; } }, s), new Promise(r => setTimeout(() => r('EVAL TIMEOUT'), 120000))]);
   const J = async s => { const r = await G('JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };
   let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
-  const clear = async () => { for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Return to the island|Resume|Close|Go on|Continue|Carry on|Later|OK|Skip opening|Skip)/i.test(b.textContent.trim())); if (!b) return false; if (!(await window.__padChoose('^' + b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))) b.click(); return true; }).catch(() => false); if (!open) return; await page.waitForTimeout(400); } };
+  const clear = async () => { for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Return to the island|Resume|Close|Go on|Continue|Carry on|Later|OK|Skip opening|Skip|Lower your tools)/i.test(b.textContent.trim())); if (!b) return false; if (!(await window.__padChoose('^' + b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))) b.click(); return true; }).catch(() => false); if (!open) return; await page.waitForTimeout(400); } };
   const run = () => J(`running&&!inMenu&&!paused&&!CINE84.on&&!CINE69.scene`);
   for (let i = 0; i < 25; i++) { if (await run() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
   await clear();
+  /* scenes (a Keilan objecting to new walls, a talk) and menus pause the world: answer or close them until it runs */
+  const live = async () => { for (let k = 0; k < 6; k++) { if (await J(`running&&!inMenu&&!paused&&!(typeof CINE84!=='undefined'&&CINE84.on)&&!(typeof CINE69!=='undefined'&&CINE69.scene)`) === true) return true; await clear(); await page.evaluate(() => window.__padPress(1, 150)).catch(() => {}); await page.waitForTimeout(400); await page.evaluate(() => window.__padPress(8, 150)).catch(() => {}); await page.waitForTimeout(700); } console.log('    (the world would not run)'); return false; };
   ok(await J(`typeof FOGLITE16==='object'&&typeof fog9Draw==='function'`), 'the fog lite pass is loaded');
   /* a dense morning cloud sea, frozen in place: the hour, weather and wind are held for both passes */
   await G(`(S.quality=2,S.smooth16=false,dayCount=Math.floor((dayCount-1)/32)*32+11,WEB16.setRegime('trades',true),WX.r=0,1)`);
@@ -48,7 +50,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const cost = async on => { await G(`(S.foglite16=${on},FOGLITE16.ST.measure=true,FOGLITE16.reset(),1)`); await page.waitForTimeout(3500); const s = await J(`FOGLITE16.state()`); await G(`(FOGLITE16.ST.measure=false,1)`); return s; };
   let saved = 0, n = 0;
   for (const v of V) {
-    await G(`(()=>{${v.set};P.vx=P.vy=P.vz=0;return 1})()`); await G(hold);
+    await live(); await G(`(()=>{${v.set};P.vx=P.vy=P.vz=0;return 1})()`); await G(hold);
     const a = await cost(false); const fa = path.join(OUT, v.name + '-original.png'); await page.screenshot({ path: fa });
     const b = await cost(true); const fb = path.join(OUT, v.name + '-lite.png'); await page.screenshot({ path: fb });
     const d = await diff(fa, fb);
