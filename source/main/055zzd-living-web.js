@@ -21,12 +21,12 @@
   const NAMES = ['spring', 'summer', 'autumn', 'winter'];
   /* the almanac: chance of each regime, sea-level mean temperature (Santa Cruz-like), swell, cloud sea, the plants' season */
   const ALM = [
-    { trades: .68, front: .16, calima: .12, still: .04, t0: 19, nw: .45, se: .22, fog: .5, green: .85, bloom: .9, fruit: .25, drop: 0 },
+    { trades: .7, front: .16, calima: .1, still: .04, t0: 19, nw: .45, se: .22, fog: .5, green: .85, bloom: .9, fruit: .25, drop: 0 },
     { trades: .91, front: .0, calima: .06, still: .03, t0: 24, nw: .15, se: .15, fog: .9, green: .45, bloom: .15, fruit: .45, drop: .7 },
     { trades: .6, front: .24, calima: .07, still: .09, t0: 23, nw: .55, se: .25, fog: .45, green: .55, bloom: .15, fruit: .85, drop: .2 },
     { trades: .5, front: .32, calima: .11, still: .07, t0: 18, nw: .9, se: .35, fog: .3, green: .8, bloom: .3, fruit: .55, drop: 0 }
   ];
-  const YEARS = { normal: { front: 1, calima: 1, t: 0 }, wet: { front: 1.5, calima: .7, t: -.5 }, dry: { front: .45, calima: 1.3, t: .8 }, calima: { front: .7, calima: 2.2, t: 1.2 } };
+  const YEARS = { normal: { front: 1, calima: 1, t: 0 }, wet: { front: 1.5, calima: .7, t: -.5 }, dry: { front: .45, calima: 1.3, t: .8 }, calima: { front: .7, calima: 1.6, t: 1.2 } };
   const LINES = {
     trades: ['The trade wind sets in from the north-east. Cloud is building on the north slopes.', 'The north-easterly is back. The south side will stay bright.'],
     front: ['An Atlantic front is coming in from the north-west. Rain on the high ground first.', 'The sky to the north-west has gone black. Rain is coming.'],
@@ -71,7 +71,7 @@
       F.down[i] = best;
     }
     const idx = Array.from({ length: N }, (_, i) => i).sort((a, b) => F.h[b] - F.h[a]); F.order.set(idx);
-    for (let i = 0; i < N; i++) { if (!F.built) { F.water[i] = F.land[i] ? .45 - F.alt[i] * .1 : 1; F.green[i] = .6; } }
+    for (let i = 0; i < N; i++) { if (!F.built) { F.water[i] = F.land[i] ? [.6, .3, .35, .75][season()] * (1 - F.alt[i] * .15) : 1; F.green[i] = .6; } }
     F.built = true; F.key = SEED + ':' + SX + ':' + (typeof worldVer !== 'undefined' ? worldVer : 0);
   }
 
@@ -89,7 +89,7 @@
     if (W.reg !== 'trades') w[W.reg] *= .35; /* weather tends to change */
     let t = 0; for (const k in w) t += w[k]; let r = Math.random() * t; for (const k in w) { r -= w[k]; if (r <= 0) return k; } return 'trades';
   }
-  const LEN = { trades: [8, 30], front: [6, 18], calima: [16, 60], still: [4, 12] };
+  const LEN = { trades: [12, 40], front: [6, 14], calima: [8, 20], still: [4, 10] };
   function setRegime(k, force) {
     if (S.weather === false && !force) k = 'trades';
     const was = W.reg; W.reg = k; const L = LEN[k]; W.regLen = W.regT = L[0] + Math.random() * (L[1] - L[0]); W.stats.regimes++;
@@ -108,7 +108,7 @@
   function rainAt(i) {
     if (!F.land[i] && W.reg !== 'front') return 0;
     const fr = W.front; if (fr < .02) return 0;
-    const oro = clamp(.45 + face(i) * .35 + F.alt[i] * .55 + sideOf(i) * .25, .05, 1.4);
+    const oro = clamp(.45 + face(i) * .35 + F.alt[i] * .55 + sideOf(i) * .25, .1, 1.4);
     return clamp(fr * oro, 0, 1.2);
   }
   function fogDripAt(i) {
@@ -161,15 +161,17 @@
     if (!F.land[i]) { F.water[i] = 1; return; }
     const r = rainAt(i), fog = fogDripAt(i), t = tempAt(i), sn = t < 1.5;
     F.rain[i] = r;
-    if (sn) F.snow[i] = Math.min(1, F.snow[i] + r * .12 * dh); else { F.water[i] += r * .1 * dh; }
+    if (sn) F.snow[i] = Math.min(1, F.snow[i] + r * .12 * dh); else { F.water[i] += r * .09 * dh; }
     if (F.snow[i] > 0 && t > 2) { const m = Math.min(F.snow[i], (t - 2) * .015 * dh); F.snow[i] -= m; F.water[i] += m * .8; }
-    F.water[i] += fog * .012 * dh;
+    F.water[i] += fog * .006 * dh;
     F.rainDay[i] = F.rainDay[i] * Math.pow(.96, dh) + r * dh;
     /* infiltration excess runs off; the soil drains and dries (heat, wind, sun) */
     const over = Math.max(0, F.water[i] - 1); F.water[i] -= over; F.run[i] += over + Math.max(0, r - .5) * .08 * dh;
     const sun = clamp(Math.sin((hour() - 6) / 12 * Math.PI), 0, 1) * (W.reg === 'front' ? .2 : 1);
-    const evap = (Math.max(0, t) * .0009 + W.spd * .004 + sun * .006 + W.calima * .01) * (1.1 - F.green[i] * .3) * dh;
-    F.water[i] = clamp(F.water[i] - evap - F.water[i] * .004 * dh * (1 + Math.hypot(F.gx[i], F.gz[i]) * 4), 0, 1);
+    /* damp air (a front, still air, the cloud sea) hardly dries the ground; sun, heat, wind and calima do */
+    const hum = W.reg === 'front' || W.reg === 'still' ? .3 : fog > .15 ? .4 : 1;
+    const evap = (Math.max(0, t - 14) * .0005 + W.spd * .0012 + sun * .0035 + W.calima * .008) * hum * (1.1 - F.green[i] * .3) * dh;
+    F.water[i] = clamp(F.water[i] - evap - F.water[i] * .0015 * dh * (1 + Math.hypot(F.gx[i], F.gz[i]) * 2), 0, 1);
     F.puddle[i] = clamp(F.puddle[i] + r * .06 * dh - (evap * 3 + .01 * dh), 0, 1);
     /* calima dust settles */
     if (W.calima > .1) F.dust[i] = Math.min(1, F.dust[i] + W.calima * .01 * dh); else F.dust[i] = Math.max(0, F.dust[i] - (r * .2 + .002) * dh);
@@ -184,6 +186,8 @@
     F.insect[i] += ((F.bloom[i] * .7 + F.green[i] * .3) * clamp((t - 8) / 14, 0, 1) * (W.reg === 'front' ? .3 : 1) - F.insect[i]) * k;
   }
   /* runoff gathers down the ravines; a bore travels down a dry barranco from rain upstream */
+  /* how strongly a barranco is running at a place, 0..1 (a bore down a dry bed reads high) */
+  function floodAt(x, z) { const i = ci(x, z); return 1 - Math.exp(-F.flow[i] / 3); }
   function flowPass() {
     const add = F.run; for (let n = 0; n < N; n++) { const i = F.order[n]; F.flow[i] = F.flow[i] * .55 + add[i]; const d = F.down[i]; if (d >= 0 && F.land[i]) add[d] += F.flow[i] * .82; add[i] = 0; }
     for (let i = 0; i < N; i++) F.run[i] = 0;
@@ -192,7 +196,7 @@
   /* ---------- the old visuals and sounds follow the weather where you stand ---------- */
   function here(dt) {
     if (typeof P === 'undefined') return; const i = ci(P.x, P.z), hr = hour();
-    let rain = F.land[i] ? rainAt(i) : W.front * .7, t = tempAt(i, hr), snow = 0;
+    let rain = F.land[i] ? Math.max(rainAt(i), W.front * .3) : W.front * .7, /* a big front still rains in the lee, less */ t = tempAt(i, hr), snow = 0;
     if (t < 1.5 && rain > .05) { snow = Math.min(1, rain * 1.1); rain = 0; }
     const morning = hr > 4 && hr < 10 ? 1 : 0, low = F.ravine[i] > .25 || F.alt[i] < .35 ? 1 : .5;
     let fog = Math.max(W.still * morning * low * .9, W.reg === 'front' ? .25 + W.front * .25 : 0, W.calima * .35, fogDripAt(i) > .25 ? .3 : 0);
@@ -268,7 +272,7 @@
   setInterval(() => { if (W.dbg) drawDbg(); }, 1000);
 
   window.WEB16 = {
-    F, W, ALM, CELL, GX, GZ, N, ci, build: buildField, tick, rainAt, fogDripAt, tempAt, swellAt, seaWord, face, sideOf, setRegime, snowLineOk, debug, season, NAMES,
+    F, W, ALM, CELL, GX, GZ, N, ci, build: buildField, tick, rainAt, fogDripAt, tempAt, swellAt, seaWord, face, sideOf, floodAt, setRegime, snowLineOk, debug, season, NAMES,
     at(x, z) { const i = ci(x, z); return { cell: i, land: !!F.land[i], alt: +F.alt[i].toFixed(2), t: +tempAt(i).toFixed(1), rain: +rainAt(i).toFixed(2), fog: +fogDripAt(i).toFixed(2), water: +F.water[i].toFixed(2),
       flow: +F.flow[i].toFixed(3), snow: +F.snow[i].toFixed(2), dust: +F.dust[i].toFixed(2), green: +F.green[i].toFixed(2), bloom: +F.bloom[i].toFixed(2), fruit: +F.fruit[i].toFixed(2), litter: +F.litter[i].toFixed(2),
       ravine: +F.ravine[i].toFixed(2), face: +face(i).toFixed(2), side: +sideOf(i).toFixed(2), swell: +swellAt(x, z).toFixed(2) }; },

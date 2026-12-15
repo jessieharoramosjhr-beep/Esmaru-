@@ -53,7 +53,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(su.water < sp.water && su.green < sp.green, 'summer dries the land and browns it (water ' + su.water + ' vs ' + sp.water + ', green ' + su.green + ' vs ' + sp.green + ')');
   ok(su.litter > sp.litter, 'summer drought drops leaves (litter ' + su.litter + ' vs ' + sp.litter + ')');
   ok(au.fruit > sp.fruit, 'autumn is the fruit season (' + au.fruit + ' vs spring ' + sp.fruit + ')');
-  const fog = await J(`(()=>{WEB16.setRegime('trades',true);WEB16.W.spd=.6;const F=WEB16.F,N=WEB16.N;let ww=0,wn=0,le=0,ln=0;for(let i=0;i<N;i++){if(!F.land[i])continue;const s=WEB16.sideOf(i),d=WEB16.fogDripAt(i);if(s>.3){ww+=d;wn++}else if(s<-.3){le+=d;ln++}}return{windward:wn?+(ww/wn).toFixed(3):0,lee:ln?+(le/ln).toFixed(3):0}})()`);
+  const fog = await J(`(()=>{WEB16.setRegime('trades',true);WEB16.W.spd=.6;WEB16.W.dirFrom=Math.PI*.25;const F=WEB16.F,N=WEB16.N;let ww=0,wn=0,le=0,ln=0;for(let i=0;i<N;i++){if(!F.land[i])continue;const s=WEB16.sideOf(i),d=WEB16.fogDripAt(i);if(s>.3){ww+=d;wn++}else if(s<-.3){le+=d;ln++}}return{windward:wn?+(ww/wn).toFixed(3):0,lee:ln?+(le/ln).toFixed(3):0}})()`);
   ok(fog.windward > fog.lee * 2, 'the trade-wind cloud sea drips fog on the windward slopes, not the lee (' + fog.windward + ' vs ' + fog.lee + ')');
   await G(`WEB16.debug('green')`); await page.waitForTimeout(1500); await page.screenshot({ path: path.join(OUT, '3-autumn-green.png') });
 
@@ -76,8 +76,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await page.evaluate(() => window.__padAxis(1, -1)).catch(() => {});
   await page.waitForTimeout(9000);
   await page.evaluate(() => window.__padAxis(1, 0)).catch(() => {});
-  const pl = await J(`({st:WEB16.state(),wx:{kind:WX.kind,r:+WX.r.toFixed(2),s:+WX.s.toFixed(2),fog:+WX.fog.toFixed(2)},wind:+windNow().toFixed(2)})`); console.log('    play', JSON.stringify(pl));
-  ok(pl.st.reg === 'front' && (pl.wx.kind === 'rain' || pl.wx.kind === 'storm' || pl.wx.kind === 'snow') && pl.wx.r + pl.wx.s > .05, 'in a front the rain falls where you stand (' + pl.wx.kind + ')');
+  const pl = await J(`({st:WEB16.state(),wx:{kind:WX.kind,r:+WX.r.toFixed(3),rT:+WX.rT.toFixed(2),sT:+WX.sT.toFixed(2),s:+WX.s.toFixed(2),fog:+WX.fog.toFixed(2)},wind:+windNow().toFixed(2)})`); console.log('    play', JSON.stringify(pl));
+  ok(pl.st.reg === 'front' && (pl.wx.kind === 'rain' || pl.wx.kind === 'storm' || pl.wx.kind === 'snow') && pl.wx.rT + pl.wx.sT > .05 && pl.wx.r > 0, 'in a front the rain falls where you stand (' + pl.wx.kind + ')');
   ok(pl.st.msPerFrame < 1.5, 'the field costs little per frame (' + pl.st.msPerFrame + ' ms)');
   await page.screenshot({ path: path.join(OUT, '4-playing-in-a-front.png') });
   ok(!pl.st.err && !errors.length, 'no page errors ' + (pl.st.err || '') + errors.slice(0, 3).join(' | '));

@@ -98,6 +98,13 @@ The game's year is 32 days in four seasons of 8 days: 0 spring, 1 summer, 2 autu
   - [Cleveland Clinic: heat exhaustion vs heatstroke](https://health.clevelandclinic.org/heat-exhaustion-vs-heatstroke/)
 - **Starvation:** irritability, then food on the mind, then weakness, then apathy.
   - [NPR: what happens when starvation sets in](https://www.npr.org/sections/goatsandsoda/2016/01/20/463710330/what-happens-to-the-body-and-mind-when-starvation-sets-in)
+- **Dress for the weather:** the Guanches called their garment the *tamarco*, "a shirt of skins or palm"; the principal men
+  wore a sleeved tamarco over short skirts of tanned leather [S]. Their hides were carefully sewn and decorated [S]. The
+  hides being mostly goat is a game inference [G] from goat-leather mummy wrappings; no source we found states it for the
+  tamarco itself. In game the Keilan's skins shed rain and wind better than a newcomer's soaked wool [G].
+  - [Gobierno de Canarias, Medusa wiki: Tamarco](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Tamarco)
+  - [RAE, historical dictionary of Canarian Spanish: tamarco](https://www.rae.es/tdhle/tamarco)
+  - [ULL: The Guanches in the mountains of Tenerife](https://riull.ull.es/xmlui/handle/915/30097?locale-attribute=en)
 - **Feral dogs:** abandoned dogs gather into packs and attack herds.
   - [Tenerife Weekly: feral dog attacks in Arafo](https://tenerifeweekly.com/2025/06/15/the-farmers-of-arafo-defenceless-against-feral-dog-attacks)
 
