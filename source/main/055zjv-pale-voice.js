@@ -71,7 +71,8 @@ const PALE_VOICE = (() => {
   api.grade = (took, left) => took >= 25 || left < 25 ? 'hurtSevere' : took >= 12 || left < 50 ? 'hurtHard' : 'hurtLight';
   function hurtTick(dt) {
     const hp = +P.hp || 0;
-    if (!running || P.dead || hurt.hp == null || hp > hurt.hp) { hurt.hp = hp; if (P.dead) hurt.open = false; return; }
+    if (!running || P.dead || hurt.hp == null) { hurt.hp = hp; if (P.dead) hurt.open = false; return; }
+    // Health also regenerates a little each frame; that only moves the baseline and must not close or skip a hit.
     const drop = hurt.hp - hp; hurt.hp = hp;
     if (drop >= .9) { if (!hurt.open) { hurt.open = true; hurt.sum = 0; hurt.t = now(); } hurt.sum += drop; }
     if (!hurt.open) return;

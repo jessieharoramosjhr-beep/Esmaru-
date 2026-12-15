@@ -59,6 +59,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     /* 3b. injury from any source: a blow, a thorn's single point, a slow hunger drain (silent), a heavy blow */
     console.log('state before injury', await clear());
     console.log('damage gates', await G(`JSON.stringify({ inside: !!IN.on, creative: isCreative(), build: !!bmOn, gentle: gentleNow(), mode, hurtT: P.hurtT, armor: typeof law !== 'undefined' && law.outfit })`));
+    console.log('blow lands?', await G(`(() => { const h0 = P.hp; P.hurtT = 0; damagePlayer(5, 'test', P.x + 1, P.z); const h1 = P.hp; P.hurtT = 0; damagePlayer(5, 'husk', P.x + 1, P.z); const h2 = P.hp; P.hp = h0; P.hurtT = 0;
+      return JSON.stringify({ h0, h1, h2, spirit: typeof CMX !== 'undefined' && CMX.spirit, cap: typeof CAP64 !== 'undefined' && CAP64.phase, inside: IN.on }); })()`));
     const H = async (label, code, wait) => { await G(`PALE_VOICE.reset(); PALE_VOICE.refused = ''; P.hp = 100; P.hurtT = 0; PALE_VOICE.hurt.hp = 100; PALE_VOICE.hurt.open = false;`); await page.waitForTimeout(300);
       await G(code); await page.waitForTimeout(wait || 1200);
       const r = JSON.parse(await G(`JSON.stringify({ said: PALE_VOICE.history.map(h => [h.key, h.why, !!h.played, h.silent || '']), hp: P.hp | 0, refused: PALE_VOICE.refused || '' })`));
@@ -81,7 +83,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
        it performs, then he runs clear on the left stick. Day and light are passed as night/unlit; the story clock resets tod. */
     console.log('state before world', await clear());
     const placed = await G(`(() => { PALE_VOICE.reset(); const a = P.yaw, x = P.x - Math.sin(a) * 6, z = P.z - Math.cos(a) * 6, y = surfaceY(x, z);
-      const e = spawnMob('husk', x, y + .05, z); e.hostile = true; e.state = 'hunt'; e.sm = 'attack'; e.prov = 1; window.__testPale = e;
+      const e = spawnMob('husk', x, y + .05, z); e.hostile = true; e.state = 'hunt'; e.sm = 'attack'; e.prov = 1; e._hhVictim = P; window.__testPale = e;
       const S0 = PALE_CAPTURE.on; return JSON.stringify({ capture: S0, d: +Math.hypot(e.x - P.x, e.z - P.z).toFixed(1) }); })()`);
     console.log('pale placed', placed);
     console.log('encounter gates', await G(`(() => { const e = __testPale, f = e._pale63; return JSON.stringify({ capture: PALE_CAPTURE.on, dead: e.dead, hidden: e.hidden, watch: e.watch, creep: e.creep, snatch: e.snatch, carry: e.carry, raid: e.raid, flee: e.flee, sm: e.sm, state: e.state, hostile: e.hostile,
@@ -89,7 +91,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
       los: lawLOS(e.x, e.y + 1.2, e.z, P.x, P.y + 1.2, P.z), type: e.type }); })()`));
     const brain = async (secs, away) => { let r; for (let q = 0; q < secs; q++) { r = await G(`(() => { const e = __testPale, out = []; for (let k = 0; k < 20; k++) {
         if (${away}) { const d0 = Math.hypot(P.x - e.x, P.z - e.z) || 1; P.x += (P.x - e.x) / d0 * .4; P.z += (P.z - e.z) / d0 * .4; }
-        const dx = P.x - e.x, dz = P.z - e.z, d = Math.hypot(dx, dz); const r = hh31PaleFight(e, d, dx, dz, .05, false, 0);
+        const dx = P.x - e.x, dz = P.z - e.z, d = Math.hypot(dx, dz); e._hhVictim = P; const r = hh31PaleFight(e, d, dx, dz, .05, false, 0);
         e.x += (e.vx || 0) * .05; e.z += (e.vz || 0) * .05; if (k % 20 === 0) out.push(+d.toFixed(1)); }
       return JSON.stringify({ d: out, said: PALE_VOICE.history.map(h => h.key + (h.played ? '' : '(' + (h.silent || 'silent') + ')')), refused: PALE_VOICE.refused }); })()`); await page.waitForTimeout(1000); } return r; };
     console.log('  meets it', await brain(9, false));
