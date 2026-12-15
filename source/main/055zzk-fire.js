@@ -41,16 +41,17 @@ const FIRE16 = (() => {
   const exposed = (x, y, z) => { try { return sunFrac(x, y + 1, z) > 0; } catch (_) { return true; } };
   /* ---------- 1. the list of lit fires: pooled, refreshed once a real second ---------- */
   const HP = []; let hpN = 0, hpT = 0;
-  function hp(i) { let o = HP[i]; if (!o) o = HP[i] = { x: 0, z: 0, h: 0, r: 6, d: 0 }; return o; }
-  function addHeat(x, z, h, r, d) { if (hpN >= 400) return; const o = hp(hpN++); o.x = x; o.z = z; o.h = h; o.r = r; o.d = d; }
+  function hp(i) { let o = HP[i]; if (!o) o = HP[i] = { x: 0, z: 0, h: 0, r: 6, d: 0, k: 0, y: 0 }; return o; }
+  /* k: 1 hearth or fire prop, 2 campfire block, 3 burning house, 4 wildfire cell, 5 a burning person, 6 torch */
+  function addHeat(x, z, h, r, d, k, y) { if (hpN >= 400) return; const o = hp(hpN++); o.x = x; o.z = z; o.h = h; o.r = r; o.d = d; o.k = k || 1; o.y = y || 0; }
   const WARM_IDS = new Set(['hearth', 'campfire', 'hall', 'bonfire', 'fire70', 'kitfire67', 'torch']);
   function refresh() {
     const t = performance.now(); if (t - hpT < 1000) return; hpT = t; hpN = 0;
-    for (const p of props) { const tt = p.t; if (!tt || !(tt.emit > 0)) continue; if (!(tt.warm || WARM_IDS.has(p.tid))) continue; if (tt.warm === false) continue; addHeat(p.cx, p.cz, p.tid === 'torch' ? 4 : p.tid === 'bonfire' ? 17 : 14, p.tid === 'bonfire' ? 7.5 : 6, 0); }
-    const c = cf(); if (c) for (const [k, L] of lights) { if (typeof k !== 'number' || world[k] !== c) continue; addHeat(L.x + .5, L.z + .5, 13, 5.5, .6); }
-    for (const f of fires) { const l = lotOf(f.lot); const w = l ? Math.max(l.W, l.D) / 2 : 4; addHeat(f.x, f.z, 30, w + 7, 1); }
-    for (let k = 0; k < WF.n; k++) { const i = WF.act[k], h = WF.heat[i]; if (h < .05) continue; const [cx, cz] = cellC(i); addHeat(cx, cz, 26 * h, 10, h); }
-    for (const e of ents) if (e.burn16 > 0 && !e.dead) addHeat(e.x, e.z, 8, 2.2, .5);
+    for (const p of props) { const tt = p.t; if (!tt || !(tt.emit > 0)) continue; if (!(tt.warm || WARM_IDS.has(p.tid))) continue; if (tt.warm === false) continue; addHeat(p.cx, p.cz, p.tid === 'torch' ? 4 : p.tid === 'bonfire' ? 17 : 14, p.tid === 'bonfire' ? 7.5 : 6, 0, p.tid === 'torch' ? 6 : 1, p.y); }
+    const c = cf(); if (c) for (const [k, L] of lights) { if (typeof k !== 'number' || world[k] !== c) continue; addHeat(L.x + .5, L.z + .5, 13, 5.5, .6, 2, L.y); }
+    for (const f of fires) { const l = lotOf(f.lot); const w = l ? Math.max(l.W, l.D) / 2 : 4; addHeat(f.x, f.z, 30, w + 7, 1, 3, 0); }
+    for (let k = 0; k < WF.n; k++) { const i = WF.act[k], h = WF.heat[i]; if (h < .05) continue; const [cx, cz] = cellC(i); addHeat(cx, cz, 26 * h, 10, h, 4, 0); }
+    for (const e of ents) if (e.burn16 > 0 && !e.dead) addHeat(e.x, e.z, 8, 2.2, .5, 5, e.y);
     /* the bodies of the burned: charred, in the pugilistic posture (the fall can come seconds after the death) */
     if (burnedNames.size) for (const p of props) if (p.tid === 'body' && !p.burned16 && burnedNames.has(p.victim)) p.burned16 = 1;
   }
@@ -226,9 +227,20 @@ const FIRE16 = (() => {
 
   /* ---------- 8. people on fire ---------- */
   function catchFire(e, s) { if (e === P) { if (!(P.burn16 > 0)) { P.burn16 = s; try { toast('fire16b', 'You are on fire! Drop and roll, or get to water.', 3600); } catch (_) {} } return; } if (e.dead || e.burn16 > 0) return; e.burn16 = s; e.burnDose16 = e.burnDose16 || 0; ST.onFire++;
-    try { npcSay(e, ['AAH— it’s on me!', 'Help me! HELP!', '¡Fuego! ¡Me quemo!'][(R() * 3) | 0], 2600); } catch (_) {} }
+    if (e.v) try { npcSay(e, ['AAH— it’s on me!', 'Help me! HELP!', '¡Fuego! ¡Me quemo!'][(R() * 3) | 0], 2600); } catch (_) {} else try { sfx.hurt && sfx.hurt(); } catch (_) {} }
+  /* a Pale One or a beast on fire: no villager record. It shrieks, bolts, burns down; a beast dies as a carcass */
+  function beastBurn(e, dt) {
+    let wet = false; try { wet = !!waterAt(Math.floor(e.x), Math.floor(e.y), Math.floor(e.z)); } catch (_) {}
+    e.burn16 -= dt * (1 + Math.min(1, WX.r || 0) * 3 + (wet ? 40 : 0)); const pale = e.type === 'husk' || e.type === 'wanderer';
+    e.hp -= dt * (pale ? 3.2 : 2.5); e.hurt = .1; if (pale) { e.prov = 0; e.stunT = Math.max(e.stunT || 0, .2); }
+    if (e.onGround !== false && R() < dt * 1.5) { const a = R() * 6.283; e.vx = (e.vx || 0) + Math.sin(a) * 2.5; e.vz = (e.vz || 0) + Math.cos(a) * 2.5; }
+    if (e.hp <= 0 && !e.dead) { e.burn16 = 0; ST.beasts = (ST.beasts || 0) + 1;
+      if (typeof fauna72 === 'function' && (fauna72(e) || e.type === 'deer' || e.type === 'rabbit') && typeof makeCarcass72 === 'function' && !e.carcass72) { e.fire16kill = 1; e.hp = 1; try { makeCarcass72(e, null); } catch (_) { killEnt(e); } }
+      else { e.fire16kill = 1; try { killEnt(e); } catch (_) {} } }
+    if (e.burn16 < 0) e.burn16 = 0;
+  }
   function burnStep(e, dt) {
-    if (!(e.burn16 > 0)) return; const K = MORTAL16.kh(e), rain = Math.min(1, WX.r || 0); let wet = false; try { wet = !!waterAt(Math.floor(e.x), Math.floor(e.y), Math.floor(e.z)); } catch (_) {}
+    if (!(e.burn16 > 0)) return; if (!e.v) { beastBurn(e, dt); return; } const K = MORTAL16.kh(e), rain = Math.min(1, WX.r || 0); let wet = false; try { wet = !!waterAt(Math.floor(e.x), Math.floor(e.y), Math.floor(e.z)); } catch (_) {}
     if (e.roll16 == null) e.roll16 = R() < K.fire * .9 + .1 ? 1 : 0; /* who knows to drop and roll does; the rest run */
     const out = 1 + (e.roll16 ? 3 : 0) + rain * 3 + (wet ? 40 : 0) + (e.smother16 ? 5 : 0); e.burn16 -= dt * out; e.smother16 = 0;
     e.burnDose16 = (e.burnDose16 || 0) + dt * (e.roll16 ? .5 : 1.25);
@@ -311,7 +323,7 @@ const FIRE16 = (() => {
     try {
       if (typeof bmOn !== 'undefined' && bmOn || IN.on || S.fire16 === false) return a;
       if (P.burn16 > 0) { a.unshift({ n: 'Drop and roll!', ic: '', fn: () => { PB.rolling = 2.5; ST.rolled++; } }); return a; }
-      for (const e of ents) if (e.burn16 > 0 && !e.dead && Math.hypot(e.x - P.x, e.z - P.z) < 2.6) { a.unshift({ n: 'Smother the flames on ' + e.v.name, ic: '', fn: () => { e.burn16 = Math.max(0, e.burn16 - 4); e.smother16 = 1; ST.smothered++; try { COMP16.deed('rescue', 'You put out the flames on ' + e.v.name + '.', { why: 'you saved a life' }); } catch (_) {} } }); break; }
+      for (const e of ents) if (e.burn16 > 0 && !e.dead && e.v && Math.hypot(e.x - P.x, e.z - P.z) < 2.6) { a.unshift({ n: 'Smother the flames on ' + e.v.name, ic: '', fn: () => { e.burn16 = Math.max(0, e.burn16 - 4); e.smother16 = 1; ST.smothered++; try { COMP16.deed('rescue', 'You put out the flames on ' + e.v.name + '.', { why: 'you saved a life' }); } catch (_) {} } }); break; }
       const ci = nearCampfire(2.4); const sticks = inv.stick | 0;
       if (ci >= 0) { if (lights.has(ci)) { a.push({ n: 'Add wood to the fire', ic: '', fn: () => feed(ci) }); if (sticks >= 1 && !(P.brand16 > 0)) a.push({ n: 'Take a burning brand', ic: '', fn: takeBrand }); }
         else if (sticks >= 1) { const [x, y, z] = cellXYZ(ci), p = odds(playerSkill(), x, y, z, PB.wet); a.unshift({ n: 'Light the fire — ' + oddsWord(p) + ' (' + Math.round(p * 100) + '%)' + oddsWhy(), ic: '', fn: () => relightBlock(ci) }); } }
@@ -332,6 +344,7 @@ const FIRE16 = (() => {
       dt = dt || 0; ST.calls = (ST.calls || 0) + 1; ST.dt = dt; playerBody(dt); warmBar(); playerBurn(dt);
       if (P.brand16 > 0) { P.brand16 -= dt * (1 + Math.min(1, WX.r || 0) * 3); if (P.brand16 <= 0) { P.brand16 = 0; toast('fire16', 'The brand has burned out.', 1800); } }
       if (!bmOn) { if (wfInit()) wfStep(dt); npcPass(dt); drive(dt); for (const e of ents) if (e.burn16 > 0 && !e.dead) burnStep(e, dt);
+        /* beasts and the Pale caught in a fire front or thrown in a fire catch too (1 Hz, only where fire burns) */ beastT += dt; if (beastT >= 1) { beastT = 0; if (hpN) for (const e of ents) { if (e.v || e.dead || e.burn16 > 0 || e.carcass72 || !e.def) continue; if (Math.abs(e.x - P.x) > 120 || Math.abs(e.z - P.z) > 120) continue; const f = flamesAt(e.x, e.z); if (f > .55 && R() < f * .6) catchFire(e, 6 + R() * 4); } }
         /* the player in the flames catches */ if (!IN.on && !isCreative()) { const f = flamesAt(P.x, P.z); if (f > .5 && R() < f * dt * .8) catchFire(P, 4 + R() * 3); const c = cf(); if (c && world[IDX(clamp(Math.floor(P.x), 0, SX - 1), clamp(Math.floor(P.y), 0, SY - 1), clamp(Math.floor(P.z), 0, SZ - 1))] === c && lights.has(IDX(Math.floor(P.x), Math.floor(P.y), Math.floor(P.z))) && R() < dt * .5) catchFire(P, 3); } }
       fpAcc += dt; if (fpAcc >= 1) { fuelPass(fpAcc / ghs()); fpAcc = 0; }
       if (dayCount !== dayT) { dayT = dayCount; npcArsonDaily(); }
@@ -353,7 +366,9 @@ const FIRE16 = (() => {
       setTimeout(() => { for (const i of q.unlit || []) if (world[i] === cf()) lightOff(i); if (wfInit()) for (const [i, h, t] of q.cells || []) { if (ignite(i, h)) WF.t[i] = t; } }, 500); } catch (_) {} }, { id: 'lead/fire16:load', owner: 'lead', order: 99474 });
   HH.on('startGame:before', function () { FUEL.clear(); UNLIT.clear(); WF.heat = null; WF.n = 0; PB.core = 37; PB.wet = 0; PB.stage = ''; P.burn16 = 0; P.brand16 = 0; }, { id: 'lead/fire16:reset', owner: 'lead', order: 99475 });
 
-  return { fuelPass, playerBody, npcPass, burnStep, refresh: () => { hpT = 0; refresh(); }, heatAt, flamesAt, nearestFire, odds, ignite, wfStep, fuelOf, dryness, catchFire, arson, setAlight, targetInFront, lightHere, feed, takeBrand, lightOff, lightOn, FUEL, UNLIT, WF, PB, ST, burnedNames,
+  let beastT = 0;
+  const LS = { HP, n: 0 }; /* the fire list for other modules (cooking): refreshed at 1 Hz, read-only */
+  return { list: () => { refresh(); LS.n = hpN; return LS; }, fuelPass, playerBody, npcPass, burnStep, refresh: () => { hpT = 0; refresh(); }, heatAt, flamesAt, nearestFire, odds, ignite, wfStep, fuelOf, dryness, catchFire, arson, setAlight, targetInFront, lightHere, feed, takeBrand, lightOff, lightOn, FUEL, UNLIT, WF, PB, ST, burnedNames,
     state: () => Object.assign({}, ST, { pcore: +PB.core.toFixed(2), pstage: PB.stage, pwet: +PB.wet.toFixed(2), fuel: FUEL.size, unlit: UNLIT.size, active: WF.n, brand: +(P.brand16 || 0).toFixed(1), pburn: +(P.burn16 || 0).toFixed(1) }) };
 })();
 window.FIRE16 = FIRE16;
