@@ -78,12 +78,14 @@ body.eagle #eagleVig{opacity:1}
   }
   const isPale = e => e.type === 'husk' || e.type === 'wanderer' || e.type === 'burster';
   const isBeast = e => !e.v && !isPale(e) && e.def && !e.dead;
+  // how far from your aim something is: screen distance from the middle plus its range (lower is nearer); null when unseen
+  function aimScore(e) { const cx = innerWidth / 2, cy = innerHeight / 2, d = Math.hypot(e.x - P.x, e.z - P.z); if (e.dead || e.hidden || d > lv().range) return null;
+    const s = toScreen(e.x, e.y + 1, e.z); if (!s || s[0] < 0 || s[0] > innerWidth || s[1] < 0 || s[1] > innerHeight) return null; return Math.hypot(s[0] - cx, s[1] - cy) + d * 3; }
   function pickTrack() {
     // the one nearest the middle of the screen, within reach
-    let best = null, bd = 1e9; const cx = innerWidth / 2, cy = innerHeight / 2, R = lv().range;
-    for (const e of ents) { if (e.dead || e.hidden || e.v || !(isPale(e) || isBeast(e))) continue; const d = Math.hypot(e.x - P.x, e.z - P.z); if (d > R) continue;
-      const s = toScreen(e.x, e.y + 1, e.z); if (!s) continue; const k = Math.hypot(s[0] - cx, s[1] - cy) + d * 3; if (k < bd) { bd = k; best = e; } }
-    return best;
+    let best = null, bd = 1e9;
+    for (const e of ents) { if (e.dead || e.hidden || e.v || !(isPale(e) || isBeast(e))) continue; const k = aimScore(e); if (k != null && k < bd) { bd = k; best = e; } }
+    return best && { e: best, k: bd };
   }
   /* drawing */
   let box = null;
@@ -116,7 +118,12 @@ body.eagle #eagleVig{opacity:1}
         for (const f of F119.plan) { if (m >= 12) break; const G = GATHER119[f.kind]; if (!G) continue; const d = Math.hypot(f.x - P.x, f.z - P.z); if (d > R2) continue;
           try { if (gone119(f)) continue; } catch (_) {}
           const s = toScreen(f.x, surfaceY(f.x, f.z) + 1.1, f.z); if (!s) continue; m++; api.plants.set(f.id, t); h += mark('plant', s, Math.round(d) + ' m'); } }
-      if (S1.lvl >= 2) { const pick = pickTrack(); if (pick && pick !== api.track) { api.track = pick; api.trackFrom = Math.hypot(pick.x - P.x, pick.z - P.z); } if (api.track) api.trailUntil = t + 25; }
+      /* tracking holds on to what it has: it moves to something else only when you clearly aim at it (well nearer the middle),
+         or when the one it holds is gone from sight. It used to hop to whatever was nearest each frame, so a hare crossing
+         the view stole the deer you were following and its trail vanished. */
+      if (S1.lvl >= 2) { const pick = pickTrack(), cur = api.track && !api.track.dead ? aimScore(api.track) : null;
+        if (pick && pick.e !== api.track && (cur == null || pick.k < cur * .55 - 20)) { api.track = pick.e; api.trackFrom = Math.hypot(pick.e.x - P.x, pick.e.z - P.z); }
+        if (api.track) api.trailUntil = t + 25; }
     }
     if (S1.lvl >= 2 && api.track && !api.track.dead) {
       const q = trail.get(api.track) || []; let k = 0;
