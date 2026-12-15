@@ -48,10 +48,11 @@ const MORTAL16 = (() => {
   /* warm places, refreshed every few seconds (not per frame) */
   let warm = [], warmT = 0;
   function warmList() { const t = performance.now(); if (t - warmT < 4000) return warm; warmT = t; warm = props.filter(p => p.t && (p.t.warm || p.tid === 'hearth' || p.tid === 'campfire' || p.tid === 'hall')); return warm; }
-  function fireHeat(x, z) { let h = 0; const L = warmList(); for (let i = 0; i < L.length; i++) { const p = L[i], d = Math.hypot(p.cx - x, p.cz - z); if (d < 6) h = Math.max(h, 14 * (1 - d / 6)); } return h; }
+  /* FIRE16 (055zzk) keeps the one list of lit fires: placed campfires, burning houses and field fires, lit or not */
+  function fireHeat(x, z) { if (typeof window !== 'undefined' && window.FIRE16) return window.FIRE16.heatAt(x, z); let h = 0; const L = warmList(); for (let i = 0; i < L.length; i++) { const p = L[i], d = Math.hypot(p.cx - x, p.cz - z); if (d < 6) h = Math.max(h, 14 * (1 - d / 6)); } return h; }
   function sheltered(e) {
     const v = e.v; if (v.inside || v.sleeping || e.hidden) return 1;
-    try { if (typeof sunFrac === 'function' && sunFrac(e.x, e.y + 1.2, e.z) === 0) return .8; } catch (_) {}
+    try { if (typeof sunFrac === 'function' && sunFrac(Math.floor(e.x), e.y + 1.2, Math.floor(e.z)) === 0) return .8; /* integer cells: a fractional index reads as "roofed" */ } catch (_) {}
     return 0;
   }
   /* the weather at a person: air temperature, rain, wind and sun, from WEB16 where it is built */
@@ -67,8 +68,6 @@ const MORTAL16 = (() => {
   function step(e, dh, force) {
     const v = e.v, b = body(e), K = kh(e), a = weatherAt(e.x, e.z), sh = sheltered(e), fire = fireHeat(e.x, e.z);
     const age = v.age ?? 30, frail = age < 6 ? 1.6 : age > 64 ? 1.4 : 1, sick = v.sick > 0 ? 1.25 : 1;
-    /* HUNGER16: a starved body has no fat to hold heat and no reserves to shiver with [S: NCBI NBK545239] */
-    const starved = v.starve16 === 'dying' ? 1.8 : v.starve16 === 'starving' ? 1.5 : v.starve16 === 'wasting' ? 1.25 : 1;
     /* someone who knows the cold gets out of the wind and keeps dry, even far from a roof (a lee rock, a cave, a fold of cloak) */
     const night = (typeof gameHour === 'function') ? (gameHour() >= 19 || gameHour() < 6.5) : false;
     const coldRisk = a.t - a.wind * 6 * (a.rain > .05 ? 1.6 : 1) < 8;
@@ -82,8 +81,11 @@ const MORTAL16 = (() => {
     /* dressed for it: the Keilan's goatskin tamarco sheds rain and wind; someone who knows the cold layers up [S: Guanche tamarco] */
     if (v.native63) eff += 4; else if (K.cold > .55) eff += 2;
     const work = e.working || v.cur === 'work' ? 1 : 0;
-    const cold = Math.max(0, 14 - (eff + 8)), hot = Math.max(0, eff + a.sun * 6 * (sh ? 0 : 1) + work * 3 - 31);
-    if (cold > 0) b.core -= cold * .065 * frail * sick * starved * dh;
+    /* clothes are worth ~8 C dry; soaked, most of it goes (water conducts heat ~30x faster than air [S: AAFP 2004]; wet
+       clothing is the commonest road to accidental hypothermia [S: StatPearls]). Goatskin sheds water and keeps more [G]. */
+    const ins = 8 * (1 - (v.native63 ? .3 : .65) * b.wet);
+    const cold = Math.max(0, 14 - (eff + ins)), hot = Math.max(0, eff + a.sun * 6 * (sh ? 0 : 1) + work * 3 - 31);
+    if (cold > 0) b.core -= cold * .065 * frail * sick * (b.core < 32 ? 1.6 : 1) * dh; /* below ~32 C shivering stops and the body's own heat goes with it [S: NCBI] */
     else if (hot > 0) b.core += hot * .05 * frail * (b.thirst > .6 ? 1.6 : 1) * dh * (K.heat > .55 && !work ? .5 : 1);
     if (cold <= 0 && hot <= 0 || fire > 4 || sh) b.core += (37 - b.core) * Math.min(1, (fire > 4 || sh ? .9 : .4) * dh);
     /* thirst: heat and work drain water; meals at the hall and a river or spring refill it */
@@ -95,6 +97,7 @@ const MORTAL16 = (() => {
     const st = stageOf(b);
     if (st !== b.stage) { const worse = rank(st) > rank(b.stage); b.stage = st; b.st = 0; if (worse) onWorse(e, b, st); else if (!st) onBetter(e, b); }
     b.st += dh; b.down = st === 'severe' || st === 'collapse' || st === 'umbles' && b.st > 2.5 && Math.random() < .2 * dh ? 1 : b.down && st ? b.down : 0;
+    if (typeof WEB16 !== 'undefined' && WEB16.F && WEB16.F.built) { floodCheck(e, b, K, dh); if (b.climb) CLIMB.add(e); }
     /* the end */
     if (b.core <= 26 || b.core >= 42) die(e, b);
   }
@@ -158,6 +161,64 @@ const MORTAL16 = (() => {
     STATS.last = { name: e.v.name, cause, day: typeof dayCount !== 'undefined' ? dayCount : 0 };
     try { villagerDies(e) } catch (err) { console.warn('mortal16', err) }
   }
+  /* ---------- flash floods: rain upstream sends a bore down a dry barranco ----------
+     Research: torrential rain floods the barrancos, even where it is not raining locally [S: CANARY-YEAR "Weather"];
+     the Acentejo lesson: those who know the ravines get out of the bed at the first roar [G from S]. People in a running
+     barranco bed either climb the side (know-how, a warning heard) or are swept down it, tumbling, and may drown; a few drag
+     themselves out hurt (the wound can fester: SICK16). The player can pull them out. */
+  const SWEPT = []; /* the few being carried right now */
+  function floodHere(e) { try { if (typeof WEB16 === 'undefined' || !WEB16.F.built) return 0; const i = WEB16.ci(e.x, e.z); return WEB16.F.ravine[i] > .35 ? WEB16.floodAt(e.x, e.z) : 0; } catch (_) { return 0; } }
+  const FLOOD_LINES = { warn: ['Listen. LISTEN. Up — get up the side!', 'The water’s coming! Out of the bed!'], swept: ['—!', 'Help — !'], out: ['I thought… I thought that was it.', 'Lost my footing… my leg…'] };
+  function floodCheck(e, b, K, dh) {
+    if (b.swept || b.climb) return; const f = floodHere(e); if (f < .45) return;
+    /* someone who knows hears it coming and climbs; others may be warned in time */
+    let warned = false;
+    for (const o of ents) { if (o === e || o.dead || o.type !== 'villager' || !o.v || Math.hypot(o.x - e.x, o.z - e.z) > 25) continue; if (kh(o).flood > .6) { warned = true; if (near(o)) try { o.v.native63 && typeof islanderSay72 === 'function' ? npcSay(o, FLOOD_LINES.warn[0], 2600) : npcSay(o, FLOOD_LINES.warn[(Math.random() * 2) | 0], 2600) } catch (_) {} break; } }
+    const pClimb = clamp(K.flood + (warned ? .35 : 0), 0, .95);
+    if (Math.random() < pClimb) { b.climb = 1; startClimb(e); learn(e, 'flood', .1, 'got out of the barranco before the water came'); STATS.climbed = (STATS.climbed || 0) + 1; }
+    else { b.swept = 1; b.sweptN = 0; b.sweptT = 0; SWEPT.push(e); STATS.swept = (STATS.swept || 0) + 1; try { if (near(e)) npcSay(e, FLOOD_LINES.swept[(Math.random() * 2) | 0], 1400) } catch (_) {} }
+  }
+  function cellXZ(i) { return [(i % WEB16.GX) * WEB16.CELL + WEB16.CELL / 2, Math.floor(i / WEB16.GX) * WEB16.CELL + WEB16.CELL / 2]; }
+  function startClimb(e) { /* the highest neighbouring cell is the bank */
+    const F = WEB16.F, i = WEB16.ci(e.x, e.z), gx = i % WEB16.GX, gz = Math.floor(i / WEB16.GX); let best = i, bh = F.h[i];
+    for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) { const x = gx + dx, z = gz + dz; if (x < 0 || z < 0 || x >= WEB16.GX || z >= WEB16.GZ) continue; const j = z * WEB16.GX + x; if (F.h[j] > bh && F.land[j]) { bh = F.h[j]; best = j; } }
+    const [tx, tz] = cellXZ(best); e.v.m16.bank = [tx + (e.x - tx) * .4, tz + (e.z - tz) * .4]; e.v.m16.climbT = 0;
+  }
+  function sweptStep(e, dt) {
+    const b = e.v && e.v.m16; if (!b || e.dead) return true;
+    if (b.climb) { const [tx, tz] = b.bank || [e.x, e.z]; const d = Math.hypot(tx - e.x, tz - e.z); b.climbT += dt; if (d < .6 || b.climbT > 6) { b.climb = 0; b.bank = null; return true; } e.x += (tx - e.x) / d * Math.min(d, dt * 2.2); e.z += (tz - e.z) / d * Math.min(d, dt * 2.2); e.y = groundY(Math.floor(e.x), Math.floor(e.z)) + 1; e.dirx = e.dirz = 0; return false; }
+    if (!b.swept) return true;
+    const F = WEB16.F, i = WEB16.ci(e.x, e.z), nx = F.down[i]; b.sweptT += dt;
+    if (nx < 0 || !F.land[nx] || b.sweptN > 14) { drown(e, b); return true; }
+    const [tx, tz] = cellXZ(nx), d = Math.hypot(tx - e.x, tz - e.z), sp = 3 + WEB16.floodAt(e.x, e.z) * 4;
+    e.x += (tx - e.x) / (d || 1) * Math.min(d, dt * sp); e.z += (tz - e.z) / (d || 1) * Math.min(d, dt * sp); e.y = groundY(Math.floor(e.x), Math.floor(e.z)) + .6; e.dirx = e.dirz = 0;
+    if (d < .8) { b.sweptN++; b.wet = 1; b.core -= .15;
+      /* a grab at the bank: luck and know-how; the flood weakens downstream as it spreads */
+      if (Math.random() < .06 + kh(e).flood * .12 + (WEB16.floodAt(e.x, e.z) < .4 ? .25 : 0)) { b.swept = 0; e.v.hurt16 = 1; learn(e, 'flood', .3, 'was swept down the barranco and lived'); STATS.survivedFlood = (STATS.survivedFlood || 0) + 1; try { if (near(e)) npcSay(e, FLOOD_LINES.out[(Math.random() * 2) | 0], 2800) } catch (_) {} return true; } }
+    return false;
+  }
+  function drown(e, b) {
+    b.swept = 0; if (e.dead) return; e.v.deathCause69 = 'drowned in a flood'; STATS.deaths['drowned in a flood'] = (STATS.deaths['drowned in a flood'] || 0) + 1;
+    try { socLog72('flood', e.v.name + ' was swept away when the barranco flooded.') } catch (_) {}
+    for (const o of ents) if (o !== e && !o.dead && o.type === 'villager' && o.v && Math.hypot(o.x - e.x, o.z - e.z) < 40) learn(o, 'flood', .25, 'saw ' + e.v.name + ' taken by the flood');
+    try { villagerDies(e) } catch (err) { console.warn('mortal16', err) }
+  }
+  function pullOut(e) { const b = body(e); b.swept = 0; e.v.hurt16 = Math.max(e.v.hurt16 || 0, .5); const s = SWEPT.indexOf(e); if (s >= 0) SWEPT.splice(s, 1); e.x = P.x + .6; e.z = P.z; e.y = P.y; STATS.helped = (STATS.helped || 0) + 1; learn(e, 'flood', .2, 'was pulled out of the flood by you');
+    try { npcSay(e, '*coughing* …you… you came in after me…', 3000) } catch (_) {} try { if (typeof deed72 === 'function') deed72('rescue16', 10, 'You pulled ' + e.v.name + ' out of the flood.', e, [e]) } catch (_) {} }
+  HH.on('tick:filter', function (r, dt) {
+    if (!SWEPT.length && !CLIMB.size || !running) return r;
+    for (let k = SWEPT.length - 1; k >= 0; k--) if (sweptStep(SWEPT[k], Math.min(dt, .1))) SWEPT.splice(k, 1);
+    for (const e of CLIMB) if (sweptStep(e, Math.min(dt, .1))) CLIMB.delete(e);
+    return r;
+  }, { id: 'lead/mortal16:flood', owner: 'lead', order: 99423 });
+  const CLIMB = new Set();
+  /* the player: plain odds by a running barranco, and pull someone out */
+  let oddsT = 0;
+  HH.on('tick:filter', function (r, dt) {
+    oddsT -= dt; if (oddsT > 0 || !running || typeof P === 'undefined') return r; oddsT = 3;
+    try { const f = floodHere(P); if (f > .25) toast('flood16', f > .6 ? 'The barranco is running. Crossing here: deadly.' : 'Water is coming down the barranco. Crossing here: risky — it is rising.', 2600); } catch (_) {}
+    return r;
+  }, { id: 'lead/mortal16:odds', owner: 'lead', order: 99424 });
   /* ---------- the pass ---------- */
   const STATS = { deaths: {}, stages: {}, recovered: 0, ms: 0, last: null, n: 0 };
   let acc = 0;
@@ -170,7 +231,8 @@ const MORTAL16 = (() => {
   /* ---------- the body shows: slower, then stopped ---------- */
   const steer0 = steer;
   steer = function (e, tx, tz, speed, dt) {
-    const b = e && e.v && e.v.m16; if (b && b.stage) {
+    const b = e && e.v && e.v.m16; if (b && (b.swept || b.climb)) { e.dirx = e.dirz = 0; return; }
+    if (b && b.stage) {
       if (b.down) { e.dirx = e.dirz = 0; return }
       speed *= b.stage === 'cold' ? .85 : b.stage === 'hot' ? .75 : .5;
     }
@@ -182,12 +244,12 @@ const MORTAL16 = (() => {
     want = civic0.apply(this, arguments); const v = e && e.v, b = v && v.m16; if (!b || want === 'sleep' || want === 'fight') return want;
     const K = kh(e), a = weatherAt(e.x, e.z), bad = a.rain > .25 && a.t < 14 || a.t - a.wind * 6 < 6;
     if (bad && K.cold > .5 && want === 'work') return 'home';
-    if (b.stage === 'cold' || b.stage === 'hot' && K.heat > .4) return 'home';
+    if (b.stage === 'cold' || b.stage === 'heatstroke' || b.stage === 'hot' && K.heat > .4) return 'home';
     return want;
   };
   /* ---------- pose layers on the rig (additive; no allocations) ---------- */
   const byUid = new Map(); let byT = 0;
-  function index() { const t = performance.now(); if (t - byT < 500) return; byT = t; byUid.clear(); for (const e of ents) if (e.v && e.v.m16 && (e.v.m16.stage || e.v.m16.shelter || e.v.m16.wet > .3) && e.v.dna) byUid.set(e.v.dna.uid, e.v.m16); }
+  function index() { const t = performance.now(); if (t - byT < 500) return; byT = t; byUid.clear(); for (const e of ents) if (e.v && e.v.m16 && (e.v.m16.stage || e.v.m16.shelter || e.v.m16.wet > .3 || e.v.m16.swept || e.v.m16.climb) && e.v.dna) byUid.set(e.v.dna.uid, e.v.m16); }
   HH.on('poseBones:pose', function (A, D, dn, o) {
     if (!dn || o && (o.fight || o.player63 || o.corpse63 || o.carry63 || o.service66)) return; index(); const b = byUid.get(dn.uid); if (!b) return;
     const t = A.t || performance.now() / 1000, u = (+dn.uid || 7) % 13, s = b.stage;
@@ -207,6 +269,11 @@ const MORTAL16 = (() => {
       const br = Math.sin(t * 3.4 + u) * .03; A.T1[0] += br;
       if (s === 'heatstroke') { A.H1[1] += Math.sin(t * .7 + u) * .35; A.P0[3] += Math.sin(t * 1.1 + u) * .08; }
     }
+    if (b.swept) { /* tumbling in brown water: limbs thrown about, the body rolling */
+      A.P0[3] += Math.sin(t * 5.1 + u) * .6; A.T1[0] += Math.sin(t * 3.7 + u) * .5; A.la = 1.6 + Math.sin(t * 6.3) * 1.2; A.ra = 1.4 + Math.sin(t * 5.7 + 1) * 1.2; A.lz = -.8; A.rz = .8; A.H1[0] -= .4;
+      return; }
+    if (b.climb) { /* scrambling up the bank on hands and feet */
+      const c = Math.sin(t * 7 + u); A.T1[0] -= .7; A.H1[0] += .3; A.la = 1.9 + c * .5; A.ra = 1.9 - c * .5; A.lf = A.rf = .6; A.P0[0] -= .15; return; }
     if (b.down) { /* down: curled on the ground (cold: knees up, arms in; heat: sprawled) */
       if (s === 'severe' || s === 'umbles') { A.P0[0] = .18; A.P0[1] = -1.52; A.legs = [1.2, -1.9, 1.15, -1.8]; A.la = A.ra = .9; A.lf = A.rf = 2.1; A.lz = -.5; A.rz = .5; A.H1[0] = -.4; }
       else { A.P0[0] = .18; A.P0[1] = -1.52; A.legs = [.15, -.2, .05, -.1]; A.la = .3; A.ra = 1.4; A.lf = .4; A.rf = .5; A.H1[0] = .1; }
@@ -215,12 +282,12 @@ const MORTAL16 = (() => {
   /* ---------- the player can save them: a cloak, water, the fire ---------- */
   function nearestNeedy() {
     if (typeof P === 'undefined') return null; let best = null, bd = 2.6;
-    for (const e of ents) { const b = !e.dead && e.type === 'villager' && e.v && e.v.m16; if (!b || !b.stage) continue; const d = Math.hypot(e.x - P.x, e.z - P.z); if (d < bd) { bd = d; best = e; } }
+    for (const e of ents) { const b = !e.dead && e.type === 'villager' && e.v && e.v.m16; if (!b || !b.stage && !b.swept) continue; const d = Math.hypot(e.x - P.x, e.z - P.z); if (d < bd) { bd = d; best = e; } }
     return best;
   }
   function wrap(e) { const b = body(e); b.warmT = 3; b.wet = Math.min(b.wet, .2); b.core = Math.max(b.core, Math.min(37, b.core + .8)); STATS.helped = (STATS.helped || 0) + 1;
     try { npcSay(e, b.stage === 'umbles' || b.stage === 'severe' ? '…thank… you…' : 'Thank you. I was going.', 2600) } catch (_) {}
-    try { if (typeof regard72 === 'function') regard72(e, 6, 'You put your cloak round them in the cold') } catch (_) {}
+    try { if (typeof deed72 === 'function') deed72('rescue16', 6, 'You put your cloak round ' + e.v.name + ' in the cold.', e, [e]) } catch (_) {}
     learn(e, 'cold', .1, 'was saved from the cold by you'); }
   function water(e) { const b = body(e); b.thirst = 0; b.core = Math.min(b.core, 38.4); b.down = 0; STATS.helped = (STATS.helped || 0) + 1;
     try { npcSay(e, 'Water… God bless you.', 2600) } catch (_) {} learn(e, 'heat', .1, 'was given water in the heat'); }
@@ -228,12 +295,13 @@ const MORTAL16 = (() => {
     try { if (typeof bmOn !== 'undefined' && bmOn || IN.on) return a; const e = nearestNeedy(); if (!e) return a; const b = e.v.m16, n = e.v.name;
       if (b.core < 36) a.unshift({ n: 'Wrap ' + n + ' in your cloak', ic: '', fn: () => wrap(e) });
       if (b.core > 37.8 || b.thirst > .7) a.unshift({ n: 'Give ' + n + ' water', ic: '', fn: () => water(e) });
+      if (b.swept) a.unshift({ n: 'Pull ' + n + ' out of the water', ic: '', fn: () => pullOut(e) });
       if (b.down && typeof askCarry63 === 'function') a.push({ n: 'Carry ' + n + ' to the fire', ic: '', fn: () => askCarry63(e) });
     } catch (_) {} return a;
   }, { id: 'lead/mortal16:acts', owner: 'lead', order: 99422 });
   /* ---------- the notebook: how close each person is ---------- */
   function word(e) { const b = e.v && e.v.m16; if (!b) return ''; return { cold: 'cold', umbles: 'stumbling with cold', severe: 'dying of cold', hot: 'suffering in the heat', heatstroke: 'out of their mind with heat', collapse: 'collapsed in the heat' }[b.stage] || (b.wet > .6 ? 'soaked' : ''); }
-  return { kh, learn, body, step, pass, stageOf, word, wrap, water, fireHeat, weatherAt, STATS, LINES, KPH, reset(e) { e.v.m16 = fresh(); } };
+  return { kh, learn, body, step, pass, floodHere, floodCheck, sweptStep, pullOut, SWEPT, CLIMB, stageOf, word, wrap, water, fireHeat, weatherAt, STATS, LINES, KPH, reset(e) { e.v.m16 = fresh(); } };
 })();
 
 window.MORTAL16 = MORTAL16; /* for the debug harness and tests */

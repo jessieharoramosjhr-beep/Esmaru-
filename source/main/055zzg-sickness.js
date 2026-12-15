@@ -162,7 +162,7 @@ const SICK16 = (() => {
   /* ---------- the player: nurse them ---------- */
   HH.on('actionsFor:filter', function (a) {
     try { if (typeof bmOn !== 'undefined' && bmOn || IN.on) return a; let best = null, bd = 2.6; for (const e of ents) { if (e.dead || !e.v || !e.v.s16) continue; const d = Math.hypot(e.x - P.x, e.z - P.z); if (d < bd) { bd = d; best = e; } }
-      if (best && best.v.cared16 !== dayCount) a.push({ n: 'Nurse ' + best.v.name + ' (' + D[best.v.s16.k].name + ')', ic: '', fn: () => { best.v.cared16 = dayCount; try { npcSay(best, 'Thank you… stay a while.', 2600) } catch (_) {} if (Math.random() < .12 * (1 - (imm({ v: P })[best.v.s16.k] || .3))) toast('sick16', 'You feel a heat behind your eyes. You may have caught it.', 3200); } });
+      if (best && best.v.cared16 !== dayCount) a.push({ n: 'Nurse ' + best.v.name + ' (' + D[best.v.s16.k].name + ')', ic: '', fn: () => { best.v.cared16 = dayCount; try { if (typeof COMP16 !== 'undefined') COMP16.deed('nurse', 'You nursed ' + best.v.name + ' through the ' + D[best.v.s16.k].name + '.', { why: 'you nursed the sick', skip: best }); } catch (_) {} try { npcSay(best, 'Thank you… stay a while.', 2600) } catch (_) {} if (Math.random() < .12 * (1 - (imm({ v: P })[best.v.s16.k] || .3))) toast('sick16', 'You feel a heat behind your eyes. You may have caught it.', 3200); } });
     } catch (_) {} return a;
   }, { id: 'lead/sick16:acts', owner: 'lead', order: 99442 });
   /* save: per-person fields ride on e.v (s16, imm16); the ship rides here */

@@ -20,8 +20,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(await J(`typeof ROT16==='object'&&!!WEB16.F.built`), 'the dead module is loaded');
   await G(`(S.mortal16=false,1)`);
 
-  /* places: a low coast cell, a high cell, the dry south */
-  const places = await J(`(()=>{const F=WEB16.F;let lo=-1,hi=-1,so=-1,ha=0,ss=1;for(let i=0;i<WEB16.N;i++){if(!F.land[i])continue;const a=F.alt[i];if(a<.2&&lo<0&&WEB16.sideOf(i)>-.1)lo=i;if(a>ha){ha=a;hi=i}const s=WEB16.sideOf(i);if(a<.25&&s<ss){ss=s;so=i}}const c=i=>({x:(i%WEB16.GX)*8+4,z:Math.floor(i/WEB16.GX)*8+4});return{coast:c(lo),peak:c(hi),south:c(so)}})()`);
+  /* places: a low coast cell, a high cell, the dry south (in the open: a body under a bush or tree is shaded and rots instead) */
+  const places = await J(`(()=>{const F=WEB16.F;let lo=-1,hi=-1,so=-1,ha=0,ss=1;for(let i=0;i<WEB16.N;i++){if(!F.land[i])continue;const a=F.alt[i];if(a<.2&&lo<0&&WEB16.sideOf(i)>-.1)lo=i;if(a>ha){ha=a;hi=i}const s=WEB16.sideOf(i);if(a<.25&&s<ss){ss=s;so=i}}const c=i=>({x:(i%WEB16.GX)*8+4,z:Math.floor(i/WEB16.GX)*8+4});const open=i=>{const o=c(i);for(let r=0;r<4;r++)for(let dz=-r;dz<=r;dz++)for(let dx=-r;dx<=r;dx++){const x=o.x+dx,z=o.z+dz;if(sunFrac(x,groundY(x,z)+1.5,z)>=1)return{x,z}}return o};return{coast:c(lo),peak:c(hi),south:open(so)}})()`);
   console.log('    places', JSON.stringify(places));
 
   /* a lone settler dies far away */
@@ -33,18 +33,19 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(!b0.inRegister && !b0.inGraves, 'they are not entered as buried while they lie there');
 
   /* decay by season and place: game days of summer on the coast, winter on the heights, calima in the dry south */
-  await G(`(window.__rot=function(se,place,days,reg){const p=addProp('body',Math.floor(place.x),groundY(Math.floor(place.x),Math.floor(place.z))+1,Math.floor(place.z),0,{victim:'Test '+se+reg,dayDied:dayCount,found:false});dayCount=Math.floor((dayCount-1)/32)*32+se*8+2;if(reg)WEB16.setRegime(reg,true);const out=[];
-    for(let d=0;d<days;d++){for(let h=0;h<24;h++){tod=h/24;if(reg&&WEB16.W.reg!==reg)WEB16.setRegime(reg,true);if(reg==='calima')WEB16.W.calima=1;ROT16.decay(p,1);if(d===0&&h===5)out.push(ROT16.stageOf(p))/* a summer body bloats within its first day: look once in its first hours too */}out.push(ROT16.stageOf(p))}const r={stages:out,add:+p.add16.toFixed(1),dry:+(p.dry16||0).toFixed(2)};removeProp(p,false);return r},1)`);
+  await G(`(window.__rot=function(se,place,days,reg){const p=addProp('body',Math.floor(place.x),groundY(Math.floor(place.x),Math.floor(place.z))+1,Math.floor(place.z),0,{victim:'Test '+se+reg,dayDied:dayCount,found:false});dayCount=Math.floor((dayCount-1)/32)*32+se*8+2;if(reg)WEB16.setRegime(reg,true);const out=[],days16=[];
+    const gh=(S.dayLen||10)*60/24;for(let h=0;h<48;h++){tod=(h%24)/24;if(reg&&WEB16.W.reg!==reg)WEB16.setRegime(reg,true);WEB16.tick(gh)}for(let d=0;d<days;d++){for(let h=0;h<24;h++){tod=h/24;if(reg&&WEB16.W.reg!==reg)WEB16.setRegime(reg,true);if(reg==='calima')WEB16.W.calima=1;WEB16.tick(gh);ROT16.decay(p,1);if(h%6===5){const s=ROT16.stageOf(p);if(out[out.length-1]!==s)out.push(s)}}days16.push(ROT16.stageOf(p))}const r={stages:out,days:days16,add:+p.add16.toFixed(1),dry:+(p.dry16||0).toFixed(2)};removeProp(p,false);return r},1)`);
   const su = await J(`__rot(1,${JSON.stringify(places.coast)},9,'trades')`); console.log('    summer coast', JSON.stringify(su));
   const wi = await J(`__rot(3,${JSON.stringify(places.peak)},9,'front')`); console.log('    winter peak', JSON.stringify(wi));
   const ca = await J(`__rot(1,${JSON.stringify(places.south)},9,'calima')`); console.log('    calima south', JSON.stringify(ca));
   const order = ['fresh', 'bloat', 'active', 'advanced', 'remains'];
-  ok(order.every(s => su.stages.includes(s)) && su.stages.indexOf('remains') >= 4, 'summer on the coast: each stage in turn, bones after ' + (su.stages.indexOf('remains') + 1) + ' days (' + su.stages.join(' > ') + ')');
-  ok(order.indexOf(wi.stages[8]) < order.indexOf(su.stages[8]) || wi.add < su.add / 2, 'winter on the heights is far slower (' + wi.stages.join(' > ') + ', ' + wi.add + ' vs ' + su.add + ' degree days)');
+  ok(order.every(s => su.stages.includes(s)) && su.days.indexOf('remains') >= 4, 'summer on the coast: each stage in turn, bones after ' + (su.days.indexOf('remains') + 1) + ' days (' + su.stages.join(' > ') + ')');
+  ok(order.indexOf(wi.days[8]) < order.indexOf(su.days[8]) || wi.add < su.add / 2, 'winter on the heights is far slower (' + wi.stages.join(' > ') + ', ' + wi.add + ' vs ' + su.add + ' degree days)');
   ok(ca.stages.includes('leather'), 'sun, dry ground and calima dry the body to leather (' + ca.stages.join(' > ') + ', dry ' + ca.dry + ')');
 
   /* the contact sheet: each stage on the real mesh, the player looking down at it */
-  await G(`(()=>{const x=Math.floor(P.x-Math.sin(P.yaw)*2.4),z=Math.floor(P.z-Math.cos(P.yaw)*2.4);window.__sheet=addProp('body',x,groundY(x,z)+1,z,1,{victim:'Juan Pérez',dayDied:dayCount,found:true});dayCount=Math.floor((dayCount-1)/32)*32+10;if(typeof P.pitch==='number')P.pitch=-.55;return 1})()`);
+  for (let i = 0; i < 6; i++) { const busy = await J(`!!(IN.on||inMenu||paused||CINE84.on||CINE69.scene||document.querySelector('.convo84,.talk104,#talk'))`); if (busy !== true) break; await page.evaluate(() => window.__padPress(1, 150)).catch(() => {}); await page.waitForTimeout(900); await page.evaluate(() => window.__padPress(8, 150)).catch(() => {}); await page.waitForTimeout(1200); await clear(); }
+  await G(`(()=>{tod=.46;{const F=WEB16.F;let bi=-1,bd=1e9;for(let i=0;i<WEB16.N;i++){if(!F.land[i]||F.alt[i]<.08||F.alt[i]>.3)continue;const cx=(i%WEB16.GX)*8+4,cz=Math.floor(i/WEB16.GX)*8+4,d=Math.hypot(cx-P.x,cz-P.z);if(d<bd){bd=d;bi=i}}if(bi>=0){const px=(bi%WEB16.GX)*8+4,pz=Math.floor(bi/WEB16.GX)*8+4;P.x=px+.5;P.z=pz+.5;P.y=groundY(px,pz)+1.02}}const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),x=Math.floor(P.x+fx*2.6),z=Math.floor(P.z+fz*2.6);window.__sheet=addProp('body',x,groundY(x,z)+1,z,1,{victim:'Juan Pérez',dayDied:dayCount,found:true});dayCount=Math.floor((dayCount-1)/32)*32+10;if(typeof P.pitch==='number')P.pitch=-.55;return 1})()`);
   for (const [i, add] of [[0, 2], [1, 24], [2, 60], [3, 120], [4, 210]]) {
     await G(`(__sheet.add16=${add},__sheet.dry16=0,ROT16.decay(__sheet,.001),1)`);
     await page.waitForTimeout(1500);
@@ -62,7 +63,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await page.waitForTimeout(800);
   const acts = await J(`actionsFor().map(a=>a.n)`); console.log('    actions', JSON.stringify(acts));
   ok(acts.some(a => /^Tell the gravedigger/.test(a)) && acts.some(a => /^Pay for a grave/.test(a)), 'the player is offered to report the body and pay for the grave');
-  const choose = async re => { await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(1200); let picked = await page.evaluate(async r => !!(await window.__padChoose(r)), re).catch(() => false); if (!picked) picked = await J(`(()=>{const a=actionsFor().find(a=>new RegExp(${JSON.stringify(re)}).test(a.n));if(a){a.fn();return true}return false})()`); await page.waitForTimeout(800); await clear(); return picked; };
+  const choose = async re => { await page.evaluate(() => window.__padPress(3, 150)).catch(() => {}); await page.waitForTimeout(1500); let picked = await page.evaluate(async r => !!(await window.__padChoose(r)), re).catch(() => false); if (!picked) picked = await J(`(()=>{const a=actionsFor().find(a=>new RegExp(${JSON.stringify(re)}).test(a.n));if(a){a.fn();return true}return false})()`); await page.waitForTimeout(800); await clear(); return picked; };
   await choose('^Tell the gravedigger');
   await choose('^Pay for a grave');
   const paid = await J(`(()=>{const p=props.find(p=>p.tid==='body'&&p.victim===${JSON.stringify(who)});return{reported:!!p.reported16,paid:p.paid16,claimed:ROT16.claimed(p),purse:law.purse}})()`);

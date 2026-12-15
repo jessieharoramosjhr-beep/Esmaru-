@@ -181,7 +181,7 @@
     if (gT < F.green[i]) F.litter[i] = Math.min(1, F.litter[i] + (F.green[i] - gT) * k * A.drop * 2);
     F.green[i] += (gT - F.green[i]) * k;
     F.bloom[i] += (A.bloom * F.green[i] * (1 - dry * .5) - F.bloom[i]) * k;
-    F.fruit[i] += (A.fruit * F.green[i] - F.fruit[i]) * k * .7;
+    F.fruit[i] += (A.fruit * (.4 + .6 * F.green[i]) - F.fruit[i]) * k * .7; /* fruit set from the earlier flowering ripens even as the leaves brown; the fog-fed laurel fruits into autumn and winter [S: almanac] */
     F.litter[i] = Math.max(0, F.litter[i] - (F.water[i] * .004 + .001) * dh);
     F.insect[i] += ((F.bloom[i] * .7 + F.green[i] * .3) * clamp((t - 8) / 14, 0, 1) * (W.reg === 'front' ? .3 : 1) - F.insect[i]) * k;
   }

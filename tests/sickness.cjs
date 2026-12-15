@@ -56,7 +56,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await page.screenshot({ path: path.join(OUT, '1-a-chest-fever.png') });
   const acts = await J(`actionsFor().map(a=>a.n)`); console.log('    actions', JSON.stringify(acts));
   ok(acts.some(a => /^Nurse /.test(a)), 'the player is offered to nurse them');
-  await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(1200);
+  await page.evaluate(() => window.__padPress(3, 150)).catch(() => {}); await page.waitForTimeout(1500);
   await page.evaluate(async () => !!(await window.__padChoose('^Nurse'))).catch(() => false); await page.waitForTimeout(800);
   if (!(await J(`${E(nurse)}.v.cared16===dayCount`))) { await clear(); await J(`(()=>{const a=actionsFor().find(a=>/^Nurse/.test(a.n));if(a)a.fn();return 1})()`); }
   ok(await J(`${E(nurse)}.v.cared16===dayCount`), 'nursing is recorded, and lowers their danger');
