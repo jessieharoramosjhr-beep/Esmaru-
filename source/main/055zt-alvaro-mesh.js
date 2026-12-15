@@ -1,26 +1,34 @@
 /* User-supplied Meshy character. Original UVs, PBR maps and four skin weights.
    Existing game pose evaluation owns movement, interactions and hand poses. */
 const ALVARO_MESH=(()=>{
- const api={ready:false,error:null,draws:0,armDraws:0,meta:null},root='characters/don-alvaro/';let data,body,arms,program,maps,empty,hair,hairMaps,scalp,legs1411;
+ const api={ready:false,error:null,draws:0,armDraws:0,meta:null,outfitReady:false,outfitError:null,outfitDraws:0,hatDraws:0,wearFor:null},root='characters/don-alvaro/';let data,body,arms,program,maps,empty,hair,hairMaps,scalp,garment,hat,garmentMaps,legs1411;
  /* 1.14.11: the legs and feet alone (hips down), for first person: looking down at your own feet, and the kick */
  const LEG1411=new Set([7,8,9,10,22,23,24,25]);
  function legsOf1411(a){const out=[];for(let i=0;i<a.length;i+=75){let keep=true;for(let k=0;k<3&&keep;k++){const v=i+k*25;let best=17;for(let j=18;j<21;j++)if(a[v+j+4]>a[v+best+4])best=j;if(!LEG1411.has(Math.round(a[v+best])))keep=false;}if(keep)for(let k=0;k<75;k++)out.push(a[i+k]);}return new Float32Array(out);}
  const is=d=>d?.castId==='pc.founder';
  /* GPU-compressed maps first (000z-astc-textures.js), the PNG otherwise */
- function texture(name){return ASTC1500.load(root+name).then(t=>t||png(name));}
- function png(name){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>{const active=gl.getParameter(gl.ACTIVE_TEXTURE);gl.activeTexture(gl.TEXTURE0);const prior=gl.getParameter(gl.TEXTURE_BINDING_2D),tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,texFit1411(im));gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.generateMipmap(gl.TEXTURE_2D);gl.bindTexture(gl.TEXTURE_2D,prior);gl.activeTexture(active);resolve(tx);};im.onerror=()=>reject(Error('Could not load Álvaro '+name));im.src=root+name+'.png';});}
+ function texture(name,ext='.png'){return ASTC1500.load(root+name).then(t=>t||png(name,ext));}
+ function png(name,ext='.png'){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>{const active=gl.getParameter(gl.ACTIVE_TEXTURE);gl.activeTexture(gl.TEXTURE0);const prior=gl.getParameter(gl.TEXTURE_BINDING_2D),tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,texFit1411(im));gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.generateMipmap(gl.TEXTURE_2D);gl.bindTexture(gl.TEXTURE_2D,prior);gl.activeTexture(active);resolve(tx);};im.onerror=()=>reject(Error('Could not load Álvaro '+name));im.src=root+name+ext;});}
  function skinBuffer(a){const out=new Float32Array(a.length/25*28);for(let i=0,j=0;i<a.length;i+=25,j+=28){out.set(a.subarray(i,i+25),j);const b=Math.round(a[i+17]);out[j+25]=a[i+1]+data.origins[b][1];out[j+26]=[2,14,15].includes(b)?4:[3,5,16,17].includes(b)?1:[4,6,18,20].includes(b)?2:[19,21].includes(b)||b>=26?3:[7,9].includes(b)?5:[8,10].includes(b)?6:b>=22&&b<=25?7:0;out[j+27]=a[i]+data.origins[b][0];}return buffer(out);}
  function buffer(a){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);return b;}
- api.loading=(async()=>{try{
-  const fetchOK=async u=>{const r=await fetch(root+u);if(!r.ok)throw Error(u+' '+r.status);return r;};
+ api.loading=(async()=>{const fetchOK=async u=>{const r=await fetch(root+u);if(!r.ok)throw Error(u+' '+r.status);return r;};
+  try{
   data=await(await fetchOK('model.json')).json();const [b,a,h,c]=await Promise.all(['mesh.bin','arms.bin','hair.bin','scalp.bin'].map(u=>fetchOK(u).then(r=>r.arrayBuffer())));
-  body=skinBuffer(new Float32Array(b));{const lg=legsOf1411(new Float32Array(b));legs1411=skinBuffer(lg);api.legVertices=lg.length/25;}arms=skinBuffer(new Float32Array(a));hair=buffer(new Float32Array(h));scalp=buffer(new Float32Array(c));maps=await Promise.all(['albedo','normal','roughness'].map(texture));hairMaps=await Promise.all(['hair-albedo','hair-normal','hair-roughness'].map(texture));empty=buffer(new Float32Array(0));api.meta=data;api.ready=true;
- }catch(e){api.error=e.message;console.error('Álvaro model:',e);}})();
+  body=skinBuffer(new Float32Array(b));{const lg=legsOf1411(new Float32Array(b));legs1411=skinBuffer(lg);api.legVertices=lg.length/25;}arms=skinBuffer(new Float32Array(a));hair=buffer(new Float32Array(h));scalp=buffer(new Float32Array(c));maps=await Promise.all(['albedo','normal','roughness'].map(n=>texture(n)));hairMaps=await Promise.all(['hair-albedo','hair-normal','hair-roughness'].map(n=>texture(n)));empty=buffer(new Float32Array(0));api.meta=data;api.ready=true;
+ }catch(e){api.error=e.message;console.error('Álvaro model:',e);return;}
+  // The supplied outfit (tools/alvaro/export_outfit.py): 26 floats a vertex, the body's 25 plus a sway weight that
+  // the clothing spring moves, like the native garments. Without it he keeps the native clothes.
+  try{if(!data.outfit)throw Error('no outfit in model.json');const [g,h]=await Promise.all(['outfit.bin','hat.bin'].map(u=>fetchOK(u).then(r=>r.arrayBuffer())));
+   garment=garmentBuffer(new Float32Array(g));hat=garmentBuffer(new Float32Array(h));garmentMaps=await Promise.all([['outfit-albedo','.jpg'],['outfit-normal','.png'],['outfit-roughness','.png']].map(([n,e])=>texture(n,e)));api.outfitReady=true;
+  }catch(e){api.outfitError=e.message;console.error('Álvaro outfit:',e);}})();
+ function garmentBuffer(a){const out=new Float32Array(a.length/26*28);for(let i=0,j=0;i<a.length;i+=26,j+=28){out.set(a.subarray(i,i+25),j);out[j+25]=a[i+25];}return buffer(out);}
+ const wearing=(d,ok,out)=>api.outfitReady&&is(d)&&!!api.wearFor?.(d,ok,out);
  const dims=bodyDims;bodyDims=function(d,age){const D=dims.apply(this,arguments);if(api.ready&&is(d))Object.assign(D,data.dims,{alvaroMesh:true,torso:data.origins[13][1]-data.dims.legLen-.075*data.dims.H/1.75});return D;};
  const origins=rig97Origins;rig97Origins=function(D){return D.alvaroMesh?data.origins.map(p=>p.slice()):origins.apply(this,arguments);};
  const mesh=meshFor,clothes=new Map();meshFor=function(d,age,ok,eff){if(!api.ready||!is(d))return mesh.apply(this,arguments);
   if(api.poseOnly)return{buf:empty,n:0,D:bodyDims(d,age),stride:16,makeHuman63:true,armVerts63:new Float32Array(0)};
-  const out=eff||d.out[ok]||d.out.everyday,key=JSON.stringify(out)+':'+age;let m=clothes.get(key);if(m)return m;
+  const out=eff||d.out[ok]||d.out.everyday;if(wearing(d,ok,out))return{buf:empty,n:0,D:bodyDims(d,age),stride:16,makeHuman63:true,armVerts63:new Float32Array(0)};
+  const key=JSON.stringify(out)+':'+age;let m=clothes.get(key);if(m)return m;
   const src={...d,out:{...d.out,[ok]:out}},built=buildHuman(src,age,ok),v=[];
   // Keep the native garment surfaces; the supplied face, skin and hair stay intact.
   for(let i=0;i<built.v.length;i+=48)if([3,15].includes(built.v[i+12]%32))for(let k=0;k<48;k++)v.push(built.v[i+k]);
@@ -29,20 +37,27 @@ const ALVARO_MESH=(()=>{
  function prog(){if(program)return program;const deriv=!!gl.getExtension('OES_standard_derivatives');
   program=L116.mk0(`precision highp float;
  attribute vec3 aP0,aP1,aP2,aP3,aNor,aBody;attribute vec2 aUV;attribute vec4 aJ,aW;
- uniform mat4 uVP;uniform vec3 uCam;varying vec2 vUV;varying vec3 vN,vP;varying float vD;varying vec4 vFace;varying vec3 vBody;
+ uniform mat4 uVP;uniform vec3 uCam,uSw;uniform float uSwOn,uCover,uCollar,uWaist;varying vec2 vUV;varying vec3 vN,vP;varying float vD;varying vec4 vFace;varying vec3 vBody;
  ${rig97BoneSrc()}
  void main(){mat4 A=boneAt(aJ.x),B=boneAt(aJ.y),C=boneAt(aJ.z),D=boneAt(aJ.w);
  vec4 p=(A*vec4(aP0,1.))*aW.x+(B*vec4(aP1,1.))*aW.y+(C*vec4(aP2,1.))*aW.z+(D*vec4(aP3,1.))*aW.w;
- vBody=aBody;vFace=vec4(aP0,float(abs(aJ.x-2.)<.5)*aW.x);vN=normalize((A*vec4(aNor,0.)).xyz*aW.x+(B*vec4(aNor,0.)).xyz*aW.y+(C*vec4(aNor,0.)).xyz*aW.z+(D*vec4(aNor,0.)).xyz*aW.w);vP=p.xyz;vUV=aUV;vD=length(p.xyz-uCam);gl_Position=uVP*p;}`,
+ vBody=aBody;vFace=vec4(aP0,float(abs(aJ.x-2.)<.5)*aW.x);vN=normalize((A*vec4(aNor,0.)).xyz*aW.x+(B*vec4(aNor,0.)).xyz*aW.y+(C*vec4(aNor,0.)).xyz*aW.z+(D*vec4(aNor,0.)).xyz*aW.w);
+ /* the native clothing physics: the per-person hem spring and breeze (uSw) swing each vertex by its sway weight */
+ if(uSwOn>.5){float fx=aBody.x;p.xyz+=uSw*fx*2.4;p.y+=length(uSw)*fx*.5;}
+ /* skin under the supplied outfit sits a little inside it, so the cloth never shows it through */
+ if(uCover>.5){float r=aBody.y,y=aBody.x;bool cov=r<.5&&y>uWaist-.10&&y<uCollar||r>.5&&r<2.5||(r<.5&&y<uWaist+.08||r>4.5&&r<6.5)&&y>.065;if(cov)p.xyz-=vN*.016;}
+ vP=p.xyz;vUV=aUV;vD=length(p.xyz-uCam);gl_Position=uVP*p;}`,
  `${deriv?'#extension GL_OES_standard_derivatives : enable\n':''}precision highp float;
- uniform vec4 uWear;uniform float uCollar,uWaist;uniform sampler2D uAlbedo,uNormal,uRough;uniform vec3 uLight,uSky,uCam;uniform float uAmbient,uLevel,uKeyStrength,uDirt,uBlood,uWet,uAlpha,uFeet,uHair;
+ uniform vec4 uWear;uniform float uCollar,uWaist,uCover,uCut;uniform vec3 uUnder;uniform sampler2D uAlbedo,uNormal,uRough;uniform vec3 uLight,uSky,uCam;uniform float uAmbient,uLevel,uKeyStrength,uDirt,uBlood,uWet,uAlpha,uFeet,uHair;
  varying vec2 vUV;varying vec3 vN,vP;varying float vD;varying vec4 vFace;varying vec3 vBody;${FOGF}
  void main(){if(uHair<.5){float r=vBody.y,y=vBody.x;
  bool torso=r<.5&&y>uWaist-.10&&y<uCollar;
  bool sleeve=r>.5&&r<2.5&&(uWear.y>1.5||r<1.5&&y>uCollar-.24);
  bool pants=(r<.5&&y<uWaist+.08||r>4.5&&r<6.5)&&y>.065;
  bool shoe=r>6.5&&r<7.5||r>5.5&&r<6.5&&y<uWear.w;
+ if(uCover>.5&&!shoe&&(torso||sleeve||pants)){gl_FragColor=vec4(post(uUnder*(uSky*max(.16,uAmbient)*.55+.35)*max(.6,uLevel),vD),uAlpha);return;}
  if(uWear.x>.5&&(torso||sleeve)||uWear.z>.5&&pants||uWear.w>.01&&shoe)discard;}
+ if(uCut>-9.&&vFace.y>uCut)discard;
  vec3 n=normalize(vN);${deriv?`if(uHair<1.5){vec3 pX=dFdx(vP),pY=dFdy(vP);vec2 tX=dFdx(vUV),tY=dFdy(vUV);vec3 T=pX*tY.y-pY*tX.y,B=-pX*tY.x+pY*tX.x;float inv=inversesqrt(max(dot(T,T),dot(B,B))+.000001);vec3 nm=texture2D(uNormal,vUV).xyz*2.-1.;nm.y=-nm.y;n=normalize(n*max(.2,nm.z)+T*inv*nm.x*.65+B*inv*nm.y*.65);}`:''}
  vec3 c=uHair>1.5?vec3(.07,.035,.018):texture2D(uAlbedo,vUV).rgb;if(uHair<.5&&vFace.w>.7&&vFace.z<-.065){float mark=1.-smoothstep(.00065,.00115,length(vFace.xy-vec2(.047,.058)));c=mix(c,c*vec3(.28,.23,.20),mark*.9);}float diff=max(0.,(dot(n,normalize(uLight))+.15)/1.15);
  vec3 lit=uSky*max(.16,uAmbient)*.55+vec3(1.,.94,.84)*diff*max(.1,uKeyStrength)*.95;
@@ -63,8 +78,21 @@ const ALVARO_MESH=(()=>{
   const bindings=[];for(let i=0;i<3;i++){gl.activeTexture(gl.TEXTURE0+i);bindings.push(gl.getParameter(gl.TEXTURE_BINDING_2D));gl.bindTexture(gl.TEXTURE_2D,maps[i]);gl.uniform1i(pr.u[['uAlbedo','uNormal','uRough'][i]],i);}gl.activeTexture(gl.TEXTURE0);
   const key=L.lab?.key||skyState().sd||[.4,.8,-.45];gl.uniform3fv(pr.u.uLight,key);gl.uniform3fv(pr.u.uSky,L.sc);gl.uniform1f(pr.u.uAmbient,L.amb);gl.uniform1f(pr.u.uLevel,L.lvl);gl.uniform1f(pr.u.uKeyStrength,L.sunF);gl.uniform1f(pr.u.uAlpha,L.a??1);gl.uniform1f(pr.u.uFeet,y);
   const old=huProg();for(const k of['uDirt','uBlood'])gl.uniform1f(pr.u[k],old.u[k]?Number(gl.getUniform(old.p,old.u[k]))||0:0);gl.uniform1f(pr.u.uWet,old.u.uBathWet?Number(gl.getUniform(old.p,old.u.uBathWet))||0:0);
-  const outfit=eff||d.out[ok]||d.out.everyday,cover=!original.armsOnly63;gl.uniform4f(pr.u.uWear,cover&&outfit.top!=='bare'?1:0,outfit.sleeves==='short'?1:2,cover&&['trousers','hose'].includes(outfit.bottom)?1:0,cover&&outfit.shoes!=='bare'?(outfit.shoes==='boots'?.30:.08):0);gl.uniform1f(pr.u.uCollar,data.origins[14][1]-.035);gl.uniform1f(pr.u.uWaist,data.origins[0][1]);
-  setFogU(pr,L.fogNear,L.fogFar,L.fogCol);const cull=gl.isEnabled(gl.CULL_FACE);gl.disable(gl.CULL_FACE);gl.uniform1f(pr.u.uHair,0);gl.drawArrays(gl.TRIANGLES,0,original.armsOnly63?data.armVertices:legsOnly?api.legVertices:data.vertices);if(!original.armsOnly63&&!legsOnly){enableAttrs(...Object.entries(pr.a).filter(([k])=>k!=='aBody').map(([,v])=>v));gl.vertexAttrib3f(pr.a.aBody,0,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,scalp);for(const [name,size,offset]of[['aP0',3,0],['aP1',3,12],['aP2',3,24],['aP3',3,36],['aNor',3,48],['aUV',2,60],['aJ',4,68],['aW',4,84]])gl.vertexAttribPointer(pr.a[name],size,gl.FLOAT,false,100,offset);gl.uniform1f(pr.u.uHair,2);gl.drawArrays(gl.TRIANGLES,0,data.scalpVertices);gl.bindBuffer(gl.ARRAY_BUFFER,hair);for(const [name,size,offset]of[['aP0',3,0],['aP1',3,12],['aP2',3,24],['aP3',3,36],['aNor',3,48],['aUV',2,60],['aJ',4,68],['aW',4,84]])gl.vertexAttribPointer(pr.a[name],size,gl.FLOAT,false,100,offset);for(let i=0;i<3;i++){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,hairMaps[i]);}gl.activeTexture(gl.TEXTURE0);gl.uniform1f(pr.u.uHair,1);gl.drawArrays(gl.TRIANGLES,0,data.hairVertices);}if(cull)gl.enable(gl.CULL_FACE);for(let i=0;i<3;i++){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,bindings[i]);}gl.activeTexture(gl.TEXTURE0);api.draws++;if(original.armsOnly63)api.armDraws++;if(legsOnly)api.legDraws=(api.legDraws||0)+1;return result;
+  const outfit=eff||d.out[ok]||d.out.everyday,cover=!original.armsOnly63,W=cover&&!legsOnly&&wearing(d,ok,outfit)?api.wearFor(d,ok,outfit):null;
+  if(W)gl.uniform4f(pr.u.uWear,1,2,1,.30);else gl.uniform4f(pr.u.uWear,cover&&outfit.top!=='bare'?1:0,outfit.sleeves==='short'?1:2,cover&&['trousers','hose'].includes(outfit.bottom)?1:0,cover&&outfit.shoes!=='bare'?(outfit.shoes==='boots'?.30:.08):0);gl.uniform1f(pr.u.uCollar,data.origins[14][1]-.035);gl.uniform1f(pr.u.uWaist,data.origins[0][1]);
+  const sw=old.uSw?gl.getUniform(old.p,old.uSw):null;gl.uniform3f(pr.u.uSw,sw?.[0]||0,sw?.[1]||0,sw?.[2]||0);const under=data.outfit?.sleeveColor||[.4,.3,.27];gl.uniform3f(pr.u.uUnder,under[0]*.45,under[1]*.45,under[2]*.45);
+  gl.uniform1f(pr.u.uCover,W?1:0);gl.uniform1f(pr.u.uSwOn,0);gl.uniform1f(pr.u.uCut,-99);
+  setFogU(pr,L.fogNear,L.fogFar,L.fogCol);const cull=gl.isEnabled(gl.CULL_FACE);gl.disable(gl.CULL_FACE);gl.uniform1f(pr.u.uHair,0);gl.drawArrays(gl.TRIANGLES,0,original.armsOnly63?data.armVertices:legsOnly?api.legVertices:data.vertices);gl.uniform1f(pr.u.uCover,0);
+  const layout=stride=>{for(const [name,size,offset]of[['aP0',3,0],['aP1',3,12],['aP2',3,24],['aP3',3,36],['aNor',3,48],['aUV',2,60],['aJ',4,68],['aW',4,84]])gl.vertexAttribPointer(pr.a[name],size,gl.FLOAT,false,stride,offset);};
+  const bindMaps=m=>{for(let i=0;i<3;i++){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,m[i]);}gl.activeTexture(gl.TEXTURE0);};
+  if(W){// the supplied outfit on the same skeleton; hanging cloth swings with the native clothing spring
+   gl.bindBuffer(gl.ARRAY_BUFFER,garment);layout(112);gl.vertexAttribPointer(pr.a.aBody,3,gl.FLOAT,false,112,100);bindMaps(garmentMaps);gl.uniform1f(pr.u.uHair,1);gl.uniform1f(pr.u.uSwOn,1);gl.drawArrays(gl.TRIANGLES,0,data.outfit.vertices);gl.uniform1f(pr.u.uSwOn,0);api.outfitDraws++;
+   if(W.hat){gl.bindBuffer(gl.ARRAY_BUFFER,hat);layout(112);gl.vertexAttribPointer(pr.a.aBody,3,gl.FLOAT,false,112,100);gl.drawArrays(gl.TRIANGLES,0,data.outfit.hatVertices);api.hatDraws++;}
+  }
+  if(!original.armsOnly63&&!legsOnly){enableAttrs(...Object.entries(pr.a).filter(([k])=>k!=='aBody').map(([,v])=>v));gl.vertexAttrib3f(pr.a.aBody,0,0,0);gl.uniform1f(pr.u.uCut,W?.hat?data.outfit.brim:-99);
+   gl.bindBuffer(gl.ARRAY_BUFFER,scalp);layout(100);bindMaps(maps);gl.uniform1f(pr.u.uHair,2);gl.drawArrays(gl.TRIANGLES,0,data.scalpVertices);
+   gl.bindBuffer(gl.ARRAY_BUFFER,hair);layout(100);bindMaps(hairMaps);gl.uniform1f(pr.u.uHair,1);gl.drawArrays(gl.TRIANGLES,0,data.hairVertices);gl.uniform1f(pr.u.uCut,-99);}
+  if(cull)gl.enable(gl.CULL_FACE);for(let i=0;i<3;i++){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,bindings[i]);}gl.activeTexture(gl.TEXTURE0);api.draws++;if(original.armsOnly63)api.armDraws++;if(legsOnly)api.legDraws=(api.legDraws||0)+1;return result;
  };
  window.ALVARO_MESH=api;return api;
 })();
