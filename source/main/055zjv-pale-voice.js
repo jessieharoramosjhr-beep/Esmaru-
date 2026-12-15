@@ -73,10 +73,10 @@ const PALE_VOICE = (() => {
     const hp = +P.hp || 0;
     if (!running || P.dead || hurt.hp == null || hp > hurt.hp) { hurt.hp = hp; if (P.dead) hurt.open = false; return; }
     const drop = hurt.hp - hp; hurt.hp = hp;
-    if (drop >= .9) { if (!hurt.open) { hurt.open = true; hurt.sum = 0; hurt.t = 0; } hurt.sum += drop; }
+    if (drop >= .9) { if (!hurt.open) { hurt.open = true; hurt.sum = 0; hurt.t = now(); } hurt.sum += drop; }
     if (!hurt.open) return;
-    hurt.t += dt;
-    if (hurt.t < .35) return;
+    // Real seconds, not frames: a slow phone at 15 fps must not delay the cry.
+    if (now() - hurt.t < .35) return;
     hurt.open = false;
     if (P.dead || hp <= 0 || now() < hurt.quietUntil) return;
     const key = api.grade(hurt.sum, hp);
