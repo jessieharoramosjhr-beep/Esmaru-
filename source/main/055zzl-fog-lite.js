@@ -6,7 +6,7 @@
    colours, a sort with a closure) every frame.
    The illusions, all measured against the original in tests/fog-lite.cjs (cost per pass and a picture difference):
    1. Fewer slices, without the steps showing. A slice's height is pushed up and down per pixel by a smooth noise (up to
-      +-0.45 of the slice spacing). The density is sampled at that height, so the flat layers become rolling ones and the
+      +-0.3 of the slice spacing). The density is sampled at that height, so the flat layers become rolling ones and the
       "contour lines" of too few slices melt away. Beer-Lambert opacity already scales with the slice spacing, so the total
       thickness of the cloud stays the same.
    2. The billow lighting (three texture reads for the slope normal and the self-shadow) only where you can see it: within
@@ -41,7 +41,7 @@ const FOGLITE16 = (() => {
     ];
     for (const [a, b] of edits) { if (fs.indexOf(a) < 0) throw new Error('fog source changed: ' + a.slice(0, 40)); fs = fs.replace(a, b); }
     /* the far branch: keep the look close to the near one (a soft fixed slope light instead of the computed one) */
-    fs = fs.replace('}else lk=.6+.4*hgt;', '}else if(uQ>.5){lk=1.-clamp((1.-hgt)*.4,0.,.75);nl=.62+.3*hgt;}else lk=.6+.4*hgt;');
+    fs = fs.replace('}else lk=.6+.4*hgt;', '}else if(uQ>.5){lk=1.-clamp((1.-hgt)*.4,0.,.75);}else lk=.6+.4*hgt;'); /* far: the slope light at its average (nl .75) */
     prog = mkProg(vs, fs); return prog;
   }
   function count(Q) {
@@ -68,7 +68,7 @@ const FOGLITE16 = (() => {
     /* back to front: farthest from the eye's height first (insertion sort, no closure) */
     for (let i = 0; i < n; i++) { const k = Math.abs(SL[i * 3] - camEy); let j = i - 1; while (j >= 0 && KEY[j] < k) { KEY[j + 1] = KEY[j]; ORD[j + 1] = ORD[j]; j--; } KEY[j + 1] = k; ORD[j + 1] = i; }
     const wasB = gl.isEnabled(gl.BLEND), wasC = gl.isEnabled(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.CULL_FACE); gl.depthMask(false); gl.enable(gl.DEPTH_TEST);
-    for (let k = 0; k < n; k++) { const i = ORD[k]; gl.uniform1f(u.uSY, SL[i * 3]); gl.uniform1f(u.uMode, SL[i * 3 + 1]); gl.uniform1f(u.uStep, SL[i * 3 + 2]); gl.uniform1f(u.uJit, SL[i * 3 + 1] > .5 ? .6 : .9); gl.drawArrays(gl.TRIANGLES, 0, 6); }
+    for (let k = 0; k < n; k++) { const i = ORD[k]; gl.uniform1f(u.uSY, SL[i * 3]); gl.uniform1f(u.uMode, SL[i * 3 + 1]); gl.uniform1f(u.uStep, SL[i * 3 + 2]); gl.uniform1f(u.uJit, SL[i * 3 + 1] > .5 ? .5 : .6); gl.drawArrays(gl.TRIANGLES, 0, 6); }
     gl.depthMask(true); if (wasC) gl.enable(gl.CULL_FACE); if (!wasB) gl.disable(gl.BLEND);
     ST.slices = n; ST.band = band; ST.mist = mist; F.st.slices = n;
   }
