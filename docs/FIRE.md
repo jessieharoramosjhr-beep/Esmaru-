@@ -107,6 +107,21 @@ inference from sourced facts. Gaps are named at the end.
 - **In the game [G]:** a burning person with fire know-how drops and rolls (their fire goes out fast and burns them less);
   the rest panic and run, which feeds it. Rain and water put it out. The player and others can smother the flames.
 
+**The course of it on screen (Jessie's strips) [J]/[G].** Jessie sent two AI-made reference strips. They give the beats
+and their order only; the bodies stay on the normal rig. In the game:
+1. **The catch:** it takes at the hip or the back first. The flames start there and climb over the body in about 2.5 s.
+2. **The startle:** for under a second the person stops, twists to look down at it and swats.
+3. **The panic run:** bent forward, arms flailing, with the flames and sparks streaming back.
+4. **The stumble:** as the burns deepen, the legs give.
+5. **Down:** on the hands and knees, crawling at a quarter of a metre a second.
+6. **The end:** face down, the arms reaching ahead. Death comes after about 9 s of burning without rolling.
+7. **After death:** the body keeps burning where it lies for about half a minute, less in rain. The flames lie low along
+   it.
+
+The timings are a game choice; no source gives them.
+- **Burns last [G]:** when your own flames go out, the heat held in the skin still costs health, up to 30 points by how long
+  you burned. Smothering someone (a cloak thrown over them, the flames beaten out) ends it within about a breath.
+
 **The burned dead.**
 - **Pugilistic posture:** heat dries and shortens the muscles, and the flexors overpower the extensors, so the elbows,
   knees, hips and fingers draw up like a boxer's. It happens whether the person was alive or dead when the heat reached

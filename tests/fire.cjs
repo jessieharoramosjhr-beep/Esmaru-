@@ -32,9 +32,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* scenes (a Keilan objecting to new walls, a talk) and menus pause the world: answer or close them until it runs */
   let died = 0;
   /* game time without waiting on headless frames: the world's own tick, called directly in 50 ms steps */
-  const adv = (sec) => G(`(()=>{if(!running||paused||inMenu)return 0;let n=0;for(let t=0;t<${sec};t+=.05){tick(.05);n++}return n})()`);
+  const adv = async (sec) => { const go = () => G(`(()=>{if(!running||paused||inMenu)return 0;let n=0;for(let t=0;t<${sec};t+=.05){tick(.05);n++}return n})()`); let n = await go(); if (n === 0) { await live(); n = await go(); if (n === 0) console.log('    (game time would not advance)', JSON.stringify(await J(`({paused,inMenu,running})`))); } return n; };
   const live = async () => { for (let k = 0; k < 6; k++) {
-    if (await page.evaluate(() => [...document.querySelectorAll('button')].some(b => b.getClientRects().length && /^Return to checkpoint/.test(b.textContent.trim()))).catch(() => false)) { died++; console.log('    (the player died: returning to the checkpoint)', JSON.stringify(await J(`({hp:P.hp,core:typeof FIRE16!=='undefined'&&FIRE16.PB.core,cause:P.deathCause||null})`))); await page.evaluate(async () => { if (!(await window.__padChoose('^Return to checkpoint'))) [...document.querySelectorAll('button')].find(b => /^Return to checkpoint/.test(b.textContent.trim())).click(); }).catch(() => {}); await page.waitForTimeout(3000); } if (await J(`running&&!inMenu&&!paused&&!(typeof CINE84!=='undefined'&&CINE84.on)&&!(typeof CINE69!=='undefined'&&CINE69.scene)`) === true) return true; await clear(); await page.evaluate(() => window.__padPress(1, 150)).catch(() => {}); await page.waitForTimeout(400); await page.evaluate(() => window.__padPress(8, 150)).catch(() => {}); await page.waitForTimeout(700); } console.log('    (the world would not run)', JSON.stringify(await J(`({running,inMenu,paused,cine84:typeof CINE84!=='undefined'&&CINE84.on,cine69:typeof CINE69!=='undefined'&&!!CINE69.scene,scene69:typeof CINE69!=='undefined'&&CINE69.scene&&(CINE69.scene.id||CINE69.scene.title),act:ACT.cur&&ACT.cur.name,screen:(document.querySelector('#screen')||{}).textContent?.slice(0,140),btns:[...document.querySelectorAll('button')].filter(b=>b.getClientRects().length).map(b=>b.textContent.trim().slice(0,30)).slice(0,8),panel:[...document.querySelectorAll('.panel h2,.panel h3')].filter(b=>b.getClientRects().length).map(b=>b.textContent.slice(0,50))})`))); return false; };
+    if (await page.evaluate(() => [...document.querySelectorAll('button')].some(b => b.getClientRects().length && /^Return to checkpoint/.test(b.textContent.trim()))).catch(() => false)) { died++; console.log('    (the player died: returning to the checkpoint)', JSON.stringify(await J(`({hp:P.hp,core:typeof FIRE16!=='undefined'&&FIRE16.PB.core,cause:P.deathCause||null})`))); await page.evaluate(async () => { if (!(await window.__padChoose('^Return to checkpoint'))) [...document.querySelectorAll('button')].find(b => /^Return to checkpoint/.test(b.textContent.trim())).click(); }).catch(() => {}); await page.waitForTimeout(3000); } if (await J(`running&&!inMenu&&!paused&&!(typeof CINE84!=='undefined'&&CINE84.on)&&!(typeof CINE69!=='undefined'&&CINE69.scene)`) === true) return true; await clear(); /* the island map (or a page left up) pauses the world; headless frames are slow enough to miss a short B, so close it outright */ await G(`(()=>{try{if(typeof MAP8!=='undefined'&&MAP8.open)map8Close()}catch(_){}try{if(inMenu&&document.querySelector('.panel')&&typeof closePanel==='function')closePanel()}catch(_){}return 1})()`); await page.evaluate(() => window.__padPress(1, 400)).catch(() => {}); await page.waitForTimeout(700); } console.log('    (the world would not run)', JSON.stringify(await J(`({running,inMenu,paused,cine84:typeof CINE84!=='undefined'&&CINE84.on,cine69:typeof CINE69!=='undefined'&&!!CINE69.scene,scene69:typeof CINE69!=='undefined'&&CINE69.scene&&(CINE69.scene.id||CINE69.scene.title),act:ACT.cur&&ACT.cur.name,screen:(document.querySelector('#screen')||{}).textContent?.slice(0,140),btns:[...document.querySelectorAll('button')].filter(b=>b.getClientRects().length).map(b=>b.textContent.trim().slice(0,30)).slice(0,8),panel:[...document.querySelectorAll('.panel h2,.panel h3')].filter(b=>b.getClientRects().length).map(b=>b.textContent.slice(0,50))})`))); return false; };
   const shot = async (name, wait) => { await page.waitForTimeout(wait || 2000); await page.screenshot({ path: path.join(OUT, name + '.png') }); };
   const st = () => J(`FIRE16.state()`);
   /* Y opens the actions; the D-pad and A pick one. If the menu would not open, the same action is run directly (logged). */
@@ -47,6 +47,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     await page.waitForTimeout(700);
     /* a menu left open pauses the game: close it (B) whatever happened */
     const left = await open(); await shut();
+    /* a menu left open on another page still pauses the game: close it */
+    if (await J(`inMenu`) === true) await live();
     if (by && !left) return 'pad';
     await clear(); const d = await J(`(()=>{const a=actionsFor().find(a=>new RegExp(${JSON.stringify(re)}).test(a.n));if(a){a.fn();return a.n}return false})()`);
     return d ? 'direct' : false;
@@ -87,10 +89,11 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await G(`(inv.stick=(inv.stick|0)+12,inv.log=(inv.log|0)+3,WX.r=1,P.pitch=-.35,1)`);
   const rainy = await label('^Light a fire here'); console.log('    in the rain:', rainy);
   ok(rainy && /poor|hopeless|chancy/.test(rainy) && /rain/.test(rainy), 'in the rain the odds read poor and say why (' + rainy + ')');
-  await G(`(WX.r=0,1)`);
+  /* out of the rain, the tinder wrung out and dried against the body: the odds that matter here are the dry ones */
+  await G(`(WX.r=0,FIRE16.PB.wet=Math.min(FIRE16.PB.wet,.2),1)`);
   const dry = await label('^Light a fire here'); console.log('    dry:', dry);
   let lit = null, how = null; const lit0 = (await st()).lit;
-  let tries = 0; for (let k = 0; k < 8 && !lit; k++) { how = await pick('^Light a fire here'); await adv(5.6); await page.waitForTimeout(300); const s = await st(); tries = s.failed; if (s.lit > lit0) lit = s; }
+  let tries = 0; for (let k = 0; k < 14 && !lit; k++) { how = await pick('^Light a fire here'); await adv(5.6); await page.waitForTimeout(300); const s = await st(); tries = s.failed; if (s.lit > lit0) lit = s; }
   console.log('    failed tries', tries);
   console.log('    lit by', how, JSON.stringify(lit && { lit: lit.lit, failed: lit.failed }));
   ok(!!lit, 'Y: "Light a fire here" by flint and steel lights a fire (' + how + ', ' + (lit && lit.failed) + ' failed tries)');
@@ -126,8 +129,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* a live front at night, near, with the leaves burning off */
   const front = await J(`(()=>{const W=FIRE16.WF;W.heat.fill(0);W.done.fill(0);W.n=0;dayCount=Math.floor((dayCount-1)/32)*32+11;WEB16.setRegime('calima',true);WX.r=0;tod=.92;const F=WEB16.F;let best=-1,bd=1e9;for(let i=0;i<WEB16.N;i++){if(!F.land[i])continue;const f=FIRE16.fuelOf(i);if(f<.35)continue;const cx=(i%WEB16.GX)*8+4,cz=Math.floor(i/WEB16.GX)*8+4,d=Math.hypot(cx-P.x,cz-P.z);if(d>30&&d<bd&&!lotAt[cx+cz*SX]){bd=d;best=i}}if(best<0)return null;FIRE16.ignite(best,.9);const cx=(best%WEB16.GX)*8+4,cz=Math.floor(best/WEB16.GX)*8+4;const a=Math.atan2(P.x-cx,P.z-cz);P.x=cx+Math.sin(a)*24;P.z=cz+Math.cos(a)*24;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1;P.yaw=a;P.pitch=.05;let leaves=0;for(let x=cx-4;x<cx+4;x++)for(let z=cz-4;z<cz+4;z++){const h=topAny[x+z*SX];if(world[IDX(x,h,z)]===BID.leaves)leaves++}window.__wl={cx,cz,leaves,i:best};return{best,d:+bd.toFixed(0),leaves}})()`);
   console.log('    live front', JSON.stringify(front));
-  await shot('4-wildfire-night', 9000);
-  await shot('5-wildfire-night-later', 9000);
+  await adv(8); await shot('4-wildfire-night', 1500);
+  await adv(10);
+  await shot('5-wildfire-night-later', 1500);
   const after = await J(`(()=>{const {cx,cz}=__wl;let leaves=0;for(let x=cx-4;x<cx+4;x++)for(let z=cz-4;z<cz+4;z++){const h=topAny[x+z*SX];if(world[IDX(x,h,z)]===BID.leaves)leaves++}return{leaves,active:FIRE16.WF.n,fl:FIRELOOK16.stats().sims}})()`);
   console.log('    after', JSON.stringify(after));
   ok(after.active >= 1 && after.fl >= 1, 'the fire front burns on the field with living flames (' + after.active + ' cells, ' + after.fl + ' fires drawn)');

@@ -104,7 +104,11 @@ const FL16 = (() => {
     SP[o] = s.x + (R() - .5) * s.D * .5; SP[o + 1] = s.y + s.Lr * .2 + (s.body ? .6 + R() * .8 : 0); SP[o + 2] = s.z + (R() - .5) * s.D * .5; SP[o + 3] = Math.cos(a) * l; SP[o + 4] = (burst ? 2.2 : 1.6) + R() * (s.big ? 4 : 2.2); SP[o + 5] = Math.sin(a) * l;
     SP[o + 6] = 0; SP[o + 7] = .9 + R() * 1.6; SP[o + 8] = .85 + R() * .15; SP[o + 9] = R() * 50; SP[o + 10] = s.slot; SP[o + 11] = 1; }
   function tongue(s) { if (O.nt >= CAP.t[q()]) return; const o = O.nt++ * TS; let x, y = s.y, z;
-    if (s.body) { const a = R() * 6.2832, r = Math.sqrt(R()) * .2; x = s.x + Math.cos(a) * r; z = s.z + Math.sin(a) * r; y = s.y + .1 + Math.pow(R(), .8) * 1.45; }
+    if (s.body) { const e = s.e, a = R() * 6.2832, r = Math.sqrt(R()) * .2, dose = e && e.burnDose16 || 0;
+      if (e && (e.flat16 || dose >= 7.2)) { /* down or dead: the flames lie along the body, low */ const yw = e === P ? P.yaw : e.yaw || 0, al = e.flat16 ? -.2 + R() * 1.5 : (R() - .5) * 1.1;
+        x = s.x - Math.sin(yw) * al + Math.cos(a) * r * .9; z = s.z - Math.cos(yw) * al + Math.sin(a) * r * .9; y = s.y + .05 + R() * (dose >= 8.3 || e.flat16 ? .25 : .6); }
+      else { /* it takes at the hip or the back and climbs over the body in the first seconds */ const cov = e && e.burnT16 != null ? Math.min(1, .2 + e.burnT16 / 2.5) : 1, yw = e === P ? P.yaw : e && e.yaw || 0, sd = (e && e.burnSide16 || 1) * .14 * (1 - cov);
+        x = s.x + Math.cos(a) * r + Math.cos(yw) * sd; z = s.z + Math.sin(a) * r - Math.sin(yw) * sd; y = s.y + .95 + (Math.pow(R(), .8) * 1.45 - .85) * cov; } }
     else if (s.bx || s.bz) { const u = (R() - .5) * s.D; x = s.x - s.bz * u + s.bx * .1; z = s.z + s.bx * u + s.bz * .1; y = s.y + R() * .5; }
     else { const a = R() * 6.2832, r = Math.sqrt(R()) * s.D * (s.torch ? .3 : s.big ? .45 : .38); x = s.x + Math.cos(a) * r; z = s.z + Math.sin(a) * r; }
     const life = s.body ? .28 + R() * .3 : (.38 + R() * .32) * Math.sqrt(s.Lr / .6) * (s.big ? 1.15 : 1), v0 = (s.body ? .9 : s.Lr / life) * (.45 + R() * .25);
@@ -324,6 +328,8 @@ HH.on('drawProps:gate', function () {
   const mk = mkProg; mkProg = function (vs, fs) { if (typeof fs === 'string' && fs.indexOf(OLD) >= 0) { fs = fs.replace(OLD, NEW); FL16.st.bloom16 = 1; } return mk.call(this, vs, fs); };
 }
 /* the chunk mesher leaves campfire cells empty so the ground shows under the ring */
+/* a bad index in the dirty set (some older writer) handed buildChunkNow an undefined chunk, which threw: skip it, keep the first stack */
+{ const b0 = buildChunkNow; buildChunkNow = function (c) { if (!c) { FL16.st.badChunk = (FL16.st.badChunk | 0) + 1; if (!FL16.st.badAt) FL16.st.badAt = String(new Error().stack).slice(0, 600); return; } return b0.apply(this, arguments); }; }
 { const old = meshChunk; meshChunk = function (c) { const cf = BID.campfire, cells = FL16.O.cf; if (!cf || !cells.size) return old.apply(this, arguments);
     const x0 = c.cx * CH - 1, z0 = c.cz * CH - 1, x1 = x0 + CH + 1, z1 = z0 + CH + 1, saved = []; for (const i of cells) { if (world[i] !== cf) continue; const y = (i / (SX * SZ)) | 0, r = i - y * SX * SZ, z = (r / SX) | 0, x = r - z * SX; if (x < x0 || x > x1 || z < z0 || z > z1) continue; saved.push(i); world[i] = 0; }
     try { return old.apply(this, arguments); } finally { for (const i of saved) world[i] = cf; } }; }

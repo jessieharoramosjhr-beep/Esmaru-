@@ -137,9 +137,9 @@ const THROW16 = (() => {
       if (ph === 'turn') { A.legs[0] = .45 * s; A.legs[1] = -.45 - .35 * Math.abs(s); A.legs[2] = -.45 * s; A.legs[3] = -.45 - .35 * Math.abs(c); } return; }
     if (ph === 'heave') { const u = (t - TURN) / (HEAVE - TURN); A.T1[0] = .2 + .25 * u; A.H1[0] = .2; A.la = 1.3; A.ra = 1.25; A.lf = 1.4; A.rf = 1.3; A.legs[0] = .5 * u; A.legs[1] = -.9 * u; A.legs[2] = .35 * u; A.legs[3] = -.7 * u; return; }
     if (ph === 'fly') { /* thrown backwards: the body tips back, legs kick up, arms fling out */ const u = clamp((t - HEAVE) / T.ft, 0, 1);
-      A.P0[1] = -1.25 * u; A.P0[3] = Math.sin(t * 7) * .15; A.T1[0] = .25; A.H1[0] = .3; A.la = 2.3 + .2 * s; A.ra = 2.2 - .2 * s; A.lf = .35; A.rf = .45; A.lz = -.55; A.rz = .55;
+      A.P0[1] = 1.25 * u; A.P0[3] = Math.sin(t * 7) * .15; A.T1[0] = .25; A.H1[0] = .3; A.la = 2.3 + .2 * s; A.ra = 2.2 - .2 * s; A.lf = .35; A.rf = .45; A.lz = -.55; A.rz = .55;
       A.legs[0] = .9 + .3 * s; A.legs[1] = -.7; A.legs[2] = .6 - .3 * s; A.legs[3] = -.4; return; }
-    if (ph === 'lie') { /* in the fire: down on the back, writhing */ A.P0[0] = .22; A.P0[1] = -1.45; A.P0[3] = Math.sin(t * 9) * .25; A.la = 2 + .5 * s; A.ra = 1.8 - .5 * c; A.lf = 1.2 + .6 * c; A.rf = 1.4 + .6 * s; A.lz = -.4; A.rz = .4; A.legs[0] = .6 + .4 * s; A.legs[1] = -1 - .4 * c; A.legs[2] = .4 - .4 * s; A.legs[3] = -.8 + .4 * c; }
+    if (ph === 'lie') { /* in the fire: down on the back, writhing */ A.P0[0] = .22; A.P0[1] = 1.45; A.P0[3] = Math.sin(t * 9) * .25; A.la = 2 + .5 * s; A.ra = 1.8 - .5 * c; A.lf = 1.2 + .6 * c; A.rf = 1.4 + .6 * s; A.lz = -.4; A.rz = .4; A.legs[0] = .6 + .4 * s; A.legs[1] = -1 - .4 * c; A.legs[2] = .4 - .4 * s; A.legs[3] = -.8 + .4 * c; }
   }, { id: 'lead/throw16:pose', owner: 'lead', order: 99497 });
   HH.on('tick:filter', function (r, dt) {
     try { if (!running || paused || inMenu) return r; if (T.on) step(Math.min(dt || 0, .05)); else if (T.flare > .03) T.flare *= Math.max(0, 1 - (dt || 0) * .9); npcThrow(); playerLand(dt || 0); } catch (err) { if (!ST.err) ST.err = String(err && err.stack || err); T.on = false; } return r;

@@ -54,6 +54,8 @@ const FIRE16 = (() => {
     for (const e of ents) if (e.burn16 > 0 && !e.dead) addHeat(e.x, e.z, 8, 2.2, .5, 5, e.y);
     /* the bodies of the burned: charred, in the pugilistic posture (the fall can come seconds after the death) */
     if (burnedNames.size) for (const p of props) if (p.tid === 'body' && !p.burned16 && burnedNames.has(p.victim)) p.burned16 = 1;
+    BB.length = 0; if (bodyFire.size) for (const p of props) { if (p.tid !== 'body' || !bodyFire.has(p.victim)) continue; const f = p._fl16 || (p._fl16 = { x: 0, y: 0, z: 0, yaw: 0, flat16: 1 });
+      f.x = p.rx116 ?? p.cx; f.z = p.rz116 ?? p.cz; f.y = p.y; f.yaw = p.ryaw116 ?? (p.rot || 0) * Math.PI / 2; p.pburn16 = bodyFire.get(p.victim); BB.push(p); addHeat(f.x, f.z, 7, 2, .4, 5, f.y); }
   }
   /* warmth in degrees C added to the air felt at x,z (0..~30) */
   function heatAt(x, z) { refresh(); let h = 0; for (let i = 0; i < hpN; i++) { const o = HP[i], dx = o.x - x, dz = o.z - z; if (Math.abs(dx) > o.r || Math.abs(dz) > o.r) continue; const d = Math.hypot(dx, dz); if (d < o.r) h = Math.max(h, o.h * (1 - d / o.r)); } return h; }
@@ -181,6 +183,7 @@ const FIRE16 = (() => {
       for (let j = 0; j < 3; j++) { const hx = hash3(i, j, 3, 17), hz = hash3(i, j, 5, 19), x = Math.floor(cx - 3 + hx * 6), z = Math.floor(cz - 3 + hz * 6); if (x < 0 || z < 0 || x >= SX || z >= SZ) continue;
         const top = typeof topAny !== 'undefined' ? topAny[x + z * SX] : groundY(x, z), gy = groundY(x, z), crown = top - gy > 2 && world[IDX(x, top, z)] === BID.leaves;
         if (crown) add(wid(i, j), x + .5, top - .5, z + .5, 1.6, 'sheet', 1500 * h, h); else add(wid(i, j), x + .5, gy + 1, z + .5, .8, 'sheet', 380 * h, h); } }
+    for (const p of BB) { const f = p._fl16, dx = f.x - cx0, dz = f.z - cz0; if (dx * dx + dz * dz > 90 * 90) continue; add(p._fb16 || (p._fb16 = 'bburn' + p.victim), f.x, f.y, f.z, .45, 'body', 70, Math.min(1, (bodyFire.get(p.victim) || 0) / 8), 0, 0, f); }
     if (P.brand16 > 0 && !bmOn && !IN.on) { const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw); add('brand16', P.x + fx * .45 + Math.cos(P.yaw) * .22, P.y + 1.25, P.z + fz * .45 - Math.sin(P.yaw) * .22, .2, 'torch'); }
   }
 
@@ -226,7 +229,7 @@ const FIRE16 = (() => {
   }
 
   /* ---------- 8. people on fire ---------- */
-  function catchFire(e, s) { if (e === P) { if (!(P.burn16 > 0)) { P.burn16 = s; try { toast('fire16b', 'You are on fire! Drop and roll, or get to water.', 3600); } catch (_) {} } return; } if (e.dead || e.burn16 > 0) return; e.burn16 = s; e.burnDose16 = e.burnDose16 || 0; ST.onFire++;
+  function catchFire(e, s) { if (e === P) { if (!(P.burn16 > 0)) { P.burn16 = s; P.burnT16 = 0; try { toast('fire16b', 'You are on fire! Drop and roll, or get to water.', 3600); } catch (_) {} } return; } if (e.dead || e.burn16 > 0) return; e.burn16 = s; e.burnDose16 = e.burnDose16 || 0; ST.onFire++; e.burnT16 = 0; e.burnSide16 = R() < .5 ? -1 : 1; /* it takes at the hip or the back first */
     if (e.v) try { npcSay(e, ['AAH— it’s on me!', 'Help me! HELP!', '¡Fuego! ¡Me quemo!'][(R() * 3) | 0], 2600); } catch (_) {} else try { sfx.hurt && sfx.hurt(); } catch (_) {} }
   /* a Pale One or a beast on fire: no villager record. It shrieks, bolts, burns down; a beast dies as a carcass */
   function beastBurn(e, dt) {
@@ -240,17 +243,28 @@ const FIRE16 = (() => {
     if (e.burn16 < 0) e.burn16 = 0;
   }
   function burnStep(e, dt) {
-    if (!(e.burn16 > 0)) return; if (!e.v) { beastBurn(e, dt); return; } const K = MORTAL16.kh(e), rain = Math.min(1, WX.r || 0); let wet = false; try { wet = !!waterAt(Math.floor(e.x), Math.floor(e.y), Math.floor(e.z)); } catch (_) {}
+    if (!(e.burn16 > 0)) { if (e.v && e.v.fire16go && (e.v.fire16go.why === 'panic' || e.v.fire16go.why === 'down')) outFire(e); return; } if (!e.v) { beastBurn(e, dt); return; } const K = MORTAL16.kh(e), rain = Math.min(1, WX.r || 0); let wet = false; try { wet = !!waterAt(Math.floor(e.x), Math.floor(e.y), Math.floor(e.z)); } catch (_) {}
     if (e.roll16 == null) e.roll16 = R() < K.fire * .9 + .1 ? 1 : 0; /* who knows to drop and roll does; the rest run */
     const out = 1 + (e.roll16 ? 3 : 0) + rain * 3 + (wet ? 40 : 0) + (e.smother16 ? 5 : 0); e.burn16 -= dt * out; e.smother16 = 0;
-    e.burnDose16 = (e.burnDose16 || 0) + dt * (e.roll16 ? .5 : 1.25);
-    if (!e.roll16) { const g = e.v.fire16go && e.v.fire16go.why === 'panic' ? e.v.fire16go : (e.v.fire16go = { x: 0, z: 0, why: 'panic' }), k = (+e.id || 1) * 1.7, t = performance.now() / 1000;
-      g.x = e.x + Math.sin(k + t * 1.1) * 6; g.z = e.z + Math.cos(k * .7 + t * 1.4) * 6; }
-    else { e.dirx = e.dirz = 0; e.v.fire16go = null; }
-    if (e.burnDose16 > 9 && !e.dead) { e.burn16 = 0; e.v.deathCause69 = 'burned'; ST.burned++; burnedNames.add(e.v.name); try { socLog72('fire', e.v.name + ' burned to death.'); } catch (_) {} try { villagerDies(e); } catch (err) { console.warn('fire16', err); } return; }
-    if (e.burn16 <= 0) { ST.rolled += e.roll16 ? 1 : 0; e.burn16 = 0; e.roll16 = null; e.v.fire16go = null; e.v.m16 && (e.v.m16.injury = Math.max(e.v.m16.injury || 0, e.burnDose16 / 10)); try { npcSay(e, '…it’s out… it’s out…', 2400); } catch (_) {} }
+    /* the course of it (Jessie's strips): a startle and a look at the flames, the panic run, the stumble, down on the hands
+       and knees and crawling, then face down. The dose slows once they are down: there is less of them in the air */
+    e.burnT16 = (e.burnT16 || 0) + dt; const d0 = e.burnDose16 || 0;
+    e.burnDose16 = d0 + dt * (e.roll16 ? .5 : d0 < 7.2 ? 1.25 : d0 < 8.3 ? .8 : .5);
+    const down = !e.roll16 && e.burnDose16 >= 7.2;
+    if (e.burnT16 < .8 || down || e.roll16) { const g = e.v.fire16go && e.v.fire16go.why === 'down' ? e.v.fire16go : (e.v.fire16go = { x: 0, z: 0, why: 'down' }); g.x = e.x; g.z = e.z; e.dirx = e.dirz = 0;
+      if (down && e.burnDose16 < 8.3) crawl(e, dt); }
+    else { const g = e.v.fire16go && e.v.fire16go.why === 'panic' ? e.v.fire16go : (e.v.fire16go = { x: 0, z: 0, why: 'panic' }), k = (+e.id || 1) * 1.7, t = performance.now() / 1000, sl = e.burnDose16 > 6.2 ? 2.5 : 6;
+      g.x = e.x + Math.sin(k + t * 1.1) * sl; g.z = e.z + Math.cos(k * .7 + t * 1.4) * sl; }
+    if (e.burnDose16 > 9 && !e.dead) { e.burn16 = 0; e.v.deathCause69 = 'burned'; e.v.fire16go = null; e._dyFwd = true; ST.burned++; burnedNames.add(e.v.name); bodyFire.set(e.v.name, 22 + R() * 10); hpT = 0; try { socLog72('fire', e.v.name + ' burned to death.'); } catch (_) {} try { villagerDies(e); } catch (err) { console.warn('fire16', err); } return; }
+    if (e.burn16 <= 0) outFire(e);
   }
+  /* the flames are out (rolled, smothered, rain or water): back on their feet, hurt */
+  function outFire(e) { ST.rolled += e.roll16 ? 1 : 0; e.burn16 = 0; e.roll16 = null; e.burnT16 = null; e.v.fire16go = null; e.v.m16 && (e.v.m16.injury = Math.max(e.v.m16.injury || 0, e.burnDose16 / 10)); try { npcSay(e, '…it’s out… it’s out…', 2400); } catch (_) {} }
   const burnedNames = new Set();
+  /* a body that burned to death keeps burning where it fell for half a minute (bodyFire: name -> seconds left) */
+  const bodyFire = new Map(), BB = [];
+  function crawl(e, dt) { const yw = e.yaw || 0, nx = e.x - Math.sin(yw) * .22 * dt, nz = e.z - Math.cos(yw) * .22 * dt; if (!inB(Math.floor(nx), 1, Math.floor(nz))) return; const ny = groundY(Math.floor(nx), Math.floor(nz)) + 1; if (Math.abs(ny - e.y) > .6) return;
+    { const b = inB(Math.floor(nx), Math.floor(ny + .3), Math.floor(nz)) ? world[IDX(Math.floor(nx), Math.floor(ny + .3), Math.floor(nz))] : 0; if (b && B[b] && B[b].solid) return; } e.x = nx; e.z = nz; e.y = ny; if (e.v.fire16go) { e.v.fire16go.x = nx; e.v.fire16go.z = nz; } }
   /* the body of someone killed by fire: charred, in the pugilistic posture */
   { const vd = villagerDies; villagerDies = function (e) { const burned = e && e.v && e.v.deathCause69 === 'burned', name = e && e.v && e.v.name; const r = vd.apply(this, arguments);
       if (burned) hpT = 0; return r; }; }
@@ -258,7 +272,7 @@ const FIRE16 = (() => {
     if (!(P.burn16 > 0)) return; let wet = false; try { wet = !!P.inWater; } catch (_) {} const out = 1 + (PB.rolling ? 4 : 0) + Math.min(1, WX.r || 0) * 3 + (wet ? 40 : 0); P.burn16 -= dt * out;
     if (!isCreative() && mode !== 'calm') { P.hp -= dt * (PB.rolling ? 2.5 : 7); P.hurtT = Math.max(P.hurtT || 0, .1); if (P.hp <= 0) { P.burn16 = 0; P.hp = 0; try { blackOut(); } catch (_) {} } }
     if (PB.rolling) { PB.rolling -= dt; if (PB.rolling <= 0) PB.rolling = 0; P.vx *= .5; P.vz *= .5; }
-    if (P.burn16 <= 0) { P.burn16 = 0; toast('fire16b', 'The flames are out. Your skin is burning.', 2600); }
+    if (P.burn16 <= 0) { P.burn16 = 0; /* the burns stay after the flames: the skin goes on cooking for a while [G: heat held in the skin goes on burning after the flames are out] */ if (!isCreative() && mode !== 'calm') { P.hp = Math.max(1, P.hp - Math.min(30, 4 + (P.burnT16 || 0) * 3)); P.hurtT = Math.max(P.hurtT || 0, .3); } P.burnT16 = 0; toast('fire16b', 'The flames are out. Your skin is burning.', 2600); }
   }
 
   /* ---------- 4. people and fire: warmth, lighting their own, fleeing a front ---------- */
@@ -311,8 +325,18 @@ const FIRE16 = (() => {
       A.la = ext ? .25 : .95; A.ra = ext ? .3 : .9; A.lf = A.rf = ext ? .5 : 2.15; A.lz = -.35; A.rz = .35; A.legs[0] = .95; A.legs[1] = -1.5; A.legs[2] = .85; A.legs[3] = -1.35; A.H1[0] = -.25; return; }
     if (e.burn16 > 0) {
       if (e.roll16) { /* drop and roll: down, rolling side to side, arms over the face */ const r = Math.sin(t * 4.2 + u); A.P0[0] = .14; A.P0[1] = -1.5; A.P0[3] = r * 1.5; A.legs[0] = .3; A.legs[1] = -.4; A.legs[2] = .25; A.legs[3] = -.3; A.la = A.ra = 2.0; A.lf = A.rf = 2.2; A.lz = -.4; A.rz = .4; A.H1[0] = -.3; return; }
-      /* running burning: arms flailing up and out, beating at the body, head thrown back */
-      const f = Math.sin(t * 11 + u), g = Math.sin(t * 9.3 + u * 2); A.la = 1.4 + f * 1.1; A.ra = 1.3 - g * 1.1; A.lf = .9 + g * .7; A.rf = .8 + f * .7; A.lz = -.7 - .3 * g; A.rz = .7 + .3 * f; A.H1[0] += .25 + .1 * f; A.T1[2] += .12 * g; return; }
+      const dose = e.burnDose16 || 0, bt = e.burnT16 ?? 9, sd = e.burnSide16 || 1;
+      if (bt < .8) { /* the startle: a jolt, the body twists to look down at the hip where it caught, a hand swats at it */ const j = Math.min(1, bt / .25), sw = Math.sin(t * 16 + u);
+        A.P0[2] += .55 * sd * j; A.T1[1] += .5 * sd * j; A.T1[0] -= .15 * j; A.H1[1] += .45 * sd * j; A.H1[0] -= .45 * j; A.legs[0] += .15 * j; A.legs[2] += .15 * j; A.legs[1] -= .3 * j; A.legs[3] -= .3 * j;
+        if (sd > 0) { A.ra = .5 + .35 * sw; A.rf = 1.4; A.rz = .5; A.la = .9; A.lf = 1.2; A.lz = -.6; } else { A.la = .5 + .35 * sw; A.lf = 1.4; A.lz = -.5; A.ra = .9; A.rf = 1.2; A.rz = .6; } return; }
+      if (dose >= 8.3) { /* face down; the arms reach out ahead, the fingers still move at first */ const k = Math.min(1, (dose - 8.3) / .35), tw = Math.max(0, 1 - (dose - 8.3) / .6) * Math.sin(t * 7 + u);
+        A.P0[0] = .14 + .3 * (1 - k); A.P0[1] = -1.2 - .3 * k; A.legs[0] = .1; A.legs[1] = -.25 - .2 * (1 - k); A.legs[2] = .05; A.legs[3] = -.4; A.la = 2.4; A.ra = 2.3 + .15 * tw; A.lf = A.rf = .3; A.lz = -.3; A.rz = .3; A.H1[0] = -.35; A.H1[1] = .5 * sd; A.T1[0] = 0; return; }
+      if (dose >= 7.2) { /* down on the hands and knees, crawling: the arms and legs pace in turn */ const c = Math.sin(t * 5 + u), k = Math.min(1, (dose - 7.2) / .3);
+        A.P0[0] = D.legLen * (.95 - .5 * k); A.P0[1] = -1.2 * k; A.legs[0] = 1.2 * k + .25 * c; A.legs[1] = -1.5 * k; A.legs[2] = 1.2 * k - .25 * c; A.legs[3] = -1.5 * k; A.la = 1.2 * k + .35 * c; A.ra = 1.2 * k - .35 * c; A.lf = A.rf = .25; A.lz = -.15; A.rz = .15; A.H1[0] = .35 * k; A.T1[0] = 0; return; }
+      /* running burning: bent forward, arms flailing up and out, beating at the body, head thrown back; past 6.2 the legs give */
+      const f = Math.sin(t * 11 + u), g = Math.sin(t * 9.3 + u * 2), st = dose > 6.2 ? Math.min(1, (dose - 6.2) / .6) : 0;
+      A.T1[0] += -.3 - .3 * st; A.la = 1.4 + f * 1.1 - .6 * st; A.ra = 1.3 - g * 1.1 - .6 * st; A.lf = .9 + g * .7; A.rf = .8 + f * .7; A.lz = -.7 - .3 * g; A.rz = .7 + .3 * f; A.H1[0] += .25 + .1 * f - .4 * st; A.T1[2] += .12 * g + .15 * st * Math.sin(t * 3.1 + u);
+      if (st) { A.P0[0] -= .18 * st; A.legs[1] -= .5 * st; A.legs[3] -= .5 * st; } return; }
     /* warming at the fire: crouched, palms to the flames, rubbing the hands now and then */
     const rub = Math.max(0, Math.sin(t * .45 + u)) ** 4, s = Math.sin(t * 9 + u) * rub;
     A.P0[0] = D.legLen * .52; A.legs[0] = 1.55; A.legs[1] = -2.25; A.legs[2] = 1.5; A.legs[3] = -2.2; A.T1[0] = -.18; A.H1[0] = -.08;
@@ -324,7 +348,7 @@ const FIRE16 = (() => {
     try {
       if (typeof bmOn !== 'undefined' && bmOn || IN.on || S.fire16 === false) return a;
       if (P.burn16 > 0) { a.unshift({ n: 'Drop and roll!', ic: '', fn: () => { PB.rolling = 2.5; ST.rolled++; } }); return a; }
-      for (const e of ents) if (e.burn16 > 0 && !e.dead && e.v && Math.hypot(e.x - P.x, e.z - P.z) < 2.6) { a.unshift({ n: 'Smother the flames on ' + e.v.name, ic: '', fn: () => { e.burn16 = Math.max(0, e.burn16 - 4); e.smother16 = 1; ST.smothered++; try { COMP16.deed('rescue', 'You put out the flames on ' + e.v.name + '.', { why: 'you saved a life' }); } catch (_) {} } }); break; }
+      for (const e of ents) if (e.burn16 > 0 && !e.dead && e.v && Math.hypot(e.x - P.x, e.z - P.z) < 2.6) { a.unshift({ n: 'Smother the flames on ' + e.v.name, ic: '', fn: () => { /* a cloak thrown over them and the flames beaten out: it is over in a breath or two */ e.burn16 = Math.max(0, Math.min(e.burn16 - 4, 1.5)); e.smother16 = 1; ST.smothered++; try { COMP16.deed('rescue', 'You put out the flames on ' + e.v.name + '.', { why: 'you saved a life' }); } catch (_) {} } }); break; }
       const ci = nearCampfire(2.4); const sticks = inv.stick | 0;
       if (ci >= 0) { if (lights.has(ci)) { a.push({ n: 'Add wood to the fire', ic: '', fn: () => feed(ci) }); if (sticks >= 1 && !(P.brand16 > 0)) a.push({ n: 'Take a burning brand', ic: '', fn: takeBrand }); }
         else if (sticks >= 1) { const [x, y, z] = cellXYZ(ci), p = odds(playerSkill(), x, y, z, PB.wet); a.unshift({ n: 'Light the fire — ' + oddsWord(p) + ' (' + Math.round(p * 100) + '%)' + oddsWhy(), ic: '', fn: () => relightBlock(ci) }); } }
@@ -343,8 +367,10 @@ const FIRE16 = (() => {
     if (!running || S.fire16 === false) return r; const t0 = performance.now();
     try {
       dt = dt || 0; ST.calls = (ST.calls || 0) + 1; ST.dt = dt; playerBody(dt); warmBar(); playerBurn(dt);
+      if (P.burn16 > 0) P.burnT16 = (P.burnT16 || 0) + dt;
+      if (bodyFire.size) for (const [n, t] of bodyFire) { const r = t - dt * (1 + Math.min(1, WX.r || 0) * 3); if (r <= 0) { bodyFire.delete(n); hpT = 0; } else bodyFire.set(n, r); }
       if (P.brand16 > 0) { P.brand16 -= dt * (1 + Math.min(1, WX.r || 0) * 3); if (P.brand16 <= 0) { P.brand16 = 0; toast('fire16', 'The brand has burned out.', 1800); } }
-      if (!bmOn) { if (wfInit()) wfStep(dt); npcPass(dt); drive(dt); for (const e of ents) if (e.burn16 > 0 && !e.dead) burnStep(e, dt);
+      if (!bmOn) { if (wfInit()) wfStep(dt); npcPass(dt); drive(dt); for (const e of ents) if (!e.dead && (e.burn16 > 0 || e.v && e.v.fire16go && (e.v.fire16go.why === 'panic' || e.v.fire16go.why === 'down'))) burnStep(e, dt);
         /* beasts and the Pale caught in a fire front or thrown in a fire catch too (1 Hz, only where fire burns) */ beastT += dt; if (beastT >= 1) { beastT = 0; if (hpN) for (const e of ents) { if (e.v || e.dead || e.burn16 > 0 || e.carcass72 || !e.def) continue; if (Math.abs(e.x - P.x) > 120 || Math.abs(e.z - P.z) > 120) continue; const f = flamesAt(e.x, e.z); if (f > .55 && R() < f * .6) catchFire(e, 6 + R() * 4); } }
         /* the player in the flames catches */ if (!IN.on && !isCreative()) { const f = flamesAt(P.x, P.z); if (f > .5 && R() < f * dt * .8) catchFire(P, 4 + R() * 3); const c = cf(); if (c && world[IDX(clamp(Math.floor(P.x), 0, SX - 1), clamp(Math.floor(P.y), 0, SY - 1), clamp(Math.floor(P.z), 0, SZ - 1))] === c && lights.has(IDX(Math.floor(P.x), Math.floor(P.y), Math.floor(P.z))) && R() < dt * .5) catchFire(P, 3); } }
       fpAcc += dt; if (fpAcc >= 1) { fuelPass(fpAcc / ghs()); fpAcc = 0; }
@@ -369,7 +395,7 @@ const FIRE16 = (() => {
 
   let beastT = 0;
   const LS = { HP, n: 0 }; /* the fire list for other modules (cooking): refreshed at 1 Hz, read-only */
-  return { list: () => { refresh(); LS.n = hpN; return LS; }, fuelPass, playerBody, npcPass, burnStep, refresh: () => { hpT = 0; refresh(); }, heatAt, flamesAt, nearestFire, odds, ignite, wfStep, fuelOf, dryness, catchFire, arson, setAlight, targetInFront, lightHere, feed, takeBrand, lightOff, lightOn, FUEL, UNLIT, WF, PB, ST, burnedNames,
+  return { list: () => { refresh(); LS.n = hpN; return LS; }, fuelPass, playerBody, npcPass, burnStep, bodyFire, BB, crawl, refresh: () => { hpT = 0; refresh(); }, heatAt, flamesAt, nearestFire, odds, ignite, wfStep, fuelOf, dryness, catchFire, arson, setAlight, targetInFront, lightHere, feed, takeBrand, lightOff, lightOn, FUEL, UNLIT, WF, PB, ST, burnedNames,
     state: () => Object.assign({}, ST, { pcore: +PB.core.toFixed(2), pstage: PB.stage, pwet: +PB.wet.toFixed(2), fuel: FUEL.size, unlit: UNLIT.size, active: WF.n, brand: +(P.brand16 || 0).toFixed(1), pburn: +(P.burn16 || 0).toFixed(1) }) };
 })();
 window.FIRE16 = FIRE16;

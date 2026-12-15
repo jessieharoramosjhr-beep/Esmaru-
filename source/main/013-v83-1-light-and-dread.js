@@ -373,8 +373,8 @@ function shadeAt831(x, z) {
 { const old = processDirty; processDirty = function (budget) {
   if (dirtyChunks.size <= 1) return old.apply(this, arguments);
   const fx = (bmOn ? bm.fx : camEx) / CH, fz = (bmOn ? bm.fz : camEz) / CH; let n = 0;
-  while (n < budget && dirtyChunks.size) { let best = -1, bd = 1e18; for (const i of dirtyChunks) { const c = chunks[i], dx = c.cx + .5 - fx, dz = c.cz + .5 - fz, d = dx * dx + dz * dz; if (d < bd) { bd = d; best = i; } }
-    buildChunkNow(chunks[best]); dirtyChunks.delete(best); n++; }
+  while (n < budget && dirtyChunks.size) { let best = -1, bd = 1e18; for (const i of dirtyChunks) { const c = chunks[i]; if (!c) { dirtyChunks.delete(i); continue; } const dx = c.cx + .5 - fx, dz = c.cz + .5 - fz, d = dx * dx + dz * dz; if (d < bd) { bd = d; best = i; } }
+    if (best < 0) break; buildChunkNow(chunks[best]); dirtyChunks.delete(best); n++; }
   return n; }; }
 /* ---------- hooks ---------- */
 {  render=HH.host("render",render,"render#52");

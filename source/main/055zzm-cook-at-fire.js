@@ -39,11 +39,14 @@ const COOK16 = (() => {
   function pushFlags(id, f, n) { const a = q(id); for (let i = 0; i < n; i++) a.push(f); if (a.length > 200) a.splice(0, a.length - 200); }
   const GROUP = { boar72: 1, wolf72: 1, lynx72: 1, rat72: 1, seal72: 1, dove72: 2, reedhen72: 2, crane72: 2, auk72: 2, shearwater72: 2, owl72: 2, eagle72: 2, vulture72: 2, lizard72: 3, tortoise72: 3, viper72: 3 };
   /* butchering tags the meat with where it came from; a fire-killed beast is half cooked already */
-  { const old = skin72; skin72 = function (e) { const type = e && e.type, burned = !!(e && e.fire16kill), before = inv.raw_meat | 0, r = old.apply(this, arguments);
-      try { const got = (inv.raw_meat | 0) - before; if (got > 0) { const g = GROUP[type] || 0; sync('raw_meat');
-          if (burned) { const done = Math.ceil(got / 2); takeItem('raw_meat', done); giveItem('cooked_meat', done); pushFlags('raw_meat', g, got - done); pushFlags('cooked_meat', g | 4 | 8, done);
-            toast('cook16', 'The fire got there first. Half of it is cooked on the bone, black outside and red at the joint.', 3600); }
-          else pushFlags('raw_meat', g, got); } } catch (err) { ST.err = String(err && err.message); }
+  /* butchering may finish later (the carcass module makes it a timed job): the meat is tagged when it is handed over */
+  const PEND = { g: 0, burned: false, t: -1e9 };
+  { const old = skin72; skin72 = function (e) { if (e && e.carcass72) { PEND.g = GROUP[e.type] || 0; PEND.burned = !!e.fire16kill; PEND.t = performance.now(); } return old.apply(this, arguments); }; }
+  { const old = giveItem; giveItem = function (id, n) { const r = old.apply(this, arguments);
+      try { if (id === 'raw_meat' && n > 0 && performance.now() - PEND.t < 900000) { const g = PEND.g, burned = PEND.burned; PEND.t = -1e9; sync('raw_meat');
+          if (burned) { const done = Math.ceil(n / 2); inv.raw_meat = (inv.raw_meat | 0) - done; if (inv.raw_meat <= 0) delete inv.raw_meat; old('cooked_meat', done, true); pushFlags('raw_meat', g, n - done); pushFlags('cooked_meat', g | 4 | 8, done); ST.fireKills++;
+            toast('cook16', 'The fire got there first. Half of it is cooked on the bone, black outside and red at the joint.', 3600); try { refreshHotbar(); } catch (_) {} }
+          else pushFlags('raw_meat', g, n); } } catch (err) { ST.err = String(err && err.message); }
       return r; }; }
   /* ---------- the fire you are at ---------- */
   const AT = { o: null, k: 0, d: 0 };
