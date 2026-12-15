@@ -67,7 +67,7 @@ body.eagle #eagleVig{opacity:1}
     return r;
   };
   /* positions over the last 40 s, for tracks (only what is near, every half second) */
-  const trail = new WeakMap(); let trailT = 0;
+  const trail = new WeakMap(); let trailT = 0; api.trailOf = e => trail.get(e) || [];
   function record(t) {
     if (t - trailT < .5) return; trailT = t; const R = (lv().range + 20) ** 2;
     for (const e of ents) { if (e.dead || e.v || !(e.type === 'husk' || e.type === 'wanderer' || e.type === 'deer' || e.type === 'rabbit' || e.type === 'burster')) continue;
