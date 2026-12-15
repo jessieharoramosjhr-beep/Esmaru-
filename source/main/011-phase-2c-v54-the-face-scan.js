@@ -496,6 +496,8 @@ function mhbBuild(M,D,dn,age,out,skin,kid){const S=mhbShape(dn,age);if(!S)return
         hQuad(M,b,[ring(k,cy+hw,0),ring(k,cy+hw,-.004),ring(k2,cy+hw,-.004),ring(k2,cy+hw,0)],[[0,1,0],[0,1,0],[0,1,0],[0,1,0]],[sc3(bcol,.8),sc3(bcol,.8),sc3(bcol,.8),sc3(bcol,.8)]);
         hQuad(M,b,[ring(k,cy-hw,-.004),ring(k,cy-hw,0),ring(k2,cy-hw,0),ring(k2,cy-hw,-.004)],[[0,-1,0],[0,-1,0],[0,-1,0],[0,-1,0]],[sc3(bcol,.6),sc3(bcol,.6),sc3(bcol,.6),sc3(bcol,.6)])}
       const kf=Math.round(NB*.75-.5)%NB;const fp=ring(kf,cy,.003);hEll(M,b,fp,[.014,.0135,.004],[.62,.55,.38],{seg:6,ring:3});hEll(M,b,[fp[0],fp[1],fp[2]-.002],[.008,.008,.003],sc3(bcol,.55),{seg:6,ring:3})}}
+  /* 055zzh: the surface as drawn (after the neck weld and the chest smoothing), for the supplied bodies' wrap */
+  HMB.surf={W,WN,col,FV,GA,lod,s,BN,RG,S,kid:!!kid,O,start};
   HMB.vx=VX;HMB.r=[start,start+VX.length];HMB.built=true;return true}
 /* ---------- hook into the build ---------- */
 {/* HH-TODO: Original call is conditional, scoped, or shares locals across before/after (v101:10950). */ const _bh=buildHuman;buildHuman=function(dn,age,ok){HMB.built=false;HMB.vx=null;HMB.on=mhbInit();const r=_bh.apply(this,arguments);

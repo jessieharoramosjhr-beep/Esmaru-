@@ -25,3 +25,15 @@ The profanity is period-inspired, not verified for 1449 (as noted with the scrip
 | no-quiero-morir.mp3 | Under 12 health, or still low later (shaky breathing) | No… no quiero morir… | No… I don’t want to die… |
 | joder-un-momento.mp3 | Stamina spent to nothing (breathless) | Joder… un momento… | Fuck… give me a moment… |
 | apenas-puedo-respirar.mp3 | Spent again within two minutes (strained) | Apenas puedo respirar… | I can barely breathe… |
+
+## Hunger (Dec 15)
+
+Supplied by Jessie; generated with ElevenLabs in Álvaro's voice. Played by source/main/055zzj-hunger-and-body.js through
+055zjv's voice (founder only).
+
+| File | When | Spanish | English |
+|---|---|---|---|
+| maldita-sea-me-muero-de-hambre.mp3 | The stomach is empty (irritated, through clenched teeth) | Maldita sea… me muero de hambre. | Damn it… I’m starving. |
+| ni-un-maldito-pedazo-de-pan.mp3 | Wasting or worse, with no food on him (weak, bitter, resentful) | Ni un maldito pedazo de pan… | Not one damned piece of bread… |
+| no-me-cabe-un-bocado-mas.mp3 | Eating on a full stomach (annoyed, groaning with discomfort) | ¡Por Dios! No me cabe un bocado más. | By God! I can’t fit another bite. |
+| joder-voy-a-reventar.mp3 | A meal well past full (disgusted, irritated, suppressing a burp) | ¡Joder, voy a reventar! | Fuck, I’m going to burst! |

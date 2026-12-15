@@ -39,6 +39,9 @@ const SICK16 = (() => {
   }
   const STATS = { cases: {}, deaths: {}, recovered: {}, spread: 0, last: [], plagueShip: 0 };
   const state = { ship: null }; /* a ship that broke quarantine: { day, kind } */
+  /* HUNGER16's stage of starving (v.starve16): famine opens the door to infection, and in the great famines fever, typhus
+     and the flux killed more than hunger itself [S: O Grada, EH.net; Powderly 2019 PMC6735970] */
+  const wasted = v => v.starve16 === 'dying' ? 2.5 : v.starve16 === 'starving' ? 2 : v.starve16 === 'wasting' ? 1.5 : 0;
   /* ---------- risk by route, for one person on one day ---------- */
   function water(e) { try { if (typeof WEB16 !== 'undefined' && WEB16.F.built) return WEB16.F.water[WEB16.ci(e.x, e.z)]; } catch (_) {} return .4; }
   function temp(e) { try { if (typeof WEB16 !== 'undefined' && WEB16.F.built) return WEB16.tempAt(WEB16.ci(e.x, e.z), 14); } catch (_) {} return 18; }
@@ -46,7 +49,7 @@ const SICK16 = (() => {
   function crowd(e) { try { const b = propById(e.v.home); return b && b.room ? b.room.beds || 1 : 1; } catch (_) { return 1; } }
   function unburiedNear(x, z) { let n = 0; for (const p of props) if (p.tid === 'body' && !p.living63 && (p.add16 || 0) < 165 && Math.abs(p.cx - x) < 40 && Math.abs(p.cz - z) < 40) n++; return n; }
   function risk(e, k) {
-    const v = e.v, se = season(), I = imm(e)[k] || 0, [hx, hz] = homeXZ(e), hungry = (v.unfed72 || 0) >= 2 || v.fed === false, captive = !!v.captive;
+    const v = e.v, se = season(), I = imm(e)[k] || 0, [hx, hz] = homeXZ(e), hungry = (v.unfed72 || 0) >= 2 || v.fed === false || !!wasted(v), captive = !!v.captive;
     const body = v.m16, cold = body && (body.core < 36 || body.wet > .6);
     let p = 0;
     if (k === 'flux') { let foul = 0; try { foul = foulAt(hx, hz) } catch (_) {} const low = water(e) < .15 ? 1.6 : 1; p = .004 * (1 + foul * 1.5) * low * (covered && covered('water', hx, hz) ? .5 : 1.4); }
@@ -55,7 +58,7 @@ const SICK16 = (() => {
     else if (k === 'plague') { if (!state.ship || state.ship.kind !== 'plague') return 0; const t = temp(e); const ok = t > 10 && t < 26 && water(e) > .25 ? 1 : .1; p = .02 * ok * (STATS.cats ? .6 : 1); }
     else if (k === 'drowsy') { const n = unburiedNear(hx, hz); p = n ? .0035 * Math.min(4, n) : 0; if (state.ship && state.ship.kind === 'drowsy') p += .01; }
     else if (k === 'wound') p = (v.hurt16 || 0) > 0 ? .08 * (v.hurt16) : 0;
-    p *= D[k].se[se] * (1 - I) * (hungry ? 1.4 : 1) * (captive ? 1.6 : 1);
+    p *= D[k].se[se] * (1 - I) * Math.max(hungry ? 1.4 : 1, wasted(v)) * (captive ? 1.6 : 1);
     return p;
   }
   /* ---------- falling ill, the course, the end ---------- */
@@ -68,7 +71,7 @@ const SICK16 = (() => {
   }
   function fatality(e, k) {
     const v = e.v, age = v.age ?? 30; let f = D[k].cfr * (1 - (imm(e)[k] || 0) * .7);
-    if (age < 5 || age > 60) f *= 1.8; if ((v.unfed72 || 0) >= 2) f *= 1.6; if (v.captive) f *= 1.8;
+    if (age < 5 || age > 60) f *= 1.8; f *= Math.max((v.unfed72 || 0) >= 2 ? 1.6 : 1, wasted(v) * 1.2); if (v.captive) f *= 1.8;
     const [hx, hz] = homeXZ(e); try { if (covered('health', hx, hz)) f *= .55; } catch (_) {}
     if (v.cared16 === dayCount || v.cared16 === dayCount - 1) f *= .7; /* someone nursed them: water, warmth, clean bedding */
     return clamp(f, 0, .9);
