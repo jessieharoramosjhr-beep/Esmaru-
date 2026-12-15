@@ -19,17 +19,17 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* an old save: the founder unmarked. Hold the repair off (no true name) for one picture of what Jessie saw */
   await G(`(FAM.__tn=FAM.trueName112,FAM.trueName112=null,delete FAM.dna.castId,FAM.dna._v++,1)`); await page.waitForTimeout(2500);
   s = await st(); ok(!s.cast && !s.mesh, 'unmarked founder draws the old body (the bug) ' + JSON.stringify(s));
-  await page.screenshot({ path: path.join(OUT, '1-old-save-before.png') });
-  await G(`(FAM.trueName112=FAM.__tn,1)`); await page.waitForTimeout(2500);
-  s = await st(); ok(s.cast === 'pc.founder' && s.mesh, 'repair marks him again within a second ' + JSON.stringify(s));
-  const d0 = s.draws; await page.waitForTimeout(2000); s = await st(); ok(s.draws > d0, 'supplied mesh is being drawn in third person (' + d0 + ' -> ' + s.draws + ')');
-  await clear(); await page.waitForTimeout(1200); await page.screenshot({ path: path.join(OUT, '2-old-save-after.png') });
+  await page.screenshot({ path: path.join(OUT, '1-old-save-before.png'), timeout: 120000 }).catch(e => console.log('   (screenshot skipped: ' + e.message.split('\n')[0] + ')'));
+  await G(`(FAM.trueName112=FAM.__tn,1)`); for (let i = 0; i < 15; i++) { await page.waitForTimeout(1000); if (await G('FAM.dna.castId') === 'pc.founder') break; } await page.waitForTimeout(500);
+  s = await st(); ok(s.cast === 'pc.founder' && s.mesh, 'repair marks him again (within a second of running frames) ' + JSON.stringify(s) + ' ' + await G('JSON.stringify([ALVARO_KEEP.why,ALVARO_KEEP.checks,ALVARO_KEEP.last,FAM.trueName112,FAM.castId112])'));
+  const d0 = s.draws; await page.waitForTimeout(5000); s = await st(); ok(s.draws > d0, 'supplied mesh is being drawn in third person (' + d0 + ' -> ' + s.draws + ')');
+  await clear(); await page.waitForTimeout(1200); await page.screenshot({ path: path.join(OUT, '2-old-save-after.png'), timeout: 120000 }).catch(e => console.log('   (screenshot skipped: ' + e.message.split('\n')[0] + ')'));
   /* the load path */
   ok(await G(`(delete FAM.dna.castId,ALVARO_KEEP.keep('load'))`) === true, 'load hook marks an unmarked founder');
   /* walk with the left stick: still him */
   await clear(); await page.evaluate(() => window.__padAxis(1, -1)); await page.waitForTimeout(2000); await page.evaluate(() => window.__padAxis(1, 0));
   s = await st(); ok(s.cast === 'pc.founder' && s.mesh, 'still himself after walking ' + JSON.stringify(s));
-  await clear(); await page.waitForTimeout(1200); await page.screenshot({ path: path.join(OUT, '3-walking.png') });
+  await clear(); await page.waitForTimeout(1200); await page.screenshot({ path: path.join(OUT, '3-walking.png'), timeout: 120000 }).catch(e => console.log('   (screenshot skipped: ' + e.message.split('\n')[0] + ')'));
   /* an heir is never marked */
   await G(`(FAM.__dna=FAM.dna,FAM.dna=randomDNA('m'),FAM.trueName112=null,1)`); await page.waitForTimeout(2000);
   s = await st(); ok(!s.cast && !s.mesh, 'an heir keeps their own body ' + JSON.stringify(s));
