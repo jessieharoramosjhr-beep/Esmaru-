@@ -1,7 +1,7 @@
 /* Álvaro's voice (Jessie's recordings, Dec 14–15): Pale One encounters, injury, low health and exhaustion. In an encounter each line answers a beat of the
    performed encounter in 055zj: he hears movement, sees the grin, watches it back away, warns it when it
    surges, and gasps when he gets clear. Only the founder speaks in this voice; heirs and new people stay silent.
-   Lines never overlap, each has its own rest, and the subtitle gives his Spanish with the English under it. */
+   Lines never overlap, each has its own rest, and the subtitle is in English. */
 const PALE_VOICE = (() => {
   const dir = './audio/voice/alvaro/';
   const LINES = {
@@ -46,15 +46,17 @@ const PALE_VOICE = (() => {
         .catch(err => { api.err = k + ': ' + (err && err.message || err); })));
     return api.loading;
   }
+  // No asides over a cinematic or a story scene (the same rule that keeps the player unhurt there).
+  const film = () => { try { return !!(CINE84.on || (CINE69 && CINE69.scene) || (typeof HANG109 !== 'undefined' && HANG109.on)); } catch (_) { return false; } };
   function say(key, why) {
     const l = LINES[key], t = now();
-    const no = !api.on ? 'off' : !l ? 'no line' : !isFounder() ? 'not the founder' : !running || inMenu || paused || P.dead ? 'not playing' :
+    const no = !api.on ? 'off' : !l ? 'no line' : !isFounder() ? 'not the founder' : !running || inMenu || paused || P.dead ? 'not playing' : film() ? 'story scene' :
       t < busyUntil ? 'speaking' : t < (l.next || 0) ? 'resting' : null;
     if (no) { api.refused = key + ': ' + no; return false; }
     try { audioInit(); } catch (_) {}
     l.next = t + l.rest;
     busyUntil = t + (l.dur || 1.8) + .9;
-    const sub = 'Álvaro: “' + l.es + '” · ' + l.en;
+    const sub = 'Álvaro: ' + l.en;
     api.last = { key, why, time: t }; api.history.push(api.last); if (api.history.length > 24) api.history.shift();
     const buf = api.buffers[key];
     if (AC && master && buf && S.volume > 0 && !document.hidden) {
@@ -63,7 +65,8 @@ const PALE_VOICE = (() => {
       src.onended = () => { src.disconnect(); g.disconnect(); };
       l.dur = buf.duration; busyUntil = t + buf.duration + .9; api.last.played = true;
     } else { api.last.silent = !AC ? 'no audio context' : !master ? 'no master' : !buf ? 'not decoded yet' : S.volume <= 0 ? 'volume 0' : 'page hidden'; load(); }
-    try { toast('paleVoice', sub, Math.round(((l.dur || 1.8) + 1.6) * 1000)); } catch (_) {}
+    const ms = Math.round(((buf ? buf.duration : l.dur || 1.8) + 1.4) * 1000), line = l.en;  /* he speaks Castilian; the subtitle is English (Jessie, Dec 15) */
+    try { if (!(typeof VOICE_HUD !== 'undefined' && VOICE_HUD.sub(line, ms))) toast('paleVoice', sub, ms); } catch (_) {}
     return true;
   }
   api.say = say; api.load = load;

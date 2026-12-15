@@ -38,8 +38,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const lines = await G(`JSON.stringify(Object.fromEntries(Object.entries(PALE_VOICE.FOR)))`);
     check(lines === JSON.stringify({ notice: 'notice', smile: 'smile', backstep: 'retreat', advance: 'warn', escape: 'escape' }), 'beat → line table ' + lines);
 
-    const clear = async () => { for (let k = 0; k < 8; k++) { const st = await G(`JSON.stringify({ running, inMenu, paused })`); if (!/true,"inMenu":false,"paused":false/.test(st)) {
-        const ok = await page.evaluate(() => window.__padChoose('^(Go on|Continue|Begin|Close|OK|Carry on|Later|Skip|Resume)')); if (!ok) await page.evaluate(() => window.__padPress(9)); await page.waitForTimeout(700); } else return st; } return G(`JSON.stringify({ running, inMenu, paused })`); };
+    const clear = async () => { for (let k = 0; k < 30; k++) { const st = await G(`JSON.stringify({ running, inMenu, paused, scene: !!(CINE84.on || CINE69.scene) })`); if (!/true,"inMenu":false,"paused":false,"scene":false/.test(st)) { if (/"scene":true/.test(st) && /"inMenu":false/.test(st)) { await page.evaluate(() => window.__padPress(0)); await page.waitForTimeout(900); continue; }
+        const ok = await page.evaluate(() => window.__padChoose('^(Go on|Continue|Begin|Close|OK|Carry on|Later|Skip|Resume)')); if (!ok) await page.evaluate(() => window.__padPress(9)); await page.waitForTimeout(700); } else return st; } return G(`JSON.stringify({ running, inMenu, paused, scene: !!(CINE84.on || CINE69.scene), scene69: CINE69.scene && (CINE69.scene.id || CINE69.scene.key || 'on') })`); };
     console.log('state before speaking', await clear());
     /* 3. lines through the real player: spoken with subtitle, never on top of each other, rested */
     const said = JSON.parse(await page.evaluate(async () => { const ev = window.__fix111.ev, out = [];
@@ -81,10 +81,44 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     check(r.said.length === 1 && /^low(Blood|Dying)$/.test(r.said[0][0]) && r.said[0][2], 'low health: a weak, frightened line plays (' + (r.said[0] || [])[0] + ')');
     r = await H('dying 8', `P.hp = 8; PALE_VOICE.hurt.hp = 8; PALE_VOICE.state.lowT = 0;`, 2800);
     check(r.said.length === 1 && r.said[0][0] === 'lowDying', 'near death: "No… no quiero morir…"');
-    r = await H('stamina spent', `P.stam = 60; setTimeout(() => { P.stam = 0; }, 200);`, 1200);
+    r = await H('stamina spent', `P.stam = 60; setTimeout(() => { P.stam = 0; setTimeout(() => { window.__st0 = [P.stam, PALE_VOICE.state.stamFull]; }, 120); }, 400);`, 1400);
+    console.log('  stamina after', await G(`JSON.stringify(window.__st0)`));
     check(r.said.length === 1 && r.said[0][0] === 'stamOut' && r.said[0][2], 'stamina spent: "Joder… un momento…"');
     r = await H('stamina stays at 0', `P.stam = 0;`, 1200);
     check(r.said.length === 0, 'sitting at zero stamina does not repeat');
+    await G(`P.hp = 100; P.stam = 100; PALE_VOICE.reset();`);
+
+    /* 3c. the HUD: the rings by the map are the only stats, and they answer the voice */
+    const shots = process.env.SHOTS || require('path').join(__dirname, '..', 'qa', 'voice-hud');
+    const ringShot = async name => { const box = await page.evaluate(() => { const a = document.getElementById('hud119').getBoundingClientRect(), m = document.getElementById('mm111'); const b = m && !m.classList.contains('hidden') ? m.getBoundingClientRect() : a;
+        const x = Math.max(0, Math.min(a.left, b.left) - 16), y = Math.max(0, Math.min(a.top, b.top) - 70); return { x, y, width: Math.min(innerWidth - x, Math.max(a.right, b.right) - x + 260), height: Math.min(innerHeight - y, Math.max(a.bottom, b.bottom) - y + 16) }; });
+      await page.screenshot({ path: require('path').join(shots, name + '.png'), clip: box }).catch(e => console.log('shot', e.message)); };
+    const hud = () => G(`JSON.stringify({ stats: getComputedStyle(document.getElementById('stats')).display, rings: !document.getElementById('hud119').classList.contains('off'),
+      h: document.querySelector('#hud119 .c.h').className, s: document.querySelector('#hud119 .c.s').className, hcore: +document.querySelector('#hud119 .c.h .core').getAttribute('y'), scoreY: +document.querySelector('#hud119 .c.s .core').getAttribute('y'),
+      htext: document.querySelector('#hud119 .c.h').getAttribute('aria-valuetext'), sub: (document.getElementById('subs') || {}).innerText || '' })`).then(JSON.parse);
+    await G(`P.hunger = 90; P.thirst = 90; CORE.h = 90; CORE.s = 90;`); await page.waitForTimeout(600);
+    let h = await hud(); console.log('hud fed', JSON.stringify(h));
+    check(h.stats === 'none', 'old top-left HP/FOOD/WATER/STAM bars are retired');
+    check(h.rings, 'the white rings by the map are showing');
+    await ringShot('1-fed');
+    await G(`P.hunger = 8; P.thirst = 90;`); await page.waitForTimeout(600);
+    const h2 = await hud(); console.log('hud hungry', JSON.stringify(h2));
+    check(h2.hcore > h.hcore && /hungry/.test(h2.h) && /hungry/.test(h2.htext), 'hunger empties the health core (y ' + h.hcore + ' → ' + h2.hcore + ')');
+    await ringShot('2-hungry');
+    await G(`P.hunger = 90; PALE_VOICE.reset(); P.hp = 100; PALE_VOICE.hurt.hp = 100;`); await page.waitForTimeout(400);
+    await G(`P.hp -= 30`); await page.waitForTimeout(500);
+    const h3 = await hud(); console.log('hud hit', JSON.stringify(h3));
+    check(/hit3/.test(h3.h), 'a bad wound flashes and shakes the health ring');
+    check(/Álvaro/.test(h3.sub) && /I shit on the devil/.test(h3.sub) && !/Me cago/.test(h3.sub), 'his line is subtitled like speech: ' + h3.sub.replace(/\s+/g, ' ').slice(0, 80));
+    await ringShot('3-hit');
+    await page.waitForTimeout(2600); await G(`PALE_VOICE.reset(); P.hp = 14; PALE_VOICE.hurt.hp = 14; PALE_VOICE.state.lowT = 0;`); await page.waitForTimeout(2600);
+    const h4 = await hud(); console.log('hud low', JSON.stringify(h4));
+    check(/fear/.test(h4.h) && /\blow\b/.test(h4.h), 'low health: the health ring beats like a heart while he is afraid');
+    await ringShot('4-low');
+    await page.waitForTimeout(4200); await G(`PALE_VOICE.reset(); P.hp = 100; PALE_VOICE.hurt.hp = 100; P.stam = 70;`); await page.waitForTimeout(500); await G(`P.stam = 0`); await page.waitForTimeout(900);
+    const h5 = await hud(); console.log('hud spent', JSON.stringify(h5));
+    check(/gasp/.test(h5.s), 'spent stamina heaves on the stamina ring');
+    await ringShot('5-spent');
     await G(`P.hp = 100; P.stam = 100; PALE_VOICE.reset();`);
 
     /* 4. the game's own Pale One brain (hh31PaleFight, wrapped by the encounter) with a real Pale One in the dark:
