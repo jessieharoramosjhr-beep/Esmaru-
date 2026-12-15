@@ -42,12 +42,18 @@ const PALE_VOICE = (() => {
   function load() {
     if (!AC) return null;
     if (ctx !== AC) { ctx = AC; api.buffers = {}; api.loading = null; }
-    if (api.loading) return api.loading;
-    api.loading = Promise.all(Object.entries(LINES).map(([k, l]) =>
-      fetch(dir + l.file + '.mp3').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    const missing = () => Object.keys(LINES).filter(k => !api.buffers[k] && !(api.failed && api.failed[k]));
+    if (api.loading && !(api.loaded && missing().length)) return api.loading;
+    /* one clip at a time: some forty lines decoded at once while the island is still loading spiked a phone's memory
+       (and a test browser's, past 9 GB); in turn it costs a few seconds and stays small */
+    const one = k => { const l = LINES[k]; if (api.buffers[k]) return Promise.resolve();
+      return fetch(dir + l.file + '.mp3').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
         .then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no)))
         .then(buf => { api.buffers[k] = buf; })
-        .catch(err => { api.err = k + ': ' + (err && err.message || err); })));
+        .catch(err => { api.err = k + ': ' + (err && err.message || err); (api.failed || (api.failed = {}))[k] = 1; }); };
+    api.loaded = false;
+    api.loading = missing().reduce((p, k) => p.then(() => one(k)), Promise.resolve())
+      .then(() => missing().reduce((p, k) => p.then(() => one(k)), Promise.resolve())).then(() => { api.loaded = true; });
     return api.loading;
   }
   // No asides over a cinematic or a story scene (the same rule that keeps the player unhurt there).

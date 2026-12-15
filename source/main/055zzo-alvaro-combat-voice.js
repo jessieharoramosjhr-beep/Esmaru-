@@ -75,9 +75,7 @@ const ALVARO_COMBAT_VOICE = (() => {
     if (typeof PALE_VOICE === 'undefined' || !PALE_VOICE.LINES) return false;
     for (const k in VO) if (!PALE_VOICE.LINES[k]) PALE_VOICE.LINES[k] = VO[k];
     try {
-      if (PALE_VOICE.loading && typeof AC !== 'undefined' && AC) for (const k in VO) if (!PALE_VOICE.buffers[k])
-        fetch('./audio/voice/alvaro/' + VO[k].file + '.mp3').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
-          .then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(buf => { PALE_VOICE.buffers[k] = buf; }).catch(() => {});
+      /* lines added after decoding began are picked up by its second pass (055zjv load); nothing to fetch here */
     } catch (_) {}
     return true;
   }
