@@ -21,7 +21,11 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const place = `((f,s,type)=>{const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),x=P.x+fx*f+fz*-s,z=P.z+fz*f-fx*-s;const e=spawnMob(type,x,surfaceY(x,z),z);e.state='idle';e.stT=99;return e})`;
   await G(`(P.pitch=-.05,CORE.f=100,window.__ee={pale:${place}(12,-1.5,'husk'),deer:${place}(9,2.5,'deer'),back:${place}(-10,0,'husk')},1)`);
   await page.waitForTimeout(600);
+  /* diagnostics for the first tap: who called what, and what the pad handler saw */
+  await G(`(()=>{window.__dx={calls:[],snap:[]};const o=eagleEye;eagleEye=function(){__dx.calls.push(['eagle',CB.eagle,Math.round(CORE.f),running,inMenu]);return o.apply(this,arguments)};const w=whistle111;whistle111=function(){__dx.calls.push(['whistle']);return w.apply(this,arguments)};
+    const t=setInterval(()=>{try{__dx.snap.push([padMode(),running,inMenu,!!PAD.on,CLEAN118.b15,CLEAN118.n,CLEAN118.held,+(CLEAN118.tap||0).toFixed(2),CB.eagle,!!(typeof CINE84!=='undefined'&&CINE84.on),!!(typeof CINE69!=='undefined'&&CINE69.scene),paused])}catch(e){__dx.snap.push('E '+e.message)}if(__dx.snap.length>40)clearInterval(t)},150);return 1})()`);
   await press(); await until(`CB.eagle>0`);
+  console.log('   first tap', JSON.stringify(await J('__dx')).slice(0, 1800));
   let s = await J(`{eagle:+CB.eagle.toFixed(1),body:document.body.classList.contains('eagle'),f:Math.round(CORE.f),pale:document.querySelectorAll('#eagleMarks span.pale').length,beast:document.querySelectorAll('#eagleMarks span.beast').length,arrow:document.querySelectorAll('#eagleMarks u').length,labels:[...document.querySelectorAll('#eagleMarks b')].map(b=>b.textContent).slice(0,6),vig:getComputedStyle(document.getElementById('eagleVig')).opacity}`);
   console.log('   open', JSON.stringify(s));
   ok(s.eagle > 6 && s.eagle <= 8 && s.body, 'D-pad Right tap opens it for 8 s');
