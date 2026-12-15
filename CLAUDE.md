@@ -82,6 +82,8 @@ Each system shows in all four of these:
   - `python3 build.py` builds `game/hollow-hearth.js`; check it with `node --check`.
   - Add a row to `source/main/INDEX.md` for each module.
   - Wrap existing functions or use the `HH.on` hooks; don't edit old modules unless you have to.
+  - `HH.on` accepts only these owners: `claudeA`, `claudeB`, `sol`, `bea`, `codex`, `mantecas`, `claude1`, `claude2`,
+    `lead`. Any other owner throws at load and silently stops the whole module.
   - Give each module a header that says what it does, why, and which research it uses.
 - **Commits:**
   - No model identifiers anywhere in the repo, in commits or in code.
