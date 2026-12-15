@@ -1,0 +1,91 @@
+# Esmaru: how work is done here
+
+This is the standard for every change, by Claude or any other agent. The rules below are Jessie's own.
+
+## The bar
+Esmaru is a survival game on a 1400s Canary island, and it is not light-hearted. Every feature has to feel like part of
+one living world, behave the way the real thing would, and show up in gameplay, animation, dialogue and sound, not only in
+numbers.
+
+## 1. Research first, and keep the sources
+- **Before building anything that copies the real world, research it:** weather, the sea, plants, animals, bodies,
+  sickness, history, people, burial, tools.
+  - Use real sources: papers, universities (ULL, ULPGC), field guides, official bodies.
+  - Use history for the conquest era: the 1400s and early 1500s.
+- **Write the findings and links into `docs/`:** `docs/CANARY-YEAR.md`, or a new file for a new topic.
+  - Tag each claim **[S]** (sourced) or **[G]** (a game inference from sourced facts).
+  - Name the gaps where no source was found. Never present a guess as a fact.
+- **When a game does something well, study how it is done and say what we take:** RDR2's persistent world and decay,
+  BG3's reactivity, approval and failing forward.
+- **Build from Jessie's own designs and references:** photos, mocap clips, transcripts.
+
+## 2. One connected system, not separate features
+- **Hook into the shared systems; never build a parallel one:**
+  - the Canary year and the weather (`WEB16`, `055zzd`);
+  - the field (water, nutrients, plants, animal life);
+  - the body model and know-how (`MORTAL16`);
+  - sickness (`SICK16`) and the dead (`ROT16`);
+  - memory and witnesses (`event71`, `remember68`), and approval.
+- **Everything is cause and effect, the way organisms provide for one another in the real world.**
+  - Weather drives the land; the land drives life; life drives people; people change the land.
+  - Ask what each new thing gives to and takes from the rest.
+- **Seasons matter:** the sky, the sea, plants, animals, sickness, work, sailing and danger all change through the 32-day
+  year.
+
+## 3. It has to show
+Each system shows in all four of these:
+- **Gameplay:** choices, risks, odds, consequences. Failure moves the story on instead of forcing a reload.
+- **Animation:** add pose layers on the rig through `poseBones:pose`, plus stateless GPU effects. Show each stage of a
+  state (cold, sickness, injury, decay) where you can see it. Prefer Jessie's mocap clips when they exist; build by hand
+  until they arrive.
+- **Dialogue:** lines for each stage, warnings (the Keilan in their own language, `KEILAN72`), and reactions from
+  witnesses, crew and family. The island remembers.
+- **Sound and look:** audio cues, the field texture, and particles.
+
+## 4. A mortal, serious world
+- **Anyone can die:** NPCs, crew and family die of weather, terrain, animals, sickness, hunger and other people when they
+  don't know how to read the danger.
+- **Death is permanent for them.** Bodies stay where people die, decay, and are buried through the churchyard and
+  gravedigging.
+- **Respect history:**
+  - the Keilan already lost many to earlier sickness;
+  - the enslaved and the conquest are written with care, without spectacle;
+  - grief and loss carry weight.
+
+## 5. Performance: Jessie's frame rules, always
+- **Resolution:** pixel ratio capped (1.5 on iOS); the dynamic resolution scaler from `055zzc` stays on.
+- **No allocations in loops:** nothing new per frame (objects, arrays, vectors, particles). Use pools and typed arrays.
+- **Culling:** skip work for anything off screen or out of range: drawing, collisions and AI.
+- **Fixed step:** heavy logic on the fixed step (30 Hz near, slower far away), with visuals blended smoothly between steps.
+- **iOS:**
+  - `touch-action: none` and `user-select: none` on the game;
+  - clean up textures and buffers;
+  - no expensive shadows or post-processing on phones.
+- **Cheap illusions:** prefer what looks rich and costs little: GPU vertex motion, instancing, impostors, and baking once
+  instead of rebuilding every frame.
+
+## 6. Build as you play: test on the controller
+- **Every feature gets a test in `tests/`,** played on the virtual Xbox controller (`tests/xbox-pad.cjs`,
+  `tests/wild-arrivals.cjs`).
+  - It checks real outcomes in the right direction.
+  - It saves screenshots or contact sheets in `qa/`, and you look at them.
+  - It reports no page errors.
+- **Fix bugs and improve gameplay on the spot while playing.**
+- **Run heavy browser tests one at a time, in the background.**
+- **Run the regression tests per wave:** `story.cjs`, `eagle-eye.cjs`, `smooth-frame.cjs`, `dragon-tree.cjs`, plus those
+  for the systems touched.
+- **Old saves must load:** new save fields are optional.
+
+## 7. Code and shipping
+- **Code:**
+  - Source is in `source/main/*.js`.
+  - `python3 build.py` builds `game/hollow-hearth.js`; check it with `node --check`.
+  - Add a row to `source/main/INDEX.md` for each module.
+  - Wrap existing functions or use the `HH.on` hooks; don't edit old modules unless you have to.
+  - Give each module a header that says what it does, why, and which research it uses.
+- **Commits:**
+  - No model identifiers anywhere in the repo, in commits or in code.
+  - Commit messages end with the session's attribution lines.
+  - Tracked QA images go in with `git add -u qa`.
+- **Repo hygiene:** keep scratch work out of the repo. Never delete branches.
+- **Pushing:** push the work branch, then fast-forward `main` when Jessie has asked for it.
