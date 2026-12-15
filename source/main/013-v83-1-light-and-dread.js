@@ -157,10 +157,14 @@ function stripsDraw831() {
   const T = LOOK831.tips, sc = 1.45, N = Math.min(110, LOOK831.strips || LOOK831.PAST_DEAD);
   const low = LOOK831.tipsLow ||= T.slice().sort((a, b) => a[1] - b[1]).slice(0, Math.max(4, Math.ceil(T.length / 3)));
   const high = LOOK831.tipsHigh ||= T.slice().sort((a, b) => b[1] - a[1]).slice(0, Math.max(4, Math.ceil(T.length / 2)));
+  const I0 = typeof DRAGON_TREE !== 'undefined' && DRAGON_TREE.inst, I = I0 && performance.now() - I0.at < 2000 && Math.abs(I0.x - t.x) < 1 && Math.abs(I0.z - t.z) < 1 ? I0 : null;
   for (let i = 0; i < N; i++) {
     const S = stripLook831(i), pool = S.low ? low : i < LOOK831.PAST_DEAD * .34 ? high : T, tip = pool[Math.floor(S.r * 997) % pool.length];
     /* hang a little inward and below the leaf rosette, along the branch */
     const fx = tip[0] * (.82 + S.r2 * .1), fy = tip[1] - .25 - S.r * .35, fz = tip[2] * (.82 + S.r * .1);
+    /* 15 Dec 2026: on the tree as drawn (DRAGON_TREE.inst: its scale per axis and turn), not an assumed 1.45 */
+    if (I) { const qx = fx * I.sx, qz = fz * I.sz, c = Math.cos(I.yaw), s = Math.sin(I.yaw);
+      ib82Add('strip831', I.x + c * qx + s * qz, I.y + fy * I.sy - S.L, I.z - s * qx + c * qz, S.r * 6.28, S.w, S.L, .02, S.c[0], S.c[1], S.c[2], 1, 0); continue; }
     ib82Add('strip831', t.x + fx * sc, t.y + fy * sc - S.L, t.z + fz * sc, S.r * 6.28, S.w, S.L, .02, S.c[0], S.c[1], S.c[2], 1, 0);
   }
 }

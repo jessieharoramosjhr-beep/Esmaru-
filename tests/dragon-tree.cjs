@@ -33,6 +33,15 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const drawn0 = await J(`IB82.M.dragold82.drawn||0`);
     await look(30, 0.6, 0.18, '1-from-the-vale.png');
     await look(16, 2.4, 0.42, '2-under-the-crown.png');
+    /* every red offering strip drawn hangs inside the crown's footprint, below its top */
+    const sp = await J(`(()=>{const t=treeCanopies.find(t=>t.sacred81);const q=IB82.q.strip831;window.__sp=null;const o=ib82Flush;ib82Flush=function(){const q=IB82.q.strip831;if(q&&q.n&&!window.__sp){const r=[];for(let i=0;i<q.n;i++){const o=i*12;r.push([+(Math.hypot(q.d[o]-t.x,q.d[o+2]-t.z)).toFixed(1),+(q.d[o+1]-t.y).toFixed(1)])}window.__sp=r}return o.apply(this,arguments)};return 1})()`);
+    await page.waitForTimeout(3000);
+    const strips = await J(`window.__sp`) || [];
+    const I = await J(`DRAGON_TREE.inst||{sx:1.45,sy:1.45,sz:1.45}`); console.log('   tree drawn at scale', I.sx, I.sy, I.sz);
+    const far = strips.filter(s => s[0] > 5.8 * Math.max(I.sx, I.sz) + .5 || s[1] > 12.6 * I.sy || s[1] < 0);
+    console.log('   strips', strips.length, 'max r', Math.max(0, ...strips.map(s => s[0])), 'y', Math.min(99, ...strips.map(s => s[1])), '..', Math.max(0, ...strips.map(s => s[1])));
+    ok(!far.length, 'offering strips hang within the crown (' + strips.length + ' drawn, ' + far.length + ' outside ' + JSON.stringify(far.slice(0, 4)) + ')');
+    if (process.env.NOSTRIP) { await G(`(stripsDraw831=()=>{},1)`); await page.waitForTimeout(4000); await page.screenshot({ path: path.join(OUT, '2b-no-strips.png') }); }
     const fa = await J(`(()=>{const t=treeCanopies.find(t=>t.sacred81);let best=0,bh=-1e9;for(let i=0;i<16;i++){const a=i/16*6.283,x=t.x+Math.sin(a)*85,z=t.z+Math.cos(a)*85,h=surfaceY(x,z);if(h>bh){bh=h;best=a}}return +best.toFixed(3)})()`);
     await look(85, fa, 0.08, '3-far.png');
     ok(await J(`IB82.M.dragold82.drawn||0`) > drawn0, 'the near scan is drawn (' + await J(`IB82.M.dragold82.drawn||0`) + ' draws)');
