@@ -268,6 +268,12 @@ const HUNGER16 = (() => {
     try { event71('fed16', { person: +(d && d.uid) || 0, witnesses: typeof visibleWitnesses71 === 'function' ? visibleWitnesses71(e) : [] }); } catch (_) {}
     if (pts >= 25 && st !== 'wasting') warnNear(true);
   }
+  /* first contact (052, the landing): until you share words, Y on a Keilan plays the gesture exchange and the action menu
+     can't be reached. Holding out food needs no language: when they are wasting and you carry food, it is a gesture there. */
+  if (typeof playStoryScene69 === 'function') { const _ps = playStoryScene69; playStoryScene69 = function (o) {
+    try { const a = o && o.actor; if (o && /^contact18-/.test(o.id || '') && a && a.v && /wasting|starving|dying/.test(a.v.starve16 || '') && Array.isArray(o.choices) && (isCreative() || FOODK.some(k => (inv[k] || 0) > 0)))
+      o.choices = [{ id: 'food16', text: 'Hold out food.', run: () => { try { endStoryScene69(); } catch (_) {} feed(a); } }].concat(o.choices); } catch (_) {}
+    return _ps.apply(this, arguments); }; }
   api.feed = feed; api.nearestHungry = nearestHungry; api.daily = villagersDaily; api.starveDeath = starveDeath;
   HH.on('actionsFor:filter', function (a) {
     try { if (typeof bmOn !== 'undefined' && bmOn || IN.on || S.hunger16 === false) return a; const e = nearestHungry(); if (!e) return a;

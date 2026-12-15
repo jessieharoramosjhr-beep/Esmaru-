@@ -131,19 +131,36 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
   /* on the pad: feed a starving villager beside you */
   const fed = two[5] || two[1];
-  await G(`(()=>{const e=__h16prep(${JSON.stringify(fed)},'starving');e.x=P.x+Math.sin(P.yaw)*-1.3;e.z=P.z+Math.cos(P.yaw)*-1.3;e.y=P.y;e.v.cur='idle';inv.bread=(inv.bread||0)+1;inv.berries=(inv.berries||0)+2;return 1})()`);
+  await G(`(()=>{const e=__h16prep(${JSON.stringify(fed)},'starving');e.v.native63=false;e.x=P.x+Math.sin(P.yaw)*-1.3;e.z=P.z+Math.cos(P.yaw)*-1.3;e.y=P.y;e.v.cur='idle';inv.bread=(inv.bread||0)+1;inv.berries=(inv.berries||0)+2;return 1})()`);
   await page.waitForTimeout(700);
   const acts = await J(`actionsFor().map(a=>a.n)`); console.log('    actions', JSON.stringify(acts.slice(0, 6)));
   ok(acts.some(a => /^Give .* food/.test(a)), 'the player is offered to give them food');
   const r0 = await J(`HUNGER16.ratio(ents.find(e=>e.v&&e.v.name===${JSON.stringify(fed)}).v.dna)`);
-  await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(1200);
-  await page.evaluate(async () => !!(await window.__padChoose('^Give'))).catch(() => false); await page.waitForTimeout(800);
-  if (!(await J(`HUNGER16.stats.fed||0`))) { await clear(); await J(`(()=>{const a=actionsFor().find(a=>/^Give/.test(a.n));if(a){a.fn();return 1}return 0})()`); }
+  /* Y opens the action menu (A beside someone is the fight prompt) */
+  await page.evaluate(() => window.__padPress(3, 120)).catch(() => {}); await page.waitForTimeout(1200);
+  const menu = await page.evaluate(() => [...document.querySelectorAll('button,[role=button],.btn')].filter(b => b.getClientRects().length).map(b => (b.getAttribute('aria-label') || b.textContent).replace(/\s+/g, ' ').trim()).slice(0, 14));
+  console.log('    menu', JSON.stringify(menu)); await page.screenshot({ path: path.join(OUT, '2a-the-action-menu.png') });
+  const chose = await page.evaluate(async () => !!(await window.__padChoose('Give .*food'))).catch(() => false); await page.waitForTimeout(800);
+  const viaPad = await J(`HUNGER16.stats.fed||0`); console.log('    pad: menu choice ' + chose + ', fed ' + viaPad);
+  ok(viaPad > 0, 'on the controller: Y, then "Give ... food" feeds them');
+  if (!viaPad) { await clear(); await J(`(()=>{const a=actionsFor().find(a=>/^Give/.test(a.n));if(a){a.fn();return 1}return 0})()`); }
+  await clear();
+  /* a starving Keilan before you share words: Y plays the gesture exchange, and food can be held out there */
+  const kn = await J(`(()=>{const k=ents.find(e=>e.type==='villager'&&!e.dead&&e.v&&e.v.native63&&e.v.dna&&(e.v.age??30)>=16&&!e.v.captive&&!(e.v.sick>0));if(!k)return null;const n=k.v.name;__h16prep(n,'starving');k.v.native63=true;k.x=P.x+Math.sin(P.yaw)*-1.3;k.z=P.z+Math.cos(P.yaw)*-1.3;k.y=P.y;k.v.cur='idle';inv.bread=(inv.bread||0)+1;return n})()`);
+  if (kn) { const f0 = await J(`HUNGER16.stats.fed||0`); await page.waitForTimeout(700);
+    await page.evaluate(() => window.__padPress(3, 120)).catch(() => {}); await page.waitForTimeout(1500);
+    const kmenu = await page.evaluate(() => [...document.querySelectorAll('button,[role=button],.btn')].filter(b => b.getClientRects().length).map(b => (b.getAttribute('aria-label') || b.textContent).replace(/\s+/g, ' ').trim()).slice(0, 8));
+    console.log('    keilan menu', JSON.stringify(kmenu));
+    if (kmenu.some(t => /Hold out food/.test(t))) { await page.evaluate(async () => !!(await window.__padChoose('Hold out food'))).catch(() => false); await page.waitForTimeout(900);
+      ok((await J(`HUNGER16.stats.fed||0`)) > f0, 'a starving Keilan before contact: Y, then "Hold out food." feeds them'); }
+    else console.log('    (no gesture exchange here: contact already made or the landing is over)');
+    await page.screenshot({ path: path.join(OUT, '2b-holding-out-food.png') }); await clear(); }
   await page.screenshot({ path: path.join(OUT, '2-feeding-a-starving-villager.png') });
   const after = await J(`(()=>{const e=ents.find(e=>e.v&&e.v.name===${JSON.stringify(fed)});return{r:HUNGER16.ratio(e.v.dna),fed:HUNGER16.stats.fed||0,dead:!!e.dead}})()`);
   ok(after.fed > 0 && (after.dead || after.r > r0), 'the food goes into them (' + r0.toFixed(3) + ' > ' + (+after.r).toFixed(3) + ')');
 
   /* draw a starved villager in view for the eye */
+  await G(`(tod=.45,1)`);
   await G(`(()=>{const e=__h16prep(${JSON.stringify(two[2])},'dying');e.v.dna._v=(e.v.dna._v||1)+1;e.x=P.x-Math.sin(P.yaw)*2.6;e.z=P.z-Math.cos(P.yaw)*2.6;e.y=P.y;e.v.cur='idle';return 1})()`);
   await page.waitForTimeout(2000);
   await page.screenshot({ path: path.join(OUT, '3-a-dying-villager.png') });
