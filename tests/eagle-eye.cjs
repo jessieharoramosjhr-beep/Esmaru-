@@ -34,7 +34,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(s.eagle > 6 && s.eagle <= 8 && s.body, 'D-pad Right tap opens it for 8 s');
   ok(s.f === 85, 'it costs 15 focus (100 -> ' + s.f + ')');
   ok(s.pale >= 1 && s.beast >= 1, 'the Pale One (red) and the deer (gold) are marked');
-  ok(s.labels.some(t => / m$/.test(t)), 'marks carry a distance');
+  ok(s.labels.some(t => / (m|ft)$/.test(t)), 'marks carry a distance (in the units you chose)');
   ok(s.arrow >= 1, 'an edge arrow points at the Pale One behind');
   await page.waitForTimeout(400); await page.screenshot({ path: path.join(OUT, '1-level-I.png') });
   console.log('   bottom of the screen', JSON.stringify(await page.evaluate(() => { const c = document.getElementById('canoe18hud'); const r = c && c.style.display !== 'none' ? c.getBoundingClientRect() : null; const out = [];
