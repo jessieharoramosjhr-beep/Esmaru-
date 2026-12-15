@@ -14,6 +14,10 @@ const PALE_VOICE = (() => {
     hurtLight:  { file: 'ah-mierda',            es: '¡Ah, mierda…!',              en: 'Ah, shit…!',              gain: .9, rest: 9 },
     hurtHard:   { file: 'maldita-sea',          es: '¡Maldita sea! ¡Cómo duele…!', en: 'Damn it! How it hurts…!', gain: .9, rest: 14 },
     hurtSevere: { file: 'me-cago-en-el-diablo', es: '¡Me cago en el diablo…!',    en: 'I shit on the devil…!',   gain: .9, rest: 18 },
+    // Wordless grunts for the blows in between, while the worded line above is still resting (Jessie, Dec 15:
+    // "add these for when he gets hit"). No words, so no subtitle.
+    hitAh:      { file: 'alvaro_hit_ah',  es: '', en: '', gain: .85, rest: 3 },
+    hitCry:     { file: 'alvaro_hit_cry', es: '', en: '', gain: .8,  rest: 4 },
     // Low health: weaker, shakier, afraid of dying. The blood line is whispered; it is lifted, not re-recorded.
     lowBlood:   { file: 'cuanta-sangre',        es: 'Mierda… cuánta sangre…',     en: 'Shit… so much blood…',    gain: 1.6, rest: 40 },
     lowDying:   { file: 'no-quiero-morir',      es: 'No… no quiero morir…',       en: 'No… I don’t want to die…', gain: 1.15, rest: 45 },
@@ -48,9 +52,9 @@ const PALE_VOICE = (() => {
   }
   // No asides over a cinematic or a story scene (the same rule that keeps the player unhurt there).
   const film = () => { try { return !!(CINE84.on || (CINE69 && CINE69.scene) || (typeof HANG109 !== 'undefined' && HANG109.on)); } catch (_) { return false; } };
-  function say(key, why) {
+  function say(key, why, o) {  /* o.dying: a scream as the blow kills him may sound past the death (055zzo) */
     const l = LINES[key], t = now();
-    const no = !api.on ? 'off' : !l ? 'no line' : !isFounder() ? 'not the founder' : !running || inMenu || paused || P.dead ? 'not playing' : film() ? 'story scene' :
+    const no = !api.on ? 'off' : !l ? 'no line' : !isFounder() ? 'not the founder' : !(o && o.dying) && (!running || inMenu || paused || P.dead) ? 'not playing' : film() ? 'story scene' :
       t < busyUntil ? 'speaking' : t < (l.next || 0) ? 'resting' : null;
     if (no) { api.refused = key + ': ' + no; return false; }
     try { audioInit(); } catch (_) {}
@@ -62,14 +66,17 @@ const PALE_VOICE = (() => {
     if (AC && master && buf && S.volume > 0 && !document.hidden) {
       const src = AC.createBufferSource(), g = AC.createGain();
       src.buffer = buf; g.gain.value = l.gain; src.connect(g); g.connect(master); src.start();
-      src.onended = () => { src.disconnect(); g.disconnect(); };
+      src.onended = () => { src.disconnect(); g.disconnect(); if (api.cur === src) api.cur = null; }; api.cur = src;
       l.dur = buf.duration; busyUntil = t + buf.duration + .9; api.last.played = true;
     } else { api.last.silent = !AC ? 'no audio context' : !master ? 'no master' : !buf ? 'not decoded yet' : S.volume <= 0 ? 'volume 0' : 'page hidden'; load(); }
     const ms = Math.round(((buf ? buf.duration : l.dur || 1.8) + 1.4) * 1000), line = l.en;  /* he speaks Castilian; the subtitle is English (Jessie, Dec 15) */
-    try { if (!(typeof VOICE_HUD !== 'undefined' && VOICE_HUD.sub(line, ms))) toast('paleVoice', sub, ms); } catch (_) {}
+    if (line) try { if (!(typeof VOICE_HUD !== 'undefined' && VOICE_HUD.sub(line, ms))) toast('paleVoice', sub, ms); } catch (_) {}
     return true;
   }
   api.say = say; api.load = load;
+  /* a wound cuts in over words already spoken (the combat taunts, 055zzo): the clip stops and the line is free */
+  api.interrupt = () => { try { if (api.cur) api.cur.stop(); } catch (_) {} api.cur = null; busyUntil = 0; };
+  api.busy = () => now() < busyUntil;
   api.reset = () => { busyUntil = 0; for (const l of Object.values(LINES)) l.next = 0; api.history.length = 0; };
   setInterval(isFounder, 2000);
   // Injury: watch health itself, so every source counts. A drop of a point or more in one frame is a hurt
@@ -91,7 +98,10 @@ const PALE_VOICE = (() => {
     if (P.dead || hp <= 0 || now() < hurt.quietUntil) return;
     const key = api.grade(hurt.sum, hp);
     // A worse wound may cut in over a lighter line's rest, never over words already being spoken.
-    if (say(key, 'hurt ' + Math.round(hurt.sum))) hurt.quietUntil = now() + 4;
+    if (say(key, 'hurt ' + Math.round(hurt.sum))) { hurt.quietUntil = now() + 4; return; }
+    // the worded cry is resting: a grunt, never the same one twice running
+    if (/resting$/.test(api.refused || '')) { const g = hurt.lastGrunt === 'hitAh' ? ['hitCry', 'hitAh'] : ['hitAh', 'hitCry'];
+      for (const k of g) if (say(k, 'hit ' + Math.round(hurt.sum))) { hurt.lastGrunt = k; break; } }
   }
   // Low health: under a quarter for a moment and not already crying out from the blow. Bleeding (P.wound11) or
   // a fresh wound brings the blood line; under 12 health, or the second time, he is afraid of dying.
