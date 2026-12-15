@@ -124,6 +124,7 @@ The files are pieces of one big script, not standalone modules: a function defin
 | `055zhb-face-take-data.js` | 3 | IMG_2523: baked 30 Hz face coefficients, neutral calibration, four face studio takes; no raw video/model |
 | `055zk-face-take.js` | 95 | Face retargeting to separate mouth/cheek/lip targets, per-eye gaze/blink, fine lip/jaw geometry, reference/heightened timing and mobile fallback; `PALE_FACE_CAPTURE` |
 | `055zsz-legs-view.js` | 30 | The player's legs and feet alone (thighs to toes) for first person: `opts.legsOnly1411` on `drawHumanMesh` |
+| `055ztb-alvaro-keeps-his-body.js` | 30 | The founder keeps his supplied body: restores `castId` 'pc.founder' on the founder's own DNA (saves from before 11 Dec loaded him unmarked, so third person drew the old procedural body); never heirs, possessed bodies or other cast |
 | `055zx-mantecas-mesh.js` | 10 | Mantecas wears his supplied Meshy model, rigged to the 37-joint cat skeleton by `tools/mantecas/prepare_model.py` and `tools/cheto/export_model.py --pet mantecas`; drawn by `CHETO_MESH.render`; `MANTECAS_MESH` |
 | `055zy-feet-and-kicks.js` | 110 | Shoes for the foot roll (`rig97FootRoll` in 023), the kick pose (chamber, snap or push, lean back, gravity on the way down), your own legs when you look down unclothed or kick in first person; `HH.feet1411` |
 | `056-close-and-service-worker.js` | 4 | closes the script; service worker registration. Loads last so every file before it, plant life and recorded effects included, runs inside the one program |
