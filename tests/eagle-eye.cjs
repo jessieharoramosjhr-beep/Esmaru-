@@ -53,7 +53,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(await J(`EAGLE1.track===__ee.deer`), 'the deer nearest your aim is tracked');
   for (let i = 0; i < 10; i++) { await G(`(()=>{const e=__ee.deer,fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);e.x+=fz*1.1;e.z-=fx*1.1;e.y=surfaceY(e.x,e.z);return 1})()`); await page.waitForTimeout(550); }
   await G(`(CB.eagle=.05,1)`); await page.waitForTimeout(800);
-  s = await J(`{eagle:CB.eagle,prints:document.querySelectorAll('#eagleMarks em').length,trk:document.querySelectorAll('#eagleMarks span.trk').length}`);
+  s = await J(`{eagle:CB.eagle,prints:document.querySelectorAll('#eagleMarks em').length,trk:document.querySelectorAll('#eagleMarks span.trk,#eagleMarks u.trk').length,track:EAGLE1.track&&EAGLE1.track.type,deer:EAGLE1.track===__ee.deer}`);
   ok(s.eagle <= 0 && s.prints >= 3 && s.trk === 1, 'after it closes the trail of prints and the tracked deer stay ' + JSON.stringify(s));
   await page.screenshot({ path: path.join(OUT, '3-level-III-trail.png') });
   const xp0 = await J('EAGLE1.S.xp');

@@ -38,6 +38,7 @@ body.eagle #eagleVig{opacity:1}
 #eagleMarks .trk{color:#ffe08a}#eagleMarks .trk i{width:15px;height:15px;margin:-8px 0 0 -8px;border-width:3px}
 #eagleMarks em{position:absolute;left:0;top:0;width:7px;height:4px;margin:-2px 0 0 -3px;border-radius:50%;background:#ffd25a;box-shadow:0 0 6px #ffb020;opacity:.85}
 #eagleMarks u{position:absolute;left:0;top:0;width:0;height:0;margin:-9px 0 0 -7px;border:9px solid transparent;border-bottom:16px solid #ff3b30;filter:drop-shadow(0 0 4px #ff3b30)}
+#eagleMarks u.trk{border-bottom-color:#ffd25a;filter:drop-shadow(0 0 4px #ffb020)}
 @media (prefers-reduced-motion:reduce){#eagleVig{transition:none}}`;
   document.head.appendChild(st);
   const vig = document.createElement('div'); vig.id = 'eagleVig'; document.body.appendChild(vig);
@@ -119,7 +120,11 @@ body.eagle #eagleVig{opacity:1}
     if (S1.lvl >= 2 && api.track && !api.track.dead) {
       const q = trail.get(api.track) || []; let k = 0;
       for (let i = q.length - 1; i >= 0 && k < 40; i--) { const p = q[i]; if (t - p[3] > 40) break; const s = toScreen(p[0], p[1] + .05, p[2]); if (!s) continue; k++; h += '<em style="transform:translate(' + (s[0] | 0) + 'px,' + (s[1] | 0) + 'px)"></em>'; }
-      if (!on) { const s = toScreen(api.track.x, api.track.y + ((api.track.def && api.track.def.h) || 1.5) + .35, api.track.z); if (s) h += mark('trk ' + (isPale(api.track) ? 'pale' : 'beast'), s, Math.round(Math.hypot(api.track.x - P.x, api.track.z - P.z)) + ' m'); }
+      if (!on) { const k = api.track, s = toScreen(k.x, k.y + ((k.def && k.def.h) || 1.5) + .35, k.z), W = innerWidth, H = innerHeight;
+        if (s && s[0] > -20 && s[0] < W + 20 && s[1] > -20 && s[1] < H + 20) h += mark('trk ' + (isPale(k) ? 'pale' : 'beast'), s, Math.round(Math.hypot(k.x - P.x, k.z - P.z)) + ' m');
+        else { /* out of sight: a gold arrow at the edge keeps pointing at what you are tracking */
+          const fx = -Math.sin(P.yaw || 0), fz = -Math.cos(P.yaw || 0), dx = k.x - P.x, dz = k.z - P.z, a = Math.atan2(dx * -fz + dz * fx, dx * fx + dz * fz);
+          h += '<u class="trk" style="transform:translate(' + ((W / 2 + Math.sin(a) * (W / 2 - 30)) | 0) + 'px,' + ((H / 2 - Math.cos(a) * (H / 2 - 30)) | 0) + 'px) rotate(' + a.toFixed(2) + 'rad)"></u>'; } }
       // following a trail to what made it
       const d = Math.hypot(api.track.x - P.x, api.track.z - P.z);
       if (d < 6 && (api.trackFrom || 0) > 14) { gainXp(isPale(api.track) ? 20 : 15, 'followed a trail'); api.trackFrom = 0; }
