@@ -180,7 +180,10 @@ function ib82Flush(sk, amb, fogNear, fogFar, fogCol) {
     gl.bindBuffer(gl.ARRAY_BUFFER, IB82.buf); gl.bufferData(gl.ARRAY_BUFFER, q.d.subarray(0, q.n * 12), gl.STREAM_DRAW);
     gl.vertexAttribPointer(A.iA, 4, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(A.iB, 4, gl.FLOAT, false, 48, 16); gl.vertexAttribPointer(A.iC, 4, gl.FLOAT, false, 48, 32);
     ext.vertexAttribDivisorANGLE(A.iA, 1); ext.vertexAttribDivisorANGLE(A.iB, 1); ext.vertexAttribDivisorANGLE(A.iC, 1);
-    ext.drawArraysInstancedANGLE(gl.TRIANGLES, 0, M.n, q.n); IB82.st.inst += q.n; IB82.st.verts += q.n * M.n; q.n = 0;
+    /* 15 Dec 2026: a mesh may come indexed (the sacred dragon tree from the supplied scan, 055zzb): drawn by its 16-bit indices */
+    if (M.ibuf) { const was = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, M.ibuf); ext.drawElementsInstancedANGLE(gl.TRIANGLES, M.n, gl.UNSIGNED_SHORT, 0, q.n); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, was); }
+    else ext.drawArraysInstancedANGLE(gl.TRIANGLES, 0, M.n, q.n);
+    IB82.st.inst += q.n; IB82.st.verts += q.n * M.n; q.n = 0;
   }
   ext.vertexAttribDivisorANGLE(A.iA, 0); ext.vertexAttribDivisorANGLE(A.iB, 0); ext.vertexAttribDivisorANGLE(A.iC, 0);
   gl.enable(gl.CULL_FACE);
