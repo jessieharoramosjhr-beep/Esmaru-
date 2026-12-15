@@ -329,7 +329,7 @@ const FIRE16 = (() => {
   HH.on('tick:filter', function (r, dt) {
     if (!running || S.fire16 === false) return r; const t0 = performance.now();
     try {
-      dt = dt || 0; playerBody(dt); warmBar(); playerBurn(dt);
+      dt = dt || 0; ST.calls = (ST.calls || 0) + 1; ST.dt = dt; playerBody(dt); warmBar(); playerBurn(dt);
       if (P.brand16 > 0) { P.brand16 -= dt * (1 + Math.min(1, WX.r || 0) * 3); if (P.brand16 <= 0) { P.brand16 = 0; toast('fire16', 'The brand has burned out.', 1800); } }
       if (!bmOn) { if (wfInit()) wfStep(dt); npcPass(dt); drive(dt); for (const e of ents) if (e.burn16 > 0 && !e.dead) burnStep(e, dt);
         /* the player in the flames catches */ if (!IN.on && !isCreative()) { const f = flamesAt(P.x, P.z); if (f > .5 && R() < f * dt * .8) catchFire(P, 4 + R() * 3); const c = cf(); if (c && world[IDX(clamp(Math.floor(P.x), 0, SX - 1), clamp(Math.floor(P.y), 0, SY - 1), clamp(Math.floor(P.z), 0, SZ - 1))] === c && lights.has(IDX(Math.floor(P.x), Math.floor(P.y), Math.floor(P.z))) && R() < dt * .5) catchFire(P, 3); } }
