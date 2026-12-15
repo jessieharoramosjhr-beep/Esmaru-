@@ -19,8 +19,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(await J(`typeof EAGLE1==='object'&&EAGLE1.S.lvl===0`), 'Eagle Eye starts at level I');
   /* a scene in front: a Pale One 12 m ahead, a deer 9 m ahead to the right, a Pale One behind */
   const place = `((f,s,type)=>{const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),x=P.x+fx*f+fz*-s,z=P.z+fz*f-fx*-s;const e=spawnMob(type,x,surfaceY(x,z),z);e.state='idle';e.stT=99;return e})`;
-  /* face inland: the landing starts at the shore, and a Pale One placed 'ahead' would stand in the sea */
-  console.log('   facing', JSON.stringify(await J(`(()=>{let best=P.yaw,bv=-1e9;for(let i=0;i<24;i++){const y=i/24*Math.PI*2,fx=-Math.sin(y),fz=-Math.cos(y);const v=Math.min(surfaceY(P.x+fx*9,P.z+fz*9),surfaceY(P.x+fx*12,P.z+fz*12),surfaceY(P.x-fx*10,P.z-fz*10));if(v>bv){bv=v;best=y}}P.yaw=best;return {yaw:+best.toFixed(2),ground:+bv.toFixed(2)}})()`)));
+  /* face level dry ground: the landing starts at the shore (the sea on one side, a cliff on another), and what is placed 'ahead' must be in view */
+  console.log('   facing', JSON.stringify(await J(`(()=>{let best=P.yaw,bv=-1e9;for(let i=0;i<24;i++){const y=i/24*Math.PI*2,fx=-Math.sin(y),fz=-Math.cos(y);const g=[surfaceY(P.x+fx*9,P.z+fz*9),surfaceY(P.x+fx*12,P.z+fz*12),surfaceY(P.x-fx*10,P.z-fz*10)],dry=Math.min(...g)>(P.y-1.5)&&Math.min(...g)>0.3,v=(dry?0:-100)-Math.max(...g.map(h=>Math.abs(h-P.y)));if(v>bv){bv=v;best=y}}P.yaw=best;return {yaw:+best.toFixed(2),score:+bv.toFixed(2),py:+P.y.toFixed(1)}})()`)));
   await page.waitForTimeout(1200);
   await G(`(P.pitch=-.05,CORE.f=100,window.__ee={pale:${place}(12,-1.5,'husk'),deer:${place}(9,2.5,'deer'),back:${place}(-10,0,'husk')},1)`);
   await page.waitForTimeout(600);
