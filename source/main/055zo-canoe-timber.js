@@ -49,3 +49,6 @@ const FALLEN_TIMBER=(()=>{
  HH.on('extSave:filter',d=>{d.fallenTimber1=copy69(records());return d;},{id:'fallenTimber:save',owner:'codex',order:220003});HH.on('extLoad:after',d=>{CAMP70.fallenTimber1=d?.fallenTimber1||{};invalidate();},{id:'fallenTimber:load',owner:'codex',order:220003});HH.on('extReset:after',()=>{CAMP70.fallenTimber1={};invalidate();},{id:'fallenTimber:reset',owner:'codex',order:220003});
  Object.assign(api,{geometry,at,nearest,sample,cut,rest,invalidate,ensure});return api;
 })();
+/* 15 Dec 2026, playtest: beside the canoe its tip (hull and "Y Canoe") sat on the quest guide pill at the bottom centre and
+   both were unreadable. While the guide shows, the tip stands just above it. */
+{const st=document.createElement('style');st.textContent='body:has(#qg837:not(.hidden)) #canoe18hud{bottom:calc(env(safe-area-inset-bottom,0px) + 82px)!important}';document.head.appendChild(st);}
