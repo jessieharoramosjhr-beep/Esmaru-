@@ -83,10 +83,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(warm.h > 4 && warm.c1 > warm.c0, 'by the fire the player warms back (' + warm.c0 + ' > ' + warm.c1 + ' C)');
 
   /* 4. fuel: it burns down, is relit, fed, and rain puts it out */
-  const f4 = await J(`(()=>{let i=-1;for(const[k]of FIRE16.FUEL)if(lights.has(k))i=k;if(i<0)return null;window.__fi=i;FIRE16.FUEL.set(i,.2);FIRE16.fuelPass(.5);return{out:!lights.has(i),unlit:FIRE16.UNLIT.has(i)}})()`);
+  const f4 = await J(`(()=>{let i=-1;for(const[k]of FIRE16.FUEL)if(lights.has(k))i=k;if(i<0){/* lighting failed above: make the fire so the fuel checks test themselves */const x=Math.floor(P.x-Math.sin(P.yaw)*1.6),z=Math.floor(P.z-Math.cos(P.yaw)*1.6),y=groundY(x,z)+1;setBlock(x,y,z,BID.campfire,true);FIRE16.lightOn(IDX(x,y,z));i=IDX(x,y,z);FIRE16.FUEL.set(i,2)}window.__fi=i;FIRE16.FUEL.set(i,.2);FIRE16.fuelPass(.5);return{out:!lights.has(i),unlit:FIRE16.UNLIT.has(i)}})()`);
   ok(f4 && f4.out && f4.unlit, 'with no more wood the fire burns down and goes out (' + JSON.stringify(f4) + ')');
   const relabel = await label('^Light the fire'); console.log('    ', relabel);
-  let re = false; for (let k = 0; k < 5 && !re; k++) { await pick('^Light the fire'); await page.waitForTimeout(4600); re = await J(`lights.has(__fi)`); }
+  let re = false; for (let k = 0; k < 5 && !re; k++) { await pick('^Light the fire'); await page.waitForTimeout(4600); re = await J(`typeof __fi==='number'&&lights.has(__fi)`); }
   ok(re, 'Y: "Light the fire" lights it again');
   const fed = await J(`(()=>{const a=FIRE16.FUEL.get(__fi);return a})()`); const fpick = await pick('^Add wood'); const fed2 = await J(`FIRE16.FUEL.get(__fi)`);
   ok(fed2 > fed, 'Y: "Add wood" feeds it (' + fpick + ', ' + fed + ' > ' + fed2 + ' hours)');
