@@ -113,12 +113,15 @@ const THROW16 = (() => {
     const l = landFor(P); if (!l) return; CB.grap = null; ST.thrownP++; const dx = l.x - P.x, dz = l.z - P.z, d = Math.hypot(dx, dz) || 1;
     P.vx = dx / d * Math.min(7, d * 2.2); P.vz = dz / d * Math.min(7, d * 2.2); P.vy = 5; CB.jolt = .5; try { CBS.blunt(); if (PAD.on) rumble(.9, .8, 300); } catch (_) {}
     try { npcSay(e, ['Burn, then.', 'Warm yourself.', 'In you go.'][(Math.random() * 3) | 0], 2400); } catch (_) {}
-    setTimeout(() => { try { if (FIRE16.flamesAt(P.x, P.z) > .3 || Math.hypot(P.x - l.x, P.z - l.z) < 1.6) FIRE16.catchFire(P, 7); } catch (_) {} }, 450); }
+    PT.t = .45; PT.x = l.x; PT.z = l.z; }
+  /* the player's landing, a moment later in game time */
+  const PT = { t: 0, x: 0, z: 0 };
+  function playerLand(dt) { if (!(PT.t > 0)) return; PT.t -= dt; if (PT.t > 0) return; try { if (FIRE16.flamesAt(P.x, P.z) > .3 || Math.hypot(P.x - PT.x, P.z - PT.z) < 1.8) FIRE16.catchFire(P, 7); } catch (_) {} }
   /* ---------- the look: the fire roars up around the body ---------- */
   try { FIRELOOK16.provider(function (add) { if (T.flare < .03) return; add('throw16', T.lx, T.ly, T.lz, .7 + .9 * T.flare, 'sheet', 300 + 1300 * T.flare, Math.min(1, T.flare * 1.4)); }); } catch (_) {}
   /* ---------- the bodies (on the normal rig: two arms, two legs; poses only) ---------- */
   HH.on('poseBones:pose', function (A, D, dn, o) {
-    if (!T.on || !dn) return; const t = T.t, ph = T.ph, s = Math.sin(t * 14), c = Math.cos(t * 14);
+    if (!T.on || !dn || !A || !A.legs || !A.P0 || !A.T1 || !A.H1) return; const t = T.t, ph = T.ph, s = Math.sin(t * 14), c = Math.cos(t * 14);
     if (o && o.player63) { if (o.armsOnly63 || o.viewmodel63) return;
       if (ph === 'grip' || ph === 'turn') { /* hands in the collar and the shoulder, leaning in, feet working round */
         A.T1[0] = -.16; A.T1[1] = Math.sin(t * 6) * .12; A.H1[0] = -.05; A.la = 1.35; A.ra = 1.4; A.lf = 1.05; A.rf = .95; A.lz = .12; A.rz = -.12;
@@ -139,7 +142,7 @@ const THROW16 = (() => {
     if (ph === 'lie') { /* in the fire: down on the back, writhing */ A.P0[0] = .22; A.P0[1] = -1.45; A.P0[3] = Math.sin(t * 9) * .25; A.la = 2 + .5 * s; A.ra = 1.8 - .5 * c; A.lf = 1.2 + .6 * c; A.rf = 1.4 + .6 * s; A.lz = -.4; A.rz = .4; A.legs[0] = .6 + .4 * s; A.legs[1] = -1 - .4 * c; A.legs[2] = .4 - .4 * s; A.legs[3] = -.8 + .4 * c; }
   }, { id: 'lead/throw16:pose', owner: 'lead', order: 99497 });
   HH.on('tick:filter', function (r, dt) {
-    try { if (!running || paused || inMenu) return r; if (T.on) step(Math.min(dt || 0, .05)); else if (T.flare > .03) T.flare *= Math.max(0, 1 - (dt || 0) * .9); npcThrow(); } catch (err) { if (!ST.err) ST.err = String(err && err.stack || err); T.on = false; } return r;
+    try { if (!running || paused || inMenu) return r; if (T.on) step(Math.min(dt || 0, .05)); else if (T.flare > .03) T.flare *= Math.max(0, 1 - (dt || 0) * .9); npcThrow(); playerLand(dt || 0); } catch (err) { if (!ST.err) ST.err = String(err && err.stack || err); T.on = false; } return r;
   }, { id: 'lead/throw16:tick', owner: 'lead', order: 99498 });
   HH.on('startGame:before', function () { T.on = false; T.e = null; T.flare = 0; }, { id: 'lead/throw16:reset', owner: 'lead', order: 99499 });
   return { T, ST, start, landFor, canGrab, targetNear, npcThrow, state: () => Object.assign({}, ST, { on: T.on, ph: T.ph, t: +T.t.toFixed(2), flare: +T.flare.toFixed(2) }) };

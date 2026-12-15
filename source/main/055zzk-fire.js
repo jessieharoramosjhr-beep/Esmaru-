@@ -304,6 +304,7 @@ const FIRE16 = (() => {
   function index() { const t = performance.now(); if (t - byT < 300) return; byT = t; byUid.clear(); for (const e of ents) { if (!e.v || !e.v.dna) continue; if (e.burn16 > 0 || e.v.fire16go && e.v.fire16go.why === 'warm' && Math.hypot(e.x - e.v.fire16go.x, e.z - e.v.fire16go.z) < 1.2) byUid.set(e.v.dna.uid, e); }
     for (const p of props) if (p.tid === 'body' && p.burned16 && p.bodyDNA63) byUid.set(p.bodyDNA63.uid, p); }
   HH.on('poseBones:pose', function (A, D, dn, o) {
+    if (!A || !A.legs || !A.P0 || !A.T1 || !A.H1) return;
     if (!dn || o && (o.fight || o.player63 || o.carry63)) return; index(); const e = byUid.get(dn.uid); if (!e) return; const t = A.t || performance.now() / 1000, u = (+dn.uid || 7) % 13;
     if (e.tid === 'body') { if (!(o && o.corpse63)) return; /* the pugilistic posture: elbows and knees flexed, fists drawn up */
       const ext = u % 4 === 1; /* not every body draws up: some keep the arms out [S: Harding 2024] */

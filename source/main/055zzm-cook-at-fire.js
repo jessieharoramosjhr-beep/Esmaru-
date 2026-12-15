@@ -149,6 +149,7 @@ const COOK16 = (() => {
       add('cook16', P.x + fx * .9, (CUR.k <= 2 ? CUR.y + .55 : P.y + .2), P.z + fz * .9, .18 + .22 * CUR.flare, 'patch', 20 + 60 * CUR.flare, .6 + .4 * CUR.flare); }); } catch (_) {}
   /* ---------- the body: crouched at the fire, the meat held out on a stick, turned now and then ---------- */
   HH.on('poseBones:pose', function (A, D, dn, o) {
+    if (!A || !A.legs || !A.P0 || !A.T1 || !A.H1) return;
     if (!o || !o.player63 || o.armsOnly63 || o.viewmodel63 || !ACT.cur || !ACT.cur.cook16) return; const t = A.t || performance.now() / 1000, turn = Math.max(0, Math.sin(t * .8)) ** 6;
     A.P0[0] = D.legLen * .55; A.legs[0] = 1.5; A.legs[1] = -2.2; A.legs[2] = 1.4; A.legs[3] = -2.1; A.T1[0] = -.22; A.H1[0] = -.12;
     A.ra = 1.25; A.rf = .35 + .25 * turn; A.rz = .05; A.la = .9; A.lf = 1.3; A.lz = -.1;

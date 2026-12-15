@@ -17,6 +17,7 @@ process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'fire'); fs.mkdirSync(OUT, { recursive: true });
 const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 1500000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
+  page.on('pageerror', e => console.log('    pageerror', String(e && e.stack || e).split('\n').slice(0, 5).join(' / ').slice(0, 600)));
   const G = s => Promise.race([page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + e.message; } }, s), new Promise(r => setTimeout(() => r('EVAL TIMEOUT'), 120000))]);
   const J = async s => { const r = await G('JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };
   let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
@@ -28,7 +29,11 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const mkHouse = (d, side) => J(`(()=>{const a=P.yaw+(${side || 0});for(let r=${d};r<${d}+30;r+=2){const x0=Math.floor(P.x-Math.sin(a)*r),z0=Math.floor(P.z-Math.cos(a)*r),d0=BP_DEF.cabin;if(!d0)return null;const g=groundY(x0,z0);let flat=g>SEA+1;for(let u=-1;u<=d0.W&&flat;u++)for(let v=-1;v<=d0.D&&flat;v++){if(Math.abs(groundY(x0+u,z0+v)-g)>1||lotAt[(x0+u)+(z0+v)*SX])flat=false}if(!flat)continue;
     const bp=makeBP('cabin',0,x0,z0,g+1);const lot=lotForBP(bp);bps.push(bp);bp.lot=lot.id;for(let u=0;u<d0.W;u++)for(let v=0;v<d0.D;v++)for(let y=g+1;y<g+12;y++){const b=world[IDX(x0+u,y,z0+v)];if(b&&b!==BID.campfire)setBlock(x0+u,y,z0+v,0,true)}for(const[x,y,z,b]of bp.list)if(b)setBlock(x,y,z,b,true);bp.done=bp.list.map(()=>1);try{completeLot(lot)}catch(e){lot.state='done'}return lot.id}return null})()`);
   /* scenes (a Keilan objecting to new walls, a talk) and menus pause the world: answer or close them until it runs */
-  const live = async () => { for (let k = 0; k < 6; k++) { if (await J(`running&&!inMenu&&!paused&&!(typeof CINE84!=='undefined'&&CINE84.on)&&!(typeof CINE69!=='undefined'&&CINE69.scene)`) === true) return true; await clear(); await page.evaluate(() => window.__padPress(1, 150)).catch(() => {}); await page.waitForTimeout(400); await page.evaluate(() => window.__padPress(8, 150)).catch(() => {}); await page.waitForTimeout(700); } console.log('    (the world would not run)'); return false; };
+  let died = 0;
+  /* game time without waiting on headless frames: the world's own tick, called directly in 50 ms steps */
+  const adv = (sec) => G(`(()=>{if(!running||paused||inMenu)return 0;let n=0;for(let t=0;t<${sec};t+=.05){tick(.05);n++}return n})()`);
+  const live = async () => { for (let k = 0; k < 6; k++) {
+    if (await page.evaluate(() => [...document.querySelectorAll('button')].some(b => b.getClientRects().length && /^Return to checkpoint/.test(b.textContent.trim()))).catch(() => false)) { died++; console.log('    (the player died: returning to the checkpoint)', JSON.stringify(await J(`({hp:P.hp,core:typeof FIRE16!=='undefined'&&FIRE16.PB.core,cause:P.deathCause||null})`))); await page.evaluate(async () => { if (!(await window.__padChoose('^Return to checkpoint'))) [...document.querySelectorAll('button')].find(b => /^Return to checkpoint/.test(b.textContent.trim())).click(); }).catch(() => {}); await page.waitForTimeout(3000); } if (await J(`running&&!inMenu&&!paused&&!(typeof CINE84!=='undefined'&&CINE84.on)&&!(typeof CINE69!=='undefined'&&CINE69.scene)`) === true) return true; await clear(); await page.evaluate(() => window.__padPress(1, 150)).catch(() => {}); await page.waitForTimeout(400); await page.evaluate(() => window.__padPress(8, 150)).catch(() => {}); await page.waitForTimeout(700); } console.log('    (the world would not run)', JSON.stringify(await J(`({running,inMenu,paused,cine84:typeof CINE84!=='undefined'&&CINE84.on,cine69:typeof CINE69!=='undefined'&&!!CINE69.scene,scene69:typeof CINE69!=='undefined'&&CINE69.scene&&(CINE69.scene.id||CINE69.scene.title),act:ACT.cur&&ACT.cur.name,screen:(document.querySelector('#screen')||{}).textContent?.slice(0,140),btns:[...document.querySelectorAll('button')].filter(b=>b.getClientRects().length).map(b=>b.textContent.trim().slice(0,30)).slice(0,8),panel:[...document.querySelectorAll('.panel h2,.panel h3')].filter(b=>b.getClientRects().length).map(b=>b.textContent.slice(0,50))})`))); return false; };
   const shot = async (name, wait) => { await page.waitForTimeout(wait || 2000); await page.screenshot({ path: path.join(OUT, name + '.png') }); };
   const st = () => J(`FIRE16.state()`);
   /* Y opens the actions; the D-pad and A pick one. If the menu would not open, the same action is run directly (logged). */
@@ -62,7 +67,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await G(`(dayCount=Math.floor((dayCount-1)/32)*32+27,WEB16.setRegime('front',true),WX.r=0,tod=.667,S.mortal16=true,1)`);
   const cold = await J(`(()=>{const story=new Set((typeof SAGA69!=='undefined'&&SAGA69.actors||[]).map(q=>q.original));const e=ents.filter(e=>e.type==='villager'&&!e.dead&&e.v&&!e.v.captive&&!story.has(e.v.name)&&(e.v.age??30)>=18).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[2];if(!e)return null;const c=__cf;const a=P.yaw+1.2;e.x=c.x+.5-Math.sin(a)*16;e.z=c.z+.5-Math.cos(a)*16;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1;e.v.sleeping=false;e.v.inside=false;e.hidden=false;const b=MORTAL16.body(e);b.core=34.4;b.wet=.8;b.stage='cold';window.__cold=e;FIRE16.npcPass(1.1);return{name:e.v.name,go:e.v.fire16go,d:+Math.hypot(e.x-c.x-.5,e.z-c.z-.5).toFixed(1)}})()`);
   console.log('    cold', JSON.stringify(cold));
-  let cd = null; for (let k = 0; k < 14; k++) { await page.waitForTimeout(1500); cd = await J(`(()=>{const e=__cold,c=__cf;MORTAL16.body(e).core=Math.min(MORTAL16.body(e).core,34.4);MORTAL16.body(e).stage='cold';e.v.sleeping=false;return{d:+Math.hypot(e.x-c.x-.5,e.z-c.z-.5).toFixed(1),why:e.v.fire16go&&e.v.fire16go.why,hr:+gameHour().toFixed(1),hid:!!e.hidden,in:!!e.v.inside,st16:Math.round(performance.now()-(e._st16||0)),dir:[+(e.dirx||0).toFixed(2),+(e.dirz||0).toFixed(2)]}})()`); console.log('     ', JSON.stringify(cd)); if (cd.d < 2.4) break; }
+  let cd = null; for (let k = 0; k < 14; k++) { await adv(1.5); await page.waitForTimeout(300); cd = await J(`(()=>{const e=__cold,c=__cf;MORTAL16.body(e).core=Math.min(MORTAL16.body(e).core,34.4);MORTAL16.body(e).stage='cold';e.v.sleeping=false;return{d:+Math.hypot(e.x-c.x-.5,e.z-c.z-.5).toFixed(1),why:e.v.fire16go&&e.v.fire16go.why,hr:+gameHour().toFixed(1),hid:!!e.hidden,in:!!e.v.inside,st16:Math.round(performance.now()-(e._st16||0)),dir:[+(e.dirx||0).toFixed(2),+(e.dirz||0).toFixed(2)]}})()`); console.log('     ', JSON.stringify(cd)); if (cd.d < 2.4) break; }
   await G(`(()=>{const e=__cold;P.x=e.x+Math.sin(P.yaw)*3.2;P.z=e.z+Math.cos(P.yaw)*3.2;const a=Math.atan2(P.x-e.x,P.z-e.z);P.yaw=a;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1;P.pitch=-.3;return 1})()`);
   await shot('1-warming-at-the-fire-night', 2500);
   const s2 = await st(); console.log('    walked', JSON.stringify(cd), 'warming', s2.warming);
@@ -84,7 +89,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await G(`(WX.r=0,1)`);
   const dry = await label('^Light a fire here'); console.log('    dry:', dry);
   let lit = null, how = null; const lit0 = (await st()).lit;
-  let tries = 0; for (let k = 0; k < 8 && !lit; k++) { how = await pick('^Light a fire here'); await page.waitForTimeout(5600); const s = await st(); tries = s.failed; if (s.lit > lit0) lit = s; }
+  let tries = 0; for (let k = 0; k < 8 && !lit; k++) { how = await pick('^Light a fire here'); await adv(5.6); await page.waitForTimeout(300); const s = await st(); tries = s.failed; if (s.lit > lit0) lit = s; }
   console.log('    failed tries', tries);
   console.log('    lit by', how, JSON.stringify(lit && { lit: lit.lit, failed: lit.failed }));
   ok(!!lit, 'Y: "Light a fire here" by flint and steel lights a fire (' + how + ', ' + (lit && lit.failed) + ' failed tries)');
@@ -92,13 +97,15 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   console.log('    by the fire', JSON.stringify(warm));
   await shot('3-a-fire-of-your-own-night', 1500);
   ok(warm.h > 4 && warm.c1 > warm.c0, 'by the fire the player warms back (' + warm.c0 + ' > ' + warm.c1 + ' C)');
+  /* the cold sections are done: warm, dry and healed, out of the winter front, so the cold does not kill the player in the later sections */
+  await G(`(FIRE16.PB.core=37,FIRE16.PB.wet=0,FIRE16.PB.stage='',P.hp=100,P.burn16=0,WEB16.setRegime('trades',true),WX.r=0,S.mortal16=false,1)`);
 
   await live();
   /* 4. fuel: it burns down, is relit, fed, and rain puts it out */
   const f4 = await J(`(()=>{let i=-1;for(const[k]of FIRE16.FUEL)if(lights.has(k))i=k;if(i<0){/* lighting failed above: make the fire so the fuel checks test themselves */const x=Math.floor(P.x-Math.sin(P.yaw)*1.6),z=Math.floor(P.z-Math.cos(P.yaw)*1.6),y=groundY(x,z)+1;setBlock(x,y,z,BID.campfire,true);FIRE16.lightOn(IDX(x,y,z));i=IDX(x,y,z);FIRE16.FUEL.set(i,2)}window.__fi=i;FIRE16.FUEL.set(i,.2);FIRE16.fuelPass(.5);return{out:!lights.has(i),unlit:FIRE16.UNLIT.has(i)}})()`);
   ok(f4 && f4.out && f4.unlit, 'with no more wood the fire burns down and goes out (' + JSON.stringify(f4) + ')');
   const relabel = await label('^Light the fire'); console.log('    ', relabel);
-  let re = false; for (let k = 0; k < 5 && !re; k++) { await pick('^Light the fire'); await page.waitForTimeout(4600); re = await J(`typeof __fi==='number'&&lights.has(__fi)`); }
+  let re = false; for (let k = 0; k < 5 && !re; k++) { await pick('^Light the fire'); await adv(4.8); await page.waitForTimeout(300); re = await J(`typeof __fi==='number'&&lights.has(__fi)`); }
   ok(re, 'Y: "Light the fire" lights it again');
   const fed = await J(`(()=>{const a=FIRE16.FUEL.get(__fi);return a})()`); const fpick = await pick('^Add wood'); const fed2 = await J(`FIRE16.FUEL.get(__fi)`);
   ok(fed2 > fed, 'Y: "Add wood" feeds it (' + fpick + ', ' + fed + ' > ' + fed2 + ' hours)');
@@ -162,12 +169,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   console.log('    on fire', JSON.stringify(v8));
   await shot('7-someone-on-fire-day', 1200);
   const smBy = await pick('^Smother the flames'); for (let k = 0; k < 3; k++) { await J(`(__sa.x=P.x-Math.sin(P.yaw)*1.6,__sa.z=P.z-Math.cos(P.yaw)*1.6,1)`); await pick('^Smother the flames'); }
-  await page.waitForTimeout(3000);
+  await adv(3); await page.waitForTimeout(300);
   const a8 = await J(`({burn:+(__sa.burn16||0).toFixed(1),dead:!!__sa.dead,dose:+(__sa.burnDose16||0).toFixed(1),sm:FIRE16.ST.smothered,b:!!__sb.dead,cause:__sb.v.deathCause69})`);
   console.log('    smothered by', smBy, JSON.stringify(a8));
   ok(a8.sm >= 1 && !a8.dead && a8.burn === 0, 'Y: "Smother the flames" puts them out and they live (' + JSON.stringify(a8) + ')');
   ok(a8.b && a8.cause === 'burned', 'someone who panics and runs burns to death (' + a8.cause + ')');
-  await page.waitForTimeout(2500);
+  await adv(2.5); await page.waitForTimeout(300);
   const body = await J(`(()=>{FIRE16.refresh();const p=props.find(p=>p.tid==='body'&&p.victim===__sb.v.name);if(!p)return null;ROT16.decay(p,.01);P.x=p.cx+2.2;P.z=p.cz+.6;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1;P.yaw=Math.atan2(-(p.cx-P.x),-(p.cz-P.z));P.pitch=-.7;return{burned:p.burned16,look:[...ROT16.lookOf(p)].map(v=>+v.toFixed(2))}})()`);
   console.log('    body', JSON.stringify(body));
   await shot('8-the-burned-dead', 2500);
@@ -176,7 +183,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await live();
   /* 9. the player on fire: drop and roll */
   await G(`(P.x=${spot.x},P.z=${spot.z},P.y=${spot.y},P.hp=100,P.hurtT=0,FIRE16.catchFire(P,6),1)`);
-  const rollBy = await pick('^Drop and roll'); await page.waitForTimeout(2600);
+  const rollBy = await pick('^Drop and roll'); await adv(2.6); await page.waitForTimeout(300);
   const p9 = await J(`({burn:+(P.burn16||0).toFixed(1),hp:+P.hp.toFixed(0),rolled:FIRE16.ST.rolled})`);
   console.log('    roll', rollBy, JSON.stringify(p9));
   ok(p9.burn === 0 && p9.hp < 100 && p9.hp > 40, 'Y: "Drop and roll!" puts the flames out, with burns (' + JSON.stringify(p9) + ')');
@@ -190,6 +197,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const s10 = await st(); console.log('    final', JSON.stringify(s10));
   ok(s10.ms < .4, 'the fire step stays light (' + s10.ms.toFixed(3) + ' ms)');
   ok(!s10.err, 'no fire errors ' + (s10.err || ''));
+  ok(!died, 'the player did not die along the way (' + died + ')');
   ok(!errors.length, 'no page errors ' + errors.slice(0, 3).join(' | '));
   console.log(fails ? 'FAIL' : 'ALL PASS');
   clearTimeout(T); await browser.close(); server.close(); process.exit(fails ? 1 : 0);

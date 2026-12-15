@@ -24,6 +24,7 @@ process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'fire-hands'); fs.mkdirSync(OUT, { recursive: true });
 const TO = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 1500000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
+  page.on('pageerror', e => console.log('    pageerror', String(e && e.stack || e).split('\n').slice(0, 5).join(' / ').slice(0, 600)));
   const G = s => Promise.race([page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + e.message; } }, s), new Promise(r => setTimeout(() => r('EVAL TIMEOUT'), 120000))]);
   const J = async s => { const r = await G('JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };
   let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
@@ -31,7 +32,13 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const run = () => J(`running&&!inMenu&&!paused&&!CINE84.on&&!CINE69.scene`);
   for (let i = 0; i < 25; i++) { if (await run() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
   await clear();
-  const live = async () => { for (let k = 0; k < 6; k++) { if (await J(`running&&!inMenu&&!paused&&!(typeof CINE84!=='undefined'&&CINE84.on)&&!(typeof CINE69!=='undefined'&&CINE69.scene)`) === true) return true; await clear(); await page.evaluate(() => window.__padPress(1, 150)).catch(() => {}); await page.waitForTimeout(400); await page.evaluate(() => window.__padPress(8, 150)).catch(() => {}); await page.waitForTimeout(700); } console.log('    (the world would not run)'); return false; };
+  let died = 0;
+  /* game time without waiting on headless frames: the world's own tick, called directly in 50 ms steps */
+  const adv = (sec) => G(`(()=>{if(!running||paused||inMenu)return 0;let n=0;for(let t=0;t<${sec};t+=.05){tick(.05);n++}return n})()`);
+  const live = async () => { for (let k = 0; k < 6; k++) {
+    if (await page.evaluate(() => [...document.querySelectorAll('button')].some(b => b.getClientRects().length && /^Return to checkpoint/.test(b.textContent.trim()))).catch(() => false)) { died++; console.log('    (the player died: returning to the checkpoint)', JSON.stringify(await J(`({hp:P.hp,core:typeof FIRE16!=='undefined'&&FIRE16.PB.core,cause:P.deathCause||null})`))); await page.evaluate(async () => { if (!(await window.__padChoose('^Return to checkpoint'))) [...document.querySelectorAll('button')].find(b => /^Return to checkpoint/.test(b.textContent.trim())).click(); }).catch(() => {}); await page.waitForTimeout(3000); } if (await J(`running&&!inMenu&&!paused&&!(typeof CINE84!=='undefined'&&CINE84.on)&&!(typeof CINE69!=='undefined'&&CINE69.scene)`) === true) return true; await clear(); await page.evaluate(() => window.__padPress(1, 150)).catch(() => {}); await page.waitForTimeout(400); await page.evaluate(() => window.__padPress(8, 150)).catch(() => {}); await page.waitForTimeout(700); } console.log('    (the world would not run)', JSON.stringify(await J(`({running,inMenu,paused,cine84:typeof CINE84!=='undefined'&&CINE84.on,cine69:typeof CINE69!=='undefined'&&!!CINE69.scene,scene69:typeof CINE69!=='undefined'&&CINE69.scene&&(CINE69.scene.id||CINE69.scene.title),act:ACT.cur&&ACT.cur.name,screen:(document.querySelector('#screen')||{}).textContent?.slice(0,140),btns:[...document.querySelectorAll('button')].filter(b=>b.getClientRects().length).map(b=>b.textContent.trim().slice(0,30)).slice(0,8),panel:[...document.querySelectorAll('.panel h2,.panel h3')].filter(b=>b.getClientRects().length).map(b=>b.textContent.slice(0,50))})`))); return false; };
+  const mkHouse = (d, side) => J(`(()=>{const a=P.yaw+(${side || 0});for(let r=${d};r<${d}+30;r+=2){const x0=Math.floor(P.x-Math.sin(a)*r),z0=Math.floor(P.z-Math.cos(a)*r),d0=BP_DEF.cabin;if(!d0)return null;const g=groundY(x0,z0);let flat=g>SEA+1;for(let u=-1;u<=d0.W&&flat;u++)for(let v=-1;v<=d0.D&&flat;v++){if(Math.abs(groundY(x0+u,z0+v)-g)>1||lotAt[(x0+u)+(z0+v)*SX])flat=false}if(!flat)continue;
+    const bp=makeBP('cabin',0,x0,z0,g+1);const lot=lotForBP(bp);bps.push(bp);bp.lot=lot.id;for(let u=0;u<d0.W;u++)for(let v=0;v<d0.D;v++)for(let y=g+1;y<g+12;y++){const b=world[IDX(x0+u,y,z0+v)];if(b&&b!==BID.campfire)setBlock(x0+u,y,z0+v,0,true)}for(const[x,y,z,b]of bp.list)if(b)setBlock(x,y,z,b,true);bp.done=bp.list.map(()=>1);try{completeLot(lot)}catch(e){lot.state='done'}return lot.id}return null})()`);
   const shot = async (name, wait) => { if (wait) await page.waitForTimeout(wait); await page.screenshot({ path: path.join(OUT, name + '.png') }); };
   const pick = async re => {
     await live();
@@ -46,7 +53,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     return d ? 'direct' : false;
   };
   const label = re => J(`(()=>{const a=actionsFor().find(a=>new RegExp(${JSON.stringify(re)}).test(a.n));return a?a.n:null})()`);
-  const waitAct = async (ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await J(`!ACT.cur`) === true) return true; await page.waitForTimeout(500); } return false; };
+  const waitAct = async (ms) => { for (let k = 0; k < ms / 1000; k++) { if (await J(`!ACT.cur`) === true) return true; await adv(1); } return await J(`!ACT.cur`) === true; };
   ok(await J(`typeof COOK16==='object'&&typeof THROW16==='object'&&typeof FIRE16==='object'`), 'cooking and the throw are loaded');
   await G(`(mode='survival',S.flames84=true,S.knock16=false,S.company16=true,S.fire16arson=false,S.mortal16=false,tod=.3,WX.r=0,1)`);
   const spot = await J(`(()=>{let best=null;for(let r=4;r<80&&!best;r+=3)for(let k=0;k<16&&!best;k++){const x=Math.floor(P.x+Math.cos(k/16*6.283)*r),z=Math.floor(P.z+Math.sin(k/16*6.283)*r),y=groundY(x,z);if(y<=SEA+2)continue;let flat=true;for(const[dx,dz]of[[3,0],[-3,0],[0,3],[0,-3],[6,0],[0,6],[-6,0],[0,-6]])if(Math.abs(groundY(x+dx,z+dz)-y)>1)flat=false;if(flat&&!lotAt[x+z*SX]&&sunFrac(x,y+1.5,z)>=1)best={x:x+.5,z:z+.5,y:y+1}}if(best){P.x=best.x;P.z=best.z;P.y=best.y;P.vx=P.vy=P.vz=0}P.pitch=-.25;return best})()`);
@@ -92,17 +99,18 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
   /* A6. a wildfire and a burning house */
   await live();
-  const wf = await J(`(()=>{FIRE16.lightOff(__cf.i);setBlock(__cf.x,__cf.y,__cf.z,0,true);dayCount=Math.floor((dayCount-1)/32)*32+12;WX.r=0;const a=P.yaw+Math.PI/2,x=P.x-Math.sin(a)*7,z=P.z-Math.cos(a)*7,i=WEB16.ci(x,z);WEB16.F.water[i]=0;const lit=FIRE16.ignite(i,1);FIRE16.WF.heat[i]=1;FIRE16.refresh();return{lit,i}})()`);
-  await page.waitForTimeout(2500);
+  const wf = await J(`(()=>{FIRE16.lightOff(__cf.i);setBlock(__cf.x,__cf.y,__cf.z,0,true);dayCount=Math.floor((dayCount-1)/32)*32+12;WX.r=0;const a=P.yaw+Math.PI/2,x=P.x-Math.sin(a)*7,z=P.z-Math.cos(a)*7,i=WEB16.ci(x,z);WEB16.F.water[i]=0;const GX=WEB16.GX;for(const o of[1,-1,GX,-GX,GX+1,GX-1,-GX+1,-GX-1])if(FIRE16.WF.done)FIRE16.WF.done[i+o]=1;const lit=FIRE16.ignite(i,1);FIRE16.WF.heat[i]=1;FIRE16.refresh();return{lit,i}})()`);
+  await adv(2.5);
   await G(`(()=>{const i=${wf.i};if(FIRE16.WF.heat[i]<.3)FIRE16.WF.heat[i]=1;FIRE16.refresh();COOK16.Q.raw_meat=[];giveItem('raw_meat',4);COOK16.pushFlags('raw_meat',0,4);return 1})()`);
   const l6 = await label('^Roast raw meat'); console.log('    wildfire label', l6, JSON.stringify(wf));
   ok(/at the wildfire/.test(l6 || ''), 'beside a wildfire, Y offers "' + l6 + '"');
   await shot('2-beside-the-wildfire', 800);
-  const p6 = await pick('^Roast raw meat'); await G(`(()=>{const i=${wf.i};FIRE16.WF.heat[i]=Math.max(FIRE16.WF.heat[i],.8);return 1})()`); await waitAct(25000);
+  const p6 = await pick('^Roast raw meat'); for (let k = 0; k < 25; k++) { await G(`(()=>{const i=${wf.i};FIRE16.WF.heat[i]=Math.max(FIRE16.WF.heat[i],.8);FIRE16.refresh();return 1})()`); if (await J(`!ACT.cur`) === true) break; await adv(1); }
   const c6 = await J(`({raw:inv.raw_meat|0,cooked:inv.cooked_meat|0,q:COOK16.Q.cooked_meat,st:COOK16.state()})`); console.log('    wild cooked', JSON.stringify(c6), p6);
   ok(c6.raw === 0 && c6.cooked >= 7, 'meat is roasted at the wildfire, faster (' + p6 + ', ' + c6.cooked + ' cooked)');
   /* the house: the same fire list, the cook offered at the edge of the heat */
-  const house = await J(`(()=>{for(const f of fires)endFire&&endFire(f);let lot=lots.find(l=>l.state==='done'&&Math.hypot(l.cx-P.x,l.cz-P.z)<150);if(!lot)return null;startFire(lot);FIRE16.refresh();const f=fires[fires.length-1],l=lotOf(f.lot),w=Math.max(l.W,l.D)/2,r=w+7-5;P.x=f.x+r;P.z=f.z;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1;P.yaw=Math.PI/2;giveItem('raw_meat',2);return{lot:lot.id,r}})()`);
+  const built = await mkHouse(14, 1.6); console.log('    built a cabin', built);
+  const house = await J(`(()=>{for(const f of fires.slice())endFire&&endFire(f);let lot=lots.find(l=>l.state==='done'&&l.id===${built})||lots.find(l=>l.state==='done');if(!lot)return null;startFire(lot);FIRE16.refresh();const f=fires[fires.length-1],l=lotOf(f.lot),w=Math.max(l.W,l.D)/2,r=w+7-5;P.x=f.x+r;P.z=f.z;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1;P.yaw=Math.PI/2;giveItem('raw_meat',2);return{lot:lot.id,r}})()`);
   if (house) { await page.waitForTimeout(1200); const lh = await label('^Roast raw meat'); console.log('    house label', lh, JSON.stringify(house)); ok(/at the burning house/.test(lh || ''), 'at the edge of a burning house, Y offers "' + lh + '"'); await shot('3-beside-the-burning-house', 600);
     await G(`(()=>{for(const f of fires.slice())endFire&&endFire(f);return 1})()`); }
   else console.log('    (no finished house in reach: the burning-house cook is not checked here; FIRE16 house fires are in fire.cjs)');
@@ -110,14 +118,14 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
   /* A7. a beast caught in the flames */
   const beast = await J(`(()=>{const types=Object.keys(FAUNA72).filter(t=>MOBS[t]&&FAUNA72[t].meat>1);const t=types.includes('goat72')?'goat72':types[0];if(!t)return null;const e=spawnMob(t,P.x+3,P.y,P.z);if(!ents.includes(e))ents.push(e);FIRE16.catchFire(e,30);window.__beast=e;return{t,hp:e.hp}})()`);
-  let bk = null; for (let k = 0; k < 20; k++) { await page.waitForTimeout(1000); bk = await J(`({c:!!__beast.carcass72,d:!!__beast.dead,hp:+(__beast.hp||0).toFixed(1),k:!!__beast.fire16kill})`); if (bk.c || bk.d) break; }
+  let bk = null; for (let k = 0; k < 20; k++) { await adv(1); bk = await J(`({c:!!__beast.carcass72,d:!!__beast.dead,hp:+(__beast.hp||0).toFixed(1),k:!!__beast.fire16kill})`); if (bk.c || bk.d) break; }
   console.log('    beast', JSON.stringify(beast), JSON.stringify(bk));
   ok(beast && bk && (bk.c || bk.d) && bk.k, 'a beast caught in the flames dies (' + JSON.stringify(bk) + ')');
   if (bk && bk.c) { const sk = await J(`(()=>{const b=inv.cooked_meat|0,r=inv.raw_meat|0;skin72(__beast);return{cooked:(inv.cooked_meat|0)-b,raw:(inv.raw_meat|0)-r}})()`); console.log('    butchered', JSON.stringify(sk)); ok(sk.cooked >= 1, 'butchered, part of it is already cooked on the bone (' + JSON.stringify(sk) + ')'); }
 
   /* B. the throw */
   await live(); await G(`(P.x=${spot.x},P.z=${spot.z},P.y=${spot.y},P.yaw=0,tod=.8,1)`); const cf2 = await mkFire(); console.log('    campfire 2', JSON.stringify(cf2));
-  const vic = await J(`(()=>{const story=new Set((typeof SAGA69!=='undefined'&&SAGA69.actors||[]).map(q=>q.original));const e=ents.filter(e=>e.type==='villager'&&!e.dead&&e.v&&!e.v.captive&&!story.has(e.v.name)&&(e.v.age??30)>=18&&e!==__wit).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(!e)return null;const c=__cf;/* the victim stands between the player and the fire, a step off it */const fx=c.x+.5,fz=c.z+.5,dx=fx-P.x,dz=fz-P.z,d=Math.hypot(dx,dz);e.x=P.x+dx/d*1.1+dz/d*.5;e.z=P.z+dz/d*1.1-dx/d*.5;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1;e.v.sleeping=false;e.v.inside=false;e.hidden=false;e.v.fire16go=null;P.yaw=Math.atan2(-(e.x-P.x),-(e.z-P.z));window.__vic=e;__wit.x=P.x+3;__wit.z=P.z-2;return{name:e.v.name}})()`);
+  const vic = await J(`(()=>{const story=new Set((typeof SAGA69!=='undefined'&&SAGA69.actors||[]).map(q=>q.original));const e=ents.filter(e=>e.type==='villager'&&!e.dead&&e.v&&!e.v.captive&&!story.has(e.v.name)&&(e.v.age??30)>=18&&e!==__wit).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(!e)return null;const c=__cf;/* the victim stands between the player and the fire, a step off it */const fx=c.x+.5,fz=c.z+.5,dx=fx-P.x,dz=fz-P.z,d=Math.hypot(dx,dz);e.x=P.x+dz/d*1.0;e.z=P.z-dx/d*1.0;P.stam=100;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1;e.v.sleeping=false;e.v.inside=false;e.hidden=false;e.v.fire16go=null;P.yaw=Math.atan2(-(e.x-P.x),-(e.z-P.z));window.__vic=e;__wit.x=P.x+3;__wit.z=P.z-2;return{name:e.v.name}})()`);
   console.log('    victim', JSON.stringify(vic));
   const before = await J(`({heat:CRIME_HEAT.pts.length,comp:JSON.stringify(COMP16.state?COMP16.state():{}).length})`);
   const lt = await label('into the fire$'); console.log('    label', lt);
@@ -126,7 +134,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const r0 = await G(`(window.__r0=Math.random,Math.random=()=>.9,1)`); /* no tearing free this time */
   const pt = await pick('into the fire$'); await G(`(Math.random=__r0,1)`);
   const phases = []; const seen = new Set(); const t0 = Date.now();
-  while (Date.now() - t0 < 7000) { const s = await J(`THROW16.state()`); if (!s.on && phases.length) break; if (s.ph && !seen.has(s.ph)) { seen.add(s.ph); phases.push(s.ph); await shot('4-throw-' + phases.length + '-' + s.ph); } await page.waitForTimeout(90); }
+  while (Date.now() - t0 < 90000) { const s = await J(`THROW16.state()`); if (!s.on && phases.length) break; if (s.ph && !seen.has(s.ph)) { seen.add(s.ph); phases.push(s.ph); await shot('4-throw-' + phases.length + '-' + s.ph); } await page.waitForTimeout(90); }
   await shot('4-throw-9-after', 600); await G(`(S.camera63='first',1)`);
   const after = await J(`({burn:+(__vic.burn16||0).toFixed(1),dose:+(__vic.burnDose16||0).toFixed(1),dead:!!__vic.dead,heat:CRIME_HEAT.pts.length,st:THROW16.state(),mem:JSON.stringify(__wit.v).includes('throw16')})`);
   console.log('    throw', pt, phases.join(' > '), JSON.stringify(after));
@@ -134,26 +142,26 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(after.burn > 0 || after.dose > 2 || after.dead, 'they land in the fire and burn (burn ' + after.burn + ' s, dose ' + after.dose + ')');
   ok(after.heat > before.heat, 'it is a crime (heat ' + before.heat + ' -> ' + after.heat + ')');
   ok(after.mem, 'the witness remembers it');
-  await page.waitForTimeout(3000);
+  await adv(3);
   const scr = await J(`({burn:+(__vic.burn16||0).toFixed(1),roll:__vic.roll16,go:__vic.v.fire16go&&__vic.v.fire16go.why,d:+Math.hypot(__vic.x-__cf.x-.5,__vic.z-__cf.z-.5).toFixed(1),dead:!!__vic.dead})`); console.log('    after 3 s', JSON.stringify(scr));
   ok(scr.dead || scr.d > 1 || scr.roll, 'they scramble out burning or roll (' + JSON.stringify(scr) + ')');
   await G(`(__vic.dead||(__vic.burn16=0),1)`);
 
   /* B3. the grapple's second press */
-  const g3 = await J(`(()=>{const e=__wit;const c=__cf,fx=c.x+.5,fz=c.z+.5;P.x=fx-2.2;P.z=fz;e.x=fx-1.1;e.z=fz+.2;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1;P.yaw=Math.atan2(-(e.x-P.x),-(e.z-P.z));CB.grap={e,type:'hold',t:1.5};const r0=Math.random;Math.random=()=>.9;try{cbGrapple()}finally{Math.random=r0}return THROW16.state()})()`);
+  const g3 = await J(`(()=>{const e=__wit;const c=__cf,fx=c.x+.5,fz=c.z+.5;P.x=fx-2.7;P.z=fz;P.stam=100;e.x=fx-1.9;e.z=fz+.2;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1;P.yaw=Math.atan2(-(e.x-P.x),-(e.z-P.z));CB.grap={e,type:'hold',t:1.5};const r0=Math.random;Math.random=()=>.9;try{cbGrapple()}finally{Math.random=r0}return THROW16.state()})()`);
   console.log('    grapple', JSON.stringify(g3));
   ok(g3.on, 'with someone held, the grapple\'s second press near a fire throws them in');
-  await page.waitForTimeout(5000); await G(`(__wit.dead||(__wit.burn16=0),1)`);
+  await adv(5); await G(`(__wit.dead||(__wit.burn16=0),1)`);
 
   /* B4. they tear free */
-  const vic2 = await J(`(()=>{const story=new Set((typeof SAGA69!=='undefined'&&SAGA69.actors||[]).map(q=>q.original));const e=ents.filter(e=>e.type==='villager'&&!e.dead&&e.v&&!e.v.captive&&!story.has(e.v.name)&&(e.v.age??30)>=18&&e!==__wit&&e!==__vic).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(!e)return null;const c=__cf,fx=c.x+.5,fz=c.z+.5;P.x=fx-2.2;P.z=fz;e.x=fx-1.1;e.z=fz;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1;e.v.sleeping=false;e.hidden=false;window.__v2=e;const r0=Math.random;Math.random=()=>.01;let s;try{s=THROW16.start(e)}finally{Math.random=r0}return{s,name:e.v.name,broke0:THROW16.ST.broke}})()`);
-  await page.waitForTimeout(1800); const b4 = await J(`({broke:THROW16.ST.broke,on:THROW16.T.on,burn:__v2.burn16||0})`); console.log('    resist', JSON.stringify(vic2), JSON.stringify(b4));
+  const vic2 = await J(`(()=>{const story=new Set((typeof SAGA69!=='undefined'&&SAGA69.actors||[]).map(q=>q.original));const e=ents.filter(e=>e.type==='villager'&&!e.dead&&e.v&&!e.v.captive&&!story.has(e.v.name)&&(e.v.age??30)>=18&&e!==__wit&&e!==__vic).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(!e)return null;const c=__cf,fx=c.x+.5,fz=c.z+.5;P.x=fx-2.7;P.z=fz;P.stam=100;e.x=fx-1.9;e.z=fz;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1;e.v.sleeping=false;e.hidden=false;window.__v2=e;const r0=Math.random;Math.random=()=>.01;let s;try{s=THROW16.start(e)}finally{Math.random=r0}return{s,name:e.v.name,broke0:THROW16.ST.broke}})()`);
+  await adv(1.8); const b4 = await J(`({broke:THROW16.ST.broke,on:THROW16.T.on,burn:__v2.burn16||0})`); console.log('    resist', JSON.stringify(vic2), JSON.stringify(b4));
   ok(vic2 && b4.broke > vic2.broke0 && !(b4.burn > 0), 'a strong victim can tear free before the heave (' + JSON.stringify(b4) + ')');
   await G(`(()=>{if(__v2.brawl)cbEndBrawl(__v2,'');return 1})()`);
 
   /* B5. a Pale One */
-  const pl = await J(`(()=>{const c=__cf,fx=c.x+.5,fz=c.z+.5;P.x=fx-2.2;P.z=fz;const e=spawnMob('husk',fx-1.1,groundY(Math.floor(fx-1.1),Math.floor(fz))+1,fz);if(!ents.includes(e))ents.push(e);e.hostile=false;e.prov=0;window.__pale=e;const r0=Math.random;Math.random=()=>.9;let s;try{s=THROW16.start(e)}finally{Math.random=r0}return{s,hp:e.hp,label:null}})()`);
-  let pb = null; for (let k = 0; k < 14; k++) { await page.waitForTimeout(700); pb = await J(`({ph:THROW16.T.ph,on:THROW16.T.on,burn:+(__pale.burn16||0).toFixed(1),hp:+(__pale.hp||0).toFixed(1),dead:!!__pale.dead})`); if (k === 3) await shot('5-the-pale-one-thrown', 0); if (pb.dead) break; }
+  const pl = await J(`(()=>{const c=__cf,fx=c.x+.5,fz=c.z+.5;P.x=fx-2.7;P.z=fz;P.stam=100;const e=spawnMob('husk',fx-1.9,groundY(Math.floor(fx-1.9),Math.floor(fz))+1,fz);if(!ents.includes(e))ents.push(e);e.hostile=false;e.prov=0;window.__pale=e;const r0=Math.random;Math.random=()=>.9;let s;try{s=THROW16.start(e)}finally{Math.random=r0}return{s,hp:e.hp,label:null}})()`);
+  let pb = null; for (let k = 0; k < 14; k++) { await adv(.7); await page.waitForTimeout(150); pb = await J(`({ph:THROW16.T.ph,on:THROW16.T.on,burn:+(__pale.burn16||0).toFixed(1),hp:+(__pale.hp||0).toFixed(1),dead:!!__pale.dead})`); if (k === 3) await shot('5-the-pale-one-thrown', 0); if (pb.dead) break; }
   console.log('    pale', JSON.stringify(pl), JSON.stringify(pb));
   ok(pl.s && (pb.burn > 0 || pb.dead || pb.hp < pl.hp), 'a Pale One thrown in burns (' + JSON.stringify(pb) + ')');
   await G(`(()=>{if(!__pale.dead){__pale.burn16=0;__pale.hp=0;killEnt(__pale)}THROW16.T.on=false;return 1})()`);
@@ -165,7 +173,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
   /* B7. an outlaw throws the player */
   const ot = await J(`(()=>{const story=new Set((typeof SAGA69!=='undefined'&&SAGA69.actors||[]).map(q=>q.original));const e=ents.find(e=>e.type==='villager'&&!e.dead&&e.v&&!story.has(e.v.name)&&e!==__vic&&e!==__wit);if(!e)return null;const c=__cf,fx=c.x+.5,fz=c.z+.5;P.x=fx-1.6;P.z=fz;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1;e.x=P.x-.8;e.z=fz;e.outlaw=true;window.__out=e;P.hp=100;P.burn16=0;CB.grap={e,type:'held',t:.1,mash:0,need:6};THROW16.npcThrow();return{n:THROW16.ST.thrownP,vx:+P.vx.toFixed(1),vy:+P.vy.toFixed(1)}})()`);
-  await page.waitForTimeout(1500); const ob = await J(`({burn:+(P.burn16||0).toFixed(1)})`); console.log('    outlaw', JSON.stringify(ot), JSON.stringify(ob));
+  await adv(1.5); const ob = await J(`({burn:+(P.burn16||0).toFixed(1)})`); console.log('    outlaw', JSON.stringify(ot), JSON.stringify(ob));
   ok(ot && ot.n >= 1 && (ot.vx > 0 || ot.vy > 0), 'an outlaw holding you near a fire throws you in (' + JSON.stringify(ot) + ', burning ' + ob.burn + ')');
   await G(`(__out.outlaw=false,P.burn16=0,P.hp=100,1)`);
 
@@ -174,6 +182,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(cost < .3, 'the fire lookups cost ' + cost.toFixed(3) + ' ms');
   const st = await J(`({c:COOK16.state(),t:THROW16.state()})`); console.log('    state', JSON.stringify(st));
   ok(!st.c.err && !st.t.err, 'no cooking or throw errors (' + (st.c.err || st.t.err || 'none') + ')');
+  ok(!died, 'the player did not die along the way (' + died + ')');
   const pe = errors.filter(e => !/favicon|404|net::/i.test(e)); ok(pe.length === 0, 'no page errors' + (pe.length ? ': ' + pe.slice(0, 3).join(' | ') : ''));
   console.log(fails ? 'FAIL' : 'ALL PASS'); clearTimeout(TO); await browser.close(); server && server.close && server.close(); process.exit(fails ? 1 : 0);
 }).catch(e => { console.log('ERR', e && e.stack || e); process.exit(1); });
