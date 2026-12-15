@@ -1,8 +1,10 @@
 /* Álvaro's Pale One lines: the five recordings decode, each encounter beat gets the right line, lines never
    overlap, and a real Pale One met at night on the controller makes him speak.
-   node tests/pale-voice.cjs   (First Light, virtual Xbox controller) */
+   node tests/pale-voice.cjs   (a new First Light game, virtual Xbox controller) */
 'use strict';
 process.env.START_ONLY = '1';
+/* Álvaro is only played in First Light itself; The Heir's Time (the harness default) hands over to his child at once. */
+if (!process.argv[2]) process.argv[2] = 'First Light';
 const assert = require('assert/strict');
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
   const fails = [], check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) fails.push(msg); };
