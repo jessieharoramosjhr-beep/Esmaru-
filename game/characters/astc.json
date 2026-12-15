@@ -1,0 +1,20 @@
+{
+"block": "6x6",
+"maps": {
+"characters/cheto/albedo": 2,
+"characters/cheto/normal": 2,
+"characters/cheto/roughness": 1,
+"characters/don-alvaro/albedo": 2,
+"characters/don-alvaro/hair-albedo": 2,
+"characters/don-alvaro/hair-normal": 2,
+"characters/don-alvaro/hair-roughness": 1,
+"characters/don-alvaro/normal": 2,
+"characters/don-alvaro/roughness": 2,
+"characters/lolo/albedo": 2,
+"characters/lolo/normal": 2,
+"characters/lolo/roughness": 1,
+"characters/mantecas/albedo": 2,
+"characters/sofia/normal": 2
+},
+"v": 1
+}

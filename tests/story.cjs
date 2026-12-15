@@ -1,0 +1,60 @@
+/* The one Story (055zz) played on the virtual Xbox controller: start The Story, unload the canoe with Y (055zo panel),
+   a shipmate asks what we came for, answer with the pad. CHOICE=dark (default) | light | open.
+   Screenshots: qa/story/. Run: node tests/story.cjs */
+process.env.START_ONLY = '1'; process.argv[2] = 'First Light';
+const CHOICE = process.env.CHOICE || 'dark';
+const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'story'); fs.mkdirSync(OUT, { recursive: true });
+const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 640000);
+require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
+  const G = s => Promise.race([page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + e.message; } }, s), new Promise(r => setTimeout(() => r('EVAL TIMEOUT'), 25000))]);
+  const J = async s => { const r = await G('JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };
+  let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
+  const shot = n => page.screenshot({ path: path.join(OUT, n + '.png'), timeout: 120000 }).catch(e => console.log('   (screenshot skipped: ' + e.message.split('\n')[0] + ')'));
+  const choose = (re, scope) => page.evaluate(([re, scope]) => window.__padChoose(re, scope), [re, scope || null]).catch(() => false);
+  const clear = async () => { for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Return to the island|Resume|Close|Go on|Continue|Carry on|Later|OK|Skip opening|Skip)/i.test(b.textContent.trim())); if (!b) return false; if (!(await window.__padChoose('^' + b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))) b.click(); return true; }).catch(() => false); if (!open) return; await page.waitForTimeout(900); } };
+  const free = () => J(`running&&!inMenu&&!paused&&!CINE84.on&&!CINE69.scene`);
+  for (let i = 0; i < 25; i++) { if (await free() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
+  await clear();
+  let s = await J(`{story:typeof STORY1,slot:(metaAll()[curSlot]||{}).name,route:city112().route().current,shore:HH.shore18.state().on,unloaded:HH.shore18.state().unloaded,boat:!!HH.canoe18.state().boat}`);
+  ok(s.story === 'object' && /The Story/.test(s.slot) && s.route === 'firstLight', 'The Story started as a guest ' + JSON.stringify(s));
+  ok(s.shore && !s.unloaded && s.boat, 'landed at the canoe with the cargo aboard');
+  /* walk to the canoe and press Y */
+  await G(`(()=>{const b=HH.canoe18.state().boat,p=HH.canoe18.safeBank(9);if(!p)return 0;Object.assign(P,{x:p.x,y:p.y,z:p.z,vx:0,vy:0,vz:0});P.yaw=Math.atan2(-(b.x-p.x),-(b.z-p.z));P.pitch=-.2;return 1})()`);
+  await page.waitForTimeout(1200);
+  await page.evaluate(() => window.__padPress(3, 150)); await page.waitForTimeout(1500);
+  const panelText = await J(`(document.getElementById('screen')||{}).innerText||''`);
+  ok(/Unload the canoe supplies/.test(panelText), 'Y beside the canoe offers "Unload the canoe supplies"');
+  await shot('1-canoe-panel');
+  ok(await choose('^Unload the canoe supplies'), 'chose it with the pad');
+  for (let i = 0; i < 12; i++) { await page.waitForTimeout(1000); if (await J('HH.shore18.state().unloaded') === true) break; }
+  s = await J(`{unloaded:HH.shore18.state().unloaded,bread:town.stock.bread,log:town.stock.log}`);
+  ok(s.unloaded && s.bread > 0, 'the cargo is in the shared store ' + JSON.stringify(s));
+  /* the question */
+  let asked = false;
+  for (let i = 0; i < 30 && !asked; i++) {
+    await page.waitForTimeout(1000); asked = await J(`!!(CINE69.scene&&String(CINE69.scene.id||'').startsWith('story1'))||/what we came for/i.test((document.getElementById('screen')||{}).innerText||'')`) === true;
+    if (i === 12 && !asked) { console.log('   walking over to the crew'); await G(`(()=>{const e=campaignPerson70('Fray Tomás')||campaignPerson70('Gil');P.x=e.x+1.5;P.z=e.z;P.y=e.y;P.yaw=Math.atan2(-(e.x-P.x),-(e.z-P.z));return 1})()`); }
+  }
+  ok(asked, 'a shipmate asks what we came for');
+  await page.waitForTimeout(1500); await shot('2-what-we-came-for');
+  const pick = { dark: '^We take what the charter', light: '^We ask the households', open: '^Not yet' }[CHOICE];
+  ok(await choose(pick), 'answered "' + pick.slice(1) + '…" with the pad');
+  await page.waitForTimeout(2500);
+  if (CHOICE === 'dark') {
+    for (let i = 0; i < 30; i++) { if (await J(`city112().route().current`) === 'darkPath' && await free() === true) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(2000); if (i === 2) await shot('3-crossing'); }
+    s = await J(`{route:city112().route().current,cause:city112().route().committed&&city112().route().committed.cause,dark:dark108On(),fork:STORY1.fork}`);
+    ok(s.route === 'darkPath' && s.dark && s.fork === 'dark', 'the Dark Path is taken ' + JSON.stringify(s));
+  } else {
+    s = await J(`{route:city112().route().current,unlocked:city112().route().unlocked,fork:STORY1.fork}`);
+    ok(s.route === 'firstLight' && !s.unlocked && s.fork === CHOICE, 'still a guest; the road stays shut ' + JSON.stringify(s));
+  }
+  await clear(); await page.waitForTimeout(1500); await shot('4-after');
+  ok(await J(`(()=>{const d=extSave();return !!(d.story1&&d.story1.asked&&d.story1.fork==='${CHOICE}')})()`), 'the answer is saved');
+  /* the title: one Story */
+  s = await J(`(()=>{titleScreen();const v=id=>{const b=document.getElementById(id);return !!b&&b.getClientRects().length>0};return {story:v('newCampaign70')&&document.getElementById('newCampaign70').innerText.replace(/\\s+/g,' '),dark:v('newDarkPath112')}})()`);
+  ok(/The Story/.test(s.story) && !s.dark, 'the title offers one Story ' + JSON.stringify(s));
+  await shot('5-title');
+  ok(!errors.length, 'no page errors ' + errors.slice(0, 3).join(' | '));
+  console.log(fails ? 'FAIL' : 'ALL PASS');
+  clearTimeout(T); await browser.close(); server.close(); process.exit(fails ? 1 : 0);
+}).catch(e => { console.log('ERR', e.message); process.exit(1); });

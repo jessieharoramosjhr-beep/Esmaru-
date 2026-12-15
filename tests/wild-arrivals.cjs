@@ -6,7 +6,9 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..', 'game');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg', '.css': 'text/css' };
-const MODE = process.argv[2] || 'The Heir’s Time';
+const MODE0 = process.argv[2] || 'The Heir’s Time';
+/* First Light and the Dark Path are one Story on the title now (055zz): "First Light" picks The Story; "The Dark Path" starts that route directly */
+const DARK = /^(The )?Dark Path$/i.test(MODE0), MODE = /^First Light$/i.test(MODE0) || DARK ? 'The Story' : MODE0;
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
   const f = path.join(ROOT, path.normalize(p)); if (!f.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
@@ -35,8 +37,9 @@ module.exports = (async () => {
   const pick = m => [...document.querySelectorAll('#screen button')].find(b => b.textContent.replace(/\s+/g, ' ').includes(m));
   for (let i = 0; i < 60; i++) { if (await page.evaluate(`!!(${pick})(${JSON.stringify(MODE)})`)) break; await page.waitForTimeout(250); }
   const escape = m => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  if (process.env.PAD !== '0') await require('./xbox-pad.cjs').choose(page, escape(MODE), '#screen');
-  else await page.evaluate(`setTimeout(() => (${pick})(${JSON.stringify(MODE)}).click(), 50)`);
+  if (DARK) await page.evaluate(() => window.__fix111.ev("startCampaign70('darkPath')"));
+  else if (process.env.PAD !== '0') await require('./xbox-pad.cjs').choose(page, escape(MODE), '#screen');
+  else if (!DARK) await page.evaluate(`setTimeout(() => (${pick})(${JSON.stringify(MODE)}).click(), 50)`);
   for (let i = 0; i < 12; i++) { await page.waitForTimeout(800); const c = await page.evaluate(async () => { const b = document.querySelector('#hr3start #hr3opts button, #cu3go'); if (!b) return false; const t = (b.getAttribute('aria-label') || b.textContent).replace(/\s+/g, ' ').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t)) b.click(); return true; }).catch(() => true); if (!c && i > 2) break; }
   await page.waitForTimeout(15000);
   /* story panels pause the world: press on through them */

@@ -522,7 +522,8 @@
  }
  function contact(actor){return HH.contact18?HH.contact18.meet(actor):contactUnderstood(actor);}
  const oldStart=startCampaign70;startCampaign70=function(){pending=true;const r=oldStart.apply(this,arguments);if(r===false)pending=false;return r;};
- const oldReady=finishStart;finishStart=function(loaded){const freshStart=pending&&!loaded;pending=false;const r=oldReady.apply(this,arguments);if(freshStart&&campaignOn70())begin();if(loaded&&active()){VX84.lfDone=true;CITY112.intro=null;OPEN105.hold=false;uncover105();}return r;};
+ /* 15 Dec 2026: a new story on the title's small island resizes it and reloads the page (009 hhResize); that start comes back through startGame with campaignIntent70 set, never through startCampaign70, so it landed without the canoe or its cargo */
+ const oldReady=finishStart;finishStart=function(loaded){const freshStart=(pending||campaignIntent70&&!(typeof HR3!=='undefined'&&HR3.start))&&!loaded;pending=false;const r=oldReady.apply(this,arguments);if(freshStart&&campaignOn70())begin();if(loaded&&active()){VX84.lfDone=true;CITY112.intro=null;OPEN105.hold=false;uncover105();}return r;};
  const oldNotebook=openCampaign70;openCampaign70=function(){if(early()){OPEN105.hold=false;uncover105();return CINE84.on?true:board();}return oldNotebook.apply(this,arguments);};
  const oldHold=open105HoldNotebook;open105HoldNotebook=function(){if(early()){OPEN105.hold=false;uncover105();return true;}return oldHold.apply(this,arguments);};
  const oldLandfall=cine84Landfall;cine84Landfall=function(){return active()?film():oldLandfall.apply(this,arguments);};
