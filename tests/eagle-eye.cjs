@@ -11,7 +11,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
   const press = async () => { await page.evaluate(() => window.__padPress(15, 120)); await page.waitForTimeout(900); };   /* a tap of D-pad Right */
   /* the tap waits 340 ms for a second tap (double tap = clean view), and SwiftShader draws a few frames a second: wait for the result */
-  const until = async (expr, ms = 12000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await J(expr) === true) return true; await page.waitForTimeout(400); } return false; };
+  const until = async (expr, ms = 25000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await J(expr) === true) return true; await page.waitForTimeout(400); } return false; };
   const clear = async () => { for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Return to the island|Resume|Close|Go on|Continue|Carry on|Later|OK|Skip opening|Skip)/i.test(b.textContent.trim())); if (!b) return false; if (!(await window.__padChoose('^' + b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))) b.click(); return true; }).catch(() => false); if (!open) return; await page.waitForTimeout(900); } };
   const run = () => J(`running&&!inMenu&&!paused&&!CINE84.on&&!CINE69.scene`);
   for (let i = 0; i < 25; i++) { if (await run() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
@@ -19,6 +19,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(await J(`typeof EAGLE1==='object'&&EAGLE1.S.lvl===0`), 'Eagle Eye starts at level I');
   /* a scene in front: a Pale One 12 m ahead, a deer 9 m ahead to the right, a Pale One behind */
   const place = `((f,s,type)=>{const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),x=P.x+fx*f+fz*-s,z=P.z+fz*f-fx*-s;const e=spawnMob(type,x,surfaceY(x,z),z);e.state='idle';e.stT=99;return e})`;
+  /* face inland: the landing starts at the shore, and a Pale One placed 'ahead' would stand in the sea */
+  console.log('   facing', JSON.stringify(await J(`(()=>{let best=P.yaw,bv=-1e9;for(let i=0;i<24;i++){const y=i/24*Math.PI*2,fx=-Math.sin(y),fz=-Math.cos(y);const v=Math.min(surfaceY(P.x+fx*9,P.z+fz*9),surfaceY(P.x+fx*12,P.z+fz*12),surfaceY(P.x-fx*10,P.z-fz*10));if(v>bv){bv=v;best=y}}P.yaw=best;return {yaw:+best.toFixed(2),ground:+bv.toFixed(2)}})()`)));
+  await page.waitForTimeout(1200);
   await G(`(P.pitch=-.05,CORE.f=100,window.__ee={pale:${place}(12,-1.5,'husk'),deer:${place}(9,2.5,'deer'),back:${place}(-10,0,'husk')},1)`);
   await page.waitForTimeout(600);
   /* diagnostics for the first tap: who called what, and what the pad handler saw */
@@ -34,9 +37,13 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(s.labels.some(t => / m$/.test(t)), 'marks carry a distance');
   ok(s.arrow >= 1, 'an edge arrow points at the Pale One behind');
   await page.waitForTimeout(400); await page.screenshot({ path: path.join(OUT, '1-level-I.png') });
+  console.log('   bottom of the screen', JSON.stringify(await page.evaluate(() => { const c = document.getElementById('canoe18hud'); const r = c && c.style.display !== 'none' ? c.getBoundingClientRect() : null; const out = [];
+    for (const el of document.querySelectorAll('body *')) { if (!el.id || el === c) continue; const q = el.getBoundingClientRect(); if (!q.width || q.top < innerHeight * .8 || getComputedStyle(el).visibility === 'hidden' || +getComputedStyle(el).opacity === 0) continue;
+      if (q.left < innerWidth * .65 && q.right > innerWidth * .35) out.push([el.id, Math.round(q.left), Math.round(q.top), Math.round(q.width), Math.round(q.height), (el.innerText || '').replace(/\s+/g, ' ').slice(0, 50)]); }
+    return { canoe: r && [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], out }; })));
   ok(await J(`EAGLE1.S.xp>0`), 'spotting earns experience (' + await J('EAGLE1.S.xp') + ')');
   /* too tired */
-  await G(`(CB.eagle=0,document.body.classList.remove('eagle'),CORE.f=5,1)`); await page.waitForTimeout(400); await press(); await until(`document.body.innerText.includes('Too tired to focus')`, 6000);
+  await G(`(CB.eagle=0,document.body.classList.remove('eagle'),CORE.f=5,1)`); await page.waitForTimeout(400); await press(); await until(`document.body.innerText.includes('Too tired to focus')`, 25000);
   s = await J(`{eagle:CB.eagle,toast:document.body.innerText.includes('Too tired to focus'),low:OL119.hud.box.f.classList.contains('low')}`);
   ok(s.eagle <= 0 && s.toast, 'with 5 focus it will not open, and says why ' + JSON.stringify(s));
   /* level II: plants */
