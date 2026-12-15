@@ -38,11 +38,11 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(s.arrow >= 1, 'an edge arrow points at the Pale One behind');
   await page.waitForTimeout(400); await page.screenshot({ path: path.join(OUT, '1-level-I.png') });
   const bottom = await page.evaluate(() => { const c = document.getElementById('canoe18hud'); const r = c && c.style.display !== 'none' ? c.getBoundingClientRect() : null; const out = [];
-    for (const el of document.querySelectorAll('body *')) { if (!el.id || el === c) continue; const q = el.getBoundingClientRect(); if (!q.width || q.top < innerHeight * .8 || getComputedStyle(el).visibility === 'hidden' || +getComputedStyle(el).opacity === 0) continue;
+    for (const el of document.querySelectorAll('body *')) { if (!el.id || el === c) continue; const q = el.getBoundingClientRect(); if (!q.width || q.top < innerHeight * .55 || getComputedStyle(el).visibility === 'hidden' || +getComputedStyle(el).opacity === 0) continue;
       if (q.left < innerWidth * .65 && q.right > innerWidth * .35) out.push([el.id, Math.round(q.left), Math.round(q.top), Math.round(q.width), Math.round(q.height), (el.innerText || '').replace(/\s+/g, ' ').slice(0, 50)]); }
     return { canoe: r && [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], out }; });
   console.log('   bottom of the screen', JSON.stringify(bottom));
-  { const c = bottom.canoe, q = bottom.out.find(o => o[0] === 'qg837'); ok(!c || !q || c[1] + c[3] <= q[2] + 1 || q[2] + q[4] <= c[1] + 1, 'the canoe tip does not cover the quest guide'); }
+  { const c = bottom.canoe, hit = c && bottom.out.filter(o => ['qg837', 'pr70', 'ctx'].includes(o[0]) && !(c[1] + c[3] <= o[2] + 1 || o[2] + o[4] <= c[1] + 1) && !(c[0] + c[2] <= o[1] || o[1] + o[3] <= c[0])); ok(!c || !hit.length, 'the canoe tip covers neither the quest guide nor the action prompt ' + JSON.stringify(hit || [])); }
   ok(await J(`EAGLE1.S.xp>0`), 'spotting earns experience (' + await J('EAGLE1.S.xp') + ')');
   /* too tired */
   await G(`(CB.eagle=0,document.body.classList.remove('eagle'),CORE.f=5,1)`); await page.waitForTimeout(400); await press(); await until(`document.body.innerText.includes('Too tired to focus')`, 25000);

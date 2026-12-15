@@ -51,4 +51,8 @@ const FALLEN_TIMBER=(()=>{
 })();
 /* 15 Dec 2026, playtest: beside the canoe its tip (hull and "Y Canoe") sat on the quest guide pill at the bottom centre and
    both were unreadable. While the guide shows, the tip stands just above it. */
-{const st=document.createElement('style');st.textContent='body:has(#qg837:not(.hidden)) #canoe18hud{bottom:calc(env(safe-area-inset-bottom,0px) + 82px)!important}';document.head.appendChild(st);}
+/* It stands above whatever else is stacked there (the quest guide, the action prompt such as "Bleed dragon's blood"),
+   measured a few times a second only while it shows. */
+setInterval(()=>{try{const h=document.getElementById('canoe18hud');if(!h||h.style.display==='none')return;let top=innerHeight;
+  for(const id of ['qg837','pr70','ctx']){const e=document.getElementById(id);if(!e)continue;const r=e.getBoundingClientRect();if(!r.width||!r.height||r.top<innerHeight*.55||r.right<innerWidth*.3||r.left>innerWidth*.7)continue;const cs=getComputedStyle(e);if(cs.visibility==='hidden'||+cs.opacity===0)continue;top=Math.min(top,r.top);}
+  const b=top<innerHeight?Math.round(innerHeight-top+8)+'px':'';if(h.style.getPropertyValue('bottom')!==b||h.style.getPropertyPriority('bottom')!==(b?'important':'')){if(b)h.style.setProperty('bottom',b,'important');else h.style.setProperty('bottom','max(12px, env(safe-area-inset-bottom))');}}catch(_){}},250);
