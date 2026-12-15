@@ -137,14 +137,16 @@ const FL16 = (() => {
         s.big ? 9 + R() * 6 : s.body ? 4 + R() * 2 : 3.4 + R() * 2, s.big ? s.D * .55 + .35 : s.D * .4 + .1, steam ? 5 : dark ? 6 : 2); } }
     /* tongues */
     const buoy = 2.3, turb = 1.7; let hsum = 0;
-    for (const s of map.values()) { s.hs = 0; s.hx = 0; s.hz = 0; }
+    /* a burning person moving through the air: their speed, smoothed, so the flames stream back in the relative wind */
+    for (const s of map.values()) { s.hs = 0; s.hx = 0; s.hz = 0; if (s.body && dt > 0) { const k = Math.min(1, dt * 6), mx = Math.max(-6, Math.min(6, s.dx / dt)), mz = Math.max(-6, Math.min(6, s.dz / dt)); s.vx16 = (s.vx16 || 0) + (mx - (s.vx16 || 0)) * k; s.vz16 = (s.vz16 || 0) + (mz - (s.vz16 || 0)) * k; } }
     for (let i = O.nt - 1; i >= 0; i--) { const o = i * TS, s = SL[TP[o + 12]]; if (!s) { rmT(i); continue; } TP[o + 6] += dt; const k = TP[o + 6] / TP[o + 7];
       if (k >= 1) { if (R() < (s.torch ? .25 : s.body ? .3 : .5) * (1 + rain) && !s.big) smoke(s, TP[o], TP[o + 1] + TP[o + 9], TP[o + 2], TP[o + 3] * .4, .6, TP[o + 5] * .4, 2.6 + R() * 2.4, s.D * .35 + .08, s.body ? 6 : 2); rmT(i); continue; }
       const temp = Math.max(0, 1 - Math.pow(k, 1.3)), bb = s.big ? 3.2 : buoy, tt = s.big ? 2.6 : turb, sd = TP[o + 11]; TP[o + 4] += bb * temp * dt;
       const nx = Math.sin(T * 3.1 + sd * 1.7) + Math.sin(T * 5.3 + sd * .7) * .5, nz = Math.cos(T * 2.7 + sd * 2.3) + Math.cos(T * 4.9 + sd) * .5, out = (1 - k) * 1.3;
-      TP[o + 3] += (nx * tt * k + (s.x - TP[o]) * 6 * s.pinch * (s.body ? .3 : 1) + O.wx * 2.2 + s.ax + s.bx * out) * dt; TP[o + 5] += (nz * tt * k + (s.z - TP[o + 2]) * 6 * s.pinch * (s.body ? .3 : 1) + O.wz * 2.2 + s.az + s.bz * out) * dt;
+      const mv = s.body ? Math.min(1, ((s.vx16 || 0) ** 2 + (s.vz16 || 0) ** 2) / 1.2) : 0, pz = s.body ? .3 * (1 - mv) : 1;
+      TP[o + 3] += (nx * tt * k + (s.x - TP[o]) * 6 * s.pinch * pz + O.wx * 2.2 + s.ax + s.bx * out - (s.vx16 || 0) * 2.4 * mv * (.3 + k)) * dt; TP[o + 5] += (nz * tt * k + (s.z - TP[o + 2]) * 6 * s.pinch * pz + O.wz * 2.2 + s.az + s.bz * out - (s.vz16 || 0) * 2.4 * mv * (.3 + k)) * dt;
       TP[o + 3] *= 1 - 1.8 * dt; TP[o + 5] *= 1 - 1.8 * dt; TP[o] += TP[o + 3] * dt; TP[o + 1] += TP[o + 4] * dt * .35; TP[o + 2] += TP[o + 5] * dt;
-      if (s.body) { const at = (1 - k) * (1 - k) * .85; TP[o] += s.dx * at; TP[o + 2] += s.dz * at; }
+      if (s.body) { const at = (1 - k) * (1 - k) * (.85 - .45 * mv); TP[o] += s.dx * at; TP[o + 2] += s.dz * at; }
       TP[o + 15] = TP[o + 10] * temp; TP[o + 13] = TP[o + 8] * (1 - .55 * k) * (.85 + .3 * s.pinch); TP[o + 14] = TP[o + 9] * (1 + 1.1 * k);
       const h = TP[o + 15] * TP[o + 14]; s.hs += h; s.hx += (TP[o] - s.x) * TP[o + 15]; s.hz += (TP[o + 2] - s.z) * TP[o + 15]; hsum += h; }
     for (const s of map.values()) { const n2 = Math.max(.001, s.Lr * (s.kind === 'big' ? 9 : s.big ? 4 : s.torch ? 2.2 : 4.5)); s.heat = s.heat * .8 + .2 * s.hs / n2; s.cx = s.hx / Math.max(.001, s.hs) * s.Lr; s.cz = s.hz / Math.max(.001, s.hs) * s.Lr; }

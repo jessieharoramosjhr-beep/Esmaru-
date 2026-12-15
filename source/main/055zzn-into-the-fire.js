@@ -35,7 +35,7 @@ const THROW16 = (() => {
       const d0 = Math.hypot(o.x - e.x, o.z - e.z); if (d0 > (o.k <= 2 ? 6 : o.r + 2)) continue;
       if (o.k >= 3) { const dx = (o.x - e.x) / (d0 || 1), dz = (o.z - e.z) / (d0 || 1); let s = 1.5, hit = false; for (; s <= 6; s += .5) { x = e.x + dx * s; z = e.z + dz * s; if (FIRE16.flamesAt(x, z) > .5) { hit = true; break; } } if (!hit) continue; }
       const d = Math.hypot(x - e.x, z - e.z); if (d < 1.2 || d > 6 || d >= best) continue;
-      best = d; L.x = x; L.z = z; L.k = o.k; L.y = o.k <= 2 && o.y ? o.y + (o.k === 2 ? 1.05 : .15) : (surfY(x, z) ?? e.y); }
+      best = d; L.x = x; L.z = z; L.k = o.k; L.y = o.k <= 2 && o.y ? o.y + .1 : (surfY(x, z) ?? e.y); }
     return L.k ? L : null;
   }
   function targetNear() { const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw); let best = null, bd = 2.4;
