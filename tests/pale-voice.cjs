@@ -54,6 +54,26 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     check(said[3][1] === true, 'a different line plays once he has finished');
     check(await G(`PALE_VOICE.history.filter(h => h.played).length >= 2`), 'recordings actually played (not subtitle only)');
 
+    /* 3b. injury from any source: a blow, a thorn's single point, a slow hunger drain (silent), a heavy blow */
+    console.log('state before injury', await clear());
+    const H = async (label, code, wait) => { await G(`PALE_VOICE.reset(); P.hp = 100; PALE_VOICE.hurt.hp = 100;`); await page.waitForTimeout(300);
+      await G(code); await page.waitForTimeout(wait || 1200);
+      const r = JSON.parse(await G(`JSON.stringify({ said: PALE_VOICE.history.map(h => [h.key, h.why, !!h.played, h.silent || '']), hp: P.hp | 0, refused: PALE_VOICE.refused || '' })`));
+      console.log('  ' + label, JSON.stringify(r)); return r; };
+    let r = await H('blow 8', `damagePlayer(8, 'test', P.x + 1, P.z)`);
+    check(r.said.length === 1 && r.said[0][0] === 'hurtLight' && r.said[0][2], 'a light blow: "¡Ah, mierda…!" plays');
+    r = await H('thorn 1', `P.hp -= 1`);
+    check(r.said.length === 1 && r.said[0][0] === 'hurtLight', 'the world hurting him a single point (thorn) speaks too');
+    r = await H('hunger drain', `(() => { let k = 0; const id = setInterval(() => { P.hp -= .05; if (++k > 40) clearInterval(id); }, 16); })()`, 1500);
+    check(r.said.length === 0, 'slow drains (hunger, cold) stay silent');
+    r = await H('blow 18', `damagePlayer(18, 'test', P.x + 1, P.z)`);
+    check(r.said.length === 1 && r.said[0][0] === 'hurtHard', 'a real wound: "¡Maldita sea! ¡Cómo duele…!"');
+    r = await H('blow 35', `damagePlayer(35, 'test', P.x + 1, P.z)`);
+    check(r.said.length === 1 && r.said[0][0] === 'hurtSevere', 'a bad wound: "¡Me cago en el diablo…!"');
+    r = await H('three quick hits', `(() => { damagePlayer(4, 'test'); setTimeout(() => damagePlayer(4, 'test'), 90); setTimeout(() => damagePlayer(4, 'test'), 180); })()`, 1400);
+    check(r.said.length === 1, 'a flurry of hits is one cry, not three');
+    await G(`P.hp = 100; PALE_VOICE.reset();`);
+
     /* 4. the game's own Pale One brain (hh31PaleFight, wrapped by the encounter) with a real Pale One in the dark:
        it performs, then he runs clear on the left stick. Day and light are passed as night/unlit; the story clock resets tod. */
     console.log('state before world', await clear());

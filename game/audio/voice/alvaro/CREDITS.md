@@ -10,3 +10,9 @@ Kept as performed: 44.1 kHz mono MP3, no processing. Played by source/main/055zj
 | adonde-vas.mp3 | Watches it retreat | ¿Adónde vas? | Where are you going? |
 | no-os-acerqueis.mp3 | Warns it (the sudden approach) | No os acerquéis. | Do not come closer. |
 | jesus-maria.mp3 | Escapes | Jesús, María… | Jesus, Mary… |
+| ah-mierda.mp3 | Injury: a sharp, light hurt | ¡Ah, mierda…! | Ah, shit…! |
+| maldita-sea.mp3 | Injury: a real wound (12+ health, or under half left) | ¡Maldita sea! ¡Cómo duele…! | Damn it! How it hurts…! |
+| me-cago-en-el-diablo.mp3 | Injury: a bad one (25+ health, or under a quarter left) | ¡Me cago en el diablo…! | I shit on the devil…! |
+
+Injury lines answer any loss of health of a point or more at once (blows, falls, the sea, thorns), not slow hunger or cold.
+The profanity is period-inspired, not verified for 1449 (as noted with the script).

@@ -118,7 +118,7 @@ The files are pieces of one big script, not standalone modules: a function defin
 | `055zh-pale-performance-data.js` | 2 | 619 baked frames from Jessie's IMG_2510/2511/2512: body, facial expression and separate finger tracks; generated offline with `tools/mocap/retarget.py` |
 | `055zi-pale-performance.js` | 153 | Pale performance sampling, gameplay state mapping, continuous face/hand targets, final pose hook and optional `?charlab&pale=watch` studio; `__paleCapture` in tests/studio |
 | `055zj-pale-encounters.js` | 54 | Hostile approach, pause/wave, backward steps facing the player, fast advance and direct-attack variation; path checks and reaction/combat interruptions; `PALE_ENCOUNTERS` |
-| `055zjv-pale-voice.js` | 50 | Álvaro's recorded lines on encounter beats (notice, grin, retreat, surge, escape); founder only, no overlap, per-line rest, Spanish subtitle with English; `PALE_VOICE` |
+| `055zjv-pale-voice.js` | 110 | Álvaro's recorded lines on encounter beats (notice, grin, retreat, surge, escape) and on injury from any source, graded light/hard/severe; founder only, no overlap, per-line rest, Spanish subtitle with English; `PALE_VOICE` |
 | `055zhb-face-take-data.js` | 3 | IMG_2523: baked 30 Hz face coefficients, neutral calibration, four face studio takes; no raw video/model |
 | `055zk-face-take.js` | 95 | Face retargeting to separate mouth/cheek/lip targets, per-eye gaze/blink, fine lip/jaw geometry, reference/heightened timing and mobile fallback; `PALE_FACE_CAPTURE` |
 | `055zsz-legs-view.js` | 30 | The player's legs and feet alone (thighs to toes) for first person: `opts.legsOnly1411` on `drawHumanMesh` |

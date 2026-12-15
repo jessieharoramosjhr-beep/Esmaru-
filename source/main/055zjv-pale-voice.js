@@ -1,4 +1,4 @@
-/* Álvaro's voice in Pale One encounters (Jessie's recordings, Dec 14). Each line answers a beat of the
+/* Álvaro's voice (Jessie's recordings, Dec 14): Pale One encounters and injury. In an encounter each line answers a beat of the
    performed encounter in 055zj: he hears movement, sees the grin, watches it back away, warns it when it
    surges, and gasps when he gets clear. Only the founder speaks in this voice; heirs and new people stay silent.
    Lines never overlap, each has its own rest, and the subtitle gives his Spanish with the English under it. */
@@ -10,6 +10,10 @@ const PALE_VOICE = (() => {
     retreat: { file: 'adonde-vas',      es: '¿Adónde vas?',      en: 'Where are you going?', gain: .9,  rest: 30 },
     warn:    { file: 'no-os-acerqueis', es: 'No os acerquéis.',  en: 'Do not come closer.', gain: .85, rest: 25 },
     escape:  { file: 'jesus-maria',     es: 'Jesús, María…',     en: 'Jesus, Mary…',        gain: 1.15, rest: 40 },
+    // Injury, any cause (a blow, a fall, the sea, a cactus): sharp pain, a real wound, a bad one.
+    hurtLight:  { file: 'ah-mierda',            es: '¡Ah, mierda…!',              en: 'Ah, shit…!',              gain: .9, rest: 9 },
+    hurtHard:   { file: 'maldita-sea',          es: '¡Maldita sea! ¡Cómo duele…!', en: 'Damn it! How it hurts…!', gain: .9, rest: 14 },
+    hurtSevere: { file: 'me-cago-en-el-diablo', es: '¡Me cago en el diablo…!',    en: 'I shit on the devil…!',   gain: .9, rest: 18 },
   };
   // Encounter beat -> line. The backstep after a wave is a retreat too, but "Dios santo" may still be
   // ringing; the shared gap below decides.
@@ -59,6 +63,27 @@ const PALE_VOICE = (() => {
   api.say = say; api.load = load;
   api.reset = () => { busyUntil = 0; for (const l of Object.values(LINES)) l.next = 0; api.history.length = 0; };
   setInterval(isFounder, 2000);
+  // Injury: watch health itself, so every source counts. A drop of a point or more in one frame is a hurt
+  // (hunger and cold drain by fractions per frame and never trigger); hits within .35 s are one injury,
+  // graded by how much it took and what is left. A killing blow stays silent; the death screen speaks.
+  const hurt = { hp: null, sum: 0, t: 0, open: false, quietUntil: 0 };
+  api.hurt = hurt;
+  api.grade = (took, left) => took >= 25 || left < 25 ? 'hurtSevere' : took >= 12 || left < 50 ? 'hurtHard' : 'hurtLight';
+  function hurtTick(dt) {
+    const hp = +P.hp || 0;
+    if (!running || P.dead || hurt.hp == null || hp > hurt.hp) { hurt.hp = hp; if (P.dead) hurt.open = false; return; }
+    const drop = hurt.hp - hp; hurt.hp = hp;
+    if (drop >= .9) { if (!hurt.open) { hurt.open = true; hurt.sum = 0; hurt.t = 0; } hurt.sum += drop; }
+    if (!hurt.open) return;
+    hurt.t += dt;
+    if (hurt.t < .35) return;
+    hurt.open = false;
+    if (P.dead || hp <= 0 || now() < hurt.quietUntil) return;
+    const key = api.grade(hurt.sum, hp);
+    // A worse wound may cut in over a lighter line's rest, never over words already being spoken.
+    if (say(key, 'hurt ' + Math.round(hurt.sum))) hurt.quietUntil = now() + 4;
+  }
+  HH.on('tick:filter', function (r, dt) { try { hurtTick(Math.min(.1, dt || 0)); } catch (_) {} return r; }, { id: 'alvaroHurtVoice', owner: 'lead', order: 99100 });
   PALE_ENCOUNTERS.on((beat, s, i) => { const key = FOR[beat]; if (key) say(key, beat); });
   // Decode early, once sound is allowed, so the first line is not lost to loading.
   { const init = audioInit; audioInit = function () { const r = init.apply(this, arguments); try { if (AC && isFounder()) load(); } catch (_) {} return r; }; }
