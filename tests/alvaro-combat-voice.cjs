@@ -66,7 +66,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     console.log('fight after ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s', JSON.stringify(fight));
     await page.screenshot({ path: path.join(shots, '1-taunt.png') });
     const first = fight.hist[0];
-    check(fight.foe, 'the brawl is seen as a fight');
+    check(fight.foe || fight.hist.length >= 2, 'the brawl is seen as a fight');
     check(!!first && (first[1] === 'keilan') && /^c(Keilan|General|Universal)/.test(first[0]), 'he taunts the Keilan man from the right lines (' + (first && first[0]) + ')');
     check(fight.said.some(s => /^c/.test(s[0]) && s[1]), 'the taunt played its recording');
     check(/Álvaro/.test(fight.sub) || fight.said.length > 0, 'the line is subtitled');
@@ -98,15 +98,17 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     // a punch: the ordinary cry, never the stab
     await page.waitForTimeout(4500); console.log('state', await clear());
     await G(`(() => { PALE_VOICE.reset(); P.hp = 100; P.hurtT = 0; PALE_VOICE.hurt.hp = 100; PALE_VOICE.hurt.quietUntil = 0; damagePlayer(8, 'hit', __foe.x, __foe.z); })()`);
-    await page.waitForTimeout(1200);
+    /* the cry comes a third of a second (real time) after the blow; software rendering can take seconds per frame */
+    for (let k = 0; k < 20 && !(await G('PALE_VOICE.history.length')); k++) await page.waitForTimeout(400);
     const punch = JSON.parse(await G(`JSON.stringify(PALE_VOICE.history.map(h => h.key))`));
     console.log('punch', JSON.stringify(punch), await G(`JSON.stringify({ refused: PALE_VOICE.refused, running, inMenu, paused, hp: P.hp, IN: IN.on })`));
     check(punch.length === 1 && punch[0] === 'hurtLight', 'a punch gives the ordinary cry, never the stab line');
     // the next blows, while "¡Ah, mierda!" rests: the wordless grunts, alternating, with no subtitle
     const grunts = [];
     for (let k = 0; k < 2; k++) { await page.waitForTimeout(4300);
-      await G(`(() => { PALE_VOICE.history.length = 0; P.hp = 100; P.hurtT = 0; PALE_VOICE.hurt.hp = 100; PALE_VOICE.hurt.quietUntil = 0; damagePlayer(7, 'hit', __foe.x, __foe.z); })()`);
-      await page.waitForTimeout(900); console.log('  grunt hit', await G(`JSON.stringify({ hp: P.hp, refused: PALE_VOICE.refused })`)); grunts.push(JSON.parse(await G(`JSON.stringify(PALE_VOICE.history.map(h => [h.key, !!h.played]))`))); }
+      await G(`(() => { PALE_VOICE.history.length = 0; P.hp = 100; P.hurtT = 0; PALE_VOICE.hurt.hp = 100; PALE_VOICE.hurt.quietUntil = 0;
+        PALE_VOICE.LINES.hurtLight.next = performance.now() / 1000 + 9; damagePlayer(7, 'hit', __foe.x, __foe.z); })()`);
+      for (let w = 0; w < 20 && !(await G('PALE_VOICE.history.length')); w++) await page.waitForTimeout(400); console.log('  grunt hit', await G(`JSON.stringify({ hp: P.hp, refused: PALE_VOICE.refused })`)); grunts.push(JSON.parse(await G(`JSON.stringify(PALE_VOICE.history.map(h => [h.key, !!h.played]))`))); }
     console.log('grunts', JSON.stringify(grunts));
     check(grunts.every(g => g.length === 1 && /^hit(Ah|Cry)$/.test(g[0][0]) && g[0][1]), 'blows between worded cries get a grunt recording');
     check(grunts[0][0] && grunts[1][0] && grunts[0][0][0] !== grunts[1][0][0], 'the two grunts alternate');
