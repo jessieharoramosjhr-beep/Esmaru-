@@ -70,7 +70,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(s.eagle <= 0 && s.prints >= 3 && s.trk === 1, 'after it closes the trail of prints and the tracked deer stay ' + JSON.stringify(s));
   await page.screenshot({ path: path.join(OUT, '3-level-III-trail.png') });
   const xp0 = await J('EAGLE1.S.xp');
-  await G(`(()=>{const e=__ee.deer,dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz);P.x+=dx/d*(d-4);P.z+=dz/d*(d-4);return 1})()`); await page.waitForTimeout(800);
+  await G(`(()=>{const e=__ee.deer,dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz);P.x+=dx/d*(d-4);P.z+=dz/d*(d-4);P.y=surfaceY(P.x,P.z);if(P.vy!=null)P.vy=0;return 1})()`); await until(`EAGLE1.S.xp>=${xp0 + 15}`, 20000);
   ok(await J('EAGLE1.S.xp') >= xp0 + 15, 'following the trail to the deer earns 15 (' + xp0 + ' -> ' + await J('EAGLE1.S.xp') + ')');
   /* the focus ring tells you */
   ok(/Eagle Eye III/.test(await J(`OL119.hud.box.f.getAttribute('aria-valuetext')`)), 'the third ring reads ' + await J(`OL119.hud.box.f.getAttribute('aria-valuetext')`));
