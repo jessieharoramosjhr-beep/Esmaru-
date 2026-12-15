@@ -31,9 +31,14 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const st = () => J(`FIRE16.state()`);
   /* Y opens the actions; the D-pad and A pick one. If the menu would not open, the same action is run directly (logged). */
   const pick = async re => {
+    const open = () => page.evaluate(r => [...document.querySelectorAll('button,[role=button],.btn')].some(b => b.getClientRects().length && new RegExp(r, 'i').test((b.getAttribute('aria-label') || b.textContent || '').replace(/\s+/g, ' ').trim())), re).catch(() => false);
+    const shut = async () => { for (let k = 0; k < 4 && await open(); k++) { await page.evaluate(() => window.__padPress(1, 150)).catch(() => {}); await page.waitForTimeout(500); } };
     await page.evaluate(() => window.__padPress(3, 150)).catch(() => {}); await page.waitForTimeout(900);
     const by = await page.evaluate(async r => !!(await window.__padChoose(r)), re).catch(() => false);
-    if (by) { await page.waitForTimeout(500); return 'pad'; }
+    await page.waitForTimeout(700);
+    /* a menu left open pauses the game: close it (B) whatever happened */
+    const left = await open(); await shut();
+    if (by && !left) return 'pad';
     await clear(); const d = await J(`(()=>{const a=actionsFor().find(a=>new RegExp(${JSON.stringify(re)}).test(a.n));if(a){a.fn();return a.n}return false})()`);
     return d ? 'direct' : false;
   };
