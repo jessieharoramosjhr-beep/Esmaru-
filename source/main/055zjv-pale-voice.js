@@ -1,4 +1,4 @@
-/* Álvaro's voice (Jessie's recordings, Dec 14): Pale One encounters and injury. In an encounter each line answers a beat of the
+/* Álvaro's voice (Jessie's recordings, Dec 14–15): Pale One encounters, injury, low health and exhaustion. In an encounter each line answers a beat of the
    performed encounter in 055zj: he hears movement, sees the grin, watches it back away, warns it when it
    surges, and gasps when he gets clear. Only the founder speaks in this voice; heirs and new people stay silent.
    Lines never overlap, each has its own rest, and the subtitle gives his Spanish with the English under it. */
@@ -14,6 +14,12 @@ const PALE_VOICE = (() => {
     hurtLight:  { file: 'ah-mierda',            es: '¡Ah, mierda…!',              en: 'Ah, shit…!',              gain: .9, rest: 9 },
     hurtHard:   { file: 'maldita-sea',          es: '¡Maldita sea! ¡Cómo duele…!', en: 'Damn it! How it hurts…!', gain: .9, rest: 14 },
     hurtSevere: { file: 'me-cago-en-el-diablo', es: '¡Me cago en el diablo…!',    en: 'I shit on the devil…!',   gain: .9, rest: 18 },
+    // Low health: weaker, shakier, afraid of dying. The blood line is whispered; it is lifted, not re-recorded.
+    lowBlood:   { file: 'cuanta-sangre',        es: 'Mierda… cuánta sangre…',     en: 'Shit… so much blood…',    gain: 1.6, rest: 40 },
+    lowDying:   { file: 'no-quiero-morir',      es: 'No… no quiero morir…',       en: 'No… I don’t want to die…', gain: 1.15, rest: 45 },
+    // Out of stamina: breathless, exhausted, frustrated.
+    stamOut:    { file: 'joder-un-momento',     es: 'Joder… un momento…',         en: 'Fuck… give me a moment…', gain: 1.1, rest: 30 },
+    stamGone:   { file: 'apenas-puedo-respirar', es: 'Apenas puedo respirar…',    en: 'I can barely breathe…',   gain: 1.05, rest: 40 },
   };
   // Encounter beat -> line. The backstep after a wave is a retreat too, but "Dios santo" may still be
   // ringing; the shared gap below decides.
@@ -84,7 +90,29 @@ const PALE_VOICE = (() => {
     // A worse wound may cut in over a lighter line's rest, never over words already being spoken.
     if (say(key, 'hurt ' + Math.round(hurt.sum))) hurt.quietUntil = now() + 4;
   }
-  HH.on('tick:filter', function (r, dt) { try { hurtTick(Math.min(.1, dt || 0)); } catch (_) {} return r; }, { id: 'alvaroHurtVoice', owner: 'lead', order: 99100 });
+  // Low health: under a quarter for a moment and not already crying out from the blow. Bleeding (P.wound11) or
+  // a fresh wound brings the blood line; under 12 health, or the second time, he is afraid of dying.
+  // Out of stamina: spent to nothing after having had something to spend; a second time soon after is worse.
+  const state = { lowT: 0, lowSaid: 0, stamFull: true, stamSaid: -1e9 };
+  api.state = state;
+  function bodyTick() {
+    const t = now(), hp = +P.hp || 0;
+    if (!running || P.dead || inMenu || paused) { state.lowT = 0; return; }
+    if (hp > 0 && hp < 25) {
+      if (!state.lowT) state.lowT = t;
+      if (t - state.lowT > 1.5) {
+        const bleeding = !!(P.wound11 && typeof P.wound11 === 'object'), key = hp < 12 || (state.lowSaid && !bleeding) ? 'lowDying' : 'lowBlood';
+        if (say(key, 'low ' + Math.round(hp))) { state.lowSaid++; state.lowT = t + 6; }
+      }
+    } else if (hp >= 40) { state.lowT = 0; state.lowSaid = 0; }
+    const st = +P.stam; if (!Number.isFinite(st)) return;
+    if (st >= 30) state.stamFull = true;
+    else if (st <= 3 && state.stamFull) {
+      const again = t - state.stamSaid < 120, key = again ? 'stamGone' : 'stamOut';
+      if (say(key, 'stamina') || say(again ? 'stamOut' : 'stamGone', 'stamina')) { state.stamFull = false; state.stamSaid = t; }
+    }
+  }
+  HH.on('tick:filter', function (r, dt) { try { hurtTick(Math.min(.1, dt || 0)); bodyTick(); } catch (_) {} return r; }, { id: 'alvaroHurtVoice', owner: 'lead', order: 99100 });
   PALE_ENCOUNTERS.on((beat, s, i) => { const key = FOR[beat]; if (key) say(key, beat); });
   // Decode early, once sound is allowed, so the first line is not lost to loading.
   { const init = audioInit; audioInit = function () { const r = init.apply(this, arguments); try { if (AC && isFounder()) load(); } catch (_) {} return r; }; }

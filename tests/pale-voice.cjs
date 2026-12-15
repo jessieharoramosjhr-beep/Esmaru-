@@ -18,7 +18,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const dec = await page.evaluate(async () => { const ev = window.__fix111.ev; ev('audioInit()'); await ev('PALE_VOICE.load()');
       return ev(`JSON.stringify({ err: PALE_VOICE.err || null, d: Object.fromEntries(Object.entries(PALE_VOICE.buffers).map(([k, b]) => [k, +b.duration.toFixed(2)])) })`); });
     console.log('decoded', dec); const D = JSON.parse(dec);
-    check(!D.err && Object.keys(D.d).length === 8 && Object.values(D.d).every(v => v > .8 && v < 4), 'all eight recordings decode (0.8–4 s each)');
+    check(!D.err && Object.keys(D.d).length === 12 && Object.values(D.d).every(v => v > .8 && v < 5), 'all twelve recordings decode (0.8–5 s each)');
 
     /* 2. the real encounter step, driven through both performed variants, says each beat's line */
     const beats = JSON.parse(await G(`(() => {
@@ -77,7 +77,15 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     check(r.said.length === 1 && r.said[0][0] === 'hurtSevere', 'a bad wound: "¡Me cago en el diablo…!"');
     r = await H('three quick hits', `(() => { damagePlayer(4, 'test'); setTimeout(() => damagePlayer(4, 'test'), 90); setTimeout(() => damagePlayer(4, 'test'), 180); })()`, 1400);
     check(r.said.length === 1, 'a flurry of hits is one cry, not three');
-    await G(`P.hp = 100; PALE_VOICE.reset();`);
+    r = await H('low health 20', `P.hp = 20; PALE_VOICE.hurt.hp = 20;`, 2800);
+    check(r.said.length === 1 && /^low(Blood|Dying)$/.test(r.said[0][0]) && r.said[0][2], 'low health: a weak, frightened line plays (' + (r.said[0] || [])[0] + ')');
+    r = await H('dying 8', `P.hp = 8; PALE_VOICE.hurt.hp = 8; PALE_VOICE.state.lowT = 0;`, 2800);
+    check(r.said.length === 1 && r.said[0][0] === 'lowDying', 'near death: "No… no quiero morir…"');
+    r = await H('stamina spent', `P.stam = 60; setTimeout(() => { P.stam = 0; }, 200);`, 1200);
+    check(r.said.length === 1 && r.said[0][0] === 'stamOut' && r.said[0][2], 'stamina spent: "Joder… un momento…"');
+    r = await H('stamina stays at 0', `P.stam = 0;`, 1200);
+    check(r.said.length === 0, 'sitting at zero stamina does not repeat');
+    await G(`P.hp = 100; P.stam = 100; PALE_VOICE.reset();`);
 
     /* 4. the game's own Pale One brain (hh31PaleFight, wrapped by the encounter) with a real Pale One in the dark:
        it performs, then he runs clear on the left stick. Day and light are passed as night/unlit; the story clock resets tod. */
