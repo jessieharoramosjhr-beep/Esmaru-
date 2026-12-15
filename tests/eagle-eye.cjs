@@ -10,6 +10,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const J = async s => { const r = await G('JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };
   let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
   const press = async () => { await page.evaluate(() => window.__padPress(15, 120)); await page.waitForTimeout(900); };   /* a tap of D-pad Right */
+  /* the tap waits 340 ms for a second tap (double tap = clean view), and SwiftShader draws a few frames a second: wait for the result */
+  const until = async (expr, ms = 12000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await J(expr) === true) return true; await page.waitForTimeout(400); } return false; };
   const clear = async () => { for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Return to the island|Resume|Close|Go on|Continue|Carry on|Later|OK|Skip opening|Skip)/i.test(b.textContent.trim())); if (!b) return false; if (!(await window.__padChoose('^' + b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))) b.click(); return true; }).catch(() => false); if (!open) return; await page.waitForTimeout(900); } };
   const run = () => J(`running&&!inMenu&&!paused&&!CINE84.on&&!CINE69.scene`);
   for (let i = 0; i < 25; i++) { if (await run() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
@@ -19,7 +21,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const place = `((f,s,type)=>{const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),x=P.x+fx*f+fz*-s,z=P.z+fz*f-fx*-s;const e=spawnMob(type,x,surfaceY(x,z),z);e.state='idle';e.stT=99;return e})`;
   await G(`(P.pitch=-.05,CORE.f=100,window.__ee={pale:${place}(12,-1.5,'husk'),deer:${place}(9,2.5,'deer'),back:${place}(-10,0,'husk')},1)`);
   await page.waitForTimeout(600);
-  await press();
+  await press(); await until(`CB.eagle>0`);
   let s = await J(`{eagle:+CB.eagle.toFixed(1),body:document.body.classList.contains('eagle'),f:Math.round(CORE.f),pale:document.querySelectorAll('#eagleMarks span.pale').length,beast:document.querySelectorAll('#eagleMarks span.beast').length,arrow:document.querySelectorAll('#eagleMarks u').length,labels:[...document.querySelectorAll('#eagleMarks b')].map(b=>b.textContent).slice(0,6),vig:getComputedStyle(document.getElementById('eagleVig')).opacity}`);
   console.log('   open', JSON.stringify(s));
   ok(s.eagle > 6 && s.eagle <= 8 && s.body, 'D-pad Right tap opens it for 8 s');
@@ -30,7 +32,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await page.waitForTimeout(400); await page.screenshot({ path: path.join(OUT, '1-level-I.png') });
   ok(await J(`EAGLE1.S.xp>0`), 'spotting earns experience (' + await J('EAGLE1.S.xp') + ')');
   /* too tired */
-  await G(`(CB.eagle=0,document.body.classList.remove('eagle'),CORE.f=5,1)`); await page.waitForTimeout(400); await press();
+  await G(`(CB.eagle=0,document.body.classList.remove('eagle'),CORE.f=5,1)`); await page.waitForTimeout(400); await press(); await until(`document.body.innerText.includes('Too tired to focus')`, 6000);
   s = await J(`{eagle:CB.eagle,toast:document.body.innerText.includes('Too tired to focus'),low:OL119.hud.box.f.classList.contains('low')}`);
   ok(s.eagle <= 0 && s.toast, 'with 5 focus it will not open, and says why ' + JSON.stringify(s));
   /* level II: plants */
@@ -38,7 +40,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(await J(`EAGLE1.S.lvl`) === 1, 'level II at 60 experience');
   const plant = await J(`(()=>{let b=null,bd=1e9;for(const f of F119.plan||[]){if(!GATHER119[f.kind])continue;try{if(gone119(f))continue}catch(_){}const d=Math.hypot(f.x-P.x,f.z-P.z);if(d<bd){bd=d;b=f}}if(!b)return null;if(bd>20){P.x=b.x+6;P.z=b.z;}P.yaw=Math.atan2(-(b.x-P.x),-(b.z-P.z));P.pitch=-.15;return {kind:b.kind,d:Math.round(Math.hypot(b.x-P.x,b.z-P.z))}})()`);
   console.log('   nearest gatherable plant', JSON.stringify(plant));
-  await page.waitForTimeout(800); await press();
+  await page.waitForTimeout(800); await press(); await until(`CB.eagle>0`);
   s = await J(`{eagle:+CB.eagle.toFixed(1),plants:document.querySelectorAll('#eagleMarks span.plant').length}`);
   ok(s.eagle > 8 && s.eagle <= 10, 'level II lasts 10 s (' + s.eagle + ')');
   ok(!plant || s.plants >= 1, 'gatherable plants glow green (' + s.plants + ')');
@@ -47,7 +49,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await G(`(CB.eagle=0,document.body.classList.remove('eagle'),CORE.f=100,EAGLE1.gainXp(160-EAGLE1.S.xp,'test'),1)`);
   ok(await J(`EAGLE1.S.lvl`) === 2, 'level III at 160 experience');
   await G(`(()=>{const e=__ee.deer;e.dead=false;const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);e.x=P.x+fx*16;e.z=P.z+fz*16;e.y=surfaceY(e.x,e.z);__ee.pale.dead=true;__ee.back.dead=true;P.pitch=-.12;return 1})()`);
-  await page.waitForTimeout(400); await press();
+  await page.waitForTimeout(400); await press(); await until(`CB.eagle>0&&EAGLE1.track===__ee.deer`);
   ok(await J(`EAGLE1.track===__ee.deer`), 'the deer nearest your aim is tracked');
   for (let i = 0; i < 10; i++) { await G(`(()=>{const e=__ee.deer,fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);e.x+=fz*1.1;e.z-=fx*1.1;e.y=surfaceY(e.x,e.z);return 1})()`); await page.waitForTimeout(550); }
   await G(`(CB.eagle=.05,1)`); await page.waitForTimeout(800);

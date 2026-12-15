@@ -440,8 +440,9 @@ setInterval(clean118Apply, 200);
 HH.on('padTick:gate', function () { try { if (!PAD.on || typeof padMode !== 'function' || padMode() !== 'walk') { CLEAN118.b15 = false; return true; }
   const gp = navigator.getGamepads ? navigator.getGamepads()[PAD.idx] : null; if (!gp) return true; const b = !!(gp.buttons[15] && (gp.buttons[15].pressed || gp.buttons[15].value > .5)), now = performance.now() / 1000, was = CLEAN118.b15; CLEAN118.b15 = b;
   if (PAD.prev) { PAD.prev = PAD.prev.slice(); PAD.prev[15] = b; } /* the game's own D-pad right handling never sees this button: done here */
-  if (b && !was) { CLEAN118.t0 = now; CLEAN118.held = false; }
-  if (b && !CLEAN118.held && now - CLEAN118.t0 > .4) { CLEAN118.held = true; clearTimeout(CLEAN118.eagleT); CLEAN118.tap = 0; try { whistle111(); } catch (_) {} }
+  if (b && !was) { CLEAN118.t0 = now; CLEAN118.held = false; CLEAN118.n = 0; } if (b) CLEAN118.n = (CLEAN118.n || 0) + 1;
+  /* a hold needs 0.4 s and three looks at the pad: one long frame (a hitch on a phone) left a tap reading as a hold, so it whistled */
+  if (b && !CLEAN118.held && now - CLEAN118.t0 > .4 && CLEAN118.n >= 3) { CLEAN118.held = true; clearTimeout(CLEAN118.eagleT); CLEAN118.tap = 0; try { whistle111(); } catch (_) {} }
   if (!b && was && !CLEAN118.held) { if (CLEAN118.tap && now - CLEAN118.tap < .34) { clearTimeout(CLEAN118.eagleT); CLEAN118.tap = 0; clean118Toggle('pad'); }
     else { CLEAN118.tap = now; clearTimeout(CLEAN118.eagleT); CLEAN118.eagleT = setTimeout(() => { CLEAN118.tap = 0; try { if (running && !inMenu) eagleEye(); } catch (_) {} }, 340); } } } catch (_) {} return true; }, { id: 'padTick@clean118', owner: 'claudeB', order: -119 });
 /* keyboard: U */
