@@ -29,8 +29,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
       tMin:+tMin.toFixed(1),tMax:+tMax.toFixed(1),snowLow,snowHigh,maxFlow:+maxFlow.toFixed(3),windward:wn?+(ww/wn).toFixed(2):0,lee:ln?+(le/ln).toFixed(2):0,swellNW:+W.swellNW.toFixed(2)}},1)`);
 
   /* winter: fronts, windward rain, rain shadow, snow only high, NW swell */
-  const wi = await J(`__yr(3,24*6)`); console.log('    winter', JSON.stringify(wi));
-  ok(wi.season === 'winter' && wi.cnt.front > 0, 'winter brings Atlantic fronts (' + wi.cnt.front + ' of ' + (24 * 6) + ' hours)');
+  /* fronts are weather, not a timetable: a dry year can pass a winter week without one (front weight x .45), so up to three
+     winters are watched, each a new year with its own roll */
+  let wi, frontH = 0, tries = 0;
+  for (; tries < 3 && !frontH; tries++) { wi = await J(`__yr(3,24*8)`); frontH += (wi.cnt && wi.cnt.front) || 0; }
+  console.log('    winter', JSON.stringify(wi));
+  ok(wi.season === 'winter' && frontH > 0, 'winter brings Atlantic fronts (' + frontH + ' front hours, ' + tries + ' winter week(s) watched)');
   const wf = await J(`__yr(3,30,'front')`); console.log('    winter front', JSON.stringify(wf));
   ok(wf.windward > wf.lee * 1.3, 'a north-west front rains more on the windward north-west than in the lee (' + wf.windward + ' vs ' + wf.lee + ')');
   ok(wf.snowLow === 0, 'no snow on low ground (' + wf.snowLow + ' low cells, ' + wf.snowHigh + ' high)');

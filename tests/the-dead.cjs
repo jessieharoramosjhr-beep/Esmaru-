@@ -34,7 +34,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
   /* decay by season and place: game days of summer on the coast, winter on the heights, calima in the dry south */
   await G(`(window.__rot=function(se,place,days,reg){const p=addProp('body',Math.floor(place.x),groundY(Math.floor(place.x),Math.floor(place.z))+1,Math.floor(place.z),0,{victim:'Test '+se+reg,dayDied:dayCount,found:false});dayCount=Math.floor((dayCount-1)/32)*32+se*8+2;if(reg)WEB16.setRegime(reg,true);const out=[];
-    for(let d=0;d<days;d++){for(let h=0;h<24;h++){tod=h/24;if(reg&&WEB16.W.reg!==reg)WEB16.setRegime(reg,true);if(reg==='calima')WEB16.W.calima=1;ROT16.decay(p,1)}out.push(ROT16.stageOf(p))}const r={stages:out,add:+p.add16.toFixed(1),dry:+(p.dry16||0).toFixed(2)};removeProp(p,false);return r},1)`);
+    for(let d=0;d<days;d++){for(let h=0;h<24;h++){tod=h/24;if(reg&&WEB16.W.reg!==reg)WEB16.setRegime(reg,true);if(reg==='calima')WEB16.W.calima=1;ROT16.decay(p,1);if(d===0&&h===5)out.push(ROT16.stageOf(p))/* a summer body bloats within its first day: look once in its first hours too */}out.push(ROT16.stageOf(p))}const r={stages:out,add:+p.add16.toFixed(1),dry:+(p.dry16||0).toFixed(2)};removeProp(p,false);return r},1)`);
   const su = await J(`__rot(1,${JSON.stringify(places.coast)},9,'trades')`); console.log('    summer coast', JSON.stringify(su));
   const wi = await J(`__rot(3,${JSON.stringify(places.peak)},9,'front')`); console.log('    winter peak', JSON.stringify(wi));
   const ca = await J(`__rot(1,${JSON.stringify(places.south)},9,'calima')`); console.log('    calima south', JSON.stringify(ca));
