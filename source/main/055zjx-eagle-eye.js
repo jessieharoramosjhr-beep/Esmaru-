@@ -37,8 +37,9 @@ body.eagle #eagleVig{opacity:1}
 #eagleMarks .hid i{border-style:dashed}
 #eagleMarks .trk{color:#ffe08a}#eagleMarks .trk i{width:15px;height:15px;margin:-8px 0 0 -8px;border-width:3px}
 #eagleMarks em{position:absolute;left:0;top:0;width:7px;height:4px;margin:-2px 0 0 -3px;border-radius:50%;background:#ffd25a;box-shadow:0 0 6px #ffb020;opacity:.85}
-#eagleMarks u{position:absolute;left:0;top:0;width:0;height:0;margin:-9px 0 0 -7px;border:9px solid transparent;border-bottom:16px solid #ff3b30;filter:drop-shadow(0 0 4px #ff3b30)}
-#eagleMarks u.trk{border-bottom-color:#ffd25a;filter:drop-shadow(0 0 4px #ffb020)}
+/* a notched arrowhead: the plain triangle was nearly equilateral, so at many angles another corner read as its tip */
+#eagleMarks u{position:absolute;left:0;top:0;width:18px;height:24px;margin:-12px 0 0 -9px;background:#ff3b30;clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%)}
+#eagleMarks u.trk{background:#ffd25a}
 @media (prefers-reduced-motion:reduce){#eagleVig{transition:none}}`;
   document.head.appendChild(st);
   const vig = document.createElement('div'); vig.id = 'eagleVig'; document.body.appendChild(vig);
