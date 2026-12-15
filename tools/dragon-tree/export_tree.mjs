@@ -59,7 +59,7 @@ function barkCol(v) {
   const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2], ny = nor[v * 3 + 1], h = cl(y / H), ang = Math.atan2(z, x), r = Math.hypot(x, z);
   // fibres run along the trunk: fine in angle, long in height (they twist a little as they rise)
   const fib = vnoise(ang * 9 + y * .18, y * .35, r * .4), fine = vnoise(ang * 26 + y * .5, y * 1.4, 3.1);
-  let c = mix([.70, .67, .60], [.58, .55, .49], vnoise(x * .4, y * .25, z * .4));          // pale silver-grey
+  let c = mix([.78, .75, .68], [.66, .63, .57], vnoise(x * .4, y * .25, z * .4));          // pale silver-grey
   c = mix(c, [.30, .27, .23], cl((.42 - fib) * 3.2) * .85);                                  // the dark grooves
   c = mix(c, mul(c, .82), cl((.5 - fine) * 2) * .5);
   c = mix(c, [.47, .40, .32], cl((.16 - h) / .16) * .55);                                    // the roots: earth and moss
@@ -71,11 +71,11 @@ function barkCol(v) {
 }
 function leafCol(v) {
   const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2], ny = nor[v * 3 + 1], below = cl((top[cell(x, z)] - y) / DEPTH);
-  let c = mix([.30, .45, .36], [.38, .52, .40], vnoise(x * .9, y * .9, z * .9));             // blue-green blades
-  c = mix(c, [.56, .63, .34], cl(ny) * cl(1 - below * 1.6) * .75);                           // sunlit yellow-green tops
-  if (vnoise(x * 2.6, y * 2.6, z * 2.6) > .72) c = mix(c, [.62, .66, .36], .4);              // young tufts
-  c = mix(c, [.20, .30, .25], cl(-ny) * .55);                                                 // undersides
-  c = mix(c, [.50, .40, .26], cl((below - .55) / .35) * .8);                                  // the dry brown skirt beneath
+  let c = mix([.40, .58, .42], [.50, .66, .46], vnoise(x * .9, y * .9, z * .9));             // blue-green blades
+  c = mix(c, [.70, .78, .42], cl(ny) * cl(1 - below * 1.6) * .75);                           // sunlit yellow-green tops
+  if (vnoise(x * 2.6, y * 2.6, z * 2.6) > .72) c = mix(c, [.76, .80, .44], .4);              // young tufts
+  c = mix(c, [.30, .42, .32], cl(-ny) * .5);                                                  // undersides
+  c = mix(c, [.58, .47, .31], cl((below - .55) / .35) * .8);                                  // the dry brown skirt beneath
   return c;
 }
 /* --- write: each level indexed (16-bit), positions as int16 in a box, normals as int8, colours as bytes --- */
@@ -92,8 +92,11 @@ for (const [name, L] of [['near', near], ['far', far]]) {
   meta.levels[name] = { verts: vs.length, tris: I.length / 3, min: b0, max: b1, pos: add(name + 'P', P), nor: add(name + 'N', N), col: add(name + 'C', C), idx: add(name + 'I', Uint16Array.from(I)) };
   console.log(name, vs.length, 'vertices,', I.length / 3, 'triangles');
 }
-/* rosette tips (offerings hang from them): crown points spread over the umbrella, a little below its top */
-const tips = [], seen = new Set(); for (const v of near.crown) { const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2], k = Math.floor(x / 1.6) + ',' + Math.floor(z / 1.6); if (seen.has(k) || y < top[cell(x, z)] - DEPTH * .8) continue; seen.add(k); tips.push([+x.toFixed(2), +(y - .6).toFixed(2), +z.toFixed(2)]); }
+/* rosette tips (offerings hang from them, 013 stripsDraw831): under the umbrella where the limbs meet the rosettes, so the
+   red cloths hang below the crown as the simplified crown is drawn (from the top shell they poked out above it) */
+const under = new Map(); for (const v of near.crown) { const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2], r = Math.hypot(x, z); if (r < 2.2) continue;
+  const k = Math.floor(x / 1.5) + ',' + Math.floor(z / 1.5), u = under.get(k); if (!u || y < u[1]) under.set(k, [x, y, z]); }
+const tips = [...under.values()].map(([x, y, z]) => [+x.toFixed(2), +(y + .2).toFixed(2), +z.toFixed(2)]);
 meta.tips = tips; meta.bytes = off;
 fs.writeFileSync(OUT + '.bin', Buffer.concat(parts)); fs.writeFileSync(OUT + '.json', JSON.stringify(meta));
 console.log('tips', tips.length, '; wrote', OUT + '.bin', (off / 1024).toFixed(0), 'KB');

@@ -14,24 +14,28 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   for (let i = 0; i < 25; i++) { if (await run() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
   await clear();
   ok(await until(`!!(window.DRAGON_TREE&&(DRAGON_TREE.ready||DRAGON_TREE.error))`), 'the scan has loaded');
-  const st = await J(`{ready:DRAGON_TREE.ready,error:DRAGON_TREE.error,near:DRAGON_TREE.near,far:DRAGON_TREE.far,ibuf:!!IB82.M.dragold82.ibuf,n:IB82.M.dragold82.n,farN:IB82.M.dragold82L.n,farI:!!IB82.M.dragold82L.ibuf,tips:(LOOK831.tips||[]).length,tree:(()=>{const t=treeCanopies.find(t=>t.sacred81);return t&&{x:+t.x.toFixed(1),z:+t.z.toFixed(1),y:+t.y.toFixed(1),sp:t.sp,cut:!!ISL81.cut}})()}`);
+  const st = await J(`{tipY:(LOOK831.tips||[]).reduce((m,t)=>Math.max(m,t[1]),0),ready:DRAGON_TREE.ready,error:DRAGON_TREE.error,near:DRAGON_TREE.near,far:DRAGON_TREE.far,ibuf:!!IB82.M.dragold82.ibuf,n:IB82.M.dragold82.n,farN:IB82.M.dragold82L.n,farI:!!IB82.M.dragold82L.ibuf,tips:(LOOK831.tips||[]).length,tree:(()=>{const t=treeCanopies.find(t=>t.sacred81);return t&&{x:+t.x.toFixed(1),z:+t.z.toFixed(1),y:+t.y.toFixed(1),sp:t.sp,cut:!!ISL81.cut}})()}`);
   console.log('   ', JSON.stringify(st));
   ok(st.ready && !st.error, 'ready, no load error');
   ok(st.ibuf && st.n === st.near * 3 && st.near > 30000, 'near tree drawn indexed (' + st.near + ' triangles)');
   ok(!st.farI && st.farN === st.far * 3 && st.far > 1000, 'far tree is a plain list (' + st.far + ' triangles)');
-  ok(st.tips >= 12, 'offerings hang from ' + st.tips + ' rosette tips');
+  ok(st.tips >= 12 && st.tipY < 12, 'offerings hang from ' + st.tips + ' tips under the crown (highest ' + st.tipY + ')');
   ok(await J(`l116Mesh('dragold82').n===IB82.M.dragold82L.n`), 'the shadow pass casts it with the far level');
   ok(!!st.tree, 'the sacred tree stands in the vale');
   if (st.tree) {
     const look = async (d, a, pitch, name) => {
       await G(`(()=>{const t=treeCanopies.find(t=>t.sacred81);const a=${a};P.x=t.x+Math.sin(a)*${d};P.z=t.z+Math.cos(a)*${d};P.y=surfaceY(P.x,P.z);P.yaw=Math.atan2(P.x-t.x,P.z-t.z);P.pitch=${pitch};if(typeof setTod==='function')setTod(.45);else if(typeof tod!=='undefined')tod=.45;return 1})()`);
       await page.waitForTimeout(6000); await page.screenshot({ path: path.join(OUT, name) }).catch(e => console.log('shot', e.message));
+      /* what the tree pass draws in one frame from here (for octahedral impostors: how much is far away) */
+      console.log('   ' + name + ' tree pass', JSON.stringify(await J(`(()=>{if(!window.__tp){window.__tp={};const o=ib82Flush;ib82Flush=function(){if(__tp.on){__tp.on=0;const r={};let iv=0,ii=0;for(const k in IB82.q){const q=IB82.q[k];if(!q.n)continue;const M=IB82.M[k];const v=q.n*(M.n||0);r[k]=[q.n,v];iv+=v;ii+=q.n;}__tp.last={inst:ii,verts:iv,top:Object.entries(r).sort((a,b)=>b[1][1]-a[1][1]).slice(0,8)};}return o.apply(this,arguments)}}__tp.on=1;return 1})()`)));
+      await page.waitForTimeout(2500); console.log('     ', JSON.stringify(await J(`window.__tp.last||null`)));
     };
-    const drawn0 = await J(`IB82.st.inst`);
+    const drawn0 = await J(`IB82.M.dragold82.drawn||0`);
     await look(30, 0.6, 0.18, '1-from-the-vale.png');
     await look(16, 2.4, 0.42, '2-under-the-crown.png');
-    await look(110, 4.2, 0.06, '3-far.png');
-    ok(await J(`IB82.st.inst`) > drawn0, 'trees are drawn');
+    const fa = await J(`(()=>{const t=treeCanopies.find(t=>t.sacred81);let best=0,bh=-1e9;for(let i=0;i<16;i++){const a=i/16*6.283,x=t.x+Math.sin(a)*85,z=t.z+Math.cos(a)*85,h=surfaceY(x,z);if(h>bh){bh=h;best=a}}return +best.toFixed(3)})()`);
+    await look(85, fa, 0.08, '3-far.png');
+    ok(await J(`IB82.M.dragold82.drawn||0`) > drawn0, 'the near scan is drawn (' + await J(`IB82.M.dragold82.drawn||0`) + ' draws)');
   }
   ok(!errors.length, 'no page errors ' + errors.slice(0, 3).join(' | '));
   console.log(fails ? 'FAIL' : 'ALL PASS');
