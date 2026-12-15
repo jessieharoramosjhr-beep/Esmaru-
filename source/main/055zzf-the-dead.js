@@ -34,15 +34,19 @@ const ROT16 = (() => {
   /* ---------- decay, each real second, for every body on the land ---------- */
   const ghs = () => (S.dayLen || 10) * 60 / 24;
   function tempAt(x, z) { try { if (typeof WEB16 !== 'undefined' && WEB16.F.built) return WEB16.tempAt(WEB16.ci(x, z)); } catch (_) {} return 18; }
-  function dryAt(x, z) { try { if (typeof WEB16 !== 'undefined' && WEB16.F.built) { const i = WEB16.ci(x, z), F = WEB16.F; return (1 - F.water[i]) * (WEB16.W.reg === 'calima' ? 1.4 : WEB16.W.reg === 'front' ? .2 : 1) * (WEB16.sideOf(i) < -.2 ? 1.3 : .8); } } catch (_) {} return .5; }
+  /* how fast the air dries a body: the moist trades on the windward side rot it; the dry lee, and above all the calima,
+     cure it [G from S: the trades bring moist air and cloud to the north slopes, the lee is dry; calima is hot dry air] */
+  function dryAt(x, z) { try { if (typeof WEB16 !== 'undefined' && WEB16.F.built) { const i = WEB16.ci(x, z), F = WEB16.F, r = WEB16.W.reg, lee = WEB16.sideOf(i) < -.2;
+    const air = r === 'calima' ? 1.4 : r === 'front' ? .1 : r === 'still' ? .5 : lee ? .85 : .45;
+    return air + (1 - F.water[i]) * .3 + Math.max(0, tempAt(x, z) - 26) * .04; } } catch (_) {} return .5; }
   const STATS = { bodies: 0, stages: {}, reacts: 0, keilan: 0, dug: 0, paid: 0, reported: 0 };
   function decay(p, dh) {
-    const t = tempAt(p.cx, p.cz), sun = (() => { try { return typeof sunFrac === 'function' ? sunFrac(p.cx, p.y + .5, p.cz) : 1 } catch (_) { return 1 } })();
+    const t = tempAt(p.cx, p.cz), sun = (() => { try { return typeof sunFrac === 'function' ? sunFrac(Math.floor(p.cx), p.y + .5, Math.floor(p.cz)) : 1 } catch (_) { return 1 } })();
     let r = Math.max(0, t - 4) / 24 * dh; /* degree days */
     if (p.eaten72) r *= 2.2; /* scavengers open the body and speed it on */
     p.add16 = (p.add16 || 0) + r;
     /* strong sun, dry ground and dry wind cure the skin before the rot takes it */
-    const dryRate = (dryAt(p.cx, p.cz) * (.4 + sun * .6) - .55) * .02 * dh; if ((p.add16 || 0) < 60) p.dry16 = clamp((p.dry16 || 0) + dryRate, 0, 1);
+    const dryRate = (dryAt(p.cx, p.cz) * (.4 + sun * .6) - .55) * .03 * dh; if ((p.add16 || 0) < 95) p.dry16 = clamp((p.dry16 || 0) + dryRate, 0, 1);
     if (!p.dayDied) p.dayDied = dayCount;
     const u = uidOf(p); if (u) look.set(u, lookOf(p));
   }
@@ -196,7 +200,7 @@ const ROT16 = (() => {
       if (typeof bmOn !== 'undefined' && bmOn || IN.on || BODY63.carry) return a; const p = nearestBody(); if (!p) return a;
       a.push({ n: 'Look at the body', ic: '', fn: () => describe(p) });
       if (!p.found || !p.reported16) a.push({ n: 'Tell the gravedigger about ' + (stageOf(p) === 'remains' ? 'these remains' : p.victim), ic: '', fn: () => { p.reported16 = dayCount; STATS.reported++; if (!p.found) bodyFound(p); toast('rot16', 'The gravedigger will come for them' + (claimed(p) ? '.' : ', if someone pays for the grave.'), 3000); } });
-      if ((p.claim16 === 'parish' || p.claim16 === 'none') && !p.paid16) a.push({ n: 'Pay for a grave (' + PAUPER + ' coins)', ic: '', fn: () => { if (pay(PAUPER, 'grave')) { p.paid16 = 'player'; STATS.paid++; if (!p.found) bodyFound(p); toast('rot16', 'You paid for ' + p.victim + '’s grave.', 2600); try { if (typeof regard72 === 'function') for (const e of villagers()) if (Math.hypot(e.x - P.x, e.z - P.z) < 12) regard72(e, 3, 'You paid to bury a stranger'); } catch (_) {} } } });
+      if ((p.claim16 === 'parish' || p.claim16 === 'none') && !p.paid16) a.push({ n: 'Pay for a grave (' + PAUPER + ' coins)', ic: '', fn: () => { if (pay(PAUPER, 'grave')) { p.paid16 = 'player'; STATS.paid++; if (!p.found) bodyFound(p); toast('rot16', 'You paid for ' + p.victim + '’s grave.', 2600); try { if (typeof deed72 === 'function') deed72('grave16', 3, 'You paid to bury ' + p.victim + '.'); } catch (_) {} } } });
     } catch (_) {} return a;
   }, { id: 'lead/rot16:acts', owner: 'lead', order: 99435 });
   /* save: the body props carry add16/dry16/claim16/paid16 themselves (props save their fields); the dig count rides on town */

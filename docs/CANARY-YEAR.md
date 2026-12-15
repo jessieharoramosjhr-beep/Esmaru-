@@ -153,6 +153,19 @@ The game's year is 32 days in four seasons of 8 days: 0 spring, 1 summer, 2 autu
     - [Scavenging study (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7241500)
 - **Red Dead Redemption 2:** bodies stay where they fall and rot day by day.
   - [GamesRadar: corpses decompose in RDR2](https://www.gamesradar.com/it-turns-out-corpses-actually-decompose-in-red-dead-redemption-2/)
+- **Game time for decay [G]:** a game day stands for one day of decay (not the ~11 real days a game day otherwise spans), so
+  each stage lasts at least a game day in summer and the player sees it change as they pass: about 7–9 game days to bones on
+  a summer coast, most of a year on the winter heights. The stage order and the drivers (heat, scavengers, sun and dry air)
+  follow the sources above; only the clock is compressed.
+- **Shivering stops** in moderate hypothermia (below about 32 °C core) and cooling speeds up, because the body's own heat
+  goes with it [S: NCBI hypothermia review, under "Dying"].
+
+- **Wet clothes lose their warmth.** Water conducts heat about 30 times better than air
+  [S: AAFP, Diagnosis and Treatment of Hypothermia, 2004](https://www.aafp.org/afp/2004/1215/p2325.html), and cold water or
+  wet clothing is the commonest road to accidental hypothermia
+  [S: StatPearls, Hypothermia](https://www.ncbi.nlm.nih.gov/books/NBK545239/). In the game, soaked clothing keeps only about
+  a third of its warmth; the Keilan goatskin, which sheds water, keeps more [G]. A soaked person kept outside on a winter
+  front night on the coast (about 11 °C, wind) goes from moderate hypothermia to death in roughly 8 game hours [G].
 
 ## Baldur's Gate 3
 - **Reactivity:** Larian built it as "weird Dungeon Masters".
@@ -166,3 +179,19 @@ The game's year is 32 days in four seasons of 8 days: 0 spring, 1 summer, 2 autu
 - **Approval:** it is a deliberate limit, so no companion is ruined by one choice.
   - [GamesRadar: the reputation system](https://www.gamesradar.com/games/baldur-s-gate/baldurs-gate-3-writer-says-the-rpgs-reputation-system-exists-because-larian-cant-just-let-players-break-party-members-we-would-be-working-on-the-game-forever/)
   - [BG3 wiki: Approval](https://bg3.wiki/wiki/Approval)
+- **How approval works in BG3** (fan wikis and guides; no official Larian source found, numbers may differ by patch):
+  - The range runs from about -50 to 100. A companion leaves at -50, after two warnings at about -25 and -40.
+    [S, fan wiki: bg3.wiki Approval, and an older revision of it](https://bg3.wiki/wiki/Approval)
+  - Companions must be within earshot to react; those too far away gain or lose nothing.
+    [S, fan wiki: Fextralife Companion Approval](https://baldursgate3.wiki.fextralife.com/Companion+Approval)
+  - At a long rest the game picks, among the camp events whose flags are set, the single one with the highest priority.
+    [S, fan wiki: bg3.wiki Camp Events](https://bg3.wiki/wiki/Camp_Events)
+- **What Esmaru takes (COMP16, `055zzi`)** [G]:
+  - Approval rides on the existing friendship value (`law.rel`, -60..60), moved a few points per act, only for the
+    company within 18 m or in the same room.
+  - Each person's role sets their temperament: the healer weighs nursing, the watcher weighs the door at night, the keeper
+    of names weighs burying the dead.
+  - Warnings at -25 and -40, leaving at -50, coming back above -10.
+  - One camp-night scene per real sleep, chosen by priority from what happened: a death, the door, a Pale One inside,
+    walking past the dying, a fever, a rescue, teaching what they carry, and tomorrow's weather.
+  - Failing forward: someone who trusts you (35+) teaches you what they carry, so their knowledge outlives them.
