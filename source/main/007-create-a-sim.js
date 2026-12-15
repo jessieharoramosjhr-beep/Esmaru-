@@ -180,7 +180,7 @@ resize=function(){const dpr=window.devicePixelRatio||1;const q=S.quality;const s
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}rScale=w/innerWidth};
 addEventListener('resize',()=>resize())}
 function perfTick(dt){if(!running||inMenu||S.autoPerf===false)return;DR.ema=DR.ema*.95+dt*1000*.05;
-  if(DR.ema>27&&DR.level<2){DR.lowT+=dt;if(DR.lowT>2.5){DR.level++;DR.lowT=0;perfApply();toast('perf','Lowered detail a little to keep the game smooth. You can turn this off in Settings.',3200)}}else DR.lowT=Math.max(0,DR.lowT-dt);
+  if(DR.ema>27&&DR.level<2){DR.lowT+=dt;if(DR.lowT>1.2/* 15 Dec 2026: react within a second and a bit, not 2.5 s of stutter */){DR.level++;DR.lowT=0;perfApply();if(!DR.told){DR.told=1;toast('perf','Lowered detail a little to keep the game smooth. You can turn this off in Settings.',3200)}}}else DR.lowT=Math.max(0,DR.lowT-dt);
   if(DR.ema<17&&DR.level>0){DR.hiT+=dt;if(DR.hiT>8){DR.level--;DR.hiT=0;perfApply()}}else DR.hiT=0}
 /* people: queue them during the entity pass, draw them together afterwards */
 {const _mf=meshFor;meshFor=function(dn,age,ok,eff){const r0=HU.res;if(CAS.on)HU.res=1.55;let m,key;try{key=huKey(dn,age,ok,eff);m=_mf(dn,age,ok,eff)}finally{HU.res=r0}
@@ -700,7 +700,7 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-p
 const FPS={n:0,t:0,draws:0,el:null,hooked:false};
 function fpsHook(){if(FPS.hooked)return;FPS.hooked=true;for(const n of['drawArrays','drawElements']){const o=gl[n].bind(gl);gl[n]=(...a)=>{FPS.draws++;return o(...a)}}if(IB.ext){const o=IB.ext.drawArraysInstancedANGLE.bind(IB.ext);IB.ext.drawArraysInstancedANGLE=(...a)=>{FPS.draws++;return o(...a)}}}
 function fpsTick(dt){if(!S.fps){if(FPS.el)FPS.el.style.display='none';return}fpsHook();if(!FPS.el){FPS.el=document.createElement('div');FPS.el.id='hhFps';document.body.appendChild(FPS.el)}FPS.el.style.display='';FPS.n++;FPS.t+=dt;
-  if(FPS.t>=.5){const f=FPS.n/FPS.t;FPS.el.textContent=Math.round(f)+' fps · '+Math.round(FPS.draws/FPS.n)+' draws · detail '+(DR.level+1)+'/3 · '+cv.width+'×'+cv.height;FPS.n=0;FPS.t=0;FPS.draws=0}}
+  if(FPS.t>=.5){const f=FPS.n/FPS.t;FPS.el.textContent=Math.round(f)+' fps · '+Math.round(FPS.draws/FPS.n)+' draws · detail '+(DR.level+1)+'/3 · '+cv.width+'×'+cv.height+(typeof ASTC1500!=='undefined'?' · ASTC '+(ASTC1500.ext?ASTC1500.used+' maps':'not supported'):'');FPS.n=0;FPS.t=0;FPS.draws=0}}
 /* chunk building uses a time budget: fast on good phones, no stutter on slow ones */
 function buildBudget(){const t0=performance.now(),lim=window.EsmaruPerf131?.enabled()?2:running&&!inMenu?5:14;let n=0;while(n<24&&processDirty(1)){n++;if(performance.now()-t0>lim)break}return n}
 /* music on by default from this version (once; turn it off in Settings and it stays off) */

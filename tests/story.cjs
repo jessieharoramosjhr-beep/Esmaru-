@@ -1,7 +1,7 @@
 /* The one Story (055zz) played on the virtual Xbox controller: start The Story, unload the canoe with Y (055zo panel),
    a shipmate asks what we came for, answer with the pad. CHOICE=dark (default) | light | open.
    Screenshots: qa/story/. Run: node tests/story.cjs */
-process.env.START_ONLY = '1'; process.argv[2] = 'First Light';
+process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1';   /* 1x pixels: SwiftShader renders 2x at about one frame a second */ process.argv[2] = 'First Light';
 const CHOICE = process.env.CHOICE || 'dark';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'story'); fs.mkdirSync(OUT, { recursive: true });
 const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 640000);
@@ -26,7 +26,11 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(/Unload the canoe supplies/.test(panelText), 'Y beside the canoe offers "Unload the canoe supplies"');
   await shot('1-canoe-panel');
   ok(await choose('^Unload the canoe supplies'), 'chose it with the pad');
-  for (let i = 0; i < 12; i++) { await page.waitForTimeout(1000); if (await J('HH.shore18.state().unloaded') === true) break; }
+  await page.waitForTimeout(1500);
+  ok(await J(`!!(ACT.cur&&/Unloading the canoe cargo/.test(ACT.cur.name))`), 'the crew starts unloading');
+  /* SwiftShader draws about a frame a second here and a frame advances at most .05 s: skip to the act's last moment, its own end() does the rest */
+  await G(`(ACT.cur&&(ACT.cur.t=Math.max(ACT.cur.t,ACT.cur.dur-.15)),1)`);
+  for (let i = 0; i < 45; i++) { await page.waitForTimeout(1000); if (await J('HH.shore18.state().unloaded') === true) break; }
   s = await J(`{unloaded:HH.shore18.state().unloaded,bread:town.stock.bread,log:town.stock.log}`);
   ok(s.unloaded && s.bread > 0, 'the cargo is in the shared store ' + JSON.stringify(s));
   /* the question */
@@ -38,7 +42,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(asked, 'a shipmate asks what we came for');
   await page.waitForTimeout(1500); await shot('2-what-we-came-for');
   const pick = { dark: '^We take what the charter', light: '^We ask the households', open: '^Not yet' }[CHOICE];
-  ok(await choose(pick), 'answered "' + pick.slice(1) + '…" with the pad');
+  /* the answers sit on the dialogue wheel, each with its controller button: read the badge and press that button */
+  const badge = await page.evaluate(id => { const b = document.querySelector('#scene69 [data-choice69="' + id + '"]'); if (!b) return null; const k = b.querySelector('kbd,.k78,.key78,.btn78,i,b'); const t = ((k && k.textContent) || b.innerText || '').replace(/\s+/g, ' ').trim(); const m = t.match(/^(A|B|X|Y|LB|RB|LT|RT)\b/) || t.match(/\b(A|B|X|Y|LB|RB)\b/); return m ? m[1] : null; }, CHOICE).catch(() => null);
+  const BTN = { A: 0, B: 1, X: 2, Y: 3, LB: 4, RB: 5 };
+  console.log('   answer on button', badge);
+  if (badge != null) await page.evaluate(i => window.__padPress(i, 150), BTN[badge]);
+  ok(badge != null, 'answered "' + pick.slice(1) + '…" with the ' + badge + ' button');
   await page.waitForTimeout(2500);
   if (CHOICE === 'dark') {
     for (let i = 0; i < 30; i++) { if (await J(`city112().route().current`) === 'darkPath' && await free() === true) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(2000); if (i === 2) await shot('3-crossing'); }

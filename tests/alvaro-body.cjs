@@ -1,7 +1,7 @@
 /* Álvaro keeps his supplied body in third person (055ztb). First Light on the virtual Xbox controller:
    a founder loaded unmarked (as saves from before 11 Dec are) is marked again and drawn with the supplied mesh;
    an heir is never marked. Screenshots: qa/alvaro-body/. Run: node tests/alvaro-body.cjs */
-process.env.START_ONLY = '1'; process.argv[2] = 'First Light';
+process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1';   /* 1x pixels: SwiftShader renders 2x at about one frame a second */ process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'alvaro-body'); fs.mkdirSync(OUT, { recursive: true });
 const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 560000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {

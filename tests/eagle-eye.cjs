@@ -2,7 +2,7 @@
    Pale Ones / animals with distance, points at a Pale One behind you, refuses when too tired, grows by level (plants at II,
    tracks at III), pays experience for following a trail, and is saved with the game. Screenshots: qa/eagle-eye/.
    Run: node tests/eagle-eye.cjs */
-process.env.START_ONLY = '1'; process.argv[2] = 'First Light';
+process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1';   /* 1x pixels: SwiftShader renders 2x at about one frame a second */ process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'eagle-eye'); fs.mkdirSync(OUT, { recursive: true });
 const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 600000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
