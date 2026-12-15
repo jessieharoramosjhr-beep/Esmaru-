@@ -14,7 +14,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const G = s => Promise.race([page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + e.message; } }, s), new Promise(r => setTimeout(() => r('EVAL TIMEOUT'), 120000))]);
   const J = async s => { const r = await G('JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };
   let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
-  const clear = async () => { for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Return to the island|Resume|Close|Go on|Continue|Carry on|Later|OK|Skip opening|Skip)/i.test(b.textContent.trim())); if (!b) return false; if (!(await window.__padChoose('^' + b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))) b.click(); return true; }).catch(() => false); if (!open) return; await page.waitForTimeout(400); } };
+  const clear = async () => { for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Return to the island|Resume|Close|Go on|Continue|Carry on|Later|OK|Skip opening|Skip|Lower your tools)/i.test(b.textContent.trim())); if (!b) return false; if (!(await window.__padChoose('^' + b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))) b.click(); return true; }).catch(() => false); if (!open) return; await page.waitForTimeout(400); } };
   const run = () => J(`running&&!inMenu&&!paused&&!CINE84.on&&!CINE69.scene`);
   for (let i = 0; i < 25; i++) { if (await run() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
   await clear();
@@ -24,11 +24,14 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* First Light has no finished houses yet: build a cabin from its own blueprint where there is flat ground ahead */
   const mkHouse = (d, side) => J(`(()=>{const a=P.yaw+(${side || 0});for(let r=${d};r<${d}+30;r+=2){const x0=Math.floor(P.x-Math.sin(a)*r),z0=Math.floor(P.z-Math.cos(a)*r),d0=BP_DEF.cabin;if(!d0)return null;const g=groundY(x0,z0);let flat=g>SEA+1;for(let u=-1;u<=d0.W&&flat;u++)for(let v=-1;v<=d0.D&&flat;v++){if(Math.abs(groundY(x0+u,z0+v)-g)>1||lotAt[(x0+u)+(z0+v)*SX])flat=false}if(!flat)continue;
     const bp=makeBP('cabin',0,x0,z0,g+1);const lot=lotForBP(bp);bps.push(bp);bp.lot=lot.id;for(let u=0;u<d0.W;u++)for(let v=0;v<d0.D;v++)for(let y=g+1;y<g+12;y++){const b=world[IDX(x0+u,y,z0+v)];if(b&&b!==BID.campfire)setBlock(x0+u,y,z0+v,0,true)}for(const[x,y,z,b]of bp.list)if(b)setBlock(x,y,z,b,true);bp.done=bp.list.map(()=>1);try{completeLot(lot)}catch(e){lot.state='done'}return lot.id}return null})()`);
+  /* scenes (a Keilan objecting to new walls, a talk) and menus pause the world: answer or close them until it runs */
+  const live = async () => { for (let k = 0; k < 6; k++) { if (await J(`running&&!inMenu&&!paused&&!(typeof CINE84!=='undefined'&&CINE84.on)&&!(typeof CINE69!=='undefined'&&CINE69.scene)`) === true) return true; await clear(); await page.evaluate(() => window.__padPress(1, 150)).catch(() => {}); await page.waitForTimeout(700); } console.log('    (the world would not run)'); return false; };
   const shot = async (name, wait) => { await page.waitForTimeout(wait || 2500); await page.screenshot({ path: path.join(OUT, name + '.png') }); };
   /* stand on open dry ground, looking out */
   const spot = await J(`(()=>{let best=null;for(let r=4;r<60&&!best;r+=3)for(let k=0;k<16&&!best;k++){const x=Math.floor(P.x+Math.cos(k/16*6.283)*r),z=Math.floor(P.z+Math.sin(k/16*6.283)*r),y=groundY(x,z);if(y<=SEA+1)continue;let flat=true;for(const[dx,dz]of[[3,0],[-3,0],[0,3],[0,-3],[6,0],[0,6]])if(Math.abs(groundY(x+dx,z+dz)-y)>1)flat=false;if(flat&&!lotAt[x+z*SX])best={x:x+.5,z:z+.5,y:y+1}}if(best){P.x=best.x;P.z=best.z;P.y=best.y;P.vx=P.vy=P.vz=0}P.pitch=-.12;return best})()`);
   console.log('    spot', JSON.stringify(spot));
 
+  await live();
   /* 1. the crafted campfire at night: a ring of stones and logs, flames, no cube */
   await G(`(tod=.93,1)`);
   const cf = await J(`(()=>{const x=Math.floor(P.x-Math.sin(P.yaw)*2.6),z=Math.floor(P.z-Math.cos(P.yaw)*2.6),y=groundY(x,z)+1;setBlock(x,y,z,BID.campfire,true);try{if(!lights.has(IDX(x,y,z))){lights.set(IDX(x,y,z),{x,y,z,r:8});relight(x,y,z,8)}}catch(_){}return{x,y,z,lit:lights.has(IDX(x,y,z)),cf:FL16.O.cf.has(IDX(x,y,z)),solid:B[BID.campfire].solid}})()`);
@@ -37,12 +40,14 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const s1 = await st(); console.log('    stats', JSON.stringify(s1));
   ok(cf.cf && s1.campfires >= 1 && s1.tongues > 10, 'the campfire block is a ring of stones and logs with living flames (' + s1.campfires + ' rings, ' + s1.tongues + ' tongues)');
 
+  await live();
   /* 2. a bonfire and a hearth: their old flame cubes are not drawn */
   const pr = await J(`(()=>{const out=[];for(const[id,d]of[['bonfire',5.5],['hearth',4]]){const a=P.yaw+(id==='bonfire'?.6:-.6),x=Math.floor(P.x-Math.sin(a)*d),z=Math.floor(P.z-Math.cos(a)*d),y=groundY(x,z)+1;const p=addProp(id,x,y,z,0,{});out.push(!!p)}return out})()`);
   await shot('2-bonfire-and-hearth-night', 3500);
   const s2 = await st(); console.log('    props', JSON.stringify(pr), JSON.stringify(s2));
   ok(s2.boxesHidden >= 2 && s2.sims >= 3, 'fire props burn with real flames and their flame cubes are hidden (' + s2.boxesHidden + ' hidden, ' + s2.sims + ' fires)');
 
+  await live();
   /* 3. a person on fire, walking: flames trail behind */
   const burner = await J(`(()=>{const e=ents.find(e=>e.type==='villager'&&!e.dead&&e.v&&(e.v.age??30)>=18);if(!e)return null;e.x=P.x-Math.sin(P.yaw)*5+Math.cos(P.yaw)*2;e.z=P.z-Math.cos(P.yaw)*5-Math.sin(P.yaw)*2;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1;e.burn16=30;e.v.sleeping=false;e.v.inside=false;e.hidden=false;
     window.__walk16=setInterval(()=>{e.x+=Math.cos(P.yaw)*-.05;e.z+=Math.sin(P.yaw)*.05;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1;e.dirx=-Math.cos(P.yaw);e.dirz=Math.sin(P.yaw);e.burn16=30},33);return e.v.name})()`);
@@ -53,8 +58,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(trail && trail.n > 8 && trail.behind > trail.n * .4, 'a person on fire carries flames that trail behind as they walk (' + JSON.stringify(trail) + ')');
   await G(`(()=>{for(const e of ents)if(e.burn16)e.burn16=0;return 1})()`);
 
+  await live();
   /* 4. a house burning at night: openings, roof, sparks on the wind, black smoke, haze */
   if (!(await J(`lots.some(l=>l.state==='done')`))) console.log('    built a cabin', await mkHouse(16));
+  await live();
   const lot = await J(`(()=>{const id=FIRELOOK16.house();const l=lots.find(l=>l.id===id);if(!l)return null;const cx=l.x+l.W/2,cz=l.z+l.D/2;const a=Math.atan2(P.x-cx,P.z-cz);P.x=cx+Math.sin(a)*15;P.z=cz+Math.cos(a)*15;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1;P.yaw=a;P.pitch=.05;return{id,cx,cz,W:l.W,D:l.D}})()`);
   console.log('    house', JSON.stringify(lot));
   if (lot) {
@@ -70,10 +77,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     await G(`(()=>{const f=fires.find(f=>f.lot===${lot.id});if(f)f.burn=48;return 1})()`); await shot('7-house-fire-roof-going', 3000);
   } else ok(false, 'no finished house to burn');
 
+  await live();
   /* 5. a brush fire by day: one bright translucent flame sheet */
   await G(`(()=>{for(const f of fires.slice())endFire(f);FIRELOOK16.sheet(7,1.3,1300);P.pitch=-.05;return 1})()`);
   await shot('8-brush-fire-day', 3500);
 
+  await live();
   /* cost and errors */
   const s9 = await st(); console.log('    final', JSON.stringify(s9));
   ok(s9.ms < 1.2, 'the fire step stays inside the frame budget (' + s9.ms.toFixed(3) + ' ms)');
