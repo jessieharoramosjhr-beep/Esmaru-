@@ -21,7 +21,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
      since the game wants three looks at the pad before a press counts as held; a tap lasts two frames (xbox-pad) */
   const frames = n => page.evaluate(n => new Promise(r => { let k = 0; const f = () => ++k >= n ? r() : requestAnimationFrame(f); requestAnimationFrame(f); }), n);
   const press = async (i, ms) => { ms = ms || 140; if (ms < 400) return page.evaluate(([i, ms]) => window.__padPress(i, ms), [i, ms]);
-    await page.evaluate(i => window.__padDown(i, true), i); await Promise.all([page.waitForTimeout(ms), frames(4)]); await page.evaluate(i => window.__padDown(i, false), i); await frames(1); };
+    await page.evaluate(i => window.__padDown(i, true), i); await frames(2); await Promise.all([page.waitForTimeout(ms), frames(3)]); await frames(1); await page.evaluate(i => window.__padDown(i, false), i); await frames(1); };
   const down = (i, v) => page.evaluate(([i, v]) => window.__padDown(i, v), [i, v]);
   const wait = ms => page.waitForTimeout(ms);
   for (let i = 0; i < 25; i++) { if (await free() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await wait(3000); }
@@ -44,7 +44,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* X: kick */
   await press(2); await wait(300); c = await calls(); const k = has(c, 'melee111'); ok(k && k[1][0] === true && !k[1][1], 'X kicks ' + JSON.stringify(k));
   /* RT: the right hand strikes */
-  await press(7); await wait(300); c = await calls(); const s = has(c, 'melee111'); ok(s && s[1][0] === false, 'RT strikes with the right hand ' + JSON.stringify(s));
+  await frames(4); await press(7); await frames(3); await wait(300); c = await calls(); const s = has(c, 'melee111'); ok(s && s[1][0] === false, 'RT strikes with the right hand ' + JSON.stringify(s));
   /* LB / RB: step aside to that shoulder's side (out of a fight too) */
   await G(`(CB.dodgeCd=0,P.stam=100,1)`); await press(4); await wait(250); c = await calls(); const dl = has(c, 'cbDodge');
   await G(`(CB.dodgeCd=0,P.stam=100,1)`); await press(5); await wait(250); c = await calls(); const dr = has(c, 'cbDodge');
