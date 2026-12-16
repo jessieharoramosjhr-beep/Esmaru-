@@ -14,6 +14,17 @@ function brush(seconds,n=1,blow=0) {
 step(0);
 voice.lightOdds=1;
 brush(1);
+const coast = require('../source/coast-hazards.js');
+let sap=coast.plantHit('cardon','bump',{sinceScratch:40}).burn,acc=0;
+for(let i=0;i<80;i++){
+  const b=coast.burnStep(sap,acc,.25);
+  sap=b.burn;acc=b.acc;
+  if(b.hp){P.hp-=b.hp;voice.plantHit(b.hp,false);}
+  step(.25);
+}
+assert.equal(P.hp,94,'the scratch and five burn ticks still hurt');
+assert.equal(voice.history.length,1,'the sap does not retrigger a cry');
+brush(10);
 for(let i=0;i<5;i++) brush(30);
 assert.equal(voice.history.length,1,'no repeated cry while standing in the same patch');
 brush(36,.4); brush(2,.55); brush(36,.55); brush(36);

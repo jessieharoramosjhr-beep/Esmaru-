@@ -212,7 +212,9 @@ HZ.exitWas = false;
     const b = C113.burnStep(burn0, acc0, dt);
     HZ.burn = b.burn;
     HZ.burnAcc = b.acc;
-    if (b.hp) hurt(b.hp);
+    // The same cardón sap still burns every four seconds. Keep health loss and
+    // the flash, but do not let the health watcher call it a fresh impact.
+    if (b.hp && surv()) { hurt(b.hp); PALE_VOICE.plantHit(b.hp, false); }
     const keys = ['salt', 'dizzy', 'prick', 'itch', 'slow', 'limp', 'sting', 'scratch', 'sore', 'scrape', 'spine', 'wave', 'rip', 'surge'];
     for (let i = 0; i < keys.length; i++) if (HZ[keys[i]] > 0) HZ[keys[i]] = Math.max(0, HZ[keys[i]] - dt);
     if (HZ.salt <= 0) { HZ.gulps = 0; HZ.hpRate = 0; }
