@@ -780,6 +780,7 @@ function actTick(dt){const a=ACT.cur;if(!a)return;const[kx,kz]=kbMove();if(Math.
 function actUI(){let q=$('#actq');if(!q){q=document.createElement('div');q.id='actq';q.innerHTML='<b></b><span></span><i><u></u></i><button aria-label="Cancel">&#10005;</button>';$('#hud').appendChild(q);q.querySelector('button').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();stopAct(false)})}
   const a=ACT.cur;q.classList.toggle('hidden',!a);if(a){q.querySelector('b').innerHTML=a.icon||'&#9679;';q.querySelector('span').textContent=a.name+(a.dur?'':' (move to stop)')}}
 /* ---------- what you can do with things (pie menu options) ---------- */
+function foodInBag(){} /* declares the name: 011 assigns the working version (foodInBag=function...) and the bundle is strict, so this declaration must stay */
 function actionsFor(){const o=[];const ent=tgtEnt,t=tgt;
   if(ent&&ent.type==='villager'&&!ent.dead){const e=ent,v=e.v;o.name=v.name;o.icon='';
     for(const w of witnessActs(e))o.push(w);for(const f of famActs(e))o.push(f);
