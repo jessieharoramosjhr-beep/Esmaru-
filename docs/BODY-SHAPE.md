@@ -302,3 +302,22 @@ Jessie (15 Dec):
   - Nothing Castile-specific was found on gluttony (*gula*) and fatness beyond the general sin.
   - Bride-fattening on Gran Canaria is told in later accounts but was not confirmed in the harimaguadas sources read,
     so it is not used.
+
+## 8. The Pale's bodies (055zzq, PALE16)
+Jessie, 16 Dec: "the dumb ones should be starving and the smart ones should be muscular and average like Alvaro"; "the
+really smart ones need to be max weight".
+- **[G] The tie is the game's fiction.** A Pale's mind (`mind72`: what it has eaten plus its base) already sets whether
+  it is feral (below 2), speaking (2 to 4) or whole (5 and up). Its body now follows the same tiers through the shared
+  body model (BODYCOMP16 and Jessie's sculpts), not a separate mesh:
+  - feral: starving (`starve1` .9, fat .04, muscle .25), toward the starved man and woman;
+  - speaking: Álvaro's build as sculpted (fat .33, muscle .79);
+  - whole: max weight (fat 1, muscle .6), toward the max-weight sculpts.
+- **[G] It changes at night, like people's.** Each game day a Pale's body takes a step toward its tier: .3 of the way,
+  or .6 if it ate in the last day (`eatCorpse71`, `feedLiving71`). A Pale seen for the first time, or from an old save,
+  takes its body at once. One with no record in the camp's ledger counts as feral.
+- **[G] Weight in a fight.** Health scales with the body: starving ×.8, fed ×1.1, max weight ×1.4. Max weight also
+  moves at ×.8 speed. A Pale between tiers sits between in both.
+- **[G] What the player is told.** The first time each kind comes within 14 m and in view, one line says what the body
+  shows (once per kind per world, logged as `pale16-seen`).
+- **Gap:** no real-world source applies. Starvation and obesity themselves follow the sourced sections above; their
+  link to a Pale's mind does not.
