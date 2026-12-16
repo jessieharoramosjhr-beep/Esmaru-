@@ -66,10 +66,13 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
   /* 2. a house: Y offers to set it alight */
   await live();
+  /* the landing has no finished house yet: build a cabin from its own blueprint on flat ground nearby (as tests/fire.cjs) */
+  await J(`(()=>{if(lots.some(l=>l.state==='done'&&Math.hypot(l.x-P.x,l.z-P.z)<60))return 'have';for(const side of [0,1.6,-1.6,3.14,.8,-.8]){const a=P.yaw+side;for(let r=8;r<38;r+=2){const x0=Math.floor(P.x-Math.sin(a)*r),z0=Math.floor(P.z-Math.cos(a)*r),d0=BP_DEF.cabin;if(!d0)return null;const g=groundY(x0,z0);let flat=g>SEA+1;for(let u=-1;u<=d0.W&&flat;u++)for(let v=-1;v<=d0.D&&flat;v++){if(Math.abs(groundY(x0+u,z0+v)-g)>1||lotAt[(x0+u)+(z0+v)*SX])flat=false}if(!flat)continue;
+    const bp=makeBP('cabin',0,x0,z0,g+1);const lot=lotForBP(bp);bps.push(bp);bp.lot=lot.id;for(let u=0;u<d0.W;u++)for(let v=0;v<d0.D;v++)for(let y=g+1;y<g+12;y++){const b=world[IDX(x0+u,y,z0+v)];if(b&&b!==BID.campfire)setBlock(x0+u,y,z0+v,0,true)}for(const[x,y,z,b]of bp.list)if(b)setBlock(x,y,z,b,true);bp.done=bp.list.map(()=>1);try{completeLot(lot)}catch(e){lot.state='done'}return lot.id}}return null})()`);
   const hs = await J(`(()=>{const ds=props.filter(p=>p.tid==='housedoor'&&p.lot&&lotOf(p.lot)&&lotOf(p.lot).state==='done'&&!fires.some(f=>f.lot===p.lot)).sort((a,b)=>Math.hypot(a.cx-P.x,a.cz-P.z)-Math.hypot(b.cx-P.x,b.cz-P.z));const d=ds[0];if(!d)return null;const l=lotOf(d.lot),hx=l.x+l.W/2,hz=l.z+l.D/2;
     const a=Math.atan2(d.cx-hx,d.cz-hz);P.x=d.cx+Math.sin(a)*1.1;P.z=d.cz+Math.cos(a)*1.1;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1;P.yaw=Math.atan2(-(hx-P.x),-(hz-P.z));P.pitch=-.1;P.brand16=0;window.__lot=l;return{lot:l.id,name:l.name}})()`);
   console.log('    house', JSON.stringify(hs));
-  const a0 = await J(`(inv.stick=0,actionsFor().map(a=>a.n))`); const a1 = await J(`(inv.stick=4,WX.r=0,PB.wet=0,actionsFor().map(a=>a.n))`);
+  const a0 = await J(`(inv.stick=0,actionsFor().map(a=>a.n))`); const a1 = await J(`(inv.stick=4,WX.r=0,FIRE16.PB.wet=0,actionsFor().map(a=>a.n))`);
   console.log('    no fire:', JSON.stringify(a0)); console.log('    sticks:', JSON.stringify(a1));
   ok(Array.isArray(a0) && a0.some(n => /^Set fire to .*you need fire/.test(n)), 'with nothing to light it, the house still offers it and says what is needed');
   ok(Array.isArray(a1) && a1.some(n => /^Set fire to .*strike a light into the thatch · \w+ \(\d+%\)/.test(n)), 'with sticks, it offers to strike a light into the thatch, with the odds');

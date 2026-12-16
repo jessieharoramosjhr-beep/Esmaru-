@@ -585,21 +585,23 @@ const progT=mkProg(`attribute vec3 aPos;attribute vec2 aUV;attribute vec3 aL;uni
 void main(){vG=vec4(0.);if(aUV.x<-.5){float e=floor(aUV.y/4.);float r=aUV.y-e*4.;float sk=step(1.5,r);float fq=floor(e/8.);vG=vec4(clamp(r-2.*sk,0.,1.),(e-fq*8.)/7.,fq/7.,sk);}vUV=aUV;vL=aL;vP=aPos;vD=length(aPos-uCam);gl_Position=uVP*vec4(aPos,1.);}`,
 `precision mediump float;uniform sampler2D uTex;uniform vec3 uSkyCol;uniform float uSkyLevel,uAmb,uAlpha,uCut;uniform vec4 uClip;varying vec2 vUV;varying vec3 vL;varying float vD;varying highp vec3 vP;varying vec4 vG;${FOGF}
 uniform float uT;uniform vec4 uGR;uniform vec3 uCamF;uniform float uDbgP;uniform float uLush;uniform sampler2D uShM;uniform float uShOn,uShW;
-/* worn earth paths (055zzv WORN16, Jessie's path photos 16 Dec): a top-down wear map, r = how near a path's middle
-   (union of every path, so crossings merge like trodden ground), a = a cart lane (two ruts) or a footpath (one line) */
+/* worn earth paths (055zzv WORN16, Jessie's photo 16 Dec: a bare earth track, fine sandy earth down the middle and
+   coarse gravel crumbling out at its edges; no ruts, no lines). A top-down wear map: r = how near a path's middle (the
+   union of every path, so crossings merge like trodden ground) */
 uniform sampler2D uPathM;uniform float uPathOn;uniform highp float uPathW;
 float ph16(highp vec2 q){q=mod(q,289.);return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
 float pn16(highp vec2 x){highp vec2 i=floor(x);vec2 f=fract(x);f=f*f*(3.-2.*f);return mix(mix(ph16(i),ph16(i+vec2(1.,0.)),f.x),mix(ph16(i+vec2(0.,1.)),ph16(i+vec2(1.,1.)),f.x),f.y);}
+float pb16(highp vec2 w,float k,float dens,float sz){highp vec2 g=w*k;vec2 cl=floor(g),f=fract(g)-.5;float on=step(1.-dens,ph16(cl+7.));vec2 o=(vec2(ph16(cl+3.),ph16(cl+5.))-.5)*.5;return on*(1.-smoothstep(sz*.6,sz,length(f-o)))*(.55+.45*ph16(cl+1.));}
 vec3 worn16(vec3 c,float wet){vec4 m=texture2D(uPathM,vP.xz*uPathW);if(m.r<.004)return c;highp vec2 w=vP.xz;
-float e1=pn16(w*.83),e2=pn16(w*2.9+7.1),e3=pn16(w*8.7+3.3);float d=(1.-m.r)*1.6;float edge=d+(e1-.5)*.46+(e2-.5)*.24;
-float cov=1.-smoothstep(.7,1.06,edge);cov*=1.-smoothstep(.6,.92,e3)*smoothstep(.5,.98,edge)*.95;
-cov*=1.-m.a*(1.-smoothstep(.06,.2,d))*smoothstep(.5,.78,e2*.75+e3*.4)*.85*(1.-wet*.4);
-vec3 soil=mix(vec3(.43,.26,.15),vec3(.35,.26,.18),e1);soil=mix(soil,vec3(.5,.37,.25),smoothstep(.45,.85,e2)*.3*(1.-wet));
-float rut=m.a*exp(-((d-.47)*(d-.47))/.016)+(1.-m.a)*(1.-smoothstep(.0,.4,d))*.55;soil*=1.-rut*.2*(.7+.6*e3);
-highp vec2 gc=w*3.3;vec2 cl=floor(gc),f=fract(gc)-.5;float pr=ph16(cl+7.);vec2 po=vec2(ph16(cl+3.),ph16(cl+5.))-.5;float peb=step(.8,pr)*(1.-smoothstep(.07,.16,length(f-po*.55)));
-soil=mix(soil,vec3(.37,.35,.32)*(.75+.45*ph16(cl+1.)),peb*.85*(1.-smoothstep(.85,1.,edge)));
-float pud=wet*smoothstep(.5,.8,rut+(e1-.5)*.5);soil=mix(soil,vec3(.11,.1,.09),pud*.75);
-c=mix(c,c*vec3(1.06,.92,.74),(1.-smoothstep(.95,1.5,edge))*.55);return mix(c,soil,cov);}
+float e1=pn16(w*.7),e2=pn16(w*2.6+7.1),e3=pn16(w*9.3+3.3);float d=(1.-m.r)*1.6;float edge=d+(e1-.5)*.4+(e2-.5)*.28+(e3-.5)*.1;
+float cov=1.-smoothstep(.86,1.1,edge);
+vec3 soil=mix(vec3(.5,.4,.28),vec3(.44,.35,.24),e1);soil*=.92+.16*e3;soil=mix(soil,vec3(.55,.45,.32),smoothstep(.55,.9,e2)*.25*(1.-wet));
+float band=smoothstep(.45,.8,edge)*(1.-smoothstep(1.02,1.25,edge));soil=mix(soil,vec3(.36,.28,.19)*(.9+.2*e2),band*.75);
+float pb=max(pb16(w,5.,.16+.62*band,.34),pb16(w,11.,.1+.55*band,.3)*.85);vec3 stone=mix(vec3(.4,.37,.33),vec3(.42,.3,.22),ph16(floor(w*5.)+9.));
+soil=mix(soil,stone*(.8+.35*e3),pb*.9);
+float loose=pb16(w,6.5,.22,.3)*smoothstep(.9,1.1,edge)*(1.-smoothstep(1.2,1.5,edge));
+float pud=wet*smoothstep(.66,.84,1.-e1)*(1.-band);soil=mix(soil,soil*.62,wet*.5);soil=mix(soil,vec3(.13,.11,.09),pud*.6);
+c=mix(c,c*vec3(1.05,.93,.78),(1.-smoothstep(1.,1.4,edge))*.45);c=mix(c,stone*.85,loose*.85);return mix(c,soil,cov);}
 vec3 ground(vec3 p,vec2 u){float k=-u.x-1.;float sl=vG.x,wet=vG.y,fert=vG.z,sk=vG.w;float hh=p.y-float(${SEA});if(sk>.5){p=vec3(p.x+p.z*.6,p.y,p.y*1.4+p.z*.4);}
 float n1=sin(p.x*.093+sin(p.z*.061)*2.3)*sin(p.z*.087+sin(p.x*.049)*1.9);float n2=sin(p.x*.31+p.z*.17+sin(p.z*.23)*1.4)*sin(p.z*.29-p.x*.13);float n3=sin(p.x*1.7+sin(p.z*1.3))*sin(p.z*1.9+sin(p.x*1.1));float n4=sin(p.x*.021+p.z*.017)*sin(p.z*.024-p.x*.011);
 vec3 g=mix(vec3(.22,.27,.13),vec3(.31,.34,.17),.5+.5*n1);g=mix(g,vec3(.33,.31,.18),smoothstep(.2,.9,n4*.5+.5)*.5);g=mix(g,vec3(.27,.24,.15),smoothstep(.45,.85,n2*.5+.5)*.4);

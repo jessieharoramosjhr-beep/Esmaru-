@@ -1,22 +1,27 @@
 /* ===================== [WORN16] paths are worn earth, not laid strips · lead =====================
-   Jessie, 16 Dec: "the paths are intersections all ugly", then four photos of what a path should be: a footpath
-   trodden through long grass, a red-earth cart track with grass closing in at its edges, a two-rut track with a green
-   strip down the middle, and a dirt track whose edges crumble into pebbles.
+   Jessie, 16 Dec: "the paths are intersections all ugly", then four photos, then: "it should look like the fourth
+   photo the others just happen to be in modern day" (a bare earth track, fine sandy earth down the middle, coarse gravel
+   crowding its edges and crumbling into the ground), and "keep the grass and flowers on the side as a different type
+   of path" (asked: a Meadow Path, the same earth edged with long grass and wildflowers, as the trodden path in the
+   first photo).
    Why it looked wrong: every footpath and dirt lane was a separate ribbon of square 'path' tiles laid on the ground,
    with a dark strip along each edge. Where two paths crossed or merged, the ribbons and strips lay over one another.
-   What a path really is: ground worn bare by feet, hooves and wheels. Where two paths meet, the ground is worn by both,
-   so there is no seam. This module paints that wear into the terrain itself:
+   What a path really is: ground worn bare by feet and hooves. Where two paths meet, the ground is worn by both, so
+   there is no seam. This module paints that wear into the terrain itself:
    - a top-down wear map (2 texels a metre) is rasterised from the road network: for each texel, how near it is to a
      path's middle. Every path writes the most worn value, so crossings and merges are one worn patch (a union);
-   - the terrain shader (000 ground(), worn16) lays bare red-brown earth over that, with a ragged edge where grass
-     tufts creep in, packed darker ruts (two on a cart lane, one trodden line on a footpath), the green strip
-     between a lane's ruts, scattered pebbles, trampled browner grass along the edges, and puddles in the ruts after
-     rain (the field wetness WEB16 already gives the ground);
+   - the terrain shader (000 ground(), worn16) lays bare earth over that, as in the fourth photo: fine sandy brown earth
+     down the middle, darker coarse gravel crowding the edges and crumbling out as loose stones into the grass,
+     trampled browner grass beside it, and after rain darker earth with puddles in the low spots (the field wetness
+     WEB16 already gives the ground). No ruts and no lines: nothing modern;
    - the old tile ribbons, their edge strips and junction caps are no longer drawn for footpaths and dirt lanes where
-     the ground below is natural terrain (049 roads()). Cobbled streets keep their stones and curbs.
+     the ground below is natural terrain (054h roads111, 049 roads()). Cobbled streets keep their stones and curbs;
+   - the Meadow Path (RT[12]): the same earth, with long grass tufts and wildflower patches planted thick along both
+     sides (the meadow's own meshes, 055zc), put into the grass-edge cells each time they are rebuilt (031).
    Soil colour: Tenerife's lowland and mid-slope soils are brown to reddish-brown, from weathered volcanic ash and
-   basalt [S/G, see docs/WORN-PATHS.md]. Cost: one 640x640 two-channel texture, rebuilt only when the road network
-   changes, and one texture read per ground pixel. Nothing per frame on the CPU. */
+   basalt; the path is a sandy brown, after the photo [S/G, see docs/WORN-PATHS.md]. Cost: one 640x640 two-channel
+   texture, rebuilt only when the road network changes, and one texture read per ground pixel. Nothing per frame on
+   the CPU. */
 (function () {
   'use strict';
   const R = 2, N = SX * R, A = { on: true, tex: null, key: '', builds: 0, ms: 0, cells: 0, data: null, lost: false };
@@ -62,7 +67,7 @@
       if (p === progT && p.u.uPathOn) {
         if (!A.on || !running) { gl.uniform1f(p.u.uPathOn, 0); return r; }
         const now = performance.now();
-        if (now - lastCheck > 400 || !A.tex) { lastCheck = now; const k = keyNow(); if (k !== lastKey || !A.tex) { lastKey = k; A.key = k; build(); } }
+        if (now - lastCheck > 400 || !A.tex) { lastCheck = now; const k = keyNow(); if (k !== lastKey || !A.tex) { lastKey = k; A.key = k; build(); A.netChanged(); } }
         const act = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE9); gl.bindTexture(gl.TEXTURE_2D, A.tex); gl.activeTexture(act);
         gl.uniform1i(p.u.uPathM, 9); gl.uniform1f(p.u.uPathOn, 1); gl.uniform1f(p.u.uPathW, 1 / SX);
       }
@@ -74,6 +79,31 @@
      worn instead (049 roads()) */
   A.paints = (T, x, z) => A.on && dirt(T) && typeof rfCell === 'function' && rfCell(Math.floor(x), Math.floor(z));
   A.rebuild = () => { lastKey = ''; };
+  /* ---------- the Meadow Path: worn earth with long grass and wildflowers along both sides ---------- */
+  RT[12] = { id: 12, n: 'Meadow Path', w: 1, blk: 'path', cap: 3, cost: 1, tier: 1, lv: 1, noise: 0, spd: 1, verge: .9, meadow: 1, d: 'A trodden earth path with long grass and wildflowers thick along both sides. Quiet and slow, and pleasant to walk.' };
+  A.meadow = 0;
+  function meadowScatter() {
+    if (typeof EDGE116 === 'undefined' || typeof IB82 === 'undefined' || !IB82.M.edgeg116m0) return; A.meadow = 0;
+    const q = S.quality ?? 1, step = q >= 2 ? .28 : q >= 1 ? .36 : .5, D = A.data;
+    const put = (x, z, m, sc) => { let y = null; try { y = terrainPoint111(x, z); } catch (_) {} if (y == null) y = groundY(Math.floor(x), Math.floor(z)) + 1; const k = (x >> 4) + ',' + (z >> 4);
+      let c = EDGE116.cells.get(k); if (!c) { c = { x: (Math.floor(x / 16) + .5) * 16, z: (Math.floor(z / 16) + .5) * 16, y, it: [] }; EDGE116.cells.set(k, c); } c.it.push([m, x, y - .02, z, sc]); EDGE116.n++; A.meadow++; };
+    for (const s of net.segs) {
+      const T = RT[s.t]; if (!T || !T.meadow) continue; const Sm = segSamples(s); if (!Sm || Sm.length < 2) continue; const h = T.w / 2;
+      for (let k = 1; k < Sm.length; k++) { const a = Sm[k - 1], b = Sm[k], L = Math.hypot(b.p[0] - a.p[0], b.p[1] - a.p[1]), n = Math.max(1, Math.round(L / step));
+        for (let j = 0; j < n; j++) { const t = j / n, px = a.p[0] + (b.p[0] - a.p[0]) * t, pz = a.p[1] + (b.p[1] - a.p[1]) * t, nx = a.nx + (b.nx - a.nx) * t, nz = a.nz + (b.nz - a.nz) * t, nl = Math.hypot(nx, nz) || 1;
+          for (const side of [-1, 1]) { const hh = i => hash81(Math.floor(px * 3) * 7 + i + (side > 0 ? 991 : 0), Math.floor(pz * 3) * 5 + i, 1600 + i);
+            const o = side * (h + .08 + hh(1) * hh(2) * 1.05), x = px + nx / nl * o, z = pz + nz / nl * o, X = Math.floor(x), Z = Math.floor(z);
+            if (X < 2 || Z < 2 || X >= SX - 2 || Z >= SZ - 2) continue; const g = groundY(X, Z); if (g < SEA + 1) continue; const gb = world[IDX(X, g, Z)]; if (gb !== GRASS && gb !== DIRT && gb !== BID.path) continue; if (get(X, g + 1, Z)) continue;
+            if (lotAt[X + Z * SX] > 0) continue; if (Math.abs(groundY(X + 1, Z) - g) > 1 || Math.abs(groundY(X, Z + 1) - g) > 1) continue;
+            if (D && D[(Math.floor(x * R) + Math.floor(z * R) * N) * 2] > 80) continue; /* on a path's earth (this one's or a crossing path's) */
+            const patch = hash81(Math.floor(x / 3), Math.floor(z / 3), 1620), flw = hh(3) < (patch > .55 ? .5 : .14);
+            put(x, z, flw ? 'edgef116m' + Math.floor(hh(4) * 3) : 'edgeg116m' + Math.floor(hh(5) * 4), flw ? .85 + .4 * hh(6) : 1.1 + .55 * hh(6));
+            if (!flw && hh(7) < .4) put(x + (hh(8) - .5) * .5, z + (hh(9) - .5) * .5, 'edgeg116m' + Math.floor(hh(10) * 4), 1 + .5 * hh(11)); } } } }
+  }
+  if (typeof l116EdgeBuild === 'function') { const old = l116EdgeBuild; l116EdgeBuild = function () { const r = old.apply(this, arguments); try { meadowScatter(); } catch (e) { A.err = String(e && e.message || e); } return r; }; }
+  /* a new or changed path rebuilds the grass edge at once (it otherwise waits for the world to change) */
+  let netSeen = '';
+  A.netChanged = () => { const k = net.ver + ':' + net.segs.length; if (k === netSeen) return; netSeen = k; try { if (typeof EDGE116 !== 'undefined' && net.segs.some(s => RT[s.t] && RT[s.t].meadow)) EDGE116.ver = -1; } catch (_) {} };
   HH.worn16 = A; window.WORN16 = A;
 })();
 /* ===================== [WORN16] END ===================== */

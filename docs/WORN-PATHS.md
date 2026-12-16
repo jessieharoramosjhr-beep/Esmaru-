@@ -19,9 +19,14 @@ Jessie, 16 December: "the paths are intersections all ugly". Jessie sent four ph
   trampled and browner.
 - **How grass edges look.** Plants are lost along the edges as well as on the tread, and shrubs close to the path thin
   out [S: CSIRO, South Australian woodland trails]. In game, the edge is ragged, with tufts creeping in.
-- **Two ruts and a green middle.** A cart lane has two wheel ruts with a strip of grass between them, which the wheels
-  miss [G: Jessie's photo 3; hooves and feet still wear the middle where people walk].
-- **Puddles.** After rain, the compacted ruts hold water, because compaction cuts infiltration [G, from the USDA
+- **The look, from Jessie's fourth photo.** Jessie (16 December): "it should look like the fourth photo, the others
+  just happen to be in modern day". So the path is fine, sandy earth down the middle, with coarse gravel crowding its
+  edges and crumbling out into the grass as loose stones. There are no wheel ruts, no grass strip between ruts and
+  no lines.
+- **The Meadow Path.** Jessie: "keep the grass and flowers on the side as a different type of path". It is the same
+  earth with long grass and wildflower patches thick along both sides, like the path trodden through long grass in the
+  first photo. Plants close to the tread are trampled, but those just beyond it grow on [S: Dale & Weaver; CSIRO].
+- **Puddles.** After rain, compacted low spots hold water, because compaction cuts infiltration [G, from the USDA
   compaction finding].
 - **Crossings.** Where two paths meet, the ground is worn by both, so a crossing is one worn patch with no seam [G]. This
   is why the wear map takes the most worn value of every path at each point.
@@ -33,8 +38,8 @@ Jessie, 16 December: "the paths are intersections all ugly". Jessie sent four ph
   old, lying over older red tropical paleosols [S: Quantin et al., IRD].
 - **Andosols** are the main volcanic soils of Tenerife, La Gomera and El Hierro [S: Fernández Caldas & Tejedor Salguero,
   ULPGC].
-- **In game.** The worn earth is a warm red-brown that varies across the ground, paler and dustier when dry and darker
-  when wet [G].
+- **In game.** The worn earth is a sandy brown with darker gravel at its edges, after Jessie's photo. It is paler and
+  dustier when dry and darker when wet [G].
 - **Gap.** No source gives the colour of the earth on a 1400s path in a particular district. The shade is chosen within
   the red to brown range the sources describe.
 

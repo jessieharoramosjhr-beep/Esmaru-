@@ -17,8 +17,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const shot = async n => { await page.waitForTimeout(700); await page.screenshot({ path: path.join(OUT, n + '.png'), timeout: 90000 }).catch(() => console.log('(shot timed out)')); };
   const skip = () => page.evaluate(async () => { for (const b of document.querySelectorAll('button')) if (/Skip the tour|^Resume$|^Go on$|^Close$|^Continue$/.test(b.textContent.trim()) && b.getClientRects().length) { const t = b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t + '$')) b.click(); break; } }).catch(() => {});
   for (let i = 0; i < 5; i++) { await skip(); await page.waitForTimeout(800); }
-  const site = await G(`(() => { const ok = (x, z) => { const g = terrainHeights[x + z * SX]; if (g <= SEA + 1) return false; for (let dz = -16; dz <= 16; dz += 2) for (let dx = -16; dx <= 16; dx += 2) { const X = x + dx, Z = z + dz; if (X < 3 || Z < 3 || X >= SX - 3 || Z >= SZ - 3) return false; const h = terrainHeights[X + Z * SX]; if (Math.abs(h - g) > 2 || lotAt[X + Z * SX] || roadG[X + Z * SX] || world[IDX(X, h + 1, Z)] === WATER) return false; } return !props.some(p => Math.hypot(p.cx - x, p.cz - z) < 18); };
-    for (let r = 0; r < 120; r += 3) for (let a = 0; a < 16; a++) { const x = Math.round(P.x + Math.sin(a * .39) * r), z = Math.round(P.z + Math.cos(a * .39) * r); if (x > 18 && z > 18 && x < SX - 18 && z < SZ - 18 && ok(x, z)) return [x, z]; } return null; })()`);
+  const site = await G(`(() => { const ok = (x, z) => { const g = terrainHeights[x + z * SX]; if (g <= SEA + 1) return false; for (let dz = -14; dz <= 14; dz += 2) for (let dx = -14; dx <= 14; dx += 2) { const X = x + dx, Z = z + dz; if (X < 3 || Z < 3 || X >= SX - 3 || Z >= SZ - 3) return false; const h = terrainHeights[X + Z * SX]; if (Math.abs(h - g) > 3 || lotAt[X + Z * SX] || roadG[X + Z * SX] || world[IDX(X, h + 1, Z)] === WATER) return false; } return !props.some(p => Math.hypot(p.cx - x, p.cz - z) < 12); };
+    for (let r = 0; r < 200; r += 3) for (let a = 0; a < 16; a++) { const x = Math.round(P.x + Math.sin(a * .39) * r), z = Math.round(P.z + Math.cos(a * .39) * r); if (x > 16 && z > 16 && x < SX - 16 && z < SZ - 16 && ok(x, z)) return [x, z]; } return null; })()`);
   if (!site || typeof site === 'string') { console.log('FAIL no open ground', site); await browser.close(); server.close(); process.exit(1); }
   const [X, Z] = site; console.log('    site', site);
   const laid = await J(`(() => { const X = ${X}, Z = ${Z}, r = []; town.coin = Math.max(town.coin, 4000);
@@ -27,6 +27,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     lay([X + .5, Z - 12], null, [X + .5, Z + 12], 1);                 /* a footpath crossing it */
     lay([X - 12, Z + 9], [X - 6, Z + 3], [X + 8, Z + 1], 1);          /* a footpath merging into the lane at a shallow angle */
     lay([X + 9, Z - 10], [X + 8, Z], [X + 10, Z + 11], 2);            /* a second lane crossing the first, curving */
+    lay([X - 13, Z - 6], [X - 8, Z - 12], [X - 2, Z - 10], 12);        /* a Meadow Path: grass and flowers along both sides */
     return { r, segs: net.segs.length, nodes: net.nodes.length }; })()`);
   console.log('    laid', JSON.stringify(laid));
   ok(laid && laid.r && laid.r.filter(x => x === 'ok').length >= 3, 'the lanes and footpaths are laid (' + (laid && laid.r) + ')');
@@ -40,9 +41,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(st.roads && st.roads.worn16 > 20, 'dirt paths on natural ground are worn into the terrain, not laid as tiles (' + (st.roads && st.roads.worn16) + ' spans)');
   /* the crossing is one worn patch: the wear at the lane-footpath crossing is as high as at the middle of either */
   const wear = await J(`(() => { const N = SX * 2, D = WORN16.data, at = (x, z) => { let m = 0; for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) m = Math.max(m, D[(Math.floor(x * 2) + dx + (Math.floor(z * 2) + dz) * N) * 2]); return m; };
-    return { cross: at(${X} + .5, ${Z} + .5), lane: at(${X} - 10, ${Z} + .5), foot: at(${X} + .5, ${Z} - 8), grass: D[(Math.floor((${X} - 6) * 2) + Math.floor((${Z} - 9) * 2) * N) * 2], laneFlag: D[(Math.floor((${X} - 10) * 2) + Math.floor((${Z} + .5) * 2) * N) * 2 + 1] }; })()`);
+    return { cross: at(${X} + .5, ${Z} + .5), lane: at(${X} - 10, ${Z} + .5), foot: at(${X} + .5, ${Z} - 8), grass: D[(Math.floor((${X} + 5) * 2) + Math.floor((${Z} - 8) * 2) * N) * 2], meadowPath: at(${X} - 7.75, ${Z} - 10) }; })()`);
   console.log('    wear', JSON.stringify(wear));
-  ok(wear.cross >= 230 && wear.lane >= 230 && wear.foot >= 200 && wear.grass === 0 && wear.laneFlag === 255, 'the crossing is worn as one (no seam), the grass away from paths is untouched, a lane is marked for ruts');
+  ok(wear.cross >= 230 && wear.lane >= 230 && wear.foot >= 200 && wear.grass === 0 && wear.meadowPath >= 200, 'the crossing is worn as one (no seam), the grass away from paths is untouched, the Meadow Path is worn earth too');
+  for (let i = 0; i < 20 && !(await G('WORN16.meadow') > 40); i++) await page.waitForTimeout(500);
+  const md = await J(`({ meadow: WORN16.meadow, err: WORN16.err || '', edges: typeof EDGE116 !== 'undefined' ? EDGE116.n : -1 })`); console.log('    meadow', JSON.stringify(md));
+  ok(md.meadow > 40 && !md.err, 'the Meadow Path has long grass and wildflowers along both sides (' + md.meadow + ' planted)');
   /* shots: eye height looking along the lane, then from above */
   const look = async (x, z, y, yaw, pitch) => { await G(`(() => { try { setCamera63('first'); } catch (_) {} P.x = ${x}; P.z = ${z}; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + ${y}; P.vx = P.vy = P.vz = 0; P.yaw = ${yaw}; P.pitch = ${pitch}; tod = .42; WX.r = 0; return 1; })()`); };
   const sky = async (y, pitch) => { await G(`(() => { try { setCamera63('third'); } catch (_) {} paused = true; P.x = ${X} - 2; P.z = ${Z} + 9; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + ${y}; P.vx = P.vy = P.vz = 0; P.yaw = Math.PI; P.pitch = ${pitch}; return 1; })()`); };
@@ -50,6 +54,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await look(X + .5, Z - 11, .05, Math.PI, -.22); await shot('2-footpath-to-crossing');
   await sky(9, -1.0); await shot('3-crossings-above');
   await sky(16, -1.35); await shot('4-network-top');
+  await G('paused = false'); await look(X - 13.5, Z - 5.5, .05, -.69, -.2); await shot('4b-meadow-path-eye');
   await G('paused = false');
   /* after rain: puddles lie in the ruts */
   await G(`(() => { try { if (typeof WEB16 !== 'undefined' && WEB16.F && WEB16.F.water) WEB16.F.water.fill(1); } catch (_) {} for (const c of chunks) c.built = false; dirtyChunks && [...Array(NCX * NCZ).keys()].forEach(i => dirtyChunks.add(i)); return 1; })()`);
