@@ -35,7 +35,7 @@ const COOK16 = (() => {
      4 seared (charred outside, raw at the bone), 8 smoke-tainted, 16 human, 32 Pale */
   const Q = {}; const q = id => Q[id] || (Q[id] = []);
   function sync(id) { const a = q(id), n = Math.max(0, inv[id] | 0); while (a.length > n) a.shift(); return a; }
-  function popFlag(id) { const a = sync(id), n = inv[id] | 0; if (!a.length || !n) return 0; return a.length >= n || Math.random() < a.length / n ? a.shift() : 0; }
+  function popFlag(id, done) { const a = sync(id), n = (inv[id] | 0) - (done | 0); /* pieces already popped this batch are still on the stack */ if (!a.length || n <= 0) return 0; return a.length >= n || Math.random() < a.length / n ? a.shift() : 0; }
   function pushFlags(id, f, n) { const a = q(id); for (let i = 0; i < n; i++) a.push(f); if (a.length > 200) a.splice(0, a.length - 200); }
   const GROUP = { boar72: 1, wolf72: 1, lynx72: 1, rat72: 1, seal72: 1, dove72: 2, reedhen72: 2, crane72: 2, auk72: 2, shearwater72: 2, owl72: 2, eagle72: 2, vulture72: 2, lizard72: 3, tortoise72: 3, viper72: 3 };
   /* butchering tags the meat with where it came from; a fire-killed beast is half cooked already */
@@ -52,8 +52,10 @@ const COOK16 = (() => {
   const AT = { o: null, k: 0, d: 0 };
   function fireHere(x, z) {
     AT.o = null; AT.k = 0; if (typeof FIRE16 === 'undefined') return AT; const L = FIRE16.list(); let best = 1e9;
-    for (let i = 0; i < L.n; i++) { const o = L.HP[i], k = o.k; if (k < 1 || k > 4) continue; const d = Math.hypot(o.x - x, o.z - z);
-      const ok = k <= 2 ? d < 3.2 : k === 3 ? d < o.r - 2.5 && d > o.r - 8.5 : d < 8 && o.d > .2; if (!ok) continue;
+    for (let i = 0; i < L.n; i++) { const o = L.HP[i], k = o.k; if (k < 1 || k > 4) continue; let d = Math.hypot(o.x - x, o.z - z);
+      /* a wildfire hotspot is the centre of an 8 m WEB16 cell of burning ground: measure to the edge of the burning square */
+      if (k === 4) { const hc = (typeof WEB16 !== 'undefined' && WEB16.CELL || 8) / 2; d = Math.hypot(Math.max(0, Math.abs(o.x - x) - hc), Math.max(0, Math.abs(o.z - z) - hc)); }
+      const ok = k <= 2 ? d < 3.2 : k === 3 ? d < o.r - 2.5 && d > o.r - 8.5 : d < 4.5 && o.d > .2; if (!ok) continue;
       const score = d + (k >= 3 ? 4 : 0); if (score < best) { best = score; AT.o = o; AT.k = k; AT.d = d; } }
     return AT;
   }
@@ -82,7 +84,7 @@ const COOK16 = (() => {
       tick: (dt) => { const G = fireHere(P.x, P.z); if (!G.o || G.k !== k || !(inv[id] > 0) || P.burn16 > 0) { stopAct(false); return; }
         CUR.t += dt || 0; if (Math.random() < .012) { CUR.flare = 1; try { sfx.hiss && sfx.hiss(); } catch (_) {} } },
       end: () => { CUR.on = false; const m = Math.min(n, inv[id] | 0); if (!m) return; let sear = 0;
-        for (let i = 0; i < m; i++) { let f = popFlag(id) & ~4; if (id === 'flesh1195') f |= 16; if (id === 'palemeat16') f |= 32;
+        for (let i = 0; i < m; i++) { let f = popFlag(id, i) & ~4; if (id === 'flesh1195') f |= 16; if (id === 'palemeat16') f |= 32;
           if (Math.random() < (fierce ? .45 : .04)) { f |= 4; sear++; } if (k === 3) f |= 8; pushFlags(R[0], f, 1); }
         takeItem(id, m); giveItem(R[0], m); ST.cooked += m; ST.seared += sear; G.cooked = (G.cooked || 0) + 1;
         if (id === 'flesh1195') try { const d = med71(); if (d && d.fleshSources1) { d.cookedFleshSources1 = d.cookedFleshSources1 || []; for (let i = 0; i < m && d.fleshSources1.length; i++) { const s = d.fleshSources1.shift(); d.cookedFleshSources1.push(s); try { paleMarkEvidence('handling human remains', s); } catch (_) {} } } } catch (_) {}

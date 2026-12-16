@@ -274,7 +274,9 @@ const FIRE16 = (() => {
       if (down && e.burnDose16 < 8.3) crawl(e, dt); }
     else { const g = e.v.fire16go && e.v.fire16go.why === 'panic' ? e.v.fire16go : (e.v.fire16go = { x: 0, z: 0, why: 'panic' }), k = (+e.id || 1) * 1.7, t = performance.now() / 1000, sl = e.burnDose16 > 6.2 ? 2.5 : 6;
       g.x = e.x + Math.sin(k + t * 1.1) * sl; g.z = e.z + Math.cos(k * .7 + t * 1.4) * sl; }
-    if (e.burnDose16 > 9 && !e.dead) { e.burn16 = 0; e.v.deathCause69 = 'burned'; e.v.fire16go = null; e._dyFwd = true; ST.burned++; burnedNames.add(e.v.name); bodyFire.set(e.v.name, 22 + R() * 10); hpT = 0; try { socLog72('fire', e.v.name + ' burned to death.'); } catch (_) {} try { villagerDies(e); } catch (err) { console.warn('fire16', err); } return; }
+    if (e.burnDose16 > 9 && !e.dead) { e.burn16 = 0; e.v.deathCause69 = 'burned'; e.v.fire16go = null; e._dyFwd = true; ST.burned++; burnedNames.add(e.v.name); bodyFire.set(e.v.name, 22 + R() * 10); hpT = 0; try { socLog72('fire', e.v.name + ' burned to death.'); } catch (_) {} try { villagerDies(e); } catch (err) { console.warn('fire16', err); }
+      /* the shared death rolls the fall again (008 murder): the burned go down on their faces, so set it after, and on a body already laid */
+      e._dyFwd = true; for (const p of props) if (p.tid === 'body' && p.victim === e.v.name) p.fallFwd63 = true; return; }
     if (e.burn16 <= 0) outFire(e);
   }
   /* the flames are out (rolled, smothered, rain or water): back on their feet, hurt */
