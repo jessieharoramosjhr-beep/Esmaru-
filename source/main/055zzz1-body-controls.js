@@ -97,12 +97,16 @@ const BODYPAD16 = (() => {
   /* pressed this frame, released this frame, and held long. A hold needs its time AND three looks at the pad: one long
      frame (a hitch on a phone) must not turn a tap into a hold (the lesson of 035's old whistle). Module scope, so the
      frame allocates nothing. */
-  let FT = 0;
-  const pr = i => raw[i] && !rawPrev[i], rl = i => !raw[i] && rawPrev[i], long = (i, t0, d) => raw[i] && FT - t0 >= d && seen[i] >= 3;
+  /* 16 Dec, on the pad in the caves at 1-2 fps: three looks still came in a quick tap (a tap spans three slow frames and
+     two seconds), so View gave the clean view instead of the map and D-pad up the wheel instead of holstering. Held
+     time now builds frame by frame and each frame counts for at most 0.08 s: above 12.5 fps nothing changes, below it a
+     tap stays a tap. */
+  let FT = 0, FDT = 0; const held = new Float32Array(N);
+  const pr = i => raw[i] && !rawPrev[i], rl = i => !raw[i] && rawPrev[i], long = (i, t0, d) => raw[i] && FT - t0 >= d && held[i] >= d && seen[i] >= 3;
   /* the frame's work: physical (raw) in, logical (L) out */
   function frame(g) {
-    const t = now(), b = g.buttons; FT = t;
-    for (let i = 0; i < N; i++) { const x = b[i]; rawPrev[i] = raw[i]; raw[i] = !!(x && (x.pressed || x.value > .5)); seen[i] = raw[i] ? Math.min(seen[i] + 1, 9999) : 0; L[i] = false; }
+    const t = now(), b = g.buttons; FDT = FT > 0 ? Math.min(.08, Math.max(0, t - FT)) : 0; FT = t;
+    for (let i = 0; i < N; i++) { const x = b[i]; rawPrev[i] = raw[i]; raw[i] = !!(x && (x.pressed || x.value > .5)); seen[i] = raw[i] ? Math.min(seen[i] + 1, 9999) : 0; held[i] = raw[i] ? (rawPrev[i] ? held[i] + FDT : 0) : 0; L[i] = false; }
     const F = fight();
     /* B, Y (passing through or held back for the list), Menu, D-pad up, touchpad */
     L[1] = raw[1]; L[9] = raw[9]; L[12] = raw[12]; L[17] = raw[17] || T.pulse17 > 0; if (T.pulse17 > 0) T.pulse17--;

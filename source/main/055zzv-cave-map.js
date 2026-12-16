@@ -75,7 +75,7 @@ const CAVEMAP16 = (() => {
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#eee1bd'; g.font = '600 13px Georgia,serif';
       g.fillText('Underground · ' + (api.n ? 'the tunnels you have walked' : 'no tunnels walked yet') + ' · X: the surface', 12, 22);
       g.restore(); api.ST.draws++;
-    } catch (_) {}
+    } catch (e) { api.err = String(e && e.message || e); }
     return r; }; }
   function toggle() { api.on = !shown(); try { map8Draw(); } catch (_) {} const b = document.getElementById('cavemap16b'); if (b) b.textContent = 'Underground: ' + (shown() ? 'on' : 'off'); }
   { const old = map8Open; map8Open = function () { api.on = null; const r = old.apply(this, arguments);

@@ -1142,7 +1142,8 @@ function padWalkRD(B,pr,rl,lx,ly,rx,ry,dt){
     else interact111(L,focusV);
   }
   /* D-pad up: tap to ready or holster (or drop an improvised weapon); hold for the weapon wheel, pick with the right stick and let go. */
-  if(pr(12))RDP.upT=now;if(B[12]&&RDP.upT!=null&&now-RDP.upT>.22&&!CB.wheel)wheelShow(true);
+  /* 16 Dec: the hold builds frame by frame, at most 0.08 s a frame, so a tap across slow frames (1-2 fps in a cave, a hitch on a phone) stays a holster and does not open the wheel */
+  if(pr(12)){RDP.upT=now;RDP.upH=0}else if(B[12]&&RDP.upT!=null)RDP.upH=(RDP.upH||0)+Math.min(.08,dt||0);if(B[12]&&RDP.upT!=null&&now-RDP.upT>.22&&(RDP.upH||0)>.22&&!CB.wheel)wheelShow(true);
   if(rl(12)){if(CB.wheel){wheelDone()}else if(RDP.upT!=null){if(CB.imp105)impDrop111();else{CB.holster=!CB.holster;toast('hol',CB.holster?'Weapon holstered.':'Weapon drawn.',1200);sfx.ui&&sfx.ui()}}RDP.upT=null}
   /* R3: switch target; with no one else in front it clears the lock. Not locked: recentre (creative: flight). */
   if(pr(11)){if(focusPadR3()){}else if(CB.lock){const e=cbFind(10,.1,CB.lock);if(e)CB.lock=e;else{CB.lock=null;CB.soft=false}}else{P.pitch=0;if(mode==='creative'){P.flying=!P.flying;updateFlyUI()}}}

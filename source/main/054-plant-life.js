@@ -474,7 +474,7 @@ function plTrunkHit(x, y, z, hw) {
   for (const t of treeCanopies) {
     if (!t || !t._rad || t._phase === 'gone' || t._phase === 'fallen') continue;
     if (Math.abs(t.x - x) > t._rad + 2 || Math.abs(t.z - z) > t._rad + 2) continue;
-    if (Math.hypot(t.x - x, t.z - z) < t._rad + reach && y < t.y + Math.max(1.2, (t._vh || 4) * .72)) return true;
+    if (Math.hypot(t.x - x, t.z - z) < t._rad + reach && y < t.y + Math.max(1.2, (t._vh || 4) * .72) && y > t.y - 1.2) return true;   /* 16 Dec: and not from far below the tree (a body in a lava tube under it was stopped dead) */
   }
   return false;
 }

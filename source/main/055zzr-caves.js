@@ -44,7 +44,7 @@ const CAVES16 = (() => {
       const floor = f + (bench ? 1 : 0) + (opt && opt.channel && !edge ? -1 : 0);
       for (let y = floor + 1; y <= top; y++) setB(a, y, b, opt && opt.water && y <= f && !edge ? WATER : AIR);
       if (opt && opt.water && !edge) { setB(a, f, b, WATER); setB(a, f - 1, b, WATER); setB(a, f - 2, b, STONE); }
-      else if (world[IDX(a, floor, b)] === AIR) setB(a, floor, b, STONE);
+      else if (world[IDX(a, floor, b)] === AIR && !(TV7() && openC.has(IDX(a, floor, b)))) setB(a, floor, b, STONE);   /* terrain 7: never floor over space another section already opened */
     }
   }
   /* a tube along a list of points [x, z, floor] */
@@ -57,7 +57,11 @@ const CAVES16 = (() => {
     }
     /* breakdown: blocks fallen from the roof, here and there */
     if (!(opt && opt.water)) for (let i = 2; i < pts.length - 2; i += 3) if (H(pts[i][0], pts[i][1], 11) < .35) {
-      const [x, z, f] = pts[i]; for (let k = 0; k < 3; k++) { const a = Math.floor(x + (H(x, k, 3) - .5) * (w - 2)), b = Math.floor(z + (H(z, k, 5) - .5) * (w - 2)); if (inB(a, f + 1, b) && world[IDX(a, f + 1, b)] === AIR) setB(a, f + 1, b, STONE); } }
+      const [x, z, f] = pts[i]; const q = pts[i + 1], L = Math.hypot(q[0] - x, q[1] - z) || 1, px = -(q[1] - z) / L, pz = (q[0] - x) / L;
+      for (let k = 0; k < 3; k++) { let a, b;
+        if (TV7()) { const sd = (H(x, k, 3) < .5 ? -1 : 1) * (w / 2 - .5 - H(z, k, 5) * .5), al = (H(x + 1, k, 9) - .5) * 1.5; a = Math.floor(x + px * sd + pz * al); b = Math.floor(z + pz * sd - px * al); }   /* terrain 7: against the walls, off the walking line */
+        else { a = Math.floor(x + (H(x, k, 3) - .5) * (w - 2)); b = Math.floor(z + (H(z, k, 5) - .5) * (w - 2)); }
+        if (inB(a, f + 1, b) && world[IDX(a, f + 1, b)] === AIR) setB(a, f + 1, b, STONE); } }
     api.tubes.push(T); return T;
   }
   const surf = (x, z) => { x = Math.floor(x); z = Math.floor(z); return x < 0 || z < 0 || x >= SX || z >= SZ ? -1 : terrainHeights[x + z * SX]; };
@@ -120,6 +124,15 @@ const CAVES16 = (() => {
       terrainHeights[a + b * SX] = Math.max(terrainHeights[a + b * SX], want); }
     return n;
   }
+  /* terrain 7: along every dry tube's walking line, a block and a half wide, two blocks of headroom over the floor, so
+     a crossing tube's floor, a bench or a breakdown block never shuts the way (found walking in on the pad, 16 Dec) */
+  function clearWay() {
+    for (const T of api.tubes) { if (T.tag === 'river') continue; const pts = T.pts;
+      for (let i = 0; i < pts.length - 1; i++) { const [x0, z0, f0] = pts[i], [x1, z1, f1] = pts[i + 1], L = Math.hypot(x1 - x0, z1 - z0) || 1, px = -(z1 - z0) / L, pz = (x1 - x0) / L;
+        for (let t = 0; t <= L; t += .5) { const k = t / L, f = Math.round(f0 + (f1 - f0) * k), x = x0 + (x1 - x0) * k, z = z0 + (z1 - z0) * k;
+          for (let sd = -.75; sd <= .75; sd += .75) { const a = Math.floor(x + px * sd), b = Math.floor(z + pz * sd);
+            for (let y = f + 1; y <= f + 2; y++) { const c = IDX(a, y, b); if (inB(a, y, b) && world[c] !== AIR && world[c] !== WATER) setB(a, y, b, AIR); } } } } }
+  }
   function openSky(pts) {      /* where the roof is thinnest, it has fallen in */
     let bi = -1, bt = 99; for (let i = 3; i < pts.length - 3; i++) { const [x, z, f] = pts[i], t = surf(x, z) - (f + 4); if (t >= 1 && t < bt) { bt = t; bi = i; } }
     if (bi < 0 || bt > 3) return null; const [x, z, f] = pts[bi];
@@ -175,6 +188,7 @@ const CAVES16 = (() => {
     for (let i = 0; i < C.length && api.mouths.length < 3; i++) { const e = entrance(C[i], keep); if (!e) { skip('nomouth'); continue; }
       tube(e.pts, 4, 4, { bench: true }, 'entrance'); const m = e.m; const ap = TV7() && e.st > 0 ? apron(m, e.dx, e.dz) : 0;
       api.mouths.push({ x: Math.floor(m[0]), z: Math.floor(m[1]), f: m[2], chamber: i, dx: +e.dx.toFixed(3), dz: +e.dz.toFixed(3), steep: e.st || 0, apron: ap }); markMouth(m, m[2]); openSky(e.pts); }
+    if (TV7()) clearWay();
     for (const j of changed) try { recalcCol(j % SX, (j / SX) | 0); } catch (_) {}
     /* the untouched-island snapshot (054i) learns the caves, so nothing restores the rock */
     try { if (SNAP) for (const j of changed) { const a = j % SX, b = (j / SX) | 0; for (let y = 0; y < SY; y++) { const i = IDX(a, y, b); SNAP.w[i] = world[i]; } SNAP.th[j] = terrainHeights[j]; } } catch (_) {}
@@ -188,6 +202,13 @@ const CAVES16 = (() => {
   { const old = generate; generate = function () { reset(); const r = old.apply(this, arguments); try { build(); } catch (e) { api.err = String(e && e.message || e); try { logErr('caves16 ' + api.err, 'caves16'); } catch (_) {} } return r; }; }
   /* walking: mouths, skylights and the spring leave the smooth ground sheet; drawing: mouths are drawn as blocks */
   { const old = terrainPatch111; terrainPatch111 = function (x, z) { if (api.on && api.cells.has(x + z * SX)) return null; return old(x, z); }; }
+  /* a body in a tube is under the hillside, not on it: the smooth ground sheet of a neighbouring column (its surface
+     far overhead) must not count as ground he is inside. Found on the pad, 16 Dec: walking down the first entrance
+     he stopped dead where the column ahead had natural soil on top, 10 blocks up (bodyBlocked111 said "under the
+     ground"). Inside an open cave cell the block physics decide. */
+  { const old = bodyBlocked111; bodyBlocked111 = function (x, y, z, hw, h, smooth) {
+      if (smooth && api.on && api.openAll && api.openAll.has(IDX(Math.floor(x), Math.floor(y + .05), Math.floor(z)))) smooth = false;
+      return old.call(this, x, y, z, hw, h, smooth); }; }
   { const old = natCol; natCol = function (x, z) { if (api.on && x >= 0 && z >= 0 && x < SX && z < SZ && api.mouthSet.has(x + z * SX)) return false; return old(x, z); }; }
   /* towns and camps founded later keep away from the mouths and skylights */
   /* the spring shaft is not the river's deep water: the river's current (st116InRiver, 030) takes anyone where the ground is

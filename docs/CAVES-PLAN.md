@@ -66,6 +66,11 @@ Each step is its own commit, pushed to the side branch when it passes its test.
     - prefer mouths whose first five blocks outside step down at most one block per block;
     - lay a breakdown apron under any steep mouth: rock heaped from the mouth's own roof fall, six blocks out and
       three wide.
+  - Further down the same tube, a breakdown block on the walking line and rock left at head height where the floor
+    stepped down shut the way. In version 7:
+    - breakdown lies against the walls;
+    - a section never floors over space another section already opened;
+    - a last pass keeps 2 blocks of headroom, a block and a half wide, along every dry tube's walking line.
   - Version 6 worlds keep their caves as carved.
   - Talus at tube entrances is a game inference from the tube's own breakdown [G]. The apron's size is a game choice.
 

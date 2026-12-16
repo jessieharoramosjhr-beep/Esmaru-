@@ -1,5 +1,5 @@
 /* CAVES16 (055zzr): the lava tubes and the cave river, carved when a new world is made, played on the virtual Xbox controller.
-   - a new world is terrain version 6 and has chambers, entrance mouths and the cave river with its spring;
+   - a new world is terrain version 7 (6 brought the caves, 7 walkable mouths and tube floors) and has chambers, entrance mouths and the cave river with its spring;
    - the same seed carves the same caves; an older world (version 5) gets none and its ground is untouched;
    - keep-outs: rock over the chambers and over the river tube, mouths away from the river head and the time caves;
    - reachable: from a mouth, through the tubes, to every chamber and down to the cave river (a flood through the air);
@@ -19,7 +19,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   try {
     await run();
     const R = JSON.parse(await G(`JSON.stringify(__caves16())`)); console.log('caves', JSON.stringify(R));
-    ok(R.on && R.tv >= 6 && !R.err, 'a new world is version 6 and has caves (tv ' + R.tv + ', err ' + (R.err || 'none') + ')');
+    ok(R.on && R.tv >= 7 && !R.err, 'a new world is version 7 and has caves (tv ' + R.tv + ', err ' + (R.err || 'none') + ')');
     ok(R.chambers.length >= 2, 'chambers under the massif (' + R.chambers.length + ')');
     ok(R.mouths.length >= 1, 'entrance mouths in the hillside (' + R.mouths.length + ')');
     ok(R.river && R.river.pts > 6 && R.spring, 'the cave river runs, and rises into the river-head pool as the spring (' + JSON.stringify(R.river && R.river.end) + ')');
@@ -81,7 +81,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     await G(`(()=>{ try{ if(P._swept116){ P._swept116.done=1; delete P._swept116; } }catch(_){} const c=CAVES16.chambers[0]; Object.assign(P,{x:c.x+.5,z:c.z+.5,y:c.f+1.05,vx:0,vy:0,vz:0}); return 1; })()`);
     /* the same seed carves the same caves; an old world gets none */
     const D = JSON.parse(await G(`(()=>{ const h=()=>{ let a=0; for(let i=0;i<world.length;i+=7) a=(Math.imul(a,31)+world[i])|0; return a; }; const A=h(), n0=CAVES16.carved, sd=SEED;
-      generate(sd); const B=h(), n1=CAVES16.carved; generate(sd); const B2=h(), n3=CAVES16.carved; HH_TV=5; generate(sd); const off=!CAVES16.on, n2=CAVES16.carved; HH_TV=6;
+      const tv0=HH_TV; generate(sd); const B=h(), n1=CAVES16.carved; generate(sd); const B2=h(), n3=CAVES16.carved; HH_TV=5; generate(sd); const off=!CAVES16.on, n2=CAVES16.carved; HH_TV=tv0;
       return JSON.stringify({ same: B===B2&&n1===n3, n0, n1, off, n2 }); })()`));
     console.log('determinism', JSON.stringify(D));
     ok(D.same && D.n0 === D.n1, 'the same seed carves the same caves (' + D.n0 + ' blocks)');
