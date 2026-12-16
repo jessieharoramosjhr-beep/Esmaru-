@@ -170,7 +170,69 @@ Each step is its own commit, pushed to the side branch when it passes its test.
 Each step is pushed to the side branch as it passes. The clothes-fitting work (CLOTHFIT16) waits until the caves are
 done, unless Jessie says otherwise.
 
-## Decisions for Jessie
+## Jessie's answers (16 Dec) and what the Game Bible already says
+- **Answers.** New worlds only. Keilan lines are written from the language brief. Burning a Pale home is allowed, and
+  the Pale's lasting hatred is the cost. The Castilian Pale house is my call: a poorer version of the village family
+  house, built from what they carried down. That is easier to build and truer to Pale who scavenge.
+- **Added by Jessie.**
+  - A tunnel map that unlocks as you walk. It is its own underground layer of the map: only the tubes you have walked
+    are drawn, by level, with the mouths you have found.
+  - Becoming Pale. It is in the game (Game Bible, 119.5): when you die infected you choose to wake as a Pale One or
+    pass the story on (`beginPalePlayer71`). In campaign mode turning goes there; outside it, turning still ends at a
+    checkpoint. I will check which happens in the current One Story start and make waking Pale reachable there.
+- **The Hollows (Game Bible, 119.5) stay as they are, and the caves join them.**
+  - The **Quiet Hearth** (*Keila Silvu*) is where the speaking Pale copy village life and get it wrong.
+  - The **Rookery** (*Humensa*, "in the dark") is where the feral ones sleep.
+  - The engine burns any Pale who is outside in daylight. **So the caves are where the Pale go by day**: feral Pale
+    sleep in Level I near the mouths (the Rookery's way down), and speaking Pale walk from the Quiet Hearth to the
+    nearest mouth at dawn.
+  - **The halls of the ancestors.** In the Level II chambers, the whole Pale, who remember properly, build their past
+    homes right, where the Quiet Hearth gets them wrong. Ruuvatan (Íñigo de Varela, a Palos sailor who has eaten ten
+    or more) is the first to build a Castilian house underground.
+  - The hollows already move deeper when the colony grows toward them; with caves, the last move is underground.
+- **A Pale player** shelters in the caves by day, can enter the halls without being attacked once the Quiet Hearth has
+  welcomed them, and can build a past-life home there like any whole Pale.
+- **The Keilan names** follow the brief's sound rules (m n t k s h v l r th; open syllables or a final n, l or s): the
+  caves are the ancestors' place, and the lines use *nunuli* (grandparents), *nuvetanli* (the Pale, "those who came
+  home") and the evidence endings.
+
+## The art brief's standards, applied to the caves
+From `docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx` (read 16 Dec). The first carve pass breaks the never list: the
+chamber screenshot (`qa/caves/1-chamber-dark.png`) is a blocky stone box. Step 2 exists to fix that, and nothing ships
+looking like that.
+- **"Not blocky, voxel, Minecraft."**
+  - The blocks stay underneath for physics.
+  - What you see is a rock shell: a smooth surface fitted over the inside of the carved volume, pushed in and out by
+    noise into bulges, ropy folds, the benches and the hanging lava drips. It is baked once into static buffers, one per
+    chunk, culled by distance and by chunk.
+  - The time caves already cover their blocks this way (`tcDress112`, 054i). The shell sits a little inside the air, so
+    the block faces behind it are hidden.
+- **"Painted realism, muted earth colours, real weight and wear."**
+  - The palette comes from the brief's island colours and Jessie's tube photos: basalt black and grey walls, rust and
+    red-ochre bands where the lava oxidised, a yellow-ochre floor, a glazed sheen on the roof, and white and orange
+    lichen only near mouths and skylights where light reaches.
+  - The colour is baked into vertex colours. No textures, so it costs nothing per frame.
+- **"Night: hearth orange inside, moonlit blue outside, almost no other light"** and "warm hearth light against cold
+  blue dark".
+  - Deep in the tubes it is black.
+  - The only light is a torch, a Pale home's hearth, or a cold blue-grey shaft under a skylight. There is no ambient
+    fill to make it readable.
+  - The fog goes dark blue-black, not grey.
+- **"Quiet dread, not jump scares."**
+  - A figure at the edge of the torchlight; drips; one's own echo; crying that stops.
+  - A Pale home is lit and lived in, and that is the horror ("frightening because they are almost familiar").
+- **Pale homes and the Pale in the halls:**
+  - always of mixed origin, islanders and settlers both;
+  - some copy a work motion with empty hands (washing a bowl, tying a knot);
+  - a Keilan home is a sunken round house of field stone and earth with no glass, timber framing or thatch;
+  - a Castilian home is square stone, wool and iron.
+- **The Pale stay as the brief describes them:** chalk skin, ochre and soot bands and handprints, dirt up the shins, rags
+  of what they wore. Their weight follows their minds (PALE16).
+- **The brief also lists burial caves and cave houses among the island's places.** The halls may hold Keilan dead laid in
+  their skins on the benches, written with care, not as spectacle (CLAUDE.md §4).
+- **Every look step is checked against these lines** in the `qa/caves/` contact sheets before it is committed.
+
+## Decisions for Jessie (answered above)
 1. **Old worlds:** caves only in new worlds (recommended, because carving into an old world can cut through what
    players built), or try to add them to old worlds where nothing has been built?
 2. **Keilan cave warnings:** send the lines in the Keilan language, or should I build them from the existing

@@ -1,0 +1,218 @@
+/* ===================== CAVEROCK16: the lava tubes' rock, drawn as rock and not as blocks (owner claude1) =====================
+   Jessie (16 Dec): "Try to get as close as you can to the photos I provided, the blocky caves is unacceptable". The art brief's
+   never list says the same ("Not blocky, voxel, Minecraft"). The tubes carved by CAVES16 (055zzr) stay blocks underneath,
+   for walking, digging and saves. What is drawn is a rock shell fitted over the inside of the carved space.
+   What the photos show (Jessie's twelve lava-tube photos, docs/CAVES.md; Cueva del Viento):
+     - round and oval tubes, walls that flow, horizontal flow lines and ledges where the lava stood at a level for a while;
+     - roofs crusted with small lava drips ("shark teeth"), dark rock with a grey-white mineral crust on the tips;
+     - floors rough and ropy, golden-brown; patches of rust-orange and ochre where the rock oxidised;
+     - glazed walls that shine in a lamp's light, and a black that swallows everything past the light.
+   How it is drawn (cheap illusions, CLAUDE.md §5):
+     - Shape: the solid/open blocks are blurred and pushed by smooth noise, then a surface is fitted at half-block spacing
+       (surface nets). Built once per 16×16 chunk when the player comes within reach, one chunk a frame, and rebuilt only
+       when that chunk's blocks change. Static buffers; nothing is allocated per frame.
+     - Drips: small cones baked into the same buffer under the roof.
+     - Detail: the fragment shader adds the knobbly crust, the ropy floor and the crevice darkness from the position alone
+       (no textures), and lights it with the shared lights (L116: torches, fires, lamps) at full strength underground, a
+       cold grey-blue from the nearest mouth or skylight by day, and black fog beyond the light.
+     - The block faces that look into the carved space are left out of the chunk meshes (meshChunk is wrapped), so no
+       block edge shows through. Faces of anything placed later, and of rock dug out of the walls, are still drawn.
+   Research: docs/CAVES.md (Jessie's photos, Cueva del Viento), docs/CAVES-PLAN.md (the art brief's standards). */
+const CAVEROCK16 = (() => {
+  const api = { on: false, gen: -1, keys: new Map(), list: [], built: 0, tris: 0, ms: 0, dropped: 0, quads: 0, err: '', open: null, near: null, sky: null, prog: null, lights: 0 };
+  const err = (w, e) => { api.err = w + ': ' + (e && e.message || e); try { logErr('caverock16 ' + api.err, 'caverock16'); } catch (_) {} };
+  const sm = t => t * t * (3 - 2 * t), clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v, ss = (a, b, v) => sm(clamp01((v - a) / (b - a)));
+  const hi = (x, y, z) => { let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(z | 0, 1440662683) ^ Math.imul((SEED | 0) ^ 0x6ca7e, 1274126177); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  function vn(x, y, z) { const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z), fx = sm(x - X), fy = sm(y - Y), fz = sm(z - Z);
+    const a = hi(X, Y, Z), b = hi(X + 1, Y, Z), c = hi(X, Y + 1, Z), d = hi(X + 1, Y + 1, Z), e = hi(X, Y, Z + 1), f = hi(X + 1, Y, Z + 1), g = hi(X, Y + 1, Z + 1), h = hi(X + 1, Y + 1, Z + 1);
+    const x1 = a + (b - a) * fx, x2 = c + (d - c) * fx, x3 = e + (f - e) * fx, x4 = g + (h - g) * fx, y1 = x1 + (x2 - x1) * fy, y2 = x3 + (x4 - x3) * fy; return y1 + (y2 - y1) * fz; }
+  const bit = (B, i) => (B[i >> 3] >> (i & 7)) & 1, setBit = (B, i) => { B[i >> 3] |= 1 << (i & 7); };
+  const isOpenB = b => b === AIR || b === WATER;
+  /* rock as the island made it: unchanged since generation (054i's snapshot, which the carve also writes into), so every
+     kind of natural block counts and anything placed later is still drawn */
+  const natural = i => { const b = world[i]; if (!b || b === WATER) return false; try { const S = typeof TC112 !== 'undefined' && TC112.snap; if (S && S.w) return S.w[i] === b; } catch (_) {} return NATB.has(b); };
+
+  /* ---------- the cave's open cells, the cells beside them, and how far daylight reaches in ---------- */
+  function prep() {
+    const C = typeof CAVES16 !== 'undefined' ? CAVES16 : null;
+    const OS = C && (C.openAll || C.open); if (!C || !C.on || !OS || !OS.size) { if (api.on) drop(); return false; }
+    if (api.gen === C.gen) return true;
+    drop(); const N = SX * SY * SZ, open = new Uint8Array((N + 7) >> 3), near = new Uint8Array((N + 7) >> 3), keys = new Map();
+    for (const i of OS) setBit(open, i);
+    for (const i of OS) { const y = (i / (SX * SZ)) | 0, r = i - y * SX * SZ, z = (r / SX) | 0, x = r - z * SX;
+      for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) { const a = x + dx, b = y + dy, c = z + dz; if (!inB(a, b, c)) continue; setBit(near, IDX(a, b, c));
+        const k = Math.floor(a / CH) + Math.floor(c / CH) * NCX; let K = keys.get(k); if (!K) { K = { k, cx: Math.floor(a / CH), cz: Math.floor(c / CH), y0: b, y1: b, buf: null, n: 0, dirty: true, idx32: false }; keys.set(k, K); } if (b < K.y0) K.y0 = b; if (b > K.y1) K.y1 = b; } }
+    /* daylight: from every open cell that touches the outside air (a mouth, a skylight), walked through the open cells */
+    const sky = new Map(), q = [];
+    for (const i of OS) { const y = (i / (SX * SZ)) | 0, r = i - y * SX * SZ, z = (r / SX) | 0, x = r - z * SX;
+      for (const [dx, dy, dz] of D6) { const a = x + dx, b = y + dy, c = z + dz; if (!inB(a, b, c)) continue; const j = IDX(a, b, c); if (!bit(open, j) && isOpenB(world[j]) && b >= terrainHeights[a + c * SX]) { sky.set(i, 0); q.push(i); break; } } }
+    for (let h = 0; h < q.length; h++) { const i = q[h], d = sky.get(i); if (d >= 24) continue; const y = (i / (SX * SZ)) | 0, r = i - y * SX * SZ, z = (r / SX) | 0, x = r - z * SX;
+      for (const [dx, dy, dz] of D6) { const a = x + dx, b = y + dy, c = z + dz; if (!inB(a, b, c)) continue; const j = IDX(a, b, c); if (!bit(open, j) || sky.has(j)) continue; sky.set(j, d + 1); q.push(j); } }
+    api.open = open; api.near = near; api.sky = sky; api.keys = keys; api.list = [...keys.values()]; api.gen = C.gen; api.on = true; return true;
+  }
+  const D6 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+  function drop() { for (const K of api.list) if (K.buf) { try { gl.deleteBuffer(K.buf.vb); gl.deleteBuffer(K.buf.ib); } catch (_) {} } api.keys = new Map(); api.list = []; api.open = api.near = api.sky = null; api.on = false; api.gen = -1; api.built = 0; api.tris = 0; }
+
+  /* ---------- the colour of the rock where it is (baked into the vertices) ---------- */
+  function colAt(x, y, z, nx, ny, nz, skyK, out, o) {
+    const r1 = vn(x * .16, y * .16, z * .16), r2 = vn(x * .45 + 11, y * .45, z * .45 + 5), band = Math.sin(y * 2.2 + r1 * 5);
+    let r = .17, g = .14, b = .115;                                                      /* dark basalt brown */
+    const mix = (cr, cg, cb, t) => { r += (cr - r) * t; g += (cg - g) * t; b += (cb - b) * t; };
+    mix(.44, .20, .09, ss(.45, .75, r1) * .8);                                           /* rust */
+    mix(.50, .36, .16, ss(.55, .85, r2) * .7);                                           /* ochre */
+    const wallK = 1 - Math.abs(ny), floorK = ss(.4, .8, ny), roofK = ss(.3, .7, -ny);
+    if (band > 0) mix(.50, .36, .16, wallK * ss(.6, .95, band) * .45); else mix(.40, .19, .09, wallK * ss(.6, .95, -band) * .45);   /* flow lines */
+    mix(.40, .33, .22, floorK * (.4 + .4 * r2));                                          /* the brown-gold floor */
+    mix(.12, .10, .09, roofK * .45); mix(.42, .41, .37, roofK * ss(.6, .8, r2) * .5);    /* dark roof, grey crust */
+    mix(.55, .55, .50, skyK * .3);                                                        /* pale lichen where light reaches */
+    out[o] = r; out[o + 1] = g; out[o + 2] = b;
+  }
+
+  /* ---------- one chunk's rock: blur the blocks, fit a surface, bake the drips ---------- */
+  function build(K) {
+    const t0 = performance.now(), x0 = K.cx * CH, z0 = K.cz * CH, y0 = Math.max(1, K.y0 - 2), y1 = Math.min(SY - 2, K.y1 + 2);
+    /* blocks with a margin of 3 */
+    const M = 3, bx0 = x0 - M, bz0 = z0 - M, by0 = Math.max(0, y0 - M), bnx = CH + 2 * M, bnz = CH + 2 * M, bny = Math.min(SY, y1 + M + 1) - by0;
+    const S = new Float32Array(bnx * bny * bnz), T = new Float32Array(S.length), bi = (x, y, z) => x + bnx * (z + bnz * y);
+    for (let y = 0; y < bny; y++) for (let z = 0; z < bnz; z++) for (let x = 0; x < bnx; x++) { const X = bx0 + x, Y = by0 + y, Z = bz0 + z; S[bi(x, y, z)] = inB(X, Y, Z) ? (isOpenB(world[IDX(X, Y, Z)]) ? 0 : 1) : 1; }
+    /* a [1 2 1] blur along each axis: corners round off, the tube comes out oval */
+    const blur = (A, Bo, ax) => { for (let y = 0; y < bny; y++) for (let z = 0; z < bnz; z++) for (let x = 0; x < bnx; x++) { const i = bi(x, y, z);
+      const lo = ax === 0 ? (x > 0 ? i - 1 : i) : ax === 1 ? (y > 0 ? i - bnx * bnz : i) : (z > 0 ? i - bnx : i), hi2 = ax === 0 ? (x < bnx - 1 ? i + 1 : i) : ax === 1 ? (y < bny - 1 ? i + bnx * bnz : i) : (z < bnz - 1 ? i + bnx : i);
+      Bo[i] = (A[lo] + 2 * A[i] + A[hi2]) * .25; } };
+    blur(S, T, 0); blur(T, S, 2); blur(S, T, 1); const Sb = T;
+    const sbAt = (px, py, pz) => { let u = px - bx0 - .5, v = py - by0 - .5, w = pz - bz0 - .5; u = u < 0 ? 0 : u > bnx - 1.001 ? bnx - 1.001 : u; v = v < 0 ? 0 : v > bny - 1.001 ? bny - 1.001 : v; w = w < 0 ? 0 : w > bnz - 1.001 ? bnz - 1.001 : w;
+      const X = u | 0, Y = v | 0, Z = w | 0, fx = u - X, fy = v - Y, fz = w - Z, i = bi(X, Y, Z), sx = 1, sy = bnx * bnz, sz = bnx;
+      const a = Sb[i] + (Sb[i + sx] - Sb[i]) * fx, b = Sb[i + sz] + (Sb[i + sz + sx] - Sb[i + sz]) * fx, c = Sb[i + sy] + (Sb[i + sy + sx] - Sb[i + sy]) * fx, d = Sb[i + sy + sz] + (Sb[i + sy + sz + sx] - Sb[i + sy + sz]) * fx;
+      const e = a + (b - a) * fz, f = c + (d - c) * fz; return e + (f - e) * fy; };
+    /* the rock's own shape: slow bulges, smaller lumps, and the flow lines on the walls */
+    const F = (px, py, pz) => { const s = sbAt(px, py, pz); if (s < .03 || s > .97) return s;
+      return s + .14 * (vn(px * .33, py * .33, pz * .33) - .5) + .13 * (vn(px * .9 + 7, py * .9, pz * .9) - .5) + .06 * (vn(px * 1.3 + 3, py * 1.3, pz * 1.3 + 9) - .5) + .045 * Math.sin(py * 3.4 + 2.2 * vn(px * .25, py * .25 + 3, pz * .25)); };
+    /* samples every half block over the chunk and one block round it */
+    const h = .5, sx0 = x0 - 1, sz0 = z0 - 1, sy0 = y0, nx = (CH + 2) * 2 + 1, nz = nx, ny = (y1 - y0) * 2 + 1, si = (i, j, k) => i + nx * (k + nz * j);
+    const Fv = new Float32Array(nx * ny * nz); for (let j = 0; j < ny; j++) for (let k = 0; k < nz; k++) for (let i = 0; i < nx; i++) Fv[si(i, j, k)] = F(sx0 + i * h, sy0 + j * h, sz0 + k * h);
+    /* surface nets: one vertex per cell the surface crosses */
+    const cid = new Int32Array((nx - 1) * (ny - 1) * (nz - 1)).fill(-1), ci = (i, j, k) => i + (nx - 1) * (k + (nz - 1) * j);
+    const P = [], NRM = [], E = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]], CO = [[0, 0, 0], [1, 0, 0], [0, 0, 1], [1, 0, 1], [0, 1, 0], [1, 1, 0], [0, 1, 1], [1, 1, 1]], cv = new Float32Array(8);
+    for (let j = 0; j < ny - 1; j++) for (let k = 0; k < nz - 1; k++) for (let i = 0; i < nx - 1; i++) { let m = 0;
+      for (let c = 0; c < 8; c++) { const v = Fv[si(i + CO[c][0], j + CO[c][1], k + CO[c][2])]; cv[c] = v; if (v > .5) m |= 1 << c; } if (m === 0 || m === 255) continue;
+      let ax = 0, ay = 0, az = 0, n = 0; for (const [a, b] of E) { const va = cv[a], vb = cv[b]; if ((va > .5) === (vb > .5)) continue; const t = (.5 - va) / (vb - va); ax += CO[a][0] + (CO[b][0] - CO[a][0]) * t; ay += CO[a][1] + (CO[b][1] - CO[a][1]) * t; az += CO[a][2] + (CO[b][2] - CO[a][2]) * t; n++; }
+      const px = sx0 + (i + ax / n) * h, py = sy0 + (j + ay / n) * h, pz = sz0 + (k + az / n) * h; cid[ci(i, j, k)] = P.length / 3; P.push(px, py, pz);
+      const e = .25, gx = F(px + e, py, pz) - F(px - e, py, pz), gy = F(px, py + e, pz) - F(px, py - e, pz), gz = F(px, py, pz + e) - F(px, py, pz - e), gl2 = Math.hypot(gx, gy, gz) || 1; NRM.push(-gx / gl2, -gy / gl2, -gz / gl2); }
+    /* quads across every edge where the surface crosses, if the open side is the cave's; each chunk owns its own edges */
+    const I = [], used = new Uint8Array(P.length / 3); let quads = 0;
+    const own = (i, k) => { const x = sx0 + i * h, z = sz0 + k * h; return x >= x0 && x < x0 + CH && z >= z0 && z < z0 + CH; };
+    const tri = (a, b, c, dx, dy, dz) => { const ax = P[a * 3], ay = P[a * 3 + 1], az = P[a * 3 + 2], ux = P[b * 3] - ax, uy = P[b * 3 + 1] - ay, uz = P[b * 3 + 2] - az, vx = P[c * 3] - ax, vy = P[c * 3 + 1] - ay, vz = P[c * 3 + 2] - az;
+      const nx2 = uy * vz - uz * vy, ny2 = uz * vx - ux * vz, nz2 = ux * vy - uy * vx; if (nx2 * dx + ny2 * dy + nz2 * dz >= 0) I.push(a, b, c); else I.push(a, c, b); };
+    for (let j = 1; j < ny - 1; j++) for (let k = 1; k < nz - 1; k++) for (let i = 1; i < nx - 1; i++) { if (!own(i, k)) continue; const v0 = Fv[si(i, j, k)], s0 = v0 > .5;
+      for (let a = 0; a < 3; a++) { const i1 = i + (a === 0), j1 = j + (a === 1), k1 = k + (a === 2); if (i1 >= nx || j1 >= ny || k1 >= nz) continue; const s1 = Fv[si(i1, j1, k1)] > .5; if (s0 === s1) continue;
+        /* the open end must be in or beside the cave */
+        const oi = s0 ? i1 : i, oj = s0 ? j1 : j, ok = s0 ? k1 : k, OX = Math.floor(sx0 + oi * h), OY = Math.floor(sy0 + oj * h), OZ = Math.floor(sz0 + ok * h); if (!inB(OX, OY, OZ)) continue; { const io = IDX(OX, OY, OZ); if (!bit(api.open, io) && !bit(api.near, io)) continue; }   /* a mouth's lip outside the hill too, so the rock and the hillside meet in rock, not at a block edge */
+        let c0, c1, c2, c3; if (a === 0) { c0 = cid[ci(i, j - 1, k - 1)]; c1 = cid[ci(i, j, k - 1)]; c2 = cid[ci(i, j, k)]; c3 = cid[ci(i, j - 1, k)]; }
+        else if (a === 1) { c0 = cid[ci(i - 1, j, k - 1)]; c1 = cid[ci(i, j, k - 1)]; c2 = cid[ci(i, j, k)]; c3 = cid[ci(i - 1, j, k)]; }
+        else { c0 = cid[ci(i - 1, j - 1, k)]; c1 = cid[ci(i, j - 1, k)]; c2 = cid[ci(i, j, k)]; c3 = cid[ci(i - 1, j, k)]; }
+        if (c0 < 0 || c1 < 0 || c2 < 0 || c3 < 0) continue; const d = s0 ? 1 : -1, dx = a === 0 ? d : 0, dy = a === 1 ? d : 0, dz = a === 2 ? d : 0;   /* toward the open side */
+        tri(c0, c1, c2, dx, dy, dz); tri(c0, c2, c3, dx, dy, dz); used[c0] = used[c1] = used[c2] = used[c3] = 1; quads++; } }
+    /* vertices: position, normal, colour, daylight, kind (0 rock, 1 drip) */
+    const nv = P.length / 3, out = []; const tmp = [0, 0, 0];
+    const aoAt = (px, py, pz, nx2, ny2, nz2) => 1 - .55 * clamp01(sbAt(px + nx2 * .8, py + ny2 * .8, pz + nz2 * .8) * 1.5) - .3 * clamp01(sbAt(px + nx2 * 1.7, py + ny2 * 1.7, pz + nz2 * 1.7) * 1.4);
+    const skyAt = (px, py, pz, nx2, ny2, nz2) => { const X = Math.floor(px + nx2 * .6), Y = Math.floor(py + ny2 * .6), Z = Math.floor(pz + nz2 * .6); if (!inB(X, Y, Z)) return 0; const d = api.sky.get(IDX(X, Y, Z)); return d == null ? 0 : Math.exp(-d / 4.5); };
+    for (let v = 0; v < nv; v++) { const px = P[v * 3], py = P[v * 3 + 1], pz = P[v * 3 + 2], nx2 = NRM[v * 3], ny2 = NRM[v * 3 + 1], nz2 = NRM[v * 3 + 2], sk = used[v] ? skyAt(px, py, pz, nx2, ny2, nz2) : 0;
+      colAt(px, py, pz, nx2, ny2, nz2, sk, tmp, 0); out.push(px, py, pz, nx2, ny2, nz2, tmp[0], tmp[1], tmp[2], sk, 0, used[v] ? aoAt(px, py, pz, nx2, ny2, nz2) : 1); }
+    /* the drips: small cones under the roof, thickest where the roof is flattest */
+    let nvv = nv; for (let v = 0; v < nv; v++) { if (!used[v]) continue; const ny2 = NRM[v * 3 + 1]; if (ny2 > -.72) continue; const px = P[v * 3], py = P[v * 3 + 1], pz = P[v * 3 + 2], hq = hi(px * 4, py * 4, pz * 4); if (hq > .34) continue;
+      const L = .07 + .3 * hi(px * 7, py, pz * 7) ** 2, r = .03 + .05 * hi(px, py * 5, pz * 3), ox = (hi(px * 9, 1, pz) - .5) * .2, oz = (hi(px, 2, pz * 9) - .5) * .2, cx = px + ox, cz = pz + oz, top = py + .05;
+      colAt(cx, py, cz, 0, -1, 0, 0, tmp, 0); const cr = tmp[0] * .85 + .04, cg = tmp[1] * .85 + .04, cb = tmp[2] * .85 + .035, base = nvv;
+      for (let s = 0; s < 5; s++) { const an = s / 5 * 6.2832 + hq * 9, ca = Math.cos(an), sa = Math.sin(an); out.push(cx + ca * r, top, cz + sa * r, ca * .9, -.3, sa * .9, cr, cg, cb, 0, 1, .8); }
+      out.push(cx, py - L, cz, 0, -1, 0, cr * .9, cg * .9, cb * .9, 0, 1, 1); nvv += 6; for (let s = 0; s < 5; s++) I.push(base + s, base + 5, base + (s + 1) % 5); }
+    /* upload */
+    const idx32 = nvv > 65000; if (idx32 && !u32) { K.n = 0; K.dirty = false; return; }
+    const m = K.buf || { vb: gl.createBuffer(), ib: gl.createBuffer() }; gl.bindBuffer(gl.ARRAY_BUFFER, m.vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx32 ? new Uint32Array(I) : new Uint16Array(I), gl.STATIC_DRAW);
+    api.tris += I.length / 3 - (K.n || 0) / 3; K.buf = m; K.n = I.length; K.idx32 = idx32; K.dirty = false; K.cxw = x0 + CH / 2; K.czw = z0 + CH / 2; K.cyw = (y0 + y1) / 2; api.built++; api.quads += quads; api.ms = Math.max(api.ms, performance.now() - t0);
+  }
+
+  /* ---------- the block faces that look into the cave are not drawn ---------- */
+  { const old = meshChunk; meshChunk = function (c) { const r = old.apply(this, arguments);
+      try { if (prep() && api.keys.has(c.cx + c.cz * NCX) && r && r.V && r.I && r.I.length) { const V = r.V, I = r.I, keep = [];
+          /* quads six indices at a time, their four corners from the lowest index (the pattern of the sea caves, 054k), so
+             what other modules add to the chunk does not throw the count off */
+          for (let q = 0; q + 5 < I.length; q += 6) { let lo = Infinity; for (let t = 0; t < 6; t++) if (I[q + t] < lo) lo = I[q + t]; const o = lo * 8;
+            if (o + 31 >= V.length) { for (let k = 0; k < 6; k++) keep.push(I[q + k]); continue; }
+            const ax = V[o], ay = V[o + 1], az = V[o + 2], bx = V[o + 8], by = V[o + 9], bz = V[o + 10], dx = V[o + 24], dy = V[o + 25], dz = V[o + 26];
+            const cx = (ax + V[o + 16]) * .5, cy = (ay + V[o + 17]) * .5, cz = (az + V[o + 18]) * .5, ux = bx - ax, uy = by - ay, uz = bz - az, wx = dx - ax, wy = dy - ay, wz = dz - az;
+            let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx; const L = Math.hypot(nx, ny, nz) || 1; nx /= L; ny /= L; nz /= L;
+            let dropQ = false;
+            for (let sgn = -1; sgn <= 1 && !dropQ; sgn += 2) { const oX = Math.floor(cx + nx * .5 * sgn), oY = Math.floor(cy + ny * .5 * sgn), oZ = Math.floor(cz + nz * .5 * sgn), sX = Math.floor(cx - nx * .5 * sgn), sY = Math.floor(cy - ny * .5 * sgn), sZ = Math.floor(cz - nz * .5 * sgn);
+              if (!inB(oX, oY, oZ) || !inB(sX, sY, sZ)) continue; const io = IDX(oX, oY, oZ), is = IDX(sX, sY, sZ);
+              if ((bit(api.open, io) || bit(api.near, io)) && isOpenB(world[io]) && natural(is)) dropQ = true; }   /* the same cells the shell is built over */
+            if (dropQ) { api.dropped++; continue; } for (let k = 0; k < 6; k++) keep.push(I[q + k]); }
+          r.I = keep; } } catch (e) { err('mesh', e); }
+      return r; }; }
+  { const old = buildChunkNow; buildChunkNow = function (c) { const r = old.apply(this, arguments); try { if (api.on) { const K = api.keys.get(c.cx + c.cz * NCX); if (K) K.dirty = true; } } catch (_) {} return r; }; }
+
+  /* ---------- drawing: near chunks only, one new chunk built a frame ---------- */
+  const PL = new Float32Array(32), PC = new Float32Array(32);
+  function lightsNow() { let n = 0; const L = typeof L116 !== 'undefined' ? L116 : null;
+    let on = false; try { on = !!(L && L.np > 0 && typeof l116Enabled === 'function' && l116Enabled()); } catch (_) {}
+    if (on) { let nk = 1; try { nk = 1 - smooth(.1, .45, L.st.s) * .75; } catch (_) {} const g = 1 / Math.max(.2, nk);   /* the lights are dimmed by day outdoors; under the rock they burn full */
+      for (let i = 0; i < Math.min(8, L.np); i++) { for (let k = 0; k < 4; k++) PL[n * 4 + k] = L.pl[i * 4 + k]; PC[n * 4] = L.pc[i * 4] * g; PC[n * 4 + 1] = L.pc[i * 4 + 1] * g; PC[n * 4 + 2] = L.pc[i * 4 + 2] * g; PC[n * 4 + 3] = 1; n++; } }
+    else { try { const hd = typeof held === 'function' ? held() : null; if (hd && /torch|lantern/.test(hd.id || '')) { const t = performance.now() / 1000, fl = .82 + .12 * Math.sin(t * 9.3) * Math.sin(t * 5.1) + .06 * Math.sin(t * 23);
+        PL[0] = P.x - Math.sin(P.yaw) * .4; PL[1] = P.y + 1.45; PL[2] = P.z - Math.cos(P.yaw) * .4; PL[3] = 7.5; PC[0] = 1.25 * fl; PC[1] = .69 * fl; PC[2] = .3 * fl; PC[3] = 1; n = 1; } } catch (_) {} }
+    api.lights = n; return n; }
+  /* the rock's small detail, baked once into a 256 texture that tiles: R knobs (the drip crust, as cells round a jittered
+     grid), G slow patches (value noise in octaves), B ridges (the ropy floor). Sampled from three sides in the shader */
+  function rockTex() { if (api.tex) return api.tex; const N = 256, D = new Uint8Array(N * N * 4);
+    const cellH = (u, v, n, seed) => { const gx = u * n, gy = v * n, ix = Math.floor(gx), iy = Math.floor(gy); let d1 = 9, d2 = 9;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const cx = ix + dx, cy = iy + dy, wx = ((cx % n) + n) % n, wy = ((cy % n) + n) % n; const px = cx + .15 + .7 * hi(wx, wy, seed), py = cy + .15 + .7 * hi(wy, wx, seed + 1), d = Math.hypot(gx - px, gy - py); if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d; }
+      return { d1, d2 }; };
+    const tv = (u, v, n, seed) => { const gx = u * n, gy = v * n, ix = Math.floor(gx), iy = Math.floor(gy), fx = sm(gx - ix), fy = sm(gy - iy), w = a => ((a % n) + n) % n;
+      const a = hi(w(ix), w(iy), seed), b = hi(w(ix + 1), w(iy), seed), c = hi(w(ix), w(iy + 1), seed), d = hi(w(ix + 1), w(iy + 1), seed); return a + (b - a) * fx + (c - a + (a - b - c + d) * fx) * fy; };
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const u = x / N, v = y / N, o = (x + y * N) * 4;
+      const c1 = cellH(u, v, 16, 71), c2 = cellH(u, v, 34, 73), knob = Math.pow(clamp01(1 - c1.d1 / .62), 1.3) * .72 + Math.pow(clamp01(1 - c2.d1 / .6), 1.4) * .38, edge = clamp01((c1.d2 - c1.d1) * 3);
+      const g = tv(u, v, 4, 81) * .45 + tv(u, v, 8, 82) * .28 + tv(u, v, 16, 83) * .17 + tv(u, v, 32, 84) * .1;
+      const rr = Math.sin((v * 12 + tv(u, v, 4, 85) * 2.2) * 6.2832); const rope = 1 - Math.abs(rr) * .8 + tv(u, v, 32, 86) * .25;
+      D[o] = Math.round(clamp01(knob * (.75 + .25 * edge)) * 255); D[o + 1] = Math.round(clamp01(g) * 255); D[o + 2] = Math.round(clamp01(rope * .85) * 255); D[o + 3] = 255; }
+    const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.activeTexture(gl.TEXTURE0); api.tex = t; return t; }
+  function program() { if (api.prog) return api.prog;
+    api.prog = mkProg(`attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;attribute vec3 aSK;uniform mat4 uVP;varying highp vec3 vP;varying vec3 vN;varying vec3 vC;varying vec3 vSK;
+void main(){vP=aPos;vN=aNor;vC=aCol;vSK=aSK;gl_Position=uVP*vec4(aPos,1.);}`,
+`precision highp float;/* nolight116: the cave rock is lit here, by the lights under the rock only */
+uniform sampler2D uRock;uniform vec3 uCam;uniform vec4 uPL[8];uniform vec4 uPC[8];uniform float uNL,uAmb;uniform vec3 uDay,uFog;uniform vec2 uFogR;varying highp vec3 vP;varying vec3 vN;varying vec3 vC;varying vec3 vSK;
+const float E=1./256.;
+float kn(vec2 u){return texture2D(uRock,u).r;}
+void main(){vec3 p=vP;vec3 N=normalize(vN);float roof=clamp(-N.y*1.6-.3,0.,1.),fl=clamp(N.y*1.6-.4,0.,1.),wall=1.-max(roof,fl);
+vec3 w=pow(abs(N),vec3(4.));w/=w.x+w.y+w.z;float s=.42;vec2 ux=p.zy*s,uy=p.xz*s+vec2(.37,.11),uz=p.xy*s+vec2(.71,.53);
+float hx=kn(ux),hy=kn(uy),hz=kn(uz);vec2 gx=vec2(kn(ux+vec2(E,0.))-hx,kn(ux+vec2(0.,E))-hx),gy=vec2(kn(uy+vec2(E,0.))-hy,kn(uy+vec2(0.,E))-hy),gz=vec2(kn(uz+vec2(E,0.))-hz,kn(uz+vec2(0.,E))-hz);
+float h=hx*w.x+hy*w.y+hz*w.z;
+vec3 pa=texture2D(uRock,ux*.19).rgb*w.x+texture2D(uRock,uy*.19).rgb*w.y+texture2D(uRock,uz*.19).rgb*w.z;float big=pa.g;
+vec2 ru=p.xz*vec2(.11,.37)+vec2(big*.9,big*.35);float rope=texture2D(uRock,ru).b;
+float rough=mix(.3,1.15,smoothstep(.25,.75,big));float depth=(.045*(1.-.8*fl)+.1*roof+.03*wall)*rough*(1.-.6*vSK.y);
+vec3 grad=w.x*vec3(0.,gx.y,gx.x)+w.y*vec3(gy.x,0.,gy.y)+w.z*vec3(gz.x,gz.y,0.);grad/=E;grad*=s;
+float r2=texture2D(uRock,ru+vec2(E,0.)).b-rope,r3=texture2D(uRock,ru+vec2(0.,E)).b-rope;
+vec3 n=normalize(N-depth*grad-fl*.08*vec3(r2*.11,0.,r3*.37)/E);
+vec3 c=vC*(.78+.5*big);c*=mix(.5+.8*h,1.,vSK.y*.5);c*=1.+fl*(.45*rope-.2);
+c=mix(c,vec3(.52,.5,.45),roof*smoothstep(.55,.85,h)*smoothstep(.35,.7,big)*.75*(1.-vSK.y));
+float ao=vSK.z*(.55+.45*smoothstep(.05,.45,h));
+vec3 V=normalize(uCam-p);vec3 L=vec3(0.);float gloss=(.25+.6*wall+.3*vSK.y)*(.4+.6*h);
+for(int i=0;i<8;i++){if(float(i)>=uNL)break;vec3 d=uPL[i].xyz-p;float r=length(d);float R=uPL[i].w*2.6;float a=clamp(1.-r/R,0.,1.);a=pow(a,1.5)*1.6/(1.+.006*r*r);if(a<=0.)continue;vec3 l=d/r;
+float lam=max(dot(n,l),0.);float sp=pow(max(dot(n,normalize(l+V)),0.),26.)*gloss;L+=uPC[i].rgb*a*(lam*(.75+.25*ao)+sp*.8);}
+vec3 sky=uDay*vSK.x*(.35+.65*clamp(n.y*.5+.5,0.,1.))*ao;vec3 col=c*(L+sky+vec3(uAmb)*ao);
+float dist=length(uCam-p);col=mix(col,uFog,smoothstep(uFogR.x,uFogR.y,dist));gl_FragColor=vec4(col,1.);}`);
+    return api.prog; }
+  { const old = drawHouses; drawHouses = function (sk) { const r = old.apply(this, arguments);
+      try { if (prep() && api.list.length) { let near = null, nd = 1e9, any = false;
+          for (const K of api.list) { const d = Math.hypot(K.cx * CH + CH / 2 - camEx, K.cz * CH + CH / 2 - camEz); K.d = d; if (d < 88 && (K.dirty || !K.buf) && d < nd) { nd = d; near = K; } if (d < 72 && K.buf && K.n) any = true; }
+          if (near) { build(near); if (near.buf && near.n) any = true; }
+          if (any) { const pr = program(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aNor, pr.a.aCol, pr.a.aSK); const nl = lightsNow(); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, rockTex()); gl.uniform1i(pr.u.uRock, 5); gl.activeTexture(gl.TEXTURE0);
+            gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform4fv(pr.u['uPL[0]'], PL); gl.uniform4fv(pr.u['uPC[0]'], PC); gl.uniform1f(pr.u.uNL, nl);
+            const day = sk && sk.lvl != null ? Math.max(0, Math.min(1, sk.lvl)) : .5, sc = sk && sk.sc ? sk.sc : [.6, .7, .85]; gl.uniform3f(pr.u.uDay, sc[0] * day * .9 + .05 * day, sc[1] * day * .95 + .05 * day, sc[2] * day + .06 * day);
+            gl.uniform3f(pr.u.uFog, .006, .005, .005); gl.uniform2f(pr.u.uFogR, 5, 30); gl.uniform1f(pr.u.uAmb, .022); gl.disable(gl.CULL_FACE);
+            for (const K of api.list) { if (!K.buf || !K.n || K.d > 72) continue; gl.bindBuffer(gl.ARRAY_BUFFER, K.buf.vb); gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(pr.a.aNor, 3, gl.FLOAT, false, 48, 12); gl.vertexAttribPointer(pr.a.aCol, 3, gl.FLOAT, false, 48, 24); gl.vertexAttribPointer(pr.a.aSK, 3, gl.FLOAT, false, 48, 36);
+              gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, K.buf.ib); gl.drawElements(gl.TRIANGLES, K.n, K.idx32 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0); }
+            gl.enable(gl.CULL_FACE); } } } catch (e) { err('draw', e); }
+      return r; }; }
+  window.__caverock16 = () => ({ on: api.on, chunks: api.list.length, built: api.built, tris: Math.round(api.tris), quads: api.quads, dropped: api.dropped, ms: +api.ms.toFixed(1), lights: api.lights, err: api.err });
+  return api;
+})();
