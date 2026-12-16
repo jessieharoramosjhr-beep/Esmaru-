@@ -83,20 +83,38 @@ const PALE_VOICE = (() => {
   /* a wound cuts in over words already spoken (the combat taunts, 055zzo): the clip stops and the line is free */
   api.interrupt = () => { try { if (api.cur) api.cur.stop(); } catch (_) {} api.cur = null; busyUntil = 0; };
   api.busy = () => now() < busyUntil;
-  api.reset = () => { busyUntil = 0; for (const l of Object.values(LINES)) l.next = 0; api.history.length = 0; };
+  api.reset = () => { plantDamage = plantUntil = plantNext = 0; busyUntil = 0; for (const l of Object.values(LINES)) l.next = 0; api.history.length = 0; };
   setInterval(isFounder, 2000);
   // Injury: watch health itself, so every source counts. A drop of a point or more in one frame is a hurt
   // (hunger and cold drain by fractions per frame and never trigger); hits within .35 s are one injury,
   // graded by how much it took and what is left. A killing blow stays silent; the death screen speaks.
   const hurt = { hp: null, sum: 0, t: 0, open: false, quietUntil: 0 };
   api.hurt = hurt;
+  // docs/PLANTS.md: fold repeated contacts into one reaction, even if the
+  // player stands in cardón through its next scratch. Use the existing clips
+  // and their shared rests. Never speak over a scene or interrupt a wound.
+  const plantLines = ['hitAh', 'smile', 'hitCry', 'escape'];
+  let plantDamage = 0, plantUntil = 0, plantNext = 0;
+  api.plantHit = n => { plantDamage += n; };
+  function brush() {
+    const t = now(), fresh = t >= plantUntil;
+    plantUntil = t + 35;
+    if (!fresh || hurt.open || t < hurt.quietUntil) return;
+    for (let i = 0; i < plantLines.length; i++) {
+      const k = plantLines[plantNext];
+      plantNext = (plantNext + 1) % plantLines.length;
+      if (k !== api.last?.key && say(k, 'plant')) return;
+    }
+  }
   api.grade = (took, left) => took >= 25 || left < 25 ? 'hurtSevere' : took >= 12 || left < 50 ? 'hurtHard' : 'hurtLight';
   function hurtTick(dt) {
-    const hp = +P.hp || 0;
+    const hp = +P.hp || 0, plants = plantDamage;
+    plantDamage = 0;
     if (!running || P.dead || hurt.hp == null) { hurt.hp = hp; if (P.dead) hurt.open = false; return; }
     // Health also regenerates a little each frame; that only moves the baseline and must not close or skip a hit.
-    const drop = hurt.hp - hp; hurt.hp = hp;
+    const drop = hurt.hp - hp - plants; hurt.hp = hp;
     if (drop >= .9) { if (!hurt.open) { hurt.open = true; hurt.sum = 0; hurt.t = now(); } hurt.sum += drop; }
+    if (plants && hp > 0) brush();
     if (!hurt.open) return;
     // Real seconds, not frames: a slow phone at 15 fps must not delay the cry.
     if (now() - hurt.t < .35) return;

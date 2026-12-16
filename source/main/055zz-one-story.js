@@ -50,7 +50,7 @@ const STORY1 = (() => {
     if (kind === 'dark') {
       setTimeout(() => { try { const C = city112(); if (!C || dark()) return; C.unlock('story', 'unlock:story1:landing:' + dayCount, dayCount, { why: 'took the charter at its word', by: who }); commitChosen112(); } catch (err) { try { logErr(err && err.message, 'story1:dark'); } catch (_) {} } }, 250);
     } else if (kind === 'light') {
-      try { toast('story1', 'You will ask, not take. The Dark Path stays shut unless what you do opens it.', 5200); } catch (_) {}
+      try { toast('story1', 'The crew heard your promise. Ask for a place before you settle.', 5200); } catch (_) {}
     } else {
       try { toast('story1', 'Nothing is decided. Who you become here depends on what you do.', 5200); } catch (_) {}
     }
@@ -59,13 +59,14 @@ const STORY1 = (() => {
   }
   function ask(e) {
     if (api.asked || dark() || !e) return false;
-    const tomas = e.v.name === 'Fray Tomás';
-    const line = tomas
-      ? 'The charter in your coat says this valley is empty. You have seen the smoke. Before the crew carries one more sack, tell us what we came here to be.'
-      : 'Supplies are ashore. The paper says the land is ours for the taking, and there are people living on it. The crew wants to hear it from you: what do we do?';
+    const line = e.v.name === 'Fray Tomás'
+      ? 'I read the charter aloud on the crossing. “An empty valley.” I can see the smoke from here. What shall I tell the people whose fires those are?'
+      : e.v.name === 'Gil'
+      ? 'That last load is enough to put a roof over us tonight. Come morning, if the people up there ask who gave us leave to stay, what do I say?'
+      : 'I counted the loaves twice on the crossing. Now I’m counting hearths. When the bread runs out, how will we go to those doors?';
     return playStoryScene69({ id: 'story1-fork', actor: e, title: e.v.name + ' · what we came for', line, choices: [
       { id: 'light', text: 'We ask the households for a place among them.', run: () => choose('light', e.v.name) },
-      { id: 'dark', text: 'We take what the charter gives us. Easy land.', run: () => choose('dark', e.v.name) },
+      { id: 'dark', text: 'We take what the charter gives us. The valley is ours.', run: () => choose('dark', e.v.name) },
       { id: 'open', text: 'Not yet. Let me see the valley before I answer.', run: () => choose('open', e.v.name) }] });
   }
   api.ask = ask; api.choose = choose;

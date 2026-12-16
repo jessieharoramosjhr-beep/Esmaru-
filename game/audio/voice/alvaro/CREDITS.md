@@ -16,7 +16,7 @@ Kept as performed: 44.1 kHz mono MP3, no processing. Played by source/main/055zj
 | alvaro_hit_ah.mp3 | A blow while the worded cry is still resting (two grunts; supplied by Jessie, Dec 15) | — | — (no words, no subtitle) |
 | alvaro_hit_cry.mp3 | The same, alternating with the grunts (a sharp cry and breaths; ElevenLabs, supplied by Jessie, Dec 15) | — | — (no words, no subtitle) |
 
-Injury lines answer any loss of health of a point or more at once (blows, falls, the sea, thorns), not slow hunger or cold.
+A cardón scratch or prick from a rush or young palm uses the two short grunts, “Dios santo” and “Jesús, María” in rotation. Continuous contact stays quiet. Other injury lines answer a sudden loss of a point or more from blows, falls or the sea. Slow hunger and cold stay silent.
 The profanity is period-inspired, not verified for 1449 (as noted with the script).
 
 ## Low health and stamina (Dec 15)

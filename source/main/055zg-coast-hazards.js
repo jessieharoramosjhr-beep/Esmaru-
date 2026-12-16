@@ -90,7 +90,10 @@ HZ.exitWas = false;
   function apply(e, opt) {
     if (!e) return;
     opt = opt || {};
-    if (e.hp && !opt.noHp) hurt(e.hp);
+    if (e.hp && !opt.noHp) {
+      hurt(e.hp);
+      if ((e.prick || e.scratch) && surv()) PALE_VOICE.plantHit(e.hp);
+    }
     if (e.stam) tire(e.stam);
     if (e.salt != null && e.kind === 'sea') { HZ.salt = e.salt; HZ.gulps = e.gulps; HZ.hpRate = e.hpRate; HZ.dizzy = Math.max(HZ.dizzy || 0, e.dizzy || 0); }
     if (e.burn) HZ.burn = Math.max(HZ.burn || 0, e.burn);

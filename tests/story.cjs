@@ -18,18 +18,40 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   let s = await J(`{story:typeof STORY1,slot:(metaAll()[curSlot]||{}).name,route:city112().route().current,shore:HH.shore18.state().on,unloaded:HH.shore18.state().unloaded,boat:!!HH.canoe18.state().boat}`);
   ok(s.story === 'object' && /The Story/.test(s.slot) && s.route === 'firstLight', 'The Story started as a guest ' + JSON.stringify(s));
   ok(s.shore && !s.unloaded && s.boat, 'landed at the canoe with the cargo aboard');
+  ok(await J('!GOALS.find(g=>g.id==="village").done() && LINKS85.crowdSaidDay!==dayCount')===true, 'village food and crowding notices wait through the landing');
+  if (process.env.SISTERS !== 'held') {
+    ok(await J('(()=>{st115OwnNameTick();const sisters=Object.values(society72().enslaved).filter(r=>r.two1125);return sisters.length===2&&sisters.every(r=>r.status==="freed"&&!r.ownSaid115)})()')===true, 'the freed sisters do not trigger captive name notices');
+  }
   /* walk to the canoe and press Y */
   await G(`(()=>{const b=HH.canoe18.state().boat,p=HH.canoe18.safeBank(9);if(!p)return 0;Object.assign(P,{x:p.x,y:p.y,z:p.z,vx:0,vy:0,vz:0});P.yaw=Math.atan2(-(b.x-p.x),-(b.z-p.z));P.pitch=-.2;return 1})()`);
   await page.waitForTimeout(1200);
-  await page.evaluate(() => window.__padPress(3, 150)); await page.waitForTimeout(1500);
-  let panelText = await J(`(document.getElementById('screen')||{}).innerText||''`);
-  /* a shipmate standing between you and the canoe takes the Y: her list still offers the canoe, as a player would pick */
-  if (!/Unload the canoe supplies/.test(panelText) && /Board or inspect the canoe/.test(panelText)) { console.log('   (Y found a shipmate first: choosing the canoe from her list)'); await choose('^Board or inspect the canoe'); await page.waitForTimeout(1200); panelText = await J(`(document.getElementById('screen')||{}).innerText||''`); }
-  ok(/Unload the canoe supplies/.test(panelText), 'Y beside the canoe offers "Unload the canoe supplies"');
+  async function canoePanel() {
+    await page.evaluate(() => window.__padPress(3, 150)); await page.waitForTimeout(1500);
+    let panelText = await J(`(document.getElementById('screen')||{}).innerText||''`);
+    /* a shipmate standing between you and the canoe takes the Y: her list still offers the canoe, as a player would pick */
+    if (!/Unload the canoe supplies/.test(panelText) && /Board or inspect the canoe/.test(panelText)) { console.log('   (Y found a shipmate first: choosing the canoe from her list)'); await choose('^Board or inspect the canoe'); await page.waitForTimeout(1200); panelText = await J(`(document.getElementById('screen')||{}).innerText||''`); }
+    ok(/Unload the canoe supplies/.test(panelText), 'Y beside the canoe offers "Unload the canoe supplies"');
+    return panelText;
+  }
+  await canoePanel();
   await shot('1-canoe-panel');
   ok(await choose('^Unload the canoe supplies'), 'chose it with the pad');
   await page.waitForTimeout(1500);
   ok(await J(`!!(ACT.cur&&/Unloading the canoe cargo/.test(ACT.cur.name))`), 'the crew starts unloading');
+  if (process.env.RESUME_CARGO) {
+    const before = await J('({bread:town.stock.bread||0, cargo:HH.shore18.state().cargo})');
+    await G('(()=>{setCamera63("third");ACT.cur.t=.8;return 1})()');
+    await shot('1-lift');
+    const half = await J('(()=>{actTick(2-ACT.cur.t+.01);return {bread:town.stock.bread,shore:extSave().shore18,count:HH.shore18.cargoCount()}})()');
+    ok(half.count === 1 && !half.shore.unloaded && !half.shore.cargo.bread && half.shore.cargo.log === before.cargo.log && half.bread === before.bread + before.cargo.bread, 'one saved load ashore, one still aboard');
+    await page.evaluate(() => window.__padAxis(1, -1));
+    await G('(()=>{padTick(.05);actTick(.05);return 1})()');
+    await page.evaluate(() => window.__padAxis(1, 0));
+    ok(await J('!ACT.cur&&!STORY1.asked&&HH.shore18.cargoCount()===1'), 'left stick stops work before the question');
+    ok(/timber left/i.test(await canoePanel()), 'Y shows the remaining timber');
+    ok(await choose('^Unload the canoe supplies'), 'resumed with the pad');
+    ok(await J('ACT.cur?.dur===2'), 'only the second lift remains');
+  }
   /* SwiftShader draws about a frame a second here and a frame advances at most .05 s: skip to the act's last moment, its own end() does the rest */
   await G(`(ACT.cur&&(ACT.cur.t=Math.max(ACT.cur.t,ACT.cur.dur-.15)),1)`);
   for (let i = 0; i < 45; i++) { await page.waitForTimeout(1000); if (await J('HH.shore18.state().unloaded') === true) break; }

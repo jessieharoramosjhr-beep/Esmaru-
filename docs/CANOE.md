@@ -40,3 +40,14 @@ hull) could not be saved at all. Now bailing and patching are separate, as they 
   - No source on how Canarian or Castilian small craft were bailed in the 1400s. The bailer is an inference from common
     practice.
   - Pitch boiling is folded into the patch; there is no pitch kiln in the game yet.
+
+## Two loads at the landing
+
+- [S] The game bible (First Light and the Dark Path), the controller brief (opening shore)
+  and the reference art brief (wear and weight) guide the scene. The existing shore start
+  in 052 sets aside bread and logs from the shared store and draws two tied loads.
+- [G] Bread comes off first. Each two-second lift finishes with a handoff. Walking away
+  keeps finished work, like the interrupted bailing described above. The remaining cargo
+  in the shore save is the manifest. Only an empty canoe triggers the crew's question.
+- [G] The timing, gestures and three witnesses' words are staging choices. No historical
+  evidence is claimed for this sequence or the way these supplies were handled.

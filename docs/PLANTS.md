@@ -192,3 +192,13 @@ An earlier warm sample at high quality, before this retune, also showed a median
 After the timing, the same world was asked to run 12 game years of sowing (`PLANTLIFE.grow`). It placed 70 young plants and then stopped at the caps: bracken 24, heath 16, rush 14, laurel 5, Canary pine 4, sabina 4, tabaiba 2, dragon tree 1. That mix matches the rules. Pine is common as adults but rarely recruits under a closed crown. Dragon tree is slow and scarce. Cardón, palm, fig, olive, vine and darnel placed none in that particular 12 years. Cardón and palm need open dry ground or a wet ravine, and most rolls miss. Fig, olive, vine and darnel have no parents in a fresh sandbox: their parents are the heir-time yards and fields, which this sandbox had not built. Those rules are covered by `tests/plant-life.cjs`, not by this world.
 
 Not done: the five-mode smoke browser (`node tests/smoke.cjs` wants Playwright’s own Chromium, which is not installed here; the game was opened in system Chrome instead), a phone, and a play-through long enough for a real in-game year without `grow`. `grow` advances the plant calendar only. It does not fast-forward the story.
+
+## Álvaro brushing against spines
+
+- [S] The plant atlas above identifies the cardón, palm and rush. The recorded
+  Spanish lines are listed in [the voice credits](../game/audio/voice/alvaro/CREDITS.md).
+- [G] A patch of spines gets one reaction. Thirty-five seconds clear separates
+  patches, covering the existing 30-second cardón scratch interval. Alternate
+  short, unaddressed exclamations with breaths. Reserve threats for encounters
+  and leave the injury scale in charge of simultaneous blows. Timing and
+  performance are game choices.

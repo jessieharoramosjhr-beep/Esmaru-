@@ -1576,7 +1576,7 @@ function tick119() {
   /* the cardón: spines and burning milk */
   if (!running || bmOn || IN.on || P.dead || !F119.plan) return;
   for (const f of F119.plan) { if (f.kind !== 'cardon') continue; const d = Math.hypot(f.x - P.x, f.z - P.z); if (d > .62 * f.s + .3) continue;
-    if (now - F119.scratchT > 30) { F119.scratchT = now; if ((P.hp || 0) > 3) P.hp -= 1; F119.shake.set(f.id, now); toast('flora119c', 'The cardón’s spines scratch you, and a drop of its milk burns. Keep clear of it.', 3200); } break; }
+    if (now - F119.scratchT > 30) { F119.scratchT = now; if ((P.hp || 0) > 3) { P.hp -= 1; PALE_VOICE.plantHit(1); } F119.shake.set(f.id, now); toast('flora119c', 'The cardón’s spines scratch you, and a drop of its milk burns. Keep clear of it.', 3200); } break; }
 }
 { const old = iconURL; iconURL = function (id) {
   if (!/119$/.test(id) || !ITEMS[id] || iconCache[id]) return old.apply(this, arguments);
