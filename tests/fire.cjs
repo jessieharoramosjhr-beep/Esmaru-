@@ -84,6 +84,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const cool = await J(`(()=>{const out=[];for(let h=0;h<14;h++){FIRE16.PB.wet=1;FIRE16.playerBody(S.dayLen*60/24*1.01);out.push(FIRE16.PB.stage||'-')}const bar=document.getElementById('st-warm16');return{core:+FIRE16.PB.core.toFixed(2),stages:[...new Set(out)],hp:+P.hp.toFixed(1),bar:!!bar,barShown:bar&&bar.style.display!=='none'}})()`);
   console.log('    cooling', JSON.stringify(cool));
   await shot('2-cold-warmth-bar', 1200);
+  /* the bar is set on the frame step (FIRE16 tick), not inside playerBody: read it after a frame has run */
+  { const s2 = await J(`(()=>{const bar=document.getElementById('st-warm16');return{bar:!!bar,barShown:!!bar&&bar.style.display!=='none',stage:FIRE16.PB.stage}})()`); console.log('    bar after a frame', JSON.stringify(s2)); cool.bar = s2.bar; cool.barShown = s2.barShown; }
   ok(cool.core < 35 && cool.stages.includes('cold'), 'a soaked night in a winter front cools the player into the stages (' + cool.core + ' C, ' + cool.stages.join(' > ') + ')');
   ok(cool.bar && cool.barShown, 'the warmth bar shows it');
   await G(`(inv.stick=(inv.stick|0)+12,inv.log=(inv.log|0)+3,WX.r=1,P.pitch=-.35,1)`);
@@ -149,6 +151,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(brand > 0, 'Y: "Take a burning brand" from the bonfire (' + brandBy + ', ' + brand + ' s)');
   await G(`(P.yaw=Math.atan2(-(${ars && ars.cx}-P.x),-(${ars && ars.cz}-P.z)),1)`);
   const setLabel = await label('^Set fire to'); console.log('    ', setLabel);
+  if (!setLabel) console.log('    why no offer', JSON.stringify(await J(`(()=>{const l=lotOf(__ars.lot),fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);return{brand:P.brand16,IN:IN.on,f16:S.fire16,bm:bmOn,err:FIRE16.state().err,lot:l&&{x:l.x,z:l.z,W:l.W,D:l.D,st:l.state},p:[+P.x.toFixed(1),+P.z.toFixed(1)],at:[1.5,2.5,3.5].map(d=>{const x=Math.floor(P.x+fx*d),z=Math.floor(P.z+fz*d);return[x,z,lotAt[x+z*SX]]}),acts:actionsFor().map(a=>a.n)}})()`)));
   const heat0 = await J(`CRIME_HEAT.pts.length`), setBy = await pick('^Set fire to');
   await page.waitForTimeout(1200);
   const a6 = await J(`(()=>{const w=ents.find(e=>e.v&&e.v.name===__ars.w);const mem=w&&JSON.stringify(w.v).includes('arson16');return{burning:fires.some(f=>f.lot===__ars.lot),arson:FIRE16.ST.arson,heat:CRIME_HEAT.pts.length,mem}})()`);
