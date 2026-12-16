@@ -3,7 +3,7 @@
    unlit it gives no light · Y lights it at a fire · it burns (FIRE16's brand carries its time) · LT holds it high ·
    RT sets the grass in front alight (FIRE16 arson, counted) · rain burns it faster · water puts it out · putting it
    away snuffs it and keeps the pine left. Shots in qa/torch. Run: node tests/torch.cjs */
-process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.PADLAYOUT = 'esmaru'; process.argv[2] = 'First Light';
+process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'torch'); fs.mkdirSync(OUT, { recursive: true });
 const TO = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 1500000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {

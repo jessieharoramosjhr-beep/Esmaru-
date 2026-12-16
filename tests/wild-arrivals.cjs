@@ -25,8 +25,6 @@ module.exports = (async () => {
   if (process.env.PERSIST) { const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'esmaru-profile-')); ctx = await chromium.launchPersistentContext(dir, { args: ARGS, ...OPTS }); browser = { close: async () => { await ctx.close(); fs.rmSync(dir, { recursive: true, force: true }); } }; }
   else { browser = await chromium.launch({ args: ARGS }); ctx = await browser.newContext(OPTS); }
   await ctx.addInitScript(() => { window.__HH_TEST = 1; });
-  /* the controller layout (055zzz1 BODYPAD16): tests press the classic logical buttons unless PADLAYOUT=esmaru */
-  await ctx.addInitScript(v => { try { localStorage.setItem('hh_padlayout', v); } catch (_) {} }, process.env.PADLAYOUT === 'esmaru' ? 'esmaru' : 'classic');
   if (process.env.LS) await ctx.addInitScript(o => { for (const [k, v] of Object.entries(JSON.parse(o))) localStorage.setItem(k, v); }, process.env.LS);   /* LS='{"hh_ws":"320"}': settings before the game loads */
   if (process.env.LSONCE) await ctx.addInitScript(o => { if (sessionStorage.getItem('__lsonce')) return; sessionStorage.setItem('__lsonce', '1'); for (const [k, v] of Object.entries(JSON.parse(o))) localStorage.setItem(k, v); }, process.env.LSONCE);   /* LSONCE: the same, on the first load only (survives the game's own reloads) */
   if (process.env.PRE_INIT) await ctx.addInitScript({ path: process.env.PRE_INIT });   /* PRE_INIT=/path/file.js: a script run before the game loads (instrumentation) */

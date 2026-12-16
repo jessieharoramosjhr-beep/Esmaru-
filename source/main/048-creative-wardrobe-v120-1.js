@@ -111,6 +111,8 @@ try { Object.assign(RELEASE83, { version: 120, point: 1, label: '120.1 · The Cr
     item('Return to where I was', () => closeOverlay('hub'));
     item('Map', () => runWorld(() => map8Open()), !world);
     item('Inventory', () => runWorld(() => openBag()), !world);
+    item('Needs and mood', () => runWorld(() => openNeeds()), !world); /* body controls: was D-pad left while carrying */
+    item(typeof CLEAR112 !== 'undefined' && CLEAR112.on ? 'Bring the display back' : 'Clear display (hide everything)', () => runWorld(() => clearDisplay112(!CLEAR112.on)), !world); /* was triple-tap D-pad up; hold View is the lighter clean view */
     item('Build Book', () => runWorld(() => bbOpen113()), !world || IN.on);
     item(bmOn ? 'Return to walking' : 'Town View', () => runWorld(() => toggleTV()), !world || IN.on);
     item('Creative tools', () => runWorld(() => cmxWheel()), !creative);
@@ -450,11 +452,11 @@ try { Object.assign(RELEASE83, { version: 120, point: 1, label: '120.1 · The Cr
   if (HH.direct1203) return;
   Object.assign(RELEASE83, { version: 120, point: 4, label: '120.4 · Stable Launch', source: 'v120.4-codex-startup' });
   const H = HH.handheld1202;
-  const Q = { menu: null, down: null, right: null, tap: 0, repaired: new Set(), tab: 'equipment' };
+  const Q = { menu: null, repaired: new Set(), tab: 'equipment' };
   const portable = () => H.portable();
   const free = () => H.worldReady() && !CARRY63.task && !ROPE118.task && !BODY63.phase && !CB.grap && !CB.choke;
   const neutral = () => ({ pressed: false, touched: false, value: 0 });
-  function reset() { Q.menu = Q.down = Q.right = null; Q.tap = 0; }
+  function reset() { Q.menu = null; }
   function creator() {
     if (!free() || !cmxOn() || IN.on) return false;
     H.runWorld(() => { if (bmOn) exitTV(); cmxWheel(); }); return true;
@@ -467,7 +469,6 @@ try { Object.assign(RELEASE83, { version: 120, point: 1, label: '120.1 · The Cr
   function bag() { if (!free()) return false; H.runWorld(() => openBag()); return true; }
   function menu(g, B, pr, rl, dt) {
     if (pr(9)) {
-      Q.down = Q.right = null; Q.tap = 0;
       Q.menu = { t: 0, fired: false, creator: free() && cmxOn() && !IN.on && !inMenu && !paused };
       releaseHeldInput();
     }
@@ -489,28 +490,9 @@ try { Object.assign(RELEASE83, { version: 120, point: 1, label: '120.1 · The Cr
     Q.menu = null; return false;
   }
   function world(g, B, pr, rl, dt) {
-    if (!free()) { Q.down = Q.right = null; Q.tap = 0; return false; }
+    if (!free()) return false;
     if (pr(3) && held()?.id === 'cmx_spawn' && !IN.on && !bmOn && !gp.on) { doUse(); H.settle(); return true; }
-    if (Q.tap > 0) { Q.tap = Math.max(0, Q.tap - dt); if (!Q.tap) eagleEye(); }
-    if (pr(13)) Q.down = { t: 0, fired: false };
-    const D = Q.down;
-    if (D && B[13]) {
-      D.t += dt;
-      if (D.t >= .55 && !D.fired) { D.fired = true; bag(); return true; }
-    }
-    if (D && rl(13)) { Q.down = null; if (!D.fired) book(); return true; }
-    if (bmOn || IN.on) { Q.right = null; Q.tap = 0; return false; }
-    // Right retains Eagle Eye, clean view and the horse whistle, through normalized input.
-    if (pr(15)) Q.right = { t: 0, fired: false };
-    const R = Q.right;
-    if (R && B[15]) {
-      R.t += dt;
-      if (R.t >= .4 && !R.fired) { R.fired = true; Q.tap = 0; whistle111(); }
-    }
-    if (R && rl(15)) {
-      Q.right = null;
-      if (!R.fired) { if (Q.tap > 0) { Q.tap = 0; clean118Toggle('pad'); } else Q.tap = .34; }
-    }
+    /* D-pad down and right (Build Book, satchel, Eagle Eye, clean view, whistle) moved to the body controls (055zzz1) */
     return false;
   }
   function legacyPad(g) {
@@ -712,7 +694,7 @@ try { Object.assign(RELEASE83, { version: 120, point: 1, label: '120.1 · The Cr
   document.head.appendChild(style);
   for (const name of ['blur', 'pagehide', 'gamepaddisconnected']) addEventListener(name, reset);
   HH.direct1203 = { menu, world, reset, legacyPad, get maskedInputs() { return bmOn || IN.on ? [13] : [13, 15]; }, creator, book, bag, catalog, equip,
-    state: () => ({ menu: Q.menu, down: Q.down, right: Q.right, repaired: [...Q.repaired] }) };
+    state: () => ({ menu: Q.menu, repaired: [...Q.repaired] }) };
   window.HHDirect1203 = HH.direct1203;
 })();
 /* ===================== [DIRECT CONTROLS v120.3] END ===================== */

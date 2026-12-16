@@ -3,9 +3,9 @@
    A jump · X kick (held in a fight: strong) · RT strike (held in a fight: strong) · LT guard in a fight · LB / RB step
    left / right · B crouch · L3 + R3 Eagle Eye in and out · R3 alone recentres or locks · Y tap / hold (every action) ·
    D-pad right Speak (rude), + X kindly, hold whistle · left satchel / hold crafting · down Build Book / hold town ·
-   View map / hold clean view. Then the Classic layout still kicks on A.
+   View map / hold clean view. Then Menu opens the hub, where the rest lives.
    Shots in qa/body-controls. Run: node tests/body-controls.cjs */
-process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.PADLAYOUT = 'esmaru'; process.argv[2] = 'First Light';
+process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'body-controls'); fs.mkdirSync(OUT, { recursive: true });
 const TO = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 1500000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
@@ -94,10 +94,11 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await clear(); await shut();
   /* labels follow the layout */
   const lab = await J(`[bn(0),bn(2),bn(7)]`); console.log('    labels kick/strike/guard', JSON.stringify(lab));
-  /* Classic still works */
-  await G(`(BODYPAD16.setLayout('classic'),1)`); await calls();
-  await press(0, 140); await wait(300); c = await calls(); m = has(c, 'melee111'); ok(m && m[1][0] === true && !has(c, 'pressJump'), 'Classic: A still kicks');
-  await G(`(BODYPAD16.setLayout('esmaru'),1)`);
+  /* the Pause hub (Menu) still reaches what the old buttons did: needs, clear display, map, town, creative tools */
+  await press(9, 140); await wait(600);
+  const items = await J(`[...document.querySelectorAll('button')].filter(b=>b.getClientRects().length).map(b=>b.textContent.trim()).filter(Boolean).slice(0,40)`);
+  ok(Array.isArray(items) && items.some(t => /Needs and mood/.test(t)) && items.some(t => /Clear display/.test(t)) && items.some(t => /^Map$/.test(t)), 'Menu opens the hub: needs, clear display and the map are there ' + JSON.stringify(items).slice(0, 300));
+  await shot('3-menu-hub'); await clear(); await shut();
   ok(!errors || !errors.length, 'no page errors' + (errors && errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));
   console.log('    state', JSON.stringify(await J(`BODYPAD16.state()`)));
   console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); clearTimeout(TO); await browser.close(); server && server.close && server.close(); process.exit(fails ? 1 : 0);

@@ -256,7 +256,7 @@ function padTick(dt){const g=padGet();if(!g)return;const B=g.buttons.map(b=>b.pr
     else if(!running){/* title screen with no buttons focusable yet */}
     PAD.prev=B;padHints(mode);return}
   if(document.querySelector('.padfocus'))padFocus(null);
-  if(rdw){padWalkRD(B,pr,rl,lx,ly,rx,ry,dt);if(optTap)openPause();if(pr(8))openPadGuide()}
+  if(rdw){padWalkRD(B,pr,rl,lx,ly,rx,ry,dt);if(optTap)openPause()}
   else if(mode==='inside'){if(pr(2)){const a=$('#inA');if(a&&vis(a))tapEl(a)}if(pr(1)){const l=$('#inLeave');if(l)tapEl(l)}if(pr(3))openBag();if(pr(14)){if(IN.sc?.kind==='home')homeLedger65();else openServices66()}if(pr(13))openPurpose66();if(optTap)openPause()}
   else if(mode==='tv'){padTV(B,pr,rl,lx,ly,rx,ry,dt,g);if(optTap)openPause()}
   PAD.prev=B;padHints(mode)}
@@ -1032,7 +1032,7 @@ function eagleEye(){CB.eagle=8;document.body.classList.add('eagle');toast('eagle
    in a fight Y grabs); LB jumps (in a fight LB steps aside); L3 sprints; LT focuses or locks on (draws a bow, RT looses);
    R3 switches or clears the target; D-pad up readies or holsters (hold: weapon wheel); D-pad right Eagle Eye (hold: whistle);
    D-pad left satchel; D-pad down town. Menus keep A confirm and B back. One physical press has one owner. */
-const RDP={triT:null,yT:null,upT:null,rT:null,xw:null,spr:false,rsT:0,pv:null,pvT:0,lastL3:0,lastR3:0};
+const RDP={triT:null,yT:null,upT:null,xw:null,spr:false,rsT:0,pv:null,pvT:0,lastL3:0,lastR3:0};
 function fightActive75(e){return !!(e&&!e.dead&&!e.hidden&&(e.hp??e.def?.hp??1)>0&&e._dyT===undefined&&!e.ko72&&!e.v?.sleeping&&!(e.brawl?.ko>0)&&Math.hypot(e.x-P.x,e.z-P.z)<12)}
 function fightNow111(){const L=CB.lock;return fightActive75(L)&&!!(cbHostile(L)||L.brawl)||fightActive75(CB.engaged)}
 /* X or A at a peaceful person asks first: the second press within 3 s starts the fight. Nobody is hit by accident. */
@@ -1087,6 +1087,10 @@ function interact111(L,focusV){if(ropeInteract112(L?.v?L:tgtEnt))return;const c=
   if(TAME.on||nearWild(4.5)||myHorse&&Math.hypot(myHorse.x-P.x,myHorse.z-P.z)<3.2){horseBtn();return}
   const en=[...document.querySelectorAll('button')].find(b=>/^\s*\W*\s*Enter /.test(b.textContent)&&vis(b));if(en){tapEl(en);return}
   inp.useEdge=true}
+/* padWalkRD reads LOGICAL buttons: the body controls (055zzz1 BODYPAD16) turn the physical pad into them, so the
+   numbers below are jobs, not the buttons under the thumbs: 0 kick (X), 1 crouch (B), 2 strike / work (RT), 3 use (Y),
+   5 strong (a held RT or X), 6 focus / draw (LT), 7 block in a fight (LT) and throw / loose (RT), 10 sprint (L3),
+   11 lock / switch (R3), 12 holster and the body wheel (D-pad up), 16 the jump being held (A). */
 function padWalkRD(B,pr,rl,lx,ly,rx,ry,dt){
   const now=cbNow(),moving=Math.hypot(lx,ly)>.2;
   if(typeof gate72Reason==='function'&&gate72Reason()){releaseHeldInput();return;}
@@ -1104,10 +1108,7 @@ function padWalkRD(B,pr,rl,lx,ly,rx,ry,dt){
   /* L3: sprint until you stop moving; crouching ends it */
   if(pr(10)){if(CB.crouch)crouch111(false);RDP.spr=!RDP.spr}if(!moving)RDP.spr=false;
   P.sprint=!!(RDP.spr&&moving&&!CB.crouch);if(CB.crouch&&PAD.ownMove){inp.mx*=.5;inp.mz*=.5}
-  /* LB: jump or vault. In a fight LB is a quick step in the stick's direction (straight back if it is centred): the B dodge is retired. */
-  if(CB.wheel&&(pr(4)||pr(5))){wheelCycle(pr(5)?1:-1)}
-  else if(pr(4)){if(fight&&!CB.grap){const[fx,fz]=cbFwd(),d=moving?Math.hypot(lx,ly):1;cbDodge(moving?fx*(-ly/d)-fz*(lx/d):-fx,moving?fz*(-ly/d)+fx*(lx/d):-fz)}else{pressJump();PAD.jumpHeld=true;PAD.jumpB=4}}
-  if(rl(4)&&PAD.jumpHeld){inp.jump=false;PAD.jumpHeld=false}
+  /* jump (A), stepping aside (LB / RB) and the body wheel's LB / RB are done by the body controls (055zzz1) */
   /* RT held: block, a frontal guard in or out of a fight; raised just as a blow lands it is a perfect block. A drawn bow looses on RT instead. */
   CB.mod=!!B[5];
   if(pr(7)&&CB.aim)cbFire();
@@ -1146,14 +1147,12 @@ function padWalkRD(B,pr,rl,lx,ly,rx,ry,dt){
   }
   /* D-pad up: tap to ready or holster (or drop an improvised weapon); hold for the weapon wheel, pick with the right stick and let go. */
   if(pr(12))RDP.upT=now;if(B[12]&&RDP.upT!=null&&now-RDP.upT>.22&&!CB.wheel)wheelShow(true);
-  if(rl(12)){if(CB.wheel){clearTapReset112();wheelDone()}else if(RDP.upT!=null&&!clearTap112('pad')){if(CB.imp105)impDrop111();else{CB.holster=!CB.holster;toast('hol',CB.holster?'Weapon holstered.':'Weapon drawn.',1200);sfx.ui&&sfx.ui()}}RDP.upT=null}
+  if(rl(12)){if(CB.wheel){wheelDone()}else if(RDP.upT!=null){if(CB.imp105)impDrop111();else{CB.holster=!CB.holster;toast('hol',CB.holster?'Weapon holstered.':'Weapon drawn.',1200);sfx.ui&&sfx.ui()}}RDP.upT=null}
   /* R3: switch target; with no one else in front it clears the lock. Not locked: recentre (creative: flight). */
   if(pr(11)){if(focusPadR3()){}else if(CB.lock){const e=cbFind(10,.1,CB.lock);if(e)CB.lock=e;else{CB.lock=null;CB.soft=false}}else{P.pitch=0;if(mode==='creative'){P.flying=!P.flying;updateFlyUI()}}}
-  /* D-pad right: tap Eagle Eye; hold to whistle for your horse. D-pad down town, left satchel. */
-  if(pr(15))RDP.rT=now;if(B[15]&&RDP.rT!=null&&now-RDP.rT>.4){RDP.rT=null;whistle111()}if(rl(15)&&RDP.rT!=null){RDP.rT=null;eagleEye()}
-  if(pr(13))openTown();if(pr(14))openBag();
+  /* D-pad right, left and down, View, and L3 + R3 (Eagle Eye) are the body controls' (055zzz1) */
 }
-{const old=releaseHeldInput;releaseHeldInput=function(){const r=old.apply(this,arguments);RDP.xw=null;RDP.triT=null;RDP.yT=null;RDP.upT=null;RDP.rT=null;RDP.spr=false;RDP.rsT=0;if(PAD.xhold){PAD.xhold=false;inp.mine=false}CB.mod=false;CB.block=false;CB.blkM=false;CB.chokeHold=false;return r;};}
+{const old=releaseHeldInput;releaseHeldInput=function(){const r=old.apply(this,arguments);RDP.xw=null;RDP.triT=null;RDP.yT=null;RDP.upT=null;RDP.spr=false;RDP.rsT=0;if(PAD.xhold){PAD.xhold=false;inp.mine=false}CB.mod=false;CB.block=false;CB.blkM=false;CB.chokeHold=false;return r;};}
 
 /* touch and mouse (v111 claudeA): PUNCH (hold for a strong punch or strike), KICK (hold for a strong kick), BLOCK (hold),
    GRAB (hold beside a stool or log to take it up) and STEP (swipe for the direction). No swipe picks an attack side. */

@@ -851,7 +851,7 @@ function releaseHeldInput(){
   PAD.dirHeld=0;PAD.navT=0;
   CB.block=false;CB.chokeHold=false;cbAim(false);
   if(CB.wheel)wheelShow(false);
-  RDP.triT=null;RDP.yT=null;RDP.upT=null;RDP.rT=null;RDP.xw=null;RDP.spr=false;RDP.lastL3=RDP.lastR3=0;
+  RDP.triT=null;RDP.yT=null;RDP.upT=null;RDP.xw=null;RDP.spr=false;RDP.lastL3=RDP.lastR3=0;
   if(typeof bm!=='undefined'&&bm.hold)for(const k of Object.keys(bm.hold))bm.hold[k]=0;
   document.querySelectorAll('#touch .on').forEach(el=>el.classList.remove('on'));
 }
@@ -1262,7 +1262,7 @@ HH.on("updateEnt:filter",function(r,e,dt){if(isHumanoid63(e)&&e.dead&&e.hp<=0&&!
 {const old=walkUse;walkUse=function(){return BODY63.carry||BODY63.phase?bodyUse63():old.apply(this,arguments)}}
 {const block=old=>function(){if(BODY63.carry||BODY63.phase)return false;return old.apply(this,arguments)};tdTry=block(tdTry);exTry=block(exTry);cbFinisher=block(cbFinisher);cbGrapple=block(cbGrapple);cbFire=block(cbFire);mount=block(mount)}
 {const old=cbAim;cbAim=function(on){if(on&&(BODY63.carry||BODY63.phase))return;return old.apply(this,arguments)}}
-{const old=padWalkRD;padWalkRD=function(B,pr,rl,lx,ly,rx,ry,dt){if(!BODY63.carry&&!BODY63.phase)return old.apply(this,arguments);P.sprint=false;CB.block=false;CB.lock=null;if(rx||ry){P.yaw-=rx*dt*2.7*S.sens;P.pitch=clamp(P.pitch-ry*dt*2.1*S.sens,-1.52,1.52)}if(pr(12))CLEAR112.carryUp=cbNow();if(rl(12)&&CLEAR112.carryUp!=null){if(cbNow()-CLEAR112.carryUp<.3)clearTap112('carry');else clearTapReset112();CLEAR112.carryUp=null}if(pr(3))bodyUse63();if(pr(4)&&!BODY63.phase){pressJump();PAD.jumpHeld=true;PAD.jumpB=4}if(rl(4)&&PAD.jumpHeld){inp.jump=false;PAD.jumpHeld=false}if(pr(15))openBag();if(pr(14))openNeeds();if(pr(13))openTown()}}
+{const old=padWalkRD;padWalkRD=function(B,pr,rl,lx,ly,rx,ry,dt){if(!BODY63.carry&&!BODY63.phase)return old.apply(this,arguments);P.sprint=false;CB.block=false;CB.lock=null;if(rx||ry){P.yaw-=rx*dt*2.7*S.sens;P.pitch=clamp(P.pitch-ry*dt*2.1*S.sens,-1.52,1.52)}if(pr(3))bodyUse63()/* jump (A), the satchel (D-pad left), town (hold D-pad down) and needs (Menu hub) come from the body controls, 055zzz1 */}}
 
 
 const CARRY63={seq:0,task:null,reactT:0,sayT:0,lastKind:'',ropeBuf:null,ropeMat:new Float32Array(16)};const livingPerson63=e=>!!(e&&!e.dead&&!e.hidden&&e.v&&['villager','reeve'].includes(e.type)&&e._dyT===undefined);const personKey63=e=>e&&e.v&&e.v.name;const carryEntity63=()=>BODY63.carry&&BODY63.carry.living63?ents.find(e=>e.v&&e.v.name===BODY63.carry.victim&&!e.dead):null;function personDropSpot63(){for(const off of[0,.7,-.7,1.4,-1.4,Math.PI]){const a=P.yaw+off,x=Math.floor(P.x-Math.sin(a)*1.3),z=Math.floor(P.z-Math.cos(a)*1.3);if(x<1||z<1||x>=SX-1||z>=SZ-1)continue;const y=groundY(x,z)+1;if(y<=SEA+1||Math.abs(y-P.y)>2||accessSolid63(x,y,z)||accessSolid63(x,y+1,z))continue;return{x,y,z}}return null}

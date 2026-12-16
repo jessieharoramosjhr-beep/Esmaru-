@@ -466,19 +466,18 @@ HH.on('extLoad:before',ropeReset112,{id:'codex/rope112:load-reset',owner:'codex'
 HH.on('extSave:filter',d=>{const e=ropeSubject112();d.ropeGuide112=e?{who:hookId102(e)}:null;return d},{id:'codex/rope112:save',owner:'codex',order:30050});
 HH.on('extLoad:after',d=>{const id=d?.ropeGuide112?.who;if(typeof id==='string'&&id.length<160){ROPE112.who=id;ROPE112.gen=startGeneration105}},{id:'codex/rope112:load',owner:'codex',order:30050});
 
-// Triple Up is a reversible presentation preference; it never clears world/save data.
-const CLEAR112={on:false,count:0,at:0,source:null,holster:false,imp:null,pending:null,carryUp:null};
-function clearTapReset112(){clearTimeout(CLEAR112.pending);CLEAR112.pending=null;CLEAR112.count=0;CLEAR112.at=0;CLEAR112.source=null;CLEAR112.carryUp=null}
+// Triple ArrowUp (keyboard) is a reversible presentation preference; it never clears world/save data. On the controller
+// the clear display is in the Menu hub (048), and hold View gives the lighter clean view (035): the body controls.
+const CLEAR112={on:false,count:0,at:0,holster:false};
+function clearTapReset112(){CLEAR112.count=0;CLEAR112.at=0}
 function clearDisplaySync112(){document.body.classList.toggle('clearDisplay112',!!(CLEAR112.on&&running&&!inMenu&&!IN.on&&!CAS.on&&!CINE84.on&&!CINE69.scene&&!(typeof TVC78!=='undefined'&&TVC78.on)))}
 function clearDisplay112(on){CLEAR112.on=!!on;clearDisplaySync112()}
-function clearTap112(source){
-  const now=cbNow();if(CLEAR112.source!==source||now-CLEAR112.at>.65){CLEAR112.count=0;CLEAR112.holster=CB.holster;CLEAR112.imp=CB.imp105||null}
-  CLEAR112.source=source;CLEAR112.at=now;CLEAR112.count++;
-  if(CLEAR112.count<3){if(source==='pad'&&CB.imp105){clearTimeout(CLEAR112.pending);const item=CB.imp105,gen=startGeneration105;CLEAR112.pending=setTimeout(()=>{CLEAR112.pending=null;if(gen===startGeneration105&&CB.imp105===item&&!inMenu)impDrop111();clearTapReset112()},660);return true}return false}
-  // Two ordinary tap releases already toggled holster twice. Third tap is only the display command.
+function clearTap112(){
+  const now=cbNow();if(now-CLEAR112.at>.65){CLEAR112.count=0;CLEAR112.holster=CB.holster}
+  CLEAR112.at=now;CLEAR112.count++;if(CLEAR112.count<3)return false;
   CB.holster=CLEAR112.holster;clearDisplay112(!CLEAR112.on);clearTapReset112();return true;
 }
-addEventListener('keydown',ev=>{if(ev.code!=='ArrowUp'||ev.repeat||!running||inMenu||bmOn||CAS.on||CINE84.on||CINE69.scene||ev.target?.closest?.('input,textarea,select,[contenteditable="true"]'))return;if(clearTap112('key')){ev.preventDefault();ev.stopImmediatePropagation()}},true);
+addEventListener('keydown',ev=>{if(ev.code!=='ArrowUp'||ev.repeat||!running||inMenu||bmOn||CAS.on||CINE84.on||CINE69.scene||ev.target?.closest?.('input,textarea,select,[contenteditable="true"]'))return;if(clearTap112()){ev.preventDefault();ev.stopImmediatePropagation()}},true);
 addEventListener('blur',clearTapReset112);
 HH.on('render:before',clearDisplaySync112,{id:'codex/clear112:modal',owner:'codex',order:30050});
 HH.on('startGame:before',()=>{clearTapReset112();clearDisplay112(false)},{id:'codex/clear112:reset',owner:'codex',order:30050});

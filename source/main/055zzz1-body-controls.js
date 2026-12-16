@@ -15,9 +15,10 @@
    How: a remap layer. Each frame the physical pad is read once and turned into the logical buttons the game already
    reads (padWalkRD 007, combat, bow, carrying, prompts), so nothing downstream changes; a few things the new layout
    does differently (jump on A, a side for each shoulder, the eyes, Speak, the D-pad holds, hold-Y) call the existing
-   functions directly. Only on foot in the world: menus, Town View, rooms, the canoe and riding keep the plain pad.
-   Layout: Settings / localStorage hh_padlayout = 'esmaru' (new players) or 'classic' (players who learned the old
-   one keep it until they change it). bn() names the physical button for each logical one, so prompts relabel.
+   functions directly. On foot and on horseback in the world; menus, Town View, rooms and the canoe keep their own
+   button schemes. The one layout: the old "Classic" layout is retired (Jessie, 16 Dec), and nothing it reached is lost:
+   see docs/plans/BODY-CONTROLS.md, "Where everything went". bn() names the physical button for each logical one, so
+   prompts relabel.
    No allocation per frame: one reused button array and scalars. Owner lead. */
 const BODYPAD16 = (() => {
   const N = 18, now = () => performance.now() / 1000;
@@ -29,18 +30,12 @@ const BODYPAD16 = (() => {
   const T = { x: -1, xFired: false, rt: -1, rtMode: 0, rtFired: false, lt: 0, y: -1, yFired: false, st: -1, stF: 0, stL: false, stR: false, stEagle: false, stDone: false,
     dr: -1, drX: false, drFired: false, dl: -1, dlFired: false, dd: -1, ddFired: false, v: -1, vFired: false, sh: 0, pulse0: 0, pulse2: 0, pulse3: 0, pulse10: 0, pulse11: 0, pulse17: 0 };
   const HOLD = .25, HOLDY = .42, HOLDD = .45, CHORD = .2;
-  function layout() {
-    if (ST.layout) return ST.layout;
-    let v = null; try { v = localStorage.getItem('hh_padlayout'); } catch (_) {}
-    if (v !== 'classic' && v !== 'esmaru') { let seen = false; try { seen = !!localStorage.getItem('hh_padguide'); } catch (_) {} v = seen ? 'classic' : 'esmaru'; try { localStorage.setItem('hh_padlayout', v); } catch (_) {} }
-    return (ST.layout = v);
-  }
-  function setLayout(v) { ST.layout = v === 'classic' ? 'classic' : 'esmaru'; try { localStorage.setItem('hh_padlayout', ST.layout); } catch (_) {} return ST.layout; }
+  const layout = () => 'esmaru'; /* kept for tests and callers that ask; there is one layout */
   function world() {
     try {
-      if (layout() !== 'esmaru' || !running || inMenu || paused || bmOn || IN.on || P.dead) return false;
+      if (!running || inMenu || paused || bmOn || IN.on || P.dead) return false;
       if (typeof padMode === 'function' && padMode() !== 'walk') return false;
-      if (P.riding || (HH.canoe18 && HH.canoe18.occupied && HH.canoe18.occupied())) return false;
+      if (HH.canoe18 && HH.canoe18.occupied && HH.canoe18.occupied()) return false;
       if (typeof CINE69 !== 'undefined' && CINE69.scene) return false;
       return true;
     } catch (_) { return false; }
@@ -49,6 +44,9 @@ const BODYPAD16 = (() => {
   const carrying = () => typeof BODY63 !== 'undefined' && !!(BODY63.carry || BODY63.phase);
   const torchLit = () => typeof TORCH16 !== 'undefined' && TORCH16.isLit(); /* 055zzz2: the lit torch in the left hand */
   function side(s) { /* s: 1 right, -1 left, 0 back */
+    if (P.riding) return; /* the horse does not side-step */
+    if (CB.aim) return; /* bow drawn: RB marks targets (010 focus) */
+    try { if (typeof bind118Ready === 'function' && bind118Ready()) return; } catch (_) {} /* LB ties what the lasso caught (033) */
     const f = cbFwd(), fx = f[0], fz = f[1];
     if (!s) cbDodge(-fx, -fz); else cbDodge(-fz * s, fx * s);
     ST.steps++;
@@ -114,8 +112,9 @@ const BODYPAD16 = (() => {
       L[3] = T.pulse3 > 0; if (T.pulse3 > 0) T.pulse3--;
     } else L[3] = raw[3];
     /* A: legs. Jump through the old jump path; logical 16 mirrors A so padTick ends the jump on release */
-    if (pr(0)) { try { pressJump(); PAD.jumpHeld = true; PAD.jumpB = 16; ST.jumps++; } catch (_) {} }
+    if (pr(0) && !P.flying && !(typeof BODY63 !== 'undefined' && BODY63.phase)) { try { pressJump(); PAD.jumpHeld = true; PAD.jumpB = 16; ST.jumps++; } catch (_) {} }
     L[16] = raw[0];
+    if (P.flying) L[4] = raw[0]; /* Creative flight: A rises (048 reads logical 4), B sinks */
     /* LB / RB: shoulders. One steps to its side, both together step back */
     if (pr(4) || pr(5)) { T.sh = t; }
     if (T.sh && t - T.sh > .06) { const l = raw[4] || rl(4), r = raw[5] || rl(5); if (CB.wheel) { if (typeof wheelCycle === 'function') wheelCycle(r ? 1 : -1); } else if (!carrying() && !CB.grap) side(l && r ? 0 : r ? 1 : -1); T.sh = 0; }
@@ -124,7 +123,7 @@ const BODYPAD16 = (() => {
     else if (pr(2)) { T.x = t; T.xFired = false; }
     if (T.x >= 0) {
       if (!T.xFired && F && long(2, T.x, HOLD)) { T.xFired = true; L[0] = true; L[5] = true; ST.strong++; }
-      if (rl(2)) { if (!T.xFired) { L[0] = true; } T.x = -1; }
+      if (rl(2)) { if (!T.xFired && !(typeof lasso118Held === 'function' && lasso118Held())) { L[0] = true; } T.x = -1; } /* with the lasso in hand X reels it in (033), it does not kick */
       if (raw[2] && T.xFired) L[0] = true;
     }
     /* RT: right hand. Mode at the press: bow loose / throw a carried body (old RT), else strike and work (old X) */
@@ -206,7 +205,7 @@ const BODYPAD16 = (() => {
   /* button names: the physical button that does each logical job, while on foot in the world */
   if (typeof padName71 === 'function') { const old = padName71; padName71 = function (i) {
     try {
-      if (layout() === 'esmaru' && world()) {
+      if (world()) {
         const F = fight();
         switch (i) {
           case 0: return old(2);
@@ -220,7 +219,7 @@ const BODYPAD16 = (() => {
     return old.apply(this, arguments);
   }; }
   /* the canoe cuts the cooked frame: its own pad handler reads the plain pad (HH.direct1203.world, 052) */
-  return { ST, T, layout, setLayout, world, speak, eagle, raw, L, state: () => Object.assign({}, ST) };
+  return { ST, T, layout, world, speak, eagle, raw, L, state: () => Object.assign({}, ST) };
 })();
 window.BODYPAD16 = BODYPAD16;
 /* ===================== [BODYPAD16] END ===================== */
