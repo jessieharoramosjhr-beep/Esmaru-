@@ -287,7 +287,9 @@ const FIRE16 = (() => {
   const burnedNames = new Set();
   /* a body that burned to death keeps burning where it fell for half a minute (bodyFire: name -> seconds left) */
   const bodyFire = new Map(), BB = [];
-  function crawl(e, dt) { const yw = e.yaw || 0, nx = e.x - Math.sin(yw) * .22 * dt, nz = e.z - Math.cos(yw) * .22 * dt; if (!inB(Math.floor(nx), 1, Math.floor(nz))) return; const ny = groundY(Math.floor(nx), Math.floor(nz)) + 1; if (Math.abs(ny - e.y) > .6) return;
+  function crawl(e, dt) { const yw = e.yaw || 0, nx = e.x - Math.sin(yw) * .22 * dt, nz = e.z - Math.cos(yw) * .22 * dt; if (!inB(Math.floor(nx), 1, Math.floor(nz))) return; /* the rendered ground is smooth (terrainSupport111): follow it, and like walking take a one-block step (the old .6 limit
+       stopped a crawl on any slope) */
+    let ny = null; try { if (typeof terrainSupport111 === 'function') ny = terrainSupport111(nx, nz, .3); } catch (_) {} if (ny == null || !isFinite(ny)) ny = groundY(Math.floor(nx), Math.floor(nz)) + 1; if (Math.abs(ny - e.y) > 1.05) return;
     { const b = inB(Math.floor(nx), Math.floor(ny + .3), Math.floor(nz)) ? world[IDX(Math.floor(nx), Math.floor(ny + .3), Math.floor(nz))] : 0; if (b && B[b] && B[b].solid) return; } e.x = nx; e.z = nz; e.y = ny; if (e.v.fire16go) { e.v.fire16go.x = nx; e.v.fire16go.z = nz; } }
   /* the body of someone killed by fire: charred, in the pugilistic posture */
   { const vd = villagerDies; villagerDies = function (e) { const burned = e && e.v && e.v.deathCause69 === 'burned', name = e && e.v && e.v.name; const r = vd.apply(this, arguments);
