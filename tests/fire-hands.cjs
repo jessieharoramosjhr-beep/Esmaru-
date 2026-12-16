@@ -117,7 +117,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   if (house) { await page.waitForTimeout(1200); const lh = await label('^Roast raw meat'); console.log('    house label', lh, JSON.stringify(house)); ok(/at the burning house/.test(lh || ''), 'at the edge of a burning house, Y offers "' + lh + '"'); await shot('3-beside-the-burning-house', 600);
     await G(`(()=>{for(const f of fires.slice())endFire&&endFire(f);return 1})()`); }
   else console.log('    (no finished house in reach: the burning-house cook is not checked here; FIRE16 house fires are in fire.cjs)');
-  await G(`(()=>{const i=${wf.i};FIRE16.WF.heat[i]=0;P.x=${spot.x};P.z=${spot.z};P.y=${spot.y};return 1})()`);
+  await G(`(()=>{/* the wildfire spread over the field while we cooked: put all of it out before the next steps */const W=FIRE16.WF;for(let k=0;k<W.n;k++)W.heat[W.act[k]]=0;FIRE16.refresh();P.x=${spot.x};P.z=${spot.z};P.y=${spot.y};return 1})()`);
 
   /* A7. a beast caught in the flames */
   const beast = await J(`(()=>{const types=Object.keys(FAUNA72).filter(t=>MOBS[t]&&FAUNA72[t].meat>1);const t=types.includes('goat72')?'goat72':types[0];if(!t)return null;const e=spawnMob(t,P.x+3,P.y,P.z);if(!ents.includes(e))ents.push(e);FIRE16.catchFire(e,30);window.__beast=e;return{t,hp:e.hp}})()`);

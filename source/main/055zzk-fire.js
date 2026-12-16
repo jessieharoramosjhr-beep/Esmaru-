@@ -248,6 +248,9 @@ const FIRE16 = (() => {
   }
 
   /* ---------- 8. people on fire ---------- */
+  /* the body is laid when the fall ends, after the kill hooks have re-rolled the direction from the last blow: the burned
+     always lie face down (the crawl ends on the face) */
+  if (typeof bodyFromEnt63 === 'function') { const old = bodyFromEnt63; bodyFromEnt63 = function (e) { const p = old.apply(this, arguments); try { if (p && e && e.v && e.v.deathCause69 === 'burned') p.fallFwd63 = true; } catch (_) {} return p; }; }
   function catchFire(e, s) { if (e === P) { if (!(P.burn16 > 0)) { P.burn16 = s; P.burnT16 = 0; try { toast('fire16b', 'You are on fire! Drop and roll, or get to water.', 3600); } catch (_) {} } return; } if (e.dead || e.burn16 > 0) return; e.burn16 = s; e.burnDose16 = e.burnDose16 || 0; ST.onFire++; e.burnT16 = 0; e.burnSide16 = R() < .5 ? -1 : 1; /* it takes at the hip or the back first */
     if (e.v) try { npcSay(e, ['AAH— it’s on me!', 'Help me! HELP!', '¡Fuego! ¡Me quemo!'][(R() * 3) | 0], 2600); } catch (_) {} else try { sfx.hurt && sfx.hurt(); } catch (_) {} }
   /* a Pale One or a beast on fire: no villager record. It shrieks, bolts, burns down; a beast dies as a carcass */
@@ -275,7 +278,7 @@ const FIRE16 = (() => {
     else { const g = e.v.fire16go && e.v.fire16go.why === 'panic' ? e.v.fire16go : (e.v.fire16go = { x: 0, z: 0, why: 'panic' }), k = (+e.id || 1) * 1.7, t = performance.now() / 1000, sl = e.burnDose16 > 6.2 ? 2.5 : 6;
       g.x = e.x + Math.sin(k + t * 1.1) * sl; g.z = e.z + Math.cos(k * .7 + t * 1.4) * sl; }
     if (e.burnDose16 > 9 && !e.dead) { e.burn16 = 0; e.v.deathCause69 = 'burned'; e.v.fire16go = null; e._dyFwd = true; ST.burned++; burnedNames.add(e.v.name); bodyFire.set(e.v.name, 22 + R() * 10); hpT = 0; try { socLog72('fire', e.v.name + ' burned to death.'); } catch (_) {} try { villagerDies(e); } catch (err) { console.warn('fire16', err); }
-      /* the shared death rolls the fall again (008 murder): the burned go down on their faces, so set it after, and on a body already laid */
+      /* the shared death rolls the fall again (008 murder, and the killEnt filter once the fall ends): the burned go down on their faces */
       e._dyFwd = true; for (const p of props) if (p.tid === 'body' && p.victim === e.v.name) p.fallFwd63 = true; return; }
     if (e.burn16 <= 0) outFire(e);
   }
