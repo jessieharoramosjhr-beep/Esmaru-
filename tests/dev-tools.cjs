@@ -1,8 +1,8 @@
 /* DEV16 (055zzz3): the developer tools, played on the virtual Xbox controller.
    Off by default (no Pause entry, no readout) · switched on in Settings with the pad · reached from Pause with the pad ·
    the stage readout and a real checkpoint for the stage he is in · can't die (a killing blow leaves 1 hp, death63
-   refused) · go to typed coordinates, to a cave chamber (inside the rock), and to the map's crosshair with the stick
-   and Y · set the hour, jump to winter, pass an hour for real · fly · jump to the checkpoint as a dev run, whose saves
+   refused) · time passes only through the real wait (to an hour, two days) with a report of what happened · go to typed coordinates, to a cave chamber (inside the rock), and to the map's crosshair with the stick
+   and Y · fly · jump to the checkpoint as a dev run, whose saves
    do not touch the world slot. Shots in qa/dev-tools. Run: node tests/dev-tools.cjs */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.SEED = process.env.SEED || '431528174'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'dev-tools'); fs.mkdirSync(OUT, { recursive: true });
@@ -84,15 +84,24 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await press(3, 160); ok(await until(`!MAP8.open`, 20000), 'Y closes the map');
   at = await J(`({x:P.x,z:P.z})`); ok(Math.hypot(at.x - Math.max(1.5, Math.min(318.5, m2.vx)), at.z - Math.max(1.5, Math.min(318.5, m2.vz))) < 1.5, 'Y took him to the crosshair ' + JSON.stringify([m2, at]));
 
-  /* 8. any time */
-  await G(`DEV16.setHour(21)`); ok(Math.abs(await J(`gameHour()`) - 21) < .2, 'the hour is set to 21');
-  const d0 = await J(`dayCount`); await G(`DEV16.toSeason(3)`); const s3 = await J(`({s:seasonNow(),d:dayCount})`);
-  ok(s3.s === 3 && s3.d > d0, 'the year jumps forward to winter ' + JSON.stringify(s3));
-  ok(await J(`DEV16.toDay(1)`) === false, 'days never run backwards');
+  /* 8. any time, simulated: the game's own wait runs, day by day, and a report says what happened */
   await G(`DEV16.setHour(10)`);
-  const h0 = await J(`dayCount*24+gameHour()`); await G(`(()=>{DEV16.pass(1);return 1})()`);
-  await until(`SLEEP65.phase!=='running'`, 180000); await clear(); await G(`(()=>{try{closePanel()}catch(_){}return 1})()`);
-  const h1 = await J(`dayCount*24+gameHour()`); ok(h1 - h0 > .5 && h1 - h0 < 2.5, 'an hour passes for real ' + (h1 - h0).toFixed(2) + ' h');
+  const h0 = await J(`({c:sleepClock65(),d:dayCount})`);
+  await G(`DEV16.passTo(13)`);
+  ok(await until(`!DEV16.queue&&!!DEV16.lastReport`, 240000), 'waiting until 13:00 runs and ends');
+  await clear(); await G(`(()=>{try{closePanel()}catch(_){}return 1})()`);
+  let rp = await J(`DEV16.lastReport`); console.log('   report', JSON.stringify(rp).slice(0, 400));
+  ok(Math.abs(await J(`gameHour()`) - 13) < .3 && rp.how === 'done' && rp.hours > 2.5 && rp.legs >= 1, 'it is 13:00, reached through the real wait (' + rp.hours + ' h, ' + rp.legs + ' waits)');
+  const d0 = await J(`dayCount`); await G(`DEV16.toDay(dayCount+2)`);
+  ok(await until(`!DEV16.queue&&DEV16.lastReport&&DEV16.lastReport.why.startsWith('day')`, 900000), 'two days pass, simulated');
+  await clear(); await G(`(()=>{try{closePanel()}catch(_){}return 1})()`);
+  rp = await J(`DEV16.lastReport`); console.log('   report', JSON.stringify(rp).slice(0, 600));
+  ok(await J(`dayCount`) === d0 + 2 && rp.legs >= 2 && rp.hours > 24, 'day ' + (d0 + 2) + ' is reached in ' + rp.legs + ' real waits (' + rp.hours + ' h)');
+  ok(Array.isArray(rp.died) && Array.isArray(rp.born) && Array.isArray(rp.came) && / → /.test(rp.pop) && / → /.test(rp.homes) && / → /.test(rp.pale) && Array.isArray(rp.events) && Array.isArray(rp.errors) && /food/.test(rp.body), 'the report says what the world did: born ' + rp.born.length + ', arrived ' + rp.came.length + ', died ' + rp.died.length + ', people ' + rp.pop + ', homes ' + rp.homes + ', sites ' + rp.sites + ', Pale ' + rp.pale + ', events ' + rp.events.length + ', stops ' + (rp.stops || []).length);
+  ok(await J(`(()=>{const c=ents.filter(e=>e.type==='villager'&&!e.dead).length;return c>0})()`) === true, 'the village is still alive after the skip');
+  ok(rp.errors.length === 0, 'no errors while two days were simulated ' + JSON.stringify(rp.errors.slice(0, 3)));
+  ok(await J(`DEV16.toDay(1)`) === false, 'days never run backwards');
+  await G(`DEV16.open('world')`); await wait(600); await shot('4b-world-report'); await G(`closePanel()`);
   /* 9. fly */
   await G(`DEV16.fly(true)`); ok(await J(`P.flying`) === true, 'fly is on'); await G(`DEV16.fly(false)`);
 

@@ -4,7 +4,8 @@
    body wheel (hold D-pad up, point left) and lit with Y at a campfire · he walks in on the left stick along the real
    tube route (CAVES16 tube points) to the chamber, jumping (A) when the floor steps up · under rock the lit torch keeps
    the dark line quiet · LT holds it high (more light on the walls) · B crouches under the low roof · A jumps in the
-   chamber · L3 + R3 Eagle Eye · View opens the map · putting the torch away leaves him in the dark and he says so.
+   chamber · L3 + R3 Eagle Eye · View opens the map on the Underground layer with the walked tunnels (CAVEMAP16), X
+   shows the surface · putting the torch away leaves him in the dark and he says so.
    Shots in qa/caves-play. Run: node tests/caves-play.cjs */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.SEED = process.env.SEED || '431528174'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'caves-play'); fs.mkdirSync(OUT, { recursive: true });
@@ -98,7 +99,14 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(await J(`CB.eagle>0`) === true, 'L3 + R3 open Eagle Eye underground'); await shot('7-eagle-eye-underground');
   await down(10, true); await down(11, true); await wait(250); await frames(2); await down(10, false); await down(11, false); await wait(400);
   /* View: the map */
-  await press(8); ok(await until(`MAP8.open`, 15000), 'View opens the map underground'); await shot('8-map-from-the-cave'); await shut();
+  await press(8); ok(await until(`MAP8.open`, 15000), 'View opens the map underground');
+  await wait(800); const cm = await J(`({n:CAVEMAP16.n,on:CAVEMAP16.shown(),m:CAVEMAP16.mouths.length,draws:CAVEMAP16.ST.draws})`);
+  ok(cm.on && cm.n > 30 && cm.m >= 1 && cm.draws > 0, 'the map opens on the Underground layer, with the walked tunnel charted ' + JSON.stringify(cm));
+  await G(`(()=>{MAP8.vx=P.x;MAP8.vz=P.z;MAP8.zoom=4;map8Draw();return 1})()`); await wait(500); await shot('8-map-underground');
+  await press(2); await wait(500); ok(await J(`CAVEMAP16.shown()`) === false, 'X on the map shows the surface again'); await shot('8b-map-surface');
+  await shut();
+  const sv = await J(`(()=>{const d=HH.filter('extSave:filter',{});return d.caves16map?{n:d.caves16map.seen.split('.').length,m:d.caves16map.mouths.length}:null})()`);
+  ok(sv && sv.n > 2 && sv.m >= 1, 'the walked tunnels go into the save (caves16map) ' + JSON.stringify(sv));
   /* the torch away (D-pad up tap holsters): the dark, and he says so */
   await G(`(()=>{PALE_VOICE.history.length=0;ALVARO_LIFE16.dark&&(ALVARO_LIFE16.dark.t=0);return 1})()`);
   await press(12); await wait(400); await frames(3);

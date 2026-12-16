@@ -21,13 +21,25 @@
        flags by hand would leave half-made saves, which is what this is meant to catch, not cause.
    - Body: Can't die (death63 is refused and he is left at 1 hp, so hurt, pain lines and limps still show), No harm,
      No needs (hunger and thirst held full), Heal, Fly (the game's own flying).
-   - Go anywhere, any time:
-     - go to any x, z (and y if you want to be inside rock: a cave);
-     - places: the landing, the household owner, the next story step, every cave mouth and chamber, the river head;
+   - Go anywhere:
+     - go to any x, z (and a height if you want to be inside rock: a cave);
+     - places: the landing, the household owner, the next story step, every cave mouth and chamber, the river head,
+       and after a skip the people born or arrived in it and the homes finished in it;
      - on the map (View), a crosshair at the centre: the left stick moves the map, Y takes you there, and a mouse
-       double-click goes to that spot;
-     - set the hour (instant), pass hours for real (the wait in 065, so nights simulate), jump to a day or a season
-       (forward only: the year never runs backwards).
+       double-click goes to that spot.
+   - Any time, and the world keeps living (Jessie: "the world should continue when you skip ... you should be able to see
+     changes like new babies, villages being built, settlers, pale ones"):
+     - time moves only through the game's own wait (065), which runs the whole game tick() in 0.1 s steps at about
+       100× speed. Crews build, families have children, settlers come, the Pale move, the weather, sickness and the dead
+       run their course. Skips go to an hour, by hours, to a day, or to a season, one real wait of up to a day after
+       another (forward only).
+     - When something asks for him during a skip, a plain notice is written down and closed and the world goes on. A
+       story scene, his death or real danger stops the skip, so you see it.
+     - At the end, a report (toast and World tab) of what changed: born, arrived, left, died, people, finished homes,
+       building sites, Pale ones about, sickness, weather and land deaths, story events, what stopped to ask for him,
+       and every error. Simulating instead of setting a clock is the point: it shows what works and what does not.
+   - World tab: the last skip's report, the weather, sickness and death tallies, the dead, the latest story events, the
+     page errors caught while the tools were on, and the game's problem log.
    - See: a corner readout (stage, place, height, under rock, hp, hunger, thirst, day, hour, season, fps), updated 4
      times a second.
 
@@ -36,7 +48,7 @@
    Research: none needed (a tool, not a world system). Test: tests/dev-tools.cjs, on the virtual pad.
    ===================================================================================================================== */
 const DEV16 = (() => {
-  const api = { on: false, god: false, safe: false, needs: false, hud: true, run: null, runJson: null, last: '', cps: {}, log: [] };
+  const api = { on: false, god: false, safe: false, needs: false, hud: true, run: null, runJson: null, last: '', cps: {}, log: [], errs: [], queue: null, reports: [], lastReport: null };
   try { api.on = localStorage.getItem('hh_dev16') === '1' || /[?&]dev=1\b/.test(location.search); } catch (_) {}
   const say = (t, ms) => { try { toast('dev16', 'Dev: ' + t, ms || 2600); } catch (_) {} api.log.push(t); if (api.log.length > 40) api.log.shift(); };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -109,16 +121,67 @@ const DEV16 = (() => {
     const L = [];
     try { const s = HH.shore18 && HH.shore18.state(); if (s && (s.x != null || s.camp)) { const p = s.camp && s.camp.x != null ? s.camp : s; if (p.x != null) L.push(['The landing', p.x, p.z]); } } catch (_) {}
     try { const t = NAV69.target; if (t) L.push(['Story target · ' + (t.title || ''), t.x, t.z, t.y]); } catch (_) {}
+    try { const R = api.lastReport; if (R) { for (const n of R.born.concat(R.came)) { const e = ents.find(e => e && !e.dead && e.v && e.v.name === n); if (e) L.push([(R.born.includes(n) ? 'Born in the skip · ' : 'Arrived in the skip · ') + n, e.x, e.z]); }
+      const done = lots.filter(l => l.state === 'done'); for (const l of done.slice(Math.max(0, done.length - Math.max(0, (+String(R.homes).split(' → ')[1] || 0) - (+String(R.homes).split(' → ')[0] || 0))))) L.push(['Home finished in the skip' + (l.oname ? ' · ' + l.oname : ''), l.x + l.W / 2, l.z + l.D + 2]); } } catch (_) {}
     try { const st = HH.housing17 && HH.housing17.state(); const id = st && (st.owner || (st.q && st.q.owner)); const e = id && (typeof person === 'function' ? person(id) : null); if (e) L.push(['Household · ' + e.v.name, e.x, e.z]); } catch (_) {}
     try { for (const n of ['Mira Vale', 'Fray Tomás', 'Amara Vale']) { const e = campaignPerson70(n); if (e && !e.dead) L.push([n, e.x, e.z]); } } catch (_) {}
     try { if (typeof CAVES16 !== 'undefined') { CAVES16.mouths.forEach((m, i) => L.push(['Cave mouth ' + (i + 1), m.x + .5, m.z + .5, m.f + 1])); CAVES16.chambers.forEach((c, i) => L.push(['Cave chamber ' + (i + 1), c.x + .5, c.z + .5, c.f + 1])); const r = CAVES16.river; if (r && r.head) L.push(['Cave river head', r.head[0] + .5, r.head[1] + .5, (r.head[2] || 0) + 1]); } } catch (_) {}
     return L;
   }
   /* ---------- time ---------- */
-  function setHour(h) { h = ((+h % 24) + 24) % 24; const p = ((h - 6) / 24 + 1) % 1; tod = p < .5 ? p * .6 / .5 : .6 + (p - .5) * .4 / .5; say('the hour is ' + h.toFixed(1)); }
-  function pass(hours) { try { closePanel(); openSleep65('wait'); SLEEP65.hours = Math.max(.25, Math.min(24, +hours || 1)); const ok = startSleep65(); if (ok === false) say('time cannot pass here (danger or a scene)'); return ok !== false; } catch (e) { say('could not pass time: ' + (e && e.message)); return false; } }
-  function toDay(d) { d = Math.floor(+d); if (!(d > dayCount)) { say('days only go forward (now day ' + dayCount + ')'); return false; } dayCount = d; say('day ' + d + ' · ' + seasonName()); return true; }
+  /* Time only moves through the game's own wait (SLEEP65 'wait'): the night, the weather, the crew, hunger, sickness
+     and the dead all run, so a skip shows what works and what does not (Jessie: "still simulate the world").
+     setHour is instant and kept only for tests and the readout's sake; the panel never offers it. */
+  function setHour(h) { h = ((+h % 24) + 24) % 24; const p = ((h - 6) / 24 + 1) % 1; tod = p < .5 ? p * .6 / .5 : .6 + (p - .5) * .4 / .5; }
+  function pass(hours) { try { try { closePanel(); } catch (_) {} if (SLEEP65.phase === 'running') return true; openSleep65('wait'); SLEEP65.hours = Math.max(.25, Math.min(24, +hours || 1)); const ok = startSleep65(); if (ok === false) { const why = (() => { try { return sleepSafety65() || ''; } catch (_) { return ''; } })(); stopQueue('time cannot pass here' + (why ? ': ' + why : '')); try { closePanel(); } catch (_) {} } return ok !== false; } catch (e) { stopQueue('could not pass time: ' + (e && e.message)); return false; } }
+  /* the queue: a skip to a clock time, run as one real wait after another (at most a day each) */
+  const clock = () => sleepClock65();
+  function skipTo(target, why) { if (!running) return false; if (!(target > clock() + .05)) { say('time only goes forward'); return false; } api.queue = { target, why: why || '', from: clock(), base: baseline(), legs: 0 }; say('passing time to ' + (why || 'the target') + ' (simulated)', 3000); return true; }
+  function passTo(h) { const now = gameHour(); let add = ((+h - now) % 24 + 24) % 24; if (add < .05) add = 24; return skipTo(clock() + add, String(h).padStart(2, '0') + ':00'); }
+  function passHours(n) { return skipTo(clock() + Math.max(.25, +n || 1), n + ' h'); }
+  function toDay(d) { d = Math.floor(+d); if (!(d > dayCount)) { say('days only go forward (now day ' + dayCount + ')'); return false; } return skipTo((d - 1) * 24 + 6.5, 'day ' + d + ', morning'); }
   function toSeason(s) { const doy = dayOfYear(), want = (s | 0) * 8; let add = (want - doy + YEAR) % YEAR; if (!add) add = YEAR; return toDay(dayCount + add); }
+  function stopQueue(why) { const q = api.queue; api.queue = null; if (why) say(why, 4500); if (q) report(q, why || 'stopped'); }
+  function queueTick() {
+    const q = api.queue; if (!q || !running || P.dead) { if (q && P.dead) stopQueue('he died while time passed'); return; }
+    if (SLEEP65.phase === 'running') return;
+    const left = q.target - clock(); if (left <= .05) { api.queue = null; report(q, 'done'); return; }
+    q.legs++; if (q.legs > 64) { stopQueue('too many waits: time is not moving'); return; }
+    pass(Math.min(24, left));
+  }
+  /* A wait breaks when anything asks for him. In a dev skip a plain panel (a notice, a toast with a choice) is written
+     into the report and closed, and the world goes on. A story scene, his death or real danger stops the skip, so you see it. */
+  { const old = finishSleep65; finishSleep65 = function (reason) { const q = api.queue, what = (() => { try { const h = scr && !scr.classList.contains('hidden') && scr.querySelector('h2,h3'); return h ? h.textContent.trim().slice(0, 80) : ''; } catch (_) { return ''; } })(); const r = old.apply(this, arguments);
+    if (q && reason) { let scene = false; try { scene = !!(CINE69.scene || CINE84.on); } catch (_) {}
+      if (/attention/.test(reason) && !scene && !P.dead && !SURV63.pending && (q.stops = q.stops || []).length < 40) { q.stops.push('day ' + dayCount + ' ' + gameHour().toFixed(1) + ' h · ' + (what || 'a notice')); setTimeout(() => { try { if (api.queue === q && !CINE69.scene) closePanel(); } catch (_) {} }, 0); }
+      else stopQueue('the skip stopped: ' + (scene ? 'a story scene began' : reason)); }
+    return r; }; }
+  /* ---------- what happened: a before and after of the world, so a skip says what ran ---------- */
+  function baseline() {
+    const b = { day: dayCount, clock: clock(), errs: api.errs.length, err0: (typeof ERRLOG !== 'undefined' && ERRLOG.length ? ERRLOG[ERRLOG.length - 1].t : ''), ev: 0, dead: [], sick: 0, sickDead: 0, mortal: 0, wx: '' };
+    try { b.ev = CAMP70.events.length ? CAMP70.events[CAMP70.events.length - 1].id : 0; } catch (_) {}
+    try { b.dead = ents.filter(e => e && e.dead && e.v && e.v.name).map(e => e.v.name); } catch (_) {}
+    try { const S = SICK16.STATS; b.sick = Object.values(S.cases).reduce((a, n) => a + n, 0); b.sickDead = Object.values(S.deaths).reduce((a, n) => a + n, 0); } catch (_) {}
+    try { b.mortal = Object.values(MORTAL16.STATS.deaths).reduce((a, n) => a + n, 0); } catch (_) {}
+    try { const w = WEB16.state(); b.wx = w.season + ' · ' + w.reg; } catch (_) {}
+    try { b.people = {}; for (const e of ents) if (e && e.type === 'villager' && !e.dead && e.v && e.v.name) b.people[e.v.name] = { age: e.v.age, x: e.x | 0, z: e.z | 0 }; } catch (_) { b.people = {}; }
+    try { b.homes = lots.filter(l => l.state === 'done').length; b.building = bps.length; } catch (_) { b.homes = b.building = 0; }
+    try { b.pale = ents.filter(e => e && !e.dead && !e.hidden && (e.type === 'husk' || e.type === 'wanderer' || e.type === 'burster' || e.pale || (e.v && e.v.pale))).length; } catch (_) { b.pale = 0; }
+    b.hp = P.hp | 0; b.food = P.hunger | 0; b.water = P.thirst | 0; b.stage = stageKey(); return b;
+  }
+  function report(q, how) {
+    const a = q.base, b = baseline(), R = { how, why: q.why, hours: +(b.clock - a.clock).toFixed(1), legs: q.legs, from: 'day ' + a.day, to: 'day ' + b.day, stage: a.stage === b.stage ? b.stage : a.stage + ' → ' + b.stage, weather: a.wx === b.wx ? b.wx : a.wx + ' → ' + b.wx, body: 'hp ' + a.hp + '→' + b.hp + ' · food ' + a.food + '→' + b.food + ' · water ' + a.water + '→' + b.water, died: b.dead.filter(n => !a.dead.includes(n)), sick: b.sick - a.sick, sickDead: b.sickDead - a.sickDead, mortal: b.mortal - a.mortal, events: [], errors: api.errs.slice(a.errs) };
+    { const born = [], came = [], gone = []; for (const n in b.people) if (!a.people[n]) ((+b.people[n].age || 0) <= 3 ? born : came).push(n); for (const n in a.people) if (!b.people[n]) gone.push(n);
+      Object.assign(R, { born, came, gone: gone.filter(n => !R.died.includes(n)), pop: Object.keys(a.people).length + ' → ' + Object.keys(b.people).length, homes: a.homes + ' → ' + b.homes, sites: a.building + ' → ' + b.building, pale: a.pale + ' → ' + b.pale, stops: q.stops || [] }); }
+    try { R.events = CAMP70.events.filter(e => e.id > a.ev).slice(-12).map(e => 'day ' + e.day + ' · ' + e.text); } catch (_) {}
+    try { if (typeof ERRLOG !== 'undefined') for (const e of ERRLOG) if (e.t > a.err0) R.errors.push((e.w ? e.w + ': ' : '') + e.m); } catch (_) {}
+    api.lastReport = R; api.reports.push(R); if (api.reports.length > 8) api.reports.shift();
+    say((how === 'done' ? 'time passed: ' : 'time stopped: ') + R.hours + ' h · ' + R.born.length + ' born, ' + R.came.length + ' arrived, ' + R.died.length + ' died · homes ' + R.homes + ' · Pale ' + R.pale + ' · ' + R.errors.length + ' errors (World tab)', 6000);
+    return R;
+  }
+  /* page errors, kept while the tools are on: the report and the World tab show them */
+  addEventListener('error', e => { if (api.on) { api.errs.push(String(e && (e.message || e.error) || 'error').slice(0, 200)); if (api.errs.length > 200) api.errs.splice(0, 100); } });
+  addEventListener('unhandledrejection', e => { if (api.on) api.errs.push('promise: ' + String(e && e.reason && (e.reason.message || e.reason)).slice(0, 200)); });
   const seasonName = () => { try { return ['spring', 'summer', 'autumn', 'winter'][seasonNow() | 0] || ''; } catch (_) { return ''; } };
 
   /* ---------- the story's next step ---------- */
@@ -140,7 +203,7 @@ const DEV16 = (() => {
     hudEl.textContent = 'DEV · ' + (stageKey(s) || 'no story') + (api.run ? ' (dev run)' : '') + '\n' +
       'x ' + P.x.toFixed(1) + '  y ' + P.y.toFixed(1) + '  z ' + P.z.toFixed(1) + (underRock() ? '  under rock' : '') + (P.flying ? '  flying' : '') + '\n' +
       'hp ' + (P.hp | 0) + '  food ' + (P.hunger | 0) + '  water ' + (P.thirst | 0) + (api.god ? "  can't die" : '') + (api.safe ? '  no harm' : '') + '\n' +
-      'day ' + dayCount + ' ' + seasonName() + '  ' + String(h | 0).padStart(2, '0') + ':' + String(((h % 1) * 60) | 0).padStart(2, '0') + '  ' + fps + ' fps';
+      'day ' + dayCount + ' ' + seasonName() + '  ' + String(h | 0).padStart(2, '0') + ':' + String(((h % 1) * 60) | 0).padStart(2, '0') + '  ' + fps + ' fps' + (api.queue ? '\npassing time to ' + api.queue.why + ' (simulated)' : '') + (api.errs.length ? '\nerrors ' + api.errs.length : '');
   }
   HH.on('tick:after', function (dt) {
     if (api.run && api.run.sv && running) api.run.sv = null;
@@ -148,9 +211,11 @@ const DEV16 = (() => {
     frames++; const now = performance.now(); if (now - fpsT > 1000) { fps = Math.round(frames * 1000 / Math.max(1, now - fpsT)); frames = 0; fpsT = now; }
     if (api.god && P.hp < 1 && !P.dead) P.hp = 1;
     if (api.needs) { P.hunger = Math.max(P.hunger, 99); P.thirst = Math.max(P.thirst, 99); }
-    hudT += d; if (hudT >= .25) { hudT = 0; hud(); }
+    hudT += d; if (hudT >= .25) { hudT = 0; hud(); queueTick(); }
     stageT += d; if (stageT >= 2) { stageT = 0; const k = stageKey(); if (k && k !== api.last) { api.last = k; if (!(api.run && api.run.key === k)) checkpoint(k); } }
   }, { id: 'claude1/dev16-tick', owner: 'claude1', order: 160301 });
+
+  setInterval(() => { try { if (api.queue) queueTick(); } catch (_) {} }, 400);   /* the wait pauses the game's tick: the queue steps from here */
 
   /* ---------- the panel ---------- */
   async function open(tab) {
@@ -159,7 +224,7 @@ const DEV16 = (() => {
     inMenu = true; paused = true; try { setHud(false); } catch (_) {}
     const cps = await listCps(), s = stages(), cur = stageKey(s);
     const b = (a, label, cls) => '<button class="btn sm' + (cls ? ' ' + cls : '') + '" data-dev16="' + a + '">' + label + '</button>';
-    const tabs = ['story', 'body', 'go', 'time'].map(t => b('tab:' + t, { story: 'Story', body: 'Body', go: 'Go anywhere', time: 'Time' }[t], t === api.tab ? 'pri' : '')).join('');
+    const tabs = ['story', 'body', 'go', 'time', 'world'].map(t => b('tab:' + t, { story: 'Story', body: 'Body', go: 'Go anywhere', time: 'Time', world: 'World' }[t], t === api.tab ? 'pri' : '')).join('');
     let body = '';
     if (api.tab === 'story') {
       const track = (pre, list, now) => list.map(k => { const key = pre + ':' + k, cp = cps[key]; return '<div class="row"><label>' + (key === cur ? '▶ ' : '') + esc(LABEL[k] || k) + '<small>' + (cp ? 'checkpoint · day ' + cp.day + ' · ' + cp.kb + ' KB' : now === k ? 'now' : 'not reached yet on this device') + '</small></label>' + (cp ? b('jump:' + key, 'Jump') : '') + '</div>'; }).join('');
@@ -168,19 +233,31 @@ const DEV16 = (() => {
         '<h3>The Story</h3>' + track('story', CH19, s.ch19) + '<h3>The Dark Path</h3>' + track('dark', CH19.concat(C70), s.c70 || s.ch19) + '<h3>The first campaign</h3>' + track('camp', C70, s.c70);
     } else if (api.tab === 'body') {
       const tg = (k, label, sub) => '<div class="row"><label>' + label + '<small>' + sub + '</small></label>' + b('t:' + k, api[k] ? 'On' : 'Off', api[k] ? 'pri' : '') + '</div>';
-      body = tg('god', "Can't die", 'Hurt still lands and shows; death is refused at 1 hp.') + tg('safe', 'No harm', 'Nothing can hurt him at all.') + tg('needs', 'No needs', 'Hunger and thirst stay full.') + tg('hud', 'Readout', 'Stage, place, body, day and hour in the corner.') +
+      body = tg('god', "Can't die", 'Hurt still lands and shows; death is refused at 1 hp.') + tg('safe', 'No harm', 'Nothing can hurt him at all. This stops part of the simulation: leave it off to see what really hurts.') + tg('needs', 'No needs', 'Hunger and thirst stay full. This stops part of the simulation.') + tg('hud', 'Readout', 'Stage, place, body, day and hour in the corner.') +
         '<div class="row"><label>Fly<small>The game\'s own flying: A rises, B sinks.</small></label>' + b('fly', P.flying ? 'On' : 'Off', P.flying ? 'pri' : '') + '</div>' + b('heal', 'Heal now');
     } else if (api.tab === 'go') {
       body = '<p class="sub">Now at ' + P.x.toFixed(0) + ', ' + P.y.toFixed(0) + ', ' + P.z.toFixed(0) + '. The island is ' + SX + ' × ' + SZ + '. Give a height to arrive inside rock (a cave); leave it empty for the ground. On the map, Y takes you to the crosshair.</p>' +
         '<div class="row"><label>x · z · height</label><span><input id="dev16x" type="number" style="width:5.5em" value="' + (P.x | 0) + '"> <input id="dev16z" type="number" style="width:5.5em" value="' + (P.z | 0) + '"> <input id="dev16y" type="number" style="width:4.5em" placeholder="ground"></span></div>' + b('goxyz', 'Go there', 'pri') + b('map', 'Pick on the map') +
         '<h3>Places</h3>' + places().map((p, i) => '<div class="row"><label>' + esc(p[0]) + '<small>' + (+p[1]).toFixed(0) + ', ' + (+p[2]).toFixed(0) + '</small></label>' + b('place:' + i, 'Go') + '</div>').join('');
-    } else {
-      body = '<p class="sub">Day ' + dayCount + ' · ' + seasonName() + ' · ' + gameHour().toFixed(1) + ' h. Setting the hour or day is instant (nothing is simulated in between); passing hours uses the real wait, so the night happens.</p>' +
-        '<h3>Set the hour</h3>' + [[5.5, 'Dawn'], [9, 'Morning'], [13, 'Midday'], [17.5, 'Dusk'], [21, 'Night'], [1, 'Small hours']].map(([h, l]) => b('hour:' + h, l)).join('') +
-        '<div class="row"><label>Any hour</label><span><input id="dev16h" type="number" min="0" max="23.9" step=".5" style="width:5em" value="' + gameHour().toFixed(1) + '"> ' + b('hourin', 'Set') + '</span></div>' +
-        '<h3>Pass time for real</h3>' + [1, 3, 8, 24].map(h => b('pass:' + h, h + ' h')).join('') +
-        '<h3>Day and season (forward only)</h3>' + b('day:1', 'Next day') + b('day:7', '+7 days') + ['Spring', 'Summer', 'Autumn', 'Winter'].map((n, i) => b('season:' + i, n)).join('') +
+    } else if (api.tab === 'time') {
+      body = '<p class="sub">Day ' + dayCount + ' · ' + seasonName() + ' · ' + gameHour().toFixed(1) + ' h. Time only moves through the game\'s own wait, so the nights, weather, crew, hunger, sickness and the dead all run. When it ends, the World tab says what happened.</p>' +
+        (api.queue ? '<p><b>Passing time to ' + esc(api.queue.why) + '…</b></p>' + b('stopq', 'Stop') : '') +
+        '<h3>Wait until</h3>' + [[6, 'Dawn'], [9, 'Morning'], [13, 'Midday'], [18, 'Dusk'], [21, 'Night'], [2, 'Small hours']].map(([h, l]) => b('until:' + h, l)).join('') +
+        '<div class="row"><label>Any hour</label><span><input id="dev16h" type="number" min="0" max="23" step="1" style="width:5em" value="' + ((gameHour() + 1) % 24 | 0) + '"> ' + b('untilin', 'Wait') + '</span></div>' +
+        '<h3>Pass</h3>' + [1, 3, 8, 24].map(h => b('pass:' + h, h + ' h')).join('') +
+        '<h3>Days and seasons (forward, day by day)</h3>' + b('day:1', 'Next morning') + b('day:7', '+7 days') + ['Spring', 'Summer', 'Autumn', 'Winter'].map((n, i) => b('season:' + i, n)).join('') +
         '<div class="row"><label>Go to day</label><span><input id="dev16d" type="number" style="width:5em" value="' + (dayCount + 1) + '"> ' + b('dayin', 'Go') + '</span></div>';
+    } else {
+      const R = api.lastReport, li = a => a.length ? '<ul>' + a.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<p class="sub">none</p>';
+      let st = ''; try { const w = WEB16.state(); st += 'Weather: ' + w.season + ' · ' + w.reg + ' · wind ' + w.wind + ' from ' + w.windFromDeg + '°. '; } catch (_) {}
+      try { const S = SICK16.STATS; st += 'Sickness so far: ' + JSON.stringify(S.cases) + ', deaths ' + JSON.stringify(S.deaths) + '. '; } catch (_) {}
+      try { st += 'Deaths of weather and land: ' + JSON.stringify(MORTAL16.STATS.deaths) + '. '; } catch (_) {}
+      let dead = []; try { dead = ents.filter(e => e && e.dead && e.v && e.v.name).map(e => e.v.name); } catch (_) {}
+      let ev = []; try { ev = CAMP70.events.slice(-8).map(e => 'day ' + e.day + ' · ' + e.text); } catch (_) {}
+      let el = []; try { el = (typeof ERRLOG !== 'undefined' ? ERRLOG : []).slice(-6).map(e => 'day ' + e.day + ' · ' + (e.w ? e.w + ': ' : '') + e.m); } catch (_) {}
+      body = '<p class="sub">What the world did. Skips are simulated, so anything broken shows up here.</p>' +
+        (R ? '<h3>Last skip: ' + esc(R.why) + ' (' + esc(R.how) + ')</h3><p>' + R.hours + ' h in ' + R.legs + ' waits · ' + esc(R.from) + ' → ' + esc(R.to) + ' · ' + esc(R.stage || '') + '<br>' + esc(R.weather) + '<br>' + esc(R.body) + '<br>People ' + esc(R.pop) + ' · born: ' + esc(R.born.join(', ') || 'none') + ' · arrived: ' + esc(R.came.join(', ') || 'none') + (R.gone.length ? ' · left: ' + esc(R.gone.join(', ')) : '') + '<br>Finished homes ' + esc(R.homes) + ' · building sites ' + esc(R.sites) + ' · Pale ones about ' + esc(R.pale) + '<br>Died: ' + esc(R.died.join(', ') || 'no one') + ' · fell sick: ' + R.sick + ' · died of sickness: ' + R.sickDead + ' · of weather and land: ' + R.mortal + '</p><h3>Story events in the skip</h3>' + li(R.events) + '<h3>What stopped to ask for him</h3>' + li(R.stops) + '<h3>Errors in the skip</h3>' + li(R.errors) : '<p>No skip yet.</p>') +
+        '<h3>Now</h3><p>' + esc(st) + '</p><h3>The dead (' + dead.length + ')</h3><p>' + esc(dead.join(', ') || 'no one') + '</p><h3>Latest story events</h3>' + li(ev) + '<h3>Page errors while the tools were on (' + api.errs.length + ')</h3>' + li(api.errs.slice(-6)) + '<h3>The game\'s problem log</h3>' + li(el);
     }
     showScreen('<div class="panel wide" id="dev16"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Developer tools</h2>' + b('close', 'Back') + '</div><div>' + tabs + '</div>' + body + '</div>');
     scr.querySelectorAll('[data-dev16]').forEach(el => el.onclick = () => act(el.dataset.dev16));
@@ -201,12 +278,13 @@ const DEV16 = (() => {
     if (k === 'goxyz') { const x = num('dev16x'), z = num('dev16z'), y = num('dev16y'); try { closePanel(); } catch (_) {} return go(x, z, y); }
     if (k === 'place') { const p = places()[+v]; try { closePanel(); } catch (_) {} return p && go(p[1], p[2], p[3], p[0]); }
     if (k === 'map') { try { closePanel(); } catch (_) {} return map8Open(); }
-    if (k === 'hour') { setHour(+v); return open(); }
-    if (k === 'hourin') { setHour(num('dev16h')); return open(); }
-    if (k === 'pass') return pass(+v);
-    if (k === 'day') { toDay(dayCount + (+v)); return open(); }
-    if (k === 'dayin') { toDay(num('dev16d')); return open(); }
-    if (k === 'season') { toSeason(+v); return open(); }
+    if (k === 'until') { passTo(+v); return open('time'); }
+    if (k === 'untilin') { passTo(num('dev16h')); return open('time'); }
+    if (k === 'pass') { passHours(+v); return open('time'); }
+    if (k === 'stopq') { stopQueue('stopped by hand'); return open('world'); }
+    if (k === 'day') { toDay(dayCount + (+v)); return open('time'); }
+    if (k === 'dayin') { toDay(num('dev16d')); return open('time'); }
+    if (k === 'season') { toSeason(+v); return open('time'); }
   }
   for (const k of ['god', 'safe', 'needs', 'hud']) try { const s = localStorage.getItem('hh_dev16_' + k); if (s != null) api[k] = s === '1'; } catch (_) {}
 
@@ -224,7 +302,7 @@ const DEV16 = (() => {
   }
   { const old = map8Open; map8Open = function () { const r = old.apply(this, arguments); try { if (api.on) { const box = document.getElementById('map8'), cv = box && box.querySelector('canvas'); if (box && !document.getElementById('dev16x8')) { const c = document.createElement('div'); c.id = 'dev16x8'; c.style.cssText = 'position:absolute;pointer-events:none;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid #ffd27a;border-radius:50%;box-shadow:0 0 0 1px #000a'; const place = () => { const r2 = cv.getBoundingClientRect(), rb = box.getBoundingClientRect(); c.style.left = (r2.left - rb.left + r2.width / 2) + 'px'; c.style.top = (r2.top - rb.top + r2.height / 2) + 'px'; }; box.appendChild(c); place(); const row = box.querySelector('.row'); if (row) { const g = document.createElement('button'); g.className = 'btn sm'; g.id = 'dev16go8'; g.textContent = 'Dev: go to the crosshair (Y)'; g.onclick = () => { const x = MAP8.vx, z = MAP8.vz; map8Close(); go(x, z, null, 'from the map'); }; row.appendChild(g); } cv.addEventListener('dblclick', e => { const r2 = cv.getBoundingClientRect(), k = map8K(r2), x = MAP8.vx + (e.clientX - r2.left - r2.width / 2) / k, z = MAP8.vz + (e.clientY - r2.top - r2.height / 2) / k; map8Close(); go(x, z, null, 'from the map'); }); } mapY = true; if (!mapRaf) mapRaf = requestAnimationFrame(mapLoop); } } catch (_) {} return r; }; }
 
-  Object.assign(api, { open, act, stages, stageKey, checkpoint, jump, listCps, keepRun, endRun, go, places, setHour, pass, toDay, toSeason, nextStep, heal, fly, setOn, labelOf });
+  Object.assign(api, { open, act, stages, stageKey, checkpoint, jump, listCps, keepRun, endRun, go, places, setHour, pass, passTo, passHours, skipTo, stopQueue, baseline, report, toDay, toSeason, nextStep, heal, fly, setOn, labelOf });
   return api;
 })();
 window.DEV16 = DEV16;

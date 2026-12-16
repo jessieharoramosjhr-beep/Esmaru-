@@ -27,8 +27,8 @@ place and any time. It is optional and off for normal play.
 
 ## Body
 - **Can't die:** hurt still lands and shows (pain, lines, limp), but death is refused and he stays at 1 hp.
-- **No harm:** nothing can hurt him.
-- **No needs:** hunger and thirst stay full.
+- **No harm:** nothing can hurt him. This stops part of the simulation, so leave it off to see what really hurts.
+- **No needs:** hunger and thirst stay full. This also stops part of the simulation.
 - **Heal now.**
 - **Fly:** the game's own flying. A rises; B sinks and lands.
 - **Readout:** the corner shows the stage, position (and whether he is under rock), hp, food, water, day, season, hour
@@ -49,10 +49,45 @@ place and any time. It is optional and off for normal play.
   - The left stick moves the map and LB / RB zoom.
   - **Y** goes to the crosshair; with a mouse, double-click a spot.
 
-## Any time
-- **Set the hour:** instant, with nothing simulated in between.
-- **Pass hours for real:** uses the game's wait, so the night, the crew and the weather happen.
-- **Next day, +7 days, a season, or a day number:** forward only, because the year never runs backwards.
+## Any time, and the world keeps living
+Time never jumps. Every skip runs the game's own wait (065), which plays the whole world `tick()` in 0.1 s steps at
+about 100× speed. While it runs:
+- crews build;
+- families have children;
+- settlers arrive;
+- the Pale move;
+- the weather, sickness, hunger and the dead run their course.
+
+When it ends you are standing in the changed world. Jessie wanted to "see changes like new babies, villages being built,
+settlers, pale ones", and to know what works and what does not.
+
+- **Wait until** dawn, morning, midday, dusk, night, the small hours, or any hour.
+- **Pass** 1, 3, 8 or 24 hours.
+- **Next morning, +7 days, a season, or a day number:** one real wait of up to a day after another. It is forward only.
+- **When something asks for him during a skip:**
+  - a plain notice is written down and closed, and the world goes on;
+  - a story scene, his death or real danger stops the skip, so you see it.
+- **The report** comes as a toast, plus the **World** tab. It lists:
+  - who was born, who arrived, who left and who died, and the people count before and after;
+  - finished homes and building sites;
+  - Pale ones about;
+  - sickness cases and deaths, and deaths to weather and land;
+  - the weather before and after, and his body before and after;
+  - the story events during the skip;
+  - what stopped to ask for him;
+  - every error.
+- **After a skip, Go anywhere** lists the people born or arrived in it and the homes finished in it, so you can go and
+  look.
+- Only the tests use an instant hour (`DEV16.setHour`) to set up a scene; the panel never offers one.
+
+## World tab
+- the last skip's report;
+- the weather now;
+- the sickness and death tallies;
+- the dead;
+- the latest story events;
+- page errors caught while the tools are on;
+- the game's problem log.
 
 ## Cost
 When it is off, nothing runs. When it is on, there is a 4 Hz readout and a stage check every 2 game seconds. A
