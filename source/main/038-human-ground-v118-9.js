@@ -684,23 +684,10 @@ window.GROUND119 = { at: g119At, state: () => ({ linked: G119.linked, on: G119.o
    1. Camera switch on the controller: press D-pad right and X together (within a quarter second). Both presses are swallowed, so
       no Eagle Eye, whistle, clean view or punch goes off with it; D-pad right on its own is unchanged ([CLEANVIEW v118]: tap Eagle
       Eye, double-tap clean view, hold whistle). V on the keyboard and the Pause menu button still work. */
-const WK119 = { t15: -9, t2: -9, r15: false, r2: false, mask: new Set(), fired: false };
-function wk119Toggle() { try { setCamera63(S.camera63 === 'third' ? 'first' : 'third'); toast('cam119', S.camera63 === 'third' ? 'Third person' : 'First person', 1300); if (PAD.on) rumble(.12, .1, 60); } catch (_) {} }
-{ const _pg = padGet; padGet = function () {
-    const g = _pg.apply(this, arguments); if (!g || !g.buttons) return g;
-    const b = i => !!(g.buttons[i] && (g.buttons[i].pressed || g.buttons[i].value > .5)); const now = performance.now() / 1000, d15 = b(15), d2 = b(2);
-    if (d15 && !WK119.r15) WK119.t15 = now; if (d2 && !WK119.r2) WK119.t2 = now; WK119.r15 = d15; WK119.r2 = d2;
-    const ok = running && !inMenu && !bmOn && (typeof padMode === 'function' ? padMode() === 'walk' : true) && !(typeof MAP113 !== 'undefined' && MAP113.open);
-    if (ok && d15 && d2 && !WK119.fired && Math.abs(WK119.t15 - WK119.t2) < .25) { WK119.fired = true; WK119.mask.add(15); WK119.mask.add(2); try { RDP.rT = null; RDP.xw = null; if (PAD.xhold) { PAD.xhold = false; inp.mine = false; } } catch (_) {}
-      /* [CLEANVIEW v118] (claudeB) reads D-pad right itself: tap = Eagle Eye, double-tap = clean view, hold = whistle. This press was the camera, so it does none of those. */
-      try { if (typeof CLEAN118 !== 'undefined') { CLEAN118.held = true; CLEAN118.b15 = true; CLEAN118.tap = 0; clearTimeout(CLEAN118.eagleT); } } catch (_) {} wk119Toggle(); }
-    if (!d15 && !d2) { WK119.fired = false; WK119.mask.clear(); }
-    if (!WK119.mask.size) return g;
-    const buttons = Array.from(g.buttons, (x, i) => WK119.mask.has(i) ? { pressed: false, touched: false, value: 0 } : x);
-    return { id: g.id, index: g.index, mapping: g.mapping, connected: g.connected, timestamp: g.timestamp, axes: g.axes, buttons, vibrationActuator: g.vibrationActuator, hapticActuators: g.hapticActuators };
-  }; }
+/* 16 Dec: the D-pad right + X camera chord is retired (BODYPAD16, 055zzz1: D-pad right + X is Álvaro's kind Speak).
+   The camera stays on V, LT + touchpad and the Pause menu button. */
 /* the Pause menu button names the shortcuts */
-HH.on('openPause:filter', function (r) { setTimeout(() => { try { const b = document.getElementById('cameraMode63'); if (b && !b.dataset.wk119) { b.dataset.wk119 = '1'; const lab = () => 'Camera · ' + (S.camera63 === 'third' ? 'Third person' : 'First person') + ' (V · D-pad right + X)'; b.textContent = lab(); b.addEventListener('click', () => setTimeout(() => { b.textContent = lab(); }, 0)); } } catch (_) {} }, 0); return r; }, { id: 'walk119:pausecam', owner: 'claudeA', order: 12000 });
+HH.on('openPause:filter', function (r) { setTimeout(() => { try { const b = document.getElementById('cameraMode63'); if (b && !b.dataset.wk119) { b.dataset.wk119 = '1'; const lab = () => 'Camera · ' + (S.camera63 === 'third' ? 'Third person' : 'First person') + ' (V · LT + touchpad)'; b.textContent = lab(); b.addEventListener('click', () => setTimeout(() => { b.textContent = lab(); }, 0)); } } catch (_) {} }, 0); return r; }, { id: 'walk119:pausecam', owner: 'claudeA', order: 12000 });
 
 /* 2. The walk, for everyone (Jessie's two clips: a man and a woman walking). What the clips show and the old walk lacked:
    the body slides over the standing foot each step (weight shift), the hips roll and swivel more (more for women, whose feet

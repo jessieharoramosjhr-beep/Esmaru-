@@ -501,7 +501,6 @@ try { Object.assign(RELEASE83, { version: 120, point: 1, label: '120.1 · The Cr
     if (D && rl(13)) { Q.down = null; if (!D.fired) book(); return true; }
     if (bmOn || IN.on) { Q.right = null; Q.tap = 0; return false; }
     // Right retains Eagle Eye, clean view and the horse whistle, through normalized input.
-    if (WK119.fired || WK119.mask.has(15)) { Q.right = null; Q.tap = 0; return false; }
     if (pr(15)) Q.right = { t: 0, fired: false };
     const R = Q.right;
     if (R && B[15]) {

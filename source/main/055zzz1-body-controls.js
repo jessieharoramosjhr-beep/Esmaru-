@@ -1,0 +1,219 @@
+/* ===================== [BODYPAD16] the pad is Álvaro's body ===================== */
+/* Jessie, 16 Dec: "rearrange all of the controls, something original, easy to learn, practical and fun"; "don't build
+   anything that's not there"; a Speak button on D-pad right ("Álvaro is kind of a bitch": a tap is his mean lines,
+   D-pad right + X the nice ones); Eagle Eye on both sticks clicked together, "in and out".
+   The idea, learned once by your own body:
+     RT right hand (strike, use, throw, loose)   LT left hand (guard in a fight, focus, draw the bow)
+     LB / RB the shoulders: step aside to that side, both together step back
+     A legs (jump, vault)   X foot (kick)   B low (crouch, back)   Y reach (use; hold for every action)
+     L3 sprint   R3 lock on / switch   L3 + R3 together: the eyes (Eagle Eye in and out)
+     D-pad up the back (holster; hold: the body wheel)   right the mouth (Speak; + X kindly; hold: whistle)
+     left the satchel (tap; hold: crafting)   down plans (Build Book; hold: town and goals)
+     View: map; hold View: clean view.   Menu: pause; hold: the controller guide.
+   A tap does the obvious thing and a hold does the bigger one: a held RT or X in a fight is the strong blow (the old RB
+   chord), a held Y the full action list, a held D-pad the second thing on that part of the body.
+   How: a remap layer. Each frame the physical pad is read once and turned into the logical buttons the game already
+   reads (padWalkRD 007, combat, bow, carrying, prompts), so nothing downstream changes; a few things the new layout
+   does differently (jump on A, a side for each shoulder, the eyes, Speak, the D-pad holds, hold-Y) call the existing
+   functions directly. Only on foot in the world: menus, Town View, rooms, the canoe and riding keep the plain pad.
+   Layout: Settings / localStorage hh_padlayout = 'esmaru' (new players) or 'classic' (players who learned the old
+   one keep it until they change it). bn() names the physical button for each logical one, so prompts relabel.
+   No allocation per frame: one reused button array and scalars. Owner lead. */
+const BODYPAD16 = (() => {
+  const N = 18, now = () => performance.now() / 1000;
+  const raw = new Array(N).fill(false), rawPrev = new Array(N).fill(false);
+  const out = []; for (let i = 0; i < N; i++) out.push({ pressed: false, touched: false, value: 0 });
+  const L = new Array(N).fill(false);                 /* the logical buttons for this frame */
+  const ST = { on: false, frame: 0, g: null, layout: null, eagle: 0, speak: 0, kind: 0, whistle: 0, steps: 0, strong: 0, jumps: 0, holdY: 0, bag: 0, craft: 0, book: 0, town: 0, map: 0, clean: 0, last: '' };
+  /* timers and press modes, all scalars */
+  const T = { x: -1, xFired: false, rt: -1, rtMode: 0, rtFired: false, lt: 0, y: -1, yFired: false, st: -1, stL: false, stR: false, stEagle: false, stDone: false,
+    dr: -1, drX: false, drFired: false, dl: -1, dlFired: false, dd: -1, ddFired: false, v: -1, vFired: false, sh: 0, pulse0: 0, pulse2: 0, pulse3: 0, pulse10: 0, pulse11: 0, pulse17: 0 };
+  const HOLD = .25, HOLDY = .42, HOLDD = .45, CHORD = .2;
+  function layout() {
+    if (ST.layout) return ST.layout;
+    let v = null; try { v = localStorage.getItem('hh_padlayout'); } catch (_) {}
+    if (v !== 'classic' && v !== 'esmaru') { let seen = false; try { seen = !!localStorage.getItem('hh_padguide'); } catch (_) {} v = seen ? 'classic' : 'esmaru'; try { localStorage.setItem('hh_padlayout', v); } catch (_) {} }
+    return (ST.layout = v);
+  }
+  function setLayout(v) { ST.layout = v === 'classic' ? 'classic' : 'esmaru'; try { localStorage.setItem('hh_padlayout', ST.layout); } catch (_) {} return ST.layout; }
+  function world() {
+    try {
+      if (layout() !== 'esmaru' || !running || inMenu || paused || bmOn || IN.on || P.dead) return false;
+      if (typeof padMode === 'function' && padMode() !== 'walk') return false;
+      if (P.riding || (HH.canoe18 && HH.canoe18.occupied && HH.canoe18.occupied())) return false;
+      if (typeof CINE69 !== 'undefined' && CINE69.scene) return false;
+      return true;
+    } catch (_) { return false; }
+  }
+  const fight = () => { try { return !!fightNow111(); } catch (_) { return false; } };
+  const carrying = () => typeof BODY63 !== 'undefined' && !!(BODY63.carry || BODY63.phase);
+  function side(s) { /* s: 1 right, -1 left, 0 back */
+    const f = cbFwd(), fx = f[0], fz = f[1];
+    if (!s) cbDodge(-fx, -fz); else cbDodge(-fz * s, fx * s);
+    ST.steps++;
+  }
+  function eagle() {
+    try { if (CB.eagle > 0) { CB.eagle = .001; ST.last = 'eagle out'; } else { eagleEye(); ST.last = 'eagle in'; } ST.eagle++; } catch (_) {}
+  }
+  /* ---------- Speak: Álvaro's way (rude) or, with X, kindly; from the systems that already speak ---------- */
+  function person() {
+    const e = (CB.lock && CB.lock.v && !CB.lock.dead) ? CB.lock : (tgtEnt && tgtEnt.v && !tgtEnt.dead ? tgtEnt : null);
+    if (e) return e;
+    let best = null, bd = 5;
+    for (const o of ents) { if (!o || o.dead || !o.v || o.hidden || o.type !== 'villager') continue; const d = Math.hypot(o.x - P.x, o.z - P.z); if (d < bd && cbFacing(o) > .5) { bd = d; best = o; } }
+    return best;
+  }
+  function hurtNow() { try { return P.hp < (P.maxHp || 100) * .4; } catch (_) { return false; } }
+  function speak(kind) {
+    ST.speak++; if (kind) ST.kind++;
+    const e = person(), f = fight();
+    try {
+      if (f && e) {
+        if (kind) { defuse(e); ST.last = 'defuse ' + e.v.name; return; }
+        if (typeof ALVARO_COMBAT_VOICE !== 'undefined') { ALVARO_COMBAT_VOICE.nextTaunt = 0; ALVARO_COMBAT_VOICE.taunt(e, 'speak'); }
+        if (typeof antagonize === 'function') antagonize(e, 'mock');
+        ST.last = 'taunt ' + e.v.name; return;
+      }
+      if (hurtNow()) {
+        if (kind && e && SOC.beg) { runSocial(e, 'beg'); ST.last = 'beg ' + e.v.name; return; }
+        if (typeof PALE_VOICE !== 'undefined' && PALE_VOICE.say) PALE_VOICE.say(P.hp < (P.maxHp || 100) * .2 ? 'hurtSevere' : 'hurtHard', 'speak hurt');
+        ST.last = 'hurt cry'; return;
+      }
+      if (e) {
+        if (kind) { runSocial(e, 'greet'); ST.last = 'greet ' + e.v.name; }
+        else { runSocial(e, 'insult'); ST.last = 'insult ' + e.v.name; }
+        return;
+      }
+      ST.last = 'nobody to speak to';
+    } catch (err) { ST.last = 'speak error ' + (err && err.message); }
+  }
+  /* ---------- Y: tap the obvious action, hold for every action (out of fights, grabs and carrying) ---------- */
+  function yListOK() {
+    if (fight() || CB.grap || CB.choke || CB.aim || carrying() || ACT.cur || gp.on) return false;
+    try { return actionsFor().length >= 2; } catch (_) { return false; }
+  }
+  function openList() { try { const o = actionsFor(); if (o.length) { sfx.ui && sfx.ui(); openPie(o); ST.holdY++; } } catch (_) {} }
+
+  /* the frame's work: physical (raw) in, logical (L) out */
+  function frame(g) {
+    const t = now(), b = g.buttons;
+    for (let i = 0; i < N; i++) { const x = b[i]; rawPrev[i] = raw[i]; raw[i] = !!(x && (x.pressed || x.value > .5)); L[i] = false; }
+    const pr = i => raw[i] && !rawPrev[i], rl = i => !raw[i] && rawPrev[i];
+    const F = fight();
+    /* B, Y (passing through or held back for the list), Menu, D-pad up, touchpad */
+    L[1] = raw[1]; L[9] = raw[9]; L[12] = raw[12]; L[17] = raw[17] || T.pulse17 > 0; if (T.pulse17 > 0) T.pulse17--;
+    if (pr(3)) { T.y = yListOK() ? t : -1; T.yFired = false; }
+    if (T.y >= 0) {
+      if (raw[3] && !T.yFired && t - T.y >= HOLDY) { T.yFired = true; openList(); }
+      if (rl(3)) { if (!T.yFired) T.pulse3 = 1; T.y = -1; }
+      L[3] = T.pulse3 > 0; if (T.pulse3 > 0) T.pulse3--;
+    } else L[3] = raw[3];
+    /* A: legs. Jump through the old jump path; logical 16 mirrors A so padTick ends the jump on release */
+    if (pr(0)) { try { pressJump(); PAD.jumpHeld = true; PAD.jumpB = 16; ST.jumps++; } catch (_) {} }
+    L[16] = raw[0];
+    /* LB / RB: shoulders. One steps to its side, both together step back */
+    if (pr(4) || pr(5)) { T.sh = t; }
+    if (T.sh && t - T.sh > .06) { const l = raw[4] || rl(4), r = raw[5] || rl(5); if (!carrying() && !CB.grap) side(l && r ? 0 : r ? 1 : -1); T.sh = 0; }
+    /* X: foot. Tap kicks on release; held in a fight it is the strong kick */
+    if (raw[15] && pr(2)) { T.drX = true; }                                   /* D-pad right + X: speak kindly, no kick */
+    else if (pr(2)) { T.x = t; T.xFired = false; }
+    if (T.x >= 0) {
+      if (raw[2] && !T.xFired && F && t - T.x >= HOLD) { T.xFired = true; L[0] = true; L[5] = true; ST.strong++; }
+      if (rl(2)) { if (!T.xFired) { L[0] = true; } T.x = -1; }
+      if (raw[2] && T.xFired) L[0] = true;
+    }
+    /* RT: right hand. Mode at the press: bow loose / throw a carried body (old RT), else strike and work (old X) */
+    if (pr(7)) { T.rt = t; T.rtFired = false; T.rtMode = CB.aim || carrying() ? 7 : F ? 22 : 2; }
+    if (T.rt >= 0) {
+      if (T.rtMode === 7 || T.rtMode === 2) L[T.rtMode] = raw[7];
+      else { /* in a fight: tap strikes on release, held it is the strong blow */
+        if (raw[7] && !T.rtFired && t - T.rt >= HOLD) { T.rtFired = true; L[2] = true; L[5] = true; ST.strong++; }
+        if (rl(7) && !T.rtFired) L[2] = true;
+        if (raw[7] && T.rtFired) L[2] = true;
+      }
+      if (!raw[7]) T.rt = -1;
+    }
+    /* LT: left hand. Mode at the press: bow draw and focus (old LT), or guard in a fight (old RT) */
+    if (pr(6)) T.lt = (F && !cbBow()) ? 7 : 6;
+    if (raw[6]) L[T.lt || 6] = true; else T.lt = 0;
+    /* L3 / R3, and both together: the eyes */
+    if (pr(10) || pr(11)) { if (T.st < 0) { T.st = t; T.stEagle = false; T.stDone = false; } }
+    if (T.st >= 0) {
+      if (!T.stDone && raw[10] && raw[11] && t - T.st <= CHORD) { T.stEagle = true; T.stDone = true; eagle(); }
+      if (!T.stDone && (t - T.st > CHORD || (!raw[10] && !raw[11]))) {
+        T.stDone = true;
+        if (rawPrev[10] || raw[10]) T.pulse10 = 1;
+        if (rawPrev[11] || raw[11]) { if (F && !CB.lock) { const e = CB.engaged || cbFind(10, .35); if (e) { CB.lock = e; CB.soft = false; } } else T.pulse11 = 1; }
+      }
+      if (!raw[10] && !raw[11] && T.stDone) T.st = -1;
+    }
+    L[10] = T.pulse10 > 0; if (T.pulse10 > 0) T.pulse10--;
+    L[11] = T.pulse11 > 0; if (T.pulse11 > 0) T.pulse11--;
+    /* D-pad right: the mouth. Tap: speak (with X: kindly). Hold: whistle */
+    if (pr(15)) { T.dr = t; T.drFired = false; T.drX = raw[2]; }
+    if (T.dr >= 0) {
+      if (raw[2]) T.drX = true;
+      if (raw[15] && !T.drFired && !T.drX && t - T.dr >= HOLDD) { T.drFired = true; try { whistle111(); ST.whistle++; } catch (_) {} }
+      if (rl(15)) { if (!T.drFired) speak(T.drX); T.dr = -1; T.drX = false; }
+      if (T.drX) { L[0] = false; T.x = -1; }
+    }
+    /* D-pad left: the satchel. Tap: open it. Hold: crafting */
+    if (pr(14)) { T.dl = t; T.dlFired = false; }
+    if (T.dl >= 0) {
+      if (raw[14] && !T.dlFired && t - T.dl >= HOLDD) { T.dlFired = true; try { openBag('craft'); ST.craft++; } catch (_) {} }
+      if (rl(14)) { if (!T.dlFired) { try { openBag(); ST.bag++; } catch (_) {} } T.dl = -1; }
+    }
+    /* D-pad down: plans. Tap: the Build Book. Hold: town and goals */
+    if (pr(13)) { T.dd = t; T.ddFired = false; }
+    if (T.dd >= 0) {
+      if (raw[13] && !T.ddFired && t - T.dd >= HOLDD) { T.ddFired = true; try { openTown(); ST.town++; } catch (_) {} }
+      if (rl(13)) { if (!T.ddFired) { try { HH.direct1203 && HH.direct1203.book ? HH.direct1203.book() : bbOpen113(); ST.book++; } catch (_) {} } T.dd = -1; }
+    }
+    /* View: tap the map (the touchpad's job); hold: clean view */
+    if (pr(8)) { T.v = t; T.vFired = false; }
+    if (T.v >= 0) {
+      if (raw[8] && !T.vFired && t - T.v >= HOLDD) { T.vFired = true; try { clean118Toggle('pad'); ST.clean++; } catch (_) {} }
+      if (rl(8)) { if (!T.vFired) { T.pulse17 = 1; L[17] = true; ST.map++; } T.v = -1; }
+    }
+    for (let i = 0; i < N; i++) { const o = out[i]; o.pressed = L[i]; o.value = L[i] ? 1 : 0; o.touched = L[i]; }
+  }
+  /* reset the timers when the world is left (a menu opens), so nothing fires on the way back */
+  function idle(g) {
+    if (g && g.buttons) for (let i = 0; i < N; i++) { const x = g.buttons[i]; rawPrev[i] = raw[i] = !!(x && (x.pressed || x.value > .5)); }
+    T.x = T.rt = T.y = T.st = T.dr = T.dl = T.dd = T.v = -1; T.sh = 0; T.lt = 0; T.drX = false;
+  }
+  let inner = null, cooked = null;
+  { const old = padGet; inner = old; padGet = function () { return ST.on && cooked ? cooked : old.apply(this, arguments); }; }
+  { const old = padTick; padTick = function (dt) {
+    ST.on = false; cooked = null;
+    try {
+      const g = inner();
+      if (g && g.buttons && world()) {
+        frame(g); ST.frame++;
+        cooked = { id: g.id, index: g.index, mapping: g.mapping, connected: g.connected, timestamp: g.timestamp, axes: g.axes, buttons: out, vibrationActuator: g.vibrationActuator, hapticActuators: g.hapticActuators };
+        ST.on = true;
+      } else idle(g);
+    } catch (err) { ST.on = false; cooked = null; ST.last = 'error ' + (err && err.message); }
+    try { return old.apply(this, arguments); } finally { ST.on = false; }
+  }; }
+  /* button names: the physical button that does each logical job, while on foot in the world */
+  if (typeof padName71 === 'function') { const old = padName71; padName71 = function (i) {
+    try {
+      if (layout() === 'esmaru' && world()) {
+        const F = fight();
+        switch (i) {
+          case 0: return old(2);
+          case 2: return old(7);
+          case 4: return F ? old(4) + '/' + old(5) : old(0);
+          case 5: return 'Hold';
+          case 7: return F || !CB.aim && !carrying() ? old(6) : old(7);
+        }
+      }
+    } catch (_) {}
+    return old.apply(this, arguments);
+  }; }
+  /* the canoe cuts the cooked frame: its own pad handler reads the plain pad (HH.direct1203.world, 052) */
+  return { ST, T, layout, setLayout, world, speak, eagle, raw, L, state: () => Object.assign({}, ST) };
+})();
+window.BODYPAD16 = BODYPAD16;
+/* ===================== [BODYPAD16] END ===================== */
