@@ -188,7 +188,7 @@ const FIRE16 = (() => {
         const top = typeof topAny !== 'undefined' ? topAny[x + z * SX] : groundY(x, z), gy = groundY(x, z), crown = top - gy > 2 && world[IDX(x, top, z)] === BID.leaves;
         if (crown) add(wid(i, j), x + .5, top - .5, z + .5, 1.6, 'sheet', 1500 * h, h); else add(wid(i, j), x + .5, gy + 1, z + .5, .8, 'sheet', 380 * h, h); } }
     for (const p of BB) { const f = p._fl16, dx = f.x - cx0, dz = f.z - cz0; if (dx * dx + dz * dz > 90 * 90) continue; add(p._fb16 || (p._fb16 = 'bburn' + p.victim), f.x, f.y, f.z, .45, 'body', 70, Math.min(1, (bodyFire.get(p.victim) || 0) / 8), 0, 0, f); }
-    if (P.brand16 > 0 && !bmOn && !IN.on) { const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw); add('brand16', P.x + fx * .45 + Math.cos(P.yaw) * .22, P.y + 1.25, P.z + fz * .45 - Math.sin(P.yaw) * .22, .2, 'torch'); }
+    if (P.brand16 > 0 && !bmOn && !IN.on) { const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), T = typeof TORCH16 !== 'undefined' ? TORCH16.flame() : null, sd = T ? T.side * .22 : .22, fy = T ? T.y : 1.25; /* a torch (055zzz2) burns in the left hand, high when raised */ add('brand16', P.x + fx * .45 + Math.cos(P.yaw) * sd, P.y + fy, P.z + fz * .45 - Math.sin(P.yaw) * sd, .2, 'torch'); }
   }
 
   /* ---------- 7. arson ---------- */

@@ -47,6 +47,7 @@ const BODYPAD16 = (() => {
   }
   const fight = () => { try { return !!fightNow111(); } catch (_) { return false; } };
   const carrying = () => typeof BODY63 !== 'undefined' && !!(BODY63.carry || BODY63.phase);
+  const torchLit = () => typeof TORCH16 !== 'undefined' && TORCH16.isLit(); /* 055zzz2: the lit torch in the left hand */
   function side(s) { /* s: 1 right, -1 left, 0 back */
     const f = cbFwd(), fx = f[0], fz = f[1];
     if (!s) cbDodge(-fx, -fz); else cbDodge(-fz * s, fx * s);
@@ -123,9 +124,10 @@ const BODYPAD16 = (() => {
       if (raw[2] && T.xFired) L[0] = true;
     }
     /* RT: right hand. Mode at the press: bow loose / throw a carried body (old RT), else strike and work (old X) */
-    if (pr(7)) { T.rt = t; T.rtFired = false; T.rtMode = CB.aim || carrying() ? 7 : F ? 22 : 2; }
+    if (pr(7)) { T.rt = t; T.rtFired = false; T.rtMode = CB.aim || carrying() ? 7 : F ? 22 : torchLit() ? 1 : 2; if (T.rtMode === 1) TORCH16.rt(); }
     if (T.rt >= 0) {
-      if (T.rtMode === 7 || T.rtMode === 2) L[T.rtMode] = raw[7];
+      if (T.rtMode === 1) { /* the torch: set alight, nothing else */ }
+      else if (T.rtMode === 7 || T.rtMode === 2) L[T.rtMode] = raw[7];
       else { /* in a fight: tap strikes on release, held it is the strong blow */
         if (raw[7] && !T.rtFired && t - T.rt >= HOLD) { T.rtFired = true; L[2] = true; L[5] = true; ST.strong++; }
         if (rl(7) && !T.rtFired) L[2] = true;
@@ -134,8 +136,9 @@ const BODYPAD16 = (() => {
       if (!raw[7]) T.rt = -1;
     }
     /* LT: left hand. Mode at the press: bow draw and focus (old LT), or guard in a fight (old RT) */
-    if (pr(6)) T.lt = (F && !cbBow()) ? 7 : 6;
-    if (raw[6]) L[T.lt || 6] = true; else T.lt = 0;
+    if (pr(6)) T.lt = (F && !cbBow()) ? 7 : torchLit() ? 1 : 6;
+    if (T.lt === 1) { TORCH16.raise(raw[6]); if (!raw[6]) T.lt = 0; } /* the torch held high */
+    else if (raw[6]) L[T.lt || 6] = true; else T.lt = 0;
     /* L3 / R3, and both together: the eyes */
     if (pr(10) || pr(11)) { if (T.st < 0) { T.st = t; T.stEagle = false; T.stDone = false; } }
     if (T.st >= 0) {

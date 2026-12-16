@@ -6,11 +6,13 @@
 - [x] YPICK16: Y targets the thing nearest the centre of view (`source/main/055zzz-y-centre.js`, `tests/y-centre.cjs`
       passed). Commit b517e4e.
 - [x] Controller research: `docs/CONTROLLER.md` (its section 5 "Esmaru 2" proposal is superseded by this plan).
-- [ ] BODYPAD16 remap layer (`source/main/055zzz1-body-controls.js`).
+- [~] BODYPAD16 remap layer (`source/main/055zzz1-body-controls.js`). First run of `tests/body-controls.cjs`: L3 + R3
+  Eagle Eye open and the first rude Speak tap failed; under investigation.
 - [ ] Hold Y for the list.
 - [ ] D-pad: Speak, whistle, satchel and crafting, Build Book and town.
-- [ ] Body wheel.
-- [ ] Torch (TORCH16, `055zzz2-torch.js`), with research in `docs/FIRE.md`.
+- [x] Body wheel (007 BW16), checked in `tests/torch.cjs`.
+- [~] Torch (TORCH16, `055zzz2-torch.js`), with research in `docs/FIRE.md`: written, `tests/torch.cjs` written, not run yet.
+  The lit torch is FIRE16's brand with a longer life (P.brand16 carries its burn; P.torch16 is the torch's own fuel).
 - [ ] Stale input code removed (list below).
 - [ ] Guide rewritten (`rdGuideWalk` and `rdGuideFight` in 007).
 - [ ] `tests/body-controls.cjs` and `tests/torch.cjs`.

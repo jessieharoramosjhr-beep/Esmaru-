@@ -122,7 +122,7 @@ const ALVARO_LIFE16 = (() => {
       return old.apply(this, arguments); }; }
 
   /* ---------- the watch, four times a second: dark, falls, bodies, a noise behind him, getting away ---------- */
-  const isLight = () => { try { const h = typeof held === 'function' ? held() : null; return !!(h && /torch|lantern/.test(h.id || '')); } catch (_) { return false; } };
+  const isLight = () => { try { const h = typeof held === 'function' ? held() : null; return !!(h && /torch|lantern/.test(h.id || '')) && !(typeof TORCH16 !== 'undefined' && TORCH16.dark()); } catch (_) { return false; } };
   const isNat = b => b && typeof NATB !== 'undefined' && NATB.has(b);
   function underRock() { const x = Math.floor(P.x), y = Math.floor(P.y + 1.5), z = Math.floor(P.z); if (x < 0 || z < 0 || x >= SX || z >= SZ || y < 0 || y >= SY || IN.on) return false;
     const top = topOpq[x + z * SX]; if (!(top > y + 1)) return false;

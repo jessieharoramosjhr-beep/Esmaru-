@@ -137,6 +137,28 @@ The timings are a game choice; no source gives them.
 - **Gap:** I found no source on how a heat-fixed body decays in the open compared with an unburned one; the slower rate
   (half) is a game choice.
 
+## Light: tea torches (TORCH16, 055zzz2)
+- [S] *Tea* is the resin-soaked heartwood of old Canary pines (*Pinus canariensis*). It was cut from old trees for
+  bonfires and torches before electric light, which is one reason few very old pines survive. Sources: ULPGC
+  tree-ring work, https://accedacris.ulpgc.es/bitstream/10553/24002/1/0234500_00017_0022.pdf and
+  https://accedacris.ulpgc.es/jspui/bitstream/10553/40282/2/Many_missing_ring.pdf
+- [S] "Mechones de tea" (splinters of tea) lit traditional sawmills. Source: ULL course notes on heritage woods,
+  https://campusvirtual.ull.es/ocw/pluginfile.php/19442/mod_resource/content/1/M%C3%93DULO%20IV.%20Principales%20maderas%20uso%20patrimonial.pdf
+- [S] A 16th-century chronicle describes the islanders' "lanzas de tea" and that pitch ("pez") is made from the same
+  wood. Source: RAE, Tesoro de los diccionarios históricos, *tea*: https://www.rae.es/tdhle/tea
+- [S] Pine resin and pitch were used for caulking and roofs. Source: Springer, *Archaeological and Anthropological
+  Sciences* (2023), https://link.springer.com/10.1007/s12520-023-01815-3
+- [S, weak] Medieval hand torches burned roughly 15 to 60 minutes (Ekirch, *At Day's Close*, cited secondhand).
+- **What the game takes [G]:**
+  - The torch is two sticks of pine bound with plant fibre, made in the satchel.
+  - It is lit at any fire, or from a burning brand, and burns about 10 minutes of play (the game day is short).
+  - Rain makes it burn about four times faster (FIRE16's brand rule). Water puts it out. Putting it away snuffs it, and
+    the pine left in it can be lit again.
+  - Held lit, it lights the dark around Álvaro. LT holds it high for a wider pool of light.
+  - RT sets alight what is in front of him. That is FIRE16's arson: witnesses, memory, crime and the crier.
+- **Gap:** no source found that prehispanic Canarians carried *tea* torches. The chronicle is post-conquest. The game
+  lets anyone make one.
+
 ## Gaps
 - No measured rate of spread for Canarian fuel types; no direct flammability study for broom, heath or succulent scrub.
 - No 15th- or 16th-century Canarian fire ordinance found; the council's forest rules found are about felling and grazing.

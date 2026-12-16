@@ -306,7 +306,7 @@ function l116Lights(st) {
     try { if (typeof homeLights831 === 'function') for (const L of homeLights831()) { if (!L.lit || !L.door) continue; const d = L.door; src.push({ x: d.cx ?? d.x + .5, y: d.y + 1.1, z: d.cz ?? d.z + .5, r: 4.8, c: [1, .55, .24], i: .6 * L.lit, ph: d.x * 3.1 }); } } catch (_) {}
     L116.srcs = src; }
   for (const s of L116.srcs) out.push(s);
-  try { const h = typeof held === 'function' ? held() : null; if (h && /torch|lantern/.test(h.id || '') && !bmOn) out.push({ x: P.x - Math.sin(P.yaw) * .4, y: P.y + 1.45, z: P.z - Math.cos(P.yaw) * .4, r: 7.5, c: [1, .55, .24], i: 1.25, ph: 1.3 }); } catch (_) {}
+  try { const h = typeof held === 'function' ? held() : null; if (h && /torch|lantern/.test(h.id || '') && !bmOn && !(typeof TORCH16 !== 'undefined' && TORCH16.dark())) out.push({ x: P.x - Math.sin(P.yaw) * .4, y: P.y + 1.45, z: P.z - Math.cos(P.yaw) * .4, r: 7.5, c: [1, .55, .24], i: 1.25, ph: 1.3 }); } catch (_) {}
   let list = out; try { list = HH.filter('light116:lights', out) || out; } catch (_) {}
   const nightK = 1 - smooth(.1, .45, st.s) * .75;
   for (const L of list) L.d2 = (L.x - camEx) ** 2 + (L.z - camEz) ** 2; list.sort((a, b) => a.d2 - b.d2);
