@@ -17,3 +17,13 @@
 [G] In the cave, someone with an ochre mouth practices a terrifying cry. A second voice quietly corrects the timing. When the watch trusts you, see the first person wash the paint off to sit beside their spouse. Hunger remains dangerous. The first person taken has a life and a name before the scientists call them a first case.
 
 [G] The claimant arrives with a mundane question about the dead man’s burial. Give the relative a need independent of exposing fraud. The family wants somewhere to mourn. Gil can testify about the ford. He cannot narrate Mateo’s childhood.
+
+## What the player inherits
+
+[S] Keep the gate incident fixed. Mateo made the boy open it twice. Choosing a detail to remember never rewrites the event. The player decides whether Mateo perpetuates the conditions that shaped him once he has power on the island.
+
+[G] Give the audience a chance to share his relief before they see the cruelty. At the gate he expected to be searched, stripped of the charter and taken away. For the first time in his life someone looked at him and stepped aside. Give that moment room to feel good.
+
+[G] Proposed present-day echo. At dusk a neighbour asks to take a bucket through the settlement’s new fence. The latch sticks. Mateo knows the trick. The neighbour has already asked once in Keilan. The player can lift the latch, hand over the key, or insist on a request in Castilian. The last option buys a moment of public authority in front of the crew. A child waiting on the far side sets down the second bucket. Nobody delivers a verdict. Tomorrow the same household may choose the longer path, even when the gate stands open.
+
+[G] Preserve the neighbour’s own purpose, a right to refuse and alternatives to Mateo. Show what each choice costs the other person. A generous act can come from vanity. A cruel act can come from the desire to feel safe. Neither motive changes who had to wait.
