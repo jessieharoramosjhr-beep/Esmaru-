@@ -24,18 +24,21 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await clear();
   await G(`(()=>{localStorage.removeItem('hh_dev16');DEV16.setOn(false);return 1})()`);
 
-  /* 1. off by default: nothing in Pause, no readout */
-  await press(9); await until(`!!document.querySelector('#scr .panel h2')&&/Paused/.test(document.querySelector('#scr .panel h2').textContent)`, 20000);
-  ok(await J(`!document.getElementById('dev16pause')&&!(document.getElementById('dev16hud')&&document.getElementById('dev16hud').style.display!=='none')`) === true, 'off by default: no Pause entry, no readout');
-  /* 2. switch it on in Settings, with the pad */
+  /* 1. off by default: nothing in the hub (Menu), no readout */
+  const hub = async () => { await press(9); return until(`!!document.querySelector('#hh1202-hub .hh1202-buttons button')`, 20000); };
+  ok(await hub(), 'Menu opens the controller hub');
+  ok(await J(`!document.getElementById('dev16hub')&&!(document.getElementById('dev16hud')&&document.getElementById('dev16hud').style.display!=='none')`) === true, 'off by default: no hub entry, no readout');
+  /* 2. switch it on in Settings, with the pad: hub → Game menu → Settings → the switch */
+  ok(await choose('^Game menu'), 'the pad reaches the game menu from the hub');
+  await until(`!!document.querySelector('#scr [data-a="settings"]')`, 20000);
   ok(await choose('^Settings'), 'the pad reaches Settings');
   await until(`!!document.getElementById('dev16set')`, 20000);
   ok(await choose('Developer tools: off'), 'the pad reaches the Developer tools switch');
   ok(await J(`DEV16.on&&localStorage.getItem('hh_dev16')==='1'`) === true, 'Developer tools are on and remembered');
   await G(`closePanel()`); await wait(300);
-  /* 3. Pause → Developer tools */
-  await press(9); await until(`!!document.getElementById('dev16pause')`, 20000);
-  ok(await choose('^Developer tools'), 'the pad opens Developer tools from Pause');
+  /* 3. Menu → hub → Developer tools */
+  ok(await hub() && await until(`!!document.getElementById('dev16hub')`, 10000), 'the hub now lists Developer tools');
+  ok(await choose('^Developer tools'), 'the pad opens Developer tools from the hub');
   ok(await until(`!!document.getElementById('dev16')`, 20000), 'the panel is open');
   await wait(500); await shot('1-panel-story');
   const st = await J(`({s:DEV16.stages(),k:DEV16.stageKey()})`); console.log('   stages', JSON.stringify(st));

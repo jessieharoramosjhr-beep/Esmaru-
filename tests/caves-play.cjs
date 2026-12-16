@@ -78,6 +78,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(walk.under > 0, 'the walk goes under rock');
   ok(walk.dark === 0 && walk.lit, 'the lit torch keeps the cave lit the whole way in (dark polls ' + walk.dark + ')');
   ok(!(await J(`PALE_VOICE.history.some(h=>h.key==='lifeDark')`)), 'no "dark" line while the torch burns');
+  const snd = await J(`({under:CAVESND16.under,mouth:+CAVESND16.mouth.toFixed(2),wraps:CAVESND16.ST.wraps,sent:CAVESND16.ST.sent,ed:(()=>{const n=CAVESND16.edit({inside:false,zone:'x',rain:1,natureLevel:1,shore:true});return n})()})`);
+  ok(snd.under && snd.ed.inside === true && snd.ed.zone === 'cave' && snd.ed.shore === false && snd.ed.rain < .5, 'the soundscape is told he is in a cave: drips in, daylight and shore out ' + JSON.stringify(snd));
+  const st0 = await J(`CAVESND16.stones`); await G(`CAVESND16.stone()`); ok(await J(`CAVESND16.stones`) > st0, 'a stone can fall out of sight in the tube');
   await shot('4-chamber-torch-low');
 
   /* LT holds it high: more light on the walls */
