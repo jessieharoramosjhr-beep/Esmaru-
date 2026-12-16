@@ -63,6 +63,23 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const r2 = await J(`({house:CAMP70.dark.list.house&&CAMP70.dark.list.house.s,held:st115Held(__w),grap:!!CB.grap})`); console.log('    grip taken', JSON.stringify(r2));
   ok(r2.house === s2.hi && r2.held && !r2.grap, 'the second Triangle takes the house and keeps her there');
 
+  /* 3. the crew's men and a woman of the crew: "the men on the crew shouldn't care if you hit or kill the women on the crew,
+        and should even make comments" ... "They all run" */
+  await live();
+  const cw = await J(`(()=>{const W=ents.find(e=>CREWMEN16.crewWoman(e)&&!e.dead);const M=ents.filter(e=>CREWMEN16.crewMan(e)&&!e.hidden);if(!W||!M.length)return{w:W&&W.v.name,m:M.length};
+    const a=P.yaw;W.x=P.x-Math.sin(a)*1.4;W.z=P.z-Math.cos(a)*1.4;W.y=groundY(Math.floor(W.x),Math.floor(W.z))+1;W.v.sleeping=false;W.hidden=false;M.slice(0,3).forEach((m,i)=>{m.x=P.x+Math.cos(a)*(2.5+i);m.z=P.z-Math.sin(a)*(2.5+i);m.y=groundY(Math.floor(m.x),Math.floor(m.z))+1;m.v.sleeping=false;m.flee=null});
+    window.__cw=W;window.__cm=M.slice(0,3);const f0=__cm.map(m=>(m.v.feel&&m.v.feel.fear)||0);try{cbBrawl(W,'player')}catch(_){}crime('assault',W.x,W.z,W);
+    return{w:W.v.name,men:__cm.map(m=>m.v.name),f0}})()`);
+  await adv(1); await G(`(S.camera63='third',1)`); await shot('7-the-crew-men-do-not-run', 900);
+  const ch = await J(`({flee:__cm.map(m=>!!m.flee),fear:__cm.map(m=>(m.v.feel&&m.v.feel.fear)||0),herFear:(__cw.v.feel&&__cw.v.feel.fear)||0,st:CREWMEN16.state()})`);
+  console.log('    crew woman struck', JSON.stringify(cw), JSON.stringify(ch));
+  ok(cw && cw.men && ch.flee.every(f => !f), 'the crew’s men do not run when you strike a woman of the crew');
+  ok(ch.st.said >= 1 && ch.st.last && cw.men.includes(ch.st.last.who), 'one of them says something about it ("' + (ch.st.last && ch.st.last.line) + '")');
+  ok(ch.herFear > 0 || ch.st.victim === cw.w, 'she herself is not indifferent to it');
+  const ck = await J(`(()=>{const s0=CREWMEN16.state().said;CREWMEN16.mark(__cw);__cw.v.deathCause69='murder';try{villagerDies(__cw)}catch(e){return{err:e.message}}return{said:CREWMEN16.state().said-s0,last:CREWMEN16.state().last,flee:__cm.map(m=>!!m.flee)}})()`);
+  await adv(1); console.log('    crew woman killed', JSON.stringify(ck));
+  ok(ck && ck.said >= 1 && ck.last && ck.last.kind === 'killed' && ck.flee.every(f => !f), 'her death: they do not run, and one remarks on it ("' + (ck && ck.last && ck.last.line) + '")');
+
   /* 2. Álvaro in Creative */
   await live();
   const f0 = await J(`({castId112:FAM.castId112,dna:FAM.dna&&FAM.dna.castId})`); console.log('    story founder', JSON.stringify(f0));

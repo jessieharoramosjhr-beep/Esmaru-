@@ -1,0 +1,38 @@
+/* Do you own slaves? Asked before the Story starts.
+   Jessie, 16 Dec 2026: "the enslaved woman from the sisters story, ask the player before the play through starts if they own
+   slaves" ... "Yes because they were merged into one mode". The two sisters (055l: Hesa and Tavi, bought in Seville as
+   interpreters) came ashore freed in First Light and held in the Dark Path. With one Story (055zz) every start lands as a
+   guest, so they were always freed. Now the title asks, after "The Story" and before anything is cast, and the answer sets
+   how they come ashore; everything after (their teaching or silence, Fray Tomás and the bulls, their grandfather's fire,
+   the bargain marriage, freeing them later) runs on that answer through 055l as before. The direct Dark Path start (hidden
+   now) keeps them held. Written plainly, without spectacle: the question names what it is.
+   History for the choice: docs/research/two-sisters.md (island captives sold through Lanzarote and Seville; letters of
+   freedom bought before a notary). Owner 'lead'. */
+const SISTERS16 = (() => {
+  const api = { pending: null, last: null, asked: 0 };
+  api.take = () => { const a = api.pending; api.pending = null; if (a) api.last = a; return a; };
+  function ask(go) {
+    try {
+      const root = typeof scr !== 'undefined' && scr ? scr : document.getElementById('screen'); if (!root) return go(null);
+      api.asked++;
+      root.innerHTML = '<div class="panel sisters16" style="max-width:620px">' +
+        '<h2>Before you sail</h2>' +
+        '<p>In Seville you bought two island women, sisters, to speak to the islanders for you. Raiders took them from some island’s coast as children; they grew up in a lord’s kitchen on Lanzarote and were sold on. They are twenty-four and twenty-one.</p>' +
+        '<p><b>Do you own slaves?</b></p>' +
+        '<div class="sisters16b" style="display:flex;flex-direction:column;gap:.5em">' +
+        '<button class="btn pri" data-own16="freed">No. I paid the notary for their letters of freedom<small>They sail as free women of the company, hired to interpret for wages</small></button>' +
+        '<button class="btn" data-own16="held">Yes. They are mine<small>They sail in the hold under your name, as your property</small></button>' +
+        '<button class="btn" data-own16="back">Back</button></div>' +
+        '<p class="small" style="opacity:.75">What you answer shapes how they, their family on the island and your own company treat you. It can change later, by what you do.</p></div>';
+      for (const b of root.querySelectorAll('[data-own16]')) b.onclick = ev => { ev.stopPropagation(); const k = b.dataset.own16; if (k === 'back') { try { titleScreen(); } catch (_) {} return; } go(k); };
+      try { if (typeof padFocus === 'function') padFocus(root.querySelector('.btn.pri')); } catch (_) {}
+    } catch (err) { api.err = String(err && err.message); go(null); }
+  }
+  /* the Story's button calls startCampaign70('firstLight'): ask first, then start with the answer */
+  { const old = startCampaign70; startCampaign70 = function (route) {
+      const args = arguments, self = this;
+      if (route === 'darkPath' || api.pending || api.skip) return old.apply(self, args);
+      ask(k => { api.pending = k || null; const r = old.apply(self, args); api.pending = null; return r; });
+      return true; }; }
+  window.SISTERS16 = api; return api;
+})();

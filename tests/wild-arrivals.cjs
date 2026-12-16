@@ -40,6 +40,11 @@ module.exports = (async () => {
   if (DARK) await page.evaluate(() => window.__fix111.ev("startCampaign70('darkPath')"));
   else if (process.env.PAD !== '0') await require('./xbox-pad.cjs').choose(page, escape(MODE), '#screen');
   else if (!DARK) await page.evaluate(`setTimeout(() => (${pick})(${JSON.stringify(MODE)}).click(), 50)`);
+  /* The Story asks first whether you own slaves (055zzr): answer with the pad; SISTERS=held answers yes */
+  if (!DARK) for (let i = 0; i < 20; i++) { await page.waitForTimeout(400); if (!(await page.evaluate(() => !!document.querySelector('#screen [data-own16]')).catch(() => false))) { if (i > 6) break; continue; }
+    const re = process.env.SISTERS === 'held' ? '^Yes' : '^No';
+    if (process.env.PAD !== '0') { if (await require('./xbox-pad.cjs').choose(page, re, '#screen').catch(() => false)) break; }
+    await page.evaluate(k => { const b = document.querySelector('#screen [data-own16="' + k + '"]'); if (b) b.click(); }, process.env.SISTERS === 'held' ? 'held' : 'freed'); break; }
   for (let i = 0; i < 12; i++) { await page.waitForTimeout(800); const c = await page.evaluate(async () => { const b = document.querySelector('#hr3start #hr3opts button, #cu3go'); if (!b) return false; const t = (b.getAttribute('aria-label') || b.textContent).replace(/\s+/g, ' ').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t)) b.click(); return true; }).catch(() => true); if (!c && i > 2) break; }
   await page.waitForTimeout(15000);
   /* story panels pause the world: press on through them */

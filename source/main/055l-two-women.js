@@ -82,7 +82,8 @@
   }
   function spawnTwo() {
     if (!CAMP70 || !CAMP70.cast) return; if (WOMEN.every(w => CAMP70.cast['two1125:' + w.key])) return;
-    const isDark = dark(); let beds = [];
+    /* the one Story asks before it starts (055zzr, Jessie 16 Dec: "ask the player before the play through starts if they own slaves"); the old Dark Path start keeps them held */
+    const ask = typeof SISTERS16 !== 'undefined' ? SISTERS16.take() : null, isDark = ask ? ask === 'held' : dark(); if (ask) CAMP70.ownSlaves16 = ask; let beds = [];
     try { beds = campaignLayBeds70(2); } catch (_) {}
     const taken = new Set(villagers().map(v => Math.floor(v.x) + Math.floor(v.z) * SX));
     WOMEN.forEach((w, i) => {
