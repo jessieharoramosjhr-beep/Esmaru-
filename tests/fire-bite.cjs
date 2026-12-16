@@ -65,7 +65,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* 5. RT beside the fire throws them into it */
   await G(`(()=>{const e=__g;P.x=__fire.cx;P.z=__fire.cz+2.6;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1.02;P.yaw=0;P.stam=100;e.x=__fire.cx;e.z=__fire.cz+1.6;e.y=P.y;e.vx=e.vz=0;e.stunT=0;e.ko72=1;CB.grap={e,type:'hold',t:3};return 1})()`);
   await page.evaluate(() => window.__padPress(7, 150)); await page.waitForTimeout(1200); await shot('5-into-the-fire', 0);
-  const tf = await J(`({intoFire:HURL16.ST.intoFire,on:THROW16.T.on,ph:THROW16.T.ph,throws:THROW16.ST.throws})`);
+  const tf = await J(`({intoFire:HURL16.ST.intoFire,thrown:HURL16.ST.thrown,on:THROW16.T.on,ph:THROW16.T.ph,throws:THROW16.ST.throws,who:__g.v&&__g.v.name,type:__g.type,age:__g.v&&__g.v.age,can:THROW16.canGrab(__g),land:!!THROW16.landFor(__g),pBurn:P.burn16||0,stam:P.stam|0,err:HURL16.ST.err||THROW16.ST.err||null})`);
   console.log('    into fire', JSON.stringify(tf));
   ok(tf.intoFire >= 1 && tf.throws >= 1, 'RT beside a fire throws them into the fire (THROW16 beats)');
   await G(`(()=>{THROW16.T.on=false;if(__g){__g.burn16=0;__g.ko72=0;}return 1})()`);
