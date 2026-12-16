@@ -208,6 +208,21 @@ const FIRE16 = (() => {
     const tb = topBlock(Math.floor(x), Math.floor(z)); const name = tb === BID.leaves ? 'the trees' : tb === BID.farm1 || tb === BID.farm2 || tb === BID.farm3 ? 'the crop' : tb === BID.bush ? 'the brush' : 'the dry grass';
     return { kind: 'cell', i, name, x, z };
   }
+  /* the house you are at: the one whose prop or wall you face, or a door you stand by */
+  function houseHere() {
+    try { const p = typeof tgt !== 'undefined' && tgt && tgt.prop; if (p && p.lot) { const l = lotOf(p.lot); if (l && l.state === 'done') return l; } } catch (_) {}
+    const t = targetInFront(); if (t && t.kind === 'house') return t.lot;
+    try { const d = props.find(p => p.tid === 'housedoor' && p.lot && Math.hypot(p.cx - P.x, p.cz - P.z) < 2.2); if (d) { const l = lotOf(d.lot); if (l && l.state === 'done') return l; } } catch (_) {}
+    return null;
+  }
+  function thatchOdds(l) { const y = Math.floor(l.y || P.y); return clamp(odds(playerSkill(), Math.floor(P.x), y, Math.floor(P.z), PB.wet) + .25, .02, .97); }
+  function lightHouse(T) {
+    const p = thatchOdds(T.lot);
+    startAct({ name: 'Striking a light into the thatch', dur: 3.5, tick() { if (R() < .1) try { burstCol(P.x - Math.sin(P.yaw) * .7, P.y + 1.3, P.z - Math.cos(P.yaw) * .7, [1, .7, .3], 1, 1.2); } catch (_) {} }, end() {
+      takeItem('stick', 1); if (fires.some(f => f.lot === T.lot.id)) return;
+      if (R() < p) { startFire(T.lot); arson(T.name, T.x, T.z, T.lot); toast('fire16', 'The thatch takes. It climbs the roof faster than you can step back.', 3200); }
+      else { ST.failed++; toast('fire16', 'Sparks die in the straw' + oddsWhy() + '. You could try again.', 3000); } } });
+  }
   function setAlight(t) { if (!t) return; P.brand16 = Math.max(0, (P.brand16 || 0) - 20);
     if (t.kind === 'house') { startFire(t.lot); arson(t.name, t.x, t.z, t.lot); } else { if (ignite(t.i, .45)) { arson(t.name, t.x, t.z, null); toast('fire16', 'It catches. ' + (dryness(t.i) > .8 ? 'In this dry air it will run.' : 'It may not go far.'), 3000); } } }
   /* people with a grudge, and outlaws, at night (rarely) */
@@ -356,6 +371,14 @@ const FIRE16 = (() => {
           const act = { n: 'Light a fire here — ' + oddsWord(p) + ' (' + Math.round(p * 100) + '%)' + oddsWhy(), ic: '', fn: lightHere }; if (cold) a.unshift(act); else a.push(act); } }
       if (ci < 0) { const near = props.find(p => p.t && p.t.emit > 0 && WARM_IDS.has(p.tid) && Math.hypot(p.cx - P.x, p.cz - P.z) < 3); if (near && sticks >= 1 && !(P.brand16 > 0)) a.push({ n: 'Take a burning brand', ic: '', fn: takeBrand }); }
       if (P.brand16 > 0) { const t = targetInFront(); if (t) a.push({ n: 'Set fire to ' + t.name, ic: '', fn: () => setAlight(t) }); }
+      /* a house: setting it alight is always one of its options (Jessie). A brand does it at once; sticks for tinder
+         mean striking a light into the thatch, with the odds shown first [G: dry thatch catches readily, rain and damp
+         tinder still stop it]; with neither, the option says what is needed */
+      { const l = houseHere(); if (l && !fires.some(f => f.lot === l.id) && !a.some(x => /^Set fire to/.test(x.n || ''))) {
+          const name = l.name || 'the house', hx = l.x + l.W / 2, hz = l.z + l.D / 2, T = { kind: 'house', lot: l, name, x: hx, z: hz };
+          if (P.brand16 > 0) a.push({ n: 'Set fire to ' + name, ic: '', fn: () => setAlight(T) });
+          else if (sticks >= 1) { const p = thatchOdds(l); a.push({ n: 'Set fire to ' + name + ' — strike a light into the thatch · ' + oddsWord(p) + ' (' + Math.round(p * 100) + '%)' + oddsWhy(), ic: '', fn: () => lightHouse(T) }); }
+          else a.push({ n: 'Set fire to ' + name + ' (you need fire: a brand or sticks)', ic: '', fn: () => toast('fire16', 'You need fire for that: take a burning brand from a fire, or carry sticks to strike a light into the thatch.', 3600) }); } }
       if (WF.n && wfInit()) { const i = WEB16.ci(P.x - Math.sin(P.yaw) * 4, P.z - Math.cos(P.yaw) * 4); if (WF.heat[i] > 0) a.push({ n: 'Beat out the flames', ic: '', fn: () => { if ((P.stam || 0) < 15) { toast('fire16', 'You’re spent. Breathe.', 2000); return; } P.stam -= 15; WF.heat[i] = Math.max(0, WF.heat[i] - .22); toast('fire16', WF.heat[i] > .2 ? 'You beat at it. It keeps coming.' : 'It’s dying down here.', 1800); } }); }
     } catch (err) { if (!ST.err) ST.err = String(err && err.message); }
     return a;

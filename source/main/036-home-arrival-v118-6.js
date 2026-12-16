@@ -461,7 +461,7 @@
     const me = FAM.me, K = heirs1187(), house = (() => { try { return CAMP70.dark.list.house.name; } catch (_) { return 'the house you took'; } })();
     const rows = K.map(k => { const yrs = Math.max(0, Math.ceil(18 - (k.v.age || 0))); return ['heir1187-' + uid68(k), 'Play as ' + k.v.name + (yrs ? ' · ' + yrs + ' years later, at 18' : ''), () => earlyHeir1187(k, me, sick)]; });
     rows.push(['heir1187-new', 'A new person takes up the story', () => earlyNew1187(me, sick)]);
-    rows.push(['heir1187-cp', 'Return to your last checkpoint', () => { SURV63.pending = false; closePanel(); old.call(this, turned); }]);
+    rows.push(['heir1187-cp', 'Go back to your last save', () => { SURV63.pending = false; closePanel(); old.call(this, turned); }]);
     panel70(turned ? 'The sickness took ' + me : 'After ' + me,
       '<p>' + H1187(me + ' is dead. ' + house.replace(/^the /, 'The ') + ', the people held in it and what was done in this vale pass to whoever comes next.') + '</p>' +
       '<p class="small">' + H1187('A child takes up the story when they are grown. The vale goes on in the years between, and you will see what it became.' + (sick ? ' Some will say ' + me.split(' ')[0] + ' still walks at the treeline.' : '')) + '</p>', rows);
