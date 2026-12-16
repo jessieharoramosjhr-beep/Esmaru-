@@ -648,11 +648,11 @@ function lawActBar(){let el=$('#lawAct');if(!el){el=document.createElement('div'
 /* ---------- the guide ---------- */
 {const _gf=rdGuideFight;rdGuideFight=function(row){return _gf(row)+`<h3>The law (Red Dead)</h3>
   <p class="small">A crime only counts if someone sees it. The witness points, shouts and runs for the watch. A white eye over them means they did not see your face (hood up), a red eye means they know you. The ring around the eye fills as they get closer to the watch.</p>
-  ${row(6,'Hold to focus on the witness, then:')}${row(2,'Bribe them. Greedy people take it, pious ones refuse.')}${row(3,'Intimidate them. Better odds with a weapon drawn or if they are timid. Two tries.')}${row(1,'Antagonize, twice to fight. Knock them out and they keep quiet. With a weapon drawn it kills, and anyone else watching reports a murder.')}
-  ${row(12,'While drawing your bow: a warning shot into the air. Scares witnesses and crowds.')}
+  ${row(bnP(6),'Hold to focus on the witness, then:')}${row(bnP(7),'Bribe them. Greedy people take it, pious ones refuse.')}${row(bnP(3),'Intimidate them. Better odds with a weapon drawn or if they are timid. Two tries.')}${row(bnP(1),'Antagonize, twice to fight. Knock them out and they keep quiet. With a weapon drawn it kills, and anyone else watching reports a murder.')}
+  ${row(bnP(12),'While drawing your bow: a warning shot into the air. Scares witnesses and crowds.')}
   <p class="small">If the witness gets there: CRIME REPORTED, the watch bell rings and the reeve's men come out with swords and crossbows. Inside the red circle they search for you.</p>
-  ${row(12,'Tap to holster. You must holster before you can surrender.')}${row(6,'Hold on a watchman, then '+bn(3)+': surrender. A night in the stocks clears the bounty.')}
-  ${row(12,'Hold, then '+bn(5)+' for the items wheel: pull your hood up before a crime so townsfolk cannot name you.')}
+  ${row(bnP(12),'Tap to holster. You must holster before you can surrender.')}${row(bnP(6),'Hold on a watchman, then '+bnP(3)+': surrender. A night in the stocks clears the bounty.')}
+  ${row(bnP(12),'Hold for the body wheel and point at the hands: pull your hood up before a crime so townsfolk cannot name you.')}
   <p class="small">Run, draw on them or strike them and you are WANTED DEAD OR ALIVE: they attack on sight and you can no longer surrender. Break line of sight and the meter drains, faster outside the red circle. An unpaid bounty brings thief-takers after half a day. Pay it at the constable desk. Keyboard: G bribe, F intimidate or surrender, J hood.</p>`}}
 
 /* ===================== TREES (v24): Cities: Skylines style tree tool, eight kinds of tree, saplings, felling =====================

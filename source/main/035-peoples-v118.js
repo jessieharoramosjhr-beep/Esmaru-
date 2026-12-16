@@ -795,7 +795,7 @@ HH.clean118 = { toggle: clean118Toggle, state: () => ({ want: !!S.clean118, on: 
   HH.on('openController71:after', function () {
     for (const p of document.querySelectorAll('#screen .panel p')) {
       if (p.textContent.startsWith('For the pictured ShanWan:')) p.textContent = 'Xbox-style labels: A is below, B is right, X is left and Y is above. Use Match buttons and sticks if your controller reports a different layout.';
-      if (p.textContent.includes('In walking, A jumps')) p.textContent = 'A confirms menus. B goes back. X punches or strikes with your weapon, A kicks, B crouches, RT blocks, and RB makes X or A a strong attack. Y interacts or grapples. LB jumps, or dodges in combat. LT focuses. B cancels tying or lifting in progress. Hold D-pad Up for the weapon wheel. Menu pauses.';
+      if (p.textContent.includes('In walking, A jumps')) p.textContent = 'A confirms menus. B goes back. On foot: RT strikes (hold: strong), X kicks (hold in a fight: strong), A jumps, LB and RB step aside, LT guards in a fight or focuses, Y interacts or grapples (hold: every action), B crouches or cancels tying or lifting. Hold D-pad Up for the body wheel. Menu opens the hub.';
     }
   }, { id: 'codex1185/current-controller-instructions', owner: 'codex', stage: 'openController71#codex1185' });
 

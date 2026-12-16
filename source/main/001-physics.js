@@ -909,7 +909,7 @@ function settingsScreen(back){
   ${row('Graphics quality','High uses sharper phone/retina rendering and costs more battery',sel('quality',[[0,'Performance'],[1,'Balanced'],[2,'High detail']]))}
   ${row('Auto smooth','Lowers detail by itself when the game starts to stutter, raises it again when things calm down',tog('autoPerf',S.autoPerf!==false))}
   ${row('Controller','Pair a DualSense or other controller over Bluetooth, then see every button','<button class="btn sm" data-padguide="1"> Controller guide</button>')}
-  ${row('Controller layout','X punches, A kicks, RT blocks, RB makes them strong, B crouches, Y interacts or grabs, LB jumps. View opens the full guide',sel('padLayout',[['rd','Approved A B X Y']]))}
+  ${row('Controller layout','RT strikes or uses (hold: strong), LT guards in a fight or focuses, LB and RB step aside, A jumps, X kicks, B crouches, Y uses (hold: every action), L3 + R3 Eagle Eye. D-pad: up holster (hold: body wheel), right speak (hold: whistle), left satchel, down Build Book. Menu opens the hub',sel('padLayout',[['rd','Álvaro’s body']]))}
   ${row('Controller hints','The bar that shows what each button does right now',tog('padHints',S.padHints!==false))}
   ${row('Controller guide on connect','Open the button guide the first time a controller connects',tog('padGuideAuto',S.padGuideAuto!==false))}
   ${row('Weapon in hand','Show your fists, weapon or bow in front of the camera',tog('viewmodel',S.viewmodel!==false))}

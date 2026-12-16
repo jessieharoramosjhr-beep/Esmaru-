@@ -91,32 +91,31 @@ still choose among several actions.
 
 Test: `tests/y-centre.cjs` (the First Light canoe with a shipmate at the side).
 
-## 5. Recommended layout ("Esmaru 2"), for Jessie to approve
-This follows RDR2, whose world Esmaru already borrows (Eagle Eye, the horse whistle). It keeps Y as interact, so the
-prompts and Jessie's muscle memory stay put.
+## 5. The layout: the pad is Álvaro's body (BODYPAD16, `055zzz1-body-controls.js`)
+Jessie turned down copying RDR2 or any other game ("let's do our own thing that's new and different and easy"). The
+approved design (16 Dec) maps the pad onto Álvaro's body, so it is learned once by your own hands. It is the only
+layout: the old one was retired, and everything it reached has a new button (`docs/plans/BODY-CONTROLS.md`, "Where
+everything went").
 
-| Button | Walking | Fighting | Why |
+| Button | Body | Walking | Fighting |
 |---|---|---|---|
-| A | **Jump / vault / climb** | Jump | The most pressed button never commits a crime [G] |
-| B | **Back, cancel, let go** only | **Dodge / step aside** | One meaning out of a fight [G]; Witcher's dodge is B [S] |
-| X | Punch; hold: work the ground or tree | Light strike; hold: **strong** strike | No chord [S XAG / GAG]; hold for strong, as Witcher splits light and heavy [S] |
-| Y | **Interact** | Grab; tap: throw; hold: choke | Unchanged; RDR2 [S] |
-| LB | — (free: whistle or call to a companion later) | — | |
-| RB | **Kick** | Kick; hold: strong kick | Kick keeps its own button, away from A [G] |
-| LT | Focus / lock / aim (unchanged) | **Block** while locked; parry on timing | The left hand defends, as in Valheim, Witcher and Skyrim [S/G] |
-| RT | Throw what you carry; loose an arrow | **Strike** (same as X) | The right hand strikes [S Valheim] |
-| L3 | Sprint (unchanged) | | |
-| R3 | **Crouch** toggle | Switch target (stick flick also switches) | Sons of the Forest [S]; frees B |
-| D-pad | Unchanged | | |
+| RT | right hand | Strike or use; hold to keep working. Carrying: throw. Bow: loose. Lit torch: set alight | Strike; hold: strong |
+| LT | left hand | Focus or lock on; bow: draw; lit torch: raise it | Guard (perfect block on timing) |
+| LB / RB | shoulders | Step aside to that side; both: step back | Same |
+| A | legs | Jump, vault; Creative flight: rise | Jump |
+| X | foot | Kick; with the lasso: reel | Kick; hold: strong |
+| B | low | Crouch, back, cancel | Break free, let go |
+| Y | reach | Tap: the obvious action (YPICK16). Hold: every action | Grab; tap: throw; hold: choke |
+| L3 / R3 | | Sprint / lock on, switch target | Same |
+| L3 + R3 | the eyes | Eagle Eye in and out | Same |
+| D-pad up | back | Tap: holster. Hold: the body wheel (gear where it hangs) | |
+| D-pad right | mouth | Tap: Speak (rude). + X: kindly. Hold: whistle | Taunt; + X: calm it |
+| D-pad left | satchel | Tap: satchel. Hold: crafting | |
+| D-pad down | plans | Tap: Build Book. Hold: town and goals | |
+| View | | Tap: map. Hold: clean view | |
+| Menu | | The hub (map, satchel, needs, Build Book, Town View, clear display, camera, save, guide) | |
+| LT + touchpad | | First or third person | |
 
-- **Keep the old layout as "Classic"** in Settings, and add per-button remapping, as XAG 107 asks [S].
-- **Hold or toggle.** Every hold (choke, work, strong) gets a "hold or toggle" option [S, GAG].
-- **Migration:**
-  - Existing saves keep Classic.
-  - New games start on Esmaru 2.
-  - The guide and the prompts already draw button names through `bn()`, so they follow the layout automatically.
-
-**Still to test before switching the default:**
-- Ivo's fight lesson text.
-- The `rdGuide*` pages.
-- Every test that presses LB to jump or A to kick: `tests/*.cjs` use `__padPress(4…)` and `__padPress(0…)` in places.
+What we took from the research [G]: one meaning per button out of a fight and in it where possible (XAG 107), no chords
+for the common actions (a hold instead of RB + X), a hold for "the bigger version" everywhere, and nothing that
+commits a crime on the most-pressed button (A jumps, it never kicks).

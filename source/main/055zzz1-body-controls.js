@@ -46,6 +46,7 @@ const BODYPAD16 = (() => {
   function side(s) { /* s: 1 right, -1 left, 0 back */
     if (P.riding) return; /* the horse does not side-step */
     if (CB.aim) return; /* bow drawn: RB marks targets (010 focus) */
+    if (typeof gp !== 'undefined' && gp && gp.on) return; /* placing a blueprint: LB / RB turn it (055zq) */
     try { if (typeof bind118Ready === 'function' && bind118Ready()) return; } catch (_) {} /* LB ties what the lasso caught (033) */
     const f = cbFwd(), fx = f[0], fz = f[1];
     if (!s) cbDodge(-fx, -fz); else cbDodge(-fz * s, fx * s);
@@ -203,7 +204,8 @@ const BODYPAD16 = (() => {
     try { return old.apply(this, arguments); } finally { ST.on = false; }
   }; }
   /* button names: the physical button that does each logical job, while on foot in the world */
-  if (typeof padName71 === 'function') { const old = padName71; padName71 = function (i) {
+  let physName = i => String(i);
+  if (typeof padName71 === 'function') { const old = padName71; physName = i => old(i); padName71 = function (i) {
     try {
       if (world()) {
         const F = fight();
@@ -219,7 +221,7 @@ const BODYPAD16 = (() => {
     return old.apply(this, arguments);
   }; }
   /* the canoe cuts the cooked frame: its own pad handler reads the plain pad (HH.direct1203.world, 052) */
-  return { ST, T, layout, world, speak, eagle, raw, L, state: () => Object.assign({}, ST) };
+  return { ST, T, layout, world, phys: i => physName(i), /* the physical button's own name, for the guide */ speak, eagle, raw, L, state: () => Object.assign({}, ST) };
 })();
 window.BODYPAD16 = BODYPAD16;
 /* ===================== [BODYPAD16] END ===================== */

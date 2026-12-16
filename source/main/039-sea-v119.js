@@ -599,7 +599,7 @@ function br119TackleTick(dt) {
 }
 /* the press itself: X (punch) or A (kick) goes to the tackle, the pin or the ground before harvesting, a peaceful-person prompt or a miss */
 HH.on('padTick:gate', function () { try { if (!PAD.on || !running || inMenu || bmOn || IN.on || typeof padMode !== 'function' || padMode() !== 'walk') return true;
-  const gp = navigator.getGamepads ? navigator.getGamepads()[PAD.idx] : null; if (!gp || !PAD.prev) return true;
+  const gp = typeof padGet === 'function' ? padGet() : null; if (!gp || !PAD.prev) return true; /* logical buttons (055zzz1 body controls): 2 strike (RT), 0 kick (X), 5 strong */
   const down = i => !!(gp.buttons[i] && (gp.buttons[i].pressed || gp.buttons[i].value > .5)), edge = i => down(i) && !PAD.prev[i];
   const take = i => { PAD.prev = PAD.prev.slice(); PAD.prev[i] = true; };
   if (BR119.tk) { if (edge(2)) { br119MountPunch(); take(2); } if (edge(0)) take(0); return true; }
@@ -711,7 +711,7 @@ HH.on('poseBones:pose', function (A, D, dn, o) { try {
 /* ---------- ticks ---------- */
 HH.on('combatTick:after', function (dt) { try { if (typeof dt !== 'number') dt = .016; dt = Math.min(.05, Math.max(0, dt));
   if (running && !bmOn) br119BodyTick(dt); if (br119Fighting()) BR119.hold = 2.2; else BR119.hold = Math.max(0, BR119.hold - dt); br119TackleTick(dt); br119GroundTick(dt); br119StepIn(dt); br119Tokens(dt); if (BR119.hurtT > 0) BR119.hurtT = Math.max(0, BR119.hurtT - dt);
-  if (BR119.told && running && !inMenu && !CINE84.on) { BR119.told = false; toast('br119cam', 'Third person camera is on · ' + (PAD.on ? 'D-pad right + ' + bn(2) : 'V') + ' switches view', 4200); }
+  if (BR119.told && running && !inMenu && !CINE84.on) { BR119.told = false; toast('br119cam', 'Third person camera is on · ' + (PAD.on ? (typeof bnP === 'function' ? bnP(6) + ' + ' + bnP(17) : 'LT + touchpad') : 'V') + ' switches view', 4200); }
 } catch (err) { try { logErr(err && err.message, 'br119tick'); } catch (_) {} } }, { id: 'combatTick@brawl119', owner: 'lead', order: 119 });
 HH.on('render:after', function () { try { const now = performance.now() / 1000, dt = Math.min(.1, Math.max(.001, now - (BR119.dt0 || now - .016))); BR119.dt0 = now; if (!bmOn && running) BR119.lastCam = [camEx, camEy, camEz]; br119Display(dt); } catch (err) { try { logErr(err && err.message, 'br119hud'); } catch (_) {} } }, { id: 'render:after@brawl119', owner: 'lead', order: 119 });
 

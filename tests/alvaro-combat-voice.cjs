@@ -61,7 +61,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
       return JSON.stringify({ name: e.v.name, group: V.groupFor(e), brawl: !!e.brawl, d: +Math.hypot(e.x - P.x, e.z - P.z).toFixed(2) }); })()`);
     console.log('foe', foe);
     const t0 = Date.now();
-    for (let k = 0; k < 8; k++) { await page.evaluate(() => window.__padPress(2)); await page.waitForTimeout(450); }
+    for (let k = 0; k < 8; k++) { await page.evaluate(() => window.__padPress(7)); await page.waitForTimeout(450); }
     let fight = JSON.parse(await G(`JSON.stringify({ foe: !!ALVARO_COMBAT_VOICE.foe, hist: ALVARO_COMBAT_VOICE.history.map(h => [h.key, h.group, +h.time.toFixed(1)]), said: PALE_VOICE.history.map(h => [h.key, !!h.played]), sub: BUB.subs.map(q => q.t).join(' | ') })`));
     console.log('fight after ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s', JSON.stringify(fight));
     await page.screenshot({ path: path.join(shots, '1-taunt.png') });
@@ -71,7 +71,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     check(fight.said.some(s => /^c/.test(s[0]) && s[1]), 'the taunt played its recording');
     check(/Álvaro/.test(fight.sub) || fight.said.length > 0, 'the line is subtitled');
     // cadence: keep fighting until a second taunt, then check the gap
-    for (let k = 0; k < 40; k++) { await page.evaluate(() => window.__padPress(2)); await page.waitForTimeout(500);
+    for (let k = 0; k < 40; k++) { await page.evaluate(() => window.__padPress(7)); await page.waitForTimeout(500);
       await G(`(() => { const e = __foe; if (e.brawl) { e.brawl.hp = e.brawl.hpMax; e.brawl.ko = 0; e.brawl.cd = 99; } else cbBrawl(e, 'them'); CB.lock = e; P.hp = 100; PALE_VOICE.hurt.hp = 100; })()`);
       if (await G(`ALVARO_COMBAT_VOICE.history.length >= 2`)) break; }
     console.log('refused', await G(`PALE_VOICE.refused`));

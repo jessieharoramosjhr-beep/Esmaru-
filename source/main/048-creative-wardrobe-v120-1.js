@@ -141,7 +141,7 @@ try { Object.assign(RELEASE83, { version: 120, point: 1, label: '120.1 · The Cr
       '<p><b>Menu (three lines)</b> opens Pause and controller shortcuts from play or a menu. Every important tool is there, including the map, Build Book, Creative tools, flight, camera and settings.</p>' +
       '<p><b>View / Select</b>: tap for the map; hold for Creative tools. If the small left button takes screenshots instead, use Menu.</p>' +
       '<p><b>Menus</b>: D-pad or left stick moves; A selects; B goes back; left/right adjusts a setting; LB/RB changes tabs or skips a page; right stick scrolls. A on a name opens the game’s letter buttons.</p>' +
-      '<p><b>On foot</b>: left stick moves, right stick looks, Y interacts, X punches or strikes, A kicks, B crouches, RT blocks, RB with X/A makes a strong hit. LB jumps or dodges. Click the left stick to sprint. Hold D-pad Up for weapons; D-pad Left opens the bag.</p>' +
+      '<p><b>On foot</b>: left stick moves, right stick looks, Y interacts (hold: every action), RT strikes (hold: strong), X kicks, A jumps, B crouches, LT guards in a fight, LB and RB step aside. Click the left stick to sprint, both sticks for Eagle Eye. Hold D-pad Up for the body wheel; D-pad Left opens the satchel; D-pad Right speaks.</p>' +
       '<p><b>Flying</b>: LB rises, B descends, left stick moves and right stick looks. Click the left stick for faster flight. Menu has Start/Stop flying.</p>' +
       '<p><b>Controller matching</b>: hold Menu to skip an unavailable input. Hold Menu and B together to cancel matching after those buttons are assigned. M, T and Home remain hardware controls.</p>',
       [['hh1202-guide-back', 'Back', () => { closePanel(); openHub(); }]]);
@@ -526,7 +526,7 @@ try { Object.assign(RELEASE83, { version: 120, point: 1, label: '120.1 · The Cr
     .replace(/a quick (?:touchpad|View) press/gi, 'a quick View / Select press')
     .replace(/hold C (?:to open|for) (?:the )?Creator[’']s wheel/gi, 'hold Menu (three lines) for the Creator’s wheel')
     .replace(/Hold Menu to switch Town View\./g, 'Tap Menu for Pause. Hold Menu for Creative tools. Tap D-pad Down for the Build Book; hold Down for Inventory.')
-    .replace(/In walking, A jumps, X interacts, RT attacks, B dodges and LT guards\. Y mounts or enters; in combat it grapples\./g, 'In walking, X strikes, A kicks, B crouches or cancels, RT blocks and RB with X/A makes a strong hit. Y interacts; LB jumps or dodges.')
+    .replace(/In walking, A jumps, X interacts, RT attacks, B dodges and LT guards\. Y mounts or enters; in combat it grapples\./g, 'In walking, RT strikes (hold: strong), X kicks, A jumps, B crouches or cancels, LT guards in a fight, LB and RB step aside. Y interacts (hold: every action).')
     .replace(/Hold D-pad Up for weapons; D-pad Left opens the bag\./g, 'Hold D-pad Up for weapons. Tap D-pad Down for the Build Book; hold Down for Inventory. D-pad Left also opens Inventory.')
     .replace(/Menu \(three lines\)<\/b> opens Pause and controller shortcuts from play or a menu\./g, 'Menu (three lines)</b>: tap for Pause; hold in Creative play for the Creator’s wheel.')
     .replace(/press RT: a person comes out/gi, 'press Y (Interact): a person comes out')

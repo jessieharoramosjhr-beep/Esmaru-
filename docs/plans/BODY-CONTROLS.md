@@ -5,21 +5,59 @@
 ## Progress
 - [x] YPICK16: Y targets the thing nearest the centre of view (`source/main/055zzz-y-centre.js`, `tests/y-centre.cjs`
       passed). Commit b517e4e.
-- [x] Controller research: `docs/CONTROLLER.md` (its section 5 "Esmaru 2" proposal is superseded by this plan).
-- [~] BODYPAD16 remap layer (`source/main/055zzz1-body-controls.js`). First run of `tests/body-controls.cjs`: L3 + R3
-  Eagle Eye open and the first rude Speak tap failed; under investigation.
-- [ ] Hold Y for the list.
-- [ ] D-pad: Speak, whistle, satchel and crafting, Build Book and town.
+- [x] Controller research: `docs/CONTROLLER.md`.
+- [x] BODYPAD16 remap layer (`source/main/055zzz1-body-controls.js`). `tests/body-controls.cjs` passed in full (28/28)
+  once holds needed three looks at the pad (a slow frame had turned every tap into a hold).
+- [x] Hold Y for the list.
+- [x] D-pad: Speak, whistle, satchel and crafting, Build Book and town.
 - [x] Body wheel (007 BW16), checked in `tests/torch.cjs`.
-- [~] Torch (TORCH16, `055zzz2-torch.js`), with research in `docs/FIRE.md`: written, `tests/torch.cjs` written, not run yet.
+- [~] Torch (TORCH16, `055zzz2-torch.js`), research in `docs/FIRE.md`, `tests/torch.cjs`: first run under way.
   The lit torch is FIRE16's brand with a longer life (P.brand16 carries its burn; P.torch16 is the torch's own fuel).
-- [ ] Stale input code removed (list below).
-- [ ] Guide rewritten (`rdGuideWalk` and `rdGuideFight` in 007).
-- [ ] `tests/body-controls.cjs` and `tests/torch.cjs`.
+- [x] Classic layout retired (Jessie, 16 Dec): one layout. Nothing it reached is lost (table below).
+- [x] Stale input code removed (list below).
+- [x] Guide rewritten (`rdGuideWalk` and `rdGuideFight` in 007; the law page in 008; help texts in 001, 035, 048, 049).
+- [ ] Rerun `tests/body-controls.cjs` and `tests/torch.cjs` on the one-layout build.
 - [ ] Regression tests, then commit, push, and fast-forward `main`.
 
-**Test harness note:** existing tests press logical buttons. `tests/wild-arrivals.cjs` must set
-`localStorage.hh_padlayout='classic'` unless `PADLAYOUT=esmaru`.
+**Test harness note:** every test now plays the body controls (`PADLAYOUT` is gone). A hold on the virtual pad must
+last several animation frames: the game wants three looks at the pad before a press counts as held.
+
+## Where everything went (nothing is lost)
+| Old button (Classic) | What it did | Now |
+|---|---|---|
+| LB | jump; in a fight, step aside | A jumps; LB / RB step aside, both together step back |
+| RB held + X or A | strong blow or kick | hold RT or X in a fight |
+| RT held | block | LT in a fight |
+| X | strike, work (hold) | RT |
+| A | kick | X |
+| D-pad right tap / hold / double tap | Eagle Eye / whistle / clean view | L3 + R3 / hold D-pad right / hold View |
+| D-pad down / left | town / satchel | hold D-pad down / D-pad left |
+| D-pad right ("N more") | every action | hold Y |
+| LT + face buttons on an object or person | choose an action, greet, antagonize | hold Y; D-pad right Speak (+ X kindly) |
+| triple-tap D-pad up | clear display (hide everything) | Menu hub "Clear display"; keyboard ArrowUp three times |
+| D-pad left while carrying | needs and mood | Menu hub "Needs and mood" |
+| View hold (Creative) | creative tools | Menu hub "Creative tools" (hold Menu too) |
+| LB while flying (Creative) | rise | A while flying |
+| D-pad right + X | camera | LT + touchpad, or the hub |
+| RT while carrying / bow drawn | throw / loose | the same (RT) |
+| RB while drawing the bow | mark targets | the same; RB does not step while aiming |
+| LB / X with the lasso | tie / reel | the same; no step or kick with the lasso |
+| RB placing a blueprint | turn it | the same; no step while placing |
+
+Riding now uses the body controls (no side-step on a horse). The canoe, interiors, Town View and menus keep their own
+button schemes.
+
+## Stale input code removed
+- 013 OBJ837: LT + face-button object choosing (tap Y runs the first action, hold Y lists them).
+- 005 / 007 / 012 `socPress`, `QUICK`: face-button greet and antagonize.
+- 011: a `promptContext70` wrapper for a flag nothing set; the carry-mode D-pad and LB jump.
+- 035: a raw D-pad right reader (Eagle Eye, whistle, clean view) that ran under Speak.
+- 038: the D-pad right + X camera chord. 008: the RB items page of the wheel. 007: the hotbar ring.
+- 048: the world D-pad down / right handlers. 007 `padWalkRD`: LB jump and dodge, D-pad right / down / left, View guide.
+- 029: the pad side of the triple-tap clear display (the keyboard keeps it).
+- BODYPAD16's own layout switch.
+- Kept on purpose: the four dormant stage-less private-host hooks (028 minimap setting, 052 cinema settings, 041 Ivo
+  wake, 044 openCAS music and focus). They are not controls; ask Jessie before removing or enabling them.
 
 ---
 

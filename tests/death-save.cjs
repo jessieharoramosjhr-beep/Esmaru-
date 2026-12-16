@@ -81,8 +81,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(Array.isArray(a2) && a2.some(n => n === 'Set fire to ' + (hs && hs.name || 'the house')), 'with a brand in hand, "Set fire to ' + (hs && hs.name) + '"');
   const ar0 = await J(`FIRE16.state().arson`);
   await shot('4-at-the-house', 600);
-  /* at a door Y is "Enter home" (it walked you inside); the arson is in the full list: D-pad right, "N more" */
-  await page.evaluate(() => window.__padPress(15, 150)).catch(() => {}); await page.waitForTimeout(900);
+  /* at a door Y is "Enter home" (it walked you inside); the arson is in the full list: hold Y (055zzz1) */
+  await page.evaluate(() => { window.__padDown(3, true); return new Promise(r => { let k = 0; const f = () => ++k >= 4 ? r() : requestAnimationFrame(f); setTimeout(() => requestAnimationFrame(f), 600); }); }).catch(() => {}); await page.evaluate(() => window.__padDown(3, false)).catch(() => {}); await page.waitForTimeout(900);
   const byPad = await page.evaluate(async () => !!(await window.__padChoose('^Set fire to'))).catch(() => false); await page.waitForTimeout(600);
   if (!byPad) await G(`(()=>{const a=actionsFor().find(a=>/^Set fire to/.test(a.n));if(a)a.fn();return 1})()`);
   await live(); await adv(3);
