@@ -35,3 +35,13 @@ FAM.castId112='heir';
 brush(50);
 assert.equal(voice.history.length,5);
 console.log('PASS sustained contact, mixed spines, four clips, simultaneous injury, heir');
+// Load the merged everyday voice registration with the same health watcher.
+const life=fs.readFileSync(path.join(__dirname,'../source/main/055zzt-alvaro-life-voice.js'),'utf8');
+const thorn=vm.runInNewContext(life.slice(0,life.indexOf('  if (typeof tick119'))+'return api;})();ALVARO_LIFE16',env);
+FAM.castId112='pc.founder';voice.reset();step(50);
+function scratch(dt){step(dt);P.hp--;voice.plantHit(1);thorn.plantHurt('scratch','cardon');step(.05);step(.5);}
+scratch(1);scratch(30);scratch(30);scratch(36);
+assert.equal(voice.history.length,2);
+assert.ok(voice.history.every(h=>h.key.startsWith('thorn')));
+assert.notEqual(voice.history[0].key,voice.history[1].key);
+console.log('PASS merged thorn recordings own the contact and only speak after separation');
