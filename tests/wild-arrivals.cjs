@@ -35,6 +35,7 @@ module.exports = (async () => {
   const page = (process.env.PERSIST && ctx.pages()[0]) || await ctx.newPage(), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   if (process.env.PROBE) setInterval(() => page.evaluate(process.env.PROBE).then(r => console.log('probe', Math.round(process.uptime()) + 's', r), () => {}), 5000).unref();   /* PROBE='expr': logged every 5 s from the start */
+  if (process.env.ECHO) page.on('console', m => { const t = m.text(); if (t.startsWith('[probe]')) console.log(t); });   /* ECHO=1: in-page '[probe] …' lines reach the test log while the game loads (memory probes) */
   page.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !document.getElementById('boot110') && /The Story|First Light/.test(document.body.innerText), null, { timeout: 120000 });
