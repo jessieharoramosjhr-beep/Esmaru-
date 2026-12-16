@@ -379,7 +379,7 @@ class Heap{constructor(){this.a=[]}push(k,v){const a=this.a;a.push([k,v]);let i=
   pop(){const a=this.a;const t=a[0];const l=a.pop();if(a.length){a[0]=l;let i=0;for(;;){let c=i*2+1;if(c>=a.length)break;if(c+1<a.length&&a[c+1][0]<a[c][0])c++;if(a[i][0]<=a[c][0])break;[a[i],a[c]]=[a[c],a[i]];i=c}}return t}get size(){return this.a.length}}
 function findPath(sx,sy,sz,isGoal,gx,gy,gz,maxN){
   let s=-1;for(const dy of[0,-1,1,-2]){if(standOK(sx,sy+dy,sz)){s=IDX(sx,sy+dy,sz);break}}if(s<0)return null;if(isGoal(s))return[];
-  /* a laid path's own cells are in roadFoot (008); roadT/roadG mark only its verges, so read both (fix, 16 Dec) */const RFo=window.__roadFoot16||null;const open=new Heap(),g=new Map([[s,0]]),par=new Map(),closed=new Set();const hf=(x,y,z)=>(Math.abs(x-gx)+Math.abs(z-gz)+Math.abs(y-gy)*.5)*.8;open.push(hf(sx,sy,sz),s);let n=0;
+  /* a laid path's own cells are in roadFoot (008); roadT/roadG mark only its verges, so read both (fix, 16 Dec) */const RFo=window.__roadFoot16||null;const open=new Heap(),g=new Map([[s,0]]),par=new Map(),closed=new Set();/* the estimate is scaled to a step on a path (.55), not on grass: at .8 it overestimated any route along a path, and the search went straight across the grass beside it (fix, 16 Dec) */const hf=(x,y,z)=>(Math.abs(x-gx)+Math.abs(z-gz)+Math.abs(y-gy)*.5)*.55;open.push(hf(sx,sy,sz),s);let n=0;
   while(open.size&&n<maxN){const[,cur]=open.pop();if(closed.has(cur))continue;closed.add(cur);n++;
     if(isGoal(cur)){const p=[];let c=cur;while(c!==s){p.push(c);c=par.get(c)}return p.reverse()}
     const[x,y,z]=idxXYZ(cur);const gc=g.get(cur);

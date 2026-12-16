@@ -37,7 +37,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server }) => {
   console.log('    walkers', JSON.stringify(sp));
   await G(`(() => { try { setCamera63('third'); } catch (_) {} tod = .42; WX.r = 0; P.x = ${X} + .5; P.z = ${Z} - 4; P.y = surfaceY(${X}, ${Z} - 4) + .05; P.vx = P.vy = P.vz = 0; P.yaw = Math.PI / 2; P.pitch = -.3; return 1; })()`);
   await page.evaluate(() => window.__padAxis(1, -1)); await page.waitForTimeout(2500); await page.evaluate(() => { for (let a = 0; a < 4; a++) window.__padAxis(a, 0); });
-  for (let i = 0; i < 70; i++) { const t = await J(`window.__dl.reduce((n, e) => n + ((e.dl16 && e.dl16.trips) || 0), 0)`); if (t >= 3) break; await page.waitForTimeout(500); }
+  for (let i = 0; i < 70; i++) { const t = await J(`window.__dl.reduce((n, e) => n + ((e.dl16 && e.dl16.trips) || 0), 0)`); if (t >= 3) break; await G('(() => { for (let k = 0; k < 20; k++) tick(.05); return 1; })()'); await page.waitForTimeout(300); }
   const walked = await J(`(() => { let line = 0, sum = 0, off = 0; for (let x = ${A[0]} + 2; x <= ${B[0]} - 2; x++) { let m = 0; for (let dz = -1; dz <= 1; dz++) m = Math.max(m, TREAD16.tread[x + (${A[1]} + dz) * SX]); if (m > 0) line++; sum += m; } for (let x = ${A[0]}; x <= ${B[0]}; x++) off += TREAD16.tread[x + (${A[1]} + 6) * SX]; let pl = 0; for (let x = ${X} + 1; x >= ${X} - 14; x--) for (let dz = -1; dz <= 1; dz++) pl += TREAD16.tread[x + (${Z} - 4 + dz) * SX];
     return { trips: window.__dl.reduce((n, e) => n + ((e.dl16 && e.dl16.trips) || 0), 0), line, sum, off, player: pl, st: TREAD16.state() }; })()`);
   console.log('    walked', JSON.stringify(walked));
