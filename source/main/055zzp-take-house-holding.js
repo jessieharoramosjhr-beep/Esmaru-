@@ -51,7 +51,7 @@ const DARKHOLD16 = (() => {
       const a = old.apply(this, arguments);
       try { const i = door(); if (i == null || !Array.isArray(a)) return a; const hand = inHands(); if (!hand) return a; const h = darkHouse108(i);
         for (let k = a.length - 1; k >= 0; k--) if (a[k] && /^Take this house · /.test(a[k].n || '')) a.splice(k, 1);
-        a.unshift({ n: 'Take this house · ' + h.name + ', with ' + first(hand.e), ic: '', fn: () => takeWith(i, inHands()) }); } catch (err) { api.err = String(err && err.message); }
+        a.unshift({ n: 'Take this house · ' + h.name + ', with ' + first(hand.e), ic: '', fn: () => takeWith(i, inHands() || hand) }); /* the hold can be mid-phase once the menu opens: keep who was offered (fix, 16 Dec) */ } catch (err) { api.err = String(err && err.message); }
       return a; }; }
   /* gripping: the second Triangle at such a door takes the house instead of throwing (before the fire throw and the plain throw) */
   { const old = cbGrapple; cbGrapple = function () {

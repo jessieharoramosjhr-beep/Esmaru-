@@ -89,7 +89,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(c1.creative && !c1.castId112 && !c1.dna && !c1.founder, 'a new Creative game after the story is nobody in particular, not Álvaro');
   await G(`(S.camera63='third',P.pitch=-.1,1)`); await shot('5-creative-not-alvaro', 1500);
   /* the choice: the body tab row, then Done */
-  const row = await J(`(()=>{openCAS(holderPlayer(),{});const R=HH.run?null:null;const rows=(typeof casRows==='function'?casRows('body'):[]).map(r=>r.l);return rows.slice(0,3)})()`); console.log('    body tab', JSON.stringify(row));
+  const row = await J(`(()=>{openCAS(holderPlayer(),{});const R=HH.run?null:null;const rows=(typeof casRows==='function'?casRows('body'):[]).map(r=>r.l);return rows.slice(0,3)})()`); console.log('    body tab', JSON.stringify(row), JSON.stringify(await J(`({why:ALVARO_KEEP.why||null,cr:isCreative(),draft:!!CAS.draft,holder:!!CAS.holder,same:!!(CAS.holder&&CAS.holder.get()===playerDNA()),open:!!CAS.on})`)));
   ok(Array.isArray(row) && row.some(l => /Play as Álvaro/.test(l)), 'the body tab offers "Play as Álvaro, the founder"');
   await G(`(()=>{const r=casRows('body').find(r=>/Play as Álvaro/.test(r.l));if(r)r.fn();casClose(true);return 1})()`); await page.waitForTimeout(500); await live(); await adv(1.5); await page.waitForTimeout(1200);
   const c2 = await J(`({castId112:FAM.castId112,dna:FAM.dna&&FAM.dna.castId||null,me:FAM.me,founder:ALVARO_KEEP.founder()})`); console.log('    chose him', JSON.stringify(c2));
