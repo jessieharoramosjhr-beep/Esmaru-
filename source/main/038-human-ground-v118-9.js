@@ -559,7 +559,7 @@ vec3 g9seabed(G9Q vec3 w,float nr,float rk,float sg,float alg,float bs){vec3 c=m
   float as=smoothstep(.72,.78,g9f(w.xz*1.7+11.))*alg;rc=mix(rc,vec3(.78,.36,.42),as*.8);float bar=(1.-alg)*smoothstep(.5,.6,g9f(w.xz*.6));rc=mix(rc,vec3(.62,.5,.52),bar*.6);c=mix(c,rc,rk);}
  if(sg>.02){vec3 gc=mix(vec3(.16,.3,.1),vec3(.3,.45,.14),g9n(w.xz*2.3));gc*=.8+.3*g9line(sin(w.x*9.+g9n(w.xz*3.)*3.),.6);c=mix(c,gc,sg);}return c;}
 float g9wa(){if(uCut<.01&&vUV.x>-.5&&uCamF.y>vP.y+.05){vec3 V=normalize(uCamF-vP);float fr=pow(1.-max(V.y,0.),3.);return .4+.6*fr;}return 1.;}
-vec3 ground(vec3 p,vec2 u){vec3 c0=ground0(p,u);if(uG9On<.5)return c0;G9Q vec3 w=${W};float k=-u.x-1.;float sk=vG.w,sl=vG.x;
+vec3 ground(vec3 p,vec2 u){wornGate16=0.;vec3 c0=ground0(p,u);wornGate16=1.;if(uG9On<.5)return uPathOn>.5&&vG.w<.5?worn16(c0,vG.y):c0;G9Q vec3 w=${W};float k=-u.x-1.;float sk=vG.w,sl=vG.x;
  G9Q vec2 uv=w.xz/float(SXF);vec4 A=texture2D(uG9A,uv),B=texture2D(uG9B,uv),C=texture2D(uG9C,uv);
  float nr=(1.-smoothstep(16.,46.,vD))*uG9Det;float sea=uG9Sea;float coast=1.-smoothstep(sea+.5,sea+5.,w.y);vec3 c;
  if(w.y<sea-.35&&sk<.5){c=g9seabed(w,nr,B.r,B.g,C.b,A.r);}
@@ -573,6 +573,8 @@ vec3 ground(vec3 p,vec2 u){vec3 c0=ground0(p,u);if(uG9On<.5)return c0;G9Q vec3 w
   c=mix(c,g9rock(w,nr,coast),rk);c=mix(c,g9picon(w,nr,smoothstep(.3,.9,g9f(w.xz*.05))),G9E(Aj.b));c=mix(c,g9lava(w,nr,C.r,C.a),G9E(Aj.a));
   float hi=smoothstep(sea+.6,sea+2.,w.y);float bk=max(G9E(Aj.r),sdW);c=mix(c,g9black(w,nr,hi),bk*(1.-uG9Gold));c=mix(c,g9gold(w,nr),bk*uG9Gold);c=mix(c,g9pebble(w,nr),G9E(Bj.b));
   if(Cj.g>.02)c=mix(c,mix(g9picon(w,nr,.2),vec3(.06,.05,.045),.35),G9E(Cj.g));}
+ /* worn paths (055zzv) go on last, over this grass, or the grass hides four fifths of the earth (fix, 16 Dec) */
+ if(uPathOn>.5&&sk<.5)c=worn16(c,vG.y);
  if(w.y<sea+1.3&&sk<.5&&w.y>sea-.6){float sw=sea+.32+.22*sin(uG9T*.42+w.x*.07+w.z*.05)+.08*sin(uG9T*1.13+w.x*.21);float wet=1.-smoothstep(sw-.02,sw+.1,w.y);
   c*=1.-.38*wet;float fo=g9line(w.y-sw-.02,.035)*smoothstep(.35,.7,g9n(w.xz*4.+uG9T*.3));c=mix(c,vec3(.92,.94,.92),fo*.8);}
  if(w.y<sea){float dw=sea-w.y;G9Q vec2 q=w.xz*1.25;float t=uG9T*.7;float c1=abs(sin(q.x+sin(q.y*1.31+t)*1.3+t*.8)),c2=abs(sin(q.y*1.13+sin(q.x*1.71-t*1.1)*1.2-t*.6)),c3=abs(sin((q.x+q.y)*.83+sin(q.x*.9-q.y*1.4+t)*1.1+t));

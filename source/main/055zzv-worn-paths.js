@@ -26,6 +26,9 @@
   'use strict';
   const R = 2, N = SX * R, A = { on: true, tex: null, key: '', builds: 0, ms: 0, cells: 0, data: null, lost: false };
   const dirt = T => !!T && T.blk === 'path' && !T.curb;
+  /* how far the earth reaches each side of the centre line. Jessie, 16 Dec, of the Meadow Path at eye height: "Literally
+     something like this is all I want", then "A littler wider tho": a footpath's earth is about 1.45 m across, a lane's 2.4 m */
+  const half = A.half = T => T.w / 2 * (T.w < 2 ? 1.45 : 1.2);
   function build() {
     const t0 = performance.now();
     if (!A.data) A.data = new Uint8Array(N * N * 2);
@@ -33,7 +36,7 @@
     const put = (x, z, v, lane) => { const X = Math.floor(x * R), Z = Math.floor(z * R); if (X < 0 || Z < 0 || X >= N || Z >= N) return; const i = (X + Z * N) * 2; if (v > D[i]) { if (!D[i]) cells++; D[i] = v; } if (lane && v > 0 && D[i + 1] < 255) D[i + 1] = 255; };
     for (const s of net.segs) {
       const T = RT[s.t]; if (!dirt(T)) continue; const S = segSamples(s); if (!S || !S.length) continue;
-      const h = T.w / 2, lane = T.w >= 2, reach = h * 1.6;
+      const h = half(T), lane = T.w >= 2, reach = h * 1.6;
       for (let k = 0; k < S.length; k++) {
         const a = S[k], b = S[k + 1] || a, L = Math.hypot(b.p[0] - a.p[0], b.p[1] - a.p[1]), steps = Math.max(1, Math.ceil(L / .22));
         for (let j = 0; j < (b === a ? 1 : steps); j++) {
@@ -47,6 +50,8 @@
       if (roadG[i] !== 1 || roadT[i]) continue; const x = i % SX, z = (i / SX) | 0;
       for (let dz = -1; dz <= 2; dz++) for (let dx = -1; dx <= 2; dx++) { const cx = x + .5 + dx * .5 - .25, cz = z + .5 + dz * .5 - .25, d = Math.hypot(cx - x - .5, cz - z - .5) / .5; put(cx, cz, Math.round(255 * Math.max(0, 1 - d / 1.6)), false); }
     }
+    /* desire lines (055zzy TREAD16): ground worn by feet alone, with no path laid, joins the same map */
+    if (A.extra) try { A.extra(put); } catch (e) { A.err = String(e && e.message || e); }
     if (!A.tex || A.lost) { A.tex = gl.createTexture(); A.lost = false; }
     const act = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE9); gl.bindTexture(gl.TEXTURE_2D, A.tex);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
@@ -69,7 +74,7 @@
         const now = performance.now();
         if (now - lastCheck > 400 || !A.tex) { lastCheck = now; const k = keyNow(); if (k !== lastKey || !A.tex) { lastKey = k; A.key = k; build(); A.netChanged(); } }
         const act = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE9); gl.bindTexture(gl.TEXTURE_2D, A.tex); gl.activeTexture(act);
-        gl.uniform1i(p.u.uPathM, 9); gl.uniform1f(p.u.uPathOn, 1); gl.uniform1f(p.u.uPathW, 1 / SX);
+        gl.uniform1i(p.u.uPathM, 9); gl.uniform1f(p.u.uPathOn, A.dbg || 1); gl.uniform1f(p.u.uPathW, 1 / SX);
       }
     } catch (e) { A.on = false; A.err = String(e && e.message || e); }
     return r;
@@ -79,6 +84,22 @@
      worn instead (049 roads()) */
   A.paints = (T, x, z) => A.on && dirt(T) && typeof rfCell === 'function' && rfCell(Math.floor(x), Math.floor(z));
   A.rebuild = () => { lastKey = ''; };
+  /* even light on graded path ground. The road grade (009 RF) flattens a path into the slope, so the ground light baked per
+     vertex sees the voxel steps beside it as cast shadow (vSun) and the small cut and fill banks as dark slopes (vShade):
+     parallel dark strips along every path (Jessie: "without the green stuff on the outside just the path"). Where the
+     grade touches a vertex the sun is read above the highest ground within two cells (the voxel steps the grade hides) and the slope shade is kept light. Meshing
+     only, nothing per frame */
+  const graded = (vx, vz) => A.on && typeof RF !== 'undefined' && RF.w && vx >= 0 && vz >= 0 && vx <= SX && vz <= SZ && RF.w[vx + vz * RFW] > 0;
+  if (typeof vSun === 'function') { const o = vSun; vSun = function (vx, vz, fb) { if (vx < 1 || vz < 1 || vx >= SX || vz >= SZ || !graded(vx, vz)) return o.apply(this, arguments);
+    let H = 0; for (let dz = -2; dz <= 1; dz++) for (let dx = -2; dx <= 1; dx++) { const X = vx + dx, Z = vz + dz; if (X >= 0 && Z >= 0 && X < SX && Z < SZ) H = Math.max(H, terrainHeights[X + Z * SX]); }
+    let s = 0; for (let dz = -1; dz <= 0; dz++) for (let dx = -1; dx <= 0; dx++) { let v = sunFrac(vx + dx, H + 1, vz + dz); if (v === 0 && get(vx + dx, H + 1, vz + dz)) v = fb; s += v; }
+    /* a lane cut into a slope still read its own banks as sky lost (.62 / .81 / 1 in metre steps across the bed): on the
+       graded bed keep the baked sun near full; real cast shadows come from the shadow map (031 L116) (fix, 16 Dec) */
+    return Math.max(s * .25, .92); }; }
+  /* the voxel ambient occlusion of a top face also reads the steps the grade hides (up to 10 % darker in 1 m rows, crisp at
+     each quad): on graded ground a top corner is unoccluded (fix, 16 Dec) */
+  if (typeof aoAt === 'function') { const o = aoAt; aoAt = function (x, y, z, F, c) { if (F && F.n && F.n[1] === 1 && c && graded(x + c[0], z + c[2])) return 3; return o.apply(this, arguments); }; }
+  if (typeof vShade === 'function') { const o = vShade; vShade = function (vx, vz) { const v = o.apply(this, arguments); return graded(vx, vz) ? Math.max(v, .95) : v; }; }
   /* ---------- the Meadow Path: worn earth with long grass and wildflowers along both sides ---------- */
   RT[12] = { id: 12, n: 'Meadow Path', w: 1, blk: 'path', cap: 3, cost: 1, tier: 1, lv: 1, noise: 0, spd: 1, verge: .9, meadow: 1, d: 'A trodden earth path with long grass and wildflowers thick along both sides. Quiet and slow, and pleasant to walk.' };
   A.meadow = 0;
@@ -88,7 +109,7 @@
     const put = (x, z, m, sc) => { let y = null; try { y = terrainPoint111(x, z); } catch (_) {} if (y == null) y = groundY(Math.floor(x), Math.floor(z)) + 1; const k = (x >> 4) + ',' + (z >> 4);
       let c = EDGE116.cells.get(k); if (!c) { c = { x: (Math.floor(x / 16) + .5) * 16, z: (Math.floor(z / 16) + .5) * 16, y, it: [] }; EDGE116.cells.set(k, c); } c.it.push([m, x, y - .02, z, sc]); EDGE116.n++; A.meadow++; };
     for (const s of net.segs) {
-      const T = RT[s.t]; if (!T || !T.meadow) continue; const Sm = segSamples(s); if (!Sm || Sm.length < 2) continue; const h = T.w / 2;
+      const T = RT[s.t]; if (!T || !T.meadow) continue; const Sm = segSamples(s); if (!Sm || Sm.length < 2) continue; const h = half(T);
       for (let k = 1; k < Sm.length; k++) { const a = Sm[k - 1], b = Sm[k], L = Math.hypot(b.p[0] - a.p[0], b.p[1] - a.p[1]), n = Math.max(1, Math.round(L / step));
         for (let j = 0; j < n; j++) { const t = j / n, px = a.p[0] + (b.p[0] - a.p[0]) * t, pz = a.p[1] + (b.p[1] - a.p[1]) * t, nx = a.nx + (b.nx - a.nx) * t, nz = a.nz + (b.nz - a.nz) * t, nl = Math.hypot(nx, nz) || 1;
           for (const side of [-1, 1]) { const hh = i => hash81(Math.floor(px * 3) * 7 + i + (side > 0 ? 991 : 0), Math.floor(pz * 3) * 5 + i, 1600 + i);
@@ -100,10 +121,26 @@
             put(x, z, flw ? 'edgef116m' + Math.floor(hh(4) * 3) : 'edgeg116m' + Math.floor(hh(5) * 4), flw ? .85 + .4 * hh(6) : 1.1 + .55 * hh(6));
             if (!flw && hh(7) < .4) put(x + (hh(8) - .5) * .5, z + (hh(9) - .5) * .5, 'edgeg116m' + Math.floor(hh(10) * 4), 1 + .5 * hh(11)); } } } }
   }
-  if (typeof l116EdgeBuild === 'function') { const old = l116EdgeBuild; l116EdgeBuild = function () { const r = old.apply(this, arguments); try { meadowScatter(); } catch (e) { A.err = String(e && e.message || e); } return r; }; }
+  /* Jessie, 16 Dec: "without the green stuff on the outside just the path". The roadside tufts and flowers (031 edge grass,
+     055zc meadow grass) are cleared from an ordinary footpath or lane and a metre and a bit beyond its earth; only the
+     Meadow Path keeps them, as its own kind of path */
+  A.cleared = 0;
+  function clearVerges() {
+    if (typeof EDGE116 === 'undefined' || !A.on) return; const M = new Uint8Array(N * N); let any = 0;
+    for (const s of net.segs) {
+      const T = RT[s.t]; if (!dirt(T) || T.meadow) continue; const S = segSamples(s); if (!S || !S.length) continue; const reach = half(T) + 1.3;
+      for (let k = 0; k < S.length; k++) { const a = S[k], b = S[k + 1] || a, L = Math.hypot(b.p[0] - a.p[0], b.p[1] - a.p[1]), steps = Math.max(1, Math.ceil(L / .4));
+        for (let j = 0; j < (b === a ? 1 : steps); j++) { const t = j / steps, px = a.p[0] + (b.p[0] - a.p[0]) * t, pz = a.p[1] + (b.p[1] - a.p[1]) * t;
+          if (!A.paints(T, px, pz)) continue;
+          for (let dz = -reach; dz <= reach; dz += .4) for (let dx = -reach; dx <= reach; dx += .4) { if (dx * dx + dz * dz > reach * reach) continue; const X = Math.floor((px + dx) * R), Z = Math.floor((pz + dz) * R); if (X >= 0 && Z >= 0 && X < N && Z < N) { M[X + Z * N] = 1; any = 1; } } } } }
+    if (A.extraMask) try { if (A.extraMask(M, N, R)) any = 1; } catch (e) { A.err = String(e && e.message || e); }
+    if (!any) return;
+    for (const c of EDGE116.cells.values()) { const it = c.it; let w = 0; for (let i = 0; i < it.length; i++) { const q = it[i], X = Math.floor(q[1] * R), Z = Math.floor(q[3] * R); if (X >= 0 && Z >= 0 && X < N && Z < N && M[X + Z * N]) { A.cleared++; EDGE116.n--; continue; } it[w++] = q; } it.length = w; }
+  }
+  if (typeof l116EdgeBuild === 'function') { const old = l116EdgeBuild; l116EdgeBuild = function () { const r = old.apply(this, arguments); A.cleared = 0; try { clearVerges(); } catch (e) { A.err = String(e && e.message || e); } try { meadowScatter(); } catch (e) { A.err = String(e && e.message || e); } return r; }; }
   /* a new or changed path rebuilds the grass edge at once (it otherwise waits for the world to change) */
   let netSeen = '';
-  A.netChanged = () => { const k = net.ver + ':' + net.segs.length; if (k === netSeen) return; netSeen = k; try { if (typeof EDGE116 !== 'undefined' && net.segs.some(s => RT[s.t] && RT[s.t].meadow)) EDGE116.ver = -1; } catch (_) {} };
+  A.netChanged = () => { const k = net.ver + ':' + net.segs.length; if (k === netSeen) return; netSeen = k; try { if (typeof EDGE116 !== 'undefined' && net.segs.some(s => dirt(RT[s.t]))) EDGE116.ver = -1; } catch (_) {} };
   HH.worn16 = A; window.WORN16 = A;
 })();
 /* ===================== [WORN16] END ===================== */

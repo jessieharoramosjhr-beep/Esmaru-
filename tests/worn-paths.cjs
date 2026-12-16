@@ -47,6 +47,19 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   for (let i = 0; i < 20 && !(await G('WORN16.meadow') > 40); i++) await page.waitForTimeout(500);
   const md = await J(`({ meadow: WORN16.meadow, err: WORN16.err || '', edges: typeof EDGE116 !== 'undefined' ? EDGE116.n : -1 })`); console.log('    meadow', JSON.stringify(md));
   ok(md.meadow > 40 && !md.err, 'the Meadow Path has long grass and wildflowers along both sides (' + md.meadow + ' planted)');
+  /* Jessie, 16 Dec: "without the green stuff on the outside just the path", "a littler wider": the earth is wider than
+     the old ribbon, no grass tufts grow on or beside an ordinary path, and the graded bed is lit evenly (no dark strips) */
+  for (let i = 0; i < 20 && !(await G('WORN16.cleared > 0')); i++) await page.waitForTimeout(500);
+  const look16 = await J(`(() => { const N = SX * 2, D = WORN16.data, w = (x, z) => D[(Math.floor(x * 2) + Math.floor(z * 2) * N) * 2];
+    const it = []; try { for (const c of EDGE116.cells.values ? EDGE116.cells.values() : Object.values(EDGE116.cells)) for (const q of (c && c.it) || []) if (Math.abs(q[3] - (${Z} + .5)) < 2.2 && q[1] > ${X} - 13 && q[1] < ${X} - 3) it.push(+(q[3] - ${Z} - .5).toFixed(2)); } catch (e) { it.push('err ' + e.message); }
+    const lv = []; for (let z = ${Z} - 2; z <= ${Z} + 3; z++) { const x = ${X} - 8; lv.push([+vSun(x, z, 1).toFixed(2), +vShade(x, z).toFixed(2)]); }
+    return { footEdge: w(${X} + .5 + .6, ${Z} - 8), laneEdge: w(${X} - 10, ${Z} + .5 + 1.1), cleared: WORN16.cleared, tufts: it.length, tuftAt: it.slice(0, 6), light: lv }; })()`);
+  console.log('    look', JSON.stringify(look16));
+  /* earth cover as the shader draws it (000 worn16: cov = 1 - smoothstep(.86, 1.1, (1 - r) * 1.6)); the old 1 m ribbon had none at 0.6 m */
+  const cov16 = v => { const e = (1 - v / 255) * 1.6, t = Math.min(1, Math.max(0, (e - .86) / .24)); return +(1 - t * t * (3 - 2 * t)).toFixed(2); };
+  ok(cov16(look16.footEdge) >= .4 && cov16(look16.laneEdge) >= .4, 'the paths are wider: still 40% or more earth 0.6 m from a footpath\'s middle and 1.1 m from a lane\'s (' + cov16(look16.footEdge) + ', ' + cov16(look16.laneEdge) + ' cover)');
+  ok(look16.cleared > 0 && look16.tufts === 0, 'no grass tufts on or beside the lane (' + look16.cleared + ' cleared, ' + look16.tufts + ' left within 2.2 m ' + JSON.stringify(look16.tuftAt) + ')');
+  ok(look16.light.every(([s, h]) => s >= .9 && h >= .95), 'the graded lane is lit evenly, no dark strips (' + JSON.stringify(look16.light) + ')');
   /* shots: eye height looking along the lane, then from above */
   const look = async (x, z, y, yaw, pitch) => { await G(`(() => { try { setCamera63('first'); } catch (_) {} P.x = ${x}; P.z = ${z}; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + ${y}; P.vx = P.vy = P.vz = 0; P.yaw = ${yaw}; P.pitch = ${pitch}; tod = .42; WX.r = 0; return 1; })()`); };
   const sky = async (y, pitch) => { await G(`(() => { try { setCamera63('third'); } catch (_) {} paused = true; P.x = ${X} - 2; P.z = ${Z} + 9; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + ${y}; P.vx = P.vy = P.vz = 0; P.yaw = Math.PI; P.pitch = ${pitch}; return 1; })()`); };

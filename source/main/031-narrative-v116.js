@@ -118,7 +118,7 @@ function l116Patch(vs, fs) {
   else key = `float w116=${wrap};float d116=clamp((dot(n116,uL116D)+w116)/(1.+w116),0.,1.);vec3 vd116=normalize(vL116W-uL116Cam);float tr116=${trans}*pow(max(dot(vd116,uL116D),0.),4.);`
     + 'L116K=uSkyCol*(hem116+uL116C*(d116*sh116+tr116*(.35+.65*sh116)));';
   const hnU = (terrain || grass) ? 'uniform sampler2D uL116Hn;uniform float uL116HW;' : '';
-  const hnUse = (terrain || grass) ? `{vec4 hn116=texture2D(uL116Hn,(vL116W.xz+.5)*uL116HW);vec2 q116=hn116.rg*2.-1.;vec3 g116=vec3(q116.x,sqrt(max(0.,1.-dot(q116,q116))),q116.y);` + (grass ? 'n116=g116;}' : 'if(n116.y>.3&&abs(vL116W.y-hn116.b*48.)<.45)n116=g116;}') : '';
+  const hnUse = (terrain || grass) ? `{vec4 hn116=texture2D(uL116Hn,(vL116W.xz+.5)*uL116HW);vec2 q116=hn116.rg*2.-1.;vec3 g116=vec3(q116.x,sqrt(max(0.,1.-dot(q116,q116))),q116.y);` + (grass ? 'n116=g116;}' : 'if(n116.y>.3&&abs(vL116W.y-hn116.b*' + SY.toFixed(1) + ')<.45)n116=g116;}') : '';
   const pro = 'if(uL116Rf>.5&&dot(uL116Cp.xyz,vL116W)+uL116Cp.w<0.)discard;L116R=vec4(0.);L116Sp=vec3(0.);' + 'L116Ld=normalize(vec3(.4,.8,-.45));L116K=uSkyCol;L116A=vec3(.80,.88,1.);L116P=vec3(0.);L116B=vec3(1.,.74,.44);L116S=1.;'
     + `if(uL116On>.5){vec3 n116=${nrm};vec3 V116=uL116Cam-vL116W;if(dot(n116,V116)<0.)n116=-n116;` + hnUse
     + 'L116Ld=uL116D;float sh116=l116sh(vL116W+uL116D*' + loff + ',n116);L116S=sh116;float up116=clamp(n116.y*.5+.5,0.,1.);vec3 hem116=mix(uL116G,uL116F,up116);hem116*=mix(vec3(1.),vec3(.86,.91,.98),up116*(1.-sh116)*clamp(uL116C.r,0.,1.));' + key
@@ -283,12 +283,15 @@ function l116ShadowPass(st) {
 function l116DeepAt(x, z) { try { return world[IDX(x, SEA, z)] === WATER && groundY(x, z) <= SEA - 3; } catch (_) { return false; } }
 /* the ground's own smooth normal, from the walkable terrain surface (so slopes shade softly instead of in triangles) */
 function l116HeightTex() {
-  const now = performance.now() / 1000; if (L116.hnTex && (L116.hnV === worldVer || now - L116.hnT < 2.5)) return; L116.hnV = worldVer; L116.hnT = now;
+  const now = performance.now() / 1000; /* keyed on the road grade too (each rfBuild makes a new RF.y, as 001 WALK111 checks): a new road reshapes the ground without a block change (fix, 16 Dec) */ const rfy = typeof RF !== 'undefined' ? RF.y : null; if (L116.hnTex && ((L116.hnV === worldVer && L116.hnRF === rfy) || now - L116.hnT < 2.5)) return; L116.hnV = worldVer; L116.hnRF = rfy; L116.hnT = now;
   const N = SX, H = new Float32Array((N + 1) * (N + 1)), D = new Uint8Array(N * N * 4);
-  for (let z = 0; z <= N; z++) for (let x = 0; x <= N; x++) { let h = null; try { h = terrainPoint111(Math.min(x, N - .001), Math.min(z, N - .001)); } catch (_) {} if (h == null) h = groundY(clamp(x, 0, N - 1), clamp(z, 0, N - 1)) + 1; H[x + z * (N + 1)] = h; }
+  for (let z = 0; z <= N; z++) for (let x = 0; x <= N; x++) { let h = null; try { h = terrainPoint111(Math.min(x, N - .001), Math.min(z, N - .001)); } catch (_) {} if (h == null) h = groundY(clamp(x, 0, N - 1), clamp(z, 0, N - 1)) + 1;
+    /* under a road the mesh is graded flat (009 RF): take that surface, or the old voxel steps beneath it shade the road bed in stripes (fix, 16 Dec) */
+    if (typeof RF !== 'undefined' && RF.w && RF.w[x + z * RFW] > 0) h = naturalCornerY(x, z, h);
+    H[x + z * (N + 1)] = h; }
   const hAt = (x, z) => H[clamp(x, 0, N) + clamp(z, 0, N) * (N + 1)];
   for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) { const dx = (hAt(x - 1, z) - hAt(x + 1, z)) * .5, dz = (hAt(x, z - 1) - hAt(x, z + 1)) * .5, l = Math.hypot(dx, 1, dz), o = (x + z * N) * 4;
-    D[o] = Math.round((dx / l * .5 + .5) * 255); D[o + 1] = Math.round((dz / l * .5 + .5) * 255); D[o + 2] = Math.round(clamp(hAt(x, z) / 48, 0, 1) * 255); D[o + 3] = l116DeepAt(x, z) ? 0 : 255; }
+    D[o] = Math.round((dx / l * .5 + .5) * 255); D[o + 1] = Math.round((dz / l * .5 + .5) * 255); /* height over the whole world height SY (it was /48, from before the island grew to 80 m: ground above 48 m lost its smooth normals) */ D[o + 2] = Math.round(clamp(hAt(x, z) / SY, 0, 1) * 255); D[o + 3] = l116DeepAt(x, z) ? 0 : 255; }
   if (!L116.hnTex) L116.hnTex = gl.createTexture(); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, L116.hnTex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, D);
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);

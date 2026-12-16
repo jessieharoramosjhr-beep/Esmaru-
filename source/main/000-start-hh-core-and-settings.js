@@ -592,16 +592,16 @@ uniform sampler2D uPathM;uniform float uPathOn;uniform highp float uPathW;
 float ph16(highp vec2 q){q=mod(q,289.);return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
 float pn16(highp vec2 x){highp vec2 i=floor(x);vec2 f=fract(x);f=f*f*(3.-2.*f);return mix(mix(ph16(i),ph16(i+vec2(1.,0.)),f.x),mix(ph16(i+vec2(0.,1.)),ph16(i+vec2(1.,1.)),f.x),f.y);}
 float pb16(highp vec2 w,float k,float dens,float sz){highp vec2 g=w*k;vec2 cl=floor(g),f=fract(g)-.5;float on=step(1.-dens,ph16(cl+7.));vec2 o=(vec2(ph16(cl+3.),ph16(cl+5.))-.5)*.5;return on*(1.-smoothstep(sz*.6,sz,length(f-o)))*(.55+.45*ph16(cl+1.));}
-vec3 worn16(vec3 c,float wet){vec4 m=texture2D(uPathM,vP.xz*uPathW);if(m.r<.004)return c;highp vec2 w=vP.xz;
+float wornGate16=1.;vec3 worn16(vec3 c,float wet){vec4 m=texture2D(uPathM,vP.xz*uPathW);if(uPathOn>4.5)return vec3(vL.z*.6);if(uPathOn>3.5)return vec3(vL.x*.6);if(uPathOn>2.5)return vec3(1.,0.,1.);if(uPathOn>1.5)return vec3(m.r,m.a*.5,0.);if(m.r<.004)return c;highp vec2 w=vP.xz;
 float e1=pn16(w*.7),e2=pn16(w*2.6+7.1),e3=pn16(w*9.3+3.3);float d=(1.-m.r)*1.6;float edge=d+(e1-.5)*.4+(e2-.5)*.28+(e3-.5)*.1;
 float cov=1.-smoothstep(.86,1.1,edge);
 vec3 soil=mix(vec3(.5,.4,.28),vec3(.44,.35,.24),e1);soil*=.92+.16*e3;soil=mix(soil,vec3(.55,.45,.32),smoothstep(.55,.9,e2)*.25*(1.-wet));
-float band=smoothstep(.45,.8,edge)*(1.-smoothstep(1.02,1.25,edge));soil=mix(soil,vec3(.36,.28,.19)*(.9+.2*e2),band*.75);
-float pb=max(pb16(w,5.,.16+.62*band,.34),pb16(w,11.,.1+.55*band,.3)*.85);vec3 stone=mix(vec3(.4,.37,.33),vec3(.42,.3,.22),ph16(floor(w*5.)+9.));
-soil=mix(soil,stone*(.8+.35*e3),pb*.9);
+float band=smoothstep(.72,.95,edge)*(1.-smoothstep(1.02,1.2,edge));soil=mix(soil,vec3(.4,.32,.22)*(.9+.2*e2),band*.22);
+float pb=max(pb16(w,5.,.04+.16*band,.3),pb16(w,11.,.03+.14*band,.26)*.7);vec3 stone=mix(vec3(.4,.37,.33),vec3(.42,.3,.22),ph16(floor(w*5.)+9.));
+soil=mix(soil,stone*(.85+.3*e3),pb*.6);
 float loose=pb16(w,6.5,.22,.3)*smoothstep(.9,1.1,edge)*(1.-smoothstep(1.2,1.5,edge));
 float pud=wet*smoothstep(.66,.84,1.-e1)*(1.-band);soil=mix(soil,soil*.62,wet*.5);soil=mix(soil,vec3(.13,.11,.09),pud*.6);
-c=mix(c,c*vec3(1.05,.93,.78),(1.-smoothstep(1.,1.4,edge))*.45);c=mix(c,stone*.85,loose*.85);return mix(c,soil,cov);}
+c=mix(c,c*vec3(1.04,.97,.88),(1.-smoothstep(1.,1.3,edge))*.18);c=mix(c,stone*.85,loose*.35);return mix(c,soil,cov);}
 vec3 ground(vec3 p,vec2 u){float k=-u.x-1.;float sl=vG.x,wet=vG.y,fert=vG.z,sk=vG.w;float hh=p.y-float(${SEA});if(sk>.5){p=vec3(p.x+p.z*.6,p.y,p.y*1.4+p.z*.4);}
 float n1=sin(p.x*.093+sin(p.z*.061)*2.3)*sin(p.z*.087+sin(p.x*.049)*1.9);float n2=sin(p.x*.31+p.z*.17+sin(p.z*.23)*1.4)*sin(p.z*.29-p.x*.13);float n3=sin(p.x*1.7+sin(p.z*1.3))*sin(p.z*1.9+sin(p.x*1.1));float n4=sin(p.x*.021+p.z*.017)*sin(p.z*.024-p.x*.011);
 vec3 g=mix(vec3(.22,.27,.13),vec3(.31,.34,.17),.5+.5*n1);g=mix(g,vec3(.33,.31,.18),smoothstep(.2,.9,n4*.5+.5)*.5);g=mix(g,vec3(.27,.24,.15),smoothstep(.45,.85,n2*.5+.5)*.4);
@@ -610,7 +610,7 @@ g=mix(g,mix(loam,vec3(.24,.19,.12),smoothstep(.35,.85,n2*.5+.5)*.5),fert*.8);flo
 vec3 c=k<.5?g:k<1.5?mix(sand,dirt,.15+.15*n2):k<2.5?mix(mix(rock,rock*.8,.5+.5*n2),vec3(.42,.35,.26),smoothstep(.55,.95,n3*.5+.5)*smoothstep(-.2,.6,n2)*.55):mix(mix(dirt,vec3(.23,.19,.14),.5+.5*n2),loam*.9,fert*.5);
 if(k<.5||k>2.5){float oc=uLush*smoothstep(.62,.9,n3*.5+.5)*smoothstep(.3,.55,sl);c=mix(c,mix(dirt,scree,st),smoothstep(.3+.32*uLush,.65+.22*uLush,sl+n2*.1));c=mix(c,mix(scree,rock,.5+.5*n3),max(smoothstep(.55+.27*uLush,.8+.15*uLush,sl),oc));c=mix(c,rock,smoothstep(.8+.1*uLush,.98+.02*uLush,sl));}if(k>1.5&&k<2.5)c=mix(c,g*.95,uLush*(1.-smoothstep(.25,.62,sl))*(.5+.4*smoothstep(.3,.7,n2*.5+.5)));
 if(sk>.5){c*=.86+.14*smoothstep(.15,.85,fract(p.y*1.1+n2*.35));c=mix(c,c*vec3(.82,.84,.8),.5+.5*n3);}
-if(uPathOn>.5&&sk<.5)c=worn16(c,wet);float wt=wet*(1.-.6*smoothstep(.6,1.,sl));c=mix(c,(k>.5&&k<1.5)?c*.6:mix(mud,c*.5,.3),wt*.85);
+if(uPathOn>.5&&sk<.5&&wornGate16>.5)c=worn16(c,wet);float wt=wet*(1.-.6*smoothstep(.6,1.,sl));c=mix(c,(k>.5&&k<1.5)?c*.6:mix(mud,c*.5,.3),wt*.85);
 vec2 tq=p.xz*.37;vec2 tf=fract(tq);float tw=smoothstep(.0,.25,min(min(tf.x,1.-tf.x),min(tf.y,1.-tf.y)));float tx=mix(dot(texture2D(uTex,uGR.xy+fract(tq+.5)*uGR.zw).rgb,vec3(.333)),dot(texture2D(uTex,uGR.xy+tf*uGR.zw).rgb,vec3(.333)),tw);tx=mix(tx,.55,.35);c*=(.93+.07*n3)*(.84+.32*tx)*1.25;return c;}
 uniform vec4 uDT,uGS;uniform highp vec4 uCanoeHull;uniform float uCanoeDry;
 void main(){vec4 t=vUV.x<-.5?vec4(ground(vP,vUV),1.):texture2D(uTex,vUV);if(t.a<uCut)discard;if(vUV.x>-.5&&uDT.z>0.){vec2 da=(vUV-uDT.xy)/uDT.zw,gb=(vUV-uGS.xy)/uGS.zw;bool inD=da.x>=0.&&da.y>=0.&&da.x<=1.&&da.y<=1.,inG=gb.x>=0.&&gb.y>=0.&&gb.x<=1.&&gb.y<=1.;if(inD||inG){float r=sin(vP.x*2.7+vP.z*1.9)*sin(vP.z*3.1-vP.x*1.3+vP.y*2.);vec3 e=ground(vP,vec2(-4.,0.))*(.86+.08*r);e*=.92+.08*smoothstep(0.,1.,fract(vP.y)*.6+.4);if(inG){float lip=.2+.07*r+.05*sin(vP.x*9.+vP.z*7.);vec3 gr=ground(vP,vec2(-1.,0.));e=mix(gr*.9,e,smoothstep(lip-.04,lip+.05,fract(1.-vP.y+.0001)));}t.rgb=e;}}

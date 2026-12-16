@@ -825,7 +825,7 @@ function openPie(o){if(o)catLabels105(o);if(o&&o.length>4&&!o.paged105)return op
 let pT=0;function promptTick(dt){pT-=dt;if(pT>0)return;pT=.12;let el=$('#ctx');if(!el){el=document.createElement('div');el.id='ctx';$('#hud').appendChild(el)}
   if(bmOn||IN.on||inMenu||gp.on||WB.tool||ACT.cur||(typeof fightNow111==='function'&&fightNow111())){el.classList.add('hidden');return}
   let txt='';const o=actionsFor(),use=bn(3);
-  if(o.length)txt=`<b>${o.icon||''}</b> ${o.name}<small>${o.length>1?use+' · '+o.length+' things to do':use+' · '+o[0].n}</small>`;
+  if(o.length)txt=`<b>${o.icon||''}</b> ${o.name||''}<small>${o.length>1?use+' · '+o.length+' things to do':use+' · '+o[0].n}</small>`;
   else if(tgt&&!tgt.none&&!tgt.prop&&B[tgt.b]?.use)txt=`<b></b> ${B[tgt.b].label||'Use'}<small>${use} · ${tgt.b===BID.crate?'Open':'Use'}</small>`;
   else if(tgt&&!tgt.none&&!tgt.prop&&B[tgt.b]&&typeof canHarvestInWalk==='function'&&canHarvestInWalk(tgt.b))txt=`<b></b> ${B[tgt.b].label||'Gather'}<small>Hold INTERACT to gather</small>`;
   else{const bp=nearBP();if(bp)txt=`<b></b> ${BP_DEF[bp.type].label} blueprint<small>USE the flag to add logs from your bag</small>`}

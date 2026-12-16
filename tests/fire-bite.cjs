@@ -46,7 +46,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(nb.burn > 0, 'a crew member pushed into the fire catches fire (' + nb.name + ')');
   await G(`(()=>{if(__e){__e.burn16=0;__e.burnDose16=0;__e.x=__fire.cx+3;__e.z=__fire.cz+3;}return 1})()`);
   /* 3. cooking from the camp store, nothing raw in the bag */
-  const ck = await J(`(()=>{for(const k of Object.keys(COOK16.RAW))delete inv[k];town.stock.fresh_fish18=(town.stock.fresh_fish18|0)+2;P.x=__fire.cx;P.z=__fire.cz+1.6;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1.02;P.yaw=0;
+  const ck = await J(`(()=>{for(const k of Object.keys(COOK16.RAW))delete inv[k];town.stock.fresh_fish18=(town.stock.fresh_fish18|0)+2;P.burn16=0;P.burnDose16=0;P.x=__fire.cx;P.z=__fire.cz+1.6;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1.02;P.yaw=0;
     const a=actionsFor().map(o=>o.n);return{acts:a.filter(n=>/oast|ook/.test(n)),store:town.stock.fresh_fish18}})()`);
   console.log('    cook', JSON.stringify(ck));
   ok(ck.acts && ck.acts.some(n => /camp store/.test(n)), 'with nothing raw carried, the fire offers to roast fish from the camp store');
@@ -57,7 +57,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   console.log('    cooked', JSON.stringify(ck2));
   ok(ck2.cooked > 0, 'the fish is roasted at the supper fire (' + ck2.cooked + ' cooked)');
   /* 4. RT throws someone gripped, away from any fire */
-  const far = await J(`(()=>{const e=__crew[1]||__crew[0];P.x=__fire.cx+16;P.z=__fire.cz+16;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1.02;P.yaw=0;P.stam=100;e.x=P.x;e.z=P.z-1.1;e.y=P.y;e.vx=e.vz=0;e.burn16=0;CB.grap={e,type:'hold',t:3};window.__g=e;return{name:e.v.name,x:e.x,z:e.z}})()`);
+  const far = await J(`(()=>{const e=__crew[1]||__crew[0];let bx=__fire.cx+16,bz=__fire.cz+16;dry:for(let r=12;r<40;r+=2)for(let a=0;a<16;a++){const x=__fire.cx+Math.cos(a*.39)*r,z=__fire.cz+Math.sin(a*.39)*r;let ok=1;for(let d=-1;d<=5;d++){const gx=Math.floor(x),gz=Math.floor(z-d),gy=groundY(gx,gz);if(waterAt(gx+.5,gy+1.3,gz+.5)||Math.abs(gy-groundY(Math.floor(x),Math.floor(z)))>1)ok=0}if(ok){bx=x;bz=z;break dry}}P.x=bx;P.z=bz;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1.02;P.yaw=0;P.stam=100;e.x=P.x;e.z=P.z-1.1;e.y=P.y;e.vx=e.vz=0;e.burn16=0;CB.grap={e,type:'hold',t:3};window.__g=e;return{name:e.v.name,x:e.x,z:e.z}})()`);
   await page.evaluate(() => window.__padPress(7, 150)); await page.waitForTimeout(250); await shot('4-thrown', 0); await page.waitForTimeout(1500);
   const th = await J(`({thrown:HURL16.ST.thrown,fromGrip:HURL16.ST.fromGrip,intoFire:HURL16.ST.intoFire,moved:+Math.hypot(__g.x-${far.x || 0},__g.z-${far.z || 0}).toFixed(2),grap:!!CB.grap,err:HURL16.ST.err})`);
   console.log('    throw', JSON.stringify(th));

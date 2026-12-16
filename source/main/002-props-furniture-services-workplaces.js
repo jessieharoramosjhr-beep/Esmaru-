@@ -390,7 +390,7 @@ function findPath(sx,sy,sz,isGoal,gx,gy,gz,maxN){
            network (roadT/roadG cells over grass), not 'path' blocks, so the search never saw them: a step on a path now costs
            about half a step through the grass, a little less on a better road, so people keep to the paths (fix, 16 Dec) */
         const ri=nx+nz*SX,rt=roadT[ri]&15,onRoad=rt?.5/((RT[rt]&&RT[rt].spd)||1):roadG[ri]?.55:0;
-        const cost=gc+(onRoad||((fb===BID.path||fb===BID.cpath)?.65:1))+(dy?.4:0);
+        const cost=gc+(onRoad||((fb===BID.path||fb===BID.cpath)?.65:(window.TREAD16?TREAD16.cost(ri):1)))+(dy?.4:0);
         if(!g.has(ni)||cost<g.get(ni)){g.set(ni,cost);par.set(ni,cur);open.push(cost+hf(nx,ny,nz),ni)}break}}}
   return null}
 const nearGoal=(cx,cz,cy,r)=>id=>{const[x,y,z]=idxXYZ(id);return Math.abs(x+.5-cx)<=r&&Math.abs(z+.5-cz)<=r&&Math.abs(y-cy)<=3};

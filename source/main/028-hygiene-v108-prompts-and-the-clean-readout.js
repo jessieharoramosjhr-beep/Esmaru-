@@ -884,7 +884,7 @@ HH.on('actionsFor:filter',function(a){try{
   if(packSite&&act110Near(packSite,5)&&(!qP||!qP.outcome)&&(!qP||qP.step!=='clue'||qP.investigated)){if(!qP||!qP.step||qP.step==='find'||qP.step==='inspect')push('quest.pack.find',()=>packFind110())}
   const clue=ACT110.sites['site.pack.clue'];if(qP&&qP.investigated&&!qP.outcome&&clue&&act110Near(clue,5))push('quest.pack.clue',()=>packClue110());
   const fence=ACT110.sites['site.boundary'],qB=ACT110.quests.boundary;if(qB&&qB.step==='inspect'&&fence&&act110Near(fence,4))push('quest.boundary.inspect',()=>boundInspect110());
-  for(const id of discIds110()){const p=ACT110.sites['disc.'+id];if(p&&act110Near(p,5))push('disc.'+id+'.find',()=>discInspect110(id))}
+  for(const id of discIds110()){const p=ACT110.sites['disc.'+id];if(p&&act110Near(p,5)){push('disc.'+id+'.find',()=>discInspect110(id));if(!a.name&&typeof mmPlaceName111==='function')a.name=mmPlaceName111('disc.'+id)}}
   /* replace the 4-second skip-stones act with the scored toss */
   for(let i=a.length-1;i>=0;i--){if(a[i]&&(a[i].n==='Skip stones'||a[i].id105==='act.stoneToss.use')){a[i]={n:talk110('act.stoneToss.use',{keys:actKeys110('toss')}),ic:a[i].ic||'',id105:'act.stoneToss.use',fn:()=>{const r=tossRival110();act110Say('', [talk110('act.stoneToss.use',{})],[{t:talk110('act.stoneToss.practice',{}),fn:()=>tossStart110('practice')}].concat(r?[{t:talk110('act.stoneToss.challenge',{name:act110Name(r)}),fn:()=>tossStart110('match')}]:[]))}}}}
   if((ACT110.journal||[]).length)push('act110.notes',()=>act110OpenNotes());
