@@ -377,9 +377,42 @@ function scBuild112() { const k = SEED + ':' + TC112.caves.length + ':' + TC112.
   for (const pt of SC112.parts) for (const b of [pt.rock, pt.prop, pt.sbuf]) if (b) gl.deleteBuffer(b); SC112.parts = []; SC112.job = null; SC112.hg.clear();
   TC112.caves.forEach((c, i) => { if (!c.closed && c.sea) SC112.parts.push({ c, i, vis: null, built: false }); }); }
 /* a cave's meshes, made the first time it comes near (a quarter of a second or so for the field and its surface) */
+/* The watch's two sleeping places. Built once with the cave scenery.
+   Narrow, uneven ends, a thread of ochre and a hollow rim catch side light.
+   See docs/SEA-CAVES.md. */
+function scWatch112(c,M) {
+  const side=c.gul?.s>0?-1:1, floor=c.g+1;
+  const rush=[.54,.39,.21],worn=[.43,.30,.16],ochre=[.49,.16,.075],rim=[.72,.43,.25],dark=[.13,.065,.038];
+  for(let i=0;i<2;i++){
+    const k=c.len-2-i*2;
+    const [x,z]=tcCell112(c.x,c.z,c.d,k,side);
+    if(!standOK(x,floor,z)||waterAt(x+.5,floor+.1,z+.5))continue;
+    const point=(u,v,h)=>{
+      const X=x+.5+c.dx*u+Math.abs(c.dz)*v,Z=z+.5+c.dz*u+Math.abs(c.dx)*v;
+      const y=scFloor112(X,Z,floor);
+      return [X,(y!==null&&Math.abs(y-floor)<.25?y:floor)+h,Z];
+    };
+    for(let j=0;j<22;j++){
+      const u=-.825+j*.075, v=side*.04*u+.014*Math.sin(j*7+i);
+      const band=j===2||j===19||j===4+i;
+      const a=v-.38+.018*Math.sin(j*3),b=v+.38+.021*Math.cos(j*2);
+      M.quad(point(u,a,.023),point(u,b,.023),point(u+.075,b,.024),point(u+.075,a,.024),band?ochre:j%3?rush:worn);
+    }
+    // A dark well below the lip reads as an opening even in deep shade.
+    const p=point(.64,-side*.25,.028);
+    const edge=(j,r,h)=>[p[0]+r*Math.cos(j*Math.PI/5),p[1]+h,p[2]+r*Math.sin(j*Math.PI/5)];
+    for(let j=0;j<10;j++){
+      M.quad(edge(j,.075,0),edge(j,.15,.11),edge(j+1,.15,.11),edge(j+1,.075,0),ochre);
+      M.quad(edge(j,.15,.11),edge(j,.126,.115),edge(j+1,.126,.115),edge(j+1,.15,.11),rim);
+      M.tri(edge(j,.126,.115),p,edge(j+1,.126,.115),dark);
+    }
+  }
+}
 function scPart112(pt) { const c = pt.c; pt.built = true; let sd = ((SEED | 0) ^ 0x5ea112 ^ (pt.i * 7919)) >>> 0; const R = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; };
   const t0 = performance.now(), rm = scRM112(), M = tcMB112(); try { scCave112(c, rm, M, R); } catch (e) { tcErr112('seacave', e); return; } if (!rm.V.length) return;
   const up = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); return b; };
+  pt.baseN=M.V.length/10;
+  if(c===TC112.caves.find(q=>q.sea&&!q.closed&&q.len>=6))scWatch112(c,M);
   const ra = new Float32Array(rm.V), pa = new Float32Array(M.V), n = ra.length / 12;
   /* the points the sun is traced from: one per distinct position (to 5 cm), with the mean of the normals there */
   const vi = new Uint32Array(n), map = new Map(), U = [];
@@ -573,7 +606,7 @@ function scDraw112(sk, amb, fn, ff, fc, vision) {
     gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform3fv(pr.u.uSkyCol, sk.sc); gl.uniform1f(pr.u.uSkyLevel, sk.lvl * ex); gl.uniform1f(pr.u.uAmb, amb * ex); gl.uniform1f(pr.u.uSunF, 1); gl.uniform1f(pr.u.uGlow, 0); fog(pr, fn, ff, fc);
     for (const pt of SC112.parts) { if (!pt.near || !pt.propN) continue; gl.bindBuffer(gl.ARRAY_BUFFER, pt.prop);
       gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 40, 0); gl.vertexAttribPointer(pr.a.aNor, 3, gl.FLOAT, false, 40, 12); gl.vertexAttribPointer(pr.a.aCol, 3, gl.FLOAT, false, 40, 24); gl.vertexAttribPointer(pr.a.aE, 1, gl.FLOAT, false, 40, 36);
-      gl.drawArrays(gl.TRIANGLES, 0, pt.propN); } }
+      gl.drawArrays(gl.TRIANGLES, 0, !vision && CAVE_WATCH.site()===pt.c && phOn() ? pt.propN : pt.baseN); } }
   gl.enable(gl.CULL_FACE);
   { const n = scShaftMesh112(); if (n) { const pr = scShaftProg112(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aA); gl.bindBuffer(gl.ARRAY_BUFFER, SC112.sbuf);
       gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 16, 0); gl.vertexAttribPointer(pr.a.aA, 1, gl.FLOAT, false, 16, 12); gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz);

@@ -245,3 +245,9 @@ drifting in them.
   turning. This is separate from a visit to the woodland Quiet Hearth.
   The place lapses if the person dies or the care stops. No credit passes to
   a different player character. Older saves can begin a new run of care.
+- [S] The Reference Art Brief, “Tools and things in a house”, specifies
+  rush mats and coil-built vessels with red ochre decoration.
+- [G] Two fraying mats and two empty bowls tucked into the watch shelf
+  suggest habitual use. These are fictional set dressing. Their vertices
+  follow the ladder and shore props in the same buffer. Draw that tail
+  only for the active watch, outside the time visions.
