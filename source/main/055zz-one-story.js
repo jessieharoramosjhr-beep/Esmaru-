@@ -134,7 +134,10 @@ const STORY1 = (() => {
       'Remember the silence', 'You keep shouting for Gil to lift with you. He already is. The voice you can no longer hear is the one under the wagon.'],
     ['The first order', 'At the gate a boy holds out his hand for the toll. You know that hand. At eight you stood outside a kitchen with yours out until the cook tipped the scraps into the mud. You show the boy the dead man’s seal.',
       'Remember what you said', '“Open it.” He opens the gate. You make him shut it and open it again.',
-      'Remember what Gil said', '“It was open, Mateo. Why make him do it twice?” You let Gil wait for an answer all the way to the coast.']
+      'Remember what Gil said', '“It was open, Mateo. Why make him do it twice?” You let Gil wait for an answer all the way to the coast.'],
+    ['Your usual place', 'The boy at the gate has your hands at thirteen. By then you slept wherever you could. For weeks a man at the inn kept a stool for you by the fire. One evening he asked you to steal a purse from a sleeping guest.',
+      'Remember the people who took you in', 'You never knew your parents. You remember a woman who warmed your shirt by the fire. A man who cut your hair with his sheep shears. In every house you slept with your shoes beside you.',
+      'Remember the next evening', 'You brought him the purse. He put it away without counting. “Where were you yesterday, lad? Your supper went cold.” Ten years later you can still hear it. Somebody had noticed you were gone.']
   ];
   let road={answers:[],day:null};
   function readyRoad(){
@@ -159,7 +162,7 @@ const STORY1 = (() => {
   },{id:'story1/ford',owner:'lead',order:250011});
   /* saved with the game */
   HH.on('extSave:filter', d => { try { d.story1 = { road:{answers:road.answers.slice(),day:road.day}, fork: api.fork, asked: api.asked, when: api.when || null }; } catch (_) {} return d; }, { id: 'story1/save', owner: 'lead', order: 99302 });
-  HH.on('extLoad:after', function (d) { const s = d && d.story1; road={answers:Array.isArray(s?.road?.answers)?s.road.answers.slice(0,3):[],day:s?.road?.day??null}; api.fork = s ? s.fork : null; api.when = s ? s.when : null; api.nudged = false; api.unloadedAt = 0;
+  HH.on('extLoad:after', function (d) { const s = d && d.story1; road={answers:Array.isArray(s?.road?.answers)?s.road.answers.slice(0,ford.length):[],day:s?.road?.day??null}; api.fork = s ? s.fork : null; api.when = s ? s.when : null; api.nudged = false; api.unloadedAt = 0;
     /* a save from before the merge has already chosen its route at the menu, and a game past the landing is not asked */
     let past = true; try { const st = HH.shore18?.state(); past = !st || !st.on || !!st.met; } catch (_) {}
     api.asked = s ? !!s.asked : (past || dark()); }, { id: 'story1/load', owner: 'lead', order: 99303 });

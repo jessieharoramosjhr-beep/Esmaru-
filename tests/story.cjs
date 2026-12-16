@@ -95,13 +95,13 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     ok(await choose('Remember the ford'),'open the memory from the canoe');
     await shot('8-ford');
     ok(await choose('Let it pass'),'dismiss without spending a memory');
-    for(const [i,re] of ['Put your ear','Remember the silence','Remember what Gil'].entries()){
+    for(const [i,re] of ['Put your ear','Remember the silence','Remember what Gil','Remember the next evening'].entries()){
       await G('HH.canoe18.details()');
       ok(await choose('Remember the ford')&&await choose(re)&&await choose('Back to the water'),'choose fragment '+(i+1));
       ok(await J('!STORY1.readyRoad()')===true,'cannot replay on same day');
       await G('dayCount++');
     }
-    ok(await J('!STORY1.readyRoad()&&extSave().story1.road.answers.join()==="0,1,1"')===true,'three distinct days saved');
+    ok(await J('!STORY1.readyRoad()&&extSave().story1.road.answers.join()==="0,1,1,1"')===true,'four distinct days saved');
   }
   if(process.env.WATCH)await require('./watch-play.cjs')({G,J,ok,shot,page,choose});
   /* the title: one Story */

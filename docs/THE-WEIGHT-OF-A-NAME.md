@@ -27,3 +27,9 @@
 [G] Proposed present-day echo. At dusk a neighbour asks to take a bucket through the settlement’s new fence. The latch sticks. Mateo knows the trick. The neighbour has already asked once in Keilan. The player can lift the latch, hand over the key, or insist on a request in Castilian. The last option buys a moment of public authority in front of the crew. A child waiting on the far side sets down the second bucket. Nobody delivers a verdict. Tomorrow the same household may choose the longer path, even when the gate stands open.
 
 [G] Preserve the neighbour’s own purpose, a right to refuse and alternatives to Mateo. Show what each choice costs the other person. A generous act can come from vanity. A cruel act can come from the desire to feel safe. Neither motive changes who had to wait.
+
+## A place kept for him
+
+[S] Author direction. Mateo never knew his parents. He remembers several temporary caretakers. By thirteen he was on his own. Adults groomed him into criminal work. His parents’ fate and the circumstances of each separation remain unknown. Gil only knew him as an adult.
+
+[G] The fourth water memory follows the gate so the player has already seen the adult exercise power before learning how he experienced dependence. A man at an inn saves him a seat, then turns regular meals into an unspoken debt. The boy misses being expected somewhere. Keep room for real affection in the temporary households. Avoid treating childhood exploitation as an inevitable path to adult cruelty.
