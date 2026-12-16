@@ -17,7 +17,7 @@ const PALE_FEEDING = (() => {
     if(!s.missing&&s.victim&&!s.victim.dead)s.victim.v.captive=s.priorCaptive||0;
     if(s.missing&&s.victim&&!s.victim.dead){s.victim.v.captive=0;s.victim.v.cur=null;s.missing.status='rescued';s.missing.returned=now71();PALE.captives=PALE.captives.filter(c=>c.source71!==s.missing.id);event71('rescued',{person:s.missing.id,witnesses:visibleWitnesses71(s.victim)});assignJobs();assignHomes();}
     return true;}
-  function begin(e,b,offered=false){if(active.has(e)||!eligible(e,b)||dist(e,b)>12||active.size>=3)return false;
+  function begin(e,b,offered=false){if(active.has(e)||!eligible(e,b)||Math.abs((b.y??e.y)-e.y)>1.1||dist(e,b)>12||active.size>=3)return false;
     const s={e,body:b,offered,phase:dist(e,b)>1.15?'approach':'feeding',t:0,total:0,duration:b.palePrepared1?10:15,clip:b.palePrepared1?'feastFront':'feastTear',hp:e.hp,chain:null,credit:false};
     active.set(e,s);reserved.set(b,s);if(offered)paleMarkEvidence('offering human remains',sourceId(b));return s;}
   function beginLiving(e,v,m){if(active.has(e)||active.size>=3||!paleOf72(e)||!v?.v||v.v.age<18||e.hp<=0)return false;
@@ -42,7 +42,7 @@ const PALE_FEEDING = (() => {
     event71('visibleFeeding',{person:id71(s.e),victim:s.portion?s.portionSource:s.victim?id71(s.victim):sourceId(s.body),offered:!!s.offered,witnesses:visibleWitnesses71(s.e)});return ev;
   }
   function safe(s){const e=s.e;if(e.dead||e.hp<=0||e.hp<s.hp||e.hitT>0||e.stunT>0||e.knT>0||e.raid||e.fuse>0||e.carry||e.carried63||e.hold63||e._dyT!==undefined)return false;
-    if(s.body&&!s.portion&&(!props.includes(s.body)||s.body.lift63||med71()?.consumed?.[sourceId(s.body)]))return false;
+    if(s.body&&!s.portion&&(Math.abs((s.body.y??e.y)-e.y)>1.1||!props.includes(s.body)||s.body.lift63||med71()?.consumed?.[sourceId(s.body)]))return false;
     if(s.portion&&(P.dead||e.hidden||dist(P,e)>5||Math.abs(P.y-e.y)>2||!(inv[s.foodId]>0)))return false;
     if(s.victim&&(s.victim.dead||s.victim.hp<=0||s.victim.v.captive!==1))return false;
     return s.total<45;
@@ -74,7 +74,7 @@ const PALE_FEEDING = (() => {
   }
   function control(e,d,dx,dz,dt,lit,day){const s=active.get(e);if(!s)return false;
     if(!safe(s)||lit&&d<8||e.prov>0&&d<3){stop(s,'threatened');return false;}const b=s.body||s.victim,tx=b.cx??b.x,tz=b.cz??b.z;
-    if(s.phase==='approach'){const y=target.y??(groundY(Math.floor(tx),Math.floor(tz))+1);if(waterAt(tx,y+.2,tz)||Math.abs(y-e.y)>1.1||!lawLOS(e.x,e.y+1,e.z,tx,y+.3,tz)){stop(s,'blocked');return false;}steer(e,tx,tz,Math.min(e.def.speed||1.8,1.25),dt);}
+    if(s.phase==='approach'){const y=b.y??(groundY(Math.floor(tx),Math.floor(tz))+1);if(waterAt(tx,y+.2,tz)||Math.abs(y-e.y)>1.1||!lawLOS(e.x,e.y+1,e.z,tx,y+.3,tz)){stop(s,'blocked');return false;}steer(e,tx,tz,Math.min(e.def.speed||1.8,1.25),dt);}
     else {
       e.dirx=e.dirz=e.wantSp=0;
       // Lift the eyes towards the giver as the last mouthful goes down.
