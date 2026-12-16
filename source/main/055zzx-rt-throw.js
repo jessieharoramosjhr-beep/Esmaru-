@@ -44,6 +44,7 @@
     else if (h.how === 'drag') { dropDrag72(); ST.fromDrag++; }
     else ST.fromGrip++;
     /* a fire close by: the throw into the fire */
+    try { if (typeof THROW16 !== 'undefined') ST.why = { can: THROW16.canGrab(e), land: !!THROW16.landFor(e), on: !!THROW16.T.on, burn: +(P.burn16 || 0).toFixed(1), water: !!P.inWater, riding: !!P.riding }; } catch (_) {}
     try { if (typeof THROW16 !== 'undefined' && THROW16.canGrab(e) && THROW16.landFor(e)) { if (h.how === 'grip') CB.grap = { e, type: 'hold', t: 1.5 }; if (THROW16.start(e)) { ST.intoFire++; ST.thrown++; return true; } } } catch (err) { ST.err = String(err && err.message); }
     if (!isCreative()) P.stam = Math.max(0, P.stam - 14);
     CB.grap = null; const k = h.how === 'carry' ? 1.15 : 1;
