@@ -995,11 +995,34 @@ function drawViewModel(vb,sk,amb,fogNear,fogFar,fogCol){if(bmOn||IN.on||!running
 /* arrows and the bow's aim zoom ride on the shared instanced pass */
 {drawAmbient=HH.host("drawAmbient",drawAmbient,"drawAmbient#8");
 HH.on("drawAmbient:before",function(L){for(const a of CB.arrows){const yaw=Math.atan2(-a.vx,-a.vz);ibAdd('cube',a.x,a.y,a.z,yaw,.025,.025,.6,.55,.42,.26,1,0,1,0)}},{id:"drawAmbient@v101:7281",owner:"claude2",order:-7281,stage:"drawAmbient#8",direct:1})}
-/* ---------- weapon wheel (Red Dead: hold L1, pick with the right stick, let go) ---------- */
+/* ---------- the body wheel (16 Dec, BODYPAD16 055zzz1): gear where it hangs on Álvaro, in place of the old hotbar ring.
+   Hold D-pad up, point the right stick at a place (up the back, right the right hip, down the hands, left the left hip),
+   LB / RB step through that place's gear, let go to take it in hand. Only gear: blocks, seeds, materials and food live
+   in the satchel and the Build Book. Equipping goes through hotbar / sel / cbSetSel, so keys 1-8 and saves are as before. */
+const BW16={places:[{k:'back',n:'Back',types:['axe','mace','club','staff','bow']},{k:'right',n:'Right hip',types:['dagger','sword']},{k:'hands',n:'Hands',types:[]},{k:'left',n:'Left hip',types:['torch','pick','lasso']}],sel:[0,0,0,0]};
+function bw16Items(p){const Q=BW16.places[p];if(Q.k==='hands')return[null,'hood'];const out=[];for(const id in inv){const it=ITEMS[id];if(!it||it.kind!=='tool'||!it.tool||!Q.types.includes(it.tool.type))continue;if(!(inv[id]>0))continue;out.push(id)}
+  out.sort((a,b)=>Q.types.indexOf(ITEMS[a].tool.type)-Q.types.indexOf(ITEMS[b].tool.type)||(ITEMS[b].tool.tier||0)-(ITEMS[a].tool.tier||0));return out}
+function bw16Label(id){if(id===null)return'Bare hands';if(id==='hood')return typeof LAW!=='undefined'&&LAW.mask?'Hood down':'Hood up';return ITEMS[id]?ITEMS[id].label:id}
+function bw16Render(){const w=$('#cbWheel');if(!w||!CB.wheel)return;const pos=[['50%','calc(50% - 150px)'],['calc(50% + 170px)','50%'],['50%','calc(50% + 150px)'],['calc(50% - 170px)','50%']];
+  w.innerHTML=`<svg class="bw16body" viewBox="0 0 60 120" aria-hidden="true"><circle cx="30" cy="12" r="9"/><path d="M30 22 L30 70 M30 30 L12 52 M30 30 L48 52 M30 70 L18 112 M30 70 L42 112"/></svg>`+BW16.places.map((Q,p)=>{const L=bw16Items(p),n=L.length,s=n?BW16.sel[p]%n:0;const id=n?L[s]:undefined;return`<div class="ws bw16 ${p===CB.wheel.pick?'on':''} ${n?'':'empty'}" style="left:${pos[p][0]};top:${pos[p][1]}"><small>${Q.n}</small>${id!==undefined&&id!==null&&id!=='hood'?`<img src="${iconURL(id)}">`:''}<b>${n?bw16Label(id):'Nothing'}</b>${n>1?`<small>${s+1} of ${n}</small>`:''}</div>`}).join('')+`<div class="wc">${typeof bn==='function'?bn(4).split('/')[0]:'LB'} ◂ ▸ ${typeof bn==='function'?(bn(4).split('/')[1]||bn(5)):'RB'}<small>let go to take it</small></div>`}
 function wheelShow(on){let w=$('#cbWheel');if(!on){if(w)w.classList.add('hidden');return}if(!w){w=document.createElement('div');w.id='cbWheel';document.body.appendChild(w)}
-  w.innerHTML=hotbar.map((id,i)=>{const a=-Math.PI/2+i*Math.PI/4;const it=id&&ITEMS[id];const n=it?(isCreative()?'':(inv[id]||0)):'';return`<div class="ws${i===sel?' on':''}" data-i="${i}" style="left:calc(50% + ${Math.round(Math.cos(a)*112)}px);top:calc(50% + ${Math.round(Math.sin(a)*112)}px)">${it?`<img src="${iconURL(id)}"><b>${it.label}</b><small>${n}</small>`:'<b>Fists</b>'}</div>`}).join('')+`<div class="wc">${CB.holster?'Holstered':'Weapons'}<small>right stick, let go</small></div>`;w.classList.remove('hidden');CB.wheel={pick:sel}}
-function wheelAimRD(x,y){if(!CB.wheel||Math.hypot(x,y)<.5)return;let a=Math.atan2(y,x)+Math.PI/2;if(a<0)a+=Math.PI*2;const i=Math.round(a/(Math.PI/4))%8;if(i!==CB.wheel.pick){CB.wheel.pick=i;document.querySelectorAll('#cbWheel .ws').forEach((el,k)=>el.classList.toggle('on',k===i));rumble(0,.12,25)}}
-function wheelDone(){if(!CB.wheel)return;const i=CB.wheel.pick;CB.wheel=null;wheelShow(false);cbSetSel(i);sfx.ui&&sfx.ui()}
+  const h=held(),t=h&&h.kind==='tool'&&h.tool?h.tool.type:null;let pick=2;BW16.places.forEach((Q,p)=>{if(t&&Q.types.includes(t)){pick=p;const L=bw16Items(p),k=L.indexOf(h.id);if(k>=0)BW16.sel[p]=k}});
+  CB.wheel={pick};w.classList.add('bw16w');bw16Render();w.classList.remove('hidden');try{SFX.rustle(undefined,undefined,undefined,.04)}catch(_){}}
+function wheelAimRD(x,y){if(!CB.wheel||Math.hypot(x,y)<.5)return;const p=Math.abs(x)>Math.abs(y)?(x>0?1:3):(y<0?0:2);if(p!==CB.wheel.pick){CB.wheel.pick=p;bw16Render();rumble(0,.12,25)}}
+function wheelCycle(d){if(!CB.wheel)return;const p=CB.wheel.pick,n=bw16Items(p).length;if(n<2)return;BW16.sel[p]=((BW16.sel[p]+d)%n+n)%n;bw16Render();sfx.ui&&sfx.ui()}
+function bw16Equip(id){if(id===null){const e=hotbar.indexOf(null);if(e>=0)cbSetSel(e);else{CB.holster=true;refreshHotbar()}return}let i=hotbar.indexOf(id);if(i<0){i=hotbar.indexOf(null);if(i<0)i=sel;hotbar[i]=id}cbSetSel(i)}
+function wheelDone(){if(!CB.wheel)return;const p=CB.wheel.pick;CB.wheel=null;wheelShow(false);const L=bw16Items(p);if(!L.length)return;const id=L[BW16.sel[p]%L.length];
+  if(id==='hood'){if(typeof lawHood==='function')lawHood(!LAW.mask)}else bw16Equip(id);sfx.ui&&sfx.ui()}
+{const st=document.createElement('style');st.textContent=`#cbWheel.bw16w{background:radial-gradient(circle at 50% 50%,#1a120acc 0,#1a120a66 38%,#0000 62%)}
+#cbWheel.bw16w .bw16body{position:fixed;left:50%;top:50%;width:90px;height:180px;transform:translate(-50%,-50%);fill:none;stroke:#e9dcc0;stroke-width:3.2;stroke-linecap:round;opacity:.75}
+#cbWheel.bw16w .bw16body circle{fill:none}
+#cbWheel.bw16w .ws.bw16{position:fixed;transform:translate(-50%,-50%);min-width:7.5rem;padding:.45rem .8rem;border-radius:14px;border:2px solid #5a3d1f;background:#fbf4e2ee;color:#2c1f0e;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 .9rem/1.15 Georgia,serif}
+#cbWheel.bw16w .ws.bw16 small{font:600 .7rem/1 system-ui,sans-serif;opacity:.7}
+#cbWheel.bw16w .ws.bw16 img{width:30px;height:30px;image-rendering:pixelated}
+#cbWheel.bw16w .ws.bw16.on{border-color:#f3c95c;box-shadow:0 0 0 3px #f3c95c,0 0 18px #f3c95caa}
+#cbWheel.bw16w .ws.bw16.empty{opacity:.5}
+#cbWheel.bw16w .wc{position:fixed;left:50%;top:calc(50% + 215px);transform:translateX(-50%);color:#f4ecdc;font:700 .85rem/1.2 system-ui,sans-serif;text-shadow:0 1px 3px #000;text-align:center}
+#cbWheel.bw16w .wc small{display:block;opacity:.8;font-weight:500}`;document.head.appendChild(st)}
 /* ---------- Eagle Eye (L3 and R3 together) ---------- */
 function eagleEye(){CB.eagle=8;document.body.classList.add('eagle');toast('eagle','Eagle Eye: people, animals and danger stand out.',2200);
   for(const e of ents){if(e.dead||e.hidden)continue;if(Math.hypot(e.x-P.x,e.z-P.z)>40)continue;const ic=e.type==='villager'?(e.v.report?'':''):cbHostile(e)||e.type==='husk'||e.type==='wanderer'?'':e.type==='deer'||e.type==='rabbit'?'':null;if(ic&&e.v)emote(e,ic,8);else if(ic){e.mark=ic;e.markT=8}}}
@@ -1083,7 +1106,8 @@ function padWalkRD(B,pr,rl,lx,ly,rx,ry,dt){
   if(pr(10)){if(CB.crouch)crouch111(false);RDP.spr=!RDP.spr}if(!moving)RDP.spr=false;
   P.sprint=!!(RDP.spr&&moving&&!CB.crouch);if(CB.crouch&&PAD.ownMove){inp.mx*=.5;inp.mz*=.5}
   /* LB: jump or vault. In a fight LB is a quick step in the stick's direction (straight back if it is centred): the B dodge is retired. */
-  if(pr(4)){if(fight&&!CB.grap){const[fx,fz]=cbFwd(),d=moving?Math.hypot(lx,ly):1;cbDodge(moving?fx*(-ly/d)-fz*(lx/d):-fx,moving?fz*(-ly/d)+fx*(lx/d):-fz)}else{pressJump();PAD.jumpHeld=true;PAD.jumpB=4}}
+  if(CB.wheel&&(pr(4)||pr(5))){wheelCycle(pr(5)?1:-1)}
+  else if(pr(4)){if(fight&&!CB.grap){const[fx,fz]=cbFwd(),d=moving?Math.hypot(lx,ly):1;cbDodge(moving?fx*(-ly/d)-fz*(lx/d):-fx,moving?fz*(-ly/d)+fx*(lx/d):-fz)}else{pressJump();PAD.jumpHeld=true;PAD.jumpB=4}}
   if(rl(4)&&PAD.jumpHeld){inp.jump=false;PAD.jumpHeld=false}
   /* RT held: block, a frontal guard in or out of a fight; raised just as a blow lands it is a perfect block. A drawn bow looses on RT instead. */
   CB.mod=!!B[5];

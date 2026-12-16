@@ -113,7 +113,7 @@ const BODYPAD16 = (() => {
     L[16] = raw[0];
     /* LB / RB: shoulders. One steps to its side, both together step back */
     if (pr(4) || pr(5)) { T.sh = t; }
-    if (T.sh && t - T.sh > .06) { const l = raw[4] || rl(4), r = raw[5] || rl(5); if (!carrying() && !CB.grap) side(l && r ? 0 : r ? 1 : -1); T.sh = 0; }
+    if (T.sh && t - T.sh > .06) { const l = raw[4] || rl(4), r = raw[5] || rl(5); if (CB.wheel) { if (typeof wheelCycle === 'function') wheelCycle(r ? 1 : -1); } else if (!carrying() && !CB.grap) side(l && r ? 0 : r ? 1 : -1); T.sh = 0; }
     /* X: foot. Tap kicks on release; held in a fight it is the strong kick */
     if (raw[15] && pr(2)) { T.drX = true; }                                   /* D-pad right + X: speak kindly, no kick */
     else if (pr(2)) { T.x = t; T.xFired = false; }

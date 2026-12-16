@@ -292,7 +292,7 @@ CRIME.brandish={h:-1,b:5,t:'brandishing a weapon'};CRIME.lawassault={h:-8,b:35,t
 const LSEV={brandish:0,brawl:1,theft:1,pickpocket:1,fencing:1,assault:1,robbery:2,resist:2,lawassault:3,murder:3,lawmurder:4};
 MOBS.reeve={w:.3,h:1.8,hp:34,speed:2.6,label:"Reeve's man"};MODELS.reeve=MODELS.villager;
 const LAW={st:'none',crime:null,zone:null,meter:0,seenT:0,last:null,hostile:false,doa:false,hunt:false,mask:false,idKey:null,offs:[],lock:0,recogCd:0,hands:0,handsT:0,cuff:null,ctx:null,eat:{},vm:null,
-  unpaid:null,huntDay:-1,investT:0,brandT:0,bolts:[],scanT:0,ctxT:0,hudT:0,reT:0,resisted:false,skip:0,killedCop:null,wheelItems:false};
+  unpaid:null,huntDay:-1,investT:0,brandT:0,bolts:[],scanT:0,ctxT:0,hudT:0,reT:0,resisted:false,skip:0,killedCop:null};
 const lawOn=()=>!isCreative()&&S.law!=='off';
 const lawArmed=()=>lawOn()&&!isCalm()&&S.law!=='gentle';
 const LAWL={
@@ -569,14 +569,9 @@ function lawPress(i){const C=LAW.ctx;if(!C)return false;for(const a of C.acts){i
   for(const k in LAW.eat)if(LAW.eat[k]&&!B[k])LAW.eat[k]=0;const C=LAW.ctx;
   if(C&&!CB.wheel)for(const a of C.acts){if(a.pass||a.b===2&&cbWeapon())continue;if(pr(a.b)&&(!C.l2||B[6]||CB.lock===C.e)){LAW.eat[a.b]=1;a.fn()}}
   if(CB.aim&&pr(12)&&lawWarningShot())LAW.eat[12]=1;
-  if(CB.wheel&&pr(5)){LAW.eat[5]=1;LAW.wheelItems=!LAW.wheelItems;lawWheel()}
-  if(LAW.wheelItems&&CB.wheel&&rl(12)){LAW.eat[12]=1;const pick=CB.wheel.pick;CB.wheel=null;wheelShow(false);LAW.wheelItems=false;if(pick===0)lawHood(!LAW.mask);return}
-  if(!CB.wheel)LAW.wheelItems=false;
   let any=false;for(const k in LAW.eat)if(LAW.eat[k])any=true;if(!any)return _pw(B,pr,rl,lx,ly,rx,ry,dt);
   const B2=Array.from(B);for(const k in LAW.eat)if(LAW.eat[k])B2[k]=false;return _pw(B2,i=>LAW.eat[i]?false:pr(i),i=>LAW.eat[i]?false:rl(i),lx,ly,rx,ry,dt)}}
-/* the items wheel (L1 held, then R1, like Red Dead's): pull your hood up to hide your face */
-function lawWheel(){const w=$('#cbWheel');if(!w||!CB.wheel)return;if(!LAW.wheelItems){wheelShow(true);return}
-  w.innerHTML=`<div class="ws on" data-i="0" style="left:50%;top:calc(50% - 112px)"><b>${LAW.mask?'Hood down':'Hood up'}</b><small>hide your face</small></div><div class="wc">Items<small>${bn(5)} weapons · let go of ${bn(12)}</small></div>`;CB.wheel.pick=0}
+/* the hood: pulled up or down from the body wheel's hands (007 BW16) */
 function lawHood(on){LAW.mask=!!on;document.body.classList.toggle('hooded',LAW.mask);toast('hood',LAW.mask?'Hood up. Townsfolk who see a crime will not know your face (the watch still might).':'Hood down.',2600);SFX.rustle(undefined,undefined,undefined,.05)}
 addEventListener('keydown',ev=>{if(inMenu||ev.repeat||!running)return;const C=LAW.ctx;let done=false;
   if(ev.code==='KeyJ'){lawHood(!LAW.mask);done=true}else if(C){for(const a of C.acts){if(a.pass)continue;if(a.key===(ev.code==='KeyG'?'G':ev.code==='KeyF'||ev.code==='KeyH'?'F':'')){a.fn();done=true;break}}}
