@@ -3,7 +3,7 @@
 
    What: the one new item of the body-controls change (docs/plans/BODY-CONTROLS.md). A bundle of resinous Canary-pine
    heartwood bound with plant fibre, made in the satchel from sticks and fibre. It is lit at any fire (or from a burning
-   brand), burns for a while, burns faster in rain, goes out in water, and is snuffed when it leaves the hand.
+   brand), burns for a while, burns faster in rain, goes out when the water reaches the hand that holds it, and is snuffed when it leaves the hand.
 
    How it plugs in (one system, no parallel fire):
    - The lit torch IS FIRE16's burning brand with a longer life: while it is held and lit, P.brand16 carries its burn
@@ -46,7 +46,7 @@ const TORCH16 = (() => {
     try { if (!running) return r;
       if (lit) {
         if (!holding()) snuff('stow');
-        else if (P.inWater) snuff('water');
+        else if (P.inWater && waterAt(P.x, P.y + (ST.raised ? 2.1 : 1.25), P.z)) snuff('water'); /* wading keeps it dry; water at the hand puts it out */
         else if (!(P.brand16 > 0)) burnedOut();
         else P.torch16 = P.brand16;
       }

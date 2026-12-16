@@ -22,6 +22,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     await page.evaluate(i => window.__padDown(i, true), i); await Promise.all([page.waitForTimeout(ms), frames(4)]); await page.evaluate(i => window.__padDown(i, false), i); await frames(1); };
   const down = (i, v) => page.evaluate(([i, v]) => window.__padDown(i, v), [i, v]);
   const wait = ms => page.waitForTimeout(ms);
+  const until = async (expr, ms = 30000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await J(expr) === true) return true; await wait(500); } return false; };
   for (let i = 0; i < 25; i++) { if (await free() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await wait(3000); }
   await clear();
   ok(await J(`BODYPAD16.layout()`) === 'esmaru', 'the Esmaru layout is on');
@@ -82,10 +83,14 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(s2.lit === false && s2.fuel > 0 && await J(`P.brand16`) === 0, 'putting it away snuffs it and keeps the pine ' + JSON.stringify(s2));
   await G(`(()=>{bw16Equip('torch16');return 1})()`); await wait(300); await G(`(TORCH16.light('fire'),1)`); await wait(300);
   ok(await J(`TORCH16.isLit()`) === true, 'it lights again');
-  await G(`(P.inWater=true,1)`); await wait(400); ok(await J(`TORCH16.isLit()`) === false, 'water puts it out'); await G(`(P.inWater=false,1)`);
+  /* water up to the hand puts it out; wading does not. The game works out P.inWater every step, so the test holds both
+     the flag and the water level (waterAt) for a moment, then gives them back */
+  await G(`(window.__wa=waterAt,waterAt=function(){return true},Object.defineProperty(P,'inWater',{configurable:true,get:()=>true,set:()=>{}}),1)`);
+  const doused = await until(`!TORCH16.isLit()`); await G(`(waterAt=window.__wa,delete P.inWater,P.inWater=false,1)`);
+  ok(doused, "water at the hand puts it out");
   /* burned out: the torch is spent */
-  await G(`(TORCH16.light('fire'),P.brand16=.2,1)`); const n0 = await J(`inv.torch16|0`); await wait(800);
-  ok(await J(`inv.torch16|0`) === n0 - 1 && await J(`TORCH16.isLit()`) === false, 'burned down, the torch is spent');
+  await G(`(TORCH16.light('fire'),P.brand16=.2,1)`); const n0 = await J(`inv.torch16|0`);
+  ok(await until(`(inv.torch16|0)===${n0 - 1}&&!TORCH16.isLit()`), 'burned down, the torch is spent');
   ok(errors.length === 0, 'no page errors ' + JSON.stringify(errors.slice(0, 3)));
   console.log(fails ? 'TORCH FAILED ' + fails : 'TORCH ALL PASS');
   clearTimeout(TO); await browser.close(); server.close(); process.exit(fails ? 1 : 0);
