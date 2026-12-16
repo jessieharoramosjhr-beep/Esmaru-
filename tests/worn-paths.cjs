@@ -64,6 +64,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const look = async (x, z, y, yaw, pitch) => { await G(`(() => { try { setCamera63('first'); } catch (_) {} P.x = ${x}; P.z = ${z}; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + ${y}; P.vx = P.vy = P.vz = 0; P.yaw = ${yaw}; P.pitch = ${pitch}; tod = .42; WX.r = 0; return 1; })()`); };
   const sky = async (y, pitch) => { await G(`(() => { try { setCamera63('third'); } catch (_) {} paused = true; P.x = ${X} - 2; P.z = ${Z} + 9; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + ${y}; P.vx = P.vy = P.vz = 0; P.yaw = Math.PI; P.pitch = ${pitch}; return 1; })()`); };
   await look(X - 13, Z + .5, .05, -Math.PI / 2, -.18); await shot('1-lane-eye');
+  if (process.env.WP_DBG) { /* lighting trace for stripes along the lane: 3 flat ground colour, 4 baked sun (vL.x), 5 baked shade x AO (vL.z) */
+    for (const m of [3, 4, 5]) { await G(`WORN16.dbg = ${m}`); await look(X - 13, Z + .5, .05, -Math.PI / 2, -.18); await shot('dbg-' + m); }
+    await G('WORN16.dbg = 0'); }
   await look(X + .5, Z - 11, .05, Math.PI, -.22); await shot('2-footpath-to-crossing');
   await sky(9, -1.0); await shot('3-crossings-above');
   await sky(16, -1.35); await shot('4-network-top');
