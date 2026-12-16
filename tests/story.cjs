@@ -18,6 +18,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   let s = await J(`{story:typeof STORY1,slot:(metaAll()[curSlot]||{}).name,route:city112().route().current,shore:HH.shore18.state().on,unloaded:HH.shore18.state().unloaded,boat:!!HH.canoe18.state().boat}`);
   ok(s.story === 'object' && /The Story/.test(s.slot) && s.route === 'firstLight', 'The Story started as a guest ' + JSON.stringify(s));
   ok(s.shore && !s.unloaded && s.boat, 'landed at the canoe with the cargo aboard');
+  ok(await J('!piece03Data().flags.scarceNoted && !goalDone.hamlet')===true, 'no false scarcity or work milestone while bread is aboard');
   ok(await J('!GOALS.find(g=>g.id==="village").done() && LINKS85.crowdSaidDay!==dayCount')===true, 'village food and crowding notices wait through the landing');
   if (process.env.SISTERS !== 'held') {
     ok(await J('(()=>{st115OwnNameTick();const sisters=Object.values(society72().enslaved).filter(r=>r.two1125);return sisters.length===2&&sisters.every(r=>r.status==="freed"&&!r.ownSaid115)})()')===true, 'the freed sisters do not trigger captive name notices');
@@ -64,7 +65,13 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     if (i === 12 && !asked) { console.log('   walking over to the crew'); await G(`(()=>{const e=campaignPerson70('Fray Tomás')||campaignPerson70('Gil');P.x=e.x+1.5;P.z=e.z;P.y=e.y;P.yaw=Math.atan2(-(e.x-P.x),-(e.z-P.z));return 1})()`); }
   }
   ok(asked, 'a shipmate asks what we came for');
-  await page.waitForTimeout(1500); await shot('2-what-we-came-for');
+  await page.waitForTimeout(3200); await shot('2-what-we-came-for');
+  const face=await J(`(()=>{
+    const e=CINE69.scene.actor,y=e.y+bodyDims(dnaOf(e),e.v.age).H*HSC*.93;
+    const clip=i=>mVP[i]*e.x+mVP[i+4]*y+mVP[i+8]*e.z+mVP[i+12];
+    return {who:e.v.name,shot:DIR78.prev?.kind,x:.5+.5*clip(0)/clip(3),y:.5-.5*clip(1)/clip(3),depth:clip(3)};
+  })()`);
+  ok(face?.depth>0&&face.x>.08&&face.x<.92&&face.y>.075&&face.y<.60, 'speaker above the choices '+JSON.stringify(face));
   const pick = { dark: '^We take what the charter', light: '^We ask the households', open: '^Not yet' }[CHOICE];
   /* the answers sit on the dialogue wheel, each with its controller button: read the badge and press that button */
   const badge = await page.evaluate(id => { const b = document.querySelector('#scene69 [data-choice69="' + id + '"]'); if (!b) return null; const k = b.querySelector('kbd,.k78,.key78,.btn78,i,b'); const t = ((k && k.textContent) || b.innerText || '').replace(/\s+/g, ' ').trim(); const m = t.match(/^(A|B|X|Y|LB|RB|LT|RT)\b/) || t.match(/\b(A|B|X|Y|LB|RB)\b/); return m ? m[1] : null; }, CHOICE).catch(() => null);
