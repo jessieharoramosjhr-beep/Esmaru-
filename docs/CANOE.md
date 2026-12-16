@@ -32,7 +32,8 @@ hull) could not be saved at all. Now bailing and patching are separate, as they 
   - Moving the stick stops bailing, so you either paddle or bail.
 - **[G] Patch the hull:** 1 rope (picked apart for tow) and 1 log (its heartwood boiled for pitch). Offered only when the
   hull is hurt.
-  - On the bank it makes the hull sound (9 s).
+  - On the bank it makes the hull sound (9 s). The canoe is hauled up and tipped out first, to reach the seams, so it
+    comes back dry. [G: a dugout is worked on out of the water; caulking wet seams does not take]
   - Afloat it is a stopgap (6 s): the hull goes to 45%, which stops the leak, and the game tells you to patch properly
     on the bank.
 - **Gaps:**

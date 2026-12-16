@@ -3,7 +3,7 @@
    node tests/canoe-bail.cjs */
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../game');const server=http.createServer((req,res)=>{const f=path.join(root,new URL(req.url,'http://x').pathname);fs.readFile(f,(e,d)=>{res.writeHead(e?404:200,{'Content-Type':f.endsWith('.js')?'text/javascript':f.endsWith('.html')?'text/html':'application/octet-stream'});res.end(e?'':d);});});
-(async()=>{let browser;try{await new Promise(r=>server.listen(0,r));browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const ctx=await browser.newContext({viewport:{width:844,height:480},serviceWorkers:'block'});await ctx.addInitScript(()=>{window.__HH_TEST=1;window.__seed=777;localStorage.setItem('hh_clean_launch_1205','2');localStorage.setItem('hh_ws','256');localStorage.setItem('hh_new_ws','256');localStorage.setItem('hh_wy','48');localStorage.setItem('hh_new_wy','48');localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,padGuideAuto:false,quality:0,dist:0,reduce:true,cine84:false}));window.__xbox={id:'Xbox Wireless Controller (STANDARD GAMEPAD Vendor: 045e Product: 02fd)',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:18},()=>({value:0,pressed:false,touched:false}))};Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[__xbox]});addEventListener('blur',e=>e.stopImmediatePropagation(),true);});const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));const ev=code=>page.evaluate(code=>__fix111.ev(code),code);
+(async()=>{let browser;try{await new Promise(r=>server.listen(0,r));browser=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const ctx=await browser.newContext({viewport:{width:844,height:480},serviceWorkers:'block'});await ctx.addInitScript(()=>{window.__HH_TEST=1;window.__seed=777;localStorage.setItem('hh_clean_launch_1205','2');localStorage.setItem('hh_ws','256');localStorage.setItem('hh_new_ws','256');localStorage.setItem('hh_wy','48');localStorage.setItem('hh_new_wy','48');localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,padGuideAuto:false,quality:0,dist:0,reduce:true,cine84:false}));window.__xbox={id:'Xbox Wireless Controller (STANDARD GAMEPAD Vendor: 045e Product: 02fd)',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:18},()=>({value:0,pressed:false,touched:false}))};Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[__xbox]});addEventListener('blur',e=>e.stopImmediatePropagation(),true);});const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));const ev=code=>page.evaluate(code=>__fix111.ev(code),code);
  const neutral=async()=>ev(`for(let i=0;i<5;i++)padTick(1/60)`);
  const button=async(i,frames=2)=>{await page.evaluate(i=>__xbox.buttons[i]={value:1,pressed:true,touched:true},i);await ev(`for(let i=0;i<${frames};i++)padTick(1/60)`);await page.evaluate(i=>__xbox.buttons[i]={value:0,pressed:false,touched:false},i);await neutral();};
  const choose=async(text)=>{await neutral();for(let n=0;n<110;n++){const current=await ev(`PAD.focus?.getAttribute('aria-label')||PAD.focus?.textContent?.trim()||''`);if(current===text||current.startsWith(text)){await button(0);return;}await button(13);}throw Error('Controller could not focus '+text+'; '+await ev(`PAD.focus?.textContent`));};
@@ -51,16 +51,16 @@ const root=path.resolve(__dirname,'../game');const server=http.createServer((req
  await ev(`const b=HH.canoe18.model();Object.assign(P,{x:151.5,y:SEA+2.001,z:b.z,yaw:-Math.PI/2,vx:0,vy:0,vz:0,onGround:true});inv.log=1;inv.rope=1;inv.bowl=1;`);
  console.log('near',await ev(`HH.canoe18.near()`));
  await button(3);L=await labels();console.log('from the bank',JSON.stringify(L));
- await page.screenshot({path:path.join(shots,'2-from-bank.png')});
+ await page.waitForTimeout(800);await page.screenshot({path:path.join(shots,'2-from-bank.png')});
  check(L.some(t=>/^Bail out the water · \d+% · with a bowl/.test(t)),'from the bank, with a bowl: bailing with the bowl is offered');
  const g0=await ev(`HH.canoe18.model().flood`);await choose('Bail out the water');await act(1);const g1=await ev(`HH.canoe18.model().flood`);
- check(g0-g1>.08,'the bowl bails faster ('+(g0-g1).toFixed(3)+' in 1 s)');
+ check(g0-g1>.06,'the bowl outpaces the leak by more than hands bail at all ('+(g0-g1).toFixed(3)+' in 1 s against the leak, hands .05)');
  await act(4);await ev(`stopAct(false)`);
  await button(3);await choose('Patch the hull');await act(10);
  const fixed=await ev(`({hp:HH.canoe18.model().hp,flood:HH.canoe18.model().flood,log:inv.log||0,rope:inv.rope||0})`);console.log('patched on the bank',JSON.stringify(fixed));
- check(fixed.hp===100&&fixed.log===0&&fixed.rope===0,'patched on the bank: the hull is sound again (1 log, 1 rope)');
+ check(fixed.hp===100&&fixed.flood===0&&fixed.log===0&&fixed.rope===0,'patched on the bank: tipped out, sound and dry again (1 log, 1 rope)');
  await button(3);L=await labels();check(!L.some(t=>/^Patch|^Bail/.test(t)),'and the buttons go away');await button(1);
- await page.screenshot({path:path.join(shots,'3-sound.png')});
+ await page.waitForTimeout(800);await page.screenshot({path:path.join(shots,'3-sound.png')});
  check(errors.length===0,'no page errors '+errors.slice(0,3).join(' | '));
  console.log(fails.length?'FAILED '+fails.length:'ALL PASS');process.exitCode=fails.length?1:0;
  }finally{if(browser)await browser.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -38,6 +38,9 @@
   if (HH.manualSave) { const old = HH.manualSave; HH.manualSave = function () { const slot = curSlot; return Promise.resolve(old.apply(this, arguments)).then(r => { if (r && r.ok) keep(r.slot || slot); return r; }); }; }
   { const old = saveGame; saveGame = function (msg) { if (!msg) return old.apply(this, arguments); const slot = curSlot, r = old.apply(this, arguments);
       Promise.resolve(r).then(v => { if (v && v.ok) keep(v.slot || slot); }, () => {}); return r; }; }
+  /* Save and go to title writes the world's one autosave since the merge of 16 Dec (055zp quit, 001 pause menu): the
+     player chose to save, so it is their save too */
+  if (HH.quitSave) { const old = HH.quitSave; HH.quitSave = function () { const slot = curSlot, live = running && !demo94IsSandbox(); return Promise.resolve(old.apply(this, arguments)).then(r => { if (r && r.ok && live) keep(r.slot || slot); return r; }); }; }
   if (typeof sleepSave65 === 'function') { const old = sleepSave65; sleepSave65 = function () { const r = old.apply(this, arguments); try { if (r && r.ordinary) keep(curSlot); } catch (_) {} return r; }; }
   /* a new world in this slot, or a deleted world, has no save of yours */
   { const old = startGame; startGame = function (newMode, cont) { try { if (newMode && !cont) forget(curSlot); } catch (_) {} return old.apply(this, arguments); }; }
