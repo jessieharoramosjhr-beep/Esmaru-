@@ -1,0 +1,187 @@
+/* SUPPLIED_BODY: Jessie's sculpted woman and man as the body of every adult woman and man.
+   What: two supplied Meshy sculpts (source/characters/woman-base, man-base) were fitted offline by
+   tools/meshy-body/fit_body.py to the game's MakeHuman body (011, v59). The fit is a MakeHuman target,
+   `supplied/woman1` and `supplied/man1`, with joint deltas, so every adult woman and man takes the sculpt's proportions at
+   native cost, even far away. Each sculpt's detailed skin (24k or 12k triangles) is bound to the fitted surface: per vertex,
+   a triangle, barycentric coordinates and an offset in the local frame. At build time it is placed on the *deformed*
+   MakeHuman surface as drawn, so fat, muscle, chest, hips, buttocks, age, the neck weld and the rig all move it.
+   Why: one body system, not a parallel one. Clothes still lift off the MakeHuman surface (mbGarments), so they fit every
+   shape; the native face and head stay above a cut on the neck; 055v still builds the hands; rig97Skin still re-skins to
+   the 56 bones.
+   Detail: the detailed skin draws where the native skin would (the same garment coverage and hem sliver). Under a garment
+   band its outward relief is clamped inside the cloth's lift, so nipples, the navel and ribs never print through. The
+   sculpted underwear is undyed linen (a breast band and braies, the Lengberg Castle finds, 1440-1485: docs/BODY-SHAPE.md).
+   Who: adult women (frame < .5) and adult men, unless dn.body1==='island' (the old body). Don Alvaro keeps his own mesh.
+   Level of detail: the sculpt's LOD 0 at the native LOD 0; its LOD 1 at the native LOD 1 for the player and the character
+   lab; otherwise the fitted native body.
+   Cost: built once per DNA, outfit and resolution (HU.cache); nothing per frame. */
+const SUPPLIED_BODY = (() => {
+  const api = { ready: false, error: null, built: 0, native: 0, last: null, keys: { f: 'woman1', m: 'man1' } };
+  const ROOT = { f: 'characters/woman-base/', m: 'characters/man-base/' };
+  const DATA = { f: null, m: null };
+  const b64 = s => { const r = atob(s); const u = new Uint8Array(r.length); for (let i = 0; i < r.length; i++) u[i] = r.charCodeAt(i); return u.buffer; };
+  function parse(meta, buf) {
+    const lods = meta.lods.map(L => {
+      const nv = L.nv, nt = L.nt; let o = L.offset; const take = (T, n, sz) => { const a = new T(buf.slice(o, o + n * sz)); o += n * sz; return a; };
+      const tri = take(Uint16Array, nv, 2), uv = take(Uint16Array, nv * 2, 2), off = take(Int16Array, nv * 3, 2), bb = take(Uint8Array, nv * 2, 1),
+        w = take(Uint8Array, nv, 1), fl = take(Uint8Array, nv, 1); if (nv % 2) o += 1; const F = take(Uint16Array, nt * 3, 2);
+      smoothLinen(fl, F, nv, nt); return { nv, nt, tri, uv, off, bb, w, fl, F };
+    });
+    return { meta, lods };
+  }
+  function register(sex) {
+    const D = DATA[sex]; if (!D || !mhbInit()) return false; const name = 'supplied/' + D.meta.key;
+    if (!MB.T[name]) { const t = D.meta.target; MB.T[name] = { i: new Uint16Array(b64(t.i)), o: new Int16Array(b64(t.o)), s: t.s }; MHB.JT[name] = D.meta.JT; }
+    return true;
+  }
+  function flush() {
+    try { MBC.clear(); MBD.clear(); } catch (_) {}
+    try { HU.cache && HU.cache.forEach(m => { try { gl.deleteBuffer(m.buf); } catch (_) {} }); HU.cache && HU.cache.clear(); } catch (_) {}
+  }
+  api.loading = (async () => {
+    try {
+      for (const sex of ['f', 'm']) {
+        const meta = await (await fetch(ROOT[sex] + 'model.json')).json();
+        const buf = await (await fetch(ROOT[sex] + 'skin.bin')).arrayBuffer();
+        DATA[sex] = parse(meta, buf);
+      }
+      register('f'); register('m'); api.ready = true; flush();
+    } catch (e) { api.error = String(e && e.message || e); console.warn('supplied bodies', e); }
+  })();
+
+  /* the linen edge, once at load: a vertex takes the majority of its neighbours (twice), so no skin specks sit inside the band
+     and the hem is a clean line rather than a ragged one */
+  function smoothLinen(fl, F, nv, nt) {
+    const c = new Uint16Array(nv), t = new Uint16Array(nv);
+    for (let it = 0; it < 2; it++) { c.fill(0); t.fill(0);
+      for (let f = 0; f < nt * 3; f += 3) { const a = F[f], b = F[f + 1], d = F[f + 2], s = (fl[a] & 1) + (fl[b] & 1) + (fl[d] & 1); c[a] += s; c[b] += s; c[d] += s; t[a] += 3; t[b] += 3; t[d] += 3; }
+      for (let k = 0; k < nv; k++) if (t[k]) fl[k] = (fl[k] & ~1) | (c[k] * 2 > t[k] ? 1 : 0); }
+  }
+  /* who takes the supplied bodies */
+  const on = dn => !!dn && dn.body1 !== 'island' && dn.castId !== 'pc.founder' && S.suppliedBodies !== false;
+  api.on = on;
+  const sexW = dn => { const gm = Math.max(0, Math.min(1, dn.frame ?? .5)); return [1 - gm, gm]; };
+
+  /* the target: weighted by sex and adulthood, like the macros it was fitted against */
+  { const _w = mhbWeights; mhbWeights = function (dn, age) {
+    const W = _w.apply(this, arguments);
+    try {
+      if (!api.ready || !on(dn)) return W; const A = mhAgeW(age), adult = A[2] + A[3], G = sexW(dn);
+      if (adult < .01) return W;
+      for (const [k, sex] of [[0, 'f'], [1, 'm']]) { const w = G[k] * adult; if (w > .001 && register(sex)) W.set('supplied/' + DATA[sex].meta.key, w); }
+    } catch (e) { console.warn('supplied weights', e); }
+    return W;
+  }; }
+
+  /* the detailed skin, spliced over the native skin range */
+  const LINEN = [.84, .8, .7];
+  let PEND = null;
+  { const _b = mhbBuild; mhbBuild = function (M, D, dn, age, out, skin, kid) {
+    const r = _b.apply(this, arguments); PEND = null;
+    try {
+      if (!r || !api.ready || !on(dn) || kid || !HMB.surf || HMB.surf.start !== HMB.r[0] || !HMB.skin) return r;
+      const A = mhAgeW(ageBucket(age)), adult = A[2] + A[3], G = sexW(dn), sex = G[0] >= .5 ? 'f' : 'm';
+      if (G[sex === 'f' ? 0 : 1] * adult < .75) { api.native++; return r; }
+      const SF = HMB.surf; const player = typeof FAM !== 'undefined' && FAM.dna && dn.uid === FAM.dna.uid;
+      const charlab = typeof CHARLAB !== 'undefined' && CHARLAB.on;
+      const li = SF.lod === 0 ? 0 : SF.lod === 1 && (player || charlab) ? 1 : -1;
+      if (li < 0) { api.native++; return r; }
+      splice(M, D, dn, out, SF, DATA[sex], li, sex);
+    } catch (e) { console.warn('supplied body', e); }
+    return r;
+  }; }
+
+  function splice(M, D, dn, out, SF, DS, li, sex) {
+    const L = DS.lods[li], meta = DS.meta, n = MB.n, W = SF.W, s = SF.s, O = SF.O, P = SF.S.P, J = SF.S.J, BN = SF.BN;
+    const idx = MB.idx, b0 = MB.R.b0[0], OQ = 1 / meta.offQ, nv = L.nv;
+    /* the frame of the fitted surface as drawn: area-weighted normals over the full body (as at binding) */
+    const N = new Float32Array(n * 3); const [r0, rn] = MB.R.b0;
+    for (let t = r0; t < r0 + rn; t += 3) { const a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3;
+      const ux = W[b] - W[a], uy = W[b + 1] - W[a + 1], uz = W[b + 2] - W[a + 2], vx = W[c] - W[a], vy = W[c + 1] - W[a + 1], vz = W[c + 2] - W[a + 2];
+      const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx; N[a] += x; N[a + 1] += y; N[a + 2] += z; N[b] += x; N[b + 1] += y; N[b + 2] += z; N[c] += x; N[c + 1] += y; N[c + 2] += z; }
+    let sg = 0; for (let i = 0; i < n; i++) sg += N[i * 3] * SF.WN[i * 3] + N[i * 3 + 1] * SF.WN[i * 3 + 1] + N[i * 3 + 2] * SF.WN[i * 3 + 2];
+    const fl = sg < 0 ? -1 : 1; for (let i = 0; i < n; i++) { const l = (Math.hypot(N[i * 3], N[i * 3 + 1], N[i * 3 + 2]) || 1) * fl; N[i * 3] /= l; N[i * 3 + 1] /= l; N[i * 3 + 2] /= l; }
+    /* garment coverage and the cloth's lift at each native vertex */
+    const lodMul = [1, 1.25, 1.7, 2.4][SF.lod]; const cov = new Float32Array(n).fill(-9), lift = new Float32Array(n).fill(9);
+    SF.GA.forEach((q, k) => { const F = SF.FV[k]; const o = q.off * lodMul; for (let i = 0; i < n; i++) { const v = F[i]; if (v > cov[i]) cov[i] = v; if (v > 0 && o < lift[i]) lift[i] = o; } });
+    const CL = .012;
+    /* the native neck stays from just below the head's ring; the sculpt stops under it */
+    let ring = 1e9; for (let i = 0; i < n; i++) if (MB.hv[i] >= 0 && P[i * 3 + 1] < ring) ring = P[i * 3 + 1];
+    const neckCut = ring - meta.neckRel;
+    /* place every sculpt vertex */
+    const V = new Float32Array(nv * 3), C = new Float32Array(nv * 3), BO = new Uint8Array(nv), B2 = new Uint8Array(nv), WW = new Float32Array(nv), Y = new Float32Array(nv), CV = new Uint8Array(nv);
+    const sk = skinCol(dn);
+    for (let k = 0; k < nv; k++) {
+      const t = b0 + L.tri[k] * 3, a = idx[t], b = idx[t + 1], c = idx[t + 2]; const u = L.uv[k * 2] / 65535, v = L.uv[k * 2 + 1] / 65535, w = Math.max(0, 1 - u - v);
+      let nx = N[a * 3] * u + N[b * 3] * v + N[c * 3] * w, ny = N[a * 3 + 1] * u + N[b * 3 + 1] * v + N[c * 3 + 1] * w, nz = N[a * 3 + 2] * u + N[b * 3 + 2] * v + N[c * 3 + 2] * w;
+      const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+      let ex = W[b * 3] - W[a * 3], ey = W[b * 3 + 1] - W[a * 3 + 1], ez = W[b * 3 + 2] - W[a * 3 + 2]; const d = ex * nx + ey * ny + ez * nz; ex -= d * nx; ey -= d * ny; ez -= d * nz;
+      const el = Math.hypot(ex, ey, ez) || 1; ex /= el; ey /= el; ez /= el; const fx = ny * ez - nz * ey, fy = nz * ex - nx * ez, fz = nx * ey - ny * ex;
+      let on_ = L.off[k * 3] * OQ * s; const ot = L.off[k * 3 + 1] * OQ * s, ob = L.off[k * 3 + 2] * OQ * s;
+      const covered = cov[a] > CL && cov[b] > CL && cov[c] > CL; CV[k] = covered ? 1 : 0;
+      const lf = Math.min(lift[a], lift[b], lift[c]); if (lf < 9 && on_ > lf * .55) on_ = lf * .55; /* never through the cloth */
+      const y = P[a * 3 + 1] * u + P[b * 3 + 1] * v + P[c * 3 + 1] * w; Y[k] = y; if (y > neckCut - .02) on_ -= .0015; /* the native neck wins the overlap */
+      V[k * 3] = W[a * 3] * u + W[b * 3] * v + W[c * 3] * w + nx * on_ + ex * ot + fx * ob;
+      V[k * 3 + 1] = W[a * 3 + 1] * u + W[b * 3 + 1] * v + W[c * 3 + 1] * w + ny * on_ + ey * ot + fy * ob;
+      V[k * 3 + 2] = W[a * 3 + 2] * u + W[b * 3 + 2] * v + W[c * 3 + 2] * w + nz * on_ + ez * ot + fz * ob;
+      const col = SF.col, ca = col[a] || sk, cb = col[b] || sk, cc = col[c] || sk;
+      C[k * 3] = ca[0] * u + cb[0] * v + cc[0] * w; C[k * 3 + 1] = ca[1] * u + cb[1] * v + cc[1] * w; C[k * 3 + 2] = ca[2] * u + cb[2] * v + cc[2] * w; /* skin; linen is given per face below */
+      let bo = L.bb[k * 2]; const dom = u >= v && u >= w ? a : v >= w ? b : c; if (bo === 1 && BN[dom] === 2) bo = 2; if (bo === 2 && BN[dom] !== 2) bo = 1;
+      BO[k] = bo; B2[k] = L.bb[k * 2 + 1]; WW[k] = L.w[k] / 255;
+    }
+    /* normals from the sculpt's own topology, so its detail shades */
+    const F = L.F, nt = L.nt, NN = new Float32Array(nv * 3);
+    for (let f = 0; f < nt; f++) { const a = F[f * 3] * 3, b = F[f * 3 + 1] * 3, c = F[f * 3 + 2] * 3;
+      const ux = V[b] - V[a], uy = V[b + 1] - V[a + 1], uz = V[b + 2] - V[a + 2], vx = V[c] - V[a], vy = V[c + 1] - V[a + 1], vz = V[c + 2] - V[a + 2];
+      const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx; NN[a] += x; NN[a + 1] += y; NN[a + 2] += z; NN[b] += x; NN[b + 1] += y; NN[b + 2] += z; NN[c] += x; NN[c + 1] += y; NN[c + 2] += z; }
+    for (let k = 0; k < nv; k++) { const l = Math.hypot(NN[k * 3], NN[k * 3 + 1], NN[k * 3 + 2]) || 1; NN[k * 3] /= l; NN[k * 3 + 1] /= l; NN[k * 3 + 2] /= l; }
+    /* the new skin: sculpt triangles (skin, then linen), then the native neck */
+    const sv = [], lv = []; const vx = [], lvx = []; const sb = [], lb = [];
+    const push = (A, X, Bk, k, lin) => { const b = BO[k], o = O[b], j = lin ? .97 + .05 * Math.sin(V[k * 3] * 210 + V[k * 3 + 1] * 170) : 0;
+      A.push(V[k * 3] - o[0], V[k * 3 + 1] - o[1], V[k * 3 + 2] - o[2], NN[k * 3], NN[k * 3 + 1], NN[k * 3 + 2], lin ? LINEN[0] * j : C[k * 3], lin ? LINEN[1] * j : C[k * 3 + 1], lin ? LINEN[2] * j : C[k * 3 + 2], b);
+      const t = b0 + L.tri[k] * 3, u = L.uv[k * 2], v = L.uv[k * 2 + 1], w = 65535 - u - v; X.push(u >= v && u >= w ? idx[t] : v >= w ? idx[t + 1] : idx[t + 2]); Bk.push(k); };
+    for (let f = 0; f < nt; f++) { const a = F[f * 3], b = F[f * 3 + 1], c = F[f * 3 + 2];
+      if (CV[a] && CV[b] && CV[c]) continue; if (Y[a] > neckCut + .03 && Y[b] > neckCut + .03 && Y[c] > neckCut + .03) continue;
+      const lin = ((L.fl[a] & 1) + (L.fl[b] & 1) + (L.fl[c] & 1)) >= 2;
+      for (const k of [a, b, c]) push(lin ? lv : sv, lin ? lvx : vx, lin ? lb : sb, k, lin); }
+    const nk = [], nkx = []; const RG = SF.RG;
+    for (let t = RG[0]; t < RG[0] + RG[1]; t += 3) { const ids = [idx[t], idx[t + 1], idx[t + 2]];
+      if (!(P[ids[0] * 3 + 1] >= neckCut && P[ids[1] * 3 + 1] >= neckCut && P[ids[2] * 3 + 1] >= neckCut)) continue;
+      if (cov[ids[0]] > CL && cov[ids[1]] > CL && cov[ids[2]] > CL) continue;
+      for (const i of ids) { const b = BN[i], o = O[b]; nk.push(W[i * 3] - o[0], W[i * 3 + 1] - o[1], W[i * 3 + 2] - o[2], SF.WN[i * 3], SF.WN[i * 3 + 1], SF.WN[i * 3 + 2], ...(SF.col[i] || sk), b); nkx.push(i); } }
+    /* splice into M.v over the old skin range, and shift what follows */
+    const [a0, a1] = HMB.skin, start = HMB.r[0]; const tail = M.v.slice(a1 * 10); M.v.length = a0 * 10;
+    for (const A of [sv, nk, lv]) for (let i = 0; i < A.length; i++) M.v.push(A[i]);
+    for (let i = 0; i < tail.length; i++) M.v.push(tail[i]);
+    const nS = sv.length / 10, nN = nk.length / 10, nL = lv.length / 10, nNew = nS + nN + nL, dl = nNew - (a1 - a0);
+    const VX = HMB.vx; HMB.vx = VX.slice(0, a0 - start).concat(vx, nkx, lvx, VX.slice(a1 - start));
+    HMB.mats = HMB.mats.map(([p, q, m]) => p === a0 && q === a1 && m === 0 ? null : [p >= a1 ? p + dl : p, q >= a1 ? q + dl : q, m]).filter(Boolean);
+    HMB.mats.unshift([a0, a0 + nS + nN, 0], [a0 + nS + nN, a0 + nNew, 15]);
+    if (HMB.topR) HMB.topR = [HMB.topR[0] + dl, HMB.topR[1] + dl];
+    HMB.skin = [a0, a0 + nS + nN]; HMB.r = [start, start + HMB.vx.length];
+    /* the weights to write once the vertex buffer is in its final layout (the filter below) */
+    const b2 = new Uint8Array(nS + nL), w2 = new Float32Array(nS + nL); sb.concat(lb).forEach((k, j) => { b2[j] = B2[k]; w2[j] = WW[k]; });
+    PEND = { uid: dn.uid, a: a0, nS, nN, nL, b2, w2 };
+    api.built++; api.last = { sex, lod: li, sculpt: nS + nL, linen: nL, neck: nN, replaced: a1 - a0, uid: dn.uid };
+  }
+
+  /* weights: after 011's MakeHuman skinning pass, before rig97Skin keeps the anatomical blends. rig97Skin is a filter on the
+     host stage buildHuman#59, so this must sit on that stage: a filter with no stage runs on the outermost host, after it */
+  HH.on('buildHuman:filter', function (r, dn, age) {
+    try {
+      const Q = PEND; PEND = null; if (!Q || !r || r.stride !== 16 || !dn || dn.uid !== Q.uid) return r;
+      const V = r.v, D = r.D || bodyDims(dn, ageBucket(age)), O = restOrigins(D);
+      const put = (vi, b2, w) => { const o = vi * 16, b = Math.floor(V[o + 9] + .02); if (b === 2) return; if (!O[b] || !O[b2]) { api.bad = (api.bad || 0) + 1; return; } /* the neck keeps 011's blend into the torso */
+        if (b2 === b || w < .002) { V[o + 10] = b; V[o + 11] = 0; V[o + 13] = V[o + 14] = V[o + 15] = 0; return; }
+        V[o + 10] = b2; V[o + 11] = w; V[o + 13] = O[b][0] - O[b2][0]; V[o + 14] = O[b][1] - O[b2][1]; V[o + 15] = O[b][2] - O[b2][2]; };
+      for (let j = 0; j < Q.nS; j++) put(Q.a + j, Q.b2[j], Q.w2[j]);
+      for (let j = 0; j < Q.nL; j++) put(Q.a + Q.nS + Q.nN + j, Q.b2[Q.nS + j], Q.w2[Q.nS + j]);
+    } catch (e) { console.warn('supplied weights', e); }
+    return r;
+  }, { id: 'buildHuman@suppliedBodies', owner: 'claude1', order: 20000, stage: 'buildHuman#59' });
+
+  api.data = () => DATA;
+  api.flush = flush;
+  return api;
+})();
+try { window.SUPPLIED_BODY = SUPPLIED_BODY; } catch (_) {}

@@ -18,7 +18,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const dec = await page.evaluate(async () => { const ev = window.__fix111.ev; ev('audioInit()'); await ev('PALE_VOICE.load()');
       return ev(`JSON.stringify({ err: PALE_VOICE.err || null, d: Object.fromEntries(Object.entries(PALE_VOICE.buffers).map(([k, b]) => [k, +b.duration.toFixed(2)])) })`); });
     console.log('decoded', dec); const D = JSON.parse(dec);
-    check(!D.err && Object.keys(D.d).length === 12 && Object.values(D.d).every(v => v > .8 && v < 5), 'all twelve recordings decode (0.8–5 s each)');
+    const enc = ['notice', 'smile', 'retreat', 'warn', 'escape', 'hurtLight', 'hurtHard', 'hurtSevere', 'lowBlood', 'lowDying', 'stamOut', 'stamGone'];
+    check(!D.err && enc.every(k => D.d[k] > .8 && D.d[k] < 5), 'all twelve encounter and injury recordings decode (0.8–5 s each)');
 
     /* 2. the real encounter step, driven through both performed variants, says each beat's line */
     const beats = JSON.parse(await G(`(() => {
