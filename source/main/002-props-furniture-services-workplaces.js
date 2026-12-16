@@ -379,7 +379,7 @@ class Heap{constructor(){this.a=[]}push(k,v){const a=this.a;a.push([k,v]);let i=
   pop(){const a=this.a;const t=a[0];const l=a.pop();if(a.length){a[0]=l;let i=0;for(;;){let c=i*2+1;if(c>=a.length)break;if(c+1<a.length&&a[c+1][0]<a[c][0])c++;if(a[i][0]<=a[c][0])break;[a[i],a[c]]=[a[c],a[i]];i=c}}return t}get size(){return this.a.length}}
 function findPath(sx,sy,sz,isGoal,gx,gy,gz,maxN){
   let s=-1;for(const dy of[0,-1,1,-2]){if(standOK(sx,sy+dy,sz)){s=IDX(sx,sy+dy,sz);break}}if(s<0)return null;if(isGoal(s))return[];
-  const open=new Heap(),g=new Map([[s,0]]),par=new Map(),closed=new Set();const hf=(x,y,z)=>(Math.abs(x-gx)+Math.abs(z-gz)+Math.abs(y-gy)*.5)*.8;open.push(hf(sx,sy,sz),s);let n=0;
+  /* a laid path's own cells are in roadFoot (008); roadT/roadG mark only its verges, so read both (fix, 16 Dec) */const RFo=window.__roadFoot16||null;const open=new Heap(),g=new Map([[s,0]]),par=new Map(),closed=new Set();const hf=(x,y,z)=>(Math.abs(x-gx)+Math.abs(z-gz)+Math.abs(y-gy)*.5)*.8;open.push(hf(sx,sy,sz),s);let n=0;
   while(open.size&&n<maxN){const[,cur]=open.pop();if(closed.has(cur))continue;closed.add(cur);n++;
     if(isGoal(cur)){const p=[];let c=cur;while(c!==s){p.push(c);c=par.get(c)}return p.reverse()}
     const[x,y,z]=idxXYZ(cur);const gc=g.get(cur);
@@ -389,7 +389,7 @@ function findPath(sx,sy,sz,isGoal,gx,gy,gz,maxN){
         /* Jessie, 16 Dec: "Make sure that npcs actually walk on the paths I've never seen them do it". Laid paths are the road
            network (roadT/roadG cells over grass), not 'path' blocks, so the search never saw them: a step on a path now costs
            about half a step through the grass, a little less on a better road, so people keep to the paths (fix, 16 Dec) */
-        const ri=nx+nz*SX,rt=roadT[ri]&15,onRoad=rt?.5/((RT[rt]&&RT[rt].spd)||1):roadG[ri]?.55:0;
+        const ri=nx+nz*SX,rt=roadT[ri]&15,onRoad=rt?.5/((RT[rt]&&RT[rt].spd)||1):(roadG[ri]||(RFo&&RFo[ri]))?.55:0;
         const cost=gc+(onRoad||((fb===BID.path||fb===BID.cpath)?.65:(window.TREAD16?TREAD16.cost(ri):1)))+(dy?.4:0);
         if(!g.has(ni)||cost<g.get(ni)){g.set(ni,cost);par.set(ni,cur);open.push(cost+hf(nx,ny,nz),ni)}break}}}
   return null}

@@ -31,7 +31,7 @@
     T0: 50, T1: 150, T2: 400, CAP: 2000 };
   let dirty = false, lastBuild = 0, sampleT = 0;
   const countable = i => {
-    if (roadT[i] || roadG[i] || lotAt[i]) return false; const x = i % SX, z = (i / SX) | 0;
+    if (roadT[i] || roadG[i] || lotAt[i] || (window.__roadFoot16 && window.__roadFoot16[i])) return false; const x = i % SX, z = (i / SX) | 0;
     if (typeof natCol === 'function' && !natCol(x, z)) return false;
     const h = terrainHeights[i]; if (!(h >= 0) || get(x, h + 1, z) === WATER) return false; return true;
   };

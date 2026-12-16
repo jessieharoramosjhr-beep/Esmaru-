@@ -24,6 +24,8 @@
    the CPU. */
 (function () {
   'use strict';
+  /* a laid path's own cells live in roadFoot (008; roadT/roadG hold only its verges): shared for the route search (002 findPath) and the desire lines */
+  try { window.__roadFoot16 = roadFoot; } catch (_) {}
   const R = 2, N = SX * R, A = { on: true, tex: null, key: '', builds: 0, ms: 0, cells: 0, data: null, lost: false };
   const dirt = T => !!T && T.blk === 'path' && !T.curb;
   /* how far the earth reaches each side of the centre line. Jessie, 16 Dec, of the Meadow Path at eye height: "Literally

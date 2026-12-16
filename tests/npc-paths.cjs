@@ -30,7 +30,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server }) => {
   /* the route search before any path exists, as a baseline */
   const route = `(() => { const a = [${A[0]}, ${A[1]}], b = [${Bp[0]}, ${Bp[1]}], ya = surfaceY(a[0], a[1]) + 1, yb = surfaceY(b[0], b[1]) + 1;
       const p = findPath(a[0], ya, a[1], nearGoal(b[0] + .5, b[1] + .5, yb, 1.5), b[0], yb, b[1], 2600); if (!p) return { none: 1 };
-      let on = 0, north = 0; for (const id of p) { const [x, , z] = idxXYZ(id); if ((roadT[x + z * SX] & 15) || roadG[x + z * SX]) on++; north = Math.max(north, ${Z} - z); } return { n: p.length, on, frac: +(on / p.length).toFixed(2), north }; })()`;
+      let on = 0, north = 0; for (const id of p) { const [x, , z] = idxXYZ(id); if ((roadT[x + z * SX] & 15) || roadG[x + z * SX] || roadFoot[x + z * SX]) on++; north = Math.max(north, ${Z} - z); } return { n: p.length, on, frac: +(on / p.length).toFixed(2), north }; })()`;
   const before = await J(route); console.log('    route before', JSON.stringify(before));
   const laid = await J(`(() => { town.coin = Math.max(town.coin, 4000); const a = [${A[0]} + .5, ${A[1]} + .5], c = [${X} + .5, ${Z} - 11.5], b = [${Bp[0]} + .5, ${Bp[1]} + .5];
     const ck = roadCheck(a, c, b, 1); const ok = placeRoad(a, c, b, 1); return { ok: !!ok, why: ok ? '' : (ck.rule || (ck.lots ? 'lots' : '') || (ck.water ? 'water' : '') || 'coins'), segs: net.segs.length }; })()`);
@@ -49,7 +49,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server }) => {
   let samples = 0, on = 0, arrived = false, maxN = 0, shotA = false;
   await G(`(() => { try { setCamera63('third'); } catch (_) {} tod = .42; WX.r = 0; return 1; })()`);
   for (let i = 0; i < 160; i++) {
-    const s = await J(`(() => { const e = window.__t16; if (!e || e.dead) return null; const x = Math.floor(e.x), z = Math.floor(e.z); let r = 0; for (let dz = -1; dz <= 1 && !r; dz++) for (let dx = -1; dx <= 1 && !r; dx++) if ((roadT[x + dx + (z + dz) * SX] & 15) || roadG[x + dx + (z + dz) * SX]) r = 1;
+    const s = await J(`(() => { const e = window.__t16; if (!e || e.dead) return null; const x = Math.floor(e.x), z = Math.floor(e.z); let r = 0; for (let dz = -1; dz <= 1 && !r; dz++) for (let dx = -1; dx <= 1 && !r; dx++) if ((roadT[x + dx + (z + dz) * SX] & 15) || roadG[x + dx + (z + dz) * SX] || roadFoot[x + dx + (z + dz) * SX]) r = 1;
       P.x = e.x - 3.5; P.z = e.z + 4.5; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + .05; P.vx = P.vy = P.vz = 0; P.yaw = Math.atan2(-(e.x - P.x), -(e.z - P.z)); P.pitch = -.25;
       return { x: +e.x.toFixed(1), z: +e.z.toFixed(1), r, st: e.t16s || '', d: +Math.hypot(e.x - ${Bp[0]} - .5, e.z - ${Bp[1]} - .5).toFixed(1) }; })()`);
     if (!s) break;
