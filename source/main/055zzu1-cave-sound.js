@@ -50,13 +50,15 @@ const CAVESND16 = (() => {
   function wrapFactory() { const H = window.HearthSoundscape; if (!H || H.__cave16) return !!H; const c = H.create; H.create = function () { return wrapEngine(c.apply(this, arguments)); }; H.__cave16 = true; return true; }
   wrapFactory();
   /* falling stones: out of sight, never on top of him */
-  function stone() {
-    const a = Math.random() * 6.283, r = 6 + Math.random() * 14, x = Math.floor(P.x + Math.cos(a) * r), z = Math.floor(P.z + Math.sin(a) * r);
-    if (x < 1 || z < 1 || x >= SX - 1 || z >= SZ - 1) return false; const y0 = Math.floor(P.y + .5);
-    for (let dy = -4; dy <= 4; dy++) { const y = y0 + dy, i = IDX(x, y, z); if (!CAVES16.openAll.has(i)) continue; const below = world[i - SX * SZ]; if (below === AIR || below === WATER) continue;
-      try { effect112('hitStone', { x: x + .5, y, z: z + .5, volume: .7 }, { x: x + .5, y, z: z + .5 }); } catch (_) {}
-      try { if (typeof ALVARO_LIFE16 !== 'undefined' && ALVARO_LIFE16.heard) ALVARO_LIFE16.heard(x + .5, y, z + .5, 'a stone falling'); } catch (_) {}
-      api.stones++; return true; }
+  function stone() {   /* up to eight looks for a floor in the tubes 6-20 blocks away: a tube is narrow, one look mostly hits rock */
+    for (let k = 0; k < 8; k++) {
+      const a = Math.random() * 6.283, r = 6 + Math.random() * 14, x = Math.floor(P.x + Math.cos(a) * r), z = Math.floor(P.z + Math.sin(a) * r);
+      if (x < 1 || z < 1 || x >= SX - 1 || z >= SZ - 1) continue; const y0 = Math.floor(P.y + .5);
+      for (let dy = -4; dy <= 4; dy++) { const y = y0 + dy, i = IDX(x, y, z); if (!CAVES16.openAll.has(i)) continue; const below = world[i - SX * SZ]; if (below === AIR || below === WATER) continue;
+        try { effect112('hitStone', { x: x + .5, y, z: z + .5, volume: .7 }, { x: x + .5, y, z: z + .5 }); } catch (_) {}
+        try { if (typeof ALVARO_LIFE16 !== 'undefined' && ALVARO_LIFE16.heard) ALVARO_LIFE16.heard(x + .5, y, z + .5, 'a stone falling'); } catch (_) {}
+        api.stones++; return true; }
+    }
     return false;
   }
   HH.on('tick:after', function (dt) {

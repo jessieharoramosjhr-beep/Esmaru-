@@ -25,7 +25,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const until = async (expr, ms = 30000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await J(expr) === true) return true; await wait(400); } return false; };
   const free = () => J(`running&&!inMenu&&!paused&&!CINE84.on&&!CINE69.scene`);
   const clear = async () => { for (let i = 0; i < 8; i++) { const b = await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Return to the island|Resume|Close|Go on|Continue|Carry on|Later|Not now|Got it|OK)\b/i.test(b.textContent.trim())); if (b) { b.click(); return true; } return false; }).catch(() => false); if (!b) break; await wait(400); } };
-  const shut = () => G(`(()=>{try{const p=document.getElementById('pie');if(p&&!p.classList.contains('hidden')){p.classList.add('hidden');inMenu=false}}catch(_){}try{closePanel()}catch(_){}try{if(MAP8.open)map8Close()}catch(_){}return 1})()`);
+  const shut = () => G(`(()=>{try{const p=document.getElementById('pie');if(p&&!p.classList.contains('hidden')){p.classList.add('hidden');inMenu=false}}catch(_){}try{closePanel()}catch(_){}try{if(MAP8.open)map8Close()}catch(_){}try{if(MAP113.open)bbMapClose113()}catch(_){}return 1})()`);
   for (let i = 0; i < 25; i++) { if (await free() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await wait(3000); }
   await clear();
   ok(await J(`BODYPAD16.layout()`) === 'esmaru', 'the Esmaru layout is on');
@@ -104,10 +104,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(await J(`CB.eagle>0`) === true, 'L3 + R3 open Eagle Eye underground'); await shot('7-eagle-eye-underground');
   await down(10, true); await down(11, true); await wait(250); await frames(2); await down(10, false); await down(11, false); await wait(400);
   /* View: the map */
-  await press(8); ok(await until(`MAP8.open`, 15000), 'View opens the map underground');
+  await press(8); ok(await until(`MAP8.open||MAP113.open`, 15000), 'View opens the map underground');
   await wait(800); const cm = await J(`({n:CAVEMAP16.n,on:CAVEMAP16.shown(),m:CAVEMAP16.mouths.length,draws:CAVEMAP16.ST.draws})`);
   ok(cm.on && cm.n > 30 && cm.m >= 1 && cm.draws > 0, 'the map opens on the Underground layer, with the walked tunnel charted ' + JSON.stringify(cm));
-  await G(`(()=>{MAP8.vx=P.x;MAP8.vz=P.z;MAP8.zoom=4;map8Draw();return 1})()`); await wait(500); await shot('8-map-underground');
+  await G(`(()=>{if(MAP113.open){MAP113.cx=P.x;MAP113.cz=P.z;MAP113.z=4;bbMapDraw113()}else{MAP8.vx=P.x;MAP8.vz=P.z;MAP8.zoom=4;map8Draw()}return 1})()`); await wait(500); await shot('8-map-underground');
   await press(2); await wait(500); ok(await J(`CAVEMAP16.shown()`) === false, 'X on the map shows the surface again'); await shot('8b-map-surface');
   await shut();
   const sv = await J(`(()=>{const d=HH.filter('extSave:filter',{});return d.caves16map?{n:d.caves16map.seen.split('.').length,m:d.caves16map.mouths.length}:null})()`);

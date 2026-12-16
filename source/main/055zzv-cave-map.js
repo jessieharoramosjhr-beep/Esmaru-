@@ -61,28 +61,43 @@ const CAVEMAP16 = (() => {
 
   /* ---------- the map: the Underground layer ---------- */
   function shown() { return api.on != null ? api.on : inside(); }
+  /* the Underground layer over a map: screen = (tx + x k, tz + z k). Drawn on the atlas (MAP8) and on the map the
+     pad's View opens (MAP113, 030): the walked tunnels by depth, the mouths found, and where he stands. */
+  function overlay(g, dpr, W, H, k, tx, tz) {
+    if (dirty) { ctx.putImageData(img, 0, 0); dirty = false; }
+    g.save(); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = 'rgba(12,10,8,.62)'; g.fillRect(0, 0, W, H);
+    g.translate(tx, tz); g.scale(k, k); g.imageSmoothingEnabled = false; g.drawImage(cv, 0, 0);
+    g.lineWidth = 1.6 / k; g.strokeStyle = '#e9d6a8';
+    for (const i of api.mouths) { const m = CAVES16.mouths[i]; if (!m) continue; g.beginPath(); g.arc(m.x + .5, m.z + .5, 2.2, 0, 6.283); g.stroke(); }
+    g.fillStyle = '#ffd27a'; g.beginPath(); g.arc(P.x, P.z, 1.6, 0, 6.283); g.fill();
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#eee1bd'; g.font = '600 13px Georgia,serif';
+    g.fillText('Underground · ' + (api.n ? 'the tunnels you have walked' : 'no tunnels walked yet') + ' · X: the surface', 12, 22);
+    g.restore(); api.ST.draws++;
+  }
   { const old = map8Draw; map8Draw = function () {
     const r = old.apply(this, arguments);
     try { if (!MAP8.open || !MAP8.cv || !shown() || !build()) return r;
-      const box = MAP8.cv.getBoundingClientRect(), k = map8K(box), g = MAP8.cv.getContext('2d'), dpr = MAP8.cv.width / box.width, W = box.width, H = box.height;
-      if (dirty) { ctx.putImageData(img, 0, 0); dirty = false; }
-      g.save(); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      g.fillStyle = 'rgba(12,10,8,.62)'; g.fillRect(0, 0, W, H);
-      g.translate(W / 2, H / 2); g.scale(k, k); g.translate(-MAP8.vx, -MAP8.vz); g.imageSmoothingEnabled = false; g.drawImage(cv, 0, 0);
-      g.lineWidth = 1.6 / k; g.strokeStyle = '#e9d6a8';
-      for (const i of api.mouths) { const m = CAVES16.mouths[i]; g.beginPath(); g.arc(m.x + .5, m.z + .5, 2.2, 0, 6.283); g.stroke(); }
-      g.fillStyle = '#ffd27a'; g.beginPath(); g.arc(P.x, P.z, 1.6, 0, 6.283); g.fill();
-      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#eee1bd'; g.font = '600 13px Georgia,serif';
-      g.fillText('Underground · ' + (api.n ? 'the tunnels you have walked' : 'no tunnels walked yet') + ' · X: the surface', 12, 22);
-      g.restore(); api.ST.draws++;
+      const box = MAP8.cv.getBoundingClientRect(), k = map8K(box), dpr = MAP8.cv.width / box.width, W = box.width, H = box.height;
+      overlay(MAP8.cv.getContext('2d'), dpr, W, H, k, W / 2 - MAP8.vx * k, H / 2 - MAP8.vz * k);
     } catch (e) { api.err = String(e && e.message || e); }
     return r; }; }
-  function toggle() { api.on = !shown(); try { map8Draw(); } catch (_) {} const b = document.getElementById('cavemap16b'); if (b) b.textContent = 'Underground: ' + (shown() ? 'on' : 'off'); }
+  if (typeof bbMapDraw113 === 'function') { const old = bbMapDraw113; bbMapDraw113 = function () {
+    const r = old.apply(this, arguments);
+    try { if (typeof MAP113 === 'undefined' || !MAP113.open || !MAP113.cv || !shown() || !build()) return r;
+      const c = MAP113.cv, V = bbMapView113(); if (!V) return r; const dpr = c.width / (c.clientWidth || 1);
+      overlay(c.getContext('2d'), dpr, V.W, V.H, V.k, V.ox, V.oz);
+    } catch (e) { api.err = String(e && e.message || e); }
+    return r; }; }
+  if (typeof bbMapOpen113 === 'function') { const old = bbMapOpen113; bbMapOpen113 = function () { api.on = null; const r = old.apply(this, arguments); padX = true; if (!raf) raf = requestAnimationFrame(padLoop); return r; }; }
+  const mapOpen = () => (typeof MAP8 !== 'undefined' && MAP8.open) || (typeof MAP113 !== 'undefined' && MAP113.open);
+  const redraw = () => { try { if (MAP8.open) map8Draw(); } catch (_) {} try { if (typeof MAP113 !== 'undefined' && MAP113.open) bbMapDraw113(); } catch (_) {} };
+  function toggle() { api.on = !shown(); redraw(); const b = document.getElementById('cavemap16b'); if (b) b.textContent = 'Underground: ' + (shown() ? 'on' : 'off'); }
   { const old = map8Open; map8Open = function () { api.on = null; const r = old.apply(this, arguments);
     try { const box = document.getElementById('map8'), row = box && box.querySelector('.row'); if (row && !document.getElementById('cavemap16b') && (api.n || api.mouths.length || inside())) { const b = document.createElement('button'); b.className = 'btn sm'; b.id = 'cavemap16b'; b.textContent = 'Underground: ' + (shown() ? 'on' : 'off'); b.onclick = toggle; row.appendChild(b); } } catch (_) {}
     padX = true; if (!raf) raf = requestAnimationFrame(padLoop); try { map8Draw(); } catch (_) {} return r; }; }
   let raf = 0, padX = false;
-  function padLoop() { raf = 0; if (!MAP8.open) return; try { const gp = navigator.getGamepads && [...navigator.getGamepads()].find(p => p && p.connected), x = !!(gp && gp.buttons[2] && gp.buttons[2].pressed); if (x && !padX && (api.n || api.mouths.length || inside())) toggle(); padX = x; } catch (_) {} raf = requestAnimationFrame(padLoop); }
+  function padLoop() { raf = 0; if (!mapOpen()) return; try { const gp = navigator.getGamepads && [...navigator.getGamepads()].find(p => p && p.connected), x = !!(gp && gp.buttons[2] && gp.buttons[2].pressed); if (x && !padX && (api.n || api.mouths.length || inside())) toggle(); padX = x; } catch (_) {} raf = requestAnimationFrame(padLoop); }
 
   /* ---------- save: run lengths of seen / unseen columns, starting with unseen ---------- */
   function pack() { const s = api.seen, out = []; let cur = 0, run = 0; for (let i = 0; i < s.length; i++) { if (s[i] === cur) run++; else { out.push(run); cur ^= 1; run = 1; } } out.push(run); return out.join('.'); }
