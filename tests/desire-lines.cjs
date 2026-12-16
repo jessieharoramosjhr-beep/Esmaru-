@@ -55,7 +55,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server }) => {
   console.log('    worn', JSON.stringify(worn));
   for (let i = 0; i < 20; i++) { if (await G('WORN16.builds > 0 && TREAD16.state().bare > 10')) break; await page.waitForTimeout(500); }
   await page.waitForTimeout(1500);
-  const look = await J(`(() => { const N = SX * 2, D = WORN16.data, w = (x, z) => D[(Math.floor(x * 2) + Math.floor(z * 2) * N) * 2]; const mid = [${X} + .5, ${C[1]} - 5 + .5];
+  const look = await J(`(() => { const N = SX * 2, D = WORN16.data, w = (x, z) => D[(Math.floor(x * 2) + Math.floor(z * 2) * N) * 2]; const mid = [${X} + .5, ${C[1]} - 2.5 + .5];
     const it = []; for (const c of EDGE116.cells.values()) for (const q of c.it) { const i = Math.floor(q[1]) + Math.floor(q[3]) * SX; if (TREAD16.stage[i] >= 3) it.push([q[1], q[3]]); }
     return { mid: w(mid[0], mid[1]), grass: w(${X} + .5, ${C[1]} + 6.5), tufts: it.length, st: TREAD16.state() }; })()`);
   console.log('    look', JSON.stringify(look));
