@@ -568,6 +568,15 @@
  let preparing=false;
  const villageFood=GOALS.find(g=>g.id==='village'), hasFood=villageFood.done;
  villageFood.done=()=>!preparing&&!early()&&hasFood();
+ const work=GOALS.find(g=>g.id==='hamlet'), hasJob=work.done;
+ work.done=()=>!preparing&&!early()&&hasJob();
+ // The reserves are still in the canoe. Keep the hold on rations, but do
+ // not log a famine while the landing crew can still bring the bread in.
+ const scarceNote=piece03NoteScarce;
+ piece03NoteScarce=function(){
+  if(preparing || (active() && R.cargo.bread>0))return;
+  return scarceNote.apply(this,arguments);
+ };
  const crowdNote=links85CrowdNote;
  links85CrowdNote=function(){if(!preparing&&!early())return crowdNote.apply(this,arguments);};
  const oldReady=finishStart;finishStart=function(loaded){
