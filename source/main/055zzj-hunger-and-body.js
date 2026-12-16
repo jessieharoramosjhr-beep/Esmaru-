@@ -24,7 +24,13 @@
    Change to the old rule: an empty hunger bar used to drain health within about a minute. Hunger now eats the body's
    reserves instead (an empty bar for a game day is about a tenth of your weight), and starvation kills at its last stage.
    Thirst still kills fast. Saves: dn.bm16, dn.famine1 and dn.starve1 are optional; the first build reads them from fat and
-   muscle. Cost: the player each frame (a few multiplies); villagers once a game day. */
+   muscle. Cost: the player each frame (a few multiplies); villagers once a game day.
+   Every night (Jessie, Dec 15: "I want weight to change every night"): the day's food, work and cold go into a ledger
+   (dn.day16) and the body takes them while you sleep, or at dawn after a night awake; the morning says how through your
+   belt and clothes. A short night while losing takes more muscle than fat [S: Nedeltcheva 2010]. Fat stages (stout, fat,
+   very fat) cost wind and speed; climbing costs more for a heavier body [S: PMC3656435]; fat holds heat in the cold
+   [S: Hayward & Keatinge 1981]. The heaviest body is Jessie's max-weight sculpt (fat 1, 055zzh). Others can listen:
+   HUNGER16.onNight(f) (the clothes, 055zzl). */
 const HUNGER16 = (() => {
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   const KC = 343, FATK = 9400, LEANK = 1800; /* kcal per hunger point; per kg fat; per kg lean */
@@ -62,12 +68,16 @@ const HUNGER16 = (() => {
   }
   api.sync = sync;
   /* energy in kcal: split between fat and lean (Forbes), training adds lean when fed, catch-up fat while the burn is low */
-  function change(d, kcal, train, days) {
+  function change(d, kcal, train, days, shortSleep) {
     const b = bm(d); if (kcal > 0 && b.burn > 0) kcal *= 1 + b.burn; /* the body still burns less after a famine: fat returns first */
     /* Forbes: of each kg of weight gained or lost, 10.4/(10.4 + fat kg) is lean [S: Hall 2007]; the energy per kg is the mix */
     let pl = 10.4 / (10.4 + Math.max(.5, b.fm)); if (kcal > 0) pl *= .6; /* untrained gain is mostly fat [S: Bray 2012] */
+    /* short sleep while losing: about 60% more of the loss comes from lean, 55% less from fat [S: Nedeltcheva 2010, PMC2951287] */
+    if (kcal < 0 && shortSleep) pl = Math.min(.9, pl * 1.6);
     const dW = kcal / (pl * LEANK + (1 - pl) * FATK); let lean = dW * pl, fat = dW * (1 - pl);
     if (b.fm + fat < .6) { const over = (.6 - (b.fm + fat)) * FATK; fat = .6 - b.fm; lean -= over / LEANK; } /* fat runs out: the body eats its muscle [S] */
+    /* the heaviest a body gets is Jessie's max-weight sculpt (fat 1): past it, the surplus is not stored [G] */
+    if (fat > 0) { const s = SX[sexOfD(d)], top = (b.ffm + lean) * s.pmax / (1 - s.pmax); fat = Math.max(0, Math.min(fat, top - b.fm)); }
     b.fm = +(b.fm + fat).toFixed(4); b.ffm = +(b.ffm + lean).toFixed(4);
     const fed = q(d) > .9; if (train > 0 && fed) b.ffm += Math.min(.08 * days, train) * b.ffmN * .1; /* up to 0.8% lean a game day from hard work */
     else if (fed && days > 0) b.ffm += (b.ffmN - b.ffm) * .012 * days * (b.ffm > b.ffmN ? 1 : .5); /* untrained muscle eases back */
@@ -91,7 +101,7 @@ const HUNGER16 = (() => {
     /* the hunger bar is the stomach: while it holds food the day's need is covered; empty, the body pays */
     let need = P.hunger <= .01 ? (100 / 780) * km * (1 + (P.sprint ? .5 : 0)) : 0;
     let tr = 0;
-    if (PL.lastY != null && !P.flying && !(typeof riding === 'function' && riding())) { const dy = P.y - PL.lastY; if (dy > 0 && dy < 2) { need += dy * .9; tr += dy * .0035; } } PL.lastY = P.y;
+    if (PL.lastY != null && !P.flying && !(typeof riding === 'function' && riding())) { const dy = P.y - PL.lastY; if (dy > 0 && dy < 2) { const b = bm(d); need += dy * .9 * clamp((b.fm + b.ffm) / b.wh, .6, 1.8); tr += dy * .0035; } } PL.lastY = P.y;
     /* hard work burns more than the bar shows: it comes off the body (and builds it) [S: Compendium 2024] */
     const base = (100 / 780) * km;
     if (P.inWater) { need += base * .7; tr += dt * .0006; }
@@ -99,13 +109,51 @@ const HUNGER16 = (() => {
     if (P.sprint) { need += base * .25; tr += dt * .0005; }
     if (typeof carriedLogs78 === 'function') { const n = carriedLogs78(); if (n) { need += base * .25 * n; tr += dt * .0002 * n; } }
     /* out in the cold, unsheltered and far from a fire, the body burns its reserves to shiver */
-    if (PL.cold > 0) need += base * 1.6 * PL.cold;
+    if (PL.cold > 0) need += base * 1.6 * PL.cold * (1 - .3 * clamp(((d.fat ?? .35) - .35) / .65, 0, 1)); /* fat holds heat [S: Hayward & Keatinge 1981] */
     PL.kout += need * dt * KC; PL.train += tr;
     /* the stomach: below the empty mark the reserves pay */
     PL.acc += dt; if (PL.acc < 2) return; const days = PL.acc / ghs(); PL.acc = 0; PL.cold = playerCold();
     const kcal = PL.kin - PL.kout; PL.kin = PL.kout = 0;
-    change(d, kcal, Math.min(PL.train, .08 * days * 3), days); PL.train = 0; sync(d); effects(d, days);
+    /* Jessie: "I want weight to change every night". The day's food and work are kept in a ledger (dn.day16, optional) and
+       the body takes them in its sleep, or at dawn after a night awake. The stomach, stamina and stage answer at once. */
+    const L = d.day16 || (d.day16 = { kcal: 0, train: 0, days: 0 }); L.kcal = +(L.kcal + kcal).toFixed(1); L.train = +(L.train + Math.min(PL.train, .08 * days * 3)).toFixed(5); L.days = +(L.days + days).toFixed(5);
+    PL.train = 0; effects(d, days);
   }
+  /* the night: the ledger becomes flesh. why: 'sleep' or 'dawn' (awake all night); slept: hours of sleep that night */
+  const NIGHT = { day: -1, slept: 0, listeners: [] };
+  function night(why, slept) {
+    const d = typeof playerDNA === 'function' ? playerDNA() : null, L = d && d.day16; if (!L || L.days < .05 || isCreative()) return null;
+    const b = bm(d), w0 = b.fm + b.ffm, f0 = b.fm, m0 = b.ffm, st0 = stageOf(d), fs0 = fatStage(d);
+    change(d, L.kcal, L.train, L.days, slept < 4); sync(d); delete d.day16; NIGHT.day = dayCount; NIGHT.slept = 0;
+    const b1 = bm(d), out = { why, slept, kcal: Math.round(L.kcal), dW: +((b1.fm + b1.ffm) - w0).toFixed(2), dFat: +(b1.fm - f0).toFixed(2), dLean: +(b1.ffm - m0).toFixed(2), stage: stageOf(d), was: st0, fat: fatStage(d), fatWas: fs0, d };
+    api.lastNight = Object.assign({}, out, { d: undefined }); d._v = (d._v || 1) + 1;
+    for (const f of NIGHT.listeners) { try { f(out); } catch (e) { console.warn('hunger16 night', e); } }
+    if (!out.told) morning(out);
+    return out;
+  }
+  /* what the morning tells you, through the body and the clothes: never a scale */
+  function morning(o) {
+    let t = '';
+    if (o.fat !== o.fatWas && FAT_ORDER.indexOf(o.fat) > FAT_ORDER.indexOf(o.fatWas)) t = FAT_SELF[o.fat] || '';
+    else if (o.dW > .9) t = 'Your belt sits tighter this morning. You have put on flesh.';
+    else if (o.dW > .3) t = 'You wake heavy and slow. Your belly is a little rounder.';
+    else if (o.dW < -.9) t = o.dLean < o.dFat ? 'Your arms feel thinner this morning, and weaker.' : 'Your belt needs a new hole.';
+    else if (o.dW < -.3) t = 'You wake lighter. Your clothes sit looser.';
+    if (o.dW < 0 && o.slept < 4 && o.why === 'dawn') t = (t ? t + ' ' : '') + 'A night without sleep took more from your muscle than from your fat.';
+    if (t) toast('hunger16', t, 5200);
+  }
+  api.night = night; api.NIGHT = NIGHT; api.onNight = f => NIGHT.listeners.push(f);
+  /* sleep: three hours or more in a bed, by a fire, at an inn (not waiting) */
+  if (typeof finishSleep65 === 'function') { const _fs = finishSleep65; finishSleep65 = function () { const r = _fs.apply(this, arguments);
+    try { const L = typeof SLEEP65 !== 'undefined' && SLEEP65.last; if (L && L.kind !== 'wait' && L.hours > 0) { NIGHT.slept += L.hours; if (NIGHT.slept >= 3 && S.hunger16 !== false) night('sleep', NIGHT.slept); } } catch (e) { console.warn('hunger16 sleep', e); } return r; }; }
+  /* dawn: a body that did not sleep still changes, once a day, after seven */
+  HH.on('tick:filter', function (r) { try { if (!running || S.hunger16 === false || typeof gameHour !== 'function') return r; if (NIGHT.day !== dayCount && gameHour() >= 7 && gameHour() < 12) { if (NIGHT.day < 0) NIGHT.day = dayCount; else if (!night('dawn', NIGHT.slept)) NIGHT.day = dayCount; /* nothing to weigh: once is enough */ } } catch (_) {} return r; }, { id: 'claude1/hunger16:dawn', owner: 'claude1', order: 99432 });
+  /* fat stages, by body fat for the sex [G from ACE-style categories; the heaviest is the max-weight sculpt, fat 1] */
+  const FAT_ORDER = ['', 'stout', 'fat', 'very fat'];
+  const FAT_AT = { m: [.25, .30, .35], f: [.35, .40, .45] };
+  function fatStage(d) { const b = bm(d), p = b.fm / (b.fm + b.ffm), t = FAT_AT[sexOfD(d)]; return p >= t[2] ? 'very fat' : p >= t[1] ? 'fat' : p >= t[0] ? 'stout' : ''; }
+  api.fatStage = fatStage; api.FAT_ORDER = FAT_ORDER;
+  const FAT_SELF = { stout: 'You have grown stout. Your belt has moved out a hole.', fat: 'You have grown fat. The stairs and the slopes leave you short of wind.', 'very fat': 'You are very fat now. Your knees ache on the climb and your wind is gone in a few strides.' };
   /* eating: every hunger point is energy; overeating is a surplus; a feast on a wasted body is dangerous */
   { const _e = eat; eat = function (h) {
     const d = typeof playerDNA === 'function' ? playerDNA() : null, keep = d ? [d.fat, d.fit] : null, h0 = P.hunger, full0 = P.hunger >= 99 && P.thirst >= 99 && P.hp >= 99;
@@ -172,7 +220,8 @@ const HUNGER16 = (() => {
   }
   /* the per-frame part: stamina, health, strength and speed answer the stage */
   const CAP = { '': [1, 1, 1], thin: [.9, 1, .97], wasting: [.75, .85, .9], starving: [.5, .65, .8], dying: [.3, .45, .65] };
-  api.cap = () => CAP[stageOf(playerDNA())] || CAP[''];
+  const FCAP = { '': [1, 1, 1], stout: [1, 1, 1], fat: [.88, 1, .96], 'very fat': [.75, 1, .9] };
+  api.cap = () => { const d = playerDNA(), c = CAP[stageOf(d)] || CAP[''], f = FCAP[fatStage(d)] || FCAP['']; return [c[0] * f[0], c[1] * f[1], c[2] * f[2]]; };
   HH.on('tick:filter', function (r, dt) {
     try { if (S.hunger16 === false) return r; playerTick(dt || 0); if (!running || isCreative()) return r; const c = api.cap();
       if (PL.stuffed > 0) { PL.stuffed -= dt || 0; if (P.stam > 70) P.stam = 70; if (PL.stuffed <= 0) PL.stuffSaid = 0; }
@@ -238,9 +287,9 @@ const HUNGER16 = (() => {
       /* the cold */
       const sh = v.shiver16 || 0; v.shiver16 = 0; burn += sh * SHIVER_KC;
       const r0 = q(d), st0 = stageOf(d);
-      if (ate >= 1 && !s && sh < .5 && r0 >= .97 && !(d.starve1 > 0)) { sync(d); v.starve16 = ''; continue; } /* fed, well and whole: the old daily rule keeps them */
+      if (ate >= 1 && !s && sh < .5 && r0 >= .97 && !(d.starve1 > 0) && !v.fed16) { sync(d); v.starve16 = ''; continue; } /* fed, well and whole: the old daily rule keeps them */
       if (ate >= 1 && r0 < .97) ate = 1.25; /* fed again after hunger: they eat more than they burn, and fill out */
-      const fam0 = d.famine1 || 0; change(d, need * ate - burn, 0, 1); sync(d); /* what they ate, less what the day, the fever and the cold burned */
+      const fam0 = d.famine1 || 0; const given = v.fed16 || 0; v.fed16 = 0; change(d, need * ate - burn + given, 0, 1); sync(d); /* what they ate, less what the day, the fever and the cold burned */
       if ((d.famine1 || 0) > fam0) { learnFood(e, .15, 'came through the hunger alive'); try { remember68(e, 'famine16', 'Lived through the hunger of day ' + dayCount + '.'); } catch (_) {} }
       const st = stageOf(d); v.starve16 = st;
       /* fed too fast after long hunger: the body can fail [S: Schnitker 1951]; those who know eat a little at a time */
@@ -261,7 +310,7 @@ const HUNGER16 = (() => {
     const k = isCreative() ? 'bread' : FOODK.find(k => (inv[k] || 0) > 0 && ITEMS[k] && ITEMS[k].food); if (!k) { toast('hunger16', 'You have no food to give.', 2200); return; }
     if (!isCreative()) takeItem(k, 1); const pts = ITEMS[k].food.hunger || 10, d = e.v.dna, st = e.v.starve16; e.v.fed = true; e.v.unfed72 = 0;
     if (st === 'dying' && pts >= 25 && Math.random() < .12 * (1 - foodKnow(e))) { npcSay(e, '…', 2000); starveDeath(e, 'died eating the food you gave; it came too fast after the long hunger'); return; }
-    change(d, pts * KC * 1.4, 0, 0); sync(d); e.v.starve16 = stageOf(d); api.stats.fed = (api.stats.fed || 0) + 1;
+    e.v.fed16 = (e.v.fed16 || 0) + pts * KC * 1.4; api.stats.fed = (api.stats.fed || 0) + 1; /* the body takes it at night (villagersDaily) */
     try { npcSay(e, st === 'dying' ? '…God… bless you…' : 'Thank you. I hadn’t eaten in days.', 2800); } catch (_) {}
     try { remember68(e, 'fed16', 'You gave me ' + (ITEMS[k].label || k).toLowerCase() + ' when I was starving.'); } catch (_) {}
     try { if (typeof regard72 === 'function' && e.v.native63) regard72(e, 5, 'You fed one of the Keilan who was starving'); } catch (_) {}

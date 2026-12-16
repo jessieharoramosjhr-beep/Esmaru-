@@ -9,19 +9,27 @@ const ALVARO_MESH=(()=>{
  /* GPU-compressed maps first (000z-astc-textures.js), the PNG otherwise */
  function texture(name,ext='.png'){return ASTC1500.load(root+name).then(t=>t||png(name,ext));}
  function png(name,ext='.png'){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>{const active=gl.getParameter(gl.ACTIVE_TEXTURE);gl.activeTexture(gl.TEXTURE0);const prior=gl.getParameter(gl.TEXTURE_BINDING_2D),tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,texFit1411(im));gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.generateMipmap(gl.TEXTURE_2D);gl.bindTexture(gl.TEXTURE_2D,prior);gl.activeTexture(active);resolve(tx);};im.onerror=()=>reject(Error('Could not load Álvaro '+name));im.src=root+name+ext;});}
- function skinBuffer(a){const out=new Float32Array(a.length/25*28);for(let i=0,j=0;i<a.length;i+=25,j+=28){out.set(a.subarray(i,i+25),j);const b=Math.round(a[i+17]);out[j+25]=a[i+1]+data.origins[b][1];out[j+26]=[2,14,15].includes(b)?4:[3,5,16,17].includes(b)?1:[4,6,18,20].includes(b)?2:[19,21].includes(b)||b>=26?3:[7,9].includes(b)?5:[8,10].includes(b)?6:b>=22&&b<=25?7:0;out[j+27]=a[i]+data.origins[b][0];}return buffer(out);}
+ function skinArr(a,belly){const out=new Float32Array(a.length/25*28);for(let i=0,j=0,k=0;i<a.length;i+=25,j+=28,k++){out.set(a.subarray(i,i+25),j);const b=Math.round(a[i+17]);out[j+25]=a[i+1]+data.origins[b][1];out[j+26]=[2,14,15].includes(b)?4:[3,5,16,17].includes(b)?1:[4,6,18,20].includes(b)?2:[19,21].includes(b)||b>=26?3:[7,9].includes(b)?5:[8,10].includes(b)?6:b>=22&&b<=25?7:0;if(belly&&out[j+26]===0)out[j+26]=Math.min(.45,belly[k]*.45);out[j+27]=a[i]+data.origins[b][0];}return out;}
+ function skinBuffer(a){return buffer(skinArr(a));}
+ /* ALVARO_BODY (055zzp) reshapes him with fat, muscle and hunger: the reshaped arrays go back into the same buffers, once a
+    night. Region 0 (the torso) carries the belly's weight in its fraction (0..0.45, every test of it is r<.5), so his
+    normal map's abs can fade under a gut (uGut). */
+ function garmentArr(a){const out=new Float32Array(a.length/26*28);for(let i=0,j=0;i<a.length;i+=26,j+=28){out.set(a.subarray(i,i+25),j);out[j+25]=a[i+25];}return out;}
+ api.upload=function(kind,a,belly){try{if(kind==='body'){gl.bindBuffer(gl.ARRAY_BUFFER,body);gl.bufferSubData(gl.ARRAY_BUFFER,0,skinArr(a,belly));gl.bindBuffer(gl.ARRAY_BUFFER,legs1411);gl.bufferSubData(gl.ARRAY_BUFFER,0,skinArr(legsOf1411(a)));}
+   else if(kind==='arms'){gl.bindBuffer(gl.ARRAY_BUFFER,arms);gl.bufferSubData(gl.ARRAY_BUFFER,0,skinArr(a));}
+   else if(kind==='outfit'&&garment){gl.bindBuffer(gl.ARRAY_BUFFER,garment);gl.bufferSubData(gl.ARRAY_BUFFER,0,garmentArr(a));}return true;}catch(e){api.uploadError=String(e&&e.message||e);return false;}};
  function buffer(a){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);return b;}
  api.loading=(async()=>{const fetchOK=async u=>{const r=await fetch(root+u);if(!r.ok)throw Error(u+' '+r.status);return r;};
   try{
-  data=await(await fetchOK('model.json')).json();const [b,a,h,c]=await Promise.all(['mesh.bin','arms.bin','hair.bin','scalp.bin'].map(u=>fetchOK(u).then(r=>r.arrayBuffer())));
+  data=await(await fetchOK('model.json')).json();const [b,a,h,c]=await Promise.all(['mesh.bin','arms.bin','hair.bin','scalp.bin'].map(u=>fetchOK(u).then(r=>r.arrayBuffer())));api.src={body:new Float32Array(b),arms:new Float32Array(a)};
   body=skinBuffer(new Float32Array(b));{const lg=legsOf1411(new Float32Array(b));legs1411=skinBuffer(lg);api.legVertices=lg.length/25;}arms=skinBuffer(new Float32Array(a));hair=buffer(new Float32Array(h));scalp=buffer(new Float32Array(c));maps=await Promise.all(['albedo','normal','roughness'].map(n=>texture(n)));hairMaps=await Promise.all(['hair-albedo','hair-normal','hair-roughness'].map(n=>texture(n)));empty=buffer(new Float32Array(0));api.meta=data;api.ready=true;
  }catch(e){api.error=e.message;console.error('Álvaro model:',e);return;}
   // The supplied outfit (tools/alvaro/export_outfit.py): 26 floats a vertex, the body's 25 plus a sway weight that
   // the clothing spring moves, like the native garments. Without it he keeps the native clothes.
   try{if(!data.outfit)throw Error('no outfit in model.json');const [g,h]=await Promise.all(['outfit.bin','hat.bin'].map(u=>fetchOK(u).then(r=>r.arrayBuffer())));
-   garment=garmentBuffer(new Float32Array(g));hat=garmentBuffer(new Float32Array(h));garmentMaps=await Promise.all([['outfit-albedo','.jpg'],['outfit-normal','.png'],['outfit-roughness','.png']].map(([n,e])=>texture(n,e)));api.outfitReady=true;
+   garment=garmentBuffer(new Float32Array(g));api.src.outfit=new Float32Array(g);hat=garmentBuffer(new Float32Array(h));garmentMaps=await Promise.all([['outfit-albedo','.jpg'],['outfit-normal','.png'],['outfit-roughness','.png']].map(([n,e])=>texture(n,e)));api.outfitReady=true;
   }catch(e){api.outfitError=e.message;console.error('Álvaro outfit:',e);}})();
- function garmentBuffer(a){const out=new Float32Array(a.length/26*28);for(let i=0,j=0;i<a.length;i+=26,j+=28){out.set(a.subarray(i,i+25),j);out[j+25]=a[i+25];}return buffer(out);}
+ function garmentBuffer(a){return buffer(garmentArr(a));}
  const wearing=(d,ok,out)=>api.outfitReady&&is(d)&&!!api.wearFor?.(d,ok,out);
  const dims=bodyDims;bodyDims=function(d,age){const D=dims.apply(this,arguments);if(api.ready&&is(d))Object.assign(D,data.dims,{alvaroMesh:true,torso:data.origins[13][1]-data.dims.legLen-.075*data.dims.H/1.75});return D;};
  const origins=rig97Origins;rig97Origins=function(D){return D.alvaroMesh?data.origins.map(p=>p.slice()):origins.apply(this,arguments);};
@@ -48,7 +56,7 @@ const ALVARO_MESH=(()=>{
  if(uCover>.5){float r=aBody.y,y=aBody.x;bool cov=r<.5&&y>uWaist-.10&&y<uCollar||r>.5&&r<2.5||(r<.5&&y<uWaist+.08||r>4.5&&r<6.5)&&y>.065;if(cov)p.xyz-=vN*.016;}
  vP=p.xyz;vUV=aUV;vD=length(p.xyz-uCam);gl_Position=uVP*p;}`,
  `${deriv?'#extension GL_OES_standard_derivatives : enable\n':''}precision highp float;
- uniform vec4 uWear;uniform float uCollar,uWaist,uCover,uCut;uniform vec3 uUnder;uniform sampler2D uAlbedo,uNormal,uRough;uniform vec3 uLight,uSky,uCam;uniform float uAmbient,uLevel,uKeyStrength,uDirt,uBlood,uWet,uAlpha,uFeet,uHair;
+ uniform vec4 uWear;uniform float uCollar,uWaist,uCover,uCut,uGut;uniform vec3 uUnder;uniform sampler2D uAlbedo,uNormal,uRough;uniform vec3 uLight,uSky,uCam;uniform float uAmbient,uLevel,uKeyStrength,uDirt,uBlood,uWet,uAlpha,uFeet,uHair;
  varying vec2 vUV;varying vec3 vN,vP;varying float vD;varying vec4 vFace;varying vec3 vBody;${FOGF}
  void main(){if(uHair<.5){float r=vBody.y,y=vBody.x;
  bool torso=r<.5&&y>uWaist-.10&&y<uCollar;
@@ -58,7 +66,7 @@ const ALVARO_MESH=(()=>{
  if(uCover>.5&&!shoe&&(torso||sleeve||pants)){gl_FragColor=vec4(post(uUnder*(uSky*max(.16,uAmbient)*.55+.35)*max(.6,uLevel),vD),uAlpha);return;}
  if(uWear.x>.5&&(torso||sleeve)||uWear.z>.5&&pants||uWear.w>.01&&shoe)discard;}
  if(uCut>-9.&&vFace.y>uCut)discard;
- vec3 n=normalize(vN);${deriv?`if(uHair<1.5){vec3 pX=dFdx(vP),pY=dFdy(vP);vec2 tX=dFdx(vUV),tY=dFdy(vUV);vec3 T=pX*tY.y-pY*tX.y,B=-pX*tY.x+pY*tX.x;float inv=inversesqrt(max(dot(T,T),dot(B,B))+.000001);vec3 nm=texture2D(uNormal,vUV).xyz*2.-1.;nm.y=-nm.y;n=normalize(n*max(.2,nm.z)+T*inv*nm.x*.65+B*inv*nm.y*.65);}`:''}
+ vec3 n=normalize(vN);${deriv?`if(uHair<1.5){vec3 pX=dFdx(vP),pY=dFdy(vP);vec2 tX=dFdx(vUV),tY=dFdy(vUV);vec3 T=pX*tY.y-pY*tX.y,B=-pX*tY.x+pY*tX.x;float inv=inversesqrt(max(dot(T,T),dot(B,B))+.000001);vec3 nm=texture2D(uNormal,vUV).xyz*2.-1.;nm.y=-nm.y;float abs16=1.-uGut*clamp(vBody.y/.45,0.,1.)*float(vBody.y<.5)*float(uHair<.5);n=normalize(n*max(.2,nm.z)+(T*inv*nm.x+B*inv*nm.y)*.65*abs16);}`:''}
  vec3 c=uHair>1.5?vec3(.07,.035,.018):texture2D(uAlbedo,vUV).rgb;if(uHair<.5&&vFace.w>.7&&vFace.z<-.065){float mark=1.-smoothstep(.00065,.00115,length(vFace.xy-vec2(.047,.058)));c=mix(c,c*vec3(.28,.23,.20),mark*.9);}float diff=max(0.,(dot(n,normalize(uLight))+.15)/1.15);
  vec3 lit=uSky*max(.16,uAmbient)*.55+vec3(1.,.94,.84)*diff*max(.1,uKeyStrength)*.95;
  float h=vP.y-uFeet,grain=.5+.5*sin(vP.x*127.+vP.z*47.)*sin(vP.y*139.);float dirt=uDirt*(.3+.4*grain)*(.2+.8*(1.-smoothstep(.1,.9,h)));c=mix(c,c*vec3(.43,.34,.25),clamp(dirt,0.,.65));
@@ -81,7 +89,7 @@ const ALVARO_MESH=(()=>{
   const outfit=eff||d.out[ok]||d.out.everyday,cover=!original.armsOnly63,W=cover&&!legsOnly&&wearing(d,ok,outfit)?api.wearFor(d,ok,outfit):null;
   if(W)gl.uniform4f(pr.u.uWear,1,2,1,.30);else gl.uniform4f(pr.u.uWear,cover&&outfit.top!=='bare'?1:0,outfit.sleeves==='short'?1:2,cover&&['trousers','hose'].includes(outfit.bottom)?1:0,cover&&outfit.shoes!=='bare'?(outfit.shoes==='boots'?.30:.08):0);gl.uniform1f(pr.u.uCollar,data.origins[14][1]-.035);gl.uniform1f(pr.u.uWaist,data.origins[0][1]);
   const sw=old.uSw?gl.getUniform(old.p,old.uSw):null;gl.uniform3f(pr.u.uSw,sw?.[0]||0,sw?.[1]||0,sw?.[2]||0);const under=data.outfit?.sleeveColor||[.4,.3,.27];gl.uniform3f(pr.u.uUnder,under[0]*.45,under[1]*.45,under[2]*.45);
-  gl.uniform1f(pr.u.uCover,W?1:0);gl.uniform1f(pr.u.uSwOn,0);gl.uniform1f(pr.u.uCut,-99);
+  gl.uniform1f(pr.u.uCover,W?1:0);gl.uniform1f(pr.u.uSwOn,0);gl.uniform1f(pr.u.uCut,-99);if(pr.u.uGut)gl.uniform1f(pr.u.uGut,api.gut||0);
   setFogU(pr,L.fogNear,L.fogFar,L.fogCol);const cull=gl.isEnabled(gl.CULL_FACE);gl.disable(gl.CULL_FACE);gl.uniform1f(pr.u.uHair,0);gl.drawArrays(gl.TRIANGLES,0,original.armsOnly63?data.armVertices:legsOnly?api.legVertices:data.vertices);gl.uniform1f(pr.u.uCover,0);
   const layout=stride=>{for(const [name,size,offset]of[['aP0',3,0],['aP1',3,12],['aP2',3,24],['aP3',3,36],['aNor',3,48],['aUV',2,60],['aJ',4,68],['aW',4,84]])gl.vertexAttribPointer(pr.a[name],size,gl.FLOAT,false,stride,offset);};
   const bindMaps=m=>{for(let i=0;i<3;i++){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,m[i]);}gl.activeTexture(gl.TEXTURE0);};

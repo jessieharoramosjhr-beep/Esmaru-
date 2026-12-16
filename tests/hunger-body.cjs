@@ -7,7 +7,7 @@
    - Famine teaches food know-how; a death by hunger leaves a lean body that dries (ROT16) and witnesses who learn.
    - On the pad: A beside a starving villager, "Give ... food"; they fill out a little and remember it.
    Screenshots go to qa/hunger-body. Run: node tests/hunger-body.cjs */
-process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
+process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.PERSIST = process.env.PERSIST ?? '1'; process.env.MUTE = process.env.MUTE ?? '1'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'hunger-body'); fs.mkdirSync(OUT, { recursive: true });
 const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 1500000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
@@ -31,7 +31,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     return Object.assign({stages:seen,r:+HUNGER16.ratio(d).toFixed(3),st:d.starve1||0,fat:d.fat,fit:d.fit,cap:HUNGER16.cap()},__h16shape(d))})()`);
   console.log('    fast', JSON.stringify(fast));
   ok(['thin', 'wasting', 'starving', 'dying'].every(s => fast.stages.includes(s)), 'no food: thin > wasting > starving > dying (' + fast.stages.join(' > ') + ')');
-  ok(fast.thigh < base.thigh * .8 && fast.arm < base.arm * .8 && fast.belly < base.belly, 'the starved body is far thinner than the base model (thigh ' + (fast.thigh / base.thigh).toFixed(2) + ', arm ' + (fast.arm / base.arm).toFixed(2) + ', belly ' + (fast.belly / base.belly).toFixed(2) + ')');
+  /* a man ends at Jessie's starved sculpt (055zzh, Dec 16): about .73 of the fed thigh and .83 of the arm */
+  ok(fast.thigh < base.thigh * .85 && fast.arm < base.arm * .9 && fast.belly < base.belly, 'the starved body is far thinner than the base model (thigh ' + (fast.thigh / base.thigh).toFixed(2) + ', arm ' + (fast.arm / base.arm).toFixed(2) + ', belly ' + (fast.belly / base.belly).toFixed(2) + ')');
   ok(fast.cap[0] < .5 && fast.cap[2] < .8, 'the dying can barely run or walk (stamina ' + fast.cap[0] + ', speed ' + fast.cap[2] + ')');
   await G(`(P.stam=100,P.hp=100,1)`); await page.waitForTimeout(800);
   const capped = await J(`({stam:P.stam,hp:P.hp})`); ok(capped.stam <= 31 && capped.hp <= 46, 'stamina and health are held down while dying (' + JSON.stringify(capped) + ')');
@@ -42,6 +43,18 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(feast.fat > feast.f0 + .08 && Math.abs(feast.fit - feast.m0) < .05, 'eating far more than you need, idle, makes you fat (fat ' + feast.f0 + ' > ' + feast.fat + ', muscle ' + feast.fit + ')');
   const work = await J(`(()=>{const d=playerDNA();delete d.bm16;d.fat=.35;d.fit=.4;HUNGER16.bm(d);for(let k=0;k<12;k++){HUNGER16.change(d,-77*343*.05,.08,1);HUNGER16.sync(d)}return{fat:d.fat,fit:d.fit}})()`);
   ok(work.fit > .45 && work.fat < .35, 'climbing, running and fighting on a little less food: more muscle, less fat (' + JSON.stringify(work) + ')');
+  /* every night: the day's surplus waits in the ledger and the body takes it in its sleep */
+  await G(`(()=>{const d=playerDNA();delete d.bm16;delete d.starve1;delete d.day16;d.fat=.35;d.fit=.4;HUNGER16.bm(d);window.__w0=HUNGER16.bm(d).fm;P.hunger=100;HUNGER16.PL.kin+=77*343*.8;HUNGER16.PL.kout=0;HUNGER16.PL.acc=5;return 1})()`);
+  await page.waitForTimeout(1500);
+  const nightly = await J(`(()=>{const d=playerDNA(),w0=window.__w0;
+    const day=d.day16?Object.assign({},d.day16):null,mid=HUNGER16.bm(d).fm;if(d.day16)d.day16.days=Math.max(d.day16.days,1);/* a whole day goes by before a night in play */const o=HUNGER16.night('sleep',8);
+    /* a night without sleep while losing: more of the loss is muscle */
+    const lean=sl=>{delete d.bm16;d.fat=.35;d.fit=.4;HUNGER16.bm(d);d.day16={kcal:-77*343*.6,train:0,days:1};const m0=HUNGER16.bm(d).ffm;HUNGER16.night(sl?'sleep':'dawn',sl);return +(m0-HUNGER16.bm(d).ffm).toFixed(3)};
+    const slept=lean(8),awake=lean(0);delete d.bm16;d.fat=.35;d.fit=.4;HUNGER16.bm(d);return{day,w0,mid,after:o&&HUNGER16.bm(d)&&o.dFat,slept,awake,fat:o&&o.fat}})()`);
+  console.log('    nightly', JSON.stringify(nightly));
+  ok(nightly.day && nightly.day.kcal > 0 && Math.abs(nightly.mid - nightly.w0) < 1e-6, 'a feast waits in the day\'s ledger; the body has not changed by evening (ledger ' + (nightly.day && nightly.day.kcal) + ' kcal)');
+  ok(nightly.after > .5, 'in the night the body takes it: fat up ' + nightly.after + ' kg');
+  ok(nightly.awake > nightly.slept * 1.3, 'a night without sleep while losing costs more muscle (' + nightly.awake + ' vs ' + nightly.slept + ' kg lean)');
   /* the old rule: an empty bar drained health in about a minute; now the body pays */
   await G(`(()=>{const d=playerDNA();delete d.bm16;d.fat=.35;d.fit=.4;HUNGER16.bm(d);P.hunger=0;P.thirst=100;P.hp=100;return 1})()`); await page.waitForTimeout(6000);
   const bar = await J(`({hp:P.hp,fm:HUNGER16.bm(playerDNA()).fm})`);
@@ -53,8 +66,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     P.hunger=5;HUNGER16.voice(HUNGER16.stageOf(d));out.a=PALE_VOICE.last&&PALE_VOICE.last.key;PALE_VOICE.reset();
     const keep=Object.assign({},inv);for(const k in inv)if(ITEMS[k]&&ITEMS[k].food)delete inv[k];HUNGER16.voice('starving');out.b=PALE_VOICE.last&&PALE_VOICE.last.key;PALE_VOICE.reset();
     inv.bread=1;HUNGER16.voice('starving');out.c=PALE_VOICE.last&&PALE_VOICE.last.key;Object.keys(inv).forEach(k=>delete inv[k]);Object.assign(inv,keep);PALE_VOICE.reset();P.hunger=80;return out})()`);
-  await page.waitForTimeout(2500);
-  const vb = await J(`typeof PALE_VOICE==='undefined'?{}:{hungry:!!PALE_VOICE.buffers.hungry16,bread:!!PALE_VOICE.buffers.breadless16,err:PALE_VOICE.err||null}`);
+  /* his lines decode one at a time behind the others (055zjv); at software-rendering speed that takes a while */
+  let vb = {}; for (let i = 0; i < 48; i++) { await page.waitForTimeout(2500);
+    vb = await J(`typeof PALE_VOICE==='undefined'?{}:{hungry:!!PALE_VOICE.buffers.hungry16,bread:!!PALE_VOICE.buffers.breadless16,err:PALE_VOICE.err||null,loaded:!!PALE_VOICE.loaded}`);
+    if ((vb.hungry && vb.bread) || vb.loaded || !vo.founder) break; }
   console.log('    voice', JSON.stringify(vo), JSON.stringify(vb));
   if (vo.founder === 'pc.founder') {
     ok(vo.a === 'hungry16' && vo.b === 'breadless16' && vo.c === 'hungry16', 'Alvaro curses an empty stomach, and wasting with nothing to eat says “Ni un maldito pedazo de pan” (' + [vo.a, vo.b, vo.c].join(', ') + ')');
@@ -80,11 +95,13 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
   /* MORTAL16: the same cold night, one fed and one starving */
   const cold = await J(`(()=>{const a=__h16prep(${JSON.stringify(two[0])},'');S.mortal16=false;a.v.native63=false;const K=MORTAL16.kh(a);for(const k in K)K[k]=.2;
-    const F=WEB16.F;let pk=-1,pa=0;for(let i=0;i<WEB16.N;i++)if(F.land[i]&&F.alt[i]>pa){const x=(i%WEB16.GX)*8+4,z=Math.floor(i/WEB16.GX)*8+4;if(MORTAL16.fireHeat(x,z)>0)continue;pa=F.alt[i];pk=i}
-    const x=(pk%WEB16.GX)*8+4,z=Math.floor(pk/WEB16.GX)*8+4,day0=dayCount;dayCount=Math.floor((dayCount-1)/32)*32+27;WEB16.setRegime('front',true);tod=.02;
+    /* the five highest bare spots, away from any fire; the first where an ordinary body actually gets cold that night */
+    const F=WEB16.F,cand=[];for(let i=0;i<WEB16.N;i++)if(F.land[i]){const x=(i%WEB16.GX)*8+4,z=Math.floor(i/WEB16.GX)*8+4;if(MORTAL16.fireHeat(x,z)>0)continue;cand.push([F.alt[i],x,z])}cand.sort((p,q)=>q[0]-p[0]);
+    const day0=dayCount;dayCount=Math.floor((dayCount-1)/32)*32+27;WEB16.setRegime('front',true);tod=.02;let x=0,z=0;
     /* the same person, the same night, twice: fed, then starving */
     const night=st=>{a.v.m16=null;a.v.starve16=st;const log=[];for(let h=0;h<10;h++){WEB16.W.front=.85;a.x=x;a.z=z;a.y=groundY(Math.floor(x),Math.floor(z))+1;a.v.inside=false;a.v.sleeping=false;a.hidden=false;MORTAL16.step(a,.25);log.push(+a.v.m16.core.toFixed(2))}return log};
-    const f=night(''),s=night('starving');a.v.m16=null;a.v.starve16='';S.mortal16=true;dayCount=day0;return{fed:f[f.length-1],starving:s[s.length-1],sa:'starving',fl:f.slice(0,5),sl:s.slice(0,5)}})()`);
+    let f=null;for(const c of cand.slice(0,5)){x=c[1];z=c[2];f=night('');if(f[f.length-1]<36.5)break}
+    const s=night('starving');a.v.m16=null;a.v.starve16='';S.mortal16=true;dayCount=day0;return{fed:f[f.length-1],starving:s[s.length-1],sa:'starving',fl:f.slice(0,5),sl:s.slice(0,5)}})()`);
   console.log('    cold', JSON.stringify(cold));
   ok(cold.starving < cold.fed - .3, 'a starving body loses heat faster than a fed one on the same night (core ' + cold.starving + ' vs ' + cold.fed + ')');
   const stock0 = await J(`town.stock.bread||0`); await G(`(town.stock.bread=9999,1)`);
@@ -153,11 +170,17 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     console.log('    keilan menu', JSON.stringify(kmenu));
     if (kmenu.some(t => /Hold out food/.test(t))) { await page.evaluate(async () => !!(await window.__padChoose('Hold out food'))).catch(() => false); await page.waitForTimeout(900);
       ok((await J(`HUNGER16.stats.fed||0`)) > f0, 'a starving Keilan before contact: Y, then "Hold out food." feeds them'); }
-    else console.log('    (no gesture exchange here: contact already made or the landing is over)');
+    else { console.log('    (no gesture exchange here: contact already made or the landing is over)'); await page.evaluate(() => window.__padPress(1, 120)).catch(() => {}); await page.waitForTimeout(900); } /* B closes the action menu Y opened */
     await page.screenshot({ path: path.join(OUT, '2b-holding-out-food.png') }); await clear(); }
   await page.screenshot({ path: path.join(OUT, '2-feeding-a-starving-villager.png') });
-  const after = await J(`(()=>{const e=ents.find(e=>e.v&&e.v.name===${JSON.stringify(fed)});return{r:HUNGER16.ratio(e.v.dna),fed:HUNGER16.stats.fed||0,dead:!!e.dead}})()`);
-  ok(after.fed > 0 && (after.dead || after.r > r0), 'the food goes into them (' + r0.toFixed(3) + ' > ' + (+after.r).toFixed(3) + ')');
+  /* the meal goes into the body at night, like everyone's: their day is run for them alone */
+  /* the same day twice, once without the meal: in a short town one meal slows the loss rather than reversing it */
+  const after = await J(`(()=>{const e=ents.find(e=>e.v&&e.v.name===${JSON.stringify(fed)});const given=e.v.fed16||0,d=e.v.dna,K=['bm16','_s16','fat','fit','starve1','famine1'],V=['starve16','fed','unfed72'];
+    const snap=()=>({d:JSON.stringify(K.map(k=>d[k])),v:JSON.stringify(V.map(k=>e.v[k]))}),back=s=>{JSON.parse(s.d).forEach((x,i)=>{if(x===null||x===undefined)delete d[K[i]];else d[K[i]]=x});JSON.parse(s.v).forEach((x,i)=>{if(x===null||x===undefined)delete e.v[V[i]];else e.v[V[i]]=x})};
+    const s0=snap(),rnd=Math.random;Math.random=()=>.99;let rNo=null;try{e.v.fed16=0;HUNGER16.daily([e]);rNo=HUNGER16.ratio(d);back(s0);e.v.fed16=given;if(!e.dead)HUNGER16.daily([e])}finally{Math.random=rnd}
+    return{r:HUNGER16.ratio(d),rNo,fed:HUNGER16.stats.fed||0,dead:!!e.dead,given:Math.round(given)}})()`);
+  console.log('    fed at night', JSON.stringify(after));
+  ok(after.fed > 0 && (after.dead || after.r > after.rNo), 'the food goes into them: the same day without it leaves them thinner (' + (+after.rNo).toFixed(3) + ' < ' + (+after.r).toFixed(3) + ')');
 
   /* draw a starved villager in view for the eye */
   await G(`(tod=.45,1)`);

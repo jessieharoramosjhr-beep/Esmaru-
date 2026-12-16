@@ -209,3 +209,130 @@ Hunger is not a separate bar. It takes from, and gives to, the systems already i
     eats slowly and avoids the risk.
   - **[G]** Feeding a starving villager yourself is an action on the pad: "Give … food". A feast for the dying can
     kill them; small food is safe. They remember who fed them.
+
+## 7. Weight that changes overnight, fat that insulates, abs, clothes
+
+Jessie (15 Dec):
+- "I want weight to change every night."
+- "Make sure this applies to Álvaro too."
+- "If he gets too fat he has to get new clothes and people will comment; you have to get clothes made on the island."
+- "Smooth out any abs if the players have a gut."
+- The max-weight sculpts: "use the max fat for Álvaro too, make sure to make into between states".
+
+### The nightly weigh-in (055zzj)
+- **[S] Sleep and loss:** dieting on short sleep (5.5 h) lost 55% less fat and 60% more fat-free mass than on 8.5 h.
+  Nedeltcheva et al. 2010, *Ann Intern Med*, https://pmc.ncbi.nlm.nih.gov/articles/PMC2951287/ .
+  - [G] Under 4 h of sleep while in deficit, the lean share of a loss is raised 1.6×.
+- **[G] The daily ledger:** food and work add up through the day. The body changes once, at sleep (3 h or more) or at
+  dawn if he never slept. Nobody gains weight between two bites.
+
+### Fat as insulation (055zze, MORTAL16)
+- **[S]** Subcutaneous fat is a large part of the body's insulation in cold water and air. Hayward & Keatinge 1981,
+  *J Physiol*, https://pmc.ncbi.nlm.nih.gov/articles/PMC1244044/ .
+- **[G]** Cold loss is × (1 − 0.3·fat above average); heat gain is × (1 + 0.3·fat).
+
+### Mass and work
+- **[S]** The absolute energy cost of walking rises with body mass. a study of obesity and the energy cost of walking,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC3656435/ .
+- **[G]** Climbing burn is scaled by total mass over the healthy weight. Very fat lowers the stamina cap a little
+  (fat ×0.88, very fat ×0.75).
+
+### The max-weight sculpts (055zzh, 055zzi)
+- Jessie's heaviest man and woman were fitted to MakeHuman with `fit_body.py --forearm`:
+  - man: 1.08 mm mean, 3.3 mm p95;
+  - woman: 0.87 mm mean, 2.6 mm p95.
+- They are blended sculpt → max sculpt by `t = (fat − .35)/.65`, so every state in between exists. Past fat 1 the
+  generic fat goes on.
+- **[G] The sex's pattern leads on the way.** Each region moves toward the max sculpt by `t^(1/gain)`, with the §1
+  gains (men: belly 1.75, waist 1.45, thighs .6; women: hips 1.3, buttocks 1.35, thighs 1.3). Every region reaches the
+  sculpt together at the end, but a man's belly gets there first, as §1's sources say men store fat.
+- **Álvaro (055zzp):**
+  - two MakeHuman bodies are built from copies of his DNA, one at the fat he was sculpted with and one as he is now;
+  - the ratio of their girths around each bone is applied around his own bones, blended by his skin weights;
+  - his head, hands and feet stay as sculpted;
+  - **[G] his trunk follows fat and hunger, not lost muscle.** MakeHuman's muscle axis keeps body weight constant, so
+    its muscular trunk is a lean one; when he loses muscle (his sculpt is very muscular, .79), the model puts that fat
+    back on and his belly grew 16% while he starved. Fat has its own slider here, so on the trunk muscle loss is held
+    at his sculpted level. His arms and legs still waste. Measured: starving nights take his belly from .140 to .124 m.
+  - **Gap:** the same muscle-axis effect applies to every villager whose muscle drops while starving. The starvation
+    terms in 055zzi (fat first, the hollow belly, the waist) outweigh it in the renders so far, but it is not
+    separately corrected.
+
+### The starved sculpt (055zzh, 055zzi)
+- On 16 Dec Jessie sent a starved man and a starved woman (`source/characters/{man,woman}-base/*-starved.blend`).
+  They were fitted the same way (`fit_body.py`; woman 0.76 mm mean, 2.23 mm p95) and are stored as targets only
+  (`game/characters/{man,woman}-base/starved.json`).
+- Later the same day Jessie sent a thinner, skeletal man as the men's starved body (0.88 mm mean, 2.60 mm p95). The
+  first starved man became the men's halfway body (`man-starved-mid.blend`, `starved-mid.json`, 0.83 mm mean).
+- **[G] Starving ends at that body.** As `starve1` (055zzj: 0 to 1, near death at 1) rises, a body moves
+  from its sculpt toward that sex's starved sculpt, and at 1 it is that body.
+  - The generic thinness it stands for (MakeHuman's low-fat and low-muscle macros) fades out for the same share, so the
+    body is not thinned twice.
+  - So does 055zzi's generic starvation (fat past the base, the hollow belly, the narrowed waist and limbs, the
+    deflation), and so does the generic flattening of the breasts for women.
+- **Halfway (both sexes):** Jessie also sent a woman halfway to starved (`woman-starved-mid.blend`, 0.95 mm mean). With
+  a halfway body, starving runs from the sculpt to the halfway body over `starve1` 0 to ½, then on to the starved body. `starve1`
+  ½ is a ratio of about .785 of healthy weight, roughly a fifth of the body gone. **[G]**
+- Álvaro takes it through the same copy of his DNA that gives him the max weight.
+- **Each extra sculpt wears its own underwear.** At load, its difference from the base target is smoothed over the
+  body's surface (8 passes), so neither sculpt's band or briefs leaves a ridge for the base sculpt's skin to catch on.
+- **One set of underwear.** The supplied bodies wear their own band and braies, so the native band and underlinen that
+  a bare top or bare legs add (011 `mbGarments`) are no longer drawn over them. Doubled, the two drifted apart as the
+  body changed: the nipples and hips pushed through the native cloth on thin, dark-skinned women. The linen is now
+  coloured per vertex, so a hem on the decimated skin reads as a soft line rather than a sawtooth.
+- **Limit:** the detailed skin stays bound to the original sculpt, so the starved sculpt sets the shape but its own fine
+  relief (ribs, collarbones) does not print through.
+
+### Abs under a gut
+- **[S weak]** Abdominal definition shows at roughly 6–15% body fat for men and 14–22% for women. These are fitness and
+  coaching sources only; no peer-reviewed threshold was found.
+- **[G]** The abs fade from 20% to 30% for men and from 30% to 40% for women:
+  - the two supplied bodies: offsets blend toward a smoothed copy on the belly;
+  - Álvaro: the normal map's strength fades on the belly (`uGut`).
+
+### Clothes, period sources (for CLOTHFIT16)
+- **[S] Tailors and doublet-makers:** made-to-measure tailoring was a guild trade in Castile. The 1485 ordinances of
+  Burgos regulate *sastres*, *jubeteros* (doublet-makers) and *tundidores* (Studia Historica). In Granada, *sastres* and
+  *jubeteros* were separate trades. Doublet and hose made the period's close silhouette (the court of Juan II).
+- **[S] Second-hand clothes:** dealers in used clothes were a regular trade (Laumonier, Montpellier, the *pelhiers*).
+- **[S] Tamarco:** a tubular goatskin garment, sewn with goat-gut thread and bone awls; women wore it shorter. RAE,
+  *Tesoro de los diccionarios históricos* (TDHLE); Gobierno de Canarias, Medusa.
+- **Gaps:**
+  - No 15th-century source was found on seam allowances or letting clothes out.
+  - Nothing Castile-specific was found on gluttony (*gula*) and fatness beyond the general sin.
+  - Bride-fattening on Gran Canaria is told in later accounts but was not confirmed in the harimaguadas sources read,
+    so it is not used.
+
+## 8. The Pale's bodies (055zzq, PALE16)
+Jessie, 16 Dec: "the dumb ones should be starving and the smart ones should be muscular and average like Alvaro"; "the
+really smart ones need to be max weight".
+- **[G] The tie is the game's fiction.** A Pale's mind (`mind72`: what it has eaten plus its base) already sets whether
+  it is feral (below 2), speaking (2 to 4) or whole (5 and up). Its body now follows the same tiers through the shared
+  body model (BODYCOMP16 and Jessie's sculpts), not a separate mesh:
+  - feral: starving (`starve1` .9, fat .04, muscle .25), toward the starved man and woman;
+  - speaking: Álvaro's build as sculpted (fat .33, muscle .79);
+  - whole: max weight (fat 1, muscle .6), toward the max-weight sculpts.
+- **[G] It changes at night, like people's.** Each game day a Pale's body takes a step toward its tier: .3 of the way,
+  or .6 if it ate in the last day (`eatCorpse71`, `feedLiving71`). A Pale seen for the first time, or from an old save,
+  takes its body at once. One with no record in the camp's ledger counts as feral.
+- **Food drives the mind too.** Jessie: "the only reason there is dumb pale ones is lack of food"; "they get their
+  memories, they can still become dumb again till they eat".
+  - **[S]** Starvation dulls the mind. In the Minnesota experiment (Keys 1950), starved men reported poor concentration,
+    alertness and judgment, and on refeeding the complex mental symptoms were slow to clear
+    ([Kalm & Semba 2005, J Nutr 135:1347](https://pubmed.ncbi.nlm.nih.gov/15930436/);
+    [APA Monitor 2013](https://www.apa.org/monitor/2013/10/hunger)).
+  - **[G]** A Pale keeps every memory it has eaten, but hunger dims what it can use: free for a day after its last
+    meal (the record's `fedAt`, set by every kind of meal), then down to nothing over three more days, when it is feral.
+    One meal and it is itself again. That instant return is the game's rule, faster than real refeeding.
+  - `mind72` is wrapped, so speech, bonds, night visits and families follow the dimmed mind; the body steps toward the
+    same tier each night. Old saves start the hunger clock when the update first counts a Pale (`q.dim16`), so no Pale
+    wakes up feral on load.
+  - The player is told when a Pale in view slips or comes back (`pale16-dim`, `pale16-wake` in the record).
+  - **Gap:** whether judgment and concentration fully returned to normal after refeeding was not confirmed from the full
+    Kalm & Semba text.
+- **[G] Weight in a fight.** Health scales with the body: starving ×.8, fed ×1.1, max weight ×1.4. Max weight also
+  moves at ×.8 speed. A Pale between tiers sits between in both.
+- **[G] What the player is told.** The first time each kind comes within 14 m and in view, one line says what the body
+  shows (once per kind per world, logged as `pale16-seen`).
+- **Gap:** no real-world source applies. Starvation and obesity themselves follow the sourced sections above; their
+  link to a Pale's mind does not.

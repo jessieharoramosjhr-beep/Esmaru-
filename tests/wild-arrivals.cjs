@@ -17,8 +17,13 @@ const server = http.createServer((req, res) => {
 module.exports = (async () => {
   await new Promise(r => server.listen(0, r));
   const url = `http://localhost:${server.address().port}/index.html${process.env.QS || ''}`;   /* QS="?island=320x80": the island test link */
-  const browser = await chromium.launch({ args: [...(process.env.MEM ? ['--enable-precise-memory-info', '--js-flags=--expose-gc'] : []), '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, serviceWorkers: 'block', ...(process.env.TOUCH ? { hasTouch: true, isMobile: true } : {}), deviceScaleFactor: process.env.HIRES || ((process.env.POSE || process.env.START_ONLY) && !process.env.PAD) ? 2 : 1 });
+  const ARGS = [...(process.env.MEM ? ['--enable-precise-memory-info', '--js-flags=--expose-gc'] : []), '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', ...(process.env.MUTE ? ['--mute-audio'] : [])]; /* MUTE=1: no sound out (headless Chrome's audio service lives in the browser process) */
+  const OPTS = { viewport: { width: 1280, height: 720 }, serviceWorkers: 'block', ...(process.env.TOUCH ? { hasTouch: true, isMobile: true } : {}), deviceScaleFactor: process.env.HIRES || ((process.env.POSE || process.env.START_ONLY) && !process.env.PAD) ? 2 : 1 };
+  /* PERSIST=1: a profile on disk. A private context keeps its storage and HTTP cache in the browser process's memory, which
+     in this container has grown past 5 GB while the island loads and taken the browser down with it */
+  let browser, ctx;
+  if (process.env.PERSIST) { const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'esmaru-profile-')); ctx = await chromium.launchPersistentContext(dir, { args: ARGS, ...OPTS }); browser = { close: async () => { await ctx.close(); fs.rmSync(dir, { recursive: true, force: true }); } }; }
+  else { browser = await chromium.launch({ args: ARGS }); ctx = await browser.newContext(OPTS); }
   await ctx.addInitScript(() => { window.__HH_TEST = 1; });
   if (process.env.LS) await ctx.addInitScript(o => { for (const [k, v] of Object.entries(JSON.parse(o))) localStorage.setItem(k, v); }, process.env.LS);   /* LS='{"hh_ws":"320"}': settings before the game loads */
   if (process.env.LSONCE) await ctx.addInitScript(o => { if (sessionStorage.getItem('__lsonce')) return; sessionStorage.setItem('__lsonce', '1'); for (const [k, v] of Object.entries(JSON.parse(o))) localStorage.setItem(k, v); }, process.env.LSONCE);   /* LSONCE: the same, on the first load only (survives the game's own reloads) */
@@ -27,7 +32,7 @@ module.exports = (async () => {
   /* PAD=1: a virtual standard gamepad the game reads like a real one; tests press it with window.__padPress(button, ms) */
   /* the game is played on a virtual Xbox controller (PAD=0 for mouse and keyboard) */
   if (process.env.PAD !== '0') await require('./xbox-pad.cjs').install(ctx);
-  const page = await ctx.newPage(), errors = [];
+  const page = (process.env.PERSIST && ctx.pages()[0]) || await ctx.newPage(), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   if (process.env.PROBE) setInterval(() => page.evaluate(process.env.PROBE).then(r => console.log('probe', Math.round(process.uptime()) + 's', r), () => {}), 5000).unref();   /* PROBE='expr': logged every 5 s from the start */
   page.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
