@@ -64,7 +64,14 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const look = async (x, z, y, yaw, pitch) => { await G(`(() => { try { setCamera63('first'); } catch (_) {} P.x = ${x}; P.z = ${z}; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + ${y}; P.vx = P.vy = P.vz = 0; P.yaw = ${yaw}; P.pitch = ${pitch}; tod = .42; WX.r = 0; return 1; })()`); };
   const sky = async (y, pitch) => { await G(`(() => { try { setCamera63('third'); } catch (_) {} paused = true; P.x = ${X} - 2; P.z = ${Z} + 9; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + ${y}; P.vx = P.vy = P.vz = 0; P.yaw = Math.PI; P.pitch = ${pitch}; return 1; })()`); };
   await look(X - 13, Z + .5, .05, -Math.PI / 2, -.18); await shot('1-lane-eye');
-  if (process.env.WP_DBG) { /* lighting trace for stripes along the lane: 3 flat ground colour, 4 baked sun (vL.x), 5 baked shade x AO (vL.z) */
+  if (process.env.WP_DBG) { /* mesh dump across the lane at x = X-8: every vertex in that metre with its light (aL) */
+    const md = await J(`(() => { const x0 = ${X} - 8, c = chunks.find(c => c.cx === Math.floor(x0 / CH) && c.cz === Math.floor(${Z} / CH)); const m = meshChunk(c), V = m.V, out = [];
+      for (let i = 0; i < V.length; i += 8) { if (V[i] < x0 - .01 || V[i] > x0 + 1.01 || V[i + 2] < ${Z} - 3 || V[i + 2] > ${Z} + 5) continue; out.push([+V[i].toFixed(1), +V[i + 1].toFixed(2), +V[i + 2].toFixed(1), +V[i + 5].toFixed(2), +V[i + 6].toFixed(2), +V[i + 7].toFixed(2), V[i + 3] < -.5 ? 'n' : 'b']); }
+      const cells = []; for (let z = ${Z} - 3; z <= ${Z} + 4; z++) { const i = x0 + z * SX, h = terrainHeights[i]; cells.push([z, h, roadT[i], roadG[i], roadFoot[i], natTop(world[IDX(x0, h, z)], x0, h, z) ? 1 : 0, +(RF.w[x0 + z * RFW] || 0).toFixed(2), +(RF.y && RF.y[x0 + z * RFW] || 0).toFixed(2)]); }
+      return { n: out.length, cells, v: out.slice(0, 90) }; })()`);
+    console.log('    meshdump', JSON.stringify(md));
+
+    /* lighting trace for stripes along the lane: 3 flat ground colour, 4 baked sun (vL.x), 5 baked shade x AO (vL.z) */
     for (const m of [3, 4, 5]) { await G(`WORN16.dbg = ${m}`); await look(X - 13, Z + .5, .05, -Math.PI / 2, -.18); await shot('dbg-' + m); }
     await G('WORN16.dbg = 0'); }
   await look(X + .5, Z - 11, .05, Math.PI, -.22); await shot('2-footpath-to-crossing');
