@@ -82,6 +82,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     console.log('    hn', JSON.stringify(await J(`({ SY, hnV: L116.hnV === worldVer, hnRF: L116.hnRF === RF.y, der: L116.der, tod })`)));
     await G('WORN16.dbg = 3; S.light116 = false'); await look(X - 13, Z + .5, .05, -Math.PI / 2, -.18); await shot('dbg-3-l116off');
     await G('S.light116 = true'); await look(X - 13, Z + .5, .05, -Math.PI / 2, -.18); await G('tod = .5'); await shot('dbg-3-noon');
+    console.log('    roadStats', JSON.stringify(await J('HH.routes1208.state.roadStats || null')));
+    await G('window.__drm16 = drawRoadMesh; drawRoadMesh = function () {}; tod = .42'); await look(X - 13, Z + .5, .05, -Math.PI / 2, -.18); await shot('dbg-3-noroadmesh');
+    await G('drawRoadMesh = window.__drm16');
     await G('WORN16.dbg = 0'); }
   await look(X + .5, Z - 11, .05, Math.PI, -.22); await shot('2-footpath-to-crossing');
   await sky(9, -1.0); await shot('3-crossings-above');

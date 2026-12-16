@@ -139,6 +139,16 @@
     if (!any) return;
     for (const c of EDGE116.cells.values()) { const it = c.it; let w = 0; for (let i = 0; i < it.length; i++) { const q = it[i], X = Math.floor(q[1] * R), Z = Math.floor(q[3] * R); if (X >= 0 && Z >= 0 && X < N && Z < N && M[X + Z * N]) { A.cleared++; EDGE116.n--; continue; } it[w++] = q; } it.length = w; }
   }
+  /* the old road dressing (009 roadExtras) still laid, along every footpath and lane, two dark mud strips each side (baked
+     shade .44 and .62), two wheel-rut strips down a lane and a pale grit line down a footpath: the parallel stripes left in
+     the shots once the ribbons were gone (traced 16 Dec: they stay with the 031 light off and at noon, and the terrain
+     mesh under them is evenly lit). Jessie: "just the path", no ruts, no lines. The original skips road types marked
+     hidden, so the dirt path types are hidden for that one call; the wrappers after it (bridges, tunnels, retaining
+     walls) do not read the flag and keep their pieces. Cobbled streets keep their curbs */
+  if (typeof roadExtras === 'function') { const old = roadExtras; roadExtras = function (V) {
+    if (!A.on) return old.apply(this, arguments); const keep = [];
+    try { for (const k in RT) { const T = RT[k]; if (dirt(T) && !T.hidden) { T.hidden = true; keep.push(T); } } } catch (_) {}
+    try { return old.apply(this, arguments); } finally { for (const T of keep) T.hidden = false; } }; }
   if (typeof l116EdgeBuild === 'function') { const old = l116EdgeBuild; l116EdgeBuild = function () { const r = old.apply(this, arguments); A.cleared = 0; try { clearVerges(); } catch (e) { A.err = String(e && e.message || e); } try { meadowScatter(); } catch (e) { A.err = String(e && e.message || e); } return r; }; }
   /* a new or changed path rebuilds the grass edge at once (it otherwise waits for the world to change) */
   let netSeen = '';
