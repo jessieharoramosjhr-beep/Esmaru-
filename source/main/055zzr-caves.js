@@ -95,10 +95,30 @@ const CAVES16 = (() => {
       }
       if (!ok) continue; const m = pts[pts.length - 1];
       if (keep(m[0], m[1])) continue; if (thin > 6) continue;
-      const score = pts.length + thin * 6 + (H(m[0], m[1], 31) * 4);
-      if (!best || score < best.score) best = { pts, score, m };
+      const st = TV7() ? steep(m, dx, dz) : 0;                                                         /* terrain 7: how hard the ground outside is to climb */
+      const score = pts.length + thin * 6 + (H(m[0], m[1], 31) * 4) + st * 10;
+      if (!best || score < best.score) best = { pts, score, m, dx, dz, st };
     }
     return best;
+  }
+  /* ---------- terrain 7: a mouth you can walk up to ----------
+     Version 6 opened a mouth wherever the hillside first came down to the tube floor, even when the ground outside kept
+     falling three blocks for every block, so the mouth hung on a cliff out of reach. Version 7 prefers mouths whose
+     approach steps down at most a block at a time, and under the rest lays a breakdown apron: rock fallen from the
+     mouth's own roof, heaped outside it in a slope a person can climb. Collapse debris at lava tube entrances is the
+     ordinary thing [G, from the tube's own breakdown, docs/CAVES-PLAN.md]; its size here is a game choice. */
+  const TV7 = () => typeof HH_TV !== 'undefined' && HH_TV >= 7;
+  function steep(m, dx, dz) {     /* blocks of drop beyond one per block, over the first five blocks outside */
+    let prev = m[2], over = 0; for (let t = 1; t <= 5; t++) { const g = surf(m[0] + dx * t, m[1] + dz * t); if (g < 0) return 9; if (prev - g > 1) over += prev - g - 1; prev = Math.max(g, prev - 1); }
+    return over;
+  }
+  function apron(m, dx, dz) {     /* heap rock so the ground falls at most a block per block for six blocks out, three wide */
+    const f = m[2], px = -dz, pz = dx; let n = 0;
+    for (let t = 1; t <= 6; t++) for (let s = -1.5; s <= 1.5; s += .5) { const a = Math.floor(m[0] + dx * t + px * s), b = Math.floor(m[1] + dz * t + pz * s); if (!inB(a, 0, b)) continue;
+      const g = surf(a, b), want = f - t; if (g < 0 || g >= want || wet(a, b)) continue;
+      for (let y = g + 1; y <= want; y++) if (world[IDX(a, y, b)] === AIR && setB(a, y, b, STONE)) n++;
+      terrainHeights[a + b * SX] = Math.max(terrainHeights[a + b * SX], want); }
+    return n;
   }
   function openSky(pts) {      /* where the roof is thinnest, it has fallen in */
     let bi = -1, bt = 99; for (let i = 3; i < pts.length - 3; i++) { const [x, z, f] = pts[i], t = surf(x, z) - (f + 4); if (t >= 1 && t < bt) { bt = t; bi = i; } }
@@ -153,7 +173,8 @@ const CAVES16 = (() => {
       for (let k = 0; k <= n; k++) { const t = k / n, w = Math.sin(t * Math.PI) * 4 * (H(a.x, b.z, 40) - .5); P2.push([a.x + (b.x - a.x) * t + w, a.z + (b.z - a.z) * t - w, Math.round(a.f + (b.f - a.f) * t)]); }
       tube(P2, 5, 4, { bench: true }, 'gallery'); }
     for (let i = 0; i < C.length && api.mouths.length < 3; i++) { const e = entrance(C[i], keep); if (!e) { skip('nomouth'); continue; }
-      tube(e.pts, 4, 4, { bench: true }, 'entrance'); const m = e.m; api.mouths.push({ x: Math.floor(m[0]), z: Math.floor(m[1]), f: m[2], chamber: i }); markMouth(m, m[2]); openSky(e.pts); }
+      tube(e.pts, 4, 4, { bench: true }, 'entrance'); const m = e.m; const ap = TV7() && e.st > 0 ? apron(m, e.dx, e.dz) : 0;
+      api.mouths.push({ x: Math.floor(m[0]), z: Math.floor(m[1]), f: m[2], chamber: i, dx: +e.dx.toFixed(3), dz: +e.dz.toFixed(3), steep: e.st || 0, apron: ap }); markMouth(m, m[2]); openSky(e.pts); }
     for (const j of changed) try { recalcCol(j % SX, (j / SX) | 0); } catch (_) {}
     /* the untouched-island snapshot (054i) learns the caves, so nothing restores the rock */
     try { if (SNAP) for (const j of changed) { const a = j % SX, b = (j / SX) | 0; for (let y = 0; y < SY; y++) { const i = IDX(a, y, b); SNAP.w[i] = world[i]; } SNAP.th[j] = terrainHeights[j]; } } catch (_) {}

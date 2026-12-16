@@ -197,7 +197,7 @@ const DEV16 = (() => {
   function underRock() { try { return typeof ALVARO_LIFE16 !== 'undefined' && ALVARO_LIFE16.darkWhy ? ALVARO_LIFE16.darkWhy().under : false; } catch (_) { return false; } }
   function hud() {
     if (!api.on || !api.hud || !running) { if (hudEl) hudEl.style.display = 'none'; return; }
-    if (!hudEl) { hudEl = document.createElement('div'); hudEl.id = 'dev16hud'; hudEl.style.cssText = 'position:fixed;left:8px;top:8px;z-index:40;pointer-events:none;font:11px/1.35 ui-monospace,monospace;color:#f3ead8;background:rgba(18,14,10,.62);padding:5px 7px;border-radius:5px;white-space:pre;max-width:46vw'; document.body.appendChild(hudEl); }
+    if (!hudEl) { hudEl = document.createElement('div'); hudEl.id = 'dev16hud'; hudEl.style.cssText = 'position:fixed;right:8px;top:8px;text-align:right;z-index:40;pointer-events:none;font:11px/1.35 ui-monospace,monospace;color:#f3ead8;background:rgba(18,14,10,.62);padding:5px 7px;border-radius:5px;white-space:pre;max-width:46vw'; document.body.appendChild(hudEl); }
     const s = stages(), h = gameHour();
     hudEl.style.display = '';
     hudEl.textContent = 'DEV · ' + (stageKey(s) || 'no story') + (api.run ? ' (dev run)' : '') + '\n' +

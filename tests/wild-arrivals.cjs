@@ -22,8 +22,24 @@ module.exports = (async () => {
   /* PERSIST=1: a profile on disk. A private context keeps its storage and HTTP cache in the browser process's memory, which
      in this container has grown past 5 GB while the island loads and taken the browser down with it */
   let browser, ctx;
-  if (process.env.PERSIST) { const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'esmaru-profile-')); ctx = await chromium.launchPersistentContext(dir, { args: ARGS, ...OPTS }); browser = { close: async () => { await ctx.close(); fs.rmSync(dir, { recursive: true, force: true }); } }; }
-  else { browser = await chromium.launch({ args: ARGS }); ctx = await browser.newContext(OPTS); }
+  /* The full Chromium build in its new headless mode, not Playwright's headless shell: in this container the shell's
+     browser process grew to 8.7 GB with the game running and the kernel killed it (docs/TEST-CRASH.md); the full build
+     holds about 40 MB there and the page about a third of the memory. FULL=0 goes back to the shell. */
+  const CH = process.env.FULL !== '0' ? { channel: 'chromium' } : {};
+  if (process.env.PERSIST) { const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'esmaru-profile-')); ctx = await chromium.launchPersistentContext(dir, { args: ARGS, ...CH, ...OPTS }); browser = { close: async () => { await ctx.close(); fs.rmSync(dir, { recursive: true, force: true }); } }; }
+  else { browser = await chromium.launch({ args: ARGS, ...CH }); ctx = await browser.newContext(OPTS); }
+  /* MEMDUMP=MB: when Chrome's browser process passes MB of private memory, take one memory-infra dump of every process and
+     print the biggest allocators (docs/TEST-CRASH.md). Not with PERSIST. */
+  if (process.env.MEMDUMP && browser.newBrowserCDPSession) { const lim = +process.env.MEMDUMP || 1200, bs = await browser.newBrowserCDPSession(); let done = false;
+    await bs.send('Tracing.start', { traceConfig: { includedCategories: ['disabled-by-default-memory-infra'], excludedCategories: ['*'], memoryDumpConfig: { triggers: [] } }, transferMode: 'ReturnAsStream' });
+    const anon = () => { try { return +require('child_process').execSync("for p in $(pgrep -f chrome-headless-shell.real); do tr '\\0' ' ' < /proc/$p/cmdline | grep -q -- '--type=' || awk '/RssAnon/{print int($2/1024)}' /proc/$p/status; done | sort -n | tail -1").toString().trim(); } catch (_) { return 0; } };
+    const iv = setInterval(async () => { if (done) return; const a = anon(); if (a < lim) return; done = true; clearInterval(iv); console.log('MEMDUMP browser anon ' + a + ' MB: dumping');
+      try { await bs.send('Tracing.requestMemoryDump', { levelOfDetail: 'detailed' }); const fin = new Promise(r => bs.once('Tracing.tracingComplete', r)); await bs.send('Tracing.end'); const { stream } = await fin;
+        let s = ''; for (;;) { const r = await bs.send('IO.read', { handle: stream, size: 1 << 22 }); s += r.base64Encoded ? Buffer.from(r.data, 'base64').toString() : r.data; if (r.eof) break; }
+        fs.writeFileSync(process.env.MEMDUMP_FILE || '/tmp/memdump.json', s); const ev = JSON.parse(s); const evs = Array.isArray(ev) ? ev : ev.traceEvents || [];
+        for (const e of evs) { const ad = e.args && e.args.dumps && e.args.dumps.allocators; if (!ad) continue; const sz = o => o && o.attrs && o.attrs.size ? parseInt(o.attrs.size.value, 16) / 1048576 : 0;
+          const top = Object.entries(ad).filter(([k]) => k.split('/').length <= 2).map(([k, o]) => [k, sz(o)]).filter(x => x[1] > 20).sort((a, b) => b[1] - a[1]).slice(0, 14);
+          console.log('MEMDUMP pid ' + e.pid + ': ' + top.map(([k, v]) => k + '=' + (v | 0)).join(' ')); } } catch (err) { console.log('MEMDUMP failed ' + err.message); } }, 1000); iv.unref(); }
   await ctx.addInitScript(() => { window.__HH_TEST = 1; });
   if (process.env.LS) await ctx.addInitScript(o => { for (const [k, v] of Object.entries(JSON.parse(o))) localStorage.setItem(k, v); }, process.env.LS);   /* LS='{"hh_ws":"320"}': settings before the game loads */
   if (process.env.LSONCE) await ctx.addInitScript(o => { if (sessionStorage.getItem('__lsonce')) return; sessionStorage.setItem('__lsonce', '1'); for (const [k, v] of Object.entries(JSON.parse(o))) localStorage.setItem(k, v); }, process.env.LSONCE);   /* LSONCE: the same, on the first load only (survives the game's own reloads) */
@@ -36,6 +52,20 @@ module.exports = (async () => {
   page.on('pageerror', e => errors.push(e.message));
   if (process.env.PROBE) setInterval(() => page.evaluate(process.env.PROBE).then(r => console.log('probe', Math.round(process.uptime()) + 's', r), () => {}), 5000).unref();   /* PROBE='expr': logged every 5 s from the start */
   if (process.env.ECHO) page.on('console', m => { const t = m.text(); if (t.startsWith('[probe]')) console.log(t); });   /* ECHO=1: in-page '[probe] …' lines reach the test log while the game loads (memory probes) */
+  /* STALL=1: when the page's main thread stops for 5 s, pause it through the debugger and print what is running,
+     with the renderer's memory: for the intermittent memory crash (docs/TEST-CRASH.md) */
+  if (process.env.STALL) { await ctx.addInitScript(() => { setInterval(() => console.log('[beat]'), 1000); }); let last = Date.now(), n = 0; const cdp = await ctx.newCDPSession(page); await cdp.send('Debugger.enable');
+    const mem = () => { try { return require('child_process').execSync("ps -eo rss,args | grep 'type=renderer' | grep -v grep | awk '{s+=$1} END {print int(s/1024)}'").toString().trim(); } catch (_) { return '?'; } };
+    page.on('console', m => { if (m.text() === '[beat]') last = Date.now(); });
+    cdp.on('Debugger.paused', ev => { console.log('STALL stack (' + mem() + ' MB): ' + ev.callFrames.slice(0, 12).map(f => (f.functionName || '(anon)') + '@' + String(f.url || '').split('/').pop().slice(0, 24) + ':' + f.location.lineNumber + ':' + f.location.columnNumber).join(' < ')); cdp.send('Debugger.resume').catch(() => {}); });
+    setInterval(() => { const g = Date.now() - last; if (g > 5000 && n < 40) { n++; console.log('STALL gap ' + (g / 1000 | 0) + 's ' + mem() + ' MB'); cdp.send('Debugger.pause').catch(() => {}); } }, 2500).unref(); }
+  /* TRAFFIC=1: every 10 s, the console messages and network requests the page sent (count, size, top sources):
+     the browser process, not the game's renderer, was seen growing to 5 GB before the crash (docs/TEST-CRASH.md) */
+  if (process.env.TRAFFIC) { const T = { c: 0, cb: 0, r: 0, rb: 0, top: new Map(), rtop: new Map() };
+    page.on('console', m => { const t = m.text(); T.c++; T.cb += t.length; const k = t.slice(0, 50); T.top.set(k, (T.top.get(k) || 0) + 1); });
+    page.on('requestfinished', async q => { T.r++; const u = q.url().split('?')[0].split('/').slice(-2).join('/'); T.rtop.set(u, (T.rtop.get(u) || 0) + 1); try { const s = await q.sizes(); T.rb += s.responseBodySize; } catch (_) {} });
+    setInterval(() => { const top = [...T.top].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => n + '×' + JSON.stringify(k)).join(' '), rt = [...T.rtop].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => n + '×' + k).join(' ');
+      console.log('TRAFFIC console ' + T.c + ' (' + (T.cb / 1e6).toFixed(1) + ' MB) ' + top + ' | requests ' + T.r + ' (' + (T.rb / 1e6).toFixed(1) + ' MB) ' + rt); T.c = T.cb = T.r = T.rb = 0; T.top.clear(); T.rtop.clear(); }, 10000).unref(); }
   page.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !document.getElementById('boot110') && /The Story|First Light/.test(document.body.innerText), null, { timeout: 120000 });

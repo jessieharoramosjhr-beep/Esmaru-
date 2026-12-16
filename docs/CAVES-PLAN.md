@@ -58,6 +58,16 @@ Each step is its own commit, pushed to the side branch when it passes its test.
 - **Cost:** carved once when the world is made, in the same pass as the time caves. There is nothing to save, because
   the tubes come from the seed.
 - `window.__caves16()` reports the layout and why any piece was skipped, the same pattern as `__rh113`.
+- **Terrain 7 (16 Dec, found by playing on the pad):**
+  - The problem: on version 6, the first mouth of the test island opened where a barranco wall still fell 3 blocks per
+    block. So the mouth hung 8 m up a cliff, Álvaro could not walk in, and the stepped wall read as huge flat triangles
+    up close.
+  - New games now:
+    - prefer mouths whose first five blocks outside step down at most one block per block;
+    - lay a breakdown apron under any steep mouth: rock heaped from the mouth's own roof fall, six blocks out and
+      three wide.
+  - Version 6 worlds keep their caves as carved.
+  - Talus at tube entrances is a game inference from the tube's own breakdown [G]. The apron's size is a game choice.
 
 ### 2. The look and sound
 - **Walls.** A cave surface pass in the style of the sea caves (054k), baked once per chunk. It gives the glazed,
