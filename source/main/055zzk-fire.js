@@ -127,12 +127,16 @@ const FIRE16 = (() => {
     const drain = PB.stage === 'severe' || PB.stage === 'collapse' ? 3.2 : PB.stage === 'umbles' || PB.stage === 'heatstroke' ? .9 : 0;
     if (drain && mode === 'survival') { P.hp = Math.max(0, P.hp - drain); if (P.hp <= 0) { PB.core = 35.5; PB.wet = Math.min(PB.wet, .3); try { blackOut(); } catch (_) {} } }
   }
+  /* the body's warmth, as one of the hazard icons beside the rings (Jessie, Dec 15: the rings by the map are the only
+     stats; the old top-left bars are retired). It shows only when the body is cold or overheating: a thermometer,
+     blue for cold, red for heat, with the core temperature, and it pulses from the umbles on */
   function warmBar() {
-    if (!bar) { const ref = document.getElementById('st-stam'); if (!ref) return; bar = document.createElement('div'); bar.className = 'st'; bar.id = 'st-warm16'; bar.innerHTML = '<b>WARM</b><i><u></u></i>'; ref.after(bar);
-      const css = document.createElement('style'); css.textContent = '#st-warm16 u{background:linear-gradient(90deg,#6aa6d8,#e9c46a)}#st-warm16.hot u{background:#e76f51}#st-warm16.cold u{background:#5b8fc7}'; document.head.appendChild(css); }
-    const show = !(isCreative() || mode === 'calm' || S.fire16body === false); bar.style.display = show ? '' : 'none'; if (!show) return;
-    const v = PB.core >= 37 ? 100 - clamp((PB.core - 37.6) / 3.4, 0, 1) * 100 : clamp((PB.core - 26) / 11, 0, 1) * 100; try { setBar(bar, v); } catch (_) {}
-    bar.classList.toggle('cold', PB.core < 35.5); bar.classList.toggle('hot', PB.core > 38.2);
+    if (!bar || !bar.isConnected) { const row = document.getElementById('haz113'); if (!row) return; bar = document.getElementById('st-warm16') || document.createElement('div'); bar.className = 'hzi'; bar.id = 'st-warm16';
+      bar.innerHTML = '<svg viewBox="0 0 16 16"><path d="M8 2.2a1.6 1.6 0 0 1 1.6 1.6v5.4a3 3 0 1 1-3.2 0V3.8A1.6 1.6 0 0 1 8 2.2z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="11.6" r="1.6" fill="currentColor"/></svg><b></b>'; row.appendChild(bar);
+      if (!document.getElementById('warm16css')) { const css = document.createElement('style'); css.id = 'warm16css'; css.textContent = '#st-warm16.cold{color:#8fc3f0;border-color:#5b8fc7}#st-warm16.hot{color:#f29b7d;border-color:#e76f51}#st-warm16.grave{animation:warm16p 1.1s ease-in-out infinite}@keyframes warm16p{50%{opacity:.45}}@media (prefers-reduced-motion:reduce){#st-warm16.grave{animation:none}}'; document.head.appendChild(css); } }
+    const show = !(isCreative() || mode === 'calm' || S.fire16body === false) && !!PB.stage; const d = show ? '' : 'none'; if (bar.style.display !== d) bar.style.display = d; if (!show) return;
+    const t = String(Math.round(PB.core)), b = bar.lastChild; if (b && b.textContent !== t) b.textContent = t; bar.title = 'Body warmth: ' + PB.core.toFixed(1) + ' °C';
+    bar.classList.toggle('cold', PB.core < 37); bar.classList.toggle('hot', PB.core >= 37); bar.classList.toggle('grave', PB.stage === 'umbles' || PB.stage === 'severe' || PB.stage === 'heatstroke' || PB.stage === 'collapse');
   }
 
   /* ---------- 6. wildfire on the WEB16 field ---------- */

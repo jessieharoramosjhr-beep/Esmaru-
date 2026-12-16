@@ -329,8 +329,8 @@ function ol119SceneFit() {
 function ol119HudTick() {
   const H = OL119.hud, el = H.el; if (!el) return; const L = H.last, show = ol119HudShow(); if (L.show !== show) { L.show = show; el.classList.toggle('off', !show); } if (!show) return;
   /* sit just above the round chart when it shows */
-  let bottom = 14; try { const mm = document.getElementById('mm111'); if (mm && !mm.classList.contains('hidden') && !mm.classList.contains('yield')) { const r = mm.getBoundingClientRect(); if (r.height > 30 && r.top > 0) bottom = Math.round(innerHeight - r.top + 6); } } catch (_) {}
-  if (L.bottom !== bottom) { L.bottom = bottom; el.style.bottom = 'max(' + bottom + 'px, env(safe-area-inset-bottom))'; }
+  const nowT = performance.now(); let bottom = L.bottom == null ? 14 : L.bottom; if (L.bottom == null || nowT - (L.mt || 0) > 250) { L.mt = nowT; bottom = 14; try { const mm = document.getElementById('mm111'); if (mm && !mm.classList.contains('hidden') && !mm.classList.contains('yield')) { const r = mm.getBoundingClientRect(); if (r.height > 30 && r.top > 0) { const c = mm.querySelector('canvas'), cr = c ? c.getBoundingClientRect() : r, top = Math.min(r.top, cr.top - 6); /* measure the viewport's bottom where this fixed element actually sits: on iPhones innerHeight can differ from the layout viewport, which put the rings on the map */ const er = el.getBoundingClientRect(), cb = parseFloat(getComputedStyle(el).bottom); const vb = er.height > 0 && isFinite(cb) ? er.bottom + cb : innerHeight; bottom = Math.round(vb - top + 6); } } } catch (_) {} } /* measured four times a second: layout reads are not free */
+  if (L.bottom == null || Math.abs(L.bottom - bottom) > 1) { L.bottom = bottom; el.style.bottom = 'max(' + bottom + 'px, env(safe-area-inset-bottom))'; }
   let core = { h: 100, s: 100, f: 100 }, gold = {}; try { core = { h: CORE.h, s: CORE.s, f: CORE.f }; gold = { h: CORE.gh > 0, s: CORE.gs > 0, f: CORE.gf > 0 }; } catch (_) {}
   let foc = 0; try { foc = FOC.v; } catch (_) {}
   const bar = { h: Math.max(0, Math.min(100, P.hp || 0)), s: Math.max(0, Math.min(100, P.stam || 0)), f: Math.max(0, Math.min(100, foc || 0)) };
