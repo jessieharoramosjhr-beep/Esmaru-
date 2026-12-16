@@ -149,10 +149,13 @@ function phNear(r) { let b = null, bd = 1e9; for (const H of PH1195.hollows) { c
 /* ---------------------------------------------------------------- residents: spawned near, gone when far ---------------------------------------- */
 function phRes(H, key) { const R = PH1195.res; if (!R[key]) { const C = PH_CAST[key]; R[key] = { key, h: H.id, alive: true, mind: C ? C.mind : Math.random() < .25 ? 1 : 0, uid: 9119500 + Object.keys(R).length * 7 + 1, met: 0, said: 0, fed: 0 }; } return R[key]; }
 function phDNA(e, r, C) { const d = cannibalDNA(e); if (r.dna) { e.cdna = Object.assign(d, r.dna); } else { d.uid = r.uid; if (C) { d.sex = C.sex; d.age = C.age; } r.dna = JSON.parse(JSON.stringify(d)); } e.cdna.uid = r.uid; return e.cdna; }
-function phSpawn(H, key, i) { const r = phRes(H, key); if (!r.alive) return null; const C = PH_CAST[key];
-  for (let k = 0; k < 14; k++) { const a = i * 1.7 + k * .9, d = 2 + (k % 4) * 1.5, x = H.x + Math.cos(a) * d, z = H.z + Math.sin(a) * d, y = groundY(Math.floor(x), Math.floor(z)) + 1;
+function phSpawn(H, key, i, shelf=null) { const r = phRes(H, key); if (!r.alive) return null; const C = PH_CAST[key];
+  for (let k = 0; k < (shelf?1:14); k++) {
+    const a = i * 1.7 + k * .9, d = 2 + (k % 4) * 1.5;
+    const x=shelf?.x??(H.x+Math.cos(a)*d), z=shelf?.z??(H.z+Math.sin(a)*d);
+    const y=shelf?.y??(groundY(Math.floor(x),Math.floor(z))+1);
     if (!standOK(Math.floor(x), y, Math.floor(z))) continue; const e = spawnMob('husk', x, y + .02, z); e.ph1195 = { h: H.id, key }; e.watch = 'hollow1195'; e.hostile = false; e.sm = 'watch'; e.smT = 99; e.home1195 = { x, z }; if (C) e.hp = C.hp; else e.hp = 12 + (Math.random() * 6 | 0);
-    phDNA(e, r, C); if (C) e.turnedName = C.name; try { tagThreat69(e, 'hollow1195'); } catch (_) {} try { const q = recordPale71(e); if (q) { q.identity.name = C ? C.name : 'A Pale One of the Rookery'; q.identity.native63 = C ? C.own === 'keilan' : true; q.identity.age = C ? C.age : 30; q.mindBase72 = r.mind; } } catch (_) {}
+    phDNA(e, r, C); if (C) e.turnedName = C.name; try { tagThreat69(e, 'hollow1195'); } catch (_) {} try { const q = recordPale71(e); if (q) { q.identity.name = C ? C.name : shelf ? 'Cave watcher' : 'A Pale One of the Rookery'; q.identity.native63 = C ? C.own === 'keilan' : true; q.identity.age = C ? C.age : 30; q.mindBase72 = r.mind; } } catch (_) {}
     PHX.spawned.set(key, e); return e; }
   return null; }
 function phLive(key) { const e = PHX.spawned.get(key); return e && !e.dead && ents.includes(e) ? e : null; }

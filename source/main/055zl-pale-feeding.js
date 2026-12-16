@@ -35,12 +35,15 @@ const PALE_FEEDING = (() => {
       try{ev=oldMeal(s.e,s.body);}finally{removeProp=remove;}
     }}
     if(!ev){stop(s,'The meal is no longer available');return false;}
-    if(!s.portion)credit(s);active.delete(s.e);if(s.gutsMesh)gl.deleteBuffer(s.gutsMesh.b);if(s.body)reserved.delete(s.body);s.e.dirx=s.e.dirz=s.e.wantSp=0;api.completed++;
+    if(!s.portion)credit(s);
+    active.delete(s.e);
+    if(s.offered) CAVE_WATCH.meal(s.e);
+    if(s.gutsMesh)gl.deleteBuffer(s.gutsMesh.b);if(s.body)reserved.delete(s.body);s.e.dirx=s.e.dirz=s.e.wantSp=0;api.completed++;
     event71('visibleFeeding',{person:id71(s.e),victim:s.portion?s.portionSource:s.victim?id71(s.victim):sourceId(s.body),offered:!!s.offered,witnesses:visibleWitnesses71(s.e)});return ev;
   }
   function safe(s){const e=s.e;if(e.dead||e.hp<=0||e.hp<s.hp||e.hitT>0||e.stunT>0||e.knT>0||e.raid||e.fuse>0||e.carry||e.carried63||e.hold63||e._dyT!==undefined)return false;
     if(s.body&&!s.portion&&(!props.includes(s.body)||s.body.lift63||med71()?.consumed?.[sourceId(s.body)]))return false;
-    if(s.portion&&(dist(P,e)>5||!(inv[s.foodId]>0)))return false;
+    if(s.portion&&(P.dead||e.hidden||dist(P,e)>5||Math.abs(P.y-e.y)>2||!(inv[s.foodId]>0)))return false;
     if(s.victim&&(s.victim.dead||s.victim.hp<=0||s.victim.v.captive!==1))return false;
     return s.total<45;
   }
@@ -62,18 +65,22 @@ const PALE_FEEDING = (() => {
     for(let i=drops.length-1;i>=0;i--){const p=drops[i];p.life-=dt;p.v[1]-=9.81*dt;p.p=p.p.map((v,j)=>v+p.v[j]*dt);if(p.life<=0||p.p[1]<=p.floor){pool([p.p[0],p.floor,p.p[2]],.008);drops.splice(i,1);}}
   }
   function step(dt){if(!api.on||!(dt>0))return;
-    for(const s of [...active.values()]){s.total+=dt;if(!safe(s)){stop(s,'interrupted');continue;}const target=s.body||s.victim;
+    for(const s of active.values()){s.total+=dt;if(!safe(s)){stop(s,'interrupted');continue;}const target=s.body||s.victim;
       if(s.phase==='approach'){if(dist(s.e,target)<=1.15){s.phase='feeding';s.t=0;}continue;}
-      s.t+=dt;const at=[target.cx??target.x,(target.y??s.e.y)+.18,target.cz??target.z];
-      if(!s.pooled){pool(at,.14);s.pooled=true;}if(s.body)s.body.paleOpened1=Math.max(s.body.paleOpened1||0,cl(s.t/3));
+      s.t+=dt;if(!s.pooled&&!s.portion){pool([target.cx??target.x,(target.y??s.e.y)+.18,target.cz??target.z],.14);s.pooled=true;}if(s.body)s.body.paleOpened1=Math.max(s.body.paleOpened1||0,cl(s.t/3));
       if(s.t>=s.duration)finish(s);
     }
     effectsStep(dt);
   }
   function control(e,d,dx,dz,dt,lit,day){const s=active.get(e);if(!s)return false;
     if(!safe(s)||lit&&d<8||e.prov>0&&d<3){stop(s,'threatened');return false;}const b=s.body||s.victim,tx=b.cx??b.x,tz=b.cz??b.z;
-    if(s.phase==='approach'){const y=groundY(Math.floor(tx),Math.floor(tz))+1;if(waterAt(tx,y+.2,tz)||Math.abs(y-e.y)>1.1||!lawLOS(e.x,e.y+1,e.z,tx,y+.3,tz)){stop(s,'blocked');return false;}steer(e,tx,tz,Math.min(e.def.speed||1.8,1.25),dt);}
-    else {e.dirx=e.dirz=e.wantSp=0;faceTo(e,tx-e.x,tz-e.z,3,dt);}return true;
+    if(s.phase==='approach'){const y=target.y??(groundY(Math.floor(tx),Math.floor(tz))+1);if(waterAt(tx,y+.2,tz)||Math.abs(y-e.y)>1.1||!lawLOS(e.x,e.y+1,e.z,tx,y+.3,tz)){stop(s,'blocked');return false;}steer(e,tx,tz,Math.min(e.def.speed||1.8,1.25),dt);}
+    else {
+      e.dirx=e.dirz=e.wantSp=0;
+      // Lift the eyes towards the giver as the last mouthful goes down.
+      const look=s.portion?cl((s.t-3.8)/1.2):0;
+      faceTo(e,tx-e.x+(P.x-tx)*look,tz-e.z+(P.z-tz)*look,3,dt);
+    }return true;
   }
   const brain=huskBrain;huskBrain=function(e,d,dx,dz,dt,lit,day){return control(e,d,dx,dz,dt,lit,day)||brain.apply(this,arguments);};
   const paleState=paleState63;paleState63=function(e,m){const s=active.get(e);return s?.phase==='feeding'?{phase:'feeding',t:s.t,clip:s.clip,performed:true}:paleState.apply(this,arguments);};
@@ -111,7 +118,7 @@ const PALE_FEEDING = (() => {
   const useBlock0=useBlock;useBlock=function(d,t){if(d?.use==='fire'&&held()?.id==='flesh1195'&&inv.flesh1195>0){const raw=fleshQueue(),cooked=fleshQueue('cookedflesh1195'),source=raw?.[0]||null,n=inv.flesh1195,out=inv.cookedflesh1195||0,r=useBlock0.apply(this,arguments);if((inv.cookedflesh1195||0)>out){if((inv.flesh1195||0)<n&&raw)raw.shift();if(cooked)cooked.push(source);paleMarkEvidence('handling human remains',source);}return r;}return useBlock0.apply(this,arguments);};
   const eat0=eat;eat=function(h){if(!h||!['flesh1195','cookedflesh1195'].includes(h.id))return eat0.apply(this,arguments);const q=fleshQueue(h.id),source=q?.[0],before=inv[h.id]||0,r=eat0.apply(this,arguments);if((inv[h.id]||0)<before){if(q)q.shift();const B=med71()?.people[source];if(B){const ev=event71('flesh',{from:B.id,to:id71(P),alive:false,portion:true,cooked:h.id==='cookedflesh1195',witnesses:visibleWitnesses71(P)});applyExposure71(B.id,id71(P),'flesh',ev,1.2);if(carriesMeal72())memoryMeal71(P,{v:B.identity},ev);}}return r;};
   function status(e){const b=bondOf72(e);if(!b)return false;const mind=mind72(id71(e));
-    return panel70(b.name,'<p>Trust: '+Math.round(b.bond)+'/100. '+(spares72(e)?'They recognize you as someone who brings food.':'Their hunger still makes approaching dangerous.')+'</p><p>'+htmlText67(mindWord72(mind))+' · '+mind+' remembered lives and fragments. Each distinct person consumed changes what they can recall.</p><p class="small">Shared time builds the bond. The existing adult relationship and family choices open as trust deepens; food alone does not create a child.</p>',[['paleStatusClose','Leave',closePanel]]);
+    return panel70(b.name,CAVE_WATCH.progress(e)+'<p>Trust: '+Math.round(b.bond)+'/100. '+(spares72(e)?'They recognize you as someone who brings food.':'Their hunger still makes approaching dangerous.')+'</p><p>'+htmlText67(mindWord72(mind))+' · '+mind+' remembered lives and fragments. Each distinct person consumed changes what they can recall.</p><p class="small">Shared time builds the bond. The existing adult relationship and family choices open as trust deepens; food alone does not create a child.</p>',[['paleStatusClose','Leave',closePanel]]);
   }
   HH.on('actionsFor:filter',a=>{if(!campaignOn70()||bmOn||IN.on||FAM.age<18)return a;const b=nearBody(),e=tgtEnt;
     if(b&&dist(P,b)<2.8&&!reserved.has(b)&&!med71()?.consumed?.[sourceId(b)]&&!b.paleSpent1){const r=med71()?.people[sourceId(b)];if(r&&!r.alive&&(r.identity.age??0)>=18&&(b.bodyAge63??0)>=18){
