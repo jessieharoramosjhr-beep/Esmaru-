@@ -15,6 +15,7 @@ module.exports=async ({G,J,ok,shot,page,choose})=>{
   const trial=await J(`(()=>{
     const e=campaignPerson70('Gil'),q=med71().people[id71(e)];
     law.rel[e.v.name]=35;
+    q.course={stage:'symptoms',elapsed:96,lastAt:now71(),careUntil:0};
     if(!turnPerson71(e,q))return 'turn failed';
     Object.assign(e,{x:P.x+.65,y:P.y,z:P.z,prov:0,hitT:0,stunT:0,knT:0});
     inv.cookedflesh1195=4;

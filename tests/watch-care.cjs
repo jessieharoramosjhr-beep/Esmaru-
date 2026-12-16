@@ -10,6 +10,7 @@ function feed(e,t){hour=t;env.dayCount=Math.floor(hour/24)+1;watch.meal(e);}
 for(const [id,name,child,friend,ok] of [[1,'Ivo',false,0,true],[2,'Child',true,0,true],[3,'Friend',false,30,true],[4,'Stranger',false,29,false]]){
  const e={id,v:{name,child,friend}},q=people[id]={id,alive:true,role:'human'};
  env.turnPerson71(e,q);
+ if(!ok)e.v.friend=50; // kindness after turning cannot create a past friendship
  feed(e,0);feed(e,1);feed(e,2);assert.equal(watch.keeper(),null);
  feed(e,25);assert.equal(watch.keeper(),null);
  feed(e,50);assert.equal(!!watch.keeper(),ok);

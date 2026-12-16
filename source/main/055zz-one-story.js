@@ -75,8 +75,8 @@ const STORY1 = (() => {
       const el = document.getElementById('scene69');
       if (el) { el.classList.add('landfall'); el.classList.toggle('beats', !S.reduce); }
       // Use the conversation director's existing obstruction tests and fallback angles.
-      if (!S.reduce) direct78([['establish', 1.55], ['close_them', 3.6], ['ots_them', 0, 'blend']], true);
-      else direct78([['close_them', 0]], true);
+      if (!S.reduce) direct78([['establish', 1.55], ['ots_them', 0]], true);
+      else direct78([['ots_them', 0]], true);
     }
     return opened;
   }

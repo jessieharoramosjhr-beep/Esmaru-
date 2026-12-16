@@ -14,11 +14,11 @@ const CAVE_WATCH = (() => {
   turnPerson71=function(e,q) {
     const tie=e!==P && q?.alive && q.role!=='pale' && relation(e);
     const result=turn.apply(this,arguments);
-    if(result && tie && q.role==='pale') q.watchTie={by:id71(P),tie};
+    if(result && e!==P && q.role==='pale') q.watchTie={by:id71(P),tie:tie||''};
     return result;
   };
   function eligible(q) {
-    return !!(q?.alive && q.role==='pale' && q.humanIdentity && q.watchTie?.by===id71(P));
+    return !!(q?.alive && q.role==='pale' && q.humanIdentity && q.watchTie?.tie && q.watchTie.by===id71(P));
   }
   function current(q) {
     if(!eligible(q) || !q.watchMeals)return false;
