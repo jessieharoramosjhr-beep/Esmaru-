@@ -66,6 +66,11 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
       await G(code); await page.waitForTimeout(wait || 1200);
       const r = JSON.parse(await G(`JSON.stringify({ said: PALE_VOICE.history.map(h => [h.key, h.why, !!h.played, h.silent || '']), hp: P.hp | 0, refused: PALE_VOICE.refused || '' })`));
       console.log('  ' + label, JSON.stringify(r)); return r; };
+    /* Jessie, Dec 16: "he over used the ah mierda line": six small knocks in a row give one worded cry at most, the rest are grunts */
+    const many = JSON.parse(await G(`(async () => { PALE_VOICE.reset(); P.hp = 100; P.hurtT = 0; PALE_VOICE.hurt.hp = 100; PALE_VOICE.hurt.open = false; for (let k = 0; k < 6; k++) { PALE_VOICE.hurt.quietUntil = 0; P.hp -= 3; await new Promise(r => setTimeout(r, 2600)); P.hp = 100; PALE_VOICE.hurt.hp = 100; } return JSON.stringify(PALE_VOICE.history.map(h => h.key)); })()`));
+    console.log('  six small knocks', JSON.stringify(many));
+    check(many.filter(k => k === 'hurtLight').length <= 1 && many.length >= 2, 'small knocks: "¡Ah, mierda!" at most once, grunts between (' + many.join(', ') + ')');
+    await G(`PALE_VOICE.lightOdds = 1`); /* the checks below test that each line can play */
     let r = await H('blow 8', `damagePlayer(8, 'test', P.x + 1, P.z)`);
     check(r.said.length === 1 && r.said[0][0] === 'hurtLight' && r.said[0][2], 'a light blow: "¡Ah, mierda…!" plays');
     r = await H('thorn 1', `P.hp -= 1`);

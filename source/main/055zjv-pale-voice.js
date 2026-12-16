@@ -11,7 +11,7 @@ const PALE_VOICE = (() => {
     warn:    { file: 'no-os-acerqueis', es: 'No os acerquéis.',  en: 'Do not come closer.', gain: .85, rest: 25 },
     escape:  { file: 'jesus-maria',     es: 'Jesús, María…',     en: 'Jesus, Mary…',        gain: 1.15, rest: 40 },
     // Injury, any cause (a blow, a fall, the sea, a cactus): sharp pain, a real wound, a bad one.
-    hurtLight:  { file: 'ah-mierda',            es: '¡Ah, mierda…!',              en: 'Ah, shit…!',              gain: .9, rest: 9 },
+    hurtLight:  { file: 'ah-mierda',            es: '¡Ah, mierda…!',              en: 'Ah, shit…!',              gain: .9, rest: 75 },  /* Jessie, Dec 16: "he over used the ah mierda line" (was 9 s) */
     hurtHard:   { file: 'maldita-sea',          es: '¡Maldita sea! ¡Cómo duele…!', en: 'Damn it! How it hurts…!', gain: .9, rest: 14 },
     hurtSevere: { file: 'me-cago-en-el-diablo', es: '¡Me cago en el diablo…!',    en: 'I shit on the devil…!',   gain: .9, rest: 18 },
     // Wordless grunts for the blows in between, while the worded line above is still resting (Jessie, Dec 15:
@@ -28,7 +28,7 @@ const PALE_VOICE = (() => {
   // Encounter beat -> line. The backstep after a wave is a retreat too, but "Dios santo" may still be
   // ringing; the shared gap below decides.
   const FOR = { notice: 'notice', smile: 'smile', backstep: 'retreat', advance: 'warn', escape: 'escape' };
-  const api = { on: true, last: null, history: [], buffers: {}, loading: null, LINES, FOR };
+  const api = { on: true, last: null, history: [], buffers: {}, loading: null, LINES, FOR, lightOdds: .25 };
   let busyUntil = 0, ctx = null;
   const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
   // The DNA's castId can be dropped by later appearance edits, and FAM.castId112 is not cleared for an heir,
@@ -103,12 +103,15 @@ const PALE_VOICE = (() => {
     hurt.open = false;
     if (P.dead || hp <= 0 || now() < hurt.quietUntil) return;
     const key = api.grade(hurt.sum, hp);
+    /* a small knock is mostly a grunt: the worded "¡Ah, mierda!" is kept for one now and then (about one light hurt in four, never twice running) */
+    if (key === 'hurtLight' && (Math.random() > api.lightOdds || (api.last && api.last.key === 'hurtLight'))) { grunt(); return; }
     // A worse wound may cut in over a lighter line's rest, never over words already being spoken.
     if (say(key, 'hurt ' + Math.round(hurt.sum))) { hurt.quietUntil = now() + 4; return; }
     // the worded cry is resting: a grunt, never the same one twice running
-    if (/resting$/.test(api.refused || '')) { const g = hurt.lastGrunt === 'hitAh' ? ['hitCry', 'hitAh'] : ['hitAh', 'hitCry'];
-      for (const k of g) if (say(k, 'hit ' + Math.round(hurt.sum))) { hurt.lastGrunt = k; break; } }
+    if (/resting$/.test(api.refused || '')) grunt();
   }
+  function grunt() { const g = hurt.lastGrunt === 'hitAh' ? ['hitCry', 'hitAh'] : ['hitAh', 'hitCry'];
+    for (const k of g) if (say(k, 'hit ' + Math.round(hurt.sum))) { hurt.lastGrunt = k; break; } }
   // Low health: under a quarter for a moment and not already crying out from the blow. Bleeding (P.wound11) or
   // a fresh wound brings the blood line; under 12 health, or the second time, he is afraid of dying.
   // Out of stamina: spent to nothing after having had something to spend; a second time soon after is worse.

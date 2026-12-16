@@ -97,7 +97,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     check((st.subs || []).some(t => /Álvaro: .*damned bastard/.test(t)), 'stab subtitle in English');
     // a punch: the ordinary cry, never the stab
     await page.waitForTimeout(4500); console.log('state', await clear());
-    await G(`(() => { PALE_VOICE.reset(); P.hp = 100; P.hurtT = 0; PALE_VOICE.hurt.hp = 100; PALE_VOICE.hurt.quietUntil = 0; damagePlayer(8, 'hit', __foe.x, __foe.z); })()`);
+    await G(`(() => { PALE_VOICE.reset(); PALE_VOICE.lightOdds = 1; P.hp = 100; P.hurtT = 0; PALE_VOICE.hurt.hp = 100; PALE_VOICE.hurt.quietUntil = 0; damagePlayer(8, 'hit', __foe.x, __foe.z); })()`);
     /* the cry comes a third of a second (real time) after the blow; software rendering can take seconds per frame */
     for (let k = 0; k < 20 && !(await G('PALE_VOICE.history.length')); k++) await page.waitForTimeout(400);
     const punch = JSON.parse(await G(`JSON.stringify(PALE_VOICE.history.map(h => h.key))`));
