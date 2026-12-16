@@ -1,0 +1,65 @@
+/* Worn paths (WORN16), on the controller. Jessie, 16 Dec: "the paths are intersections all ugly", with four photos of
+   real paths (trodden footpath, red-earth track, two-rut track with a green middle, crumbling dirt edges).
+   In a sandbox: lays a dirt lane, a footpath crossing it, a footpath merging into it at a shallow angle and a second
+   lane crossing the first, then walks there with the left stick and photographs them from eye height and from above,
+   dry and after rain, and the old tile ribbons for comparison. Checks the wear map is built, the crossing is one
+   worn patch, the tile ribbons and edge strips are gone for dirt paths on natural ground, and no page errors.
+   Shots: qa/worn-paths. Run: node tests/worn-paths.cjs */
+const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'worn-paths'); fs.mkdirSync(OUT, { recursive: true });
+process.env.START_ONLY = '1'; process.env.PAD = '1';
+if (!process.argv[2]) process.argv[2] = 'Empty Sandbox';
+const TO = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 900000);
+require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
+  const perr = []; page.on('pageerror', e => { perr.push(String(e && e.message || e).slice(0, 200)); console.log('    pageerror', String(e && e.message || e).slice(0, 300)); });
+  const G = src => page.evaluate(s => { try { return window.__fix111.ev(s); } catch (e) { return 'ERR ' + e.message; } }, src);
+  const J = async s => { const r = await G('JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };
+  let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
+  const shot = async n => { await page.waitForTimeout(700); await page.screenshot({ path: path.join(OUT, n + '.png'), timeout: 90000 }).catch(() => console.log('(shot timed out)')); };
+  const skip = () => page.evaluate(async () => { for (const b of document.querySelectorAll('button')) if (/Skip the tour|^Resume$|^Go on$|^Close$|^Continue$/.test(b.textContent.trim()) && b.getClientRects().length) { const t = b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t + '$')) b.click(); break; } }).catch(() => {});
+  for (let i = 0; i < 5; i++) { await skip(); await page.waitForTimeout(800); }
+  const site = await G(`(() => { const ok = (x, z) => { const g = terrainHeights[x + z * SX]; if (g <= SEA + 1) return false; for (let dz = -16; dz <= 16; dz += 2) for (let dx = -16; dx <= 16; dx += 2) { const X = x + dx, Z = z + dz; if (X < 3 || Z < 3 || X >= SX - 3 || Z >= SZ - 3) return false; const h = terrainHeights[X + Z * SX]; if (Math.abs(h - g) > 2 || lotAt[X + Z * SX] || roadG[X + Z * SX] || world[IDX(X, h + 1, Z)] === WATER) return false; } return !props.some(p => Math.hypot(p.cx - x, p.cz - z) < 18); };
+    for (let r = 0; r < 120; r += 3) for (let a = 0; a < 16; a++) { const x = Math.round(P.x + Math.sin(a * .39) * r), z = Math.round(P.z + Math.cos(a * .39) * r); if (x > 18 && z > 18 && x < SX - 18 && z < SZ - 18 && ok(x, z)) return [x, z]; } return null; })()`);
+  if (!site || typeof site === 'string') { console.log('FAIL no open ground', site); await browser.close(); server.close(); process.exit(1); }
+  const [X, Z] = site; console.log('    site', site);
+  const laid = await J(`(() => { const X = ${X}, Z = ${Z}, r = []; town.coin = Math.max(town.coin, 4000);
+    const lay = (a, c, b, t) => { const ck = roadCheck(a, c, b, t); const ok = placeRoad(a, c, b, t); r.push(ok ? 'ok' : 'refused ' + (ck.rule || (ck.lots ? 'lots' : '') || (ck.water ? 'water' : '') || 'coins')); };
+    lay([X - 14, Z + .5], null, [X + 14, Z + .5], 2);                 /* a dirt lane east-west */
+    lay([X + .5, Z - 12], null, [X + .5, Z + 12], 1);                 /* a footpath crossing it */
+    lay([X - 12, Z + 9], [X - 6, Z + 3], [X + 8, Z + 1], 1);          /* a footpath merging into the lane at a shallow angle */
+    lay([X + 9, Z - 10], [X + 8, Z], [X + 10, Z + 11], 2);            /* a second lane crossing the first, curving */
+    return { r, segs: net.segs.length, nodes: net.nodes.length }; })()`);
+  console.log('    laid', JSON.stringify(laid));
+  ok(laid && laid.r && laid.r.filter(x => x === 'ok').length >= 3, 'the lanes and footpaths are laid (' + (laid && laid.r) + ')');
+  /* walk there on the left stick from a few metres off, as a player does */
+  await G(`(() => { P.x = ${X} - 4; P.z = ${Z} + 6; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + .05; P.vx = P.vy = P.vz = 0; P.yaw = Math.PI * .75; P.pitch = -.35; return 1; })()`);
+  await page.evaluate(() => window.__padAxis(1, -1)); await page.waitForTimeout(1600); await page.evaluate(() => { for (let a = 0; a < 4; a++) window.__padAxis(a, 0); });
+  for (let i = 0; i < 30; i++) { if (await G('WORN16.builds') > 0 && await G('roadMeshVer===net.ver')) break; await page.waitForTimeout(500); }
+  const st = await J(`({ on: WORN16.on, builds: WORN16.builds, cells: WORN16.cells, ms: WORN16.ms, err: WORN16.err || '', roads: HH.routes1208.state.roadStats })`);
+  console.log('    wear map', JSON.stringify(st));
+  ok(st.on && st.builds >= 1 && st.cells > 200 && !st.err, 'the wear map is built from the network (' + st.cells + ' worn texels, ' + st.ms + ' ms)');
+  ok(st.roads && st.roads.worn16 > 20, 'dirt paths on natural ground are worn into the terrain, not laid as tiles (' + (st.roads && st.roads.worn16) + ' spans)');
+  /* the crossing is one worn patch: the wear at the lane-footpath crossing is as high as at the middle of either */
+  const wear = await J(`(() => { const N = SX * 2, D = WORN16.data, at = (x, z) => { let m = 0; for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) m = Math.max(m, D[(Math.floor(x * 2) + dx + (Math.floor(z * 2) + dz) * N) * 2]); return m; };
+    return { cross: at(${X} + .5, ${Z} + .5), lane: at(${X} - 10, ${Z} + .5), foot: at(${X} + .5, ${Z} - 8), grass: D[(Math.floor((${X} - 6) * 2) + Math.floor((${Z} - 9) * 2) * N) * 2], laneFlag: D[(Math.floor((${X} - 10) * 2) + Math.floor((${Z} + .5) * 2) * N) * 2 + 1] }; })()`);
+  console.log('    wear', JSON.stringify(wear));
+  ok(wear.cross >= 230 && wear.lane >= 230 && wear.foot >= 200 && wear.grass === 0 && wear.laneFlag === 255, 'the crossing is worn as one (no seam), the grass away from paths is untouched, a lane is marked for ruts');
+  /* shots: eye height looking along the lane, then from above */
+  const look = async (x, z, y, yaw, pitch) => { await G(`(() => { try { setCamera63('first'); } catch (_) {} P.x = ${x}; P.z = ${z}; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + ${y}; P.vx = P.vy = P.vz = 0; P.yaw = ${yaw}; P.pitch = ${pitch}; tod = .42; WX.r = 0; return 1; })()`); };
+  const sky = async (y, pitch) => { await G(`(() => { try { setCamera63('third'); } catch (_) {} paused = true; P.x = ${X} - 2; P.z = ${Z} + 9; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + ${y}; P.vx = P.vy = P.vz = 0; P.yaw = Math.PI; P.pitch = ${pitch}; return 1; })()`); };
+  await look(X - 13, Z + .5, .05, -Math.PI / 2, -.18); await shot('1-lane-eye');
+  await look(X + .5, Z - 11, .05, Math.PI, -.22); await shot('2-footpath-to-crossing');
+  await sky(9, -1.0); await shot('3-crossings-above');
+  await sky(16, -1.35); await shot('4-network-top');
+  await G('paused = false');
+  /* after rain: puddles lie in the ruts */
+  await G(`(() => { try { if (typeof WEB16 !== 'undefined' && WEB16.F && WEB16.F.water) WEB16.F.water.fill(1); } catch (_) {} for (const c of chunks) c.built = false; dirtyChunks && [...Array(NCX * NCZ).keys()].forEach(i => dirtyChunks.add(i)); return 1; })()`);
+  await look(X - 13, Z + .5, .05, -Math.PI / 2, -.3); await page.waitForTimeout(2500); await shot('5-lane-wet');
+  /* the old look, for comparison: tile ribbons with edge strips */
+  await G('WORN16.on = false; roadMeshVer = -1; 1'); await page.waitForTimeout(1500);
+  await sky(9, -1.0); await shot('6-old-ribbons-above');
+  await G('paused = false; WORN16.on = true; roadMeshVer = -1; 1'); await page.waitForTimeout(1200);
+  const fr = await J(`({ worn: HH.routes1208.state.roadStats.worn16 })`); ok(fr.worn > 20, 'worn paths come back on (' + fr.worn + ')');
+  ok(!perr.length, 'no page errors (' + perr.length + ')');
+  console.log(fails ? 'FAILED ' + fails : 'ALL PASS');
+  clearTimeout(TO); await browser.close(); server.close(); process.exit(fails ? 1 : 0);
+}).catch(e => { console.log('ERR', e && e.stack || e); process.exit(1); });

@@ -277,20 +277,22 @@ function roads111() {
   function trim(list, len) { if (!len) return list; let run = 0; for (let k = 1; k < list.length; k++) { const d = Math.hypot(list[k].p[0] - list[k - 1].p[0], list[k].p[1] - list[k - 1].p[1]);
       if (run + d >= len) { const t = (len - run) / (d || 1), a = list[k - 1], b = list[k], q = { ...a, p: a.p.map((v, i) => v + (b.p[i] - v) * t), y: a.y + (b.y - a.y) * t, nx: a.nx + (b.nx - a.nx) * t, nz: a.nz + (b.nz - a.nz) * t };
         const nl = Math.hypot(q.nx, q.nz) || 1; q.nx /= nl; q.nz /= nl; return [q, ...list.slice(k)]; } run += d; } return [list[list.length - 1]]; }
-  let topFaces = 0;
+  let topFaces = 0, worn16 = 0;
   for (const { s, T, S: raw } of G.values()) { let S = raw.map(q => ({ ...q, p: q.p.slice() })); const A = nodes.get(s.a), B = nodes.get(s.b);
     for (const [n, start] of [[A, true], [B, false]]) { const J = n && n.mitre; if (J) { const q = start ? S[0] : S[S.length - 1], sign = J.a === s.id ? (start ? 1 : -1) : (start ? -1 : 1); q.nx = J.x * sign; q.nz = J.z * sign; RJ111.mitres++; } }
     const armA = A && A.patch ? A.inc.find(i => i.s === s && i.start) : null, armB = B && B.patch ? B.inc.find(i => i.s === s && !i.start) : null;
     S = trim(S, armA ? armA.r : 0); S = trim(S.reverse(), armB ? armB.r : 0).reverse(); if (armA) armA.e = S[0]; if (armB) armB.e = S[S.length - 1];
     const half = T.w / 2;
     for (let k = 1; k < S.length; k++) { const a = S[k - 1], b = S[k]; if (Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]) < .001) continue;
+      /* WORN16 (055zzv, Jessie 16 Dec): a footpath or dirt lane on natural ground is worn into the terrain itself, not laid as tiles */
+      if (HH.worn16 && HH.worn16.paints(T, (a.p[0] + b.p[0]) / 2, (a.p[1] + b.p[1]) / 2)) { worn16++; continue; }
       for (let col = 0; col < T.w; col++) { const uv = tileRect(T.mid && col === Math.floor(T.w / 2) ? T.mid : T.median && col === 2 ? 'path' : T.blk); pushQuad(V, point(a, -half + col), point(a, -half + col + 1), point(b, -half + col + 1), point(b, -half + col), uv, LT); topFaces++; }
       for (const side of [-1, 1]) { const e = side * half, inside = e - side * .16; if (T.curb) { pushQuad(V, point(a, e, .075), point(a, inside, .075), point(b, inside, .075), point(b, e, .075), tileRect('stone_brick'), LC); pushQuad(V, point(a, inside), point(a, inside, .075), point(b, inside, .075), point(b, inside), tileRect('stone_brick'), LS); }
         const vg = T.verge || .13; pushQuad(V, point(a, e), point(a, e + side * vg, -.035), point(b, e + side * vg, -.035), point(b, e), tileRect('path'), LS); } } }
   /* the joints: an outline round the node, fanned from its middle */
   const qb = (a, c, b, t) => { const u = 1 - t; return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]; };
   let joins = 0;
-  for (const n of nodes.values()) { if (!n.patch) continue; const arms = n.inc.filter(a => a.e); if (arms.length < 2) continue; const C = [n.n.x, n.n.z];
+  for (const n of nodes.values()) { if (!n.patch) continue; const arms = n.inc.filter(a => a.e); if (arms.length < 2) continue; if (HH.worn16 && arms.every(a => HH.worn16.paints(a.T, n.n.x, n.n.z))) continue; const C = [n.n.x, n.n.z];
     for (const a of arms) { const sg = a.start ? 1 : -1, lx = a.e.nx * sg, lz = a.e.nz * sg, hw = a.T.w / 2; a.lp = [lx, lz]; a.o = [lz, -lx]; a.L = [a.e.p[0] + lx * hw, a.e.p[1] + lz * hw]; a.Rt = [a.e.p[0] - lx * hw, a.e.p[1] - lz * hw]; a.hw = hw; }
     const out = []; /* [x, z, y, edge?] edge: the outline here is a free edge (gets a verge), not the end of a path */
     for (let k = 0; k < arms.length; k++) { const a = arms[k], b = arms[(k + 1) % arms.length]; let phi = b.ang - a.ang; if (k === arms.length - 1) phi += Math.PI * 2; if (phi <= 0) phi += Math.PI * 2;
@@ -321,7 +323,7 @@ function roads111() {
   const retainingFaces = retaining111(V); roadExtras(V);
   if (!roadMesh) roadMesh = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, roadMesh); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW);
   roadMeshN = V.length / 8; roadMeshVer = net.ver; roadMeshWV = worldVer;
-  R.roadStats = { vertices: roadMeshN, topFaces, joins, roundCaps: 0, stripes: 0, retainingFaces, smooth111: true, finite: V.every(Number.isFinite) };
+  R.roadStats = { vertices: roadMeshN, topFaces, joins, roundCaps: 0, stripes: 0, retainingFaces, smooth111: true, finite: V.every(Number.isFinite), worn16 };
 }
 try { const old = HH.routes1208.roads; HH.routes1208.roads = function () { try { return roads111(); } catch (err) { fixErr111('roads', err); RJ111.fallback++; return old.apply(this, arguments); } }; } catch (err) { fixErr111('roads hook', err); }
 /* A walked route that starts at the end of a path (Y · Extend Footpath, or a Build Book walk begun there) left it aimed at the next
