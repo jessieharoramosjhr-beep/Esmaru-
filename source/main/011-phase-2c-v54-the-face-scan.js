@@ -3904,7 +3904,7 @@ function promptContext70(){
   if(CB.choke)return{who:CB.grap?.e,rows:[[3,'Keep holding · choke'],[1,'Let go']],fight:true};
   if(CB.grap?.type==='hold')return{who:CB.grap.e,rows:[[2,w?.tool.type==='dagger'?'Knife finisher':'Strike'],[3,'Tap: throw · hold: choke'],[1,'Let go']],fight:true};
   /* v111 claudeA: the direct melee layout. LB steps aside and Y grabs; the guide and Ivo's lesson teach them. */
-  if(fight)return{who:L||CB.engaged,rows:[[2,w?'Strike':!CB.imp105&&armedOf111(L||CB.engaged,true)?'Punch · twice: disarm':'Punch'],[0,'Kick'],[7,'Block'],[5,'Strong (hold)']].concat(impCan111()?[[3,'Hold: pick up']]:[]),fight:true};
+  if(fight)return{who:L||CB.engaged,rows:[[2,w?'Strike':!CB.imp105&&armedOf111(L||CB.engaged,true)?'Punch · twice: disarm':'Punch'],[0,'Kick'],[7,'Block'],[5,'Strong: '+bn(2)+' or '+bn(0)]].concat(impCan111()?[[3,'Hold: pick up']]:[]),fight:true};
   if(TD.e)return{who:TD.e,rows:[[3,'Interact','use'],[2,'Knock out',null,'danger']],social:!!TD.e.v};
   const e=tgtEnt;
   if(e?.v&&!e.dead&&Math.hypot(e.x-P.x,e.z-P.z)<4.5&&!gp.on&&!WB.tool)return{who:e,rows:[[3,'Interact','use'],[6,'Focus']],social:true};

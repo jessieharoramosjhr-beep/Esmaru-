@@ -681,11 +681,8 @@ window.GROUND119 = { at: g119At, state: () => ({ linked: G119.linked, on: G119.o
 /* ===================== [WALK v119] BEGIN · claudeA · the camera and the walk, after Jessie's clip =====================
    Jessie (26 Nov): "replicate the body movements and the way the camera moves as the character walks"; "make switching first and
    third person D-pad right and X at the same time".
-   1. Camera switch on the controller: press D-pad right and X together (within a quarter second). Both presses are swallowed, so
-      no Eagle Eye, whistle, clean view or punch goes off with it; D-pad right on its own is unchanged ([CLEANVIEW v118]: tap Eagle
-      Eye, double-tap clean view, hold whistle). V on the keyboard and the Pause menu button still work. */
-/* 16 Dec: the D-pad right + X camera chord is retired (BODYPAD16, 055zzz1: D-pad right + X is Álvaro's kind Speak).
-   The camera stays on V, LT + touchpad and the Pause menu button. */
+   1. Camera switch: V on the keyboard, LT + touchpad on the controller, and the Pause menu button. (The first version put it
+      on D-pad right + X; since 16 Dec that is Álvaro's kind Speak in the body controls, 055zzz1.) */
 /* the Pause menu button names the shortcuts */
 HH.on('openPause:filter', function (r) { setTimeout(() => { try { const b = document.getElementById('cameraMode63'); if (b && !b.dataset.wk119) { b.dataset.wk119 = '1'; const lab = () => 'Camera · ' + (S.camera63 === 'third' ? 'Third person' : 'First person') + ' (V · LT + touchpad)'; b.textContent = lab(); b.addEventListener('click', () => setTimeout(() => { b.textContent = lab(); }, 0)); } } catch (_) {} }, 0); return r; }, { id: 'walk119:pausecam', owner: 'claudeA', order: 12000 });
 

@@ -415,7 +415,7 @@ HH.enforce118 = { S: enf118S, zeal: enf118Zeal, daily: enf118Daily, form: enf118
 
 /* ===================== [CLEANVIEW v118] BEGIN ===================== */
 /* owner claudeB, 26 Nov 2026. Jessie: "I just can't see anything", so let the player clear the display. Her answers: on the controller,
-   a double-tap on D-pad right toggles it (a single tap stays Eagle Eye, a hold still whistles for the horse); the clean screen keeps
+   hold View toggles it (the body controls, 055zzz1; it began as a double-tap on D-pad right); the clean screen keeps
    only the compass and the quest marker; also a two-finger tap on touch screens, a key (U: right arrow walks and V is the camera), and
    a Settings switch. It is remembered between sessions (S.clean118).
    What stays in the clean view: the world, the compass and its marker and arrow, the screen effects (fades, vignettes, hurt flash,
