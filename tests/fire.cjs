@@ -111,7 +111,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const f4 = await J(`(()=>{let i=-1;for(const[k]of FIRE16.FUEL)if(lights.has(k))i=k;if(i<0){/* lighting failed above: make the fire so the fuel checks test themselves */const x=Math.floor(P.x-Math.sin(P.yaw)*1.6),z=Math.floor(P.z-Math.cos(P.yaw)*1.6),y=groundY(x,z)+1;setBlock(x,y,z,BID.campfire,true);FIRE16.lightOn(IDX(x,y,z));i=IDX(x,y,z);FIRE16.FUEL.set(i,2)}window.__fi=i;FIRE16.FUEL.set(i,.2);FIRE16.fuelPass(.5);return{out:!lights.has(i),unlit:FIRE16.UNLIT.has(i)}})()`);
   ok(f4 && f4.out && f4.unlit, 'with no more wood the fire burns down and goes out (' + JSON.stringify(f4) + ')');
   const relabel = await label('^Light the fire'); console.log('    ', relabel);
-  let re = false; for (let k = 0; k < 5 && !re; k++) { await pick('^Light the fire'); await adv(4.8); await page.waitForTimeout(300); re = await J(`typeof __fi==='number'&&lights.has(__fi)`); }
+  let re = false; for (let k = 0; k < 12 && !re; k++) /* a chancy light (about 40%) can miss five times running: 12 tries keeps the real odds and the test steady */ { await pick('^Light the fire'); await adv(4.8); await page.waitForTimeout(300); re = await J(`typeof __fi==='number'&&lights.has(__fi)`); }
   ok(re, 'Y: "Light the fire" lights it again');
   const fed = await J(`(()=>{const a=FIRE16.FUEL.get(__fi);return a})()`); const fpick = await pick('^Add wood'); const fed2 = await J(`FIRE16.FUEL.get(__fi)`);
   ok(fed2 > fed, 'Y: "Add wood" feeds it (' + fpick + ', ' + fed + ' > ' + fed2 + ' hours)');
@@ -146,10 +146,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await live();
   const ars = await J(`(()=>{const l=lots.find(l=>l.state==='done'&&!fires.some(f=>f.lot===l.id));if(!l)return null;const cx=l.x+l.W/2,cz=l.z+l.D/2;const a=Math.atan2(-1,0);let px=l.x-2.2,pz=cz;P.x=px;P.z=pz;P.y=groundY(Math.floor(px),Math.floor(pz))+1;P.yaw=Math.atan2(-(cx-px),-(cz-pz));P.pitch=-.1;const b=addProp('bonfire',Math.floor(px-2),groundY(Math.floor(px-2),Math.floor(pz+1.5))+1,Math.floor(pz+1.5),0,{});const w=ents.find(e=>e.type==='villager'&&!e.dead&&e.v&&!e.v.captive&&e!==__cold&&(e.v.age??30)>=18);if(w){w.x=px-1;w.z=pz-3;w.y=groundY(Math.floor(w.x),Math.floor(w.z))+1;w.v.sleeping=false;w.hidden=false;w.v.inside=false}tod=.45;FIRE16.refresh();window.__ars={lot:l.id,w:w&&w.v.name,cx,cz};return{lot:l.id,name:l.name,witness:w&&w.v.name,b:!!b}})()`);
   console.log('    arson', JSON.stringify(ars));
-  await G(`(P.pitch=-.1,P.yaw=Math.atan2(-(${ars && ars.cx}-P.x),-(${ars && ars.cz}-P.z)),1)`);
+  await G(`(P.pitch=-.1,P.yaw=Math.atan2(-(__ars.cx-P.x),-(__ars.cz-P.z)),1)`);
   await G(`(inv.stick=Math.max(inv.stick|0,4),P.brand16=0,1)`); const brandBy = await pick('^Take a burning brand'); const brand = await J(`P.brand16`);
   ok(brand > 0, 'Y: "Take a burning brand" from the bonfire (' + brandBy + ', ' + brand + ' s)');
-  await G(`(P.yaw=Math.atan2(-(${ars && ars.cx}-P.x),-(${ars && ars.cz}-P.z)),1)`);
+  await G(`(P.yaw=Math.atan2(-(__ars.cx-P.x),-(__ars.cz-P.z)),1)`);
   const setLabel = await label('^Set fire to'); console.log('    ', setLabel);
   if (!setLabel) console.log('    why no offer', JSON.stringify(await J(`(()=>{const l=lotOf(__ars.lot),fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);return{brand:P.brand16,IN:IN.on,f16:S.fire16,bm:bmOn,err:FIRE16.state().err,lot:l&&{x:l.x,z:l.z,W:l.W,D:l.D,st:l.state},p:[+P.x.toFixed(1),+P.z.toFixed(1)],at:[1.5,2.5,3.5].map(d=>{const x=Math.floor(P.x+fx*d),z=Math.floor(P.z+fz*d);return[x,z,lotAt[x+z*SX]]}),acts:actionsFor().map(a=>a.n)}})()`)));
   const heat0 = await J(`CRIME_HEAT.pts.length`), setBy = await pick('^Set fire to');
