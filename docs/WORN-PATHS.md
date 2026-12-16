@@ -58,6 +58,19 @@ Jessie, 16 December: "the paths are intersections all ugly". Jessie sent four ph
   surface and rebuilt when the road grade changes. Real cast shadows (trees, houses, hills) still come from the shadow
   map. The normal texture also stored height as h/48, from before the island grew to 80 m, so ground above 48 m lost
   its smooth normals. It now uses the world height.
+- **The stripes that were left were old road dressing, not light.** The shots still showed crisp parallel stripes
+  along lanes and a dark band beside footpaths. Traced with the shader's debug views and a dump of the lane's mesh:
+  - the terrain mesh under the lane was evenly lit (baked sun .92, shade .95 to .96 on every vertex);
+  - the stripes stayed with the 031 directional light switched off and with the sun at noon, and rebuilding the
+    chunks did not change them.
+
+  They came from 009 `roadExtras`, which still dressed every footpath and lane with:
+  - two dark mud strips on each side (baked shade .44 and .62);
+  - two wheel-rut strips down a lane;
+  - a pale grit line down the middle of a footpath.
+
+  The worn footpaths and lanes now skip that dressing. Bridges over wet ground, tunnels, retaining walls and the curbs
+  of cobbled streets keep theirs.
 - **The art standards it meets** (`docs/island/ART-STANDARDS.md`, the Reference Art Brief). It is not blocky, and it is
   painted earth in muted ochre and ash with loose field stone at the edges. There is nothing modern: no kerbs, ruts or
   painted lines.
