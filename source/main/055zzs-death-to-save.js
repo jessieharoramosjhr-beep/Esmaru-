@@ -35,9 +35,14 @@
     return null;
   }
 
-  if (HH.manualSave) { const old = HH.manualSave; HH.manualSave = function () { const slot = curSlot; return Promise.resolve(old.apply(this, arguments)).then(r => { if (r && r.ok) keep(r.slot || slot); return r; }); }; }
-  { const old = saveGame; saveGame = function (msg) { if (!msg) return old.apply(this, arguments); const slot = curSlot, r = old.apply(this, arguments);
-      Promise.resolve(r).then(v => { if (v && v.ok) keep(v.slot || slot); }, () => {}); return r; }; }
+  /* a save counts once it is written, even when the durable flush behind it is slow ("Save storage timed out": the
+     write is queued in the store's memory layer and lands later). Keep it then too, but only if the slot really changed,
+     so a save that failed outright never passes off the older one as the last (fix, 16 Dec) */
+  const before = slot => { try { return localStorage.getItem(slotKey(slot)); } catch (_) { return null; } };
+  const landed = (v, slot, b0) => v && (v.ok || /timed out/i.test(String(v.error || '')) && before(slot) !== b0);
+  if (HH.manualSave) { const old = HH.manualSave; HH.manualSave = function () { const slot = curSlot, b0 = before(slot); return Promise.resolve(old.apply(this, arguments)).then(r => { if (landed(r, r && r.slot || slot, b0)) keep(r && r.slot || slot); return r; }); }; }
+  { const old = saveGame; saveGame = function (msg) { if (!msg) return old.apply(this, arguments); const slot = curSlot, b0 = before(slot), r = old.apply(this, arguments);
+      Promise.resolve(r).then(v => { if (landed(v, v && v.slot || slot, b0)) keep(v.slot || slot); }, () => {}); return r; }; }
   /* Save and go to title writes the world's one autosave since the merge of 16 Dec (055zp quit, 001 pause menu): the
      player chose to save, so it is their save too */
   if (HH.quitSave) { const old = HH.quitSave; HH.quitSave = function () { const slot = curSlot, live = running && !demo94IsSandbox(); return Promise.resolve(old.apply(this, arguments)).then(r => { if (r && r.ok && live) keep(r.slot || slot); return r; }); }; }
