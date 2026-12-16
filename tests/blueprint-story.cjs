@@ -43,11 +43,11 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await live();
 
   /* aim at open ground and Place */
-  const spot = await J(`(()=>{const a=P.yaw;for(let r=6;r<70;r+=4)for(let k=0;k<16;k++){const A=a+k/16*6.283,x=P.x-Math.sin(A)*r,z=P.z-Math.cos(A)*r;if(x<12||z<12||x>SX-12||z>SZ-12)continue;const y=groundY(Math.floor(x),Math.floor(z))+1;if(y<=SEA+2)continue;gpUpdate&&0;P.x=x+Math.sin(A)*6;P.z=z+Math.cos(A)*6;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1;P.yaw=A;P.pitch=-.5;tick(.05);if(gp.ok)return{x:+x.toFixed(1),z:+z.toFixed(1),ok:gp.ok,msg:gp.msg}}return{ok:gp.ok,msg:gp.msg}})()`);
+  const spot = await J(`(()=>{const msgs={};const a=P.yaw,ox=P.x,oz=P.z;for(let r=6;r<90;r+=6)for(let k=0;k<16;k++){const A=a+k/16*6.283,x=ox-Math.sin(A)*r,z=oz-Math.cos(A)*r;if(x<12||z<12||x>SX-12||z>SZ-12)continue;const y=groundY(Math.floor(x),Math.floor(z))+1;if(y<=SEA+2)continue;P.x=x+Math.sin(A)*7;P.z=z+Math.cos(A)*7;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1;P.yaw=A;P.pitch=-.45;try{updateGP()}catch(e){msgs['ERR '+e.message]=(msgs['ERR '+e.message]||0)+1;continue}if(gp.ok)return{x:+x.toFixed(1),z:+z.toFixed(1),ok:true,msg:gp.msg,msgs};msgs[gp.msg]=(msgs[gp.msg]||0)+1}return{ok:false,msgs}})()`);
   console.log('    aimed', JSON.stringify(spot)); await shot('2-placing', 900);
   const nb0 = await J(`bps.length`);
   await page.evaluate(() => window.__padPress(3, 150)).catch(() => {}); await page.waitForTimeout(1200);
-  let pl = await J(`({on:gp.on,toasts:window.__toasts.slice(-5),bps:bps.length})`);
+  let pl = await J(`({place16:PLACE16.placed,on:gp.on,toasts:window.__toasts.slice(-5),bps:bps.length})`);
   if (pl.on) { await G(`(gpPlace(),1)`); await page.waitForTimeout(800); pl = await J(`({on:gp.on,toasts:window.__toasts.slice(-5),bps:bps.length})`); console.log('    placed by gpPlace()', JSON.stringify(pl)); }
   else console.log('    placed by the pad', JSON.stringify(pl));
   ok(spot && spot.ok, 'open ground takes the blueprint (' + (spot && spot.msg) + ')');
