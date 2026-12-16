@@ -36,8 +36,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const acts = await J(`actionsFor().map(a=>a.n)`); console.log('    carrying, Y offers', JSON.stringify(acts));
   ok(Array.isArray(acts) && acts.some(n => /^Take this house · .*, with /.test(n)) && acts.some(n => /^Put .* down/.test(n)), 'carrying her at a door, Y offers the house with her (and still "Put her down")');
   await G(`(S.camera63='third',1)`); await shot('1-carrying-at-the-door', 1200);
+  const hs = () => J(`({carried:!!__w.carried63,carry:!!BODY63.carry,phase:BODY63.phase,hand:!!DARKHOLD16.inHands(),menu:[...document.querySelectorAll('button')].filter(b=>b.getClientRects().length).map(b=>b.textContent.replace(/\\s+/g,' ').trim().slice(0,40)).slice(0,6)})`);
+  console.log('    before Y', JSON.stringify(await hs()));
   await page.evaluate(() => window.__padPress(3, 150)).catch(() => {}); await page.waitForTimeout(900);
+  console.log('    after Y', JSON.stringify(await hs()));
   const byPad = await page.evaluate(async () => !!(await window.__padChoose('^Take this house'))).catch(() => false); await page.waitForTimeout(900);
+  console.log('    after the pick', byPad, JSON.stringify(await hs()));
   if (!byPad) await G(`(()=>{const a=actionsFor().find(a=>/^Take this house/.test(a.n));if(a)a.fn();return 1})()`);
   await page.waitForTimeout(700); await shot('2-take-them-both', 300);
   const both = await page.evaluate(async () => !!(await window.__padChoose('^Take them both'))).catch(() => false);
