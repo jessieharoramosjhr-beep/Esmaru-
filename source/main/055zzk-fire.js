@@ -213,7 +213,7 @@ const FIRE16 = (() => {
   /* people with a grudge, and outlaws, at night (rarely) */
   let nightArson = -1;
   function npcArsonDaily() {
-    if (S.fire16arson === false || !lots.length) return; const cand = []; for (const e of villagers()) { if (e.dead || !e.v || e.v.captive) continue; const grudge = (law.rel[e.v.name] || 0) <= -40, outl = !!e.outlaw; if (grudge || outl) cand.push(e); }
+    if (S.fire16arson === false || !lots.length) return; const cand = []; for (const e of villagers()) { if (e.dead || !e.v || e.v.captive) continue; const grudge = (law.rel[e.v.name] || 0) <= -40, outl = !!(e.outlaw || e.arson16); if (grudge || outl) cand.push(e); }
     if (!cand.length || R() > .12) return; const e = cand[(R() * cand.length) | 0]; const homes = lots.filter(l => l.state === 'done'); if (!homes.length) return;
     const l = homes[(R() * homes.length) | 0]; e.v.arson16 = { lot: l.id, hr: 22 + R() * 4, day: dayCount }; nightArson = dayCount;
   }
@@ -223,7 +223,7 @@ const FIRE16 = (() => {
     if (d > 4.5) { e.v.fire16go = { x: cx, z: cz, why: 'arson' }; return; }
     e.v.fire16go = null; e.v.arson16 = null; startFire(l); ST.npcArson++; const W = witnessesAt(cx, cz).filter(o => o !== e);
     try { socLog72('arson16', e.v.name + ' set fire to ' + (l.name || 'a house') + ' in the night.'); } catch (_) {}
-    if (W.length) { e.outlaw = true; try { crier(e.v.name + ' was seen setting fire to ' + (l.name || 'a house') + ' in the night.', W[0].v.name); } catch (_) {} for (const o of W) try { remember68(o, 'arson16', 'Saw ' + e.v.name + ' set fire to ' + (l.name || 'a house') + '.'); } catch (_) {} try { npcSay(W[0], 'Fire! ' + e.v.name + ' — it was ' + e.v.name + '!', 3400); } catch (_) {} }
+    if (W.length) { e.arson16 = true; /* not e.outlaw: that slot holds the bandit brain's state object (009 outlawAI) */ try { crier(e.v.name + ' was seen setting fire to ' + (l.name || 'a house') + ' in the night.', W[0].v.name); } catch (_) {} for (const o of W) try { remember68(o, 'arson16', 'Saw ' + e.v.name + ' set fire to ' + (l.name || 'a house') + '.'); } catch (_) {} try { npcSay(W[0], 'Fire! ' + e.v.name + ' — it was ' + e.v.name + '!', 3400); } catch (_) {} }
     else try { crier((l.name || 'A house') + ' burned in the night. Nobody saw who set it.'); } catch (_) {}
     const ax = e.x - cx, az = e.z - cz, al = Math.hypot(ax, az) || 1; e.v.fire16go = { x: e.x + ax / al * 40, z: e.z + az / al * 40, why: 'flee', until: performance.now() + 20000 };
   }
@@ -259,7 +259,7 @@ const FIRE16 = (() => {
     if (e.burn16 <= 0) outFire(e);
   }
   /* the flames are out (rolled, smothered, rain or water): back on their feet, hurt */
-  function outFire(e) { ST.rolled += e.roll16 ? 1 : 0; e.burn16 = 0; e.roll16 = null; e.burnT16 = null; e.v.fire16go = null; e.v.m16 && (e.v.m16.injury = Math.max(e.v.m16.injury || 0, e.burnDose16 / 10)); try { npcSay(e, '…it’s out… it’s out…', 2400); } catch (_) {} }
+  function outFire(e) { ST.rolled += e.roll16 ? 1 : 0; e.burn16 = 0; if (e.v) e.v.thrown16 = 0; /* the throw's fire is out: a later burn death is not that murder */ e.roll16 = null; e.burnT16 = null; e.v.fire16go = null; e.v.m16 && (e.v.m16.injury = Math.max(e.v.m16.injury || 0, e.burnDose16 / 10)); try { npcSay(e, '…it’s out… it’s out…', 2400); } catch (_) {} }
   const burnedNames = new Set();
   /* a body that burned to death keeps burning where it fell for half a minute (bodyFire: name -> seconds left) */
   const bodyFire = new Map(), BB = [];

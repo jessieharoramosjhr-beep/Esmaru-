@@ -99,7 +99,7 @@ const THROW16 = (() => {
     if (e.dead) return; try { FIRE16.catchFire(e, T.k >= 3 ? 16 : 11); } catch (_) {} if (e.v) e.burnDose16 = (e.burnDose16 || 0) + (T.k >= 3 ? 3.5 : 2.2); else e.hp -= T.k >= 3 ? 6 : 3;
   }
   /* a death by the fire you threw them into is murder */
-  { const vd = villagerDies; villagerDies = function (e) { try { if (e && e.v && e.v.thrown16 && performance.now() - e.v.thrown16 < 90000 && e.v.deathCause69 === 'burned') { e.v.thrown16 = 0; ST.deaths++; crime('murder', e.x, e.z, null); try { crier(e.v.name + ' was thrown into a fire and burned to death.'); } catch (_) {} } } catch (_) {} return vd.apply(this, arguments); }; }
+  { const vd = villagerDies; villagerDies = function (e) { try { if (e && e.v && e.v.thrown16 && e.v.deathCause69 === 'burned') { e.v.thrown16 = 0; ST.deaths++; crime('murder', e.x, e.z, null); try { crier(e.v.name + ' was thrown into a fire and burned to death.'); } catch (_) {} } } catch (_) {} return vd.apply(this, arguments); }; }
   try { if (typeof COMP16 !== 'undefined') COMP16.BASE.burnthrow = -14; } catch (_) {}
   /* ---------- the grapple: the second Triangle near a fire throws them in ---------- */
   { const old = cbGrapple; cbGrapple = function () { try { const g = CB.grap; if (g && g.type === 'hold' && g.e && !T.on && canGrab(g.e) && landFor(g.e) && start(g.e)) return; } catch (err) { ST.err = String(err && err.message); } return old.apply(this, arguments); }; }

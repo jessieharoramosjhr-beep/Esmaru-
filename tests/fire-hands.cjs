@@ -175,16 +175,16 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(md.deaths >= 1, 'a death in the fire you threw them into is murder (' + JSON.stringify(md) + ')');
 
   /* B7. an outlaw throws the player */
-  const ot = await J(`(()=>{const story=new Set((typeof SAGA69!=='undefined'&&SAGA69.actors||[]).map(q=>q.original));const e=ents.find(e=>e.type==='villager'&&!e.dead&&e.v&&!story.has(e.v.name)&&e!==__vic&&e!==__wit);if(!e)return null;const c=__cf,fx=c.x+.5,fz=c.z+.5;P.x=fx-1.6;P.z=fz;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1;e.x=P.x-.8;e.z=fz;e.outlaw=true;window.__out=e;P.hp=100;P.burn16=0;CB.grap={e,type:'held',t:.1,mash:0,need:6};THROW16.npcThrow();return{n:THROW16.ST.thrownP,vx:+P.vx.toFixed(1),vy:+P.vy.toFixed(1)}})()`);
+  const ot = await J(`(()=>{const story=new Set((typeof SAGA69!=='undefined'&&SAGA69.actors||[]).map(q=>q.original));const e=ents.find(e=>e.type==='villager'&&!e.dead&&e.v&&!story.has(e.v.name)&&e!==__vic&&e!==__wit);if(!e)return null;const c=__cf,fx=c.x+.5,fz=c.z+.5;P.x=fx-1.6;P.z=fz;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1;e.x=P.x-.8;e.z=fz;law.rel[e.v.name]=-80;window.__out=e;P.hp=100;P.burn16=0;CB.grap={e,type:'held',t:.1,mash:0,need:6};THROW16.npcThrow();return{n:THROW16.ST.thrownP,vx:+P.vx.toFixed(1),vy:+P.vy.toFixed(1)}})()`);
   await adv(1.5); const ob = await J(`({burn:+(P.burn16||0).toFixed(1)})`); console.log('    outlaw', JSON.stringify(ot), JSON.stringify(ob));
   ok(ot && ot.n >= 1 && (ot.vx > 0 || ot.vy > 0), 'an outlaw holding you near a fire throws you in (' + JSON.stringify(ot) + ', burning ' + ob.burn + ')');
-  await G(`(__out.outlaw=false,P.burn16=0,P.hp=100,1)`);
+  await G(`(delete law.rel[__out.v.name],P.burn16=0,P.hp=100,1)`);
 
   /* B8. Jessie's strips: it catches at the hip, a startle and a look down, the panic run with the flames streaming back, the
      stumble, down on the hands and knees crawling, then face down; and the body goes on burning where it lies */
   await live();
   const bn = await J(`(()=>{const story=new Set((typeof SAGA69!=='undefined'&&SAGA69.actors||[]).map(q=>q.original));const L=ents.filter(e=>e.type==='villager'&&!e.dead&&e.v&&!e.v.captive&&!story.has(e.v.name)&&(e.v.age??30)>=18&&e!==window.__vic&&e!==window.__wit&&e!==window.__out&&e!==window.__v2);const e=L[L.length-1];if(!e)return null;
-    tod=.45;const a=P.yaw;let x=P.x-Math.sin(a)*6,z=P.z-Math.cos(a)*6;e.x=x;e.z=z;e.y=groundY(Math.floor(x),Math.floor(z))+1;e.v.sleeping=false;e.hidden=false;e.v.fire16go=null;FIRE16.catchFire(e,40);e.roll16=0;window.__bn=e;S.camera63='third';return{name:e.v.name,side:e.burnSide16}})()`);
+    tod=.45;const dry=(x,z)=>{for(let i=-8;i<=8;i+=2)for(let j=-8;j<=8;j+=2){const X=Math.floor(x+i),Z=Math.floor(z+j),Y=groundY(X,Z);if(Y<=SEA+1)return false;try{if(waterAt(X,Y+1,Z)||waterAt(X,Y,Z))return false}catch(_){}}return true};let x=P.x-Math.sin(P.yaw)*6,z=P.z-Math.cos(P.yaw)*6;out:for(let r=6;r<80;r+=6)for(let k=0;k<12;k++){const A=k/12*6.283,X=P.x+Math.sin(A)*r,Z=P.z+Math.cos(A)*r;if(X<10||Z<10||X>SX-10||Z>SZ-10)continue;if(dry(X,Z)){x=X;z=Z;break out}}P.x=x+3;P.z=z;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1;e.x=x;e.z=z;e.y=groundY(Math.floor(x),Math.floor(z))+1;e.v.sleeping=false;e.hidden=false;e.v.fire16go=null;FIRE16.catchFire(e,40);e.roll16=0;window.__bn=e;S.camera63='third';return{name:e.v.name,side:e.burnSide16}})()`);
   const aim = () => G(`(()=>{const e=__bn;const d=Math.hypot(e.x-P.x,e.z-P.z);if(d>9||d<3){const a=Math.atan2(P.x-e.x,P.z-e.z);P.x=e.x+Math.sin(a)*5.5;P.z=e.z+Math.cos(a)*5.5;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1}P.yaw=Math.atan2(-(e.x-P.x),-(e.z-P.z));P.pitch=-.12;return 1})()`);
   const bs = () => J(`({t:+(__bn.burnT16||0).toFixed(2),dose:+(__bn.burnDose16||0).toFixed(2),why:__bn.v.fire16go&&__bn.v.fire16go.why,x:+__bn.x.toFixed(2),z:+__bn.z.toFixed(2),dead:!!__bn.dead,burn:+(__bn.burn16||0).toFixed(1)})`);
   let s8 = null;
