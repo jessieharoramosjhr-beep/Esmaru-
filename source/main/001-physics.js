@@ -942,7 +942,7 @@ function openPause(){if(!running||(inMenu&&!paused))return;if(document.pointerLo
   <button class="btn" data-a="title">Save and go to title</button></div>`);
   scr.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;audioInit();sfx.ui();const k=a.dataset.a;
     if(k==='resume')resumeGame();else if(k==='bag')openBag();else if(k==='quiet')quietRoom();else if(k==='settings')settingsScreen(openPause);
-    else if(k==='save'){saveGame(true)}else if(k==='title'){HH.manualSave().then(r=>{if(r.ok)titleScreen()})}
+    else if(k==='save'){saveGame(true)}else if(k==='title'){(HH.quitSave||HH.manualSave)().then(r=>{if(r.ok)titleScreen()})}
     else if(k.startsWith('t-')){tod=parseFloat(k.slice(2));timeFrozen=timeFrozen;toast('time','Time set',1200)}
     else if(k==='freeze'){timeFrozen=!timeFrozen;openPause()}}}
 function resumeGame(){hideScreen();inMenu=false;paused=false;bagOpen=false;setHud(true);refreshHotbar();renderGoals();clockT=0;if(matchMedia('(pointer:fine)').matches&&!matchMedia('(pointer:coarse)').matches){try{$('#look').requestPointerLock()}catch(_){}}}
