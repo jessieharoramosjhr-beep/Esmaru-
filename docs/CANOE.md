@@ -51,3 +51,14 @@ hull) could not be saved at all. Now bailing and patching are separate, as they 
   in the shore save is the manifest. Only an empty canoe triggers the crew's question.
 - [G] The timing, gestures and three witnesses' words are staging choices. No historical
   evidence is claimed for this sequence or the way these supplies were handled.
+
+## Reading the beach
+
+- [S] The coastal reference in 038 and the Anaga notes in 055j distinguish basalt sand,
+  rounded callaos and sheltered golden beaches. See [the cave research](SEA-CAVES.md)
+  for the local rock and water references. The reference art brief calls for natural
+  daylight and muted earth colours.
+- [G] Keep the basalt dark. Replace the timed sparkle with sparse mineral flecks
+  that fade with distance, and reflect a little sky at grazing angles in the existing
+  moving wash. No extra light, render pass or texture. Use the recorded reaching
+  gesture in 055t for the first-person handoff, paced by the same clock as the body.

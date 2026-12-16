@@ -551,7 +551,10 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     const now = performance.now() / 1000, dt = cl(now - (H.tf || now), 0, .1); H.tf = now; H.f++; H.inDVM++; H.pend.length = 0; H.arms.length = 0; H.skip = null; H.light = null; H.sz = null; H.args = arguments;
     try { swayTick(dt); } catch (_) {}
     const t0 = performance.now();
-    try { return oldDVM.apply(this, arguments); }
+    try {
+      if (ACT.cur?.unloading18 && running && !bmOn && !IN.on && !P.riding && S.viewmodel !== false) return H.bare.apply(null, arguments);
+      return oldDVM.apply(this, arguments);
+    }
     finally { try { if (vb && vb.r) { H.light = H.light || null; flush(); } } catch (e) { fail(e); } H.inDVM--; H.skip = null; H.ms = H.ms * .95 + (performance.now() - t0) * .05; } };
 
   /* ---------- the tool's pose: blends between moments, the draw from the hip, a strike that rings, sway ---------- */
@@ -600,13 +603,16 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     if (!H.on || H.failed || S.hands1214 === false) return; const now = performance.now() / 1000;
     if (H.act && now - H.act.t0 > H.act.dur) H.act = null;
     const mining = (inp.mine || actionMineBurst > 0) && tgt && !tgt.none && !tgt.prop && !CB.lock && !cbWeapon() && !cbBow();
-    if (!H.act && !mining) return;
+    const cargo = ACT.cur?.unloading18;
+    if (!cargo && !H.act && !mining) return;
     gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(progE.p); enableAttrs(progE.a.aPos, progE.a.aNor); gl.bindBuffer(gl.ARRAY_BUFFER, cubeBuf); gl.vertexAttribPointer(progE.a.aPos, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(progE.a.aNor, 3, gl.FLOAT, false, 24, 12);
     gl.uniformMatrix4fv(progE.u.uVP, false, mVP); gl.uniform3f(progE.u.uCam, camEx, camEy, camEz); gl.uniform3fv(progE.u.uSkyCol, sk.sc); gl.uniform1f(progE.u.uSkyLevel, sk.lvl); gl.uniform1f(progE.u.uAmb, amb);
     try { gl.uniform1f(progE.u.uSunF, sunFrac(Math.floor(P.x), Math.floor(P.y + 1.6), Math.floor(P.z))); gl.uniform1f(progE.u.uBL, blight[IDX(clamp(Math.floor(P.x), 0, SX - 1), clamp(Math.floor(P.y + 1), 0, SY - 1), clamp(Math.floor(P.z), 0, SZ - 1))] / 10); } catch (_) {}
     setFogU(progE, 200, 400, fogCol);
     const skin = skinCol(playerDNA()), sleeve = [.42, .32, .22], cuff = [.3, .22, .15], bob = Math.sin(P.bob || 0) * .01; let p, r, k, el = [.1, -.22, -.22], key;
-    if (H.act && H.act.k === 'reach') { const q = (now - H.act.t0) / H.act.dur; key = 'reach';
+    if (cargo || (H.act && H.act.k === 'reach')) {
+      const q = cargo ? (ACT.cur.t % 2) * .5 : (now - H.act.t0) / H.act.dur;
+      key = cargo ? 'handoff' : 'reach';
       /* as in Jessie's clip of picking up a sock: up from below with the hand relaxed, opening and spreading late as it nears the
          thing; the fingertips touch first and the thumb pinches against the first two fingers; drawing back, the wrist lifts
          first and the fingers trail, then the arm drops out of sight */
@@ -625,6 +631,12 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
       const up = [.2, -.03, .46], dn = [.1, -.33, .66];
       p = c < .58 ? lerpK(dn, up, c / .58) : c < .7 ? lrp(up, dn, Math.pow((c - .58) / .12, 1.6)) : dn; if (c >= .7) { const t = (c - .7) / .3; p = [p[0], p[1] + Math.exp(-t * 6) * Math.sin(t * 30) * .008, p[2]]; }
       r = c < .58 ? lerpK([-.9, -.1, .1], [.35, -.1, .15], c / .58) : c < .7 ? lrp([.35, -.1, .15], [-.9, -.1, .1], (c - .58) / .12) : [-.9, -.1, .1]; k = 'fist'; el = [.08, -.24, -.18]; }
+    if (cargo) {
+      const pass = sm(.52, .85, (ACT.cur.t % 2) * .5);
+      p[0] -= .26 * pass;
+      p[1] += .085 * Math.sin(Math.PI * pass);
+      if (k === 'pinch') k = pass > .85 ? 'open' : 'claw';
+    }
     const G = { p, R: vmEuler(r[0], r[1], r[2]) };
     vmHand105(G, 1, skin, vb, { k, key, tight: 1 }); vmArm(G.p, 1, el, skin, sleeve, cuff, vb);
   };

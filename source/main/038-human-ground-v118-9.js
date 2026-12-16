@@ -518,7 +518,10 @@ vec3 g9v(G9Q vec2 p){G9Q vec2 i=floor(p);vec2 f=fract(p);float d1=8.,d2=8.,id=0.
 float g9line(float v,float w){return 1.-smoothstep(0.,w,abs(v));}
 vec3 g9black(G9Q vec3 w,float nr,float hi){vec3 c=mix(vec3(.07,.066,.062),vec3(.2,.19,.18),hi);c*=.85+.3*g9n(w.xz*1.7);
  float r=sin(dot(w.xz,uG9Wd)*6.5+g9n(w.xz*.6)*4.);c*=1.-.12*g9line(r-.9,.12)*nr;
- G9Q vec2 gp=floor(w.xz*22.);float s=g9h(gp);if(s>.982&&nr>.05){float tw=.5+.5*sin(uG9T*2.6+s*97.);c+=mix(vec3(.35,.5,.24),vec3(.75,.75,.7),step(.992,s))*tw*nr*1.2;}return c;}
+ // Dark volcanic grains hold still. Only the wash below reflects moving light.
+ float grain=g9h(floor(w.xz*22.));
+ c+=vec3(.105,.103,.094)*smoothstep(.95,1.,grain)*nr*(1.-smoothstep(3.,10.,vD));
+ return c;}
 vec3 g9gold(G9Q vec3 w,float nr){vec3 c=mix(vec3(.86,.69,.42),vec3(.74,.55,.32),g9f(w.xz*.21));float ph=dot(w.xz,uG9Wd)*5.2+g9n(w.xz*.55)*4.5-uG9T*.06;float r=sin(ph);
  c*=.86+.16*smoothstep(-.3,.7,r);c=mix(c,vec3(.5,.36,.2),g9line(r-.92,.1)*.55*nr);c+=vec3(.08,.06,.03)*g9line(r-.6,.25)*nr;
  vec2 wp=vec2(-uG9Wd.y,uG9Wd.x);float st=g9n(vec2(dot(w.xz,uG9Wd)*1.6-uG9T*2.2,dot(w.xz,wp)*7.));c+=vec3(.12,.1,.07)*smoothstep(.62,.92,st)*uG9Wn*nr;return c;}
@@ -576,7 +579,12 @@ vec3 ground(vec3 p,vec2 u){wornGate16=0.;vec3 c0=ground0(p,u);wornGate16=1.;if(u
  /* worn paths (055zzv) go on last, over this grass, or the grass hides four fifths of the earth (fix, 16 Dec) */
  if(uPathOn>.5&&sk<.5)c=worn16(c,vG.y);
  if(w.y<sea+1.3&&sk<.5&&w.y>sea-.6){float sw=sea+.32+.22*sin(uG9T*.42+w.x*.07+w.z*.05)+.08*sin(uG9T*1.13+w.x*.21);float wet=1.-smoothstep(sw-.02,sw+.1,w.y);
-  c*=1.-.38*wet;float fo=g9line(w.y-sw-.02,.035)*smoothstep(.35,.7,g9n(w.xz*4.+uG9T*.3));c=mix(c,vec3(.92,.94,.92),fo*.8);}
+  c*=1.-.38*wet;
+  // Thin film of sky on the receding wash. Reuse tide, eye distance and sky colour.
+  float rim=1.-clamp(abs(uCamF.y-w.y)/max(.1,vD),0.,1.);
+  float film=wet*smoothstep(sea-.05,sea+.12,w.y)*rim*rim;
+  c=mix(c,uSkyCol,.15*film*uG9Day);
+  float fo=g9line(w.y-sw-.02,.035)*smoothstep(.35,.7,g9n(w.xz*4.+uG9T*.3));c=mix(c,vec3(.92,.94,.92),fo*.8);}
  if(w.y<sea){float dw=sea-w.y;G9Q vec2 q=w.xz*1.25;float t=uG9T*.7;float c1=abs(sin(q.x+sin(q.y*1.31+t)*1.3+t*.8)),c2=abs(sin(q.y*1.13+sin(q.x*1.71-t*1.1)*1.2-t*.6)),c3=abs(sin((q.x+q.y)*.83+sin(q.x*.9-q.y*1.4+t)*1.1+t));
   float ca=pow(1.-min(min(c1,c2),c3),7.)*uG9Day*exp(-dw*.11)*smoothstep(0.,.5,dw);c*=1.+ca*1.25;c*=exp(-vec3(.25,.05,.03)*dw*.5)*exp(-dw*.085);c=mix(c,vec3(.06,.42,.48)*(.55+.45*uG9Day)*exp(-dw*.06),1.-exp(-dw*.07));}
  return c;}
