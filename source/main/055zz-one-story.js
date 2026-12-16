@@ -64,11 +64,43 @@ const STORY1 = (() => {
       : e.v.name === 'Gil'
       ? 'That last load is enough to put a roof over us tonight. Come morning, if the people up there ask who gave us leave to stay, what do I say?'
       : 'I counted the loaves twice on the crossing. Now I’m counting hearths. When the bread runs out, how will we go to those doors?';
-    return playStoryScene69({ id: 'story1-fork', actor: e, title: e.v.name + ' · what we came for', line, choices: [
+    const opened = playStoryScene69({ id: 'story1-fork', actor: e, title: e.v.name + ' · what we came for', line, choices: [
       { id: 'light', text: 'We ask the households for a place among them.', run: () => choose('light', e.v.name) },
       { id: 'dark', text: 'We take what the charter gives us. The valley is ours.', run: () => choose('dark', e.v.name) },
       { id: 'open', text: 'Not yet. Let me see the valley before I answer.', run: () => choose('open', e.v.name) }] });
+    const scene = CINE69.scene;
+    if (scene?.id === 'story1-fork') {
+      scene.landingStart = performance.now();
+      scene.speakerUid = uid68(e);
+      const el = document.getElementById('scene69');
+      if (el) { el.classList.add('landfall'); el.classList.toggle('beats', !S.reduce); }
+      // Use the conversation director's existing obstruction tests and fallback angles.
+      if (!S.reduce) direct78([['establish', 1.55], ['close_them', 3.6], ['ots_them', 0, 'blend']], true);
+      else direct78([['close_them', 0]], true);
+    }
+    return opened;
   }
+  // The speaker looks back inland, then meets the steward's eyes for the question.
+  HH.on('poseBones:pose', (A,D,dn) => {
+    const q = CINE69.scene;
+    if (!q?.landingStart || dn.uid !== q.speakerUid || S.reduce) return;
+    const t = (performance.now()-q.landingStart)*.001;
+    if (t >= 3.4) return;
+    const look = Math.sin(Math.PI*t/3.4);
+    A.H1[1] += .35*look*look;
+    A.T1[1] += .11*look;
+    A.H1[0] += .055*Math.sin(t*1.85);
+  }, {id:'story1/glance',owner:'lead',order:99633});
+  const style = document.createElement('style');
+  style.textContent = `
+    #scene69.landfall .sub78{background:radial-gradient(ellipse at center,rgba(13,10,7,.62),transparent 72%)}
+    #scene69.landfall .sceneLine69{max-width:50ch;margin-inline:auto;text-wrap:balance}
+    @media(prefers-reduced-motion:no-preference){
+      #scene69.landfall.beats .sceneChoices69{animation:landingChoices 1.8s ease-out both}
+      #scene69.landfall.beats .sceneChoices69:focus-within{animation:none}
+      @keyframes landingChoices{0%,55%{opacity:.64;translate:0 5px}100%{opacity:1;translate:0 0}}
+    }`;
+  document.head.appendChild(style);
   api.ask = ask; api.choose = choose;
   function due() {
     try {

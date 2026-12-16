@@ -157,11 +157,28 @@ function phSpawn(H, key, i) { const r = phRes(H, key); if (!r.alive) return null
   return null; }
 function phLive(key) { const e = PHX.spawned.get(key); return e && !e.dead && ents.includes(e) ? e : null; }
 /* the director saves every Pale as a threat and restores it on Continue, without our tag: those copies are ghosts of the residents */
-function phGhosts() { for (const e of ents) { if (e.dead || e.type !== 'husk' || e.ph1195 || e.kinHome70 !== undefined || e.raid || e.carry) continue; for (const H of PH1195.hollows) if (Math.hypot(e.x - H.x, e.z - H.z) < 16 || e.watch === 'hollow1195') { e.dead = true; e.hidden = true; phHit('ghost'); break; } } }
-function phPopulate() { phGhosts(); for (const H of PH1195.hollows) { const d = Math.hypot(P.x - H.x, P.z - H.z);
-    if (d < 58) H.people.forEach((k, i) => { if (!phLive(k)) phSpawn(H, k, i); });
-    else if (d > 62) for (const k of H.people) { const e = phLive(k); if (e && !e.carry && CB.lock !== e) { e.dead = true; e.hidden = true; const j = ents.indexOf(e); if (j >= 0) ents.splice(j, 1); PHX.spawned.delete(k); } } }
-  for (const [k, e] of PHX.spawned) { if (e.dead && e.hp <= 0 && PH1195.res[k] && PH1195.res[k].alive) { PH1195.res[k].alive = false; PH1195.res[k].died = dayCount; phDied(k, e); PHX.spawned.delete(k); } } }
+function phGhosts() {
+  for (const e of ents) {
+    if (e.dead || e.type !== 'husk' || e.ph1195 || e.kinHome70 !== undefined || e.raid || e.carry) continue;
+    // Only a restored resident is a duplicate. A turned visitor can stand right beside one.
+    const uid = e.cdna?.uid;
+    if (e.watch !== 'hollow1195' && !(uid >= 9119500 && phResidentUid(uid))) continue;
+    e.dead = true; e.hidden = true; phHit('ghost');
+  }
+}
+function phResidentUid(uid) { for(const k in PH1195.res) if(PH1195.res[k].uid===uid)return true; return false; }
+function phPopulate() {
+  phGhosts();
+  // Record a loss before filling vacancies, or phSpawn replaces the only reference to the dead person.
+  for (const [k,e] of PHX.spawned) {
+    if (!e.dead || e.hp>0 || !PH1195.res[k]?.alive) continue;
+    PH1195.res[k].alive=false; PH1195.res[k].died=dayCount; PHX.spawned.delete(k); phDied(k,e);
+  }
+  for (const H of PH1195.hollows) { const d = Math.hypot(P.x - H.x, P.z - H.z);
+    if (d < 58) H.people.forEach((k, i) => { if (!phLive(k) && PH1195.res[k]?.alive!==false) phSpawn(H, k, i); });
+    else if (d > 62) for (const k of H.people) { const e = phLive(k); if (e && !e.carry && CB.lock !== e) { e.dead = true; e.hidden = true; const j = ents.indexOf(e); if (j >= 0) ents.splice(j, 1); PHX.spawned.delete(k); } }
+  }
+}
 function phDied(k, e) { const C = PH_CAST[k]; phHit('died'); if (C && C.lead) { phLog('Ruuvatan is dead. The Quiet Hearth is quiet for the first time in sixty years.'); try { crier('They say the old Pale One who spoke Castilian is dead in the woods. Some of the old Keilan wept. Nobody asked why.'); } catch (_) {} caption('As it dies it says, in a dozen voices at once, the same word: “home”.'); }
   else if (C) caption(C.name + ' dies with somebody else’s name in their mouth.');
   PH1195.regard -= 15; try { paleGrief72(e); } catch (_) {} }
