@@ -315,6 +315,21 @@ really smart ones need to be max weight".
 - **[G] It changes at night, like people's.** Each game day a Pale's body takes a step toward its tier: .3 of the way,
   or .6 if it ate in the last day (`eatCorpse71`, `feedLiving71`). A Pale seen for the first time, or from an old save,
   takes its body at once. One with no record in the camp's ledger counts as feral.
+- **Food drives the mind too.** Jessie: "the only reason there is dumb pale ones is lack of food"; "they get their
+  memories, they can still become dumb again till they eat".
+  - **[S]** Starvation dulls the mind. In the Minnesota experiment (Keys 1950), starved men reported poor concentration,
+    alertness and judgment, and on refeeding the complex mental symptoms were slow to clear
+    ([Kalm & Semba 2005, J Nutr 135:1347](https://pubmed.ncbi.nlm.nih.gov/15930436/);
+    [APA Monitor 2013](https://www.apa.org/monitor/2013/10/hunger)).
+  - **[G]** A Pale keeps every memory it has eaten, but hunger dims what it can use: free for a day after its last
+    meal (the record's `fedAt`, set by every kind of meal), then down to nothing over three more days, when it is feral.
+    One meal and it is itself again. That instant return is the game's rule, faster than real refeeding.
+  - `mind72` is wrapped, so speech, bonds, night visits and families follow the dimmed mind; the body steps toward the
+    same tier each night. Old saves start the hunger clock when the update first counts a Pale (`q.dim16`), so no Pale
+    wakes up feral on load.
+  - The player is told when a Pale in view slips or comes back (`pale16-dim`, `pale16-wake` in the record).
+  - **Gap:** whether judgment and concentration fully returned to normal after refeeding was not confirmed from the full
+    Kalm & Semba text.
 - **[G] Weight in a fight.** Health scales with the body: starving ×.8, fed ×1.1, max weight ×1.4. Max weight also
   moves at ×.8 speed. A Pale between tiers sits between in both.
 - **[G] What the player is told.** The first time each kind comes within 14 m and in view, one line says what the body

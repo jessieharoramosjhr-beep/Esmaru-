@@ -55,6 +55,17 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     await G(`(()=>{ setCamera63('first'); P.pitch = -.05; __p16.forEach((e, k) => { e.x = P.x + (k - 1) * 1.15; e.z = P.z - 3.1; e.y = groundY(Math.floor(e.x), Math.floor(e.z)) + 1.01; e.vx = e.vz = 0; e.yaw = 0; e.state = 'stand'; }); return 1; })()`);
     await page.waitForTimeout(2500);
     await page.screenshot({ path: path.join(OUT, '2-after-nights.png'), timeout: 120000 }).catch(() => {});
+    /* hunger: the whole one goes days without food; it slips to feral but keeps its memories; one meal brings it back */
+    const hun = await G(`(()=>{ const e = __p16[1], id = id71(e), q = med71().people[id]; q.fedAt = now71(); const d0 = dayCount, out = { m0: mind72(id) };
+      dayCount = d0 + 2; out.m2 = mind72(id); out.t2 = PALE16.tierOf(e); dayCount = d0 + 5; out.m5 = mind72(id); out.mem5 = PALE16.memOf(id); out.t5 = PALE16.tierOf(e);
+      const f0 = e.cdna.fat; PALE16.night(); out.fatAfter = e.cdna.fat; out.fat0 = f0; out.turns0 = PALE16.turns || 0; PALE16.look(performance.now() + 5e3); out.turns1 = PALE16.turns || 0;
+      q.fedAt = now71(); out.m6 = mind72(id); out.t6 = PALE16.tierOf(e); PALE16.look(performance.now() + 1e4); out.turns2 = PALE16.turns || 0; dayCount = d0; q.fedAt = now71(); return JSON.stringify(out); })()`);
+    console.log('hunger', hun); const H = JSON.parse(hun);
+    ok(H.m0 >= 5 && H.m2 < H.m0 && H.m5 === 0 && H.t5 === 'feral', 'without food it slips, then goes feral (' + [H.m0, H.m2, H.m5].join(' > ') + ', ' + H.t5 + ')');
+    ok(H.mem5 >= 5, 'its memories are kept while it starves (' + H.mem5 + ')');
+    ok(H.fatAfter < H.fat0, 'its body starts to waste the night after it goes feral (' + H.fat0 + ' > ' + H.fatAfter + ')');
+    ok(H.m6 === H.mem5 && H.t6 === 'whole', 'one meal and it is itself again (' + H.m6 + ', ' + H.t6 + ')');
+    ok(H.turns1 > H.turns0 && H.turns2 > H.turns1, 'the player is told when it slips and when it comes back (' + [H.turns0, H.turns1, H.turns2].join(', ') + ')');
     ok(errors.length === 0, 'no page errors ' + errors.slice(0, 3).join(' | '));
   } catch (e) { ok(false, e.message.split('\n')[0]); }
   console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); clearTimeout(T);
