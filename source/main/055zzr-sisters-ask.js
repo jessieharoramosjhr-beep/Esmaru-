@@ -9,12 +9,15 @@
    History for the choice: docs/research/two-sisters.md (island captives sold through Lanzarote and Seville; letters of
    freedom bought before a notary). Owner 'lead'. */
 const SISTERS16 = (() => {
-  const api = { pending: null, last: null, asked: 0 };
-  api.take = () => { const a = api.pending; api.pending = null; if (a) api.last = a; return a; };
+  /* a new Story on the title's small island reloads the page to raise the full-size one (009 hhResize), so the answer
+     also rides in sessionStorage across that reload; take() spends it either way (fix, 16 Dec) */
+  const SK = 'sisters16', ss = { get(k) { try { return sessionStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (_) {} } };
+  const api = { pending: null, last: null, asked: +ss.get(SK + 'n') || 0 };
+  api.take = () => { let a = api.pending; api.pending = null; const kept = ss.get(SK); ss.set(SK, null); if (!a && (kept === 'held' || kept === 'freed')) a = kept; if (a) api.last = a; return a; };
   function ask(go) {
     try {
       const root = typeof scr !== 'undefined' && scr ? scr : document.getElementById('screen'); if (!root) return go(null);
-      api.asked++;
+      api.asked++; ss.set(SK + 'n', String(api.asked));
       root.innerHTML = '<div class="panel sisters16" style="max-width:620px">' +
         '<h2>Before you sail</h2>' +
         '<p>In Seville you bought two island women, sisters, to speak to the islanders for you. Raiders took them from some island’s coast as children; they grew up in a lord’s kitchen on Lanzarote and were sold on. They are twenty-four and twenty-one.</p>' +
@@ -31,8 +34,9 @@ const SISTERS16 = (() => {
   /* the Story's button calls startCampaign70('firstLight'): ask first, then start with the answer */
   { const old = startCampaign70; startCampaign70 = function (route) {
       const args = arguments, self = this;
+      if (route === 'darkPath') ss.set(SK, null);
       if (route === 'darkPath' || api.pending || api.skip) return old.apply(self, args);
-      ask(k => { api.pending = k || null; const r = old.apply(self, args); api.pending = null; return r; });
+      ask(k => { api.pending = k || null; ss.set(SK, api.pending); const r = old.apply(self, args); api.pending = null; return r; });
       return true; }; }
   window.SISTERS16 = api; return api;
 })();

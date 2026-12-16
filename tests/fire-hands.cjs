@@ -129,13 +129,16 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* B. the throw */
   await live(); await G(`(P.x=${spot.x},P.z=${spot.z},P.y=${spot.y},P.yaw=0,tod=.8,1)`); const cf2 = await mkFire(); console.log('    campfire 2', JSON.stringify(cf2));
   const vic = await J(`(()=>{const story=new Set((typeof SAGA69!=='undefined'&&SAGA69.actors||[]).map(q=>q.original));const e=ents.filter(e=>e.type==='villager'&&!e.dead&&e.v&&!e.v.captive&&!story.has(e.v.name)&&(e.v.age??30)>=18&&e!==__wit).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(!e)return null;const c=__cf;/* the victim stands between the player and the fire, a step off it */const fx=c.x+.5,fz=c.z+.5,dx=fx-P.x,dz=fz-P.z,d=Math.hypot(dx,dz);e.x=P.x+dz/d*1.0;e.z=P.z-dx/d*1.0;P.stam=100;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1;e.v.sleeping=false;e.v.inside=false;e.hidden=false;e.v.fire16go=null;P.yaw=Math.atan2(-(e.x-P.x),-(e.z-P.z));window.__vic=e;__wit.x=P.x+3;__wit.z=P.z-2;return{name:e.v.name}})()`);
+  /* a villager set down somewhere walks back to their work at once (1.3 m/s, seen in a probe): keep her standing by the
+     fire until the throw has her, as someone stopped to talk would */
+  await G(`(()=>{if(!window.__stayAI){const old=villagerAI;window.__stayAI=old;villagerAI=function(e,dt){if(e&&e.__stay16){e.vx=e.vz=0;e.v.path=null;e.v.act='Warming by the fire';return}return old.apply(this,arguments)}}if(window.__vic)__vic.__stay16=1;return 1})()`);
   console.log('    victim', JSON.stringify(vic));
   const before = await J(`({heat:CRIME_HEAT.pts.length,comp:JSON.stringify(COMP16.state?COMP16.state():{}).length})`);
   const lt = await label('into the fire$'); console.log('    label', lt);
   ok(new RegExp('Throw ' + (vic && vic.name) + ' into the fire').test(lt || ''), 'Y beside a fire, facing someone, offers "' + lt + '"');
   await G(`(S.camera63='third',1)`);
   const r0 = await G(`(window.__r0=Math.random,Math.random=()=>.9,1)`); /* no tearing free this time */
-  const pt = await pick('into the fire$'); await G(`(Math.random=__r0,1)`);
+  const pt = await pick('into the fire$'); await G(`(Math.random=__r0,__vic.__stay16=0,1)`);
   const phases = []; const seen = new Set(); const t0 = Date.now();
   while (Date.now() - t0 < 120000) { const s = await J(`THROW16.state()`); if (!s.on && phases.length) break; if (s.ph && !seen.has(s.ph)) { seen.add(s.ph); phases.push(s.ph); await page.waitForTimeout(250); await shot('4-throw-' + phases.length + '-' + s.ph); } await adv(.1); }
   await shot('4-throw-9-after', 600); await G(`(S.camera63='first',1)`);

@@ -39,7 +39,7 @@ const ALVARO_KEEP = (() => {
   HH.on('casRows:filter', function (Rw, tab) {
     try { if (tab !== 'body' || !isCreative() || typeof CAS === 'undefined' || !CAS.draft || !CAS.holder || CAS.holder.get() !== playerDNA()) return Rw; const d = CAS.draft, rows = Rw.slice();
       rows.unshift(d.asFounder16 ? rB('Your own body (stop playing as Álvaro)', () => { delete d.asFounder16; delete d.castId; d._v = (d._v || 1) + 1; }, 'body') : rB('Play as Álvaro, the founder', () => asHim(d), 'body'));
-      return rows; } catch (e) { api.why = 'cas ' + (e && e.message); return Rw; } }, { id: 'alvaroKeep/cas', owner: 'lead', order: 60001 });
+      return rows; } catch (e) { api.why = 'cas ' + (e && e.message); return Rw; } }, { id: 'alvaroKeep/cas', owner: 'lead', order: 60001, stage: 'casRows#customize1193' });   /* the body tab's host is private (043): name its stage or the row never shows (fix, 16 Dec) */
   api.keep = keep; api.founder = founder; api.fresh = fresh; api.creative = creative; api.asHim = asHim;
   HH.on('extLoad:after', function () { keep('load'); }, { id: 'alvaroKeep/load', owner: 'lead', order: 99000 });
   /* every second, from the game's own frame and from a timer (whichever runs) */

@@ -210,7 +210,7 @@ const BODYCOMP16 = (() => {
       if (!d.parents1) rollChild(d);
       return rows;
     } catch (e) { console.warn('bodycomp cas', e); return Rw; }
-  }, { id: 'casRows@bodycomp16', owner: 'claude1', order: 60000 });
+  }, { id: 'casRows@bodycomp16', owner: 'claude1', order: 60000, stage: 'casRows#customize1193' });   /* the host is private: without the stage the filter never ran (fix, 16 Dec) */
 
   /* the measure, for tests and the HUD: girth (width + depth) of a region on the built shape, in MakeHuman units */
   api.girth = (dn, age, region) => { const Mk = masks(), Rs = mhbShape(dn, age); if (!Mk || !Rs) return 0; const r = R.indexOf(region); let lo = 1e9, hi = -1e9, zl = 1e9, zh = -1e9;
