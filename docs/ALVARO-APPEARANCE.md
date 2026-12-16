@@ -33,7 +33,7 @@ The author supplied `medieval_clothing_ass.zip`, a static Meshy FBX of 4,345 ver
 
 Like the native garments, hanging cloth carries a sway weight. The coat and doublet skirts grow toward the hem, and the pouch and dagger toward their bottoms. The runtime drives it with the same per-person clothing spring and breeze (`cloth105Sway`, `uSw`). The coat skirt follows the thigh on its side, as native skirts do. This is skinning plus the game's spring sway, not a cloth simulation.
 
-The cap is fitted around the outside of the supplied hairpiece at the brow band and parented to the head joint. While it is worn, hair and scalp above `outfit.brim` are hidden. Skin under the outfit is drawn 1.6 cm inside it, in the cloth's dark under-layer colour, so small gaps read as shadow rather than holes. Feet under the boots are hidden.
+The cap is fitted around the outside of the supplied hairpiece at the brow band and parented to the head joint. [S] The supplied hat.bin rim rises from about 115 mm at one temple to 150 mm at the back. [G] Keep the dark root mesh intact and trim only the outer curls with a sloped head-local plane overlapping that rim. Skin under the outfit is drawn 1.6 cm inside it, in the cloth's dark under-layer colour, so small gaps read as shadow rather than holes. Feet under the boots are hidden.
 
 At any water's edge, **Look at your reflection** opens a mirrored view from the water. There he changes clothes, takes the cap off or puts it on, and turns the view around himself.
 
