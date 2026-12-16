@@ -45,6 +45,7 @@
    if(cargo)html+=cx('Unload the canoe supplies'+(cargo.log&&!cargo.bread?' · timber left':''),shore.unload);
    html+=aboard?work()+cx('Step onto a nearby bank',C.leave):cx('Board the canoe',C.board)+work();
    html+=cx('Fishing gear and methods',()=>HH.fishing18?.panel());
+   if(!aboard&&STORY1.readyRoad())html+=cx('Remember the ford',STORY1.remember);
    if(shore)html+=cx('The shore camp and supplies',shore.board);
   }
   return html+cx('Open the Build Book',()=>{closePanel();bbOpen113('work');});

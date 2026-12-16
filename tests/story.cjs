@@ -90,6 +90,19 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   }
   await clear(); await page.waitForTimeout(1500); await shot('4-after');
   ok(await J(`(()=>{const d=extSave();return !!(d.story1&&d.story1.asked&&d.story1.fork==='${CHOICE}')})()`), 'the answer is saved');
+  if(process.env.FORD){
+    await G('HH.canoe18.details()');
+    ok(await choose('Remember the ford'),'open the memory from the canoe');
+    await shot('8-ford');
+    ok(await choose('Let it pass'),'dismiss without spending a memory');
+    for(const [i,re] of ['Put your ear','Remember the silence','Remember what Gil'].entries()){
+      await G('HH.canoe18.details()');
+      ok(await choose('Remember the ford')&&await choose(re)&&await choose('Back to the water'),'choose fragment '+(i+1));
+      ok(await J('!STORY1.readyRoad()')===true,'cannot replay on same day');
+      await G('dayCount++');
+    }
+    ok(await J('!STORY1.readyRoad()&&extSave().story1.road.answers.join()==="0,1,1"')===true,'three distinct days saved');
+  }
   if(process.env.WATCH)await require('./watch-play.cjs')({G,J,ok,shot,page,choose});
   /* the title: one Story */
   s = await J(`(()=>{titleScreen();const v=id=>{const b=document.getElementById(id);return !!b&&b.getClientRects().length>0};return {story:v('newCampaign70')&&document.getElementById('newCampaign70').innerText.replace(/\\s+/g,' '),dark:v('newDarkPath112')}})()`);
