@@ -259,15 +259,27 @@ Jessie (15 Dec):
     separately corrected.
 
 ### The starved sculpt (055zzh, 055zzi)
-- On 16 Dec Jessie sent a starved man (`source/characters/man-base/man-starved.blend`). It was fitted the same way
-  (`fit_body.py`, 0.83 mm mean, 2.35 mm p95) and is stored as a target only (`game/characters/man-base/starved.json`).
-- **[G] Starving ends at that body.** As `starve1` (055zzj: 0 to 1, near death at 1) rises, a man moves from his sculpt
-  toward the starved sculpt, and at 1 he is that body.
+- On 16 Dec Jessie sent a starved man and a starved woman (`source/characters/{man,woman}-base/*-starved.blend`).
+  They were fitted the same way (`fit_body.py`; woman 0.76 mm mean, 2.23 mm p95) and are stored as targets only
+  (`game/characters/{man,woman}-base/starved.json`).
+- Later the same day Jessie sent a thinner, skeletal man as the men's starved body (0.88 mm mean, 2.60 mm p95). The
+  first starved man became the men's halfway body (`man-starved-mid.blend`, `starved-mid.json`, 0.83 mm mean).
+- **[G] Starving ends at that body.** As `starve1` (055zzj: 0 to 1, near death at 1) rises, a body moves
+  from its sculpt toward that sex's starved sculpt, and at 1 it is that body.
   - The generic thinness it stands for (MakeHuman's low-fat and low-muscle macros) fades out for the same share, so the
     body is not thinned twice.
   - So does 055zzi's generic starvation (fat past the base, the hollow belly, the narrowed waist and limbs, the
-    deflation). Women keep the generic path until a starved woman is sculpted.
+    deflation), and so does the generic flattening of the breasts for women.
+- **Halfway (both sexes):** Jessie also sent a woman halfway to starved (`woman-starved-mid.blend`, 0.95 mm mean). With
+  a halfway body, starving runs from the sculpt to the halfway body over `starve1` 0 to ½, then on to the starved body. `starve1`
+  ½ is a ratio of about .785 of healthy weight, roughly a fifth of the body gone. **[G]**
 - Álvaro takes it through the same copy of his DNA that gives him the max weight.
+- **Each extra sculpt wears its own underwear.** At load, its difference from the base target is smoothed over the
+  body's surface (8 passes), so neither sculpt's band or briefs leaves a ridge for the base sculpt's skin to catch on.
+- **One set of underwear.** The supplied bodies wear their own band and braies, so the native band and underlinen that
+  a bare top or bare legs add (011 `mbGarments`) are no longer drawn over them. Doubled, the two drifted apart as the
+  body changed: the nipples and hips pushed through the native cloth on thin, dark-skinned women. The linen is now
+  coloured per vertex, so a hem on the decimated skin reads as a soft line rather than a sawtooth.
 - **Limit:** the detailed skin stays bound to the original sculpt, so the starved sculpt sets the shape but its own fine
   relief (ribs, collarbones) does not print through.
 

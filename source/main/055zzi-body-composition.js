@@ -110,7 +110,7 @@ const BODYCOMP16 = (() => {
     const Mk = masks(); if (!Mk) return; const ab = ageBucket(age), A = mhAgeW(ab), A3 = [A[0] + A[1], A[2], A[3]], a3 = ['child', 'young', 'old'], gm = clamp(dn.frame ?? .5, 0, 1), G = [1 - gm, gm], gn = ['female', 'male'];
     const lv = levels(dn, ab), g0 = wt(lv.fat), m0 = mw(lv.fit), n = MB.n, P = Rs.P;
     const st = clamp(dn.starve1 || 0, 0, 1);
-    /* where a starved sculpt exists (055zzh, Jessie's starved man), it carries starving for its share: the generic
+    /* where a starved sculpt exists (055zzh, Jessie's starved man and woman), it carries starving for its share: the generic
        starvation below (past the base body, the hollow belly, the narrowed limbs, the deflation) keeps only the rest */
     const SVP = st > 0 && typeof SUPPLIED_BODY !== 'undefined' && SUPPLIED_BODY.starvePair ? SUPPLIED_BODY.starvePair(dn, age) : null, gs = SVP ? 1 - SVP.w : 1;
     const add = (name, per) => { const t = MB.T[name]; if (!t) return; const I = t.i, O = t.o, s = t.s; for (let j = 0; j < I.length; j++) { const i = I[j]; let w = 0; for (let r = 0; r < NR; r++) w += Mk[i * NR + r] * per[r]; if (Math.abs(w) < 1e-4) continue; w *= s; P[i * 3] += O[j * 3] * w; P[i * 3 + 1] += O[j * 3 + 1] * w; P[i * 3 + 2] += O[j * 3 + 2] * w; } };
