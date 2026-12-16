@@ -86,7 +86,7 @@ const CAVE_WATCH = (() => {
   function visit(){
     if(!atShelf()||!host())return;
     const q=keeper(), allowed=canRest();
-    panel70('The cave watch','<p>Two hollows in the sand. One faces the water. The other faces the way you came in.</p><p>'+
+    panel70('The cave watch','<p>The one by the water ties a knot, tests it, pulls it loose. There is no cord. Deeper in, a hand rises halfway in greeting.</p><p>'+
       (allowed?(q?'They know the step of the one who feeds '+htmlText67(q.humanIdentity.name)+'.':'They make room beside the wall.'):
       'They leave no room. Only the Pale and those who keep feeding a turned spouse, child or close friend sleep here. Three separate days, no more than two days apart.')+'</p>',
       allowed?[['watchRest','Take the watch',rest],['watchLeave','Leave',closePanel]]:[['watchLeave','Leave',closePanel]]);
@@ -113,6 +113,7 @@ const CAVE_WATCH = (() => {
     if(!cave || cave.closed || !TC112.caves.includes(cave))cave=TC112.caves.find(c=>c.sea&&!c.closed&&c.len>=6);
     if(!cave)return;
     const d=Math.hypot(P.x-cave.mx,P.z-cave.mz);
+    if(d>62&&!PHX.spawned.has(keys[0])&&!PHX.spawned.has(keys[1]))return;
     for(let i=0;i<2;i++) {
       const k=keys[i],e=phLive(k);
       if(!e) {
@@ -140,7 +141,9 @@ const CAVE_WATCH = (() => {
     return true;
   };
   HH.on('poseBones:pose',(A,D,dn,o)=>{
-    if(!cave||o?.paleCapture?.clip||!dn)return;
+    if(!cave||!dn||S.reduce||o?.corpse63)return;
+    const clip=o?.paleCapture?.clip;
+    if(clip && clip!=='watch' && clip!=='grin')return;
     const a=PH1195.res.watchInlet,b=PH1195.res.watchDeep;
     if(dn.uid!==a?.uid && dn.uid!==b?.uid)return;
     const e=PHX.spawned.get(dn.uid===a?.uid?keys[0]:keys[1]);
@@ -148,7 +151,17 @@ const CAVE_WATCH = (() => {
     const phase=performance.now()*.001+(dn.uid%9), listen=Math.max(0,Math.sin(phase*.68));
     A.H1[1]+=.28*listen*listen;A.H1[2]+=.095*listen;
     A.T1[0]-=(e.welcomesWatch?.08:.19)+.018*Math.sin(phase*2.1);
-    A.lf+=.22*listen;
+    // Two unfinished habits from before the turning. Follow the capture's breathing.
+    if(dn.uid===a?.uid) {
+      const coil=phase*2.2, tie=listen*listen;
+      A.la+=.59*tie; A.ra+=.55*tie;
+      A.lf+=(.61+.11*Math.cos(coil))*tie;
+      A.rf+=(.63+.13*Math.sin(coil))*tie;
+      A.lz+=.18*tie; A.rz-=.19*tie;
+    } else {
+      A.lf+=.22*listen;
+      A.ra+=.37*listen; A.rf+=.54*listen;
+    }
   },{id:'watch/listen',owner:'lead',order:99234});
   return {meal,progress,keeper,update,atShelf,canRest,visit,site:()=>cave};
 })();

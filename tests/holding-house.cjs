@@ -75,7 +75,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     window.__cw=W;window.__cm=M.slice(0,3);const f0=__cm.map(m=>(m.v.feel&&m.v.feel.fear)||0);try{cbBrawl(W,'player')}catch(_){}crime('assault',W.x,W.z,W);
     return{w:W.v.name,men:__cm.map(m=>m.v.name),f0}})()`);
   await adv(1); await G(`(S.camera63='third',1)`); await shot('7-the-crew-men-do-not-run', 900);
-  const ch = await J(`({flee:__cm.map(m=>!!m.flee),fear:__cm.map(m=>(m.v.feel&&m.v.feel.fear)||0),herFear:(__cw.v.feel&&__cw.v.feel.fear)||0,st:CREWMEN16.state()})`);
+  const ch = await J(`({flee:__cm.map(m=>!!m.flee),why:__cm.map(m=>m.flee?.why),fear:__cm.map(m=>(m.v.feel&&m.v.feel.fear)||0),herFear:(__cw.v.feel&&__cw.v.feel.fear)||0,st:CREWMEN16.state()})`);
   console.log('    crew woman struck', JSON.stringify(cw), JSON.stringify(ch));
   ok(cw && cw.men && ch.flee.every(f => !f), 'the crew’s men do not run when you strike a woman of the crew');
   ok(ch.st.said >= 1 && ch.st.last && cw.men.includes(ch.st.last.who), 'one of them says something about it ("' + (ch.st.last && ch.st.last.line) + '")');

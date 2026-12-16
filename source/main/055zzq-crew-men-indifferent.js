@@ -11,7 +11,17 @@
 const CREWMEN16 = (() => {
   const api = { said: 0, kept: 0, last: null, err: null };
   const V = { e: null, t: -1e9, n: 0, saidT: -1e9, killedSaid: null };
-  const now = () => performance.now() / 1000;
+  // Dialogue and witness reactions belong to the same game-time window.
+  // A pause, a slow frame or an open menu must not age the incident.
+  let elapsed = 0;
+  const now = () => elapsed;
+  HH.on('tick:filter',(r,dt)=>{
+    if(running&&!paused&&!inMenu)elapsed+=Math.min(.1,dt||0);
+    return r;
+  },{id:'crewmen16/time',owner:'lead',order:99345});
+  HH.on('extLoad:after',()=>{
+    V.e=null;V.saidT=V.t=-1e9;V.n=0;
+  },{id:'crewmen16/load',owner:'lead',order:99345});
   const crew = e => !!(e && e.v && typeof CREW112 !== 'undefined' && CREW112.includes(e.v.name));
   const woman = e => { try { return sexOf(e) === 'f'; } catch (_) { return !!(e && e.v && e.v.sex === 'f'); } };
   const crewWoman = e => crew(e) && woman(e) && (e.v.age ?? 30) >= 14;

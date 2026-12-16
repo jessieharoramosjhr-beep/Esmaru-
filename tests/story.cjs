@@ -4,7 +4,7 @@
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1';   /* 1x pixels: SwiftShader renders 2x at about one frame a second */ process.argv[2] = 'First Light';
 const CHOICE = process.env.CHOICE || 'dark';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'story'); fs.mkdirSync(OUT, { recursive: true });
-const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 640000);
+const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 1200000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
   const G = s => Promise.race([page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + e.message; } }, s), new Promise(r => setTimeout(() => r('EVAL TIMEOUT'), 25000))]);
   const J = async s => { const r = await G('JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };
@@ -83,6 +83,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   }
   await clear(); await page.waitForTimeout(1500); await shot('4-after');
   ok(await J(`(()=>{const d=extSave();return !!(d.story1&&d.story1.asked&&d.story1.fork==='${CHOICE}')})()`), 'the answer is saved');
+  if(process.env.WATCH)await require('./watch-play.cjs')({G,J,ok,shot,page,choose});
   /* the title: one Story */
   s = await J(`(()=>{titleScreen();const v=id=>{const b=document.getElementById(id);return !!b&&b.getClientRects().length>0};return {story:v('newCampaign70')&&document.getElementById('newCampaign70').innerText.replace(/\\s+/g,' '),dark:v('newDarkPath112')}})()`);
   ok(/The Story/.test(s.story) && !s.dark, 'the title offers one Story ' + JSON.stringify(s));
