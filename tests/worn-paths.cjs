@@ -68,12 +68,16 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const md = await J(`(() => { const x0 = ${X} - 8, c = chunks.find(c => c.cx === Math.floor(x0 / CH) && c.cz === Math.floor(${Z} / CH)); const m = meshChunk(c), V = m.V, out = [];
       for (let i = 0; i < V.length; i += 8) { if (V[i] < x0 - .01 || V[i] > x0 + 1.01 || V[i + 2] < ${Z} - 3 || V[i + 2] > ${Z} + 5) continue; out.push([+V[i].toFixed(1), +V[i + 1].toFixed(2), +V[i + 2].toFixed(1), +V[i + 5].toFixed(2), +V[i + 6].toFixed(2), +V[i + 7].toFixed(2), V[i + 3] < -.5 ? 'n' : 'b']); }
       const cells = []; for (let z = ${Z} - 3; z <= ${Z} + 4; z++) { const i = x0 + z * SX, h = terrainHeights[i]; cells.push([z, h, roadT[i], roadG[i], roadFoot[i], natTop(world[IDX(x0, h, z)], x0, h, z) ? 1 : 0, +(RF.w[x0 + z * RFW] || 0).toFixed(2), +(RF.y && RF.y[x0 + z * RFW] || 0).toFixed(2)]); }
-      return { n: out.length, cells, v: out.slice(0, 90) }; })()`);
+      return { n: out.length, cells, v: out.filter(v => v[1] > terrainHeights[x0 + Math.floor(v[2]) * SX] - 1.5) }; })()`);
     console.log('    meshdump', JSON.stringify(md));
 
     /* lighting trace for stripes along the lane: 3 flat ground colour, 4 baked sun (vL.x), 5 baked shade x AO (vL.z) */
     for (const m of [3, 4, 5]) { await G(`WORN16.dbg = ${m}`); await look(X - 13, Z + .5, .05, -Math.PI / 2, -.18); await shot('dbg-' + m); }
-    await G('WORN16.dbg = 0'); }
+    /* rebuild the lane's chunks now: if the stripes go, the mesh on screen was built before the grade */
+    const rb = await J(`(() => { let n = 0; for (const c of chunks) if (Math.abs(c.cx * CH + CH / 2 - ${X}) < CH * 2 && Math.abs(c.cz * CH + CH / 2 - ${Z}) < CH * 2) { buildChunkNow(c); n++; } return n; })()`);
+    console.log('    rebuilt chunks', rb);
+    await G('WORN16.dbg = 5'); await look(X - 13, Z + .5, .05, -Math.PI / 2, -.18); await shot('dbg-5-rebuilt');
+    await G('WORN16.dbg = 0'); await look(X - 13, Z + .5, .05, -Math.PI / 2, -.18); await shot('dbg-0-rebuilt'); }
   await look(X + .5, Z - 11, .05, Math.PI, -.22); await shot('2-footpath-to-crossing');
   await sky(9, -1.0); await shot('3-crossings-above');
   await sky(16, -1.35); await shot('4-network-top');
