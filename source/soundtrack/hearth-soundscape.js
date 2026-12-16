@@ -277,7 +277,7 @@
   for (const kind of ["rabbitMove", "ratFeed", "cat", "dog", "pig", "hen", "donkey", "wolf", "lynx", "cattle", "shearwater", "crane", "reedhen", "eagle", "insectBuzz"]) NATURE.add(kind);
   const categoryOf = (kind) =>
     NATURE.has(kind) ? "nature" : PALE.has(kind) ? "pale" : "story";
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v)),
+  const clamp = (v, a, b) => (Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : a <= 0 && b >= 0 ? 0 : a), // a NaN or Infinity (a sound with no position) must not reach an AudioParam: it throws
     VOICE_BUDGET = 24;
   const LABELS110 = {
     tossThrow: "A stone is thrown",
