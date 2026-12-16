@@ -619,25 +619,59 @@ function scHit112(c, A, dist) { if (A < .26) return; const g = c.gul, head = scW
   const N = Math.round(24 + 170 * (A - .26)); for (let i = 0; i < N; i++) { const ang = Math.random() * 6.2832, sp = .3 + Math.random() * 1.5;
     SC112.fx.push({ x: head[0] + (Math.random() - .5) * .7, y: head[1], z: head[2] + (Math.random() - .5) * .7, vx: Math.cos(ang) * sp - c.dx * Math.random() * 1.2, vy: 1.6 + Math.random() * 7 * A, vz: Math.sin(ang) * sp - c.dz * Math.random() * 1.2, t: 0, life: .8 + Math.random() * 1.1, s: .1 + Math.random() * .3, top }); }
   scBoom112(dist, A, A > .45); }
+// A second, lower crest peels off the wall on the same clock as the boom.
+// Reuse row storage and the triangle stream across all nearby gullies.
+const scRows112 = new Float32Array(24);
+let scStream112 = new Float32Array(36*64);
+function scRow112(c, surge, tide, a, i) {
+  const g=c.gul, behind=surge.front-a, t=surge.th;
+  let eta=0, foam=0;
+  if (behind>=-1e-6) {
+    if (t<0) {
+      eta=surge.A*(.55+.45*Math.exp(-behind/1.5));
+      foam=Math.max(Math.exp(-behind/.45),.45*Math.exp(-behind/3));
+    } else {
+      const wake=behind-2.35*t, crest=Math.max(0,1-Math.abs(wake)/1.1);
+      const drain=Math.exp(-t/1.6);
+      eta=surge.A*drain*(.35+.65*a/surge.L+.47*crest*crest*Math.min(1,t*4));
+      foam=Math.exp(-t/2.4)*(.23+.47*crest+.23*Math.max(0,1-Math.abs(wake+.9)/1.8));
+    }
+  }
+  for(let j=0;j<2;j++) {
+    const s=g.s+(j?.47:-.47), k=g.k0+a;
+    scRows112[i++]=c.mx+c.dx*k+(c.dx?0:s);
+    scRows112[i++]=SEA+.93+tide+eta;
+    scRows112[i++]=c.mz+c.dz*k+(c.dx?s:0);
+    scRows112[i++]=foam; scRows112[i++]=eta; scRows112[i++]=a;
+  }
+}
+function scVertex112(dst,src) {for(let j=0;j<6;j++)scStream112[dst+j]=scRows112[src+j];}
 /* drawn after the island's water, so the foam and spray sit on it rather than under it */
 function scLate112(sk, amb, fn, ff, fc) { const now = performance.now() / 1000, dt = Math.min(.1, Math.max(0, now - (SC112.lt || now))); SC112.lt = now;
-  const lv = sk.lvl, sunW = clamp(skyDay() * 1.3, 0, 1), V = [];
+  const lv = sk.lvl, sunW = clamp(skyDay() * 1.3, 0, 1); let used = 0;
   const tdo = scTide112();
   for (const c of TC112.caves) { if (!c.gul || c.closed) continue; const dist = Math.hypot(c.mx - camEx, c.mz - camEz); if (dist > 80) continue;
     const S2 = scSurge112(c, now), g = c.gul; if (S2.th >= 0 && c.hitN !== S2.n) { c.hitN = S2.n; scHit112(c, S2.A, Math.hypot(c.mx - P.x, c.mz - P.z)); }
-    const row = a => { const behind = S2.front - a; let eta = 0, foam = 0;
-      if (a <= S2.front + 1e-6) { if (S2.th < 0) { eta = S2.A * (.55 + .45 * Math.exp(-behind / 1.5)); foam = Math.max(Math.exp(-behind / .45), .45 * Math.exp(-behind / 3)); } else { eta = S2.A * Math.exp(-S2.th / 1.6) * (.35 + .65 * a / S2.L); foam = .7 * Math.exp(-S2.th / 2.4); } }
-      const k = g.k0 + a, y = SEA + .93 + tdo + eta; return [scW112(c, k, g.s - .47, y), scW112(c, k, g.s + .47, y), foam, eta, a]; };
-    let prev = row(0); for (let a = .25; a <= S2.L + 1e-6; a += .25) { const cur = row(a);
-      const P0 = prev[0], P1 = prev[1], Q0 = cur[0], Q1 = cur[1], f0 = [prev[2], prev[3], prev[4]], f1 = [cur[2], cur[3], cur[4]];
-      V.push(...P0, ...f0, ...P1, ...f0, ...Q1, ...f1, ...P0, ...f0, ...Q1, ...f1, ...Q0, ...f1); prev = cur; } }
-  if (V.length) { const pr = scWaterProg112(), arr = new Float32Array(V); if (!SC112.wbuf) SC112.wbuf = gl.createBuffer(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aF); gl.bindBuffer(gl.ARRAY_BUFFER, SC112.wbuf); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.DYNAMIC_DRAW);
+    if(!(S2.L>0))continue;
+    const needed=used+36*Math.ceil(S2.L*4);
+    if(needed>scStream112.length){const next=new Float32Array(needed*2);next.set(scStream112);scStream112=next;}
+    let prev=0;
+    scRow112(c,S2,tdo,0,prev);
+    for(let a=.25;a<=S2.L+1e-6;a+=.25){
+      const cur=12-prev;
+      scRow112(c,S2,tdo,a,cur);
+      scVertex112(used,prev);scVertex112(used+6,prev+6);scVertex112(used+12,cur+6);
+      scVertex112(used+18,prev);scVertex112(used+24,cur+6);scVertex112(used+30,cur);
+      used+=36;prev=cur;
+    }
+  }
+  if (used) { const pr = scWaterProg112(), arr = scStream112; if (!SC112.wbuf) SC112.wbuf = gl.createBuffer(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aF); gl.bindBuffer(gl.ARRAY_BUFFER, SC112.wbuf); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.DYNAMIC_DRAW);
     gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(pr.a.aF, 3, gl.FLOAT, false, 24, 12);
     gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform3fv(pr.u.uSkyCol, sk.sc); gl.uniform1f(pr.u.uSkyLevel, lv); gl.uniform1f(pr.u.uAmb, amb); gl.uniform1f(pr.u.uT, now % 1000); gl.uniform1f(pr.u.uCaveSunStrength, sunW); setFogU(pr, fn, ff, fc);
-    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.CULL_FACE); gl.drawArrays(gl.TRIANGLES, 0, arr.length / 6); }
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.CULL_FACE); gl.drawArrays(gl.TRIANGLES, 0, used / 6); }
   /* spray: thrown up, slowed by the air, falling back; what reaches the roof splashes off it */
   const F = SC112.fx; for (const f of F) { f.t += dt; f.vy -= 9.8 * dt; const dr = Math.pow(.35, dt); f.vx *= dr; f.vz *= dr; f.x += f.vx * dt; f.y += f.vy * dt; f.z += f.vz * dt; if (f.y > f.top) { f.y = f.top; f.vy = -Math.abs(f.vy) * .25; } f.s += dt * .25; }
-  SC112.fx = F.filter(f => f.t < f.life && f.y > SEA + .7 + tdo);
+  let live=0; for(const f of F)if(f.t<f.life && f.y>SEA+.7+tdo)F[live++]=f; F.length=live;
   if (SC112.fx.length) { const pr = scSprayProg112(), A = []; for (const f of SC112.fx) A.push(f.x, f.y, f.z, f.s, Math.min(1, (1 - f.t / f.life) * 1.6) * .55);
     const arr = new Float32Array(A); if (!SC112.fbuf) SC112.fbuf = gl.createBuffer(); gl.useProgram(pr.p); enableAttrs(pr.a.aP, pr.a.aA); gl.bindBuffer(gl.ARRAY_BUFFER, SC112.fbuf); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.DYNAMIC_DRAW);
     gl.vertexAttribPointer(pr.a.aP, 4, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(pr.a.aA, 1, gl.FLOAT, false, 20, 16); gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform1f(pr.u.uPx, gl.drawingBufferHeight * .75);

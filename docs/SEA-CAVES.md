@@ -228,3 +228,20 @@ drifting in them.
 - https://www.iflscience.com/capris-sea-cave-glows-brilliantly-blue-thanks-to-its-weird-geology-68863
 - https://www.wikipedia.org/wiki/Caustic_(optics)
 - https://atoptics.co.uk/fz776.htm
+
+## The return wave and the night watch
+
+- [S] The surge and spray references above describe the run in, impact and
+  outflow. See the game's cap on mobile passes in the reference art brief.
+- [G] After the impact a lower crest runs back down the channel, stretching
+  broken foam out behind it. It reuses the surge clock, spray cue and mesh.
+  The return speed and height are staged, not measured in Anaga.
+- [G] The Pale are fictional. A pair shelter on the dry side of a sea cave
+  when the hollows are active. Their quiet watch is a story beat. It makes
+  no claim about historical islanders. Keep the route past them clear.
+- [G] A human earns a place here by feeding the same turned spouse, child
+  or close friend on three separate days, never leaving more than 48 game
+  hours between meals. Friendship uses the company's threshold of 30 before
+  turning. This is separate from a visit to the woodland Quiet Hearth.
+  The place lapses if the person dies or the care stops. No credit passes to
+  a different player character. Older saves can begin a new run of care.
