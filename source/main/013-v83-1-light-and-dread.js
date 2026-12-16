@@ -711,60 +711,29 @@ function theftTick837(dt) {
   return o;
 },{id:"actionsFor@v101:18898",owner:"lead",order:18898,stage:"actionsFor#40",direct:null}); }
 
-/* ---------- 3. the object action list, and LT + face buttons ---------- */
-const OBJKEYS837 = [3, 0, 1, 2]; /* lead 119.2: the first action is Y with or without LT, so a fourth action no longer shows a second Y (playthrough: Wait at the table and Look were both Y) */
+/* ---------- 3. the object action list ----------
+   Tap Y runs the first action (007 interact111); hold Y lists them all (055zzz1). The old LT + face-button choosing
+   that lived here is retired with the body controls. realFight837 stays: many modules ask it. */
 function objActs837() {
-  if (typeof OBJ837 !== 'undefined' && OBJ837.on && OBJ837.p && tgt && tgt.prop !== OBJ837.p) return [];
   if (tgtEnt || !tgt || !tgt.prop) return [];
   let o = []; try { o = actionsFor(); } catch (_) { return []; }
   return o.map((a, i) => ({ a, i })).filter(x => !x.a.ambient);
 }
-/* LT on an object: decided at the moment LT goes down, while the crosshair is on that object. Holding LT
-   then keeps the object (it does not lock onto a passer-by), unless a real fight is on. */
-const OBJ837 = { on: false, p: null };
 function realFight837() { const L = CB.lock; return !!((CB.engaged && fightActive75(CB.engaged)) || (L && fightActive75(L) && (cbHostile(L) || L.brawl))); }
-function objFocus837(held) {
-  if (!held || !OBJ837.on || inMenu || !running || bmOn || IN.on || P.dead) return false;
-  if (typeof gate72Reason === 'function' && gate72Reason()) return false;
-  if (typeof cbBow === 'function' && cbBow()) return false;
-  if (realFight837()) return false;
-  return objActs837().length >= 2;
-}
-{ const old = padWalkRD; padWalkRD = function (B, pr, rl, ...rest) {
-  let use = pr; const held = !!B[6];
-  try {
-    if (!held) { OBJ837.on = false; OBJ837.p = null; }
-    else if (!PAD.l2Was && !OBJ837.on && !realFight837() && !(CB.lock && CB.lock.v && typeof socialFocus76 === 'function' && socialFocus76(CB.lock, false, true)) && objActs837().length >= 2) { OBJ837.on = true; OBJ837.p = tgt && tgt.prop; }
-    if (objFocus837(held)) {
-      const L = objActs837();
-      for (let k = 0; k < OBJKEYS837.length; k++) { const x = L[k]; if (x && !(OBJKEYS837[k]===2&&cbWeapon()&&cbFind(2.8,.55)) && pr(OBJKEYS837[k])) { try { sfx.ui && sfx.ui(); } catch (_) {} promptRun70('a72:' + x.i); break; } }
-      use = i => i===2&&cbWeapon()&&cbFind(2.8,.55)?pr(i):OBJKEYS837.includes(i) ? false : pr(i);
-    }
-  } catch (_) {}
-  const r = old.call(this, B, use, rl, ...rest);
-  try { if (OBJ837.on && held && CB.lock && !realFight837()) { CB.lock = null; } document.body.classList.toggle('objf837', !!(OBJ837.on && held)); } catch (_) {}
-  return r;
-}; }
 { const old = promptContext70; promptContext70 = function () {
   const c = old.apply(this, arguments);
   try {
     if (!c || !c.plain || !PAD.on) return c;
     const L = objActs837(); if (L.length < 2) return c;
-    const focus = objFocus837(!!PAD.l2Was);
-    const rows = L.slice(0, 4).map((x, k) => [k === 0 && !focus ? 3 : OBJKEYS837[k], x.a.n, 'a72:' + x.i, (x.a.risky ? 'danger ' : '') + (k > 0 && !focus ? 'dim837' : '')]);
-    if (!focus) rows.push([6, 'Hold to choose', null, 'hint837']);
-    if (L.length > 4) rows.push([15, (L.length - 4) + ' more', 'use']);
-    return Object.assign({}, c, { rows, obj837: true });
+    return Object.assign({}, c, { rows: [[3, L[0].a.n, 'a72:' + L[0].i, L[0].a.risky ? 'danger' : ''], [3, 'Hold: every action', null, 'hint837']], obj837: true });
   } catch (_) { return c; }
 }; }
 { const st = document.createElement('style'); st.textContent = `
-#pr70 .row.dim837{opacity:.62}
 #pr70 .row.hint837 .t{font-size:.78em;opacity:.8}
 #pr70 .row .risk837{font-style:normal;color:#ff7a62}
 #pr70 .row .safe837{font-style:normal;color:#b9d6a2;font-size:.85em}
 #pr70 .row .warn837{width:1.05em;height:.95em;margin-left:.45em;vertical-align:-.1em;color:#ff5a3c}
 #pr70 .row.danger{border-color:#e0483a}
-body.objf837 #bFocus{display:none!important}
 `; document.head.appendChild(st); }
 
 /* ---------- save and load ---------- */

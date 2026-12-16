@@ -3872,7 +3872,7 @@ NAV69.target={x:p.cx??p.x,y:p.y,z:p.cz??p.z,title:stage==="door"?"Willa’s door
 /* v70: one compact prompt stack in the bottom right, Red Dead style.
    It shows only what can be done right now, the button that does it, a thin
    rule and who it is aimed at. Reuses the existing actions: rdHints contexts
-   (js9w), socPress (js7w), tdTry (js9x), walkUse and actionsFor (base) and the
+   (js9w), tdTry (js9x), walkUse and actionsFor (base) and the
    #cbTouch combat buttons (js9w), whose tested touch gestures stay unchanged. */
 const PR70 = { el: null, key: "", rows: [] };
 function promptName70(e) {
@@ -3915,7 +3915,6 @@ function promptRun70(kind) {
   if (kind === "use") return walkUse();
   if (kind === "td") return typeof tdTry === "function" && tdTry();
   if (kind === "mash") return typeof cbMash === "function" && cbMash();
-  if (["greet", "defuse", "antag", "more"].includes(kind)) return socPress(kind);
 }
 function promptTick70() {
   let el = PR70.el;
@@ -6649,14 +6648,6 @@ function stripHtml78(h) { const d = document.createElement('div'); d.innerHTML =
   socialAction76 = function (e, id) {
     if (id === 'more' && !IN.on && socialPerson76(e) && !inMenu) return openConv78(e);
     return old.apply(this, arguments);
-  };
-}
-{
-  const old = promptContext70;
-  promptContext70 = function () {
-    const q = old.apply(this, arguments);
-    if (q?.conversation76) for (const r of q.rows) if (r[2] === 's76more') r[1] = 'Talk properly';
-    return q;
   };
 }
 /* ---------- controller: answers, stick/A, B back, View leave, Menu pause ---------- */

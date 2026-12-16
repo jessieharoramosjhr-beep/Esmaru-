@@ -17,7 +17,11 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const clear = async () => { for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Return to the island|Resume|Close|Go on|Continue|Carry on|Later|OK|Skip opening|Skip)/i.test(b.textContent.trim())); if (!b) return false; if (!(await window.__padChoose('^' + b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))) b.click(); return true; }).catch(() => false); if (!open) return; await page.waitForTimeout(700); } };
   const free = () => J(`running&&!inMenu&&!paused&&!CINE84.on&&!CINE69.scene`);
   const shut = () => G(`(()=>{try{const p=document.getElementById('pie');if(p&&!p.classList.contains('hidden')){p.classList.add('hidden');inMenu=false}}catch(_){}try{if(bagOpen)closeBag&&closeBag()}catch(_){}try{closePanel()}catch(_){}try{if(typeof MAP113!=='undefined'&&MAP113.open)bbMapClose113()}catch(_){}try{if(BB113&&BB113.open)bbClose113&&bbClose113()}catch(_){}inMenu=false;paused=false;return 1})()`);
-  const press = (i, ms) => page.evaluate(([i, ms]) => window.__padPress(i, ms), [i, ms || 140]);
+  /* the test browser can run at a frame every few seconds: a hold (400 ms or more) is also kept down for four frames,
+     since the game wants three looks at the pad before a press counts as held; a tap lasts two frames (xbox-pad) */
+  const frames = n => page.evaluate(n => new Promise(r => { let k = 0; const f = () => ++k >= n ? r() : requestAnimationFrame(f); requestAnimationFrame(f); }), n);
+  const press = async (i, ms) => { ms = ms || 140; if (ms < 400) return page.evaluate(([i, ms]) => window.__padPress(i, ms), [i, ms]);
+    await page.evaluate(i => window.__padDown(i, true), i); await Promise.all([page.waitForTimeout(ms), frames(4)]); await page.evaluate(i => window.__padDown(i, false), i); await frames(1); };
   const down = (i, v) => page.evaluate(([i, v]) => window.__padDown(i, v), [i, v]);
   const wait = ms => page.waitForTimeout(ms);
   for (let i = 0; i < 25; i++) { if (await free() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await wait(3000); }
@@ -49,10 +53,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* B: crouch */
   await press(1); await wait(300); c = await calls(); ok(!!has(c, 'crouch111'), 'B crouches'); await press(1); await wait(300); await calls();
   /* L3 + R3 together: Eagle Eye in, and out */
-  await down(10, true); await down(11, true); await wait(250); await down(10, false); await down(11, false); await wait(400);
+  await down(10, true); await down(11, true); await wait(250); await frames(2); await down(10, false); await down(11, false); await wait(400);
   c = await calls(); const eIn = await J(`CB.eagle>0`); ok(!!has(c, 'eagleEye') && eIn === true, 'L3 + R3 together open Eagle Eye');
   await shot('1-eagle-eye-in');
-  await down(10, true); await down(11, true); await wait(250); await down(10, false); await down(11, false); await wait(600);
+  await down(10, true); await down(11, true); await wait(250); await frames(2); await down(10, false); await down(11, false); await wait(600);
   ok(await J(`!(CB.eagle>0)`) === true, 'L3 + R3 again close it early');
   ok(await J(`!P.sprint`) === true, 'the chord did not start a sprint');
   /* Speak: D-pad right. Face the nearest shipmate first */
@@ -60,7 +64,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await wait(300); await calls();
   await press(15, 140); await wait(400); c = await calls(); const rude = has(c, 'runSocial');
   ok(rude && rude[1][1] === 'insult', 'D-pad right: Álvaro speaks his way (an insult) ' + JSON.stringify(rude) + ' ' + await J(`BODYPAD16.ST.last`));
-  await down(15, true); await wait(60); await press(2, 120); await wait(60); await down(15, false); await wait(400); c = await calls(); const kind = has(c, 'runSocial');
+  await down(15, true); await frames(1); await press(2, 120); await frames(1); await down(15, false); await wait(400); c = await calls(); const kind = has(c, 'runSocial');
   ok(kind && kind[1][1] === 'greet' && !has(c, 'melee111'), 'D-pad right + X: he speaks kindly (a greeting), no kick ' + JSON.stringify(kind));
   await press(15, 700); await wait(300); c = await calls(); ok(!!has(c, 'whistle111') && !has(c, 'runSocial'), 'holding D-pad right whistles for the horse');
   /* fight: strong blows on a hold, LT guards, Speak taunts */
@@ -68,7 +72,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await press(2, 120); await wait(250); c = await calls(); let m = has(c, 'melee111'); ok(m && m[1][0] === true && !m[1][1], 'in a fight, a tap of X is a quick kick');
   await press(2, 500); await wait(250); c = await calls(); m = has(c, 'melee111'); ok(m && m[1][0] === true && m[1][1] === true, 'in a fight, a held X is the strong kick');
   await press(7, 500); await wait(250); c = await calls(); m = has(c, 'melee111'); ok(m && m[1][0] === false && m[1][1] === true, 'in a fight, a held RT is the strong blow');
-  await down(6, true); await wait(300); const blk = await J(`!!CB.block`); await down(6, false); await wait(200); ok(blk === true, 'in a fight, LT guards');
+  await down(6, true); await wait(300); await frames(2); const blk = await J(`!!CB.block`); await down(6, false); await wait(200); ok(blk === true, 'in a fight, LT guards');
   await press(15, 140); await wait(400); c = await calls(); ok(/taunt/.test(await J(`BODYPAD16.ST.last`)), 'in a fight, D-pad right taunts ' + await J(`BODYPAD16.ST.last`));
   await G(`(fightNow111=window.__fn0,CB.engaged=null,CB.lock=null,1)`); await calls();
   /* the D-pad's other places */

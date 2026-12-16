@@ -536,13 +536,11 @@ let socE=null,socT=0;
 function socTick(dt){socT-=dt;if(socT>0)return;socT=.15;const e=tgtEnt;
  socE=running&&!bmOn&&!IN.on&&!inMenu&&!gp.on&&!WB.tool&&e?.type==='villager'&&!e.dead&&Math.hypot(e.x-P.x,e.z-P.z)<4.5?e:null;
 }
-function socPress(k){const e=socE;if(!e)return;sfx.ui&&sfx.ui();if(k==='greet')runSocial(e,'greet');else if(k==='defuse')defuse(e);else if(k==='antag'){const r=antagonize(e,'insult');if(r.say)npcSay(e,r.say,2600)}else if(k==='more'){openPie(socialMenu(e))}socT=0}
 
 
 /* names the interior dialogue and the export list use */
 function openSocial(e){closeDlg&&closeDlg();openPie(socialMenu(e))}
 function closeSocial(){const pm=$('#pie');if(pm)pm.classList.add('hidden')}
-const QUICK=['greet','antag','more'];
 
 /* ===================== CHILDCARE AND BIG MEDIEVAL FAMILIES ===================== */
 /* Medieval childcare: older siblings, grandparents at home, a dame or nursemaid, and the Dame's Nursery.

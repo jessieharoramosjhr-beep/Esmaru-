@@ -15,7 +15,11 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const clear = async () => { for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Return to the island|Resume|Close|Go on|Continue|Carry on|Later|OK|Skip opening|Skip)/i.test(b.textContent.trim())); if (!b) return false; if (!(await window.__padChoose('^' + b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))) b.click(); return true; }).catch(() => false); if (!open) return; await page.waitForTimeout(700); } };
   const free = () => J(`running&&!inMenu&&!paused&&!CINE84.on&&!CINE69.scene`);
   const shut = () => G(`(()=>{try{const p=document.getElementById('pie');if(p&&!p.classList.contains('hidden')){p.classList.add('hidden');inMenu=false}}catch(_){}try{if(bagOpen)closeBag&&closeBag()}catch(_){}try{closePanel()}catch(_){}try{if(typeof MAP113!=='undefined'&&MAP113.open)bbMapClose113()}catch(_){}try{if(BB113&&BB113.open)bbClose113&&bbClose113()}catch(_){}inMenu=false;paused=false;return 1})()`);
-  const press = (i, ms) => page.evaluate(([i, ms]) => window.__padPress(i, ms), [i, ms || 140]);
+  /* the test browser can run at a frame every few seconds: a hold (400 ms or more) is also kept down for four frames,
+     since the game wants three looks at the pad before a press counts as held; a tap lasts two frames (xbox-pad) */
+  const frames = n => page.evaluate(n => new Promise(r => { let k = 0; const f = () => ++k >= n ? r() : requestAnimationFrame(f); requestAnimationFrame(f); }), n);
+  const press = async (i, ms) => { ms = ms || 140; if (ms < 400) return page.evaluate(([i, ms]) => window.__padPress(i, ms), [i, ms]);
+    await page.evaluate(i => window.__padDown(i, true), i); await Promise.all([page.waitForTimeout(ms), frames(4)]); await page.evaluate(i => window.__padDown(i, false), i); await frames(1); };
   const down = (i, v) => page.evaluate(([i, v]) => window.__padDown(i, v), [i, v]);
   const wait = ms => page.waitForTimeout(ms);
   for (let i = 0; i < 25; i++) { if (await free() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await wait(3000); }
@@ -29,8 +33,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(made && made.n === 1 && made.need.stick === 2 && made.need.fiber === 1, 'the torch is made from 2 sticks and fibre ' + JSON.stringify(made));
   /* pick it from the body wheel: hold D-pad up, point left (the left hip), let go */
   await G(`(()=>{const i=hotbar.indexOf('torch16');if(i>=0)hotbar[i]=null;const e=hotbar.indexOf(null);cbSetSel(e>=0?e:0);refreshHotbar();return 1})()`);
-  await down(12, true); await wait(450); ok(await J(`!!CB.wheel`) === true, 'holding D-pad up opens the body wheel');
-  await page.evaluate(() => window.__padAxis(2, -1)); await wait(250);
+  await down(12, true); await wait(450); await frames(4); ok(await J(`!!CB.wheel`) === true, 'holding D-pad up opens the body wheel');
+  await page.evaluate(() => window.__padAxis(2, -1)); await wait(250); await frames(2);
   const wl = await J(`(()=>{const w=document.getElementById('cbWheel');return {pick:CB.wheel&&CB.wheel.pick,txt:w?w.textContent.replace(/\s+/g,' ').slice(0,200):''}})()`);
   await shot('1-body-wheel-left-hip');
   ok(wl.pick === 3 && /torch/i.test(wl.txt), 'pointing left picks the left hip, with the torch ' + JSON.stringify(wl));
@@ -45,7 +49,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(Array.isArray(acts) && acts.includes('Light the torch') && !acts.includes('Take a burning brand'), 'Y offers "Light the torch" (and not a loose brand) ' + JSON.stringify(acts).slice(0, 200));
   /* tap Y: the obvious action. If another action is first, use the hold-Y list */
   await press(3); await wait(600);
-  if (await J(`TORCH16.isLit()`) !== true) { await down(3, true); await wait(700); await down(3, false); await wait(300); await page.evaluate(() => window.__padChoose('^Light the torch')).catch(() => {}); await wait(500); }
+  if (await J(`TORCH16.isLit()`) !== true) { await press(3, 800); await wait(300); await page.evaluate(() => window.__padChoose('^Light the torch')).catch(() => {}); await wait(500); }
   await shut();
   const s1 = await J(`TORCH16.state()`);
   ok(s1.lit === true && s1.fuel > 500 && await J(`P.brand16>500`) === true, 'Y lights it: a long burn, carried as the brand ' + JSON.stringify(s1));
@@ -55,14 +59,14 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const f0 = await J(`P.brand16`); await wait(2500); const f1 = await J(`P.brand16`);
   ok(f1 < f0 && await J(`Math.abs(P.torch16-P.brand16)<.5`) === true, 'it burns down, the torch fuel in step ' + f0.toFixed(1) + ' -> ' + f1.toFixed(1));
   /* LT holds it high: the arm up, a wider light, no focus */
-  await down(6, true); await wait(400);
+  await down(6, true); await wait(400); await frames(2);
   ok(await J(`TORCH16.state().raised`) === true, 'LT holds it high'); await shot('3-torch-raised');
-  await down(6, false); await wait(300); ok(await J(`TORCH16.state().raised`) === false, 'letting go of LT lowers it');
+  await down(6, false); await wait(300); await frames(2); ok(await J(`TORCH16.state().raised`) === false, 'letting go of LT lowers it');
   /* RT: set alight what is in front (dry grass or brush), FIRE16's arson. Face open ground away from the camp */
   const tgt = await J(`(()=>{for(let k=0;k<24;k++){P.yaw=k/24*6.283;const t=FIRE16.targetInFront();if(t&&t.kind==='cell')return t.name}return null})()`);
   if (tgt) {
     const a0 = await J(`FIRE16.ST.arson|0`); const b0 = await J(`P.brand16`);
-    await press(7); await wait(500);
+    await press(7); await wait(500); await frames(2);
     const a1 = await J(`FIRE16.ST.arson|0`), c = await J(`TORCH16.state()`);
     ok(a1 > a0 && c.arson >= 1, 'RT sets ' + tgt + ' alight (arson counted, ' + a0 + ' -> ' + a1 + ')');
     ok(await J(`P.brand16`) < b0 - 15, 'setting fire costs the torch some burn');

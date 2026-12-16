@@ -879,7 +879,6 @@ function cbArrowHit(e,a){if(e?.v)e._armedHarm112=true;CBS.thunk();burstCol(a.x,a
 /* ---------- Red Dead social focus: Square greet (or defuse), Circle antagonize, again to fight ---------- */
 function cbAntag(e){if(!e)return;const v=e.v;const last=v.antag&&performance.now()-v.antag<9000;if(last&&!e.brawl){/* second Circle: throw the first punch */cbBrawl(e,'player');if(e.brawl){cbStart('punch')}return}
   const r=antagonize(e,'insult');if(r&&r.say)npcSay(e,r.say,2600);if(!e.brawl&&(hasT(e,'hotheaded')||friendOf(e)<-25)&&Math.random()<.6)setTimeout(()=>cbBrawl(e,'them'),700)}
-{const _sp=socPress;socPress=function(k){if(k==='antag'&&socE){sfx.ui&&sfx.ui();cbAntag(socE);socT=0;return}return _sp(k)}}
 /* hotheads used to land a free punch when antagonized; now they start a proper fist fight */
 {const _an=antagonize;antagonize=function(e,how){if(hasT(e,'hotheaded')&&!e.brawl){const v=e.v;v.antag=performance.now();addFriend(e,-4);addStanding(groupOf(e),-.6,'antagonize',{witnesses:[e]});setTimeout(()=>cbBrawl(e,'them'),500);return{ok:0,say:pick(['Say that again!','You want a fight? You have one!'])}}return _an(e,how)}}
 /* the old tap or hold attack on creatures now swings with direction, blocking and combos */

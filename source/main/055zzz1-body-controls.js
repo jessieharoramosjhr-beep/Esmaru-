@@ -21,12 +21,12 @@
    No allocation per frame: one reused button array and scalars. Owner lead. */
 const BODYPAD16 = (() => {
   const N = 18, now = () => performance.now() / 1000;
-  const raw = new Array(N).fill(false), rawPrev = new Array(N).fill(false);
+  const raw = new Array(N).fill(false), rawPrev = new Array(N).fill(false), seen = new Uint16Array(N); /* seen: frames in a row each button has been down */
   const out = []; for (let i = 0; i < N; i++) out.push({ pressed: false, touched: false, value: 0 });
   const L = new Array(N).fill(false);                 /* the logical buttons for this frame */
   const ST = { on: false, frame: 0, g: null, layout: null, eagle: 0, speak: 0, kind: 0, whistle: 0, steps: 0, strong: 0, jumps: 0, holdY: 0, bag: 0, craft: 0, book: 0, town: 0, map: 0, clean: 0, last: '' };
   /* timers and press modes, all scalars */
-  const T = { x: -1, xFired: false, rt: -1, rtMode: 0, rtFired: false, lt: 0, y: -1, yFired: false, st: -1, stL: false, stR: false, stEagle: false, stDone: false,
+  const T = { x: -1, xFired: false, rt: -1, rtMode: 0, rtFired: false, lt: 0, y: -1, yFired: false, st: -1, stF: 0, stL: false, stR: false, stEagle: false, stDone: false,
     dr: -1, drX: false, drFired: false, dl: -1, dlFired: false, dd: -1, ddFired: false, v: -1, vFired: false, sh: 0, pulse0: 0, pulse2: 0, pulse3: 0, pulse10: 0, pulse11: 0, pulse17: 0 };
   const HOLD = .25, HOLDY = .42, HOLDD = .45, CHORD = .2;
   function layout() {
@@ -95,17 +95,21 @@ const BODYPAD16 = (() => {
   }
   function openList() { try { const o = actionsFor(); if (o.length) { sfx.ui && sfx.ui(); openPie(o); ST.holdY++; } } catch (_) {} }
 
+  /* pressed this frame, released this frame, and held long. A hold needs its time AND three looks at the pad: one long
+     frame (a hitch on a phone) must not turn a tap into a hold (the lesson of 035's old whistle). Module scope, so the
+     frame allocates nothing. */
+  let FT = 0;
+  const pr = i => raw[i] && !rawPrev[i], rl = i => !raw[i] && rawPrev[i], long = (i, t0, d) => raw[i] && FT - t0 >= d && seen[i] >= 3;
   /* the frame's work: physical (raw) in, logical (L) out */
   function frame(g) {
-    const t = now(), b = g.buttons;
-    for (let i = 0; i < N; i++) { const x = b[i]; rawPrev[i] = raw[i]; raw[i] = !!(x && (x.pressed || x.value > .5)); L[i] = false; }
-    const pr = i => raw[i] && !rawPrev[i], rl = i => !raw[i] && rawPrev[i];
+    const t = now(), b = g.buttons; FT = t;
+    for (let i = 0; i < N; i++) { const x = b[i]; rawPrev[i] = raw[i]; raw[i] = !!(x && (x.pressed || x.value > .5)); seen[i] = raw[i] ? Math.min(seen[i] + 1, 9999) : 0; L[i] = false; }
     const F = fight();
     /* B, Y (passing through or held back for the list), Menu, D-pad up, touchpad */
     L[1] = raw[1]; L[9] = raw[9]; L[12] = raw[12]; L[17] = raw[17] || T.pulse17 > 0; if (T.pulse17 > 0) T.pulse17--;
     if (pr(3)) { T.y = yListOK() ? t : -1; T.yFired = false; }
     if (T.y >= 0) {
-      if (raw[3] && !T.yFired && t - T.y >= HOLDY) { T.yFired = true; openList(); }
+      if (!T.yFired && long(3, T.y, HOLDY)) { T.yFired = true; openList(); }
       if (rl(3)) { if (!T.yFired) T.pulse3 = 1; T.y = -1; }
       L[3] = T.pulse3 > 0; if (T.pulse3 > 0) T.pulse3--;
     } else L[3] = raw[3];
@@ -119,7 +123,7 @@ const BODYPAD16 = (() => {
     if (raw[15] && pr(2)) { T.drX = true; }                                   /* D-pad right + X: speak kindly, no kick */
     else if (pr(2)) { T.x = t; T.xFired = false; }
     if (T.x >= 0) {
-      if (raw[2] && !T.xFired && F && t - T.x >= HOLD) { T.xFired = true; L[0] = true; L[5] = true; ST.strong++; }
+      if (!T.xFired && F && long(2, T.x, HOLD)) { T.xFired = true; L[0] = true; L[5] = true; ST.strong++; }
       if (rl(2)) { if (!T.xFired) { L[0] = true; } T.x = -1; }
       if (raw[2] && T.xFired) L[0] = true;
     }
@@ -129,7 +133,7 @@ const BODYPAD16 = (() => {
       if (T.rtMode === 1) { /* the torch: set alight, nothing else */ }
       else if (T.rtMode === 7 || T.rtMode === 2) L[T.rtMode] = raw[7];
       else { /* in a fight: tap strikes on release, held it is the strong blow */
-        if (raw[7] && !T.rtFired && t - T.rt >= HOLD) { T.rtFired = true; L[2] = true; L[5] = true; ST.strong++; }
+        if (!T.rtFired && long(7, T.rt, HOLD)) { T.rtFired = true; L[2] = true; L[5] = true; ST.strong++; }
         if (rl(7) && !T.rtFired) L[2] = true;
         if (raw[7] && T.rtFired) L[2] = true;
       }
@@ -140,10 +144,10 @@ const BODYPAD16 = (() => {
     if (T.lt === 1) { TORCH16.raise(raw[6]); if (!raw[6]) T.lt = 0; } /* the torch held high */
     else if (raw[6]) L[T.lt || 6] = true; else T.lt = 0;
     /* L3 / R3, and both together: the eyes */
-    if (pr(10) || pr(11)) { if (T.st < 0) { T.st = t; T.stEagle = false; T.stDone = false; } }
+    if (pr(10) || pr(11)) { if (T.st < 0) { T.st = t; T.stF = ST.frame; T.stEagle = false; T.stDone = false; } }
     if (T.st >= 0) {
-      if (!T.stDone && raw[10] && raw[11] && t - T.st <= CHORD) { T.stEagle = true; T.stDone = true; eagle(); }
-      if (!T.stDone && (t - T.st > CHORD || (!raw[10] && !raw[11]))) {
+      if (!T.stDone && raw[10] && raw[11] && (t - T.st <= CHORD || ST.frame - T.stF <= 1)) { T.stEagle = true; T.stDone = true; eagle(); }
+      if (!T.stDone && ((t - T.st > CHORD && ST.frame - T.stF >= 2) || (!raw[10] && !raw[11]))) {
         T.stDone = true;
         if (rawPrev[10] || raw[10]) T.pulse10 = 1;
         if (rawPrev[11] || raw[11]) { if (F && !CB.lock) { const e = CB.engaged || cbFind(10, .35); if (e) { CB.lock = e; CB.soft = false; } } else T.pulse11 = 1; }
@@ -156,26 +160,26 @@ const BODYPAD16 = (() => {
     if (pr(15)) { T.dr = t; T.drFired = false; T.drX = raw[2]; }
     if (T.dr >= 0) {
       if (raw[2]) T.drX = true;
-      if (raw[15] && !T.drFired && !T.drX && t - T.dr >= HOLDD) { T.drFired = true; try { whistle111(); ST.whistle++; } catch (_) {} }
+      if (!T.drFired && !T.drX && long(15, T.dr, HOLDD)) { T.drFired = true; try { whistle111(); ST.whistle++; } catch (_) {} }
       if (rl(15)) { if (!T.drFired) speak(T.drX); T.dr = -1; T.drX = false; }
       if (T.drX) { L[0] = false; T.x = -1; }
     }
     /* D-pad left: the satchel. Tap: open it. Hold: crafting */
     if (pr(14)) { T.dl = t; T.dlFired = false; }
     if (T.dl >= 0) {
-      if (raw[14] && !T.dlFired && t - T.dl >= HOLDD) { T.dlFired = true; try { openBag('craft'); ST.craft++; } catch (_) {} }
+      if (!T.dlFired && long(14, T.dl, HOLDD)) { T.dlFired = true; try { openBag('craft'); ST.craft++; } catch (_) {} }
       if (rl(14)) { if (!T.dlFired) { try { openBag(); ST.bag++; } catch (_) {} } T.dl = -1; }
     }
     /* D-pad down: plans. Tap: the Build Book. Hold: town and goals */
     if (pr(13)) { T.dd = t; T.ddFired = false; }
     if (T.dd >= 0) {
-      if (raw[13] && !T.ddFired && t - T.dd >= HOLDD) { T.ddFired = true; try { openTown(); ST.town++; } catch (_) {} }
+      if (!T.ddFired && long(13, T.dd, HOLDD)) { T.ddFired = true; try { openTown(); ST.town++; } catch (_) {} }
       if (rl(13)) { if (!T.ddFired) { try { HH.direct1203 && HH.direct1203.book ? HH.direct1203.book() : bbOpen113(); ST.book++; } catch (_) {} } T.dd = -1; }
     }
     /* View: tap the map (the touchpad's job); hold: clean view */
     if (pr(8)) { T.v = t; T.vFired = false; }
     if (T.v >= 0) {
-      if (raw[8] && !T.vFired && t - T.v >= HOLDD) { T.vFired = true; try { clean118Toggle('pad'); ST.clean++; } catch (_) {} }
+      if (!T.vFired && long(8, T.v, HOLDD)) { T.vFired = true; try { clean118Toggle('pad'); ST.clean++; } catch (_) {} }
       if (rl(8)) { if (!T.vFired) { T.pulse17 = 1; L[17] = true; ST.map++; } T.v = -1; }
     }
     for (let i = 0; i < N; i++) { const o = out[i]; o.pressed = L[i]; o.value = L[i] ? 1 : 0; o.touched = L[i]; }
@@ -185,7 +189,7 @@ const BODYPAD16 = (() => {
     if (g && g.buttons) for (let i = 0; i < N; i++) { const x = g.buttons[i]; rawPrev[i] = raw[i] = !!(x && (x.pressed || x.value > .5)); }
     T.x = T.rt = T.y = T.st = T.dr = T.dl = T.dd = T.v = -1; T.sh = 0; T.lt = 0; T.drX = false;
   }
-  let inner = null, cooked = null;
+  let inner = null, cooked = null; const PADOUT = { id: '', index: 0, mapping: 'standard', connected: true, timestamp: 0, axes: null, buttons: out, vibrationActuator: null, hapticActuators: null }; /* one reused pad */
   { const old = padGet; inner = old; padGet = function () { return ST.on && cooked ? cooked : old.apply(this, arguments); }; }
   { const old = padTick; padTick = function (dt) {
     ST.on = false; cooked = null;
@@ -193,7 +197,7 @@ const BODYPAD16 = (() => {
       const g = inner();
       if (g && g.buttons && world()) {
         frame(g); ST.frame++;
-        cooked = { id: g.id, index: g.index, mapping: g.mapping, connected: g.connected, timestamp: g.timestamp, axes: g.axes, buttons: out, vibrationActuator: g.vibrationActuator, hapticActuators: g.hapticActuators };
+        PADOUT.id = g.id; PADOUT.index = g.index; PADOUT.mapping = g.mapping; PADOUT.connected = g.connected; PADOUT.timestamp = g.timestamp; PADOUT.axes = g.axes; PADOUT.vibrationActuator = g.vibrationActuator; PADOUT.hapticActuators = g.hapticActuators; cooked = PADOUT;
         ST.on = true;
       } else idle(g);
     } catch (err) { ST.on = false; cooked = null; ST.last = 'error ' + (err && err.message); }

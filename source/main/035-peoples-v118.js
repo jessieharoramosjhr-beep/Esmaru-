@@ -422,7 +422,7 @@ HH.enforce118 = { S: enf118S, zeal: enf118Zeal, daily: enf118Daily, form: enf118
    colour grade) and anything you open (menus, panels, story scenes and choices bring the full display back while they are open, so a
    choice is never hidden). Eagle Eye's marks show while it lasts. Touch controls stay where they are and keep working, invisible.
    Under the controller layout (the only layout since 1.0). */
-const CLEAN118 = { on: false, tap: 0, t0: 0, held: false, eagleT: 0, b15: false, note: null };
+const CLEAN118 = { on: false, note: null };
 (function () { const st = document.createElement('style'); st.id = 'clean118css';
   st.textContent = 'body.clean118>*:not(#gl):not(#look):not(#compass837):not(#mark837):not(#chev837):not(#fade):not(#hhFade):not(#hhVig):not(#hhHurt):not(#vign):not(#fade105):not(#grade117):not(#grade117v):not(#focFx):not(#screen):not(#touch):not(#cas):not(#cine84):not(#gate72):not(#dlg):not(#pie):not(#padGuide):not(#stw):not(#mg):not(#capture64):not(#captureBlack64):not(#cbWheel):not(#padWheel):not(#clean118Note):not(#disp118):not(script):not(style){visibility:hidden!important}'
     + 'body.clean118 #touch{opacity:0!important}body.clean118.eagle #emotes,body.clean118.eagle #focMarks{visibility:visible!important}'
@@ -431,20 +431,12 @@ const CLEAN118 = { on: false, tap: 0, t0: 0, held: false, eagleT: 0, b15: false,
 function clean118Hold() { try { if (!running || inMenu || paused || bmOn) return true; if (typeof padRoot === 'function' && padRoot()) return true; if (typeof CINE69 !== 'undefined' && CINE69.scene) return true; if (typeof MAP113 !== 'undefined' && MAP113.open) return true; if ((typeof IN !== 'undefined' && IN.on) || (typeof CAS !== 'undefined' && CAS.on) || (typeof CINE84 !== 'undefined' && CINE84.on) || (typeof TVC78 !== 'undefined' && TVC78.on)) return true; } catch (_) {} return false; }
 function clean118Apply() { const want = !!S.clean118 && !clean118Hold(); if (want !== CLEAN118.on) { CLEAN118.on = want; document.body.classList.toggle('clean118', want);
   if (want && !CLEAN118.told) { CLEAN118.told = true; if (!CLEAN118.byHand) setTimeout(() => { try { if (CLEAN118.on) clean118Note('Clean view is on · ' + clean118How() + ' to bring the display back'); } catch (_) {} }, 600); } } }
-function clean118How() { try { if (PAD.on) return 'double-tap D-pad right'; if (matchMedia('(pointer:coarse)').matches || document.body.classList.contains('touch')) return 'tap with two fingers'; } catch (_) {} return 'press U'; }
+function clean118How() { try { if (PAD.on) return 'hold View'; if (matchMedia('(pointer:coarse)').matches || document.body.classList.contains('touch')) return 'tap with two fingers'; } catch (_) {} return 'press U'; }
 function clean118Note(t) { let n = CLEAN118.note; if (!n) { n = CLEAN118.note = document.createElement('div'); n.id = 'clean118Note'; document.body.appendChild(n); } n.textContent = t; n.classList.add('on'); clearTimeout(CLEAN118.nt); CLEAN118.nt = setTimeout(() => n.classList.remove('on'), 2200); }
 function clean118Toggle(src) { CLEAN118.byHand = CLEAN118.told = true; S.clean118 = !S.clean118; try { saveSettings(); } catch (_) {} clean118Apply();
-  const how = src === 'touch' ? 'tap with two fingers' : src === 'key' ? 'press U' : 'double-tap D-pad right'; if (S.clean118) clean118Note('Clean view · ' + how + ' to bring the display back'); else clean118Note('Display back'); }
+  const how = src === 'touch' ? 'tap with two fingers' : src === 'key' ? 'press U' : 'hold View'; if (S.clean118) clean118Note('Clean view · ' + how + ' to bring the display back'); else clean118Note('Display back'); }
 setInterval(clean118Apply, 200);
-/* the controller: D-pad right. Tap = Eagle Eye (after a short wait to see whether a second tap follows), hold = whistle, double-tap = clean view */
-HH.on('padTick:gate', function () { try { if (!PAD.on || typeof padMode !== 'function' || padMode() !== 'walk') { CLEAN118.b15 = false; return true; }
-  const gp = navigator.getGamepads ? navigator.getGamepads()[PAD.idx] : null; if (!gp) return true; const b = !!(gp.buttons[15] && (gp.buttons[15].pressed || gp.buttons[15].value > .5)), now = performance.now() / 1000, was = CLEAN118.b15; CLEAN118.b15 = b;
-  if (PAD.prev) { PAD.prev = PAD.prev.slice(); PAD.prev[15] = b; } /* the game's own D-pad right handling never sees this button: done here */
-  if (b && !was) { CLEAN118.t0 = now; CLEAN118.held = false; CLEAN118.n = 0; } if (b) CLEAN118.n = (CLEAN118.n || 0) + 1;
-  /* a hold needs 0.4 s and three looks at the pad: one long frame (a hitch on a phone) left a tap reading as a hold, so it whistled */
-  if (b && !CLEAN118.held && now - CLEAN118.t0 > .4 && CLEAN118.n >= 3) { CLEAN118.held = true; clearTimeout(CLEAN118.eagleT); CLEAN118.tap = 0; try { whistle111(); } catch (_) {} }
-  if (!b && was && !CLEAN118.held) { if (CLEAN118.tap && now - CLEAN118.tap < .34) { clearTimeout(CLEAN118.eagleT); CLEAN118.tap = 0; clean118Toggle('pad'); }
-    else { CLEAN118.tap = now; clearTimeout(CLEAN118.eagleT); CLEAN118.eagleT = setTimeout(() => { CLEAN118.tap = 0; try { if (running && !inMenu) eagleEye(); } catch (_) {} }, 340); } } } catch (_) {} return true; }, { id: 'padTick@clean118', owner: 'claudeB', order: -119 });
+/* the controller: hold View (055zzz1 body controls) */
 /* keyboard: U */
 addEventListener('keydown', ev => { try { if (ev.code === 'KeyU' && !ev.repeat && running && !inMenu && !bmOn && !/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) { ev.preventDefault(); clean118Toggle('key'); } } catch (_) {} });
 /* touch: a quick tap with two fingers anywhere on the game */
@@ -454,7 +446,7 @@ addEventListener('keydown', ev => { try { if (ev.code === 'KeyU' && !ev.repeat &
   addEventListener('touchend', ev => { try { if (!pts || ev.touches.length) return; const dt = performance.now() - t0, ok = max === 2 && !moved && dt < 320 && running && !inMenu && !bmOn; pts = null; if (ok) clean118Toggle('touch'); } catch (_) { pts = null; } }, { passive: true, capture: true }); })();
 /* Settings: Clean view on or off, under the screen adjuster */
 HH.on('settingsScreen:after', function () { try { const p = document.querySelector('#screen .panel'); if (!p || p.querySelector('#clean118Sel')) return; const near = p.querySelector('#disp118Btn'), anchor = near ? near.closest('.row') : (p.querySelector('h3') || p);
-  const row = document.createElement('div'); row.className = 'row'; row.innerHTML = '<label>Clean view<small>Hide everything but the compass and the marker. Controller: double-tap D-pad right. Touch: tap with two fingers. Keyboard: U</small></label><select id="clean118Sel"><option value="off">Off</option><option value="on">On</option></select>';
+  const row = document.createElement('div'); row.className = 'row'; row.innerHTML = '<label>Clean view<small>Hide everything but the compass and the marker. Controller: hold View. Touch: tap with two fingers. Keyboard: U</small></label><select id="clean118Sel"><option value="off">Off</option><option value="on">On</option></select>';
   anchor.insertAdjacentElement('afterend', row); const sel = row.querySelector('select'); sel.value = S.clean118 ? 'on' : 'off'; sel.addEventListener('change', ev => { ev.stopPropagation(); S.clean118 = sel.value === 'on'; try { saveSettings(); } catch (_) {} }); } catch (_) {} }, { id: 'settingsScreen@clean118', owner: 'claudeB', order: 119, stage: 'settingsScreen#menu94' });
 HH.clean118 = { toggle: clean118Toggle, state: () => ({ want: !!S.clean118, on: CLEAN118.on, hold: clean118Hold() }) };
 /* ===================== [CLEANVIEW v118] END ===================== */
