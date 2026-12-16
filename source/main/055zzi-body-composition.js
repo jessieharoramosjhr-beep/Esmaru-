@@ -110,22 +110,36 @@ const BODYCOMP16 = (() => {
     const Mk = masks(); if (!Mk) return; const ab = ageBucket(age), A = mhAgeW(ab), A3 = [A[0] + A[1], A[2], A[3]], a3 = ['child', 'young', 'old'], gm = clamp(dn.frame ?? .5, 0, 1), G = [1 - gm, gm], gn = ['female', 'male'];
     const lv = levels(dn, ab), g0 = wt(lv.fat), m0 = mw(lv.fit), n = MB.n, P = Rs.P;
     const st = clamp(dn.starve1 || 0, 0, 1);
+    /* where a starved sculpt exists (055zzh, Jessie's starved man), it carries starving for its share: the generic
+       starvation below (past the base body, the hollow belly, the narrowed limbs, the deflation) keeps only the rest */
+    const SVP = st > 0 && typeof SUPPLIED_BODY !== 'undefined' && SUPPLIED_BODY.starvePair ? SUPPLIED_BODY.starvePair(dn, age) : null, gs = SVP ? 1 - SVP.w : 1;
     const add = (name, per) => { const t = MB.T[name]; if (!t) return; const I = t.i, O = t.o, s = t.s; for (let j = 0; j < I.length; j++) { const i = I[j]; let w = 0; for (let r = 0; r < NR; r++) w += Mk[i * NR + r] * per[r]; if (Math.abs(w) < 1e-4) continue; w *= s; P[i * 3] += O[j * 3] * w; P[i * 3 + 1] += O[j * 3 + 1] * w; P[i * 3 + 2] += O[j * 3 + 2] * w; } };
     const dmax = new Float32Array(NR), dmin = new Float32Array(NR), umax = new Float32Array(NR), umin = new Float32Array(NR);
     for (let r = 0; r < NR; r++) { const g = wt(lv.F[r]), m = mw(lv.U[r]); dmax[r] = g[0] - g0[0]; dmin[r] = g[1] - g0[1]; umax[r] = m[0] - m0[0]; umin[r] = m[1] - m0[1];
-      if (st > 0) { dmin[r] += st * (r === 4 || r === 5 ? .9 : r >= 6 && r <= 8 ? .7 : .8); umin[r] += Math.max(0, st - .35) * 1.4; } } /* starving: past the base body, fat first, then muscle */
+      if (st > 0) { dmin[r] += st * gs * (r === 4 || r === 5 ? .9 : r >= 6 && r <= 8 ? .7 : .8); umin[r] += Math.max(0, st - .35) * 1.4 * gs; } } /* starving: past the base body, fat first, then muscle */
+    /* a supplied body gains toward Jessie's max-weight sculpt (055zzh): each region moves between the two fitted sculpts by
+       its own level. The sculpt already carries its sex's pattern, so that profile is divided out; what is left is the
+       person's own (age, people, the famine scar, the inherited map, creative sliders). Generic fat keeps the other share. */
+    const SB = typeof SUPPLIED_BODY !== 'undefined' && SUPPLIED_BODY.fatPair ? SUPPLIED_BODY.fatPair(dn, age) : null;
+    if (SB && lv.fat >= .35) { const tg = clamp((lv.fat - .35) / .65, 0, 1), per = new Float32Array(NR);
+      for (let r = 0; r < NR; r++) { const L2 = .35 + (lv.F[r] - .35) / GAIN[lv.sex][r], tr = clamp((L2 - .35) / .65, 0, 1.3);
+        /* on the way there the sex's pattern leads (men's belly and waist, women's hips and thighs): each region reaches
+           the max-weight sculpt at the same end, but sooner where that sex puts fat first (Jessie: the belly, for men) */
+        per[r] = ((tr < 1 ? Math.pow(tr, 1 / GAIN[lv.sex][r]) : tr) - tg) * SB.w; }
+      add(SB.fat, per); add(SB.base, per.map(v => -v)); }
+    const gk = g => SB && (SB.sex === 'm') === (g === 1) ? 1 - SB.w : 1;
     for (let g = 0; g < 2; g++) for (let a = 0; a < 3; a++) { const w = G[g] * A3[a]; if (w < .01) continue; const k = 'uni/' + gn[g] + '-' + a3[a] + '-';
-      add(k + 'averagemuscle-maxweight', dmax.map(v => v * w)); add(k + 'averagemuscle-minweight', dmin.map(v => v * w));
+      add(k + 'averagemuscle-maxweight', dmax.map(v => v * w * (lv.fat >= .35 ? gk(g) : 1))); add(k + 'averagemuscle-minweight', dmin.map(v => v * w));
       add(k + 'maxmuscle-averageweight', umax.map(v => v * w)); add(k + 'minmuscle-averageweight', umin.map(v => v * w)); }
     /* belly and waist shape on top, where the region is fat; the hollow belly of hunger */
     const adult = A[2] + A[3];
-    const belly = Math.max(0, lv.F[4] - .55) * (lv.sex === 'm' ? 1.3 : .8) * adult - st * .9 * adult;
+    const belly = Math.max(0, lv.F[4] - .55) * (lv.sex === 'm' ? 1.3 : .8) * adult * (SB ? 1 - SB.w : 1) - st * .9 * adult * gs; /* the max-weight and starved sculpts have their own belly */
     if (belly > .01) add('stomach/stomach-pregnant-incr', R.map((_, r) => r === 4 ? belly : r === 5 ? belly * .4 : 0));
     else if (belly < -.01) add('stomach/stomach-pregnant-decr', R.map((_, r) => r === 4 ? -belly : r === 5 ? -belly * .4 : 0));
-    if (st > .2) { const s2 = (st - .2) / .8 * adult; add('buttocks/buttocks-volume-decr', R.map((_, r) => r === 7 ? s2 : 0)); add('measure/measure-waist-circ-decr', R.map((_, r) => r === 5 || r === 4 ? s2 * .8 : 0));
+    if (st > .2) { const s2 = (st - .2) / .8 * adult * gs; add('buttocks/buttocks-volume-decr', R.map((_, r) => r === 7 ? s2 : 0)); add('measure/measure-waist-circ-decr', R.map((_, r) => r === 5 || r === 4 ? s2 * .8 : 0));
       add('measure/measure-thigh-circ-incr', R.map((_, r) => r === 8 ? -s2 * .7 : 0)); add('measure/measure-upperarm-circ-incr', R.map((_, r) => r === 2 ? -s2 * .7 : 0)); add('measure/measure-calf-circ-incr', R.map((_, r) => r === 9 ? -s2 * .6 : 0));
       if (lv.sex === 'f') add('breast/mincup-averagefirmness', R.map((_, r) => r === 3 ? s2 * .8 : 0)); }
-    if (st > 0) deflate(P, Mk, st * adult);
+    if (st > 0 && gs > .01) deflate(P, Mk, st * adult * gs);
     /* normals again */
     const N = Rs.N; N.fill(0); const [r0, rn] = MB.R.b0; for (let t = r0; t < r0 + rn; t += 3) { const a = MB.idx[t] * 3, b = MB.idx[t + 1] * 3, c = MB.idx[t + 2] * 3;
       const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2]; const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;

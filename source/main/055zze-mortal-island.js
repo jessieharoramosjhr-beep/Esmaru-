@@ -68,6 +68,11 @@ const MORTAL16 = (() => {
   function step(e, dh, force) {
     const v = e.v, b = body(e), K = kh(e), a = weatherAt(e.x, e.z), sh = sheltered(e), fire = fireHeat(e.x, e.z);
     const age = v.age ?? 30, frail = age < 6 ? 1.6 : age > 64 ? 1.4 : 1, sick = v.sick > 0 ? 1.25 : 1;
+    /* HUNGER16: a starved body has no fat to hold heat and no reserves to shiver with [S: NCBI NBK545239] */
+    const starved = v.starve16 === 'dying' ? 1.8 : v.starve16 === 'starving' ? 1.5 : v.starve16 === 'wasting' ? 1.25 : 1;
+    /* HUNGER16: fat under the skin holds heat (subcutaneous fat is over half the body's insulation [S: Hayward & Keatinge
+       1981, PMC1244044]); the same layer makes heat harder to shed [G] */
+    const fatk = clamp((((v.dna && v.dna.fat) ?? .35) - .35) / .65, 0, 1);
     /* someone who knows the cold gets out of the wind and keeps dry, even far from a roof (a lee rock, a cave, a fold of cloak) */
     const night = (typeof gameHour === 'function') ? (gameHour() >= 19 || gameHour() < 6.5) : false;
     const coldRisk = a.t - a.wind * 6 * (a.rain > .05 ? 1.6 : 1) < 8;
@@ -85,8 +90,8 @@ const MORTAL16 = (() => {
        clothing is the commonest road to accidental hypothermia [S: StatPearls]). Goatskin sheds water and keeps more [G]. */
     const ins = 8 * (1 - (v.native63 ? .3 : .65) * b.wet);
     const cold = Math.max(0, 14 - (eff + ins)), hot = Math.max(0, eff + a.sun * 6 * (sh ? 0 : 1) + work * 3 - 31);
-    if (cold > 0) b.core -= cold * .065 * frail * sick * (b.core < 32 ? 1.6 : 1) * dh; /* below ~32 C shivering stops and the body's own heat goes with it [S: NCBI] */
-    else if (hot > 0) b.core += hot * .05 * frail * (b.thirst > .6 ? 1.6 : 1) * dh * (K.heat > .55 && !work ? .5 : 1);
+    if (cold > 0) b.core -= cold * .065 * frail * sick * starved * (1 - .3 * fatk) * (b.core < 32 ? 1.6 : 1) * dh; /* below ~32 C shivering stops and the body's own heat goes with it [S: NCBI] */
+    else if (hot > 0) b.core += hot * .05 * frail * (1 + .3 * fatk) * (b.thirst > .6 ? 1.6 : 1) * dh * (K.heat > .55 && !work ? .5 : 1);
     if (cold <= 0 && hot <= 0 || fire > 4 || sh) b.core += (37 - b.core) * Math.min(1, (fire > 4 || sh ? .9 : .4) * dh);
     /* thirst: heat and work drain water; meals at the hall and a river or spring refill it */
     b.thirst = clamp(b.thirst + (.02 + Math.max(0, eff - 24) * .007 + work * .012) * dh, 0, 1.4);

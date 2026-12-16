@@ -32,6 +32,7 @@ from scipy.spatial import cKDTree
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'))
 ap=argparse.ArgumentParser();ap.add_argument('--sex',required=True,choices=['f','m']);ap.add_argument('--mesh',required=True)
 ap.add_argument('--key',required=True);ap.add_argument('--out',required=True);ap.add_argument('--qa',default=None)
+ap.add_argument('--forearm',action='store_true',help='measure arm lift on the forearm only (heavy bodies: the flank reaches the upper-arm band)')
 A=ap.parse_args()
 
 # ---------------------------------------------------------------- the MakeHuman body, read straight from the game
@@ -108,7 +109,9 @@ def fit(zs):
   app=lambda VM,P:np.einsum('nij,nj->ni',VM[:,:3,:3],P)+VM[:,:3,3]
   PT=app(vmats(bone_mats((0,0))),P0);lifts=[];pre=[];sh=abs(J0d['shL'][0])
   for sg,bs in [(1,(3,4)),(-1,(5,6))]:
-    a=armw(bs);Ms=Mr[(Mr[:,0]*sg>2.5)&(Mr[:,0]*sg<5.0)];Xs=PT[(a>.9)&(PT[:,0]*sg>2.5)&(PT[:,0]*sg<5.0)]
+    lo,hi=2.5,5.0
+    if A.forearm:R=np.abs(Mr[:,0]).max();lo,hi=sh+.55*(R-sh),sh+.8*(R-sh)
+    a=armw(bs);Ms=Mr[(Mr[:,0]*sg>lo)&(Mr[:,0]*sg<hi)];Xs=PT[(a>.9)&(PT[:,0]*sg>lo)&(PT[:,0]*sg<hi)]
     lifts.append(Ms[:,1].mean()-Xs[:,1].mean());dz=Ms[:,2].mean()-Xs[:,2].mean()
     sx=(np.abs(Mr[:,0]).max()-sh)/(np.abs(PT[a>.9][:,0]).max()-sh);pre.append((dz,sx))
   VM=vmats(bone_mats(lifts));PT=app(VM,P0)

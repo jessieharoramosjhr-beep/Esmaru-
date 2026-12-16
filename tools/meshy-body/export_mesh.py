@@ -1,11 +1,13 @@
-"""Blender (bpy 4.4): read a supplied Meshy body .blend and write numpy meshes for fit_body.py.
+"""Blender (bpy 4.4): read a supplied Meshy body (.blend or .glb) and write numpy meshes for fit_body.py.
    full: every triangle (underwear edges, fitting distances); reg: 60k triangles (the fit);
    lod0 / lod1: 24k / 12k triangles, decimated with X symmetry (the skin the game draws).
-Run:  python export_mesh.py -- <body.blend> <out_dir>   (a Python with the bpy 4.4 wheel and numpy<2)"""
+Run:  python export_mesh.py -- <body.blend|.glb> <out_dir>   (a Python with the bpy 4.4 wheel and numpy<2)"""
 import bpy,sys,numpy as np
 args=sys.argv[sys.argv.index('--')+1:];src,out=args
-bpy.ops.wm.open_mainfile(filepath=src)
-o=[x for x in bpy.data.objects if x.type=='MESH'][0];NF=len(o.data.polygons)
+if src.lower().endswith(('.glb','.gltf')):  # a Meshy export as glTF (Jessie's starved body, Dec 16): into an empty scene
+  bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=src)
+else:bpy.ops.wm.open_mainfile(filepath=src)
+o=max([x for x in bpy.data.objects if x.type=='MESH'],key=lambda x:len(x.data.polygons));NF=len(o.data.polygons)
 def dump(name,faces):
   ob=o.copy();ob.data=o.data.copy();bpy.context.scene.collection.objects.link(ob)
   if faces<NF:

@@ -209,3 +209,84 @@ Hunger is not a separate bar. It takes from, and gives to, the systems already i
     eats slowly and avoids the risk.
   - **[G]** Feeding a starving villager yourself is an action on the pad: "Give … food". A feast for the dying can
     kill them; small food is safe. They remember who fed them.
+
+## 7. Weight that changes overnight, fat that insulates, abs, clothes
+
+Jessie (15 Dec):
+- "I want weight to change every night."
+- "Make sure this applies to Álvaro too."
+- "If he gets too fat he has to get new clothes and people will comment; you have to get clothes made on the island."
+- "Smooth out any abs if the players have a gut."
+- The max-weight sculpts: "use the max fat for Álvaro too, make sure to make into between states".
+
+### The nightly weigh-in (055zzj)
+- **[S] Sleep and loss:** dieting on short sleep (5.5 h) lost 55% less fat and 60% more fat-free mass than on 8.5 h.
+  Nedeltcheva et al. 2010, *Ann Intern Med*, https://pmc.ncbi.nlm.nih.gov/articles/PMC2951287/ .
+  - [G] Under 4 h of sleep while in deficit, the lean share of a loss is raised 1.6×.
+- **[G] The daily ledger:** food and work add up through the day. The body changes once, at sleep (3 h or more) or at
+  dawn if he never slept. Nobody gains weight between two bites.
+
+### Fat as insulation (055zze, MORTAL16)
+- **[S]** Subcutaneous fat is a large part of the body's insulation in cold water and air. Hayward & Keatinge 1981,
+  *J Physiol*, https://pmc.ncbi.nlm.nih.gov/articles/PMC1244044/ .
+- **[G]** Cold loss is × (1 − 0.3·fat above average); heat gain is × (1 + 0.3·fat).
+
+### Mass and work
+- **[S]** The absolute energy cost of walking rises with body mass. a study of obesity and the energy cost of walking,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC3656435/ .
+- **[G]** Climbing burn is scaled by total mass over the healthy weight. Very fat lowers the stamina cap a little
+  (fat ×0.88, very fat ×0.75).
+
+### The max-weight sculpts (055zzh, 055zzi)
+- Jessie's heaviest man and woman were fitted to MakeHuman with `fit_body.py --forearm`:
+  - man: 1.08 mm mean, 3.3 mm p95;
+  - woman: 0.87 mm mean, 2.6 mm p95.
+- They are blended sculpt → max sculpt by `t = (fat − .35)/.65`, so every state in between exists. Past fat 1 the
+  generic fat goes on.
+- **[G] The sex's pattern leads on the way.** Each region moves toward the max sculpt by `t^(1/gain)`, with the §1
+  gains (men: belly 1.75, waist 1.45, thighs .6; women: hips 1.3, buttocks 1.35, thighs 1.3). Every region reaches the
+  sculpt together at the end, but a man's belly gets there first, as §1's sources say men store fat.
+- **Álvaro (055zzp):**
+  - two MakeHuman bodies are built from copies of his DNA, one at the fat he was sculpted with and one as he is now;
+  - the ratio of their girths around each bone is applied around his own bones, blended by his skin weights;
+  - his head, hands and feet stay as sculpted;
+  - **[G] his trunk follows fat and hunger, not lost muscle.** MakeHuman's muscle axis keeps body weight constant, so
+    its muscular trunk is a lean one; when he loses muscle (his sculpt is very muscular, .79), the model puts that fat
+    back on and his belly grew 16% while he starved. Fat has its own slider here, so on the trunk muscle loss is held
+    at his sculpted level. His arms and legs still waste. Measured: starving nights take his belly from .140 to .124 m.
+  - **Gap:** the same muscle-axis effect applies to every villager whose muscle drops while starving. The starvation
+    terms in 055zzi (fat first, the hollow belly, the waist) outweigh it in the renders so far, but it is not
+    separately corrected.
+
+### The starved sculpt (055zzh, 055zzi)
+- On 16 Dec Jessie sent a starved man (`source/characters/man-base/man-starved.blend`). It was fitted the same way
+  (`fit_body.py`, 0.83 mm mean, 2.35 mm p95) and is stored as a target only (`game/characters/man-base/starved.json`).
+- **[G] Starving ends at that body.** As `starve1` (055zzj: 0 to 1, near death at 1) rises, a man moves from his sculpt
+  toward the starved sculpt, and at 1 he is that body.
+  - The generic thinness it stands for (MakeHuman's low-fat and low-muscle macros) fades out for the same share, so the
+    body is not thinned twice.
+  - So does 055zzi's generic starvation (fat past the base, the hollow belly, the narrowed waist and limbs, the
+    deflation). Women keep the generic path until a starved woman is sculpted.
+- Álvaro takes it through the same copy of his DNA that gives him the max weight.
+- **Limit:** the detailed skin stays bound to the original sculpt, so the starved sculpt sets the shape but its own fine
+  relief (ribs, collarbones) does not print through.
+
+### Abs under a gut
+- **[S weak]** Abdominal definition shows at roughly 6–15% body fat for men and 14–22% for women. These are fitness and
+  coaching sources only; no peer-reviewed threshold was found.
+- **[G]** The abs fade from 20% to 30% for men and from 30% to 40% for women:
+  - the two supplied bodies: offsets blend toward a smoothed copy on the belly;
+  - Álvaro: the normal map's strength fades on the belly (`uGut`).
+
+### Clothes, period sources (for CLOTHFIT16)
+- **[S] Tailors and doublet-makers:** made-to-measure tailoring was a guild trade in Castile. The 1485 ordinances of
+  Burgos regulate *sastres*, *jubeteros* (doublet-makers) and *tundidores* (Studia Historica). In Granada, *sastres* and
+  *jubeteros* were separate trades. Doublet and hose made the period's close silhouette (the court of Juan II).
+- **[S] Second-hand clothes:** dealers in used clothes were a regular trade (Laumonier, Montpellier, the *pelhiers*).
+- **[S] Tamarco:** a tubular goatskin garment, sewn with goat-gut thread and bone awls; women wore it shorter. RAE,
+  *Tesoro de los diccionarios históricos* (TDHLE); Gobierno de Canarias, Medusa.
+- **Gaps:**
+  - No 15th-century source was found on seam allowances or letting clothes out.
+  - Nothing Castile-specific was found on gluttony (*gula*) and fatness beyond the general sin.
+  - Bride-fattening on Gran Canaria is told in later accounts but was not confirmed in the harimaguadas sources read,
+    so it is not used.
