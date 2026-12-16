@@ -29,9 +29,27 @@
  const work=()=>{const b=C.model();if(!b||b.status!=='afloat')return '';return (b.flood>0?cx('Bail out the water · '+Math.round(b.flood*100)+'% · '+(bailer()?'with a bowl':'by hand'),bail):'')+(b.hp<100?cx('Patch the hull · '+Math.round(b.hp)+'% · 1 log, 1 rope'+(C.occupied()?' (stopgap)':''),repair):'');};
  /* Jessie, 15 Dec: "I can get in, but I can't get the stuff out". Y beside the canoe opens this panel, so the landing's cargo
     and camp (First Light and the Dark Path) must be reachable from it, as they were from the original canoe panel (052). */
- function shore(top){const S=HH.shore18;if(!S||!S.active?.()||C.occupied())return '';const st=S.state?.()||{};return top?(!st.unloaded?cx('Unload the canoe supplies'+(st.cargo.log&&!st.cargo.bread?' · timber left':''),S.unload):''):cx('The shore camp and supplies',S.board);}
- /* while the cargo is aboard, unloading is the next step: it comes first, where the controller's focus lands */
- C.details=()=>cmxRender('The canoe',()=>'<p>'+C.status()+'. A sound hull stays dry. Below 35% hull it takes water, then sinks. Hard impacts and weapon blows damage the wood.</p>'+(C.model()?.status==='afloat'?(C.occupied()?work()+cx('Step onto a nearby bank',C.leave):shore(true)+cx('Board the canoe',C.board)+work())+cx('Fishing gear and methods',()=>HH.fishing18?.panel())+shore():cx('Build a replacement',()=>{closePanel();bbOpen113('work');BB113.sel='t:canoe';bbOpen113('work');}))+cx('Open the Build Book',()=>{closePanel();bbOpen113('work');}),closePanel);
+ // Lead with the work at hand. A leaking hull still gets the warning first.
+ function canoePanel(){
+  const boat=C.model(), afloat=boat?.status==='afloat', aboard=C.occupied();
+  const shore=afloat&&!aboard&&HH.shore18?.active()?HH.shore18:null;
+  const st=shore?.state(), cargo=st&&!st.unloaded?st.cargo:null;
+  let text='A sound hull stays dry. Below 35% hull it takes water, then sinks. Hard impacts and weapon blows damage the wood.';
+  if(cargo&&boat.hp>=35&&!boat.flood){
+   text=cargo.bread&&cargo.log?'Bread first, then timber. If you step away, the crew keeps what you’ve landed.':
+    cargo.log?'The bread is ashore. One last load of timber for the windbreak.':'Bring the last of the supplies ashore.';
+  }
+  let html='<p>'+C.status()+'. '+text+'</p>';
+  if(!afloat)html+=cx('Build a replacement',()=>{closePanel();bbOpen113('work');BB113.sel='t:canoe';bbOpen113('work');});
+  else{
+   if(cargo)html+=cx('Unload the canoe supplies'+(cargo.log&&!cargo.bread?' · timber left':''),shore.unload);
+   html+=aboard?work()+cx('Step onto a nearby bank',C.leave):cx('Board the canoe',C.board)+work();
+   html+=cx('Fishing gear and methods',()=>HH.fishing18?.panel());
+   if(shore)html+=cx('The shore camp and supplies',shore.board);
+  }
+  return html+cx('Open the Build Book',()=>{closePanel();bbOpen113('work');});
+ }
+ C.details=()=>cmxRender('The canoe',canoePanel,closePanel);
  const sections=bbSections113;bbSections113=function(tab){const r=sections.apply(this,arguments);if(tab==='work')r.push({title:'Boats',items:[{key:'t:canoe',tool:{k:'canoe',n:'Dugout canoe',d:'Hollow and fit a new canoe beside clear water. Replaces a sunk hull. Needs 8 logs and 2 rope.'}}]});return r;};
  const costs=bbCostOf113;bbCostOf113=function(it){return it?.key==='t:canoe'?cost:costs.apply(this,arguments);};
  const detail=bbDetail113;bbDetail113=function(it){if(it?.key!=='t:canoe')return detail.apply(this,arguments);return '<div class="bbDet"><h2>Dugout canoe</h2><p>'+it.tool.d+'</p><p>Fallen trunks can be cut for timber. Only completed work consumes materials.</p><div class="bbCs">'+bbCostRow113(cost)+'</div><button class="bbGo" data-bbgo="1">Build beside the water</button></div>';};
