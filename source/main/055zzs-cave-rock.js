@@ -156,7 +156,7 @@ const CAVEROCK16 = (() => {
     let on = false; try { on = !!(L && L.np > 0 && typeof l116Enabled === 'function' && l116Enabled()); } catch (_) {}
     if (on) { let nk = 1; try { nk = 1 - smooth(.1, .45, L.st.s) * .75; } catch (_) {} const g = 1 / Math.max(.2, nk);   /* the lights are dimmed by day outdoors; under the rock they burn full */
       for (let i = 0; i < Math.min(8, L.np); i++) { for (let k = 0; k < 4; k++) PL[n * 4 + k] = L.pl[i * 4 + k]; PC[n * 4] = L.pc[i * 4] * g; PC[n * 4 + 1] = L.pc[i * 4 + 1] * g; PC[n * 4 + 2] = L.pc[i * 4 + 2] * g; PC[n * 4 + 3] = 1; n++; } }
-    else { try { const hd = typeof held === 'function' ? held() : null; if (hd && /torch|lantern/.test(hd.id || '')) { const t = performance.now() / 1000, fl = .82 + .12 * Math.sin(t * 9.3) * Math.sin(t * 5.1) + .06 * Math.sin(t * 23);
+    else { try { const hd = typeof held === 'function' ? held() : null; if (hd && /torch|lantern/.test(hd.id || '') && !(typeof TORCH16 !== 'undefined' && TORCH16.dark())) { const t = performance.now() / 1000, fl = .82 + .12 * Math.sin(t * 9.3) * Math.sin(t * 5.1) + .06 * Math.sin(t * 23);
         PL[0] = P.x - Math.sin(P.yaw) * .4; PL[1] = P.y + 1.45; PL[2] = P.z - Math.cos(P.yaw) * .4; PL[3] = 7.5; PC[0] = 1.25 * fl; PC[1] = .69 * fl; PC[2] = .3 * fl; PC[3] = 1; n = 1; } } catch (_) {} }
     api.lights = n; return n; }
   /* the rock's small detail, baked once into a 256 texture that tiles: R knobs (the drip crust, as cells round a jittered

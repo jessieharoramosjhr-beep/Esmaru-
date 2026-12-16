@@ -66,7 +66,7 @@ const BODYPAD16 = (() => {
   function hurtNow() { try { return P.hp < (P.maxHp || 100) * .4; } catch (_) { return false; } }
   function speak(kind) {
     ST.speak++; if (kind) ST.kind++;
-    const e = person(), f = fight();
+    const f = fight(), foe = f ? [CB.lock, CB.engaged].find(o => o && !o.dead && o.v && !o.hidden && Math.hypot(o.x - P.x, o.z - P.z) < 14) : null, e = foe || person();   /* in a fight he speaks to the one he is fighting, even knocked back out of reach */
     try {
       if (f && e) {
         if (kind) { defuse(e); ST.last = 'defuse ' + e.v.name; return; }

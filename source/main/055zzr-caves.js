@@ -49,7 +49,7 @@ const CAVES16 = (() => {
   }
   /* a tube along a list of points [x, z, floor] */
   function tube(pts, w, h, opt, tag) {
-    const T = { tag, n: pts.length, a: pts[0], b: pts[pts.length - 1], w, h };
+    const T = { tag, n: pts.length, a: pts[0], b: pts[pts.length - 1], w, h, pts };   /* pts: the route (walks, the tunnel map) */
     for (let i = 0; i < pts.length - 1; i++) {
       const [x0, z0, f0] = pts[i], [x1, z1, f1] = pts[i + 1], L = Math.hypot(x1 - x0, z1 - z0) || 1, dx = (x1 - x0) / L, dz = (z1 - z0) / L;
       for (let t = 0; t <= L; t += .5) { const k = t / L, f = Math.round(f0 + (f1 - f0) * k), ww = w + (H(x0 + t, z0, 7) < .15 ? 1 : 0);

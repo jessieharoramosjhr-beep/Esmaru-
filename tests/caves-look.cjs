@@ -25,7 +25,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     await run();
     const R = JSON.parse(await G(`JSON.stringify(__caves16())`)); ok(R.on && R.chambers.length, 'a cave world (' + R.chambers.length + ' chambers, ' + R.carved + ' blocks carved)');
     /* night, and a torch in hand */
-    const torch = await G(`(()=>{ const id=Object.keys(ITEMS).find(k=>/torch/.test(k)&&ITEMS[k].id===k)||Object.keys(ITEMS).find(k=>/torch|lantern/.test(k)); if(!id) return ''; inv[id]=(inv[id]||0)+3; hotbar[sel]=id; return id; })()`);
+    const torch = await G(`(()=>{ const id='torch16'; if(!ITEMS[id]) return ''; inv[id]=(inv[id]||0)+3; hotbar[sel]=id; try{ TORCH16.light('fire'); }catch(_){} return TORCH16.isLit()?id:'unlit'; })()`);   /* TORCH16: an unlit torch gives no light, so light it */
     console.log('torch item', torch);
     const C = JSON.parse(await G(`JSON.stringify(CAVES16.chambers[0])`));
     /* look along the chamber toward the next chamber or the entrance tube */
@@ -54,7 +54,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const M = JSON.parse(await G(`JSON.stringify((()=>{ const m=CAVES16.mouths[0], c=CAVES16.chambers[m.chamber]; const L=Math.hypot(m.x-c.x,m.z-c.z)||1, ux=(m.x-c.x)/L, uz=(m.z-c.z)/L;
       for(let s=6;s<L;s++){ const x=Math.floor(m.x-ux*s), z=Math.floor(m.z-uz*s); for(let y=3;y<terrainHeights[x+z*SX]-1;y++){ const i=IDX(x,y,z); if(CAVES16.open.has(i)&&CAVES16.open.has(IDX(x,y+1,z))&&world[IDX(x,y-1,z)]!==AIR&&world[i]===AIR) return {x:x+.5,y:y+.05,z:z+.5,ux,uz}; } }
       return null; })())`));
-    await G(`(()=>{ const id=Object.keys(ITEMS).find(k=>/torch/.test(k))||''; if(id) hotbar[sel]=id; try{ tod=.5; }catch(_){} return 1; })()`);
+    await G(`(()=>{ hotbar[sel]='torch16'; try{ TORCH16.light('fire'); }catch(_){} try{ tod=.5; }catch(_){} return 1; })()`);
     if (M) { await at(M.x, M.y, M.z, Math.atan2(-M.ux, -M.uz), .02); await ticks(20); await shot('5-toward-the-mouth-day.png'); }
     /* walking still works on the stick */
     await at(C.x + .5, C.f + 1.05, C.z + .5, yawTo(C.x, C.z, tgt.x, tgt.z), -.08); await ticks(4);
