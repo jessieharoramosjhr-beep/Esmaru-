@@ -385,7 +385,12 @@ function findPath(sx,sy,sz,isGoal,gx,gy,gz,maxN){
     const[x,y,z]=idxXYZ(cur);const gc=g.get(cur);
     for(let d=0;d<4;d++){const nx=x+(d===0)-(d===1),nz=z+(d===2)-(d===3);if(nx<1||nz<1||nx>=SX-1||nz>=SZ-1)continue;
       for(const dy of[0,1,-1,-2,-3]){const ny=y+dy;if(!standOK(nx,ny,nz))continue;if(dy===1&&solidAt(x,y+2,z))continue;if(dy<0&&(solidAt(nx,y,nz)||solidAt(nx,y+1,nz)))continue;
-        const ni=IDX(nx,ny,nz);if(closed.has(ni))break;const fb=world[IDX(nx,ny-1,nz)];const cost=gc+((fb===BID.path||fb===BID.cpath)?.65:1)+(dy?.4:0);
+        const ni=IDX(nx,ny,nz);if(closed.has(ni))break;const fb=world[IDX(nx,ny-1,nz)];
+        /* Jessie, 16 Dec: "Make sure that npcs actually walk on the paths I've never seen them do it". Laid paths are the road
+           network (roadT/roadG cells over grass), not 'path' blocks, so the search never saw them: a step on a path now costs
+           about half a step through the grass, a little less on a better road, so people keep to the paths (fix, 16 Dec) */
+        const ri=nx+nz*SX,rt=roadT[ri]&15,onRoad=rt?.5/((RT[rt]&&RT[rt].spd)||1):roadG[ri]?.55:0;
+        const cost=gc+(onRoad||((fb===BID.path||fb===BID.cpath)?.65:1))+(dy?.4:0);
         if(!g.has(ni)||cost<g.get(ni)){g.set(ni,cost);par.set(ni,cur);open.push(cost+hf(nx,ny,nz),ni)}break}}}
   return null}
 const nearGoal=(cx,cz,cy,r)=>id=>{const[x,y,z]=idxXYZ(id);return Math.abs(x+.5-cx)<=r&&Math.abs(z+.5-cz)<=r&&Math.abs(y-cy)<=3};
