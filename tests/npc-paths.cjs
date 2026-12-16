@@ -55,7 +55,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server }) => {
     if (!s) break;
     if (s.st === 'moving') { samples++; on += s.r; maxN = Math.max(maxN, Z - s.z); }
     if (i % 20 === 0 || (i > 20 && i < 60 && i % 4 === 0)) console.log('    walk', JSON.stringify(s));
-    if (!shotA && maxN >= 5) { shotA = true; await shot('1-walking-the-arc'); }
+    if (!shotA && maxN >= 5) { shotA = true; await G(`(() => { const e = window.__t16; P.x = e.x - 2; P.z = e.z + 6; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + 3.5; P.vx = P.vy = P.vz = 0; P.yaw = Math.atan2(-(e.x - P.x), -(e.z - P.z)); P.pitch = -.45; return 1; })()`); await shot('1-walking-the-arc'); }
     if (s.st === 'arrived' || s.d < 1.6) { arrived = true; break; }
     /* the headless renderer runs the game in slow motion: step the simulation half a second between samples */
     await G('(() => { for (let k = 0; k < 10; k++) tick(.05); return 1; })()'); await page.waitForTimeout(150);
@@ -65,7 +65,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server }) => {
   ok(arrived, 'the villager reaches the east end');
   ok(samples >= 10 && frac >= .8 && maxN >= 4, 'the villager walks on the path, round the arc, not across the grass (' + Math.round(frac * 100) + '% of ' + samples + ' samples on it, ' + maxN.toFixed(1) + ' m off the line)');
   /* from above: the path and the walker on it */
-  await G(`(() => { const e = window.__t16; if (e) { e.x = ${X} + .5; e.z = ${Z} - 5.5; e.y = surfaceY(${X}, ${Z} - 6) + 1.02; e.v.path = null; e.v.gk = null; } try { setCamera63('third'); } catch (_) {} P.x = ${X} + .5; P.z = ${Z} + 7; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + 12; P.vx = P.vy = P.vz = 0; P.yaw = 0; P.pitch = -1.0; return 1; })()`);
+  await G(`(() => { const e = window.__t16; if (e) { e.x = ${X} + .5; e.z = ${Z} - 5.5; e.y = surfaceY(${X}, ${Z} - 6) + 1.02; e.v.path = null; e.v.gk = null; } try { setCamera63('third'); } catch (_) {} P.x = ${X} + .5; P.z = ${Z} + 6; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + 24; P.vx = P.vy = P.vz = 0; P.yaw = 0; P.pitch = -1.2; return 1; })()`);
   await page.waitForTimeout(1200); await shot('2-path-from-above');
   await G(`(() => { const e = window.__t16; if (e) e.t16 = 0; villagerAI = window.__t16AI; return 1; })()`);
   ok(!perr.length, 'no page errors (' + perr.length + ')');

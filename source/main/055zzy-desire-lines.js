@@ -71,8 +71,15 @@
     for (let k = 0; k < A.n; k++) { const i = A.act[k], s = A.stage[i]; if (!s) continue; A.worn++; if (s === 3) A.bare++;
       if (!countable(i)) continue; const x = i % SX + .5, z = ((i / SX) | 0) + .5, v = A.tread[i];
       const core = s === 3 ? Math.min(255, 200 + (v - A.T2) / 8) : s === 2 ? 168 : 120, rr = (s === 3 ? .78 : s === 2 ? .66 : .55) * (.85 + .3 * hash(i));
-      for (let dz = -1; dz <= 1; dz += .5) for (let dx = -1; dx <= 1; dx += .5) { const d = Math.hypot(dx, dz) / rr; if (d > 1.6) continue; put(x + dx, z + dz, Math.round(core * Math.max(0, 1 - d / 1.6)), false); } }
+      stamp(put, x, z, core, rr);
+      /* a line of cells that touch only at their corners (a desire line that curves) left a pinch between each pair, a
+         chain of beads: also wear the ground midway to each worn neighbour, at the lesser of the two */
+      const cx = i % SX, cz = (i / SX) | 0;
+      for (let n = 0; n < 4; n++) { const nx = cx + NB[n * 2], nz = cz + NB[n * 2 + 1]; if (nx < 0 || nz < 0 || nx >= SX || nz >= SZ) continue; const j = nx + nz * SX, t = A.stage[j]; if (!t) continue;
+        const c2 = Math.min(core, t === 3 ? 200 : t === 2 ? 168 : 120), r2 = Math.min(rr, t === 3 ? .78 : t === 2 ? .66 : .55); stamp(put, x + NB[n * 2] * .5, z + NB[n * 2 + 1] * .5, c2, r2); } }
   }
+  const NB = [1, 0, 0, 1, 1, 1, -1, 1];
+  function stamp(put, x, z, core, rr) { for (let dz = -1; dz <= 1; dz += .5) for (let dx = -1; dx <= 1; dx += .5) { const d = Math.hypot(dx, dz) / rr; if (d > 1.6) continue; put(x + dx, z + dz, Math.round(core * Math.max(0, 1 - d / 1.6)), false); } }
   /* bare and trampled cells clear the roadside tufts like a laid path (055zzv clearVerges) */
   function extraMask(M, N, R) {
     let any = false;
