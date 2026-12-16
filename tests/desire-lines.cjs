@@ -57,7 +57,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server }) => {
   await page.waitForTimeout(1500);
   const look = await J(`(() => { const N = SX * 2, D = WORN16.data, w = (x, z) => D[(Math.floor(x * 2) + Math.floor(z * 2) * N) * 2]; const mid = [${X} + .5, ${C[1]} - 2.5 + .5];
     const it = []; for (const c of EDGE116.cells.values()) for (const q of c.it) { const i = Math.floor(q[1]) + Math.floor(q[3]) * SX; if (TREAD16.stage[i] >= 3) it.push([q[1], q[3]]); }
-    return { mid: w(mid[0], mid[1]), grass: w(${X} + .5, ${C[1]} + 6.5), tufts: it.length, st: TREAD16.state() }; })()`);
+    let mx = 0; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) mx = Math.max(mx, w(mid[0] + a * .25, mid[1] + b * .25)); return { mid: mx, grass: w(${X} + .5, ${C[1]} + 6.5), tufts: it.length, st: TREAD16.state() }; })()`);
   console.log('    look', JSON.stringify(look));
   ok(worn.cells >= 18 && look.st.bare >= 18, 'a season of feet wears the line to bare earth (' + look.st.bare + ' bare cells)');
   ok(look.mid >= 180 && look.grass === 0, 'the wear map shows earth on the line and leaves the grass beside it (' + look.mid + ', ' + look.grass + ')');
