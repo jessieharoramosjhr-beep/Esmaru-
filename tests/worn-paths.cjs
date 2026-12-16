@@ -77,7 +77,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const rb = await J(`(() => { let n = 0; for (const c of chunks) if (Math.abs(c.cx * CH + CH / 2 - ${X}) < CH * 2 && Math.abs(c.cz * CH + CH / 2 - ${Z}) < CH * 2) { buildChunkNow(c); n++; } return n; })()`);
     console.log('    rebuilt chunks', rb);
     await G('WORN16.dbg = 5'); await look(X - 13, Z + .5, .05, -Math.PI / 2, -.18); await shot('dbg-5-rebuilt');
-    await G('WORN16.dbg = 0'); await look(X - 13, Z + .5, .05, -Math.PI / 2, -.18); await shot('dbg-0-rebuilt'); }
+    await G('WORN16.dbg = 0'); await look(X - 13, Z + .5, .05, -Math.PI / 2, -.18); await shot('dbg-0-rebuilt');
+    /* is it the 031 directional light? off, then a high sun */
+    console.log('    hn', JSON.stringify(await J(`({ SY, hnV: L116.hnV === worldVer, hnRF: L116.hnRF === RF.y, der: L116.der, tod })`)));
+    await G('WORN16.dbg = 3; S.light116 = false'); await look(X - 13, Z + .5, .05, -Math.PI / 2, -.18); await shot('dbg-3-l116off');
+    await G('S.light116 = true'); await look(X - 13, Z + .5, .05, -Math.PI / 2, -.18); await G('tod = .5'); await shot('dbg-3-noon');
+    await G('WORN16.dbg = 0'); }
   await look(X + .5, Z - 11, .05, Math.PI, -.22); await shot('2-footpath-to-crossing');
   await sky(9, -1.0); await shot('3-crossings-above');
   await sky(16, -1.35); await shot('4-network-top');
