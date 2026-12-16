@@ -53,6 +53,17 @@ const DARKHOLD16 = (() => {
         for (let k = a.length - 1; k >= 0; k--) if (a[k] && /^Take this house · /.test(a[k].n || '')) a.splice(k, 1);
         a.unshift({ n: 'Take this house · ' + h.name + ', with ' + first(hand.e), ic: '', fn: () => takeWith(i, inHands() || hand) }); /* the hold can be mid-phase once the menu opens: keep who was offered (fix, 16 Dec) */ } catch (err) { api.err = String(err && err.message); }
       return a; }; }
+  /* carrying, on the pad: Y is bound straight to "Put her down" (011 bodyUse63 through st116Use), and the carry prompt shows
+     only that, so the house could not be chosen without a mouse (seen in holding-house, 16 Dec). At such a door Y now opens
+     the choice, as the cave offering and the cave house do for their carries (054n, 054q) */
+  if (typeof st116Use === 'function') { const old = st116Use; st116Use = function () {
+      try { const i = door(), hand = inHands(); if (i != null && hand && hand.e && BODY63.carry && !BODY63.phase) { const h = darkHouse108(i), who = first(hand.e);
+          const o = [{ n: 'Take this house · ' + h.name + ', with ' + who, ic: '', fn: () => takeWith(i, inHands() || hand) }, { n: 'Put ' + who + ' down', ic: '', fn: () => setBodyDown63(false) }];
+          o.name = who; openPie(o); return true; } } catch (err) { api.err = String(err && err.message); }
+      return old.apply(this, arguments); }; }
+  if (typeof st116Label === 'function') { const old = st116Label; st116Label = function () {
+      try { const i = door(), hand = inHands(); if (i != null && hand && hand.e && BODY63.carry) return 'Take this house, or set ' + first(hand.e) + ' down'; } catch (_) {}
+      return old.apply(this, arguments); }; }
   /* gripping: the second Triangle at such a door takes the house instead of throwing (before the fire throw and the plain throw) */
   { const old = cbGrapple; cbGrapple = function () {
       try { const i = door(), hand = inHands(); if (i != null && hand && hand.how === 'grip') { takeWith(i, hand); return; } } catch (err) { api.err = String(err && err.message); }
