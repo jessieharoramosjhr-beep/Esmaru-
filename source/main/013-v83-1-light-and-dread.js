@@ -121,7 +121,10 @@ function lookTick831() {
     }
     old(p, near, far, col);
     if (p.u.uLk) gl.uniform4f(p.u.uLk, LOOK831.n, LOOK831.k, LOOK831.grim, LOOK831.dread);
-    if (p.u.uSun) { const s = LOOK831.sun; gl.uniform4f(p.u.uSun, s[0], s[1], s[2], s[3]); }
+    /* only where uSun is a vec4: later shaders (crabs, the car, streets, the river cave) declare their own vec3 sun
+       direction and set it themselves; a vec4 write there was a GL error every frame (fix, 16 Dec) */
+    if (p.u.uSun) { if (p._sun4 === undefined) { p._sun4 = false; try { const n = gl.getProgramParameter(p.p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p.p, i); if (a && a.name === 'uSun') { p._sun4 = a.type === gl.FLOAT_VEC4; break; } } } catch (_) {} }
+      if (p._sun4) { const s = LOOK831.sun; gl.uniform4f(p.u.uSun, s[0], s[1], s[2], s[3]); } }
     /* uLkF = camera forward (named so it never collides with progT's uCamF, the camera position used for water) */
     if (p.u.uLkF) { const f = LOOK831.camF; gl.uniform3f(p.u.uLkF, f[0], f[1], f[2]); }
   };
