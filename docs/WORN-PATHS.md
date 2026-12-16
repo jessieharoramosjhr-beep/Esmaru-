@@ -84,7 +84,7 @@ as dirt paths".
   - a bare line is drawn with the same earth as a laid path, narrower and with uneven edges;
   - each game day the count falls by 7 % to 27 %, faster where the living web's field is green and wet (WEB16) and slower
     on dry ground in the dry season, so an abandoned line greens over in about a season of the 32-day year;
-  - the route search finds worn ground cheaper to walk (bare 0.74 of grass, against 0.5 to 0.65 for a laid path), so
+  - the route search finds worn ground cheaper to walk (bare 0.68 of grass, against 0.5 to 0.65 for a laid path), so
     people drift onto a line and keep it worn.
 - **Gaps.**
   - No source gives pass counts for Canary grassland or for the island's 1400s plant communities. The thresholds are

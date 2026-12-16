@@ -44,13 +44,13 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server }) => {
   ok(walked.trips >= 2 && walked.line >= 10 && walked.off === 0, 'villagers walking between two points leave footfalls along their way and none beside it (' + walked.line + ' cells, ' + walked.trips + ' trips)');
   ok(walked.player > 0, 'the player\'s own steps on the left stick count too (' + walked.player + ')');
   await G(`(() => { for (const e of window.__dl) { e.dl16 = null; e.dead = true; } villagerAI = window.__dlAI; return 1; })()`);
-  /* 2. a season of trips, fast-forwarded along an arc between C and D (5 m north of the straight line at its middle) */
+  /* 2. a season of trips, fast-forwarded along an arc between C and D (2.5 m north of the straight line at its middle: desire lines bend, they do not detour) */
   const C = [X - 11, Z - 3], D = [X + 11, Z - 3];
   const route = `(() => { const a = [${C[0]}, ${C[1]}], b = [${D[0]}, ${D[1]}], ya = surfaceY(a[0], a[1]) + 1, yb = surfaceY(b[0], b[1]) + 1;
       const p = findPath(a[0], ya, a[1], nearGoal(b[0] + .5, b[1] + .5, yb, 1.5), b[0], yb, b[1], 2600); if (!p) return { none: 1 };
       let on = 0, north = 0; for (const id of p) { const [x, , z] = idxXYZ(id); if (TREAD16.stage[x + z * SX] >= 2) on++; north = Math.max(north, ${C[1]} - z); } return { n: p.length, on, frac: +(on / p.length).toFixed(2), north }; })()`;
   const before = await J(route); console.log('    route before', JSON.stringify(before));
-  const worn = await J(`(() => { const seen = new Set(); for (let t = 0; t <= 1.0001; t += .01) { const u = 1 - t, x = u * u * (${C[0]} + .5) + 2 * u * t * (${X} + .5) + t * t * (${D[0]} + .5), z = u * u * (${C[1]} + .5) + 2 * u * t * (${C[1]} - 9.5) + t * t * (${D[1]} + .5); const i = Math.floor(x) + Math.floor(z) * SX; if (seen.has(i) || !TREAD16.countable(i)) continue; seen.add(i); TREAD16.add(i, 700); }
+  const worn = await J(`(() => { const seen = new Set(); for (let t = 0; t <= 1.0001; t += .01) { const u = 1 - t, x = u * u * (${C[0]} + .5) + 2 * u * t * (${X} + .5) + t * t * (${D[0]} + .5), z = u * u * (${C[1]} + .5) + 2 * u * t * (${C[1]} - 5) + t * t * (${D[1]} + .5); const i = Math.floor(x) + Math.floor(z) * SX; if (seen.has(i) || !TREAD16.countable(i)) continue; seen.add(i); TREAD16.add(i, 700); }
     TREAD16.rebuild(true); return { cells: seen.size, st: TREAD16.state() }; })()`);
   console.log('    worn', JSON.stringify(worn));
   for (let i = 0; i < 20; i++) { if (await G('WORN16.builds > 0 && TREAD16.state().bare > 10')) break; await page.waitForTimeout(500); }
@@ -65,7 +65,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server }) => {
   /* 3. it reinforces itself: the route search now keeps to the worn arc */
   const after = await J(route); console.log('    route after', JSON.stringify(after));
   ok(before && !before.none && before.frac < .2, 'before it wore in, the route went straight across (' + (before && before.frac) + ' on the line)');
-  ok(after && !after.none && after.frac >= .6 && after.north >= 3, 'once worn, the route keeps to the worn line round the arc (' + (after && after.frac) + ' of ' + (after && after.n) + ' steps on it, ' + (after && after.north) + ' m off the straight)');
+  ok(after && !after.none && after.frac >= .6 && after.north >= 2, 'once worn, the route keeps to the worn line round the arc (' + (after && after.frac) + ' of ' + (after && after.n) + ' steps on it, ' + (after && after.north) + ' m off the straight)');
   /* shots: at eye level along the line, and from above */
   await G(`(() => { paused = false; try { setCamera63('first'); } catch (_) {} P.x = ${C[0]} - 2; P.z = ${C[1]} + .5; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + .05; P.vx = P.vy = P.vz = 0; P.yaw = -Math.PI / 2 + .25; P.pitch = -.22; tod = .42; WX.r = 0; return 1; })()`);
   await page.waitForTimeout(1500); await shot('1-worn-line-eye');

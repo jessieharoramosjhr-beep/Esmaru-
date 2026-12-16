@@ -51,7 +51,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server }) => {
   for (let i = 0; i < 160; i++) {
     const s = await J(`(() => { const e = window.__t16; if (!e || e.dead) return null; const x = Math.floor(e.x), z = Math.floor(e.z); let r = 0; for (let dz = -1; dz <= 1 && !r; dz++) for (let dx = -1; dx <= 1 && !r; dx++) if ((roadT[x + dx + (z + dz) * SX] & 15) || roadG[x + dx + (z + dz) * SX] || roadFoot[x + dx + (z + dz) * SX]) r = 1;
       P.x = e.x - 3.5; P.z = e.z + 4.5; P.y = surfaceY(Math.floor(P.x), Math.floor(P.z)) + .05; P.vx = P.vy = P.vz = 0; P.yaw = Math.atan2(-(e.x - P.x), -(e.z - P.z)); P.pitch = -.25;
-      return { x: +e.x.toFixed(1), z: +e.z.toFixed(1), r, st: e.t16s || '', d: +Math.hypot(e.x - ${Bp[0]} - .5, e.z - ${Bp[1]} - .5).toFixed(1) }; })()`);
+      const v = e.v || {}, w = v.path && v.path[v.pi] != null ? idxXYZ(v.path[v.pi]) : null; return { x: +e.x.toFixed(1), y: +e.y.toFixed(1), z: +e.z.toFixed(1), r, st: e.t16s || '', pi: v.pi, pl: v.path ? v.path.length : -1, wp: w, sp: +Math.hypot(e.vx || 0, e.vz || 0).toFixed(2), d: +Math.hypot(e.x - ${Bp[0]} - .5, e.z - ${Bp[1]} - .5).toFixed(1) }; })()`);
     if (!s) break;
     if (s.st === 'moving') { samples++; on += s.r; maxN = Math.max(maxN, Z - s.z); }
     if (i % 20 === 0) console.log('    walk', JSON.stringify(s));

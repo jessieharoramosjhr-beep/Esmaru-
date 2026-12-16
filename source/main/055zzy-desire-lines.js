@@ -102,7 +102,7 @@
     return r;
   }, { id: 'lead/tread16:tick', owner: 'lead', order: 99660 });
   /* the route search: worn ground is cheaper to walk, short of a laid path (002 findPath reads this) */
-  A.cost = i => { const s = A.stage[i]; return s === 3 ? .74 : s === 2 ? .84 : s === 1 ? .93 : 1; };
+  A.cost = i => { const s = A.stage[i]; return s === 3 ? .68 : s === 2 ? .8 : s === 1 ? .92 : 1; };
   /* footsteps on bare tread sound of earth, not grass */
   if (typeof materialSound112 === 'function') { const old = materialSound112; materialSound112 = function (x, y, z, wet) {
     const k = old.apply(this, arguments);
