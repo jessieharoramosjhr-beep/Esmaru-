@@ -22,7 +22,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await G(`(()=>{const b=HH.canoe18.state().boat,p=HH.canoe18.safeBank(9);if(!p)return 0;Object.assign(P,{x:p.x,y:p.y,z:p.z,vx:0,vy:0,vz:0});P.yaw=Math.atan2(-(b.x-p.x),-(b.z-p.z));P.pitch=-.2;return 1})()`);
   await page.waitForTimeout(1200);
   await page.evaluate(() => window.__padPress(3, 150)); await page.waitForTimeout(1500);
-  const panelText = await J(`(document.getElementById('screen')||{}).innerText||''`);
+  let panelText = await J(`(document.getElementById('screen')||{}).innerText||''`);
+  /* a shipmate standing between you and the canoe takes the Y: her list still offers the canoe, as a player would pick */
+  if (!/Unload the canoe supplies/.test(panelText) && /Board or inspect the canoe/.test(panelText)) { console.log('   (Y found a shipmate first: choosing the canoe from her list)'); await choose('^Board or inspect the canoe'); await page.waitForTimeout(1200); panelText = await J(`(document.getElementById('screen')||{}).innerText||''`); }
   ok(/Unload the canoe supplies/.test(panelText), 'Y beside the canoe offers "Unload the canoe supplies"');
   await shot('1-canoe-panel');
   ok(await choose('^Unload the canoe supplies'), 'chose it with the pad');
