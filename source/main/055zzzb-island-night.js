@@ -44,7 +44,7 @@ HH.islandNight=(()=>{
     // Backtrack the same ravine, then follow the approach to the actual canoe.
     const homeward=walkableLeg(points.slice().reverse());
     const fork=Math.floor(homeward.length*.53);
-    const lookout=shore.route.findIndex(q=>dist(q,shore.land)>=12);
+    const lookout=HH.shore18.lookoutIndex();
     const ridge=shore.route.slice(Math.max(0,lookout)).reverse();
     let stuck=0,furthest=0,recoveryHeld=false,trail=null,stop='',chapter='',lamp=true;
     const save={crouch:CB.crouch,player:{...P},dna:FAM.dna,age:FAM.age,camera:S.camera63,nav:NAV69.target,cinema:S.cinema117};

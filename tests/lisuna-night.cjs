@@ -161,6 +161,9 @@ const server=http.createServer((req,res)=>{
     await travel('weaver');await step(/which way/);if(secret)await press(pad.DOWN);
     await step(secret?/Tie it/:/Give Asha/);
     await travel('ridge',true);
+    const lookout=await ev('HH.shore18.state().route[HH.shore18.lookoutIndex()]');
+    assert.ok(lookout&&lookout.y>await ev('SEA+1.5'));
+    assert.equal(await ev('waterAt(P.x,P.y,P.z)'),false);
     await shot('lookout');await step(/girl pass/);
     if(secret)await press(pad.DOWN);
     await step(secret?/Ask him/:/Take his/);await step(/Listen/);
@@ -180,6 +183,7 @@ const server=http.createServer((req,res)=>{
     console.log('First strand',site?.x,site?.z);assert.ok(site&&!site.placed&&!site.found);
     assert.equal(await ev('HH.islandNight.active'),false);
     assert.equal(await ev('HH.chapter19.stage()'),'lookout');
+    assert.deepEqual(await ev('HH.shore18.state().watch16'),lookout);
     assert.equal(await ev('HH.shore18.unload()'),false);
     // Position fixture for the second perspective. Use the controller to decide what to tell Gil.
     await ev('void Object.assign(P,HH.shore18.state().watch16,{vx:0,vy:0,vz:0})');

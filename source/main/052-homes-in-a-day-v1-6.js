@@ -511,10 +511,24 @@
  function night(){
   lisunaOpening(result=>{R.lisuna=result;if(!result)delete R.aulinai;dawn()},true);
  }
+ // The shoreline path can cross shallow water. Both perspectives need the same
+ // dry patch, including the last steps where Lisuna kneels opposite Ivo.
+ function lookoutIndex(){
+  const dry=p=>p&&p.y>SEA+1.5&&!waterAt(p.x,p.y,p.z);
+  let fallback=-1;
+  for(let i=0;i<R.route.length;i++){
+    const q=R.route[i];
+    if(Math.hypot(q.x-R.land.x,q.z-R.land.z)<12||!dry(q))continue;
+    if(fallback<0)fallback=i;
+    if(dry(R.route[i+1])&&dry(R.route[i+2])&&dry(R.route[i+3])&&
+       Math.abs(q.y-R.route[i+1].y)<.5&&Math.abs(q.y-R.route[i+2].y)<.5)return i;
+  }
+  return fallback;
+ }
  function dawn(){
   // Only a completed vigil owns this objective. Existing saves and the title skip keep the original arrival.
   if(R.lisuna?.post){
-    const q=R.route.find(p=>Math.hypot(p.x-R.land.x,p.z-R.land.z)>=12);
+    const q=R.route[lookoutIndex()];
     if(q){
       R.watch16={...q};
       P.yaw=Math.atan2(P.x-q.x,P.z-q.z);P.pitch=-.08;
@@ -674,7 +688,7 @@
   R.lisuna={pending:true,...state};
   return saveGame(false);
  }
- HH.shore18={nightSave,checkStrand:()=>HH.firstStrand.check(R),active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),errors};
+ HH.shore18={nightSave,lookoutIndex,checkStrand:()=>HH.firstStrand.check(R),active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),errors};
 
 })();
 /* ===================== [THE SHORE v1.8] END ===================== */

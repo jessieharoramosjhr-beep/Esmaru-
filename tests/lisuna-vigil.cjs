@@ -9,12 +9,17 @@ const part=(start,end)=>{
 for(const post of [undefined,'guard','alone']){
   let saves=0,scene,regard=0;
   const ctx={
-    P:{x:0,y:20,z:0},R:{land:{x:0,y:20,z:0},route:Array.from({length:18},(_,x)=>({x,y:20,z:0}))},
+    SEA:17,waterAt:()=>false,P:{x:0,y:20,z:0},R:{land:{x:0,y:20,z:0},route:Array.from({length:18},(_,x)=>({x,y:20,z:0}))},
     saveGame:()=>++saves,checkpoint63(){},campaignEvent70(){},startGeneration105:1,setTimeout(){},
     early:()=>true,paused:false,inMenu:false,CINE84:{},CINE69:{},ACT:{},realFight837:()=>false,
     playStoryScene69:q=>scene=q,closePanel(){},NAV69:{},campaignPerson70:()=>({}),addFriend:(_,d)=>regard+=d,toast(){}
   };
-  vm.runInNewContext(part('dawn','film')+part('watch16','unload')+code.slice(code.indexOf(' function nightSave('),code.indexOf(' HH.shore18={nightSave')),ctx);
+  vm.runInNewContext(part('lookoutIndex','film')+part('watch16','unload')+code.slice(code.indexOf(' function nightSave('),code.indexOf(' HH.shore18={nightSave')),ctx);
+  assert.equal(ctx.lookoutIndex(),12);
+  ctx.R.route[12].y=17.02;
+  ctx.waterAt=x=>x===13;
+  assert.equal(ctx.lookoutIndex(),14);
+  ctx.R.route[12].y=20;ctx.waterAt=()=>false;
   if(post){
     ctx.R.lisuna={pending:true};
     ctx.nightSave({leg:'ridge',story:{cord:'wrist',trust:false}});
