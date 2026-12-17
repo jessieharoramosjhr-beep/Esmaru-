@@ -5,7 +5,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..', 'game');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg', '.css': 'text/css' };
+const TYPES = { '.mp4': 'video/mp4', '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg', '.css': 'text/css' };
 const MODE0 = process.argv[2] || 'The Heir’s Time';
 /* First Light and the Dark Path are one Story on the title now (055zz): "First Light" picks The Story; "The Dark Path" starts that route directly */
 const DARK = /^(The )?Dark Path$/i.test(MODE0), MODE = /^First Light$/i.test(MODE0) || DARK ? 'The Story' : MODE0;
@@ -46,6 +46,13 @@ module.exports = (async () => {
   if (DARK) await page.evaluate(() => window.__fix111.ev("startCampaign70('darkPath')"));
   else if (process.env.PAD !== '0') await require('./xbox-pad.cjs').choose(page, escape(MODE), '#screen');
   else if (!DARK) await page.evaluate(`setTimeout(() => (${pick})(${JSON.stringify(MODE)}).click(), 50)`);
+  if (!DARK && MODE === 'The Story') {
+    await page.waitForFunction(() => document.querySelector('#secondKnock video')?.currentTime > 0.1, null, { timeout: 45000 });
+    const pad = require('./xbox-pad.cjs');
+    if (process.env.PAD !== '0') await pad.press(page, pad.B);
+    else await page.keyboard.press('Escape');
+    await page.waitForSelector('#screen [data-own16]', { state: "attached", timeout: 45000 });
+  }
   /* The Story asks first whether you own slaves (055zzr): answer with the pad; SISTERS=held answers yes */
   if (!DARK) for (let i = 0; i < 20; i++) { await page.waitForTimeout(400); if (!(await page.evaluate(() => !!document.querySelector('#screen [data-own16]')).catch(() => false))) { if (i > 6) break; continue; }
     const re = process.env.SISTERS === 'held' ? '^Yes' : '^No';
