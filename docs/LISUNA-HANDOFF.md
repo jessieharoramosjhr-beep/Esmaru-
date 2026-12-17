@@ -2,6 +2,8 @@
 
 Continue on `gameplay/first-light-landing`. Read AGENTS.md, CLAUDE.md, LISUNA.md and LISUNA-FIRST-NIGHT.md. Push each working checkpoint to this branch. Leave unrelated QA captures alone. No Blender Bridge.
 
+The checkpoint rule is in both root instruction files. It applies to all agents on branches containing that change.
+
 ## Current state
 
 - Through d6a568f, the captured gait and shoulder carry changes passed movement and virtual Xbox checks. The carry screenshot uses a level test fixture. The Lisuna shots are from the generated campaign island.
