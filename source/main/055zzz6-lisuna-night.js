@@ -184,12 +184,95 @@ HH.firstNight=(()=>{
         ['Keep the trail secret. Go home alone.',()=>end('silent')]
       ]);
     }
+    // Save at the start of each walk. The night controller still owns the island and the gamepad.
     function end(warning){
       story.warning=warning;
-      const line=warning==='silent'?(story.told?'I tell Mother I lost the trail. I say nothing about the ship.':'“It was only a branch, Mother.”\n\nI wash the black sand off my feet before she can see it.'):warning==='boat'?'I draw the second landing in the ash. Mother sends runners to the spring.':'I tell them about the ship. Nobody waits for me to finish before they start shuttering the lamps.';
-      const memory=story.lost?'I still have no idea where she went.':story.offered?'I put the bigger half on the table. Mother sees the marks where Aulinai broke it.':story.knocked?'I tap twice on the table. Mother knows who I mean.':'I nearly say her name.';
-      scene('Before dawn','Lisuna',line+'\n\n'+memory+' '+(story.told?'Mother has kept one lamp for me.':'Mother is still holding the bowl.'),'grief',[
-        ['Continue to the crossing.',()=>{exit();next(story)}]
+      depart('lamp');
+    }
+    function depart(leg,resume=false){
+      if(!resume)island.checkpoint({leg,story:{...story}});
+      island.setLamp(story.lamp!=='dark');
+      chase=true;stick=-1;
+      const goals={
+        lamp:['Reach the homecoming light','Follow the path back through the ravine.'],
+        home:['Go home to Ralena',story.warning==='silent'?'Get inside without waking the others.':'Take the warning to the Reed House.'],
+        weaver:['Find Asha on the spring path',story.trust?'Ask her about the ochre cord.':'Get past the houses before Mother wakes.'],
+        ridge:['Reach Ivo below the skyline','Crouch before the bend. Ease the stick near the watch.']
+      };
+      island.travel(leg,...goals[leg],exposed=>{
+        chase=false;stick=0;
+        el('footer').textContent='↑ ↓ Choose    A / Enter Act';
+        if(leg==='lamp')return lamp();
+        if(leg==='home')return hearth();
+        if(leg==='weaver')return weaver();
+        if(exposed)return skyline();
+        lookout();
+      });
+    }
+    function lamp(){
+      scene('Kaisola','Lisuna','I used to climb up here on his shoulders to light this. The night Father went missing, Mother held me up instead.\n\nFrom the sea you can follow our lamps all the way home.', 'fear',[
+        ['Shield the flame for Aulinai.',()=>{story.lamp='shielded';depart('home')}],
+        ['Pinch out the wick. Hide the path.',()=>{story.lamp='dark';depart('home')}]
+      ]);
+    }
+    function hearth(){
+      const line=story.warning==='silent'?(story.told?'I tell Mother I lost the trail. I say nothing about the ship.':'“It was only a branch, Mother.”\n\nI wash the black sand off my feet before she can see it.'):story.warning==='boat'?'I draw the second landing in the ash. Mother sends runners to the spring.':'I tell them about the ship. The first shutters close before I finish.';
+      const memory=story.lost?'I keep looking at the door.':story.offered?'Mother turns the piece of bread over. She knows those little half-moons in the crust.':story.knocked?'I tap twice on the table. Mother puts down the bowl.':'I nearly say her name.';
+      scene('Before dawn','Lisuna',line+'\n\n'+memory,'grief',[
+        ['Sit beside Mother.',()=>{
+          scene('The missing','Ralena',story.lamp==='dark'?'“I saw the light go out. For a moment I thought I’d have to add your name.”':'“I saw you turn the lamp inland. Your father used to do that. Who are you keeping it for?”','grief',[
+            ['Tell her about Aulinai.',()=>confide(true)],
+            ['“I still think he might come home.”',()=>confide(false)]
+          ]);
+        }]
+      ]);
+    }
+    function confide(trust){
+      story.trust=trust;
+      const reply=trust?(story.lost?'“Then tell me what you saw. Where did you lose her?”':'“Did she know you?”'):'“Some mornings I can still hear him clearing his throat outside.”';
+      const answer=trust?(story.lost?'“At the bend. I should have run faster.”':story.offered?'“She gave me the bigger piece.”':story.knocked?'“She answered me.”':'“I don’t know. I think I frightened her.”'):'I wait for her to tell me he’s alive. She picks a grain of sand out of my hair.';
+      scene('The missing','Ralena',reply+'\n\n'+answer,'grief',[
+        [trust?'Ask Mother to keep watch. Find Asha.':'Wait until she sleeps. Find Asha.',()=>depart('weaver')]
+      ]);
+    }
+    function weaver(){
+      const sight=story.lamp==='dark'?'“I lost the turn in the dark. I had to feel my way along the wall.”':'“Your lamp brought me home. Look what caught on the thorn below it.”';
+      scene('A broken thread','Asha',sight+'\n\nA short length of ochre cord. Three knots and a fourth pulled tight against them. I tied that one with my teeth.','grief',[
+        ['Ask which way the tracks went.',()=>{
+          const words=story.trust?'“Your mother sent me to find you. Ivo’s on the cliff path. Someone went by him barefoot.”':'“You know whose it is. You’re doing that thing where you look at my hands instead of my face.”';
+          scene('A broken thread','Asha',words+'\n\n“Go low when you see Ivo. A man on the water can count every head on that ridge.”','guard',[
+            ['Give Asha the cord for Mother.',()=>{story.cord='home';depart('ridge')}],
+            ['Tie it around your wrist.',()=>{story.cord='wrist';depart('ridge')}]
+          ]);
+        }]
+      ]);
+    }
+    function skyline(){
+      story.ridgeFails=(story.ridgeFails||0)+1;
+      scene('Mission failed','The cliff watch','A voice carries up from the boat. Ivo drops flat. A second voice answers from directly below us. They’ve found the watch.','fear',[
+        ['Retry from Asha’s path.',()=>depart('ridge')],
+        ...(story.ridgeFails>=3?[['Let Ivo lead you under cover.',lookout]]:[])
+      ]);
+    }
+    function lookout(){
+      scene('The cliff watch','Ivo',story.warning==='boat'?'“Right where you said. I moved the water carriers before they came.”':story.warning==='ship'?'“We saw the sail. We didn’t see the little boat until it was under us.”':'“You were on the strand. How long have you known there were men out there?”','guard',[
+        ['“Did a girl pass you?”',()=>{
+          scene('The cliff watch','Ivo','“I heard someone on the path. I called out twice. Whoever it was stopped walking.”\n\nHis hand starts up again. I catch it.','fear',[
+            ['Take his place. Send him to the houses.',()=>vigil('alone')],
+            ['Ask him to stay and guard the spring.',()=>vigil('guard')]
+          ]);
+        }]
+      ]);
+    }
+    function vigil(post){
+      story.post=post;
+      scene('The first oar','Lisuna',story.cord==='wrist'?'The fourth knot presses into my palm. I listen for the second knock.':'I picture Mother smoothing the cord across her knee. She’ll know whose knot it is.' ,'grief',[
+        ['Listen.',()=>{
+          knock();
+          scene('The first oar','Lisuna','Ne silotha.  I hear it.\n\nWood against wood. I nearly call out. Then the blade of an oar comes out of the water.\n\n“Don Álvaro?”','fear',[
+            ['Stay and watch the landing.',()=>{exit();next(story)}]
+          ]);
+        }]
       ]);
     }
     function input(k){
@@ -220,7 +303,11 @@ HH.firstNight=(()=>{
       else if(dir&&dir!==stick)input(dir);
       stick=dir;
     }
-    supper();return {frame,input,exit,low,moving:()=>!!chase||watch,key(e){if(e.code==='KeyC'&&!e.repeat)low();else if(watch&&e.key==='Enter'&&!e.repeat)input(0);else island.key(e)}};
+    const saved=HH.shore18.state().lisuna;
+    if(saved?.pending&&saved.leg&&saved.story){
+      Object.assign(story,saved.story);depart(saved.leg,true);
+    }else supper();
+    return {frame,input,exit,low,moving:()=>!!chase||watch,key(e){if(e.code==='KeyC'&&!e.repeat)low();else if(watch&&e.key==='Enter'&&!e.repeat)input(0);else island.key(e)}};
   }
   return {play,stage,take};
 })();

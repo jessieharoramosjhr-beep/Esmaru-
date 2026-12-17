@@ -125,14 +125,44 @@ const server=http.createServer((req,res)=>{
         await page.waitForFunction(()=>!document.querySelector('#lisunaNight nav').hidden);
       }
       await page.waitForFunction(()=>document.querySelector('#lisunaNight p')?.textContent.includes('hauling'));
-      await shot('watch');await step(/Slip away/);await step(/Warn/);await shot('warning');
+      await shot('watch');await step(/Slip away/);await step(/Warn/);
     }
-    await step(/Continue/);
+    const travel=async (id,quiet=false)=>{
+      assert.equal(await ev('HH.shore18.state().lisuna.leg'),id);
+      assert.equal(await ev('playerDNA().castId'),'orig.lisuna');
+      if(quiet&&!await ev('CB.crouch'))await press(pad.B);
+      if(!quiet&&await ev('CB.crouch'))await press(pad.B);
+      await page.evaluate(()=>__padAxis(1,-1));
+      for(let i=0;i<180;i++){
+        if(await page.isVisible('#lisunaNight'))break;
+        const state=await ev('[P.x,P.y,P.z,NAV69.target?.title,document.querySelector("#obj837 p")?.textContent,P.hitX,P.hitZ,CB.crouch]');
+        if(i%10===0)console.log(id,JSON.stringify(state));
+        if(quiet&&/Ivo signals|below the skyline/.test(state[4]))await page.evaluate(()=>__padAxis(1,-.72));
+        await page.waitForTimeout(245);
+      }
+      await page.evaluate(()=>__padAxis(1,0));
+      assert.ok(await page.isVisible('#lisunaNight'),id+' timed out');
+    };
+    await travel('lamp');await shot('lamp');
+    if(secret)await press(pad.DOWN);
+    await step(secret?/Pinch/:/Shield/);await travel('home');await shot('warning');
+    await step(/Sit beside/);if(secret)await press(pad.DOWN);
+    await step(secret?/still think/:/Tell her/);await step(/Find Asha/);
+    await travel('weaver');await step(/which way/);if(secret)await press(pad.DOWN);
+    await step(secret?/Tie it/:/Give Asha/);
+    await travel('ridge',true);
+    await shot('lookout');await step(/girl pass/);
+    if(secret)await press(pad.DOWN);
+    await step(secret?/Ask him/:/Take his/);await step(/Listen/);await step(/Stay and watch/);
+
     await page.waitForFunction(()=>document.querySelector('#secondKnock video')?.src.includes('alvaro'));
+    assert.equal(await page.locator('#secondKnock video').evaluate(v=>v.playbackRate),.8);
     await press(pad.B);
     await page.waitForFunction(()=>window.__fix111?.ev('HH.shore18.early()'),null,{timeout:120000});
     const result=await ev('HH.shore18.state().lisuna');console.log(result);
-    assert.deepEqual(result,secret?{...(lost?{lost:true}:{}),told:false,bread:false,knocked:false,noise:1,warning:'silent'}:{told:true,bread:true,offered:true,knocked:true,noise:0,warning:'boat'});
+    const {lamp,trust,cord,post,...first}=result;
+    assert.deepEqual([lamp,trust,cord,post],secret?['dark',false,'wrist','guard']:['shielded',true,'home','alone']);
+    assert.deepEqual(first,secret?{...(lost?{lost:true}:{}),told:false,bread:false,knocked:false,noise:1,warning:'silent'}:{told:true,bread:true,offered:true,knocked:true,noise:0,warning:'boat'});
     const site=await ev('HH.shore18.state().aulinai');
     console.log('First strand',site?.x,site?.z);assert.ok(site&&!site.placed&&!site.found);
     assert.equal(await ev('HH.islandNight.active'),false);

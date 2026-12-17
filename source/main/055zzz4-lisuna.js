@@ -66,6 +66,8 @@ function lisunaOpening(begin, island=false) {
     const watchdog=()=>{clearTimeout(timeout);if(live())timeout=setTimeout(next,30000)};
     film.ontimeupdate=watchdog;film.onerror=film.onended=next;
     watchdog();film.src='./'+name+'-opening.mp4';
+    film.preservesPitch=true;
+    film.defaultPlaybackRate=film.playbackRate=name==='alvaro'?.8:1;
     film.play().catch(()=>{
       if(!live())return;
       film.muted=true;film.play().catch(()=>{if(live())next()});
