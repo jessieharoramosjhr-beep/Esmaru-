@@ -32,7 +32,7 @@ HH.islandNight=(()=>{
     const fork=Math.floor(homeward.length*.53);
     const lookout=shore.route.findIndex(q=>dist(q,shore.land)>=12);
     const ridge=shore.route.slice(Math.max(0,lookout)).reverse();
-    let trail=null,stop='',chapter='',lamp=true;
+    let stuck=0,anchor=null,trail=null,stop='',chapter='',lamp=true;
     const save={crouch:CB.crouch,player:{...P},dna:FAM.dna,age:FAM.age,camera:S.camera63,nav:NAV69.target,cinema:S.cinema117};
     const dna=site.dna||randomDNA('f',{skin:.12});
     Object.assign(dna,{fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
@@ -54,6 +54,7 @@ HH.islandNight=(()=>{
     root.style.background='transparent';
     const wrap=root.querySelector('#lisunaNight');
     function place(q){
+      anchor=null;stuck=0;
       Object.assign(P,{x:q.x,y:q.y,z:q.z,flying:false,vx:0,vy:0,vz:0,onGround:true,inWater:false,headWater:false,pitch:-.19});
     }
     function camera(x,y,z,q){
@@ -79,7 +80,7 @@ HH.islandNight=(()=>{
         if(who)c117Cast(who,x,y,z,a+Math.PI,stop==='ridge'?'kneel':'watch',{talk:speaker!=='Lisuna'&&beat<speech,look:.14});
         if(stop==='lamp'&&lamp)light(q);
         c117Cast('Lisuna',P.x,P.y,P.z,a,stop==='lamp'?'kneel':stop==='ridge'?'kneel':'watch',{talk:speaker==='Lisuna'&&beat<speech,look:-.1});
-        const side=1.9-(S.reduce?0:.22*Math.min(1,beat/5)),h=stop==='weaver'?1.15:.82;
+        const side=1.9-(S.reduce?0:.22*Math.min(1,beat/5)),h=stop==='weaver'?1.05:.64;
         const mx=(x+P.x)*.5,mz=(z+P.z)*.5;
         camera(mx+dz*side,Math.max(y,P.y)+h+.45,mz-dx*side,{x:mx,y:(y+P.y)*.5+h,z:mz});
       }else if(mode==='home'){
@@ -133,7 +134,8 @@ HH.islandNight=(()=>{
       return {tod:chapter?(stop==='ridge'?.242:stop==='weaver'?.21:.68):mode==='home'?.57:.545,grade:'none'};
     }
     function light(q){
-      const h=c117Gy(q.x,q.z);
+      const floor=c117Gy(q.x,q.z),h=floor+.61;
+      c117Put('stool',c117TRS(q.x,floor,q.z,0,0,0,1.3));
       c117Put('lantern',c117TRS(q.x,h,q.z,0,0,0,.72));
       c117Put('glow',c117TRS(q.x,h+.16,q.z,0,0,0,.65),{add:true,tint:K117.glass,a:.55});
       c117Light(q.x,h+.33,q.z,5,[1,.46,.16],1,true);
@@ -163,7 +165,7 @@ HH.islandNight=(()=>{
       objectiveTick837();const el=document.getElementById('obj837');
       el.classList.remove('hidden');el.querySelector('small').textContent=chapter||'THE SECOND KNOCK';
       el.querySelector('b').textContent=trail?trail.goal:lost?'Find the coast':'Follow Aulinai';
-      el.querySelector('p').textContent=trail?trail.hint:lost?'She slipped away. Listen for the surf.':'Run after her. Keep her in sight.';
+      el.querySelector('p').textContent=stuck>2.5?'Path blocked · Y / E to step around':trail?trail.hint:lost?'She slipped away. Listen for the surf.':'Run after her. Keep her in sight.';
     }
     function clearGuide(){
       NAV69.target=act.marker=null;guideTick837();document.getElementById('obj837')?.classList.add('hidden');
@@ -223,16 +225,33 @@ HH.islandNight=(()=>{
       inp.mx=drag?clamp(drag.dx/100,-1,1):dz(ax[0]||0)+(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0);
       inp.mz=forward?1:-dz(ax[1]||0)-(held.has('KeyS')?1:0);
       if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>.72;P.yaw-=right*dt*2.5;P.pitch=clamp(P.pitch-dz(ax[3]||0)*dt,-.7,.4);
+      // A route cell can touch a trunk or a house corner. Test displacement, not the
+      // hit flags (they reset between substeps). Release assist as soon as the stick turns.
+      const guided=inp.mz>.3&&!right&&Math.abs(inp.mx)<.25&&!(lost&&seen.reached&&!trail);
+      if(!guided||!anchor||dist(anchor,P)>.68){
+        stuck=0;anchor={x:P.x,z:P.z};
+      }else stuck+=dt;
       const ahead=Math.min(end,progress+3);
       for(let i=Math.max(0,progress-2);i<=ahead;i++)if(dist(P,route[i])<dist(P,route[progress]))progress=i;
       // Aim at the near cell on bends so the assist cannot cut across a trunk.
       const near=route[Math.min(end,progress+1)],far=route[Math.min(end,progress+2)];
       const next=P.hitX||P.hitZ||coll((P.x+far.x)/2,P.y+.1,(P.z+far.z)/2,P.hw,P.h)?near:far;
-      if((trail||!(lost&&seen.reached))&&inp.mz>.3&&!right&&Math.abs(inp.mx)<.25){
+      if(guided){
         const turn=yaw(P,next)-P.yaw;P.yaw+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*10);
       }
-      inp.jump=!!b[0]||held.has('Space')||(inp.mz>.3&&P.onGround&&next.y>P.y+.55&&next.y<P.y+1.6);
+      if(stuck>.45)inp.mx=Math.sin((stuck-.45)*5)*.8;
+      inp.jump=!!b[0]||(stuck>.65&&P.onGround)||held.has('Space')||(inp.mz>.3&&P.onGround&&next.y>P.y+.55&&next.y<P.y+1.6);
       for(let left=dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
+      // If forward movement cannot clear a procedural obstruction, offer a local step
+      // past it. Never advance the objective, skip a cutscene, or snap the player unasked.
+      if(stuck>2.5&&(b[3]||held.has('KeyE'))){
+        for(let j=progress+1;j<=Math.min(progress+4,end);j++){
+          const q=route[j];
+          if(dist(P,q)<5&&!coll(q.x,q.y+.05,q.z,P.hw,P.h)){
+            place(q);progress=j;stuck=0;break;
+          }
+        }
+      }
       if(trail){
         const d=dist(P,route[end]),danger=stop==='ridge'&&d<14;
         if(danger){

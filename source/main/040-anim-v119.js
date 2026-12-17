@@ -724,6 +724,7 @@ function pk119DodgeEdge() {
     if (!floor) { P.vx = 0; P.vz = 0; d.t = Math.max(d.t, .22); PK119.stat.edge = (PK119.stat.edge || 0) + 1; try { if (typeof tk119Spar === 'function') tk119Spar('edge'); } catch (_) {} return; } }
 }
 function pk119Bump() {
+  if (HH.islandNight?.active) return; // The frozen daytime cast is replaced by staged actors.
   if (!running || P.flying || P.riding || PK119.a) return; try { if (CB.ex || CB.grap || CB.choke || CB.td || BODY63.phase || (typeof BR119 !== 'undefined' && BR119.tk) || (typeof lisScene78 === 'function' && lisScene78())) return; } catch (_) {}
   const hw = P.hw || .27;
   for (const e of ents) { if (!e || e === P || e.dead || e.hidden || e.carried63 || e.mount || e.onHorse72 || !e.v || e._dyT !== undefined) continue;

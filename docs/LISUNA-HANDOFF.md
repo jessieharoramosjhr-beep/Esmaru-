@@ -28,3 +28,6 @@ The arrival input now waits for a neutral stick before menu navigation. Syntax p
 Lisuna's father was killed before she was born. Read LISUNA.md before writing scenes. The erroneous shared childhood memory is replaced with her question to Mother. The film already gives her uncertainty correctly. The vigil test checks this and both lookout answers.
 
 The author chose several days with exploration between missions, the search leading to a household secretly feeding a turned loved one, and a choice to conceal it despite risk to another person. Split Mateo's history into triggered memories after this act. The alternate test reached the lamp but stalled near the home waypoint on one generated island. Fix steering, verify both branches, then update the handoff.
+
+## Route recovery
+[G] On the silent route Lisuna stalled near the home waypoint with neither hit flag set. The paused daytime actors no longer push her. Forward assist now tries a sidestep and jump after sustained obstruction. Y / E offers a short collision-checked step around a blocked cell after 2.5 seconds. The lamp sits on a stool to keep it in frame. Retest with SECRET=1 RETURN_SHOTS=1, then add the household and fragment tests.

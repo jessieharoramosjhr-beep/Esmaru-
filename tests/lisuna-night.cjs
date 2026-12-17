@@ -137,6 +137,7 @@ const server=http.createServer((req,res)=>{
         if(await page.isVisible('#lisunaNight'))break;
         const state=await ev('[P.x,P.y,P.z,NAV69.target?.title,document.querySelector("#obj837 p")?.textContent,P.hitX,P.hitZ,CB.crouch]');
         if(i%10===0)console.log(id,JSON.stringify(state));
+        if(/Path blocked/.test(state[4]))await press(pad.Y);
         if(quiet&&/Ivo signals|below the skyline/.test(state[4]))await page.evaluate(()=>__padAxis(1,-.72));
         await page.waitForTimeout(245);
       }
@@ -172,7 +173,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(await ev('HH.chapter19.stage()'),'lookout');
     assert.equal(await ev('HH.shore18.unload()'),false);
     // Position fixture for the second perspective. Use the controller to decide what to tell Gil.
-    await ev('Object.assign(P,HH.shore18.state().watch16,{vx:0,vy:0,vz:0})');
+    await ev('void Object.assign(P,HH.shore18.state().watch16,{vx:0,vy:0,vz:0})');
     await page.waitForSelector('#scene69 [data-choice69=hide]',{timeout:45000});
     await press(pad.B);assert.ok(await page.isVisible('#scene69'));
     assert.ok(await pad.choose(page,secret?'Nobody goes':'Brush away','#scene69'));
