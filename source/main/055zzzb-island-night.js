@@ -26,7 +26,13 @@ HH.islandNight=(()=>{
       for(let i=Math.max(0,j-34);i<j;i++)score+=points[i].y>SEA+1.5?1:-3;
       if(score>best){cut=j;best=score}
     }
-    const route=points.slice(Math.max(0,cut-34),cut),end=route.length-1;
+    let route=points.slice(Math.max(0,cut-34),cut),end=route.length-1;
+    // Backtrack the same ravine, then follow the approach to the actual canoe.
+    const homeward=points.slice().reverse();
+    const fork=Math.floor(homeward.length*.53);
+    const lookout=shore.route.findIndex(q=>dist(q,shore.land)>=12);
+    const ridge=shore.route.slice(Math.max(0,lookout)).reverse();
+    let trail=null,stop='',chapter='',lamp=true;
     const save={crouch:CB.crouch,player:{...P},dna:FAM.dna,age:FAM.age,camera:S.camera63,nav:NAV69.target,cinema:S.cinema117};
     const dna=site.dna||randomDNA('f',{skin:.12});
     Object.assign(dna,{fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
@@ -55,11 +61,21 @@ HH.islandNight=(()=>{
     function stage(){
       for(const e of crew)C117.hid.push(e);
       if(girl)C117.hid.push(girl);
-      if(mode==='home'){
+      if(mode==='halt'){
+        const q=route[end],x=q.x,z=q.z,y=c117Gy(x,z),a=yaw(P,q);
+        const dx=Math.sin(a),dz=Math.cos(a);
+        const who=stop==='weaver'?'Asha Wren':stop==='ridge'?'Ivo Reed':null;
+        if(who)c117Cast(who,x,y,z,a+Math.PI,stop==='ridge'?'kneel':'watch',{talk:speaker!=='Lisuna'&&beat<speech,look:.14});
+        if(stop==='lamp'&&lamp)light(q);
+        c117Cast('Lisuna',P.x,P.y,P.z,a,stop==='lamp'?'kneel':stop==='ridge'?'kneel':'watch',{talk:speaker==='Lisuna'&&beat<speech,look:-.1});
+        const side=1.9-(S.reduce?0:.22*Math.min(1,beat/5)),h=stop==='weaver'?1.15:.82;
+        const mx=(x+P.x)*.5,mz=(z+P.z)*.5;
+        camera(mx+dz*side,Math.max(y,P.y)+h+.45,mz-dx*side,{x:mx,y:(y+P.y)*.5+h,z:mz});
+      }else if(mode==='home'){
         const x=start.x,z=start.z,y=c117Gy(x,z);
         c117Cast('Lisuna',x-.58,y,z,-Math.PI/2,'kneel',{talk:speaker==='Lisuna'&&beat<speech,look:.12});
         c117Cast('Mira Vale',x+.58,y,z,Math.PI/2,title==='Two knocks'?'watch':mood==='grief'?'grieve':'kneel',{talk:speaker==='Mother'&&beat<speech});
-        c117Light(x,y+.5,z+.5,5,[1,.51,.21],1,true);
+        c117Light(x,y+.5,z+.5,lamp?5:2,[1,.51,.21],lamp?1:.45,true);
         camera(x+.18,y+1.32,z+2.6,{x,y:y+.96,z});
       }else if(mode==='chase'||mode==='friend'){
         if(mode==='chase'){
@@ -73,7 +89,14 @@ HH.islandNight=(()=>{
           const speed=Math.hypot(P.vx,P.vz);
           c117Cast('Lisuna',P.x,P.y,P.z,P.yaw,null,{chase16:true,spd:speed,anim:P.bob*1.8,mvf:Math.min(1,speed/2.4)});
         }
-        if(!lost)C117.cast.push({who:'Aulinai',dna,age:19,x:runner.x,y:c117Gy(runner.x,runner.z),z:runner.z,
+        if(trail){
+          const q=route[end];
+          if(stop==='lamp'&&lamp&&dist(P,q)<30)light(q);
+          if(stop==='ridge'||stop==='weaver'){
+            const who=stop==='ridge'?'Ivo Reed':'Asha Wren';
+            if(dist(P,q)<28)c117Cast(who,q.x,c117Gy(q.x,q.z),q.z,yaw(q,P),stop==='ridge'?'kneel':'watch');
+          }
+        }else if(!lost)C117.cast.push({who:'Aulinai',dna,age:19,x:runner.x,y:c117Gy(runner.x,runner.z),z:runner.z,
           yaw:runner.yaw,anim:runner.anim,mvf:runner.mvf,pose:mode==='friend'?'grieve':null,pale:{uid:dna.uid,k:['tilt']}});
         if(mode==='friend'){
           c117Cast('Lisuna',P.x,P.y,P.z,yaw(P,runner),title==='The smaller piece'?'reach':'watch',{k:Math.min(1,beat),talk:speaker==='Lisuna'&&beat<speech});
@@ -96,7 +119,13 @@ HH.islandNight=(()=>{
         const offset=lawLOS(x,y+1.35,z,x-dx*1.5-dz*.65,y+1.7,z-dz*1.5+dx*.65)?1.5:.3;
         act.camera={x:x-dx*offset-dz*.65,y:y+(CB.crouch?1.55:1.95),z:z-dz*offset+dx*.65,yaw:angle+look,pitch:-.12+tilt};
       }
-      return {tod:mode==='home'?.57:.545,grade:'none'};
+      return {tod:chapter?(stop==='ridge'?.242:stop==='weaver'?.21:.68):mode==='home'?.57:.545,grade:'none'};
+    }
+    function light(q){
+      const h=c117Gy(q.x,q.z);
+      c117Put('lantern',c117TRS(q.x,h,q.z,0,0,0,.72));
+      c117Put('glow',c117TRS(q.x,h+.16,q.z,0,0,0,.65),{add:true,tint:K117.glass,a:.55});
+      c117Light(q.x,h+.33,q.z,5,[1,.46,.16],1,true);
     }
     function draw(){
       HU.builds=0;buildBudget();render();
@@ -118,12 +147,12 @@ HH.islandNight=(()=>{
     }
     function guide(q){
       marker.x=q.x;marker.y=q.y;marker.z=q.z;
-      marker.title=lost?'Last sight of Aulinai':'Follow Aulinai';
+      marker.title=trail?trail.goal:lost?'Last sight of Aulinai':'Follow Aulinai';
       NAV69.target=act.marker=marker;
       objectiveTick837();const el=document.getElementById('obj837');
-      el.classList.remove('hidden');el.querySelector('small').textContent='THE SECOND KNOCK';
-      el.querySelector('b').textContent=lost?'Find the coast':'Follow Aulinai';
-      el.querySelector('p').textContent=lost?'She slipped away. Listen for the surf.':'Run after her. Keep her in sight.';
+      el.classList.remove('hidden');el.querySelector('small').textContent=chapter||'THE SECOND KNOCK';
+      el.querySelector('b').textContent=trail?trail.goal:lost?'Find the coast':'Follow Aulinai';
+      el.querySelector('p').textContent=trail?trail.hint:lost?'She slipped away. Listen for the surf.':'Run after her. Keep her in sight.';
     }
     function clearGuide(){
       NAV69.target=act.marker=null;guideTick837();document.getElementById('obj837')?.classList.add('hidden');
@@ -145,6 +174,34 @@ HH.islandNight=(()=>{
       S.camera63='first';act.camera=null;place(route[0]);P.yaw=yaw(P,runner);
       runner.yaw=yaw(runner,P);last=performance.now();
     }
+    let outbound;
+    function road(){
+      if(outbound)return outbound;
+      const dest=ridge[0],x=dest.x|0,y=dest.y|0,z=dest.z|0;
+      const ids=findPath(start.x|0,start.y|0,start.z|0,nearGoal(x,z,y,2),x,y,z,30000);
+      const link=ids?.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}))||[];
+      return outbound=link.concat(ridge);
+    }
+    function travel(id,goal,hint,done){
+      const toward=id==='weaver'||id==='ridge';
+      const path=toward?road():homeward;
+      const split=toward?Math.floor(path.length*.52):fork;
+      route=id==='lamp'||id==='weaver'?path.slice(0,split+1):path.slice(split);
+      if(route.length<3)route=path;
+      end=route.length-1;progress=0;stop=id;
+      chapter=toward?'THE CLIFF WATCH':'A LIGHT TO COME HOME TO';
+      trail={goal,hint,done,exposure:0};
+      document.body.classList.add('pursuit16');mode='chase';sound();controls(true);
+      FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18;
+      place(route[0]);P.yaw=yaw(P,route[Math.min(2,end)]);last=performance.now();
+      guide(route[Math.min(5,end)]);
+    }
+    function checkpoint(state){
+      // Persist the founder's spawn and inventory, never the temporary actor.
+      const pos={...P},low=CB.crouch;
+      try{Object.assign(P,save.player);CB.crouch=save.crouch;HH.shore18.nightSave(state)}
+      finally{Object.assign(P,pos);CB.crouch=low}
+    }
     function restore(){
       document.body.classList.remove("pursuit16");controls(false);clearGuide();FAM.dna=save.dna;FAM.age=save.age;S.camera63='first';
       inp.mx=inp.mz=0;inp.jump=false;P.sprint=false;
@@ -160,11 +217,24 @@ HH.islandNight=(()=>{
       // Aim at the near cell on bends so the assist cannot cut across a trunk.
       const near=route[Math.min(end,progress+1)],far=route[Math.min(end,progress+2)];
       const next=P.hitX||P.hitZ||coll((P.x+far.x)/2,P.y+.1,(P.z+far.z)/2,P.hw,P.h)?near:far;
-      if(!(lost&&seen.reached)&&inp.mz>.3&&!right&&Math.abs(inp.mx)<.25){
+      if((trail||!(lost&&seen.reached))&&inp.mz>.3&&!right&&Math.abs(inp.mx)<.25){
         const turn=yaw(P,next)-P.yaw;P.yaw+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*10);
       }
       inp.jump=!!b[0]||held.has('Space')||(inp.mz>.3&&P.onGround&&next.y>P.y+.55&&next.y<P.y+1.6);
       for(let left=dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
+      if(trail){
+        const d=dist(P,route[end]),danger=stop==='ridge'&&d<14;
+        if(danger){
+          const loud=!CB.crouch||Math.hypot(P.vx,P.vz)>2.7;
+          trail.exposure=clamp(trail.exposure+dt*(loud?1:-.55),0,1.45);
+          trail.hint=loud?'Ivo signals down · B / C crouch · ease the stick':'Stay below the skyline · approach Ivo quietly';
+        }
+        guide(route[Math.min(progress+5,end)]);draw();guideTick837();
+        if(trail.exposure>=1.45||(d<1.95&&Math.abs(P.y-route[end].y)<2.2)){
+          const leg=trail;trail=null;restore();mode='halt';leg.done(leg.exposure>=1.45);
+        }
+        return;
+      }
       const visible=dist(P,runner)<15&&lawLOS(P.x,P.y+1.45,P.z,runner.x,runner.y+1.18,runner.z);
       if(!lost&&visible){Object.assign(seen,runner);blind=0}else blind+=dt;
       if(!lost&&(blind>3||dist(P,runner)>17))lost=true;
@@ -197,7 +267,7 @@ HH.islandNight=(()=>{
       look=clamp(look-dt*(dz(g?.axes[2]||0)+(drag?drag.dx/100:0)+(held.has('ArrowRight')?1:0)-(held.has('ArrowLeft')?1:0)),-.65,.65);
       tilt=clamp(tilt-dt*(dz(g?.axes[3]||0)+(drag?drag.dy/100:0)),-.28,.52);
     }
-    return {scene,chase,follow,close,watch,key:keysDown,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};
+    return {scene,chase,follow,close,watch,travel,checkpoint,setLamp(on){lamp=on},key:keysDown,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};
   }
   return {begin,get active(){return !!live},get marker(){return live?.marker}};
 })();

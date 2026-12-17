@@ -629,7 +629,12 @@
  HH.on('extSave:filter',d=>{d.shore18=JSON.parse(JSON.stringify({...R,nightsFrom:Number.isFinite(R.nightsFrom)?R.nightsFrom:null}));return d;},{id:'codex18/shore-save',owner:'codex',order:180000});
  HH.on('extLoad:after',d=>{R={...fresh(),...d?.shore18};if(R.on&&!R.met)R.nightsFrom=Infinity;scan=0;},{id:'codex18/shore-load',owner:'codex',order:180000});
  const oldReset=extReset;extReset=function(){const r=oldReset.apply(this,arguments);R=fresh();scan=0;return r;};
- HH.shore18={checkStrand:()=>HH.firstStrand.check(R),active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),errors};
+ function nightSave(state){
+  if(!R.lisuna?.pending)return false;
+  R.lisuna={pending:true,...state};
+  return saveGame(false);
+ }
+ HH.shore18={nightSave,checkStrand:()=>HH.firstStrand.check(R),active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),errors};
 
 })();
 /* ===================== [THE SHORE v1.8] END ===================== */
