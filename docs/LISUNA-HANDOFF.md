@@ -4,7 +4,9 @@
 
 Continue on `gameplay/first-light-landing`. The latest gameplay commit is `f216466`. Read AGENTS.md and CLAUDE.md, then docs/LISUNA.md, LISUNA-FIRST-NIGHT.md, LISUNA-OPENING.md and THE-WEIGHT-OF-A-NAME.md before writing scenes. Check the branch against current main and preserve newer work. Never stage unrelated QA, especially qa/story. No Blender Bridge. Jessie wants small inline screenshots of actual gameplay.
 
-**First unfinished story task:** Replace the handoff immediately after the first oar in `vigil()` with a playable morning search for Aulinai. Keep Lisuna in control. The current build still goes straight from that scene to Mateo's entire film. The multi-day act, free exploration intervals, household and short film fragments are still to be built. Do not mistake the existing vigil for the end of her act.
+**First bug to reproduce** — SECRET=1 RETURN_SHOTS=1 on f216466 still stalled on the lamp leg near x79.73 z226.5, y19–28. Y appeared and the player moved briefly, then oscillated at the same trunk or wall. Check vertical route continuity and whether lateral oscillation resets the recovery timer. Log route indices and target heights. A rerun may generate a different island.
+
+**First unfinished story task** — Replace the handoff immediately after the first oar in `vigil()` with a playable morning search for Aulinai. Keep Lisuna in control. The current build still goes straight from that scene to Mateo's entire film. The multi-day act, free exploration intervals, household and short film fragments are still to be built. Do not mistake the existing vigil for the end of her act.
 
 The checkpoint rule landed in `eb665b0` in both root instruction files. Every agent working from this branch must update this handoff in each checkpoint and push each coherent piece immediately to this side branch. Verify the remote hash. Keep main untouched. Use source/main and rebuild the bundle. Never hand-edit the generated bundle.
 
@@ -52,4 +54,4 @@ LOST=1 CHROME=/usr/bin/chromium node tests/lisuna-night.cjs
 
 Run one browser test at a time. GAIT=1 exercises low running. SHOTS=1 refreshes selected captures. The browser uses a virtual Xbox pad through the Gamepad API and suppresses unrelated software draws. It uses position fixtures for Mateo's lookout and the later body discovery. It checks the film speed then skips playback. This is not a physical controller test.
 
-The build, syntax and five focused Node tests passed with f216466. The earlier warning run at 565c712 passed from supper to the canoe. That was before the new dawn choice. An alternate run failed near home before f216466. A fresh SECRET=1 RETURN_SHOTS=1 run is underway. Full reload and multi-seed coverage are unverified.
+The build, syntax and five focused Node tests passed with f216466. The earlier warning run at 565c712 passed from supper to the canoe. That was before the new dawn choice. An alternate run failed near home before f216466. A fresh SECRET=1 RETURN_SHOTS=1 run reproduced a stall earlier on the lamp leg. Treat route recovery as unresolved. Full reload and multi-seed coverage are unverified.
