@@ -112,6 +112,42 @@ function jc124Crouch(A, D, mv, ph, t, speed=0) {
     A.lf+=(1.06+.18*left-A.lf)*fast;A.rf+=(1.06+.18*right-A.rf)*fast;
   }
 }
+// Start on input, not on the first rendered frame. A second tap reverses from the current height.
+const stance16={from:0,to:0,start:-1};
+function stanceWeight16(low,now){
+  const s=stance16;
+  if(+low!==s.to)return +low;
+  const u=jc124S(0,s.to?.24:.30,now-s.start);
+  return s.from+(s.to-s.from)*u;
+}
+function stanceStart16(low,now){
+  const s=stance16;
+  s.from=stanceWeight16(!low,now);s.to=+low;s.start=now;
+}
+function stanceBlend16(A,D,hv,w,o){
+  const phase=A.ph||0,mv=jc124S(.05,1.1,hv);
+  if(w>=1){jc124Crouch(A,D,mv,phase,A.t,hv);return}
+  // Derive the standing legs just as rig97Write does. Interpolate joints first, then solve hip height.
+  const stride=A.skirtLong??1,sw=(A.sw||0)*stride;
+  const legs=A.legs;
+  const l=legs?legs[0]:sw*(o.gL??1)+(o.gH||0),r=legs?legs[2]:-sw*(o.gR??1)+(o.gH||0);
+  const kl=legs?legs[1]:(A.kl||0)*stride*(o.gK??1)-(o.gKb||0);
+  const kr=legs?legs[3]:(A.kr||0)*stride*(o.gK??1)-(o.gKb||0);
+  const hip=A.P0[0],yaw=A.P0[2],roll=A.P0[3],lean=A.T1[0],turn=A.T1[1],bank=A.T1[2],head=A.H1[0];
+  const la=A.la,ra=A.ra,lf=A.lf,rf=A.rf,lz=A.lz,rz=A.rz;
+  jc124Crouch(A,D,mv,phase,A.t,hv);
+  const L=A.legs,v=1-w;
+  const breath=A.P0[0]-D.legLen+jc124Drop(D,L);
+  const standingDrop=!legs&&A.m>.12?D.legLen*(1-Math.cos(Math.min(.6,Math.abs(A.sw||0))))*.8:0;
+  L[0]=v*l+w*L[0];L[1]=v*kl+w*L[1];L[2]=v*r+w*L[2];L[3]=v*kr+w*L[3];
+  A.P0[0]=v*(hip-standingDrop)+w*(D.legLen-jc124Drop(D,L)+breath);
+  A.P0[2]=v*yaw+w*A.P0[2];A.P0[3]=v*roll+w*A.P0[3];
+  A.T1[0]=v*lean+w*A.T1[0];A.T1[1]=v*turn+w*A.T1[1];A.T1[2]=v*bank;
+  A.H1[0]=v*head+w*A.H1[0];
+  A.la=v*la+w*A.la;A.ra=v*ra+w*A.ra;A.lf=v*lf+w*A.lf;A.rf=v*rf+w*A.rf;
+  A.lz=v*lz+w*A.lz;A.rz=v*rz+w*A.rz;
+  if(!legs)A.stance16=w;
+}
 /* turning on the spot (everyone; the turn itself is paced in the naturalism wrapper in 023, which passes o.turn124):
    the shoulders come round ahead of the hips, and the feet step, one lifted while the other pivots */
 function jc124Turn(A, o) {
@@ -130,21 +166,26 @@ function jc124Player(A, D, dn, o) {
   try { if (typeof PK119 !== 'undefined' && (PK119.a || PK119.fx)) skip = true; } catch (_) {}
   if (skip) { J.air = false; J.landT = -9; return; }
   const hv = Math.hypot(P.vx || 0, P.vz || 0);
+  const free=!o.fight&&!o.carry63;
+  const low=free?stanceWeight16(!!CB.crouch,now):0;
+  if(free&&low<1&&!o.work&&!o.lasso118&&!o.rope118&&!o.aim&&!CB.aim&&!CB.swing)runDrive16(A,hv);
+  if(low>0)stanceBlend16(A,D,hv,low,o);
   if (!P.onGround) {
-    if (!J.air) { J.air = true; J.t0 = now; J.leadL = Math.sin(A.ph || 0) >= 0; J.vyMin = 0; J.hv = hv; }
+    if (!J.air) { J.air = true; J.hop=(P.vy||0)>1; J.t0 = now; J.leadL = Math.sin(A.ph || 0) >= 0; J.vyMin = 0; J.hv = hv; }
     J.vyMin = Math.min(J.vyMin, P.vy || 0); J.hv += (hv - J.hv) * .2;
-    jc124Air(A, D, { vy: P.vy || 0, hv: J.hv, ta: now - J.t0, leadL: J.leadL }, !!o.fight);
+    // A single lost contact on uneven ground is still a stride. Explicit jumps take off immediately.
+    const ta=now-J.t0-(J.hop?0:.075);
+    if(ta<=0)return;
+    if(low>0)A.P0[0]+=(D.legLen-A.P0[0])*jc124S(0,.09,ta);
+    jc124Air(A, D, { vy: P.vy || 0, hv: J.hv, ta, leadL: J.leadL }, !free);
     return;
   }
   if (J.air) {
     J.air = false;
     if (now - J.t0 > .18 && J.vyMin < -2.5) { J.landT = now; J.landK = Math.max(.3, Math.min(1, (-J.vyMin - 2) / 7)) * (1 - .45 * jc124S(1.5, 4, hv)); }
   }
-  let crouch = false; try { crouch = !!(CB.crouch && !o.fight && !o.carry63); } catch (_) {}
-  if (crouch) { jc124Crouch(A,D,jc124S(.05,1.1,hv),A.ph||0,A.t,hv); return; }
-  if(!o.fight&&!o.carry63&&!o.work&&!o.lasso118&&!o.rope118&&!o.aim&&!CB.aim&&!CB.swing)runDrive16(A,hv);
   const u = (now - J.landT) / .42;
-  if (u >= 0 && u < 1) jc124Land(A, D, u, J.landK, !!o.fight);
+  if (u >= 0 && u < 1) jc124Land(A, D, u, J.landK*(1-.75*low), !free);
 }
 /* the character lab: JC124.lab = { mode: 'jump' | 'leap' | 'crouch', t0 } shows the moves on the lab people (hops in place, 1.5 s loop) */
 function jc124Lab(A, D, dn, o) {

@@ -47,3 +47,7 @@ Run tests/lisuna-night.cjs with SECRET=1 for the noisy route, LOST=1 for losing 
 [G] Press B to crouch. Feather the left stick to sneak or push fully to run low. The faster stride extrapolates from the measured walks. Shoulder swing, knee recovery and footstep timing follow travel speed. Free arms get extra clearance at the waist. Deliberate contact poses such as grappling and carrying keep their own choreography.
 
 Run `node tests/low-run.cjs` for elbow and wrist checks on both rigs. Set `GAIT=1` for the virtual controller run in `tests/lisuna-night.cjs`.
+
+[S] The movement sources above describe separate stances. The existing fight clips in 039 use a positive left roll for outward motion, while the two imported rigs have the left shoulder at negative X. Compare the guard, cross and hook elbow positions in chest space before changing the choreography.
+
+[G] Ease between the captured stances over roughly a quarter second, keeping the supporting leg under the body. Follow the same easing with the pursuit camera. The gameplay crouch flag still changes on press.

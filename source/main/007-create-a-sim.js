@@ -1072,7 +1072,7 @@ function takeWeapon111(e){const k=armedOf111(e),who=hookId102(e);let label;
   CBS.perfect();VB.hs=Math.max(VB.hs||0,.06);if(PAD.on)rumble(.5,.7,160);buzz(25);addXP('martial',3);
   cbMsg(talkLabel105('disarm.done',{item:label}),'master');
   HH.run('weapon:grab',{who:'player',item:label,heavy:false,target:who,disarm:true});combatEv106('parry',P,e,{side:1,item:label,disarm:true})}
-function crouch111(on){CB.crouch=!!on;P.eye=P.riding?2.45:(CB.crouch?1.15:1.62)*HSC;if(on)RDP.spr=false;toast('crouch',talkLabel105(CB.crouch?'move.crouch':'move.stand',{}),1400)}
+function crouch111(on){if(CB.crouch!==!!on)stanceStart16(!!on,performance.now()/1000);CB.crouch=!!on;P.eye=P.riding?2.45:(CB.crouch?1.15:1.62)*HSC;if(on)RDP.spr=false;toast('crouch',talkLabel105(CB.crouch?'move.crouch':'move.stand',{}),1400)}
 function whistle111(){if(myHorse){if(!P.riding){myHorse.called=true;sfx.chime();toast('whistle','You whistle for '+myHorse.name+'.',2000)}}else toast('horse','No horse yet.',1600)}
 /* Y outside a fight: the action shown, then the horse, then a door */
 function interact111(L,focusV){if(ropeInteract112(L?.v?L:tgtEnt))return;const c=promptContext70();

@@ -1345,6 +1345,10 @@ function rig97Write(base, L, D, dn, o, A) {
     shinR = legs[3] - kR;
     splayL = .05 - (o.splay || 0);
     splayR = -.05 + (o.splay || 0);
+    if(A.stance16!=null){
+      splayL=A.stance16*splayL-(1-A.stance16)*wsh;
+      splayR=A.stance16*splayR-(1-A.stance16)*wsh;
+    }
   } else {
     if (kl === undefined) kl = -Math.max(0, Math.sin(ph + 1.4)) * .85 * m * st;
     if (kr === undefined) kr = -Math.max(0, Math.sin(ph + 1.4 + Math.PI)) * .85 * m * st;

@@ -64,11 +64,12 @@ HH.islandNight=(()=>{
       }else if(mode==='chase'||mode==='friend'){
         if(mode==='chase'){
           const sx=Math.sin(P.yaw),sz=Math.cos(P.yaw);
+          const height=1.34-.26*stanceWeight16(!!CB.crouch,performance.now()/1000);
           let d=3.45;
           for(let r=.6;r<3.45;r+=.25){
-            if(cameraBlocked63(P.x+sx*r,P.y+1.34+r*.32,P.z+sz*r)){d=Math.max(.7,r-.25);break}
+            if(cameraBlocked63(P.x+sx*r,P.y+height+r*.32,P.z+sz*r)){d=Math.max(.7,r-.25);break}
           }
-          act.camera={x:P.x+sx*d,y:P.y+(CB.crouch?1.08:1.34)+d*.32,z:P.z+sz*d,yaw:P.yaw,pitch:P.pitch-.12};
+          act.camera={x:P.x+sx*d,y:P.y+height+d*.32,z:P.z+sz*d,yaw:P.yaw,pitch:P.pitch-.12};
           const speed=Math.hypot(P.vx,P.vz);
           c117Cast('Lisuna',P.x,P.y,P.z,P.yaw,null,{chase16:true,spd:speed,anim:P.bob*1.8,mvf:Math.min(1,speed/2.4)});
         }

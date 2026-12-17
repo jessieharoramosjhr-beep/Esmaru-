@@ -13,7 +13,7 @@ const api=vm.runInNewContext([
   'const QA102=false,RIG97={par:rig97Parents()},rig97Origins=d=>d.joints;',
   block('023-visuals','function armSpace16','let thighL, shinL'),
   'return [la,ra,lf,rf]}',
-  '({rig97Write,hMul,jc124Crouch,runDrive16,lowStick16,parents:RIG97.par})'
+  '({stanceWeight16,stanceStart16,stanceBlend16,rig97Write,hMul,jc124Crouch,runDrive16,lowStick16,parents:RIG97.par})'
 ].join('\n'));
 for(const id of ['lisuna','don-alvaro']){
   const model=require('../game/characters/'+id+'/model.json');
@@ -21,6 +21,26 @@ for(const id of ['lisuna','don-alvaro']){
   const L=Array.from({length:26},()=>new Float32Array(16));
   const W=L.map(()=>new Float32Array(16));
   W[1][0]=W[1][5]=W[1][10]=W[1][15]=1;
+  for(const fps of [30,60,120]){
+    api.stanceStart16(true,fps);
+    let height=D.legLen;
+    for(let i=0;i<=fps;i++){
+      const now=fps+i/fps;
+      if(i===fps/2)api.stanceStart16(false,now);
+      const w=api.stanceWeight16(i<fps/2,now);
+      const a={m:0,ph:0,t:0,la:0,ra:0,lf:.1,rf:.1,lz:0,rz:0,P0:[D.legLen,0,0,0],T1:[0,0,0],H1:[0,0,0]};
+      api.stanceBlend16(a,D,0,w,{});
+      assert.ok(a.legs[1]<=0&&a.legs[3]<=0);
+      assert.ok(Math.abs(a.P0[0]-height)*fps<3.6,'hip snap '+[id,i,fps,height,a.P0[0],D.legLen]);
+      if(i===fps/2)assert.ok(a.P0[0]<D.legLen*.8);
+      height=a.P0[0];
+    }
+    assert.equal(height,D.legLen);
+    api.stanceStart16(true,fps+2);
+    const mid=api.stanceWeight16(true,fps+2.12);
+    api.stanceStart16(false,fps+2.12);
+    assert.ok(Math.abs(mid-.5)<1e-6&&api.stanceWeight16(false,fps+2.12)===mid);
+  }
   let min=Infinity;
   for(const speed of [0,1.1,2.2,3.43,4.4,6.4])for(let frame=0;frame<=120;frame++){
     const ph=frame*Math.PI/60;
