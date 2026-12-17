@@ -81,6 +81,7 @@ const server=http.createServer((req,res)=>{
           await page.evaluate(t=>__padAxis(2,Math.abs(t)<.09?0:-Math.sign(t)*Math.min(1,.17+Math.abs(t))),turn);
         }
         await page.waitForTimeout(lost?155:900);
+        if(await ev('HH.islandNight.trace()?.stuck>2.5'))await press(pad.Y);
         console.log(await ev('[P.x,P.y,P.z, NAV69.target?.title,P.hitX,P.hitZ]'));
       }
       await page.evaluate(()=>__padAxis(2,0));
@@ -136,7 +137,7 @@ const server=http.createServer((req,res)=>{
       for(let i=0;i<360;i++){
         if(await page.isVisible('#lisunaNight'))break;
         const state=await ev('[P.x,P.y,P.z,NAV69.target?.title,document.querySelector("#obj837 p")?.textContent,P.hitX,P.hitZ,CB.crouch]');
-        if(i%10===0)console.log(id,JSON.stringify(state));
+        if(i%10===0)console.log(id,JSON.stringify(state),JSON.stringify(await ev('HH.islandNight.trace()')));
         if(/Path blocked/.test(state[4]))await press(pad.Y);
         if(quiet&&/Ivo signals|below the skyline/.test(state[4]))await page.evaluate(()=>__padAxis(1,-.72));
         await page.waitForTimeout(245);

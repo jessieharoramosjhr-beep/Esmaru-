@@ -12,6 +12,20 @@ HH.islandNight=(()=>{
   stepTarget837=function(){return live?.marker||target.apply(this,arguments)};
   const yaw=(a,b)=>c117Yaw(b.x-a.x,b.z-a.z);
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+  // findPath allows drops of three blocks but only one block up. Keep the familiar
+  // ravine if it works both ways, otherwise solve from this side of the drop.
+  function walkableLeg(cells){
+    for(let i=1;i<cells.length;i++){
+      const a=cells[i-1],b=cells[i],rise=b.y-a.y;
+      if(rise<=1.01&&rise>=-3.01&&dist(a,b)<=1.01)continue;
+      const first=cells[0],last=cells.at(-1),x=last.x|0,y=last.y|0,z=last.z|0;
+      const goal=IDX(x,y,z);
+      const path=findPath(first.x|0,first.y|0,first.z|0,id=>id===goal,x,y,z,30000);
+      if(!path?.length)return cells; // Keep the destination and manual recovery on isolated terrain.
+      return [first,...path.map(id=>({x:id%SX+.5,z:Math.floor(id/SX)%SZ+.5,y:Math.floor(id/(SX*SZ))+.02}))];
+    }
+    return cells;
+  }
   function begin(root,knock){
     const shore=HH.shore18.state(),site=shore.aulinai||shore.land;
     const girl=LISUNA_HOME.entity(),mother=LISUNA_HOME.mother();
@@ -28,11 +42,11 @@ HH.islandNight=(()=>{
     }
     let route=points.slice(Math.max(0,cut-34),cut),end=route.length-1;
     // Backtrack the same ravine, then follow the approach to the actual canoe.
-    const homeward=points.slice().reverse();
+    const homeward=walkableLeg(points.slice().reverse());
     const fork=Math.floor(homeward.length*.53);
     const lookout=shore.route.findIndex(q=>dist(q,shore.land)>=12);
     const ridge=shore.route.slice(Math.max(0,lookout)).reverse();
-    let stuck=0,anchor=null,trail=null,stop='',chapter='',lamp=true;
+    let stuck=0,furthest=0,recoveryHeld=false,trail=null,stop='',chapter='',lamp=true;
     const save={crouch:CB.crouch,player:{...P},dna:FAM.dna,age:FAM.age,camera:S.camera63,nav:NAV69.target,cinema:S.cinema117};
     const dna=site.dna||randomDNA('f',{skin:.12});
     Object.assign(dna,{fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
@@ -54,7 +68,7 @@ HH.islandNight=(()=>{
     root.style.background='transparent';
     const wrap=root.querySelector('#lisunaNight');
     function place(q){
-      anchor=null;stuck=0;
+      furthest=progress;stuck=0;
       Object.assign(P,{x:q.x,y:q.y,z:q.z,flying:false,vx:0,vy:0,vz:0,onGround:true,inWater:false,headWater:false,pitch:-.19});
     }
     function camera(x,y,z,q){
@@ -193,7 +207,7 @@ HH.islandNight=(()=>{
       const dest=ridge[0],x=dest.x|0,y=dest.y|0,z=dest.z|0;
       const ids=findPath(start.x|0,start.y|0,start.z|0,nearGoal(x,z,y,2),x,y,z,30000);
       const link=ids?.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}))||[];
-      return outbound=link.concat(ridge);
+      return outbound=walkableLeg([start,...link,...ridge]);
     }
     function travel(id,goal,hint,done){
       const toward=id==='weaver'||id==='ridge';
@@ -225,17 +239,21 @@ HH.islandNight=(()=>{
       inp.mx=drag?clamp(drag.dx/100,-1,1):dz(ax[0]||0)+(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0);
       inp.mz=forward?1:-dz(ax[1]||0)-(held.has('KeyS')?1:0);
       if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>.72;P.yaw-=right*dt*2.5;P.pitch=clamp(P.pitch-dz(ax[3]||0)*dt,-.7,.4);
-      // A route cell can touch a trunk or a house corner. Test displacement, not the
-      // hit flags (they reset between substeps). Release assist as soon as the stick turns.
+      // Sliding back and forth at a corner is movement but not route progress.
+      // Only a newly reached cell or deliberate manual steering resets the timer.
       const guided=inp.mz>.3&&!right&&Math.abs(inp.mx)<.25&&!(lost&&seen.reached&&!trail);
-      if(!guided||!anchor||dist(anchor,P)>.68){
-        stuck=0;anchor={x:P.x,z:P.z};
-      }else stuck+=dt;
       const ahead=Math.min(end,progress+3);
-      for(let i=Math.max(0,progress-2);i<=ahead;i++)if(dist(P,route[i])<dist(P,route[progress]))progress=i;
+      let best=Infinity,cell=progress;
+      for(let i=Math.max(0,progress-2);i<=ahead;i++){
+        const q=route[i],d=dist(P,q)+.65*Math.max(0,Math.abs(q.y-P.y)-1);
+        if(d<best){best=d;cell=i}
+      }
+      progress=cell;
+      if(!guided||progress>furthest){furthest=progress;stuck=0}
+      else stuck+=dt;
       // Aim at the near cell on bends so the assist cannot cut across a trunk.
       const near=route[Math.min(end,progress+1)],far=route[Math.min(end,progress+2)];
-      const next=P.hitX||P.hitZ||coll((P.x+far.x)/2,P.y+.1,(P.z+far.z)/2,P.hw,P.h)?near:far;
+      const next=stuck>.45||P.hitX||P.hitZ||coll((P.x+far.x)/2,P.y+.1,(P.z+far.z)/2,P.hw,P.h)?near:far;
       if(guided){
         const turn=yaw(P,next)-P.yaw;P.yaw+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*10);
       }
@@ -244,14 +262,16 @@ HH.islandNight=(()=>{
       for(let left=dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
       // If forward movement cannot clear a procedural obstruction, offer a local step
       // past it. Never advance the objective, skip a cutscene, or snap the player unasked.
-      if(stuck>2.5&&(b[3]||held.has('KeyE'))){
-        for(let j=progress+1;j<=Math.min(progress+4,end);j++){
+      const recover=b[3]||held.has('KeyE');
+      if(stuck>2.5&&recover&&!recoveryHeld){
+        for(let j=Math.min(furthest+4,end);j>progress;j--){
           const q=route[j];
           if(dist(P,q)<5&&!coll(q.x,q.y+.05,q.z,P.hw,P.h)){
-            place(q);progress=j;stuck=0;break;
+            progress=j;place(q);break;
           }
         }
       }
+      recoveryHeld=recover;
       if(trail){
         const d=dist(P,route[end]),danger=stop==='ridge'&&d<14;
         if(danger){
@@ -297,7 +317,8 @@ HH.islandNight=(()=>{
       look=clamp(look-dt*(dz(g?.axes[2]||0)+(drag?drag.dx/100:0)+(held.has('ArrowRight')?1:0)-(held.has('ArrowLeft')?1:0)),-.65,.65);
       tilt=clamp(tilt-dt*(dz(g?.axes[3]||0)+(drag?drag.dy/100:0)),-.28,.52);
     }
+    if(window.__HH_TEST)act.trace=()=>({seed:SEED,stop,progress,furthest,stuck,near:route.slice(progress,progress+4)});
     return {scene,chase,follow,close,watch,travel,checkpoint,setLamp(on){lamp=on},key:keysDown,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};
   }
-  return {begin,get active(){return !!live},get marker(){return live?.marker}};
+  return {begin,trace:()=>live?.trace?.(),get active(){return !!live},get marker(){return live?.marker}};
 })();

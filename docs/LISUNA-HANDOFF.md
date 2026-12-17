@@ -2,9 +2,11 @@
 
 ## Start here
 
-Continue on `gameplay/first-light-landing`. The latest gameplay commit is `f216466`. Read AGENTS.md and CLAUDE.md, then docs/LISUNA.md, LISUNA-FIRST-NIGHT.md, LISUNA-OPENING.md and THE-WEIGHT-OF-A-NAME.md before writing scenes. Check the branch against current main and preserve newer work. Never stage unrelated QA, especially qa/story. No Blender Bridge. Jessie wants small inline screenshots of actual gameplay.
+Continue on `gameplay/first-light-landing`. Read AGENTS.md and CLAUDE.md, then docs/LISUNA.md, LISUNA-FIRST-NIGHT.md, LISUNA-OPENING.md and THE-WEIGHT-OF-A-NAME.md before writing scenes. Check the branch against current main and preserve newer work. Never stage unrelated QA, especially qa/story. No Blender Bridge. Jessie wants small inline screenshots of actual gameplay.
 
-**First bug to reproduce** — SECRET=1 RETURN_SHOTS=1 on f216466 still stalled on the lamp leg near x79.73 z226.5, y19–28. Y appeared and the player moved briefly, then oscillated at the same trunk or wall. Check vertical route continuity and whether lateral oscillation resets the recovery timer. Log route indices and target heights. A rerun may generate a different island.
+**Route work in this checkpoint** — [G] The island pathfinder in 002 allows drops of three but climbs of only one. Reversing the ravine and ridge routes could send Lisuna up a cliff. `walkableLeg` in 055zzzb now recalculates invalid return paths toward the same destination. Genuine progress past a new route cell resets the obstruction timer. Sliding against a wall no longer cancels help. Y / E takes one local recovery step per press. If a path cannot be found the original route and manual assistance remain. The old stall near x79.73 z226.5 had no recorded seed. Do not claim that exact map was retested. The controller log now records seed, route index, furthest cell, timer and upcoming heights.
+
+Checked origin/main at `bfe4374`. Its five newer commits concern phone title, loading and QA. They have not been merged here. Preserve local QA edits when reconciling. Rebuild from source after integrating the new title modules.
 
 **First unfinished story task** — Replace the handoff immediately after the first oar in `vigil()` with a playable morning search for Aulinai. Keep Lisuna in control. The current build still goes straight from that scene to Mateo's entire film. The multi-day act, free exploration intervals, household and short film fragments are still to be built. Do not mistake the existing vigil for the end of her act.
 
@@ -42,6 +44,7 @@ From the repo root, use esbuild on PATH or set ESBUILD to its installed binary. 
 ```sh
 ESBUILD=/tmp/buildtools/node_modules/.bin/esbuild python3 build.py
 node --check game/hollow-hearth.js
+node tests/lisuna-route.cjs
 node tests/low-run.cjs
 node tests/lisuna-vigil.cjs
 node tests/lisuna-shore.cjs
@@ -54,4 +57,4 @@ LOST=1 CHROME=/usr/bin/chromium node tests/lisuna-night.cjs
 
 Run one browser test at a time. GAIT=1 exercises low running. SHOTS=1 refreshes selected captures. The browser uses a virtual Xbox pad through the Gamepad API and suppresses unrelated software draws. It uses position fixtures for Mateo's lookout and the later body discovery. It checks the film speed then skips playback. This is not a physical controller test.
 
-The build, syntax and five focused Node tests passed with f216466. The earlier warning run at 565c712 passed from supper to the canoe. That was before the new dawn choice. An alternate run failed near home before f216466. A fresh SECRET=1 RETURN_SHOTS=1 run reproduced a stall earlier on the lamp leg. Treat route recovery as unresolved. Full reload and multi-seed coverage are unverified.
+Build, syntax and all six focused Node tests passed. tests/lisuna-route.cjs runs the production pathfinder on a three-block cliff with and without a side stair. The earlier warning run at 565c712 passed from supper to the canoe, before the new dawn choice. The new SECRET=1 RETURN_SHOTS=1 run is in progress. Real reload and multi-seed coverage remain unverified.

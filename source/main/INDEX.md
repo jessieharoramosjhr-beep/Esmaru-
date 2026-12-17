@@ -177,5 +177,5 @@ The files are pieces of one big script, not standalone modules: a function defin
 | `055zzz8-lisuna-home.js` | 95 | LISUNA_HOME: Lisuna lives in the Reed House as Mira Vale's daughter (Ralena; Jessie, 17 Dec). Seeded with the Originals in a new story, kept a woman of 18 through castCampaign70/fixCast112, sleeps under her mother's roof, hidden while the shore actor (055zzz5) is on the path; old saves gain her once. `tests/lisuna-life.cjs`. |
 | `055zzz9-lisuna-voice.js` | 92 | LISUNA_VOICE: Lisuna's Keilan lines as KEILAN72 phrases (bubbles, first-time gloss, word learning), spoken on cause: first meeting, her ship warning, the Castilians tonight, the Pale near at night, her mother's ground after dark, grief if Mira dies, a guest's greeting. Each goes to her memory (remember68) and event71; trust is law.rel. Lines flagged for Jessie. `tests/lisuna-life.cjs`. |
 | `055zzza-aulinai.js` | 70 | The ravine pursuit and the first strand |
-| `055zzzb-island-night.js` | 303 | Live island staging, movement, quest guidance and cover |
+| `055zzzb-island-night.js` | 324 | Live island staging, movement, quest guidance and cover |
 | `056-close-and-service-worker.js` | 4 | closes the script; service worker registration. Loads last so every file before it, plant life and recorded effects included, runs inside the one program |
