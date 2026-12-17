@@ -1,19 +1,24 @@
-// A spoke becomes the capstan. Translated from Castilian.
+// An outside narrator tells Mateo’s history in six-second beats.
 const ALVARO_FILM=(()=>{
  const lines=[
- 'ÁLVARO    Take the wagons. Leave me the horses.',
- 'MATEO    I only wanted him off the wagon.',
- 'GIL    Mateo. Let go of his coat.',
- 'GIL    There’s a charter in the lining.',
- 'GIL    Don Álvaro?',
- 'GIL    That’s twice he’s called you, you fool.',
- 'SAILOR    Don Álvaro. Shall we put in here?',
- 'MATEO    Wait for my word.'
+  'At thirteen, Mateo had no home.|Fernando Arnal kept him a stool by the fire.',
+  'One night Fernando asked him to steal|a sleeping guest’s purse.',
+  'One purse would have paid for the seat.|Mateo brought him three.',
+  'Travellers trusted a boy with a face that young.',
+  'Some even paid him to carry their bags.|Fernando taught him where to feel for coins.',
+  'Years later, Mateo and Gil stopped two wagons|belonging to Don Álvaro.',
+  'Mateo meant to pull him down.|The fall killed him.',
+  'Don Álvaro had asked only|that they leave him his horses.',
+  'Gil found a charter sewn into the dead man’s coat.|Mateo took the charter and the name.',
+  'Off the Keilan coast, a sailor called for Don Álvaro.',
+  'He had to call twice|before Mateo turned around.',
+  'The sailor wanted permission to land.|Every man at the oars was watching Mateo.',
+  'Mateo raised a hand.|He let them wait.'
  ];
  function draw(c,seconds){
   const time=seconds*2/3; // Six seconds per line, preserving the original cuts.
-  const memory = time<12 || (time>=20 && time<28);
-  const t=time<12?0:time<20?time-12:time<28?8:time-20;
+  const memory = time<20;
+  const t=memory?time*.15:time-20;
   const i=Math.floor(t/4),sea=i>=4,u=t%4,K='#090d13',G='#ffce8f',S=Math.sin;
   function box(x,y,w,h,k=K){c.fillStyle=k;c.fillRect(x,y,w,h)}
   function disc(x,y,r,k=K){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=k;c.fill()}
@@ -55,30 +60,33 @@ const ALVARO_FILM=(()=>{
    for(let j=0;j<7;j++)box(-116,-68+j*13,182+33*S(j),3,'#765239');
    c.font='italic 29px Georgia';c.fillStyle=K;c.fillText('Don Álvaro',-114,66);disc(93,61,29,'#872d21');c.restore()}
   if(memory){
-   const dying=time>=20;
+
    box(0,0,960,540,'#21191b');
    const light=c.createRadialGradient(400,285,0,400,285,360);
-   light.addColorStop(0,dying?'#69848b':'#f39849');light.addColorStop(1,'#120f16');
+   light.addColorStop(0,'#f39849');light.addColorStop(1,'#120f16');
    box(0,0,960,540,light);
    for(let j=0;j<11;j++)box(j*102,0,4,430,'#08091055');
-   if(!dying){
+   if(time<12){
     for(let j=0;j<48;j++){const f=(j*.137+time*.55)%1;disc(412+S(j*34+time)*50*(1-f),378-131*f,18*(1-f),j%2?'#fc8835':'#ffe7a1')}
     box(268,310,102,18);box(277,325,13,89);box(348,325,13,89);
     man(612,167,2.4,false);man(168+Math.min(9,time)*10,277,1.14,false)
    }else{
-    c.save();c.translate(291,343);c.rotate(-1.46);man(0,0,2,false);c.restore();
-    man(497,173+(time-20)*6,2.25,false);
-    path(K,469,244,420,306,339,318,343,332,440,331,491,285)
+    man(247,201,1.92,false);
+    man(598,249,1.48,false);
+    const x=373+Math.min(1,(time-12)/5)*112;
+    path(K,268,292,x,290,x,310,271,327);
+    path(K,586,328,x,291,x,311,587,357);
+    c.strokeStyle=K;c.lineWidth=8;c.beginPath();c.arc(x,331,34,Math.PI,2*Math.PI);c.stroke();
+    box(x-56,329,112,75);box(x-54,349,108,4,'#74472d');
+    box(x-6,346,12,14,'#bc8751');
    }
   }
   box(0,0,960,44);box(0,412,960,128);
-  c.textAlign='center';c.font='23px Georgia';c.fillStyle='#fff2d9';const words=time<4?'MATEO    At thirteen I was on my own. Fernando kept me a stool by the fire.':
-   time<8?'FERNANDO    The man upstairs is asleep. Bring me his purse.':
-   time<12?'MATEO    I brought him three.':time<24?'Please, Mateo. I’m dying. Help me.':
-   'MATEO    I held him till he went quiet. He was nineteen.';
-  c.fillText(memory?words:lines[i],480,460);
-  if(memory||i===0||i===4){c.font='16px Georgia';c.fillText(memory?(time<12?'MATEO ARNAL   /   THIRTEEN':'YEARS BEFORE THE WAGONS'):sea?'OFF THE KEILAN COAST':'CASTILE   /   BEFORE THE CROSSING',480,66)}
-  c.textAlign='left';c.globalAlpha=Math.max(0,1-Math.min(time,52-time,...[12,20,28,36].map(n=>Math.abs(n-time)))/.65);box(0,0,960,540);c.globalAlpha=1
+  c.textAlign='center';c.font='26px Georgia,serif';c.fillStyle='#fff2d9';
+  const caption=lines[Math.floor(seconds/6)].split('|');
+  caption.forEach((line,j)=>c.fillText(line,480,caption.length===1?469:451+j*34));
+  if(memory||i===0||i===4){c.font='16px Georgia';c.fillText(memory?('MATEO ARNAL   /   THIRTEEN'):sea?'OFF THE KEILAN COAST':'CASTILE   /   BEFORE THE CROSSING',480,66)}
+  c.textAlign='left';c.globalAlpha=Math.max(0,1-Math.min(time,52-time,...[12,20,36].map(n=>Math.abs(n-time)))/.65);box(0,0,960,540);c.globalAlpha=1
  }
- return {draw,duration:78}
+ return {draw,duration:lines.length*6}
 })();

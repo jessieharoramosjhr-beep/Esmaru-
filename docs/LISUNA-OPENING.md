@@ -15,9 +15,9 @@ node tools/lisuna/render.cjs | ffmpeg -y -f image2pipe -framerate 12 -vcodec mjp
 
 ## The weight of a name
 
-[S] See THE-WEIGHT-OF-A-NAME.md. Mateo was alone at thirteen. Fernando Arnal recruited him. The dying nineteen-year-old asked Mateo to end his suffering. The hidalgo died accidentally in a later robbery. Only Gil knows the theft of the name aboard ship.
+[S] See THE-WEIGHT-OF-A-NAME.md. Mateo was alone at thirteen. Fernando Arnal recruited him. Reserve Fernando’s fate for discovery during gameplay. The hidalgo died accidentally in a later robbery. Only Gil knows the theft of the name aboard ship.
 
-[G] The three purses, the charter sewn into the coat and the dialogue are staging. The knock interrupts Mateo’s recollection. The memory of being asked to kill cuts into the death nobody asked for. The order on deck is his first taste here of having a man wait for him. B or Escape skips both chapters. Continue bypasses them.
+[G] An outside narrator describes Mateo in third person. Lisuna alone tells her own story. The three purses, the charter sewn into the coat and the request about the horses are staging. The inn and the travellers’ bags show how Fernando taught Mateo to steal. The only death shown is the wagon accident. The order on deck is his first taste here of having a man wait for him. B or Escape skips both chapters. Continue bypasses them.
 
 ```sh
 python3 tools/lisuna/score.py --alvaro
