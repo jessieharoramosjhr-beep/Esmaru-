@@ -17,9 +17,11 @@ node tools/lisuna/render.cjs | ffmpeg -y -f image2pipe -framerate 12 -vcodec mjp
 
 [S] See THE-WEIGHT-OF-A-NAME.md. Mateo was alone at thirteen. Fernando Arnal recruited him. Reserve Fernando’s fate for discovery during gameplay. The hidalgo died accidentally in a later robbery. Only Gil knows the theft of the name aboard ship.
 
-[G] An outside narrator describes Mateo in third person. Lisuna alone tells her own story. The three purses, the charter sewn into the coat and the request about the horses are staging. The inn and the travellers’ bags show how Fernando taught Mateo to steal. The only death shown is the wagon accident. The order on deck is his first taste here of having a man wait for him. B or Escape skips both chapters. Continue bypasses them.
+[G] An outside narrator describes Mateo in third person. Lisuna alone tells her own story. The three purses, the charter sewn into the coat and the request about the horses are staging. The captain checking the seal at the quay is fictional staging. The inn and the travellers’ bags show how Fernando taught Mateo to steal. The only death shown is the wagon accident. The order on deck is his first taste here of having a man wait for him. B or Escape skips both chapters. Continue bypasses them.
 
 ```sh
-python3 tools/lisuna/score.py --alvaro
-node tools/lisuna/render.cjs --alvaro | ffmpeg -y -f image2pipe -framerate 12 -vcodec mjpeg -i - -i /tmp/alvaro.wav -t 78 -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags faststart game/alvaro-opening.mp4
+sh tools/lisuna/alvaro-score.sh
+node tools/lisuna/render.cjs --alvaro | ffmpeg -y -f image2pipe -framerate 12 -vcodec mjpeg -i - -i /tmp/alvaro.wav -t 114 -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags faststart game/alvaro-opening.mp4
 ```
+
+The soundtrack uses the recorded game cues A Small Room Above the Street, The Unfinished Line and Across the Grey Water. The transitions coincide with the robbery and the docks.

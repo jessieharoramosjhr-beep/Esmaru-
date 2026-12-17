@@ -1,24 +1,31 @@
 // An outside narrator tells Mateo’s history in six-second beats.
 const ALVARO_FILM=(()=>{
  const lines=[
-  'At thirteen, Mateo had no home.|Fernando Arnal kept him a stool by the fire.',
-  'One night Fernando asked him to steal|a sleeping guest’s purse.',
-  'One purse would have paid for the seat.|Mateo brought him three.',
-  'Travellers trusted a boy with a face that young.',
-  'Some even paid him to carry their bags.|Fernando taught him where to feel for coins.',
-  'Years later, Mateo and Gil stopped two wagons|belonging to Don Álvaro.',
-  'Mateo meant to pull him down.|The fall killed him.',
-  'Don Álvaro had asked only|that they leave him his horses.',
-  'Gil found a charter sewn into the dead man’s coat.|Mateo took the charter and the name.',
-  'Off the Keilan coast, a sailor called for Don Álvaro.',
+  'Mateo never knew his parents.|He grew up in other people’s kitchens.',
+  'In each house he learned where to sleep,|and how to tell when his welcome was wearing thin.',
+  'By thirteen he was on his own.|Fernando Arnal, a thief, saved him a seat at an inn.',
+  'For weeks Fernando asked nothing of him.|Then one night a guest fell asleep with a full purse.',
+  'Fernando told Mateo to steal the purse.|Mateo brought him three.',
+  'Fernando’s thieves soon found work for him.|Travellers trusted a boy with a face that young.',
+  'They paid him to carry their bags.|He learned to tell a purse of silver by its weight.',
+  'By then he wanted Fernando’s place at the fire,|where he could decide who got to stay.',
+  'At twenty-three, Mateo robbed two Crown wagons|with Gil, a thief he’d known a few months.',
+  'Don Álvaro, a Castilian nobleman, offered them|the wagons if they’d leave him his horses.',
+  'Mateo pulled him down from the wagon.|He hadn’t meant to kill him. The fall did.',
+  'While Mateo still held the dead man’s coat,|Gil found a royal charter sewn into the lining.',
+  'The Crown had given Don Álvaro authority|over a valley on Lisuna’s island.',
+  'At the docks, Mateo showed the captain the charter|and introduced himself as Don Álvaro.',
+  'The captain examined the seal.|Then he stepped aside to let Mateo aboard.',
+  'Aboard the ship Lisuna saw from the trees,|a sailor called for Don Álvaro.',
   'He had to call twice|before Mateo turned around.',
   'The sailor wanted permission to land.|Every man at the oars was watching Mateo.',
   'Mateo raised a hand.|He let them wait.'
  ];
  function draw(c,seconds){
-  const time=seconds*2/3; // Six seconds per line, preserving the original cuts.
-  const memory = time<20;
-  const t=memory?time*.15:time-20;
+  const beat=Math.floor(seconds/6), phase=(seconds%6)/6;
+  const memory=beat<8, quay=beat===13||beat===14;
+  const time=seconds*2/3;
+  const t=memory?time*.1:beat<10?(seconds-48)/3:beat<13?(seconds-54)*2/3:quay?16+phase*4:(seconds-66)*2/3;
   const i=Math.floor(t/4),sea=i>=4,u=t%4,K='#090d13',G='#ffce8f',S=Math.sin;
   function box(x,y,w,h,k=K){c.fillStyle=k;c.fillRect(x,y,w,h)}
   function disc(x,y,r,k=K){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=k;c.fill()}
@@ -38,7 +45,17 @@ const ALVARO_FILM=(()=>{
    const y=243+j*40+26*S((x+t*5)*.01+j)+9*S(x*.035+j);
    box(x,y,3,410,['#483b4080','#26303b','#141d24'][j])
   }
-  if(sea){
+  if(quay){
+   box(0,304,960,170,'#293846');
+   box(0,360,410,80);path(K,392,360,791,253,791,280,392,387);
+   path(K,695,250,960,235,960,410,771,410);box(857,0,22,270);
+   path(K,857,0,861,0,711,258,708,258);
+   const walk=beat===14?Math.max(0,phase-.32):0;
+   man(348+walk*520,240-walk*130,1.1,true);
+   man(519+walk*540,198-walk*125,1.3,false);
+   if(walk<.14){box(406,254,77,48,'#efc98c');disc(470,295,9,'#983735')}
+   box(0,383,960,30);
+  }else if(sea){
    box(0,314,960,220,'#20303c');
    for(let j=0;j<150;j++)box((j*73+t*12)%960,316+j%73+3*S(t+j),19,1,'#96baae');
    c.save();c.translate(0,6*S(t*1.5));box(0,355,960,19);box(770,0,48,460);
@@ -66,14 +83,14 @@ const ALVARO_FILM=(()=>{
    light.addColorStop(0,'#f39849');light.addColorStop(1,'#120f16');
    box(0,0,960,540,light);
    for(let j=0;j<11;j++)box(j*102,0,4,430,'#08091055');
-   if(time<12){
+   if(beat<5||beat===7){
     for(let j=0;j<48;j++){const f=(j*.137+time*.55)%1;disc(412+S(j*34+time)*50*(1-f),378-131*f,18*(1-f),j%2?'#fc8835':'#ffe7a1')}
     box(268,310,102,18);box(277,325,13,89);box(348,325,13,89);
-    man(612,167,2.4,false);man(168+Math.min(9,time)*10,277,1.14,false)
+    if(beat>=2)man(612,167,2.4,false);man(168+Math.min(9,time)*10,277,1.14,false)
    }else{
     man(247,201,1.92,false);
     man(598,249,1.48,false);
-    const x=373+Math.min(1,(time-12)/5)*112;
+    const x=373+Math.min(1,(time-20)/5)*112;
     path(K,268,292,x,290,x,310,271,327);
     path(K,586,328,x,291,x,311,587,357);
     c.strokeStyle=K;c.lineWidth=8;c.beginPath();c.arc(x,331,34,Math.PI,2*Math.PI);c.stroke();
@@ -85,8 +102,8 @@ const ALVARO_FILM=(()=>{
   c.textAlign='center';c.font='26px Georgia,serif';c.fillStyle='#fff2d9';
   const caption=lines[Math.floor(seconds/6)].split('|');
   caption.forEach((line,j)=>c.fillText(line,480,caption.length===1?469:451+j*34));
-  if(memory||i===0||i===4){c.font='16px Georgia';c.fillText(memory?('MATEO ARNAL   /   THIRTEEN'):sea?'OFF THE KEILAN COAST':'CASTILE   /   BEFORE THE CROSSING',480,66)}
-  c.textAlign='left';c.globalAlpha=Math.max(0,1-Math.min(time,52-time,...[12,20,36].map(n=>Math.abs(n-time)))/.65);box(0,0,960,540);c.globalAlpha=1
+  if(memory||i===0||i===4){c.font='16px Georgia';c.fillText(memory?'MATEO ARNAL   /   CASTILE':quay?'PORT OF DEPARTURE   /   CASTILE':sea?'OFF THE KEILAN COAST':'CASTILE   /   BEFORE THE CROSSING',480,66)}
+  c.textAlign='left';c.globalAlpha=Math.max(0,1-Math.min(time,76-time,...[8,20,32,52,60].map(n=>Math.abs(n-time)))/.65);box(0,0,960,540);c.globalAlpha=1
  }
  return {draw,duration:lines.length*6}
 })();
