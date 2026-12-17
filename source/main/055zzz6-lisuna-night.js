@@ -210,7 +210,7 @@ HH.firstNight=(()=>{
       });
     }
     function lamp(){
-      scene('Kaisola','Lisuna','I used to climb up here on his shoulders to light this. The night Father went missing, Mother held me up instead.\n\nFrom the sea you can follow our lamps all the way home.', 'fear',[
+      scene('Kaisola','Lisuna','When I was small, I asked Mother how Father would know me if he came home. She said, “You’ll be the one holding the lamp.”\n\nFrom the sea you can follow our lamps all the way home.', 'fear',[
         ['Shield the flame for Aulinai.',()=>{story.lamp='shielded';depart('home')}],
         ['Pinch out the wick. Hide the path.',()=>{story.lamp='dark';depart('home')}]
       ]);
@@ -220,7 +220,7 @@ HH.firstNight=(()=>{
       const memory=story.lost?'I keep looking at the door.':story.offered?'Mother turns the piece of bread over. She knows those little half-moons in the crust.':story.knocked?'I tap twice on the table. Mother puts down the bowl.':'I nearly say her name.';
       scene('Before dawn','Lisuna',line+'\n\n'+memory,'grief',[
         ['Sit beside Mother.',()=>{
-          scene('The missing','Ralena',story.lamp==='dark'?'“I saw the light go out. For a moment I thought I’d have to add your name.”':'“I saw you turn the lamp inland. Your father used to do that. Who are you keeping it for?”','grief',[
+          scene('The missing','Ralena',story.lamp==='dark'?'“I saw the light go out. For a moment I thought I’d have to add your name.”':'“You turned the lamp inland. Who are you keeping it for?”','grief',[
             ['Tell her about Aulinai.',()=>confide(true)],
             ['“I still think he might come home.”',()=>confide(false)]
           ]);
@@ -229,8 +229,8 @@ HH.firstNight=(()=>{
     }
     function confide(trust){
       story.trust=trust;
-      const reply=trust?(story.lost?'“Then tell me what you saw. Where did you lose her?”':'“Did she know you?”'):'“Some mornings I can still hear him clearing his throat outside.”';
-      const answer=trust?(story.lost?'“At the bend. I should have run faster.”':story.offered?'“She gave me the bigger piece.”':story.knocked?'“She answered me.”':'“I don’t know. I think I frightened her.”'):'I wait for her to tell me he’s alive. She picks a grain of sand out of my hair.';
+      const reply=trust?(story.lost?'“Then tell me what you saw. Where did you lose her?”':'“Did she know you?”'):'“You asked me once if he’d know you. You never asked if you’d know him.”';
+      const answer=trust?(story.lost?'“At the bend. I should have run faster.”':story.offered?'“She gave me the bigger piece.”':story.knocked?'“She answered me.”':'“I don’t know. I think I frightened her.”'):'“I thought you’d be there to tell me.”';
       scene('The missing','Ralena',reply+'\n\n'+answer,'grief',[
         [trust?'Ask Mother to keep watch. Find Asha.':'Wait until she sleeps. Find Asha.',()=>depart('weaver')]
       ]);

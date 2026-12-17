@@ -1,0 +1,42 @@
+// Exercise the saved dawn objective against the real shore chapter without a renderer.
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
+const code=fs.readFileSync('source/main/052-homes-in-a-day-v1-6.js','utf8');
+const part=(start,end)=>{
+  const i=code.indexOf(' function '+start+'('),j=code.indexOf(' function '+end+'(',i+1);
+  assert.ok(i>=0&&j>i);
+  return code.slice(i,j);
+};
+for(const post of [undefined,'guard','alone']){
+  let saves=0,scene,regard=0;
+  const ctx={
+    P:{x:0,y:20,z:0},R:{land:{x:0,y:20,z:0},route:Array.from({length:18},(_,x)=>({x,y:20,z:0}))},
+    saveGame:()=>++saves,checkpoint63(){},campaignEvent70(){},startGeneration105:1,setTimeout(){},
+    early:()=>true,paused:false,inMenu:false,CINE84:{},CINE69:{},ACT:{},realFight837:()=>false,
+    playStoryScene69:q=>scene=q,closePanel(){},NAV69:{},campaignPerson70:()=>({}),addFriend:(_,d)=>regard+=d,toast(){}
+  };
+  vm.runInNewContext(part('dawn','film')+part('watch16','unload')+code.slice(code.indexOf(' function nightSave('),code.indexOf(' HH.shore18={nightSave')),ctx);
+  if(post){
+    ctx.R.lisuna={pending:true};
+    ctx.nightSave({leg:'ridge',story:{cord:'wrist',trust:false}});
+    ctx.R=JSON.parse(JSON.stringify(ctx.R));
+    assert.equal(ctx.R.lisuna.leg,'ridge');
+    ctx.R.lisuna={...ctx.R.lisuna.story,post};
+  }
+  ctx.dawn();ctx.watch16();
+  assert.equal(scene,undefined);
+  if(!post){assert.equal(ctx.R.watch16,undefined);continue}
+  assert.equal(ctx.R.watch16.x,12);
+  ctx.P.x=12;ctx.P.y=12;ctx.watch16();assert.equal(scene,undefined);
+  ctx.P.y=20;ctx.watch16();assert.ok(scene.mission);
+  assert.match(scene.line,post==='guard'?/Two sets/:/One set/);
+  assert.match(scene.line,/ochre/);
+  const i=Number(post==='guard');
+  scene.choices[i].run();scene.choices[1-i].run();
+  assert.equal(ctx.R.order16,i?'show':'hide');
+  assert.equal(ctx.R.watch16,undefined);assert.equal(regard,i?1:-1);assert.equal(saves,3);
+}
+console.log('PASS pending leg, compatible old arrival, lookout distance and both irreversible answers');
+
+const night=fs.readFileSync('source/main/055zzz6-lisuna-night.js','utf8');
+assert.doesNotMatch(night,/on his shoulders|the night Father went missing/i);
+assert.match(night,/how Father would know me/);

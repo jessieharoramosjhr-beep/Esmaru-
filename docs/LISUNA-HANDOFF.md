@@ -22,3 +22,9 @@ The Lamp Stays Lit is embedded in game/lisuna-opening.mp4. See tools/lisuna/scor
 The arrival input now waits for a neutral stick before menu navigation. Syntax passed. The new run is pending. A held stick must never change the default dialogue answer as control switches to a scene. The test allows additional time on long randomly generated paths.
 
 565c712 passed the full warning route by virtual controller from supper to the canoe, including all four new walks and the 0.8 playback rate. This checkpoint adds the six-second final cut, changes the first dawn objective in 052 to lookout, and stores order16 when Mateo answers Gil. 055h uses it at contact. Syntax passed. SECRET=1 RETURN_SHOTS=1 is testing the alternate route now. The test uses a positioning fixture to reach the dawn tracks and the optional later body. Check resume and new screenshots, especially randomized shore views. The film itself is skipped with B after the speed check.
+
+## Current direction supersedes the earlier handoff timing
+
+Lisuna's father was killed before she was born. Read LISUNA.md before writing scenes. The erroneous shared childhood memory is replaced with her question to Mother. The film already gives her uncertainty correctly. The vigil test checks this and both lookout answers.
+
+The author chose several days with exploration between missions, the search leading to a household secretly feeding a turned loved one, and a choice to conceal it despite risk to another person. Split Mateo's history into triggered memories after this act. The alternate test reached the lamp but stalled near the home waypoint on one generated island. Fix steering, verify both branches, then update the handoff.
