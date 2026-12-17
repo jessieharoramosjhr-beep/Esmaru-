@@ -59,7 +59,7 @@ const LISUNA_VOICE = (() => {
     if (!running || inMenu || paused || (acc += dt) < .5) return;
     const step = acc; acc = 0;
     const st = api.state; if (st.cool > 0) { st.cool -= step; return; }
-    const e = LISUNA_HOME.entity(); if (!e || e.dead || e.hidden) return;
+    const e = LISUNA_HOME.entity(); if (!e || e.dead || e.hidden || LISUNA_HOME.hidden()) return;
     const d = Math.hypot(e.x - P.x, e.z - P.z); if (d > 12 || Math.abs(e.y - P.y) > 4) return;
     const m = mother(), rel = (law.rel && law.rel[e.v.name]) || 0;
     if (!m && (LISUNA_HOME.mother() || (typeof CEM63 !== 'undefined' && CEM63.people.some(g => g.n === 'Mira Vale'))) && d < 7 && !once('lisunaGrief')) {
@@ -69,9 +69,9 @@ const LISUNA_VOICE = (() => {
       if (say(e, 'lisunaAsk', 'The Castilian came near my mother\'s house. I asked him what he knows.')) { st.met = true; try { law.rel[e.v.name] = rel; } catch (_) {} }
       return;
     }
-    const warn = (() => { try { return HH.shore18.state().lisuna?.warning; } catch (_) { return null; } })();
+    const warn = (() => { try { const shore = HH.shore18.state(); return shore.firstArrival === dayCount ? shore.lisuna?.warning : null; } catch (_) { return null; } })();
     if (warn === 'ship' && d < 8 && !st.warned) { if (say(e, 'lisunaShip', 'I told the Castilian about the ship I saw on the sea.')) st.warned = true; return; }
-    if (warn && st.warned && d < 8 && !st.tonight) { if (say(e, 'lisunaTonight', 'I told him the others will come to the beach at night.')) st.tonight = true; return; }
+    if (warn === 'boat' && d < 8 && !st.tonight) { if (say(e, 'lisunaTonight', 'I told him the others will come to the beach at night.')) st.tonight = true; return; }
     if (night() && paleNear(e, 26) && !once('lisunaPale')) { say(e, 'lisunaPale', 'The Pale came near the houses. I called the Castilian home.'); return; }
     if (night() && m && m.v.home != null && d < 5 && !once('lisunaGround')) {
       const h = (typeof homeOf === 'function') ? homeOf(e) : null, c = h && (h.door || h); /* homeOf: {x, z, door}, or [x, y, z] */

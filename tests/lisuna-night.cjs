@@ -1,6 +1,8 @@
 // Run from the repository root. CHROME=/usr/bin/chromium node tests/lisuna-night.cjs
+// SECRET=1 takes the noisy, silent route. SHOTS=1 refreshes the warning route screenshots.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('playwright'), pad=require('./xbox-pad.cjs');
+const secret=process.env.SECRET==='1';
 const root=path.resolve('game');
 const server=http.createServer((req,res)=>{
   const f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
@@ -29,6 +31,7 @@ const server=http.createServer((req,res)=>{
     const ev=s=>page.evaluate(s=>__fix111.ev(s),s);
     const press=b=>pad.press(page,b,95);
     const shot=async name=>{
+      if(secret || !process.env.SHOTS)return;
       fs.mkdirSync('qa/lisuna',{recursive:true});
       await page.screenshot({path:'qa/lisuna/'+name+'.png'});
     };
@@ -43,20 +46,37 @@ const server=http.createServer((req,res)=>{
       console.log(current);assert.match(current,label);await press(b);
     };
     await shot('supper');assert.equal(await ev('HH.lisuna.error'),null);
-    await step(/Wrap/);await step(/Pass/);await step(/lamp/);await step(/Follow/);
-    await step(/bread/);await step(/Tap/);await step(/tracks/);
-    await shot('surf');
-    for(let i=0;i<3;i++){
-      await press(pad.DOWN);await step(/Wait for/);
-      await page.waitForFunction(()=>!document.querySelector('#lisunaNight nav').hidden);
+    if(secret){
+      const second=async label=>{await press(pad.DOWN);await step(label)};
+      await second(/Give Mother/);await step(/Pass/);await second(/branch/);await step(/Follow/);
+      await second(/Whisper/);await step(/tracks/);
+      const crossAt=async safe=>{
+        await page.waitForFunction(safe=>{
+          const percent=parseFloat(document.querySelector('.wash i').style.left);
+          return safe?percent>=36&&percent<54:percent<18;
+        },safe);
+        await step(/Cross/);
+      };
+      await crossAt(false);await step(/Move on/);
+      await crossAt(true);await crossAt(true);
+      await second(/Get clear/);await second(/Keep the trail/);
+    }else{
+      await step(/Wrap/);await step(/Pass/);await step(/lamp/);await step(/Follow/);
+      await step(/bread/);await step(/Tap/);await step(/tracks/);
+      await shot('surf');
+      for(let i=0;i<3;i++){
+        await press(pad.DOWN);await step(/Wait for/);
+        await page.waitForFunction(()=>!document.querySelector('#lisunaNight nav').hidden);
+      }
+      await step(/Stay/);await step(/Warn/);await shot('warning');
     }
-    await step(/Stay/);await step(/Warn/);await shot('warning');await step(/Continue/);
+    await step(/Continue/);
     await page.waitForFunction(()=>document.querySelector('#secondKnock video')?.src.includes('alvaro'));
     await press(pad.B);await page.waitForSelector('#screen [data-own16]');console.log("Before you sail visible");
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForFunction(()=>window.__fix111?.ev('HH.shore18.early()'),null,{timeout:120000});
     const result=await ev('HH.shore18.state().lisuna');console.log(result);
-    assert.deepEqual(result,{told:true,bread:true,knocked:true,noise:0,warning:'boat'});
+    assert.deepEqual(result,secret?{told:false,bread:false,knocked:false,noise:1,warning:'silent'}:{told:true,bread:true,knocked:true,noise:0,warning:'boat'});
     assert.deepEqual(errors,[]);
     console.log('PASS Xbox supper to canoe');
   }finally{await browser.close()}

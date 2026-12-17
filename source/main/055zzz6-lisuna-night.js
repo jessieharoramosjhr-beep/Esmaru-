@@ -52,7 +52,9 @@ HH.firstNight=(()=>{
       buttons[focus].scrollIntoView({block:'nearest'});
     }
     function scene(title,speaker,text,mood,options){
-      face.mood=mood;face.speech=speaker==='Lisuna'?face.time+Math.min(6,text.length*.052):0;
+      face.mood=mood;
+      const spoken=speaker==='Lisuna'&&text.match(/^“([^”]+)/)?.[1];
+      face.speech=spoken?face.time+Math.min(6,spoken.length*.062):0;
       el('h2').textContent=title;el('small').textContent=speaker;el('p').textContent=text;
       el('.pace').replaceChildren();walk=null;choices=options;
       const nav=el('nav');nav.replaceChildren();
@@ -134,7 +136,7 @@ HH.firstNight=(()=>{
     }
     function end(warning){
       story.warning=warning;
-      const line=warning==='silent'?'I tell Mother I lost the trail. I say nothing about the ship.':warning==='boat'?'I draw the second landing in the ash. Mother sends runners to the spring.':'I tell them about the ship. Nobody waits for me to finish before they start shuttering the lamps.';
+      const line=warning==='silent'?(story.told?'I tell Mother I lost the trail. I say nothing about the ship.':'“It was only a branch, Mother.”\n\nI wash the black sand off my feet before she can see it.'):warning==='boat'?'I draw the second landing in the ash. Mother sends runners to the spring.':'I tell them about the ship. Nobody waits for me to finish before they start shuttering the lamps.';
       scene('Before dawn','Lisuna',line+'\n\n'+(story.told?'Mother has kept one lamp for me.':'Mother is still holding the bowl.'),'grief',[
         ['Continue to the crossing.',()=>{exit();next(story)}]
       ]);
