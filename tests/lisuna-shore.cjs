@@ -1,0 +1,41 @@
+// node tests/lisuna-shore.cjs — check the actual GLB data and route hooks without generating an island.
+const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
+const file = fs.readFileSync('game/models/lisuna/Lisuna-rig.glb');
+const g = JSON.parse(file.subarray(20,20+file.readUInt32LE(12)));
+assert.equal(g.skins[0].joints.length,20);
+assert.deepEqual(g.animations.map(a=>a.name),['Watch','Retreat']);
+const hooks={},route=Array.from({length:32},(_,i)=>({x:0,y:1,z:i+1}));
+const HH={on:(id,f)=>hooks[id]=f,shore18:{early:()=>true,state:()=>({land:{x:0,z:0},route})},contact18:{seen:()=>true}};
+let draws=0,uploaded=0;
+const gl=new Proxy({drawElements:()=>draws++,uniformMatrix4fv:(_,__,m)=>{
+  if(m.length===320){assert.ok(m.every(Number.isFinite));uploaded++}
+}}, {get:(obj,k)=>obj[k]||(()=>{})});
+const context={HH,gl,Blob,TextDecoder,fetch:async()=>({ok:true,arrayBuffer:async()=>file.buffer.slice(file.byteOffset,file.byteOffset+file.length)}),
+  createImageBitmap:async()=>({close(){}}),L116:{mk0:()=>({u:{},a:{}})},FOGF:'',running:true,paused:false,
+  IN:{},S:{},CINE69:{},CINE84:{},P:{x:0,y:1,z:0},inMenu:false,bmOn:false,lookDir:()=>[0,0,1],extReset(){},
+  mVP:[],camEx:0,camEy:2,camEz:0,enableAttrs(){},restoreProgE(){},frusSphere:()=>true,setFogU(){},
+  clamp:(v,a,b)=>Math.max(a,Math.min(v,b))};
+const source=fs.readdirSync('source/main');
+const read=p=>fs.readFileSync('source/main/'+source.find(f=>f.startsWith(p)),'utf8');
+const math=read('010-').split('const HM4=')[1].split('function mM(');
+vm.runInNewContext('const HM4='+math[0]+'function mM('+math[1].split('\n')[0]+'\n'+
+  read('000-start').match(/function mmul\([^}]+}/)[0]+'\n'+read('031-narr').match(/function c117TRS\([^}]+}/)[0]+'\n'+read('055zzz5-'),context);
+const tick=()=>hooks['tick:after'](.05),draw=()=>hooks['drawAmbient:after']({sk:{}});
+tick();
+setImmediate(()=>{
+  assert.equal(HH.lisuna.error,null);
+  tick();draw();
+  assert.equal(HH.lisuna.state().run,false);
+  context.paused=true;for(let i=0;i<50;i++)tick();
+  assert.equal(HH.lisuna.state().run,false);context.paused=false;
+  for(let i=0;i<45;i++)tick();
+  draw();assert.ok(HH.lisuna.state().run&&HH.lisuna.state().z>12);
+  assert.equal(HH.lisuna.error,null);assert.equal(draws,6);assert.equal(uploaded,2);
+  const save=()=>hooks['extSave:filter']({});
+  const saved=save();context.extReset();assert.equal(HH.lisuna.state(),null);
+  hooks['extLoad:after'](saved);tick();assert.ok(HH.lisuna.state().z>saved.lisunaShore.z);
+  for(let i=0;i<90;i++)tick();
+  const left=save();assert.ok(left.lisunaShore.gone);context.extReset();hooks['extLoad:after'](left);tick();draw();
+  assert.equal(draws,6);
+  console.log('PASS watch, pause, retreat, finite joint matrices, save/load and departure');
+});
