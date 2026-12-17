@@ -10,7 +10,8 @@ const ALVARO_FILM=(()=>{
  'SAILOR    Don Álvaro. Shall we put in here?',
  'MATEO    Wait for my word.'
  ];
- function draw(c,time){
+ function draw(c,seconds){
+  const time=seconds*2/3; // Six seconds per line, preserving the original cuts.
   const memory = time<12 || (time>=20 && time<28);
   const t=time<12?0:time<20?time-12:time<28?8:time-20;
   const i=Math.floor(t/4),sea=i>=4,u=t%4,K='#090d13',G='#ffce8f',S=Math.sin;
@@ -79,5 +80,5 @@ const ALVARO_FILM=(()=>{
   if(memory||i===0||i===4){c.font='16px Georgia';c.fillText(memory?(time<12?'MATEO ARNAL   /   THIRTEEN':'YEARS BEFORE THE WAGONS'):sea?'OFF THE KEILAN COAST':'CASTILE   /   BEFORE THE CROSSING',480,66)}
   c.textAlign='left';c.globalAlpha=Math.max(0,1-Math.min(time,52-time,...[12,20,28,36].map(n=>Math.abs(n-time)))/.65);box(0,0,960,540);c.globalAlpha=1
  }
- return {draw,duration:52}
+ return {draw,duration:78}
 })();

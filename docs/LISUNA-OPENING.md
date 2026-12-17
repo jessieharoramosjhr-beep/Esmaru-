@@ -21,5 +21,5 @@ node tools/lisuna/render.cjs | ffmpeg -y -f image2pipe -framerate 12 -vcodec mjp
 
 ```sh
 python3 tools/lisuna/score.py --alvaro
-node tools/lisuna/render.cjs --alvaro | ffmpeg -y -f image2pipe -framerate 12 -vcodec mjpeg -i - -i /tmp/alvaro.wav -t 52 -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags faststart game/alvaro-opening.mp4
+node tools/lisuna/render.cjs --alvaro | ffmpeg -y -f image2pipe -framerate 12 -vcodec mjpeg -i - -i /tmp/alvaro.wav -t 78 -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags faststart game/alvaro-opening.mp4
 ```
