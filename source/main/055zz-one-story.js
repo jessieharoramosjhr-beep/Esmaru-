@@ -25,7 +25,7 @@ const STORY1 = (() => {
   const ts = titleScreen; titleScreen = function () { const r = ts.apply(this, arguments); title(); setTimeout(title, 0); setTimeout(title, 300); return r; };
   const sc = startCampaign70; startCampaign70 = function (r0) {
     const r = sc.apply(this, arguments);
-    if (r && r0 !== 'darkPath') { try { pendingName = NAME; metaSet(curSlot, { name: NAME }); } catch (_) {} api.fork = null; api.asked = false; api.nudged = false; api.unloadedAt = 0; }
+    if (r && r0 !== 'darkPath') { try { pendingName = NAME; metaSet(curSlot, { name: NAME }); } catch (_) {} road={answers:[],day:null}; api.fork = null; api.asked = false; api.nudged = false; api.unloadedAt = 0; }
     return r;
   };
   /* a new story on the title's small island reloads the page to resize it (009) and comes back through startGame, not
@@ -33,7 +33,7 @@ const STORY1 = (() => {
   const fs0 = finishStart; finishStart = function (loaded) {
     const fresh = !loaded && campaignIntent70 && !(typeof HR3 !== 'undefined' && HR3.start) && CITY112.want !== 'darkPath';
     const r = fs0.apply(this, arguments);
-    if (fresh) { try { pendingName = NAME; metaSet(curSlot, { name: NAME }); } catch (_) {} api.fork = null; api.asked = false; api.nudged = false; api.unloadedAt = 0; }
+    if (fresh) { try { pendingName = NAME; metaSet(curSlot, { name: NAME }); } catch (_) {} road={answers:[],day:null}; api.fork = null; api.asked = false; api.nudged = false; api.unloadedAt = 0; }
     return r;
   };
   /* ---------- the fork at the landing ---------- */
@@ -124,9 +124,45 @@ const STORY1 = (() => {
   }, { id: 'story1/fork', owner: 'lead', order: 99300 });
   /* talking to a shipmate also asks it (if you walked away) */
   HH.on('actionsFor:filter', a => { try { if (Array.isArray(a) && due() && tgtEnt?.v && ASKERS.includes(tgtEnt.v.name)) a.unshift({ n: 'What we came for', story105: true, fn: () => ask(tgtEnt) }); } catch (_) {} return a; }, { id: 'story1/talk', owner: 'lead', order: 99301 });
+  // Fragments at the water. Keep the robbery private, outside the public journal.
+  const ford = [
+    ['The knocking', 'Water under the boards. Three knocks. For a moment the canoe is gone. The second wagon lies on its side in the ford. A man underneath it is knocking with his ring.',
+      'Put your ear to the boards', '“Mind my hand,” he says. Very politely. As if you were helping him down from a horse.',
+      'Look for Gil', 'Gil is waist deep in the ford, counting the sacks that got away. He has always been quick at sums. It is almost all you know about him.'],
+    ['Before it tipped', 'The wheel catches in a rut. Don Álvaro reaches past you for the reins. You shove him out of your way. His heel slips. The wagon rolls over him. You meant to get past him.',
+      'Remember the weight', 'You and Gil lift until your fingers bleed. When the axle finally rises, the knocking has stopped.',
+      'Remember the silence', 'You keep shouting for Gil to lift with you. He already is. The voice you can no longer hear is the one under the wagon.'],
+    ['The first order', 'At the gate a boy holds out his hand for the toll. You know that hand. At eight you stood outside a kitchen with yours out until the cook tipped the scraps into the mud. You show the boy the dead man’s seal.',
+      'Remember what you said', '“Open it.” He opens the gate. You make him shut it and open it again.',
+      'Remember what Gil said', '“It was open, Mateo. Why make him do it twice?” You let Gil wait for an answer all the way to the coast.'],
+    ['Your usual place', 'The boy at the gate has your hands at thirteen. By then you slept wherever you could. For weeks a man at the inn kept a stool for you by the fire. One evening he asked you to steal a purse from a sleeping guest.',
+      'Remember the people who took you in', 'You never knew your parents. You remember a woman who warmed your shirt by the fire. A man who cut your hair with his sheep shears. In every house you slept with your shoes beside you.',
+      'Remember the next evening', 'You brought him the purse. He put it away without counting. “Where were you yesterday, lad? Your supper went cold.” Ten years later you can still hear it. Somebody had noticed you were gone.']
+  ];
+  let road={answers:[],day:null};
+  function readyRoad(){
+    return api.asked && road.answers.length<ford.length && road.day!==dayCount &&
+      campaignOn70() && playerDNA()?.castId==='pc.founder' && !P.dead && !ACT.cur && !realFight837();
+  }
+  function remember(){
+    if(!readyRoad())return;
+    const i=road.answers.length, f=ford[i];
+    const finish=choice=>{
+      if(!readyRoad()||road.answers.length!==i)return;
+      road.answers.push(choice);road.day=dayCount;
+      panel70(f[0],'<p>'+f[3+choice*2]+'</p>',[['fordReturn','Back to the water',()=>{closePanel();saveGame(false);}]]);
+    };
+    panel70(f[0],'<p>'+f[1]+'</p>',[['fordListen',f[2],()=>finish(0)],['fordLook',f[4],()=>finish(1)],['fordLeave','Let it pass',closePanel]]);
+  }
+  api.readyRoad=readyRoad;api.remember=remember;
+  HH.on('actionsFor:filter',a=>{
+    if(Array.isArray(a)&&a.some(o=>o.n==='Look at your reflection')&&readyRoad())
+      a.push({n:'Remember the ford',ic:'',fn:remember});
+    return a;
+  },{id:'story1/ford',owner:'lead',order:250011});
   /* saved with the game */
-  HH.on('extSave:filter', d => { try { d.story1 = { fork: api.fork, asked: api.asked, when: api.when || null }; } catch (_) {} return d; }, { id: 'story1/save', owner: 'lead', order: 99302 });
-  HH.on('extLoad:after', function (d) { const s = d && d.story1; api.fork = s ? s.fork : null; api.when = s ? s.when : null; api.nudged = false; api.unloadedAt = 0;
+  HH.on('extSave:filter', d => { try { d.story1 = { road:{answers:road.answers.slice(),day:road.day}, fork: api.fork, asked: api.asked, when: api.when || null }; } catch (_) {} return d; }, { id: 'story1/save', owner: 'lead', order: 99302 });
+  HH.on('extLoad:after', function (d) { const s = d && d.story1; road={answers:Array.isArray(s?.road?.answers)?s.road.answers.slice(0,ford.length):[],day:s?.road?.day??null}; api.fork = s ? s.fork : null; api.when = s ? s.when : null; api.nudged = false; api.unloadedAt = 0;
     /* a save from before the merge has already chosen its route at the menu, and a game past the landing is not asked */
     let past = true; try { const st = HH.shore18?.state(); past = !st || !st.on || !!st.met; } catch (_) {}
     api.asked = s ? !!s.asked : (past || dark()); }, { id: 'story1/load', owner: 'lead', order: 99303 });

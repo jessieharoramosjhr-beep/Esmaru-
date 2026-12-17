@@ -71,25 +71,24 @@ const ALVARO_LIFE16 = (() => {
      the angry «even the plants…» is the one for a second hurt from a plant within five minutes (not twice in two). ---------- */
   const thorn = { last: '', hist: [], heard: {} };
   api.thorn = thorn;
+  PALE_VOICE.thornVoice = true;
+  const resetVoice = PALE_VOICE.reset;
+  PALE_VOICE.reset = function () { thorn.clearAt = 0; return resetVoice.apply(this,arguments); };
   const W = { scratch: { thornMadre: 3, thornPlant: 3, thornSpines: 3, thornHiss: 3, thornCry: 1, thornIsland: .6 },
               stab:    { thornCry: 4, thornHiss: 2, thornMadre: 2, thornPlant: 1, thornSpines: 1, thornIsland: .6 },
               again:   { thornIsland: 6, thornMadre: 1, thornPlant: 1, thornSpines: 1, thornCry: 1, thornHiss: 1 } };
-  function plantHurt(kind, what) { const t = now(); while (thorn.hist.length && t - thorn.hist[0] > 300) thorn.hist.shift(); thorn.hist.push(t);
+  function plantHurt(kind, what) { const t = now();
+    const repeated = t < (thorn.clearAt || 0);
+    thorn.clearAt = t + 35;
+    if (repeated || PALE_VOICE.hurt.open) return '';
+    while (thorn.hist.length && t - thorn.hist[0] > 300) thorn.hist.shift(); thorn.hist.push(t);
     const w = W[thorn.hist.length >= 2 && t - (thorn.islandT || -1e9) > 120 ? 'again' : kind] || W.scratch, un = k => thorn.heard[k] ? 1 : 4; let sum = 0;
     for (const k of THORN) if (k !== thorn.last) sum += w[k] * un(k);
     let r = Math.random() * sum, key = THORN[0]; for (const k of THORN) { if (k === thorn.last) continue; r -= w[k] * un(k); if (r <= 0) { key = k; break; } }
-    try { PALE_VOICE.hurt.hp = +P.hp || 0; PALE_VOICE.hurt.open = false; } catch (_) {}   /* the plant's hurt is this line, not the plain grunt: taken out of the watcher's count */
-    try { PALE_VOICE.hurt.quietUntil = Math.max(PALE_VOICE.hurt.quietUntil || 0, (typeof PALE_VOICE.now === 'function' ? PALE_VOICE.now() : t) + 3); } catch (_) {}
     thorn.t = t; if (say(key, 'plant ' + what)) { thorn.last = key; if (key === 'thornIsland') thorn.islandT = t; thorn.heard[key] = (thorn.heard[key] || 0) + 1; return key; } return ''; }
   api.plantHurt = plantHurt;
-  /* the cardón's milk and a sting keep burning a little after the line (055zg's burn); that is the same hurt, not a new one */
-  /* the cardón's milk keeps burning after the scratch (055zg: burnStep takes a whole point of health at a time for some 20 s),
-     and a sting the same; each point was answered by the plain «¡Ah, mierda!». While a plant burn or sting is on him, a
-     light hurt is the plant: no grunt, and now and then (not within 12 s of the last) one of the thorn lines */
-  { const gr = PALE_VOICE.grade; if (typeof gr === 'function') PALE_VOICE.grade = function (took, left) {
-      try { let plant = now() - (thorn.t || -1e9) < 8; try { if (typeof HZ !== 'undefined' && (HZ.burn > 0 || HZ.sting > 0)) plant = true; } catch (_) {}
-        if (took < 3 && plant) { if (now() - (thorn.t || -1e9) > 12 && Math.random() < .5) Promise.resolve().then(() => plantHurt('scratch', 'milk burns')); return 'plantBurn'; } } catch (_) {}   /* no such line: the grunt stays quiet */
-      return gr.apply(this, arguments); }; }
+  // The injury watcher subtracts actual scratch and sap damage. Never reset
+  // the health baseline here, since another injury can land in the same tick.
   if (typeof tick119 === 'function') { const old = tick119; tick119 = function () { const s0 = F119.scratchT; const r = old.apply(this, arguments); try { if (F119.scratchT !== s0) plantHurt('scratch', 'cardon'); } catch (_) {} return r; }; }
   /* every other plant that hurts him, by the coast-hazard rules (055zg, CoastHazards.plantHit): the spiny rush on wet
      ground, a young palm's spines (pushing through or picking), cutting a cardón (its milk), the tajinaste's itch, a

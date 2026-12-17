@@ -45,7 +45,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* X: kick */
   await press(2); await wait(300); c = await calls(); const k = has(c, 'melee111'); ok(k && k[1][0] === true && !k[1][1], 'X kicks ' + JSON.stringify(k));
   /* RT: the right hand strikes */
-  await press(7); await wait(300); c = await calls(); const s = has(c, 'melee111'); ok(s && s[1][0] === false, 'RT strikes with the right hand ' + JSON.stringify(s));
+  await frames(4); await press(7); await frames(3); await wait(300); c = await calls(); const s = has(c, 'melee111'); ok(s && s[1][0] === false, 'RT strikes with the right hand ' + JSON.stringify(s));
   /* LB / RB: step aside to that shoulder's side (out of a fight too) */
   await G(`(CB.dodgeCd=0,P.stam=100,1)`); await press(4); await wait(250); c = await calls(); const dl = has(c, 'cbDodge');
   await G(`(CB.dodgeCd=0,P.stam=100,1)`); await press(5); await wait(250); c = await calls(); const dr = has(c, 'cbDodge');

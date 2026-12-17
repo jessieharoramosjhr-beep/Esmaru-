@@ -18,7 +18,9 @@ const SISTERS16 = (() => {
     try {
       const root = typeof scr !== 'undefined' && scr ? scr : document.getElementById('screen'); if (!root) return go(null);
       api.asked++; ss.set(SK + 'n', String(api.asked));
-      root.innerHTML = '<div class="panel sisters16" style="max-width:620px">' +
+      // The title hides every panel child outside its own menu, including this question.
+      menuChrome94(false);
+      root.innerHTML = '<div class="panel sisters16" style="max-width:620px;pointer-events:auto">' +
         '<h2>Before you sail</h2>' +
         '<p>In Seville you bought two island women, sisters, to speak to the islanders for you. Raiders took them from some island’s coast as children; they grew up in a lord’s kitchen on Lanzarote and were sold on. They are twenty-four and twenty-one.</p>' +
         '<p><b>Do you own slaves?</b></p>' +

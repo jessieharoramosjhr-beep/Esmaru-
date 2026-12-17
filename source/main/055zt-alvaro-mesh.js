@@ -65,7 +65,8 @@ const ALVARO_MESH=(()=>{
  bool shoe=r>6.5&&r<7.5||r>5.5&&r<6.5&&y<uWear.w;
  if(uCover>.5&&!shoe&&(torso||sleeve||pants)){gl_FragColor=vec4(post(uUnder*(uSky*max(.16,uAmbient)*.55+.35)*max(.6,uLevel),vD),uAlpha);return;}
  if(uWear.x>.5&&(torso||sleeve)||uWear.z>.5&&pants||uWear.w>.01&&shoe)discard;}
- if(uCut>-9.&&vFace.y>uCut)discard;
+ // Keep the root layer intact. Follow the supplied cap tilt and asymmetrical rim in head space.
+ if(uCut>-9.&&uHair<1.5&&vFace.y>uCut+.017+.16*vFace.z-.11*vFace.x)discard;
  vec3 n=normalize(vN);${deriv?`if(uHair<1.5){vec3 pX=dFdx(vP),pY=dFdy(vP);vec2 tX=dFdx(vUV),tY=dFdy(vUV);vec3 T=pX*tY.y-pY*tX.y,B=-pX*tY.x+pY*tX.x;float inv=inversesqrt(max(dot(T,T),dot(B,B))+.000001);vec3 nm=texture2D(uNormal,vUV).xyz*2.-1.;nm.y=-nm.y;float abs16=1.-uGut*clamp(vBody.y/.45,0.,1.)*float(vBody.y<.5)*float(uHair<.5);n=normalize(n*max(.2,nm.z)+(T*inv*nm.x+B*inv*nm.y)*.65*abs16);}`:''}
  vec3 c=uHair>1.5?vec3(.07,.035,.018):texture2D(uAlbedo,vUV).rgb;if(uHair<.5&&vFace.w>.7&&vFace.z<-.065){float mark=1.-smoothstep(.00065,.00115,length(vFace.xy-vec2(.047,.058)));c=mix(c,c*vec3(.28,.23,.20),mark*.9);}float diff=max(0.,(dot(n,normalize(uLight))+.15)/1.15);
  vec3 lit=uSky*max(.16,uAmbient)*.55+vec3(1.,.94,.84)*diff*max(.1,uKeyStrength)*.95;

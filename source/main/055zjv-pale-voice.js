@@ -114,7 +114,7 @@ const PALE_VOICE = (() => {
     // Health also regenerates a little each frame; that only moves the baseline and must not close or skip a hit.
     const drop = hurt.hp - hp - plants; hurt.hp = hp;
     if (drop >= .9) { if (!hurt.open) { hurt.open = true; hurt.sum = 0; hurt.t = now(); } hurt.sum += drop; }
-    if (touched && hp > 0) brush();
+    if (touched && hp > 0 && !api.thornVoice) brush();
     if (!hurt.open) return;
     // Real seconds, not frames: a slow phone at 15 fps must not delay the cry.
     if (now() - hurt.t < .35) return;

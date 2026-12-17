@@ -1,0 +1,63 @@
+// Run from the repository root. CHROME=/usr/bin/chromium node tests/lisuna-night.cjs
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
+const {chromium}=require('playwright'), pad=require('./xbox-pad.cjs');
+const root=path.resolve('game');
+const server=http.createServer((req,res)=>{
+  const f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+  if(!f.startsWith(root+path.sep)){res.writeHead(403);return res.end()}
+  fs.readFile(f,(e,b)=>{
+    if(e){res.writeHead(404);return res.end()}
+    const mime={'.js':'text/javascript','.mp4':'video/mp4','.m4a':'audio/mp4','.html':'text/html','.css':'text/css','.json':'application/json'};
+    res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.end(b);
+  });
+});
+(async()=>{
+  await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
+  const browser=await chromium.launch({executablePath:process.env.CHROME,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
+  try{
+    const ctx=await browser.newContext({viewport:{width:1040,height:620},serviceWorkers:'block'});
+    await pad.install(ctx);
+    await ctx.addInitScript(()=>{
+      window.__HH_TEST=1;
+      localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:1,reduce:true}));
+      // Avoid rendering the unrelated title background in software. Keep portrait rendering on.
+      const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('render=function(){}')}},10);
+    });
+    const page=await ctx.newPage(),errors=[];
+    page.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});
+    page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text())){console.log(m.text());errors.push(m.text())}});
+    const ev=s=>page.evaluate(s=>__fix111.ev(s),s);
+    const press=b=>pad.press(page,b,95);
+    const shot=async name=>{
+      fs.mkdirSync('qa/lisuna',{recursive:true});
+      await page.screenshot({path:'qa/lisuna/'+name+'.png'});
+    };
+    await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
+    await page.waitForFunction(()=>!document.querySelector('#boot110')&&document.querySelector('#newCampaign70')?.innerText.includes('The Story'),null,{timeout:90000});
+    assert.ok(await pad.choose(page,'The Story','#screen'));
+    await page.waitForSelector('#secondKnock');
+    await press(pad.A);await page.waitForSelector('#lisunaNight');
+    await page.waitForTimeout(1600);
+    const step=async(label,b=pad.A)=>{
+      const current=await page.locator('#lisunaNight [aria-current=true]').textContent();
+      console.log(current);assert.match(current,label);await press(b);
+    };
+    await shot('supper');assert.equal(await ev('HH.lisuna.error'),null);
+    await step(/Wrap/);await step(/Pass/);await step(/lamp/);await step(/Follow/);
+    await step(/bread/);await step(/Tap/);await step(/tracks/);
+    await shot('surf');
+    for(let i=0;i<3;i++){
+      await press(pad.DOWN);await step(/Wait for/);
+      await page.waitForFunction(()=>!document.querySelector('#lisunaNight nav').hidden);
+    }
+    await step(/Stay/);await step(/Warn/);await shot('warning');await step(/Continue/);
+    await page.waitForFunction(()=>document.querySelector('#secondKnock video')?.src.includes('alvaro'));
+    await press(pad.B);await page.waitForSelector('#screen [data-own16]');console.log("Before you sail visible");
+    assert.ok(await pad.choose(page,'^No','#screen'));
+    await page.waitForFunction(()=>window.__fix111?.ev('HH.shore18.early()'),null,{timeout:120000});
+    const result=await ev('HH.shore18.state().lisuna');console.log(result);
+    assert.deepEqual(result,{told:true,bread:true,knocked:true,noise:0,warning:'boat'});
+    assert.deepEqual(errors,[]);
+    console.log('PASS Xbox supper to canoe');
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());
