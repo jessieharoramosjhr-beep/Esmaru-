@@ -132,7 +132,7 @@ HH.lisuna = (() => {
     gl.bindBuffer(gl.ARRAY_BUFFER,model.parts[0].attrs[0]);
     gl.bufferSubData(gl.ARRAY_BUFFER,f.first*4,f.work);
   }
-  const W16=new Float32Array(16),L16=new Float32Array(16),P16=new Float32Array(16);
+  const SIZES=[3,3,2,4,4],W16=new Float32Array(16),L16=new Float32Array(16),P16=new Float32Array(16);
   function pose(a){
     const {bones,clips,palette}=model;
     for(const track of clips[a.run?1:0]){
@@ -172,7 +172,7 @@ HH.lisuna = (() => {
       for(const p of parts){
         const f=model.face;gl.uniform4f(u.face,p===parts[0]?1:0,f.weights.eyeBlinkLeft,f.gaze,f.weights.jawOpen);
         gl.bindTexture(gl.TEXTURE_2D,p.tx);
-        p.attrs.forEach((b,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(ids[i],[3,3,2,4,4][i],i===3?gl.UNSIGNED_BYTE:gl.FLOAT,false,0,0)});
+        for(let i=0;i<p.attrs.length;i++){gl.bindBuffer(gl.ARRAY_BUFFER,p.attrs[i]);gl.vertexAttribPointer(pr.ids[i],SIZES[i],i===3?gl.UNSIGNED_BYTE:gl.FLOAT,false,0,0)}
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,p.ib);gl.drawElements(gl.TRIANGLES,p.n,gl.UNSIGNED_SHORT,0);
       }
       if(!a.portrait)api.draws++;

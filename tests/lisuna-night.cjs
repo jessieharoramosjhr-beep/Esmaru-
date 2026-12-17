@@ -13,7 +13,7 @@ const server=http.createServer((req,res)=>{
 });
 (async()=>{
   await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
-  const browser=await chromium.launch({executablePath:process.env.CHROME,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
+  const browser=await chromium.launch({...(process.env.CHROME?{executablePath:process.env.CHROME}:process.env.FULL!=='0'?{channel:'chromium'}:{}),args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
   try{
     const ctx=await browser.newContext({viewport:{width:1040,height:620},serviceWorkers:'block'});
     await pad.install(ctx);
