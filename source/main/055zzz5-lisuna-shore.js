@@ -32,7 +32,9 @@ HH.lisuna = (() => {
         if(i===2)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([25,20,19,255]));
         else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,images[i]);
         for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+        const mip=i===0 || typeof gl.texStorage2D==='function';
+        if(mip)gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
         return {tx,attrs:[upload(a.POSITION),upload(a.NORMAL),upload(a.TEXCOORD_0),upload(a.JOINTS_0),upload(a.WEIGHTS_0)],ib:upload(p.indices,gl.ELEMENT_ARRAY_BUFFER),n:g.accessors[p.indices].count};
       });
       const pr=L116.mk0(`precision highp float;
@@ -63,7 +65,9 @@ HH.lisuna = (() => {
       const b=bones[i], size=rot?4:3, v=rot?(b.q ||= [0,0,0,1]):b.t;
       for(let n=0;n<size;n++)v[n]=values[j*size+n]*(1-f)+values[(j+1)*size+n]*f;
     }
-    const world=c117TRS(a.x,a.y,a.z,a.yaw);
+    const ground=terrainSupport111(a.x,a.z,.11);
+    const feet=ground!=null&&Math.abs(ground-a.y)<.8?ground:a.y;
+    const world=c117TRS(a.x,feet,a.z,a.yaw);
     bones.forEach((b,i)=>{
       const m=mT(...b.t);
       if(b.q){
@@ -85,7 +89,7 @@ HH.lisuna = (() => {
       gl.useProgram(pr.p);gl.disable(gl.CULL_FACE);
       const ids=['pos','nor','uv','joints','weights'].map(n=>pr.a[n]);enableAttrs(...ids);
       gl.uniformMatrix4fv(u.vp,false,mVP);gl.uniformMatrix4fv(u['bones[0]'],false,palette);
-      gl.uniform3f(u.eye,camEx,camEy,camEz);gl.uniform3fv(u.sun,sk.sd);gl.uniform3fv(u.sky,sk.sc);
+      gl.uniform3f(u.eye,camEx,camEy,camEz);gl.uniform3fv(u.sun,sk.sd||sunDir());gl.uniform3fv(u.sky,sk.sc);
       gl.uniform1f(u.level,sk.lvl);gl.uniform1f(u.amb,L.amb);gl.uniform1i(u.albedo,0);
       gl.uniform1f(u.fade,a.run?clamp((4-a.time)*2,0,1):1);setFogU(pr,L.fogNear,L.fogFar,L.fogCol);
       for(const p of parts){

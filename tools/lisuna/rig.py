@@ -109,6 +109,7 @@ for run,duration in [(False,4.8),(True,.68)]:
     for side,s in [('L',1),('R',-1)]:
         track('Arm'+side,lambda t:quat(.48*s*sin(t) if run else .035*cos(t),0,-s*1.31))
         track('Elbow'+side,lambda t:quat(0,-s*(1.05 if run else .22+.05*sin(t))))
+        track('Hand'+side,lambda t:quat(-s*.74,0,-s*.08))
         track('Thigh'+side,lambda t:quat(-.54*s*sin(t)-.18 if run else -.05,0,-s*.052))
         track('Knee'+side,lambda t:quat(.26+.89*max(0,s*cos(t)) if run else .09))
         track('Foot'+side,lambda t:quat(-.12 if run else -.04))

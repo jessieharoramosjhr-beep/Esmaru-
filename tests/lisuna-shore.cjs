@@ -13,7 +13,7 @@ const gl=new Proxy({drawElements:()=>draws++,uniformMatrix4fv:(_,__,m)=>{
 const context={HH,gl,Blob,TextDecoder,fetch:async()=>({ok:true,arrayBuffer:async()=>file.buffer.slice(file.byteOffset,file.byteOffset+file.length)}),
   createImageBitmap:async()=>({close(){}}),L116:{mk0:()=>({u:{},a:{}})},FOGF:'',running:true,paused:false,
   IN:{},S:{},CINE69:{},CINE84:{},P:{x:0,y:1,z:0},inMenu:false,bmOn:false,lookDir:()=>[0,0,1],extReset(){},
-  mVP:[],camEx:0,camEy:2,camEz:0,enableAttrs(){},restoreProgE(){},frusSphere:()=>true,setFogU(){},
+  terrainSupport111:()=>1,sunDir:()=>[0,1,0],mVP:[],camEx:0,camEy:2,camEz:0,enableAttrs(){},restoreProgE(){},frusSphere:()=>true,setFogU(){},
   clamp:(v,a,b)=>Math.max(a,Math.min(v,b))};
 const source=fs.readdirSync('source/main');
 const read=p=>fs.readFileSync('source/main/'+source.find(f=>f.startsWith(p)),'utf8');
