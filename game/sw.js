@@ -14,34 +14,40 @@ const EFFECTS = ["./audio/sfx/rooster.mp3","./audio/sfx/horse.mp3","./audio/sfx/
 const coreRequest = url => /\.js$|manifest\.json$/.test(url) && !url.startsWith('./audio/')
   ? new Request(url + '?hh_build=' + BUILD)
   : new Request(url, { cache: 'no-cache' });
+/* 1.14.12: one version at a time, always the newest when online (the iPhone Home Screen app kept showing an old title with
+   the Dark Path and First Light buttons, and tapping The Story did nothing).
+   - Install never fails: a missing file or a full cache (iOS gives a Home Screen app little room, and the old copy was still
+     there during the install) used to throw, so the new worker never installed and the old one served its old page forever.
+     Old copies are deleted first to make room, and each file is copied on its own.
+   - The page, scripts, manifests and model data are fetched from the network first, so the page and the files it reads are
+     always the same build; the cache is only the offline fallback. Pictures, sound, video and fonts never change under the
+     same name and stay cache-first.
+   - The page no longer reloads itself when a new worker takes over (056): it is already the newest page. */
+const OLD = key => (key.startsWith('hollow-hearth-v') || key.startsWith('esmaru-v')) && key !== CACHE;
+const dropOld = () => caches.keys().then(keys => Promise.all(keys.filter(OLD).map(key => caches.delete(key)))).catch(() => {});
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE)
-    .then(cache => Promise.all(CORE.map(url => fetch(coreRequest(url)).then(res => {
-      if (!res.ok) throw new Error('core file ' + url + ' ' + res.status);
-      return cache.put(url, res);
-    }))).then(() => Promise.all([...AMB, ...EFFECTS].map(url => fetch(new Request(url, { cache: 'no-cache' })).then(res => res.ok && cache.put(url, res)).catch(() => {})))))
+  event.waitUntil(dropOld().then(() => caches.open(CACHE))
+    .then(cache => Promise.all([...CORE.map(coreRequest), ...[...AMB, ...EFFECTS].map(url => new Request(url, { cache: 'no-cache' }))]
+      .map((req, i) => fetch(req).then(res => res.ok && cache.put(i < CORE.length ? CORE[i] : req.url, res)).catch(() => {}))))
+    .catch(() => {})
     .then(() => self.skipWaiting()));
 });
-self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => (key.startsWith('hollow-hearth-v') || key.startsWith('esmaru-v')) && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
-});
+self.addEventListener('activate', event => { event.waitUntil(dropOld().then(() => self.clients.claim())); });
 self.addEventListener('message', event => { if (event.data === 'skipWaiting') self.skipWaiting(); });
+const LIVE = /\.(js|json|html|bin|idx|glb|gltf|astc|ktx2|txt)$/i;
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET' || !event.request.url.startsWith(self.registration.scope)) return;
+  const req = event.request;
+  if (req.method !== 'GET' || !req.url.startsWith(self.registration.scope)) return;
+  const u = new URL(req.url), nav = req.mode === 'navigate', sameBuild = u.searchParams.get('hh_build') === BUILD;
   event.respondWith(caches.open(CACHE).then(async cache => {
-    const sameBuild = new URL(event.request.url).searchParams.get('hh_build') === BUILD;
-    const cached = await cache.match(event.request, { ignoreSearch: event.request.mode === 'navigate' || sameBuild });
-    if (cached) return cached;
-    try {
-      const response = await fetch(event.request);
-      /* Keep a copy in the background, and never let a failed copy fail the request: on an iPhone Home Screen app
-         a full cache (the 1.14.8 character models are 53 MB) made cache.put throw, and the catch below then
-         returned an error for files that had downloaded fine, such as the loading pictures. */
-      if (response.ok) event.waitUntil(cache.put(event.request, response.clone()).catch(() => {}));
-      return response;
-    } catch (error) {
-      if (event.request.mode === 'navigate') return await cache.match('./index.html') || Response.error();
-      return Response.error();
+    const keep = res => { if (res && res.ok && res.type === 'basic') event.waitUntil(cache.put(nav ? './index.html' : req, res.clone()).catch(() => {})); return res; };
+    const fallback = async () => (await cache.match(req, { ignoreSearch: true })) || (nav ? await cache.match('./index.html') : null) || Response.error();
+    /* this build's own scripts (file.js?hh_build=BUILD) never change: cache-first */
+    if (sameBuild) { const hit = await cache.match(req, { ignoreSearch: true }); if (hit) return hit; }
+    if (nav || LIVE.test(u.pathname)) {
+      try { return keep(await fetch(nav ? new Request(req.url, { cache: 'no-cache' }) : req)); } catch (_) { return fallback(); }
     }
+    const hit = await cache.match(req); if (hit) return hit;
+    try { return keep(await fetch(req)); } catch (_) { return fallback(); }
   }));
 });

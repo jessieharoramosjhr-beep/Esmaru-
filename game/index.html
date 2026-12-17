@@ -13,9 +13,7 @@
       localStorage.setItem('hh_clean_launch_1205','2');
     }
   } catch(e) {}
-  if('serviceWorker' in navigator){
-    navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.filter(r=>r.scope===new URL('./',location.href).href).map(r=>r.unregister()))).catch(()=>{});
-  }
+  /* 1.14.12: the offline copy is no longer unregistered here; sw.js keeps one version and serves the newest page */
   if(window.caches)caches.keys().then(ks=>Promise.all(ks.filter(k=>(k.startsWith('hollow-hearth-v')||k.startsWith('esmaru-v'))&&k!=='esmaru-v1.14.11-202612142252').map(k=>caches.delete(k)))).catch(()=>{});
 })();
 </script>
