@@ -5,7 +5,7 @@ function lisunaOpening(begin) {
   modal.id = 'secondKnock';
   modal.setAttribute('aria-label', 'The Second Knock · Lisuna');
   modal.style.cssText = 'position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:black';
-  modal.innerHTML = '<video playsinline style="width:100%;height:100%;object-fit:contain"></video><button class="btn" style="position:absolute;right:2%;top:3%;opacity:.75">Skip · B / Esc</button>';
+  modal.innerHTML = '<video playsinline style="width:100%;height:100%;object-fit:contain"></video><button class="btn" style="position:absolute;right:2%;top:3%;opacity:.75">Skip intro · B / Esc</button>';
   const film = modal.querySelector('video'), skip = modal.querySelector('button');
   document.body.appendChild(modal);
   modal.showModal();
@@ -36,17 +36,26 @@ function lisunaOpening(begin) {
     if (back) skipping = true;
     if (skipping && !buttons[1]) finish();
   };
-  skip.onclick = modal.oncancel = film.onended = film.onerror = finish;
+  skip.onclick = modal.oncancel = film.onerror = finish;
   function watchdog() {
     clearTimeout(timeout);
     if (!done) timeout = setTimeout(finish, 30000);
   }
   film.ontimeupdate = watchdog;
-  watchdog();
-  film.src = './lisuna-opening.mp4';
-  film.play().catch(() => {
+  function playChapter(name) {
+    watchdog();
+    film.src = './' + name + '-opening.mp4';
+    film.play().catch(() => {
+      if (done) return;
+      film.muted = true;
+      film.play().catch(finish);
+    });
+  }
+  film.onended = () => {
     if (done) return;
-    film.muted = true;
-    film.play().catch(finish);
-  });
+    film.onended = finish;
+    modal.setAttribute('aria-label', 'The Weight of a Name · Mateo and Don Álvaro');
+    playChapter('alvaro');
+  };
+  playChapter('lisuna');
 }

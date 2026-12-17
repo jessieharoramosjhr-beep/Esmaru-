@@ -12,3 +12,14 @@ Rebuild from the repository root with NumPy, Playwright, Chromium and FFmpeg.
 python3 tools/lisuna/score.py
 node tools/lisuna/render.cjs | ffmpeg -y -f image2pipe -framerate 12 -vcodec mjpeg -i - -i /tmp/score.wav -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags faststart game/lisuna-opening.mp4
 ```
+
+## The weight of a name
+
+[S] See THE-WEIGHT-OF-A-NAME.md. Mateo was alone at thirteen. Fernando Arnal recruited him. The dying nineteen-year-old asked Mateo to end his suffering. The hidalgo died accidentally in a later robbery. Only Gil knows the theft of the name aboard ship.
+
+[G] The three purses, the charter sewn into the coat and the dialogue are staging. The knock interrupts Mateo’s recollection. The memory of being asked to kill cuts into the death nobody asked for. The order on deck is his first taste here of having a man wait for him. B or Escape skips both chapters. Continue bypasses them.
+
+```sh
+python3 tools/lisuna/score.py --alvaro
+node tools/lisuna/render.cjs --alvaro | ffmpeg -y -f image2pipe -framerate 12 -vcodec mjpeg -i - -i /tmp/alvaro.wav -t 52 -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags faststart game/alvaro-opening.mp4
+```
