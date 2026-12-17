@@ -20,7 +20,10 @@ const EAGLE1 = (() => {
   const S1 = { xp: 0, lvl: 0, uses: 0 };
   const api = { S: S1, LV, cost: () => (S1.lvl >= 4 ? 8 : 15), seen: new Set(), track: null, trailUntil: 0, plants: new Map(), log: [] };
   const lv = () => LV[S1.lvl];
-  const now = () => performance.now() / 1000;
+  /* 17 Dec: the trail and the glow age by the world's time, not the wall clock: a menu or the map left open no longer
+     wipes the prints, and on slow frames (a hitch, the test browser) a frame counts for at most 0.25 s. */
+  let nowW = 0, nowT = 0;
+  const now = () => { const w = performance.now() / 1000; if (nowW && typeof running !== 'undefined' && running && !paused) nowT += Math.min(.25, Math.max(0, w - nowW)); nowW = w; return nowT; };
   const st = document.createElement('style');
   st.textContent = `
 /* index.html's .eagle canvas grey is the old effect on its own; the world stays muted, a little darker so marks read */

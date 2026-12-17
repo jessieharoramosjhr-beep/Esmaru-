@@ -98,7 +98,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   let rp = await J(`DEV16.lastReport`); console.log('   report', JSON.stringify(rp).slice(0, 400));
   ok(Math.abs(await J(`gameHour()`) - 13) < .3 && rp.how === 'done' && rp.hours > 2.5 && rp.legs >= 1, 'it is 13:00, reached through the real wait (' + rp.hours + ' h, ' + rp.legs + ' waits)');
   const d0 = await J(`dayCount`); await G(`DEV16.toDay(dayCount+2)`);
-  ok(await until(`!DEV16.queue&&DEV16.lastReport&&DEV16.lastReport.why.startsWith('day')`, 900000), 'two days pass, simulated');
+  const twoDays = await (async () => { const t0 = Date.now(); let n = 0; while (Date.now() - t0 < 900000) { if (await J(`!DEV16.queue&&!!DEV16.lastReport&&DEV16.lastReport.why.startsWith('day')`) === true) return true;
+    if (++n % 15 === 0) console.log('   skip', Math.round((Date.now() - t0) / 1000) + 's', JSON.stringify(await J(`(()=>{const q=DEV16.queue;let h='';try{h=!scr.classList.contains('hidden')&&(scr.querySelector('h2,h3')||{}).textContent||''}catch(_){}return {q:q&&{legs:q.legs,left:+(q.target-(dayCount-1)*24-gameHour()).toFixed(2)},day:dayCount,hour:+gameHour().toFixed(2),sleep:SLEEP65.phase,menu:inMenu,paused,cine:!!(CINE69.scene||CINE84.on),h:h.slice(0,60)}})()`)));
+    await wait(2000); } return false; })();
+  ok(twoDays, 'two days pass, simulated');
   await clear(); await G(`(()=>{try{closePanel()}catch(_){}return 1})()`);
   rp = await J(`DEV16.lastReport`); console.log('   report', JSON.stringify(rp).slice(0, 600));
   ok(await J(`dayCount`) === d0 + 2 && rp.legs >= 2 && rp.hours > 24, 'day ' + (d0 + 2) + ' is reached in ' + rp.legs + ' real waits (' + rp.hours + ' h)');
