@@ -44,7 +44,7 @@ HH.firstNight=(()=>{
     const score=new Audio('audio/music/polished2/score-culture_keilan_hearth.m4a');
     score.loop=true;score.volume=Math.min(1,S.volume*.48);
     if(S.music)score.play().catch(()=>{});
-    let focus=0,choices=[],last=performance.now(),paint=0,closed=false,timer,walk=null,until=0,stick=0;
+    let chase=null,focus=0,choices=[],last=performance.now(),paint=0,closed=false,timer,walk=null,until=0,stick=0;
     function select(i){
       focus=(i+choices.length)%choices.length;
       const buttons=el('nav').children;
@@ -69,7 +69,7 @@ HH.firstNight=(()=>{
       hit();clearTimeout(timer);timer=setTimeout(hit,340);
     }
     function exit(){
-      closed=true;clearTimeout(timer);score.pause();wrap.remove();
+      closed=true;chase?.close();clearTimeout(timer);score.pause();wrap.remove();
     }
     function supper(){
       scene('The crisp edge','Mother','“Eighteen. You can stop stealing the burnt bit now. I saved it for you.”\n\nShe’s cut it in two again. Aulinai used to sit beside me.','warm',[
@@ -90,7 +90,7 @@ HH.firstNight=(()=>{
     }
     function woods(){
       scene('At the tree line','Lisuna',story.told?'“Mother, if I’m late, send someone down the coast path.”':'“I’m sorry, Mother.”', 'guard',[
-        ['Follow the pale figure.',friend]
+        ['Follow the pale figure.',()=>{chase=HH.ravine(wrap,knock,()=>{chase=null;friend()})}]
       ]);
     }
     function friend(){
@@ -98,7 +98,7 @@ HH.firstNight=(()=>{
       if(story.bread)opts.unshift(['Put the bread where she can reach it.',()=>{
         scene('The smaller piece','Aulinai','She breaks it exactly in half. She puts the larger piece back on the stone for me. She can’t eat hers.','grief',opts.slice(1));
       }]);
-      scene('The smaller piece','The ravine','Aulinai. Her wrists are thinner than the knots on her cord. She tries to speak. Only air comes out.\n\nShe keeps looking past me, towards the water.','grief',opts);
+      scene('The smaller piece','The ravine','Aulinai. Her wrists are thinner than the knots on her ochre wrist cord. She tries to speak. Only air comes out.\n\nShe keeps looking past me, towards the water.','grief',opts);
     }
     function recognition(){
       scene('The smaller piece','Lisuna',story.knocked?'“You remember.”\n\nTwo soft taps answer. Then she runs.':'“Aulinai, wait. I’m not afraid of you.”\n\nShe flinches at my voice. I lose her among the trunks.','grief',[
@@ -142,11 +142,12 @@ HH.firstNight=(()=>{
       ]);
     }
     function input(k){
-      if(closed||walk?.crawl)return;
+      if(closed||chase||walk?.crawl)return;
       if(k===0)choices[focus][1]();
       else if(k)select(focus+k);
     }
     function frame(g,buttons,prev){
+      if(chase)return chase.frame(g,buttons);
       const now=performance.now();face.time+=Math.min(.4,(now-last)/1000);last=now;
       if(walk){
         if(walk.crawl){

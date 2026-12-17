@@ -41,6 +41,18 @@ const server=http.createServer((req,res)=>{
     await page.waitForSelector('#secondKnock');
     await press(pad.A);await page.waitForSelector('#lisunaNight');
     await page.waitForTimeout(1600);
+    const pursue=async()=>{
+      await page.waitForSelector("#ravine");
+      await page.evaluate(()=>__padAxis(1,-1));
+      await page.waitForTimeout(2200);
+      await page.evaluate(()=>__padAxis(1,0));
+      if(process.env.CHASE_SHOT)await page.screenshot({path:'qa/lisuna/pursuit.png'});
+      await page.waitForTimeout(450);
+      assert.ok(await page.isVisible('#ravine'));
+      await page.evaluate(()=>__padAxis(1,-1));
+      await page.waitForSelector("#ravine",{state:"detached",timeout:60000});
+      await page.evaluate(()=>__padAxis(1,0));
+    };
     const step=async(label,b=pad.A)=>{
       const current=await page.locator('#lisunaNight [aria-current=true]').textContent();
       console.log(current);assert.match(current,label);await press(b);
@@ -48,7 +60,7 @@ const server=http.createServer((req,res)=>{
     await shot('supper');assert.equal(await ev('HH.lisuna.error'),null);
     if(secret){
       const second=async label=>{await press(pad.DOWN);await step(label)};
-      await second(/Give Mother/);await step(/Pass/);await second(/branch/);await step(/Follow/);
+      await second(/Give Mother/);await step(/Pass/);await second(/branch/);await step(/Follow/);await pursue();
       await second(/Whisper/);await step(/tracks/);
       const crossAt=async safe=>{
         await page.waitForFunction(safe=>{
@@ -61,7 +73,7 @@ const server=http.createServer((req,res)=>{
       await crossAt(true);await crossAt(true);
       await second(/Get clear/);await second(/Keep the trail/);
     }else{
-      await step(/Wrap/);await step(/Pass/);await step(/lamp/);await step(/Follow/);
+      await step(/Wrap/);await step(/Pass/);await step(/lamp/);await step(/Follow/);await pursue();
       await step(/bread/);await step(/Tap/);await step(/tracks/);
       await shot('surf');
       for(let i=0;i<3;i++){
@@ -77,6 +89,17 @@ const server=http.createServer((req,res)=>{
     await page.waitForFunction(()=>window.__fix111?.ev('HH.shore18.early()'),null,{timeout:120000});
     const result=await ev('HH.shore18.state().lisuna');console.log(result);
     assert.deepEqual(result,secret?{told:false,bread:false,knocked:false,noise:1,warning:'silent'}:{told:true,bread:true,knocked:true,noise:0,warning:'boat'});
+    const site=await ev('HH.shore18.state().aulinai');
+    console.log('First strand',site);assert.ok(site&&!site.placed&&!site.found);
+    // Teleport only for the optional shore encounter after the controller run.
+    const discovery=await ev(`(()=>{
+      const a=HH.shore18.state().aulinai;
+      Object.assign(P,{x:a.x+.5,y:a.y,z:a.z+.5});
+      HH.shore18.checkStrand();HH.shore18.checkStrand();
+      const bodiesHere=props.filter(p=>p.tid==='body'&&p.victim==='Aulinai');
+      return [HH.shore18.state().aulinai.found,bodiesHere.length,bodiesHere[0]?.bodyAge63,bodiesHere[0]?.byPlayer];
+    })()`);
+    assert.deepEqual(discovery,[true,1,19,false]);
     assert.deepEqual(errors,[]);
     console.log('PASS Xbox supper to canoe');
   }finally{await browser.close()}

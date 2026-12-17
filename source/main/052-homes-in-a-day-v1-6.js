@@ -488,12 +488,13 @@
   C.sort((a,b)=>a.score-b.score);
   for(const s of C.slice(0,90)){let boat=null;for(let r=3;r<=8&&!boat;r++)for(let k=0;k<16&&!boat;k++){const a=k/16*6.2832,bx=s.x+Math.cos(a)*r,bz=s.z+Math.sin(a)*r;if(!wet[Math.floor(bx)+Math.floor(bz)*SX])continue;for(const yaw of [a+Math.PI/2,a-Math.PI/2,a])if(HH.canoe18.floatable(bx,bz,yaw)){boat={x:bx,z:bz,yaw};break;}}if(!boat)continue;
    const beds=[];for(let dz=-10;dz<=10&&beds.length<7;dz+=2)for(let dx=-10;dx<=10&&beds.length<7;dx+=2){const x=Math.floor(s.x)+dx,z=Math.floor(s.z)+dz,y=groundY(x,z)+1;if(y<=SEA+1||Math.abs(y-s.y)>3||canPlaceProp(PROP_TYPES.bed,x,y,z,0)!==null||!standOK(x,y,z-1)||beds.some(p=>Math.hypot(p.x-x,p.z-z)<3))continue;beds.push({x,y,z});}if(beds.length!==7)continue;
-   const water=props.find(p=>p.tid==='well'),end=water?{x:water.cx,y:water.y,z:water.cz}:target,t=[Math.floor(end.x),Math.floor(end.y),Math.floor(end.z)],path=findPath(Math.floor(s.x),Math.floor(s.y),Math.floor(s.z),nearGoal(t[0],t[2],t[1],3),...t,28000);if(!path?.length)continue;const route=path.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}));return{...s,boat,beds,route};}return null;
+   const water=props.find(p=>p.tid==='well'),end=water?{x:water.cx,y:water.y,z:water.cz}:target,t=[Math.floor(end.x),Math.floor(end.y),Math.floor(end.z)],path=findPath(Math.floor(s.x),Math.floor(s.y),Math.floor(s.z),nearGoal(t[0],t[2],t[1],3),...t,28000);if(!path?.length)continue;const route=path.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}));return{...s,boat,beds,route,wet};}return null;
  }
  PROP_TYPES.shorecache18={...PROP_TYPES.tally70,id:'shorecache18',cat:'Hidden',label:'The canoe cargo',block:false};
  PROP_TYPES.shorecamp18={...PROP_TYPES.tally70,id:'shorecamp18',cat:'Hidden',label:'The landing windbreak',w:3,d:2,hc:3,block:false,light:0,emit:0,parts:[[-1.35,1.05,-1,.11,2.1,.11,[.34,.23,.14],0],[1.35,1.05,-1,.11,2.1,.11,[.34,.23,.14],0],[-1.35,.8,1,.11,1.6,.11,[.34,.23,.14],0],[1.35,.8,1,.11,1.6,.11,[.34,.23,.14],0],[0,2.05,-.15,2.9,.07,1.8,[.65,.55,.38],0],[0,1.05,-.82,2.8,1.8,.055,[.52,.43,.3],0]]};
  function begin(){const s=choose();if(!s){errors.push('No reachable coastal landing was found.');toast('shore18','The coastal start could not be prepared on this island. Your story has been kept.',6500);return false;}
   R={...fresh(),on:true,land:{x:s.x,y:s.y,z:s.z},route:s.route,firstArrival:dayCount,lisuna:HH.firstNight.take()};
+  if(R.lisuna)R.aulinai=HH.firstStrand.choose(s,s.wet);
   for(const k of ['bread','log']){const n=Math.min(k==='bread'?48:4,town.stock[k]||0);R.cargo[k]=n;stockAdd(k,-n);}
   for(const p of props.filter(p=>p.campaignBed70||p.tid==='timber70'))removeProp(p);
   for(let i=0;i<CREW112.length;i++){const a=campaignPerson70(CREW112[i]);if(!a)continue;const p=s.beds[i],bed=addProp('bed',p.x,p.y,p.z,0,{});bed.campaignBed70=uid68(a);a.v.home=bed.id;a.v.job=null;a.v.path=null;a.v.gk=null;Object.assign(a,{x:p.x+.5,y:p.y+.02,z:p.z-.5,vx:0,vz:0,hidden:false});a.v.sleeping=false;R.crew[String(uid68(a))]={x:a.x,y:a.y,z:a.z};}
@@ -603,7 +604,7 @@
  HH.on('extSave:filter',d=>{d.shore18=JSON.parse(JSON.stringify({...R,nightsFrom:Number.isFinite(R.nightsFrom)?R.nightsFrom:null}));return d;},{id:'codex18/shore-save',owner:'codex',order:180000});
  HH.on('extLoad:after',d=>{R={...fresh(),...d?.shore18};if(R.on&&!R.met)R.nightsFrom=Infinity;scan=0;},{id:'codex18/shore-load',owner:'codex',order:180000});
  const oldReset=extReset;extReset=function(){const r=oldReset.apply(this,arguments);R=fresh();scan=0;return r;};
- HH.shore18={active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),errors};
+ HH.shore18={checkStrand:()=>HH.firstStrand.check(R),active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),errors};
 
 })();
 /* ===================== [THE SHORE v1.8] END ===================== */
