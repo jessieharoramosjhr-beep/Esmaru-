@@ -19,6 +19,11 @@ const server=http.createServer((req,res)=>{
   try{
     const ctx=await browser.newContext({viewport:{width:1040,height:620},serviceWorkers:'block'});
     await pad.install(ctx);
+    const seed=Number(process.env.ISLAND_SEED);
+    if(process.env.ISLAND_SEED){
+      assert.ok(Number.isInteger(seed)&&seed>0&&seed<=2147483647,'ISLAND_SEED must be a positive 32-bit seed');
+      await ctx.addInitScript(value=>{window.__seed=value},seed);
+    }
     await ctx.addInitScript(()=>{
       window.__HH_TEST=1;
       localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:1,reduce:true}));
@@ -45,6 +50,9 @@ const server=http.createServer((req,res)=>{
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{timeout:150000});
     await page.waitForTimeout(1600);
+    const generated=await ev('SEED');
+    console.log('Island seed',generated);
+    if(process.env.ISLAND_SEED)assert.equal(generated,seed);
     const pursue=async()=>{
       await page.waitForFunction(()=>window.__fix111.ev('!!HH.islandNight.marker'));
       assert.equal(await ev('playerDNA().castId'),'orig.lisuna');
