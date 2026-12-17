@@ -1,7 +1,7 @@
 /* =====================================================================================================================
-   055zzz6 LISUNA16 night (HH.firstNight): Lisuna's eighteenth birthday, played before the world slot exists.
+   055zzz6 LISUNA16 night (HH.firstNight): Lisuna's eighteenth birthday, played on the generated campaign island.
    The supper and the bread, the two knocks, Aulinai in the ravine, the three covers of the surf crossing, the ship and
-   the warning. Five results (bread, told, knocked, noise, warning) travel through the island resize in sessionStorage and
+   the warning. The pending flag survives the island resize. At dawn the choices go
    into shore18.lisuna, where first contact (055h) reads her warning. English stands for Keilan here.
    Built by Codex. Research and direction: docs/LISUNA-FIRST-NIGHT.md, docs/LISUNA-OPENING.md, docs/LISUNA.md.
    ===================================================================================================================== */
@@ -20,14 +20,12 @@ HH.firstNight=(()=>{
   }
   function play(root,next){
     const story={bread:false,told:false,knocked:false,noise:0,warning:''};
-    const face={portrait:true,x:0,y:0,z:0,yaw:-.12,time:0,speech:0,mood:'warm'};
-    HH.lisuna.prepare();
+    let clock=0;
     const wrap=document.createElement('section');
     wrap.id='lisunaNight';
     wrap.innerHTML=`<style>
     #lisunaNight{position:absolute;inset:0;overflow:auto;background:radial-gradient(ellipse at 26% 60%,#5a3625,transparent 54%),linear-gradient(115deg,#1b2427,#100e11);color:#f4e6cc;font:17px/1.42 Georgia,serif}
     #lisunaNight article{display:grid;grid-template-columns:43% 1fr;gap:4%;align-items:center;max-width:1120px;margin:auto;min-height:100%;padding:5vh 5vw;box-sizing:border-box}
-    #lisunaNight canvas{width:100%;mask-image:radial-gradient(ellipse,#000 48%,transparent 72%)}
     #lisunaNight header,#lisunaNight small{font:600 12px/1.6 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#deb886}
     #lisunaNight h2{font:normal clamp(24px,3vw,41px)/1.1 Georgia;margin:.55em 0}
     #lisunaNight p{white-space:pre-line;margin:1em 0}
@@ -36,7 +34,7 @@ HH.firstNight=(()=>{
     #lisunaNight footer{font:12px system-ui;color:#cebea9;margin-top:16px}
     #lisunaNight .wash{position:relative;height:8px;margin:14px 0;background:linear-gradient(90deg,#453733 36%,#699d99 36% 78%,#453733 78%)}
     #lisunaNight .wash i{position:absolute;top:-4px;height:16px;width:3px;background:#ffeaba}
-    @media(max-width:620px) and (orientation:portrait){#lisunaNight article{display:block;padding:2vh 6vw}#lisunaNight canvas{display:block;width:min(55vw,30vh);margin:auto}}
+
     @media(max-height:520px){#lisunaNight{font-size:14px}#lisunaNight article{padding:2vh 4vw}#lisunaNight p,#lisunaNight h2{margin:.45em 0}}
         #lisunaNight{background:transparent;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
     #lisunaNight[hidden],#lisunaNight canvas,#lisunaNight header{display:none}
@@ -51,10 +49,10 @@ HH.firstNight=(()=>{
     #lisunaNight nav[hidden]{display:none}
     #lisunaNight button{padding:6px 12px;margin:0}
     #lisunaNight footer{margin-top:5px}
-    </style><article><canvas width="440" height="440"></canvas><div><header>Lisuna　 /　 Ash Vale</header><h2></h2><small></small><p aria-live="polite"></p><div class="pace"></div><nav></nav><footer>↑ ↓　Choose　　 A / Enter　Act　　 B / C　Crouch</footer></div></article>`;
+    </style><article><div><header>Lisuna　 /　 Ash Vale</header><h2></h2><small></small><p aria-live="polite"></p><div class="pace"></div><nav></nav><footer>↑ ↓　Choose　　 A / Enter　Act　　 B / C　Crouch</footer></div></article>`;
     root.appendChild(wrap);
     const island=HH.islandNight.begin(root,knock);
-    const el=q=>wrap.querySelector(q),ctx=el('canvas').getContext('2d');
+    const el=q=>wrap.querySelector(q);
     const score=new Audio('audio/music/polished2/score-culture_keilan_hearth.m4a');
     score.loop=true;score.volume=Math.min(1,S.volume*.48);
     if(S.music)score.play().catch(()=>{});
@@ -66,9 +64,8 @@ HH.firstNight=(()=>{
       buttons[focus].scrollIntoView({block:'nearest'});
     }
     function scene(title,speaker,text,mood,options){
-      island.scene(title,speaker);face.mood=mood;
-      const spoken=speaker==='Lisuna'&&text.match(/^“([^”]+)/)?.[1];
-      face.speech=spoken?face.time+Math.min(6,spoken.length*.062):0;
+      const spoken=text.match(/^“([^”]+)/)?.[1];
+      island.scene(title,speaker,spoken?Math.min(6,spoken.length*.062):0,mood);
       el('h2').textContent=title;el('small').textContent=speaker;el('p').textContent=text;
       el('.pace').replaceChildren();walk=null;choices=options;
       const nav=el('nav');nav.replaceChildren();
@@ -124,7 +121,7 @@ HH.firstNight=(()=>{
       crouch111(!CB.crouch);return true;
     }
     function fail(){
-      el('nav').hidden=false;
+      el('nav').hidden=false;el('footer').textContent='↑ ↓ Choose    A / Enter Act';
       failures++;const caught=watch;watch=false;island.releaseLook();noiseHit(.36,.27,500);
       scene('Mission failed','The first landing',caught?'Gil follows Álvaro’s glance. He sees you rise. The men drag you to the boat.':'A stone cracks against the rocks. One of the men turns. The bolt catches you before you reach the tree.','fear',[
         ['Retry from the gully.',()=>{story.noise=alert=0;island.resetSea();cross(0)}],
@@ -144,11 +141,11 @@ HH.firstNight=(()=>{
             else sfx.step();
             cross(i+1);
           }],
-          ['Wait for a long swell and crawl.',()=>{if(!CB.crouch)crouch111(true);until=face.time+3;el('nav').hidden=true;el('p').textContent='Belly to the ground. Wait for the next wave…';walk.crawl=true}]
+          ['Wait for a long swell and crawl.',()=>{if(!CB.crouch)crouch111(true);until=clock+3;el('nav').hidden=true;el('p').textContent='Belly to the ground. Wait for the next wave…';walk.crawl=true}]
         ]);
       el('nav').hidden=false;
       el('.pace').innerHTML='<div class="wash"><i></i></div><small></small>';
-      walk={i,start:face.time,safe:false,marker:el('.wash i'),label:el('.pace small')};
+      walk={i,start:clock,safe:false,marker:el('.wash i'),label:el('.pace small')};
     }
     function ship(){
       watch=true;observed=watchTime=retreat=0;
@@ -182,7 +179,7 @@ HH.firstNight=(()=>{
     }
     function decide(listen){
       const detail=listen;
-      scene('The way home','Lisuna',detail?'“They’re moving the boat. I can show the others where.”':listen?'“They heard me on the stones. If I stay, they’ll find the path.”':'“I can get home ahead of them. If I go now.”','guard',[
+      scene('The way home','Lisuna',detail?'“They’re moving the boat. I can show the others where.”':story.noise?'“They heard me on the stones. If I stay, they’ll find the path.”':'“I can get home ahead of them. If I go now.”','guard',[
         ['Warn the households.',()=>end(detail?'boat':'ship')],
         ['Keep the trail secret. Go home alone.',()=>end('silent')]
       ]);
@@ -202,13 +199,13 @@ HH.firstNight=(()=>{
     }
     function frame(g,buttons,prev){
       if(chase){island.follow(g,buttons);return}
-      const now=performance.now(),dt=Math.min(.18,(now-last)/1000);face.time+=dt;last=now;
+      const now=performance.now(),dt=Math.min(.18,(now-last)/1000);clock+=dt;last=now;
       if(watch)observe(g,dt);
       if(walk){
         if(walk.crawl){
-          if(face.time>=until){el('nav').hidden=false;cross(walk.i+1)}
+          if(clock>=until){el('nav').hidden=false;cross(walk.i+1)}
         }else{
-          const progress=((face.time-walk.start)/(story.knocked?3.6:2.9))%1;
+          const progress=((clock-walk.start)/(story.knocked?3.6:2.9))%1;
           const safe=progress>=.36&&progress<=.78;
           if(safe&&!walk.safe)noiseHit(.85,.12,470);
           walk.safe=safe;walk.marker.style.left=(progress*100)+'%';
@@ -223,7 +220,7 @@ HH.firstNight=(()=>{
       else if(dir&&dir!==stick)input(dir);
       stick=dir;
     }
-    supper();return {frame,input,exit,low};
+    supper();return {frame,input,exit,low,moving:()=>!!chase||watch,key(e){if(e.code==='KeyC'&&!e.repeat)low();else if(watch&&e.key==='Enter'&&!e.repeat)input(0);else island.key(e)}};
   }
   return {play,stage,take};
 })();

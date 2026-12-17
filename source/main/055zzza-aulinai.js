@@ -2,9 +2,9 @@
 HH.firstStrand=(()=>{
   function choose(landing,wet){
     const candidates=[];
-    for(let dz=-46;dz<=46;dz+=2)for(let dx=-46;dx<=46;dx+=2){
+    for(let dz=-94;dz<=94;dz+=2)for(let dx=-94;dx<=94;dx+=2){
       const dist=Math.hypot(dx,dz),x=Math.floor(landing.x)+dx,z=Math.floor(landing.z)+dz;
-      if(dist<21||dist>46||x<6||z<6||x>=SX-6||z>=SZ-6)continue;
+      if(dist<21||dist>94||x<6||z<6||x>=SX-6||z>=SZ-6)continue;
       const y=groundY(x,z)+1;
       if(y<=SEA+1||y>SEA+4||!standOK(x,y,z)||canPlaceProp(PROP_TYPES.body,x,y,z,0)!==null)continue;
       if(![5,-5,5*SX,-5*SX].some(o=>wet[x+z*SX+o]))continue;
@@ -24,7 +24,7 @@ HH.firstStrand=(()=>{
         let r=5;
         while(r<55&&open(r,0))r+=2;
         const width=Number(open(25,-10))+Number(open(25,10))+Number(open(12,-3))+Number(open(12,3));
-        const score=r+width*10;
+        const score=r+width*14+(r>=37&&width===4?100:0);
         if(score>best){best=score;q.sea=[dx,dz]}
       }
       q.score-=best*2;

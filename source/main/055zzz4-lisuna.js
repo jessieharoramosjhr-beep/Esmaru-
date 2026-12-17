@@ -1,13 +1,13 @@
 /* =====================================================================================================================
    055zzz4 LISUNA16 opening: a new Story starts with Lisuna (Jessie, 17 Dec: "she's a main character and the story will
    start off with her"). Built by Codex on gameplay/first-light-landing; headers and test hooks added in the merge.
-   What: "The Second Knock" film (game/lisuna-opening.mp4), then A plays her night (055zzz6, HH.firstNight), then Mateo's
-   "Weight of a Name" film (game/alvaro-opening.mp4), then the existing Castilian setup. B or Escape skips. Continue never
-   enters it. If the film cannot play (no codec, error) the chapter starts anyway (onerror -> next), and a 30 s watchdog
+   What: "The Second Knock" film (game/lisuna-opening.mp4), then campaign setup, her night on the island and Mateo's
+   "Weight of a Name" film (game/alvaro-opening.mp4). B or Escape skips films. A pending save re-
+   enters the opening. If the film cannot play (no codec, error) the chapter starts anyway (onerror -> next), and a 30 s watchdog
    moves on if it stalls.
    Research and design: docs/LISUNA-OPENING.md, docs/LISUNA-FIRST-NIGHT.md, docs/THE-WEIGHT-OF-A-NAME.md, docs/LISUNA.md.
    ===================================================================================================================== */
-// A new Story starts with Lisuna. Continue never enters this flow.
+// A new Story starts with Lisuna. A pending checkpoint resumes on the island.
 function lisunaOpening(begin, island=false) {
   if (document.getElementById('secondKnock')) return;
   if(!island)HH.firstNight.stage(null);
@@ -43,6 +43,7 @@ function lisunaOpening(begin, island=false) {
   }
   function key(e){
     e.stopImmediatePropagation();e.preventDefault();
+    if(chapter?.moving()){chapter.key(e);return}
     if(e.repeat)return;
     if(e.key==='Escape'){if(!chapter)finish();}
     else if(e.code==='KeyC')chapter?.low();

@@ -56,10 +56,18 @@ const server=http.createServer((req,res)=>{
       await page.waitForTimeout(450);
       assert.ok(await ev('HH.islandNight.active'));
       await page.evaluate(()=>__padAxis(1,-1));
-      for(let i=0;i<25&&!await page.isVisible('#lisunaNight');i++){
-        await page.waitForTimeout(900);
+      for(let i=0;i<55&&!await page.isVisible('#lisunaNight');i++){
+        if(lost){
+          // After the last sighting there is no guide. Steer the stick toward the sound source.
+          const turn=await ev(`(()=>{if(!HH.islandNight.active||NAV69.target)return 0;
+            const a=HH.shore18.state().aulinai,d=c117Yaw(a.x+.5-P.x,a.z+.5-P.z)-P.yaw;
+            return Math.atan2(Math.sin(d),Math.cos(d))})()`);
+          await page.evaluate(t=>__padAxis(2,Math.abs(t)<.09?0:-Math.sign(t)*Math.min(1,.17+Math.abs(t))),turn);
+        }
+        await page.waitForTimeout(lost?155:900);
         console.log(await ev('[P.x,P.y,P.z, NAV69.target?.title,P.hitX,P.hitZ]'));
       }
+      await page.evaluate(()=>__padAxis(2,0));
       assert.ok(await page.isVisible('#lisunaNight'));
       await page.evaluate(()=>__padAxis(1,0));
     };

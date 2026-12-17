@@ -2,6 +2,7 @@
 // The opening poll owns the clock until dawn, so the daytime simulation and its autosave never run as Lisuna.
 HH.islandNight=(()=>{
   let live=null;
+  C117_POSE.signal16=(A,D)=>{C117_POSE.sit(A,D);A.ra=1.35;A.rz=.82;A.H1[1]=.54};
   const view=drawViewModel;
   drawViewModel=function(){if(!live)return view.apply(this,arguments)};
   const shot=c117Shot,cam=cinematicFrame69;
@@ -32,14 +33,14 @@ HH.islandNight=(()=>{
     const runner={...route[Math.min(5,end)],i:Math.min(6,end),anim:0,mvf:0};
     const marker={title:'Follow Aulinai',person:0,auto837:true};
     const act={camera:null,marker:null,shot:{dur:1,act117:stage}};
-    let mode='home',title='',speaker='',time=0,beat=0,progress=0,last=performance.now(),lost=false;
+    let speech=0,mood='',mode='home',title='',speaker='',time=0,beat=0,progress=0,last=performance.now(),lost=false;
     let gaze=0;
     let seen={...runner},blind=0,control=null,drag=null,look=0,tilt=0,seaTime=0;
     const held=new Set(),crew=CREW112.map(n=>campaignPerson70(n)).filter(Boolean);
     const surf=new Audio('audio/amb/surf-shingle.mp3');
     surf.loop=true;surf.volume=0;
     const sound=()=>{surf.play().catch(()=>{})};
-    const start=points[0],beach=route[end];
+    const start=points[0],beach=points.at(-1);
     const sea=site.sea||[Math.sin(save.player.yaw)*-1,Math.cos(save.player.yaw)*-1];
     const angle=c117Yaw(...sea);
     document.body.classList.add('lisuna16');live=act;S.cinema117=true;S.camera63='first';setHud(false);
@@ -56,8 +57,8 @@ HH.islandNight=(()=>{
       if(girl)C117.hid.push(girl);
       if(mode==='home'){
         const x=start.x,z=start.z,y=c117Gy(x,z);
-        c117Cast('Lisuna',x-.58,y,z,-Math.PI/2,'kneel',{talk:speaker==='Lisuna',look:.12});
-        c117Cast('Mira Vale',x+.58,y,z,Math.PI/2,title==='Two knocks'?'watch':'kneel',{talk:speaker==='Mother'});
+        c117Cast('Lisuna',x-.58,y,z,-Math.PI/2,'kneel',{talk:speaker==='Lisuna'&&beat<speech,look:.12});
+        c117Cast('Mira Vale',x+.58,y,z,Math.PI/2,title==='Two knocks'?'watch':mood==='grief'?'grieve':'kneel',{talk:speaker==='Mother'&&beat<speech});
         c117Light(x,y+.5,z+.5,5,[1,.51,.21],1,true);
         camera(x+.18,y+1.32,z+2.6,{x,y:y+.96,z});
       }else if(mode==='chase'||mode==='friend'){
@@ -74,7 +75,7 @@ HH.islandNight=(()=>{
         if(!lost)C117.cast.push({who:'Aulinai',dna,age:19,x:runner.x,y:c117Gy(runner.x,runner.z),z:runner.z,
           yaw:runner.yaw,anim:runner.anim,mvf:runner.mvf,pose:mode==='friend'?'grieve':null,pale:{uid:dna.uid,k:['tilt']}});
         if(mode==='friend'){
-          c117Cast('Lisuna',P.x,P.y,P.z,yaw(P,runner),title==='The smaller piece'?'reach':'watch',{k:Math.min(1,beat),talk:speaker==='Lisuna'});
+          c117Cast('Lisuna',P.x,P.y,P.z,yaw(P,runner),title==='The smaller piece'?'reach':'watch',{k:Math.min(1,beat),talk:speaker==='Lisuna'&&beat<speech});
           const a=yaw(P,runner);
           camera(P.x+Math.cos(a)*1.8,P.y+1.4,P.z-Math.sin(a)*1.8,{x:runner.x,y:runner.y+.9,z:runner.z});
         }
@@ -86,8 +87,8 @@ HH.islandNight=(()=>{
         const M=c117BoatAt(site.x+dx*range,site.z+dz*range,heading,t,range>7);
         const h=C117.LB;
         if(h)for(const [name,u] of [['Samuel',.36],['Diego',.62],['Gil',.16],['player',.86]]){
-          const p=c117Pt(M,[0,h.sheer(u)-.62,h.pt(u,1,1)[2]]),row=u===.36||u===.62;
-          c117Cast(name,...p,row?angle:heading,row?'row':name==='player'&&gaze>4&&gaze<6?'point':'sit',{hat:name==='player',look:name==='player'?(gaze>=2&&gaze<4?0:.6):0});
+          const p=c117Pt(M,[0,h.sheer(u)-.49,h.pt(u,1,1)[2]]),row=u===.36||u===.62;
+          c117Cast(name,...p,row?angle:heading,row?'row':name==='player'&&gaze>4&&gaze<6?'signal16':'sit',{hat:name==='player',look:name==='player'?(gaze>=2&&gaze<4?0:.6):0});
         }
         const x=site.x+.5,z=site.z+.5,y=c117Gy(x,z);
         c117Cast('Lisuna',x,y,z,angle,CB.crouch?'kneel':'watch',{look});
@@ -99,7 +100,8 @@ HH.islandNight=(()=>{
     function draw(){
       HU.builds=0;buildBudget();render();
     }
-    function scene(name,voice){
+    function scene(name,voice,duration,expression){
+      speech=duration;mood=expression;
       title=name;speaker=voice;beat=0;
       if(name==='Before dawn')mode='home';
       if(['The gully','Loose stones','The last tree','A stone rolls','The ship','The way home'].includes(name))mode='coast';
@@ -128,11 +130,11 @@ HH.islandNight=(()=>{
     function keysDown(e){held.add(e.code)}
     function keysUp(e){held.delete(e.code)}
     function release(){held.clear();drag=null}
-    function pointer(e){drag={x:e.clientX,y:e.clientY,dx:0,dy:0};root.setPointerCapture(e.pointerId)}
+    function pointer(e){if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,dx:0,dy:0};root.setPointerCapture(e.pointerId)}
     function move(e){if(drag){drag.dx=e.clientX-drag.x;drag.dy=e.clientY-drag.y}}
     function controls(on){
       const method=on?'addEventListener':'removeEventListener';
-      window[method]('keydown',keysDown,true);window[method]('keyup',keysUp,true);window[method]('blur',release);
+      window[method]('keyup',keysUp,true);window[method]('blur',release);
       root[method]('pointerdown',pointer);root[method]('pointermove',move);root[method]('lostpointercapture',release);
       wrap.hidden=on;root.style.touchAction=on?'none':'auto';release();
     }
@@ -148,13 +150,13 @@ HH.islandNight=(()=>{
     }
     function follow(g,b){
       const dt=delta(),ax=g?.axes||[];
-      const right=dz(ax[2]||0),forward=held.has('KeyW')||held.has('ArrowUp')||b[12]||drag;
+      const right=dz(ax[2]||0)+Number(held.has('ArrowRight'))-Number(held.has('ArrowLeft')),forward=held.has('KeyW')||held.has('ArrowUp')||b[12]||drag;
       inp.mx=drag?clamp(drag.dx/100,-1,1):dz(ax[0]||0)+(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0);
       inp.mz=forward?1:-dz(ax[1]||0)-(held.has('KeyS')?1:0);
       if(CB.crouch){inp.mx*=.5;inp.mz*=.5}P.sprint=!CB.crouch&&inp.mz>.72;P.yaw-=right*dt*2.5;P.pitch=clamp(P.pitch-dz(ax[3]||0)*dt,-.7,.4);
       for(let i=Math.max(0,progress-2);i<=Math.min(end,progress+5);i++)if(dist(P,route[i])<dist(P,route[progress]))progress=i;
       const next=route[Math.min(end,progress+2)];
-      if(inp.mz>.3&&!right&&Math.abs(inp.mx)<.25){
+      if(!(lost&&seen.reached)&&inp.mz>.3&&!right&&Math.abs(inp.mx)<.25){
         const turn=yaw(P,next)-P.yaw;P.yaw+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*10);
       }
       inp.jump=!!b[0]||held.has('Space')||(inp.mz>.3&&(P.hitX||P.hitZ||next.y>P.y+.55));
@@ -174,7 +176,7 @@ HH.islandNight=(()=>{
       if(lost&&seen.reached){guide(seen);NAV69.target=act.marker=null}
       else guide(lost?seen:visible?runner:route[Math.min(progress+3,end)]);
       draw();guideTick837();
-      if((lost&&dist(P,beach)<4)||(!lost&&runner.i>limit&&dist(P,runner)<3.1)){
+      if((lost&&dist(P,beach)<5)||(!lost&&runner.i>limit&&dist(P,runner)<3.1)){
         restore();mode=lost?'coast':'friend';runner.yaw=yaw(runner,P);
         const cb=control;control=null;cb(lost);
       }
@@ -191,7 +193,7 @@ HH.islandNight=(()=>{
       look=clamp(look-dt*(dz(g?.axes[2]||0)+(drag?drag.dx/100:0)+(held.has('ArrowRight')?1:0)-(held.has('ArrowLeft')?1:0)),-.65,.65);
       tilt=clamp(tilt-dt*(dz(g?.axes[3]||0)+(drag?drag.dy/100:0)),-.28,.52);
     }
-    return {scene,chase,follow,close,watch,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};
+    return {scene,chase,follow,close,watch,key:keysDown,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};
   }
   return {begin,get active(){return !!live},get marker(){return live?.marker}};
 })();
