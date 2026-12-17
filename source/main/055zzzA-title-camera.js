@@ -75,3 +75,20 @@ function titleBuildSet16() { try { const t = titleBuildLabel16(), v = scr.queryS
   const screen1 = showScreen; showScreen = function () { const r = screen1.apply(this, arguments); titleBuildSet16(); return r; };
   const title1 = titleScreen; titleScreen = function () { const r = title1.apply(this, arguments); titleBuildSet16(); return r; };
 }
+
+/* The first title is drawn while the game is still loading (014 calls titleScreen() as it boots), before the later
+   modules have wrapped it: it showed the old First Light / Dark Path menu and "Version 1.12" until the title world
+   finished and drew the title again (about 4.5 s on a desktop, much longer on an iPhone, where Jessie saw "older
+   versions" and tapped into them). Every module before this one has now loaded: if the title is up, draw it again so
+   the very first menu is the real one (The Story, the build label). */
+try { if (inMenu && !running && scr && !scr.classList.contains('hidden') && scr.querySelector('.panel')) titleScreen(); } catch (_) {}
+
+/* Test hook: every game start (mode, and whether it was the title world's own), read by tests/title-iphone.cjs to check
+   that a tap on The Story the moment the menu shows starts the Story and not the title village (055c already holds the
+   title world until the saves are open, and only the newest real start runs). */
+const TRACE16 = [];
+{
+  const sg = startGame;
+  startGame = function (m, c) { try { if (TRACE16.length < 40) TRACE16.push({ t: Math.round(performance.now()), mode: m == null ? 'continue' : String(m), cont: !!c, demo: !!DEMO94.starting }); } catch (_) {} return sg.apply(this, arguments); };
+}
+try { window.__titleWait16 = { state: () => ({ realStart: !!DEMO94.realStart, on: !!DEMO94.on, live: !!DEMO94.live, starts: TRACE16 }) }; } catch (_) {}

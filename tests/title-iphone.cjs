@@ -42,7 +42,12 @@ const fails = [], ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m);
   let loads = 0; page.on('load', () => { loads++; });
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
-  const title = async () => { await page.waitForFunction(() => !document.getElementById('boot110') && /The Story/.test(document.body.innerText), null, { timeout: 180000 }); };
+  /* the first menu drawn must already be the real one: the old First Light / Dark Path menu used to show while the title
+     world loaded (seconds on an iPhone), and players tapped into it */
+  await ctx.addInitScript(() => { window.__oldMenu16 = 0; const look = () => { const sc = document.getElementById('screen'); if (!sc) return setTimeout(look, 30);
+    new MutationObserver(() => { for (const b of sc.querySelectorAll('button')) if (/^(First Light|The Dark Path)/.test(b.textContent.trim()) && b.style.display !== 'none' && b.getClientRects().length) { window.__oldMenu16++; break; } }).observe(sc, { subtree: true, childList: true, characterData: true }); }; look(); });
+  const title = async () => { await page.waitForFunction(() => !document.getElementById('boot110') && /The Story/.test(document.body.innerText), null, { timeout: 180000 });
+    const old = await page.evaluate(() => window.__oldMenu16); ok(!old, 'the old First Light / Dark Path menu never showed while loading (' + old + ' times)'); };
   const swState = () => page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); const ks = await caches.keys();
     return { ctl: !!navigator.serviceWorker.controller, active: r && r.active && r.active.state, waiting: !!(r && r.waiting), installing: !!(r && r.installing), caches: ks.filter(k => /^esmaru-v|^hollow-hearth-v/.test(k)) }; });
 
@@ -118,11 +123,31 @@ const fails = [], ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m);
   await page.screenshot({ path: path.join(QA, '4-story-running.png') });
   ok(running, 'the Story is running after The Story was tapped');
   /* 4. no signal: the Home Screen app still opens from its offline copy */
-  await ctx.setOffline(true);
+  const nErr = errors.length; await ctx.setOffline(true);
   const offline = await page.goto(url, { waitUntil: 'load', timeout: 120000 }).then(() => title()).then(() => true, e => { console.log('offline launch:', e.message.slice(0, 120)); return false; });
   ok(offline, 'offline, the app opens to the title from its offline copy');
   if (offline) await page.screenshot({ path: path.join(QA, '5-offline-title.png') });
   await ctx.setOffline(false);
+  /* offline, models the storage guard did not keep cannot load: logged, not failed */
+  for (const e of errors.splice(nErr)) console.log('    (offline) ' + e.split('\n')[0]);
+  /* 5. an impatient tap: The Story the moment the menu shows, before the title world has finished loading */
+  await page.goto(url, { waitUntil: 'commit', timeout: 120000 });
+  /* #newCampaign70 is The Story; the Continue button's subtitle also says "The Story" */
+  await page.waitForFunction(() => { const b = document.getElementById('newCampaign70'); return b && /The Story/.test(b.textContent) && b.getClientRects().length; }, null, { timeout: 180000 });
+  const early = await page.evaluate(() => ({ boot: !!document.getElementById('boot110'), wait: window.__titleWait16 && window.__titleWait16.state() }));
+  await page.evaluate(() => document.getElementById('newCampaign70').click());
+  /* with a save on the device, a new Story may first ask which slot or whether to replace it */
+  for (let i = 0; i < 20 && !(await page.evaluate(() => !!document.getElementById('secondKnock'))); i++) {
+    await page.waitForTimeout(1000);
+    await page.evaluate(() => { const b = [...document.querySelectorAll('#screen button')].find(b => /^(Start|New|Begin|Yes|Replace|Overwrite|Use this|Empty)/i.test(b.textContent.trim()) && b.getClientRects().length); if (b) b.click(); });
+  }
+  const knock = await page.waitForSelector('#secondKnock', { state: 'attached', timeout: 90000 }).then(() => true, () => false);
+  await page.screenshot({ path: path.join(QA, '6-early-tap.png') });
+  console.log('early tap', JSON.stringify(early), 'opening:', knock, 'screen:', await page.evaluate(() => { const s = document.getElementById('screen'); return s && !s.classList.contains('hidden') ? s.innerText.slice(0, 80) : 'clear'; }));
+  ok(knock, 'tapping The Story as soon as the menu shows opens the Story');
+  console.log('title world after the early tap', JSON.stringify(await page.evaluate(() => window.__titleWait16 && window.__titleWait16.state())));
+  const saveFail = await page.evaluate(() => /could not be written/.test(document.body.innerText));
+  ok(!saveFail, 'no "save could not be written" warning: the offline copy leaves room for saves');
   ok(!errors.length, 'no page errors'); for (const e of errors.slice(0, 8)) console.log('    ', e);
   console.log(fails.length ? 'FAIL ' + fails.length : 'PASS');
   await ctx.close(); fs.rmSync(dir, { recursive: true, force: true }); server.close(); process.exit(fails.length ? 1 : 0);

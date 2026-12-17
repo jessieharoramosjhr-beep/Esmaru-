@@ -23,12 +23,23 @@ const coreRequest = url => /\.js$|manifest\.json$/.test(url) && !url.startsWith(
      always the same build; the cache is only the offline fallback. Pictures, sound, video and fonts never change under the
      same name and stay cache-first.
    - The page no longer reloads itself when a new worker takes over (056): it is already the newest page. */
+/* Saves live in the same storage as this offline copy. Copies made while playing (character models are about 100 MB) stop
+   once the copy would take this origin past 60% of what the browser grants, so a save always has room; a file not copied
+   still downloads, it just is not kept for offline play. The page, scripts and data the core list needs are copied at install. */
+let roomAt = 0, roomOk = true;
+const room = res => {
+  if (!(self.navigator && navigator.storage && navigator.storage.estimate)) return Promise.resolve(true);
+  const size = +(res.headers.get('content-length') || 0), now = Date.now();
+  if (now - roomAt < 4000 && !size) return Promise.resolve(roomOk);
+  return navigator.storage.estimate().then(e => { roomAt = now; roomOk = !e.quota || (e.usage || 0) + size < e.quota * .6; return roomOk; }, () => true);
+};
 const OLD = key => (key.startsWith('hollow-hearth-v') || key.startsWith('esmaru-v')) && key !== CACHE;
 const dropOld = () => caches.keys().then(keys => Promise.all(keys.filter(OLD).map(key => caches.delete(key)))).catch(() => {});
 self.addEventListener('install', event => {
   event.waitUntil(dropOld().then(() => caches.open(CACHE))
-    .then(cache => Promise.all([...CORE.map(coreRequest), ...[...AMB, ...EFFECTS].map(url => new Request(url, { cache: 'no-cache' }))]
-      .map((req, i) => fetch(req).then(res => res.ok && cache.put(i < CORE.length ? CORE[i] : req.url, res)).catch(() => {}))))
+    .then(cache => Promise.all(CORE.map(url => fetch(coreRequest(url)).then(res => res.ok && cache.put(url, res)).catch(() => {})))
+      /* the recorded ambience and effects are optional: copied only while there is room left for saves */
+      .then(() => Promise.all([...AMB, ...EFFECTS].map(url => fetch(new Request(url, { cache: 'no-cache' })).then(res => res.ok && room(res).then(ok => ok && cache.put(url, res))).catch(() => {})))))
     .catch(() => {})
     .then(() => self.skipWaiting()));
 });
@@ -40,7 +51,7 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET' || !req.url.startsWith(self.registration.scope)) return;
   const u = new URL(req.url), nav = req.mode === 'navigate', sameBuild = u.searchParams.get('hh_build') === BUILD;
   event.respondWith(caches.open(CACHE).then(async cache => {
-    const keep = res => { if (res && res.ok && res.type === 'basic') event.waitUntil(cache.put(nav ? './index.html' : req, res.clone()).catch(() => {})); return res; };
+    const keep = res => { if (res && res.ok && res.type === 'basic') event.waitUntil(room(res).then(ok => ok && cache.put(nav ? './index.html' : req, res.clone())).catch(() => {})); return res; };
     const fallback = async () => (await cache.match(req, { ignoreSearch: true })) || (nav ? await cache.match('./index.html') : null) || Response.error();
     /* this build's own scripts (file.js?hh_build=BUILD) never change: cache-first */
     if (sameBuild) { const hit = await cache.match(req, { ignoreSearch: true }); if (hit) return hit; }
