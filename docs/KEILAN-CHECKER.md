@@ -7,9 +7,26 @@ words and legal sounds.
 node tools/keilan/check.cjs "Hen thekilne? Aulin aa kei, talo nuveruu."
 node tools/keilan/check.cjs --file lines.txt
 node tools/keilan/check.cjs --script some-script.md     # checks only the "Keilan:" lines
+node tools/keilan/check.cjs --no-learn "text"           # check only, save nothing
+node tools/keilan/check.cjs --approve ilmilmatavi       # the author approves a pending word as canon
 node tests/keilan-check.cjs                             # the test
 python3 tools/keilan/extract.py                         # rebuild lexicon.json (needs pdftotext)
 ```
+
+## Connected to the dictionary
+
+[G] Each word the checker verifies is saved to `tools/keilan/dictionary.json` with a definition built from its root and
+endings (`aikilsen` = come + past + I was told), and `docs/KEILAN-DICTIONARY.md` is rewritten from it. Next time the
+word is accepted straight from the dictionary and shows its definition. Roots are not copied (they are already in
+`lexicon.json`).
+
+- Unknown words and words that break the sound rules are never saved.
+- Words built by rule (numbers such as `ilmilmatavi`) are saved as **pending** and listed first in the dictionary
+  doc. They stay pending until the author runs `--approve`.
+- [G] "Verified" means the word and its sounds follow the brief's rules. It does not mean the sentence it came from is
+  correct.
+- Forms the brief or the game give are canon, so the sound check skips them (the brief's curse `kaalaon` keeps its
+  vowel; a new form such as `tulmeon` would be flagged for vowels meeting).
 
 ## What it checks
 

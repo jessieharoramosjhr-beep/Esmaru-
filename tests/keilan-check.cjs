@@ -3,8 +3,9 @@
 // 3. The Lisuna voice-over lines must contain no unknown word (derived and pending numbers are allowed and reported).
 'use strict';
 const assert = require('assert');
-const {checkText, summarise, sound} = require('../tools/keilan/check.cjs');
-const run = t => summarise(checkText(t));
+const {checkText, summarise, sound, learn, approve} = require('../tools/keilan/check.cjs');
+const fresh = () => ({forms: {}});   // tests never touch tools/keilan/dictionary.json
+const run = t => summarise(checkText(t, fresh()));
 let failed = 0;
 const test = (name, fn) => { try { fn(); console.log('ok   ' + name); } catch (e) { failed++; console.log('FAIL ' + name + ': ' + e.message); } };
 
@@ -46,5 +47,32 @@ test('Lisuna voice-over lines have no unknown word', () => {
   ];
   const c = run(lines.join('\n'));
   assert.strictEqual(c.unknown, 0, JSON.stringify(c)); assert.strictEqual(c.sound, 0, JSON.stringify(c));
+});
+test('verified words are saved with a definition; unknown words and roots are not', () => {
+  const store = fresh();
+  const added = learn(checkText('Aikilsen. Kivoli. Blorgh. Tamo.', store), store);
+  assert.deepStrictEqual(added.sort(), ['aikilsen', 'kivoli']);
+  assert.strictEqual(store.forms.aikilsen.gloss, 'come + past + I was told');
+  assert.strictEqual(store.forms.kivoli.gloss, 'child + plural');
+  assert.strictEqual(store.forms.aikilsen.status, 'verified');
+  assert.ok(!store.forms.blorgh && !store.forms.tamo);
+});
+test('a word that breaks the sound rules is not saved', () => {
+  const store = fresh();
+  assert.deepStrictEqual(learn(checkText('Hulilruu.', store), store), []);
+});
+test('numbers built by rule are saved as pending until the author approves them', () => {
+  const store = fresh();
+  learn(checkText('Ilmilmatavi.', store), store);
+  assert.strictEqual(store.forms.ilmilmatavi.status, 'pending');
+  assert.deepStrictEqual(approve(['ilmilmatavi'], store), ['ilmilmatavi']);
+  assert.strictEqual(store.forms.ilmilmatavi.status, 'verified');
+  assert.strictEqual(summarise(checkText('Ilmilmatavi.', store)).pending, 0);
+});
+test('a saved word is accepted and shows its definition next time', () => {
+  const store = fresh();
+  learn(checkText('Thekiltha.', store), store);
+  const r = checkText('Thekiltha.', store)[0].results[0];
+  assert.strictEqual(r.status, 'ok'); assert.ok(/in dictionary: see \+ past/.test(r.note), r.note);
 });
 process.exit(failed ? 1 : 0);
