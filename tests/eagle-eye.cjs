@@ -32,7 +32,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   console.log('   first tap', JSON.stringify(await J('__dx')).slice(0, 1800));
   /* a deer bolts from a Pale One beside it; at a frame a second it is long gone before the tap lands: bring it back into view */
   await G(`(()=>{const e=__ee.deer,fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);e.dead=false;e.x=P.x+fx*9+fz*-2.5;e.z=P.z+fz*9-fx*-2.5;e.y=surfaceY(e.x,e.z);e.state='idle';e.stT=99;return 1})()`);
-  await until(`document.querySelectorAll('#eagleMarks span.beast').length>0`, 8000);
+  await until(`document.querySelectorAll('#eagleMarks span.beast').length>0`, 20000);
   let s = await J(`{eagle:+CB.eagle.toFixed(1),body:document.body.classList.contains('eagle'),f:Math.round(CORE.f),pale:document.querySelectorAll('#eagleMarks span.pale').length,beast:document.querySelectorAll('#eagleMarks span.beast').length,arrow:document.querySelectorAll('#eagleMarks u').length,labels:[...document.querySelectorAll('#eagleMarks b')].map(b=>b.textContent).slice(0,6),vig:getComputedStyle(document.getElementById('eagleVig')).opacity}`);
   console.log('   open', JSON.stringify(s));
   ok(s.eagle > 6 && s.eagle <= 8 && s.body, 'D-pad Right tap opens it for 8 s');

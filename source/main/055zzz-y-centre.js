@@ -38,7 +38,9 @@
   }
   function settle() {
     const e = tgtEnt;
-    if (!e || e === ST.aimE) return;
+    /* 17 Dec: 040's third-person dot can make a person the target inside the updateTarget chain, so the "crosshair"
+       read above can be that person while she stands off-centre. Only a person truly under the centre skips the weighing. */
+    if (!e || (e === ST.aimE && !(e.v && angTo(e.x, e.z, PERSON_HALF) > TIE))) return;
     if (!running || inMenu || paused || P.dead || bmOn || IN.on || gp.on) return;
     if (CB.lock || CB.grap || CB.aim || (typeof BODY63 !== 'undefined' && (BODY63.carry || BODY63.phase))) return;
     if (typeof PAD !== 'undefined' && PAD.on && PAD.l2Was) return;
@@ -52,7 +54,7 @@
     if (oAng === Infinity) return;
     const objectWins = oAng < pAng - TIE || (Math.abs(oAng - pAng) <= TIE && od < pd);
     ST.pAng = pAng; ST.oAng = oAng;
-    if (objectWins) { tgtEnt = ST.aimE; ST.swaps++; ST.why = what + ' ' + oAng.toFixed(2) + ' beats ' + (e.v && e.v.name || e.type) + ' ' + pAng.toFixed(2); }
+    if (objectWins) { tgtEnt = ST.aimE === e ? null : ST.aimE; ST.swaps++; ST.why = what + ' ' + oAng.toFixed(2) + ' beats ' + (e.v && e.v.name || e.type) + ' ' + pAng.toFixed(2); }
     else { ST.kept++; ST.why = (e.v && e.v.name || e.type) + ' ' + pAng.toFixed(2) + ' beats ' + what + ' ' + oAng.toFixed(2); }
   }
   HH.on('combatTick:before', function () { try { settle(); } catch (err) { ST.why = 'error ' + (err && err.message); } },

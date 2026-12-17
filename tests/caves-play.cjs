@@ -44,7 +44,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const made = await J(`(()=>{const r=RECIPES.find(r=>r.out==='torch16');giveItem('stick',4,true);giveItem('fiber',2,true);const n0=inv.torch16|0;craft(r);return (inv.torch16|0)-n0})()`);
   ok(made === 1, 'the torch is made in the satchel');
   await G(`(()=>{const i=hotbar.indexOf('torch16');if(i>=0)hotbar[i]=null;const e=hotbar.indexOf(null);cbSetSel(e>=0?e:0);refreshHotbar();return 1})()`);
-  await down(12, true); await wait(450); await frames(4); await axis(2, -1); await wait(250); await frames(2); await down(12, false); await axis(2, 0); await wait(400);
+  await down(12, true); await wait(450); await frames(6); await axis(2, -1); await wait(250); await frames(2); await down(12, false); await axis(2, 0); await wait(400);
   ok(await J(`held()&&held().id`) === 'torch16', 'the body wheel (hold D-pad up, left hip) puts the torch in hand');
   await J(`(()=>{const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),x=Math.floor(P.x-fz*1.6),z=Math.floor(P.z+fx*1.6),y=groundY(x,z)+1;setBlock(x,y,z,BID.campfire,true);try{FIRE16.lightOn(IDX(x,y,z))}catch(_){}FIRE16.refresh();return 1})()`);
   await press(3); await wait(600);

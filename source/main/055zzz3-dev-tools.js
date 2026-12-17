@@ -296,13 +296,31 @@ const DEV16 = (() => {
   try { if (HH.handheld1202) { const h = HH.handheld1202, old = h.openHub; h.openHub = function () { const r = old.apply(this, arguments); try { const box = document.querySelector('#hh1202-hub .hh1202-buttons'); if (api.on && running && box && !document.getElementById('dev16hub')) { const b = document.createElement('button'); b.id = 'dev16hub'; b.className = 'btn'; b.textContent = 'Developer tools: story jumps, can\'t die, go anywhere, any time'; b.onclick = () => { try { h.runWorld(() => open()); } catch (_) { open(); } }; const ret = box.querySelector('button'); ret && ret.nextSibling ? box.insertBefore(b, ret.nextSibling) : box.appendChild(b); } } catch (_) {} return r; }; } } catch (_) {}
   addEventListener('keydown', e => { if (e.key === 'F9' && api.on && running) { e.preventDefault(); if (document.getElementById('dev16')) { try { closePanel(); } catch (_) {} } else open(); } });
   /* the map: a crosshair at its centre; Y (pad) or a double-click goes there */
-  let mapRaf = 0, mapY = false;
+  let mapRaf = 0, mapY = false, mapT = 0;
+  /* 17 Dec: the pad's View opens MAP113 (030, the map with Tasks), not the atlas, so the crosshair, the stick and Y work
+     there too. MAP113 has no stick panning of its own; in dev mode the left stick moves its centre. */
+  const m113 = () => typeof MAP113 !== 'undefined' && MAP113.open;
+  function mapGo(x, z) { if (m113()) bbMapClose113(); else map8Close(); go(x, z, null, 'from the map'); }
   function mapLoop() {
-    mapRaf = 0; if (!api.on || !MAP8.open) return;
-    try { const gp = navigator.getGamepads && [...navigator.getGamepads()].find(p => p && p.connected), y = !!(gp && gp.buttons[3] && gp.buttons[3].pressed); if (y && !mapY) { const x = MAP8.vx, z = MAP8.vz; map8Close(); go(x, z, null, 'from the map'); } mapY = y; } catch (_) {}
-    if (MAP8.open) mapRaf = requestAnimationFrame(mapLoop);
+    mapRaf = 0; const a113 = m113(); if (!api.on || !(MAP8.open || a113)) { mapT = 0; return; }
+    try { const gp = navigator.getGamepads && [...navigator.getGamepads()].find(p => p && p.connected), y = !!(gp && gp.buttons[3] && gp.buttons[3].pressed);
+      const t = performance.now(), dt = mapT ? Math.min(.1, (t - mapT) / 1000) : 0; mapT = t;
+      if (a113 && gp && gp.axes) { const sx = gp.axes[0] || 0, sz = gp.axes[1] || 0;
+        if (Math.abs(sx) > .2 || Math.abs(sz) > .2) { const V = bbMapView113(), sp = V && V.k > 0 ? 260 / V.k : 60;
+          MAP113.cx = Math.max(0, Math.min(SX, MAP113.cx + sx * sp * dt)); MAP113.cz = Math.max(0, Math.min(SZ, MAP113.cz + sz * sp * dt)); } }
+      if (y && !mapY) { const x = a113 ? MAP113.cx : MAP8.vx, z = a113 ? MAP113.cz : MAP8.vz; mapY = y; mapT = 0; mapGo(x, z); return; } mapY = y; } catch (_) {}
+    if (MAP8.open || m113()) mapRaf = requestAnimationFrame(mapLoop); else mapT = 0;
   }
-  { const old = map8Open; map8Open = function () { const r = old.apply(this, arguments); try { if (api.on) { const box = document.getElementById('map8'), cv = box && box.querySelector('canvas'); if (box && !document.getElementById('dev16x8')) { const c = document.createElement('div'); c.id = 'dev16x8'; c.style.cssText = 'position:absolute;pointer-events:none;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid #ffd27a;border-radius:50%;box-shadow:0 0 0 1px #000a'; const place = () => { const r2 = cv.getBoundingClientRect(), rb = box.getBoundingClientRect(); c.style.left = (r2.left - rb.left + r2.width / 2) + 'px'; c.style.top = (r2.top - rb.top + r2.height / 2) + 'px'; }; box.appendChild(c); place(); const row = box.querySelector('.row'); if (row) { const g = document.createElement('button'); g.className = 'btn sm'; g.id = 'dev16go8'; g.textContent = 'Dev: go to the crosshair (Y)'; g.onclick = () => { const x = MAP8.vx, z = MAP8.vz; map8Close(); go(x, z, null, 'from the map'); }; row.appendChild(g); } cv.addEventListener('dblclick', e => { const r2 = cv.getBoundingClientRect(), k = map8K(r2), x = MAP8.vx + (e.clientX - r2.left - r2.width / 2) / k, z = MAP8.vz + (e.clientY - r2.top - r2.height / 2) / k; map8Close(); go(x, z, null, 'from the map'); }); } mapY = true; if (!mapRaf) mapRaf = requestAnimationFrame(mapLoop); } } catch (_) {} return r; }; }
+  if (typeof bbMapOpen113 === 'function') { const old = bbMapOpen113; bbMapOpen113 = function () { const r = old.apply(this, arguments);
+    try { const cv = MAP113.open && MAP113.cv, box = cv && cv.parentElement; if (api.on && box && !document.getElementById('dev16x113')) {
+      if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+      const c = document.createElement('div'); c.id = 'dev16x113'; c.style.cssText = 'position:absolute;pointer-events:none;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid #ffd27a;border-radius:50%;box-shadow:0 0 0 1px #000a;z-index:2';
+      c.style.left = (cv.offsetLeft + cv.offsetWidth / 2) + 'px'; c.style.top = (cv.offsetTop + cv.offsetHeight / 2) + 'px'; box.appendChild(c);
+      const foot = document.querySelector('.map113 .bbFoot'); if (foot) { const g = document.createElement('button'); g.id = 'dev16go113'; g.textContent = 'Dev: go to the crosshair (Y)'; g.onclick = () => mapGo(MAP113.cx, MAP113.cz); foot.appendChild(g); }
+      cv.addEventListener('dblclick', e => { const V = bbMapView113(); if (!V) return; const r2 = cv.getBoundingClientRect(); mapGo((e.clientX - r2.left - V.ox) / V.k, (e.clientY - r2.top - V.oz) / V.k); });
+      mapY = true; mapT = 0; if (!mapRaf) mapRaf = requestAnimationFrame(mapLoop); } } catch (_) {}
+    return r; }; }
+  { const old = map8Open; map8Open = function () { const r = old.apply(this, arguments); try { if (api.on) { const box = document.getElementById('map8'), cv = box && box.querySelector('canvas'); if (box && !document.getElementById('dev16x8')) { const c = document.createElement('div'); c.id = 'dev16x8'; c.style.cssText = 'position:absolute;pointer-events:none;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid #ffd27a;border-radius:50%;box-shadow:0 0 0 1px #000a'; const place = () => { const r2 = cv.getBoundingClientRect(), rb = box.getBoundingClientRect(); c.style.left = (r2.left - rb.left + r2.width / 2) + 'px'; c.style.top = (r2.top - rb.top + r2.height / 2) + 'px'; }; box.appendChild(c); place(); const row = box.querySelector('.row'); if (row) { const g = document.createElement('button'); g.className = 'btn sm'; g.id = 'dev16go8'; g.textContent = 'Dev: go to the crosshair (Y)'; g.onclick = () => { const x = MAP8.vx, z = MAP8.vz; mapGo(x, z); }; row.appendChild(g); } cv.addEventListener('dblclick', e => { const r2 = cv.getBoundingClientRect(), k = map8K(r2), x = MAP8.vx + (e.clientX - r2.left - r2.width / 2) / k, z = MAP8.vz + (e.clientY - r2.top - r2.height / 2) / k; map8Close(); go(x, z, null, 'from the map'); }); } mapY = true; if (!mapRaf) mapRaf = requestAnimationFrame(mapLoop); } } catch (_) {} return r; }; }
 
   Object.assign(api, { open, act, stages, stageKey, checkpoint, jump, listCps, keepRun, endRun, go, places, setHour, pass, passTo, passHours, skipTo, stopQueue, baseline, report, toDay, toSeason, nextStep, heal, fly, setOn, labelOf });
   return api;

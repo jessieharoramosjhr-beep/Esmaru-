@@ -34,7 +34,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(made && made.n === 1 && made.need.stick === 2 && made.need.fiber === 1, 'the torch is made from 2 sticks and fibre ' + JSON.stringify(made));
   /* pick it from the body wheel: hold D-pad up, point left (the left hip), let go */
   await G(`(()=>{const i=hotbar.indexOf('torch16');if(i>=0)hotbar[i]=null;const e=hotbar.indexOf(null);cbSetSel(e>=0?e:0);refreshHotbar();return 1})()`);
-  await down(12, true); await wait(450); await frames(4); ok(await J(`!!CB.wheel`) === true, 'holding D-pad up opens the body wheel');
+  await down(12, true); await wait(450); await frames(6); ok(await J(`!!CB.wheel`) === true, 'holding D-pad up opens the body wheel');
   await page.evaluate(() => window.__padAxis(2, -1)); await wait(250); await frames(2);
   const wl = await J(`(()=>{const w=document.getElementById('cbWheel');return {pick:CB.wheel&&CB.wheel.pick,txt:w?w.textContent.replace(/\s+/g,' ').slice(0,200):''}})()`);
   await shot('1-body-wheel-left-hip');

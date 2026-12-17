@@ -77,14 +77,16 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
   /* 7. the map: View opens it, the crosshair is there, the stick moves the map, Y goes to the crosshair */
   await G(`(()=>{const p=DEV16.places().find(p=>/^Cave mouth/.test(p[0]));if(p)DEV16.go(p[1]+6,p[2]+6);return 1})()`); await frames(3);
-  await press(8); ok(await until(`MAP8.open`, 20000), 'View opens the map');
-  ok(await J(`!!document.getElementById('dev16x8')&&!!document.getElementById('dev16go8')`) === true, 'the dev crosshair and its button are on the map');
-  const m0 = await J(`({vx:MAP8.vx,vz:MAP8.vz})`);
+  await press(8); ok(await until(`MAP8.open||MAP113.open`, 20000), 'View opens the map');
+  /* the pad's View opens MAP113 (the map with Tasks); the keyboard's M the atlas (MAP8): the dev crosshair is on both */
+  const MV = `(MAP113.open?{vx:MAP113.cx,vz:MAP113.cz}:{vx:MAP8.vx,vz:MAP8.vz})`;
+  ok(await J(`MAP113.open?!!document.getElementById('dev16x113')&&!!document.getElementById('dev16go113'):!!document.getElementById('dev16x8')&&!!document.getElementById('dev16go8')`) === true, 'the dev crosshair and its button are on the map');
+  const m0 = await J(MV);
   await page.evaluate(() => window.__padAxis(0, 1)); await wait(1200); await frames(6); await page.evaluate(() => window.__padAxis(0, 0)); await frames(2);
-  const m1 = await J(`({vx:MAP8.vx,vz:MAP8.vz})`); ok(m1.vx > m0.vx + 2, 'the left stick moves the crosshair east ' + JSON.stringify([m0, m1]));
+  const m1 = await J(MV); ok(m1.vx > m0.vx + 2, 'the left stick moves the crosshair east ' + JSON.stringify([m0, m1]));
   await shot('4-map-crosshair');
-  const m2 = await J(`({vx:MAP8.vx,vz:MAP8.vz})`);
-  await press(3, 160); ok(await until(`!MAP8.open`, 20000), 'Y closes the map');
+  const m2 = await J(MV);
+  await press(3, 160); ok(await until(`!MAP8.open&&!MAP113.open`, 20000), 'Y closes the map');
   at = await J(`({x:P.x,z:P.z})`); ok(Math.hypot(at.x - Math.max(1.5, Math.min(318.5, m2.vx)), at.z - Math.max(1.5, Math.min(318.5, m2.vz))) < 1.5, 'Y took him to the crosshair ' + JSON.stringify([m2, at]));
 
   /* 8. any time, simulated: the game's own wait runs, day by day, and a report says what happened */
