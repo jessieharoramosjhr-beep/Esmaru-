@@ -51,3 +51,11 @@ Run `node tests/low-run.cjs` for elbow and wrist checks on both rigs. Set `GAIT=
 [S] The movement sources above describe separate stances. The existing fight clips in 039 use a positive left roll for outward motion, while the two imported rigs have the left shoulder at negative X. Compare the guard, cross and hook elbow positions in chest space before changing the choreography.
 
 [G] Ease between the captured stances over roughly a quarter second, keeping the supporting leg under the body. Follow the same easing with the pursuit camera. The gameplay crouch flag still changes on press.
+
+## Arm clearance in motion
+
+[S] In 039 the guard and strike study records positive left roll as outward. In 040 the lift reference at 51.3–59.3 s supports the legs on the left shoulder and leaves the right hand free. The rig uses negative X for the left arm. Before correction the hook brought Álvaro's forearm to within about 2 mm of the torso axis in a chest-space sample. The running offsets also bent an elbow past straight during a lift.
+
+[G] Convert the affected fighting clips once during registration. Keep the guard near the face and limit how far the hook and heavy swing wind back. During a shoulder carry the free hand follows the measured walking rhythm with a smaller swing. Lift and set-down clips control their own hip drop in third person.
+
+The low-run test samples both rigs at 101 points in each combat or carry clip. It checks the projected elbow-to-wrist segment against a 19.5 cm radius around the torso axis. This is a regression check for gross crossings. It cannot detect every skin or clothing overlap.

@@ -8,12 +8,16 @@ function block(prefix,start,end){
 const api=vm.runInNewContext([
   block('006-story','const HM={','const HPAR='),
   block('023-visuals','function rig97Parents','function rig97Order'),
+  block('039-sea','const AN119 =','/* ---------- who plays what'),
+  block('040-anim',"an119Def('lift'",'/* the body on the shoulder'),
+  block('011-phase','function carryPose63','\n'),
+  'const thirdPerson63=()=>true,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));',
   block('024-rig','const WALK124_KNEE','function walk124Weight'),
   block('055x-jump','function jc124S','function jc124Turn'),
   'const QA102=false,RIG97={par:rig97Parents()},rig97Origins=d=>d.joints;',
   block('023-visuals','function armSpace16','let thighL, shinL'),
   'return [la,ra,lf,rf]}',
-  '({stanceWeight16,stanceStart16,stanceBlend16,rig97Write,hMul,jc124Crouch,runDrive16,lowStick16,parents:RIG97.par})'
+  '({shoulderStep16,clips:AN119.clips,stanceWeight16,stanceStart16,stanceBlend16,an119Apply,carryPose63,rig97Write,hMul,jc124Crouch,runDrive16,lowStick16,parents:RIG97.par})'
 ].join('\n'));
 for(const id of ['lisuna','don-alvaro']){
   const model=require('../game/characters/'+id+'/model.json');
@@ -42,6 +46,37 @@ for(const id of ['lisuna','don-alvaro']){
     assert.ok(Math.abs(mid-.5)<1e-6&&api.stanceWeight16(false,fps+2.12)===mid);
   }
   let min=Infinity;
+  for(const clip of ['guard','jab','cross','uppercut','body','hook','haymaker','cover','slip','kick','hithead','hitside','hitgut','stomp','dazed','lift','setDown','shoulderCarry','lowLift','lowLower']){
+    let nearest=100,rear=100,wrist=100,elbow=100,bend=100;
+    for(const mirror of [true,false])for(let i=0;i<=100;i++){
+      const k=i/100,carry=clip==='lowLift'||clip==='lowLower',high=clip==='lift'||clip==='setDown'||clip==='shoulderCarry';
+      const o=carry||high?{spd:5.5,player63:high,carry63:{phase:clip==="lowLower"||clip==="setDown"?'lower':clip==='shoulderCarry'?null:'lift',t:k,dur:1}}:{fight:{st:clip==='guard'?'guard':'punch'},_an119:true};
+      const a={m:1,ph:k*2*Math.PI,sw:0,t:k,la:0,ra:0,lf:0,rf:0,lz:0,rz:0,P0:[D.legLen,0,0,0],T1:[0,0,0],H1:[0,0,0]};
+      if(carry||high)api.carryPose63(o,a,D);if(!carry)api.an119Apply(a,o,clip,k*api.clips[clip].end,1,{},D,mirror);
+      if(clip==='shoulderCarry')api.shoulderStep16(a,o);
+      if(high&&(i===0||i===100))assert.ok(Math.abs(a.P0[0]-D.legLen)<.03,clip+" hip jump");
+      const angles=api.rig97Write(null,L,D,{},o,a);
+      bend=Math.min(bend,angles[2],angles[3]);
+      for(const j of [16,3,4,18,19,17,5,6,20,21])api.hMul(W[j],W[api.parents[j]],L[j]);
+      for(const side of [-1,1]){
+        const e=W[side<0?4:6],h=W[side<0?19:21];
+        rear=Math.min(rear,-e[14]);
+        elbow=Math.min(elbow,side*e[12]);wrist=Math.min(wrist,side*h[12]);
+        for(let n=0;n<=10;n++){
+          const x=e[12]+(h[12]-e[12])*n/10,z=e[14]+(h[14]-e[14])*n/10;
+          nearest=Math.min(nearest,Math.hypot(x,z));
+        }
+      }
+    }
+    // A punch can cross the centre in front of the body. Test the forearm segment against
+    // a conservative chest cylinder rather than requiring the hand to stay on one side.
+    assert.ok(nearest>.195,id+' '+clip+' forearm radius '+nearest);
+    assert.ok(elbow>.09&&rear>-.06,id+' '+clip+' elbow folded back');
+    assert.ok(bend>=.045,id+' '+clip+' hyperextension');
+    if(clip==='guard'||clip==='lowLift'||clip==='lowLower')assert.ok(wrist>.12,id+' '+clip+' hands crossed');
+
+  }
+  console.log('PASS',id,'fight and carry clearance, crouch timing and reversal');
   for(const speed of [0,1.1,2.2,3.43,4.4,6.4])for(let frame=0;frame<=120;frame++){
     const ph=frame*Math.PI/60;
     const a={m:Math.min(1,speed),sw:0,ph,t:frame/60,la:-.7,ra:.32,lf:-.2,rf:.2,lz:.1,rz:-.1,

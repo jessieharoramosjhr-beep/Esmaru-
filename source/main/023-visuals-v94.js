@@ -1257,7 +1257,7 @@ function rig97Write(base, L, D, dn, o, A) {
   if (o.point && !o.fight) {
     ra = 1.32; rf = .12;
   }
-  if (run > .02 && !o.fight && !o.work) {
+  if (run > .02 && !o.fight && !o.work && !o.carry63) {
     const s = Math.sin(ph);
     la += -s * run * .08 * red;
     ra += s * run * .08 * red;
@@ -1271,7 +1271,7 @@ function rig97Write(base, L, D, dn, o, A) {
   }
   try {
     const stt = (typeof nat95State === 'function') ? nat95State(dn.uid) : null;
-    if (stt && (stt.stopM || 0) > 0 && m < .85) {
+    if (stt && !o.carry63 && !o.fight && (stt.stopM || 0) > 0 && m < .85) {
       const k = stt.stopM * red;
       lf -= .20 * k;
       rf -= .20 * k;

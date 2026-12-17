@@ -486,18 +486,27 @@ function ol119HogPose(A, o, t, awake, tieK) {
    left arm wrapped over the legs, the right arm free; a slight forward lean as he walks. Third person only: in first person the old carry
    in your arms stays (you could not see a body on your shoulder). The lift takes 2.1 s here (it was 1.2). */
 an119Def('lift', [
-  [0, { y: 0, pp: 0, tp: 0, hp: -.15, la: .1, lf: .3, lz: .1, ra: .1, rf: .3, rz: -.1, L: [0, -.05, 0, -.05] }],
-  [.45, { y: -.42, pp: -.45, tp: -.3, hp: -.35, la: 1.0, lf: .45, lz: .05, ra: 1.0, rf: .45, rz: -.05, L: [1.55, -1.95, 1.35, -1.8] }],
+  [0, { y: 0, pp: 0, tp: 0, hp: -.15, la: .1, lf: .3, lz: -.1, ra: .1, rf: .3, rz: .1, L: [0, -.05, 0, -.05] }],
+  [.45, { y: -.42, pp: -.45, tp: -.3, hp: -.35, la: 1.0, lf: .45, lz: -.05, ra: 1.0, rf: .45, rz: .05, L: [1.55, -1.95, 1.35, -1.8] }],
   [1.15, { y: -.44, pp: -.42, tp: -.26, la: .95, lf: .85, ra: .95, rf: .85 }],
   [1.45, { y: -.22, pp: -.2, tp: -.05, hp: -.05, la: 1.35, lf: 1.35, lz: .12, ra: 1.3, rf: 1.4, rz: -.05, L: [.75, -1.0, .6, -.85] }, 'out'],
-  [1.7, { y: -.02, pp: .02, tp: .14, ty: .25, hp: .08, hy: -.15, la: 2.3, lf: 1.65, lz: .35, ra: 2.05, rf: 1.75, rz: -.1, L: [.1, -.15, .05, -.1] }, 'out'],
-  [2.1, { y: -.02, pp: -.02, tp: -.06, ty: .05, hp: -.04, hy: -.25, la: 1.4, lf: 1.95, lz: .5, ra: .1, rf: .35, rz: -.12, L: [.06, -.08, .02, -.06] }]]);
-an119Def('shoulderCarry', [[0, { tp: -.07, ty: .04, hp: -.02, hy: -.22, hr: -.08, la: 1.4, lf: 1.95, lz: .5 }]], { parts: 'upper' });
+  [1.7, { y: -.02, pp: .02, tp: .14, ty: .25, hp: .08, hy: -.15, la: 2.3, lf: 1.65, lz: -.08, ra: 2.05, rf: 1.75, rz: -.1, L: [.1, -.15, .05, -.1] }, 'out'],
+  [2.1, { y: -.02, pp: -.02, tp: -.06, ty: .05, hp: -.04, hy: -.25, la: 1.4, lf: 1.95, lz: -.045, ra: .1, rf: .35, rz: .12, L: [.06, -.08, .02, -.06] }]]);
+an119Def('shoulderCarry', [[0, { tp: -.07, ty: .04, hp: -.02, hy: -.22, hr: -.08, la: 1.4, lf: 1.95, lz: -.045, ra: .1, rf: .35, rz: .12 }]], { parts: 'upper' });
 an119Def('setDown', [
-  [0, { tp: -.06, hy: -.2, la: 1.4, lf: 1.95, lz: .5, ra: .1, rf: .35, rz: -.12 }],
-  [.45, { y: -.22, pp: -.25, tp: -.12, la: 1.8, lf: 1.55, lz: .3, ra: 1.5, rf: 1.4, L: [.8, -1.05, .6, -.9] }],
+  [0, { y: 0, pp: 0, tp: -.07, ty: .04, hp: -.02, hy: -.22, hr: -.08, la: 1.4, lf: 1.95, lz: -.045, ra: .1, rf: .35, rz: .12, L: [.06, -.08, .02, -.06] }],
+  [.45, { y: -.22, pp: -.25, tp: -.12, la: 1.8, lf: 1.55, lz: -.03, ra: 1.5, rf: 1.4, L: [.8, -1.05, .6, -.9] }],
   [.85, { y: -.36, pp: -.35, tp: -.22, hp: -.3, la: 1.0, lf: .6, ra: 1.0, rf: .6, L: [1.3, -1.7, 1.1, -1.55] }],
-  [1.3, { y: 0, pp: 0, tp: 0, hp: -.12, la: .15, lf: .3, lz: .1, ra: .1, rf: .3, rz: -.1, L: [0, -.05, 0, -.05] }]]);
+  [1.3, { y: 0, pp: 0, tp: 0, ty: 0, hy: 0, hr: 0, hp: -.12, la: .15, lf: .3, lz: -.1, ra: .1, rf: .3, rz: .1, L: [0, -.05, 0, -.05] }]]);
+
+// Keep the load supported with the left arm. The free right hand trails the right foot.
+function shoulderStep16(A,o){
+  const weight=Math.min(1,(o.spd||0)/2.2)*(A.m||0);
+  const drive=walk124Key(WALK124_ARM,(A.ph||0)+Math.PI);
+  A.ra+=.19*drive*weight;
+  A.rf+=(.11+.10*drive)*weight;
+  A.T1[2]+=.035*weight;
+}
 /* the body on the shoulder: folded at the hips over it, head and arms hanging down the back, legs down the front, and if awake a squirm */
 function ol119ShoulderBody(A, o, t, awake) {
   const red = S.reduce ? .45 : 1, sq = awake ? Math.sin(t * 2.3) * red : 0, kk = awake ? Math.sin(t * 6.1) * Math.max(0, Math.sin(t * 1.4)) * red : 0;
@@ -912,7 +921,7 @@ function ol119PlayerPose(A, D, dn, o) {
   if (BODY63.phase === 'lift') { an119Apply(A, o, 'lift', BODY63.t * 1.3 / (BODY63.dur || 1.3), 1, dn, D); return true; }
   if (OL119.heave) { an119Apply(A, o, 'lift', 1.3 + OL119.heave.t, 1, dn, D); return true; }
   if (BODY63.phase === 'lower') { an119Apply(A, o, 'setDown', BODY63.t * 1.3 / (BODY63.dur || 1.3), 1, dn, D); return true; }
-  if (BODY63.carry && !BODY63.phase && S.carry119 !== false) { an119Apply(A, o, 'shoulderCarry', 0, 1, dn, D, false, 'upper'); return true; }
+  if (BODY63.carry && !BODY63.phase && S.carry119 !== false) { an119Apply(A, o, 'shoulderCarry', 0, 1, dn, D, false, 'upper'); shoulderStep16(A,o); return true; }
   const L = LASSO118; let rope = false; try { rope = typeof lasso118Held === 'function' && lasso118Held(); } catch (_) {}
   const mv = (o.spd || 0) > .45 ? 'upper' : 'all';
   if (rope && L.ph === 'aim') { an119Apply(A, o, 'lassoSpin', 0, 1, dn, D, false, mv); o._ry = Math.sin(L.spin) * .75; A.rz += Math.cos(L.spin) * .12; return true; }
