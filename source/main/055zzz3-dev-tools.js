@@ -48,7 +48,7 @@
    Research: none needed (a tool, not a world system). Test: tests/dev-tools.cjs, on the virtual pad.
    ===================================================================================================================== */
 const DEV16 = (() => {
-  const api = { on: false, god: false, safe: false, needs: false, hud: true, run: null, runJson: null, last: '', cps: {}, log: [], errs: [], queue: null, reports: [], lastReport: null };
+  const api = { on: false, god: false, safe: false, needs: false, keepFed: true, hud: true, run: null, runJson: null, last: '', cps: {}, log: [], errs: [], queue: null, reports: [], lastReport: null };
   try { api.on = localStorage.getItem('hh_dev16') === '1' || /[?&]dev=1\b/.test(location.search); } catch (_) {}
   const say = (t, ms) => { try { toast('dev16', 'Dev: ' + t, ms || 2600); } catch (_) {} api.log.push(t); if (api.log.length > 40) api.log.shift(); };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -147,7 +147,11 @@ const DEV16 = (() => {
     if (SLEEP65.phase === 'running') return;
     const left = q.target - clock(); if (left <= .05) { api.queue = null; report(q, 'done'); return; }
     q.legs++; if (q.legs > 64) { stopQueue('too many waits: time is not moving'); return; }
-    pass(Math.min(24, left));
+    /* 17 Dec: a skip is for seeing what the world did, not for starving him awake for two days (he fell to 1 hp in 23 h).
+       With keepFed (on by default) he is fed, watered and rested before each leg of at most 6 h, and the report says so.
+       Off: one awake wait of up to 24 h, his body left to the world. */
+    if (api.keepFed) { try { P.hunger = Math.max(P.hunger, 75); P.thirst = Math.max(P.thirst, 75); P.energy = Math.max(P.energy ?? 100, 70); if (P.hp < 60) P.hp = 60; q.fed = (q.fed || 0) + 1; } catch (_) {} }
+    pass(Math.min(api.keepFed ? 6 : 24, left));
   }
   /* 17 Dec: a dev skip watches a "Time passes…" screen, so it may spend more of each frame on the world than a night's
      sleep does (7 ms): about 40 ms, the same simulation in bigger bites. On a slow machine two days took most of an hour. */
@@ -177,7 +181,7 @@ const DEV16 = (() => {
   function report(q, how) {
     const a = q.base, b = baseline(), R = { how, why: q.why, hours: +(b.clock - a.clock).toFixed(1), legs: q.legs, from: 'day ' + a.day, to: 'day ' + b.day, stage: a.stage === b.stage ? b.stage : a.stage + ' → ' + b.stage, weather: a.wx === b.wx ? b.wx : a.wx + ' → ' + b.wx, body: 'hp ' + a.hp + '→' + b.hp + ' · food ' + a.food + '→' + b.food + ' · water ' + a.water + '→' + b.water, died: b.dead.filter(n => !a.dead.includes(n)), sick: b.sick - a.sick, sickDead: b.sickDead - a.sickDead, mortal: b.mortal - a.mortal, events: [], errors: api.errs.slice(a.errs) };
     { const born = [], came = [], gone = []; for (const n in b.people) if (!a.people[n]) ((+b.people[n].age || 0) <= 3 ? born : came).push(n); for (const n in a.people) if (!b.people[n]) gone.push(n);
-      Object.assign(R, { born, came, gone: gone.filter(n => !R.died.includes(n)), pop: Object.keys(a.people).length + ' → ' + Object.keys(b.people).length, homes: a.homes + ' → ' + b.homes, sites: a.building + ' → ' + b.building, pale: a.pale + ' → ' + b.pale, stops: q.stops || [] }); }
+      Object.assign(R, { born, came, gone: gone.filter(n => !R.died.includes(n)), pop: Object.keys(a.people).length + ' → ' + Object.keys(b.people).length, homes: a.homes + ' → ' + b.homes, sites: a.building + ' → ' + b.building, pale: a.pale + ' → ' + b.pale, stops: q.stops || [], fed: q.fed ? 'kept fed and rested (' + q.fed + ' times)' : '' }); }
     try { R.events = CAMP70.events.filter(e => e.id > a.ev).slice(-12).map(e => 'day ' + e.day + ' · ' + e.text); } catch (_) {}
     try { if (typeof ERRLOG !== 'undefined') for (const e of ERRLOG) if (e.t > a.err0) R.errors.push((e.w ? e.w + ': ' : '') + e.m); } catch (_) {}
     api.lastReport = R; api.reports.push(R); if (api.reports.length > 8) api.reports.shift();
@@ -238,7 +242,7 @@ const DEV16 = (() => {
         '<h3>The Story</h3>' + track('story', CH19, s.ch19) + '<h3>The Dark Path</h3>' + track('dark', CH19.concat(C70), s.c70 || s.ch19) + '<h3>The first campaign</h3>' + track('camp', C70, s.c70);
     } else if (api.tab === 'body') {
       const tg = (k, label, sub) => '<div class="row"><label>' + label + '<small>' + sub + '</small></label>' + b('t:' + k, api[k] ? 'On' : 'Off', api[k] ? 'pri' : '') + '</div>';
-      body = tg('god', "Can't die", 'Hurt still lands and shows; death is refused at 1 hp.') + tg('safe', 'No harm', 'Nothing can hurt him at all. This stops part of the simulation: leave it off to see what really hurts.') + tg('needs', 'No needs', 'Hunger and thirst stay full. This stops part of the simulation.') + tg('hud', 'Readout', 'Stage, place, body, day and hour in the corner.') +
+      body = tg('god', "Can't die", 'Hurt still lands and shows; death is refused at 1 hp.') + tg('safe', 'No harm', 'Nothing can hurt him at all. This stops part of the simulation: leave it off to see what really hurts.') + tg('needs', 'No needs', 'Hunger and thirst stay full. This stops part of the simulation.') + tg('keepFed', 'Fed through skips', 'While time is skipped he is fed, watered and rested every 6 h, so the skip shows the world and not his collapse. Off: his body is left to the wait.') + tg('hud', 'Readout', 'Stage, place, body, day and hour in the corner.') +
         '<div class="row"><label>Fly<small>The game\'s own flying: A rises, B sinks.</small></label>' + b('fly', P.flying ? 'On' : 'Off', P.flying ? 'pri' : '') + '</div>' + b('heal', 'Heal now');
     } else if (api.tab === 'go') {
       body = '<p class="sub">Now at ' + P.x.toFixed(0) + ', ' + P.y.toFixed(0) + ', ' + P.z.toFixed(0) + '. The island is ' + SX + ' × ' + SZ + '. Give a height to arrive inside rock (a cave); leave it empty for the ground. On the map, Y takes you to the crosshair.</p>' +
@@ -291,7 +295,7 @@ const DEV16 = (() => {
     if (k === 'dayin') { toDay(num('dev16d')); return open('time'); }
     if (k === 'season') { toSeason(+v); return open('time'); }
   }
-  for (const k of ['god', 'safe', 'needs', 'hud']) try { const s = localStorage.getItem('hh_dev16_' + k); if (s != null) api[k] = s === '1'; } catch (_) {}
+  for (const k of ['god', 'safe', 'needs', 'keepFed', 'hud']) try { const s = localStorage.getItem('hh_dev16_' + k); if (s != null) api[k] = s === '1'; } catch (_) {}
 
   /* ---------- where it is reached: Settings (the switch), Pause, F9, the map ---------- */
   function setOn(on) { api.on = !!on; try { localStorage.setItem('hh_dev16', api.on ? '1' : '0'); } catch (_) {} if (!api.on && hudEl) hudEl.style.display = 'none'; }

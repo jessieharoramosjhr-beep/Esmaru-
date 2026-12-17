@@ -6,7 +6,7 @@
    do not touch the world slot. Shots in qa/dev-tools. Run: node tests/dev-tools.cjs */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.SEED = process.env.SEED || '431528174'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'dev-tools'); fs.mkdirSync(OUT, { recursive: true });
-const TO = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 1500000);
+const TO = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 3000000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
   page.on('pageerror', e => console.log('    pageerror', String(e && e.stack || e).split('\n').slice(0, 4).join(' / ').slice(0, 500)));
   const G = s => Promise.race([page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + e.message; } }, s), new Promise(r => setTimeout(() => r('EVAL TIMEOUT'), 60000))]);
@@ -98,7 +98,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   let rp = await J(`DEV16.lastReport`); console.log('   report', JSON.stringify(rp).slice(0, 400));
   ok(Math.abs(await J(`gameHour()`) - 13) < .3 && rp.how === 'done' && rp.hours > 2.5 && rp.legs >= 1, 'it is 13:00, reached through the real wait (' + rp.hours + ' h, ' + rp.legs + ' waits)');
   const d0 = await J(`dayCount`); await G(`DEV16.toDay(dayCount+2)`);
-  const twoDays = await (async () => { const t0 = Date.now(); let n = 0; while (Date.now() - t0 < 900000) { if (await J(`!DEV16.queue&&!!DEV16.lastReport&&DEV16.lastReport.why.startsWith('day')`) === true) return true;
+  const twoDays = await (async () => { const t0 = Date.now(); let n = 0; while (Date.now() - t0 < 1800000) { if (await J(`!DEV16.queue&&!!DEV16.lastReport&&DEV16.lastReport.why.startsWith('day')`) === true) return true;
     if (++n % 15 === 0) console.log('   skip', Math.round((Date.now() - t0) / 1000) + 's', JSON.stringify(await J(`(()=>{const q=DEV16.queue;let h='';try{h=!scr.classList.contains('hidden')&&(scr.querySelector('h2,h3')||{}).textContent||''}catch(_){}return {q:q&&{legs:q.legs,left:+(q.target-(dayCount-1)*24-gameHour()).toFixed(2)},day:dayCount,hour:+gameHour().toFixed(2),sleep:SLEEP65.phase,menu:inMenu,paused,cine:!!(CINE69.scene||CINE84.on),h:h.slice(0,60)}})()`)));
     await wait(2000); } return false; })();
   ok(twoDays, 'two days pass, simulated');
