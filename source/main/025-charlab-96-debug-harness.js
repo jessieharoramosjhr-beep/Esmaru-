@@ -67,7 +67,11 @@ function rig106Down(o){if(o?.paleFeedingGround)return 1;const f=o&&o.fight,st=or
     case'getup':return .001+(1-ss106(f.front?.8:.7,.98,k));case'surrender':return .001+ss106(.4,.8,k);case'kneel':return .001+ss106(.1,.3,k);
     case'thrown':return .001+ss106(.75,.95,k)}return .001}
 const SEAT106=[[0,0,.1],[1,.06,.11],[2,0,0],[3,0,.05],[5,0,.05],[4,0,.045],[6,0,.045],[19,-.06,.04],[21,-.06,.04],[8,0,.05],[10,0,.05],[22,0,.045],[24,0,.045],[23,0,.03],[25,0,.03]];
-function rig106Seat(D,base,o,w){const K=D.H/1.75,sc=Math.hypot(base[4],base[5],base[6])||1,by=base[13]||0;let d=-1e9;
+function rig106Seat(D,base,o,w){
+  // During a heave the draw origin follows the carrier. It is never the passenger's floor.
+  if(o.shoulder119?.s>=1)return;
+  const K=D.H/1.75,sc=Math.hypot(base[4],base[5],base[6])||1,by=o.shoulder119?P.y:(base[13]||0);
+  if(o.shoulder119)w=0;let d=-1e9;
   for(const c of SEAT106){const B=HM.w[c[0]];if(!B)continue;let ly=c[1]*K,r=c[2]*K;if(c[0]===2){ly=D.headH*.5;r=D.headH*.46}
     const x=B[4]*ly+B[12],y=B[5]*ly+B[13],z=B[6]*ly+B[14];let g=rig97GroundY(x,z,by);if(Math.abs(g-by)>.6)g=by;/* a wall or step beside them is not their floor */
     const pen=g-(y-r*sc);if(pen>d)d=pen}

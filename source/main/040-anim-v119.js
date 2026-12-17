@@ -515,13 +515,22 @@ function ol119ShoulderBody(A, o, t, awake) {
   const bound = !!(o.bound63 || (o.livingCarried63 && o.livingCarried63.bound63));
   if (bound) { A.la = A.ra = .25; A.lf = A.rf = -1.45; A.lz = .38; A.rz = -.38; o._ly = 1.75; o._ry = -1.75; A.legs = [1.35 + .12 * kk, -1.0 - .2 * kk, 1.35 - .12 * kk, -1.0 + .2 * kk]; }
   else { const sw = Math.sin(t * 1.9) * .08; A.la = 1.15 + sw; A.ra = 1.15 - sw; A.lf = A.rf = .15; A.lz = .1; A.rz = -.1; o._ly = o._ry = 0; A.legs = [1.45 + .15 * kk, -.25 - .3 * Math.max(0, kk), 1.45 - .15 * kk, -.25 - .3 * Math.max(0, -kk)]; }
+  // Unfold as the hips approach the ground. Keeping the hanging pose all the way down buries the legs.
+  const u=o.shoulder119.s,fold=u*u*(3-2*u);
+  if(fold<1){
+    A.T1[0]*=fold;A.H1[0]*=fold;
+    if(!bound){A.la*=fold;A.ra*=fold}
+    for(let i=0;i<4;i++)A.legs[i]*=fold;
+  }
   if (awake) { if (o.face) { o.face.brow = .55; o.face.wide = .3; } else o.face = { brow: .55, wide: .3, jaw: .15 }; } else o.face = { lid: .9, jaw: .15 };
 }
 /* where the body is drawn: k 0 lying in front of you on the ground, 1 over your left shoulder */
-const OL119_SH = { up: 1.24, side: -.2, fwd: .02, lay: .75 };
+const OL119_SH = { up: .91, side: -.205, fwd: .21, lay: .75 };
 function ol119ShoulderXform(k, D) {
   const y = P.yaw, fx = -Math.sin(y), fz = -Math.cos(y), rx = Math.cos(y), rz = -Math.sin(y), H = (D && D.H ? D.H / 1.75 : 1);
-  const sx = P.x + rx * OL119_SH.side + fx * OL119_SH.fwd, sz = P.z + rz * OL119_SH.side + fz * OL119_SH.fwd, sy = P.y + OL119_SH.up * H;
+  const carrier=bodyDims(playerDNA(),FAM.age);
+  const side=OL119_SH.side*carrier.H/1.72,front=OL119_SH.fwd*H;
+  const sx=P.x+rx*side+fx*front,sz=P.z+rz*side+fz*front,sy=P.y+OL119_SH.up*carrier.H*HSC;
   const gx = P.x + fx * OL119_SH.lay, gz = P.z + fz * OL119_SH.lay, gy = P.y + .02;
   const e = k * k * (3 - 2 * k), arc = Math.sin(Math.PI * Math.min(1, k * 1.15)) * .35;
   return { x: gx + (sx - gx) * e, y: gy + (sy - gy) * e + arc, z: gz + (sz - gz) * e, yaw: y + Math.PI, k: e };
