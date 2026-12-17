@@ -192,6 +192,9 @@ const BODYPAD16 = (() => {
   function idle(g) {
     if (g && g.buttons) for (let i = 0; i < N; i++) { const x = g.buttons[i]; rawPrev[i] = raw[i] = !!(x && (x.pressed || x.value > .5)); }
     T.x = T.rt = T.y = T.st = T.dr = T.dl = T.dd = T.v = -1; T.sh = 0; T.lt = 0; T.drX = false;
+    /* 17 Dec: a tap's one-frame pulse left over when the tap itself opened a menu (View → map, Y → talk) fired again on the
+       first frame back in the world, so closing the map opened it again. A menu ends every pulse. */
+    T.pulse0 = T.pulse2 = T.pulse3 = T.pulse10 = T.pulse11 = T.pulse17 = 0;
   }
   let inner = null, cooked = null; const PADOUT = { id: '', index: 0, mapping: 'standard', connected: true, timestamp: 0, axes: null, buttons: out, vibrationActuator: null, hapticActuators: null }; /* one reused pad */
   { const old = padGet; inner = old; padGet = function () { return ST.on && cooked ? cooked : old.apply(this, arguments); }; }

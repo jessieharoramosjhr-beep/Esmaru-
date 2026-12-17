@@ -115,7 +115,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* the torch away (D-pad up tap holsters): the dark, and he says so */
   await G(`(()=>{PALE_VOICE.history.length=0;ALVARO_LIFE16.dark&&(ALVARO_LIFE16.dark.t=0);return 1})()`);
   await press(12); await wait(400); await frames(3);
-  const hol = await J(`({h:held()&&held().id,lit:TORCH16.isLit()})`); ok(!hol.lit, 'D-pad up puts the torch away and it goes out ' + JSON.stringify(hol));
+  const hol = await J(`({h:held()&&held().id,lit:TORCH16.isLit(),hs:CB.holster})`); ok(!hol.lit, 'D-pad up puts the torch away and it goes out ' + JSON.stringify(hol));
   ok(await until(`PALE_VOICE.history.some(h=>h.key==='lifeDark')`, 60000), 'in the dark without a light he says so');
   await shot('9-dark-without-torch');
 
