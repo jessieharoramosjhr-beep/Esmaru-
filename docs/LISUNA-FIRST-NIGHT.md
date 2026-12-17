@@ -8,12 +8,12 @@
 
 ## Playable opening
 
-[G] Select The Story. The first film plays intact. A jumps straight into Lisuna’s decisions. B skips to the existing Castilian campaign setup. The birthday is a one-sitting prologue, before a world slot exists. The five fields below travel across island resizing in session storage and into the first canoe checkpoint under shore18.lisuna. Continuing an older save leaves the existing first contact intact.
+[G] Select The Story. A advances from the first film to campaign setup. B skips the prologue before accepting it. The island loads after the sisters question. The opening checkpoint holds a pending mission. Loading it restarts supper. The final warning is saved at dawn, before normal gameplay as Mateo.
 
 - Saving half the bread lets Lisuna offer it to Aulinai. Aulinai still knows their childhood rule for sharing but cannot eat it.
 - Telling Ralena changes the parting words and the lamp at the return. Lying makes Lisuna’s mother wait without knowing where she went.
 - Answering the two knocks slows the three surf windows. Whispering makes Aulinai recoil.
-- Movement in a lull adds noise. The next beat lets Lisuna move on without a restart. Crawling trades time for certainty.
+- B or C crouches. Each crossing while standing or moving in a lull costs one alert. Two alerts fail the section. Crawling trades time for certainty.
 - Listening unseen and warning the households reveals the boat’s landing. Otherwise the warning mentions only the sail. Going home silently preserves Ivo’s account. The first understood meeting draws its opening words from this state.
 
 ## Performance direction
@@ -30,8 +30,12 @@
 
 [S] Author direction, see also LISUNA-OPENING.md. Lisuna follows her starving childhood friend Aulinai, nineteen. After Lisuna leaves, Aulinai rushes at the crew. Gil and the others kill her while Mateo is elsewhere. They move the boat. Nobody tells the player. The body is an optional discovery.
 
-[G] The two taps carry across the ravine. A diamond follows the moving girl. Push the left stick forward, hold D-pad up, W or ↑, or hold the touch surface. Release to slow down. Aulinai waits out of reach if the player stops. After 38 metres the bread and recognition choices resume. This is a projected trail before world generation with a cached run cycle. Aulinai uses a temporary thinner, desaturated version of the runner. The wrist cord is a visual motif in the writing.
+[G] The actors use the cinema117 cast and the island renderer. Pursuit runs on an approach found with findPath. The player uses updatePlayer with terrain collision and the quest compass, chevrons and diamond. Push the stick or hold W to run. The marker freezes at the last sight of Aulinai if she gets away. Following the surf still leads to the beach. Losing her removes the bread and recognition exchange.
+
+[G] From cover the right stick or a drag pans the view. The crew approaches in the cinema117 longboat. Álvaro notices Lisuna and directs Gil away. Stay low and keep watching the boat for four seconds after that to learn their next landing. Standing exposes her. The player can retreat but cannot charge the boat. Three failures at the crossing unlock an optional retreat without detailed knowledge.
+
+[G] Mateo's cargo mission starts when unloading begins. Canceling the action returns to the last remaining load. The third interruption offers crew assistance. His first contact conversation requires an answer at each step. Map pins and ambient interactions remain optional.
 
 [G] On island generation, select a separate walkable ocean shore near the canoe. The site is saved on shore18. The player has to approach it for the body to appear, then get within reach with a clear line of sight to see the description. There is no quest marker here. The native death system owns the remains, including handling and burial. Her date of death stays the landing day. The discovery text changes after two days. The killing is offscreen.
 
-Run tests/lisuna-night.cjs with SECRET=1 for the noisy route and CHASE_SHOT=1 to capture the pursuit. The shore check moves the player directly to the chosen location after the virtual Xbox run.
+Run tests/lisuna-night.cjs with SECRET=1 for the noisy route, LOST=1 for losing Aulinai and retries, or SHOTS=1 to capture selected rendered frames. The shore check moves the player directly to the chosen location after the virtual Xbox run.

@@ -193,7 +193,7 @@ HH.lisuna = (() => {
     const viewport=gl.getParameter(gl.VIEWPORT),clear=gl.getParameter(gl.COLOR_CLEAR_VALUE);
     const depth=gl.isEnabled(gl.DEPTH_TEST),blend=gl.isEnabled(gl.BLEND),write=gl.getParameter(gl.DEPTH_WRITEMASK);
     try{
-      persp(proj,.72,1,.04,6);if(a.trail)viewM(view,0,.84,2.66,0,0);else viewM(view,0,1.516,.73,0,-.064);mmul(portraitVP,proj,view);
+      persp(proj,.72,1,.04,6);viewM(view,0,1.516,.73,0,-.064);mmul(portraitVP,proj,view);
       gl.viewport(0,0,side,side);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);
       gl.clearColor(.056,.071,.082,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       studio.sk.sd[0]=-.54+.06*Math.sin(a.time*5);

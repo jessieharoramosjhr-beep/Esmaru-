@@ -1,0 +1,197 @@
+// First Light uses the same world, rig, physics, camera, navigation and cinema queue as the canoe landing.
+// The opening poll owns the clock until dawn, so the daytime simulation and its autosave never run as Lisuna.
+HH.islandNight=(()=>{
+  let live=null;
+  const view=drawViewModel;
+  drawViewModel=function(){if(!live)return view.apply(this,arguments)};
+  const shot=c117Shot,cam=cinematicFrame69;
+  c117Shot=function(){return live?.shot||shot.apply(this,arguments)};
+  cinematicFrame69=function(){return live?.camera||cam.apply(this,arguments)};
+  const target=stepTarget837;
+  stepTarget837=function(){return live?.marker||target.apply(this,arguments)};
+  const yaw=(a,b)=>c117Yaw(b.x-a.x,b.z-a.z);
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+  function begin(root,knock){
+    const shore=HH.shore18.state(),site=shore.aulinai||shore.land;
+    const girl=LISUNA_HOME.entity(),mother=LISUNA_HOME.mother();
+    const origin=mother||girl||shore.route.at(-1);
+    const path=findPath(Math.floor(origin.x),Math.floor(origin.y),Math.floor(origin.z),
+      nearGoal(Math.floor(site.x),Math.floor(site.z),Math.floor(site.y),2),Math.floor(site.x),Math.floor(site.y),Math.floor(site.z),30000);
+    const points=path?.length>18?path.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02})):shore.route.slice().reverse();
+    // Keep the pursuit on the driest continuous approach. The last stretch is the stealth section.
+    let cut=points.length,best=-Infinity;
+    for(let j=points.length;j>=Math.min(24,points.length)&&j>points.length-58;j--){
+      let score=j*.12;
+      for(let i=Math.max(0,j-34);i<j;i++)score+=points[i].y>SEA+1.5?1:-3;
+      if(score>best){cut=j;best=score}
+    }
+    const route=points.slice(Math.max(0,cut-34),cut),end=route.length-1;
+    const save={crouch:CB.crouch,player:{...P},dna:FAM.dna,age:FAM.age,camera:S.camera63,nav:NAV69.target,cinema:S.cinema117};
+    const dna=site.dna||randomDNA('f',{skin:.12});
+    Object.assign(dna,{fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
+    const runner={...route[Math.min(5,end)],i:Math.min(6,end),anim:0,mvf:0};
+    const marker={title:'Follow Aulinai',person:0,auto837:true};
+    const act={camera:null,marker:null,shot:{dur:1,act117:stage}};
+    let mode='home',title='',speaker='',time=0,beat=0,progress=0,last=performance.now(),lost=false;
+    let gaze=0;
+    let seen={...runner},blind=0,control=null,drag=null,look=0,tilt=0,seaTime=0;
+    const held=new Set(),crew=CREW112.map(n=>campaignPerson70(n)).filter(Boolean);
+    const surf=new Audio('audio/amb/surf-shingle.mp3');
+    surf.loop=true;surf.volume=0;
+    const sound=()=>{surf.play().catch(()=>{})};
+    const start=points[0],beach=route[end];
+    const sea=site.sea||[Math.sin(save.player.yaw)*-1,Math.cos(save.player.yaw)*-1];
+    const angle=c117Yaw(...sea);
+    document.body.classList.add('lisuna16');live=act;S.cinema117=true;S.camera63='first';setHud(false);
+    root.style.background='transparent';
+    const wrap=root.querySelector('#lisunaNight');
+    function place(q){
+      Object.assign(P,{x:q.x,y:q.y,z:q.z,vx:0,vy:0,vz:0,onGround:true,inWater:false,headWater:false,pitch:-.19});
+    }
+    function camera(x,y,z,q){
+      act.camera={x,y,z,yaw:c117Yaw(q.x-x,q.z-z),pitch:Math.atan2(q.y-y,Math.hypot(q.x-x,q.z-z))};
+    }
+    function stage(){
+      for(const e of crew)C117.hid.push(e);
+      if(girl)C117.hid.push(girl);
+      if(mode==='home'){
+        const x=start.x,z=start.z,y=c117Gy(x,z);
+        c117Cast('Lisuna',x-.58,y,z,-Math.PI/2,'kneel',{talk:speaker==='Lisuna',look:.12});
+        c117Cast('Mira Vale',x+.58,y,z,Math.PI/2,title==='Two knocks'?'watch':'kneel',{talk:speaker==='Mother'});
+        c117Light(x,y+.5,z+.5,5,[1,.51,.21],1,true);
+        camera(x+.18,y+1.32,z+2.6,{x,y:y+.96,z});
+      }else if(mode==='chase'||mode==='friend'){
+        if(mode==='chase'){
+          const sx=Math.sin(P.yaw),sz=Math.cos(P.yaw);
+          let d=3.45;
+          for(let r=.6;r<3.45;r+=.25){
+            if(cameraBlocked63(P.x+sx*r,P.y+1.34+r*.32,P.z+sz*r)){d=Math.max(.7,r-.25);break}
+          }
+          act.camera={x:P.x+sx*d,y:P.y+1.34+d*.32,z:P.z+sz*d,yaw:P.yaw,pitch:P.pitch-.12};
+          const speed=Math.hypot(P.vx,P.vz);
+          c117Cast('Lisuna',P.x,P.y,P.z,P.yaw,CB.crouch?'kneel':null,{anim:P.bob*1.8,mvf:Math.min(1,speed/2.4)});
+        }
+        if(!lost)C117.cast.push({who:'Aulinai',dna,age:19,x:runner.x,y:c117Gy(runner.x,runner.z),z:runner.z,
+          yaw:runner.yaw,anim:runner.anim,mvf:runner.mvf,pose:mode==='friend'?'grieve':null,pale:{uid:dna.uid,k:['tilt']}});
+        if(mode==='friend'){
+          c117Cast('Lisuna',P.x,P.y,P.z,yaw(P,runner),title==='The smaller piece'?'reach':'watch',{k:Math.min(1,beat),talk:speaker==='Lisuna'});
+          const a=yaw(P,runner);
+          camera(P.x+Math.cos(a)*1.8,P.y+1.4,P.z-Math.sin(a)*1.8,{x:runner.x,y:runner.y+.9,z:runner.z});
+        }
+      }else{
+        const [dx,dz]=sea,t=seaTime;
+        const offshore=30-Math.min(5,t*.35);
+        c117ShipAt(site.x+dx*offshore,site.z+dz*offshore,angle+1.34,t,true,{lamps:true});
+        const range=17-Math.min(10,t*.8),heading=angle+Math.PI;
+        const M=c117BoatAt(site.x+dx*range,site.z+dz*range,heading,t,range>7);
+        const h=C117.LB;
+        if(h)for(const [name,u] of [['Samuel',.36],['Diego',.62],['Gil',.16],['player',.86]]){
+          const p=c117Pt(M,[0,h.sheer(u)-.62,h.pt(u,1,1)[2]]),row=u===.36||u===.62;
+          c117Cast(name,...p,row?angle:heading,row?'row':name==='player'&&gaze>4&&gaze<6?'point':'sit',{hat:name==='player',look:name==='player'?(gaze>=2&&gaze<4?0:.6):0});
+        }
+        const x=site.x+.5,z=site.z+.5,y=c117Gy(x,z);
+        c117Cast('Lisuna',x,y,z,angle,CB.crouch?'kneel':'watch',{look});
+        const offset=lawLOS(x,y+1.35,z,x-dx*1.5-dz*.65,y+1.7,z-dz*1.5+dx*.65)?1.5:.3;
+        act.camera={x:x-dx*offset-dz*.65,y:y+(CB.crouch?1.55:1.95),z:z-dz*offset+dx*.65,yaw:angle+look,pitch:-.12+tilt};
+      }
+      return {tod:mode==='home'?.57:.545,grade:'none'};
+    }
+    function draw(){
+      HU.builds=0;buildBudget();render();
+    }
+    function scene(name,voice){
+      title=name;speaker=voice;beat=0;
+      if(name==='Before dawn')mode='home';
+      if(['The gully','Loose stones','The last tree','A stone rolls','The ship','The way home'].includes(name))mode='coast';
+      if(mode==='home')place(start);
+      if(mode==='coast')place(beach);
+    }
+    function delta(){
+      const now=performance.now(),dt=Math.min(.12,(now-last)/1000);last=now;time+=dt;beat+=dt;
+      if(mode==='coast')seaTime+=dt;
+      const toward=Math.cos(yaw(P,beach)-P.yaw);
+      surf.volume=clamp(S.volume*(mode==='home'?0:mode==='coast'?.46:(.12+.36*Math.max(0,1-dist(P,beach)/38))*(.72+.28*toward)),0,1);
+      return dt;
+    }
+    function guide(q){
+      marker.x=q.x;marker.y=q.y;marker.z=q.z;
+      marker.title=lost?'Last sight of Aulinai':'Follow Aulinai';
+      NAV69.target=act.marker=marker;
+      objectiveTick837();const el=document.getElementById('obj837');
+      el.classList.remove('hidden');el.querySelector('small').textContent='THE SECOND KNOCK';
+      el.querySelector('b').textContent=lost?'Find the coast':'Follow Aulinai';
+      el.querySelector('p').textContent=lost?'She slipped away. Listen for the surf.':'Run after her. Keep her in sight.';
+    }
+    function clearGuide(){
+      NAV69.target=act.marker=null;guideTick837();document.getElementById('obj837')?.classList.add('hidden');
+    }
+    function keysDown(e){held.add(e.code)}
+    function keysUp(e){held.delete(e.code)}
+    function release(){held.clear();drag=null}
+    function pointer(e){drag={x:e.clientX,y:e.clientY,dx:0,dy:0};root.setPointerCapture(e.pointerId)}
+    function move(e){if(drag){drag.dx=e.clientX-drag.x;drag.dy=e.clientY-drag.y}}
+    function controls(on){
+      const method=on?'addEventListener':'removeEventListener';
+      window[method]('keydown',keysDown,true);window[method]('keyup',keysUp,true);window[method]('blur',release);
+      root[method]('pointerdown',pointer);root[method]('pointermove',move);root[method]('lostpointercapture',release);
+      wrap.hidden=on;root.style.touchAction=on?'none':'auto';release();
+    }
+    function chase(done){
+      document.body.classList.add('pursuit16');mode='chase';sound();control=done;controls(true);knock();
+      FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18;
+      S.camera63='first';act.camera=null;place(route[0]);P.yaw=yaw(P,runner);
+      runner.yaw=yaw(runner,P);last=performance.now();
+    }
+    function restore(){
+      document.body.classList.remove("pursuit16");controls(false);clearGuide();FAM.dna=save.dna;FAM.age=save.age;S.camera63='first';
+      inp.mx=inp.mz=0;inp.jump=false;P.sprint=false;
+    }
+    function follow(g,b){
+      const dt=delta(),ax=g?.axes||[];
+      const right=dz(ax[2]||0),forward=held.has('KeyW')||held.has('ArrowUp')||b[12]||drag;
+      inp.mx=drag?clamp(drag.dx/100,-1,1):dz(ax[0]||0)+(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0);
+      inp.mz=forward?1:-dz(ax[1]||0)-(held.has('KeyS')?1:0);
+      if(CB.crouch){inp.mx*=.5;inp.mz*=.5}P.sprint=!CB.crouch&&inp.mz>.72;P.yaw-=right*dt*2.5;P.pitch=clamp(P.pitch-dz(ax[3]||0)*dt,-.7,.4);
+      for(let i=Math.max(0,progress-2);i<=Math.min(end,progress+5);i++)if(dist(P,route[i])<dist(P,route[progress]))progress=i;
+      const next=route[Math.min(end,progress+2)];
+      if(inp.mz>.3&&!right&&Math.abs(inp.mx)<.25){
+        const turn=yaw(P,next)-P.yaw;P.yaw+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*10);
+      }
+      inp.jump=!!b[0]||held.has('Space')||(inp.mz>.3&&(P.hitX||P.hitZ||next.y>P.y+.55));
+      for(let left=dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
+      const visible=dist(P,runner)<15&&lawLOS(P.x,P.y+1.45,P.z,runner.x,runner.y+1.18,runner.z);
+      if(!lost&&visible){Object.assign(seen,runner);blind=0}else blind+=dt;
+      if(!lost&&(blind>3||dist(P,runner)>17))lost=true;
+      const limit=Math.max(6,end-6);
+      runner.mvf=runner.i<=limit?1:0;
+      if(!lost&&runner.mvf){
+        const goal=route[runner.i],d=dist(runner,goal),k=Math.min(1,dt*4.6/Math.max(.001,d));
+        runner.yaw=yaw(runner,goal);runner.anim+=dt*12;
+        for(const v of ['x','y','z'])runner[v]+=(goal[v]-runner[v])*k;
+        if(k===1)runner.i++;
+      }
+      if(lost&&dist(P,seen)<3)seen.reached=true;
+      if(lost&&seen.reached){guide(seen);NAV69.target=act.marker=null}
+      else guide(lost?seen:visible?runner:route[Math.min(progress+3,end)]);
+      draw();guideTick837();
+      if((lost&&dist(P,beach)<4)||(!lost&&runner.i>limit&&dist(P,runner)<3.1)){
+        restore();mode=lost?'coast':'friend';runner.yaw=yaw(runner,P);
+        const cb=control;control=null;cb(lost);
+      }
+    }
+    function close(){
+      document.body.classList.remove("lisuna16");surf.pause();restore();live=null;CB.crouch=save.crouch;Object.assign(P,save.player);S.camera63=save.camera;S.cinema117=save.cinema;
+      NAV69.target=save.nav;setHud(true);root.style.background='black';
+    }
+    function watch(){
+      gaze=look=tilt=0;controls(true);wrap.hidden=false;
+    }
+    function lookAround(g,dt,t){
+      gaze=t;
+      look=clamp(look-dt*(dz(g?.axes[2]||0)+(drag?drag.dx/100:0)+(held.has('ArrowRight')?1:0)-(held.has('ArrowLeft')?1:0)),-.65,.65);
+      tilt=clamp(tilt-dt*(dz(g?.axes[3]||0)+(drag?drag.dy/100:0)),-.28,.52);
+    }
+    return {scene,chase,follow,close,watch,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};
+  }
+  return {begin,get active(){return !!live},get marker(){return live?.marker}};
+})();

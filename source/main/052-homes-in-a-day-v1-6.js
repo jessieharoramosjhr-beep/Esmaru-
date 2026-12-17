@@ -494,7 +494,10 @@
  PROP_TYPES.shorecamp18={...PROP_TYPES.tally70,id:'shorecamp18',cat:'Hidden',label:'The landing windbreak',w:3,d:2,hc:3,block:false,light:0,emit:0,parts:[[-1.35,1.05,-1,.11,2.1,.11,[.34,.23,.14],0],[1.35,1.05,-1,.11,2.1,.11,[.34,.23,.14],0],[-1.35,.8,1,.11,1.6,.11,[.34,.23,.14],0],[1.35,.8,1,.11,1.6,.11,[.34,.23,.14],0],[0,2.05,-.15,2.9,.07,1.8,[.65,.55,.38],0],[0,1.05,-.82,2.8,1.8,.055,[.52,.43,.3],0]]};
  function begin(){const s=choose();if(!s){errors.push('No reachable coastal landing was found.');toast('shore18','The coastal start could not be prepared on this island. Your story has been kept.',6500);return false;}
   R={...fresh(),on:true,land:{x:s.x,y:s.y,z:s.z},route:s.route,firstArrival:dayCount,lisuna:HH.firstNight.take()};
-  if(R.lisuna)R.aulinai=HH.firstStrand.choose(s,s.wet);
+  if(R.lisuna){
+    R.aulinai=HH.firstStrand.choose(s,s.wet);
+    if(R.aulinai)R.aulinai.dna=Object.assign(randomDNA('f',{skin:.12}),{fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
+  }
   for(const k of ['bread','log']){const n=Math.min(k==='bread'?48:4,town.stock[k]||0);R.cargo[k]=n;stockAdd(k,-n);}
   for(const p of props.filter(p=>p.campaignBed70||p.tid==='timber70'))removeProp(p);
   for(let i=0;i<CREW112.length;i++){const a=campaignPerson70(CREW112[i]);if(!a)continue;const p=s.beds[i],bed=addProp('bed',p.x,p.y,p.z,0,{});bed.campaignBed70=uid68(a);a.v.home=bed.id;a.v.job=null;a.v.path=null;a.v.gk=null;Object.assign(a,{x:p.x+.5,y:p.y+.02,z:p.z-.5,vx:0,vz:0,hidden:false});a.v.sleeping=false;R.crew[String(uid68(a))]={x:a.x,y:a.y,z:a.z};}
@@ -502,6 +505,13 @@
   const cache=HH.life1205.spot(s.x+2,s.z+2,5);if(cache)addProp('shorecache18',Math.floor(cache[0]),Math.floor(cache[1]),Math.floor(cache[2]),0,{});
   HH.canoe18.install({...s.boat,land:R.land});Object.assign(P,{x:s.x,y:s.y,z:s.z,vx:0,vy:0,vz:0,onGround:true,flying:false,inWater:false,headWater:false,yaw:Math.atan2(-(s.boat.x-s.x),-(s.boat.z-s.z)),pitch:-.5});spawnPt={x:P.x,y:P.y,z:P.z};if(gil){placeGilTimber70();R.crew[String(uid68(gil))]={x:gil.x,y:gil.y,z:gil.z};}
   NAV69.target=null;VX84.lfDone=true;CITY112.intro=null;OPEN105.hold=false;uncover105();for(const h of CAMP70.homes)setHomeLight70(h,true);R.nightsFrom=Infinity;CAMP70.supper.day=dayCount+1;
+  if(R.lisuna?.pending){saveGame(false);night();return true}
+  return dawn();
+ }
+ function night(){
+  lisunaOpening(result=>{R.lisuna=result;if(!result)delete R.aulinai;dawn()},true);
+ }
+ function dawn(){
   campaignEvent70('shore18','The ship has left. The company landed by canoe outside the inhabited valley.');checkpoint63('At the canoe landing');saveGame(false);const gen=startGeneration105;setTimeout(()=>{if(gen===startGeneration105&&early())film();},50);return true;
  }
  function film(){if(!early()||CINE84.on||inMenu||S.cine84===false||S.reduce)return false;const p=R.land,b=HH.canoe18.state().boat;if(!b)return false;const at=[b.x,SEA+.95,b.z],from=[p.x,p.y+1.7,p.z];
@@ -511,10 +521,30 @@
  const near=()=>R.land&&Math.hypot(P.x-R.land.x,P.z-R.land.z)<23&&!IN.on&&!P.dead&&!realFight837();
  // Two loads, one saved manifest. See docs/CANOE.md.
  function cargoCount(){return R.unloaded?0:(R.cargo.bread>0?1:0)+(R.cargo.log>0?1:0);}
+ function finishCargo(){
+  if(R.unloaded)return;
+    for(const [k,n]of Object.entries(R.cargo))if(n)stockAdd(k,n);
+    delete R.assignment;R.cargo={};R.unloaded=true;
+    campaignEvent70('cargo18','The crew carried the canoe cargo into the landing stockpile.');
+    saveGame(false);
+    sfx.place?.();
+    toast('shore18','The canoe is empty. The supplies are in the shared store.',3500);
+ }
+ function cargoRetry(){
+  const m=R.assignment;
+  if(!m||R.unloaded||!active()||inMenu||ACT.cur||P.dead||SURV63.pending||realFight837())return;
+  if(m.running){m.running=false;m.failures++;saveGame(false)}
+  if(!near()){followCampaign70(R.land,'Return to the canoe');return}
+  return playStoryScene69({id:'cargo18-retry',mission:true,title:'Mission failed · The landing',
+    line:'The cargo is still aboard. Finish the remaining load before leaving the shore.',
+    choices:[{id:'retry',text:'Retry from the last load',run:unload},
+      ...(m.failures>=3?[{id:'skip',text:'Skip unloading · let the crew finish',run:()=>{closePanel();finishCargo()}}]:[])]});
+ }
  function unload(){
   if(!active()||R.unloaded||ACT.cur)return false;
   if(!near()){followCampaign70(R.land,'Unload the canoe cargo');return false;}
   closePanel();
+  R.assignment||={failures:0};R.assignment.running=true;
   startAct({name:'Unloading the canoe cargo',dur:cargoCount()===2?4:2,shore18:true,unloading18:true,
    tick(){
     if(!near()){stopAct(false);return;}
@@ -528,12 +558,7 @@
    },
    end(){
     if(!near()||R.unloaded)return;
-    for(const [k,n]of Object.entries(R.cargo))if(n)stockAdd(k,n);
-    R.cargo={};R.unloaded=true;
-    campaignEvent70('cargo18','The crew carried the canoe cargo into the landing stockpile.');
-    saveGame(false);
-    sfx.place?.();
-    toast('shore18','The canoe is empty. The supplies are in the shared store.',3500);
+    finishCargo();
    }
   });
   return true;
@@ -586,7 +611,7 @@
   let r;
   try{r=oldReady.apply(this,arguments);if(freshStart&&campaignOn70())begin();}
   finally{preparing=false;}
-  if(loaded&&active()){VX84.lfDone=true;CITY112.intro=null;OPEN105.hold=false;uncover105();}return r;};
+  if(loaded&&active()){if(R.lisuna?.pending)night();VX84.lfDone=true;CITY112.intro=null;OPEN105.hold=false;uncover105();}return r;};
  const oldNotebook=openCampaign70;openCampaign70=function(){if(early()){OPEN105.hold=false;uncover105();return CINE84.on?true:board();}return oldNotebook.apply(this,arguments);};
  const oldHold=open105HoldNotebook;open105HoldNotebook=function(){if(early()){OPEN105.hold=false;uncover105();return true;}return oldHold.apply(this,arguments);};
  const oldLandfall=cine84Landfall;cine84Landfall=function(){return active()?film():oldLandfall.apply(this,arguments);};
@@ -600,7 +625,7 @@
  const oldObjective=objectiveTick837;objectiveTick837=function(){const r=oldObjective.apply(this,arguments);if(!early()||!guideShow837()||realFight837())return r;const el=document.getElementById('obj837');if(el){el.classList.remove('hidden');el.querySelector('small').textContent='AT THE SHORE';el.querySelector('b').textContent=!R.unloaded?'Bring the cargo ashore':!R.camp?'Make a place for the crew':HH.contact18?.state().water?'Find someone who understands you':'Find fresh water along the worn path';el.querySelector('p').textContent=!R.unloaded?'Interact with the landing cargo or canoe. Unload the real food and timber before building.':!R.camp?'Menu, Stories in this town, opens the landing plan. Raise a windbreak, build more, fish, or explore.':HH.contact18?.state().water?'You found drinking water. Gestures can help, but agreements need understood words. Find Mira or Bram, or learn Keilan.':'The crew needs drinking water. Follow the well-used path inland. Your shore camp and canoe will remain.';}return r;};
  const oldDirect=HH.direct1203.world;HH.direct1203.world=function(g,B,pr){if(early()&&pr(3)&&tgtEnt?.v?.native63&&contact(tgtEnt))return true;return oldDirect.apply(this,arguments);};
  if(HH.handheld1202){const h=HH.handheld1202,old=h.openHub;h.openHub=function(){const r=old.apply(this,arguments),box=document.querySelector('#hh1202-hub .hh1202-buttons');if(active()&&box&&!box.querySelector('#shore18-open')){const b=document.createElement('button');b.id='shore18-open';b.className='btn';b.textContent='The shore camp and canoe';b.onclick=()=>h.runWorld(board);box.appendChild(b);}return r;};}
- HH.on('tick:after',dt=>{if(!active())return;scan-=dt;if(scan>0)return;scan=.5;if(early()){CITY112.intro=null;VX84.lfDone=true;OPEN105.hold=false;uncover105();}if(R.guiding&&!inMenu&&!CINE69.scene){const index=R.route.reduce((a,p,i)=>Math.hypot(P.x-p.x,P.z-p.z)<Math.hypot(P.x-R.route[a].x,P.z-R.route[a].z)?i:a,0);if(index!=null&&index<R.route.length-1)followCampaign70(R.route[Math.min(index+6,R.route.length-1)],'Follow the path inland');}},{id:'codex18/shore-tick',owner:'codex',order:180000});
+ HH.on('tick:after',dt=>{if(!active())return;scan-=dt;if(scan>0)return;scan=.5;if(R.assignment&&!R.unloaded)cargoRetry();if(early()){CITY112.intro=null;VX84.lfDone=true;OPEN105.hold=false;uncover105();}if(R.guiding&&!inMenu&&!CINE69.scene){const index=R.route.reduce((a,p,i)=>Math.hypot(P.x-p.x,P.z-p.z)<Math.hypot(P.x-R.route[a].x,P.z-R.route[a].z)?i:a,0);if(index!=null&&index<R.route.length-1)followCampaign70(R.route[Math.min(index+6,R.route.length-1)],'Follow the path inland');}},{id:'codex18/shore-tick',owner:'codex',order:180000});
  HH.on('extSave:filter',d=>{d.shore18=JSON.parse(JSON.stringify({...R,nightsFrom:Number.isFinite(R.nightsFrom)?R.nightsFrom:null}));return d;},{id:'codex18/shore-save',owner:'codex',order:180000});
  HH.on('extLoad:after',d=>{R={...fresh(),...d?.shore18};if(R.on&&!R.met)R.nightsFrom=Infinity;scan=0;},{id:'codex18/shore-load',owner:'codex',order:180000});
  const oldReset=extReset;extReset=function(){const r=oldReset.apply(this,arguments);R=fresh();scan=0;return r;};
@@ -657,7 +682,7 @@
  C117_BUILD.canoeCargo18=d=>{mbBox(d,0,.2,0,.65,.42,.6,[.57,.44,.26]);for(const z of [-.2,.2])mbCyl(d,[-.38,.4,z],[.38,.4,z],.018,.018,5,[.28,.23,.14],true);};
  C117_BUILD.canoeLine18=d=>mbCyl(d,[0,0,0],[0,1,0],.006,.006,4,[.69,.6,.4],true);
  function line(a,b,width){const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],len=Math.hypot(dx,dy,dz);if(len<.001)return;const yaw=Math.atan2(dx,dz),pitch=Math.acos(clamp(dy/len,-1,1));c117Put('canoeLine18',mM(c117TRS(a[0],a[1],a[2],yaw,pitch,0),mS(width||1,len,width||1)));}
- function draw(L){if(!R.boat||!running||IN.on||bmOn)return;const b=R.boat;if(Math.hypot(b.x-camEx,b.z-camEz)>125){if(HH.fishing18){const q=C117.q;C117.q=[];try{HH.fishing18.draw(L,null,line);c117Draw(L);}finally{C117.q=q;restoreProgE();}}return;}const old=C117.q;C117.q=[];try{const t=performance.now()/1000,y=b.y,pitch=b.pitch,roll=b.roll,M=c117TRS(b.x,y,b.z,b.yaw,pitch,roll);c117Put('canoe18',M);for(const w of R.wrecks||[])if(Math.hypot(w.x-camEx,w.z-camEz)<100)c117Put('canoe18',c117TRS(w.x,w.y,w.z,w.yaw,w.pitch,w.roll));
+ function draw(L){if(HH.islandNight?.active||!R.boat||!running||IN.on||bmOn)return;const b=R.boat;if(Math.hypot(b.x-camEx,b.z-camEz)>125){if(HH.fishing18){const q=C117.q;C117.q=[];try{HH.fishing18.draw(L,null,line);c117Draw(L);}finally{C117.q=q;restoreProgE();}}return;}const old=C117.q;C117.q=[];try{const t=performance.now()/1000,y=b.y,pitch=b.pitch,roll=b.roll,M=c117TRS(b.x,y,b.z,b.yaw,pitch,roll);c117Put('canoe18',M);for(const w of R.wrecks||[])if(Math.hypot(w.x-camEx,w.z-camEz)<100)c117Put('canoe18',c117TRS(w.x,w.y,w.z,w.yaw,w.pitch,w.roll));
    if(b.status==='afloat'&&HH.shore18.active())for(let i=0,n=HH.shore18.cargoCount();i<n;i++)c117Put('canoeCargo18',mM(M,mT(0,.02,i?-1.2:-1.9)));
    if(R.moor&&b.status==='afloat'){const bow=c117Pt(M,[0,.32,-2.7]);c117Put('canoePost18',c117TRS(R.moor.x,R.moor.y,R.moor.z,0));line([R.moor.x,R.moor.y+.38,R.moor.z],bow,1.8);}
    const stroke=Math.sin(b.phase*6.283),p=R.on?c117Pt(M,[R.side*.68,.88,1.1-stroke*.45]):c117Pt(M,[.28,.35,-.3]);c117Put('paddle18',c117TRS(p[0],p[1],p[2],b.yaw,R.on?.25+stroke*.5:1.42,R.on?R.side*.23:0));

@@ -13,7 +13,7 @@
      5. what you bring, when the last gifts came before the ropes.
    Each answer moves Original standing and the speaker's regard, is written into the campaign record, and is kept
    (contact1125) so later chapters can answer it. The original closing choices (homes, the path, look around) end it.
-   Leaving partway is allowed; the conversation can be finished with any Original later. */
+   The meeting stays active until the player answers. A saved meeting can resume with another interpreter. */
 (function () {
   'use strict';
   const fresh = () => ({ v: 1, started: 0, done: 0, step: 0, raid: '', interp: '', claim: '', gift: '', who: '' });
@@ -107,7 +107,7 @@
   function resume(a) { if (!ok(a)) return false; C.who = a.v.name; return [raid, raid, interp, ground, terms, close][Math.min(5, C.step)](a); }
 
   const oldScene = playStoryScene69;
-  scene = q => oldScene.call(window, q);
+  scene = q => oldScene.call(window, {...q,mission:!C.done});
   playStoryScene69 = function (q) {
     try { if (q && q.id === 'shore18-contact' && q.actor && !C.done && (typeof S === 'undefined' || S.story !== false)) {
       finalChoices = q.choices || null; if (!C.started) C.started = dayCount || 1; C.who = q.actor.v.name; return raid(q.actor); } } catch (err) { try { console.warn('contact1125', err); } catch (_) {} }

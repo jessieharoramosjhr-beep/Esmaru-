@@ -8,9 +8,9 @@
    Research and design: docs/LISUNA-OPENING.md, docs/LISUNA-FIRST-NIGHT.md, docs/THE-WEIGHT-OF-A-NAME.md, docs/LISUNA.md.
    ===================================================================================================================== */
 // A new Story starts with Lisuna. Continue never enters this flow.
-function lisunaOpening(begin) {
+function lisunaOpening(begin, island=false) {
   if (document.getElementById('secondKnock')) return;
-  HH.firstNight.stage(null);
+  if(!island)HH.firstNight.stage(null);
   const modal = document.createElement('dialog');
   modal.id = 'secondKnock';
   modal.setAttribute('aria-label', 'The Second Knock · Lisuna');
@@ -19,22 +19,23 @@ function lisunaOpening(begin) {
   const film = modal.querySelector('video'), [play,skip]=modal.querySelectorAll('button');
   document.body.appendChild(modal);
   modal.showModal();
-  let done=false,timeout,skipping=false,chapter=null,first=true,epoch=0;
+  let done=false,timeout,skipping=false,chapter=null,first=true,epoch=0,result=null;
   function finish(){
     if(done)return;
     done=true;clearTimeout(timeout);
     window.removeEventListener('keydown',key,true);
     lisunaOpening.poll=null;
-    chapter?.exit();film.pause();modal.close();modal.remove();begin();
+    chapter?.exit();film.pause();modal.close();modal.remove();begin(result);
   }
   function start(){
     if(done||!first)return;
+    if(!island){HH.firstNight.stage({pending:true});finish();return}
     first=false;epoch++;clearTimeout(timeout);
     film.onended=film.onerror=film.ontimeupdate=null;
     film.pause();film.hidden=true;play.parentElement.hidden=true;
     play.parentElement.style.display='none';
-    chapter=HH.firstNight.play(modal,result=>{
-      chapter=null;HH.firstNight.stage(result);
+    chapter=HH.firstNight.play(modal,outcome=>{
+      chapter=null;result=outcome;
       modal.setAttribute('aria-label','The Weight of a Name · Mateo and Don Álvaro');
       film.hidden=false;play.parentElement.style.display='flex';play.parentElement.hidden=false;
       play.style.display='none';playChapter('alvaro',finish);
@@ -43,7 +44,8 @@ function lisunaOpening(begin) {
   function key(e){
     e.stopImmediatePropagation();e.preventDefault();
     if(e.repeat)return;
-    if(e.key==='Escape')finish();
+    if(e.key==='Escape'){if(!chapter)finish();}
+    else if(e.code==='KeyC')chapter?.low();
     else if(e.key==='Enter'||e.key===' ')chapter?chapter.input(0):first?start():finish();
     else if(e.key==='ArrowUp'||e.key==='ArrowDown')chapter?.input(e.key==='ArrowUp'?-1:1);
   }
@@ -51,12 +53,12 @@ function lisunaOpening(begin) {
   lisunaOpening.poll=function(){
     const g=padGet(),buttons=g?g.buttons.map(b=>b.pressed||b.value>.5):[],prev=PAD.prev;
     PAD.prev=buttons;
-    if(buttons[1]&&!prev[1])skipping=true;
+    if(buttons[1]&&!prev[1]){if(chapter)chapter.low();else skipping=true;}
     if(skipping){if(!buttons[1])finish();return}
     if(chapter)chapter.frame(g,buttons,prev);
     else if(first&&buttons[0]&&!prev[0])start();
   };
-  play.onclick=start;skip.onclick=modal.oncancel=finish;
+  play.onclick=start;skip.onclick=finish;modal.oncancel=e=>{e.preventDefault();if(!chapter)finish()};
   function playChapter(name,next){
     const id=++epoch;
     const live=()=>!done&&epoch===id;
@@ -68,5 +70,5 @@ function lisunaOpening(begin) {
       film.muted=true;film.play().catch(()=>{if(live())next()});
     });
   }
-  playChapter('lisuna',start);
+  if(island)start();else playChapter('lisuna',start);
 }
