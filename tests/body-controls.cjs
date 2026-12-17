@@ -17,11 +17,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const clear = async () => { for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Return to the island|Resume|Close|Go on|Continue|Carry on|Later|OK|Skip opening|Skip)/i.test(b.textContent.trim())); if (!b) return false; if (!(await window.__padChoose('^' + b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))) b.click(); return true; }).catch(() => false); if (!open) return; await page.waitForTimeout(700); } };
   const free = () => J(`running&&!inMenu&&!paused&&!CINE84.on&&!CINE69.scene`);
   const shut = () => G(`(()=>{try{const p=document.getElementById('pie');if(p&&!p.classList.contains('hidden')){p.classList.add('hidden');inMenu=false}}catch(_){}try{if(bagOpen)closeBag&&closeBag()}catch(_){}try{closePanel()}catch(_){}try{if(typeof MAP113!=='undefined'&&MAP113.open)bbMapClose113()}catch(_){}try{if(BB113&&BB113.open)bbClose113&&bbClose113()}catch(_){}inMenu=false;paused=false;return 1})()`);
-  /* the test browser can run at a frame every few seconds: a hold (400 ms or more) is also kept down for four frames,
-     since the game wants three looks at the pad before a press counts as held; a tap lasts two frames (xbox-pad) */
+  /* the test browser can run at a frame every few seconds: a hold (400 ms or more) is also kept down for ms/80 + 2 frames,
+     since the game counts a held button frame by frame, at most 0.08 s a frame (so a tap across a slow frame stays a tap);
+     a tap lasts two frames (xbox-pad) */
   const frames = n => page.evaluate(n => new Promise(r => { let k = 0; const f = () => ++k >= n ? r() : requestAnimationFrame(f); requestAnimationFrame(f); }), n);
   const press = async (i, ms) => { ms = ms || 140; if (ms < 400) return page.evaluate(([i, ms]) => window.__padPress(i, ms), [i, ms]);
-    await page.evaluate(i => window.__padDown(i, true), i); await Promise.all([page.waitForTimeout(ms), frames(4)]); await page.evaluate(i => window.__padDown(i, false), i); await frames(1); };
+    await page.evaluate(i => window.__padDown(i, true), i); await Promise.all([page.waitForTimeout(ms), frames(Math.ceil(ms / 80) + 2)]); await page.evaluate(i => window.__padDown(i, false), i); await frames(1); };
   const down = (i, v) => page.evaluate(([i, v]) => window.__padDown(i, v), [i, v]);
   const wait = ms => page.waitForTimeout(ms);
   for (let i = 0; i < 25; i++) { if (await free() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await wait(3000); }

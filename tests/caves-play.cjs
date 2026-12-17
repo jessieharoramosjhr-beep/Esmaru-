@@ -19,7 +19,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const wait = ms => page.waitForTimeout(ms);
   const frames = n => page.evaluate(n => new Promise(r => { let k = 0; const f = () => ++k >= n ? r() : requestAnimationFrame(f); requestAnimationFrame(f); }), n);
   const press = async (i, ms) => { ms = ms || 140; if (ms < 400) return page.evaluate(([i, ms]) => window.__padPress(i, ms), [i, ms]);
-    await page.evaluate(i => window.__padDown(i, true), i); await Promise.all([page.waitForTimeout(ms), frames(4)]); await page.evaluate(i => window.__padDown(i, false), i); await frames(1); };
+    await page.evaluate(i => window.__padDown(i, true), i); await Promise.all([page.waitForTimeout(ms), frames(Math.ceil(ms / 80) + 2)]); await page.evaluate(i => window.__padDown(i, false), i); await frames(1); };
   const down = (i, v) => page.evaluate(([i, v]) => window.__padDown(i, v), [i, v]);
   const axis = (a, v) => page.evaluate(([a, v]) => window.__padAxis(a, v), [a, v]);
   const until = async (expr, ms = 30000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await J(expr) === true) return true; await wait(400); } return false; };
