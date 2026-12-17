@@ -1,0 +1,181 @@
+/* =====================================================================================================================
+   055zzz7 LISUNA_BODY: Lisuna on the game's own skeleton, the same way Álvaro is (055zt).
+   What: her supplied meshes (Balanced Form body, Woven Warrior dress, Midnight Waves hair), bound offline to rig97 by
+   tools/lisuna/bind_native.py (arms posed down, turned to the game's axes, 1.60 m), drawn with her own maps. Every native
+   pose then drives her: walking, running, work, talk, sitting, fear, carrying, injury, death and the corpse. Any person
+   whose DNA carries castId 'orig.lisuna' is drawn this way, so the Valle resident, the shore actor and (later) the player
+   body all share one model.
+   Why: Jessie, 17 Dec: "she's a main character and needs just as much attention as Alvaro is getting". Codex's renderer
+   (055zzz5) plays only its two clips; the native rig gives her the whole animation set and the world's lighting, dirt,
+   blood and wet.
+   How: bodyDims takes her measured dims; rig97Origins returns her joints (fingers placed by the native layout, moved to
+   her hands); meshFor gives an empty mesh, so the native draw only poses the bones; then her parts are drawn with
+   rig97Upload's bones. Two face controls from rig.py, blink and jaw, are baked as a 4-byte attribute: she blinks, and
+   her jaw moves when she talks. No allocation per frame: the empty mesh records and uniforms are reused.
+   Research: docs/LISUNA.md (stature 160 cm from the ULPGC skeletal study of Lanzarote women [S]; her dress [S]/[G]).
+   ===================================================================================================================== */
+const LISUNA_BODY = (() => {
+  const api = { ready: false, error: null, draws: 0, meta: null, id: 'orig.lisuna' }, root = 'characters/lisuna/';
+  const is = d => d && d.castId === api.id;
+  let data = null, prog = null, parts = null, tex = null, empty = null;
+  const poseMesh = new Map();
+  function image(name) {
+    return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(Error(name)); im.src = root + name; });
+  }
+  function texture(im) {
+    const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0);
+    const prior = gl.getParameter(gl.TEXTURE_BINDING_2D), t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+    const pot = n => (n & (n - 1)) === 0, mip = pot(im.width) && pot(im.height);
+    if (mip) gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+    gl.bindTexture(gl.TEXTURE_2D, prior); gl.activeTexture(unit); return t;
+  }
+  function buffer(target, bytes) { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, bytes, gl.STATIC_DRAW); return b; }
+  api.loading = (async () => {
+    try {
+      const get = async u => { const r = await fetch(root + u); if (!r.ok) throw Error(u + ' ' + r.status); return r; };
+      data = await (await get('model.json')).json(); api.meta = data;
+      const names = ['body', 'clothes', 'hair'];
+      const bins = await Promise.all(names.flatMap(n => [n + '.bin', n + '.idx']).map(u => get(u).then(r => r.arrayBuffer())));
+      const ims = await Promise.all(['body.jpg', 'clothes.jpg', 'hair-normal.jpg'].map(image));
+      const eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING);
+      parts = names.map((n, i) => ({ name: n, vb: buffer(gl.ARRAY_BUFFER, bins[i * 2]), ib: buffer(gl.ELEMENT_ARRAY_BUFFER, bins[i * 2 + 1]),
+        n: data.parts[n].indices, stride: data.parts[n].stride, morph: i === 0 }));
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); gl.bindBuffer(gl.ARRAY_BUFFER, ab);
+      tex = ims.map(texture); empty = gl.createBuffer();
+      api.ready = true;
+    } catch (e) { api.error = String(e && e.message || e); console.error('Lisuna body:', e); }
+  })();
+
+  /* her measured body for the native pose code */
+  const dims0 = bodyDims;
+  bodyDims = function (d, age) {
+    const D = dims0.apply(this, arguments);
+    if (api.ready && is(d)) Object.assign(D, data.dims, { lisunaMesh: true, torso: data.origins[13][1] - data.dims.legLen - .075 * data.dims.H / 1.75 });
+    return D;
+  };
+  const origins0 = rig97Origins;
+  rig97Origins = function (D) {
+    if (!D || !D.lisunaMesh) return origins0.apply(this, arguments);
+    const O = origins0.apply(this, arguments), H = data.origins;
+    for (let s = 0; s < 2; s++) { /* fingers: the native layout, moved onto her hands */
+      const hand = s ? 21 : 19, base = s ? 41 : 26, dx = H[hand][0] - O[hand][0], dy = H[hand][1] - O[hand][1], dz = H[hand][2] - O[hand][2];
+      for (let i = base; i < base + 15; i++) if (O[i]) O[i] = [O[i][0] + dx, O[i][1] + dy, O[i][2] + dz];
+    }
+    for (let i = 0; i < 26; i++) O[i] = H[i].slice();
+    return O;
+  };
+  /* the native draw poses the bones but draws nothing of its own for her */
+  const mesh0 = meshFor;
+  meshFor = function (d, age, ok, eff) {
+    if (!api.ready || !is(d)) return mesh0.apply(this, arguments);
+    let m = poseMesh.get(age);
+    if (!m) { m = { buf: empty, n: 0, D: bodyDims(d, age), stride: 16, makeHuman63: true, armVerts63: new Float32Array(0), legVerts1411: new Float32Array(0) }; poseMesh.set(age, m); }
+    return m;
+  };
+
+  /* her mesh is always ready (meshFor builds nothing for her), so the people queue never waits for a cached build:
+     huPick only queues people whose native mesh is in HU.cache, and on phones one build a frame is shared by everyone */
+  const pick0 = huPick;
+  huPick = function (dn) {
+    if (api.ready && is(dn)) { HU.skipE = false; return Math.max(.3, HU.res || 1); }
+    return pick0.apply(this, arguments);
+  };
+  function program() {
+    if (prog) return prog;
+    const deriv = !!gl.getExtension('OES_standard_derivatives');
+    prog = L116.mk0(`precision highp float;
+ attribute vec3 aP,aN;attribute vec2 aUV;attribute vec4 aJ,aW,aM;
+ uniform mat4 uVP;uniform vec3 uCam,uO[26];uniform vec2 uFace;uniform float uMorph;
+ varying vec2 vUV;varying vec3 vN,vP;varying float vD;
+ ${rig97BoneSrc()}
+ void main(){vec3 p0=aP;p0.yz+=aM.xy*uFace.x*uMorph;p0.yz+=aM.zw*uFace.y*uMorph;
+ mat4 A=boneAt(aJ.x),B=boneAt(aJ.y),C=boneAt(aJ.z),D=boneAt(aJ.w);
+ vec4 p=(A*vec4(p0-uO[int(aJ.x+.5)],1.))*aW.x+(B*vec4(p0-uO[int(aJ.y+.5)],1.))*aW.y+(C*vec4(p0-uO[int(aJ.z+.5)],1.))*aW.z+(D*vec4(p0-uO[int(aJ.w+.5)],1.))*aW.w;
+ vN=normalize((A*vec4(aN,0.)).xyz*aW.x+(B*vec4(aN,0.)).xyz*aW.y+(C*vec4(aN,0.)).xyz*aW.z+(D*vec4(aN,0.)).xyz*aW.w);
+ vP=p.xyz;vUV=aUV;vD=length(p.xyz-uCam);gl_Position=uVP*p;}`,
+ `${deriv ? '#extension GL_OES_standard_derivatives : enable\n' : ''}precision highp float;
+ uniform sampler2D uAlbedo;uniform vec3 uLight,uSky,uCam,uHairC;uniform float uAmbient,uLevel,uKeyStrength,uDirt,uBlood,uWet,uAlpha,uFeet,uHair,uRough;
+ varying vec2 vUV;varying vec3 vN,vP;varying float vD;${FOGF}
+ void main(){vec3 n=normalize(vN);
+ ${deriv ? `if(uHair>.5){vec3 pX=dFdx(vP),pY=dFdy(vP);vec2 tX=dFdx(vUV),tY=dFdy(vUV);vec3 T=pX*tY.y-pY*tX.y,B=-pX*tY.x+pY*tX.x;float inv=inversesqrt(max(dot(T,T),dot(B,B))+.000001);vec3 nm=texture2D(uAlbedo,vUV).xyz*2.-1.;n=normalize(n*max(.2,nm.z)+(T*inv*nm.x+B*inv*nm.y)*.7);}` : ''}
+ vec3 c=uHair>.5?uHairC*7.:texture2D(uAlbedo,vUV).rgb;
+ float diff=max(0.,(dot(n,normalize(uLight))+.15)/1.15);
+ vec3 lit=uSky*max(.16,uAmbient)*.55+vec3(1.,.94,.84)*diff*max(.1,uKeyStrength)*.95;
+ float h=vP.y-uFeet,grain=.5+.5*sin(vP.x*127.+vP.z*47.)*sin(vP.y*139.);
+ float dirt=uDirt*(.3+.4*grain)*(.2+.8*(1.-smoothstep(.1,.9,h)));c=mix(c,c*vec3(.43,.34,.25),clamp(dirt,0.,.65));
+ float stain=uBlood*(.35+.45*grain)*smoothstep(.4,.9,h)*(1.-smoothstep(1.4,1.7,h));c=mix(c,vec3(.09,.003,.002),clamp(stain,0.,.85));
+ vec3 H=normalize(normalize(uLight)+normalize(uCam-vP));float spec=pow(max(0.,dot(n,H)),mix(10.,75.,1.-uRough*.8))*(.025+uWet*.16+uHair*.05);
+ c=c*lit*max(.6,uLevel)+spec;gl_FragColor=vec4(post(c,vD),uAlpha);}`);
+    return prog;
+  }
+  /* blink every few seconds; the jaw moves while she talks (the native talk flag) */
+  function face(t, talk) {
+    const k = t % 4.7, blink = k < .16 ? Math.sin(k / .16 * Math.PI) : 0;
+    const jaw = talk ? (.5 + .5 * Math.sin(t * 17)) * (.55 + .4 * Math.sin(t * 6.3)) : 0;
+    return [blink, jaw];
+  }
+  let O26 = null;
+  const SAMPLE = [3, 4, 7, 8, 2, 19, 22]; api.sample = new Float32Array(21); /* a few posed joints, for the tests */
+  const draw0 = drawHumanMesh;
+  drawHumanMesh = function (d, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
+    if (!api.ready || !is(d)) return draw0.apply(this, arguments);
+    api.calls = (api.calls || 0) + 1;
+    let result; try { result = draw0.apply(this, arguments); } catch (err) { api.lastErr = String(err && err.message || err); throw err; } /* poses rig97 for her; meshFor gave it nothing to draw */
+    if (opts && opts.armsOnly63) return result;   /* first person arms: her body is not drawn over the camera */
+    const B = HU.bones; for (let i = 0; i < 7; i++) { const j = SAMPLE[i] * 16; api.sample[i * 3] = B[j + 12]; api.sample[i * 3 + 1] = B[j + 13]; api.sample[i * 3 + 2] = B[j + 14]; }
+    const pr = program(), u = pr.u, a = pr.a; L = L || {};
+    gl.useProgram(pr.p);
+    if (!O26) { O26 = new Float32Array(78); for (let i = 0; i < 26; i++) O26.set(data.origins[i], i * 3); }
+    gl.uniform3fv(u['uO[0]'], O26);
+    gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); rig97Upload(pr); gl.uniform3f(u.uCam, camEx, camEy, camEz);
+    const key = (L.lab && L.lab.key) || skyState().sd || [.4, .8, -.45];
+    gl.uniform3fv(u.uLight, key); gl.uniform3fv(u.uSky, L.sc || [1, 1, 1]); gl.uniform1f(u.uAmbient, L.amb ?? .4); gl.uniform1f(u.uLevel, L.lvl ?? 1);
+    gl.uniform1f(u.uKeyStrength, L.sunF ?? 1); gl.uniform1f(u.uAlpha, L.a ?? 1); gl.uniform1f(u.uFeet, y);
+    const old = huProg(); for (const k of ['uDirt', 'uBlood']) gl.uniform1f(u[k], old.u[k] ? Number(gl.getUniform(old.p, old.u[k])) || 0 : 0);
+    gl.uniform1f(u.uWet, old.u.uBathWet ? Number(gl.getUniform(old.p, old.u.uBathWet)) || 0 : 0);
+    const f = face(t || 0, !!(opts && opts.talk)); gl.uniform2f(u.uFace, f[0], f[1]);
+    const hc = data.hairColor || [.01, .006, .005]; gl.uniform3f(u.uHairC, hc[0], hc[1], hc[2]);
+    setFogU(pr, L.fogNear ?? 40, L.fogFar ?? 200, L.fogCol || [.6, .7, .8]);
+    const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0);
+    const prevT = gl.getParameter(gl.TEXTURE_BINDING_2D), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), cull = gl.isEnabled(gl.CULL_FACE);
+    gl.disable(gl.CULL_FACE); gl.uniform1i(u.uAlbedo, 0);
+    try {
+      for (let i = 0; i < 3; i++) {
+        const p = parts[i], s = p.stride;
+        if (p.morph) enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aM); else { enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.vertexAttrib4f(a.aM, 0, 0, 0, 0); }
+        gl.bindBuffer(gl.ARRAY_BUFFER, p.vb);
+        gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, s, 0); gl.vertexAttribPointer(a.aN, 3, gl.BYTE, true, s, 12);
+        gl.vertexAttribPointer(a.aUV, 2, gl.FLOAT, false, s, 16); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, s, 24);
+        gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, s, 28);
+        if (p.morph) gl.vertexAttribPointer(a.aM, 4, gl.BYTE, true, s, 32);
+        gl.uniform1f(u.uMorph, p.morph ? data.morphScale || 0 : 0);
+        gl.uniform1f(u.uHair, i === 2 ? 1 : 0); gl.uniform1f(u.uRough, (data.roughness || [])[i] ?? .6);
+        gl.bindTexture(gl.TEXTURE_2D, tex[i]);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.ib); gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_SHORT, 0);
+      }
+      api.draws++;
+    } catch (err) { api.lastErr = String(err && err.message || err); throw err;
+    } finally {
+      gl.bindTexture(gl.TEXTURE_2D, prevT); gl.activeTexture(unit); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb);
+      if (cull) gl.enable(gl.CULL_FACE);
+    }
+    return result;
+  };
+  /* the character lab (?charlab&lisuna): her body on the native rig, for the tests and for Jessie to look at */
+  if (typeof CHARLAB !== 'undefined' && CHARLAB.on && new URLSearchParams(location.search).has('lisuna')) {
+    const init = () => {
+      if (!CHARLAB.ready || !api.ready) return requestAnimationFrame(init);
+      const p = CHARLAB.people[0], d = castDNA112(api.id, 'f'); d.castId = api.id; d.skinRGB = [.43, .27, .17];
+      p.dn = d; p.age = 18; p.e.v.dna = d; p.e.v.name = 'Lisuna'; p.e.v.age = 18;
+      CHARLAB.set({ subject: 0, view: 'full', state: 'idle-neutral', hud: false }); api.lab = true;
+    };
+    requestAnimationFrame(init);
+  }
+  window.LISUNA_BODY = api;
+  return api;
+})();
