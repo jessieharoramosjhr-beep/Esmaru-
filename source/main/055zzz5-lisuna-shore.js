@@ -20,6 +20,16 @@ HH.lisuna = (() => {
       const s=a.samplers[c.sampler],clock=floats(s.input);
       return {i:skin.joints.indexOf(c.target.node),rot:c.target.path==='rotation',values:floats(s.output),last:clock.length-1,duration:clock[clock.length-1]};
     }));
+    // Only vertices touched by the sparse facial controls change between poses.
+    const body=g.meshes[0], base=floats(body.primitives[0].attributes.POSITION);
+    let first=base.length,last=0;
+    const targets=body.primitives[0].targets.map((target,i)=>{
+      const s=g.accessors[target.POSITION].sparse;
+      const ids=new Uint16Array(buf,view(s.indices.bufferView).byteOffset,s.count);
+      first=Math.min(first,ids[0]*3);last=Math.max(last,ids[s.count-1]*3+3);
+      return {name:body.extras.targetNames[i],ids,delta:new Float32Array(buf,view(s.values.bufferView).byteOffset,s.count*3)};
+    });
+    const face={targets,first,base:base.slice(first,last),work:new Float32Array(last-first),weights:{},frame:-1};
     const images=await Promise.all(g.images.slice(0,2).map(im=>createImageBitmap(new Blob([view(im.bufferView)],{type:im.mimeType}))));
     const old=gl.getParameter(gl.TEXTURE_BINDING_2D), ab=gl.getParameter(gl.ARRAY_BUFFER_BINDING), eb=gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING);
     function upload(i,target=gl.ARRAY_BUFFER){
@@ -45,18 +55,73 @@ HH.lisuna = (() => {
           vec4 p=m*vec4(pos,1.);normal=mat3(m)*nor;dist=distance(eye,p.xyz);tex=uv;gl_Position=vp*p;
         }`,`precision highp float;
         varying vec2 tex;varying vec3 normal;varying float dist;
-        uniform sampler2D albedo;uniform vec3 sun,sky;uniform float level,amb,fade;
+        uniform vec4 face;uniform sampler2D albedo;uniform vec3 sun,sky;uniform float level,amb,fade;
         ${FOGF}
         void main(){
           if(fract(dot(floor(gl_FragCoord.xy),vec2(.75487766,.56984029)))>fade)discard;
           vec3 n=normalize(normal);float light=max(0.,dot(n,sun));
-          vec3 c=texture2D(albedo,tex).rgb*(.24+amb*.4+level*(.33+light*.52))*(.82+.18*sky);
+          vec3 base=texture2D(albedo,tex).rgb;
+          if(face.x>.5){
+            vec2 p=vec2((tex.x-.5)*.24,1.93-tex.y*.30);
+            float r=abs(p.x),ex=(r-.033)/.018,ey=p.y-1.777-.0017*ex;
+            float k=max(0.,1.-ex*ex);
+            if(k>0. && abs(ey)<.009){
+              float aperture=(1.-face.y)*k;
+              float upper=.0068*aperture-.001*face.y;
+              float lower=-.0049*aperture-.001*face.y;
+              vec3 lid=texture2D(albedo,vec2(tex.x,tex.y-.039)).rgb;
+              vec3 iris=texture2D(albedo,tex-vec2(face.z/.24,0.)).rgb;
+              float inside=smoothstep(-.0007,.0007,min(upper-ey,ey-lower));
+              vec3 eye=mix(lid,iris,inside);
+              eye=mix(eye,vec3(.076,.035,.022),1.-smoothstep(.0004,.0016,abs(ey-upper)));
+              base=mix(base,eye,smoothstep(0.,.36,k)*(1.-smoothstep(.007,.009,abs(ey))));
+            }
+            float lip=r/.026, seam=p.y-1.710-.002*lip*lip;
+            float open=face.w*.004*max(0.,1.-lip*lip);
+            base=mix(base,vec3(.095,.022,.021),smoothstep(.0002,.0013,open-abs(seam)));
+          }
+          vec3 c=base*(.24+amb*.4+level*(.33+light*.52))*(.82+.18*sky);
           gl_FragColor=vec4(post(c,dist),1.);
         }`);
-      model={parts,bones,clips,pr,palette:new Float32Array(320)};
+      model={face,parts,bones,clips,pr,palette:new Float32Array(320)};
     }finally{
       images.forEach(i=>i.close());gl.bindTexture(gl.TEXTURE_2D,old);gl.bindBuffer(gl.ARRAY_BUFFER,ab);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,eb);
     }
+  }
+  function express(a){
+    const f=model.face,t=a.time;
+    const frame=Math.floor(t*(a.portrait?30:20));
+    if(f.frame===frame&&f.actor===a)return;
+    f.frame=frame;f.actor=a;
+    const {sin,abs,max,min}=Math;
+    const blinkAt=(p,c)=>max(0,1-abs(p-c)/(p<c?.075:.135));
+    const blink=max(blinkAt(t%7.7,2.32),blinkAt(t%7.7,5.96),blinkAt(t%7.7,6.25));
+    const w=f.weights, mood=a.mood|| (a.run?'fear':'guard');
+    const fear=mood==='fear', grief=mood==='grief', warm=mood==='warm', hard=mood==='guard';
+    const pulse=sin(t*2.25);
+    const speak=a.speech>t?(.5+.5*sin(t*19))*(.62+.35*sin(t*8.7)):0;
+    w.eyeBlinkLeft=blink;w.eyeBlinkRight=blink*.99;
+    w.browUpLeft=fear?.84:grief?.64:warm?.38:.13+.09*pulse;
+    w.browUpRight=w.browUpLeft*.73+.09;
+    w.browKnit=hard?.78:grief?.55:fear?.25:0;
+    w.eyeWide=(1-blink)*(fear?.94:warm?.2:0);
+    w.mouthSmileLeft=warm?.74+.09*pulse:0;w.mouthSmileRight=w.mouthSmileLeft*.76;
+    w.cheekRaise=warm?.75:hard?.21:0;
+    w.mouthFrown=grief?.83:hard?.34:0;
+    w.mouthPucker=speak*(.5+.5*sin(t*13));
+    w.jawOpen=min(1,speak+(fear?.29+.06*pulse:grief?.1:0));
+    f.gaze=.0031*Math.tanh(7*sin(t*1.97))+.0009*sin(t*3);
+    f.work.set(f.base);
+    for(const target of f.targets){
+      const amount=w[target.name];if(!amount)continue;
+      const {ids,delta}=target;
+      for(let i=0;i<ids.length;i++){
+        const k=3*ids[i]-f.first;
+        for(let j=0;j<3;j++)f.work[k+j]+=amount*delta[i*3+j];
+      }
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER,model.parts[0].attrs[0]);
+    gl.bufferSubData(gl.ARRAY_BUFFER,f.first*4,f.work);
   }
   function pose(a){
     const {bones,clips,palette}=model;
@@ -81,7 +146,7 @@ HH.lisuna = (() => {
     });
   }
   function render(a,L){
-    pose(a);
+    pose(a);express(a);
     const {pr,parts,palette}=model,u=pr.u,sk=L.sk;
     const unit=gl.getParameter(gl.ACTIVE_TEXTURE);gl.activeTexture(gl.TEXTURE0);
     const prev=gl.getParameter(gl.TEXTURE_BINDING_2D),ib=gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING),cull=gl.isEnabled(gl.CULL_FACE);
@@ -93,6 +158,7 @@ HH.lisuna = (() => {
       gl.uniform1f(u.level,sk.lvl);gl.uniform1f(u.amb,L.amb);gl.uniform1i(u.albedo,0);
       gl.uniform1f(u.fade,a.run?clamp((4-a.time)*2,0,1):1);setFogU(pr,L.fogNear,L.fogFar,L.fogCol);
       for(const p of parts){
+        const f=model.face;gl.uniform4f(u.face,p===parts[0]?1:0,f.weights.eyeBlinkLeft,f.gaze,f.weights.jawOpen);
         gl.bindTexture(gl.TEXTURE_2D,p.tx);
         p.attrs.forEach((b,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(ids[i],[3,3,2,4,4][i],i===3?gl.UNSIGNED_BYTE:gl.FLOAT,false,0,0)});
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,p.ib);gl.drawElements(gl.TRIANGLES,p.n,gl.UNSIGNED_SHORT,0);

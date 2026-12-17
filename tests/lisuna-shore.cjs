@@ -2,6 +2,8 @@
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
 const file = fs.readFileSync('game/models/lisuna/Lisuna-rig.glb');
 const g = JSON.parse(file.subarray(20,20+file.readUInt32LE(12)));
+const face=g.meshes[0];assert.equal(face.extras.targetNames.length,12);
+for(const t of face.primitives[0].targets)assert.ok(g.accessors[t.POSITION].sparse.count>0);
 assert.equal(g.skins[0].joints.length,20);
 assert.deepEqual(g.animations.map(a=>a.name),['Watch','Retreat']);
 const hooks={},route=Array.from({length:32},(_,i)=>({x:0,y:1,z:i+1}));

@@ -90,6 +90,47 @@ for n in nodes[:offset]:
     j=np.argsort(-w,axis=1)[:,:4];v=np.take_along_axis(w,j,axis=1)
     assert np.allclose(v.sum(1),1,atol=.001)
     attr.update(JOINTS_0=store(j,'VEC4',True),WEIGHTS_0=store(v/v.sum(1)[:,None],'VEC4'))
+    if n['mesh']==0:
+        # Landmarks in the original Balanced Form space, before the .88 scene scale.
+        u=x/.88; h=y/.88; r=abs(u)
+        mask=smooth(.025,.048,z)
+        def spot(cx,cy,sx,sy):
+            return mask*np.exp(-((r-cx)/sx)**2-((h-cy)/sy)**2)
+        eye=spot(.033,1.777,.019,.009)
+        brow=spot(.033,1.796,.025,.009)
+        lip=spot(.024,1.711,.013,.012)
+        jaw=mask*(1-smooth(1.699,1.717,h))*smooth(1.638,1.675,h)*np.exp(-(r/.054)**4)
+        mesh=g['meshes'][0]
+        mesh['extras']={'targetNames':[]}
+        mesh['weights']=[]
+        prim=mesh['primitives'][0]
+        prim['targets']=[]
+        def morph(name,dx,dy,dz):
+            delta=np.stack(np.broadcast_arrays(dx,dy,dz),axis=1).astype('<f4')*.88
+            ix=np.flatnonzero(np.max(abs(delta),axis=1)>.000015).astype('<u2')
+            assert len(ix)>0
+            data=delta[ix]
+            i=len(g['bufferViews'])
+            g['bufferViews'].extend([append(ix.tobytes()),append(data.tobytes())])
+            sparse=dict(count=len(ix),indices=dict(bufferView=i,componentType=5123),values=dict(bufferView=i+1))
+            prim['targets'].append(dict(POSITION=len(g['accessors'])))
+            g['accessors'].append(dict(componentType=5126,count=len(x),type='VEC3',sparse=sparse,
+                min=np.minimum(data.min(0),0).tolist(),max=np.maximum(data.max(0),0).tolist()))
+            mesh['weights'].append(0)
+            mesh['extras']['targetNames'].append(name)
+        for side,sign in [('Left',1),('Right',-1)]:
+            half=(u*sign>0)
+            morph('eyeBlink'+side,0,-.81*(h-1.775)*eye*half,.0015*eye*half)
+            morph('browUp'+side,0,.007*brow*half,.001*brow*half)
+            morph('mouthSmile'+side,sign*.004*lip*half,.006*lip*half,.002*lip*half)
+        morph('browKnit',-np.sign(u)*.003*brow,-.005*brow,.002*brow)
+        morph('jawOpen',0,-.013*jaw,-.003*jaw)
+        purse=spot(0,1.71,.026,.014)
+        morph('mouthPucker',-u*.32*purse,0,.006*purse)
+        morph('mouthFrown',0,-.006*lip,.0004*lip)
+        cheek=spot(.044,1.753,.021,.013)
+        morph('cheekRaise',0,.004*cheek,.003*cheek)
+        morph('eyeWide',0,.005*spot(.032,1.784,.018,.006),0)
 def quat(x=0,y=0,z=0):
     a,b,c=np.cos(np.array([x,y,z])/2);u,v,w=np.sin(np.array([x,y,z])/2)
     return [u*b*c-a*v*w,a*v*c+u*b*w,a*b*w-u*v*c,a*b*c+u*v*w]
