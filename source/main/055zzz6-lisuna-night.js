@@ -200,7 +200,7 @@ HH.firstNight=(()=>{
         ridge:['Reach Ivo below the skyline','Crouch before the bend. Ease the stick near the watch.']
       };
       island.travel(leg,...goals[leg],exposed=>{
-        chase=false;stick=0;
+        chase=false;stick=null;
         el('footer').textContent='↑ ↓ Choose    A / Enter Act';
         if(leg==='lamp')return lamp();
         if(leg==='home')return hearth();
@@ -300,8 +300,8 @@ HH.firstNight=(()=>{
       if(buttons[0]&&!prev[0])input(0);
       else if(buttons[12]&&!prev[12])input(-1);
       else if(buttons[13]&&!prev[13])input(1);
-      else if(dir&&dir!==stick)input(dir);
-      stick=dir;
+      else if(dir&&stick!=null&&dir!==stick)input(dir);
+      if(!dir||stick!=null)stick=dir;
     }
     const saved=HH.shore18.state().lisuna;
     if(saved?.pending&&saved.leg&&saved.story){

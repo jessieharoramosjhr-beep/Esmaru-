@@ -133,7 +133,7 @@ const server=http.createServer((req,res)=>{
       if(quiet&&!await ev('CB.crouch'))await press(pad.B);
       if(!quiet&&await ev('CB.crouch'))await press(pad.B);
       await page.evaluate(()=>__padAxis(1,-1));
-      for(let i=0;i<180;i++){
+      for(let i=0;i<360;i++){
         if(await page.isVisible('#lisunaNight'))break;
         const state=await ev('[P.x,P.y,P.z,NAV69.target?.title,document.querySelector("#obj837 p")?.textContent,P.hitX,P.hitZ,CB.crouch]');
         if(i%10===0)console.log(id,JSON.stringify(state));
