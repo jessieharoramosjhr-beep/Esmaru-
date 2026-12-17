@@ -1,33 +1,55 @@
 # Lisuna opening handoff
 
-Continue on `gameplay/first-light-landing`. Read AGENTS.md, CLAUDE.md, LISUNA.md and LISUNA-FIRST-NIGHT.md. Push each working checkpoint to this branch. Leave unrelated QA captures alone. No Blender Bridge.
+## Start here
 
-The checkpoint rule is in both root instruction files. It applies to all agents on branches containing that change.
+Continue on `gameplay/first-light-landing`. The latest gameplay commit is `f216466`. Read AGENTS.md and CLAUDE.md, then docs/LISUNA.md, LISUNA-FIRST-NIGHT.md, LISUNA-OPENING.md and THE-WEIGHT-OF-A-NAME.md before writing scenes. Check the branch against current main and preserve newer work. Never stage unrelated QA, especially qa/story. No Blender Bridge. Jessie wants small inline screenshots of actual gameplay.
 
-## Current state
+**First unfinished story task:** Replace the handoff immediately after the first oar in `vigil()` with a playable morning search for Aulinai. Keep Lisuna in control. The current build still goes straight from that scene to Mateo's entire film. The multi-day act, free exploration intervals, household and short film fragments are still to be built. Do not mistake the existing vigil for the end of her act.
 
-- Through d6a568f, the captured gait and shoulder carry changes passed movement and virtual Xbox checks. The carry screenshot uses a level test fixture. The Lisuna shots are from the generated campaign island.
-- 8c3b6d6 adds travel, staging and storage. 055zzz6 now calls depart after the warning choice. Four playable walks lead to the lamp, Ralena, Asha and Ivo. Watch the landing starts the existing film at 0.8 speed. The lamp, trust, cord and post choices travel with shore18.lisuna. Aulinai's fate stays offscreen.
-- The chapter calls island.checkpoint at the start of each walk, while the founder is restored. Loading should resume the pending leg. Test this with a real reload. Preserve the founder's spawn and inventory. In 055zzzb the trail uses the live movement loop. If navigation sticks on a generated island, log P and the marker before changing steering.
-- Build, syntax and rig checks passed. The extended virtual pad run is in progress. Verify the new route, exposure and dialogue paths. Then connect the dawn objective to the path Lisuna took and let Ralena recall the player's decisions at first contact. Keep older saves and the pre-chapter skip working.
+The checkpoint rule landed in `eb665b0` in both root instruction files. Every agent working from this branch must update this handoff in each checkpoint and push each coherent piece immediately to this side branch. Verify the remote hash. Keep main untouched. Use source/main and rebuild the bundle. Never hand-edit the generated bundle.
+
+## Story constraints from Jessie [S]
+
+- **Her father died before Lisuna was born.** A Castilian raider slit his throat. The Pale ate his body. He never turned. Ralena was pregnant, witnessed it and blocked it out. Lisuna never met him and believes he might have turned or been taken to Europe. No shared childhood memory or early reveal. Her twelve-year-old twin siblings were taken aboard a ship. Their fate remains unknown. See `066e580` and the test in tests/lisuna-vigil.cjs.
+- Lisuna's story opens on her eighteenth birthday. Aulinai, her nineteen-year-old childhood friend, is starving. The Pale are still human, remember their lives and need human flesh. The Keilan view them as part of nature. A person sharing shelter with a Pale loved one must feed them regularly.
+- Gil and other crew kill Aulinai after Lisuna leaves. Mateo is unaware. Only a player returning to the first strand can find her remains. No quest marker, omniscient reveal or living reunion after the landing. Preserve that discovery as the new days open up.
+- Stay with Lisuna for a full first act over several days. Allow exploration between missions. Once a mission starts, finish it or retry, with a skip after repeated failures. This applies to both leads. Keep the player behind cover during the first landing. Álvaro sees her and lets her go. Being detected by the other men fails the mission.
+- The next morning's search leads to a household secretly feeding a turned loved one. Let Lisuna conceal it at a real risk to someone else. Show the outcome in play and let later dialogue remember it.
+- Mateo uses Don Álvaro's name. Play the outside narrator's backstory in short, slow fragments during his early missions after Lisuna's act. Keep Fernando's death out of the introduction. Do not conflate Fernando with the nobleman. Lisuna speaks personally. Current gameplay lines use English stand-ins for Keilan.
+
+## Code map and playable state
+
+- `055zzz4-lisuna.js` owns the opening films and input poll. `055zzz6-lisuna-night.js` owns supper, the pursuit, recognition or losing Aulinai, three surf crossings, watch, escape and warning. `055zzzb-island-night.js` stages actors on the generated island and calls the real movement, camera, marker and controller systems. The daytime simulation is paused during the opening.
+- `8c3b6d6`, `8d981e5`, `565c712` add the return walks to the lamp, Ralena, Asha and Ivo. Controller selection requires a neutral stick after walking. Each depart saves a pending leg and story via island.checkpoint and shore18.nightSave. Preserve the founder's position, DNA and inventory through save and load. Lamp, trust, cord and post are stored in shore18.lisuna.
+- `603f697` stages a six-second look from the cliff to the canoe. Currently the player chooses Follow the voice to start Mateo's film. In `052-homes-in-a-day-v1-6.js`, dawn sets watch16 before cargo. Mateo hides or reports tracks to Gil. This sets order16, affects Gil's regard and changes Ralena's response in `055h-first-contact.js`. Preserve old saves, skip and the two viewpoints.
+- `f216466` addresses a silent-route stall near home around x156 z141 without hit flags. Frozen daytime actors no longer push the player during staged travel. Forward assist tries to sidestep and jump. After 2.5 seconds blocked, Y or E offers a short collision-checked step. The lamp now sits on a stool.
+- `65b0f34` embeds The Lamp Stays Lit in game/lisuna-opening.mp4. The original video stream hash matched. The score measured −20.6 LUFS integrated and −6.4 dB true peak. See tools/lisuna/score.py. Movement, crouch, brawl and carry changes through `d6a568f` passed gait and virtual controller checks. Low running extrapolates from captured poses. See qa/lisuna/low-run.png and qa/shoulder-step.png.
+
+## Suggested next checkpoints [G]
+
+1. Verify the alternate path, then test a real browser reload mid-leg. For path stalls log the seed, P, route progress and marker. Inspect the lamp and cliff framing. Check the crouch exposure threshold and skip after three failures.
+2. Extend depart and island.travel with a free interval after the vigil. Disable steering in free movement. Let the player manually start the next objective and pathfind from their current location. Handle gamepad, keyboard and touch. Preserve pending state on reload. Resolve the optional strand encounter while daytime simulation is suspended.
+3. Stage the household at an accessible island home with a caretaker and a turned partner. Show a feeding and give the player evidence to interpret. A possible consequence of keeping silent is deciding whether to escort Asha past the house on day three. Persist the choice and risk, and give the other outcome equal attention. These details are proposals.
+4. End Lisuna's act with an explicit return to the first landing from Mateo's perspective. Reconcile the time shift with Ralena's contact dialogue. Use the six-second beat boundaries in tools/lisuna/alvaro.js. One possible edit uses seconds 90–114 for the oars, 0–24 at the lookout, 24–48 after cargo, 48–72 at camp and 72–90 at the well. Preserve 0.8 playback, music, B skip and error fallback. Save milestone completion before showing each clip. Test repeat visits and loads.
+5. Update tests/lisuna-night.cjs as the immediate Follow the voice transition changes. Test concealment, disclosure, loss, discovery, retry and skip. Capture small screenshots in the game and check them visually before committing.
 
 ## Verification
 
-Rebuild with `ESBUILD=/tmp/buildtools/node_modules/.bin/esbuild python3 build.py` if esbuild is not on PATH. Check the generated bundle with `node --check game/hollow-hearth.js`. Run `node tests/low-run.cjs`, `node tests/lisuna-shore.cjs`, `node tests/lisuna-warning.cjs` and `node tests/first-strand.cjs`.
+From the repo root, use esbuild on PATH or set ESBUILD to its installed binary. This workspace uses `/tmp/buildtools/node_modules/.bin/esbuild`. Keep source/main/INDEX.md line counts current.
 
-Run one Chromium test at a time from the repo root. Use `CHROME=/usr/bin/chromium node tests/lisuna-night.cjs` and repeat with SECRET=1 or LOST=1. GAIT=1 exercises low running. SHOTS=1 renders selected frames. Check the HUD, controller, retries and resume on generated islands. The browser test normally suppresses unrelated draws for software rendering. It passes through Gamepad API input and uses a position fixture for the later body discovery. Do not call it physical pad testing.
+```sh
+ESBUILD=/tmp/buildtools/node_modules/.bin/esbuild python3 build.py
+node --check game/hollow-hearth.js
+node tests/low-run.cjs
+node tests/lisuna-vigil.cjs
+node tests/lisuna-shore.cjs
+node tests/lisuna-warning.cjs
+node tests/first-strand.cjs
+CHROME=/usr/bin/chromium node tests/lisuna-night.cjs
+SECRET=1 RETURN_SHOTS=1 CHROME=/usr/bin/chromium node tests/lisuna-night.cjs
+LOST=1 CHROME=/usr/bin/chromium node tests/lisuna-night.cjs
+```
 
-The Lamp Stays Lit is embedded in game/lisuna-opening.mp4. See tools/lisuna/score.py and LISUNA-OPENING.md. The video stream SHA-256 matched before and after. The new stereo score measured −20.6 LUFS integrated and −6.4 dB true peak. The first extended controller run reached the lamp but the forward stick selected the second reply on arrival. Latch the stick until neutral and rerun.
+Run one browser test at a time. GAIT=1 exercises low running. SHOTS=1 refreshes selected captures. The browser uses a virtual Xbox pad through the Gamepad API and suppresses unrelated software draws. It uses position fixtures for Mateo's lookout and the later body discovery. It checks the film speed then skips playback. This is not a physical controller test.
 
-The arrival input now waits for a neutral stick before menu navigation. Syntax passed. The new run is pending. A held stick must never change the default dialogue answer as control switches to a scene. The test allows additional time on long randomly generated paths.
-
-565c712 passed the full warning route by virtual controller from supper to the canoe, including all four new walks and the 0.8 playback rate. This checkpoint adds the six-second final cut, changes the first dawn objective in 052 to lookout, and stores order16 when Mateo answers Gil. 055h uses it at contact. Syntax passed. SECRET=1 RETURN_SHOTS=1 is testing the alternate route now. The test uses a positioning fixture to reach the dawn tracks and the optional later body. Check resume and new screenshots, especially randomized shore views. The film itself is skipped with B after the speed check.
-
-## Current direction supersedes the earlier handoff timing
-
-Lisuna's father was killed before she was born. Read LISUNA.md before writing scenes. The erroneous shared childhood memory is replaced with her question to Mother. The film already gives her uncertainty correctly. The vigil test checks this and both lookout answers.
-
-The author chose several days with exploration between missions, the search leading to a household secretly feeding a turned loved one, and a choice to conceal it despite risk to another person. Split Mateo's history into triggered memories after this act. The alternate test reached the lamp but stalled near the home waypoint on one generated island. Fix steering, verify both branches, then update the handoff.
-
-## Route recovery
-[G] On the silent route Lisuna stalled near the home waypoint with neither hit flag set. The paused daytime actors no longer push her. Forward assist now tries a sidestep and jump after sustained obstruction. Y / E offers a short collision-checked step around a blocked cell after 2.5 seconds. The lamp sits on a stool to keep it in frame. Retest with SECRET=1 RETURN_SHOTS=1, then add the household and fragment tests.
+The build, syntax and five focused Node tests passed with f216466. The earlier warning run at 565c712 passed from supper to the canoe. That was before the new dawn choice. An alternate run failed near home before f216466. A fresh SECRET=1 RETURN_SHOTS=1 run is underway. Full reload and multi-seed coverage are unverified.
