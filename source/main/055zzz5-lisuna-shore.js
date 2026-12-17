@@ -69,7 +69,7 @@ HH.lisuna = (() => {
               float aperture=(1.-face.y)*k;
               float upper=.0068*aperture-.001*face.y;
               float lower=-.0049*aperture-.001*face.y;
-              vec3 lid=texture2D(albedo,vec2(tex.x,tex.y-.039)).rgb;
+              vec3 lid=texture2D(albedo,vec2(tex.x,.556)).rgb;
               vec3 iris=texture2D(albedo,tex-vec2(face.z/.24,0.)).rgb;
               float inside=smoothstep(-.0007,.0007,min(upper-ey,ey-lower));
               vec3 eye=mix(lid,iris,inside);
@@ -130,7 +130,7 @@ HH.lisuna = (() => {
       const b=bones[i], size=rot?4:3, v=rot?(b.q ||= [0,0,0,1]):b.t;
       for(let n=0;n<size;n++)v[n]=values[j*size+n]*(1-f)+values[(j+1)*size+n]*f;
     }
-    const ground=terrainSupport111(a.x,a.z,.11);
+    const ground=a.portrait?null:terrainSupport111(a.x,a.z,.11);
     const feet=ground!=null&&Math.abs(ground-a.y)<.8?ground:a.y;
     const world=c117TRS(a.x,feet,a.z,a.yaw);
     bones.forEach((b,i)=>{
@@ -153,7 +153,7 @@ HH.lisuna = (() => {
     try{
       gl.useProgram(pr.p);gl.disable(gl.CULL_FACE);
       const ids=['pos','nor','uv','joints','weights'].map(n=>pr.a[n]);enableAttrs(...ids);
-      gl.uniformMatrix4fv(u.vp,false,mVP);gl.uniformMatrix4fv(u['bones[0]'],false,palette);
+      gl.uniformMatrix4fv(u.vp,false,L.vp||mVP);gl.uniformMatrix4fv(u['bones[0]'],false,palette);
       gl.uniform3f(u.eye,camEx,camEy,camEz);gl.uniform3fv(u.sun,sk.sd||sunDir());gl.uniform3fv(u.sky,sk.sc);
       gl.uniform1f(u.level,sk.lvl);gl.uniform1f(u.amb,L.amb);gl.uniform1i(u.albedo,0);
       gl.uniform1f(u.fade,a.run?clamp((4-a.time)*2,0,1):1);setFogU(pr,L.fogNear,L.fogFar,L.fogCol);
@@ -163,16 +163,40 @@ HH.lisuna = (() => {
         p.attrs.forEach((b,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(ids[i],[3,3,2,4,4][i],i===3?gl.UNSIGNED_BYTE:gl.FLOAT,false,0,0)});
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,p.ib);gl.drawElements(gl.TRIANGLES,p.n,gl.UNSIGNED_SHORT,0);
       }
-      api.draws++;
+      if(!a.portrait)api.draws++;
     }finally{
       gl.bindTexture(gl.TEXTURE_2D,prev);gl.activeTexture(unit);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
       if(cull)gl.enable(gl.CULL_FACE);restoreProgE();
     }
   }
+  api.prepare=()=>loading ||= load().catch(e=>{api.error=String(e);console.error('Lisuna',e)});
+  // During the prologue frame() is already suspended. Reuse the game context and
+  // its skinned mesh instead of keeping another copy of the character on the GPU.
+  const portraitVP=new Float32Array(16),proj=new Float32Array(16),view=new Float32Array(16);
+  const studio={vp:portraitVP,sk:{sc:[1,.83,.68],sd:[-.65,.42,.61],lvl:1},amb:.54,
+    fogNear:6,fogFar:15,fogCol:[.03,.04,.06]};
+  api.portrait=(a,ctx)=>{
+    if(!model||api.error||!cv.width||!cv.height)return;
+    const side=Math.min(cv.width,cv.height,420);
+    const viewport=gl.getParameter(gl.VIEWPORT),clear=gl.getParameter(gl.COLOR_CLEAR_VALUE);
+    const depth=gl.isEnabled(gl.DEPTH_TEST),blend=gl.isEnabled(gl.BLEND),write=gl.getParameter(gl.DEPTH_WRITEMASK);
+    try{
+      persp(proj,.72,1,.04,6);viewM(view,0,1.516,.73,0,-.064);mmul(portraitVP,proj,view);
+      gl.viewport(0,0,side,side);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);
+      gl.clearColor(.056,.071,.082,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      studio.sk.sd[0]=-.54+.06*Math.sin(a.time*5);
+      render(a,studio);
+      ctx.drawImage(cv,0,cv.height-side,side,side,0,0,ctx.canvas.width,ctx.canvas.height);
+    }catch(e){api.error=String(e);console.error('Lisuna portrait',e)}
+    finally{
+      gl.viewport(...viewport);gl.clearColor(...clear);gl.depthMask(write);
+      if(!depth)gl.disable(gl.DEPTH_TEST);if(blend)gl.enable(gl.BLEND);
+    }
+  };
   const hook=id=>({id:'lisuna/'+id,owner:'codex',order:180270});
   function tick(dt){
     if(!running||!HH.shore18.early()||actor?.gone||api.error)return;
-    if(!loading)loading=load().catch(e=>{api.error=String(e);console.error('Lisuna',e)});
+    if(!loading)api.prepare();
     if(!model||inMenu||paused||IN.on||CINE84.on||CINE69.scene)return;
     if(!route){
       const s=HH.shore18.state();if(!s.land||!s.route.length)return;

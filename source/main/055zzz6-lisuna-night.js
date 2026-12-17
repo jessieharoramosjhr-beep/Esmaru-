@@ -1,0 +1,164 @@
+// Before the canoe. The title can reload to resize the island, as for SISTERS16.
+HH.firstNight=(()=>{
+  const key='esmaru.lisuna.departure';
+  let pending=null;
+  function stage(result){
+    pending=result;
+    try{if(result)sessionStorage.setItem(key,JSON.stringify(result));else sessionStorage.removeItem(key)}catch(_){}
+  }
+  function take(){
+    let result=pending;
+    try{result ||= JSON.parse(sessionStorage.getItem(key))}catch(_){}
+    stage(null);return result;
+  }
+  function play(root,next){
+    const story={bread:false,told:false,knocked:false,noise:0,warning:''};
+    const face={portrait:true,x:0,y:0,z:0,yaw:-.12,time:0,speech:0,mood:'warm'};
+    HH.lisuna.prepare();
+    const wrap=document.createElement('section');
+    wrap.id='lisunaNight';
+    wrap.innerHTML=`<style>
+    #lisunaNight{position:absolute;inset:0;overflow:auto;background:radial-gradient(ellipse at 26% 60%,#5a3625,transparent 54%),linear-gradient(115deg,#1b2427,#100e11);color:#f4e6cc;font:17px/1.42 Georgia,serif}
+    #lisunaNight article{display:grid;grid-template-columns:43% 1fr;gap:4%;align-items:center;max-width:1120px;margin:auto;min-height:100%;padding:5vh 5vw;box-sizing:border-box}
+    #lisunaNight canvas{width:100%;mask-image:radial-gradient(ellipse,#000 48%,transparent 72%)}
+    #lisunaNight header,#lisunaNight small{font:600 12px/1.6 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#deb886}
+    #lisunaNight h2{font:normal clamp(24px,3vw,41px)/1.1 Georgia;margin:.55em 0}
+    #lisunaNight p{white-space:pre-line;margin:1em 0}
+    #lisunaNight button{display:block;text-align:left;width:100%;padding:.58em .86em;margin:.4em 0;border:1px solid #ad927657;border-radius:3px;background:#211e1c;color:inherit;font:inherit;cursor:pointer}
+    #lisunaNight button[aria-current=true]{background:#47372b;border-color:#e4c397;box-shadow:inset 3px 0 #ffdda5}
+    #lisunaNight footer{font:12px system-ui;color:#cebea9;margin-top:16px}
+    #lisunaNight .wash{position:relative;height:8px;margin:14px 0;background:linear-gradient(90deg,#453733 36%,#699d99 36% 78%,#453733 78%)}
+    #lisunaNight .wash i{position:absolute;top:-4px;height:16px;width:3px;background:#ffeaba}
+    @media(max-width:620px) and (orientation:portrait){#lisunaNight article{display:block;padding:2vh 6vw}#lisunaNight canvas{display:block;width:min(55vw,30vh);margin:auto}}
+    @media(max-height:520px){#lisunaNight{font-size:14px}#lisunaNight article{padding:2vh 4vw}#lisunaNight p,#lisunaNight h2{margin:.45em 0}}
+    </style><article><canvas width="440" height="440"></canvas><div><header>Lisuna　 /　 Ash Vale</header><h2></h2><small></small><p aria-live="polite"></p><div class="pace"></div><nav></nav><footer>↑ ↓　Choose　　 A / Enter　Act　　 B / Esc　Skip</footer></div></article>`;
+    root.appendChild(wrap);
+    const el=q=>wrap.querySelector(q),ctx=el('canvas').getContext('2d');
+    const score=new Audio('audio/music/polished2/score-culture_keilan_hearth.m4a');
+    score.loop=true;score.volume=Math.min(1,S.volume*.48);
+    if(S.music)score.play().catch(()=>{});
+    let focus=0,choices=[],last=performance.now(),paint=0,closed=false,timer,walk=null,until=0,stick=0;
+    function select(i){
+      focus=(i+choices.length)%choices.length;
+      const buttons=el('nav').children;
+      for(let k=0;k<buttons.length;k++)buttons[k].setAttribute('aria-current',String(k===focus));
+      buttons[focus].scrollIntoView({block:'nearest'});
+    }
+    function scene(title,speaker,text,mood,options){
+      face.mood=mood;face.speech=speaker==='Lisuna'?face.time+Math.min(6,text.length*.052):0;
+      el('h2').textContent=title;el('small').textContent=speaker;el('p').textContent=text;
+      el('.pace').replaceChildren();walk=null;choices=options;
+      const nav=el('nav');nav.replaceChildren();
+      for(const [label,fn] of options){
+        const b=document.createElement('button');b.textContent=label;
+        b.onclick=e=>{e.stopPropagation();if(!closed)fn()};nav.appendChild(b);
+      }
+      select(0);
+    }
+    function knock(){
+      const hit=()=>{tone(225,.12,.19,'triangle',83);noiseHit(.06,.18,950)};
+      hit();clearTimeout(timer);timer=setTimeout(hit,340);
+    }
+    function exit(){
+      closed=true;clearTimeout(timer);score.pause();wrap.remove();
+    }
+    function supper(){
+      scene('The crisp edge','Mother','“Eighteen. You can stop stealing the burnt bit now. I saved it for you.”\n\nShe’s cut it in two again. Aulinai used to sit beside me.','warm',[
+        ['Wrap half for Aulinai.',()=>{story.bread=true;reply()}],
+        ['Give Mother the other half.',reply]
+      ]);
+    }
+    function reply(){
+      scene('The crisp edge','Lisuna',story.bread?'“She’ll say I gave her the smaller piece. She always measures.”':'“You can have her half. But you have to tell me mine’s bigger.”','warm',[
+        ['Pass the bowl.',()=>{
+          knock();
+          scene('Two knocks','At the edge of the firelight','A pale hand slips off a trunk. Two taps. A pause. The same signal we used to sneak out as girls.\n\nMother sets down her bowl. “What did you hear?”','fear',[
+            ['“It’s her. Keep the lamp lit.”',()=>{story.told=true;woods()}],
+            ['“A branch.” Slip out alone.',woods]
+          ]);
+        }]
+      ]);
+    }
+    function woods(){
+      scene('At the tree line','Lisuna',story.told?'“Mother, if I’m late, send someone down the coast path.”':'“I’m sorry, Mother.”', 'guard',[
+        ['Follow the pale figure.',friend]
+      ]);
+    }
+    function friend(){
+      const opts=[['Tap twice on the bark.',()=>{story.knocked=true;knock();recognition()}],['Whisper her name.',recognition]];
+      if(story.bread)opts.unshift(['Put the bread where she can reach it.',()=>{
+        scene('The smaller piece','Aulinai','She breaks it exactly in half. She puts the larger piece back on the stone for me. She can’t eat hers.','grief',opts.slice(1));
+      }]);
+      scene('The smaller piece','The ravine','Aulinai. Her wrists are thinner than the knots on her cord. She tries to speak. Only air comes out.\n\nShe keeps looking past me, towards the water.','grief',opts);
+    }
+    function recognition(){
+      scene('The smaller piece','Lisuna',story.knocked?'“You remember.”\n\nTwo soft taps answer. Then she runs.':'“Aulinai, wait. I’m not afraid of you.”\n\nShe flinches at my voice. I lose her among the trunks.','grief',[
+        ['Follow her tracks to the black sand.',()=>cross(0)]
+      ]);
+    }
+    function cross(i){
+      if(i===3)return ship();
+      scene(['The gully','Loose stones','The last tree'][i],'Cover '+(i+1)+' of 3',
+        (i===0?'A sail rises beyond the rocks. Voices carry from the beach. ':'')+
+        'Move when the surf covers your steps. Press A while the marker crosses the blue band.','guard',[
+          ['Cross to cover',()=>{if(!walk)return;const safe=walk.safe;walk=null;
+            if(safe){sfx.step();cross(i+1)}
+            else{story.noise++;noiseHit(.24,.21,900);
+              scene('A stone rolls','Lisuna','“Mana…”\n\nA man turns at the sound. I press my cheek into the bark until his footsteps pass.','fear',[['Move on while he looks away.',()=>cross(i+1)]])}
+          }],
+          ['Wait for a long swell and crawl.',()=>{until=face.time+3;el('nav').hidden=true;el('p').textContent='Belly to the ground. Wait for the next wave…';walk.crawl=true}]
+        ]);
+      el('nav').hidden=false;
+      el('.pace').innerHTML='<div class="wash"><i></i></div><small></small>';
+      walk={i,start:face.time,safe:false,marker:el('.wash i'),label:el('.pace small')};
+    }
+    function ship(){
+      scene('The ship','Behind the trunk','“Don Álvaro … aquí …”\n\nI know “here.” The elders taught me that much. The man in the hat looks up. For a moment I want him to see me. I hate that I do.','fear',[
+        ['Stay and listen for the landing place.',()=>decide(true)],
+        ['Get clear before they search the trees.',()=>decide(false)]
+      ]);
+    }
+    function decide(listen){
+      const detail=listen&&story.noise===0;
+      scene('The way home','Lisuna',detail?'“They’re moving the boat. I can show the others where.”':listen?'“They heard me on the stones. If I stay, they’ll find the path.”':'“I can get home ahead of them. If I go now.”','guard',[
+        ['Warn the households.',()=>end(detail?'boat':'ship')],
+        ['Keep the trail secret. Go home alone.',()=>end('silent')]
+      ]);
+    }
+    function end(warning){
+      story.warning=warning;
+      const line=warning==='silent'?'I tell Mother I lost the trail. I say nothing about the ship.':warning==='boat'?'I draw the second landing in the ash. Mother sends runners to the spring.':'I tell them about the ship. Nobody waits for me to finish before they start shuttering the lamps.';
+      scene('Before dawn','Lisuna',line+'\n\n'+(story.told?'Mother has kept one lamp for me.':'Mother is still holding the bowl.'),'grief',[
+        ['Continue to the crossing.',()=>{exit();next(story)}]
+      ]);
+    }
+    function input(k){
+      if(closed||walk?.crawl)return;
+      if(k===0)choices[focus][1]();
+      else if(k)select(focus+k);
+    }
+    function frame(g,buttons,prev){
+      const now=performance.now();face.time+=Math.min(.4,(now-last)/1000);last=now;
+      if(walk){
+        if(walk.crawl){
+          if(face.time>=until){el('nav').hidden=false;cross(walk.i+1)}
+        }else{
+          const progress=((face.time-walk.start)/(story.knocked?3.6:2.9))%1;
+          const safe=progress>=.36&&progress<=.78;
+          if(safe&&!walk.safe)noiseHit(.85,.12,470);
+          walk.safe=safe;walk.marker.style.left=(progress*100)+'%';
+          walk.label.textContent=safe?'Surf breaking · move':'Water receding · wait';
+        }
+      }
+      if(now-paint>=50){paint=now;HH.lisuna.portrait(face,ctx)}
+      const y=g?.axes[1]||0,dir=Math.abs(y)>.55?Math.sign(y):0;
+      if(buttons[0]&&!prev[0])input(0);
+      else if(buttons[12]&&!prev[12])input(-1);
+      else if(buttons[13]&&!prev[13])input(1);
+      else if(dir&&dir!==stick)input(dir);
+      stick=dir;
+    }
+    supper();return {frame,input,exit};
+  }
+  return {play,stage,take};
+})();
