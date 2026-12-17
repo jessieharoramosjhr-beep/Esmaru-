@@ -46,7 +46,9 @@ const fails = [], ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m);
      world loaded (seconds on an iPhone), and players tapped into it */
   await ctx.addInitScript(() => { window.__oldMenu16 = 0; const look = () => { const sc = document.getElementById('screen'); if (!sc) return setTimeout(look, 30);
     new MutationObserver(() => { for (const b of sc.querySelectorAll('button')) if (/^(First Light|The Dark Path)/.test(b.textContent.trim()) && b.style.display !== 'none' && b.getClientRects().length) { window.__oldMenu16++; break; } }).observe(sc, { subtree: true, childList: true, characterData: true }); }; look(); });
-  const title = async () => { await page.waitForFunction(() => !document.getElementById('boot110') && /The Story/.test(document.body.innerText), null, { timeout: 180000 });
+  /* a touch screen whose sound is asleep ends the loading screen with "Tap the screen to begin" (055zzzB): tap it */
+  const tapIn = async () => { for (let i = 0; i < 400; i++) { const st = await page.evaluate(() => { const b = document.getElementById('boot110'); return !b ? 'gone' : b.classList.contains('tap16') ? 'tap' : 'wait'; }).catch(() => 'wait'); if (st === 'gone') return; if (st === 'tap') { await page.tap('#boot110').catch(() => {}); } await page.waitForTimeout(450); } };
+  const title = async () => { await tapIn(); await page.waitForFunction(() => !document.getElementById('boot110') && /The Story/.test(document.body.innerText), null, { timeout: 180000 });
     const old = await page.evaluate(() => window.__oldMenu16); ok(!old, 'the old First Light / Dark Path menu never showed while loading (' + old + ' times)'); };
   const swState = () => page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); const ks = await caches.keys();
     return { ctl: !!navigator.serviceWorker.controller, active: r && r.active && r.active.state, waiting: !!(r && r.waiting), installing: !!(r && r.installing), caches: ks.filter(k => /^esmaru-v|^hollow-hearth-v/.test(k)) }; });
@@ -133,6 +135,7 @@ const fails = [], ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m);
   /* 5. an impatient tap: The Story the moment the menu shows, before the title world has finished loading */
   await page.goto(url, { waitUntil: 'commit', timeout: 120000 });
   /* #newCampaign70 is The Story; the Continue button's subtitle also says "The Story" */
+  await tapIn();
   await page.waitForFunction(() => { const b = document.getElementById('newCampaign70'); return b && /The Story/.test(b.textContent) && b.getClientRects().length; }, null, { timeout: 180000 });
   const early = await page.evaluate(() => ({ boot: !!document.getElementById('boot110'), wait: window.__titleWait16 && window.__titleWait16.state() }));
   await page.evaluate(() => document.getElementById('newCampaign70').click());

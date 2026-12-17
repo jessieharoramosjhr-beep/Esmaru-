@@ -495,39 +495,97 @@ body.killcam #kcBars{display:block}body.killcam #hud,body.killcam #touch,body.ki
 </style>
 </head>
 <body>
-<!-- 1.10.1: loading screen, shown while the game files download; removed when the title menu appears.
-     One of four pictures (images/loading/) is chosen at random each visit; only that one downloads. -->
-<div id="boot110"><div class="pic"></div><div class="txt"><h1>Esmaru</h1><h2>Those Who Come Home</h2><div class="bar"><i></i></div><p id="boot110msg">Loading the island…</p></div></div>
+<!-- 1.14.12 loading screen (Jessie, 17 Dec: "it should make the player feel excited to play, not feel like AI slop").
+     One of four painted scenes (images/loading/, kept in the offline copy so it is there at once) fades in with a slow drift;
+     the title in the title screen's own serif and emblem; a gold hairline fills by real stages (files, the valley, the
+     title world), never a looping fake bar; it holds until the world has drawn (055zzzB) and crossfades into it. On a touch
+     screen whose sound is asleep, it ends with "Tap to begin" (iOS starts sound only inside a touch). -->
+<div id="boot110"><div class="pic"></div><div class="txt"><svg class="emb" viewBox="0 0 120 44" aria-hidden="true"><path d="M8 40L30 8l22 32zM38 40L60 4l22 36zM68 40L90 8l22 32z" fill="#b8352a" stroke="#2a1d14" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 40L30 26l8 14M52 40L60 24l8 16M82 40L90 26l8 14" fill="#f6ecd6" opacity=".9"/></svg><h1>Esmaru</h1><h2>Those Who Come Home</h2><div class="bar"><i></i></div><p id="boot110msg">Crossing to the island</p></div></div>
 <style>
-#boot110{position:fixed;inset:0;z-index:30;background:#1c140f;color:#efe3cc;font-family:Georgia,"Times New Roman",serif;transition:opacity .6s;overflow:hidden}
-#boot110 .pic{position:absolute;inset:0;background:#1c140f center 30%/cover no-repeat;opacity:0;transition:opacity .8s}
-#boot110 .pic.in{opacity:1}
-#boot110::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(28,20,15,0) 45%,rgba(28,20,15,.55) 70%,rgba(28,20,15,.92) 100%);pointer-events:none}
-#boot110 .txt{position:absolute;left:0;right:0;bottom:max(6vh,1.2rem);z-index:1;display:flex;flex-direction:column;align-items:center;gap:.45rem;padding:0 1rem;text-align:center}
-#boot110 h1{margin:0;font-size:clamp(2.2rem,7vw,4.2rem);font-weight:700;letter-spacing:.02em;line-height:1;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-#boot110 h2{margin:0 0 .6rem;font-size:clamp(1rem,2.6vw,1.45rem);font-weight:400;opacity:.9;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-#boot110 .bar{width:min(60vw,340px);height:4px;border-radius:2px;background:rgba(239,227,204,.2);overflow:hidden}
-#boot110 .bar i{display:block;width:35%;height:100%;border-radius:2px;background:#f0c466;animation:boot110 1.4s ease-in-out infinite}
-#boot110 p{margin:.2rem 0 0;max-width:32rem;font-size:.95rem;opacity:.85;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+#boot110{position:fixed;inset:0;z-index:30;background:radial-gradient(120% 90% at 50% 30%,#3a2a1d 0%,#1c140f 60%,#120c08 100%);color:#f6ecd6;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;transition:opacity .9s ease;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#boot110 .pic{position:absolute;inset:-2%;background:transparent center 30%/cover no-repeat;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease,transform 18s cubic-bezier(.2,.6,.3,1);will-change:transform,opacity}
+#boot110 .pic.in{opacity:1}#boot110 .pic.go{transform:scale(1)}
+#boot110::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(18,12,8,.25) 0%,rgba(18,12,8,0) 30%,rgba(18,12,8,0) 48%,rgba(18,12,8,.6) 74%,rgba(18,12,8,.94) 100%);pointer-events:none}
+#boot110 .txt{position:absolute;left:0;right:0;bottom:max(5.5vh,calc(env(safe-area-inset-bottom) + .9rem));z-index:1;display:flex;flex-direction:column;align-items:center;padding:0 1rem;text-align:center;opacity:0;transform:translateY(8px);animation:boot16in 1.1s .15s ease forwards}
+#boot110 .emb{width:clamp(44px,6vw,72px);height:auto;margin-bottom:.35rem;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+#boot110 h1{margin:0;font-size:clamp(2.4rem,7.4vw,4.6rem);font-weight:700;letter-spacing:.015em;line-height:1;-webkit-text-stroke:1.2px #2a1d14;paint-order:stroke fill;text-shadow:0 3px 16px rgba(0,0,0,.55)}
+#boot110 h2{margin:.35rem 0 .9rem;font-size:clamp(.8rem,1.9vw,1.05rem);font-weight:400;letter-spacing:.32em;text-transform:uppercase;opacity:.86;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+#boot110 .bar{width:min(46vw,300px);height:2px;background:rgba(246,236,214,.16);overflow:hidden;border-radius:1px}
+#boot110 .bar i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#b8862f,#f0c466);transform-origin:0 50%;transform:scaleX(.04);transition:transform 1.4s cubic-bezier(.3,.7,.3,1)}
+#boot110 p{margin:.75rem 0 0;max-width:32rem;font-size:clamp(.72rem,1.6vw,.85rem);letter-spacing:.22em;text-transform:uppercase;opacity:.72;text-shadow:0 1px 6px rgba(0,0,0,.75);transition:opacity .5s}
+#boot110 p.long{letter-spacing:.04em;text-transform:none;font-size:.9rem}
 #boot110 p a{color:#f0c466}
 #boot110.done{opacity:0;pointer-events:none}
-@keyframes boot110{0%{transform:translateX(-100%)}100%{transform:translateX(290%)}}
-@media (prefers-reduced-motion:reduce){#boot110 .bar i{animation:none;width:100%;opacity:.5}#boot110 .pic{transition:none}}
+#boot110.tap16{cursor:pointer}
+#boot110.tap16 .bar{opacity:0;transition:opacity .5s}
+#boot110.tap16 #boot110msg{font-size:clamp(.95rem,2.2vw,1.2rem);letter-spacing:.3em;opacity:1;animation:tap16 2.6s ease-in-out infinite}
+#boot110.tap16 #boot110msg small{display:block;margin-top:.45rem;font-size:.62rem;letter-spacing:.2em;opacity:.6;animation:none}
+@keyframes tap16{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes boot16in{to{opacity:1;transform:none}}
+@media (max-height:430px){#boot110 .emb{width:40px;margin-bottom:.2rem}#boot110 h2{margin:.25rem 0 .6rem}#boot110 p{margin-top:.55rem}}
+@media (prefers-reduced-motion:reduce){#boot110 .pic{transform:none;transition:opacity .6s}#boot110 .txt{animation:none;opacity:1;transform:none}#boot110.tap16 #boot110msg{animation:none}}
 </style>
 <script>
 (function(){
-  var el=document.getElementById('boot110'),pic=el.querySelector('.pic'),msg=document.getElementById('boot110msg'),gone=false;
-  var n=Math.floor(Math.random()*4),src='images/loading/loading-'+(n+1)+'.jpg',img=new Image();
+  var el=document.getElementById('boot110'),pic=el.querySelector('.pic'),bar=el.querySelector('.bar i'),msg=document.getElementById('boot110msg'),gone=false,lvl=.04;
+  /* one painting per session, so a reload (a new Story resizes the island) comes back to the same scene, already loaded */
+  var n=-1;try{n=+sessionStorage.getItem('hh_boot16')}catch(_){}
+  if(!(n>=0&&n<4)){n=Math.floor(Math.random()*4);try{sessionStorage.setItem('hh_boot16',String(n))}catch(_){}}
+  var src='images/loading/loading-'+(n+1)+'.jpg',img=new Image();
   /* where the people are in each picture, so a tall phone screen crops around them */
   var focus=['22% 40%','30% 40%','52% 40%','42% 40%'][n];
-  img.onload=function(){pic.style.backgroundImage='url("'+src+'")';pic.style.backgroundPosition=focus;pic.classList.add('in')};img.src=src;
-  function done(){if(gone)return;gone=true;el.classList.add('done');setTimeout(function(){el.remove()},700)}
+  /* the picture is attached at once, not on load: building an island keeps the page too busy to run an onload, and the
+     screen stayed dark. A picture already in the cache shows at once; a new one fades in when it arrives. */
+  /* under it, a tiny copy of the same painting written into this page (about 2 KB each): it draws at once, even while the
+     page is too busy to load anything, and the full painting sharpens in over it */
+  var PRE=['data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAgADgDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAAUCAwQBBv/EACsQAAICAQMDAQcFAAAAAAAAAAECAxEABBIhEzFRYRQiQVKRwfAjMoGx4f/EABgBAAMBAQAAAAAAAAAAAAAAAAABAgQD/8QAHhEAAgICAgMAAAAAAAAAAAAAAAECIRESA1ETMVL/2gAMAwEAAhEDEQA/AEhkaehIGXwyH7ZbFpGSIyGV0CgXwCSPhQ/OM7pZXbUQgImxgSaF+RXOQjl/RWRldixYkoxLix69+2Y5SbNqivbZeQNlcM/fc67Af9ycTkKpk2ID+3byfpWRMikM/U2AgmnJFfDM2o69oikhmNWByfQHHGWaBtxGO2KQ7nK8d+KJy6DTQPyGFeDiyB3QlN/uUQbvv47ZfBKXlA1LMoAsCqF1wL++DeVguPI07Q5l0EMaA7kAIvlsMwSyrqoF6qSsIqFePjz/AFhkRhVyKfO/kSaOY9WNqLhRRHavzvk49QIJEVHaGMNdk2cVrqpgOJDgdVKTy5zvp2ZlLCHEmokADRBiV455HPp4yexZaXf07WiSfpXGJDqJD3ZvrnOu3nDToNz1OkSOBgzagGh2QEffnMsuog0zMscLSLd75RdH0GIfaH+Y4e0yfMcS4+ynOqHE2vMgAL2FHC8gD+BhiUyk98MfjiRsz//Z','data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAgADgDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAgMAAQUEBv/EACoQAAICAQQABQIHAAAAAAAAAAECAxEABBIhMRMiQVFhBZEjQmJxgaGx/8QAFwEBAQEBAAAAAAAAAAAAAAAAAwIAAf/EABwRAAMBAQADAQAAAAAAAAAAAAABEQIDEjFBIf/aAAwDAQACEQMRAD8A8iKXZKVJYtfJ9BlSMvm22Fs8A+nscKZA0m3zDatA38WcLwlTSEsPxO66++dqtKjf4KRhRG1tv6Thq0YI2AMflbwEZVU2CN421eBYbpar3N1iJtfQ4jR0etXT6qOaRI2CnhHjBU4MjQOxSNSrNxd8YlUIS1Tgds1f5hwJMZWjRNkgBJPr1nNdvheebBMbxk83++TGy6MmLe7ebYWIJJI5GTBz0b9MV4S9oLSKrSIXAqj3yPuOcZq5YXUoiha5qyefUZlRymMgqaIxh1bn2HO7gDvJ8HaZaUgwIFryivnLEbHpOPjEHUyN239YJlY/mONWHEd8SORt8FQD8c526p1P1ATBAAyhaQ2Rx8Zh+IffJ4zjpiP5wnzroq6RQ09QSkJWQeY3QbvJmUZGPZvJmWITrVZ//9k=','data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAgADgDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAwUAAgQGAf/EACsQAAIBAwMCBAYDAAAAAAAAAAECAwAEERIhMQVxE0FRgSIjQmGRsTKhwf/EABgBAAMBAQAAAAAAAAAAAAAAAAABAgME/8QAHBEAAgEFAQAAAAAAAAAAAAAAAAERAgMTIWFR/9oADAMBAAIRAxEAPwDXBZqpGtGOfxVZYCil13I+kYH7NXbq7W8LGRI4geCwJJ7Uuu+pySwSDwzIAuGbHwKf9Nc83E9ndNtrQK4kluI2aO4RCoyYsjIHsf6qtoHAE0t6QnkunVq9vIVglGZzh9SAcjtxivNGrdZCpdsAcA/er0tmDljuTqVspJSMFPVhhj2rDc38kgATEUZ2AFYo4539cE4yRkVqZHhUJ4YODnWNu+Kt1wZw2BlWWSLXK7qg2U55NSpiR7dJnOYhsNR2HtUopclNJDK7l6bE/wAepmZcjByQffal0k0AlPgErEy40yEbnPnuaUT3TzlTIc6RgUPUPSh22zOm5A8FzZ28LZ8OaRm1Fd8D7Zosbw3ESSrphWMnKAnLjbakAlC8KKIL2Rf4nHYUYujzPw6wwRSTRyR3JiRUBKKOTjzwaG/TrXDM0+NjjSOPz+65g30p5c1U3ch+s/mlh6PPweaGEfyArKq4QyOAQO1SkJupDyxqVSognK/D/9k=','data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAgADgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAwQAAgUB/8QALRAAAgEDAgMHAwUAAAAAAAAAAQIDAAQREiEiMUEFEzJRUnGRFGGxFSMkgfD/xAAYAQADAQEAAAAAAAAAAAAAAAAAAQQCA//EAB4RAAMBAAEFAQAAAAAAAAAAAAABAhEhAxITMUFR/9oADAMBAAIRAxEAPwDNFgizvGWV3ByXTddOM/2fxXI7GNjrguGVV8XeHSD9qvHOLe0YRamnYYB5BR1JpcI0DcBlXzAJ2qR1pWpWDYtrFVVnkkQcuHcA+5xRpu1hbJHFAZI3Q+E8Rb3G/wAUq8sTxFSoklVxpB2wcZzmlDGxV5kYrO7AEYpdwKeStz2n3speYO7n1bfArkPaDScMMKvvjnv+KpCha/UyuQ6AswAyc0vbpiWdYjj9zh35U3Mtcm1VJ4b8N1fYAS1jyBknWc/NSkY4LhuKOXSuAPGRk1KlqJ34VKnns7A6s+sMpXryJHzR9Kzs0khibJzpVt/asBZSOpov1T4wWyPvVb6f4Qza+j83eCWYrGygEbAdcdaut3/HSJkYEYOrnWel46NqXAbzG1W/UJvVQ4bNKknujVixF60s3DlDudt8igImLi5bONT8BHXP+NDa+lbm5oLTFuZNaUsTpDrThQ4Ejaj6htjPn1FSs8vUo8ZybbP/2Q=='];
+  pic.style.backgroundImage='url("'+src+'"),url("'+PRE[n]+'")';pic.style.backgroundPosition=focus+','+focus;pic.style.transition='none';pic.classList.add('in');img.src=src;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){pic.style.transition='';pic.classList.add('go')})});
+  /* after the Story's island reload the player is carrying on, not starting */
+  var again=false;try{again=sessionStorage.getItem('hh_boot16_re')==='1';sessionStorage.removeItem('hh_boot16_re')}catch(_){}
+  if(again){msg.textContent='Crossing to the island';var tx=el.querySelector('.txt');tx.style.animation='none';tx.style.opacity='1';tx.style.transform='none'}
+  /* the same screen laid over the game just before it reloads (055zzzB wraps the island resize): the phone keeps this last
+     frame up until the new page paints, so the reload never shows black */
+  window.__bootCover16=function(text,reload){if(reload){try{sessionStorage.setItem('hh_boot16_re','1')}catch(_){}}if(document.getElementById('boot110'))return;var c=document.createElement('div');c.id='boot110';c.style.zIndex='9999';
+    c.innerHTML=el.innerHTML;document.body.appendChild(c);var p=c.querySelector('.pic');p.style.backgroundImage='url("'+src+'"),url("'+PRE[n]+'")';p.style.backgroundPosition=focus+','+focus;p.style.transition='none';p.classList.add('in','go');
+    var t=c.querySelector('.txt');t.style.animation='none';t.style.opacity='1';t.style.transform='none';var m=c.querySelector('p');if(m){m.className='';m.textContent=text||'Crossing to the island'}
+    var b=c.querySelector('.bar i');if(b)b.style.transform='scaleX(.3)';
+    /* a cover over a load inside the game: it fades once the world has drawn, the same as the first loading screen */
+    var t0=Date.now(),iv=setInterval(function(){if(!c.isConnected){clearInterval(iv);return}var r=false;try{r=ready()}catch(_){}
+      if(!r){var lm=document.getElementById('loadmsg');if(lm&&m&&lm.textContent)m.textContent=lm.textContent.replace(/…$/,'');if(b&&lm)b.style.transform='scaleX(.7)'}
+      if(r||Date.now()-t0>30000){clearInterval(iv);if(b)b.style.transform='scaleX(1)';setTimeout(function(){c.classList.add('done');setTimeout(function(){c.remove()},950)},260)}},150)};
+  /* the hairline moves only on real stages, never backwards */
+  function stage(p,text){if(p>lvl){lvl=p;bar.style.transform='scaleX('+p+')'}if(text&&!gone&&!msg.classList.contains('long'))msg.textContent=text}
+  window.__bootStage16=stage;
+  document.addEventListener('DOMContentLoaded',function(){stage(.45,'Waking the valley')});
+  window.addEventListener('load',function(){stage(.6)});
+  function fade(){stage(1);setTimeout(function(){el.classList.add('done');setTimeout(function(){el.remove()},950)},260)}
+  /* 1.14.12 (055zzzB): on a touch screen whose sound is still asleep, the loading screen ends with one tap, which wakes the
+     sound (iOS only starts it inside a touch) and focuses the page so the controller is seen */
+  var tapped=false;
+  function tap(e){if(tapped)return;tapped=true;try{window.__wake16&&window.__wake16()}catch(_){}fade()}
+  function done(){if(gone)return;gone=true;
+    var need=false;try{need=!!(window.__needTap16&&window.__needTap16())}catch(_){}
+    if(!need){fade();return}
+    stage(1);el.classList.add('tap16');msg.classList.remove('long');
+    msg.innerHTML=(again?'Tap to continue':'Tap to begin')+'<small>sound and controller wake with your touch</small>';
+    el.addEventListener('touchend',tap);el.addEventListener('click',tap);
+    /* a browser that counts a controller press as a gesture (not Safari) can go on from the pad */
+    var pv=setInterval(function(){if(tapped){clearInterval(pv);return}try{var L=navigator.getGamepads?navigator.getGamepads():[];for(var i=0;i<L.length;i++){var g=L[i];if(g&&g.buttons.some(function(b){return b.pressed})){clearInterval(pv);tap();return}}}catch(_){}},120)}
   function ready(){var sc=document.getElementById('screen'),wf=document.getElementById('wglfail');
-    return (sc&&!sc.classList.contains('hidden'))||(wf&&getComputedStyle(wf).display!=='none')}
+    if(wf&&getComputedStyle(wf).display!=='none')return true;
+    try{if(window.__bootHold16&&window.__bootHold16()){stage(.8,'Lighting the hearths');return false}}catch(_){}
+    /* the game itself must be up (window.HG and the bottom of its script, 055zzzB): the menu element exists in the page
+       long before, and letting go then left a black screen on a slow phone */
+    var H=window.HG;if(!H||!window.__bootHold16)return false;
+    /* the game's own "Preparing your world" step (loadingScreen) shows in the menu layer: hold, and say what it says */
+    var lm=document.getElementById('loadmsg');if(lm&&sc&&!sc.classList.contains('hidden')){stage(.7,lm.textContent.replace(/…$/,''));return false}
+    return (sc&&!sc.classList.contains('hidden'))||!!H.running}
+  window.__bootReady16=ready;
   var t=setInterval(function(){if(ready()){clearInterval(t);done()}},150);
-  setTimeout(function(){if(!gone)msg.textContent='Still loading. The first visit downloads about 6 MB; after that the game opens much faster.'},8000);
-  setTimeout(function(){if(!gone)msg.innerHTML='This is taking longer than it should. Check your connection, then <a href="">reload</a>.'},60000);
-  window.addEventListener('load',function(){setTimeout(function(){if(!gone&&document.getElementById('screen')){clearInterval(t);done()}},15000)});
+  setTimeout(function(){if(!gone){msg.classList.add('long');msg.textContent='The first visit downloads the island. After that it opens much faster.'}},9000);
+  setTimeout(function(){if(!gone){msg.classList.add('long');msg.innerHTML='This is taking longer than it should. Check your connection, then <a href="">reload</a>.'}},60000);
+  window.addEventListener('load',function(){setTimeout(function(){if(!gone&&document.getElementById('screen')){clearInterval(t);done()}},25000)});
 })();
 </script>
 <canvas id="gl"></canvas>
