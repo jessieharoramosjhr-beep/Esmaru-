@@ -47,7 +47,7 @@ HH.islandNight=(()=>{
     root.style.background='transparent';
     const wrap=root.querySelector('#lisunaNight');
     function place(q){
-      Object.assign(P,{x:q.x,y:q.y,z:q.z,vx:0,vy:0,vz:0,onGround:true,inWater:false,headWater:false,pitch:-.19});
+      Object.assign(P,{x:q.x,y:q.y,z:q.z,flying:false,vx:0,vy:0,vz:0,onGround:true,inWater:false,headWater:false,pitch:-.19});
     }
     function camera(x,y,z,q){
       act.camera={x,y,z,yaw:c117Yaw(q.x-x,q.z-z),pitch:Math.atan2(q.y-y,Math.hypot(q.x-x,q.z-z))};
@@ -68,9 +68,9 @@ HH.islandNight=(()=>{
           for(let r=.6;r<3.45;r+=.25){
             if(cameraBlocked63(P.x+sx*r,P.y+1.34+r*.32,P.z+sz*r)){d=Math.max(.7,r-.25);break}
           }
-          act.camera={x:P.x+sx*d,y:P.y+1.34+d*.32,z:P.z+sz*d,yaw:P.yaw,pitch:P.pitch-.12};
+          act.camera={x:P.x+sx*d,y:P.y+(CB.crouch?1.08:1.34)+d*.32,z:P.z+sz*d,yaw:P.yaw,pitch:P.pitch-.12};
           const speed=Math.hypot(P.vx,P.vz);
-          c117Cast('Lisuna',P.x,P.y,P.z,P.yaw,CB.crouch?'kneel':null,{anim:P.bob*1.8,mvf:Math.min(1,speed/2.4)});
+          c117Cast('Lisuna',P.x,P.y,P.z,P.yaw,null,{chase16:true,spd:speed,anim:P.bob*1.8,mvf:Math.min(1,speed/2.4)});
         }
         if(!lost)C117.cast.push({who:'Aulinai',dna,age:19,x:runner.x,y:c117Gy(runner.x,runner.z),z:runner.z,
           yaw:runner.yaw,anim:runner.anim,mvf:runner.mvf,pose:mode==='friend'?'grieve':null,pale:{uid:dna.uid,k:['tilt']}});
@@ -153,13 +153,16 @@ HH.islandNight=(()=>{
       const right=dz(ax[2]||0)+Number(held.has('ArrowRight'))-Number(held.has('ArrowLeft')),forward=held.has('KeyW')||held.has('ArrowUp')||b[12]||drag;
       inp.mx=drag?clamp(drag.dx/100,-1,1):dz(ax[0]||0)+(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0);
       inp.mz=forward?1:-dz(ax[1]||0)-(held.has('KeyS')?1:0);
-      if(CB.crouch){inp.mx*=.5;inp.mz*=.5}P.sprint=!CB.crouch&&inp.mz>.72;P.yaw-=right*dt*2.5;P.pitch=clamp(P.pitch-dz(ax[3]||0)*dt,-.7,.4);
-      for(let i=Math.max(0,progress-2);i<=Math.min(end,progress+5);i++)if(dist(P,route[i])<dist(P,route[progress]))progress=i;
-      const next=route[Math.min(end,progress+2)];
+      if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>.72;P.yaw-=right*dt*2.5;P.pitch=clamp(P.pitch-dz(ax[3]||0)*dt,-.7,.4);
+      const ahead=Math.min(end,progress+3);
+      for(let i=Math.max(0,progress-2);i<=ahead;i++)if(dist(P,route[i])<dist(P,route[progress]))progress=i;
+      // Aim at the near cell on bends so the assist cannot cut across a trunk.
+      const near=route[Math.min(end,progress+1)],far=route[Math.min(end,progress+2)];
+      const next=P.hitX||P.hitZ||coll((P.x+far.x)/2,P.y+.1,(P.z+far.z)/2,P.hw,P.h)?near:far;
       if(!(lost&&seen.reached)&&inp.mz>.3&&!right&&Math.abs(inp.mx)<.25){
         const turn=yaw(P,next)-P.yaw;P.yaw+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*10);
       }
-      inp.jump=!!b[0]||held.has('Space')||(inp.mz>.3&&(P.hitX||P.hitZ||next.y>P.y+.55));
+      inp.jump=!!b[0]||held.has('Space')||(inp.mz>.3&&P.onGround&&next.y>P.y+.55&&next.y<P.y+1.6);
       for(let left=dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
       const visible=dist(P,runner)<15&&lawLOS(P.x,P.y+1.45,P.z,runner.x,runner.y+1.18,runner.z);
       if(!lost&&visible){Object.assign(seen,runner);blind=0}else blind+=dt;

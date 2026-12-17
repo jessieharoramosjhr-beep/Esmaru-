@@ -1103,7 +1103,7 @@ function padWalkRD(B,pr,rl,lx,ly,rx,ry,dt){
   else RDP.rsT=0;
   /* L3: sprint until you stop moving; crouching ends it */
   if(pr(10)){if(CB.crouch)crouch111(false);RDP.spr=!RDP.spr}if(!moving)RDP.spr=false;
-  P.sprint=!!(RDP.spr&&moving&&!CB.crouch);if(CB.crouch&&PAD.ownMove){inp.mx*=.5;inp.mz*=.5}
+  P.sprint=!!(RDP.spr&&moving&&!CB.crouch);if(CB.crouch&&PAD.ownMove){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}
   /* jump (A), stepping aside (LB / RB) and the body wheel's LB / RB are done by the body controls (055zzz1) */
   /* RT held: block, a frontal guard in or out of a fight; raised just as a blow lands it is a perfect block. A drawn bow looses on RT instead. */
   CB.mod=!!B[5];

@@ -39,3 +39,11 @@
 [G] On island generation, select a separate walkable ocean shore near the canoe. The site is saved on shore18. The player has to approach it for the body to appear, then get within reach with a clear line of sight to see the description. There is no quest marker here. The native death system owns the remains, including handling and burial. Her date of death stays the landing day. The discovery text changes after two days. The killing is offscreen.
 
 Run tests/lisuna-night.cjs with SECRET=1 for the noisy route, LOST=1 for losing Aulinai and retries, or SHOTS=1 to capture selected rendered frames. The shore check moves the player directly to the chosen location after the virtual Xbox run.
+
+## Movement during pursuit
+
+[S] The existing motion measurements use IMG_2428 and IMG_2431 for the low stance and IMG_2423 for knee and arm timing.
+
+[G] Press B to crouch. Feather the left stick to sneak or push fully to run low. The faster stride extrapolates from the measured walks. Shoulder swing, knee recovery and footstep timing follow travel speed. Free arms get extra clearance at the waist. Deliberate contact poses such as grappling and carrying keep their own choreography.
+
+Run `node tests/low-run.cjs` for elbow and wrist checks on both rigs. Set `GAIT=1` for the virtual controller run in `tests/lisuna-night.cjs`.

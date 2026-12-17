@@ -31,7 +31,7 @@ const server=http.createServer((req,res)=>{
     const ev=s=>page.evaluate(s=>__fix111.ev(s),s);
     const press=b=>pad.press(page,b,95);
     const shot=async name=>{
-      if(!process.env.SHOTS)return;
+      if(!process.env.SHOTS&&!(process.env.GAIT&&name==='low-run'))return;
       await page.evaluate(()=>window.__paint=true);
       await page.waitForFunction(()=>!window.__paint,null,{timeout:90000});
       fs.mkdirSync('qa/lisuna',{recursive:true});
@@ -48,6 +48,22 @@ const server=http.createServer((req,res)=>{
     const pursue=async()=>{
       await page.waitForFunction(()=>window.__fix111.ev('!!HH.islandNight.marker'));
       assert.equal(await ev('playerDNA().castId'),'orig.lisuna');
+      if(process.env.GAIT){
+        await ev(`HH.on('poseBones:pose',(a,d,dn,o)=>{if(o.chase16)window.__stride=[a.legs,a.T1[0],o.spd]}, {id:'test/island-gait',owner:'codex',order:1196})`);
+        await press(pad.B);
+        await page.evaluate(()=>__padAxis(1,-.45));
+        await page.waitForTimeout(420);
+        const slow=await ev('Math.hypot(P.vx,P.vz)');
+        await page.evaluate(()=>__padAxis(1,-1));
+        console.log('low',slow,await ev('[CB.crouch,P.inWater,P.onGround,inp.mz]'));
+        await page.waitForFunction(()=>__fix111.ev('P.onGround&&Math.hypot(P.vx,P.vz)>2.7'),null,{timeout:12000}).catch(async e=>{console.log(await ev('[CB.crouch,P.inWater,P.onGround,inp.mz,P.vx,P.vz,P.x,P.z]'));throw e});
+        await shot('low-run');
+        const pose=await page.evaluate(()=>window.__stride);
+        console.log('Crouch walk speed',slow,'Low run pose',pose);
+        assert.ok(slow<1.7&&pose?.[0]?.length===4&&pose[1]<-.62&&pose[2]>2.6);
+        await press(pad.B);
+        assert.equal(await ev('CB.crouch'),false);
+      }
       if(lost)await page.waitForFunction(()=>window.__fix111.ev('NAV69.target?.title')==='Last sight of Aulinai');
       await page.evaluate(()=>__padAxis(1,-1));
       await page.waitForTimeout(2200);
