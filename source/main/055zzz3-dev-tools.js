@@ -149,6 +149,11 @@ const DEV16 = (() => {
     q.legs++; if (q.legs > 64) { stopQueue('too many waits: time is not moving'); return; }
     pass(Math.min(24, left));
   }
+  /* 17 Dec: a dev skip watches a "Time passes…" screen, so it may spend more of each frame on the world than a night's
+     sleep does (7 ms): about 40 ms, the same simulation in bigger bites. On a slow machine two days took most of an hour. */
+  if (typeof sleepFrame65 === 'function') { const old = sleepFrame65; sleepFrame65 = function (dt) { const r = old.apply(this, arguments);
+    try { if (api.queue && running) { const end = performance.now() + 40; let k = 0; while (SLEEP65.phase === 'running' && performance.now() < end && k++ < 10) old.call(this, .05); } } catch (_) {}
+    return r; }; }
   /* A wait breaks when anything asks for him. In a dev skip a plain panel (a notice, a toast with a choice) is written
      into the report and closed, and the world goes on. A story scene, his death or real danger stops the skip, so you see it. */
   { const old = finishSleep65; finishSleep65 = function (reason) { const q = api.queue, what = (() => { try { const h = scr && !scr.classList.contains('hidden') && scr.querySelector('h2,h3'); return h ? h.textContent.trim().slice(0, 80) : ''; } catch (_) { return ''; } })(); const r = old.apply(this, arguments);
