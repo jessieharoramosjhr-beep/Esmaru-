@@ -264,14 +264,16 @@ HH.firstNight=(()=>{
         }]
       ]);
     }
+    let lastOar=0;
     function vigil(post){
       story.post=post;
       scene('The first oar','Lisuna',story.cord==='wrist'?'The fourth knot presses into my palm. I listen for the second knock.':'I picture Mother smoothing the cord across her knee. She’ll know whose knot it is.' ,'grief',[
         ['Listen.',()=>{
-          knock();
+          knock();lastOar=clock+6;
           scene('The first oar','Lisuna','Ne silotha.  I hear it.\n\nWood against wood. I nearly call out. Then the blade of an oar comes out of the water.\n\n“Don Álvaro?”','fear',[
-            ['Stay and watch the landing.',()=>{exit();next(story)}]
+            ['Follow the voice · Mateo',()=>{if(clock>=lastOar){exit();next(story)}}]
           ]);
+          el('nav').hidden=true;el('footer').textContent='';
         }]
       ]);
     }
@@ -283,6 +285,7 @@ HH.firstNight=(()=>{
     function frame(g,buttons,prev){
       if(chase){island.follow(g,buttons);return}
       const now=performance.now(),dt=Math.min(.18,(now-last)/1000);clock+=dt;last=now;
+      if(lastOar&&clock>=lastOar){lastOar=0;el('nav').hidden=false;el('footer').textContent='A / Enter   Continue when ready'}
       if(watch)observe(g,dt);
       if(walk){
         if(walk.crawl){

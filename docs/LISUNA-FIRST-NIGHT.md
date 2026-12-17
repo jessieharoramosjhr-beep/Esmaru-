@@ -65,3 +65,7 @@ The low-run test samples both rigs at 101 points in each combat or carry clip. I
 [S] The author's direction keeps Lisuna playable beyond the first beach. LISUNA.md gives Ralena's work as keeper of names, Asha as a weaver, the lamp kept for people coming home and the restriction on speaking true names. The existing contact18 system places Ivo on the path above the second landing. The crew kill Aulinai out of sight. Her fate can only be discovered on a later visit to the first strand.
 
 [G] Follow the route home with Lisuna, decide whether to keep the guide light, talk to Ralena about who is missing, then carry word to the weaver and reach Ivo before the rowers land. In the last stretch, use the cover of the slope. The two knocks belong to the girls. A reply from a lookout is no proof of Aulinai's fate. The player's choice about the light changes what the household can do for her.
+
+## The first oar
+
+[G] Hold the view at the second landing before offering the change of perspective. The film plays at 0.8 speed with pitch preservation. After the film the first thing Mateo must do is climb back to the watch. Ivo's presence changes the prints. Keeping the cord leaves an ochre thread. Mateo can conceal the tracks or order the men to stay back. Gil's regard, the campaign record and Ralena's response remember his decision. An older save without a completed vigil keeps its old landing.

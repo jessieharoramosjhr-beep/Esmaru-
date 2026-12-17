@@ -41,6 +41,7 @@ HH.islandNight=(()=>{
     const act={camera:null,marker:null,shot:{dur:1,act117:stage}};
     let speech=0,mood='',mode='home',title='',speaker='',time=0,beat=0,progress=0,last=performance.now(),lost=false;
     let gaze=0;
+    const canoe=HH.canoe18.state().boat;
     let seen={...runner},blind=0,control=null,drag=null,look=0,tilt=0,seaTime=0;
     const held=new Set(),crew=CREW112.map(n=>campaignPerson70(n)).filter(Boolean);
     const surf=new Audio('audio/amb/surf-shingle.mp3');
@@ -61,7 +62,17 @@ HH.islandNight=(()=>{
     function stage(){
       for(const e of crew)C117.hid.push(e);
       if(girl)C117.hid.push(girl);
-      if(mode==='halt'){
+      if(mode==='halt'&&title==='The first oar'&&canoe){
+        // Keep the cliff in both shots. Cut from Lisuna to the very same tied canoe Mateo inherits.
+        const q=route[end],x=q.x,z=q.z,y=c117Gy(x,z),a=yaw(q,canoe);
+        const dx=Math.sin(a),dz=Math.cos(a);
+        c117Cast('Lisuna',x,y,z,a,'kneel',{talk:beat<speech,look:.09*Math.sin(beat),tilt:.06});
+        const p=shore.land;
+        c117Cast('player',p.x,p.y,p.z,yaw(p,q),'watch',{hat:true});
+        c117Cast('Gil',p.x+dz*.98,p.y,p.z-dx*.98,c117Yaw(-dz,dx),'watch',{talk:beat>1.2&&beat<2.7});
+        if(beat<3.4)camera(x-dx*1.65+dz*.74,y+1.04,z-dz*1.65-dx*.74,{x,y:y+.83,z});
+        else camera(p.x+dx*2.5+dz*1.45,p.y+1.48,p.z+dz*2.5-dx*1.45,{x:p.x,y:p.y+1.05,z:p.z});
+      }else if(mode==='halt'){
         const q=route[end],x=q.x,z=q.z,y=c117Gy(x,z),a=yaw(P,q);
         const dx=Math.sin(a),dz=Math.cos(a);
         const who=stop==='weaver'?'Asha Wren':stop==='ridge'?'Ivo Reed':null;

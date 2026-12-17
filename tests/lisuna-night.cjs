@@ -31,7 +31,7 @@ const server=http.createServer((req,res)=>{
     const ev=s=>page.evaluate(s=>__fix111.ev(s),s);
     const press=b=>pad.press(page,b,95);
     const shot=async name=>{
-      if(!process.env.SHOTS&&!(process.env.GAIT&&name==='low-run'))return;
+      if(!(process.env.RETURN_SHOTS&&['lamp','lookout','first-oar'].includes(name))&&!process.env.SHOTS&&!(process.env.GAIT&&name==='low-run'))return;
       await page.evaluate(()=>window.__paint=true);
       await page.waitForFunction(()=>!window.__paint,null,{timeout:90000});
       fs.mkdirSync('qa/lisuna',{recursive:true});
@@ -153,7 +153,10 @@ const server=http.createServer((req,res)=>{
     await travel('ridge',true);
     await shot('lookout');await step(/girl pass/);
     if(secret)await press(pad.DOWN);
-    await step(secret?/Ask him/:/Take his/);await step(/Listen/);await step(/Stay and watch/);
+    await step(secret?/Ask him/:/Take his/);await step(/Listen/);
+    assert.ok(await page.locator('#lisunaNight nav').isHidden());
+    await page.waitForSelector('#lisunaNight nav:not([hidden])',{timeout:60000});
+    await shot('first-oar');await step(/Follow the voice/);
 
     await page.waitForFunction(()=>document.querySelector('#secondKnock video')?.src.includes('alvaro'));
     assert.equal(await page.locator('#secondKnock video').evaluate(v=>v.playbackRate),.8);
@@ -166,6 +169,15 @@ const server=http.createServer((req,res)=>{
     const site=await ev('HH.shore18.state().aulinai');
     console.log('First strand',site?.x,site?.z);assert.ok(site&&!site.placed&&!site.found);
     assert.equal(await ev('HH.islandNight.active'),false);
+    assert.equal(await ev('HH.chapter19.stage()'),'lookout');
+    assert.equal(await ev('HH.shore18.unload()'),false);
+    // Position fixture for the second perspective. Use the controller to decide what to tell Gil.
+    await ev('Object.assign(P,HH.shore18.state().watch16,{vx:0,vy:0,vz:0})');
+    await page.waitForSelector('#scene69 [data-choice69=hide]',{timeout:45000});
+    await press(pad.B);assert.ok(await page.isVisible('#scene69'));
+    assert.ok(await pad.choose(page,secret?'Nobody goes':'Brush away','#scene69'));
+    assert.equal(await ev('HH.shore18.state().order16'),secret?'show':'hide');
+    assert.equal(await ev('HH.chapter19.stage()'),'cargo');
     if(lost){
       assert.ok(await ev('HH.shore18.unload()'));
       for(let n=1;n<=3;n++){
