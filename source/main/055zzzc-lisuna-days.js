@@ -77,6 +77,7 @@ HH.lisunaDays=(()=>{
     for(let i=0;i<seen;i++)if(!lawLOS(x,y,z,SEEN[i].x,SEEN[i].y,SEEN[i].z))return false;
     // The stone wall is a drawn mesh, not terrain: a lens near it must look over it (wall top about 0.95 m).
     if(ring&&Math.hypot(x-ring.x,z-ring.z)<4.2&&y<c117Gy(ring.x,ring.z)+1.75)return false;
+    if(typeof lisunaLensInTree==='function'&&lisunaLensInTree(x,y,z))return false;
     for(const tr of treeCanopies){
       if(tr.felled||Math.abs(tr.x-x)>12||Math.abs(tr.z-z)>12)continue;
       for(let u=0;u<=.85;u+=.17){const px=x+(t.x-x)*u,pz=z+(t.z-z)*u;if(Math.abs(tr.x-px)<.9&&Math.abs(tr.z-pz)<.9)return false}
@@ -300,10 +301,16 @@ HH.lisunaDays=(()=>{
     function daraLeg(resume){
       if(!resume)ctx.checkpoint('dara');
       ctx.travel('dara',L.dara,{from:resume?L.gate:null,chapter:'THE SECOND MORNING',goal:'Find Dara at the Potter’s House',hint:'She will be at the door with the ferry knots. She always is, at this hour.',tod:.1,reach:2.4},()=>{
-        // Lisuna stays where she walked up (walkable ground); Dara comes a step out of her doorway toward her. They face
-        // each other; the lens is side-on and must see both.
-        at({x:P.x,y:P.y,z:P.z},L.dara);
-        const k=Math.min(1.1,dist(P,L.dara))/Math.max(.01,dist(P,L.dara));
+        // Dara comes out onto her doorstep and Lisuna stands in front of her, on the line out from the door: round houses
+        // stand close and their berms leave little room beside a door (seed 905357006: a 2.3 m gap), so the side-on lens
+        // needs the yard in front of it. If that ground is not dry and level, Lisuna stays where she walked up and Dara
+        // comes a step toward her. They face each other; the lens is side-on and must see both.
+        let home=null,hd=9;
+        for(const q of houses){const d=Math.hypot(q.x-L.dara.x,q.z-L.dara.z);if(d<hd&&d>1){hd=d;home=q}}
+        let front=home&&dry(L.dara.x+(L.dara.x-home.x)/hd*1.8,L.dara.z+(L.dara.z-home.z)/hd*1.8);
+        if(front&&Math.abs(front.y-L.dara.y)>1.1)front=null;
+        at(front||{x:P.x,y:P.y,z:P.z},L.dara);
+        const k=front?1.3/Math.max(1.3,dist(P,L.dara)):Math.min(1.1,dist(P,L.dara))/Math.max(.01,dist(P,L.dara));
         const dara={x:P.x+(L.dara.x-P.x)*k,z:P.z+(L.dara.z-P.z)*k};
         stage(h=>{
           const d=dara,dy=gy(d),a=yaw(P,d);
@@ -587,5 +594,6 @@ HH.lisunaDays=(()=>{
     return r;
   };
   HH.on('extLoad:after',()=>{cacheDay=-1},{id:'lisuna-days/load',owner:'claudeA',order:180298});
-  return {play,owns:leg=>LEGS.has(leg),lines:LINES};
+  // For tests: the cached scene cameras and the house circles the lens keeps out of.
+  return {play,owns:leg=>LEGS.has(leg),lines:LINES,debug:()=>({views:[...views],houses})};
 })();

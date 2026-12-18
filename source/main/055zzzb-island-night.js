@@ -1,5 +1,17 @@
 // First Light uses the same world, rig, physics, camera, navigation and cinema queue as the canoe landing.
 // The opening poll owns the clock until dawn, so the daytime simulation and its autosave never run as Lisuna.
+// A scene lens must not stand in a tree. Trunks and crowns are drawn meshes (041) over the voxel trunk and leaves, wider
+// than anything the terrain test sees: keep 1.4 m from a trunk, and out of the crown (about 3.5 m round the trunk, from
+// 2 m above its ground, where a drawn crown starts, to a little over the trunk's height). tr.y is the ground block.
+// Used once per shot, never per frame.
+function lisunaLensInTree(x,y,z){
+  for(const tr of treeCanopies){
+    if(tr.felled||Math.abs(tr.x-x)>3.5||Math.abs(tr.z-z)>3.5)continue;
+    const d=Math.hypot(tr.x-x,tr.z-z),top=tr.y+(tr.h||5)+3;
+    if(d<1.4&&y>tr.y-.5&&y<top||d<3.5&&y>tr.y+3&&y<top)return true;
+  }
+  return false;
+}
 HH.islandNight=(()=>{
   let live=null;
   C117_POSE.signal16=(A,D)=>{C117_POSE.sit(A,D);A.ra=1.35;A.rz=.82;A.H1[1]=.54};
@@ -76,8 +88,8 @@ HH.islandNight=(()=>{
       act.camera={x,y,z,yaw:c117Yaw(q.x-x,q.z-z),pitch:Math.atan2(q.y-y,Math.hypot(q.x-x,q.z-z))};
     }
     // The halt two-shot (the lamp, Asha, Ivo at the lookout) stands to one side of the pair. The side is chosen once per
-    // halt, since nobody moves: the lens must be in open air above its own ground, see both of them over the terrain and
-    // not look through a trunk. The old fixed side put it inside rock at the lamp and against a trunk at the lookout.
+    // halt, since nobody moves: the lens must be in open air above its own ground and out of any tree, see both of them
+    // over the terrain and not look through a trunk. The old fixed side put it inside rock at the lamp and against a trunk at the lookout.
     const HALT={x:NaN,z:NaN,px:NaN,pz:NaN,sx:0,sz:0},HALT_TURNS=[0,Math.PI,.45,-.45,Math.PI+.45,Math.PI-.45,.9,-.9,Math.PI+.9,Math.PI-.9];
     function trunkIn(x0,z0,x1,z1){
       for(const tr of treeCanopies){
@@ -91,7 +103,7 @@ HH.islandNight=(()=>{
       HALT.x=x;HALT.z=z;HALT.px=P.x;HALT.pz=P.z;HALT.sx=ux;HALT.sz=uz;
       for(const t of HALT_TURNS){
         const c=Math.cos(t),s=Math.sin(t),sx=ux*c-uz*s,sz=ux*s+uz*c,lx=mx+sx*1.9,lz=mz+sz*1.9;
-        if(cameraBlocked63(lx,ly,lz)||ly-c117Gy(lx,lz)<.5)continue;
+        if(cameraBlocked63(lx,ly,lz)||ly-c117Gy(lx,lz)<.5||lisunaLensInTree(lx,ly,lz))continue;
         if(!lawLOS(lx,ly,lz,x,y+1.1,z)||!lawLOS(lx,ly,lz,P.x,P.y+1.1,P.z))continue;
         if(trunkIn(lx,lz,x,z)||trunkIn(lx,lz,P.x,P.z))continue;
         HALT.sx=sx;HALT.sz=sz;return;

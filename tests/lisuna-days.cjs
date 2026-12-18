@@ -15,7 +15,8 @@ function world(){
     ents:[{v:{name:'Ivo'},x:101,z:101},{v:{name:'Far'},x:160,z:160}],C117_POSE:{kneel(){},sit(){}},C117_BUILD:{},K117:{glass:[1,1,1]},
     treeCanopies:Array.from({length:40},(_,i)=>({x:60+i*3,z:150,felled:false})),
     // Asha's round house: its berm reaches 5.35 m from the centre (rebuildHouse81), and no scene camera may stand in it.
-    VALE63:{structures:[{x:75,z:86,W:9,D:9,style81:'isl',removed:false}]},BERMR81:5.35,
+    // Dara's house is the same, its door to the north: she comes out onto the doorstep and Lisuna stands in front.
+    VALE63:{structures:[{x:75,z:86,W:9,D:9,style81:'isl',removed:false},{x:116,z:86,W:9,D:9,style81:'isl',removed:false}]},BERMR81:5.35,
     CAMP70:{homes:[{door:{x:100,z:96},residents:[1]},{door:{x:120,z:96},residents:[2]},{door:{x:80,z:96},residents:[3]}]},
     groundY:(x,z)=>19+Math.max(0,(150-z))*0+Math.floor(Math.max(0,z-100)/10),standOK:()=>true,waterAt:()=>false,
     findPath:()=>[1,2,3],nearGoal:()=>()=>true,lawLOS:()=>true,cameraBlocked63:()=>false,mbEll(){},floraPlan90:()=>[],
@@ -74,6 +75,11 @@ function playthrough(picks,legs={},resume){
   }
   return {w,story,log,cps,finished,cams};
 }
+// Every scene camera stands outside both round houses' berms.
+function assertOutside(cams){
+  let near=1e9;for(let i=0;i<cams.length;i+=2)for(const [x,z] of [[79.5,90.5],[120.5,90.5]])near=Math.min(near,Math.hypot(cams[i]-x,cams[i+1]-z));
+  assert.ok(cams.length&&near>=6.35-1e-9,'every scene camera stays outside the round house berms ('+near.toFixed(2)+' m)');
+}
 // Day two kept, the long way walked with Asha the whole way.
 {
   const r=playthrough([/prints/,/over the wall/,/How long/,/cliff path/,/Keep his secret/,/Promise/,/long way/,/Mother/,/first landing/]);
@@ -84,8 +90,7 @@ function playthrough(picks,legs={},resume){
   assert.equal(r.w.events.at(-1)[0],'lisunaDays');
   assert.ok(r.w.C117.hid.some(e=>e.v.name==='Ivo'),'a bystander in a scene is hidden');
   assert.ok(!r.w.C117.hid.some(e=>e.v.name==='Far'),'villagers away from the scene stay');
-  let near=1e9;for(let i=0;i<r.cams.length;i+=2)near=Math.min(near,Math.hypot(r.cams[i]-79.5,r.cams[i+1]-90.5));
-  assert.ok(r.cams.length&&near>=6.35-1e-9,'every scene camera stays outside the round house berm ('+near.toFixed(2)+' m)');
+  assertOutside(r.cams);
 }
 // Kept, Asha left behind on the long way: she takes the short way. Both outcomes of the bite.
 for(const who of ['asha','lisuna']){
@@ -102,6 +107,7 @@ for(const who of ['asha','lisuna']){
   assert.ok(w0.finished);assert.equal(w0.story.fold,'told');assert.equal(w0.story.account,'seen');
   assert.equal(w0.story.treeline,'bowl');assert.equal(w0.story.pace,'oren');
   assert.equal(w0.log.filter(t=>t==='Mission failed').length,3);
+  assertOutside(w0.cams);
   assert.deepEqual(w0.cps,['search','dara','dusk','treeline','treeline','treeline']);
 }
 // Told kindly; walked at Oren's pace without a balk; Oren taken home; the strand found on the free day.

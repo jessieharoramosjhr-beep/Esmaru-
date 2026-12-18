@@ -205,7 +205,10 @@ const server=http.createServer((req,res)=>{
     await step(secret?/Knock/:/over the wall/);await step(/How long/);await step(/cliff path/);
     if(!secret){
       await press(pad.DOWN);await step(/Dara has to know/);await step(/Potter/);
-      await travel('dara');await shot('days-dara');await step(/-tha/);await step(/Leave her/);
+      await travel('dara');await shot('days-dara');
+      console.log('dara staging',await ev(`JSON.stringify((()=>{const d=HH.lisunaDays.debug(),r=v=>+v.toFixed(1),dara=C117.cast.find(c=>c.who==='Dara Wren');
+        return {P:[r(P.x),r(P.z)],dara:dara&&[r(dara.x),r(dara.z)],view:(d.views.find(v=>v[0]==='dara')||[])[1],
+          houses:d.houses.filter(h=>Math.hypot(h.x-P.x,h.z-P.z)<16).map(h=>[r(h.x),r(h.z),h.r])}})())`));await step(/-tha/);await step(/Leave her/);
       await travel('dusk',false,{steer:true});await shot('days-dawn');await step(/lamp/);
       await travel('treeline',false,{slow:true,steer:true});await shot('days-treeline');await step(/bowl/);await step(/Mother/);
     }else{
