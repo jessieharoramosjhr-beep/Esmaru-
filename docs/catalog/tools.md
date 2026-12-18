@@ -11,6 +11,7 @@ Maintenance: every tracked path in this group is listed with a role and action. 
 | [tools/astc/build_astc.py](../../tools/astc/build_astc.py) | Tool or generator input | Document original inputs, output, reproducible command, provenance and tests. |
 | [tools/audio-sources.json](../../tools/audio-sources.json) | Tool or generator input | Document original inputs, output, reproducible command, provenance and tests. |
 | [tools/build-sfx.py](../../tools/build-sfx.py) | Tool or generator input | Document original inputs, output, reproducible command, provenance and tests. |
+| [tools/check-docs.py](../../tools/check-docs.py) | Read-only documentation integrity checker | Run after staging new paths; check catalog coverage, duplicate entries and local navigation links. |
 | [tools/cheto/export_model.py](../../tools/cheto/export_model.py) | Tool or generator input | Document original inputs, output, reproducible command, provenance and tests. |
 | [tools/dragon-tree/export_tree.mjs](../../tools/dragon-tree/export_tree.mjs) | Tool or generator input | Document original inputs, output, reproducible command, provenance and tests. |
 | [tools/keilan/AGENTS.md](../../tools/keilan/AGENTS.md) | Instruction or index | Update when paths, process or linked sources change. |

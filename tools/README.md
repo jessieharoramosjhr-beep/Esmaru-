@@ -22,3 +22,5 @@ For an installed PWA release, run `build.py --release VERSION` and keep the expl
 ## Other tooling and maintenance
 
 This older audio-focused README remains the source for audio rebuild instructions. For other generators, see [tool catalog](../docs/catalog/tools.md) and the [language tools](keilan/README.md). Keep input/output paths and provenance, command, parameters and tests documented; generated outputs must be regenerated rather than edited by hand.
+
+Run `python3 tools/check-docs.py` after staging changes to documentation or tracked paths. This read-only checker verifies catalog coverage, counts, maintenance notes and the current navigation links.

@@ -32,3 +32,5 @@ In short:
 ## Required creative-documentation workflow
 
 Before changing any creative or gameplay information, read [docs/INDEX.md](docs/INDEX.md), the relevant [living brief](docs/briefs/current/README.md), [Decisions](docs/briefs/current/DECISIONS.md), and the linked primary files. Do not rely on a single search hit or old release note. Preserve source and runtime paths. Update the appropriate brief, detailed source, dated decision and active handoff together. Use [docs/AGENTS.md](docs/AGENTS.md) for maintenance rules and [file catalog](docs/catalog/README.md) for paths. New docs must have their own purpose/status/source/update instruction and be indexed; keep generated or binary files intact, with adjacent guidance. Follow the existing checkpoint/push rule.
+
+After staging file or navigation changes, run `python3 tools/check-docs.py` and correct any catalog or link failures before committing.

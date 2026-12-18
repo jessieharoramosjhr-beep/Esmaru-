@@ -6,11 +6,13 @@ Every tracked file is indexed by domain with a role and maintenance instruction.
 - [Docs](docs.md): 132 files
 - [Game](game.md): 424 files
 - [Source](source.md): 235 files
-- [Tools](tools.md): 39 files
+- [Tools](tools.md): 40 files
 - [Tests](tests.md): 98 files
 - [Qa](qa.md): 175 files
 - [Validation](validation.md): 31 files
 
-Total cataloged paths: 1148.
+Total cataloged paths: 1149.
 
 Maintenance: for additions, moves and deletions, update the respective group and relevant README/brief in the same commit. For binary, generated, vendored, licensed or structured data do not insert stray instructions into the file: maintain neighboring scoped directions and this per-file entry. For hand-written creative documentation retain the inline update note. Do not edit evidence to imply different outcomes.
+
+Run `python3 tools/check-docs.py` after staging any path or navigation change. It must pass before committing; fix missing/stale catalog rows, duplicate records and broken local links.

@@ -9,3 +9,9 @@ Next: verify original brief bytes, source modules and runtime assets are unchang
 ## First checkpoint — living briefs and full library
 
 Created a root README and creative index; ten living briefs (including decisions); seven searchable archival source companions; scoped instructions for major folders; per-document maintenance notes and complete role/action catalog covering 1,148 tracked paths including new documents. The original PDF/DOCX files and all code, runtime paths, binaries and generated data are untouched. A static check of the staged tree found zero missing local link targets and exact catalog/path equality; git diff --cached --check passed. The staged changes are exclusively Markdown/text, no removed or renamed original paths. No game regression was run because the work does not change game assets or code. The original supplied briefs were opened and inspected before writing the current versions.
+
+## Follow-up — keep future indexes accurate
+
+The first checkpoint is pushed as 351fd55 on docs/repository-organization. Added a read-only documentation integrity checker (tools/check-docs.py), and made it part of the root documentation workflow. New catalog total: 1,149 files.
+
+Verification: checker passes on 1,149 staged paths. A temporarily staged uncataloged file was correctly rejected (exit 1), then removed; the clean check passed again. No runtime/gameplay files changed.

@@ -10,3 +10,5 @@ Follow root AGENTS.md and CLAUDE.md. For every creative and gameplay task, first
 6. For any subject change, update the applicable current brief and detailed source in the same commit, and Decisions for author-approved changes. If a file name changes, refresh docs/catalog and all inbound links. Keep the handoff current; push completed pieces on the current branch and verify. Never fast-forward main without Jessie explicitly asking.
 
 Suggested new file header: **Topic / purpose • status • primary sources • affected briefs • maintenance instructions**. For binary files and syntax-sensitive/generated files, use a neighboring README and catalog entry rather than adding text that would corrupt the format.
+
+After staging documentation or file-path changes, run `python3 tools/check-docs.py` from repo root. Fix every catalog and local navigation failure.
