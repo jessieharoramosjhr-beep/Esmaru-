@@ -626,13 +626,13 @@ HH.firstEncounter=(()=>{
       const putDown={x:refuge.x-.4*cos(a),y:0,z:refuge.z+.4*sin(a)};
       putDown.y=c117Gy(putDown.x,putDown.z);
       const stone={x:refuge.x+.4*cos(a),y:refuge.y+.13,z:refuge.z-.4*sin(a)};
-      reel('refuge',[['sit',1.48],69,['lay',1.16],['look',2.3],
+      reel('refuge',[['sit',1.48],69,['lay',1.16],['look',2.3,()=>{state.knife='beside'}],
         ['tap',.36,()=>{island.mix.hit(stone);state.signal=1}],['listen',3.6],70,['rest',5.3]],h=>{
         const inHand=index==='sit'||index===69||index==='lay'&&elapsed<.78;
         const look=index==='look'?smooth(elapsed/duration):inHand?0:1;
         const girl=actor('Lisuna',refuge,a,'quiet16',index==='tap'?1:index==='lay'?-smooth(elapsed/duration):0,inHand?knife:null);
         girl.look=look*.84;girl.tilt=.06;
-        if(!inHand){ground(knife,putDown);state.knife='beside'}
+        if(!inHand)ground(knife,putDown);
         c117Put('bowl16',c117TRS(stone.x,stone.y-.13,stone.z,0,0,0,1));
         // Hold the empty half of the frame through the missing second tap.
         spot.x=refuge.x+.46*cos(a);spot.y=refuge.y;spot.z=refuge.z-.46*sin(a);

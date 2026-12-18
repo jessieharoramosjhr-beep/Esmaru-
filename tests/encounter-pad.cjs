@@ -34,7 +34,7 @@ module.exports=async function encounter(page,ev,press,shot){
       for(let i=0;i<300;i++){const s=await trace();if(!s||s.phase!==id)return;
         if(!seen.has(s.index)){
           seen.add(s.index);
-          if(s.index===7)await shot('encounter-watch');
+          if(s.index===7){await shot('encounter-watch');if(process.env.SHOTS==='1')assert.ok(await ev('PALE_CAPTURE.applied>0&&!PALE_CAPTURE.err'),'captured watch');}
           if(s.index==='still')await shot('encounter-ralena');
           if(s.index===19)await shot('encounter-night');
           if(s.index===70){
@@ -61,6 +61,7 @@ module.exports=async function encounter(page,ev,press,shot){
     await press(pad.LB);await until(s=>s.opening>0,'step failed');
     await press(7);await until(s=>s.counters===1,'manual RT counter failed');
     assert.equal((await trace()).foe,4);
+    assert.ok(await page.evaluate(()=>!window.__pulses||__pulses.some(p=>p.duration===82&&p.weakMagnitude>.7)),'counter pulse');
     await until(s=>!s.recovery,'step recovery');await press(pad.RB);
     assert.equal((await trace()).dodges,3);
     await until(s=>!s.recovery,'step recovery');
@@ -78,7 +79,7 @@ module.exports=async function encounter(page,ev,press,shot){
     const walk=async(id,goal)=>{
       await phase(id);
       if(id==='escape'){
-        await forward(1);await phase('retry');await forward(0);await press(pad.A);await phase(id);await press(pad.B);
+        await phase('retry');await press(pad.A);await phase(id);await press(pad.B);
       }
       await forward(id==='escape'?.68:1);
       for(let i=0;i<380;i++){

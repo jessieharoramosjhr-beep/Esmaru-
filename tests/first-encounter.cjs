@@ -27,6 +27,7 @@ const server=http.createServer((req,res)=>{
     }
     await ctx.addInitScript(()=>{
       window.__HH_TEST=1;
+      window.__pulses=[];window.__pad.vibrationActuator={playEffect:(type,opts)=>{__pulses.push(opts);return Promise.resolve()}};
       localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,dist:0,quality:1,reduce:true}));
       // Avoid rendering the unrelated title background in software. Keep portrait rendering on.
       const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;render=function(){if(window.__paint){window.__paint=false;originalRender()}}')}},10);

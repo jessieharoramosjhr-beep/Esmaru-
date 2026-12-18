@@ -5,7 +5,7 @@
 HH.closeCombat=(()=>{
   const windowSec=.72,late=.19,escapeCost=26;
   function pulse(low,high,ms){
-    if(S.haptics!==false&&PAD.on)rumble(low,high,ms);
+    if(S.haptics!==false&&(PAD.on||typeof padGet==="function"&&padGet()))rumble(low,high,ms);
   }
   function timing(t,lateral,front,clear){
     return lateral&&front&&clear&&t>=0&&t<=late;
