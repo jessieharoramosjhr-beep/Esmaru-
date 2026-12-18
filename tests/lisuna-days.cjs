@@ -188,3 +188,27 @@ for(const speed of [1.4,4]){
   assert.equal(w.KEILAN72.phrases.length,5);
 }
 console.log('PASS kept, left behind (both bites), told with balks and skip, strand, resume and later memory');
+
+// Asha must take the corner, even when Lisuna is already around it.
+{
+  const a=code.indexOf('  function walker()'),b=code.indexOf('  function play(ctx',a);
+  const ctx={c117Yaw:(x,z)=>Math.atan2(-x,-z),c117Gy:()=>0};
+  vm.runInNewContext(code.slice(a,b),ctx);
+  const t=ctx.walker(),c={x:0,z:0,yaw:0,anim:0,mvf:0},P={x:0,z:0};
+  t.reset(P);
+  for(let i=0;i<12;i++){P.x+=.5;t.push(P)}
+  for(let i=0;i<12;i++){P.z+=.5;t.push(P)}
+  for(let i=0;i<120;i++){
+    const oldX=c.x,oldZ=c.z;
+    t.step(c,P,1.4,1.5,.1);
+    assert.ok(c.z<.01||c.x>=5.99,'cutting the corner');
+    assert.ok(Math.hypot(c.x-oldX,c.z-oldZ)<.151);
+  }
+  assert.ok(Math.abs(c.z-4.6)<.01);
+  P.z+=4;t.push(P);
+  for(let i=0;i<40;i++)t.step(c,P,1.4,1.5,.1);
+  assert.ok(Math.abs(c.z-8.6)<.01,'recovery can never strand the companion beyond reach');
+  for(let i=0;i<175;i++){P.z+=.5;t.push(P);t.step(c,P,1.4,1.5,.35)}
+  assert.ok(Math.abs(c.z-(P.z-1.4))<.01,'trail ring wraps');
+  console.log('PASS Asha follows corners, closing speed, recovery and wraparound');
+}

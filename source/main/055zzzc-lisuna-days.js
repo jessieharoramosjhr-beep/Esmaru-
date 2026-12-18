@@ -70,6 +70,10 @@ HH.lisunaDays=(()=>{
     A.ra+=.42*k;A.rf-=.31*k;A.rz=.1;
     A.T1[0]=-.12*k;A.H1[0]=-.21+.19*k;
   };
+  C117_POSE.rope16=(A,D,k,t)=>{
+    A.T1[0]+=.21*k;A.ra=.63+.27*k;A.rf=1.02-.72*k;A.rz=.13;
+    A.H1[0]=-.12-.15*k;A.la=.24-.21*k;A.lf=.68;
+  };
   C117_POSE.lamp16=(A,D)=>{A.ra=.55;A.rf=1.05;A.rz=.18};
   // Reading the ash. The reach settles, then she hears the answer uphill.
   C117_POSE.trace16=(A,D,k,t)=>{
@@ -237,25 +241,45 @@ HH.lisunaDays=(()=>{
   }
   // A companion walks Lisuna's own footsteps: a fixed ring of 96 points, written only when she has moved 40 cm.
   function walker(){
-    const ring=new Float32Array(96*3);let head=0,count=0;
+    // Store the cumulative distance with each mark. Each walker has a
+    // cursor. A slow companion follows corners instead of aiming through a
+    // hut at the newest point behind Lisuna. No point objects in the tick.
+    const ring=new Float64Array(96*3);let head=0,length=0;
     return {
-      reset(q){head=0;count=0;this.push(q,true)},
-      push(q,force){
+      reset(q){head=0;length=0;this.push(q)},
+      push(q){
         const j=((head+95)%96)*3;
-        if(!force&&count&&Math.hypot(q.x-ring[j],q.z-ring[j+2])<.4)return;
-        ring[head*3]=q.x;ring[head*3+1]=q.y;ring[head*3+2]=q.z;head=(head+1)%96;count=Math.min(96,count+1);
-      },
-      // Move c along the trail towards the newest point at least gap metres behind Lisuna.
-      step(c,P,gap,speed,dt){
-        let tx=ring[((head+95)%96)*3],tz=ring[((head+95)%96)*3+2];
-        for(let n=1;n<=count;n++){
-          const j=((head-n+96)%96)*3;tx=ring[j];tz=ring[j+2];
-          if(Math.hypot(tx-P.x,tz-P.z)>=gap)break;
+        if(head){
+          const advance=Math.hypot(q.x-ring[j],q.z-ring[j+1]);
+          if(advance<.4)return;
+          length+=advance;
         }
-        const dx=tx-c.x,dz=tz-c.z,d=Math.hypot(dx,dz);
-        if(Math.hypot(P.x-c.x,P.z-c.z)<gap||d<.05){c.mvf=Math.max(0,c.mvf-dt*3);return}
-        const k=Math.min(d,speed*dt)/d;c.x+=dx*k;c.z+=dz*k;c.y=c117Gy(c.x,c.z);
-        c.yaw=c117Yaw(dx,dz);c.anim+=dt*speed*5.2;c.mvf=Math.min(1,c.mvf+dt*3);
+        const k=(head++%96)*3;
+        ring[k]=q.x;ring[k+1]=q.z;ring[k+2]=length;
+      },
+      step(c,P,gap,speed,dt){
+        const limit=length-gap;
+        let i=Math.max(head-96,c.cursor||0),left=speed*dt;
+        const before=left;
+        while(i<head&&left>0){
+          const j=(i%96)*3;
+          const dx=ring[j]-c.x,dz=ring[j+1]-c.z,d=Math.hypot(dx,dz);
+          if(d<.01){i++;continue}
+          // Interpolate the final gap even after a long recovery step. If
+          // the player stops there, Asha still has to reach the arrival radius.
+          const used=Math.min(d,left,d+limit-ring[j+2]);
+          if(used<.0001)break;
+          c.x+=dx*used/d;c.z+=dz*used/d;left-=used;
+          const turn=c117Yaw(dx,dz)-c.yaw;
+          c.yaw+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*9);
+          if(used>=d)i++;
+        }
+        c.cursor=i;
+        const moved=before-left;
+        if(moved>0){
+          c.y=c117Gy(c.x,c.z);
+          c.anim+=moved*5.2;c.mvf=Math.min(1,c.mvf+dt*3);
+        }else c.mvf=Math.max(0,c.mvf-dt*3);
       }
     };
   }
@@ -589,7 +613,7 @@ HH.lisunaDays=(()=>{
     function escort(id,resume){
       if(!resume)ctx.checkpoint(id);
       const first=id==='escort',dest=first?L.wide:L.asha,start=resume?(first?L.spring:L.wide):null;
-      if(first||resume){const a=start||L.spring;Object.assign(pal,{x:a.x+.8,y:gy(a),z:a.z,yaw:0,anim:0,mvf:0});trail.reset(start||P);}
+      if(first||resume){const a=start||L.spring;Object.assign(pal,{x:a.x+.8,y:gy(a),z:a.z,yaw:0,anim:0,mvf:0,cursor:0});trail.reset(start||P);}
       const carrying=story.waterLeft!=null;
       let away=0,said=0,warning=false;
       const lines=carrying?
@@ -722,15 +746,35 @@ HH.lisunaDays=(()=>{
         ['Take the lamp. Lead them to the trees.',()=>treeline(false)]
       ]);
     }
+    // A hand and a belt, joined by two lengths of the existing canoe cord.
+    // Raise the middle as Oswin falls behind. No simulated chain.
+    function span(x,y,z,a,b,c){
+      const dx=a-x,dy=b-y,dz=c-z,len=Math.hypot(dx,dy,dz);
+      if(len>.01)c117Put('canoeLine18',c117TRS(x,y,z,Math.atan2(dx,dz),Math.acos(clamp(dy/len,-1,1)),0,[1.8,len,1.8]));
+    }
+    function tether(k){
+      const a=pal2.yaw,s=Math.sin(a),c=Math.cos(a);
+      const x=pal2.x+.21*c-.41*s,z=pal2.z-.21*s-.41*c,y=pal2.y+1.12-.1*k;
+      const ox=pal.x+.14*Math.sin(pal.yaw),oz=pal.z+.14*Math.cos(pal.yaw),oy=pal.y+.93;
+      const mx=(x+ox)*.5,mz=(z+oz)*.5,my=(y+oy)*.5-.19*(1-k);
+      span(x,y,z,mx,my,mz);span(mx,my,mz,ox,oy,oz);
+    }
     function treeline(resume){
       if(!resume)ctx.checkpoint('treeline');
       let tension=0;
-      const from=L.gate;Object.assign(pal,{x:from.x,y:gy(from),z:from.z,anim:0,mvf:0});Object.assign(pal2,pal);Object.assign(pal3,pal);trail.reset(from);
+      const from=L.gate,u=Math.sin(L.face),v=Math.cos(L.face);
+      const lineUp=(person,back,side)=>{
+        const x=from.x-u*back+v*side,z=from.z-v*back-u*side;
+        Object.assign(person,{x,y:c117Gy(x,z),z,yaw:L.face+Math.PI,anim:0,mvf:0,cursor:0});
+      };
+      lineUp(pal,.8,0);lineUp(pal2,1.76,.2);lineUp(pal3,1.92,-.72);trail.reset(from);
       ctx.travel('treeline',L.edge,{from,chapter:'THE THIRD MORNING',goal:'Lead Oswin to the treeline',hint:'Walk. He pulls when you hurry.',tod:.99,reach:2.4,
         cast(h){
           walls();
           pale(pal.x,pal.y,pal.z,pal.yaw,null,{anim:pal.anim,mvf:pal.mvf,spd:pal.mvf});
-          c117Cast('Oren Clay',pal2.x,pal2.y,pal2.z,pal2.yaw,null,{anim:pal2.anim,mvf:pal2.mvf,spd:pal2.mvf,held:{hand:'l',m:'band16'}});
+          const strain=Math.min(1,tension/1.15);
+          c117Cast('Oren Clay',pal2.x,pal2.y,pal2.z,pal2.yaw,'rope16',{k:strain,anim:pal2.anim,mvf:pal2.mvf,spd:pal2.mvf,held:BAND_HELD});
+          tether(strain);
           c117Cast('Dara Wren',pal3.x,pal3.y,pal3.z,pal3.yaw,null,{anim:pal3.anim,mvf:pal3.mvf,spd:pal3.mvf});
           // The lamp she carries: a small kept light at her hand, cheap (one glow, one light).
           const lx=P.x+Math.sin(P.yaw+.5)*.32,lz=P.z+Math.cos(P.yaw+.5)*.32;

@@ -61,3 +61,7 @@ Before pushing, stage the relevant code, tests, generated bundle, inspected capt
 ### Resumed lookout
 
 The real reload run in track9 took control as orig.lisuna at the chosen lookout (103.5, 239.5) and reached Oren and Asha. A fresh fixture on the same seed had chosen a different dry cell. New openings persist shore18.lookout16 at the first save. Both perspectives reuse it unless submerged. Unit tests passed for reuse and submersion. The next DAYS_FROM=search run also compares the patch before and after reload. The last reloaded shot had vegetation over the heel despite Lisuna being visible. Keep the clear original inspection capture as the comparison.
+
+### Following the bend
+
+The restored search reached the fold and the jar but the abandonment test took the safe route on a bend. The 055zzzc walker was cutting through corners to catch Lisuna. Each companion now walks the recorded turns at their own speed, with a fixed 96-point buffer. Spacing also closes properly after a four-metre recovery step. The treeline group starts at separate marks, with a visible cord between Oren and Oswin and an arm brace as the line pulls taut. Node cases for bends, speed, ring wraparound, recovery, injury, retry and skip passed. Inspect the rope in motion and redo the abandonment and disclosure controller routes. An ordinary full-stick run may still let Asha catch up. The long-way turn requires her to be within 3.2 m before progress.
