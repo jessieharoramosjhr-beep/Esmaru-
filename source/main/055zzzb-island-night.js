@@ -47,6 +47,7 @@ HH.islandNight=(()=>{
     const lookout=HH.shore18.lookoutIndex();
     const ridge=shore.route.slice(Math.max(0,lookout)).reverse();
     let stuck=0,furthest=0,recoveryHeld=false,trail=null,stop='',chapter='',lamp=true;
+    const STEP_TURNS=[0,.75,-.75,1.57,-1.57],STEP={x:0,y:0,z:0};
     const save={crouch:CB.crouch,player:{...P},dna:FAM.dna,age:FAM.age,camera:S.camera63,nav:NAV69.target,cinema:S.cinema117};
     const dna=site.dna||randomDNA('f',{skin:.12});
     Object.assign(dna,{fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
@@ -54,7 +55,7 @@ HH.islandNight=(()=>{
     const marker={title:'Follow Aulinai',person:0,auto837:true};
     const act={camera:null,marker:null,shot:{dur:1,act117:stage}};
     let speech=0,mood='',mode='home',title='',speaker='',time=0,beat=0,progress=0,last=performance.now(),lost=false;
-    let gaze=0,custom=null,todFix=null;
+    let gaze=0,custom=null,todFix=null,predawn=false;
     const canoe=HH.canoe18.state().boat;
     let seen={...runner},blind=0,control=null,drag=null,look=0,tilt=0,seaTime=0;
     const held=new Set(),crew=CREW112.map(n=>campaignPerson70(n)).filter(Boolean);
@@ -151,7 +152,9 @@ HH.islandNight=(()=>{
         const offset=lawLOS(x,y+1.35,z,x-dx*1.5-dz*.65,y+1.7,z-dz*1.5+dx*.65)?1.5:.3;
         act.camera={x:x-dx*offset-dz*.65,y:y+(CB.crouch?1.55:1.95),z:z-dz*offset+dx*.65,yaw:angle+look,pitch:-.12+tilt};
       }
-      return {tod:trail?.tod??(chapter?(stop==='ridge'?.242:stop==='weaver'?.21:.68):mode==='home'?.57:.545),grade:'none'};
+      // The game clock is hour = phaseOf(tod)*24+6 (001): 0 is 06:00, 0.6 is 18:00, night runs 0.6 to 1. Supper 17:24, the
+      // coast 16:54, the lamp walks 20:24; from "Before dawn" home 04:45, Asha 05:05, Ivo, the lookout and the first oar 05:30.
+      return {tod:trail?.tod??(chapter?(stop==='ridge'?.983:stop==='weaver'?.969:.68):mode==='home'?(predawn?.958:.57):.545),grade:'none'};
     }
     function light(q){
       const floor=c117Gy(q.x,q.z),h=floor+.61;
@@ -167,7 +170,7 @@ HH.islandNight=(()=>{
     function scene(name,voice,duration,expression){
       speech=duration;mood=expression;
       title=name;speaker=voice;beat=0;
-      if(name==='Before dawn')mode='home';
+      if(name==='Before dawn'){mode='home';predawn=true}
       if(['The gully','Loose stones','The last tree','A stone rolls','The ship','The way home'].includes(name))mode='coast';
       if(mode==='home')place(start);
       if(mode==='coast')place(beach);
@@ -274,7 +277,9 @@ HH.islandNight=(()=>{
         if(d<best){best=d;cell=i}
       }
       progress=cell;
-      if(!guided||progress>furthest){furthest=progress;stuck=0}
+      // The free interval follows no route: she is blocked when the stick pushes forward and she does not move.
+      if(trail?.free){furthest=Math.max(furthest,progress);stuck=inp.mz>.3&&Math.hypot(P.vx,P.vz)<.25?stuck+dt:0}
+      else if(!guided||progress>furthest){furthest=progress;stuck=0}
       else stuck+=dt;
       // Aim at the near cell on bends so the assist cannot cut across a trunk.
       const near=route[Math.min(end,progress+1)],far=route[Math.min(end,progress+2)];
@@ -282,13 +287,23 @@ HH.islandNight=(()=>{
       if(guided){
         const turn=yaw(P,next)-P.yaw;P.yaw+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*10);
       }
-      if(stuck>.45)inp.mx=Math.sin((stuck-.45)*5)*.8;
-      inp.jump=!!b[0]||(stuck>.65&&P.onGround)||held.has('Space')||(inp.mz>.3&&P.onGround&&next.y>P.y+.55&&next.y<P.y+1.6);
+      const assist=!trail?.free;
+      if(assist&&stuck>.45)inp.mx=Math.sin((stuck-.45)*5)*.8;
+      inp.jump=!!b[0]||(assist&&stuck>.65&&P.onGround)||held.has('Space')||(assist&&inp.mz>.3&&P.onGround&&next.y>P.y+.55&&next.y<P.y+1.6);
       for(let left=dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
       // If forward movement cannot clear a procedural obstruction, offer a local step
       // past it. Never advance the objective, skip a cutscene, or snap the player unasked.
       const recover=b[3]||held.has('KeyE');
-      if(stuck>2.5&&recover&&!recoveryHeld){
+      if(stuck>2.5&&recover&&!recoveryHeld&&trail?.free){
+        // Off the route, one short step where she faces: ahead, the diagonals, then the sides. Never over water or a drop.
+        for(const turn of STEP_TURNS){
+          const a=P.yaw+turn,r=Math.abs(turn)>1?1.2:1.6,x=Math.floor(P.x-Math.sin(a)*r),z=Math.floor(P.z-Math.cos(a)*r);
+          const y=groundY(x,z)+1;
+          if(Math.abs(y-P.y)<=1.05&&standOK(x,y,z)&&!waterAt(x+.5,y,z+.5)&&!coll(x+.5,y+.05,z+.5,P.hw,P.h)){
+            STEP.x=x+.5;STEP.y=y+.02;STEP.z=z+.5;place(STEP);stuck=0;break;
+          }
+        }
+      }else if(stuck>2.5&&recover&&!recoveryHeld){
         for(let j=Math.min(furthest+4,end);j>progress;j--){
           const q=route[j];
           if(dist(P,q)<5&&!coll(q.x,q.y+.05,q.z,P.hw,P.h)){

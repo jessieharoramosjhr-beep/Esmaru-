@@ -10,7 +10,9 @@ function world(){
   const ctx={
     SX:256,SZ:256,SEA:17,dayCount:1,running:true,inMenu:false,paused:false,
     P:{x:100,y:20,z:100,vx:0,vz:0,yaw:0},
-    C117:{cast:[]},C117_POSE:{kneel(){},sit(){}},C117_BUILD:{},K117:{glass:[1,1,1]},
+    C117:{cast:[],hid:[]},
+    // A villager standing where Lisuna wakes: frozen by the paused day, she must not stand in the scene.
+    ents:[{v:{name:'Ivo'},x:101,z:101},{v:{name:'Far'},x:160,z:160}],C117_POSE:{kneel(){},sit(){}},C117_BUILD:{},K117:{glass:[1,1,1]},
     treeCanopies:Array.from({length:40},(_,i)=>({x:60+i*3,z:150,felled:false})),
     CAMP70:{homes:[{door:{x:100,z:96},residents:[1]},{door:{x:120,z:96},residents:[2]},{door:{x:80,z:96},residents:[3]}]},
     groundY:(x,z)=>19+Math.max(0,(150-z))*0+Math.floor(Math.max(0,z-100)/10),standOK:()=>true,waterAt:()=>false,
@@ -78,6 +80,8 @@ function playthrough(picks,legs={},resume){
   assert.ok(r.log.includes('Where the goats sleep')&&r.log.includes('Three nights'));
   assert.ok(r.w.memories.some(m=>/round the goat fold/.test(m)));
   assert.equal(r.w.events.at(-1)[0],'lisunaDays');
+  assert.ok(r.w.C117.hid.some(e=>e.v.name==='Ivo'),'a bystander in a scene is hidden');
+  assert.ok(!r.w.C117.hid.some(e=>e.v.name==='Far'),'villagers away from the scene stay');
 }
 // Kept, Asha left behind on the long way: she takes the short way. Both outcomes of the bite.
 for(const who of ['asha','lisuna']){

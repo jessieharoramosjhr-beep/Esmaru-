@@ -31,7 +31,7 @@ The checkpoint rule landed in `eb665b0` in both root instruction files. Every ag
 
 ## Suggested next checkpoints [G]
 
-Items 2, 3 and 5 below are largely done by 055zzzc (see "Lisuna's days" above and docs/LISUNA-DAYS.md). What remains of them: the free interval still runs with the day simulation paused (villagers stand still); a Pale bite feeds no sickness yet; Oswin's door voice is not quieted after the treeline; and item 4 (Mateo's film cut into fragments) is untouched.
+Items 2, 3 and 5 below are largely done by 055zzzc (see "Lisuna's days" above and docs/LISUNA-DAYS.md). What remains of them: the free interval still runs with the day simulation paused (villagers stand still); a Pale bite feeds no sickness yet; Oswin's door voice is not quieted after the treeline; and item 4 (Mateo's film cut into fragments) is untouched. Item 1's real reload is now covered for the first days leg (`DAYS_FROM=search`, below).
 
 1. Verify the alternate path, then test a real browser reload mid-leg. For path stalls log the seed, P, route progress and marker. Inspect the lamp and cliff framing. Check the crouch exposure threshold and skip after three failures.
 2. Extend depart and island.travel with a free interval after the vigil. Disable steering in free movement. Let the player manually start the next objective and pathfind from their current location. Handle gamepad, keyboard and touch. Preserve pending state on reload. Resolve the optional strand encounter while daytime simulation is suspended.
@@ -40,6 +40,23 @@ Items 2, 3 and 5 below are largely done by 055zzzc (see "Lisuna's days" above an
 5. Update tests/lisuna-night.cjs as the immediate Follow the voice transition changes. Test concealment, disclosure, loss, discovery, retry and skip. Capture small screenshots in the game and check them visually before committing.
 
 ## Verification
+
+### Lisuna's days, second pass (branch `claude/kind-lamport-ep47pd`)
+
+What changed after the first push of 055zzzc, and why:
+
+- **The clock.** The game's hour is `phaseOf(tod)*24+6` (001, 002 `gameHour`): tod 0 is 06:00, 0.6 is 18:00, night is 0.6 to 1. The days had been written as if 0.25 were 06:00, so "Before first light" rendered at 10:26. All day-two and day-three beats now use real hours (see the 055zzzc header and docs/LISUNA-DAYS.md section 6). The night chapter had the same mismatch: "Before dawn", the walks to Asha and Ivo, the lookout and the first oar rendered between 10:00 and 17:30 (qa/lisuna/warning.png shows "Before dawn" in 17:24 light). In 055zzzb they now run 04:45 to 05:30. Supper (17:24), the pursuit (16:54) and the lamp walks (20:24) are unchanged.
+- **Framing.** The fold two-shot is a wide side shot. Its lens must see the pair at the post and Lisuna's head, and it aims below them so they stand above the dialogue panel. Scene cameras keep clear of shrubs and huts (meshes the terrain line-of-sight test cannot see). A frozen villager standing where a scene is staged is hidden for that scene only. The fold must be level out to 3.6 m, so no built wall can hide it (seed 551257983 put it behind a voxel wall).
+- **Free interval recovery.** In the free interval the stuck timer never ran, so a player pinned by an obstruction got no help. Now, if the stick pushes forward and she does not move for 2.5 s, "Path blocked · Y / E to step around" offers one collision-checked step ahead, diagonally or to the side, never into water or over a drop. There is no auto-steering in the free interval.
+- **Facing.** An actor with yaw θ faces (−sin θ, −cos θ) (`c117Yaw` in 031). The first pass of 055zzzc had the sign the other way in several scenes: Asha and Lisuna stood back to back at the spring and at Asha's door, Dara stood behind Lisuna facing away, Oren sat 25 cm from Oswin facing away from him, the tied Oswin faced his own post, and at the treeline Oswin stood behind the group facing the fold. All are restaged face to face, with side-on two-shots whose lens must see both faces.
+- **Reload test.** `DAYS_FROM=search` in tests/lisuna-night.cjs saves the first days checkpoint at supper, reloads the page, presses Continue on the virtual pad and plays the rest of the act from the resumed leg (about three minutes instead of twenty-five).
+
+Results on this pass (all with no page errors):
+
+- Build, `node --check`, the six focused Node tests and tests/lisuna-days.cjs: PASS.
+- `LOST=1 FULL=0 DAYS_SHOTS=1` full night then days (seed 330814727): PASS, `asha:'asha'`. qa/lisuna/days-attack.png checked.
+- `SECRET=1 DAYS_FROM=search` real reload (seed 428272631): PASS, `asha:'safe'`.
+- `DAYS_FROM=search` told route, real reload (seed 551257983): PASS before the framing and clock changes. The first rerun after them was killed by the container's memory limit (the browser reached 8.6 GB; the next rerun peaked at 2.6 GB at the same point). The rerun after that hit the free-interval obstruction described above.
 
 From the repo root, use esbuild on PATH or set ESBUILD to its installed binary. This workspace uses `/tmp/buildtools/node_modules/.bin/esbuild`. Keep source/main/INDEX.md line counts current.
 

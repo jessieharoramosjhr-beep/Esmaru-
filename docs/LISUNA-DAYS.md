@@ -112,15 +112,30 @@ at the first landing · Mateo".
   in Lisuna's own footsteps. Small meshes, built once: the stone ring, the post, the stained arm cloth, the bowl. All
   hand-built until Jessie's mocap arrives.
 - **Dialogue:** every beat has its lines; Keilan lines are listed above; English stands in for Keilan in the chapter.
-- **Sound and look:** the knocks (the peg, the gatepost), the time of day per beat (first light 0.27 to 0.36, the free
-  afternoon 0.46 to 0.52, dusk 0.66 to 0.74, dawn 0.24, night 0.86), a carried lamp light at dawn.
+- **Sound and look:** the knocks (the peg, the gatepost), the goats in the fold (`audio/amb/goats.mp3`, louder as Lisuna
+  nears the wall) and a bleat when the peg comes out, a carried lamp light before dawn, and the hour of each beat.
+- **The clock:** the game's hour is `phaseOf(tod)*24+6` (001 `phaseOf`, 002 `gameHour`): tod 0 is 06:00, 0.6 is 18:00,
+  and night runs from 0.6 to 1. Day two: first light 06:40, the fold 07:15, Dara 08:00. The free afternoon 15:00 to
+  16:30. Day three: dusk at the spring 18:10, Asha home 19:15 (the attack 19:15 too); or before first light 05:35, the
+  rope walk 05:45, the treeline 06:05. Ralena by the fire 21:35. [G] An earlier draft read tod 0.25 as 06:00, which put
+  "before first light" at 10:26 in the morning. The night chapter (055zzzb) had the same mismatch: "Before dawn", the
+  walks to Asha and Ivo, the lookout and the first oar rendered between 10:00 and 17:30. They now run 04:45 to 05:30,
+  so "Stay until first light" leads into a real dawn. Supper (17:24), the pursuit (16:54) and the lamp walks (20:24)
+  are unchanged.
+- **Staging:** each scene's camera is searched once and then holds still. The lens stays clear of terrain, tree trunks,
+  shrubs and huts (drawn meshes the terrain test cannot see), and looks over the fold wall, never through it. It aims a
+  little below the actors, so they stand above the dialogue panel. A villager frozen by the paused day who stands where
+  a scene is staged is hidden for that scene only.
 
 ## 7. Gaps and questions for Jessie
 
 - Is Oren and Oswin the right household? The alternatives in canon are already placed in the woods (Corran, Elin,
   Wenna) or are living hybrids (Amara, Toma, Linnet).
-- Does a Pale bite infect? The game draws no sickness from it yet. Asha's or Lisuna's bite should feed into SICK16 once
-  Jessie decides (cold hands, sleepless nights, voices, as the art brief describes turning).
+- Does a Pale bite infect? The game draws no sickness from it yet. Canon so far: the Game Bible (119.5) says "when you
+  die infected" you may wake Pale, and `death63(turned)` in 044 offers that choice after a death marked as turned. It
+  never says a bite alone infects, or how fast. So Asha's or Lisuna's bite is recorded (`story.asha`) and remembered,
+  but feeds nothing into SICK16 until Jessie decides (cold hands, sleepless nights, voices, as the art brief describes
+  turning).
 - What does Dara do about the ledger once she knows her brother came home? (Her goal is the true ferry account.)
 - Should Oswin's voice at the Reed House door stop after the treeline? (033 says a voice is quieted by someone who loved
   him saying the true name, which Dara does.) Not wired yet.

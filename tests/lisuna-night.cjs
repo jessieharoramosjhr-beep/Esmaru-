@@ -101,6 +101,48 @@ const server=http.createServer((req,res)=>{
       console.log(current);assert.match(current,label);await press(b);
     };
     console.log('Supper loaded');await shot('supper');assert.equal(await ev('HH.lisuna.error'),null);
+    // quiet: crouch near the watch. o.steer: no steering assist (free interval, slow walks), so steer the right stick
+    // along the route cells the trace reports. o.slow: crouched half stick. o.abandon: run ahead at full stick and leave a companion.
+    const travel=async (id,quiet=false,o={})=>{
+      assert.equal(await ev('HH.shore18.state().lisuna.leg'),id);
+      assert.equal(await ev('playerDNA().castId'),'orig.lisuna');
+      const low=quiet||o.slow;
+      if(low&&!await ev('CB.crouch'))await press(pad.B);
+      if(!low&&await ev('CB.crouch'))await press(pad.B);
+      await page.evaluate(v=>__padAxis(1,v),o.slow?-.5:-1);
+      for(let i=0;i<420;i++){
+        if(await page.isVisible('#lisunaNight'))break;
+        const state=await ev('[P.x,P.y,P.z,NAV69.target?.title,document.querySelector("#obj837 p")?.textContent,P.hitX,P.hitZ,CB.crouch,Math.hypot(P.vx,P.vz)]');
+        if(i%10===0)console.log(id,JSON.stringify(state),JSON.stringify(await ev('HH.islandNight.trace()')));
+        if(/Path blocked/.test(state[4]))await press(pad.Y);
+        if(quiet&&/Ivo signals|below the skyline/.test(state[4]))await page.evaluate(()=>__padAxis(1,-.72));
+        if(o.steer){
+          const turn=await ev(`(()=>{const t=HH.islandNight.trace(),q=t?.near?.[Math.min(2,(t.near.length||1)-1)];if(!q)return 0;
+            const d=c117Yaw(q.x-P.x,q.z-P.z)-P.yaw;return Math.atan2(Math.sin(d),Math.cos(d))})()`);
+          await page.evaluate(t=>__padAxis(2,Math.abs(t)<.12?0:-Math.sign(t)*Math.min(1,.2+Math.abs(t))),turn);
+        }
+        await page.waitForTimeout(o.steer?150:245);
+      }
+      await page.evaluate(()=>{__padAxis(1,0);__padAxis(2,0)});
+      assert.ok(await page.isVisible('#lisunaNight'),id+' timed out');
+    };
+    // DAYS_FROM=search: a real reload into Lisuna's days. Save that checkpoint at supper with the route's night story,
+    // reload the page, Continue on the pad, and play the days from there. The night itself is not replayed.
+    const from=process.env.DAYS_FROM||'';let lookout;
+    if(from){
+      assert.equal(from,'search','DAYS_FROM supports the first days leg');
+      const story=secret?{...(lost?{lost:true}:{}),told:false,bread:false,knocked:false,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard'}
+        :{told:true,bread:true,offered:true,knocked:true,noise:0,warning:'boat',lamp:'shielded',trust:true,cord:'home',post:'alone'};
+      assert.ok(await ev(`HH.shore18.nightSave(${JSON.stringify({leg:from,story})})`));
+      await page.waitForTimeout(2500);
+      await page.reload({timeout:120000});
+      await page.waitForFunction(()=>window.__fix111&&/Continue/.test(document.body.innerText),null,{timeout:120000});
+      assert.ok(await pad.choose(page,'^Continue'));
+      await page.waitForFunction(l=>window.__fix111?.ev(`HH.islandNight.active&&HH.islandNight.trace()?.stop===${JSON.stringify(l)}`),from,{timeout:150000});
+      await page.waitForTimeout(1200);
+      console.log('Reloaded into',from,await ev('SEED'));
+      lookout=await ev('HH.shore18.state().route[HH.shore18.lookoutIndex()]');
+    }else{
     if(secret){
       const second=async label=>{await press(pad.DOWN);await step(label)};
       await second(/Give Mother/);await step(/Pass/);await second(/branch/);await step(/Follow/);await pursue();
@@ -136,31 +178,6 @@ const server=http.createServer((req,res)=>{
       await page.waitForFunction(()=>document.querySelector('#lisunaNight p')?.textContent.includes('hauling'));
       await shot('watch');await step(/Slip away/);await step(/Warn/);
     }
-    // quiet: crouch near the watch. o.steer: no steering assist (free interval, slow walks), so steer the right stick
-    // along the route cells the trace reports. o.slow: crouched half stick. o.abandon: run ahead at full stick and leave a companion.
-    const travel=async (id,quiet=false,o={})=>{
-      assert.equal(await ev('HH.shore18.state().lisuna.leg'),id);
-      assert.equal(await ev('playerDNA().castId'),'orig.lisuna');
-      const low=quiet||o.slow;
-      if(low&&!await ev('CB.crouch'))await press(pad.B);
-      if(!low&&await ev('CB.crouch'))await press(pad.B);
-      await page.evaluate(v=>__padAxis(1,v),o.slow?-.5:-1);
-      for(let i=0;i<420;i++){
-        if(await page.isVisible('#lisunaNight'))break;
-        const state=await ev('[P.x,P.y,P.z,NAV69.target?.title,document.querySelector("#obj837 p")?.textContent,P.hitX,P.hitZ,CB.crouch,Math.hypot(P.vx,P.vz)]');
-        if(i%10===0)console.log(id,JSON.stringify(state),JSON.stringify(await ev('HH.islandNight.trace()')));
-        if(/Path blocked/.test(state[4]))await press(pad.Y);
-        if(quiet&&/Ivo signals|below the skyline/.test(state[4]))await page.evaluate(()=>__padAxis(1,-.72));
-        if(o.steer){
-          const turn=await ev(`(()=>{const t=HH.islandNight.trace(),q=t?.near?.[Math.min(2,(t.near.length||1)-1)];if(!q)return 0;
-            const d=c117Yaw(q.x-P.x,q.z-P.z)-P.yaw;return Math.atan2(Math.sin(d),Math.cos(d))})()`);
-          await page.evaluate(t=>__padAxis(2,Math.abs(t)<.12?0:-Math.sign(t)*Math.min(1,.2+Math.abs(t))),turn);
-        }
-        await page.waitForTimeout(o.steer?150:245);
-      }
-      await page.evaluate(()=>{__padAxis(1,0);__padAxis(2,0)});
-      assert.ok(await page.isVisible('#lisunaNight'),id+' timed out');
-    };
     await travel('lamp');await shot('lamp');
     if(secret)await press(pad.DOWN);
     await step(secret?/Pinch/:/Shield/);await travel('home');await shot('warning');
@@ -169,7 +186,7 @@ const server=http.createServer((req,res)=>{
     await travel('weaver');await step(/which way/);if(secret)await press(pad.DOWN);
     await step(secret?/Tie it/:/Give Asha/);
     await travel('ridge',true);
-    const lookout=await ev('HH.shore18.state().route[HH.shore18.lookoutIndex()]');
+    lookout=await ev('HH.shore18.state().route[HH.shore18.lookoutIndex()]');
     assert.ok(lookout&&lookout.y>await ev('SEA+1.5'));
     assert.equal(await ev('waterAt(P.x,P.y,P.z)'),false);
     await shot('lookout');await step(/girl pass/);
@@ -178,9 +195,11 @@ const server=http.createServer((req,res)=>{
     assert.ok(await page.locator('#lisunaNight nav').isHidden());
     await page.waitForSelector('#lisunaNight nav:not([hidden])',{timeout:60000});
     await shot('first-oar');await step(/Stay until first light/);
+    await step(/prints/);
+    }
     // Lisuna's days (055zzzc): the warning route tells Dara, the secret route keeps the fold and walks Asha home,
     // the lost route keeps it and leaves Asha behind.
-    await step(/prints/);await travel('search');await shot('days-fold');
+    await travel('search');await shot('days-fold');
     if(secret)await press(pad.DOWN);
     await step(secret?/Knock/:/over the wall/);await step(/How long/);await step(/cliff path/);
     if(!secret){
@@ -190,7 +209,7 @@ const server=http.createServer((req,res)=>{
       await travel('treeline',false,{slow:true,steer:true});await shot('days-treeline');await step(/bowl/);await step(/Mother/);
     }else{
       await step(/Keep his secret/);await shot('days-peg');await step(/Promise/);
-      await travel('spring',false,{steer:true});await step(/long way/);
+      await travel('spring',false,{steer:true});await shot('days-spring');await step(/long way/);
       if(lost){
         await travel('escort',false,{abandon:true});await step(/Run/);
         await travel('rescue');await shot('days-attack');await step(/Pull Asha/);await step(/Bind/);
