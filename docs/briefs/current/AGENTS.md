@@ -1,0 +1,3 @@
+# Living briefs instructions
+
+These files provide current, cross-topic design direction and route agents to detailed evidence. Read README.md and DECISIONS.md. When editing a brief: cite the source and date for author-approved choices; mark draft/inference and implemented/tested separately; update the detailed source and other directly affected briefs; do not overwrite original supplied editions. Add new facts only when supported. Record conflicts explicitly instead of guessing. Do not use a summary in place of the linked primary dialogue, grammar, asset or implementation. Preserve POV and branch conditions in all script edits.

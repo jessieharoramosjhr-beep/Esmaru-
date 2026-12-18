@@ -17,3 +17,8 @@ Use a user-owned source cache outside the repository; original recordings are no
 Source licenses remain attached to each adapted audio file. CC BY-SA recordings keep their original license version and attribution; the manifest and credits include links and the changes made. CC0 and public-domain sources are distinguished.
 
 For an installed PWA release, run `build.py --release VERSION` and keep the explicit `EFFECTS` precache list in `game/sw.js` synchronized with the audio manifest. The test checks every expected cached file and a network-offline sample fetch.
+
+
+## Other tooling and maintenance
+
+This older audio-focused README remains the source for audio rebuild instructions. For other generators, see [tool catalog](../docs/catalog/tools.md) and the [language tools](keilan/README.md). Keep input/output paths and provenance, command, parameters and tests documented; generated outputs must be regenerated rather than edited by hand.

@@ -1,5 +1,7 @@
 # Hesa and Tavi: the two sisters on the boat
 
+**Maintenance — [Story Script](../briefs/current/STORY-SCRIPT.md), [Peoples Brief](../briefs/current/PEOPLES-BRIEF.md), [Audio Brief](../briefs/current/AUDIO-BRIEF.md).** Preserve Hesa/Tavi agency, name/history, specific scene choices, music source and unresolved fate. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](../INDEX.md).
+
 Jessie's requests (8 Dec 2026), in order:
 
 - Two enslaved women on the landing boat: freed by the founder in First Light, slaves and/or "wives" on the Dark Path.

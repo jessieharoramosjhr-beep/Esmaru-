@@ -1,5 +1,7 @@
 # Update brief: A Bigger Island (1.13)
 
+**Maintenance — [World Research Brief](../briefs/current/WORLD-RESEARCH-BRIEF.md), [Art Brief](../briefs/current/ART-BRIEF.md).** Keep expansion scope, source brief, new approvals, landmarks and actual delivered changes separate. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](../INDEX.md).
+
 **Goal.** The island feels bigger and more like a real Canary island: a peak, ravines, high cliffs, islets offshore.
 It still runs on an iPhone 13/14 and a Chromebook.
 

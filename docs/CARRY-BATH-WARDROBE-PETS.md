@@ -1,5 +1,7 @@
 # Carrying, river bathing, clothing loot and supplied pet models
 
+**Maintenance — [Art Brief](briefs/current/ART-BRIEF.md), [Gameplay Brief](briefs/current/GAMEPLAY-BRIEF.md).** Map each separate feature to shared body/interaction, assets, source paths, tests and pose evidence. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 ## Player interactions
 
 - The carry controller registers LB as a held jump input and releases it when LB is released. Y still lowers the carried person or body.

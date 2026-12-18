@@ -1,5 +1,7 @@
 # Cave plan: lava tubes, the cave river and the Pale's homes
 
+**Maintenance — [World Research Brief](briefs/current/WORLD-RESEARCH-BRIEF.md), [Gameplay Brief](briefs/current/GAMEPLAY-BRIEF.md), [Art Brief](briefs/current/ART-BRIEF.md).** Update cave geometry, access, atmosphere, research, actual implementation and tests separately. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 Asked for by Jessie, 16 Dec 2026. Research and sources are in `docs/CAVES.md`; this is the build plan, for Jessie to
 approve before any code.
 

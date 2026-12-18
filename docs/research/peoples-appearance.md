@@ -1,5 +1,7 @@
 # Why people from different places look different, and how Esmaru draws its peoples
 
+**Maintenance — [Peoples Brief](../briefs/current/PEOPLES-BRIEF.md), [Art Brief](../briefs/current/ART-BRIEF.md).** Keep biological/history evidence separate from individual or cultural design; do not infer racial talents or traits. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](../INDEX.md).
+
 Research for 1.12.5 (`source/main/055k-peoples-looks.js`). It covers what shapes the way a people looks, then each group in the game.
 
 ## What shapes how a people looks

@@ -1,5 +1,7 @@
 # Esmaru on an iPhone (Home Screen app)
 
+**Maintenance — [Gameplay Brief](briefs/current/GAMEPLAY-BRIEF.md), [Development Brief](briefs/current/DEVELOPMENT-BRIEF.md).** Separate simulator from physical-device evidence; update reproducible device/performance issues and fixes. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 Jessie plays on an iPhone 13 from the Home Screen icon. This file collects what the browser does there and what the game
 does about it. **[S]** = sourced, **[G]** = our inference from sourced facts. Gaps are named.
 

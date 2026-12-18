@@ -1,5 +1,7 @@
 # Pale faces: capture, clarity and performance
 
+**Maintenance — [Art Brief](briefs/current/ART-BRIEF.md).** Keep reference capture, face rig capability, adaptation and verification of each take separate. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 The Pale retain a recognizable face. The unsettling part is the timing of a familiar expression, the uneven arrival of a smile and the moment it outlasts recognition. Jessie's close-up supplies the natural movement; this pass preserves the take and adds a restrained performance option.
 
 ## IMG_2523

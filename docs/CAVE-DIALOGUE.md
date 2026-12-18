@@ -1,5 +1,7 @@
 # Time caves: dialogue and staging (draft for review)
 
+**Maintenance — [Story Script](briefs/current/STORY-SCRIPT.md), [Language Brief](briefs/current/LANGUAGE-BRIEF.md).** Keep draft scene status, POV, evidence endings, optional choices and original/translation pairing. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 Tone: folk horror. Short lines, old rules, a bargain nobody fully understands. Four voices:
 
 - **The narrator**: plain, second person, in italics on screen.

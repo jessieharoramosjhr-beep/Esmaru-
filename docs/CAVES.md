@@ -1,5 +1,7 @@
 # Caves under the island: lava tubes, cave homes and the underground river
 
+**Maintenance — [World Research Brief](briefs/current/WORLD-RESEARCH-BRIEF.md), [Art Brief](briefs/current/ART-BRIEF.md).** Preserve geology and historical sources and clearly label fictional cave layouts. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 This is the research for the underground (planned with Jessie, 16 Dec). The Pale keep what they knew as people; the
 ancestors, most of them Pale by now, lived in caves when they were human, so the smart ones rebuild the homes of their
 past lives in the caves: Keilan homes for Keilan, Castilian houses for Castilians. An underground river runs under the

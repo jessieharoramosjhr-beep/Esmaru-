@@ -1,5 +1,7 @@
 # Keilan checker
 
+**Maintenance — [Language Brief](briefs/current/LANGUAGE-BRIEF.md).** Keep checker commands, source lexicon and dictionary generation linked; tool acceptance does not validate sentence meaning. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 Checks Keilan text word by word against the language brief and KEILAN72, so recorded lines and captions use real
 words and legal sounds.
 

@@ -1,5 +1,7 @@
 # Handoff: the body controller layout (in progress)
 
+**Maintenance — [Gameplay Brief](../briefs/current/GAMEPLAY-BRIEF.md), [Development Brief](../briefs/current/DEVELOPMENT-BRIEF.md).** Maintain exact button map and purpose, implementation path, known issues and real tests. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](../INDEX.md).
+
 **Branch:** `claude/fix-1.14.10`. Jessie approved this plan on 16 Dec. Any agent can pick up from the checklist below.
 
 ## Progress

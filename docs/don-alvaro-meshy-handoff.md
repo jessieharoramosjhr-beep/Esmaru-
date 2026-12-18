@@ -1,5 +1,7 @@
 # Don Álvaro — Meshy body integration prototype
 
+**Maintenance — [Art Brief](briefs/current/ART-BRIEF.md), [Development Brief](briefs/current/DEVELOPMENT-BRIEF.md).** Mark prototype/legacy evidence; current appearance and source export supersede older assumptions. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 This earlier silhouette prototype is superseded for the visible founder by the supplied full body and hairpiece. See [current integration notes](ALVARO-APPEARANCE.md). It remains a loading/error fallback and is skipped once `ALVARO_MESH.ready` is true.
 
 Source: user's Meshy_AI_Character_Reference_Sheet_20261213_generate.fbx. Original: 497,893 vertices and 995,786 triangles, no skeletal deformers detected. The uploaded mesh was decimated locally to 12,000 vertices / 24,000 triangles (OBJ), but neither binary source nor OBJ has been transferred to this branch.

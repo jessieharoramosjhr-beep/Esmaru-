@@ -1,5 +1,7 @@
 # Bigger island: art standards (1440s)
 
+**Maintenance — [Art Brief](../briefs/current/ART-BRIEF.md), [World Research Brief](../briefs/current/WORLD-RESEARCH-BRIEF.md).** Reference material and palette; preserve historic era and named landmarks; mark verified appearance. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](../INDEX.md).
+
 Source: `Esmaru-1440s-Island-Expansion-Brief.pdf` (6 pages) and the photos in `refs/`.
 Each step of the expansion has to meet these before it ships. Where the game already meets one, the evidence is noted.
 

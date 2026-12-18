@@ -43,3 +43,8 @@ The active audio collection is unchanged: 101 current recordings plus ambience, 
 ## Historical boundary
 
 The assembly is fictional informal mutual aid. Its voting rules are a gameplay choice, not universal historical Castilian suffrage or an invented claim about all African/Keilan societies. Council research is documented in the updated Bible/mainland brief. Existing cultural distinctions and language research are retained; no new reconstructed language, historical ritual, recorded singing or music composition is claimed in this pass.
+
+
+## Archive and maintenance
+
+This release handoff is historical. For current source/build and narrative state, start at [the living development brief](docs/briefs/current/DEVELOPMENT-BRIEF.md) and [handoff index](docs/handoffs/README.md). Preserve historical results and versions; add new progress in the active handoff.

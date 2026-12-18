@@ -1,5 +1,7 @@
 # Lisuna • A place at supper
 
+**Maintenance — [Story Script](briefs/current/STORY-SCRIPT.md), [Art Brief](briefs/current/ART-BRIEF.md).** Maintain exact lines, scene order, options, outcomes and optional discovery without exposing future knowledge. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 [S] The author’s story and docs/LISUNA-OPENING.md establish the birthday, the hungry friend’s silence, the signal, the approach of the ship and Lisuna’s limited Castilian. Her mother knows more than Lisuna does. Keep the fates of her father, siblings and Aulinai out of this chapter.
 
 [S] The [glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#geometry) defines additive morph displacements before skinning. The [Apple face anchor reference](https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation) separates blink, jaw, brow and mouth movements. No performance capture or speech recording is supplied yet.

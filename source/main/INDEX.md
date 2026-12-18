@@ -182,3 +182,8 @@ The files are pieces of one big script, not standalone modules: a function defin
 | `055zzzb-island-night.js` | 526 | Live island staging, movement, quest guidance and cover; `travelTo` legs to any place (free interval without steering, companion `cast`/`tick`/`hold`), `setStage` for later scenes |
 | `055zzzc-lisuna-days.js` | 942 | LISUNA_DAYS (HH.lisunaDays): Lisuna’s days two and three. The bare prints lead to Oren’s goat fold, where he feeds Oswin (turned); keep it or tell Dara (with -tha). A free day (Aulinai on the first strand, unmarked). Day three played: walk Asha the long way (leave her and someone is bitten) or lead Oswin to the treeline on a rope (retry, skip after three). Ralena answers; then three nights back to Mateo. Later Keilan lines from Oren, Asha, Dara once Mateo’s clock passes those days; Aulinai keeps the cape. Told: Oswin’s door voices (033 S118) fall quiet, Dara having named him at the treeline. Research: docs/LISUNA-DAYS.md. `tests/lisuna-days.cjs`, `tests/lisuna-night.cjs`. |
 | `056-close-and-service-worker.js` | 4 | closes the script; service worker registration (1.14.12: no reload when a new offline copy takes over). Loads last so every file before it, plant life and recorded effects included, runs inside the one program |
+
+
+## Documentation maintenance
+
+This is the filename/load-order and module section index, not design canon. For each source change update the affected row (line count, purpose, hooks) and primary research/brief in [docs/INDEX.md](../../docs/INDEX.md); add tests and a handoff. Do not reorder files to fit a topic: build.py reads lexical order.

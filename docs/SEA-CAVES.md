@@ -1,5 +1,7 @@
 # Sea caves: research notes for the time caves
 
+**Maintenance — [World Research Brief](briefs/current/WORLD-RESEARCH-BRIEF.md), [Story Script](briefs/current/STORY-SCRIPT.md).** Document geology, historically informed details, fictional cave mechanics and actual source/test state. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 The time caves are sea caves cut into the island's shore cliffs. This file records how real sea caves form and what the
 rock, water, light and life inside them do, with sources, so that the art follows the evidence and not just the
 reference photographs. Each section ends with what the game does with it (file: `source/main/054k-sea-caves-v1-12.js`).

@@ -1,5 +1,7 @@
 # Captivity, survival and the sisters — research and implementation, 9 December 2026
 
+**Maintenance — [Peoples Brief](../briefs/current/PEOPLES-BRIEF.md), [Story Script](../briefs/current/STORY-SCRIPT.md).** Preserve sources, agency, historical limit and fictional design; update both script and relevant mechanics. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](../INDEX.md).
+
 Esmaru's founding period is **1449**. The Keilan, Hesa, Tavi and the mainland cultures created for the game are fictional. Their dialogue is newly written fiction. Research informs mechanisms and possible experiences; it does not establish that these fictional women experienced every documented abuse.
 
 ## Evidence and its limits

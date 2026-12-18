@@ -1,5 +1,7 @@
 # Worn paths (WORN16, `source/main/055zzv-worn-paths.js`)
 
+**Maintenance — [World Research Brief](briefs/current/WORLD-RESEARCH-BRIEF.md), [Gameplay Brief](briefs/current/GAMEPLAY-BRIEF.md), [Art Brief](briefs/current/ART-BRIEF.md).** Keep path research, terrain effects, visuals, gameplay AI and tests together. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 Jessie, 16 December: "the paths are intersections all ugly". Jessie sent four photos of what paths should look like:
 
 1. a footpath trodden through long grass by a rail fence;

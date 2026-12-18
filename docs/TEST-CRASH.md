@@ -1,5 +1,7 @@
 # The test browser's memory crash (fixed 16 Dec 2026)
 
+**Maintenance — [Development Brief](briefs/current/DEVELOPMENT-BRIEF.md).** Preserve failure history and reproducible evidence; date fixes and distinguish confirmed result from hypothesis. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 In about half of all browser test runs the page died ("Target crashed") about 3 minutes in, soon after the game handed
 control to the player. Tests retried, so suites still finished, but runs were slow and some never passed.
 

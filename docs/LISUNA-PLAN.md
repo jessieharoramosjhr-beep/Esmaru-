@@ -1,5 +1,7 @@
 # Lisuna: the plan
 
+**Maintenance — [Story Script](briefs/current/STORY-SCRIPT.md), [Game Bible](briefs/current/GAME-BIBLE.md).** Mark outdated milestones against current handoff; do not treat an old next-step as an unfinished fact. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 Lisuna is a main character. The Story starts with her, and she gets as much attention as Álvaro (Mateo Arnal). This
 file is the roadmap, kept current. The research behind it is in `docs/LISUNA.md`. Codex's chapter drafts are in
 `LISUNA-OPENING.md`, `LISUNA-FIRST-NIGHT.md` and `THE-WEIGHT-OF-A-NAME.md`.

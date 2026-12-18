@@ -27,3 +27,8 @@ In short:
 - **Test as you play on the virtual Xbox controller,** with checks, screenshots in `qa/`, no page errors, and one heavy
   browser test at a time.
 - **Keep model identifiers out of the repo.** Old saves must keep loading.
+
+
+## Required creative-documentation workflow
+
+Before changing any creative or gameplay information, read [docs/INDEX.md](docs/INDEX.md), the relevant [living brief](docs/briefs/current/README.md), [Decisions](docs/briefs/current/DECISIONS.md), and the linked primary files. Do not rely on a single search hit or old release note. Preserve source and runtime paths. Update the appropriate brief, detailed source, dated decision and active handoff together. Use [docs/AGENTS.md](docs/AGENTS.md) for maintenance rules and [file catalog](docs/catalog/README.md) for paths. New docs must have their own purpose/status/source/update instruction and be indexed; keep generated or binary files intact, with adjacent guidance. Follow the existing checkpoint/push rule.

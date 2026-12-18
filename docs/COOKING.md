@@ -1,5 +1,7 @@
 # Cooking at fires, and what meat carries (COOK16, THROW16)
 
+**Maintenance — [Gameplay Brief](briefs/current/GAMEPLAY-BRIEF.md), [World Research Brief](briefs/current/WORLD-RESEARCH-BRIEF.md).** Keep material, ingredient, real portions, fire, body motions and tested effects connected. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 Jessie asked for two things:
 - "Make sure you can cook meat in the fires too, both camp and wild fire. You should be able to cook all meats,
   animal meats, human meat, pale one meat etc."

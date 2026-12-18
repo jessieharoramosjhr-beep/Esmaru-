@@ -1,5 +1,7 @@
 # Introduced plants, herds, and the 1440s
 
+**Maintenance — [World Research Brief](briefs/current/WORLD-RESEARCH-BRIEF.md).** Record species identity, introduction date, ecological interactions, native refuges and actual game changes. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 The game is set in the 1440s–1460s, on a fictional island with the Canary flora. This note is the filter for what may spread. Native plants are never swapped out. A plant that is not in this century is not spawned. The rules in code are the `EXCLUDED` and `HELD` lists in `source/plant-life.js`, and the species that *are* allowed to sow are only those in `SPECIES`.
 
 ## Already here before any European ship

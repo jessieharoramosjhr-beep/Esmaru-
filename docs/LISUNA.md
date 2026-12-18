@@ -1,5 +1,7 @@
 # Lisuna: who she is, what her days are, and what she knows
 
+**Maintenance — [Game Bible](briefs/current/GAME-BIBLE.md), [Story Script](briefs/current/STORY-SCRIPT.md), [Language Brief](briefs/current/LANGUAGE-BRIEF.md), [Art Brief](briefs/current/ART-BRIEF.md).** Primary character record: age, relationships, POV knowledge, culture, language, physical reference and known gaps. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 Jessie, 17 Dec 2026: "she's a main character and needs just as much attention as Alvaro is getting"; "the story will
 start off with her". This file is her bible. It is built from Codex's chapter documents (LISUNA-OPENING.md,
 LISUNA-FIRST-NIGHT.md, THE-WEIGHT-OF-A-NAME.md), the game's canon (story/cast.json, KEILAN72 in 011) and outside

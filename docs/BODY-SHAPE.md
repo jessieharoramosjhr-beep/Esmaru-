@@ -1,5 +1,7 @@
 # Body shape: fat, muscle, family, hunger and starving
 
+**Maintenance — [Art Brief](briefs/current/ART-BRIEF.md), [Gameplay Brief](briefs/current/GAMEPLAY-BRIEF.md).** Keep body measurements, evidence, shared pose and food/work/sickness effects linked; separate models from tested behavior. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 This is the research behind the supplied bodies (`055zzh`), body composition (`055zzi`) and the energy balance and starving
 (`055zzj`). Each claim is tagged **[S]** (sourced) or **[G]** (a game inference from sourced facts). The gaps are named.
 

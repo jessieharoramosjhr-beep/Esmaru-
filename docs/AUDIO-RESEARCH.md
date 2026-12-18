@@ -1,5 +1,7 @@
 # Esmaru sound research — 1.12
 
+**Maintenance — [Audio Brief](briefs/current/AUDIO-BRIEF.md).** For each cue keep source, material/species match, license, checksum, adaptation and test; update manifest and credits. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 Research date: 8 December 2026. The game opens in a fictional island setting in 1474; its fauna deliberately combines real, extinct and invented animals. Recordings made today can support a species or material match, but cannot certify the exact soundscape of that place and year.
 
 ## Method and historical references

@@ -1,5 +1,7 @@
 # The canoe: leaks, bailing and patching
 
+**Maintenance — [Gameplay Brief](briefs/current/GAMEPLAY-BRIEF.md), [World Research Brief](briefs/current/WORLD-RESEARCH-BRIEF.md).** Record boat source, leak/bail/repair rules, route integration, poses and controller test. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 Why: Jessie (15 Dec) could not tell what "Patch and bail" did, and it did not work. It was one button, only from the
 bank, that cost 2 logs and a rope even on a sound hull. Out on the water a leaking canoe (it floods in 12–60 s below 35%
 hull) could not be saved at all. Now bailing and patching are separate, as they are on a real boat

@@ -1,5 +1,7 @@
 # Bigger island: the plan
 
+**Maintenance — [World Research Brief](../briefs/current/WORLD-RESEARCH-BRIEF.md), [Development Brief](../briefs/current/DEVELOPMENT-BRIEF.md).** Record plan milestone, source refs, branch and actual validation; do not silently remove landmarks. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](../INDEX.md).
+
 Reference board: `plan-board.png` (mood and order of work; the pictures are not to scale).
 Before any change: `map-before-expansion-seed424242.png`.
 

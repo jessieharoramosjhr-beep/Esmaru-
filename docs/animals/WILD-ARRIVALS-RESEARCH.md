@@ -1,5 +1,7 @@
 # Wild arrivals, island life and pets (v1.11): research notes
 
+**Maintenance — [World Research Brief](../briefs/current/WORLD-RESEARCH-BRIEF.md), [Art Brief](../briefs/current/ART-BRIEF.md).** Keep taxonomy, period arrival, ecological links, pet source references and tests aligned. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](../INDEX.md).
+
 These notes back `source/main/054-wild-arrivals-v1-11.js`, `054b-island-life-v1-11.js`, `054c-strays-redrawn-v1-11.js` and `054d-pets-v1-11.js`.
 They separate what is documented from what the game invents. Studies marked "abstract" were read only as abstracts or summaries.
 

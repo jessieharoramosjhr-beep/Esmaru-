@@ -1,5 +1,7 @@
 # River bathing and natural body motion
 
+**Maintenance — [Art Brief](briefs/current/ART-BRIEF.md), [Gameplay Brief](briefs/current/GAMEPLAY-BRIEF.md).** Keep motion source, pose derivation, actual water/contact behavior and test evidence together. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 The supplied 29.952-second PS5 reference supplies the visible scrub rhythm and upper-body coordination. The game's river scene uses its own character, river, lighting and period bathing wrap. The art target is the reference brief's **painted realism, muted earth colours, real weight and wear**. This is a pass within Esmaru's renderer, not a claim to match the reference game's asset or rendering quality.
 
 ## Play

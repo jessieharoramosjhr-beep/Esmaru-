@@ -1,5 +1,7 @@
 # Pale feeding: performance and gameplay
 
+**Maintenance — [Game Bible](briefs/current/GAME-BIBLE.md), [Gameplay Brief](briefs/current/GAMEPLAY-BRIEF.md), [Art Brief](briefs/current/ART-BRIEF.md).** Keep fiction canon and research separate; update body/feeding/relationship effects, visual staging and tests. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 This extends the game's existing consumption ledger (`eatCorpse71`, `feedLiving71`, `memoryMeal71`), individual trust (`bondFed72`), cognition (`mind72`) and adult Pale relationships/families. It does not create a second progression or offspring system. Consuming distinct people already carries memories and increases cognition; that is Esmaru's fiction, not a claim about real biology.
 
 ## Playing the loop

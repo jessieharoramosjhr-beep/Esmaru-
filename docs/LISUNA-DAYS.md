@@ -1,5 +1,7 @@
 # Lisuna's days: the fold, the long way and the treeline
 
+**Maintenance — [Story Script](briefs/current/STORY-SCRIPT.md), [Game Bible](briefs/current/GAME-BIBLE.md).** Preserve branch/POV, time, author decisions and dialogue; update cast/memory, implementation/verification separately. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 Lisuna's act no longer cuts to Mateo after the first oar. She plays two more days on the same island, then the story
 goes back three nights to the first landing as Mateo. Code: `source/main/055zzzc-lisuna-days.js` (with small hooks in
 `055zzz6` and `055zzzb`). Tests: `tests/lisuna-days.cjs`, `tests/lisuna-night.cjs`.

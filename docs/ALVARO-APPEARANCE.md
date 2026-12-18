@@ -1,5 +1,7 @@
 # Don Álvaro — supplied body and hair
 
+**Maintenance — [Art Brief](briefs/current/ART-BRIEF.md).** Keep author model, hair, face, source/runtime export, scale and QA together; cross-check character canon. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 The author supplied `Don_Alvaro_2K.zip` and `Don_Alvaro_Hair_Codex.zip` (containing `Don_Alvaro_Hair_2K.glb`) and directed that these be used for Álvaro. They replace the earlier procedural appearance study as the founder's visible model. This latest hair replaces the earlier normal-map-only hairpiece. Original GLBs are retained in `source/characters/don-alvaro/`.
 
 The body contains 10,000 triangles, a 52-joint Mixamo-style skin, and 2K albedo, normal and roughness maps. Its walking and running clips remain in the source GLB. Runtime uses the existing game pose system so traversal, combat, carrying, bathing and finger poses share one skeleton; the asset's proportions are retained and its overall height is normalized to 1.72 m. Four influences per vertex are retained. The separate hairpiece has its supplied 2K albedo, normal and roughness maps; it is fitted to the supplied scalp, and parented to the head joint. A scalp cap fills gaps beneath the roots. The author chose to keep the supplied golden-brown colour. Internal hair faces crossing the forehead/eye region after fitting are excluded.

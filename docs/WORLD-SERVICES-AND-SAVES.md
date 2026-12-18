@@ -1,5 +1,7 @@
 # House services and world fixes — 1.14.1
 
+**Maintenance — [Gameplay Brief](briefs/current/GAMEPLAY-BRIEF.md), [Development Brief](briefs/current/DEVELOPMENT-BRIEF.md).** Maintain save migration/compatibility, service changes, reproduction and verification. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 Build the house shell first. In the Build Book's Services page, choose an indoor service and then the house. Completed houses you own, and vacant town houses, can be assigned. Shared and privately owned homes retain their titles. Converting an occupied home asks before relocating its residents; it removes residential capacity. The house panel can change the service or return the building to housing.
 
 Assignments reuse the game's service props as nonblocking, invisible anchors inside the house. Existing staffing, coverage, opening hours, education, campus, social consequences and service interiors remain responsible for gameplay. Fit-out costs are charged once per conversion, with normal ongoing upkeep. Old standalone facilities remain compatible with existing saves. Outdoor wells, churchyards and similar facilities remain outdoors.

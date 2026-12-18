@@ -1,5 +1,7 @@
 # The controller: how other games lay it out, and what Esmaru should do
 
+**Maintenance — [Gameplay Brief](briefs/current/GAMEPLAY-BRIEF.md).** Keep current physical layout, cancellation, device limits and controller results aligned with body-controls and actual source. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 Jessie, 16 Dec: "research other games and how we could best rearrange our controllers to make it easy to control".
 Claims are tagged **[S]** (a source is linked) or **[G]** (game inference, or common knowledge not checked against a
 source). Button names are Xbox (A B X Y, LB RB, LT RT, L3 R3); PlayStation is Cross Circle Square Triangle.

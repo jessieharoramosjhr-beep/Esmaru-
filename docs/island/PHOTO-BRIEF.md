@@ -1,5 +1,7 @@
 # Bigger island: photo brief
 
+**Maintenance — [Art Brief](../briefs/current/ART-BRIEF.md), [World Research Brief](../briefs/current/WORLD-RESEARCH-BRIEF.md).** Map each photo to purpose, period boundary, source/license, terrain/material and comparison. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](../INDEX.md).
+
 3–5 photos per item. Your own or from the web; the place name if you know it. Best: something for scale in the frame
 (a person, house, boat or wall), and one wide shot plus one close-up of each. The photos guide shapes, colours and
 proportions; the game still draws everything from code.

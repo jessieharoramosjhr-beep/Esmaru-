@@ -1,5 +1,7 @@
 # Esmaru mission and gameplay checks
 
+**Maintenance — [Gameplay Brief](briefs/current/GAMEPLAY-BRIEF.md), [Story Script](briefs/current/STORY-SCRIPT.md).** Record scene-design criteria, choices, action and retry behavior, tests and limits. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 These are proposed Esmaru tests [G] drawn from published reporting and playing guides. Rockstar's internal acceptance criteria are private. No unreleased game is used as evidence.
 
 ## What the sources support [S]

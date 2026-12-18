@@ -97,3 +97,8 @@ Each system shows in all four of these:
   the side branch. Verify the push. Do this throughout the session, including before a context limit or handover.
   Keep unrelated edits out. If pushing fails, preserve the local commit and report the branch, commit and blocker.
   Only fast-forward `main` when Jessie explicitly asks.
+
+
+## 8. Keep creative knowledge in one organized library
+
+Start with [docs/INDEX.md](docs/INDEX.md), [living briefs](docs/briefs/current/README.md), and the dated [Decisions register](docs/briefs/current/DECISIONS.md). These direct you to the full primary records; do not substitute a generated summary for original facts or approve a proposed line by editing code. A change to story, culture, language, lore, art, gameplay, audio, source or testing requires updating its detailed record and linked brief, as applicable, plus the handoff. Follow [documentation instructions](docs/AGENTS.md). The original supplied briefs are preserved, searchable companions are archival, and changes to binary/generated formats get instructions in local README/catalog, not arbitrary text inside them. Never duplicate canon into a second unlinked file.

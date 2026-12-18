@@ -1,5 +1,7 @@
 # Developer tools (DEV16, `source/main/055zzz3-dev-tools.js`)
 
+**Maintenance — [Development Brief](briefs/current/DEVELOPMENT-BRIEF.md).** Update tool commands, safety and limits with actual source/test coverage. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 Jessie wanted a way to skip to any part of the story, play without dying, see what you need to see, and turn up at any
 place and any time. It is optional and off for normal play.
 

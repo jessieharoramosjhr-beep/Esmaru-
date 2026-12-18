@@ -1,0 +1,43 @@
+# Esmaru — Living Game Bible
+
+**Status:** Canon-led working brief, 18 December 2026. Read [Decisions](DECISIONS.md) alongside this brief. Do not infer that all design is playable.
+
+## Identity and premise
+
+[A] Esmaru: Those Who Come Home is a serious colonial horror, survival and town-building game. The fictional Atlantic island is visually informed by the Canaries; Keilan are an invented people with distinct cultural references. The fifteenth-century period and named places matter. The Crown calls an inhabited valley abandoned. Across generations, the people of the island and those brought there make, lose and defend homes.
+
+[A] The story now opens with Lisuna, not Mateo. She is a co-lead and must receive equal narrative attention. Mateo (23) is using the dead hidalgo Don Álvaro's stolen name and charter. The title means home for the living, the dead and the generations that follow. Keep internal save names where necessary for compatibility.
+
+[A] One dynamic Story, not two separate new-game starts. Actions can lead towards First Light (seeking a place, language, promises) or Dark Path (claiming power and land); uncertainty and changing commitments are valid. Heir-era play carries the consequences of the founder's life. Creative and Survival remain the same connected world where applicable.
+
+## Character canon
+
+- **Lisuna, 18:** Aulinai's childhood friend, Ralena's daughter. She speaks little Castilian. Ralena (Mira Vale, 50) keeps names and interprets. Lisuna has never met her father: he died before her birth; she may believe he was taken or turned. She does not know the fate of her taken twelve-year-old twin siblings. True names and the knowledge of the dead must respect POV.
+- **Aulinai, 19:** missing childhood friend, returned Pale. Gil and other crew kill her after Lisuna leaves the first strand while Mateo is elsewhere. No mandatory reveal, no living reunion, no omniscient view. A player can discover her remains independently.
+- **Mateo / Don Álvaro:** never knew his parents; adults exploited him, Fernando Arnal took him in when he was thirteen. His hunger for authority predates the robbery. The real Álvaro dies in a fall during the robbery. Gil knows the stolen identity, not Mateo's childhood. Fernando's fate is for later discovery. The deceased nobleman's relative is a future story thread.
+- **Oren and Oswin:** Oren loved Oswin, who is Dara's brother and a ferryman. Oren secretly feeds him in the fold. Lisuna may protect the secret or tell Dara; that has consequences for Asha and the treeline. If Dara says the true name at the treeline, both of Oswin's door calls cease when Mateo's timeline catches up.
+- **Other named cast:** use [cast.json](../../../game/story/cast.json) and [dialogue/quest data](../../../game/story/README.md) for relationship, age, names and individual goals. Do not invent a family connection because names match. Willa's headcount with Lisuna remains an open consistency issue.
+
+## The Pale, grief and the world
+
+[A] The Pale are human, retain lives and memory, and need human flesh; bread cannot sustain them. Keilan understand the Pale as part of human kinship and nature. Feeding, bonds, hybrids and the Quiet Hearth/Rookery have specific existing canon; hybrids differ, not all need flesh. Do not reduce origin or culture to monster status.
+
+[A] An infected person may turn on death. On 18 December the author confirmed that **any Pale bite infects everyone, including the player**, progressing to a potentially fatal fever. Care improves chances, never guarantees safety. Lisuna hides a bite if she receives one; it can kill her. This is approved, **not yet built** as the full fever mechanic. The current playable bite records injury and a relationship consequence.
+
+[A] The scientists, time portals, abductions hidden under slave raids and experimental origin of the Pale belong to author-level fiction. Discover these slowly from character knowledge, not as an opening explanation. Spiritual as well as bodily disturbance is part of the fictional illness.
+
+## Core systems
+
+- One living ecosystem: weather and seasonal year, soil/water/plants, animals and people interact. Injury, sickness, hunger and death are consequential. The dead remain in the world and are remembered.
+- The company needs a campsite, water, food, shelter, land access and human cooperation. Settlement is lived work, not automatic progress from a button. Real residents, resources, routes and promises determine outcomes.
+- Relationships and witnesses retain what happened. Recognition or refusal, land claims, family ties, labor, law and language affect access and later consequences. Generations preserve cultural change and historical memory.
+- Culture and faith are distinct and not racial talent scores. The Keilan, Kastila, Ndasaro, Tálowe, Hirombe and their later communities have individual histories, not interchangeable aesthetics.
+- Maintain gameplay, animation, dialogue and sound/look for every system. Use established core systems rather than parallel logic.
+
+## Primary sources
+
+- [Full original Game Bible](../Esmaru-v1.10-Game-Bible.docx) · [Searchable text](../source-text/game-bible.md): premise, people, environment, arts and mechanics, historical version records.
+- [Lisuna character bible](../../LISUNA.md) · [Latest days and decisions](../../LISUNA-DAYS.md) · [Mateo backstory](../../THE-WEIGHT-OF-A-NAME.md) · [Current handoff](../../LISUNA-HANDOFF.md).
+- [Story](STORY-SCRIPT.md) · [Cultures](PEOPLES-BRIEF.md) · [Language](LANGUAGE-BRIEF.md) · [Gameplay](GAMEPLAY-BRIEF.md) · [World](WORLD-RESEARCH-BRIEF.md).
+
+Maintenance: update this overview only for a canon, premise, character, world or system change. Record the decision and its source in DECISIONS, revise the relevant detail and other affected brief(s), and mark implementation separately. Leave unconfirmed ideas in their proposal sections; don't silently change previous author choices.

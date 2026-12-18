@@ -1,5 +1,7 @@
 # The Pale, performed by Jessie
 
+**Maintenance — [Art Brief](briefs/current/ART-BRIEF.md), [Audio Brief](briefs/current/AUDIO-BRIEF.md).** Keep original captures/provenance, take mapping, rig, procedural adaptations and visual evidence aligned. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 Jessie's three supplied December 12 phone videos now drive the Pale Ones' watchful stance, head tilts, stalking upper body, growing grin, left and right rakes, and an occasional bow and surge. The original characters keep their own bodies, clothes, voices and identities. The performance is retargeted onto those bodies.
 
 Open `game/pale-lab.html` to review the eight body/gesture takes and four close-up face takes. Choose a take, change between the full body, face, hands and side cameras, pause or scrub its timeline. The wave now appears during some hostile encounters, with an added hesitation and a slower delivery.

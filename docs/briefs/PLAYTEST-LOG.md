@@ -1,5 +1,7 @@
 # Esmaru 1.10 playtest and development log
 
+**Maintenance — [Development Brief](current/DEVELOPMENT-BRIEF.md).** Keep historical version/dates and result limits; newer validation belongs in current handoff. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](../INDEX.md).
+
 Each entry records an observed issue, the implemented correction, verification and remaining limits.
 
 ## Development findings

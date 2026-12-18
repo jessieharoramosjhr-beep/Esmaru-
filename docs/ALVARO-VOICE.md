@@ -1,5 +1,7 @@
 # Álvaro's voice while you play him
 
+**Maintenance — [Audio Brief](briefs/current/AUDIO-BRIEF.md), [Language Brief](briefs/current/LANGUAGE-BRIEF.md).** Keep recordings, lines, language/meaning, performance direction, exact source and cue bindings aligned. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 All of Álvaro's recorded lines go through one voice, `PALE_VOICE` (`055zjv`). It plays one line at a time, at one
 volume, under the mute and the subtitles. Each line rests after it is said, so it stays rare enough to mean something.
 His lines play only while the player is Álvaro, the founder. His heir, or a player who has woken as a Pale One, has

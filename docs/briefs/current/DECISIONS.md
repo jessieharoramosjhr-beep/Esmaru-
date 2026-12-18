@@ -1,0 +1,32 @@
+# Author decisions, continuity and open questions
+
+This is the current decision index. Primary source remains the linked author record. Do not turn a proposal, inference, test or old release line into new canon. Record new decisions here with date, source, affected files/briefs, and implementation/verification status.
+
+| Date / area | Decision or conflict | Status and primary source |
+|---|---|---|
+| 2 Dec — name | Esmaru: Those Who Come Home; retain internal legacy names for saves | [A] [Original Bible](../source-text/game-bible.md) |
+| 2 Dec — language | Distinct Saro, Tálo, Hiromb, Keilan, Bigbaka; Vaana Nasi and switching as specified, not invented or interchangeable vocabulary | [A] [Original language](../source-text/language.md), [Language brief](LANGUAGE-BRIEF.md) |
+| 15 Dec — Story | One dynamic Story, landing begins as guest, choices determine later path | [A/I] [One Story source](../../../source/main/055zz-one-story.js) |
+| 17 Dec — Lisuna | Start with Lisuna as a co-lead; equal attention; eighteenth birthday, Aulinai 19 | [A/I] [Character bible](../../LISUNA.md), [handoff](../../LISUNA-HANDOFF.md) |
+| 17 Dec — parentage | Ralena is Mira Vale; father died before birth, never turned; twins' fate unknown | [A] [Character bible](../../LISUNA.md) |
+| 17–18 Dec — Aulinai | Crew kill her offscreen, Mateo unaware; optional unmarked discovery only | [A/I] [First night](../../LISUNA-FIRST-NIGHT.md), [days](../../LISUNA-DAYS.md) |
+| 18 Dec — chronology | Full three-day act, then rewind to Mateo's landing. His knowledge and later callbacks follow his clock | [A/I] [Latest handoff](../../LISUNA-HANDOFF.md) |
+| 18 Dec — fold | Oren/Oswin/Dara pairing agrees with existing canon; disclosure or secrecy changes Asha's risk | [A/I] [Days §11](../../LISUNA-DAYS.md) |
+| 18 Dec — doors | After the treeline, Oswin's voices stop at both doors (not on the kept-secret branch) | [A/I] Node test only in handoff |
+| 18 Dec — fever | Any Pale bite infects; fever can kill; turn on death; care improves odds, no guarantee; bitten Lisuna hides it | [A, not yet implemented as sickness] [Days §11](../../LISUNA-DAYS.md) |
+| 18 Dec — voice | Current new Keilan lines are provisional until approved and recorded; don't claim voice capture | [OPEN] [Handoff](../../LISUNA-HANDOFF.md) |
+
+## Reconcile, do not guess
+
+- **Lisuna's true name, Bram's relation, thamei outcome, names of twins and their fate:** open. See [LISUNA.md](../../LISUNA.md). True names are not public dialogue.
+- **Population count:** older Bible says fourteen after Sela; some older art references say fifteen; Lisuna changes the tally. Don't modify Willa's count until checked against cast and author.
+- **Lisuna assets:** the source concept's older cameo and scale note (~1.72 m including hair) are not the current native playable rig/character status (documented 1.60 m runtime stature). Distinguish static reference, shore rig and native body.
+- **Older releases:** original art and Bible describe a founder-only opening and older distinct mode starts. Superseded by the latest character and one-Story decisions; don't delete source.
+- **Era:** the older Bible uses a mid-1400s opening / after 1449; audio research specifies a 1474 setting. Treat fifteenth-century references as period evidence and flag exact-date discrepancies instead of silently choosing an opening year.
+- **Next narrative choices:** Dara's ledger response; scene order after first contact; fever and hidden wound branches; later Lisuna/Mateo encounters; language approval and recordings.
+
+## Add future decisions
+
+Date | subject | exact author instruction or faithful summary | source | affected files/briefs | approved / proposed / implemented / tested status | unresolved consequences.
+
+Do not re-ask the author about a settled choice unless they themselves change it. Do not use a historical agent suggestion as authorization.

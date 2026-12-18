@@ -1,5 +1,7 @@
 # The second knock
 
+**Maintenance — [Story Script](briefs/current/STORY-SCRIPT.md), [Game Bible](briefs/current/GAME-BIBLE.md), [Audio Brief](briefs/current/AUDIO-BRIEF.md).** Keep first-person caption source, canon, cut order, film build and score evidence aligned. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 [S] Author direction, Game Bible, Reference Art Brief and Language Brief in docs/briefs. Lisuna is eighteen. Aulinai, nineteen, is her missing childhood friend. Ralena witnessed the killing of Lisuna’s father while pregnant. Her twins were taken at twelve. Keep the death, the fate of the twins and the explanation of the Pale outside Lisuna’s knowledge. The island had already spent decades rebuilding before Lisuna was born.
 
 [G] A shared signal, the account of the lamps and the birthday exchange are fictional staging. The English captions represent Lisuna thinking in Keilan. The coast is the cut to Mateo. Gil and the others kill Aulinai later while Mateo scouts. Neither protagonist witnesses it. Keep the discovery optional.

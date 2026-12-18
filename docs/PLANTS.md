@@ -1,5 +1,7 @@
 # Plants and trees
 
+**Maintenance — [World Research Brief](briefs/current/WORLD-RESEARCH-BRIEF.md), [Art Brief](briefs/current/ART-BRIEF.md).** Keep region, species, sources, visual form, distribution and ecological gameplay checked; preserve uncertainty. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 How the island’s plants move in the wind, and how they sow themselves. The species are the ones already in the game. Nothing here replaces the dragon tree, the Canary pine, the laurel, the sabina, the spurges, or the other native plants with something else.
 
 Art direction for the twelve native organisms and six crops is the field atlas `docs/reference/Esmaru-Canary-Islands-Plant-Reference.pdf` (18 pages). Its elevations, scales, palettes and wind notes are targets, not measurements. The PDF has no embedded photographs and no account details. It does name photographers in credits (for example Gerda Arendt, CC0, for the El Pinar pine). Those are citations, so the file is kept in the repo.

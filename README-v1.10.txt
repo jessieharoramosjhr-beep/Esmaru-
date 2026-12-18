@@ -27,3 +27,6 @@ Briefs and screenshots are in the separate briefs ZIP, not the code ZIP.
 See HANDOFF-Esmaru-v1.10.md and validation/ for checks and limits.
 Testing uses real Chromium WebGL with a simulated Xbox controller, not physical
 iPhone 13, Safari, Chromebook or controller certification.
+
+
+ARCHIVE / maintenance: This is the 1.10 package README, not the current story. Start at README.md and docs/INDEX.md for the living briefs. Keep this historical release record intact; new release instructions go in current development and a dated handoff.

@@ -1,5 +1,7 @@
 # The weight of a name
 
+**Maintenance — [Game Bible](briefs/current/GAME-BIBLE.md), [Story Script](briefs/current/STORY-SCRIPT.md).** Keep confirmed Mateo backstory separate from later proposals and preserve POV and split-film order. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 [S] The game bible gives Mateo Arnal, 23, two stolen Crown wagons, a dead hidalgo’s charter and Gil as sole confidant. The language brief assigns Gil labour and the charter. The art brief’s Pale figure at a door is waiting to be let in. See docs/briefs, the private conversation check in 041 and the landing in 055zz.
 
 [S] Author direction for this chapter. Mateo grew up poor, learned to charm people and became dangerous and hungry for power. He accidentally killed the real Álvaro during the robbery. Gil and Mateo knew each other for only a few months through paid theft. Keep their private knowledge narrow. A relative of the dead man will come looking.

@@ -1,5 +1,7 @@
 # Lisuna and the first landing
 
+**Maintenance — [Development Brief](briefs/current/DEVELOPMENT-BRIEF.md), [Story Script](briefs/current/STORY-SCRIPT.md).** Keep this active handoff current each checkpoint: ref, decisions, exact commands, actual test status and next action. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 ## Resume here
 
 Work on `gameplay/first-light-landing`. On 18 Dec Jessie had main fast-forwarded to `a21063a`, and allowed agents to push to any branch (both `gameplay/first-light-landing` and `claude/kind-lamport-ep47pd` carry the same work). Check the remote again before integrating newer work. Only fast-forward main when Jessie asks.

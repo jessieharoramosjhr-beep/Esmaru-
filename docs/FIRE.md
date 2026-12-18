@@ -1,5 +1,7 @@
 # Fire on a Canary island
 
+**Maintenance — [World Research Brief](briefs/current/WORLD-RESEARCH-BRIEF.md), [Gameplay Brief](briefs/current/GAMEPLAY-BRIEF.md).** Record period sources, fictional inference, effects and tests; align fuel, body, light, ecosystem. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 Research for the fire system (`FIRE16`, `source/main/055zzj-fire.js`): how fire starts, spreads, is fought and lived
 with on the western Canary Islands, and what it meant in the conquest era. Tags: **[S]** sourced, **[G]** a game
 inference from sourced facts. Gaps are named at the end.

@@ -1,5 +1,7 @@
 # The Canary year: research behind the living web, the mortal island, sickness and the dead
 
+**Maintenance — [World Research Brief](briefs/current/WORLD-RESEARCH-BRIEF.md), [Gameplay Brief](briefs/current/GAMEPLAY-BRIEF.md).** Maintain period sources, seasonal effects and system hooks; distinguish real analogues from the 32-day game year. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
+
 These are the sources behind `055zzd-living-web.js` (WEB16) and the waves that follow it (MORTAL16, SICK16, ROT16, the
 BG3 layer). Tags in the code and the plan:
 - **[S]** sourced;

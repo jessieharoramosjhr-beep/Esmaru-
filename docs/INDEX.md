@@ -1,0 +1,32 @@
+# Esmaru creative and development library
+
+**Read this first, then the relevant living brief, its linked primary sources, and the current branch handoff.** Do not rely on filenames or keyword search alone.
+
+## Current living briefs
+
+- [Game Bible](briefs/current/GAME-BIBLE.md): premise, canon, world, protagonists, major mechanics, lore and generation arc.
+- [Story and scripts](briefs/current/STORY-SCRIPT.md): current sequence, POV, dialogue sources, branches, open writing spaces.
+- [Language](briefs/current/LANGUAGE-BRIEF.md): all tongues, grammar, voice, validation and where approved words live.
+- [Art and animation](briefs/current/ART-BRIEF.md): visual identity, characters, references, model provenance, performance and QA.
+- [Cultures and peoples](briefs/current/PEOPLES-BRIEF.md): cultural reference, power, faith, diaspora, language and historical limits.
+- [Gameplay and controls](briefs/current/GAMEPLAY-BRIEF.md): connected systems, rules, controller, testing.
+- [Music and sound](briefs/current/AUDIO-BRIEF.md): cultural direction, recorded assets, licensing, voice, playback evidence.
+- [World and research](briefs/current/WORLD-RESEARCH-BRIEF.md): island geography, flora, fauna, seasons, mortality, historical evidence.
+- [Development and handoffs](briefs/current/DEVELOPMENT-BRIEF.md): current branch, source map, known work and verification.
+- [Decisions and conflicts](briefs/current/DECISIONS.md): dated overrides, not-yet-built decisions and questions not to guess.
+
+## Original reference library
+
+[Briefs and their searchable text companions](briefs/README.md). The supplied Word/PDF documents remain unchanged. Earlier release notes are history, not the current version of every system.
+
+## Topic folders
+
+- [Character concepts](concepts/README.md), [island art and expansion](island/README.md), [research](research/README.md), [animals](animals/README.md), [plans](plans/README.md), [external references](reference/README.md).
+- [All documentation](catalog/docs.md), [story data](../game/story/README.md), [source](../source/main/INDEX.md), [full catalog](catalog/README.md).
+- [Handoffs and previous releases](handoffs/README.md).
+
+## Keeping this library useful
+
+New work starts in the appropriate living brief and updates the detailed topic source, not a new unindexed report. A design change must identify the exact author decision, whose knowledge it affects, which systems it changes, and whether it is only proposed or implemented/tested. Add or update the story/character/language/art links as needed. Do not paste the same canon into multiple authorities without marking the primary location.
+
+Existing detailed filenames stay in place because source comments, tests, build tools and ongoing branches reference them. Each is assigned an explicit topic and maintainership rule. New files belong inside the appropriate topic folder and must be linked from the living brief. Never guess a missing file; record the gap in the relevant brief or handoff.

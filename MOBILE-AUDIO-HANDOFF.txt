@@ -23,3 +23,6 @@ This reduces transfer/storage size. The phone player already decodes one
 
 If forwarding limits block the full ZIP, send every small runtime-audio ZIP part.
 Each is a normal ZIP and extracts into the same esmaru/game/audio/ root.
+
+
+ARCHIVE / maintenance: retain historical mobile-audio evidence; the current sources and licensing workflow live in docs/briefs/current/AUDIO-BRIEF.md and tools/README.md. New device results belong in current handoff and validation.
