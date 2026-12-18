@@ -672,7 +672,7 @@
   let r;
   try{r=oldReady.apply(this,arguments);if(freshStart&&campaignOn70())begin();}
   finally{preparing=false;}
-  if(loaded&&active()){if(R.lisuna?.pending)night();VX84.lfDone=true;CITY112.intro=null;OPEN105.hold=false;uncover105();}return r;};
+  if(loaded&&active()){if(R.lisuna?.pending)resumeNight16();VX84.lfDone=true;CITY112.intro=null;OPEN105.hold=false;uncover105();}return r;};
  const oldNotebook=openCampaign70;openCampaign70=function(){if(early()){OPEN105.hold=false;uncover105();return CINE84.on?true:board();}return oldNotebook.apply(this,arguments);};
  const oldHold=open105HoldNotebook;open105HoldNotebook=function(){if(early()){OPEN105.hold=false;uncover105();return true;}return oldHold.apply(this,arguments);};
  const oldLandfall=cine84Landfall;cine84Landfall=function(){return active()?film():oldLandfall.apply(this,arguments);};
@@ -690,6 +690,15 @@
  HH.on('extSave:filter',d=>{d.shore18=JSON.parse(JSON.stringify({...R,nightsFrom:Number.isFinite(R.nightsFrom)?R.nightsFrom:null}));return d;},{id:'codex18/shore-save',owner:'codex',order:180000});
  HH.on('extLoad:after',d=>{R={...fresh(),...d?.shore18};if(R.on&&!R.met)R.nightsFrom=Infinity;scan=0;},{id:'codex18/shore-load',owner:'codex',order:180000});
  const oldReset=extReset;extReset=function(){const r=oldReset.apply(this,arguments);R=fresh();scan=0;return r;};
+ // The outer finishStart wrapper in 055zp restores the founder and actors
+ // from savedMoment1. Let that finish before borrowing P for Lisuna, still
+ // before the first animation frame. Never resume a superseded world.
+ function resumeNight16(){
+   const world=R,gen=startGeneration105;
+   queueMicrotask(()=>{
+     if(world===R&&gen===startGeneration105&&R.lisuna?.pending&&active())night();
+   });
+ }
  // Only a new, completed Lisuna act starts the reel. Old landings already
  // saw the entire film. Record each milestone before playback, even on skip.
  function landingMemory16(event,after){

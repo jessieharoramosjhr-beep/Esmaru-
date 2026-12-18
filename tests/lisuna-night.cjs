@@ -150,6 +150,7 @@ const server=http.createServer((req,res)=>{
       await page.waitForTimeout(2500);
       console.log('After Continue',await page.evaluate(()=>document.body.innerText.slice(-230)));
       await page.waitForFunction(l=>window.__fix111?.ev(`HH.islandNight.active&&HH.islandNight.trace()?.stop===${JSON.stringify(l)}`),from,{timeout:150000});
+      console.log('Initial resume',await ev('JSON.stringify([P.x,P.y,P.z,HH.islandNight.trace().near,HH.shore18.lookoutIndex(),playerDNA().castId])'));
       await page.waitForTimeout(1200);
       console.log('Reloaded into',from,await ev('SEED'));
       lookout=await ev('HH.shore18.state().route[HH.shore18.lookoutIndex()]');
@@ -212,6 +213,7 @@ const server=http.createServer((req,res)=>{
     // the lost route keeps it and leaves Asha behind.
     if(fixture||from){
       const pos=await ev('[P.x,P.z]');
+      console.log('Position vs lookout',pos,lookout,await ev('[HH.shore18.lookoutIndex(),playerDNA().castId,HH.islandNight.trace().near[0]]'));
       assert.ok(Math.hypot(pos[0]-lookout.x,pos[1]-lookout.z)<1,'Search must resume at the lookout, not the well');
     }
     if(track){

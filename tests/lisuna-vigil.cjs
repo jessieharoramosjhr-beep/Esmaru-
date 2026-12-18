@@ -62,3 +62,15 @@ assert.match(night,/how Father would know me/);
   }
   assert.deepEqual(calls,['save',1,'resume','save',2,'resume','save','resume','save',3,'resume','save',4,'resume','save','resume']);
 }
+// Reproduce the manual-save wrapper restoring the founder after the shore
+// loader. The scene must borrow the restored founder only once that is done.
+{
+  const jobs=[],c={startGeneration105:10,R:{lisuna:{pending:true}},active:()=>true,queueMicrotask:f=>jobs.push(f),
+    x:1,night(){c.founder=c.x;c.x=105}};
+  vm.runInNewContext(part('resumeNight16','landingMemory16'),c);
+  c.resumeNight16();c.x=119;jobs.shift()();
+  assert.equal(c.founder,119);assert.equal(c.x,105);
+  c.resumeNight16();c.startGeneration105++;c.x=56;jobs.shift()();assert.equal(c.x,56);
+  c.resumeNight16();c.R={lisuna:{pending:true}};jobs.shift()();assert.equal(c.x,56);
+  console.log('PASS restore founder before taking the lookout and ignore superseded loads');
+}
