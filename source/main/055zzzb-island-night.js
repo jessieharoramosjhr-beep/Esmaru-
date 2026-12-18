@@ -102,7 +102,12 @@ function islandMix16(){
     for(const v of sources){v.audio.pause();if(v.src){v.src.disconnect();v.pan.disconnect();v.lp.disconnect();v.gain.disconnect()}}
     sources.length=0;
   }
-  return {add,tick,hit,close,get quiet(){return quiet>0}};
+  function spill(q){
+    const m=place(tap,q,5);quiet=.4;
+    fxN({f:2800,f2:650,d:.38,v:.12,g:m.level,p:m.pan});
+    fxO({f:365,f2:238,d:.21,v:.06,g:m.level,p:m.pan});
+  }
+  return {add,tick,hit,spill,close,get quiet(){return quiet>0}};
 }
 HH.islandNight=(()=>{
   let live=null;
@@ -249,7 +254,8 @@ HH.islandNight=(()=>{
           }
           act.camera={x:P.x+sx*d,y:P.y+height+d*.32,z:P.z+sz*d,yaw:P.yaw,pitch:P.pitch-.12};
           const speed=Math.hypot(P.vx,P.vz);
-          c117Cast('Lisuna',P.x,P.y,P.z,P.yaw,null,{chase16:true,spd:speed,anim:P.bob*1.8,mvf:Math.min(1,speed/2.4)});
+          c117Cast('Lisuna',P.x,P.y,P.z,P.yaw,trail?.held?'jar16':null,{chase16:true,spd:speed,anim:P.bob*1.8,
+            mvf:Math.min(1,speed/2.4),held:trail?.held,k:Math.min(1,speed/4)});
         }
         if(trail){
           const q=route[end];
@@ -374,7 +380,7 @@ HH.islandNight=(()=>{
       route=walkableLeg([{x:from.x,y:from.y,z:from.z},...link,{x:dest.x,y:dest.y,z:dest.z}]);
       end=route.length-1;progress=0;stop=id;custom=null;
       chapter=o.chapter||'';
-      trail={goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95};
+      trail={goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,held:o.held,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95};
       document.body.classList.add('pursuit16');mode='chase';sound();controls(true);
       FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18;
       if(o.from)place(from);else{furthest=0;stuck=0}

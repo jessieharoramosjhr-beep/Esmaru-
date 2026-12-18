@@ -109,3 +109,7 @@ The shore GLB had been pitching around the horizontal bind arm before lowering i
 ### Live fold conversation
 
 Read MISSION-CRAFT.md and LISUNA-DAYS.md sections 8–9. The island controller in 055zzz6 now plays a timed exchange using the shots and performances in 055zzzc. Right stick, arrow keys or drag to look. Left stick or A/D to lean. B or C to crouch. X interrupts. Y steps away. Touch controls are on the panel. Listen through the hands shot for the evidence, or turn away. Stage outcomes are heard, called, away or spotted. The first browser run after the audio patch exposed a surf origin initialization error before supper. Fixed by binding the beach before creating the audio graph. Build and branch tests passed. Testing full night and days on seed 905357006 with TRACK=1. Do not push main unless integrated checks are clean.
+
+### Water carry
+
+055zzzc, 055zzzb and the days/night tests add carrying Asha's jar. story.waterLeft is absent if Asha carries. story.pathLine stops escort line repetitions. Use JAR=1 SECRET=1 for the extra controller path. The fast/slow branch tests and build passed. A controller run of the earlier fold build is in flight. Verify jar placement during walking on screen. Keep arm actions that carry props out of the relaxed-arm correction.

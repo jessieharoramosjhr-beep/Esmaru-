@@ -160,3 +160,7 @@ at the first landing · Mateo".
 [G] Oren offers the bowl. Oswin notices his trembling hand. Lisuna remembers carrying a stone for Oswin's grave. The camera changes with the speaker. There is time to see the bandage before the next cut. Looking away or interrupting can leave Lisuna without that evidence at Dara’s door. Leaving early gives her a choice to tell Dara directly or turn back. Being seen or calling to Oren changes his response and his memory. The live dialogue is subtitled in English pending recordings.
 
 [G] If Lisuna kept the fold secret and abandoned Asha on the long way, the ferry response from section 8 opens a third way to intervene. An early move risks Lisuna’s arm. A late one costs Asha hers. Moving during Oswin’s turn spares both, but Asha knows Lisuna kept the danger from her. No assumption about infection.
+
+## 10. The first mouthful
+
+[G] At the spring Lisuna can carry Asha's jar. The companion can then keep 2.15 m/s instead of 1.5. Above 2.65 m/s water spills. The rig keeps the jar on Lisuna's right hand and a spill gives audible and written feedback. At least three quarters left earns a shared drink and a memory of Aulinai. Otherwise Asha asks for help again tomorrow. This is a conversation and saved personal memory, not a promised new quest. Asha can still be left behind. Each line on the path plays once, including across the bend checkpoint.

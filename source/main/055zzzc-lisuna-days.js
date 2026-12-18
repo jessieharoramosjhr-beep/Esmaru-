@@ -54,6 +54,12 @@ HH.lisunaDays=(()=>{
     A.la=.7;A.lf=1.5;A.lz=.21;A.ra=.8-.55*k;A.rf=1.38;A.rz=-.21;
   };
   C117_POSE.clutch16=(A,D,k,t)=>{C117_POSE.kneel(A,D);A.la=.9;A.lf=1.9;A.lz=-.55;A.ra=.55;A.rf=.5;A.T1[0]=-.45;A.H1[0]=-.2+Math.sin(t*5)*.02};
+  // Keep the right elbow under the load and leave the captured steps intact.
+  C117_POSE.jar16=(A,D,k,t)=>{
+    A.T1[2]+=.065;A.T1[1]*=.55;
+    A.ra=.38+.045*Math.sin(t*4)*k;A.rf=1.28;A.rz=.27;
+    A.la=.29+.04*Math.sin(t*4+.9)*k;A.lf=1.37;A.lz=-.09;
+  };
   C117_POSE.lamp16=(A,D)=>{A.ra=.55;A.rf=1.05;A.rz=.18};
   // Reading the ash. The reach settles, then she hears the answer uphill.
   C117_POSE.trace16=(A,D,k,t)=>{
@@ -508,25 +514,50 @@ HH.lisunaDays=(()=>{
         view(h,'spring',at3(T,(ax+P.x)/2,(ay+P.y)/2+1,(az+P.z)/2),3,.45,toAsha+Math.PI/2,.3,2);
       },.608);
       scene('The long way','Asha','“Two evenings you’ve been waiting for me at the spring. Dara says you’re courting me. I told her you’re too serious to court anyone.”\n\nShe lifts the jar onto her hip. It’s full to the lip.','warm',[
-        ['Walk her home the long way.',()=>escort('escort',false)]
+        ['Walk her home the long way.',()=>escort('escort',false)],
+        ['Take the jar. “You can ask me on the way.”',()=>{
+          story.waterLeft=100;
+          escort('escort',false);
+        }]
       ]);
     }
     function escort(id,resume){
       if(!resume)ctx.checkpoint(id);
       const first=id==='escort',dest=first?L.wide:L.asha,start=resume?(first?L.spring:L.wide):null;
       if(first||resume){const a=start||L.spring;Object.assign(pal,{x:a.x+.8,y:gy(a),z:a.z,yaw:0,anim:0,mvf:0});trail.reset(start||P);}
-      let away=0,said=0;
-      const lines=['“Why are we going round by the stones?”','“My arms are going to fall off, Lisuna.”','“If this is about the Castilians, they’re on the beach. Not up here.”'];
-      ctx.travel(id,dest,{from:start,chapter:'THE THIRD EVENING',goal:'Walk Asha home the long way',hint:'She carries a full jar. Stay with her.',tod:first?.615:.63,reach:2.6,
-        cast(h){walls();c117Cast('Asha Wren',pal.x,pal.y,pal.z,pal.yaw,null,{anim:pal.anim,mvf:pal.mvf,spd:pal.mvf*1.2,held:JAR_HELD})},
-        // [G] A full water jar walks slower than a person: she keeps 1.5 m/s. She will not arrive for you.
+      const carrying=story.waterLeft!=null;
+      let away=0,said=0,warning=false;
+      const lines=carrying?
+        ['“You always did that for her.”','“She’d give you the empty jar and race you up the hill.”','“I used to hear you both before I saw you.”']:
+        ['“Why are we going round by the stones?”','“My arms are going to fall off, Lisuna.”','“If this is about the Castilians, they’re on the beach. Not up here.”'];
+      ctx.travel(id,dest,{from:start,chapter:'THE THIRD EVENING',goal:'Walk Asha home the long way',
+        hint:carrying?'Keep the jar steady. Ease the stick and stay with Asha.':'She carries a full jar. Stay with her.',
+        held:carrying?JAR_HELD:null,tod:first?.615:.63,reach:2.6,
+        cast(h){walls();c117Cast('Asha Wren',pal.x,pal.y,pal.z,pal.yaw,carrying?null:'jar16',
+          {anim:pal.anim,mvf:pal.mvf,spd:pal.mvf*(carrying?2.15:1.5),held:carrying?null:JAR_HELD,k:pal.mvf*.4})},
         hold:()=>dist(P,pal)>3.2,
         tick(dt,P,leg){
-          trail.push(P);trail.step(pal,P,1.4,1.5,dt);
+          trail.push(P);trail.step(pal,P,1.4,carrying?2.15:1.5,dt);
           const d=dist(P,pal);away=d>9?away+dt:Math.max(0,away-dt);
-          said+=dt;if(said>7){said=0;leg.hint=lines[(Math.random()*lines.length)|0]}
-          if(d>6)leg.hint='“Lisuna, wait for me!” · Asha carries a full jar';
-          if(d>9)leg.hint='Asha has stopped. “I’m taking the short way!” · Go back to her';
+          const rush=carrying&&Math.hypot(P.vx,P.vz)>2.65;
+          if(rush&&story.waterLeft>0){
+            const before=story.waterLeft;
+            story.waterLeft=Math.max(0,before-dt*8);
+            if(Math.ceil(before/25)!==Math.ceil(story.waterLeft/25))island.mix?.spill(P);
+            leg.hint=story.waterLeft>0?'Water spilling · ease the stick · '+Math.ceil(story.waterLeft)+'% left':'“That was our water for tomorrow.”';
+            warning=true;
+          }else if(d<=6){
+            if(warning){
+              leg.hint=carrying?(story.waterLeft>0?'Jar steady. Stay beside Asha.':'The jar is empty. Walk her home.'):'“There you are. Wait for me at the turn.”';
+              warning=false;
+            }
+            said+=dt;
+            if(said>5.5&&(story.pathLine||0)<lines.length){
+              const i=story.pathLine||0;leg.hint=lines[i];story.pathLine=i+1;said=0;
+            }
+          }
+          if(d>6){warning=true;leg.hint='“Lisuna, wait for me!” · Turn back toward Asha'}
+          if(d>9)leg.hint='“I’m taking the short way!” · Go back to her';
           if(away>4)return 'left';
         }
       },r=>{
@@ -536,16 +567,19 @@ HH.lisunaDays=(()=>{
       });
     }
     function home(){
+      const carrying=story.waterLeft!=null;
       at(L.asha,L.fold);
       stage(h=>{
         // At her door, facing Lisuna; the fold is up the hill behind Lisuna, so Asha looks past her at it.
         const q=L.asha,a=yaw(P,L.fold),ax=q.x+Math.cos(a)*1.2,az=q.z-Math.sin(a)*1.2,ay=gy(q),toAsha=c117Yaw(ax-P.x,az-P.z);
-        c117Cast('Asha Wren',ax,ay,az,toAsha+Math.PI,'carry',{talk:h.talk('Asha'),held:JAR_HELD});
-        c117Cast('Lisuna',P.x,P.y,P.z,toAsha,'watch',{talk:h.talk('Lisuna')});
+        c117Cast('Asha Wren',ax,ay,az,toAsha+Math.PI,carrying?'watch':'carry',{talk:h.talk('Asha'),held:carrying?null:JAR_HELD});
+        c117Cast('Lisuna',P.x,P.y,P.z,toAsha,carrying?'jar16':'watch',{talk:h.talk('Lisuna'),held:carrying?JAR_HELD:null});
         at3(SEEN[0],ax,ay+1.5,az);at3(SEEN[1],P.x,P.y+1.5,P.z);
         view(h,'home',at3(T,(ax+P.x)/2,(ay+P.y)/2+1.05,(az+P.z)/2),3,.45,toAsha+Math.PI/2,.3,2);
       },.64);
-      scene('The long way','Asha','She sets the jar down at her door and looks back up the hill, at the goat fold, for a long moment.\n\n“You walked me round that wall like it was a grave. I’m not going to ask tonight.” She picks the jar up again. “Tomorrow you’re going to tell me.”','guard',[
+      const kept=story.waterLeft>=75;
+      const gift=kept?'“When Aulinai carried it, she always drank the first mouthful and blamed the hill.”\n\nAsha tips the jar towards me. “Go on. I won’t tell.”':'She tips the jar. “We’ll have to come back in the morning. You’re coming with me.”\n\nI nod. I can’t tell her why I’m afraid to let her go alone.';
+      scene('The long way','Asha',carrying?gift:'She sets the jar down at her door and looks back up the hill, at the goat fold, for a long moment.\n\n“You walked me round that wall like it was a grave. I’m not going to ask tonight.” She picks the jar up again. “Tomorrow you’re going to tell me.”','guard',[
         ['Go home to Mother.',ending]
       ]);
     }
@@ -565,7 +599,7 @@ HH.lisunaDays=(()=>{
       at({x:L.gate.x+Math.cos(a)*1.18,y:gy(L.gate),z:L.gate.z-Math.sin(a)*1.18},L.fold);story.asha=null;
       bleat.play?.()?.catch?.(()=>{});
       stage(h=>fold(h,'attack'),.642);
-      scene('The peg','Lisuna','The peg is in the grass. Oswin is on her. The jar has rolled down into the thorns.\n\nAsha isn’t screaming. She’s saying his name, his house name, over and over, the way you’d wake someone.','fear',[
+      scene('The peg','Lisuna','The peg is in the grass. Oswin is on her. '+(story.waterLeft!=null?'I drop the jar. It cracks on the stones.':'The jar has rolled down into the thorns.')+'\n\nAsha isn’t screaming. She’s saying his name, his house name, over and over, the way you’d wake someone.','fear',[
         ['Pull Asha clear.',()=>bitten('asha')],
         ['Put your arm between them.',()=>bitten('lisuna')],
         ...(story.track==='call'?[['Risk the ferry call. Pull her away when he turns.',ferry]]:[])
@@ -694,6 +728,7 @@ HH.lisunaDays=(()=>{
       if(story.listen==='called')note('Oren Clay','Lisuna called out to me before I had finished feeding him.');
       if(story.fold==='told'){note('Oren Clay',story.listen==='away'?'Lisuna went to Dara without asking me.':'Lisuna told Dara about Oswin.');note('Dara Wren',story.account==='seen'?'Lisuna told me about my brother with the right endings.':'Lisuna said my brother asked for me. Nobody saw that.')}
       if(story.asha==='clear')note('Asha Wren','Lisuna called the ferry. She saved my arm. She knew he was there all along.');
+      if(story.asha==='safe'&&story.waterLeft!=null)note('Asha Wren',story.waterLeft>=75?'We shared the first drink on my doorstep.':'Tomorrow Lisuna owes me another trip to the spring.');
       if(story.asha==='safe')note('Asha Wren','Lisuna walked me home round the goat fold and would not say why.');
       if(story.asha==='asha')note('Asha Wren','Oswin bit me on the path under the fold. Lisuna knew he was there.');
       if(story.asha==='lisuna')note('Asha Wren','Lisuna put her arm between Oswin and me.');

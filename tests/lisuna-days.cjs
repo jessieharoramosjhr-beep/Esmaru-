@@ -169,6 +169,13 @@ for(const action of ['away','called','spotted']){
   assert.equal(r.story.listen,action);assert.equal(r.story.sawCloth,false);
   assert.equal(r.story.fold,action==='away'?'told':'kept');
 }
+for(const speed of [1.4,4]){
+  const steps=Array.from({length:50},()=>({x:100,y:20,z:130,vx:speed,vz:0,dt:.1}));
+  const r=playthrough([/prints/,/over the wall/,/Keep his secret/,/Promise/,/Take the jar/,/Mother/,/first landing/],{escort:steps});
+  assert.equal(r.story.asha,'safe');
+  assert.ok(Math.abs(r.story.waterLeft-(speed<2?100:60))<.01);
+  assert.ok(r.w.memories.some(m=>speed<2?m.includes('first drink'):m.includes('another trip')));
+}
 // Every checkpoint resumes into its own leg, and only days legs are claimed.
 {
   const w=world();

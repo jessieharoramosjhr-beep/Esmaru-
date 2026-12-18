@@ -238,7 +238,7 @@ const server=http.createServer((req,res)=>{
       await travel('treeline',false,{slow:true,steer:true});await shot('days-treeline');await step(/bowl/);await step(/Mother/);
     }else{
       await step(/Keep his secret/);await shot('days-peg');await step(/Promise/);
-      await travel('spring',false,{steer:true});await shot('days-spring');await step(/long way/);
+      await travel('spring',false,{steer:true});await shot('days-spring');if(process.env.JAR)await press(pad.DOWN);await step(process.env.JAR?/Take the jar/:/long way/);
       if(lost){
         await travel('escort',false,{abandon:true});await step(/Run/);
         await travel('rescue');await shot('days-attack');
@@ -260,7 +260,8 @@ const server=http.createServer((req,res)=>{
     const result=await ev('HH.shore18.state().lisuna');console.log(result);
     assert.equal(result.track,track?'call':undefined);
     assert.equal(result.listen,process.env.CALL?'called':'heard');
-    const {listen,sawCloth,track:trace,lamp,trust,cord,post,foldKnock,fold,account,treeline,asha,pace,strand,...first}=result;
+    if(process.env.JAR)assert.ok(result.waterLeft>=0&&result.waterLeft<=100);
+    const {pathLine,waterLeft,listen,sawCloth,track:trace,lamp,trust,cord,post,foldKnock,fold,account,treeline,asha,pace,strand,...first}=result;
     assert.deepEqual([lamp,trust,cord,post],secret?['dark',false,'wrist','guard']:['shielded',true,'home','alone']);
     assert.deepEqual({foldKnock,fold,account,treeline,asha},secret?{foldKnock:true,fold:'kept',account:undefined,treeline:undefined,asha:lost?(track?'clear':'asha'):'safe'}:{foldKnock:false,fold:'told',account:'seen',treeline:'bowl',asha:undefined});
     assert.deepEqual(first,secret?{...(lost?{lost:true}:{}),told:false,bread:false,knocked:false,noise:1,warning:'silent'}:{told:true,bread:true,offered:true,knocked:true,noise:0,warning:'boat'});
