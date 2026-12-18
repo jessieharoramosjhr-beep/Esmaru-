@@ -125,7 +125,8 @@ at the first landing · Mateo".
   so "Stay until first light" leads into a real dawn. Supper (17:24), the pursuit (16:54) and the lamp walks (20:24)
   are unchanged.
 - **Staging:** each scene's camera is searched once and then holds still. The lens stays clear of terrain, tree trunks
-  and crowns, tall plants (palm fronds, cardón, juniper), and shrubs (drawn meshes the terrain test cannot see), stands outside every round house's turf berm (`BERMR81`, 5.35 m
+  and crowns, tall plants (palm fronds, cardón, juniper) and crop plots, measured as room outside each by species
+  (`lisunaLensRoom`, 055zzzb), and shrubs (drawn meshes the terrain test cannot see), stands outside every round house's turf berm (`BERMR81`, 5.35 m
   from the centre, plus a metre for the thatch), and looks over the fold wall, never through it. It aims a
   little below the actors, so they stand above the dialogue panel. A villager frozen by the paused day who stands where
   a scene is staged is hidden for that scene only.

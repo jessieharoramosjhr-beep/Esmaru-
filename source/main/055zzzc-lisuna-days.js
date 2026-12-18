@@ -77,7 +77,8 @@ HH.lisunaDays=(()=>{
     for(let i=0;i<seen;i++)if(!lawLOS(x,y,z,SEEN[i].x,SEEN[i].y,SEEN[i].z))return false;
     // The stone wall is a drawn mesh, not terrain: a lens near it must look over it (wall top about 0.95 m).
     if(ring&&Math.hypot(x-ring.x,z-ring.z)<4.2&&y<c117Gy(ring.x,ring.z)+1.75)return false;
-    if(typeof lisunaLensInTree==='function'&&lisunaLensInTree(x,y,z))return false;
+    // Out of crowns and stems (055zzzb), except in the last pass, which keeps only terrain and the wall.
+    if(props&&typeof lisunaLensInTree==='function'&&lisunaLensInTree(x,y,z))return false;
     for(const tr of treeCanopies){
       if(tr.felled||Math.abs(tr.x-x)>12||Math.abs(tr.z-z)>12)continue;
       for(let u=0;u<=.85;u+=.17){const px=x+(t.x-x)*u,pz=z+(t.z-z)*u;if(Math.abs(tr.x-px)<.9&&Math.abs(tr.z-pz)<.9)return false}
