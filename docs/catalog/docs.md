@@ -13,10 +13,12 @@ Maintenance: every tracked path in this group is listed with a role and action. 
 | [docs/CAVE-DIALOGUE.md](../CAVE-DIALOGUE.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/CAVES-PLAN.md](../CAVES-PLAN.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/CAVES.md](../CAVES.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
+| [docs/CINEMATIC-EMOTION.md](../CINEMATIC-EMOTION.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/CONTROLLER.md](../CONTROLLER.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/COOKING.md](../COOKING.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/DEV-TOOLS.md](../DEV-TOOLS.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/FIRE.md](../FIRE.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
+| [docs/FIRST-ENCOUNTER.md](../FIRST-ENCOUNTER.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/INDEX.md](../INDEX.md) | Instruction or index | Update when paths, process or linked sources change. |
 | [docs/INVASIVES.md](../INVASIVES.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/IPHONE.md](../IPHONE.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
@@ -25,15 +27,18 @@ Maintenance: every tracked path in this group is listed with a role and action. 
 | [docs/LISUNA-DAYS.md](../LISUNA-DAYS.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/LISUNA-FIRST-NIGHT.md](../LISUNA-FIRST-NIGHT.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/LISUNA-HANDOFF.md](../LISUNA-HANDOFF.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
+| [docs/LISUNA-MISSION-PASS.md](../LISUNA-MISSION-PASS.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/LISUNA-OPENING.md](../LISUNA-OPENING.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/LISUNA-PLAN.md](../LISUNA-PLAN.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/LISUNA.md](../LISUNA.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/MISSION-CRAFT.md](../MISSION-CRAFT.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
+| [docs/PALE-BITE.md](../PALE-BITE.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/PALE-FACES.md](../PALE-FACES.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/PALE-FEEDING.md](../PALE-FEEDING.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/PALE-PERFORMANCE.md](../PALE-PERFORMANCE.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/PLANTS.md](../PLANTS.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/RIVER-BATHING.md](../RIVER-BATHING.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
+| [docs/ROCKSTAR-STANDARD.md](../ROCKSTAR-STANDARD.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/SEA-CAVES.md](../SEA-CAVES.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/TEST-CRASH.md](../TEST-CRASH.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../THE-WEIGHT-OF-A-NAME.md) | Detailed design/research/plan or handoff | Update purpose-specific instructions, source, status and relevant brief. |

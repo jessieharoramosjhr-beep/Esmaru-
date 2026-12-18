@@ -24,6 +24,7 @@ const PALE_CAPTURE = (() => {
   function choose(pale, uid, now) {
     const a = pale && pale.act; if (!a) return null;
     if (['reaction', 'carry', 'snatch'].includes(a.phase) || pale.crying69) return null;
+    if (a.phase === 'watch16') return {name:'watch',t:a.t,loop:true,body:true};
     if (a.phase === 'feeding') return {name:a.clip || 'feastFront',t:a.t || 0,loop:true,body:true};
     if (a.phase === 'wave') return { name: 'beckon', t: a.t || 0, loop: false, body: true };
     if (a.phase === 'backstep') return { name: 'backstep', t: a.t || 0, loop: true, body: true };

@@ -58,7 +58,7 @@ HH.firstNight=(()=>{
     score.loop=true;score.volume=Math.min(1,S.volume*.48);
     if(S.music)score.play().catch(()=>{});
     let observed=0,failures=0,watch=false,alert=0,watchTime=0,retreat=0,chase=null,focus=0,choices=[],last=performance.now(),paint=0,closed=false,timer,walk=null,until=0,stick=0;
-    let reel=null,liveBeat=null,musicAt=performance.now();
+    let direction=null,reel=null,liveBeat=null,musicAt=performance.now();
     function select(i){
       focus=(i+choices.length)%choices.length;
       const buttons=el('nav').children;
@@ -168,6 +168,7 @@ HH.firstNight=(()=>{
       }
     }
     function low(){
+      if(direction?.locked())return false;
       if(reel){reel.v.low=!reel.v.low;el('nav').firstChild.textContent=reel.v.low?'Rise · B':'Crouch · B';return true}
       if(!walk&&!watch&&!chase)return false;
       crouch111(!CB.crouch);return true;
@@ -332,7 +333,7 @@ HH.firstNight=(()=>{
     // Lisuna's act goes on for days (055zzzc). This chapter keeps the island, the pad and the checkpoint.
     function days(resume){
       HH.lisunaDays.play({story,island,scene,knock,el,perform,
-        clock:()=>clock,onFrame:fn=>{liveBeat=fn},
+        direct:fn=>{direction=fn},clock:()=>clock,onFrame:fn=>{liveBeat=fn},
         checkpoint:leg=>island.checkpoint({leg,story:{...story}}),
         travel(id,dest,o,done){
           chase=true;stick=-1;
@@ -342,16 +343,19 @@ HH.firstNight=(()=>{
       },resume);
     }
     function input(k){
-      if(closed||chase||reel||walk?.crawl)return;
+      if(closed||direction||chase||reel||walk?.crawl)return;
       if(k===0)choices[focus][1]();
       else if(k)select(focus+k);
     }
     function frame(g,buttons,prev){
-      const music=S.music?S.volume*(island.mix.quiet?.075:chase?.30:.16):0;
+      const music=S.music&&!direction?S.volume*(island.mix.quiet?.075:chase?.30:.16):0;
       score.volume+= (music-score.volume)*Math.min(1,(performance.now()-musicAt)/220);
       musicAt=performance.now();
+      if(direction&&!document.hidden)direction.input(buttons,prev);
+      if(direction&&document.hidden){last=performance.now();return}
       if(chase){island.follow(g,buttons);return}
       const now=performance.now(),dt=Math.min(.18,(now-last)/1000);clock+=dt;last=now;
+      if(direction){direction.tick(dt);if(direction&&!chase)island.paint();return}
       if(reel){
         if(!document.hidden)reelFrame(g,buttons,prev,dt);
         if(reel){paint=now;island.paint()}
@@ -384,7 +388,8 @@ HH.firstNight=(()=>{
       Object.assign(story,saved.story);
       if(HH.lisunaDays.owns(saved.leg))days(saved.leg);else depart(saved.leg,true);
     }else supper();
-    return {frame,input,exit,low,moving:()=>!!chase||watch||!!reel,key(e){
+    return {frame,input,exit,low,moving:()=>!!direction||!!chase||watch||!!reel,key(e){
+      if(direction&&direction.key(e))return;
       if(reel&&!e.repeat&&(e.code==='KeyX'||e.code==='KeyY'))return stopReel(e.code==='KeyX'?'called':'away');
       if(e.code==='KeyC'&&!e.repeat)low();else if(watch&&e.key==='Enter'&&!e.repeat)input(0);else island.key(e)}};
   }

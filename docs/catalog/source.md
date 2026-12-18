@@ -225,6 +225,10 @@ Maintenance: every tracked path in this group is listed with a role and action. 
 | [source/main/055zzza-aulinai.js](../../source/main/055zzza-aulinai.js) | Canonical ordered game module | Keep load order; update INDEX row, brief, build and test. |
 | [source/main/055zzzb-island-night.js](../../source/main/055zzzb-island-night.js) | Canonical ordered game module | Keep load order; update INDEX row, brief, build and test. |
 | [source/main/055zzzc-lisuna-days.js](../../source/main/055zzzc-lisuna-days.js) | Canonical ordered game module | Keep load order; update INDEX row, brief, build and test. |
+| [source/main/055zzze-lisuna-talk.js](../../source/main/055zzze-lisuna-talk.js) | Canonical ordered game module | Keep load order; update INDEX row, brief, build and test. |
+| [source/main/055zzzf-lisuna-cinema.js](../../source/main/055zzzf-lisuna-cinema.js) | Canonical ordered game module | Keep load order; update INDEX row, brief, build and test. |
+| [source/main/055zzzg-first-encounter.js](../../source/main/055zzzg-first-encounter.js) | Canonical ordered game module | Keep load order; update INDEX row, brief, build and test. |
+| [source/main/055zzzh-close-combat.js](../../source/main/055zzzh-close-combat.js) | Canonical ordered game module | Keep load order; update INDEX row, brief, build and test. |
 | [source/main/056-close-and-service-worker.js](../../source/main/056-close-and-service-worker.js) | Canonical ordered game module | Keep load order; update INDEX row, brief, build and test. |
 | [source/main/AGENTS.md](../../source/main/AGENTS.md) | Instruction or index | Update when paths, process or linked sources change. |
 | [source/main/INDEX.md](../../source/main/INDEX.md) | Instruction or index | Update when paths, process or linked sources change. |

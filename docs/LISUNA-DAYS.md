@@ -2,8 +2,8 @@
 
 **Maintenance — [Story Script](briefs/current/STORY-SCRIPT.md), [Game Bible](briefs/current/GAME-BIBLE.md).** Preserve branch/POV, time, author decisions and dialogue; update cast/memory, implementation/verification separately. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
 
-Lisuna's act no longer cuts to Mateo after the first oar. She plays two more days on the same island, then the story
-goes back three nights to the first landing as Mateo. Code: `source/main/055zzzc-lisuna-days.js` (with small hooks in
+Lisuna's act no longer cuts to Mateo after the first oar. She plays two more days on the same island, then the required
+[first encounter and aftermath](FIRST-ENCOUNTER.md) follows. Rewind to the landing as Mateo after the refuge. Code: `source/main/055zzzc-lisuna-days.js` (with small hooks in
 `055zzz6` and `055zzzb`). Tests: `tests/lisuna-days.cjs`, `tests/lisuna-night.cjs`.
 
 Claims are tagged **[S]** (sourced: research, the briefs, story/cast.json or Jessie's direction) or **[G]** (a game
@@ -54,8 +54,16 @@ From docs/LISUNA-HANDOFF.md ("Story constraints from Jessie"):
   [PMC10897890](https://pmc.ncbi.nlm.nih.gov/articles/PMC10897890)); indigenous goats show continuity from Roman times
   with North African lineages ([iScience 2025, ULPGC](https://accedacris.ulpgc.es/bitstream/10553/156318/1/1-s2.0-S2589004225020322-main.pdf)).
   Overview: [Mitchell 2024, Journal of Archaeological Research](https://link.springer.com/article/10.1007/s10814-023-09186-y).
-- **[G]** The game's fold is a small round dry-stone wall (two courses, about 0.9 m), its gap facing the houses, with a
-  tethering post. It is chosen from the terrain: dry, uphill of the Reed House, near trees, away from doors (10 m),
+- **[S, excerpt]** Canarian dry stone (*albarrada*, *pared seca*) is laid without mortar or any binder; small stones and
+  flakes (*ripio*) are wedged between the stones to steady them, and the width depends on the wall's use (Acosta
+  Trujillo, *El arte de la piedra seca en Canarias*, UPV). The biggest stones go at the bottom (Consumer.es), and the
+  upper courses rise while the back is filled with rubble (Gremi de Margers). These come from search excerpts on 18 Dec
+  2026; the article pages were blocked by the network allowlist and were not read in full.
+- **[G]** The game's fold is a small round dry-stone wall (about a metre high, radius 2.3 m), its gap facing the houses,
+  with a tethering post. Since 18 Dec it is built as a coursed wall, not blobs (`stoneRing16`): two faces of flat basalt
+  in four courses that get lower and thinner as they rise; joints broken from course to course, with wedges in some
+  joints; an occasional red scoria stone; a cope of through-stones across the top; and long through-stones at the ends
+  of the gap. It is one baked mesh (about 3,800 triangles); top 1.02 m, gap 1.6 m. The fold is chosen from the terrain: dry, uphill of the Reed House, near trees, away from doors (10 m),
   house centres (12 m) and the spring, level to a block out to 3.6 m (so no built wall or terrace hides it), clear of
   shrubs, and reachable by the pathfinder, so a reload finds the same place. The treeline for day three is a standing
   tree well away from doors; the group stops 3 m short of it on ground level enough for four people.
@@ -193,14 +201,28 @@ name. Once Mateo's clock has passed that morning (first arrival + 2 days), `quie
 `S118.voice['kin:oswin']` (Potter's House) and `['kin:oswin2']` (Reed House) quiet, by `orig.dara-wren`, where
 `treeline`. The record is saved by 033 with the rest of S118, so older saves simply lack it until that morning passes.
 
-**[S] The Pale bite: "Infects; turn only at death"**, and the infection is **"a fever that can kill"**. The wound festers
-in stages over days. Untreated it can kill, and then the bitten turn. Island care (cleaning, sameli smoke, cautery)
-improves the odds but never makes it safe. It hooks into SICK16. Research into wound fever and conquest-era care comes
-before the build, in its own doc.
+**[S] The Pale bite: "Infects; turn only at death"**, and the infection is **"a fever that can kill"**. Later the same
+day Jessie made it harder:
+- [S] "When you turn pale, that means that you did die." Turning is dying, never a change in a living person.
+- [S] "The infection should kill about 95 percent of the time."
+- [S] "They can make it if the cure give them some of their blood (which bffr will the really want to) so unless you're
+  close to them or you kill them." The cure is a bearer's blood, given by someone who loves you or taken from their body.
+- [S] "Dying with the infection should make you pale." Dying infected of anything (a fall, a blade, hunger) wakes Pale.
+
+The research, the rules and the open questions are in `docs/PALE-BITE.md`. **Status, 18 Dec 2026:** BITE16
+(`055zzzd-the-bite.js`) is built, but it is held back from the side branches until its controller test passes (see
+LISUNA-HANDOFF.md). Until then the treeline night's call to `BITE16.bite` does nothing, and the bite under the fold is
+a wound in the story text only.
+[G] Island care (cleaning, sameli smoke, cautery, *Nurse*) slows the fever and buys time to reach a bearer. It does not
+change the 95% roll.
 
 **[S] If Lisuna takes the bite: "Hides it; it can kill her."** She lives on in Mateo's world with the wound going
 through its stages. Ralena knows (she smells the cloth), and others may find out. Lisuna can die and turn, and the
-player can help or fail to.
+player can help or fail to. [G] In the build: when the treeline night ends with Asha or Lisuna under the fold, 055zzzc
+calls `BITE16.bite` on her ("Oswin Reed", "the path under the fold"). Lisuna's bite line hides it ("It's nothing. A goat
+caught me on the wall."). Her only way through is a bearer's blood, and the two bearers are Originals who must love her
+or be killed for it. [G] Open: an Original who rolled immune at landfall (30%) shrugs the bite off, so on some seeds
+Lisuna's bite stays a wound. Asked in `docs/PALE-BITE.md` §6.
 
 **[S] Who a bite infects: "Everyone, player too."** Villagers, crew, family and the player. A player who dies infected
 gets the canon choice (`death63(turned)` in 044); an NPC who dies infected turns.
@@ -209,3 +231,14 @@ gets the canon choice (`death63(turned)` in 044); an NPC who dies infected turns
 kind `lisunaDays`, so Oren's or Asha's second memory of the same day was dropped (for example "called out to me" and
 "told Dara about Oswin"). Each note now has its own kind. `tests/lisuna-days.cjs` checks it on the stepped-away, called,
 told branch; the old code fails that check.
+
+## 12. Talk on the way (18 Dec 2026)
+
+[G] Every walk in her act now carries talk and her thoughts, built in `055zzze-lisuna-talk.js`. The long way is where the
+detail is. Asha talks while she walks level with Lisuna. She is cut off when Lisuna runs ahead, and says why when Lisuna
+comes back. She asks why they go round by the stones, and Lisuna can lie ("The path under the fold is washed out") or say
+nothing. If Lisuna lies, Asha's door line catches it ("I filled this jar from that side this morning") and Ralena hears
+of it. On the rope walk Oren talks to Oswin the whole way and ends with "I kept it dry, Osi", which answers Oswin's door
+line. In the free afternoon, places speak, but the first strand stays silent so Aulinai's body is not hinted. The lines,
+rules and next waves are in [LISUNA-MISSION-PASS.md](LISUNA-MISSION-PASS.md), and the research is in
+[ROCKSTAR-STANDARD.md](ROCKSTAR-STANDARD.md). The new lines are English stand-ins, and they need Jessie's check.

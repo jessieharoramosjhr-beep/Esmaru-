@@ -91,19 +91,24 @@ const LISUNA_BODY = (() => {
     prog = L116.mk0(`precision highp float;
  attribute vec3 aP,aN;attribute vec2 aUV;attribute vec4 aJ,aW,aM;
  uniform mat4 uVP;uniform vec3 uCam,uO[26];uniform vec2 uFace;uniform float uMorph;
- varying vec2 vUV;varying vec3 vN,vP;varying float vD;
+ varying vec2 vInjury;varying vec2 vUV;varying vec3 vN,vP;varying float vD;
  ${rig97BoneSrc()}
  void main(){vec3 p0=aP;p0.yz+=aM.xy*uFace.x*uMorph;p0.yz+=aM.zw*uFace.y*uMorph;
  mat4 A=boneAt(aJ.x),B=boneAt(aJ.y),C=boneAt(aJ.z),D=boneAt(aJ.w);
  vec4 p=(A*vec4(p0-uO[int(aJ.x+.5)],1.))*aW.x+(B*vec4(p0-uO[int(aJ.y+.5)],1.))*aW.y+(C*vec4(p0-uO[int(aJ.z+.5)],1.))*aW.z+(D*vec4(p0-uO[int(aJ.w+.5)],1.))*aW.w;
  vN=normalize((A*vec4(aN,0.)).xyz*aW.x+(B*vec4(aN,0.)).xyz*aW.y+(C*vec4(aN,0.)).xyz*aW.z+(D*vec4(aN,0.)).xyz*aW.w);
+ // Rest coordinates of the eye and lip morphs, so the injury follows the skinned face.
+ vInjury=vec2(1.-smoothstep(.24,1.,length((aP-vec3(.032,1.483,-.063))/vec3(.047,.037,.043))),
+               1.-smoothstep(.25,1.,length((aP-vec3(.016,1.425,-.069))/vec3(.014,.022,.023))));
  vP=p.xyz;vUV=aUV;vD=length(p.xyz-uCam);gl_Position=uVP*p;}`,
  `${deriv ? '#extension GL_OES_standard_derivatives : enable\n' : ''}precision highp float;
- uniform sampler2D uAlbedo;uniform vec3 uLight,uSky,uCam,uHairC;uniform float uAmbient,uLevel,uKeyStrength,uDirt,uBlood,uWet,uAlpha,uFeet,uHair,uRough;
- varying vec2 vUV;varying vec3 vN,vP;varying float vD;${FOGF}
+ uniform float uInjury;uniform sampler2D uAlbedo;uniform vec3 uLight,uSky,uCam,uHairC;uniform float uAmbient,uLevel,uKeyStrength,uDirt,uBlood,uWet,uAlpha,uFeet,uHair,uRough;
+ varying vec2 vInjury;varying vec2 vUV;varying vec3 vN,vP;varying float vD;${FOGF}
  void main(){vec3 n=normalize(vN);
  ${deriv ? `if(uHair>.5){vec3 pX=dFdx(vP),pY=dFdy(vP);vec2 tX=dFdx(vUV),tY=dFdy(vUV);vec3 T=pX*tY.y-pY*tX.y,B=-pX*tY.x+pY*tX.x;float inv=inversesqrt(max(dot(T,T),dot(B,B))+.000001);vec3 nm=texture2D(uAlbedo,vUV).xyz*2.-1.;n=normalize(n*max(.2,nm.z)+(T*inv*nm.x+B*inv*nm.y)*.7);}` : ''}
  vec3 c=uHair>.5?uHairC*7.:texture2D(uAlbedo,vUV).rgb;
+ c=mix(c,vec3(.135,.044,.064),vInjury.x*uInjury*.65);
+ c=mix(c,vec3(.21,.009,.006),vInjury.y*smoothstep(.45,.9,uInjury));
  float diff=max(0.,(dot(n,normalize(uLight))+.15)/1.15);
  vec3 lit=uSky*max(.16,uAmbient)*.55+vec3(1.,.94,.84)*diff*max(.1,uKeyStrength)*.95;
  float h=vP.y-uFeet,grain=.5+.5*sin(vP.x*127.+vP.z*47.)*sin(vP.y*139.);
@@ -137,6 +142,9 @@ const LISUNA_BODY = (() => {
     gl.uniform3fv(u.uLight, key); gl.uniform3fv(u.uSky, L.sc || [1, 1, 1]); gl.uniform1f(u.uAmbient, L.amb ?? .4); gl.uniform1f(u.uLevel, L.lvl ?? 1);
     gl.uniform1f(u.uKeyStrength, L.sunF ?? 1); gl.uniform1f(u.uAlpha, L.a ?? 1); gl.uniform1f(u.uFeet, y);
     const old = huProg(); for (const k of ['uDirt', 'uBlood']) gl.uniform1f(u[k], old.u[k] ? Number(gl.getUniform(old.p, old.u[k])) || 0 : 0);
+    const injury = opts?.face?.encounter16 || 0;
+    gl.uniform1f(u.uInjury, injury);
+    if (injury) gl.uniform1f(u.uDirt, injury * .72);
     gl.uniform1f(u.uWet, old.u.uBathWet ? Number(gl.getUniform(old.p, old.u.uBathWet)) || 0 : 0);
     const f = face(t || 0, !!(opts && opts.talk)); gl.uniform2f(u.uFace, f[0], f[1]);
     const hc = data.hairColor || [.01, .006, .005]; gl.uniform3f(u.uHairC, hc[0], hc[1], hc[2]);

@@ -17,7 +17,7 @@
 
 ## Original reference library
 
-[Briefs and their searchable text companions](briefs/README.md). The supplied Word/PDF documents remain unchanged. Earlier release notes are history, not the current version of every system.
+[Briefs and their searchable text companions](briefs/README.md). The supplied Word/PDF documents are updated only with new release sections; each has a regenerated searchable text with its SHA-256. Earlier release notes are history, not the current version of every system.
 
 ## Topic folders
 

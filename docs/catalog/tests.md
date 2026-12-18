@@ -22,6 +22,7 @@ Maintenance: every tracked path in this group is listed with a role and action. 
 | [tests/caves-carve.cjs](../../tests/caves-carve.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/caves-look.cjs](../../tests/caves-look.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/caves-play.cjs](../../tests/caves-play.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
+| [tests/close-combat.cjs](../../tests/close-combat.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/coast-hazards.cjs](../../tests/coast-hazards.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/controller-alvaro.cjs](../../tests/controller-alvaro.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/controller-carry-bath-clothing.cjs](../../tests/controller-carry-bath-clothing.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
@@ -34,10 +35,12 @@ Maintenance: every tracked path in this group is listed with a role and action. 
 | [tests/don-alvaro-retopo.cjs](../../tests/don-alvaro-retopo.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/dragon-tree.cjs](../../tests/dragon-tree.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/eagle-eye.cjs](../../tests/eagle-eye.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
+| [tests/encounter-pad.cjs](../../tests/encounter-pad.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/fire-bite.cjs](../../tests/fire-bite.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/fire-hands.cjs](../../tests/fire-hands.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/fire-look.cjs](../../tests/fire-look.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/fire.cjs](../../tests/fire.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
+| [tests/first-encounter.cjs](../../tests/first-encounter.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/first-strand.cjs](../../tests/first-strand.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/first-touch.cjs](../../tests/first-touch.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/fog-lite.cjs](../../tests/fog-lite.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
@@ -49,12 +52,16 @@ Maintenance: every tracked path in this group is listed with a role and action. 
 | [tests/keilan-check.cjs](../../tests/keilan-check.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/lisuna-audio.cjs](../../tests/lisuna-audio.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/lisuna-body.cjs](../../tests/lisuna-body.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
+| [tests/lisuna-cinema-play.cjs](../../tests/lisuna-cinema-play.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
+| [tests/lisuna-cinema.cjs](../../tests/lisuna-cinema.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/lisuna-days.cjs](../../tests/lisuna-days.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/lisuna-film.cjs](../../tests/lisuna-film.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/lisuna-life.cjs](../../tests/lisuna-life.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/lisuna-night.cjs](../../tests/lisuna-night.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/lisuna-route.cjs](../../tests/lisuna-route.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/lisuna-shore.cjs](../../tests/lisuna-shore.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
+| [tests/lisuna-talk-play.cjs](../../tests/lisuna-talk-play.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
+| [tests/lisuna-talk.cjs](../../tests/lisuna-talk.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/lisuna-vigil.cjs](../../tests/lisuna-vigil.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/lisuna-warning.cjs](../../tests/lisuna-warning.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |
 | [tests/living-web.cjs](../../tests/living-web.cjs) | Test or harness | Keep expected observable result and command; record actual status and limits. |

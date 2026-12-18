@@ -1,0 +1,57 @@
+# First encounter • live handoff
+
+Work branch gameplay/first-light-landing, starting at 6a9ae6d. Scope is the scene in the existing campaign. No changes to main.
+
+## Current status
+
+The required path runs from Three nights through Follow the Castilian from the first landing, the first encounter and the refuge, then returns to the campaign rewind. Continue from this branch. Build with python3 build.py and check the tracked bundle with node --check game/hollow-hearth.js. Run node tests/close-combat.cjs and node tests/first-encounter.cjs. Use CHROME to override the Chromium path.
+
+At 99942ee the virtual Xbox run passed through the last line and founder restoration with no page errors on seed 905357006. The checks include the captured watch, failed ambush and grip, heavy miss, emergency step, LT, both shoulders, manual RT counter, virtual vibration, unarmed hit, retry, pickup, choice, treatment, stealth retry, knife and single tap. The next cut reframes the watch, lowers the grip, drops the bone in an arc, slows the injured walk home and selects the correct camera on a flight resume. Build, syntax and diff checks passed. Recapture in progress. Hardware, other island seeds, an uninterrupted full campaign and checkpoint reloads remain separate checks.
+
+## Sources and decisions
+
+- [S] Jessie’s Esmaru First Encounter & Aftermath v11, sections 01–11 and the three supplied nine-frame boards. Follow the side-on line of action from the low launch through the throw and loss of the bone. The third person enters from in front of Mateo. The story switches back on victory. No name or backstory is given to this Pale One.
+- [S] docs/briefs/Esmaru-v1.10-Game-Bible.docx, 18 December update, and CINEMATIC-EMOTION.md on listening and reaction holds. Preserve the quiet after the fight. Castilian is provisional. Use the script's English performance text for private speech and silent thought pending the Language Brief review. No recordings accompanied v11.
+- [S] Reference Art Brief, The Pale Ones, and LISUNA.md. Use the game's turned look, Lisuna's native rig and the founder, and the same mother entity as supper. See LISUNA-DAYS.md for the existing strand discovery. Preserve what the player knows.
+- [S] Gameplay and Controller Brief and the more recent body controls in 055zzz1. Physical A jumps, RT strikes, Y reaches, B crouches, LT guards and shoulders evade.
+- [G] The mandatory encounter starts at the three-night junction before the rewind. Preserve the earlier inventory. The refuge is a proposal on the island. Defeat does not declare a death in the earlier timeline.
+- [G] Hand-posed animation from the boards, as in the fold. No new historical claims or motion capture files. The code uses the existing rig, travel, story checkpoint, cinema lighting and camera. See also https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#geometry for the face morph convention used by the Lisuna rig.
+
+## Checkpoint history
+
+The entries below record each build. Use the current status above for the latest results.
+
+## Playable checkpoint
+
+[S] Jessie chose the deliberate push followed by fear of what it reveals, a fight after a watchful pause, Ralena stopping short of the father's history and all three refuge beats. The two taps are established in LISUNA-DAYS.md. [G] The daughter steps toward safety before returning to push. The mother leaves a sentence hanging. Lisuna sets down the blade and gives one tap. No second tap or invented answer.
+
+- 055zzzg-first-encounter, the 055zzz6 director hook, 055zzzb travel and stage, 055zzzc junction and 055zzz7 facial shading. Follow the Castilian at Three nights. Pending legs are ambush, paleFight, flight, homeward and escape. A advances spoken captions. English thoughts never set talk. No audio dialogue track or timing data was supplied.
+- ESBUILD=/tmp/buildtools/node_modules/.bin/esbuild python3 build.py and node --check game/hollow-hearth.js passed. Node checks passed for lisuna-days, lisuna-vigil, lisuna-route, lisuna-shore, lisuna-warning, first-strand, low-run, wild-voices, lisuna-talk and lisuna-cinema.
+- First controller run on seed 905357006 passed the opening through Mateo's bone pickup, combat and Lisuna's return. Inspected three captures. Found a hidden contextual prompt and weak sunset lighting. A second build adjusts those and includes the new story directions. Run node tests/first-encounter.cjs for the longer test through the final signal, still in progress.
+- Open checks include additional seeds, hardware, touch, continued saves and the general regressions. Preview animation is hand posed. The brief does not fix map coordinates.
+
+## Controller pass and continuity
+
+At a55aa00 the full Xbox fixture passed with no page errors. It drove the stick to the Castilian, jumped and struck, caught the grip, advanced the scene, picked up the bone, defeated the stranger, ran to shelter, walked home, evaded Ralena and reached the refuge. It checked the founder was restored. The six qa/lisuna/encounter-* images are sampled renders on 905357006. Run one software browser at a time. This is a fixture from the ambush save, not a test of the entire preceding campaign.
+
+The captures exposed an outfit swap while Lisuna is active, the ground solver pulling her down during the leap, the turn lag after a cut, and a low subject at the refuge. This checkpoint corrects those issues with a founder check in 055zy, the airborne and belt flags in 031 and shot positioning in 055zzzg. Build and syntax passed. Recapture after the changes. The coat asset includes a decorative dagger. Only the separate usable prop changes hands.
+
+Next wave requested by Jessie: grounded combat throughout the game with late shoulder sidesteps and counters. Test the extra pad inputs, refresh the relevant briefs and document the findings here. Side branch only.
+
+## Combat work in progress
+
+[S] Jessie requests weight, late sidesteps and counters throughout Esmaru. The physical mapping is in 055zzz1. The existing guard, contact and riposte rules live in 007, the martial timing window in 008 and the Original opponents' special moves in 027. For controller feedback see the W3C Gamepad Extensions draft at https://w3c.github.io/gamepad/extensions.html and the game's existing rumble and Haptics checks in 055zzzf.
+[G] The following is game tuning, not a historical claim. A lateral step just before contact lets the attacker commit past the player. A retreat, an early step and a second enemy do not inherit the opening. The previous perfect block stays intact. Use the same timing check for Mateo's tutorial and normal melee.
+
+## Required route and counter checkpoint
+
+[S] Jessie's follow-up makes the encounter mandatory before the rewind. No earlier landing mission interrupts the return to Lisuna. The Pale must attack. Use Jessie's body data as documented in PALE-PERFORMANCE.md, IMG_2510 watch, IMG_2511 stalk and IMG_2512 left/right rake. Use a short manual RT counter window with a sharp pulse and a costly way out of a heavy miss.
+[G] 055zzzh wraps the ordinary combat functions. A last 190 ms lateral step offers 720 ms to counter. The encounter also teaches the existing perfect LT guard. A missed heavy adds 230 ms and leaves the weapon side open. A step out costs 26 instead of 14 stamina and the guard stays down. The encounter uses a separate temporary stamina pool so the founder's earlier state survives the rewind.
+
+The Xbox run before adding the capture selection and costly miss passed detection, missed grip, LT guard, LB and RB, RT counter, unarmed damage, death, retry and pickup. The ordinary combat Node test and updated day-three test passed. Recheck the new version with node tests/first-encounter.cjs. It shares tests/encounter-pad.cjs with tests/lisuna-night.cjs. Verify haptic hardware separately.
+
+At 367632c the new test read the prop state on the final line and found the knife still held when the renderer skipped the placement frame. The next checkpoint moves placement to the start of the look beat. It also requests the haptic pulse when the chapter sees a pad before the normal HUD sets PAD.on. The virtual actuator now checks for the 82 ms request. Build, syntax and tests/close-combat.cjs pass. Full pad rerun pending.
+
+## Briefs
+
+The current directions now lead the game bible, reference art, gameplay and controller, language, music and development documents under docs/briefs. Earlier pages remain available. Read the new sections first. The historical Mainland Peoples material did not change. Both Word archives passed ZIP checks and reopened with the new heading. All four updated PDFs reopened with one additional page. The controller page was rendered and inspected. The playtest contact sheet and log will follow the latest controller run.

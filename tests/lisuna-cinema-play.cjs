@@ -1,0 +1,199 @@
+// The cinema layer of Lisuna's act (055zzzf, HH.lisunaCinema), played on the virtual Xbox pad. PART picks the beat:
+//   PART=bite (default): run to the fold, Oswin is on Asha. The decision scene pushes in. A tap of A on "Put your arm
+//     between them" does nothing; holding A commits, and the bite drops the island's sound to a ring, a heartbeat and
+//     breath.
+//   PART=strand: the free afternoon. Go to the first strand: the knock learned on the first night is offered, and
+//     nothing answers it.
+//   PART=hold: Dara's door. Say "He asked for you" and the camera cuts to Dara and holds on her (a reaction hold).
+//   PART=name: lead Oswin to the trees on the rope. Hurrying rumbles the pad. At the trees the true name is unheard: the
+//     island falls silent while Dara speaks.
+// Screenshots go in qa/lisuna-cinema/.
+// Run from the repository root: ISLAND_SEED=905357006 FULL=0 PART=bite node tests/lisuna-cinema-play.cjs
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
+const {chromium}=require('playwright'),pad=require('./xbox-pad.cjs');
+const root=path.resolve('game'),OUT='qa/lisuna-cinema',PART=process.env.PART||'bite';
+const server=http.createServer((req,res)=>{
+  const f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+  if(!f.startsWith(root+path.sep)){res.writeHead(403);return res.end()}
+  fs.readFile(f,(e,b)=>{
+    if(e){res.writeHead(404);return res.end()}
+    const mime={'.js':'text/javascript','.mp4':'video/mp4','.m4a':'audio/mp4','.html':'text/html','.css':'text/css','.json':'application/json'};
+    res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.end(b);
+  });
+});
+const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
+(async()=>{
+  await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
+  const browser=await chromium.launch({...(process.env.CHROME?{executablePath:process.env.CHROME}:{}),args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
+  let failed=false;
+  try{
+    const ctx=await browser.newContext({viewport:{width:1040,height:620},serviceWorkers:'block'});
+    await pad.install(ctx);
+    if(process.env.ISLAND_SEED)await ctx.addInitScript(v=>{window.__seed=v},Number(process.env.ISLAND_SEED));
+    await ctx.addInitScript(()=>{
+      window.__HH_TEST=1;
+      localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:1,reduce:true}));
+      const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;render=function(){if(window.__paint){window.__paint=false;originalRender()}}')}},10);
+      // A pad that can rumble, so the rope's rumble is measured where the game sends it.
+      const id2=setInterval(()=>{if(window.__pad){clearInterval(id2);window.__rumbles=[];window.__pad.vibrationActuator={playEffect:(t,o)=>{window.__rumbles.push(o);return Promise.resolve()}}}},10);
+    });
+    const page=await ctx.newPage(),errors=[];
+    page.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});
+    page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text())){console.log(m.text());errors.push(m.text())}});
+    const ev=s=>page.evaluate(s=>__fix111.ev(s),s);
+    const J=async s=>JSON.parse(await ev('JSON.stringify('+s+')'));
+    const press=b=>pad.press(page,b,95);
+    const shot=async name=>{
+      await page.evaluate(()=>window.__paint=true);
+      await page.waitForFunction(()=>!window.__paint,null,{timeout:90000});
+      fs.mkdirSync(OUT,{recursive:true});
+      await page.screenshot({path:path.join(OUT,name+'.png'),timeout:120000});
+      console.log('shot',name);
+    };
+    const cine=()=>J('HH.lisunaCinema.debug()');
+    const paint=async()=>{await page.evaluate(()=>window.__paint=true);await page.waitForFunction(()=>!window.__paint,null,{timeout:90000})};
+    const title=()=>ev('[document.querySelector("#lisunaNight h2")?.textContent,document.querySelector("#lisunaNight small")?.textContent].join(" / ")');
+    const steer=async()=>{
+      const turn=await ev(`(()=>{const t=HH.islandNight.trace(),q=t?.near?.[Math.min(2,(t.near.length||1)-1)];if(!q)return 0;
+        const d=c117Yaw(q.x-P.x,q.z-P.z)-P.yaw;return Math.atan2(Math.sin(d),Math.cos(d))})()`);
+      await page.evaluate(t=>__padAxis(2,Math.abs(t)<.12?0:-Math.sign(t)*Math.min(1,.2+Math.abs(t))),turn);
+      if(/Path blocked/.test(await ev('document.querySelector("#obj837 p")?.textContent||""')))await press(pad.Y);
+    };
+    // Walk the leg on the stick until a scene opens. o.stick sets the pace; o.each runs every pass.
+    const travel=async(o={})=>{
+      const t=Date.now();let n=0;
+      while(Date.now()-t<(o.ms||420000)){
+        if(await page.isVisible('#lisunaNight'))break;
+        await page.evaluate(v=>__padAxis(1,v),typeof o.stick==='function'?await o.stick():(o.stick??-1));await steer();
+        if(o.each)await o.each();
+        if(++n%20===0)console.log('  travel',JSON.stringify(await ev('[+P.x.toFixed(1),+P.z.toFixed(1),document.querySelector("#obj837 p")?.textContent,HH.lisunaDays.live()?.tension?.toFixed?.(2)]')));
+        await page.waitForTimeout(150);
+      }
+      await page.evaluate(()=>{__padAxis(1,0);__padAxis(2,0)});
+      assert.ok(await page.isVisible('#lisunaNight'),'the leg reached its scene');
+    };
+    await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
+    await page.waitForFunction(()=>!document.querySelector('#boot110')&&document.querySelector('#newCampaign70')?.innerText.includes('The Story'),null,{timeout:150000});
+    assert.ok(await pad.choose(page,'The Story','#screen'));
+    await page.waitForSelector('#secondKnock');
+    await press(pad.A);await page.waitForSelector('#screen [data-own16]');
+    const base={told:false,bread:false,knocked:true,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard',listen:'heard',sawCloth:true};
+    const kept={...base,foldKnock:true,fold:'kept'},told={...base,foldKnock:false,fold:'told',account:'seen'};
+    const leg={bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
+    await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
+    assert.ok(await pad.choose(page,'^No','#screen'));
+    await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
+    await page.waitForFunction(l=>__fix111.ev(`HH.islandNight.trace()?.stop==='${l}'`),leg,{timeout:150000});
+    console.log('staged',PART,leg,await ev('SEED'));
+
+    if(PART==='bite'){
+      await travel({stick:-1});
+      console.log('scene',await title());
+      assert.match(await title(),/The peg \/ Lisuna/);
+      await page.waitForTimeout(1200);
+      const c1=await cine();console.log('push 1',c1.push,c1.scene);
+      assert.equal(c1.scene.decide,true,'the bite is a decision');
+      assert.ok(c1.holds>=1,'the arm is a held choice');
+      await shot('cine-peg');
+      // Down to the arm. A tap starts it and the release stops it: nothing happens.
+      await press(pad.DOWN);
+      assert.match(await page.locator('#lisunaNight [aria-current=true]').textContent(),/Put your arm/);
+      await press(pad.A);await page.waitForTimeout(400);
+      assert.match(await title(),/The peg \/ Lisuna/,'a tap does not commit');
+      assert.equal(await ev('HH.lisunaDays.live().story.asha'),null);
+      const c2=await cine();console.log('push 2',c2.push);
+      assert.ok(c2.push>c1.push,'the camera keeps pushing in while she decides');
+      // Hold it: the bar fills, then the bite.
+      await page.evaluate(()=>__padDown(0,true));
+      await page.waitForFunction(()=>parseFloat(document.querySelector('#lisunaNight button.hold16')?.style.getPropertyValue('--hold')||0)>.3,null,{timeout:30000});
+      await shot('cine-hold');
+      await page.waitForFunction(()=>/The peg/.test(document.querySelector('#lisunaNight h2')?.textContent)&&/Oren/.test(document.querySelector('#lisunaNight small')?.textContent),null,{timeout:60000});
+      const c3=await cine();console.log('after the hold',await title(),c3);
+      assert.equal(await ev('HH.lisunaDays.live().story.asha'),'lisuna','holding A puts her arm between them');
+      assert.ok(c3.inner.includes('bite'),'the bite is heard from inside');
+      assert.equal(c3.ducked,true,'the island drops away');
+      assert.equal(await ev('HH.islandNight.active&&!!document.querySelector("#lisunaNight")'),true);
+      await page.evaluate(()=>__padDown(0,false));
+      await shot('cine-bite');
+      // The held A must not also take the next choice.
+      assert.match(await title(),/The peg \/ Oren/,'the held button does not skip the next scene');
+      await page.waitForFunction(()=>!__fix111.ev('HH.lisunaCinema.debug().ducked'),null,{timeout:30000});
+      console.log('PASS the bite: decision push, a tap is not enough, the hold commits, the island drops away and comes back');
+    }
+    if(PART==='strand'){
+      const site=await J('HH.shore18.state().aulinai');console.log('strand site',site&&[site.x,site.z]);
+      assert.ok(site,'the first strand has a site');
+      // The walk across the island is not the subject here: stand a few metres up the sand from her, facing her.
+      const placed=await J(`(()=>{const s=HH.shore18.state().aulinai,x=s.x+.5,z=s.z+.5,gy=c117Gy(x,z);let best=null,why=[];
+        for(const r of [3.2,2.5,3.8])for(let i=0;i<16&&!best;i++){const a=i*Math.PI/8,px=x+Math.sin(a)*r,pz=z+Math.cos(a)*r,py=c117Gy(px,pz);
+          const wet=typeof waterAt==='function'&&waterAt(px,py+.1,pz),los=lawLOS(px,py+1.4,pz,x,gy+.3,z);
+          if(!wet&&Math.abs(py-gy)<1.6&&los)best=[px,py,pz];else if(why.length<4)why.push([r,i,+py.toFixed(2),wet,los])}
+        if(best){P.x=best[0];P.y=best[1]+.05;P.z=best[2];P.vx=P.vy=P.vz=0;P.yaw=c117Yaw(x-P.x,z-P.z)}
+        return {ok:!!best,at:best&&best.map(v=>+v.toFixed(2)),site:[x,+gy.toFixed(2),z],sea:SEA,why}})()`);
+      console.log('placed by her',JSON.stringify(placed));
+      assert.ok(placed.ok,'a dry place by her with a clear view');
+      await page.waitForTimeout(1500);
+      console.log('after',JSON.stringify(await J(`(()=>{const s=HH.shore18.state().aulinai;return {d:+Math.hypot(P.x-s.x-.5,P.z-s.z-.5).toFixed(2),stop:HH.islandNight.trace()?.stop,strand:HH.lisunaDays.live()?.story?.strand}})()`)));
+      await page.waitForSelector('#lisunaNight:not([hidden])',{timeout:60000});
+      console.log('scene',await title());
+      const first=await page.locator('#lisunaNight [aria-current=true]').textContent();console.log('first choice',first);
+      assert.match(first,/Tap twice on the stone/,'the old signal is offered');
+      await shot('cine-strand');
+      await press(pad.A);
+      await page.waitForFunction(()=>/Nothing answers/.test(document.querySelector('#lisunaNight p')?.textContent),null,{timeout:30000});
+      assert.equal(await ev('HH.lisunaDays.live().story.strandKnock'),true);
+      const opts=await page.locator('#lisunaNight nav button').allTextContents();console.log('then',opts);
+      assert.deepEqual(opts.map(t=>t.slice(0,9)),['Cover her','Sit with '],'and then only the cape or the tide');
+      await shot('cine-no-answer');
+      console.log('PASS the strand: the knock is offered once and nothing answers');
+    }
+    if(PART==='hold'){
+      await travel({stick:-.8});
+      console.log('scene',await title());
+      assert.match(await title(),/The ferry knot \/ Dara/);
+      await page.waitForTimeout(800);
+      const c0=await cine();console.log('at the door',c0.scene);
+      assert.equal(c0.scene.hold,null,'no hold on her opening line');
+      await shot('cine-dara');
+      await press(pad.DOWN);
+      assert.match(await page.locator('#lisunaNight [aria-current=true]').textContent(),/He asked for you/);
+      await press(pad.A);
+      await page.waitForFunction(()=>/Did you see him say it/.test(document.querySelector('#lisunaNight p')?.textContent),null,{timeout:30000});
+      await page.waitForTimeout(900);await paint();await paint();
+      const c1=await cine();console.log('after the line',c1.scene,c1.cuts);
+      assert.equal(c1.scene.hold?.on,'Dara Wren','the hold is on Dara');
+      assert.equal(c1.scene.hold.shot,true,'a clear shot of her was found');
+      assert.equal(c1.scene.hold.holding,true,'and the camera holds on her');
+      const cam=await J('(()=>{const c=cinematicFrame69();return c&&{x:+c.x.toFixed(2),y:+c.y.toFixed(2),z:+c.z.toFixed(2),fov:+(camFovY(cv.width/cv.height)*180/Math.PI).toFixed(1)}})()');
+      console.log('hold camera',cam);
+      assert.ok(cam.fov<40,'a long lens on her face');
+      await shot('cine-hold-dara');
+      console.log('PASS the reaction hold: "He asked for you" cuts to Dara and holds');
+    }
+    if(PART==='name'){
+      // Hurry for a moment so the rope pulls and the pad rumbles, then the pace Oren needs.
+      let hurried=0;
+      await travel({ms:600000,stick:async()=>{
+        const t=+(await ev('HH.lisunaDays.live()?.tension||0'));
+        if(hurried<14&&t<.75){hurried++;return -1}
+        return -.45;
+      }});
+      const rumbles=await J('window.__rumbles');console.log('rumbles',rumbles.length,rumbles[0]);
+      assert.ok(rumbles.length>0,'the rope is felt in the pad');
+      console.log('scene',await title());
+      if(/Before first light|failed|sits down/i.test(await page.locator('#lisunaNight p').textContent()))throw new Error('the rope walk did not reach the trees: '+await page.locator('#lisunaNight p').textContent());
+      assert.match(await title(),/The treeline \/ Dara/);
+      const c=await cine();console.log(c);
+      assert.ok(c.inner.includes('name'),'the name is unheard');
+      assert.equal(c.ducked,true,'the island falls silent while Dara speaks');
+      await shot('cine-name');
+      await page.waitForFunction(()=>!__fix111.ev('HH.lisunaCinema.debug().ducked'),null,{timeout:30000});
+      console.log('PASS the treeline: the rope rumbles, the name is unheard, the island comes back');
+    }
+    assert.equal(await ev('HH.lisunaCinema.err'),null);
+    assert.equal(await ev('HH.lisunaTalk.err'),null);
+    assert.deepEqual(errors,[]);
+    console.log('PASS no page errors');
+  }catch(e){failed=true;console.log('FAIL',e.message)}
+  finally{clearTimeout(kill);await browser.close();server.close();process.exit(failed?1:0)}
+})();

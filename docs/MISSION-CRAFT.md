@@ -2,7 +2,7 @@
 
 **Maintenance — [Gameplay Brief](briefs/current/GAMEPLAY-BRIEF.md), [Story Script](briefs/current/STORY-SCRIPT.md).** Record scene-design criteria, choices, action and retry behavior, tests and limits. Record date, source, status and resulting changes in the corresponding living brief and handoff; avoid duplicate canon. See [documentation index](INDEX.md).
 
-These are proposed Esmaru tests [G] drawn from published reporting and playing guides. Rockstar's internal acceptance criteria are private. No unreleased game is used as evidence.
+These are proposed Esmaru tests [G] drawn from published reporting and playing guides. The research behind them, and how Esmaru aims past Rockstar's standard, is in [ROCKSTAR-STANDARD.md](ROCKSTAR-STANDARD.md); its first use is [LISUNA-MISSION-PASS.md](LISUNA-MISSION-PASS.md). Rockstar's internal acceptance criteria are private. No unreleased game is used as evidence.
 
 ## What the sources support [S]
 
@@ -24,3 +24,28 @@ These are proposed Esmaru tests [G] drawn from published reporting and playing g
 ## Hearing a moving source [G]
 
 A speaker or danger has to be audible over the background. For short animal calls, turn the camera while the sound is playing and watch the source cross the listener. The call should move to the appropriate ear. Check again behind a wall, during a conversation, and beyond its range. A pack must not play the same sample in unison. The game already uses four as its limit in 054. Test saturation and reuse of the slots after completion. See tests/wild-voices.cjs for the control logic and tests/lisuna-audio.cjs for offline stereo samples.
+
+## Talk on the way [G]
+
+8. Walk a companion leg three ways: level with her, a few steps in front, and running off. Level with her should bring the
+   deep lines. In front should bring only small talk. Running off should be called after you, then cut mid-word, then
+   explained when you come back ("You didn't hear a word of that, did you."). Cut the same line twice and she should drop
+   it. Check that every line can be read with the sound off, and that nothing needs a click. See `tests/lisuna-talk.cjs`
+   and `tests/lisuna-talk-play.cjs`.
+9. Answer a prompt, then replay and let it run out. Both must change something the player sees later: the door, the fire,
+   or a memory.
+
+## Feeling on screen [G]
+
+The craft behind these checks is in [CINEMATIC-EMOTION.md](CINEMATIC-EMOTION.md).
+
+10. On every decision scene, wait without choosing: the frame should tighten slowly. On a one-choice scene it should not
+    move.
+11. When a line hurts the one who hears it, the camera should be on the listener by the time you read the line, on the
+    same side of the two people as before. Check Dara after "He asked for you".
+12. Play the bite and the true name with headphones: the island should drop away and come back. Nothing should be
+    heard of the name.
+13. A choice that costs the character something should cost the hands something: a tap of A on the arm does nothing,
+    only a hold does. Hurry on the rope and the pad should pull before the rope does. See `tests/lisuna-cinema.cjs` and
+    `tests/lisuna-cinema-play.cjs`.
+

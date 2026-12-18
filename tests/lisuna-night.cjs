@@ -272,6 +272,7 @@ const server=http.createServer((req,res)=>{
       }
     }
     await shot('days-three-nights');await step(/first landing/);
+    await require('./encounter-pad.cjs')(page,ev,press,shot);
 
     await page.waitForFunction(()=>document.querySelector('#secondKnock video')?.dataset.story==='alvaro');
     assert.equal(await page.locator('#secondKnock video').evaluate(v=>v.playbackRate),.8);
@@ -281,7 +282,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(result.track,track?'call':undefined);
     assert.equal(result.listen,process.env.CALL?'called':'heard');
     if(process.env.JAR)assert.ok(result.waterLeft>=0&&result.waterLeft<=100);
-    const {pathLine,waterLeft,listen,sawCloth,track:trace,lamp,trust,cord,post,foldKnock,fold,account,treeline,asha,pace,strand,...first}=result;
+    const {pathLine,talk16,waterLeft,listen,sawCloth,track:trace,lamp,trust,cord,post,foldKnock,fold,account,treeline,asha,pace,strand,...first}=result;
     assert.deepEqual([lamp,trust,cord,post],secret?['dark',false,'wrist','guard']:['shielded',true,'home','alone']);
     assert.deepEqual({foldKnock,fold,account,treeline,asha},secret?{foldKnock:true,fold:'kept',account:undefined,treeline:undefined,asha:lost?(track?'clear':'asha'):'safe'}:{foldKnock:false,fold:'told',account:'seen',treeline:'bowl',asha:undefined});
     assert.deepEqual(first,secret?{...(lost?{lost:true}:{}),told:false,bread:false,knocked:false,noise:1,warning:'silent'}:{told:true,bread:true,offered:true,knocked:true,noise:0,warning:'boat'});

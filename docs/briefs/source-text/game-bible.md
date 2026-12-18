@@ -1,6 +1,98 @@
 # Searchable source: Game-Bible.docx
 
-**ARCHIVE — generated reading companion, do not hand-edit.** Original: [Esmaru-v1.10-Game-Bible.docx](../Esmaru-v1.10-Game-Bible.docx). Original SHA-256: `b9d2aaf8f8830229eeb4717babbd8f1bfe3c366c600842ac1ac957d0ded38340`. Text extracted on 18 Dec 2026. Historical automated-contributor labels are normalized; the original retains exact attribution, images, formatting and tables. This is not a new canon edition. Current directions are in [living briefs](../current/README.md). For figures, source citations or uncertain layout verify the original. Regenerate if the original is replaced by a new approved version.
+**ARCHIVE — generated reading companion, do not hand-edit.** Original: [Esmaru-v1.10-Game-Bible.docx](../Esmaru-v1.10-Game-Bible.docx). Original SHA-256: `8eb5ba2a33df36d88a22ebe608e2d728862dc2de08c820385b41ab57ed96e05e`. Text extracted on 18 Dec 2026. Historical automated-contributor labels are normalized; the original retains exact attribution, images, formatting and tables. This is not a new canon edition. Current directions are in [living briefs](../current/README.md). For figures, source citations or uncertain layout verify the original. Regenerate if the original is replaced by a new approved version.
+
+## First encounter and aftermath
+
+### The order of play
+
+This chapter is required. After Lisuna’s third day, follow the Castilian she saw at the landing. Control passes to Mateo only for his fight. Return to Lisuna for the flight, the night alone, the walk home, her mother’s care and the escape. The earlier shipboard sequence begins only after the refuge.
+
+### What Lisuna chooses
+
+She can leave with the knife. Let her start to go, turn back, and deliberately push Mateo toward the stranger. The Pale One watches before attacking. It is not Oswin. Lisuna runs before she can know the outcome. Her most frightening thought that night is how badly she wanted the stranger to catch him.
+
+### What Ralena cannot say
+
+Ralena gets as far as “When they took your father, I was close enough to—” Lisuna asks what she means. Ralena looks away and asks where she was supposed to look for her daughter. No flashback or explanation. Keep the established history private. She cleans the wound even while she is furious.
+
+### The space beside her
+
+Lisuna sets the knife down and leaves room for Aulinai. The two friends’ signal takes two taps. Give her only the first, leave time for the missing second, then let her say “Aulinai…” Nothing answers. Do not reveal a death the player has not discovered or erase an earlier discovery.
+
+### Continuity
+
+The bone falls from Lisuna’s hand. Mateo can pick it up or fight barehanded. Lisuna leaves with his knife and a bruised face. Keep these events in the encounter record. The rewind restores the founder’s earlier inventory. Exact refuge geography and final language recordings remain open.
+
+## Missions: past the Rockstar standard (18 Dec 2026)
+
+Jessie, 18 December 2026: story missions need “as much detail, if not more, than a GTA 6 mission”, and the player must feel connected to the character; “research rockstar gameplay and try to go past that standard.” This takes precedence over earlier mission pages. Research and sources: docs/ROCKSTAR-STANDARD.md. First use: docs/LISUNA-MISSION-PASS.md.
+
+### What we take, and where we go further
+
+Talk while you move, as in Red Dead Redemption 2, where a ride conversation comments on an interruption and picks up again. Esmaru goes further. A companion remembers why she was cut off (you ran ahead, stared at something, spilled the water), says so, and starts again. A topic cut off twice is dropped, and the drop is remembered.
+
+Closeness changes what is said, not only how loud. Walk level with someone, at their pace, and the deep lines come. Walk in front and you hear small talk. Walk off and she calls after you, then stops talking.
+
+Silence is an answer. At chosen moments the player can answer or stay silent, and both are kept: in the scene at the end of the walk, in the people’s memories, and in the island’s record.
+
+Fail forward, never fail for straying. Leaving a companion is a story branch, not a reload. A hard retry is kept only when a mission has become impossible, with a skip after three failures.
+
+Quiet missions are the main event. Rockstar says GTA VI’s quiet missions were the hardest to build; most of Lisuna’s act is quiet: reading a heel, watching a feeding, carrying a jar, walking a rope.
+
+Memory crosses people, perspective and language. What one lead does is waiting in the other’s world, and Keilan endings record how each witness knows it.
+
+Speech has a body. The speaker turns her head to the one she talks to, and her jaw and hands move with the line.
+
+### Lisuna’s act, wave one
+
+Every walk in her act carries talk and her thoughts. On the long way Asha asks why they go round by the stones. Lisuna can lie (“The path under the fold is washed out”) or say nothing. A lie is caught at Asha’s door and reaches Ralena. On the rope walk Oren talks to Oswin all the way, and ends with “I kept it dry, Osi”, which answers Oswin’s door line. The first strand stays silent, so Aulinai is never hinted.
+
+Open questions for Jessie: Asha’s and Oren’s new lines and the pet name “Osi”; whether the path question needs a second answer; whether real score stems are coming.
+
+### Raw emotion on screen (18 Dec 2026)
+
+Jessie, 18 December 2026: “figure out how to use that research to really connect to our story … how do the capture the raw emotion of the story using cinematic elements and story telling”. Research and the beat-by-beat plan: docs/CINEMATIC-EMOTION.md. What follows are proposals [G] built from it; Jessie confirms or replaces them.
+
+Emotion comes first (Murch’s rule of six). The camera stays wide for the world and goes close only when a face changes. When a line hurts the one who hears it, the camera holds on the listener, not the speaker: Dara after “He asked for you”, Lisuna when Asha says she filled the jar from that side this morning, Lisuna when Ralena says “I will move her name”. A decision tightens the frame slowly while the player chooses.
+
+Sound from inside a person. At the bite the island drops away to a ring, a heartbeat and breath, then comes back. When Dara says Oswin’s true name, Lisuna does not hear it, so the player does not either: only wind and his breathing.
+
+Feeling through the hands. A choice that costs the character something costs the hands something: Lisuna’s arm goes between Oswin and Asha only if A is held. The rope pulls in the pad before it pulls on screen. On the first strand the two taps that meant friendship on the first night are offered once, and nothing answers.
+
+Held back on purpose: one song moment for the whole act (the harvest song, only for a player who sits with Aulinai, one line short), quiet after each storm (Oren’s goats following them home at dawn), and Lisuna’s hidden wound shown stage by stage. Open for Jessie: the song’s last line and where it plays, letterbox in scenes, a lament for moving a name, and the order of the mocap clips.
+
+Built on 18 December 2026 (055zzzf): the push on decisions, the reaction holds, the bite and the unheard name, the held arm, the rope in the pad and the knock with no answer. The fold wall is now coursed dry stone, and Oswin wears the Pale look.
+
+## The Pale infection, and Lisuna’s household (18 Dec 2026)
+
+Jessie’s decisions of 18 December 2026. These take precedence over earlier pages on the bloom, the bite and turning. Details and sources: docs/PALE-BITE.md and docs/LISUNA-DAYS.md.
+
+### Turning is dying
+
+Turning Pale means you died (Jessie: “When you turn pale, that means that you did die.”). When the infection runs its course the person dies of it: a death, a body where they lay, the cause on the record, the household’s grief. They wake Pale from the body or the grave at night, about six hours later.
+
+Dying with the infection, of anything (a fall, a knife, hunger), makes you Pale. A player who dies infected gets the choice: wake as a Pale One, or let the grown child take up the story.
+
+### The bite and the odds
+
+A Pale bite infects, everyone, the player too. It festers as a fever over days: the bitten forearm held to the chest, red lines up the arm, shivers, keeping to bed. Islanders say Kosla vosasa aaka: the sickness is in the blood.
+
+The infection kills about 95 percent of the time. Nursing and a poultice slow it and ease it, which buys time for the cure; they do not change the odds. One in twenty lives through it, clear of it.
+
+### The cure is a bearer’s blood
+
+“They can make it if the cure gives them some of their blood.” A bearer rarely will: being known for it is dangerous. They give it to someone close (a partner, their own child, a firm friend). Otherwise you kill them for it: a bearer’s body gives blood for a few hours after death. The blood keeps six hours in a bowl.
+
+### Lisuna’s household: Oren, Oswin and Dara
+
+Checked against canon and kept: Oren Clay feeds Oswin Reed, his partner, Dara’s brother and the ferryman, at the goat fold above the Reed House, from his own forearm.
+
+If Lisuna keeps the secret, the peg comes out some nights and Oswin’s voice still calls at the Potter’s House and the Reed House. If she tells Dara, Dara says his true name at the treeline; that counts as the door, and his voice falls quiet at both houses.
+
+Whoever Oswin bites under the fold, Asha or Lisuna, carries the infection from that night. Lisuna hides hers, and it can kill her.
+
+Open questions for Jessie: whether Keilan carriers also face the 95 percent (today they always survive); whether immune Originals resist a bite; whether a Pale who eats a bearer alive should still turn back into a person; whether a cured person becomes a bearer; the new Keilan lines.
 
 ## Wild arrivals, island life and pets (1.11, 7 Dec 2026)
 
@@ -5274,7 +5366,10 @@ Camera intensity is adjustable without changing the fixed controller layout. Red
 
 The machine-readable `references/chosen.json` records each exact Commons file, download URL, artist and licence as supplied by Commons. Photos remain research references and are not installed as game textures or menu covers. Generated concept images are not used as historical evidence.
 
-* Terrace: https://commons.wikimedia.org/wiki/File:Cala_d%27Estellencs_Buntsandstein_and_Muschelkalk_with_dry-stone_terraces.jpg (CC BY 2.0).* Palm house: https://commons.wikimedia.org/wiki/File:BohioTaino.jpg (CC BY 2.5).* Walking sequence: https://commons.wikimedia.org/wiki/File:A_naked_man_walking._Collotype_after_Muybridge,_1887._Wellcome_L0075726.jpg (Commons/Wellcome metadata: CC BY 4.0; original photography published 1887).* Iberian comparison: https://commons.wikimedia.org/wiki/File:Albarracin_(48630436563).jpg (see exact artist/licence in `chosen.json`).
+* Terrace: https://commons.wikimedia.org/wiki/File:Cala_d%27Estellencs_Buntsandstein_and_Muschelkalk_with_dry-stone_terraces.jpg (CC BY 2.0).
+* Palm house: https://commons.wikimedia.org/wiki/File:BohioTaino.jpg (CC BY 2.5).
+* Walking sequence: https://commons.wikimedia.org/wiki/File:A_naked_man_walking._Collotype_after_Muybridge,_1887._Wellcome_L0075726.jpg (Commons/Wellcome metadata: CC BY 4.0; original photography published 1887).
+* Iberian comparison: https://commons.wikimedia.org/wiki/File:Albarracin_(48630436563).jpg (see exact artist/licence in `chosen.json`).
 
 ## Esmaru 1.7 · Before the Second Rain
 

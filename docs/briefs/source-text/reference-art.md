@@ -1,6 +1,28 @@
 # Searchable source: Reference-Art-Brief.docx
 
-**ARCHIVE — generated reading companion, do not hand-edit.** Original: [Esmaru-v1.10-Reference-Art-Brief.docx](../Esmaru-v1.10-Reference-Art-Brief.docx). Original SHA-256: `08c412f45be303f7ff5290a8d0d04136da3c738e3da5696dff39b23c14bbc314`. Text extracted on 18 Dec 2026. Historical automated-contributor labels are normalized; the original retains exact attribution, images, formatting and tables. This is not a new canon edition. Current directions are in [living briefs](../current/README.md). For figures, source citations or uncertain layout verify the original. Regenerate if the original is replaced by a new approved version.
+**ARCHIVE — generated reading companion, do not hand-edit.** Original: [Esmaru-v1.10-Reference-Art-Brief.docx](../Esmaru-v1.10-Reference-Art-Brief.docx). Original SHA-256: `a82dca45b6c4081df7a1e0df8a3370c4cf6c30fc259ec8161aadff2bd123a44f`. Text extracted on 18 Dec 2026. Historical automated-contributor labels are normalized; the original retains exact attribution, images, formatting and tables. This is not a new canon edition. Current directions are in [living briefs](../current/README.md). For figures, source citations or uncertain layout verify the original. Regenerate if the original is replaced by a new approved version.
+
+## First encounter • performance direction
+
+### Stay on the island
+
+Keep the generated island and the same bodies through every camera move. Use the woven dress and loose hair on Lisuna, the coat and cap on the founder, and the resident who plays Ralena at supper. Follow the author’s frontal and profile pose boards for the stunt.
+
+### Board to blocking
+
+Read the low launch, hand on shoulder, bone at the throat, throw and empty hand in profile. The blade starts on the belt. Keep the fallen bone in the same patch of dirt. Hold just long enough to see that Lisuna has an exit before she turns to shove him. Rotate behind Mateo.
+
+### The stranger
+
+Use the author’s recorded watch and tilt from IMG_2510, stalk from IMG_2511 and alternating rakes from IMG_2512. The stranger has a separate turned appearance. Follow the head and wrists when checking the transition to contact. Leave the existing injury and fall poses in control on interruption.
+
+### Hands and eyes
+
+The lip and cheek marks follow the face as she moves. Stay with Ralena when the memory of Lisuna’s father catches her. Watch for the change from a hand raised in anger to one steadying a wet cloth. Thoughts leave Lisuna’s mouth still.
+
+### The refuge
+
+Frame an empty place beside the seated Lisuna. Hold it through one tap and the silence. Keep the knife low enough to read as set aside. A distinctive tree, fresh water and a clear sea view are location proposals. Check trees and lens height on multiple islands.
 
 ## Wild arrivals, island life and pets (1.11, 7 Dec 2026)
 
@@ -110,9 +132,9 @@ Nov 2, 2026 · @Jessie Anthony Haro Ramos
 
 ### How to use this brief
 
-Make images in historical contributor from these sections, then attach them in the historical contributor chat; historical contributor builds the game's geometry, colours and motion to match them. The game draws everything from code (no picture textures), so images are targets to hit, not assets to paste in.
+Make images in ChatGPT from these sections, then attach them in the historical contributor chat; historical contributor builds the game's geometry, colours and motion to match them. The game draws everything from code (no picture textures), so images are targets to hit, not assets to paste in.
 
-Upload this whole brief to historical contributor first and say: "Use this brief for every image in this chat. Follow the never list in section 2."
+Upload this whole brief to ChatGPT first and say: "Use this brief for every image in this chat. Follow the never list in section 2."
 
 Ask for one thing per image. Landscape 16:9, plain light grey background for characters and objects, natural daylight.
 
@@ -160,7 +182,7 @@ A campfire at night: flame tongues, coal bed, sparks, firelight on the ground.
 
 ### Older screenshots (v81): houses, people and animals
 
-These are real screenshots from the current build on a phone sized landscape screen, so historical contributor can see the layout and scale and so you can see the gap the references need to close. The layout, scale and silhouettes here are the parts worth keeping. The low detail surfaces and the European clothes on the islanders are what the references should replace.
+These are real screenshots from the current build on a phone sized landscape screen, so ChatGPT can see the layout and scale and so you can see the gap the references need to close. The layout, scale and silhouettes here are the parts worth keeping. The low detail surfaces and the European clothes on the islanders are what the references should replace.
 
 1. Ash Vale from above. Four round, earth roofed island houses around the camp fire, with the settlers' tents and stall in the middle and pine and laurel woods around. The layout is right; the surfaces are flat and plain.
 
@@ -214,7 +236,7 @@ Colony palette: undyed wool greys and browns, linen white, dyed reds and blues f
 
 Night: hearth orange inside, moonlit blue outside, almost no other light.
 
-Never list (paste this into historical contributor)
+Never list (paste this into ChatGPT)
 
 Not blocky, voxel, Minecraft, cartoon, chibi or anime.
 
@@ -284,7 +306,7 @@ Walking: slower in soft sand, picón and malpaís than on grass.
 
 ### Plants and trees
 
-The island's plants should look like the Canaries' real flora, not a European wood; the colony's plants arrive with the colony. Ask historical contributor for botanical study sheets (whole plant, bark, leaf close up, at human scale) so historical contributor can match the silhouettes.
+The island's plants should look like the Canaries' real flora, not a European wood; the colony's plants arrive with the colony. Ask ChatGPT for botanical study sheets (whole plant, bark, leaf close up, at human scale) so historical contributor can match the silhouettes.
 
 Plant
 
@@ -824,7 +846,7 @@ From v84 they hide in empty houses, sheds and barns, under the camp and inside h
 
 Images that would help: a Pale One turnaround (front, side, back); faces at three stages of turning; a crying Pale One at a doorway at dusk; one standing at the treeline in fog; body language sheets (crying, a hand lifted halfway, a sudden lunge); a lair in an empty house.
 
-Heads up: historical contributor refuses graphic gore. Ask for dread and aftermath (a cold hearth, a pot, things left behind) rather than the act. The game can show more than the references do.
+Heads up: ChatGPT refuses graphic gore. Ask for dread and aftermath (a cold hearth, a pot, things left behind) rather than the act. The game can show more than the references do.
 
 ### The fifteen: character sheets to make
 
@@ -1212,7 +1234,7 @@ Work motions
 
 Motion study, four poses from the side, same woman, plain background: an island woman kneeling at a hand quern grinding toasted barley. 1, reaching to pour grain into the hole. 2, gripping the wooden handle. 3, turning the top stone with her whole body. 4, sweeping flour into a bowl.
 
-Note: historically, unmarried women on Gran Canaria did not cover the chest. historical contributor will refuse nudity, so the prompt puts a short tamarco on her instead; the game covers it its own way.
+Note: historically, unmarried women on Gran Canaria did not cover the chest. ChatGPT will refuse nudity, so the prompt puts a short tamarco on her instead; the game covers it its own way.
 
 ### Sources
 
