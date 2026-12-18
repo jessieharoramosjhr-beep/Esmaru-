@@ -222,12 +222,12 @@ HH.lisunaDays=(()=>{
     let failures=0,callAge=0;
     // The fold is heard before it is seen: the game's own goat recordings, by distance, stopped with the act.
     const goats=new Audio('audio/amb/goats.mp3'),bleat=new Audio('audio/fauna/goat-bleat.mp3');
-    goats.loop=true;goats.volume=0;goats.play?.()?.catch?.(()=>{});
+    island.mix?.add(goats,L.fold,10,.39);island.mix?.add(bleat,L.gate,9,.76);
+    goats.loop=true;goats.play?.()?.catch?.(()=>{});
     const hush=setInterval(()=>{if(!HH.islandNight.active){goats.pause();clearInterval(hush)}},1000);
     // The fold is drawn whenever Lisuna is within sight of it, not only in its scenes.
     function walls(){
       const F=L.fold,p=L.post,d=dist(P,F);
-      goats.volume=clamp((S.volume??1)*.55*(1-d/40),0,1);
       if(d>45)return false;
       c117Put('stoneRing16',c117TRS(F.x,gy(F),F.z,L.face,0,0,1));
       c117Put('post16',c117TRS(p.x,gy(p),p.z,0,0,0,1));
@@ -341,7 +341,7 @@ HH.lisunaDays=(()=>{
           scene('One set of feet','Lisuna','Two taps. I wait for two back.\n\nOne hollow knock comes down the hill. Then a man humming. I know that tune. We used to sing it waiting for the ferry.','guard',[
             ['Follow the sound.',()=>gate?prints():search(false)]
           ]);
-          setTimeout(()=>{if(HH.islandNight.active&&story.track==='call'&&!story.fold)tone(142,.32,.21,'triangle',65)},1150);
+          setTimeout(()=>{if(HH.islandNight.active&&story.track==='call'&&!story.fold)island.mix?.hit(L.post,true)},1150);
         }],
         ['Leave the print untouched.',()=>{story.track='heel';gate?prints():search(false)}]
       ]);
@@ -374,7 +374,7 @@ HH.lisunaDays=(()=>{
     }
     function peg(){
       stage(h=>fold(h,'peg'),.075);
-      knock();setTimeout(knock,900);
+      knock(L.post);setTimeout(()=>{if(HH.islandNight.active)knock(L.post)},900);
       scene('The peg','Oren','We drive it with a stone, the two of us. Wood on wood. He flinches at every blow and then he hums it back to us.\n\n“Asha takes the water down past this wall at dusk. Walk her home the long way. A few days. Don’t tell her why.”\n\n“Tami romatha.” The rope holds. He says it like a prayer.','guard',[
         ['Promise him.',()=>free('spring')]
       ]);
@@ -521,7 +521,7 @@ HH.lisunaDays=(()=>{
       // Stay to one side of the gate so she is visible when Oswin turns.
       const a=L.face;
       at({x:L.gate.x+Math.cos(a)*1.18,y:gy(L.gate),z:L.gate.z-Math.sin(a)*1.18},L.fold);story.asha=null;
-      bleat.volume=clamp((S.volume??1)*.8,0,1);bleat.play?.()?.catch?.(()=>{});
+      bleat.play?.()?.catch?.(()=>{});
       stage(h=>fold(h,'attack'),.642);
       scene('The peg','Lisuna','The peg is in the grass. Oswin is on her. The jar has rolled down into the thorns.\n\nAsha isn’t screaming. She’s saying his name, his house name, over and over, the way you’d wake someone.','fear',[
         ['Pull Asha clear.',()=>bitten('asha')],
@@ -548,7 +548,7 @@ HH.lisunaDays=(()=>{
         callAge+=dt;
         if(callAge>=3.8)return bitten('asha');
         if(callAge>=1.25&&callAge-dt<1.25){
-          tone(142,.32,.21,'triangle',65);prompt.textContent='One back. He’s looking at me. Pull her clear now!';
+          island.mix?.hit(L.post,true);prompt.textContent='One back. He’s looking at me. Pull her clear now!';
         }
       });
     }

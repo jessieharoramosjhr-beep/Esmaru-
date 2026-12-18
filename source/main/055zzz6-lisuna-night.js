@@ -57,7 +57,7 @@ HH.firstNight=(()=>{
     score.loop=true;score.volume=Math.min(1,S.volume*.48);
     if(S.music)score.play().catch(()=>{});
     let observed=0,failures=0,watch=false,alert=0,watchTime=0,retreat=0,chase=null,focus=0,choices=[],last=performance.now(),paint=0,closed=false,timer,walk=null,until=0,stick=0;
-    let liveBeat=null;
+    let liveBeat=null,musicAt=performance.now();
     function select(i){
       focus=(i+choices.length)%choices.length;
       const buttons=el('nav').children;
@@ -77,8 +77,8 @@ HH.firstNight=(()=>{
       }
       select(0);
     }
-    function knock(){
-      const hit=()=>{tone(225,.12,.19,'triangle',83);noiseHit(.06,.18,950)};
+    function knock(q=P){
+      const hit=()=>island.mix.hit(q);
       hit();clearTimeout(timer);timer=setTimeout(hit,340);
     }
     function exit(){
@@ -297,6 +297,9 @@ HH.firstNight=(()=>{
       else if(k)select(focus+k);
     }
     function frame(g,buttons,prev){
+      const music=S.music?S.volume*(island.mix.quiet?.075:chase?.30:.16):0;
+      score.volume+= (music-score.volume)*Math.min(1,(performance.now()-musicAt)/220);
+      musicAt=performance.now();
       if(chase){island.follow(g,buttons);return}
       const now=performance.now(),dt=Math.min(.18,(now-last)/1000);clock+=dt;last=now;
       if(lastOar&&clock>=lastOar){lastOar=0;el('nav').hidden=false;el('footer').textContent='A / Enter   Continue when ready'}

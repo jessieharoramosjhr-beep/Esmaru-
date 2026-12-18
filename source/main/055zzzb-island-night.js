@@ -54,6 +54,56 @@ function lisunaTrunkBetween(x0,z0,x1,z1){
   }
   return false;
 }
+// Shared island listener. Camera-right comes from viewM, including cinematic cuts.
+// One reusable graph per recording. Behind the listener, high frequencies roll off.
+function islandPan16(out,dx,dy,dz,rx,rz,range){
+  const d=Math.hypot(dx,dy,dz),inv=1/Math.max(1,d);
+  const behind=Math.max(0,(dz*rx-dx*rz)*inv);
+  out.pan=clamp((dx*rx+dz*rz)*inv,-1,1)*.91;
+  out.level=(1-.22*behind)/(1+(d/range)**1.65);
+  out.hz=1100+15000*(1-.65*behind)/(1+d*.11);
+  return out;
+}
+function islandMix16(){
+  const sources=[],out={},tap={};let quiet=0,acc=0;
+  function add(audio,q,range,vol){
+    const v={audio,q,range,vol};sources.push(v);audio.volume=0;
+    if(typeof AC!=='undefined'&&AC&&master&&AC.createStereoPanner&&AC.createMediaElementSource){
+      try{
+        const gain=AC.createGain(),lp=AC.createBiquadFilter(),pan=AC.createStereoPanner();
+        gain.gain.value=0;lp.type='lowpass';
+        const src=AC.createMediaElementSource(audio);
+        src.connect(lp);lp.connect(pan);pan.connect(gain);gain.connect(master);
+        Object.assign(v,{gain,lp,pan,src});audio.volume=1;
+      }catch(_){/* Native media volume if Web Audio is unavailable. */}
+    }
+    return v;
+  }
+  function place(o,q,r){return islandPan16(o,q.x-camEx,(q.y??camEy)-camEy,q.z-camEz,mView[0],mView[8],r)}
+  function tick(dt,dialogue){
+    quiet=Math.max(0,quiet-dt);acc+=dt;if(acc<.05)return;
+    const elapsed=acc;acc=0;
+    for(const v of sources){
+      const m=place(out,v.q,v.range);
+      const goal=v.vol*m.level*(quiet>0?.16:dialogue?.36:1);
+      if(v.gain){
+        const now=AC.currentTime;
+        v.pan.pan.setTargetAtTime(m.pan,now,.06);v.lp.frequency.setTargetAtTime(m.hz,now,.09);
+        v.gain.gain.setTargetAtTime(goal,now,goal<v.gain.gain.value?.05:.28);
+      }else v.audio.volume+=((S.volume??1)*goal-v.audio.volume)*Math.min(1,elapsed*6);
+    }
+  }
+  function hit(q,reply=false){
+    const m=place(tap,q,reply?21:8);quiet=.85;
+    fxO({f:reply?142:225,f2:reply?65:83,d:reply?.32:.13,v:.26,g:m.level,p:m.pan,type:'triangle'});
+    fxN({f:Math.min(m.hz,reply?680:1250),d:.07,v:.18,g:m.level,p:m.pan});
+  }
+  function close(){
+    for(const v of sources){v.audio.pause();if(v.src){v.src.disconnect();v.pan.disconnect();v.lp.disconnect();v.gain.disconnect()}}
+    sources.length=0;
+  }
+  return {add,tick,hit,close,get quiet(){return quiet>0}};
+}
 HH.islandNight=(()=>{
   let live=null;
   C117_POSE.signal16=(A,D)=>{C117_POSE.sit(A,D);A.ra=1.35;A.rz=.82;A.H1[1]=.54};
@@ -114,7 +164,8 @@ HH.islandNight=(()=>{
     let seen={...runner},blind=0,control=null,drag=null,look=0,tilt=0,seaTime=0;
     const held=new Set(),crew=CREW112.map(n=>campaignPerson70(n)).filter(Boolean);
     const surf=new Audio('audio/amb/surf-shingle.mp3');
-    surf.loop=true;surf.volume=0;
+    const mix=islandMix16(),seaBed=mix.add(surf,beach,18,.55);
+    surf.loop=true;
     const sound=()=>{surf.play().catch(()=>{})};
     const start=points[0],beach=points.at(-1);
     const sea=site.sea||[Math.sin(save.player.yaw)*-1,Math.cos(save.player.yaw)*-1];
@@ -255,8 +306,8 @@ HH.islandNight=(()=>{
     function delta(){
       const now=performance.now(),dt=Math.min(.12,(now-last)/1000);last=now;time+=dt;beat+=dt;
       if(mode==='coast')seaTime+=dt;
-      const toward=Math.cos(yaw(P,beach)-P.yaw);
-      surf.volume=clamp(S.volume*(mode==='home'?0:mode==='coast'?.46:(.12+.36*Math.max(0,1-dist(P,beach)/38))*(.72+.28*toward)),0,1);
+      seaBed.vol=mode==='home'?0:mode==='coast'?.62:.49;
+      mix.tick(dt,mode!=='chase'&&beat<speech);
       return dt;
     }
     function guide(q){
@@ -429,7 +480,7 @@ HH.islandNight=(()=>{
       }
     }
     function close(){
-      document.body.classList.remove("lisuna16");surf.pause();restore();live=null;CB.crouch=save.crouch;Object.assign(P,save.player);S.camera63=save.camera;S.cinema117=save.cinema;
+      document.body.classList.remove("lisuna16");mix.close();restore();live=null;CB.crouch=save.crouch;Object.assign(P,save.player);S.camera63=save.camera;S.cinema117=save.cinema;
       NAV69.target=save.nav;setHud(true);root.style.background='black';
     }
     function watch(){
@@ -442,7 +493,7 @@ HH.islandNight=(()=>{
     }
     if(window.__HH_TEST)act.trace=()=>({seed:SEED,stop,progress,furthest,stuck,near:route.slice(progress,progress+4),
       halt:{k:HALT.k,room:+HALT.room.toFixed(2),side:[+HALT.sx.toFixed(2),+HALT.sz.toFixed(2)],camera:act.camera&&[+act.camera.x.toFixed(1),+act.camera.y.toFixed(1),+act.camera.z.toFixed(1)]}});
-    return {scene,chase,follow,close,watch,travel,travelTo,checkpoint,
+    return {mix,scene,chase,follow,close,watch,travel,travelTo,checkpoint,
       setStage(fn,t){custom=fn;todFix=t??null},
       place(q,face){place(q);if(face)P.yaw=yaw(P,face)},
       get site(){return {start,beach,ridge:ridge[0],land:shore.land,aulinai:site===shore.aulinai?site:null,sea}},setLamp(on){lamp=on},key:keysDown,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};
