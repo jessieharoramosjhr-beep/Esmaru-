@@ -127,3 +127,7 @@ The wrist mount in 031 supports keeping vessels level. 055zzzc gives Oswin a sto
 ### Checked frames and the offer
 
 The revised search fixture now starts at x105.5 z237.5 on 905357006. Inspected days-heel and days-hands in qa/lisuna. The heel, reaching hands, bloodied cloth and bowl are visible. The preceding SECRET=1 JAR=1 TRACK=1 DAYS_FIXTURE=1 run passed (Asha safe, about 98% water left, three distinct lines, bandage seen). Its door shot contradicted the text. Asha now has the jar when the shot opens, offers it and stands in the lamplight. Unit tests verify who has it. Recheck visually with the same flags on this build.
+
+### Mateo's five cuts
+
+055zzz4 now shows only the ship after the act. 052 records the four subsequent milestones in shore18.memories16 before playing the next excerpt. Never initialise the list for legacy saves. See THE-WEIGHT-OF-A-NAME.md. Verified the five real clip starts, pacing, skip and failure fallback with CHROME=/usr/bin/chromium node tests/lisuna-film.cjs, including a host with no byte ranges (Chrome clamped to zero before the blob fallback). Checked qa/lisuna/mateo-at-sea.png. tests/lisuna-vigil.cjs covers saves, revisits and reaching the well early. No new movie assets. Verify the mission handoff in the controller run next.

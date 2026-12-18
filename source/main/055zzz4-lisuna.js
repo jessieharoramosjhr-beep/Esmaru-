@@ -8,9 +8,12 @@
    Research and design: docs/LISUNA-OPENING.md, docs/LISUNA-FIRST-NIGHT.md, docs/THE-WEIGHT-OF-A-NAME.md, docs/LISUNA.md.
    ===================================================================================================================== */
 // A new Story starts with Lisuna. A pending checkpoint resumes on the island.
-function lisunaOpening(begin, island=false) {
+// tools/lisuna/alvaro.js has nineteen six-second beats. Start on the ship
+// Lisuna saw. The remaining beats play in order as the landing advances.
+const MATEO_REELS16=[[90,114],[0,24],[24,48],[48,72],[72,90]];
+function lisunaOpening(begin, island=false, memory=null) {
   if (document.getElementById('secondKnock')) return;
-  if(!island)HH.firstNight.stage(null);
+  if(!island&&memory===null)HH.firstNight.stage(null);
   const modal = document.createElement('dialog');
   modal.id = 'secondKnock';
   modal.setAttribute('aria-label', 'The Second Knock · Lisuna');
@@ -19,13 +22,16 @@ function lisunaOpening(begin, island=false) {
   const film = modal.querySelector('video'), [play,skip]=modal.querySelectorAll('button');
   document.body.appendChild(modal);
   modal.showModal();
-  let done=false,timeout,skipping=false,chapter=null,first=true,epoch=0,result=null;
+  let done=false,timeout,skipping=false,chapter=null,first=memory===null,epoch=0,result=null,cut=null,localURL=null;
   function finish(){
     if(done)return;
     done=true;clearTimeout(timeout);
     window.removeEventListener('keydown',key,true);
     lisunaOpening.poll=null;
-    chapter?.exit();film.pause();modal.close();modal.remove();begin(result);
+    film.ontimeupdate=film.onerror=film.onended=film.onloadedmetadata=film.onseeked=null;
+    chapter?.exit();film.pause();
+    if(localURL)URL.revokeObjectURL(localURL);
+    modal.close();modal.remove();begin(result);
   }
   function start(){
     if(done||!first)return;
@@ -36,10 +42,15 @@ function lisunaOpening(begin, island=false) {
     play.parentElement.style.display='none';
     chapter=HH.firstNight.play(modal,outcome=>{
       chapter=null;result=outcome;
-      modal.setAttribute('aria-label','The Weight of a Name · Mateo and Don Álvaro');
-      film.hidden=false;play.parentElement.style.display='flex';play.parentElement.hidden=false;
-      play.style.display='none';playChapter('alvaro',finish);
+      playMemory(0);
     });
+  }
+  function playMemory(index){
+    modal.setAttribute('aria-label','The Weight of a Name · Mateo and Don Álvaro');
+    play.parentElement.style.display='flex';play.parentElement.hidden=false;
+    play.style.display='none';skip.textContent='Skip memory · B / Esc';
+    cut=MATEO_REELS16[index];
+    playChapter('alvaro',finish);
   }
   function key(e){
     e.stopImmediatePropagation();e.preventDefault();
@@ -52,6 +63,7 @@ function lisunaOpening(begin, island=false) {
   }
   window.addEventListener('keydown',key,true);
   lisunaOpening.poll=function(){
+    if(cut&&!film.seeking&&film.currentTime>=cut[1])return finish();
     const g=padGet(),buttons=g?g.buttons.map(b=>b.pressed||b.value>.5):[],prev=PAD.prev;
     PAD.prev=buttons;
     if(buttons[1]&&!prev[1]){if(chapter)chapter.low();else skipping=true;}
@@ -64,14 +76,57 @@ function lisunaOpening(begin, island=false) {
     const id=++epoch;
     const live=()=>!done&&epoch===id;
     const watchdog=()=>{clearTimeout(timeout);if(live())timeout=setTimeout(next,30000)};
-    film.ontimeupdate=watchdog;film.onerror=film.onended=next;
-    watchdog();film.src='./'+name+'-opening.mp4';
-    film.preservesPitch=true;
-    film.defaultPlaybackRate=film.playbackRate=name==='alvaro'?.8:1;
-    film.play().catch(()=>{
+    film.onerror=film.onended=next;
+    film.ontimeupdate=()=>{
       if(!live())return;
-      film.muted=true;film.play().catch(()=>{if(live())next()});
-    });
+      if(cut&&!film.seeking&&film.currentTime>=cut[1])return next();
+      watchdog();
+    };
+    function run(){
+      if(!live())return;
+      film.hidden=false;
+      film.play().catch(()=>{
+        if(!live())return;
+        film.muted=true;film.play().catch(()=>{if(live())next()});
+      });
+    }
+    // Hold black until the first frame of the requested beat. Never flash the
+    // first childhood card before the ship, or continue into a later memory.
+    if(cut){
+      film.hidden=true;
+      film.onloadedmetadata=function cue(){
+        if(!live())return;
+        film.onloadedmetadata=null;
+        if(!cut[0])return run();
+        film.onseeked=()=>{
+          if(!live())return;
+          film.onseeked=null;
+          if(Math.abs(film.currentTime-cut[0])>.25){
+            // A simple static host can return the whole file without byte
+            // ranges and silently clamp a seek to zero. A local blob is
+            // seekable. Release it on every exit, including a controller skip.
+            if(localURL)return next();
+            fetch('./alvaro-opening.mp4').then(r=>{
+              if(!r.ok)throw Error('Unavailable film');
+              return r.blob();
+            }).then(blob=>{
+              if(!live())return;
+              localURL=URL.createObjectURL(blob);
+              film.onloadedmetadata=cue;film.src=localURL;
+            }).catch(()=>{if(live())next()});
+            return;
+          }
+          run();
+        };
+        try{film.currentTime=cut[0]}catch(_){next()}
+      };
+    }
+    watchdog();
+    film.preservesPitch=true;
+    film.defaultPlaybackRate=film.playbackRate=cut ? .8 : 1;
+    film.dataset.story=name;film.preload='auto';film.src='./'+name+'-opening.mp4';
+    if(!cut)run();
   }
-  if(island)start();else playChapter('lisuna',start);
+  if(memory!==null)playMemory(memory);
+  else if(island)start();else playChapter('lisuna',start);
 }

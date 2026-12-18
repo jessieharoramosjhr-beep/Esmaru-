@@ -509,7 +509,7 @@
   return dawn();
  }
  function night(){
-  lisunaOpening(result=>{R.lisuna=result;if(!result)delete R.aulinai;dawn()},true);
+  lisunaOpening(result=>{R.lisuna=result;if(!result)delete R.aulinai;else if(result.post)R.memories16=[];dawn()},true);
  }
  // The shoreline path can cross shallow water. Both perspectives need the same
  // dry patch, including the last steps where Lisuna kneels opposite Ivo.
@@ -564,9 +564,8 @@
     for(const [k,n]of Object.entries(R.cargo))if(n)stockAdd(k,n);
     delete R.assignment;R.cargo={};R.unloaded=true;
     campaignEvent70('cargo18','The crew carried the canoe cargo into the landing stockpile.');
-    saveGame(false);
     sfx.place?.();
-    toast('shore18','The canoe is empty. The supplies are in the shared store.',3500);
+    landingMemory16('cargo',()=>toast('shore18','The canoe is empty. The supplies are in the shared store.',3500));
  }
  function cargoRetry(){
   const m=R.assignment;
@@ -594,8 +593,7 @@
     const gil=campaignPerson70('Gil');
     if(gil&&!gil.dead)addFriend(gil,order==='hide'?-1:1);
     campaignEvent70('watch16',order==='hide'?'You swept the tracks away and told Gil there was no one.':'You showed Gil the tracks and ordered the company to stay on the beach.');
-    saveGame(false);
-    toast('watch16',order==='hide'?'Gil looks down at the ash on your boot. “As you say, Don Álvaro.”':'“Then get the food ashore before they come back.” Gil heads for the canoe.',5200);
+    landingMemory16('lookout',()=>toast('watch16',order==='hide'?'Gil looks down at the ash on your boot. “As you say, Don Álvaro.”':'“Then get the food ashore before they come back.” Gil heads for the canoe.',5200));
   };
   playStoryScene69({id:'watch16',mission:true,title:'The first oar · the lookout',
     line:marks+trace+'\n\nGil calls up from the beach. “Well? Was it the one you saw before?”',
@@ -641,7 +639,7 @@
  },{id:'shore18/unload-pose',owner:'lead',order:99640});
  function buildCamp(){if(!active()||!R.unloaded){toast('shore18','Unload the real cargo first.',3500);return false;}if(props.some(p=>p.tid==='shorecamp18'))return true;if(!near())return followCampaign70(R.land,'Build the landing camp');if(!isCreative()&&have('log')<2){toast('shore18','The windbreak needs two logs and canvas salvaged with the cargo.',4500);return false;}
   let at=null;for(let r=2;r<23&&!at;r++)for(let k=0;k<24&&!at;k++){const x=Math.floor(R.land.x+Math.cos(k/24*6.283)*r),z=Math.floor(R.land.z+Math.sin(k/24*6.283)*r),y=groundY(x,z)+1;if(y>SEA+1&&canPlaceProp(PROP_TYPES.shorecamp18,x,y,z,0)===null)at={x,y,z};}if(!at){toast('shore18','Clear a small dry place for the windbreak near the landing.',4500);return false;}
-  closePanel();startAct({name:'Raising the landing windbreak',dur:6,shore18:true,tick(){if(!near())stopAct(false);},end(){if(!near()||props.some(p=>p.tid==='shorecamp18')||(!isCreative()&&have('log')<2))return;if(!isCreative())takeItem('log',2);addProp('shorecamp18',at.x,at.y,at.z,0,{});R.camp=true;R.campAt=at;for(let r=3;r<=8&&!R.fire;r++)for(let k=0;k<12&&!R.fire;k++){const x=Math.floor(at.x+Math.cos(k/12*6.283)*r),z=Math.floor(at.z+Math.sin(k/12*6.283)*r),y=groundY(x,z)+1;if(y>SEA+1&&canPlaceProp(PROP_TYPES.fire70,x,y,z,0)===null){const f=addProp('fire70',x,y,z,0,{});R.fire=f.id;}}campaignEvent70('camp18','Two logs and the salvaged canvas became a real landing windbreak. The temporary beds remain by the shore.');saveGame(false);toast('shore18','The camp is standing. You can keep building here, fish from the canoe, or follow the path inland.',6000);}});return true;
+  closePanel();startAct({name:'Raising the landing windbreak',dur:6,shore18:true,tick(){if(!near())stopAct(false);},end(){if(!near()||props.some(p=>p.tid==='shorecamp18')||(!isCreative()&&have('log')<2))return;if(!isCreative())takeItem('log',2);addProp('shorecamp18',at.x,at.y,at.z,0,{});R.camp=true;R.campAt=at;for(let r=3;r<=8&&!R.fire;r++)for(let k=0;k<12&&!R.fire;k++){const x=Math.floor(at.x+Math.cos(k/12*6.283)*r),z=Math.floor(at.z+Math.sin(k/12*6.283)*r),y=groundY(x,z)+1;if(y>SEA+1&&canPlaceProp(PROP_TYPES.fire70,x,y,z,0)===null){const f=addProp('fire70',x,y,z,0,{});R.fire=f.id;}}campaignEvent70('camp18','Two logs and the salvaged canvas became a real landing windbreak. The temporary beds remain by the shore.');landingMemory16('camp',()=>toast('shore18','The camp is standing. You can keep building here, fish from the canoe, or follow the path inland.',6000));}});return true;
  }
  function guide(){if(!active())return false;closePanel();const n=R.route.reduce((a,p,i)=>Math.hypot(P.x-p.x,P.z-p.z)<Math.hypot(P.x-R.route[a].x,P.z-R.route[a].z)?i:a,0),q=R.route[Math.min(n+6,R.route.length-1)];followCampaign70(q,'Follow the worn path to fresh water');R.guiding=true;return true;}
  function board(){if(R.watch16)return followWatch16();return cmxRender('At the canoe landing',()=>'<p>The ship has already left. The canoe is tied below the bank. The crew has temporary beds here, but no permanent settlement yet. The coast looks quiet; paths and worked ground may belong to people you have not met.</p><p>Cargo: '+(R.unloaded?'unloaded into the real shared store':Object.entries(R.cargo).map(([k,n])=>n+' '+(ITEMS[k]?.label||k)).join(', '))+'. Windbreak: '+(props.some(p=>p.tid==='shorecamp18')?'standing':'not yet raised')+'.</p>'+(!R.unloaded?cx('Unload the canoe supplies',unload):'')+cx('Raise the landing windbreak · two logs',buildCamp)+cx('Open the Build Book · build at the shore',()=>{closePanel();bbOpen113();})+cx('Find the canoe and go fishing',()=>{closePanel();HH.canoe18.panel();})+cx('Follow the worn path to fresh water',guide)+(R.met?'<p>You have met the inland households. Your shore camp and canoe remain.</p>':'<p>Establish your camp first if you want to. You can also explore before it is finished. Meeting the Originals begins the valley chapter.</p>'),closePanel);}
@@ -692,12 +690,23 @@
  HH.on('extSave:filter',d=>{d.shore18=JSON.parse(JSON.stringify({...R,nightsFrom:Number.isFinite(R.nightsFrom)?R.nightsFrom:null}));return d;},{id:'codex18/shore-save',owner:'codex',order:180000});
  HH.on('extLoad:after',d=>{R={...fresh(),...d?.shore18};if(R.on&&!R.met)R.nightsFrom=Infinity;scan=0;},{id:'codex18/shore-load',owner:'codex',order:180000});
  const oldReset=extReset;extReset=function(){const r=oldReset.apply(this,arguments);R=fresh();scan=0;return r;};
+ // Only a new, completed Lisuna act starts the reel. Old landings already
+ // saw the entire film. Record each milestone before playback, even on skip.
+ function landingMemory16(event,after){
+   const seen=R.memories16;
+   if(!seen||seen.includes(event)||seen.length>=4){
+     saveGame(false);after();return;
+   }
+   const index=seen.push(event);
+   saveGame(false);
+   lisunaOpening(after,false,index);
+ }
  function nightSave(state){
   if(!R.lisuna?.pending)return false;
   R.lisuna={pending:true,...state};
   return saveGame(false);
  }
- HH.shore18={nightSave,lookoutIndex,checkStrand:()=>HH.firstStrand.check(R),active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),errors};
+ HH.shore18={nightSave,landingMemory16,lookoutIndex,checkStrand:()=>HH.firstStrand.check(R),active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),errors};
 
 })();
 /* ===================== [THE SHORE v1.8] END ===================== */
@@ -849,7 +858,7 @@
  }
  function escort(a){if(!nearby(a)||!interpreters.has(a.v.name))return false;endStoryScene69();R.following=uid68(a);a.v.path=null;a.v.gk=null;pose(a,'listen');toast('contact18',a.v.name+' will walk with you nearby. They stop to sleep, flee danger, or when you dismiss them.',5000);saveGame(false);return true;}
  function dismiss(){R.following=0;saveGame(false);toast('contact18','The interpreter returns to their own work and household.',4000);return true;}
- function fetchWater(){const w=water();if(!w||Math.hypot(P.x-w.cx,P.z-w.cz)>5)return false;closePanel();startAct({name:'Drawing drinking water for the landing',dur:4,contact18:true,tick(){if(!props.includes(w)||Math.hypot(P.x-w.cx,P.z-w.cz)>5)stopAct(false);},end(){if(!props.includes(w)||Math.hypot(P.x-w.cx,P.z-w.cz)>5)return;P.thirst=100;if(!R.water)giveItem('water72',1,true);R.water=true;campaignEvent70('water18','The shore company found a working drinking-water well along the worn inland path.');saveGame(false);toast('contact18','Drinking water found. The filled jug can go back to camp. The well and its approach are used by the inland households.',6000);}});return true;}
+ function fetchWater(){const w=water();if(!w||Math.hypot(P.x-w.cx,P.z-w.cz)>5)return false;closePanel();startAct({name:'Drawing drinking water for the landing',dur:4,contact18:true,tick(){if(!props.includes(w)||Math.hypot(P.x-w.cx,P.z-w.cz)>5)stopAct(false);},end(){if(!props.includes(w)||Math.hypot(P.x-w.cx,P.z-w.cz)>5)return;P.thirst=100;if(!R.water)giveItem('water72',1,true);R.water=true;campaignEvent70('water18','The shore company found a working drinking-water well along the worn inland path.');HH.shore18.landingMemory16('well',()=>toast('contact18','Drinking water found. The filled jug can go back to camp. The well and its approach are used by the inland households.',6000));}});return true;}
  function prepare(){if(!active()||R.prepared)return;const s=HH.shore18.state(),a=campaignPerson70('Ivo Reed');if(!safe(a))return;const choices=s.route.filter(p=>Math.hypot(p.x-s.land.x,p.z-s.land.z)>=26&&Math.hypot(p.x-s.land.x,p.z-s.land.z)<=42);let q=choices[0];if(!q)return;for(const p of choices){const h=raycast(s.land.x,s.land.y+1.6,s.land.z,(p.x-s.land.x)/Math.hypot(p.x-s.land.x,p.z-s.land.z),0,(p.z-s.land.z)/Math.hypot(p.x-s.land.x,p.z-s.land.z),Math.hypot(p.x-s.land.x,p.z-s.land.z));if(h.none){q=p;break;}}
   R.path=s.route.map(p=>[Math.floor(p.x),Math.floor(p.z)]);pathMask=new Set(R.path.map(p=>p[0]+p[1]*SX));for(const [x,z]of R.path){const y=groundY(x,z);if(get(x,y,z)===GRASS&&!lotAt[x+z*SX])setBlock(x,y,z,DIRT);for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++)for(let dy=1;dy<=3;dy++){const X=x+dx,Z=z+dz,Y=y+dy,b=get(X,Y,Z);if(b===LEAVES||b===BID.bush)setBlock(X,Y,Z,AIR);}}
   R.returnPath=s.route.slice(s.route.indexOf(q)).map(p=>IDX(Math.floor(p.x),Math.floor(p.y),Math.floor(p.z)));R.prepared=true;R.scout=uid68(a);R.home={x:a.x,y:a.y,z:a.z};R.watch={...q};R.phase='watching';Object.assign(a,{x:q.x,y:q.y,z:q.z,vx:0,vz:0});a.v.path=null;a.v.gk=null;faceTo(a,s.land.x-a.x,s.land.z-a.z,20,1);

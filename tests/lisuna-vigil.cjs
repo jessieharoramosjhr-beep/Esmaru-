@@ -14,7 +14,7 @@ for(const post of [undefined,'guard','alone']){
     early:()=>true,paused:false,inMenu:false,CINE84:{},CINE69:{},ACT:{},realFight837:()=>false,
     playStoryScene69:q=>scene=q,closePanel(){},NAV69:{},campaignPerson70:()=>({}),addFriend:(_,d)=>regard+=d,toast(){}
   };
-  vm.runInNewContext(part('lookoutIndex','film')+part('watch16','unload')+code.slice(code.indexOf(' function nightSave('),code.indexOf(' HH.shore18={nightSave')),ctx);
+  vm.runInNewContext(part('lookoutIndex','film')+part('watch16','unload')+code.slice(code.indexOf(' function landingMemory16('),code.indexOf(' HH.shore18={nightSave')),ctx);
   assert.equal(ctx.lookoutIndex(),12);
   ctx.c117Gy=x=>x===12?18:20;
   ctx.lisunaLensRoom=x=>x===13?-.5:2;
@@ -49,3 +49,16 @@ console.log('PASS pending leg, compatible old arrival, lookout distance and both
 const night=fs.readFileSync('source/main/055zzz6-lisuna-night.js','utf8');
 assert.doesNotMatch(night,/on his shoulders|the night Father went missing/i);
 assert.match(night,/how Father would know me/);
+
+// A well can be reached early. The order of cards stays chronological, and
+// repeat visits and reloaded milestones never start a second copy.
+{
+  const calls=[],ctx={R:{memories16:[]},saveGame(){calls.push('save')},
+    lisunaOpening(done,island,index){assert.equal(island,false);calls.push(index);done()}};
+  vm.runInNewContext(part('landingMemory16','nightSave'),ctx);
+  for(const event of ['lookout','well','well','cargo','camp','camp']){
+    ctx.landingMemory16(event,()=>calls.push('resume'));
+    ctx.R=JSON.parse(JSON.stringify(ctx.R));
+  }
+  assert.deepEqual(calls,['save',1,'resume','save',2,'resume','save','resume','save',3,'resume','save',4,'resume','save','resume']);
+}

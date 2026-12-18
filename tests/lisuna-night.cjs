@@ -269,7 +269,7 @@ const server=http.createServer((req,res)=>{
     }
     await shot('days-three-nights');await step(/first landing/);
 
-    await page.waitForFunction(()=>document.querySelector('#secondKnock video')?.src.includes('alvaro'));
+    await page.waitForFunction(()=>document.querySelector('#secondKnock video')?.dataset.story==='alvaro');
     assert.equal(await page.locator('#secondKnock video').evaluate(v=>v.playbackRate),.8);
     await press(pad.B);
     await page.waitForFunction(()=>window.__fix111?.ev('HH.shore18.early()'),null,{timeout:120000});
@@ -294,6 +294,9 @@ const server=http.createServer((req,res)=>{
     assert.ok(await pad.choose(page,secret?'Nobody goes':'Brush away','#scene69'));
     assert.equal(await ev('HH.shore18.state().order16'),secret?'show':'hide');
     assert.equal(await ev('HH.chapter19.stage()'),'cargo');
+    assert.deepEqual(await ev('HH.shore18.state().memories16'),['lookout']);
+    await page.waitForSelector('#secondKnock video',{state:'attached'});
+    await press(pad.B);
     if(lost){
       // Position fixture: unloading needs Mateo within 23 m of the landing, and on some seeds the lookout is further out.
       await ev(`void (()=>{const {land:l,route}=HH.shore18.state();if(Math.hypot(P.x-l.x,P.z-l.z)<22)return;
@@ -311,6 +314,8 @@ const server=http.createServer((req,res)=>{
         await page.click(n<3?'#scene69 [data-choice69=retry]':'#scene69 [data-choice69=skip]');
       }
       assert.ok(await ev('HH.shore18.state().unloaded'));
+      assert.deepEqual(await ev('HH.shore18.state().memories16'),['lookout','cargo']);
+      await press(pad.B);
     }
     // Teleport only for the optional shore encounter after the controller run.
     const discovery=await ev(`(()=>{

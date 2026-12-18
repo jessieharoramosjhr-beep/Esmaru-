@@ -33,3 +33,9 @@
 [S] Author direction. Mateo never knew his parents. He remembers several temporary caretakers. By thirteen he was on his own. Adults groomed him into criminal work. His parents’ fate and the circumstances of each separation remain unknown. Gil only knew him as an adult.
 
 [G] The fourth water memory follows the gate so the player has already seen the adult exercise power before learning how he experienced dependence. A man at an inn saves him a seat, then turns regular meals into an unspoken debt. The boy misses being expected somewhere. Keep room for real affection in the temporary households. Avoid treating childhood exploitation as an inevitable path to adult cruelty.
+
+## The five cuts [G]
+
+After Lisuna's third day, cut back to the same ship and the hesitation before Mateo answers to another man's name. Then use the four first-time landing milestones (the lookout answer, cargo, windbreak and drawing water) to reveal the earlier events in order. If the player reaches the well early, the next memory still follows the previous one. A visit that repeats a milestone plays nothing. A save from before this change already saw the full film.
+
+The source is the original scored film. The first cut uses seconds 90–114. The others use 0–24, 24–48, 48–72 and 72–90. Each six-second card now gets 7.5 real seconds. Keep the nobleman's fall distinct from Fernando's death. The latter is reserved for later play.
