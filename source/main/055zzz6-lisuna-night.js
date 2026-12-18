@@ -57,6 +57,7 @@ HH.firstNight=(()=>{
     score.loop=true;score.volume=Math.min(1,S.volume*.48);
     if(S.music)score.play().catch(()=>{});
     let observed=0,failures=0,watch=false,alert=0,watchTime=0,retreat=0,chase=null,focus=0,choices=[],last=performance.now(),paint=0,closed=false,timer,walk=null,until=0,stick=0;
+    let liveBeat=null;
     function select(i){
       focus=(i+choices.length)%choices.length;
       const buttons=el('nav').children;
@@ -64,6 +65,7 @@ HH.firstNight=(()=>{
       buttons[focus].scrollIntoView({block:'nearest'});
     }
     function scene(title,speaker,text,mood,options){
+      liveBeat=null;
       const spoken=text.match(/^“([^”]+)/)?.[1];
       island.scene(title,speaker,spoken?Math.min(6,spoken.length*.062):0,mood);
       el('h2').textContent=title;el('small').textContent=speaker;el('p').textContent=text;
@@ -280,7 +282,7 @@ HH.firstNight=(()=>{
     // Lisuna's act goes on for days (055zzzc). This chapter keeps the island, the pad and the checkpoint.
     function days(resume){
       HH.lisunaDays.play({story,island,scene,knock,el,
-        clock:()=>clock,
+        clock:()=>clock,onFrame:fn=>{liveBeat=fn},
         checkpoint:leg=>island.checkpoint({leg,story:{...story}}),
         travel(id,dest,o,done){
           chase=true;stick=-1;
@@ -299,6 +301,7 @@ HH.firstNight=(()=>{
       const now=performance.now(),dt=Math.min(.18,(now-last)/1000);clock+=dt;last=now;
       if(lastOar&&clock>=lastOar){lastOar=0;el('nav').hidden=false;el('footer').textContent='A / Enter   Continue when ready'}
       if(watch)observe(g,dt);
+      if(liveBeat){const fn=liveBeat;fn(dt);if(liveBeat!==fn)return}
       if(walk){
         if(walk.crawl){
           if(clock>=until){el('nav').hidden=false;cross(walk.i+1)}

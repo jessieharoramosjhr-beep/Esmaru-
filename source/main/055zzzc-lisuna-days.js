@@ -30,6 +30,20 @@ HH.lisunaDays=(()=>{
   C117_POSE.gnaw16=(A,D,k,t)=>{C117_POSE.sit(A,D);A.la=A.ra=1.05;A.lf=A.rf=2.05;A.lz=-.2;A.rz=.2;A.T1[0]=-.42;A.H1[0]=-.3+Math.sin(t*9)*.035;A.H1[1]=Math.sin(t*1.7)*.08};
   C117_POSE.tied16=(A,D,k,t)=>{C117_POSE.sit(A,D);A.la=A.ra=-.32;A.lf=A.rf=.45;A.lz=.1;A.rz=-.1;A.T1[0]=.08;A.H1[0]=.12;A.H1[1]=Math.sin(t*.6)*.35};
   C117_POSE.bite16=(A,D,k,t)=>{A.P0[0]=D.legLen*.7;A.legs=[.9,-1.4,.1,-.5];A.T1[0]=-.7;A.la=A.ra=1.2;A.lf=A.rf=.9;A.lz=-.15;A.rz=.15;A.H1[0]=.25+Math.sin(t*11)*.05};
+  C117_POSE.ferry16=(A,D,k,t)=>{
+    C117_POSE.watch(A,D,k,t);
+    A.T1[0]=-.15;A.ra=.95+.23*k;A.rf=1.1-.6*k;A.rz=.22;A.H1[1]=-.18;
+  };
+  C117_POSE.hear16=(A,D,k,t)=>{
+    C117_POSE.bite16(A,D);
+    A.T1[0]+=.55*k;A.H1[0]=.17+.06*Math.sin(t*3);
+    A.H1[1]=-.74*k;A.T1[1]=-.38*k;A.ra-=.64*k;A.la-=.51*k;
+  };
+  C117_POSE.drawBack16=(A,D,k,t)=>{
+    C117_POSE.kneel(A,D);
+    A.T1[0]=.15-.18*k;A.H1[1]=.31*k;A.H1[0]=.12;
+    A.la=.7;A.lf=1.5;A.lz=.21;A.ra=.8-.55*k;A.rf=1.38;A.rz=-.21;
+  };
   C117_POSE.clutch16=(A,D,k,t)=>{C117_POSE.kneel(A,D);A.la=.9;A.lf=1.9;A.lz=-.55;A.ra=.55;A.rf=.5;A.T1[0]=-.45;A.H1[0]=-.2+Math.sin(t*5)*.02};
   C117_POSE.lamp16=(A,D)=>{A.ra=.55;A.rf=1.05;A.rz=.18};
   // Reading the ash. The reach settles, then she hears the answer uphill.
@@ -205,7 +219,7 @@ HH.lisunaDays=(()=>{
     const trail=walker(),pal={x:0,y:0,z:0,yaw:0,anim:0,mvf:0},pal2={x:0,y:0,z:0,yaw:0,anim:0,mvf:0},pal3={x:0,y:0,z:0,yaw:0,anim:0,mvf:0};
     const pale=(x,y,z,a,pose,o)=>{C117.cast.push(Object.assign({who:'Oswin Reed',dna:oswin,age:47,x,y,z,yaw:a,pose,k:0,pale:{uid:oswin.uid,k:['tilt']}},o||{}))};
     const gy=q=>c117Gy(q.x,q.z);
-    let failures=0;
+    let failures=0,callAge=0;
     // The fold is heard before it is seen: the game's own goat recordings, by distance, stopped with the act.
     const goats=new Audio('audio/amb/goats.mp3'),bleat=new Audio('audio/fauna/goat-bleat.mp3');
     goats.loop=true;goats.volume=0;goats.play?.()?.catch?.(()=>{});
@@ -230,15 +244,19 @@ HH.lisunaDays=(()=>{
     function fold(h,phase){
       walls();
       const p=L.post,py=gy(p),u=Math.sin(L.face),v=Math.cos(L.face);
-      if(phase==='attack'){
+      if(phase==='attack'||phase==='call'){
         // The peg is out. He is on the path below the wall, over Asha, facing her; she faces him. Once Oren has the rope
         // he is behind Oswin, pulling him back toward the wall.
         const a=L.gate,ay=gy(a),back=L.face;
-        c117Cast('Asha Wren',a.x+u*1.6,ay,a.z+v*1.6,back,story.asha==='lisuna'?'kneel':'clutch16',{talk:h.talk('Asha')});
-        pale(a.x+u*.6,ay,a.z+v*.6,back+Math.PI,story.asha?'tied16':'bite16');
+        const clear=story.asha==='clear',calling=phase==='call';
+        const turn=calling?clamp((callAge-.42)/.83,0,1):0;
+        const pull=clear?Math.min(1,h.beat*1.6):0;
+        c117Cast('Asha Wren',a.x+u*1.6+v*pull*.43,ay,a.z+v*1.6-u*pull*.43,back,
+          clear||calling?'drawBack16':story.asha==='lisuna'?'kneel':'clutch16',{k:calling?turn:pull,talk:h.talk('Asha')});
+        pale(a.x+u*(.6-.44*pull),ay,a.z+v*(.6-.44*pull),back+Math.PI-turn*1.5,calling?'hear16':story.asha?'tied16':'bite16',{k:turn});
         if(story.asha)c117Cast('Oren Clay',a.x-u*.3,ay,a.z-v*.3,back+Math.PI,'feed16',{talk:h.talk('Oren'),held:BAND_HELD});
         c117Put('workJug19',c117TRS(a.x+Math.sin(back+.6)*2.2,ay,a.z+Math.cos(back+.6)*2.2,1.4,1.57,0,1));
-        c117Cast('Lisuna',P.x,P.y,P.z,c117Yaw(a.x+u*1.6-P.x,a.z+v*1.6-P.z),story.asha==='lisuna'?'clutch16':'watch',{talk:h.talk('Lisuna')});
+        c117Cast('Lisuna',P.x,P.y,P.z,c117Yaw(a.x+u*1.6-P.x,a.z+v*1.6-P.z),story.asha==='lisuna'?'clutch16':calling?'ferry16':clear?'reach':'watch',{k:calling?turn:pull,talk:h.talk('Lisuna')});
         view(h,'attack',at3(T,a.x+Math.sin(back),ay+.7,a.z+Math.cos(back)),3.3,.9,back+1.2);
         return;
       }
@@ -500,15 +518,42 @@ HH.lisunaDays=(()=>{
       ctx.travel('rescue',L.gate,{from:resume?L.spring:null,chapter:'THE THIRD EVENING',goal:'Get to Asha',hint:'The path under the goat fold. Run.',tod:.638,reach:2.6,cast:walls},()=>attack());
     }
     function attack(){
-      at(L.gate,L.fold);story.asha=null;
+      // Stay to one side of the gate so she is visible when Oswin turns.
+      const a=L.face;
+      at({x:L.gate.x+Math.cos(a)*1.18,y:gy(L.gate),z:L.gate.z-Math.sin(a)*1.18},L.fold);story.asha=null;
       bleat.volume=clamp((S.volume??1)*.8,0,1);bleat.play?.()?.catch?.(()=>{});
       stage(h=>fold(h,'attack'),.642);
       scene('The peg','Lisuna','The peg is in the grass. Oswin is on her. The jar has rolled down into the thorns.\n\nAsha isn’t screaming. She’s saying his name, his house name, over and over, the way you’d wake someone.','fear',[
         ['Pull Asha clear.',()=>bitten('asha')],
-        ['Put your arm between them.',()=>bitten('lisuna')]
+        ['Put your arm between them.',()=>bitten('lisuna')],
+        ...(story.track==='call'?[['Risk the ferry call. Pull her away when he turns.',ferry]]:[])
       ]);
     }
+    // The player bets on Oswin still remembering his work. One attempt, no reload of the scene.
+    function ferry(){
+      callAge=0;knock();stage(h=>fold(h,'call'),.642);
+      scene('One back','Lisuna','Two for the ferry. Wait for him to turn. If I move too soon he’ll take my arm.','guard',[
+        ['Pull Asha clear.',()=>{
+          if(callAge<1.25)return bitten('lisuna');
+          if(callAge>=3.8)return bitten('asha');
+          story.asha='clear';
+          stage(h=>fold(h,'attack'),.642);
+          scene('One back','Asha','“You knew what he’d answer.”\n\nShe checks my hands for blood before she lets go. Then she steps away from me.\n\n“You knew he was here when you let me walk that way.”','grief',[
+            ['“Yes. I did.”',ending]
+          ]);
+        }]
+      ]);
+      const prompt=ctx.el('p');
+      ctx.onFrame(dt=>{
+        callAge+=dt;
+        if(callAge>=3.8)return bitten('asha');
+        if(callAge>=1.25&&callAge-dt<1.25){
+          tone(142,.32,.21,'triangle',65);prompt.textContent='One back. He’s looking at me. Pull her clear now!';
+        }
+      });
+    }
     function bitten(who){
+      stage(h=>fold(h,'attack'),.642);
       story.asha=who;
       scene('The peg','Oren',(who==='asha'?'I drag her back by her cloak. Not fast enough. His teeth close on her forearm and let go.\n\n':'I put my arm in his mouth. It doesn’t hurt yet. Then it does.\n\n')+'Oren comes over the wall with the rope. He gets it round Oswin’s chest and pulls him back against the post, talking, talking, in the voice for the goats.\n\n“Tami romatha. Tami romatha.” It isn’t true any more.','grief',[
         [who==='asha'?'Bind Asha’s arm. Take her to Lina.':'Hide your arm. Take Asha home.',ending]
@@ -589,6 +634,7 @@ HH.lisunaDays=(()=>{
         h.camera(x+.18,y+1.32,z+2.6,{x,y:y+.96,z});
       },.72);
       const fold=story.fold==='told'?(story.account==='seen'?'“Dara came to me after. She said you told it with the right endings. She didn’t say anything else. From Dara that is a great deal.”':'“Dara says you told her he asked for her. Did he?”'):
+        story.asha==='clear'?'“Asha came here shaking. Asked if I’d known too.” Mother waits for me to answer. “I had to ask her what she meant.”':
         story.asha==='safe'?'“Asha came by. She asked me why my daughter walks her home like a guard. I told her you were eighteen and strange.”':
         story.asha==='asha'?'“Lina has Asha’s arm in the sameli smoke. Asha won’t say who did it. Lina says she looks at you when she doesn’t say it.”':
         '“Hold out your arm.”\n\nI don’t.\n\n“Don’t lie to the keeper of names, Lisuna. I can smell the cloth.”';
@@ -601,8 +647,9 @@ HH.lisunaDays=(()=>{
     // The people who were there remember it in their own records (remember68) and the island's (event71).
     function remember(){
       const note=(name,text)=>{try{const e=campaignPerson70(name);if(e)remember68(e,'lisunaDays',text,0)}catch(_){}};
-      if(story.fold==='kept')note('Oren Clay','Lisuna found Oswin at the fold and kept it. She helped me drive the peg.');
+      if(story.fold==='kept')note('Oren Clay',story.asha==='clear'?'Oswin answered the ferry call. I heard him.':'Lisuna found Oswin at the fold and kept it. She helped me drive the peg.');
       if(story.fold==='told'){note('Oren Clay','Lisuna told Dara about Oswin. She told it right.');note('Dara Wren',story.account==='seen'?'Lisuna told me about my brother with the right endings.':'Lisuna said my brother asked for me. Nobody saw that.')}
+      if(story.asha==='clear')note('Asha Wren','Lisuna called the ferry. She saved my arm. She knew he was there all along.');
       if(story.asha==='safe')note('Asha Wren','Lisuna walked me home round the goat fold and would not say why.');
       if(story.asha==='asha')note('Asha Wren','Oswin bit me on the path under the fold. Lisuna knew he was there.');
       if(story.asha==='lisuna')note('Asha Wren','Lisuna put her arm between Oswin and me.');
@@ -640,7 +687,11 @@ HH.lisunaDays=(()=>{
     if(!HH.shore18.active())return null;
     const s=HH.shore18.state(),r=s.lisuna;
     if(!r||!r.fold||r.pending||dayCount<s.firstArrival+2)return null;
-    if(r.fold==='kept')return r.asha==='safe'?[['Oren Clay','orenKept'],['Asha Wren','ashaLong']]:r.asha?[['Oren Clay','orenKept'],['Asha Wren','ashaBlood']]:[['Oren Clay','orenKept']];
+    if(r.fold==='kept'){
+      if(r.asha==='clear')return []; // The peg failed but nobody bled.
+      if(r.asha==='asha'||r.asha==='lisuna')return [['Asha Wren','ashaBlood']];
+      return r.asha==='safe'?[['Oren Clay','orenKept'],['Asha Wren','ashaLong']]:[['Oren Clay','orenKept']];
+    }
     return [['Oren Clay','orenTold'],...(r.account==='seen'?[['Dara Wren','daraTrue']]:[])];
   }
   HH.on('tick:after',dt=>{

@@ -26,7 +26,7 @@ function world(){
     remember68:(e,k,t)=>ctx.memories.push(t),event71:(k,d)=>ctx.events.push([k,d]),
     islanderSay72:(e,id)=>(ctx.said.push(id),true),toast:(id,t)=>ctx.toasts.push(t),
     KEILAN72:{phrases:[]},memories:[],events:[],said:[],toasts:[],
-    setTimeout(){},setInterval:()=>0,clearInterval(){},clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),S:{volume:1},Audio:function(){this.play=()=>Promise.resolve();this.pause=()=>{}},Math,JSON,Float32Array,Object,Set,Array,
+    tone(){},setTimeout(){},setInterval:()=>0,clearInterval(){},clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),S:{volume:1},Audio:function(){this.play=()=>Promise.resolve();this.pause=()=>{}},Math,JSON,Float32Array,Object,Set,Array,
     HH:{islandNight:{active:true},on:(e,f,o)=>hooks.push([e,f,o]),firstStrand:{check:s=>{if(s?.aulinai)s.aulinai.found=true}},
       shore18:{active:()=>true,state:()=>JSON.parse(JSON.stringify(ctx.shore))}},
     shore:{firstArrival:1,route:[{x:100,y:20,z:130}],lisuna:null,aulinai:{x:150,y:18,z:60,dna:{uid:4}}}
@@ -47,9 +47,10 @@ function playthrough(picks,legs={},resume){
     travelTo(){throw new Error('days must use ctx.travel')}
   };
   const cams=[],helpers={camera:(x,y,z)=>cams.push(x,z),light(){},beat:1,talk:()=>false};
-  let options=[];
+  let options=[],frame;
   const ctx={story,island,
-    scene(title,speaker,text,mood,opts){log.push(title);options=opts;stageFn?.(helpers)},
+    onFrame(fn){frame=fn},
+    scene(title,speaker,text,mood,opts){frame=null;log.push(title);options=opts;stageFn?.(helpers)},
     knock(){},el:()=>({}),clock:()=>99,
     checkpoint:leg=>cps.push(leg),
     travel(id,dest,o,done){
@@ -69,6 +70,10 @@ function playthrough(picks,legs={},resume){
   };
   w.HH.lisunaDays.play(ctx,resume);
   for(const pick of picks){
+    if(typeof pick==='number'){
+      for(let i=0;i<pick&&frame;i++){frame(.1);stageFn?.(helpers)}
+      continue;
+    }
     const i=options.findIndex(([label])=>pick.test(label));
     assert.ok(i>=0,'no choice '+pick+' in '+options.map(o=>o[0]).join(' | ')+' after '+log.at(-1));
     options[i][1]();
@@ -139,6 +144,15 @@ for(const [choice,value] of [[[/Tap our/,/Follow the sound/],'call'],[[/untouche
     if(t===1.2)assert.ok(pose.T1[0]<-.7);
   }
   assert.ok(pose.H1[1]<-.3);
+}
+// Risk the ferry signal. Too early, just in time, and too late have distinct costs.
+for(const [ticks,expected] of [[4,'lisuna'],[20,'clear'],[42,'asha']]){
+  const run=Array.from({length:60},(_,i)=>({x:100,z:130+i*.6,vx:0,vz:5,dt:.1}));
+  const r=playthrough([/prints/,/Study/,/Tap our/,/Follow the sound/,/Knock/,/How long/,/cliff path/,/Keep his secret/,/Promise/,/long way/,/Run/,/Risk the ferry/,ticks,
+    ...(expected==='asha'?[]:[/Pull Asha/]),expected==='clear'?/Yes/:/Asha/,/first landing/],{escort:run});
+  assert.ok(r.finished);assert.equal(r.story.asha,expected);
+  assert.equal(r.w.events.at(-1)[1].asha,expected);
+  if(expected==='clear')assert.ok(r.w.memories.some(m=>m.includes('saved my arm')));
 }
 // Every checkpoint resumes into its own leg, and only days legs are claimed.
 {
