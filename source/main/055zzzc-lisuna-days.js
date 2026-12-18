@@ -65,6 +65,11 @@ HH.lisunaDays=(()=>{
     A.ra=.38+.045*Math.sin(t*4)*k;A.rf=1.28;A.rz=.27;
     A.la=.29+.04*Math.sin(t*4+.9)*k;A.lf=1.37;A.lz=-.09;
   };
+  C117_POSE.share16=(A,D,k,t)=>{
+    C117_POSE.jar16(A,D,0,t);
+    A.ra+=.42*k;A.rf-=.31*k;A.rz=.1;
+    A.T1[0]=-.12*k;A.H1[0]=-.21+.19*k;
+  };
   C117_POSE.lamp16=(A,D)=>{A.ra=.55;A.rf=1.05;A.rz=.18};
   // Reading the ash. The reach settles, then she hears the answer uphill.
   C117_POSE.trace16=(A,D,k,t)=>{
@@ -628,17 +633,32 @@ HH.lisunaDays=(()=>{
     }
     function home(){
       const carrying=story.waterLeft!=null;
-      at(L.asha,L.fold);
+      // Cut on the handoff. Asha has taken back the jar at her own door.
+      const q=L.asha;
+      let door=null,hd=9;
+      for(const house of houses){
+        const d=dist(house,q);
+        if(d>1&&d<hd){door=house;hd=d}
+      }
+      const out=door?yaw(door,q):yaw(q,L.fold);
+      const yard=dry(q.x-Math.sin(out)*1.55,q.z-Math.cos(out)*1.55);
+      at(yard&&dist(yard,q)>.9&&Math.abs(yard.y-q.y)<1.1?yard:q,q);
+      const ax=P.x===q.x&&P.z===q.z?q.x-Math.sin(out)*1.25:q.x;
+      const az=P.x===q.x&&P.z===q.z?q.z-Math.cos(out)*1.25:q.z;
+      const ay=c117Gy(ax,az),toAsha=c117Yaw(ax-P.x,az-P.z);
+      const mx=(ax+P.x)/2,mz=(az+P.z)/2,light=[1,.61,.32];
       stage(h=>{
-        // At her door, facing Lisuna; the fold is up the hill behind Lisuna, so Asha looks past her at it.
-        const q=L.asha,a=yaw(P,L.fold),ax=q.x+Math.cos(a)*1.2,az=q.z-Math.sin(a)*1.2,ay=gy(q),toAsha=c117Yaw(ax-P.x,az-P.z);
-        c117Cast('Asha Wren',ax,ay,az,toAsha+Math.PI,carrying?'watch':'carry',{talk:h.talk('Asha'),held:carrying?null:JAR_HELD});
-        c117Cast('Lisuna',P.x,P.y,P.z,toAsha,carrying?'jar16':'watch',{talk:h.talk('Lisuna'),held:carrying?JAR_HELD:null});
+        const offer=clamp((h.beat-.48)/1.38,0,1);
+        c117Cast('Asha Wren',ax,ay,az,toAsha+Math.PI,carrying?'share16':'watch',
+          {talk:h.talk('Asha'),held:carrying?JAR_HELD:null,k:offer,look:carrying?0:.38*offer});
+        c117Cast('Lisuna',P.x,P.y,P.z,toAsha,'watch',{talk:h.talk('Lisuna'),tilt:carrying?-.16*offer:0});
+        if(!carrying)c117Put('workJug19',c117TRS(ax+.4*Math.cos(out),ay,az-.4*Math.sin(out),0));
+        c117Light(mx,ay+1.42,mz,3.6,light,.85,true);
         at3(SEEN[0],ax,ay+1.5,az);at3(SEEN[1],P.x,P.y+1.5,P.z);
-        view(h,'home',at3(T,(ax+P.x)/2,(ay+P.y)/2+1.05,(az+P.z)/2),3,.45,toAsha+Math.PI/2,.3,2);
+        view(h,'home',at3(T,mx,(ay+P.y)/2+1.19,mz),2.45,.35,toAsha+Math.PI/2,.21,2);
       },.64);
       const kept=story.waterLeft>=75;
-      const gift=kept?'“When Aulinai carried it, she always drank the first mouthful and blamed the hill.”\n\nAsha tips the jar towards me. “Go on. I won’t tell.”':'She tips the jar. “We’ll have to come back in the morning. You’re coming with me.”\n\nI nod. I can’t tell her why I’m afraid to let her go alone.';
+      const gift=kept?'“When Aulinai carried it, she always drank the first mouthful and blamed the hill.”\n\nAsha holds the jar out to me. “Go on. I won’t tell.”':'She weighs the jar in her hand. “We’ll have to come back in the morning. You’re coming with me.”\n\nI nod. I can’t tell her why I’m afraid to let her go alone.';
       scene('The long way','Asha',carrying?gift:'She sets the jar down at her door and looks back up the hill, at the goat fold, for a long moment.\n\n“You walked me round that wall like it was a grave. I’m not going to ask tonight.” She picks the jar up again. “Tomorrow you’re going to tell me.”','guard',[
         ['Go home to Mother.',ending]
       ]);
