@@ -179,7 +179,7 @@ const server=http.createServer((req,res)=>{
       await page.waitForFunction(()=>document.querySelector('#lisunaNight p')?.textContent.includes('hauling'));
       await shot('watch');await step(/Slip away/);await step(/Warn/);
     }
-    await travel('lamp');await shot('lamp');
+    await travel('lamp');await shot('lamp');console.log('lamp staging',await ev('JSON.stringify(HH.islandNight.trace()?.halt)'));
     if(secret)await press(pad.DOWN);
     await step(secret?/Pinch/:/Shield/);await travel('home');await shot('warning');
     await step(/Sit beside/);if(secret)await press(pad.DOWN);
@@ -190,7 +190,7 @@ const server=http.createServer((req,res)=>{
     lookout=await ev('HH.shore18.state().route[HH.shore18.lookoutIndex()]');
     assert.ok(lookout&&lookout.y>await ev('SEA+1.5'));
     assert.equal(await ev('waterAt(P.x,P.y,P.z)'),false);
-    await shot('lookout');await step(/girl pass/);
+    await shot('lookout');console.log('lookout staging',await ev('JSON.stringify(HH.islandNight.trace()?.halt)'));await step(/girl pass/);
     if(secret)await press(pad.DOWN);
     await step(secret?/Ask him/:/Take his/);await step(/Listen/);
     assert.ok(await page.locator('#lisunaNight nav').isHidden());

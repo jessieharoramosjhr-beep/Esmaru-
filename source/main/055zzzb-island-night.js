@@ -1,14 +1,36 @@
 // First Light uses the same world, rig, physics, camera, navigation and cinema queue as the canoe landing.
 // The opening poll owns the clock until dawn, so the daytime simulation and its autosave never run as Lisuna.
-// A scene lens must not stand in a tree. Trunks and crowns are drawn meshes (041) over the voxel trunk and leaves, wider
-// than anything the terrain test sees: keep 1.4 m from a trunk, and out of the crown (about 3.5 m round the trunk, from
-// 2 m above its ground, where a drawn crown starts, to a little over the trunk's height). tr.y is the ground block.
-// Used once per shot, never per frame.
+// A scene lens must not stand in a tree or a tall plant. Trunks, crowns and plants are drawn meshes, wider than anything
+// the terrain test sees. Trees (treeCanopies, drawn in 041): keep 1.4 m from a trunk, and out of the crown (about 3.5 m
+// round the trunk, from 2 m above its ground, where a drawn crown starts, to a little over the trunk's height; tr.y is
+// the ground block). Plants (floraPlan119 in 036): a palm's fronds, a cardón clump, a juniper; by kind, a radius round
+// the foot and a band from the foot to its drawn height (TALL119 × scale). Seed 905357006 put the lamp lens inside a
+// palm's fronds on a slope and the lookout lens inside a cardón. Used once per shot, never per frame.
+const LENS_PLANT16={palm:3.4,dragon:3,sabina:2,cardon:1.8,tabaiba:1.1,bracken:.8};
+function lisunaPlants(){try{return typeof floraPlan90==='function'?floraPlan90()||[]:[]}catch(_){return []}}
 function lisunaLensInTree(x,y,z){
   for(const tr of treeCanopies){
     if(tr.felled||Math.abs(tr.x-x)>3.5||Math.abs(tr.z-z)>3.5)continue;
     const d=Math.hypot(tr.x-x,tr.z-z),top=tr.y+(tr.h||5)+3;
     if(d<1.4&&y>tr.y-.5&&y<top||d<3.5&&y>tr.y+3&&y<top)return true;
+  }
+  for(const f of lisunaPlants()){
+    const r=LENS_PLANT16[f.kind];if(!r||Math.abs(f.x-x)>r*1.6||Math.abs(f.z-z)>r*1.6)continue;
+    const k=f.s||1,top=f.y+((typeof TALL119!=='undefined'&&TALL119[f.kind])||2)*k+.8;
+    if(Math.hypot(f.x-x,f.z-z)<r*Math.max(.7,k)&&y>f.y-.3&&y<top)return true;
+  }
+  return false;
+}
+// Stems and trunks between the lens and an actor (along the first 85% of the line, so a plant beside the actor counts
+// only if it stands in front of them).
+function lisunaGrowthBetween(x0,z0,x1,z1){
+  for(const tr of treeCanopies){
+    if(tr.felled||Math.abs(tr.x-x0)>12||Math.abs(tr.z-z0)>12)continue;
+    for(let u=0;u<=.85;u+=.17){const px=x0+(x1-x0)*u,pz=z0+(z1-z0)*u;if(Math.abs(tr.x-px)<1.1&&Math.abs(tr.z-pz)<1.1)return true}
+  }
+  for(const f of lisunaPlants()){
+    const r=LENS_PLANT16[f.kind];if(!r||Math.abs(f.x-x0)>12||Math.abs(f.z-z0)>12)continue;
+    for(let u=0;u<=.85;u+=.17){const px=x0+(x1-x0)*u,pz=z0+(z1-z0)*u;if(Math.hypot(f.x-px,f.z-pz)<r*.6)return true}
   }
   return false;
 }
@@ -88,25 +110,19 @@ HH.islandNight=(()=>{
       act.camera={x,y,z,yaw:c117Yaw(q.x-x,q.z-z),pitch:Math.atan2(q.y-y,Math.hypot(q.x-x,q.z-z))};
     }
     // The halt two-shot (the lamp, Asha, Ivo at the lookout) stands to one side of the pair. The side is chosen once per
-    // halt, since nobody moves: the lens must be in open air above its own ground and out of any tree, see both of them
-    // over the terrain and not look through a trunk. The old fixed side put it inside rock at the lamp and against a trunk at the lookout.
-    const HALT={x:NaN,z:NaN,px:NaN,pz:NaN,sx:0,sz:0},HALT_TURNS=[0,Math.PI,.45,-.45,Math.PI+.45,Math.PI-.45,.9,-.9,Math.PI+.9,Math.PI-.9];
-    function trunkIn(x0,z0,x1,z1){
-      for(const tr of treeCanopies){
-        if(tr.felled||Math.abs(tr.x-x0)>12||Math.abs(tr.z-z0)>12)continue;
-        for(let u=0;u<=.85;u+=.17){const px=x0+(x1-x0)*u,pz=z0+(z1-z0)*u;if(Math.abs(tr.x-px)<.9&&Math.abs(tr.z-pz)<.9)return true}
-      }
-      return false;
-    }
+    // halt, since nobody moves: the lens must be in open air above its own ground and out of any tree or tall plant, see
+    // both of them over the terrain and not look through a trunk or stems. Ten sides (the old fixed one first), at the
+    // usual distance, then nearer, then further. The old fixed side put the lens inside rock at the lamp on seed 905357006.
+    const HALT={x:NaN,z:NaN,px:NaN,pz:NaN,sx:0,sz:0,k:1},HALT_K=[1,.75,1.35],HALT_TURNS=[0,Math.PI,.45,-.45,Math.PI+.45,Math.PI-.45,.9,-.9,Math.PI+.9,Math.PI-.9];
     function haltSide(x,y,z,mx,mz,ly,ux,uz){
       if(Math.abs(HALT.x-x)<.01&&Math.abs(HALT.z-z)<.01&&Math.abs(HALT.px-P.x)<.3&&Math.abs(HALT.pz-P.z)<.3)return;
-      HALT.x=x;HALT.z=z;HALT.px=P.x;HALT.pz=P.z;HALT.sx=ux;HALT.sz=uz;
-      for(const t of HALT_TURNS){
-        const c=Math.cos(t),s=Math.sin(t),sx=ux*c-uz*s,sz=ux*s+uz*c,lx=mx+sx*1.9,lz=mz+sz*1.9;
+      HALT.x=x;HALT.z=z;HALT.px=P.x;HALT.pz=P.z;HALT.sx=ux;HALT.sz=uz;HALT.k=1;
+      for(const k of HALT_K)for(const t of HALT_TURNS){
+        const c=Math.cos(t),s=Math.sin(t),sx=ux*c-uz*s,sz=ux*s+uz*c,lx=mx+sx*1.9*k,lz=mz+sz*1.9*k;
         if(cameraBlocked63(lx,ly,lz)||ly-c117Gy(lx,lz)<.5||lisunaLensInTree(lx,ly,lz))continue;
         if(!lawLOS(lx,ly,lz,x,y+1.1,z)||!lawLOS(lx,ly,lz,P.x,P.y+1.1,P.z))continue;
-        if(trunkIn(lx,lz,x,z)||trunkIn(lx,lz,P.x,P.z))continue;
-        HALT.sx=sx;HALT.sz=sz;return;
+        if(lisunaGrowthBetween(lx,lz,x,z)||lisunaGrowthBetween(lx,lz,P.x,P.z))continue;
+        HALT.sx=sx;HALT.sz=sz;HALT.k=k;return;
       }
     }
     function stage(){
@@ -137,7 +153,7 @@ HH.islandNight=(()=>{
         const side=1.9-(S.reduce?0:.22*Math.min(1,beat/5)),h=stop==='weaver'?1.05:.64;
         const mx=(x+P.x)*.5,mz=(z+P.z)*.5,ly=Math.max(y,P.y)+h+.45;
         haltSide(x,y,z,mx,mz,ly,dz,-dx);
-        camera(mx+HALT.sx*side,ly,mz+HALT.sz*side,{x:mx,y:(y+P.y)*.5+h,z:mz});
+        camera(mx+HALT.sx*side*HALT.k,ly,mz+HALT.sz*side*HALT.k,{x:mx,y:(y+P.y)*.5+h,z:mz});
       }else if(mode==='home'){
         const x=start.x,z=start.z,y=c117Gy(x,z);
         c117Cast('Lisuna',x-.58,y,z,-Math.PI/2,'kneel',{talk:speaker==='Lisuna'&&beat<speech,look:.12});
@@ -398,7 +414,8 @@ HH.islandNight=(()=>{
       look=clamp(look-dt*(dz(g?.axes[2]||0)+(drag?drag.dx/100:0)+(held.has('ArrowRight')?1:0)-(held.has('ArrowLeft')?1:0)),-.65,.65);
       tilt=clamp(tilt-dt*(dz(g?.axes[3]||0)+(drag?drag.dy/100:0)),-.28,.52);
     }
-    if(window.__HH_TEST)act.trace=()=>({seed:SEED,stop,progress,furthest,stuck,near:route.slice(progress,progress+4)});
+    if(window.__HH_TEST)act.trace=()=>({seed:SEED,stop,progress,furthest,stuck,near:route.slice(progress,progress+4),
+      halt:{k:HALT.k,side:[+HALT.sx.toFixed(2),+HALT.sz.toFixed(2)],camera:act.camera&&[+act.camera.x.toFixed(1),+act.camera.y.toFixed(1),+act.camera.z.toFixed(1)]}});
     return {scene,chase,follow,close,watch,travel,travelTo,checkpoint,
       setStage(fn,t){custom=fn;todFix=t??null},
       place(q,face){place(q);if(face)P.yaw=yaw(P,face)},
