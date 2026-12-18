@@ -43,3 +43,7 @@ Next wave requested by Jessie: grounded combat throughout the game with late sho
 The Xbox run before adding the capture selection and costly miss passed detection, missed grip, LT guard, LB and RB, RT counter, unarmed damage, death, retry and pickup. The ordinary combat Node test and updated day-three test passed. Recheck the new version with node tests/first-encounter.cjs. It shares tests/encounter-pad.cjs with tests/lisuna-night.cjs. Verify haptic hardware separately.
 
 At 367632c the new test read the prop state on the final line and found the knife still held when the renderer skipped the placement frame. The next checkpoint moves placement to the start of the look beat. It also requests the haptic pulse when the chapter sees a pad before the normal HUD sets PAD.on. The virtual actuator now checks for the 82 ms request. Build, syntax and tests/close-combat.cjs pass. Full pad rerun pending.
+
+## Briefs
+
+The current directions now lead the game bible, reference art, gameplay and controller, language, music and development documents under docs/briefs. Earlier pages remain available. Read the new sections first. The historical Mainland Peoples material did not change. Both Word archives passed ZIP checks and reopened with the new heading. All four updated PDFs reopened with one additional page. The controller page was rendered and inspected. The playtest contact sheet and log will follow the latest controller run.

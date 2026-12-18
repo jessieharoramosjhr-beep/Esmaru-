@@ -2,6 +2,10 @@
 
 See [First encounter](FIRST-ENCOUNTER.md) for the v11 scene, checkpoints and test status.
 
+## First encounter update
+
+The new mission is mandatory on gameplay/first-light-landing. Start with docs/FIRST-ENCOUNTER.md for the controller run, new side-branch checkpoints and open work. The older first-oar and day-three notes below describe the preceding act. Do not route day three directly to the ship. The new handoff takes precedence for the encounter.
+
 ## Resume here
 
 Work on `gameplay/first-light-landing`. On 18 Dec Jessie had main fast-forwarded to `a21063a`, and allowed agents to push to any branch (both `gameplay/first-light-landing` and `claude/kind-lamport-ep47pd` carry the same work). Check the remote again before integrating newer work. Only fast-forward main when Jessie asks.
@@ -81,7 +85,7 @@ waiting for something?") no longer come in front of an answer she is owed. Next 
 - Day two uses 055zzzc. Crouch and stop by a bare print. `91fe9fb` lets Lisuna read the heel and tap a signal or leave it alone. At Oren's fold, the missing walker is Oswin, his turned partner and Dara's brother. `368737c` stages six timed shots. Right stick or drag looks around, left stick or A/D leans, B or C crouches, X interrupts, Y leaves. Feet stay planted. Watch the bandage to earn the more specific account to Dara. Leaning too far in view exposes Lisuna. The state records listen, sawCloth, fold and account.
 - Conceal the feeding or tell Dara. Explore without steering between missions. On day three, telling leads to escorting Oswin to the trees. Concealment leads to walking Asha home. `5602442` and `81dbc80` let Lisuna take the jar. Above 2.65 m/s she spills water. At least 75% earns a first drink. Stay together or turn back when warned. More than four seconds beyond nine metres sends Asha under the fold.
 - `ea56158` adds a risky third rescue if track is call. Pull before the reply and Lisuna takes the bite. Wait too long and Asha does. Pull while Oswin turns (1.25 to 3.8 seconds) and both escape, but Asha knows Lisuna kept the danger from her. Do not undo that breach of trust. Ralena reacts and the survivors remember when Mateo's clock catches up.
-- `57727e6` uses 055zzz4 and 052. After day three the film cuts back to Mateo on the ship (seconds 90–114). At the lookout, cargo, windbreak and first well, each new milestone advances one memory in order. The original music and 0.8 playback speed stay intact. Skip with B or Escape. Only new completed acts initialise shore18.memories16. Old saves already saw the full film.
+- `57727e6` uses 055zzz4 and 052. After the required encounter, dawn and the refuge, the film cuts back to Mateo on the ship (seconds 90–114). At the lookout, cargo, windbreak and first well, each new milestone advances one memory in order. The original music and 0.8 playback speed stay intact. Skip with B or Escape. Only new completed acts initialise shore18.memories16. Old saves already saw the full film.
 - `dd6493d` adjusts shoulder order for the shore GLB in 055zzz5 and elbow clearance for the native rig in 023. `e24929c` adds level vessel grips in 031, a seat, receiving pose and a clearer inspection. `9e3ce3c` and `a5ee48b` use the rendered camera for positional sound. Check 008, 054 and 055zzzb. A four-call wildlife cap, rear filtering, occlusion and dialogue ducking keep cues audible. Dialogue is text until recorded.
 
 ## Verification and checkpoints

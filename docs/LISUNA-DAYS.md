@@ -1,7 +1,7 @@
 # Lisuna's days: the fold, the long way and the treeline
 
-Lisuna's act no longer cuts to Mateo after the first oar. She plays two more days on the same island, then the story
-goes back three nights to the first landing as Mateo. Code: `source/main/055zzzc-lisuna-days.js` (with small hooks in
+Lisuna's act no longer cuts to Mateo after the first oar. She plays two more days on the same island, then the required
+[first encounter and aftermath](FIRST-ENCOUNTER.md) follows. Rewind to the landing as Mateo after the refuge. Code: `source/main/055zzzc-lisuna-days.js` (with small hooks in
 `055zzz6` and `055zzzb`). Tests: `tests/lisuna-days.cjs`, `tests/lisuna-night.cjs`.
 
 Claims are tagged **[S]** (sourced: research, the briefs, story/cast.json or Jessie's direction) or **[G]** (a game
