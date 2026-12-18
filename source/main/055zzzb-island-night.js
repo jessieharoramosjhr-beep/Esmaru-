@@ -45,6 +45,15 @@ function lisunaGrowthBetween(x0,y0,z0,x1,y1,z1){
   for(let u=.17;u<=.86;u+=.17)if(lisunaLensRoom(x0+(x1-x0)*u,y0+(y1-y0)*u,z0+(z1-z0)*u)<-.2)return true;
   return false;
 }
+// A trunk near the ground line between the lens and an actor, whatever its height: the 3D samples above can pass over
+// or under a drawn trunk's flare (on seed 905357006 they passed a lamp lens that saw only bark and rock).
+function lisunaTrunkBetween(x0,z0,x1,z1){
+  for(const tr of treeCanopies){
+    if(tr.felled||Math.abs(tr.x-x0)>12||Math.abs(tr.z-z0)>12)continue;
+    for(let u=0;u<=.85;u+=.17){const px=x0+(x1-x0)*u,pz=z0+(z1-z0)*u;if(Math.abs(tr.x-px)<1.1&&Math.abs(tr.z-pz)<1.1)return true}
+  }
+  return false;
+}
 HH.islandNight=(()=>{
   let live=null;
   C117_POSE.signal16=(A,D)=>{C117_POSE.sit(A,D);A.ra=1.35;A.rz=.82;A.H1[1]=.54};
@@ -123,8 +132,8 @@ HH.islandNight=(()=>{
     // The halt two-shot (the lamp, Asha, Ivo at the lookout) stands to one side of the pair. The side is chosen once per
     // halt, since nobody moves: the lens must be in open air above its own ground and out of any tree or tall plant, see
     // both of them over the terrain. Of ten sides (the old fixed one first) at the usual distance, nearer and further, the
-    // one with the most room from crowns and stems (up to 1.5 m, so the usual side and distance win ties) and nothing grown
-    // in the line of sight. The old fixed side put the lens inside rock at the lamp on seed 905357006.
+    // one with no trunk on the ground line to either actor and the most room from crowns and stems (up to 1.5 m, so the
+    // usual side and distance win ties), less 3 m for anything grown in the 3D line of sight. The old fixed side put the lens inside rock at the lamp on seed 905357006.
     const HALT={x:NaN,z:NaN,px:NaN,pz:NaN,sx:0,sz:0,k:1,room:0},HALT_K=[1,.75,1.35],HALT_TURNS=[0,Math.PI,.45,-.45,Math.PI+.45,Math.PI-.45,.9,-.9,Math.PI+.9,Math.PI-.9];
     function haltSide(x,y,z,mx,mz,ly,ux,uz){
       if(Math.abs(HALT.x-x)<.01&&Math.abs(HALT.z-z)<.01&&Math.abs(HALT.px-P.x)<.3&&Math.abs(HALT.pz-P.z)<.3)return;
@@ -133,6 +142,7 @@ HH.islandNight=(()=>{
         const c=Math.cos(t),s=Math.sin(t),sx=ux*c-uz*s,sz=ux*s+uz*c,lx=mx+sx*1.9*k,lz=mz+sz*1.9*k;
         if(cameraBlocked63(lx,ly,lz)||ly-c117Gy(lx,lz)<.5)continue;
         if(!lawLOS(lx,ly,lz,x,y+1.1,z)||!lawLOS(lx,ly,lz,P.x,P.y+1.1,P.z))continue;
+        if(lisunaTrunkBetween(lx,lz,x,z)||lisunaTrunkBetween(lx,lz,P.x,P.z))continue;
         // The most room from any crown or stem wins; a crown, trunk or stems in the line of sight cost it 3 m.
         const room=Math.min(1.5,lisunaLensRoom(lx,ly,lz))-(lisunaGrowthBetween(lx,ly,lz,x,y+1.1,z)||lisunaGrowthBetween(lx,ly,lz,P.x,P.y+1.1,P.z)?3:0);
         if(room>HALT.room+.05){HALT.room=room;HALT.sx=sx;HALT.sz=sz;HALT.k=k}
