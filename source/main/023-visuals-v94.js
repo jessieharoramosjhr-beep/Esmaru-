@@ -1281,7 +1281,28 @@ function rig97Write(base, L, D, dn, o, A) {
   // Apply after the sprint and stopping offsets, which can otherwise straighten an elbow past zero.
   if(freeArms16(o)){
     const room=armSpace16(D,O);
-    lz=Math.min(lz||0,-room);rz=Math.max(rz||0,room);
+    // Lisuna's native mesh already hangs away from the ribs in bind space. A
+    // generic avatar's spread plus a minimum clearance kept the elbows splayed.
+    if(D.lisunaMesh&&!o.air124){
+      const loose=Math.min(.145,room)+.024*Math.sin(t*1.9);
+      const drive=Math.max(0,Math.min(1,m||0)),phase=ph||0;
+      const swing=Math.sin(phase-.22)*drive;
+      lz=-loose-.036*Math.max(0,swing);rz=loose-.036*Math.min(0,swing);
+      // Preserve the captured crouch and sprint. Give the quiet walk an elbow
+      // follow-through and let the hands settle at different times at rest.
+      const walk=drive*Math.max(0,Math.min(1,(3.6-spd)/1.25));
+      if(!o.pose117&&!o.talk&&T1[0]>-.4){
+        la+=walk*(.03-.31*Math.sin(phase)-la)*.75;
+        ra+=walk*(.03+.31*Math.sin(phase)-ra)*.75;
+        lf+=walk*(.33-.15*swing-lf)*.7;
+        rf+=walk*(.33+.15*swing-rf)*.7;
+      }
+      if(!o.talk){
+        const rest=1-drive;
+        la+=rest*(.025*Math.sin(t*1.64)-.04);ra+=rest*.03*Math.sin(t*1.64+.83);
+        lf+=rest*.05*Math.sin(t*1.64-.43);rf+=rest*.045*Math.sin(t*1.64+.36);
+      }
+    }else{lz=Math.min(lz||0,-room);rz=Math.max(rz||0,room)}
     la=Math.max(-.52,la);ra=Math.max(-.52,ra);
     lf=Math.max(.09,-la+.13,Math.min(2.42,lf));rf=Math.max(.09,-ra+.13,Math.min(2.42,rf));
   }
@@ -1319,7 +1340,7 @@ function rig97Write(base, L, D, dn, o, A) {
   hTRS(L[16], lc[0], lc[1], lc[2], lClavRx, 0, lClavRz);
   hTRS(L[17], rc[0], rc[1], rc[2], rClavRx, 0, rClavRz);
   const lu = loc(3), ru = loc(5);
-  const mbS = (D.mbS && typeof HMB !== 'undefined') ? HMB.ab : 0;
+  const mbS = (D.mbS && !D.lisunaMesh && typeof HMB !== 'undefined') ? HMB.ab : 0;
   hTRS(L[3], lu[0], lu[1], lu[2], la - lClavRx, o._ly || 0, lz - mbS);
   hTRS(L[5], ru[0], ru[1], ru[2], ra - rClavRx, o._ry || 0, rz + mbS);
   const lfa = loc(4), rfa = loc(6);

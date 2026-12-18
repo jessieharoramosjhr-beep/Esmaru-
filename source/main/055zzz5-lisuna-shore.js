@@ -22,6 +22,7 @@ HH.lisuna = (() => {
     const floats=i=>{const a=bytes(i);return new Float32Array(buf,a.byteOffset,a.byteLength/4)};
     const skin=g.skins[0], bind=floats(skin.inverseBindMatrices);
     const bones=skin.joints.map((id,i)=>({
+      side:g.nodes[id].name==='ArmL'?1:g.nodes[id].name==='ArmR'?-1:0,
       t:g.nodes[id].translation, parent:skin.joints.findIndex(j=>g.nodes[j].children?.includes(id)),
       inv:bind.subarray(i*16,i*16+16)
     }));
@@ -133,11 +134,20 @@ HH.lisuna = (() => {
     gl.bufferSubData(gl.ARRAY_BUFFER,f.first*4,f.work);
   }
   const SIZES=[3,3,2,4,4],W16=new Float32Array(16),L16=new Float32Array(16),P16=new Float32Array(16);
+  // Shore GLB +X/-X bind arms: lower first, THEN pitch about the chest X axis.
+  // The old order spun the humerus about its length instead of swinging the elbow.
+  function shoreShoulder(q,side,phase,run){
+    const drive=run?.56*side*Math.sin(phase):.048*Math.cos(phase+side*.4);
+    const x=(drive-(run?.08:.04))*.5,z=-side*(1.44+.024*Math.cos(phase))*.5;
+    const sx=Math.sin(x),cx=Math.cos(x),sz=Math.sin(z),cz=Math.cos(z);
+    q[0]=sx*cz;q[1]=-sx*sz;q[2]=cx*sz;q[3]=cx*cz;
+  }
   function pose(a){
     const {bones,clips,palette}=model;
     for(const track of clips[a.run?1:0]){
       const {i,rot,values,last,duration}=track, k=(a.time%duration)*last/duration, j=Math.floor(k), f=k-j;
       const b=bones[i], size=rot?4:3, v=rot?(b.q ||= [0,0,0,1]):b.t;
+      if(rot&&b.side){shoreShoulder(v,b.side,k*2*Math.PI/last,a.run);continue}
       for(let n=0;n<size;n++)v[n]=values[j*size+n]*(1-f)+values[(j+1)*size+n]*f;
     }
     const ground=a.portrait?null:terrainSupport111(a.x,a.z,.11);
@@ -214,7 +224,8 @@ HH.lisuna = (() => {
       const s=HH.shore18.state();if(!s.land||!s.route.length)return;
       route=s.route;
       if(!actor){
-        const i=route.findIndex(p=>Math.hypot(p.x-s.land.x,p.z-s.land.z)>=12);
+        const i=s.watch16?route.findIndex(p=>p.x===s.watch16.x&&p.z===s.watch16.z&&p.y===s.watch16.y):
+          route.findIndex(p=>Math.hypot(p.x-s.land.x,p.z-s.land.z)>=12);
         if(i<0||i+4>=route.length){actor={gone:true};return}
         const p=route[i];actor={...p,index:i,time:0,seen:0,run:false,yaw:Math.atan2(s.land.x-p.x,s.land.z-p.z)};
       }

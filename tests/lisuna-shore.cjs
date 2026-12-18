@@ -41,3 +41,16 @@ setImmediate(()=>{
   assert.equal(draws,6);
   console.log('PASS watch, pause, retreat, finite joint matrices, save/load and departure');
 });
+
+// Test the actual T-bind upper-arm vector after applying the shore quaternion.
+const {shoreShoulder}=vm.runInNewContext(read('055zzz5-').match(/function shoreShoulder[^}]+}/)[0]+';({shoreShoulder})');
+for(const side of [-1,1]){
+  let lo=Infinity,hi=-Infinity;
+  for(let i=0;i<64;i++){
+    const q=[];shoreShoulder(q,side,i*Math.PI/32,true);
+    const [x,y,z,w]=q,dy=2*side*(x*y+z*w),dz=2*side*(x*z-y*w);
+    assert.ok(dy<-.75,'shore elbow below shoulder');
+    lo=Math.min(lo,dz);hi=Math.max(hi,dz);
+  }
+  assert.ok(hi-lo>.9,'shore arm swings in depth');
+}

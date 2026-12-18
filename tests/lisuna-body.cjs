@@ -34,7 +34,13 @@ const server = http.createServer((req, res) => {
       ['walk', .6, 'full'], ['run', .6, 'full'], ['talk', 0, 'head'], ['idle-grief', .3, 'full']].entries()) {
       await page.evaluate(([state, yaw, view]) => { CHARLAB.set({ state, view }); CHARLAB.people[0].yaw = yaw; }, [state, yaw, view]);
       await page.waitForTimeout(600);
-      if (!seen[state]) seen[state] = await bones();
+      const joints=await bones();
+      if(['idle-neutral','walk','run'].includes(state)){
+        const drop=joints[1]-joints[4];
+        console.log(state,'left elbow drop',drop.toFixed(3));
+        assert.ok(drop>.1,state+' elbow stays at shoulder height');
+      }
+      if (!seen[state]) seen[state] = joints;
       await page.screenshot({ path: path.join(shots, i + '-' + state + '.png') });
     }
     const diff = (a, b) => a && b ? a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) : 0;

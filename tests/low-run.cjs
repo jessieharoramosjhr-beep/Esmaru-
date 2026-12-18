@@ -21,7 +21,7 @@ const api=vm.runInNewContext([
 ].join('\n'));
 for(const id of ['lisuna','don-alvaro']){
   const model=require('../game/characters/'+id+'/model.json');
-  const D={...model.dims,joints:model.origins};
+  const D={...model.dims,joints:model.origins,lisunaMesh:id==='lisuna',mbS:1};
   const L=Array.from({length:26},()=>new Float32Array(16));
   const W=L.map(()=>new Float32Array(16));
   W[1][0]=W[1][5]=W[1][10]=W[1][15]=1;
@@ -44,6 +44,26 @@ for(const id of ['lisuna','don-alvaro']){
     const mid=api.stanceWeight16(true,fps+2.12);
     api.stanceStart16(false,fps+2.12);
     assert.ok(Math.abs(mid-.5)<1e-6&&api.stanceWeight16(false,fps+2.12)===mid);
+  }
+  if(id==='lisuna'){
+    for(const speed of [0,1.5,3.4,5.6]){
+      let front=-Infinity,back=Infinity;
+      for(let frame=0;frame<64;frame++){
+        const ph=frame*Math.PI/32;
+        const a={t:frame/30,ph,sw:0,m:speed?1:0,la:0,ra:0,lf:.28,rf:.28,lz:-1.57,rz:1.57,
+          P0:[D.legLen,0,0,0],T1:[0,0,0],H1:[0,0,0]};
+        if(speed===3.4)api.jc124Crouch(a,D,1,ph,a.t,speed);
+        if(speed>4)api.runDrive16(a,speed);
+        api.rig97Write(null,L,D,{}, {spd:speed},a);
+        for(const j of [16,3,4,18,19,17,5,6,20,21])api.hMul(W[j],W[api.parents[j]],L[j]);
+        for(const [shoulder,elbow] of [[3,4],[5,6]]){
+          assert.ok(W[shoulder][13]-W[elbow][13]>.11,'upper arm held horizontal');
+          assert.ok(Math.abs(W[shoulder][12]-W[elbow][12])<.09,'splayed arm');
+        }
+        front=Math.max(front,W[4][14]);back=Math.min(back,W[4][14]);
+      }
+      assert.ok(front-back>(speed?.09:.005),'elbow frozen '+speed);
+    }
   }
   let min=Infinity;
   for(const clip of ['guard','jab','cross','uppercut','body','hook','haymaker','cover','slip','kick','hithead','hitside','hitgut','stomp','dazed','lift','setDown','shoulderCarry','lowLift','lowLower']){
