@@ -47,7 +47,7 @@ HH.islandNight=(()=>{
     const lookout=HH.shore18.lookoutIndex();
     const ridge=shore.route.slice(Math.max(0,lookout)).reverse();
     let stuck=0,furthest=0,recoveryHeld=false,trail=null,stop='',chapter='',lamp=true;
-    const STEP_TURNS=[0,.75,-.75,1.57,-1.57],STEP={x:0,y:0,z:0};
+    const STEP_TURNS=[0,.75,-.75,1.57,-1.57],STEP={x:0,y:0,z:0,ax:0,az:0};
     const save={crouch:CB.crouch,player:{...P},dna:FAM.dna,age:FAM.age,camera:S.camera63,nav:NAV69.target,cinema:S.cinema117};
     const dna=site.dna||randomDNA('f',{skin:.12});
     Object.assign(dna,{fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
@@ -277,8 +277,12 @@ HH.islandNight=(()=>{
         if(d<best){best=d;cell=i}
       }
       progress=cell;
-      // The free interval follows no route: she is blocked when the stick pushes forward and she does not move.
-      if(trail?.free){furthest=Math.max(furthest,progress);stuck=inp.mz>.3&&Math.hypot(P.vx,P.vz)<.25?stuck+dt:0}
+      // The free interval follows no route: she is blocked when the stick pushes forward and she gets nowhere (within
+      // 0.6 m of where she was), whatever her velocity says (a frozen villager can hold her without a wall hit).
+      if(trail?.free){
+        furthest=Math.max(furthest,progress);
+        if(inp.mz<=.3||Math.hypot(P.x-STEP.ax,P.z-STEP.az)>.6){STEP.ax=P.x;STEP.az=P.z;stuck=0}else stuck+=dt;
+      }
       else if(!guided||progress>furthest){furthest=progress;stuck=0}
       else stuck+=dt;
       // Aim at the near cell on bends so the assist cannot cut across a trunk.

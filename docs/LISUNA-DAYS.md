@@ -53,8 +53,10 @@ From docs/LISUNA-HANDOFF.md ("Story constraints from Jessie"):
   with North African lineages ([iScience 2025, ULPGC](https://accedacris.ulpgc.es/bitstream/10553/156318/1/1-s2.0-S2589004225020322-main.pdf)).
   Overview: [Mitchell 2024, Journal of Archaeological Research](https://link.springer.com/article/10.1007/s10814-023-09186-y).
 - **[G]** The game's fold is a small round dry-stone wall (two courses, about 0.9 m), its gap facing the houses, with a
-  tethering post. It is chosen from the terrain: dry, uphill of the Reed House, near trees, away from doors and the
-  spring, and reachable by the pathfinder, so a reload finds the same place.
+  tethering post. It is chosen from the terrain: dry, uphill of the Reed House, near trees, away from doors (10 m),
+  house centres (12 m) and the spring, level to a block out to 3.6 m (so no built wall or terrace hides it), clear of
+  shrubs, and reachable by the pathfinder, so a reload finds the same place. The treeline for day three is a standing
+  tree well away from doors; the group stops 3 m short of it on ground level enough for four people.
 - **Gap:** no source found for the size of a single household's goat pen, or for tethering posts.
 
 ## 4. The days, as played [G]

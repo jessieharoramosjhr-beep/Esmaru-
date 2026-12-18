@@ -69,8 +69,8 @@ HH.lisunaDays=(()=>{
     }
     return false;
   }
-  function clearView(x,y,z,t,seen){
-    if(cameraBlocked63(x,y,z)||!lawLOS(x,y,z,t.x,t.y,t.z)||propsInWay(x,z,t))return false;
+  function clearView(x,y,z,t,seen,props){
+    if(cameraBlocked63(x,y,z)||!lawLOS(x,y,z,t.x,t.y,t.z)||(props&&propsInWay(x,z,t)))return false;
     for(let i=0;i<seen;i++)if(!lawLOS(x,y,z,SEEN[i].x,SEEN[i].y,SEEN[i].z))return false;
     // The stone wall is a drawn mesh, not terrain: a lens near it must look over it (wall top about 0.95 m).
     if(ring&&Math.hypot(x-ring.x,z-ring.z)<4.2&&y<c117Gy(ring.x,ring.z)+1.75)return false;
@@ -85,10 +85,11 @@ HH.lisunaDays=(()=>{
   function view(h,key,t,d,hgt,prefer,drop=0,seen=0){
     let v=views.get(key);
     if(!v){
-      for(let k=0;k<14&&!v;k++){
-        // Eye height over the subject, and the lens between 0.8 m and 2.4 m above its own ground: no looking down a slope.
-        const a=prefer+(k%2?1:-1)*Math.ceil(k/2)*.42,r=d*(k>8?.75:1),x=t.x+Math.sin(a)*r,z=t.z+Math.cos(a)*r,y=t.y+hgt,g=c117Gy(x,z);
-        if(y-g>.8&&y-g<2.6&&clearView(x,y,z,t,seen))v={x,y,z};
+      // Three passes, each less strict: every actor in sight and no shrubs near the lens; then the subject alone; then
+      // shrubs allowed. Eye height over the subject, the lens 0.8 to 2.6 m above its own ground: no looking down a slope.
+      for(let pass=0;pass<3&&!v;pass++)for(let k=0;k<18&&!v;k++){
+        const a=prefer+(k%2?1:-1)*Math.ceil(k/2)*.42,r=d*(k>12?1.3:k>8?.75:1),x=t.x+Math.sin(a)*r,z=t.z+Math.cos(a)*r,y=t.y+hgt,g=c117Gy(x,z);
+        if(y-g>.8&&y-g<2.6&&clearView(x,y,z,t,pass?0:seen,pass<2))v={x,y,z};
       }
       if(!v){const x=t.x+Math.sin(prefer)*d*.6,z=t.z+Math.cos(prefer)*d*.6;v={x,y:Math.max(t.y+hgt,c117Gy(x,z)+1.2),z}}
       views.set(key,v);
@@ -127,13 +128,15 @@ HH.lisunaDays=(()=>{
     fold||=dry(start.x+6,start.z+6)||{...start};
     const face=yaw(fold,start),gate=dry(fold.x+Math.sin(face)*3,fold.z+Math.cos(face)*3)||{...fold};
     const post={x:fold.x-Math.sin(face)*1.3,z:fold.z-Math.cos(face)*1.3};
-    // The treeline: the nearest standing tree well away from every door, uphill from the fold if it can be.
+    // The treeline: a standing tree well away from every door, a little uphill of the fold if it can be. The group stops
+    // 3 m short of the trunk, on ground level enough for four people (every point 2 m round within a block).
+    const flat=q=>{for(let i=0;i<8;i++){const a=i*Math.PI/4;if(Math.abs(groundY(Math.floor(q.x+Math.sin(a)*2),Math.floor(q.z+Math.cos(a)*2))+1-Math.floor(q.y))>1)return false}return true};
     let edge=null,best=Infinity;
     for(const t of treeCanopies){
-      if(t.felled)continue;const q={x:t.x,z:t.z};
-      if(near(q,24)||dist(q,fold)<14||dist(q,fold)>60)continue;
-      const s=dist(q,fold)-2*(groundY(t.x|0,t.z|0)-fold.y);
-      if(s<best){const d=dry(t.x+(fold.x-t.x)*.08,t.z+(fold.z-t.z)*.08);if(d&&reachable(fold,d)){best=s;edge=d}}
+      if(t.felled)continue;const q={x:t.x,z:t.z},l=dist(q,fold);
+      if(near(q,24)||l<14||l>60)continue;
+      const s=l-(groundY(t.x|0,t.z|0)-fold.y);
+      if(s<best){const d=dry(t.x+(fold.x-t.x)/l*3,t.z+(fold.z-t.z)/l*3);if(d&&flat(d)&&reachable(fold,d)){best=s;edge=d}}
     }
     edge||=dry(fold.x-Math.sin(face)*22,fold.z-Math.cos(face)*22)||{...fold};
     const asha=doorOf('Asha Wren')||{...start},dara=doorOf('Dara Wren')||{...start};
@@ -293,11 +296,13 @@ HH.lisunaDays=(()=>{
     function daraLeg(resume){
       if(!resume)ctx.checkpoint('dara');
       ctx.travel('dara',L.dara,{from:resume?L.gate:null,chapter:'THE SECOND MORNING',goal:'Find Dara at the Potter’s House',hint:'She will be at the door with the ferry knots. She always is, at this hour.',tod:.1,reach:2.4},()=>{
-        // Dara in her doorway; Lisuna a step out toward the fold. They face each other; the lens is side-on and must see both.
-        const toFold=yaw(L.dara,L.fold);
-        at(dry(L.dara.x-Math.sin(toFold)*1.3,L.dara.z-Math.cos(toFold)*1.3)||L.dara,L.dara);
+        // Lisuna stays where she walked up (walkable ground); Dara comes a step out of her doorway toward her. They face
+        // each other; the lens is side-on and must see both.
+        at({x:P.x,y:P.y,z:P.z},L.dara);
+        const k=Math.min(1.1,dist(P,L.dara))/Math.max(.01,dist(P,L.dara));
+        const dara={x:P.x+(L.dara.x-P.x)*k,z:P.z+(L.dara.z-P.z)*k};
         stage(h=>{
-          const d=L.dara,dy=gy(d),a=yaw(P,d);
+          const d=dara,dy=gy(d),a=yaw(P,d);
           c117Cast('Dara Wren',d.x,dy,d.z,a+Math.PI,'watch',{talk:h.talk('Dara')});
           c117Cast('Lisuna',P.x,P.y,P.z,a,'watch',{talk:h.talk('Lisuna')});
           at3(SEEN[0],d.x,dy+1.5,d.z);at3(SEEN[1],P.x,P.y+1.5,P.z);

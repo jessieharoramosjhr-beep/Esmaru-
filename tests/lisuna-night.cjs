@@ -1,5 +1,6 @@
 // Run from the repository root. CHROME=/usr/bin/chromium node tests/lisuna-night.cjs
 // SECRET=1 takes the noisy, silent route. SHOTS=1 refreshes the warning route screenshots.
+// RETURN_SHOTS=1 refreshes the lamp, warning, lookout and first-oar shots (the walk home before dawn); DAYS_SHOTS=1 the days-* shots.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('playwright'), pad=require('./xbox-pad.cjs');
 const lost=process.env.LOST==='1',secret=lost||process.env.SECRET==='1';
@@ -36,7 +37,7 @@ const server=http.createServer((req,res)=>{
     const ev=s=>page.evaluate(s=>__fix111.ev(s),s);
     const press=b=>pad.press(page,b,95);
     const shot=async name=>{
-      if(!(process.env.RETURN_SHOTS&&['lamp','lookout','first-oar'].includes(name))&&!process.env.SHOTS&&!(process.env.DAYS_SHOTS&&/^days-/.test(name))&&!(process.env.GAIT&&name==='low-run'))return;
+      if(!(process.env.RETURN_SHOTS&&['lamp','warning','lookout','first-oar'].includes(name))&&!process.env.SHOTS&&!(process.env.DAYS_SHOTS&&/^days-/.test(name))&&!(process.env.GAIT&&name==='low-run'))return;
       await page.evaluate(()=>window.__paint=true);
       await page.waitForFunction(()=>!window.__paint,null,{timeout:90000});
       fs.mkdirSync('qa/lisuna',{recursive:true});
@@ -242,7 +243,13 @@ const server=http.createServer((req,res)=>{
     assert.equal(await ev('HH.shore18.state().order16'),secret?'show':'hide');
     assert.equal(await ev('HH.chapter19.stage()'),'cargo');
     if(lost){
-      assert.ok(await ev('HH.shore18.unload()'));
+      // Position fixture: unloading needs Mateo within 23 m of the landing, and on some seeds the lookout is further out.
+      await ev(`void (()=>{const {land:l,route}=HH.shore18.state();if(Math.hypot(P.x-l.x,P.z-l.z)<22)return;
+        let q=null;for(const c of route){const d=Math.hypot(c.x-l.x,c.z-l.z);if(d<20&&(!q||d>Math.hypot(q.x-l.x,q.z-l.z)))q=c}
+        q||=l;Object.assign(P,{x:q.x,y:Math.max(q.y,groundY(Math.floor(q.x),Math.floor(q.z))+1)+.05,z:q.z,vx:0,vy:0,vz:0})})()`);
+      const why=await ev(`JSON.stringify((()=>{const r=HH.shore18.state();return {watch16:!!r.watch16,unloaded:r.unloaded,act:ACT.cur?.name||null,
+        active:HH.shore18.active(),d:Math.round(Math.hypot(P.x-r.land.x,P.z-r.land.z)),inMenu,dead:P.dead}})())`);
+      assert.ok(await ev('HH.shore18.unload()'),'unload refused '+why);
       for(let n=1;n<=3;n++){
         await ev('stopAct(false)');
         await page.waitForSelector('#scene69 [data-choice69=retry]');
