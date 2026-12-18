@@ -57,3 +57,7 @@ git rev-parse HEAD
 Before pushing, stage the relevant code, tests, generated bundle, inspected captures and handoff and commit them together. Compare both hashes. Inspect qa/lisuna before including new screenshots.
 
 **Evidence so far.** Focused tests passed for story branches, route, rig, gait, audio, film and wildlife. The native left elbow measured 18.5–20.1 cm below the shoulder across tested states. Offline stereo samples reversed channels when the camera turned. The virtual Xbox run on 905357006 passed supper to canoe before the split film. Separate morning fixtures passed the timed rescue, the jar with 98% water, and the corrected lookout through Dara. A fixture skips the preceding night. The controller harness uses positional fixtures for Mateo's lookout, cargo range and optional strand checks. It paints selected frames on software graphics. These runs do not certify release performance.
+
+### Resumed lookout
+
+The real reload run in track9 took control as orig.lisuna at the chosen lookout (103.5, 239.5) and reached Oren and Asha. A fresh fixture on the same seed had chosen a different dry cell. New openings persist shore18.lookout16 at the first save. Both perspectives reuse it unless submerged. Unit tests passed for reuse and submersion. The next DAYS_FROM=search run also compares the patch before and after reload. The last reloaded shot had vegetation over the heel despite Lisuna being visible. Keep the clear original inspection capture as the comparison.

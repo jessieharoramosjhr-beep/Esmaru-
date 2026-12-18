@@ -16,7 +16,11 @@ for(const post of [undefined,'guard','alone']){
   };
   vm.runInNewContext(part('lookoutIndex','film')+part('watch16','unload')+code.slice(code.indexOf(' function landingMemory16('),code.indexOf(' HH.shore18={nightSave')),ctx);
   assert.equal(ctx.lookoutIndex(),12);
+  ctx.R.lookout16=ctx.lookoutIndex();
   ctx.c117Gy=x=>x===12?18:20;
+  assert.equal(ctx.lookoutIndex(),12,'The two viewpoints keep the saved mark');
+  ctx.waterAt=x=>x===12;assert.equal(ctx.lookoutIndex(),13);
+  ctx.waterAt=()=>false;delete ctx.R.lookout16;
   ctx.lisunaLensRoom=x=>x===13?-.5:2;
   assert.equal(ctx.lookoutIndex(),14);
   delete ctx.c117Gy;delete ctx.lisunaLensRoom;

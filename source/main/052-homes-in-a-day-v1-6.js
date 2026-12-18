@@ -505,7 +505,7 @@
   const cache=HH.life1205.spot(s.x+2,s.z+2,5);if(cache)addProp('shorecache18',Math.floor(cache[0]),Math.floor(cache[1]),Math.floor(cache[2]),0,{});
   HH.canoe18.install({...s.boat,land:R.land});Object.assign(P,{x:s.x,y:s.y,z:s.z,vx:0,vy:0,vz:0,onGround:true,flying:false,inWater:false,headWater:false,yaw:Math.atan2(-(s.boat.x-s.x),-(s.boat.z-s.z)),pitch:-.5});spawnPt={x:P.x,y:P.y,z:P.z};if(gil){placeGilTimber70();R.crew[String(uid68(gil))]={x:gil.x,y:gil.y,z:gil.z};}
   NAV69.target=null;VX84.lfDone=true;CITY112.intro=null;OPEN105.hold=false;uncover105();for(const h of CAMP70.homes)setHomeLight70(h,true);R.nightsFrom=Infinity;CAMP70.supper.day=dayCount+1;
-  if(R.lisuna?.pending){saveGame(false);night();return true}
+  if(R.lisuna?.pending){R.lookout16=lookoutIndex();saveGame(false);night();return true}
   return dawn();
  }
  function night(){
@@ -515,6 +515,9 @@
  // dry patch, including the last steps where Lisuna kneels opposite Ivo.
  function lookoutIndex(){
   const dry=p=>p&&p.y>SEA+1.5&&!waterAt(p.x,p.y,p.z);
+  // Preserve the same patch of ash even if the growth meshes become
+  // available in a different order after Continue. Fall back if submerged.
+  if(Number.isInteger(R.lookout16)&&dry(R.route[R.lookout16]))return R.lookout16;
   // A walkable point can be on top of a hut, or inside a tree mesh. Both
   // leads need the same ash on the ground for the tracks to make sense.
   let fallback=-1,level=-1;

@@ -141,6 +141,7 @@ const server=http.createServer((req,res)=>{
       lookout=await ev('HH.shore18.state().route[HH.shore18.lookoutIndex()]');
     }else if(from){
       assert.equal(from,'search','DAYS_FROM supports the first days leg');
+      const mark=await ev('HH.shore18.state().route[HH.shore18.lookoutIndex()]');
       assert.ok(await ev(`HH.shore18.nightSave(${JSON.stringify({leg:from,story})})`));
       await page.waitForTimeout(2500);
       await page.reload({timeout:120000});
@@ -154,6 +155,7 @@ const server=http.createServer((req,res)=>{
       await page.waitForTimeout(1200);
       console.log('Reloaded into',from,await ev('SEED'));
       lookout=await ev('HH.shore18.state().route[HH.shore18.lookoutIndex()]');
+      assert.deepEqual(lookout,mark,'Continue changed which print Mateo will find');
     }else{
     if(secret){
       const second=async label=>{await press(pad.DOWN);await step(label)};
