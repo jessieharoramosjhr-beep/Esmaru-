@@ -200,7 +200,7 @@ HH.islandNight=(()=>{
         }
         if(trail){
           const q=route[end];
-          trail.cast?.(helpers,route,end);
+          trail.cast?.(helpers,route,end,progress);
           if(stop==='lamp'&&lamp&&dist(P,q)<30)light(q);
           if(stop==='ridge'||stop==='weaver'){
             const who=stop==='ridge'?'Ivo Reed':'Asha Wren';
@@ -394,7 +394,7 @@ HH.islandNight=(()=>{
       }
       recoveryHeld=recover;
       if(trail){
-        const early=trail.tick?.(dt,P,trail);
+        const early=trail.tick?.(dt,P,trail,route,progress);
         if(early!==undefined){const leg=trail;trail=null;restore();mode='halt';leg.done(early);return}
         const d=dist(P,route[end]),danger=stop==='ridge'&&d<14;
         if(danger){

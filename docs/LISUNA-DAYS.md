@@ -146,3 +146,9 @@ at the first landing · Mateo".
 - The free interval runs while the daytime simulation is paused, so villagers stand still. A living afternoon needs the
   day simulation to run under Lisuna without autosaving her as the founder.
 - No mocap for any of the new poses.
+
+## 8. One set of feet
+
+[S] Jessie asked for clues tied to Aulinai's habits, personal thoughts shaped by play, and a chance to risk something for a friend. The two taps are the girls' existing signal. Oswin is the ferryman in story/cast.json. Only a return to the strand reveals what happened to Aulinai.
+
+[G] The girls used to walk in one set of tracks to fool Ralena. A long heel breaks the illusion. The extra knock is Oswin's reply to a ferry passenger. This is a fictional detail of his working life. The search mesh uses two reusable soles culled beyond nine metres. Stop by the marks, crouch to inspect faster or inspect at the gate. The hand, torso and gaze move together during inspection. The player can leave the impression untouched or call out with the two knocks. Ralena's answer at the end recalls the same memory.

@@ -127,6 +127,19 @@ for(const who of ['asha','lisuna']){
   const shore={aulinai:{found:false},lisuna:{strand:'cape'}};w.HH.firstStrand.check(shore);
   assert.match(w.toasts.at(-1),/goatskin cape/);
 }
+// A late reader can still inspect at the gate. Neither option reveals Aulinai's fate.
+for(const [choice,value] of [[[/Tap our/,/Follow the sound/],'call'],[[/untouched/],'heel']]){
+  const r=playthrough([/prints/,/Study the heel/,...choice,/over the wall/,/How long/,/cliff path/]);
+  assert.equal(r.story.track,value);assert.equal(r.story.strand,undefined);
+  assert.ok(r.log.includes('One set of feet'));
+  const pose={T1:[0,0],H1:[0,0],P0:[0,0]};
+  for(const t of [0,1.2,2.8]){
+    r.w.C117_POSE.trace16(pose,{},t,t);
+    assert.ok([...pose.T1,...pose.H1,pose.ra,pose.rf].every(Number.isFinite));
+    if(t===1.2)assert.ok(pose.T1[0]<-.7);
+  }
+  assert.ok(pose.H1[1]<-.3);
+}
 // Every checkpoint resumes into its own leg, and only days legs are claimed.
 {
   const w=world();

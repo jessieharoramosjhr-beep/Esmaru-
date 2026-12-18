@@ -4,6 +4,7 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('playwright'), pad=require('./xbox-pad.cjs');
 const lost=process.env.LOST==='1',secret=lost||process.env.SECRET==='1';
+const track=process.env.TRACK==='1';
 const root=path.resolve('game');
 const server=http.createServer((req,res)=>{
   const f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
@@ -37,7 +38,7 @@ const server=http.createServer((req,res)=>{
     const ev=s=>page.evaluate(s=>__fix111.ev(s),s);
     const press=b=>pad.press(page,b,95);
     const shot=async name=>{
-      if(!(process.env.RETURN_SHOTS&&['lamp','warning','lookout','first-oar'].includes(name))&&!process.env.SHOTS&&!(process.env.DAYS_SHOTS&&/^days-/.test(name))&&!(process.env.GAIT&&name==='low-run'))return;
+      if(!(track&&['days-heel','days-ferry'].includes(name))&&!(process.env.RETURN_SHOTS&&['lamp','warning','lookout','first-oar'].includes(name))&&!process.env.SHOTS&&!(process.env.DAYS_SHOTS&&/^days-/.test(name))&&!(process.env.GAIT&&name==='low-run'))return;
       await page.evaluate(()=>window.__paint=true);
       await page.waitForFunction(()=>!window.__paint,null,{timeout:90000});
       fs.mkdirSync('qa/lisuna',{recursive:true});
@@ -200,6 +201,14 @@ const server=http.createServer((req,res)=>{
     }
     // Lisuna's days (055zzzc): the warning route tells Dara, the secret route keeps the fold and walks Asha home,
     // the lost route keeps it and leaves Asha behind.
+    if(track){
+      if(!await ev('CB.crouch'))await press(pad.B);
+      await page.waitForSelector('#lisunaNight:not([hidden])',{timeout:30000});
+      assert.match(await page.locator('#lisunaNight h2').innerText(),/One set/);
+      await page.waitForTimeout(800);
+      await shot('days-heel');await step(/Tap our/);await step(/Follow the sound/);
+      assert.equal(await ev('HH.shore18.state().lisuna.story.track'),'call');
+    }
     await travel('search');await shot('days-fold');
     if(secret)await press(pad.DOWN);
     await step(secret?/Knock/:/over the wall/);await step(/How long/);await step(/cliff path/);
@@ -228,7 +237,8 @@ const server=http.createServer((req,res)=>{
     await press(pad.B);
     await page.waitForFunction(()=>window.__fix111?.ev('HH.shore18.early()'),null,{timeout:120000});
     const result=await ev('HH.shore18.state().lisuna');console.log(result);
-    const {lamp,trust,cord,post,foldKnock,fold,account,treeline,asha,pace,strand,...first}=result;
+    assert.equal(result.track,track?'call':undefined);
+    const {track:trace,lamp,trust,cord,post,foldKnock,fold,account,treeline,asha,pace,strand,...first}=result;
     assert.deepEqual([lamp,trust,cord,post],secret?['dark',false,'wrist','guard']:['shielded',true,'home','alone']);
     assert.deepEqual({foldKnock,fold,account,treeline,asha},secret?{foldKnock:true,fold:'kept',account:undefined,treeline:undefined,asha:lost?'asha':'safe'}:{foldKnock:false,fold:'told',account:'seen',treeline:'bowl',asha:undefined});
     assert.deepEqual(first,secret?{...(lost?{lost:true}:{}),told:false,bread:false,knocked:false,noise:1,warning:'silent'}:{told:true,bread:true,offered:true,knocked:true,noise:0,warning:'boat'});

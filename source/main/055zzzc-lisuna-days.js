@@ -32,6 +32,26 @@ HH.lisunaDays=(()=>{
   C117_POSE.bite16=(A,D,k,t)=>{A.P0[0]=D.legLen*.7;A.legs=[.9,-1.4,.1,-.5];A.T1[0]=-.7;A.la=A.ra=1.2;A.lf=A.rf=.9;A.lz=-.15;A.rz=.15;A.H1[0]=.25+Math.sin(t*11)*.05};
   C117_POSE.clutch16=(A,D,k,t)=>{C117_POSE.kneel(A,D);A.la=.9;A.lf=1.9;A.lz=-.55;A.ra=.55;A.rf=.5;A.T1[0]=-.45;A.H1[0]=-.2+Math.sin(t*5)*.02};
   C117_POSE.lamp16=(A,D)=>{A.ra=.55;A.rf=1.05;A.rz=.18};
+  // Reading the ash. The reach settles, then she hears the answer uphill.
+  C117_POSE.trace16=(A,D,k,t)=>{
+    C117_POSE.kneel(A,D);
+    const reach=Math.sin(Math.PI*Math.min(1,k/2.4)),listen=Math.min(1,Math.max(0,k-1.65));
+    A.T1[0]=-.36-.41*reach+.18*listen;A.H1[0]=-.32+.48*listen;
+    A.H1[1]=-.44*listen;A.la=.48;A.lf=1.05;A.lz=.19;
+    A.ra=.39+.21*reach;A.rf=1.12-.93*reach;A.rz=-.18;
+    A.T1[1]=-.1*reach+.13*listen;
+  };
+  // A single baked mesh per foot. Only the nearby dry section of the trail is drawn.
+  function sole(d,side){
+    const ash=[.14,.105,.085],lip=[.42,.33,.24];
+    mbEll(d,[0,0,.09],[.043,.012,.055],ash,6);
+    mbEll(d,[side*.024,0,.018],[.024,.011,.065],ash,5);
+    mbEll(d,[0,0,-.052],[.055,.013,.053],ash,6);
+    mbEll(d,[side*.053,0,-.035],[.009,.017,.056],lip,5);
+    for(let i=0;i<5;i++)mbEll(d,[side*(i*.021-.042),0,-.13+i*.006],[.014-i*.001,.012,.018-i*.002],ash,5);
+  }
+  C117_BUILD.ashLeft16=d=>sole(d,-1);
+  C117_BUILD.ashRight16=d=>sole(d,1);
   // [S] dry-stone corral about a metre high (Bethencourt Alfonso, via RAE "gambuesa"); [G] small, round, gate to the houses.
   C117_BUILD.stoneRing16=d=>{for(let i=0;i<26;i++){if(i<2||i>24)continue;const a=i/26*Math.PI*2,v=(i%3)*.035,w=.26+(i*7%5)*.025;
     mbEll(d,[Math.sin(a)*2.3,.24,Math.cos(a)*2.3],[w,.24,.22],[.33+v,.3+v,.27+v],5);
@@ -259,16 +279,62 @@ HH.lisunaDays=(()=>{
         ['Look for her prints in the ash.',()=>search(false)]
       ]);
     }
+    function print(q,a,side){
+      const x=q.x+side*.09*Math.cos(a),z=q.z-side*.09*Math.sin(a);
+      c117Put(side<0?'ashLeft16':'ashRight16',c117TRS(x,c117Gy(x,z)+.014,z,a,0,0,1.08));
+    }
     function search(resume){
       if(!resume)ctx.checkpoint('search');
-      ctx.travel('search',L.gate,{from:resume?island.site.ridge:null,chapter:'THE SECOND MORNING',goal:'Follow the bare prints',hint:'They go uphill, away from the water. Away from the houses.',tod:.05,reach:2.2,
-        cast(){if(walls()&&dist(P,L.fold)<26)inside(null,'feed')}},()=>prints());
+      let still=0,mark=null,face=0;
+      const tip='Pause by a print to study it. Crouch for a closer look.';
+      ctx.travel('search',L.gate,{from:resume?island.site.ridge:null,chapter:'THE SECOND MORNING',goal:'Follow the bare prints',hint:tip,tod:.05,reach:2.2,
+        cast(h,path,end,i){
+          if(walls()&&dist(P,L.fold)<26)inside(null,'feed');
+          if(!path)return;
+          for(let j=Math.max(0,i-2);j<Math.min(end,i+9);j++){
+            const q=path[j];
+            if(q.y>SEA+1&&dist(P,q)<9)print(q,yaw(q,path[j+1]),j%2?1:-1);
+          }
+        },
+        tick(dt,p,leg,path,i){
+          if(story.track){leg.hint=story.track==='call'?'That last knock came from the fold.':'Someone heavier. Keep following the tracks.';return}
+          const q=path[i];
+          if((i===0&&!CB.crouch)||inp.mz>.2||q.y<=SEA+1||dist(p,q)>1.4||Math.abs(p.y-q.y)>1||!p.onGround||Math.hypot(p.vx,p.vz)>.28){
+            still=0;leg.hint=q.y<=SEA+1?'No prints in the water. Pick them up on dry ground.':tip;return;
+          }
+          still+=dt*(CB.crouch?2:1);
+          leg.hint='Reading the ash · '+Math.min(100,Math.floor(still*60))+'%';
+          if(still>=1.67){mark=q;face=path[i+1]?yaw(q,path[i+1]):p.yaw;return 'track'}
+        }},r=>r==='track'?inspect(mark,face,false):prints());
+    }
+    function inspect(q,a,gate){
+      const x=q.x+Math.sin(a)*.65,z=q.z+Math.cos(a)*.65;
+      stage(h=>{
+        print(q,a,1);
+        const y=c117Gy(x,z);
+        c117Cast('Lisuna',x,y,z,a,'trace16',{k:h.beat,talk:h.talk('Lisuna')});
+        view(h,'heel',at3(T,q.x+Math.sin(a)*.29,y+.35,q.z+Math.cos(a)*.29),1.6,.98,a+1.37,.23);
+      },.058);
+      const memory=story.offered?'Last night she gave me the bigger piece. She used to put her heel over mine just as carefully.':
+        story.lost?'I ran until I tasted blood. I still lost her. When we were little I could find her with my eyes shut.':
+        'She used to walk in my prints so Mother would think I’d gone out alone. I used to take the blame.';
+      scene('One set of feet','Lisuna',memory+'\n\nHer heel always fitted inside mine. This one goes a thumb past it.','grief',[
+        ['Tap our signal on a stone.',()=>{story.track='call';knock();
+          scene('One set of feet','Lisuna','Two taps. I wait for two back.\n\nOne hollow knock comes down the hill. Then a man humming. I know that tune. We used to sing it waiting for the ferry.','guard',[
+            ['Follow the sound.',()=>gate?prints():search(false)]
+          ]);
+          setTimeout(()=>{if(HH.islandNight.active&&story.track==='call'&&!story.fold)tone(142,.32,.21,'triangle',65)},1150);
+        }],
+        ['Leave the print untouched.',()=>{story.track='heel';gate?prints():search(false)}]
+      ]);
     }
     function prints(){
       at(L.gate,L.post);stage(h=>fold(h,'feed'),.065);
-      scene('Where the goats sleep','Lisuna','The prints end at Oren’s fold. Long toes. The weight on the outside edge, but heavier than hers. A man’s.\n\nInside the wall someone is eating. Someone else is humming to him, the way you hum to a child with a fever.','fear',[
+      const read=story.track==='call'?'There it is again. The ferry song. Whoever answered me is inside the wall.':story.track==='heel'?'The same long heel, pressed deep into the ash at Oren’s gate.':'The prints end at Oren’s fold. Long toes. The weight on the outside edge, but heavier than hers.';
+      scene('Where the goats sleep','Lisuna',read+'\n\nInside the wall someone is eating. Someone else is humming to him, the way you hum to a child with a fever.','fear',[
         ['Look over the wall.',()=>bowl(false)],
-        ['Knock twice on the gatepost.',()=>{knock();bowl(true)}]
+        ['Knock twice on the gatepost.',()=>{knock();bowl(true)}],
+        ...(!story.track?[['Study the heel in the ash.',()=>inspect(L.gate,L.face,true)]]:[])
       ]);
     }
     function bowl(knocked){
@@ -282,7 +348,8 @@ HH.lisunaDays=(()=>{
       ]);
     }
     function walker1(){
-      scene('The bowl','Oren','“The peg came out of the post after moonrise. I found him above the landing, below Ivo, sitting where you’d been. I think he was following you.”\n\nIt wasn’t her on the path. It was never her.','grief',[
+      const reply=story.track==='call'?'“You tapped twice on the path. He answered you. Two on the gunwale, one back. He used to hold the ferry for a late passenger.”\n\n':'';
+      scene('The bowl','Oren',reply+'“The peg came out of the post after moonrise. I found him above the landing, below Ivo, sitting where you’d been. I think he was following you.”\n\nIt wasn’t her on the path. It was never her.','grief',[
         ['Keep his secret. Help Oren drive the peg.',()=>{story.fold='kept';peg()}],
         ['“Dara has to know. He’s her brother.”',()=>{story.fold='told';tell()}]
       ]);
@@ -525,8 +592,9 @@ HH.lisunaDays=(()=>{
         story.asha==='safe'?'“Asha came by. She asked me why my daughter walks her home like a guard. I told her you were eighteen and strange.”':
         story.asha==='asha'?'“Lina has Asha’s arm in the sameli smoke. Asha won’t say who did it. Lina says she looks at you when she doesn’t say it.”':
         '“Hold out your arm.”\n\nI don’t.\n\n“Don’t lie to the keeper of names, Lisuna. I can smell the cloth.”';
+      const feet=story.track?(story.strand?'\n\nI tell her how we used to walk in one set of footprints. “I know,” she says. “You came home with four dirty feet.”':'\n\n“I used to know you’d both been out,” she says. “One set of prints. Four dirty feet.”'):'';
       const lost=story.strand?'\n\nI tell her about the black sand. She closes her eyes. “Then she isn’t missing. I will move her name.”':'\n\nShe doesn’t ask about Aulinai. She sets the bread out anyway. Two pieces.';
-      scene('Three nights','Ralena',fold+lost,'grief',[
+      scene('Three nights','Ralena',fold+lost+feet,'grief',[
         ['Three nights earlier, at the first landing · Mateo',()=>{remember();goats.pause();ctx.finish()}]
       ]);
     }
