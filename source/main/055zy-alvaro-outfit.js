@@ -17,6 +17,8 @@ const ALVARO_WEAR=(()=>{
   /* ---------- what he wears ---------- */
   ALVARO_MESH.wearFor=function(d,ok){
     if(CHARLAB.on){const w=urlLab.get('outfit');return w!=null&&w!=='off'?{hat:w!=='nohat'}:null;}
+    // During the encounter the founder is in the cast even while the player is Lisuna.
+    if(HH.firstEncounter?.founder()===d&&ok==='everyday')return{hat:state().hat!==false};
     if(d.uid!==playerDNA().uid||ok==='bathRiver1'||RIVER_BATH.active||law.outfit!==ID)return null;
     return{hat:state().hat!==false};
   };

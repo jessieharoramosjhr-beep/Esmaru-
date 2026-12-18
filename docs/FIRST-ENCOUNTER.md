@@ -21,3 +21,11 @@ Working state • integration in progress. Test and capture the controller route
 - ESBUILD=/tmp/buildtools/node_modules/.bin/esbuild python3 build.py and node --check game/hollow-hearth.js passed. Node checks passed for lisuna-days, lisuna-vigil, lisuna-route, lisuna-shore, lisuna-warning, first-strand, low-run, wild-voices, lisuna-talk and lisuna-cinema.
 - First controller run on seed 905357006 passed the opening through Mateo's bone pickup, combat and Lisuna's return. Inspected three captures. Found a hidden contextual prompt and weak sunset lighting. A second build adjusts those and includes the new story directions. Run node tests/first-encounter.cjs for the longer test through the final signal, still in progress.
 - Open checks include additional seeds, hardware, touch, continued saves and the general regressions. Preview animation is hand posed. The brief does not fix map coordinates or the precise timeline.
+
+## Controller pass and continuity
+
+At a55aa00 the full Xbox fixture passed with no page errors. It drove the stick to the Castilian, jumped and struck, caught the grip, advanced the scene, picked up the bone, defeated the stranger, ran to shelter, walked home, evaded Ralena and reached the refuge. It checked the founder was restored. The six qa/lisuna/encounter-* images are sampled renders on 905357006. Run one software browser at a time. This is a fixture from the ambush save, not a test of the entire preceding campaign.
+
+The captures exposed an outfit swap while Lisuna is active, the ground solver pulling her down during the leap, the turn lag after a cut, and a low subject at the refuge. This checkpoint corrects those issues with a founder check in 055zy, the airborne and belt flags in 031 and shot positioning in 055zzzg. Build and syntax passed. Recapture after the changes. The coat asset includes a decorative dagger. Only the separate usable prop changes hands.
+
+Next wave requested by Jessie: grounded combat throughout the game with late shoulder sidesteps and counters. Test the extra pad inputs, refresh the relevant briefs and document the findings here. Side branch only.
