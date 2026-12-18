@@ -341,13 +341,44 @@ HH.lisunaDays=(()=>{
         }},r=>r==='track'?inspect(mark,face,false):prints());
     }
     function inspect(q,a,gate){
-      const x=q.x+Math.sin(a)*.65,z=q.z+Math.cos(a)*.65;
+      // A walkable cell can still be inside a drawn trunk. Test both feet,
+      // the reach and the camera once here. Never change the player's world position.
+      let x=P.x,z=P.z,best=-Infinity,lens=null;
+      const room=typeof lisunaLensRoom==='function'?lisunaLensRoom:()=>8;
+      const center=q,heading=a;
+      // Search once, on entry. Keep her on the same patch of path, including on
+      // a slope where the voxel and the drawn surface can differ by half a metre.
+      for(let i=0;i<25&&best<1.12;i++){
+        const r=i===0?0:i<=8?1:i<=16?2:3,ang=i*.785398;
+        const mark=dry(center.x+r*Math.sin(ang),center.z+r*Math.cos(ang));
+        if(!mark||Math.abs(mark.y-P.y)>1.5)continue;
+        const my=c117Gy(mark.x,mark.z),base=room(mark.x,my+.25,mark.z);
+        if(base<0||propsInWay(mark.x,mark.z,mark))continue;
+        for(let j=0;j<8;j++){
+          const turn=heading+j*.785398,s=Math.sin(turn),c=Math.cos(turn);
+          const px=mark.x+.65*s,pz=mark.z+.65*c,py=c117Gy(px,pz);
+          if(Math.abs(py-my)>.29||cameraBlocked63(px,py+.55,pz))continue;
+          const feet=Math.min(base,room(px,py+.85,pz));
+          if(feet<=0||feet-.13*r<=best)continue;
+          at3(SEEN[0],px,py+.85,pz);at3(SEEN[1],mark.x,my+.07,mark.z);
+          at3(T,mark.x+s*.29,my+.4,mark.z+c*.29);
+          for(const side of [1,-1]){
+            const lx=T.x+side*1.55*c+.3*s,lz=T.z-side*1.55*s+.3*c,ly=my+1.63;
+            if(ly-c117Gy(lx,lz)<1||!clearView(lx,ly,lz,T,2,true))continue;
+            const score=Math.min(feet,room(lx,ly,lz),2)-.13*r-.04*j;
+            if(score<=best||typeof lisunaGrowthBetween==='function'&&lisunaGrowthBetween(lx,ly,lz,px,py+.85,pz))continue;
+            best=score;q=mark;x=px;z=pz;a=turn;lens={x:lx,y:ly,z:lz};
+          }
+        }
+      }
+      const y=c117Gy(x,z),ground=c117Gy(q.x,q.z);
+      at3(SEEN[0],x,y+.85,z);at3(SEEN[1],q.x,ground+.07,q.z);
       stage(h=>{
         print(q,a,1);
-        const y=c117Gy(x,z);
         c117Cast('Lisuna',x,y,z,a,'trace16',{k:h.beat,talk:h.talk('Lisuna')});
-        view(h,'heel',at3(T,q.x+Math.sin(a)*.29,y+.35,q.z+Math.cos(a)*.29),1.6,.98,a+1.37,.23);
+        view(h,'heel',at3(T,q.x+Math.sin(a)*.29,ground+.4,q.z+Math.cos(a)*.29),1.6,1.15,a+1.37,.26,2);
       },.058);
+      if(lens)views.set('heel',lens);
       const memory=story.offered?'Last night she gave me the bigger piece. She used to put her heel over mine just as carefully.':
         story.lost?'I ran until I tasted blood. I still lost her. When we were little I could find her with my eyes shut.':
         'She used to walk in my prints so Mother would think I’d gone out alone. I used to take the blame.';

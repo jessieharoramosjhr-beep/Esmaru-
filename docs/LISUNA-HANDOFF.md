@@ -113,3 +113,7 @@ Read MISSION-CRAFT.md and LISUNA-DAYS.md sections 8–9. The island controller i
 ### Water carry
 
 055zzzc, 055zzzb and the days/night tests add carrying Asha's jar. story.waterLeft is absent if Asha carries. story.pathLine stops escort line repetitions. Use JAR=1 SECRET=1 for the extra controller path. The fast/slow branch tests and build passed. A controller run of the earlier fold build is in flight. Verify jar placement during walking on screen. Keep arm actions that carry props out of the relaxed-arm correction.
+
+### Controller, second pass
+
+On 905357006 TRACK=1 passed from supper to the canoe, including real right-stick pan, crouch and lean with stationary feet at the fold. DAYS_FIXTURE=1 TRACK=1 LOST=1 CALL=1 started on the second morning and passed interrupt, concealment, abandonment, rescue by the ferry call, admission to Asha, and arrival as Mateo. This fixture skips the night. Use DAYS_FROM=search instead for a disk reload. Inspection at the first cell clipped into scenery in both runs. 055zzzc now searches for an open patch, both feet and the lens together when the scene opens. Check the new shot before publishing. The close-up of Oswin still needs the seat, the bowl and the reach checked on screen.

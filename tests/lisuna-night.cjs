@@ -49,8 +49,13 @@ const server=http.createServer((req,res)=>{
     assert.ok(await pad.choose(page,'The Story','#screen'));
     await page.waitForSelector('#secondKnock');
     await press(pad.A);await page.waitForSelector('#screen [data-own16]');
+    const story=secret?{...(lost?{lost:true}:{}),told:false,bread:false,knocked:false,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard'}
+        :{told:true,bread:true,offered:true,knocked:true,noise:0,warning:'boat',lamp:'shielded',trust:true,cord:'home',post:'alone'};
+    // Optional fixture for faster scene work. DAYS_FROM still does the independent disk reload.
+    const fixture=process.env.DAYS_FIXTURE==='1';
+    if(fixture)await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg:'search',story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
-    await page.waitForSelector('#lisunaNight',{timeout:150000});
+    await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
     await page.waitForTimeout(1600);
     const generated=await ev('SEED');
     console.log('Island seed',generated);
@@ -102,7 +107,7 @@ const server=http.createServer((req,res)=>{
       const current=await page.locator('#lisunaNight [aria-current=true]').textContent();
       console.log(current);assert.match(current,label);await press(b);
     };
-    console.log('Supper loaded');await shot('supper');assert.equal(await ev('HH.lisuna.error'),null);
+    console.log(fixture?'Search fixture loaded':'Supper loaded');if(!fixture)await shot('supper');assert.equal(await ev('HH.lisuna.error'),null);
     // quiet: crouch near the watch. o.steer: no steering assist (free interval, slow walks), so steer the right stick
     // along the route cells the trace reports. o.slow: crouched half stick. o.abandon: run ahead at full stick and leave a companion.
     const travel=async (id,quiet=false,o={})=>{
@@ -131,10 +136,11 @@ const server=http.createServer((req,res)=>{
     // DAYS_FROM=search: a real reload into Lisuna's days. Save that checkpoint at supper with the route's night story,
     // reload the page, Continue on the pad, and play the days from there. The night itself is not replayed.
     const from=process.env.DAYS_FROM||'';let lookout;
-    if(from){
+    if(fixture){
+      await page.waitForFunction(()=>__fix111.ev("HH.islandNight.trace()?.stop==='search'"));
+      lookout=await ev('HH.shore18.state().route[HH.shore18.lookoutIndex()]');
+    }else if(from){
       assert.equal(from,'search','DAYS_FROM supports the first days leg');
-      const story=secret?{...(lost?{lost:true}:{}),told:false,bread:false,knocked:false,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard'}
-        :{told:true,bread:true,offered:true,knocked:true,noise:0,warning:'boat',lamp:'shielded',trust:true,cord:'home',post:'alone'};
       assert.ok(await ev(`HH.shore18.nightSave(${JSON.stringify({leg:from,story})})`));
       await page.waitForTimeout(2500);
       await page.reload({timeout:120000});
@@ -209,7 +215,9 @@ const server=http.createServer((req,res)=>{
       await page.waitForSelector('#lisunaNight:not([hidden])',{timeout:30000});
       assert.match(await page.locator('#lisunaNight h2').innerText(),/One set/);
       await page.waitForTimeout(800);
-      await shot('days-heel');await step(/Tap our/);await step(/Follow the sound/);
+      await shot('days-heel');
+      console.log('Reading the print',await ev(`JSON.stringify({lens:HH.lisunaDays.debug().views,cast:C117.cast.map(c=>[c.who,c.x,c.y,c.z]),pos:[P.x,P.y,P.z]})`));
+      await step(/Tap our/);await step(/Follow the sound/);
       assert.equal(await ev('HH.shore18.state().lisuna.story.track'),'call');
     }
     await travel('search');await shot('days-fold');
