@@ -213,9 +213,9 @@ HH.islandNight=(()=>{
       if(girl)C117.hid.push(girl);
       // Later days (055zzzc) stage their own scenes in the same world, with the same camera rules.
       if(custom&&mode==='halt'){
-        custom(helpers);
+        const hour=custom(helpers);
         if(observer&&act.camera){act.camera.yaw+=observer.pan;act.camera.pitch+=observer.pitch}
-        return {tod:todFix??.3,grade:'none'};
+        return {tod:typeof hour==='number'?hour:todFix??.3,grade:'none',amb:typeof hour==='number'?1.24:undefined};
       }
       if(mode==='halt'&&title==='The first oar'&&canoe){
         // Keep the cliff in both shots. Cut from Lisuna to the very same tied canoe Mateo inherits.
@@ -254,7 +254,8 @@ HH.islandNight=(()=>{
           }
           act.camera={x:P.x+sx*d,y:P.y+height+d*.32,z:P.z+sz*d,yaw:P.yaw,pitch:P.pitch-.12};
           const speed=Math.hypot(P.vx,P.vz);
-          c117Cast('Lisuna',P.x,P.y,P.z,P.yaw,trail?.held?'jar16':null,{chase16:true,spd:speed,anim:P.bob*1.8,
+          if(trail?.actor)trail.actor(helpers,speed);
+          else c117Cast('Lisuna',P.x,P.y,P.z,P.yaw,trail?.held?'jar16':null,{chase16:true,spd:speed,anim:P.bob*1.8,
             mvf:Math.min(1,speed/2.4),held:trail?.held,k:Math.min(1,speed/4)});
         }
         if(trail){
@@ -290,7 +291,7 @@ HH.islandNight=(()=>{
       }
       // The game clock is hour = phaseOf(tod)*24+6 (001): 0 is 06:00, 0.6 is 18:00, night runs 0.6 to 1. Supper 17:24, the
       // coast 16:54, the lamp walks 20:24; from "Before dawn" home 04:45, Asha 05:05, Ivo, the lookout and the first oar 05:30.
-      return {tod:trail?.tod??(chapter?(stop==='ridge'?.983:stop==='weaver'?.969:.68):mode==='home'?(predawn?.958:.57):.545),grade:'none'};
+      return {amb:trail?.actor?1.04:undefined,tod:trail?.tod??(chapter?(stop==='ridge'?.983:stop==='weaver'?.969:.68):mode==='home'?(predawn?.958:.57):.545),grade:'none'};
     }
     function light(q){
       const floor=c117Gy(q.x,q.z),h=floor+.61;
@@ -380,9 +381,9 @@ HH.islandNight=(()=>{
       route=walkableLeg([{x:from.x,y:from.y,z:from.z},...link,{x:dest.x,y:dest.y,z:dest.z}]);
       end=route.length-1;progress=0;stop=id;custom=null;
       chapter=o.chapter||'';
-      trail={goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,held:o.held,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95};
+      trail={actor:o.actor,goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,held:o.held,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95};
       document.body.classList.add('pursuit16');mode='chase';sound();controls(true);
-      FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18;
+      if(!o.founder){FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18}
       if(o.from)place(from);else{furthest=0;stuck=0}
       P.yaw=yaw(P,route[Math.min(2,end)]);last=performance.now();
       guide(trail.free?route[end]:route[Math.min(5,end)]);
@@ -390,11 +391,13 @@ HH.islandNight=(()=>{
     function checkpoint(state){
       // Persist the founder's spawn and inventory, never the temporary actor.
       const pos={...P},low=CB.crouch;
-      try{Object.assign(P,save.player);CB.crouch=save.crouch;HH.shore18.nightSave(state)}
-      finally{Object.assign(P,pos);CB.crouch=low}
+      const dna=FAM.dna,age=FAM.age;
+      try{FAM.dna=save.dna;FAM.age=save.age;Object.assign(P,save.player);CB.crouch=save.crouch;HH.shore18.nightSave(state)}
+      finally{FAM.dna=dna;FAM.age=age;Object.assign(P,pos);CB.crouch=low}
     }
     function restore(){
-      document.body.classList.remove("pursuit16");controls(false);clearGuide();FAM.dna=save.dna;FAM.age=save.age;S.camera63='first';
+      FAM.dna=save.dna;FAM.age=save.age;
+      document.body.classList.remove("pursuit16");controls(false);clearGuide();S.camera63='first';
       inp.mx=inp.mz=0;inp.jump=false;P.sprint=false;
     }
     function follow(g,b){
@@ -517,7 +520,7 @@ HH.islandNight=(()=>{
     }
     if(window.__HH_TEST)act.trace=()=>({observer:observer&&{...observer},seed:SEED,stop,progress,furthest,stuck,near:route.slice(progress,progress+4),
       halt:{k:HALT.k,room:+HALT.room.toFixed(2),side:[+HALT.sx.toFixed(2),+HALT.sz.toFixed(2)],camera:act.camera&&[+act.camera.x.toFixed(1),+act.camera.y.toFixed(1),+act.camera.z.toFixed(1)]}});
-    return {mix,observeScene,observeInput,scene,chase,follow,close,watch,travel,travelTo,checkpoint,
+    return {mix,founder:save.dna,ravine:points,observeScene,observeInput,scene,chase,follow,close,watch,travel,travelTo,checkpoint,
       setStage(fn,t){custom=fn;todFix=t??null},
       place(q,face){place(q);if(face)P.yaw=yaw(P,face)},
       get site(){return {start,beach,ridge:ridge.at(-1),land:shore.land,aulinai:site===shore.aulinai?site:null,sea}},setLamp(on){lamp=on},key:keysDown,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};

@@ -1,5 +1,7 @@
 # Lisuna and the first landing
 
+See [First encounter](FIRST-ENCOUNTER.md) for the v11 scene, checkpoints and test status.
+
 ## Resume here
 
 Work on `gameplay/first-light-landing`. On 18 Dec Jessie had main fast-forwarded to `a21063a`, and allowed agents to push to any branch (both `gameplay/first-light-landing` and `claude/kind-lamport-ep47pd` carry the same work). Check the remote again before integrating newer work. Only fast-forward main when Jessie asks.

@@ -938,7 +938,8 @@ HH.lisunaDays=(()=>{
       const lost=story.strand?'\n\nI tell her about the black sand. She closes her eyes. “Then she isn’t missing. I will move her name.”':'\n\nShe doesn’t ask about Aulinai. She sets the bread out anyway. Two pieces.';
       const told=story.asha==='safe'?HH.lisunaTalk?.coda('ending',story)||'':'';
       scene('Three nights','Ralena',fold+told+lost+feet,'grief',[
-        ['Three nights earlier, at the first landing · Mateo',()=>{remember();goats.pause();ctx.finish()}]
+        ['Three nights earlier, at the first landing · Mateo',()=>{remember();goats.pause();ctx.finish()}],
+        ['First encounter · Follow the Castilian',()=>{remember();encounter()}]
       ]);
     }
     // The people who were there remember it in their own records (remember68) and the island's (event71).
@@ -958,6 +959,11 @@ HH.lisunaDays=(()=>{
       try{event71('lisunaDays',{fold:story.fold,asha:story.asha||null,treeline:story.treeline||null,strand:story.strand||null})}catch(_){}
     }
     // ---------- resume from a checkpoint ----------
+    function encounter(leg){
+      goats.pause();
+      HH.firstEncounter.play(ctx,{L,at,view,dry,reachable,hidden},leg);
+    }
+    if(resume&&HH.firstEncounter?.owns(resume))return encounter(resume);
     if(!resume)return morning();
     ({search:()=>search(true),dara:()=>daraLeg(true),spring:()=>free('spring',true),dusk:()=>free('dusk',true),
       escort:()=>escort('escort',true),longway:()=>escort('longway',true),rescue:()=>rescue(true),treeline:()=>treeline(true)})[resume]();
@@ -1039,5 +1045,5 @@ HH.lisunaDays=(()=>{
   };
   HH.on('extLoad:after',()=>{cacheDay=-1},{id:'lisuna-days/load',owner:'claudeA',order:180298});
   // For tests: the cached scene cameras and the house circles the lens keeps out of.
-  return {play,owns:leg=>LEGS.has(leg),lines:LINES,live:()=>live,debug:()=>({views:[...views],houses})};
+  return {play,owns:leg=>LEGS.has(leg)||!!HH.firstEncounter?.owns(leg),lines:LINES,live:()=>live,debug:()=>({views:[...views],houses})};
 })();
