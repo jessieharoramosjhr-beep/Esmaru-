@@ -131,3 +131,7 @@ The revised search fixture now starts at x105.5 z237.5 on 905357006. Inspected d
 ### Mateo's five cuts
 
 055zzz4 now shows only the ship after the act. 052 records the four subsequent milestones in shore18.memories16 before playing the next excerpt. Never initialise the list for legacy saves. See THE-WEIGHT-OF-A-NAME.md. Verified the five real clip starts, pacing, skip and failure fallback with CHROME=/usr/bin/chromium node tests/lisuna-film.cjs, including a host with no byte ranges (Chrome clamped to zero before the blob fallback). Checked qa/lisuna/mateo-at-sea.png. tests/lisuna-vigil.cjs covers saves, revisits and reaching the well early. No new movie assets. Verify the mission handoff in the controller run next.
+
+### Wildlife mix
+
+[G] In 054 the four-call guard compared an uninitialised voice count. The first increment produced NaN. Active slots now have an explicit count, collapse duplicate calls and follow their source from the rendered camera at most every 80 ms. Dialogue and blocked sight reduce level. The mono fallback is connected. Run node tests/wild-voices.cjs. The node test and bundle checks passed. Rechecked the remote after resuming, main was bfe4374, the previous side tip was 57727e6. The first controller attempt on the new film predated the no-range fix and timed out at the transition. Retest on this bundle.

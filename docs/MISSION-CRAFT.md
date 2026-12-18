@@ -18,3 +18,7 @@ These are proposed Esmaru tests [G] drawn from published reporting and playing g
 5. Test the companion as a person. Walking beside Asha, racing away, turning back and arriving too late must feel different. Her condition should be legible in movement, the mother's response and the memory carried forward. A mistake that can become a story should continue. Reserve hard retries for a mission becoming impossible, with a skip after three failures.
 6. Check the price of the best physical outcome. Even if neither arm is bitten, Asha learns Lisuna knew the risk. Never equate saving her with earning her trust.
 7. Test the whole sequence on a fresh and a resumed save. Include a generated island with water and one with steep terrain. Verify gamepad, keyboard and touch, frame stability, no hidden choices firing, no replay after a completed checkpoint, no founder corruption and no premature reveal of Aulinai. Record exceptions in LISUNA-HANDOFF.md.
+
+## Hearing a moving source [G]
+
+A speaker or danger has to be audible over the background. For short animal calls, turn the camera while the sound is playing and watch the source cross the listener. The call should move to the appropriate ear. Check again behind a wall, during a conversation, and beyond its range. A pack must not play the same sample in unison. The game already uses four as its limit in 054. Test saturation and reuse of the slots after completion. See tests/wild-voices.cjs for the control logic and tests/lisuna-audio.cjs for offline stereo samples.

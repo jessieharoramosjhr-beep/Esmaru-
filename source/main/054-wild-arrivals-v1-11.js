@@ -70,29 +70,62 @@ function arrivalSpawn111(dt) {
 HH.on('tick:filter', function (r, dt) { try { arrivalSpawn111(dt); } catch (err) { ARR111.err = String(err && err.message || err); } return r; }, { id: 'tick@wildArrivals111', owner: 'lead', order: 15452, stage: 'tick#25', direct: null });
 
 /* ---------- 2. real voices, placed where the animal is ---------- */
-const VOICE111 = { buf: {}, wait: {}, last: 0, files: ['cat-meow', 'cat-growl', 'rat-nibble', 'rodent-squeak', 'rabbit-thump', 'goat-bleat', 'goat-kid', 'cattle-low', 'pig-grunt'] };
+const VOICE111 = { slots: [null,null,null,null], voices: 0, next: 0, buf: {}, wait: {}, last: 0, files: ['cat-meow', 'cat-growl', 'rat-nibble', 'rodent-squeak', 'rabbit-thump', 'goat-bleat', 'goat-kid', 'cattle-low', 'pig-grunt'] };
 function voiceBuf111(n) {
   if (n in VOICE111.buf) return VOICE111.buf[n];
   if (!VOICE111.wait[n] && AC && typeof fetch === 'function' && !/^file:/.test(location.protocol)) VOICE111.wait[n] = fetch('audio/fauna/' + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(b => new Promise((res, rej) => { const p = AC.decodeAudioData(b, res, rej); if (p && p.catch) p.catch(rej); })).then(b => { VOICE111.buf[n] = b; }).catch(() => { VOICE111.buf[n] = null; });
   return null;
 }
+// These short calls can overlap a camera turn. Keep their sources on the
+// animal and reuse the listener from the fold. See docs/MISSION-CRAFT.md.
+function placeCall111(v, now, first) {
+  const e=v.e, y=(e.y??P.y)+.65, dx=e.x-camEx, dy=y-camEy, dz=e.z-camEz;
+  const d=Math.hypot(dx,dy,dz), near=Math.max(0,1-d/v.range);
+  const hidden=d>4&&!IN.on&&!lawLOS(camEx,camEy,camEz,e.x,y,e.z);
+  const focus=CINE69.scene||CINE84.on||inMenu;
+  const pos=islandPan16(v.pos,dx,dy,dz,mView[0],mView[8],v.range*.52);
+  const volume=v.volume*Math.pow(near,1.4)*pos.level*(hidden?.44:1)*(focus?.33:1);
+  const cutoff=Math.min(pos.hz,900+15000*near*near,hidden?1350:16000);
+  if(first){
+    v.lp.frequency.value=cutoff;v.g.gain.value=volume;
+    if(v.pan)v.pan.pan.value=pos.pan;
+  }else{
+    v.lp.frequency.setTargetAtTime(cutoff,now,.07);
+    v.g.gain.setTargetAtTime(volume,now,.065);
+    if(v.pan)v.pan.pan.setTargetAtTime(pos.pan,now,.045);
+  }
+}
+function updateCalls111(){
+  if(!VOICE111.voices||!AC||AC.currentTime<VOICE111.next)return;
+  const now=AC.currentTime;VOICE111.next=now+.08;
+  for(const v of VOICE111.slots)if(v)placeCall111(v,now,false);
+}
+HH.on('render:after',updateCalls111,{id:'wild111/listener',owner:'codex',order:111010});
 function voice111(e, n, o = {}) {
   try {
     if (!AC || !master || S.volume <= 0 || !running || inMenu || IN.on || AC.state !== 'running') return false;
-    const range = o.range || 30, d = dist111(e, P.x, P.z); if (d > range) return false;
-    const buf = voiceBuf111(n); if (!buf) return false;
-    if (VOICE111.voices >= 4) return false;
-    const t = AC.currentTime, src = AC.createBufferSource(), lp = AC.createBiquadFilter(), g = AC.createGain(), pan = AC.createStereoPanner ? AC.createStereoPanner() : null;
-    src.buffer = buf; src.playbackRate.value = (o.rate || 1) * (.94 + Math.random() * .12);
-    const near = Math.max(0, 1 - d / range); lp.type = 'lowpass'; lp.frequency.value = 900 + 15000 * near * near;
-    g.gain.value = (o.vol || .5) * Math.pow(near, 1.4);
-    src.connect(lp); lp.connect(g);
-    if (pan) { const yaw = P.yaw || 0, rx = Math.cos(yaw), rz = -Math.sin(yaw); pan.pan.value = clamp(((e.x - P.x) * rx + (e.z - P.z) * rz) / Math.max(1, d), -1, 1) * .85; g.connect(pan); pan.connect(master); } else g.connect(master);
-    VOICE111.voices++; src.onended = () => { VOICE111.voices = Math.max(0, VOICE111.voices - 1); try { src.disconnect(); lp.disconnect(); g.disconnect(); pan && pan.disconnect(); } catch (_) { } };
-    src.start(t + .02);
-    if (o.cap && S.captions && d < 14 && performance.now() - VOICE111.last > 6000) { VOICE111.last = performance.now(); caption(o.cap); }
+    const range=o.range||30,d=dist111(e,camEx,camEz);
+    if(d>range||VOICE111.voices>=VOICE111.slots.length)return false;
+    const t=AC.currentTime;
+    for(const a of VOICE111.slots)if(a&&(a.e===e||a.name===n&&t-a.began<.44))return false;
+    const buf=voiceBuf111(n);if(!buf)return false;
+    const slot=VOICE111.slots.indexOf(null);
+    if(slot<0)return false;
+    const src=AC.createBufferSource(),lp=AC.createBiquadFilter(),g=AC.createGain(),pan=AC.createStereoPanner?.();
+    const v={src,lp,g,pan,e,range,began:t,name:n,volume:o.vol??.5,pos:{}};
+    src.buffer=buf;src.playbackRate.value=(o.rate||1)*(.94+Math.random()*.12);
+    lp.type='lowpass';placeCall111(v,t,true);
+    src.connect(lp);lp.connect(g);
+    if(pan){g.connect(pan);pan.connect(master)}else g.connect(master);
+    src.onended=()=>{
+      if(VOICE111.slots[slot]!==v)return;
+      VOICE111.slots[slot]=null;VOICE111.voices--;
+      src.disconnect();lp.disconnect();g.disconnect();pan?.disconnect();
+    };
+    src.start(t+.02);VOICE111.slots[slot]=v;VOICE111.voices++;
+    if(o.cap&&S.captions&&d<14&&performance.now()-VOICE111.last>6000){VOICE111.last=performance.now();caption(o.cap)}
     return true;
-  } catch (_) { return false; }
+  }catch(_){return false}
 }
 /* who calls, and how often (from life: feral cats hardly meow to each other, only to people; pigs grunt as they root; goats call
    to the herd; rats are mostly heard eating; rabbits thump once when alarmed) */
