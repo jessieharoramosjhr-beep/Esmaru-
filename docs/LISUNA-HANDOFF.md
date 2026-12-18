@@ -15,7 +15,54 @@ Read [Lisuna](LISUNA.md), [the first night](LISUNA-FIRST-NIGHT.md), [the followi
 3. Inspect the doorway again. Asha now visibly offers the jar and the lamp lights both faces, but Lisuna looked toward the lens in the last shot. Check eyelines, the angle of her wrists, and the same scene on another island. Actual controller hardware, phone touch, headphones and sustained frame rate still need review. The native rig was tested in software. A permanent T-pose was not reproduced on every device.
 4. The free interval still pauses daytime villagers. Keep Keilan lines provisional until Jessie approves them and records Lisuna.
 5. **Done 18 Dec:** the household was checked against canon and holds (LISUNA-DAYS.md section 11). Oswin's door voices fall quiet after the treeline (Jessie: the treeline counts, both doors; `quietOswin` in 055zzzc). Fixed the dropped second memory of the day (`remember68` dedupes by kind). Tested in `tests/lisuna-days.cjs` only (Node); no browser run of the quieting yet.
-6. **Decided 18 Dec, not built:** a Pale bite infects everyone, the player too. The infection is a fever in stages over days that can kill; anyone who dies infected turns (the player gets the `death63(turned)` choice). Island care improves the odds, never makes it safe. If Lisuna takes the bite she hides it into Mateo's time and it can kill her. Research wound fever first; hook into SICK16. Until then the bite is still only an injury and a relationship consequence.
+6. **The Pale bite (BITE16, `055zzzd-the-bite.js`): built, NOT on the side branches yet.** Jessie's rules are settled and
+   written up: turning is dying; the infection kills about 95% of the time; the cure is a bearer's blood, which they give
+   only to someone close (partner, child, friendship 50+) or which is taken from their body within three hours of death;
+   anyone who dies infected, of anything, wakes Pale. Research, rules and open questions: [PALE-BITE.md](PALE-BITE.md);
+   the Game Bible has the rules. `tests/pale-bite.cjs` (Node) passed, but the controller run
+   (`tests/pale-bite-play.cjs`) failed 10 of 19 checks, so on 18 Dec the module, both tests and `qa/pale-bite/` were
+   kept out of the push. They are kept, uncommitted, in the working tree of the session that wrote them. The failures:
+   - nursing on the pad (it fell back to a direct call and still failed);
+   - the death check: `dead:false`, no body, but `deaths:1` and `rise:true` (check whether the test reads the entity
+     after it was replaced);
+   - the close bearer's bowl of blood, the bowl in the save, and drinking it;
+   - the killed bearer's body (`status:'lost'`), and blood from the body, twice;
+   - the player falling while infected (the choice came back undefined).
+   Also: the module sets `window.BITE16`, which 055zzw's fire-burn API already uses. Rename it (for example `PALE16`)
+   and update 055zzzc, which now calls `BITE16.bite` only when `bite` is a function. Open for Jessie: Keilan carriers
+   always survive (so the real rate among Originals is nearer 64%); immune Originals shrug the bite off (Lisuna may roll
+   immune); `feedLiving71` still turns a Pale back; whether the cured become bearers; the provisional Keilan lines.
+7. **The mission pass Jessie asked for on 18 Dec** ("as much detail, if not more, than a GTA 6 mission ... the player needs to feel connected to it"; then "research rockstar gameplay and try to go past that standard"). Research: [ROCKSTAR-STANDARD.md](ROCKSTAR-STANDARD.md). Plan, lines and next waves: [LISUNA-MISSION-PASS.md](LISUNA-MISSION-PASS.md). **Wave one is built:** talk on every walk of her act (`055zzze-lisuna-talk.js`). It covers earshot and calling, cut-offs that remember why, closeness-gated lines with Asha beside Lisuna, three X prompts where silence counts, reactions, place thoughts (never at the strand), the rope walk, door and fire codas, memories and the speaking head. `tests/lisuna-talk.cjs` (Node) passed. `tests/lisuna-talk-play.cjs` (browser, pad) **passed on 18 Dec** on seed
+905357006: the line, the prompt, the lie, walking beside her, calling and the cut, the resume, the door coda, no
+errors. Fixed while playing: the escort leg ended before Asha's question could open, and the long way reached her door
+with a question still open; one talk now carries across the join, and the door waits up to 9 s. Idle lines ("Are we
+waiting for something?") no longer come in front of an answer she is owed. Next waves: the fold staging (Oswin's look, the wall, the mallet, the attack in motion), Lisuna's body, the score by beat, small hand actions, and Mateo-time Keilan lines about the walk.
+8. **The cinema layer, 18 Dec (`055zzzf-lisuna-cinema.js`, HH.lisunaCinema), from Jessie's ask to "capture the raw
+   emotion of the story using cinematic elements and story telling".** Research and the plan: [CINEMATIC-EMOTION.md](CINEMATIC-EMOTION.md)
+   (§8 is what is built). Built and passed on the pad (`tests/lisuna-cinema-play.cjs`, `PART=bite|strand|name|hold`,
+   seed 905357006, shots in `qa/lisuna-cinema/`) and in Node (`tests/lisuna-cinema.cjs`):
+   - decision scenes push in;
+   - reaction holds on the listener (Dara after "He asked for you" checked on the pad; Asha's door and Ralena's "I will
+     move her name" in Node only);
+   - the bite heard from inside, and the unheard true name;
+   - hold A to put Lisuna's arm between them;
+   - the rope rumbles the pad;
+   - the knock with no answer on the first strand.
+   In the same pass (055zzzc): the coursed dry-stone wall, Oswin in the Pale look, and Oswin's empty-handed knot at the
+   treeline. Known issues seen in the shots:
+   - the first strand's camera can land inside a woven prop (`cine-strand.png`): the view search does not check drawn
+     props;
+   - the peg at 19:15 is dark and its figures are small;
+   - the mallet still floats.
+   Next: fix those two shots; then the next steps in CINEMATIC-EMOTION.md §7 (shot lists and letterbox, Lisuna's hidden
+   wound as pose layers, "What I didn't tell Mother", the goats at dawn, LB for Oren's hand, and the song and the lament
+   once Jessie answers §6).
+9. **The regression wave on 18 Dec, after the talk, cinema and wall changes (bundle without 055zzzd):** story,
+   smooth-frame and the night route (`tests/lisuna-night.cjs`, supper to canoe) passed. `tests/fire-bite.cjs` failed 3
+   checks, and it fails 3 on `2205c61` (before this work) too: both RT grip throws fail every time (the person moves
+   0.06 m), and one of "a crew member pushed into the fire" or "the fish is roasted" fails at random. That is the
+   throw (055zzx) and the fire (055zzw), not Lisuna's act, and still needs fixing. Not rerun this time: eagle-eye and
+   dragon-tree. Earlier the same day, before these changes: story and smooth-frame passed. Eagle-eye timed out after "screen clear", in its own start loop, before its first check. Dragon-tree timed out at the 120 s title wait in wild-arrivals.cjs. Both are the software-graphics start-up stalls noted in item 2, not failed checks, but they have not been shown to pass. Re-run them one at a time.
 
 ## Story constraints from Jessie [S]
 

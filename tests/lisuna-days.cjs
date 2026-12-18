@@ -20,7 +20,7 @@ function world(){
     CAMP70:{homes:[{door:{x:100,z:96},residents:[1]},{door:{x:120,z:96},residents:[2]},{door:{x:80,z:96},residents:[3]}]},
     groundY:(x,z)=>19+Math.max(0,(150-z))*0+Math.floor(Math.max(0,z-100)/10),standOK:()=>true,waterAt:()=>false,
     findPath:()=>[1,2,3],nearGoal:()=>()=>true,lawLOS:()=>true,cameraBlocked63:()=>false,mbEll(){},floraPlan90:()=>[],
-    c117Yaw:(x,z)=>Math.atan2(x,z),c117Gy:()=>20,c117Put(){},c117TRS:()=>0,c117Cast(who,x,y,z,yaw,pose,options){if(pose==='share16')ctx.offer={who,jar:options.held}},c117Light(){},
+    c117Yaw:(x,z)=>Math.atan2(x,z),c117Gy:()=>20,coll:()=>false,c117Put(){},c117TRS:()=>0,c117Cast(who,x,y,z,yaw,pose,options){if(pose==='share16')ctx.offer={who,jar:options.held}},c117Light(){},
     mbBox(){},mbCyl(){},castDNA112:()=>({}),uid68:e=>e.uid,
     campaignPerson70:n=>({'Asha Wren':{uid:3,x:80,z:97,v:{}},'Dara Wren':{uid:2,x:120,z:97,v:{}},'Oren Clay':{uid:1,x:100,z:97,v:{}}})[n]||null,
     remember68:(e,k,t)=>{const key=e.uid+':'+k;assert.ok(!ctx.kinds.includes(key),'remember68 keeps one memory per person, kind and day: '+key);ctx.kinds.push(key);ctx.memories.push(t)},event71:(k,d)=>ctx.events.push([k,d]),
