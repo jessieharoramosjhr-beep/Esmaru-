@@ -45,7 +45,8 @@ HH.firstNight=(()=>{
     #lisunaNight article>div{max-width:920px;margin:auto}
     #lisunaNight h2{display:inline;font-size:20px;margin-right:20px}
     #lisunaNight p{margin:6px 0}
-    #lisunaNight nav{display:flex;gap:8px}
+    #lisunaNight nav{display:flex;gap:8px;flex-wrap:wrap}
+    #lisunaNight nav button{flex:1 1 125px}
     #lisunaNight nav[hidden]{display:none}
     #lisunaNight button{padding:6px 12px;margin:0}
     #lisunaNight footer{margin-top:5px}
@@ -57,7 +58,7 @@ HH.firstNight=(()=>{
     score.loop=true;score.volume=Math.min(1,S.volume*.48);
     if(S.music)score.play().catch(()=>{});
     let observed=0,failures=0,watch=false,alert=0,watchTime=0,retreat=0,chase=null,focus=0,choices=[],last=performance.now(),paint=0,closed=false,timer,walk=null,until=0,stick=0;
-    let liveBeat=null,musicAt=performance.now();
+    let reel=null,liveBeat=null,musicAt=performance.now();
     function select(i){
       focus=(i+choices.length)%choices.length;
       const buttons=el('nav').children;
@@ -75,7 +76,7 @@ HH.firstNight=(()=>{
         const b=document.createElement('button');b.textContent=label;
         b.onclick=e=>{e.stopPropagation();if(!closed)fn()};nav.appendChild(b);
       }
-      select(0);
+      if(choices.length)select(0);
     }
     function knock(q=P){
       const hit=()=>island.mix.hit(q);
@@ -118,7 +119,56 @@ HH.firstNight=(()=>{
         ['Follow her tracks to the black sand.',()=>cross(0)]
       ]);
     }
+    // A performed conversation. No click-through between lines and no movement
+    // until the actors yield the scene. Interventions use their own edge-triggered inputs.
+    function perform(lines,v,done){
+      const nav=el('nav'),footer=el('footer');
+      const r=reel={i:0,lines,v,done,elapsed:0,danger:0};
+      scene('The bowl','','','guard',[]);
+      Object.assign(v,{pan:0,pitch:0,lean:0,idle:0,touchLean:0,low:false,seen:false});
+      island.observeScene(v);
+      const actions=[['Crouch · B',()=>low()],['Lean',()=>{v.touchLean=v.touchLean?0:1}],['Interrupt · X',()=>stopReel('called')],['Step away · Y',()=>stopReel('away')]];
+      for(const [label,fn] of actions){
+        const b=document.createElement('button');b.textContent=label;
+        b.onclick=e=>{e.stopPropagation();if(reel===r)fn()};nav.appendChild(b);
+      }
+      reelLine(r);
+    }
+    function reelLine(r){
+      const [speaker,text,duration,shot]=r.lines[r.i];
+      r.elapsed=0;r.v.shot=shot;r.v.speaker=speaker;
+      el('small').textContent=speaker;el('p').textContent=text;
+      island.scene('The bowl',speaker,duration-.48,'guard');
+    }
+    function stopReel(reason){
+      if(!reel)return;
+      const r=reel;reel=null;
+      island.observeScene(null);el('nav').replaceChildren();stick=null;
+      el('footer').textContent='↑ ↓ Choose    A / Enter Act';
+      r.done(reason);
+    }
+    function reelFrame(g,b,prev,dt){
+      const r=reel,v=r.v;
+      if(b[2]&&!prev[2])return stopReel('called');
+      if(b[3]&&!prev[3])return stopReel('away');
+      island.observeInput(g,dt);
+      r.elapsed+=dt;
+      const leaning=Math.abs(v.lean)>.52;
+      r.danger=clamp(r.danger+dt*(leaning&&!v.low?1:-1.75),0,2.2);
+      if(r.danger>=2.2&&!v.known)return stopReel('spotted');
+      if(v.shot==='hands'&&Math.abs(v.pan)<.35&&Math.abs(v.pitch)<.29){
+        v.study=(v.study||0)+dt*(leaning?2:1);
+        if(v.study>1.55)v.seen=true;
+      }
+      const msg=r.danger>.6&&!v.known?'Oren is turning · crouch or ease back':v.shot==='hands'&&v.seen?'The cloth is tied with his teeth.':v.low?'Low behind the wall':'Right stick / drag to look · left stick / A D to lean · C / X / Y';
+      if(el('footer').textContent!==msg)el('footer').textContent=msg;
+      if(r.elapsed>=r.lines[r.i][2]){
+        if(++r.i===r.lines.length)return stopReel('heard');
+        reelLine(r);
+      }
+    }
     function low(){
+      if(reel){reel.v.low=!reel.v.low;el('nav').firstChild.textContent=reel.v.low?'Rise · B':'Crouch · B';return true}
       if(!walk&&!watch&&!chase)return false;
       crouch111(!CB.crouch);return true;
     }
@@ -281,7 +331,7 @@ HH.firstNight=(()=>{
     }
     // Lisuna's act goes on for days (055zzzc). This chapter keeps the island, the pad and the checkpoint.
     function days(resume){
-      HH.lisunaDays.play({story,island,scene,knock,el,
+      HH.lisunaDays.play({story,island,scene,knock,el,perform,
         clock:()=>clock,onFrame:fn=>{liveBeat=fn},
         checkpoint:leg=>island.checkpoint({leg,story:{...story}}),
         travel(id,dest,o,done){
@@ -292,7 +342,7 @@ HH.firstNight=(()=>{
       },resume);
     }
     function input(k){
-      if(closed||chase||walk?.crawl)return;
+      if(closed||chase||reel||walk?.crawl)return;
       if(k===0)choices[focus][1]();
       else if(k)select(focus+k);
     }
@@ -302,6 +352,11 @@ HH.firstNight=(()=>{
       musicAt=performance.now();
       if(chase){island.follow(g,buttons);return}
       const now=performance.now(),dt=Math.min(.18,(now-last)/1000);clock+=dt;last=now;
+      if(reel){
+        if(!document.hidden)reelFrame(g,buttons,prev,dt);
+        if(reel){paint=now;island.paint()}
+        return;
+      }
       if(lastOar&&clock>=lastOar){lastOar=0;el('nav').hidden=false;el('footer').textContent='A / Enter   Continue when ready'}
       if(watch)observe(g,dt);
       if(liveBeat){const fn=liveBeat;fn(dt);if(liveBeat!==fn)return}
@@ -329,7 +384,9 @@ HH.firstNight=(()=>{
       Object.assign(story,saved.story);
       if(HH.lisunaDays.owns(saved.leg))days(saved.leg);else depart(saved.leg,true);
     }else supper();
-    return {frame,input,exit,low,moving:()=>!!chase||watch,key(e){if(e.code==='KeyC'&&!e.repeat)low();else if(watch&&e.key==='Enter'&&!e.repeat)input(0);else island.key(e)}};
+    return {frame,input,exit,low,moving:()=>!!chase||watch||!!reel,key(e){
+      if(reel&&!e.repeat&&(e.code==='KeyX'||e.code==='KeyY'))return stopReel(e.code==='KeyX'?'called':'away');
+      if(e.code==='KeyC'&&!e.repeat)low();else if(watch&&e.key==='Enter'&&!e.repeat)input(0);else island.key(e)}};
   }
   return {play,stage,take};
 })();

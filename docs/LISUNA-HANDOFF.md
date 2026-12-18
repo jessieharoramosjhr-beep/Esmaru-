@@ -105,3 +105,7 @@ The shore GLB had been pitching around the horizontal bind arm before lowering i
 ### Listening
 
 [G] 055zzzb islandMix16 uses the actual camera right axis, distance, rear attenuation and low-pass filtering for the surf and goats. The stone taps and Oswin's reply share that listener via 008. The global fxPos also uses the view matrix during cinematic cuts. 055zzz6 eases the score down during conversations and taps. Native media volume is the fallback without Web Audio. This is directional stereo. Chromium tests/lisuna-audio.cjs passed with left/right RMS 0.023/0.320 reversing to 0.320/0.023 after turning. The stronger channel fell to 0.036 at 40 m and 0.115 under dialogue. This offline graph check uses a tone and needs a listening pass on speakers and headphones. Build and days tests passed.
+
+### Live fold conversation
+
+Read MISSION-CRAFT.md and LISUNA-DAYS.md sections 8–9. The island controller in 055zzz6 now plays a timed exchange using the shots and performances in 055zzzc. Right stick, arrow keys or drag to look. Left stick or A/D to lean. B or C to crouch. X interrupts. Y steps away. Touch controls are on the panel. Listen through the hands shot for the evidence, or turn away. Stage outcomes are heard, called, away or spotted. The first browser run after the audio patch exposed a surf origin initialization error before supper. Fixed by binding the beach before creating the audio graph. Build and branch tests passed. Testing full night and days on seed 905357006 with TRACK=1. Do not push main unless integrated checks are clean.

@@ -152,3 +152,11 @@ at the first landing · Mateo".
 [S] Jessie asked for clues tied to Aulinai's habits, personal thoughts shaped by play, and a chance to risk something for a friend. The two taps are the girls' existing signal. Oswin is the ferryman in story/cast.json. Only a return to the strand reveals what happened to Aulinai.
 
 [G] The girls used to walk in one set of tracks to fool Ralena. A long heel breaks the illusion. The extra knock is Oswin's reply to a ferry passenger. This is a fictional detail of his working life. The search mesh uses two reusable soles culled beyond nine metres. Stop by the marks, crouch to inspect faster or inspect at the gate. The hand, torso and gaze move together during inspection. The player can leave the impression untouched or call out with the two knocks. Ralena's answer at the end recalls the same memory.
+
+## 9. Watching the fold
+
+[S] Jessie wants acted scenes on the island with camera cuts, free look, room to lean, crouch, interrupt or leave, and automatic pacing until a choice. See MISSION-CRAFT.md for development interviews and mission examples.
+
+[G] Oren offers the bowl. Oswin notices his trembling hand. Lisuna remembers carrying a stone for Oswin's grave. The camera changes with the speaker. There is time to see the bandage before the next cut. Looking away or interrupting can leave Lisuna without that evidence at Dara’s door. Leaving early gives her a choice to tell Dara directly or turn back. Being seen or calling to Oren changes his response and his memory. The live dialogue is subtitled in English pending recordings.
+
+[G] If Lisuna kept the fold secret and abandoned Asha on the long way, the ferry response from section 8 opens a third way to intervene. An early move risks Lisuna’s arm. A late one costs Asha hers. Moving during Oswin’s turn spares both, but Asha knows Lisuna kept the danger from her. No assumption about infection.

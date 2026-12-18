@@ -38,7 +38,7 @@ function world(){
   return ctx;
 }
 // One playthrough. picks: label patterns chosen in order; legs: what each leg does (tick script or arrival).
-function playthrough(picks,legs={},resume){
+function playthrough(picks,legs={},resume,listen="heard"){
   const w=world(),story={lamp:'shielded'},log=[],cps=[];let finished=false,stageFn=null;
   const island={
     site:{start:{x:100,y:20,z:100},beach:{x:100,y:18,z:40},ridge:{x:90,y:22,z:60},land:{x:95,y:18,z:45},aulinai:w.shore.aulinai,sea:[0,-1]},
@@ -49,6 +49,15 @@ function playthrough(picks,legs={},resume){
   const cams=[],helpers={camera:(x,y,z)=>cams.push(x,z),light(){},beat:1,talk:()=>false};
   let options=[],frame;
   const ctx={story,island,
+    perform(lines,v,done){
+      Object.assign(v,{pan:0,pitch:0,lean:.2,low:false});
+      for(const [speaker,,duration,shot] of lines){
+        assert.ok(duration>=3);
+        v.shot=shot;v.speaker=speaker;stageFn(helpers);
+        if(listen!=='heard')break;
+      }
+      v.seen=listen==='heard';done(listen);
+    },
     onFrame(fn){frame=fn},
     scene(title,speaker,text,mood,opts){frame=null;log.push(title);options=opts;stageFn?.(helpers)},
     knock(){},el:()=>({}),clock:()=>99,
@@ -87,7 +96,7 @@ function assertOutside(cams){
 }
 // Day two kept, the long way walked with Asha the whole way.
 {
-  const r=playthrough([/prints/,/over the wall/,/How long/,/cliff path/,/Keep his secret/,/Promise/,/long way/,/Mother/,/first landing/]);
+  const r=playthrough([/prints/,/over the wall/,/Keep his secret/,/Promise/,/long way/,/Mother/,/first landing/]);
   assert.ok(r.finished);assert.equal(r.story.fold,'kept');assert.equal(r.story.asha,'safe');
   assert.deepEqual(r.cps,['search','spring','escort','longway']);
   assert.ok(r.log.includes('Where the goats sleep')&&r.log.includes('Three nights'));
@@ -100,7 +109,7 @@ function assertOutside(cams){
 // Kept, Asha left behind on the long way: she takes the short way. Both outcomes of the bite.
 for(const who of ['asha','lisuna']){
   const run=[];for(let i=0;i<60;i++)run.push({x:100,z:130+i*.6,vx:0,vz:5,dt:.1});
-  const r=playthrough([/prints/,/Knock/,/How long/,/cliff path/,/Keep his secret/,/Promise/,/long way/,/Run/,who==='asha'?/Pull Asha/:/arm between/,/Asha/,/first landing/],{escort:run});
+  const r=playthrough([/prints/,/Knock/,/Keep his secret/,/Promise/,/long way/,/Run/,who==='asha'?/Pull Asha/:/arm between/,/Asha/,/first landing/],{escort:run});
   assert.ok(r.finished);assert.equal(r.story.asha,who);assert.equal(r.story.foldKnock,true);
   assert.deepEqual(r.cps,['search','spring','escort','rescue']);
   assert.ok(r.w.memories.some(m=>who==='asha'?/bit me/.test(m):/arm between/.test(m)));
@@ -108,7 +117,7 @@ for(const who of ['asha','lisuna']){
 // Told: Dara with the right endings, three balks on the rope, then Oren's pace; the bowl at the trees.
 {
   const fast=[{x:100,z:100,vx:4,vz:0,dt:.5},{x:102,z:100,vx:4,vz:0,dt:.5},{x:104,z:100,vx:4,vz:0,dt:.5},{x:106,z:100,vx:4,vz:0,dt:.5}];
-  const w0=playthrough([/prints/,/over the wall/,/How long/,/cliff path/,/Dara has to know/,/Potter/,/right endings|-tha/,/Leave her/,/lamp/,/Retry/,/Retry/,/Oren set the pace/,/bowl/,/Mother/,/first landing/],{treeline:fast});
+  const w0=playthrough([/prints/,/over the wall/,/Dara has to know/,/Potter/,/right endings|-tha/,/Leave her/,/lamp/,/Retry/,/Retry/,/Oren set the pace/,/bowl/,/Mother/,/first landing/],{treeline:fast});
   assert.ok(w0.finished);assert.equal(w0.story.fold,'told');assert.equal(w0.story.account,'seen');
   assert.equal(w0.story.treeline,'bowl');assert.equal(w0.story.pace,'oren');
   assert.equal(w0.log.filter(t=>t==='Mission failed').length,3);
@@ -119,7 +128,7 @@ for(const who of ['asha','lisuna']){
 {
   const slow=[{x:100,z:100,vx:1,vz:0,dt:.5},{x:101,z:100,vx:1,vz:0,dt:.5}];
   const strand=[{x:150.5,y:18,z:62,dt:.1}];
-  const r=playthrough([/prints/,/over the wall/,/How long/,/cliff path/,/Dara has to know/,/Potter/,/asked for you/,/Leave her/,/cape/,/Get up/,/lamp/,/Take Oren home/,/Mother/,/first landing/],{treeline:slow,dusk:strand});
+  const r=playthrough([/prints/,/over the wall/,/Dara has to know/,/Potter/,/asked for you/,/Leave her/,/cape/,/Get up/,/lamp/,/Take Oren home/,/Mother/,/first landing/],{treeline:slow,dusk:strand});
   assert.ok(r.finished);assert.equal(r.story.account,'kind');assert.equal(r.story.strand,'cape');assert.equal(r.story.treeline,'home');
   assert.ok(r.log.includes('The first strand'));
   assert.deepEqual(r.cps,['search','dara','dusk','dusk','treeline']);
@@ -134,7 +143,7 @@ for(const who of ['asha','lisuna']){
 }
 // A late reader can still inspect at the gate. Neither option reveals Aulinai's fate.
 for(const [choice,value] of [[[/Tap our/,/Follow the sound/],'call'],[[/untouched/],'heel']]){
-  const r=playthrough([/prints/,/Study the heel/,...choice,/over the wall/,/How long/,/cliff path/]);
+  const r=playthrough([/prints/,/Study the heel/,...choice,/over the wall/,]);
   assert.equal(r.story.track,value);assert.equal(r.story.strand,undefined);
   assert.ok(r.log.includes('One set of feet'));
   const pose={T1:[0,0],H1:[0,0],P0:[0,0]};
@@ -148,11 +157,17 @@ for(const [choice,value] of [[[/Tap our/,/Follow the sound/],'call'],[[/untouche
 // Risk the ferry signal. Too early, just in time, and too late have distinct costs.
 for(const [ticks,expected] of [[4,'lisuna'],[20,'clear'],[42,'asha']]){
   const run=Array.from({length:60},(_,i)=>({x:100,z:130+i*.6,vx:0,vz:5,dt:.1}));
-  const r=playthrough([/prints/,/Study/,/Tap our/,/Follow the sound/,/Knock/,/How long/,/cliff path/,/Keep his secret/,/Promise/,/long way/,/Run/,/Risk the ferry/,ticks,
+  const r=playthrough([/prints/,/Study/,/Tap our/,/Follow the sound/,/Knock/,/Keep his secret/,/Promise/,/long way/,/Run/,/Risk the ferry/,ticks,
     ...(expected==='asha'?[]:[/Pull Asha/]),expected==='clear'?/Yes/:/Asha/,/first landing/],{escort:run});
   assert.ok(r.finished);assert.equal(r.story.asha,expected);
   assert.equal(r.w.events.at(-1)[1].asha,expected);
   if(expected==='clear')assert.ok(r.w.memories.some(m=>m.includes('saved my arm')));
+}
+for(const action of ['away','called','spotted']){
+  const picks=action==='away'?[/Go straight/,/-tha/,/Leave her/]:[/Keep his secret/,/Promise/];
+  const r=playthrough([/prints/,/over the wall/,...picks],{},null,action);
+  assert.equal(r.story.listen,action);assert.equal(r.story.sawCloth,false);
+  assert.equal(r.story.fold,action==='away'?'told':'kept');
 }
 // Every checkpoint resumes into its own leg, and only days legs are claimed.
 {

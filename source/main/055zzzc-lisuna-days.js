@@ -27,6 +27,15 @@ HH.lisunaDays=(()=>{
   const LEGS=new Set(['search','dara','spring','dusk','escort','longway','rescue','treeline']);
   // Poses on the shared rig through the cinema pose layer (poseBones:pose, 031). Hand-built until Jessie's clips arrive.
   C117_POSE.feed16=(A,D,k,t)=>{C117_POSE.kneel(A,D);A.ra=.95;A.rf=.35;A.rz=.08;A.la=.55;A.lf=1.5;A.lz=-.25;A.T1[0]=-.3;A.H1[0]=-.32+Math.sin(t*.9)*.03};
+  C117_POSE.offer16=(A,D,k,t)=>{
+    C117_POSE.feed16(A,D,k,t);
+    A.ra=.62+.4*k;A.rf=1.22-.82*k;A.T1[0]=-.12-.19*k;
+    A.H1[1]=-.32*(1-k);A.H1[0]=-.19+.085*Math.sin(t*1.7);
+  };
+  C117_POSE.wall16=(A,D,k,t)=>{
+    C117_POSE.watch(A,D,k,t);
+    A.T1[2]=-.24*k;A.T1[0]=-.16;A.ra=.51;A.rf=.98;A.rz=.22;A.H1[1]=.35*k;
+  };
   C117_POSE.gnaw16=(A,D,k,t)=>{C117_POSE.sit(A,D);A.la=A.ra=1.05;A.lf=A.rf=2.05;A.lz=-.2;A.rz=.2;A.T1[0]=-.42;A.H1[0]=-.3+Math.sin(t*9)*.035;A.H1[1]=Math.sin(t*1.7)*.08};
   C117_POSE.tied16=(A,D,k,t)=>{C117_POSE.sit(A,D);A.la=A.ra=-.32;A.lf=A.rf=.45;A.lz=.1;A.rz=-.1;A.T1[0]=.08;A.H1[0]=.12;A.H1[1]=Math.sin(t*.6)*.35};
   C117_POSE.bite16=(A,D,k,t)=>{A.P0[0]=D.legLen*.7;A.legs=[.9,-1.4,.1,-.5];A.T1[0]=-.7;A.la=A.ra=1.2;A.lf=A.rf=.9;A.lz=-.15;A.rz=.15;A.H1[0]=.25+Math.sin(t*11)*.05};
@@ -357,17 +366,50 @@ HH.lisunaDays=(()=>{
     }
     function bowl(knocked){
       story.foldKnock=knocked;
-      scene('The bowl','Oren',(knocked?'The humming stops. Oren is on his feet before the second knock, between me and the post.\n\n':'Oren turns. He doesn’t stand. He doesn’t hide the bowl.\n\n')+'Oswin Reed. I carried stones to his grave with Dara when I was nine. There is a cloth around Oren’s forearm, tied with his teeth. It is wet through.\n\n“Keremili tohuka. The goats are afraid. They won’t go in the far corner any more.”','fear',[
-        ['“How long?”',()=>{
-          scene('The bowl','Oren','“He came up the ferry path the spring after they threw him in. He knew the knot on my door. What should I have done, Lisuna? Barred it? Said his name and sent him off to the trees?”\n\nOswin says, very clearly, “Oren. Did you keep it dry?”','grief',[
-            ['“Was it him on the cliff path last night?”',walker1]
-          ]);
-        }]
-      ]);
+      const v={known:knocked};
+      // Keep both actors on the same side of the axis. Hands, then the person
+      // receiving the bowl, then back to the girl at the gap in the stones.
+      stage(h=>{
+        walls();
+        const p=L.post,a=L.face,u=Math.sin(a),w=Math.cos(a),y=gy(p);
+        const hand=v.shot==='hands',listening=v.shot==='girl';
+        const lift=clamp(h.beat/1.45,0,1);
+        const k=hand?lift:v.shot==='oswin'?1:0;
+        pale(p.x+u*.3,y,p.z+w*.3,a+Math.PI,v.shot==='oswin'?'tied16':'gnaw16',
+          {talk:h.talk('Oswin'),look:v.shot==='oswin'?.25*lift:.04,tilt:v.shot==='oswin'?.15*lift:0});
+        c117Cast('Oren Clay',p.x+u*1.38,y,p.z+w*1.38,a,'offer16',
+          {talk:h.talk('Oren'),k,held:FEED_HELD,look:v.known&&!hand?.6:.04});
+        c117Cast('Lisuna',P.x+.22*v.lean*w,P.y,P.z-.22*v.lean*u,yaw(P,p),v.low?'kneel':'wall16',
+          {talk:h.talk('Lisuna'),k:v.lean,look:v.pan*.54,tilt:v.pitch*.48});
+        if(listening){
+          view(h,'at-wall',at3(T,P.x,P.y+1.13,P.z),2.35,.5,a+2.4,.29);
+        }else{
+          const along=hand?.86:v.shot==='oren'?1.19:.52;
+          view(h,'fold-'+v.shot,at3(T,p.x+u*along,y+(hand?.54:.9),p.z+w*along),hand?1.65:2.42,hand?1.33:1.08,a+(hand?1.55:v.shot==='oren'?2.06:1.1),hand?.16:.21);
+        }
+      },.065);
+      ctx.perform([
+        ['Oren',knocked?'“Lisuna. Shut the gate behind you. Slowly.”':'“Easy. Here. Hold it with both hands.”',4.2,'oren'],
+        ['Oswin','“Your hand’s shaking. Give it here. I can still tie it.”',4.8,'hands'],
+        ['Lisuna','Oswin Reed. I was nine when Dara let me put the first stone on his grave.',5.7,'girl'],
+        ['Oren','“I kept your place in the boat. Nobody sits there.”',4.6,'oren'],
+        ['Oswin','“Oren. Did you keep it dry?”',3.8,'oswin'],
+        ['Lisuna',story.offered?'He pushes the bigger piece back to Oren. I have to look away.':'He wipes the rim with his thumb before he hands it back.',4.8,'girl']
+      ],v,reason=>{
+        story.listen=reason;story.sawCloth=!!v.seen;
+        stage(h=>fold(h,'feed'),.065);
+        if(reason==='away')return scene('Outside the wall','Lisuna','I step back. A stone slides. Oren stops humming. I know the man at the post. I don’t know how long he’s been here.','guard',[
+          ['Go straight to Dara. Tell her only what you saw.',()=>{story.fold='told';daraLeg(false)}],
+          ['Turn back and call Oren by name.',()=>{story.listen='called';walker1()}]
+        ]);
+        walker1();
+      });
     }
     function walker1(){
+      const start=story.listen==='spotted'?'“I can see you, Lisuna. How many people did you bring?”\n\n':
+        story.listen==='called'?'“Keep your voice down. He can hear you.”\n\n':'';
       const reply=story.track==='call'?'“You tapped twice on the path. He answered you. Two on the gunwale, one back. He used to hold the ferry for a late passenger.”\n\n':'';
-      scene('The bowl','Oren',reply+'“The peg came out of the post after moonrise. I found him above the landing, below Ivo, sitting where you’d been. I think he was following you.”\n\nIt wasn’t her on the path. It was never her.','grief',[
+      scene('The bowl','Oren',start+reply+'“The peg came out of the post after moonrise. I found him above the landing, below Ivo, sitting where you’d been. I think he was following you.”\n\nIt wasn’t her on the path. It was never her.','grief',[
         ['Keep his secret. Help Oren drive the peg.',()=>{story.fold='kept';peg()}],
         ['“Dara has to know. He’s her brother.”',()=>{story.fold='told';tell()}]
       ]);
@@ -406,14 +448,14 @@ HH.lisunaDays=(()=>{
           view(h,'dara',at3(T,(d.x+P.x)/2,(dy+P.y)/2+1.1,(d.z+P.z)/2),3.2,.4,a+Math.PI/2,.3,2);
         },.11);
         scene('The ferry knot','Dara','“Lisuna. You have the face people bring to this door when the count is wrong.”\n\nShe holds up the knot she is tying. “Say it the way you saw it. Only what you saw.”','guard',[
-          ['Tell it with -tha. The post, the bowl, Oren’s arm.',()=>account('seen')],
+          [story.sawCloth?'Tell it with -tha. The post, the bowl, Oren’s arm.':'Tell it with -tha. Oswin at the post. Oren beside him.',()=>account('seen')],
           ['“He asked for you.”',()=>account('kind')]
         ]);
       });
     }
     function account(how){
       story.account=how;
-      scene('The ferry knot','Dara',how==='seen'?'I tell her. The prints, the wall, the bowl, the cloth on Oren’s arm. I don’t say he asked for anyone.\n\nShe finishes the knot. Pulls it tight with her teeth.\n\n“At first light I’ll say his name. Bring a lamp.”':'She doesn’t look up.\n\n“Did you see him say it, or do you want him to have said it?”\n\nThen, quieter: “It doesn’t matter. At first light I’ll say his name. Bring a lamp.”','grief',[
+      scene('The ferry knot','Dara',how==='seen'?(story.sawCloth?'I show her how the cloth was tied. She reaches for her own wrist.':'“I saw him at the post. Oren was with him. That’s all I can swear to.”')+'\n\nShe finishes the knot. Pulls it tight with her teeth.\n\n“At first light I’ll say his name. Bring a lamp.”':'She doesn’t look up.\n\n“Did you see him say it, or do you want him to have said it?”\n\nThen, quieter: “It doesn’t matter. At first light I’ll say his name. Bring a lamp.”','grief',[
         ['Leave her with the knots.',()=>free('dusk')]
       ]);
     }
@@ -648,7 +690,9 @@ HH.lisunaDays=(()=>{
     function remember(){
       const note=(name,text)=>{try{const e=campaignPerson70(name);if(e)remember68(e,'lisunaDays',text,0)}catch(_){}};
       if(story.fold==='kept')note('Oren Clay',story.asha==='clear'?'Oswin answered the ferry call. I heard him.':'Lisuna found Oswin at the fold and kept it. She helped me drive the peg.');
-      if(story.fold==='told'){note('Oren Clay','Lisuna told Dara about Oswin. She told it right.');note('Dara Wren',story.account==='seen'?'Lisuna told me about my brother with the right endings.':'Lisuna said my brother asked for me. Nobody saw that.')}
+      if(story.listen==='spotted')note('Oren Clay','I caught Lisuna leaning over the stones to watch us.');
+      if(story.listen==='called')note('Oren Clay','Lisuna called out to me before I had finished feeding him.');
+      if(story.fold==='told'){note('Oren Clay',story.listen==='away'?'Lisuna went to Dara without asking me.':'Lisuna told Dara about Oswin.');note('Dara Wren',story.account==='seen'?'Lisuna told me about my brother with the right endings.':'Lisuna said my brother asked for me. Nobody saw that.')}
       if(story.asha==='clear')note('Asha Wren','Lisuna called the ferry. She saved my arm. She knew he was there all along.');
       if(story.asha==='safe')note('Asha Wren','Lisuna walked me home round the goat fold and would not say why.');
       if(story.asha==='asha')note('Asha Wren','Oswin bit me on the path under the fold. Lisuna knew he was there.');

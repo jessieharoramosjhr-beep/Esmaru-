@@ -159,15 +159,16 @@ HH.islandNight=(()=>{
     const marker={title:'Follow Aulinai',person:0,auto837:true};
     const act={camera:null,marker:null,shot:{dur:1,act117:stage}};
     let speech=0,mood='',mode='home',title='',speaker='',time=0,beat=0,progress=0,last=performance.now(),lost=false;
+    let observer=null;
     let gaze=0,custom=null,todFix=null,predawn=false;
     const canoe=HH.canoe18.state().boat;
     let seen={...runner},blind=0,control=null,drag=null,look=0,tilt=0,seaTime=0;
     const held=new Set(),crew=CREW112.map(n=>campaignPerson70(n)).filter(Boolean);
+    const start=points[0],beach=points.at(-1);
     const surf=new Audio('audio/amb/surf-shingle.mp3');
     const mix=islandMix16(),seaBed=mix.add(surf,beach,18,.55);
     surf.loop=true;
     const sound=()=>{surf.play().catch(()=>{})};
-    const start=points[0],beach=points.at(-1);
     const sea=site.sea||[Math.sin(save.player.yaw)*-1,Math.cos(save.player.yaw)*-1];
     const angle=c117Yaw(...sea);
     document.body.classList.add('lisuna16');live=act;S.cinema117=true;S.camera63='first';setHud(false);
@@ -208,6 +209,7 @@ HH.islandNight=(()=>{
       // Later days (055zzzc) stage their own scenes in the same world, with the same camera rules.
       if(custom&&mode==='halt'){
         custom(helpers);
+        if(observer&&act.camera){act.camera.yaw+=observer.pan;act.camera.pitch+=observer.pitch}
         return {tod:todFix??.3,grade:'none'};
       }
       if(mode==='halt'&&title==='The first oar'&&canoe){
@@ -483,6 +485,22 @@ HH.islandNight=(()=>{
       document.body.classList.remove("lisuna16");mix.close();restore();live=null;CB.crouch=save.crouch;Object.assign(P,save.player);S.camera63=save.camera;S.cinema117=save.cinema;
       NAV69.target=save.nav;setHud(true);root.style.background='black';
     }
+    // Feet stay planted while the live exchange owns the camera. Drag and right stick
+    // pan inside each shot. Cuts preserve the player's offset, then settle if released.
+    function observeScene(v){
+      observer=v;controls(!!v);wrap.hidden=false;
+    }
+    function observeInput(g,dt){
+      const v=observer;
+      const x=dz(g?.axes[2]||0)+(held.has('ArrowRight')?1:0)-(held.has('ArrowLeft')?1:0)+(drag?drag.dx/100:0);
+      const y=dz(g?.axes[3]||0)+(held.has('ArrowDown')?1:0)-(held.has('ArrowUp')?1:0)+(drag?drag.dy/100:0);
+      const lean=dz(g?.axes[0]||0)+(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0);
+      v.lean+=(clamp(lean||v.touchLean,-1,1)-v.lean)*Math.min(1,dt*7);
+      v.idle=x||y?0:v.idle+dt;
+      const settle=v.idle>1.4&&!S.reduce?Math.exp(-dt*1.6):1;
+      v.pan=clamp((v.pan-x*dt*1.5)*settle,-.98,.98);
+      v.pitch=clamp((v.pitch-y*dt)*settle,-.42,.54);
+    }
     function watch(){
       gaze=look=tilt=0;controls(true);wrap.hidden=false;
     }
@@ -491,9 +509,9 @@ HH.islandNight=(()=>{
       look=clamp(look-dt*(dz(g?.axes[2]||0)+(drag?drag.dx/100:0)+(held.has('ArrowRight')?1:0)-(held.has('ArrowLeft')?1:0)),-.65,.65);
       tilt=clamp(tilt-dt*(dz(g?.axes[3]||0)+(drag?drag.dy/100:0)),-.28,.52);
     }
-    if(window.__HH_TEST)act.trace=()=>({seed:SEED,stop,progress,furthest,stuck,near:route.slice(progress,progress+4),
+    if(window.__HH_TEST)act.trace=()=>({observer:observer&&{...observer},seed:SEED,stop,progress,furthest,stuck,near:route.slice(progress,progress+4),
       halt:{k:HALT.k,room:+HALT.room.toFixed(2),side:[+HALT.sx.toFixed(2),+HALT.sz.toFixed(2)],camera:act.camera&&[+act.camera.x.toFixed(1),+act.camera.y.toFixed(1),+act.camera.z.toFixed(1)]}});
-    return {mix,scene,chase,follow,close,watch,travel,travelTo,checkpoint,
+    return {mix,observeScene,observeInput,scene,chase,follow,close,watch,travel,travelTo,checkpoint,
       setStage(fn,t){custom=fn;todFix=t??null},
       place(q,face){place(q);if(face)P.yaw=yaw(P,face)},
       get site(){return {start,beach,ridge:ridge[0],land:shore.land,aulinai:site===shore.aulinai?site:null,sea}},setLamp(on){lamp=on},key:keysDown,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};

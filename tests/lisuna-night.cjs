@@ -38,7 +38,7 @@ const server=http.createServer((req,res)=>{
     const ev=s=>page.evaluate(s=>__fix111.ev(s),s);
     const press=b=>pad.press(page,b,95);
     const shot=async name=>{
-      if(!(track&&['days-heel','days-ferry'].includes(name))&&!(process.env.RETURN_SHOTS&&['lamp','warning','lookout','first-oar'].includes(name))&&!process.env.SHOTS&&!(process.env.DAYS_SHOTS&&/^days-/.test(name))&&!(process.env.GAIT&&name==='low-run'))return;
+      if(!(track&&['days-heel','days-hands'].includes(name))&&!(process.env.RETURN_SHOTS&&['lamp','warning','lookout','first-oar'].includes(name))&&!process.env.SHOTS&&!(process.env.DAYS_SHOTS&&/^days-/.test(name))&&!(process.env.GAIT&&name==='low-run'))return;
       await page.evaluate(()=>window.__paint=true);
       await page.waitForFunction(()=>!window.__paint,null,{timeout:90000});
       fs.mkdirSync('qa/lisuna',{recursive:true});
@@ -138,8 +138,11 @@ const server=http.createServer((req,res)=>{
       assert.ok(await ev(`HH.shore18.nightSave(${JSON.stringify({leg:from,story})})`));
       await page.waitForTimeout(2500);
       await page.reload({timeout:120000});
-      await page.waitForFunction(()=>window.__fix111&&/Continue/.test(document.body.innerText),null,{timeout:120000});
+      await page.waitForFunction(()=>window.__fix111&&!document.querySelector('#boot110')&&/Continue/.test(document.body.innerText),null,{timeout:120000});
+      console.log('Continue available',await page.locator('.padfocus').first().textContent({timeout:5000}).catch(()=>'?'));
       assert.ok(await pad.choose(page,'^Continue'));
+      await page.waitForTimeout(2500);
+      console.log('After Continue',await page.evaluate(()=>document.body.innerText.slice(-230)));
       await page.waitForFunction(l=>window.__fix111?.ev(`HH.islandNight.active&&HH.islandNight.trace()?.stop===${JSON.stringify(l)}`),from,{timeout:150000});
       await page.waitForTimeout(1200);
       console.log('Reloaded into',from,await ev('SEED'));
@@ -211,7 +214,20 @@ const server=http.createServer((req,res)=>{
     }
     await travel('search');await shot('days-fold');
     if(secret)await press(pad.DOWN);
-    await step(secret?/Knock/:/over the wall/);await step(/How long/);await step(/cliff path/);
+    await step(secret?/Knock/:/over the wall/);
+    const observer=()=>ev('HH.islandNight.trace().observer');
+    const feet=await ev('[P.x,P.y,P.z]');
+    await page.evaluate(()=>__padAxis(2,.8));await page.waitForTimeout(410);
+    await page.evaluate(()=>__padAxis(2,0));assert.ok((await observer()).pan<-.08);
+    await press(pad.B);assert.equal((await observer()).low,true);
+    await page.evaluate(()=>__padAxis(0,.75));await page.waitForTimeout(440);
+    assert.ok((await observer()).lean>.3);await page.evaluate(()=>__padAxis(0,0));
+    assert.deepEqual(await ev('[P.x,P.y,P.z]'),feet);
+    await page.waitForFunction(()=>__fix111.ev("HH.islandNight.trace()?.observer?.shot==='hands'"));
+    await shot('days-hands');
+    if(process.env.CALL)await press(pad.X);
+    await page.waitForFunction(()=>!__fix111.ev('HH.islandNight.trace()?.observer'),null,{timeout:75000});
+    assert.match(await page.locator('#lisunaNight p').textContent(),/peg came out/);
     if(!secret){
       await press(pad.DOWN);await step(/Dara has to know/);await step(/Potter/);
       await travel('dara');await shot('days-dara');
@@ -225,7 +241,12 @@ const server=http.createServer((req,res)=>{
       await travel('spring',false,{steer:true});await shot('days-spring');await step(/long way/);
       if(lost){
         await travel('escort',false,{abandon:true});await step(/Run/);
-        await travel('rescue');await shot('days-attack');await step(/Pull Asha/);await step(/Bind/);
+        await travel('rescue');await shot('days-attack');
+        if(track){
+          await press(pad.DOWN);await press(pad.DOWN);await step(/Risk the ferry/);
+          await page.waitForFunction(()=>document.querySelector('#lisunaNight p').innerText.includes('One back'));
+          await step(/Pull Asha/);await step(/Yes/);
+        }else{await step(/Pull Asha/);await step(/Bind/)}
       }else{
         await travel('escort',false,{slow:true,steer:true});await shot('days-home');await step(/Mother/);
       }
@@ -238,9 +259,10 @@ const server=http.createServer((req,res)=>{
     await page.waitForFunction(()=>window.__fix111?.ev('HH.shore18.early()'),null,{timeout:120000});
     const result=await ev('HH.shore18.state().lisuna');console.log(result);
     assert.equal(result.track,track?'call':undefined);
-    const {track:trace,lamp,trust,cord,post,foldKnock,fold,account,treeline,asha,pace,strand,...first}=result;
+    assert.equal(result.listen,process.env.CALL?'called':'heard');
+    const {listen,sawCloth,track:trace,lamp,trust,cord,post,foldKnock,fold,account,treeline,asha,pace,strand,...first}=result;
     assert.deepEqual([lamp,trust,cord,post],secret?['dark',false,'wrist','guard']:['shielded',true,'home','alone']);
-    assert.deepEqual({foldKnock,fold,account,treeline,asha},secret?{foldKnock:true,fold:'kept',account:undefined,treeline:undefined,asha:lost?'asha':'safe'}:{foldKnock:false,fold:'told',account:'seen',treeline:'bowl',asha:undefined});
+    assert.deepEqual({foldKnock,fold,account,treeline,asha},secret?{foldKnock:true,fold:'kept',account:undefined,treeline:undefined,asha:lost?(track?'clear':'asha'):'safe'}:{foldKnock:false,fold:'told',account:'seen',treeline:'bowl',asha:undefined});
     assert.deepEqual(first,secret?{...(lost?{lost:true}:{}),told:false,bread:false,knocked:false,noise:1,warning:'silent'}:{told:true,bread:true,offered:true,knocked:true,noise:0,warning:'boat'});
     const site=await ev('HH.shore18.state().aulinai');
     console.log('First strand',site?.x,site?.z);assert.ok(site&&!site.placed&&!site.found);
