@@ -1,18 +1,19 @@
-# Lisuna opening handoff
+# Lisuna and the first landing
 
-## Start here
+## Resume here
 
-Continue on `gameplay/first-light-landing`. Read AGENTS.md and CLAUDE.md, then docs/LISUNA.md, LISUNA-FIRST-NIGHT.md, LISUNA-OPENING.md and THE-WEIGHT-OF-A-NAME.md before writing scenes. Check the branch against current main and preserve newer work. Never stage unrelated QA, especially qa/story. No Blender Bridge. Jessie wants small inline screenshots of actual gameplay.
+Work on `gameplay/first-light-landing`. The last gameplay change at this checkpoint is `a5ee48b`. This includes the other side branch at `6e8a916` and main at `bfe4374`. Main has not been updated. Check the remote again before integrating newer work. Only fast-forward main after the requested work is finished and verified.
 
-**Route work in c358226** — [G] The island pathfinder in 002 allows drops of three but climbs of only one. Reversing the ravine and ridge routes could send Lisuna up a cliff. `walkableLeg` in 055zzzb now recalculates invalid return paths toward the same destination. Genuine progress past a new route cell resets the obstruction timer. Sliding against a wall no longer cancels help. Y / E takes one local recovery step per press. If a path cannot be found the original route and manual assistance remain. The old stall near x79.73 z226.5 had no recorded seed. Do not claim that exact map was retested. The controller log now records seed, route index, furthest cell, timer and upcoming heights.
+**Every agent must read AGENTS.md and CLAUDE.md, update this handoff and push each completed piece immediately.** Use explicit file paths. Keep other people's QA out of the commit. Leave the two pre-merge stashes in place. The earlier engineering log is available via `git show a5ee48b:docs/LISUNA-HANDOFF.md`. Do not use Blender. Jessie wants small in-game screenshots.
 
-## Current checkpoint
+Read [Lisuna](LISUNA.md), [the first night](LISUNA-FIRST-NIGHT.md), [the following days](LISUNA-DAYS.md), [Mateo](THE-WEIGHT-OF-A-NAME.md) and [mission research and playtest criteria](MISSION-CRAFT.md).
 
-Fast-forwarded this branch to Claude's 6e8a916, including main bfe4374 and the two playable days. The overlapping local pre-sync QA and notes are preserved in a named stash. Keep unrelated QA out of commits. On top of that build, 055zzzc adds the heel inspection, voluntary signal and dinner callback. The saved track is call, heel or absent. See LISUNA-DAYS.md section 8. Build, syntax and tests/lisuna-days.cjs passed. Testing TRACK=1 DAYS_FROM=search ISLAND_SEED=905357006 with the virtual Xbox pad. Next connect the reply to the rescue, and stage a live conversation at the fold with player look control. No Blender.
+### Immediate work
 
-**Lisuna's days (done this pass, branch `claude/kind-lamport-ep47pd`)** — After the first oar the button is now "Stay until first light". Her act goes on for two more days in `055zzzc-lisuna-days.js`: the bare prints lead to Oren's goat fold, where he feeds Oswin (turned); keep it or tell Dara; a free interval (no steering) in which the first strand can be found, unmarked; day three is played (walk Asha the long way, or lead Oswin to the treeline on a rope, retry and skip after three); Ralena answers; then "Three nights earlier, at the first landing · Mateo" plays Mateo's film as before. Later dialogue: Oren, Asha and Dara speak Keilan lines once Mateo's clock passes `firstArrival + 2`; Aulinai's body carries Lisuna's cape. Research, design and the questions for Jessie: docs/LISUNA-DAYS.md. The household (Oren and Oswin) is a proposal from canon, flagged for Jessie.
-
-The checkpoint rule landed in `eb665b0` in both root instruction files. Every agent working from this branch must update this handoff in each checkpoint and push each coherent piece immediately to this side branch. Verify the remote hash. Keep main untouched. Use source/main and rebuild the bundle. Never hand-edit the generated bundle.
+1. Verify the recent five-part Mateo film in the campaign, starting with a real Continue from the search save. The last run before the fix timed out at the film when a static server ignored the seek. `57727e6` adds a seekable blob fallback and the actual video passed the standalone test. If a run fails, record seed, last prompt and whether the timeout was at the title, Continue or the film. In this environment `/workspace/scratch/track8` is the current reload attempt.
+2. Repeat the four general regressions in CLAUDE.md one at a time. With software graphics the moving title took 149 seconds against a 120-second limit before the first input. Story and Eagle Eye timed out there. The earlier run stopped before Smooth Frame and Dragon Tree completed. Use the existing plain title setting `menuWorld94:false` for the next attempt. Do not treat a timeout as a passing gameplay test.
+3. Inspect the doorway again. Asha now visibly offers the jar and the lamp lights both faces, but Lisuna looked toward the lens in the last shot. Check eyelines, the angle of her wrists, and the same scene on another island. Actual controller hardware, phone touch, headphones and sustained frame rate still need review. The native rig was tested in software. A permanent T-pose was not reproduced on every device.
+4. The free interval still pauses daytime villagers. The bite is a persistent injury and relationship consequence. No automatic transformation has been established. Reconcile Oswin's door voice after the treeline. The household is an authored proposal. Keep Keilan lines provisional until Jessie approves them and records Lisuna.
 
 ## Story constraints from Jessie [S]
 
@@ -23,115 +24,36 @@ The checkpoint rule landed in `eb665b0` in both root instruction files. Every ag
 - The next morning's search leads to a household secretly feeding a turned loved one. Let Lisuna conceal it at a real risk to someone else. Show the outcome in play and let later dialogue remember it.
 - Mateo uses Don Álvaro's name. Play the outside narrator's backstory in short, slow fragments during his early missions after Lisuna's act. Keep Fernando's death out of the introduction. Do not conflate Fernando with the nobleman. Lisuna speaks personally. Current gameplay lines use English stand-ins for Keilan.
 
-## Code map and playable state
+## Playable route and code [G]
 
-- `055zzz4-lisuna.js` owns the opening films and input poll. `055zzz6-lisuna-night.js` owns supper, the pursuit, recognition or losing Aulinai, three surf crossings, watch, escape and warning. `055zzzb-island-night.js` stages actors on the generated island and calls the real movement, camera, marker and controller systems. The daytime simulation is paused during the opening.
-- `8c3b6d6`, `8d981e5`, `565c712` add the return walks to the lamp, Ralena, Asha and Ivo. Controller selection requires a neutral stick after walking. Each depart saves a pending leg and story via island.checkpoint and shore18.nightSave. Preserve the founder's position, DNA and inventory through save and load. Lamp, trust, cord and post are stored in shore18.lisuna.
-- `603f697` stages a six-second look from the cliff to the canoe. Currently the player chooses Follow the voice to start Mateo's film. In `052-homes-in-a-day-v1-6.js`, dawn sets watch16 before cargo. Mateo hides or reports tracks to Gil. This sets order16, affects Gil's regard and changes Ralena's response in `055h-first-contact.js`. Preserve old saves, skip and the two viewpoints.
-- `f216466` addresses a silent-route stall near home around x156 z141 without hit flags. Frozen daytime actors no longer push the player during staged travel. Forward assist tries to sidestep and jump. After 2.5 seconds blocked, Y or E offers a short collision-checked step. The lamp now sits on a stool.
-- `65b0f34` embeds The Lamp Stays Lit in game/lisuna-opening.mp4. The original video stream hash matched. The score measured −20.6 LUFS integrated and −6.4 dB true peak. See tools/lisuna/score.py. Movement, crouch, brawl and carry changes through `d6a568f` passed gait and virtual controller checks. Low running extrapolates from captured poses. See qa/lisuna/low-run.png and qa/shoulder-step.png.
+- Night one uses 055zzz6 and 055zzzb on the generated island. Supper, pursuit, surf crossings, watch, escape, lamp, warning, Asha, Ivo, first oar. The lamp, trust, cord and post change later responses. Use the last cell of the reversed ridge route when resuming the search. Its first cell is by the well. Preserve the founder's DNA, position and inventory in night saves.
+- Day two uses 055zzzc. Crouch and stop by a bare print. `91fe9fb` lets Lisuna read the heel and tap a signal or leave it alone. At Oren's fold, the missing walker is Oswin, his turned partner and Dara's brother. `368737c` stages six timed shots. Right stick or drag looks around, left stick or A/D leans, B or C crouches, X interrupts, Y leaves. Feet stay planted. Watch the bandage to earn the more specific account to Dara. Leaning too far in view exposes Lisuna. The state records listen, sawCloth, fold and account.
+- Conceal the feeding or tell Dara. Explore without steering between missions. On day three, telling leads to escorting Oswin to the trees. Concealment leads to walking Asha home. `5602442` and `81dbc80` let Lisuna take the jar. Above 2.65 m/s she spills water. At least 75% earns a first drink. Stay together or turn back when warned. More than four seconds beyond nine metres sends Asha under the fold.
+- `ea56158` adds a risky third rescue if track is call. Pull before the reply and Lisuna takes the bite. Wait too long and Asha does. Pull while Oswin turns (1.25 to 3.8 seconds) and both escape, but Asha knows Lisuna kept the danger from her. Do not undo that breach of trust. Ralena reacts and the survivors remember when Mateo's clock catches up.
+- `57727e6` uses 055zzz4 and 052. After day three the film cuts back to Mateo on the ship (seconds 90–114). At the lookout, cargo, windbreak and first well, each new milestone advances one memory in order. The original music and 0.8 playback speed stay intact. Skip with B or Escape. Only new completed acts initialise shore18.memories16. Old saves already saw the full film.
+- `dd6493d` adjusts shoulder order for the shore GLB in 055zzz5 and elbow clearance for the native rig in 023. `e24929c` adds level vessel grips in 031, a seat, receiving pose and a clearer inspection. `9e3ce3c` and `a5ee48b` use the rendered camera for positional sound. Check 008, 054 and 055zzzb. A four-call wildlife cap, rear filtering, occlusion and dialogue ducking keep cues audible. Dialogue is text until recorded.
 
-## Suggested next checkpoints [G]
+## Verification and checkpoints
 
-Items 2, 3 and 5 below are largely done by 055zzzc (see "Lisuna's days" above and docs/LISUNA-DAYS.md). What remains of them: the free interval still runs with the day simulation paused (villagers stand still); a Pale bite feeds no sickness yet; Oswin's door voice is not quieted after the treeline; and item 4 (Mateo's film cut into fragments) is untouched. Item 1's real reload is now covered for the first days leg (`DAYS_FROM=search`, below).
-
-1. Verify the alternate path, then test a real browser reload mid-leg. For path stalls log the seed, P, route progress and marker. Inspect the lamp and cliff framing. Check the crouch exposure threshold and skip after three failures.
-2. Extend depart and island.travel with a free interval after the vigil. Disable steering in free movement. Let the player manually start the next objective and pathfind from their current location. Handle gamepad, keyboard and touch. Preserve pending state on reload. Resolve the optional strand encounter while daytime simulation is suspended.
-3. Stage the household at an accessible island home with a caretaker and a turned partner. Show a feeding and give the player evidence to interpret. A possible consequence of keeping silent is deciding whether to escort Asha past the house on day three. Persist the choice and risk, and give the other outcome equal attention. These details are proposals.
-4. End Lisuna's act with an explicit return to the first landing from Mateo's perspective. Reconcile the time shift with Ralena's contact dialogue. Use the six-second beat boundaries in tools/lisuna/alvaro.js. One possible edit uses seconds 90–114 for the oars, 0–24 at the lookout, 24–48 after cargo, 48–72 at camp and 72–90 at the well. Preserve 0.8 playback, music, B skip and error fallback. Save milestone completion before showing each clip. Test repeat visits and loads.
-5. Update tests/lisuna-night.cjs as the immediate Follow the voice transition changes. Test concealment, disclosure, loss, discovery, retry and skip. Capture small screenshots in the game and check them visually before committing.
-
-## Verification
-
-### Lisuna's days, second pass (branch `claude/kind-lamport-ep47pd`)
-
-What changed after the first push of 055zzzc, and why:
-
-- **The clock.** The game's hour is `phaseOf(tod)*24+6` (001, 002 `gameHour`): tod 0 is 06:00, 0.6 is 18:00, night is 0.6 to 1. The days had been written as if 0.25 were 06:00, so "Before first light" rendered at 10:26. All day-two and day-three beats now use real hours (see the 055zzzc header and docs/LISUNA-DAYS.md section 6). The night chapter had the same mismatch: "Before dawn", the walks to Asha and Ivo, the lookout and the first oar rendered between 10:00 and 17:30 (qa/lisuna/warning.png shows "Before dawn" in 17:24 light). In 055zzzb they now run 04:45 to 05:30. Supper (17:24), the pursuit (16:54) and the lamp walks (20:24) are unchanged.
-- **Framing.** The fold two-shot is a wide side shot. Its lens must see the pair at the post and Lisuna's head, and it aims below them so they stand above the dialogue panel. Scene cameras keep clear of shrubs and huts (meshes the terrain line-of-sight test cannot see). A frozen villager standing where a scene is staged is hidden for that scene only. The fold must be level out to 3.6 m, so no built wall can hide it (seed 551257983 put it behind a voxel wall).
-- **Free interval recovery.** In the free interval the stuck timer never ran, so a player pinned by an obstruction got no help. Now, if the stick pushes forward and she stays within 0.6 m of where she was for 2.5 s (displacement, not velocity: on seed 673548541 something with no wall hit, most likely a frozen villager, held her at x152 z154 while her velocity read 2 m/s), "Path blocked · Y / E to step around" offers one collision-checked step ahead, diagonally or to the side, never into water or over a drop. There is no auto-steering in the free interval. Verified on that seed: the prompt appeared twice, Y stepped her past, the run passed.
-- **Houses and the halt two-shot.** The days' cameras had been kept off four homes' floor plans (`CAMP70.homes`, copied before `rebuildHouse81` grows each into a round house with a turf berm 5.35 m from its centre), so at Dara's door a roof filled a third of the frame. They now stay outside every round house's berm plus a metre (all of `VALE63.structures`); tests/lisuna-days.cjs fails without it (a lens 5.95 m from the centre). The night chapter's halt two-shot (the lamp, Asha, Ivo at the lookout) stood at a fixed side with no check; on seed 905357006 it was inside rock at the lamp and against a trunk at the lookout. `haltSide` in 055zzzb now picks, once per halt, the first of ten sides (the old one first) where the lens is in open air, sees both actors and looks through no trunk. On the replay the lamp lens had moved out of the rock but into a tree crown (drawn meshes, wider than the voxels), so `lisunaLensInTree` (055zzzb, also used by the days' cameras) keeps every scene lens 1.4 m from a trunk and out of a crown. The next replays and two probes on that seed (loading the island and listing, then rendering from, eight lens positions round each pair) replaced the fixed radii with a clearance model: `lisunaLensRoom` in 055zzzb measures how far a lens stands outside the nearest trunk, stem or crown, by species (`LENS_KIND16`: crown radius, trunk radius, where the crown starts, drawn height) for treeCanopies, the wild plants (`floraPlan119`) and the crop plots (`cropPlan119`). `lisunaGrowthBetween` samples the same shapes in 3D along the line to each actor's head. The halt shot rejects any candidate (ten sides; 1.9 m, nearer, further) with a trunk on the ground line to either actor (`lisunaTrunkBetween`: the 3D samples alone passed a lamp lens that saw only bark and rock), then takes the one with the most room, up to 1.5 m so the old side wins ties, less 3 m for anything grown in the 3D line of sight. A halt lens must also stand 0.45 m over the highest ground 0.9 m round it (`ringGround`): the lamp lens that saw only bark and rock was 0.6 m over its own ground but 0.21 m over the slope beside it, at a dragon tree's foot. The days' search checks only the lens's own ground (0.8 to 2.6 m over it); it could take the same ring test if a days shot ever looks along a slope. The days' camera search requires positive room in its first two passes and ignores it in the last. **Known issue, partly solved:** on seed 905357006 both night halts are staged in growth. With the ring test the lamp shot reads (Lisuna and the lamp on its stool, under a crown); the lookout still shows Lisuna between pine trunks and Ivo at the bottom edge. At the lookout, Ivo and Lisuna kneel 0.8 m from a cardón among thick Canary pines (the route's lookout cell); every rendered lens position had a trunk or the cardón in frame, though two looked out to the sea and the landing. At the lamp, every rendered position was inside low broad-leaved foliage with red fruit that is none of the listed trees' crowns by these radii and no crop item (none within 4 m); which drawn mesh it is remains unidentified. The likely fix is to stage halts on open ground (move the actors, not only the lens), which touches the route stops and their tests (lisuna-vigil checks the lookout distance). The probes are not in the repo: they boot the night test's way to supper, then `cinematicFrame69` is wrapped to return a test camera and each frame is painted with `window.__paint`.
-- **Treeline spot.** The group now stops 3 m short of the chosen tree, on ground level within a block over 2 m, with a weaker uphill preference. The old spot (8% of the way from the trunk, favouring height) put the group on steep faces where no camera position worked.
-- **Facing.** An actor with yaw θ faces (−sin θ, −cos θ) (`c117Yaw` in 031). The first pass of 055zzzc had the sign the other way in several scenes: Asha and Lisuna stood back to back at the spring and at Asha's door, Dara stood behind Lisuna facing away, Oren sat 25 cm from Oswin facing away from him, the tied Oswin faced his own post, and at the treeline Oswin stood behind the group facing the fold. All are restaged face to face, with side-on two-shots whose lens must see both faces.
-- **Reload test.** `DAYS_FROM=search` in tests/lisuna-night.cjs saves the first days checkpoint at supper, reloads the page, presses Continue on the virtual pad and plays the rest of the act from the resumed leg (about three minutes instead of twenty-five).
-
-Results on this pass (all with no page errors):
-
-- Build, `node --check`, the six focused Node tests and tests/lisuna-days.cjs: PASS.
-- `LOST=1 FULL=0 DAYS_SHOTS=1` full night then days (seed 330814727): PASS, `asha:'asha'`. qa/lisuna/days-attack.png checked.
-- `SECRET=1 DAYS_FROM=search` real reload (seed 428272631): PASS, `asha:'safe'`.
-- `DAYS_FROM=search` told route, real reload (seed 551257983): PASS before the framing and clock changes. The first rerun after them was killed by the container's memory limit (the browser reached 8.6 GB; the next rerun peaked at 2.6 GB at the same point). The rerun after that hit the free-interval obstruction described above.
-- `DAYS_FROM=search` told route after the recovery fix (seed 551257983): PASS.
-- `SECRET=1 DAYS_FROM=search` (seed 605666836): PASS, before the Dara, camera, treeline and recovery changes.
-- `DAYS_FROM=search` told route (seed 673548541): PASS, then timed out at the free dusk leg after the Dara restage; PASS after the displacement recovery; PASS again after the treeline change (qa/lisuna/days-treeline.png checked).
-- `LOST=1 DAYS_FROM=search`: the days passed, then `HH.shore18.unload()` refused because that seed's lookout is 43 m from the landing (unloading needs 23 m; not caused by the days). The test now moves Mateo onto the shore route within 20 m first, and prints why if unloading is still refused. PASS after the fixture.
-- Told route, full night then days, seed 905357006 (`ISLAND_SEED=905357006 FULL=0 RETURN_SHOTS=1 DAYS_SHOTS=1`), replayed after each camera change: PASS every time, no page errors. The committed qa/lisuna shots (lamp, warning, lookout, first-oar, days-fold, days-dara, days-dawn, days-treeline, days-three-nights) are from the last replay at 8283db7 and were checked: all read except the lookout (known issue above). warning.png and first-oar.png now show the before-dawn hours.
-- Screenshots checked: days-fold, days-peg, days-dara (over Dara's shoulder), days-spring, days-home, days-attack, days-dawn, days-treeline, days-three-nights.
-- Regression wave: tests/story.cjs ALL PASS. tests/eagle-eye.cjs failed two checks on a random island where no dry direction was found (facing score below zero) and the deer stood in the sea (y = -1), so it was neither marked nor left prints; no page errors. The days code runs only inside HH.islandNight, which eagle-eye never starts. The rerun on another island: ALL PASS (6 prints, deer marked). tests/smooth-frame.cjs: ALL PASS. tests/dragon-tree.cjs: ALL PASS. No page errors in any of them. Their qa/ screenshots were restored, not committed.
-
-From the repo root, use esbuild on PATH or set ESBUILD to its installed binary. This workspace uses `/tmp/buildtools/node_modules/.bin/esbuild`. Keep source/main/INDEX.md line counts current.
+Build from source/main. Keep INDEX.md line counts current. This environment has esbuild under /tmp/buildtools. Use the local executable when installed. Run each browser command separately from the repository root.
 
 ```sh
 ESBUILD=/tmp/buildtools/node_modules/.bin/esbuild python3 build.py
 node --check game/hollow-hearth.js
-node tests/lisuna-route.cjs
-node tests/low-run.cjs
-node tests/lisuna-vigil.cjs
-node tests/lisuna-shore.cjs
-node tests/lisuna-warning.cjs
-node tests/first-strand.cjs
-CHROME=/usr/bin/chromium node tests/lisuna-night.cjs
-SECRET=1 RETURN_SHOTS=1 CHROME=/usr/bin/chromium node tests/lisuna-night.cjs
-LOST=1 CHROME=/usr/bin/chromium node tests/lisuna-night.cjs
+for t in lisuna-days lisuna-vigil lisuna-route lisuna-shore lisuna-warning first-strand low-run wild-voices; do node tests/$t.cjs || break; done
+export CHROME=/usr/bin/chromium ISLAND_SEED=905357006
+node tests/lisuna-audio.cjs
+node tests/lisuna-film.cjs
+node tests/lisuna-body.cjs
+TRACK=1 node tests/lisuna-night.cjs
+DAYS_FROM=search TRACK=1 LOST=1 CALL=1 node tests/lisuna-night.cjs
+DAYS_FIXTURE=1 TRACK=1 SECRET=1 JAR=1 node tests/lisuna-night.cjs
+git diff --check
+git push origin HEAD:gameplay/first-light-landing
+git ls-remote origin refs/heads/gameplay/first-light-landing
+git rev-parse HEAD
 ```
 
-Run one browser test at a time. Set `ISLAND_SEED=925363252` to request the terrain from the latest silent route. The harness checks SEED after the world loads. This controls terrain, not every randomized detail. The seed override itself is syntax checked and awaits replay. Mateo’s dawn objective now asks him to check the tracks, since the player can only inspect evidence and answer Gil. GAIT=1 exercises low running. SHOTS=1 refreshes selected captures. The browser uses a virtual Xbox pad through the Gamepad API and suppresses unrelated software draws. It uses position fixtures for Mateo's lookout and the later body discovery. It checks the film speed then skips playback. This is not a physical controller test.
+Before pushing, stage the relevant code, tests, generated bundle, inspected captures and handoff and commit them together. Compare both hashes. Inspect qa/lisuna before including new screenshots.
 
-Build, syntax and all six focused Node tests passed. tests/lisuna-route.cjs runs the production pathfinder on a three-block cliff with and without a side stair. The earlier warning run at 565c712 passed from supper to the canoe, before the new dawn choice. The SECRET=1 RETURN_SHOTS=1 run reached the lamp and continued toward Ralena. Inspected qa/lisuna/lamp.png. Lisuna and the lamp are visible above the dialogue. Real reload and multi-seed coverage remain unverified.
-
-### Lookout correction
-
-The controller run on terrain seed 925363252 passed through the secret route, the lamp, Mother, Asha, Ivo, Mateo reporting tracks and optional body discovery with no page errors. The test uses position fixtures as described above. Inspection of the lookout screenshot showed that the first point twelve metres from the landing put both actors in water. The controller test alone had missed it.
-
-[G] 052 now shares lookoutIndex with 055zzzb. It prefers four dry route cells and a level place to kneel, with the first dry point as fallback. On a map with no dry point at least 12 m from shore, the old arrival can still run without the tracks. Check this rare case. The browser test now asserts dry feet and equal coordinates for both perspectives. All six focused tests and build passed. Replaying the seed with screenshots now. Discard the earlier underwater view.
-
-### The ferry call
-[G] Reading the heel and tapping teaches an optional rescue if Asha took the shortcut. Choose the third intervention. Pull before Oswin turns and Lisuna is bitten. Wait too long and Asha is bitten. During the turn, both get clear, but Asha knows Lisuna withheld the danger. Outcomes reach the evening and island memories. No new infection rule. tests/lisuna-days.cjs covers all three timings and the original outcomes. Build passed. The first track browser run timed out waiting for Continue to load the search checkpoint on seed 905357006. Check actual title and controller focus and replay from supper. The next requests are arm motion in every view and automatic, freely observed performance at the fold.
-
-### Arms and movement
-
-The shore GLB had been pitching around the horizontal bind arm before lowering it, so the shoulder could twist without swinging. 055zzz5 applies chest pitch after lowering and matches the watch16 point. 023 now accounts for Lisuna’s existing elbow flare, excludes the extra generic spread and adds captured gait follow-through. It leaves authored hand actions alone. tests/low-run.cjs checks elbow height, lateral reach and changing depth at rest, walk, low run and sprint, including injected horizontal rolls. tests/lisuna-shore.cjs verifies both GLB arms. Build and both tests passed. Chromium tests/lisuna-body.cjs passed with no page errors and 0.185–0.201 m rendered left elbow drop. Reviewed the lab shots in qa/lisuna-body. The extreme horizontal pose was not reproduced on every device. Check actual controller shots as well.
-
-### Listening
-
-[G] 055zzzb islandMix16 uses the actual camera right axis, distance, rear attenuation and low-pass filtering for the surf and goats. The stone taps and Oswin's reply share that listener via 008. The global fxPos also uses the view matrix during cinematic cuts. 055zzz6 eases the score down during conversations and taps. Native media volume is the fallback without Web Audio. This is directional stereo. Chromium tests/lisuna-audio.cjs passed with left/right RMS 0.023/0.320 reversing to 0.320/0.023 after turning. The stronger channel fell to 0.036 at 40 m and 0.115 under dialogue. This offline graph check uses a tone and needs a listening pass on speakers and headphones. Build and days tests passed.
-
-### Live fold conversation
-
-Read MISSION-CRAFT.md and LISUNA-DAYS.md sections 8–9. The island controller in 055zzz6 now plays a timed exchange using the shots and performances in 055zzzc. Right stick, arrow keys or drag to look. Left stick or A/D to lean. B or C to crouch. X interrupts. Y steps away. Touch controls are on the panel. Listen through the hands shot for the evidence, or turn away. Stage outcomes are heard, called, away or spotted. The first browser run after the audio patch exposed a surf origin initialization error before supper. Fixed by binding the beach before creating the audio graph. Build and branch tests passed. Testing full night and days on seed 905357006 with TRACK=1. Do not push main unless integrated checks are clean.
-
-### Water carry
-
-055zzzc, 055zzzb and the days/night tests add carrying Asha's jar. story.waterLeft is absent if Asha carries. story.pathLine stops escort line repetitions. Use JAR=1 SECRET=1 for the extra controller path. The fast/slow branch tests and build passed. A controller run of the earlier fold build is in flight. Verify jar placement during walking on screen. Keep arm actions that carry props out of the relaxed-arm correction.
-
-### Controller, second pass
-
-On 905357006 TRACK=1 passed from supper to the canoe, including real right-stick pan, crouch and lean with stationary feet at the fold. DAYS_FIXTURE=1 TRACK=1 LOST=1 CALL=1 started on the second morning and passed interrupt, concealment, abandonment, rescue by the ferry call, admission to Asha, and arrival as Mateo. This fixture skips the night. Use DAYS_FROM=search instead for a disk reload. Inspection at the first cell clipped into scenery in both runs. 055zzzc now searches for an open patch, both feet and the lens together when the scene opens. Check the new shot before publishing. The close-up of Oswin still needs the seat, the bowl and the reach checked on screen.
-
-### The two ends of the path
-
-[G] The reversed approach to the canoe in 055zzzb starts at the well and ends at the lookout. A search resumed at index zero was sending Lisuna back to the well, two metres above the drawn ground on 905357006. Use the final point. 052 now favours a clear ground-level lookout on that route. The spring meeting uses a nearby clear approach. See tests/lisuna-vigil.cjs and the new resumed-position check in lisuna-night.cjs. Recheck the heel on this build. Seven focused tests passed.
-
-The wrist mount in 031 supports keeping vessels level. 055zzzc gives Oswin a stone seat and a receiving gesture, a more legible bowl and stained bandage, and footings under the wall on slopes. Checked the bowl and seat visually on 905357006. Rerun TRACK=1 without CALL to let the bandage register. Recheck the jar at Asha’s door.
-
-### Checked frames and the offer
-
-The revised search fixture now starts at x105.5 z237.5 on 905357006. Inspected days-heel and days-hands in qa/lisuna. The heel, reaching hands, bloodied cloth and bowl are visible. The preceding SECRET=1 JAR=1 TRACK=1 DAYS_FIXTURE=1 run passed (Asha safe, about 98% water left, three distinct lines, bandage seen). Its door shot contradicted the text. Asha now has the jar when the shot opens, offers it and stands in the lamplight. Unit tests verify who has it. Recheck visually with the same flags on this build.
-
-### Mateo's five cuts
-
-055zzz4 now shows only the ship after the act. 052 records the four subsequent milestones in shore18.memories16 before playing the next excerpt. Never initialise the list for legacy saves. See THE-WEIGHT-OF-A-NAME.md. Verified the five real clip starts, pacing, skip and failure fallback with CHROME=/usr/bin/chromium node tests/lisuna-film.cjs, including a host with no byte ranges (Chrome clamped to zero before the blob fallback). Checked qa/lisuna/mateo-at-sea.png. tests/lisuna-vigil.cjs covers saves, revisits and reaching the well early. No new movie assets. Verify the mission handoff in the controller run next.
-
-### Wildlife mix
-
-[G] In 054 the four-call guard compared an uninitialised voice count. The first increment produced NaN. Active slots now have an explicit count, collapse duplicate calls and follow their source from the rendered camera at most every 80 ms. Dialogue and blocked sight reduce level. The mono fallback is connected. Run node tests/wild-voices.cjs. The node test and bundle checks passed. Rechecked the remote after resuming, main was bfe4374, the previous side tip was 57727e6. The first controller attempt on the new film predated the no-range fix and timed out at the transition. Retest on this bundle.
+**Evidence so far.** Focused tests passed for story branches, route, rig, gait, audio, film and wildlife. The native left elbow measured 18.5–20.1 cm below the shoulder across tested states. Offline stereo samples reversed channels when the camera turned. The virtual Xbox run on 905357006 passed supper to canoe before the split film. Separate morning fixtures passed the timed rescue, the jar with 98% water, and the corrected lookout through Dara. A fixture skips the preceding night. The controller harness uses positional fixtures for Mateo's lookout, cargo range and optional strand checks. It paints selected frames on software graphics. These runs do not certify release performance.
