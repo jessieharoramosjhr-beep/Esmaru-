@@ -124,8 +124,9 @@ at the first landing · Mateo".
   walks to Asha and Ivo, the lookout and the first oar rendered between 10:00 and 17:30. They now run 04:45 to 05:30,
   so "Stay until first light" leads into a real dawn. Supper (17:24), the pursuit (16:54) and the lamp walks (20:24)
   are unchanged.
-- **Staging:** each scene's camera is searched once and then holds still. The lens stays clear of terrain, tree trunks,
-  shrubs and huts (drawn meshes the terrain test cannot see), and looks over the fold wall, never through it. It aims a
+- **Staging:** each scene's camera is searched once and then holds still. The lens stays clear of terrain, tree trunks
+  and shrubs (drawn meshes the terrain test cannot see), stands outside every round house's turf berm (`BERMR81`, 5.35 m
+  from the centre, plus a metre for the thatch), and looks over the fold wall, never through it. It aims a
   little below the actors, so they stand above the dialogue panel. A villager frozen by the paused day who stands where
   a scene is staged is hidden for that scene only.
 

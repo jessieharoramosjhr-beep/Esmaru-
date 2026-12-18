@@ -60,12 +60,15 @@ HH.lisunaDays=(()=>{
   // Scratch points, reused every frame: the subject, the look point, and up to two actors the lens must also see.
   const T={x:0,y:0,z:0},LOOK={x:0,y:0,z:0},SEEN=[{x:0,y:0,z:0},{x:0,y:0,z:0}];
   const at3=(o,x,y,z)=>{o.x=x;o.y=y;o.z=z;return o};
-  // Shrubs and huts are drawn meshes, not terrain voxels: keep them off the lens and out of the near part of the shot.
+  // Shrubs are drawn meshes, not terrain voxels: keep them off the lens and out of the near part of the shot. A house is
+  // a round house with a turf berm (rebuildHouse81: berm radius BERMR81 about its centre) and a thatch roof over it, far
+  // wider than its floor plan: the lens stays outside the berm, and the near part of the shot clears the wall.
   function propsInWay(x,z,t){
+    for(const h of houses)if(Math.hypot(x-h.x,z-h.z)<h.r)return true;
     for(let u=0;u<=.7;u+=.14){
       const px=x+(t.x-x)*u,pz=z+(t.z-z)*u;
       for(const f of flora)if(Math.abs(f.x-px)<1.1&&Math.abs(f.z-pz)<1.1)return true;
-      for(const h of houses)if(px>h.x-.4&&px<h.x+h.W+.4&&pz>h.z-.4&&pz<h.z+h.D+.4)return true;
+      if(u)for(const h of houses)if(Math.hypot(px-h.x,pz-h.z)<h.r-1.4)return true;
     }
     return false;
   }
@@ -116,7 +119,8 @@ HH.lisunaDays=(()=>{
     // terrace step hugging it, so the fold can be seen into). No tree or plant inside.
     const level=q=>{for(const r of [2.4,3.6])for(let i=0;i<8;i++){const a=i*Math.PI/4;if(Math.abs(groundY(Math.floor(q.x+Math.sin(a)*r),Math.floor(q.z+Math.cos(a)*r))+1-Math.floor(q.y))>1)return false}return true};
     const bare=q=>!plants.some(f=>f.kind!=='rush'&&Math.abs(f.x-q.x)<3.4&&Math.abs(f.z-q.z)<3.4);
-    flora=plants.filter(f=>f.kind!=='rush');houses=(CAMP70.homes||[]).filter(h=>h.W&&h.D);
+    flora=plants.filter(f=>f.kind!=='rush');houses=(typeof VALE63!=='undefined'&&VALE63.structures||[]).filter(h=>!h.removed&&h.W&&h.D)
+      .map(h=>({x:h.x+h.W/2,z:h.z+h.D/2,r:h.style81?BERMR81+1:Math.max(h.W,h.D)/2+1.2}));
     for(let r=16;r<=40;r+=3)for(let i=0;i<20;i++){
       const a=i*Math.PI/10+r*.31,q=dry(start.x+Math.sin(a)*r,start.z+Math.cos(a)*r);
       if(!q||near(q,10)||walls.some(c=>dist(c,q)<12)||dist(q,spring)<7||treeCanopies.some(t=>!t.felled&&Math.abs(t.x-q.x)<4.2&&Math.abs(t.z-q.z)<4.2)||!level(q)||!bare(q))continue;

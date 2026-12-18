@@ -75,6 +75,28 @@ HH.islandNight=(()=>{
     function camera(x,y,z,q){
       act.camera={x,y,z,yaw:c117Yaw(q.x-x,q.z-z),pitch:Math.atan2(q.y-y,Math.hypot(q.x-x,q.z-z))};
     }
+    // The halt two-shot (the lamp, Asha, Ivo at the lookout) stands to one side of the pair. The side is chosen once per
+    // halt, since nobody moves: the lens must be in open air above its own ground, see both of them over the terrain and
+    // not look through a trunk. The old fixed side put it inside rock at the lamp and against a trunk at the lookout.
+    const HALT={x:NaN,z:NaN,px:NaN,pz:NaN,sx:0,sz:0},HALT_TURNS=[0,Math.PI,.45,-.45,Math.PI+.45,Math.PI-.45,.9,-.9,Math.PI+.9,Math.PI-.9];
+    function trunkIn(x0,z0,x1,z1){
+      for(const tr of treeCanopies){
+        if(tr.felled||Math.abs(tr.x-x0)>12||Math.abs(tr.z-z0)>12)continue;
+        for(let u=0;u<=.85;u+=.17){const px=x0+(x1-x0)*u,pz=z0+(z1-z0)*u;if(Math.abs(tr.x-px)<.9&&Math.abs(tr.z-pz)<.9)return true}
+      }
+      return false;
+    }
+    function haltSide(x,y,z,mx,mz,ly,ux,uz){
+      if(Math.abs(HALT.x-x)<.01&&Math.abs(HALT.z-z)<.01&&Math.abs(HALT.px-P.x)<.3&&Math.abs(HALT.pz-P.z)<.3)return;
+      HALT.x=x;HALT.z=z;HALT.px=P.x;HALT.pz=P.z;HALT.sx=ux;HALT.sz=uz;
+      for(const t of HALT_TURNS){
+        const c=Math.cos(t),s=Math.sin(t),sx=ux*c-uz*s,sz=ux*s+uz*c,lx=mx+sx*1.9,lz=mz+sz*1.9;
+        if(cameraBlocked63(lx,ly,lz)||ly-c117Gy(lx,lz)<.5)continue;
+        if(!lawLOS(lx,ly,lz,x,y+1.1,z)||!lawLOS(lx,ly,lz,P.x,P.y+1.1,P.z))continue;
+        if(trunkIn(lx,lz,x,z)||trunkIn(lx,lz,P.x,P.z))continue;
+        HALT.sx=sx;HALT.sz=sz;return;
+      }
+    }
     function stage(){
       for(const e of crew)C117.hid.push(e);
       if(girl)C117.hid.push(girl);
@@ -101,8 +123,9 @@ HH.islandNight=(()=>{
         if(stop==='lamp'&&lamp)light(q);
         c117Cast('Lisuna',P.x,P.y,P.z,a,stop==='lamp'?'kneel':stop==='ridge'?'kneel':'watch',{talk:speaker==='Lisuna'&&beat<speech,look:-.1});
         const side=1.9-(S.reduce?0:.22*Math.min(1,beat/5)),h=stop==='weaver'?1.05:.64;
-        const mx=(x+P.x)*.5,mz=(z+P.z)*.5;
-        camera(mx+dz*side,Math.max(y,P.y)+h+.45,mz-dx*side,{x:mx,y:(y+P.y)*.5+h,z:mz});
+        const mx=(x+P.x)*.5,mz=(z+P.z)*.5,ly=Math.max(y,P.y)+h+.45;
+        haltSide(x,y,z,mx,mz,ly,dz,-dx);
+        camera(mx+HALT.sx*side,ly,mz+HALT.sz*side,{x:mx,y:(y+P.y)*.5+h,z:mz});
       }else if(mode==='home'){
         const x=start.x,z=start.z,y=c117Gy(x,z);
         c117Cast('Lisuna',x-.58,y,z,-Math.PI/2,'kneel',{talk:speaker==='Lisuna'&&beat<speech,look:.12});

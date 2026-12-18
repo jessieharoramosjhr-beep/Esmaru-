@@ -14,6 +14,8 @@ function world(){
     // A villager standing where Lisuna wakes: frozen by the paused day, she must not stand in the scene.
     ents:[{v:{name:'Ivo'},x:101,z:101},{v:{name:'Far'},x:160,z:160}],C117_POSE:{kneel(){},sit(){}},C117_BUILD:{},K117:{glass:[1,1,1]},
     treeCanopies:Array.from({length:40},(_,i)=>({x:60+i*3,z:150,felled:false})),
+    // Asha's round house: its berm reaches 5.35 m from the centre (rebuildHouse81), and no scene camera may stand in it.
+    VALE63:{structures:[{x:75,z:86,W:9,D:9,style81:'isl',removed:false}]},BERMR81:5.35,
     CAMP70:{homes:[{door:{x:100,z:96},residents:[1]},{door:{x:120,z:96},residents:[2]},{door:{x:80,z:96},residents:[3]}]},
     groundY:(x,z)=>19+Math.max(0,(150-z))*0+Math.floor(Math.max(0,z-100)/10),standOK:()=>true,waterAt:()=>false,
     findPath:()=>[1,2,3],nearGoal:()=>()=>true,lawLOS:()=>true,cameraBlocked63:()=>false,mbEll(){},floraPlan90:()=>[],
@@ -43,7 +45,7 @@ function playthrough(picks,legs={},resume){
     setStage(fn){stageFn=fn},
     travelTo(){throw new Error('days must use ctx.travel')}
   };
-  const helpers={camera(){},light(){},beat:1,talk:()=>false};
+  const cams=[],helpers={camera:(x,y,z)=>cams.push(x,z),light(){},beat:1,talk:()=>false};
   let options=[];
   const ctx={story,island,
     scene(title,speaker,text,mood,opts){log.push(title);options=opts;stageFn?.(helpers)},
@@ -70,7 +72,7 @@ function playthrough(picks,legs={},resume){
     assert.ok(i>=0,'no choice '+pick+' in '+options.map(o=>o[0]).join(' | ')+' after '+log.at(-1));
     options[i][1]();
   }
-  return {w,story,log,cps,finished};
+  return {w,story,log,cps,finished,cams};
 }
 // Day two kept, the long way walked with Asha the whole way.
 {
@@ -82,6 +84,8 @@ function playthrough(picks,legs={},resume){
   assert.equal(r.w.events.at(-1)[0],'lisunaDays');
   assert.ok(r.w.C117.hid.some(e=>e.v.name==='Ivo'),'a bystander in a scene is hidden');
   assert.ok(!r.w.C117.hid.some(e=>e.v.name==='Far'),'villagers away from the scene stay');
+  let near=1e9;for(let i=0;i<r.cams.length;i+=2)near=Math.min(near,Math.hypot(r.cams[i]-79.5,r.cams[i+1]-90.5));
+  assert.ok(r.cams.length&&near>=6.35-1e-9,'every scene camera stays outside the round house berm ('+near.toFixed(2)+' m)');
 }
 // Kept, Asha left behind on the long way: she takes the short way. Both outcomes of the bite.
 for(const who of ['asha','lisuna']){
