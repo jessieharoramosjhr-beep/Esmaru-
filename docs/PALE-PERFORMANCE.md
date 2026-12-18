@@ -70,3 +70,7 @@ Ground displacement advances the walk cycle. In the air, horizontal momentum per
 - [Temporal uncertainty during threat anticipation](https://pmc.ncbi.nlm.nih.gov/articles/PMC7548695/) motivated varying the pause. Whether players find this unsettling still needs playtesting.
 - [Pedestrian anticipation](https://pubmed.ncbi.nlm.nih.gov/25526171/) informed the crossing check. The game uses a one-second closest-approach estimate and bounded slowing. [Interpersonal distance research](https://pmc.ncbi.nlm.nih.gov/articles/PMC10836711/) informed the social cue. The clearance values and timing choices are design parameters.
 - [NASA free fall](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/free-fall-without-air-resistance/) describes the constant-acceleration approximation for short falls.
+
+## First encounter
+
+The unnamed observer uses the same recorded takes as the island population. 055zzzg requests a quiet IMG_2510 watch without the random grin or bow. IMG_2511 supplies the stalk as the gap closes. The first rake is left, the second right, from IMG_2512. A 640 ms wind and the first 120 ms of the strike lead to contact. The remaining strike and recovery play out unless interrupted. The movement and damage checks belong to the mission. A hit reaction or fall gives the rig back to the scene. This person is distinct from Oswin.

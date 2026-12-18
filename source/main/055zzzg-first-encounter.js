@@ -102,7 +102,7 @@ HH.firstEncounter=(()=>{
   Object.assign(C117_POSE,{
     mount16(A,D,k,t){
       A.legs=hook;A.T1[0]=-.52+.34*k;A.H1[0]=.21;A.H1[1]=.22;
-      A.la=1.58;A.lf=.15+.74*k;A.lz=-.19;A.ra=1.43;A.rf=.45+k*.82;A.rz=.37;
+      A.la=1.12;A.lf=.15+.56*k;A.lz=-.19;A.ra=1.43;A.rf=.45+k*.82;A.rz=.37;
     },
     stagger16(A,D,k,t){
       A.legs=brace;A.P0[0]=D.legLen*.89;A.T1[0]=-.22-k*.54;A.H1[0]=.23;
@@ -117,6 +117,7 @@ HH.firstEncounter=(()=>{
     double16(A,D,k,t){A.T1[0]=-.73+.05*sin(t*6);A.H1[0]=-.31;A.la=A.ra=.38;A.rf=A.lf=1.56;A.lz=-.49;A.rz=.49},
     shove16(A,D,k){A.la=.8+k*.75;A.lf=1.4-k*1.34;A.T1[0]=-.21-.3*k;A.ra=-.6;A.legs=brace;A.P0[0]=D.legLen*.88},
     guard16(A,D,k,t){A.T1[0]=-.18+.04*sin(t*6);A.la=.92;A.lf=1.48;A.ra=.52+k;A.rf=1.76-1.62*k;A.T1[1]=.42*k},
+    overreach16(A){A.T1[0]=-.34;A.T1[1]=.48;A.ra=.26;A.rf=.31;A.la=.46;A.lf=.81},
     evade16(A,D,k){A.T1[2]=k*.48;A.P0[0]=D.legLen*.8;A.legs=brace;A.la=.84;A.lf=1.3},
     limp16(A,D,k,t){A.T1[0]-=.17+.04*sin(t*4);A.H1[0]-=.18;A.ra=.4;A.rf=.92;A.la+=k;A.lf+=1.85*k},
     grief16(A,D,k,t){
@@ -172,7 +173,19 @@ HH.firstEncounter=(()=>{
     const u=sin(angle),v=cos(angle);
     const stranger=turnedDNA({dna:castDNA112('encounter.wanderer','m'),uid:991613,paint:[.62,.16,.1]});
     Object.assign(stranger,{fat:.01,fit:.08,skinRGB:[.74,.72,.68]});
-    const paleLook={uid:stranger.uid,k:['tilt','reach']};
+    // The captured upper body owns the attack. Contact is .12 s into the strike
+    // phase of IMG_2512, the same retiming used by the island's hostile husks.
+    const motion={phase:'watch16',attack:'rakeLeft',t:0,k:0};
+    const paleLook={uid:stranger.uid,k:[],act:motion};
+    function performPale(){
+      motion.t=clock;
+      if(phase!=='paleFight'||age<2)motion.phase='watch16';
+      else if(foe<=0||stun>0)motion.phase='reaction';
+      else if(wind>.12){motion.phase='wind';motion.k=unit(1-(wind-.12)/.64)}
+      else if(wind>0||rest>.7){motion.phase='strike';motion.k=unit(wind>0?(.12-wind)/.24:.5+(.82-rest)/.24)}
+      else if(rest>0){motion.phase='recover';motion.k=unit(1-rest/.7)}
+      else motion.phase='stalk';
+    }
     const wrap=el('article').parentElement,ui=document.createElement('section');
     ui.id='encounter16';
     ui.innerHTML='<style>body.pursuit16 #qg837,body.pursuit16 #mark837{display:none!important}body.pursuit16 #obj837.quiet1199 p{display:block!important}#encounter16{position:absolute;inset:0;pointer-events:none;color:#fff3dc;font:clamp(15px,2.2vw,22px)/1.36 Georgia,serif;text-shadow:0 1px 5px #000}#encounter16 output{position:absolute;bottom:7%;width:100%;box-sizing:border-box;padding:10px 13%;background:linear-gradient(90deg,transparent,#080809c9 22%,#080809c9 78%,transparent);white-space:pre-line;text-align:center}#encounter16 output:empty{display:none}#encounter16 small{display:block;font:600 11px system-ui;letter-spacing:.16em;text-transform:uppercase;color:#efc285;margin-bottom:3px}#encounter16 aside{position:absolute;top:9%;width:100%;text-align:center;font:600 15px system-ui}#encounter16 nav{position:absolute;right:3%;bottom:3%;display:flex;gap:5px;pointer-events:auto}#encounter16 button{background:#15191cca;border:1px solid #ebd5ac99;color:inherit;padding:9px;border-radius:6px;touch-action:none}</style><output aria-live="polite"></output><aside></aside><nav></nav>';
@@ -244,7 +257,7 @@ HH.firstEncounter=(()=>{
       if(!e.repeat)pressed.add(k);down.add(k);return k!==0||phase!=='flight'&&phase!=='homeward'&&phase!=='escape';
     }
     ctx.direct({input,key,tick,locked:()=>phase==='paleFight'||!!stage});
-    live=()=>({phase,index,age,elapsed,alert,armed,hp,foe,enemy,state,guard,swings,dodges});
+    live=()=>({phase,index,age,elapsed,alert,armed,hp,foe,enemy,state,guard,swings,dodges,wind,opening,counters,blocks,recovery,evade,hitAt,energy,exposed,attack:motion.attack});
     const target={x:0,y:0,z:0},spot={x:0,y:0,z:0};
     function along(q,n,side=0){
       q.x=centre.x+u*n+v*side;q.z=centre.z+v*n-u*side;q.y=c117Gy(q.x,q.z);return q;
@@ -256,7 +269,7 @@ HH.firstEncounter=(()=>{
       c.k=k;c.airborne=rise>0;c.held=who==='player'&&held===knife?belt:held;c.talk=index>=0&&names[lines[index][0]]===(who==='player'?'Mateo':who==='Mira Vale'?'Ralena':who)&&elapsed<duration-.55;
       if(who==='player'){c.dna=island.founder;c.age=23}
       if(who==='Lisuna'&&state.injury){hurt.encounter16=state.injury;c.face=hurt}
-      if(who==='Wanderer'){c.dna=stranger;c.age=34;c.pale=paleLook}
+      if(who==='Wanderer'){performPale();c.dna=stranger;c.age=34;c.pale=paleLook}
       // An authored shot supplies its own turn. The ordinary standing turn otherwise
       // trails a cut by a second and leaves the listener looking out of frame.
       if(stage&&c.dna){
@@ -339,14 +352,14 @@ HH.firstEncounter=(()=>{
     }
     function confront(h){
       const k=smooth(elapsed/duration),side=angle+PI/2;
-      let m=0,l=.27,up=.33,mp='stagger16',lp='mount16',ma=angle,la=angle,lk=1,mk=0,run=0;
+      let m=0,l=.27,up=.19,mp='stagger16',lp='mount16',ma=angle,la=angle,lk=1,mk=0,run=0;
       const first=phase==='grapple'||index>=0&&index<=2;
       const fallen=index==='stamp'||index==='shock'||index>=3&&index<=6;
       const away=index===9||index===10||index==='turn';
       if(phase==='grapple'){
-        lk=smooth(age/.48);l=mix(takeoff,.27,lk);up=.33*lk+.48*sin(PI*lk);
+        lk=smooth(age/.48);l=mix(takeoff,.27,lk);up=.19*lk+.48*sin(PI*lk);
       }else if(index==='throw'){
-        mk=k;lp='castOff16';lk=k;l=mix(.27,-1.3,k);up=.33*(1-k)+.48*sin(PI*k);la=angle+PI*k;
+        mk=k;lp='castOff16';lk=k;l=mix(.27,-1.3,k);up=.19*(1-k)+.48*sin(PI*k);la=angle+PI*k;
       }else if(fallen){
         l=-1.3;la=angle+PI;up=0;lp=index==='stamp'||index==='shock'?'lie':'sitUp16';lk=0;
         mp=index==='stamp'?'stamp16':'watch';mk=k;
@@ -362,7 +375,7 @@ HH.firstEncounter=(()=>{
           if(index==='decide'){l=mix(.57,.96,sin(k*PI));la=angle+sin(k*PI)*2.18;run=.42}
           if(index==='push'){lp='shove16';lk=k;m=-.67*k;mp='stagger16'}
           if(away){m=-.67;l=1.2+elapsed*3.9;la=angle+PI;run=4;lp=null;mp=index===9?'double16':'watch'}
-          actor('Wanderer',along(spot,index==='snap'?mix(-6,-4.6,k):-4.6),angle+PI,'watch');
+          actor('Wanderer',along(spot,index==='snap'?mix(-6,-4.6,k):-4.6),angle+PI,null);
         }
       }
       const mateo=actor('player',along(spot,m),ma,mp,mk,state.knife==='Mateo'?knife:null);
@@ -388,27 +401,29 @@ HH.firstEncounter=(()=>{
       else frame(h,along(spot,first?.62:-.49),first?1.12:.85,first?3.32:2.84,side,'wide'+(first?1:0));
       return .59;
     }
-    let hp,foe,guard,swings,dodges,charge,recovery,swing,wind,rest,evade,axis,acc,flinch,pick,won;
+    const close=HH.closeCombat;
+    let opening=0,counters=0,blocks=0,guardTime=0,hitAt=0,heavy=false,counter=false,stun=0,exposed=0;
+    let energy=100,hp,foe,guard,swings,dodges,charge,recovery,swing,wind,rest,evade,axis,acc,flinch,pick,won;
     function fight(retry){
       enter('paleFight');state.knife='Lisuna';state.bone='dirt';state.injury=1;
-      hp=4;foe=6;guard=false;swings=dodges=0;charge=-1;recovery=swing=wind=evade=acc=flinch=pick=won=0;rest=2;
+      opening=counters=blocks=guardTime=hitAt=stun=0;exposed=0;counter=heavy=false;energy=100;hp=4;foe=6;motion.attack='rakeRight';guard=false;swings=dodges=0;charge=-1;recovery=swing=wind=evade=acc=flinch=pick=won=0;rest=2;
       along(enemy,-4.6);if(!retry)checkpoint(phase);
       controls([['Step',4],['Guard',6],['Strike',7],['Bone',3]]);
       ctx.travel(phase,enemy,{chapter:'Mateo · First encounter',goal:'Survive the Pale One',hint:'Y / E · Take the bone or fight barehanded',
         from:startFight,free:true,founder:true,tod:.59,hold:()=>true,
         actor(h,speed){
-          const pose=pick>0?'kneel':evade>0?'evade16':flinch>0?'stagger16':swing>0||guard?'guard16':null;
-          actor('player',P,P.yaw,pose,evade>0?axis:sin(PI*unit(swing/.38)),state.bone==='Mateo'?bone:null,speed);
+          const pose=pick>0?'kneel':evade>0?'evade16':flinch>0?'stagger16':exposed>0?'overreach16':swing>0||guard||hitAt>0?'guard16':null;
+          actor('player',P,P.yaw,pose,evade>0?axis:hitAt>0?-.38*unit(hitAt/.28):sin(PI*unit(swing/.38)),state.bone==='Mateo'?bone:null,speed);
         },
         cast(){
-          actor('Wanderer',enemy,c117Yaw(P.x-enemy.x,P.z-enemy.z),foe<=0?'lie':wind>0?'shove16':null,unit(1-wind/.66),null,foe>0&&rest<=0&&!wind?1:0);
+          actor('Wanderer',enemy,c117Yaw(P.x-enemy.x,P.z-enemy.z),foe<=0?'lie':stun>0?'stagger16':null,stun>0?unit(stun/.41):unit(1-wind/.66),null,foe>0&&rest<=0&&!wind?1:0);
           drawBone();lamp(P);
         },
         tick(dt,p,leg){
           age+=dt;clock+=dt;acc+=dt;
           while(acc>=1/30){acc-=1/30;combat(1/30);pressed.clear()}
-          leg.goal='Mateo  '+hp+'/4   ·   Pale One  '+foe+'/6';
-          leg.hint=foe<=0&&state.bone==='dirt'?'Y / E · Keep the fallen bone':foe<=0?'Catch your breath':wind>0?'LT / Shift · Guard     LB RB / Q R · Dodge':
+          leg.goal='Mateo  '+hp+'/4   ·   Pale One  '+foe+'/6   ·   Stamina '+Math.floor(energy);
+          leg.hint=exposed>0?'Open · Step out for 26 stamina':foe<=0&&state.bone==='dirt'?'Y / E · Keep the fallen bone':foe<=0?'Catch your breath':opening>0?'RT / F · Counter now':wind>0?(wind<.25?'Step now · LB / RB':'LT / Shift · Guard     LB RB / Q R · Dodge'):
             state.bone==='dirt'&&dist(P,drop)<2.3?'Y / E · Take bone    RT / F · Punch':'LT / Shift · Stance    RT / F · Tap or hold to strike';
           if(hp<=0)return 'dead';
           if(won>(state.bone==='dirt'?2:.9))return 'alive';
@@ -422,38 +437,67 @@ HH.firstEncounter=(()=>{
       pick=max(0,pick-dt);
       if(foe<=0){won+=dt;return}
       const d=dist(P,enemy),a=c117Yaw(enemy.x-P.x,enemy.z-P.z);
-      guard=held(6)&&recovery<=0;
-      if(guard||held(7))P.yaw=a;
+      opening=max(0,opening-dt);stun=max(0,stun-dt);
+      guard=held(6)&&recovery<=0&&charge<0;
+      guardTime=guard?guardTime+dt:0;
+      if(guard||held(7)||opening>0)P.yaw=a;
       recovery=max(0,recovery-dt);evade=max(0,evade-dt);swing=max(0,swing-dt);flinch=max(0,flinch-dt);
-      if(recovery<=0&&(pressed.has(4)||pressed.has(5))){
-        axis=pressed.has(4)?-1:1;evade=.36;recovery=.64;dodges++;CBS.swish(false);
+      exposed=max(0,exposed-dt);
+      if(!recovery&&!guard)energy=min(100,energy+dt*13);
+      const cost=exposed>0?close.escapeCost:14;
+      if((recovery<=0||exposed>0)&&evade<=0&&charge<0&&energy>=cost&&(pressed.has(4)||pressed.has(5))){
+        energy-=cost;
+        axis=held(4)&&held(5)?0:pressed.has(4)?-1:1;
+        evade=.34;recovery=max(.59,exposed);exposed=0;dodges++;guard=false;CBS.swish(false);
       }
       if(evade>0){
-        const x=P.x+cos(a)*axis*dt*2.7,z=P.z-sin(a)*axis*dt*2.7;
+        const x=P.x+(axis?cos(a)*axis:sin(a))*dt*2.45,z=P.z+(axis?-sin(a)*axis:cos(a))*dt*2.45;
         if(!coll(x,P.y+.05,z,P.hw,P.h)&&abs(c117Gy(x,z)-P.y)<.55){P.x=x;P.z=z}
       }
-      if(pressed.has(7)&&recovery<=0)charge=0;
+      if(pressed.has(7)&&recovery<=0&&charge<0){
+        charge=0;counter=opening>0;opening=0;guard=false;
+      }
       if(charge>=0){
         charge+=dt;
-        if(!held(7)||charge>=.35){
-          const heavy=charge>=.25,armed=state.bone==='Mateo';
-          recovery=heavy?.81:.43;charge=-1;swing=.38;guard=false;swings++;CBS.swish(heavy);
-          if(d<(armed?2:1.55)&&abs(P.y-enemy.y)<1.3&&cos(P.yaw-a)>.4&&lawLOS(P.x,P.y+1,P.z,enemy.x,enemy.y+1,enemy.z)){
-            foe=max(0,foe-1-Number(armed)-Number(heavy));noiseHit(.13,.22,heavy?170:390);
-            if(heavy){wind=0;rest=.33}
+        if(counter||!held(7)||charge>=.3){
+          heavy=!counter&&charge>=.25;
+          hitAt=counter?.066:heavy?.27:.1;
+          recovery=counter?.38:heavy?.84:.46;charge=-1;swings++;CBS.swish(heavy);
+        }
+      }
+      if(hitAt>0){
+        hitAt=max(0,hitAt-dt);
+        if(!hitAt){
+          swing=.38;
+          const armed=state.bone==='Mateo';
+          if(d<(counter?2.12:armed?2:1.61)&&abs(P.y-enemy.y)<1.3&&cos(P.yaw-a)>.4&&lawLOS(P.x,P.y+1,P.z,enemy.x,enemy.y+1,enemy.z)){
+            foe=max(0,foe-1-Number(armed)-Number(heavy||counter));
+            noiseHit(.13,.22,heavy||counter?170:390);close.pulse(heavy||counter?.64:.28,.3,105);
+            if(counter)counters++;
+            if(heavy||counter){wind=0;rest=.42;stun=.4;exposed=0}
             if(!foe)return;
-          }
+          }else if(heavy){recovery+=.23;exposed=recovery;close.pulse(.45,.12,115)}
         }
       }
       if(rest>0){rest-=dt;return}
       if(wind>0){
         wind=max(0,wind-dt);
         if(!wind){
-          if(d<1.86&&evade<=0&&!guard){hp--;flinch=.32;noiseHit(.19,.27,190)}
-          else CBS.swish(false);
+          const clear=abs(P.y-enemy.y)<1.38&&lawLOS(P.x,P.y+1,P.z,enemy.x,enemy.y+1,enemy.z);
+          if(d<1.86&&clear){
+            if(evade>0||guard){
+              if(guard)blocks++;
+              if(close.timing(.34-evade,!!axis,cos(P.yaw-a)>.25,clear)||guard&&guardTime<=cbPerfectWin105()){
+                opening=close.windowSec;recovery=evade=0;stun=.39;close.cue();
+              }else if(guard){noiseHit(.12,.14,285);close.pulse(.32,.32,96)}
+              else CBS.swish(false);
+            }else{hp--;flinch=.32;noiseHit(.19,.27,190);close.pulse(.78,.35,155)}
+          }else CBS.swish(false);
           rest=.82;
         }
-      }else if(d<1.36)wind=.76;
+      }else if(d<1.36){
+        motion.attack=motion.attack==='rakeLeft'?'rakeRight':'rakeLeft';wind=.76;
+      }
       else{
         const x=enemy.x+sin(a)*dt*1.65,z=enemy.z+cos(a)*dt*1.65,y=c117Gy(x,z);
         if(abs(y-enemy.y)<1.1&&!coll(x,y+.08,z,.22,1.5)){enemy.x=x;enemy.y=y;enemy.z=z}

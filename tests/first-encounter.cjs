@@ -57,62 +57,7 @@ const server=http.createServer((req,res)=>{
     const generated=await ev('SEED');
     console.log('Island seed',generated);
     if(process.env.ISLAND_SEED)assert.equal(generated,seed);
-    const trace=()=>ev('HH.firstEncounter.trace()');
-    const phase=async id=>{for(let i=0;i<100;i++){
-      if((await trace())?.phase===id)return;await page.waitForTimeout(110)
-    }throw Error('Expected '+id+' '+JSON.stringify(await trace()))};
-    const forward=v=>pad.axis(page,1,-v);
-    console.log('start',await trace(),await ev('[P.x,P.y,P.z,playerDNA().castId]'));
-    await phase('ambush');
-    await press(pad.B);await forward(.6);
-    for(let i=0;i<130;i++){if((await trace()).armed)break;await page.waitForTimeout(100)}
-    await forward(0);
-    console.log('approach',await trace(),await ev('[P.x,P.y,P.z,CB.crouch,HH.islandNight.trace()]'));
-    assert.ok((await trace()).armed);
-    await shot('encounter-approach');
-    await page.evaluate(()=>{__padDown(0,true);__padDown(7,true)});
-    await phase('grapple');await page.evaluate(()=>{__padDown(0,false);__padDown(7,false)});
-    await page.waitForTimeout(520);await press(pad.Y);await phase('confrontation');
-    await shot('encounter-grip');
-    const advance=async id=>{
-      const seen=new Set();
-      for(let i=0;i<300;i++){const s=await trace();if(!s||s.phase!==id)return;
-        if(!seen.has(s.index)){
-          seen.add(s.index);
-          if(s.index==='still')await shot('encounter-ralena');
-          if(s.index===19)await shot('encounter-night');
-          if(s.index===70)await shot('encounter-refuge');
-        }
-        if(s.elapsed>.46&&typeof s.index==='number')await press(pad.A);else await page.waitForTimeout(180)}
-      throw Error('Stuck at '+id)
-    };
-    await advance('confrontation');await phase('paleFight');
-    console.log('fight',await trace(),await ev('playerDNA().castId'));
-    assert.equal(await ev('playerDNA().castId'),'pc.founder');
-    await press(pad.Y);assert.equal((await trace()).state.bone,'Mateo');
-    await shot('encounter-fight');
-    for(let i=0;i<24&&(await trace()).phase==='paleFight';i++)await pad.press(page,7,410);
-    console.log('after fight',await trace());
-    await phase('flight');assert.equal(await ev('playerDNA().castId'),'orig.lisuna');
-    const walk=async(id,goal)=>{
-      await phase(id);
-      if(id==='escape')await press(pad.B);
-      await forward(id==='escape'?.68:1);
-      for(let i=0;i<290;i++){
-        const t=await trace();if(t.phase!==id)break;
-        if(i%30===0)console.log(id,i,await ev('[P.x,P.y,P.z,HH.islandNight.trace().progress,HH.islandNight.trace().stuck]'));
-        if(await ev('HH.islandNight.trace().stuck>2.6'))await press(pad.Y);
-        await page.waitForTimeout(310);
-      }
-      await forward(0);await phase(goal);
-    };
-    assert.equal((await trace()).state.chosePush,true);
-    await walk('flight','alone');await advance('alone');
-    await walk('homeward','home');await advance('home');
-    assert.ok((await trace()).state.treated);
-    await walk('escape','refuge');await advance('refuge');
-    assert.equal(await trace(),undefined);
-    assert.equal(await ev('playerDNA().castId'),'pc.founder');
+    await require('./encounter-pad.cjs')(page,ev,press,shot);
     assert.deepEqual(errors,[]);
     console.log('PASS ambush through refuge, founder restored');
   }finally{await browser.close()}

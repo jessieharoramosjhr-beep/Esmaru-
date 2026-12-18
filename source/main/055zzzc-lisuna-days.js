@@ -938,8 +938,7 @@ HH.lisunaDays=(()=>{
       const lost=story.strand?'\n\nI tell her about the black sand. She closes her eyes. “Then she isn’t missing. I will move her name.”':'\n\nShe doesn’t ask about Aulinai. She sets the bread out anyway. Two pieces.';
       const told=story.asha==='safe'?HH.lisunaTalk?.coda('ending',story)||'':'';
       scene('Three nights','Ralena',fold+told+lost+feet,'grief',[
-        ['Three nights earlier, at the first landing · Mateo',()=>{remember();goats.pause();ctx.finish()}],
-        ['First encounter · Follow the Castilian',()=>{remember();encounter()}]
+        ['Follow the Castilian from the first landing',()=>{remember();encounter()}]
       ]);
     }
     // The people who were there remember it in their own records (remember68) and the island's (event71).

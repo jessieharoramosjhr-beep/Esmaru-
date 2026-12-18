@@ -77,6 +77,9 @@ function playthrough(picks,legs={},resume,listen="heard"){
     },
     finish(){finished=true}
   };
+  // The day-three test ends when control transfers to the required next mission.
+  // tests/first-encounter.cjs plays from that checkpoint through the rewind.
+  w.HH.firstEncounter={owns:()=>false,play(next){assert.equal(next,ctx);log.push('ambush');finished=true}};
   w.HH.lisunaDays.play(ctx,resume);
   for(const pick of picks){
     if(typeof pick==='number'){
@@ -97,7 +100,7 @@ function assertOutside(cams){
 // Day two kept, the long way walked with Asha the whole way.
 {
   const r=playthrough([/prints/,/over the wall/,/Keep his secret/,/Promise/,/long way/,/Mother/,/first landing/]);
-  assert.ok(r.finished);assert.equal(r.story.fold,'kept');assert.equal(r.story.asha,'safe');
+  assert.ok(r.finished);assert.equal(r.log.at(-1),'ambush');assert.equal(r.story.fold,'kept');assert.equal(r.story.asha,'safe');
   assert.deepEqual(r.cps,['search','spring','escort','longway']);
   assert.ok(r.log.includes('Where the goats sleep')&&r.log.includes('Three nights'));
   assert.ok(r.w.memories.some(m=>/round the goat fold/.test(m)));

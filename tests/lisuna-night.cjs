@@ -272,6 +272,7 @@ const server=http.createServer((req,res)=>{
       }
     }
     await shot('days-three-nights');await step(/first landing/);
+    await require('./encounter-pad.cjs')(page,ev,press,shot);
 
     await page.waitForFunction(()=>document.querySelector('#secondKnock video')?.dataset.story==='alvaro');
     assert.equal(await page.locator('#secondKnock video').evaluate(v=>v.playbackRate),.8);
