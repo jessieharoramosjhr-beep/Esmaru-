@@ -14,6 +14,8 @@
      - That night Ralena answers what happened, then the story goes back three nights to the first landing as Mateo.
      - Later, in Mateo's time, once the island's clock has passed those days, Oren, Asha and Dara remember it in Keilan
        (KEILAN72 phrases, remember68, event71), and Aulinai's body carries Lisuna's cape if she covered her face.
+       Told: Dara named Oswin at the treeline, so his voice at the Potter's House and the Reed House (033, S118) falls
+       quiet (Jessie, 18 Dec). Kept: the peg comes out some nights and the voice still comes.
    Why: docs/LISUNA-HANDOFF.md, first unfinished story task and checkpoints 2 to 4 (Jessie's constraints there).
    Research: docs/LISUNA-DAYS.md (the fold: dry-stone corrals and cave pens [S]; Pale canon from the Game Bible 119.5 and
    story/cast.json [S]; everything else marked [G] and flagged for Jessie).
@@ -846,7 +848,9 @@ HH.lisunaDays=(()=>{
     }
     // The people who were there remember it in their own records (remember68) and the island's (event71).
     function remember(){
-      const note=(name,text)=>{try{const e=campaignPerson70(name);if(e)remember68(e,'lisunaDays',text,0)}catch(_){}};
+      // remember68 keeps one memory per person, kind and day, so each note carries its own kind (a second 'lisunaDays'
+      // note for Oren or Asha on the same day was silently dropped).
+      let n=0;const note=(name,text)=>{try{const e=campaignPerson70(name);if(e)remember68(e,'lisunaDays'+(n++?n:''),text,0)}catch(_){}};
       if(story.fold==='kept')note('Oren Clay',story.asha==='clear'?'Oswin answered the ferry call. I heard him.':'Lisuna found Oswin at the fold and kept it. She helped me drive the peg.');
       if(story.listen==='spotted')note('Oren Clay','I caught Lisuna leaning over the stones to watch us.');
       if(story.listen==='called')note('Oren Clay','Lisuna called out to me before I had finished feeding him.');
@@ -890,12 +894,28 @@ HH.lisunaDays=(()=>{
     if(!HH.shore18.active())return null;
     const s=HH.shore18.state(),r=s.lisuna;
     if(!r||!r.fold||r.pending||dayCount<s.firstArrival+2)return null;
+    if(r.fold==='told')quietOswin();
     if(r.fold==='kept'){
       if(r.asha==='clear')return []; // The peg failed but nobody bled.
       if(r.asha==='asha'||r.asha==='lisuna')return [['Asha Wren','ashaBlood']];
       return r.asha==='safe'?[['Oren Clay','orenKept'],['Asha Wren','ashaLong']]:[['Oren Clay','orenKept']];
     }
     return [['Oren Clay','orenTold'],...(r.account==='seen'?[['Dara Wren','daraTrue']]:[])];
+  }
+  // The voices at the door (033, S118, Jessie's rules of 25 Nov 2026): Oswin calls at the Potter's House for Dara and at
+  // the Reed House for Oren, and nothing quiets a voice but someone who loved him facing him and saying the true name.
+  // Told: Dara did that at the treeline, close enough to smell, and he walked into the trees, so once Mateo's clock has
+  // passed that morning both doors fall quiet, as if she had named him at the bar. Kept: Oren pegs him at the fold and
+  // the peg comes out after moonrise some nights (Oren says so at the bowl), so the voice still comes to both doors.
+  function quietOswin(){
+    try{
+      if(typeof S118==='undefined'||!S118.voice)return;
+      for(const [id,home] of [['kin:oswin',1],['kin:oswin2',2]]){
+        const rec=S118.voice[id]||(S118.voice[id]={nights:[],quiet:null,who:'Oswin',home});
+        // quiet is read as a truth value, so day 0 is stored as 1.
+        if(!rec.quiet){rec.quiet=Math.max(1,dayCount|0);rec.by='orig.dara-wren';rec.where='treeline'}
+      }
+    }catch(_){}
   }
   HH.on('tick:after',dt=>{
     if(!running||inMenu||paused||(acc+=dt)<1)return;acc=0;

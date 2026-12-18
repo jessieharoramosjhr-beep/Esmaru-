@@ -23,9 +23,9 @@ function world(){
     c117Yaw:(x,z)=>Math.atan2(x,z),c117Gy:()=>20,c117Put(){},c117TRS:()=>0,c117Cast(who,x,y,z,yaw,pose,options){if(pose==='share16')ctx.offer={who,jar:options.held}},c117Light(){},
     mbBox(){},mbCyl(){},castDNA112:()=>({}),uid68:e=>e.uid,
     campaignPerson70:n=>({'Asha Wren':{uid:3,x:80,z:97,v:{}},'Dara Wren':{uid:2,x:120,z:97,v:{}},'Oren Clay':{uid:1,x:100,z:97,v:{}}})[n]||null,
-    remember68:(e,k,t)=>ctx.memories.push(t),event71:(k,d)=>ctx.events.push([k,d]),
+    remember68:(e,k,t)=>{const key=e.uid+':'+k;assert.ok(!ctx.kinds.includes(key),'remember68 keeps one memory per person, kind and day: '+key);ctx.kinds.push(key);ctx.memories.push(t)},event71:(k,d)=>ctx.events.push([k,d]),
     islanderSay72:(e,id)=>(ctx.said.push(id),true),toast:(id,t)=>ctx.toasts.push(t),
-    KEILAN72:{phrases:[]},memories:[],events:[],said:[],toasts:[],
+    KEILAN72:{phrases:[]},memories:[],kinds:[],events:[],said:[],toasts:[],S118:{voice:{}},
     tone(){},setTimeout(){},setInterval:()=>0,clearInterval(){},clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),S:{volume:1},Audio:function(){this.play=()=>Promise.resolve();this.pause=()=>{}},Math,JSON,Float32Array,Object,Set,Array,
     HH:{islandNight:{active:true},on:(e,f,o)=>hooks.push([e,f,o]),firstStrand:{check:s=>{if(s?.aulinai)s.aulinai.found=true}},
       shore18:{active:()=>true,state:()=>JSON.parse(JSON.stringify(ctx.shore))}},
@@ -105,6 +105,10 @@ function assertOutside(cams){
   assert.ok(r.w.C117.hid.some(e=>e.v.name==='Ivo'),'a bystander in a scene is hidden');
   assert.ok(!r.w.C117.hid.some(e=>e.v.name==='Far'),'villagers away from the scene stay');
   assertOutside(r.cams);
+  // Kept: the peg comes out after moonrise some nights, so Oswin's voice still comes to both doors in Mateo's time.
+  const tick=r.w.hooks.find(([e,,o])=>e==='tick:after'&&o.id==='lisuna-days/remember')[1];
+  Object.assign(r.w,{dayCount:3,P:{x:100,y:20,z:97}});r.w.shore.lisuna={...r.story};tick(1.2);
+  assert.deepEqual(r.w.S118.voice,{},'kept: nobody named him');
 }
 // Kept, Asha left behind on the long way: she takes the short way. Both outcomes of the bite.
 for(const who of ['asha','lisuna']){
@@ -136,10 +140,19 @@ for(const who of ['asha','lisuna']){
   const w=r.w,tick=w.hooks.find(([e,,o])=>e==='tick:after'&&o.id==='lisuna-days/remember')[1];
   w.shore.lisuna={...r.story};w.P={x:100,y:20,z:97};
   w.dayCount=2;tick(1.2);assert.deepEqual(w.said,[]);
+  assert.deepEqual(w.S118.voice,{},'Oswin still calls at the doors before Mateo reaches the treeline morning');
   w.dayCount=3;tick(1.2);assert.deepEqual(w.said,['orenTold']);
+  // Dara said his true name at the trees: his voice no longer comes to the Potter's House or the Reed House.
+  for(const id of ['kin:oswin','kin:oswin2'])assert.ok(w.S118.voice[id].quiet&&w.S118.voice[id].by==='orig.dara-wren',id+' quiet');
   tick(1.2);assert.deepEqual(w.said,['orenTold'],'once a day');
   const shore={aulinai:{found:false},lisuna:{strand:'cape'}};w.HH.firstStrand.check(shore);
   assert.match(w.toasts.at(-1),/goatskin cape/);
+}
+// Stepped away from the wall, then called Oren by name and told: Oren keeps both memories (two notes on one day).
+{
+  const r=playthrough([/prints/,/over the wall/,/call Oren/,/Dara has to know/,/Potter/,/right endings|-tha/,/Leave her/,/lamp/,/Take Oren home/,/Mother/,/first landing/],{},undefined,'away');
+  assert.ok(r.finished);assert.equal(r.story.listen,'called');assert.equal(r.story.fold,'told');
+  assert.ok(r.w.memories.some(m=>/called out to me/.test(m))&&r.w.memories.some(m=>/told Dara about Oswin/.test(m)),'both of Oren\'s memories kept');
 }
 // A late reader can still inspect at the gate. Neither option reveals Aulinai's fate.
 for(const [choice,value] of [[[/Tap our/,/Follow the sound/],'call'],[[/untouched/],'heel']]){

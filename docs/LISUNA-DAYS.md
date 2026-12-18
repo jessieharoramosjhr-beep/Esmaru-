@@ -133,16 +133,15 @@ at the first landing · Mateo".
 
 ## 7. Gaps and questions for Jessie
 
-- Is Oren and Oswin the right household? The alternatives in canon are already placed in the woods (Corran, Elin,
-  Wenna) or are living hybrids (Amara, Toma, Linnet).
-- Does a Pale bite infect? The game draws no sickness from it yet. Canon so far: the Game Bible (119.5) says "when you
+- ~~Is Oren and Oswin the right household?~~ Checked against canon on 18 Dec: it holds (section 11).
+- ~~Does a Pale bite infect?~~ Jessie decided on 18 Dec (section 11). The original question, kept for the record: does a Pale bite infect? The game draws no sickness from it yet. Canon so far: the Game Bible (119.5) says "when you
   die infected" you may wake Pale, and `death63(turned)` in 044 offers that choice after a death marked as turned. It
   never says a bite alone infects, or how fast. So Asha's or Lisuna's bite is recorded (`story.asha`) and remembered,
   but feeds nothing into SICK16 until Jessie decides (cold hands, sleepless nights, voices, as the art brief describes
   turning).
 - What does Dara do about the ledger once she knows her brother came home? (Her goal is the true ferry account.)
-- Should Oswin's voice at the Reed House door stop after the treeline? (033 says a voice is quieted by someone who loved
-  him saying the true name, which Dara does.) Not wired yet.
+- ~~Should Oswin's voice at the Reed House door stop after the treeline?~~ Yes, at both doors: Jessie, 18 Dec. Wired
+  (section 11).
 - The free interval runs while the daytime simulation is paused, so villagers stand still. A living afternoon needs the
   day simulation to run under Lisuna without autosaving her as the founder.
 - No mocap for any of the new poses.
@@ -164,3 +163,47 @@ at the first landing · Mateo".
 ## 10. The first mouthful
 
 [G] At the spring Lisuna can carry Asha's jar. The companion can then keep 2.15 m/s instead of 1.5. Above 2.65 m/s water spills. The rig keeps the jar on Lisuna's right hand and a spill gives audible and written feedback. At least three quarters left earns a shared drink and a memory of Aulinai. Otherwise Asha asks for help again tomorrow. This is a conversation and saved personal memory, not a promised new quest. Asha can still be left behind. Each line on the path plays once, including across the bend checkpoint.
+
+## 11. Jessie's decisions, 18 Dec 2026
+
+Asked in the session that continued Codex's work on `gameplay/first-light-landing`.
+
+**[S] The household: "Make sure it make sense story wise but yea if not we'll rethink."** Checked against canon. It
+holds:
+- [S] `CAST_JSON112` (029): Dara Wren is Oswin's sister ("brother · Pale; the ferryman") and "will not hear Oswin called
+  a monster". Oren Clay "loved him" and "helped Dara carry Oswin home". Oren herds on the upper slope, which places the
+  fold above the Reed House.
+- [S] Game Bible, cast pages: Oren, "Oswin needed help coming home. Some lessons stay in the arms after there is nobody
+  left to carry." In the kept branch that public line is a cover. Dara: "Ask what I saw", which is why the told branch
+  asks Lisuna for evidence endings.
+- [S] Game Bible, the Hollows: flesh only, and bread "does nothing". Oren feeds Oswin from his own forearm. Aulinai
+  breaks the bread and "can't eat hers": the gesture is hers, the bread is theatre, as canon says.
+- [S] 033 (S118, 25 Nov): Oswin's door line to Oren is "Oren. Did you keep it dry? Let me in." At the fold Oswin says
+  "Oren. Did you keep it dry?" to his face. The two agree.
+- [G] Lisuna put "the first stone on his grave" at nine. cast.json says he was thrown in the water and never counted, so
+  that is a grave without a body. It fits, but nobody has written it down before now.
+- [G] The one contradiction was the door voice: nothing linked the treeline to S118, so after Dara named him his voice
+  still called at both doors. The kept branch needed no change: Oren says the peg comes out after moonrise, so Oswin
+  still reaches the doors on some nights.
+
+**[S] The treeline counts as the door: "Yes, both doors."** Dara faces Oswin close enough to smell and says the true
+name. Once Mateo's clock has passed that morning (first arrival + 2 days), `quietOswin` in 055zzzc marks
+`S118.voice['kin:oswin']` (Potter's House) and `['kin:oswin2']` (Reed House) quiet, by `orig.dara-wren`, where
+`treeline`. The record is saved by 033 with the rest of S118, so older saves simply lack it until that morning passes.
+
+**[S] The Pale bite: "Infects; turn only at death"**, and the infection is **"a fever that can kill"**. The wound festers
+in stages over days. Untreated it can kill, and then the bitten turn. Island care (cleaning, sameli smoke, cautery)
+improves the odds but never makes it safe. It hooks into SICK16. Research into wound fever and conquest-era care comes
+before the build, in its own doc.
+
+**[S] If Lisuna takes the bite: "Hides it; it can kill her."** She lives on in Mateo's world with the wound going
+through its stages. Ralena knows (she smells the cloth), and others may find out. Lisuna can die and turn, and the
+player can help or fail to.
+
+**[S] Who a bite infects: "Everyone, player too."** Villagers, crew, family and the player. A player who dies infected
+gets the canon choice (`death63(turned)` in 044); an NPC who dies infected turns.
+
+**[G] A fix found while checking:** `remember68` keeps one memory per person, kind and day. Every Lisuna note used the
+kind `lisunaDays`, so Oren's or Asha's second memory of the same day was dropped (for example "called out to me" and
+"told Dara about Oswin"). Each note now has its own kind. `tests/lisuna-days.cjs` checks it on the stepped-away, called,
+told branch; the old code fails that check.
