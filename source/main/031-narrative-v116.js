@@ -1057,6 +1057,9 @@ function c117DrawActors(L) {
     /* what the hands hold and what the head wears ride the drawn bones (rig97: 2 head, 19 left hand, 21 right hand) */
     const B = HU.bones, bm = i => B && B.length >= (i + 1) * 16 ? Float32Array.from(B.subarray(i * 16, i * 16 + 16)) : null;
     if (a.held) for (const h of [].concat(a.held)) { const m = bm(h.hand === 'l' ? 19 : 21); if (!m) continue; const o2 = h.off || [0, 0, 0]; let M = mM(m, mT(o2[0], o2[1], o2[2])); if (h.rot) M = mM(M, mRx(h.rot[0] || 0), mRy(h.rot[1] || 0), mRz(h.rot[2] || 0)); if (h.s) M = mM(M, mS(h.s, h.s, h.s));
+      // Keep liquid vessels upright while following the animated palm. The
+      // vertical offset locates the grip on a handle or under a bowl.
+      if (h.upright) M = c117TRS(M[12], M[13] - (h.grip || 0), M[14], a.yaw, 0, 0, h.s);
       att.push({ m: h.m, M, tint: h.tint }); if (h.glow) { const p = c117Pt(M, [0, h.glow.dy || .18, 0]); att.push({ m: 'glow', M: c117TRS(p[0], p[1], p[2], 0, 0, 0, h.glow.s || 1), add: true, tint: h.glow.c || K117.glass, a: .5 }); } }
     if (a.hat || a.scarf) { const m = bm(2); if (m) { const D = a._D || (a._D = bodyDims(a.dna, a.age)); att.push({ m: a.scarf ? 'scarf' : 'hat', M: mM(m, mT(0, D.headH * (a.scarf ? .5 : .82), a.scarf ? .0 : -.01)), tint: a.scarfC }); } } }
   HU.res = res;

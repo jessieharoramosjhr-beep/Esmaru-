@@ -160,7 +160,7 @@ HH.firstNight=(()=>{
         v.study=(v.study||0)+dt*(leaning?2:1);
         if(v.study>1.55)v.seen=true;
       }
-      const msg=r.danger>.6&&!v.known?'Oren is turning · crouch or ease back':v.shot==='hands'&&v.seen?'The cloth is tied with his teeth.':v.low?'Low behind the wall':'Right stick / drag to look · left stick / A D to lean · C / X / Y';
+      const msg=r.danger>.6&&!v.known?'Oren is turning · crouch or ease back':v.shot==='hands'&&v.seen?'Blood is soaking through Oren’s bandage.':v.low?'Low behind the wall':'Right stick / drag to look · left stick / A D to lean · C / X / Y';
       if(el('footer').textContent!==msg)el('footer').textContent=msg;
       if(r.elapsed>=r.lines[r.i][2]){
         if(++r.i===r.lines.length)return stopReel('heard');

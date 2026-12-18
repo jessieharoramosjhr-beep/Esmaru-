@@ -117,3 +117,9 @@ Read MISSION-CRAFT.md and LISUNA-DAYS.md sections 8–9. The island controller i
 ### Controller, second pass
 
 On 905357006 TRACK=1 passed from supper to the canoe, including real right-stick pan, crouch and lean with stationary feet at the fold. DAYS_FIXTURE=1 TRACK=1 LOST=1 CALL=1 started on the second morning and passed interrupt, concealment, abandonment, rescue by the ferry call, admission to Asha, and arrival as Mateo. This fixture skips the night. Use DAYS_FROM=search instead for a disk reload. Inspection at the first cell clipped into scenery in both runs. 055zzzc now searches for an open patch, both feet and the lens together when the scene opens. Check the new shot before publishing. The close-up of Oswin still needs the seat, the bowl and the reach checked on screen.
+
+### The two ends of the path
+
+[G] The reversed approach to the canoe in 055zzzb starts at the well and ends at the lookout. A search resumed at index zero was sending Lisuna back to the well, two metres above the drawn ground on 905357006. Use the final point. 052 now favours a clear ground-level lookout on that route. The spring meeting uses a nearby clear approach. See tests/lisuna-vigil.cjs and the new resumed-position check in lisuna-night.cjs. Recheck the heel on this build. Seven focused tests passed.
+
+The wrist mount in 031 supports keeping vessels level. 055zzzc gives Oswin a stone seat and a receiving gesture, a more legible bowl and stained bandage, and footings under the wall on slopes. Checked the bowl and seat visually on 905357006. Rerun TRACK=1 without CALL to let the bandage register. Recheck the jar at Asha’s door.

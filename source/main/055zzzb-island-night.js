@@ -520,7 +520,7 @@ HH.islandNight=(()=>{
     return {mix,observeScene,observeInput,scene,chase,follow,close,watch,travel,travelTo,checkpoint,
       setStage(fn,t){custom=fn;todFix=t??null},
       place(q,face){place(q);if(face)P.yaw=yaw(P,face)},
-      get site(){return {start,beach,ridge:ridge[0],land:shore.land,aulinai:site===shore.aulinai?site:null,sea}},setLamp(on){lamp=on},key:keysDown,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};
+      get site(){return {start,beach,ridge:ridge.at(-1),land:shore.land,aulinai:site===shore.aulinai?site:null,sea}},setLamp(on){lamp=on},key:keysDown,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};
   }
   return {begin,trace:()=>live?.trace?.(),get active(){return !!live},get marker(){return live?.marker}};
 })();

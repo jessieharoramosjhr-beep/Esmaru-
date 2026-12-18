@@ -16,6 +16,10 @@ for(const post of [undefined,'guard','alone']){
   };
   vm.runInNewContext(part('lookoutIndex','film')+part('watch16','unload')+code.slice(code.indexOf(' function nightSave('),code.indexOf(' HH.shore18={nightSave')),ctx);
   assert.equal(ctx.lookoutIndex(),12);
+  ctx.c117Gy=x=>x===12?18:20;
+  ctx.lisunaLensRoom=x=>x===13?-.5:2;
+  assert.equal(ctx.lookoutIndex(),14);
+  delete ctx.c117Gy;delete ctx.lisunaLensRoom;
   ctx.R.route[12].y=17.02;
   ctx.waterAt=x=>x===13;
   assert.equal(ctx.lookoutIndex(),14);

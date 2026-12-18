@@ -37,6 +37,11 @@ HH.lisunaDays=(()=>{
     A.T1[2]=-.24*k;A.T1[0]=-.16;A.ra=.51;A.rf=.98;A.rz=.22;A.H1[1]=.35*k;
   };
   C117_POSE.gnaw16=(A,D,k,t)=>{C117_POSE.sit(A,D);A.la=A.ra=1.05;A.lf=A.rf=2.05;A.lz=-.2;A.rz=.2;A.T1[0]=-.42;A.H1[0]=-.3+Math.sin(t*9)*.035;A.H1[1]=Math.sin(t*1.7)*.08};
+  C117_POSE.receive16=(A,D,k,t)=>{
+    C117_POSE.sit(A,D);
+    A.la=.46+.35*k;A.ra=.53+.29*k;A.lf=1.45-.48*k;A.rf=1.23-.4*k;
+    A.lz=-.14;A.rz=.16;A.T1[0]=-.08-.2*k;A.H1[0]=-.25+.12*k+.025*Math.sin(t*3);
+  };
   C117_POSE.tied16=(A,D,k,t)=>{C117_POSE.sit(A,D);A.la=A.ra=-.32;A.lf=A.rf=.45;A.lz=.1;A.rz=-.1;A.T1[0]=.08;A.H1[0]=.12;A.H1[1]=Math.sin(t*.6)*.35};
   C117_POSE.bite16=(A,D,k,t)=>{A.P0[0]=D.legLen*.7;A.legs=[.9,-1.4,.1,-.5];A.T1[0]=-.7;A.la=A.ra=1.2;A.lf=A.rf=.9;A.lz=-.15;A.rz=.15;A.H1[0]=.25+Math.sin(t*11)*.05};
   C117_POSE.ferry16=(A,D,k,t)=>{
@@ -82,13 +87,28 @@ HH.lisunaDays=(()=>{
   C117_BUILD.ashLeft16=d=>sole(d,-1);
   C117_BUILD.ashRight16=d=>sole(d,1);
   // [S] dry-stone corral about a metre high (Bethencourt Alfonso, via RAE "gambuesa"); [G] small, round, gate to the houses.
-  C117_BUILD.stoneRing16=d=>{for(let i=0;i<26;i++){if(i<2||i>24)continue;const a=i/26*Math.PI*2,v=(i%3)*.035,w=.26+(i*7%5)*.025;
-    mbEll(d,[Math.sin(a)*2.3,.24,Math.cos(a)*2.3],[w,.24,.22],[.33+v,.3+v,.27+v],5);
-    mbEll(d,[Math.sin(a+.12)*2.3,.62,Math.cos(a+.12)*2.3],[w*.85,.18,.19],[.3+v,.28+v,.26+v],5);
+  C117_BUILD.stoneRing16=d=>{for(let i=0;i<26;i++){if(i<2||i>24)continue;const a=i/26*Math.PI*2,v=(i%3)*.035,w=.34+(i*7%5)*.02;
+    // Key the bottom course into the sloping ground instead of leaving air beneath it.
+    const x=Math.sin(a)*2.3,z=Math.cos(a)*2.3;
+    mbCyl(d,[x,-1.05,z],[x,.24,z],.36,.32,7,[.225+v,.2+v,.18+v],false,i);
+    mbEll(d,[Math.sin(a)*2.3,.12,Math.cos(a)*2.3],[w,.43,.36],[.26+v,.235+v,.22+v],5,.24,i);
+    mbEll(d,[Math.sin(a+.12)*2.3,.62,Math.cos(a+.12)*2.3],[w*.96,.235,.31],[.3+v,.28+v,.26+v],5,.29,i+77);
     if(i%2)mbEll(d,[Math.sin(a-.05)*2.3,.86,Math.cos(a-.05)*2.3],[.18,.1,.16],[.36+v,.33+v,.3+v],4)}};
-  C117_BUILD.post16=d=>{mbCyl(d,[0,0,0],[0,1.25,0],.075,.06,7,[.31,.22,.14],true);mbCyl(d,[0,.42,0],[0,.46,0],.09,.09,7,[.62,.52,.36])};
-  C117_BUILD.band16=d=>{mbCyl(d,[0,-.07,0],[0,.06,0],.048,.044,8,[.66,.4,.33],true)};
-  C117_BUILD.bowl16=d=>{mbCyl(d,[0,0,0],[0,.07,0],.055,.1,9,[.37,.33,.2],true)};
+  C117_BUILD.post16=d=>{
+    mbEll(d,[0,.13,.29],[.34,.28,.32],[.24,.21,.2],5,.19,42);
+    mbEll(d,[0,.33,.29],[.35,.107,.32],[.33,.29,.27],6,.16,23);
+    mbCyl(d,[0,0,0],[0,1.25,0],.075,.06,7,[.31,.22,.14],true);mbCyl(d,[0,.42,0],[0,.46,0],.09,.09,7,[.62,.52,.36])};
+  C117_BUILD.band16=d=>{
+    mbCyl(d,[0,-.02,0],[0,.12,0],.06,.068,9,[.77,.62,.47],true);
+    mbCyl(d,[0,.008,0],[0,.065,0],.064,.07,9,[.42,.085,.055],false);
+    mbEll(d,[0,.058,-.055],[.041,.035,.037],[.64,.39,.27],5,.3);
+  };
+  C117_BUILD.bowl16=d=>{
+    mbCyl(d,[0,0,0],[0,.095,0],.074,.15,14,[.6,.285,.12],true);
+    mbCyl(d,[0,.084,0],[0,.102,0],.152,.152,14,[.78,.53,.28],true);
+    mbCyl(d,[0,.102,0],[0,.104,0],.133,.133,14,[.23,.075,.046],true);
+    mbEll(d,[.015,.107,0],[.092,.037,.071],[.35,.075,.05],5,.24);
+  };
   // A plant's gather prompt ("Dig bracken root") is world UI; it has no place over Lisuna's scenes.
   if(typeof findGather119==='function'){const g=findGather119;findGather119=function(){if(HH.islandNight?.active)return null;return g.apply(this,arguments)}}
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),yaw=(a,b)=>c117Yaw(b.x-a.x,b.z-a.z);
@@ -105,7 +125,7 @@ HH.lisunaDays=(()=>{
   // A clear view for a scene: no voxel at the lens, no trunk at or in front of it, line of sight to the subject.
   // Searched once per scene and cached; the shot then holds still, like the reshot supper (119.2).
   const views=new Map();let ring=null,flora=[],houses=[],hidden=[];
-  const BAND_HELD={hand:'l',m:'band16'},FEED_HELD=[BAND_HELD,{hand:'r',m:'bowl16'}],JAR_HELD={hand:'r',m:'workJug19',off:[0,-.05,.05]};
+  const BAND_HELD={hand:'l',m:'band16'},FEED_HELD=[BAND_HELD,{hand:'r',m:'bowl16',off:[0,-.093,0],upright:true}],JAR_HELD={hand:'r',m:'workJug19',off:[0,-.085,0],upright:true,grip:.36};
   // Scratch points, reused every frame: the subject, the look point, and up to two actors the lens must also see.
   const T={x:0,y:0,z:0},LOOK={x:0,y:0,z:0},SEEN=[{x:0,y:0,z:0},{x:0,y:0,z:0}];
   const at3=(o,x,y,z)=>{o.x=x;o.y=y;o.z=z;return o};
@@ -162,7 +182,7 @@ HH.lisunaDays=(()=>{
   function places(site){
     const start=site.start,homes=(CAMP70.homes||[]).map(h=>h.door).filter(Boolean);
     const walls=(CAMP70.homes||[]).map(h=>({x:h.x+(h.W||0)/2,z:h.z+(h.D||0)/2}));
-    const shore=HH.shore18.state(),spring=shore.route?.at(-1)||start;
+    const shore=HH.shore18.state();let spring=shore.route?.at(-1)||start;
     const near=(q,r)=>homes.some(d=>Math.hypot(d.x-q.x,d.z-q.z)<r);
     const trees=q=>{let n=0;for(const t of treeCanopies){if(!t.felled&&Math.abs(t.x-q.x)<11&&Math.abs(t.z-q.z)<11&&++n>=5)break}return n};
     const list=[],plants=typeof floraPlan90==='function'?floraPlan90()||[]:[];
@@ -172,6 +192,15 @@ HH.lisunaDays=(()=>{
     const bare=q=>!plants.some(f=>f.kind!=='rush'&&Math.abs(f.x-q.x)<3.4&&Math.abs(f.z-q.z)<3.4);
     flora=plants.filter(f=>f.kind!=='rush');houses=(typeof VALE63!=='undefined'&&VALE63.structures||[]).filter(h=>!h.removed&&h.W&&h.D)
       .map(h=>({x:h.x+h.W/2,z:h.z+h.D/2,r:h.style81?BERMR81+1:Math.max(h.W,h.D)/2+1.2}));
+    // The last route cell may sit on the well housing. Meet on the last
+    // clear piece of path leading to the water, keeping the well in the scene.
+    const well=spring;
+    for(let i=(shore.route?.length||0)-1;i>=0;i--){
+      const q=shore.route[i];if(dist(q,well)>7)break;
+      if(Math.abs(q.y-c117Gy(q.x,q.z))>.5||propsInWay(q.x,q.z,q))continue;
+      if(typeof lisunaLensRoom==='function'&&lisunaLensRoom(q.x,q.y+.8,q.z)<.7)continue;
+      spring=q;break;
+    }
     for(let r=16;r<=40;r+=3)for(let i=0;i<20;i++){
       const a=i*Math.PI/10+r*.31,q=dry(start.x+Math.sin(a)*r,start.z+Math.cos(a)*r);
       if(!q||near(q,10)||walls.some(c=>dist(c,q)<12)||dist(q,spring)<7||treeCanopies.some(t=>!t.felled&&Math.abs(t.x-q.x)<4.2&&Math.abs(t.z-q.z)<4.2)||!level(q)||!bare(q))continue;
@@ -245,7 +274,7 @@ HH.lisunaDays=(()=>{
       const F=L.fold,p=L.post,d=dist(P,F);
       if(d>45)return false;
       c117Put('stoneRing16',c117TRS(F.x,gy(F),F.z,L.face,0,0,1));
-      c117Put('post16',c117TRS(p.x,gy(p),p.z,0,0,0,1));
+      c117Put('post16',c117TRS(p.x,gy(p),p.z,L.face,0,0,1));
       return true;
     }
     // An actor with yaw θ faces (-sin θ, -cos θ) (c117Yaw). (sin face, cos face) runs from the post through the fold's
@@ -412,8 +441,8 @@ HH.lisunaDays=(()=>{
         const hand=v.shot==='hands',listening=v.shot==='girl';
         const lift=clamp(h.beat/1.45,0,1);
         const k=hand?lift:v.shot==='oswin'?1:0;
-        pale(p.x+u*.3,y,p.z+w*.3,a+Math.PI,v.shot==='oswin'?'tied16':'gnaw16',
-          {talk:h.talk('Oswin'),look:v.shot==='oswin'?.25*lift:.04,tilt:v.shot==='oswin'?.15*lift:0});
+        pale(p.x+u*.3,y,p.z+w*.3,a+Math.PI,hand||v.shot==='oswin'?'receive16':'gnaw16',
+          {k,talk:h.talk('Oswin'),look:v.shot==='oswin'?.25*lift:.04,tilt:v.shot==='oswin'?.15*lift:0});
         c117Cast('Oren Clay',p.x+u*1.38,y,p.z+w*1.38,a,'offer16',
           {talk:h.talk('Oren'),k,held:FEED_HELD,look:v.known&&!hand?.6:.04});
         c117Cast('Lisuna',P.x+.22*v.lean*w,P.y,P.z-.22*v.lean*u,yaw(P,p),v.low?'kneel':'wall16',
@@ -422,7 +451,7 @@ HH.lisunaDays=(()=>{
           view(h,'at-wall',at3(T,P.x,P.y+1.13,P.z),2.35,.5,a+2.4,.29);
         }else{
           const along=hand?.86:v.shot==='oren'?1.19:.52;
-          view(h,'fold-'+v.shot,at3(T,p.x+u*along,y+(hand?.54:.9),p.z+w*along),hand?1.65:2.42,hand?1.33:1.08,a+(hand?1.55:v.shot==='oren'?2.06:1.1),hand?.16:.21);
+          view(h,'fold-'+v.shot,at3(T,p.x+u*along,y+(hand?.68:.9),p.z+w*along),hand?1.65:2.42,hand?1.13:1.08,a+(hand?1.55:v.shot==='oren'?2.06:1.1),hand?.16:.21);
         }
       },.065);
       ctx.perform([

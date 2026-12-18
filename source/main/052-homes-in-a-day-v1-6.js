@@ -515,15 +515,24 @@
  // dry patch, including the last steps where Lisuna kneels opposite Ivo.
  function lookoutIndex(){
   const dry=p=>p&&p.y>SEA+1.5&&!waterAt(p.x,p.y,p.z);
-  let fallback=-1;
+  // A walkable point can be on top of a hut, or inside a tree mesh. Both
+  // leads need the same ash on the ground for the tracks to make sense.
+  let fallback=-1,level=-1;
   for(let i=0;i<R.route.length;i++){
     const q=R.route[i];
     if(Math.hypot(q.x-R.land.x,q.z-R.land.z)<12||!dry(q))continue;
     if(fallback<0)fallback=i;
     if(dry(R.route[i+1])&&dry(R.route[i+2])&&dry(R.route[i+3])&&
-       Math.abs(q.y-R.route[i+1].y)<.5&&Math.abs(q.y-R.route[i+2].y)<.5)return i;
+       Math.abs(q.y-R.route[i+1].y)<.5&&Math.abs(q.y-R.route[i+2].y)<.5){
+      if(level<0)level=i;
+      if(typeof c117Gy==='function'&&Math.abs(q.y-c117Gy(q.x,q.z))>.55)continue;
+      if(typeof lisunaLensRoom==='function'&&lisunaLensRoom(q.x,q.y+.9,q.z)<1.15)continue;
+      if(typeof VALE63!=='undefined'&&VALE63.structures?.some(h=>!h.removed&&h.W&&h.D&&
+        Math.hypot(q.x-h.x-h.W/2,q.z-h.z-h.D/2)<(h.style81?BERMR81:Math.max(h.W,h.D)/2)+2))continue;
+      return i;
+    }
   }
-  return fallback;
+  return level>=0?level:fallback;
  }
  function dawn(){
   // Only a completed vigil owns this objective. Existing saves and the title skip keep the original arrival.
