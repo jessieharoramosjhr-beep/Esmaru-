@@ -1,0 +1,529 @@
+/* =====================================================================================================================
+   055zzzc LISUNA_DAYS (HH.lisunaDays): Lisuna's act goes on after the first oar, for two more days, in the same world.
+   What:
+     - Day two, first light: she looks for Aulinai's prints. They lead uphill to Oren Clay's goat fold. Inside, Oren is
+       feeding Oswin Reed, his partner, Dara's brother, the ferryman the ledger says came back empty, turned. A cloth on
+       Oren's forearm is wet through. The barefoot walker Ivo heard on the cliff path last night was Oswin, not Aulinai.
+     - She keeps the secret (and promises to walk Asha the long way at dusk, because Asha's water path runs under the
+       fold), or she tells Dara, and must tell it with the right ending: only what she saw.
+     - A free interval: the day is hers. She walks where she likes, with no steering, and starts the next objective at
+       its marker. If she goes back to the first strand she can find Aulinai (no marker, no hint; the only way to know).
+     - Day three, the outcome is played, never narrated: walk Asha home the long way (stay with her: she carries a full
+       jar; leave her and she takes the short way under the fold, and someone is bitten, Asha or Lisuna), or lead Oswin
+       on a rope to the treeline at dawn with Oren and Dara (hurry and he balks; three failures offer Oren's pace).
+     - That night Ralena answers what happened, then the story goes back three nights to the first landing as Mateo.
+     - Later, in Mateo's time, once the island's clock has passed those days, Oren, Asha and Dara remember it in Keilan
+       (KEILAN72 phrases, remember68, event71), and Aulinai's body carries Lisuna's cape if she covered her face.
+   Why: docs/LISUNA-HANDOFF.md, first unfinished story task and checkpoints 2 to 4 (Jessie's constraints there).
+   Research: docs/LISUNA-DAYS.md (the fold: dry-stone corrals and cave pens [S]; Pale canon from the Game Bible 119.5 and
+   story/cast.json [S]; everything else marked [G] and flagged for Jessie).
+   Frame rules: companions follow a typed-array breadcrumb ring (no per-frame arrays); the scene props are four tiny
+   meshes built once; all of it runs only while the opening owns the clock.
+   ===================================================================================================================== */
+HH.lisunaDays=(()=>{
+  const LEGS=new Set(['search','dara','spring','dusk','escort','longway','rescue','treeline']);
+  // Poses on the shared rig through the cinema pose layer (poseBones:pose, 031). Hand-built until Jessie's clips arrive.
+  C117_POSE.feed16=(A,D,k,t)=>{C117_POSE.kneel(A,D);A.ra=.95;A.rf=.35;A.rz=.08;A.la=.55;A.lf=1.5;A.lz=-.25;A.T1[0]=-.3;A.H1[0]=-.32+Math.sin(t*.9)*.03};
+  C117_POSE.gnaw16=(A,D,k,t)=>{C117_POSE.sit(A,D);A.la=A.ra=1.05;A.lf=A.rf=2.05;A.lz=-.2;A.rz=.2;A.T1[0]=-.42;A.H1[0]=-.3+Math.sin(t*9)*.035;A.H1[1]=Math.sin(t*1.7)*.08};
+  C117_POSE.tied16=(A,D,k,t)=>{C117_POSE.sit(A,D);A.la=A.ra=-.32;A.lf=A.rf=.45;A.lz=.1;A.rz=-.1;A.T1[0]=.08;A.H1[0]=.12;A.H1[1]=Math.sin(t*.6)*.35};
+  C117_POSE.bite16=(A,D,k,t)=>{A.P0[0]=D.legLen*.7;A.legs=[.9,-1.4,.1,-.5];A.T1[0]=-.7;A.la=A.ra=1.2;A.lf=A.rf=.9;A.lz=-.15;A.rz=.15;A.H1[0]=.25+Math.sin(t*11)*.05};
+  C117_POSE.clutch16=(A,D,k,t)=>{C117_POSE.kneel(A,D);A.la=.9;A.lf=1.9;A.lz=-.55;A.ra=.55;A.rf=.5;A.T1[0]=-.45;A.H1[0]=-.2+Math.sin(t*5)*.02};
+  C117_POSE.lamp16=(A,D)=>{A.ra=.55;A.rf=1.05;A.rz=.18};
+  // [S] dry-stone corral about a metre high (Bethencourt Alfonso, via RAE "gambuesa"); [G] small, round, gate to the houses.
+  C117_BUILD.stoneRing16=d=>{for(let i=0;i<26;i++){if(i<2||i>24)continue;const a=i/26*Math.PI*2,v=(i%3)*.035,w=.26+(i*7%5)*.025;
+    mbEll(d,[Math.sin(a)*2.3,.24,Math.cos(a)*2.3],[w,.24,.22],[.33+v,.3+v,.27+v],5);
+    mbEll(d,[Math.sin(a+.12)*2.3,.62,Math.cos(a+.12)*2.3],[w*.85,.18,.19],[.3+v,.28+v,.26+v],5);
+    if(i%2)mbEll(d,[Math.sin(a-.05)*2.3,.86,Math.cos(a-.05)*2.3],[.18,.1,.16],[.36+v,.33+v,.3+v],4)}};
+  C117_BUILD.post16=d=>{mbCyl(d,[0,0,0],[0,1.25,0],.075,.06,7,[.31,.22,.14],true);mbCyl(d,[0,.42,0],[0,.46,0],.09,.09,7,[.62,.52,.36])};
+  C117_BUILD.band16=d=>{mbCyl(d,[0,-.07,0],[0,.06,0],.048,.044,8,[.66,.4,.33],true)};
+  C117_BUILD.bowl16=d=>{mbCyl(d,[0,0,0],[0,.07,0],.055,.1,9,[.37,.33,.2],true)};
+  // A plant's gather prompt ("Dig bracken root") is world UI; it has no place over Lisuna's scenes.
+  if(typeof findGather119==='function'){const g=findGather119;findGather119=function(){if(HH.islandNight?.active)return null;return g.apply(this,arguments)}}
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),yaw=(a,b)=>c117Yaw(b.x-a.x,b.z-a.z);
+  const pt=i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02});
+  function dry(x,z){
+    x=Math.floor(x);z=Math.floor(z);if(x<4||z<4||x>=SX-4||z>=SZ-4)return null;
+    const y=groundY(x,z)+1;if(y<=SEA+2||!standOK(x,y,z)||waterAt(x+.5,y,z+.5))return null;
+    return {x:x+.5,y:y+.02,z:z+.5};
+  }
+  function reachable(a,b){
+    const ids=findPath(a.x|0,a.y|0,a.z|0,nearGoal(b.x|0,b.z|0,b.y|0,2),b.x|0,b.y|0,b.z|0,20000);
+    return !!ids?.length;
+  }
+  // A clear view for a scene: no voxel at the lens, no trunk at or in front of it, line of sight to the subject.
+  // Searched once per scene and cached; the shot then holds still, like the reshot supper (119.2).
+  const views=new Map();
+  function clearView(x,y,z,t){
+    if(cameraBlocked63(x,y,z)||!lawLOS(x,y,z,t.x,t.y,t.z))return false;
+    for(const tr of treeCanopies){
+      if(tr.felled||Math.abs(tr.x-x)>12||Math.abs(tr.z-z)>12)continue;
+      for(let u=0;u<=.85;u+=.17){const px=x+(t.x-x)*u,pz=z+(t.z-z)*u;if(Math.abs(tr.x-px)<.9&&Math.abs(tr.z-pz)<.9)return false}
+    }
+    return true;
+  }
+  function view(h,key,t,d,hgt,prefer){
+    let v=views.get(key);
+    if(!v){
+      for(let k=0;k<14&&!v;k++){
+        // Eye height over the subject, and the lens between 0.8 m and 2.4 m above its own ground: no looking down a slope.
+        const a=prefer+(k%2?1:-1)*Math.ceil(k/2)*.42,r=d*(k>8?.75:1),x=t.x+Math.sin(a)*r,z=t.z+Math.cos(a)*r,y=t.y+hgt,g=c117Gy(x,z);
+        if(y-g>.8&&y-g<2.4&&clearView(x,y,z,t))v={x,y,z};
+      }
+      if(!v){const x=t.x+Math.sin(prefer)*d*.6,z=t.z+Math.cos(prefer)*d*.6;v={x,y:Math.max(t.y+hgt,c117Gy(x,z)+1.2),z}}
+      views.set(key,v);
+    }
+    h.camera(v.x,v.y,v.z,t);
+  }
+  function doorOf(name){
+    try{
+      const e=campaignPerson70(name),u=e&&uid68(e),h=(CAMP70.homes||[]).find(h=>h.residents?.includes(u));
+      const d=h?.door&&dry(h.door.x,h.door.z+.5);if(d)return d;
+      if(e)return dry(e.x,e.z);
+    }catch(_){}
+    return null;
+  }
+  // Places, from the generated terrain alone, so a reload finds the same ones.
+  function places(site){
+    const start=site.start,homes=(CAMP70.homes||[]).map(h=>h.door).filter(Boolean);
+    const walls=(CAMP70.homes||[]).map(h=>({x:h.x+(h.W||0)/2,z:h.z+(h.D||0)/2}));
+    const shore=HH.shore18.state(),spring=shore.route?.at(-1)||start;
+    const near=(q,r)=>homes.some(d=>Math.hypot(d.x-q.x,d.z-q.z)<r);
+    const trees=q=>{let n=0;for(const t of treeCanopies){if(!t.felled&&Math.abs(t.x-q.x)<11&&Math.abs(t.z-q.z)<11&&++n>=5)break}return n};
+    const list=[],plants=typeof floraPlan90==='function'?floraPlan90()||[]:[];
+    // Level ground for a ring of dry stone: every point of the wall within a block of the centre. No tree or plant inside.
+    const level=q=>{for(let i=0;i<8;i++){const a=i*Math.PI/4;if(Math.abs(groundY(Math.floor(q.x+Math.sin(a)*2.4),Math.floor(q.z+Math.cos(a)*2.4))+1-Math.floor(q.y))>1)return false}return true};
+    const bare=q=>!plants.some(f=>f.kind!=='rush'&&Math.abs(f.x-q.x)<3.4&&Math.abs(f.z-q.z)<3.4);
+    for(let r=16;r<=40;r+=3)for(let i=0;i<20;i++){
+      const a=i*Math.PI/10+r*.31,q=dry(start.x+Math.sin(a)*r,start.z+Math.cos(a)*r);
+      if(!q||near(q,10)||walls.some(c=>dist(c,q)<12)||dist(q,spring)<7||treeCanopies.some(t=>!t.felled&&Math.abs(t.x-q.x)<4.2&&Math.abs(t.z-q.z)<4.2)||!level(q)||!bare(q))continue;
+      q.s=(q.y-start.y)*1.4+trees(q)*1.2+Math.min(14,dist(q,site.beach))*.2-Math.abs(r-24)*.12;list.push(q);
+    }
+    list.sort((a,b)=>b.s-a.s);
+    let fold=null;
+    for(const q of list.slice(0,8))if(reachable(start,q)){fold=q;break}
+    fold||=dry(start.x+6,start.z+6)||{...start};
+    const face=yaw(fold,start),gate=dry(fold.x+Math.sin(face)*3,fold.z+Math.cos(face)*3)||{...fold};
+    const post={x:fold.x-Math.sin(face)*1.3,z:fold.z-Math.cos(face)*1.3};
+    // The treeline: the nearest standing tree well away from every door, uphill from the fold if it can be.
+    let edge=null,best=Infinity;
+    for(const t of treeCanopies){
+      if(t.felled)continue;const q={x:t.x,z:t.z};
+      if(near(q,24)||dist(q,fold)<14||dist(q,fold)>60)continue;
+      const s=dist(q,fold)-2*(groundY(t.x|0,t.z|0)-fold.y);
+      if(s<best){const d=dry(t.x+(fold.x-t.x)*.08,t.z+(fold.z-t.z)*.08);if(d&&reachable(fold,d)){best=s;edge=d}}
+    }
+    edge||=dry(fold.x-Math.sin(face)*22,fold.z-Math.cos(face)*22)||{...fold};
+    const asha=doorOf('Asha Wren')||{...start},dara=doorOf('Dara Wren')||{...start};
+    // The long way home from the spring keeps the fold behind the shoulder of the hill.
+    const mid={x:(spring.x+asha.x)/2,z:(spring.z+asha.z)/2},off=Math.atan2(mid.x-fold.x,mid.z-fold.z);
+    let wide=null;
+    for(const r of [14,11,8,5])if((wide=dry(mid.x+Math.sin(off)*r,mid.z+Math.cos(off)*r))&&reachable(spring,wide))break;
+    return {start,fold,gate,post,face,edge,spring,asha,dara,wide:wide||{...mid,y:spring.y},aulinai:site.aulinai};
+  }
+  // A companion walks Lisuna's own footsteps: a fixed ring of 96 points, written only when she has moved 40 cm.
+  function walker(){
+    const ring=new Float32Array(96*3);let head=0,count=0;
+    return {
+      reset(q){head=0;count=0;this.push(q,true)},
+      push(q,force){
+        const j=((head+95)%96)*3;
+        if(!force&&count&&Math.hypot(q.x-ring[j],q.z-ring[j+2])<.4)return;
+        ring[head*3]=q.x;ring[head*3+1]=q.y;ring[head*3+2]=q.z;head=(head+1)%96;count=Math.min(96,count+1);
+      },
+      // Move c along the trail towards the newest point at least gap metres behind Lisuna.
+      step(c,P,gap,speed,dt){
+        let tx=ring[((head+95)%96)*3],tz=ring[((head+95)%96)*3+2];
+        for(let n=1;n<=count;n++){
+          const j=((head-n+96)%96)*3;tx=ring[j];tz=ring[j+2];
+          if(Math.hypot(tx-P.x,tz-P.z)>=gap)break;
+        }
+        const dx=tx-c.x,dz=tz-c.z,d=Math.hypot(dx,dz);
+        if(Math.hypot(P.x-c.x,P.z-c.z)<gap||d<.05){c.mvf=Math.max(0,c.mvf-dt*3);return}
+        const k=Math.min(d,speed*dt)/d;c.x+=dx*k;c.z+=dz*k;c.y=c117Gy(c.x,c.z);
+        c.yaw=c117Yaw(dx,dz);c.anim+=dt*speed*5.2;c.mvf=Math.min(1,c.mvf+dt*3);
+      }
+    };
+  }
+  function play(ctx,resume){
+    const {story,island,scene,knock}=ctx;
+    const L=places(island.site);
+    const oswin=castDNA112('pale.oswin-reed','m');
+    // [S] reference art brief: chalk pale skin, ribs showing, rags of whatever they wore when they turned.
+    oswin.uid??=9160;Object.assign(oswin,{fat:.01,fit:.08,skinRGB:[.74,.72,.68]});
+    const trail=walker(),pal={x:0,y:0,z:0,yaw:0,anim:0,mvf:0},pal2={x:0,y:0,z:0,yaw:0,anim:0,mvf:0},pal3={x:0,y:0,z:0,yaw:0,anim:0,mvf:0};
+    const pale=(x,y,z,a,pose,o)=>{C117.cast.push(Object.assign({who:'Oswin Reed',dna:oswin,age:47,x,y,z,yaw:a,pose,k:0,pale:{uid:oswin.uid,k:['tilt']}},o||{}))};
+    const gy=q=>c117Gy(q.x,q.z);
+    let failures=0;
+    // The fold is heard before it is seen: the game's own goat recordings, by distance, stopped with the act.
+    const goats=new Audio('audio/amb/goats.mp3'),bleat=new Audio('audio/fauna/goat-bleat.mp3');
+    goats.loop=true;goats.volume=0;goats.play?.()?.catch?.(()=>{});
+    const hush=setInterval(()=>{if(!HH.islandNight.active){goats.pause();clearInterval(hush)}},1000);
+    // The fold is drawn whenever Lisuna is within sight of it, not only in its scenes.
+    function walls(){
+      const F=L.fold,p=L.post,d=dist(P,F);
+      goats.volume=clamp((S.volume??1)*.55*(1-d/40),0,1);
+      if(d>45)return false;
+      c117Put('stoneRing16',c117TRS(F.x,gy(F),F.z,L.face,0,0,1));
+      c117Put('post16',c117TRS(p.x,gy(p),p.z,0,0,0,1));
+      return true;
+    }
+    function inside(h,phase){
+      const p=L.post,py=gy(p),toPost=yaw(L.fold,p),ox=p.x+Math.sin(L.face)*.55,oz=p.z+Math.cos(L.face)*.55;
+      pale(p.x+Math.sin(L.face)*.3,py,p.z+Math.cos(L.face)*.3,L.face,phase==='feed'?'gnaw16':'tied16',{talk:h?.talk('Oswin')});
+      c117Cast('Oren Clay',ox,py,oz,toPost+Math.PI,phase==='peg'?'kneel':'feed16',{talk:h?.talk('Oren'),held:[{hand:'l',m:'band16'},...(phase==='feed'?[{hand:'r',m:'bowl16'}]:[])]});
+    }
+    function fold(h,phase){
+      walls();
+      const p=L.post,py=gy(p),toPost=yaw(L.fold,p),ox=p.x+Math.sin(L.face)*.55,oz=p.z+Math.cos(L.face)*.55;
+      if(phase==='attack'){
+        // The peg is out. He is on the path below the wall, over Asha.
+        const a=L.gate,ay=gy(a),back=L.face;
+        c117Cast('Asha Wren',a.x+Math.sin(back)*1.6,ay,a.z+Math.cos(back)*1.6,back+Math.PI,story.asha==='lisuna'?'kneel':'clutch16',{talk:h.talk('Asha')});
+        pale(a.x+Math.sin(back)*.6,ay,a.z+Math.cos(back)*.6,back,story.asha?'tied16':'bite16');
+        if(story.asha)c117Cast('Oren Clay',a.x-Math.sin(back)*.3,ay,a.z-Math.cos(back)*.3,back,'feed16',{talk:h.talk('Oren'),held:{hand:'l',m:'band16'}});
+        c117Put('workJug19',c117TRS(a.x+Math.sin(back+.6)*2.2,ay,a.z+Math.cos(back+.6)*2.2,1.4,1.57,0,1));
+        c117Cast('Lisuna',P.x,P.y,P.z,yaw(P,a),story.asha==='lisuna'?'clutch16':'watch',{talk:h.talk('Lisuna')});
+        view(h,'attack',{x:a.x+Math.sin(back),y:ay+.7,z:a.z+Math.cos(back)},3.3,.9,back+1.2);
+        return;
+      }
+      if(phase==='dawn'){
+        pale(p.x+Math.sin(L.face)*.3,py,p.z+Math.cos(L.face)*.3,L.face,'tied16');
+        c117Cast('Oren Clay',ox+Math.cos(L.face)*.8,py,oz-Math.sin(L.face)*.8,toPost+Math.PI,'watch',{talk:h.talk('Oren'),held:{hand:'l',m:'band16'}});
+        c117Cast('Dara Wren',L.gate.x+Math.cos(L.face)*1.2,gy(L.gate),L.gate.z-Math.sin(L.face)*1.2,yaw(L.gate,p),'watch',{talk:h.talk('Dara')});
+      }else inside(h,phase);
+      c117Cast('Lisuna',P.x,P.y,P.z,yaw(P,p),phase==='peg'?'kneel':'watch',{talk:h.talk('Lisuna'),look:-.08});
+      const mx=(P.x+p.x)/2,mz=(P.z+p.z)/2;
+      view(h,'fold-'+phase,{x:mx,y:py+.75,z:mz},3.4,.85,L.face+Math.PI/2);
+    }
+    function at(q,face){island.place(q,face);views.clear()}
+    // ---------- day two ----------
+    function morning(){
+      island.setStage(h=>{
+        const a=yaw(P,island.site.land);
+        c117Cast('Lisuna',P.x,P.y,P.z,a,'kneel',{talk:h.talk('Lisuna'),look:.1});
+        view(h,'morning',{x:P.x+Math.sin(a)*2,y:P.y+.7,z:P.z+Math.cos(a)*2},3.6,.75,a+Math.PI-.35);
+      },.27);
+      const dark=story.lamp==='dark'?'I put the lamp out last night. If she came home, she found the house dark.':'The lamp burned all night. Mother kept it. Nobody came to it.';
+      scene('First light','Lisuna','The boat is drawn up under the cliff. The men sleep in a row beside it like fish on a rack.\n\n'+dark+'\n\nIvo heard bare feet on the path. She always walked on the outside edge of her feet.','grief',[
+        ['Look for her prints in the ash.',()=>search(false)]
+      ]);
+    }
+    function search(resume){
+      if(!resume)ctx.checkpoint('search');
+      ctx.travel('search',L.gate,{from:resume?island.site.ridge:null,chapter:'THE SECOND MORNING',goal:'Follow the bare prints',hint:'They go uphill, away from the water. Away from the houses.',tod:.29,reach:2.2,
+        cast(){if(walls()&&dist(P,L.fold)<26)inside(null,'feed')}},()=>prints());
+    }
+    function prints(){
+      at(L.gate,L.post);island.setStage(h=>fold(h,'feed'),.31);
+      scene('Where the goats sleep','Lisuna','The prints end at Oren’s fold. Long toes. The weight on the outside edge, but heavier than hers. A man’s.\n\nInside the wall someone is eating. Someone else is humming to him, the way you hum to a child with a fever.','fear',[
+        ['Look over the wall.',()=>bowl(false)],
+        ['Knock twice on the gatepost.',()=>{knock();bowl(true)}]
+      ]);
+    }
+    function bowl(knocked){
+      story.foldKnock=knocked;
+      scene('The bowl','Oren',(knocked?'The humming stops. Oren is on his feet before the second knock, between me and the post.\n\n':'Oren turns. He doesn’t stand. He doesn’t hide the bowl.\n\n')+'Oswin Reed. I carried stones to his grave with Dara when I was nine. There is a cloth around Oren’s forearm, tied with his teeth. It is wet through.\n\n“Keremili tohuka. The goats are afraid. They won’t go in the far corner any more.”','fear',[
+        ['“How long?”',()=>{
+          scene('The bowl','Oren','“He came up the ferry path the spring after they threw him in. He knew the knot on my door. What should I have done, Lisuna? Barred it? Said his name and sent him off to the trees?”\n\nOswin says, very clearly, “Oren. Did you keep it dry?”','grief',[
+            ['“Was it him on the cliff path last night?”',walker1]
+          ]);
+        }]
+      ]);
+    }
+    function walker1(){
+      scene('The bowl','Oren','“The peg came out of the post after moonrise. I found him above the landing, below Ivo, sitting where you’d been. I think he was following you.”\n\nIt wasn’t her on the path. It was never her.','grief',[
+        ['Keep his secret. Help Oren drive the peg.',()=>{story.fold='kept';peg()}],
+        ['“Dara has to know. He’s her brother.”',()=>{story.fold='told';tell()}]
+      ]);
+    }
+    function peg(){
+      island.setStage(h=>fold(h,'peg'),.33);
+      knock();setTimeout(knock,900);
+      scene('The peg','Oren','We drive it with a stone, the two of us. Wood on wood. He flinches at every blow and then he hums it back to us.\n\n“Asha takes the water down past this wall at dusk. Walk her home the long way. A few days. Don’t tell her why.”\n\n“Tami romatha.” The rope holds. He says it like a prayer.','guard',[
+        ['Promise him.',()=>free('spring')]
+      ]);
+    }
+    function tell(){
+      scene('The bowl','Oren','He looks at me for a long time.\n\n“Then you tell her. Not your mother. Not Willa. You. And you tell it the way Dara wants things told: only what you saw.”','grief',[
+        ['Go to the Potter’s House.',()=>daraLeg(false)]
+      ]);
+    }
+    function daraLeg(resume){
+      if(!resume)ctx.checkpoint('dara');
+      ctx.travel('dara',L.dara,{from:resume?L.gate:null,chapter:'THE SECOND MORNING',goal:'Find Dara at the Potter’s House',hint:'She will be at the door with the ferry knots. She always is, at this hour.',tod:.34,reach:2.4},()=>{
+        at(L.dara,L.fold);
+        island.setStage(h=>{
+          const d=L.dara,a=yaw(P,L.fold);
+          c117Cast('Dara Wren',d.x+Math.sin(a)*1.3,gy(d),d.z+Math.cos(a)*1.3,a+Math.PI,'watch',{talk:h.talk('Dara')});
+          c117Cast('Lisuna',P.x,P.y,P.z,a,'watch',{talk:h.talk('Lisuna')});
+          view(h,'dara',{x:d.x+Math.sin(a)*.65,y:gy(d)+1.1,z:d.z+Math.cos(a)*.65},2.9,.4,a+Math.PI/2);
+        },.36);
+        scene('The ferry knot','Dara','“Lisuna. You have the face people bring to this door when the count is wrong.”\n\nShe holds up the knot she is tying. “Say it the way you saw it. Only what you saw.”','guard',[
+          ['Tell it with -tha. The post, the bowl, Oren’s arm.',()=>account('seen')],
+          ['“He asked for you.”',()=>account('kind')]
+        ]);
+      });
+    }
+    function account(how){
+      story.account=how;
+      scene('The ferry knot','Dara',how==='seen'?'I tell her. The prints, the wall, the bowl, the cloth on Oren’s arm. I don’t say he asked for anyone.\n\nShe finishes the knot. Pulls it tight with her teeth.\n\n“At first light I’ll say his name. Bring a lamp.”':'She doesn’t look up.\n\n“Did you see him say it, or do you want him to have said it?”\n\nThen, quieter: “It doesn’t matter. At first light I’ll say his name. Bring a lamp.”','grief',[
+        ['Leave her with the knots.',()=>free('dusk')]
+      ]);
+    }
+    // ---------- the free interval ----------
+    function free(id,resume){
+      if(!resume)ctx.checkpoint(id);
+      const kept=id==='spring',dest=kept?L.spring:L.gate;
+      const site=L.aulinai;
+      ctx.travel(id,dest,{from:resume?(kept?L.gate:L.dara):null,free:true,chapter:kept?'THE THIRD DAY · YOUR TIME':'THE SECOND DAY · YOUR TIME',
+        goal:kept?'Meet Asha at the spring before dusk':'Be at Oren’s fold before first light',
+        hint:'The day is yours. Walk where you like. Go to the marker when you are ready.',tod:kept?.46:.52,reach:2.4,
+        cast(){if(walls()&&!kept&&dist(P,L.fold)<26)inside(null,'tied')},
+        tick(dt,P){
+          // No marker and no hint: only a player who goes back to the black sand finds her.
+          if(!site||story.strand)return;
+          if(Math.hypot(P.x-site.x-.5,P.z-site.z-.5)<4.2&&lawLOS(P.x,P.y+1.4,P.z,site.x+.5,site.y+.3,site.z+.5))return 'strand';
+        }
+      },r=>{
+        if(r==='strand')return strand(id);
+        if(kept)spring();else dawn();
+      });
+    }
+    function strand(id){
+      const s=L.aulinai;at({x:P.x,y:P.y,z:P.z},{x:s.x+.5,z:s.z+.5});
+      island.setStage(h=>{
+        const x=s.x+.5,z=s.z+.5,y=c117Gy(x,z),a=yaw(P,{x,z});
+        C117.cast.push({who:'Aulinai',dna:s.dna,age:19,x,y,z,yaw:a+1.2,pose:'lie',k:0,pale:{uid:s.dna?.uid??19,k:['tilt']}});
+        c117Cast('Lisuna',P.x,P.y,P.z,a,story.strand==='sat'?'kneel':'grieve',{talk:h.talk('Lisuna')});
+        view(h,'strand',{x:(x+P.x)/2,y:y+.35,z:(z+P.z)/2},3,1.1,a+Math.PI-.7);
+      },id==='spring'?.46:.52);
+      scene('The first strand','Lisuna','Boot prints. More than I can count, all round her, and the drag of the boat.\n\nTwo knots of my cord are still on her wrist. One has almost worked loose. She came down to the sand because I was on it.','grief',[
+        ['Cover her face with your cape.',()=>{story.strand='cape';strandAfter(id)}],
+        ['Sit with her until the tide turns.',()=>{story.strand='sat';strandAfter(id)}]
+      ]);
+    }
+    function strandAfter(id){
+      scene('The first strand','Lisuna',story.strand==='cape'?'I can’t carry her. I can’t even say who did this, not in any language Mother taught me.\n\nThe cape is the one she always said made me look like a goat.':'The water comes up to her heels and goes back. I stay until it stops coming.\n\nI tell her about the boat. I tell her I didn’t follow it.','grief',[
+        ['Get up.',()=>free(id,false)]
+      ]);
+    }
+    // ---------- day three, kept: the long way ----------
+    function spring(){
+      at(L.spring,L.wide);
+      island.setStage(h=>{
+        const q=L.spring,a=yaw(q,L.wide);
+        c117Cast('Asha Wren',q.x+Math.sin(a+1.6)*1.1,gy(q),q.z+Math.cos(a+1.6)*1.1,a-1.6,'carry',{talk:h.talk('Asha'),held:{hand:'r',m:'workJug19',off:[0,-.05,.05]}});
+        c117Cast('Lisuna',P.x,P.y,P.z,a+1.6,'watch',{talk:h.talk('Lisuna')});
+        view(h,'spring',{x:q.x,y:q.y+1,z:q.z},2.8,.45,a);
+      },.66);
+      scene('The long way','Asha','“Two evenings you’ve been waiting for me at the spring. Dara says you’re courting me. I told her you’re too serious to court anyone.”\n\nShe lifts the jar onto her hip. It’s full to the lip.','warm',[
+        ['Walk her home the long way.',()=>escort('escort',false)]
+      ]);
+    }
+    function escort(id,resume){
+      if(!resume)ctx.checkpoint(id);
+      const first=id==='escort',dest=first?L.wide:L.asha,start=resume?(first?L.spring:L.wide):null;
+      if(first||resume){const a=start||L.spring;Object.assign(pal,{x:a.x+.8,y:gy(a),z:a.z,yaw:0,anim:0,mvf:0});trail.reset(start||P);}
+      let away=0,said=0;
+      const lines=['“Why are we going round by the stones?”','“My arms are going to fall off, Lisuna.”','“If this is about the Castilians, they’re on the beach. Not up here.”'];
+      ctx.travel(id,dest,{from:start,chapter:'THE THIRD EVENING',goal:'Walk Asha home the long way',hint:'She carries a full jar. Stay with her.',tod:first?.68:.71,reach:2.6,
+        cast(h){walls();c117Cast('Asha Wren',pal.x,pal.y,pal.z,pal.yaw,null,{anim:pal.anim,mvf:pal.mvf,spd:pal.mvf*1.2,held:{hand:'r',m:'workJug19',off:[0,-.05,.05]}})},
+        // [G] A full water jar walks slower than a person: she keeps 1.5 m/s. She will not arrive for you.
+        hold:()=>dist(P,pal)>3.2,
+        tick(dt,P,leg){
+          trail.push(P);trail.step(pal,P,1.4,1.5,dt);
+          const d=dist(P,pal);away=d>9?away+dt:Math.max(0,away-dt);
+          said+=dt;if(said>7){said=0;leg.hint=lines[(Math.random()*lines.length)|0]}
+          if(d>6)leg.hint='“Lisuna, wait for me!” · Asha carries a full jar';
+          if(d>9)leg.hint='Asha has stopped. “I’m taking the short way!” · Go back to her';
+          if(away>4)return 'left';
+        }
+      },r=>{
+        if(r==='left'){story.asha='left';return shortWay()}
+        if(first)return escort('longway',false);
+        story.asha='safe';home();
+      });
+    }
+    function home(){
+      at(L.asha,L.fold);
+      island.setStage(h=>{
+        const q=L.asha,a=yaw(P,L.fold);
+        c117Cast('Asha Wren',q.x+Math.cos(a)*1.2,gy(q),q.z-Math.sin(a)*1.2,a-1.57,'carry',{talk:h.talk('Asha'),held:{hand:'r',m:'workJug19',off:[0,-.05,.05]}});
+        c117Cast('Lisuna',P.x,P.y,P.z,a+1.57,'watch',{talk:h.talk('Lisuna')});
+        view(h,'home',{x:q.x,y:q.y+1.05,z:q.z},2.8,.45,a+Math.PI);
+      },.73);
+      scene('The long way','Asha','She sets the jar down at her door and looks back up the hill, at the goat fold, for a long moment.\n\n“You walked me round that wall like it was a grave. I’m not going to ask tonight.” She picks the jar up again. “Tomorrow you’re going to tell me.”','guard',[
+        ['Go home to Mother.',ending]
+      ]);
+    }
+    function shortWay(){
+      island.setStage(h=>{const a=yaw(P,L.fold);c117Cast('Lisuna',P.x,P.y,P.z,a,'watch',{});view(h,'short',{x:P.x+Math.sin(a)*1.5,y:P.y+1.2,z:P.z+Math.cos(a)*1.5},2.6,.4,a+Math.PI)},.7);
+      scene('The short way','Lisuna','Behind me, a long way behind: “I’m not walking round the whole hill for your nerves.”\n\nShe’s taken the path under the fold. The goats are screaming.','fear',[
+        ['Run.',()=>rescue(false)]
+      ]);
+    }
+    function rescue(resume){
+      if(!resume)ctx.checkpoint('rescue');
+      ctx.travel('rescue',L.gate,{from:resume?L.spring:null,chapter:'THE THIRD EVENING',goal:'Get to Asha',hint:'The path under the goat fold. Run.',tod:.72,reach:2.6,cast:walls},()=>attack());
+    }
+    function attack(){
+      at(L.gate,L.fold);story.asha=null;
+      bleat.volume=clamp((S.volume??1)*.8,0,1);bleat.play?.()?.catch?.(()=>{});
+      island.setStage(h=>fold(h,'attack'),.74);
+      scene('The peg','Lisuna','The peg is in the grass. Oswin is on her. The jar has rolled down into the thorns.\n\nAsha isn’t screaming. She’s saying his name, his house name, over and over, the way you’d wake someone.','fear',[
+        ['Pull Asha clear.',()=>bitten('asha')],
+        ['Put your arm between them.',()=>bitten('lisuna')]
+      ]);
+    }
+    function bitten(who){
+      story.asha=who;
+      scene('The peg','Oren',(who==='asha'?'I drag her back by her cloak. Not fast enough. His teeth close on her forearm and let go.\n\n':'I put my arm in his mouth. It doesn’t hurt yet. Then it does.\n\n')+'Oren comes over the wall with the rope. He gets it round Oswin’s chest and pulls him back against the post, talking, talking, in the voice for the goats.\n\n“Tami romatha. Tami romatha.” It isn’t true any more.','grief',[
+        [who==='asha'?'Bind Asha’s arm. Take her to Lina.':'Hide your arm. Take Asha home.',ending]
+      ]);
+    }
+    // ---------- day three, told: the treeline ----------
+    function dawn(){
+      at(L.gate,L.post);island.setStage(h=>fold(h,'dawn'),.222);
+      scene('Before first light','Dara','Dara is already at the wall. She hasn’t slept. Oren has the rope around Oswin’s waist and the end around his own good wrist.\n\n“Walk in front with the lamp,” Dara says. “He follows a light. They all do.”','grief',[
+        ['Take the lamp. Lead them to the trees.',()=>treeline(false)]
+      ]);
+    }
+    function treeline(resume){
+      if(!resume)ctx.checkpoint('treeline');
+      let tension=0;
+      const from=L.gate;Object.assign(pal,{x:from.x,y:gy(from),z:from.z,anim:0,mvf:0});Object.assign(pal2,pal);Object.assign(pal3,pal);trail.reset(from);
+      ctx.travel('treeline',L.edge,{from,chapter:'THE THIRD MORNING',goal:'Lead Oswin to the treeline',hint:'Walk. He pulls when you hurry.',tod:.232,reach:2.4,
+        cast(h){
+          walls();
+          pale(pal.x,pal.y,pal.z,pal.yaw,null,{anim:pal.anim,mvf:pal.mvf,spd:pal.mvf});
+          c117Cast('Oren Clay',pal2.x,pal2.y,pal2.z,pal2.yaw,null,{anim:pal2.anim,mvf:pal2.mvf,spd:pal2.mvf,held:{hand:'l',m:'band16'}});
+          c117Cast('Dara Wren',pal3.x,pal3.y,pal3.z,pal3.yaw,null,{anim:pal3.anim,mvf:pal3.mvf,spd:pal3.mvf});
+          // The lamp she carries: a small kept light at her hand, cheap (one glow, one light).
+          const lx=P.x+Math.sin(P.yaw+.5)*.32,lz=P.z+Math.cos(P.yaw+.5)*.32;
+          c117Put('glow',c117TRS(lx,P.y+.95,lz,0,0,0,.4),{add:true,tint:K117.glass,a:.6});c117Light(lx,P.y+1,lz,4,[1,.5,.2],.9,true);
+        },
+        tick(dt,P,leg){
+          trail.push(P);trail.step(pal,P,1.5,2.4,dt);trail.step(pal2,P,2.7,2.4,dt);trail.step(pal3,P,4.1,2.4,dt);
+          const fast=Math.hypot(P.vx,P.vz)>2.1;
+          tension=Math.max(0,Math.min(1.6,tension+dt*(fast?.9:-.5)));
+          leg.hint=tension>.8?'The rope goes tight. Oren digs his heels in · slow down':tension>0?'Easy. He is looking at the lamp.':'Walk. He pulls when you hurry.';
+          if(tension>=1.6)return 'balked';
+        }
+      },r=>{
+        if(r==='balked'){
+          failures++;
+          return scene('Mission failed','The treeline','Oswin sits down in the path and won’t move. When Oren pulls, he pulls back, and Oren goes down on the stones with the rope round his wrist. Dara gets them both up. Nobody speaks.','fear',[
+            ['Retry from the fold.',()=>treeline(false)],
+            ...(failures>=3?[['Let Oren set the pace.',()=>{story.pace='oren';edge()}]]:[])
+          ]);
+        }
+        edge();
+      });
+    }
+    function edge(){
+      at(L.edge,L.fold);
+      island.setStage(h=>{
+        const q=L.edge,a=yaw(L.fold,q),side=a+Math.PI/2;
+        pale(q.x+Math.sin(a)*2.2,gy(q),q.z+Math.cos(a)*2.2,a+(story.treeline?0:Math.PI),story.treeline?null:'watch');
+        c117Cast('Dara Wren',q.x+Math.sin(a)*.9,gy(q),q.z+Math.cos(a)*.9,a,'watch',{talk:h.talk('Dara')});
+        c117Cast('Oren Clay',q.x+Math.sin(side)*1.1,gy(q),q.z+Math.cos(side)*1.1,a,story.treeline==='home'?'watch':'grieve',{talk:h.talk('Oren'),held:{hand:'l',m:'band16'}});
+        c117Cast('Lisuna',P.x,P.y,P.z,a,'lamp16',{talk:h.talk('Lisuna')});
+        c117Light(P.x,P.y+1,P.z,4,[1,.5,.2],.8,true);
+        view(h,'edge',{x:q.x+Math.sin(a),y:gy(q)+1.1,z:q.z+Math.cos(a)},3.3,.45,a+Math.PI-.75);
+      },.245);
+      scene('The treeline','Dara','Dara takes the rope off him herself. She stands close enough to smell. She says his true name. I’m not meant to hear it, so I don’t.\n\nHe stops humming. He looks at the lamp, then at Oren, then he walks into the trees as if someone called him for supper.','grief',[
+        ['Leave the bowl at the trees.',()=>{story.treeline='bowl';after()}],
+        ['Take Oren home.',()=>{story.treeline='home';after()}]
+      ]);
+    }
+    function after(){
+      scene('The treeline','Oren',story.treeline==='bowl'?'I set Oren’s bowl on a root where the light comes through. Oren watches me do it and doesn’t say anything.\n\n“Nuvetan olvunsa toliltha.” He went to the woods. I saw it. He says it to the trees, not to me.':'I take his good arm. He lets me. Halfway down he stops and unties the cloth and looks at what’s under it, as if it belongs to somebody else.\n\n“You told it right,” he says. “I hate that you told it right.”','grief',[
+        ['Go home to Mother.',ending]
+      ]);
+    }
+    // ---------- the end of her act ----------
+    function ending(){
+      at(L.start,null);
+      island.setStage(h=>{
+        const x=L.start.x,z=L.start.z,y=gy(L.start);
+        c117Cast('Lisuna',x-.58,y,z,-Math.PI/2,'kneel',{talk:h.talk('Lisuna'),look:.12});
+        c117Cast('Mira Vale',x+.58,y,z,Math.PI/2,'kneel',{talk:h.talk('Ralena')});
+        c117Light(x,y+.5,z+.5,5,[1,.51,.21],1,true);
+        h.camera(x+.18,y+1.32,z+2.6,{x,y:y+.96,z});
+      },.86);
+      const fold=story.fold==='told'?(story.account==='seen'?'“Dara came to me after. She said you told it with the right endings. She didn’t say anything else. From Dara that is a great deal.”':'“Dara says you told her he asked for her. Did he?”'):
+        story.asha==='safe'?'“Asha came by. She asked me why my daughter walks her home like a guard. I told her you were eighteen and strange.”':
+        story.asha==='asha'?'“Lina has Asha’s arm in the sameli smoke. Asha won’t say who did it. Lina says she looks at you when she doesn’t say it.”':
+        '“Hold out your arm.”\n\nI don’t.\n\n“Don’t lie to the keeper of names, Lisuna. I can smell the cloth.”';
+      const lost=story.strand?'\n\nI tell her about the black sand. She closes her eyes. “Then she isn’t missing. I will move her name.”':'\n\nShe doesn’t ask about Aulinai. She sets the bread out anyway. Two pieces.';
+      scene('Three nights','Ralena',fold+lost,'grief',[
+        ['Three nights earlier, at the first landing · Mateo',()=>{remember();goats.pause();ctx.finish()}]
+      ]);
+    }
+    // The people who were there remember it in their own records (remember68) and the island's (event71).
+    function remember(){
+      const note=(name,text)=>{try{const e=campaignPerson70(name);if(e)remember68(e,'lisunaDays',text,0)}catch(_){}};
+      if(story.fold==='kept')note('Oren Clay','Lisuna found Oswin at the fold and kept it. She helped me drive the peg.');
+      if(story.fold==='told'){note('Oren Clay','Lisuna told Dara about Oswin. She told it right.');note('Dara Wren',story.account==='seen'?'Lisuna told me about my brother with the right endings.':'Lisuna said my brother asked for me. Nobody saw that.')}
+      if(story.asha==='safe')note('Asha Wren','Lisuna walked me home round the goat fold and would not say why.');
+      if(story.asha==='asha')note('Asha Wren','Oswin bit me on the path under the fold. Lisuna knew he was there.');
+      if(story.asha==='lisuna')note('Asha Wren','Lisuna put her arm between Oswin and me.');
+      try{event71('lisunaDays',{fold:story.fold,asha:story.asha||null,treeline:story.treeline||null,strand:story.strand||null})}catch(_){}
+    }
+    // ---------- resume from a checkpoint ----------
+    if(!resume)return morning();
+    ({search:()=>search(true),dara:()=>daraLeg(true),spring:()=>free('spring',true),dusk:()=>free('dusk',true),
+      escort:()=>escort('escort',true),longway:()=>escort('longway',true),rescue:()=>rescue(true),treeline:()=>treeline(true)})[resume]();
+  }
+  // ---------- later, in Mateo's time: the island remembers ----------
+  // Only once his clock has passed the days she lived (her act ran ahead of his landing by up to three days).
+  const W=(f,lemma,sfx)=>({f,lemma,sfx:sfx||[]});
+  const LINES=[
+    {id:'orenKept',k:'Tami romatha. Si ma tole.',gloss:'rope bind-witnessed. you not go',en:'The rope holds. I saw it. Do not go there.',use:'Oren Clay, after Lisuna kept the fold (Jessie to check)',
+      words:[W('Tami','tami'),W('romatha','roma',['tha']),W('Si','si'),W('ma','ma'),W('tole','tole')]},
+    {id:'orenTold',k:'Nuvetan olvunsa toliltha.',gloss:'the-Pale forest-at go-past-witnessed',en:'The Pale one went to the woods. I saw it.',use:'Oren Clay, after the treeline (Jessie to check)',
+      words:[W('Nuvetan','nuvetan'),W('olvunsa','olvun',['sa']),W('toliltha','tole',['il','tha'])]},
+    {id:'ashaLong',k:'Lisuna tano tolmira evaliltha.',gloss:'Lisuna long path-by walk-past-witnessed',en:'Lisuna walked the long way. I saw it.',use:'Asha Wren, walked home safe (Jessie to check)',
+      words:[W('Lisuna','Lisuna'),W('tano','tano'),W('tolmira','tolmi',['ra']),W('evaliltha','eval',['il','tha'])]},
+    {id:'ashaBlood',k:'Nen nute vosa aatha.',gloss:'my hand blood be-witnessed',en:'There is blood on my hand. I saw it.',use:'Asha Wren, bitten under the fold (Jessie to check)',
+      words:[W('Nen','ne',['n']),W('nute','nute'),W('vosa','vosa'),W('aatha','aa',['tha'])]},
+    {id:'daraTrue',k:'Lisuna aano leniltha.',gloss:'Lisuna true say-past-witnessed',en:'Lisuna told it true. I heard it myself.',use:'Dara Wren, after the right endings (Jessie to check)',
+      words:[W('Lisuna','Lisuna'),W('aano','aano'),W('leniltha','lenu',['il','tha'])]}
+  ];
+  try{for(const p of LINES)if(!KEILAN72.phrases.some(q=>q.id===p.id))KEILAN72.phrases.push(p)}catch(_){}
+  const spoken={};let acc=0,cache=null,cacheDay=-1,cacheAge=0;
+  function speaker(){
+    // The shore state is a copy; read it once a day or every half minute, never every tick.
+    if(cacheDay===dayCount&&(cacheAge+=1)<30)return cache;
+    cacheDay=dayCount;cacheAge=0;
+    return cache=lines();
+  }
+  function lines(){
+    if(!HH.shore18.active())return null;
+    const s=HH.shore18.state(),r=s.lisuna;
+    if(!r||!r.fold||r.pending||dayCount<s.firstArrival+2)return null;
+    if(r.fold==='kept')return r.asha==='safe'?[['Oren Clay','orenKept'],['Asha Wren','ashaLong']]:r.asha?[['Oren Clay','orenKept'],['Asha Wren','ashaBlood']]:[['Oren Clay','orenKept']];
+    return [['Oren Clay','orenTold'],...(r.account==='seen'?[['Dara Wren','daraTrue']]:[])];
+  }
+  HH.on('tick:after',dt=>{
+    if(!running||inMenu||paused||(acc+=dt)<1)return;acc=0;
+    let list;try{list=speaker()}catch(_){return}
+    if(!list)return;
+    for(const [name,id] of list){
+      if(spoken[id]===dayCount)continue;
+      const e=campaignPerson70(name);
+      if(!e||e.dead||e.hidden||Math.hypot(e.x-P.x,e.z-P.z)>6)continue;
+      if(islanderSay72(e,id)){spoken[id]=dayCount;try{event71('lisunaDaysSpoke',{line:id,x:e.x,z:e.z})}catch(_){}}
+      return;
+    }
+  },{id:'lisuna-days/remember',owner:'claudeA',order:180297});
+  // Aulinai's body keeps the cape Lisuna laid over her face.
+  const check=HH.firstStrand.check;
+  HH.firstStrand.check=function(shore){
+    const before=!!shore?.aulinai?.found,r=check.apply(this,arguments);
+    if(!before&&shore?.aulinai?.found&&shore.lisuna?.strand==='cape')toast('firstStrand2','Someone has laid a goatskin cape over her face. It has been weighted at the corners with stones.',7000);
+    return r;
+  };
+  HH.on('extLoad:after',()=>{cacheDay=-1},{id:'lisuna-days/load',owner:'claudeA',order:180298});
+  return {play,owns:leg=>LEGS.has(leg),lines:LINES};
+})();

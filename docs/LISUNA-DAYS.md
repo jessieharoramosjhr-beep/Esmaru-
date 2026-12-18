@@ -1,0 +1,129 @@
+# Lisuna's days: the fold, the long way and the treeline
+
+Lisuna's act no longer cuts to Mateo after the first oar. She plays two more days on the same island, then the story
+goes back three nights to the first landing as Mateo. Code: `source/main/055zzzc-lisuna-days.js` (with small hooks in
+`055zzz6` and `055zzzb`). Tests: `tests/lisuna-days.cjs`, `tests/lisuna-night.cjs`.
+
+Claims are tagged **[S]** (sourced: research, the briefs, story/cast.json or Jessie's direction) or **[G]** (a game
+inference). Everything marked [G] is a proposal for Jessie to confirm or replace.
+
+## 1. What Jessie asked for [S]
+
+From docs/LISUNA-HANDOFF.md ("Story constraints from Jessie"):
+
+- Stay with Lisuna for a full first act over several days, with exploration between missions.
+- Once a mission starts, finish it or retry, with a skip after repeated failures.
+- The next morning's search leads to a household secretly feeding a turned loved one. Let Lisuna conceal it at a real
+  risk to someone else. Show the outcome in play and let later dialogue remember it.
+- Aulinai is killed by Gil and the crew after Lisuna leaves the first strand. Only a player who goes back to the first
+  strand finds her: no quest marker, no reveal, no living reunion.
+- A person sharing shelter with a Pale loved one must feed them regularly. The Pale are still human, remember their
+  lives and need human flesh.
+
+## 2. Who the household is
+
+- **[S] story/cast.json:** Oswin Reed (pale.oswin-reed) is Dara's brother; Oren loved him. Ferryman; "brought the last
+  ferry home; the ledger says it came back empty. Thrown in the water." Never counted. His true name is in the cast
+  file and is never shown in the game.
+- **[S] 033 (voices at the door, Jessie 25 Nov 2026):** Oswin's voice calls at the Reed House door to Oren: "Oren. Did
+  you keep it dry? Let me in." Hope is stronger than the Keeping when a household still thinks the person is only
+  missing. Nothing quiets a voice except someone who loved them saying the true name.
+- **[S] Game Bible 119.5:** flesh only; a bond starts with feeding.
+- **[S] KEILAN72 / LISUNA.md:** Oren Clay is the herder (goats on the slope); his voice: "I carry what I am given. I do
+  not always like what is inside."
+- **[G] So the household is Oren and Oswin.** Oren kept him in the goat fold above the houses and fed him from his own
+  forearm (a cloth tied with his teeth, wet through). This is the one canon pairing of a living caretaker and a turned
+  partner that is not already placed in the woods or at the Quiet Hearth. **Jessie to confirm.**
+- **[G] The barefoot walker** Ivo heard on the cliff path on the first night, which Lisuna hoped was Aulinai, was
+  Oswin, out of the fold after the peg came loose. This fits the timeline: Aulinai was already dead on the first strand.
+
+## 3. The fold [S] and how it is drawn [G]
+
+- **[S]** Pre-Hispanic Canarian livestock was kept at least partly in corrals, sometimes in the caves people lived in;
+  herds also moved across the land (Gobierno de Canarias, *La ganadería canario-amazigh*,
+  [docx](https://www3.gobiernodecanarias.org/medusa/ecoescuela/eeducacion/files/formidable/5/cd-34-0000147-articulo-enciclopedico-complejo-historia-ganaderia.docx)).
+  Gran Canaria is the island where farming outweighed herding.
+- **[S]** *Gambuesa*: a large corral of dry stone where goats are shut in once rounded up, possibly a pre-Hispanic word;
+  Bethencourt Alfonso describes double dry-stone walls about a metre high
+  ([RAE, Diccionario histórico del español de Canarias: gambuesa](https://www.rae.es/tdhle/gambuesa)). The *apañada*
+  round-up with dogs ([RAE: apañada](https://www.rae.es/tdhle/apanada)) is still held on Fuerteventura and is
+  described as going back to the majos ([ULPGC](https://accedacris.ulpgc.es/bitstream/10553/119103/1/ApanadaJaney.pdf)).
+- **[S]** Animal pens are identified in Gran Canarian sites by dung micromorphology and biomarkers (La Fortaleza,
+  [PMC10897890](https://pmc.ncbi.nlm.nih.gov/articles/PMC10897890)); indigenous goats show continuity from Roman times
+  with North African lineages ([iScience 2025, ULPGC](https://accedacris.ulpgc.es/bitstream/10553/156318/1/1-s2.0-S2589004225020322-main.pdf)).
+  Overview: [Mitchell 2024, Journal of Archaeological Research](https://link.springer.com/article/10.1007/s10814-023-09186-y).
+- **[G]** The game's fold is a small round dry-stone wall (two courses, about 0.9 m), its gap facing the houses, with a
+  tethering post. It is chosen from the terrain: dry, uphill of the Reed House, near trees, away from doors and the
+  spring, and reachable by the pathfinder, so a reload finds the same place.
+- **Gap:** no source found for the size of a single household's goat pen, or for tethering posts.
+
+## 4. The days, as played [G]
+
+Day two, first light. From the cliff watch, Lisuna follows the bare prints uphill (a guided leg). At the fold she looks
+over the wall or knocks twice. Oren is feeding Oswin. She keeps the secret or tells Dara.
+
+- **Kept:** she helps drive the peg back in (wood on wood, the knocks again). Oren asks her to walk Asha the long way at
+  dusk, because Asha's water path runs under the wall. The risk is Asha's, not Lisuna's.
+- **Told:** Oren makes her be the one to tell Dara. Dara wants it told her way, with -tha: only what Lisuna saw. Lisuna
+  can do that, or tell her "He asked for you", which nobody saw.
+
+The free interval. The day is hers: no steering, no exposure, the marker only shows where the next objective starts.
+If she walks back to the first strand she can find Aulinai there: no marker and no hint. She covers her face with her
+cape, or sits with her until the tide turns.
+
+Day three, the outcome is played:
+
+- **Kept, the long way:** Asha carries a full jar at 1.5 m/s and will not be rushed. The leg does not end at her door
+  until Asha has caught up. Leave her more than 9 m behind for 4 s and she takes the short way under the fold. Lisuna
+  runs back to find Oswin loose and on her, and chooses who takes the bite: Asha, or her own arm. Oren gets the rope
+  round him. If Lisuna stays with her, Asha gets home and says she will want the reason tomorrow.
+- **Told, the treeline:** at dawn Lisuna carries the lamp and leads. Oswin follows on a rope, with Oren and Dara behind.
+  Hurrying tightens the rope until he sits down in the path: mission failed, retry from the fold, and after three
+  failures "Let Oren set the pace". At the trees Dara says his true name (Lisuna does not hear it, so neither does the
+  player) and he walks into the woods. Lisuna leaves Oren's bowl on a root or takes Oren home.
+
+That night Ralena answers what happened (Asha's visit, Lina smoking Asha's arm, Lisuna's hidden arm, or Dara's verdict on
+the endings) and, if Lisuna found Aulinai: "Then she isn't missing. I will move her name." Then: "Three nights earlier,
+at the first landing · Mateo".
+
+## 5. The time shift and later dialogue [G]
+
+- Lisuna's act runs up to three days ahead of Mateo's landing. First contact (055h) still reads only her first night,
+  which Mateo's timeline has reached.
+- Everything from her days waits for his clock. From `firstArrival + 2`, Oren, Asha and Dara each speak once a day when
+  he is near them, in Keilan through KEILAN72 (bubble, first-time gloss, word learning):
+  - Oren, kept: *Tami romatha. Si ma tole.* "The rope holds. I saw it. Do not go there."
+  - Oren, told: *Nuvetan olvunsa toliltha.* "The Pale one went to the woods. I saw it."
+  - Asha, walked home: *Lisuna tano tolmira evaliltha.* "Lisuna walked the long way. I saw it."
+  - Asha, bitten: *Nen nute vosa aatha.* "There is blood on my hand. I saw it."
+  - Dara, told with -tha: *Lisuna aano leniltha.* "Lisuna told it true. I heard it myself."
+  All five passed `tools/keilan/check.cjs` (lexicon, endings, sound rules). They still need Jessie's check.
+- At the end of her act each witness gets a memory (remember68) and the island an event (event71).
+- If Lisuna covered Aulinai's face, Mateo finds the body with "a goatskin cape over her face, weighted at the corners
+  with stones".
+
+## 6. Show it in all four [G]
+
+- **Gameplay:** keep or tell; a free day; the escort and the rope are real movement checks with a fail-forward branch
+  (Asha left behind) and a retry-with-skip mission (the treeline).
+- **Animation:** new pose layers on the shared rig through the cinema pose hook (`poseBones:pose`): `feed16` (Oren
+  kneeling, holding out the bowl), `gnaw16` (Oswin hunched over his hands), `tied16` (sitting at the post, arms back,
+  head turning), `bite16` (the lunge), `clutch16` (holding a bitten arm), `lamp16` (carrying the lamp). Companions walk
+  in Lisuna's own footsteps. Small meshes, built once: the stone ring, the post, the stained arm cloth, the bowl. All
+  hand-built until Jessie's mocap arrives.
+- **Dialogue:** every beat has its lines; Keilan lines are listed above; English stands in for Keilan in the chapter.
+- **Sound and look:** the knocks (the peg, the gatepost), the time of day per beat (first light 0.27 to 0.36, the free
+  afternoon 0.46 to 0.52, dusk 0.66 to 0.74, dawn 0.24, night 0.86), a carried lamp light at dawn.
+
+## 7. Gaps and questions for Jessie
+
+- Is Oren and Oswin the right household? The alternatives in canon are already placed in the woods (Corran, Elin,
+  Wenna) or are living hybrids (Amara, Toma, Linnet).
+- Does a Pale bite infect? The game draws no sickness from it yet. Asha's or Lisuna's bite should feed into SICK16 once
+  Jessie decides (cold hands, sleepless nights, voices, as the art brief describes turning).
+- What does Dara do about the ledger once she knows her brother came home? (Her goal is the true ferry account.)
+- Should Oswin's voice at the Reed House door stop after the treeline? (033 says a voice is quieted by someone who loved
+  him saying the true name, which Dara does.) Not wired yet.
+- The free interval runs while the daytime simulation is paused, so villagers stand still. A living afternoon needs the
+  day simulation to run under Lisuna without autosaving her as the founder.
+- No mocap for any of the new poses.

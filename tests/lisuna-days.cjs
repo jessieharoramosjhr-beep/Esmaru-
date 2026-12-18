@@ -1,0 +1,126 @@
+// Run from the repository root: node tests/lisuna-days.cjs
+// Drives HH.lisunaDays (055zzzc) through every branch without a renderer: the fold kept or told, the long way kept,
+// Asha left behind (both bites), the treeline with a balk and Oren's pace after three failures, the first strand found
+// in the free interval, every checkpoint resumed, and the island remembering only after Mateo's clock passes the days.
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
+const code=fs.readFileSync('source/main/055zzzc-lisuna-days.js','utf8');
+assert.doesNotMatch(code,/new Array|\[\]\.concat/);
+function world(){
+  const hooks=[];
+  const ctx={
+    SX:256,SZ:256,SEA:17,dayCount:1,running:true,inMenu:false,paused:false,
+    P:{x:100,y:20,z:100,vx:0,vz:0,yaw:0},
+    C117:{cast:[]},C117_POSE:{kneel(){},sit(){}},C117_BUILD:{},K117:{glass:[1,1,1]},
+    treeCanopies:Array.from({length:40},(_,i)=>({x:60+i*3,z:150,felled:false})),
+    CAMP70:{homes:[{door:{x:100,z:96},residents:[1]},{door:{x:120,z:96},residents:[2]},{door:{x:80,z:96},residents:[3]}]},
+    groundY:(x,z)=>19+Math.max(0,(150-z))*0+Math.floor(Math.max(0,z-100)/10),standOK:()=>true,waterAt:()=>false,
+    findPath:()=>[1,2,3],nearGoal:()=>()=>true,lawLOS:()=>true,cameraBlocked63:()=>false,mbEll(){},floraPlan90:()=>[],
+    c117Yaw:(x,z)=>Math.atan2(x,z),c117Gy:()=>20,c117Put(){},c117TRS:()=>0,c117Cast(){},c117Light(){},
+    mbBox(){},mbCyl(){},castDNA112:()=>({}),uid68:e=>e.uid,
+    campaignPerson70:n=>({'Asha Wren':{uid:3,x:80,z:97,v:{}},'Dara Wren':{uid:2,x:120,z:97,v:{}},'Oren Clay':{uid:1,x:100,z:97,v:{}}})[n]||null,
+    remember68:(e,k,t)=>ctx.memories.push(t),event71:(k,d)=>ctx.events.push([k,d]),
+    islanderSay72:(e,id)=>(ctx.said.push(id),true),toast:(id,t)=>ctx.toasts.push(t),
+    KEILAN72:{phrases:[]},memories:[],events:[],said:[],toasts:[],
+    setTimeout(){},setInterval:()=>0,clearInterval(){},clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),S:{volume:1},Audio:function(){this.play=()=>Promise.resolve();this.pause=()=>{}},Math,JSON,Float32Array,Object,Set,Array,
+    HH:{islandNight:{active:true},on:(e,f,o)=>hooks.push([e,f,o]),firstStrand:{check:s=>{if(s?.aulinai)s.aulinai.found=true}},
+      shore18:{active:()=>true,state:()=>JSON.parse(JSON.stringify(ctx.shore))}},
+    shore:{firstArrival:1,route:[{x:100,y:20,z:130}],lisuna:null,aulinai:{x:150,y:18,z:60,dna:{uid:4}}}
+  };
+  ctx.globalThis=ctx;
+  vm.runInNewContext(code,ctx);
+  for(const [,,o] of hooks)assert.ok(['claudeA','claudeB','sol','bea','codex','mantecas','claude1','claude2','lead'].includes(o.owner));
+  ctx.hooks=hooks;
+  return ctx;
+}
+// One playthrough. picks: label patterns chosen in order; legs: what each leg does (tick script or arrival).
+function playthrough(picks,legs={},resume){
+  const w=world(),story={lamp:'shielded'},log=[],cps=[];let finished=false,stageFn=null;
+  const island={
+    site:{start:{x:100,y:20,z:100},beach:{x:100,y:18,z:40},ridge:{x:90,y:22,z:60},land:{x:95,y:18,z:45},aulinai:w.shore.aulinai,sea:[0,-1]},
+    place(q){Object.assign(w.P,{x:q.x,y:q.y??20,z:q.z})},
+    setStage(fn){stageFn=fn},
+    travelTo(){throw new Error('days must use ctx.travel')}
+  };
+  const helpers={camera(){},light(){},beat:1,talk:()=>false};
+  let options=[];
+  const ctx={story,island,
+    scene(title,speaker,text,mood,opts){log.push(title);options=opts;stageFn?.(helpers)},
+    knock(){},el:()=>({}),clock:()=>99,
+    checkpoint:leg=>cps.push(leg),
+    travel(id,dest,o,done){
+      log.push('leg:'+id);
+      const script=legs[id];
+      const trail={hint:o.hint};
+      if(script){
+        for(const p of script){
+          Object.assign(w.P,p);o.cast?.(helpers);
+          const r=o.tick?.(p.dt||.1,w.P,trail);
+          if(r!==undefined)return done(r);
+        }
+      }
+      Object.assign(w.P,{x:dest.x,y:dest.y,z:dest.z,vx:0,vz:0});o.cast?.(helpers);done(false);
+    },
+    finish(){finished=true}
+  };
+  w.HH.lisunaDays.play(ctx,resume);
+  for(const pick of picks){
+    const i=options.findIndex(([label])=>pick.test(label));
+    assert.ok(i>=0,'no choice '+pick+' in '+options.map(o=>o[0]).join(' | ')+' after '+log.at(-1));
+    options[i][1]();
+  }
+  return {w,story,log,cps,finished};
+}
+// Day two kept, the long way walked with Asha the whole way.
+{
+  const r=playthrough([/prints/,/over the wall/,/How long/,/cliff path/,/Keep his secret/,/Promise/,/long way/,/Mother/,/first landing/]);
+  assert.ok(r.finished);assert.equal(r.story.fold,'kept');assert.equal(r.story.asha,'safe');
+  assert.deepEqual(r.cps,['search','spring','escort','longway']);
+  assert.ok(r.log.includes('Where the goats sleep')&&r.log.includes('Three nights'));
+  assert.ok(r.w.memories.some(m=>/round the goat fold/.test(m)));
+  assert.equal(r.w.events.at(-1)[0],'lisunaDays');
+}
+// Kept, Asha left behind on the long way: she takes the short way. Both outcomes of the bite.
+for(const who of ['asha','lisuna']){
+  const run=[];for(let i=0;i<60;i++)run.push({x:100,z:130+i*.6,vx:0,vz:5,dt:.1});
+  const r=playthrough([/prints/,/Knock/,/How long/,/cliff path/,/Keep his secret/,/Promise/,/long way/,/Run/,who==='asha'?/Pull Asha/:/arm between/,/Asha/,/first landing/],{escort:run});
+  assert.ok(r.finished);assert.equal(r.story.asha,who);assert.equal(r.story.foldKnock,true);
+  assert.deepEqual(r.cps,['search','spring','escort','rescue']);
+  assert.ok(r.w.memories.some(m=>who==='asha'?/bit me/.test(m):/arm between/.test(m)));
+}
+// Told: Dara with the right endings, three balks on the rope, then Oren's pace; the bowl at the trees.
+{
+  const fast=[{x:100,z:100,vx:4,vz:0,dt:.5},{x:102,z:100,vx:4,vz:0,dt:.5},{x:104,z:100,vx:4,vz:0,dt:.5},{x:106,z:100,vx:4,vz:0,dt:.5}];
+  const w0=playthrough([/prints/,/over the wall/,/How long/,/cliff path/,/Dara has to know/,/Potter/,/right endings|-tha/,/Leave her/,/lamp/,/Retry/,/Retry/,/Oren set the pace/,/bowl/,/Mother/,/first landing/],{treeline:fast});
+  assert.ok(w0.finished);assert.equal(w0.story.fold,'told');assert.equal(w0.story.account,'seen');
+  assert.equal(w0.story.treeline,'bowl');assert.equal(w0.story.pace,'oren');
+  assert.equal(w0.log.filter(t=>t==='Mission failed').length,3);
+  assert.deepEqual(w0.cps,['search','dara','dusk','treeline','treeline','treeline']);
+}
+// Told kindly; walked at Oren's pace without a balk; Oren taken home; the strand found on the free day.
+{
+  const slow=[{x:100,z:100,vx:1,vz:0,dt:.5},{x:101,z:100,vx:1,vz:0,dt:.5}];
+  const strand=[{x:150.5,y:18,z:62,dt:.1}];
+  const r=playthrough([/prints/,/over the wall/,/How long/,/cliff path/,/Dara has to know/,/Potter/,/asked for you/,/Leave her/,/cape/,/Get up/,/lamp/,/Take Oren home/,/Mother/,/first landing/],{treeline:slow,dusk:strand});
+  assert.ok(r.finished);assert.equal(r.story.account,'kind');assert.equal(r.story.strand,'cape');assert.equal(r.story.treeline,'home');
+  assert.ok(r.log.includes('The first strand'));
+  assert.deepEqual(r.cps,['search','dara','dusk','dusk','treeline']);
+  // Later, in Mateo's time: nothing on the landing day, Oren on the third; Aulinai's cape on the strand.
+  const w=r.w,tick=w.hooks.find(([e,,o])=>e==='tick:after'&&o.id==='lisuna-days/remember')[1];
+  w.shore.lisuna={...r.story};w.P={x:100,y:20,z:97};
+  w.dayCount=2;tick(1.2);assert.deepEqual(w.said,[]);
+  w.dayCount=3;tick(1.2);assert.deepEqual(w.said,['orenTold']);
+  tick(1.2);assert.deepEqual(w.said,['orenTold'],'once a day');
+  const shore={aulinai:{found:false},lisuna:{strand:'cape'}};w.HH.firstStrand.check(shore);
+  assert.match(w.toasts.at(-1),/goatskin cape/);
+}
+// Every checkpoint resumes into its own leg, and only days legs are claimed.
+{
+  const w=world();
+  for(const leg of ['search','dara','spring','dusk','escort','longway','rescue','treeline'])assert.ok(w.HH.lisunaDays.owns(leg));
+  for(const leg of ['lamp','home','weaver','ridge'])assert.ok(!w.HH.lisunaDays.owns(leg));
+  for(const leg of ['search','dara','spring','dusk','escort','longway','rescue','treeline']){
+    const r=playthrough([],{},leg);assert.equal(r.log[0],'leg:'+leg,leg);
+  }
+  assert.equal(w.KEILAN72.phrases.length,5);
+}
+console.log('PASS kept, left behind (both bites), told with balks and skip, strand, resume and later memory');

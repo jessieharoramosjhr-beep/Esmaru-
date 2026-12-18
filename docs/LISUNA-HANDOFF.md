@@ -8,7 +8,7 @@ Continue on `gameplay/first-light-landing`. Read AGENTS.md and CLAUDE.md, then d
 
 Checked origin/main at `bfe4374`. Its five newer commits concern phone title, loading and QA. They have not been merged here. Preserve local QA edits when reconciling. Rebuild from source after integrating the new title modules.
 
-**First unfinished story task** — Replace the handoff immediately after the first oar in `vigil()` with a playable morning search for Aulinai. Keep Lisuna in control. The current build still goes straight from that scene to Mateo's entire film. The multi-day act, free exploration intervals, household and short film fragments are still to be built. Do not mistake the existing vigil for the end of her act.
+**Lisuna's days (done this pass, branch `claude/kind-lamport-ep47pd`)** — After the first oar the button is now "Stay until first light". Her act goes on for two more days in `055zzzc-lisuna-days.js`: the bare prints lead to Oren's goat fold, where he feeds Oswin (turned); keep it or tell Dara; a free interval (no steering) in which the first strand can be found, unmarked; day three is played (walk Asha the long way, or lead Oswin to the treeline on a rope, retry and skip after three); Ralena answers; then "Three nights earlier, at the first landing · Mateo" plays Mateo's film as before. Later dialogue: Oren, Asha and Dara speak Keilan lines once Mateo's clock passes `firstArrival + 2`; Aulinai's body carries Lisuna's cape. Research, design and the questions for Jessie: docs/LISUNA-DAYS.md. The household (Oren and Oswin) is a proposal from canon, flagged for Jessie.
 
 The checkpoint rule landed in `eb665b0` in both root instruction files. Every agent working from this branch must update this handoff in each checkpoint and push each coherent piece immediately to this side branch. Verify the remote hash. Keep main untouched. Use source/main and rebuild the bundle. Never hand-edit the generated bundle.
 
@@ -30,6 +30,8 @@ The checkpoint rule landed in `eb665b0` in both root instruction files. Every ag
 - `65b0f34` embeds The Lamp Stays Lit in game/lisuna-opening.mp4. The original video stream hash matched. The score measured −20.6 LUFS integrated and −6.4 dB true peak. See tools/lisuna/score.py. Movement, crouch, brawl and carry changes through `d6a568f` passed gait and virtual controller checks. Low running extrapolates from captured poses. See qa/lisuna/low-run.png and qa/shoulder-step.png.
 
 ## Suggested next checkpoints [G]
+
+Items 2, 3 and 5 below are largely done by 055zzzc (see "Lisuna's days" above and docs/LISUNA-DAYS.md). What remains of them: the free interval still runs with the day simulation paused (villagers stand still); a Pale bite feeds no sickness yet; Oswin's door voice is not quieted after the treeline; and item 4 (Mateo's film cut into fragments) is untouched.
 
 1. Verify the alternate path, then test a real browser reload mid-leg. For path stalls log the seed, P, route progress and marker. Inspect the lamp and cliff framing. Check the crouch exposure threshold and skip after three failures.
 2. Extend depart and island.travel with a free interval after the vigil. Disable steering in free movement. Let the player manually start the next objective and pathfind from their current location. Handle gamepad, keyboard and touch. Preserve pending state on reload. Resolve the optional strand encounter while daytime simulation is suspended.

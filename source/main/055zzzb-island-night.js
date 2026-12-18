@@ -54,7 +54,7 @@ HH.islandNight=(()=>{
     const marker={title:'Follow Aulinai',person:0,auto837:true};
     const act={camera:null,marker:null,shot:{dur:1,act117:stage}};
     let speech=0,mood='',mode='home',title='',speaker='',time=0,beat=0,progress=0,last=performance.now(),lost=false;
-    let gaze=0;
+    let gaze=0,custom=null,todFix=null;
     const canoe=HH.canoe18.state().boat;
     let seen={...runner},blind=0,control=null,drag=null,look=0,tilt=0,seaTime=0;
     const held=new Set(),crew=CREW112.map(n=>campaignPerson70(n)).filter(Boolean);
@@ -77,6 +77,11 @@ HH.islandNight=(()=>{
     function stage(){
       for(const e of crew)C117.hid.push(e);
       if(girl)C117.hid.push(girl);
+      // Later days (055zzzc) stage their own scenes in the same world, with the same camera rules.
+      if(custom&&mode==='halt'){
+        custom(helpers);
+        return {tod:todFix??.3,grade:'none'};
+      }
       if(mode==='halt'&&title==='The first oar'&&canoe){
         // Keep the cliff in both shots. Cut from Lisuna to the very same tied canoe Mateo inherits.
         const q=route[end],x=q.x,z=q.z,y=c117Gy(x,z),a=yaw(q,canoe);
@@ -117,6 +122,7 @@ HH.islandNight=(()=>{
         }
         if(trail){
           const q=route[end];
+          trail.cast?.(helpers,route,end);
           if(stop==='lamp'&&lamp&&dist(P,q)<30)light(q);
           if(stop==='ridge'||stop==='weaver'){
             const who=stop==='ridge'?'Ivo Reed':'Asha Wren';
@@ -145,7 +151,7 @@ HH.islandNight=(()=>{
         const offset=lawLOS(x,y+1.35,z,x-dx*1.5-dz*.65,y+1.7,z-dz*1.5+dx*.65)?1.5:.3;
         act.camera={x:x-dx*offset-dz*.65,y:y+(CB.crouch?1.55:1.95),z:z-dz*offset+dx*.65,yaw:angle+look,pitch:-.12+tilt};
       }
-      return {tod:chapter?(stop==='ridge'?.242:stop==='weaver'?.21:.68):mode==='home'?.57:.545,grade:'none'};
+      return {tod:trail?.tod??(chapter?(stop==='ridge'?.242:stop==='weaver'?.21:.68):mode==='home'?.57:.545),grade:'none'};
     }
     function light(q){
       const floor=c117Gy(q.x,q.z),h=floor+.61;
@@ -154,6 +160,7 @@ HH.islandNight=(()=>{
       c117Put('glow',c117TRS(q.x,h+.16,q.z,0,0,0,.65),{add:true,tint:K117.glass,a:.55});
       c117Light(q.x,h+.33,q.z,5,[1,.46,.16],1,true);
     }
+    const helpers={camera,light,yaw,dist,get beat(){return beat},talk:who=>speaker===who&&beat<speech,get P(){return P}};
     function draw(){
       HU.builds=0;buildBudget();render();
     }
@@ -223,6 +230,24 @@ HH.islandNight=(()=>{
       place(route[0]);P.yaw=yaw(P,route[Math.min(2,end)]);last=performance.now();
       guide(route[Math.min(5,end)]);
     }
+    // A leg to any place on the island (055zzzc): from where Lisuna stands, solved by the same pathfinder.
+    // free: no steering assist and no exposure, the marker only says where the next objective starts.
+    // tick(dt) may end the leg early with a result; cast(helpers) draws companions every frame;
+    // hold() keeps the leg open at the destination (a companion who has not caught up).
+    function travelTo(id,dest,o,done){
+      const from=o.from||{x:P.x,y:P.y,z:P.z},x=dest.x|0,y=dest.y|0,z=dest.z|0;
+      const ids=findPath(from.x|0,from.y|0,from.z|0,nearGoal(x,z,y,2),x,y,z,30000);
+      const link=ids?.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}))||[];
+      route=walkableLeg([{x:from.x,y:from.y,z:from.z},...link,{x:dest.x,y:dest.y,z:dest.z}]);
+      end=route.length-1;progress=0;stop=id;custom=null;
+      chapter=o.chapter||'';
+      trail={goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95};
+      document.body.classList.add('pursuit16');mode='chase';sound();controls(true);
+      FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18;
+      if(o.from)place(from);else{furthest=0;stuck=0}
+      P.yaw=yaw(P,route[Math.min(2,end)]);last=performance.now();
+      guide(trail.free?route[end]:route[Math.min(5,end)]);
+    }
     function checkpoint(state){
       // Persist the founder's spawn and inventory, never the temporary actor.
       const pos={...P},low=CB.crouch;
@@ -241,7 +266,7 @@ HH.islandNight=(()=>{
       if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>.72;P.yaw-=right*dt*2.5;P.pitch=clamp(P.pitch-dz(ax[3]||0)*dt,-.7,.4);
       // Sliding back and forth at a corner is movement but not route progress.
       // Only a newly reached cell or deliberate manual steering resets the timer.
-      const guided=inp.mz>.3&&!right&&Math.abs(inp.mx)<.25&&!(lost&&seen.reached&&!trail);
+      const guided=inp.mz>.3&&!right&&Math.abs(inp.mx)<.25&&!(lost&&seen.reached&&!trail)&&!trail?.free;
       const ahead=Math.min(end,progress+3);
       let best=Infinity,cell=progress;
       for(let i=Math.max(0,progress-2);i<=ahead;i++){
@@ -273,14 +298,16 @@ HH.islandNight=(()=>{
       }
       recoveryHeld=recover;
       if(trail){
+        const early=trail.tick?.(dt,P,trail);
+        if(early!==undefined){const leg=trail;trail=null;restore();mode='halt';leg.done(early);return}
         const d=dist(P,route[end]),danger=stop==='ridge'&&d<14;
         if(danger){
           const loud=!CB.crouch||Math.hypot(P.vx,P.vz)>2.7;
           trail.exposure=clamp(trail.exposure+dt*(loud?1:-.55),0,1.45);
           trail.hint=loud?'Ivo signals down · B / C crouch · ease the stick':'Stay below the skyline · approach Ivo quietly';
         }
-        guide(route[Math.min(progress+5,end)]);draw();guideTick837();
-        if(trail.exposure>=1.45||(d<1.95&&Math.abs(P.y-route[end].y)<2.2)){
+        guide(trail.free?route[end]:route[Math.min(progress+5,end)]);draw();guideTick837();
+        if(trail.exposure>=1.45||(d<(trail.reach||1.95)&&Math.abs(P.y-route[end].y)<2.2&&!trail.hold?.())){
           const leg=trail;trail=null;restore();mode='halt';leg.done(leg.exposure>=1.45);
         }
         return;
@@ -318,7 +345,10 @@ HH.islandNight=(()=>{
       tilt=clamp(tilt-dt*(dz(g?.axes[3]||0)+(drag?drag.dy/100:0)),-.28,.52);
     }
     if(window.__HH_TEST)act.trace=()=>({seed:SEED,stop,progress,furthest,stuck,near:route.slice(progress,progress+4)});
-    return {scene,chase,follow,close,watch,travel,checkpoint,setLamp(on){lamp=on},key:keysDown,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};
+    return {scene,chase,follow,close,watch,travel,travelTo,checkpoint,
+      setStage(fn,t){custom=fn;todFix=t??null},
+      place(q,face){place(q);if(face)P.yaw=yaw(P,face)},
+      get site(){return {start,beach,ridge:ridge[0],land:shore.land,aulinai:site===shore.aulinai?site:null,sea}},setLamp(on){lamp=on},key:keysDown,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};
   }
   return {begin,trace:()=>live?.trace?.(),get active(){return !!live},get marker(){return live?.marker}};
 })();

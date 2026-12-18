@@ -36,7 +36,7 @@ const server=http.createServer((req,res)=>{
     const ev=s=>page.evaluate(s=>__fix111.ev(s),s);
     const press=b=>pad.press(page,b,95);
     const shot=async name=>{
-      if(!(process.env.RETURN_SHOTS&&['lamp','lookout','first-oar'].includes(name))&&!process.env.SHOTS&&!(process.env.GAIT&&name==='low-run'))return;
+      if(!(process.env.RETURN_SHOTS&&['lamp','lookout','first-oar'].includes(name))&&!process.env.SHOTS&&!(process.env.DAYS_SHOTS&&/^days-/.test(name))&&!(process.env.GAIT&&name==='low-run'))return;
       await page.evaluate(()=>window.__paint=true);
       await page.waitForFunction(()=>!window.__paint,null,{timeout:90000});
       fs.mkdirSync('qa/lisuna',{recursive:true});
@@ -136,21 +136,29 @@ const server=http.createServer((req,res)=>{
       await page.waitForFunction(()=>document.querySelector('#lisunaNight p')?.textContent.includes('hauling'));
       await shot('watch');await step(/Slip away/);await step(/Warn/);
     }
-    const travel=async (id,quiet=false)=>{
+    // quiet: crouch near the watch. o.steer: no steering assist (free interval, slow walks), so steer the right stick
+    // along the route cells the trace reports. o.slow: crouched half stick. o.abandon: run ahead at full stick and leave a companion.
+    const travel=async (id,quiet=false,o={})=>{
       assert.equal(await ev('HH.shore18.state().lisuna.leg'),id);
       assert.equal(await ev('playerDNA().castId'),'orig.lisuna');
-      if(quiet&&!await ev('CB.crouch'))await press(pad.B);
-      if(!quiet&&await ev('CB.crouch'))await press(pad.B);
-      await page.evaluate(()=>__padAxis(1,-1));
-      for(let i=0;i<360;i++){
+      const low=quiet||o.slow;
+      if(low&&!await ev('CB.crouch'))await press(pad.B);
+      if(!low&&await ev('CB.crouch'))await press(pad.B);
+      await page.evaluate(v=>__padAxis(1,v),o.slow?-.5:-1);
+      for(let i=0;i<420;i++){
         if(await page.isVisible('#lisunaNight'))break;
-        const state=await ev('[P.x,P.y,P.z,NAV69.target?.title,document.querySelector("#obj837 p")?.textContent,P.hitX,P.hitZ,CB.crouch]');
+        const state=await ev('[P.x,P.y,P.z,NAV69.target?.title,document.querySelector("#obj837 p")?.textContent,P.hitX,P.hitZ,CB.crouch,Math.hypot(P.vx,P.vz)]');
         if(i%10===0)console.log(id,JSON.stringify(state),JSON.stringify(await ev('HH.islandNight.trace()')));
         if(/Path blocked/.test(state[4]))await press(pad.Y);
         if(quiet&&/Ivo signals|below the skyline/.test(state[4]))await page.evaluate(()=>__padAxis(1,-.72));
-        await page.waitForTimeout(245);
+        if(o.steer){
+          const turn=await ev(`(()=>{const t=HH.islandNight.trace(),q=t?.near?.[Math.min(2,(t.near.length||1)-1)];if(!q)return 0;
+            const d=c117Yaw(q.x-P.x,q.z-P.z)-P.yaw;return Math.atan2(Math.sin(d),Math.cos(d))})()`);
+          await page.evaluate(t=>__padAxis(2,Math.abs(t)<.12?0:-Math.sign(t)*Math.min(1,.2+Math.abs(t))),turn);
+        }
+        await page.waitForTimeout(o.steer?150:245);
       }
-      await page.evaluate(()=>__padAxis(1,0));
+      await page.evaluate(()=>{__padAxis(1,0);__padAxis(2,0)});
       assert.ok(await page.isVisible('#lisunaNight'),id+' timed out');
     };
     await travel('lamp');await shot('lamp');
@@ -169,15 +177,37 @@ const server=http.createServer((req,res)=>{
     await step(secret?/Ask him/:/Take his/);await step(/Listen/);
     assert.ok(await page.locator('#lisunaNight nav').isHidden());
     await page.waitForSelector('#lisunaNight nav:not([hidden])',{timeout:60000});
-    await shot('first-oar');await step(/Follow the voice/);
+    await shot('first-oar');await step(/Stay until first light/);
+    // Lisuna's days (055zzzc): the warning route tells Dara, the secret route keeps the fold and walks Asha home,
+    // the lost route keeps it and leaves Asha behind.
+    await step(/prints/);await travel('search');await shot('days-fold');
+    if(secret)await press(pad.DOWN);
+    await step(secret?/Knock/:/over the wall/);await step(/How long/);await step(/cliff path/);
+    if(!secret){
+      await press(pad.DOWN);await step(/Dara has to know/);await step(/Potter/);
+      await travel('dara');await shot('days-dara');await step(/-tha/);await step(/Leave her/);
+      await travel('dusk',false,{steer:true});await shot('days-dawn');await step(/lamp/);
+      await travel('treeline',false,{slow:true,steer:true});await shot('days-treeline');await step(/bowl/);await step(/Mother/);
+    }else{
+      await step(/Keep his secret/);await shot('days-peg');await step(/Promise/);
+      await travel('spring',false,{steer:true});await step(/long way/);
+      if(lost){
+        await travel('escort',false,{abandon:true});await step(/Run/);
+        await travel('rescue');await shot('days-attack');await step(/Pull Asha/);await step(/Bind/);
+      }else{
+        await travel('escort',false,{slow:true,steer:true});await shot('days-home');await step(/Mother/);
+      }
+    }
+    await shot('days-three-nights');await step(/first landing/);
 
     await page.waitForFunction(()=>document.querySelector('#secondKnock video')?.src.includes('alvaro'));
     assert.equal(await page.locator('#secondKnock video').evaluate(v=>v.playbackRate),.8);
     await press(pad.B);
     await page.waitForFunction(()=>window.__fix111?.ev('HH.shore18.early()'),null,{timeout:120000});
     const result=await ev('HH.shore18.state().lisuna');console.log(result);
-    const {lamp,trust,cord,post,...first}=result;
+    const {lamp,trust,cord,post,foldKnock,fold,account,treeline,asha,pace,strand,...first}=result;
     assert.deepEqual([lamp,trust,cord,post],secret?['dark',false,'wrist','guard']:['shielded',true,'home','alone']);
+    assert.deepEqual({foldKnock,fold,account,treeline,asha},secret?{foldKnock:true,fold:'kept',account:undefined,treeline:undefined,asha:lost?'asha':'safe'}:{foldKnock:false,fold:'told',account:'seen',treeline:'bowl',asha:undefined});
     assert.deepEqual(first,secret?{...(lost?{lost:true}:{}),told:false,bread:false,knocked:false,noise:1,warning:'silent'}:{told:true,bread:true,offered:true,knocked:true,noise:0,warning:'boat'});
     const site=await ev('HH.shore18.state().aulinai');
     console.log('First strand',site?.x,site?.z);assert.ok(site&&!site.placed&&!site.found);

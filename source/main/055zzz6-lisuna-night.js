@@ -271,11 +271,23 @@ HH.firstNight=(()=>{
         ['Listen.',()=>{
           knock();lastOar=clock+6;
           scene('The first oar','Lisuna','Ne silotha.  I hear it.\n\nWood against wood. I nearly call out. Then the blade of an oar comes out of the water.\n\n“Don Álvaro?”','fear',[
-            ['Follow the voice · Mateo',()=>{if(clock>=lastOar){exit();next(story)}}]
+            ['Stay until first light.',()=>{if(clock>=lastOar)days()}]
           ]);
           el('nav').hidden=true;el('footer').textContent='';
         }]
       ]);
+    }
+    // Lisuna's act goes on for days (055zzzc). This chapter keeps the island, the pad and the checkpoint.
+    function days(resume){
+      HH.lisunaDays.play({story,island,scene,knock,el,
+        clock:()=>clock,
+        checkpoint:leg=>island.checkpoint({leg,story:{...story}}),
+        travel(id,dest,o,done){
+          chase=true;stick=-1;
+          island.travelTo(id,dest,o,r=>{chase=false;stick=null;el('footer').textContent='↑ ↓ Choose    A / Enter Act';done(r)});
+        },
+        finish(){exit();next(story)}
+      },resume);
     }
     function input(k){
       if(closed||chase||walk?.crawl)return;
@@ -308,7 +320,8 @@ HH.firstNight=(()=>{
     }
     const saved=HH.shore18.state().lisuna;
     if(saved?.pending&&saved.leg&&saved.story){
-      Object.assign(story,saved.story);depart(saved.leg,true);
+      Object.assign(story,saved.story);
+      if(HH.lisunaDays.owns(saved.leg))days(saved.leg);else depart(saved.leg,true);
     }else supper();
     return {frame,input,exit,low,moving:()=>!!chase||watch,key(e){if(e.code==='KeyC'&&!e.repeat)low();else if(watch&&e.key==='Enter'&&!e.repeat)input(0);else island.key(e)}};
   }
