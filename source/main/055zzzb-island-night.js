@@ -381,7 +381,7 @@ HH.islandNight=(()=>{
       route=walkableLeg([{x:from.x,y:from.y,z:from.z},...link,{x:dest.x,y:dest.y,z:dest.z}]);
       end=route.length-1;progress=0;stop=id;custom=null;
       chapter=o.chapter||'';
-      trail={actor:o.actor,goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,held:o.held,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95};
+      trail={actor:o.actor,pace:o.pace,goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,held:o.held,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95};
       document.body.classList.add('pursuit16');mode='chase';sound();controls(true);
       if(!o.founder){FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18}
       if(o.from)place(from);else{furthest=0;stuck=0}
@@ -433,6 +433,7 @@ HH.islandNight=(()=>{
       const assist=!trail?.free;
       if(assist&&stuck>.45)inp.mx=Math.sin((stuck-.45)*5)*.8;
       inp.jump=!!b[0]||(assist&&stuck>.65&&P.onGround)||held.has('Space')||(assist&&inp.mz>.3&&P.onGround&&next.y>P.y+.55&&next.y<P.y+1.6);
+      if(trail?.pace<1){inp.mx*=trail.pace;inp.mz*=trail.pace;P.sprint=false}
       for(let left=dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
       // If forward movement cannot clear a procedural obstruction, offer a local step
       // past it. Never advance the objective, skip a cutscene, or snap the player unasked.
@@ -521,7 +522,7 @@ HH.islandNight=(()=>{
     if(window.__HH_TEST)act.trace=()=>({observer:observer&&{...observer},seed:SEED,stop,progress,furthest,stuck,near:route.slice(progress,progress+4),
       halt:{k:HALT.k,room:+HALT.room.toFixed(2),side:[+HALT.sx.toFixed(2),+HALT.sz.toFixed(2)],camera:act.camera&&[+act.camera.x.toFixed(1),+act.camera.y.toFixed(1),+act.camera.z.toFixed(1)]}});
     return {mix,founder:save.dna,ravine:points,observeScene,observeInput,scene,chase,follow,close,watch,travel,travelTo,checkpoint,
-      setStage(fn,t){custom=fn;todFix=t??null},
+      setStage(fn,t,halt=false){custom=fn;todFix=t??null;if(halt)mode='halt'},
       place(q,face){place(q);if(face)P.yaw=yaw(P,face)},
       get site(){return {start,beach,ridge:ridge.at(-1),land:shore.land,aulinai:site===shore.aulinai?site:null,sea}},setLamp(on){lamp=on},key:keysDown,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};
   }

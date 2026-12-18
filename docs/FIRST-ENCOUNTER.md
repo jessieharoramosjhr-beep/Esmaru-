@@ -2,6 +2,12 @@
 
 Work branch gameplay/first-light-landing, starting at 6a9ae6d. Scope is the scene in the existing campaign. No changes to main.
 
+## Current status
+
+The required path runs from Three nights through Follow the Castilian from the first landing, the first encounter and the refuge, then returns to the campaign rewind. Continue from this branch. Build with python3 build.py and check the tracked bundle with node --check game/hollow-hearth.js. Run node tests/close-combat.cjs and node tests/first-encounter.cjs. Use CHROME to override the Chromium path.
+
+At 99942ee the virtual Xbox run passed through the last line and founder restoration with no page errors on seed 905357006. The checks include the captured watch, failed ambush and grip, heavy miss, emergency step, LT, both shoulders, manual RT counter, virtual vibration, unarmed hit, retry, pickup, choice, treatment, stealth retry, knife and single tap. The next cut reframes the watch, lowers the grip, drops the bone in an arc, slows the injured walk home and selects the correct camera on a flight resume. Build, syntax and diff checks passed. Recapture in progress. Hardware, other island seeds, an uninterrupted full campaign and checkpoint reloads remain separate checks.
+
 ## Sources and decisions
 
 - [S] Jessie’s Esmaru First Encounter & Aftermath v11, sections 01–11 and the three supplied nine-frame boards. Follow the side-on line of action from the low launch through the throw and loss of the bone. The third person enters from in front of Mateo. The story switches back on victory. No name or backstory is given to this Pale One.
@@ -11,7 +17,9 @@ Work branch gameplay/first-light-landing, starting at 6a9ae6d. Scope is the scen
 - [G] The mandatory encounter starts at the three-night junction before the rewind. Preserve the earlier inventory. The refuge is a proposal on the island. Defeat does not declare a death in the earlier timeline.
 - [G] Hand-posed animation from the boards, as in the fold. No new historical claims or motion capture files. The code uses the existing rig, travel, story checkpoint, cinema lighting and camera. See also https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#geometry for the face morph convention used by the Lisuna rig.
 
-Working state • integration in progress. Test and capture the controller route before shipping.
+## Checkpoint history
+
+The entries below record each build. Use the current status above for the latest results.
 
 ## Playable checkpoint
 

@@ -102,7 +102,7 @@ HH.firstEncounter=(()=>{
   Object.assign(C117_POSE,{
     mount16(A,D,k,t){
       A.legs=hook;A.T1[0]=-.52+.34*k;A.H1[0]=.21;A.H1[1]=.22;
-      A.la=1.12;A.lf=.15+.56*k;A.lz=-.19;A.ra=1.43;A.rf=.45+k*.82;A.rz=.37;
+      A.la=1.12;A.lf=.15+.56*k;A.lz=-.19;A.ra=1.06;A.rf=.32+k*.51;A.rz=.17;
     },
     stagger16(A,D,k,t){
       A.legs=brace;A.P0[0]=D.legLen*.89;A.T1[0]=-.22-k*.54;A.H1[0]=.23;
@@ -234,7 +234,7 @@ HH.firstEncounter=(()=>{
       stage=fn;island.setStage(h=>{
         for(let j=0;j<hidden.length;j++)C117.hid.push(hidden[j]);
         return stage(h);
-      },.6);
+      },.6,true);
     }
     function reel(id,beats,fn,done){
       enter(id);direct(fn);playing={beats,i:0,done};nextBeat();
@@ -385,7 +385,11 @@ HH.firstEncounter=(()=>{
         const girl=actor('Lisuna',along(spot,l,offset),la,lp,lk,state.bone==='Lisuna'?bone:state.knife==='Lisuna'?knife:null,run,up);
         if(index==='decide')girl.look=-.72*sin(k*PI);
       }
-      drawBone();lamp(centre);
+      if(index==='throw'){
+        const flying=along(spot,mix(.04,.78,k),mix(.15,.42,k));
+        c117Put(bone.m,c117TRS(flying.x,flying.y+.045+1.34*(1-k)+.21*sin(PI*k),flying.z,angle+.64,mix(-2.9,1.57,k),0,1));
+      }else drawBone();
+      lamp(centre);
       if(phase==='grapple'&&age<.72){
         const dolly=smooth(age/.72),yaw=angle+PI*.5*dolly;
         const r=mix(3.45+takeoff,3.32,dolly);
@@ -396,7 +400,11 @@ HH.firstEncounter=(()=>{
         target.x=startFight.x;target.y=startFight.y+1.23;target.z=startFight.z;
         h.camera(target.x+sin(a)*r,target.y+.36+1.09*k,target.z+cos(a)*r,target);
       }else if(index==='decide')frame(h,along(spot,.46),1.31,1.84,side+.49,'choice');
-      else if(index==='snap'||index===7||index===8||away)frame(h,along(spot,-1.84),1.1,3.95,side-.4,'three');
+      else if(index===7||index===8){
+        // Her eyeline leads to the stranger. Keep the tilt and both wrists in frame
+        // even when a nearby trunk rules out the three-shot.
+        frame(h,enemy,1.24,2.06,angle+.41,'watching');
+      }else if(index==='snap'||away)frame(h,along(spot,-1.84),1.1,3.95,side-.4,'three');
       else if(first&&phase!=='grapple')frame(h,centre,1.37,1.24,side+.24,'throat');
       else frame(h,along(spot,first?.62:-.49),first?1.12:.85,first?3.32:2.84,side,'wide'+(first?1:0));
       return .59;
@@ -523,7 +531,7 @@ HH.firstEncounter=(()=>{
       let next=0,until=0,linger=0,clear=false;
       const witness={...home},other={...home};let posted=false;
       if(sneak)controls([['Low',1]]);
-      ctx.travel(id,to,{from,chapter:'Lisuna · First encounter',goal:title,hint:tip,tod:running?.68:.135,
+      ctx.travel(id,to,{from,chapter:'Lisuna · First encounter',goal:title,hint:tip,pace:back?.67:1,tod:running?.68:.135,
         hold:()=>next<thoughts.length||!!inner,
         actor(h,speed){
           const wipe=inner===14||inner===16||back&&dist(P,to)<5;
@@ -563,7 +571,6 @@ HH.firstEncounter=(()=>{
             caption('',text);until=age+1.2+.048*text.length;
           }
           if(dist(P,to)<2&&inner)leg.hint='Take a breath';
-          if(back)P.sprint=false;
         }
       },r=>{
         inner='';
