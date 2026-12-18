@@ -47,7 +47,7 @@ function effect112(kind, options = {}, entity = P) {
     const crouch = !!CB.crouch, speed = Math.hypot(P.vx, P.vz);
     let kind = riding() ? 'stepHoof' : materialSound112(P.x, P.y, P.z, SW119.wade || P.inWater);
     if (kind === 'stepGrass' && P.sprint && !crouch) kind = 'stepGrassRun';
-    const level = riding() ? .65 : crouch || speed < 1.8 ? .22 : P.sprint ? .85 : .48;
+    const level = riding() ? .65 : crouch ? .22 + .16 * jc124S(1.65,3.38,speed) : speed < 1.8 ? .22 : P.sprint ? .85 : .48;
     if (!effect112(kind, { level })) return old.apply(this, arguments);
   };
   const swim = sw119Sfx;

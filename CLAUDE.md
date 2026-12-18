@@ -90,4 +90,10 @@ Each system shows in all four of these:
   - Commit messages end with the session's attribution lines.
   - Tracked QA images go in with `git add -u qa`.
 - **Repo hygiene:** keep scratch work out of the repo. Never delete branches.
-- **Pushing:** push the work branch, then fast-forward `main` when Jessie has asked for it.
+- **Checkpoints and handoffs for all agents.** Start or update a task handoff in `docs/` as you work. Record the
+  work branch, purpose, files and decisions, last working state, tests run and their results, known issues and
+  exact next steps another agent can take. Mark anything untested or incomplete clearly.
+- As soon as each coherent piece is done, commit the relevant files and updated instructions together and push
+  the side branch. Verify the push. Do this throughout the session, including before a context limit or handover.
+  Keep unrelated edits out. If pushing fails, preserve the local commit and report the branch, commit and blocker.
+  Only fast-forward `main` when Jessie explicitly asks.

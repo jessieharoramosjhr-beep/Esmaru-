@@ -1221,6 +1221,20 @@ function rig97FootRoll(g, run, shoe) {
   return [ankle, toe];
 }
 
+// Positive roll swings a hanging arm toward +X. The left shoulder sits at -X.
+// Reserve the elbow radius outside the waist, accounting for the bind pose's natural flare.
+function armSpace16(D,O){
+  const half=Math.max(D.waH||0,(D.shH||D.shX)*.83,(D.hipH||0)*.9);
+  const rest=Math.min(Math.abs(O[4][0]),Math.abs(O[6][0]));
+  return Math.min(.34,Math.max(.085,(half+(D.uaR||.05)+.009-rest)/Math.max(.1,D.ua)));
+}
+function freeArms16(o){
+  if(o.fight||o.work||o.service66||o.carry63||o.corpse63||o.livingCarried63||o.baby118||
+     o.armsOnly63||o.viewmodel63||o.ride||o.bound63||o.hold116||o.hang110||o.lasso118||
+     o.rope118||o.ol119||o.shoulder119||o.aim||o.pale||o.obj106||o._ly||o._ry)return false;
+  if(o.pose117)return o.pose117==='stand'||o.pose117==='watch'||o.pose117==='kneel'||o.pose117==='talkSit';
+  return !o.act?.raw&&!o.act?.uw&&!o.act?.gw;
+}
 function rig97Write(base, L, D, dn, o, A) {
   const t0 = (typeof performance !== 'undefined') ? performance.now() : 0;
   o = o || {};
@@ -1243,7 +1257,7 @@ function rig97Write(base, L, D, dn, o, A) {
   if (o.point && !o.fight) {
     ra = 1.32; rf = .12;
   }
-  if (run > .02 && !o.fight && !o.work) {
+  if (run > .02 && !o.fight && !o.work && !o.carry63) {
     const s = Math.sin(ph);
     la += -s * run * .08 * red;
     ra += s * run * .08 * red;
@@ -1257,13 +1271,20 @@ function rig97Write(base, L, D, dn, o, A) {
   }
   try {
     const stt = (typeof nat95State === 'function') ? nat95State(dn.uid) : null;
-    if (stt && (stt.stopM || 0) > 0 && m < .85) {
+    if (stt && !o.carry63 && !o.fight && (stt.stopM || 0) > 0 && m < .85) {
       const k = stt.stopM * red;
       lf -= .20 * k;
       rf -= .20 * k;
     }
   } catch (_) {}
 
+  // Apply after the sprint and stopping offsets, which can otherwise straighten an elbow past zero.
+  if(freeArms16(o)){
+    const room=armSpace16(D,O);
+    lz=Math.min(lz||0,-room);rz=Math.max(rz||0,room);
+    la=Math.max(-.52,la);ra=Math.max(-.52,ra);
+    lf=Math.max(.09,-la+.13,Math.min(2.42,lf));rf=Math.max(.09,-ra+.13,Math.min(2.42,rf));
+  }
   const breath = Math.sin(t * 1.7);
   const clavLift = breath * .03 * red + (face.wide || 0) * .03 - .045;
   const lClavRx = Math.max(-.12, Math.min(.38, la * .14 + Math.max(0, -la) * .06 + clavLift * .4));
@@ -1324,6 +1345,10 @@ function rig97Write(base, L, D, dn, o, A) {
     shinR = legs[3] - kR;
     splayL = .05 - (o.splay || 0);
     splayR = -.05 + (o.splay || 0);
+    if(A.stance16!=null){
+      splayL=A.stance16*splayL-(1-A.stance16)*wsh;
+      splayR=A.stance16*splayR-(1-A.stance16)*wsh;
+    }
   } else {
     if (kl === undefined) kl = -Math.max(0, Math.sin(ph + 1.4)) * .85 * m * st;
     if (kr === undefined) kr = -Math.max(0, Math.sin(ph + 1.4 + Math.PI)) * .85 * m * st;

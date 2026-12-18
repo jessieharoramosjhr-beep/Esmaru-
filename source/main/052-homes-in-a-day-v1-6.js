@@ -488,12 +488,16 @@
   C.sort((a,b)=>a.score-b.score);
   for(const s of C.slice(0,90)){let boat=null;for(let r=3;r<=8&&!boat;r++)for(let k=0;k<16&&!boat;k++){const a=k/16*6.2832,bx=s.x+Math.cos(a)*r,bz=s.z+Math.sin(a)*r;if(!wet[Math.floor(bx)+Math.floor(bz)*SX])continue;for(const yaw of [a+Math.PI/2,a-Math.PI/2,a])if(HH.canoe18.floatable(bx,bz,yaw)){boat={x:bx,z:bz,yaw};break;}}if(!boat)continue;
    const beds=[];for(let dz=-10;dz<=10&&beds.length<7;dz+=2)for(let dx=-10;dx<=10&&beds.length<7;dx+=2){const x=Math.floor(s.x)+dx,z=Math.floor(s.z)+dz,y=groundY(x,z)+1;if(y<=SEA+1||Math.abs(y-s.y)>3||canPlaceProp(PROP_TYPES.bed,x,y,z,0)!==null||!standOK(x,y,z-1)||beds.some(p=>Math.hypot(p.x-x,p.z-z)<3))continue;beds.push({x,y,z});}if(beds.length!==7)continue;
-   const water=props.find(p=>p.tid==='well'),end=water?{x:water.cx,y:water.y,z:water.cz}:target,t=[Math.floor(end.x),Math.floor(end.y),Math.floor(end.z)],path=findPath(Math.floor(s.x),Math.floor(s.y),Math.floor(s.z),nearGoal(t[0],t[2],t[1],3),...t,28000);if(!path?.length)continue;const route=path.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}));return{...s,boat,beds,route};}return null;
+   const water=props.find(p=>p.tid==='well'),end=water?{x:water.cx,y:water.y,z:water.cz}:target,t=[Math.floor(end.x),Math.floor(end.y),Math.floor(end.z)],path=findPath(Math.floor(s.x),Math.floor(s.y),Math.floor(s.z),nearGoal(t[0],t[2],t[1],3),...t,28000);if(!path?.length)continue;const route=path.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}));return{...s,boat,beds,route,wet};}return null;
  }
  PROP_TYPES.shorecache18={...PROP_TYPES.tally70,id:'shorecache18',cat:'Hidden',label:'The canoe cargo',block:false};
  PROP_TYPES.shorecamp18={...PROP_TYPES.tally70,id:'shorecamp18',cat:'Hidden',label:'The landing windbreak',w:3,d:2,hc:3,block:false,light:0,emit:0,parts:[[-1.35,1.05,-1,.11,2.1,.11,[.34,.23,.14],0],[1.35,1.05,-1,.11,2.1,.11,[.34,.23,.14],0],[-1.35,.8,1,.11,1.6,.11,[.34,.23,.14],0],[1.35,.8,1,.11,1.6,.11,[.34,.23,.14],0],[0,2.05,-.15,2.9,.07,1.8,[.65,.55,.38],0],[0,1.05,-.82,2.8,1.8,.055,[.52,.43,.3],0]]};
  function begin(){const s=choose();if(!s){errors.push('No reachable coastal landing was found.');toast('shore18','The coastal start could not be prepared on this island. Your story has been kept.',6500);return false;}
   R={...fresh(),on:true,land:{x:s.x,y:s.y,z:s.z},route:s.route,firstArrival:dayCount,lisuna:HH.firstNight.take()};
+  if(R.lisuna){
+    R.aulinai=HH.firstStrand.choose(s,s.wet);
+    if(R.aulinai)R.aulinai.dna=Object.assign(randomDNA('f',{skin:.12}),{fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
+  }
   for(const k of ['bread','log']){const n=Math.min(k==='bread'?48:4,town.stock[k]||0);R.cargo[k]=n;stockAdd(k,-n);}
   for(const p of props.filter(p=>p.campaignBed70||p.tid==='timber70'))removeProp(p);
   for(let i=0;i<CREW112.length;i++){const a=campaignPerson70(CREW112[i]);if(!a)continue;const p=s.beds[i],bed=addProp('bed',p.x,p.y,p.z,0,{});bed.campaignBed70=uid68(a);a.v.home=bed.id;a.v.job=null;a.v.path=null;a.v.gk=null;Object.assign(a,{x:p.x+.5,y:p.y+.02,z:p.z-.5,vx:0,vz:0,hidden:false});a.v.sleeping=false;R.crew[String(uid68(a))]={x:a.x,y:a.y,z:a.z};}
@@ -501,19 +505,100 @@
   const cache=HH.life1205.spot(s.x+2,s.z+2,5);if(cache)addProp('shorecache18',Math.floor(cache[0]),Math.floor(cache[1]),Math.floor(cache[2]),0,{});
   HH.canoe18.install({...s.boat,land:R.land});Object.assign(P,{x:s.x,y:s.y,z:s.z,vx:0,vy:0,vz:0,onGround:true,flying:false,inWater:false,headWater:false,yaw:Math.atan2(-(s.boat.x-s.x),-(s.boat.z-s.z)),pitch:-.5});spawnPt={x:P.x,y:P.y,z:P.z};if(gil){placeGilTimber70();R.crew[String(uid68(gil))]={x:gil.x,y:gil.y,z:gil.z};}
   NAV69.target=null;VX84.lfDone=true;CITY112.intro=null;OPEN105.hold=false;uncover105();for(const h of CAMP70.homes)setHomeLight70(h,true);R.nightsFrom=Infinity;CAMP70.supper.day=dayCount+1;
+  if(R.lisuna?.pending){saveGame(false);night();return true}
+  return dawn();
+ }
+ function night(){
+  lisunaOpening(result=>{R.lisuna=result;if(!result)delete R.aulinai;dawn()},true);
+ }
+ // The shoreline path can cross shallow water. Both perspectives need the same
+ // dry patch, including the last steps where Lisuna kneels opposite Ivo.
+ function lookoutIndex(){
+  const dry=p=>p&&p.y>SEA+1.5&&!waterAt(p.x,p.y,p.z);
+  let fallback=-1;
+  for(let i=0;i<R.route.length;i++){
+    const q=R.route[i];
+    if(Math.hypot(q.x-R.land.x,q.z-R.land.z)<12||!dry(q))continue;
+    if(fallback<0)fallback=i;
+    if(dry(R.route[i+1])&&dry(R.route[i+2])&&dry(R.route[i+3])&&
+       Math.abs(q.y-R.route[i+1].y)<.5&&Math.abs(q.y-R.route[i+2].y)<.5)return i;
+  }
+  return fallback;
+ }
+ function dawn(){
+  // Only a completed vigil owns this objective. Existing saves and the title skip keep the original arrival.
+  if(R.lisuna?.post){
+    const q=R.route[lookoutIndex()];
+    if(q){
+      R.watch16={...q};
+      P.yaw=Math.atan2(P.x-q.x,P.z-q.z);P.pitch=-.08;
+    }
+  }
   campaignEvent70('shore18','The ship has left. The company landed by canoe outside the inhabited valley.');checkpoint63('At the canoe landing');saveGame(false);const gen=startGeneration105;setTimeout(()=>{if(gen===startGeneration105&&early())film();},50);return true;
  }
  function film(){if(!early()||CINE84.on||inMenu||S.cine84===false||S.reduce)return false;const p=R.land,b=HH.canoe18.state().boat;if(!b)return false;const at=[b.x,SEA+.95,b.z],from=[p.x,p.y+1.7,p.z];
   const shot=(tag,dur,pos,look,caption)=>({tag,dur,force:true,noClear:true,keys:[{u:0,p:pos,l:look},{u:1,p:pos,l:look}],caption});
+  if(R.watch16){
+    const q=R.watch16,eye=[q.x,q.y+1.15,q.z];
+    return cine84Play('shore16-watch',[
+      shot('oar16',5.6,from,at,'“Don Álvaro?” Gil asks again. “Do we go after her?”'),
+      shot('ridge16',6.5,from,eye,R.lisuna.post==='guard'?'Two shapes above the landing. One slips away toward the spring.':'The woman from the first beach. She came around the point ahead of you.')
+    ],{title:'The first oar',subtitle:'Mateo Arnal · the second landing',skippable:true,force:true,fadeOut:true});
+  }
   return cine84Play('shore18-arrival',[shot('canoe18',3.8,[p.x,p.y+2.3,p.z],at,'The ship has gone. The canoe is all that remains of the crossing.'),shot('camp18',4,[p.x+3,p.y+2,p.z+2],from,'Wet bedding. A little food. Enough timber to begin.'),shot('inland18',3.4,from,[R.route[Math.min(3,R.route.length-1)].x,p.y+1,R.route[Math.min(3,R.route.length-1)].z],'A worn path climbs inland. The sea cannot supply drinking water.')],{title:'Esmaru: Those Who Come Home',subtitle:'At the shore',skippable:true,force:true,fadeOut:true});
  }
  const near=()=>R.land&&Math.hypot(P.x-R.land.x,P.z-R.land.z)<23&&!IN.on&&!P.dead&&!realFight837();
  // Two loads, one saved manifest. See docs/CANOE.md.
  function cargoCount(){return R.unloaded?0:(R.cargo.bread>0?1:0)+(R.cargo.log>0?1:0);}
+ function finishCargo(){
+  if(R.unloaded)return;
+    for(const [k,n]of Object.entries(R.cargo))if(n)stockAdd(k,n);
+    delete R.assignment;R.cargo={};R.unloaded=true;
+    campaignEvent70('cargo18','The crew carried the canoe cargo into the landing stockpile.');
+    saveGame(false);
+    sfx.place?.();
+    toast('shore18','The canoe is empty. The supplies are in the shared store.',3500);
+ }
+ function cargoRetry(){
+  const m=R.assignment;
+  if(!m||R.unloaded||!active()||inMenu||ACT.cur||P.dead||SURV63.pending||realFight837())return;
+  if(m.running){m.running=false;m.failures++;saveGame(false)}
+  if(!near()){followCampaign70(R.land,'Return to the canoe');return}
+  return playStoryScene69({id:'cargo18-retry',mission:true,title:'Mission failed · The landing',
+    line:'The cargo is still aboard. Finish the remaining load before leaving the shore.',
+    choices:[{id:'retry',text:'Retry from the last load',run:unload},
+      ...(m.failures>=3?[{id:'skip',text:'Skip unloading · let the crew finish',run:()=>{closePanel();finishCargo()}}]:[])]});
+ }
+ function followWatch16(){
+  closePanel();
+  return followCampaign70(R.watch16,'The lookout above the canoe');
+ }
+ function watch16(){
+  if(!R.watch16||!early()||paused||inMenu||CINE84.on||CINE69.scene||P.dead||ACT.cur||realFight837())return;
+  const q=R.watch16;
+  if(Math.hypot(P.x-q.x,P.z-q.z)>3.8||Math.abs(P.y-q.y)>3)return;
+  const marks=R.lisuna.post==='guard'?'Two sets of prints part here. One follows the water.':'One set of bare footprints. She waited here long enough to wear two hollows in the ash.';
+  const trace=R.lisuna.cord==='wrist'?' A thread of ochre wool has caught on a thorn.':'';
+  const answer=order=>{
+    if(!R.watch16)return;
+    delete R.watch16;R.order16=order;NAV69.target=null;closePanel();
+    const gil=campaignPerson70('Gil');
+    if(gil&&!gil.dead)addFriend(gil,order==='hide'?-1:1);
+    campaignEvent70('watch16',order==='hide'?'You swept the tracks away and told Gil there was no one.':'You showed Gil the tracks and ordered the company to stay on the beach.');
+    saveGame(false);
+    toast('watch16',order==='hide'?'Gil looks down at the ash on your boot. “As you say, Don Álvaro.”':'“Then get the food ashore before they come back.” Gil heads for the canoe.',5200);
+  };
+  playStoryScene69({id:'watch16',mission:true,title:'The first oar · the lookout',
+    line:marks+trace+'\n\nGil calls up from the beach. “Well? Was it the one you saw before?”',
+    choices:[{id:'hide',text:'Brush away the prints. “A goat. Get back to the boat.”',run:()=>answer('hide')},
+      {id:'show',text:'“She was here. Nobody goes inland without my leave.”',run:()=>answer('show')}]});
+ }
  function unload(){
+  if(R.watch16){followWatch16();return false}
   if(!active()||R.unloaded||ACT.cur)return false;
   if(!near()){followCampaign70(R.land,'Unload the canoe cargo');return false;}
   closePanel();
+  R.assignment||={failures:0};R.assignment.running=true;
   startAct({name:'Unloading the canoe cargo',dur:cargoCount()===2?4:2,shore18:true,unloading18:true,
    tick(){
     if(!near()){stopAct(false);return;}
@@ -527,12 +612,7 @@
    },
    end(){
     if(!near()||R.unloaded)return;
-    for(const [k,n]of Object.entries(R.cargo))if(n)stockAdd(k,n);
-    R.cargo={};R.unloaded=true;
-    campaignEvent70('cargo18','The crew carried the canoe cargo into the landing stockpile.');
-    saveGame(false);
-    sfx.place?.();
-    toast('shore18','The canoe is empty. The supplies are in the shared store.',3500);
+    finishCargo();
    }
   });
   return true;
@@ -555,8 +635,8 @@
   closePanel();startAct({name:'Raising the landing windbreak',dur:6,shore18:true,tick(){if(!near())stopAct(false);},end(){if(!near()||props.some(p=>p.tid==='shorecamp18')||(!isCreative()&&have('log')<2))return;if(!isCreative())takeItem('log',2);addProp('shorecamp18',at.x,at.y,at.z,0,{});R.camp=true;R.campAt=at;for(let r=3;r<=8&&!R.fire;r++)for(let k=0;k<12&&!R.fire;k++){const x=Math.floor(at.x+Math.cos(k/12*6.283)*r),z=Math.floor(at.z+Math.sin(k/12*6.283)*r),y=groundY(x,z)+1;if(y>SEA+1&&canPlaceProp(PROP_TYPES.fire70,x,y,z,0)===null){const f=addProp('fire70',x,y,z,0,{});R.fire=f.id;}}campaignEvent70('camp18','Two logs and the salvaged canvas became a real landing windbreak. The temporary beds remain by the shore.');saveGame(false);toast('shore18','The camp is standing. You can keep building here, fish from the canoe, or follow the path inland.',6000);}});return true;
  }
  function guide(){if(!active())return false;closePanel();const n=R.route.reduce((a,p,i)=>Math.hypot(P.x-p.x,P.z-p.z)<Math.hypot(P.x-R.route[a].x,P.z-R.route[a].z)?i:a,0),q=R.route[Math.min(n+6,R.route.length-1)];followCampaign70(q,'Follow the worn path to fresh water');R.guiding=true;return true;}
- function board(){return cmxRender('At the canoe landing',()=>'<p>The ship has already left. The canoe is tied below the bank. The crew has temporary beds here, but no permanent settlement yet. The coast looks quiet; paths and worked ground may belong to people you have not met.</p><p>Cargo: '+(R.unloaded?'unloaded into the real shared store':Object.entries(R.cargo).map(([k,n])=>n+' '+(ITEMS[k]?.label||k)).join(', '))+'. Windbreak: '+(props.some(p=>p.tid==='shorecamp18')?'standing':'not yet raised')+'.</p>'+(!R.unloaded?cx('Unload the canoe supplies',unload):'')+cx('Raise the landing windbreak · two logs',buildCamp)+cx('Open the Build Book · build at the shore',()=>{closePanel();bbOpen113();})+cx('Find the canoe and go fishing',()=>{closePanel();HH.canoe18.panel();})+cx('Follow the worn path to fresh water',guide)+(R.met?'<p>You have met the inland households. Your shore camp and canoe remain.</p>':'<p>Establish your camp first if you want to. You can also explore before it is finished. Meeting the Originals begins the valley chapter.</p>'),closePanel);}
- function contactUnderstood(actor){if(!early()||!actor?.v?.native63||actor.dead||actor.hidden||actor.v.sleeping||Math.hypot(P.x-actor.x,P.z-actor.z)>5)return false;
+ function board(){if(R.watch16)return followWatch16();return cmxRender('At the canoe landing',()=>'<p>The ship has already left. The canoe is tied below the bank. The crew has temporary beds here, but no permanent settlement yet. The coast looks quiet; paths and worked ground may belong to people you have not met.</p><p>Cargo: '+(R.unloaded?'unloaded into the real shared store':Object.entries(R.cargo).map(([k,n])=>n+' '+(ITEMS[k]?.label||k)).join(', '))+'. Windbreak: '+(props.some(p=>p.tid==='shorecamp18')?'standing':'not yet raised')+'.</p>'+(!R.unloaded?cx('Unload the canoe supplies',unload):'')+cx('Raise the landing windbreak · two logs',buildCamp)+cx('Open the Build Book · build at the shore',()=>{closePanel();bbOpen113();})+cx('Find the canoe and go fishing',()=>{closePanel();HH.canoe18.panel();})+cx('Follow the worn path to fresh water',guide)+(R.met?'<p>You have met the inland households. Your shore camp and canoe remain.</p>':'<p>Establish your camp first if you want to. You can also explore before it is finished. Meeting the Originals begins the valley chapter.</p>'),closePanel);}
+ function contactUnderstood(actor){if(R.watch16){followWatch16();return false}if(!early()||!actor?.v?.native63||actor.dead||actor.hidden||actor.v.sleeping||Math.hypot(P.x-actor.x,P.z-actor.z)>5)return false;
   document.getElementById('obj837')?.removeAttribute('data-k');R.met=true;R.metDay=dayCount;R.nightsFrom=dayCount+(gameHour()>=17?1:0);R.guiding=false;CAMP70.started=dayCount;CAMP70.reportNight=0;if(CAMP70.supper.status==='planned')CAMP70.supper.day=R.nightsFrom;
   for(const h of CAMP70.homes)if(gameHour()<17)setHomeLight70(h,false);campaignEvent70('contact18','The company first met '+actor.v.name+' after landing outside the valley. Its shore camp remains.');saveGame(false);
   return playStoryScene69({id:'shore18-contact',actor,title:actor.v.name+' · the path from the shore',line:['Mira Vale','Bram Vale'].includes(actor.v.name)?'I speak Castilian. My father spoke it at home. You need drinking water and homes for the people at the shore. I can help you understand the households. I cannot give you their ground.':R.camp?'I saw the canvas by the water. You have made a beginning. Now tell us what you mean to build beside people already living here.':'You came up from the landing. You will need water, shelter and somewhere your people can work. Begin by asking whose ground you are standing on.',choices:[{id:'homes',text:'Our people need permanent homes. Can we talk?',run:()=>{endStoryScene69();setTimeout(()=>HH.housing17.start(actor),120);}},{id:'path',text:'Show me how to reach the households and water.',run:()=>{endStoryScene69();followCampaign70(campaignPerson70('Willa Reed'),'Speak to Willa about her household');}},{id:'leave',text:'Let me look around before making promises.',run:endStoryScene69}]});
@@ -585,7 +665,7 @@
   let r;
   try{r=oldReady.apply(this,arguments);if(freshStart&&campaignOn70())begin();}
   finally{preparing=false;}
-  if(loaded&&active()){VX84.lfDone=true;CITY112.intro=null;OPEN105.hold=false;uncover105();}return r;};
+  if(loaded&&active()){if(R.lisuna?.pending)night();VX84.lfDone=true;CITY112.intro=null;OPEN105.hold=false;uncover105();}return r;};
  const oldNotebook=openCampaign70;openCampaign70=function(){if(early()){OPEN105.hold=false;uncover105();return CINE84.on?true:board();}return oldNotebook.apply(this,arguments);};
  const oldHold=open105HoldNotebook;open105HoldNotebook=function(){if(early()){OPEN105.hold=false;uncover105();return true;}return oldHold.apply(this,arguments);};
  const oldLandfall=cine84Landfall;cine84Landfall=function(){return active()?film():oldLandfall.apply(this,arguments);};
@@ -599,11 +679,16 @@
  const oldObjective=objectiveTick837;objectiveTick837=function(){const r=oldObjective.apply(this,arguments);if(!early()||!guideShow837()||realFight837())return r;const el=document.getElementById('obj837');if(el){el.classList.remove('hidden');el.querySelector('small').textContent='AT THE SHORE';el.querySelector('b').textContent=!R.unloaded?'Bring the cargo ashore':!R.camp?'Make a place for the crew':HH.contact18?.state().water?'Find someone who understands you':'Find fresh water along the worn path';el.querySelector('p').textContent=!R.unloaded?'Interact with the landing cargo or canoe. Unload the real food and timber before building.':!R.camp?'Menu, Stories in this town, opens the landing plan. Raise a windbreak, build more, fish, or explore.':HH.contact18?.state().water?'You found drinking water. Gestures can help, but agreements need understood words. Find Mira or Bram, or learn Keilan.':'The crew needs drinking water. Follow the well-used path inland. Your shore camp and canoe will remain.';}return r;};
  const oldDirect=HH.direct1203.world;HH.direct1203.world=function(g,B,pr){if(early()&&pr(3)&&tgtEnt?.v?.native63&&contact(tgtEnt))return true;return oldDirect.apply(this,arguments);};
  if(HH.handheld1202){const h=HH.handheld1202,old=h.openHub;h.openHub=function(){const r=old.apply(this,arguments),box=document.querySelector('#hh1202-hub .hh1202-buttons');if(active()&&box&&!box.querySelector('#shore18-open')){const b=document.createElement('button');b.id='shore18-open';b.className='btn';b.textContent='The shore camp and canoe';b.onclick=()=>h.runWorld(board);box.appendChild(b);}return r;};}
- HH.on('tick:after',dt=>{if(!active())return;scan-=dt;if(scan>0)return;scan=.5;if(early()){CITY112.intro=null;VX84.lfDone=true;OPEN105.hold=false;uncover105();}if(R.guiding&&!inMenu&&!CINE69.scene){const index=R.route.reduce((a,p,i)=>Math.hypot(P.x-p.x,P.z-p.z)<Math.hypot(P.x-R.route[a].x,P.z-R.route[a].z)?i:a,0);if(index!=null&&index<R.route.length-1)followCampaign70(R.route[Math.min(index+6,R.route.length-1)],'Follow the path inland');}},{id:'codex18/shore-tick',owner:'codex',order:180000});
+ HH.on('tick:after',dt=>{if(!active())return;scan-=dt;if(scan>0)return;scan=.5;if(R.watch16)watch16();else if(R.assignment&&!R.unloaded)cargoRetry();if(early()){CITY112.intro=null;VX84.lfDone=true;OPEN105.hold=false;uncover105();}if(R.guiding&&!inMenu&&!CINE69.scene){const index=R.route.reduce((a,p,i)=>Math.hypot(P.x-p.x,P.z-p.z)<Math.hypot(P.x-R.route[a].x,P.z-R.route[a].z)?i:a,0);if(index!=null&&index<R.route.length-1)followCampaign70(R.route[Math.min(index+6,R.route.length-1)],'Follow the path inland');}},{id:'codex18/shore-tick',owner:'codex',order:180000});
  HH.on('extSave:filter',d=>{d.shore18=JSON.parse(JSON.stringify({...R,nightsFrom:Number.isFinite(R.nightsFrom)?R.nightsFrom:null}));return d;},{id:'codex18/shore-save',owner:'codex',order:180000});
  HH.on('extLoad:after',d=>{R={...fresh(),...d?.shore18};if(R.on&&!R.met)R.nightsFrom=Infinity;scan=0;},{id:'codex18/shore-load',owner:'codex',order:180000});
  const oldReset=extReset;extReset=function(){const r=oldReset.apply(this,arguments);R=fresh();scan=0;return r;};
- HH.shore18={active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),errors};
+ function nightSave(state){
+  if(!R.lisuna?.pending)return false;
+  R.lisuna={pending:true,...state};
+  return saveGame(false);
+ }
+ HH.shore18={nightSave,lookoutIndex,checkStrand:()=>HH.firstStrand.check(R),active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),errors};
 
 })();
 /* ===================== [THE SHORE v1.8] END ===================== */
@@ -656,7 +741,7 @@
  C117_BUILD.canoeCargo18=d=>{mbBox(d,0,.2,0,.65,.42,.6,[.57,.44,.26]);for(const z of [-.2,.2])mbCyl(d,[-.38,.4,z],[.38,.4,z],.018,.018,5,[.28,.23,.14],true);};
  C117_BUILD.canoeLine18=d=>mbCyl(d,[0,0,0],[0,1,0],.006,.006,4,[.69,.6,.4],true);
  function line(a,b,width){const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],len=Math.hypot(dx,dy,dz);if(len<.001)return;const yaw=Math.atan2(dx,dz),pitch=Math.acos(clamp(dy/len,-1,1));c117Put('canoeLine18',mM(c117TRS(a[0],a[1],a[2],yaw,pitch,0),mS(width||1,len,width||1)));}
- function draw(L){if(!R.boat||!running||IN.on||bmOn)return;const b=R.boat;if(Math.hypot(b.x-camEx,b.z-camEz)>125){if(HH.fishing18){const q=C117.q;C117.q=[];try{HH.fishing18.draw(L,null,line);c117Draw(L);}finally{C117.q=q;restoreProgE();}}return;}const old=C117.q;C117.q=[];try{const t=performance.now()/1000,y=b.y,pitch=b.pitch,roll=b.roll,M=c117TRS(b.x,y,b.z,b.yaw,pitch,roll);c117Put('canoe18',M);for(const w of R.wrecks||[])if(Math.hypot(w.x-camEx,w.z-camEz)<100)c117Put('canoe18',c117TRS(w.x,w.y,w.z,w.yaw,w.pitch,w.roll));
+ function draw(L){if(HH.islandNight?.active||!R.boat||!running||IN.on||bmOn)return;const b=R.boat;if(Math.hypot(b.x-camEx,b.z-camEz)>125){if(HH.fishing18){const q=C117.q;C117.q=[];try{HH.fishing18.draw(L,null,line);c117Draw(L);}finally{C117.q=q;restoreProgE();}}return;}const old=C117.q;C117.q=[];try{const t=performance.now()/1000,y=b.y,pitch=b.pitch,roll=b.roll,M=c117TRS(b.x,y,b.z,b.yaw,pitch,roll);c117Put('canoe18',M);for(const w of R.wrecks||[])if(Math.hypot(w.x-camEx,w.z-camEz)<100)c117Put('canoe18',c117TRS(w.x,w.y,w.z,w.yaw,w.pitch,w.roll));
    if(b.status==='afloat'&&HH.shore18.active())for(let i=0,n=HH.shore18.cargoCount();i<n;i++)c117Put('canoeCargo18',mM(M,mT(0,.02,i?-1.2:-1.9)));
    if(R.moor&&b.status==='afloat'){const bow=c117Pt(M,[0,.32,-2.7]);c117Put('canoePost18',c117TRS(R.moor.x,R.moor.y,R.moor.z,0));line([R.moor.x,R.moor.y+.38,R.moor.z],bow,1.8);}
    const stroke=Math.sin(b.phase*6.283),p=R.on?c117Pt(M,[R.side*.68,.88,1.1-stroke*.45]):c117Pt(M,[.28,.35,-.3]);c117Put('paddle18',c117TRS(p[0],p[1],p[2],b.yaw,R.on?.25+stroke*.5:1.42,R.on?R.side*.23:0));
@@ -839,12 +924,12 @@
   if(!ok&&Q().terms==='shared'){R.access.since??=clock();if(clock()-R.access.since>=.05&&!R.access.ack){R.access.ack=true;R.access.incident++;const a=owner();if(a)addFriend(a,-3);log('The promised water approach was blocked or made a severe detour. The household asked for it back.');}}
   else{if(R.access.since!=null&&R.access.ack)log('The shared water approach is passable again. The earlier complaint remains in the record.');R.access.since=null;}return ok;
  }
- function stage(){if(!active())return'idle';if(R.completed)return'neighbours';const s=HH.shore18.state();if(s.on&&!s.unloaded)return'cargo';if(s.on&&!s.camp)return'camp';if(s.on&&!HH.contact18.state().water)return'water';if(s.on&&!s.met)return'words';if(Q().stage==='idle')return'ask';if(Q().stage==='repair')return'repair';if(!Q().terms)return'agreement';if(Q().stage==='build')return home()?.state==='done'?'inspect':'build';if(Q().stage==='moving')return'arrival';if(!R.meal?.player||Object.keys(R.meal?.ate||{}).filter(i=>Q().priority.includes(i)).length<Math.min(2,Q().priority.filter(i=>person(i)&&!Q().independent.includes(i)).length))return'meal';if(!Q().defence17)return'watch';if(!R.report)return'night';return'report';}
- const text={cargo:['Bring the supplies ashore','Unload the finite cargo at the canoe. Those logs and food become the shared store.'],camp:['Make a dry beginning','Raise the windbreak and fire, or use the Build Book to improve the landing.'],water:['Find drinking water','Follow the worn path inland. Seawater will not supply the camp.'],words:['Find a way to understand','Use gestures, learn Keilan, or speak with Mira or Bram. Directions are not a land agreement.'],ask:['Ask whose ground this is','Meet a household. Your crew needs permanent homes, and the valley already has people using it.'],repair:['Mend a home before promising another','Repair the real door. Then discuss title, the boundary, the water approach and paid work.'],agreement:['Agree what building will change','Cooperation keeps the household title and shared access. A claim is an explicit consequential choice.'],build:['Build the promised home','Choose its materials, entrance and builders. A story house takes a full building day and real work.'],inspect:['Walk the entrance and water route','The finished home needs actual beds, an entrance, a path and reachable water.'],arrival:['Let the household arrive','Clear its route. Reserved beds do not count as residents reaching their new home.'],meal:['Put food behind the promise','Invite the household to its new door. People eat only after arriving and using a real portion.'],watch:['Decide whose doors stay lit','Stock the existing night lights with real logs. The assigned watcher must reach the door.'],night:['Keep the first household through the night','You can work, fish, visit neighbours or rest. The morning report uses the light, watch and residents actually observed.'],report:['Hear what the first night changed','Speak to a neighbour about what held, what failed, and the next shared work.'],neighbours:['Keep building a town people can live in','Daily water, cooking, safe approaches and earlier promises continue after this chapter.']};
+ function stage(){if(!active())return'idle';if(R.completed)return'neighbours';const s=HH.shore18.state();if(s.on&&s.watch16)return'lookout';if(s.on&&!s.unloaded)return'cargo';if(s.on&&!s.camp)return'camp';if(s.on&&!HH.contact18.state().water)return'water';if(s.on&&!s.met)return'words';if(Q().stage==='idle')return'ask';if(Q().stage==='repair')return'repair';if(!Q().terms)return'agreement';if(Q().stage==='build')return home()?.state==='done'?'inspect':'build';if(Q().stage==='moving')return'arrival';if(!R.meal?.player||Object.keys(R.meal?.ate||{}).filter(i=>Q().priority.includes(i)).length<Math.min(2,Q().priority.filter(i=>person(i)&&!Q().independent.includes(i)).length))return'meal';if(!Q().defence17)return'watch';if(!R.report)return'night';return'report';}
+ const text={lookout:['Check the tracks above the canoe','Gil wants to know who was watching. Follow the path up to the lookout.'],cargo:['Bring the supplies ashore','Unload the finite cargo at the canoe. Those logs and food become the shared store.'],camp:['Make a dry beginning','Raise the windbreak and fire, or use the Build Book to improve the landing.'],water:['Find drinking water','Follow the worn path inland. Seawater will not supply the camp.'],words:['Find a way to understand','Use gestures, learn Keilan, or speak with Mira or Bram. Directions are not a land agreement.'],ask:['Ask whose ground this is','Meet a household. Your crew needs permanent homes, and the valley already has people using it.'],repair:['Mend a home before promising another','Repair the real door. Then discuss title, the boundary, the water approach and paid work.'],agreement:['Agree what building will change','Cooperation keeps the household title and shared access. A claim is an explicit consequential choice.'],build:['Build the promised home','Choose its materials, entrance and builders. A story house takes a full building day and real work.'],inspect:['Walk the entrance and water route','The finished home needs actual beds, an entrance, a path and reachable water.'],arrival:['Let the household arrive','Clear its route. Reserved beds do not count as residents reaching their new home.'],meal:['Put food behind the promise','Invite the household to its new door. People eat only after arriving and using a real portion.'],watch:['Decide whose doors stay lit','Stock the existing night lights with real logs. The assigned watcher must reach the door.'],night:['Keep the first household through the night','You can work, fish, visit neighbours or rest. The morning report uses the light, watch and residents actually observed.'],report:['Hear what the first night changed','Speak to a neighbour about what held, what failed, and the next shared work.'],neighbours:['Keep building a town people can live in','Daily water, cooking, safe approaches and earlier promises continue after this chapter.']};
  function enable(){if(!campaignOn70()||R.on)return false;R.on=true;R.started=clock();log('The settlement chapter began in the existing world. Its people, buildings and supplies were retained.');return true;}
  function go(a,title){if(!a)return false;closePanel();return followCampaign70(a,title);}
  function buildBook(){closePanel();BB113.sel='p:'+(Q().design||'keilan_palm16');bbOpen113('house');}
- function action(){switch(stage()){case'cargo':case'camp':return HH.shore18.board();case'water':return HH.shore18.guide();case'words':{const a=['Mira Vale','Bram Vale'].map(campaignPerson70).find(a=>a&&!a.dead&&!a.v.captive);if(a)return go(a,'Find a nearby interpreter');toast('chapter19','The fluent interpreters are unavailable. The language journal lists other teachers and ways to learn.',5500);return openLetters72();}case'ask':if(!near(owner()))return go(owner(),'Speak to the household');return H.start(owner());case'repair':return H.repairPanel();case'agreement':if(!near(owner()))return go(owner(),'Discuss the land agreement');return H.talk(owner());case'build':{const b=bps.find(b=>b.lot===Q().lot);return b?HH.build16.panel(b):buildBook();}case'inspect':return H.inspect();case'arrival':return go(door(),'Clear the moving household approach');case'meal':return mealPanel();case'watch':return HH.defence17.panel();case'night':return go(door(),'The household at night');case'report':if(!near(owner()))return go(owner(),'Hear the morning account');return reportScene(owner());default:return H.board();}}
+ function action(){switch(stage()){case'lookout':case'cargo':case'camp':return HH.shore18.board();case'water':return HH.shore18.guide();case'words':{const a=['Mira Vale','Bram Vale'].map(campaignPerson70).find(a=>a&&!a.dead&&!a.v.captive);if(a)return go(a,'Find a nearby interpreter');toast('chapter19','The fluent interpreters are unavailable. The language journal lists other teachers and ways to learn.',5500);return openLetters72();}case'ask':if(!near(owner()))return go(owner(),'Speak to the household');return H.start(owner());case'repair':return H.repairPanel();case'agreement':if(!near(owner()))return go(owner(),'Discuss the land agreement');return H.talk(owner());case'build':{const b=bps.find(b=>b.lot===Q().lot);return b?HH.build16.panel(b):buildBook();}case'inspect':return H.inspect();case'arrival':return go(door(),'Clear the moving household approach');case'meal':return mealPanel();case'watch':return HH.defence17.panel();case'night':return go(door(),'The household at night');case'report':if(!near(owner()))return go(owner(),'Hear the morning account');return reportScene(owner());default:return H.board();}}
  function board(){if(!active()){enable();}const st=stage(),t=text[st]||text.neighbours;return cmxRender('A place at the fire',()=>'<p><b>'+t[0]+'.</b> '+t[1]+'</p><p>Household: '+htmlText67(Q().ownerName||'not yet agreed')+'. Title: '+(Q().terms==='shared'?'retained by the household':Q().terms==='seized'?'claimed by the steward':'undecided')+'. Water approach: '+(R.access.ok===null?'not yet surveyed':R.access.ok?'passable':'blocked or a severe detour')+'.</p>'+(Q().stage==='moving'?'<p>'+Q().priority.map(i=>htmlText67(person(i)?.v.name||'A resident')+': '+status(person(i))).join('<br>')+'</p>':'')+cx('Continue: '+t[0],action)+cx('Open the full housing agreement',H.board)+cx('Choose volunteer water and cooking work',dutiesPanel)+(R.access.ack&&R.access.ok?cx('Repair the broken access promise',()=>restitution()):'')+cx('See the working day and supplies',dayPanel)+cx('Open the Build Book',buildBook)+cx('Keilan words and available teachers',()=>openLetters72())+'<h3>What people will remember</h3>'+R.history.slice(-7).map(q=>'<p class="small">Day '+q.day+': '+htmlText67(q.text)+'</p>').join('')+'<p class="small">Creative holds story urgency. Existing homes count when usable; food, staffing, agreements and upkeep return when Creative is off.</p>',closePanel);}
  function restitution(){const a=owner();if(!near(a)||!HH.contact18.canUnderstand(a))return go(a,'Discuss the restored approach');if(!checkAccess()||!R.access.ack)return false;if(!isCreative()&&have('log')<2){toast('chapter19','Bring two logs to replace the household time and materials lost. Nothing was spent.',4500);return false;}if(!isCreative())takeItem('log',2);R.access.ack=false;addFriend(a,2);log('The steward restored access and gave two logs in restitution. The original complaint was not erased.');saveGame(false);return board();}
  function mealPanel(){if(!door())return H.board();return cmxRender('A meal at the new door',()=>'<p>Invite people to the actual entrance. Every person must arrive before taking one ready portion from the shared store. A meal is not a cutscene reward. Your household and the Originals may attend; an imposed claim does not make its former owner accept an invitation.</p><p>Shared ready portions: '+READY67.reduce((n,k)=>n+(town.stock[k]||0),0)+'. Arrivals who ate: '+Object.keys(R.meal?.ate||{}).map(i=>htmlText67(person(i)?.v.name||'a neighbour')).join(', ')+'.</p>'+cx('Look at the home together · short skippable scene',()=>{closePanel();if(!film())toast('chapter19','Meet the homeowner near the completed home. Reduce motion or Cinema off keeps the normal view.',4500);})+cx('Invite the household to its new door',inviteMeal)+cx('Put up to four ready portions from my bag into the store',donate)+cx('Take my portion at the door',eat)+cx('Mark the meal entrance',()=>go(door(),'The household meal')),board);}
@@ -900,8 +985,8 @@
  // Until the first home chapter ends, the larger valley supper waits rather than expiring unseen at the shore.
  const oldFund=HH.defence17.fund;HH.defence17.fund=function(){const r=oldFund.apply(this,arguments);if(r&&active()){R.plannedAt??=clock();saveGame(false);}return r;};
  const oldSupper=campaignSupperTick70;campaignSupperTick70=function(){if(active()&&!R.completed&&CAMP70.supper?.status==='planned'){CAMP70.supper.day=dayCount+1;return;}return oldSupper.apply(this,arguments);};
- const oldObjective=objectiveTick837;objectiveTick837=function(){const r=oldObjective.apply(this,arguments);if(!active()||R.completed||!guideShow837()||realFight837())return r;const t=text[stage()],el=document.getElementById('obj837');if(t&&el){el.classList.remove('hidden');el.querySelector('small').textContent='A PLACE AT THE FIRE';el.querySelector('b').textContent=t[0];el.querySelector('p').textContent=t[1];el.removeAttribute('data-k');}return r;};
- const oldGuide=stepTarget837;stepTarget837=function(){if(!active()||R.completed)return oldGuide.apply(this,arguments);const st=stage(),s=HH.shore18.state();let p;if(st==='cargo'||st==='camp')p=s.land;else if(st==='water')return oldGuide.apply(this,arguments);else if(st==='words')p=campaignPerson70('Mira Vale');else if(['ask','repair','agreement','report'].includes(st))p=owner();else p=door()||Q().plot;return p?{x:p.x,y:p.y,z:p.z,title:text[st]?.[0]||'The household',person:p.v?uid68(p):0}:null;};
+ const oldObjective=objectiveTick837;objectiveTick837=function(){const r=oldObjective.apply(this,arguments);if(!active()||R.completed||!guideShow837()||realFight837())return r;const st=stage(),t=text[st],el=document.getElementById('obj837');if(t&&el){el.classList.remove('hidden');el.querySelector('small').textContent=st==='lookout'?'THE FIRST OAR':'A PLACE AT THE FIRE';el.querySelector('b').textContent=t[0];el.querySelector('p').textContent=t[1];el.removeAttribute('data-k');}return r;};
+ const oldGuide=stepTarget837;stepTarget837=function(){if(!active()||R.completed)return oldGuide.apply(this,arguments);const st=stage(),s=HH.shore18.state();let p;if(st==='lookout')p=s.watch16;else if(st==='cargo'||st==='camp')p=s.land;else if(st==='water')return oldGuide.apply(this,arguments);else if(st==='words')p=campaignPerson70('Mira Vale');else if(['ask','repair','agreement','report'].includes(st))p=owner();else p=door()||Q().plot;return p?{x:p.x,y:p.y,z:p.z,title:text[st]?.[0]||'The household',person:p.v?uid68(p):0}:null;};
  if(HH.handheld1202){const h=HH.handheld1202,old=h.openHub;h.openHub=function(){const r=old.apply(this,arguments),box=document.querySelector('#hh1202-hub .hh1202-buttons');if(running&&box&&!box.querySelector('#chapter19-open')){const b=document.createElement('button');b.id='chapter19-open';b.className='btn';b.textContent=active()?'A place at the fire · settlement journal':'Begin the settlement chapter here';b.onclick=()=>h.runWorld(board);box.appendChild(b);}return r;};}
  HH.on('actionsFor:filter',list=>{if(active()&&Array.isArray(list)&&safe(tgtEnt)&&(lines[tgtEnt.v.name]||Q().crew.some(c=>c.id===id(tgtEnt))))list.unshift({n:'The first settlement and its everyday work',story105:true,fn:()=>talk(tgtEnt)});return list;},{id:'codex19/chapter-actions',owner:'codex',order:190000});
  HH.on('tick:after',dt=>{if(!active()||((paused||inMenu)&&!SLEEP65.simulating)||CINE84.on||isCreative())return;if(Q().defence17&&R.plannedAt==null)R.plannedAt=clock();observeNight(dt);scan-=dt;if(scan<=0){scan=1;interpreter19=HH.contact18.state().following||0;const st=stage();if(st==='night'&&!R.report&&!R.night&&R.plannedAt!=null&&clock()-R.plannedAt>.6){R.report={observed:false,seconds:0,lit:0,watched:0,day:dayCount,people:Q().priority.map(i=>{const a=person(i);return{id:i,name:a?.v.name||'a resident',alive:!!(a&&!a.dead),hurt:!!a?.v.wound11};})};log('Time passed over the planned watch. Its coverage was not observed; the morning account records that uncertainty.');}if(st!==R.lastStage){R.lastStage=st;log('The chapter now asks: '+(text[st]?.[0]||st)+'.');}for(const a of villagers())if(a.v.work19&&!Object.values(R.duties).includes(id(a)))delete a.v.work19;}accessScan-=dt;if(accessScan<=0){accessScan=5;checkAccess();}},{id:'codex19/chapter-tick',owner:'codex',order:190000});

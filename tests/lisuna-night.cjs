@@ -1,6 +1,8 @@
 // Run from the repository root. CHROME=/usr/bin/chromium node tests/lisuna-night.cjs
+// SECRET=1 takes the noisy, silent route. SHOTS=1 refreshes the warning route screenshots.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('playwright'), pad=require('./xbox-pad.cjs');
+const lost=process.env.LOST==='1',secret=lost||process.env.SECRET==='1';
 const root=path.resolve('game');
 const server=http.createServer((req,res)=>{
   const f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
@@ -17,11 +19,16 @@ const server=http.createServer((req,res)=>{
   try{
     const ctx=await browser.newContext({viewport:{width:1040,height:620},serviceWorkers:'block'});
     await pad.install(ctx);
+    const seed=Number(process.env.ISLAND_SEED);
+    if(process.env.ISLAND_SEED){
+      assert.ok(Number.isInteger(seed)&&seed>0&&seed<=2147483647,'ISLAND_SEED must be a positive 32-bit seed');
+      await ctx.addInitScript(value=>{window.__seed=value},seed);
+    }
     await ctx.addInitScript(()=>{
       window.__HH_TEST=1;
       localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:1,reduce:true}));
       // Avoid rendering the unrelated title background in software. Keep portrait rendering on.
-      const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('render=function(){}')}},10);
+      const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;render=function(){if(window.__paint){window.__paint=false;originalRender()}}')}},10);
     });
     const page=await ctx.newPage(),errors=[];
     page.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});
@@ -29,34 +36,183 @@ const server=http.createServer((req,res)=>{
     const ev=s=>page.evaluate(s=>__fix111.ev(s),s);
     const press=b=>pad.press(page,b,95);
     const shot=async name=>{
+      if(!(process.env.RETURN_SHOTS&&['lamp','lookout','first-oar'].includes(name))&&!process.env.SHOTS&&!(process.env.GAIT&&name==='low-run'))return;
+      await page.evaluate(()=>window.__paint=true);
+      await page.waitForFunction(()=>!window.__paint,null,{timeout:90000});
       fs.mkdirSync('qa/lisuna',{recursive:true});
-      await page.screenshot({path:'qa/lisuna/'+name+'.png'});
+      await page.screenshot({path:'qa/lisuna/'+name+'.png',timeout:120000});
     };
     await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
     await page.waitForFunction(()=>!document.querySelector('#boot110')&&document.querySelector('#newCampaign70')?.innerText.includes('The Story'),null,{timeout:90000});
     assert.ok(await pad.choose(page,'The Story','#screen'));
     await page.waitForSelector('#secondKnock');
-    await press(pad.A);await page.waitForSelector('#lisunaNight');
+    await press(pad.A);await page.waitForSelector('#screen [data-own16]');
+    assert.ok(await pad.choose(page,'^No','#screen'));
+    await page.waitForSelector('#lisunaNight',{timeout:150000});
     await page.waitForTimeout(1600);
+    const generated=await ev('SEED');
+    console.log('Island seed',generated);
+    if(process.env.ISLAND_SEED)assert.equal(generated,seed);
+    const pursue=async()=>{
+      await page.waitForFunction(()=>window.__fix111.ev('!!HH.islandNight.marker'));
+      assert.equal(await ev('playerDNA().castId'),'orig.lisuna');
+      if(process.env.GAIT){
+        await ev(`HH.on('poseBones:pose',(a,d,dn,o)=>{if(o.chase16)window.__stride=[a.legs,a.T1[0],o.spd]}, {id:'test/island-gait',owner:'codex',order:1196})`);
+        await press(pad.B);
+        await page.evaluate(()=>__padAxis(1,-.45));
+        await page.waitForTimeout(420);
+        const slow=await ev('Math.hypot(P.vx,P.vz)');
+        await page.evaluate(()=>__padAxis(1,-1));
+        console.log('low',slow,await ev('[CB.crouch,P.inWater,P.onGround,inp.mz]'));
+        await page.waitForFunction(()=>__fix111.ev('P.onGround&&Math.hypot(P.vx,P.vz)>2.7'),null,{timeout:12000}).catch(async e=>{console.log(await ev('[CB.crouch,P.inWater,P.onGround,inp.mz,P.vx,P.vz,P.x,P.z]'));throw e});
+        await shot('low-run');
+        const pose=await page.evaluate(()=>window.__stride);
+        console.log('Crouch walk speed',slow,'Low run pose',pose);
+        assert.ok(slow<1.7&&pose?.[0]?.length===4&&pose[1]<-.62&&pose[2]>2.6);
+        await press(pad.B);
+        assert.equal(await ev('CB.crouch'),false);
+      }
+      if(lost)await page.waitForFunction(()=>window.__fix111.ev('NAV69.target?.title')==='Last sight of Aulinai');
+      await page.evaluate(()=>__padAxis(1,-1));
+      await page.waitForTimeout(2200);
+      await page.evaluate(()=>__padAxis(1,0));
+      await shot('pursuit');
+      await page.waitForTimeout(450);
+      assert.ok(await ev('HH.islandNight.active'));
+      await page.evaluate(()=>__padAxis(1,-1));
+      for(let i=0;i<55&&!await page.isVisible('#lisunaNight');i++){
+        if(lost){
+          // After the last sighting there is no guide. Steer the stick toward the sound source.
+          const turn=await ev(`(()=>{if(!HH.islandNight.active||NAV69.target)return 0;
+            const a=HH.shore18.state().aulinai,d=c117Yaw(a.x+.5-P.x,a.z+.5-P.z)-P.yaw;
+            return Math.atan2(Math.sin(d),Math.cos(d))})()`);
+          await page.evaluate(t=>__padAxis(2,Math.abs(t)<.09?0:-Math.sign(t)*Math.min(1,.17+Math.abs(t))),turn);
+        }
+        await page.waitForTimeout(lost?155:900);
+        if(await ev('HH.islandNight.trace()?.stuck>2.5'))await press(pad.Y);
+        console.log(await ev('[P.x,P.y,P.z, NAV69.target?.title,P.hitX,P.hitZ]'));
+      }
+      await page.evaluate(()=>__padAxis(2,0));
+      assert.ok(await page.isVisible('#lisunaNight'));
+      await page.evaluate(()=>__padAxis(1,0));
+    };
     const step=async(label,b=pad.A)=>{
       const current=await page.locator('#lisunaNight [aria-current=true]').textContent();
       console.log(current);assert.match(current,label);await press(b);
     };
-    await shot('supper');assert.equal(await ev('HH.lisuna.error'),null);
-    await step(/Wrap/);await step(/Pass/);await step(/lamp/);await step(/Follow/);
-    await step(/bread/);await step(/Tap/);await step(/tracks/);
-    await shot('surf');
-    for(let i=0;i<3;i++){
-      await press(pad.DOWN);await step(/Wait for/);
-      await page.waitForFunction(()=>!document.querySelector('#lisunaNight nav').hidden);
+    console.log('Supper loaded');await shot('supper');assert.equal(await ev('HH.lisuna.error'),null);
+    if(secret){
+      const second=async label=>{await press(pad.DOWN);await step(label)};
+      await second(/Give Mother/);await step(/Pass/);await second(/branch/);await step(/Follow/);await pursue();
+      if(!lost){await second(/Whisper/);await step(/tracks/)}
+      const crossAt=async safe=>{
+        await page.waitForFunction(safe=>{
+          const percent=parseFloat(document.querySelector('.wash i').style.left);
+          return safe?percent>=36&&percent<54:percent<18;
+        },safe);
+        await step(/Cross/);
+      };
+      if(lost){
+        for(let i=1;i<=3;i++){
+          await crossAt(false);
+          assert.equal(await page.locator('#lisunaNight h2').innerText(),'Mission failed');
+          assert.equal(await page.locator('#lisunaNight nav button').count(),i<3?1:2);
+          if(i<3)await step(/Retry/);else await second(/Skip the crossing/);
+        }
+      }else{
+        await press(pad.B);await crossAt(false);
+        await crossAt(true);await crossAt(true);
+        await page.waitForSelector('#lisunaNight nav:not([hidden])');await step(/Slip away/);
+      }
+      await second(/Keep the trail/);
+    }else{
+      await step(/Wrap/);await step(/Pass/);await step(/lamp/);await step(/Follow/);await pursue();
+      await step(/bread/);await step(/Tap/);await step(/tracks/);
+      await shot('surf');
+      for(let i=0;i<3;i++){
+        await press(pad.DOWN);await step(/Wait for/);
+        await page.waitForFunction(()=>!document.querySelector('#lisunaNight nav').hidden);
+      }
+      await page.waitForFunction(()=>document.querySelector('#lisunaNight p')?.textContent.includes('hauling'));
+      await shot('watch');await step(/Slip away/);await step(/Warn/);
     }
-    await step(/Stay/);await step(/Warn/);await shot('warning');await step(/Continue/);
+    const travel=async (id,quiet=false)=>{
+      assert.equal(await ev('HH.shore18.state().lisuna.leg'),id);
+      assert.equal(await ev('playerDNA().castId'),'orig.lisuna');
+      if(quiet&&!await ev('CB.crouch'))await press(pad.B);
+      if(!quiet&&await ev('CB.crouch'))await press(pad.B);
+      await page.evaluate(()=>__padAxis(1,-1));
+      for(let i=0;i<360;i++){
+        if(await page.isVisible('#lisunaNight'))break;
+        const state=await ev('[P.x,P.y,P.z,NAV69.target?.title,document.querySelector("#obj837 p")?.textContent,P.hitX,P.hitZ,CB.crouch]');
+        if(i%10===0)console.log(id,JSON.stringify(state),JSON.stringify(await ev('HH.islandNight.trace()')));
+        if(/Path blocked/.test(state[4]))await press(pad.Y);
+        if(quiet&&/Ivo signals|below the skyline/.test(state[4]))await page.evaluate(()=>__padAxis(1,-.72));
+        await page.waitForTimeout(245);
+      }
+      await page.evaluate(()=>__padAxis(1,0));
+      assert.ok(await page.isVisible('#lisunaNight'),id+' timed out');
+    };
+    await travel('lamp');await shot('lamp');
+    if(secret)await press(pad.DOWN);
+    await step(secret?/Pinch/:/Shield/);await travel('home');await shot('warning');
+    await step(/Sit beside/);if(secret)await press(pad.DOWN);
+    await step(secret?/still think/:/Tell her/);await step(/Find Asha/);
+    await travel('weaver');await step(/which way/);if(secret)await press(pad.DOWN);
+    await step(secret?/Tie it/:/Give Asha/);
+    await travel('ridge',true);
+    const lookout=await ev('HH.shore18.state().route[HH.shore18.lookoutIndex()]');
+    assert.ok(lookout&&lookout.y>await ev('SEA+1.5'));
+    assert.equal(await ev('waterAt(P.x,P.y,P.z)'),false);
+    await shot('lookout');await step(/girl pass/);
+    if(secret)await press(pad.DOWN);
+    await step(secret?/Ask him/:/Take his/);await step(/Listen/);
+    assert.ok(await page.locator('#lisunaNight nav').isHidden());
+    await page.waitForSelector('#lisunaNight nav:not([hidden])',{timeout:60000});
+    await shot('first-oar');await step(/Follow the voice/);
+
     await page.waitForFunction(()=>document.querySelector('#secondKnock video')?.src.includes('alvaro'));
-    await press(pad.B);await page.waitForSelector('#screen [data-own16]');console.log("Before you sail visible");
-    assert.ok(await pad.choose(page,'^No','#screen'));
+    assert.equal(await page.locator('#secondKnock video').evaluate(v=>v.playbackRate),.8);
+    await press(pad.B);
     await page.waitForFunction(()=>window.__fix111?.ev('HH.shore18.early()'),null,{timeout:120000});
     const result=await ev('HH.shore18.state().lisuna');console.log(result);
-    assert.deepEqual(result,{told:true,bread:true,knocked:true,noise:0,warning:'boat'});
+    const {lamp,trust,cord,post,...first}=result;
+    assert.deepEqual([lamp,trust,cord,post],secret?['dark',false,'wrist','guard']:['shielded',true,'home','alone']);
+    assert.deepEqual(first,secret?{...(lost?{lost:true}:{}),told:false,bread:false,knocked:false,noise:1,warning:'silent'}:{told:true,bread:true,offered:true,knocked:true,noise:0,warning:'boat'});
+    const site=await ev('HH.shore18.state().aulinai');
+    console.log('First strand',site?.x,site?.z);assert.ok(site&&!site.placed&&!site.found);
+    assert.equal(await ev('HH.islandNight.active'),false);
+    assert.equal(await ev('HH.chapter19.stage()'),'lookout');
+    assert.deepEqual(await ev('HH.shore18.state().watch16'),lookout);
+    assert.equal(await ev('HH.shore18.unload()'),false);
+    // Position fixture for the second perspective. Use the controller to decide what to tell Gil.
+    await ev('void Object.assign(P,HH.shore18.state().watch16,{vx:0,vy:0,vz:0})');
+    await page.waitForSelector('#scene69 [data-choice69=hide]',{timeout:45000});
+    await press(pad.B);assert.ok(await page.isVisible('#scene69'));
+    assert.ok(await pad.choose(page,secret?'Nobody goes':'Brush away','#scene69'));
+    assert.equal(await ev('HH.shore18.state().order16'),secret?'show':'hide');
+    assert.equal(await ev('HH.chapter19.stage()'),'cargo');
+    if(lost){
+      assert.ok(await ev('HH.shore18.unload()'));
+      for(let n=1;n<=3;n++){
+        await ev('stopAct(false)');
+        await page.waitForSelector('#scene69 [data-choice69=retry]');
+        assert.equal(await ev('HH.shore18.state().assignment.failures'),n);
+        await press(pad.B);assert.ok(await page.isVisible('#scene69'));
+        assert.equal(await page.locator('#scene69 [data-choice69=skip]').count(),n<3?0:1);
+        await page.click(n<3?'#scene69 [data-choice69=retry]':'#scene69 [data-choice69=skip]');
+      }
+      assert.ok(await ev('HH.shore18.state().unloaded'));
+    }
+    // Teleport only for the optional shore encounter after the controller run.
+    const discovery=await ev(`(()=>{
+      const a=HH.shore18.state().aulinai;
+      Object.assign(P,{x:a.x+.5,y:a.y,z:a.z+.5});
+      HH.shore18.checkStrand();HH.shore18.checkStrand();
+      const bodiesHere=props.filter(p=>p.tid==='body'&&p.victim==='Aulinai');
+      return [HH.shore18.state().aulinai.found,bodiesHere.length,bodiesHere[0]?.bodyAge63,bodiesHere[0]?.byPlayer];
+    })()`);
+    assert.deepEqual(discovery,[true,1,19,false]);
     assert.deepEqual(errors,[]);
     console.log('PASS Xbox supper to canoe');
   }finally{await browser.close()}

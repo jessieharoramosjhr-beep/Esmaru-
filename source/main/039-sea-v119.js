@@ -742,6 +742,14 @@ function an119Ease(e, u) { return e === 'lin' ? u : e === 'out' ? 1 - (1 - u) * 
 function an119Def(name, keys, opt) {
   /* fill every field forward and backward so each key holds the whole pose; keys: [t, fields, ease] */
   const ks = keys.map(k => ({ t: k[0], f: Object.assign({}, k[1]), e: k[2] || 'io' })).sort((a, b) => a.t - b.t);
+  // These brawl keys were authored as positive left abduction. The rig's left arm is at -X.
+  // Convert once before filling sparse keys or mirroring. Other clip libraries use rig space already.
+  if(['guard','cross','jab','hook','haymaker','uppercut','body','kick','slip','hithead','hitside','stomp','dazed'].includes(name)){
+    for(const {f} of ks){
+      if(f.lz!==undefined)f.lz=-f.lz;
+      if(f.rz!==undefined)f.rz=-f.rz;
+    }
+  }
   const used = new Set(); for (const k of ks) for (const f in k.f) used.add(f);
   for (const f of used) { let last; for (const k of ks) { if (k.f[f] === undefined) { if (last !== undefined) k.f[f] = last; } else last = k.f[f]; } let next; for (let i = ks.length - 1; i >= 0; i--) { if (ks[i].f[f] === undefined) ks[i].f[f] = next; else next = ks[i].f[f]; } }
   AN119.clips[name] = Object.assign({ name, ks, used: [...used], end: ks[ks.length - 1].t }, opt || {});
@@ -775,7 +783,7 @@ function an119Apply(A, o, name, t, w, dn, D, mirror, parts) { const c = AN119.cl
 
 /* ---------- the clips ---------- */
 /* GUARD (A 8.8-11.2, B 16-20, C 82.8-85.2): wide and low, chest forward, fists loose in front of the chest, elbows out, lead fist further out */
-const GD119 = { y: -.07, pp: -.06, py: -.2, pr: 0, tp: -.24, ty: -.1, tr: 0, hp: -.04, hy: .28, hr: 0, la: .95, lf: 1.65, lz: .28, ly: 0, ra: .7, rf: 1.95, rz: -.3, ry: 0, L: [.42, -.6, -.2, -.5] };
+const GD119 = { y: -.07, pp: -.06, py: -.2, pr: 0, tp: -.24, ty: -.1, tr: 0, hp: -.04, hy: .28, hr: 0, la: .95, lf: 1.65, lz: .155, ly: -.30, ra: .7, rf: 1.95, rz: -.165, ry: .32, L: [.42, -.6, -.2, -.5] };
 an119Def('guard', [[0, GD119]]);
 /* CROSS (A 7.5-7.75, A 8.0-8.5, B 22.3-22.4): load the rear hip, then a long lunge: big front step, rear leg locked straight, arm fully out
    at head height, the other fist pulled back to the chest, the torso turned through 45 degrees and leaning in */
@@ -793,7 +801,7 @@ an119Def('jab', [[0, GD119],
 /* HOOK (A 1.4-1.6): step in, the right arm cocked back and out at shoulder height, elbow near 90 degrees; it swings round flat at head
    height as the body turns through, the head drops with it, the arm finishes across the body */
 an119Def('hook', [[0, GD119],
-  [.4, { y: -.1, ra: .5, rz: -1.25, rf: 1.45, ry: -.45, ty: -.5, py: -.34, tp: -.14, hy: .46, la: .8, lf: 1.7, L: [.48, -.66, -.16, -.56] }],
+  [.4, { y: -.1, ra: .5, rz: -1.16, rf: 1.45, ry: -.20, ty: -.5, py: -.34, tp: -.14, hy: .46, la: .8, lf: 1.7, L: [.48, -.66, -.16, -.56] }],
   [.7, { ry: -.2, ty: -.22 }],
   [.85, { y: -.13, ra: .55, rz: -1.25, ry: .78, rf: 1.5, ty: .56, py: .36, tp: -.44, hp: -.16, hy: -.14, la: .42, lf: 2.1, lz: .4, L: [.58, -.72, -.32, -.62] }, 'out'],
   [1.05, { ra: .62, rz: -1.0, ry: 1.25, rf: 1.75, ty: .8, py: .45, tp: -.56, hp: -.26, hy: -.24 }],
@@ -801,10 +809,10 @@ an119Def('hook', [[0, GD119],
 /* HAYMAKER, the heavy blow (A 0.6-1.07): weight onto the front foot, the arm cocked way back by the head, chest opened, then an overhand
    arc with the whole body turning 60-90 degrees, the head dropping, follow-through folded forward across the body */
 an119Def('haymaker', [[0, GD119],
-  [.45, { y: -.08, ra: 1.25, rz: -1.15, ry: -.72, rf: 1.95, ty: -.72, py: -.46, tp: .06, hp: .14, hy: .6, la: 1.15, lf: 1.15, lz: .5, L: [.36, -.52, -.26, -.46] }],
-  [.7, { ry: -.5, ty: -.6 }],
+  [.45, { y: -.08, ra: 1.25, rz: -1.15, ry: -.30, rf: 1.95, ty: -.72, py: -.46, tp: .06, hp: .14, hy: .6, la: 1.15, lf: 1.15, lz: .5, L: [.36, -.52, -.26, -.46] }],
+  [.7, { ry: -.22, ty: -.6 }],
   [.85, { y: -.16, ra: 1.5, rz: -.9, ry: .6, rf: .85, ty: .72, py: .46, tp: -.56, hp: -.3, hy: -.2, la: .5, lf: 2.0, lz: .62, L: [.72, -.82, -.46, -.34] }, 'out'],
-  [1.1, { y: -.18, ra: .9, rz: -.55, ry: 1.3, rf: 1.6, ty: 1.0, py: .56, tp: -.72, hp: -.36, hy: -.3 }],
+  [1.1, { y: -.18, ra: .9, rz: -.55, ry: 1.14, rf: 1.6, ty: 1.0, py: .56, tp: -.72, hp: -.36, hy: -.3 }],
   [1.45, GD119]]);
 /* UPPERCUT: dip on the knees with the fist low, then drive up through the legs */
 an119Def('uppercut', [[0, GD119],

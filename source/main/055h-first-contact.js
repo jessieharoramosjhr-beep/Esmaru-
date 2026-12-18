@@ -13,7 +13,7 @@
      5. what you bring, when the last gifts came before the ropes.
    Each answer moves Original standing and the speaker's regard, is written into the campaign record, and is kept
    (contact1125) so later chapters can answer it. The original closing choices (homes, the path, look around) end it.
-   Leaving partway is allowed; the conversation can be finished with any Original later. */
+   The meeting stays active until the player answers. A saved meeting can resume with another interpreter. */
 (function () {
   'use strict';
   const fresh = () => ({ v: 1, started: 0, done: 0, step: 0, raid: '', interp: '', claim: '', gift: '', who: '' });
@@ -35,10 +35,13 @@
     const ivo = /^Ivo /.test(a.v.name) ? 'I watched your landing from the cliff path. A canoe, strangers with bundles, and no ship.\n\n'
       : (seen === 'fleeing' || seen === 'returned') ? 'Ivo came down from the cliff path, running. A canoe, he said, and strangers with bundles, and no ship.\n\n'
       : 'The goatherds saw your canoe from the cliffs. Strangers with bundles, they said, and no ship.\n\n';
-    const warning=HH.shore18.state().lisuna?.warning;
+    const landing=HH.shore18.state(),night=landing.lisuna,warning=night?.warning;
+    const memory=a.v.name==='Mira Vale'&&night?.post?
+      (night.cord==='home'?'My daughter sent me a piece of cord this morning. It belongs to someone who is still missing. ':'My daughter went back to the cliffs looking for her friend. ')+
+      (landing.order16==='hide'?'She watched you cover her tracks. Why did you do that?':'She heard you give orders on the path. Who gave you the right?')+'\n\n':'';
     const word=warning==='boat'?'Lisuna drew your second landing for us in the ash. We know where you brought the canoe.\n\n':
       warning==='ship'?'Lisuna saw your sail. We had the lamps out before you came ashore.\n\n':ivo;
-    const line = word +
+    const line = memory + word +
       'We have had ships. The last one anchored off the south beach seven summers ago. For two days the men on it traded knives for goats. ' +
       'On the third day they walked eleven of our people down to their boats on ropes. My mother’s brother was one of them. Nobody has come back.\n\n' +
       'So before you ask for anything: how many ships are behind you?';
@@ -107,7 +110,7 @@
   function resume(a) { if (!ok(a)) return false; C.who = a.v.name; return [raid, raid, interp, ground, terms, close][Math.min(5, C.step)](a); }
 
   const oldScene = playStoryScene69;
-  scene = q => oldScene.call(window, q);
+  scene = q => oldScene.call(window, {...q,mission:!C.done});
   playStoryScene69 = function (q) {
     try { if (q && q.id === 'shore18-contact' && q.actor && !C.done && (typeof S === 'undefined' || S.story !== false)) {
       finalChoices = q.choices || null; if (!C.started) C.started = dayCount || 1; C.who = q.actor.v.name; return raid(q.actor); } } catch (err) { try { console.warn('contact1125', err); } catch (_) {} }

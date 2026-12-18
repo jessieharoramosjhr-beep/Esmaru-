@@ -11,7 +11,9 @@ facts. Gaps are named at the end.
 - **[S] Canon (author, Codex's docs):**
   - Lisuna is eighteen.
   - Aulinai, nineteen, was her childhood friend. She went missing and came back Pale.
-  - Her mother witnessed the killing of Lisuna's father while pregnant. Her twins were taken.
+  - **Her father died before Lisuna was born.** A Castilian raider cut his throat. The Pale consumed his body. He never turned. Ralena witnessed it while pregnant and blocked it out.
+  - Lisuna never saw him. She can remember stories about him, imagine recognition, and hope he was taken to Europe or turned. Never give her a personal memory of him or disclose his fate from her viewpoint.
+  - Her twin siblings, a boy and girl, were taken at twelve. Their fate remains unknown.
   - Lisuna speaks little Castilian. Her mother knows more.
 - **[S] Jessie, 17 Dec: her mother Ralena is Mira Vale.** In story/cast.json Mira Vale is Ralena:
   - age 50;
@@ -131,7 +133,7 @@ facts. Gaps are named at the end.
 - **Is Bram Vale (50, the other interpreter) her kin?** Her father was killed. Not assumed.
 - **Her esen (true name):** not given in any document.
 - **Whether thamei has happened for her,** and what she chose.
-- **The twins' names and ages**, and whether they are alive.
+- **The twins' names**, and whether they are alive.
 - **No source found for lighting** in Gran Canarian aboriginal homes (fat lamps, *tea* torches). FIRE.md has *tea*
   torches from later centuries only.
 - **No performance capture or voice recording of her yet.** Face animation is hand-keyed (Codex's twelve controls).

@@ -3,6 +3,13 @@
 Read and follow [`CLAUDE.md`](CLAUDE.md). It is the standard for all work in this repository, whoever does it: Claude,
 Codex or any other agent.
 
+## Required for every agent
+
+Keep a live handoff in `docs/` for the task. Update it as you work and include it in each checkpoint.
+As soon as a coherent piece is finished, commit your own files and push the current work branch.
+Do not wait until the end of the session. Follow the checkpoint and handoff rule in CLAUDE.md.
+For the Lisuna opening, continue from [LISUNA-HANDOFF.md](docs/LISUNA-HANDOFF.md).
+
 In short:
 - **Research first,** with sources written into `docs/` and tagged [S] (sourced) or [G] (a game inference).
 - **Build into the one connected island system,** not as separate features: the weather and the Canary year, the field,

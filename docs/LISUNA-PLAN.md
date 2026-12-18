@@ -5,6 +5,7 @@ file is the roadmap, kept current. The research behind it is in `docs/LISUNA.md`
 `LISUNA-OPENING.md`, `LISUNA-FIRST-NIGHT.md` and `THE-WEIGHT-OF-A-NAME.md`.
 
 **Canon from Jessie (17 Dec 2026):**
+- Lisuna never met her father. See LISUNA.md for the difference between the facts and what she believes.
 - Ralena is Mira Vale (50, keeper of names, keeper of the Reed House, one of the two interpreters at first contact).
 - Lisuna is her daughter.
 

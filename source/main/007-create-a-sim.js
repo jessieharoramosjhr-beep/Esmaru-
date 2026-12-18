@@ -1072,7 +1072,7 @@ function takeWeapon111(e){const k=armedOf111(e),who=hookId102(e);let label;
   CBS.perfect();VB.hs=Math.max(VB.hs||0,.06);if(PAD.on)rumble(.5,.7,160);buzz(25);addXP('martial',3);
   cbMsg(talkLabel105('disarm.done',{item:label}),'master');
   HH.run('weapon:grab',{who:'player',item:label,heavy:false,target:who,disarm:true});combatEv106('parry',P,e,{side:1,item:label,disarm:true})}
-function crouch111(on){CB.crouch=!!on;P.eye=P.riding?2.45:(CB.crouch?1.15:1.62)*HSC;if(on)RDP.spr=false;toast('crouch',talkLabel105(CB.crouch?'move.crouch':'move.stand',{}),1400)}
+function crouch111(on){if(CB.crouch!==!!on)stanceStart16(!!on,performance.now()/1000);CB.crouch=!!on;P.eye=P.riding?2.45:(CB.crouch?1.15:1.62)*HSC;if(on)RDP.spr=false;toast('crouch',talkLabel105(CB.crouch?'move.crouch':'move.stand',{}),1400)}
 function whistle111(){if(myHorse){if(!P.riding){myHorse.called=true;sfx.chime();toast('whistle','You whistle for '+myHorse.name+'.',2000)}}else toast('horse','No horse yet.',1600)}
 /* Y outside a fight: the action shown, then the horse, then a door */
 function interact111(L,focusV){if(ropeInteract112(L?.v?L:tgtEnt))return;const c=promptContext70();
@@ -1103,7 +1103,7 @@ function padWalkRD(B,pr,rl,lx,ly,rx,ry,dt){
   else RDP.rsT=0;
   /* L3: sprint until you stop moving; crouching ends it */
   if(pr(10)){if(CB.crouch)crouch111(false);RDP.spr=!RDP.spr}if(!moving)RDP.spr=false;
-  P.sprint=!!(RDP.spr&&moving&&!CB.crouch);if(CB.crouch&&PAD.ownMove){inp.mx*=.5;inp.mz*=.5}
+  P.sprint=!!(RDP.spr&&moving&&!CB.crouch);if(CB.crouch&&PAD.ownMove){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}
   /* jump (A), stepping aside (LB / RB) and the body wheel's LB / RB are done by the body controls (055zzz1) */
   /* RT held: block, a frontal guard in or out of a fight; raised just as a blow lands it is a perfect block. A drawn bow looses on RT instead. */
   CB.mod=!!B[5];

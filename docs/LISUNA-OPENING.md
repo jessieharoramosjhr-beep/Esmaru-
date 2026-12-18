@@ -25,3 +25,9 @@ node tools/lisuna/render.cjs --alvaro | ffmpeg -y -f image2pipe -framerate 12 -v
 ```
 
 The soundtrack uses the recorded game cues A Small Room Above the Street, The Unfinished Line and Across the Grey Water. The transitions coincide with the robbery and the docks.
+
+## The Lamp Stays Lit
+
+[G] Lisuna's 66-second original instrumental uses a four-note call, a plucked answer, breathy reed, bowed bass and a skin drum. The invented arrangement is dramatic scoring for this scene. It makes no claim to reconstruct historical Keilan music. The wood and shore sounds come from the game's wood-tap and surf-shingle recordings. The second knock falls 360 ms after the first. The pulse returns under the approaching sail. The 66-second film has captions, so there was no spoken performance to replace.
+
+Install NumPy and SciPy for the score. To change audio alone, run the score script above, then remux the original video with FFmpeg using `-map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 128k -movflags +faststart` and /tmp/score.wav as input 1. Use a separate output file.

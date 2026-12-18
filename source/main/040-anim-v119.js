@@ -486,18 +486,27 @@ function ol119HogPose(A, o, t, awake, tieK) {
    left arm wrapped over the legs, the right arm free; a slight forward lean as he walks. Third person only: in first person the old carry
    in your arms stays (you could not see a body on your shoulder). The lift takes 2.1 s here (it was 1.2). */
 an119Def('lift', [
-  [0, { y: 0, pp: 0, tp: 0, hp: -.15, la: .1, lf: .3, lz: .1, ra: .1, rf: .3, rz: -.1, L: [0, -.05, 0, -.05] }],
-  [.45, { y: -.42, pp: -.45, tp: -.3, hp: -.35, la: 1.0, lf: .45, lz: .05, ra: 1.0, rf: .45, rz: -.05, L: [1.55, -1.95, 1.35, -1.8] }],
+  [0, { y: 0, pp: 0, tp: 0, hp: -.15, la: .1, lf: .3, lz: -.1, ra: .1, rf: .3, rz: .1, L: [0, -.05, 0, -.05] }],
+  [.45, { y: -.42, pp: -.45, tp: -.3, hp: -.35, la: 1.0, lf: .45, lz: -.05, ra: 1.0, rf: .45, rz: .05, L: [1.55, -1.95, 1.35, -1.8] }],
   [1.15, { y: -.44, pp: -.42, tp: -.26, la: .95, lf: .85, ra: .95, rf: .85 }],
   [1.45, { y: -.22, pp: -.2, tp: -.05, hp: -.05, la: 1.35, lf: 1.35, lz: .12, ra: 1.3, rf: 1.4, rz: -.05, L: [.75, -1.0, .6, -.85] }, 'out'],
-  [1.7, { y: -.02, pp: .02, tp: .14, ty: .25, hp: .08, hy: -.15, la: 2.3, lf: 1.65, lz: .35, ra: 2.05, rf: 1.75, rz: -.1, L: [.1, -.15, .05, -.1] }, 'out'],
-  [2.1, { y: -.02, pp: -.02, tp: -.06, ty: .05, hp: -.04, hy: -.25, la: 1.4, lf: 1.95, lz: .5, ra: .1, rf: .35, rz: -.12, L: [.06, -.08, .02, -.06] }]]);
-an119Def('shoulderCarry', [[0, { tp: -.07, ty: .04, hp: -.02, hy: -.22, hr: -.08, la: 1.4, lf: 1.95, lz: .5 }]], { parts: 'upper' });
+  [1.7, { y: -.02, pp: .02, tp: .14, ty: .25, hp: .08, hy: -.15, la: 2.3, lf: 1.65, lz: -.08, ra: 2.05, rf: 1.75, rz: -.1, L: [.1, -.15, .05, -.1] }, 'out'],
+  [2.1, { y: -.02, pp: -.02, tp: -.06, ty: .05, hp: -.04, hy: -.25, la: 1.4, lf: 1.95, lz: -.045, ra: .1, rf: .35, rz: .12, L: [.06, -.08, .02, -.06] }]]);
+an119Def('shoulderCarry', [[0, { tp: -.07, ty: .04, hp: -.02, hy: -.22, hr: -.08, la: 1.4, lf: 1.95, lz: -.045, ra: .1, rf: .35, rz: .12 }]], { parts: 'upper' });
 an119Def('setDown', [
-  [0, { tp: -.06, hy: -.2, la: 1.4, lf: 1.95, lz: .5, ra: .1, rf: .35, rz: -.12 }],
-  [.45, { y: -.22, pp: -.25, tp: -.12, la: 1.8, lf: 1.55, lz: .3, ra: 1.5, rf: 1.4, L: [.8, -1.05, .6, -.9] }],
+  [0, { y: 0, pp: 0, tp: -.07, ty: .04, hp: -.02, hy: -.22, hr: -.08, la: 1.4, lf: 1.95, lz: -.045, ra: .1, rf: .35, rz: .12, L: [.06, -.08, .02, -.06] }],
+  [.45, { y: -.22, pp: -.25, tp: -.12, la: 1.8, lf: 1.55, lz: -.03, ra: 1.5, rf: 1.4, L: [.8, -1.05, .6, -.9] }],
   [.85, { y: -.36, pp: -.35, tp: -.22, hp: -.3, la: 1.0, lf: .6, ra: 1.0, rf: .6, L: [1.3, -1.7, 1.1, -1.55] }],
-  [1.3, { y: 0, pp: 0, tp: 0, hp: -.12, la: .15, lf: .3, lz: .1, ra: .1, rf: .3, rz: -.1, L: [0, -.05, 0, -.05] }]]);
+  [1.3, { y: 0, pp: 0, tp: 0, ty: 0, hy: 0, hr: 0, hp: -.12, la: .15, lf: .3, lz: -.1, ra: .1, rf: .3, rz: .1, L: [0, -.05, 0, -.05] }]]);
+
+// Keep the load supported with the left arm. The free right hand trails the right foot.
+function shoulderStep16(A,o){
+  const weight=Math.min(1,(o.spd||0)/2.2)*(A.m||0);
+  const drive=walk124Key(WALK124_ARM,(A.ph||0)+Math.PI);
+  A.ra+=.19*drive*weight;
+  A.rf+=(.11+.10*drive)*weight;
+  A.T1[2]+=.035*weight;
+}
 /* the body on the shoulder: folded at the hips over it, head and arms hanging down the back, legs down the front, and if awake a squirm */
 function ol119ShoulderBody(A, o, t, awake) {
   const red = S.reduce ? .45 : 1, sq = awake ? Math.sin(t * 2.3) * red : 0, kk = awake ? Math.sin(t * 6.1) * Math.max(0, Math.sin(t * 1.4)) * red : 0;
@@ -506,13 +515,22 @@ function ol119ShoulderBody(A, o, t, awake) {
   const bound = !!(o.bound63 || (o.livingCarried63 && o.livingCarried63.bound63));
   if (bound) { A.la = A.ra = .25; A.lf = A.rf = -1.45; A.lz = .38; A.rz = -.38; o._ly = 1.75; o._ry = -1.75; A.legs = [1.35 + .12 * kk, -1.0 - .2 * kk, 1.35 - .12 * kk, -1.0 + .2 * kk]; }
   else { const sw = Math.sin(t * 1.9) * .08; A.la = 1.15 + sw; A.ra = 1.15 - sw; A.lf = A.rf = .15; A.lz = .1; A.rz = -.1; o._ly = o._ry = 0; A.legs = [1.45 + .15 * kk, -.25 - .3 * Math.max(0, kk), 1.45 - .15 * kk, -.25 - .3 * Math.max(0, -kk)]; }
+  // Unfold as the hips approach the ground. Keeping the hanging pose all the way down buries the legs.
+  const u=o.shoulder119.s,fold=u*u*(3-2*u);
+  if(fold<1){
+    A.T1[0]*=fold;A.H1[0]*=fold;
+    if(!bound){A.la*=fold;A.ra*=fold}
+    for(let i=0;i<4;i++)A.legs[i]*=fold;
+  }
   if (awake) { if (o.face) { o.face.brow = .55; o.face.wide = .3; } else o.face = { brow: .55, wide: .3, jaw: .15 }; } else o.face = { lid: .9, jaw: .15 };
 }
 /* where the body is drawn: k 0 lying in front of you on the ground, 1 over your left shoulder */
-const OL119_SH = { up: 1.24, side: -.2, fwd: .02, lay: .75 };
+const OL119_SH = { up: .91, side: -.205, fwd: .21, lay: .75 };
 function ol119ShoulderXform(k, D) {
   const y = P.yaw, fx = -Math.sin(y), fz = -Math.cos(y), rx = Math.cos(y), rz = -Math.sin(y), H = (D && D.H ? D.H / 1.75 : 1);
-  const sx = P.x + rx * OL119_SH.side + fx * OL119_SH.fwd, sz = P.z + rz * OL119_SH.side + fz * OL119_SH.fwd, sy = P.y + OL119_SH.up * H;
+  const carrier=bodyDims(playerDNA(),FAM.age);
+  const side=OL119_SH.side*carrier.H/1.72,front=OL119_SH.fwd*H;
+  const sx=P.x+rx*side+fx*front,sz=P.z+rz*side+fz*front,sy=P.y+OL119_SH.up*carrier.H*HSC;
   const gx = P.x + fx * OL119_SH.lay, gz = P.z + fz * OL119_SH.lay, gy = P.y + .02;
   const e = k * k * (3 - 2 * k), arc = Math.sin(Math.PI * Math.min(1, k * 1.15)) * .35;
   return { x: gx + (sx - gx) * e, y: gy + (sy - gy) * e + arc, z: gz + (sz - gz) * e, yaw: y + Math.PI, k: e };
@@ -706,6 +724,7 @@ function pk119DodgeEdge() {
     if (!floor) { P.vx = 0; P.vz = 0; d.t = Math.max(d.t, .22); PK119.stat.edge = (PK119.stat.edge || 0) + 1; try { if (typeof tk119Spar === 'function') tk119Spar('edge'); } catch (_) {} return; } }
 }
 function pk119Bump() {
+  if (HH.islandNight?.active) return; // The frozen daytime cast is replaced by staged actors.
   if (!running || P.flying || P.riding || PK119.a) return; try { if (CB.ex || CB.grap || CB.choke || CB.td || BODY63.phase || (typeof BR119 !== 'undefined' && BR119.tk) || (typeof lisScene78 === 'function' && lisScene78())) return; } catch (_) {}
   const hw = P.hw || .27;
   for (const e of ents) { if (!e || e === P || e.dead || e.hidden || e.carried63 || e.mount || e.onHorse72 || !e.v || e._dyT !== undefined) continue;
@@ -912,7 +931,7 @@ function ol119PlayerPose(A, D, dn, o) {
   if (BODY63.phase === 'lift') { an119Apply(A, o, 'lift', BODY63.t * 1.3 / (BODY63.dur || 1.3), 1, dn, D); return true; }
   if (OL119.heave) { an119Apply(A, o, 'lift', 1.3 + OL119.heave.t, 1, dn, D); return true; }
   if (BODY63.phase === 'lower') { an119Apply(A, o, 'setDown', BODY63.t * 1.3 / (BODY63.dur || 1.3), 1, dn, D); return true; }
-  if (BODY63.carry && !BODY63.phase && S.carry119 !== false) { an119Apply(A, o, 'shoulderCarry', 0, 1, dn, D, false, 'upper'); return true; }
+  if (BODY63.carry && !BODY63.phase && S.carry119 !== false) { an119Apply(A, o, 'shoulderCarry', 0, 1, dn, D, false, 'upper'); shoulderStep16(A,o); return true; }
   const L = LASSO118; let rope = false; try { rope = typeof lasso118Held === 'function' && lasso118Held(); } catch (_) {}
   const mv = (o.spd || 0) > .45 ? 'upper' : 'all';
   if (rope && L.ph === 'aim') { an119Apply(A, o, 'lassoSpin', 0, 1, dn, D, false, mv); o._ry = Math.sin(L.spin) * .75; A.rz += Math.cos(L.spin) * .12; return true; }

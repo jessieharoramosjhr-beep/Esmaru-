@@ -1,0 +1,1928 @@
+{
+ "attested": {
+  "aa": "brief phrases",
+  "aaka": "brief phrases",
+  "aan": "KEILAN72 phrases",
+  "aane": "brief phrases",
+  "aano": "brief phrases",
+  "aansa": "KEILAN72 phrases",
+  "aaruu": "brief phrases",
+  "aasen": "KEILAN72 phrases",
+  "aatha": "brief phrases",
+  "aikilsen": "KEILAN72 record",
+  "aiko": "brief phrases",
+  "aikonka": "KEILAN72 chatter",
+  "aikoruu": "brief phrases",
+  "anai": "KEILAN72 phrases",
+  "anaiki": "KEILAN72 phrases",
+  "aulin": "brief phrases",
+  "aunsi": "brief phrases",
+  "ena": "brief phrases",
+  "ensu": "KEILAN72 chatter",
+  "esen": "brief phrases",
+  "esmaru": "KEILAN72 record",
+  "hai": "KEILAN72 phrases",
+  "hen": "brief phrases",
+  "henta": "brief phrases",
+  "hesu": "KEILAN72 phrases",
+  "himalsa": "KEILAN72 phrases",
+  "hula": "brief phrases",
+  "hulilne": "KEILAN72 chatter",
+  "hulontha": "brief phrases",
+  "humeisa": "brief phrases",
+  "humen": "KEILAN72 phrases",
+  "huva": "KEILAN72 phrases",
+  "huvaruu": "KEILAN72 phrases",
+  "huvatha": "KEILAN72 chatter",
+  "ilma": "KEILAN72 phrases",
+  "inu": "KEILAN72 phrases",
+  "kaala": "brief phrases",
+  "kaalaon": "brief phrases",
+  "kaimotha": "brief phrases",
+  "kastila": "brief phrases",
+  "kastilara": "KEILAN72 phrases",
+  "kathu": "brief phrases",
+  "kaumi": "KEILAN72 phrases",
+  "kei": "brief phrases",
+  "keila": "brief phrases",
+  "keilan": "KEILAN72 phrases",
+  "keilasa": "brief phrases",
+  "keivu": "brief phrases",
+  "kesiltha": "KEILAN72 chatter",
+  "kithiltha": "KEILAN72 phrases",
+  "kivo": "brief phrases",
+  "kivoli": "brief phrases",
+  "ko": "brief phrases",
+  "kosu": "KEILAN72 chatter",
+  "laume": "KEILAN72 chatter",
+  "lisu": "KEILAN72 chatter",
+  "ma": "brief phrases",
+  "maise": "KEILAN72 chatter",
+  "mavi": "KEILAN72 chatter",
+  "meis": "KEILAN72 phrases",
+  "meisilma": "KEILAN72 phrases",
+  "molilne": "KEILAN72 phrases",
+  "molonene": "KEILAN72 chatter",
+  "nasi": "KEILAN72 phrases",
+  "ne": "brief phrases",
+  "nen": "brief phrases",
+  "nera": "brief phrases",
+  "nomatha": "brief phrases",
+  "nunuli": "brief phrases",
+  "nunun": "KEILAN72 chatter",
+  "nuve": "brief phrases",
+  "nuveon": "brief phrases",
+  "nuveruu": "brief phrases",
+  "nuvetan": "KEILAN72 record",
+  "nuvetanli": "brief phrases",
+  "nuvetanve": "brief phrases",
+  "nuvetha": "KEILAN72 phrases",
+  "nuvilsen": "KEILAN72 phrases",
+  "ola": "brief phrases",
+  "olme": "KEILAN72 chatter",
+  "orilitha": "KEILAN72 chatter",
+  "ruvei": "KEILAN72 chatter",
+  "ruveisa": "KEILAN72 phrases",
+  "samel": "brief phrases",
+  "sameli": "KEILAN72 phrases",
+  "samelsa": "brief phrases",
+  "selen": "KEILAN72 phrases",
+  "si": "brief phrases",
+  "siki": "KEILAN72 phrases",
+  "sililsen": "KEILAN72 phrases",
+  "silvu": "KEILAN72 phrases",
+  "sin": "brief phrases",
+  "sulo": "brief phrases",
+  "sulokitha": "KEILAN72 phrases",
+  "talo": "brief phrases",
+  "taloli": "KEILAN72 phrases",
+  "tamarura": "KEILAN72 phrases",
+  "tamoki": "brief phrases",
+  "tavi": "KEILAN72 phrases",
+  "tavu": "KEILAN72 chatter",
+  "tavutha": "KEILAN72 phrases",
+  "te": "brief phrases",
+  "tekuve": "brief phrases",
+  "tensitha": "KEILAN72 chatter",
+  "tesa": "KEILAN72 chatter",
+  "tha": "brief phrases",
+  "thaal": "KEILAN72 chatter",
+  "thekilne": "KEILAN72 phrases",
+  "thekiltha": "KEILAN72 phrases",
+  "thusa": "KEILAN72 phrases",
+  "tolmira": "brief phrases",
+  "tolontha": "brief phrases",
+  "tulme": "brief phrases",
+  "tulmeon": "brief phrases",
+  "ulmiltha": "brief phrases",
+  "vaana": "brief phrases",
+  "vaanasa": "brief phrases",
+  "vaise": "KEILAN72 phrases",
+  "vasta": "brief phrases",
+  "vastaruu": "KEILAN72 record",
+  "veel": "KEILAN72 phrases",
+  "veesa": "brief phrases",
+  "veesasa": "KEILAN72 phrases",
+  "venasa": "KEILAN72 chatter",
+  "venave": "brief phrases",
+  "voi": "brief phrases",
+  "{name}": "KEILAN72 phrases"
+ },
+ "generated_by": "tools/keilan/extract.py",
+ "grammar": {
+  "case": {
+   "ki": "toward",
+   "n": "of",
+   "ra": "with, by, told by",
+   "sa": "at, in",
+   "ve": "from"
+  },
+  "evidence": {
+   "ka": "I worked it out",
+   "ruu": "carried: custom, the dead",
+   "sen": "I was told",
+   "tha": "I saw it myself"
+  },
+  "numerals": [
+   "aan",
+   "tavi",
+   "meis",
+   "kathu",
+   "ilma",
+   "ilmaan",
+   "ilmatavi",
+   "ilmameis",
+   "ilmakathu",
+   "tavilma",
+   "kathilma",
+   "ilmilma",
+   "ilmilmakathu",
+   "tauvel",
+   "meisilma"
+  ],
+  "plural": "li",
+  "question": "ne",
+  "sounds": {
+   "consonants": [
+    "m",
+    "n",
+    "t",
+    "k",
+    "s",
+    "h",
+    "v",
+    "l",
+    "r",
+    "th"
+   ],
+   "vowels": [
+    "a",
+    "e",
+    "i",
+    "o",
+    "u",
+    "aa",
+    "ee",
+    "ii",
+    "oo",
+    "uu",
+    "ai",
+    "ei",
+    "au",
+    "oi"
+   ]
+  },
+  "tense": {
+   "il": "past",
+   "on": "future"
+  }
+ },
+ "names": {
+  "Anaimo": "Amara Vale",
+  "Hokalen": "Oren Clay",
+  "Hovenas": "Bram Vale",
+  "Humelis": "Tobin Moss",
+  "Kumelan": "Toma Fen",
+  "Lakemon": "Kellan Fen",
+  "Laumeni": "Asha Wren",
+  "Olvukos": "Soren Moss",
+  "Orivel": "Oswin (Dara's brother, Pale)",
+  "Ralena": "Mira Vale",
+  "Samelin": "Lina Fen",
+  "Silonai": "Nessa Clay",
+  "Tesenai": "Sela Reed",
+  "Thelasi": "Dara Wren",
+  "Vaanel": "Ivo Reed",
+  "Vastarei": "Willa Reed"
+ },
+ "words": {
+  "aa": {
+   "gloss": "be",
+   "src": "brief dictionary"
+  },
+  "aan": {
+   "gloss": "one",
+   "src": "brief dictionary"
+  },
+  "aano": {
+   "gloss": "true",
+   "src": "brief dictionary"
+  },
+  "aanokitha": {
+   "gloss": "evidence (true mark)",
+   "src": "brief Keilan culture words"
+  },
+  "aansa": {
+   "gloss": "alone",
+   "src": "brief dictionary"
+  },
+  "aanve": {
+   "gloss": "a broken Keeping; a debt to the dead",
+   "src": "KEILAN72 lexicon"
+  },
+  "aate": {
+   "gloss": "dance",
+   "src": "brief dictionary"
+  },
+  "aho": {
+   "gloss": "bone",
+   "src": "brief dictionary"
+  },
+  "aiko": {
+   "gloss": "come",
+   "src": "brief dictionary"
+  },
+  "ainoltha": {
+   "gloss": "orphan",
+   "src": "brief dictionary"
+  },
+  "ainul": {
+   "gloss": "eye",
+   "src": "brief dictionary"
+  },
+  "akolos": {
+   "gloss": "dawn",
+   "src": "brief dictionary"
+  },
+  "alve": {
+   "gloss": "live",
+   "src": "brief dictionary"
+  },
+  "anai": {
+   "gloss": "food",
+   "src": "brief dictionary"
+  },
+  "aroru": {
+   "gloss": "storm",
+   "src": "brief dictionary"
+  },
+  "athi": {
+   "gloss": "seed",
+   "src": "brief dictionary"
+  },
+  "atho": {
+   "gloss": "father",
+   "src": "brief dictionary"
+  },
+  "aulimaan": {
+   "gloss": "storm eagle",
+   "src": "KEILAN72 lexicon"
+  },
+  "aulin": {
+   "gloss": "lamp, a kept light",
+   "src": "KEILAN72 lexicon"
+  },
+  "aumi": {
+   "gloss": "to weigh, to judge",
+   "src": "brief Keilan culture words"
+  },
+  "aumivaana": {
+   "gloss": "critique (weighing speech)",
+   "src": "brief Keilan culture words"
+  },
+  "aunsi": {
+   "gloss": "the warmth of the dead in the hearth smoke",
+   "src": "KEILAN72 lexicon"
+  },
+  "ekumas": {
+   "gloss": "cloud",
+   "src": "brief dictionary"
+  },
+  "ela": {
+   "gloss": "water",
+   "src": "brief dictionary"
+  },
+  "elve": {
+   "gloss": "answer",
+   "src": "brief dictionary"
+  },
+  "emu": {
+   "gloss": "granary",
+   "src": "brief dictionary"
+  },
+  "ena": {
+   "gloss": "yes",
+   "src": "brief dictionary"
+  },
+  "ensu": {
+   "gloss": "empty",
+   "src": "brief dictionary"
+  },
+  "esa": {
+   "gloss": "name used in the house",
+   "src": "KEILAN72 lexicon"
+  },
+  "esen": {
+   "gloss": "name",
+   "src": "brief dictionary"
+  },
+  "esmaru": {
+   "gloss": "the island; literally true ground",
+   "src": "KEILAN72 lexicon"
+  },
+  "esutha": {
+   "gloss": "hunter",
+   "src": "brief dictionary"
+  },
+  "ethonluu": {
+   "gloss": "before",
+   "src": "brief dictionary"
+  },
+  "eto": {
+   "gloss": "never",
+   "src": "brief dictionary"
+  },
+  "eval": {
+   "gloss": "walk",
+   "src": "brief dictionary"
+  },
+  "hai": {
+   "gloss": "who?",
+   "src": "brief dictionary"
+  },
+  "hauli": {
+   "gloss": "breath",
+   "src": "brief dictionary"
+  },
+  "havun": {
+   "gloss": "smoke",
+   "src": "brief dictionary"
+  },
+  "heimes": {
+   "gloss": "quiet",
+   "src": "brief dictionary"
+  },
+  "heme": {
+   "gloss": "chicken",
+   "src": "brief dictionary"
+  },
+  "hen": {
+   "gloss": "what?",
+   "src": "brief dictionary"
+  },
+  "hene": {
+   "gloss": "hide",
+   "src": "brief dictionary"
+  },
+  "hensi": {
+   "gloss": "why?",
+   "src": "brief dictionary"
+  },
+  "henta": {
+   "gloss": "die",
+   "src": "brief dictionary"
+  },
+  "hesu": {
+   "gloss": "cough",
+   "src": "KEILAN72 lexicon"
+  },
+  "heti": {
+   "gloss": "teach",
+   "src": "brief dictionary"
+  },
+  "hilirel": {
+   "gloss": "war",
+   "src": "brief dictionary"
+  },
+  "himal": {
+   "gloss": "grave",
+   "src": "brief dictionary"
+  },
+  "himaltesen": {
+   "gloss": "grave stone",
+   "src": "KEILAN72 lexicon"
+  },
+  "himutis": {
+   "gloss": "twin",
+   "src": "brief dictionary"
+  },
+  "hirail": {
+   "gloss": "sleeping mat",
+   "src": "brief dictionary"
+  },
+  "hiva": {
+   "gloss": "weep",
+   "src": "brief dictionary"
+  },
+  "hivasu": {
+   "gloss": "sad",
+   "src": "brief dictionary"
+  },
+  "hoka": {
+   "gloss": "carry",
+   "src": "brief dictionary"
+  },
+  "homu": {
+   "gloss": "buy",
+   "src": "brief dictionary"
+  },
+  "honthon": {
+   "gloss": "king",
+   "src": "brief dictionary"
+  },
+  "horaa": {
+   "gloss": "debt",
+   "src": "brief dictionary"
+  },
+  "hotal": {
+   "gloss": "green, blue",
+   "src": "brief dictionary"
+  },
+  "huke": {
+   "gloss": "bronze, brass",
+   "src": "brief dictionary"
+  },
+  "hula": {
+   "gloss": "call",
+   "src": "brief dictionary"
+  },
+  "hulaka": {
+   "gloss": "bobo auk",
+   "src": "KEILAN72 lexicon"
+  },
+  "hulavaana": {
+   "gloss": "pray",
+   "src": "brief dictionary"
+  },
+  "hulil": {
+   "gloss": "sky",
+   "src": "brief dictionary"
+  },
+  "humei": {
+   "gloss": "night",
+   "src": "brief dictionary"
+  },
+  "humeisa": {
+   "gloss": "at night, tonight",
+   "src": "KEILAN72 lexicon"
+  },
+  "humen": {
+   "gloss": "dark",
+   "src": "brief dictionary"
+  },
+  "humono": {
+   "gloss": "owl",
+   "src": "brief dictionary"
+  },
+  "huno": {
+   "gloss": "wear",
+   "src": "brief dictionary"
+  },
+  "huse": {
+   "gloss": "all, every",
+   "src": "brief dictionary"
+  },
+  "husuha": {
+   "gloss": "year",
+   "src": "brief dictionary"
+  },
+  "hutha": {
+   "gloss": "to, toward",
+   "src": "brief dictionary"
+  },
+  "huthin": {
+   "gloss": "only",
+   "src": "brief dictionary"
+  },
+  "huure": {
+   "gloss": "womb",
+   "src": "brief dictionary"
+  },
+  "huva": {
+   "gloss": "sleep",
+   "src": "brief dictionary"
+  },
+  "huvel": {
+   "gloss": "bed, sleeping place",
+   "src": "KEILAN72 lexicon"
+  },
+  "ihel": {
+   "gloss": "the rains",
+   "src": "brief dictionary"
+  },
+  "ilma": {
+   "gloss": "five",
+   "src": "brief dictionary"
+  },
+  "ilmaan": {
+   "gloss": "six",
+   "src": "brief dictionary"
+  },
+  "ilmakathu": {
+   "gloss": "nine",
+   "src": "brief dictionary"
+  },
+  "ilmameis": {
+   "gloss": "eight",
+   "src": "brief dictionary"
+  },
+  "ilmatavi": {
+   "gloss": "seven",
+   "src": "brief dictionary"
+  },
+  "ilmilma": {
+   "gloss": "twenty-five; a hand of hands",
+   "src": "KEILAN72 lexicon"
+  },
+  "ilmilmakathu": {
+   "gloss": "a hundred",
+   "src": "brief dictionary"
+  },
+  "ilo": {
+   "gloss": "own",
+   "src": "brief dictionary"
+  },
+  "ilu": {
+   "gloss": "then",
+   "src": "brief Keilan culture words"
+  },
+  "inu": {
+   "gloss": "mother",
+   "src": "brief dictionary"
+  },
+  "isku": {
+   "gloss": "cook",
+   "src": "brief dictionary"
+  },
+  "ithe": {
+   "gloss": "drink",
+   "src": "brief dictionary"
+  },
+  "ivuus": {
+   "gloss": "knife",
+   "src": "brief dictionary"
+  },
+  "kaala": {
+   "gloss": "open",
+   "src": "brief dictionary"
+  },
+  "kaalavaana": {
+   "gloss": "explanation (open speech)",
+   "src": "brief Keilan culture words"
+  },
+  "kaavi": {
+   "gloss": "day",
+   "src": "brief dictionary"
+  },
+  "kaimo": {
+   "gloss": "love",
+   "src": "brief dictionary"
+  },
+  "kaimon": {
+   "gloss": "spouse, partner",
+   "src": "brief dictionary"
+  },
+  "kaisola": {
+   "gloss": "the night light kept for those coming home",
+   "src": "KEILAN72 lexicon"
+  },
+  "kaivo": {
+   "gloss": "how?",
+   "src": "brief dictionary"
+  },
+  "kamu": {
+   "gloss": "set free",
+   "src": "brief dictionary"
+  },
+  "karu": {
+   "gloss": "ear",
+   "src": "brief dictionary"
+  },
+  "kastila": {
+   "gloss": "Castilian, Castilians (loanword)",
+   "src": "KEILAN72 lexicon"
+  },
+  "kathilma": {
+   "gloss": "twenty",
+   "src": "brief dictionary"
+  },
+  "kathu": {
+   "gloss": "four",
+   "src": "brief dictionary"
+  },
+  "katu": {
+   "gloss": "neck",
+   "src": "brief dictionary"
+  },
+  "kaumi": {
+   "gloss": "to burn a herb, to smoke a room clean",
+   "src": "KEILAN72 lexicon"
+  },
+  "kaumoti": {
+   "gloss": "ash wolf",
+   "src": "KEILAN72 lexicon"
+  },
+  "kaun": {
+   "gloss": "when?",
+   "src": "brief dictionary"
+  },
+  "kauthes": {
+   "gloss": "again",
+   "src": "brief dictionary"
+  },
+  "kehel": {
+   "gloss": "skin",
+   "src": "brief dictionary"
+  },
+  "kehi": {
+   "gloss": "good",
+   "src": "brief dictionary"
+  },
+  "kei": {
+   "gloss": "if",
+   "src": "brief dictionary"
+  },
+  "keila": {
+   "gloss": "hearth",
+   "src": "brief Keilan culture words"
+  },
+  "keilakitha": {
+   "gloss": "hearth marks, the island script",
+   "src": "KEILAN72 lexicon"
+  },
+  "keilan": {
+   "gloss": "the hearth people; their language",
+   "src": "KEILAN72 lexicon"
+  },
+  "keilatan": {
+   "gloss": "keeper: an adult who holds a hearth and its land",
+   "src": "KEILAN72 lexicon"
+  },
+  "keilun": {
+   "gloss": "sword",
+   "src": "brief dictionary"
+  },
+  "keivu": {
+   "gloss": "hot",
+   "src": "brief dictionary"
+  },
+  "keivun": {
+   "gloss": "heart",
+   "src": "brief dictionary"
+  },
+  "kelnukan": {
+   "gloss": "grandchild",
+   "src": "brief dictionary"
+  },
+  "kenau": {
+   "gloss": "god",
+   "src": "brief dictionary"
+  },
+  "keremi": {
+   "gloss": "goat",
+   "src": "brief dictionary"
+  },
+  "kero": {
+   "gloss": "ancestor",
+   "src": "brief dictionary"
+  },
+  "kesa": {
+   "gloss": "cut",
+   "src": "brief dictionary"
+  },
+  "keske": {
+   "gloss": "head",
+   "src": "brief dictionary"
+  },
+  "kesmun": {
+   "gloss": "a grove under a cutting ban",
+   "src": "KEILAN72 lexicon"
+  },
+  "kihimu": {
+   "gloss": "weaver",
+   "src": "brief dictionary"
+  },
+  "kinlulul": {
+   "gloss": "captive, enslaved",
+   "src": "brief dictionary"
+  },
+  "kitha": {
+   "gloss": "a mark",
+   "src": "brief Keilan culture words"
+  },
+  "kithanoma": {
+   "gloss": "to write (mark-give)",
+   "src": "brief Keilan culture words"
+  },
+  "kithatamo": {
+   "gloss": "book (house of marks)",
+   "src": "brief Keilan culture words"
+  },
+  "kitheke": {
+   "gloss": "to read (literally to see marks)",
+   "src": "KEILAN72 lexicon"
+  },
+  "kivo": {
+   "gloss": "child",
+   "src": "brief dictionary"
+  },
+  "kivomu": {
+   "gloss": "young person, not yet chosen",
+   "src": "KEILAN72 lexicon"
+  },
+  "kivon": {
+   "gloss": "young, new",
+   "src": "brief dictionary"
+  },
+  "ko": {
+   "gloss": "that",
+   "src": "brief dictionary"
+  },
+  "kolte": {
+   "gloss": "spirit",
+   "src": "brief dictionary"
+  },
+  "koro": {
+   "gloss": "light (not heavy)",
+   "src": "brief dictionary"
+  },
+  "kosa": {
+   "gloss": "there",
+   "src": "brief dictionary"
+  },
+  "kosla": {
+   "gloss": "sickness",
+   "src": "brief dictionary"
+  },
+  "kosu": {
+   "gloss": "tree",
+   "src": "brief dictionary"
+  },
+  "kosvu": {
+   "gloss": "break",
+   "src": "brief dictionary"
+  },
+  "kotii": {
+   "gloss": "palm oil",
+   "src": "brief dictionary"
+  },
+  "kula": {
+   "gloss": "ask",
+   "src": "brief dictionary"
+  },
+  "kuleno": {
+   "gloss": "pot",
+   "src": "brief dictionary"
+  },
+  "kumo": {
+   "gloss": "bowl",
+   "src": "brief dictionary"
+  },
+  "kune": {
+   "gloss": "meat",
+   "src": "brief dictionary"
+  },
+  "kuthe": {
+   "gloss": "take",
+   "src": "brief dictionary"
+  },
+  "kutho": {
+   "gloss": "arrow",
+   "src": "brief dictionary"
+  },
+  "kuunes": {
+   "gloss": "bow",
+   "src": "brief dictionary"
+  },
+  "lahe": {
+   "gloss": "woman",
+   "src": "brief dictionary"
+  },
+  "laka": {
+   "gloss": "tooth",
+   "src": "brief dictionary"
+  },
+  "lake": {
+   "gloss": "count, number",
+   "src": "KEILAN72 lexicon"
+  },
+  "lakenel": {
+   "gloss": "tally stick",
+   "src": "KEILAN72 lexicon"
+  },
+  "lakesu": {
+   "gloss": "count",
+   "src": "brief dictionary"
+  },
+  "lakus": {
+   "gloss": "red",
+   "src": "brief dictionary"
+  },
+  "lameki": {
+   "gloss": "flatbread of island grain",
+   "src": "KEILAN72 lexicon"
+  },
+  "lasele": {
+   "gloss": "crocodile",
+   "src": "brief dictionary"
+  },
+  "lasivo": {
+   "gloss": "dune hare",
+   "src": "KEILAN72 lexicon"
+  },
+  "lason": {
+   "gloss": "sing",
+   "src": "brief dictionary"
+  },
+  "laume": {
+   "gloss": "song",
+   "src": "brief dictionary"
+  },
+  "laumoi": {
+   "gloss": "dance",
+   "src": "brief dictionary"
+  },
+  "lauve": {
+   "gloss": "full",
+   "src": "brief dictionary"
+  },
+  "laveruun": {
+   "gloss": "town",
+   "src": "brief dictionary"
+  },
+  "le": {
+   "gloss": "and",
+   "src": "brief dictionary"
+  },
+  "lekalo": {
+   "gloss": "enemy",
+   "src": "brief dictionary"
+  },
+  "lemai": {
+   "gloss": "tongue",
+   "src": "brief dictionary"
+  },
+  "lenkee": {
+   "gloss": "glad",
+   "src": "brief dictionary"
+  },
+  "lenu": {
+   "gloss": "say, speak",
+   "src": "brief dictionary"
+  },
+  "lerata": {
+   "gloss": "the dry season",
+   "src": "brief dictionary"
+  },
+  "letheen": {
+   "gloss": "dry",
+   "src": "brief dictionary"
+  },
+  "leve": {
+   "gloss": "also",
+   "src": "brief dictionary"
+  },
+  "like": {
+   "gloss": "weak",
+   "src": "brief dictionary"
+  },
+  "liki": {
+   "gloss": "flower",
+   "src": "brief dictionary"
+  },
+  "lirel": {
+   "gloss": "dusk",
+   "src": "brief dictionary"
+  },
+  "lise": {
+   "gloss": "medicine",
+   "src": "brief dictionary"
+  },
+  "lisu": {
+   "gloss": "rain",
+   "src": "brief dictionary"
+  },
+  "livo": {
+   "gloss": "rice",
+   "src": "brief dictionary"
+  },
+  "lolvon": {
+   "gloss": "chain, shackle",
+   "src": "brief dictionary"
+  },
+  "losinthu": {
+   "gloss": "dream",
+   "src": "brief dictionary"
+  },
+  "loska": {
+   "gloss": "ash",
+   "src": "brief dictionary"
+  },
+  "lotun": {
+   "gloss": "back",
+   "src": "brief dictionary"
+  },
+  "lulnei": {
+   "gloss": "trader",
+   "src": "brief dictionary"
+  },
+  "lumi": {
+   "gloss": "foot",
+   "src": "brief dictionary"
+  },
+  "luthe": {
+   "gloss": "earth, soil",
+   "src": "brief dictionary"
+  },
+  "ma": {
+   "gloss": "not",
+   "src": "brief dictionary"
+  },
+  "mailo": {
+   "gloss": "a fishing ground under a closing",
+   "src": "KEILAN72 lexicon"
+  },
+  "maise": {
+   "gloss": "fish",
+   "src": "brief dictionary"
+  },
+  "mana": {
+   "gloss": "no",
+   "src": "brief dictionary"
+  },
+  "masai": {
+   "gloss": "sweet",
+   "src": "brief dictionary"
+  },
+  "masothol": {
+   "gloss": "freedom",
+   "src": "brief dictionary"
+  },
+  "mauhas": {
+   "gloss": "canoe",
+   "src": "brief dictionary"
+  },
+  "mave": {
+   "gloss": "mouth",
+   "src": "brief dictionary"
+  },
+  "mavi": {
+   "gloss": "bread",
+   "src": "brief dictionary"
+  },
+  "meirin": {
+   "gloss": "very",
+   "src": "brief dictionary"
+  },
+  "meis": {
+   "gloss": "three",
+   "src": "brief dictionary"
+  },
+  "meisilma": {
+   "gloss": "fifteen; three hands",
+   "src": "KEILAN72 lexicon"
+  },
+  "metho": {
+   "gloss": "drum",
+   "src": "brief dictionary"
+  },
+  "miholo": {
+   "gloss": "hill",
+   "src": "brief dictionary"
+  },
+  "milol": {
+   "gloss": "star",
+   "src": "brief dictionary"
+  },
+  "mimi": {
+   "gloss": "wake",
+   "src": "brief dictionary"
+  },
+  "mirehun": {
+   "gloss": "blue reedhen",
+   "src": "KEILAN72 lexicon"
+  },
+  "mokis": {
+   "gloss": "from",
+   "src": "brief dictionary"
+  },
+  "molnoma": {
+   "gloss": "to feed (literally to give eating)",
+   "src": "KEILAN72 lexicon"
+  },
+  "molo": {
+   "gloss": "eat",
+   "src": "brief dictionary"
+  },
+  "molu": {
+   "gloss": "thing",
+   "src": "brief Keilan culture words"
+  },
+  "momau": {
+   "gloss": "or",
+   "src": "brief dictionary"
+  },
+  "mome": {
+   "gloss": "mask",
+   "src": "brief dictionary"
+  },
+  "montasi": {
+   "gloss": "lamp centipede",
+   "src": "KEILAN72 lexicon"
+  },
+  "muhaa": {
+   "gloss": "short",
+   "src": "brief dictionary"
+  },
+  "munmi": {
+   "gloss": "market",
+   "src": "brief dictionary"
+  },
+  "murisa": {
+   "gloss": "barrow rat",
+   "src": "KEILAN72 lexicon"
+  },
+  "muvi": {
+   "gloss": "with",
+   "src": "brief dictionary"
+  },
+  "muvu": {
+   "gloss": "black",
+   "src": "brief dictionary"
+  },
+  "nala": {
+   "gloss": "hold",
+   "src": "brief dictionary"
+  },
+  "nale": {
+   "gloss": "swear an oath",
+   "src": "brief dictionary"
+  },
+  "nasi": {
+   "gloss": "we (with you)",
+   "src": "brief dictionary"
+  },
+  "naurol": {
+   "gloss": "heavy",
+   "src": "brief dictionary"
+  },
+  "ne": {
+   "gloss": "I, me",
+   "src": "brief dictionary"
+  },
+  "nehus": {
+   "gloss": "bad",
+   "src": "brief dictionary"
+  },
+  "neka": {
+   "gloss": "iron",
+   "src": "brief dictionary"
+  },
+  "nelo": {
+   "gloss": "think",
+   "src": "brief dictionary"
+  },
+  "nelve": {
+   "gloss": "steal",
+   "src": "brief dictionary"
+  },
+  "neno": {
+   "gloss": "village",
+   "src": "brief dictionary"
+  },
+  "nera": {
+   "gloss": "we (not you)",
+   "src": "brief dictionary"
+  },
+  "nerethu": {
+   "gloss": "always",
+   "src": "brief dictionary"
+  },
+  "nesas": {
+   "gloss": "harvest",
+   "src": "brief dictionary"
+  },
+  "nesis": {
+   "gloss": "big",
+   "src": "brief dictionary"
+  },
+  "nethuso": {
+   "gloss": "price",
+   "src": "brief dictionary"
+  },
+  "neti": {
+   "gloss": "work",
+   "src": "brief dictionary"
+  },
+  "nitelmaan": {
+   "gloss": "shrine",
+   "src": "brief dictionary"
+  },
+  "noinisthe": {
+   "gloss": "friend",
+   "src": "brief dictionary"
+  },
+  "noisun": {
+   "gloss": "white, pale",
+   "src": "brief dictionary"
+  },
+  "noku": {
+   "gloss": "make",
+   "src": "brief dictionary"
+  },
+  "noma": {
+   "gloss": "give",
+   "src": "brief dictionary"
+  },
+  "nuhil": {
+   "gloss": "yam",
+   "src": "brief dictionary"
+  },
+  "nule": {
+   "gloss": "leaf",
+   "src": "brief dictionary"
+  },
+  "nunu": {
+   "gloss": "grandparent",
+   "src": "brief dictionary"
+  },
+  "nusmo": {
+   "gloss": "flee, run away",
+   "src": "brief dictionary"
+  },
+  "nute": {
+   "gloss": "hand",
+   "src": "brief dictionary"
+  },
+  "nuve": {
+   "gloss": "come home, return",
+   "src": "brief dictionary"
+  },
+  "nuvetan": {
+   "gloss": "the Pale; literally those who come home",
+   "src": "KEILAN72 lexicon"
+  },
+  "nuvikei": {
+   "gloss": "night shearwater",
+   "src": "KEILAN72 lexicon"
+  },
+  "ola": {
+   "gloss": "pale, white",
+   "src": "KEILAN72 lexicon"
+  },
+  "olme": {
+   "gloss": "moon",
+   "src": "brief dictionary"
+  },
+  "olsamel": {
+   "gloss": "pale smoke; the smoke from a hearth no one keeps",
+   "src": "KEILAN72 lexicon"
+  },
+  "olsu": {
+   "gloss": "many, much",
+   "src": "brief dictionary"
+  },
+  "olvun": {
+   "gloss": "forest",
+   "src": "brief dictionary"
+  },
+  "olvunki": {
+   "gloss": "uphill, inland",
+   "src": "KEILAN72 lexicon"
+  },
+  "orili": {
+   "gloss": "remember",
+   "src": "brief dictionary"
+  },
+  "osi": {
+   "gloss": "but",
+   "src": "brief dictionary"
+  },
+  "othii": {
+   "gloss": "build",
+   "src": "brief dictionary"
+  },
+  "othon": {
+   "gloss": "tears",
+   "src": "brief dictionary"
+  },
+  "raanii": {
+   "gloss": "root",
+   "src": "brief dictionary"
+  },
+  "raho": {
+   "gloss": "bee, honey",
+   "src": "brief dictionary"
+  },
+  "raleta": {
+   "gloss": "ash crane",
+   "src": "KEILAN72 lexicon"
+  },
+  "ranol": {
+   "gloss": "run",
+   "src": "brief dictionary"
+  },
+  "rasau": {
+   "gloss": "crab",
+   "src": "brief dictionary"
+  },
+  "reerun": {
+   "gloss": "widow, widower",
+   "src": "brief dictionary"
+  },
+  "remo": {
+   "gloss": "oyster, shellfish",
+   "src": "brief dictionary"
+  },
+  "remus": {
+   "gloss": "help",
+   "src": "brief dictionary"
+  },
+  "rethau": {
+   "gloss": "well, healthy",
+   "src": "brief dictionary"
+  },
+  "rike": {
+   "gloss": "lord, chief",
+   "src": "brief dictionary"
+  },
+  "rimankul": {
+   "gloss": "tomorrow",
+   "src": "brief dictionary"
+  },
+  "rokol": {
+   "gloss": "scar, brand",
+   "src": "brief dictionary"
+  },
+  "roluu": {
+   "gloss": "milk",
+   "src": "brief dictionary"
+  },
+  "roma": {
+   "gloss": "bind, chain",
+   "src": "brief dictionary"
+  },
+  "roolthula": {
+   "gloss": "monkey",
+   "src": "brief dictionary"
+  },
+  "rosi": {
+   "gloss": "peace",
+   "src": "brief dictionary"
+  },
+  "rosnun": {
+   "gloss": "bring",
+   "src": "brief dictionary"
+  },
+  "rote": {
+   "gloss": "gift",
+   "src": "brief dictionary"
+  },
+  "ruka": {
+   "gloss": "gold",
+   "src": "brief dictionary"
+  },
+  "rulensi": {
+   "gloss": "life",
+   "src": "brief dictionary"
+  },
+  "ruukan": {
+   "gloss": "one who carries the dead's knowledge (a grave keeper, or a Pale who has eaten)",
+   "src": "KEILAN72 lexicon"
+  },
+  "ruuntalvai": {
+   "gloss": "mother's brother",
+   "src": "brief dictionary"
+  },
+  "ruvei": {
+   "gloss": "the bloom, the pollen season",
+   "src": "KEILAN72 lexicon"
+  },
+  "ruvu": {
+   "gloss": "fisher",
+   "src": "brief dictionary"
+  },
+  "sailautho": {
+   "gloss": "after",
+   "src": "brief dictionary"
+  },
+  "samel": {
+   "gloss": "smoke of burned herbs",
+   "src": "KEILAN72 lexicon"
+  },
+  "sameli": {
+   "gloss": "the herb burned in bloom season",
+   "src": "KEILAN72 lexicon"
+  },
+  "sanu": {
+   "gloss": "place",
+   "src": "brief Keilan culture words"
+  },
+  "sanvoi": {
+   "gloss": "praise-singer,",
+   "src": "brief dictionary"
+  },
+  "sasil": {
+   "gloss": "strong",
+   "src": "brief dictionary"
+  },
+  "sasvu": {
+   "gloss": "healer",
+   "src": "brief dictionary"
+  },
+  "sela": {
+   "gloss": "side",
+   "src": "brief Keilan culture words"
+  },
+  "selen": {
+   "gloss": "sibling",
+   "src": "brief dictionary"
+  },
+  "selvis": {
+   "gloss": "wash",
+   "src": "brief dictionary"
+  },
+  "sethelnee": {
+   "gloss": "man",
+   "src": "brief dictionary"
+  },
+  "si": {
+   "gloss": "you (one person)",
+   "src": "brief dictionary"
+  },
+  "sika": {
+   "gloss": "on top of",
+   "src": "brief dictionary"
+  },
+  "sile": {
+   "gloss": "you (several)",
+   "src": "brief dictionary"
+  },
+  "silo": {
+   "gloss": "hear",
+   "src": "brief dictionary"
+  },
+  "silvaru": {
+   "gloss": "moss lynx",
+   "src": "KEILAN72 lexicon"
+  },
+  "silvel": {
+   "gloss": "cold time of year",
+   "src": "brief dictionary"
+  },
+  "silvu": {
+   "gloss": "cold",
+   "src": "brief dictionary"
+  },
+  "sise": {
+   "gloss": "salt",
+   "src": "brief dictionary"
+  },
+  "sisun": {
+   "gloss": "face",
+   "src": "brief dictionary"
+  },
+  "sitel": {
+   "gloss": "grass",
+   "src": "brief dictionary"
+  },
+  "sive": {
+   "gloss": "false",
+   "src": "brief dictionary"
+  },
+  "sohethu": {
+   "gloss": "leopard",
+   "src": "brief dictionary"
+  },
+  "solotin": {
+   "gloss": "hill pig",
+   "src": "KEILAN72 lexicon"
+  },
+  "soro": {
+   "gloss": "shore",
+   "src": "brief dictionary"
+  },
+  "sotoin": {
+   "gloss": "sand",
+   "src": "brief dictionary"
+  },
+  "sovamo": {
+   "gloss": "master, owner of a",
+   "src": "brief dictionary"
+  },
+  "sulo": {
+   "gloss": "lie, tell a lie",
+   "src": "brief dictionary"
+  },
+  "sulokitha": {
+   "gloss": "lie-marks: European writing (bitter, since the slaving ship's report)",
+   "src": "KEILAN72 lexicon"
+  },
+  "suri": {
+   "gloss": "cow, cattle",
+   "src": "brief dictionary"
+  },
+  "suthumin": {
+   "gloss": "wind",
+   "src": "brief dictionary"
+  },
+  "suun": {
+   "gloss": "fire",
+   "src": "brief dictionary"
+  },
+  "ta": {
+   "gloss": "he, she, they (one",
+   "src": "brief dictionary"
+  },
+  "taaren": {
+   "gloss": "sun",
+   "src": "brief dictionary"
+  },
+  "tale": {
+   "gloss": "they (several)",
+   "src": "brief dictionary"
+  },
+  "talo": {
+   "gloss": "person",
+   "src": "brief dictionary"
+  },
+  "taloli": {
+   "gloss": "people",
+   "src": "brief dictionary"
+  },
+  "tama": {
+   "gloss": "old",
+   "src": "brief dictionary"
+  },
+  "tamaru": {
+   "gloss": "elder",
+   "src": "brief dictionary"
+  },
+  "tami": {
+   "gloss": "rope",
+   "src": "brief dictionary"
+  },
+  "tamo": {
+   "gloss": "house",
+   "src": "brief dictionary"
+  },
+  "tamosen": {
+   "gloss": "household: everyone who sleeps at one hearth",
+   "src": "KEILAN72 lexicon"
+  },
+  "tano": {
+   "gloss": "long",
+   "src": "brief dictionary"
+  },
+  "tasin": {
+   "gloss": "small",
+   "src": "brief dictionary"
+  },
+  "tathireil": {
+   "gloss": "law",
+   "src": "brief dictionary"
+  },
+  "tauvel": {
+   "gloss": "a thousand",
+   "src": "brief dictionary"
+  },
+  "tavi": {
+   "gloss": "two",
+   "src": "brief dictionary"
+  },
+  "tavilma": {
+   "gloss": "ten",
+   "src": "brief dictionary"
+  },
+  "tavu": {
+   "gloss": "wait",
+   "src": "brief dictionary"
+  },
+  "te": {
+   "gloss": "this",
+   "src": "brief dictionary"
+  },
+  "tekaavi": {
+   "gloss": "today",
+   "src": "brief dictionary"
+  },
+  "teku": {
+   "gloss": "now",
+   "src": "brief dictionary"
+  },
+  "tekuve": {
+   "gloss": "from now on",
+   "src": "brief Keilan culture words"
+  },
+  "telu": {
+   "gloss": "sell",
+   "src": "brief dictionary"
+  },
+  "temalos": {
+   "gloss": "stoneback tortoise",
+   "src": "KEILAN72 lexicon"
+  },
+  "temes": {
+   "gloss": "some",
+   "src": "brief dictionary"
+  },
+  "temi": {
+   "gloss": "to remain",
+   "src": "brief Keilan culture words"
+  },
+  "tensi": {
+   "gloss": "know",
+   "src": "brief dictionary"
+  },
+  "tesa": {
+   "gloss": "here",
+   "src": "brief dictionary"
+  },
+  "tesen": {
+   "gloss": "stone",
+   "src": "brief dictionary"
+  },
+  "tesumal": {
+   "gloss": "ember lizard",
+   "src": "KEILAN72 lexicon"
+  },
+  "tevon": {
+   "gloss": "farmer",
+   "src": "brief dictionary"
+  },
+  "thaal": {
+   "gloss": "land held by a hearth, by use not by sale",
+   "src": "KEILAN72 lexicon"
+  },
+  "thamei": {
+   "gloss": "a coming of age, when a person chooses keeper or walker",
+   "src": "KEILAN72 lexicon"
+  },
+  "thamo": {
+   "gloss": "to bury",
+   "src": "KEILAN72 lexicon"
+  },
+  "thara": {
+   "gloss": "first hand, with -tha",
+   "src": "brief Keilan culture words"
+  },
+  "thasva": {
+   "gloss": "want",
+   "src": "brief dictionary"
+  },
+  "thathan": {
+   "gloss": "cowrie, money",
+   "src": "brief dictionary"
+  },
+  "thauto": {
+   "gloss": "hair",
+   "src": "brief dictionary"
+  },
+  "theke": {
+   "gloss": "see",
+   "src": "brief dictionary"
+  },
+  "thekevaana": {
+   "gloss": "description (see speech)",
+   "src": "brief Keilan culture words"
+  },
+  "therin": {
+   "gloss": "find",
+   "src": "brief dictionary"
+  },
+  "thesine": {
+   "gloss": "snake",
+   "src": "brief dictionary"
+  },
+  "thethel": {
+   "gloss": "near",
+   "src": "brief dictionary"
+  },
+  "thevoi": {
+   "gloss": "river",
+   "src": "brief dictionary"
+  },
+  "thihal": {
+   "gloss": "angry",
+   "src": "brief dictionary"
+  },
+  "thinlis": {
+   "gloss": "a little, few",
+   "src": "brief dictionary"
+  },
+  "thintinvun": {
+   "gloss": "oath",
+   "src": "brief dictionary"
+  },
+  "thoike": {
+   "gloss": "have",
+   "src": "brief dictionary"
+  },
+  "thoiku": {
+   "gloss": "wave",
+   "src": "brief dictionary"
+  },
+  "thonku": {
+   "gloss": "in, at",
+   "src": "brief dictionary"
+  },
+  "thota": {
+   "gloss": "stand",
+   "src": "brief dictionary"
+  },
+  "thumi": {
+   "gloss": "spear",
+   "src": "brief dictionary"
+  },
+  "thunso": {
+   "gloss": "kill",
+   "src": "brief dictionary"
+  },
+  "thusa": {
+   "gloss": "hunger",
+   "src": "KEILAN72 lexicon"
+  },
+  "thusan": {
+   "gloss": "hungry",
+   "src": "brief dictionary"
+  },
+  "thutas": {
+   "gloss": "lose",
+   "src": "brief dictionary"
+  },
+  "thuthon": {
+   "gloss": "tide",
+   "src": "brief dictionary"
+  },
+  "thuthu": {
+   "gloss": "sick",
+   "src": "brief dictionary"
+  },
+  "thuvan": {
+   "gloss": "smith",
+   "src": "brief dictionary"
+  },
+  "tihun": {
+   "gloss": "far",
+   "src": "brief dictionary"
+  },
+  "tithul": {
+   "gloss": "sit",
+   "src": "brief dictionary"
+  },
+  "titoi": {
+   "gloss": "yesterday",
+   "src": "brief dictionary"
+  },
+  "titu": {
+   "gloss": "palm wine, beer",
+   "src": "brief dictionary"
+  },
+  "tiva": {
+   "gloss": "swim",
+   "src": "brief dictionary"
+  },
+  "tohu": {
+   "gloss": "fear",
+   "src": "brief dictionary"
+  },
+  "toisusen": {
+   "gloss": "bird",
+   "src": "brief dictionary"
+  },
+  "tole": {
+   "gloss": "go",
+   "src": "brief dictionary"
+  },
+  "tolesaa": {
+   "gloss": "vulture",
+   "src": "brief dictionary"
+  },
+  "toletan": {
+   "gloss": "walker: an adult who works the paths, sea and woods",
+   "src": "KEILAN72 lexicon"
+  },
+  "tolmi": {
+   "gloss": "road, path",
+   "src": "brief dictionary"
+  },
+  "tolmivaana": {
+   "gloss": "story",
+   "src": "brief dictionary"
+  },
+  "tolnuvetan": {
+   "gloss": "hybrid; literally half come home",
+   "src": "KEILAN72 lexicon"
+  },
+  "tove": {
+   "gloss": "horse",
+   "src": "brief dictionary"
+  },
+  "tovel": {
+   "gloss": "quarrel",
+   "src": "brief Keilan culture words"
+  },
+  "tovelvaana": {
+   "gloss": "argument (quarrel speech)",
+   "src": "brief Keilan culture words"
+  },
+  "tulme": {
+   "gloss": "close",
+   "src": "brief dictionary"
+  },
+  "tureen": {
+   "gloss": "millet",
+   "src": "brief dictionary"
+  },
+  "tutho": {
+   "gloss": "under",
+   "src": "brief dictionary"
+  },
+  "uhis": {
+   "gloss": "curse",
+   "src": "brief dictionary"
+  },
+  "uhuun": {
+   "gloss": "wet",
+   "src": "brief dictionary"
+  },
+  "ulme": {
+   "gloss": "forget",
+   "src": "brief dictionary"
+  },
+  "ulsi": {
+   "gloss": "bless",
+   "src": "brief dictionary"
+  },
+  "ulu": {
+   "gloss": "plant, sow",
+   "src": "brief dictionary"
+  },
+  "ulun": {
+   "gloss": "field",
+   "src": "brief dictionary"
+  },
+  "urasken": {
+   "gloss": "black aurochs",
+   "src": "KEILAN72 lexicon"
+  },
+  "uthu": {
+   "gloss": "hate",
+   "src": "brief dictionary"
+  },
+  "vaana": {
+   "gloss": "speech, a language; to speak",
+   "src": "KEILAN72 lexicon"
+  },
+  "vaanakaala": {
+   "gloss": "to explain (open speech)",
+   "src": "brief Keilan culture words"
+  },
+  "vailo": {
+   "gloss": "to change",
+   "src": "brief Keilan culture words"
+  },
+  "vaise": {
+   "gloss": "to share a table with",
+   "src": "KEILAN72 lexicon"
+  },
+  "vanu": {
+   "gloss": "word, speech",
+   "src": "brief dictionary"
+  },
+  "vasi": {
+   "gloss": "beautiful",
+   "src": "brief dictionary"
+  },
+  "vasta": {
+   "gloss": "keep, guard",
+   "src": "brief dictionary"
+  },
+  "vastan": {
+   "gloss": "the Keeping: the duties between the living, the dead and the land",
+   "src": "KEILAN72 lexicon"
+  },
+  "vaumi": {
+   "gloss": "learn",
+   "src": "brief dictionary"
+  },
+  "vavu": {
+   "gloss": "basket",
+   "src": "brief dictionary"
+  },
+  "veel": {
+   "gloss": "cloth",
+   "src": "brief dictionary"
+  },
+  "veesa": {
+   "gloss": "door",
+   "src": "brief dictionary"
+  },
+  "veesatan": {
+   "gloss": "door one: an adult who is neither keeper nor walker, or both, and stands between hearth and path",
+   "src": "KEILAN72 lexicon"
+  },
+  "veevunain": {
+   "gloss": "baby",
+   "src": "brief dictionary"
+  },
+  "veiso": {
+   "gloss": "because",
+   "src": "brief dictionary"
+  },
+  "veken": {
+   "gloss": "fight",
+   "src": "brief dictionary"
+  },
+  "vena": {
+   "gloss": "sea",
+   "src": "brief dictionary"
+  },
+  "venaki": {
+   "gloss": "downhill, seaward (used instead of compass points)",
+   "src": "KEILAN72 lexicon"
+  },
+  "venakitha": {
+   "gloss": "sea-marks: European writing (neutral)",
+   "src": "KEILAN72 lexicon"
+  },
+  "venatamo": {
+   "gloss": "ship",
+   "src": "brief dictionary"
+  },
+  "venomau": {
+   "gloss": "sea wolf (seal)",
+   "src": "KEILAN72 lexicon"
+  },
+  "vera": {
+   "gloss": "death",
+   "src": "brief dictionary"
+  },
+  "veste": {
+   "gloss": "guest, stranger",
+   "src": "brief dictionary"
+  },
+  "vetatha": {
+   "gloss": "thunder",
+   "src": "brief dictionary"
+  },
+  "vika": {
+   "gloss": "be born",
+   "src": "brief dictionary"
+  },
+  "vilnas": {
+   "gloss": "mud",
+   "src": "brief dictionary"
+  },
+  "vimo": {
+   "gloss": "bitter",
+   "src": "brief dictionary"
+  },
+  "vithi": {
+   "gloss": "pay",
+   "src": "brief dictionary"
+  },
+  "vohaume": {
+   "gloss": "dog",
+   "src": "brief dictionary"
+  },
+  "voi": {
+   "gloss": "where?",
+   "src": "brief dictionary"
+  },
+  "voleka": {
+   "gloss": "ground dove",
+   "src": "KEILAN72 lexicon"
+  },
+  "volse": {
+   "gloss": "burn",
+   "src": "brief dictionary"
+  },
+  "voote": {
+   "gloss": "belly",
+   "src": "brief dictionary"
+  },
+  "vosa": {
+   "gloss": "blood",
+   "src": "brief dictionary"
+  },
+  "vuha": {
+   "gloss": "voice",
+   "src": "brief dictionary"
+  },
+  "vumon": {
+   "gloss": "laugh",
+   "src": "brief dictionary"
+  }
+ }
+}

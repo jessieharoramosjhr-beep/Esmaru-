@@ -1,7 +1,7 @@
 /* =====================================================================================================================
-   055zzz6 LISUNA16 night (HH.firstNight): Lisuna's eighteenth birthday, played before the world slot exists.
+   055zzz6 LISUNA16 night (HH.firstNight): Lisuna's eighteenth birthday, played on the generated campaign island.
    The supper and the bread, the two knocks, Aulinai in the ravine, the three covers of the surf crossing, the ship and
-   the warning. Five results (bread, told, knocked, noise, warning) travel through the island resize in sessionStorage and
+   the warning. The pending flag survives the island resize. At dawn the choices go
    into shore18.lisuna, where first contact (055h) reads her warning. English stands for Keilan here.
    Built by Codex. Research and direction: docs/LISUNA-FIRST-NIGHT.md, docs/LISUNA-OPENING.md, docs/LISUNA.md.
    ===================================================================================================================== */
@@ -20,14 +20,12 @@ HH.firstNight=(()=>{
   }
   function play(root,next){
     const story={bread:false,told:false,knocked:false,noise:0,warning:''};
-    const face={portrait:true,x:0,y:0,z:0,yaw:-.12,time:0,speech:0,mood:'warm'};
-    HH.lisuna.prepare();
+    let clock=0;
     const wrap=document.createElement('section');
     wrap.id='lisunaNight';
     wrap.innerHTML=`<style>
     #lisunaNight{position:absolute;inset:0;overflow:auto;background:radial-gradient(ellipse at 26% 60%,#5a3625,transparent 54%),linear-gradient(115deg,#1b2427,#100e11);color:#f4e6cc;font:17px/1.42 Georgia,serif}
     #lisunaNight article{display:grid;grid-template-columns:43% 1fr;gap:4%;align-items:center;max-width:1120px;margin:auto;min-height:100%;padding:5vh 5vw;box-sizing:border-box}
-    #lisunaNight canvas{width:100%;mask-image:radial-gradient(ellipse,#000 48%,transparent 72%)}
     #lisunaNight header,#lisunaNight small{font:600 12px/1.6 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#deb886}
     #lisunaNight h2{font:normal clamp(24px,3vw,41px)/1.1 Georgia;margin:.55em 0}
     #lisunaNight p{white-space:pre-line;margin:1em 0}
@@ -36,15 +34,29 @@ HH.firstNight=(()=>{
     #lisunaNight footer{font:12px system-ui;color:#cebea9;margin-top:16px}
     #lisunaNight .wash{position:relative;height:8px;margin:14px 0;background:linear-gradient(90deg,#453733 36%,#699d99 36% 78%,#453733 78%)}
     #lisunaNight .wash i{position:absolute;top:-4px;height:16px;width:3px;background:#ffeaba}
-    @media(max-width:620px) and (orientation:portrait){#lisunaNight article{display:block;padding:2vh 6vw}#lisunaNight canvas{display:block;width:min(55vw,30vh);margin:auto}}
+
     @media(max-height:520px){#lisunaNight{font-size:14px}#lisunaNight article{padding:2vh 4vw}#lisunaNight p,#lisunaNight h2{margin:.45em 0}}
-    </style><article><canvas width="440" height="440"></canvas><div><header>Lisuna　 /　 Ash Vale</header><h2></h2><small></small><p aria-live="polite"></p><div class="pace"></div><nav></nav><footer>↑ ↓　Choose　　 A / Enter　Act　　 B / Esc　Skip</footer></div></article>`;
+        #lisunaNight{background:transparent;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
+    #lisunaNight[hidden],#lisunaNight canvas,#lisunaNight header{display:none}
+    body.lisuna16>div:not(#obj837,#compass837,#qg837,#mark837,#chev837){visibility:hidden!important}
+    body.lisuna16:not(.pursuit16)>div{visibility:hidden!important}
+    #secondKnock::backdrop{background:none}
+    #lisunaNight article{margin:0;pointer-events:auto;display:block;min-height:0;max-height:48%;overflow:auto;background:linear-gradient(0deg,#090b0dfc,#101419da);width:100%;padding:12px 6vw;max-width:none;font-size:15px}
+    #lisunaNight article>div{max-width:920px;margin:auto}
+    #lisunaNight h2{display:inline;font-size:20px;margin-right:20px}
+    #lisunaNight p{margin:6px 0}
+    #lisunaNight nav{display:flex;gap:8px}
+    #lisunaNight nav[hidden]{display:none}
+    #lisunaNight button{padding:6px 12px;margin:0}
+    #lisunaNight footer{margin-top:5px}
+    </style><article><div><header>Lisuna　 /　 Ash Vale</header><h2></h2><small></small><p aria-live="polite"></p><div class="pace"></div><nav></nav><footer>↑ ↓　Choose　　 A / Enter　Act　　 B / C　Crouch</footer></div></article>`;
     root.appendChild(wrap);
-    const el=q=>wrap.querySelector(q),ctx=el('canvas').getContext('2d');
+    const island=HH.islandNight.begin(root,knock);
+    const el=q=>wrap.querySelector(q);
     const score=new Audio('audio/music/polished2/score-culture_keilan_hearth.m4a');
     score.loop=true;score.volume=Math.min(1,S.volume*.48);
     if(S.music)score.play().catch(()=>{});
-    let focus=0,choices=[],last=performance.now(),paint=0,closed=false,timer,walk=null,until=0,stick=0;
+    let observed=0,failures=0,watch=false,alert=0,watchTime=0,retreat=0,chase=null,focus=0,choices=[],last=performance.now(),paint=0,closed=false,timer,walk=null,until=0,stick=0;
     function select(i){
       focus=(i+choices.length)%choices.length;
       const buttons=el('nav').children;
@@ -52,7 +64,8 @@ HH.firstNight=(()=>{
       buttons[focus].scrollIntoView({block:'nearest'});
     }
     function scene(title,speaker,text,mood,options){
-      face.mood=mood;face.speech=speaker==='Lisuna'?face.time+Math.min(6,text.length*.052):0;
+      const spoken=text.match(/^“([^”]+)/)?.[1];
+      island.scene(title,speaker,spoken?Math.min(6,spoken.length*.062):0,mood);
       el('h2').textContent=title;el('small').textContent=speaker;el('p').textContent=text;
       el('.pace').replaceChildren();walk=null;choices=options;
       const nav=el('nav');nav.replaceChildren();
@@ -67,7 +80,7 @@ HH.firstNight=(()=>{
       hit();clearTimeout(timer);timer=setTimeout(hit,340);
     }
     function exit(){
-      closed=true;clearTimeout(timer);score.pause();wrap.remove();
+      closed=true;island.close();clearTimeout(timer);score.pause();wrap.remove();
     }
     function supper(){
       scene('The crisp edge','Mother','“Eighteen. You can stop stealing the burnt bit now. I saved it for you.”\n\nShe’s cut it in two again. Aulinai used to sit beside me.','warm',[
@@ -88,84 +101,216 @@ HH.firstNight=(()=>{
     }
     function woods(){
       scene('At the tree line','Lisuna',story.told?'“Mother, if I’m late, send someone down the coast path.”':'“I’m sorry, Mother.”', 'guard',[
-        ['Follow the pale figure.',friend]
+        ['Follow the pale figure.',()=>{chase=true;island.chase(lost=>{chase=false;stick=-1;if(lost){story.lost=true;cross(0)}else friend()})}]
       ]);
     }
     function friend(){
       const opts=[['Tap twice on the bark.',()=>{story.knocked=true;knock();recognition()}],['Whisper her name.',recognition]];
       if(story.bread)opts.unshift(['Put the bread where she can reach it.',()=>{
-        scene('The smaller piece','Aulinai','She breaks it exactly in half. She puts the larger piece back on the stone for me. She can’t eat hers.','grief',opts.slice(1));
+        story.offered=true;scene('The smaller piece','Aulinai','She breaks it exactly in half. She puts the larger piece back on the stone for me. She can’t eat hers.','grief',opts.slice(1));
       }]);
-      scene('The smaller piece','The ravine','Aulinai. Her wrists are thinner than the knots on her cord. She tries to speak. Only air comes out.\n\nShe keeps looking past me, towards the water.','grief',opts);
+      scene('The smaller piece','The ravine','Aulinai. Her wrists are thinner than the knots on her ochre wrist cord. She tries to speak. Only air comes out.\n\nShe keeps looking past me, towards the water.','grief',opts);
     }
     function recognition(){
       scene('The smaller piece','Lisuna',story.knocked?'“You remember.”\n\nTwo soft taps answer. Then she runs.':'“Aulinai, wait. I’m not afraid of you.”\n\nShe flinches at my voice. I lose her among the trunks.','grief',[
         ['Follow her tracks to the black sand.',()=>cross(0)]
       ]);
     }
+    function low(){
+      if(!walk&&!watch&&!chase)return false;
+      crouch111(!CB.crouch);return true;
+    }
+    function fail(){
+      el('nav').hidden=false;el('footer').textContent='↑ ↓ Choose    A / Enter Act';
+      failures++;const caught=watch;watch=false;island.releaseLook();noiseHit(.36,.27,500);
+      scene('Mission failed','The first landing',caught?'Gil follows Álvaro’s glance. He sees you rise. The men drag you to the boat.':'A stone cracks against the rocks. One of the men turns. The bolt catches you before you reach the tree.','fear',[
+        ['Retry from the gully.',()=>{story.noise=alert=0;island.resetSea();cross(0)}],
+        ...(failures>=3?[['Skip the crossing · retreat without the landing place.',()=>{story.noise=1;decide(false)}]]:[])
+      ]);
+    }
     function cross(i){
       if(i===3)return ship();
       scene(['The gully','Loose stones','The last tree'][i],'Cover '+(i+1)+' of 3',
-        (i===0?'A sail rises beyond the rocks. Voices carry from the beach. ':'')+
-        'Move when the surf covers your steps. Press A while the marker crosses the blue band.','guard',[
-          ['Cross to cover',()=>{if(!walk)return;const safe=walk.safe;walk=null;
-            if(safe){sfx.step();cross(i+1)}
-            else{story.noise++;noiseHit(.24,.21,900);
-              scene('A stone rolls','Lisuna','“Mana…”\n\nA man turns at the sound. I press my cheek into the bark until his footsteps pass.','fear',[['Move on while he looks away.',()=>cross(i+1)]])}
+        'B / C to crouch. Move on the breaking wave. A second sound will give you away.','guard',[
+          ['Cross to cover',()=>{
+            if(!walk)return;
+            const safe=walk.safe,quiet=CB.crouch;walk=null;
+            alert+=Number(!safe)+Number(!quiet);
+            if(alert>=2)return fail();
+            if(!safe||!quiet){story.noise++;noiseHit(.24,.21,900)}
+            else sfx.step();
+            cross(i+1);
           }],
-          ['Wait for a long swell and crawl.',()=>{until=face.time+3;el('nav').hidden=true;el('p').textContent='Belly to the ground. Wait for the next wave…';walk.crawl=true}]
+          ['Wait for a long swell and crawl.',()=>{if(!CB.crouch)crouch111(true);until=clock+3;el('nav').hidden=true;el('p').textContent='Belly to the ground. Wait for the next wave…';walk.crawl=true}]
         ]);
       el('nav').hidden=false;
       el('.pace').innerHTML='<div class="wash"><i></i></div><small></small>';
-      walk={i,start:face.time,safe:false,marker:el('.wash i'),label:el('.pace small')};
+      walk={i,start:clock,safe:false,marker:el('.wash i'),label:el('.pace small')};
     }
     function ship(){
-      scene('The ship','Behind the trunk','“Don Álvaro … aquí …”\n\nI know “here.” The elders taught me that much. The man in the hat looks up. For a moment I want him to see me. I hate that I do.','fear',[
-        ['Stay and listen for the landing place.',()=>decide(true)],
-        ['Get clear before they search the trees.',()=>decide(false)]
+      watch=true;observed=watchTime=retreat=0;
+      scene('The ship','Behind the trunk','“Don Álvaro … aquí …”  I know “here.” The elders taught me that much.','fear',[
+        ['Slip away',()=>{if(watchTime>=4&&CB.crouch)leave()}]
       ]);
+      island.watch();el('nav').hidden=true;
+      el('footer').textContent='Right stick / drag to look · B / C crouch · Stay low';
+    }
+    function leave(){
+      island.releaseLook();watch=false;el('nav').hidden=false;
+      el('footer').textContent='↑ ↓ Choose    A / Enter Act';
+      decide(observed>=4);
+    }
+    function observe(g,dt){
+      const before=watchTime;watchTime+=dt;island.look(g,dt,watchTime);
+      if(!CB.crouch)alert+=dt*1.35;
+      if(alert>=2)return fail();
+      if(before<2&&watchTime>=2)el('p').textContent='The man in the hat looks straight at me. For a moment I want him to keep looking. I hate that I do.';
+      if(before<4&&watchTime>=4){
+        el('p').textContent='Gil turns. Álvaro points down the beach, away from me.';
+        el('nav').hidden=false;
+      }
+      if(watchTime>=4&&CB.crouch&&island.observing()&&observed<4){
+        observed+=dt;
+        if(observed>=4)el('p').textContent='Gil points beyond the headland. The rowers change sides. They’re hauling the boat around the point. I can show Mother where.';
+      }
+      el('footer').textContent=!CB.crouch?'Exposed · B / C to crouch now':watchTime<4?'Stay low · Right stick / drag to look':(observed>=4?'Second landing identified':island.observing()?'Watch the rowers · '+Math.floor(observed*25)+'%':'Look back toward the boat')+' · Pull back or A to leave';
+      retreat=g?.axes[1]>.55?retreat+dt:0;
+      if(retreat>.45&&watchTime>=4&&CB.crouch)leave();
     }
     function decide(listen){
-      const detail=listen&&story.noise===0;
-      scene('The way home','Lisuna',detail?'“They’re moving the boat. I can show the others where.”':listen?'“They heard me on the stones. If I stay, they’ll find the path.”':'“I can get home ahead of them. If I go now.”','guard',[
+      const detail=listen;
+      scene('The way home','Lisuna',detail?'“They’re moving the boat. I can show the others where.”':story.noise?'“They heard me on the stones. If I stay, they’ll find the path.”':'“I can get home ahead of them. If I go now.”','guard',[
         ['Warn the households.',()=>end(detail?'boat':'ship')],
         ['Keep the trail secret. Go home alone.',()=>end('silent')]
       ]);
     }
+    // Save at the start of each walk. The night controller still owns the island and the gamepad.
     function end(warning){
       story.warning=warning;
-      const line=warning==='silent'?'I tell Mother I lost the trail. I say nothing about the ship.':warning==='boat'?'I draw the second landing in the ash. Mother sends runners to the spring.':'I tell them about the ship. Nobody waits for me to finish before they start shuttering the lamps.';
-      scene('Before dawn','Lisuna',line+'\n\n'+(story.told?'Mother has kept one lamp for me.':'Mother is still holding the bowl.'),'grief',[
-        ['Continue to the crossing.',()=>{exit();next(story)}]
+      depart('lamp');
+    }
+    function depart(leg,resume=false){
+      if(!resume)island.checkpoint({leg,story:{...story}});
+      island.setLamp(story.lamp!=='dark');
+      chase=true;stick=-1;
+      const goals={
+        lamp:['Reach the homecoming light','Follow the path back through the ravine.'],
+        home:['Go home to Ralena',story.warning==='silent'?'Get inside without waking the others.':'Take the warning to the Reed House.'],
+        weaver:['Find Asha on the spring path',story.trust?'Ask her about the ochre cord.':'Get past the houses before Mother wakes.'],
+        ridge:['Reach Ivo below the skyline','Crouch before the bend. Ease the stick near the watch.']
+      };
+      island.travel(leg,...goals[leg],exposed=>{
+        chase=false;stick=null;
+        el('footer').textContent='↑ ↓ Choose    A / Enter Act';
+        if(leg==='lamp')return lamp();
+        if(leg==='home')return hearth();
+        if(leg==='weaver')return weaver();
+        if(exposed)return skyline();
+        lookout();
+      });
+    }
+    function lamp(){
+      scene('Kaisola','Lisuna','When I was small, I asked Mother how Father would know me if he came home. She said, “You’ll be the one holding the lamp.”\n\nFrom the sea you can follow our lamps all the way home.', 'fear',[
+        ['Shield the flame for Aulinai.',()=>{story.lamp='shielded';depart('home')}],
+        ['Pinch out the wick. Hide the path.',()=>{story.lamp='dark';depart('home')}]
+      ]);
+    }
+    function hearth(){
+      const line=story.warning==='silent'?(story.told?'I tell Mother I lost the trail. I say nothing about the ship.':'“It was only a branch, Mother.”\n\nI wash the black sand off my feet before she can see it.'):story.warning==='boat'?'I draw the second landing in the ash. Mother sends runners to the spring.':'I tell them about the ship. The first shutters close before I finish.';
+      const memory=story.lost?'I keep looking at the door.':story.offered?'Mother turns the piece of bread over. She knows those little half-moons in the crust.':story.knocked?'I tap twice on the table. Mother puts down the bowl.':'I nearly say her name.';
+      scene('Before dawn','Lisuna',line+'\n\n'+memory,'grief',[
+        ['Sit beside Mother.',()=>{
+          scene('The missing','Ralena',story.lamp==='dark'?'“I saw the light go out. For a moment I thought I’d have to add your name.”':'“You turned the lamp inland. Who are you keeping it for?”','grief',[
+            ['Tell her about Aulinai.',()=>confide(true)],
+            ['“I still think he might come home.”',()=>confide(false)]
+          ]);
+        }]
+      ]);
+    }
+    function confide(trust){
+      story.trust=trust;
+      const reply=trust?(story.lost?'“Then tell me what you saw. Where did you lose her?”':'“Did she know you?”'):'“You asked me once if he’d know you. You never asked if you’d know him.”';
+      const answer=trust?(story.lost?'“At the bend. I should have run faster.”':story.offered?'“She gave me the bigger piece.”':story.knocked?'“She answered me.”':'“I don’t know. I think I frightened her.”'):'“I thought you’d be there to tell me.”';
+      scene('The missing','Ralena',reply+'\n\n'+answer,'grief',[
+        [trust?'Ask Mother to keep watch. Find Asha.':'Wait until she sleeps. Find Asha.',()=>depart('weaver')]
+      ]);
+    }
+    function weaver(){
+      const sight=story.lamp==='dark'?'“I lost the turn in the dark. I had to feel my way along the wall.”':'“Your lamp brought me home. Look what caught on the thorn below it.”';
+      scene('A broken thread','Asha',sight+'\n\nA short length of ochre cord. Three knots and a fourth pulled tight against them. I tied that one with my teeth.','grief',[
+        ['Ask which way the tracks went.',()=>{
+          const words=story.trust?'“Your mother sent me to find you. Ivo’s on the cliff path. Someone went by him barefoot.”':'“You know whose it is. You’re doing that thing where you look at my hands instead of my face.”';
+          scene('A broken thread','Asha',words+'\n\n“Go low when you see Ivo. A man on the water can count every head on that ridge.”','guard',[
+            ['Give Asha the cord for Mother.',()=>{story.cord='home';depart('ridge')}],
+            ['Tie it around your wrist.',()=>{story.cord='wrist';depart('ridge')}]
+          ]);
+        }]
+      ]);
+    }
+    function skyline(){
+      story.ridgeFails=(story.ridgeFails||0)+1;
+      scene('Mission failed','The cliff watch','A voice carries up from the boat. Ivo drops flat. A second voice answers from directly below us. They’ve found the watch.','fear',[
+        ['Retry from Asha’s path.',()=>depart('ridge')],
+        ...(story.ridgeFails>=3?[['Let Ivo lead you under cover.',lookout]]:[])
+      ]);
+    }
+    function lookout(){
+      scene('The cliff watch','Ivo',story.warning==='boat'?'“Right where you said. I moved the water carriers before they came.”':story.warning==='ship'?'“We saw the sail. We didn’t see the little boat until it was under us.”':'“You were on the strand. How long have you known there were men out there?”','guard',[
+        ['“Did a girl pass you?”',()=>{
+          scene('The cliff watch','Ivo','“I heard someone on the path. I called out twice. Whoever it was stopped walking.”\n\nHis hand starts up again. I catch it.','fear',[
+            ['Take his place. Send him to the houses.',()=>vigil('alone')],
+            ['Ask him to stay and guard the spring.',()=>vigil('guard')]
+          ]);
+        }]
+      ]);
+    }
+    let lastOar=0;
+    function vigil(post){
+      story.post=post;
+      scene('The first oar','Lisuna',story.cord==='wrist'?'The fourth knot presses into my palm. I listen for the second knock.':'I picture Mother smoothing the cord across her knee. She’ll know whose knot it is.' ,'grief',[
+        ['Listen.',()=>{
+          knock();lastOar=clock+6;
+          scene('The first oar','Lisuna','Ne silotha.  I hear it.\n\nWood against wood. I nearly call out. Then the blade of an oar comes out of the water.\n\n“Don Álvaro?”','fear',[
+            ['Follow the voice · Mateo',()=>{if(clock>=lastOar){exit();next(story)}}]
+          ]);
+          el('nav').hidden=true;el('footer').textContent='';
+        }]
       ]);
     }
     function input(k){
-      if(closed||walk?.crawl)return;
+      if(closed||chase||walk?.crawl)return;
       if(k===0)choices[focus][1]();
       else if(k)select(focus+k);
     }
     function frame(g,buttons,prev){
-      const now=performance.now();face.time+=Math.min(.4,(now-last)/1000);last=now;
+      if(chase){island.follow(g,buttons);return}
+      const now=performance.now(),dt=Math.min(.18,(now-last)/1000);clock+=dt;last=now;
+      if(lastOar&&clock>=lastOar){lastOar=0;el('nav').hidden=false;el('footer').textContent='A / Enter   Continue when ready'}
+      if(watch)observe(g,dt);
       if(walk){
         if(walk.crawl){
-          if(face.time>=until){el('nav').hidden=false;cross(walk.i+1)}
+          if(clock>=until){el('nav').hidden=false;cross(walk.i+1)}
         }else{
-          const progress=((face.time-walk.start)/(story.knocked?3.6:2.9))%1;
+          const progress=((clock-walk.start)/(story.knocked?3.6:2.9))%1;
           const safe=progress>=.36&&progress<=.78;
           if(safe&&!walk.safe)noiseHit(.85,.12,470);
           walk.safe=safe;walk.marker.style.left=(progress*100)+'%';
-          walk.label.textContent=safe?'Surf breaking · move':'Water receding · wait';
+          walk.label.textContent=(CB.crouch?'Low':'Standing')+(alert?' · Crew listening':'')+(safe?' · Surf breaking · move':' · Water receding · wait');
         }
       }
-      if(now-paint>=50){paint=now;HH.lisuna.portrait(face,ctx)}
+      if(now-paint>=50){paint=now;island.paint()}
       const y=g?.axes[1]||0,dir=Math.abs(y)>.55?Math.sign(y):0;
       if(buttons[0]&&!prev[0])input(0);
       else if(buttons[12]&&!prev[12])input(-1);
       else if(buttons[13]&&!prev[13])input(1);
-      else if(dir&&dir!==stick)input(dir);
-      stick=dir;
+      else if(dir&&stick!=null&&dir!==stick)input(dir);
+      if(!dir||stick!=null)stick=dir;
     }
-    supper();return {frame,input,exit};
+    const saved=HH.shore18.state().lisuna;
+    if(saved?.pending&&saved.leg&&saved.story){
+      Object.assign(story,saved.story);depart(saved.leg,true);
+    }else supper();
+    return {frame,input,exit,low,moving:()=>!!chase||watch,key(e){if(e.code==='KeyC'&&!e.repeat)low();else if(watch&&e.key==='Enter'&&!e.repeat)input(0);else island.key(e)}};
   }
   return {play,stage,take};
 })();
