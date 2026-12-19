@@ -1,6 +1,6 @@
 # Lisuna: Keilan reaction lines
 
-Generated with ElevenLabs (Eleven v3) from Jessie's direction tags and supplied by Jessie, December 18, 2026 (two batches: 14 + 13 files).
+Generated with ElevenLabs (Eleven v3) from Jessie's direction tags and supplied by Jessie, December 18, 2026 (three batches: 14 + 13 + 3 files).
 Kept as supplied: 44.1 kHz mono MP3, no processing. The words are Keilan (KEILAN72) and are flagged for Jessie to
 check. The tag in square brackets is the ElevenLabs direction, not spoken. **Not wired into the game yet**: these are
 files and credits only, so nothing plays them until a module routes them (Álvaro's go through `PALE_VOICE`, `055zjv`).
@@ -60,6 +60,16 @@ Ambient lines for NPCs she dislikes. The English is Jessie's intent for each lin
 Lines in Jessie's list with no recording yet: Idiot!, Pathetic., Look at you., Get up, idiot!, Nobody asked you.,
 Here we go again…, Who does he think he is?, You piece of shit!, Filthy dog!, Go die!, You disgust me., Come on, then!,
 Not so brave now, are you?
+
+## Screams (18 Dec, third batch)
+
+Three screams written to serve both extreme pain and terror, so one set covers hurt and fear beats.
+
+| File | Meaning | ElevenLabs input |
+|---|---|---|
+| lisuna_scream_agony_01.mp3 | Shit! Sudden, extreme pain or terror | [sharp gasp] [screams in agony] Neeeesh! |
+| lisuna_scream_terror_01.mp3 | No! Overwhelming panic and desperation | [terrified, sustained scream] Mah-naaaah! |
+| lisuna_scream_mother_01.mp3 | Mother! Instinctive, desperate cry | [piercing, distressed scream] Ee-noooo! |
 
 ## Beat not set yet (fear)
 
