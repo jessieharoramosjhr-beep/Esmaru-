@@ -85,3 +85,11 @@ Jessie, 17 Dec: "it should make the player feel excited to play the game, not ma
 - **Gap, measured in `tests/first-touch.cjs`:** after the island reload, headless Chromium with a software GPU still shows
   about 2 s of dark frames, although the page reports the painted screen on top. Whether a phone does the same can only
   be checked on the phone.
+
+## Lisuna’s opening • 1495 side branch
+
+[G] The normal frame loop exits early while the opening polls input. 055zzc runs the resolution governor in that path too. 055zzzb applies the pacing decision to painting so a trigger or a tap still reaches the actor on an unpainted frame. The memory survey yields between shoreline rows and the camera discards offscreen actors before skinning. The seven files stay in their original format. Only the active voice and its successor need decoded buffers.
+
+Run `node tests/first-light-budget.cjs` for the 844 × 390, DPR 3 and 1366 × 768, DPR 1 budgets. The test injects fast and slow frame intervals. It checks that the scaler drops before detail, cadence recovers, inputs keep polling and manual quality overrides survive. See ISLAND-1495.md for the actual browser scene tests. Neither check establishes on-device FPS.
+
+For hardware QA start from the iPhone Home Screen in landscape. Turn at the table, touch a face and look down for food. Move the view through the shot changes at the shore. Lock and unlock during a voice. Check that speech and captions resume together. Follow Aulinai, cross the village and repeat the night escape. Compare with a Chromebook using its normal display scaling. Note the device, iOS or ChromeOS release, performance setting, whether the app was cold and any repeated frame stall.

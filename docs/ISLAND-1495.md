@@ -90,3 +90,5 @@ PART=birthday node tests/lisuna-cinema-play.cjs
 ### Briefs and run check
 
 [G] The Bible, Art, Language, Music, Gameplay and Development briefs now open with the new scene. Verified both DOCX containers and all four PDF page counts. The first forest controller run with night lighting reached shelter and started homeward. The left stick test held Lisuna stationary before moving. See qa/lisuna/encounter-woods.png. The route on this seed was 91 cells to shelter. The separate 324-cell coastal road is not a timed three-to-five-minute escape. Measure and extend the woods route if needed. The last two device runs are still queued. Review the active logs listed above.
+
+[G] `node tests/first-light-budget.cjs` passed the simulated frame-time sweeps on iPhone 13, iPhone 14 and CrOS. See IPHONE.md. The touch harness accepts the Home Screen audio wake prompt. The full woods test has entered escape after treatment. Device play remains queued behind the refuge.

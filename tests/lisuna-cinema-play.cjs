@@ -86,6 +86,10 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.ok(await page.isVisible('#lisunaNight'),'the leg reached its scene');
     };
     await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
+    if(ios){
+      await page.waitForFunction(()=>!document.querySelector('#boot110')||document.querySelector('#boot110.tap16'),null,{timeout:120000});
+      if(await page.locator('#boot110.tap16').count())await page.tap('#boot110');
+    }
     await page.waitForFunction(()=>!document.querySelector('#boot110')&&document.querySelector('#newCampaign70')?.innerText.includes('The Story'),null,{timeout:150000});
     assert.match(await page.locator('#newCampaign70').innerText(),/1495/);
     assert.ok(await pad.choose(page,'The Story','#screen'));
