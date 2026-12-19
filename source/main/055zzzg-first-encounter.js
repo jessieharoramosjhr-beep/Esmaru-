@@ -150,6 +150,73 @@ HH.firstEncounter=(()=>{
   });
   // Test the entire foot, including the high edge of a sloping triangle.
   function footing(x,z,hw){return terrainSupport111(x,z,hw)??c117Gy(x,z)}
+  // The runner crosses the actual ravine. A coastal gap is chosen once
+  // using the position of the same ship seen earlier, never a sky overlay.
+  function forest16(island,centre,hide,home){
+    const site=island.site,q=site.aulinai||site.land,sea=site.sea;
+    const ship={x:q.x+sea[0]*25,z:q.z+sea[1]*25,y:SEA+6,yaw:c117Yaw(sea[0],sea[1])+1.34};
+    let gap=null,best=Infinity;
+    for(const p of island.ravine){
+      const d=dist(p,centre),range=dist(p,ship);
+      if(d<5||range>74||range<24||p.y<SEA+1.44||waterAt(p.x,p.y,p.z))continue;
+      if(!lawLOS(p.x,p.y+1.24,p.z,ship.x,ship.y,ship.z))continue;
+      const cost=Math.abs(range-37)+d*.26+(lisunaTrunkBetween(p.x,p.z,ship.x,ship.z)?12:0);
+      if(cost<best){best=cost;gap=p}
+    }
+    const sounds=[],bank={x:centre.x,y:centre.y,z:centre.z},listener={x:P.x,y:P.y,z:P.z};
+    const bed=(name,point,range,vol)=>{
+      const audio=new Audio('audio/amb/'+name+'.mp3');audio.loop=true;
+      const mix=island.mix.add(audio,point,range,vol);sounds.push(mix);
+      audio.play().catch(()=>{});return mix;
+    };
+    const wind=bed('leaves',listener,6,.11);
+    bed('night-frog',bank,13,.36);
+    bed('night-insects',hide,47,.31);
+    bed('fire',home,24,.32);
+    let crossing=-1,glimpse=-1,last=-1,brush=0,tree=null,flushed=false,progress=0;
+    const ember=[1,.45,.16],sky=[.49,.65,1];
+    function tick(dt,path,i,leg){
+      if(crossing<0){
+        let floor=Infinity,near=Infinity;
+        for(let n=0;n<path.length;n++){
+          const p=path[n],d=dist(p,ship);
+          if(d<near){near=d;glimpse=n}
+        }
+        crossing=Math.floor((glimpse+path.length)*.5);
+        for(let n=glimpse+5;n<path.length-6;n++){
+          const p=path[n],rel=(n-glimpse)/(path.length-glimpse);
+          const value=p.y+Math.abs(rel-.5)*12;
+          if(value<floor){floor=value;crossing=n}
+        }
+        Object.assign(bank,path[crossing]);
+        let d=15;
+        for(const tr of treeCanopies)if(!tr.felled&&dist(tr,bank)<d){tree=tr;d=dist(tr,bank)}
+      }
+      const speed=hypot(P.vx,P.vz);
+      listener.x=P.x;listener.y=P.y+.96;listener.z=P.z;
+      wind.vol=.055+.036*min(5,speed);
+      brush=max(0,brush-dt*1.8);progress=i;
+      if(i!==last){
+        last=i;
+        if(speed>1.5&&!brush&&lisunaLensRoom(P.x,P.y+1,P.z)<.42){brush=1;noiseHit(.11,.068,3200,'bandpass')}
+        if(!flushed&&tree&&i>=crossing-6&&speed>1){
+          if(S.motion84!==false)flushTree90(tree,5,false);
+          flushed=true;noiseHit(.22,.092,1540,'bandpass');
+        }
+        leg.goal=i<glimpse-3?'Reach the gap in the trees':i<crossing+3?'Cross the ravine':'Find shelter above the fires';
+        leg.hint=abs(i-glimpse)<7?'Right stick · Look back to the ship':i<crossing?'Keep running · Follow the water':'Stay in the trees';
+      }
+    }
+    function cast(t){
+      if(dist(P,ship)<100)c117ShipAt(ship.x,ship.z,ship.yaw,t,true,{lamps:true});
+      if(abs(progress-crossing)<15)c117Light(bank.x,bank.y+4,bank.z,10,sky,.94,false);
+      if(dist(P,home)<78){
+        c117Put('fireBig',c117TRS(home.x,home.y+.04,home.z,t*.4,0,0,.48+.035*sin(9*t)),{add:true,tint:ember,a:.82});
+        c117Light(home.x,home.y+.63,home.z,10,ember,2.25,true);
+      }
+    }
+    return {gap,cast,tick,get brush(){return sin(PI*brush)},stop(){for(const s of sounds)s.audio.pause()}};
+  }
   // Search outward from the real ravine. Require an open line for the two bodies, the run-up and the observer.
   function locate(island,L,dry,reachable){
     const path=island.ravine;
@@ -180,7 +247,7 @@ HH.firstEncounter=(()=>{
     for(const tree of treeCanopies){
       if(tree.felled||dist(tree,L.start)<20||dist(tree,L.start)>63||dist(tree,centre)<14)continue;
       const q=dry(tree.x+2,tree.z+1);if(!q||!reachable(L.start,q)||!reachable(q,L.start))continue;
-      if(!hide&&reachable(centre,q))hide=q;
+      if(!hide&&dist(q,L.start)<34&&reachable(centre,q))hide=q;
       else if(hide&&dist(q,hide)>16){refuge=q;break}
     }
     return {centre:{x:centre.x,y:centre.y,z:centre.z},angle,approach,hide:hide||L.edge,refuge:refuge||L.spring};
@@ -742,28 +809,30 @@ HH.firstEncounter=(()=>{
       at(centre,hide);
       reel('breath',[['gasp',1.45]],h=>{
         actor('Lisuna',centre,P.yaw,'limp16',.74,knife);
-        frame(h,centre,1.26,1.68,P.yaw+PI-.64,'gasp');lamp(centre);return .62;
+        frame(h,centre,1.26,1.68,P.yaw+PI-.64,'gasp');lamp(centre);return .66+.071*smooth(elapsed/duration);
       },()=>journey('flight'));
     }
     function journey(id){
       enter(id);
       const running=id==='flight',back=id==='homeward',sneak=id==='escape';
       const from=running?centre:back?hide:home,to=running?hide:back?home:refuge;
+      const forest=running?forest16(island,centre,hide,home):null;
       const thoughts=running?seq(11,16):back?seq(21,23):[67,68];
       const title=running?'Find somewhere safe':back?'Return to Ralena':'Leave the village unseen';
       const tip=running?'Follow the trees · Keep running':back?'Follow the path home':'B / C · Stay low past Ralena';
       let next=0,until=0,linger=0,clear=false;
       const witness={...home},other={...home};let posted=false;
       if(sneak)controls([['Low',1]]);
-      ctx.travel(id,to,{from,chapter:'Lisuna · First encounter',goal:title,hint:tip,pace:back?.67:1,tod:running?.68:.135,
+      ctx.travel(id,to,{from,chapter:'Lisuna · First encounter',goal:title,hint:tip,via:forest?.gap,pace:back?.67:running?.87:1,tod:running?.731:.135,
         hold:()=>next<thoughts.length||!!inner,
         actor(h,speed){
           const wipe=inner===14||inner===16||back&&dist(P,to)<5;
-          const c=actor('Lisuna',P,P.yaw,sneak?null:'limp16',wipe?sin(PI*unit((age-linger)/1.6)):0,sneak?null:knife);
+          const c=actor('Lisuna',P,P.yaw,sneak?null:'limp16',wipe?sin(PI*unit((age-linger)/1.6)):(forest?.brush||0)*.62,sneak?null:knife);
           c.chase16=true;c.spd=speed;c.anim=P.bob*1.8;c.mvf=min(1,speed/2.4);
 
         },
         cast(h){
+          forest?.cast(clock);
           if(running&&dist(P,centre)<17)drawBone();
           if(sneak&&posted&&dist(P,witness)<24){
             actor('Mira Vale',witness,h.yaw(witness,other),'watch').talk=sin(age*2)>.1;
@@ -772,6 +841,7 @@ HH.firstEncounter=(()=>{
         },
         tick(dt,p,leg,path,i){
           age+=dt;clock+=dt;pressed.clear();
+          forest?.tick(dt,path,i,leg);
           if(!sneak)breathe(dt);
           const progress=i/max(1,path.length-1);
           if(!posted&&sneak){
@@ -795,6 +865,7 @@ HH.firstEncounter=(()=>{
       },r=>{
         inner='';
         if(r==='caught')return fail('Ralena saw you leave.',()=>journey(id),refugeBeat);
+        forest?.stop();
         if(running)alone();else if(back)mother();else refugeBeat();
       });
     }

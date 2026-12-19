@@ -87,16 +87,16 @@ HH.firstNight=(()=>{
       closed=true;meal?.close();island.close();clearTimeout(timer);score.pause();wrap.remove();
     }
     function supper(){
-      scene('The crisp edge','Mother','“Eighteen. You can stop stealing the burnt bit now. I saved it for you.”\n\nShe’s cut it in two again. Aulinai used to sit beside me.','warm',[
+      scene('The crisp edge','Mother','“I saved you the other end.”\n\nShe’s wrapped it in a leaf. Her thumb keeps folding the same corner.','warm',[
         ['Wrap half for Aulinai.',()=>{story.bread=true;reply()}],
         ['Give Mother the other half.',reply]
       ]);
     }
     function reply(){
-      scene('The crisp edge','Lisuna',story.bread?'“She’ll say I gave her the smaller piece. She always measures.”':'“You can have her half. But you have to tell me mine’s bigger.”','warm',[
+      scene('The crisp edge','Lisuna',story.bread?'“Aulinai’ll make me hold them up side by side.”':'“Mama, here. Sit with me a little longer.”','warm',[
         ['Pass the bowl.',()=>{
           knock();
-          scene('Two knocks','At the edge of the firelight','A pale hand slips off a trunk. Two taps. A pause. The same signal we used to sneak out as girls.\n\nMother sets down her bowl. “What did you hear?”','fear',[
+          scene('Two knocks','At the edge of the firelight','Two taps on wood. Close together.\n\nMother’s hand closes over mine. “Lisuna. Who’s out there?”','fear',[
             ['“It’s her. Keep the lamp lit.”',()=>{story.told=true;woods()}],
             ['“A branch.” Slip out alone.',woods]
           ]);
@@ -104,10 +104,12 @@ HH.firstNight=(()=>{
       ]);
     }
     function woods(){
-      meal?.close();meal=null;
-      scene('At the tree line','Lisuna',story.told?'“Mother, if I’m late, send someone down the coast path.”':'“I’m sorry, Mother.”', 'guard',[
-        ['Follow the pale figure.',()=>{chase=true;island.chase(lost=>{chase=false;stick=-1;if(lost){story.lost=true;cross(0)}else friend()})}]
-      ]);
+      chase=true;
+      island.chase(lost=>{
+        meal?.close();meal=null;
+        chase=false;stick=-1;
+        if(lost){story.lost=true;cross(0)}else friend();
+      },meal);
     }
     function friend(){
       const opts=[['Tap twice on the bark.',()=>{story.knocked=true;knock();recognition()}],['Whisper her name.',recognition]];
@@ -397,7 +399,10 @@ HH.firstNight=(()=>{
       if(HH.lisunaDays.owns(saved.leg))days(saved.leg);else depart(saved.leg,true);
     }else{
       birthday=meal=HH.birthday16.start(island,wrap,story,()=>{birthday=null;supper()});
-      if(window.__HH_TEST)HH.birthday16.trace=()=>meal?.trace();
+      if(window.__HH_TEST){
+        HH.birthday16.trace=()=>meal?.trace();
+        HH.birthday16.advanceTo=t=>{while(birthday&&meal.trace().time<t)meal.step(null,[],[],.18)};
+      }
     }
     return {frame,input,exit,low,moving:()=>!!birthday||!!direction||!!chase||watch||!!reel,key(e){
       if(birthday?.key(e))return;

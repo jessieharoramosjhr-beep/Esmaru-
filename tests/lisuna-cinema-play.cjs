@@ -4,6 +4,8 @@
 //     breath.
 //   PART=strand: the free afternoon. Go to the first strand: the knock learned on the first night is offered, and
 //     nothing answers it.
+//   PART=birthday: four-minute supper. PART=wave advances the supper clock in the harness,
+//   then plays the first two choices and Aulinai's greeting at normal speed.
 //   PART=village: first-person Cliff Watch, door and ground support, controller walk to Asha.
 //   PART=hold: Dara's door. Say "He asked for you" and the camera cuts to Dara and holds on her (a reaction hold).
 //   PART=name: lead Oswin to the trees on the rope. Hurrying rumbles the pad. At the trees the true name is unheard: the
@@ -82,15 +84,42 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     const base={told:false,bread:false,knocked:true,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard',listen:'heard',sawCloth:true};
     const kept={...base,foldKnock:true,fold:'kept'},told={...base,foldKnock:false,fold:'told',account:'seen'};
     const leg={village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
-    if(PART!=='birthday')await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
+    if(PART!=='birthday'&&PART!=='wave')await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
-    if(PART!=='birthday'){
+    if(PART!=='birthday'&&PART!=='wave'){
     await page.waitForFunction(l=>__fix111.ev(`HH.islandNight.trace()?.stop==='${l}'`),leg,{timeout:150000});
     console.log('staged',PART,leg,await ev('SEED'));
 
     }
-    if(PART==='birthday'){
+    if(PART==='wave'){
+      await page.waitForSelector('#table16',{timeout:100000});
+      await ev('HH.birthday16.advanceTo(239)');
+      console.log('advancing',await J('HH.birthday16.trace()'));
+      await page.waitForSelector('#lisunaNight nav button',{timeout:40000});
+      for(const re of [/Wrap half/,/Pass the bowl/,/Keep the lamp/]){
+        assert.match(await page.locator('#lisunaNight [aria-current=true]').textContent(),re);
+        await press(pad.A);
+      }
+      const tr=()=>J('HH.islandNight.trace()');
+      const at=async(t,name)=>{
+        await page.waitForFunction(k=>__fix111.ev('HH.islandNight.trace().reveal')>=k,t,{timeout:35000});
+        await shot('wave-'+name);
+        const v=await tr();console.log(name,v.reveal,v.runner,v.halt.camera);
+        assert.equal(await ev('C117.cast.some(a=>a.who==="Aulinai")'),true);
+      };
+      await at(1.71,'trees');await at(3.49,'hand');await at(6.12,'eyes');
+      const start=await ev('[P.x,P.y,P.z,P.yaw,P.pitch]');
+      await page.waitForFunction(()=>!!__fix111.ev('HH.islandNight.marker'));
+      assert.deepEqual(await ev('[P.x,P.y,P.z,P.yaw,P.pitch]'),start);
+      await pad.axis(page,1,-1);
+      await page.waitForFunction(p=>__fix111.ev('Math.hypot(P.vx,P.vz)')>1);
+      await page.waitForTimeout(600);
+      await pad.axis(page,1,0);
+      const end=await ev('[P.x,P.z]');
+      assert.ok(Math.hypot(end[0]-start[0],end[1]-start[2])>.4);
+      console.log('PASS distant figure, greeting, eye line and stick movement',start,end);
+    }else if(PART==='birthday'){
       await page.waitForSelector('#table16');
       const meal=()=>J('HH.birthday16.trace()');
       await page.evaluate(()=>{
@@ -114,7 +143,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await page.evaluate(()=>__padAxis(3,-.55));
       await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().pitch')>-.08);
       await page.evaluate(()=>__padAxis(3,0));
-      await page.waitForFunction(()=>window.heard16.some(s=>s.includes('He left.')),null,{timeout:330000});
+      await page.waitForFunction(()=>window.heard16.some(s=>s.includes('He left us.')),null,{timeout:330000});
       await shot('birthday-ralena');
       await page.waitForSelector('#lisunaNight nav button',{timeout:90000});
       const t=await meal();assert.ok(t.finished&&t.time>=240&&t.time<241);

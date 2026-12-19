@@ -118,7 +118,7 @@ const server=http.createServer((req,res)=>{
       if(low&&!await ev('CB.crouch'))await press(pad.B);
       if(!low&&await ev('CB.crouch'))await press(pad.B);
       await page.evaluate(v=>__padAxis(1,v),o.slow?-.5:-1);
-      for(let i=0;i<420;i++){
+      for(let i=0;i<1100;i++){
         if(await page.isVisible('#lisunaNight'))break;
         const state=await ev('[P.x,P.y,P.z,NAV69.target?.title,document.querySelector("#obj837 p")?.textContent,P.hitX,P.hitZ,CB.crouch,Math.hypot(P.vx,P.vz)]');
         if(i%10===0)console.log(id,JSON.stringify(state),JSON.stringify(await ev('HH.islandNight.trace()')));
@@ -160,7 +160,7 @@ const server=http.createServer((req,res)=>{
     }else{
     if(secret){
       const second=async label=>{await press(pad.DOWN);await step(label)};
-      await second(/Give Mother/);await step(/Pass/);await second(/branch/);await step(/Follow/);await pursue();
+      await second(/Give Mother/);await step(/Pass/);await second(/branch/);await pursue();
       if(!lost){await second(/Whisper/);await step(/tracks/)}
       const crossAt=async safe=>{
         await page.waitForFunction(safe=>{
@@ -183,7 +183,7 @@ const server=http.createServer((req,res)=>{
       }
       await second(/Keep the trail/);
     }else{
-      await step(/Wrap/);await step(/Pass/);await step(/lamp/);await step(/Follow/);await pursue();
+      await step(/Wrap/);await step(/Pass/);await step(/lamp/);await pursue();
       await step(/bread/);await step(/Tap/);await step(/tracks/);
       await shot('surf');
       for(let i=0;i<3;i++){

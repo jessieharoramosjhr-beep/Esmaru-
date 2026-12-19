@@ -50,4 +50,10 @@ On 905357006 the virtual pad passed detection, missed grip, LT guard, both sides
 
 ### Supper checkpoint
 
-055zzzk-birthday.js is the table, guests, food, gaze and dialogue timeline. Read LISUNA-FIRST-NIGHT.md. Use PART=birthday with the cinema command. On 905357006 the new landing track measured 324 path cells. At 1.4 m/s that is about 3 min 51 s on level ground. Actual time varies by stick and slope. The controller completed ambush through refuge with seven voiced reactions and the founder restored. The supper controller test passed conversation and eating. Its ending is still running. Next implement the wave and first-person night escape.
+055zzzk-birthday.js is the table, guests, food, gaze and dialogue timeline. Read LISUNA-FIRST-NIGHT.md. Use PART=birthday with the cinema command. On 905357006 the new landing track measured 324 path cells. At 1.4 m/s that is about 3 min 51 s on level ground. Actual time varies by stick and slope. The controller completed ambush through refuge with seven voiced reactions and the founder restored. The supper controller test passed conversation and eating. The 240 s test passed through the original bread decision. Repeat after the dialogue and memory pass.
+
+### Ralena and Aulinai
+
+[S] The birthday smile reminds Ralena of her husband. “He left us” is grief. Jessie wants her memory acted on the island, using the seven original takes in order on ralena-ptsd at f0cd69e. Preserve the story constraints in LISUNA-HANDOFF.md. The father never turned. Lisuna cannot have seen him. The sister is alive only in the memory.
+
+[G] 055zzzk stages dinner. 055zzz6 owns the choices and passes the same seat to 055zzzb. Two quick waves mean it’s safe. The second comes late. The distant figure and close view are one actor. 055zzzg stages the later flight at night. On 905357006 PART=village passed with six supported footprints at three elevations, no arrows, the controller walk to Asha and zero GL errors. Moved Asha nearer the village afterward. PART=wave found a 0.1 mm vertical correction at handoff and villagers in the close-up. Applied the grounding offset before the shot and biased the location away from houses. Repeat PART=wave, PART=birthday, PART=village and SHOTS=woods node tests/first-encounter.cjs on the new bundle. Verify the phone separately.

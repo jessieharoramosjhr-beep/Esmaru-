@@ -3,46 +3,53 @@
 HH.birthday16=(()=>{
   const names=['Ralena','Asha','Ivo','Dara','Lisuna'];
   const script=[
-    [1,2,'Nobody touch the bread. We have a complaint.'],
-    [7,0,'Oh, here we go.'],
-    [10,2,'For eighteen years now, somebody at this table has been stealing the crisp edge.'],
-    [17,4,'Eighteen? I had no teeth the first year.'],
-    [22,1,'I was there. She had one.'],
-    [29,3,'It was a very good tooth.'],
-    [36,0,'Eat, all of you. Before she makes a case for the whole loaf.'],
-    [46,1,'Lisuna. Turn your wrist over.'],
-    [51,4,'You fixed it.'],
-    [55,1,'You wore a hole straight through the cord. I had to start again.'],
-    [63,4,'You kept the crooked knot.'],
-    [68,1,'I know whose knot that is.'],
-    [77,2,'When those two were little they tied our doors together.'],
-    [83,3,'I had to climb out through the smoke hole.'],
-    [89,4,'Aulinai said you’d fit.'],
-    [95,3,'Well. She was right.'],
-    [104,2,'I’ve got first watch. Save me something for the walk back.'],
-    [111,0,'You’ve got two pieces in your hand.'],
-    [116,2,'These are for the walk there.'],
-    [126,3,'I’ll take the bowls. Leave that one, Asha.'],
-    [132,1,'She might still come.'],
-    [141,3,'I know. That’s why I said leave it.'],
-    [153,1,'I saw her tracks by the spring this morning. Two bare feet, one dragging a little.'],
-    [161,4,'Did you follow them?'],
-    [165,1,'As far as the turn. Then I had the little ones with me.'],
-    [173,0,'Go on, Asha. I’ll see to the lamp.'],
-    [181,1,'Happy birthday, little thief.'],
-    [193,4,'Mother? What did my father look like?'],
-    [200,0,'Why are you asking me that tonight?'],
-    [206,4,'I’ve always wondered. Sometimes I try to picture him.'],
-    [213,4,'I can never get his face right. Did he have my eyes?'],
-    [219,0,'Enough.'],
-    [222,0,'I’m not speaking about this. He left.'],
-    [235,0,'Here. Give me your plate.']
+    [1,2,'Ralena. Count the pieces.'],
+    [5,0,'Ivo, let the girl eat.'],
+    [9,2,'I cut eight. I turn my back to sit down…'],
+    [14,4,'You ought to sit down faster.'],
+    [19,3,'Lisuna. Open your hand.'],
+    [23,4,'Which one?'],
+    [27,1,'Oh, she’s got both ends!'],
+    [32,0,'It’s her birthday. I gave them to her.'],
+    [38,2,'Well, now I know where she gets it.'],
+    [46,1,'Give me your wrist. No, the other one.'],
+    [51,4,'My cord! I thought I’d lost it.'],
+    [56,1,'It was in the wash. Nearly came apart in my hands.'],
+    [62,4,'You left that awful knot in.'],
+    [67,1,'I tried to undo it. You should’ve seen your face.'],
+    [73,4,'Aulinai tied it with her teeth. I was holding her up a tree.'],
+    [80,3,'Was that the night you two got stuck up there?'],
+    [85,4,'We weren’t stuck. I was waving to Aulinai.'],
+    [91,3,'Two little waves. I thought you wanted help.'],
+    [96,4,'One means help. Two quick ones mean it’s safe to come out.'],
+    [103,2,'Speaking of which. Is your mother looking?'],
+    [108,0,'Put it back, Ivo.'],
+    [113,2,'You can see through the back of that head.'],
+    [124,3,'Pass the bowls along, love.'],
+    [130,1,'Leave that one.'],
+    [136,3,'I was only going to warm it for her.'],
+    [148,1,'There were tracks by the spring this morning. Bare feet.'],
+    [155,4,'How far apart?'],
+    [159,1,'Little steps. Close together.'],
+    [165,4,'She used to take that whole bend in three.'],
+    [173,0,'Go on home, Asha. I’ll keep the fire in.'],
+    [180,1,'Happy birthday. Hide that other piece before Ivo gets back.'],
+    [190,0,'There. You do that just like him.'],
+    [195,4,'Like who?'],
+    [199,0,'Your father. You smile on one side first.'],
+    [205,4,'What did my father look like, Mama?'],
+    [210,4,'I’ve always wondered. I try to picture him and I get your face.'],
+    [216,0,'He had a little line here. Even when he was young.'],
+    [221,4,'Where? Show me.'],
+    [224,0,'Enough, Lisuna. I’m not speaking about this.'],
+    [230,0,'He left us.'],
+    [238,0,'Here. Give me your plate.']
   ];
   const replies=[
-    ['I see you looking at that edge. You can wait your turn.','You laugh the way he did. You try to hold it in.'],
-    ['Hold it up to the light. I put the red thread on the inside.','If she comes by the spring, I’ll bring her home.'],
-    ['I’ll tell you the secret. Distract your mother, then take two.','Listen for the shell if you go past the last house.'],
-    ['There’s honey under that piece. I hid it from Ivo.','She always sat here, where she could get up without asking.']
+    ['Here. The crisp edge. Keep it low or Ivo’ll see.','You’ve got crumbs in your hair. How did you manage that?'],
+    ['I did the red thread twice this time. That ought to hold.','Give it here. It’ll lie flat if you twist it under.'],
+    ['Slide me a piece under the table. I’ll drop the whole thing.','Your mother and I used to do this to your grandmother.'],
+    ['Try the bit underneath. That’s where the honey goes.','Keep your elbow there. I’m hiding the last piece from Ivo.']
   ];
   const standLegs=new Float32Array(4),cup={m:'cup',hand:'r',off:[0,-.035,0]};
   const seatLegs=[1.5,-1.5,1.45,-1.42],flame=[1,.43,.13],warm=[1,.54,.26];
@@ -130,7 +137,7 @@ HH.birthday16=(()=>{
     function say(id,line,duration){
       who=id;until=time+duration;by.textContent=names[id];words.textContent=line;
     }
-    function stage(h){
+    function stage(h,background=false){
       const flicker=S.reduce?1:1+.05*Math.sin(time*9)+.035*Math.sin(time*23);
       c117Put('table16',c117TRS(x,y,z,0));
       c117Put('fireBig',c117TRS(fire.x,y,fire.z,time*.18,0,0,.33*flicker),{add:true,tint:flame,a:.74});
@@ -143,12 +150,14 @@ HH.birthday16=(()=>{
         c117Put('stool',c117TRS(px,y,pz,a,0,0,.9));
         if(off>6.2)continue;
         const away=i===1?-1:1,dx=away*walk*3.5,dz=-walk*4;
-        const angry=i===0&&time>=219;
-        const talking=who===i&&time<until,drink=!angry&&!talking&&off<0?Math.max(0,Math.sin(Math.min(Math.PI,((time+i*5.3)%17)*1.18))):0;
+        const angry=i===0&&time>=224;
+        const memory=i===0&&time>=216&&time<224;
+        const talking=who===i&&time<until,drink=!memory&&!angry&&!talking&&off<0?Math.max(0,Math.sin(Math.min(Math.PI,((time+i*5.3)%17)*1.18))):0;
         const c=c117Cast(p.who,px+dx,walk?c117Gy(px+dx,pz+dz):y,pz+dz,a+(c117Yaw(away*3.5,-4)-a)*ease(off-.52),walk?null:'supper16',
           {talk:talking,k:off>0?-ease(off/1.2):drink,look:talking?.04:Math.sin(time*.62+i)*.25,spd:walk?1.1:0,anim:time*7,mvf:walk?.64:0});
-        if(angry){
-          c.look=-.48*ease((time-223)/2);c.tilt=-.17*ease((time-225)/2);
+        if(angry||memory){
+          if(memory){c.k=.78*ease(time-216)*(1-ease(time-221));c.tilt=.08}
+          if(angry){c.look=-.48*ease((time-228)/2);c.tilt=-.17*ease((time-229)/2)}
           c117Put('cup',c117TRS(x-.205,y+.628,z-.28,.18));
         }else if(off<0)c.held=cup;
       }
@@ -161,9 +170,11 @@ HH.birthday16=(()=>{
       c117Put('bowl16',c117TRS(x+.53,y+.611,z-.29,0,0,0,.88));
       for(let j=taken;j<3;j++)c117Put('cake16',c117TRS(x+(j-1)*.066,y+.661+(2-j)*.024,z+.31,j,0,0,.76));
       const u=time-lastAction,lift=u<1.85?ease(u/.8)*(1-ease((u-1.12)/.73)):0;
+      if(background)return;
       c117Cast('Lisuna',x,y,seat.z,0,'supper16',{eyes16:true,k:lift,held:u<1.02?bite:null});
       const ey=y+1.068+(S.reduce?0:.004*Math.sin(time*2.3))-.038*lift;
-      h.camera(x+v.lean*.08,ey,seat.z-.09,{x:x+v.lean*.08,y:ey-.135,z:z-1});
+      const pan=finished?v.pan:0,pitch=(finished?v.pitch:0)-.069;
+      h.camera(x+v.lean*.08,ey,seat.z-.09,{x:x+v.lean*.08-Math.sin(pan),y:ey+Math.tan(pitch),z:seat.z-.09-Math.cos(pan)});
       return .572+.078*ease(time/240);
     }
     island.setStage(stage,.572,true);
@@ -173,7 +184,7 @@ HH.birthday16=(()=>{
       if(time>=until&&who!==-1){words.textContent='';by.textContent='';who=-1;reply=false}
       if(cue<script.length&&time>=script[cue][0]&&!reply){
         const [,speaker,text]=script[cue++];
-        if(text==='Enough.')island.mix.hit(centre);
+        if(text.startsWith('Enough,'))island.mix.hit(centre);
         say(speaker,text,Math.min(6.6,2.2+text.length*.051));
       }
       let best=.965;focus=-1;
@@ -208,7 +219,7 @@ HH.birthday16=(()=>{
         by.textContent=words.textContent='';done();
       }
     }
-    return {step,key(e){if(!e.repeat&&['Enter','Space','KeyE'].includes(e.code)){pending=true;return true}return false},
+    return {step,seat,look:v,background(h){stage(h,true)},key(e){if(!e.repeat&&['Enter','Space','KeyE'].includes(e.code)){pending=true;return true}return false},
       close(){ui.remove();for(const sound of sounds)sound.audio.pause()},
       trace(){return {time,focus,taken,cue,who,pan:v.pan,pitch:v.pitch,finished}}};
   }

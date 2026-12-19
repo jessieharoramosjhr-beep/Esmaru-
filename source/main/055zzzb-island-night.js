@@ -112,6 +112,15 @@ function islandMix16(){
 HH.islandNight=(()=>{
   let live=null;
   C117_POSE.signal16=(A,D)=>{C117_POSE.sit(A,D);A.ra=1.35;A.rz=.82;A.H1[1]=.54};
+  // The first flick is quick. She leaves the hand hanging a beat too long
+  // before answering with the second one, then turns into the run.
+  const ease16=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+  C117_POSE.greeting16=(a,d,t)=>{
+    const up=ease16((t-2.6)/.79)*(1-ease16((t-5.8)/1.1));
+    const flick=Math.sin(Math.PI*clamp((t-3.33)/.39,0,1))+Math.sin(Math.PI*clamp((t-5.18)/.52,0,1));
+    a.ra=.12+2.16*up;a.rf=.2+up*(.36+flick*.22);a.rz=up*(-.49+.42*flick);
+    a.la=.14;a.lf=.32;a.T1[0]=-.09;a.H1[2]=-.07-.18*ease16((t-4)/1.5);
+  };
   const view=drawViewModel;
   drawViewModel=function(){if(!live)return view.apply(this,arguments)};
   const shot=c117Shot,cam=cinematicFrame69;
@@ -164,7 +173,8 @@ HH.islandNight=(()=>{
     const marker={title:'Follow Aulinai',person:0,auto837:true};
     const act={camera:null,marker:null,shot:{dur:1,act117:stage}};
     let speech=0,mood='',mode='home',title='',speaker='',time=0,beat=0,progress=0,last=performance.now(),lost=false;
-    let observer=null;
+    let observer=null,reveal=null,table=null;
+    const moon16=[.57,.71,1];
     let gaze=0,custom=null,todFix=null,predawn=false;
     const canoe=HH.canoe18.state().boat;
     let seen={...runner},blind=0,control=null,drag=null,look=0,tilt=0,seaTime=0;
@@ -214,7 +224,7 @@ HH.islandNight=(()=>{
     const lens={x:0,y:0,z:0,yaw:0,pitch:0};
     let lastFloor=0,lastStep=-1,fallSpeed=0,landed=-10;
     function eyes(a,x,y,z,yaw,pitch,speed,low){
-      const step=Math.min(1,speed/3.65),phase=(P.bob||0)*1.8;
+      const step=Math.min(1,speed/3.65),phase=P.bob||0;
       const motion=S.reduce?0:1,dt=Math.min(.1,Math.max(0,time-lastStep));
       if(lastStep<0||Math.abs(y-lastFloor)>1.25||!P.onGround||!motion)lastFloor=y;
       else lastFloor+=(y-lastFloor)*(1-Math.exp(-dt*16));
@@ -239,6 +249,10 @@ HH.islandNight=(()=>{
         const hour=custom(helpers);
         if(observer&&act.camera){act.camera.yaw+=observer.pan;act.camera.pitch+=observer.pitch}
         return {tod:typeof hour==='number'?hour:todFix??.3,grade:'none',amb:typeof hour==='number'?1.24:undefined};
+      }
+      if(mode==='chase'&&table&&dist(P,table.seat)<26){
+        table.background(helpers);
+        if(reveal)for(const e of table.bystanders)C117.hid.push(e);
       }
       if(mode==='halt'&&title==='The first oar'&&canoe){
         // Keep the cliff in both shots. Cut from Lisuna to the very same tied canoe Mateo inherits.
@@ -290,7 +304,21 @@ HH.islandNight=(()=>{
             if(dist(P,q)<28)c117Cast(who,q.x,c117Gy(q.x,q.z),q.z,yaw(q,P),stop==='ridge'?'kneel':'watch');
           }
         }else if(!lost)C117.cast.push({who:'Aulinai',dna,age:19,x:runner.x,y:c117Gy(runner.x,runner.z),z:runner.z,
-          yaw:runner.yaw,anim:runner.anim,mvf:runner.mvf,pose:mode==='friend'?'grieve':null,pale:{uid:dna.uid,k:['tilt']}});
+          yaw:runner.yaw,anim:runner.anim,mvf:runner.mvf,pose:mode==='friend'?'grieve':reveal?'greeting16':null,k:reveal?.t||0,pale:{uid:dna.uid,k:['tilt']}});
+        if(reveal){
+          const t=reveal.t,q=reveal.close;
+          c117Light(q.x,q.y+.43,q.z,3.8,moon16,1.15,false);
+          if(t>=2.15&&t<5.98){
+            const push=S.reduce?0:ease16((t-2.15)/3.83)*.13;
+            camera(q.x+(runner.x-q.x)*push,q.y,q.z+(runner.z-q.z)*push,reveal.face);
+          }else if(t<2.15){
+            // Rise from the stool, continuing the player's last look.
+            const u=S.reduce?1:ease16(t/1.55);
+            lens.x+=table.look.lean*.08*(1-u);lens.z-=.09*(1-u);
+            lens.y-=.20*(1-u);lens.yaw+=reveal.turn*(1-u);
+            lens.pitch+=(reveal.pitch-lens.pitch)*(1-u);
+          }
+        }
         if(mode==='friend'){
           c117Cast('Lisuna',P.x,P.y,P.z,yaw(P,runner),title==='The smaller piece'?'reach':'watch',{k:Math.min(1,beat),talk:speaker==='Lisuna'&&beat<speech});
           const a=yaw(P,runner);
@@ -313,7 +341,7 @@ HH.islandNight=(()=>{
       }
       // The game clock is hour = phaseOf(tod)*24+6 (001): 0 is 06:00, 0.6 is 18:00, night runs 0.6 to 1. Supper 17:24, the
       // coast 16:54, the lamp walks 20:24; from "Before dawn" home 04:45, Asha 05:05, Ivo, the lookout and the first oar 05:30.
-      return {amb:trail?.actor?1.04:undefined,tod:trail?.tod??(chapter?(stop==='ridge'?.983:stop==='weaver'?.969:.68):mode==='home'?(predawn?.958:.57):.545),grade:'none'};
+      return {amb:trail?.actor||reveal?1.04:undefined,tod:trail?.tod??(chapter?(stop==='ridge'?.983:stop==='weaver'?.969:.68):mode==='home'?(predawn?.958:.57):.65),grade:'none'};
     }
     function light(q){
       const floor=c117Gy(q.x,q.z),h=floor+.61;
@@ -364,16 +392,66 @@ HH.islandNight=(()=>{
       root[method]('pointerdown',pointer);root[method]('pointermove',move);root[method]('lostpointercapture',release);
       wrap.hidden=on;root.style.touchAction=on?'none':'auto';release();
     }
-    function chase(done){
+    function reveal16(supper){
+      const seat=supper.seat;
+      let best=-Infinity,spot=null,close=null;
+      // Find a real opening on the forest side of the village, on the same
+      // island as supper. Test both the seated line and the reverse close-up.
+      for(let k=0;k<32;k++){
+        const a=Math.PI*2*k/32,sx=Math.sin(a),sz=Math.cos(a);
+        for(let r=13;r>=6;r-=3){
+          const x=Math.floor(seat.x+sx*r),z=Math.floor(seat.z+sz*r),y=groundY(x,z)+1;
+          if(y<=SEA+1||Math.abs(y-seat.y)>3||!standOK(x,y,z)||!lawLOS(seat.x,seat.y+1.25,seat.z,x+.5,y+1.17,z+.5))continue;
+          const u=x+.5-sx*1.32+sz*.21,v=z+.5-sz*1.32-sx*.21;
+          if(cameraBlocked63(u,y+1.15,v)||lisunaTrunkBetween(seat.x,seat.z,x+.5,z+.5))continue;
+          let canopy=9;
+          for(const tr of treeCanopies)if(!tr.felled)canopy=Math.min(canopy,Math.hypot(x+.5-tr.x,z+.5-tr.z));
+          let house=30;
+          for(const h of VALE63.structures)if(!h.removed)house=Math.min(house,Math.hypot(x-h.x-MID81,z-h.z-MID81));
+          const score=r-4*Math.max(0,10-house)-Math.abs(3-canopy)*1.2-.085*Math.hypot(x-beach.x,z-beach.z)
+            -Math.max(0,-sz)*5+(lisunaLensRoom(u,y+1.15,v)<0?-6:0);
+          if(score<best||lisunaGrowthBetween(seat.x,seat.y+1.25,seat.z,x+.5,y+1.17,z+.5))continue;
+          spot={x:x+.5,y:y+.02,z:z+.5};best=score;close={x:u,y:y+1.18,z:v};
+        }
+      }
+      function link(from,to){
+        const x=to.x|0,y=to.y|0,z=to.z|0;
+        const path=findPath(from.x|0,from.y|0,from.z|0,i=>i===IDX(x,y,z),x,y,z,30000);
+        return path?.map(i=>({x:i%SX+.5,z:Math.floor(i/(SX))%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}));
+      }
+      let first=spot&&link(seat,spot),second=first&&link(spot,beach);
+      if(!first?.length||!second?.length){
+        const path=link(seat,beach)||points;
+        first=path.slice(0,10);second=path.slice(10);
+        spot=first.at(-1);close=first[Math.max(0,first.length-3)];
+        close={x:close.x,y:spot.y+1.23,z:close.z};
+      }
+      route=[seat,...first,...second];end=route.length-1;
+      Object.assign(runner,spot,{i:first.length+1,anim:0,mvf:0});
+      Object.assign(seen,runner);
+      place(seat);P.y=seat.y+.0001;P.yaw=yaw(P,runner);
+      const face={x:runner.x,y:c117Gy(runner.x,runner.z)+1.16,z:runner.z};
+      P.pitch=Math.atan2(face.y-P.y-1.27,dist(P,runner));
+      const turn=supper.look.pan-P.yaw;
+      reveal={t:0,face,close,turn:Math.atan2(Math.sin(turn),Math.cos(turn)),pitch:supper.look.pitch-.069};
+      table=supper;table.bystanders=villagers();
+    }
+    function chase(done,supper){
       custom=null;observer=null;
-      document.body.classList.add('pursuit16');mode='chase';sound();control=done;controls(true);knock();
+      document.body.classList.add('pursuit16');mode='chase';sound();control=done;controls(true);if(!supper)knock();
       FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18;
       S.camera63='first';act.camera=null;place(route[0]);P.yaw=yaw(P,runner);
+      if(supper)reveal16(supper);
       runner.yaw=yaw(runner,P);last=performance.now();
     }
     let outbound;
     function road(){
       if(outbound)return outbound;
+      // Reverse the same forest bend the expedition walks inland.
+      if(ridge.length>230){
+        const via=ridge[Math.floor(ridge.length*.5)],reverse=via16(start,via,ridge.at(-1));
+        if(reverse)return outbound=reverse;
+      }
       const dest=ridge[0],x=dest.x|0,y=dest.y|0,z=dest.z|0;
       const ids=findPath(start.x|0,start.y|0,start.z|0,nearGoal(x,z,y,2),x,y,z,30000);
       const link=ids?.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}))||[];
@@ -382,7 +460,7 @@ HH.islandNight=(()=>{
     function travel(id,goal,hint,done){
       const toward=id==='weaver'||id==='ridge';
       const path=toward?road():homeward;
-      const split=toward?Math.floor(path.length*.52):fork;
+      const split=toward?Math.min(24,Math.floor(path.length*.52)):fork;
       route=id==='lamp'||id==='weaver'?path.slice(0,split+1):path.slice(split);
       if(route.length<3)route=path;
       end=route.length-1;progress=0;stop=id;
@@ -397,11 +475,24 @@ HH.islandNight=(()=>{
     // free: no steering assist and no exposure, the marker only says where the next objective starts.
     // tick(dt) may end the leg early with a result; cast(helpers) draws companions every frame;
     // hold() keeps the leg open at the destination (a companion who has not caught up).
+    // Keep authored bends on the island. A single shortest path would
+    // bypass the headland. Only accept a bend the player can enter and leave.
+    function via16(from,via,dest){
+      const solve=(a,b)=>{
+        const x=b.x|0,y=b.y|0,z=b.z|0;
+        return findPath(a.x|0,a.y|0,a.z|0,i=>i===IDX(x,y,z),x,y,z,30000);
+      };
+      const a=solve(from,via),b=a?.length&&solve(via,dest);
+      if(!b?.length)return null;
+      const cells=a.concat(b),path=[from];
+      for(const i of cells)path.push({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02});
+      return path;
+    }
     function travelTo(id,dest,o,done){
       const from=o.from||{x:P.x,y:P.y,z:P.z},x=dest.x|0,y=dest.y|0,z=dest.z|0;
       const ids=findPath(from.x|0,from.y|0,from.z|0,nearGoal(x,z,y,2),x,y,z,30000);
       const link=ids?.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}))||[];
-      route=walkableLeg([{x:from.x,y:from.y,z:from.z},...link,{x:dest.x,y:dest.y,z:dest.z}]);
+      route=o.via&&via16(from,o.via,dest)||walkableLeg([{x:from.x,y:from.y,z:from.z},...link,{x:dest.x,y:dest.y,z:dest.z}]);
       end=route.length-1;progress=0;stop=id;custom=null;
       chapter=o.chapter||'';
       trail={actor:o.actor,pace:o.pace,goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,held:o.held,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95};
@@ -419,12 +510,19 @@ HH.islandNight=(()=>{
       finally{FAM.dna=dna;FAM.age=age;Object.assign(P,pos);CB.crouch=low}
     }
     function restore(){
+      table=null;reveal=null;
       FAM.dna=save.dna;FAM.age=save.age;
       document.body.classList.remove("pursuit16");controls(false);clearGuide();S.camera63='first';
       inp.mx=inp.mz=0;inp.jump=false;P.sprint=false;
     }
     function follow(g,b){
       const dt=delta(),ax=g?.axes||[];
+      if(reveal){
+        if(!document.hidden)reveal.t+=dt;
+        // The last shot already uses eyes(). Release on the same transform.
+        if(reveal.t<7.45){draw();return}
+        reveal=null;guide(runner);
+      }
       const right=dz(ax[2]||0)+Number(held.has('ArrowRight'))-Number(held.has('ArrowLeft')),forward=held.has('KeyW')||held.has('ArrowUp')||b[12]||drag;
       inp.mx=drag?clamp(drag.dx/100,-1,1):dz(ax[0]||0)+(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0);
       inp.mz=forward?1:-dz(ax[1]||0)-(held.has('KeyS')?1:0);
@@ -456,6 +554,10 @@ HH.islandNight=(()=>{
       const assist=!trail?.free;
       if(assist&&stuck>.45)inp.mx=Math.sin((stuck-.45)*5)*.8;
       inp.jump=!!b[0]||(assist&&stuck>.65&&P.onGround)||held.has('Space')||(assist&&inp.mz>.3&&P.onGround&&next.y>P.y+.55&&next.y<P.y+1.6);
+      // A gentle stick walks the long road. A full throw still runs.
+      if((stop==='weaver'||stop==='ridge')&&!P.sprint&&!CB.crouch){
+        inp.mz*=.59;inp.mx*=.59;
+      }
       if(trail?.pace<1){inp.mx*=trail.pace;inp.mz*=trail.pace;P.sprint=false}
       if(trail?.freeze){P.vx=P.vz=0;P.sprint=false;inp.jump=false}
       else for(let left=dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
@@ -544,7 +646,7 @@ HH.islandNight=(()=>{
       look=clamp(look-dt*(dz(g?.axes[2]||0)+(drag?drag.dx/100:0)+(held.has('ArrowRight')?1:0)-(held.has('ArrowLeft')?1:0)),-.65,.65);
       tilt=clamp(tilt-dt*(dz(g?.axes[3]||0)+(drag?drag.dy/100:0)),-.28,.52);
     }
-    if(window.__HH_TEST)act.trace=()=>({observer:observer&&{...observer},seed:SEED,stop,progress,furthest,stuck,near:route.slice(progress,progress+4),
+    if(window.__HH_TEST)act.trace=()=>({length:route.length,tod:trail?.tod,reveal:reveal?.t,runner:[runner.x,runner.y,runner.z],observer:observer&&{...observer},seed:SEED,stop,progress,furthest,stuck,near:route.slice(progress,progress+4),
       halt:{k:HALT.k,room:+HALT.room.toFixed(2),side:[+HALT.sx.toFixed(2),+HALT.sz.toFixed(2)],camera:act.camera&&[+act.camera.x.toFixed(1),+act.camera.y.toFixed(1),+act.camera.z.toFixed(1)]}});
     return {mix,founder:save.dna,ravine:points,observeScene,observeInput,scene,chase,follow,close,watch,travel,travelTo,checkpoint,
       setStage(fn,t,halt=false){custom=fn;todFix=t??null;if(halt)mode='halt'},
