@@ -6,7 +6,7 @@ Work branch gameplay/first-light-landing, starting at 6a9ae6d. Scope is the scen
 
 The required path runs from Three nights through Follow the Castilian from the first landing, the first encounter and the refuge, then returns to the campaign rewind. Continue from this branch. Build with python3 build.py and check the tracked bundle with node --check game/hollow-hearth.js. Run node tests/close-combat.cjs and node tests/first-encounter.cjs. Use CHROME to override the Chromium path.
 
-The Xbox checks at 4e1dd06 passed both the complete route from pending ambush through the refuge and the PIN=1 fight fixture on 905357006. The latter checks a drive, three punches, release, a reap, two kicks and an expired pin. Read ENCOUNTER-MOTION.md for the updated performance and tests. A fresh run is checking armed contact and the new pose layer. Physical devices, a continuous run through the preceding days, checkpoint reloads and other seeds remain open.
+The through run at 92c8f5a passed from the pending ambush through the refuge and founder restoration with no page errors. Use seed 905357006. The full run includes a failed grip, a heavy miss, emergency step, LT guard, LB and RB, manual RT counter, 82 ms virtual pulse, unarmed contact, retry, one armed heavy, the return to Lisuna, treatment, stealth retry and single tap. The final camera and step adjustment is isolated to the fight. See ENCOUNTER-MOTION.md for the source map. Physical devices, the preceding days in one continuous run, checkpoint reloads and other seeds remain open.
 
 ## Sources and decisions
 
@@ -97,3 +97,9 @@ PIN=1 node tests/first-encounter.cjs passed on 905357006 with no page errors. Ru
 ## Briefs after 92c8f5a
 
 Updated the Game Bible and Reference Art inserts, Gameplay and Controller, Development Notes, the body layout plan and controller research. The two new PDF pages were rendered and reviewed. Verified the saved Word files and their inserted text. Language and Music retain this branch’s earlier first encounter changes. Keep the capture PDF and playtest log together with the next controller results.
+
+## Contact and visibility
+
+[G] In the first complete capture after the retime Mateo obscured the strike and could reach across a gap. Ease the view off his shoulder as the other actor closes, with a smaller offset in reduced motion. Check a short forward step for terrain, collision and line of sight, then measure reach again at the hit. STRIKE=1 node tests/first-encounter.cjs starts at the fight and checks the single heavy, separation and return to Lisuna. PIN=1 STRIKE=1 runs both checks in the same session. The normal route uses this same armed check after losing the barehanded fight.
+
+PIN=1 STRIKE=1 passed on the revised camera build on 905357006. Both running entries, three punches, B release, two kicks, pin expiry without a free hit, one heavy with 0.82 m root separation, surviving the fight and the change back to Lisuna passed with no page errors. Rendered and inspected the contact from the offset camera and the two new playtest PDF pages. The other story captures are from the 92c8f5a route. Rebuilt the bundle and passed syntax, diff and the 14 focused checks. No new hardware or full campaign result is claimed.

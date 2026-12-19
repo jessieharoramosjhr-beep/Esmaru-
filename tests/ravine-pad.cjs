@@ -40,4 +40,7 @@ module.exports=async function ravine(page,ev,press,shot){
   await until(s=>!s.pin,'automatic escape');
   assert.equal((await state()).foe,5);
   console.log('PASS pin expires without an automatic strike');
+  if(process.env.STRIKE==='1'){
+    await until(s=>s.phase==='retry','armed retry',23000);await press(pad.A);
+  }
 };

@@ -32,3 +32,5 @@
 ## Checks
 
 Run node tests/encounter-motion.cjs for the paired poses, response to changed recorded elbow data, grips, talk exclusions and Pale samples. Run node tests/first-encounter.cjs for a virtual pad through the chapter and PIN=1 node tests/first-encounter.cjs for the two tackles. See FIRST-ENCOUNTER.md for the latest run and open checks.
+
+STRIKE=1 node tests/first-encounter.cjs loads the fight directly. In the staged heavy, the new controller check requires 0.65–1.04 m between the two root positions at contact, three points remaining on the Pale One and Lisuna restored after the fight. This measures the step and the damage. Check exact hand placement visually because stance, limb length and the slope can vary.

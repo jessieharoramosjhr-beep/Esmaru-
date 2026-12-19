@@ -439,7 +439,25 @@ HH.firstEncounter=(()=>{
     // The director uses the same rig clips, contact fractions and costs as 039.
     // This pair lives on the saved ravine line, outside the founder's live combat state.
     const g=GROUND16,standing=new StrikeTaps16();
-    let thrust=0,stabHit=false,reverse=false,windLength=.1;
+    let thrust=0,stabHit=false,reverse=false,windLength=.1,closeView=0;
+    // Ease out from behind Mateo while the stranger closes. Never turn
+    // the player or change aim to get the shot. Keep the travel camera
+    // when looking away and leave the low camera to the pin.
+    function shoulder(h){
+      const k=closeView;
+      if(k<.005)return;
+      const a=P.yaw+k*(S.reduce?.56:.86),r=3.45-1.31*k;
+      target.x=mix(P.x,enemy.x,.5*k);target.z=mix(P.z,enemy.z,.5*k);
+      target.y=P.y+1.34-.25*k+(enemy.y-P.y)*.5*k;
+      const slope=.32-.075*k;
+      let reach=r;
+      for(let j=.55;j<=r;j+=.18){
+        if(cameraBlocked63(target.x+sin(a)*j,target.y+j*slope,target.z+cos(a)*j)){
+          reach=max(.68,j-.22);break;
+        }
+      }
+      h.camera(target.x+sin(a)*reach,target.y+reach*slope,target.z+cos(a)*reach,target);
+    }
     let pin=null,groundHits=0,kicks=0,tackles=0,kicking=0;
     function pinPhase(ph){pin.ph=ph;pin.t=0}
     function pinStart(d,a,sweep){
@@ -565,7 +583,7 @@ HH.firstEncounter=(()=>{
     C117_POSE.stabbed16=(A,D,k)=>HH.encounterTakes.stab(A,D,k,true,reverse);
     C117_POSE.fist16=(A,D,k)=>an119Apply(A,null,heavy?'haymaker':counter?'hook':swings%2?'jab':'cross',k,1,null,D);
     function fight(retry){
-      enter('paleFight');thrust=0;stabHit=false;pin=null;standing.clear();groundHits=kicks=tackles=kicking=0;state.knife='Lisuna';state.bone='dirt';state.injury=1;
+      enter('paleFight');closeView=thrust=0;stabHit=false;pin=null;standing.clear();groundHits=kicks=tackles=kicking=0;state.knife='Lisuna';state.bone='dirt';state.injury=1;
       opening=counters=blocks=guardTime=hitAt=stun=0;exposed=0;counter=heavy=false;energy=100;hp=4;foe=6;motion.attack='rakeRight';guard=false;swings=dodges=0;charge=-1;recovery=swing=wind=evade=acc=flinch=pick=won=0;rest=2;
       along(enemy,-4.6);if(!retry)checkpoint(phase);
       controls([['Step',4],['Guard',6],['Strike',7],['Kick',2],['Back off',1],['Bone',3]]);
@@ -573,6 +591,7 @@ HH.firstEncounter=(()=>{
         from:startFight,free:true,founder:true,tod:.59,hold:()=>true,
         actor(h,speed){
           if(pin){pinDraw(h);return}
+          shoulder(h);
           if(kicking>0){
             const c=actor('player',P,P.yaw,null,0,state.bone==='Mateo'?bone:null);
             c.fight={st:'kick',u:unit(1-kicking/.55),w:.55,side:swings%2?1:-1};return;
@@ -606,7 +625,10 @@ HH.firstEncounter=(()=>{
     }
     function combat(dt){
       if(hp<=0)return;
-      if(pin){pinTick(dt);return}
+      if(pin){closeView=0;pinTick(dt);return}
+      const facing=cos(P.yaw-c117Yaw(enemy.x-P.x,enemy.z-P.z));
+      const aim=smooth((3.32-dist(P,enemy))/1.98)*smooth((facing-.32)/.54);
+      closeView+=clamp(aim-closeView,-dt*1.8,dt*1.8);
       kicking=max(0,kicking-dt);
       if(thrust>=1){thrust+=dt/.31;if(thrust>=2){thrust=0;stabHit=false}}
       if(pressed.has(3)&&state.bone==='dirt'&&dist(P,drop)<2.3){pick=.34;state.bone='Mateo';noiseHit(.11,.1,740)}
@@ -659,11 +681,19 @@ HH.firstEncounter=(()=>{
       }
       if(hitAt>0){
         hitAt=max(0,hitAt-dt);
-        if(thrust>0)thrust=1-hitAt/windLength;
+        if(thrust>0){
+          thrust=1-hitAt/windLength;
+          // Drive off the rear foot. Bound travel per tick and recheck
+          // the actual separation after terrain and collision resolution.
+          if(d>.82&&d<2.12&&cos(P.yaw-a)>.78&&P.onGround&&cbClear111(enemy)){
+            const step=min(d-.82,dt*(heavy?2.42:4.55));
+            shift(P,P.x-sin(a)*step,P.z-cos(a)*step);
+          }
+        }
         if(!hitAt){
           swing=.38;
           const armed=state.bone==='Mateo'&&!kicking;
-          if(d<(kicking?1.94:counter?2.12:armed?2:1.61)&&abs(P.y-enemy.y)<1.3&&cos(P.yaw-a)>.4&&lawLOS(P.x,P.y+1,P.z,enemy.x,enemy.y+1,enemy.z)){
+          if(dist(P,enemy)<(kicking?1.94:armed?1.18:counter?2.12:1.61)&&abs(P.y-enemy.y)<1.3&&cos(P.yaw-a)>.4&&lawLOS(P.x,P.y+1,P.z,enemy.x,enemy.y+1,enemy.z)){
             stabHit=armed;foe=max(0,foe-1-Number(armed)-Number(heavy||counter));
             noiseHit(.13,.22,heavy||counter?170:390);close.pulse(heavy||counter?.64:.28,.3,105);
             if(kicking){kicks++;stun=.29;rest=.32;wind=0;CBS.blunt()}

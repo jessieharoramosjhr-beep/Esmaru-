@@ -2,6 +2,13 @@
 
 Each entry records an observed issue, the implemented correction, verification and remaining limits.
 
+## First encounter and the controller
+
+- On generated island 905357006 the pending ambush fixture in Chromium passed through the refuge and restored the founder. The run included a failed grip, the captured watch, a missed heavy, a paid emergency step, both shoulders, guard, a manual counter and the 82 ms vibration request. It also checked retry, the bone, the deliberate push, treatment, escape and the unfinished signal.
+- The initial strike capture showed a visible gap behind Mateo. His revised step checks the ground and the new lens eases over his shoulder. The combined PIN=1 STRIKE=1 run confirmed the two actors were 0.82 m apart at the sampled hit. A single heavy reduced the stranger from six to three. The fight returned control to Lisuna.
+- On separate attempts in that run, the shoulder drive led to three punches and a B release. The leg reap led to two kicks. An unattended pin expired without an extra attack. Both browser runs finished with zero page errors.
+- See the first two pages of the screenshot PDF and qa/lisuna/encounter-*.png. Frames were rendered on demand in software with the virtual Xbox pad. No physical vibration, continuous frame rate, other seeds, pre-ambush campaign or telephone coverage is implied. Five separate software browser checks hit the time limit. See ../FIRST-ENCOUNTER.md.
+
 ## Development findings
 
 - The existing phone crowd wrapper bypassed its limit during dialogue and films. Updated that same owner-codex budget to keep a 24-person cap and reserve the real speaker/filmed actor. Physical iPhone verification remains necessary.

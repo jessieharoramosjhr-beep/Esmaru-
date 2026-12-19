@@ -71,15 +71,7 @@ module.exports=async function encounter(page,ev,press,shot){
     await phase('retry');await press(pad.A);await phase('paleFight');
     assert.equal((await trace()).hp,4);
     assert.equal((await trace()).state.bone,'dirt');
-    await press(pad.Y);assert.equal((await trace()).state.bone,'Mateo');
-    await shot('encounter-fight');
-    await until(s=>s.wind>0,'approach after pickup');
-    await pad.press(page,7,405);
-    await until(s=>s.foe===3&&s.stabHit&&s.thrust>=1,'single bone contact');
-    await shot('encounter-stab');
-    for(let i=0;i<24&&(await trace()).phase==='paleFight';i++)await pad.press(page,7,410);
-    console.log('after fight',await trace());
-    await phase('flight');assert.equal(await ev('playerDNA().castId'),'orig.lisuna');
+    await require('./strike-pad.cjs')(page,ev,press,shot);
     const walk=async(id,goal)=>{
       await phase(id);
       if(id==='escape'){
