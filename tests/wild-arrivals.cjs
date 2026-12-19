@@ -25,7 +25,7 @@ module.exports = (async () => {
   /* The full Chromium build in its new headless mode, not Playwright's headless shell: in this container the shell's
      browser process grew to 8.7 GB with the game running and the kernel killed it (docs/TEST-CRASH.md); the full build
      holds about 40 MB there and the page about a third of the memory. FULL=0 goes back to the shell. */
-  const CH = process.env.FULL !== '0' ? { channel: 'chromium' } : {};
+  const CH = process.env.CHROME ? { executablePath: process.env.CHROME } : process.env.FULL !== '0' ? { channel: 'chromium' } : {};
   if (process.env.PERSIST) { const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'esmaru-profile-')); ctx = await chromium.launchPersistentContext(dir, { args: ARGS, ...CH, ...OPTS }); browser = { close: async () => { await ctx.close(); fs.rmSync(dir, { recursive: true, force: true }); } }; }
   else { browser = await chromium.launch({ args: ARGS, ...CH }); ctx = await browser.newContext(OPTS); }
   /* MEMDUMP=MB: when Chrome's browser process passes MB of private memory, take one memory-infra dump of every process and
