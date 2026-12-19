@@ -362,7 +362,7 @@ HH.firstNight=(()=>{
       if(birthday){
         if(document.hidden)return;
         birthday.step(g,buttons,prev,dt);
-        if(now-paint>=32){paint=now;island.paint()}
+        if(birthday?.remembering||now-paint>=32){paint=now;island.paint()}
         return;
       }
       if(direction){direction.tick(dt);if(direction&&!chase)island.paint();return}

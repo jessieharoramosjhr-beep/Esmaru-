@@ -353,6 +353,8 @@ HH.islandNight=(()=>{
     }
     const helpers={camera,light,yaw,dist,get beat(){return beat},talk:who=>speaker===who&&beat<speech,get P(){return P}};
     function draw(){
+      // Pace only the expensive paint. Read buttons and advance every cue on every poll.
+      if(document.hidden||window.EsmaruPerf131&&!window.EsmaruPerf131.acceptFrame(performance.now()))return;
       HU.builds=0;buildBudget();render();
     }
     function scene(name,voice,duration,expression){

@@ -127,7 +127,7 @@ HH.birthday16=(()=>{
     ui.innerHTML=`<style>
       #table16{position:absolute;inset:0;pointer-events:none;color:#fff7e5;text-shadow:0 2px 5px #000,0 0 8px #000}
       #table16 i{position:absolute;left:50%;top:50%;width:4px;height:4px;background:#fff9;border-radius:50%}
-      #table16 output{position:absolute;bottom:13%;left:10%;width:80%;text-align:center;font:clamp(16px,2.4vw,24px)/1.3 Georgia}
+      #table16 output{position:absolute;bottom:max(13%,60px);left:10%;width:80%;text-align:center;font:clamp(16px,2.4vw,24px)/1.3 Georgia}
       #table16 small{display:block;font:600 11px system-ui;letter-spacing:.17em;text-transform:uppercase;color:#f3c590;margin-bottom:.5em}
       #table16 button{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#150e09bb;border:1px solid #c9b19370;color:inherit;font:14px Georgia;white-space:nowrap;padding:9px 17px;border-radius:5px;pointer-events:auto}
       #table16 button:disabled{background:transparent;border-color:transparent}

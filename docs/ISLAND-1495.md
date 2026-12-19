@@ -67,3 +67,22 @@ On 905357006 the virtual pad passed detection, missed grip, LT guard, both sides
 [G] The new stage in 055zzzl owns voice timing, camera positions, actors and their pose layers. 055zzzk holds the table, 055zzzb gives the active shot a separate look offset, 055zzz6 ducks the score, 052 shares the ocean flood fill and 001 reads a shot-local fog range. Rebuild with python3 build.py. Run PART=memory, PART=wave and PART=birthday as described above. The first run with the seven voices passed through the return and the plate. The coastal pass has verified locked translation with both sticks and seven decoded tracks, with new captures in progress. Check fog density, grip contacts, garment clipping and the final hold at phone size. The rougher checks for story, eagle-eye and dragon-tree had earlier failures (speaker label, timeout and missing near draw). Repeat them before release. Do not release to main from this checkpoint.
 
 [G] The pad moved the view while P and lean stayed fixed. At 1.62 s and 4.04 s the costumes passed inspection by group, but a tree behind the raider merges with his silhouette. Reselect for open water beyond the actors before keeping the final images.
+
+### Current checkpoint • coastal captures and small devices
+
+[G] Work on gameplay/first-light-landing. Main is still the voice release. The call “Avela” and the English performance translations are provisional. A direct recording is the source for each of the seven cues. See qa/lisuna-cinema/memory-*.png and birthday-ralena.png. The new sea selection clears the tree and narrows the lens for recognition. On seed 905357006 PART=memory finished all eight screenshot checks, right stick and stationary player, correct outfit groups, the seven voices and the return at “He left us” with no page errors. This was before the latest performance pass. The 14 focused regressions in the earlier section plus tests/ralena-memory.cjs, tests/vale-footing.cjs and tests/lisuna-reactions.cjs pass on this bundle.
+
+[G] The new performance code runs the normal governor during the playable opening. Pace only the draw, read input every poll. The survey yields between rows, the renderer culls off-camera actors, and the voice queue keeps only the current and following decoded tracks. Keep the regenerated game/hollow-hearth.js with the sources. The eight pictures were captured in desktop Chromium using selective rendering. They establish framing, not hardware frame rates.
+
+Next checks, in order, one Chromium at a time, from repository root. Logs on this runner are /tmp/first-woods, /tmp/device-iphone and /tmp/device-chromebook. The woods run has started. The other two are queued. Repeat any missing log on a fresh runner. Keep future changes and QA on the same branch.
+
+```sh
+export CHROME=/usr/bin/chromium ISLAND_SEED=905357006 FULL=0
+SHOTS=woods node tests/first-encounter.cjs
+DEVICE=iphone PART=wave node tests/lisuna-cinema-play.cjs
+DEVICE=chromebook PART=village node tests/lisuna-cinema-play.cjs
+PART=memory node tests/lisuna-cinema-play.cjs
+PART=birthday node tests/lisuna-cinema-play.cjs
+```
+
+[G] The iPhone 13 and 14 share an 844 by 390 landscape viewport at DPR 3. Emulation checks controls and budgets. Actual phone and Chromebook performance remains unverified. Check Home Screen cold launch, resume on interrupted audio, ten minutes of play including the shore and the woods, dropped frames, heat and memory on real devices. No version bump on this branch.

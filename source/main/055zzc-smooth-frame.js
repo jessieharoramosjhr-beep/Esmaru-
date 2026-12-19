@@ -48,6 +48,13 @@
     const t0 = performance.now();
     if (Z.lastTs && ts > Z.lastTs) { const ms = Math.min(250, ts - Z.lastTs); if (!Z.pace30 || ms > 20) Z.ema = Z.ema * .9 + ms * .1; }
     Z.lastTs = ts; Z.frame++;
+    // First Light polls input even when the founder simulation is paused.
+    // Its manual camera path used to miss the resolution governor entirely.
+    if(lisunaOpening.poll&&HH.islandNight?.active&&!document.hidden){
+      const dt=Math.min(.05,Math.max(0,(ts-Z.openAt)/1000||0));
+      if(dt>0)perfTick(dt);
+      Z.openAt=ts;
+    }else Z.openAt=0;
     frame0.call(this, ts);
     Z.work = Z.work * .9 + (performance.now() - t0) * .1;
   };
@@ -58,7 +65,7 @@
   const perfTick0 = perfTick;
   perfTick = function (dt) {
     if (!on()) return perfTick0.apply(this, arguments);
-    if (!running || inMenu || S.autoPerf === false) return;
+    if (S.autoPerf === false || ((!running || inMenu) && !HH.islandNight?.active)) return;
     const floor = Z.s <= minScale() + .001;
     if (Z.pace30) {
       /* steady 30: keep the older phone governor, and try 60 again when the frames are light */

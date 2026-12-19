@@ -1051,7 +1051,10 @@ function c117DrawActors(L) {
   if (!C117.cast.length && !(C117.horses && C117.horses.length)) return; const F = HU.frame || {}, sk = (L && L.sk) || F.sk || skyState(), t = c117Now(), st = C117.stage || {};
   const LL = { vp: mVP, sc: sk.sc, lvl: sk.lvl, amb: st.amb != null ? st.amb : (L && L.amb) ?? F.amb ?? .4, sunF: st.sunF != null ? st.sunF : 1, bl: st.bl || 0, fogNear: (L && L.fogNear) || F.fogNear || 60, fogFar: (L && L.fogFar) || F.fogFar || 160, fogCol: (L && L.fogCol) || F.fogCol || sk.hor, a: 1 };
   const res = HU.res; HU.res = Math.max(1.3, HU.res || 1); const att = [];
-  for (const a of C117.cast) { if (!a.dna) continue; const o = { pose117: a.pose, noGround118: !!a.airborne, k117: a.k || 0, look117: a.look, tilt117: a.tilt, chase16: !!a.chase16, spd: a.spd ?? (a.mvf ? 1.2 : 0), talk: !!a.talk, face: a.face || undefined, wave: false };
+  for (const a of C117.cast) { if (!a.dna) continue;
+    // All ten memory actors keep their marks. Only skin bodies in the lens.
+    if(st.marine16&&!frusSphere(a.x,a.y+.84,a.z,1.66))continue;
+    const o = { pose117: a.pose, noGround118: !!a.airborne, k117: a.k || 0, look117: a.look, tilt117: a.tilt, chase16: !!a.chase16, spd: a.spd ?? (a.mvf ? 1.2 : 0), talk: !!a.talk, face: a.face || undefined, wave: false };
     if(a.eyes16){
       if(S.viewmodel===false)continue;
       o.eyes16=true;

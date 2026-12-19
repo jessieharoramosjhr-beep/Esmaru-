@@ -50,10 +50,10 @@ HH.ralenaMemory=(()=>{
       kick[0]=.39+1.03*left;kick[1]=-.85+.55*left;kick[2]=.55+.92*right;kick[3]=-1.05+.82*right;A.legs=kick;
     },
     holdLeft16(A,D,t){
-      A.T1[0]=-.21;A.ra=1.48;A.rf=1.21;A.rz=-.61;A.la=1.22;A.lf=.72;A.lz=.82;A.H1[1]=-.45;
+      A.T1[0]=-.21;A.ra=.88;A.rf=.89;A.rz=-.32;A.la=.75;A.lf=.8;A.lz=.49;A.H1[1]=-.45;
     },
     holdRight16(A,D,t){
-      A.T1[0]=-.26;A.la=1.39;A.lf=1.01;A.lz=.64;A.ra=1.19;A.rf=.93;A.rz=-.9;A.H1[1]=.48;
+      A.T1[0]=-.26;A.la=.89;A.lf=.94;A.lz=.39;A.ra=.73;A.rf=.79;A.rz=-.47;A.H1[1]=.48;
     },
     hunger16(A,D,t){
       C117_POSE.kneel(A,D);A.T1[0]=-.82-.21*sin(t*3);A.H1[0]=-.44;
@@ -64,20 +64,35 @@ HH.ralenaMemory=(()=>{
   // Sample the ocean flood fill used for canoe landings. The father stands on
   // dry sand just inside the tide line. Never stage on an inland pond.
   const night={tod:.745,grade:'none',rain:0,fog:.96,noWorld:true,sunF:.07,amb:.22,
-    marine16:{near:2.1,far:23,color:[.22,.31,.405]}};
-  function clearing(island){
+    lens16:1,marine16:{near:2.1,far:24,color:[.165,.235,.33]}};
+  function* survey(island){
     const wet=HH.shore18.oceanMap(),land=island.site.land;
     let best=Infinity,site=null;
-    for(let z=9;z<SZ-9;z+=2)for(let x=9;x<SX-9;x+=2){
+    for(let z=9;z<SZ-9;z+=2){
+      yield;
+      for(let x=9;x<SX-9;x+=2){
       const base=groundY(x,z)+1;
       if(base<SEA+2||base>SEA+4||!standOK(x,base,z))continue;
       for(let i=0;i<16;i++){
         const a=i*PI/8,u=sin(a),v=cos(a);
-        const ocean=d=>wet[Math.round(x-u*d)+Math.round(z-v*d)*SX];
+        const ocean=(d,r=0)=>{
+          const px=Math.round(x-u*d+v*r),pz=Math.round(z-v*d-u*r);
+          return px>0&&px<SX-1&&pz>0&&pz<SZ-1&&wet[px+pz*SX];
+        };
         if(!ocean(5)||!ocean(8)||!ocean(12))continue;
         const X=x+.5,Z=z+.5,rx=X+12.5*u,rz=Z+12.5*v;
         if(rx<4||rz<4||rx>SX-5||rz>SZ-5)continue;
         let cost=(base-SEA-2)*4+(ocean(3)?0:4)+.017*hypot(X-land.x,Z-land.z);
+        // An estuary can touch the ocean but read as an inland stream on camera.
+        // Reward continuous open water and a clear background behind his head.
+        for(let d=6;d<=24;d+=6)for(let r=-9;r<=9;r+=3)if(!ocean(d,r))cost+=3.5;
+        if(cost>=best)continue;
+        for(const tr of treeCanopies){
+          if(tr.felled||abs(tr.x-X)>19||abs(tr.z-Z)>19)continue;
+          const side=abs((tr.x-X)*v-(tr.z-Z)*u),along=(tr.x-X)*u+(tr.z-Z)*v;
+          if(along>-6&&along<15&&side<2.35)cost+=90;
+          if(along>-3&&along<3&&side<4)cost+=32;
+        }
         for(let d=0;d<=14&&cost<best;d++){
           const cx=X+u*d,cz=Z+v*d,y=c117Gy(cx,cz);
           cost+=abs(y-base)*.33;
@@ -89,9 +104,11 @@ HH.ralenaMemory=(()=>{
         }
         if(cost>=best||!Number.isFinite(cost))continue;
         if(!lawLOS(rx,c117Gy(rx,rz)+1.28,rz,X,base+1.2,Z)||lisunaTrunkBetween(rx,rz,X,Z))cost+=120;
+        if(lisunaLensRoom(X,base+1.3,Z)<.54)cost+=42;
         if(lisunaGrowthBetween(rx,c117Gy(rx,rz)+1.28,rz,X,base+1.2,Z))cost+=16;
         if(cost<best){site={x:X+u*6.1,z:Z+v*6.1,u,v,a,base,cost};best=cost}
       }
+    }
     }
     if(site)return site;
     const sea=island.site.sea,u=-sea[0],v=-sea[1];
@@ -126,17 +143,32 @@ HH.ralenaMemory=(()=>{
     }
     const water=new Audio('audio/amb/surf-shingle.mp3');water.loop=true;water.preload='auto';
     const foam={x:0,y:SEA+1,z:0},surf=island.mix.add(water,foam,26,.24);
-    async function warm(){
-      set=clearing(island);
-      if(!S.volume)return;
-      try{audioInit();if(!AC)return;
-        for(let i=0;i<clips.length&&!closed;i++){
-          const r=await fetch('audio/voice/ralena-ptsd/'+clips[i][0]+'.mp3');
-          if(!r.ok){error='HTTP '+r.status;continue}
-          voices[i]=await AC.decodeAudioData(await r.arrayBuffer());
-        }
-      }catch(e){error=e.message}
+    const search=survey(island),pending=new Set();
+    let ready=0,peak=0,job;
+    function scout(){
+      if(set||closed)return;
+      const end=performance.now()+2;
+      do{
+        const q=search.next();
+        if(q.done){set=q.value;return}
+      }while(performance.now()<end);
+      job=setTimeout(scout,17);
     }
+    async function load(i){
+      if(closed||!S.volume||i>=clips.length||voices[i]||pending.has(i))return;
+      pending.add(i);
+      try{
+        audioInit();if(!AC)return;
+        const r=await fetch('audio/voice/ralena-ptsd/'+clips[i][0]+'.mp3');
+        if(!r.ok)throw Error('HTTP '+r.status);
+        const buf=await AC.decodeAudioData(await r.arrayBuffer());
+        if(closed||i<index)return;
+        voices[i]=buf;ready++;peak=Math.max(peak,voices.filter(Boolean).length);
+        if(i===index&&!source&&local<buf.duration)play();
+      }catch(e){error=e.message}
+      finally{pending.delete(i)}
+    }
+    function warm(){scout();load(0);load(1)}
     function silence(){if(source){source.stop();source.disconnect();source=null}}
     function play(){
       silence();
@@ -144,10 +176,16 @@ HH.ralenaMemory=(()=>{
       source=AC.createBufferSource();source.buffer=voices[index];source.connect(master);
       startedAt=AC.currentTime;anchor=local;source.start(0,local);spoken|=1<<index;
     }
-    function visibility(){if(!started||finished)return;if(document.hidden)silence();else play()}
+    function visibility(){
+      if(!started||finished)return;
+      if(document.hidden){silence();water.pause()}
+      else {play();water.play().catch(()=>{})}
+    }
     document.addEventListener('visibilitychange',visibility);
     function begin(){
-      started=true;set??=clearing(island);index=0;play();
+      // Test harnesses may jump from preparation directly to the first shot.
+      while(!set){const q=search.next();if(q.done)set=q.value}
+      started=true;index=0;load(0);load(1);play();
       foam.x=set.x-set.u*9;foam.z=set.z-set.v*9;
       water.play().catch(()=>{});
     }
@@ -157,8 +195,9 @@ HH.ralenaMemory=(()=>{
       clock+=Math.max(0,next-local);local=next;
       if(local>=clips[index][1]){
         clock-=local-clips[index][1];local=0;silence();
+        voices[index]=null;
         if(++index>=clips.length){finished=true;return}
-        play();
+        load(index+1);play();
       }
       surf.vol=.09+.1*ramp(clock,10,24)-.13*ramp(clock,73,82);
       const lines=clips[index][3];caption='';
@@ -190,9 +229,9 @@ HH.ralenaMemory=(()=>{
         raider.held=steel;
       }
       if(t>=19.5){
-        const gap=1-reach,follow=f-.22-gap*3;
-        put(sister,-.34-gap*1.7,follow,-.75,t<28.1?null:'holdLeft16',gap?3.2:.82);
-        put(brother,.35+gap*1.23,follow-.1,.73,t<28.1?null:'holdRight16',gap?3.4:.93);
+        const gap=1-reach,follow=f-.19-gap*2.8;
+        put(sister,-.33-gap*1.7,follow,-.79,t<28.1?null:'holdLeft16',gap?3.2:.82);
+        put(brother,.34+gap*1.23,follow-.08,.79,t<28.1?null:'holdRight16',gap?3.4:.93);
       }
       if(t>=19.7)for(let i=0;i<pale.length;i++){
         const p=pale[i],angle=i*1.27,r=.66*cos(angle),d=.65*sin(angle),u=clamp((t-20-i*1.31)/6.7,0,1);
@@ -208,7 +247,7 @@ HH.ralenaMemory=(()=>{
       }
       // Match her lifted hand at supper to the hand she raises here.
       const guide=S.reduce?0:1;
-      if(t<2.65)lens('witness',.29,-6.04,1.38,0,6.1,1.14);
+      if(t<2.65)lens('witness',.18,-6.02,1.38,0,6.1,.93);
       else if(t<5.4)lens('blade',1.13-.21*guide*ramp(t,2.65,5.4),4.95,1.38,0,6.1,1.2);
       else if(t<9.5)lens('shock',-.25,f+.98-.25*guide*ramp(t,5.4,9.5),1.36,0,f,1.36);
       else if(t<13.3)lens('fall',-.52,f-.81,1.34,0,6.1,.44);
@@ -221,18 +260,22 @@ HH.ralenaMemory=(()=>{
       else if(t<55.85)lens('pull',1.38,f+1.34,1.33,.26,f,1.09);
       else if(t<63.4)lens('hold',-1.1,f+.95,1.2,-.25,f-.1,1.12);
       else if(t<69.1)lens('retreat',2.24,f-1.54,1.38,0,f,.84);
-      else if(t<73.2)lens('last look',.68,f-.81,1.42,.05,6.1,.56);
+      else if(t<73.2)lens('last look',.2,f+.19,1.42,.05,6.1,.56);
       else lens('return',.19,f+1.15-.36*guide*ramp(t,73.2,81.9),1.18,0,f,1.13);
       // A rim on his seaward shoulder. Only the family's side of the strand gets a key.
       c117Light(father.x-set.u*1.96,father.y+2.4,father.z-set.v*1.96,4.5,sky,1.58,false);
       c117Light(ralena.x-set.u*1.19,ralena.y+2.24,ralena.z-set.v*1.19,4.2,sky,1.05,false);
+      if(t>=2.65&&t<5.4)c117Light(raider.x+set.v*1.6,raider.y+1.7,raider.z-set.u*1.6,2.5,sky,.69,false);
       if(t>=5.4)c117Light(eye.x,eye.y+.6,eye.z,3.6,amber,.26,false);
+      // Narrow only the distant recognition shots, then go back to the player's
+      // normal field of view. The look offset survives cuts.
+      night.lens16=t<2.65?.46:t>=69.1&&t<73.2?.68:1;
       return night;
     }
-    function close(){closed=true;water.pause();silence();document.removeEventListener('visibilitychange',visibility);voices.length=0}
+    function close(){closed=true;clearTimeout(job);water.pause();silence();document.removeEventListener('visibilitychange',visibility);voices.length=0}
     return {warm,begin,step,frame,close,get text(){return caption},get name(){return clips[index]?.[2]},
       get active(){return started&&!finished},get started(){return started},
-      trace(){return {index,local,clock,shot,spoken,set,ready:voices.filter(Boolean).length,error}}};
+      trace(){return {index,local,clock,shot,spoken,set,ready,peak,error}}};
   }
   return {create,clips};
 })();

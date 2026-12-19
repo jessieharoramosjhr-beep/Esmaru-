@@ -678,7 +678,7 @@ function render(){if(CAS.on){renderCAS();return}if(IN.on){renderInterior();retur
   let CY=bmOn?BC.yaw:P.yaw+(VB.ky||0),CP=bmOn?BC.pitch:P.pitch+(VB.kp||0);
   if(bmOn){camEx=BC.ex;camEy=BC.ey;camEz=BC.ez}else{camEx=P.x;camEy=feetVis()+P.eye+bob-VB.dip;camEz=P.z}
   {const c=(typeof cinematicFrame69==='function'?cinematicFrame69():null)||(typeof fightFrame106==='function'?fightFrame106():null)/* v106 claudeA: the fight camera */;if(c){camEx=c.x;camEy=c.y;camEz=c.z;CY=c.yaw;CP=c.pitch}else if(typeof cameraFrame63==='function')cameraFrame63()}
-  const asp=bmOn?innerWidth/innerHeight:W/H;const fovy=bmOn?BM_FOV:camFovY(asp);
+  const asp=bmOn?innerWidth/innerHeight:W/H;const fovy=bmOn?BM_FOV:camFovY(asp)*(typeof C117!=='undefined'&&C117.depth&&C117.stage?.lens16||1);
   if(bmOn&&S.parallel62)townProjection62(mProj,asp,.1,600);else persp(mProj,fovy,asp,bmOn?Math.max(.6,bm.dist*.02):.08,bmOn?Math.max(300,far*1.2):300);if(typeof cinematicShift69==='function')mProj[8]+=cinematicShift69(asp);const vb=viewM(mView,camEx,camEy,camEz,CY,CP);mmul(mVP,mProj,mView);frusUpdate(mVP);
   viewM(mVr,0,0,0,CY,CP);mmul(mVPs,mProj,mVr);
   gl.clearColor(fogCol[0],fogCol[1],fogCol[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);

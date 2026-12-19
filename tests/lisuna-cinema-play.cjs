@@ -4,8 +4,8 @@
 //     breath.
 //   PART=strand: the free afternoon. Go to the first strand: the knock learned on the first night is offered, and
 //     nothing answers it.
-//   PART=birthday: four-minute supper. PART=wave advances the supper clock in the harness,
-//   then plays the first two choices and Aulinai's greeting at normal speed.
+//   PART=birthday plays 240 seconds at supper plus the memory. PART=memory captures eight shots.
+//   PART=wave advances only the dinner clock and plays the memory, choices and greeting at normal speed.
 //   PART=village: first-person Cliff Watch, door and ground support, controller walk to Asha.
 //   PART=hold: Dara's door. Say "He asked for you" and the camera cuts to Dara and holds on her (a reaction hold).
 //   PART=name: lead Oswin to the trees on the rope. Hurrying rumbles the pad. At the trees the true name is unheard: the
@@ -24,13 +24,23 @@ const server=http.createServer((req,res)=>{
     res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.end(b);
   });
 });
+// Landscape iPhone 13 and 14 share the same CSS size. Chromium emulation
+// exercises responsive layout and budgets, not GPU throughput on the devices.
+const DEVICE=process.env.DEVICE,ios=DEVICE==='iphone',cr=DEVICE==='chromebook';
+const profile=ios?{viewport:{width:844,height:390},deviceScaleFactor:3,isMobile:true,hasTouch:true,
+  userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'}
+  :cr?{viewport:{width:1366,height:768},deviceScaleFactor:1,
+    userAgent:'Mozilla/5.0 (X11; CrOS x86_64 15917.71.0) AppleWebKit/537.36 Chrome/129.0.0.0 Safari/537.36'}
+    :{viewport:{width:1040,height:620}};
 const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
 (async()=>{
   await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
   const browser=await chromium.launch({...(process.env.CHROME?{executablePath:process.env.CHROME}:{}),args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
   let failed=false;
   try{
-    const ctx=await browser.newContext({viewport:{width:1040,height:620},serviceWorkers:'block'});
+    const ctx=await browser.newContext({...profile,serviceWorkers:'block'});
+    if(cr)await ctx.addInitScript(()=>Object.defineProperty(navigator,'deviceMemory',{get:()=>4}));
+    if(ios)await ctx.addInitScript(()=>Object.defineProperty(navigator,'standalone',{get:()=>true}));
     await pad.install(ctx);
     if(process.env.ISLAND_SEED)await ctx.addInitScript(v=>{window.__seed=v},Number(process.env.ISLAND_SEED));
     await ctx.addInitScript(()=>{
@@ -50,7 +60,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await page.evaluate(()=>window.__paint=true);
       await page.waitForFunction(()=>!window.__paint,null,{timeout:90000});
       fs.mkdirSync(OUT,{recursive:true});
-      await page.screenshot({path:path.join(OUT,name+'.png'),timeout:120000});
+      await page.screenshot({path:path.join(OUT,(DEVICE?DEVICE+'-':'')+name+'.png'),timeout:120000});
       console.log('shot',name);
     };
     const cine=()=>J('HH.lisunaCinema.debug()');
@@ -92,11 +102,37 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     console.log('staged',PART,leg,await ev('SEED'));
 
     }
+    if(DEVICE){
+      await page.waitForFunction(()=>__fix111.ev('HH.islandNight.active'));
+      // Drive the governor with deterministic slow and fast samples while
+      // the opening is live. No claim about measured hardware frame rates.
+      const state=await J(`(()=>{
+        const z=SMOOTH16.Z,old=z.s,max=SMOOTH16.state().max;
+        SMOOTH16.setScale(max);
+        for(let i=0;i<13;i++){z.ema=31;perfTick(.05)}
+        const low=z.s;
+        for(let i=0;i<54;i++){z.ema=15;perfTick(.05)}
+        const high=z.s;SMOOTH16.setScale(old);
+        return {...SMOOTH16.state(),low,high,width:innerWidth,height:innerHeight,post:postLvl(),poll:!!lisunaOpening.poll};
+      })()`);
+      console.log('budget',DEVICE,state);
+      assert.ok(state.phone&&state.poll&&state.low<state.max&&state.high>state.low);
+      assert.ok(state.post===0&&state.max<=1.5);
+      assert.ok(state.width===profile.viewport.width);
+    }
     if(PART==='memory'||PART==='wave'){
       await page.waitForSelector('#table16',{timeout:100000});
       const meal=()=>J('HH.birthday16.trace()');
+      if(ios){
+        await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().focus')===0);
+        await page.locator('#table16 button').tap();
+        await page.waitForFunction(()=>document.querySelector('#table16 span')?.textContent.includes('edge'));
+        const bounds=await page.locator('#table16 button').boundingBox();
+        assert.ok(bounds.y+bounds.height<=390&&bounds.x>=0);
+        await shot('table');
+      }
       await ev('HH.birthday16.advanceTo(217)');
-      await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().memory.ready')===7,null,{timeout:20000});
+      await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().memory.ready')>=2,null,{timeout:20000});
       const glance=await meal();
       await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().inside'));
       console.log('memory',await meal());
@@ -128,6 +164,17 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().gaze.pan')>-.015);
       await pad.axis(page,2,0);await pad.axis(page,3,0);
       console.log('PASS right stick look, locked translation',view);
+      if(ios){
+        const cdp=await ctx.newCDPSession(page);
+        const touch=(type,points)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:points});
+        const start=(await meal()).gaze.pan;
+        await touch('touchStart',[{x:482,y:163}]);
+        await touch('touchMove',[{x:402,y:163}]);
+        await page.waitForFunction(a=>__fix111.ev('HH.birthday16.trace().gaze.pan')>a+.14,start,{timeout:4000});
+        await touch('touchEnd',[]);
+        assert.deepEqual(await ev('[P.x,P.y,P.z,P.yaw]'),body);
+        console.log('PASS touch drag during memory, no walking');
+      }
       if(PART==='memory'){
         await cut(1.6,'witness');
         await cut(4.04,'blade');
@@ -142,6 +189,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       const back=await meal();
       console.log('memory ends',back);
       assert.equal(back.memory.index,7);
+      assert.equal(back.memory.ready,7);assert.ok(back.memory.peak<=2);
       assert.equal(back.memory.spoken,127);
       assert.equal(back.memory.error,'');
       assert.equal(back.pan,glance.pan);assert.equal(back.pitch,glance.pitch);
