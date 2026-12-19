@@ -192,7 +192,7 @@ What each person carries into a scene:
   The rest of the act cuts.
 
 ### 3.3 The body tells the story: Lisuna's bite is our Arthur's cough
-- **What exists:** if Lisuna takes the bite she hides it, and the fever can kill her (BITE16,
+- **What exists:** if Lisuna takes the bite she hides it, and the fever can kill her (`PALEBITE16`,
   [PALE-BITE.md](PALE-BITE.md)).
 - **Show each stage, and show the hiding:**
   - She pulls her sleeve down.
@@ -366,8 +366,9 @@ hidden wound as pose layers (§3.3), the harvest song and the lament (§3.5, the
 
 **Seen in the screenshots and still to fix:**
 - At the first strand, when Lisuna stands about 3.8 m inland of Aulinai (118, 274 on seed 905357006), the scene camera
-  lands inside a woven prop and sees mostly weave and water (`cine-strand.png`). The view search checks terrain, trees,
-  shrubs and houses, but not drawn props.
+  lands inside Lisuna's own woven outfit and sees mostly weave and water (`cine-strand.png`). The view search checks
+  terrain, trees, shrubs, houses and the wall, but not the cast. A fix is written but not browser-tested; see the 19 Dec
+  handoff in LISUNA-HANDOFF.md.
 - The peg at 19:15 is dark and the three figures are small in the frame (`cine-peg.png`, `cine-bite.png`). The attack
   needs its own shots and light.
 

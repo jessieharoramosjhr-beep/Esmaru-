@@ -6,6 +6,68 @@ See [First encounter](FIRST-ENCOUNTER.md) for the v11 scene, checkpoints and tes
 
 The new mission is mandatory on gameplay/first-light-landing. Start with docs/FIRST-ENCOUNTER.md for the controller run, new side-branch checkpoints and open work. The older first-oar and day-three notes below describe the preceding act. Do not route day three directly to the ship. The new handoff takes precedence for the encounter.
 
+## Handoff, 19 Dec 2026: read this first
+
+Written by the Claude session that worked on Lisuna's act, the Pale infection and the docs library, so that any agent can
+carry on if that session stops. Branches:
+- `gameplay/first-light-landing` and `claude/kind-lamport-ep47pd` carry the same work.
+- `docs/repository-organization` is the docs library. It has its own handoff: `docs/handoffs/REPOSITORY-ORGANIZATION.md`
+  on that branch.
+- `main` is at `a21063a`. **Jessie, 19 Dec: "If you happen to finish before, then just push the main."** Once the open
+  items below are finished and pushed, fast-forward `main` to `gameplay/first-light-landing`. Never force it. Do not
+  merge the docs branch into `main` or gameplay without asking Jessie.
+
+### Set-up that is not in the repo
+- **esbuild:** `build.py` needs it. Install it once outside the repo (`npm i esbuild` in a scratch folder), then run
+  `ESBUILD=<that folder>/node_modules/.bin/esbuild python3 build.py` and `node --check game/hollow-hearth.js`.
+- **Browser tests:**
+  - Run them with `FULL=0` (the headless shell). Full Chromium clamps the frame time and the game clock barely moves.
+  - Seed 905357006 is the one the shots are compared on.
+  - Run one heavy browser test at a time, in the background. Look at every shot it writes to `qa/`.
+
+### How to drive the pad (learned the hard way, 18 and 19 Dec)
+- **Y:** a tap does the obvious action, and holding Y opens every action (`055zzz1`).
+  - Below 12.5 fps the hold builds frame by frame (each frame counts for at most 0.08 s), so a fixed 0.9 s press is not a
+    hold in the headless shell. Hold until `#pie` shows: see `padAct` in `tests/pale-bite-play.cjs`.
+- **Aim first.** With nobody in the crosshair, a held Y opens the quest screen and pauses the game. Close any open screen
+  with B, then check `inMenu||paused` is false.
+- **The list:** it shows three actions a page; page on with "Something else". `__padChoose` only sees visible buttons.
+- **A fight closes the Y list** (`fightNow111`). A Pale that bit someone, or someone newly risen, attacks the player.
+- **Villagers do not stop when you hold Y on them.** At low fps they walk out of reach in the middle of a hold. The Pale
+  bite test holds them still for the hold, marked as test staging.
+  - **[G] Open gameplay fix:** the game should stop a person who is being spoken to, as RDR2's people do.
+
+### State of each piece
+1. **The Pale infection (`055zzzd-the-bite.js`, `PALEBITE16`): on the side branch, in progress.** 16 of 18 controller checks pass. Taking blood from a killed bearer's body fails after an earlier cure in the same run, and so does the drink after it. Evidence and the next step are in item 6 below and in PALE-BITE.md. The test is `FULL=0 node tests/pale-bite-play.cjs`, about 12 minutes; the logic test is `node tests/pale-bite.cjs`.**
+2. **The first strand's camera: fixed in code, not tested in the browser, NOT on the side branch.**
+   - **Cause:** in `cine-strand.png` and `cine-no-answer.png` the lens stood inside Lisuna's own woven outfit (her
+     supplied mesh is "Woven Warrior"). It was not a prop: `clearView` in 055zzzc checked terrain, trees, shrubs, houses
+     and the wall, but not the cast.
+   - **The change (two hunks in `source/main/055zzzc-lisuna-days.js`):**
+     - In `clearView`, after the wall check, add
+       `if(typeof C117!=='undefined'&&C117.cast)for(const c of C117.cast){if(Math.abs(c.x-x)<1.6&&Math.abs(c.z-z)<1.6&&Math.hypot(c.x-x,c.z-z)<1.6)return false;for(let u=.15;u<=.5;u+=.175){const px=x+(t.x-x)*u,pz=z+(t.z-z)*u;if(Math.abs(c.x-px)<.45&&Math.abs(c.z-pz)<.45)return false}}`.
+     - In `strand()`, change the view distance from `3` to `Math.max(3,Math.hypot(x-P.x,z-P.z)*.5+2.2)`.
+   - **To finish:**
+     - Apply the change and build.
+     - Run `PART=strand FULL=0 node tests/lisuna-cinema-play.cjs` and look at the new `qa/lisuna-cinema/cine-strand.png`
+       and `cine-no-answer.png`: both of them should be in frame.
+     - Rerun `PART=bite`, `PART=name` and `PART=hold`, because `clearView` serves every scene in the act.
+     - Update CINEMATIC-EMOTION.md ("Seen in the screenshots and still to fix") and item 8 below, then commit and push.
+3. **Fresh fold shots: not done.** Run `DAYS_SHOTS=1 FULL=0 node tests/lisuna-night.cjs` and look at each `qa/lisuna/days-*`
+   shot. They should show the coursed wall and Oswin in the Pale look. The tracked `days-hands.png` and `days-heel.png`
+   still show the old wall and should be replaced.
+4. **Regressions for this wave: not run since the cinema push.** Run `tests/story.cjs`, `tests/eagle-eye.cjs`,
+   `tests/smooth-frame.cjs` and `tests/dragon-tree.cjs` one at a time. `tests/fire-bite.cjs` fails 3 checks on `2205c61`
+   too (item 9), so do not count those three against this work.
+5. **The docs library (`docs/repository-organization`): checkpoint pushed at `7e6d7ff`.** Gameplay up to `11ca403` is merged
+   in and the checker passes. The next steps are in that branch's handoff: merge again once the Pale bite is on gameplay,
+   update the living briefs, and catalog the new paths.
+6. **Still open from before:**
+   - the peg at 19:15 is dark;
+   - the mallet floats;
+   - Codex's checks (eagle-eye, dragon-tree);
+   - Jessie's open questions in PALE-BITE.md §6 and CINEMATIC-EMOTION.md §6.
+
 ## Resume here
 
 Work on `gameplay/first-light-landing`. On 18 Dec Jessie had main fast-forwarded to `a21063a`, and allowed agents to push to any branch (both `gameplay/first-light-landing` and `claude/kind-lamport-ep47pd` carry the same work). Check the remote again before integrating newer work. Only fast-forward main when Jessie asks.
@@ -21,23 +83,20 @@ Read [Lisuna](LISUNA.md), [the first night](LISUNA-FIRST-NIGHT.md), [the followi
 3. Inspect the doorway again. Asha now visibly offers the jar and the lamp lights both faces, but Lisuna looked toward the lens in the last shot. Check eyelines, the angle of her wrists, and the same scene on another island. Actual controller hardware, phone touch, headphones and sustained frame rate still need review. The native rig was tested in software. A permanent T-pose was not reproduced on every device.
 4. The free interval still pauses daytime villagers. Keep Keilan lines provisional until Jessie approves them and records Lisuna.
 5. **Done 18 Dec:** the household was checked against canon and holds (LISUNA-DAYS.md section 11). Oswin's door voices fall quiet after the treeline (Jessie: the treeline counts, both doors; `quietOswin` in 055zzzc). Fixed the dropped second memory of the day (`remember68` dedupes by kind). Tested in `tests/lisuna-days.cjs` only (Node); no browser run of the quieting yet.
-6. **The Pale bite (BITE16, `055zzzd-the-bite.js`): built, NOT on the side branches yet.** Jessie's rules are settled and
-   written up: turning is dying; the infection kills about 95% of the time; the cure is a bearer's blood, which they give
-   only to someone close (partner, child, friendship 50+) or which is taken from their body within three hours of death;
-   anyone who dies infected, of anything, wakes Pale. Research, rules and open questions: [PALE-BITE.md](PALE-BITE.md);
-   the Game Bible has the rules. `tests/pale-bite.cjs` (Node) passed, but the controller run
-   (`tests/pale-bite-play.cjs`) failed 10 of 19 checks, so on 18 Dec the module, both tests and `qa/pale-bite/` were
-   kept out of the push. They are kept, uncommitted, in the working tree of the session that wrote them. The failures:
-   - nursing on the pad (it fell back to a direct call and still failed);
-   - the death check: `dead:false`, no body, but `deaths:1` and `rise:true` (check whether the test reads the entity
-     after it was replaced);
-   - the close bearer's bowl of blood, the bowl in the save, and drinking it;
-   - the killed bearer's body (`status:'lost'`), and blood from the body, twice;
-   - the player falling while infected (the choice came back undefined).
-   Also: the module sets `window.BITE16`, which 055zzw's fire-burn API already uses. Rename it (for example `PALE16`)
-   and update 055zzzc, which now calls `BITE16.bite` only when `bite` is a function. Open for Jessie: Keilan carriers
-   always survive (so the real rate among Originals is nearer 64%); immune Originals shrug the bite off (Lisuna may roll
-   immune); `feedLiving71` still turns a Pale back; whether the cured become bearers; the provisional Keilan lines.
+6. **The Pale bite (`PALEBITE16`, `055zzzd-the-bite.js`): built, on the side branches, controller run 16 of 18 (in progress).**
+   Jessie's rules: turning is dying; the infection kills about 95% of the time; the cure is a bearer's blood, which they
+   give only to someone close (partner, child, friendship 50+) or which is taken from their body within three hours of
+   death; anyone who dies infected, of anything, wakes Pale. Research, rules and open questions: [PALE-BITE.md](PALE-BITE.md);
+   the Game Bible has the rules. On 19 Dec the controller run (`FULL=0 node tests/pale-bite-play.cjs`, seed 905357006) passed 16 of 18 checks with no page errors, every pad step through the pad: the fever, nursing (hold Y on the fevered person, *Nurse* on the first page), her death of it with the body and the cause, her rising at night from where she lay, one in twenty living, the bearer refusing when not close and giving a bowl when close, the bowl in the save, drinking it, and the player's death as the canon choice. **Two fail, still to fix:** after the player has been cured once in the run, a killed bearer's body does not offer *Take their blood* (neither on the pad nor by direct call), so the drink after it fails too. On 18 Dec, with no earlier cure, taking from the body passed. Next step: log `PALEBITE16.bite(P)`'s return, the player's course and `freshBearer` for the body in step 6 of the test, and fix whichever condition fails (check `q.role` and `cleared16` after a cure, and `c.ended` on the lost cure).
+   Fixed while playing: the global was renamed from `BITE16` (055zzw's fire API owns that name) and 055zzzc calls
+   `PALEBITE16.bite`; the bite's actions (Drink, Give, Ask, Take) and SICK16's Nurse for the bitten now lead the Y list,
+   which pages three at a time and ran to nine pages; the test now holds Y and aims as a player does (a tap does the
+   obvious action, a held Y with nobody in the crosshair opens the quest screen, which pauses the game, and below 12.5
+   fps a hold builds frame by frame). Open gameplay fix: villagers do not stop when the player holds Y on them, so at low
+   fps they can walk out of reach mid-hold; the test holds them still (marked as staging). Open for
+   Jessie: Keilan carriers always survive (so the real rate among Originals is nearer 64%); immune Originals shrug the
+   bite off (Lisuna may roll immune); `feedLiving71` still turns a Pale back; whether the cured become bearers; the
+   provisional Keilan lines.
 7. **The mission pass Jessie asked for on 18 Dec** ("as much detail, if not more, than a GTA 6 mission ... the player needs to feel connected to it"; then "research rockstar gameplay and try to go past that standard"). Research: [ROCKSTAR-STANDARD.md](ROCKSTAR-STANDARD.md). Plan, lines and next waves: [LISUNA-MISSION-PASS.md](LISUNA-MISSION-PASS.md). **Wave one is built:** talk on every walk of her act (`055zzze-lisuna-talk.js`). It covers earshot and calling, cut-offs that remember why, closeness-gated lines with Asha beside Lisuna, three X prompts where silence counts, reactions, place thoughts (never at the strand), the rope walk, door and fire codas, memories and the speaking head. `tests/lisuna-talk.cjs` (Node) passed. `tests/lisuna-talk-play.cjs` (browser, pad) **passed on 18 Dec** on seed
 905357006: the line, the prompt, the lie, walking beside her, calling and the cut, the resume, the door coda, no
 errors. Fixed while playing: the escort leg ended before Asha's question could open, and the long way reached her door
@@ -56,8 +115,8 @@ waiting for something?") no longer come in front of an answer she is owed. Next 
    - the knock with no answer on the first strand.
    In the same pass (055zzzc): the coursed dry-stone wall, Oswin in the Pale look, and Oswin's empty-handed knot at the
    treeline. Known issues seen in the shots:
-   - the first strand's camera can land inside a woven prop (`cine-strand.png`): the view search does not check drawn
-     props;
+   - the first strand's camera can land inside Lisuna's own woven outfit (`cine-strand.png`): the view search does not
+     check the cast. A fix is written but not browser-tested; see the 19 Dec handoff at the top;
    - the peg at 19:15 is dark and its figures are small;
    - the mallet still floats.
    Next: fix those two shots; then the next steps in CINEMATIC-EMOTION.md §7 (shot lists and letterbox, Lisuna's hidden

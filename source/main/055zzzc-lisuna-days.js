@@ -16,7 +16,7 @@
        (KEILAN72 phrases, remember68, event71), and Aulinai's body carries Lisuna's cape if she covered her face.
        Told: Dara named Oswin at the treeline, so his voice at the Potter's House and the Reed House (033, S118) falls
        quiet (Jessie, 18 Dec). Kept: the peg comes out some nights and the voice still comes. Whoever Oswin bit under
-       the fold carries the infection from that night (BITE16, 055zzzd).
+       the fold carries the infection from that night (PALEBITE16, 055zzzd).
    Why: docs/LISUNA-HANDOFF.md, first unfinished story task and checkpoints 2 to 4 (Jessie's constraints there).
    Research: docs/LISUNA-DAYS.md (the fold: dry-stone corrals and cave pens [S]; Pale canon from the Game Bible 119.5 and
    story/cast.json [S]; everything else marked [G] and flagged for Jessie).
@@ -1019,9 +1019,9 @@ HH.lisunaDays=(()=>{
     }catch(_){}
   }
   // The bite under the fold infects (Jessie, 18 Dec): once Mateo's clock reaches that night, the one who took it carries
-  // the infection (BITE16, 055zzzd). Nineteen in twenty die of it unless a bearer gives them blood. Lisuna hides hers.
+  // the infection (PALEBITE16, 055zzzd). Nineteen in twenty die of it unless a bearer gives them blood. Lisuna hides hers.
   function biteFromFold(name){
-    try{if(typeof BITE16==='undefined'||typeof BITE16.bite!=='function')return;/* 055zzw's fire API shares the name */const e=campaignPerson70(name);if(e&&!e.dead)BITE16.bite(e,'Oswin Reed','the path under the fold')}catch(_){}
+    try{if(typeof PALEBITE16==='undefined')return;const e=campaignPerson70(name);if(e&&!e.dead)PALEBITE16.bite(e,'Oswin Reed','the path under the fold')}catch(_){}
   }
   HH.on('tick:after',dt=>{
     if(!running||inMenu||paused||(acc+=dt)<1)return;acc=0;

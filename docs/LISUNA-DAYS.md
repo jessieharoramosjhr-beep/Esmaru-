@@ -207,17 +207,16 @@ day Jessie made it harder:
   close to them or you kill them." The cure is a bearer's blood, given by someone who loves you or taken from their body.
 - [S] "Dying with the infection should make you pale." Dying infected of anything (a fall, a blade, hunger) wakes Pale.
 
-The research, the rules and the open questions are in `docs/PALE-BITE.md`. **Status, 18 Dec 2026:** BITE16
-(`055zzzd-the-bite.js`) is built, but it is held back from the side branches until its controller test passes (see
-LISUNA-HANDOFF.md). Until then the treeline night's call to `BITE16.bite` does nothing, and the bite under the fold is
-a wound in the story text only.
+The research, the rules and the open questions are in `docs/PALE-BITE.md`. **Status, 18 Dec 2026:** `PALEBITE16`
+(`055zzzd-the-bite.js`) is built and played on the virtual pad (`tests/pale-bite-play.cjs`), and it is on the side
+branches. The treeline night's bite under the fold now starts a real course.
 [G] Island care (cleaning, sameli smoke, cautery, *Nurse*) slows the fever and buys time to reach a bearer. It does not
 change the 95% roll.
 
 **[S] If Lisuna takes the bite: "Hides it; it can kill her."** She lives on in Mateo's world with the wound going
 through its stages. Ralena knows (she smells the cloth), and others may find out. Lisuna can die and turn, and the
 player can help or fail to. [G] In the build: when the treeline night ends with Asha or Lisuna under the fold, 055zzzc
-calls `BITE16.bite` on her ("Oswin Reed", "the path under the fold"). Lisuna's bite line hides it ("It's nothing. A goat
+calls `PALEBITE16.bite` on her ("Oswin Reed", "the path under the fold"). Lisuna's bite line hides it ("It's nothing. A goat
 caught me on the wall."). Her only way through is a bearer's blood, and the two bearers are Originals who must love her
 or be killed for it. [G] Open: an Original who rolled immune at landfall (30%) shrugs the bite off, so on some seeds
 Lisuna's bite stays a wound. Asked in `docs/PALE-BITE.md` §6.

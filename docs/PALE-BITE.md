@@ -1,26 +1,33 @@
 # The Pale infection: the bite, the dying and the blood
 
-Module: `source/main/055zzzd-the-bite.js` (BITE16). Tests: `tests/pale-bite.cjs` (logic) and `tests/pale-bite-play.cjs`
-(in the game, on the virtual Xbox pad). Started 18 Dec 2026.
+Module: `source/main/055zzzd-the-bite.js` (`PALEBITE16`). Tests: `tests/pale-bite.cjs` (logic) and
+`tests/pale-bite-play.cjs` (in the game, on the virtual Xbox pad). Started 18 Dec 2026.
 
-**Status, 18 Dec 2026: the rules and research below are settled; the module is not on the side branches yet.** The
-logic test passed, but the controller run failed 10 of 19 checks:
-- nursing on the pad;
-- the death check;
-- a close bearer giving a bowl of blood;
-- the bowl in the save;
-- drinking it;
-- the killed bearer's body;
-- blood from the body, twice;
-- the player falling while infected.
+**Status, 19 Dec 2026: built and on the side branches; the controller run passes 16 of 18 (in progress).** On 19 Dec the controller run (`FULL=0 node tests/pale-bite-play.cjs`, seed 905357006) passed 16 of 18 checks with no page errors, every pad step through the pad: the fever, nursing (hold Y on the fevered person, *Nurse* on the first page), her death of it with the body and the cause, her rising at night from where she lay, one in twenty living, the bearer refusing when not close and giving a bowl when close, the bowl in the save, drinking it, and the player's death as the canon choice. **Two fail, still to fix:** after the player has been cured once in the run, a killed bearer's body does not offer *Take their blood* (neither on the pad nor by direct call), so the drink after it fails too. On 18 Dec, with no earlier cure, taking from the body passed. Next step: log `PALEBITE16.bite(P)`'s return, the player's course and `freshBearer` for the body in step 6 of the test, and fix whichever condition fails (check `q.role` and `cleared16` after a cure, and `c.ended` on the lost cure).
 
-The module also took the global name `BITE16`, which the fire module (`055zzw-fire-bites.js`) already uses for its burn
-API, so it must be renamed before it ships. The code and both tests are not pushed yet: they are kept, uncommitted, in
-the working tree of the session that wrote them. See LISUNA-HANDOFF.md for the next steps.
+The global was first called `BITE16`, a name the fire module (`055zzw-fire-bites.js`) already uses for its burn API. It
+is now `PALEBITE16`; the hook ids still read `bite16/...` and the save key is still `bite16`.
+
+**How the controller run found its faults (kept for the next agent):**
+- The test tapped Y. In this game a tap of Y does the obvious action (`055zzz1`), which on a Keilan villager opens the
+  first-contact exchange; holding Y opens every action. Below 12.5 fps the hold builds frame by frame (each frame counts
+  for at most 0.08 s, so a slow phone does not read a tap as a hold), so the test holds Y until the list opens, aims at
+  the person or the body first (with nobody in the crosshair a held Y opens the quest screen, which pauses the game),
+  and pages the list ("Something else", three actions a page).
+- The list ran to nine pages beside a dying neighbour. The bite's actions (Drink, Give, Ask, Take) and SICK16's *Nurse*
+  for someone fevered from a bite now lead it.
+- A fight closes the Y list. The Pale that bit Toma, and Toma once risen, attack the player, so the test sends each one
+  into the dark before the next step.
+- Villagers do not stop when the player holds Y on them, and at low fps the hold lasts long enough for them to walk out
+  of reach. The test holds the person still for the hold (test staging, marked in the test). **[G] Open:** the game
+  should stop a person who is being spoken to, as RDR2's people do.
+- SICK16 sends a fevered villager home, so a nurse has to reach them first; a death plays its fall before the body is laid,
+  which takes real seconds; a bearer walks off between two asks. The test waits for each, as a player would.
+- The player's death opens 044's canon choice and records nothing until the player picks, so the test checks the panel.
 
 ## 1. What Jessie decided, 18 Dec 2026 [S]
 
-Her words, from the session that continued Codex's Lisuna work:
+Jessie's words, from the session that continued Codex's Lisuna work:
 
 - **The bite infects, and the bitten turn only at death:** "Infects; turn only at death."
 - **Turning is dying:** "When you turn pale, that means that you did die."
@@ -28,7 +35,7 @@ Her words, from the session that continued Codex's Lisuna work:
 - **The odds:** "The infection should kill about 95 percent of the time."
 - **The cure:** "They can make it if the cure give them some of their blood (which bffr will the really want to) so unless
   you're close to them or you kill them."
-- **The fever:** "a fever that can kill", in stages over days, hooked into SICK16. The option she picked said island care
+- **The fever:** "a fever that can kill", in stages over days, hooked into SICK16. The option Jessie picked said island care
   improves the odds but never makes it safe. Her later 95% figure and the blood cure settle how: **[G]** care slows the
   course, which buys time to reach a bearer, but it does not change the roll at the end. Without blood, care alone still
   loses about 19 times in 20.
@@ -92,11 +99,11 @@ Her words, from the session that continued Codex's Lisuna work:
 ### The bite
 
 - A bite from an infectious Pale starts a course through med71's own bite route. Story bites (Asha or Lisuna under the
-  fold) come through `BITE16.bite` once Mateo's clock reaches that night.
+  fold) come through `PALEBITE16.bite` once Mateo's clock reaches that night.
 - **Course lengths:**
   - NPCs keep med71's 24 hours of incubation and 72 of symptoms.
   - The player's bite now runs 12 hours plus 60, where med71 had 2 plus 6. Jessie said days.
-  - The story campaign keeps her 23 Nov rule.
+  - The story campaign keeps Jessie's 23 Nov rule.
 
 ### The fever, shown
 
