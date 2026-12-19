@@ -98,3 +98,13 @@ PART=birthday node tests/lisuna-cinema-play.cjs
 [G] SHOTS=woods passed through refuge and restored the founder. The Chromium iPhone profile passed touch look, the two-track peak through all seven voices and the handoff to walking. The Chromebook profile passed through Asha. The first phone table capture was black behind the captions. Apply resolution changes at the next real render so that a skipped poll cannot clear the canvas. A second phone capture in qa/lisuna-cinema/iphone-table.png shows the family and fire. Aulinai has a specific Keilan shift, shell beads and a worn rush skirt in her two appearances. Repeat the wave check after the costume change. Hardware FPS and Safari remain unverified.
 
 [S] Jessie sees a home floating in the Cliff Watch capture. The solid-cell probe missed the visible gaps. Next close the exposed edge of the turf and the doorway in the actual house mesh, test it from downhill, and keep the passage walkable. Keep the before image qa/lisuna-cinema/chromebook-cliff-watch.png for comparison.
+
+### Terrace repair • current work
+
+[G] The second phone pass showed the dinner with the world behind it, then the memory, touch drag, seven voices with two decoded tracks at peak, wave and first steps without a page error. The clothing change gives Aulinai a consistent Keilan shift, beads, cord and rush skirt. See qa/lisuna-cinema/iphone-*.png.
+
+[G] The first support layer measured five cells from the centre while the turf extends 6.98. 012 now carries soil past the edge, fills shallow hollow columns on an older site, and stitches the actual turf vertices to a continuous basalt footing below the surrounding grade. The door is part of the circuit. The stone courses are baked into the existing mesh. 011 includes world and elevation in its cache key. The old boolean seating stamp upgrades to 2 once. All 14 focused checks plus node tests/vale-footing.cjs passed, including a hollow terrace and 360 radial sections through the rendered triangles. The live inspection is running in /tmp/vale-night. Reproduce from the repo root with the following command. Inspect daylight images before calling this visually complete.
+
+```sh
+BANKS=3 DEVICE=iphone PART=village CHROME=/usr/bin/chromium FULL=0 ISLAND_SEED=905357006 node tests/lisuna-cinema-play.cjs
+```

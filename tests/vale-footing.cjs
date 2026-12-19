@@ -25,3 +25,53 @@ assert.equal(ctx.terrainHeights[16+25*SX],20);
 assert.equal(ctx.terrainHeights[16+26*SX],19);
 assert.equal(get(16,21,28),0);
 console.log('PASS hillside base, preserved path and roof, step heights, removed home and repeat load');
+
+// An old save can have a shallow intact lid and daylight under it. A check of
+// just y and y-1 would have passed this case before the foundation repair.
+for(let y=13;y<20;y++)ctx.setBlock(16,y,20,0);
+ctx.setBlock(16,20,20,2);ctx.setBlock(16,21,20,3);
+assert.ok(ctx.seatVale16(house)>0);
+for(let y=13;y<=21;y++)assert.notEqual(get(16,y,20),0);
+
+// Probe the actual triangles along the edge, not just collision cells. The
+// open 1-radian sector is where the door and baskets stand.
+const slice=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
+vm.runInNewContext(slice('const scl82 =','function vn82(')+slice('const BASALT82 =','function stoneCol82(')
+  +slice('function valeBank16(','function islMesh82('),ctx);
+ctx.hash81=()=>.45;
+const cx=16.5,cz=16.5,g=house.y,edge=6.98;
+const grid=Array.from({length:49},(_,k)=>{
+  const a=.5+k/48*(6.2832-1);
+  return [[cx+Math.sin(a)*edge,g+1.02,cz+Math.cos(a)*edge]];
+});
+const verts=[];
+ctx.terrainPoint111=(x,z)=>Math.min(22,25.35-z*.45+x*.11);
+ctx.valeBank16({v(x,y,z,nx,ny,nz,c){
+  assert.ok([x,y,z,nx,ny,nz,...c].every(Number.isFinite));
+  verts.push([x,y,z]);
+}},house,grid,3);
+assert.ok(verts.length%3===0&&verts.length<16000);
+for(let ray=0;ray<360;ray++){
+  const a=(ray+.5)*Math.PI/180,dx=Math.sin(a),dz=Math.cos(a);
+  const floor=ctx.terrainPoint111(cx+dx*7.3,cz+dz*7.3);
+  for(let h=floor;h<g+.96;h+=.24){
+    let hit=false;
+    for(let i=0;i<verts.length&&!hit;i+=3){
+      // Intersect in the radial plane. A barycentric hit on this section
+      // must be outside the supporting wall and in front of the room.
+      const A=verts[i],B=verts[i+1],C=verts[i+2];
+      const cross=p=>(p[0]-cx)*dz-(p[2]-cz)*dx;
+      const u=cross(A),v=cross(B),w=cross(C);
+      if(u*v>0&&u*w>0)continue;
+      const det=(B[1]-C[1])*(u-w)+(w-v)*(A[1]-C[1]);
+      if(Math.abs(det)<1e-8)continue;
+      const j=(-(B[1]-C[1])*w+(w-v)*(h-C[1]))/det;
+      const k=(-(C[1]-A[1])*w+(u-w)*(h-C[1]))/det;
+      if(j<0||k<0||j+k>1)continue;
+      const r=p=>(p[0]-cx)*dx+(p[2]-cz)*dz;
+      hit=r(A)*j+r(B)*k+r(C)*(1-j-k)>6.8;
+    }
+    assert.ok(hit,'daylight below bank at '+[ray,h]);
+  }
+}
+console.log('PASS old hollow terrace and downhill ray tests around the entire visible rim');

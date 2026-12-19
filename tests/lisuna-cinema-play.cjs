@@ -268,6 +268,9 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       console.log('PASS birthday, interaction, Father and original choice',t);
     }else if(PART==='village'){
       await page.waitForTimeout(1900);
+      // Let the initial skin registration finish remeshing the old block faces.
+      await paint();
+      await page.waitForTimeout(800);
       await shot('cliff-watch');
       const v=await J(`(()=>{
         let gaps=0;
@@ -290,6 +293,37 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal(await page.isVisible('#chev837'),false);
       assert.equal(await page.isVisible('#qg837'),false);
       assert.equal(await page.isVisible('#compass837'),true);
+      if(process.env.BANKS){
+        // Move only the inspection lens. Return to the original eye and play to Asha.
+        const views=await J(`(()=>{
+          const houses=VALE63.structures,frame=cinematicFrame69,shot=c117Shot(),act=shot.act117;
+          window.bankView=null;cinematicFrame69=()=>window.bankView||frame();
+          shot.act117=()=>({...act(),tod:.357,rain:0,fog:.04});
+          window.endBanks=()=>{shot.act117=act;cinematicFrame69=frame};
+          return houses.map((h,i)=>{
+            const cx=h.x+MID81+.5,cz=h.z+MID81+.5;
+            let score=-Infinity,cam=null;
+            for(let k=-14;k<=14;k++){
+              const a=k*Math.PI/16,x=cx+Math.sin(a)*14,z=cz+Math.cos(a)*14,y=c117Gy(x,z)+1.36;
+              if(!Number.isFinite(y)||cameraBlocked63(x,y,z)||lisunaTrunkBetween(x,z,cx,cz))continue;
+              if(houses.some(other=>h!==other&&Math.hypot(x-other.x-MID81-.5,z-other.z-MID81-.5)<7))continue;
+              const drop=h.y+2.36-y;
+              const grade=Math.min(drop,4)-Math.max(0,drop-4)+Math.cos(a)*2+Math.min(0,lisunaLensRoom(x,y,z))*4;
+              if(grade>score){score=grade;cam={x,y,z,yaw:c117Yaw(cx-x,cz-z),pitch:Math.atan2(h.y+2-y,12)}}
+            }
+            return {cx,cz,g:h.y,score,cam,i,broken:h.broken81};
+          });
+        })()`);
+        console.log('downhill',JSON.stringify(views));
+        const angles=views.filter(v=>v.cam&&!v.broken).sort((a,b)=>b.score-a.score);
+        assert.ok(angles.length);
+        for(const v of angles.slice(0,Number(process.env.BANKS))){
+          await page.evaluate(cam=>window.bankView=cam,v.cam);
+          await shot('bank-'+v.i);
+          assert.equal(await ev('gl.getError()'),0);
+        }
+        await page.evaluate(()=>window.endBanks());
+      }
       await travel();
       assert.match(await title(),/A broken thread/);
     }else if(PART==='bite'){
