@@ -1,6 +1,6 @@
 # Lisuna: Keilan reaction lines
 
-Generated with ElevenLabs (Eleven v3) from Jessie's direction tags and supplied by Jessie, December 18, 2026.
+Generated with ElevenLabs (Eleven v3) from Jessie's direction tags and supplied by Jessie, December 18, 2026 (two batches: 14 + 13 files).
 Kept as supplied: 44.1 kHz mono MP3, no processing. The words are Keilan (KEILAN72) and are flagged for Jessie to
 check. The tag in square brackets is the ElevenLabs direction, not spoken. **Not wired into the game yet**: these are
 files and credits only, so nothing plays them until a module routes them (Álvaro's go through `PALE_VOICE`, `055zjv`).
@@ -26,6 +26,40 @@ files and credits only, so nothing plays them until a module routes them (Álvar
 | lisuna_combat_desperate_01.mp3 | Delivering a desperate attack | [strained, shouting] Moh-rah! |
 | lisuna_combat_grabbed_01.mp3 | Being grabbed | [panicked] Sehl-vah! |
 | lisuna_combat_recover_01.mp3 | Recovering after combat | [panting] [exhales heavily] |
+
+## Talking under her breath (18 Dec, second batch)
+
+Ambient lines for NPCs she dislikes. The English is Jessie's intent for each line.
+
+| File | Meaning | ElevenLabs input |
+|---|---|---|
+| lisuna_mutter_idiot_01.mp3 | Fucking idiot… | [mutters irritably] Nesh veh-shahn… |
+| lisuna_mutter_bitch_01.mp3 | This bitch… | [annoyed sigh] Tah neh-shah-rah… |
+| lisuna_mutter_shutup_01.mp3 | Shut up already. | [under her breath] Veh-eh-sah… sulena. |
+| lisuna_mutter_dontcare_01.mp3 | I don't give a shit. | [dismissively] Nah mah seh-lehn. |
+| lisuna_mutter_bullshit_01.mp3 | What bullshit. | [scoffs] Ah… neh-shah-rahn. |
+| lisuna_mutter_men_01.mp3 | These fucking men… | [bitterly] Tah nesh toh-rehn… |
+| lisuna_mutter_foreigners_01.mp3 | Fucking foreigners. | [resentfully mutters] Nesh ah-veh-rahn |
+
+## Mocking enemies
+
+| File | Meaning | ElevenLabs input |
+|---|---|---|
+| lisuna_mock_isthatall_01.mp3 | Is that all? | [mocking laugh] Tah hah-mah? |
+| lisuna_mock_coward_01.mp3 | What a coward. | [scoffs] Ah… mah-reh-shahn. |
+| lisuna_mock_tooslow_01.mp3 | Too slow! | [smugly] Toh-rah seh-lahn! |
+| lisuna_mock_stupid_01.mp3 | Stupid bastard. | [disgusted] Veh-shahn neh-hoo-rahn. |
+
+## Angry combat reactions
+
+| File | Meaning | ElevenLabs input |
+|---|---|---|
+| lisuna_angry_fuckyou_01.mp3 | Fuck you! | [furiously] Nesh tah-ree! |
+| lisuna_angry_bastard_01.mp3 | Fucking bastard! | [shouts angrily] Nesh neh-hoo-rahn! |
+
+Lines in Jessie's list with no recording yet: Idiot!, Pathetic., Look at you., Get up, idiot!, Nobody asked you.,
+Here we go again…, Who does he think he is?, You piece of shit!, Filthy dog!, Go die!, You disgust me., Come on, then!,
+Not so brave now, are you?
 
 ## Beat not set yet (fear)
 

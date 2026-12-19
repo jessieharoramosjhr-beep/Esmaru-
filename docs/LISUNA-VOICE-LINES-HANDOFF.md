@@ -1,7 +1,7 @@
 # Handoff: Lisuna's Keilan reaction lines (18 Dec 2026)
 
 - **Branch:** `claude/lisuna-keilan-voice-lines` (from `main` at aa09897)
-- **Purpose:** file Jessie's 14 new ElevenLabs recordings (pain, combat, fear) with their beats.
+- **Purpose:** file Jessie's 27 ElevenLabs recordings (pain, combat, fear, muttering, mocking, angry reactions) with their beats.
 - **Files:** `game/audio/voice/lisuna/*.mp3` and `game/audio/voice/lisuna/CREDITS.md` (beat and input for each file).
 - **Decisions:** the folder is `lisuna` because she is the only voiced Keilan speaker; rename if the lines belong to
   another character. Files are kept as supplied (44.1 kHz mono MP3, no processing).
