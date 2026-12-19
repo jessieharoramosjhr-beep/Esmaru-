@@ -22,7 +22,7 @@
 
 [A] The Pale are human, retain lives and memory, and need human flesh; bread cannot sustain them. Keilan understand the Pale as part of human kinship and nature. Feeding, bonds, hybrids and the Quiet Hearth/Rookery have specific existing canon; hybrids differ, not all need flesh. Do not reduce origin or culture to monster status.
 
-[A] An infected person may turn on death. On 18 December the author confirmed that **any Pale bite infects everyone, including the player**, progressing to a potentially fatal fever. Care improves chances, never guarantees safety. Lisuna hides a bite if she receives one; it can kill her. This is approved, **not yet built** as the full fever mechanic. The current playable bite records injury and a relationship consequence.
+[A] An infected person may turn on death. On 18 December the author confirmed that **any Pale bite infects everyone, including the player**, progressing to a potentially fatal fever. Care improves chances, never guarantees safety. Lisuna hides a bite if she receives one; it can kill her. The [gameplay bite system](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/602456139efa8cdbcfc9fe68769572bcca9ed087/docs/PALE-BITE.md) now implements fever, care, treatment and the death choice. Focused controller checks do not establish every Lisuna/Asha route.
 
 [A] The scientists, time portals, abductions hidden under slave raids and experimental origin of the Pale belong to author-level fiction. Discover these slowly from character knowledge, not as an opening explanation. Spiritual as well as bodily disturbance is part of the fictional illness.
 

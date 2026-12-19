@@ -30,7 +30,7 @@ Read the full language source for dictionary meanings, contact words, sacred/soc
 
 ## Voice and performance
 
-Lisuna's existing Keilan lines and current English stand-ins are not recordings. Use her guarded personality, limited Castilian, relationship knowledge and true-name restriction; voice choices require author approval. Mateo/Álvaro uses existing voice records and narration; do not substitute the use of a particular voice or accent for canon, age or ancestry. [Lisuna voice source](../../../source/main/055zzz9-lisuna-voice.js), [Lisuna character bible §4](../../LISUNA.md), [Álvaro voice](../../ALVARO-VOICE.md).
+Lisuna’s 30 Jessie-directed ElevenLabs reaction takes are in main. The four chapter thoughts display Keilan above English with no speech or mouth animation. The eleven prepared spoken turns still have no matching takes in this batch. Use the [voice and language handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/811a4fa4205481f005f4e8c94dca92d25d6626f6/docs/LISUNA-VOICE-LINES-HANDOFF.md) to distinguish reactions, thoughts, and spoken turns; the word-form check does not certify grammar. Use her guarded personality, limited Castilian, relationship knowledge and true-name restriction; voice choices require author approval. Mateo/Álvaro uses existing voice records and narration; do not substitute the use of a particular voice or accent for canon, age or ancestry. [Lisuna voice source](../../../source/main/055zzz9-lisuna-voice.js), [Lisuna character bible §4](../../LISUNA.md), [Álvaro voice](../../ALVARO-VOICE.md).
 
 ## When adding a Keilan line
 

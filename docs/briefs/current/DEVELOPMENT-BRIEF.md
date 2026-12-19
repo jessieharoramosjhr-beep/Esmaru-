@@ -4,7 +4,7 @@
 
 ## Current priority
 
-Read [LISUNA-HANDOFF.md](../../LISUNA-HANDOFF.md) in full. Recent companion trail/tether work landed on main; the later branch records approved bite fever and both-door quieting. Door quieting was Node-tested; the fever is decided but not implemented. The first act's code and focused tests exist; actual Continue controller routes, phone and physical performance remain open.
+Read [LISUNA-HANDOFF.md](../../LISUNA-HANDOFF.md) in full. The docs branch carries the earlier gameplay checkpoint; do not assume every feature described here is in that checkout. Main contains the first encounter and Lisuna reaction release. The [gameplay controller follow-up](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/c6551da6abbd898e999bbc516bf79e7633fb82dc/docs/CONTROLLER-FOLLOWUP.md) covers the encounter from ambush to refuge and the bite system’s two successive treatments and death choice. Full campaign, actual Continue reloads, phone playback and physical-controller performance remain unverified.
 
 - Repeat real Continue from search save, seed 905357006; verify position, first oar, split Mateo film, Asha abandonment and Dara disclosure. The fixture command does not replace a real Continue test. Follow exact handoff commands. If a run stalls, report seed, last prompt and location; do not count a timeout as pass.
 - Inspect the rope in motion and Asha/Lisuna doorway eyelines. Free interval still pauses daytime villagers. New Keilan lines awaiting approval and recordings.

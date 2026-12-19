@@ -10,10 +10,10 @@ This is the current decision index. Primary source remains the linked author rec
 | 17 Dec — Lisuna | Start with Lisuna as a co-lead; equal attention; eighteenth birthday, Aulinai 19 | [A/I] [Character bible](../../LISUNA.md), [handoff](../../LISUNA-HANDOFF.md) |
 | 17 Dec — parentage | Ralena is Mira Vale; father died before birth, never turned; twins' fate unknown | [A] [Character bible](../../LISUNA.md) |
 | 17–18 Dec — Aulinai | Crew kill her offscreen, Mateo unaware; optional unmarked discovery only | [A/I] [First night](../../LISUNA-FIRST-NIGHT.md), [days](../../LISUNA-DAYS.md) |
-| 18 Dec — chronology | Full three-day act, then rewind to Mateo's landing. His knowledge and later callbacks follow his clock | [A/I] [Latest handoff](../../LISUNA-HANDOFF.md) |
+| 18 Dec — chronology | Full three-day act, mandatory First Encounter and Lisuna’s aftermath, then rewind to Mateo's landing. His knowledge and later callbacks follow his clock | [A/I] [Latest handoff](../../LISUNA-HANDOFF.md) |
 | 18 Dec — fold | Oren/Oswin/Dara pairing agrees with existing canon; disclosure or secrecy changes Asha's risk | [A/I] [Days §11](../../LISUNA-DAYS.md) |
 | 18 Dec — doors | After the treeline, Oswin's voices stop at both doors (not on the kept-secret branch) | [A/I] Node test only in handoff |
-| 18 Dec — fever | Any Pale bite infects; fever can kill; turn on death; care improves odds, no guarantee; bitten Lisuna hides it | [A, not yet implemented as sickness] [Days §11](../../LISUNA-DAYS.md) |
+| 18 Dec — fever | Any Pale bite infects; fever can kill; turn on death; care improves odds, no guarantee; bitten Lisuna hides it | [A/I] [Bite mechanics](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/602456139efa8cdbcfc9fe68769572bcca9ed087/docs/PALE-BITE.md); full character-specific story coverage remains open |
 | 18 Dec — voice | Current new Keilan lines are provisional until approved and recorded; don't claim voice capture | [OPEN] [Handoff](../../LISUNA-HANDOFF.md) |
 
 ## Reconcile, do not guess
@@ -23,7 +23,7 @@ This is the current decision index. Primary source remains the linked author rec
 - **Lisuna assets:** the source concept's older cameo and scale note (~1.72 m including hair) are not the current native playable rig/character status (documented 1.60 m runtime stature). Distinguish static reference, shore rig and native body.
 - **Older releases:** original art and Bible describe a founder-only opening and older distinct mode starts. Superseded by the latest character and one-Story decisions; don't delete source.
 - **Era:** the older Bible uses a mid-1400s opening / after 1449; audio research specifies a 1474 setting. Treat fifteenth-century references as period evidence and flag exact-date discrepancies instead of silently choosing an opening year.
-- **Next narrative choices:** Dara's ledger response; scene order after first contact; fever and hidden wound branches; later Lisuna/Mateo encounters; language approval and recordings.
+- **Next narrative choices:** Dara's ledger response; scene order after first contact; fever and hidden wound branches; later Lisuna/Mateo encounters; language approval and recordings for the eleven prepared spoken turns.
 
 ## Add future decisions
 

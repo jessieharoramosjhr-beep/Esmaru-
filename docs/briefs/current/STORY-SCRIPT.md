@@ -1,6 +1,6 @@
 # Esmaru — Living story and script brief
 
-**Working narrative, 18 December 2026.** This is the scene-order and continuity map. Actual screenplay dialogue is in the linked sources; use it before writing or recording. Keep author-approved canon separate from proposed scripts.
+**Working narrative, 19 December 2026.** This is the scene-order and continuity map. Actual screenplay dialogue is in the linked sources; use it before writing or recording. Keep author-approved canon separate from proposed scripts.
 
 ## The current main story
 
@@ -17,7 +17,9 @@
 9. **Free exploration** — optional unmarked first-strand discovery: cover Aulinai's face or sit beside her. No reveal if player does not return.
 10A. **Day 3, the long way** — secrecy route: escort Asha, carry or spill her water, keep pace. If left behind she takes the shortcut under the fold and is attacked. Lisuna or Asha can take the bite; timely ferry-call response can save both but exposes secrecy.
 10B. **Day 3, the treeline** — disclosure route: lead Oswin with lamp, Oren and Dara; don't rush. Dara says his true name privately. Leave bowl or accompany Oren home. Both door voices quiet after Mateo's clock catches up.
-11. **Three nights** — final branch-specific conversation with Ralena by the fire; if Aulinai remains undiscovered, two pieces of bread wait. If found, Ralena moves her name. Cut back to Mateo's arrival three nights earlier. [Days narrative and decisions](../../LISUNA-DAYS.md) · [live scene lines](../../../source/main/055zzzc-lisuna-days.js).
+11. **Three nights** — final branch-specific conversation with Ralena by the fire; if Aulinai remains undiscovered, two pieces of bread wait. If found, Ralena moves her name. The mandatory encounter follows before the rewind. [Days narrative and decisions](../../LISUNA-DAYS.md) · [live scene lines](../../../source/main/055zzzc-lisuna-days.js).
+
+11A. **Follow the Castilian: First Encounter & Aftermath** — Lisuna follows Mateo after Three Nights. The encounter shifts to Mateo; after he wins, return immediately to Lisuna for her night flight, dawn, the argument with Ralena, and the escape to her woodland refuge. The sequence ends with one tap before the rewind to Mateo’s landing. This is distinct from the earlier first-strand sighting (beat 4). [Encounter sequence](../../FIRST-ENCOUNTER.md) · [Later controller verification](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/c6551da6abbd898e999bbc516bf79e7633fb82dc/docs/CONTROLLER-FOLLOWUP.md#lisunas-recordings).
 
 ### Act II: Mateo — first landing and settlement
 
@@ -40,7 +42,7 @@
 
 [OPEN] The present catches up with Lisuna. Give her a later personal conversation with Mateo: what each saw, what either understands, whether an interpreter is needed and how choices change the reunion. Link Ralena, Asha, Dara and Oren branches. Do not give them knowledge from the other timeline.
 
-[OPEN] The fever thread: if Asha or Lisuna is bitten, symptoms, hiding/discovery, care, risk and possible death/turning. Do not impose infection on an unbitten route. This is an approved rule but implementation and scene dialogue remain open.
+[IMPLEMENTED IN GAMEPLAY] The bite system supports infection, fever, care, treatment and the death choice. The virtual-controller follow-up checked two successive cures and the death choice, not every story branch. Keep Lisuna’s hidden wound conditional on her taking the bite; the full character-specific scene and dialogue coverage is not established by that test. [Bite mechanics](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/602456139efa8cdbcfc9fe68769572bcca9ed087/docs/PALE-BITE.md).
 
 [G] Spring/teaching tablets and a subsequent meeting with Lisuna; Dara's true ferry account/ledger, the gate and the bucket, the nobleman's relative, the odd returned-before-taken chronology and later machine reveal. See source proposals for constraints; do not finalize them without author review.
 
