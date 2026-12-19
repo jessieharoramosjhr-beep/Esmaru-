@@ -117,7 +117,6 @@ try { Object.assign(RELEASE83, { version: 120, point: 1, label: '120.1 · The Cr
     item(bmOn ? 'Return to walking' : 'Town View', () => runWorld(() => toggleTV()), !world || IN.on);
     item('Creative tools', () => runWorld(() => cmxWheel()), !creative);
     item(P.flying ? 'Stop flying' : 'Start flying', () => runWorld(() => { if (bmOn) exitTV(); P.flying = !P.flying; P.vy = 0; updateFlyUI(); }), !creative || !!CMX.spirit || IN.on);
-    item(S.camera63 === 'third' ? 'Switch to first person' : 'Switch to third person', () => runWorld(() => setCamera63(S.camera63 === 'third' ? 'first' : 'third')), !world || IN.on);
     item('Game menu and island notebook', () => { closeOverlay('hub'); if (CINE69.scene) endStoryScene69(false); openPause(); settle(); }, !running);
     item('Save game', () => runWorld(() => saveGame(true)), !world);
     item('Controller setup', () => { closeOverlay('hub'); openController71(); settle(); });

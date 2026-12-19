@@ -260,7 +260,11 @@ window.FOG_119 = { state: () => ({ on: FOG119.on, k: FOG119.k, inside: +FOG119.i
    No save data except settings (S.fightHud119, S.followCam119, S.br119mig). */
 const BR119 = { fight: false, hold: 0, disp: false, bodyYaw: null, turn: 0, lastYaw: null, idle: 9, piv: null, camT: 0, fc: null, shake: 0, lastCam: null, exitT: 0,
   tk: null, gnd: null, ghost: 100, ghostT: 0, els: null, tok: null, tokT: 0, told: false, hurtT: 0, hurtS: 1, stickMag: 0, step: null, dot: { x: -99, y: -99 } };
-try { if (S.br119mig !== 1) { S.br119mig = 1; if (S.camera63 !== 'third') { S.camera63 = 'third'; BR119.told = true; } saveSettings(); } } catch (_) {}
+// Keep the previous preference for when the third-person animation pass ships.
+if(S.camera63==='third')S.previousView16='third';
+S.camera63='first';
+S.br119mig=1;
+const pinLens16={x:0,y:0,z:0,yaw:0,pitch:0};
 function br119Ang(a) { while (a > Math.PI) a -= 6.283185307; while (a < -Math.PI) a += 6.283185307; return a; }
 function br119Now() { try { return cbNow(); } catch (_) { return performance.now() / 1000; } }
 function br119Adult(e) { return !!(e && e.v && Number.isFinite(e.v.age) ? e.v.age >= 18 : e && e.type === 'wanderer'); }
@@ -378,6 +382,13 @@ function br119Follow() {
 
 /* ---------- 2. fight camera ---------- */
 function br119FightFrame() {
+  if(BR119.tk && !bmOn && !IN.on && !CINE69.scene && !CINE84.on && !inMenu && !thirdPerson63()){
+    const t=BR119.tk, u=t.ph==='fall'?clamp(t.t/GROUND16.fall,0,1):t.ph==='rise'?1-clamp(t.t/GROUND16.rise,0,1):t.ph==='mount'?1:0;
+    const k=u*u*(3-2*u),eye=pinLens16;
+    eye.x=P.x;eye.y=P.y+(P.eye||1.5)-.53*k;eye.z=P.z;
+    eye.yaw=P.yaw;eye.pitch=P.pitch+(-.84-P.pitch)*k;
+    return eye;
+  }
   let e = null; try { e = BR119.tk && BR119.tk.e ? BR119.tk.e : FIGHT106.on && FIGHT106.e ? FIGHT106.e : CB.lock && fightActive75(CB.lock) ? CB.lock : CB.engaged; } catch (_) {}
   const ok = !!(e && running && !bmOn && !IN.on && !CAS.on && !CINE84.on && !CINE69.scene && !inMenu && S.camera63 === 'third' && S.fightCam106 !== false && (BR119.tk || FIGHT106.on || realFight837()) && (BR119.tk || fightActive75(e)));
   if (!ok) { if (BR119.fc && BR119.fc.on) { BR119.exitT = .45; const f = BR119.fc; P.yaw = f.yaw; P.pitch = Math.max(-.5, Math.min(.2, f.pitch * .6)); BR119.lastYaw = P.yaw; BR119.idle = 0; } if (BR119.fc) { BR119.fc.on = false; BR119.fc.side = null; BR119.fc.ang = null; } return null; }

@@ -58,7 +58,8 @@ const ALVARO_MESH=(()=>{
  `${deriv?'#extension GL_OES_standard_derivatives : enable\n':''}precision highp float;
  uniform vec4 uWear;uniform float uCollar,uWaist,uCover,uCut,uGut;uniform vec3 uUnder;uniform sampler2D uAlbedo,uNormal,uRough;uniform vec3 uLight,uSky,uCam;uniform float uAmbient,uLevel,uKeyStrength,uDirt,uBlood,uWet,uAlpha,uFeet,uHair;
  varying vec2 vUV;varying vec3 vN,vP;varying float vD;varying vec4 vFace;varying vec3 vBody;${FOGF}
- void main(){if(uHair<.5){float r=vBody.y,y=vBody.x;
+ uniform float uEyes16;
+ void main(){if(uEyes16>.5&&(vFace.w>.25||vD<.155))discard;if(uHair<.5){float r=vBody.y,y=vBody.x;
  bool torso=r<.5&&y>uWaist-.10&&y<uCollar;
  bool sleeve=r>.5&&r<2.5&&(uWear.y>1.5||r<1.5&&y>uCollar-.24);
  bool pants=(r<.5&&y<uWaist+.08||r>4.5&&r<6.5)&&y>.065;
@@ -84,6 +85,7 @@ const ALVARO_MESH=(()=>{
   enableAttrs(...Object.values(pr.a));const legsOnly=!!original.legsOnly1411&&!original.armsOnly63;gl.bindBuffer(gl.ARRAY_BUFFER,original.armsOnly63?arms:legsOnly?legs1411:body);
   for(const [name,size,offset]of[['aP0',3,0],['aP1',3,12],['aP2',3,24],['aP3',3,36],['aNor',3,48],['aUV',2,60],['aJ',4,68],['aW',4,84]])gl.vertexAttribPointer(pr.a[name],size,gl.FLOAT,false,112,offset);gl.vertexAttribPointer(pr.a.aBody,3,gl.FLOAT,false,112,100);
   gl.uniformMatrix4fv(pr.u.uVP,false,L.vp);rig97Upload(pr);gl.uniform3f(pr.u.uCam,camEx,camEy,camEz);
+  gl.uniform1f(pr.u.uEyes16,original.eyes16?1:0);
   const bindings=[];for(let i=0;i<3;i++){gl.activeTexture(gl.TEXTURE0+i);bindings.push(gl.getParameter(gl.TEXTURE_BINDING_2D));gl.bindTexture(gl.TEXTURE_2D,maps[i]);gl.uniform1i(pr.u[['uAlbedo','uNormal','uRough'][i]],i);}gl.activeTexture(gl.TEXTURE0);
   const key=L.lab?.key||skyState().sd||[.4,.8,-.45];gl.uniform3fv(pr.u.uLight,key);gl.uniform3fv(pr.u.uSky,L.sc);gl.uniform1f(pr.u.uAmbient,L.amb);gl.uniform1f(pr.u.uLevel,L.lvl);gl.uniform1f(pr.u.uKeyStrength,L.sunF);gl.uniform1f(pr.u.uAlpha,L.a??1);gl.uniform1f(pr.u.uFeet,y);
   const old=huProg();for(const k of['uDirt','uBlood'])gl.uniform1f(pr.u[k],old.u[k]?Number(gl.getUniform(old.p,old.u[k]))||0:0);gl.uniform1f(pr.u.uWet,old.u.uBathWet?Number(gl.getUniform(old.p,old.u.uBathWet))||0:0);
@@ -96,9 +98,9 @@ const ALVARO_MESH=(()=>{
   const bindMaps=m=>{for(let i=0;i<3;i++){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,m[i]);}gl.activeTexture(gl.TEXTURE0);};
   if(W){// the supplied outfit on the same skeleton; hanging cloth swings with the native clothing spring
    gl.bindBuffer(gl.ARRAY_BUFFER,garment);layout(112);gl.vertexAttribPointer(pr.a.aBody,3,gl.FLOAT,false,112,100);bindMaps(garmentMaps);gl.uniform1f(pr.u.uHair,1);gl.uniform1f(pr.u.uSwOn,1);gl.drawArrays(gl.TRIANGLES,0,data.outfit.vertices);gl.uniform1f(pr.u.uSwOn,0);api.outfitDraws++;
-   if(W.hat){gl.bindBuffer(gl.ARRAY_BUFFER,hat);layout(112);gl.vertexAttribPointer(pr.a.aBody,3,gl.FLOAT,false,112,100);gl.drawArrays(gl.TRIANGLES,0,data.outfit.hatVertices);api.hatDraws++;}
+   if(W.hat&&!original.eyes16){gl.bindBuffer(gl.ARRAY_BUFFER,hat);layout(112);gl.vertexAttribPointer(pr.a.aBody,3,gl.FLOAT,false,112,100);gl.drawArrays(gl.TRIANGLES,0,data.outfit.hatVertices);api.hatDraws++;}
   }
-  if(!original.armsOnly63&&!legsOnly){enableAttrs(...Object.entries(pr.a).filter(([k])=>k!=='aBody').map(([,v])=>v));gl.vertexAttrib3f(pr.a.aBody,0,0,0);gl.uniform1f(pr.u.uCut,W?.hat?data.outfit.brim:-99);
+  if(!original.armsOnly63&&!legsOnly&&!original.eyes16){enableAttrs(...Object.entries(pr.a).filter(([k])=>k!=='aBody').map(([,v])=>v));gl.vertexAttrib3f(pr.a.aBody,0,0,0);gl.uniform1f(pr.u.uCut,W?.hat?data.outfit.brim:-99);
    gl.bindBuffer(gl.ARRAY_BUFFER,scalp);layout(100);bindMaps(maps);gl.uniform1f(pr.u.uHair,2);gl.drawArrays(gl.TRIANGLES,0,data.scalpVertices);
    gl.bindBuffer(gl.ARRAY_BUFFER,hair);layout(100);bindMaps(hairMaps);gl.uniform1f(pr.u.uHair,1);gl.drawArrays(gl.TRIANGLES,0,data.hairVertices);gl.uniform1f(pr.u.uCut,-99);}
   if(cull)gl.enable(gl.CULL_FACE);for(let i=0;i<3;i++){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,bindings[i]);}gl.activeTexture(gl.TEXTURE0);api.draws++;if(original.armsOnly63)api.armDraws++;if(legsOnly)api.legDraws=(api.legDraws||0)+1;return result;

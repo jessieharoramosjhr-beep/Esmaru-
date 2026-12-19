@@ -33,3 +33,11 @@ Start here and read AGENTS.md and CLAUDE.md. The previous voice and controller r
 [S] On iPhone 13 launched from the Home Screen, The Cliff Watch showed houses suspended above the downhill side of the village on the way to Asha. The ground was there. [G] Check all six structure footprints against actual ground and support the outer edges on a slope. Preserve door, prop and pathfinding heights and older saves.
 
 The direction is documented. The gameplay camera, village and steep shore changes are in progress. On seed 905357006, hold and bite passed. The strand script passed but the picture showed a steep bank blocking Aulinai. Do not accept the shot on pitch alone. Changing the global strand selection also moved combat to a blocked lane. Keep the original site and fix the local staging.
+
+### Eye height and the first steps
+
+[G] 012 seats the six homes from the ground under each floor. New villages have three elevations and stone thresholds. On load, an older intact site gets support in place once. Do not move saved homes or doors. 013 keeps the compass and destination. 039, 055zzzb and 055zzzg use the player's eyes, including the pin. 031 passes the eye flag to the supplied bodies. 055zzz7 and 055zt suppress the head and hair of the person holding the view. S.previousView16 retains a prior third-person preference.
+
+Node checks above and tests/vale-footing.cjs passed. In Chromium with the Xbox pad on 905357006 the initial village capture showed floors at 28, 29 and 30, the lens 9.5 cm ahead of Lisuna, and no GL error. See qa/lisuna-cinema/cliff-watch.png and qa/lisuna/encounter-approach.png. Repeat PART=village with the added footprint assertions and walk to Asha. The first strand now shows both people but a wall crowds the shot. The full controller run and iPhone Home Screen check remain open.
+
+[S] Jessie confirmed Mateo for the chapter. The flight stays in first person under stick control at night. Look back at the ship, cross the ravine and see the village fire. Aim for three to five minutes on foot between landing and village, with distinct habitats. Spend time on the birthday before pursuit. Layer moving leaves, wildlife, breath, warm fire and deep blue moonlight. Bring homes and paths into the same materials.

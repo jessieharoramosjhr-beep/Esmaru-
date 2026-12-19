@@ -305,12 +305,64 @@ const inside82 = (u, v) => Math.hypot(u - MID81, v - MID81) <= RIN82;
 const coneY82 = r => YW82 + Math.max(0, Math.min(1, (RL82 - r) / (RL82 - .42))) * (YC82 - YW82);
 const domeY82 = r => YE82 + (YA82 - YE82) * Math.pow(Math.max(0, 1 - (r / RE82) ** 2), .6);
 function ceil82(u, v) { const dx = Math.max(0, Math.abs(u - MID81) - .5), dz = Math.max(0, Math.abs(v - MID81) - .5); return Math.max(YW82, Math.ceil(coneY82(Math.hypot(dx, dz)) - 1e-6)); }
+// The enlarged valley can fall away under a heritage home. Its roof and
+// floor are already gameplay cells, so groundY would measure the building.
+// Work up from real soil below the floor, using each saved house's own datum.
+function seatVale16(h){
+  if(!h?.style82||h.removed||!Number.isInteger(h.y))return 0;
+  const cx=h.x+MID81,cz=h.z+MID81,g=h.y;
+  let filled=0;
+  for(let v=-9;v<=10;v++)for(let u=-9;u<=9;u++){
+    const x=cx+u,z=cz+v;
+    if(x<1||x>=SX-1||z<1||z>=SZ-1)continue;
+    const radius=Math.hypot(u,v),lane=v>=4&&Math.abs(u)<=1;
+    // Carry the turf bank and the last stepping stone. Step back into
+    // the hill outside the wall. Never level the entire valley.
+    const edge=lane?8:6.8;
+    if(radius>edge+2.2)continue;
+    const top=g-Math.max(0,Math.ceil(radius-edge)),col=x+z*SX;
+    if(top<2||terrainHeights[col]>g||roadT[col]&&radius>edge)continue;
+    let y=top;
+    while(y>0&&(get(x,y,z)===AIR||get(x,y,z)===WATER||get(x,y,z)===BID.cpath))y--;
+    if(y<=0||!NATB.has(get(x,y,z)))continue;
+    let changed=false;
+    for(let j=y+1;j<=top;j++){
+      const b=get(x,j,z);
+      if(b===BID.cpath)continue;
+      if(pcell.has(IDX(x,j,z)))break;
+      setBlock(x,j,z,j===top?(lane?DIRT:GRASS):j===top-1?DIRT:STONE);
+      changed=true;filled++;
+    }
+    if((changed||terrainHeights[col]<top)&&get(x,top,z)!==AIR&&get(x,top,z)!==WATER){
+      terrainHeights[col]=top;GRD.h.set(col,top);
+      markBox(x-1,0,z-1,x+1,g,z+1);
+    }
+  }
+  return filled;
+}
+HH.on('extLoad:after',function(){
+  for(const h of VALE63.structures||[])if(h.style82&&!h.seated16&&!h.removed){seatVale16(h);h.seated16=true}
+  WALK111.patches.clear();
+},{id:'vale16/terrace',owner:'codex',order:191000});
 function rebuildHouse82(h, broken) {
-  const g = h.y;
+  // The two northern homes back onto the ridge, the potter sits halfway
+  // down and the hearth opens on the common. Only set levels at creation.
+  const rank=VALE63.structures.indexOf(h);
+  const rise=h.style82||rank<1||rank>3?0:rank===1?1:2;
+  const g=Math.min(SY-10,h.y+rise);
   for (const [X, y, Z] of h.blocks || []) if (inB(X, y, Z)) setBlock(X, y, Z, AIR);
-  for (const p of props.slice()) if (p.x >= h.x - 1 && p.x < h.x + h.W + 1 && p.z >= h.z - 1 && p.z < h.z + h.D + 1 && Math.abs(p.y - (g + 1)) < 2) removeProp(p, false);
+  for (const p of props.slice()) if (p.x >= h.x - 1 && p.x < h.x + h.W + 1 && p.z >= h.z - 1 && p.z < h.z + h.D + 1 && Math.abs(p.y - (h.y + 1)) < 2) removeProp(p, false);
   const cx = h.x + h.W / 2, cz = h.z + h.D / 2, x0 = Math.round(cx - N81 / 2), z0 = Math.round(cz - N81 / 2);
   Object.assign(h, { x: x0, z: z0, W: N81, D: N81, blocks: [], style81: 'isl', style82: 'round', broken81: broken });
+  h.y=g;h.seated16=true;
+  seatVale16(h);
+  // Give the lane solid stone treads. The same stepped cells are used by
+  // the player, villagers, the route solver and the rendered entrance.
+  if(rise)for(let d=8;d<=8+rise;d++)for(let dx=-1;dx<=1;dx++){
+    const x=x0+MID81+dx,z=z0+MID81+d,y=g-(d-8);
+    if(!inB(x,y,z)||pcell.has(IDX(x,y,z))||terrainHeights[x+z*SX]!==y||!NATB.has(get(x,y,z)))continue;
+    setBlock(x,y,z,BID.cpath);
+  }
   const put = (u, y, v, b) => { const X = x0 + u, Z = z0 + v; if (!inB(X, y, Z)) return; setBlock(X, y, Z, b); h.blocks.push([X, y, Z, b]); };
   const touches = (u, v) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, c]) => inside82(u + a, v + c));
   const roofTop = (u, v, c) => Math.max(c + 1, Math.round(domeY82(Math.hypot(u - MID81, v - MID81)) - 1));

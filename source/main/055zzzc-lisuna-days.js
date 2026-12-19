@@ -219,6 +219,18 @@ HH.lisunaDays=(()=>{
     }
     return true;
   }
+  // On a coast a voxel sight line may clear the ridge but a smoothed
+  // triangle still hides the person on the ground. Test both at body height.
+  function shoreSight(x,y,z){
+    for(const q of SEEN){
+      for(let k=1;k<=11;k++){
+        const u=k/12;
+        if(c117Gy(x+(q.x-x)*u,z+(q.z-z)*u)+.09>y+(q.y-y)*u)return false;
+      }
+      if(cameraBlocked63(x,y,z))return false;
+    }
+    return true;
+  }
   // drop: aim that far below the subject, so bodies ride in the upper part of the frame, clear of the dialogue panel.
   // seen: how many of SEEN (filled by the caller) the lens must also have a line of sight to.
   function view(h,key,t,d,hgt,prefer,drop=0,seen=0){
@@ -227,12 +239,24 @@ HH.lisunaDays=(()=>{
       // Three passes, each less strict: every actor in sight and no shrubs near the lens; then the subject alone; then
       // shrubs allowed. Eye height over the subject, the lens 0.8 to 2.6 m above its own ground: no looking down a slope.
       for(let pass=0;pass<3&&!v;pass++)for(let k=0;k<18&&!v;k++){
-        const a=prefer+(k%2?1:-1)*Math.ceil(k/2)*.42,r=d*(k>12?1.3:k>8?.75:1),x=t.x+Math.sin(a)*r,z=t.z+Math.cos(a)*r,y=t.y+hgt,g=c117Gy(x,z);
+        const a=prefer+(k%2?1:-1)*Math.ceil(k/2)*.42,r=d*(k>12?1.3:k>8?.75:1),x=t.x+Math.sin(a)*r,z=t.z+Math.cos(a)*r,y=t.y+hgt+(key==='strand'?pass*.53:0),g=c117Gy(x,z);
         // At the strand the bottom drops away under the lens. Judge height against
         // the water surface and subjects, not the floor several metres below.
         const shore=key==='strand';
-        if(shore&&(Math.abs(Math.cos(a-prefer))<.55||y<SEA+1))continue;
+        if(shore&&(g>t.y-.5||Math.abs(Math.cos(a-prefer))<.64||y<SEA+1||!shoreSight(x,y,z)))continue;
         if(y-g>.8&&(shore||y-g<2.6)&&clearView(x,y,z,t,pass?0:seen,pass<2))v={x,y,z};
+      }
+      // For existing saves on very steep cliffs look down the shoreline,
+      // never from a lens pressed into the uphill side of the ridge.
+      if(!v&&key==='strand'){
+        let lowest=Infinity;
+        for(let j=0;j<16;j++){
+          const a=prefer+j*Math.PI/8,x=t.x+Math.sin(a)*d,z=t.z+Math.cos(a)*d,y=t.y+3.45;
+          const floor=c117Gy(x,z);
+          if(Math.abs(Math.cos(a-prefer))>.52&&floor<lowest&&y>floor+.8&&shoreSight(x,y,z)){
+            lowest=floor;v={x,y,z};
+          }
+        }
       }
       if(!v){const x=t.x+Math.sin(prefer)*d*.6,z=t.z+Math.cos(prefer)*d*.6;v={x,y:Math.max(t.y+hgt,c117Gy(x,z)+1.2),z}}
       views.set(key,v);
@@ -646,22 +670,47 @@ HH.lisunaDays=(()=>{
       });
     }
     function strand(id){
-      const s=L.aulinai;at({x:P.x,y:P.y,z:P.z},{x:s.x+.5,z:s.z+.5});
+      const s=L.aulinai;
+      // Preserve the discovery point and the seed's routes. A berth may be a
+      // single ledge, so stage the pair on the nearest usable patch of shore.
+      let bx=s.x+.5,bz=s.z+.5,by=c117Gy(bx,bz),best=Infinity;
+      const near={x:P.x,y:P.y,z:P.z};
+      for(let i=-8;i<=8;i++)for(let j=-8;j<=8;j++){
+        const x=s.x+.5+i,z=s.z+.5+j,y=c117Gy(x,z),r=Math.hypot(i,j);
+        if(typeof natCol==='function'&&(!natCol(s.x+i,s.z+j)||Math.abs(y-terrainHeights[s.x+i+(s.z+j)*SX]-1)>.85))continue;
+        if(r>8||y>SEA+10||y<SEA+.6||waterAt(x,y+.1,z)||!standOK(s.x+i,groundY(s.x+i,s.z+j)+1,s.z+j))continue;
+        let slope=0;
+        for(let k=0;k<8;k++){
+          const a=k*Math.PI/4;
+          slope=Math.max(slope,Math.abs(c117Gy(x+Math.sin(a)*.92,z+Math.cos(a)*.92)-y));
+        }
+        const cost=r+Math.abs(y-SEA-1.55)*.75+slope*18;
+        if(cost>=best)continue;
+        for(let k=0;k<16;k++){
+          const a=k*Math.PI/8,u=x+Math.sin(a)*1.85,v=z+Math.cos(a)*1.85,h=c117Gy(u,v);
+          const score=cost+Math.abs(h-y)*5+Math.hypot(u-P.x,v-P.z)*.42;
+          if(typeof natCol==='function'&&!natCol(Math.floor(u),Math.floor(v)))continue;
+          if(score>=best||h<SEA+.55||waterAt(u,h+.1,v)||!lawLOS(u,h+1.1,v,x,y+.28,z))continue;
+          if(!standOK(Math.floor(u),groundY(Math.floor(u),Math.floor(v))+1,Math.floor(v)))continue;
+          near.x=u;near.y=h+.04;near.z=v;best=score;bx=x;by=y;bz=z;
+        }
+      }
+      at(near,{x:bx,z:bz});
       stage(h=>{
-        const x=s.x+.5,z=s.z+.5,y=c117Gy(x,z),a=c117Yaw(x-P.x,z-P.z);
+        const x=bx,z=bz,y=by,a=c117Yaw(x-P.x,z-P.z);
         C117.cast.push({who:'Aulinai',dna:s.dna,age:19,x,y,z,yaw:a+1.2,pose:'lie',k:0,pale:{uid:s.dna?.uid??19,k:['tilt']}});
-        c117Cast('Lisuna',P.x,P.y,P.z,a,story.strand==='sat'?'kneel':'grieve',{talk:h.talk('Lisuna')});
+        c117Cast('Lisuna',P.x,P.y,P.z,a,story.strand==='sat'||story.strandKnock?'kneel':'grieve',{talk:h.talk('Lisuna')});
         // Far enough back to hold both of them, however far from her Lisuna stopped.
         at3(SEEN[0],P.x,P.y+1.15,P.z);at3(SEEN[1],x,y+.25,z);
         view(h,'strand',at3(T,(x+P.x)/2,(y+P.y)/2+.66,(z+P.z)/2),
-          Math.max(3.2,Math.hypot(x-P.x,z-P.z)*.62+2.1),1.42,a+Math.PI/2,.46,2);
+          Math.max(3.2,Math.hypot(x-P.x,z-P.z)*.62+2.1),1.42,a+Math.PI/2,.86,2);
       },id==='spring'?.46:.52);
       const cape=['Cover her face with your cape.',()=>{story.strand='cape';strandAfter(id)}],
         sit=['Sit with her until the tide turns.',()=>{story.strand='sat';strandAfter(id)}];
       // The signal the player learned on the first night ("Tap twice on the bark") is offered once more, and nothing
       // answers it: the control that meant the friendship gets no reply (docs/CINEMATIC-EMOTION.md §3.8).
       const tap=['Tap twice on the stone beside her.',()=>{
-        story.strandKnock=true;knock({x:s.x+.5,y:c117Gy(s.x+.5,s.z+.5),z:s.z+.5});
+        story.strandKnock=true;knock({x:bx,y:by,z:bz});
         scene('The first strand','Lisuna','Two taps on the stone, the way we always did. I wait for the answer.\n\nA wave smooths the boot prints away. Nothing answers. Nothing is going to.','grief',[cape,sit]);
       }];
       scene('The first strand','Lisuna','Boot prints. More than I can count, all round her, and the drag of the boat.\n\nTwo knots of my cord are still on her wrist. One has almost worked loose. She came down to the sand because I was on it.','grief',[

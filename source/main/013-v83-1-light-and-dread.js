@@ -803,7 +803,7 @@ const CARD837 = [['N', 0], ['NE', 45], ['E', 90], ['SE', 135], ['S', 180], ['SW'
 function wrap837(a) { a = (a + 540) % 360 - 180; return a; }
 function guideTick837() {
   const E = guideEls837(), q = guideTarget837(), show = !!q && guideShow837();
-  const showC = show && (!document.body.classList.contains('lawOn')||!!ropeGuideTarget112()); E.c.classList.toggle('hidden', !showC); E.qg.classList.toggle('hidden', !showC); document.body.classList.toggle('cmp837', showC); if (!show) { E.m.classList.add('hidden'); for (const k of E.g.children) k.style.display = 'none'; return; }
+  const showC = show && (!document.body.classList.contains('lawOn')||!!ropeGuideTarget112()); E.c.classList.toggle('hidden', !showC); E.qg.classList.add('hidden'); document.body.classList.toggle('cmp837', showC); if (!show) { E.m.classList.add('hidden'); for (const k of E.g.children) k.style.display = 'none'; return; }
   /* compass: 0 = north (toward -z), 90 = east (+x), as compass72 and dirTo */
   const head = (-P.yaw * 180 / Math.PI + 360) % 360, span = 100, W = E.c.clientWidth || 360;
   const px = a => (wrap837(a - head) / span * .5 + .5) * W;
@@ -819,25 +819,14 @@ function guideTick837() {
   const line = m < 2.5 ? q.title + ' · here' : ft + ' feet · ' + q.title; const qb = E.qg.querySelector('b'); if (qb.textContent !== line) qb.textContent = line;
   /* the diamond over the place */
   const top = q.person ? q.y + 2.35 : q.y + 1.9, s = typeof toScreen === 'function' ? toScreen(q.x, top, q.z) : null;
-  if (s && m > 1.6) { E.m.classList.remove('hidden'); E.m.style.transform = 'translate(' + s[0].toFixed(1) + 'px,' + s[1].toFixed(1) + 'px) scale(' + Math.max(.55, Math.min(1.15, 9 / Math.max(4, m))).toFixed(2) + ')'; }
+  if (s && m > 1.6) { E.m.classList.remove('hidden'); E.m.style.transform = 'translate(' + s[0].toFixed(1) + 'px,' + s[1].toFixed(1) + 'px) scale(' + Math.max(.55, Math.min(.7, 7 / Math.max(4, m))).toFixed(2) + ')'; }
   else E.m.classList.add('hidden');
-  /* chevrons on the ground, from your feet toward the lead */
-  const K = E.g.children, ux = (q.x - P.x) / (m || 1), uz = (q.z - P.z) / (m || 1), phase = S.reduce ? 0 : (performance.now() / 1000 * .8) % 1;
-  for (let i = 0; i < K.length; i++) {
-    const k = K[i], d = 1.9 + (i + phase) * 1.35;
-    if (m < 3.2 || d > m - 1.4) { k.style.display = 'none'; continue; }
-    const x = P.x + ux * d, z = P.z + uz * d, sy = (typeof surfY === 'function' && surfY(x, z)) || groundY(Math.floor(x), Math.floor(z)) + 1;
-    const a = toScreen(x, sy + .04, z), b = toScreen(x + ux * .5, sy + .04, z + uz * .5);
-    if (!a || !b || a[1] < innerHeight * .4 || Math.abs(rel) > 100) { k.style.display = 'none'; continue; } /* 119.8: ground chevrons never float in the sky or point behind you */
-    const ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI + 135, sc = Math.max(.35, Math.min(1.4, 3.2 / d));
-    const fade = Math.min(1, (d - 1.9) / 1.2) * Math.min(1, (m - 1.4 - d) / 2);
-    k.style.display = 'block'; k.style.opacity = Math.max(0, fade).toFixed(2);
-    k.style.transform = 'translate(' + a[0].toFixed(1) + 'px,' + a[1].toFixed(1) + 'px) rotate(' + ang.toFixed(1) + 'deg) scale(' + sc.toFixed(2) + ')';
-  }
+
 }
 {  HH.on("tick:filter",function(r,dt){ try { guideTick837(); } catch (err) { logErr && logErr(err && err.message, 'guide837'); } return r; },{id:"tick@v101:19065",owner:"lead",order:19065,stage:"tick#25",direct:null}); }
 { const st = document.createElement('style'); st.textContent = `
-#compass837{position:fixed;z-index:6;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);width:min(34vw,440px);height:46px;pointer-events:none;font:600 15px/1 Georgia,'Times New Roman',serif;color:#f1e3bf;text-shadow:0 1px 3px #000}
+#chev837,#qg837{display:none!important}
+#compass837{position:fixed;z-index:6;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);width:min(28vw,310px);height:46px;pointer-events:none;font:600 15px/1 Georgia,'Times New Roman',serif;color:#f1e3bf;text-shadow:0 1px 3px #000}
 #compass837.hidden,#mark837.hidden{display:none}
 #compass837 .strip{position:absolute;left:0;right:0;top:0;height:26px;border-bottom:1.5px solid #d9b45a;background:linear-gradient(90deg,transparent,#0c0a0899 15%,#0c0a0899 85%,transparent)}
 #compass837 .strip b{position:absolute;top:6px;transform:translateX(-50%);letter-spacing:.06em}

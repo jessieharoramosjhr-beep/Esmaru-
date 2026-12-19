@@ -55,3 +55,7 @@ Verification results are appended after each controller run.
 ## Lisuna’s reactions and thoughts
 
 - The reaction branch carried 30 files without playback. The new tests check the file list against the cue table, stop a pending clip on a cut, suppress cross-character playback and check English captions on and off. The night frame shows Keilan in gold above English in white. See ../CONTROLLER-FOLLOWUP.md for the controller checks.
+
+### 1495 / Cliff Watch
+
+A Home Screen player on iPhone 13 reported unsupported houses on downhill terrain. The browser reproduction on 905357006 showed a flat site. Tests now include a falling synthetic site and a virtual Xbox capture on the expanded island. See ../ISLAND-1495.md for replay instructions and outstanding device checks.

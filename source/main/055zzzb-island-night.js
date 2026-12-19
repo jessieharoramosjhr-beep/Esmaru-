@@ -181,7 +181,7 @@ HH.islandNight=(()=>{
     root.style.background='transparent';
     const wrap=root.querySelector('#lisunaNight');
     function place(q){
-      furthest=progress;stuck=0;
+      furthest=progress;stuck=0;lastStep=-1;fallSpeed=0;landed=-10;
       Object.assign(P,{x:q.x,y:q.y,z:q.z,flying:false,vx:0,vy:0,vz:0,onGround:true,inWater:false,headWater:false,pitch:-.19});
     }
     function camera(x,y,z,q){
@@ -208,6 +208,28 @@ HH.islandNight=(()=>{
         const room=Math.min(1.5,lisunaLensRoom(lx,ly,lz))-(lisunaGrowthBetween(lx,ly,lz,x,y+1.1,z)||lisunaGrowthBetween(lx,ly,lz,P.x,P.y+1.1,P.z)?3:0);
         if(room>HALT.room+.05){HALT.room=room;HALT.sx=sx;HALT.sz=sz;HALT.k=k}
       }
+    }
+    // The same posed actor owns the view and the held object. Keep the
+    // horizon independent of head-bone rotation and use the gait for sway.
+    const lens={x:0,y:0,z:0,yaw:0,pitch:0};
+    let lastFloor=0,lastStep=-1,fallSpeed=0,landed=-10;
+    function eyes(a,x,y,z,yaw,pitch,speed,low){
+      const step=Math.min(1,speed/3.65),phase=(P.bob||0)*1.8;
+      const motion=S.reduce?0:1,dt=Math.min(.1,Math.max(0,time-lastStep));
+      if(lastStep<0||Math.abs(y-lastFloor)>1.25||!P.onGround||!motion)lastFloor=y;
+      else lastFloor+=(y-lastFloor)*(1-Math.exp(-dt*16));
+      if(!P.onGround)fallSpeed=Math.max(fallSpeed,-P.vy);
+      else if(fallSpeed>0){if(fallSpeed>3)landed=time;fallSpeed=0}
+      lastStep=time;
+      const land=clamp((time-landed)/.43,0,1),sway=motion*step*.016*Math.sin(phase);
+      const lift=motion*(.004*Math.sin(time*2.7)+.013*step*Math.sin(phase*2)-.068*Math.sin(Math.PI*land)*(1-land));
+      const reach=.095+.11*low;
+      lens.x=x-Math.sin(yaw)*reach+Math.cos(yaw)*sway;
+      lens.z=z-Math.cos(yaw)*reach-Math.sin(yaw)*sway;
+      lens.y=lastFloor+(a?.who==='player'?1.39:1.27)-.38*low+lift;
+      lens.yaw=yaw;lens.pitch=pitch;
+      if(a)a.eyes16=true;
+      act.camera=lens;
     }
     function stage(){
       for(const e of crew)C117.hid.push(e);
@@ -247,17 +269,17 @@ HH.islandNight=(()=>{
         camera(x+.18,y+1.32,z+2.6,{x,y:y+.96,z});
       }else if(mode==='chase'||mode==='friend'){
         if(mode==='chase'){
-          const sx=Math.sin(P.yaw),sz=Math.cos(P.yaw);
-          const height=1.34-.26*stanceWeight16(!!CB.crouch,performance.now()/1000);
-          let d=3.45;
-          for(let r=.6;r<3.45;r+=.25){
-            if(cameraBlocked63(P.x+sx*r,P.y+height+r*.32,P.z+sz*r)){d=Math.max(.7,r-.25);break}
-          }
-          act.camera={x:P.x+sx*d,y:P.y+height+d*.32,z:P.z+sz*d,yaw:P.yaw,pitch:P.pitch-.12};
+          const first=C117.cast.length;
           const speed=Math.hypot(P.vx,P.vz);
           if(trail?.actor)trail.actor(helpers,speed);
           else c117Cast('Lisuna',P.x,P.y,P.z,P.yaw,trail?.held?'jar16':null,{chase16:true,spd:speed,anim:P.bob*1.8,
             mvf:Math.min(1,speed/2.4),held:trail?.held,k:Math.min(1,speed/4)});
+          const a=C117.cast[first];
+          eyes(a,P.x,P.y,P.z,P.yaw,P.pitch,speed,stanceWeight16(!!CB.crouch,performance.now()/1000));
+          if(a?.pinEye16){
+            lens.y-=a.pinLow16*.49;
+            lens.pitch+=(-.91-lens.pitch)*a.pinEye16;
+          }
         }
         if(trail){
           const q=route[end];
@@ -287,8 +309,7 @@ HH.islandNight=(()=>{
         }
         const x=site.x+.5,z=site.z+.5,y=c117Gy(x,z);
         c117Cast('Lisuna',x,y,z,angle,CB.crouch?'kneel':'watch',{look});
-        const offset=lawLOS(x,y+1.35,z,x-dx*1.5-dz*.65,y+1.7,z-dz*1.5+dx*.65)?1.5:.3;
-        act.camera={x:x-dx*offset-dz*.65,y:y+(CB.crouch?1.55:1.95),z:z-dz*offset+dx*.65,yaw:angle+look,pitch:-.12+tilt};
+        eyes(C117.cast.at(-1),x,y,z,angle+look,-.12+tilt,0,+CB.crouch);
       }
       // The game clock is hour = phaseOf(tod)*24+6 (001): 0 is 06:00, 0.6 is 18:00, night runs 0.6 to 1. Supper 17:24, the
       // coast 16:54, the lamp walks 20:24; from "Before dawn" home 04:45, Asha 05:05, Ivo, the lookout and the first oar 05:30.
@@ -406,7 +427,7 @@ HH.islandNight=(()=>{
       const right=dz(ax[2]||0)+Number(held.has('ArrowRight'))-Number(held.has('ArrowLeft')),forward=held.has('KeyW')||held.has('ArrowUp')||b[12]||drag;
       inp.mx=drag?clamp(drag.dx/100,-1,1):dz(ax[0]||0)+(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0);
       inp.mz=forward?1:-dz(ax[1]||0)-(held.has('KeyS')?1:0);
-      if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>.72;P.yaw-=right*dt*2.5;P.pitch=clamp(P.pitch-dz(ax[3]||0)*dt,-.7,.4);
+      if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>.72;P.yaw-=right*dt*2.5;P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(drag?clamp(drag.dy/120,-1,1):0))*dt*1.8,-1.38,1.14);
       // Sliding back and forth at a corner is movement but not route progress.
       // Only a newly reached cell or deliberate manual steering resets the timer.
       const guided=inp.mz>.3&&!right&&Math.abs(inp.mx)<.25&&!(lost&&seen.reached&&!trail)&&!trail?.free;

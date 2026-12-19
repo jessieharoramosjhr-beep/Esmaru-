@@ -4,6 +4,7 @@
 //     breath.
 //   PART=strand: the free afternoon. Go to the first strand: the knock learned on the first night is offered, and
 //     nothing answers it.
+//   PART=village: first-person Cliff Watch, door and ground support, controller walk to Asha.
 //   PART=hold: Dara's door. Say "He asked for you" and the camera cuts to Dara and holds on her (a reaction hold).
 //   PART=name: lead Oswin to the trees on the rope. Hurrying rumbles the pad. At the trees the true name is unheard: the
 //     island falls silent while Dara speaks.
@@ -80,14 +81,40 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     await press(pad.A);await page.waitForSelector('#screen [data-own16]');
     const base={told:false,bread:false,knocked:true,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard',listen:'heard',sawCloth:true};
     const kept={...base,foldKnock:true,fold:'kept'},told={...base,foldKnock:false,fold:'told',account:'seen'};
-    const leg={bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
+    const leg={village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
     await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
     await page.waitForFunction(l=>__fix111.ev(`HH.islandNight.trace()?.stop==='${l}'`),leg,{timeout:150000});
     console.log('staged',PART,leg,await ev('SEED'));
 
-    if(PART==='bite'){
+    if(PART==='village'){
+      await page.waitForTimeout(1900);
+      await shot('cliff-watch');
+      const v=await J(`(()=>{
+        let gaps=0;
+        for(const h of VALE63.structures){
+          for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++){
+            if(Math.hypot(i,j)>5)continue;
+            const x=h.x+MID81+i,z=h.z+MID81+j;
+            if(get(x,h.y,z)===AIR||get(x,h.y-1,z)===AIR)gaps++;
+          }
+        }
+        const eye=cinematicFrame69();
+        return {gaps,levels:VALE63.structures.map(h=>h.y),offset:Math.hypot(eye.x-P.x,eye.z-P.z),
+          height:eye.y-P.y,body:C117.cast.find(a=>a.eyes16)?.who,gl:gl.getError()};
+      })()`);
+      console.log('Cliff Watch',v);
+      assert.equal(v.gaps,0);
+      assert.ok(new Set(v.levels).size>=2);
+      assert.ok(v.offset<.25&&v.height>1.1&&v.height<1.6);
+      assert.equal(v.body,'Lisuna');assert.equal(v.gl,0);
+      assert.equal(await page.isVisible('#chev837'),false);
+      assert.equal(await page.isVisible('#qg837'),false);
+      assert.equal(await page.isVisible('#compass837'),true);
+      await travel();
+      assert.match(await title(),/A broken thread/);
+    }else if(PART==='bite'){
       await travel({stick:-1});
       console.log('scene',await title());
       assert.match(await title(),/The peg \/ Lisuna/);
