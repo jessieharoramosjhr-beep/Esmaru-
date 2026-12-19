@@ -179,7 +179,8 @@ HH.firstEncounter=(()=>{
     const paleLook={uid:stranger.uid,k:[],ph:0,look:0,act:motion};
     function performPale(){
       motion.t=clock;paleLook.ph=clock*8;
-      if(phase!=='paleFight'||age<2)motion.phase='watch16';
+      if(pin)motion.phase='reaction';
+      else if(phase!=='paleFight'||age<2)motion.phase='watch16';
       else if(foe<=0||stun>0)motion.phase='reaction';
       else if(wind>.12){motion.phase='wind';motion.k=unit(1-(wind-.12)/.64)}
       else if(wind>0||rest>.7){motion.phase='strike';motion.k=unit(wind>0?(.12-wind)/.24:.5+(.82-rest)/.24)}
@@ -191,7 +192,7 @@ HH.firstEncounter=(()=>{
     ui.innerHTML='<style>body.pursuit16 #qg837,body.pursuit16 #mark837{display:none!important}body.pursuit16 #obj837.quiet1199 p{display:block!important}#encounter16{position:absolute;inset:0;pointer-events:none;color:#fff3dc;font:clamp(15px,2.2vw,22px)/1.36 Georgia,serif;text-shadow:0 1px 5px #000}#encounter16 output{position:absolute;bottom:7%;width:100%;box-sizing:border-box;padding:10px 13%;background:linear-gradient(90deg,transparent,#080809c9 22%,#080809c9 78%,transparent);white-space:pre-line;text-align:center}#encounter16 output:empty{display:none}#encounter16 small{display:block;font:600 11px system-ui;letter-spacing:.16em;text-transform:uppercase;color:#efc285;margin-bottom:3px}#encounter16 aside{position:absolute;top:9%;width:100%;text-align:center;font:600 15px system-ui}#encounter16 nav{position:absolute;right:3%;bottom:3%;display:flex;gap:5px;pointer-events:auto}#encounter16 button{background:#15191cca;border:1px solid #ebd5ac99;color:inherit;padding:9px;border-radius:6px;touch-action:none}</style><output aria-live="polite"></output><aside></aside><nav></nav>';
     wrap.parentElement.append(ui);el('article').style.display='none';
     const sub=ui.querySelector('output'),hint=ui.querySelector('aside'),touch=ui.querySelector('nav');
-    const down=new Set(),pressed=new Set(),map={Space:0,KeyE:3,KeyQ:4,KeyR:5,KeyF:7,ShiftLeft:6,Enter:0};
+    const down=new Set(),pressed=new Set(),map={Space:0,KeyB:1,KeyX:2,KeyE:3,KeyQ:4,KeyR:5,KeyF:7,ShiftLeft:6,Enter:0};
     let buttons=[],phase='',age=0,index=-1,elapsed=0,duration=0,playing=null,advance=null,stage=null;
     let alert=0,armed=false,leap=0,breath=0,inner='',clock=0;
     const held=i=>buttons[i]||down.has(i);
@@ -202,7 +203,7 @@ HH.firstEncounter=(()=>{
       if(!navigator.maxTouchPoints)return;
       for(const [label,id] of list){
         const b=document.createElement('button');b.textContent=label;touch.append(b);
-        b.onpointerdown=e=>{e.stopPropagation();b.setPointerCapture(e.pointerId);if(id===1)crouch111(!CB.crouch);else{down.add(id);pressed.add(id)}};
+        b.onpointerdown=e=>{e.stopPropagation();b.setPointerCapture(e.pointerId);if(id===1&&phase!=='paleFight')crouch111(!CB.crouch);else{down.add(id);pressed.add(id)}};
         b.onlostpointercapture=()=>down.delete(id);
       }
     }
@@ -257,7 +258,7 @@ HH.firstEncounter=(()=>{
       if(!e.repeat)pressed.add(k);down.add(k);return k!==0||phase!=='flight'&&phase!=='homeward'&&phase!=='escape';
     }
     ctx.direct({input,key,tick,locked:()=>phase==='paleFight'||!!stage});
-    live=()=>({phase,index,age,elapsed,alert,armed,hp,foe,enemy,state,guard,swings,dodges,wind,opening,counters,blocks,recovery,evade,hitAt,energy,exposed,attack:motion.attack});
+    live=()=>({phase,index,age,elapsed,alert,armed,hp,foe,enemy,state,guard,swings,dodges,wind,opening,counters,blocks,recovery,evade,hitAt,energy,exposed,attack:motion.attack,pin,groundHits,tackles,kicks});
     const target={x:0,y:0,z:0},spot={x:0,y:0,z:0};
     function along(q,n,side=0){
       q.x=centre.x+u*n+v*side;q.z=centre.z+v*n-u*side;q.y=c117Gy(q.x,q.z);return q;
@@ -412,27 +413,155 @@ HH.firstEncounter=(()=>{
     const close=HH.closeCombat;
     let opening=0,counters=0,blocks=0,guardTime=0,hitAt=0,heavy=false,counter=false,stun=0,exposed=0;
     let energy=100,hp,foe,guard,swings,dodges,charge,recovery,swing,wind,rest,evade,axis,acc,flinch,pick,won;
+    // The director uses the same rig clips, contact fractions and costs as 039.
+    // This pair lives on the saved ravine line, outside the founder's live combat state.
+    const g=GROUND16;
+    let pin=null,groundHits=0,kicks=0,tackles=0,kicking=0;
+    function pinPhase(ph){pin.ph=ph;pin.t=0}
+    function pinStart(d,a,sweep){
+      if(!P.sprint||!P.onGround||hypot(P.vx,P.vz)<3.4||state.bone==='Mateo'||energy<g.tackle||
+         d>3.4||d<.48||cos(P.yaw-a)<.66||abs(enemy.y-P.y)>.8||!cbClear111(enemy))return false;
+      energy-=g.tackle;P.yaw=a;guard=false;opening=0;
+      pin={ph:'lunge',t:0,a,sweep,pk:-1,side:1,period:0,taps:new StrikeTaps16(),recoil:0,count:0,free:false,leave:false};
+      CBS.swish(true);CBS.grunt();return true;
+    }
+    function shift(q,x,z){
+      const y=c117Gy(x,z);
+      if(abs(y-q.y)>.48||coll(x,y+.06,z,P.hw,P.h))return false;
+      q.x=x;q.z=z;q.y=y;return true;
+    }
+    function release(){
+      pin=null;rest=.44;stun=0;wind=0;recovery=.18;
+    }
+    function pinHit(kick){
+      pin.recoil=1;groundHits++;if(kick)kicks++;
+      foe=max(0,foe-1);kick?CBS.blunt():CBS.punch();
+      close.pulse(kick?.61:.4,kick?.27:.47,kick?104:78);
+    }
+    function pinTick(dt){
+      const T=pin;T.t+=dt;T.recoil=max(0,T.recoil-dt*4.2);P.yaw=T.a;
+      const dx=-sin(T.a),dz=-cos(T.a),d=dist(P,enemy),stick=hypot(inp.mx,inp.mz);
+      if(stick<.3)T.free=true;
+      if(pressed.has(1)||T.free&&stick>.72&&T.ph==='mount'){T.leave=true;T.taps.clear();T.foot=false}
+      else if(!T.leave){
+        if(pressed.has(7))T.taps.add(false,energy);
+        if(pressed.has(2))T.taps.add(true,energy);
+      }
+      if(T.ph==='lunge'){
+        const run=min(max(0,d-.53),dt*7.65);
+        shift(P,P.x+dx*run,P.z+dz*run);
+        if(T.t>=.16&&dist(P,enemy)<.78&&cbClear111(enemy)){
+          pinPhase('fall');wind=0;tackles++;CBS.grunt();close.pulse(.38,.24,76);
+        }else if(T.t>.48){release();exposed=recovery=.56}
+        return;
+      }
+      if(T.ph==='fall'){
+        const k=unit(T.t/g.fall),carry=dt*2.18*(1-k),turn=T.sweep?carry*.67:0;
+        shift(enemy,enemy.x+dx*carry-dz*turn,enemy.z+dz*carry+dx*turn);
+        shift(P,enemy.x-dx*(.53-.24*k)+dz*(T.sweep?.19:0)*k,enemy.z-dz*(.53-.24*k)-dx*(T.sweep?.19:0)*k);
+        if(T.t>=g.fall){
+          if(dist(P,enemy)>1.35||!cbClear111(enemy)){release();return}
+          pinPhase('mount');CBS.blunt();noiseHit(.2,.28,132);close.pulse(.74,.31,125);
+          foe=max(0,foe-1);T.recoil=1;
+        }
+        return;
+      }
+      if(T.ph==='mount'){
+        energy=max(0,energy-g.drain*dt);
+        if(T.pk>=0){
+          const old=T.pk;T.pk+=dt*(T.taps.n?1.28:1)/T.period;
+          if(old<.58&&T.pk>=.58&&foe>0)pinHit(false);
+          if(T.pk>=1||T.taps.n&&T.pk>=.76)T.pk=-1;
+        }
+        if(T.leave||!foe||T.t>=g.pin||energy<=0){T.taps.clear();pinPhase('rise');return}
+        if(T.t>=.28&&T.pk<0&&T.taps.n){
+          if(T.taps.take()===2){T.foot=energy>=g.foot;pinPhase('rise')}
+          else if(energy>=g.hand){
+            energy-=g.hand;T.pk=0;T.period=T.count++?g.chain:g.punch;T.side*=-1;CBS.swish(false);
+          }
+        }
+        return;
+      }
+      if(T.ph==='rise'){
+        if(d<.76)shift(P,P.x-dx*dt*.74,P.z-dz*dt*.74);
+        if(T.t<g.rise)return;
+        if(T.foot&&foe){energy-=g.foot;T.period=g.kick;T.quick=false;T.hit=false;pinPhase('kick');CBS.swish(true)}
+        else pinPhase('stand');
+        return;
+      }
+      if(T.ph==='kick'||T.ph==='punch'){
+        if(T.taps.n)T.t+=dt*.24;
+        const foot=T.ph==='kick',k=T.t/T.period;
+        if(!T.hit&&k>=(foot?.55:.58)){
+          T.hit=true;
+          if(foe&&d<1.55&&cbClear111(enemy))pinHit(foot);
+        }
+        if(k>=1||T.taps.n&&k>=.76){
+          const action=T.taps.take(),next=action===2,cost=next?g.foot:g.hand;
+          if(action&&foe&&energy>=cost){
+            energy-=cost;T.period=next?g.quickKick:g.chain;T.quick=true;T.hit=false;
+            T.side*=-1;pinPhase(next?'kick':'punch');CBS.swish(false);
+          }else pinPhase('stand');
+        }
+      }else if(T.t>.52)release();
+    }
+    function pinDraw(h){
+      const T=pin,t=T.t,ph=T.ph;
+      const fall=ph==='lunge'?0:ph==='fall'?smooth(t/g.fall):ph==='stand'&&foe?smooth(1-t/.52):1;
+      const low=ph==='rise'?1-smooth(t/g.rise):ph==='kick'||ph==='stand'?0:fall;
+      actor('player',P,T.a,'pin16',0);
+      actor('Wanderer',enemy,T.a+PI+(T.sweep?.82:0)*fall,'down16',fall);
+      const a=T.a+(.63+(T.sweep?.36:0))*fall, r=3.4-.82*fall;
+      target.x=(P.x+enemy.x)*.5;target.z=(P.z+enemy.z)*.5;target.y=P.y+1.08-.65*fall+.13*(1-low);
+      let reach=r;
+      for(let j=.45;j<r;j+=.2)if(cameraBlocked63(target.x+sin(a)*j,target.y+j*.65,target.z+cos(a)*j)){reach=max(.68,j-.25);break}
+      h.camera(target.x+sin(a)*reach,target.y+1.32+.71*fall,target.z+cos(a)*reach,target);
+    }
+    C117_POSE.pin16=(A,D)=>{
+      const T=pin;if(!T)return;
+      const ph=T.ph,t=T.t;
+      if(ph==='lunge'){an119Apply(A,null,T.sweep?'reap16':'tackle',t,1,null,D);return}
+      if(ph==='kick'){an119Apply(A,null,T.quick?'instep16':'stomp',t/T.period,1,null,D);return}
+      if(ph==='stand'){an119Apply(A,null,'guard',0,1,null,D);return}
+      const kneel=ph==='fall'?smooth(t/g.fall):ph==='rise'?1-smooth(t/g.rise):1;
+      C117_POSE.kneel(A,D);A.P0[0]=D.legLen*(1-.49*kneel);
+      for(let j=0;j<4;j++)A.legs[j]*=kneel;
+      if(ph==='fall'||ph==='mount'&&t<.28)an119Apply(A,null,T.sweep?'turnfall16':'tacklefall',ph==='fall'?.6*kneel:.6+.4*t/.28,1,null,D);
+      else if(ph==='rise'){A.T1[0]=-.62*kneel;A.la=1.2*kneel;A.ra=.9*kneel;A.rf=1.2*kneel;A.H1[0]=-.3}
+      else an119Apply(A,null,T.side>0?'hook16':'mount',ph==='punch'?t/T.period:max(0,T.pk),1,null,D,T.side<0);
+    };
+    C117_POSE.down16=(A,D,k)=>{
+      const T=pin;if(!T)return;
+      A.P0[0]=mix(D.legLen,.18,k);A.P0[1]=1.5*k;
+      A.T1[0]=-.26*(1-k)-.23*T.recoil;A.T1[2]=T.side*T.recoil*.23;
+      A.H1[1]=T.side*T.recoil*.62;A.H1[0]=-.33*k;
+      A.legs=brace;A.la=.93;A.ra=.88;A.lz=-.42;A.rz=.56;A.lf=.44+k;A.rf=.31+.95*k;
+    };
+    C117_POSE.boot16=(A,D,k)=>an119Apply(A,null,'kick',k,1,null,D);
     function fight(retry){
-      enter('paleFight');state.knife='Lisuna';state.bone='dirt';state.injury=1;
+      enter('paleFight');pin=null;groundHits=kicks=tackles=kicking=0;state.knife='Lisuna';state.bone='dirt';state.injury=1;
       opening=counters=blocks=guardTime=hitAt=stun=0;exposed=0;counter=heavy=false;energy=100;hp=4;foe=6;motion.attack='rakeRight';guard=false;swings=dodges=0;charge=-1;recovery=swing=wind=evade=acc=flinch=pick=won=0;rest=2;
       along(enemy,-4.6);if(!retry)checkpoint(phase);
-      controls([['Step',4],['Guard',6],['Strike',7],['Bone',3]]);
+      controls([['Step',4],['Guard',6],['Strike',7],['Kick',2],['Back off',1],['Bone',3]]);
       ctx.travel(phase,enemy,{chapter:'Mateo · First encounter',goal:'Survive the Pale One',hint:'Y / E · Take the bone or fight barehanded',
         from:startFight,free:true,founder:true,tod:.59,hold:()=>true,
         actor(h,speed){
+          if(pin){pinDraw(h);return}
+          if(kicking>0){actor('player',P,P.yaw,'boot16',1-kicking/.55,state.bone==='Mateo'?bone:null);return}
           const pose=pick>0?'kneel':evade>0?'evade16':flinch>0?'stagger16':exposed>0?'overreach16':swing>0||guard||hitAt>0?'guard16':null;
           actor('player',P,P.yaw,pose,evade>0?axis:hitAt>0?-.38*unit(hitAt/.28):sin(PI*unit(swing/.38)),state.bone==='Mateo'?bone:null,speed);
         },
         cast(){
-          actor('Wanderer',enemy,c117Yaw(P.x-enemy.x,P.z-enemy.z),foe<=0?'lie':stun>0?'stagger16':null,stun>0?unit(stun/.41):unit(1-wind/.66),null,foe>0&&rest<=0&&!wind?1:0);
+          if(!pin)actor('Wanderer',enemy,c117Yaw(P.x-enemy.x,P.z-enemy.z),foe<=0?'lie':stun>0?'stagger16':null,stun>0?unit(stun/.41):unit(1-wind/.66),null,foe>0&&rest<=0&&!wind?1:0);
           drawBone();lamp(P);
         },
         tick(dt,p,leg){
           age+=dt;clock+=dt;acc+=dt;
           while(acc>=1/30){acc-=1/30;combat(1/30);pressed.clear()}
+          leg.freeze=!!pin;
           leg.goal='Mateo  '+hp+'/4   ·   Pale One  '+foe+'/6   ·   Stamina '+Math.floor(energy);
-          leg.hint=exposed>0?'Open · Step out for 26 stamina':foe<=0&&state.bone==='dirt'?'Y / E · Keep the fallen bone':foe<=0?'Catch your breath':opening>0?'RT / F · Counter now':wind>0?(wind<.25?'Step now · LB / RB':'LT / Shift · Guard     LB RB / Q R · Dodge'):
-            state.bone==='dirt'&&dist(P,drop)<2.3?'Y / E · Take bone    RT / F · Punch':'LT / Shift · Stance    RT / F · Tap or hold to strike';
+          leg.hint=pin?(pin.ph==='mount'||pin.ph==='fall'?'RT · Punch    X · Rise and kick    B · Back off':pin.ph==='kick'||pin.ph==='punch'?'RT / X · Follow up    B · Back off':'Recover your footing'):exposed>0?'Open · Step out for 26 stamina':foe<=0&&state.bone==='dirt'?'Y / E · Keep the fallen bone':foe<=0?'Catch your breath':opening>0?'RT / F · Counter now':wind>0?(wind<.25?'Step now · LB / RB':'LT / Shift · Guard     LB RB / Q R · Dodge'):
+            state.bone==='dirt'&&dist(P,enemy)>1.7?'Run + RT · Tackle    Run + X · Reap    Y · Bone':'LT · Guard    RT · Strike    X · Kick';
           if(hp<=0)return 'dead';
           if(won>(state.bone==='dirt'?2:.9))return 'alive';
         }
@@ -441,6 +570,8 @@ HH.firstEncounter=(()=>{
     }
     function combat(dt){
       if(hp<=0)return;
+      if(pin){pinTick(dt);return}
+      kicking=max(0,kicking-dt);
       if(pressed.has(3)&&state.bone==='dirt'&&dist(P,drop)<2.3){pick=.34;state.bone='Mateo';noiseHit(.11,.1,740)}
       pick=max(0,pick-dt);
       if(foe<=0){won+=dt;return}
@@ -462,6 +593,10 @@ HH.firstEncounter=(()=>{
         const x=P.x+(axis?cos(a)*axis:sin(a))*dt*2.45,z=P.z+(axis?-sin(a)*axis:cos(a))*dt*2.45;
         if(!coll(x,P.y+.05,z,P.hw,P.h)&&abs(c117Gy(x,z)-P.y)<.55){P.x=x;P.z=z}
       }
+      if((pressed.has(7)||pressed.has(2))&&!opening&&recovery<=0&&charge<0&&!pick&&pinStart(d,a,pressed.has(2)))return;
+      if(pressed.has(2)&&recovery<=0&&charge<0&&energy>=g.foot){
+        energy-=g.foot;guard=heavy=counter=false;kicking=recovery=.55;hitAt=.3;swings++;CBS.swish(true);
+      }
       if(pressed.has(7)&&recovery<=0&&charge<0){
         charge=0;counter=opening>0;opening=0;guard=false;
       }
@@ -477,10 +612,11 @@ HH.firstEncounter=(()=>{
         hitAt=max(0,hitAt-dt);
         if(!hitAt){
           swing=.38;
-          const armed=state.bone==='Mateo';
-          if(d<(counter?2.12:armed?2:1.61)&&abs(P.y-enemy.y)<1.3&&cos(P.yaw-a)>.4&&lawLOS(P.x,P.y+1,P.z,enemy.x,enemy.y+1,enemy.z)){
+          const armed=state.bone==='Mateo'&&!kicking;
+          if(d<(kicking?1.94:counter?2.12:armed?2:1.61)&&abs(P.y-enemy.y)<1.3&&cos(P.yaw-a)>.4&&lawLOS(P.x,P.y+1,P.z,enemy.x,enemy.y+1,enemy.z)){
             foe=max(0,foe-1-Number(armed)-Number(heavy||counter));
             noiseHit(.13,.22,heavy||counter?170:390);close.pulse(heavy||counter?.64:.28,.3,105);
+            if(kicking){kicks++;stun=.29;rest=.32;wind=0;CBS.blunt()}
             if(counter)counters++;
             if(heavy||counter){wind=0;rest=.42;stun=.4;exposed=0}
             if(!foe)return;
@@ -647,7 +783,7 @@ HH.firstEncounter=(()=>{
         return .17;
       },()=>{
         enter('end');state.leg='complete';state.complete=true;
-        ctx.direct(null);live=lead=null;ui.remove();
+        delete C117_POSE.pin16;delete C117_POSE.down16;ctx.direct(null);live=lead=null;ui.remove();
         window.removeEventListener('keyup',keyup,true);window.removeEventListener('blur',reset);
         ctx.finish();
       });

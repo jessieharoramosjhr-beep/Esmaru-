@@ -74,3 +74,10 @@ The Node ground-combat and close-combat checks, build and syntax passed. Supplie
 
 [S] Jessie was tapping punch and kick rapidly in the clip and wants multiple takedowns, punches, kicks and reactions. Prioritize the first three.
 [G] The fast sequence follows the player's taps. Running RT drives through the shoulder. Running X turns the hip and reaps the leg. One fresh input can wait through a landing or recovery. No automatic sequence. The first punch lasts 550 ms, then a 380 ms alternating hook or straight. An initial 690 ms stomp can feed a 490 ms instep kick. B drops the queue. Stamina still limits the string. The Node test checks five extra inputs only buffer one punch and a separate X pair reaches the faster second kick. Builds on 86af79a.
+
+## Press timing correction and the ravine
+
+[S] Jessie clarified the hits match the individual button presses. Run and press hit to tackle. No extra input. This replaces the single follow-up limit in the previous checkpoint.
+[G] 055zzz1 now dispatches a valid sprint tackle on the physical press, before a release or heavy threshold. 039 and 055zzzg share the cost, timing and motion clips. StrikeTaps16 records individual RT and X presses in order up to the cost the player can afford. A second press advances the recovery after contact. Holding a button never pays for more strikes. B cancels the remaining inputs, as does the pin expiring. Targets can move out of reach. The pin stays in the ravine and uses the island camera, the same pair of actors and the ground under them. The Pale resumes its captured movements when free.
+
+Run PIN=1 node tests/first-encounter.cjs for the fight checkpoint, then run without PIN to check the through route. The first pad run caught the shoulder, took two strikes and backed off, then missed the second run-up while A was still jumping on restart. Updated the test to wait for grounded movement after retry and check three presses. The updated ground-combat Node check passes. Build and syntax passed. Browser check underway.

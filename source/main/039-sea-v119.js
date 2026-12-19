@@ -499,6 +499,24 @@ function br119Display(dt) {
 /* ---------- 4. the tackle and 5. blows on the ground ---------- */
 // Shared with the ravine fight. Times in seconds, hit points on the animation clock.
 const GROUND16 = { fall:.56, rise:.72, punch:.55, kick:.69, chain:.38, quickKick:.49, pin:1.65, drain:22, tackle:32, hand:10, foot:14 };
+// One bit per new press, oldest first. Even a full stamina bar pays for at
+// most ten punches. A held button never enters twice. Drop on disengagement.
+class StrikeTaps16 {
+  constructor(){this.clear()}
+  clear(){this.bits=this.n=this.cost=0}
+  add(foot,energy){
+    const cost=foot?GROUND16.foot:GROUND16.hand;
+    if(this.n>=10||energy<this.cost+cost)return;
+    if(foot)this.bits|=1<<this.n;
+    this.n++;this.cost+=cost;
+  }
+  take(){
+    if(!this.n)return 0;
+    const foot=this.bits&1;
+    this.bits>>>=1;this.n--;this.cost-=foot?GROUND16.foot:GROUND16.hand;
+    return foot?2:7;
+  }
+}
 function br119PinCost(e) { return e.type==='husk' ? GROUND16.tackle : 16; }
 function br119Contact(e,r) {
   return !!e && !e.hidden && !e.dead && e._dyT===undefined && Math.abs(e.y-P.y)<.85 &&
@@ -519,7 +537,7 @@ function br119TackleTarget() {
 function br119TryTackle(kick) {
   if (BR119.tk) return false; const e = br119TackleTarget(); if (!e) return false;
   const d = Math.hypot(e.x - P.x, e.z - P.z) || 1;
-  BR119.tk = { e, sweep:!!kick, ph: 'lunge', t: 0, ux: (e.x - P.x) / d, uz: (e.z - P.z) / d, hits: 0, pk: -1, side: 1, cool: 0 };
+  BR119.tk = { e, taps:new StrikeTaps16(), sweep:!!kick, ph: 'lunge', t: 0, ux: (e.x - P.x) / d, uz: (e.z - P.z) / d, hits: 0, pk: -1, side: 1, cool: 0 };
   if (!isCreative()) P.stam = Math.max(0, P.stam - br119PinCost(e));
   try { CBS.swish(true); CBS.grunt(); } catch (_) {}
   CB.recent = 4; CB.lock = CB.lock || e;
@@ -561,30 +579,24 @@ function br119Beat(e, dmg) {
 function br119Downed(e) { return !!(e && !e.dead && e._dyT === undefined && !e.hidden && (e.brawl && e.brawl.ko > 0 || e.ko72 || e.knT > .3 || e.down72)); }
 function br119GroundTarget() { let best = null, bs = 1e9; for (const e of ents) { if (!br119Downed(e) || FIGHT106.on && FIGHT106.e === e || !(e.type === 'villager' || e.type === 'wanderer' || e.type === 'husk') || !br119Adult(e) && e.type === 'villager' || e.carried63 || e.hold63) continue;
   const d = Math.hypot(e.x - P.x, e.z - P.z); if (d > 1.9 || !br119Contact(e,1.9)) continue; const f = (-Math.sin(P.yaw) * (e.x - P.x) - Math.cos(P.yaw) * (e.z - P.z)) / (d || 1); if (f < .3 && d > .9) continue; if (d < bs) { bs = d; best = e; } } return best; }
-// Buffer only one deliberate press. The locked target must still be in reach at contact.
 function br119Press(T,kick){
-  if(!T||T.wantUp&&T.ph!=='rise')return;
-  if(T.ph==='mount'&&T.t>=.28&&T.pk<0) {
-    if(kick){T.wantUp=T.kick=true}
-    else br119MountPunch();
-  }else if(T.ph==='mount'||T.ph==='fall'||T.ph==='rise'&&T.kick||T===BR119.gnd){
-    T.next=kick?'foot':'hand';
-  }
+  if(!T||T.wantUp&&!T.kick)return;
+  T.taps.add(kick,isCreative()?Infinity:P.stam);
 }
-function br119TryGround(kick,quick=false) {
+function br119TryGround(kick,quick=false,taps=null) {
   if (BR119.gnd || BR119.tk || cbWeapon() || CB.swing || CB.dodge) return false;
   /* a standing fighter in reach takes the blow first */
   try { const t = cbTarget(1.9); if (t && !br119Downed(t) && fightActive75(t)) return false; } catch (_) {}
   const e = br119GroundTarget(); if (!e) return false;
   const cost=kick ? GROUND16.foot : GROUND16.hand;
   if(!isCreative() && P.stam<cost)return false;
-  BR119.gnd = { e, quick, t:0, kick:!!kick, hit:false,
+  BR119.gnd = { e, taps:taps||new StrikeTaps16(), quick, t:0, kick:!!kick, hit:false,
     dur:kick ? (quick?GROUND16.quickKick:GROUND16.kick) : (quick?GROUND16.chain:GROUND16.punch) };
   if (!isCreative()) P.stam -= cost;
   try { CBS.swish(false); } catch (_) {} CB.recent = 3; return true;
 }
 function br119GroundTick(dt) {
-  const G = BR119.gnd; if (!G) return; G.t += dt; const e = G.e;
+  const G = BR119.gnd; if (!G) return; G.t += dt*(G.taps.n?1.24:1); const e = G.e;
   if (!e || e.dead && e._dyT === undefined) { BR119.gnd = null; return; }
   const d = Math.hypot(e.x - P.x, e.z - P.z); if (d > 1.05 && G.t < .25) { const u = Math.min(1, (d - 1) / d) * dt * 3.2; try { moveBody(P, (e.x - P.x) * u, 0, (e.z - P.z) * u, P.hw, P.h); } catch (_) {} }
   if (!G.hit && G.t >= G.dur * (G.kick?.55:.58)) { G.hit = true;
@@ -593,14 +605,14 @@ function br119GroundTick(dt) {
     try { G.kick ? CBS.blunt() : CBS.punch(); if (PAD.on) rumble(.5, .35, 110); } catch (_) {} VB.hs = Math.max(VB.hs || 0, .04); BR119.shake = Math.max(BR119.shake, .35);
     try { burstCol(e.x, e.y + .3, e.z, [.6, .1, .08], 2, 1.4); } catch (_) {}
     br119Beat(e, dmg); addXP('martial', 1); }
-  if (G.t >= G.dur || G.hit && G.next && G.t>=G.dur*.8) {
+  if (G.t >= G.dur || G.hit && G.taps.n && G.t>=G.dur*.76) {
     BR119.gnd=null;
-    if(G.next && br119Contact(e,1.65) && br119GroundTarget()===e)br119TryGround(G.next==='foot',true);
+    if(G.taps.n && br119Contact(e,1.65) && br119GroundTarget()===e)br119TryGround(G.taps.take()===2,true,G.taps);
   }
 }
 function br119MountPunch() { const T = BR119.tk; if (!T || T.ph !== 'mount' || T.t < .28 || T.pk >= 0 || T.wantUp || !br119Contact(T.e,1.45)) return;
   if(!isCreative()){if(P.stam<GROUND16.hand)return;P.stam-=GROUND16.hand}
-  T.next=null;T.period=T.hits?GROUND16.chain:GROUND16.punch;T.pk = 0; T.side = -T.side; T.landed = false; try { CBS.swish(false); } catch (_) {} }
+  T.period=T.hits?GROUND16.chain:GROUND16.punch;T.pk = 0; T.side = -T.side; T.landed = false; try { CBS.swish(false); } catch (_) {} }
 function br119TackleTick(dt) {
   const T = BR119.tk; if (!T) return; T.t += dt; const e = T.e;
   if (T.ph!=='rise' && (!e || e.hidden || e.dead || e._dyT!==undefined || T.ph==='mount'&&!br119Contact(e,1.6))) { if (T.ph === 'mount' || T.ph === 'fall') { T.ph = 'rise'; T.t = 0; T.e = e && !e.hidden ? e : null; } else { BR119.tk = null; return; } }
@@ -617,14 +629,17 @@ function br119TackleTick(dt) {
     /* stay over them; they stay down while you are on top */
     if (e) { const ox = e.x - T.ux * .28, oz = e.z - T.uz * .28, k = Math.min(1, dt * 6); mv((ox - P.x) * k, (oz - P.z) * k); if (!e.dead) { e.knT = Math.max(e.knT || 0, .9); e.stunT = Math.max(e.stunT || 0, .9); e.wind = 0; if (e.brawl && e.brawl.st !== 'ko') { e.brawl.st = 'stagger'; e.brawl.t = Math.max(e.brawl.t || 0, .9); } } }
     if(e.type==='husk' && !isCreative())P.stam=Math.max(0,P.stam-GROUND16.drain*dt);
-    if (T.pk >= 0) { T.pk += dt / T.period; if (!T.landed && T.pk >= .58 && e && !e.dead) { T.landed = true; T.hits++;
+    if (T.pk >= 0) { T.pk += dt*(T.taps.n?1.28:1)/T.period; if (!T.landed && T.pk >= .58 && e && !e.dead) { T.landed = true; T.hits++;
         const dmg = 11 + (skill('strength') || 0) * 1.3; try { cbReact(e, [T.ux, T.uz], 1.0, 'head', { chin: true }); CBS.punch(); if (PAD.on) rumble(.55, .4, 120); buzz(14); } catch (_) {}
         VB.hs = Math.max(VB.hs || 0, .045); BR119.shake = Math.max(BR119.shake, .45); e.hurt = .3; try { burstCol(e.x, e.y + .35, e.z, [.65, .1, .08], 2, 1.4); } catch (_) {}
         if (e.brawl && !(e.brawl.ko > 0)) { e.brawl.hp -= dmg; try { fireCombatHit102(P, e, { zone: 'head', damage: dmg, weapon: 'fists', item: 'fist', heavy: false, blocked: false, parried: false, lethal: false, move: 'ground' }); } catch (_) {} if (e.brawl.hp <= 0) { try { cbKO(e); } catch (_) {} } }
         else if (br119Downed(e) || e.brawl) br119Beat(e, dmg); else { e.hp = (e.hp ?? e.def.hp ?? 20) - 1.6; if (e.hp <= 0) { try { killEnt(e); } catch (_) {} } }
         addXP('martial', 1); }
-      if (T.pk >= 1 || T.landed && T.next && T.pk>=.83) T.pk = -1; }
-    if(T.pk<0 && T.next && T.t>=.28){const foot=T.next==='foot';T.next=null;br119Press(T,foot)}
+      if (T.pk >= 1 || T.landed && T.taps.n && T.pk>=.76) T.pk = -1; }
+    if(!T.wantUp && T.pk<0 && T.taps.n && T.t>=.28){
+      if(T.taps.take()===2)T.wantUp=T.kick=true;
+      else br119MountPunch();
+    }
     /* the stick gets you up, but only a fresh push: you were holding it forward when you dived */
     if (BR119.stickMag < .3) T.free = true;
     const out = (e.type==='husk' ? T.t>=GROUND16.pin || !isCreative()&&P.stam<=0 : T.t>3.4) || T.free && BR119.stickMag > .7 && T.t > .45 || T.wantUp;
@@ -632,7 +647,7 @@ function br119TackleTick(dt) {
       if(T.kick){ e.knT=Math.max(e.knT||0,1.65);e.stunT=Math.max(e.stunT||0,1.65) }
     }
   } else if (T.ph === 'rise') { if (T.t >= GROUND16.rise) { BR119.tk = null;
-    if(T.kick && br119Contact(e,1.5) && br119GroundTarget()===e && br119TryGround(true))BR119.gnd.next=T.next;
+    if(T.kick && br119Contact(e,1.5) && br119GroundTarget()===e)br119TryGround(true,false,T.taps);
     if (e && e.brawl && !(e.brawl.ko > 0)) { e.knT = Math.max(e.knT || 0, .9); } } }
   else if (T.ph === 'stumble') { const u = Math.min(1, T.t / .7); mv(T.ux * (1 - u) * 3.4 * dt, T.uz * (1 - u) * 3.4 * dt); if (T.t >= .7) BR119.tk = null; }
 }
@@ -643,7 +658,7 @@ HH.on('padTick:gate', function () { try { if (!PAD.on || !running || inMenu || b
   const take = i => { PAD.prev = PAD.prev.slice(); PAD.prev[i] = true; };
   const pinned=BR119.tk||BR119.gnd;
   if(pinned){
-    if(down(1)){pinned.next=null;pinned.wantUp=true;pinned.kick=BR119.tk?false:pinned.kick}
+    if(down(1)){pinned.taps.clear();pinned.wantUp=true;pinned.kick=BR119.tk?false:pinned.kick}
     if(edge(2)){br119Press(pinned,false);take(2)}
     if(edge(0)){br119Press(pinned,true);take(0)}
     return true;
@@ -654,7 +669,7 @@ HH.on('padTick:gate', function () { try { if (!PAD.on || !running || inMenu || b
 } catch (_) {} return true; }, { id: 'padTick:gate@brawl119', owner: 'lead', order: -118 });
 /* input: while you tackle or pin someone the stick is yours to read, not to walk with */
 HH.on('padTick:after', function () { try { const T = BR119.tk; if (!T) { BR119.stickMag = 0; return; } BR119.stickMag = Math.hypot(inp.mx || 0, inp.mz || 0); inp.mx = inp.mz = 0; P.sprint = false;
-  const gp = PAD.on && navigator.getGamepads ? navigator.getGamepads()[PAD.idx] : null; if (gp && T.ph === 'mount') { const b = !!(gp.buttons[1] && gp.buttons[1].pressed); if (b && !T.b1) { T.wantUp = true; T.kick=false; T.next=null; } T.b1 = b; } } catch (_) {} }, { id: 'padTick@brawl119', owner: 'lead', order: 119 });
+  const gp = PAD.on && navigator.getGamepads ? navigator.getGamepads()[PAD.idx] : null; if (gp && T.ph === 'mount') { const b = !!(gp.buttons[1] && gp.buttons[1].pressed); if (b && !T.b1) { T.wantUp = true; T.kick=false; T.taps.clear(); } T.b1 = b; } } catch (_) {} }, { id: 'padTick@brawl119', owner: 'lead', order: 119 });
 addEventListener('keydown', ev => { try { if (BR119.tk && BR119.tk.ph === 'mount' && (ev.code === 'Escape' || ev.code === 'KeyQ' || ev.code === 'Space')) BR119.tk.wantUp = true; } catch (_) {} });
 { const old = body106Recovering; body106Recovering = function (e) { if (e === P && BR119.tk) return true; return old.apply(this, arguments); }; }
 { const old = melee111; melee111 = function (kick, strong, fight) {

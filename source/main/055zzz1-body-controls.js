@@ -123,8 +123,20 @@ const BODYPAD16 = (() => {
     /* LB / RB: shoulders. One steps to its side, both together step back */
     if (pr(4) || pr(5)) { T.sh = t; }
     if (T.sh && t - T.sh > .06) { const l = raw[4] || rl(4), r = raw[5] || rl(5); if (CB.wheel) { if (typeof wheelCycle === 'function') wheelCycle(r ? 1 : -1); } else if (!carrying() && !CB.grap) side(l && r ? 0 : r ? 1 : -1); T.sh = 0; }
+    // Read a sprint tackle on physical contact with the button. Waiting for
+    // release can carry the runner right past the target. Suppress the release.
+    const ground=BR119.tk||BR119.gnd;
+    const foot=pr(2)&&!raw[15],hand=pr(7);
+    let used=false;
+    if((foot||hand)&&!CB.aim&&!carrying()&&!ACT.cur&&!gp.on&&!torchLit()){
+      if(ground){
+        if(!raw[1]){if(hand)br119Press(ground,false);if(foot)br119Press(ground,true)}
+        used=true;
+      }else if(P.sprint&&!CB.grap&&!CB.td&&!CB.choke&&!CB.swing)used=br119TryTackle(foot&&!hand);
+    }
     /* X: foot. Tap kicks on release; held in a fight it is the strong kick */
     if (raw[15] && pr(2)) { T.drX = true; }                                   /* D-pad right + X: speak kindly, no kick */
+    else if (foot&&used) T.x=-1;
     else if (pr(2)) { T.x = t; T.xFired = false; }
     if (T.x >= 0) {
       if (!T.xFired && F && long(2, T.x, HOLD)) { T.xFired = true; L[0] = true; L[5] = true; ST.strong++; }
@@ -132,7 +144,8 @@ const BODYPAD16 = (() => {
       if (raw[2] && T.xFired) L[0] = true;
     }
     /* RT: right hand. Mode at the press: bow loose / throw a carried body (old RT), else strike and work (old X) */
-    if (pr(7)) { T.rt = t; T.rtFired = false; T.rtMode = CB.aim || carrying() ? 7 : F ? 22 : torchLit() ? 1 : 2; if (T.rtMode === 1) TORCH16.rt(); }
+    if(hand&&used)T.rt=-1;
+    else if (pr(7)) { T.rt = t; T.rtFired = false; T.rtMode = CB.aim || carrying() ? 7 : F ? 22 : torchLit() ? 1 : 2; if (T.rtMode === 1) TORCH16.rt(); }
     if (T.rt >= 0) {
       if (T.rtMode === 1) { /* the torch: set alight, nothing else */ }
       else if (T.rtMode === 7 || T.rtMode === 2) L[T.rtMode] = raw[7];

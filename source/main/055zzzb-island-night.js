@@ -434,7 +434,8 @@ HH.islandNight=(()=>{
       if(assist&&stuck>.45)inp.mx=Math.sin((stuck-.45)*5)*.8;
       inp.jump=!!b[0]||(assist&&stuck>.65&&P.onGround)||held.has('Space')||(assist&&inp.mz>.3&&P.onGround&&next.y>P.y+.55&&next.y<P.y+1.6);
       if(trail?.pace<1){inp.mx*=trail.pace;inp.mz*=trail.pace;P.sprint=false}
-      for(let left=dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
+      if(trail?.freeze){P.vx=P.vz=0;P.sprint=false;inp.jump=false}
+      else for(let left=dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
       // If forward movement cannot clear a procedural obstruction, offer a local step
       // past it. Never advance the objective, skip a cutscene, or snap the player unasked.
       const recover=b[3]||held.has('KeyE');

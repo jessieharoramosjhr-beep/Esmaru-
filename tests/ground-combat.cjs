@@ -36,10 +36,10 @@ console.log('PASS tackle eligibility, hostile Pale, pin drain, punch contact, st
 setup();assert.ok(w.br119TryTackle(true));assert.ok(BR119.tk.sweep);
 step(55);const prior=blows;
 w.br119Press(BR119.tk,false);step(5);
-for(let i=0;i<5;i++)w.br119Press(BR119.tk,false);
-step(48);assert.equal(blows-prior,2,'one-slot punch buffer');
+for(let i=0;i<2;i++)w.br119Press(BR119.tk,false);
+step(65);assert.equal(blows-prior,3,'three presses, three contacts');
 mount();w.br119Press(BR119.tk,true);step(32);
 assert.equal(BR119.tk.ph,'rise');w.br119Press(BR119.tk,true);step(30);
 assert.ok(BR119.gnd?.kick);step(20);assert.ok(BR119.gnd?.quick&&BR119.gnd.kick);
 step(38);assert.equal(BR119.gnd,null);
-console.log('PASS low reap, buffered punch pair and fast second kick');
+console.log('PASS low reap, three distinct punches and fast second kick');

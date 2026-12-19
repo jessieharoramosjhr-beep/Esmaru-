@@ -2,6 +2,7 @@ process.env.CHROME||='/usr/bin/chromium';process.env.ISLAND_SEED||='905357006';p
 // Launch the real pending chapter at the ravine checkpoint on a generated island.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('playwright'), pad=require('./xbox-pad.cjs');
+const pin=process.env.PIN==='1';
 const lost=process.env.LOST==='1',secret=lost||process.env.SECRET==='1';
 
 const root=path.resolve('game');
@@ -51,15 +52,15 @@ const server=http.createServer((req,res)=>{
     await press(pad.A);await page.waitForSelector('#screen [data-own16]');
     const story=secret?{...(lost?{lost:true}:{}),told:false,bread:false,knocked:false,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard'}
         :{told:true,bread:true,offered:true,knocked:true,noise:0,warning:'boat',lamp:'shielded',trust:true,cord:'home',post:'alone'};
-    await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg:'ambush',story})})`);
+    await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg:pin?'paleFight':'ambush',story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:240000});
     await page.waitForTimeout(1600);
     const generated=await ev('SEED');
     console.log('Island seed',generated);
     if(process.env.ISLAND_SEED)assert.equal(generated,seed);
-    await require('./encounter-pad.cjs')(page,ev,press,shot);
+    await require(pin?'./ravine-pad.cjs':'./encounter-pad.cjs')(page,ev,press,shot);
     assert.deepEqual(errors,[]);
-    console.log('PASS ambush through refuge, founder restored');
+    console.log(pin?'PASS ravine ground combat':'PASS ambush through refuge, founder restored');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());
