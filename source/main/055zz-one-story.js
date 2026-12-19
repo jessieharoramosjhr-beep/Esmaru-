@@ -13,10 +13,10 @@ const STORY1 = (() => {
   function title() {
     try {
       const b = document.getElementById('newCampaign70'), d = document.getElementById('newDarkPath112');
-      if (b) { const label = 'The Story<small>Valle de la Ceniza · guest or conqueror: what you do decides</small>', sp = b.querySelector('span') || b;
+      if (b) { const label = 'The Story<small>1495 · Valle de la Ceniza</small>', sp = b.querySelector('span') || b;
         if (sp.innerHTML !== label) sp.innerHTML = label;
-        b.dataset.desc94 = 'Castile, after 1449. You come ashore by canoe as steward, with a stolen charter and seven shipmates. Fourteen people already live in Valle de la Ceniza. Ask for a place among them, or take the land the paper gives you: what you say and do decides which story this becomes.';
-        b.setAttribute('aria-label', 'The Story. Valle de la Ceniza. Guest or conqueror: what you do decides.'); }
+        b.dataset.desc94 = '1495. Lisuna knows the sound of the reef. Tonight she hears oars beyond it. Follow her into the hills, then come ashore as Mateo with a stolen charter and seven shipmates. Will you ask for a place here or take it?';
+        b.setAttribute('aria-label', 'The Story. Valle de la Ceniza, 1495. Lisuna hears the first oar.'); }
       if (d && d.style.display !== 'none') { d.style.display = 'none'; d.setAttribute('aria-hidden', 'true'); d.tabIndex = -1; }
       const h = document.getElementById('newHeir1193'), sm = h && h.querySelector('small');
       if (sm && /First Light or the Dark Path/.test(sm.textContent)) sm.textContent = 'Eighteen years on, after the Story';

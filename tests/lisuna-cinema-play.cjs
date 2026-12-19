@@ -74,6 +74,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     };
     await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
     await page.waitForFunction(()=>!document.querySelector('#boot110')&&document.querySelector('#newCampaign70')?.innerText.includes('The Story'),null,{timeout:150000});
+    assert.match(await page.locator('#newCampaign70').innerText(),/1495/);
     assert.ok(await pad.choose(page,'The Story','#screen'));
     await page.waitForSelector('#secondKnock');
     await press(pad.A);await page.waitForSelector('#screen [data-own16]');
@@ -139,6 +140,23 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       const first=await page.locator('#lisunaNight [aria-current=true]').textContent();console.log('first choice',first);
       assert.match(first,/Tap twice on the stone/,'the old signal is offered');
       await shot('cine-strand');
+      const coast=await J(`(()=>{
+        let pale=0,black=0,shoal=0;
+        for(let z=0;z<SZ;z++)for(let x=0;x<SX;x++){
+          const g=g119At(x,z),h=terrainHeights[x+z*SX];
+          if(!g)continue;
+          if(h<SEA&&g.shell>.5)shoal++;
+          if(h>=SEA&&Math.max(g.sand,g.black)>.5){
+            if(g.shell>.5)pale++;
+            if(!g.shell)black++;
+          }
+        }
+        return {pale,black,shoal,linked:G119.linked,error:G119.err,pitch:cinematicFrame69()?.pitch};
+      })()`);
+      console.log('1495 coast',coast);
+      assert.ok(coast.linked&&!coast.error);
+      assert.ok(coast.pale>0&&coast.black>0&&coast.shoal>0);
+      assert.ok(Math.abs(coast.pitch)<.95,'the lens must see the actors across the slope');
       await press(pad.A);
       await page.waitForFunction(()=>/Nothing answers/.test(document.querySelector('#lisunaNight p')?.textContent),null,{timeout:30000});
       assert.equal(await ev('HH.lisunaDays.live().story.strandKnock'),true);

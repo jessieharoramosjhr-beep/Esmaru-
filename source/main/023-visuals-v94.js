@@ -61,7 +61,7 @@ function menu94Build() {
   const take = (sel, icon, title, sub) => { const b = p.querySelector(sel); if (!b) return null; const tip = b.querySelector('small') ? b.querySelector('small').textContent : ''; b.dataset.desc94 = tip;
     if (title) b.innerHTML = ICON94[icon] + `<span>${title}${sub ? `<small>${sub}</small>` : ''}</span>`; col.appendChild(b); return b; };
   const cont = p.querySelector('[data-a=continue]'); if (cont) { const nm = cont.childNodes[0] && cont.childNodes[0].textContent ? cont.childNodes[0].textContent.replace(/^Continue:\s*/, '') : ''; take('[data-a=continue]', 'cont', 'Continue', htmlText67(nm)); }
-  const camp = take('#newCampaign70', 'campaign', 'Valle de la Ceniza', 'First Light'); if (camp) { camp.dataset.desc94 = 'First Light — Castile, after 1449. You leave as steward with a stolen charter. Fourteen people already live in Valle de la Ceniza. Seven shipmates sail with you.'; camp.classList.add('pri'); if (cont) cont.classList.remove('pri'); }
+  const camp = take('#newCampaign70', 'campaign', 'Valle de la Ceniza', 'First Light'); if (camp) { camp.dataset.desc94 = 'First Light — Castile, 1495. You leave as steward with a stolen charter. Fourteen people already live in Valle de la Ceniza. Seven shipmates sail with you.'; camp.classList.add('pri'); if (cont) cont.classList.remove('pri'); }
   const dark112 = take('#newDarkPath112', 'campaign', 'Valle de la Ceniza', 'Dark Path'); if (dark112) dark112.dataset.desc94 = 'Dark Path — the same island, the same people. You see easy land and you mean to take it: settlers, soldiers and the power to rule.';
   if (cont) cont.classList.add('pri');
   take('[data-a=worlds]', 'worlds', 'Your Worlds');

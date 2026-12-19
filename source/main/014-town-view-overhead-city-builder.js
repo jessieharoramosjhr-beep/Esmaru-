@@ -1232,7 +1232,7 @@ function story85BarkFor(e) {
     'Battista': ['Ships return for profit.', 'There is always a way off an island if you are carrying the right thing.'],
     'Inés': ['I did not come here to be a guest.', 'Land in a name I can keep.'],
     'Arkaitz': ['Pay me, I keep the wall.'],
-    'Samuel': ['I left Toledo after the riots of 1449.', 'I can tend a wound. That is not the same as promising a cure.'],
+    'Samuel': ['I was a child when we fled Toledo after the riots of 1449.', 'I can tend a wound. That is not the same as promising a cure.'],
     'Diego': ['If you hear a man speaking Castilian in the trees, you come and get me.']
   };
   let pool = barks[name];

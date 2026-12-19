@@ -463,6 +463,16 @@ function g119Flows(I) { /* fresh lava: from cinder cones on the dry south-west s
     const end = path[path.length - 1]; return { path, sea: !(terrainHeights[end[0] + end[1] * SX] > SEA + 1) }; };
   for (const c of cand) { if (out.length >= 3) break; if (cones.some(k => Math.hypot(k[0] - c[0], k[1] - c[1]) < SX * .14)) continue; const t = trace(c[0], c[1]); if (t.path.length < 28 || !t.sea) continue; cones.push([c[0], c[1]]); out.push({ path: t.path, rope: out.length === 1 }); }
   G119.cones = cones; return out; }
+// Low sheltered shelves collect shell fragments. C.b packs two mutually
+// exclusive beds around byte 128. Existing maps and texture reads suffice.
+function shelf119(se,h,rock,stone,lava,distance){
+  if(rock||stone>.5||lava>.1||h<SEA-5||h>SEA+2||distance>7)return 0;
+  return Math.max(0,Math.min(1,(se-.12)*2.15))*Math.min(1,(h-SEA+6)/3,(8-distance)/3);
+}
+function shell119(x,z){
+  if(!G119.C||x<0||x>=SX||z<0||z>=SZ)return 0;
+  return Math.max(0,(G119.C[(Math.floor(x)+Math.floor(z)*SX)*4+2]-128)/127);
+}
 function g119Build() {
   const I = isl119(), N = SX * SZ; const A = new Uint8Array(N * 4), B = new Uint8Array(N * 4), C = new Uint8Array(N * 4);
   const toSea = g119Dist(true), toLand = g119Dist(false); const flows = G119.flows = g119Flows(I);
@@ -478,7 +488,7 @@ function g119Build() {
     let bs = 0, gs = 0, pc = 0, lv = 0, rk = 0, sg = 0, pb = 0, wet = .5, rp = 0, en = 0, alg = 0;
     if (h > SEA && h < SY) { /* land */
       const Z = zone119(x, z); wet = Z.wet; const sl = slope119(x, z), ds = toSea[i];
-      if (h <= SEA + 2 && ds <= 4) { const w = Math.min(1, (4.5 - ds) / 3); const steep = sl >= 2 || Z.ravine || (se < -.1 && n2 > .74); if (steep) pb = w; else { bs = w; if (ds >= 3 || n2 > .64 || (se > .18 && n1 > .55)) pb = w * .9; } } /* v1.12.5: the 1490s coast is black sand and callao (rounded basalt stones); the gold sand of Las Teresitas was shipped from the Sahara in 1973 */
+      if (h <= SEA + 2 && ds <= 4) { const w = Math.min(1, (4.5 - ds) / 3); const steep = sl >= 2 || Z.ravine || (se < -.1 && n2 > .74); if (steep) pb = w; else { bs = w; if (ds >= 3 || n2 > .64 || (se > .18 && n1 > .55)) pb = w * .9; } } /* v1.12.5: the exposed coast is black sand and callao (rounded basalt stones); the gold sand of Las Teresitas was shipped from the Sahara in 1973 */
       /* v1.12.5: no gold dunes; see above */
       lv = lava[i]; rp = rope[i]; pc = Math.max(pic[i], Z.alt > 1150 && Z.wet < .46 && n1 > .55 ? Math.min(1, (n1 - .55) * 5) : 0) * (1 - lv);
       rk = Z.cliff || sl >= 3 ? 1 : sl >= 2 ? .55 : Z.ridge && Z.wet < .45 ? .35 : 0; rk *= 1 - lv;
@@ -493,7 +503,8 @@ function g119Build() {
     if (h >= 0 && h < SY) try { if (get(x, h, z) === SAND) gs = 1; } catch (_) {} /* v1.12: A.g is where the top block is sand (the waterline row included), so the shader blends sand into grass smoothly instead of switching on the block edge */
     A[o] = clampB(bs); A[o + 1] = clampB(gs); A[o + 2] = clampB(pc); A[o + 3] = clampB(lv);
     B[o] = clampB(rk); B[o + 1] = clampB(sg); B[o + 2] = clampB(pb); B[o + 3] = clampB(wet);
-    C[o] = clampB(rp); C[o + 1] = clampB(en); C[o + 2] = clampB(alg); C[o + 3] = clampB(fdir[i] >= 0 ? fdir[i] : n2); }
+    C[o] = clampB(rp); C[o + 1] = clampB(en); const shell=shelf119(se,h,rk,pb,lv,h>SEA?toSea[i]:toLand[i]);
+    C[o + 2] = 128+Math.round(shell*127-alg*128); C[o + 3] = clampB(fdir[i] >= 0 ? fdir[i] : n2); }
   G119.A = A; G119.B = B; G119.C = C;
   const up = (k, data) => { let t = G119.tex[k]; if (!t) t = G119.tex[k] = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + G119U[k]); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, SX, SZ, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); };
@@ -501,7 +512,7 @@ function g119Build() {
   try { MAP8.terr = null; MM111.terr = null; } catch (_) {} /* the maps paint the shore from this (045) */
 }
 function g119At(x, z) { if (!G119.A) return null; const X = Math.max(0, Math.min(SX - 1, Math.floor(x))), Z = Math.max(0, Math.min(SZ - 1, Math.floor(z))), o = (X + Z * SX) * 4, A = G119.A, B = G119.B, C = G119.C;
-  return { black: A[o] / 255, sand: A[o + 1] / 255, gold: 0, picon: A[o + 2] / 255, lava: A[o + 3] / 255, rock: B[o] / 255, grass: B[o + 1] / 255, pebble: B[o + 2] / 255, wet: B[o + 3] / 255, rope: C[o] / 255, field: C[o + 1] / 255 }; }
+  return { black: A[o] / 255, sand: A[o + 1] / 255, shell: Math.max(0,(C[o+2]-128)/127), gold: 0, picon: A[o + 2] / 255, lava: A[o + 3] / 255, rock: B[o] / 255, grass: B[o + 1] / 255, pebble: B[o + 2] / 255, wet: B[o + 3] / 255, rope: C[o] / 255, field: C[o + 1] / 255 }; }
 
 /* ---------- 3. the shader ---------- */
 const G119GLSL = (W) => `
@@ -539,9 +550,9 @@ vec3 g9rock(G9Q vec3 w,float nr,float coast){vec3 c=mix(vec3(.15,.145,.15),vec3(
 vec3 g9pebble(G9Q vec3 w,float nr){vec3 v=g9v(w.xz*2.4);float dome=1.-v.x*v.x*1.6;vec3 c=mix(vec3(.085,.085,.09),vec3(.24,.23,.22),v.z*v.z)*(.6+.55*max(dome,0.));c=mix(c,c*vec3(1.25,1.05,.8),smoothstep(.8,1.,g9h(floor(w.xz*2.4)+3.))*.5);c=mix(c,vec3(.03,.028,.026),(1.-smoothstep(0.,.12,v.y))*nr);return c;}/* 1.13: callao are dark basalt (brief: rounded cobbles, wet sand #242321), a few rust-weathered; they were pale grey and read as paving */
 vec3 g9cliff(G9Q vec3 w,float nr,float coast){float col=w.x*.85+w.z*.85;float jit=g9n(vec2(floor(col),floor(w.y*.5)))*.35;float cj=abs(fract(col+jit)-.5);
  float band=fract(w.y*.31+g9n(w.xz*.08)*.7);vec3 c=mix(vec3(.13,.125,.13),vec3(.25,.23,.22),g9f(vec2(col*.6,w.y*.9)));c=mix(c,vec3(.45,.2,.12),smoothstep(.88,.91,band)*(1.-smoothstep(.95,.98,band)));
- c*=1.-.55*nr*g9line(cj-.5+.03,.035);c*=1.-.35*nr*g9line(band-.5,.012);float lc=smoothstep(.64,.72,g9f(vec2(col,w.y)*1.2));c=mix(c,mix(vec3(.5,.53,.45),vec3(.8,.55,.15),coast),lc*.55);return c;}
+ c*=1.-.55*nr*g9line(cj-.5+.03,.035);c*=1.-.35*nr*g9line(band-.5,.012);float lc=smoothstep(.64,.72,g9f(vec2(col,w.y)*1.2));c=mix(c,mix(vec3(.5,.53,.45),vec3(.57,.39,.225),coast),lc*.38);return c;}
 vec3 g9grass(G9Q vec3 w,float nr,float wetc){float dry=clamp(smoothstep(.62,.3,wetc)*.8+uG9Dry*(.25+.7*(1.-wetc))-.08+(g9f(w.xz*.12)-.5)*.35,0.,.72);
- vec3 c=mix(mix(vec3(.15,.27,.08),vec3(.25,.35,.11),g9n(w.xz*.33)),mix(vec3(.36,.35,.2),vec3(.3,.28,.17),g9n(w.xz*.4)),dry);c*=.84+.28*g9f(w.xz*1.1);
+ vec3 c=mix(mix(vec3(.116,.208,.128),vec3(.213,.294,.146),g9n(w.xz*.33)),mix(vec3(.36,.35,.2),vec3(.3,.28,.17),g9n(w.xz*.4)),dry);c*=.84+.28*g9f(w.xz*1.1);
  /* 1.13: grass as a sward, not a flat colour: clumps (tussocks) each with their own shade and tint, shadowed gaps with soil
     between them, fine blades laid in the clump's own direction with lit tips, and dead straw blades among the living ones.
     Every scale fades into the next with distance, so far off it settles to the clumps' average colour. */
@@ -565,7 +576,9 @@ float g9wa(){if(uCut<.01&&vUV.x>-.5&&uCamF.y>vP.y+.05){vec3 V=normalize(uCamF-vP
 vec3 ground(vec3 p,vec2 u){wornGate16=0.;vec3 c0=ground0(p,u);wornGate16=1.;if(uG9On<.5)return uPathOn>.5&&vG.w<.5?worn16(c0,vG.y):c0;G9Q vec3 w=${W};float k=-u.x-1.;float sk=vG.w,sl=vG.x;
  G9Q vec2 uv=w.xz/float(SXF);vec4 A=texture2D(uG9A,uv),B=texture2D(uG9B,uv),C=texture2D(uG9C,uv);
  float nr=(1.-smoothstep(16.,46.,vD))*uG9Det;float sea=uG9Sea;float coast=1.-smoothstep(sea+.5,sea+5.,w.y);vec3 c;
- if(w.y<sea-.35&&sk<.5){c=g9seabed(w,nr,B.r,B.g,C.b,A.r);}
+ if(w.y<sea-.35&&sk<.5){c=g9seabed(w,nr,B.r,B.g,max(0.,1.-C.b*1.9922),A.r);
+  float shoal=max(0.,C.b*2.00787-1.00787)*(1.-B.r)*(1.-B.g)*(.95-.95*uG9Gold);
+  c=mix(c,c*vec3(.88,1.39,1.33)+vec3(.014,.08,.066),shoal);}
  else if(sk>.5){c=g9cliff(w,nr,coast);c=mix(c,g9lava(w,nr,0.,0.),A.a*.8);}
  else{G9Q vec2 jq=w.xz+vec2(g9n(w.xz*.62)-.5,g9n(w.xz*.62+17.3)-.5)*1.3+vec2(g9n(w.xz*2.7+5.)-.5,g9n(w.xz*2.7+41.)-.5)*.35;float sdW=smoothstep(.38,.62,texture2D(uG9A,jq/float(SXF)).g+(g9n(w.xz*3.1+9.)-.5)*.2+(g9n(w.xz*8.3+23.)-.5)*.16*(.3+.7*nr));
   /* v1.12 every material's edge, not only the sand's, is read through the same jittered lookup and noise: the map is
@@ -574,7 +587,10 @@ vec3 ground(vec3 p,vec2 u){wornGate16=0.;vec3 c0=ground0(p,u);wornGate16=1.;if(u
   #define G9E(v) smoothstep(.26,.74,(v)+en)
   c=mix(c0,g9grass(w,nr,B.a),k<1.5||k>2.5?.82:.25);float rk=max(G9E(Bj.r),k>1.5&&k<2.5?.7:0.);
   c=mix(c,g9rock(w,nr,coast),rk);c=mix(c,g9picon(w,nr,smoothstep(.3,.9,g9f(w.xz*.05))),G9E(Aj.b));c=mix(c,g9lava(w,nr,C.r,C.a),G9E(Aj.a));
-  float hi=smoothstep(sea+.6,sea+2.,w.y);float bk=max(G9E(Aj.r),sdW);c=mix(c,g9black(w,nr,hi),bk*(1.-uG9Gold));c=mix(c,g9gold(w,nr),bk*uG9Gold);c=mix(c,g9pebble(w,nr),G9E(Bj.b));
+  float hi=smoothstep(sea+.6,sea+2.,w.y);float bk=max(G9E(Aj.r),sdW);float shell=smoothstep(.54,.94,Cj.b)*(1.-Bj.r)*(1.-Bj.b)*(1.-uG9Gold);
+  vec3 grain=g9black(w,nr,hi);
+  vec3 chalk=vec3(.64,.56,.425)*(.72+.24*hi)+grain*.52;
+  c=mix(c,mix(grain,chalk,shell),bk*(1.-uG9Gold));c=mix(c,g9gold(w,nr),bk*uG9Gold);c=mix(c,g9pebble(w,nr),G9E(Bj.b));
   if(Cj.g>.02)c=mix(c,mix(g9picon(w,nr,.2),vec3(.06,.05,.045),.35),G9E(Cj.g));}
  /* worn paths (055zzv) go on last, over this grass, or the grass hides four fifths of the earth (fix, 16 Dec) */
  if(uPathOn>.5&&sk<.5)c=worn16(c,vG.y);
@@ -624,7 +640,7 @@ function g119Relink() {
 function g119Dry() { /* 0 green .. 1 dry, through the year: the dry side greens with the winter rains (Nov-Mar) and dries by late summer. v1.12.11: Jessie saw the
    late-summer grass as gold sand ("the sand is still gold", in the heir's time, which lands in summer): the dry grass is a dull olive straw now, never sand-coloured, and the summer peak is lower. v1.12 (time caves branch): gold sand was still reported
    on the 1400s shore; the dry grass by the sea was still read as sand (olive-yellow on screen), so the straw is darker and greener and never
-   loses all its green, every sand face on land is black basalt sand, and the shallow seabed is grey; gold sand only in the time caves' 2026 */
+   loses all its green, exposed sand is basalt, with pale shell banks in sheltered bays; gold sand only in the time caves' 2026 */
   const y = typeof dayOfYear === 'function' ? dayOfYear() / 8 : 1; const pts = [[0, .2], [.5, .28], [1, .48], [1.6, .66], [2.2, .6], [2.8, .4], [3.2, .2], [3.7, .12], [4, .2]];
   for (let i = 0; i < pts.length - 1; i++) if (y >= pts[i][0] && y <= pts[i + 1][0]) { const t = (y - pts[i][0]) / (pts[i + 1][0] - pts[i][0]); return pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t; } return .3; }
 function g119Frame() {
@@ -643,7 +659,7 @@ function g119Frame() {
 { const _r = render; render = function () { try { g119Frame(); } catch (e) { G119.err = 'frame: ' + (e && e.message || e); } return _r.apply(this, arguments); }; }
 
 /* ---------- 5. walking: soft sand and loose cinder slow you, rough lava more ---------- */
-function g119Walk(x, z) { const g = g119At(x, z); if (!g || P.inWater) return 1; let f = 1; f -= Math.max(g.sand, g.black) * .12 + g.picon * .1 + g.lava * (1 - g.rope) * .26 + g.lava * g.rope * .1 + g.pebble * .18; return Math.max(.66, f); }
+function g119Walk(x, z) { const g = g119At(x, z); if (!g || P.inWater) return 1; let f = 1; f -= Math.max(g.sand, g.black) * (.12+.045*g.shell) + g.picon * .1 + g.lava * (1 - g.rope) * .26 + g.lava * g.rope * .1 + g.pebble * .18; return Math.max(.66, f); }
 { const _kb = kbMove; kbMove = function () { const r = _kb.apply(this, arguments); const f = G119.kbF || 1; if (f >= .999) return r; const l = Math.hypot(r[0], r[1]); const n = l > 1 ? 1 / l : 1; return [r[0] * n * f, r[1] * n * f]; }; }
 { const _up = updatePlayer; updatePlayer = function (dt) {
     if (P.inWater || P.flying || (typeof riding === 'function' && riding()) || IN.on || bmOn) { G119.kbF = 1; return _up.apply(this, arguments); }

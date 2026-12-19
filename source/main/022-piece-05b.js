@@ -623,7 +623,7 @@ const CAPTIONS105={
   'seven-ashore':'Seven came ashore with you. Every one of them knows what you carry.',
   'hand-off':'Willa Reed is waiting at her door. Interact to talk.',
   /* hand-animated moments, docs/PLAN-v106.md table, rows 1-18; the same ids are music tags in soundtrack/hearth-score.js */
-  'ruts':'The wagons leave Castile, after 1449.',
+  'ruts':'Castile, 1495. The wagons roll toward the port.',
   'stained-gold':'Royal gold. The stain does not wash out of the seams.',
   'charter-thumb':'A dead man’s charter. The ink on his name is still wet.',
   'gil-share':'GIL — “You take the name, you take the debt.”',
@@ -806,7 +806,7 @@ HH.on('night:end',function(ev){try{const o=(ev&&ev.outcome)||'safe';const town=B
    Opening lines are brought in line with PLAN-v106 rows 1–8 and 18 (the new action beats).
    Shot tag 'sela-return' stays; the music tag for that shot is now knockerVisit. */
 const CAPTIONS106={
-  'ruts':'The wagons leave Castile, after 1449.',
+  'ruts':'Castile, 1495. The wagons roll toward the port.',
   'stained-gold':'A hand turns the coin. The stain does not wash out.',
   'charter-thumb':'A thumb on the seal. The ink on his name is still wet.',
   'gil-share':'GIL — “You take the name, you take the debt. That was always the bit I liked least.”',

@@ -228,7 +228,11 @@ HH.lisunaDays=(()=>{
       // shrubs allowed. Eye height over the subject, the lens 0.8 to 2.6 m above its own ground: no looking down a slope.
       for(let pass=0;pass<3&&!v;pass++)for(let k=0;k<18&&!v;k++){
         const a=prefer+(k%2?1:-1)*Math.ceil(k/2)*.42,r=d*(k>12?1.3:k>8?.75:1),x=t.x+Math.sin(a)*r,z=t.z+Math.cos(a)*r,y=t.y+hgt,g=c117Gy(x,z);
-        if(y-g>.8&&y-g<2.6&&clearView(x,y,z,t,pass?0:seen,pass<2))v={x,y,z};
+        // At the strand the bottom drops away under the lens. Judge height against
+        // the water surface and subjects, not the floor several metres below.
+        const shore=key==='strand';
+        if(shore&&(Math.abs(Math.cos(a-prefer))<.55||y<SEA+1))continue;
+        if(y-g>.8&&(shore||y-g<2.6)&&clearView(x,y,z,t,pass?0:seen,pass<2))v={x,y,z};
       }
       if(!v){const x=t.x+Math.sin(prefer)*d*.6,z=t.z+Math.cos(prefer)*d*.6;v={x,y:Math.max(t.y+hgt,c117Gy(x,z)+1.2),z}}
       views.set(key,v);
@@ -398,7 +402,7 @@ HH.lisunaDays=(()=>{
         // 19:15, last light (CINEMATIC-EMOTION.md §4). Played 19 Dec: the frame was near black and the three of them lost
         // in the brush. The sun is just down: a low warm light from the side, off the camera's line, picks out their faces
         // and outlines the way the last of the sky does, without making it day. One light, no shadow.
-        { const lb=back+1.2-1.45; c117Light(a.x+u+Math.sin(lb)*2.4,ay+1.3,a.z+v+Math.cos(lb)*2.4,6,[1,.58,.36],.95,false); }
+        { const lb=back-1.24+.8; c117Light(a.x+u+Math.sin(lb)*2.4,ay+1.3,a.z+v+Math.cos(lb)*2.4,6,[1,.67,.44],1.24,false); }
         return;
       }
       if(phase==='dawn'){
@@ -650,7 +654,7 @@ HH.lisunaDays=(()=>{
         // Far enough back to hold both of them, however far from her Lisuna stopped.
         at3(SEEN[0],P.x,P.y+1.15,P.z);at3(SEEN[1],x,y+.25,z);
         view(h,'strand',at3(T,(x+P.x)/2,(y+P.y)/2+.66,(z+P.z)/2),
-          Math.max(3.2,Math.hypot(x-P.x,z-P.z)*.62+2.1),1.95,a+Math.PI/2,.4,2);
+          Math.max(3.2,Math.hypot(x-P.x,z-P.z)*.62+2.1),1.42,a+Math.PI/2,.46,2);
       },id==='spring'?.46:.52);
       const cape=['Cover her face with your cape.',()=>{story.strand='cape';strandAfter(id)}],
         sit=['Sit with her until the tide turns.',()=>{story.strand='sat';strandAfter(id)}];
@@ -658,7 +662,7 @@ HH.lisunaDays=(()=>{
       // answers it: the control that meant the friendship gets no reply (docs/CINEMATIC-EMOTION.md §3.8).
       const tap=['Tap twice on the stone beside her.',()=>{
         story.strandKnock=true;knock({x:s.x+.5,y:c117Gy(s.x+.5,s.z+.5),z:s.z+.5});
-        scene('The first strand','Lisuna','Two taps on the stone, the way we always did. I wait for the answer.\n\nThe sea comes up the black sand and goes back. Nothing answers. Nothing is going to.','grief',[cape,sit]);
+        scene('The first strand','Lisuna','Two taps on the stone, the way we always did. I wait for the answer.\n\nA wave smooths the boot prints away. Nothing answers. Nothing is going to.','grief',[cape,sit]);
       }];
       scene('The first strand','Lisuna','Boot prints. More than I can count, all round her, and the drag of the boat.\n\nTwo knots of my cord are still on her wrist. One has almost worked loose. She came down to the sand because I was on it.','grief',[
         ...(story.knocked||story.foldKnock?[tap]:[]),cape,sit
@@ -951,7 +955,7 @@ HH.lisunaDays=(()=>{
         story.asha==='asha'?'“Lina has Asha’s arm in the sameli smoke. Asha won’t say who did it. Lina says she looks at you when she doesn’t say it.”':
         '“Hold out your arm.”\n\nI don’t.\n\n“Don’t lie to the keeper of names, Lisuna. I can smell the cloth.”';
       const feet=story.track?(story.strand?'\n\nI tell her how we used to walk in one set of footprints. “I know,” she says. “You came home with four dirty feet.”':'\n\n“I used to know you’d both been out,” she says. “One set of prints. Four dirty feet.”'):'';
-      const lost=story.strand?'\n\nI tell her about the black sand. She closes her eyes. “Then she isn’t missing. I will move her name.”':'\n\nShe doesn’t ask about Aulinai. She sets the bread out anyway. Two pieces.';
+      const lost=story.strand?'\n\nI tell her about the two knots on Aulinai’s wrist. She closes her eyes. “Then she isn’t missing. I will move her name.”':'\n\nShe doesn’t ask about Aulinai. She sets the bread out anyway. Two pieces.';
       const told=story.asha==='safe'?HH.lisunaTalk?.coda('ending',story)||'':'';
       scene('Three nights','Ralena',fold+told+lost+feet,'grief',[
         ['Follow the Castilian from the first landing',()=>{remember();encounter()}]

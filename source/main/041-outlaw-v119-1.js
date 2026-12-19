@@ -9,7 +9,7 @@
       and what is true right now (the hour, rain, the cloud, the sea on your clothes, blood on your hands, a blade out, what you carry,
       where First Light stands, what you have done to them). Keilan speakers use the island language through the existing tongue system,
       so ambient talk teaches words. The social menu's replies, greetings, the news and neighbour conversations are rewritten to belong to the
-      island in the 1450s (no apple orchards, ale houses or frozen wells).
+      island in the 1490s (no apple orchards, ale houses or frozen wells).
    2. Fixes found in play (FX3), each listed in the handoff.
    3. Speed (PF3): the wild horses were 372 draw calls a frame at 60 to 100 m; they now step down in detail with distance and stop past the haze.
    4. Detail (DT3): the settlers' trees near the colony were the old blocky oak, beech and birch; they are now figs and almonds built like the

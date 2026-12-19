@@ -1,0 +1,27 @@
+# Esmaru in 1495
+
+[S] Jessie chose the 1490s after European contact in the Caribbean, a fictional island blending the Caribbean and the Canaries, and one art direction across gameplay and cinema. The three supplied boards establish a low forest horizon, blue shadow, warm faces and a clear silhouette at contact.
+
+[G] The campaign opens in 1495, three years after Columbus's first Caribbean voyage. The year is a production choice. Esmaru has its own history of visitors, raids and sickness. Lisuna is at home here before the ship comes into view. No documented expedition visits this island. The Keilan have their own language and history. Do not borrow the identity or ceremonies of a particular Caribbean or Canarian people.
+
+[S] [Virgin Islands National Park, Nature](https://www.nps.gov/viis/learn/nature/index.htm) describes mountainous land falling sharply to beaches, seagrass and reefs, with both dry and moist forest. [The weather research](CANARY-YEAR.md) records the trade winds, cloud belt and winter Atlantic swell. [Island references](island/PHOTO-BRIEF.md) document volcanic rock and steep coastal relief. [The plant record](INVASIVES.md) distinguishes arrival dates from actual establishment.
+
+[G] Retain the peak, ravines, cultivated slopes and dark exposed beaches. Give low sheltered bays shell sand over a light seabed, blue-green water with seagrass and a quieter wash. Rock, reef and steep ravine mouths stay dark. A light bed is a clue to the gentler landing, never a guarantee of safe water. The coastal mask, colour, walking resistance and attenuation are invented tuning. Keep imported golden dune sand in the modern time cave. The new date does not populate fields with every crop carried across the Atlantic.
+
+## One light across the island
+
+[G] Start with basalt, umber, chalk and muted leaf green. Reserve clear turquoise for sun over a shallow bed. Warm ochre catches skin, worn cloth and wood. Give leaves a cooler underside. Let the same sky put blue in the shadows of a face, a roof and the forest. As dusk falls, keep enough reflected light to read the hands against the trees. Dread and fog can shorten sightlines. Fire is a local source of warmth. Avoid changing the palette when the camera changes hands.
+
+## Continuity
+
+[G] Preserve the actual date of the Toledo riots. Samuel was a child then. His family fled, and he trained later. Retain historical citations and the original titles of costume plates. Keep existing save identifiers, island seeds, calendar length, family ages and the modern cave distinct from the campaign year.
+
+## Handoff for gameplay/first-light-landing
+
+Start here and read AGENTS.md and CLAUDE.md. The previous voice and controller release is 811a4fa on main. Keep checkpoints on gameplay/first-light-landing. Only fast-forward main after the release checks. Preserve any unrelated remote changes.
+
+1. Use Node 22 or later, esbuild 0.25.12, Python 3, Playwright and Chromium. Run `python3 build.py` and `node --check game/hollow-hearth.js` at the root. Never edit the generated bundle directly. Set ESBUILD to the executable and CHROME to installed Chromium when needed.
+2. The date and opening live in 055zz and the earlier menu and story fallbacks. Match Samuel in game/story/cast.json to 029 and his two dialogue sources. Keep the 1449 historical event. 000 shares the light response, 012 handles foliage, 031 objects, 038 terrain, 045 the atlas, 055zzd swell and 055zzzb surf. C.b uses 128 as neutral, lower values for algae, higher for shell. The old three textures are sufficient.
+3. The first build passed the syntax check and focused Node checks for lisuna-days, lisuna-vigil, lisuna-route, lisuna-shore, lisuna-warning, first-strand, low-run, wild-voices, lisuna-talk, lisuna-cinema, close-combat, ground-combat, pale-bite and encounter-motion. Run each as `node tests/NAME.cjs`.
+4. In Chromium run one at a time. Use `ISLAND_SEED=905357006 PART=strand node tests/lisuna-cinema-play.cjs` then PART=hold and PART=bite. Check both people are in view over the steep shore. Check foliage and the roof in Dara’s daylight shot, the hand at the fold, and run `SHOTS=thought node tests/first-encounter.cjs` through the refuge. Inspect qa/lisuna-cinema and qa/lisuna. A prior Eagle Eye test timed out taking a screenshot on software rendering after markers appeared. Repeat with rendered samples and allow time for capture.
+5. At this checkpoint the new render checks and revised production briefs are pending. Update this handoff with measured results. On iPhone 13, check physical input, screen legibility, frame pacing and memory after a long walk. Preserve pixel caps, fixed logic and existing saves.

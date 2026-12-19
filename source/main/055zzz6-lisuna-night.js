@@ -116,7 +116,7 @@ HH.firstNight=(()=>{
     }
     function recognition(){
       scene('The smaller piece','Lisuna',story.knocked?'“You remember.”\n\nTwo soft taps answer. Then she runs.':'“Aulinai, wait. I’m not afraid of you.”\n\nShe flinches at my voice. I lose her among the trunks.','grief',[
-        ['Follow her tracks to the black sand.',()=>cross(0)]
+        ['Follow her tracks to the tide line.',()=>cross(0)]
       ]);
     }
     // A performed conversation. No click-through between lines and no movement
@@ -269,7 +269,7 @@ HH.firstNight=(()=>{
       ]);
     }
     function hearth(){
-      const line=story.warning==='silent'?(story.told?'I tell Mother I lost the trail. I say nothing about the ship.':'“It was only a branch, Mother.”\n\nI wash the black sand off my feet before she can see it.'):story.warning==='boat'?'I draw the second landing in the ash. Mother sends runners to the spring.':'I tell them about the ship. The first shutters close before I finish.';
+      const line=story.warning==='silent'?(story.told?'I tell Mother I lost the trail. I say nothing about the ship.':'“It was only a branch, Mother.”\n\nI wash the sand from between my toes before she can see it.'):story.warning==='boat'?'I draw the second landing in the ash. Mother sends runners to the spring.':'I tell them about the ship. The first shutters close before I finish.';
       const memory=story.lost?'I keep looking at the door.':story.offered?'Mother turns the piece of bread over. She knows those little half-moons in the crust.':story.knocked?'I tap twice on the table. Mother puts down the bowl.':'I nearly say her name.';
       scene('Before dawn','Lisuna',line+'\n\n'+memory,'grief',[
         ['Sit beside Mother.',()=>{

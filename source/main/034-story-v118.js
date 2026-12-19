@@ -2041,7 +2041,7 @@ HH.on('tick:after', function () {
    settlers' raw prejudice. In the heir's time the Crown puts a word on it. The words are Castilian and invented for the game, built the
    way the period's scribes built theirs (colour and farm words, as the real records wrote loro, membrillo cocho, color quebrado):
    they are the categories people were put in, never what the Originals or the enslaved call themselves. Standing is then calidad:
-   race weighed with culture and class, as in colonial Spanish America. 1449, the settlers' year, is the year of Toledo's
+   race weighed with culture and class, as in colonial Spanish America. 1449, a generation before the 1495 landing, is the year of Toledo's
    Sentencia-Estatuto, the first statute to bar people by their blood. */
 const CAL118 = {
   cepa: { step: 6, word: 'cepa limpia', en: 'clean stock: Castilian on every side, of Old Christians' },

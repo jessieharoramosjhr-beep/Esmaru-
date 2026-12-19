@@ -105,7 +105,7 @@ function bbStreetName113(seg){for(const q of bbStreet113(seg))if(q.nm113)return 
 function bbMadeSeg113(seg){if(!NAME113.mset||NAME113.msetN!==NAME113.made.segs.length){NAME113.mset=new Set(NAME113.made.segs);NAME113.msetN=NAME113.made.segs.length}const M=NAME113.mset;return bbStreet113(seg).some(q=>M.has(q.id))}
 function bbLotName113(l){return NAME113.lots[l.id]||''}
 
-/* random names: Castilian as the settlers of 1449 would say them, or Keilan built the way the island's own place names are
+/* random names: Castilian as the settlers of 1495 would say them, or Keilan built the way the island's own place names are
    (keila + tamo = Keilatamo, the hearth house; tolmi, path; -sa, at), with the meaning shown so the player knows what they chose */
 const CAST113={saint:['Santiago','San Juan','Santa María','San Andrés','Santa Ana','San Blas','San Telmo','Santa Catalina','San Miguel','San Pedro','Santa Lucía','San Martín','San Sebastián','Santa Clara'],
   of:['del Pozo','de la Fuente','del Mar','de la Cruz','del Puerto','del Molino','de los Herreros','de la Sal','del Drago','de la Higuera','de los Pescadores','del Horno','de las Gaviotas','del Almendro','de la Ermita','del Viento','de la Piedra','del Castillo'],

@@ -59,7 +59,7 @@ HH.firstStrand=(()=>{
     const decay=dayCount-shore.firstArrival>=2?'The tide has washed the flies away. They keep coming back.':'The tide has filled the heel marks around her.';
     const trace=shore.lisuna?.offered?' Under her curled fingers, a crust of bread.':'';
     toast('firstStrand',decay+' Two knots of ochre cord around her wrist. One loop has almost worked loose.'+trace,8500);
-    campaignEvent70('firstStrand','On the black sand, a young woman lay among the boot prints. Two knots of ochre cord.');
+    campaignEvent70('firstStrand','At the tide line, a young woman lay among the boot prints. Two knots of ochre cord.');
   }
   let elapsed=0;
   HH.on('tick:after',dt=>{

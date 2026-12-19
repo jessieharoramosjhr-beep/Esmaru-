@@ -698,7 +698,7 @@ void main(){vec4 wp=uM*vec4(aPos,1.);gl_Position=uVP*wp;vN=normalize((uM*vec4(aN
 `precision mediump float;uniform vec3 uSkyCol,uTint;uniform float uSkyLevel,uAmb,uSunF,uBL,uEm,uA;varying vec3 vN,vV,vC;varying float vD;${FOGF}
 void main(){vec3 n=normalize(vN);vec3 V=normalize(vV);if(dot(n,V)<0.)n=-n;vec3 L=normalize(vec3(.4,.8,-.45));float d=clamp((dot(n,L)+.25)/1.25,0.,1.);
 vec3 lit=max(uSkyCol*uSkyLevel*uSunF*(.6+.4*d),vec3(.80,.88,1.)*uAmb)+vec3(1.,.74,.44)*uBL;float rim=pow(1.-max(dot(n,V),0.),3.)*.12;
-vec3 b=vC*uTint;vec3 c=b*lit*(1.+rim);c=mix(c,b*1.25,uEm);gl_FragColor=vec4(post(c,vD),uA);}`);
+vec3 b=vC*uTint;vec3 c=b*lit*(1.+rim)*mix(vec3(.78,.83,.89),vec3(1.04,1.,.94),d);c=mix(c,b*1.25,uEm);gl_FragColor=vec4(post(c,vD),uA);}`);
   return C117.prog;
 }
 const C117_PK = `#ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -791,9 +791,9 @@ function mbGrid(d, nu, nv, f, g, flip) {
 }
 /* palette: warm, a little dusty, the art brief's colours */
 const K117 = {
-  oak: [.52, .34, .19], oakL: [.66, .46, .27], oakD: [.28, .18, .1], tar: [.07, .06, .055], tallow: [.78, .74, .62], canvas: [.88, .84, .74], canvasD: [.72, .67, .58],
+  oak: [.39, .265, .165], oakL: [.51, .365, .235], oakD: [.21, .145, .104], tar: [.07, .06, .055], tallow: [.78, .74, .62], canvas: [.88, .84, .74], canvasD: [.72, .67, .58],
   red: [.62, .1, .07], ochre: [.68, .26, .12], iron: [.16, .15, .15], rope: [.55, .45, .3], gold: [.95, .72, .26], goldD: [.7, .48, .14], stain: [.55, .08, .05],
-  leather: [.35, .2, .1], paper: [.86, .8, .66], ink: [.12, .08, .07], wax: [.62, .07, .06], brass: [.78, .6, .28], straw: [.74, .63, .38], stone: [.5, .48, .45], stoneD: [.33, .32, .3],
+  leather: [.35, .2, .1], paper: [.86, .8, .66], ink: [.12, .08, .07], wax: [.62, .07, .06], brass: [.78, .6, .28], straw: [.74, .63, .38], stone: [.36, .35, .315], stoneD: [.205, .212, .21],
   mud: [.3, .23, .16], mudW: [.22, .18, .14], grassN: [.2, .26, .14], flame: [1, .55, .18], flameC: [1, .85, .5], glass: [1, .62, .26], sea: [.08, .14, .18]
 };
 /* ---------- the models ---------- */

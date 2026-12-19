@@ -645,7 +645,7 @@
      sandbox modes sit under their own heading at a smaller size, the copy is rewritten, the update link only shows with ?dev,
      and the menu world is filmed at dusk. */
   const DESC1187 = {
-    newCampaign70: 'Castile, after 1449. You come ashore as a steward with a stolen charter. Fourteen people already live in Valle de la Ceniza, and seven shipmates came with you.',
+    newCampaign70: 'Castile, 1495. You come ashore as a steward with a stolen charter. Fourteen people already live in Valle de la Ceniza, and seven shipmates came with you.',
     newDarkPath112: 'The same island and the same fourteen people. From the ship it looked like easy land, and you mean to take it.'
   };
   function title1187() {
