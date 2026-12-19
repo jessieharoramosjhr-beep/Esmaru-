@@ -52,9 +52,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
       for (let i = 0; i < 3; i++) {
         // Hold until the list opens, as a player on a slow device does: below 12.5 fps the hold builds frame by frame
         // (each frame counts for at most 0.08 s), so a fixed 0.9 s press is not a hold there.
-        // Test staging, not game behaviour: the person stands where they are for the hold, as someone does when spoken to.
-        // The game does not stop them yet (see LISUNA-HANDOFF.md), and at low fps the hold lasts long enough to walk off.
-        await page.evaluate(async x => { const e = x ? window.__fix111.ev(x) : null, hx = e && e.x, hz = e && e.z; window.__padDown(3, true); const t = performance.now(); while (performance.now() - t < 15000) { if (e && e.v) { e.x = hx; e.z = hz; e.vx = e.vz = 0; e.v.path = null; e.v.cur = null; } await new Promise(r => requestAnimationFrame(r)); if (document.querySelector('#pie:not(.hidden) button,#screen:not(.hidden)')) break; } window.__padDown(3, false); for (let i = 0; i < 2; i++) await new Promise(r => requestAnimationFrame(r)); }, exp && h >= .5 ? exp : null).catch(() => {});
+        // The person held in the crosshair stops and turns to the player for the hold (HEED16); the test no longer holds
+        // them still by hand.
+        await page.evaluate(async () => { window.__padDown(3, true); const t = performance.now(); while (performance.now() - t < 15000) { await new Promise(r => requestAnimationFrame(r)); if (document.querySelector('#pie:not(.hidden) button,#screen:not(.hidden)')) break; } window.__padDown(3, false); for (let i = 0; i < 2; i++) await new Promise(r => requestAnimationFrame(r)); }).catch(() => {});
         await page.waitForTimeout(600);
         if (await J(`!!document.querySelector('#pie:not(.hidden) button')`) === true) break;
         await unscene(); await settle(); if (exp) await aim(exp, h);
@@ -170,13 +170,19 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const k = ppl[3];
   const kill = await J(`(()=>{const q=record71(P);q.course=null;q.bite16=undefined;PALEBITE16.bite(P,'a Pale','the test');const e=${E(k)},id=id71(e);if(!bearers71(id).length)addBearer71(id,'test');
     e.x=P.x;e.z=P.z-1;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1.01;e.v.deathCause69='violence';villagerDies(e);window.__deadId=id;return 1})()`);
+  // What the Take action depends on, printed when it is missing (the player infected, a fresh lost cure, the body in reach).
+  const why = () => J(`(()=>{const d=med71(),id=window.__deadId,body=props.find(p=>p.tid==='body'&&Number(p.bodySource63)===id),mine=d.people[id71(P)];
+    return{now:+now71().toFixed(3),mine:mine.course&&mine.course.stage,role:mine.role,dist:body?+Math.hypot(body.cx-P.x,body.cz-P.z).toFixed(2):null,consumed:!!(d.consumed&&d.consumed[id]),IN:!!IN.on,bm:typeof bmOn!=='undefined'&&!!bmOn,err:PALEBITE16.err,
+      cures:Object.values(d.cures).filter(c=>c.person===id).map(c=>({s:c.status,age:c.ended!=null?+(now71()-c.ended).toFixed(3):null,bled:!!c.bled16}))}})()`);
   await until(`props.some(p=>p.tid==='body'&&Number(p.bodySource63)===window.__deadId)`, 90000);
   const kill2 = await J(`(()=>{const id=window.__deadId,body=props.find(p=>p.tid==='body'&&Number(p.bodySource63)===id);
     const lost=Object.values(med71().cures).find(c=>c.person===id);return{body:!!body,status:lost&&lost.status}})()`);
   console.log('    killed', JSON.stringify(kill2));
   ok(kill2.body && kill2.status === 'lost', 'the bearer is dead; the body lies there');
   await page.waitForTimeout(900);
+  console.log('    take needs', JSON.stringify(await why()));
   const took = await padAct('^Take ', `props.find(p=>p.tid==='body'&&Number(p.bodySource63)===window.__deadId)`, .2);
+  if (!took) console.log('    after the miss', JSON.stringify(await why()));
   if (!(await J(`!!PALEBITE16.bowl`))) await J(`(()=>{const x=actionsFor().find(x=>/^Take /.test(x.n));if(x)x.fn();return 1})()`);
   ok(await J(`!!PALEBITE16.bowl&&PALEBITE16.bowl.how==='taken'`), 'blood taken from the body (' + (took ? 'pad' : 'fallback') + ')');
   await shot('5-taken');

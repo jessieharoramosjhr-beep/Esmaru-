@@ -97,7 +97,7 @@ button schemes.
 | **LB / RB** | shoulders | Step aside left / right; both: step back | Same | old LB (4) step with the stick forced to a side |
 | **A** | legs | Jump, vault | Jump | old LB (4) jump |
 | **X** | foot | Kick | Kick; **hold: strong kick** | old A (0), plus RB-modifier |
-| **Y** | reach | **Tap:** obvious action (YPICK16). **Hold:** the full action list (the existing pad-navigable list) | Grab; tap: throw; hold: choke | old Y (3), `openPie(actionsFor())` |
+| **Y** | reach | **Tap:** obvious action (YPICK16). **Hold:** the full action list (the existing pad-navigable list); the villager you hold Y on stops and turns to you for the hold (HEED16, 19 Dec; not yet run on the pad) | Grab; tap: throw; hold: choke | old Y (3), `openPie(actionsFor())` |
 | **B** | low | Crouch or stand; menus: back | Mash to break free | old B (1) |
 | **L3 / R3** | | Sprint / **lock on, switch target** | Lock / switch | old L3 (10); old LT lock and R3 switch |
 | **L3 + R3 together** | the eyes | **Eagle Eye: in and out.** Click both to open it, click both again to close it early | Same | `eagleEye` (EAGLE1: cost, levels, tracks unchanged) plus a small early close |

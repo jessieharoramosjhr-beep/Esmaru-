@@ -33,9 +33,10 @@ carry on if that session stops. Branches:
   with B, then check `inMenu||paused` is false.
 - **The list:** it shows three actions a page; page on with "Something else". `__padChoose` only sees visible buttons.
 - **A fight closes the Y list** (`fightNow111`). A Pale that bit someone, or someone newly risen, attacks the player.
-- **Villagers do not stop when you hold Y on them.** At low fps they walk out of reach in the middle of a hold. The Pale
-  bite test holds them still for the hold, marked as test staging.
-  - **[G] Open gameplay fix:** the game should stop a person who is being spoken to, as RDR2's people do.
+- **Hold Y on a villager and they stop and turn to you** (`HEED16`, `055zzzd1-heed.js`, 19 Dec). **Written, NOT yet run
+  on the pad.** Before this they walked on through the hold, and at low fps out of reach before the list opened. Test:
+  `FULL=0 node tests/heed-play.cjs`. The Pale bite test no longer holds anyone still by hand; if HEED16 fails, put the
+  staging back (it is in the a63417f version of `tests/pale-bite-play.cjs`).
 
 ### State of each piece
 1. **The Pale infection (`055zzzd-the-bite.js`, `PALEBITE16`): on the side branch, in progress.** 16 of 18 controller checks pass. Taking blood from a killed bearer's body fails after an earlier cure in the same run, and so does the drink after it. Evidence and the next step are in item 6 below and in PALE-BITE.md. The test is `FULL=0 node tests/pale-bite-play.cjs`, about 12 minutes; the logic test is `node tests/pale-bite.cjs`.**
@@ -68,6 +69,20 @@ carry on if that session stops. Branches:
    - Codex's checks (eagle-eye, dragon-tree);
    - Jessie's open questions in PALE-BITE.md §6 and CINEMATIC-EMOTION.md §6.
 
+### Work-in-progress checkpoint (19 Dec, later): on `claude/kind-lamport-ep47pd` only, untested
+
+Pushed so nothing is lost; **gameplay/first-light-landing stays at a63417f, the last tested commit.** In this checkpoint,
+none of it yet run in the browser:
+- `HEED16` (`055zzzd1-heed.js`) and its test `tests/heed-play.cjs`; the hand staging removed from `tests/pale-bite-play.cjs`.
+- The strand camera fix (the cast check in `clearView`, the longer strand view) is applied in `055zzzc`.
+- The attack under the fold (`fold(h,'attack')` in `055zzzc`): the camera 2.8 m instead of 3.3, and one low warm side
+  light for "19:15, last light". Check it in `qa/lisuna-cinema/cine-peg.png` with
+  `ISLAND_SEED=905357006 FULL=0 PART=bite node tests/lisuna-cinema-play.cjs`.
+- `tests/pale-bite-play.cjs` prints what *Take their blood* depends on at step 6 ("take needs", "after the miss").
+  A run with that logging (`bite11`) was in progress at this checkpoint.
+Next: run `tests/heed-play.cjs`, the cinema parts `strand` and `bite`, then `tests/pale-bite-play.cjs`; look at the
+shots; fix; then push to both branches.
+
 ## Resume here
 
 Work on `gameplay/first-light-landing`. On 18 Dec Jessie had main fast-forwarded to `a21063a`, and allowed agents to push to any branch (both `gameplay/first-light-landing` and `claude/kind-lamport-ep47pd` carry the same work). Check the remote again before integrating newer work. Only fast-forward main when Jessie asks.
@@ -92,8 +107,8 @@ Read [Lisuna](LISUNA.md), [the first night](LISUNA-FIRST-NIGHT.md), [the followi
    `PALEBITE16.bite`; the bite's actions (Drink, Give, Ask, Take) and SICK16's Nurse for the bitten now lead the Y list,
    which pages three at a time and ran to nine pages; the test now holds Y and aims as a player does (a tap does the
    obvious action, a held Y with nobody in the crosshair opens the quest screen, which pauses the game, and below 12.5
-   fps a hold builds frame by frame). Open gameplay fix: villagers do not stop when the player holds Y on them, so at low
-   fps they can walk out of reach mid-hold; the test holds them still (marked as staging). Open for
+   fps a hold builds frame by frame). Villagers did not stop when the player held Y on them, so at low fps they walked out
+   of reach mid-hold; `HEED16` (`055zzzd1-heed.js`) is written to stop them and turn them to the player (not yet run). Open for
    Jessie: Keilan carriers always survive (so the real rate among Originals is nearer 64%); immune Originals shrug the
    bite off (Lisuna may roll immune); `feedLiving71` still turns a Pale back; whether the cured become bearers; the
    provisional Keilan lines.

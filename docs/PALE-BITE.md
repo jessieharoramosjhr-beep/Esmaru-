@@ -18,9 +18,10 @@ is now `PALEBITE16`; the hook ids still read `bite16/...` and the save key is st
   for someone fevered from a bite now lead it.
 - A fight closes the Y list. The Pale that bit Toma, and Toma once risen, attack the player, so the test sends each one
   into the dark before the next step.
-- Villagers do not stop when the player holds Y on them, and at low fps the hold lasts long enough for them to walk out
-  of reach. The test holds the person still for the hold (test staging, marked in the test). **[G] Open:** the game
-  should stop a person who is being spoken to, as RDR2's people do.
+- Villagers did not stop when the player held Y on them, and at low fps the hold lasted long enough for them to walk
+  out of reach. `HEED16` (`055zzzd1-heed.js`, written 19 Dec, not yet run on the pad) stops the person in the
+  crosshair for the hold and turns them to the player, as people do when someone steps up to speak to them [G]. The
+  test no longer holds anyone still by hand.
 - SICK16 sends a fevered villager home, so a nurse has to reach them first; a death plays its fall before the body is laid,
   which takes real seconds; a bearer walks off between two asks. The test waits for each, as a player would.
 - The player's death opens 044's canon choice and records nothing until the player picks, so the test checks the panel.

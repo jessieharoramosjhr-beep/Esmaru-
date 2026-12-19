@@ -205,6 +205,12 @@ HH.lisunaDays=(()=>{
     for(let i=0;i<seen;i++)if(!lawLOS(x,y,z,SEEN[i].x,SEEN[i].y,SEEN[i].z))return false;
     // The stone wall is a drawn mesh, not terrain: a lens near it must look over it (wall top about 0.95 m).
     if(ring&&Math.hypot(x-ring.x,z-ring.z)<4.2&&y<c117Gy(ring.x,ring.z)+1.75)return false;
+    // The cast are drawn bodies as well: at the first strand the lens stood in Lisuna's woven outfit and the frame was all
+    // weave. Keep it more than a body's reach off everyone on stage, and keep them off the near half of the line of sight.
+    if(typeof C117!=='undefined'&&C117.cast)for(const c of C117.cast){
+      if(Math.abs(c.x-x)<1.6&&Math.abs(c.z-z)<1.6&&Math.hypot(c.x-x,c.z-z)<1.6)return false;
+      for(let u=.15;u<=.5;u+=.175){const px=x+(t.x-x)*u,pz=z+(t.z-z)*u;if(Math.abs(c.x-px)<.45&&Math.abs(c.z-pz)<.45)return false}
+    }
     // Out of crowns and stems (055zzzb), except in the last pass, which keeps only terrain and the wall.
     if(props&&typeof lisunaLensInTree==='function'&&lisunaLensInTree(x,y,z))return false;
     for(const tr of treeCanopies){
@@ -387,7 +393,11 @@ HH.lisunaDays=(()=>{
         if(story.asha)c117Cast('Oren Clay',a.x-u*.3,ay,a.z-v*.3,back+Math.PI,'feed16',{talk:h.talk('Oren'),held:BAND_HELD});
         c117Put('workJug19',c117TRS(a.x+Math.sin(back+.6)*2.2,ay,a.z+Math.cos(back+.6)*2.2,1.4,1.57,0,1));
         c117Cast('Lisuna',P.x,P.y,P.z,c117Yaw(a.x+u*1.6-P.x,a.z+v*1.6-P.z),story.asha==='lisuna'?'clutch16':calling?'ferry16':clear?'reach':'watch',{k:calling?turn:pull,talk:h.talk('Lisuna')});
-        view(h,'attack',at3(T,a.x+Math.sin(back),ay+.7,a.z+Math.cos(back)),3.3,.9,back+1.2);
+        view(h,'attack',at3(T,a.x+Math.sin(back),ay+.7,a.z+Math.cos(back)),2.8,.9,back+1.2);
+        // 19:15, last light (CINEMATIC-EMOTION.md §4). Played 19 Dec: the frame was near black and the three of them lost
+        // in the brush. The sun is just down: a low warm light from the side, off the camera's line, picks out their faces
+        // and outlines the way the last of the sky does, without making it day. One light, no shadow.
+        { const lb=back+1.2-1.45; c117Light(a.x+u+Math.sin(lb)*2.4,ay+1.3,a.z+v+Math.cos(lb)*2.4,6,[1,.58,.36],.95,false); }
         return;
       }
       if(phase==='dawn'){
@@ -636,7 +646,8 @@ HH.lisunaDays=(()=>{
         const x=s.x+.5,z=s.z+.5,y=c117Gy(x,z),a=c117Yaw(x-P.x,z-P.z);
         C117.cast.push({who:'Aulinai',dna:s.dna,age:19,x,y,z,yaw:a+1.2,pose:'lie',k:0,pale:{uid:s.dna?.uid??19,k:['tilt']}});
         c117Cast('Lisuna',P.x,P.y,P.z,a,story.strand==='sat'?'kneel':'grieve',{talk:h.talk('Lisuna')});
-        view(h,'strand',at3(T,(x+P.x)/2,y+.35,(z+P.z)/2),3,1.1,a+Math.PI-.7);
+        // Far enough back to hold both of them, however far from her Lisuna stopped.
+        view(h,'strand',at3(T,(x+P.x)/2,y+.35,(z+P.z)/2),Math.max(3,Math.hypot(x-P.x,z-P.z)*.5+2.2),1.1,a+Math.PI-.7);
       },id==='spring'?.46:.52);
       const cape=['Cover her face with your cape.',()=>{story.strand='cape';strandAfter(id)}],
         sit=['Sit with her until the tide turns.',()=>{story.strand='sat';strandAfter(id)}];
