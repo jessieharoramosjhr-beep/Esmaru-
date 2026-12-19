@@ -17,3 +17,7 @@ Rebuilt the bundle. The virtual Xbox held-Y test passed on 905357006. Willa stop
 [G] Keep the fold reminder one-shot for the villagers. A fresh bite is allowed for a healed player. Clear a pending turn and residual exposure on recovery. Recheck bowl age on use, and the presence, distance and identity of a body on taking. Prevent repeat collection even when the medical record has multiple lines for one person.
 
 The updated pale-bite-play fixture tracks a moving target in place of the old 600 ms pause. No direct treatment fallback. All 20 checks passed on virtual Xbox, including all six pad selections, two consecutive cures and the death choice. No page errors. Same software test settings as above. The Node cases cover repeated bite, one-time fold, stale actions and spoilage.
+
+## Lisuna's recordings
+
+[S] Jessie identified Lisuna as the speaker and requested gameplay and scene playback. Merged claude/lisuna-keilan-voice-lines through 27d01f7. The 30 supplied files all match the credits. Decoded each to completion with FFmpeg and confirmed 44.1 kHz mono. See LISUNA-VOICE-LINES-HANDOFF.md for routing.
