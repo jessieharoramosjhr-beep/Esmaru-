@@ -46,6 +46,14 @@ HH.closeCombat=(()=>{
   };
   cbStart=function(kind){
     const opening=CB.rip,old=CB.swing;
+    // Light body blows only. Never feed a miss, a heavy recovery or a weapon
+    // into the next action, and never transfer taps to a different person.
+    if(old&&!old.heavy&&!old.rip&&!old.w&&!old.missed&&(kind==='punch'||kind==='kick')&&
+        old.tgt111&&cbHostile(old.tgt111)&&!CB.block&&!CB.dodge&&!CB.grap&&!cbWeapon()){
+      const taps=old.taps||(old.taps=new StrikeTaps16());
+      const n=taps.n;taps.add(kind==='kick',isCreative()?Infinity:P.stam);
+      return taps.n!==n;
+    }
     if(opening?.step&&(opening.until<=cbNow()||opening.e.dead||opening.e.hidden||
         opening.e!==(CB.lock||CB.engaged)||!cbClear111(opening.e)))CB.rip=null;
     const result=start.apply(this,arguments),sw=CB.swing;
@@ -62,14 +70,30 @@ HH.closeCombat=(()=>{
       // Never redirect a counter into a bystander who crossed the line.
       return;
     }
+    if(sw.followTarget&&(sw.followTarget!==cbTarget(sw.reach)||!cbHostile(sw.followTarget)||!cbClear111(sw.followTarget))){
+      sw.missed=true;return;
+    }
     const missed=CB._miss||0;
     const result=resolve.apply(this,arguments);
-    if(sw.heavy&&(CB._miss||0)>missed&&(CB.lock||CB.engaged)){
+    sw.missed=(CB._miss||0)>missed;
+    if(sw.heavy&&sw.missed&&(CB.lock||CB.engaged)){
       sw.dur+=.23;sw.overreach=true;
       CB.breakT=Math.max(CB.breakT||0,sw.dur-sw.t);
       CB.block=false;noiseHit(.14,.09,175,'lowpass');pulse(.45,.12,115);
     }else if(sw.counterTarget&&(CB._miss||0)===missed)pulse(.55,.24,93);
     return result;
   };
-  return {timing,cue,pulse,windowSec,escapeCost};
+  function follow(s){
+    const e=s.tgt111;
+    if(!s.taps?.n||!s.hit||s.missed||s.t<s.wind+(s.dur-s.wind)*.53)return;
+    if(CB.dodge||CB.block||CB.grap||CB.breakT>0||cbWeapon()||!cbHostile(e)||!cbClear111(e)||cbTarget(s.reach)!==e){
+      s.taps=null;return;
+    }
+    const kick=s.taps.take()===2;
+    CB.swing=null;
+    if(cbStart(kick?'kick':'punch')&&CB.swing){
+      CB.swing.taps=s.taps;CB.swing.followTarget=e;
+    }
+  }
+  return {timing,cue,pulse,windowSec,escapeCost,follow};
 })();

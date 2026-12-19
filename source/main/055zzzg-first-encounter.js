@@ -415,7 +415,7 @@ HH.firstEncounter=(()=>{
     let energy=100,hp,foe,guard,swings,dodges,charge,recovery,swing,wind,rest,evade,axis,acc,flinch,pick,won;
     // The director uses the same rig clips, contact fractions and costs as 039.
     // This pair lives on the saved ravine line, outside the founder's live combat state.
-    const g=GROUND16;
+    const g=GROUND16,standing=new StrikeTaps16();
     let pin=null,groundHits=0,kicks=0,tackles=0,kicking=0;
     function pinPhase(ph){pin.ph=ph;pin.t=0}
     function pinStart(d,a,sweep){
@@ -537,9 +537,10 @@ HH.firstEncounter=(()=>{
       A.H1[1]=T.side*T.recoil*.62;A.H1[0]=-.33*k;
       A.legs=brace;A.la=.93;A.ra=.88;A.lz=-.42;A.rz=.56;A.lf=.44+k;A.rf=.31+.95*k;
     };
-    C117_POSE.boot16=(A,D,k)=>an119Apply(A,null,'kick',k,1,null,D);
+    C117_POSE.boot16=(A,D,k)=>an119Apply(A,null,'kick',k<.55?k/.55:(1-k)/.45,1,null,D);
+    C117_POSE.fist16=(A,D,k)=>an119Apply(A,null,heavy?'haymaker':counter?'hook':swings%2?'jab':'cross',k,1,null,D);
     function fight(retry){
-      enter('paleFight');pin=null;groundHits=kicks=tackles=kicking=0;state.knife='Lisuna';state.bone='dirt';state.injury=1;
+      enter('paleFight');pin=null;standing.clear();groundHits=kicks=tackles=kicking=0;state.knife='Lisuna';state.bone='dirt';state.injury=1;
       opening=counters=blocks=guardTime=hitAt=stun=0;exposed=0;counter=heavy=false;energy=100;hp=4;foe=6;motion.attack='rakeRight';guard=false;swings=dodges=0;charge=-1;recovery=swing=wind=evade=acc=flinch=pick=won=0;rest=2;
       along(enemy,-4.6);if(!retry)checkpoint(phase);
       controls([['Step',4],['Guard',6],['Strike',7],['Kick',2],['Back off',1],['Bone',3]]);
@@ -548,6 +549,11 @@ HH.firstEncounter=(()=>{
         actor(h,speed){
           if(pin){pinDraw(h);return}
           if(kicking>0){actor('player',P,P.yaw,'boot16',1-kicking/.55,state.bone==='Mateo'?bone:null);return}
+          if(!pick&&!flinch&&!evade&&!exposed&&state.bone==='dirt'&&(hitAt>0||swing>0)){
+            const windup=heavy?.27:counter?.066:.1;
+            const k=hitAt>0?.85*unit(1-hitAt/windup):.85+.55*unit(1-swing/.38);
+            actor('player',P,P.yaw,'fist16',k);return;
+          }
           const pose=pick>0?'kneel':evade>0?'evade16':flinch>0?'stagger16':exposed>0?'overreach16':swing>0||guard||hitAt>0?'guard16':null;
           actor('player',P,P.yaw,pose,evade>0?axis:hitAt>0?-.38*unit(hitAt/.28):sin(PI*unit(swing/.38)),state.bone==='Mateo'?bone:null,speed);
         },
@@ -594,16 +600,27 @@ HH.firstEncounter=(()=>{
         if(!coll(x,P.y+.05,z,P.hw,P.h)&&abs(c117Gy(x,z)-P.y)<.55){P.x=x;P.z=z}
       }
       if((pressed.has(7)||pressed.has(2))&&!opening&&recovery<=0&&charge<0&&!pick&&pinStart(d,a,pressed.has(2)))return;
-      if(pressed.has(2)&&recovery<=0&&charge<0&&energy>=g.foot){
+      // A light strike can yield its recovery to the next deliberate tap.
+      if(guard||evade||flinch||pressed.has(1)||state.bone==='Mateo'||d>2.12||!cbClear111(enemy))standing.clear();
+      else if(!heavy&&!counter&&recovery>0&&(hitAt>0||swing>0||kicking>0)){
+        if(pressed.has(7))standing.add(false,energy);
+        if(pressed.has(2))standing.add(true,energy);
+        if(standing.n&&!hitAt&&recovery<.17){recovery=0;kicking=0}
+      }
+      const tap=standing.n&&!recovery&&charge<0?standing.take():0;
+      if((tap?tap===2:pressed.has(2))&&recovery<=0&&charge<0&&energy>=g.foot){
         energy-=g.foot;guard=heavy=counter=false;kicking=recovery=.55;hitAt=.3;swings++;CBS.swish(true);
       }
-      if(pressed.has(7)&&recovery<=0&&charge<0){
+      if((tap?tap===7:pressed.has(7))&&recovery<=0&&charge<0&&(opening>0||state.bone==='Mateo'||energy>=g.hand)){
         charge=0;counter=opening>0;opening=0;guard=false;
       }
       if(charge>=0){
         charge+=dt;
-        if(counter||!held(7)||charge>=.3){
+        if(tap||counter||!held(7)||charge>=.3){
           heavy=!counter&&charge>=.25;
+          if(!counter&&state.bone==='dirt'){
+            energy-=g.hand;
+          }
           hitAt=counter?.066:heavy?.27:.1;
           recovery=counter?.38:heavy?.84:.46;charge=-1;swings++;CBS.swish(heavy);
         }
@@ -783,7 +800,7 @@ HH.firstEncounter=(()=>{
         return .17;
       },()=>{
         enter('end');state.leg='complete';state.complete=true;
-        delete C117_POSE.pin16;delete C117_POSE.down16;ctx.direct(null);live=lead=null;ui.remove();
+        delete C117_POSE.fist16;delete C117_POSE.pin16;delete C117_POSE.down16;ctx.direct(null);live=lead=null;ui.remove();
         window.removeEventListener('keyup',keyup,true);window.removeEventListener('blur',reset);
         ctx.finish();
       });

@@ -890,7 +890,7 @@ function cbAntag(e){if(!e)return;const v=e.v;const last=v.antag&&performance.now
 function combatTick(dt){if(!running||bmOn||IN.on||inMenu){if(!inMenu){CB.lock=null;CB.aim=null}CB.block=false;CB.msgT=0;const message=$('#cbMsg');if(message)message.style.opacity='0';cbHud(null);document.body.classList.remove('cbOn');return}const now=cbNow();
   if(CB.msgT>0){CB.msgT-=dt;if(CB.msgT<=0){const m=$('#cbMsg');if(m)m.style.opacity='0'}}
   CB.recent-=dt;if(CB.jolt>0)CB.jolt-=dt;{const kd=Math.exp(-11*dt);VB.ky=(VB.ky||0)*kd;VB.kp=(VB.kp||0)*kd}CB.breakT-=dt;CB.dodgeCd-=dt;
-  if(CB.swing){const s=CB.swing;s.t+=dt;if(!s.hit&&s.t>=s.wind){s.hit=true;cbResolve(s)}if(s.t>=s.dur)CB.swing=null}
+  if(CB.swing){const s=CB.swing;s.t+=dt;if(!s.hit&&s.t>=s.wind){s.hit=true;cbResolve(s)}if(CB.swing===s&&s.taps)HH.closeCombat.follow(s);if(CB.swing===s&&s.t>=s.dur)CB.swing=null}
   if(CB.dodge){const d=CB.dodge;d.t+=dt;if(d.t<.22){P.vx=d.x*9;P.vz=d.z*9}if(d.t>.4)CB.dodge=null}
   if(CB.grap){const g=CB.grap;g.t-=dt;if(!g.e||g.e.dead){CB.grap=null}else if(g.t<=0){if(g.type==='held'){CB.grap=null;cbPlayerHurt(g.e,6,g.e.type==='villager'?'fists':'hit');cbMsg('Thrown off balance','bad');P.vx+=Math.sin(P.yaw)*5;P.vz+=Math.cos(P.yaw)*5}else CB.grap=null}}
   if(CB.block&&!isCreative())P.stam=Math.max(0,P.stam-dt*3);

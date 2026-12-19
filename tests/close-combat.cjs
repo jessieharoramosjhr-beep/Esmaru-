@@ -12,6 +12,9 @@ const w={P,CB,HH:{filter:(_,k)=>k},PAD:{on:true},S:{haptics:true},CBS:{swish:noo
   isCreative:()=>false,body106Recovering:()=>false,cbWeapon:()=>null,cbTarget:()=>contact,
   combatEv106:noop,kickKind112:()=>false,cbStartPre105:()=>false,skill:()=>0,WC:{fists:{cls:'fists',stam:5,wind:.2,rec:.24,reach:1.8}}};
 vm.createContext(w);
+const ground=read('039-sea-v119');
+vm.runInContext(ground.slice(ground.indexOf('const GROUND16'),ground.indexOf('function br119PinCost')),w);
+w.WC.kick={...w.WC.fists,stam:14};
 vm.runInContext(cut('function cbDodge(','/* ---------- the bow')+
   cut('function cbDefend(','/* hits from the Pale')+cut('function cbStart(kind)','/* ---------- landing a hit')+
   cut('function cbResolve(sw)','const pf=cbProf(e);const b=e.brawl;ARENA104')+'}\n'+read('055zzzh-close-combat'),w);
@@ -36,3 +39,15 @@ P.stam=25;w.cbDodge(1,0);assert.ok(CB.swing);assert.equal(CB.dodge,null);
 P.stam=50;w.cbDodge(1,0);assert.equal(P.stam,24);assert.equal(CB.swing,null);assert.ok(CB.breakT>0);
 w.S.haptics=false;const n=pulses.length;assert.ok(step(.1));assert.equal(pulses.length,n);
 console.log('PASS ordinary combat, timed sidestep, no cross-target riposte, miss recovery, emergency cost, Haptics off');
+// Alternating press order survives recovery and is still bound to the first opponent.
+Object.assign(CB,{swing:null,rip:null,block:false,dodge:null,breakT:0});contact=target;P.stam=100;
+w.cbStart('punch');const first=CB.swing;
+w.cbStart('kick');w.cbStart('punch');
+assert.equal(first.taps.n,2);w.HH.closeCombat.follow(first);assert.equal(CB.swing,first);
+first.hit=true;first.t=first.dur;w.HH.closeCombat.follow(first);
+const second=CB.swing;assert.ok(second.kick);assert.equal(second.taps.n,1);
+second.hit=true;second.t=second.dur;w.HH.closeCombat.follow(second);
+assert.equal(CB.swing.kind,'punch');assert.equal(CB.swing.taps.n,0);
+w.cbStart('punch');contact=other;CB.swing.hit=true;CB.swing.t=CB.swing.dur;
+w.HH.closeCombat.follow(CB.swing);assert.equal(CB.swing.taps,null);
+console.log('PASS punch, kick, punch cadence and cancellation on target change');

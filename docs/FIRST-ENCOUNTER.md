@@ -85,3 +85,7 @@ Run PIN=1 node tests/first-encounter.cjs for the fight checkpoint, then run with
 ## Confirmed controller results at 4e1dd06
 
 PIN=1 node tests/first-encounter.cjs passed on 905357006 with no page errors. Running RT entered the drive. Three separate presses landed three punches, B released and stamina fell. Running X entered the reap and two presses landed two kicks. A third pin expired without an uncommanded hit. Inspected qa/lisuna/encounter-pin.png. The bodies and the ground are visible under the prompt. The direct physical mapping check also passed in tests/ground-combat.cjs. It drives the 055zzz1 press and release code against 039 and checks a hold never repeats.
+
+## Standing combinations
+
+[G] Match the same individual presses while standing. A connected light attack can give up part of its recovery for a punch or kick. A weapon, block, miss, dodge or different target breaks the string. In the ravine Mateo uses the game's jab, cross, hook, haymaker and returning kick poses. The ordinary melee path checks the target again before each impact. Heavy misses keep their full penalty. The new standing sequence and target-change cases passed in node tests/close-combat.cjs. Rebuilt, checked syntax and ran git diff --check.
