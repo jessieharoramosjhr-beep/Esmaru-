@@ -23,6 +23,14 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   if (process.env.SISTERS !== 'held') {
     ok(await J('(()=>{st115OwnNameTick();const sisters=Object.values(society72().enslaved).filter(r=>r.two1125);return sisters.length===2&&sisters.every(r=>r.status==="freed"&&!r.ownSaid115)})()')===true, 'the freed sisters do not trigger captive name notices');
   }
+  // Before moving or aiming, let the slope solver run. A valid voxel on
+  // the old cliff put the founder underwater with both sticks neutral.
+  const still=await J(`(()=>{const l=HH.shore18.state().land;
+    return {drift:Math.hypot(P.x-l.x,P.z-l.z),y:P.y,wet:P.inWater||P.headWater,
+      grade:pk119Grade(P.x,P.z),bank:HH.canoe18.safeBank(9)};
+  })()`);
+  ok(!still.wet&&still.drift<.05&&still.y>18,'dry, stationary start '+JSON.stringify(still));
+  ok(still.bank&&still.bank.d<8,'a stable bank within reach of the canoe');
   /* walk to the canoe and press Y */
   await G(`(()=>{const b=HH.canoe18.state().boat,p=HH.canoe18.safeBank(9);if(!p)return 0;Object.assign(P,{x:p.x,y:p.y,z:p.z,vx:0,vy:0,vz:0});P.yaw=Math.atan2(-(b.x-p.x),-(b.z-p.z));P.pitch=-.2;return 1})()`);
   await page.waitForTimeout(1200);

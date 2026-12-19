@@ -687,14 +687,23 @@ function pk119Scramble(dt) {
   P.x = nx; P.z = nz; P.y = top + .0001; P.onGround = true; P.vy = 0; if (!isCreative()) P.stam = Math.max(0, P.stam - 9 * dt);
   PK119.scr = { ph: ((PK119.scr && PK119.scr.ph) || 0) }; PK119.scrPh = (PK119.scrPh || 0) + dt * 1.6; PK119.scrT = ol119Now(); PK119.stat.scramble += dt; return true;
 }
+// The canoe landing and the sliding body need the same gradient. Sample
+// the rendered surface around the feet, even at the edge of a voxel.
+function pk119Grade(x,z,out){
+  const c=terrainPoint111(x,z);if(c===null)return null;
+  const e=.3,dx=((terrainPoint111(x+e,z)??c)-(terrainPoint111(x-e,z)??c))/(2*e);
+  const dz=((terrainPoint111(x,z+e)??c)-(terrainPoint111(x,z-e)??c))/(2*e);
+  if(out){out.gx=dx;out.gz=dz}
+  return Math.hypot(dx,dz);
+}
 function pk119Slide(dt) {
   if (!P.onGround || P.inWater || !pk119Free() || typeof terrainPoint111 !== 'function') { PK119.slide = Math.max(0, PK119.slide - dt); return; }
-  const c = terrainPoint111(P.x, P.z); if (c === null) { PK119.slide = Math.max(0, PK119.slide - dt); return; }
-  const e = .3, gx = (terrainPoint111(P.x + e, P.z) ?? c) - (terrainPoint111(P.x - e, P.z) ?? c), gz = (terrainPoint111(P.x, P.z + e) ?? c) - (terrainPoint111(P.x, P.z - e) ?? c), g = Math.hypot(gx, gz) / (2 * e);
+  const g=pk119Grade(P.x,P.z,PK119);
+  if(g===null){PK119.slide=Math.max(0,PK119.slide-dt);return}
   const scrambling = PK119.scrT && ol119Now() - PK119.scrT < .2;
   if (g > 2.3 && !scrambling) PK119.slide = Math.min(1, PK119.slide + dt * 3);
   if (PK119.slide <= 0) return; PK119.slide = Math.max(0, PK119.slide - dt * (g > 2.3 ? 0 : 2)); if (g < .3) return;
-  const sp = 2.6 * dt * Math.min(1, PK119.slide * 2), nx = P.x - gx / (g * 2 * e) * sp, nz = P.z - gz / (g * 2 * e) * sp, top = terrainSupport111(nx, nz, P.hw);
+  const sp = 2.6 * dt * Math.min(1, PK119.slide * 2), nx = P.x - PK119.gx / g * sp, nz = P.z - PK119.gz / g * sp, top = terrainSupport111(nx, nz, P.hw);
   if (top != null && top < P.y + .02 && !pk119Blocked(nx, top + .0001, nz, P.hw, P.h)) { P.x = nx; P.z = nz; P.y = top + .0001; PK119.stat.slide += dt; PK119.slideT = ol119Now(); }
 }
 /* the movement itself: the scripted move replaces a frame of walking; otherwise walking runs and the checks follow it */
