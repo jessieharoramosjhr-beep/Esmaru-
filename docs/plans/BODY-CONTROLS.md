@@ -2,6 +2,10 @@
 
 **Branch:** `claude/fix-1.14.10`. Jessie approved this plan on 16 Dec. Any agent can pick up from the checklist below.
 
+## Current combat additions on gameplay/first-light-landing
+
+[S] Running hit on the initial press and one strike per tap. [G] Keep the physical mapping in 055zzz1. RT drives, X reaps. At the pin RT punches, X rises and kicks, B releases and clears queued inputs. The held trigger never repeats. After a late lateral step RT counters. See ../CONTROLLER.md, ../FIRST-ENCOUNTER.md and tests/ground-combat.cjs. The branch and progress checklist below describe the earlier layout work.
+
 ## Progress
 - [x] YPICK16: Y targets the thing nearest the centre of view (`source/main/055zzz-y-centre.js`, `tests/y-centre.cjs`
       passed). Commit b517e4e.

@@ -2,3 +2,6 @@ Current Bible, reference art, mainland peoples, language, music catalogue, gamep
 
 First encounter update • gameplay/first-light-landing
 The current campaign order and combat direction lead the Bible, Reference Art, Gameplay and Controller, Development Notes, Language and Music documents. See ../FIRST-ENCOUNTER.md for test status. The Mainland Peoples brief remains current. No new people or languages were defined.
+
+Close combat and performance • gameplay/first-light-landing
+Use “A fight at arm’s length” for the running hit, punch, kick and release. “From the take to the fight” and ../ENCOUNTER-MOTION.md identify the recorded channels and the hand-posed actions. The older control research is archival.

@@ -4,7 +4,13 @@ Jessie, 16 Dec: "research other games and how we could best rearrange our contro
 Claims are tagged **[S]** (a source is linked) or **[G]** (game inference, or common knowledge not checked against a
 source). Button names are Xbox (A B X Y, LB RB, LT RT, L3 R3); PlayStation is Cross Circle Square Triangle.
 
-## 1. Esmaru today (walking, 1.14.10)
+## Current close combat
+
+[S] Jessie requested running straight into a hit, a strike for each tap and the choice to stop. [G] On the body layout in section 5, run barehanded on clear ground and press RT to drive through the shoulder or X to reap the leg. From the pin, tap RT for each punch or X to rise and kick. B backs off and clears waiting strikes. A Pale One can break the pin early if stamina runs out. The maximum is 1.65 seconds.
+
+[G] Use LT to guard. A last-moment LB or RB sidestep against a clear frontal hit produces a short pulse with vibration enabled. Answer with RT within 720 ms. The player chooses whether to take it. A missed heavy leaves the guard open, and an emergency step costs 26 stamina. See FIRST-ENCOUNTER.md and the Gameplay and Controller Brief.
+
+## 1. Historical walking layout (1.14.10)
 From `007 rdGuideWalk` / `rdGuideFight` and the pad code (`padWalkRD`):
 
 | Button | Walking | Fighting |
