@@ -43,3 +43,22 @@ assert.equal(BR119.tk.ph,'rise');w.br119Press(BR119.tk,true);step(30);
 assert.ok(BR119.gnd?.kick);step(20);assert.ok(BR119.gnd?.quick&&BR119.gnd.kick);
 step(38);assert.equal(BR119.gnd,null);
 console.log('PASS low reap, three distinct punches and fast second kick');
+// Exercise the exact physical press and release paths, before the logical pad remap.
+const pad=fs.readFileSync('source/main/055zzz1-body-controls.js','utf8');
+const sample=pad.slice(pad.indexOf('    const ground=BR119.tk'),pad.indexOf('    /* LT: left hand'));
+Object.assign(w,{raw:[],prev:[],T:{x:-1,rt:-1},L:[],ACT:{},gp:{},carrying:()=>false,torchLit:()=>false,
+  F:true,t:1,long:()=>false,pr:i=>w.raw[i]&&!w.prev[i],rl:i=>!w.raw[i]&&w.prev[i]});
+vm.runInContext('function padFrame(){'+sample+'}',w);
+function frame(id=-1){
+  w.prev=w.raw;w.raw=[];w.raw[id]=true;w.L=[];w.padFrame();
+  assert.ok(!w.L[0]&&!w.L[2],'no double fire on release');
+}
+setup();P.sprint=true;frame(7);
+assert.equal(BR119.tk.ph,'lunge','running RT starts before release');frame(7);frame();
+step(56);const initial=blows;
+for(let i=0;i<12;i++){frame(7);step(1)}
+frame();step(24);assert.equal(blows-initial,1,'holding gives just one hit');
+frame(7);frame();frame(7);frame();step(50);
+assert.equal(blows-initial,3,'one contact per separated press');
+setup();frame(2);assert.ok(BR119.tk.sweep);frame();
+console.log('PASS physical run + RT, no hold repeat, two more presses, run + X');
