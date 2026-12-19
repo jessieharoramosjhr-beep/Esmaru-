@@ -598,7 +598,10 @@ float pb16(highp vec2 w,float k,float dens,float sz){highp vec2 g=w*k;vec2 cl=fl
 float wornGate16=1.;vec3 worn16(vec3 c,float wet){vec4 m=texture2D(uPathM,vP.xz*uPathW);if(uPathOn>4.5)return vec3(vL.z*.6);if(uPathOn>3.5)return vec3(vL.x*.6);if(uPathOn>2.5)return vec3(1.,0.,1.);if(uPathOn>1.5)return vec3(m.r,m.a*.5,0.);if(m.r<.004)return c;highp vec2 w=vP.xz;
 float e1=pn16(w*.7),e2=pn16(w*2.6+7.1),e3=pn16(w*9.3+3.3);float d=(1.-m.r)*1.6;float edge=d+(e1-.5)*.4+(e2-.5)*.28+(e3-.5)*.1;
 float cov=1.-smoothstep(.86,1.1,edge);
-vec3 soil=mix(vec3(.5,.4,.28),vec3(.44,.35,.24),e1);soil*=.92+.16*e3;soil=mix(soil,vec3(.55,.45,.32),smoothstep(.55,.9,e2)*.25*(1.-wet));
+vec3 soil=mix(vec3(.44,.315,.208),vec3(.295,.223,.18),e1);
+float grit=pn16(w*41.);soil*=.8+.24*e3+.15*grit;
+soil=mix(soil,vec3(.115,.108,.105),smoothstep(.64,.86,e2)*(.25+wet*.33));
+soil+=vec3(.09,.077,.055)*smoothstep(.76,.96,grit)*(1.-wet);soil=mix(soil,vec3(.55,.45,.32),smoothstep(.55,.9,e2)*.25*(1.-wet));
 float band=smoothstep(.72,.95,edge)*(1.-smoothstep(1.02,1.2,edge));soil=mix(soil,vec3(.4,.32,.22)*(.9+.2*e2),band*.22);
 float pb=max(pb16(w,5.,.04+.16*band,.3),pb16(w,11.,.03+.14*band,.26)*.7);vec3 stone=mix(vec3(.4,.37,.33),vec3(.42,.3,.22),ph16(floor(w*5.)+9.));
 soil=mix(soil,stone*(.85+.3*e3),pb*.6);

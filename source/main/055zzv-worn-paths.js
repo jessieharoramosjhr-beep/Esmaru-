@@ -31,6 +31,39 @@
   /* how far the earth reaches each side of the centre line. Jessie, 16 Dec, of the Meadow Path at eye height: "Literally
      something like this is all I want", then "A littler wider tho": a footpath's earth is about 1.45 m across, a lane's 2.4 m */
   const half = A.half = T => T.w / 2 * (T.w < 2 ? 1.45 : 1.2);
+  // Wear the ground the residents can actually reach. Cache the paths per
+  // village, stamp into the existing texture, and leave the door stones bare.
+  let village=null,approaches=[];
+  function frontPaths16(put) {
+    if(typeof VALE63==='undefined'||!VALE63.made||!VALE63.structures?.length)return;
+    if(village!==VALE63.structures){
+      village=VALE63.structures;approaches=[];
+      const well=props.find(p=>p.tid==='well');
+      const ex=well?well.cx|0:spawn.cx,ez=well?well.cz|0:spawn.cz,ey=well?well.y|0:spawn.gy+1;
+      const goal=nearGoal(ex,ez,ey,3);
+      for(const h of village){
+        if(!h.style82||h.removed)continue;
+        const x=h.x+MID81,z=h.z+MID81+7;
+        const ids=findPath(x,h.y+1,z,goal,ex,ey,ez,3200);
+        if(ids?.length)approaches.push({h,ids});
+      }
+    }
+    for(const a of approaches){
+      if(a.h.removed)continue;
+      let ax=a.h.x+MID81+.5,az=a.h.z+MID81+7.5;
+      for(const id of a.ids){
+        const x=id%SX+.5,z=Math.floor(id/SX)%SZ+.5;
+        const w=.81+.10*Math.sin(x*.71-z*.52);
+        for(let k=1;k<=2;k++)for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){
+          const u=ax+(x-ax)*k*.5+i*.5,v=az+(z-az)*k*.5+j*.5;
+          const amount=1-Math.sqrt(i*i+j*j)*.5/(1.6*w);
+          if(amount>0)put(u,v,Math.round(241*amount),false);
+        }
+        ax=x;az=z;
+      }
+    }
+    A.homePaths=approaches.length;
+  }
   function build() {
     const t0 = performance.now();
     if (!A.data) A.data = new Uint8Array(N * N * 2);
@@ -52,6 +85,7 @@
       if (roadG[i] !== 1 || roadT[i]) continue; const x = i % SX, z = (i / SX) | 0;
       for (let dz = -1; dz <= 2; dz++) for (let dx = -1; dx <= 2; dx++) { const cx = x + .5 + dx * .5 - .25, cz = z + .5 + dz * .5 - .25, d = Math.hypot(cx - x - .5, cz - z - .5) / .5; put(cx, cz, Math.round(255 * Math.max(0, 1 - d / 1.6)), false); }
     }
+    frontPaths16(put);
     /* desire lines (055zzy TREAD16): ground worn by feet alone, with no path laid, joins the same map */
     if (A.extra) try { A.extra(put); } catch (e) { A.err = String(e && e.message || e); }
     if (!A.tex || A.lost) { A.tex = gl.createTexture(); A.lost = false; }

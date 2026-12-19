@@ -148,6 +148,8 @@ HH.firstEncounter=(()=>{
     },
     recoil16(A,D,k,t){A.H1[1]=-.56*k;A.H1[0]=-.26;A.T1[0]=-.12+.025*sin(t*6);A.ra=.35;A.rf=.68}
   });
+  // Test the entire foot, including the high edge of a sloping triangle.
+  function footing(x,z,hw){return terrainSupport111(x,z,hw)??c117Gy(x,z)}
   // Search outward from the real ravine. Require an open line for the two bodies, the run-up and the observer.
   function locate(island,L,dry,reachable){
     const path=island.ravine;
@@ -161,6 +163,10 @@ HH.firstEncounter=(()=>{
           const x=p.x+u*n,z=p.z+v*n,q=dry(x,z);
           if(!q||abs(q.y-p.y)>(n>=-4&&n<=2?1.01:2.01)||coll(x,q.y+.05,z,P.hw,P.h)){ok=false;break}
           if(n>=-4&&n<=2)score-=abs(q.y-p.y)*8;
+        }
+        if(ok)for(let n=-4.6;n<1;n+=.25){
+          const x=p.x+u*n,z=p.z+v*n,y=footing(x,z,.24);
+          if(abs(y-p.y)>.8||bodyBlocked111(x,y+.03,z,.24,1.55,true)){ok=false;break}
         }
         if(!ok||lisunaTrunkBetween(p.x+u*8,p.z+v*8,p.x-4*u,p.z-4*v))continue;
         if(lisunaLensRoom(p.x+v*2.8,p.y+1.5,p.z-u*2.8)>0)score+=3;
@@ -473,8 +479,8 @@ HH.firstEncounter=(()=>{
       CBS.swish(true);CBS.grunt();return true;
     }
     function shift(q,x,z){
-      const y=c117Gy(x,z);
-      if(abs(y-q.y)>.48||coll(x,y+.06,z,P.hw,P.h))return false;
+      const y=footing(x,z,P.hw);
+      if(abs(y-q.y)>.48||bodyBlocked111(x,y+.06,z,P.hw,P.h,true))return false;
       q.x=x;q.z=z;q.y=y;return true;
     }
     function release(){
@@ -721,8 +727,12 @@ HH.firstEncounter=(()=>{
         motion.attack=motion.attack==='rakeLeft'?'rakeRight':'rakeLeft';wind=.76;
       }
       else{
-        const x=enemy.x+sin(a)*dt*1.65,z=enemy.z+cos(a)*dt*1.65,y=c117Gy(x,z);
-        if(abs(y-enemy.y)<1.1&&!coll(x,y+.08,z,.22,1.5)){enemy.x=x;enemy.y=y;enemy.z=z}
+        for(let side=0;side<5;side++){
+          const heading=a+(side%2?1:-1)*Math.ceil(side/2)*.72;
+          const x=enemy.x+sin(heading)*dt*1.65,z=enemy.z+cos(heading)*dt*1.65,y=footing(x,z,.22);
+          if(abs(y-enemy.y)>=1.1||bodyBlocked111(x,y+.04,z,.22,1.5,true))continue;
+          enemy.x=x;enemy.y=y;enemy.z=z;break;
+        }
       }
     }
     function flight(){

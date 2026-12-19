@@ -483,12 +483,40 @@
  const early=()=>active()&&!R.met;
  const e=htmlText67;
  function oceanMap(){const a=new Uint8Array(SX*SZ),q=[];const add=(x,z)=>{const i=x+z*SX;if(x<1||z<1||x>=SX-1||z>=SZ-1||a[i]||groundY(x,z)>SEA-1)return;a[i]=1;q.push(i);};for(let x=1;x<SX-1;x++){add(x,1);add(x,SZ-2);}for(let z=1;z<SZ-1;z++){add(1,z);add(SX-2,z);}for(let k=0;k<q.length;k++){const i=q[k],x=i%SX,z=(i/SX)|0;add(x-1,z);add(x+1,z);add(x,z-1);add(x,z+1);}return a;}
+ // A coastal track bends through the wooded shoulder before the well.
+ // Select from real, reachable tree margins. Keep the direct path if an
+ // island cannot support a continuous detour, or if its track already winds.
+ function coastTrack16(start,end,direct){
+  if(direct.length>=295)return direct;
+  const dx=end.x-start.x,dz=end.z-start.z,d2=dx*dx+dz*dz;
+  let best=null,score=Infinity;
+  for(const tree of treeCanopies){
+    if(tree.felled)continue;
+    const x=Math.floor(tree.x+2),z=Math.floor(tree.z),u=((x-start.x)*dx+(z-start.z)*dz)/d2;
+    if(u<.17||u>.84||x<4||z<4||x>=SX-4||z>=SZ-4)continue;
+    const y=groundY(x,z)+1;
+    if(y<SEA+5||!standOK(x,y,z)||waterAt(x+.5,y,z+.5))continue;
+    const run=Math.abs(x-start.x)+Math.abs(z-start.z)+Math.abs(x-end.x)+Math.abs(z-end.z);
+    const cost=Math.abs(run-330)+Math.abs(y-SEA-12)*.8;
+    if(cost<score){best={x,y,z};score=cost}
+  }
+  if(!best)return direct;
+  const {x,y,z}=best;
+  const a=findPath(start.x|0,start.y|0,start.z|0,id=>id===IDX(x,y,z),x,y,z,25000);
+  if(!a?.length)return direct;
+  const b=findPath(x,y,z,nearGoal(end.x|0,end.z|0,end.y|0,3),end.x|0,end.y|0,end.z|0,25000);
+  if(!b?.length||a.length+b.length<=direct.length||a.length+b.length>440)return direct;
+  const seen=new Set(a);
+  for(let i=2;i<b.length;i++)if(seen.has(b[i]))return direct;
+  return a.concat(b);
+ }
  function choose(){const wet=oceanMap(),target=campaignHome70(0).door,C=[];
-  for(let z=5;z<SZ-5;z+=2)for(let x=5;x<SX-5;x+=2){const y=groundY(x,z)+1,d=Math.hypot(x-target.x,z-target.z);if(y<=SEA+1||y>SEA+5||d<42||d>140||!standOK(x,y,z)||accessColl63(x+.5,y+.02,z+.5))continue;if(CAMP70.homes.some(h=>Math.hypot(h.x+h.W/2-x,h.z+h.D/2-z)<34))continue;let coast=false;for(const [dx,dz]of [[4,0],[-4,0],[0,4],[0,-4],[7,0],[-7,0],[0,7],[0,-7],[5,5],[-5,5],[5,-5],[-5,-5]])if(wet[x+dx+(z+dz)*SX])coast=true;if(coast)C.push({x:x+.5,y:y+.02,z:z+.5,score:Math.abs(d-85)+Math.abs(y-SEA-2)*3});}
+  for(let z=5;z<SZ-5;z+=2)for(let x=5;x<SX-5;x+=2){const y=groundY(x,z)+1,d=Math.hypot(x-target.x,z-target.z);if(y<=SEA+1||y>SEA+5||d<42||d>202||!standOK(x,y,z)||accessColl63(x+.5,y+.02,z+.5))continue;if(CAMP70.homes.some(h=>Math.hypot(h.x+h.W/2-x,h.z+h.D/2-z)<34))continue;let coast=false;for(const [dx,dz]of [[4,0],[-4,0],[0,4],[0,-4],[7,0],[-7,0],[0,7],[0,-7],[5,5],[-5,5],[5,-5],[-5,-5]])if(wet[x+dx+(z+dz)*SX])coast=true;if(coast)C.push({x:x+.5,y:y+.02,z:z+.5,score:Math.abs(d-161)+Math.abs(y-SEA-2)*3
+     +Math.max(0,115-d)*2+(lawLOS(x+.5,y+1.55,z+.5,target.x,target.y+1.6,target.z)?26:0)});}
   C.sort((a,b)=>a.score-b.score);
   for(const s of C.slice(0,90)){let boat=null;for(let r=3;r<=8&&!boat;r++)for(let k=0;k<16&&!boat;k++){const a=k/16*6.2832,bx=s.x+Math.cos(a)*r,bz=s.z+Math.sin(a)*r;if(!wet[Math.floor(bx)+Math.floor(bz)*SX])continue;for(const yaw of [a+Math.PI/2,a-Math.PI/2,a])if(HH.canoe18.floatable(bx,bz,yaw)){boat={x:bx,z:bz,yaw};break;}}if(!boat)continue;
    const beds=[];for(let dz=-10;dz<=10&&beds.length<7;dz+=2)for(let dx=-10;dx<=10&&beds.length<7;dx+=2){const x=Math.floor(s.x)+dx,z=Math.floor(s.z)+dz,y=groundY(x,z)+1;if(y<=SEA+1||Math.abs(y-s.y)>3||canPlaceProp(PROP_TYPES.bed,x,y,z,0)!==null||!standOK(x,y,z-1)||beds.some(p=>Math.hypot(p.x-x,p.z-z)<3))continue;beds.push({x,y,z});}if(beds.length!==7)continue;
-   const water=props.find(p=>p.tid==='well'),end=water?{x:water.cx,y:water.y,z:water.cz}:target,t=[Math.floor(end.x),Math.floor(end.y),Math.floor(end.z)],path=findPath(Math.floor(s.x),Math.floor(s.y),Math.floor(s.z),nearGoal(t[0],t[2],t[1],3),...t,28000);if(!path?.length)continue;const route=path.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}));return{...s,boat,beds,route,wet};}return null;
+   const water=props.find(p=>p.tid==='well'),end=water?{x:water.cx,y:water.y,z:water.cz}:target,t=[Math.floor(end.x),Math.floor(end.y),Math.floor(end.z)],path=findPath(Math.floor(s.x),Math.floor(s.y),Math.floor(s.z),nearGoal(t[0],t[2],t[1],3),...t,28000);if(!path?.length)continue;const route=coastTrack16(s,end,path).map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}));return{...s,boat,beds,route,wet};}return null;
  }
  PROP_TYPES.shorecache18={...PROP_TYPES.tally70,id:'shorecache18',cat:'Hidden',label:'The canoe cargo',block:false};
  PROP_TYPES.shorecamp18={...PROP_TYPES.tally70,id:'shorecamp18',cat:'Hidden',label:'The landing windbreak',w:3,d:2,hc:3,block:false,light:0,emit:0,parts:[[-1.35,1.05,-1,.11,2.1,.11,[.34,.23,.14],0],[1.35,1.05,-1,.11,2.1,.11,[.34,.23,.14],0],[-1.35,.8,1,.11,1.6,.11,[.34,.23,.14],0],[1.35,.8,1,.11,1.6,.11,[.34,.23,.14],0],[0,2.05,-.15,2.9,.07,1.8,[.65,.55,.38],0],[0,1.05,-.82,2.8,1.8,.055,[.52,.43,.3],0]]};
