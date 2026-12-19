@@ -1,6 +1,6 @@
-# Introduced plants, herds, and the 1440s
+# Introduced plants, herds, and the island in 1495
 
-The game is set in the 1440s–1460s, on a fictional island with the Canary flora. This note is the filter for what may spread. Native plants are never swapped out. A plant that is not in this century is not spawned. The rules in code are the `EXCLUDED` and `HELD` lists in `source/plant-life.js`, and the species that *are* allowed to sow are only those in `SPECIES`.
+[G] The campaign begins in 1495. Keep the existing exclusions. The earlier dates and arrival table below describe the historical Canarian reference. A Caribbean influence on the landscape does not establish a specific introduction on Esmaru. This note is the filter for what may spread. Native plants are never swapped out. A plant that is not in this century is not spawned. The rules in code are the `EXCLUDED` and `HELD` lists in `source/plant-life.js`, and the species that *are* allowed to sow are only those in `SPECIES`.
 
 ## Already here before any European ship
 

@@ -1,5 +1,7 @@
 # Bigger island: the plan
 
+[G] The [1495 direction](../ISLAND-1495.md) supersedes earlier dates and camera guidance here. Combine sheltered Caribbean shallows with Canarian trade winds, basalt and laurel forest. Check materials at eye height in full color, then check the same people, ground and light from the scene lens. Support the whole house footprint on the expanded island, including the path to its door.
+
 Reference board: `plan-board.png` (mood and order of work; the pictures are not to scale).
 Before any change: `map-before-expansion-seed424242.png`.
 

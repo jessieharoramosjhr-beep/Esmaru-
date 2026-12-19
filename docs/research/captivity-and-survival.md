@@ -1,6 +1,6 @@
 # Captivity, survival and the sisters — research and implementation, 9 December 2026
 
-Esmaru's founding period is **1449**. The Keilan, Hesa, Tavi and the mainland cultures created for the game are fictional. Their dialogue is newly written fiction. Research informs mechanisms and possible experiences; it does not establish that these fictional women experienced every documented abuse.
+[G] Esmaru’s campaign opens in **1495**. The Toledo riots remain in 1449. The Keilan, Hesa, Tavi and the mainland cultures created for the game are fictional. Their dialogue is newly written fiction. Research informs mechanisms and possible experiences; it does not establish that these fictional women experienced every documented abuse.
 
 ## Evidence and its limits
 

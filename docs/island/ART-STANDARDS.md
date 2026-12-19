@@ -1,4 +1,6 @@
-# Bigger island: art standards (1440s)
+# Bigger island: art standards (1495)
+
+[G] The [1495 direction](../ISLAND-1495.md) supersedes earlier dates and camera guidance here. Combine sheltered Caribbean shallows with Canarian trade winds, basalt and laurel forest. Check materials at eye height in full color, then check the same people, ground and light from the scene lens. Support the whole house footprint on the expanded island, including the path to its door.
 
 Source: `Esmaru-1440s-Island-Expansion-Brief.pdf` (6 pages) and the photos in `refs/`.
 Each step of the expansion has to meet these before it ships. Where the game already meets one, the evidence is noted.
@@ -29,11 +31,11 @@ Each step of the expansion has to meet these before it ships. Where the game alr
 - Sea stacks (Anaga, ref 09): rugged, lopsided silhouettes with wave-cut bases and little vegetation, plus one low islet a canoe can land on.
 - Lava tubes (ref 10): rough walls, uneven cross-sections, dark mouths. Ignore the lighting and tourist fittings.
 
-## Plants by zone (all native; fine for the 1440s)
+## Plants by zone (original regional reference)
 - Coast and lowland: cardón (*Euphorbia canariensis*, ref 07), tabaiba and other low scrub, Canary palm (*Phoenix canariensis*) and dragon tree (*Dracaena draco*) (ref 06).
 - Uplands: Canary pine (*Pinus canariensis*, ref 08) with tall trunks, loose crowns, uneven spacing and a carpet of needles. Pines on high ground, not on beaches.
 - Moist, sheltered ravines: laurel forest with moss, a broadleaf canopy and dense understory.
-- **Excluded from the 1440s:** agave and prickly pear (both from the Americas, after 1492). A search of the code found neither.
+- **Excluded from the island palette:** agave and prickly pear (both from the Americas, after 1492). A search of the code found neither.
 
 ## Building, by era (brief page 5)
 - A. Natural landing (start): black sand and callao, a boat pulled up, rope, baskets, a path inland. No built harbour.

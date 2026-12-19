@@ -1,3 +1,5 @@
+1495 • See ../ISLAND-1495.md for current camera, environment and test instructions. The new leading pages take precedence over older dates and perspective options.
+
 Current Bible, reference art, mainland peoples, language, music catalogue, gameplay/controller brief, development notes and separate screenshot document. Current update sections take precedence for this release; original research and canon follow intact as archival reference.
 
 First encounter update • gameplay/first-light-landing

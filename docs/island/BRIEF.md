@@ -1,5 +1,7 @@
 # Update brief: A Bigger Island (1.13)
 
+[G] The [1495 direction](../ISLAND-1495.md) supersedes earlier dates and camera guidance here. Combine sheltered Caribbean shallows with Canarian trade winds, basalt and laurel forest. Check materials at eye height in full color, then check the same people, ground and light from the scene lens. Support the whole house footprint on the expanded island, including the path to its door.
+
 **Goal.** The island feels bigger and more like a real Canary island: a peak, ravines, high cliffs, islets offshore.
 It still runs on an iPhone 13/14 and a Chromebook.
 

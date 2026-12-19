@@ -1,5 +1,7 @@
 # The controller: how other games lay it out, and what Esmaru should do
 
+[S] Current direction for gameplay is first person. Keep scenes free to frame both actors. Use a small compass and a destination. Omit the ground arrows. The former perspective toggle and route guide references below are historical. See [the handoff](ISLAND-1495.md) for build status.
+
 Jessie, 16 Dec: "research other games and how we could best rearrange our controllers to make it easy to control".
 Claims are tagged **[S]** (a source is linked) or **[G]** (game inference, or common knowledge not checked against a
 source). Button names are Xbox (A B X Y, LB RB, LT RT, L3 R3); PlayStation is Cross Circle Square Triangle.
