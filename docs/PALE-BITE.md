@@ -3,7 +3,7 @@
 Module: `source/main/055zzzd-the-bite.js` (`PALEBITE16`). Tests: `tests/pale-bite.cjs` (logic) and
 `tests/pale-bite-play.cjs` (in the game, on the virtual Xbox pad). Started 18 Dec 2026.
 
-**Status, 19 Dec 2026: built and on the side branches; the controller run passes 16 of 18 (in progress).** On 19 Dec the controller run (`FULL=0 node tests/pale-bite-play.cjs`, seed 905357006) passed 16 of 18 checks with no page errors, every pad step through the pad: the fever, nursing (hold Y on the fevered person, *Nurse* on the first page), her death of it with the body and the cause, her rising at night from where she lay, one in twenty living, the bearer refusing when not close and giving a bowl when close, the bowl in the save, drinking it, and the player's death as the canon choice. **Two fail, still to fix:** after the player has been cured once in the run, a killed bearer's body does not offer *Take their blood* (neither on the pad nor by direct call), so the drink after it fails too. On 18 Dec, with no earlier cure, taking from the body passed. Next step: log `PALEBITE16.bite(P)`'s return, the player's course and `freshBearer` for the body in step 6 of the test, and fix whichever condition fails (check `q.role` and `cleared16` after a cure, and `c.ended` on the lost cure).
+**Controller follow-up.** All 20 checks passed on 905357006 after the held-Y and cure changes. The six nursing and treatment inputs now require a pad selection. A fresh bite after a cure uses the existing player record. The test no longer edits away the first bite to reach the second. The choice to wake Pale still appears on death. See [the follow-up](CONTROLLER-FOLLOWUP.md) for scope.
 
 The global was first called `BITE16`, a name the fire module (`055zzw-fire-bites.js`) already uses for its burn API. It
 is now `PALEBITE16`; the hook ids still read `bite16/...` and the save key is still `bite16`.
@@ -19,7 +19,7 @@ is now `PALEBITE16`; the hook ids still read `bite16/...` and the save key is st
 - A fight closes the Y list. The Pale that bit Toma, and Toma once risen, attack the player, so the test sends each one
   into the dark before the next step.
 - Villagers did not stop when the player held Y on them, and at low fps the hold lasted long enough for them to walk
-  out of reach. `HEED16` (`055zzzd1-heed.js`, written 19 Dec, not yet run on the pad) stops the person in the
+  out of reach. `HEED16` (`055zzzd1-heed.js`, verified with tests/heed-play.cjs) stops the person in the
   crosshair for the hold and turns them to the player, as people do when someone steps up to speak to them [G]. The
   test no longer holds anyone still by hand.
 - SICK16 sends a fevered villager home, so a nurse has to reach them first; a death plays its fall before the body is laid,

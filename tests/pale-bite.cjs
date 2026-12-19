@@ -145,6 +145,27 @@ function world() {
   const w2 = world(); w2.person(20, {}); w2.d.cures.c1 = { person: 20, status: 'lost', ended: 90 }; w2.person(1, { course: { stage: 'symptoms' } });
   w2.props.push({ tid: 'body', cx: 0, cz: 0, bodySource63: 20 }); assert.ok(!w2.hook('actionsFor:filter')([]).some(a => /Take/.test(a.n)), 'too late after three hours');
 }
+// A completed course can be followed by another real infection. Keep the
+// fold event a one-time exposure even after the patient recovers.
+{
+  const w=world(), q=w.person(1,{dose:2,turnPending:true}), api=w.PALEBITE16;
+  assert.ok(api.bite(w.P,'first'));
+  api.bowl={from:9,how:'given',at:100};
+  assert.ok(api.cure(w.P));assert.equal(q.dose,0);assert.ok(!q.turnPending);
+  assert.ok(api.bite(w.P,'second'));assert.ok(!api.bite(w.P,'third'));
+  const body={tid:'body',cx:1,cz:0,bodySource63:20,victim:'Tesu'};
+  w.props.push(body);
+  for(const key of ['a','b'])w.d.cures[key]={person:20,status:'lost',ended:100};
+  const menu=w.hook('actionsFor:filter'), take=menu([]).find(a=>/^Take /.test(a.n));
+  body.cx=5;assert.equal(take.fn(),false);
+  body.cx=1;assert.ok(take.fn());assert.ok(menu([]).find(a=>/^Drink/.test(a.n)).fn());
+  assert.equal(q.cleared16.from,20);assert.ok(!api.take(body));
+  assert.ok(api.bite(w.P,'third'));
+  api.bowl={at:90,from:12,how:'given'};assert.equal(api.cure(w.P),false);
+  assert.ok(q.course);
+  const a=w.ent(7,'Asha Wren',1,1);w.ents.push(a);assert.ok(api.bite(a,'Oswin'));
+  api.bowl={at:100,from:12,how:'given'};assert.ok(api.cure(a));assert.ok(!api.bite(a,'Oswin'));
+}
 // 10. Save and load: the bowl rides along; an old save without it loads clean.
 {
   const w = world(); w.PALEBITE16.bowl = { from: 20, at: 101, how: 'taken' };

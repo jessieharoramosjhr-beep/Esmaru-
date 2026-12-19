@@ -61,10 +61,12 @@ const PALEBITE16 = (() => {
   /* ---------- the bite starts a course ---------- */
   // A scripted bite (055zzzc: Asha or Lisuna under the fold). Natural bites come through med71's own exposure
   // (biteContact71); the scan below marks them the same way.
+  // The fold reminder runs repeatedly for the villagers. Keep that
+  // one-shot marker. A recovered player can receive a new bite.
   api.bite = function (e, by, where) {
     try {
       const d = D(); if (!d || !e || e.dead) return false;
-      const q = record71(e); if (!q || !q.alive || q.bite16 || q.course || q.role === 'immune' || q.role === 'pale' || q.role === 'hybrid') return false;
+      const q = record71(e); if (!q || !q.alive || (q.bite16 && e !== P) || q.course || q.role === 'immune' || q.role === 'pale' || q.role === 'hybrid') return false;
       q.course = { stage: 'incubating', elapsed: 0, exposedAt: now71(), lastAt: now71(), careUntil: 0, route: 'bite', source: by ? 'Bitten by ' + by : 'Bitten' };
       q.bite16 = { by: by || null, where: where || null, day: dayCount, at: now71() };
       event71('established', { person: q.id, source: 0, route: 'bite', witnesses: wit(e) });
@@ -102,6 +104,8 @@ const PALEBITE16 = (() => {
     villagerDies(e); /* villagerDies:before -> deathRecord71 -> the rise is marked below */
   }
   function clear(e, q, how, from) {
+    // A deferred turn or accumulated dose belongs to the course that ended.
+    q.turnPending = false; q.dose = 0;
     q.course = null; q.cleared16 = { at: now71(), day: dayCount, how, from: from || null };
     if (e === P) { SURV63.infection = 0; SURV63.stage = 0; }
     else if (e.v) { if (e.v.s16 && e.v.s16.pale16) e.v.s16 = null; e.v.sick = 0; }
@@ -173,7 +177,7 @@ const PALEBITE16 = (() => {
     try { const d = D(); if (d) scan(d); } catch (x) { err(x, 'scan'); }
   }, { id: 'bite16/scan', owner: 'claudeA', order: 190010 });
   function scan(d) {
-    if (api.bowl && now71() - api.bowl.at > api.bowlHours) { api.bowl = null; try { toast('bite16', 'The blood in the bowl has gone dark and thick. It is no good now.', 5000); } catch (_) {} }
+    expireBowl();
     for (const k in d.people) {
       const q = d.people[k]; if (!q.alive || !q.course || q.course.route !== 'bite' || !ill(q.course.stage)) continue;
       if (!q.bite16) q.bite16 = { by: null, where: null, day: dayCount, at: q.course.exposedAt ?? now71() };
@@ -230,10 +234,20 @@ const PALEBITE16 = (() => {
     } catch (_) { return false; }
   }
   function someoneIll(d) { const me = d.people[id71(P)]; if (me && me.course && infected(me.course.stage)) return true; for (const k in d.people) { const q = d.people[k]; if (q.alive && q.course && ill(q.course.stage)) return true; } return false; }
+  function expireBowl() {
+    if (api.bowl && now71() - api.bowl.at > api.bowlHours) { api.bowl = null; try { toast('bite16', 'The blood in the bowl has gone dark and thick. It is no good now.', 5000); } catch (_) {} }
+  }
   function freshBearer(body, d) {
     const id = Number(body.bodySource63); if (!id || d.consumed && d.consumed[id]) return null;
-    for (const k in d.cures) { const c = d.cures[k]; if (c.person === id && c.status === 'lost' && !c.bled16 && c.ended != null && now71() - c.ended <= api.freshHours) return c; }
-    return null;
+    let found = null;
+    for (const k in d.cures) {
+      const c = d.cures[k];
+      if (c.person !== id || c.status !== 'lost') continue;
+      // Multiple lines can belong to one bearer. Only one bowl per body.
+      if (c.bled16 != null) return null;
+      if (c.ended != null && now71() - c.ended <= api.freshHours) found = c;
+    }
+    return found;
   }
   api.ask = function (e) {
     const d = D(); if (!d || !e || e.dead || !e.v) return null; const q = d.people[id71(e)];
@@ -252,13 +266,16 @@ const PALEBITE16 = (() => {
     return 'refused';
   };
   api.take = function (body) {
-    const d = D(); if (!d || !body) return false; const c = freshBearer(body, d); if (!c) return false;
+    const d = D();
+    if (!d || !body || body.tid !== 'body' || !props.includes(body) || Math.hypot(body.cx - P.x, body.cz - P.z) > 2.2) return false;
+    const c = freshBearer(body, d); if (!c) return false;
     c.bled16 = now71(); api.bowl = { from: c.person, at: now71(), how: 'taken' };
     try { const ev = event71('bloodTaken16', { from: c.person, witnesses: wit(P) }); if (ev && ev.witnesses && ev.witnesses.some(w => w !== id71(P))) addStandings({ originals: -10, settlers: -6 }, 'blood taken from the dead', { witnessed: true }); } catch (_) {}
     try { toast('bite16', 'You fill a bowl from ' + (body.victim || 'the body') + '. Six hours before it is no good.', 5500); } catch (_) {}
     return true;
   };
   api.cure = function (e) {
+    expireBowl();
     const d = D(); if (!d || !api.bowl || !e) return false; const q = d.people[id71(e)];
     if (!q || !q.alive || !q.course || !infected(q.course.stage)) return false;
     const from = api.bowl.from, how = api.bowl.how; api.bowl = null; clear(e, q, 'blood', from); api.cured++;
@@ -272,6 +289,7 @@ const PALEBITE16 = (() => {
       const d = D(); if (!d || IN.on || (typeof bmOn !== 'undefined' && bmOn)) return a;
       // These come first in the list. The list pages three at a time, and on the pad it ran to nine pages: a dying
       // neighbour's care, or the blood that saves you, must not sit at the end of it (played 18 Dec).
+      expireBowl();
       const me = id71(P), lead = [];
       if (api.bowl) {
         const mine = d.people[me];
