@@ -161,7 +161,7 @@ function updatePlayer(dt){
   let speed=(riding()?horseSpeed():4.4)*(typeof carrySpeed78==='function'?carrySpeed78():1);const surv=!isCreative();
   const wantSprint=P.sprint&&moving&&(!surv||P.stam>4)&&!(typeof carrySpeed78==='function'&&carrySpeed78()<1);
   if(wantSprint)speed=riding()?horseGallop():6.4;if(P.flying)speed=wantSprint?15:9;if(P.inWater&&!P.flying)speed*=.55;
-  if(wantSprint&&surv&&!P.flying&&!riding())P.stam=Math.max(0,P.stam-16*dt);else P.stam=Math.min(100,P.stam+(moving?12:24)*dt);
+  if(wantSprint&&surv&&!P.flying&&!riding())P.stam=Math.max(0,P.stam-16*dt);else if(!BR119.tk&&!BR119.gnd)P.stam=Math.min(100,P.stam+(moving?12:24)*dt);
   if(surv&&P.stam<=0&&P.sprint){P.sprint=false;$('#bSprint').classList.remove('on')}
   // Integrate the exponential velocity response over the whole frame.
   const rate=P.onGround||P.flying||P.inWater?14:5, k=1-Math.exp(-rate*dt);

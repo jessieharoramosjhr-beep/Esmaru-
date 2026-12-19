@@ -62,3 +62,10 @@ Fast-forwarded gameplay/first-light-landing through a63417f (infection) to fceb6
 
 [S] Jessie's 18.28 second combat reference, 1a28b6984392-master_playlist.mp4. At 0.75 s the forward run turns into a reach. By 0.95 s the shoulder has caught the other body. The feet go out behind the pair as they land around 1.55 s. A hand plants, the knee comes under the body and the attacker rises between 2.15 and 3.03 s. The camera follows the fall and keeps the ground in view through the next actions.
 [G] Preserve momentum, shoulder contact, the change of level and the time needed to stand. Use the existing actors, stamina, hit response and controller rules. No footage is bundled with the game.
+
+## Running tackle • island combat
+
+[S] Jessie wants the running tackle, the fall, grounded punches, kicks, a choice to disengage and an expensive brief pin against a Pale One. See 039's existing brawl clips and ragdoll response in 040.
+[G] Keep the native run and RT entry. Require 32 stamina for a hostile Pale and 16 for an adult human. The fall takes 560 ms. RT throws one punch per press. X rises into a kick. B or a fresh stick push releases. A Pale drains 22 stamina per second and breaks the pin at 1.65 s. The hand costs 10 and the foot 14. No passive stamina recovery in the tackle or ground action. LOS, height and range are checked through contact. Native brawl, witness and knockout rules remain. The camera follows the landing.
+
+The Node ground-combat and close-combat checks, build and syntax passed. Supplied the missing gait phase on the cinematic Pale. It previously passed an undefined phase into the torso calculation. Recheck the watch render. The held-Y regression reached the three-minute software-renderer limit without a verdict. The ravine uses temporary actors and needs the same tackle controls in the next checkpoint.

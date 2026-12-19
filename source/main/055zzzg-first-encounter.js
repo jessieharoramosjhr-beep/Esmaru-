@@ -176,9 +176,9 @@ HH.firstEncounter=(()=>{
     // The captured upper body owns the attack. Contact is .12 s into the strike
     // phase of IMG_2512, the same retiming used by the island's hostile husks.
     const motion={phase:'watch16',attack:'rakeLeft',t:0,k:0};
-    const paleLook={uid:stranger.uid,k:[],act:motion};
+    const paleLook={uid:stranger.uid,k:[],ph:0,look:0,act:motion};
     function performPale(){
-      motion.t=clock;
+      motion.t=clock;paleLook.ph=clock*8;
       if(phase!=='paleFight'||age<2)motion.phase='watch16';
       else if(foe<=0||stun>0)motion.phase='reaction';
       else if(wind>.12){motion.phase='wind';motion.k=unit(1-(wind-.12)/.64)}
