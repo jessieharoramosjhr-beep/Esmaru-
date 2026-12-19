@@ -107,6 +107,7 @@ const server=http.createServer((req,res)=>{
       const current=await page.locator('#lisunaNight [aria-current=true]').textContent();
       console.log(current);assert.match(current,label);await press(b);
     };
+    if(!fixture)await page.waitForSelector('#lisunaNight nav button',{timeout:360000});
     console.log(fixture?'Search fixture loaded':'Supper loaded');if(!fixture)await shot('supper');assert.equal(await ev('HH.lisuna.error'),null);
     // quiet: crouch near the watch. o.steer: no steering assist (free interval, slow walks), so steer the right stick
     // along the route cells the trace reports. o.slow: crouched half stick. o.abandon: run ahead at full stick and leave a companion.

@@ -69,3 +69,9 @@ The low-run test samples both rigs at 101 points in each combat or carry clip. I
 ## The first oar
 
 [G] Hold the view at the second landing before offering the change of perspective. The film plays at 0.8 speed with pitch preservation. After the film the first thing Mateo must do is climb back to the watch. Ivo's presence changes the prints. Keeping the cord leaves an ochre thread. Mateo can conceal the tracks or order the men to stay back. Gil's regard, the campaign record and Ralena's response remember his decision. An older save without a completed vigil keeps its old landing.
+
+## The eighteenth supper • current staging
+
+[S] Jessie wants about four minutes of seated play. Optional conversations and food belong at the table. The neighbors leave until only Lisuna and Ralena remain. Lisuna asks what her father looked like. Ralena ends the discussion with “Enough. I’m not speaking about this. He left.” The later line about his capture is a slip. Keep the contradiction and let Lisuna hear it.
+
+[G] At the Reed House, use the right stick, arrows or a drag to look. Aim at a face, food or Aulinai’s bowl, then use A, Y, RT, Enter, E or the touch action. Conversations use English subtitles. The original bread decision follows at four minutes. After the knocks Aulinai appears alone. The second half of their familiar greeting comes late. Play the return to Lisuna’s view into the run without a confirmation.

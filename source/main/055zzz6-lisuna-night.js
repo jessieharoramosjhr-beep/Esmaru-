@@ -58,6 +58,7 @@ HH.firstNight=(()=>{
     score.loop=true;score.volume=Math.min(1,S.volume*.48);
     if(S.music)score.play().catch(()=>{});
     let observed=0,failures=0,watch=false,alert=0,watchTime=0,retreat=0,chase=null,focus=0,choices=[],last=performance.now(),paint=0,closed=false,timer,walk=null,until=0,stick=0;
+    let birthday=null,meal=null;
     let direction=null,reel=null,liveBeat=null,musicAt=performance.now();
     function select(i){
       focus=(i+choices.length)%choices.length;
@@ -83,7 +84,7 @@ HH.firstNight=(()=>{
       hit();clearTimeout(timer);timer=setTimeout(hit,340);
     }
     function exit(){
-      closed=true;island.close();clearTimeout(timer);score.pause();wrap.remove();
+      closed=true;meal?.close();island.close();clearTimeout(timer);score.pause();wrap.remove();
     }
     function supper(){
       scene('The crisp edge','Mother','“Eighteen. You can stop stealing the burnt bit now. I saved it for you.”\n\nShe’s cut it in two again. Aulinai used to sit beside me.','warm',[
@@ -103,6 +104,7 @@ HH.firstNight=(()=>{
       ]);
     }
     function woods(){
+      meal?.close();meal=null;
       scene('At the tree line','Lisuna',story.told?'“Mother, if I’m late, send someone down the coast path.”':'“I’m sorry, Mother.”', 'guard',[
         ['Follow the pale figure.',()=>{chase=true;island.chase(lost=>{chase=false;stick=-1;if(lost){story.lost=true;cross(0)}else friend()})}]
       ]);
@@ -168,7 +170,7 @@ HH.firstNight=(()=>{
       }
     }
     function low(){
-      if(direction?.locked())return false;
+      if(birthday||direction?.locked())return false;
       if(reel){reel.v.low=!reel.v.low;el('nav').firstChild.textContent=reel.v.low?'Rise · B':'Crouch · B';return true}
       if(!walk&&!watch&&!chase)return false;
       crouch111(!CB.crouch);return true;
@@ -343,7 +345,7 @@ HH.firstNight=(()=>{
       },resume);
     }
     function input(k){
-      if(closed||direction||chase||reel||walk?.crawl)return;
+      if(closed||birthday||direction||chase||reel||walk?.crawl)return;
       if(k===0)choices[focus][1]();
       else if(k)select(focus+k);
     }
@@ -355,6 +357,12 @@ HH.firstNight=(()=>{
       if(direction&&document.hidden){last=performance.now();return}
       if(chase){island.follow(g,buttons);return}
       const now=performance.now(),dt=Math.min(.18,(now-last)/1000);clock+=dt;last=now;
+      if(birthday){
+        if(document.hidden)return;
+        birthday.step(g,buttons,prev,dt);
+        if(now-paint>=32){paint=now;island.paint()}
+        return;
+      }
       if(direction){direction.tick(dt);if(direction&&!chase)island.paint();return}
       if(reel){
         if(!document.hidden)reelFrame(g,buttons,prev,dt);
@@ -387,8 +395,12 @@ HH.firstNight=(()=>{
     if(saved?.pending&&saved.leg&&saved.story){
       Object.assign(story,saved.story);
       if(HH.lisunaDays.owns(saved.leg))days(saved.leg);else depart(saved.leg,true);
-    }else supper();
-    return {frame,input,exit,low,moving:()=>!!direction||!!chase||watch||!!reel,key(e){
+    }else{
+      birthday=meal=HH.birthday16.start(island,wrap,story,()=>{birthday=null;supper()});
+      if(window.__HH_TEST)HH.birthday16.trace=()=>meal?.trace();
+    }
+    return {frame,input,exit,low,moving:()=>!!birthday||!!direction||!!chase||watch||!!reel,key(e){
+      if(birthday?.key(e))return;
       if(direction&&direction.key(e))return;
       if(reel&&!e.repeat&&(e.code==='KeyX'||e.code==='KeyY'))return stopReel(e.code==='KeyX'?'called':'away');
       if(e.code==='KeyC'&&!e.repeat)low();else if(watch&&e.key==='Enter'&&!e.repeat)input(0);else island.key(e)}};

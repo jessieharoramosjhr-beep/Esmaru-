@@ -365,6 +365,7 @@ HH.islandNight=(()=>{
       wrap.hidden=on;root.style.touchAction=on?'none':'auto';release();
     }
     function chase(done){
+      custom=null;observer=null;
       document.body.classList.add('pursuit16');mode='chase';sound();control=done;controls(true);knock();
       FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18;
       S.camera63='first';act.camera=null;place(route[0]);P.yaw=yaw(P,runner);
@@ -531,9 +532,9 @@ HH.islandNight=(()=>{
       const lean=dz(g?.axes[0]||0)+(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0);
       v.lean+=(clamp(lean||v.touchLean,-1,1)-v.lean)*Math.min(1,dt*7);
       v.idle=x||y?0:v.idle+dt;
-      const settle=v.idle>1.4&&!S.reduce?Math.exp(-dt*1.6):1;
-      v.pan=clamp((v.pan-x*dt*1.5)*settle,-.98,.98);
-      v.pitch=clamp((v.pitch-y*dt)*settle,-.42,.54);
+      const settle=!v.seated&&v.idle>1.4&&!S.reduce?Math.exp(-dt*1.6):1;
+      v.pan=clamp((v.pan-x*dt*1.5)*settle,v.seated?-2.35:-.98,v.seated?2.35:.98);
+      v.pitch=clamp((v.pitch-y*dt)*settle,v.seated?-1.1:-.42,v.seated?.96:.54);
     }
     function watch(){
       gaze=look=tilt=0;controls(true);wrap.hidden=false;

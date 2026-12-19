@@ -82,13 +82,47 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     const base={told:false,bread:false,knocked:true,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard',listen:'heard',sawCloth:true};
     const kept={...base,foldKnock:true,fold:'kept'},told={...base,foldKnock:false,fold:'told',account:'seen'};
     const leg={village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
-    await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
+    if(PART!=='birthday')await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
+    if(PART!=='birthday'){
     await page.waitForFunction(l=>__fix111.ev(`HH.islandNight.trace()?.stop==='${l}'`),leg,{timeout:150000});
     console.log('staged',PART,leg,await ev('SEED'));
 
-    if(PART==='village'){
+    }
+    if(PART==='birthday'){
+      await page.waitForSelector('#table16');
+      const meal=()=>J('HH.birthday16.trace()');
+      await page.evaluate(()=>{
+        window.heard16=[];
+        new MutationObserver(()=>{const text=document.querySelector('#table16 span')?.textContent;if(text)heard16.push(text)}).observe(document.querySelector('#table16 span'),{childList:true});
+      });
+      await page.waitForTimeout(1200);
+      console.log('seat',await meal(),await ev('HH.shore18.state().route.length'));
+      assert.equal((await meal()).focus,0);
+      await press(pad.A);
+      await page.waitForTimeout(300);
+      assert.match(await page.locator('#table16 span').textContent(),/edge/);
+      await shot('birthday-table');
+      await page.waitForTimeout(5100);
+      await page.evaluate(()=>__padAxis(3,1));
+      await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().focus')===4);
+      await page.evaluate(()=>__padAxis(3,0));
+      await press(pad.A);
+      assert.equal((await meal()).taken,1);
+      await shot('birthday-bread');
+      await page.evaluate(()=>__padAxis(3,-.55));
+      await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().pitch')>-.08);
+      await page.evaluate(()=>__padAxis(3,0));
+      await page.waitForFunction(()=>window.heard16.some(s=>s.includes('He left.')),null,{timeout:330000});
+      await shot('birthday-ralena');
+      await page.waitForSelector('#lisunaNight nav button',{timeout:90000});
+      const t=await meal();assert.ok(t.finished&&t.time>=240&&t.time<241);
+      assert.equal(await page.isVisible('#table16'),false);
+      assert.match(await page.locator('#lisunaNight nav').innerText(),/Wrap half/);
+      assert.ok(await page.evaluate(()=>heard16.some(s=>s.includes('father look like'))));
+      console.log('PASS birthday, interaction, Father and original choice',t);
+    }else if(PART==='village'){
       await page.waitForTimeout(1900);
       await shot('cliff-watch');
       const v=await J(`(()=>{
