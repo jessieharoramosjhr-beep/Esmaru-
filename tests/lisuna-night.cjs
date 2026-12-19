@@ -80,24 +80,26 @@ const server=http.createServer((req,res)=>{
         assert.equal(await ev('CB.crouch'),false);
       }
       if(lost)await page.waitForFunction(()=>window.__fix111.ev('NAV69.target?.title')==='Last sight of Aulinai');
-      await page.evaluate(()=>__padAxis(1,-1));
-      await page.waitForTimeout(2200);
-      await page.evaluate(()=>__padAxis(1,0));
+      for(let i=0;i<20&&!await page.isVisible('#lisunaNight');i++){
+        await pad.trail(page);await page.waitForTimeout(105);
+      }
+      await page.evaluate(()=>{__padAxis(1,0);__padAxis(2,0)});
       await shot('pursuit');
       await page.waitForTimeout(450);
       assert.ok(await ev('HH.islandNight.active'));
       await page.evaluate(()=>__padAxis(1,-1));
-      for(let i=0;i<55&&!await page.isVisible('#lisunaNight');i++){
-        if(lost){
+      for(let i=0;i<400&&!await page.isVisible('#lisunaNight');i++){
+        if(await ev('NAV69.target'))await pad.trail(page);
+        else {
           // After the last sighting there is no guide. Steer the stick toward the sound source.
           const turn=await ev(`(()=>{if(!HH.islandNight.active||NAV69.target)return 0;
             const a=HH.shore18.state().aulinai,d=c117Yaw(a.x+.5-P.x,a.z+.5-P.z)-P.yaw;
             return Math.atan2(Math.sin(d),Math.cos(d))})()`);
           await page.evaluate(t=>__padAxis(2,Math.abs(t)<.09?0:-Math.sign(t)*Math.min(1,.17+Math.abs(t))),turn);
         }
-        await page.waitForTimeout(lost?155:900);
-        if(await ev('HH.islandNight.trace()?.stuck>2.5'))await press(pad.Y);
-        console.log(await ev('[P.x,P.y,P.z, NAV69.target?.title,P.hitX,P.hitZ]'));
+        await page.waitForTimeout(105);
+        if(await ev('!NAV69.target&&HH.islandNight.trace()?.stuck>2.5'))await press(pad.Y);
+        if(i%10===0)console.log(await ev('[P.x,P.y,P.z, NAV69.target?.title,P.hitX,P.hitZ]'));
       }
       await page.evaluate(()=>__padAxis(2,0));
       assert.ok(await page.isVisible('#lisunaNight'));
@@ -109,8 +111,7 @@ const server=http.createServer((req,res)=>{
     };
     if(!fixture)await page.waitForSelector('#lisunaNight nav button',{timeout:360000});
     console.log(fixture?'Search fixture loaded':'Supper loaded');if(!fixture)await shot('supper');assert.equal(await ev('HH.lisuna.error'),null);
-    // quiet: crouch near the watch. o.steer: no steering assist (free interval, slow walks), so steer the right stick
-    // along the route cells the trace reports. o.slow: crouched half stick. o.abandon: run ahead at full stick and leave a companion.
+    // Quiet near the watch. Half stick for a companion, full stick to leave them behind.
     const travel=async (id,quiet=false,o={})=>{
       assert.equal(await ev('HH.shore18.state().lisuna.leg'),id);
       assert.equal(await ev('playerDNA().castId'),'orig.lisuna');
@@ -122,14 +123,9 @@ const server=http.createServer((req,res)=>{
         if(await page.isVisible('#lisunaNight'))break;
         const state=await ev('[P.x,P.y,P.z,NAV69.target?.title,document.querySelector("#obj837 p")?.textContent,P.hitX,P.hitZ,CB.crouch,Math.hypot(P.vx,P.vz)]');
         if(i%10===0)console.log(id,JSON.stringify(state),JSON.stringify(await ev('HH.islandNight.trace()')));
-        if(/Path blocked/.test(state[4]))await press(pad.Y);
-        if(quiet&&/Ivo signals|below the skyline/.test(state[4]))await page.evaluate(()=>__padAxis(1,-.72));
-        if(o.steer){
-          const turn=await ev(`(()=>{const t=HH.islandNight.trace(),q=t?.near?.[Math.min(2,(t.near.length||1)-1)];if(!q)return 0;
-            const d=c117Yaw(q.x-P.x,q.z-P.z)-P.yaw;return Math.atan2(Math.sin(d),Math.cos(d))})()`);
-          await page.evaluate(t=>__padAxis(2,Math.abs(t)<.12?0:-Math.sign(t)*Math.min(1,.2+Math.abs(t))),turn);
-        }
-        await page.waitForTimeout(o.steer?150:245);
+        const soft=quiet&&/Ivo signals|below the skyline/.test(state[4]);
+        await pad.trail(page,soft?-.72:o.slow?-.5:-1);
+        await page.waitForTimeout(105);
       }
       await page.evaluate(()=>{__padAxis(1,0);__padAxis(2,0)});
       assert.ok(await page.isVisible('#lisunaNight'),id+' timed out');
@@ -255,11 +251,11 @@ const server=http.createServer((req,res)=>{
       console.log('dara staging',await ev(`JSON.stringify((()=>{const d=HH.lisunaDays.debug(),r=v=>+v.toFixed(1),dara=C117.cast.find(c=>c.who==='Dara Wren');
         return {P:[r(P.x),r(P.z)],dara:dara&&[r(dara.x),r(dara.z)],view:(d.views.find(v=>v[0]==='dara')||[])[1],
           houses:d.houses.filter(h=>Math.hypot(h.x-P.x,h.z-P.z)<16).map(h=>[r(h.x),r(h.z),h.r])}})())`));await step(/-tha/);await step(/Leave her/);
-      await travel('dusk',false,{steer:true});await shot('days-dawn');await step(/lamp/);
-      await travel('treeline',false,{slow:true,steer:true});await shot('days-treeline');await step(/bowl/);await step(/Mother/);
+      await travel('dusk');await shot('days-dawn');await step(/lamp/);
+      await travel('treeline',false,{slow:true});await shot('days-treeline');await step(/bowl/);await step(/Mother/);
     }else{
       await step(/Keep his secret/);await shot('days-peg');await step(/Promise/);
-      await travel('spring',false,{steer:true});await shot('days-spring');if(process.env.JAR)await press(pad.DOWN);await step(process.env.JAR?/Take the jar/:/long way/);
+      await travel('spring');await shot('days-spring');if(process.env.JAR)await press(pad.DOWN);await step(process.env.JAR?/Take the jar/:/long way/);
       if(lost){
         await travel('escort',false,{abandon:true});await step(/Run/);
         await travel('rescue');await shot('days-attack');
@@ -269,7 +265,7 @@ const server=http.createServer((req,res)=>{
           await step(/Pull Asha/);await step(/Yes/);
         }else{await step(/Pull Asha/);await step(/Bind/)}
       }else{
-        await travel('escort',false,{slow:true,steer:true});await shot(process.env.JAR?'days-water':'days-home');await step(/Mother/);
+        await travel('escort',false,{slow:true});await shot(process.env.JAR?'days-water':'days-home');await step(/Mother/);
       }
     }
     await shot('days-three-nights');await step(/first landing/);

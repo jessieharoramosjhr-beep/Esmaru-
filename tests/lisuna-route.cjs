@@ -25,3 +25,32 @@ const solved=ctx.walkableLeg(climb);
 assert.deepEqual(Array.from(solved,p=>({...p})),bySteps);
 assert.equal(ctx.walkableLeg(solved),solved);
 console.log('PASS valid descent preserved, isolated fallback, reverse cliff routed up steps to original destination');
+
+// Exercise the actual input and route tracking code at a sharp bend: neither
+// the route nor a collision should produce unsolicited stick input.
+const controls=night.slice(night.indexOf('      const right=dz(ax[2]'),night.indexOf('      // If forward movement cannot'));
+const drive=vm.runInNewContext('(function tick(){'+controls+'})',Object.assign(ctx,{
+  P:{x:1,y:2,z:2,yaw:.3,pitch:0,onGround:true},ax:[0,-.6,0,0],b:[],dt:1/30,
+  inp:{},CB:{crouch:false},held:new Set(),drag:null,stop:'weaver',trail:{},
+  route:[{x:1,y:2,z:2},{x:2,y:2,z:2},{x:2,y:3,z:1}],end:2,progress:0,furthest:0,stuck:0,
+  STEP:{ax:1,az:2},dz:v=>v,clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),
+  lowStick16:()=>.7,updatePlayer(){}
+}));
+for(const trail of [{},{free:true},null]){
+  ctx.trail=trail;
+  for(const low of [false,true]){
+    ctx.CB.crouch=low;
+    for(let i=0;i<96;i++){
+      drive();
+      assert.equal(ctx.P.yaw,.3);assert.equal(ctx.inp.mx,0);
+      assert.ok(ctx.inp.mz>0&&!ctx.inp.jump);
+    }
+    assert.ok(ctx.stuck>2.5);
+    ctx.P.z-=.8;drive();assert.equal(ctx.stuck,0);
+  }
+}
+ctx.ax=[-.7,-.5,.7,0];drive();
+assert.ok(ctx.P.yaw<.3&&ctx.inp.mx<0);
+ctx.ax=[0,0,0,0];ctx.drag={dx:-70,dy:0};drive();
+assert.ok(Math.abs(ctx.P.yaw-.3)<1e-7&&ctx.inp.mx===0);
+console.log('PASS manual heading, blocked prompt, walk, crouch, strafe, look and touch steering');

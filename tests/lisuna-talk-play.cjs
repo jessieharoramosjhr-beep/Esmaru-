@@ -44,20 +44,13 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     };
     const talk=()=>J('HH.lisunaTalk.debug()');
     const gap=()=>ev('(()=>{const p=HH.lisunaDays.live().pal;return Math.hypot(p.x-P.x,p.z-P.z)})()');
-    // Steer along the route cells the island's trace reports (the leg has an assist, but bends need the stick).
-    const steer=async()=>{
-      const turn=await ev(`(()=>{const t=HH.islandNight.trace(),q=t?.near?.[Math.min(2,(t.near.length||1)-1)];if(!q)return 0;
-        const d=c117Yaw(q.x-P.x,q.z-P.z)-P.yaw;return Math.atan2(Math.sin(d),Math.cos(d))})()`);
-      await page.evaluate(t=>__padAxis(2,Math.abs(t)<.12?0:-Math.sign(t)*Math.min(1,.2+Math.abs(t))),turn);
-      if(/Path blocked/.test(await ev('document.querySelector("#obj837 p")?.textContent||""')))await press(pad.Y);
-    };
     // Walk at Asha's pace (half stick), until the predicate holds or the leg ends.
     let logT=0;
     const walk=async(pred,ms=120000,stick=-.42)=>{
       const t=Date.now();
       while(Date.now()-t<ms){
         if(await page.isVisible('#lisunaNight'))break;
-        await page.evaluate(v=>__padAxis(1,v),stick);await steer();
+        await pad.trail(page,stick);
         if(pred&&await pred())break;
         if(Date.now()-logT>3000){logT=Date.now();console.log('  walk',JSON.stringify(await J('(()=>{const d=HH.lisunaTalk.debug(),p=HH.lisunaDays.live()?.pal;return d&&{id:d.id,cur:d.cur&&d.cur[1].slice(0,40),ask:d.ask,prog:d.progress,close:d.close,gap:p?+Math.hypot(p.x-P.x,p.z-P.z).toFixed(1):null,v:+Math.hypot(P.vx,P.vz).toFixed(2)}})()')))}
         await page.waitForTimeout(150);
@@ -100,7 +93,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     // 3. Run ahead: she calls, then the line is cut; come back and she says why.
     let cutSeen=false;
     for(let i=0;i<80;i++){
-      await page.evaluate(()=>__padAxis(1,-1));await steer();
+      await pad.trail(page);
       const d=await gap(),c=await talk();
       if(c?.cut){cutSeen=true;console.log('cut at',d.toFixed(1),c.cut,c.cur);break}
       if(d>10.5)break;

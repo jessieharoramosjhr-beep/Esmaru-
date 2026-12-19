@@ -48,3 +48,21 @@ const press = (page, button, ms) => page.evaluate(([b, m]) => window.__padPress(
 const axis = (page, index, value) => page.evaluate(([i, v]) => window.__padAxis(i, v), [index, value]);
 
 module.exports = { install, choose, press, axis, escape, A, B, X, Y, LB, RB, VIEW, MENU, UP, DOWN, LEFT, RIGHT };
+
+// Test player for island travel. Read the next bend and drive both sticks.
+// Production never steers toward a waypoint. Ease off for tight turns.
+module.exports.trail = async (page, forward=-1) => {
+  const blocked=await page.evaluate(speed=>{
+    const [turn,stuck]=__fix111.ev(`(()=>{
+      const t=HH.islandNight.trace(),q=t?.near?.[Math.min(2,t.near.length-1)];
+      if(!q)return [0,0];
+      const d=c117Yaw(q.x-P.x,q.z-P.z)-P.yaw;
+      return [Math.atan2(Math.sin(d),Math.cos(d)),t.stuck];
+    })()`);
+    const a=Math.abs(turn);
+    __padAxis(2,a<.045?0:-Math.sign(turn)*Math.min(1,.16+a*1.65));
+    __padAxis(1,a>1.15?0:a>.62?speed*.68:speed);
+    return stuck>2.55;
+  },forward);
+  if(blocked)await press(page,Y,95);
+};

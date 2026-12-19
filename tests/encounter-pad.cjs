@@ -15,8 +15,8 @@ module.exports=async function encounter(page,ev,press,shot){
     };
     await forward(1);await phase('retry');await forward(0);await press(pad.A);await phase('ambush');
     await press(pad.B);await forward(.6);
-    for(let i=0;i<130;i++){if((await trace()).armed)break;await page.waitForTimeout(100)}
-    await forward(0);
+    for(let i=0;i<130;i++){if((await trace()).armed)break;await pad.trail(page,-.6);await page.waitForTimeout(100)}
+    await forward(0);await pad.axis(page,2,0);
     console.log('approach',await trace(),await ev('[P.x,P.y,P.z,CB.crouch,HH.islandNight.trace()]'));
     assert.ok((await trace()).armed);
     await shot('encounter-approach');
@@ -89,10 +89,10 @@ module.exports=async function encounter(page,ev,press,shot){
       for(let i=0;i<1100;i++){
         const t=await trace();if(t.phase!==id)break;
         if(i%30===0)console.log(id,i,await ev('[P.x,P.y,P.z,HH.islandNight.trace().progress,HH.islandNight.trace().stuck]'));
-        if(await ev('HH.islandNight.trace().stuck>2.6'))await press(pad.Y);
-        await page.waitForTimeout(310);
+        await pad.trail(page,id==='escape'?-.68:-1);
+        await page.waitForTimeout(100);
       }
-      await forward(0);await phase(goal);
+      await forward(0);await pad.axis(page,2,0);await phase(goal);
     };
     assert.equal((await trace()).state.chosePush,true);
     await walk('flight','alone');await advance('alone');

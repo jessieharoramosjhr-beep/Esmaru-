@@ -112,3 +112,11 @@ BANKS=3 DEVICE=iphone PART=village CHROME=/usr/bin/chromium FULL=0 ISLAND_SEED=9
 ### First downhill inspection
 
 [G] The phone profile on seed 905357006 reached Asha by stick with no page errors. See qa/lisuna-cinema/iphone-cliff-watch.png and iphone-bank-{0,2,3}.png. The low sun views show contact under the rim, but the straight lip, brick cubes down the front and gaps between wall stones still read poorly. Keep the solid stair cells and replace their exposed surfaces in the existing house pass. Inspect from the common again after a rebuild.
+
+### Straight walking and the common • gameplay/first-light-landing
+
+[S] The current Gameplay and Controller brief, “Through their eyes”, assigns look to the right stick. The Reference Art brief, “From a footstep to a ridge”, calls for broken edges, dark stone set in earth, warm timber and woven fibre. Use the 1495 briefs and the island art standards for both views. Keep the seven recordings and Lisuna’s ignorance of her father’s death intact.
+
+[G] In 055zzzb the route turned the view and a timer wrote a sine wave into lateral input after 450 ms without cell progress. This included deliberate slow walking. Keep route guidance on the compass, with Y / E recovery only on request. The test player must now steer. Next verify a held heading, the walk to Asha, the ravine and the unfinished downhill surfaces.
+
+[G] Walking checkpoint. Removed route yaw, simulated sidesteps and timed jumps. Actual terrain stepping, deliberate jumping, strafing and normal stick deadzones remain. A drag now turns while moving so touch players can follow bends. tests/xbox-pad.cjs supplies right-stick input only for automation. The route test passed blocked travel, crouch, pursuit, free walking and touch. Rebuilt and syntax checked. DEVICE=iphone PART=village on 905357006 held the chosen heading with 0.06 left-stick noise, under 1 mm cross-track error over 0.49 m, then turned and reached Asha with no page errors. Next run SHOTS=woods node tests/first-encounter.cjs and inspect the downhill views after the house pass. Longer night and conversation runs and physical controllers remain unverified.

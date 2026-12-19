@@ -475,7 +475,7 @@ HH.islandNight=(()=>{
       guide(route[Math.min(5,end)]);
     }
     // A leg to any place on the island (055zzzc): from where Lisuna stands, solved by the same pathfinder.
-    // free: no steering assist and no exposure, the marker only says where the next objective starts.
+    // free: no exposure, the marker only says where the next objective starts.
     // tick(dt) may end the leg early with a result; cast(helpers) draws companions every frame;
     // hold() keeps the leg open at the destination (a companion who has not caught up).
     // Keep authored bends on the island. A single shortest path would
@@ -526,13 +526,12 @@ HH.islandNight=(()=>{
         if(reveal.t<7.45){draw();return}
         reveal=null;guide(runner);
       }
-      const right=dz(ax[2]||0)+Number(held.has('ArrowRight'))-Number(held.has('ArrowLeft')),forward=held.has('KeyW')||held.has('ArrowUp')||b[12]||drag;
-      inp.mx=drag?clamp(drag.dx/100,-1,1):dz(ax[0]||0)+(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0);
+      const right=dz(ax[2]||0)+(drag?clamp(drag.dx/100,-1,1):0)+Number(held.has('ArrowRight'))-Number(held.has('ArrowLeft')),forward=held.has('KeyW')||held.has('ArrowUp')||b[12]||drag;
+      inp.mx=dz(ax[0]||0)+(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0);
       inp.mz=forward?1:-dz(ax[1]||0)-(held.has('KeyS')?1:0);
       if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>.72;P.yaw-=right*dt*2.5;P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(drag?clamp(drag.dy/120,-1,1):0))*dt*1.8,-1.38,1.14);
-      // Sliding back and forth at a corner is movement but not route progress.
-      // Only a newly reached cell or deliberate manual steering resets the timer.
-      const guided=inp.mz>.3&&!right&&Math.abs(inp.mx)<.25&&!(lost&&seen.reached&&!trail)&&!trail?.free;
+      // The route drives the compass and actors only. Never steer the player
+      // back to a cell centre, even at slow walking or crouching speeds.
       const ahead=Math.min(end,progress+3);
       let best=Infinity,cell=progress;
       for(let i=Math.max(0,progress-2);i<=ahead;i++){
@@ -540,23 +539,13 @@ HH.islandNight=(()=>{
         if(d<best){best=d;cell=i}
       }
       progress=cell;
-      // The free interval follows no route: she is blocked when the stick pushes forward and she gets nowhere (within
-      // 0.6 m of where she was), whatever her velocity says (a frozen villager can hold her without a wall hit).
-      if(trail?.free){
-        furthest=Math.max(furthest,progress);
-        if(inp.mz<=.3||Math.hypot(P.x-STEP.ax,P.z-STEP.az)>.6){STEP.ax=P.x;STEP.az=P.z;stuck=0}else stuck+=dt;
-      }
-      else if(!guided||progress>furthest){furthest=progress;stuck=0}
-      else stuck+=dt;
-      // Aim at the near cell on bends so the assist cannot cut across a trunk.
-      const near=route[Math.min(end,progress+1)],far=route[Math.min(end,progress+2)];
-      const next=stuck>.45||P.hitX||P.hitZ||coll((P.x+far.x)/2,P.y+.1,(P.z+far.z)/2,P.hw,P.h)?near:far;
-      if(guided){
-        const turn=yaw(P,next)-P.yaw;P.yaw+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*10);
-      }
-      const assist=!trail?.free;
-      if(assist&&stuck>.45)inp.mx=Math.sin((stuck-.45)*5)*.8;
-      inp.jump=!!b[0]||(assist&&stuck>.65&&P.onGround)||held.has('Space')||(assist&&inp.mz>.3&&P.onGround&&next.y>P.y+.55&&next.y<P.y+1.6);
+      furthest=Math.max(furthest,progress);
+      // Distance travelled, not progress along a particular route. Walking
+      // across a bend or away from it must not trigger a recovery prompt.
+      if(inp.mz<=.3||trail?.freeze||Math.hypot(P.x-STEP.ax,P.z-STEP.az)>.6){
+        STEP.ax=P.x;STEP.az=P.z;stuck=0;
+      }else stuck+=dt;
+      inp.jump=!!b[0]||held.has('Space');
       // A gentle stick walks the long road. A full throw still runs.
       if((stop==='weaver'||stop==='ridge')&&!P.sprint&&!CB.crouch){
         inp.mz*=.59;inp.mx*=.59;
@@ -567,7 +556,7 @@ HH.islandNight=(()=>{
       // If forward movement cannot clear a procedural obstruction, offer a local step
       // past it. Never advance the objective, skip a cutscene, or snap the player unasked.
       const recover=b[3]||held.has('KeyE');
-      if(stuck>2.5&&recover&&!recoveryHeld&&trail?.free){
+      if(stuck>2.5&&recover&&!recoveryHeld&&(trail?.free||progress===end||dist(P,route[progress])>2)){
         // Off the route, one short step where she faces: ahead, the diagonals, then the sides. Never over water or a drop.
         for(const turn of STEP_TURNS){
           const a=P.yaw+turn,r=Math.abs(turn)>1?1.2:1.6,x=Math.floor(P.x-Math.sin(a)*r),z=Math.floor(P.z-Math.cos(a)*r);

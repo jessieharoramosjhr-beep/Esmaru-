@@ -66,18 +66,12 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     const cine=()=>J('HH.lisunaCinema.debug()');
     const paint=async()=>{await page.evaluate(()=>window.__paint=true);await page.waitForFunction(()=>!window.__paint,null,{timeout:90000})};
     const title=()=>ev('[document.querySelector("#lisunaNight h2")?.textContent,document.querySelector("#lisunaNight small")?.textContent].join(" / ")');
-    const steer=async()=>{
-      const turn=await ev(`(()=>{const t=HH.islandNight.trace(),q=t?.near?.[Math.min(2,(t.near.length||1)-1)];if(!q)return 0;
-        const d=c117Yaw(q.x-P.x,q.z-P.z)-P.yaw;return Math.atan2(Math.sin(d),Math.cos(d))})()`);
-      await page.evaluate(t=>__padAxis(2,Math.abs(t)<.12?0:-Math.sign(t)*Math.min(1,.2+Math.abs(t))),turn);
-      if(/Path blocked/.test(await ev('document.querySelector("#obj837 p")?.textContent||""')))await press(pad.Y);
-    };
     // Walk the leg on the stick until a scene opens. o.stick sets the pace; o.each runs every pass.
     const travel=async(o={})=>{
       const t=Date.now();let n=0;
       while(Date.now()-t<(o.ms||420000)){
         if(await page.isVisible('#lisunaNight'))break;
-        await page.evaluate(v=>__padAxis(1,v),typeof o.stick==='function'?await o.stick():(o.stick??-1));await steer();
+        await pad.trail(page,typeof o.stick==='function'?await o.stick():(o.stick??-1));
         if(o.each)await o.each();
         if(++n%20===0)console.log('  travel',JSON.stringify(await ev('[+P.x.toFixed(1),+P.z.toFixed(1),document.querySelector("#obj837 p")?.textContent,HH.lisunaDays.live()?.tension?.toFixed?.(2)]')));
         await page.waitForTimeout(150);
@@ -324,6 +318,25 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         }
         await page.evaluate(()=>window.endBanks());
       }
+      // Make the player look off the path. A gentle push must keep that
+      // heading past the old 450 ms weave threshold, even with stick noise.
+      const start=await J('[P.x,P.z,P.yaw]');
+      await pad.axis(page,2,.65);
+      await page.waitForFunction(y=>Math.abs(__fix111.ev('P.yaw')-y)>.26,start[2]);
+      await pad.axis(page,2,0);
+      const yaw=await ev('P.yaw');
+      await page.evaluate(()=>{__padAxis(0,.06);__padAxis(1,-.63)});
+      let cross=0;
+      for(let i=0;i<12;i++){
+        await page.waitForTimeout(90);
+        const [x,z,a,mx,jump]=await ev('[P.x,P.z,P.yaw,inp.mx,inp.jump]');
+        assert.equal(a,yaw);assert.equal(mx,0);assert.ok(!jump);
+        cross=Math.max(cross,Math.abs((x-start[0])*Math.cos(yaw)-(z-start[1])*Math.sin(yaw)));
+      }
+      await page.evaluate(()=>{__padAxis(0,0);__padAxis(1,0)});
+      const distance=await ev('Math.hypot(P.x-'+start[0]+',P.z-'+start[1]+')');
+      console.log('held heading', {yaw,cross,distance});
+      assert.ok(distance>.12&&cross<.025);
       await travel();
       assert.match(await title(),/A broken thread/);
     }else if(PART==='bite'){
