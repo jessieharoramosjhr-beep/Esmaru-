@@ -108,3 +108,7 @@ PART=birthday node tests/lisuna-cinema-play.cjs
 ```sh
 BANKS=3 DEVICE=iphone PART=village CHROME=/usr/bin/chromium FULL=0 ISLAND_SEED=905357006 node tests/lisuna-cinema-play.cjs
 ```
+
+### First downhill inspection
+
+[G] The phone profile on seed 905357006 reached Asha by stick with no page errors. See qa/lisuna-cinema/iphone-cliff-watch.png and iphone-bank-{0,2,3}.png. The low sun views show contact under the rim, but the straight lip, brick cubes down the front and gaps between wall stones still read poorly. Keep the solid stair cells and replace their exposed surfaces in the existing house pass. Inspect from the common again after a rebuild.
