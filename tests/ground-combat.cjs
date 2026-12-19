@@ -33,3 +33,13 @@ setup();e.knT=2;assert.ok(w.br119TryGround(false));assert.equal(BR119.gnd.kick,f
 const before=e._beat119.v;assert.equal(before,26);clear=false;step(42);assert.equal(e._beat119.v,before);clear=true;
 mount();e.hidden=true;step(56);assert.equal(BR119.tk,null);
 console.log('PASS tackle eligibility, hostile Pale, pin drain, punch contact, stand, kick, blocked hit, despawn');
+setup();assert.ok(w.br119TryTackle(true));assert.ok(BR119.tk.sweep);
+step(55);const prior=blows;
+w.br119Press(BR119.tk,false);step(5);
+for(let i=0;i<5;i++)w.br119Press(BR119.tk,false);
+step(48);assert.equal(blows-prior,2,'one-slot punch buffer');
+mount();w.br119Press(BR119.tk,true);step(32);
+assert.equal(BR119.tk.ph,'rise');w.br119Press(BR119.tk,true);step(30);
+assert.ok(BR119.gnd?.kick);step(20);assert.ok(BR119.gnd?.quick&&BR119.gnd.kick);
+step(38);assert.equal(BR119.gnd,null);
+console.log('PASS low reap, buffered punch pair and fast second kick');

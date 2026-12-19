@@ -69,3 +69,8 @@ Fast-forwarded gameplay/first-light-landing through a63417f (infection) to fceb6
 [G] Keep the native run and RT entry. Require 32 stamina for a hostile Pale and 16 for an adult human. The fall takes 560 ms. RT throws one punch per press. X rises into a kick. B or a fresh stick push releases. A Pale drains 22 stamina per second and breaks the pin at 1.65 s. The hand costs 10 and the foot 14. No passive stamina recovery in the tackle or ground action. LOS, height and range are checked through contact. Native brawl, witness and knockout rules remain. The camera follows the landing.
 
 The Node ground-combat and close-combat checks, build and syntax passed. Supplied the missing gait phase on the cinematic Pale. It previously passed an undefined phase into the torso calculation. Recheck the watch render. The held-Y regression reached the three-minute software-renderer limit without a verdict. The ravine uses temporary actors and needs the same tackle controls in the next checkpoint.
+
+## Takedown variations and rapid input
+
+[S] Jessie was tapping punch and kick rapidly in the clip and wants multiple takedowns, punches, kicks and reactions. Prioritize the first three.
+[G] The fast sequence follows the player's taps. Running RT drives through the shoulder. Running X turns the hip and reaps the leg. One fresh input can wait through a landing or recovery. No automatic sequence. The first punch lasts 550 ms, then a 380 ms alternating hook or straight. An initial 690 ms stomp can feed a 490 ms instep kick. B drops the queue. Stamina still limits the string. The Node test checks five extra inputs only buffer one punch and a separate X pair reaches the faster second kick. Builds on 86af79a.
