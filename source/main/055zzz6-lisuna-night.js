@@ -352,7 +352,7 @@ HH.firstNight=(()=>{
       else if(k)select(focus+k);
     }
     function frame(g,buttons,prev){
-      const music=S.music&&!direction?S.volume*(island.mix.quiet?.075:chase?.30:.16):0;
+      const music=S.music&&!direction&&!birthday?.remembering?S.volume*(island.mix.quiet?.075:chase?.30:.16):0;
       score.volume+= (music-score.volume)*Math.min(1,(performance.now()-musicAt)/220);
       musicAt=performance.now();
       if(direction&&!document.hidden)direction.input(buttons,prev);
@@ -401,7 +401,7 @@ HH.firstNight=(()=>{
       birthday=meal=HH.birthday16.start(island,wrap,story,()=>{birthday=null;supper()});
       if(window.__HH_TEST){
         HH.birthday16.trace=()=>meal?.trace();
-        HH.birthday16.advanceTo=t=>{while(birthday&&meal.trace().time<t)meal.step(null,[],[],.18)};
+        HH.birthday16.advanceTo=t=>{while(birthday&&!meal.remembering&&meal.trace().time<t)meal.step(null,[],[],.18)};
       }
     }
     return {frame,input,exit,low,moving:()=>!!birthday||!!direction||!!chase||watch||!!reel,key(e){

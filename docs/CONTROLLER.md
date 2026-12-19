@@ -127,3 +127,7 @@ everything went").
 What we took from the research [G]: one meaning per button out of a fight and in it where possible (XAG 107), no chords
 for the common actions (a hold instead of RB + X), a hold for "the bigger version" everywhere, and nothing that
 commits a crime on the most-pressed button (A jumps, it never kicks).
+
+### The eighteenth supper and the memory
+
+[G] Use the right stick to look at a guest, a plate or the empty bowl. Press A to speak or eat. The left stick leans at the table. During the memory only the right stick, a drag or the arrow keys change the view. Ralena acts out the run, restraint and retreat. Walking, leaning and food actions stay off until the memory ends. The camera returns to the player’s last supper view. The later handoff from the wave to the pursuit takes no button. Push the left stick to follow Aulinai.

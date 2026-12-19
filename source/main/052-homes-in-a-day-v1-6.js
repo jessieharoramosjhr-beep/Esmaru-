@@ -746,7 +746,7 @@
   R.lisuna={pending:true,...state};
   return saveGame(false);
  }
- HH.shore18={nightSave,landingMemory16,lookoutIndex,checkStrand:()=>HH.firstStrand.check(R),active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),errors};
+ HH.shore18={nightSave,landingMemory16,lookoutIndex,oceanMap,checkStrand:()=>HH.firstStrand.check(R),active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),errors};
 
 })();
 /* ===================== [THE SHORE v1.8] END ===================== */

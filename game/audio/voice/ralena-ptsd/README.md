@@ -2,7 +2,7 @@
 
 Work-in-progress audio for Ralena’s flashback. These are the seven original takes supplied for this scene, in cue order. Filenames are normalized; audio is unchanged.
 
-This is an asset-only staging package. It does not register a scene, trigger playback, or modify the existing Lisuna sequence. Exact timing and subtitles are for the cinematic pass.
+The birthday scene plays these in order. See source/main/055zzzl-ralena-memory.js for timing, English captions and shot direction. The MP3 files remain identical to the recording branch.
 
 | Clip | Speaker | Scene beat | Duration |
 | --- | --- | --- | ---: |

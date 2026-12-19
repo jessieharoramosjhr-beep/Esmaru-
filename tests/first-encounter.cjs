@@ -46,7 +46,7 @@ const server=http.createServer((req,res)=>{
     const ev=s=>page.evaluate(s=>__fix111.ev(s),s);
     const press=b=>pad.press(page,b,95);
     const shot=async name=>{
-      if(process.env.SHOTS==='0'||process.env.SHOTS==='thought'&&name!=='encounter-night')return;
+      if(process.env.SHOTS==='0'||process.env.SHOTS==='woods'&&name!=='encounter-woods'||process.env.SHOTS==='thought'&&name!=='encounter-night')return;
       await page.evaluate(()=>window.__paint=true);
       await page.waitForFunction(()=>!window.__paint,null,{timeout:180000});
       fs.mkdirSync('qa/lisuna',{recursive:true});

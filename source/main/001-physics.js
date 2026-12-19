@@ -669,6 +669,10 @@ function render(){if(CAS.on){renderCAS();return}if(IN.on){renderInterior();retur
   const W=cv.width,H=cv.height;gl.viewport(0,0,W,H);
   const sk=darkHouseLight110(skyState());const uw=bmOn?false:P.headWater;const BC=bmOn?bmCam():null;
   const far=bmOn?Math.max(200,bm.dist*2.9):(FARS[S.dist]||66);let fogNear=bmOn?far*.7:far*.42,fogFar=far,fogCol=sk.hor;if(WX.fog>.01){const m=bmOn?.35:1;fogNear*=1-WX.fog*.7*m;fogFar*=1-WX.fog*.5*m}
+  // A directed shot can bring the marine layer in close. Never change the save's weather.
+  if(typeof C117!=='undefined'&&C117.depth&&C117.stage?.marine16){
+    const mist=C117.stage.marine16;fogNear=mist.near;fogFar=mist.far;fogCol=mist.color;
+  }
   if(uw){fogNear=.5;fogFar=24;fogCol=[.09*(.3+.7*sk.day),.28*(.3+.7*sk.day),.46*(.3+.7*sk.day)]}
   const bob=(!S.reduce&&P.onGround&&!bmOn)?Math.sin(P.bob)*.035:0;
   let CY=bmOn?BC.yaw:P.yaw+(VB.ky||0),CP=bmOn?BC.pitch:P.pitch+(VB.kp||0);

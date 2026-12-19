@@ -262,7 +262,7 @@ HH.firstEncounter=(()=>{
     const {centre,angle,approach,hide,refuge}=state.places,home=L.start;
     const u=sin(angle),v=cos(angle);
     const stranger=turnedDNA({dna:castDNA112('encounter.wanderer','m'),uid:991613,paint:[.62,.16,.1]});
-    Object.assign(stranger,{fat:.01,fit:.08,skinRGB:[.74,.72,.68]});
+    Object.assign(stranger,{islandBorn115:true,hhOriginalAge:34,fat:.01,fit:.08,skinRGB:[.74,.72,.68]});
     // The captured upper body owns the attack. Contact is .12 s into the strike
     // phase of IMG_2512, the same retiming used by the island's hostile husks.
     const motion={phase:'watch16',attack:'rakeLeft',t:0,k:0};

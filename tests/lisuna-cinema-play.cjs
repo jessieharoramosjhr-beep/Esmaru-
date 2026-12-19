@@ -84,13 +84,71 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     const base={told:false,bread:false,knocked:true,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard',listen:'heard',sawCloth:true};
     const kept={...base,foldKnock:true,fold:'kept'},told={...base,foldKnock:false,fold:'told',account:'seen'};
     const leg={village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
-    if(PART!=='birthday'&&PART!=='wave')await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
+    if(!['birthday','wave','memory'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
-    if(PART!=='birthday'&&PART!=='wave'){
+    if(!['birthday','wave','memory'].includes(PART)){
     await page.waitForFunction(l=>__fix111.ev(`HH.islandNight.trace()?.stop==='${l}'`),leg,{timeout:150000});
     console.log('staged',PART,leg,await ev('SEED'));
 
+    }
+    if(PART==='memory'||PART==='wave'){
+      await page.waitForSelector('#table16',{timeout:100000});
+      const meal=()=>J('HH.birthday16.trace()');
+      await ev('HH.birthday16.advanceTo(217)');
+      await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().memory.ready')===7,null,{timeout:20000});
+      const glance=await meal();
+      await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().inside'));
+      console.log('memory',await meal());
+      const cut=async(t,id)=>{
+        await page.waitForFunction(k=>__fix111.ev('HH.birthday16.trace().memory.clock')>=k,t,{timeout:100000});
+        // Slow software screenshots must not move later captions onto an earlier shot.
+        await ev('AC.suspend()');
+        await shot('memory-'+id.split(' ')[0]);
+        assert.equal((await meal()).memory.shot,id);
+        const cast=await J('C117.cast.map(p=>[p.who,originalWearPerson(p.dna),p.dna.wear120Nat,p.dna.hhOriginalMarried])');
+        for(const [name,island,plate] of cast){
+          if(name==='Raider')assert.equal(plate,'castilian');
+          else assert.ok(island,name);
+        }
+        if(id==='struggle')assert.equal(cast.filter(c=>c[0].startsWith('Pale ')).length,5);
+        assert.equal(await ev('gl.getError()'),0);
+        await ev('AC.resume()');
+        console.log(id,await meal(),await ev('C117.cast.map(a=>a.who)'),await ev('gl.getError()'));
+      };
+      const body=await ev('[P.x,P.y,P.z,P.yaw]');
+      await pad.axis(page,0,1);await pad.axis(page,1,-1);
+      await pad.axis(page,2,.78);await pad.axis(page,3,-.75);
+      await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().gaze.pan')<-.24);
+      for(let i=0;i<4;i++)await pad.axis(page,i,0);
+      const view=(await meal()).gaze;
+      assert.ok(view.pan<-.2&&view.pitch>.09&&view.lean===0);
+      assert.deepEqual(await ev('[P.x,P.y,P.z,P.yaw]'),body);
+      await pad.axis(page,2,-.78);await pad.axis(page,3,.75);
+      await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().gaze.pan')>-.015);
+      await pad.axis(page,2,0);await pad.axis(page,3,0);
+      console.log('PASS right stick look, locked translation',view);
+      if(PART==='memory'){
+        await cut(1.6,'witness');
+        await cut(4.04,'blade');
+        await cut(7.12,'shock');
+        await cut(21.7,'rush');
+        await cut(28.45,'catch');
+        await cut(40.33,'struggle');
+        await cut(70,'last look');
+        await cut(78.55,'return');
+      }
+      await page.waitForFunction(()=>!__fix111.ev('HH.birthday16.trace().inside'),null,{timeout:125000});
+      const back=await meal();
+      console.log('memory ends',back);
+      assert.equal(back.memory.index,7);
+      assert.equal(back.memory.spoken,127);
+      assert.equal(back.memory.error,'');
+      assert.equal(back.pan,glance.pan);assert.equal(back.pitch,glance.pitch);
+      assert.ok(back.time>=223.8&&back.time<226);
+      await page.waitForFunction(()=>document.querySelector('#table16 span')?.textContent.includes('He left us.'));
+      if(PART==='memory')await shot('birthday-ralena');
+      console.log('PASS seven voices, held supper and He left us');
     }
     if(PART==='wave'){
       await page.waitForSelector('#table16',{timeout:100000});
@@ -119,6 +177,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       const end=await ev('[P.x,P.z]');
       assert.ok(Math.hypot(end[0]-start[0],end[1]-start[2])>.4);
       console.log('PASS distant figure, greeting, eye line and stick movement',start,end);
+    }else if(PART==='memory'){
+      await page.waitForSelector('#lisunaNight nav button',{timeout:40000});
     }else if(PART==='birthday'){
       await page.waitForSelector('#table16');
       const meal=()=>J('HH.birthday16.trace()');
@@ -143,7 +203,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await page.evaluate(()=>__padAxis(3,-.55));
       await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().pitch')>-.08);
       await page.evaluate(()=>__padAxis(3,0));
-      await page.waitForFunction(()=>window.heard16.some(s=>s.includes('He left us.')),null,{timeout:330000});
+      await page.waitForFunction(()=>window.heard16.some(s=>s.includes('He left us.')),null,{timeout:425000});
       await shot('birthday-ralena');
       await page.waitForSelector('#lisunaNight nav button',{timeout:90000});
       const t=await meal();assert.ok(t.finished&&t.time>=240&&t.time<241);

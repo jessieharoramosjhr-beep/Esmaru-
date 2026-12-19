@@ -105,6 +105,9 @@ HH.birthday16=(()=>{
   }
   function start(island,wrap,story,done){
     const centre=clearing(island.site.start),{x,y,z}=centre;
+    const memory=HH.ralenaMemory.create(island);
+    // The shot owns translation. Keep its look offset separate from Lisuna's seat.
+    const gaze={pan:0,pitch:0,idle:0,lean:0,headOnly:true};
     const guest=[
       {who:'Mira Vale',x:0,z:-.94,leave:Infinity},
       {who:'Asha Wren',x:-1.17,z:-.12,leave:186},
@@ -138,6 +141,7 @@ HH.birthday16=(()=>{
       who=id;until=time+duration;by.textContent=names[id];words.textContent=line;
     }
     function stage(h,background=false){
+      if(memory.active)return memory.frame(h);
       const flicker=S.reduce?1:1+.05*Math.sin(time*9)+.035*Math.sin(time*23);
       c117Put('table16',c117TRS(x,y,z,0));
       c117Put('fireBig',c117TRS(fire.x,y,fire.z,time*.18,0,0,.33*flicker),{add:true,tint:flame,a:.74});
@@ -151,12 +155,12 @@ HH.birthday16=(()=>{
         if(off>6.2)continue;
         const away=i===1?-1:1,dx=away*walk*3.5,dz=-walk*4;
         const angry=i===0&&time>=224;
-        const memory=i===0&&time>=216&&time<224;
-        const talking=who===i&&time<until,drink=!memory&&!angry&&!talking&&off<0?Math.max(0,Math.sin(Math.min(Math.PI,((time+i*5.3)%17)*1.18))):0;
+        const remembering=i===0&&time>=216&&time<224;
+        const talking=who===i&&time<until,drink=!remembering&&!angry&&!talking&&off<0?Math.max(0,Math.sin(Math.min(Math.PI,((time+i*5.3)%17)*1.18))):0;
         const c=c117Cast(p.who,px+dx,walk?c117Gy(px+dx,pz+dz):y,pz+dz,a+(c117Yaw(away*3.5,-4)-a)*ease(off-.52),walk?null:'supper16',
           {talk:talking,k:off>0?-ease(off/1.2):drink,look:talking?.04:Math.sin(time*.62+i)*.25,spd:walk?1.1:0,anim:time*7,mvf:walk?.64:0});
-        if(angry||memory){
-          if(memory){c.k=.78*ease(time-216)*(1-ease(time-221));c.tilt=.08}
+        if(angry||remembering){
+          if(remembering){c.k=.78*ease(time-216)*(1-ease(time-221));c.tilt=.08}
           if(angry){c.look=-.48*ease((time-228)/2);c.tilt=-.17*ease((time-229)/2)}
           c117Put('cup',c117TRS(x-.205,y+.628,z-.28,.18));
         }else if(off<0)c.held=cup;
@@ -180,7 +184,28 @@ HH.birthday16=(()=>{
     island.setStage(stage,.572,true);
     function step(g,b,prev,dt){
       if(finished)return;
-      time+=dt;island.observeInput(g,dt);
+      if(memory.active){
+        island.observeInput(g,dt);memory.step(dt);
+        if(memory.active){
+          if(words.textContent!==memory.text)words.textContent=memory.text;
+          const speaker=memory.text?memory.name:'';
+          if(by.textContent!==speaker)by.textContent=speaker;
+          return;
+        }
+        memory.close();island.observeScene(v);ui.querySelector('i').hidden=false;
+        words.textContent=by.textContent='';pending=false;who=-1;
+        for(const s of sounds)s.audio.play().catch(()=>{});
+        return;
+      }
+      if(time<145&&time+dt>=145)memory.warm();
+      time+=dt;
+      if(time>=223.82&&!memory.started){
+        island.observeScene(gaze);wrap.style.pointerEvents='none';
+        for(const s of sounds)s.audio.pause();
+        ui.querySelector('i').hidden=true;button.hidden=true;
+        words.textContent=by.textContent='';memory.begin();return;
+      }
+      island.observeInput(g,dt);
       if(time>=until&&who!==-1){words.textContent='';by.textContent='';who=-1;reply=false}
       if(cue<script.length&&time>=script[cue][0]&&!reply){
         const [,speaker,text]=script[cue++];
@@ -219,9 +244,9 @@ HH.birthday16=(()=>{
         by.textContent=words.textContent='';done();
       }
     }
-    return {step,seat,look:v,background(h){stage(h,true)},key(e){if(!e.repeat&&['Enter','Space','KeyE'].includes(e.code)){pending=true;return true}return false},
-      close(){ui.remove();for(const sound of sounds)sound.audio.pause()},
-      trace(){return {time,focus,taken,cue,who,pan:v.pan,pitch:v.pitch,finished}}};
+    return {step,seat,look:v,get remembering(){return memory.active},background(h){stage(h,true)},key(e){if(!e.repeat&&['Enter','Space','KeyE'].includes(e.code)){pending=true;return true}return false},
+      close(){memory.close();ui.remove();for(const sound of sounds)sound.audio.pause()},
+      trace(){return {time,focus,taken,cue,who,pan:v.pan,pitch:v.pitch,finished,gaze:{...gaze},memory:memory.trace(),inside:memory.active}}};
   }
   return {start,script};
 })();

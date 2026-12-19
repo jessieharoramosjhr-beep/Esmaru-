@@ -168,7 +168,7 @@ HH.islandNight=(()=>{
     const STEP_TURNS=[0,.75,-.75,1.57,-1.57],STEP={x:0,y:0,z:0,ax:0,az:0};
     const save={crouch:CB.crouch,player:{...P},dna:FAM.dna,age:FAM.age,camera:S.camera63,nav:NAV69.target,cinema:S.cinema117};
     const dna=site.dna||randomDNA('f',{skin:.12});
-    Object.assign(dna,{fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
+    Object.assign(dna,{islandBorn115:true,hhOriginalAge:19,fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
     const runner={...route[Math.min(5,end)],i:Math.min(6,end),anim:0,mvf:0};
     const marker={title:'Follow Aulinai',person:0,auto837:true};
     const act={camera:null,marker:null,shot:{dur:1,act117:stage}};
@@ -248,6 +248,7 @@ HH.islandNight=(()=>{
       if(custom&&mode==='halt'){
         const hour=custom(helpers);
         if(observer&&act.camera){act.camera.yaw+=observer.pan;act.camera.pitch+=observer.pitch}
+        if(hour&&typeof hour==='object')return hour;
         return {tod:typeof hour==='number'?hour:todFix??.3,grade:'none',amb:typeof hour==='number'?1.24:undefined};
       }
       if(mode==='chase'&&table&&dist(P,table.seat)<26){
@@ -632,7 +633,7 @@ HH.islandNight=(()=>{
       const x=dz(g?.axes[2]||0)+(held.has('ArrowRight')?1:0)-(held.has('ArrowLeft')?1:0)+(drag?drag.dx/100:0);
       const y=dz(g?.axes[3]||0)+(held.has('ArrowDown')?1:0)-(held.has('ArrowUp')?1:0)+(drag?drag.dy/100:0);
       const lean=dz(g?.axes[0]||0)+(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0);
-      v.lean+=(clamp(lean||v.touchLean,-1,1)-v.lean)*Math.min(1,dt*7);
+      if(!v.headOnly)v.lean+=(clamp(lean||v.touchLean||0,-1,1)-v.lean)*Math.min(1,dt*7);
       v.idle=x||y?0:v.idle+dt;
       const settle=!v.seated&&v.idle>1.4&&!S.reduce?Math.exp(-dt*1.6):1;
       v.pan=clamp((v.pan-x*dt*1.5)*settle,v.seated?-2.35:-.98,v.seated?2.35:.98);

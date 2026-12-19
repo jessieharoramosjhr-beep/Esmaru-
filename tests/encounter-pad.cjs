@@ -74,11 +74,19 @@ module.exports=async function encounter(page,ev,press,shot){
     await require('./strike-pad.cjs')(page,ev,press,shot);
     const walk=async(id,goal)=>{
       await phase(id);
+      if(id==='flight'){
+        const start=await ev('[P.x,P.z]');
+        console.log('forest length',await ev('HH.islandNight.trace().length'));
+        assert.equal(await ev('HH.islandNight.trace().tod'),.731);
+        await page.waitForTimeout(650);
+        assert.deepEqual(await ev('[P.x,P.z]'),start,'the stick owns the run');
+        await shot('encounter-woods');
+      }
       if(id==='escape'){
         await phase('retry');await press(pad.A);await phase(id);await press(pad.B);
       }
       await forward(id==='escape'?.68:1);
-      for(let i=0;i<380;i++){
+      for(let i=0;i<1100;i++){
         const t=await trace();if(t.phase!==id)break;
         if(i%30===0)console.log(id,i,await ev('[P.x,P.y,P.z,HH.islandNight.trace().progress,HH.islandNight.trace().stuck]'));
         if(await ev('HH.islandNight.trace().stuck>2.6'))await press(pad.Y);
