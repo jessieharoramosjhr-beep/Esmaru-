@@ -15,3 +15,24 @@ Created a root README and creative index; ten living briefs (including decisions
 The first checkpoint is pushed as 351fd55 on docs/repository-organization. Added a read-only documentation integrity checker (tools/check-docs.py), and made it part of the root documentation workflow. New catalog total: 1,149 files.
 
 Verification: checker passes on 1,149 staged paths. A temporarily staged uncataloged file was correctly rejected (exit 1), then removed; the clean check passed again. No runtime/gameplay files changed.
+
+
+## Checkpoint, 19 Dec 2026 — gameplay merged in
+
+Branch docs/repository-organization. Merged gameplay/first-light-landing at 11ca403 (no rebase; merge commit 015ee3f). It brings the cinema layer, the talk on the way, the coursed fold wall, the first encounter and close combat, with their docs, tests, QA and the updated PDF/DOCX briefs.
+
+- **Conflicts:** four, all a maintenance header beside new text (LISUNA-DAYS, LISUNA-HANDOFF, MISSION-CRAFT, briefs/README.txt). Both sides were kept.
+- **Catalog:** 36 new paths, 1,185 in all.
+- **Searchable briefs:** the six that changed were regenerated, each with its new SHA-256. Mainland Peoples is unchanged. Contributor labels are normalized as before. The PDF companions keep the layout text, so their diffs are larger than their real changes.
+- **Statements corrected:** the briefs README, the index and the companions README had said that the supplied briefs never change. Gameplay updates them with new release sections, so the text now says to regenerate the companion whenever its original changes.
+- **Verification:** `python3 tools/check-docs.py` passes. No game code changed on this branch.
+
+**Not done yet (next agent):**
+1. Merge gameplay/first-light-landing again once the Pale bite (055zzzd, `PALEBITE16`) lands there. Catalog the new paths: `source/main/055zzzd-the-bite.js`, `tests/pale-bite.cjs`, `tests/pale-bite-play.cjs`, `qa/pale-bite/*`. Then add the maintenance header to the five new docs: CINEMATIC-EMOTION, FIRST-ENCOUNTER, LISUNA-MISSION-PASS, PALE-BITE, ROCKSTAR-STANDARD.
+2. Bring the living briefs up to date:
+   - **DECISIONS:** the 18 Dec rows for the mission bar, raw emotion, the Pale infection (Jessie's rules) and the required first encounter, and the open Pale questions. The fever row still says "not yet implemented".
+   - **GAME-BIBLE:** the infection paragraph, plus links to the new docs.
+   - **STORY-SCRIPT:** Follow the Castilian (11A) between Three nights and the rewind, and the fever thread.
+   - **GAMEPLAY-BRIEF:** the bite, the Y list, the missions, and the sidestep and counter.
+   - **DEVELOPMENT-BRIEF:** the refs, and the status of the fever, which is now built.
+3. Rerun the checker, push, and verify the remote ref. Do not merge into gameplay or main without Jessie.
