@@ -168,7 +168,7 @@ HH.islandNight=(()=>{
     const STEP_TURNS=[0,.75,-.75,1.57,-1.57],STEP={x:0,y:0,z:0,ax:0,az:0};
     const save={crouch:CB.crouch,player:{...P},dna:FAM.dna,age:FAM.age,camera:S.camera63,nav:NAV69.target,cinema:S.cinema117};
     const dna=site.dna||randomDNA('f',{skin:.12});
-    Object.assign(dna,{islandBorn115:true,hhOriginalAge:19,fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
+    Object.assign(dna,{storyWear16:'Aulinai',islandBorn115:true,hhOriginalAge:19,fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
     const runner={...route[Math.min(5,end)],i:Math.min(6,end),anim:0,mvf:0};
     const marker={title:'Follow Aulinai',person:0,auto837:true};
     const act={camera:null,marker:null,shot:{dur:1,act117:stage}};

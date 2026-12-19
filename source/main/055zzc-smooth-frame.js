@@ -40,7 +40,13 @@
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; Z.resChanges++; }
     rScale = w / innerWidth;
   };
-  function setScale(v) { v = q05(Math.max(minScale(), Math.min(maxScale(), v))); if (v === Z.s) return false; Z.s = v; resize(); return true; }
+  // Setting canvas dimensions erases its contents. In First Light, input polls
+  // can outnumber paints. Apply a governor change only on the next real draw.
+  function scaleCanvas(){
+    if(lisunaOpening.poll&&HH.islandNight?.active)Z.pendingResize=true;
+    else resize();
+  }
+  function setScale(v) { v = q05(Math.max(minScale(), Math.min(maxScale(), v))); if (v === Z.s) return false; Z.s = v; scaleCanvas(); return true; }
 
   /* the frame clock: real interval between frames and the CPU time of each frame */
   const frame0 = frame;
@@ -86,7 +92,7 @@
   };
   /* perfApply sets DR.scale for the old resolution steps; resolution is ours now, so it stays at 1 */
   const perfApply0 = perfApply;
-  perfApply = function () { const r = perfApply0.apply(this, arguments); if (on()) { DR.scale = 1; resize(); } return r; };
+  perfApply = function () { const r = perfApply0.apply(this, arguments); if (on()) { DR.scale = 1; scaleCanvas(); } return r; };
 
   /* ---------- 3. a fixed step for people and animals, drawn in between ---------- */
   const R = new WeakMap(), stepped = [];
@@ -140,6 +146,7 @@
   }
   const render0 = render;
   render = function () {
+    if(Z.pendingResize){Z.pendingResize=false;resize()}
     if (!on() || !running) return render0.apply(this, arguments);
     blendIn();
     try { return render0.apply(this, arguments); } finally { blendOut(); }

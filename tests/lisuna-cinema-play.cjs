@@ -133,7 +133,10 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await page.waitForFunction(()=>document.querySelector('#table16 span')?.textContent.includes('edge'));
         const bounds=await page.locator('#table16 button').boundingBox();
         assert.ok(bounds.y+bounds.height<=390&&bounds.x>=0);
+        await paint();
         await shot('table');
+        assert.ok(await ev('C117.cast.some(a=>a.who==="Mira Vale")'));
+        assert.equal(await ev('gl.getError()'),0);
       }
       await ev('HH.birthday16.advanceTo(217)');
       await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().memory.ready')>=2,null,{timeout:20000});

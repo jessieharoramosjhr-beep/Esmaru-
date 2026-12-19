@@ -16,6 +16,9 @@ for(const [model,width,height,ratio] of [['iPhone 13',844,390,3],['iPhone 14',84
   assert.equal(state().post,0);
   advance(31,34);
   assert.ok(state().scale<1&&state().detail===0,'scale first in opening');
+  assert.equal(ctx.cv.width,width,'no canvas clear on a poll without paint');
+  ctx.render();
+  assert.ok(ctx.cv.width<width,'apply the next size at paint');
   advance(320,34);
   assert.equal(state().scale,state().min);
   assert.equal(state().detail,2);

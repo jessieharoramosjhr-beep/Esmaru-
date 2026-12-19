@@ -90,6 +90,8 @@ ISW117.looks = {
     skirt: { len: 'calf', mat: 'rush', c0: 'pale', c1: 'tan', tier: .58, fringe: .09, tatter: .07, flare: .05 },
     over: { len: 'thigh', mat: 'hide', c0: 'tan', c1: 'brown', fringe: .16, tatter: .05 },
     cape: { kind: 'tamarco', len: 'calf', c0: 'tan', c1: 'brown', c2: 'ink', c3: 'furT', pat: 'diamond', fringe: .07, tatter: .05, open: .55, seams: 7 } },
+  'Aulinai': { top: 'shift', topC: 'dark', topEdge: 'tan', belt: 'brown', beads: 'shell', cord: 1,
+    skirt: { len: 'knee', mat: 'rush', c0: 'tan', c1: 'brown', tier: .55, fringe: .09, tatter: .18, flare: .05 } },
   'Toma Fen': { top: 'strap', topC: 'tan', topEdge: 'dark', belt: 'brown', cuff: 1, beads: 'clay',
     skirt: { len: 'knee', mat: 'hide', c0: 'dark', c1: 'brown', tier: .5, fringe: .08, tatter: .12, flare: .04 } },
   'Nessa Clay': { top: 'band', topC: 'dark', topEdge: 'ink', belt: 'dark', pouch: 1, beads: 'clay', scraper: 1,
@@ -161,7 +163,7 @@ function isw117LookOf(dn, age) {
     if (!kid || isw117H(Number(dn.uid) * 3.1) < .5) L.over = { len: fem ? 'knee' : 'thigh', mat: CL.mat, c0: CL.c0, c1: CL.c1, c2: CL.c2, c3: CL.c3, fringe: MM.origin === 'hirombe' ? .3 : .03, tatter: .06, flare: .05, split: 1 };
     return { L, name: null, kid, fem, age: a, key: 'f' + dn.uid + (kid ? ':k' : '') + ':' + dn.main118 }; }
   if (!island && !piece) return null;
-  const name = dn.hhLabName || (typeof originalWearName === 'function' ? originalWearName(dn) : null);
+  const name = dn.storyWear16 || dn.hhLabName || (typeof originalWearName === 'function' ? originalWearName(dn) : null);
   const a = Number(dn.hhOriginalAge || age || 30), kid = (age ?? a) < 13, fem = (dn.frame ?? .5) < .5;
   const L = !kid && name && ISW117.looks[name] ? ISW117.looks[name] : isw117Generic(dn, dn.hhOriginalRole || 'walker', fem, kid, a);
   return { L, name: name || null, kid, fem, age: a, key: (name || 'g' + dn.uid) + (kid ? ':k' : '') };

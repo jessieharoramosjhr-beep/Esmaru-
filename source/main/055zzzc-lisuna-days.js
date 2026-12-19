@@ -698,6 +698,7 @@ HH.lisunaDays=(()=>{
       at(near,{x:bx,z:bz});
       stage(h=>{
         const x=bx,z=bz,y=by,a=c117Yaw(x-P.x,z-P.z);
+        if(s.dna&&!s.dna.storyWear16)Object.assign(s.dna,{storyWear16:'Aulinai',islandBorn115:true,hhOriginalAge:19});
         C117.cast.push({who:'Aulinai',dna:s.dna,age:19,x,y,z,yaw:a+1.2,pose:'lie',k:0,pale:{uid:s.dna?.uid??19,k:['tilt']}});
         c117Cast('Lisuna',P.x,P.y,P.z,a,story.strand==='sat'||story.strandKnock?'kneel':'grieve',{talk:h.talk('Lisuna')});
         // Far enough back to hold both of them, however far from her Lisuna stopped.

@@ -92,3 +92,9 @@ PART=birthday node tests/lisuna-cinema-play.cjs
 [G] The Bible, Art, Language, Music, Gameplay and Development briefs now open with the new scene. Verified both DOCX containers and all four PDF page counts. The first forest controller run with night lighting reached shelter and started homeward. The left stick test held Lisuna stationary before moving. See qa/lisuna/encounter-woods.png. The route on this seed was 91 cells to shelter. The separate 324-cell coastal road is not a timed three-to-five-minute escape. Measure and extend the woods route if needed. The last two device runs are still queued. Review the active logs listed above.
 
 [G] `node tests/first-light-budget.cjs` passed the simulated frame-time sweeps on iPhone 13, iPhone 14 and CrOS. See IPHONE.md. The touch harness accepts the Home Screen audio wake prompt. The full woods test has entered escape after treatment. Device play remains queued behind the refuge.
+
+### Device checks and the visible hillside
+
+[G] SHOTS=woods passed through refuge and restored the founder. The Chromium iPhone profile passed touch look, the two-track peak through all seven voices and the handoff to walking. The Chromebook profile passed through Asha. The first phone table capture was black behind the captions. Apply resolution changes at the next real render so that a skipped poll cannot clear the canvas. A second phone capture in qa/lisuna-cinema/iphone-table.png shows the family and fire. Aulinai has a specific Keilan shift, shell beads and a worn rush skirt in her two appearances. Repeat the wave check after the costume change. Hardware FPS and Safari remain unverified.
+
+[S] Jessie sees a home floating in the Cliff Watch capture. The solid-cell probe missed the visible gaps. Next close the exposed edge of the turf and the doorway in the actual house mesh, test it from downhill, and keep the passage walkable. Keep the before image qa/lisuna-cinema/chromebook-cliff-watch.png for comparison.
