@@ -267,8 +267,12 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await page.waitForTimeout(800);
       await shot('cliff-watch');
       const v=await J(`(()=>{
-        let gaps=0;
+        let gaps=0,treads=0,exposed=0;
         for(const h of VALE63.structures){
+          valeSteps16(h,(x,y,z)=>{
+            treads++;
+            if(!skinCells.has(IDX(x,y,z))||!solidAt(x,y,z))exposed++;
+          });
           for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++){
             if(Math.hypot(i,j)>5)continue;
             const x=h.x+MID81+i,z=h.z+MID81+j;
@@ -276,11 +280,13 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
           }
         }
         const eye=cinematicFrame69();
-        return {gaps,levels:VALE63.structures.map(h=>h.y),offset:Math.hypot(eye.x-P.x,eye.z-P.z),
+        return {gaps,treads,exposed,levels:VALE63.structures.map(h=>h.y),offset:Math.hypot(eye.x-P.x,eye.z-P.z),
           height:eye.y-P.y,body:C117.cast.find(a=>a.eyes16)?.who,gl:gl.getError()};
       })()`);
       console.log('Cliff Watch',v);
       assert.equal(v.gaps,0);
+      assert.equal(v.exposed,0);
+      if(process.env.ISLAND_SEED==='905357006')assert.ok(v.treads>0);
       assert.ok(new Set(v.levels).size>=2);
       assert.ok(v.offset<.25&&v.height>1.1&&v.height<1.6);
       assert.equal(v.body,'Lisuna');assert.equal(v.gl,0);

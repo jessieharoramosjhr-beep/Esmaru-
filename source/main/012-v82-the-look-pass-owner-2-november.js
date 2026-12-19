@@ -399,10 +399,22 @@ function rebuildHouse82(h, broken) {
 }
 { const old = rebuildHouse81; rebuildHouse81 = function (h, broken) { if (V82.v81) return old.apply(this, arguments); return rebuildHouse82(h, broken); }; }
 const intact82 = h => !!(h && h.style82 && !h.broken81 && !h.removed);
+// The stair is outside the house demolition list. Share this exact selection
+// between the skin mask and the mesh, including partial stairs on old saves.
+// Cells stay solid. Never cover a replacement, a building or an occupied site.
+function valeSteps16(h,visit){
+  if(!h?.style82||h.removed)return;
+  for(let d=8;d<=10;d++)for(let u=-1;u<=1;u++){
+    const x=h.x+MID81+u,z=h.z+MID81+d,y=h.y+8-d;
+    if(inB(x,y,z)&&get(x,y,z)===BID.cpath&&!pcell.has(IDX(x,y,z)))visit(x,y,z,u,d);
+  }
+}
 /* The blocks under the drawn house are hidden; inside an intact round house everything but the floor is drawn. */
 { const old = islHideCells81; islHideCells81 = function (h) {
   if (!h?.style82 || h.removed) return old.apply(this, arguments);
-  const out = []; for (const [x, y, z, b] of h.blocks) if ((b !== BID.cpath || h.broken81 && inside82(x - h.x, z - h.z)) && get(x, y, z) === b) out.push(IDX(x, y, z)); return out;
+  const out = []; for (const [x, y, z, b] of h.blocks) if ((b !== BID.cpath || h.broken81 && inside82(x - h.x, z - h.z)) && get(x, y, z) === b) out.push(IDX(x, y, z));
+  valeSteps16(h,(x,y,z)=>out.push(IDX(x,y,z)));
+  return out;
 }; }
 /* the island look for beds inside a round house: the mat, skins and pillow are drawn in the firelit pass */
 const ISLLOOK82 = { bed: Object.assign({}, PROP_TYPES.bed, { label: 'Sleeping mat', parts: [] }), vale_clue: Object.assign({}, PROP_TYPES.vale_clue, { parts: [] }), vale_record: Object.assign({}, PROP_TYPES.vale_record, { parts: [] }) };
@@ -439,7 +451,7 @@ function valeBank16(s,h,grid,seed){
     const a=i*.1-.5;
     rim.push([cx+Math.sin(a)*6.98,g+.989,cz+Math.cos(a)*6.98]);
   }
-  const n=rim.length,base=[],floor=[cx,g+.976,cz];
+  const n=rim.length,base=[],shoulder=[],toe=[],floor=[cx,g+.976,cz];
   for(let i=0;i<n;i++){
     const p=rim[i],u=(p[0]-cx)/6.98,v=(p[2]-cz)/6.98;
     let ground=g+.5;
@@ -453,6 +465,14 @@ function valeBank16(s,h,grid,seed){
       while(j>0&&!NATB.has(get(x,j,z))&&get(x,j,z)!==BID.cpath)j--;
       ground=Math.min(ground,j+1);
     }
+    // Carry a ragged, grass-covered shoulder over the hard edge of the
+    // terrace. Taper into the path before the first stone, below its tread.
+    const lane=v>0&&Math.abs(u)<.22,noise=hash81(seed,i,72);
+    const run=lane?.5:.72+.54*noise;
+    const y=terrainPoint111(p[0]+u*run,p[2]+v*run);
+    const grade=Number.isFinite(y)?Math.min(g+1,y):g+.5;
+    shoulder.push([p[0]+u*run*.46,lane?g+.98:g+1.035+.13*noise,p[2]+v*run*.46]);
+    toe.push([p[0]+u*run,lane?g+.94:Math.max(g-.7,grade-.16),p[2]+v*run]);
     base.push([p[0]+u*.24,Math.min(g-.36,ground-.7),p[2]+v*.24]);
   }
   function tri(a,b,c,color){
@@ -461,6 +481,10 @@ function valeBank16(s,h,grid,seed){
   }
   for(let i=0;i<n;i++){
     const j=(i+1)%n,p=rim[i],q=rim[j],a=base[i],b=base[j];
+    const grass=scl82(moss,.96+.33*hash81(i,seed,19));
+    tri(p,shoulder[i],q,grass);tri(q,shoulder[i],shoulder[j],grass);
+    tri(shoulder[i],toe[i],shoulder[j],grass);tri(shoulder[j],toe[i],toe[j],moss);
+    tri(toe[i],a,toe[j],earth);tri(toe[j],a,b,earth);
     // A sealed earthen plinth. Drop both corners below the lower contact,
     // including at changes in the natural ground triangles.
     const low=Math.min(a[1],b[1]),l=[a[0],low,a[2]],r=[b[0],low,b[2]];
@@ -481,7 +505,51 @@ function valeBank16(s,h,grid,seed){
       tri(C,crest,D,scl82(col,.7));tri(D,crest,A,scl82(col,.86));
     }
   }
+  // An overlapping stack of split basalt flakes per solid metre. Shorter
+  // upper lips reveal the worn nose of each lower course. Joined centres
+  // seal the riser even where adjacent slabs are very different widths.
+  valeSteps16(h,(x,y,z,u,d)=>{
+    const id=seed+13*d+u;
+    const ring=(level,reach,bevel)=>{
+      const left=x-(u===-1?.08+.13*hash81(id,1,5):.012)+bevel;
+      const right=x+1+(u===1?.1+.16*hash81(id,2,6):.012)-bevel;
+      const back=z-.06+bevel,front=z+1+reach-bevel;
+      const nick=.09+.12*hash81(id,3,4);
+      return [[left,level,back],[left,level,front-nick],[left+nick,level,front],
+        [right-nick,level,front-.05],[right,level,front-nick],[right,level,back]];
+    };
+    const join=(upper,lower,col)=>{
+      for(let i=0;i<6;i++){
+        const j=(i+1)%6;
+        tri(upper[i],lower[i],upper[j],col);tri(lower[i],lower[j],upper[j],col);
+      }
+    };
+    let last=null;
+    for(let k=0;k<3;k++){
+      const f=hash81(id,k,17),col=BASALT82[Math.floor(f*6)];
+      const top=y+1.02-k*.35,reach=.03+.12*k+f*.065;
+      const lip=ring(top,reach,.045),mid=ring(top-.075,reach,0),foot=ring(top-.327,reach+.018,.016);
+      if(last)join(last,lip,dark);
+      else for(let j=1;j<5;j++)tri(lip[0],lip[j],lip[j+1],scl82(col,1.16));
+      join(lip,mid,scl82(col,1.08));join(mid,foot,col);last=foot;
+    }
+    for(let j=1;j<5;j++)tri(last[0],last[j+1],last[j],dark);
+  });
   return {rim,base};
+}
+function valeWall16(s,cx,g,cz,R,wallAt){
+  const intervals=64,step=Math.PI*2/intervals,r=R-.09,earth=[.175,.15,.125];
+  for(let k=0;k<intervals;k++){
+    const a=k*step,b=a+step,mid=(a+b)*.5;
+    const nx=Math.sin(mid),nz=Math.cos(mid);
+    const vertex=(t,y)=>s.v(cx+Math.sin(t)*r,y,cz+Math.cos(t)*r,nx,0,nz,earth);
+    for(let j=1;j<=3;j++){
+      if(j<3&&Math.abs(Math.atan2(nx,nz))<.2||!wallAt(mid,g+j+.5))continue;
+      const lo=g+j-.015,hi=g+j+1.015;
+      vertex(a,lo);vertex(b,lo);vertex(b,hi);
+      vertex(a,lo);vertex(b,hi);vertex(a,hi);
+    }
+  }
 }
 function islMesh82(h) {
   const V = [], s = hsInto82(V), g = h.y, cx = h.x + MID81 + .5, cz = h.z + MID81 + .5, R = 4.75, broken = h.broken81 || 0, sd = (h.x * 7 + h.z * 13) % 97;
@@ -496,11 +564,11 @@ function islMesh82(h) {
     }
     return false;
   };
-  const topAt = a => { let y = g + 1; while (y < g + 4 && wallAt(a, y + .5)) y++; return y; };
   const bankY = rr => g + 1.02 + 1.4 * Math.pow(Math.max(0, Math.min(1, 1 - (rr - (R - .15)) / 2.3)), 1.4);
   const cut = a => Math.abs(ang(a)) < .5;
-  /* dark earth packed behind the stones */
-  for (let k = 0; k < 40; k++) { const a0 = k / 40 * 6.2832, a1 = (k + 1) / 40 * 6.2832, am = (a0 + a1) / 2; if (inDoor(am)) continue; const y1 = topAt(am) + .05; if (!(y1 > g + 1)) continue; const n = [Math.sin(am), 0, Math.cos(am)], P = (a, y) => [cx + Math.sin(a) * (R - .25), y, cz + Math.cos(a) * (R - .25)]; for (const q of [P(a0, g + 1), P(a1, g + 1), P(a1, y1), P(a0, g + 1), P(a1, y1), P(a0, y1)]) s.v(q[0], q[1], q[2], n[0], n[1], n[2], [.27, .23, .19]); }
+  // Back each surviving course separately. A missing lower stone must
+  // neither expose the sky above a lintel nor seal a player-made breach.
+  valeWall16(s,cx,g,cz,R,wallAt);
   /* big field stones in rough courses, lichen on their tops (ref 02, the house close-up) */
   for (let k = 0; k < 5; k++) {
     let a = hash81(h.x, k, 1) * .4;
@@ -511,12 +579,12 @@ function islMesh82(h) {
       if (inDoor(a) && y < g + 3.25) continue;
       if (y > g + 3.9 || !wallAt(a, Math.min(y, g + 3.5))) continue;
       const base = BASALT82[Math.floor(hash81(Math.floor(a * 77), k, h.z) * 6)];
-      lump82(s, { x: cx + Math.sin(a) * (R + (u - .5) * .08), y, z: cz + Math.cos(a) * (R + (u - .5) * .08), rx, ry, rz: .24, yaw: -a + Math.PI / 2, seg: 8, ring: 4, rough: .26, sq: .62, seed: sd + k * 9 + a, col: stoneCol82(base, sd + k + a) });
-      if (hash81(Math.floor(a * 31), k, 5) < .45 && y + ry + .12 < g + 3.8) { const a2 = a + step * .5; lump82(s, { x: cx + Math.sin(a2) * (R - .02), y: y + ry + .03, z: cz + Math.cos(a2) * (R - .02), rx: .1 + u * .06, ry: .055, rz: .14, yaw: -a2 + Math.PI / 2, seg: 6, ring: 3, rough: .3, sq: .7, seed: sd + a2, col: stoneCol82(BASALT82[(k + 3) % 6], sd + a2, .5) }); }
+      lump82(s, { x: cx + Math.sin(a) * (R + (u - .5) * .08), y, z: cz + Math.cos(a) * (R + (u - .5) * .08), rx: rx*1.14, ry: ry*1.1, rz: .29, yaw: a, seg: 8, ring: 4, rough: .18, sq: .49, seed: sd + k * 9 + a, col: stoneCol82(base, sd + k + a) });
+      if (hash81(Math.floor(a * 31), k, 5) < .45 && y + ry + .12 < g + 3.8) { const a2 = a + step * .5; lump82(s, { x: cx + Math.sin(a2) * (R - .02), y: y + ry + .03, z: cz + Math.cos(a2) * (R - .02), rx: .1 + u * .06, ry: .055, rz: .14, yaw: a2, seg: 6, ring: 3, rough: .3, sq: .7, seed: sd + a2, col: stoneCol82(BASALT82[(k + 3) % 6], sd + a2, .5) }); }
     }
   }
   /* capstones under the eave */
-  for (let i = 0; i < 30; i++) { const a = (i + .5) / 30 * 6.2832; if (!wallAt(a, g + 3.5)) continue; lump82(s, { x: cx + Math.sin(a) * (R - .1), y: g + 3.98, z: cz + Math.cos(a) * (R - .1), rx: .55, ry: .1, rz: .42, yaw: -a + Math.PI / 2, seg: 7, ring: 3, rough: .18, seed: sd + i, col: stoneCol82(BASALT82[i % 6], sd + i, .7) }); }
+  for (let i = 0; i < 30; i++) { const a = (i + .5) / 30 * 6.2832; if (!wallAt(a, g + 3.5)) continue; lump82(s, { x: cx + Math.sin(a) * (R - .1), y: g + 3.98, z: cz + Math.cos(a) * (R - .1), rx: .55, ry: .1, rz: .42, yaw: a, seg: 7, ring: 3, rough: .18, seed: sd + i, col: stoneCol82(BASALT82[i % 6], sd + i, .7) }); }
   /* the door: jambs, a long lintel stone, a threshold, stepping stones out along the lane */
   for (const sgn of [-1, 1]) { const a = sgn * .27; for (let j = 0; j < 3; j++) { const hy = [.38, .36, .3][j], y = g + 1 + [.38, 1.12, 1.78][j]; lump82(s, { x: cx + Math.sin(a) * (R + .06), y, z: cz + Math.cos(a) * (R + .06), rx: .28 - j * .02, ry: hy, rz: .34, yaw: -a + Math.PI / 2 + (j - 1) * .08, seg: 9, ring: 5, rough: .18, sq: .5, seed: sd + sgn * 3 + j, col: stoneCol82(BASALT82[(j + 1) % 6], sd + sgn + j) }); } }
   if (broken !== 2) lump82(s, { x: cx, y: g + 3.3, z: cz + R + .1, rx: 1.12, ry: .19, rz: .38, seg: 12, ring: 5, rough: .12, sq: .45, seed: sd + 5, col: stoneCol82(BASALT82[3], sd + 5) });

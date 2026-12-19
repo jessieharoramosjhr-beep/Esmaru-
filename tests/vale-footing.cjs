@@ -38,7 +38,9 @@ for(let y=13;y<=21;y++)assert.notEqual(get(16,y,20),0);
 const slice=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
 vm.runInNewContext(slice('const scl82 =','function vn82(')+slice('const BASALT82 =','function stoneCol82(')
   +slice('function valeBank16(','function islMesh82('),ctx);
-ctx.hash81=()=>.45;
+ctx.inB=(x,y,z)=>x>=0&&z>=0&&x<SX&&z<SZ&&y>0&&y<35;
+vm.runInNewContext(slice('function valeSteps16(','/* The blocks under'),ctx);
+ctx.hash81=(a,b,c)=>((Math.imul(a*73856093^b*19349663^c*83492791,2654435761)>>>0)%10000)/10000;
 const cx=16.5,cz=16.5,g=house.y,edge=6.98;
 const grid=Array.from({length:49},(_,k)=>{
   const a=.5+k/48*(6.2832-1);
@@ -75,3 +77,41 @@ for(let ray=0;ray<360;ray++){
   }
 }
 console.log('PASS old hollow terrace and downhill ray tests around the entire visible rim');
+
+// Recover the stair mask and verify one worn top at actual foot height for
+// every cell, including the outer edge of the landing. Old paths stay solid.
+const steps=[];
+for(let d=8;d<=10;d++)for(let x=15;x<=17;x++){
+  const y=g+8-d,z=16+d;
+  ctx.setBlock(x,y,z,5);
+  steps.push([x,y,z]);
+}
+function mask(h){
+  const selected=[];
+  ctx.valeSteps16(h,(x,y,z)=>selected.push([x,y,z]));
+  return selected;
+}
+assert.deepEqual(mask(house),steps);
+assert.deepEqual(mask({...house,removed:true}),[]);
+const stone=[];
+ctx.valeBank16({v(x,y,z,nx,ny,nz){stone.push([x,y,z,ny])}},house,grid,3);
+const added=stone.slice(verts.length);
+assert.ok(added.length<3300);
+for(const [x,y,z] of steps){
+  assert.ok(added.some(([a,b,c,n])=>a>=x&&a<x+1&&c>=z&&c<z+1&&n>.99&&Math.abs(b-y-1)<.03));
+  assert.equal(get(x,y,z),5);
+  assert.equal(get(x,y+1,z),0);
+}
+ctx.pcell.add(IDX(...steps[0]));ctx.setBlock(...steps[1],8);
+assert.deepEqual(mask(house),steps.slice(2));
+// The shell has a two-cell high door. A missing low stone must leave the
+// lintel and remaining courses in place. Check both faces of the opening.
+const wall=[];
+ctx.valeWall16({v(x,y,z,nx,ny,nz){wall.push([x,y,z,nx,nz])}},cx,g,cz,4.75,
+  (a,y)=>!(Math.cos(a)<-.98&&y<g+2));
+assert.equal(wall.length,(64*3-8-4)*6);
+for(const [x,y,z,nx,nz] of wall){
+  assert.ok((x-cx)*nx+(z-cz)*nz>4.6);
+  if(nz>.99||nz<-.99)assert.ok(y>=g+(nz>0?2.98:1.98));
+}
+console.log('PASS terrain-backed treads, stair mask and damage, lintel, doorway and wall courses');
