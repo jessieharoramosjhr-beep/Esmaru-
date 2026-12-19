@@ -10,3 +10,5 @@ Use “A fight at arm’s length” for the running hit, punch, kick and release
 
 Lisuna’s inner voice • gameplay/first-light-landing
 The first page of the Language Brief gives the current Keilan and English for the four thoughts. See ../LISUNA-VOICE-LINES-HANDOFF.md for the separate reaction recordings.
+
+The supper and night shore lead the current story, art, language, music, controller and development briefs. See ../ISLAND-1495.md for the current test status.

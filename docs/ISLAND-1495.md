@@ -86,3 +86,7 @@ PART=birthday node tests/lisuna-cinema-play.cjs
 ```
 
 [G] The iPhone 13 and 14 share an 844 by 390 landscape viewport at DPR 3. Emulation checks controls and budgets. Actual phone and Chromebook performance remains unverified. Check Home Screen cold launch, resume on interrupted audio, ten minutes of play including the shore and the woods, dropped frames, heat and memory on real devices. No version bump on this branch.
+
+### Briefs and run check
+
+[G] The Bible, Art, Language, Music, Gameplay and Development briefs now open with the new scene. Verified both DOCX containers and all four PDF page counts. The first forest controller run with night lighting reached shelter and started homeward. The left stick test held Lisuna stationary before moving. See qa/lisuna/encounter-woods.png. The route on this seed was 91 cells to shelter. The separate 324-cell coastal road is not a timed three-to-five-minute escape. Measure and extend the woods route if needed. The last two device runs are still queued. Review the active logs listed above.
