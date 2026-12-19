@@ -17,10 +17,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   for (let i = 0; i < 25; i++) { if (await run() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
   await clear();
   ok(await J(`typeof HEED16==='object'&&typeof BODYPAD16==='object'`), 'HEED16 is loaded beside the body pad');
-  await G(`(()=>{try{if(HH.canoe18&&HH.canoe18.occupied())HH.canoe18.leave()}catch(_){}const h=town.hall,x=h.cx+5,z=h.cz+5;Object.assign(P,{x,z,y:groundY(Math.floor(x),Math.floor(z))+1.01,vx:0,vy:0,vz:0,yaw:0,pitch:-.1});tod=.45;return 1})()`);
+  await G(`(()=>{try{if(HH.canoe18&&HH.canoe18.occupied())HH.canoe18.leave()}catch(_){}const h=town.hall,x=h.cx+5,z=h.cz+5;Object.assign(P,{x,z,y:groundY(Math.floor(x),Math.floor(z))+1.01,vx:0,vy:0,vz:0,yaw:0,pitch:-.1});tod=.45;setCamera63("first");return 1})()`);
   const E = n => `ents.find(e=>e.v&&e.v.name===${JSON.stringify(n)})`;
-  // Stand them 2.8 m in front of the player, then let them go about their day.
-  const place = n => G(`(()=>{const e=${E(n)};e.x=P.x;e.z=P.z-2.8;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1.01;e.vx=e.vz=0;return 1})()`);
+  // Stand them 2.2 m in front of the player, then let them go about their day.
+  const place = n => G(`(()=>{const e=${E(n)};e.x=P.x;e.z=P.z-2.2;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1.01;e.vx=e.vz=0;return 1})()`);
   const aim = n => G(`(()=>{const t=${E(n)};const dx=t.x-P.x,dz=t.z-P.z;P.yaw=Math.atan2(-dx,-dz);P.pitch=Math.atan2(t.y+1-(P.y+P.eye),Math.hypot(dx,dz));return 1})()`);
   // Frame by frame: where they are each frame for n frames (no hold).
   const walk = (n, frames) => page.evaluate(async ([x, f]) => { const e = window.__fix111.ev(x), x0 = e.x, z0 = e.z; for (let i = 0; i < f; i++) await new Promise(r => requestAnimationFrame(r)); return Math.hypot(e.x - x0, e.z - z0); }, [E(n), frames]);
@@ -34,11 +34,17 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   }
   ok(!!who, 'a villager walks without a hold (baseline ' + base.toFixed(2) + ' m in 10 frames)');
   if (!who) { clearTimeout(T); await browser.close(); server.close(); process.exit(1); }
-  await place(who); await page.waitForTimeout(400); await aim(who); await page.waitForTimeout(300);
+  await place(who); await page.waitForTimeout(400); // Track the moving person until the game actually selects them.
+  for(let attempt=0;attempt<12;attempt++){
+    await aim(who);
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>resolve())));
+    if(await J(`tgtEnt===${E(who)}`)) break;
+  }
   console.log('    aimed at', JSON.stringify(await J(`tgtEnt&&tgtEnt.v&&tgtEnt.v.name`)));
   // Hold Y as a player does, until the list opens; record their drift and facing from the moment Y went down.
   const hold = await page.evaluate(async x => {
     const e = window.__fix111.ev(x), P = window.__fix111.ev('P'), x0 = e.x, z0 = e.z;
+    if(window.__fix111.ev('tgtEnt')!==e)throw Error('Crosshair missed '+e.v.name);
     const face = () => { const want = Math.atan2(P.x - e.x, P.z - e.z) + Math.PI; let d = Math.abs(((e.yaw - want) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI); return d; };
     const f0 = face(); let frames = 0, named = false, drift = 0;
     window.__padDown(3, true);

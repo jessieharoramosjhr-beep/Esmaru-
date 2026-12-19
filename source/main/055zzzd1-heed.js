@@ -15,23 +15,25 @@ const HEED16 = (() => {
   const REACH = 4;
   function fit(e) {
     return !!(e && e.type === 'villager' && !e.dead && e.v && !e.hostile && !e.hidden && !e.carried && !e.carried63 && !e.flee &&
-      e.state !== 'flee' && !e.v.sleeping && !(e.hold63) && Math.hypot(e.x - P.x, e.z - P.z) <= REACH);
+      e.state !== 'flee' && !e.brawl && !e._hhFight && e._dyT == null && !e.v.sleeping && !(e.hold63) && Math.hypot(e.x - P.x, e.z - P.z) <= REACH);
   }
-  function holding() {
-    // ST.on is true only inside padTick, so read the hold itself: T.y is the press time while Y counts toward the list.
-    if (typeof BODYPAD16 === 'undefined') return false;
-    return BODYPAD16.T.y >= 0 && !!BODYPAD16.raw[3];
-  }
+  // Acquire exactly once, after the normal crosshair and prop rules.
+  // Never recruit a passer-by if the first target becomes unavailable.
+  api.begin = function (target) {
+    api.who = api.on && fit(target) && cbClear111(target) ? target : null;
+    if (api.who) api.held++;
+  };
+  api.release = function () { api.who = null; };
   HH.on('villagerAI:after', function (e) {
+    if (e !== api.who) return;
     try {
-      if (!api.on) return;
-      if (!holding()) { api.who = null; return; }
-      if (!api.who) { const t = typeof tgtEnt !== 'undefined' ? tgtEnt : null; if (!fit(t)) return; api.who = t; api.held++; }
-      if (e !== api.who) return;
-      if (!fit(e)) { api.who = null; return; }
-      e.wantSp = 0; e.dirx = 0; e.dirz = 0; e._faceP = true;
-    } catch (x) { api.err = String(x && x.message || x); }
-  }, { id: 'heed16/stand', owner: 'claudeA', order: 99448 });
+      if (!api.on || !fit(e) || !cbClear111(e)) { api.release(); return; }
+      e.wantSp = e.dirx = e.dirz = 0;
+      // The travel integrator otherwise coasts for another fraction of a step.
+      if (e.onGround) e.vx = e.vz = 0;
+      e._faceP = true;
+    } catch (x) { api.release(); api.err = String(x && x.message || x); }
+  }, { id: 'heed16/stand', stage: 'villagerAI#peoples118', owner: 'claudeA', order: 99448 });
   return api;
 })();
 window.HEED16 = HEED16;

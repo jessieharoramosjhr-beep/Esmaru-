@@ -1,5 +1,7 @@
 # Lisuna and the first landing
 
+For the current release and inherited fixes see [Controller follow-up](CONTROLLER-FOLLOWUP.md). Earlier branch and test notes below are historical.
+
 See [First encounter](FIRST-ENCOUNTER.md) for the v11 scene, checkpoints and test status.
 
 ## First encounter update

@@ -110,10 +110,13 @@ const BODYPAD16 = (() => {
     const F = fight();
     /* B, Y (passing through or held back for the list), Menu, D-pad up, touchpad */
     L[1] = raw[1]; L[9] = raw[9]; L[12] = raw[12]; L[17] = raw[17] || T.pulse17 > 0; if (T.pulse17 > 0) T.pulse17--;
-    if (pr(3)) { T.y = yListOK() ? t : -1; T.yFired = false; }
+    if (pr(3)) {
+      T.y = yListOK() ? t : -1; T.yFired = false;
+      if (T.y >= 0 && typeof HEED16 !== 'undefined') HEED16.begin(tgtEnt);
+    }
     if (T.y >= 0) {
       if (!T.yFired && long(3, T.y, HOLDY)) { T.yFired = true; openList(); }
-      if (rl(3)) { if (!T.yFired) T.pulse3 = 1; T.y = -1; }
+      if (rl(3)) { if (!T.yFired) T.pulse3 = 1; T.y = -1; if (typeof HEED16 !== 'undefined') HEED16.release(); }
       L[3] = T.pulse3 > 0; if (T.pulse3 > 0) T.pulse3--;
     } else L[3] = raw[3];
     /* A: legs. Jump through the old jump path; logical 16 mirrors A so padTick ends the jump on release */
@@ -203,6 +206,7 @@ const BODYPAD16 = (() => {
   }
   /* reset the timers when the world is left (a menu opens), so nothing fires on the way back */
   function idle(g) {
+    if (T.y >= 0 && typeof HEED16 !== 'undefined') HEED16.release();
     if (g && g.buttons) for (let i = 0; i < N; i++) { const x = g.buttons[i]; rawPrev[i] = raw[i] = !!(x && (x.pressed || x.value > .5)); }
     T.x = T.rt = T.y = T.st = T.dr = T.dl = T.dd = T.v = -1; T.sh = 0; T.lt = 0; T.drX = false;
     /* 17 Dec: a tap's one-frame pulse left over when the tap itself opened a menu (View → map, Y → talk) fired again on the
