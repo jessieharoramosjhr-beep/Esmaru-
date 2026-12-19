@@ -55,3 +55,10 @@ At 367632c the new test read the prop state on the final line and found the knif
 ## Briefs
 
 The current directions now lead the game bible, reference art, gameplay and controller, language, music and development documents under docs/briefs. Earlier pages remain available. Read the new sections first. The historical Mainland Peoples material did not change. Both Word archives passed ZIP checks and reopened with the new heading. All four updated PDFs reopened with one additional page. The controller page was rendered and inspected. The playtest contact sheet and log will follow the latest controller run.
+
+## Side branch integration • 19 December
+
+Fast-forwarded gameplay/first-light-landing through a63417f (infection) to fceb6ff from claude/kind-lamport-ep47pd (held Y and camera work). The 197-file build matches its bundle and passes syntax and the Pale infection Node test. The separate documentation library and main remain unchanged. Check the new browser run before declaring the branch tested. The latest watch capture exposes an incomplete upper body. Investigate rig and camera before including this image in the playtest brief.
+
+[S] Jessie's 18.28 second combat reference, 1a28b6984392-master_playlist.mp4. At 0.75 s the forward run turns into a reach. By 0.95 s the shoulder has caught the other body. The feet go out behind the pair as they land around 1.55 s. A hand plants, the knee comes under the body and the attacker rises between 2.15 and 3.03 s. The camera follows the fall and keeps the ground in view through the next actions.
+[G] Preserve momentum, shoulder contact, the change of level and the time needed to stand. Use the existing actors, stamina, hit response and controller rules. No footage is bundled with the game.
