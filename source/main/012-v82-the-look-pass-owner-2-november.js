@@ -451,7 +451,7 @@ function valeBank16(s,h,grid,seed){
     const a=i*.1-.5;
     rim.push([cx+Math.sin(a)*6.98,g+.989,cz+Math.cos(a)*6.98]);
   }
-  const n=rim.length,base=[],shoulder=[],toe=[],floor=[cx,g+.976,cz];
+  const n=rim.length,base=[],shoulder=[],floor=[cx,g+.976,cz];
   for(let i=0;i<n;i++){
     const p=rim[i],u=(p[0]-cx)/6.98,v=(p[2]-cz)/6.98;
     let ground=g+.5;
@@ -468,11 +468,8 @@ function valeBank16(s,h,grid,seed){
     // Carry a ragged, grass-covered shoulder over the hard edge of the
     // terrace. Taper into the path before the first stone, below its tread.
     const lane=v>0&&Math.abs(u)<.22,noise=hash81(seed,i,72);
-    const run=lane?.5:.72+.54*noise;
-    const y=terrainPoint111(p[0]+u*run,p[2]+v*run);
-    const grade=Number.isFinite(y)?Math.min(g+1,y):g+.5;
-    shoulder.push([p[0]+u*run*.46,lane?g+.98:g+1.035+.13*noise,p[2]+v*run*.46]);
-    toe.push([p[0]+u*run,lane?g+.94:Math.max(g-.7,grade-.16),p[2]+v*run]);
+    const run=lane?.14:.14+.29*noise;
+    shoulder.push([p[0]+u*run,lane?g+.98:g+1.005+.1*noise,p[2]+v*run]);
     base.push([p[0]+u*.24,Math.min(g-.36,ground-.7),p[2]+v*.24]);
   }
   function tri(a,b,c,color){
@@ -483,8 +480,7 @@ function valeBank16(s,h,grid,seed){
     const j=(i+1)%n,p=rim[i],q=rim[j],a=base[i],b=base[j];
     const grass=scl82(moss,.96+.33*hash81(i,seed,19));
     tri(p,shoulder[i],q,grass);tri(q,shoulder[i],shoulder[j],grass);
-    tri(shoulder[i],toe[i],shoulder[j],grass);tri(shoulder[j],toe[i],toe[j],moss);
-    tri(toe[i],a,toe[j],earth);tri(toe[j],a,b,earth);
+    tri(shoulder[i],a,shoulder[j],earth);tri(shoulder[j],a,b,earth);
     // A sealed earthen plinth. Drop both corners below the lower contact,
     // including at changes in the natural ground triangles.
     const low=Math.min(a[1],b[1]),l=[a[0],low,a[2]],r=[b[0],low,b[2]];
@@ -493,10 +489,18 @@ function valeBank16(s,h,grid,seed){
     // Staggered rough stone faces. A dark continuous core remains in the joints.
     const edge=(u,d,out)=>[p[0]+dx*u+nx*out,g+1-d,p[2]+dz*u+nz*out];
     const ledge=Math.min(7,g+1-low);
+    // Lava blocks key into both the battered face and the sod. The marks
+    // on the stone are the same baked lichen and pores as the house wall.
+    if(ledge>1.55&&!(nz>.9&&Math.abs(nx)<.18)){
+      const f=hash81(i,seed,107),id=seed+i*7;
+      const pos=edge(.35+.35*f,.055+.15*f,.29);
+      lump82(s,{x:pos[0],y:pos[1],z:pos[2],rx:.42+.18*f,ry:.19+.17*f,rz:.36,
+        yaw:Math.atan2(nx,nz),seg:6,ring:3,sq:.62,rough:.33,seed:id,col:stoneCol82(BASALT82[i%6],id,.85)});
+    }
     for(let k=0;k*.43<ledge;k++){
       const rand=hash81(i+seed,k,87),d=k*.43;
-      const start=k%2?.25:.018,end=k%2?1.235:.987;
-      const reach=.035+.24*d/ledge;
+      const start=k%2?.24+.15*rand:.015,end=k%2?1.28:1.02;
+      const reach=.32+.15*rand+.17*d/ledge;
       const A=edge(start,d+.025,reach),B=edge(end,d+.02,reach);
       const C=edge(end-.035,d+.397,reach+.05),D=edge(start+.02,d+.42,reach+.05);
       const crest=edge((start+end)*.5,d+.13+rand*.09,reach+.09+rand*.045);
@@ -510,13 +514,15 @@ function valeBank16(s,h,grid,seed){
   // seal the riser even where adjacent slabs are very different widths.
   valeSteps16(h,(x,y,z,u,d)=>{
     const id=seed+13*d+u;
-    const ring=(level,reach,bevel)=>{
+    const ring=(level,reach,bevel,k)=>{
       const left=x-(u===-1?.08+.13*hash81(id,1,5):.012)+bevel;
       const right=x+1+(u===1?.1+.16*hash81(id,2,6):.012)-bevel;
       const back=z-.06+bevel,front=z+1+reach-bevel;
-      const nick=.09+.12*hash81(id,3,4);
-      return [[left,level,back],[left,level,front-nick],[left+nick,level,front],
-        [right-nick,level,front-.05],[right,level,front-nick],[right,level,back]];
+      const nick=.09+.14*hash81(id,k,4);
+      const tilt=k?(hash81(id,k,5)-.5)*.075:0;
+      const flake=(hash81(id,k,6)-.5)*.18;
+      return [[left,level,back],[left,level,front-nick],[left+nick,level-tilt,front+flake],
+        [right-nick,level+tilt,front-flake],[right,level,front-nick],[right,level,back]];
     };
     const join=(upper,lower,col)=>{
       for(let i=0;i<6;i++){
@@ -527,11 +533,22 @@ function valeBank16(s,h,grid,seed){
     let last=null;
     for(let k=0;k<3;k++){
       const f=hash81(id,k,17),col=BASALT82[Math.floor(f*6)];
-      const top=y+1.02-k*.35,reach=.03+.12*k+f*.065;
-      const lip=ring(top,reach,.045),mid=ring(top-.075,reach,0),foot=ring(top-.327,reach+.018,.016);
+      const top=y+1.02-k*.35,reach=.01+.225*k+f*.075;
+      const lip=ring(top,reach,.042,k),mid=ring(top-.062,reach,0,k),foot=ring(top-.31,reach-.035,.04,k);
       if(last)join(last,lip,dark);
       else for(let j=1;j<5;j++)tri(lip[0],lip[j],lip[j+1],scl82(col,1.16));
       join(lip,mid,scl82(col,1.08));join(mid,foot,col);last=foot;
+    }
+    // Sink the outside ends into rubble. Follow the actual three-cell
+    // landing on flat sites and the single-file stair on the steep bank.
+    for(const side of [-1,1]){
+      if(Math.abs(u+side)<=1&&get(x+side,y,z)===BID.cpath)continue;
+      for(let j=0;j<3;j++){
+        const k=id*3+side+j*19,f=hash81(id,j,side);
+        lump82(s,{x:x+.5+side*(.58+.16*f),y:y+.82-.34*j,z:z+.58+.31*j,
+          rx:.34+.17*f,ry:.24+.15*f,rz:.51,seg:6,ring:3,yaw:f*.45,sq:.58,rough:.31,
+          seed:k,col:stoneCol82(BASALT82[Math.floor(f*6)],k)});
+      }
     }
     for(let j=1;j<5;j++)tri(last[0],last[j+1],last[j],dark);
   });

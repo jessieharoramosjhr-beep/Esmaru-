@@ -36,7 +36,8 @@ for(let y=13;y<=21;y++)assert.notEqual(get(16,y,20),0);
 // Probe the actual triangles along the edge, not just collision cells. The
 // open 1-radian sector is where the door and baskets stand.
 const slice=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
-vm.runInNewContext(slice('const scl82 =','function vn82(')+slice('const BASALT82 =','function stoneCol82(')
+vm.runInNewContext(slice('const mix82 =','function sink82(')+slice('function lump82(','function tube82(')
+  +slice('const BASALT82 =','const IB82 =')
   +slice('function valeBank16(','function islMesh82('),ctx);
 ctx.inB=(x,y,z)=>x>=0&&z>=0&&x<SX&&z<SZ&&y>0&&y<35;
 vm.runInNewContext(slice('function valeSteps16(','/* The blocks under'),ctx);
@@ -96,7 +97,8 @@ assert.deepEqual(mask({...house,removed:true}),[]);
 const stone=[];
 ctx.valeBank16({v(x,y,z,nx,ny,nz){stone.push([x,y,z,ny])}},house,grid,3);
 const added=stone.slice(verts.length);
-assert.ok(added.length<3300);
+assert.ok(added.length<4900);
+console.log('vertices in downhill fixture',{base:verts.length,stairs:added.length});
 for(const [x,y,z] of steps){
   assert.ok(added.some(([a,b,c,n])=>a>=x&&a<x+1&&c>=z&&c<z+1&&n>.99&&Math.abs(b-y-1)<.03));
   assert.equal(get(x,y,z),5);

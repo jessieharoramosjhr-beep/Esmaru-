@@ -18,7 +18,7 @@ The files are pieces of one big script, not standalone modules: a function defin
 | `009-level-up-v25-talk-life-sky-games-outlaws-decor.js` | 993 | LEVEL UP (v25): talk, life, sky, games, outlaws, decor; v26: LIFE, CLOTH, FOOTWORK AND FURNISHING; PHASE 4 (v39): THE CONSOLE STYLE TOWN INTERFACE; PHASE 8 (v43): LIGHT AND LENS |
 | `010-combat-phase-2-v48-horses-and-riders-red-dead-st.js` | 1199 | COMBAT PHASE 2 (v48): HORSES AND RIDERS, RED DEAD STYLE; A LIVING TOWN; COMBAT PHASE 3 (v49): AIM, BATTLE FOCUS, CORES; CHARACTER PHASE 1 (v51): A NEW BODY; CHARACTER PHASE 2 (v52): FACES; CHARACTER LEVEL UP (v53): THE NEW CREATOR |
 | `011-phase-2c-v54-the-face-scan.js` | 7146 | PHASE 2c (v54): THE FACE SCAN; v59: THE MAKEHUMAN BODY; v60: A REAL HORSE, REAL WHEELS; v60: PHONE LAYOUT; v61: CONTROLLER HANDOFF AND SMALL SCREENS |
-| `012-v82-the-look-pass-owner-2-november.js` | 1190 | v82: THE LOOK PASS (owner, 2 November) |
+| `012-v82-the-look-pass-owner-2-november.js` | 1207 | v82: THE LOOK PASS (owner, 2 November) |
 | `013-v83-1-light-and-dread.js` | 915 | v83.1 · LIGHT AND DREAD |
 | `014-town-view-overhead-city-builder.js` | 1557 | TOWN VIEW (overhead city builder); TOWN VIEW UI; WARDS UI, POLICIES, BUDGET, CRIER, PROP CARDS; STARTUP; [VISUALS v84] BEGIN · DRAWN LOOK, LIGHT, FIRE, MOTION AND CINEMATICS; [VISUALS v84] END; [STORY v85] BEGIN · bible spine, finite cure, crown attention, soundtr |
 | `015-story-v85.js` | 1315 | [STORY v85] END; [LINKS v85] BEGIN; [LINKS v85] END; [PIECE 01] BEGIN |
