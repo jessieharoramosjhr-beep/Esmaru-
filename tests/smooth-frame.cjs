@@ -36,12 +36,22 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(Math.abs(fx.mid + .5) < .01 && fx.back, 'drawing blends halfway between steps and puts it back after (' + fx.mid + ')');
   /* phones */
   const ph = await J(`(()=>{const was=S.phone1202;S.phone1202=true;const r={post:postLvl(),accept:EsmaruPerf131.acceptFrame(performance.now()),pace30:SMOOTH16.Z.pace30};window.__ph=was;return r})()`);
-  const sh0 = await J(`SMOOTH16.state()`); await page.waitForTimeout(8000); const sh1 = await J(`SMOOTH16.state()`);
+  // A software renderer can show just one frame in eight seconds. Exercise
+  // two neighbouring frames with an identical camera and sun, while the
+  // world is live, instead of comparing unrelated views on a wall timer.
+  const [sh0,sh1] = await J(`(()=>{
+    const Z=SMOOTH16.Z,start=Z.frame,st=l116State(),before=SMOOTH16.state();
+    try{
+      l116ShadowPass(st); Z.frame++;
+      l116ShadowPass(st);
+      return [before,SMOOTH16.state()];
+    }finally{Z.frame=start}
+  })()`);
   await G(`(S.phone1202=window.__ph,resize(),1)`);
   console.log('   phone', JSON.stringify(ph), 'shadow run', sh1.shadowRun - sh0.shadowRun, 'skip', sh1.shadowSkip - sh0.shadowSkip);
   ok(ph.post === 0, 'phones draw no post pass');
   ok(ph.accept === true && ph.pace30 === false, 'phones aim for 60 fps');
-  ok(sh1.shadowSkip - sh0.shadowSkip > 0 || sh1.shadowRun === sh0.shadowRun, 'phones redraw the sun shadow lazily while you stand still (' + (sh1.shadowRun - sh0.shadowRun) + ' drawn, ' + (sh1.shadowSkip - sh0.shadowSkip) + ' skipped)');
+  ok(sh1.shadowSkip - sh0.shadowSkip > 0 && sh1.shadowRun - sh0.shadowRun <= 1, 'phones redraw the sun shadow lazily while you stand still (' + (sh1.shadowRun - sh0.shadowRun) + ' drawn, ' + (sh1.shadowSkip - sh0.shadowSkip) + ' skipped)');
   /* play on the stick for a while */
   const st0 = await J(`SMOOTH16.state()`);
   await page.evaluate(() => window.__padAxis(1, -1)).catch(() => {});
