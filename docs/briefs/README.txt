@@ -5,3 +5,6 @@ The current campaign order and combat direction lead the Bible, Reference Art, G
 
 Close combat and performance • gameplay/first-light-landing
 Use “A fight at arm’s length” for the running hit, punch, kick and release. “From the take to the fight” and ../ENCOUNTER-MOTION.md identify the recorded channels and the hand-posed actions. The older control research is archival.
+
+Lisuna’s inner voice • gameplay/first-light-landing
+The first page of the Language Brief gives the current Keilan and English for the four thoughts. See ../LISUNA-VOICE-LINES-HANDOFF.md for the separate reaction recordings.

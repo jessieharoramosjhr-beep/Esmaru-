@@ -176,6 +176,7 @@ HH.islandNight=(()=>{
     const sound=()=>{surf.play().catch(()=>{})};
     const sea=site.sea||[Math.sin(save.player.yaw)*-1,Math.cos(save.player.yaw)*-1];
     const angle=c117Yaw(...sea);
+    HH.lisunaVoice?.stop();
     document.body.classList.add('lisuna16');live=act;S.cinema117=true;S.camera63='first';setHud(false);
     root.style.background='transparent';
     const wrap=root.querySelector('#lisunaNight');
@@ -493,6 +494,7 @@ HH.islandNight=(()=>{
       }
     }
     function close(){
+      HH.lisunaVoice?.stop();
       document.body.classList.remove("lisuna16");mix.close();restore();live=null;CB.crouch=save.crouch;Object.assign(P,save.player);S.camera63=save.camera;S.cinema117=save.cinema;
       NAV69.target=save.nav;setHud(true);root.style.background='black';
     }

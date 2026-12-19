@@ -11,7 +11,7 @@ const server=http.createServer((req,res)=>{
   if(!f.startsWith(root+path.sep)){res.writeHead(403);return res.end()}
   fs.readFile(f,(e,b)=>{
     if(e){res.writeHead(404);return res.end()}
-    const mime={'.js':'text/javascript','.mp4':'video/mp4','.m4a':'audio/mp4','.html':'text/html','.css':'text/css','.json':'application/json'};
+    const mime={'.js':'text/javascript','.mp4':'video/mp4','.m4a':'audio/mp4','.mp3':'audio/mpeg','.html':'text/html','.css':'text/css','.json':'application/json'};
     res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.end(b);
   });
 });
@@ -28,8 +28,15 @@ const server=http.createServer((req,res)=>{
     }
     await ctx.addInitScript(()=>{
       window.__HH_TEST=1;
+      window.__thoughts=new Set();window.__reactions=new Set();
+      new MutationObserver(()=>{
+        const k=document.querySelector('#encounter16 output i');
+        if(k&&k.nextElementSibling)window.__thoughts.add(k.textContent+' | '+k.nextElementSibling.textContent);
+        const r=document.querySelector('#lisunaReaction:not([hidden])');
+        if(r)window.__reactions.add(r.textContent);
+      }).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
       window.__pulses=[];window.__pad.vibrationActuator={playEffect:(type,opts)=>{__pulses.push(opts);return Promise.resolve()}};
-      localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,dist:0,quality:1,reduce:true}));
+      localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,dist:0,quality:1,reduce:true,captions:true,volume:.65}));
       // Avoid rendering the unrelated title background in software. Keep portrait rendering on.
       const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;render=function(){if(window.__paint){window.__paint=false;originalRender()}}')}},10);
     });
@@ -39,7 +46,7 @@ const server=http.createServer((req,res)=>{
     const ev=s=>page.evaluate(s=>__fix111.ev(s),s);
     const press=b=>pad.press(page,b,95);
     const shot=async name=>{
-      if(process.env.SHOTS==='0')return;
+      if(process.env.SHOTS==='0'||process.env.SHOTS==='thought'&&name!=='encounter-night')return;
       await page.evaluate(()=>window.__paint=true);
       await page.waitForFunction(()=>!window.__paint,null,{timeout:180000});
       fs.mkdirSync('qa/lisuna',{recursive:true});
@@ -62,6 +69,22 @@ const server=http.createServer((req,res)=>{
     if(pin)await require('./ravine-pad.cjs')(page,ev,press,shot);
     if(strike)await require('./strike-pad.cjs')(page,ev,press,shot);
     if(!pin&&!strike)await require('./encounter-pad.cjs')(page,ev,press,shot);
+    if(!pin&&!strike){
+      const proof=await page.evaluate(()=>({thoughts:[...__thoughts],spoken:[...__reactions],
+        played:__fix111.ev('HH.lisunaVoice.played'),error:__fix111.ev('HH.lisunaVoice.error')}));
+      console.log('recorded voice and captions',proof);
+      assert.equal(proof.thoughts.length,4);
+      assert.ok(proof.thoughts.some(t=>t.includes('Ne kosa thotiltha.')&&t.includes('I wanted the Pale')));
+      assert.ok(proof.played>=3&&proof.spoken.length>=3);
+      assert.equal(proof.error,null);
+      assert.equal(await page.isVisible('#lisunaReaction'),false);
+      const decoded=await page.evaluate(async()=>{
+        const v=__fix111.ev('HH.lisunaVoice');let count=0;
+        for(const k of Object.keys(v.lines)){const b=await v.load(k);if(b&&b.duration>0)count++}
+        return count;
+      });
+      assert.equal(decoded,30);
+    }
     assert.deepEqual(errors,[]);
     console.log(strike?'PASS armed fight and return to Lisuna':pin?'PASS ravine ground combat':'PASS ambush through refuge, founder restored');
   }finally{await browser.close()}

@@ -51,3 +51,7 @@ Verification results are appended after each controller run.
 - All six hillside/crowd checks passed: controller placement and entrance, complete failure rollback, 48 unbounded versus 24 phone-budget body submissions with the actual speaker selected, B conversation exit, and urgent AI preservation.
 - Existing full chapter (14), shore/canoe (19), Dark Path journey (8), current save/responsive journal (5), and menu/music/guides (9) passed on the same main JavaScript hash. The 21 source regression groups, hook differential/API checks, two pure election-model groups and three cache/offline groups passed.
 - No recorded JavaScript errors remained in the completed browser runs. All 143 audio files and all 101 current recordings remain byte-identical. Physical-device performance and later branches are outside the evidence collected; no device-FPS or universal bug-free claim is made.
+
+## Lisuna’s reactions and thoughts
+
+- The reaction branch carried 30 files without playback. The new tests check the file list against the cue table, stop a pending clip on a cut, suppress cross-character playback and check English captions on and off. The night frame shows Keilan in gold above English in white. See ../CONTROLLER-FOLLOWUP.md for the controller checks.

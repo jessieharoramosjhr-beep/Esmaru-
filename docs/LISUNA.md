@@ -124,7 +124,7 @@ facts. Gaps are named at the end.
 | His own mesh, outfit, hat (055zt, 055zy) | Her rig (055zzz5): 20 joints, 12 face controls; in the world, not only a portrait |
 | Poses through `poseBones:pose` | Procedural walk, run, crouch, sit, work and gaze on her 20 joints (055zzz7) |
 | A body shaped by food and work (055zzp) | Gap: her rig has no fat or muscle shapes yet. [G] Hunger and cold show through her face controls and posture first |
-| Life voice and combat voice (055zzt, 055zzo) | Keilan lines with subtitles; breath and footsteps; no recordings yet |
+| Life voice and combat voice (055zzt, 055zzo) | 30 recorded reactions with English captions, four bilingual thoughts, breath and footsteps |
 | He is the one you play | She is played first: her night opens the Story (055zzz8) |
 | Remembered by the island (event71, remember68) | She remembers him: what she saw on the path, what he said at first contact |
 
@@ -136,4 +136,4 @@ facts. Gaps are named at the end.
 - **The twins' names**, and whether they are alive.
 - **No source found for lighting** in Gran Canarian aboriginal homes (fat lamps, *tea* torches). FIRE.md has *tea*
   torches from later centuries only.
-- **No performance capture or voice recording of her yet.** Face animation is hand-keyed (Codex's twelve controls).
+- **Dialogue still to record.** The 30 takes are reactions. The ambush dialogue and four thoughts have subtitles. Face animation is hand-keyed.

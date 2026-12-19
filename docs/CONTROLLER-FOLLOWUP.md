@@ -21,3 +21,7 @@ The updated pale-bite-play fixture tracks a moving target in place of the old 60
 ## Lisuna's recordings
 
 [S] Jessie identified Lisuna as the speaker and requested gameplay and scene playback. Merged claude/lisuna-keilan-voice-lines through 27d01f7. The 30 supplied files all match the credits. Decoded each to completion with FFmpeg and confirmed 44.1 kHz mono. See LISUNA-VOICE-LINES-HANDOFF.md for routing.
+
+[G] In 055zzzj, resolve the resident through LISUNA_HOME.entity(), as the island language system does. Use chapter cues for the scripted grip, fall, knife, decision, recovery, water and the earlier rescue. Cancel a queued or playing clip on exit. In 055zzzg, the four thoughts have Keilan and English on separate lines. See the Language Brief for wording and interpretation.
+
+The rebuild, syntax check, 14 focused story, animation, bite and combat suites, tests/lisuna-reactions.cjs and tests/keilan-check.cjs passed. Observed the bilingual night frame on island 905357006. Rechecking the virtual controller route and the earlier strand and bite frames. Use SHOTS=thought node tests/first-encounter.cjs and PART=strand or PART=bite with tests/lisuna-cinema-play.cjs. The software renderer samples frames. Confirm volume, timing and vibration on actual devices separately.

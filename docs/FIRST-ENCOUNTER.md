@@ -1,6 +1,6 @@
 # First encounter • live handoff
 
-Work branch gameplay/first-light-landing, starting at 6a9ae6d. Scope is the scene in the existing campaign. No changes to main.
+Work branch gameplay/first-light-landing, starting at 6a9ae6d. Scope is the scene in the existing campaign. The encounter is in main. See CONTROLLER-FOLLOWUP.md for later fixes and LISUNA-VOICE-LINES-HANDOFF.md for the reaction and subtitle work.
 
 ## Current status
 

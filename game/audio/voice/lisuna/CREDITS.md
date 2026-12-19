@@ -2,8 +2,7 @@
 
 Generated with ElevenLabs (Eleven v3) from Jessie's direction tags and supplied by Jessie, December 18, 2026 (three batches: 14 + 13 + 3 files).
 Kept as supplied: 44.1 kHz mono MP3, no processing. The words are Keilan (KEILAN72) and are flagged for Jessie to
-check. The tag in square brackets is the ElevenLabs direction, not spoken. **Not wired into the game yet**: these are
-files and credits only, so nothing plays them until a module routes them (Álvaro's go through `PALE_VOICE`, `055zjv`).
+check. The tag in square brackets is the ElevenLabs direction, not spoken. See `055zzzj-lisuna-voice.js` for playback and `docs/LISUNA-VOICE-LINES-HANDOFF.md` for cue and caption details.
 
 ## Pain and injuries
 
@@ -71,10 +70,9 @@ Three screams written to serve both extreme pain and terror, so one set covers h
 | lisuna_scream_terror_01.mp3 | No! Overwhelming panic and desperation | [terrified, sustained scream] Mah-naaaah! |
 | lisuna_scream_mother_01.mp3 | Mother! Instinctive, desperate cry | [piercing, distressed scream] Ee-noooo! |
 
-## Beat not set yet (fear)
+## Soft and fearful takes
 
-Jessie sent these two without a beat in the screenshots, so they are filed by the direction only. Assign them when a
-module routes the fear lines.
+Jessie sent these two without a beat in the screenshots, so they are filed by the direction only. The soft take follows a clean rescue. The fearful take plays before the shove. Both have descriptive captions pending translation.
 
 | File | Direction | ElevenLabs input |
 |---|---|---|

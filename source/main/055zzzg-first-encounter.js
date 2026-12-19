@@ -20,15 +20,15 @@ HH.firstEncounter=(()=>{
     ["M", "Hija de puta…\nYou fucking bitch…"],
     ["M", "¡Maldita seas!\nDamn you!"],
     ["M", "¿Qué demonios eres tú?\nWhat the hell are you?"],
-    ["I", "Keep running. Don’t look back."],
+    ["I", "Run! Don’t look back."],
     ["I", "The stories were true. I saw it in his eyes. He looked at me as though I were nothing."],
     ["I", "How many more will come? What will they do when they find our homes?"],
     ["I", "I should have killed him."],
-    ["I", "I had the knife. I could have run. I went back to push him."],
+    ["I", "I had the knife. I didn’t run. I went back. I gave him to the Pale."],
     ["I", "Mother cannot see me like this."],
     ["L", "Inu… Mother…"],
     ["I", "He would have done worse to us. I know he would."],
-    ["I", "I wanted it to catch him.\nI stood there and I wanted it to."],
+    ["I", "I stood there. I wanted the Pale to take him."],
     ["I", "I want to go home."],
     ["I", "What am I going to tell her? She’ll ask where I was. She’ll see my face."],
     ["I", "I should have gone home. I should have listened."],
@@ -83,6 +83,14 @@ HH.firstEncounter=(()=>{
     ["R", "You were out there all night. Where was I supposed to look for you?"],
     ["L", "Close enough to what?"]
   ];
+  // Chapter thoughts, in order of delivery. The mouth stays at rest.
+  const thoughtsKeilan={
+    11:'Ranol! Lotunki ma theke.',
+    15:'Ne ivuus naliltha. Ne ma nusmiltha. Ne lotunki toliltha. Ne ta nuvetanki nomiltha.',
+    19:'Ne kosa thotiltha. Ne nuvetan ta kuthe thasviltha.',
+    20:'Ne tamoki tole thasvatha.'
+  };
+  const reactions={throw:'combat_grabbed',shock:'hurt_severe',punch:'combat_desperate',decide:'fearful',gasp:'combat_recover',water:'hurt_minor'};
   const belt={m:'steel16',belt:true,off:[.23,.08,-.1],rot:[PI-.32,0,.1]};
   const bone={m:'point16',hand:'r',rot:[1.35,0,0]},knife={m:'steel16',hand:'r',rot:[1.48,0,0]},rag={m:'band16',hand:'r'};
   const light=[1,.65,.38],moon=[.52,.72,1];
@@ -175,6 +183,8 @@ HH.firstEncounter=(()=>{
   function play(ctx,env,resume){
     const {story,island,el}=ctx,{L,at,view,dry,reachable,hidden}=env;
     lead=island.founder;
+    const voice=HH.lisunaVoice;
+    voice?.warm(['combat_struggle','combat_grabbed','hurt_severe','combat_desperate','fearful','combat_recover','hurt_minor']);
     const state=story.encounter??={places:locate(island,L,dry,reachable),bone:'Lisuna',knife:'Mateo',injury:0};
     const {centre,angle,approach,hide,refuge}=state.places,home=L.start;
     const u=sin(angle),v=cos(angle);
@@ -216,10 +226,21 @@ HH.firstEncounter=(()=>{
         b.onlostpointercapture=()=>down.delete(id);
       }
     }
-    function caption(who,text){
+    function thought(id,base){
+      const k=thoughtsKeilan[id];
+      if(k)voice?.stop();
+      caption('',lines[id][1],k);
+      return k?Math.max(base,1.65+.061*lines[id][1].length+.028*k.length):base;
+    }
+    function caption(who,text,keilan){
       sub.replaceChildren();if(!text)return;
       if(who){const name=document.createElement('small');name.textContent=who;sub.append(name)}
-      const span=document.createElement(who?'span':'i');span.textContent=text;sub.append(span);
+      if(keilan){
+        const original=document.createElement('i');original.textContent=keilan;
+        original.style.cssText='display:block;color:#f1cc8c;font-size:.94em;margin-bottom:.3em';
+        sub.append(original);
+      }
+      const span=document.createElement(who||keilan?'span':'i');span.textContent=text;sub.append(span);
     }
     function enter(id){
       phase=id;age=0;index=-1;elapsed=0;armed=false;playing=null;advance=null;stage=null;alert=0;
@@ -254,10 +275,12 @@ HH.firstEncounter=(()=>{
       const item=playing.beats[playing.i++];elapsed=0;
       if(typeof item==='number'){
         index=item;if(index===7)watchStart=age;const [who,text]=lines[index];
-        duration=1.35+text.length*.054;caption(names[who],text);
+        duration=1.35+text.length*.054;
+        if(who==='I')duration=thought(index,duration);else caption(names[who],text);
         island.scene('First encounter',names[who],who==='I'?0:duration-.55,'guard');
       }else{
         index=item[0];duration=item[1];caption();item[2]?.();
+        if(reactions[index])voice?.cue(reactions[index],index==='shock');
       }
     }
     function seq(a,b){return Array.from({length:b-a+1},(_,i)=>a+i)}
@@ -346,7 +369,7 @@ HH.firstEncounter=(()=>{
       if(retry)crouch111(true);
     }
     function fail(text,retry,skip){
-      enter('retry');tries++;direct(h=>{
+      voice?.stop();enter('retry');tries++;direct(h=>{
         if(state.knife==='Mateo'){actor('player',centre,angle+PI,'watch',0,knife);frame(h,centre,1.25,2.4,angle+.7,'caught')}
         else if(state.leg==='paleFight'){actor('player',P,P.yaw,'lie');actor('Wanderer',enemy,angle+PI,'watch');frame(h,P,.7,3,angle+1.2,'lostFight')}
         else {actor('Mira Vale',home,0,'watch');frame(h,home,1.3,2,2,'caughtHome')}
@@ -359,7 +382,7 @@ HH.firstEncounter=(()=>{
     let takeoff=1.5;
     function grapple(){
       takeoff=clamp(dist(P,centre),1.18,2.6);
-      at(centre);enter('grapple');direct(confront);
+      at(centre);enter('grapple');direct(confront);voice?.cue('combat_struggle');
       controls([['Grip',3]]);CBS.swish(false);
       advance=()=>{
         if(age<.35)return;
@@ -583,7 +606,7 @@ HH.firstEncounter=(()=>{
     C117_POSE.stabbed16=(A,D,k)=>HH.encounterTakes.stab(A,D,k,true,reverse);
     C117_POSE.fist16=(A,D,k)=>an119Apply(A,null,heavy?'haymaker':counter?'hook':swings%2?'jab':'cross',k,1,null,D);
     function fight(retry){
-      enter('paleFight');closeView=thrust=0;stabHit=false;pin=null;standing.clear();groundHits=kicks=tackles=kicking=0;state.knife='Lisuna';state.bone='dirt';state.injury=1;
+      voice?.stop();enter('paleFight');closeView=thrust=0;stabHit=false;pin=null;standing.clear();groundHits=kicks=tackles=kicking=0;state.knife='Lisuna';state.bone='dirt';state.injury=1;
       opening=counters=blocks=guardTime=hitAt=stun=0;exposed=0;counter=heavy=false;energy=100;hp=4;foe=6;motion.attack='rakeRight';guard=false;swings=dodges=0;charge=-1;recovery=swing=wind=evade=acc=flinch=pick=won=0;rest=2;
       along(enemy,-4.6);if(!retry)checkpoint(phase);
       controls([['Step',4],['Guard',6],['Strike',7],['Kick',2],['Back off',1],['Bone',3]]);
@@ -784,7 +807,7 @@ HH.firstEncounter=(()=>{
           if(inner&&age>=until){caption();inner='';until=age+(back?2.4:1.1)}
           if(!inner&&next<thoughts.length&&age>=until&&(progress>=next/thoughts.length||dist(P,to)<2)){
             inner=thoughts[next++];linger=age;const text=lines[inner][1];
-            caption('',text);until=age+1.2+.048*text.length;
+            until=age+thought(inner,1.2+.048*text.length);
           }
           if(dist(P,to)<2&&inner)leg.hint='Take a breath';
         }
@@ -844,6 +867,7 @@ HH.firstEncounter=(()=>{
       });
     }
     function refugeBeat(){
+      voice?.stop();
       at(refuge);state.knife='Lisuna';state.refuge=true;
       const sea=island.site.sea,a=c117Yaw(sea[0],sea[1]);
       const putDown={x:refuge.x-.4*cos(a),y:0,z:refuge.z+.4*sin(a)};

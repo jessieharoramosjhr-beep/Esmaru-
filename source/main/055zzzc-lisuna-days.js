@@ -393,7 +393,8 @@ HH.lisunaDays=(()=>{
         if(story.asha)c117Cast('Oren Clay',a.x-u*.3,ay,a.z-v*.3,back+Math.PI,'feed16',{talk:h.talk('Oren'),held:BAND_HELD});
         c117Put('workJug19',c117TRS(a.x+Math.sin(back+.6)*2.2,ay,a.z+Math.cos(back+.6)*2.2,1.4,1.57,0,1));
         c117Cast('Lisuna',P.x,P.y,P.z,c117Yaw(a.x+u*1.6-P.x,a.z+v*1.6-P.z),story.asha==='lisuna'?'clutch16':calling?'ferry16':clear?'reach':'watch',{k:calling?turn:pull,talk:h.talk('Lisuna')});
-        view(h,'attack',at3(T,a.x+Math.sin(back),ay+.7,a.z+Math.cos(back)),2.8,.9,back+1.2);
+        at3(SEEN[0],a.x+u*1.6,ay+.65,a.z+v*1.6);at3(SEEN[1],a.x+u*.6,ay+.95,a.z+v*.6);
+        view(h,'attack',at3(T,a.x+u,ay+.85,a.z+v),2.7,1.55,back-1.24,.46,2);
         // 19:15, last light (CINEMATIC-EMOTION.md §4). Played 19 Dec: the frame was near black and the three of them lost
         // in the brush. The sun is just down: a low warm light from the side, off the camera's line, picks out their faces
         // and outlines the way the last of the sky does, without making it day. One light, no shadow.
@@ -423,7 +424,7 @@ HH.lisunaDays=(()=>{
     function stage(fn,t){
       if(!placed){views.clear();bystanders(P)}
       placed=false;
-      island.setStage(h=>{for(let i=0;i<hidden.length;i++)C117.hid.push(hidden[i]);fn(h)},t);
+      island.setStage(h=>{for(let i=0;i<hidden.length;i++)C117.hid.push(hidden[i]);fn(h);return t},t);
     }
     // ---------- day two ----------
     function morning(){
@@ -647,7 +648,9 @@ HH.lisunaDays=(()=>{
         C117.cast.push({who:'Aulinai',dna:s.dna,age:19,x,y,z,yaw:a+1.2,pose:'lie',k:0,pale:{uid:s.dna?.uid??19,k:['tilt']}});
         c117Cast('Lisuna',P.x,P.y,P.z,a,story.strand==='sat'?'kneel':'grieve',{talk:h.talk('Lisuna')});
         // Far enough back to hold both of them, however far from her Lisuna stopped.
-        view(h,'strand',at3(T,(x+P.x)/2,y+.35,(z+P.z)/2),Math.max(3,Math.hypot(x-P.x,z-P.z)*.5+2.2),1.1,a+Math.PI-.7);
+        at3(SEEN[0],P.x,P.y+1.15,P.z);at3(SEEN[1],x,y+.25,z);
+        view(h,'strand',at3(T,(x+P.x)/2,(y+P.y)/2+.66,(z+P.z)/2),
+          Math.max(3.2,Math.hypot(x-P.x,z-P.z)*.62+2.1),1.95,a+Math.PI/2,.4,2);
       },id==='spring'?.46:.52);
       const cape=['Cover her face with your cape.',()=>{story.strand='cape';strandAfter(id)}],
         sit=['Sit with her until the tide turns.',()=>{story.strand='sat';strandAfter(id)}];
@@ -788,6 +791,7 @@ HH.lisunaDays=(()=>{
       ctx.travel('rescue',L.gate,{from:resume?L.spring:null,chapter:'THE THIRD EVENING',goal:'Get to Asha',hint:'The path under the goat fold. Run.',tod:.638,reach:2.6,cast:walls},()=>attack());
     }
     function attack(){
+      HH.lisunaVoice?.warm(['scream_agony','scream_terror','soft']);
       // Stay to one side of the gate so she is visible when Oswin turns.
       const a=L.face;
       at({x:L.gate.x+Math.cos(a)*1.18,y:gy(L.gate),z:L.gate.z-Math.sin(a)*1.18},L.fold);story.asha=null;
@@ -820,7 +824,7 @@ HH.lisunaDays=(()=>{
         ['Pull Asha clear.',()=>{
           if(callAge<1.25)return bitten('lisuna');
           if(callAge>=3.8)return bitten('asha');
-          story.asha='clear';
+          story.asha='clear';HH.lisunaVoice?.cue('soft');
           stage(h=>fold(h,'attack'),.642);
           scene('One back','Asha','“You knew what he’d answer.”\n\nShe checks my hands for blood before she lets go. Then she steps away from me.\n\n“You knew he was here when you let me walk that way.”','grief',[
             ['“Yes. I did.”',ending]
@@ -839,6 +843,7 @@ HH.lisunaDays=(()=>{
     function bitten(who){
       stage(h=>fold(h,'attack'),.642);
       story.asha=who;
+      HH.lisunaVoice?.cue(who==='lisuna'?'scream_agony':'scream_terror',true);
       scene('The peg','Oren',(who==='asha'?'I drag her back by her cloak. Not fast enough. His teeth close on her forearm and let go.\n\n':'I put my arm in his mouth. It doesn’t hurt yet. Then it does.\n\n')+'Oren comes over the wall with the rope. He gets it round Oswin’s chest and pulls him back against the post, talking, talking, in the voice for the goats.\n\n“Tami romatha. Tami romatha.” It isn’t true any more.','grief',[
         [who==='asha'?'Bind Asha’s arm. Take her to Lina.':'Hide your arm. Take Asha home.',ending]
       ]);
