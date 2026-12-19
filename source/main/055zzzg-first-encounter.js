@@ -99,9 +99,16 @@ HH.firstEncounter=(()=>{
   };
   // Board poses. k is a normalized action phase, separate from breathing and speech.
   const hook=[1.56,-1.94,1.34,-1.76],brace=[.61,-1.02,.34,-.78],boot=[.25,-.32,1.34,-1.2];
+  const flightSample={vy:0,hv:5,ta:0,leadL:true};
   Object.assign(C117_POSE,{
     mount16(A,D,k,t){
-      A.legs=hook;A.T1[0]=-.52+.34*k;A.H1[0]=.21;A.H1[1]=.22;
+      if(k<1){
+        flightSample.ta=k*.48;flightSample.vy=6-12*k;
+        jc124Air(A,D,flightSample,true);
+        const seat=smooth((k-.5)*2);
+        for(let j=0;j<4;j++)A.legs[j]=mix(A.legs[j],hook[j],seat);
+      }else A.legs=hook;
+      A.T1[0]=-.52+.34*k;A.H1[0]=.21;A.H1[1]=.22;
       A.la=1.12;A.lf=.15+.56*k;A.lz=-.19;A.ra=1.06;A.rf=.32+k*.51;A.rz=.17;
     },
     stagger16(A,D,k,t){
@@ -179,7 +186,8 @@ HH.firstEncounter=(()=>{
     const paleLook={uid:stranger.uid,k:[],ph:0,look:0,act:motion};
     function performPale(){
       motion.t=clock;paleLook.ph=clock*8;
-      if(pin)motion.phase='reaction';
+      motion.faceTime=index===7||index===8?age-watchStart:undefined;
+      if(pin||stabHit&&thrust>=1)motion.phase='reaction';
       else if(phase!=='paleFight'||age<2)motion.phase='watch16';
       else if(foe<=0||stun>0)motion.phase='reaction';
       else if(wind>.12){motion.phase='wind';motion.k=unit(1-(wind-.12)/.64)}
@@ -194,6 +202,7 @@ HH.firstEncounter=(()=>{
     const sub=ui.querySelector('output'),hint=ui.querySelector('aside'),touch=ui.querySelector('nav');
     const down=new Set(),pressed=new Set(),map={Space:0,KeyB:1,KeyX:2,KeyE:3,KeyQ:4,KeyR:5,KeyF:7,ShiftLeft:6,Enter:0};
     let buttons=[],phase='',age=0,index=-1,elapsed=0,duration=0,playing=null,advance=null,stage=null;
+    let watchStart=0;
     let alert=0,armed=false,leap=0,breath=0,inner='',clock=0;
     const held=i=>buttons[i]||down.has(i);
     const keyup=e=>down.delete(map[e.code]),reset=()=>{down.clear();pressed.clear()};
@@ -244,7 +253,7 @@ HH.firstEncounter=(()=>{
       if(playing.i>=playing.beats.length){const cb=playing.done;playing=null;cb();return}
       const item=playing.beats[playing.i++];elapsed=0;
       if(typeof item==='number'){
-        index=item;const [who,text]=lines[index];
+        index=item;if(index===7)watchStart=age;const [who,text]=lines[index];
         duration=1.35+text.length*.054;caption(names[who],text);
         island.scene('First encounter',names[who],who==='I'?0:duration-.55,'guard');
       }else{
@@ -258,18 +267,32 @@ HH.firstEncounter=(()=>{
       if(!e.repeat)pressed.add(k);down.add(k);return k!==0||phase!=='flight'&&phase!=='homeward'&&phase!=='escape';
     }
     ctx.direct({input,key,tick,locked:()=>phase==='paleFight'||!!stage});
-    live=()=>({phase,index,age,elapsed,alert,armed,hp,foe,enemy,state,guard,swings,dodges,wind,opening,counters,blocks,recovery,evade,hitAt,energy,exposed,attack:motion.attack,pin,groundHits,tackles,kicks});
+    live=()=>({phase,index,age,elapsed,alert,armed,hp,foe,enemy,state,guard,swings,dodges,wind,opening,counters,blocks,recovery,evade,hitAt,thrust,stabHit,energy,exposed,attack:motion.attack,pin,groundHits,tackles,kicks});
     const target={x:0,y:0,z:0},spot={x:0,y:0,z:0};
     function along(q,n,side=0){
       q.x=centre.x+u*n+v*side;q.z=centre.z+v*n-u*side;q.y=c117Gy(q.x,q.z);return q;
     }
     const drop=along({},.78,.42),enemy=along({},-4.6),startFight=along({},-.67);
-    const hurt={encounter16:0};
+    const hurt={encounter16:0},grips=[{slot:0},{slot:1}];
     function actor(who,q,a,pose,k=0,held=null,speed=0,rise=0){
       const c=c117Cast(who,q.x,q.y+rise,q.z,a,pose);
       c.k=k;c.airborne=rise>0;c.held=who==='player'&&held===knife?belt:held;c.talk=index>=0&&names[lines[index][0]]===(who==='player'?'Mateo':who==='Mira Vale'?'Ralena':who)&&elapsed<duration-.55;
       if(who==='player'){c.dna=island.founder;c.age=23}
       if(who==='Lisuna'&&state.injury){hurt.encounter16=state.injury;c.face=hurt}
+      if(held===knife&&who!=='player'||held===bone){
+        const grip=grips[who==='player'?1:0];
+        grip.source=held===knife||reverse&&thrust>0?'2532':'2531';
+        grip.u=who==='player'&&thrust>0?thrust*.5:.5-.46*cos(clock*1.32);
+        c.grip16=grip;
+      }
+      if(who==='Lisuna'&&stage){
+        const mood=phase==='alone'||phase==='refuge'?'sad':phase==='home'||index>=7?'scared':'mad';
+        HH.encounterTakes.face(c,mood,age,.64,state.injury);
+      }
+      if(who==='Mira Vale'&&phase==='home'){
+        const breaks=index==='still'||index==='withhold'||index===72||index===71;
+        HH.encounterTakes.face(c,breaks?'sad':index>=54?'scared':'mad',age,breaks?.84:.61,0);
+      }
       if(who==='Wanderer'){performPale();c.dna=stranger;c.age=34;c.pale=paleLook}
       // An authored shot supplies its own turn. The ordinary standing turn otherwise
       // trails a cut by a second and leaves the listener looking out of frame.
@@ -416,6 +439,7 @@ HH.firstEncounter=(()=>{
     // The director uses the same rig clips, contact fractions and costs as 039.
     // This pair lives on the saved ravine line, outside the founder's live combat state.
     const g=GROUND16,standing=new StrikeTaps16();
+    let thrust=0,stabHit=false,reverse=false,windLength=.1;
     let pin=null,groundHits=0,kicks=0,tackles=0,kicking=0;
     function pinPhase(ph){pin.ph=ph;pin.t=0}
     function pinStart(d,a,sweep){
@@ -537,10 +561,11 @@ HH.firstEncounter=(()=>{
       A.H1[1]=T.side*T.recoil*.62;A.H1[0]=-.33*k;
       A.legs=brace;A.la=.93;A.ra=.88;A.lz=-.42;A.rz=.56;A.lf=.44+k;A.rf=.31+.95*k;
     };
-    C117_POSE.boot16=(A,D,k)=>an119Apply(A,null,'kick',k<.55?k/.55:(1-k)/.45,1,null,D);
+    C117_POSE.thrust16=(A,D,k)=>HH.encounterTakes.stab(A,D,k,false,reverse);
+    C117_POSE.stabbed16=(A,D,k)=>HH.encounterTakes.stab(A,D,k,true,reverse);
     C117_POSE.fist16=(A,D,k)=>an119Apply(A,null,heavy?'haymaker':counter?'hook':swings%2?'jab':'cross',k,1,null,D);
     function fight(retry){
-      enter('paleFight');pin=null;standing.clear();groundHits=kicks=tackles=kicking=0;state.knife='Lisuna';state.bone='dirt';state.injury=1;
+      enter('paleFight');thrust=0;stabHit=false;pin=null;standing.clear();groundHits=kicks=tackles=kicking=0;state.knife='Lisuna';state.bone='dirt';state.injury=1;
       opening=counters=blocks=guardTime=hitAt=stun=0;exposed=0;counter=heavy=false;energy=100;hp=4;foe=6;motion.attack='rakeRight';guard=false;swings=dodges=0;charge=-1;recovery=swing=wind=evade=acc=flinch=pick=won=0;rest=2;
       along(enemy,-4.6);if(!retry)checkpoint(phase);
       controls([['Step',4],['Guard',6],['Strike',7],['Kick',2],['Back off',1],['Bone',3]]);
@@ -548,7 +573,11 @@ HH.firstEncounter=(()=>{
         from:startFight,free:true,founder:true,tod:.59,hold:()=>true,
         actor(h,speed){
           if(pin){pinDraw(h);return}
-          if(kicking>0){actor('player',P,P.yaw,'boot16',1-kicking/.55,state.bone==='Mateo'?bone:null);return}
+          if(kicking>0){
+            const c=actor('player',P,P.yaw,null,0,state.bone==='Mateo'?bone:null);
+            c.fight={st:'kick',u:unit(1-kicking/.55),w:.55,side:swings%2?1:-1};return;
+          }
+          if(thrust>0){actor('player',P,P.yaw,'thrust16',thrust,bone);return}
           if(!pick&&!flinch&&!evade&&!exposed&&state.bone==='dirt'&&(hitAt>0||swing>0)){
             const windup=heavy?.27:counter?.066:.1;
             const k=hitAt>0?.85*unit(1-hitAt/windup):.85+.55*unit(1-swing/.38);
@@ -558,7 +587,8 @@ HH.firstEncounter=(()=>{
           actor('player',P,P.yaw,pose,evade>0?axis:hitAt>0?-.38*unit(hitAt/.28):sin(PI*unit(swing/.38)),state.bone==='Mateo'?bone:null,speed);
         },
         cast(){
-          if(!pin)actor('Wanderer',enemy,c117Yaw(P.x-enemy.x,P.z-enemy.z),foe<=0?'lie':stun>0?'stagger16':null,stun>0?unit(stun/.41):unit(1-wind/.66),null,foe>0&&rest<=0&&!wind?1:0);
+          if(!pin&&stabHit&&thrust>=1&&foe>0)actor('Wanderer',enemy,c117Yaw(P.x-enemy.x,P.z-enemy.z),'stabbed16',thrust);
+          else if(!pin)actor('Wanderer',enemy,c117Yaw(P.x-enemy.x,P.z-enemy.z),foe<=0?'lie':stun>0?'stagger16':null,stun>0?unit(stun/.41):unit(1-wind/.66),null,foe>0&&rest<=0&&!wind?1:0);
           drawBone();lamp(P);
         },
         tick(dt,p,leg){
@@ -578,6 +608,7 @@ HH.firstEncounter=(()=>{
       if(hp<=0)return;
       if(pin){pinTick(dt);return}
       kicking=max(0,kicking-dt);
+      if(thrust>=1){thrust+=dt/.31;if(thrust>=2){thrust=0;stabHit=false}}
       if(pressed.has(3)&&state.bone==='dirt'&&dist(P,drop)<2.3){pick=.34;state.bone='Mateo';noiseHit(.11,.1,740)}
       pick=max(0,pick-dt);
       if(foe<=0){won+=dt;return}
@@ -621,17 +652,19 @@ HH.firstEncounter=(()=>{
           if(!counter&&state.bone==='dirt'){
             energy-=g.hand;
           }
-          hitAt=counter?.066:heavy?.27:.1;
+          hitAt=windLength=counter?.066:heavy?.27:.1;
+          if(state.bone==='Mateo'){thrust=.001;reverse=heavy;stabHit=false}
           recovery=counter?.38:heavy?.84:.46;charge=-1;swings++;CBS.swish(heavy);
         }
       }
       if(hitAt>0){
         hitAt=max(0,hitAt-dt);
+        if(thrust>0)thrust=1-hitAt/windLength;
         if(!hitAt){
           swing=.38;
           const armed=state.bone==='Mateo'&&!kicking;
           if(d<(kicking?1.94:counter?2.12:armed?2:1.61)&&abs(P.y-enemy.y)<1.3&&cos(P.yaw-a)>.4&&lawLOS(P.x,P.y+1,P.z,enemy.x,enemy.y+1,enemy.z)){
-            foe=max(0,foe-1-Number(armed)-Number(heavy||counter));
+            stabHit=armed;foe=max(0,foe-1-Number(armed)-Number(heavy||counter));
             noiseHit(.13,.22,heavy||counter?170:390);close.pulse(heavy||counter?.64:.28,.3,105);
             if(kicking){kicks++;stun=.29;rest=.32;wind=0;CBS.blunt()}
             if(counter)counters++;
@@ -800,7 +833,7 @@ HH.firstEncounter=(()=>{
         return .17;
       },()=>{
         enter('end');state.leg='complete';state.complete=true;
-        delete C117_POSE.fist16;delete C117_POSE.pin16;delete C117_POSE.down16;ctx.direct(null);live=lead=null;ui.remove();
+        delete C117_POSE.thrust16;delete C117_POSE.stabbed16;delete C117_POSE.fist16;delete C117_POSE.pin16;delete C117_POSE.down16;ctx.direct(null);live=lead=null;ui.remove();
         window.removeEventListener('keyup',keyup,true);window.removeEventListener('blur',reset);
         ctx.finish();
       });

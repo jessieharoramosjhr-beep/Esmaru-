@@ -1052,7 +1052,7 @@ function c117DrawActors(L) {
   const LL = { vp: mVP, sc: sk.sc, lvl: sk.lvl, amb: st.amb != null ? st.amb : (L && L.amb) ?? F.amb ?? .4, sunF: st.sunF != null ? st.sunF : 1, bl: st.bl || 0, fogNear: (L && L.fogNear) || F.fogNear || 60, fogFar: (L && L.fogFar) || F.fogFar || 160, fogCol: (L && L.fogCol) || F.fogCol || sk.hor, a: 1 };
   const res = HU.res; HU.res = Math.max(1.3, HU.res || 1); const att = [];
   for (const a of C117.cast) { if (!a.dna) continue; const o = { pose117: a.pose, noGround118: !!a.airborne, k117: a.k || 0, look117: a.look, tilt117: a.tilt, chase16: !!a.chase16, spd: a.spd ?? (a.mvf ? 1.2 : 0), talk: !!a.talk, face: a.face || undefined, wave: false };
-    if (a.fight) o.fight = a.fight; if (a.pale) o.pale = typeof a.pale === 'object' ? a.pale : { uid: 117, k: ['tilt', 'reach'] };
+    if (a.grip16) o.grip16 = a.grip16; if (a.fight) o.fight = a.fight; if (a.pale) o.pale = typeof a.pale === 'object' ? a.pale : { uid: 117, k: ['tilt', 'reach'] };
     try { drawHumanMesh(a.dna, a.age, a.ok || 'everyday', a.eff || null, a.x, a.y, a.z, a.yaw || 0, a.anim || 0, a.mvf || 0, t + (a.seed || 0), o, LL); } catch (err) { logErr?.(err && err.message, 'cinema117 actor ' + a.who); continue; }
     /* what the hands hold and what the head wears ride the drawn bones (rig97: 2 head, 19 left hand, 21 right hand) */
     const B = HU.bones, bm = i => B && B.length >= (i + 1) * 16 ? Float32Array.from(B.subarray(i * 16, i * 16 + 16)) : null;

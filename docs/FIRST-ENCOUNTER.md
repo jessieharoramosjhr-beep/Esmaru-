@@ -6,7 +6,7 @@ Work branch gameplay/first-light-landing, starting at 6a9ae6d. Scope is the scen
 
 The required path runs from Three nights through Follow the Castilian from the first landing, the first encounter and the refuge, then returns to the campaign rewind. Continue from this branch. Build with python3 build.py and check the tracked bundle with node --check game/hollow-hearth.js. Run node tests/close-combat.cjs and node tests/first-encounter.cjs. Use CHROME to override the Chromium path.
 
-At 99942ee the virtual Xbox run passed through the last line and founder restoration with no page errors on seed 905357006. The checks include the captured watch, failed ambush and grip, heavy miss, emergency step, LT, both shoulders, manual RT counter, virtual vibration, unarmed hit, retry, pickup, choice, treatment, stealth retry, knife and single tap. The next cut reframes the watch, lowers the grip, drops the bone in an arc, slows the injured walk home and selects the correct camera on a flight resume. Build, syntax and diff checks passed. Recapture in progress. Hardware, other island seeds, an uninterrupted full campaign and checkpoint reloads remain separate checks.
+The Xbox checks at 4e1dd06 passed both the complete route from pending ambush through the refuge and the PIN=1 fight fixture on 905357006. The latter checks a drive, three punches, release, a reap, two kicks and an expired pin. Read ENCOUNTER-MOTION.md for the updated performance and tests. A fresh run is checking armed contact and the new pose layer. Physical devices, a continuous run through the preceding days, checkpoint reloads and other seeds remain open.
 
 ## Sources and decisions
 
@@ -15,7 +15,7 @@ At 99942ee the virtual Xbox run passed through the last line and founder restora
 - [S] Reference Art Brief, The Pale Ones, and LISUNA.md. Use the game's turned look, Lisuna's native rig and the founder, and the same mother entity as supper. See LISUNA-DAYS.md for the existing strand discovery. Preserve what the player knows.
 - [S] Gameplay and Controller Brief and the more recent body controls in 055zzz1. Physical A jumps, RT strikes, Y reaches, B crouches, LT guards and shoulders evade.
 - [G] The mandatory encounter starts at the three-night junction before the rewind. Preserve the earlier inventory. The refuge is a proposal on the island. Defeat does not declare a death in the earlier timeline.
-- [G] Hand-posed animation from the boards, as in the fold. No new historical claims or motion capture files. The code uses the existing rig, travel, story checkpoint, cinema lighting and camera. See also https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#geometry for the face morph convention used by the Lisuna rig.
+- [G] Combine the stunt boards with the existing filmed performances. See ENCOUNTER-MOTION.md. The code uses the existing rig, travel, story checkpoint, cinema lighting and camera. See also https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#geometry for the face morph convention used by the Lisuna rig.
 
 ## Checkpoint history
 
@@ -89,3 +89,7 @@ PIN=1 node tests/first-encounter.cjs passed on 905357006 with no page errors. Ru
 ## Standing combinations
 
 [G] Match the same individual presses while standing. A connected light attack can give up part of its recovery for a punch or kick. A weapon, block, miss, dodge or different target breaks the string. In the ravine Mateo uses the game's jab, cross, hook, haymaker and returning kick poses. The ordinary melee path checks the target again before each impact. Heavy misses keep their full penalty. The new standing sequence and target-change cases passed in node tests/close-combat.cjs. Rebuilt, checked syntax and ran git diff --check.
+
+## Retimed tool performance
+
+[S] Jessie supplied IMG_2533, IMG_2532 and IMG_2530 and asked for a stronger performance. [G] Use the filmed apex, fast drop, delayed chin and weighted withdrawal. Keep the live actor's balance, shorten only the approach for a fast counter and maintain one contact per armed hit in the ravine. See 055zzzi for the measured channels and the wrist trace. The jump, standing kick and watch use the existing island performances. Build, syntax and the 14 focused Node checks passed. Fixed an initially missing hook owner found during boot. The new browser fixture checks the foe loses three points on exactly one heavy thrust. The separate heed-play, story, eagle-eye, smooth-frame and dragon-tree tests reached their 180 s software limits without a verdict.
