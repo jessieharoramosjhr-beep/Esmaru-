@@ -79,7 +79,11 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(await J(`TORCH16.state().raised`) === true, 'LT holds it high'); await shot('3-torch-raised');
   await down(6, false); await wait(300); await frames(2); ok(await J(`TORCH16.state().raised`) === false, 'letting go of LT lowers it');
   /* RT: set alight what is in front (dry grass or brush), FIRE16's arson. Face open ground away from the camp */
-  const tgt = await J(`(()=>{for(let k=0;k<24;k++){P.yaw=k/24*6.283;const t=FIRE16.targetInFront();if(t&&t.kind==='cell')return t.name}return null})()`);
+  /* if nothing burnable is in reach here, stand 2.5 m south of the nearest dry land cell and face it (fire.cjs's search) */
+  const tgt = await J(`(()=>{const look=()=>{for(let k=0;k<24;k++){P.yaw=k/24*6.283;const t=FIRE16.targetInFront();if(t&&t.kind==='cell')return t.name}return null};let n=look();if(n)return n;
+    const F=WEB16.F,W=FIRE16.WF,x0=P.x,z0=P.z,c=[];for(let i=0;i<WEB16.N;i++){if(!F.land[i]||W.heat[i]>0||W.done[i]>0||FIRE16.fuelOf(i)<.2)continue;const cx=(i%WEB16.GX)*8+4,cz=Math.floor(i/WEB16.GX)*8+4,d=Math.hypot(cx-x0,cz-z0);if(d<90&&!lotAt[cx+cz*SX])c.push([d,cx,cz])}
+    c.sort((a,b)=>a[0]-b[0]);for(const[,cx,cz]of c.slice(0,12)){const sx=cx+.5,sz=cz+3,y=groundY(Math.floor(sx),Math.floor(sz));if(y<=SEA+1)continue;P.x=sx;P.z=sz;P.y=y+1;P.vx=P.vy=P.vz=0;P.yaw=0;const t=FIRE16.targetInFront();if(t&&t.kind==='cell')return t.name}P.x=x0;P.z=z0;P.y=groundY(Math.floor(x0),Math.floor(z0))+1;return null})()`);
+  if (tgt) await frames(2);
   if (tgt) {
     const a0 = await J(`FIRE16.ST.arson|0`); const b0 = await J(`P.brand16`);
     await press(7); await wait(500); await frames(2);

@@ -29,11 +29,18 @@ Full software rendering timed out at the title. The retry used low graphics, sam
 
 [S] Jessie confirmed the body controls are the game standard. The first controller capture showed “A ◂ ▸ Hold” on the wheel. It used the walking actions for slots 4 and 5. The weapons and survival guides still taught the discarded layout. [G] Use bnP for the actual shoulders and weapon inputs in 007, update 011’s survival guide, and handle a bumper press on the wheel immediately in 055zzz1. This avoids a queued dodge when Up is released. On foot a short bumper tap keeps its side. Keep the backstep on both shoulders.
 
-Rebuilt and syntax checked. All 24 torch assertions passed on the updated wheel, including one selection per bumper press, no dodge, lighting and raising the torch, wading, immersion and no page errors. [In-game body wheel](../../qa/torch/1-body-wheel-left-hip.png). The optional RT arson branch still needs flammable terrain.
+Rebuilt and syntax checked. All 24 torch assertions passed on the updated wheel, including one selection per bumper press, no dodge, lighting and raising the torch, wading, immersion and no page errors. [In-game body wheel](../../qa/torch/1-body-wheel-left-hip.png).
 
 [G] Lisuna already accepts Y at the table. Her prompt now shows Y to match the woodland encounter. Preserve A as a seated confirmation and retain touch and keyboard access. No change to the flashback, dialogue or mission timing.
 
-Next check the guide and controller results in body-controls-pad.log and the seated controls in table.log. Run the table check alone with `CHROME=/usr/bin/chromium ISLAND_SEED=905357006 PART=birthday TABLE_ONLY=1 node tests/lisuna-cinema-play.cjs`. Omit TABLE_ONLY for the full supper. Push verified checkpoints on gameplay/first-light-landing only.
+### Finished · 20 December, evening
+
+[S] All three open checks ran on the virtual Xbox pad, seed 905357006, one browser at a time, with no page errors:
+- `PART=birthday TABLE_ONLY=1 node tests/lisuna-cinema-play.cjs` passed: A between paints, reply and clock, and Y to Asha, Dara and Ivo. The table shows "Y · Talk to Ralena" ([shot](../../qa/lisuna-cinema/birthday-table.png)).
+- `node tests/body-controls.cjs` passed all 30 checks (ALL PASS). That includes the weapon and survival guides on RT, and the kick, strike and guard prompts reading X, RT and LT.
+- `node tests/torch.cjs` passed 27 checks. RT arson is now checked. When the start has nothing burnable in reach, the test stands Lisuna 2.5 m from the nearest dry land cell (FIRE16.fuelOf ≥ 0.2, no lot, not burning) and faces it. RT set the trees alight and arson counted 0 → 1 ([shot](../../qa/torch/4-torch-arson.png)).
+
+Nothing is open on this hand-off. Still untested anywhere: a physical controller and a real phone.
 
 ## Original plan · historical checklist
 
