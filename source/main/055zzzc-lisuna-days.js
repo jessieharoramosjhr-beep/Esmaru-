@@ -8,10 +8,10 @@
        fold), or she tells Dara, and must tell it with the right ending: only what she saw.
      - A free interval: the day is hers. She walks where she likes, with no steering, and starts the next objective at
        its marker. If she goes back to the first strand she can find Aulinai (no marker, no hint; the only way to know).
-     - Day three, the outcome is played, never narrated: walk Asha home the long way (stay with her: she carries a full
+     - After the optional Sisters encounter, walk Asha home on Day 2 the long way (stay with her: she carries a full
        jar; leave her and she takes the short way under the fold, and someone is bitten, Asha or Lisuna), or lead Oswin
-       on a rope to the treeline at dawn with Oren and Dara (hurry and he balks; three failures offer Oren's pace).
-     - That night Ralena answers what happened, then the story goes back three nights to the first landing as Mateo.
+       on a rope to the treeline at dawn on Day 3 with Oren and Dara (hurry and he balks; three failures offer Oren's pace).
+     - Day three, Ralena answers what happened. Lisuna goes after Mateo before the story rewinds to his landing.
      - Later, in Mateo's time, once the island's clock has passed those days, Oren, Asha and Dara remember it in Keilan
        (KEILAN72 phrases, remember68, event71), and Aulinai's body carries Lisuna's cape if she covered her face.
        Told: Dara named Oswin at the treeline, so his voice at the Potter's House and the Reed House (033, S118) falls
@@ -652,19 +652,29 @@ HH.lisunaDays=(()=>{
     }
     // ---------- the free interval ----------
     function free(id,resume){
-      if(!resume)ctx.checkpoint(id);
       const kept=id==='spring',dest=kept?L.spring:L.gate;
       const site=L.aulinai;
-      ctx.travel(id,dest,{from:resume?(kept?L.gate:L.dara):null,free:true,chapter:kept?'THE THIRD DAY · YOUR TIME':'THE SECOND DAY · YOUR TIME',
+      const wood=HH.sistersWood?.start(ctx,id,L,dry,reachable);
+      if(!resume)ctx.checkpoint(id);
+      ctx.travel(id,dest,{from:resume?(wood?.from||(kept?L.gate:L.dara)):null,free:true,chapter:'THE SECOND DAY · YOUR TIME',
         goal:kept?'Meet Asha at the spring before dusk':'Be at Oren’s fold before first light',
-        hint:'The day is yours. Walk where you like. Go to the marker when you are ready.',tod:kept?.46:.52,reach:2.4,
-        cast(){if(walls()&&!kept&&dist(P,L.fold)<26)inside(null,'tied')},
-        tick(dt,P){
+        hint:wood?.hint||'The day is yours. Walk where you like. Go to the marker when you are ready.',tod:kept?.46:.52,reach:2.4,
+        hold:()=>wood?.busy(),cast(h){if(walls()&&!kept&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h)},
+        tick(dt,P,leg,route,i,b,held){
+          if(wood?.tick(dt,leg,b,held))return 'woodFail';
+          if(wood?.busy())return;
           // No marker and no hint: only a player who goes back to the black sand finds her.
           if(!site||story.strand)return;
           if(Math.hypot(P.x-site.x-.5,P.z-site.z-.5)<4.2&&lawLOS(P.x,P.y+1.4,P.z,site.x+.5,site.y+.3,site.z+.5))return 'strand';
         }
       },r=>{
+        wood?.close(!r);
+        if(r==='woodFail'){
+          const w=story.wood;
+          const choices=[['Retry from the warning',()=>{wood.retry();free(id,true)}]];
+          if(w.failures>=3)choices.push(['Let them go',()=>{wood.skip();free(id,true)}]);
+          return scene('Mission failed','Lisuna',w.defeat==='death'?'I lunged a second time. He had his blade out.':'He caught my wrist. The other man took my feet.','grief',choices);
+        }
         if(r==='strand')return strand(id);
         if(kept)spring();else dawn();
       });
@@ -723,7 +733,7 @@ HH.lisunaDays=(()=>{
         ['Get up.',()=>free(id,false)]
       ]);
     }
-    // ---------- day three, kept: the long way ----------
+    // ---------- day two, kept: the long way ----------
     function spring(){
       at(L.spring,L.wide);
       stage(h=>{
@@ -734,7 +744,7 @@ HH.lisunaDays=(()=>{
         at3(SEEN[0],ax,ay+1.5,az);at3(SEEN[1],P.x,P.y+1.5,P.z);
         view(h,'spring',at3(T,(ax+P.x)/2,(ay+P.y)/2+1,(az+P.z)/2),3,.45,toAsha+Math.PI/2,.3,2);
       },.608);
-      scene('The long way','Asha','“Two evenings you’ve been waiting for me at the spring. Dara says you’re courting me. I told her you’re too serious to court anyone.”\n\nShe lifts the jar onto her hip. It’s full to the lip.','warm',[
+      scene('The long way','Asha','“How long have you been waiting here? Dara says you’re courting me. I told her you’re too serious to court anyone.”\n\nShe lifts the jar onto her hip. It’s full to the lip.','warm',[
         ['Walk her home the long way.',()=>escort('escort',false)],
         ['Take the jar. “You can ask me on the way.”',()=>{
           story.waterLeft=100;
@@ -751,7 +761,7 @@ HH.lisunaDays=(()=>{
       const lines=carrying?
         ['“You always did that for her.”','“She’d give you the empty jar and race you up the hill.”','“I used to hear you both before I saw you.”']:
         ['“Why are we going round by the stones?”','“My arms are going to fall off, Lisuna.”','“If this is about the Castilians, they’re on the beach. Not up here.”'];
-      ctx.travel(id,dest,{from:start,chapter:'THE THIRD EVENING',goal:'Walk Asha home the long way',
+      ctx.travel(id,dest,{from:start,chapter:'THE SECOND EVENING',goal:'Walk Asha home the long way',
         hint:carrying?'Keep the jar steady. Ease the stick and stay with Asha.':'She carries a full jar. Stay with her.',
         held:carrying?JAR_HELD:null,tod:first?.615:.63,reach:2.6,
         cast(h){
@@ -842,7 +852,7 @@ HH.lisunaDays=(()=>{
     }
     function rescue(resume){
       if(!resume)ctx.checkpoint('rescue');
-      ctx.travel('rescue',L.gate,{from:resume?L.spring:null,chapter:'THE THIRD EVENING',goal:'Get to Asha',hint:'The path under the goat fold. Run.',tod:.638,reach:2.6,cast:walls},()=>attack());
+      ctx.travel('rescue',L.gate,{from:resume?L.spring:null,chapter:'THE SECOND EVENING',goal:'Get to Asha',hint:'The path under the goat fold. Run.',tod:.638,reach:2.6,cast:walls},()=>attack());
     }
     function attack(){
       HH.lisunaVoice?.warm(['scream_agony','scream_terror','soft']);
@@ -998,7 +1008,7 @@ HH.lisunaDays=(()=>{
         c117Cast('Mira Vale',x+.58,y,z,Math.PI/2,'kneel',{talk:h.talk('Ralena')});
         c117Light(x,y+.5,z+.5,5,[1,.51,.21],1,true);
         h.camera(x+.18,y+1.32,z+2.6,{x,y:y+.96,z});
-      },.72);
+      },.055);
       const fold=story.fold==='told'?(story.account==='seen'?'“Dara came to me after. She said you told it with the right endings. She didn’t say anything else. From Dara that is a great deal.”':'“Dara says you told her he asked for her. Did he?”'):
         story.asha==='clear'?'“Asha came here shaking. Asked if I’d known too.” Mother waits for me to answer. “I had to ask her what she meant.”':
         story.asha==='safe'?'“Asha came by. She asked me why my daughter walks her home like a guard. I told her you were eighteen and strange.”':
@@ -1007,7 +1017,13 @@ HH.lisunaDays=(()=>{
       const feet=story.track?(story.strand?'\n\nI tell her how we used to walk in one set of footprints. “I know,” she says. “You came home with four dirty feet.”':'\n\n“I used to know you’d both been out,” she says. “One set of prints. Four dirty feet.”'):'';
       const lost=story.strand?'\n\nI tell her about the two knots on Aulinai’s wrist. She closes her eyes. “Then she isn’t missing. I will move her name.”':'\n\nShe doesn’t ask about Aulinai. She sets the bread out anyway. Two pieces.';
       const told=story.asha==='safe'?HH.lisunaTalk?.coda('ending',story)||'':'';
-      scene('Three nights','Ralena',fold+told+lost+feet,'grief',[
+      // Lisuna keeps the women's names to herself. No information travels
+      // to Ralena or Álvaro from a route the player did not witness.
+      const wood=story.wood;
+      const names=!wood?.heardNames?'':wood.grabAttempted?
+        '\n\nI rub the back of my head. I can still feel Hesa’s sleeve stretching in my fist.':
+        '\n\nI draw two circles in the crumbs. Hesa. Tavi. I sweep them into my palm before Mother can ask.';
+      scene('The third morning','Ralena',fold+told+lost+feet+names,'grief',[
         ['Follow the Castilian from the first landing',()=>{remember();encounter()}]
       ]);
     }

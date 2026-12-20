@@ -93,6 +93,8 @@
 - [tests/sisters-music.cjs](../../../tests/sisters-music.cjs)
 - [tests/sisters-performances.cjs](../../../tests/sisters-performances.cjs)
 - [tests/sisters-story.cjs](../../../tests/sisters-story.cjs)
+- [tests/sisters-wood-play.cjs](../../../tests/sisters-wood-play.cjs)
+- [tests/sisters-wood.cjs](../../../tests/sisters-wood.cjs)
 - [tests/skinning-closeup.cjs](../../../tests/skinning-closeup.cjs)
 - [tests/sleep-check.cjs](../../../tests/sleep-check.cjs)
 - [tests/sleep-pad.cjs](../../../tests/sleep-pad.cjs)

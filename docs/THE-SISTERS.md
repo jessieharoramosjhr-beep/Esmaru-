@@ -1,0 +1,98 @@
+# Lisuna · The Sisters | Day 2 handoff
+
+Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
+
+## Resume here · gameplay checked at 5c1e47b
+
+[In-game frames](../qa/sisters-wood/README.md) · [Living story brief](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/docs/repository-organization/docs/briefs/current/STORY-SCRIPT.md) · [Screenplay and dialogue](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/script/docs/scripts/lisuna/day-02/the-sisters)
+
+Day 1 ends with the ship. After either fold choice on Day 2, stay with Lisuna and approach the woodland refuge in the free afternoon. The encounter is missable. On Day 3, breakfast with Ralena recalls what Lisuna actually experienced before the attempt on Mateo. Leave the freedom route to Álvaro.
+
+Both browser runs passed on 905357006. Desktop followed the spring route through the reach, concealment, escort, resistance, death and retry. The phone layout followed dusk without reaching, then capture and retry. Both restore Hesa beside Tavi at the names. These are staged runs with a virtual Xbox pad, sampled rendering and accelerated waits. The eight rules tests also cover abandonment, save boundaries, line of sight, loss of the escort and reaching the holding point. The full trail to the holding point still needs a continuous manual playthrough.
+
+From the repository root with Playwright and Chromium installed, run one browser at a time. Use SHOTS=none to keep existing pictures. Rebuild with python3 build.py after source changes.
+
+```sh
+node --check game/hollow-hearth.js
+node tests/sisters-wood.cjs
+node tests/sisters-music.cjs
+CHROME=/usr/bin/chromium node tests/sisters-wood-play.cjs
+CHROME=/usr/bin/chromium DEVICE=iphone SHOTS=S03,S07,S12 node tests/sisters-wood-play.cjs
+```
+
+### Next work in order
+
+1. Walk from the fold through the whole escort at normal speed on a physical controller. Try other island seeds. Check the riverbank, branches, hand contact, Gil's approach and whether losing cover feels fair. Review frame time on an actual phone. Start in [encounter logic](../source/main/055zzzm-sisters-wood.js) and [performance](../source/main/055zzzn-wood-performance.js).
+2. Review the 43 recording rows and the screenplay approval gates with Jessie. Dialogue currently uses captions, spatial effects, Lisuna’s recorded reaction and the sisters’ existing adaptive themes. Full cast recordings and approved Keilan lines remain outstanding. Keep Hesa’s fate open.
+3. On every finished change update this section, rebuild if needed, run the affected tests and push the gameplay checkpoint. Refresh the separate script archive and catalog for new sources or captures. Keep the living briefs on docs/repository-organization.
+
+## Sources and decisions
+- [S] Jessie’s *The Sisters — Playable screenplay, shot sequence and Codex implementation handoff*, parts I–IV, and the subsequent direction. Day 1 is the ship. Day 2 is the optional encounter at the nearest reachable dragon tree to Lisuna’s woodland refuge. Day 3 is her attempt on Mateo. Keep both fold choices. Ralena’s memory stays separate.
+- [S] docs/briefs v1.10 Game Bible, Gameplay and Controller, Development Notes, Reference Art, playtest captures and log. The player looks and moves on the real seed. Use its world light, cloth, eyes, props and bodies. docs/island art standards, expansion and photo briefs inform the terrain under the newer docs/ISLAND-1495.md.
+- [S] Language and Mainland Peoples briefs, docs/research/two-sisters.md. Preserve personal names, ages and saved identities. Distinguish translation from comprehension. Lisuna only speaks Keilan. English in her rows is a writer's gloss only. No invented words or English VO. The imposed names are heard in context. Private history stays out of the scene.
+- [S] Music brief and game/audio/music/sisters/RESEARCH-AND-CREDITS.md. Hesa carries the breath call, Tavi answers on struck wood. Reserve the duet for elsewhere. Silence matters when someone can hear them.
+- [G] Use the real landing and an occupied crew watch position as the observable holding point. Do not imply a building before one exists. Keep the story ledger keyed by the actual women, apart from Álvaro’s freedom route and Founder status. Hesa's later outcome remains undecided. Only Tavi eventually returns and recognizes Ralena. Never offer a shared rescue in this chapter.
+
+## Implementation
+
+[Script archive](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/script/docs/scripts) has the unchanged originals, a 43-line recording sheet, and the file catalog. Keep originals and review sheets organized there. The freedom story is played as Álvaro. This optional encounter runs exclusively as Lisuna.
+
+- 055zzzc opens 055zzzm on spring and dusk. 055zzzn draws the original women in scene-only dress, layers the poses, frames the responses and plays the existing score. 055zzzb passes through held controls, the island lens and shared spatial mix. 055zzze yields walking thoughts while the encounter is active.
+- On seed 905357006 the refuge is at 118.5, 138.5. The dragon tree is at 116.5, 137.5. The updated riverbank is at 122.5, 130.5. These are QA coordinates only. Go west from the fold. Wait for Hesa's reply, then use Y/E near either woman. Reach during the warning with a fresh Y/E facing Hesa or do nothing. B/C is crouch. Cover and sight matter.
+- [G] Hold RT/F during the arrival or escort to commit. Stop resisting for capture or press again after the knife comes out for death. Both use Mission failed. Retry at the names, without replaying the strike, or skip after three losses. Mid-contact reloads also go to the names. A later decision about Hesa remains open.
+- Build, bundle syntax, sisters music and Node lisuna-days, lisuna-talk, lisuna-warning and lisuna-cinema passed. No throwable interaction exists on this walk. Noise turns attention but cannot unlock a rescue.
+
+<details>
+<summary>Development history · superseded tasks and earlier test runs</summary>
+
+
+### Branch regression
+
+Run `node tests/sisters-wood.cjs`. Seven checks pass including a newly fixed case where exposure at the clearing used to prevent later detection during pursuit. A stationary witness loses the trail. Standing up beside the guard exposes Lisuna even after a previous encounter. Rebuilt and syntax checked. The preliminary island story and smooth-frame controller runs passed. Continue with the browser fixture for images and both pad outcomes.
+
+### Tracking regression during the island checks
+
+[S] In the seed 905357006 controller run, Eagle Eye acquired the deer and then a passing dove replaced it. The recorder supports five ground species and the selector used to accept every animal. [G] In 055zjx share one eligibility check between the recorder and selector. Birds retain wildlife marks. Build and syntax pass. Rerun eagle-eye.cjs on the same seed to confirm trail retention and experience.
+
+### Performance and file review
+
+Added the captured facial layers for listening, fear and the challenge, and Lisuna’s existing nonverbal pain take for the single impact. The Keilan mutter in the archive carries a different meaning from the supplied line, so do not silently substitute it. Build and bundle syntax passed. The file check found 1,218 readable gameplay paths at this checkpoint, valid JSON and intact ZIP and DOCX containers. Leave same-content runtime copies in place. AGENTS.md records the script library workflow. Use the script branch catalog to navigate the project.
+
+## Earlier capture log · issues addressed below
+
+- Side branch gameplay/first-light-landing, script sources in the separate script branch. Read 055zzzm and 055zzzn, then `tests/sisters-wood-play.cjs`. Run from the repo root with `CHROME=/usr/bin/chromium node tests/sisters-wood-play.cjs` and then `CHROME=/usr/bin/chromium DEVICE=iphone node tests/sisters-wood-play.cjs`. One browser at a time. Outputs to qa/sisters-wood. The fixture stages the appropriate free afternoon, places Lisuna on the test marks, accelerates dialogue and samples paints. The Xbox controller drives talk, reach, crouch, following, challenge and retry.
+- First browser run on seed 905357006 reached S10 with Hesa, Tavi and Withheld playing on cue. S12 timed out. The fixture moved inside a trunk near (116,136) and the route passes through the trunk. Fix the mark and NPC routing. The shots also show long chemises overriding skirt dye (006), knees through Tavi’s dress and the Tavi close-up falling back to Hesa. Fix and recapture before checking in images.
+- Story, smooth-frame, dragon-tree and sisters-performances passed. Rerun eagle-eye after c849ffa. The older sisters-story launcher targets a retired menu, so test its updated The Story entry with FULL=0. No main release until approvals in the screenplay.
+
+### Follow-up on the first capture
+
+- Adapted tests/sisters-story.cjs to use The Story, skip the opening for this specific regression, and choose Álvaro’s letters of freedom. FULL=0 node tests/sisters-story.cjs passed all 11 groups, including status checks, save round trip, journal, captivity, separate arcs, score priority, performances and the listening page. Running a copy in a scratch directory with a game symlink keeps validation output isolated.
+- 002 now accepts an optional set of blocked columns for findPath. Only the two woodland routes pass it. They exclude trunk columns and Tavi’s seat. The escort spaces both crew members ahead of the sisters. S12 fixture finds a dry mark in sight of the guard. 011 supports linen sleeves on the kirtles, and 055zzzn adjusts Tavi's stance, the lens and the grab with a captured finger curl. No wardrobe mutation on the saved women.
+- Rebuild, node --check and node tests/sisters-wood.cjs passed. Desktop capture rerunning on the current bundle. Next inspect S03, S04-tavi and S06, verify the challenge and retry, run the phone and eagle-eye checks, then commit the accepted screenshots. Use SHOTS=S03,S04-tavi,S06,S12 for a partial recapture. No dialogue audio has been generated.
+
+### Desktop pad pass and restart correction
+
+- The real Xbox fixture on spring reached S01, S03–04, S06, S07, S10, S12, death and a single retry UI without page errors. On retry the trace showed Hesa on the approach path. Only DORMANT should initialize there. Restored her to Tavi’s side and asserted this on reload and retry. Rebuilt, syntax and state tests pass. Next check the dusk/no-grab/capture phone run and rerun desktop after the latest wardrobe and lens adjustments. The new bank scan found a real riverbank at (122.5, 130.5) on 905357006, superseding the earlier spring route.
+- The first dye pass shifted Tavi’s skirt to beige for her saved complexion. Select a contrasted madder from the existing palette system. Widen the search for a clear view of Tavi. Check S04-tavi for shot 17 or a valid live fallback. Review final images before staging qa/sisters-wood. Use the latest test instructions above. Archive the selected shots and test report in script after the gameplay push.
+
+### Dusk check on phone layout
+
+DEVICE=iphone SHOTS=S03,S07,S12 CHROME=/usr/bin/chromium node tests/sisters-wood-play.cjs passed with no page errors on 1078646. This is Chromium emulation at 844 × 390 CSS pixels, reduced motion, and virtual Xbox input. Verified no grab or forced strike, hidden arrival, following, capture and a single retry at the names with Hesa at (115.5, 137.5). See qa/sisters-wood/iphone-S07.png for the two dyes in the same frame. Real device frame time and recording review are open. Next rerun Eagle Eye, finish the confrontation blocking and check the full desktop set.
+
+### Confrontation blocking
+
+On commitment Gil stops, then takes a solved path toward Lisuna as he answers. Advancing the knife and reaching for her follows the spoken cue. A fresh RT/F after commitment is now labelled Fight back. The sisters continue up the path while he turns. The original hold alone still leads to capture. State tests pass. Recheck S12 and the failure screens after rebuilding. The phone run above predates this motion adjustment.
+
+### Day 3 continuity
+
+Both branches now return to Ralena on the third morning, before the attack on Mateo. Replaced Asha’s outdated two-evening greeting. The private thought at breakfast only occurs after the player heard the imposed names. The grab route recalls the sleeve. The other recalls the names in two circles of crumbs. [G] These are silent English narrative glosses. No new VO or knowledge for Ralena. Updated the existing cinema reaction rule and tests for the new heading. lisuna-days, lisuna-cinema, lisuna-talk, sisters-wood, build and bundle syntax pass. Continue with the outstanding browser captures and catalog.
+
+### Regression follow-up
+
+The controller rerun of Eagle Eye at 905357006 passed with ten visible prints after focus closed, the same deer tracked, 15 XP gained, save/load intact and zero page errors. Story, smooth-frame and dragon-tree also passed. Updated LISUNA-DAYS and LISUNA-HANDOFF for the corrected morning and archive links. Final capture pass on 5385eb5 is in progress.
+
+### Reviewed frames S01–S07
+
+Desktop at 5385eb5 shows Hesa fetching water, the two contrasting wool dyes and linen sleeves, the correct close-ups (Tavi shot 17), branch gesture, one contact and the crew arrival. Captures under qa/sisters-wood are sampled WebGL frames. The old test aim walked straight into the tree on the next beat, which could lose the escort. The test now starts the follow from the clear side and uses the analog stick. Movement toward the group is required. All eight rule checks pass, including watching while backing away. Run SHOTS=S10,S12 CHROME=/usr/bin/chromium node tests/sisters-wood-play.cjs for the remaining desktop shots. The living library was updated separately on docs/repository-organization (da703fa), with its 1,185-path checker passing.
+
+</details>

@@ -1,5 +1,7 @@
 # Lisuna and the first landing
 
+**Day 2 · current work**  Start with [The Sisters](THE-SISTERS.md) on gameplay/first-light-landing. That handoff supersedes older branch pointers and timing below. [Script library](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/script/docs/scripts) holds the originals and review sheets.
+
 For the latest walking, hillside and landing fixes, start at [the 1495 island handoff](ISLAND-1495.md#straight-walking-and-the-common--gameplayfirst-light-landing) and read through the last checkpoint. The [controller follow-up](CONTROLLER-FOLLOWUP.md) and earlier notes here cover previous builds.
 
 See [First encounter](FIRST-ENCOUNTER.md) for the v11 scene, checkpoints and test status.

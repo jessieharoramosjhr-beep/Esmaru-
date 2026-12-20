@@ -107,7 +107,8 @@ function islandMix16(){
     fxN({f:2800,f2:650,d:.38,v:.12,g:m.level,p:m.pan});
     fxO({f:365,f2:238,d:.21,v:.06,g:m.level,p:m.pan});
   }
-  return {add,tick,hit,spill,close,get quiet(){return quiet>0}};
+  function remove(v){const i=sources.indexOf(v);if(i<0)return;sources.splice(i,1);if(v.src){v.src.disconnect();v.pan.disconnect();v.lp.disconnect();v.gain.disconnect()}}
+  return {add,remove,tick,hit,spill,close,get quiet(){return quiet>0}};
 }
 HH.islandNight=(()=>{
   let live=null;
@@ -186,7 +187,7 @@ HH.islandNight=(()=>{
     const sound=()=>{surf.play().catch(()=>{})};
     const sea=site.sea||[Math.sin(save.player.yaw)*-1,Math.cos(save.player.yaw)*-1];
     const angle=c117Yaw(...sea);
-    HH.lisunaVoice?.stop();
+    HH.sistersWood?.cancel();HH.lisunaVoice?.stop();
     document.body.classList.add('lisuna16');live=act;S.cinema117=true;S.camera63='first';setHud(false);
     root.style.background='transparent';
     const wrap=root.querySelector('#lisunaNight');
@@ -351,7 +352,7 @@ HH.islandNight=(()=>{
       c117Put('glow',c117TRS(q.x,h+.16,q.z,0,0,0,.65),{add:true,tint:K117.glass,a:.55});
       c117Light(q.x,h+.33,q.z,5,[1,.46,.16],1,true);
     }
-    const helpers={camera,light,yaw,dist,get beat(){return beat},talk:who=>speaker===who&&beat<speech,get P(){return P}};
+    const helpers={get lens(){return lens},camera,light,yaw,dist,get beat(){return beat},talk:who=>speaker===who&&beat<speech,get P(){return P}};
     function draw(){
       // Pace only the expensive paint. Read buttons and advance every cue on every poll.
       if(document.hidden||window.EsmaruPerf131&&!window.EsmaruPerf131.acceptFrame(performance.now()))return;
@@ -373,6 +374,7 @@ HH.islandNight=(()=>{
       return dt;
     }
     function guide(q){
+      if(trail?.wood){if(act.marker)clearGuide();return}
       marker.x=q.x;marker.y=q.y;marker.z=q.z;
       marker.title=trail?trail.goal:lost?'Last sight of Aulinai':'Follow Aulinai';
       NAV69.target=act.marker=marker;
@@ -558,7 +560,7 @@ HH.islandNight=(()=>{
       else for(let left=dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
       // If forward movement cannot clear a procedural obstruction, offer a local step
       // past it. Never advance the objective, skip a cutscene, or snap the player unasked.
-      const recover=b[3]||held.has('KeyE');
+      const recover=!trail?.wood&&(b[3]||held.has('KeyE'));
       if(stuck>2.5&&recover&&!recoveryHeld&&(trail?.free||progress===end||dist(P,route[progress])>2)){
         // Off the route, one short step where she faces: ahead, the diagonals, then the sides. Never over water or a drop.
         for(const turn of STEP_TURNS){
@@ -578,7 +580,7 @@ HH.islandNight=(()=>{
       }
       recoveryHeld=recover;
       if(trail){
-        const early=trail.tick?.(dt,P,trail,route,progress);
+        const early=trail.tick?.(dt,P,trail,route,progress,b,held);
         if(early!==undefined){const leg=trail;trail=null;restore();mode='halt';leg.done(early);return}
         const d=dist(P,route[end]),danger=stop==='ridge'&&d<14;
         if(danger){
@@ -613,7 +615,7 @@ HH.islandNight=(()=>{
       }
     }
     function close(){
-      HH.lisunaVoice?.stop();
+      HH.sistersWood?.cancel();HH.lisunaVoice?.stop();
       document.body.classList.remove("lisuna16");mix.close();restore();live=null;CB.crouch=save.crouch;Object.assign(P,save.player);S.camera63=save.camera;S.cinema117=save.cinema;
       NAV69.target=save.nav;setHud(true);root.style.background='black';
     }

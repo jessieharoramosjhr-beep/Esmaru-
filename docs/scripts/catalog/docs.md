@@ -43,6 +43,7 @@
 - [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md)
 - [docs/SEA-CAVES.md](../../SEA-CAVES.md)
 - [docs/TEST-CRASH.md](../../TEST-CRASH.md)
+- [docs/THE-SISTERS.md](../../THE-SISTERS.md)
 - [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md)
 - [docs/WORLD-SERVICES-AND-SAVES.md](../../WORLD-SERVICES-AND-SAVES.md)
 - [docs/WORN-PATHS.md](../../WORN-PATHS.md)

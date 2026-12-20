@@ -377,13 +377,13 @@ function raidTick(dt){if(!hasEnemies()||town.pop<3||gentleNow()||!town.hall)retu
 function standOK(x,y,z){if(x<1||z<1||x>=SX-1||z>=SZ-1||y<1||y>=SY-2)return false;const fb=world[IDX(x,y-1,z)];if(!fb||fb===WATER||!B[fb].solid)return false;return!solidAt(x,y,z)&&!solidAt(x,y+1,z)}
 class Heap{constructor(){this.a=[]}push(k,v){const a=this.a;a.push([k,v]);let i=a.length-1;while(i>0){const p=(i-1)>>1;if(a[p][0]<=a[i][0])break;[a[p],a[i]]=[a[i],a[p]];i=p}}
   pop(){const a=this.a;const t=a[0];const l=a.pop();if(a.length){a[0]=l;let i=0;for(;;){let c=i*2+1;if(c>=a.length)break;if(c+1<a.length&&a[c+1][0]<a[c][0])c++;if(a[i][0]<=a[c][0])break;[a[i],a[c]]=[a[c],a[i]];i=c}}return t}get size(){return this.a.length}}
-function findPath(sx,sy,sz,isGoal,gx,gy,gz,maxN,hw){const hk=hw||.55;
+function findPath(sx,sy,sz,isGoal,gx,gy,gz,maxN,hw,avoid){const hk=hw||.55;
   let s=-1;for(const dy of[0,-1,1,-2]){if(standOK(sx,sy+dy,sz)){s=IDX(sx,sy+dy,sz);break}}if(s<0)return null;if(isGoal(s))return[];
   /* a laid path's own cells are in roadFoot (008); roadT/roadG mark only its verges, so read both (fix, 16 Dec) */const RFo=window.__roadFoot16||null;const open=new Heap(),g=new Map([[s,0]]),par=new Map(),closed=new Set();/* the estimate is scaled to a step on a path (.55), not on grass: at .8 it overestimated any route along a path, and the search went straight across the grass beside it (fix, 16 Dec) */const hf=(x,y,z)=>(Math.abs(x-gx)+Math.abs(z-gz)+Math.abs(y-gy)*.5)*hk;open.push(hf(sx,sy,sz),s);let n=0;
   while(open.size&&n<maxN){const[,cur]=open.pop();if(closed.has(cur))continue;closed.add(cur);n++;
     if(isGoal(cur)){const p=[];let c=cur;while(c!==s){p.push(c);c=par.get(c)}return p.reverse()}
     const[x,y,z]=idxXYZ(cur);const gc=g.get(cur);
-    for(let d=0;d<4;d++){const nx=x+(d===0)-(d===1),nz=z+(d===2)-(d===3);if(nx<1||nz<1||nx>=SX-1||nz>=SZ-1)continue;
+    for(let d=0;d<4;d++){const nx=x+(d===0)-(d===1),nz=z+(d===2)-(d===3);if(nx<1||nz<1||nx>=SX-1||nz>=SZ-1||avoid?.has(nx+nz*SX))continue;
       for(const dy of[0,1,-1,-2,-3]){const ny=y+dy;if(!standOK(nx,ny,nz))continue;if(dy===1&&solidAt(x,y+2,z))continue;if(dy<0&&(solidAt(nx,y,nz)||solidAt(nx,y+1,nz)))continue;
         const ni=IDX(nx,ny,nz);if(closed.has(ni))break;const fb=world[IDX(nx,ny-1,nz)];
         /* Jessie, 16 Dec: "Make sure that npcs actually walk on the paths I've never seen them do it". Laid paths are the road
@@ -393,7 +393,7 @@ function findPath(sx,sy,sz,isGoal,gx,gy,gz,maxN,hw){const hk=hw||.55;
         const cost=gc+(onRoad||((fb===BID.path||fb===BID.cpath)?.65:(window.TREAD16?TREAD16.cost(ri):1)))+(dy?.4:0);
         if(!g.has(ni)||cost<g.get(ni)){g.set(ni,cost);par.set(ni,cur);open.push(cost+hf(nx,ny,nz),ni)}break}}}
   /* the even estimate explores wider: if it runs out of steps on broken ground, search again the old, greedier way so a route is still found */
-  return hw?null:findPath(sx,sy,sz,isGoal,gx,gy,gz,maxN,.8)}
+  return hw?null:findPath(sx,sy,sz,isGoal,gx,gy,gz,maxN,.8,avoid)}
 const nearGoal=(cx,cz,cy,r)=>id=>{const[x,y,z]=idxXYZ(id);return Math.abs(x+.5-cx)<=r&&Math.abs(z+.5-cz)<=r&&Math.abs(y-cy)<=3};
 function rescueVillager(e){const h=town.hall;if(!h||Math.hypot(e.x-h.cx,e.z-h.cz)<7)return;for(let r=3;r<10;r++)for(let k=0;k<12;k++){const a=k/12*6.283;const x=Math.floor(h.cx+Math.cos(a)*r),z=Math.floor(h.cz+Math.sin(a)*r);const g=groundY(x,z);if(g<0)continue;if(standOK(x,g+1,z)){e.x=x+.5;e.z=z+.5;e.y=g+1.02;e.vy=0;e.v.path=null;e.v.pf=false;return}}}
 function goTo(e,key,mk,dt){const v=e.v;

@@ -48,7 +48,7 @@ assert.ok(Math.abs(Math.atan2(-(1.6-c.x),-(0-c.z))-c.yaw)<.03,'looking at Dara')
 assert.ok(Math.abs(ctx.camFovY(1.7)-30*Math.PI/180)<.15,'a long lens while it holds');assert.deepEqual([...C.debug().cuts],['The ferry knot → Dara Wren']);
 // A line deep in the text waits for the reader: the cut comes at its character index over 16 a second.
 para.textContent='x'.repeat(60)+' “Then she isn’t missing. I will move her name.”';ctx.C117.cast=[{who:'Lisuna',x:0,y:0,z:0,pose:'kneel'},{who:'Mira Vale',x:1.2,y:0,z:0,pose:'kneel'}];
-isl.scene('Three nights','Ralena',0,'grief');await tick();const t1=now;const h=C.debug().scene.hold;
+isl.scene('The third morning','Ralena',0,'grief');await tick();const t1=now;const h=C.debug().scene.hold;
 assert.equal(h.on,'Lisuna');assert.ok(Math.abs(h.at-(para.textContent.search(/I will move/)/16))<.01,'the cut waits for the line');
 now=t1+1000;assert.equal(ctx.cinematicFrame69(),cam,'two-shot while she reads up to it');now=t1+h.at*1000+50;assert.notEqual(ctx.cinematicFrame69(),cam,'then the hold on Lisuna');
 // Nothing to see from either side: keep the two-shot, never a blind cut.

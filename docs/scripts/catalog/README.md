@@ -6,7 +6,7 @@ Every tracked path on this branch except these generated catalog pages. Links pr
 |---|---:|
 | [.github](.github.md) | 1 |
 | [Root](Root.md) | 13 |
-| [docs](docs.md) | 45 |
+| [docs](docs.md) | 46 |
 | [docs/animals](docs-animals.md) | 1 |
 | [docs/briefs](docs-briefs.md) | 11 |
 | [docs/concepts](docs-concepts.md) | 8 |
@@ -30,13 +30,13 @@ Every tracked path on this branch except these generated catalog pages. Links pr
 | [game/soundtrack](game-soundtrack.md) | 21 |
 | [game/story](game-story.md) | 5 |
 | [game/vendor](game-vendor.md) | 3 |
-| [qa](qa.md) | 228 |
+| [qa](qa.md) | 241 |
 | [source](source.md) | 7 |
 | [source/characters](source-characters.md) | 28 |
 | [source/flora](source-flora.md) | 1 |
-| [source/main](source-main.md) | 202 |
+| [source/main](source-main.md) | 204 |
 | [source/soundtrack](source-soundtrack.md) | 4 |
-| [tests](tests.md) | 117 |
+| [tests](tests.md) | 119 |
 | [tools](tools.md) | 36 |
 | [validation](validation.md) | 29 |
-| **Total** | **1224** |
+| **Total** | **1242** |

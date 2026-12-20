@@ -258,7 +258,7 @@ HH.firstEncounter=(()=>{
     lead=island.founder;
     const voice=HH.lisunaVoice;
     voice?.warm(['combat_struggle','combat_grabbed','hurt_severe','combat_desperate','fearful','combat_recover','hurt_minor']);
-    const state=story.encounter??={places:locate(island,L,dry,reachable),bone:'Lisuna',knife:'Mateo',injury:0};
+    const state=story.encounter??={places:story.wood?.refugePlan||locate(island,L,dry,reachable),bone:'Lisuna',knife:'Mateo',injury:0};
     const {centre,angle,approach,hide,refuge}=state.places,home=L.start;
     const u=sin(angle),v=cos(angle);
     const stranger=turnedDNA({dna:castDNA112('encounter.wanderer','m'),uid:991613,paint:[.62,.16,.1]});
@@ -412,7 +412,7 @@ HH.firstEncounter=(()=>{
       if(!retry)checkpoint(phase);
       const from=retry?launch:approach;
       controls([['Low',1],['Jump',0],['Strike',7]]);
-      ctx.travel(phase,centre,{from,chapter:'Lisuna · First encounter',goal:'Approach the Castilian unseen',hint:'B / C · Crouch behind him',tod:.59,hold:()=>true,
+      ctx.travel(phase,centre,{from,chapter:'DAY THREE · LISUNA',goal:'Approach the Castilian unseen',hint:'B / C · Crouch behind him',tod:.59,hold:()=>true,
         actor(h,speed){
           const a=actor('Lisuna',P,P.yaw,null,0,bone);a.chase16=true;a.spd=speed;a.anim=P.bob*1.8;a.mvf=min(1,speed/2.4);
         },
@@ -949,5 +949,5 @@ HH.firstEncounter=(()=>{
     else if(resume==='escape'||resume==='homeward')journey(resume);
     else approachLeg();
   }
-  return {play,founder:()=>lead,owns:id=>legs.has(id),trace:()=>live?.()};
+  return {play,locate,founder:()=>lead,owns:id=>legs.has(id),trace:()=>live?.()};
 })();
