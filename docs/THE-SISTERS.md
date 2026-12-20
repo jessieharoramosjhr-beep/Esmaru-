@@ -50,3 +50,7 @@ Added the captured facial layers for listening, fear and the challenge, and Lisu
 ### Dusk check on phone layout
 
 DEVICE=iphone SHOTS=S03,S07,S12 CHROME=/usr/bin/chromium node tests/sisters-wood-play.cjs passed with no page errors on 1078646. This is Chromium emulation at 844 × 390 CSS pixels, reduced motion, and virtual Xbox input. Verified no grab or forced strike, hidden arrival, following, capture and a single retry at the names with Hesa at (115.5, 137.5). See qa/sisters-wood/iphone-S07.png for the two dyes in the same frame. Real device frame time and recording review are open. Next rerun Eagle Eye, finish the confrontation blocking and check the full desktop set.
+
+### Confrontation blocking
+
+On commitment Gil stops, then takes a solved path toward Lisuna as he answers. Advancing the knife and reaching for her follows the spoken cue. A fresh RT/F after commitment is now labelled Fight back. The sisters continue up the path while he turns. The original hold alone still leads to capture. State tests pass. Recheck S12 and the failure screens after rebuilding. The phone run above predates this motion adjustment.

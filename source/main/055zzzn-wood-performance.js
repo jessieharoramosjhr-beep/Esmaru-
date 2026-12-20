@@ -137,6 +137,7 @@ HH.woodStage=(()=>{
       if(i===18)sound.effect('swish',H,.35);
       if(i===26||i===36||i===37)sound.music();
       if(i===40)sound.music('danger',10,.26);
+      if(i===42)sound.effect('swish',G,.22);
     }
     function tick(dt,i,t,len,phase){
       low.hidden=!navigator.maxTouchPoints||phase==='CONFRONT';
@@ -151,10 +152,10 @@ HH.woodStage=(()=>{
     function solve(i){
       const grab=i===18,reverse=i===10||i===25,wide=i===6||i===12||grab;
       const q=reverse?P:i===17?T:i===40?G:H;
-      const yaw=c117Yaw(P.x-H.x,P.z-H.z);
+      const yaw=q===G?c117Yaw(P.x-G.x,P.z-G.z):c117Yaw(P.x-H.x,P.z-H.z);
       const mx=wide?(H.x+T.x+P.x)/3:q.x,mz=wide?(H.z+T.z+P.z)/3:q.z;
       const height=q.y+(wide?(i===12?1.76:1.02):q===T?1.20:1.35);
-      const ranges=q===T?[1.8,2.35,3.1]:[wide?(grab?2.38:3.45):1.54];
+      const ranges=q===G?[1.38,1.75,2.1]:q===T?[1.8,2.35,3.1]:[wide?(grab?2.38:3.45):1.54];
       const axis=reverse?Math.PI-.64:wide?1.23:q===T?.12:.46;
       for(const range of ranges)for(const turn of [0,.28,-.28,.54,-.42,.82,-.76,1.18,-1.14]){
         const a=yaw+axis+turn,x=mx-Math.sin(a)*range,z=mz-Math.cos(a)*range,y=q.y+(grab?1.29:1.47);
@@ -164,6 +165,13 @@ HH.woodStage=(()=>{
         if(c117Gy(x,z)>y-.4||lisunaLensRoom(x,y,z)<.15||lisunaTrunkBetween(x,z,x+(mx-x)*.84,z+(mz-z)*.84)
             ||!lawLOS(x,y,z,mx,height,mz)||lisunaGrowthBetween(x,y,z,x+(mx-x)*f,y+(height-y)*f,z+(mz-z)*f))continue;
         if(!reverse&&!wide&&Math.hypot(x-P.x,z-P.z)<.52)continue;
+        if(q===G){
+          const occludes=a=>{
+            const u=unit(((a.x-mx)*(x-mx)+(a.z-mz)*(z-mz))/(range*range));
+            return Math.hypot(mx+(x-mx)*u-a.x,mz+(z-mz)*u-a.z)<.46;
+          };
+          if(occludes(H)||occludes(T)||occludes(R))continue;
+        }
         if(q===T){
           const k=unit(((H.x-mx)*(x-mx)+(H.z-mz)*(z-mz))/(range*range));
           if(Math.hypot(mx+(x-mx)*k-H.x,mz+(z-mz)*k-H.z)<.4)continue;
@@ -173,7 +181,7 @@ HH.woodStage=(()=>{
     }
     function direct(h,player,i,t,len){
       lensWeight=0;
-      if(S.reduce||CB.crouch||!player||!player.eyes16||Math.hypot(H.x-P.x,H.z-P.z)>4.4)return;
+      if(S.reduce||CB.crouch||!player||!player.eyes16||(i!==40&&Math.hypot(H.x-P.x,H.z-P.z)>4.4))return;
       if(i!==6&&i!==7&&i!==10&&i!==12&&i!==15&&i!==17&&i!==18&&i!==25&&i!==40)return;
       if(!cut){cut=true;shot=solve(i);pan=P.yaw;tilt=P.pitch}
       if(!shot||Math.hypot(P.x-shot.px,P.z-shot.pz)>.5)return;
@@ -199,6 +207,10 @@ HH.woodStage=(()=>{
       H.held=sick?cup:null;T.held=!sick&&!rise&&!walking?cup:null;
       if(player){
         player.talk=talking==='Lisuna'&&!sub.hidden;
+        if(phase==='CONFRONT'&&i===42){
+          player.pose=attack?'fendWood':'reachWood';
+          player.k=attack?sway:.34;
+        }
         if(grab){grip.u=unit(age/1.55);player.grip16=grip;player.pose=age<1.48?'reachWood':'stagger16';player.k=age<1.48?ease(age/.4):ease((2.19-age)/.7)}
       }
       H.talk=talking==='Hesa'&&!sub.hidden;T.talk=talking==='Tavi'&&!sub.hidden;
@@ -210,7 +222,7 @@ HH.woodStage=(()=>{
       C117.hid.push(H.e,T.e);C117.cast.push(H,T);
       if(phase==='WARNING'||phase==='NAMES'||phase==='GRAB_REACTION'||w.crewArrived){
         G.talk=talking==='Crewman'||talking==='Man';
-        G.pose=G.mvf?null:phase==='CONFRONT'?'reachWood':'watch';G.k=attack?1:.44;
+        G.pose=G.mvf?null:phase==='CONFRONT'?'reachWood':'watch';G.k=i===42?ease(t/.68):attack?.55:.18;
         G.held=phase==='CONFRONT'?blade:null;
         c117Cast('Gil',G.x,G.y,G.z,G.yaw,G.pose,G);
         c117Cast('Diego',R.x,R.y,R.z,R.yaw,R.mvf?null:'watch',R);

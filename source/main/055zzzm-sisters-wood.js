@@ -141,11 +141,11 @@ HH.sistersWood=(()=>{
     return startRoutes(road,water);
     function startRoutes(road,water){
       if(!road||!water)return null;
-      return active=run(ctx,id,w,women,road,water,L);
+      return active=run(ctx,id,w,women,road,water,L,avoid);
     }
   }
-  function run(ctx,id,w,women,road,water,L){
-    const {seat,hand,tree,source,landing,watch}=w.site;
+  function run(ctx,id,w,women,road,water,L,avoid){
+    const {seat,hand,tree,landing,watch}=w.site;
     const {hesa,tavi}=women,guard={who:'Gil'},rear={who:'Diego'};
     const at=(q,p)=>{q.x=p.x;q.y=p.y;q.z=p.z};
     const face=(a,b)=>a.yaw=c117Yaw(b.x-a.x,b.z-a.z);
@@ -156,7 +156,8 @@ HH.sistersWood=(()=>{
     let phase='DORMANT',age=0,line=-1,elapsed=0,duration=0,away=0,blind=0,seen=0;
     let approach=Math.min(22,last),distance=0,home=Math.max(0,wet-12),retreat=0,track=0;
     let wait=0,prevY=true,prevRT=true,hold=0,acc=0,closed=false,scanned=0,staying=false,step=-1;
-    let grab=false,spotted=false,alert=false,canSee=false,watched=false,blocked=false,attack=false;
+    let grab=false,spotted=!!w.exposed,alert=false,canSee=false,watched=false,blocked=false,attack=false;
+    let intercept=null,closing=0;
     let originX=P.x,originZ=P.z,trail=null,contact=null,point=null;
     const visible=(a,b,height)=>lawLOS(a.x,a.y+(a===P&&CB.crouch?.85:1.32),a.z,b.x,b.y+height,b.z)
       &&!lisunaTrunkBetween(a.x,a.z,b.x,b.z);
@@ -201,7 +202,7 @@ HH.sistersWood=(()=>{
       if(i===25)duration+=1;
       if(i===6){
         memory(hesa,'talk','She wanted to know who I was.');
-        memory(tavi,'talk','She asked us where we came from.');
+        memory(tavi,'talk','She came up to us and spoke in Keilan.');
       }
       show.cue(i);
     }
@@ -253,6 +254,11 @@ HH.sistersWood=(()=>{
     function challenge(){
       for(const a of [hesa,tavi])if(dist(a,P)<13&&visible(a,P,1))memory(a,'challenged',
         a===hesa?'The girl stood up to him. I reached for my sister.':'I begged the girl to go.');
+      // Stop the escort on commitment. The leader approaches only after
+      // the reverse shot, and uses the player's real patch of ground.
+      const start={x:guard.x,y:guard.y,z:guard.z};
+      intercept=path(start,P,avoid);
+      guard.spd=guard.mvf=rear.spd=rear.mvf=0;retreat=0;
       face(guard,P);face(rear,P);
       enter('CONFRONT',40);
     }
@@ -376,7 +382,7 @@ HH.sistersWood=(()=>{
       }
       if(phase==='ARRIVAL'){
         face(guard,spotted?P:hesa);face(hesa,guard);face(tavi,guard);
-        if(line===34&&!w.exposed&&!w.grabAttempted)memory(tavi,'listened','I asked her to go. She let go of the idea of taking us.');
+        if(line===34&&!w.exposed&&!w.grabAttempted)memory(tavi,'listened','I told her to go. She did not try to take us.');
       }
       if(following){
         distance=Math.min(last-3.8,distance+dt*(age<1.3?.84:1.61));
@@ -412,10 +418,18 @@ HH.sistersWood=(()=>{
       }
       if(phase==='DISCOVERED'&&age>3.8){end('RESOLVED','holding');return}
       if(phase==='CONFRONT'){
+        if(line>40&&intercept?.length>1){
+          const stop=intercept.length-1-.76;
+          const previous=closing;
+          closing=Math.min(stop,closing+dt*(attack?2.35:1.72));
+          onPath(guard,intercept,closing,1,closing<stop?1.72:0);
+          if(Math.floor(previous*1.5)!==Math.floor(closing*1.5))show.foot(guard);
+        }
         face(guard,P);face(rear,P);
-        show.prompt(age>.65?'RT / F · Strike again':null);
+        show.prompt(age>.65&&!attack?'RT / F · Fight back':null);
         if(age>.65&&edge&&!attack){attack=true;show.blade()}
-        if(age<1.8)moveAside(dt);
+        if(age<2.4)moveAside(dt);
+        else hesa.spd=hesa.mvf=tavi.spd=tavi.mvf=0;
       }
       if(line>=0&&elapsed>=duration)next();
     }
