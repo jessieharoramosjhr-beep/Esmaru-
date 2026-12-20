@@ -29,3 +29,9 @@ Run `node tests/sisters-wood.cjs`. Seven checks pass including a newly fixed cas
 ### Performance and file review
 
 Added the captured facial layers for listening, fear and the challenge, and Lisuna’s existing nonverbal pain take for the single impact. The Keilan mutter in the archive carries a different meaning from the supplied line, so do not silently substitute it. Build and bundle syntax passed. The file check found 1,218 readable gameplay paths at this checkpoint, valid JSON and intact ZIP and DOCX containers. Leave same-content runtime copies in place. AGENTS.md records the script library workflow. Use the script branch catalog to navigate the project.
+
+## Resume here · first browser capture
+
+- Side branch gameplay/first-light-landing, script sources in the separate script branch. Read 055zzzm and 055zzzn, then `tests/sisters-wood-play.cjs`. Run from the repo root with `CHROME=/usr/bin/chromium node tests/sisters-wood-play.cjs` and then `CHROME=/usr/bin/chromium DEVICE=iphone node tests/sisters-wood-play.cjs`. One browser at a time. Outputs to qa/sisters-wood. The fixture stages the appropriate free afternoon, places Lisuna on the test marks, accelerates dialogue and samples paints. The Xbox controller drives talk, reach, crouch, following, challenge and retry.
+- First browser run on seed 905357006 reached S10 with Hesa, Tavi and Withheld playing on cue. S12 timed out. The fixture moved inside a trunk near (116,136) and the route passes through the trunk. Fix the mark and NPC routing. The shots also show long chemises overriding skirt dye (006), knees through Tavi’s dress and the Tavi close-up falling back to Hesa. Fix and recapture before checking in images.
+- Story, smooth-frame, dragon-tree and sisters-performances passed. Rerun eagle-eye after c849ffa. The older sisters-story launcher targets a retired menu, so test its updated The Story entry with FULL=0. No main release until approvals in the screenplay.

@@ -1,0 +1,148 @@
+// Browser fixture. Use real Story, controller and renderer on seed 905357006.
+// Stage the free afternoon as in lisuna-cinema-play. Only skip travel to the
+// test marks, accelerate dialogue waits and sample expensive WebGL paints.
+// DEVICE=iphone takes the other fold branch with reduced motion and no grab.
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
+const {chromium}=require('playwright'),pad=require('./xbox-pad.cjs');
+const root=path.resolve('game'),OUT='qa/sisters-wood';
+const server=http.createServer((req,res)=>{
+  const f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+  if(!f.startsWith(root+path.sep)){res.writeHead(403);return res.end()}
+  fs.readFile(f,(e,b)=>{
+    if(e){res.writeHead(404);return res.end()}
+    const mime={'.js':'text/javascript','.mp4':'video/mp4','.m4a':'audio/mp4','.html':'text/html','.css':'text/css','.json':'application/json'};
+    res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.end(b);
+  });
+});
+// Landscape iPhone 13 and 14 share the same CSS size. Chromium emulation
+// exercises responsive layout and budgets, not GPU throughput on the devices.
+const DEVICE=process.env.DEVICE,ios=DEVICE==='iphone',cr=DEVICE==='chromebook';
+const profile=ios?{viewport:{width:844,height:390},deviceScaleFactor:3,isMobile:true,hasTouch:true,
+  userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'}
+  :cr?{viewport:{width:1366,height:768},deviceScaleFactor:1,
+    userAgent:'Mozilla/5.0 (X11; CrOS x86_64 15917.71.0) AppleWebKit/537.36 Chrome/129.0.0.0 Safari/537.36'}
+    :{viewport:{width:1040,height:620}};
+const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
+(async()=>{
+  await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
+  const browser=await chromium.launch({...(process.env.CHROME?{executablePath:process.env.CHROME}:{}),args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
+  let failed=false;
+  try{
+    const ctx=await browser.newContext({...profile,serviceWorkers:'block'});
+    if(cr)await ctx.addInitScript(()=>Object.defineProperty(navigator,'deviceMemory',{get:()=>4}));
+    if(ios)await ctx.addInitScript(()=>Object.defineProperty(navigator,'standalone',{get:()=>true}));
+    await pad.install(ctx);
+    await ctx.addInitScript(v=>{window.__seed=v},Number(process.env.ISLAND_SEED||905357006));
+    await ctx.addInitScript(()=>{
+      window.__HH_TEST=1;
+      localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:1,reduce:false,music:true,captions:true}));
+      const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;render=function(){if(window.__paint){window.__paint=false;originalRender()}}')}},10);
+      const hook=setInterval(()=>{
+        if(!window.__fix111)return;
+        clearInterval(hook);
+        __fix111.ev(`(()=>{
+      const start=HH.sistersWood.start;
+      HH.sistersWood.start=function(...args){
+        const result=start(...args);if(!result)return result;
+        const tick=result.tick;
+        result.tick=(dt,...rest)=>tick(window.__hold?0:dt*(window.__rate||1),...rest);
+        return result;
+      };
+        })()`);
+      },10);
+      // A pad that can rumble, so the rope's rumble is measured where the game sends it.
+      const id2=setInterval(()=>{if(window.__pad){clearInterval(id2);window.__rumbles=[];window.__pad.vibrationActuator={playEffect:(t,o)=>{window.__rumbles.push(o);return Promise.resolve()}}}},10);
+    });
+    const page=await ctx.newPage(),errors=[];
+    page.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});
+    page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text())){console.log(m.text());errors.push(m.text())}});
+    const ev=s=>page.evaluate(s=>__fix111.ev(s),s);
+    const J=async s=>JSON.parse(await ev('JSON.stringify('+s+')'));
+    const press=b=>pad.press(page,b,95);
+    const shot=async name=>{
+      await page.evaluate(()=>{window.__paint=true;window.__hold=true});
+      await page.waitForFunction(()=>!window.__paint,null,{timeout:90000});
+      fs.mkdirSync(OUT,{recursive:true});
+      await page.screenshot({path:path.join(OUT,(DEVICE?DEVICE+'-':'')+name+'.png'),timeout:120000});
+      console.log('shot',name,await J('HH.sistersWood.trace()'));await page.evaluate(()=>window.__hold=false);
+    };
+    await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
+    if(ios){
+      await page.waitForFunction(()=>!document.querySelector('#boot110')||document.querySelector('#boot110.tap16'),null,{timeout:120000});
+      if(await page.locator('#boot110.tap16').count())await page.tap('#boot110');
+    }
+    await page.waitForFunction(()=>!document.querySelector('#boot110')&&document.querySelector('#newCampaign70')?.innerText.includes('The Story'),null,{timeout:150000});
+    assert.match(await page.locator('#newCampaign70').innerText(),/1495/);
+    assert.ok(await pad.choose(page,'The Story','#screen'));
+    await page.waitForSelector('#secondKnock');
+    await press(pad.A);await page.waitForSelector('#screen [data-own16]');
+    const base={told:false,bread:false,knocked:true,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard',listen:'heard',sawCloth:true};
+    const kept={...base,foldKnock:true,fold:'kept'},told={...base,foldKnock:false,fold:'told',account:'seen'};
+    const leg=ios?'dusk':'spring',story=ios?told:kept;
+    await ev(`(()=>{
+      HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})});
+    })()`);
+    assert.ok(await pad.choose(page,'^No','#screen'));
+    await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
+    await page.waitForFunction(()=>window.__fix111&&__fix111.ev('!!HH.sistersWood.trace()'),null,{timeout:150000});
+    const wood='HH.lisunaDays.live().story.wood';
+    const state=()=>J('HH.sistersWood.trace()||null');
+    const wait=async(test,rate=6)=>{
+      await page.evaluate(n=>window.__rate=n,rate);
+      await page.waitForFunction(test=>__fix111.ev('(()=>{const s=HH.sistersWood.trace();return s&&('+test+')})()'),test,{timeout:35000})
+        .catch(async e=>{console.log('stalled',test,await state(),await J('[P.x,P.y,P.z,P.yaw,document.querySelector("#wood16")?.innerText]'));throw e});
+      await page.evaluate(()=>window.__rate=1);
+    };
+    await ev('S.reduce='+!!ios);
+    const mark=async(dx,dz)=>ev(`(()=>{
+      const a=${wood}.site.hand,x=a.x+${dx},z=a.z+${dz};
+      Object.assign(P,{x,z,y:groundY(x|0,z|0)+1.02,vx:0,vy:0,vz:0,pitch:-.18,yaw:c117Yaw(a.x-x,a.z-z)});
+    })()`);
+    console.log('site',await J(wood+'.site'));
+    await mark(-3,0);
+    await wait('s.line===0',1);
+    await shot('S01');
+    await wait('s.phase==="AMBIENT"&&s.line===-1');
+    await mark(-1,0);
+    await page.waitForTimeout(350);
+    console.log('speak',await page.locator('#wood16').innerText());
+    await press(pad.Y);
+    await wait('s.line===6&&s.elapsed>.65',1);await shot('S03');
+    await wait('s.line===7&&s.elapsed>.57');await shot('S04-hesa');
+    await wait('s.line===12&&s.elapsed>1.1');await shot('S04-tree');
+    await wait('s.line===17&&s.elapsed>.68');await shot('S04-tavi');
+    await wait('s.phase==="WARNING"');
+    if(!ios){
+      await press(pad.Y);
+      await wait('s.grab&&s.age>1.26',1);await shot('S06');
+      await press(pad.Y);
+    }
+    await wait('s.line===26');
+    assert.equal(await ev(wood+'.grabAttempted'),!ios);
+    if(!ios)assert.equal(await ev(wood+'.struck'),true);
+    await mark(-6,0);await press(pad.B);
+    await wait('s.phase==="ARRIVAL"');
+    await shot('S07');
+    await wait('s.phase==="ESCORT"');
+    await press(pad.B);
+    await pad.axis(page,1,-.85);
+    await wait('s.phase==="FOLLOWING"||s.phase==="SPOTTED"',1);
+    await pad.axis(page,1,0);
+    await shot('S10');
+    await ev(`(()=>{const [x,y,z]=HH.sistersWood.trace().guard;
+      Object.assign(P,{x:x-1.5,y,z,yaw:-Math.PI/2,pitch:-.1,vx:0,vy:0,vz:0});
+    })()`);
+    await page.evaluate(()=>__padDown(7,true));
+    await wait('s.phase==="CONFRONT"',1);await page.evaluate(()=>__padDown(7,false));
+    await wait('s.line===40&&s.elapsed>.82',1);await shot('S12');
+    if(!ios)await press(7);
+    await page.evaluate(()=>window.__rate=5);
+    await page.waitForSelector('#lisunaNight:not([hidden])',{timeout:24000});
+    assert.equal(await ev(wood+'.defeat'),ios?'capture':'death');
+    await press(pad.A);await wait('s.phase==="NAMES"',1);
+    assert.equal(await ev(wood+'.failures'),1);
+    assert.equal(await page.locator('#wood16').count(),1);
+    assert.deepEqual(errors,[]);
+    console.log('PASS',leg,ios?'no grab + capture':'grab + death','retry',await state());
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{clearTimeout(kill);server.close()});
