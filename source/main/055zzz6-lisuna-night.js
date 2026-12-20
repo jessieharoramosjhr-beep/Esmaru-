@@ -363,7 +363,7 @@ HH.firstNight=(()=>{
       else if(k)select(focus+k);
     }
     function frame(g,buttons,prev,inputOnly=false){
-      const music=S.music&&!direction&&!birthday?.remembering?S.volume*(island.mix.quiet?.075:chase?.30:.16):0;
+      const music=S.music&&!direction&&!birthday?.quiet?S.volume*(island.mix.quiet?.075:chase?.30:.16):0;
       score.volume+= (music-score.volume)*Math.min(1,(performance.now()-musicAt)/220);
       musicAt=performance.now();
       if(direction&&!document.hidden)direction.input(buttons,prev);

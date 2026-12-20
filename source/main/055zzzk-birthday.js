@@ -2,6 +2,9 @@
 // Dialogue follows the room clock. Looking at someone never freezes the room.
 HH.birthday16=(()=>{
   const names=['Ralena','Asha','Ivo','Dara','Lisuna'];
+  const question=[215,4,'What did my father look like, Mama?'];
+  const silenceAt=219.25,memoryAt=223.82;
+  const refusal=[224,0,'Enough, Lisuna. I’m not speaking about this.'];
   const script=[
     [1,2,'Ralena. Count the pieces.'],
     [5,0,'Ivo, let the girl eat.'],
@@ -37,14 +40,13 @@ HH.birthday16=(()=>{
     [190,0,'There. You do that just like him.'],
     [195,4,'Like who?'],
     [199,0,'Your father. You smile on one side first.'],
-    [205,4,'What did my father look like, Mama?'],
-    [210,4,'I’ve always wondered. I try to picture him and I get your face.'],
-    [216,0,'He had a little line here. Even when he was young.'],
-    [221,4,'Where? Show me.'],
-    [224,0,'Enough, Lisuna. I’m not speaking about this.'],
+    [207,4,'I try to picture him, but I always get your face.'],
+    question,
+    refusal,
     [230,0,'He left us.'],
     [238,0,'Here. Give me your plate.']
   ];
+  const questionIndex=script.indexOf(question);
   const replies=[
     ['Here. The crisp edge. Keep it low or Ivo’ll see.','You’ve got crumbs in your hair. How did you manage that?'],
     ['I did the red thread twice this time. That ought to hold.','Give it here. It’ll lie flat if you twist it under.'],
@@ -122,6 +124,7 @@ HH.birthday16=(()=>{
       sounds.push(island.mix.add(audio,fire,6,file==='fire'?.31:.105));audio.play().catch(()=>{});
     }
     let time=0,cue=0,until=0,who=-1,focus=-1,lastAction=-9,taken=0,finished=false,reply=false,pending=false,answer=-1;
+    let asked=false,silent=false;
     const ui=document.createElement('aside');
     ui.id='table16';
     ui.innerHTML=`<style>
@@ -154,14 +157,24 @@ HH.birthday16=(()=>{
         c117Put('stool',c117TRS(px,y,pz,a,0,0,.9));
         if(off>6.2)continue;
         const away=i===1?-1:1,dx=away*walk*3.5,dz=-walk*4;
-        const angry=i===0&&time>=224;
-        const remembering=i===0&&time>=216&&time<224;
+        const angry=i===0&&time>=refusal[0];
+        const remembering=i===0&&asked&&!angry;
         const talking=who===i&&time<until,drink=!remembering&&!angry&&!talking&&off<0?Math.max(0,Math.sin(Math.min(Math.PI,((time+i*5.3)%17)*1.18))):0;
         const c=c117Cast(p.who,px+dx,walk?c117Gy(px+dx,pz+dz):y,pz+dz,a+(c117Yaw(away*3.5,-4)-a)*ease(off-.52),walk?null:'supper16',
           {talk:talking,k:off>0?-ease(off/1.2):drink,look:talking?.04:Math.sin(time*.62+i)*.25,spd:walk?1.1:0,anim:time*7,mvf:walk?.64:0});
         if(angry||remembering){
-          if(remembering){c.k=.78*ease(time-216)*(1-ease(time-221));c.tilt=.08}
-          if(angry){c.look=-.48*ease((time-228)/2);c.tilt=-.17*ease((time-229)/2)}
+          // She starts to show Lisuna, then stops. Match the raised hand
+          // across the cut and lower it on the first words back at supper.
+          if(remembering){
+            const u=time-silenceAt;
+            c.k=.72*ease(u/1.6);c.look=.04+.29*ease((u-.65)/1.8);
+            c.tilt=-.14*ease((u-1.1)/1.65);
+          }
+          if(angry){
+            const fall=ease((time-refusal[0])/.68);
+            c.k=.72*(1-fall);c.look=.33*(1-fall)-.48*ease((time-228)/2);
+            c.tilt=-.14*(1-fall)-.17*ease((time-229)/2);
+          }
           c117Put('cup',c117TRS(x-.205,y+.628,z-.28,.18));
         }else if(off<0)c.held=cup;
       }
@@ -183,7 +196,7 @@ HH.birthday16=(()=>{
     }
     island.setStage(stage,.572,true);
     function available(i){
-      if(i<0)return false;
+      if(i<0||asked)return false;
       if(i===4)return taken<3&&time-lastAction>=1.85;
       return time<188&&(!guest[i]||time<guest[i].leave)&&(!reply||answer!==i);
     }
@@ -198,15 +211,21 @@ HH.birthday16=(()=>{
           if(by.textContent!==speaker)by.textContent=speaker;
           return;
         }
-        memory.close();island.observeScene(v);ui.querySelector('i').hidden=false;
+        memory.close();island.observeScene(v);silent=false;
         words.textContent=by.textContent='';pending=false;who=-1;
         for(const s of sounds)s.audio.play().catch(()=>{});
         return;
       }
       if(time<145&&time+dt>=145)memory.warm();
       time+=dt;
-      if(time>=223.82&&!memory.started){
-        time=223.82;
+      // Never jump straight from a late frame to the coast. The question
+      // must play, then leave a separate silent beat before the memory.
+      if(!asked&&time>=question[0]){
+        time=question[0];cue=questionIndex;
+      }else if(asked&&!memory.started&&!silent&&time>=silenceAt){
+        time=silenceAt;silent=true;
+      }else if(silent&&!memory.started&&time>=memoryAt){
+        time=memoryAt;
         island.observeScene(gaze);wrap.style.pointerEvents='none';
         for(const s of sounds)s.audio.pause();
         ui.querySelector('i').hidden=true;button.hidden=true;
@@ -218,9 +237,12 @@ HH.birthday16=(()=>{
       island.observeInput(g,lookDt);
       if(time>=until&&who!==-1){words.textContent='';by.textContent='';who=-1;reply=false}
       if(cue<script.length&&time>=script[cue][0]&&!reply){
-        const [,speaker,text]=script[cue++];
-        if(text.startsWith('Enough,'))island.mix.hit(centre);
-        say(speaker,text,Math.min(6.6,2.2+text.length*.051));
+        const line=script[cue++],[,speaker,text]=line;
+        if(line===question){
+          asked=true;ui.querySelector('i').hidden=true;
+        }
+        if(line===refusal)island.mix.hit(centre);
+        say(speaker,text,line===question?silenceAt-question[0]:Math.min(6.6,2.2+text.length*.051));
       }
       let best=.965;focus=-1;
       const pitch=v.pitch-.069,cp=Math.cos(pitch),fx=-Math.sin(v.pan)*cp,fz=-Math.cos(v.pan)*cp,fy=Math.sin(pitch);
@@ -257,9 +279,9 @@ HH.birthday16=(()=>{
         by.textContent=words.textContent='';done();
       }
     }
-    return {step,seat,look:v,get remembering(){return memory.active},background(h){stage(h,true)},key(e){if(!e.repeat&&['Enter','Space','KeyE'].includes(e.code)){pending=true;return true}return false},
+    return {step,seat,look:v,get quiet(){return silent},get remembering(){return memory.active},background(h){stage(h,true)},key(e){if(!e.repeat&&['Enter','Space','KeyE'].includes(e.code)){pending=true;return true}return false},
       close(){memory.close();ui.remove();for(const sound of sounds)sound.audio.pause()},
-      trace(){return {time,focus,taken,cue,who,pan:v.pan,pitch:v.pitch,finished,gaze:{...gaze},memory:memory.trace(),inside:memory.active}}};
+      trace(){return {time,focus,taken,cue,who,asked,silent,pan:v.pan,pitch:v.pitch,finished,gaze:{...gaze},memory:memory.trace(),inside:memory.active}}};
   }
   return {start,script};
 })();

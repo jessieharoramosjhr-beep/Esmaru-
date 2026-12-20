@@ -15,11 +15,15 @@ const document={body:node(),createElement:node,getElementById:()=>null,hidden:fa
 const pad={axes:[0,0,0,0],buttons:Array.from({length:18},()=>({pressed:false,value:0}))};
 const memory={started:false,active:false,warm(){warm++},begin(){starts++;this.active=this.started=true},
   step(){this.active=false},trace(){return {}},close(){}};
+let stage,ralena;
 const island={site:{start:{x:0,y:23,z:0}},mix:{add:audio=>({audio}),hit(){hit++}},
   observeScene(v){view=v},observeInput(g){if(g.axes[2])view.pan=g.axes[2]},
-  paint(){paints++},place(){},setStage(){},scene(){}};
+  paint(){paints++},place(){},setStage(fn){stage=fn},scene(){}};
 const ctx={window:{__HH_TEST:true,addEventListener(){}},document,
   HH:{islandNight:{begin:()=>island},shore18:{state:()=>({})},ralenaMemory:{create:()=>memory}},
+  clamp:(x,lo,hi)=>Math.max(lo,Math.min(hi,x)),
+  c117TRS(){},c117Put(){},c117Light(){},c117Yaw(){return 0},
+  c117Cast(who,x,y,z,yaw,pose,actor){if(who==='Mira Vale')ralena=actor;return actor},
   C117_POSE:{},C117_BUILD:{},S:{volume:0},PAD:{prev:[]},padGet:()=>pad,rumble(){},
   SEA:18,groundY:()=>22,standOK:()=>true,c117Gy:()=>23,performance:{now:()=>now},
   Audio:class{play(){return Promise.resolve()}pause(){}},clearTimeout(){},
@@ -49,12 +53,39 @@ pad.buttons[0].pressed=false;
 const held=trace().time;
 hide(true);tick(300000);hide(false);
 assert.equal(trace().time,held,'hidden time stays out of supper');
-for(let i=0;i<910&&!starts;i++)tick(250);
+// Even a stall across the usual cut must leave the question and silence intact.
+for(let i=0;i<850;i++)tick(250);
+tick(14000);
+assert.equal(trace().time,215);
+assert.equal(trace().who,4);
+assert.equal(nodes.get('span').textContent,'What did my father look like, Mama?');
+assert.equal(starts,0);
+tick(4250);
+assert.equal(trace().silent,true);
+assert.equal(nodes.get('span').textContent,'');
+assert.equal(nodes.get('button').hidden,true);
+pad.buttons[0].pressed=true;
+tick(4500);
+stage({camera(){}});
+assert.equal(ralena.talk,false);
+assert.equal(ralena.k,.72);
+assert.equal(starts,0);
+assert.equal(hit,0);
+tick(100);
 assert.equal(trace().time,223.82);
 assert.equal(starts,1);assert.equal(warm,1);
 assert.equal(paints,rendered,'the timer must not request a render');
 assert.equal(nodes.get('span').textContent,'');
 tick(32);
+stage({camera(){}});
+assert.equal(ralena.k,.72,'same raised hand when Ralena returns');
+assert.equal(hit,0);
+tick(250);
+assert.equal(trace().who,0);
+assert.match(nodes.get('span').textContent,/^Enough, Lisuna/);
+tick(800);stage({camera(){}});
+assert.equal(ralena.k,0);
+assert.equal(ralena.talk,true);
 for(let i=0;i<70&&timer;i++)tick(250);
 assert.equal(timer,null);
 assert.equal(hit,1);

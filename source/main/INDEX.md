@@ -189,6 +189,6 @@ The files are pieces of one big script, not standalone modules: a function defin
 | `055zzzh-close-combat.js` | 99 | Close combat. Late lateral steps, target-specific manual counters, missed heavy recovery and a costly step out. docs/FIRST-ENCOUNTER.md and tests/close-combat.cjs. |
 | `055zzzi-encounter-takes.js` | 78 | Recorded right-hand grip and wrist samples, paired single-thrust poses and facial expression playback. See docs/ENCOUNTER-MOTION.md. |
 | `055zzzj-lisuna-voice.js` | 127 | Lisuna’s Keilan reaction recordings, world and chapter cues, English captions and playback limits. See docs/LISUNA-VOICE-LINES-HANDOFF.md. |
-| `055zzzk-birthday.js` | 265 | Seated first-person birthday supper, gaze, conversation, eating and departures. |
+| `055zzzk-birthday.js` | 287 | Seated first-person birthday supper, gaze, conversation, eating and departures. |
 | `055zzzl-ralena-memory.js` | 285 | Ralena’s seven recorded cues, family, Pale rush and island camera during supper. |
 | `056-close-and-service-worker.js` | 4 | closes the script; service worker registration (1.14.12: no reload when a new offline copy takes over). Loads last so every file before it, plant life and recorded effects included, runs inside the one program |
