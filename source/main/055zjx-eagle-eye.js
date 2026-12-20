@@ -72,9 +72,12 @@ body.eagle #eagleVig{opacity:1}
   };
   /* positions over the last 40 s, for tracks (only what is near, every half second) */
   const trail = new WeakMap(); let trailT = 0; api.trailOf = e => trail.get(e) || [];
+  // Only these species leave followable ground prints. A bird crossing the
+  // reticle still gets a mark, but cannot replace a trail with an empty one.
+  const leavesPrints = e => e.type === 'husk' || e.type === 'wanderer' || e.type === 'deer' || e.type === 'rabbit' || e.type === 'burster';
   function record(t) {
     if (t - trailT < .5) return; trailT = t; const R = (lv().range + 20) ** 2;
-    for (const e of ents) { if (e.dead || e.v || !(e.type === 'husk' || e.type === 'wanderer' || e.type === 'deer' || e.type === 'rabbit' || e.type === 'burster')) continue;
+    for (const e of ents) { if (e.dead || e.v || !leavesPrints(e)) continue;
       if ((e.x - P.x) ** 2 + (e.z - P.z) ** 2 > R) continue;
       let q = trail.get(e); if (!q) { q = []; trail.set(e, q); } const l = q[q.length - 1];
       if (!l || Math.hypot(l[0] - e.x, l[2] - e.z) > .8) { q.push([e.x, e.y, e.z, t]); if (q.length > 80) q.shift(); } }
@@ -87,7 +90,7 @@ body.eagle #eagleVig{opacity:1}
   function pickTrack() {
     // the one nearest the middle of the screen, within reach
     let best = null, bd = 1e9;
-    for (const e of ents) { if (e.dead || e.hidden || e.v || !(isPale(e) || isBeast(e))) continue; const k = aimScore(e); if (k != null && k < bd) { bd = k; best = e; } }
+    for (const e of ents) { if (e.dead || e.hidden || e.v || !leavesPrints(e)) continue; const k = aimScore(e); if (k != null && k < bd) { bd = k; best = e; } }
     return best && { e: best, k: bd };
   }
   /* drawing */

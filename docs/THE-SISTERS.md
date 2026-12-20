@@ -21,3 +21,7 @@ Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this 
 ### Branch regression
 
 Run `node tests/sisters-wood.cjs`. Seven checks pass including a newly fixed case where exposure at the clearing used to prevent later detection during pursuit. A stationary witness loses the trail. Standing up beside the guard exposes Lisuna even after a previous encounter. Rebuilt and syntax checked. The preliminary island story and smooth-frame controller runs passed. Continue with the browser fixture for images and both pad outcomes.
+
+### Tracking regression during the island checks
+
+[S] In the seed 905357006 controller run, Eagle Eye acquired the deer and then a passing dove replaced it. The recorder supports five ground species and the selector used to accept every animal. [G] In 055zjx share one eligibility check between the recorder and selector. Birds retain wildlife marks. Build and syntax pass. Rerun eagle-eye.cjs on the same seed to confirm trail retention and experience.
