@@ -29,7 +29,11 @@ Full software rendering timed out at the title. The retry used low graphics, sam
 
 [S] Jessie confirmed the body controls are the game standard. The first controller capture showed “A ◂ ▸ Hold” on the wheel. It used the walking actions for slots 4 and 5. The weapons and survival guides still taught the discarded layout. [G] Use bnP for the actual shoulders and weapon inputs in 007, update 011’s survival guide, and handle a bumper press on the wheel immediately in 055zzz1. This avoids a queued dodge when Up is released. On foot a short bumper tap keeps its side. Keep the backstep on both shoulders.
 
-Rebuilt and syntax checked. Rerunning torch and body-controls with the new wheel cycling and guide assertions. Inspect qa/torch/1-body-wheel-left-hip.png in the scratch directory. Keep changes on the side branch.
+Rebuilt and syntax checked. All 24 torch assertions passed on the updated wheel, including one selection per bumper press, no dodge, lighting and raising the torch, wading, immersion and no page errors. [In-game body wheel](../../qa/torch/1-body-wheel-left-hip.png). The optional RT arson branch still needs flammable terrain.
+
+[G] Lisuna already accepts Y at the table. Her prompt now shows Y to match the woodland encounter. Preserve A as a seated confirmation and retain touch and keyboard access. No change to the flashback, dialogue or mission timing.
+
+Next check the guide and controller results in body-controls-pad.log and the seated controls in table.log. Run the table check alone with `CHROME=/usr/bin/chromium ISLAND_SEED=905357006 PART=birthday TABLE_ONLY=1 node tests/lisuna-cinema-play.cjs`. Omit TABLE_ONLY for the full supper. Push verified checkpoints on gameplay/first-light-landing only.
 
 ## Original plan · historical checklist
 

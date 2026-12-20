@@ -5,6 +5,7 @@
 //   PART=strand: the free afternoon. Go to the first strand: the knock learned on the first night is offered, and
 //     nothing answers it.
 //   PART=birthday plays 240 seconds at supper plus the memory. PART=memory captures eight shots.
+//   Add TABLE_ONLY=1 to PART=birthday for the seated controller interactions alone.
 //   PART=wave advances only the dinner clock and plays the memory, choices and greeting at normal speed.
 //   PART=village: first-person Cliff Watch, door and ground support, controller walk to Asha.
 //   PART=hold: Dara's door. Say "He asked for you" and the camera cuts to Dara and holds on her (a reaction hold).
@@ -265,6 +266,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await page.waitForTimeout(1200);
       console.log('seat',await meal(),await ev('HH.shore18.state().route.length'));
       assert.equal((await meal()).focus,0);
+      assert.match(await page.locator('#table16 button').innerText(),/^Y\s*·\s*Talk to Ralena/);
       // Withhold visual polls. Tap entirely between paints, no timeline jump.
       await ev('window.originalPoll16=lisunaOpening.poll;lisunaOpening.poll=only=>{if(only)originalPoll16(true)}');
       const before=(await meal()).time;
@@ -283,10 +285,10 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await pad.axis(page,2,axis);
         await page.waitForFunction(i=>__fix111.ev('HH.birthday16.trace().focus')===i,index,{timeout:6000});
         await pad.axis(page,2,0);
-        await press(pad.A);
+        await press(pad.Y);
         assert.match(await page.locator('#table16 span').textContent(),line);
         assert.equal(await page.locator('#table16 button').innerText(),'Listening to '+name);
-        console.log('PASS A',name);
+        console.log('PASS Y',name);
       }
       await pad.axis(page,2,-.65);
       await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().pan')>-.04);
@@ -294,25 +296,28 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await page.evaluate(()=>__padAxis(3,1));
       await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().focus')===4);
       await page.evaluate(()=>__padAxis(3,0));
-      await press(pad.A);
+      assert.match(await page.locator('#table16 button').innerText(),/^Y\s*·\s*Eat/);
+      await press(pad.Y);
       assert.equal((await meal()).taken,1);
       await shot('birthday-bread');
-      await page.evaluate(()=>__padAxis(3,-.55));
-      await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().pitch')>-.08);
-      await page.evaluate(()=>__padAxis(3,0));
-      await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().inside'),null,{timeout:242000});
-      assert.equal((await meal()).time,223.82);
-      console.log('PASS automatic memory without advancing the supper clock');
-      await page.waitForFunction(()=>window.heard16.some(s=>s.includes('He left us.')),null,{timeout:115000});
-      const memory=(await meal()).memory;
-      assert.equal(memory.index,7);assert.equal(memory.spoken,127);assert.equal(memory.error,'');
-      await shot('birthday-ralena');
-      await page.waitForSelector('#lisunaNight nav button',{timeout:90000});
-      const t=await meal();assert.ok(t.finished&&t.time>=240&&t.time<241);
-      assert.equal(await page.isVisible('#table16'),false);
-      assert.match(await page.locator('#lisunaNight nav').innerText(),/Wrap half/);
-      assert.ok(await page.evaluate(()=>heard16.some(s=>s.includes('father look like'))));
-      console.log('PASS birthday, interaction, Father and original choice',t);
+      if(!process.env.TABLE_ONLY){
+        await page.evaluate(()=>__padAxis(3,-.55));
+        await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().pitch')>-.08);
+        await page.evaluate(()=>__padAxis(3,0));
+        await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().inside'),null,{timeout:242000});
+        assert.equal((await meal()).time,223.82);
+        console.log('PASS automatic memory without advancing the supper clock');
+        await page.waitForFunction(()=>window.heard16.some(s=>s.includes('He left us.')),null,{timeout:115000});
+        const memory=(await meal()).memory;
+        assert.equal(memory.index,7);assert.equal(memory.spoken,127);assert.equal(memory.error,'');
+        await shot('birthday-ralena');
+        await page.waitForSelector('#lisunaNight nav button',{timeout:90000});
+        const t=await meal();assert.ok(t.finished&&t.time>=240&&t.time<241);
+        assert.equal(await page.isVisible('#table16'),false);
+        assert.match(await page.locator('#lisunaNight nav').innerText(),/Wrap half/);
+        assert.ok(await page.evaluate(()=>heard16.some(s=>s.includes('father look like'))));
+        console.log('PASS birthday, interaction, Father and original choice',t);
+      }
     }else if(PART==='village'){
       await page.waitForTimeout(1900);
       // Let the initial skin registration finish remeshing the old block faces.

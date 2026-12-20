@@ -267,7 +267,7 @@ HH.birthday16=(()=>{
       }
       const can=available(focus);
       let label='';
-      if(can)label=focus===4?'A  ·  Eat':focus===5?'A  ·  Look at the empty bowl':'A  ·  Talk to '+names[focus];
+      if(can)label=focus===4?'Y  ·  Eat':focus===5?'Y  ·  Look at the empty bowl':'Y  ·  Talk to '+names[focus];
       else if(reply&&answer===focus)label=answer===5?'Aulinai’s bowl':'Listening to '+names[answer];
       else if(time<188)label=focus===4?'Eating':'Look around · Right stick or drag';
       button.hidden=!label;
