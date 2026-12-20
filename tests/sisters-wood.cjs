@@ -34,7 +34,7 @@ function test(state){
 }
 {
   const a=test();a.talk();a.until('WARNING');a.press(3);a.press(3);const loaded=test(a.saved);
-  loaded.step(45);assert.equal(loaded.w.encounterState,'NAMES');assert.equal(loaded.leg.freeze,false);assert.equal(loaded.hits,0);
+  loaded.step(45);assert.equal(loaded.s.trace().hesa[0],hand.x);assert.equal(loaded.w.encounterState,'NAMES');assert.equal(loaded.leg.freeze,false);assert.equal(loaded.hits,0);
   a.step(65);assert.equal(a.hits,1);assert.equal(a.leg.freeze,false);
   assert.ok(a.saved.memories['1'].pulled&&a.saved.memories['2'].danger);
   a.hide();a.until('ARRIVAL',29);a.until('RESOLVED');assert.equal(a.saved.terminalReason,'witnessed');

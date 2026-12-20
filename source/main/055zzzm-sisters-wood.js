@@ -53,7 +53,16 @@ HH.sistersWood=(()=>{
       if(e.dead||!id)continue;
       // Preserve face, skin, body, saved inventory and the Founder timeline.
       const older=id==='hesa',out={...dna.out};
-      out.everyday={...out.everyday,top:'kirtle',topC:older?6:3,linenSleeves:true,sleeves:'long',bottom:'skirt',botC:older?6:3,
+      // The generic dye pass pushes russet to beige beside warm skin.
+      // Select a distinct madder shade rather than disabling skin contrast.
+      let wool=older?6:4;
+      if(!older&&typeof culDye==='function'){
+        const skin=skinCol(dna);
+        for(const shade of [WD.saya,culDye('#7d1119','Deep madder'),culDye('#c92518','Red madder')]){
+          if(cp8Dye(DYES[shade],skin)===DYES[shade]){wool=shade;break}
+        }
+      }
+      out.everyday={...out.everyday,top:'kirtle',topC:wool,linenSleeves:true,sleeves:'long',bottom:'skirt',botC:wool,
         head:'none',belt:true,shoes:'boots',shoeC:2,apron:older,accC:older?11:2,cloak:false};
       pair[id]={e,who:older?'Hesa':'Tavi',age:older?24:21,dna:{...dna,_v:(dna._v||0)+702,
         islandBorn115:false,wear120:null,hair:{...dna.hair,style:older?'bun':'wavy',col:0},out}};
@@ -163,7 +172,7 @@ HH.sistersWood=(()=>{
       at(hesa,hand);at(tavi,seat);face(hesa,tavi);face(tavi,hesa);
       onPath(guard,road,approach,-1,0);onPath(rear,road,approach+2,-1,0);
     }
-    present();onPath(hesa,water,home,1,0);
+    present();if(old==='DORMANT')onPath(hesa,water,home,1,0);else home=wet;
     const show=HH.woodStage(ctx,w,hesa,tavi,guard,rear,script);
     const busy=()=>!closed&&phase!=='DORMANT';
     function save(){

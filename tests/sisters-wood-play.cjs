@@ -150,6 +150,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     assert.equal(await ev(wood+'.defeat'),ios?'capture':'death');
     await press(pad.A);await wait('s.phase==="NAMES"',1);
     assert.equal(await ev(wood+'.failures'),1);
+    assert.equal((await state()).hesa[0],await ev(wood+'.site.hand.x'));
     assert.equal(await page.locator('#wood16').count(),1);
     assert.deepEqual(errors,[]);
     console.log('PASS',leg,ios?'no grab + capture':'grab + death','retry',await state());

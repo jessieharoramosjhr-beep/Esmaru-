@@ -154,14 +154,20 @@ HH.woodStage=(()=>{
       const yaw=c117Yaw(P.x-H.x,P.z-H.z);
       const mx=wide?(H.x+T.x+P.x)/3:q.x,mz=wide?(H.z+T.z+P.z)/3:q.z;
       const height=q.y+(wide?(i===12?1.76:1.02):q===T?1.20:1.35);
-      const range=wide?(grab?2.38:3.45):1.54;
+      const ranges=q===T?[1.8,2.35,3.1]:[wide?(grab?2.38:3.45):1.54];
       const axis=reverse?Math.PI-.64:wide?1.23:q===T?.12:.46;
-      for(const turn of [0,.28,-.28,.54,-.42,.82,-.76,1.18,-1.14]){
+      for(const range of ranges)for(const turn of [0,.28,-.28,.54,-.42,.82,-.76,1.18,-1.14]){
         const a=yaw+axis+turn,x=mx-Math.sin(a)*range,z=mz-Math.cos(a)*range,y=q.y+(grab?1.29:1.47);
+        // A close actor can be inside a plant's visual envelope. Check
+        // the near corridor and the voxel line all the way to her face.
+        const f=q===T?.55:1;
         if(c117Gy(x,z)>y-.4||lisunaLensRoom(x,y,z)<.15||lisunaTrunkBetween(x,z,x+(mx-x)*.84,z+(mz-z)*.84)
-            ||!lawLOS(x,y,z,mx,height,mz)||lisunaGrowthBetween(x,y,z,mx,height,mz))continue;
+            ||!lawLOS(x,y,z,mx,height,mz)||lisunaGrowthBetween(x,y,z,x+(mx-x)*f,y+(height-y)*f,z+(mz-z)*f))continue;
         if(!reverse&&!wide&&Math.hypot(x-P.x,z-P.z)<.52)continue;
-        if(q===T&&Math.hypot((x+mx)*.5-H.x,(z+mz)*.5-H.z)<.58)continue;
+        if(q===T){
+          const k=unit(((H.x-mx)*(x-mx)+(H.z-mz)*(z-mz))/(range*range));
+          if(Math.hypot(mx+(x-mx)*k-H.x,mz+(z-mz)*k-H.z)<.4)continue;
+        }
         return {id:i,x,y,z,yaw:c117Yaw(mx-x,mz-z),pitch:Math.atan2(height-y,range),px:P.x,pz:P.z};
       }
     }
