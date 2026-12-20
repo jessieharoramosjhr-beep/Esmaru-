@@ -9,12 +9,12 @@ Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this 
 - [S] Music brief and game/audio/music/sisters/RESEARCH-AND-CREDITS.md. Hesa carries the breath call, Tavi answers on struck wood. Reserve the duet for elsewhere. Silence matters when someone can hear them.
 - [G] Use the real landing and an occupied crew watch position as the observable holding point. Do not imply a building before one exists. Keep the story ledger keyed by the actual women, apart from Álvaro’s freedom route and Founder status. Hesa's later outcome remains undecided. Only Tavi eventually returns and recognizes Ralena. Never offer a shared rescue in this chapter.
 
-## Current checkpoint
+## Implementation
 
 [Script archive](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/script/docs/scripts) has the unchanged originals, a 43-line recording sheet, and the file catalog. Keep originals and review sheets organized there. The freedom story is played as Álvaro. This optional encounter runs exclusively as Lisuna.
 
 - 055zzzc opens 055zzzm on spring and dusk. 055zzzn draws the original women in scene-only dress, layers the poses, frames the responses and plays the existing score. 055zzzb passes through held controls, the island lens and shared spatial mix. 055zzze yields walking thoughts while the encounter is active.
-- On seed 905357006 the refuge is at 118.5, 138.5. The dragon tree is at 116.5, 137.5. The walk from the spring has 101 samples and the escort to the crew post has 208. These are QA coordinates only. Go west from the fold. Wait for Hesa's reply, then use Y/E near either woman. Reach during the warning with a fresh Y/E facing Hesa or do nothing. B/C is crouch. Cover and sight matter.
+- On seed 905357006 the refuge is at 118.5, 138.5. The dragon tree is at 116.5, 137.5. The updated riverbank is at 122.5, 130.5. These are QA coordinates only. Go west from the fold. Wait for Hesa's reply, then use Y/E near either woman. Reach during the warning with a fresh Y/E facing Hesa or do nothing. B/C is crouch. Cover and sight matter.
 - [G] Hold RT/F during the arrival or escort to commit. Stop resisting for capture or press again after the knife comes out for death. Both use Mission failed. Retry at the names, without replaying the strike, or skip after three losses. Mid-contact reloads also go to the names. A later decision about Hesa remains open.
 - Build, bundle syntax, sisters music and Node lisuna-days, lisuna-talk, lisuna-warning and lisuna-cinema passed. Real controller regression and camera review still in progress. Next test both choices, save boundaries, sight, camp, phone, voice priorities and failure. No final dialogue recordings supplied. Text carries the words. Do not synthesize speech or invent approved Keilan. No throwable interaction exists on this walk. Noise turns attention but cannot unlock a rescue.
 
@@ -30,7 +30,7 @@ Run `node tests/sisters-wood.cjs`. Seven checks pass including a newly fixed cas
 
 Added the captured facial layers for listening, fear and the challenge, and Lisuna’s existing nonverbal pain take for the single impact. The Keilan mutter in the archive carries a different meaning from the supplied line, so do not silently substitute it. Build and bundle syntax passed. The file check found 1,218 readable gameplay paths at this checkpoint, valid JSON and intact ZIP and DOCX containers. Leave same-content runtime copies in place. AGENTS.md records the script library workflow. Use the script branch catalog to navigate the project.
 
-## Resume here · first browser capture
+## Earlier capture log · issues addressed below
 
 - Side branch gameplay/first-light-landing, script sources in the separate script branch. Read 055zzzm and 055zzzn, then `tests/sisters-wood-play.cjs`. Run from the repo root with `CHROME=/usr/bin/chromium node tests/sisters-wood-play.cjs` and then `CHROME=/usr/bin/chromium DEVICE=iphone node tests/sisters-wood-play.cjs`. One browser at a time. Outputs to qa/sisters-wood. The fixture stages the appropriate free afternoon, places Lisuna on the test marks, accelerates dialogue and samples paints. The Xbox controller drives talk, reach, crouch, following, challenge and retry.
 - First browser run on seed 905357006 reached S10 with Hesa, Tavi and Withheld playing on cue. S12 timed out. The fixture moved inside a trunk near (116,136) and the route passes through the trunk. Fix the mark and NPC routing. The shots also show long chemises overriding skirt dye (006), knees through Tavi’s dress and the Tavi close-up falling back to Hesa. Fix and recapture before checking in images.
@@ -58,3 +58,7 @@ On commitment Gil stops, then takes a solved path toward Lisuna as he answers. A
 ### Day 3 continuity
 
 Both branches now return to Ralena on the third morning, before the attack on Mateo. Replaced Asha’s outdated two-evening greeting. The private thought at breakfast only occurs after the player heard the imposed names. The grab route recalls the sleeve. The other recalls the names in two circles of crumbs. [G] These are silent English narrative glosses. No new VO or knowledge for Ralena. Updated the existing cinema reaction rule and tests for the new heading. lisuna-days, lisuna-cinema, lisuna-talk, sisters-wood, build and bundle syntax pass. Continue with the outstanding browser captures and catalog.
+
+### Regression follow-up
+
+The controller rerun of Eagle Eye at 905357006 passed with ten visible prints after focus closed, the same deer tracked, 15 XP gained, save/load intact and zero page errors. Story, smooth-frame and dragon-tree also passed. Updated LISUNA-DAYS and LISUNA-HANDOFF for the corrected morning and archive links. Final capture pass on 5385eb5 is in progress.

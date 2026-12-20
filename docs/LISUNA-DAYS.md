@@ -81,20 +81,20 @@ The free interval. The day is hers: no steering, no exposure, the marker only sh
 If she walks back to the first strand she can find Aulinai there: no marker and no hint. She covers her face with her
 cape, or sits with her until the tide turns.
 
-Day three, the outcome is played:
+[S] On either route the Day 2 afternoon also holds [The Sisters](THE-SISTERS.md). Approach Lisuna’s dragon tree to hear them. This is independent of the first strand. Walking past is a lasting choice. The freedom route belongs to Álvaro.
 
-- **Kept, the long way:** Asha carries a full jar at 1.5 m/s and will not be rushed. The leg does not end at her door
+[G] The consequences of the fold choice play out at dusk or the next dawn.
+
+- **Kept, Day 2 at dusk.** Asha carries a full jar at 1.5 m/s and will not be rushed. The leg does not end at her door
   until Asha has caught up. Leave her more than 9 m behind for 4 s and she takes the short way under the fold. Lisuna
   runs back to find Oswin loose and on her, and chooses who takes the bite: Asha, or her own arm. Oren gets the rope
   round him. If Lisuna stays with her, Asha gets home and says she will want the reason tomorrow.
-- **Told, the treeline:** at dawn Lisuna carries the lamp and leads. Oswin follows on a rope, with Oren and Dara behind.
+- **Told, Day 3.** at dawn Lisuna carries the lamp and leads. Oswin follows on a rope, with Oren and Dara behind.
   Hurrying tightens the rope until he sits down in the path: mission failed, retry from the fold, and after three
   failures "Let Oren set the pace". At the trees Dara says his true name (Lisuna does not hear it, so neither does the
   player) and he walks into the woods. Lisuna leaves Oren's bowl on a root or takes Oren home.
 
-That night Ralena answers what happened (Asha's visit, Lina smoking Asha's arm, Lisuna's hidden arm, or Dara's verdict on
-the endings) and, if Lisuna found Aulinai: "Then she isn't missing. I will move her name." Then: "Three nights earlier,
-at the first landing · Mateo".
+On the third morning Ralena answers what happened. Her response depends on Asha, Lina and Dara. If Lisuna found Aulinai, Ralena will move her name. If Lisuna heard the crew call for the sisters, she privately remembers them. Her attempt on Mateo follows. The rewind to the first landing comes after the [first encounter and aftermath](FIRST-ENCOUNTER.md).
 
 ## 5. The time shift and later dialogue [G]
 
@@ -126,8 +126,8 @@ at the first landing · Mateo".
   nears the wall) and a bleat when the peg comes out, a carried lamp light before dawn, and the hour of each beat.
 - **The clock:** the game's hour is `phaseOf(tod)*24+6` (001 `phaseOf`, 002 `gameHour`): tod 0 is 06:00, 0.6 is 18:00,
   and night runs from 0.6 to 1. Day two: first light 06:40, the fold 07:15, Dara 08:00. The free afternoon 15:00 to
-  16:30. Day three: dusk at the spring 18:10, Asha home 19:15 (the attack 19:15 too); or before first light 05:35, the
-  rope walk 05:45, the treeline 06:05. Ralena by the fire 21:35. [G] An earlier draft read tod 0.25 as 06:00, which put
+  16:30. On Day 2 the spring is at 18:10 and Asha arrives home or comes under attack at 19:15. On the other route Day 3 starts before first light at 05:35, the
+  rope walk 05:45, the treeline 06:05. Both routes meet Ralena after sunrise. [G] An earlier draft read tod 0.25 as 06:00, which put
   "before first light" at 10:26 in the morning. The night chapter (055zzzb) had the same mismatch: "Before dawn", the
   walks to Asha and Ivo, the lookout and the first oar rendered between 10:00 and 17:30. They now run 04:45 to 05:30,
   so "Stay until first light" leads into a real dawn. Supper (17:24), the pursuit (16:54) and the lamp walks (20:24)
