@@ -564,12 +564,26 @@ function l116EdgeBuild() {
   }
   EDGE116.ver = worldVer;
 }
+// On cliffs a clump on a higher shelf can stand between the lens and a
+// speaker. Cull only decorative edge instances intersecting this sightline.
+function edgeInShot116(it, ex, ez, dx, dz, inv, dy) {
+  const t = Math.max(0, Math.min(1, (ex * dx + ez * dz) * inv));
+  const x = ex - t * dx, z = ez - t * dz, radius = .18 + .43 * it[4];
+  if (x * x + z * z > radius * radius) return false;
+  const height = camEy + dy * t - it[2];
+  return height > -.32 && height < .38 + .66 * it[4];
+}
 function l116EdgeDraw() {
   const q = S.quality ?? 1; if (q === 0 || S.edges116 === false || bmOn || IN.on || !L116.edges) return;
   const now = performance.now() / 1000; if (EDGE116.ver !== worldVer && (EDGE116.ver < 0 || now - EDGE116.t > 3)) { EDGE116.t = now; l116EdgeBuild(); }
   const D = q >= 2 ? 46 : 32, fx = camEx, fz = camEz, sea = typeof seasonNow === 'function' ? seasonNow() : 0, dry = sea === 1 ? [1.06, 1, .82] : sea === 2 ? [1.12, .94, .72] : sea === 3 ? [.92, .94, .9] : [1, 1, 1];
+  const scene = CINE69.scene, actor = scene?.landingEye && scene.actor;
+  const ax = actor ? actor.x - fx : 0, az = actor ? actor.z - fz : 0;
+  const inv = actor ? 1 / Math.max(.001, ax * ax + az * az) : 0;
+  const ay = actor ? actor.y + scene.landingEye - camEy : 0;
   for (const c of EDGE116.cells.values()) { const dx = c.x - fx, dz = c.z - fz; if (dx * dx + dz * dz > (D + 12) * (D + 12)) continue; if (!frusSphere(c.x, c.y + .5, c.z, 12)) continue;
     for (const it of c.it) { const ex = it[1] - fx, ez = it[3] - fz, d2 = ex * ex + ez * ez; if (d2 > D * D) continue; if (it[0][4] === 'f' && d2 > (D * .7) ** 2) continue;
+      if (actor && edgeInShot116(it, ex, ez, ax, az, inv, ay)) continue;
       const fl = it[0][4] === 'f'; ib82Add(it[0], it[1], it[2], it[3], hash81(Math.floor(it[1] * 4), Math.floor(it[3] * 4), 77) * 6.2832, it[4], it[4], it[4], fl ? 1 : dry[0], fl ? 1 : dry[1], fl ? 1 : dry[2], 1, 0); } }
 }
 

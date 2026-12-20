@@ -72,6 +72,7 @@ const STORY1 = (() => {
     if (scene?.id === 'story1-fork') {
       scene.landingStart = performance.now();
       scene.speakerUid = uid68(e);
+      scene.landingEye = bodyDims(dnaOf(e), e.v.age).H * HSC * .93;
       const el = document.getElementById('scene69');
       if (el) { el.classList.add('landfall'); el.classList.toggle('beats', !S.reduce); }
       // Use the conversation director's existing obstruction tests and fallback angles.
