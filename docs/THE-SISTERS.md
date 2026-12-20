@@ -2,6 +2,30 @@
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
 
+## Resume here · gameplay checked at 5c1e47b
+
+[In-game frames](../qa/sisters-wood/README.md) · [Living story brief](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/docs/repository-organization/docs/briefs/current/STORY-SCRIPT.md) · [Screenplay and dialogue](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/script/docs/scripts/lisuna/day-02/the-sisters)
+
+Day 1 ends with the ship. After either fold choice on Day 2, stay with Lisuna and approach the woodland refuge in the free afternoon. The encounter is missable. On Day 3, breakfast with Ralena recalls what Lisuna actually experienced before the attempt on Mateo. Leave the freedom route to Álvaro.
+
+Both browser runs passed on 905357006. Desktop followed the spring route through the reach, concealment, escort, resistance, death and retry. The phone layout followed dusk without reaching, then capture and retry. Both restore Hesa beside Tavi at the names. These are staged runs with a virtual Xbox pad, sampled rendering and accelerated waits. The eight rules tests also cover abandonment, save boundaries, line of sight, loss of the escort and reaching the holding point. The full trail to the holding point still needs a continuous manual playthrough.
+
+From the repository root with Playwright and Chromium installed, run one browser at a time. Use SHOTS=none to keep existing pictures. Rebuild with python3 build.py after source changes.
+
+```sh
+node --check game/hollow-hearth.js
+node tests/sisters-wood.cjs
+node tests/sisters-music.cjs
+CHROME=/usr/bin/chromium node tests/sisters-wood-play.cjs
+CHROME=/usr/bin/chromium DEVICE=iphone SHOTS=S03,S07,S12 node tests/sisters-wood-play.cjs
+```
+
+### Next work in order
+
+1. Walk from the fold through the whole escort at normal speed on a physical controller. Try other island seeds. Check the riverbank, branches, hand contact, Gil's approach and whether losing cover feels fair. Review frame time on an actual phone. Start in [encounter logic](../source/main/055zzzm-sisters-wood.js) and [performance](../source/main/055zzzn-wood-performance.js).
+2. Review the 43 recording rows and the screenplay approval gates with Jessie. Dialogue currently uses captions, spatial effects, Lisuna’s recorded reaction and the sisters’ existing adaptive themes. Full cast recordings and approved Keilan lines remain outstanding. Keep Hesa’s fate open.
+3. On every finished change update this section, rebuild if needed, run the affected tests and push the gameplay checkpoint. Refresh the separate script archive and catalog for new sources or captures. Keep the living briefs on docs/repository-organization.
+
 ## Sources and decisions
 - [S] Jessie’s *The Sisters — Playable screenplay, shot sequence and Codex implementation handoff*, parts I–IV, and the subsequent direction. Day 1 is the ship. Day 2 is the optional encounter at the nearest reachable dragon tree to Lisuna’s woodland refuge. Day 3 is her attempt on Mateo. Keep both fold choices. Ralena’s memory stays separate.
 - [S] docs/briefs v1.10 Game Bible, Gameplay and Controller, Development Notes, Reference Art, playtest captures and log. The player looks and moves on the real seed. Use its world light, cloth, eyes, props and bodies. docs/island art standards, expansion and photo briefs inform the terrain under the newer docs/ISLAND-1495.md.
@@ -16,7 +40,11 @@ Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this 
 - 055zzzc opens 055zzzm on spring and dusk. 055zzzn draws the original women in scene-only dress, layers the poses, frames the responses and plays the existing score. 055zzzb passes through held controls, the island lens and shared spatial mix. 055zzze yields walking thoughts while the encounter is active.
 - On seed 905357006 the refuge is at 118.5, 138.5. The dragon tree is at 116.5, 137.5. The updated riverbank is at 122.5, 130.5. These are QA coordinates only. Go west from the fold. Wait for Hesa's reply, then use Y/E near either woman. Reach during the warning with a fresh Y/E facing Hesa or do nothing. B/C is crouch. Cover and sight matter.
 - [G] Hold RT/F during the arrival or escort to commit. Stop resisting for capture or press again after the knife comes out for death. Both use Mission failed. Retry at the names, without replaying the strike, or skip after three losses. Mid-contact reloads also go to the names. A later decision about Hesa remains open.
-- Build, bundle syntax, sisters music and Node lisuna-days, lisuna-talk, lisuna-warning and lisuna-cinema passed. Real controller regression and camera review still in progress. Next test both choices, save boundaries, sight, camp, phone, voice priorities and failure. No final dialogue recordings supplied. Text carries the words. Do not synthesize speech or invent approved Keilan. No throwable interaction exists on this walk. Noise turns attention but cannot unlock a rescue.
+- Build, bundle syntax, sisters music and Node lisuna-days, lisuna-talk, lisuna-warning and lisuna-cinema passed. No throwable interaction exists on this walk. Noise turns attention but cannot unlock a rescue.
+
+<details>
+<summary>Development history · superseded tasks and earlier test runs</summary>
+
 
 ### Branch regression
 
@@ -66,3 +94,5 @@ The controller rerun of Eagle Eye at 905357006 passed with ten visible prints af
 ### Reviewed frames S01–S07
 
 Desktop at 5385eb5 shows Hesa fetching water, the two contrasting wool dyes and linen sleeves, the correct close-ups (Tavi shot 17), branch gesture, one contact and the crew arrival. Captures under qa/sisters-wood are sampled WebGL frames. The old test aim walked straight into the tree on the next beat, which could lose the escort. The test now starts the follow from the clear side and uses the analog stick. Movement toward the group is required. All eight rule checks pass, including watching while backing away. Run SHOTS=S10,S12 CHROME=/usr/bin/chromium node tests/sisters-wood-play.cjs for the remaining desktop shots. The living library was updated separately on docs/repository-organization (da703fa), with its 1,185-path checker passing.
+
+</details>
