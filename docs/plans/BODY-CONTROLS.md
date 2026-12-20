@@ -10,11 +10,26 @@ To repeat on a later build, fetch both branches, run `git rev-list --left-right 
 
 [S] The 27 original body-controls checks passed on the virtual Xbox pad with no page errors. The recorded kick, strike and guard labels were X, RT and LT. Turned this output into an assertion. Reviewed the Eagle Eye, action list, canoe and hub images. This fixture skips the prologue and plays as Álvaro. Lisuna's opening reads the pad separately in 055zzz4, 055zzz6 and 055zzzb. A missing action there needs its own reproduction.
 
-Run the three Node tests below sequentially with CHROME=/usr/bin/chromium and SEED=905357006. Full software rendering timed out at the title. The retry samples paints while retaining input and simulation. On this machine use /workspace/scratch/fix-audit/run.sh from its directory with the test names without extensions. Copy the updated tests there before starting another pass.
+Run sequentially from a clean checkout with Playwright and a Chromium executable. These tests write to qa/. Use a scratch copy of tests/ with a sibling link to game/ to preserve the checked-in images.
+
+```sh
+export CHROME=/usr/bin/chromium SEED=905357006
+node tests/body-controls.cjs
+node tests/y-centre.cjs
+node tests/torch.cjs
+```
+
+Full software rendering timed out at the title. The retry used low graphics, sampled WebGL paints every 180 frames and requested a paint for each screenshot. Input and simulation continued between paints. For this workspace see /workspace/scratch/fix-audit/run.sh, sample.js, tests/wild-arrivals.cjs and the *-pad.log files. This checks in-game behavior on one seed, without measuring physical hardware or device frame rate.
 
 - `tests/body-controls.cjs` passed before converting the label log to an assertion. Replaying the captured labels passed the new assertion and the former A, X, RT layout failed it.
-- `tests/y-centre.cjs` in progress. Verify both directions of targeting.
-- `tests/torch.cjs` queued with an additional wading check. Confirm both depth cases, the body wheel and no page errors. See status and *-pad.log in the scratch directory.
+- `tests/y-centre.cjs` passed all seven checks with no page errors. With Diego 0.42 radians off center, a Y tap opened the canoe. Turning to face Diego selected him. Turning away restored the canoe.
+- `tests/torch.cjs` passed both depth checks. This bank had no flammable target for the optional RT arson check.
+
+### Corrections after inspecting the wheel
+
+[S] Jessie confirmed the body controls are the game standard. The first controller capture showed “A ◂ ▸ Hold” on the wheel. It used the walking actions for slots 4 and 5. The weapons and survival guides still taught the discarded layout. [G] Use bnP for the actual shoulders and weapon inputs in 007, update 011’s survival guide, and handle a bumper press on the wheel immediately in 055zzz1. This avoids a queued dodge when Up is released. On foot a short bumper tap keeps its side. Keep the backstep on both shoulders.
+
+Rebuilt and syntax checked. Rerunning torch and body-controls with the new wheel cycling and guide assertions. Inspect qa/torch/1-body-wheel-left-hip.png in the scratch directory. Keep changes on the side branch.
 
 ## Original plan · historical checklist
 

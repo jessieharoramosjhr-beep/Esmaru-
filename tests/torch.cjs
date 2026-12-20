@@ -35,8 +35,23 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* pick it from the body wheel: hold D-pad up, point left (the left hip), let go */
   await G(`(()=>{const i=hotbar.indexOf('torch16');if(i>=0)hotbar[i]=null;const e=hotbar.indexOf(null);cbSetSel(e>=0?e:0);refreshHotbar();return 1})()`);
   await down(12, true); await wait(450); await frames(6); ok(await J(`!!CB.wheel`) === true, 'holding D-pad up opens the body wheel');
+  // Hands always has two choices. Check each shoulder on the press itself,
+  // before the old dodge delay, and make sure a hold does not auto-repeat.
+  await page.evaluate(() => window.__padAxis(3, 1)); await frames(2);
+  const hand = () => J('[CB.wheel?.pick,BW16.sel[2],BODYPAD16.ST.steps]');
+  const initial = await hand();
+  for (const i of [5,4]) {
+    await down(i,true); await frames(2);
+    const first = await hand();
+    await wait(160); await frames(2); await down(i,false); await frames(2);
+    const last = await hand();
+    ok(first[0] === 2 && first[1] === (i===5 ? 1-initial[1] : initial[1]) &&
+      last[1] === first[1] && last[2] === initial[2], (i===5?'RB':'LB')+' cycles once without a dodge');
+  }
+  await page.evaluate(() => window.__padAxis(3, 0));
   await page.evaluate(() => window.__padAxis(2, -1)); await wait(250); await frames(2);
   const wl = await J(`(()=>{const w=document.getElementById('cbWheel');return {pick:CB.wheel&&CB.wheel.pick,txt:w?w.textContent.replace(/\s+/g,' ').slice(0,200):''}})()`);
+  ok(/LB ◂ ▸ RB/.test(wl.txt), 'the wheel names the two physical bumpers');
   await shot('1-body-wheel-left-hip');
   ok(wl.pick === 3 && /torch/i.test(wl.txt), 'pointing left picks the left hip, with the torch ' + JSON.stringify(wl));
   ok(!/dirt|seed|berr|stick|fiber|fibre/i.test(wl.txt), 'no blocks, materials or food on the wheel');

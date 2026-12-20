@@ -28,6 +28,10 @@ In short:
   browser test at a time.
 - **Keep model identifiers out of the repo.** Old saves must keep loading.
 
+## Controller standard
+
+Use the current layout in [CONTROLLER.md](docs/CONTROLLER.md) and the shared mapping in `055zzz1-body-controls.js` for both protagonists. The controller slots used inside older combat code differ from the physical buttons. Use `bnP` for physical button labels and `bn` only for logical actions. Y interacts, A jumps or confirms, B crouches or backs out, X kicks, RT strikes and LT guards. Preserve the dedicated scene prompts and menus. Test short taps, holds and release with the virtual Xbox controller.
+
 ## Script and asset library
 
 Keep Jessie’s supplied Esmaru story documents, character sources and authored review material organized on the `script` branch under `docs/scripts/`. Follow its README, group by character and story day, preserve originals, and link the recording sheets, game sources, art, QA and handoff. Update the catalog after staging new files. Keep runtime assets at their existing game paths and pushes of playable checkpoints on the active side branch. Never replace another agent’s changes to the library.

@@ -6,13 +6,44 @@ Jessie, 16 Dec: "research other games and how we could best rearrange our contro
 Claims are tagged **[S]** (a source is linked) or **[G]** (game inference, or common knowledge not checked against a
 source). Button names are Xbox (A B X Y, LB RB, LT RT, L3 R3); PlayStation is Cross Circle Square Triangle.
 
+## Current layout · BODYPAD16
+Jessie turned down copying RDR2 or any other game ("let's do our own thing that's new and different and easy"). The
+approved design (16 Dec) maps the pad onto Álvaro's body, so it is learned once by your own hands. It is the only
+layout: the old one was retired, and everything it reached has a new button (`docs/plans/BODY-CONTROLS.md`, "Where
+everything went").
+
+| Button | Body | Walking | Fighting |
+|---|---|---|---|
+| RT | right hand | Strike or use; hold to keep working. Carrying: throw. Bow: loose. Lit torch: set alight | Strike; hold: strong |
+| LT | left hand | Focus or lock on; bow: draw; lit torch: raise it | Guard (perfect block on timing) |
+| LB / RB | shoulders | Step left or right. Both step back. With the wheel open, cycle gear. | Same |
+| A | legs | Jump, vault; Creative flight: rise | Jump |
+| X | foot | Kick; with the lasso: reel | Kick; hold: strong |
+| B | low | Crouch, back, cancel | Break free, let go |
+| Y | reach | Tap: the obvious action (YPICK16). Hold: every action | Grab; tap: throw; hold: choke |
+| L3 / R3 | | Sprint / lock on, switch target | Same |
+| L3 + R3 | the eyes | Eagle Eye in and out | Same |
+| D-pad up | back | Tap: holster. Hold to open the body wheel. Point with the right stick, cycle with LB or RB, then release Up to equip. | |
+| D-pad right | mouth | Tap: Speak (rude). + X: kindly. Hold: whistle | Taunt; + X: calm it |
+| D-pad left | satchel | Tap: satchel. Hold: crafting | |
+| D-pad down | plans | Tap: Build Book. Hold: town and goals | |
+| View | | Tap: map. Hold: clean view | |
+| Menu | | The hub (map, satchel, needs, Build Book, Town View, clear display, camera, save, guide) | |
+
+What we took from the research [G]: one meaning per button out of a fight and in it where possible (XAG 107), no chords
+for the common actions (a hold instead of RB + X), a hold for "the bigger version" everywhere, and nothing that
+commits a crime on the most-pressed button (A jumps, it never kicks).
+
 ## Current close combat
 
-[S] Jessie requested running straight into a hit, a strike for each tap and the choice to stop. [G] On the body layout in section 5, run barehanded on clear ground and press RT to drive through the shoulder or X to reap the leg. From the pin, tap RT for each punch or X to rise and kick. B backs off and clears waiting strikes. A Pale One can break the pin early if stamina runs out. The maximum is 1.65 seconds.
+[S] Jessie requested running straight into a hit, a strike for each tap and the choice to stop. [G] On the body layout above, run barehanded on clear ground and press RT to drive through the shoulder or X to reap the leg. From the pin, tap RT for each punch or X to rise and kick. B backs off and clears waiting strikes. A Pale One can break the pin early if stamina runs out. The maximum is 1.65 seconds.
 
 [G] Use LT to guard. A last-moment LB or RB sidestep against a clear frontal hit produces a short pulse with vibration enabled. Answer with RT within 720 ms. The player chooses whether to take it. A missed heavy leaves the guard open, and an emergency step costs 26 stamina. See FIRST-ENCOUNTER.md and the Gameplay and Controller Brief.
 
-## 1. Historical walking layout (1.14.10)
+<details>
+<summary>Earlier mapping and design research</summary>
+
+## 1. Retired controls · research history only
 From `007 rdGuideWalk` / `rdGuideFight` and the pad code (`padWalkRD`):
 
 | Button | Walking | Fighting |
@@ -85,6 +116,8 @@ settle it; none was checked here.
 6. **Too many ways to pick an action on an object:** Y, then LT plus face buttons, then D-pad right for "N more". [G]
 7. **What Y targets was decided by three separate pieces of code.** Fixed by YPICK16 (section 4).
 
+</details>
+
 ## 4. Done now: the Y rule (YPICK16, `055zzz-y-centre.js`)
 **The rule:** Y acts on the thing nearest the centre of your view.
 - **A person or thing under the crosshair** counts as angle 0.
@@ -99,35 +132,6 @@ still choose among several actions.
 
 Test: `tests/y-centre.cjs` (the First Light canoe with a shipmate at the side).
 
-## 5. The layout: the pad is Álvaro's body (BODYPAD16, `055zzz1-body-controls.js`)
-Jessie turned down copying RDR2 or any other game ("let's do our own thing that's new and different and easy"). The
-approved design (16 Dec) maps the pad onto Álvaro's body, so it is learned once by your own hands. It is the only
-layout: the old one was retired, and everything it reached has a new button (`docs/plans/BODY-CONTROLS.md`, "Where
-everything went").
-
-| Button | Body | Walking | Fighting |
-|---|---|---|---|
-| RT | right hand | Strike or use; hold to keep working. Carrying: throw. Bow: loose. Lit torch: set alight | Strike; hold: strong |
-| LT | left hand | Focus or lock on; bow: draw; lit torch: raise it | Guard (perfect block on timing) |
-| LB / RB | shoulders | Step aside to that side; both: step back | Same |
-| A | legs | Jump, vault; Creative flight: rise | Jump |
-| X | foot | Kick; with the lasso: reel | Kick; hold: strong |
-| B | low | Crouch, back, cancel | Break free, let go |
-| Y | reach | Tap: the obvious action (YPICK16). Hold: every action | Grab; tap: throw; hold: choke |
-| L3 / R3 | | Sprint / lock on, switch target | Same |
-| L3 + R3 | the eyes | Eagle Eye in and out | Same |
-| D-pad up | back | Tap: holster. Hold: the body wheel (gear where it hangs) | |
-| D-pad right | mouth | Tap: Speak (rude). + X: kindly. Hold: whistle | Taunt; + X: calm it |
-| D-pad left | satchel | Tap: satchel. Hold: crafting | |
-| D-pad down | plans | Tap: Build Book. Hold: town and goals | |
-| View | | Tap: map. Hold: clean view | |
-| Menu | | The hub (map, satchel, needs, Build Book, Town View, clear display, camera, save, guide) | |
-| LT + touchpad | | First or third person | |
-
-What we took from the research [G]: one meaning per button out of a fight and in it where possible (XAG 107), no chords
-for the common actions (a hold instead of RB + X), a hold for "the bigger version" everywhere, and nothing that
-commits a crime on the most-pressed button (A jumps, it never kicks).
-
 ### The eighteenth supper and the memory
 
-[G] Use the right stick to look at a guest, a plate or the empty bowl. Press A to speak or eat. The left stick leans at the table. During the memory only the right stick, a drag or the arrow keys change the view. Ralena acts out the run, restraint and retreat. Walking, leaning and food actions stay off until the memory ends. The camera returns to the player’s last supper view. The later handoff from the wave to the pursuit takes no button. Push the left stick to follow Aulinai.
+[G] Use the right stick to look at a guest, a plate or the empty bowl. Y interacts with the person or item in view. A also confirms the seated action. The left stick leans at the table. During the memory only the right stick, a drag or the arrow keys change the view. Ralena acts out the run, restraint and retreat. Walking, leaning and food actions stay off until the memory ends. The camera returns to the player’s last supper view. The later handoff from the wave to the pursuit takes no button. Push the left stick to follow Aulinai.

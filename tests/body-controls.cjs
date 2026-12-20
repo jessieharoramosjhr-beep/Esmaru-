@@ -28,6 +28,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   for (let i = 0; i < 25; i++) { if (await free() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await wait(3000); }
   await clear();
   ok(await J(`BODYPAD16.layout()`) === 'esmaru', 'the Esmaru layout is on');
+  const guide = await J("rdGuideFight((label,action)=>'['+label+'] '+action)");
+  ok(guide.includes('[Hold RT] A big overhead') && guide.includes('[B then RT] Crouch') &&
+    guide.includes('[Y then RT] Grab'), 'heavy weapon, takedown and finisher instructions use RT');
+  ok(await J("SURVIVAL_GUIDE_HTML66.includes('RT strikes, X kicks and LT guards')") === true, 'the survival guide teaches the body controls');
   /* spies on the functions the buttons should reach; the real ones still run unless they would leave the scene */
   await G(`(()=>{const L=window.__bp=[];window.__bpf=null;
     const wrap=(n,keep)=>{window.__bpf=(function(){const o=window.__fix111.ev(n);return function(){L.push([n,[...arguments].map(a=>a&&a.v?a.v.name:(a&&typeof a==='object')?null:a)]);return keep?o.apply(this,arguments):undefined}})();window.__fix111.ev(n+'=window.__bpf')};

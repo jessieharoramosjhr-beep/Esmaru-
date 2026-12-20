@@ -8,7 +8,7 @@
    1. Shoes. rig97FootRoll (023) now rolls the foot like a real step; here the outfit tells it what is on the feet, because a
       sole bends less at the ball than bare toes do (bare about 45 degrees at toe-off, shoes about 26, boots about 18).
 
-   2. The kick (A; RB + A for the strong one). Kept to what a man of 1495 would throw: in the fight books of the time kicks
+   2. The kick (X, hold X for a strong kick in combat). Kept to what a man of 1495 would throw: in the fight books of the time kicks
       are few, low and practical (the groin, the knee, a shove to open a throw), so the snap goes to groin and thigh height and
       the strong kick is a stomach-height push. The old pose barely moved the kicking leg (a quarter of the way it should, and
       slightly backwards) and the foot-planting solver pulled it back to the ground. Now, timed from IMG_2578 and shaped by

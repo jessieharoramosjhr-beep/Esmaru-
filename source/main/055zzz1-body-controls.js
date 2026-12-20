@@ -123,9 +123,19 @@ const BODYPAD16 = (() => {
     if (pr(0) && !P.flying && !(typeof BODY63 !== 'undefined' && BODY63.phase)) { try { pressJump(); PAD.jumpHeld = true; PAD.jumpB = 16; ST.jumps++; } catch (_) {} }
     L[16] = raw[0];
     if (P.flying) L[4] = raw[0]; /* Creative flight: A rises (048 reads logical 4), B sinks */
-    /* LB / RB: shoulders. One steps to its side, both together step back */
-    if (pr(4) || pr(5)) { T.sh = t; }
-    if (T.sh && t - T.sh > .06) { const l = raw[4] || rl(4), r = raw[5] || rl(5); if (CB.wheel) { if (typeof wheelCycle === 'function') wheelCycle(r ? 1 : -1); } else if (!carrying() && !CB.grap) side(l && r ? 0 : r ? 1 : -1); T.sh = 0; }
+    // The wheel takes one step on press. Never carry its bumper into a dodge
+    // when Up is released, or lose a short RB tap during the backstep window.
+    if (CB.wheel) {
+      T.sh = 0;
+      if (pr(4) !== pr(5)) wheelCycle(pr(5) ? 1 : -1);
+    } else {
+      if (pr(4) || pr(5)) T.sh = t;
+      if (T.sh && (t - T.sh > .06 || rl(4) || rl(5))) {
+        const l = raw[4] || rl(4), r = raw[5] || rl(5);
+        if (!carrying() && !CB.grap && (l || r)) side(l && r ? 0 : r ? 1 : -1);
+        T.sh = 0;
+      }
+    }
     // Read a sprint tackle on physical contact with the button. Waiting for
     // release can carry the runner right past the target. Suppress the release.
     const ground=BR119.tk||BR119.gnd;
