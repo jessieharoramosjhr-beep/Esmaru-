@@ -70,3 +70,28 @@ for(let i=0;i<6;i++){
 ctx.P.z=109.4;drive();assert.equal(ctx.progress,4);
 ctx.P.z=108.5;drive();assert.equal(ctx.progress,3,'real backtracking still works');
 console.log('PASS doubled-back lookout, stationary heading and manual return');
+
+// Use the production stick filter and per-device deadzone for a noisy pad.
+// A held heading must stay exact while either stick wobbles inside its band.
+const pad={connected:true,index:0};
+Object.assign(ctx,{PAD:{idx:0},padListSafe:()=>[pad],controllerProfile71:()=>pad});
+ctx.dz=vm.runInNewContext([
+  read('011-phase-2c-v54-the-face-scan').match(/^function padDeadzone71.*$/m)[0],
+  read('007-create-a-sim').match(/^const dz=\(v,d\).*$/m)[0],'dz'
+].join('\n'),ctx);
+for(const zone of [.08,.16,.28]){
+  pad.deadzone=zone;
+  for(const crouch of [true,false]){
+    ctx.CB.crouch=crouch;
+    const yaw=ctx.P.yaw;
+    for(let i=0;i<180;i++){
+      const offset=(i%2?1:-1)*(zone-.005);
+      ctx.ax=[offset,-.65,-offset,0];drive();
+      assert.equal(ctx.P.yaw,yaw);assert.equal(ctx.inp.mx,0);
+      assert.ok(ctx.inp.mz>0&&!ctx.inp.jump);
+    }
+    ctx.ax=[zone+.05,-.65,-zone-.05,0];drive();
+    assert.ok(ctx.inp.mx>0&&ctx.P.yaw>yaw,'intentional input outside the deadzone');
+  }
+}
+console.log('PASS both sticks, three device deadzones, walking and crouching');
