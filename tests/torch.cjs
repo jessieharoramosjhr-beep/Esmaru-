@@ -83,11 +83,23 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(s2.lit === false && s2.fuel > 0 && await J(`P.brand16`) === 0, 'putting it away snuffs it and keeps the pine ' + JSON.stringify(s2));
   await G(`(()=>{bw16Equip('torch16');return 1})()`); await wait(300); await G(`(TORCH16.light('fire'),1)`); await wait(300);
   ok(await J(`TORCH16.isLit()`) === true, 'it lights again');
-  /* water up to the hand puts it out; wading does not. The game works out P.inWater every step, so the test holds both
-     the flag and the water level (waterAt) for a moment, then gives them back */
-  await G(`(window.__wa=waterAt,waterAt=function(){return true},Object.defineProperty(P,'inWater',{configurable:true,get:()=>true,set:()=>{}}),1)`);
-  const doused = await until(`!TORCH16.isLit()`); await G(`(waterAt=window.__wa,delete P.inWater,P.inWater=false,1)`);
-  ok(doused, "water at the hand puts it out");
+  /* Keep the player wading while the water line moves relative to the hand.
+     Wait for a real torch tick in the shallow case so a paused game cannot pass. */
+  const fuel = await J('P.brand16');
+  await G(`(()=>{
+    window.__wa=waterAt; window.__depth=.6;
+    waterAt=(x,y,z)=>x===P.x&&z===P.z ? y<P.y+window.__depth : window.__wa(x,y,z);
+    Object.defineProperty(P,'inWater',{configurable:true,get:()=>true,set:()=>{}});
+    return 1;
+  })()`);
+  try {
+    const burning = await until(`P.torch16<${fuel} && TORCH16.isLit()`);
+    ok(burning, 'wading with the flame above water keeps the torch burning');
+    await G('(window.__depth=1.5,1)');
+    ok(await until('!TORCH16.isLit()'), 'water at the lowered hand puts it out');
+  } finally {
+    await G('(waterAt=window.__wa,delete window.__wa,delete window.__depth,delete P.inWater,P.inWater=false,1)');
+  }
   /* burned out: the torch is spent */
   await G(`(TORCH16.light('fire'),P.brand16=.2,1)`); const n0 = await J(`inv.torch16|0`);
   ok(await until(`(inv.torch16|0)===${n0 - 1}&&!TORCH16.isLit()`), 'burned down, the torch is spent');

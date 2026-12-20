@@ -8,7 +8,13 @@
 
 To repeat on a later build, fetch both branches, run `git rev-list --left-right --count HEAD...origin/claude/fix-1.14.10` and check that the second number is zero. Build a clean copy with the compiler version from .github/workflows/pages.yml, run `node --check game/hollow-hearth.js` and compare with the exact script URL in the published index, accounting for the deploy stamp.
 
-Next run `tests/body-controls.cjs`, `tests/y-centre.cjs` and `tests/torch.cjs` sequentially with Node, CHROME=/usr/bin/chromium and SEED=905357006. Full software rendering timed out at the title. Sampled rendering is in progress in /workspace/scratch/fix-audit (see status and *-pad.log). Record outcomes here. If a symptom persists, identify the specific input and protagonist before changing the shared controls.
+[S] The 27 original body-controls checks passed on the virtual Xbox pad with no page errors. The recorded kick, strike and guard labels were X, RT and LT. Turned this output into an assertion. Reviewed the Eagle Eye, action list, canoe and hub images. This fixture skips the prologue and plays as Álvaro. Lisuna's opening reads the pad separately in 055zzz4, 055zzz6 and 055zzzb. A missing action there needs its own reproduction.
+
+Run the three Node tests below sequentially with CHROME=/usr/bin/chromium and SEED=905357006. Full software rendering timed out at the title. The retry samples paints while retaining input and simulation. On this machine use /workspace/scratch/fix-audit/run.sh from its directory with the test names without extensions. Copy the updated tests there before starting another pass.
+
+- `tests/body-controls.cjs` passed before converting the label log to an assertion. Replaying the captured labels passed the new assertion and the former A, X, RT layout failed it.
+- `tests/y-centre.cjs` in progress. Verify both directions of targeting.
+- `tests/torch.cjs` queued with an additional wading check. Confirm both depth cases, the body wheel and no page errors. See status and *-pad.log in the scratch directory.
 
 ## Original plan · historical checklist
 

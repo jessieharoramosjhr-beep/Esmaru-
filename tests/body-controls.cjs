@@ -94,7 +94,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(/canoe|Unload|Board/i.test(panel), 'a tap of Y does the obvious thing (the canoe)'); await shot('3-tap-y-canoe');
   await clear(); await shut();
   /* labels follow the layout */
-  const lab = await J(`[bn(0),bn(2),bn(7)]`); console.log('    labels kick/strike/guard', JSON.stringify(lab));
+  const lab = await J(`[bn(0),bn(2),bn(7)]`);
+  ok(Array.isArray(lab) && lab.join(',') === 'X,RT,LT', 'kick, strike and guard show the physical Xbox buttons ' + JSON.stringify(lab));
   /* the Pause hub (Menu) still reaches what the old buttons did: needs, clear display, map, town, creative tools */
   await press(9, 140); await wait(600);
   const items = await J(`[...document.querySelectorAll('button')].filter(b=>b.getClientRects().length).map(b=>b.textContent.trim()).filter(Boolean).slice(0,40)`);
