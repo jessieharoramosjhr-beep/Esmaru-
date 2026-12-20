@@ -1,6 +1,6 @@
 # Lisuna and the first landing
 
-For the current release and inherited fixes see [Controller follow-up](CONTROLLER-FOLLOWUP.md). Earlier branch and test notes below are historical.
+For the latest walking, hillside and landing fixes, start at [the 1495 island handoff](ISLAND-1495.md#straight-walking-and-the-common--gameplayfirst-light-landing) and read through the last checkpoint. The [controller follow-up](CONTROLLER-FOLLOWUP.md) and earlier notes here cover previous builds.
 
 See [First encounter](FIRST-ENCOUNTER.md) for the v11 scene, checkpoints and test status.
 
