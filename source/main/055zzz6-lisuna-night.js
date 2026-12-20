@@ -58,7 +58,18 @@ HH.firstNight=(()=>{
     score.loop=true;score.volume=Math.min(1,S.volume*.48);
     if(S.music)score.play().catch(()=>{});
     let observed=0,failures=0,watch=false,alert=0,watchTime=0,retreat=0,chase=null,focus=0,choices=[],last=performance.now(),paint=0,closed=false,timer,walk=null,until=0,stick=0;
-    let birthday=null,meal=null;
+    let birthday=null,meal=null,supperTimer=null;
+    // A slow GPU can leave a whole tap between paints. Use the same controller
+    // poll and button history as the film. Never render from the timer.
+    function resetSupperClock(){last=performance.now()}
+    function pollSupper(){
+      if(birthday&&!document.hidden&&performance.now()-last>=24)lisunaOpening.poll?.(true);
+    }
+    function stopSupperClock(){
+      if(supperTimer!==null)clearInterval(supperTimer);
+      supperTimer=null;
+      document.removeEventListener('visibilitychange',resetSupperClock);
+    }
     let direction=null,reel=null,liveBeat=null,musicAt=performance.now();
     function select(i){
       focus=(i+choices.length)%choices.length;
@@ -84,7 +95,7 @@ HH.firstNight=(()=>{
       hit();clearTimeout(timer);timer=setTimeout(hit,340);
     }
     function exit(){
-      closed=true;meal?.close();island.close();clearTimeout(timer);score.pause();wrap.remove();
+      closed=true;stopSupperClock();meal?.close();island.close();clearTimeout(timer);score.pause();wrap.remove();
     }
     function supper(){
       scene('The crisp edge','Mother','“I saved you the other end.”\n\nShe’s wrapped it in a leaf. Her thumb keeps folding the same corner.','warm',[
@@ -351,20 +362,28 @@ HH.firstNight=(()=>{
       if(k===0)choices[focus][1]();
       else if(k)select(focus+k);
     }
-    function frame(g,buttons,prev){
+    function frame(g,buttons,prev,inputOnly=false){
       const music=S.music&&!direction&&!birthday?.remembering?S.volume*(island.mix.quiet?.075:chase?.30:.16):0;
       score.volume+= (music-score.volume)*Math.min(1,(performance.now()-musicAt)/220);
       musicAt=performance.now();
       if(direction&&!document.hidden)direction.input(buttons,prev);
       if(direction&&document.hidden){last=performance.now();return}
       if(chase){island.follow(g,buttons);return}
-      const now=performance.now(),dt=Math.min(.18,(now-last)/1000);clock+=dt;last=now;
+      const now=performance.now();
       if(birthday){
         if(document.hidden)return;
-        birthday.step(g,buttons,prev,dt);
-        if(birthday?.remembering||now-paint>=32){paint=now;island.paint()}
+        if(supperTimer===null){
+          last=now;
+          document.addEventListener('visibilitychange',resetSupperClock);
+          supperTimer=setInterval(pollSupper,32);
+        }
+        // Supper uses visible seconds. Only movement needs the simulation cap.
+        const elapsed=Math.max(0,(now-last)/1000);last=now;clock+=elapsed;
+        birthday.step(g,buttons,prev,elapsed);
+        if(!inputOnly&&(birthday?.remembering||now-paint>=32)){paint=now;island.paint()}
         return;
       }
+      const dt=Math.min(.18,(now-last)/1000);clock+=dt;last=now;
       if(direction){direction.tick(dt);if(direction&&!chase)island.paint();return}
       if(reel){
         if(!document.hidden)reelFrame(g,buttons,prev,dt);
@@ -398,7 +417,7 @@ HH.firstNight=(()=>{
       Object.assign(story,saved.story);
       if(HH.lisunaDays.owns(saved.leg))days(saved.leg);else depart(saved.leg,true);
     }else{
-      birthday=meal=HH.birthday16.start(island,wrap,story,()=>{birthday=null;supper()});
+      birthday=meal=HH.birthday16.start(island,wrap,story,()=>{stopSupperClock();birthday=null;supper()});
       if(window.__HH_TEST){
         HH.birthday16.trace=()=>meal?.trace();
         HH.birthday16.advanceTo=t=>{while(birthday&&!meal.remembering&&meal.trace().time<t)meal.step(null,[],[],.18)};

@@ -62,13 +62,13 @@ function lisunaOpening(begin, island=false, memory=null) {
     else if(e.key==='ArrowUp'||e.key==='ArrowDown')chapter?.input(e.key==='ArrowUp'?-1:1);
   }
   window.addEventListener('keydown',key,true);
-  lisunaOpening.poll=function(){
+  lisunaOpening.poll=function(inputOnly=false){
     if(cut&&!film.seeking&&film.currentTime>=cut[1])return finish();
     const g=padGet(),buttons=g?g.buttons.map(b=>b.pressed||b.value>.5):[],prev=PAD.prev;
     PAD.prev=buttons;
     if(buttons[1]&&!prev[1]){if(chapter)chapter.low();else skipping=true;}
     if(skipping){if(!buttons[1])finish();return}
-    if(chapter)chapter.frame(g,buttons,prev);
+    if(chapter)chapter.frame(g,buttons,prev,inputOnly);
     else if(first&&buttons[0]&&!prev[0])start();
   };
   play.onclick=start;skip.onclick=finish;modal.oncancel=e=>{e.preventDefault();if(!chapter)finish()};

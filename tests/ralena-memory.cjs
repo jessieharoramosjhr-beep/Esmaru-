@@ -57,3 +57,33 @@ assert.equal(shots.size,15);assert.equal(actors.size,10);
 assert.equal(m.trace().index,7);assert.ok(Math.abs(m.trace().clock-82.05)<.01);
 m.close();assert.equal(callbacks.size,0);assert.equal(JSON.stringify(mum),before);
 console.log('PASS silent or hidden scene, 15 shots, 10 actors, coastal footing, seven cues, family continuity');
+
+// A visible phone can suspend Web Audio when its output device changes.
+// Captions continue on the same shot. Resume partway through the same take.
+(async()=>{
+  const offsets=[];
+  ctx.S.volume=.65;
+  ctx.master={};
+  ctx.fetch=async()=>({ok:true,arrayBuffer:async()=>new ArrayBuffer(1)});
+  ctx.AC={currentTime:20,state:'running',decodeAudioData:async()=>({duration:12.51}),
+    createBufferSource:()=>({connect(){},disconnect(){},stop(){},start(at,offset){offsets.push(offset)}})};
+  const scene=create(stage);
+  scene.begin();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(offsets,[0]);
+  ctx.AC.currentTime+=1;
+  scene.step(.02);
+  assert.equal(scene.trace().clock,1);
+  ctx.AC.state='suspended';
+  scene.step(1.25);
+  assert.equal(scene.trace().clock,2.25);
+  assert.equal(scene.text,'No. No…');
+  ctx.AC.state='running';
+  scene.step(.01);
+  assert.deepEqual(offsets,[0,2.25]);
+  ctx.AC.currentTime+=.5;scene.step(.01);
+  assert.equal(scene.trace().clock,2.75);
+  scene.close();
+  assert.equal(callbacks.size,0);
+  console.log('PASS interrupted audio, continuous captions and resuming at the right offset');
+})().catch(error=>{console.error(error);process.exitCode=1});

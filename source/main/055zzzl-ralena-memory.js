@@ -190,7 +190,11 @@ HH.ralenaMemory=(()=>{
       water.play().catch(()=>{});
     }
     function step(dt){
-      if(finished||document.hidden||source&&AC.state!=='running')return;
+      if(finished||document.hidden)return;
+      // Bluetooth handoffs and audio interruptions can suspend a visible
+      // scene. Keep the captions moving and rejoin the take at this offset.
+      if(source&&AC.state!=='running')silence();
+      if(!source&&voices[index]&&S.volume&&AC.state==='running'&&local<voices[index].duration)play();
       const next=source&&AC.state==='running'?anchor+AC.currentTime-startedAt:local+dt;
       clock+=Math.max(0,next-local);local=next;
       if(local>=clips[index][1]){

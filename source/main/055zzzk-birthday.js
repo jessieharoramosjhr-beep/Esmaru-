@@ -121,7 +121,7 @@ HH.birthday16=(()=>{
       const audio=new Audio('audio/amb/'+file+'.mp3');audio.loop=true;
       sounds.push(island.mix.add(audio,fire,6,file==='fire'?.31:.105));audio.play().catch(()=>{});
     }
-    let time=0,cue=0,until=0,who=-1,focus=-1,lastAction=-9,taken=0,finished=false,reply=false,pending=false;
+    let time=0,cue=0,until=0,who=-1,focus=-1,lastAction=-9,taken=0,finished=false,reply=false,pending=false,answer=-1;
     const ui=document.createElement('aside');
     ui.id='table16';
     ui.innerHTML=`<style>
@@ -182,10 +182,16 @@ HH.birthday16=(()=>{
       return .572+.078*ease(time/240);
     }
     island.setStage(stage,.572,true);
+    function available(i){
+      if(i<0)return false;
+      if(i===4)return taken<3&&time-lastAction>=1.85;
+      return time<188&&(!guest[i]||time<guest[i].leave)&&(!reply||answer!==i);
+    }
     function step(g,b,prev,dt){
       if(finished)return;
+      const lookDt=Math.min(.18,dt);
       if(memory.active){
-        island.observeInput(g,dt);memory.step(dt);
+        island.observeInput(g,lookDt);memory.step(dt);
         if(memory.active){
           if(words.textContent!==memory.text)words.textContent=memory.text;
           const speaker=memory.text?memory.name:'';
@@ -200,12 +206,16 @@ HH.birthday16=(()=>{
       if(time<145&&time+dt>=145)memory.warm();
       time+=dt;
       if(time>=223.82&&!memory.started){
+        time=223.82;
         island.observeScene(gaze);wrap.style.pointerEvents='none';
         for(const s of sounds)s.audio.pause();
         ui.querySelector('i').hidden=true;button.hidden=true;
         words.textContent=by.textContent='';memory.begin();return;
       }
-      island.observeInput(g,dt);
+      // Complete the prompt that was visible on press, even if the player
+      // moves the right stick off the face in the same controller sample.
+      const picked=button.disabled?-1:focus;
+      island.observeInput(g,lookDt);
       if(time>=until&&who!==-1){words.textContent='';by.textContent='';who=-1;reply=false}
       if(cue<script.length&&time>=script[cue][0]&&!reply){
         const [,speaker,text]=script[cue++];
@@ -222,22 +232,25 @@ HH.birthday16=(()=>{
         if(dot>best){focus=i;best=dot}
       }
       const act=pending||b[0]&&!prev[0]||b[3]&&!prev[3]||b[7]&&!prev[7];pending=false;
-      const can=focus>=0&&time-lastAction>=1.85&&!reply&&(time<188||focus===4);
-      let label=focus<0?'Look around · Right stick or drag':focus===4?'Eat':focus===5?'Look at the empty bowl':'Talk to '+names[focus];
-      if(can)label='A  ·  '+label;else if(time>=188)label='';
-      button.hidden=!label;
-      if(button.textContent!==label)button.textContent=label;
-      button.disabled=!can;
-      if(act&&can){
-        if(focus===4){
+      if(act&&available(picked)){
+        if(S.haptics!==false&&g)rumble(.065,.14,52);
+        if(picked===4){
           taken++;lastAction=time;story.birthdayBites=taken;
           noiseHit(.08,.085,820,'bandpass');
         }else{
-          reply=true;
-          if(focus===5){say(4,story.emptyBowl?'It’s gone cold.':'I put it where she likes it. She can see the path from here.',4.1);story.emptyBowl=true}
-          else {say(focus,replies[focus][visits[focus]++%2],4.7);story.birthdayTalk=(story.birthdayTalk||0)|(1<<focus)}
+          reply=true;answer=picked;
+          if(picked===5){say(4,story.emptyBowl?'It’s gone cold.':'I put it where she likes it. She can see the path from here.',4.1);story.emptyBowl=true}
+          else {say(picked,replies[picked][visits[picked]++%2],4.7);story.birthdayTalk=(story.birthdayTalk||0)|(1<<picked)}
         }
       }
+      const can=available(focus);
+      let label='';
+      if(can)label=focus===4?'A  ·  Eat':focus===5?'A  ·  Look at the empty bowl':'A  ·  Talk to '+names[focus];
+      else if(reply&&answer===focus)label=answer===5?'Aulinai’s bowl':'Listening to '+names[answer];
+      else if(time<188)label=focus===4?'Eating':'Look around · Right stick or drag';
+      button.hidden=!label;
+      if(button.textContent!==label)button.textContent=label;
+      button.disabled=!can;
       if(time>=240&&!reply){
         finished=true;ui.remove();article.style.display='';
         island.observeScene(null);wrap.style.pointerEvents='';
