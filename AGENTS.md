@@ -27,3 +27,7 @@ In short:
 - **Test as you play on the virtual Xbox controller,** with checks, screenshots in `qa/`, no page errors, and one heavy
   browser test at a time.
 - **Keep model identifiers out of the repo.** Old saves must keep loading.
+
+## Script and asset library
+
+Keep Jessie’s supplied Esmaru story documents, character sources and authored review material organized on the `script` branch under `docs/scripts/`. Follow its README, group by character and story day, preserve originals, and link the recording sheets, game sources, art, QA and handoff. Update the catalog after staging new files. Keep runtime assets at their existing game paths and pushes of playable checkpoints on the active side branch. Never replace another agent’s changes to the library.

@@ -25,3 +25,7 @@ Run `node tests/sisters-wood.cjs`. Seven checks pass including a newly fixed cas
 ### Tracking regression during the island checks
 
 [S] In the seed 905357006 controller run, Eagle Eye acquired the deer and then a passing dove replaced it. The recorder supports five ground species and the selector used to accept every animal. [G] In 055zjx share one eligibility check between the recorder and selector. Birds retain wildlife marks. Build and syntax pass. Rerun eagle-eye.cjs on the same seed to confirm trail retention and experience.
+
+### Performance and file review
+
+Added the captured facial layers for listening, fear and the challenge, and Lisuna’s existing nonverbal pain take for the single impact. The Keilan mutter in the archive carries a different meaning from the supplied line, so do not silently substitute it. Build and bundle syntax passed. The file check found 1,218 readable gameplay paths at this checkpoint, valid JSON and intact ZIP and DOCX containers. Leave same-content runtime copies in place. AGENTS.md records the script library workflow. Use the script branch catalog to navigate the project.

@@ -102,7 +102,7 @@ HH.woodStage=(()=>{
     root.append(ui);
     const sub=ui.querySelector('output'),name=sub.firstChild,words=name.nextSibling,gloss=sub.lastChild;
     const [button,low]=ui.querySelectorAll('button');
-    let action=null,shot=null,cut=false,offset=0,pan=0,tilt=0,lastLine=-1;
+    let action=null,shot=null,cut=false,pan=0,tilt=0;
     const api={touchY:false,touchRT:false,get shot(){return shot?.id},get score(){return sound.score}};
     button.onpointerdown=e=>{
       e.stopPropagation();button.setPointerCapture(e.pointerId);
@@ -118,7 +118,7 @@ HH.woodStage=(()=>{
       name.textContent='Lisuna';words.textContent=text;gloss.textContent='';sub.hidden=false;
     }
     function cue(i){
-      lastLine=i;shot=null;cut=false;lensWeight=0;sub.hidden=true;
+      shot=null;cut=false;lensWeight=0;sub.hidden=true;
       const row=script[i];
       if(row){
         name.textContent=row[1]+(row[2]?' · Castilian':' · Keilan');
@@ -128,6 +128,7 @@ HH.woodStage=(()=>{
       if(i===1)sound.effect('water-hand',H,.51,14);
       if(i===7)sound.music('Hesa',17.8);
       if(i===12)sound.music('Tavi',6.4,.19);
+      if(i===0)HH.lisunaVoice?.warm(["hurt_minor"]);
       if(i===18)sound.effect('swish',H,.35);
       if(i===26||i===36||i===37)sound.music();
       if(i===40)sound.music('danger',10,.26);
@@ -173,7 +174,8 @@ HH.woodStage=(()=>{
       if(Math.hypot(x-P.x,z-P.z)>.55)player.eyes16=false;
     }
     function draw(h,phase,i,age,t,len,grab,attack){
-      const player=C117.cast.find(a=>a.who==='Lisuna');
+      let player;
+      for(const a of C117.cast)if(a.who==='Lisuna'){player=a;break}
       direct(h,player,i,t,len);
       const talking=script[i]?.[1],rise=phase==='WARNING'||phase==='NAMES'||phase==='GRAB_REACTION'||w.crewArrived;
       const sick=phase==='DORMANT'||phase==='AMBIENT',walking=phase==='FLEE'||phase==='ESCORT'||phase==='FOLLOWING'||phase==='CONFRONT'||phase==='DISCOVERED'||phase==='SPOTTED';
@@ -188,6 +190,11 @@ HH.woodStage=(()=>{
         if(grab){player.pose=age<1.48?'reachWood':'stagger16';player.k=age<1.48?ease(age/.4):ease((2.19-age)/.7)}
       }
       H.talk=talking==='Hesa'&&!sub.hidden;T.talk=talking==='Tavi'&&!sub.hidden;
+      // Captured fear tightens Hesa's expression before she goes quiet.
+      // Leave jaw and lips to the speaking rig on voiced beats.
+      HH.encounterTakes.face(H,rise?'scared':i===5?'mad':'sad',age,rise?.86:.43,0);
+      HH.encounterTakes.face(T,grab||i===17?'mad':sick?'sad':'scared',age+.79,sick?.72:.63,0);
+      if(player&&!player.eyes16)HH.encounterTakes.face(player,i===25?'sad':'mad',age,.38,0);
       C117.hid.push(H.e,T.e);C117.cast.push(H,T);
       if(phase==='WARNING'||phase==='NAMES'||phase==='GRAB_REACTION'||w.crewArrived){
         G.talk=talking==='Crewman'||talking==='Man';
@@ -197,11 +204,11 @@ HH.woodStage=(()=>{
         c117Cast('Diego',R.x,R.y,R.z,R.yaw,R.mvf?null:'watch',R);
       }
     }
-    function close(){sound.close();ui.remove();lensWeight=0}
+    function close(){sound.close();HH.lisunaVoice?.stop();ui.remove();lensWeight=0}
     return Object.assign(api,{draw,close,cue,tick,prompt,clue,
       foot:a=>sound.effect('step-leaves',a,.28,10),
       warn(){sound.music();sound.effect('step-grass-run',G,.67,21);clue('[ A man calls from the trail. ]')},
-      smack:()=>sound.effect('fist-light',T,.38),blade:()=>sound.effect('blade',G,.38),
+      smack(){sound.effect('fist-light',T,.38);HH.lisunaVoice?.cue('hurt_minor',true)},blade:()=>sound.effect('blade',G,.38),
       follow:()=>sound.music('Withheld',32,.11),answer:()=>sound.music('Tavi',4.1,.17)});
   }
   return stage;
