@@ -50,6 +50,20 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       // A pad that can rumble, so the rope's rumble is measured where the game sends it.
       const id2=setInterval(()=>{if(window.__pad){clearInterval(id2);window.__rumbles=[];window.__pad.vibrationActuator={playEffect:(t,o)=>{window.__rumbles.push(o);return Promise.resolve()}}}},10);
     });
+    // Only the shot checklist freezes a cue for software screenshots. An
+    // interrupted audio device by itself must let the live scene continue.
+    if(PART==='memory')await ctx.addInitScript(()=>{
+      const id=setInterval(()=>{
+        if(!window.__fix111)return;
+        clearInterval(id);
+        __fix111.ev(`const originalMemory=HH.ralenaMemory.create;
+          HH.ralenaMemory.create=function(island){
+            const memory=originalMemory(island),step=memory.step;
+            memory.step=dt=>{if(!window.__holdShot)step(dt)};
+            return memory;
+          }`);
+      },10);
+    });
     const page=await ctx.newPage(),errors=[];
     page.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});
     page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text())){console.log(m.text());errors.push(m.text())}});
@@ -140,7 +154,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       const cut=async(t,id)=>{
         await page.waitForFunction(k=>__fix111.ev('HH.birthday16.trace().memory.clock')>=k,t,{timeout:100000});
         // Slow software screenshots must not move later captions onto an earlier shot.
-        await ev('AC.suspend()');
+        await ev('window.__holdShot=true;AC.suspend()');
         await shot('memory-'+id.split(' ')[0]);
         assert.equal((await meal()).memory.shot,id);
         const cast=await J('C117.cast.map(p=>[p.who,originalWearPerson(p.dna),p.dna.wear120Nat,p.dna.hhOriginalMarried])');
@@ -150,7 +164,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         }
         if(id==='struggle')assert.equal(cast.filter(c=>c[0].startsWith('Pale ')).length,5);
         assert.equal(await ev('gl.getError()'),0);
-        await ev('AC.resume()');
+        await ev('AC.resume().then(()=>window.__holdShot=false)');
         console.log(id,await meal(),await ev('C117.cast.map(a=>a.who)'),await ev('gl.getError()'));
       };
       const body=await ev('[P.x,P.y,P.z,P.yaw]');
