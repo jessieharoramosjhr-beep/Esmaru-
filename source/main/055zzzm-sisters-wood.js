@@ -116,9 +116,9 @@ HH.sistersWood=(()=>{
       crewArrived:false,observedRoute:false,camp:false,holding:false,terminalReason:null,fate:null,memories:{},failures:0};
     const road=path(site.hand,site.watch),water=path(site.source,site.hand);
     if(!road||!water)return null;
-    return active=run(ctx,id,w,women,road,water);
+    return active=run(ctx,id,w,women,road,water,L);
   }
-  function run(ctx,id,w,women,road,water){
+  function run(ctx,id,w,women,road,water,L){
     const {seat,hand,tree,source,landing,watch}=w.site;
     const {hesa,tavi}=women,guard={who:'Gil'},rear={who:'Diego'};
     const at=(q,p)=>{q.x=p.x;q.y=p.y;q.z=p.z};
@@ -338,7 +338,7 @@ HH.sistersWood=(()=>{
           show.prompt(open?'Hold RT / F · Confront':null);
           hold=rt&&open?hold+dt:0;
           if(hold>=.72){show.prompt(null);challenge();return}
-          if(alert&&!spotted){
+          if(alert&&(!spotted||phase==='FOLLOWING')){
             if(following){w.spotted=true;distance=Math.min(distance,last);face(rear,P);enter('SPOTTED',37);return}
             arrive(true);return;
           }
@@ -354,7 +354,7 @@ HH.sistersWood=(()=>{
         if(distance%15>13)face(tavi,P);
         if(phase==='ESCORT'){
           if(canSee&&speed>.45&&Math.hypot(P.x-originX,P.z-originZ)>1.65&&dist(P,hesa)<19)track+=dt;
-          if(track>.65){w.observedRoute=true;enter('FOLLOWING');show.follow()}
+          if(track>.65){seen=0;alert=false;w.observedRoute=true;enter('FOLLOWING');show.follow()}
           else if(age>8&&!staying){staying=true;show.answer()}
           else if(age>13)end('RESOLVED',spotted?'visible':'witnessed');
         }else{
@@ -419,7 +419,8 @@ HH.sistersWood=(()=>{
       if(old==='FOLLOWING')show.follow();
     }else if(old==='FLEE'){phase=old;cue(36)}
     else if(old!=='DORMANT'){phase=w.encounterState='NAMES';approach=Math.min(last,14);cue(26)}
-    const bearing=Math.atan2(hand.x-P.x,hand.z-P.z);
+    const start=(id==='spring'?L?.gate:L?.dara)||P;
+    const bearing=Math.atan2(hand.x-start.x,hand.z-start.z);
     const dir=['south','southeast','east','northeast','north','northwest','west','southwest'][(Math.round(bearing*4/Math.PI)+8)%8];
     const hint='My dragon tree is to the '+dir+'. I still have time.';
     function draw(h){if(!closed&&dist(P,hesa)<40)show.draw(h,phase,line,age,elapsed,duration,grab,attack)}
