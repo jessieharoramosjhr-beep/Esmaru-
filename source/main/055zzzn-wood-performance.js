@@ -1,0 +1,208 @@
+// The Sisters | performance on the live island, see docs/THE-SISTERS.md.
+// Sister bodies belong to the saved cast. Poses are rig layers over the shared walk.
+HH.woodStage=(()=>{
+  const cup={m:'cup',hand:'r',off:[0,-.04,0]},blade={m:'steel16',hand:'r',rot:[1.48,0,0]};
+  const unit=x=>clamp(x,0,1),ease=x=>unit(x)**2*(3-2*unit(x));
+  const angle=x=>Math.atan2(Math.sin(x),Math.cos(x));
+  Object.assign(C117_POSE,{
+    sickWood(a,d,k,t){
+      C117_POSE.sit(a,d);
+      a.T1[0]=-.25-.38*k+.04*Math.sin(t*5);a.H1[0]=-.24-.21*k;a.H1[1]=.32;
+      a.la=-.52;a.lz=-.34;a.lf=.24;a.ra=.44;a.rf=1.65;a.rz=.16;
+    },
+    drinkWood(a,d,k,t){
+      C117_POSE.sit(a,d);a.H1[0]=.14*k;a.T1[0]=-.07;
+      a.ra=.59+.27*k;a.rf=1.1+.91*k;a.rz=.08+.025*Math.sin(t*10);a.lf=.44;
+    },
+    crownWood(a,d,k,t){
+      a.T1[0]=.04*k;a.H1[0]=.33*k;a.H1[1]=.16;
+      a.ra=.27+1.86*k;a.rf=.54-.24*k;a.rz=.18+Math.sin(t*2)*.12*k;
+      a.la=.16;a.lf=.76;a.lz=-.18;
+    },
+    reachWood(a,d,k){
+      a.ra=.2+1.21*k;a.rf=.68-.43*k;a.rz=.14;a.T1[0]=-.22*k;
+      a.la=-.13;a.lz=-.26;a.lf=.24;
+    },
+    fendWood(a,d,k){
+      a.ra=.55+k*1.23;a.rf=.92-.68*k;a.rz=.87-k*.79;
+      a.T1[1]=.48-.8*k;a.T1[0]=-.26*k;a.la=.14;a.lz=-.49;a.lf=.49;
+    },
+    muteWood(a,d,k,t){
+      a.T1[0]=-.12+.025*Math.sin(t*4);a.H1[0]=-.31+.21*k;
+      a.la=.17;a.lf=1.26;a.lz=-.09;a.ra=.25;a.rf=.97;a.rz=.12;
+    },
+    sleeveWood(a,d,k,t){
+      a.H1[0]=-.14;a.la=.21+.86*k;a.lz=-.39+.02*Math.sin(t*13);a.lf=.64;
+      a.ra=.14;a.rf=.82;a.rz=.13;
+    }
+  });
+  // Scope the lens to the authored views. Never edit the player's FOV.
+  let lensWeight=0,fov=0;
+  const base=camFovY;
+  camFovY=function(asp){
+    const live=base.apply(this,arguments);
+    return live+((fov+(asp<1?14:0))*Math.PI/180-live)*lensWeight;
+  };
+  function mix(island){
+    const effects=new Map(),tracks=new Map();
+    let wanted='',length=0,level=0,current='',paused=false;
+    function effect(key,q,volume=.45,range=9){
+      if(!S.volume||document.hidden)return;
+      let v=effects.get(key);
+      if(!v){
+        v=island.mix.add(new Audio('audio/sfx/'+key+'.mp3'),q,range,volume);
+        effects.set(key,v);
+      }
+      v.q=q;v.vol=volume;v.range=range;
+      v.audio.currentTime=0;v.audio.play().catch(()=>{});
+    }
+    function music(key='',seconds=0,volume=.23){
+      wanted=key;length=seconds;level=volume;
+    }
+    function mute(){
+      for(const v of effects.values())v.audio.pause();
+      for(const a of tracks.values())a.pause();
+    }
+    function visibility(){
+      paused=document.hidden;
+      if(paused)mute();
+      else if(current&&S.music)tracks.get(current).play().catch(()=>{});
+    }
+    document.addEventListener('visibilitychange',visibility);
+    function tick(dt,speech){
+      if(paused)return;
+      if(length>0&&(length-=dt)<=0)wanted='';
+      const next=S.music&&S.volume?wanted:'';
+      if(current){
+        const a=tracks.get(current);
+        const target=current===next?level*S.volume*(speech?.47:1):0;
+        a.volume+=clamp(target-a.volume,-dt*.92,dt*.55);
+        if(!target&&a.volume<.002){a.pause();current=''}
+      }
+      if(!current&&next){
+        let a=tracks.get(next);
+        if(!a){
+          a=new Audio('audio/music/'+(next==='danger'?'polished2/score-danger':'sisters/sisters'+next)+'.m4a');
+          tracks.set(next,a);
+        }
+        current=next;a.volume=0;a.currentTime=0;a.play().catch(()=>{});
+      }
+    }
+    function close(){
+      document.removeEventListener('visibilitychange',visibility);mute();
+      for(const v of effects.values())island.mix.remove(v);
+    }
+    return {effect,music,tick,close,get score(){return current}};
+  }
+  function stage(ctx,w,H,T,G,R,script){
+    const sound=mix(ctx.island),ui=document.createElement('div');
+    const root=ctx.el('nav').closest('#lisunaNight').parentElement;
+    ui.id='wood16';
+    ui.innerHTML='<style>#wood16{position:absolute;inset:0;pointer-events:none;color:#fff3df;text-shadow:0 1px 4px #000;font:clamp(15px,2.1vw,22px)/1.32 Georgia,serif}#wood16 output{display:block;text-align:center;position:absolute;bottom:7%;left:6%;right:6%;padding:9px 5%;background:linear-gradient(90deg,transparent,#100e0de6 16%,#100e0de6 84%,transparent)}#wood16 small{display:block;color:#ffda9d;font:600 10px/1.65 system-ui;text-transform:uppercase;letter-spacing:.16em}#wood16 span{display:block;color:#eddfc8;font-size:.85em}#wood16 nav{position:absolute;right:3%;top:8%;display:flex;gap:6px}#wood16 button{background:#19140fda;color:#fff0ce;border:1px solid #ffe5ad78;font:600 14px system-ui;padding:9px;touch-action:none;pointer-events:auto}#wood16 [hidden]{display:none}</style><output aria-live="polite" hidden><small></small><div></div><span></span></output><nav><button hidden></button><button hidden>Crouch</button></nav>';
+    root.append(ui);
+    const sub=ui.querySelector('output'),name=sub.firstChild,words=name.nextSibling,gloss=sub.lastChild;
+    const [button,low]=ui.querySelectorAll('button');
+    let action=null,shot=null,cut=false,offset=0,pan=0,tilt=0,lastLine=-1;
+    const api={touchY:false,touchRT:false,get shot(){return shot?.id},get score(){return sound.score}};
+    button.onpointerdown=e=>{
+      e.stopPropagation();button.setPointerCapture(e.pointerId);
+      if(action?.includes('RT'))api.touchRT=true;else api.touchY=true;
+    };
+    button.onlostpointercapture=()=>{api.touchRT=false};
+    low.onpointerdown=e=>{e.stopPropagation();crouch111(!CB.crouch)};
+    function prompt(text){
+      if(text===action)return;
+      action=text;button.textContent=text||'';button.hidden=!text;
+    }
+    function clue(text){
+      name.textContent='Lisuna';words.textContent=text;gloss.textContent='';sub.hidden=false;
+    }
+    function cue(i){
+      lastLine=i;shot=null;cut=false;lensWeight=0;sub.hidden=true;
+      const row=script[i];
+      if(row){
+        name.textContent=row[1]+(row[2]?' · Castilian':' · Keilan');
+        words.textContent=row[2]||row[3];gloss.textContent=S.captions===false?'':row[2]?row[3]:'';
+        sub.hidden=false;
+      }
+      if(i===1)sound.effect('water-hand',H,.51,14);
+      if(i===7)sound.music('Hesa',17.8);
+      if(i===12)sound.music('Tavi',6.4,.19);
+      if(i===18)sound.effect('swish',H,.35);
+      if(i===26||i===36||i===37)sound.music();
+      if(i===40)sound.music('danger',10,.26);
+    }
+    function tick(dt,i,t,len,phase){
+      low.hidden=!navigator.maxTouchPoints||phase==='CONFRONT';
+      if(i>=0){
+        const a=i===26||script[i][1]==='Crewman'?G:script[i][1]==='Lisuna'?P:script[i][1]==='Hesa'?H:T;
+        sub.hidden=Math.hypot(a.x-P.x,a.z-P.z)>(i===26?33:24)||t>len-(i===32?2.25:i===28?1.9:.27);
+      }
+      sound.tick(dt,!sub.hidden);
+    }
+    // Hold an axis, use the active lens as the entry and exit, and cache the
+    // spatial solve. Moving away cancels the shot without steering Lisuna.
+    function solve(i){
+      const grab=i===18,reverse=i===10||i===25,wide=i===6||i===12||grab;
+      const q=reverse?P:i===17?T:i===40?G:H;
+      const yaw=c117Yaw(P.x-H.x,P.z-H.z);
+      const mx=wide?(H.x+T.x+P.x)/3:q.x,mz=wide?(H.z+T.z+P.z)/3:q.z;
+      const height=q.y+(wide?(i===12?1.76:1.02):q===T?.92:1.35);
+      const range=wide?(grab?2.38:3.45):1.54;
+      const axis=reverse?Math.PI-.64:wide?1.23:.46;
+      for(const turn of [0,.28,-.28,.54,-.42]){
+        const a=yaw+axis+turn,x=mx-Math.sin(a)*range,z=mz-Math.cos(a)*range,y=q.y+(grab?1.29:1.47);
+        if(c117Gy(x,z)>y-.4||lisunaLensRoom(x,y,z)<.15||lisunaTrunkBetween(x,z,mx,mz)
+            ||!lawLOS(x,y,z,mx,height,mz)||lisunaGrowthBetween(x,y,z,mx,height,mz))continue;
+        if(!reverse&&!wide&&Math.hypot(x-P.x,z-P.z)<.67)continue;
+        return {id:i,x,y,z,yaw:c117Yaw(mx-x,mz-z),pitch:Math.atan2(height-y,range),px:P.x,pz:P.z};
+      }
+    }
+    function direct(h,player,i,t,len){
+      lensWeight=0;
+      if(S.reduce||CB.crouch||!player||!player.eyes16||Math.hypot(H.x-P.x,H.z-P.z)>4.4)return;
+      if(i!==6&&i!==7&&i!==10&&i!==12&&i!==15&&i!==17&&i!==18&&i!==25&&i!==40)return;
+      if(!cut){cut=true;shot=solve(i);pan=P.yaw;tilt=P.pitch}
+      if(!shot||Math.hypot(P.x-shot.px,P.z-shot.pz)>.5)return;
+      const a=shot,l=h.lens,u=ease(Math.min(t,len-t)/.35);
+      const x=l.x+(a.x-l.x)*u,y=l.y+(a.y-l.y)*u,z=l.z+(a.z-l.z)*u;
+      if(u<1&&(coll(x,y,z,.09,.11)||lisunaLensRoom(x,y,z)<0))return;
+      l.x=x;l.y=y;l.z=z;l.yaw+=angle(a.yaw-l.yaw+clamp(angle(P.yaw-pan),-.37,.37))*u;
+      l.pitch+=(a.pitch-l.pitch+clamp(P.pitch-tilt,-.23,.23))*u;
+      fov=i===6||i===12?44:i===18?41:31;lensWeight=u;
+      if(Math.hypot(x-P.x,z-P.z)>.55)player.eyes16=false;
+    }
+    function draw(h,phase,i,age,t,len,grab,attack){
+      const player=C117.cast.find(a=>a.who==='Lisuna');
+      direct(h,player,i,t,len);
+      const talking=script[i]?.[1],rise=phase==='WARNING'||phase==='NAMES'||phase==='GRAB_REACTION'||w.crewArrived;
+      const sick=phase==='DORMANT'||phase==='AMBIENT',walking=phase==='FLEE'||phase==='ESCORT'||phase==='FOLLOWING'||phase==='CONFRONT'||phase==='DISCOVERED'||phase==='SPOTTED';
+      const sway=Math.sin(unit(t/Math.max(.01,len))*Math.PI);
+      H.pose=H.mvf?null:grab?'stagger16':w.crewArrived?'muteWood':i>=12&&i<=15?'crownWood':'watch';
+      H.k=grab?Math.sin(unit(age/2.2)*Math.PI):i===32?sway:i===12?ease(t):i===13||i===14?1:i===15?1-ease(t):0;
+      T.pose=walking?'sleeveWood':grab?'fendWood':rise?'sleeveWood':sick?'sickWood':'drinkWood';
+      T.k=walking||rise?grab?ease((age-1.14)/.33)*ease((1.76-age)/.28):1:sick?(i===3?sway:.2):i===17?0:.72+.18*sway;
+      H.held=sick?cup:null;T.held=!sick&&!rise&&!walking?cup:null;
+      if(player){
+        player.talk=talking==='Lisuna'&&!sub.hidden;
+        if(grab){player.pose=age<1.48?'reachWood':'stagger16';player.k=age<1.48?ease(age/.4):ease((2.19-age)/.7)}
+      }
+      H.talk=talking==='Hesa'&&!sub.hidden;T.talk=talking==='Tavi'&&!sub.hidden;
+      C117.hid.push(H.e,T.e);C117.cast.push(H,T);
+      if(phase==='WARNING'||phase==='NAMES'||phase==='GRAB_REACTION'||w.crewArrived){
+        G.talk=talking==='Crewman'||talking==='Man';
+        G.pose=G.mvf?null:phase==='CONFRONT'?'reachWood':'watch';G.k=attack?1:.44;
+        G.held=phase==='CONFRONT'?blade:null;
+        c117Cast('Gil',G.x,G.y,G.z,G.yaw,G.pose,G);
+        c117Cast('Diego',R.x,R.y,R.z,R.yaw,R.mvf?null:'watch',R);
+      }
+    }
+    function close(){sound.close();ui.remove();lensWeight=0}
+    return Object.assign(api,{draw,close,cue,tick,prompt,clue,
+      foot:a=>sound.effect('step-leaves',a,.28,10),
+      warn(){sound.music();sound.effect('step-grass-run',G,.67,21);clue('[ A man calls from the trail. ]')},
+      smack:()=>sound.effect('fist-light',T,.38),blade:()=>sound.effect('blade',G,.38),
+      follow:()=>sound.music('Withheld',32,.11),answer:()=>sound.music('Tavi',4.1,.17)});
+  }
+  return stage;
+})();

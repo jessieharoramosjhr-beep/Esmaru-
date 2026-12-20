@@ -104,5 +104,328 @@ HH.sistersWood=(()=>{
     }
     return null;
   }
-  return {script,cast,path,locate};
+  let active=null;
+  function start(ctx,id,L,dry,reachable){
+    const {island,story}=ctx;
+    if(story.wood?.terminalReason)return null;
+    const women=cast();if(!women)return null;
+    const refugePlan=story.wood?.refugePlan||HH.firstEncounter.locate(island,L,dry,reachable);
+    const site=story.wood?.site||locate(refugePlan.refuge,L,dry);
+    if(!site)return null;
+    const w=story.wood??={refugePlan,site,encounterState:'DORMANT',ambientPlayed:false,grabAttempted:false,
+      crewArrived:false,observedRoute:false,camp:false,holding:false,terminalReason:null,fate:null,memories:{},failures:0};
+    const road=path(site.hand,site.watch),water=path(site.source,site.hand);
+    if(!road||!water)return null;
+    return active=run(ctx,id,w,women,road,water);
+  }
+  function run(ctx,id,w,women,road,water){
+    const {seat,hand,tree,source,landing,watch}=w.site;
+    const {hesa,tavi}=women,guard={who:'Gil'},rear={who:'Diego'};
+    const at=(q,p)=>{q.x=p.x;q.y=p.y;q.z=p.z};
+    const face=(a,b)=>a.yaw=c117Yaw(b.x-a.x,b.z-a.z);
+    const look=(a,b)=>((a.x-b.x)*Math.sin(a.yaw)+(a.z-b.z)*Math.cos(a.yaw))/Math.max(.01,dist(a,b));
+    const last=road.length-1,wet=water.length-1;
+    // Phase snapshots store facts, never a held button, foot lock, audio or camera.
+    const old=w.encounterState,from=w.resume;
+    let phase='DORMANT',age=0,line=-1,elapsed=0,duration=0,away=0,blind=0,seen=0;
+    let approach=Math.min(22,last),distance=0,home=Math.max(0,wet-12),retreat=0,track=0;
+    let wait=0,prevY=true,prevRT=true,hold=0,acc=0,closed=false,scanned=0,staying=false,step=-1;
+    let grab=false,spotted=false,alert=false,canSee=false,watched=false,blocked=false,attack=false;
+    let originX=P.x,originZ=P.z,trail=null,contact=null,point=null;
+    const visible=(a,b,height)=>lawLOS(a.x,a.y+(a===P&&CB.crouch?.85:1.32),a.z,b.x,b.y+height,b.z)
+      &&!lisunaTrunkBetween(a.x,a.z,b.x,b.z);
+    function onPath(q,route,d,sign,speed){
+      d=clamp(d,0,route.length-1);
+      const i=d|0,a=route[i],b=route[Math.min(route.length-1,i+1)],k=d-i;
+      q.x=a.x+(b.x-a.x)*k;q.y=a.y+(b.y-a.y)*k;q.z=a.z+(b.z-a.z)*k;
+      const ahead=route[clamp(Math.round(d+sign*1.35),0,route.length-1)];
+      if(dist(q,ahead)>.01)face(q,ahead);
+      q.spd=speed;q.mvf=Math.min(1,speed/1.45);q.anim=d*sign*4.5;
+    }
+    function present(){
+      at(hesa,hand);at(tavi,seat);face(hesa,tavi);face(tavi,hesa);
+      onPath(guard,road,approach,-1,0);onPath(rear,road,approach+2,-1,0);
+    }
+    present();onPath(hesa,water,home,1,0);
+    const show=HH.woodStage(ctx,w,hesa,tavi,guard,rear,script);
+    const busy=()=>!closed&&phase!=='DORMANT';
+    function save(){
+      w.resume={x:P.x,y:P.y,z:P.z,yaw:P.yaw};
+      w.escortDistance=distance;
+      ctx.checkpoint(id);
+    }
+    function memory(actor,event,txt){
+      const key=actor.dna.uid,book=w.memories[key]??={};
+      if(book[event])return;
+      book[event]=txt;remember68(actor.e,'wood.'+event,txt,0);
+    }
+    function heard(){
+      if(dist(hesa,P)<18)memory(hesa,'heard','In the trees a girl swore in Keilan. I answered her.');
+      if(dist(tavi,P)<15)memory(tavi,'heard','I heard a girl speaking Keilan near the water cup.');
+    }
+    function cue(i){
+      line=i;elapsed=0;
+      const row=script[i];
+      duration=row?Math.max(2.25,1.55+Math.max(row[2]?.length||0,row[3].length)*.063):0;
+      if(i===5){heard();duration+=.55}
+      if(i===32)duration+=2.35; // Hesa draws breath, cannot answer.
+      if(i===18)duration=1.74;
+      if(i===19)duration=2.45;
+      if(i===28)duration+=2;
+      if(i===25)duration+=1;
+      if(i===6){
+        memory(hesa,'talk','She wanted to know who I was.');
+        memory(tavi,'talk','She asked us where we came from.');
+      }
+      show.cue(i);
+    }
+    function enter(next,i=-1){
+      phase=w.encounterState=next;age=away=hold=0;
+      cue(i);
+      if(next!=='DORMANT')save();
+    }
+    function end(next,reason){
+      if(w.terminalReason)return;
+      w.terminalReason=reason;w.encounterState=phase=next;
+      save();close();
+    }
+    function close(finished){
+      if(closed)return;
+      if(finished&&!w.terminalReason){end('MISSED','day-ended');return}
+      closed=true;show.close();active=null;
+      if(trail){trail.freeze=false;trail.wood=false;trail.hint='Go to the marker when you are ready.'}
+    }
+    function warning(){
+      w.safe={x:P.x,y:P.y,z:P.z};
+      approach=Math.min(last,22);
+      enter('WARNING');show.warn();
+    }
+    function names(){
+      hesa.spd=hesa.mvf=tavi.spd=tavi.mvf=0;
+      present();enter('NAMES',26);
+    }
+    function arrive(detected){
+      w.crewArrived=true;spotted=detected;
+      if(detected){
+        w.exposed=true;
+        if(dist(tavi,P)<10&&visible(tavi,P,1))memory(tavi,'denied','I told him we did not know her.');
+      }
+      enter('ARRIVAL',detected?37:29);
+    }
+    function moveParty(d,speed){
+      onPath(guard,road,d+1.7,1,speed);onPath(rear,road,d-1.9,1,speed);
+      onPath(hesa,road,d,1,speed);onPath(tavi,road,d-.76,1,speed);
+    }
+    function escort(){
+      distance=0;originX=P.x;originZ=P.z;
+      enter('ESCORT');
+    }
+    function challenge(){
+      for(const a of [hesa,tavi])if(dist(a,P)<13&&visible(a,P,1))memory(a,'challenged',
+        a===hesa?'The girl stood up to him. I reached for my sister.':'I begged the girl to go.');
+      face(guard,P);face(rear,P);
+      enter('CONFRONT',40);
+    }
+    function retry(){
+      Object.assign(w,{encounterState:'NAMES',crewArrived:false,resume:w.safe,escortDistance:0,exposed:false});
+      ctx.checkpoint(id);
+    }
+    function skip(){w.encounterState='RESOLVED';w.terminalReason='skipped';ctx.checkpoint(id)}
+    function next(){
+      if(line<0)return;
+      switch(line){
+        case 5:cue(-1);break;
+        case 17:warning();break;
+        case 25:names();break;
+        case 28:arrive(alert);break;
+        case 35:case 39:escort();break;
+        case 36:end('FLED_MISSED','left');break;
+        case 42:
+          w.defeat=attack?'death':'capture';w.failures++;
+          enter('FAILED');break;
+        default:cue(line+1);
+      }
+    }
+    function scan(){
+      const height=CB.crouch?.88:1.4,cover=CB.crouch&&lisunaLensRoom(P.x,P.y+.78,P.z)<0;
+      canSee=dist(P,hesa)<24&&look(P,hesa)>.32&&visible(P,hesa,1.24);
+      watched=false;blocked=cover;
+      for(const a of [guard,rear]){
+        const r=dist(a,P);
+        if(r>16||!visible(a,P,height))continue;
+        if(r<1.65||(!cover&&look(a,P)>.23&&r<(CB.crouch?7:14)))watched=true;
+      }
+    }
+    function startGrab(){
+      // Only converge on contact if both surfaces and the space between are clear.
+      w.grabAttempted=true;grab=true;
+      memory(hesa,'pulled','She tried to pull me away by the arm.');
+      if(visible(tavi,P,1.3))memory(tavi,'danger','She took Hesa by the arm. They would beat us for leaving.');
+      const r=Math.max(.01,dist(P,hand)),k=Math.min(.7,Math.max(0,r-.63))/r;
+      contact={x:hand.x+(P.x-hand.x)*k,z:hand.z+(P.z-hand.z)*k,y:hand.y};
+      const d=Math.max(.01,dist(P,seat)),u=Math.max(0,d-.69)/d;
+      point={x:seat.x+(P.x-seat.x)*u,z:seat.z+(P.z-seat.z)*u,y:seat.y};
+      if(coll(point.x,point.y+.04,point.z,.22,1.44))point=seat;
+      enter('GRAB_REACTION',18);
+    }
+    function shift(a,b,c,k){
+      a.x=b.x+(c.x-b.x)*k;a.z=b.z+(c.z-b.z)*k;
+    }
+    function stepScene(dt,tap,rt,edge){
+      age+=dt;elapsed+=dt;
+      const r=dist(P,hand),speed=Math.hypot(P.vx,P.vz);
+      const pre=phase==='ACTIVE'||phase==='WARNING'||phase==='GRAB_REACTION'||phase==='NAMES'||phase==='ARRIVAL';
+      const following=phase==='ESCORT'||phase==='FOLLOWING';
+      const threat=following||phase==='ARRIVAL';
+      if(phase==='DORMANT'){
+        if(r>17||Math.abs(P.y-hand.y)>8)return;
+        w.ambientPlayed=true;enter('AMBIENT',0);
+      }
+      if(phase==='AMBIENT'){
+        if(r>22){end('MISSED','walked-past');return}
+        home=Math.min(wet,home+dt*1.27);
+        onPath(hesa,water,home,1,home<wet?1.27:0);
+        if(home===wet)face(hesa,line===5||line<0?P:tavi);
+        const talk=line<0&&Math.min(r,dist(P,tavi))<3.35&&Math.abs(P.y-hand.y)<1.5&&
+          (visible(P,hesa,1.26)||visible(P,tavi,.8));
+        show.prompt(talk?'Y / E · Speak':null);
+        if(talk&&tap){show.prompt(null);enter('ACTIVE',6);return}
+        if(age>100){end('MISSED','passed');return}
+      }
+      if(pre&&(!grab||age>2.25)){
+        away=r>20?away+dt:0;
+        if(away>2.65){
+          for(const a of [hesa,tavi])if(visible(a,P,1.2))memory(a,'left',a===hesa?'I watched her go.':'The girl left us on the path.');
+          enter('FLEE',36);show.prompt(null);return;
+        }
+      }
+      if(phase==='FLEE'){
+        onPath(hesa,water,wet-age*3.4,-1,3.4);onPath(tavi,water,wet-age*3.4+.84,-1,3.4);
+      }
+      if(phase==='ACTIVE'){
+        face(hesa,line>=12&&line<=15?tree:P);face(tavi,line>=12?guard:hesa);
+      }
+      if(phase==='WARNING'||phase==='GRAB_REACTION'||phase==='NAMES'){
+        approach=Math.max(phase==='NAMES'?2:14,approach-dt*(phase==='NAMES'?1.48:.82));
+        onPath(guard,road,approach,-1,approach>2?.9:0);onPath(rear,road,approach+1.8,-1,approach>2?.9:0);
+        face(hesa,P);face(tavi,guard);
+        if(phase==='WARNING'){
+          const can=!w.grabAttempted&&r<=1.42&&r>.32&&Math.abs(P.y-hand.y)<.52&&look(P,hesa)>.36&&visible(P,hesa,1.14);
+          show.prompt(can?'Y / E · Take Hesa’s arm':null);
+          if(can&&tap){show.prompt(null);startGrab();return}
+          if(age>=4.5){show.prompt(null);names();return}
+        }else if(grab){
+          const pull=clamp(age/.62,0,1)*clamp((2.12-age)/.53,0,1);
+          shift(hesa,hand,contact,pull);shift(tavi,seat,point,clamp((age-.44)/.85,0,1)*clamp((2.19-age)/.55,0,1));
+          face(tavi,P);
+          if(age>=1.46&&!w.struck){w.struck=true;show.smack()}
+          if(age>=2.22){grab=false;present()}
+        }else if(phase==='NAMES'){
+          face(hesa,guard);face(tavi,line===28?P:guard);
+        }
+      }
+      if((phase==='NAMES'||threat)&&((scanned-=dt)<=0)){
+        scan();scanned=.12;
+      }
+      if(phase==='NAMES'||threat){
+        const range=Math.min(dist(P,guard),dist(P,rear));
+        if(speed>3&&range<11)wait=1.65;
+        if(wait>0){wait-=dt;face(rear,P)}
+        seen=clamp(seen+(watched?dt:-dt*2),0,1);
+        alert=seen>.45;
+        if(threat){
+          const open=range<6.4&&Math.abs(P.y-guard.y)<2.2&&visible(P,guard,1.2)&&look(P,guard)>.24;
+          show.prompt(open?'Hold RT / F · Confront':null);
+          hold=rt&&open?hold+dt:0;
+          if(hold>=.72){show.prompt(null);challenge();return}
+          if(alert&&!spotted){
+            if(following){w.spotted=true;distance=Math.min(distance,last);face(rear,P);enter('SPOTTED',37);return}
+            arrive(true);return;
+          }
+        }
+      }
+      if(phase==='ARRIVAL'){
+        face(guard,spotted?P:hesa);face(hesa,guard);face(tavi,guard);
+        if(line===34&&!w.exposed&&!w.grabAttempted)memory(tavi,'listened','I asked her to go. She let go of the idea of taking us.');
+      }
+      if(following){
+        distance=Math.min(last,distance+dt*(age<1.3?.84:1.61));
+        moveParty(distance,distance===last?0:1.61);
+        if(distance%15>13)face(tavi,P);
+        if(phase==='ESCORT'){
+          if(canSee&&speed>.45&&Math.hypot(P.x-originX,P.z-originZ)>1.65&&dist(P,hesa)<19)track+=dt;
+          if(track>.65){w.observedRoute=true;enter('FOLLOWING');show.follow()}
+          else if(age>8&&!staying){staying=true;show.answer()}
+          else if(age>13)end('RESOLVED',spotted?'visible':'witnessed');
+        }else{
+          if(!canSee)blind+=dt;else blind=0;
+          if(blind>11||dist(P,hesa)>35){end('RESOLVED','lost');return}
+          if(!w.camp&&canSee&&dist(hesa,watch)<16&&dist(P,landing)<29&&visible(P,landing,1.2)){
+            w.camp=true;show.clue('The canoe landing.');save();
+          }
+          if(distance>=last){
+            retreat+=dt;
+            if(canSee&&dist(P,watch)<16&&visible(P,watch,1.18)){
+              w.holding=true;enter('DISCOVERED');show.clue('They keep them by the watch.');return;
+            }
+            if(retreat>10)end('RESOLVED',w.camp?'camp':'lost');
+          }
+        }
+      }
+      if(phase==='SPOTTED'){
+        face(rear,P);
+        const near=dist(P,rear)<7&&visible(P,rear,1.15);
+        show.prompt(near?'Hold RT / F · Confront':null);
+        hold=near&&rt?hold+dt:0;
+        if(hold>=.72){show.prompt(null);challenge();return}
+        if(age>4.5){end('RESOLVED','spotted');return}
+      }
+      if(phase==='DISCOVERED'&&age>3.8){end('RESOLVED','holding');return}
+      if(phase==='CONFRONT'){
+        face(guard,P);face(rear,P);
+        show.prompt(age>.65?'RT / F · Strike again':null);
+        if(age>.65&&edge&&!attack){attack=true;show.blade()}
+        if(age<1.8)moveAside(dt);
+      }
+      if(line>=0&&elapsed>=duration)next();
+    }
+    function moveAside(dt){
+      retreat+=dt;onPath(hesa,road,distance+retreat*1.4,1,1.4);onPath(tavi,road,distance+retreat*1.4-.72,1,1.4);
+    }
+    function tick(dt,leg,b,held){
+      if(closed||document.hidden)return;
+      trail=leg;
+      if(from&&!restored){restored=true;if(Number.isFinite(from.yaw))P.yaw=from.yaw}
+      const y=!!b?.[3]||held.has('KeyE')||show.touchY,rt=!!b?.[7]||held.has('KeyF')||show.touchRT;
+      pressY||=y&&!prevY;pressRT||=rt&&!prevRT;prevY=y;prevRT=rt;show.touchY=false;
+      acc+=dt;
+      while(acc>=1/30&&!closed&&phase!=='FAILED'){
+        acc-=1/30;stepScene(1/30,pressY,rt,pressRT);pressY=pressRT=false;
+      }
+      if(closed)return;
+      leg.wood=busy();leg.freeze=grab||phase==='CONFRONT';
+      if(phase==='FAILED')return true;
+      if(!leg.wood)return;
+      const foot=Math.floor((phase==='AMBIENT'?home:phase==='ESCORT'||phase==='FOLLOWING'?distance:approach)*1.45);
+      if(foot!==step&&step>=0)show.foot(phase==='AMBIENT'?hesa:guard);
+      step=foot;
+      show.tick(dt,line,elapsed,duration,phase);
+    }
+    let pressY=false,pressRT=false,restored=false;
+    if(old==='AMBIENT'){phase=old;home=wet;face(hesa,P)}
+    else if(old==='ACTIVE'){phase=old;cue(6)}
+    else if(old==='ESCORT'||old==='FOLLOWING'||old==='DISCOVERED'||old==='SPOTTED'){
+      distance=w.escortDistance||0;phase=old;moveParty(distance,0);
+      if(old==='FOLLOWING')show.follow();
+    }else if(old==='FLEE'){phase=old;cue(36)}
+    else if(old!=='DORMANT'){phase=w.encounterState='NAMES';approach=Math.min(last,14);cue(26)}
+    const bearing=Math.atan2(hand.x-P.x,hand.z-P.z);
+    const dir=['south','southeast','east','northeast','north','northwest','west','southwest'][(Math.round(bearing*4/Math.PI)+8)%8];
+    const hint='My dragon tree is to the '+dir+'. I still have time.';
+    function draw(h){if(!closed&&dist(P,hesa)<40)show.draw(h,phase,line,age,elapsed,duration,grab,attack)}
+    function trace(){return {phase,line,age,elapsed,approach,distance,canSee,watched,blocked,grab,hesa:[hesa.x,hesa.y,hesa.z],guard:[guard.x,guard.y,guard.z],shot:show.shot,score:show.score}}
+    return {from,busy,tick,draw,close,trace,retry,skip,hint};
+  }
+  return {script,cast,path,locate,start,trace:()=>active?.trace(),cancel:()=>active?.close(),get quiet(){return !!active?.busy()}};
+
 })();

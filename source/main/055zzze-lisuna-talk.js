@@ -321,7 +321,7 @@ HH.lisunaTalk=(()=>{
       const own=o.tick,ownHold=o.hold;let lastDt=1/30;
       o.tick=function(dt,p,leg,path,i){
         lastDt=dt;
-        try{tick(dt,p,path,i)}catch(e){api.err=e.message;stop()}
+        try{if(leg.wood){if(R?.cur)cutOff("other")}else tick(dt,p,path,i)}catch(e){api.err=e.message;stop()}
         return own?.apply(this,arguments);
       };
       o.hold=function(){return !!ownHold?.()||(id!=='escort'&&busy(lastDt))};

@@ -652,19 +652,29 @@ HH.lisunaDays=(()=>{
     }
     // ---------- the free interval ----------
     function free(id,resume){
-      if(!resume)ctx.checkpoint(id);
       const kept=id==='spring',dest=kept?L.spring:L.gate;
       const site=L.aulinai;
-      ctx.travel(id,dest,{from:resume?(kept?L.gate:L.dara):null,free:true,chapter:kept?'THE THIRD DAY · YOUR TIME':'THE SECOND DAY · YOUR TIME',
+      const wood=HH.sistersWood?.start(ctx,id,L,dry,reachable);
+      if(!resume)ctx.checkpoint(id);
+      ctx.travel(id,dest,{from:resume?(wood?.from||(kept?L.gate:L.dara)):null,free:true,chapter:'THE SECOND DAY · YOUR TIME',
         goal:kept?'Meet Asha at the spring before dusk':'Be at Oren’s fold before first light',
-        hint:'The day is yours. Walk where you like. Go to the marker when you are ready.',tod:kept?.46:.52,reach:2.4,
-        cast(){if(walls()&&!kept&&dist(P,L.fold)<26)inside(null,'tied')},
-        tick(dt,P){
+        hint:wood?.hint||'The day is yours. Walk where you like. Go to the marker when you are ready.',tod:kept?.46:.52,reach:2.4,
+        hold:()=>wood?.busy(),cast(h){if(walls()&&!kept&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h)},
+        tick(dt,P,leg,route,i,b,held){
+          if(wood?.tick(dt,leg,b,held))return 'woodFail';
+          if(wood?.busy())return;
           // No marker and no hint: only a player who goes back to the black sand finds her.
           if(!site||story.strand)return;
           if(Math.hypot(P.x-site.x-.5,P.z-site.z-.5)<4.2&&lawLOS(P.x,P.y+1.4,P.z,site.x+.5,site.y+.3,site.z+.5))return 'strand';
         }
       },r=>{
+        wood?.close(!r);
+        if(r==='woodFail'){
+          const w=story.wood;
+          const choices=[['Retry from the warning',()=>{wood.retry();free(id,true)}]];
+          if(w.failures>=3)choices.push(['Let them go',()=>{wood.skip();free(id,true)}]);
+          return scene('Mission failed','Lisuna',w.defeat==='death'?'I lunged a second time. He had his blade out.':'He caught my wrist. The other man took my feet.','grief',choices);
+        }
         if(r==='strand')return strand(id);
         if(kept)spring();else dawn();
       });
@@ -723,7 +733,7 @@ HH.lisunaDays=(()=>{
         ['Get up.',()=>free(id,false)]
       ]);
     }
-    // ---------- day three, kept: the long way ----------
+    // ---------- day two, kept: the long way ----------
     function spring(){
       at(L.spring,L.wide);
       stage(h=>{
@@ -751,7 +761,7 @@ HH.lisunaDays=(()=>{
       const lines=carrying?
         ['“You always did that for her.”','“She’d give you the empty jar and race you up the hill.”','“I used to hear you both before I saw you.”']:
         ['“Why are we going round by the stones?”','“My arms are going to fall off, Lisuna.”','“If this is about the Castilians, they’re on the beach. Not up here.”'];
-      ctx.travel(id,dest,{from:start,chapter:'THE THIRD EVENING',goal:'Walk Asha home the long way',
+      ctx.travel(id,dest,{from:start,chapter:'THE SECOND EVENING',goal:'Walk Asha home the long way',
         hint:carrying?'Keep the jar steady. Ease the stick and stay with Asha.':'She carries a full jar. Stay with her.',
         held:carrying?JAR_HELD:null,tod:first?.615:.63,reach:2.6,
         cast(h){
@@ -842,7 +852,7 @@ HH.lisunaDays=(()=>{
     }
     function rescue(resume){
       if(!resume)ctx.checkpoint('rescue');
-      ctx.travel('rescue',L.gate,{from:resume?L.spring:null,chapter:'THE THIRD EVENING',goal:'Get to Asha',hint:'The path under the goat fold. Run.',tod:.638,reach:2.6,cast:walls},()=>attack());
+      ctx.travel('rescue',L.gate,{from:resume?L.spring:null,chapter:'THE SECOND EVENING',goal:'Get to Asha',hint:'The path under the goat fold. Run.',tod:.638,reach:2.6,cast:walls},()=>attack());
     }
     function attack(){
       HH.lisunaVoice?.warm(['scream_agony','scream_terror','soft']);
