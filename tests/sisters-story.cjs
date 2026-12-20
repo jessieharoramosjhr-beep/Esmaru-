@@ -20,6 +20,14 @@ const server = http.createServer((req, res) => {
     const page = await browser.newPage({ serviceWorkers: 'block', viewport: { width: 1280, height: 800 } }), errors = [];
     await pad.install(page.context());
     await page.addInitScript(() => { window.__HH_TEST = 1; window.__seed = 12345; localStorage.setItem('hh_ws','256'); localStorage.setItem('hh_new_ws','256'); localStorage.setItem('hh_wy','48'); localStorage.setItem('hh_new_wy','48'); localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,quality:0})); });
+    // Optional sampled rendering on software-only CI. Keep all pad polls,
+    // simulation, scene DOM, saves and score checks active.
+    if(process.env.FULL==='0')await page.addInitScript(()=>{
+      const timer=setInterval(()=>{if(!window.__fix111)return;
+        clearInterval(timer);
+        __fix111.ev('const renderSisters=render;let countSisters=0;render=function(){if((countSisters++%120)===0)renderSisters()}');
+      },10);
+    });
     page.on('pageerror', e => errors.push(e.message));
     await page.goto('http://localhost:' + server.address().port + '/index.html?qa', {timeout:120000});
     await page.waitForFunction(() => window.__fix111 && !document.getElementById('boot110'), null, {timeout:120000});
@@ -35,7 +43,16 @@ const server = http.createServer((req, res) => {
       await b.waitFor({state:'visible'});assert.equal(await padTo('[data-choice69="'+id+'"]'),true,'controller could not reach choice '+id);
     };
     // Start through the real menu; subsequent fixture placement avoids walking the entire island in a regression test.
-    assert.equal(await pad.choose(page, pad.escape(mode), '#screen'), true, 'controller could not start '+mode);
+    // The Story replaced the two title buttons. Skip only Lisuna's opening
+    // here so Álvaro's letters and the ongoing simulator own this regression.
+    if(mode==='The Dark Path')await G("startCampaign70('darkPath')");
+    else {
+      assert.equal(await pad.choose(page,'The Story','#screen'),true,'controller could not start The Story');
+      await page.waitForSelector('#secondKnock');
+      await pad.press(page,pad.B);
+      await page.waitForSelector('#screen [data-own16]');
+      assert.ok(await pad.choose(page,'^No','#screen'),'choose the letters of freedom');
+    }
     await page.waitForFunction(() => __fix111.ev('running && HH.two1125.find().length === 2'), null, {timeout:120000});
     await G(`(() => { if (typeof CINE84 !== 'undefined') CINE84.on = false; endStoryScene69(false); closePanel(); paused = false; inMenu = false; })()`);
     const setup = await G(`(() => { const a=HH.two1125.find(); for(let i=0;i<a.length;i++){const e=a[i];e.x=P.x+1+i;e.y=P.y;e.z=P.z;e.hidden=false;e.v.sleeping=false;e.v.foe=null;addFriend(e,20);} P.hp=100; COMBAT66.active=false; return a.map(e=>({name:e.v.name,held:HH.two1125.isHeld(e)})); })()`);

@@ -60,6 +60,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     const J=async s=>JSON.parse(await ev('JSON.stringify('+s+')'));
     const press=b=>pad.press(page,b,95);
     const shot=async name=>{
+      if(process.env.SHOTS&&!process.env.SHOTS.split(',').includes(name))return;
       await page.evaluate(()=>{window.__paint=true;window.__hold=true});
       await page.waitForFunction(()=>!window.__paint,null,{timeout:90000});
       fs.mkdirSync(OUT,{recursive:true});
@@ -130,8 +131,16 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     await pad.axis(page,1,0);
     await shot('S10');
     await ev(`(()=>{const [x,y,z]=HH.sistersWood.trace().guard;
-      Object.assign(P,{x:x-1.5,y,z,yaw:-Math.PI/2,pitch:-.1,vx:0,vy:0,vz:0});
+      for(let k=0;k<24;k++){
+        const a=k*Math.PI/12,u=x+Math.sin(a)*2.8,v=z+Math.cos(a)*2.8,h=groundY(u|0,v|0)+1;
+        if(Math.abs(h-y)>1.1||coll(u,h+.05,v,P.hw,P.h)||lisunaTrunkBetween(u,v,x,z)
+            ||!lawLOS(u,h+1.32,v,x,y+1.2,z)||lisunaLensRoom(u,h+1.3,v)<0)continue;
+        Object.assign(P,{x:u,y:h+.02,z:v,yaw:c117Yaw(x-u,z-v),pitch:-.1,vx:0,vy:0,vz:0});
+        return;
+      }
+      throw Error('No challenge mark in sight of the guard');
     })()`);
+    console.log('challenge',await state(),await page.locator('#wood16').innerText());
     await page.evaluate(()=>__padDown(7,true));
     await wait('s.phase==="CONFRONT"',1);await page.evaluate(()=>__padDown(7,false));
     await wait('s.line===40&&s.elapsed>.82',1);await shot('S12');

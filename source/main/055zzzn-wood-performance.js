@@ -1,17 +1,18 @@
 // The Sisters | performance on the live island, see docs/THE-SISTERS.md.
 // Sister bodies belong to the saved cast. Poses are rig layers over the shared walk.
 HH.woodStage=(()=>{
+  const brace=[.32,-.69,.42,-.87],grip={source:'2531',slot:0,u:0};
   const cup={m:'cup',hand:'r',off:[0,-.04,0]},blade={m:'steel16',hand:'r',rot:[1.48,0,0]};
   const unit=x=>clamp(x,0,1),ease=x=>unit(x)**2*(3-2*unit(x));
   const angle=x=>Math.atan2(Math.sin(x),Math.cos(x));
   Object.assign(C117_POSE,{
     sickWood(a,d,k,t){
-      C117_POSE.sit(a,d);
-      a.T1[0]=-.25-.38*k+.04*Math.sin(t*5);a.H1[0]=-.24-.21*k;a.H1[1]=.32;
+      a.P0[0]=d.legLen*.90;a.legs=brace;
+      a.T1[0]=-.34-.32*k+.04*Math.sin(t*5);a.H1[0]=-.24-.21*k;a.H1[1]=.32;
       a.la=-.52;a.lz=-.34;a.lf=.24;a.ra=.44;a.rf=1.65;a.rz=.16;
     },
     drinkWood(a,d,k,t){
-      C117_POSE.sit(a,d);a.H1[0]=.14*k;a.T1[0]=-.07;
+      a.P0[0]=d.legLen*.90;a.legs=brace;a.H1[0]=.14*k;a.T1[0]=-.07;
       a.ra=.59+.27*k;a.rf=1.1+.91*k;a.rz=.08+.025*Math.sin(t*10);a.lf=.44;
     },
     crownWood(a,d,k,t){
@@ -19,8 +20,12 @@ HH.woodStage=(()=>{
       a.ra=.27+1.86*k;a.rf=.54-.24*k;a.rz=.18+Math.sin(t*2)*.12*k;
       a.la=.16;a.lf=.76;a.lz=-.18;
     },
+    stumbleWood(a,d,k){
+      a.P0[0]=d.legLen*(1-.07*k);a.legs=brace;a.T1[0]=-.07-.15*k;a.H1[0]=.12;
+      a.la=.23+.47*k;a.lf=1.1;a.lz=-.21;a.ra=.18;a.rf=.62;a.rz=.32;
+    },
     reachWood(a,d,k){
-      a.ra=.2+1.21*k;a.rf=.68-.43*k;a.rz=.14;a.T1[0]=-.22*k;
+      a.ra=.2+.89*k;a.rf=.68+.11*k;a.rz=.14;a.T1[0]=-.22*k;
       a.la=-.13;a.lz=-.26;a.lf=.24;
     },
     fendWood(a,d,k){
@@ -148,14 +153,15 @@ HH.woodStage=(()=>{
       const q=reverse?P:i===17?T:i===40?G:H;
       const yaw=c117Yaw(P.x-H.x,P.z-H.z);
       const mx=wide?(H.x+T.x+P.x)/3:q.x,mz=wide?(H.z+T.z+P.z)/3:q.z;
-      const height=q.y+(wide?(i===12?1.76:1.02):q===T?.92:1.35);
+      const height=q.y+(wide?(i===12?1.76:1.02):q===T?1.20:1.35);
       const range=wide?(grab?2.38:3.45):1.54;
-      const axis=reverse?Math.PI-.64:wide?1.23:.46;
-      for(const turn of [0,.28,-.28,.54,-.42]){
+      const axis=reverse?Math.PI-.64:wide?1.23:q===T?.12:.46;
+      for(const turn of [0,.28,-.28,.54,-.42,.82,-.76,1.18,-1.14]){
         const a=yaw+axis+turn,x=mx-Math.sin(a)*range,z=mz-Math.cos(a)*range,y=q.y+(grab?1.29:1.47);
-        if(c117Gy(x,z)>y-.4||lisunaLensRoom(x,y,z)<.15||lisunaTrunkBetween(x,z,mx,mz)
+        if(c117Gy(x,z)>y-.4||lisunaLensRoom(x,y,z)<.15||lisunaTrunkBetween(x,z,x+(mx-x)*.84,z+(mz-z)*.84)
             ||!lawLOS(x,y,z,mx,height,mz)||lisunaGrowthBetween(x,y,z,mx,height,mz))continue;
-        if(!reverse&&!wide&&Math.hypot(x-P.x,z-P.z)<.67)continue;
+        if(!reverse&&!wide&&Math.hypot(x-P.x,z-P.z)<.52)continue;
+        if(q===T&&Math.hypot((x+mx)*.5-H.x,(z+mz)*.5-H.z)<.58)continue;
         return {id:i,x,y,z,yaw:c117Yaw(mx-x,mz-z),pitch:Math.atan2(height-y,range),px:P.x,pz:P.z};
       }
     }
@@ -180,14 +186,14 @@ HH.woodStage=(()=>{
       const talking=script[i]?.[1],rise=phase==='WARNING'||phase==='NAMES'||phase==='GRAB_REACTION'||w.crewArrived;
       const sick=phase==='DORMANT'||phase==='AMBIENT',walking=phase==='FLEE'||phase==='ESCORT'||phase==='FOLLOWING'||phase==='CONFRONT'||phase==='DISCOVERED'||phase==='SPOTTED';
       const sway=Math.sin(unit(t/Math.max(.01,len))*Math.PI);
-      H.pose=H.mvf?null:grab?'stagger16':w.crewArrived?'muteWood':i>=12&&i<=15?'crownWood':'watch';
+      H.pose=H.mvf?null:grab?'stumbleWood':w.crewArrived?'muteWood':i>=12&&i<=15?'crownWood':'watch';
       H.k=grab?Math.sin(unit(age/2.2)*Math.PI):i===32?sway:i===12?ease(t):i===13||i===14?1:i===15?1-ease(t):0;
       T.pose=walking?'sleeveWood':grab?'fendWood':rise?'sleeveWood':sick?'sickWood':'drinkWood';
       T.k=walking||rise?grab?ease((age-1.14)/.33)*ease((1.76-age)/.28):1:sick?(i===3?sway:.2):i===17?0:.72+.18*sway;
       H.held=sick?cup:null;T.held=!sick&&!rise&&!walking?cup:null;
       if(player){
         player.talk=talking==='Lisuna'&&!sub.hidden;
-        if(grab){player.pose=age<1.48?'reachWood':'stagger16';player.k=age<1.48?ease(age/.4):ease((2.19-age)/.7)}
+        if(grab){grip.u=unit(age/1.55);player.grip16=grip;player.pose=age<1.48?'reachWood':'stagger16';player.k=age<1.48?ease(age/.4):ease((2.19-age)/.7)}
       }
       H.talk=talking==='Hesa'&&!sub.hidden;T.talk=talking==='Tavi'&&!sub.hidden;
       // Captured fear tightens Hesa's expression before she goes quiet.

@@ -350,7 +350,7 @@ const MB_TOP_OFF={tunic:.0072,shirt:.0058,vest:.0062,dress:.006,gown:.006,robe:.
 function mbGarments(dn,out,kid){const G=[];const top=out.top||'shirt';const fem=(dn.frame??.5)<.5;const longS=['dress','gown','robe','chemise','kirtle'].includes(top);const sleevesLong=out.sleeves!=='short';
   const sleeveless=!sleevesLong&&(top==='chemise'||top==='gown');const _sk8=skinCol(dn),tc=cp8Dye(DYES[out.topC]||DYES[0],_sk8),bc=cp8Dye(DYES[out.botC]||DYES[1],_sk8),sc=DYES[out.shoeC]||DYES[2],ac=DYES[out.accC]||DYES[2];const linen=[.9,.87,.8];
   const longish=longS||['tunic','surcoat','robe','kirtle','cotehardie'].includes(top);const IN=1,OUT=-1;
-  if(top!=='bare')G.push({k:'top',off:MB_TOP_OFF[top]??.005,col:tc,acc:ac,vest:top==='vest',hem:.03,f:(g,lt,y,J)=>{
+  if(top!=='bare')G.push({k:'top',off:MB_TOP_OFF[top]??.005,col:tc,colorAt:out.linenSleeves?i=>(MB.gc[i]===4||MB.gc[i]===5)?linen:tc:null,acc:ac,vest:top==='vest',hem:.03,f:(g,lt,y,J)=>{
       const nl=J.neck[1]+(['chemise','gown','dress','kirtle'].includes(top)?-.36:top==='cotehardie'?-.02:-.1);if(g===2||g===0)return Math.min(.2,(nl-y)*.1+(g===0?.002:0));if(g===1)return longish?IN:(y-(J.hpL[1]+.3))*.1;
       if(g===7)return longish?(.16-lt):OUT;if(g===4)return sleeveless?(.1-lt):(!sleevesLong?(.4-lt):IN);if(g===5)return sleevesLong?(.975-lt):OUT;return OUT}});
   else if(fem&&!kid)G.push({k:'band',off:.003,col:linen,hem:.03,f:(g,lt,y,J)=>g===0?Math.min(y-(J.shL[1]-1.75),(J.shL[1]-.55)-y)*.1:OUT});

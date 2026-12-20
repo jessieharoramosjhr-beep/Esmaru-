@@ -53,18 +53,18 @@ HH.sistersWood=(()=>{
       if(e.dead||!id)continue;
       // Preserve face, skin, body, saved inventory and the Founder timeline.
       const older=id==='hesa',out={...dna.out};
-      out.everyday={...out.everyday,top:'chemise',topC:1,sleeves:'long',bottom:'skirt',botC:older?6:3,
+      out.everyday={...out.everyday,top:'kirtle',topC:older?6:3,linenSleeves:true,sleeves:'long',bottom:'skirt',botC:older?6:3,
         head:'none',belt:true,shoes:'boots',shoeC:2,apron:older,accC:older?11:2,cloak:false};
       pair[id]={e,who:older?'Hesa':'Tavi',age:older?24:21,dna:{...dna,_v:(dna._v||0)+702,
-        islandBorn115:false,wear120:null,hair:{...dna.hair,style:older?'bun':'curly',col:older?0:1},out}};
+        islandBorn115:false,wear120:null,hair:{...dna.hair,style:older?'bun':'wavy',col:0},out}};
     }
     return pair.hesa&&pair.tavi?pair:null;
   }
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
-  function path(a,b){
+  function path(a,b,avoid){
     if(!a||!b)return null;
     const goal=IDX(b.x|0,b.y|0,b.z|0);
-    const ids=findPath(a.x|0,a.y|0,a.z|0,i=>i===goal,b.x|0,b.y|0,b.z|0,36000,.92);
+    const ids=findPath(a.x|0,a.y|0,a.z|0,i=>i===goal,b.x|0,b.y|0,b.z|0,36000,.92,avoid);
     if(!ids)return null;
     const route=[a];
     for(const i of ids){
@@ -92,9 +92,13 @@ HH.sistersWood=(()=>{
           const u=(seat.x|0)+dx,v=(seat.z|0)+dz;
           if(u<2||v<2||u>=SX-2||v>=SZ-2||Math.hypot(dx,dz)>r)continue;
           const y=groundY(u,v)+1;
-          if(y<=SEA||!waterAt(u+.5,y+.1,v+.5))continue;
-          const q=dry(u+1,v)||dry(u-1,v)||dry(u,v+1)||dry(u,v-1);
-          if(q&&Math.abs(q.y-y)<2)banks.push(q);
+          const river=y<=SEA&&st116RiverW(u+.5,v+.5);
+          if((y<=SEA&&!river)||!waterAt(u+.5,y+.1,v+.5))continue;
+          for(const [i,k] of [[1,0],[-1,0],[0,1],[0,-1]]){
+            const x=u+i,z=v+k,h=groundY(x,z)+1;
+            if(h<=SEA||Math.abs(h-Math.max(y,SEA+1))>2||!standOK(x,h,z)||waterAt(x+.5,h+.1,z+.5))continue;
+            banks.push({x:x+.5,y:h+.02,z:z+.5});
+          }
         }
         banks.sort((a,b)=>dist(a,hand)-dist(b,hand));
         const source=banks.find(q=>path(q,hand));
@@ -114,9 +118,22 @@ HH.sistersWood=(()=>{
     if(!site)return null;
     const w=story.wood??={refugePlan,site,encounterState:'DORMANT',ambientPlayed:false,grabAttempted:false,
       crewArrived:false,observedRoute:false,camp:false,holding:false,terminalReason:null,fate:null,memories:{},failures:0};
-    const road=path(site.hand,site.watch),water=path(site.source,site.hand);
-    if(!road||!water)return null;
-    return active=run(ctx,id,w,women,road,water,L);
+    // Trees are render meshes above standable cells. Keep the company out
+    // of their trunks, and keep Tavi's seat clear while the others file by.
+    const avoid=new Set();
+    for(const t of treeCanopies)if(!t.felled)avoid.add((t.x|0)+(t.z|0)*SX);
+    avoid.add((site.seat.x|0)+(site.seat.z|0)*SX);
+    for(const q of [site.source,site.hand,site.watch])avoid.delete((q.x|0)+(q.z|0)*SX);
+    const road=path(site.hand,site.watch,avoid),water=path(site.source,site.hand,avoid);
+    if(!road||!water){
+      avoid.clear();avoid.add((site.tree.x|0)+(site.tree.z|0)*SX);
+      return startRoutes(path(site.hand,site.watch,avoid),path(site.source,site.hand,avoid));
+    }
+    return startRoutes(road,water);
+    function startRoutes(road,water){
+      if(!road||!water)return null;
+      return active=run(ctx,id,w,women,road,water,L);
+    }
   }
   function run(ctx,id,w,women,road,water,L){
     const {seat,hand,tree,source,landing,watch}=w.site;
@@ -213,12 +230,16 @@ HH.sistersWood=(()=>{
       enter('ARRIVAL',detected?37:29);
     }
     function moveParty(d,speed){
-      onPath(guard,road,d+1.7,1,speed);onPath(rear,road,d-1.9,1,speed);
+      onPath(guard,road,d+2,1,speed);onPath(rear,road,d+3.8,1,speed);
       onPath(hesa,road,d,1,speed);onPath(tavi,road,d-.76,1,speed);
+      if(d<.76){shift(tavi,seat,hand,d/.76);face(tavi,hesa)}
     }
     function escort(){
       distance=0;originX=P.x;originZ=P.z;
       enter('ESCORT');
+    }
+    function challengeable(a){
+      return dist(P,a)<6.4&&Math.abs(P.y-a.y)<2.2&&visible(P,a,1.2)&&look(P,a)>.24;
     }
     function challenge(){
       for(const a of [hesa,tavi])if(dist(a,P)<13&&visible(a,P,1))memory(a,'challenged',
@@ -261,9 +282,9 @@ HH.sistersWood=(()=>{
       w.grabAttempted=true;grab=true;
       memory(hesa,'pulled','She tried to pull me away by the arm.');
       if(visible(tavi,P,1.3))memory(tavi,'danger','She took Hesa by the arm. They would beat us for leaving.');
-      const r=Math.max(.01,dist(P,hand)),k=Math.min(.7,Math.max(0,r-.63))/r;
+      const r=Math.max(.01,dist(P,hand)),k=clamp(r-.79,-.18,.68)/r;
       contact={x:hand.x+(P.x-hand.x)*k,z:hand.z+(P.z-hand.z)*k,y:hand.y};
-      const d=Math.max(.01,dist(P,seat)),u=Math.max(0,d-.69)/d;
+      const d=Math.max(.01,dist(P,seat)),u=Math.max(0,d-.62)/d;
       point={x:seat.x+(P.x-seat.x)*u,z:seat.z+(P.z-seat.z)*u,y:seat.y};
       if(coll(point.x,point.y+.04,point.z,.22,1.44))point=seat;
       enter('GRAB_REACTION',18);
@@ -303,7 +324,7 @@ HH.sistersWood=(()=>{
         onPath(hesa,water,wet-age*3.4,-1,3.4);onPath(tavi,water,wet-age*3.4+.84,-1,3.4);
       }
       if(phase==='ACTIVE'){
-        face(hesa,line>=12&&line<=15?tree:P);face(tavi,line>=12?guard:hesa);
+        face(hesa,line>=12&&line<=15?tree:P);face(tavi,line===17?P:line>=12?guard:hesa);
       }
       if(phase==='WARNING'||phase==='GRAB_REACTION'||phase==='NAMES'){
         approach=Math.max(phase==='NAMES'?2:14,approach-dt*(phase==='NAMES'?1.48:.82));
@@ -334,7 +355,7 @@ HH.sistersWood=(()=>{
         seen=clamp(seen+(watched?dt:-dt*2),0,1);
         alert=seen>.45;
         if(threat){
-          const open=range<6.4&&Math.abs(P.y-guard.y)<2.2&&visible(P,guard,1.2)&&look(P,guard)>.24;
+          const open=range<6.4&&(challengeable(guard)||challengeable(rear));
           show.prompt(open?'Hold RT / F · Confront':null);
           hold=rt&&open?hold+dt:0;
           if(hold>=.72){show.prompt(null);challenge();return}
@@ -349,8 +370,8 @@ HH.sistersWood=(()=>{
         if(line===34&&!w.exposed&&!w.grabAttempted)memory(tavi,'listened','I asked her to go. She let go of the idea of taking us.');
       }
       if(following){
-        distance=Math.min(last,distance+dt*(age<1.3?.84:1.61));
-        moveParty(distance,distance===last?0:1.61);
+        distance=Math.min(last-3.8,distance+dt*(age<1.3?.84:1.61));
+        moveParty(distance,distance>=last-3.8?0:1.61);
         if(distance%15>13)face(tavi,P);
         if(phase==='ESCORT'){
           if(canSee&&speed>.45&&Math.hypot(P.x-originX,P.z-originZ)>1.65&&dist(P,hesa)<19)track+=dt;
@@ -363,7 +384,7 @@ HH.sistersWood=(()=>{
           if(!w.camp&&canSee&&dist(hesa,watch)<16&&dist(P,landing)<29&&visible(P,landing,1.2)){
             w.camp=true;show.clue('The canoe landing.');save();
           }
-          if(distance>=last){
+          if(distance>=last-3.8){
             retreat+=dt;
             if(canSee&&dist(P,watch)<16&&visible(P,watch,1.18)){
               w.holding=true;enter('DISCOVERED');show.clue('They keep them by the watch.');return;
@@ -374,7 +395,7 @@ HH.sistersWood=(()=>{
       }
       if(phase==='SPOTTED'){
         face(rear,P);
-        const near=dist(P,rear)<7&&visible(P,rear,1.15);
+        const near=challengeable(guard)||challengeable(rear);
         show.prompt(near?'Hold RT / F · Confront':null);
         hold=near&&rt?hold+dt:0;
         if(hold>=.72){show.prompt(null);challenge();return}

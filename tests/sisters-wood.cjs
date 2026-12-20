@@ -12,7 +12,7 @@ function test(state){
   const HH={woodStage:()=>({cue(){},prompt(){},close(){},foot(){},warn(){},answer(){},tick(){},follow(){},clue(){},smack(){hits++},blade(){}}),
     two1125:{find:()=>women}};
   const CB={crouch:false};
-  vm.runInNewContext(src,{HH,P,CB,document:{hidden:false},IDX:x=>x,idxXYZ:i=>[i,20,0],coll:()=>false,
+  vm.runInNewContext(src,{HH,P,CB,treeCanopies:[],SX:128,document:{hidden:false},IDX:x=>x,idxXYZ:i=>[i,20,0],coll:()=>false,
     lawLOS:()=>!cover,lisunaTrunkBetween:()=>false,lisunaLensRoom:()=>cover?-1:2,
     clamp:(x,a,b)=>Math.min(b,Math.max(a,x)),c117Yaw:(x,z)=>Math.atan2(-x,-z),
     remember68(){},society72:()=>({enslaved:{1:{two1125:'hesa'},2:{two1125:'tavi'}}}),
