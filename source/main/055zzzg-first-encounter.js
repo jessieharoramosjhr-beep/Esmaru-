@@ -949,5 +949,5 @@ HH.firstEncounter=(()=>{
     else if(resume==='escape'||resume==='homeward')journey(resume);
     else approachLeg();
   }
-  return {play,founder:()=>lead,owns:id=>legs.has(id),trace:()=>live?.()};
+  return {play,locate,founder:()=>lead,owns:id=>legs.has(id),trace:()=>live?.()};
 })();
