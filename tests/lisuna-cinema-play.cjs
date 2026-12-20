@@ -314,6 +314,12 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       console.log('PASS A between paints, reply and clock');
       assert.match(await page.locator('#table16 span').textContent(),/edge/);
       await shot('birthday-table');
+      if(ios){
+        // PHONEFACE16: the guests at arm's length get close-up faces on the phone, not the .48 crowd mesh.
+        await page.waitForFunction(()=>__fix111.ev('HH.phoneFaces16.closeKeys()')>=4,null,{timeout:60000});
+        await shot('birthday-faces');
+        console.log('PASS phone guests use close faces',await J('HH.phoneFaces16.closeKeys()'));
+      }
       // Look at each guest and speak without waiting for another reply to expire.
       for(const [index,axis,name,line] of [[1,-.65,'Asha',/thread/],[3,.65,'Dara',/honey/],[2,.65,'Ivo',/under the table/]]){
         await pad.axis(page,2,axis);
