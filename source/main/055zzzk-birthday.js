@@ -134,9 +134,49 @@ HH.birthday16=(()=>{
       #table16 small{display:block;font:600 11px system-ui;letter-spacing:.17em;text-transform:uppercase;color:#f3c590;margin-bottom:.5em}
       #table16 button{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#150e09bb;border:1px solid #c9b19370;color:inherit;font:14px Georgia;white-space:nowrap;padding:9px 17px;border-radius:5px;pointer-events:auto}
       #table16 button:disabled{background:transparent;border-color:transparent}
-    </style><i></i><output><small></small><span></span></output><button></button>`;
+      #table16 b{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));font:600 12px system-ui;letter-spacing:.06em;padding:8px 12px;border-radius:5px;background:#150e0999;border:1px solid #c9b19355;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;opacity:.55;overflow:hidden}
+      #table16 b::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:#f3c590}
+      #table16 b.on{opacity:1}
+    </style><i></i><output><small></small><span></span></output><button></button><b></b>`;
     wrap.parentElement.append(ui);
     const button=ui.querySelector('button'),by=ui.querySelector('small'),words=ui.querySelector('span');
+    // Jessie, 20 Dec: hold Y for ten seconds to skip the supper to Ralena's memory, and again to skip the
+    // memory. A tap of Y still talks or eats. Keyboard: hold E, Space or Enter. Touch: hold the corner chip.
+    const SKIP=10,hint=ui.querySelector('b');
+    let held=0,needUp=false,keyHold=false,touchHold=false,hintText='',hintP=-1;
+    const keyDown=e=>{if(['Enter','Space','KeyE'].includes(e.code))keyHold=true};
+    const keyUp=e=>{if(['Enter','Space','KeyE'].includes(e.code))keyHold=false};
+    addEventListener('keydown',keyDown);addEventListener('keyup',keyUp);
+    hint.onpointerdown=e=>{touchHold=true;e.preventDefault()};
+    hint.onpointerup=hint.onpointercancel=hint.onpointerleave=()=>{touchHold=false};
+    function unhook(){removeEventListener('keydown',keyDown);removeEventListener('keyup',keyUp)}
+    function showHint(text,p){
+      if(hint.hidden!==!text)hint.hidden=!text;
+      if(text!==hintText){hintText=text;hint.textContent=text}
+      const q=Math.round(p*100);
+      if(q!==hintP){hintP=q;hint.style.setProperty('--p',q+'%');hint.classList.toggle('on',q>0)}
+    }
+    function toMemory(){
+      // The same cut as the scripted one at memoryAt; the question counts as asked.
+      asked=true;silent=true;cue=questionIndex+1;time=memoryAt;who=-1;reply=false;story.birthdaySkipped=true;
+      memory.warm();island.observeScene(gaze);wrap.style.pointerEvents='none';
+      for(const s of sounds)s.audio.pause();
+      ui.querySelector('i').hidden=true;button.hidden=true;
+      words.textContent=by.textContent='';memory.begin();
+    }
+    function skipInput(b,dt,g){
+      const down=!!(b&&b[3])||keyHold||touchHold;
+      if(!down)needUp=false;
+      held=down&&!needUp?held+dt:0;
+      const where=memory.active?'Skip memory':!memory.started?'Skip supper':'';
+      showHint(where&&((g||!navigator.maxTouchPoints?'Hold Y · ':'Hold · ')+where),where?Math.min(1,held/SKIP):0);
+      if(where&&held>=SKIP){
+        held=0;needUp=true;
+        if(memory.active)memory.skip();else toMemory();
+        return true;
+      }
+      return false;
+    }
     const article=wrap.querySelector('article');article.style.display='none';
     wrap.style.pointerEvents='none';button.onclick=()=>{pending=true};
     island.place(seat,centre);island.observeScene(v);
@@ -202,6 +242,7 @@ HH.birthday16=(()=>{
     }
     function step(g,b,prev,dt){
       if(finished)return;
+      if(skipInput(b,dt,g))return;
       const lookDt=Math.min(.18,dt);
       if(memory.active){
         island.observeInput(g,lookDt);memory.step(dt);
@@ -274,14 +315,14 @@ HH.birthday16=(()=>{
       if(button.textContent!==label)button.textContent=label;
       button.disabled=!can;
       if(time>=240&&!reply){
-        finished=true;ui.remove();article.style.display='';
+        finished=true;unhook();ui.remove();article.style.display='';
         island.observeScene(null);wrap.style.pointerEvents='';
         by.textContent=words.textContent='';done();
       }
     }
     return {step,seat,look:v,get quiet(){return silent},get remembering(){return memory.active},background(h){stage(h,true)},key(e){if(!e.repeat&&['Enter','Space','KeyE'].includes(e.code)){pending=true;return true}return false},
-      close(){memory.close();ui.remove();for(const sound of sounds)sound.audio.pause()},
-      trace(){return {time,focus,taken,cue,who,asked,silent,pan:v.pan,pitch:v.pitch,finished,gaze:{...gaze},memory:memory.trace(),inside:memory.active}}};
+      close(){unhook();memory.close();ui.remove();for(const sound of sounds)sound.audio.pause()},
+      trace(){return {time,focus,taken,cue,who,asked,silent,held,skipped:!!story.birthdaySkipped,pan:v.pan,pitch:v.pitch,finished,gaze:{...gaze},memory:memory.trace(),inside:memory.active}}};
   }
   return {start,script};
 })();

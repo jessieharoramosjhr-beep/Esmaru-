@@ -107,10 +107,10 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     const base={told:false,bread:false,knocked:true,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard',listen:'heard',sawCloth:true};
     const kept={...base,foldKnock:true,fold:'kept'},told={...base,foldKnock:false,fold:'told',account:'seen'};
     const leg={village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
-    if(!['birthday','wave','memory'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
+    if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
-    if(!['birthday','wave','memory'].includes(PART)){
+    if(!['birthday','wave','memory','skip'].includes(PART)){
     await page.waitForFunction(l=>__fix111.ev(`HH.islandNight.trace()?.stop==='${l}'`),leg,{timeout:150000});
     console.log('staged',PART,leg,await ev('SEED'));
 
@@ -256,6 +256,40 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       console.log('PASS distant figure, greeting, eye line and stick movement',start,end);
     }else if(PART==='memory'){
       await page.waitForSelector('#lisunaNight nav button',{timeout:40000});
+    }else if(PART==='skip'){
+      // Jessie, 20 Dec: hold Y ten seconds to skip the supper to the memory, and again to skip the memory.
+      await page.waitForSelector('#table16');
+      const meal=()=>J('HH.birthday16.trace()'),hint=()=>page.locator('#table16 b').innerText();
+      const hold=async ms=>{await page.evaluate(()=>__padDown(3,true));await page.waitForTimeout(ms);await page.evaluate(()=>__padDown(3,false));await page.waitForTimeout(400)};
+      await page.waitForTimeout(1200);
+      assert.match(await hint(),/^Hold Y · Skip supper/);
+      await hold(3000);
+      let m=await meal();
+      assert.ok(!m.inside&&!m.asked&&!m.skipped,'a 3 s hold skips nothing');
+      assert.match(await page.locator('#table16 button').innerText(),/Listening to Ralena/);
+      console.log('PASS a short hold talks to Ralena and skips nothing',m.time.toFixed(1));
+      await page.evaluate(()=>__padDown(3,true));
+      await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().held')>2,null,{timeout:20000});
+      await shot('skip-hold');
+      await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().inside'),null,{timeout:20000});
+      m=await meal();
+      assert.ok(m.inside&&m.asked&&m.skipped,'a 10 s hold cuts to the memory');
+      console.log('PASS a 10 s hold of Y skips the supper to Ralena’s memory',m.time);
+      await page.waitForTimeout(2500);
+      assert.ok((await meal()).inside,'still holding from the supper does not also skip the memory');
+      await page.evaluate(()=>__padDown(3,false));await page.waitForTimeout(500);
+      assert.match(await hint(),/^Hold Y · Skip memory/);
+      await shot('skip-memory');
+      console.log('PASS the memory needs its own hold');
+      await page.evaluate(()=>__padDown(3,true));
+      await page.waitForFunction(()=>!__fix111.ev('HH.birthday16.trace().inside'),null,{timeout:20000});
+      await page.evaluate(()=>__padDown(3,false));
+      m=await meal();
+      assert.ok(!m.inside&&m.memory.index>=0,'back at the table');
+      await page.waitForFunction(()=>/Enough, Lisuna/.test(document.querySelector('#table16 span')?.textContent||''),null,{timeout:8000});
+      assert.ok(!(await page.locator('#table16 b').isVisible()),'no skip offered after the memory');
+      await shot('skip-back');
+      console.log('PASS a second hold skips the memory, and Ralena refuses at the table');
     }else if(PART==='birthday'){
       await page.waitForSelector('#table16');
       const meal=()=>J('HH.birthday16.trace()');

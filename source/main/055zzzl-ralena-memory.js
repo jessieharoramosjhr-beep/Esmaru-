@@ -276,8 +276,11 @@ HH.ralenaMemory=(()=>{
       night.lens16=t<2.65?.46:t>=69.1&&t<73.2?.68:1;
       return night;
     }
+    // Jessie, 20 Dec: a long hold of Y skips the memory. It ends as if the last take had played,
+    // so the supper picks up at Ralena's refusal exactly as it does after the full memory.
+    function skip(){if(!started||finished)return;finished=true;silence();water.pause();caption=''}
     function close(){closed=true;clearTimeout(job);water.pause();silence();document.removeEventListener('visibilitychange',visibility);voices.length=0}
-    return {warm,begin,step,frame,close,get text(){return caption},get name(){return clips[index]?.[2]},
+    return {warm,begin,step,frame,close,skip,get text(){return caption},get name(){return clips[index]?.[2]},
       get active(){return started&&!finished},get started(){return started},
       trace(){return {index,local,clock,shot,spoken,set,ready,peak,error}}};
   }
