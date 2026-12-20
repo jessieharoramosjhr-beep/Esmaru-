@@ -102,7 +102,7 @@ function assertOutside(cams){
   const r=playthrough([/prints/,/over the wall/,/Keep his secret/,/Promise/,/long way/,/Mother/,/first landing/]);
   assert.ok(r.finished);assert.equal(r.log.at(-1),'ambush');assert.equal(r.story.fold,'kept');assert.equal(r.story.asha,'safe');
   assert.deepEqual(r.cps,['search','spring','escort','longway']);
-  assert.ok(r.log.includes('Where the goats sleep')&&r.log.includes('Three nights'));
+  assert.ok(r.log.includes('Where the goats sleep')&&r.log.includes('The third morning'));
   assert.ok(r.w.memories.some(m=>/round the goat fold/.test(m)));
   assert.equal(r.w.events.at(-1)[0],'lisunaDays');
   assert.ok(r.w.C117.hid.some(e=>e.v.name==='Ivo'),'a bystander in a scene is hidden');

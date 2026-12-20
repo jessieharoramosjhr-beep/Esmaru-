@@ -194,6 +194,7 @@ HH.sistersWood=(()=>{
       line=i;elapsed=0;
       const row=script[i];
       duration=row?Math.max(2.25,1.55+Math.max(row[2]?.length||0,row[3].length)*.063):0;
+      if(i===27&&dist(P,guard)<=33)w.heardNames=true;
       if(i===5){heard();duration+=.55}
       if(i===32)duration+=2.35; // Hesa draws breath, cannot answer.
       if(i===18)duration=1.74;

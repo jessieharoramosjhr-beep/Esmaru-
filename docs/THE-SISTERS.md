@@ -54,3 +54,7 @@ DEVICE=iphone SHOTS=S03,S07,S12 CHROME=/usr/bin/chromium node tests/sisters-wood
 ### Confrontation blocking
 
 On commitment Gil stops, then takes a solved path toward Lisuna as he answers. Advancing the knife and reaching for her follows the spoken cue. A fresh RT/F after commitment is now labelled Fight back. The sisters continue up the path while he turns. The original hold alone still leads to capture. State tests pass. Recheck S12 and the failure screens after rebuilding. The phone run above predates this motion adjustment.
+
+### Day 3 continuity
+
+Both branches now return to Ralena on the third morning, before the attack on Mateo. Replaced Asha’s outdated two-evening greeting. The private thought at breakfast only occurs after the player heard the imposed names. The grab route recalls the sleeve. The other recalls the names in two circles of crumbs. [G] These are silent English narrative glosses. No new VO or knowledge for Ralena. Updated the existing cinema reaction rule and tests for the new heading. lisuna-days, lisuna-cinema, lisuna-talk, sisters-wood, build and bundle syntax pass. Continue with the outstanding browser captures and catalog.

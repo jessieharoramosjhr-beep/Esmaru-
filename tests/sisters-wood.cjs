@@ -41,8 +41,8 @@ function test(state){
   console.log('PASS one contact, safe reload, two memories and concealment');
 }
 for(const lethal of [false,true]){
-  const a=test();a.talk();a.until('NAMES');assert.equal(a.hits,0);
-  a.CB.crouch=true;a.until('ARRIVAL',37);a.press(7,24);a.until('CONFRONT');a.step(30);if(lethal)a.press(7);
+  const a=test();a.talk();a.until('NAMES');assert.equal(a.hits,0);assert.ok(!a.w.heardNames);
+  a.CB.crouch=true;a.until('ARRIVAL',37);assert.ok(a.saved.heardNames);a.press(7,24);a.until('CONFRONT');a.step(30);if(lethal)a.press(7);
   a.until('FAILED');assert.equal(a.w.defeat,lethal?'death':'capture');
   a.s.retry();assert.equal(test(a.saved).s.trace().phase,'NAMES');
   console.log('PASS crouch in sight, no grab, challenge, retry',a.w.defeat);

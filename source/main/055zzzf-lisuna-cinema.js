@@ -80,7 +80,7 @@ HH.lisunaCinema=(()=>{
   const HOLDS=[
     {title:'The ferry knot',re:/Did you see him say it|reaches for her own wrist/,on:'Dara Wren',by:'Lisuna',start:true},
     {title:'The long way',re:/I filled this jar from that side/,on:'Lisuna',by:'Asha Wren'},
-    {title:'Three nights',re:/I will move her name/,on:'Lisuna',by:'Mira Vale'}
+    {title:'The third morning',re:/I will move her name/,on:'Lisuna',by:'Mira Vale'}
   ];
   const READ=16;   // characters a second: a steady reading pace, so the cut lands on the line, not before it
   const HOLD={x:0,y:0,z:0,yaw:0,pitch:0,fov:30},HB={x:0,y:0,z:0,yaw:0,pitch:0,fov:30};
