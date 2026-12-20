@@ -2,6 +2,8 @@
 
 Read together with [Game Bible](GAME-BIBLE.md), [current Story](STORY-SCRIPT.md), [development](DEVELOPMENT-BRIEF.md) and [original controller brief](../source-text/gameplay-controller.md).
 
+**20 Dec 2026 · [The Sisters](STORY-SCRIPT.md)** [G] In the gameplay branch, use Y/E to talk, then a fresh press near Hesa to reach. Crouch with B/C and use real cover. Track by sight. Holding RT/F commits to confrontation. A fresh press to fight back changes capture to death. Retry at the names. [Sources and decisions](DECISIONS.md)
+
 ## One living island
 
 Weather and a 32-day year drive the field, coast, people and sickness. Food, water, injury, warmth, physical access, path and actual resources are part of gameplay. Death is permanent for NPCs and bodies persist; the heir may continue. Never add an isolated feature that doesn't interact with shared systems.

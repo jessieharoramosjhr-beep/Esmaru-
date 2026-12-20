@@ -1,5 +1,7 @@
 # Esmaru — Living music, sound and voice brief
 
+**20 Dec 2026 · [The Sisters](STORY-SCRIPT.md)** [G] Start with directional water and footsteps. Hesa’s breath phrase enters on recognition. Tavi answers in struck wood. Cut at the warning, hold back through the questioning, and use Withheld for real tracking. The danger cue takes priority. Dialogue recordings are pending. [Sources and decisions](DECISIONS.md)
+
 ## Musical direction
 
 A living fifteenth-century island with cultural traditions in front; faint soul/R&B influence from the 1960s–1980s remains a dramatic production choice rather than historical sound. Protect warmth, melancholy, tension, acoustic wood, skin, strings, breathing, and space between musical responses. Keep distinct Ndasaro, Tálowe, Hirombe, Bigbaka, Ladino, Keilan and Castilian contexts and other settlements/creoles where the design establishes them. Do not mix unrelated loops or add synthetic voices the author rejected. Music and identity can change through relationships and generations.

@@ -36,3 +36,7 @@ Branch docs/repository-organization. Merged gameplay/first-light-landing at 11ca
    - **GAMEPLAY-BRIEF:** the bite, the Y list, the missions, and the sidestep and counter.
    - **DEVELOPMENT-BRIEF:** the refs, and the status of the fever, which is now built.
 3. Rerun the checker, push, and verify the remote ref. Do not merge into gameplay or main without Jessie.
+
+## 20 December 2026 · Day 2 continuity
+
+[S] Jessie supplied [The Sisters](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/script/docs/scripts/lisuna/day-02/the-sisters) and confirmed the order, refuge and point of view. The editable guide now reflects gameplay through 5385eb5. Read the [current implementation handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/gameplay/first-light-landing/docs/THE-SISTERS.md) for the tests and review gates. The original Word file and its dialogue sheet live on script. Preserve those originals when updating this guide. No runtime changes or branch merge in this library update. Run python3 tools/check-docs.py after staging.

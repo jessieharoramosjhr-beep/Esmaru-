@@ -2,6 +2,8 @@
 
 **Visual target:** lived-in, serious Atlantic colonial horror and survival; warmth of hearths against cold blue night, quiet dread, human faces and gestures, not exaggerated fantasy. Maintain the exact approved character designs. This is a design and asset source map, not a claim that all references are implemented.
 
+**20 Dec 2026 · [The Sisters](STORY-SCRIPT.md)** [G] Hesa wears her hair in a bun with a blue kirtle and apron. Tavi has loose dark waves and madder wool. Both have linen sleeves. Use the saved women and Lisuna’s fitted model under the island light. The storyboard is staging reference. [Sources and decisions](DECISIONS.md)
+
 ## Island
 
 - Volcanic basalt, black-sand beach, rounded callao cobbles, red/yellow ochre, barrancos, sea stacks and rugged lava tubes. Gold sand belongs to 2026, not fifteenth-century starting shores. Modern photos are geology/material references only; no modern paths, fences, roads, signs, rails or buildings.

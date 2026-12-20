@@ -4,6 +4,7 @@ This is the current decision index. Primary source remains the linked author rec
 
 | Date / area | Decision or conflict | Status and primary source |
 |---|---|---|
+| 20 Dec 2026 · The Sisters | [A] Day 1 ship, Day 2 woodland encounter, Day 3 attempt on Mateo. Use the existing refuge, real water and either capture or death depending on the confrontation. The older freedom route belongs to Álvaro. | [Jessie’s screenplay and dialogue sheet](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/script/docs/scripts/lisuna/day-02/the-sisters) and subsequent direction. [G] Specific fight-back trigger, costumes and third-morning thought remain subject to review. [Build record](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/gameplay/first-light-landing/docs/THE-SISTERS.md) |
 | 2 Dec — name | Esmaru: Those Who Come Home; retain internal legacy names for saves | [A] [Original Bible](../source-text/game-bible.md) |
 | 2 Dec — language | Distinct Saro, Tálo, Hiromb, Keilan, Bigbaka; Vaana Nasi and switching as specified, not invented or interchangeable vocabulary | [A] [Original language](../source-text/language.md), [Language brief](LANGUAGE-BRIEF.md) |
 | 15 Dec — Story | One dynamic Story, landing begins as guest, choices determine later path | [A/I] [One Story source](../../../source/main/055zz-one-story.js) |

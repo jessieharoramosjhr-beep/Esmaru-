@@ -2,6 +2,8 @@
 
 **Status:** grammar and vocabulary reference; new lines must be reviewed. The [full original language](../Esmaru-v1.10-Language-Brief.pdf) contains the long-form dictionaries, songs, prayers, insults, curses and examples. [Searchable text](../source-text/language.md) is provided for agents.
 
+**20 Dec 2026 · [The Sisters](STORY-SCRIPT.md)** [A] In the woodland scene Lisuna speaks only Keilan. Her English lines are writing glosses. Hesa, Tavi and the men speak Castilian. Player translations grant no extra comprehension. Review Keilan before recording. [Sources and decisions](DECISIONS.md)
+
 ## Keilan
 
 The island's own language. Current core grammar is in KEILAN72, [source/main/011](../../../source/main/011-phase-2c-v54-the-face-scan.js), the [dictionary](../../KEILAN-DICTIONARY.md), and [checker](../../KEILAN-CHECKER.md).

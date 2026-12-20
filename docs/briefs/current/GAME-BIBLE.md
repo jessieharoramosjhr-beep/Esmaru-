@@ -2,6 +2,8 @@
 
 **Status:** Canon-led working brief, 18 December 2026. Read [Decisions](DECISIONS.md) alongside this brief. Do not infer that all design is playable.
 
+**20 Dec 2026 · [The Sisters](STORY-SCRIPT.md)** [A] Hesa, 24, and Tavi, 21, are the same women Lisuna may meet near the dragon tree. The crew calls them Juana and Ana. Keep the woodland encounter separate from Ralena’s memory and from Álvaro’s freedom choices. Their future is unresolved here. [Sources and decisions](DECISIONS.md)
+
 ## Identity and premise
 
 [A] Esmaru: Those Who Come Home is a serious colonial horror, survival and town-building game. The fictional Atlantic island is visually informed by the Canaries; Keilan are an invented people with distinct cultural references. The fifteenth-century period and named places matter. The Crown calls an inhabited valley abandoned. Across generations, the people of the island and those brought there make, lose and defend homes.

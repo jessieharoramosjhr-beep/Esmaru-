@@ -1,13 +1,13 @@
 # Esmaru — Living story and script brief
 
-**Working narrative, 19 December 2026.** This is the scene-order and continuity map. Actual screenplay dialogue is in the linked sources; use it before writing or recording. Keep author-approved canon separate from proposed scripts.
+**Working narrative, 20 December 2026.** This is the scene-order and continuity map. Actual screenplay dialogue is in the linked sources; use it before writing or recording. Keep author-approved canon separate from proposed scripts.
 
 ## The current main story
 
 ### Act I: Lisuna — three days
 
 1. **The second knock** — 66-second captioned film, her first-person memories: raids, Pale sickness, separated family, Aulinai, eighteenth birthday, approaching sail. [Exact film captions](../../../tools/lisuna/film.js), [opening](../../LISUNA-OPENING.md).
-2. **A place at supper** — Ralena gives Lisuna the crisp bread edge. Save half for Aulinai or give it to Mother. Two knocks; tell Mother or slip away.
+2. **A place at supper** — Ralena gives Lisuna the crisp bread edge. Lisuna asks about her father. Ralena goes quiet, remembers the shore and cuts her off. Save half for Aulinai or give it to Mother. Two knocks; tell Mother or slip away.
 3. **Ravine** — pursuit; Aulinai recognizes the old bread-sharing rule but cannot eat. Tap twice or whisper; losing her alters the encounter. No forced reunion later.
 4. **First strand** — move in surf lulls, stay low; Álvaro sees Lisuna and directs Gil away. Observe boat for precise second landing or withdraw. Warn households or keep silent. Offscreen, after she leaves, crew kill Aulinai while Mateo is elsewhere.
 5. **Kaisola / before dawn** — shield/extinguish guiding lamp; warn or hide; talk with Ralena about Aulinai or her father.
@@ -15,11 +15,13 @@
 7. **Day 2, one set of feet** — footprint longer than Aulinai's; two knocks may reveal a ferry call and clue for later.
 8. **Oren's fold** — observe Oren feeding Oswin. Interrupt, watch, leave or be spotted; evidence matters. Keep the secret and help Oren with peg, or disclose truth to Dara / embellish what was witnessed.
 9. **Free exploration** — optional unmarked first-strand discovery: cover Aulinai's face or sit beside her. No reveal if player does not return.
-10A. **Day 3, the long way** — secrecy route: escort Asha, carry or spill her water, keep pace. If left behind she takes the shortcut under the fold and is attacked. Lisuna or Asha can take the bite; timely ferry-call response can save both but exposes secrecy.
-10B. **Day 3, the treeline** — disclosure route: lead Oswin with lamp, Oren and Dara; don't rush. Dara says his true name privately. Leave bowl or accompany Oren home. Both door voices quiet after Mateo's clock catches up.
-11. **Three nights** — final branch-specific conversation with Ralena by the fire; if Aulinai remains undiscovered, two pieces of bread wait. If found, Ralena moves her name. The mandatory encounter follows before the rewind. [Days narrative and decisions](../../LISUNA-DAYS.md) · [live scene lines](../../../source/main/055zzzc-lisuna-days.js).
+9A. **[The Sisters](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/script/docs/scripts/lisuna/day-02/the-sisters) · Day 2** [A] Optional on both fold routes. At her woodland refuge Lisuna hears a call for water. Hesa answers a Keilan insult. Only deliberate contact opens the exchange. Tavi fears the crew more than she trusts a stranger. Reaching for Hesa earns a defensive blow. The crew’s imposed names interrupt both paths. Stay hidden, risk being seen, walk away, follow or confront. Save only witnessed events. The freedom route is played as Álvaro. [Implementation and captures](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/gameplay/first-light-landing/docs/THE-SISTERS.md).
 
-11A. **Follow the Castilian: First Encounter & Aftermath** — Lisuna follows Mateo after Three Nights. The encounter shifts to Mateo; after he wins, return immediately to Lisuna for her night flight, dawn, the argument with Ralena, and the escape to her woodland refuge. The sequence ends with one tap before the rewind to Mateo’s landing. This is distinct from the earlier first-strand sighting (beat 4). [Encounter sequence](../../FIRST-ENCOUNTER.md) · [Later controller verification](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/c6551da6abbd898e999bbc516bf79e7633fb82dc/docs/CONTROLLER-FOLLOWUP.md#lisunas-recordings).
+10A. **Day 2 at dusk, the long way** — secrecy route: escort Asha, carry or spill her water, keep pace. If left behind she takes the shortcut under the fold and is attacked. Lisuna or Asha can take the bite; timely ferry-call response can save both but exposes secrecy.
+10B. **Day 3, the treeline** — disclosure route: lead Oswin with lamp, Oren and Dara; don't rush. Dara says his true name privately. Leave bowl or accompany Oren home. Both door voices quiet after Mateo's clock catches up.
+11. **The third morning** — final branch-specific conversation with Ralena by the fire; if Aulinai remains undiscovered, two pieces of bread wait. If found, Ralena moves her name. The mandatory encounter follows before the rewind. [Days narrative and decisions](../../LISUNA-DAYS.md) · [live scene lines](../../../source/main/055zzzc-lisuna-days.js).
+
+11A. **Follow the Castilian: First Encounter & Aftermath** — On Day 3 Lisuna follows Mateo and attempts to kill him. The encounter shifts to Mateo; after he wins, return immediately to Lisuna for her night flight, dawn, the argument with Ralena, and the escape to her woodland refuge. The sequence ends with one tap before the rewind to Mateo’s landing. This is distinct from the earlier first-strand sighting (beat 4). [Encounter sequence](../../FIRST-ENCOUNTER.md) · [Later controller verification](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/c6551da6abbd898e999bbc516bf79e7633fb82dc/docs/CONTROLLER-FOLLOWUP.md#lisunas-recordings).
 
 ### Act II: Mateo — first landing and settlement
 
