@@ -54,3 +54,19 @@ assert.ok(ctx.P.yaw<.3&&ctx.inp.mx<0);
 ctx.ax=[0,0,0,0];ctx.drag={dx:-70,dy:0};drive();
 assert.ok(Math.abs(ctx.P.yaw-.3)<1e-7&&ctx.inp.mx===0);
 console.log('PASS manual heading, blocked prompt, walk, crouch, strafe, look and touch steering');
+
+// The two paths via the ship lookout can double back over the same ground.
+// The inward and outward cells are equally close even off the centre line.
+const bend={x:251.5,y:26.02,z:108.5};
+Object.assign(ctx,{drag:null,trail:{},progress:0,end:4,
+  route:[{...bend,x:250.5},bend,{...bend,x:252.5},{...bend},{...bend,z:109.5}]});
+Object.assign(ctx.P,{x:251.43,y:26.24,z:108.53});
+for(let i=0;i<6;i++){
+  drive();
+  assert.equal(ctx.progress,3,'route must not reset to the inward branch');
+  assert.equal(ctx.inp.mx,0);
+  assert.equal(Math.abs(ctx.inp.mz),0);
+}
+ctx.P.z=109.4;drive();assert.equal(ctx.progress,4);
+ctx.P.z=108.5;drive();assert.equal(ctx.progress,3,'real backtracking still works');
+console.log('PASS doubled-back lookout, stationary heading and manual return');

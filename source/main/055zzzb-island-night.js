@@ -536,7 +536,10 @@ HH.islandNight=(()=>{
       let best=Infinity,cell=progress;
       for(let i=Math.max(0,progress-2);i<=ahead;i++){
         const q=route[i],d=dist(P,q)+.65*Math.max(0,Math.abs(q.y-P.y)-1);
-        if(d<best){best=d;cell=i}
+        // A lookout can be a dead end. The return leg can share the exact
+        // same cell as the approach. Break ties forward so the compass and
+        // story cues can leave the bend without moving the player.
+        if(d<=best){best=d;cell=i}
       }
       progress=cell;
       furthest=Math.max(furthest,progress);
