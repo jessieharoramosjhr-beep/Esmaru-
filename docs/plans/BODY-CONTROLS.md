@@ -1,4 +1,16 @@
-# Handoff: the body controller layout (in progress)
+# Body controls · integration handoff
+
+## Current build check · 20 December
+
+[S] Work on `gameplay/first-light-landing`. The remote fix branch ends at `c02fa57`. That commit is an ancestor of the pre-Sisters base `b2192c2` and the published `104134e` (170 commits ahead, zero missing). The branch name refers to 1.14.10. The deployed version is 1.14.11. Preserve the newer targeting, torch holster, held-Y and sprint combat changes on top of it.
+
+[S] [Pages run 50683576102](https://github.com/jessieharoramosjhr-beep/Esmaru-/actions/runs/50683576102) passed. A clean build of 203 source files at `104134e` with esbuild 0.25.12 matched the checked-in game bundle exactly. After substituting the published timestamp `202612202141` for `202612142252`, the downloaded index, service worker and bundle matched byte for byte. Published bundle SHA-256 was `633f04371fc475ab0b6c5707c3c85c413f35035b63233cb00f40ea7515e0aabe`.
+
+To repeat on a later build, fetch both branches, run `git rev-list --left-right --count HEAD...origin/claude/fix-1.14.10` and check that the second number is zero. Build a clean copy with the compiler version from .github/workflows/pages.yml, run `node --check game/hollow-hearth.js` and compare with the exact script URL in the published index, accounting for the deploy stamp.
+
+Next run `tests/body-controls.cjs`, `tests/y-centre.cjs` and `tests/torch.cjs` sequentially with Node, CHROME=/usr/bin/chromium and SEED=905357006. Full software rendering timed out at the title. Sampled rendering is in progress in /workspace/scratch/fix-audit (see status and *-pad.log). Record outcomes here. If a symptom persists, identify the specific input and protagonist before changing the shared controls.
+
+## Original plan · historical checklist
 
 **Branch:** `claude/fix-1.14.10`. Jessie approved this plan on 16 Dec. Any agent can pick up from the checklist below.
 
