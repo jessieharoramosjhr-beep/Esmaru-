@@ -62,3 +62,7 @@ Both branches now return to Ralena on the third morning, before the attack on Ma
 ### Regression follow-up
 
 The controller rerun of Eagle Eye at 905357006 passed with ten visible prints after focus closed, the same deer tracked, 15 XP gained, save/load intact and zero page errors. Story, smooth-frame and dragon-tree also passed. Updated LISUNA-DAYS and LISUNA-HANDOFF for the corrected morning and archive links. Final capture pass on 5385eb5 is in progress.
+
+### Reviewed frames S01–S07
+
+Desktop at 5385eb5 shows Hesa fetching water, the two contrasting wool dyes and linen sleeves, the correct close-ups (Tavi shot 17), branch gesture, one contact and the crew arrival. Captures under qa/sisters-wood are sampled WebGL frames. The old test aim walked straight into the tree on the next beat, which could lose the escort. The test now starts the follow from the clear side and uses the analog stick. Movement toward the group is required. All eight rule checks pass, including watching while backing away. Run SHOTS=S10,S12 CHROME=/usr/bin/chromium node tests/sisters-wood-play.cjs for the remaining desktop shots. The living library was updated separately on docs/repository-organization (da703fa), with its 1,185-path checker passing.

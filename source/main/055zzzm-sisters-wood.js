@@ -390,7 +390,9 @@ HH.sistersWood=(()=>{
         moveParty(distance,distance>=last-3.8?0:1.61);
         if(distance%15>13)face(tavi,P);
         if(phase==='ESCORT'){
-          if(canSee&&speed>.45&&Math.hypot(P.x-originX,P.z-originZ)>1.65&&dist(P,hesa)<19)track+=dt;
+          const toward=(hesa.x-P.x)*P.vx+(hesa.z-P.z)*P.vz;
+          if(canSee&&speed>.45&&toward>0&&Math.hypot(P.x-originX,P.z-originZ)>1.65&&dist(P,hesa)<19)track+=dt;
+          else track=Math.max(0,track-dt*.5);
           if(track>.65){seen=0;alert=false;w.observedRoute=true;enter('FOLLOWING');show.follow()}
           else if(age>8&&!staying){staying=true;show.answer()}
           else if(age>13)end('RESOLVED',spotted?'visible':'witnessed');

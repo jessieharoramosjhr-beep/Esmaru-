@@ -124,9 +124,13 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     await mark(-6,0);await press(pad.B);
     await wait('s.phase==="ARRIVAL"');
     await shot('S07');
-    await wait('s.phase==="ESCORT"');
+    await wait('s.phase==="ESCORT"',2);
+    // Follow the departing line on the open side of the tree. Walking
+    // directly into the trunk rightly breaks sight and loses this trail.
     await press(pad.B);
-    await pad.axis(page,1,-.85);
+    await mark(-5,1.65);
+    await ev('P.yaw=-Math.PI/2');
+    await pad.axis(page,1,-.66);
     await wait('s.phase==="FOLLOWING"||s.phase==="SPOTTED"',1);
     await pad.axis(page,1,0);
     await shot('S10');

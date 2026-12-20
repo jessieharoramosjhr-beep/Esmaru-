@@ -47,6 +47,11 @@ for(const lethal of [false,true]){
   a.s.retry();assert.equal(test(a.saved).s.trace().phase,'NAMES');
   console.log('PASS crouch in sight, no grab, challenge, retry',a.w.defeat);
 }
+{
+  const a=test();a.talk();a.until('ESCORT');a.P.x=9;a.P.vx=-1.5;a.step(65);
+  assert.equal(a.w.encounterState,'ESCORT');assert.ok(!a.w.observedRoute);
+  console.log('PASS retreating while watching the group is not following');
+}
 for(const route of ['lost','holding','spotted']){
   const a=test();a.talk();a.until('ESCORT');a.P.x=9;a.P.vx=1.5;
   a.until('FOLLOWING');
