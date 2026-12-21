@@ -192,7 +192,7 @@ HH.openHunt16=(()=>{
     }
     if(day2&&!R.site&&dry)R.site=findSlope(L,dry,reachable,p)||null;
     if(day2&&!R.rocks&&dry)R.rocks=findRocks(L,dry);
-    const S16={x:0,y:0,z:0,vx:0,vy:0,vz:0,on:false,t:0};          // the one stone
+    const S16={x:0,y:0,z:0,ox:0,oy:0,oz:0,vx:0,vy:0,vz:0,on:false,t:0,tg:null,near:9,end:''};          // the one stone
     const AIM={on:false,e:null,cool:0};
     const mix=ctx.island?.mix;
     if(mix!==mix0){mix0=mix;for(const k in sounds)delete sounds[k]}
@@ -230,7 +230,7 @@ HH.openHunt16=(()=>{
       const hx=P.x-Math.sin(P.yaw)*.25,hz=P.z-Math.cos(P.yaw)*.25,hy=P.y+1.62;
       let yaw=P.yaw,pitch=.18,d=18;
       if(e){
-        const ty=e.y+(e.kind16==='lizard'?.08:.42);
+        const ty=e.y+(e.kind16==='lizard'?.06:.42);
         let tx=e.x,tz=e.z;
         const d0=Math.hypot(tx-hx,tz-hz),tf=d0/(V*.95);
         tx+=(e.vx||0)*tf;tz+=(e.vz||0)*tf;
@@ -245,7 +245,7 @@ HH.openHunt16=(()=>{
       const n=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.41;
       yaw+=n()*sig;pitch+=n()*sig*.8;
       S16.x=hx;S16.y=hy;S16.z=hz;S16.vx=-Math.sin(yaw)*Math.cos(pitch)*V;S16.vz=-Math.cos(yaw)*Math.cos(pitch)*V;S16.vy=Math.sin(pitch)*V;
-      S16.on=true;S16.t=0;
+      S16.on=true;S16.t=0;S16.tg=e||null;S16.near=9;S16.end='';
       P.stam=Math.max(0,(P.stam??100)-8);
       HH.openBody16?.spend(p,HH.openBody16.MET.fight,.05);
     }
@@ -263,25 +263,35 @@ HH.openHunt16=(()=>{
         think('It stumbles and keeps going, on three legs.',4);
       }
     }
+    function swept(cx,cy,cz){
+      const ax=S16.ox,ay=S16.oy,az=S16.oz,dx=S16.x-ax,dy=S16.y-ay,dz=S16.z-az,l2=dx*dx+dy*dy+dz*dz;
+      let u=l2>0?((cx-ax)*dx+(cy-ay)*dy+(cz-az)*dz)/l2:0;u=u<0?0:u>1?1:u;
+      return Math.hypot(ax+dx*u-cx,ay+dy*u-cy,az+dz*u-cz);
+    }
     function stoneStep(dt){
       if(!S16.on)return;
       for(let s=0;s<3;s++){
         const h=dt/3;
+        S16.ox=S16.x;S16.oy=S16.y;S16.oz=S16.z;
         S16.vy-=G*h;S16.x+=S16.vx*h;S16.y+=S16.vy*h;S16.z+=S16.vz*h;S16.t+=h;
+        // Swept: the whole step's path against each body, so a fast stone can't pass between two samples.
         if(band)for(const e of band.goats){
           if(e.kill16||e.dead||e.hidden)continue;
-          const cy=e.y+(e.kind16==='kid'?.3:.42),r=e.kind16==='kid'?.24:.32;
-          if((S16.x-e.x)**2+(S16.y-cy)**2+(S16.z-e.z)**2<r*r){S16.on=false;hit(e);return}
+          const r=e.kind16==='kid'?.24:.32,d=swept(e.x,e.y+(e.kind16==='kid'?.3:.42),e.z);
+          if(e===S16.tg&&d<S16.near)S16.near=d;
+          if(d<r){S16.on=false;S16.end='hit';hit(e);return}
         }
+        // A lizard (Gallotia, a hand and a half long with the tail) lies flat: its body is about 12 cm across with the stone.
         if(lizards)for(const e of lizards){
           if(e.kill16||e.hid16)continue;
-          if((S16.x-e.x)**2+(S16.y-e.y-.08)**2+(S16.z-e.z)**2<.15*.15){S16.on=false;hit(e);return}
+          const d=swept(e.x,e.y+.06,e.z);if(e===S16.tg&&d<S16.near)S16.near=d;
+          if(d<.12){S16.on=false;S16.end='hit';hit(e);return}
         }
         const gy=c117Gy(S16.x,S16.z);
         // A trunk, a crown or a cardón in the way stops it (the same drawn shapes the lens test uses, 055zzzb).
         const tree=s===2&&typeof lisunaLensRoom==='function'&&lisunaLensRoom(S16.x,S16.y,S16.z)<-.05;
         if(S16.y<gy+.03||S16.t>4||tree){
-          S16.on=false;
+          S16.on=false;S16.end=tree?'tree':S16.t>4?'far':'ground';
           if(S16.t<=4){sound('clack','audio/sfx/stone-impact.mp3',S16,28,.7);scare(S16.x,S16.z,14);
             if(lizards)for(const e of lizards)if(!e.kill16&&Math.hypot(e.x-S16.x,e.z-S16.z)<4)e.mode16='hide'}
           return;
@@ -541,7 +551,7 @@ HH.openHunt16=(()=>{
       if(dist(P,R.site)<30)p.route='';
     }
     return cur={tick,draw,menu,get carrying(){return carry>=0},get speaking(){return lineT>0},get aiming(){return AIM.on},
-      trace:()=>({site:R.site,rocks:R.rocks?.length||0,kills:R.kills.map(k=>k.kind+':'+k.st),carry,meat,stone:S16.on,
+      trace:()=>({site:R.site,rocks:R.rocks?.length||0,kills:R.kills.map(k=>k.kind+':'+k.st),carry,meat,stone:S16.on,shot:{near:+S16.near.toFixed(2),end:S16.end,to:S16.tg?.kind16||''},
         band:band&&{gone:band.gone,scares:band.scares,goats:band.goats.map(e=>[e.kind16,e.mode16,+dist(P,e).toFixed(1),e.hp16])},
         lizards:lizards&&lizards.map(e=>[e.mode16,!!e.hidden,+dist(P,e).toFixed(1),!!e.kill16]),op:p.people16?.op||null,pose:POSE.k})};
   }
