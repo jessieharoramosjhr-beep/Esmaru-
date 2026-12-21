@@ -60,6 +60,7 @@ HH.openDays16=(()=>{
     const valley=HH.valley16?.start(ctx,p,L,id,dry,reachable);
     const body=HH.openBody16?.start(p);
     const quarry=HH.openHunt16?.start(ctx,p,L,id,dry,reachable);
+    const eye=HH.stalkEye16?.start(p);
     const watch=HH.shipWatch16?.start(ctx,p,save,dry,reachable);
     const early='Y / E · Wait here until '+when;
     function tick(dt,leg,b,held,busy){
@@ -85,6 +86,7 @@ HH.openDays16=(()=>{
       leg.hint=hint;
       const call=whistle?.tick(dt,leg,b,held);
       if(call)return call;
+      eye?.tick(dt,leg,b,held,!!whistle?.busy());
       if(whistle?.busy())return;
       if(quarry?.tick(dt,leg,b,held,use,y,false))use=false;
       const result=watch?.tick(dt,leg,b,held);
@@ -105,7 +107,7 @@ HH.openDays16=(()=>{
         if(p.route==='mill'){
           leg.noPin=false;leg.target=L.start;leg.goal='Grind grain with Mother';leg.hint='Return to the house     ↓ / P · Plans';
         }
-        if(home){
+        if(home&&!quarry?.carrying){
           leg.hint='Y / E · Help Mother turn the millstone';
           if(use){save();return 'mill'}
         }
@@ -125,7 +127,7 @@ HH.openDays16=(()=>{
       if(plan||near&&use){save();return plan?'plans':open?'begin':'wait'}
       if((age+=dt)>=45)save();
     }
-    return {p,tick,menu,save,sisters,watch,valley,party,pool,goats,whistle,body,quarry,wait:()=>wait(hour),ready};
+    return {p,tick,menu,save,sisters,watch,valley,party,pool,goats,whistle,body,quarry,eye,wait:()=>wait(hour),ready};
   }
   return {start,prepare};
 })();

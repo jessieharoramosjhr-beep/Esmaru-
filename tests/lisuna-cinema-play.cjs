@@ -118,10 +118,11 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='pool')kept.prep16={leg:'spring',tod:.528};
     if(PART==='goats')kept.prep16={leg:'spring',tod:.30};
     if(PART==='stones')kept.prep16={leg:'spring',tod:.30,focus:100};
+    if(PART==='eye')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='body')kept.prep16={leg:'spring',tod:.12,body16:{fuel:-1200,ate:{},day:2,said:'',spent:0}};
     if(PART==='whistle')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
-    const leg={stones:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
+    const leg={eye:'spring',stones:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -270,7 +271,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
+    if(PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
       const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
       const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
       await page.waitForTimeout(700);
@@ -346,6 +347,39 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.ok(escaped,'running down the path lost them');
         assert.ok(await ev('HH.shore18.state().lisuna.story.prep16.flags.heard16')>=1||await ev('HH.lisunaDays.live().story.prep16.flags.heard16')>=1);
         console.log('PASS whistle heard, real fight lost, retry from the moment heard, escape on foot');
+      }else if(PART==='eye'){
+        // The stalking eye (055zzzz): white for her people, red for animals and enemies; prints; focus; too tired.
+        const E='HH.lisunaDays.live().open?.eye',T=async()=>J(`HH.stalkEye16.trace()`);
+        const chord=async()=>{await page.evaluate(()=>{__padDown(10,true);__padDown(11,true)});await page.waitForTimeout(250);await page.evaluate(()=>{__padDown(10,false);__padDown(11,false)});};
+        await plan(/Help Oren bring the goats down/);
+        const pen=await J(prep+'.goats16');assert.ok(pen,'Oren has a pen');
+        await ev(`(()=>{const q=${prep}.goats16,a=q.a,x=q.x+Math.sin(a)*9,z=q.z+Math.cos(a)*9;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vz=0;P.yaw=Math.atan2(-(q.x-x),-(q.z-z));P.pitch=-.08;return 1})()`);
+        await page.waitForTimeout(800);
+        const f0=await ev(prep+'.focus');
+        await chord();await page.waitForTimeout(900);
+        let t=await T();console.log('eye at the pen',t,await J(`HH.lisunaDays.live().story.prep16.eye16`));
+        assert.ok(t.on,'the eye opened');assert.ok(await ev(prep+'.focus')<f0-10,'it cost focus');
+        await shot('eye-oren');
+        assert.ok(await page.evaluate(()=>document.body.classList.contains('stalk16')),'the world is muted');
+        await page.waitForTimeout(11000);
+        t=await T();assert.equal(t.on,false,'it closes by itself');
+        // The goats on the high slope: red, with prints.
+        await page.waitForFunction(()=>__fix111.ev('!!HH.openHunt16.trace()?.site'),null,{timeout:20000});
+        await ev(`(()=>{const q=HH.openHunt16.trace().site,x=q.x+24,z=q.z;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vz=0;P.yaw=Math.atan2(-(q.x-x),-(q.z-z));P.pitch=-.12;return 1})()`);
+        await page.waitForFunction(()=>__fix111.ev('!!HH.openHunt16.trace()?.band'),null,{timeout:10000});
+        // Let them graze a while so they leave prints, then walk her a few steps nearer to stir them.
+        await page.waitForTimeout(9000);
+        await chord();await page.waitForTimeout(1500);
+        t=await T();console.log('eye at the goats',t);
+        assert.ok(t.on);assert.ok(t.prints>0,'prints were left');assert.ok(t.xp>0,'seeing earns practice');
+        await shot('eye-goats');
+        await page.waitForTimeout(11000);
+        // Too tired.
+        await ev(prep+'.focus=4');
+        await chord();await page.waitForTimeout(400);
+        const said=await page.locator('#obj837 p').innerText();console.log('tired:',said);
+        assert.match(said,/won’t hold anything/);assert.equal((await T()).on,false);
+        console.log('PASS stalking eye: white Oren, red goats with prints, focus spent, too tired refused');
       }else if(PART==='stones'){
         // Hunting (055zzzy): stone a guanil, finish it, shoulder it home to Mother; leave a lizard; the third morning.
         const H='HH.openHunt16',T=async()=>J(H+'.trace()');
