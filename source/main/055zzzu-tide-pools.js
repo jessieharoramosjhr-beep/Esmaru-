@@ -100,7 +100,7 @@ HH.tidePools16=(()=>{
       else view(h,'limpets',subject,2.25,1.18,a+Math.PI/2,.29);
     },p.tod);
     island.observeScene(gaze);
-    ctx.scene('The smallest shell','Ivo','Tesenkaili tesensa aatha.\nThere are limpets on the stones. I have seen them.','warm',[]);
+    ctx.scene('The smallest shell','Ivo','Tesenkaili tesensa aatha.\nThere are limpets on the stones. I have seen them.'+(HH.openBody16?.offer('ivo',p)||''),'warm',[]);
     const b=document.createElement('button'),footer=el('footer');
     b.textContent='Wait for the wash';footer.textContent='Right stick to look';
     el('nav').append(b);b.onclick=()=>{push=true};
@@ -113,6 +113,8 @@ HH.tidePools16=(()=>{
     function reply(kind){
       p.flags.pickedShells=true;p.family.ivo=kind?1:-1;
       p.route='';p.focus=Math.min(100,(p.focus??100)+9);
+      // They eat what they take, raw off the rock (open days body, 055zzzx).
+      const fed=HH.openBody16;if(fed){fed.spend(p,fed.MET.gather,30);fed.meal(p,'limpets')}
       done();
     }
     function tick(dt){

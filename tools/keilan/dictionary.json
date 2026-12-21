@@ -148,6 +148,16 @@
    "status": "verified",
    "seen": "Inura: suthumin kehi aa kei, maiseli tesave silosen."
   },
+  "molilne": {
+   "gloss": "eat + past + question",
+   "parts": [
+    "molo",
+    "-il",
+    "-ne"
+   ],
+   "status": "verified",
+   "seen": "Si molilne?"
+  },
   "nen": {
    "gloss": "I, me + of",
    "parts": [
@@ -294,6 +304,15 @@
    ],
    "status": "verified",
    "seen": "Ta lotunki nerethu thekiltha: Si evalne?"
+  },
+  "thusantha": {
+   "gloss": "hungry + I saw it myself",
+   "parts": [
+    "thusan",
+    "-tha"
+   ],
+   "status": "verified",
+   "seen": "Si thusantha, kivo."
   },
   "thutasilka": {
    "gloss": "lose + past + I worked it out",

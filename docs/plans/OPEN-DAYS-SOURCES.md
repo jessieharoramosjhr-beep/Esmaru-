@@ -37,3 +37,54 @@ These sources inform gameplay in a fictional community. Keilan is not a reconstr
 [S] The first chroniclers of the conquest recorded the islanders' whistling and explained it with a legend of a people without a tongue (ULPGC Memoria Digital de Canarias, [study](https://mdc.ulpgc.es/files/original/efd5d92182e684d96e920555aaf15985a1fc1d56.pdf)). The [Canary government wiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Silbo_gomero) links it to the first inhabitants and reports use on El Hierro, Tenerife and Gran Canaria. Gap: the exact chronicle passages and their dates were not read.
 
 [G] The island in the game is a few hundred metres across, so a whistle physically carries over all of it. For play: family answer within 160 m; the men only look up within 90 m and can place the sound within 45 m. Lisuna's call is "two long, one short" and its meaning is invented. The men's speeds (4.1 m/s, 3.2 m/s after 24 s of running), their refusal to drop more than two blocks, the knife and the grab, and the fight numbers are tuned for play. Castilian lines are short and invented.
+
+## Exertion and meals (055zzzx, §3.4–3.5)
+
+[S] Activity costs, as METs (1 MET is about 1 kcal per kg per hour). From the 2024 Adult Compendium of Physical Activities
+([PubMed 38242596](https://pubmed.ncbi.nlm.nih.gov/38242596/), [occupation listing](https://pacompendium.com/occupation/)):
+moderate farm work such as feeding animals and chasing stock on foot, 4.8; walking at a moderate pace, 3.5 (code 17190).
+From the 2011 edition (Ainsworth 2011, PubMed 21681120; these five were taken from it and not re-checked against the 2024 tables): sitting quietly 1.3; sleeping 0.95; running at
+about 6 mph 9.8; martial arts at a moderate pace 10.3; leisurely swimming 6.0. The Compendium asks that values not be
+changed or blended; the game uses them as they are and picks one per moment.
+
+[S] Hand processing of grain: a Mozambique field study measured hand-pounding with a mortar and pestle (pilão) at about
+3.7 METs ([Public Health Nutrition 2020](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/E5A97C84C195DFFB59828B6AC1A779AF/S1368980020001019a.pdf)).
+**Gap:** no measurement was found for turning a rotary quern. [G] The game uses 3.7 for Ralena's stone.
+
+[S] Fasting and the body at work: a 24 h fast hurts high-intensity performance, and most studies find it shortens
+endurance ([Maughan 1993 review, PubMed 8248683](https://pubmed.ncbi.nlm.nih.gov/8248683/)). Over three days of fasting,
+work capacity falls but grip strength and reaction time do not ([FAO AGRIS record](https://agris.fao.org/search/en/records/65de49f30f3e94b9e5cd0e8e));
+after seven days, peak oxygen uptake is down 13% with maximal strength unchanged
+([PMC11695724](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11695724/)). Liver glycogen is used up by about the end of the
+first day (docs/BODY-SHAPE.md §5). One small 2023 pilot found no loss after 24 h
+([PMC10674902](https://pmc.ncbi.nlm.nih.gov/articles/PMC10674902/)), so the effect is real but not large.
+
+[S] What she eats:
+- Gofio, roasted cereal flour: about 350–400 kcal per 100 g across varieties (commercial tables: [Open Food Facts](https://world.openfoodfacts.org/category/gofio),
+  [Fankal](https://www.fankal.com/es/alimentos/1079-gofio.html)). Barley gofio, the 1400s staple (docs/CANARY-YEAR.md),
+  was not listed on its own. **Gap:** no official table entry (BEDCA) was checked.
+- Limpets: *Patella vulgata* meat is about 15% protein and 2.5% fat ([Surrey thesis](https://openresearch.surrey.ac.uk/esploro/outputs/doctoral/Composition-and-functional-properties-of-underutilised/99517018402346));
+  Mediterranean *P. caerulea* is lower, about 9% protein (Zlatanos 2009). [G] From the first figure, about 83 kcal per 100 g.
+  **Gap:** no measured energy value for Canarian *Patella* was found.
+- Limpets in the islanders' diet: the *concheros* of Buenavista del Norte, Tenerife, are mostly limpet shells, dated to
+  the 2nd–12th centuries, and limpets dominate the shellfish eaten at these sites (ULL research, reported in
+  [Diario de Avisos, 2026](https://diariodeavisos.elespanol.com/2026/07/guanches-recursos-marinos-buenavista-tenerife/)).
+  **Gap:** no source found on who did the gathering.
+- Goat's milk: about 69 kcal per 100 g (USDA FoodData Central, fluid goat's milk). Goat, milk, butter and gofio together
+  in Abreu Galindo (docs/COOKING.md).
+
+[G] For play:
+- She weighs 50 kg. Day 2 begins after the supper with 400 kcal in hand: she followed the prints before breakfast.
+- Stages: fed; hungry below 150 kcal; empty below −500; weak below −1,100.
+  - Empty: stamina ceiling 80% and refill 75%, focus −2 an hour.
+  - Weak: ceiling 65% and refill 60%, focus −4 an hour, and the whistle fight starts with 65 stamina.
+  - Blows and damage never change: fasting takes wind, not strength.
+- Portions:
+  - Mother's ball of gofio after the stone: 450 kcal (about 120 g);
+  - limpets off the rock with Ivo: 125 kcal (about 150 g of meat);
+  - Oren's gourd of milk: 275 kcal (about 400 ml);
+  - the third-morning bread: 400 kcal, and Mother's piece too after a hungry day.
+- Climbing costs 0.59 kcal a metre: 50 kg lifted at about 20% muscle efficiency.
+- A whole Day 2 is about 20 real minutes. Walking all of it costs about 1,900 kcal; all three meals give 850.
+  - So a girl who works with her family ends the day hungry but able.
+  - One who only scouts and runs is weak by dusk, and weaker on Day 3.

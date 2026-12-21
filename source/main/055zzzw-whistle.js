@@ -83,8 +83,10 @@ HH.whistle16=(()=>{
   }
   function man(name,q){return {name,x:q.x,y:c117Gy(q.x,q.z),z:q.z,yaw:q.yaw||0,v:0,anim:0,path:null,pi:0,plan:0,tx:0,tz:0,still:0,hp:name==='Gil'?9:11,stun:0,wind:0,cool:1.2+(name==='Gil'?0:1),down:0}}
   function begin(p,party,snap){
+    // A hungry body tires sooner; it does not hit softer (open days body, 055zzzx).
+    const wind=HH.openBody16?.fight(p)||{top:100,rate:1};
     chase={p,party,snap,phase:'search',t:0,react:.9,lost:0,look:0,fight:false,seenX:snap.x,seenZ:snap.z,check:0,seen:false,
-      hp:p.focus!=null&&p.focus<35?3:4,max:p.focus!=null&&p.focus<35?3:4,stam:100,evade:0,ax:0,swing:0,kind:'',guard:false,
+      hp:p.focus!=null&&p.focus<35?3:4,max:p.focus!=null&&p.focus<35?3:4,stam:wind.top,top:wind.top,rate:wind.rate,evade:0,ax:0,swing:0,kind:'',guard:false,
       men:[man('Gil',party.lead),man('Battista',party.rear)],result:'',hint:'',landed:0,taken:0,prev:[]};
   }
   function start(ctx,id,p,L,party,save){
@@ -106,7 +108,7 @@ HH.whistle16=(()=>{
       const near=Math.min(dist(P,party.lead),dist(P,party.rear));
       if(near<=PLACE){
         // The moment she was heard. A retry starts here.
-        const snap={x:P.x,y:P.y,z:P.z,yaw:P.yaw,tod:p.tod,age:party.age,crouch:CB.crouch};
+        const snap={x:P.x,y:P.y,z:P.z,yaw:P.yaw,tod:p.tod,age:party.age,crouch:CB.crouch,fuel:p.body16?.fuel};
         save();begin(p,party,snap);
         chase.hint='Gil    «¿Qué fue eso? Allí arriba.»';
       }else if(near<=LOOK)say('Down at the spring, Battista stops and looks up the slope. Then back at the jug.');
@@ -139,7 +141,7 @@ HH.whistle16=(()=>{
         if(a){a.held=m.name==='Gil'?blade:null;if(!pose&&m.v>.2){a.spd=m.v;a.anim=m.anim;a.mvf=Math.min(1,m.v/2)}}
       }
     }
-    return {tick,after,draw,busy,get trace(){return chase&&{phase:chase.phase,fight:chase.fight,hp:chase.hp,stam:Math.round(chase.stam),
+    return {tick,after,draw,busy,fighting:()=>!!(chase&&chase.p===p&&chase.fight),get trace(){return chase&&{phase:chase.phase,fight:chase.fight,hp:chase.hp,stam:Math.round(chase.stam),
       men:chase.men.map(m=>({n:m.name,d:+dist(m,P).toFixed(1),hp:m.hp,down:m.down>0})),result:chase.result,landed:chase.landed,taken:chase.taken}},
       whistles:()=>p.flags.whistles||0};
   }
@@ -160,7 +162,7 @@ HH.whistle16=(()=>{
     const near=Math.min(g.down>0?99:dist(P,g),bt.down>0?99:dist(P,bt));
     if(!C.fight&&near<2.8&&(strike||kick||C.guard))C.fight=true;
     if(C.fight&&near>4.5){C.fight=false;C.phase='chase'}
-    C.stam=Math.min(100,C.stam+dt*(C.guard?2:12));
+    C.stam=Math.min(C.top,C.stam+dt*(C.guard?2:12)*C.rate);
     C.evade=Math.max(0,C.evade-dt);C.swing=Math.max(0,C.swing-dt);
     if((stepL||stepR)&&C.stam>=14&&!C.evade){C.stam-=14;C.evade=.34;C.ax=stepL?-1:1;CBS.swish(false)}
     if(C.evade>0){
@@ -256,7 +258,7 @@ HH.whistle16=(()=>{
       view(h,'whistleFail',{x:at.x,y:at.y+.7,z:at.z},3,.9,P.yaw+1.1,.3);
     },p.tod);
     function restore(again){
-      P.x=snap.x;P.y=snap.y;P.z=snap.z;P.yaw=snap.yaw;P.vx=P.vy=P.vz=0;p.tod=snap.tod;party.age=snap.age;
+      P.x=snap.x;P.y=snap.y;P.z=snap.z;P.yaw=snap.yaw;P.vx=P.vy=P.vz=0;p.tod=snap.tod;party.age=snap.age;if(snap.fuel!=null&&p.body16)p.body16.fuel=snap.fuel;
       crouch111(!!snap.crouch);
       if(again){begin(p,party,snap);chase.react=1.4;chase.hint='Gil    «¿Qué fue eso? Allí arriba.»'}else chase=null;
       back();

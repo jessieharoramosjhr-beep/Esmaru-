@@ -31,6 +31,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | lenonka | say, speak + future + I worked it out | Tasin noma, ta lenonka. |
 | lotunki | back + toward | Ta lotunki nerethu thekiltha: Si evalne? |
 | maiseli | fish + plural | Inura: suthumin kehi aa kei, maiseli tesave silosen. |
+| molilne | eat + past + question | Si molilne? |
 | nen | I, me + of | Nen tamaruli, Esmaru kauthes nokilsen husuha ilmilmatavi. |
 | nokilsen | make + past + I was told | Nen tamaruli, Esmaru kauthes nokilsen husuha ilmilmatavi. |
 | nokutha | make + I saw it myself | Tan tamo eval kei, tavi nokutha. |
@@ -47,6 +48,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | tensitha | know + I saw it myself | Teku ne ma tensitha. |
 | tesave | here + from | Inura: suthumin kehi aa kei, maiseli tesave silosen. |
 | thekiltha | see + past + I saw it myself | Ta lotunki nerethu thekiltha: Si evalne? |
+| thusantha | hungry + I saw it myself | Si thusantha, kivo. |
 | thutasilka | lose + past + I worked it out | Olmeli olsu ethonluu ta thutasilka. |
 | tohutha | fear + I saw it myself | Ne si ma tohutha. |
 | tolilne | go + past + question | Nen atho ko venatamoki tolilne? |

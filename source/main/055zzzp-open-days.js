@@ -32,6 +32,7 @@ HH.openDays16=(()=>{
       const after=(time()+n)%24;
       p.tod=Math.round(sleepTod65(after/24)*1e9)/1e9;
       p.hours=(p.hours||0)+n;
+      HH.openBody16?.pass(p,n,rest);
       if(rest){p.flags.rested=true;p.focus=Math.min(100,(p.focus??100)+13*n)}
     }
     function menu(back){
@@ -56,6 +57,7 @@ HH.openDays16=(()=>{
     const party=HH.waterParty16?.start(ctx,id,p,L,save);
     const whistle=HH.whistle16?.start(ctx,id,p,L,party,save);
     const valley=HH.valley16?.start(ctx,p,L,id,dry,reachable);
+    const body=HH.openBody16?.start(p);
     const watch=HH.shipWatch16?.start(ctx,p,save,dry,reachable);
     const early='Y / E · Wait here until '+when;
     function tick(dt,leg,b,held,busy){
@@ -66,6 +68,7 @@ HH.openDays16=(()=>{
       leg.target=null;
       if(busy){watch?.stop();return}
       p.tod=(p.tod+dt/(60*S.dayLen))%1;leg.tod=p.tod;
+      body?.tick(dt,leg,whistle?.fighting()?'fight':goats?.herd?'herd':'');
       const minute=Math.floor(time()*60);
       const open=ready(),near=Math.hypot(P.x-dest.x,P.z-dest.z)<2.65&&Math.abs(P.y-dest.y)<2.2;
       leg.noPin=!open;
@@ -119,7 +122,7 @@ HH.openDays16=(()=>{
       if(plan||near&&use){save();return plan?'plans':open?'begin':'wait'}
       if((age+=dt)>=45)save();
     }
-    return {p,tick,menu,save,sisters,watch,valley,party,pool,goats,whistle,wait:()=>wait(hour),ready};
+    return {p,tick,menu,save,sisters,watch,valley,party,pool,goats,whistle,body,wait:()=>wait(hour),ready};
   }
   return {start,prepare};
 })();

@@ -117,9 +117,10 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='hunt'&&process.env.KIT)kept.prep16={leg:'hunt16',tod:.23,items:[process.env.KIT],intel:{words:['agua','cuerda','al alba'],mateoBerth:true}};
     if(PART==='pool')kept.prep16={leg:'spring',tod:.528};
     if(PART==='goats')kept.prep16={leg:'spring',tod:.30};
+    if(PART==='body')kept.prep16={leg:'spring',tod:.12,body16:{fuel:-1200,ate:{},day:2,said:'',spent:0}};
     if(PART==='whistle')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
-    const leg={whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
+    const leg={body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -268,14 +269,16 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
+    if(PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
       const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
       const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
       await page.waitForTimeout(700);
       assert.equal(await ev('S.dayLen'),45);
       const early=await ev(prep+'.tod');
       await pad.axis(page,1,-.58);await page.waitForTimeout(420);await pad.axis(page,1,0);
-      assert.ok(await ev(prep+'.tod')>early);
+      const later=await ev(prep+'.tod');
+      if(!(later>early))console.log('clock stuck',early,later,await title(),await J('HH.islandNight.trace()'),await J(live+'.story.prep16.body16'));
+      assert.ok(later>early);
       const plan=async re=>{
         await press(pad.DOWN);await page.waitForSelector('#lisunaNight nav button');
         const chose=()=>page.locator('#lisunaNight [aria-current=true]').innerText();
@@ -342,6 +345,36 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.ok(escaped,'running down the path lost them');
         assert.ok(await ev('HH.shore18.state().lisuna.story.prep16.flags.heard16')>=1||await ev('HH.lisunaDays.live().story.prep16.flags.heard16')>=1);
         console.log('PASS whistle heard, real fight lost, retry from the moment heard, escape on foot');
+      }else if(PART==='body'){
+        // A Day 2 with nothing eaten: weak. Her wind goes (stamina ceiling and refill), and Mother sees it.
+        const B='HH.openBody16';
+        assert.equal(await ev(B+'.stage('+prep+')'),'weak');
+        const said=await page.locator('#obj837 p').innerText();console.log('thought:',said);
+        assert.match(said,/legs shake/,'her thought at the weak stage');
+        await ev('(P.stam=100,1)');
+        await pad.axis(page,1,-1);await page.waitForTimeout(2600);
+        const run=await J('({stam:P.stam,sprint:P.sprint,v:Math.hypot(P.vx,P.vz)})');console.log('running weak',run);
+        await pad.axis(page,1,0);
+        assert.ok(run.stam<=65.5,'the ceiling holds her stamina at 65');
+        await page.waitForTimeout(1500);const rest=await ev('P.stam');console.log('stamina after 1.5 s still',rest);
+        const fuel0=await ev(prep+'.body16.fuel');
+        await plan(/Grind grain/);
+        await near(live+'.L.start');await page.waitForTimeout(400);await press(pad.Y);
+        await page.waitForFunction(()=>document.querySelector('#lisunaNight h2')?.textContent==='The worn handle');
+        await page.waitForTimeout(900);
+        const line=await page.locator('#lisunaNight p').first().innerText();console.log('Ralena:',line);
+        assert.match(line,/Si thusantha, kivo/);
+        await shot('body-mill');
+        await page.evaluate(()=>__padDown(3,true));
+        await page.waitForFunction(()=>document.querySelector('#lisunaNight nav')?.innerText.includes('Show me'),null,{timeout:50000});
+        await page.evaluate(()=>__padDown(3,false));await page.waitForTimeout(300);
+        await press(pad.Y);
+        await page.waitForFunction(()=>__fix111.ev('HH.shore18.state().lisuna.story?.prep16?.flags.ground'),null,{timeout:14000});
+        await page.waitForTimeout(6500);
+        const after=await J(prep+'.body16');console.log('after the stone',after);
+        assert.equal(after.ate.mill,1);assert.ok(after.fuel>fuel0+300,'Mother fed her');
+        assert.equal(await ev(B+'.stage('+prep+')'),'empty','gofio lifts her one stage');
+        console.log('PASS hungry body: weak wind, Ralena in Keilan, fed at the stone');
       }else if(PART==='goats'){
         // Oren's round-up: go round wide, then walk in behind the furthest goat, on the stick, never sprinting.
         await plan(/goats down/);

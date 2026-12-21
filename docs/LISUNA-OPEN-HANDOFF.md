@@ -1,6 +1,6 @@
 # Lisuna · live implementation handoff
 
-**Next agent** — Start at [Resume here](#resume-here) below. The queued frame checks from 1acc19c all passed on 21 Dec (see "Queued checks · 21 Dec"). Oren's round-up (§3.5, 055zzzv) and the whistle with its chase and fight (§3.4, 055zzzw) are built and tested. The earlier notes are chronological.
+**Next agent** — Start at [Resume here](#resume-here) below. The queued frame checks from 1acc19c all passed on 21 Dec (see "Queued checks · 21 Dec"). Oren's round-up (§3.5, 055zzzv), the whistle with its chase and fight (§3.4, 055zzzw) and her body's exertion and meals (055zzzx) are built and tested. The earlier notes are chronological.
 
 Work on `gameplay/first-light-landing`. Local worktree /workspace/lisuna-days, local branch lisuna/open-days, upstream origin/gameplay/first-light-landing. Do not overwrite the older dirty checkout at /workspace/Esmaru-. For each completed step update this file, commit its files and push `git push origin HEAD:gameplay/first-light-landing`. Verify with git ls-remote. Fetch before pushing and preserve concurrent work. No force push.
 
@@ -136,7 +136,7 @@ Tests:
 * `PART=goats SHARP=1`: 4/4 penned in 66 s; sharp reply saved; no page errors.
 * Shots: goats-oren, goats-talk, goats-herd, goats-pen.
 
-Known: the pen found on this seed sits at the edge of the village (a well and round houses below it), not on a high cliff, because the scoring prefers a real rock face near home. The pen walls have no collision; goats only enter through the gap. There is no MORTAL16 exertion cost yet.
+Known: the pen found on this seed sits at the edge of the village (a well and round houses below it), not on a high cliff, because the scoring prefers a real rock face near home. The pen walls have no collision; goats only enter through the gap. Herding now costs food and Oren gives milk (055zzzx).
 
 ### The whistle · §3.4 (21 Dec, Claude)
 
@@ -160,6 +160,44 @@ Frame note: on this seed the spring path passes through a round house 22–44 st
 
 Not built: the shepherd's pole vault, and a heard whistle anywhere other than near the water party. Mateo on Day 3 doesn't react to whistles. After an escape the men return to their walk at once, which can be a visible jump if she is still watching.
 
+### Her body: exertion and meals · §3.4–3.5 (21 Dec, Claude)
+
+Module `055zzzx-open-body.js` (HH.openBody16). Sources and the [G] numbers are in OPEN-DAYS-SOURCES.md, "Exertion and meals".
+
+* **Kept apart from the founder.** Lisuna's energy lives in `prep16.body16 {fuel, ate, day, said, spent}` (optional; an old save starts Day 2 with 400 kcal, after the supper and before any breakfast). It uses HUNGER16's units (kcal, METs on the game clock, 50 kg) but never touches P.hunger or the founder's DNA.
+* **Cost.** Each open-day frame picks one MET: rest 1.3, walk 3.5, run 9.8, swim 6, herding 4.8 while Oren's goats are out, fighting 10.3 in the whistle fight. Climbing adds 0.59 kcal a metre. Waiting and sleep in Plans cost 1.3 or 0.95 an hour. The stone adds 40 minutes at 3.7, the limpets 30 at 4.
+* **Meals, once a day each:**
+  * gofio from Ralena after the stone, 450 kcal;
+  * limpets with Ivo, 125;
+  * Oren's milk when at least one goat is penned, 275;
+  * bread on the third morning, 400, after 8 hours of sleep. After a hungry Day 2 she also eats Mother's piece, and the scene says so.
+* **Stages:** fed; hungry below 150; empty below −500; weak below −1,100.
+  * Empty: stamina ceiling 80%, refill 75%, focus −2 a game hour.
+  * Weak: ceiling 65%, refill 60%, focus −4.
+  * The whistle fight starts at that ceiling and refills at that rate. Blows are unchanged: fasting costs wind, not strength [S].
+* **Shown:**
+  * A thought at each worse stage, via the leg hint for 5 s. From empty on, it names an undone meal: "Mother has barley to grind at the house".
+  * A stomach growl (oscillator on `master`) at each stage and every 60–95 s while hungry.
+  * A slump layer on her rig (poseBones:pose, order 9150) while empty or weak. It applies only to castId orig.lisuna, only while body class `lisuna16` is on, and never in a fight.
+  * In the scenes, when she is hungry:
+    * Ralena opens the stone with "Si thusantha, kivo";
+    * Ivo asks "Si molilne?";
+    * Oren says "Roluu ithe. Si thusantha." (all checked with tools/keilan/check.cjs).
+* **Retry.** A whistle retry restores `fuel` with the snapshot.
+* **Wiring:**
+  * 055zzzp starts it per open day, ticks it after the clock, passes the waited hours and returns `body`.
+  * 055zzzc shows its thought when no chase is on, and adds the bread line.
+  * 055zzzr, 055zzzu and 055zzzv add the lines and meals.
+  * 055zzzw takes the fight's stamina from it and exposes `fighting()`.
+
+Tests:
+* `node tests/open-body.cjs`. Costs per real minute: stand 35, walk 93, run 262, walk uphill 115 kcal. A day of walking goes hungry → empty → weak with one thought each. The weak ceiling, the slower refill and the fight wind. Meals once each. The three Keilan lines. The breakfast after a hungry day (still hungry on Day 3). Sleep cost. The slump only on Lisuna and never in a fight.
+* `PART=body node tests/lisuna-cinema-play.cjs`, seed 905357006. Day 2 with −1,200 kcal: the weak thought shows; a full-stick sprint stays at 65 stamina; Ralena's Keilan line opens the stone; after grinding, fuel is up by more than 300 and she is "empty"; no page errors. Shot: body-mill.
+
+Regression after this change (seed 905357006, one at a time): PART=goats 4/4 penned in 70 s; PART=pool, three limpets and the reply saved; PART=family, the stone and the reply saved; PART=whistle passed twice. All with no page errors. The first two PART=whistle runs failed at the shared opening check that the clock moves during a 420 ms walk, before any whistle code ran. That check now logs `clock stuck` with the title and the leg trace if it happens again. Cause not found; treat it as a flake to watch.
+
+Not built: the slump is not visible in first person (no camera sway or breath yet); no drink or thirst; no other source of food on the island (wild food, stealing from the shore party); the Day 2 evening has no meal (the plan has none); Mateo's time doesn't read `body16`.
+
 ## Resume here
 
 Fetch origin/gameplay/first-light-landing and branch from its current tip. Keep the completed work there. Only Ralena’s memory up to 45dbebd was released on main. Never roll main back or overwrite the separate working copies. Read AGENTS.md and CLAUDE.md first, then docs/plans/LISUNA-OPEN-DAYS.md and OPEN-DAYS-SOURCES.md. Update this log in each commit, build game/hollow-hearth.js from source/main with ESBUILD pointing to esbuild 0.25.12 and python3 build.py, check source/main/INDEX.md line counts and node --check game/hollow-hearth.js, then push and verify the remote hash. No Blender.
@@ -182,4 +220,4 @@ PART=pool node tests/lisuna-cinema-play.cjs
 
 ### Remaining design work
 
-Keep playing as Lisuna until the voluntary third-day attempt. Mateo’s backstory comes in fragments later. Preserve the father question → silence → Ralena’s private memory → cutoff. Avela was killed before Lisuna’s birth and never turned. The shore parties and Ivo are playable parts of the approved plan. Still open are physical exertion and meals through MORTAL16, the pole vault, changing routines and village memory, the shepherd’s pole evidence decision, night danger and an uninterrupted controller run from supper. Do not call these complete. The queued frame checks and the Oren round-up are done (21 Dec). The whistle (§3.4) is built (21 Dec). Next: MORTAL16 exertion and meals across the round-up, limpets, mill and the chase; then changing routines and village memory (people go home at dark), night danger, and an uninterrupted controller run from the supper. Existing goat72 and drawFauna72 in 011, fold and spatial bleats in 055zzzc, and 055zzzr/055zzzu provide the hooks. Keep handoffs current as each piece lands.
+Keep playing as Lisuna until the voluntary third-day attempt. Mateo’s backstory comes in fragments later. Preserve the father question → silence → Ralena’s private memory → cutoff. Avela was killed before Lisuna’s birth and never turned. The shore parties and Ivo are playable parts of the approved plan. Still open are the pole vault, changing routines and village memory, the shepherd’s pole evidence decision, night danger and an uninterrupted controller run from supper. Do not call these complete. The queued frame checks and the Oren round-up are done (21 Dec). The whistle (§3.4) is built (21 Dec). Exertion and meals (055zzzx) are built and tested (21 Dec). Next: changing routines and village memory (people go home at dark), night danger, and an uninterrupted controller run from the supper. Existing goat72 and drawFauna72 in 011, fold and spatial bleats in 055zzzc, and 055zzzr/055zzzu provide the hooks. Keep handoffs current as each piece lands.

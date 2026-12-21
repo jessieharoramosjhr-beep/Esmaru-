@@ -58,7 +58,9 @@ HH.mothersStone16=(()=>{
     function control(label,action){
       const b=document.createElement('button');b.textContent=label;b.onclick=action;nav.appendChild(b);return b;
     }
-    say('Ralena',story.supperReply16==='sharp'?'“I thought you’d still be angry. Here. Take my side.”':'“Give me your hand. Feel the little hollow in the wood?”',4);
+    // A hungry daughter is fed after the stone (open days body, 055zzzx).
+    const hungry=HH.openBody16?.offer('ralena',p)||'';
+    say('Ralena',hungry||(story.supperReply16==='sharp'?'“I thought you’d still be angry. Here. Take my side.”':'“Give me your hand. Feel the little hollow in the wood?”'),hungry?5.2:4);
     const grip=control('Hold Y · Turn the stone',()=>{});
     grip.onpointerdown=e=>{touch=true;grip.setPointerCapture(e.pointerId)};
     grip.onlostpointercapture=grip.onpointercancel=grip.onpointerup=()=>{touch=false};
@@ -107,6 +109,7 @@ HH.mothersStone16=(()=>{
         if(person)remember68(person,'mill16',pending==='kind'?'Lisuna asked how her father held the stone.':'We hurt each other again at the mill.',p.family.ralena);
       }else if(phase===4&&t>5.25){
         removeEventListener('keyup',up);removeEventListener('blur',blur);
+        const fed=HH.openBody16;if(fed){fed.spend(p,fed.MET.grind,40);fed.meal(p,'mill')}
         ctx.direct(null);island.observeScene(null);footer.textContent='↑ ↓ Choose    A / Enter Act';
         done();
       }

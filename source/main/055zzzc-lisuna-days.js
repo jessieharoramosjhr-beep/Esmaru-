@@ -672,6 +672,7 @@ HH.lisunaDays=(()=>{
             const result=open.tick(dt,leg,b,held,wood?.busy());
             if(result)return result;
             open.whistle?.after(leg);
+            if(!open.whistle?.busy())open.body?.after(leg);
             if(open.sisters()&&wood===null&&!story.wood?.terminalReason)wood=makeWood()||undefined;
             if(!open.sisters()&&wood&&!wood.busy()){wood.close(false);wood=null}
           }
@@ -1103,9 +1104,10 @@ HH.lisunaDays=(()=>{
       const herd=story.prep16?.family?.oren;
       const milk=herd===1?'There’s a gourd of goat’s milk on our step, still warm. Oren’s knot is on the stopper.\n\n':
         herd===-1?'I can hear Oren’s goats under the rock. He walked past our door before it was light and didn’t stop.\n\n':'';
+      const bread=HH.openBody16?.offer('breakfast',story.prep16)||'';
       const marks=story.prep16?.flags?.traces;
       const cuts=marks?.includes('notches')?'\n\nI run a nail down the leg of my stool. Two little cuts, side by side.':'';
-      scene('The third morning','Ralena',edge+thread+milk+whistled+translation+vigil+fold+told+lost+feet+names+cuts,'grief',[
+      scene('The third morning','Ralena',bread+edge+thread+milk+whistled+translation+vigil+fold+told+lost+feet+names+cuts,'grief',[
         [HH.openDays16?'Step outside':'Follow the Castilian from the first landing',()=>{remember();if(HH.openDays16)free('hunt16');else encounter()}]
       ]);
     }

@@ -236,6 +236,7 @@ HH.roundUp16=(()=>{
       'Oren looks at the empty slope for a long time. “Then the ship eats well.” He isn’t angry. That is worse.';
     const ran=scatter>=2?'\n\n“You ran at them.” He says it the way Mother says my name.':'';
     const late=n<all&&!(p.tod<.6)?'\n\nThe light is going. He won’t go up for the rest now.':'';
+    const milk=HH.openBody16?.offer('oren',p,n>0)||'';
     p.flags.goats=n;
     function reply(kind){
       speaker='Oren';
@@ -247,7 +248,7 @@ HH.roundUp16=(()=>{
         ['Leave him with the goats',done]
       ]);
     }
-    ctx.scene('The high goats','Oren',count+ran+late,n?'warm':'grief',[
+    ctx.scene('The high goats','Oren',count+milk+ran+late,n?'warm':'grief',[
       ['“You shouldn’t have to do this alone.”',()=>reply(true)],
       ['“You let me think it was her on the path.”',()=>reply(false)]
     ]);
