@@ -101,9 +101,13 @@ Everything else about the stages stays indirect (body, thoughts, people, the eye
         within need (*molnoma*, to feed, section 2).
       - **Why selling is wrong [S Jessie, 21 Dec]:** "The biggest thing is that animals in nature is not property. The
         island is not something that they can give. That literally says it in the game." So selling a wild animal treats
-        the island's life as something owned, and that breaks the keeping (*vastan*) whoever buys it. Read as: a sale
-        to her own people counts the same as a sale to the Castilians (confirm with Jessie). The Castilian sale still
-        adds the small-deal cost below.
+        the island's life as something owned, and that breaks the keeping (*vastan*) whoever buys it.
+        **Confirmed by Jessie:** a sale to her own people counts too. "It should count because they have their own
+        systems, and if she's going outside of those systems, and she's still over-killing." So the Keilan's own ways of
+        sharing meat between hearths are fine; selling outside them, while killing past need, counts against her. The
+        Castilian sale also adds the small-deal cost below.
+        - Gap: the Keilan's own systems for sharing a kill (who gets which part, what is owed back) are not written.
+          Write them before building; Keilan customs are invented for a fictional people (ISLAND-1495.md).
         - [S, the game] The claim (055i-the-claim.js): "A king who has never seen this valley cannot give it to you, and
           you cannot take it by saying so." The Keilan lexicon: *thaal*, "land held by a hearth, by use not by sale". The
           Bible on Castilian land deals: the Crown voids the bargain, "the land was the Crown's and nobody else's to
