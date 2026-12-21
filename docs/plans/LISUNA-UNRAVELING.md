@@ -78,9 +78,19 @@ Everything else about the stages stays indirect (body, thoughts, people, the eye
     - **Its own count [S Jessie, 21 Dec]:** "Kill 600 animals, but it's its own separate and doesn't count the same as
       human kills, and vice versa." So three separate routes to Ash: her mother; 300 people; 600 animals. People never
       add to the animal count and animals never add to the people count.
-    - [G, advised; Jessie has not decided] Food kills do not count toward the 600, or a normal hunting player could reach
-      Ash by accident over a long story. Animals that would count: a kill left to rot (the same rule as the eye), every
-      animal of a kind she drives out of existence on the island, and every animal killed on a raid she guides.
+    - **Food kills, up to need [S Jessie, 21 Dec]:** "Food kills don't count, but she could only kill enough that she's
+      gonna eat... only enough that her and her family would have enough to eat. If she starts to kill more than that,
+      then that starts to penalize her." Later in the game she has a child, so the need grows with her household.
+      - So the line is need, not kind: kills within what her household can eat cost nothing; every kill past it counts
+        toward the 600, pushes her down (section 2), and turns the eye's animals toward red.
+      - [G] **Need** = the people who eat at her hearth (*tamosen*, everyone who sleeps at one hearth: Lisuna, her mother,
+        later her child, anyone else she feeds) times what each eats, measured over a few days, because fresh meat keeps
+        only days. Drying meat to store it would stretch that window. Hook into HUNGER16 for what a body eats.
+      - [G] Also counted, whatever the need: a kill left to rot, every animal of a kind she wipes out, and every animal
+        killed on a raid she guides.
+      - Gap: no source checked yet on how long meat kept, or how it was dried, on the islands. Research before tuning.
+      - Built today (055zzzz) is a stand-in: the eye counts a fourth kill inside six hours as wanton. Bring it in line
+        with need once the household's appetite is defined.
     - [G] **Extinction:** each animal kind on the island has a finite number (the guaniles, Oren's herd, the ember
       lizards, birds). If she kills the last of a kind, it is gone for good: Oren loses his herd, her people lose that
       food, the eye has nothing white to show there, and in the heir's time the island simply has none.
