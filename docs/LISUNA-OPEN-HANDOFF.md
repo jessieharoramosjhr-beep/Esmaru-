@@ -1,6 +1,6 @@
 # Lisuna · live implementation handoff
 
-**Next agent** — Start at [Resume here](#resume-here) below. The last code checkpoint is 460f09b. The desktop Sisters test subsequently passed the spring grab, death and retry path. The phone chase and latest ambush and tide-pool frames still need confirmation. The earlier notes are chronological.
+**Next agent** — Start at [Resume here](#resume-here) below. The queued frame checks from 1acc19c all passed on 21 Dec (see "Queued checks · 21 Dec"). Oren's round-up (§3.5) is built and tested (055zzzv). The earlier notes are chronological.
 
 Work on `gameplay/first-light-landing`. Local worktree /workspace/lisuna-days, local branch lisuna/open-days, upstream origin/gameplay/first-light-landing. Do not overwrite the older dirty checkout at /workspace/Esmaru-. For each completed step update this file, commit its files and push `git push origin HEAD:gameplay/first-light-landing`. Verify with git ls-remote. Fetch before pushing and preserve concurrent work. No force push.
 
@@ -114,6 +114,30 @@ Next check the two updated water shots, then the ambush. The fight and water fix
 
 PART=hunt KIT=knife passed the translation, distraction, bone and no page error checks, but the first image faced away from Mateo. Now point the camera at him once when the leg starts and enter low after the berth shortcut. Recheck the new projection assertion. Widened the theft framing for short screens after desktop and phone passed. Build and syntax passed, as did tide-pools, water-party, lisuna-days, open-days, valley-voices, ship-watch, day-rates, ralena-memory and encounter-motion.
 
+### Queued checks · 21 Dec (Claude, from 1acc19c)
+
+All five ran one at a time on seed 905357006 and exited 0 with no page errors:
+* `SHOTS=S04-tree sisters-wood-play`: PASS.
+* `DEVICE=iphone aulinai-lead`: PASS. Aulinai stays ahead (closest 7.22 m, her top 5.85 m/s, Lisuna 4.22 m/s) and the meeting choices appear.
+* `PART=hunt KIT=knife`: PASS. In open-distraction.png no cardón fills the frame now; Lisuna stands in the wood with the marker 14 ft east. Mateo himself is hard to make out in the still, though the projection and plant-filter assertions passed.
+* `PART=pool SHARP=1 DEVICE=iphone` and `PART=pool`: PASS, both replies saved. Framing nit, not fixed: the `limpets` lens hangs over the water, and dark shore rock fills the left quarter of the frame on the phone (iphone-open-pool.png) and both sides on desktop. The view search in 055zzzc `view()` accepts it because nothing sits between the lens and the subject. A tighter `prefer` angle or a near-occluder check would clean it up.
+
+### Oren's goats · tested (21 Dec, Claude)
+
+[G] In daylight on Day 2, Plans offers "Help Oren bring the goats down". Oren waits at a pen of stacked dark stone, a half ring against a rock face (`find` in 055zzzv: dry ground 18–56 m from home with a rise of 2+ blocks behind it and a walkable slope in front, at least 24 m from the fold, 32 m from the unmarked strand and 10 m from the spring, reachable from home). Y beside him plays "The high goats": he opens with the Keilan call *Keremili, tamoki tole.* (Goats, go home; passes tools/keilan/check.cjs). The fold is out because Oswin is tied in it and the goats smell him; the men on the ship can see the slope. Then four real `goat72` entities graze 9–13 m below the pen.
+
+[S] Grandin's flight zone and point of balance, and the MLA goat factsheet, in docs/plans/OPEN-DAYS-SOURCES.md. [G] Each goat moves away from Lisuna inside 4.6 m (faster the closer she is), regroups with the herd, is drawn towards the gap near the pen, and is pushed off by Oren, who stands at the side of the gap as the wing (pose `herd16`). Sprinting within 8 m makes a goat bolt in a random direction with a bleat (the game's goat-bleat.mp3, spatial through islandMix16). A goat more than 38 m from the pen is left on the cliff. A goat that reaches the pen through the gap settles at its own place. The round-up ends when no goat is free, after 210 s, or at 18:00. The ending scene's lines depend on the count and on whether she ran; then she replies kindly ("You shouldn't have to do this alone.") or sharply ("You let me think it was her on the path."). Saves: `prep16.goats16` (pen site), `prep16.flags.herded`, `prep16.flags.goats` (count), `prep16.family.oren` ±1, all optional. remember68 note `goats16` for Oren. The third morning gains a line: a gourd of milk on the step (kind) or his goats bleating while he walks past the door (sharp).
+
+Engineering: the goats live in module scope, not in the open-day closure, because each scene rebuilds the open day. Nothing is saved mid-round-up: after a reload the route resumes at "Talk to Oren". The world's `updateEnt` skips them (`e.lisuna16`), and they are spliced out of `ents` when it ends or the route is left. The step allocates nothing.
+
+Tests:
+* `node tests/round-up.cjs` (synthetic hillside): walking round wide and in behind pens 4/4 in about 45 s with no scatter; sprinting at them scatters them and loses all 4. Both replies, goats removed.
+* `PART=goats node tests/lisuna-cinema-play.cjs`: controller run on the real island, stick only, no sprint. 4/4 penned in 70 s; kind reply saved; no page errors.
+* `PART=goats SHARP=1`: 4/4 penned in 66 s; sharp reply saved; no page errors.
+* Shots: goats-oren, goats-talk, goats-herd, goats-pen.
+
+Known: the pen found on this seed sits at the edge of the village (a well and round houses below it), not on a high cliff, because the scoring prefers a real rock face near home. The pen walls have no collision; goats only enter through the gap. There is no MORTAL16 exertion cost yet.
+
 ## Resume here
 
 Fetch origin/gameplay/first-light-landing and branch from its current tip. Keep the completed work there. Only Ralena’s memory up to 45dbebd was released on main. Never roll main back or overwrite the separate working copies. Read AGENTS.md and CLAUDE.md first, then docs/plans/LISUNA-OPEN-DAYS.md and OPEN-DAYS-SOURCES.md. Update this log in each commit, build game/hollow-hearth.js from source/main with ESBUILD pointing to esbuild 0.25.12 and python3 build.py, check source/main/INDEX.md line counts and node --check game/hollow-hearth.js, then push and verify the remote hash. No Blender.
@@ -136,4 +160,4 @@ PART=pool node tests/lisuna-cinema-play.cjs
 
 ### Remaining design work
 
-Keep playing as Lisuna until the voluntary third-day attempt. Mateo’s backstory comes in fragments later. Preserve the father question → silence → Ralena’s private memory → cutoff. Avela was killed before Lisuna’s birth and never turned. The shore parties and Ivo are playable parts of the approved plan. Still open are the Oren round-up, physical exertion and meals through MORTAL16, heard whistles and real escape or combat, changing routines and village memory, the shepherd’s pole evidence decision, night danger and an uninterrupted controller run from supper. Do not call these complete. Next start with the queued frame checks, then the remaining family work in §3.5. Existing goat72 and drawFauna72 in 011, fold and spatial bleats in 055zzzc, and 055zzzr/055zzzu provide the hooks. Keep handoffs current as each piece lands.
+Keep playing as Lisuna until the voluntary third-day attempt. Mateo’s backstory comes in fragments later. Preserve the father question → silence → Ralena’s private memory → cutoff. Avela was killed before Lisuna’s birth and never turned. The shore parties and Ivo are playable parts of the approved plan. Still open are physical exertion and meals through MORTAL16, heard whistles and real escape or combat, changing routines and village memory, the shepherd’s pole evidence decision, night danger and an uninterrupted controller run from supper. Do not call these complete. The queued frame checks and the Oren round-up are done (21 Dec). Next: MORTAL16 exertion and meals across the round-up, limpets and mill; then the heard whistle with chase, escape or a real fight (§3.4, Jessie: she can fight and die, then mission failed). Existing goat72 and drawFauna72 in 011, fold and spatial bleats in 055zzzc, and 055zzzr/055zzzu provide the hooks. Keep handoffs current as each piece lands.

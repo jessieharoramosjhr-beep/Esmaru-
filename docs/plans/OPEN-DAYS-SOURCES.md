@@ -19,3 +19,13 @@ These sources inform gameplay in a fictional community. Keilan is not a reconstr
 [S] The same archive's [Salto del pastor](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Salto_del_pastor) attributes the practice to Indigenous herders navigating steep uneven slopes and ravines. It distinguishes sharpened wood and animal horn from subsequent metal tips. This secondary account supports a traditional descent before conquest. It does not date the first written attestation or document a particular trick in 1495.
 
 [G] Use a wooden pole planted on the ground for a controlled drop. Avoid a modern steel ferrule and spectacular unsupported jumps. Landing force, injuries, breakage and the route out of the encounter are gameplay decisions.
+
+## Bringing the goats down (055zzzv, §3.5)
+
+[S] Temple Grandin, [Understanding flight zone and point of balance](https://www.grandin.com/behaviour/principles/flight.zone.html): an animal moves away when a handler enters its flight zone and stops when the handler steps back out. Livestock move forward when the handler is behind the point of balance at the shoulder. The zone grows when animals are handled roughly.
+
+[S] Meat & Livestock Australia, [Understanding goat behaviour and handling, factsheet 4](https://www.mla.com.au/globalassets/mla-corporate/extensions-training-and-tools/documents/fs04-understanding-goat-behaviour-and-handling-final.pdf): goats can react explosively when pressed too quickly; they are more settled in a herd; a separated goat tries to return to the mob. Supporting extension pages: [Wisconsin Extension](https://livestock.extension.wisc.edu/articles/3-steps-for-low-stress-cattle-handling) (in front of the point of balance backs an animal up, behind drives it forward); [Alberta Agriculture Agdex 086-4](https://www1.agriculture.alberta.ca/$department/deptdocs.nsf/all/agdex8274/$file/086-4.pdf).
+
+[S] Corrals and cave pens for goats, the dry-stone *gambuesa* and the *apañada* round-up: see docs/LISUNA-DAYS.md §3.
+
+[G] Four goats; a flight zone of 4.6 m at a walk and 8 m when Lisuna runs; walking speeds up to 2.8 m/s and a 3.3 m/s bolt; a goat more than 38 m from the pen is left on the cliff; the half ring of stone under a rock face; Oren as the wing; everything said. These are tuned for play, not measured. The sources above are modern livestock handling (cattle, sheep and goats); no 1495 Canarian account of a round-up was found. That the ship's men might take goats from the slopes is a game inference: the sources here show ships provisioning on the islands, not livestock raids in 1495.

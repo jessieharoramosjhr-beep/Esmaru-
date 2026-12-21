@@ -43,6 +43,7 @@ HH.openDays16=(()=>{
       if(!hunt&&!night&&!p.flags.ground&&p.tod<.6)choices.push(['Grind grain with Mother',()=>{p.route='mill';back()}]);
       party?.menu(choices,back);
       pool?.menu(choices,back);
+      goats?.menu(choices,back);
       ctx.scene('A moment to myself',sleepTimeText65(time()),hunt?
         'I have walked this path a hundred times. Today I count the places a man could hide.':
         night&&valley?.away()?'A lamp moves behind the potter’s door. I can hear someone outside calling for Amara.':
@@ -51,6 +52,7 @@ HH.openDays16=(()=>{
     }
     function sisters(){return !hunt&&!night&&p.tod>=.45&&p.tod<.525}
     const pool=HH.tidePools16?.setup(ctx,p,L,id,reachable);
+    const goats=HH.roundUp16?.setup(ctx,p,L,id,reachable,dry);
     const party=HH.waterParty16?.start(ctx,id,p,L,save);
     const valley=HH.valley16?.start(ctx,p,L,id,dry,reachable);
     const watch=HH.shipWatch16?.start(ctx,p,save,dry,reachable);
@@ -103,6 +105,9 @@ HH.openDays16=(()=>{
         leg.hint='Y / E · Ask Mother about “al alba”';
         if(use){save();return 'translate'}
       }
+      const herded=goats?.tick(dt,leg,use);
+      if(herded){save();return herded}
+      if(goats?.herd){if(plan){save();return 'plans'}if((age+=dt)>=45)save();return}
       const gather=pool?.tick(leg,use);
       if(gather){save();return gather}
       const found=valley?.tick(leg,use);
@@ -110,7 +115,7 @@ HH.openDays16=(()=>{
       if(plan||near&&use){save();return plan?'plans':open?'begin':'wait'}
       if((age+=dt)>=45)save();
     }
-    return {p,tick,menu,save,sisters,watch,valley,party,pool,wait:()=>wait(hour),ready};
+    return {p,tick,menu,save,sisters,watch,valley,party,pool,goats,wait:()=>wait(hour),ready};
   }
   return {start,prepare};
 })();

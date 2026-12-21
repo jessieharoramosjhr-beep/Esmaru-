@@ -116,8 +116,9 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='valley'){kept.asha='safe';kept.prep16={leg:'night16',tod:.68}}
     if(PART==='hunt'&&process.env.KIT)kept.prep16={leg:'hunt16',tod:.23,items:[process.env.KIT],intel:{words:['agua','cuerda','al alba'],mateoBerth:true}};
     if(PART==='pool')kept.prep16={leg:'spring',tod:.528};
+    if(PART==='goats')kept.prep16={leg:'spring',tod:.30};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
-    const leg={pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
+    const leg={goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -266,7 +267,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
+    if(PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
       const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
       const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
       await page.waitForTimeout(700);
@@ -291,6 +292,51 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.equal(await ev('HH.islandNight.trace().stop'),'spring');
         await press(pad.Y);await page.waitForSelector('#lisunaNight nav button');
         console.log('PASS voluntary meeting with Asha',await title());
+      }else if(PART==='goats'){
+        // Oren's round-up: go round wide, then walk in behind the furthest goat, on the stick, never sprinting.
+        await plan(/goats down/);
+        const q=await J(prep+'.goats16');console.log('pen',q);assert.ok(q,'a pen under the rock was found');
+        await near('(()=>{const q='+prep+'.goats16;return {x:q.x+Math.sin(q.a)*2,y:q.y,z:q.z+Math.cos(q.a)*2}})()');
+        await ev('(()=>{const q='+prep+'.goats16;P.yaw=c117Yaw(q.x-P.x,q.z-P.z);return 1})()');
+        await page.waitForTimeout(600);await shot('goats-oren');await press(pad.Y);
+        await page.waitForSelector('#lisunaNight nav button',{timeout:6000});
+        assert.match(await title(),/high goats/);await page.waitForTimeout(1500);await shot('goats-talk');
+        await press(pad.A);await page.waitForTimeout(900);
+        const H='HH.roundUp16.trace()';
+        assert.equal(await ev(H+'?.goats.length'),4,'four goats on the slope');
+        const herd=()=>J('(()=>{const h='+H+';if(!h)return null;return {t:+h.t.toFixed(1),penned:h.penned,lost:h.lost,scatter:h.scatter,free:h.goats.filter(e=>!e.h16).map(e=>[+e.x.toFixed(1),+e.z.toFixed(1)])}})()');
+        const ox=Math.sin(q.a),oz=Math.cos(q.a);
+        const way=[[q.x+oz*9+ox*4,q.z-ox*9+oz*4],[q.x+oz*9+ox*19,q.z-ox*9+oz*19],[q.x+ox*19,q.z+oz*19]];
+        let w=0,h=await herd(),shotHerd=false,maxV=0;
+        await pad.axis(page,1,-.62);
+        for(const until=Date.now()+170000;Date.now()<until&&h;){
+          let tx,tz;
+          if(w<way.length){[tx,tz]=way[w]}
+          else{let far=null,best=-1;for(const g of h.free){const s=Math.hypot(g[0]-q.x,g[1]-q.z);if(s>best){best=s;far=g}}
+            if(!far)break;tx=far[0]+(far[0]-q.x)/best*3.6;tz=far[1]+(far[1]-q.z)/best*3.6}
+          const d=await ev(`(()=>{P.yaw=c117Yaw(${tx}-P.x,${tz}-P.z);return Math.hypot(${tx}-P.x,${tz}-P.z)})()`);
+          if(w<way.length&&d<1.2)w++;
+          const st=await ev('HH.islandNight.trace().stuck||0');if(st>1&&st<2.4)await press(pad.A);
+          maxV=Math.max(maxV,await ev('Math.hypot(P.vx,P.vz)'));
+          if(!shotHerd&&w>=way.length){
+            shotHerd=true;await ev('(()=>{const h='+H+',f=h.goats.filter(e=>!e.h16);let x=0,z=0;for(const e of f){x+=e.x;z+=e.z}P.yaw=c117Yaw(x/f.length-P.x,z/f.length-P.z);P.pitch=-.22;return 1})()');
+            await pad.axis(page,1,0);await page.waitForTimeout(500);await shot('goats-herd');await pad.axis(page,1,-.62);
+          }
+          if(await page.evaluate(()=>[...document.querySelectorAll('#lisunaNight nav button')].some(b=>b.offsetParent&&/alone|path/.test(b.innerText))))break;
+          h=await herd();await page.waitForTimeout(110);
+        }
+        await pad.axis(page,1,0);
+        const last=await herd();console.log('herd',last,'walk',+maxV.toFixed(2),'m/s');
+        await page.waitForFunction(()=>[...document.querySelectorAll('#lisunaNight nav button')].some(b=>b.offsetParent&&/alone/.test(b.innerText)),null,{timeout:20000});
+        assert.match(await title(),/high goats/);
+        const flags=await J(prep+'.flags');console.log('result',flags.goats,'penned');
+        assert.ok(flags.goats>=2,'walking behind them brought most of the herd in');
+        await page.waitForTimeout(1500);await shot('goats-pen');
+        if(process.env.SHARP)await press(pad.DOWN);
+        await press(pad.A);await page.waitForTimeout(900);await press(pad.A);await page.waitForTimeout(600);
+        assert.equal(await ev('HH.shore18.state().lisuna.story.prep16.family.oren'),process.env.SHARP?-1:1);
+        assert.equal(await ev('ents.filter(e=>e.lisuna16).length'),0,'the goats leave with the round-up');
+        console.log('PASS brought Oren’s goats down under the rock and saved the reply');
       }else if(PART==='pool'){
         console.log('shore',await ev('SEA119.gath.length'));
         await plan(/Gather limpets/);
