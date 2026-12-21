@@ -38,10 +38,32 @@ Two halves, always read together:
 | **Cracked** | seeds only: a kill left to rot, a lame goat lost | one cold thought she does not follow up |
 | **Fraying** | from her first Castilian kill | hands shake after; sleep broken; she checks on family more, or avoids them |
 | **Cold** | many kills, or kills that go against her (unarmed, fleeing, asleep, seen by a child) | hands steady; thoughts flat; food has no taste |
-| **Unkept** | only after the betrayal beat | Cold, and it can never come back up |
+| **Unkept** | only after a point of no return | Cold, and it can never come back up |
+| **Ash** (hidden, fifth) | very hard to reach: Unkept, past the ~50-kill threshold with her own people among them, after Ralena gives up (§8 item 5) | nothing left to keep; see "Named on screen" below |
 
 [G] Name for the last stage: the Keilan *olsamel*, "pale smoke; the smoke from a hearth no one keeps" (lexicon.json). It
 fits Part One's name: Kaisola is the light kept for someone coming home; olsamel is the hearth no one keeps.
+
+### Named on screen [S Jessie, 21 Dec: "Add 4 stages, a fifth if you're like actually insane but have it hard to unlock"]
+
+The player sees each stage named when she first falls into it, as a card in the style of the part names ("Part One ·
+Kaisola · The Kept Light"): the Keilan word, then the English. Kept is where she starts and gets no card.
+Everything else about the stages stays indirect (body, thoughts, people, the eye, sound): no meter, no number.
+
+| # | Card [G names; each word is in lexicon.json and passed `check.cjs --no-learn`, 21 Dec] | Reached |
+| --- | --- | --- |
+| 1 | **Kosvu · The Break** (*kosvu*, break) | the first seed that counts: a kill left to rot, a lame goat lost, harsh acts adding up |
+| 2 | **Humen · The Dark** (*humen*, dark) | Fraying: her first Castilian kill |
+| 3 | **Silvu · The Cold** (*silvu*, cold) | Cold: many kills, or kills that go against her |
+| 4 | **Olsamel · The Unkept Hearth** (*olsamel*, pale smoke from a hearth no one keeps) | a point of no return |
+| 5 | **Loska · Ash** (*loska*, ash), hidden | the hard unlock: Unkept, ~50 kills with her own people among them, Ralena has given up |
+
+- The hearth runs through them: a break, the dark, the cold, smoke from a hearth no one keeps, and then only ash.
+- [G] Stages 1–3 can be climbed back out of before a point of no return. A card shows once, the first time; climbing back
+  shows in her thoughts and her people, not with another card ("Mother's lamp is lit. She left it for me.").
+- [G] The fifth is never hinted at. Nothing on screen suggests it exists until a player reaches it.
+- Gap: what Ash changes in play beyond the card (her lines, her people, the eye, the ending) is not written. Ask Jessie.
+- Not built.
 
 ### What pushes her down [G, weights to tune in play]
 
@@ -311,7 +333,10 @@ be fetched from this session.
    - [G] Weights when the unravelling starts reading the three days (section 6, "Later"): a harsh act about a quarter
      of a left goat (~0.005 against 0.02), from what people16 already records. Seeds only; Kaisola still changes
      nothing more (rule 2). Not built: there is nothing to read them yet.
-8. Stage names: plain English in code and docs, with *olsamel* for the last? Any on screen at all, or never named?
+8. **Stage names on screen: ANSWERED by Jessie, 21 Dec.** "The player should know and see the consequences of her losing
+   her mind", then: "Add 4 stages, a fifth if you're like actually insane but have it hard to unlock." So four named
+   stages shown as cards, and a hidden fifth (section 2, "Named on screen"). The consequences show indirectly as well.
+   Open: the card names are proposals; what the fifth stage does in play.
 9. **NEW from Jessie, 21 Dec: a route where Lisuna ends up with Mateo (one ending, not every ending).** Not decided yet.
    This item was rewritten after reading the Game Bible and the Mainland Peoples brief (docs/briefs/). The first
    version guessed; this one cites.
