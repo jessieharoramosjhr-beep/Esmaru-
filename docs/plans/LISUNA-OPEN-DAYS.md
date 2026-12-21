@@ -28,13 +28,16 @@ staging, `travelTo`, free interval), 055zzzc (days two and three), 055zzzg (firs
 - Everything Lisuna does feeds her attempt on Mateo on Day 3, like GTA heist setup missions:
   - **knows:** intel from the ship watch and the shore parties;
   - **carries:** items taken from the shore parties;
-  - **helpers:** who stands with her (family work, whistles, trust);
-  - **heat:** who saw her steal, spy or lie; whether the crew is watching the cliffs.
+  - **family:** how she treated Ivo, Asha, Oren and Ralena, and who she warned, changes what they say to her on Day 3.
+    They do not join the attempt [S Jessie 21 Dec].
+- **Getting caught is mission failed** [S Jessie 21 Dec]: caught by the Castilians while watching the ship, shadowing a
+  shore party or whistling near one, the activity fails and retries from where it began, with a skip after repeated
+  failures (the existing mission rule in docs/LISUNA-DAYS.md section 1).
 - No prep is required. Nothing done still leads to the attempt, with less to work with (fail forward).
-- Save shape [G]: one optional object on the story save, e.g. `story.prep16 = {intel:{}, items:[], helpers:{},
-  heat:0, seen:[], flags:{}}`. Every field optional; old saves load with none of it.
-- 055zzzg reads `prep16` at the attempt: intel unlocks approach routes and timing hints, items unlock actions,
-  helpers appear (a whistle answered, a distraction), heat adds watchers.
+- Save shape [G]: one optional object on the story save, e.g. `story.prep16 = {intel:{}, items:[], family:{},
+  flags:{}}`. Every field optional; old saves load with none of it.
+- 055zzzg reads `prep16` at the attempt: intel unlocks approach routes and timing hints, items unlock actions. Family
+  values change Day 3 dialogue only (Ralena at sunrise, villagers on the way).
 
 ## 2b. A 45-minute day [S Jessie 21 Dec]
 
@@ -69,7 +72,8 @@ For the build:
 ## 2c. Day 1 starts at the supper [S Jessie 21 Dec]
 
 The game opens on the birthday supper (17:24, 055zzzk), as it does now. Day 1 is only that evening and night: the
-supper and Ralena's memory, the knocks, following Aulinai, the ship and the first landing. The open days are Day 2, a
+supper and Ralena's memory, the knocks, following Aulinai, the ship and the first landing. There is no morning on Day
+1: the game opens at night and the player never sees the day before it. The open days are Day 2, a
 full 45-minute day, and Day 3 until the attempt on Mateo. (An earlier draft opened Day 1 on her birthday morning;
 Jessie replaced it the same day.)
 
@@ -85,7 +89,7 @@ the D-pad Speak/whistle slot from BODYPAD16 in 055zzz1).
 - **Plays:** climb lookouts (the cliff watch, ridges); Eagle Eye marks men, boats and weapons on the ship and the beach;
   each counted thing adds to intel. Night shows lamps; day shows numbers.
 - **Risk:** standing on a skyline in daylight gets her seen (reuse the ridge exposure logic in 055zzzb `follow`:
-  crouch and slow movement lower it). Seen: heat +1 and the crew watches the cliffs on Day 3.
+  crouch and slow movement lower it). Seen: mission failed, retry.
 - **Hooks:** 055zjx Eagle Eye, cinema117 ship (`c117ShipAt`), lawLOS.
 - **Saves:** `prep16.intel.{men, boats, weapons, mateoBerth, watchChange}`.
 - **Day 3:** knowing the watch change opens a quiet approach; knowing where Mateo sleeps skips a search.
@@ -94,10 +98,10 @@ the D-pad Speak/whistle slot from BODYPAD16 in 055zzz1).
 - **Plays:** Castilian water parties come ashore to the spring on a schedule (Day 2 and Day 3 mornings). Tail them in
   stealth; get close enough to overhear (Lisuna knows little Castilian: captions show fragments; tell Ralena later and
   she translates the rest); steal a knife, a flint or a cord from a resting man; or spoil the water.
-- **Risk:** caught: chased (they are faster on open ground, slower on rock), or a hostage scene that fails forward.
+- **Risk:** caught: mission failed, retry from where the tail began.
 - **Hooks:** crew people (CREW112/campaignPerson70), witnesses (remember68/event71), MORTAL16 for injuries, Ralena's
   Castilian (story/cast.json: she interprets).
-- **Saves:** `prep16.items[]`, `prep16.intel.words[]`, `prep16.flags.waterSpoiled`, heat.
+- **Saves:** `prep16.items[]`, `prep16.intel.words[]`, `prep16.flags.waterSpoiled`.
 - **Day 3:** items unlock actions (cut a rope, light a signal); spoiled water weakens the crew.
 - **Research first:** Castilian shore parties of the 1490s (water and wood, numbers ashore, routine).
 
@@ -112,10 +116,10 @@ the D-pad Speak/whistle slot from BODYPAD16 in 055zzz1).
 
 ### 3.4 Whistle across the valleys
 - **Plays:** whistle to Ivo or Asha across a ravine: warnings and meeting calls travel faster than walking.
-- **Risk:** the Castilians hear whistles too: a whistle near a shore party adds heat.
+- **Risk:** the Castilians hear whistles too: whistling near a shore party gets her caught (mission failed).
 - **Hooks:** the D-pad whistle slot (BODYPAD16), the island sound mix (`islandMix16`), villager AI.
-- **Saves:** `prep16.helpers.{ivo, asha}` warned or briefed.
-- **Day 3:** briefed helpers answer a whistle (a distraction, a second pair of eyes).
+- **Saves:** `prep16.family.{ivo, asha}` warned.
+- **Day 3:** warned family talk differently (they know; they are afraid for her).
 - **Research first (from memory, not sourced):** whistled speech in the Canaries (the La Gomera tradition; other
   islands; the conquest era).
 
@@ -127,8 +131,8 @@ the D-pad Speak/whistle slot from BODYPAD16 in 055zzz1).
   The sharp tongue (docs/briefs/current/GAMEPLAY-BRIEF.md) lands here: kind or sharp lines change trust.
 - **Risk:** a tired, hungry body (MORTAL16); sharp words cost trust.
 - **Hooks:** LISUNA_TALK (055zzze), the sharp tongue, MORTAL16 hunger and fatigue, food from the work.
-- **Saves:** `prep16.helpers.{oren, ivo, ralena}` trust.
-- **Day 3:** who stands with her, and what Ralena says at breakfast.
+- **Saves:** `prep16.family.{oren, ivo, ralena}` trust.
+- **Day 3:** what each says to her, and what Ralena says at sunrise.
 
 ### 3.6 Aulinai's traces
 - **Plays:** her hiding tree, marks she left, the two-knock signal answered from the dark. The strand where she lies
@@ -156,7 +160,8 @@ the D-pad Speak/whistle slot from BODYPAD16 in 055zzz1).
 | 3 | Fear | Doors shut, lookouts on the ridges, families ready to run. |
 
 - Villagers keep routines (villager AI + HEED16); the mood picks routines and lines per day.
-- Small optional events: a lost goat kid on a ledge; a Castilian deserter hiding in the trees; a turned person at the
+- Every evening people go home when it gets dark [S Jessie 21 Dec]; at night the paths are empty but for the lookouts
+and the Pale. Small optional events: a lost goat kid on a ledge; a Castilian deserter hiding in the trees; a turned person at the
   spring at dusk. Each is remembered.
 - Word gets around: what Lisuna says, steals or sees spreads through remember68 and event71; people greet, avoid or
   question her because of it.
@@ -174,7 +179,7 @@ the D-pad Speak/whistle slot from BODYPAD16 in 055zzz1).
 1. Research (3.2, 3.3, 3.4) into docs/ with [S]/[G] tags and named gaps.
 2. Open the days and the `prep16` save; 055zzzg reads it.
 3. Watch the ship, then the shore parties (the core of the prep).
-4. Family work and the whistle (helpers).
+4. Family work and the whistle (what the family says on Day 3).
 5. The village moods and small events.
 6. The pole vault (after research).
 7. Aulinai's traces and night danger.
@@ -182,7 +187,7 @@ the D-pad Speak/whistle slot from BODYPAD16 in 055zzz1).
 ## 7. Tests
 
 One controller test per activity in tests/, on the virtual Xbox pad (tests/xbox-pad.cjs), with shots in qa/ and no
-page errors: desktop and DEVICE=iphone. Check real outcomes in the right direction (intel counted, item taken, heat
-raised when seen, helpers answering on Day 3, old save without `prep16` loads). Regression per wave: story.cjs,
+page errors: desktop and DEVICE=iphone. Check real outcomes in the right direction (intel counted, item taken,
+mission failed when caught, family lines changed on Day 3, old save without `prep16` loads). Regression per wave: story.cjs,
 eagle-eye.cjs, smooth-frame.cjs, dragon-tree.cjs, lisuna-days.cjs, sisters-wood-play.cjs, aulinai-lead.cjs.
 Run heavy browser tests one at a time.
