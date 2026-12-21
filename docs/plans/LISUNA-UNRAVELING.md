@@ -1,4 +1,4 @@
-# Lisuna unraveling: losing herself, and her people watching · design doc, not built
+# Lisuna unraveling: losing herself, and her people watching · design doc, being built (section 6b)
 
 Status: decided in outline by Jessie, 21 Dec 2026 (by voice). Only the seeds exist in the game (section 6). Everything
 else here is a proposal for Jessie to check. Claims are tagged [S] (sourced: Jessie, the repo, or the research links in
@@ -312,6 +312,66 @@ Later, not built:
 - Everything else in this doc.
 - Kaisola changes nothing more: Jessie's rule 2 keeps the three days as seeds only.
 
+## 6b. The build: UNRAVEL16 (`source/main/055zzzzc-unravel.js`, `HH.unravel16`), started 21 Dec
+
+[S Jessie, 21 Dec, after the call]: "No, do all of it." Where the rest went: selling, in the hunt
+(docs/LISUNA-OPEN-HANDOFF.md, "Hunting"; the toolkit in LISUNA-OPEN-DAYS §2d); the eye's colours
+(STALKING-EYE-SOURCES.md); animals rotting (CANARY-YEAR.md, "The dead"); test status and next steps
+(docs/HANDOFF-LIVE.md). Open questions: section 8, item 10.
+
+Built:
+- **The hidden value** `d` 0..1 on `story.unravel16` (optional save field). Never shown.
+- **Stages and cards.** Stage from `d` and the counts:
+  - Kosvu at d ≥ .005;
+  - Humen at d ≥ .15 after a person killed, or d ≥ .3 without one;
+  - Silvu at d ≥ .45;
+  - Olsamel once betrayed;
+  - Loska once betrayed and (her mother, or 300 people, or 600 animals).
+
+  The card shows once, the first time, centred in Georgia like the part names. Climbing back shows only in her thoughts.
+- **Three separate Ash counts:** `n.people`, `n.animals`, `mother`. People never add to animals and the other way
+  round.
+- **The need rule, one rule for the game** (moved here from the eye):
+  - need is her hearth (4 in the three days; +1 when `story.child16`) × 2,000 kcal × 48 h;
+  - a kill past need counts toward the 600 and pushes `d`;
+  - a kill left, lost or sold always counts.
+- **Selling counts against her.** At Dara's door +.02; with the Castilians +.03.
+  The trade screens are `HH.trade16` (055zzzzd), from Jessie's design. The scene, with branches on The Sisters (Tavi and
+  Hesa at the watch by the landing), is scripted in docs/scripts/lisuna/day-02/the-trade/.
+- **Keilan sharing.** A kill carried home is cut by her mother and Willa. It is food, and giving it up pulls `d` back
+  a little.
+- **The supper says what her people saw:**
+  - a sale to Dara, and Mother sees the goat never reached the flat stone;
+  - a sale to the Castilians: "The island isn't ours to sell, kivo";
+  - her stage: "Kivo, molo" at Humen; no taste at Silvu; "Hai aane?" from Olsamel on.
+- **Extinction on her island.** If every goat of the band, or every tesumal, dies by her hand, it is marked extinct,
+  pushes `d`, and she says so.
+- **Grounding:** sharing a kill; shielding the lamp for Aulinai. Nothing heals after the betrayal; the floor holds.
+- **People killed.** `combat:kill` with her as the attacker sorts the dead:
+  - her mother, by `orig.ralena`;
+  - kin, by `native63`;
+  - otherwise a Castilian, with extra weight for fleeing or asleep.
+- **Shows in:**
+  - her aim: it shakes at Humen for 20 s after a kill, and is steadier from Silvu;
+  - her rig: she looks back once at a left kill, and her hands shake at Humen;
+  - a heartbeat after a person killed, at Kosvu and Humen, and nothing from Silvu on.
+
+API only, for chapters not built yet:
+- `betray()`;
+- `raid(kind,n)`;
+- `harsh()`;
+- `kind()`;
+- `tell()`;
+- `killed({who})`.
+
+None is wired to a scene, because the scenes do not exist.
+
+Still to build here [G]:
+- Pose layers for Cold (still, gaze held) and Unkept (stops at the door).
+- The dream that breaks sleep (SLEEP65).
+- The village going quiet as she comes near.
+- Ralena's hum stopping after the betrayal.
+
 ## 7. Real-world grounding
 
 Read through abstracts, summaries and secondary pages in this pass, not the full texts (gap). The PubMed page could not
@@ -516,3 +576,6 @@ be fetched from this session.
      (built in 041)? Unclear in the transcript; **to confirm before touching code**.
    - Is Lisuna the Keilan mother the heir's-time menu already offers?
    - The Keistila spelling (*Keistila* in the Bible; *Keistela* as typed on 21 Dec).
+   - What the betrayal beat is: the scene that calls `betray()` (section 6b).
+   - What Ash changes in play beyond the card.
+   - Confirm the trades: cord from Dara, a knife from the Castilians (built as [G]).

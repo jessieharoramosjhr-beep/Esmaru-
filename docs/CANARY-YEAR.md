@@ -139,6 +139,12 @@ The game's year is 32 days in four seasons of 8 days: 0 spring, 1 summer, 2 autu
     - [Scientific Reports: mortality since contact](https://link.springer.com/article/10.1038/srep14032)
 
 ## The dead
+- **Animals rot too** (built 21 Dec, `055zzzzb-animal-rot.js`). Any carcass left on the land goes through the same
+  stages on the same degree-day clock.
+  - [S] Progress by accumulated degree days is about the same across bodies.
+  - [S] Insects matter more than body size.
+  - So animals use the human thresholds unchanged (Matuszewski et al. 2014; AAFS 2008 H41).
+  - The vultures stay, and speed it.
 - **Stages:** fresh, bloat, active decay, advanced decay, then dry remains or skeleton.
   - Temperature (accumulated degree days) sets the pace.
   - A body can be bones in about 9 days in summer.

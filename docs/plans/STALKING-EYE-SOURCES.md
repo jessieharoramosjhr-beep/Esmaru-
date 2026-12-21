@@ -127,3 +127,10 @@ so one game hour is about 1.9 real minutes and one game day stands for about 11 
 - All chronicle claims (Abreu Galindo, Espinosa, Torriani) are post-conquest, partly interdependent texts
   ([Veleia](https://ojs.ehu.eus/index.php/Veleia/article/download/2117/1745)), and some RAE pages were read only through
   search summaries.
+
+## Colours and the unravelling (21 Dec late)
+
+- **One rule for wanton killing.** It now lives in UNRAVEL16 (`HH.unravel16.wild`), shared with Lisuna losing herself,
+  and a kill she sells counts like one she leaves.
+- **Her own people turn red** in the eye once she has killed one of them. [G] All at once for now; person by person is
+  an open question for Jessie (docs/plans/LISUNA-UNRAVELING.md §8 item 10).

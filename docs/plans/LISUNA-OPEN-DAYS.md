@@ -96,6 +96,14 @@ Day 3 is open from breakfast with Ralena until Lisuna chooses to go after Mateo 
 
 ## 2d. Free like Jason at the start of GTA 6 [S Jessie 21 Dec]
 
+- **Selling a kill [S Jessie, 21 Dec: "Both"]** (built 21 Dec in 055zzzy):
+  - **Two buyers:** another Keilan hearth (Dara's, for cord) or the Castilians at their landing (coin, or a knife).
+  - **The screens** (HH.trade16, 055zzzzd, from docs/reference/trade-ui-codex.png): Castilian trade, Dara's hearth
+    and Keilan sharing at home. Script and branches: docs/scripts/lisuna/day-02/the-trade/.
+  - **It counts against her.** Either sale counts against her, whoever buys it: the island is not hers to sell
+    (docs/plans/LISUNA-UNRAVELING.md).
+  - **The cost:** the meat goes around Mother and Willa, who cut a kill for the house.
+
 Jessie: "I want it to show activities that she can generally do throughout gameplay, but I want it to be like in gta 6
 how Jason starts off, you can do most of the things the game offers, but there's certain task that are part of the
 story." Decided in answers the same day:

@@ -120,10 +120,11 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='stones')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='eye')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='rot')kept.prep16={leg:'spring',tod:.30,focus:100};
+    if(PART==='unravel')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='body')kept.prep16={leg:'spring',tod:.12,body16:{fuel:-1200,ate:{},day:2,said:'',spent:0}};
     if(PART==='whistle')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
-    const leg={rot:'spring',eye:'spring',stones:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
+    const leg={unravel:'spring',rot:'spring',eye:'spring',stones:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -272,7 +273,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='rot'||PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
+    if(PART==='unravel'||PART==='rot'||PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
       const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
       const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
       await page.waitForTimeout(700);
@@ -420,6 +421,79 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         const said=await page.locator('#obj837 p').innerText();console.log('tired:',said);
         assert.match(said,/won’t hold anything/);assert.equal((await T()).on,false);
         console.log('PASS stalking eye: white Oren, white goats with prints, need-based kills, red after wanton kills, focus spent, too tired refused');
+      }else if(PART==='unravel'){
+        // Losing herself (055zzzzc): a left goat breaks something (Kosvu); a goat traded at Dara's door and one traded to
+        // the Castilians on the beach count against her; one carried home to Mother is shared and pulls her back; the
+        // supper says what her people saw. Later-chapter acts go through the API: a Castilian killed (Humen, the shake,
+        // the heartbeat), the betrayal (Olsamel: grounding stops healing), 600 animals (Loska).
+        const H='HH.openHunt16',U='HH.unravel16',T=async()=>J(H+'.trace()'),Ut=async()=>J(U+'.trace()');
+        await page.waitForFunction(()=>__fix111.ev('!!HH.openHunt16.trace()?.site'),null,{timeout:20000});
+        await ev(`(()=>{const q=${H}.trace().site,x=q.x+40,z=q.z;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vz=0;return 1})()`);
+        await page.waitForFunction(()=>__fix111.ev('!!HH.openHunt16.trace()?.band'),null,{timeout:10000});
+        const kill=async()=>J(`(()=>{const g=${H}.debug().band.goats.find(e=>!e.dead&&!e.kill16&&!e.hidden);return g?${H}.debug().kill(g,'dead'):-1})()`);
+        const settle=async(test,n=10)=>{for(let k=0;k<n;k++){await paint();await page.waitForTimeout(350);if(await J(test))return true}return false};
+        const lift=async i=>{await ev(`(()=>{const e=${H}.debug().live[${i}];P.x=e.x+1.2;P.z=e.z;P.y=c117Gy(P.x,P.z)+.02;P.vx=P.vz=0;return 1})()`);
+          await page.waitForTimeout(400);await press(pad.Y);await page.waitForTimeout(700);const t=await T();assert.equal(t.carry,i,'carrying kill '+i);};
+        assert.equal(await Ut(),null,'nothing inside her yet');
+        // 1. A goat left where it fell.
+        let i=await kill();assert.ok(i>=0);
+        await ev(`(()=>{const e=${H}.debug().live[${i}];P.x=e.x+50;P.z=e.z;P.y=c117Gy(P.x,P.z)+.02;P.vx=P.vz=0;return 1})()`);
+        assert.ok(await settle(U+'.trace()?.stage>=1'),'the left goat counts');
+        let u=await Ut();console.log('left',JSON.stringify(u));
+        assert.equal(u.stage,1);assert.deepEqual(u.cards,[1]);assert.match(u.card,/Kosvu.*The Break/);assert.equal(u.n.animals,1);
+        await shot('unravel-kosvu');
+        // The trade screens (055zzzzd, after the design Jessie sent): press with the pad, read the panel, look at it.
+        const Tt=async()=>J('HH.trade16.trace()');
+        const tap=async b=>{await press(b);await page.waitForTimeout(250);await paint();};
+        const look16=async()=>{const c=await J(`(()=>{const e=document.getElementById('trade16');if(!e)return null;const c=getComputedStyle(e),r=e.getBoundingClientRect(),b=e.querySelector('.box');return {d:c.display,v:c.visibility,o:c.opacity,z:c.zIndex,r:[r.width,r.height],box:b?getComputedStyle(b).visibility+' '+b.getBoundingClientRect().top:null,top:(document.elementFromPoint(innerWidth*.15,innerHeight*.75)||{}).id||document.elementFromPoint(innerWidth*.15,innerHeight*.75)?.tagName,on:HH.trade16.open}})()`);if(!c||c.d!=='block'||c.v!=='visible'||!c.on)throw new Error('trade screen not drawn '+JSON.stringify(c));};
+        // 2. Traded at Dara's door, for cord: the whole kill.
+        i=await kill();await lift(i);await near(live+'.L.dara');await page.waitForTimeout(500);await paint();await paint();
+        assert.match(await page.locator('#obj837 p').innerText(),/Trade it to Dara/);
+        await tap(pad.Y);let tr=await Tt();console.log('dara panel',JSON.stringify(tr));assert.ok(tr.on);assert.equal(tr.kind,'dara');
+        assert.match(tr.text,/Trade at Dara’s hearth/i);
+        await tap(pad.X);tr=await Tt();assert.match(tr.say,/We are not Castilians/,'Dara does not haggle');
+        await look16();await shot('trade-dara');
+        await tap(pad.A);await page.waitForTimeout(500);
+        let t=await T();console.log('dara',t.kills[i],t.items);assert.match(t.kills[i],/:sold$/);assert.ok(t.items.includes('cord'));
+        // 3. Traded to the Castilians at their landing: haggle, sell all but one bundle for coin.
+        i=await kill();await lift(i);
+        await ev(`(()=>{const q=${H}.trace().shore;P.x=q.x+2.5;P.z=q.z+1.5;P.y=c117Gy(P.x,P.z)+.02;P.vx=P.vz=0;P.yaw=Math.atan2(-(q.x-P.x),-(q.z-P.z));P.pitch=-.12;return 1})()`);await page.waitForTimeout(500);await paint();await paint();
+        assert.match(await page.locator('#obj837 p').innerText(),/Trade it to the Castilians/);
+        await tap(pad.Y);tr=await Tt();assert.equal(tr.kind,'castilian');assert.match(tr.text,/Castilian trade/i);assert.match(tr.text,/Cuánto/);
+        await tap(pad.LEFT);tr=await Tt();assert.equal(tr.n,tr.max-1,'one bundle kept back');
+        await tap(pad.X);tr=await Tt();console.log('haggle',tr.say,tr.price);
+        await shot('trade-castilian');
+        await tap(pad.A);await page.waitForTimeout(500);
+        t=await T();console.log('castilian',t.kills[i],t.coin,t.carry);assert.ok(t.coin>0,'paid in coin');assert.equal(t.carry,i,'the last bundle is still on her shoulders');
+        assert.ok(await settle(U+'.trace()?.n.sold>=2'));u=await Ut();console.log('sold',JSON.stringify(u.n),u.d);assert.equal(u.n.animals,3);
+        const wild=await J(U+'.wild('+prep+')');console.log('eye wild',wild);assert.ok(wild>=.9,'the eye sees it');
+        // 4. The rest carried home: Keilan sharing; she asks for supplies (her right), and giving it up pulls her back.
+        const d0=u.d,it0=(await T()).items.length;await near(live+'.L.start');await page.waitForTimeout(500);await paint();await paint();
+        assert.match(await page.locator('#obj837 p').innerText(),/Give it to Mother/);
+        await tap(pad.Y);tr=await Tt();assert.equal(tr.kind,'hearth');assert.match(tr.text,/Keilan sharing/i);assert.match(tr.text,/Shared by Ralena & Willa/i);
+        await shot('trade-hearth');
+        await tap(pad.X);await page.waitForTimeout(500);
+        t=await T();assert.match(t.kills[i],/:home$/);assert.ok(t.items.length>it0,'Mother gave supplies');
+        assert.ok(await settle(U+'.trace()?.n.shared>=1'));u=await Ut();console.log('shared',u.d,'<',d0);assert.ok(u.d<d0,'sharing pulls her back');
+        // 5. The supper: what her people saw.
+        const sup=await J(H+'.supper('+prep+')');console.log('supper:',sup);
+        assert.match(sup,/Dara came by/);assert.match(sup,/The island isn’t ours to sell/);
+        // 6. Later chapters, through the API: a Castilian killed.
+        await ev(U+'.killed({who:"castilian",fleeing:true})');await page.waitForTimeout(600);
+        u=await Ut();console.log('castilian',JSON.stringify(u));assert.equal(u.stage,2);assert.match(u.card,/Humen.*The Dark/);assert.ok(u.aim>0,'her hand shakes');
+        await paint();await paint();u=await Ut();assert.ok(u.stats.shakes>0,'the shake is on her rig');
+        await shot('unravel-humen');
+        // 7. The betrayal: Olsamel; grounding no longer heals.
+        await ev(U+'.betray()');await page.waitForTimeout(600);u=await Ut();assert.equal(u.stage,4);assert.match(u.card,/Olsamel/);
+        const d1=u.d;await ev(U+'.tell()');u=await Ut();assert.equal(u.d,d1,'nothing heals after the betrayal');
+        await shot('unravel-olsamel');
+        // 8. Six hundred animals: Ash.
+        await ev(U+'.raid("goat",600)');await page.waitForTimeout(600);u=await Ut();console.log('ash',JSON.stringify(u));
+        assert.equal(u.stage,5);assert.match(u.card,/Loska.*Ash/);
+        await shot('unravel-loska');
+        assert.ok(!await J(U+'.kinRed()'));await ev(U+'.killed({who:"kin"})');assert.ok(await J(U+'.kinRed()'),'her people turn red in the eye');
+        assert.equal(u.stats.err,'');
+        console.log('PASS unravelling: Kosvu, traded at Dara’s and on the beach, shared at home, supper, Humen, Olsamel, Loska, the eye');
       }else if(PART==='rot'){
         // Animals rot (055zzzzb): a goat she kills and walks away from goes through ROT16's stages; she sees it change and
         // says so as she passes. Days are stepped with ROT16's own decay (one call is one game day at the spot).

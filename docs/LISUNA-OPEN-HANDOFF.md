@@ -224,6 +224,31 @@ Keep playing as Lisuna until the voluntary third-day attempt. Mateo’s backstor
 
 ## Hunting (055zzzy-open-hunt.js) · 21 Dec · WRITTEN, NOT WIRED, NOT TESTED
 
+**Selling a kill, 21 Dec late** [S Jessie: "Both", another hearth and the Castilians; screens from Jessie's design,
+docs/reference/trade-ui-codex.png]:
+- **Where she can trade.** Carrying a kill (not a lizard), in daylight, Y / E opens a trade screen (`HH.trade16`,
+  055zzzzd):
+  - **Dara's door** (`L.dara`): "Trade at Dara's hearth". Cord for the bundles; Dara does not haggle.
+  - **The Castilians' landing** (`site.land`, within 9 m; not the black sand, where the strand scene would end her
+    leg): "Castilian trade" with Diego standing there. Coin (3 maravedís a bundle) or, for two bundles or more, a
+    knife. X counters: once he gives a little, then maybe "¡Ladrona!", and a third push gets a refusal. That kill then
+    won't sell to him (`k.refused16`).
+  - **Home:** "Keilan sharing". A gives it to the hearth; X asks for supplies (flint or cord, `p.horaa16`, a debt to
+    the house). Both deliver it.
+- **Bundles.** A goat is 4 bundles, a kid 2. Selling some keeps her carrying the rest (`k.soldN`); selling all makes it
+  `st:'sold', to:'dara'|'castilian'`. Coins go to `p.coin16`, items to `p.items` (both used by the attempt, 055zzzt).
+- **The cost.** UNRAVEL16 counts every sale against her, and the supper tells it.
+- **The screens.** Use `<section>`, since `body.lisuna16>div` is hidden. They re-attach if her act rebuilds the page,
+  and hide her own thought caption (`#lisunaTalk`) while open.
+- **New exports.**
+  - `say(t,s)` shows her thought;
+  - `debug().kill(e,how)`;
+  - `trace().shore`, `.items` and `.coin`.
+- **Her aim.** The throw's scatter adds `HH.unravel16.aim()`.
+- **Test:** `PART=unravel` in tests/lisuna-cinema-play.cjs, screenshots `qa/lisuna-cinema/trade-*.png`.
+- **Script, with branches on The Sisters:** docs/scripts/lisuna/day-02/the-trade/. The landing branches (Tavi and
+  Hesa at the watch) are written, not built.
+
 Jessie: "make it so that she has to get food, and that's how they're gonna eat. But if she happens to kill an animal that
 she doesn't eat, or she just leaves it there, that's how it introduces that system" (the people system,
 docs/plans/ISLAND-PEOPLE.md). The module's header holds the design and the sources. Its research section in

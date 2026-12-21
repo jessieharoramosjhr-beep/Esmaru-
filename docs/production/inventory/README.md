@@ -9,16 +9,17 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | Folder | Files | Blob bytes |
 |---|---:|---:|
 | [.github](.github.md) | 1 | 2279 |
-| [docs](docs.md) | 50 | 599171 |
+| [docs](docs.md) | 50 | 605440 |
 | [docs/animals](docs--animals.md) | 1 | 29108 |
 | [docs/briefs](docs--briefs.md) | 11 | 20503811 |
 | [docs/concepts](docs--concepts.md) | 8 | 52723361 |
 | [docs/island](docs--island.md) | 22 | 19239689 |
-| [docs/plans](docs--plans.md) | 8 | 144039 |
-| [docs/production](docs--production.md) | 14 | 87838 |
-| [docs/reference](docs--reference.md) | 1 | 141718 |
+| [docs/plans](docs--plans.md) | 8 | 149170 |
+| [docs/production](docs--production.md) | 14 | 89381 |
+| [docs/reference](docs--reference.md) | 2 | 3870966 |
 | [docs/research](docs--research.md) | 3 | 39639 |
-| [game](game.md) | 23 | 25759087 |
+| [docs/scripts](docs--scripts.md) | 2 | 14153 |
+| [game](game.md) | 23 | 25785189 |
 | [game/audio](game--audio.md) | 1 | 680 |
 | [game/audio/amb](game--audio--amb.md) | 16 | 1572491 |
 | [game/audio/fauna](game--audio--fauna.md) | 10 | 141150 |
@@ -33,14 +34,14 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [game/soundtrack](game--soundtrack.md) | 21 | 330565 |
 | [game/story](game--story.md) | 5 | 265217 |
 | [game/vendor](game--vendor.md) | 3 | 1033246 |
-| [qa](qa.md) | 252 | 208244341 |
+| [qa](qa.md) | 252 | 208158059 |
 | [root](root.md) | 13 | 4388885 |
 | [source](source.md) | 7 | 66465 |
 | [source/characters](source--characters.md) | 28 | 306810519 |
 | [source/flora](source--flora.md) | 1 | 29263660 |
-| [source/main](source--main.md) | 217 | 13356176 |
+| [source/main](source--main.md) | 219 | 13389635 |
 | [source/soundtrack](source--soundtrack.md) | 4 | 115722 |
-| [tests](tests.md) | 130 | 1113049 |
+| [tests](tests.md) | 130 | 1124196 |
 | [tools](tools.md) | 4 | 70293 |
 | [tools/alvaro](tools--alvaro.md) | 4 | 32805 |
 | [tools/astc](tools--astc.md) | 1 | 4012 |
@@ -53,4 +54,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/mocap](tools--mocap.md) | 9 | 24438 |
 | [tools/music](tools--music.md) | 1 | 7536 |
 | [validation](validation.md) | 29 | 1534904 |
-| **Total** | **1303** | **901616084** |
+| **Total** | **1308** | **905356854** |

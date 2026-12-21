@@ -228,7 +228,7 @@
 | [qa/sisters-wood/iphone-S03.png](../../../qa/sisters-wood/iphone-S03.png) | 2545892 |
 | [qa/sisters-wood/iphone-S07.png](../../../qa/sisters-wood/iphone-S07.png) | 2685111 |
 | [qa/sisters-wood/iphone-S12.png](../../../qa/sisters-wood/iphone-S12.png) | 2602746 |
-| [qa/smooth-frame/1-playing.png](../../../qa/smooth-frame/1-playing.png) | 941391 |
+| [qa/smooth-frame/1-playing.png](../../../qa/smooth-frame/1-playing.png) | 855109 |
 | [qa/story/1-canoe-panel.png](../../../qa/story/1-canoe-panel.png) | 423832 |
 | [qa/story/2-what-we-came-for.png](../../../qa/story/2-what-we-came-for.png) | 503347 |
 | [qa/story/4-after.png](../../../qa/story/4-after.png) | 973813 |

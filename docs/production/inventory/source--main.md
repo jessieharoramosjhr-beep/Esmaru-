@@ -216,8 +216,10 @@
 | [source/main/055zzzv-round-up.js](../../../source/main/055zzzv-round-up.js) | 14832 |
 | [source/main/055zzzw-whistle.js](../../../source/main/055zzzw-whistle.js) | 15712 |
 | [source/main/055zzzx-open-body.js](../../../source/main/055zzzx-open-body.js) | 8976 |
-| [source/main/055zzzy-open-hunt.js](../../../source/main/055zzzy-open-hunt.js) | 35727 |
-| [source/main/055zzzz-stalk-eye.js](../../../source/main/055zzzz-stalk-eye.js) | 17099 |
+| [source/main/055zzzy-open-hunt.js](../../../source/main/055zzzy-open-hunt.js) | 41379 |
+| [source/main/055zzzz-stalk-eye.js](../../../source/main/055zzzz-stalk-eye.js) | 15518 |
 | [source/main/055zzzzb-animal-rot.js](../../../source/main/055zzzzb-animal-rot.js) | 11544 |
+| [source/main/055zzzzc-unravel.js](../../../source/main/055zzzzc-unravel.js) | 16876 |
+| [source/main/055zzzzd-trade.js](../../../source/main/055zzzzd-trade.js) | 11283 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 77710 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 78939 |

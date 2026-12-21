@@ -160,6 +160,37 @@ Build plan, not started:
 - **Fuel:** from the research doc.
 - **Test:** add PART=eye to tests/lisuna-cinema-play.cjs.
 
+## Losing herself (UNRAVEL16) and the trade screens, 21 Dec late: BUILT, PART=unravel PASSES
+
+Jessie: "No, do all of it" (the stages, the Ash routes, need, selling, Keilan sharing); selling "Both". The trade screens
+follow Jessie's design image (docs/reference/trade-ui-codex.png). The design and what was built are in
+docs/plans/LISUNA-UNRAVELING.md §6b. Selling is in docs/LISUNA-OPEN-HANDOFF.md, "Hunting". The scene script is
+docs/scripts/lisuna/day-02/the-trade/ (README beats and branches, dialogue sheet), written like The Sisters.
+- **Files:**
+  - `source/main/055zzzzc-unravel.js` (new, HH.unravel16);
+  - `source/main/055zzzzd-trade.js` (new, HH.trade16);
+  - 055zzzy (the trade screens at each door, partial bundles, coin, refusal, ask for supplies, Diego at the landing,
+    `say`, the aim hook, the hint fix, trace fields);
+  - 055zzzz (`wanton` now asks UNRAVEL16, kin red);
+  - tests/lisuna-cinema-play.cjs `PART=unravel`.
+- **Test:** PART=unravel passes with no page errors.
+  - It covers: Kosvu from a left goat; Dara (cord, no haggling); the Castilians (haggle, coin, part kept); Keilan
+    sharing at home (ask for supplies); the supper lines; Humen with aim and shaking; Olsamel; Loska; kin red.
+  - Screenshots looked at: `qa/lisuna-cinema/trade-dara.png`, `trade-castilian.png`, `trade-hearth.png` and the
+    `unravel-*.png` cards.
+  - Fixed on the way: the screens and cards were dropped from the page by her act's scenes (they now re-attach);
+    her thought caption overlapped the trader's line (it now hides while a screen is open).
+- **Next steps:**
+  1. Jessie reads the trade script. Then build the landing branches (C1 to C6: Tavi and Hesa at the watch, by
+     `story.wood`) and the new memories.
+  2. The over-the-shoulder trade camera from the design; the view now looks at the ground over the carried goat.
+- **Later:**
+  - live witnesses to a sale (now told only in the supper);
+  - Cold and Unkept pose layers;
+  - the broken-sleep dream;
+  - the village going quiet;
+  - Ralena's hum.
+
 ## Animals rot (21 Dec late): built, PART=rot PASSES
 
 From the voice call ("extending the full rotting to animals": "Yes"). `source/main/055zzzzb-animal-rot.js`,

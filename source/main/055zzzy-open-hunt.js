@@ -29,7 +29,7 @@
      Dialogue: her thoughts, Ralena's Keilan when she brings a goat ("Keremi thunsiltha. Kehi, kivo.") and when one was
        left ("Keremi thunsilsen. Tolesaali molilsen. Hensi?"), all checked with tools/keilan/check.cjs.
      Sound: stones clacking on rock, the bleat of a hit goat, the band's alarm.
-   Saves: prep16.hunt16 = {kills:[{kind,x,y,z,h,st,rot16?}], told:{}} and prep16.people16.op (both optional; old saves load).
+   Saves: prep16.hunt16 = {kills:[{kind,x,y,z,h,st,to?,rot16?}], told:{}} (st 'sold' with to 'dara' or 'castilian') and prep16.people16.op (both optional; old saves load).
    Frame rules: at most three goats and three lizards, with their state kept on the entity; one stone in flight, reused;
    scratch vectors reused; nothing allocated per frame; props are built once (C117_BUILD). Quarry beyond 90 m is left
    alone. Owner claudeA. */
@@ -42,6 +42,10 @@ HH.openHunt16=(()=>{
   const KG={goat:30,kid:12,lizard:.5};  // [G] live weight; meat is about half (054g [S]).
   const SUPPER={goat:900,kid:650,meat:900,lizard:220,none:120}; // kcal for Lisuna's share [G].
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+  // [hint, what she gets, her thought] for each buyer. [G] Dara ties the ferry knots, so cord; the Castilians have steel.
+  const TRADE={
+    dara:['Y / E · Trade it to Dara for cord','cord','Dara takes it at the door and gives me a coil of her good cord. She doesn’t ask why it isn’t going to Mother.'],
+    castilian:['Y / E · Trade it to the Castilians','knife','The one with the beard weighs it with his eyes and gives me a small knife for it. He laughs at something. I don’t look back at the landing.']};
   const clock=p=>{const h=(phaseOf(p.tod)*24+6)%24;return (p.leg==='hunt16'?3:2)*24+(p.leg==='night16'&&h<12?h+24:h)};
   const daylight=p=>{const h=(phaseOf(p.tod)*24+6)%24;return h>6.8&&h<19.2};
   function rec(p){const r=p.hunt16??={kills:[],told:{}};r.kills??=[];r.told??={};return r}
@@ -243,7 +247,8 @@ HH.openHunt16=(()=>{
       const sp=e?Math.hypot(e.vx||0,e.vz||0):0,me=Math.hypot(P.vx||0,P.vz||0);
       const sig=.008+.018*(1-f)+(stage==='weak'?.02:stage==='empty'?.01:0)+.01*Math.min(1,sp/4)+(me>.5?.012:0)+.0006*d;
       const n=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.41;
-      yaw+=n()*sig;pitch+=n()*sig*.8;
+      const sg=Math.max(.004,sig+(HH.unravel16?.aim?.()||0));   // shaking after a kill, or colder and steadier (055zzzzc)
+      yaw+=n()*sg;pitch+=n()*sg*.8;
       S16.x=hx;S16.y=hy;S16.z=hz;S16.vx=-Math.sin(yaw)*Math.cos(pitch)*V;S16.vz=-Math.cos(yaw)*Math.cos(pitch)*V;S16.vy=Math.sin(pitch)*V;
       S16.on=true;S16.t=0;S16.tg=e||null;S16.near=9;S16.end='';S16.tdy=e?e.y-c117Gy(e.x,e.z):0;S16.pitch=pitch;
       P.stam=Math.max(0,(P.stam??100)-8);
@@ -381,6 +386,47 @@ HH.openHunt16=(()=>{
       for(const e of band.goats)if(e.mode16==='stun'&&!e.kill16&&!e.dead&&dist(P,e)<2.2)return e;
       return null;
     }
+    // ---------- selling a kill (Jessie, 21 Dec: "Both") ----------
+    // A kill can go to another hearth (Dara's, the Potter's House) or to the Castilians on the beach, for a tool she can
+    // use in the attempt (the cord, the knife; 055zzzt). Either way it goes around Mother and Willa, who cut a kill for
+    // the house, and it counts against her whoever buys it (UNRAVEL16, 055zzzzc): the island is not hers to sell.
+    // Their landing (site.land), not the black sand (site.beach), where the second strand is found (055zzzc).
+    const site=ctx.island?.site,shore=site&&(site.land||site.beach);
+    function trader(k){
+      if(k.kind==='lizard'||!daylight(p))return '';
+      const no=k.refused16;
+      if(L.dara&&no!=='dara'&&dist(P,L.dara)<HOME+1&&Math.abs(P.y-L.dara.y)<2)return 'dara';
+      if(shore&&no!=='castilian'&&dist(P,shore)<9)return 'castilian';
+      return '';
+    }
+    // r: {n bundles, pay 'coin'|'goods', item, coin}. Selling part of a kill keeps the rest on her shoulders.
+    function sell(who,r){
+      const i=carry,k=R.kills[i],e=live[i],all=HH.trade16?.PORTIONS[k.kind]||1;
+      k.to=who;k.soldN=Math.min(all,(k.soldN||0)+r.n);
+      if(k.soldN>=all){k.st='sold';drop(e);live[i]=null;carry=-1;meat=false;POSE.k=''}
+      if(r.item&&!p.items.includes(r.item))p.items.push(r.item);
+      if(r.coin)p.coin16=(p.coin16||0)+r.coin;
+      if(who==='dara')view(p,'dara',.3,0,0,false);
+      sound('coin','audio/sfx/metal.mp3',P,12,.5);
+      const T=TRADE[who],part=k.st!=='sold'?' I still have the rest on my shoulders.':'';
+      think((r.pay==='coin'?'He counts the coins into my palm, each with their king on it. He doesn’t look at me while he does it.':T[2])+part,8);
+      HH.unravel16?.sold(i,who);
+    }
+    function dealt(who,r){
+      if(r.act==='refused'){R.kills[carry].refused16=who;think('He waves me off and turns his back. I stand there with the goat on my shoulders like a fool.',7);return}
+      if(r.act==='deal')sell(who,r);
+    }
+    // Home: Mother and Willa cut it. Asking for supplies is the hunter's right in their own system (horaa, a debt).
+    function hearthDone(r){
+      if(r.act!=='give'&&r.act!=='ask')return;
+      deliver();
+      if(r.act==='ask'){
+        p.horaa16=(p.horaa16||0)+1;
+        const it=['flint','cord'].find(x=>!p.items.includes(x));
+        if(it)p.items.push(it);
+        think(it?'“Take the '+it+'.” Mother puts it in my hand without looking. “Bring the next one home too.”':'Mother looks at the empty shelf. “There is nothing to spare, kivo. Next time.”',7);
+      }
+    }
     function deliver(){
       const k=R.kills[carry],e=live[carry];
       k.st='home';drop(e);live[carry]=null;carry=-1;
@@ -461,18 +507,22 @@ HH.openHunt16=(()=>{
       lizardStep(dt);
       // Carrying.
       const c=carried();
+      if(carry>=0&&HH.trade16?.open){P.vx=P.vz=0;leg.hint='';HH.trade16.input(dt,b,held);return true}
       if(carry>=0){
         const k=R.kills[carry];
         if(c)place(c,dt);
         POSE.k=k.kind==='lizard'?'hand':meat?'':'shoulder';
         leg.pace=k.kind==='goat'?.7:k.kind==='kid'?.85:k.kind==='meat'?.88:1;paced=true;
-        const home=L.start&&dist(P,L.start)<HOME&&Math.abs(P.y-L.start.y)<2;
-        leg.hint=home?'Y / E · Give it to Mother':(k.kind==='meat'?'Carrying the meat':k.kind==='lizard'?'Carrying the tesumal':'Carrying the '+(k.kind==='kid'?'kid':'goat'))+'     Y / E · Put it down';
+        const home=L.start&&dist(P,L.start)<HOME&&Math.abs(P.y-L.start.y)<2,buyer=home?'':trader(k);
+        leg.hint=home?'Y / E · Give it to Mother':buyer?TRADE[buyer][0]:(k.kind==='meat'?'Carrying the meat':k.kind==='lizard'?'Carrying the tesumal':'Carrying the '+(k.kind==='kid'?'kid':'goat'))+'     Y / E · Put it down';
         // A thought never hides what Y would do at the door.
-        if(lineT>0&&!home)leg.hint=line;
+        if(lineT>0&&!home&&!buyer)leg.hint=line;
+        const T16=HH.trade16;
         if(use){
           consumed=true;
-          if(home)deliver();
+          // The trade and sharing screens (055zzzzd); without them, the old one-press give and trade.
+          if(home)T16&&k.kind!=='lizard'?T16.show('hearth',k,hearthDone):deliver();
+          else if(buyer)T16?T16.show(buyer,k,r=>dealt(buyer,r)):sell(buyer,{n:99,pay:'goods',item:TRADE[buyer][1],coin:0});
           else{
             k.st='dead';k.x=+P.x.toFixed(2);k.z=+P.z.toFixed(2);k.y=+(c117Gy(P.x,P.z)+.02).toFixed(2);
             if(c){c.hold111=0;c.x=k.x;c.y=k.y;c.z=k.z}
@@ -525,12 +575,15 @@ HH.openHunt16=(()=>{
         if(POSE.k==='aim'||POSE.k==='throw'&&POSE.t>.4)POSE.k='';
       }
       leftCheck();
-      if(lineT>0)leg.hint=line;
+      if(lineT>0&&!(carry>=0&&/^Y \/ E/.test(leg.hint||'')))leg.hint=line;   // never over what Y would do with a kill in her arms
       return false;
     }
     // ---------- drawing (inside the open day's cast hook) ----------
     function draw(){
-      try{HH.animalRot16?.c117Marks()}catch(_){}   // the stain and flies on carcasses rotting near her (055zzzzb)
+      try{HH.animalRot16?.c117Marks()}catch(_){}
+      if(shore&&daylight(p)&&dist(P,shore)<45){                // the Castilian who buys at their landing (055zzzzd)
+        const gy=c117Gy(shore.x,shore.z);try{c117Cast('Diego',shore.x,gy,shore.z,c117Yaw(P.x-shore.x,P.z-shore.z),'watch',{talk:!!HH.trade16?.open})}catch(_){}
+      }   // the stain and flies on carcasses rotting near her (055zzzzb)
       if(S16.on)c117Put('stone16',c117TRS(S16.x,S16.y,S16.z,S16.t*9));
       if(AIM.on&&AIM.e)c117Put('mark16',c117TRS(AIM.e.x,c117Gy(AIM.e.x,AIM.e.z)+.03,AIM.e.z,performance.now()/900));
       if(carry>=0&&meat)c117Put('bundle16',c117TRS(P.x+Math.sin(P.yaw)*.22,P.y+1.15,P.z+Math.cos(P.yaw)*.22,P.yaw));
@@ -565,8 +618,8 @@ HH.openHunt16=(()=>{
       leg.noPin=false;leg.target=R.site;leg.goal='The guaniles on the high slope';
       if(dist(P,R.site)<30)p.route='';
     }
-    return cur={tick,draw,menu,kill,get carrying(){return carry>=0},get speaking(){return lineT>0},get aiming(){return AIM.on},
-      trace:()=>({site:R.site,rocks:R.rocks?.length||0,kills:R.kills.map(k=>k.kind+':'+k.st),carry,meat,stone:S16.on,shot:{near:+S16.near.toFixed(2),end:S16.end,to:S16.tg?.kind16||'',tdy:+(S16.tdy||0).toFixed(2),pitch:+(S16.pitch||0).toFixed(3),at:[+S16.x.toFixed(2),+S16.y.toFixed(2),+S16.z.toFixed(2)],tg:S16.tg?[+S16.tg.x.toFixed(2),+S16.tg.y.toFixed(2),+S16.tg.z.toFixed(2)]:null},aimAt:AIM.e?.kind16||'',
+    return cur={tick,draw,menu,kill,think,get carrying(){return carry>=0},get speaking(){return lineT>0},get aiming(){return AIM.on},
+      trace:()=>({site:R.site,coin:p.coin16||0,shore:shore?{x:shore.x,z:shore.z}:null,items:p.items.slice(),rocks:R.rocks?.length||0,kills:R.kills.map(k=>k.kind+':'+k.st),carry,meat,stone:S16.on,shot:{near:+S16.near.toFixed(2),end:S16.end,to:S16.tg?.kind16||'',tdy:+(S16.tdy||0).toFixed(2),pitch:+(S16.pitch||0).toFixed(3),at:[+S16.x.toFixed(2),+S16.y.toFixed(2),+S16.z.toFixed(2)],tg:S16.tg?[+S16.tg.x.toFixed(2),+S16.tg.y.toFixed(2),+S16.tg.z.toFixed(2)]:null},aimAt:AIM.e?.kind16||'',
         band:band&&{gone:band.gone,scares:band.scares,goats:band.goats.map(e=>[e.kind16,e.mode16,+dist(P,e).toFixed(1),e.hp16])},
         lizards:lizards&&lizards.map(e=>[e.mode16,!!e.hidden,+dist(P,e).toFixed(1),!!e.kill16]),op:p.people16?.op||null,pose:POSE.k})};
   }
@@ -611,5 +664,5 @@ HH.openHunt16=(()=>{
     try{event71('hunt16',{kills:K.length,home,left,lost:K.filter(k=>k.st==='lost').length})}catch(_){}
   }
   // QA: the current day's trace, and its animals (tests/lisuna-cinema-play.cjs PART=stones).
-  return {start,supper,remember,view,KG,SUPPER,clock,trace:()=>cur?.trace(),debug:()=>({band,lizards,live,kill:(e,how)=>cur?.kill?.(e,how)})};
+  return {start,supper,remember,view,KG,SUPPER,clock,trace:()=>cur?.trace(),say:(t,s)=>cur?.think?.(t,s),debug:()=>({band,lizards,live,kill:(e,how)=>cur?.kill?.(e,how)})};
 })();
