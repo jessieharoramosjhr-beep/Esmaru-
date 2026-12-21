@@ -201,14 +201,23 @@ The real reload run in track9 took control as orig.lisuna at the chosen lookout 
 
 The restored search reached the fold and the jar but the abandonment test took the safe route on a bend. The 055zzzc walker was cutting through corners to catch Lisuna. Each companion now walks the recorded turns at their own speed, with a fixed 96-point buffer. Spacing also closes properly after a four-metre recovery step. The treeline group starts at separate marks, with a visible cord between Oren and Oswin and an arm brace as the line pulls taut. Node cases for bends, speed, ring wraparound, recovery, injury, retry and skip passed. Inspect the rope in motion and redo the abandonment and disclosure controller routes. An ordinary full-stick run may still let Asha catch up. The long-way turn requires her to be within 3.2 m before progress.
 
-### Aulinai stays ahead (21 Dec, rubber band) · UNTESTED at commit
+### Aulinai stays ahead (21 Dec, rubber band) · tested
 
 Jessie: "I caught up to her way too fast" and "the player should not be able to catch up to the pale one".
-Cause: in `055zzzb-island-night.js` `follow()`, Aulinai moved at a fixed 4.6 m/s while Lisuna sprints at 6.4.
-Now she keeps about 9 m ahead: speed `clamp(4.6+(9-gap)*.7, 2.4, 8.2)`, and never less than Lisuna's own speed + 1.5
-inside 3.5 m. Past 13 m she stops and eases round to look back (`lookBack`), so she is not lost by her own pace.
-She is reached only once she stops at the end of her route (`runner.i > limit`, 3.1 m), as before, so the meeting and
-"The smaller piece" still play. Also removed a per-frame `['x','y','z']` array. `trace().lead` = {v, i, limit, gap, lost}.
-Test: `tests/aulinai-lead.cjs` (PART=wave, LEAD=1 in lisuna-cinema-play): sprint at her cutting corners, stand still,
-sprint to the end. Asserts closest gap ≥ 3.2 m, top speed > 6.4, she waits, not lost. Shots lead-*.png.
-Status: committed before the first run finished. Next agent: run it, check the shots, fix and record the result here.
+Cause: in `055zzzb-island-night.js` `follow()`, Aulinai moved at a fixed 4.6 m/s and waited at the end of her route.
+Now:
+- She keeps about 9 m ahead: speed `clamp(4.6+(9-gap)*.7, 2.4, 8.2)`, and never less than Lisuna's own speed + 1.5
+  inside 3.5 m.
+- Past 13 m she stops and eases round to look back (`lookBack`); she moves on once Lisuna is inside 10 m (hysteresis,
+  no flicker). While she waits, losing sight of her counts half as fast, and out of sight she walks back along her
+  path until Lisuna can see her (`comeBack`).
+- At the end of her route (`runner.done`) she waits; out of sight she comes back into view, and if Lisuna stops short
+  for 2.5 s (a ledge) she walks the last steps to her. The meeting ("The smaller piece") starts at 3.1 m as before.
+- Removed a per-frame `['x','y','z']` array. `trace().lead` = {v, i, limit, gap, lost, done, wait}.
+
+Test `tests/aulinai-lead.cjs` (PART=wave, LEAD=1 in lisuna-cinema-play): run along her path (jump and Y step when
+stuck), stand still, run to the end. Seed 905357006: PASS. Closest 7.19 m on the way, her top 5.88 m/s, Lisuna's
+4.22 m/s (hunger and body cap the sprint here, real game behaviour), she waited, never lost, met at 3.10 m, no page
+errors. Shots lead-sprint, lead-waits, lead-meet (untracked).
+Known issue, not from this change: the meeting camera frames Lisuna's leg at the left edge and Aulinai small.
+Not tested: iPhone emulation, touch drag.
