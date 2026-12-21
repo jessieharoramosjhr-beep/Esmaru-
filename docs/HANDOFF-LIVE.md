@@ -160,6 +160,34 @@ Build plan, not started:
 - **Fuel:** from the research doc.
 - **Test:** add PART=eye to tests/lisuna-cinema-play.cjs.
 
+## Animals rot (21 Dec late): built, PART=rot PASSES
+
+From the voice call ("extending the full rotting to animals": "Yes"). `source/main/055zzzzb-animal-rot.js`,
+`HH.animalRot16`.
+- **What it does:** any `carcass72` ent (goat, kid, lizard, any animal) gets an adapter record (`e.rot16a`) and is
+  aged by ROT16's own `decay()` and `lookOf()`, once a real second. The coat is tinted from that look (green, dark,
+  bone, or leather if dry), the bloat swells it, and the remains sink. Goats tint through `GOATCOAT82` as well as
+  `FCOAT72`, both restored after each draw.
+- **Marks:** in the main world the stain and flies go through `drawProps:filter` like ROT16's. In Lisuna's island
+  they go through the cinema layer (`c117Marks()`, called from 055zzzy's `draw`), and the stain is tilted to the
+  slope. The instanced box stood up on end there.
+- **Lisuna's island does not run the main tick.** The pass also runs from a `render()` wrapper when the tick has not run
+  for 2 s.
+- **Hunt links (055zzzy):**
+  - `corpse()` and `kill()` set `e.k16` to the kill record, and the rot is saved on it (`kills[i].rot16=[add,dry]`,
+    optional).
+  - `rotCheck()` gives one thought per stage within 14 m, flags `told['rot'+i+stage]`.
+  - `debug().kill(e,how)` was added for tests.
+- **Test:** `PART=rot` kills a goat, walks off, steps days with `ROT16.decay`, stands 2.7 m off (past the pick-up
+  reach) and checks the stages, the drawn count, the flies, the thought and the record. Screenshots:
+  `qa/lisuna-cinema/rot-{bloat,active,remains}.png` (looked at: the goat darkens, then greys to bone; the stain lies
+  flat).
+- **Regression on 21 Dec:** PART=eye, PART=stones and smooth-frame.cjs all pass, with no page errors. The eye test's
+  `standBy` now also tries 16 m and 12 m, after one run found no clear 22 m spot.
+- **Not done:**
+  - no witness reactions to a rotting animal yet (the ROT16 "found and told" path is for people only);
+  - guirres do not visibly feed on it.
+
 ## Hunt, 21 Dec evening: PART=stones passes in full
 
 `PART=stones` passes with no page errors: stone a goat, finish, shoulder, deliver, supper, then a lizard hit, left, and

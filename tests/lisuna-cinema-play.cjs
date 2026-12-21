@@ -119,10 +119,11 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='goats')kept.prep16={leg:'spring',tod:.30};
     if(PART==='stones')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='eye')kept.prep16={leg:'spring',tod:.30,focus:100};
+    if(PART==='rot')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='body')kept.prep16={leg:'spring',tod:.12,body16:{fuel:-1200,ate:{},day:2,said:'',spent:0}};
     if(PART==='whistle')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
-    const leg={eye:'spring',stones:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
+    const leg={rot:'spring',eye:'spring',stones:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -271,7 +272,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
+    if(PART==='rot'||PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
       const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
       const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
       await page.waitForTimeout(700);
@@ -378,10 +379,10 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         // A goat still on the slope, from downwind first (so it does not smell her and go), then round it.
         const standBy=()=>J(`(()=>{const g=HH.openHunt16.debug().band.goats.find(e=>!e.dead&&!e.hidden&&!e.kill16);if(!g)return null;
           const W=WEB16.W,a0=Math.atan2(-Math.sin(W.dirFrom),Math.cos(W.dirFrom));
-          for(const da of [0,.4,-.4,.8,-.8,1.2,-1.2,1.6,-1.6,2,-2,2.4,-2.4,2.8,-2.8]){const o=a0+da,x=g.x+Math.sin(o)*22,z=g.z+Math.cos(o)*22,y=c117Gy(x,z)+.02;
+          for(const R of [22,16,12])for(const da of [0,.4,-.4,.8,-.8,1.2,-1.2,1.6,-1.6,2,-2,2.4,-2.4,2.8,-2.8]){const o=a0+da,x=g.x+Math.sin(o)*R,z=g.z+Math.cos(o)*R,y=c117Gy(x,z)+.02;
             if(Math.abs(y-g.y)>5||lisunaTrunkBetween(x,z,g.x,g.z)||lisunaGrowthBetween(x,y+1.6,z,g.x,g.y+.4,g.z))continue;
             let rise=false;for(let u=.1;u<.95;u+=.1){if(c117Gy(x+(g.x-x)*u,z+(g.z-z)*u)>y+1.6+(g.y+.4-y-1.6)*u-.15){rise=true;break}}if(rise)continue;
-            P.x=x;P.z=z;P.y=y;P.vx=P.vz=0;P.yaw=Math.atan2(-(g.x-x),-(g.z-z));P.pitch=Math.atan2(g.y+.3-(y+1.6),22);return o}return null})()`);
+            P.x=x;P.z=z;P.y=y;P.vx=P.vz=0;P.yaw=Math.atan2(-(g.x-x),-(g.z-z));P.pitch=Math.atan2(g.y+.3-(y+1.6),R);return [R,+o.toFixed(2)]}return null})()`);
         console.log('stand',await standBy());
         // Let them graze a while so they leave prints, then walk her a few steps nearer to stir them.
         await page.waitForTimeout(9000);
@@ -419,6 +420,43 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         const said=await page.locator('#obj837 p').innerText();console.log('tired:',said);
         assert.match(said,/won’t hold anything/);assert.equal((await T()).on,false);
         console.log('PASS stalking eye: white Oren, white goats with prints, need-based kills, red after wanton kills, focus spent, too tired refused');
+      }else if(PART==='rot'){
+        // Animals rot (055zzzzb): a goat she kills and walks away from goes through ROT16's stages; she sees it change and
+        // says so as she passes. Days are stepped with ROT16's own decay (one call is one game day at the spot).
+        const H='HH.openHunt16',A='HH.animalRot16';
+        if(process.env.NOMARKS)await ev('S.rot16aMarks=false');
+        await page.waitForFunction(()=>__fix111.ev('!!HH.openHunt16.trace()?.site'),null,{timeout:20000});
+        await ev(`(()=>{const q=${H}.trace().site,x=q.x+40,z=q.z;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vz=0;return 1})()`);
+        await page.waitForFunction(()=>__fix111.ev('!!HH.openHunt16.trace()?.band'),null,{timeout:10000});
+        const i=await J(`(()=>{const g=${H}.debug().band.goats.find(e=>!e.dead&&!e.kill16&&!e.hidden);return ${H}.debug().kill(g,'dead')})()`);
+        assert.ok(i>=0,'a goat killed');
+        const G=`${H}.debug().live[${i}]`;
+        // Walk away: the left kill is recorded, then its rot starts with the first pass.
+        await ev(`(()=>{const e=${G};P.x=e.x+50;P.z=e.z;P.y=c117Gy(P.x,P.z)+.02;P.vx=P.vz=0;return 1})()`);await page.waitForTimeout(1500);
+        assert.ok(await J(`!!${prep}.hunt16.told['left${i}']`),'left on record');
+        // The harness paints only on request, and in her island the rot runs from the draw: paint a few frames.
+        for(let k=0;k<6&&!(await J(G+'.rot16a?.add16>=0'));k++){await paint();await page.waitForTimeout(400)}
+        assert.ok(await J(G+'.rot16a?.add16>=0'),'the rot has started on the left goat');
+        const look=async(stage,days)=>{
+          await ev(`(()=>{const e=${G},r=e.rot16a;for(let d=0;d<${days};d++)ROT16.decay(r,24);r.L=ROT16.lookOf(r);return 1})()`);
+          // Stand 2.7 m off (past the 2.4 m pick-up reach) and look down at it.
+          await ev(`(()=>{const e=${G};P.x=e.x+2.2;P.z=e.z+1.6;P.y=c117Gy(P.x,P.z)+.02;P.vx=P.vz=0;P.yaw=Math.atan2(-(e.x-P.x),-(e.z-P.z));P.pitch=Math.atan2(e.y+.2-(P.y+1.6),2.7);return 1})()`);
+          await page.waitForTimeout(1500);
+          const said=await page.locator('#obj837 p').innerText().catch(()=>'');
+          const st=await J(`${A}.stageOf(${G})`),f0=await J(`${A}.STATS.flies`),d0=await J(`${A}.STATS.drawn`);
+          await paint();await paint();
+          const tr=await J(`${A}.trace()`),f1=tr.flies,d1=tr.drawn,rec=await J(`${prep}.hunt16.kills[${i}].rot16`);
+          console.log('rot',stage,st,'add',rec,'said:',said,'drawn',d1-d0,'flies',f1-f0);
+          await shot('rot-'+stage);
+          return {st,said,flies:f1-f0,drawn:d1-d0,rec};
+        };
+        let r=await look('bloat',1);
+        assert.ok(['bloat','active'].includes(r.st),'a day on, it has turned');assert.ok(r.drawn>0,'drawn with the rot look');
+        assert.ok(r.rec&&r.rec[0]>0,'the rot is on its record (survives a reload)');
+        r=await look('active',2);assert.ok(['active','advanced'].includes(r.st));assert.ok(r.flies>0,'flies over it');
+        assert.match(r.said,/flies|smell|swelling|stiff/,'she says so as she passes');
+        r=await look('remains',12);assert.ok(['remains','leather'].includes(r.st),'bones or leather in the end');
+        console.log('PASS animals rot: stages, look, flies, her thoughts, kept on the record');
       }else if(PART==='stones'){
         // Hunting (055zzzy): stone a guanil, finish it, shoulder it home to Mother; leave a lizard; the third morning.
         const H='HH.openHunt16',T=async()=>J(H+'.trace()');

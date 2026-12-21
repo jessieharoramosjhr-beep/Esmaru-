@@ -29,7 +29,7 @@
      Dialogue: her thoughts, Ralena's Keilan when she brings a goat ("Keremi thunsiltha. Kehi, kivo.") and when one was
        left ("Keremi thunsilsen. Tolesaali molilsen. Hensi?"), all checked with tools/keilan/check.cjs.
      Sound: stones clacking on rock, the bleat of a hit goat, the band's alarm.
-   Saves: prep16.hunt16 = {kills:[{kind,x,y,z,h,st}], told:{}} and prep16.people16.op (both optional; old saves load).
+   Saves: prep16.hunt16 = {kills:[{kind,x,y,z,h,st,rot16?}], told:{}} and prep16.people16.op (both optional; old saves load).
    Frame rules: at most three goats and three lizards, with their state kept on the entity; one stone in flight, reused;
    scratch vectors reused; nothing allocated per frame; props are built once (C117_BUILD). Quarry beyond 90 m is left
    alone. Owner claudeA. */
@@ -175,7 +175,7 @@ HH.openHunt16=(()=>{
   function corpse(k){
     const e=spawnMob(k.kind==='lizard'?'lizard72':'goat72',k.x,k.y,k.z);if(!e)return null;
     Object.assign(e,{lisuna16:1,kind16:k.kind,sz111:k.kind==='kid'?.62:k.kind==='lizard'?.55:1,coat82:0,state:'dead',down72:true,hp:1,
-      carcass72:{q:2,at:0,was:1},kill16:1});
+      carcass72:{q:2,at:0,was:1},kill16:1,k16:k});   // k16: its record, so its rot (055zzzzb) survives a reload
     return e;
   }
 
@@ -208,7 +208,7 @@ HH.openHunt16=(()=>{
     function kill(e,how){
       // e becomes a kill on record; its entity stays as the corpse.
       const k={kind:e.kind16,x:+e.x.toFixed(2),y:+e.y.toFixed(2),z:+e.z.toFixed(2),h:+clock(p).toFixed(2),st:how};
-      R.kills.push(k);const i=R.kills.length-1;live[i]=e;e.kill16=1;
+      R.kills.push(k);const i=R.kills.length-1;live[i]=e;e.kill16=1;e.k16=k;
       if(how==='dead')Object.assign(e,{state:'dead',down72:true,hp:1,carcass72:{q:2,at:0,was:1},vx:0,vz:0});
       return i;
     }
@@ -392,7 +392,21 @@ HH.openHunt16=(()=>{
         '“Keremi thunsiltha. Kehi, kivo.” A goat, killed. I see it. Good, child.',7);
       meat=false;
     }
+    // Passing her own left kill as it rots (055zzzzb): one thought per stage, once.
+    const ROTSAY={bloat:'The goat I left is swelling in the sun. Its legs stand out stiff.',active:'The flies found it before anyone did. I can smell it from here.',
+      advanced:'There is hardly any goat left. Just the shape of one, gone black.',remains:'Bones and hide where I left it. I did that.',leather:'Dried to leather where I left it. Even the guirres are done with it.'};
+    const ROTSAYL={bloat:'The tesumal I left has gone soft and swollen on its stone.',active:'Ants all over the tesumal I left.',advanced:'The tesumal is a dark smear on the stone now.',
+      remains:'Little bones on the stone. That was a tesumal.',leather:'The tesumal dried flat on its stone, like a leaf.'};
+    function rotCheck(){
+      const A=HH.animalRot16;if(!A)return;
+      for(let i=0;i<R.kills.length;i++){
+        const k=R.kills[i],e=live[i];if(!e||k.st!=='dead'||!R.told['left'+i]||dist(P,e)>14)continue;
+        const st=A.stageOf(e);if(st==='fresh'||R.told['rot'+i+st])continue;
+        R.told['rot'+i+st]=1;think((k.kind==='lizard'?ROTSAYL:ROTSAY)[st]||'',6);return;
+      }
+    }
     function leftCheck(){
+      rotCheck();
       for(let i=0;i<R.kills.length;i++){
         const k=R.kills[i],e=live[i]||(k.kind==='meat'?k:null);
         if(!e||k.st!=='dead'||i===carry||R.told['left'+i])continue;
@@ -516,6 +530,7 @@ HH.openHunt16=(()=>{
     }
     // ---------- drawing (inside the open day's cast hook) ----------
     function draw(){
+      try{HH.animalRot16?.c117Marks()}catch(_){}   // the stain and flies on carcasses rotting near her (055zzzzb)
       if(S16.on)c117Put('stone16',c117TRS(S16.x,S16.y,S16.z,S16.t*9));
       if(AIM.on&&AIM.e)c117Put('mark16',c117TRS(AIM.e.x,c117Gy(AIM.e.x,AIM.e.z)+.03,AIM.e.z,performance.now()/900));
       if(carry>=0&&meat)c117Put('bundle16',c117TRS(P.x+Math.sin(P.yaw)*.22,P.y+1.15,P.z+Math.cos(P.yaw)*.22,P.yaw));
@@ -550,7 +565,7 @@ HH.openHunt16=(()=>{
       leg.noPin=false;leg.target=R.site;leg.goal='The guaniles on the high slope';
       if(dist(P,R.site)<30)p.route='';
     }
-    return cur={tick,draw,menu,get carrying(){return carry>=0},get speaking(){return lineT>0},get aiming(){return AIM.on},
+    return cur={tick,draw,menu,kill,get carrying(){return carry>=0},get speaking(){return lineT>0},get aiming(){return AIM.on},
       trace:()=>({site:R.site,rocks:R.rocks?.length||0,kills:R.kills.map(k=>k.kind+':'+k.st),carry,meat,stone:S16.on,shot:{near:+S16.near.toFixed(2),end:S16.end,to:S16.tg?.kind16||'',tdy:+(S16.tdy||0).toFixed(2),pitch:+(S16.pitch||0).toFixed(3),at:[+S16.x.toFixed(2),+S16.y.toFixed(2),+S16.z.toFixed(2)],tg:S16.tg?[+S16.tg.x.toFixed(2),+S16.tg.y.toFixed(2),+S16.tg.z.toFixed(2)]:null},aimAt:AIM.e?.kind16||'',
         band:band&&{gone:band.gone,scares:band.scares,goats:band.goats.map(e=>[e.kind16,e.mode16,+dist(P,e).toFixed(1),e.hp16])},
         lizards:lizards&&lizards.map(e=>[e.mode16,!!e.hidden,+dist(P,e).toFixed(1),!!e.kill16]),op:p.people16?.op||null,pose:POSE.k})};
@@ -596,5 +611,5 @@ HH.openHunt16=(()=>{
     try{event71('hunt16',{kills:K.length,home,left,lost:K.filter(k=>k.st==='lost').length})}catch(_){}
   }
   // QA: the current day's trace, and its animals (tests/lisuna-cinema-play.cjs PART=stones).
-  return {start,supper,remember,view,KG,SUPPER,clock,trace:()=>cur?.trace(),debug:()=>({band,lizards,live})};
+  return {start,supper,remember,view,KG,SUPPER,clock,trace:()=>cur?.trace(),debug:()=>({band,lizards,live,kill:(e,how)=>cur?.kill?.(e,how)})};
 })();

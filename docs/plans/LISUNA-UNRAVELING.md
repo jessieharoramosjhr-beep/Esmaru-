@@ -277,6 +277,12 @@ or meaning (docs/KEILAN-CHECKER.md), so **every phrase needs Jessie and the chec
 - **The hunt's waste** (055zzzy): `prep16.hunt16.kills` seeds the start (section 6).
 - **Body:** HUNGER16 (eating her kill is the pull back), MORTAL16 and SLEEP65 (a worn body heals slower).
 - **ROT16:** bodies she leaves are found, and who finds them is told on the next morning, like the goat.
+- **Animals rot too (built 21 Dec, `055zzzzb-animal-rot.js`, `HH.animalRot16`):** every carcass left on the land goes
+  through ROT16's own stages (same degree days, sun and dry air, guirres speed it). The coat greys, the body swells, then
+  darkens, then goes to bone or dry leather; a stain and flies show while it is wet. As she passes her own left kill
+  (within 14 m) she thinks one line per stage ("The flies found it before anyone did...", "Bones and hide where I left
+  it. I did that."). The kill's rot is kept on its record (`kills[i].rot16`, optional), so a reload keeps the stage.
+  [S Jessie, voice call 21 Dec: "Yes" to "extending the full rotting to animals".]
 - **Save** (optional; old saves load): `story.unravel16 = {d, floor, betrayed, at}`; `d` 0..1 inside, never shown.
 
 ## 5. The island's memory turns (after the betrayal) [G]

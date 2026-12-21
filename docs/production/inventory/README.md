@@ -38,7 +38,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [source](source.md) | 7 | 66465 |
 | [source/characters](source--characters.md) | 28 | 306810519 |
 | [source/flora](source--flora.md) | 1 | 29263660 |
-| [source/main](source--main.md) | 216 | 13344632 |
+| [source/main](source--main.md) | 217 | 13356176 |
 | [source/soundtrack](source--soundtrack.md) | 4 | 115722 |
 | [tests](tests.md) | 130 | 1113049 |
 | [tools](tools.md) | 4 | 70293 |
@@ -53,4 +53,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/mocap](tools--mocap.md) | 9 | 24438 |
 | [tools/music](tools--music.md) | 1 | 7536 |
 | [validation](validation.md) | 29 | 1534904 |
-| **Total** | **1302** | **901604540** |
+| **Total** | **1303** | **901616084** |
