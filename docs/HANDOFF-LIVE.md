@@ -141,3 +141,18 @@ Build plan, not started:
   eye is open). A cheap first version is a projected capsule stroke on the overlay.
 - **Fuel:** from the research doc.
 - **Test:** add PART=eye to tests/lisuna-cinema-play.cjs.
+
+## Hunt, 21 Dec evening: PART=stones passes in full
+
+`PART=stones` passes with no page errors: stone a goat, finish, shoulder, deliver, supper, then a lizard hit, left, and
+the "someone always finds it" thought. Fixes:
+- **Swept hits.** Stones are tested along each substep's path. A lizard is aimed at .06 m up and hit within .12 m.
+- **Hold timing.** A hold counts at most .05 s per frame, so one slow frame (a phone hitch, a test screenshot) cannot
+  turn a tap into a hold that starts dressing the goat.
+- **The lizard test stands on a clear side.** A rock lip between her hand and the lizard stops the stone; that is
+  correct play.
+- **`HH.openHunt16.trace().shot`** gives the nearest pass to the target, why the stone stopped, and the target's
+  height.
+
+Known flake: twice today the run stopped early at "clock stuck" (line ~283, before any hunt step), and a rerun passed.
+It is not yet explained; rerun once before you debug it.

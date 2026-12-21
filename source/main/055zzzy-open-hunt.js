@@ -245,7 +245,7 @@ HH.openHunt16=(()=>{
       const n=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.41;
       yaw+=n()*sig;pitch+=n()*sig*.8;
       S16.x=hx;S16.y=hy;S16.z=hz;S16.vx=-Math.sin(yaw)*Math.cos(pitch)*V;S16.vz=-Math.cos(yaw)*Math.cos(pitch)*V;S16.vy=Math.sin(pitch)*V;
-      S16.on=true;S16.t=0;S16.tg=e||null;S16.near=9;S16.end='';
+      S16.on=true;S16.t=0;S16.tg=e||null;S16.near=9;S16.end='';S16.tdy=e?e.y-c117Gy(e.x,e.z):0;S16.pitch=pitch;
       P.stam=Math.max(0,(P.stam??100)-8);
       HH.openBody16?.spend(p,HH.openBody16.MET.fight,.05);
     }
@@ -483,7 +483,7 @@ HH.openHunt16=(()=>{
       if(ki>=0&&!AIM.on){
         const k=R.kills[ki];
         leg.hint=k.kind==='goat'?'Y / E · Lift it onto my shoulders     Hold Y · Dress it here':'Y / E · Pick it up'+(k.kind==='kid'?'     Hold Y · Dress it here':'');
-        if(yDown){holdY+=dt;if(holdY>.45&&k.kind!=='lizard'&&k.kind!=='meat'){dressing=ki;dressT=0;holdY=0;return true}}
+        if(yDown){holdY+=Math.min(dt,.05);if(holdY>.45&&k.kind!=='lizard'&&k.kind!=='meat'){dressing=ki;dressT=0;holdY=0;return true}}
         else{
           if(holdY>0&&(holdY<=.45||k.kind==='lizard'||k.kind==='meat')){carry=ki;k.st='carried';meat=k.kind==='meat';POSE.k='';holdY=0;return true}
           holdY=0;
@@ -551,7 +551,7 @@ HH.openHunt16=(()=>{
       if(dist(P,R.site)<30)p.route='';
     }
     return cur={tick,draw,menu,get carrying(){return carry>=0},get speaking(){return lineT>0},get aiming(){return AIM.on},
-      trace:()=>({site:R.site,rocks:R.rocks?.length||0,kills:R.kills.map(k=>k.kind+':'+k.st),carry,meat,stone:S16.on,shot:{near:+S16.near.toFixed(2),end:S16.end,to:S16.tg?.kind16||''},
+      trace:()=>({site:R.site,rocks:R.rocks?.length||0,kills:R.kills.map(k=>k.kind+':'+k.st),carry,meat,stone:S16.on,shot:{near:+S16.near.toFixed(2),end:S16.end,to:S16.tg?.kind16||'',tdy:+(S16.tdy||0).toFixed(2),pitch:+(S16.pitch||0).toFixed(3),at:[+S16.x.toFixed(2),+S16.y.toFixed(2),+S16.z.toFixed(2)],tg:S16.tg?[+S16.tg.x.toFixed(2),+S16.tg.y.toFixed(2),+S16.tg.z.toFixed(2)]:null},aimAt:AIM.e?.kind16||'',
         band:band&&{gone:band.gone,scares:band.scares,goats:band.goats.map(e=>[e.kind16,e.mode16,+dist(P,e).toFixed(1),e.hp16])},
         lizards:lizards&&lizards.map(e=>[e.mode16,!!e.hidden,+dist(P,e).toFixed(1),!!e.kill16]),op:p.people16?.op||null,pose:POSE.k})};
   }

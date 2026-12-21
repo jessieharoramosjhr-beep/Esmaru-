@@ -418,7 +418,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
           if(i===0)await shot('stones-aim');
           await press(7);await page.waitForTimeout(1600);
           await page.evaluate(()=>__padDown(6,false));
-          t=await T();console.log('throw',i+1,JSON.stringify(t.band),t.kills);
+          t=await T();console.log('throw',i+1,JSON.stringify(t.band),t.kills,'shot',JSON.stringify(t.shot));
           hit=t.band.goats.find(g=>g[1]==='stun');
           if(t.band.gone)break;
         }
@@ -448,12 +448,17 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         for(let i=0;lz&&i<6&&!gotL;i++){
           await page.evaluate(()=>__padDown(6,true));await page.waitForTimeout(400);await press(7);await page.waitForTimeout(1300);
           await page.evaluate(()=>__padDown(6,false));
-          t=await T();gotL=t.kills.some(k=>k==='lizard:dead');console.log('lizard throw',i+1,t.lizards);
+          t=await T();gotL=t.kills.some(k=>k==='lizard:dead');console.log('lizard throw',i+1,JSON.stringify(t.lizards),'shot',JSON.stringify(t.shot),'aim',t.aimAt);
           console.log('lizard dist',await J(`(()=>{const e=${H}.debug().lizards.find(e=>!e.kill16);if(!e)return null;e.mode16='bask';e.hidden=false;e.hid16=0;
-            const x=e.x+6,z=e.z;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vz=0;P.yaw=Math.atan2(-(e.x-x),-(e.z-z));P.pitch=Math.atan2(e.y-(P.y+1.6),6);return +Math.hypot(e.x-P.x,e.z-P.z).toFixed(1)})()`));
+            // 6 m off, on a side where the ground does not rise between her hand and the lizard (a rock lip stops the stone).
+            for(let o=0;o<6.28;o+=.35){const x=e.x+Math.sin(o)*6,z=e.z+Math.cos(o)*6,y=c117Gy(x,z)+.02;let ok=Math.abs(y-e.y)<2.5;
+              for(let u=.1;ok&&u<.92;u+=.06){const px=x+(e.x-x)*u,pz=z+(e.z-z)*u,py=y+1.62+(e.y+.06-y-1.62)*u;if(c117Gy(px,pz)>py-.05)ok=false}
+              if(!ok||lisunaTrunkBetween(x,z,e.x,e.z))continue;
+              P.x=x;P.z=z;P.y=y;P.vx=P.vz=0;P.yaw=Math.atan2(-(e.x-x),-(e.z-z));P.pitch=Math.atan2(e.y-(P.y+1.6),6);return [+o.toFixed(2),+Math.hypot(e.x-P.x,e.z-P.z).toFixed(1)]}
+            return 'no clear stand'})()`));
         }
         if(gotL){
-          await ev(`(()=>{P.x+=46;P.y=c117Gy(P.x,P.z)+.02;return 1})()`);await page.waitForTimeout(700);
+          await ev(`(()=>{const e=${H}.debug().lizards.find(e=>e.kill16);P.x=e.x+50;P.z=e.z;P.y=c117Gy(P.x,P.z)+.02;P.vx=P.vz=0;return 1})()`);await page.waitForTimeout(900);
           const left=await page.locator('#obj837 p').innerText();console.log('left:',left);
           assert.match(left,/someone always finds it/);
           // Three hours on: the guirres are down on it.
