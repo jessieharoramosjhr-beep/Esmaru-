@@ -462,7 +462,11 @@ HH.firstEncounter=(()=>{
         if(result==='jump')grapple();
         else fail(result==='seen'?'He saw you.':'The moment passed.',()=>approachLeg(result!=='seen'),grapple);
       });
-      if(retry)crouch111(true);
+      // At four paces the pathfinder can return a single lateral step.
+      // Establish the subject on entry only. The right stick owns every frame after it.
+      if(retry||from!==approach)crouch111(true);
+      P.yaw=c117Yaw(centre.x-P.x,centre.z-P.z);
+      P.pitch=Math.atan2(centre.y+1.02-P.y-(CB.crouch?.89:1.27),Math.max(.2,dist(P,centre)));
     }
     function fail(text,retry,skip){
       voice?.stop();enter('retry');tries++;direct(h=>{

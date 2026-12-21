@@ -132,7 +132,7 @@ HH.waterParty16=(()=>{
       const target={x:q.x-.53*Math.sin(angle),y:q.y+.56,z:q.z-.53*Math.cos(angle)};
       stage(h=>{
         draw();c117Cast('Lisuna',q.x,q.y,q.z,angle,caught?'kneel':'kit16',{k:h.beat});
-        view(h,(caught?'waterSeen':'waterKit')+day,target,2.03,.72,angle+.85,.29);
+        view(h,(caught?'waterSeen':'waterKit')+day,target,2.58,.94,angle+1.04,innerHeight<475?.51:.29);
       },p.tod);
       function finish(what){
         w.done=what;p.route='';

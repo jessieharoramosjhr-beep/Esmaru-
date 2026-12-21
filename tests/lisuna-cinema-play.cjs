@@ -115,8 +115,9 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='family'||PART==='open'||PART==='watch')kept.prep16={leg:'spring',tod:.10};
     if(PART==='valley'){kept.asha='safe';kept.prep16={leg:'night16',tod:.68}}
     if(PART==='hunt'&&process.env.KIT)kept.prep16={leg:'hunt16',tod:.23,items:[process.env.KIT],intel:{words:['agua','cuerda','al alba'],mateoBerth:true}};
+    if(PART==='pool')kept.prep16={leg:'spring',tod:.528};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
-    const leg={water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
+    const leg={pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -265,7 +266,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
+    if(PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
       const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
       const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
       await page.waitForTimeout(700);
@@ -290,6 +291,23 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.equal(await ev('HH.islandNight.trace().stop'),'spring');
         await press(pad.Y);await page.waitForSelector('#lisunaNight nav button');
         console.log('PASS voluntary meeting with Asha',await title());
+      }else if(PART==='pool'){
+        console.log('shore',await ev('SEA119.gath.length'));
+        await plan(/Gather limpets/);
+        console.log('pool',await J(prep+'.pool'));
+        await near(prep+'.pool');await page.waitForTimeout(400);await press(pad.Y);
+        await page.waitForSelector('#lisunaNight nav button',{timeout:6000});
+        assert.match(await title(),/smallest shell/);
+        for(let i=0;i<3;i++){
+          await page.waitForFunction(()=>document.querySelector('#lisunaNight nav button:enabled')?.innerText.includes('Lift a limpet'),null,{timeout:14500});
+          await press(pad.Y);await page.waitForTimeout(500);
+          if(!i)await shot('open-pool');
+        }
+        await page.waitForFunction(()=>document.querySelector('#lisunaNight nav button')?.innerText.includes('thread'),null,{timeout:11000});
+        if(process.env.SHARP)await press(pad.DOWN);
+        await press(pad.A);await page.waitForTimeout(500);
+        assert.equal(await ev('HH.shore18.state().lisuna.story.prep16.family.ivo'),process.env.SHARP?-1:1);
+        console.log('PASS lifted three limpets in the wash and saved the reply');
       }else if(PART==='water'){
         await plan(/Shadow the men/);
         if(!await ev('CB.crouch'))await press(pad.B);
@@ -381,6 +399,12 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
           assert.ok(await ev(trace+'.distracted'));
           assert.equal(await ev(trace+'.state.bone'),'Lisuna');
           await shot('open-distraction');
+          const subject=await J(`(()=>{
+            const q=HH.firstEncounter.trace().state.places.centre;
+            return {screen:toScreen(q.x,q.y+1,q.z),size:[innerWidth,innerHeight],x:P.x,y:P.y,z:P.z,q};
+          })()`);
+          console.log('subject',subject);
+          assert.ok(subject.screen&&subject.screen.every((v,i)=>v>subject.size[i]*.22&&v<subject.size[i]*.78));
         }
         console.log('PASS voluntary ambush');
       }

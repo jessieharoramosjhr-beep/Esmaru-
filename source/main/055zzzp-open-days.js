@@ -42,6 +42,7 @@ HH.openDays16=(()=>{
       if(watch&&!p.flags.skipWatch)choices.push(p.route==='watch'?['Leave the watch',()=>{p.route='';back()}]:['Watch the ship from the cliff',()=>{p.route='watch';back()}]);
       if(!hunt&&!night&&!p.flags.ground&&p.tod<.6)choices.push(['Grind grain with Mother',()=>{p.route='mill';back()}]);
       party?.menu(choices,back);
+      pool?.menu(choices,back);
       ctx.scene('A moment to myself',sleepTimeText65(time()),hunt?
         'I have walked this path a hundred times. Today I count the places a man could hide.':
         night&&valley?.away()?'A lamp moves behind the potter’s door. I can hear someone outside calling for Amara.':
@@ -49,6 +50,7 @@ HH.openDays16=(()=>{
         kept?'Asha will come for water at dusk. I can still get there before her.':'Dara wants the lamp at the fold just before first light. I know the way in the dark.','guard',choices);
     }
     function sisters(){return !hunt&&!night&&p.tod>=.45&&p.tod<.525}
+    const pool=HH.tidePools16?.setup(ctx,p,L,id,reachable);
     const party=HH.waterParty16?.start(ctx,id,p,L,save);
     const valley=HH.valley16?.start(ctx,p,L,id,dry,reachable);
     const watch=HH.shipWatch16?.start(ctx,p,save,dry,reachable);
@@ -101,12 +103,14 @@ HH.openDays16=(()=>{
         leg.hint='Y / E · Ask Mother about “al alba”';
         if(use){save();return 'translate'}
       }
+      const gather=pool?.tick(leg,use);
+      if(gather){save();return gather}
       const found=valley?.tick(leg,use);
       if(found){save();return found}
       if(plan||near&&use){save();return plan?'plans':open?'begin':'wait'}
       if((age+=dt)>=45)save();
     }
-    return {p,tick,menu,save,sisters,watch,valley,party,wait:()=>wait(hour),ready};
+    return {p,tick,menu,save,sisters,watch,valley,party,pool,wait:()=>wait(hour),ready};
   }
   return {start,prepare};
 })();
