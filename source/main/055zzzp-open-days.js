@@ -32,7 +32,7 @@ HH.openDays16=(()=>{
       const after=(time()+n)%24;
       p.tod=Math.round(sleepTod65(after/24)*1e9)/1e9;
       p.hours=(p.hours||0)+n;
-      if(rest)p.flags.rested=true;
+      if(rest){p.flags.rested=true;p.focus=Math.min(100,(p.focus??100)+13*n)}
     }
     function menu(back){
       const choices=[['Keep walking',back]];

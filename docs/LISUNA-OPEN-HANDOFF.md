@@ -81,3 +81,7 @@ PART=family passed after clearing the fern. The attached open-stone shot shows b
 ### Frame review on seed 905357006
 
 Both mill replies passed. The new watch projection check passed with zero page errors. The ship centre is 53.97 m away, beyond low detail's 44 m fog end. The deck fog ends at 88.97 m. The screenshot shows caravel, sails and boat, with Diego and Samuel in the cast. View qa/lisuna-cinema/open-watch.png. Rechecking the general smooth-frame and eagle-eye tests with real rendering enabled during their checks. Continue the open days plan in section 3.
+
+### Keep the two leads separate
+
+The watch now passes the saved founder's DNA and age to the man under the stern lamp just as the ambush does. Eagle Eye spends the focus in prep16.focus, with the founder's core restored synchronously. Rest restores up to 13 focus per hour. Reversed incorrect left and right prompts. tests/ship-watch.cjs now checks three uses and intact founder focus. Rebuilt, syntax and clock tests passed. The night sightline still needs a shot.

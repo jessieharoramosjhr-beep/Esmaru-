@@ -9,6 +9,18 @@ HH.shipWatch16=(()=>{
     const ship={x:q.x+sea[0]*25,z:q.z+sea[1]*25,y:SEA+6,yaw:c117Yaw(sea[0],sea[1])+1.34};
     const boat={x:q.x+sea[0]*8,z:q.z+sea[1]*8};
     const intel=p.intel;
+    const founder={hat:true,dna:ctx.island.founder,age:23};
+    // The walking actor temporarily owns the player's slot. Focus spent
+    // by Lisuna must not drain the founder when his timeline resumes.
+    function openEye(){
+      if(typeof CORE==='undefined')return eagleEye();
+      const before=CORE.f;
+      try{
+        CORE.f=p.focus??100;
+        eagleEye();
+        p.focus=CORE.f;
+      }finally{CORE.f=before}
+    }
     const clear=a=>lawLOS(a.x,a.y+.93,a.z,ship.x,ship.y,ship.z);
     if(!p.watch){
       let best=site.ridge;
@@ -53,7 +65,7 @@ HH.shipWatch16=(()=>{
       }
       const press=b[10]&&b[11]||held.has('KeyV');
       if(!on||p.flags.skipWatch){chord=press;exposure=focus=0;return}
-      if(press&&!chord){if(eye)stop();else{eagleEye();eye=CB.eagle>0}}
+      if(press&&!chord){if(eye)stop();else{openEye();eye=CB.eagle>0}}
       chord=press;
       check-=dt;
       if(check<=0){check=.15;visible=clear(P)}
@@ -62,6 +74,7 @@ HH.shipWatch16=(()=>{
       if(eye&&visible&&facing>.94)leg.lens16=.63;
       const looking=visible&&facing>.94&&Math.abs(P.pitch-Math.atan2(ship.y-P.y-1,near(P,ship)))<.46;
       if(!selecting&&!eye&&exposure===0)return;
+      if(completed()&&eye&&age>=until){leg.hint='I know how to get close.   ↓ / P · Plans';return}
       const loud=!CB.crouch||Math.hypot(P.vx,P.vz)>2.7;
       exposure=clamp(exposure+dt*(daylight&&visible&&loud?1:-.85),0,1.45);
       if(exposure>=1.45){
@@ -69,11 +82,11 @@ HH.shipWatch16=(()=>{
         p.flags.seen=true;save();return 'seen';
       }
       if(exposure>.08){leg.hint='He’s looking up here.   B · Crouch';return}
-      if(!eye){leg.hint='B · Stay low     L3 + R3 / V · Eagle Eye';return}
+      if(!eye){leg.hint=p.focus<15?'I need to rest.   ↓ / P · Plans':'B · Stay low     L3 + R3 / V · Eagle Eye';return}
       if(!looking){
         focus=0;
         leg.hint=!visible?'Move along the edge until the hull clears the rocks':
-          Math.sin(P.yaw)*(ship.z-P.z)-Math.cos(P.yaw)*(ship.x-P.x)>0?'Look right toward the ship':'Look left toward the ship';
+          Math.cos(P.yaw)*(ship.x-P.x)-Math.sin(P.yaw)*(ship.z-P.z)>0?'Look right toward the ship':'Look left toward the ship';
         return;
       }
       if(age<until){leg.hint=notice;return}
@@ -100,7 +113,7 @@ HH.shipWatch16=(()=>{
       c117Cast('Samuel',b[0],b[1],b[2],ship.yaw,'watch',{held:steel});
       if(night){
         const aft=c117Pt(M,[0,r.ys+r.hc,r.zc0]);
-        c117Cast('player',aft[0],aft[1],aft[2],ship.yaw,'sit',{hat:true});
+        c117Cast('player',aft[0],aft[1],aft[2],ship.yaw,'sit',founder);
       }
     }
     return {tick,draw,stop,ship};
