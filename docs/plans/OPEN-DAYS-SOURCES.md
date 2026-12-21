@@ -88,3 +88,41 @@ first day (docs/BODY-SHAPE.md §5). One small 2023 pilot found no loss after 24 
 - A whole Day 2 is about 20 real minutes. Walking all of it costs about 1,900 kcal; all three meals give 850.
   - So a girl who works with her family ends the day hungry but able.
   - One who only scouts and runs is weak by dusk, and weaker on Day 3.
+
+## Hunting and the kill (055zzzy)
+
+- **[S] Guanil.** A Canarian word of pre-Hispanic origin for wild or unmarked stock, above all goats. Guanil herds were
+  driven out of the steepest crags in round-ups (apañadas, gambuesas). Sosa (1678) describes many people ringing a
+  mountain to take them.
+  - RAE, Diccionario histórico del español de Canarias: https://www.rae.es/tdhle/guanil
+  - Vacas Fumero (ULL), reviewing the chronicles: https://revistas.grancanaria.com/index.php/CHCA/article/download/10858/10437/13873
+  - Two goat types, domestic "jairo" and wild "guanil" (ULPGC zootechnics): https://accedacris.ulpgc.es/bitstream/10553/16714/1/0176327_00000_0011.pdf
+- **[S] What the islanders hunted.** They brought goats, sheep, pigs and dogs, and they also hunted lizards and sea
+  birds. Remains of eaten giant lizards turn up in sites, but lizard was an occasional food, not a staple.
+  - Gobierno de Canarias (ganadería canario-amazigh): https://www3.gobiernodecanarias.org/medusa/ecoescuela/eeducacion/files/formidable/5/cd-34-0000147-articulo-enciclopedico-complejo-historia-ganaderia.docx
+  - ULPGC (PAMEV 2017), Gallotia goliath consumption: https://accedacris.ulpgc.es/bitstream/10553/107549/1/PAMEV_2017.pdf
+- **[S] Diets differed by island.** The western islands leaned more on wild land resources. Tenerife and Gran Canaria
+  relied on farming plus the sea (Scientific Reports, Feb 2026): https://doaj.org/article/2a0a8fe96abc4ee492fd46268e304b38
+- **[S] Stones.** The chronicles praise the Gomeros for how accurately they threw stones. Hard, flint-like stones were
+  used to cut, bleed and skin, and flakes on Lanzarote and Fuerteventura were called tafiagues (Abreu Galindo after
+  Espinosa, cited in): https://accedacris.ulpgc.es/bitstream/10553/2332/1/0234500_00002_0003.pdf
+- **[S] The guirre (Neophron percnopterus majorensis).** It settled the islands about 2,500 years ago, matching the human
+  colonisation, most likely because the settlers' goats gave it carrion. It is larger than mainland birds. It was once on
+  every island and among the commonest birds.
+  - Agudo et al. 2010, BMC Evolutionary Biology: https://pmc.ncbi.nlm.nih.gov/articles/PMC3009672
+  - CanariWiki: https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Guirre
+  - Wingspan and plumage: https://en.wikipedia.org/wiki/Egyptian_vulture
+- **[S] Butchery and carrying.** A goat dresses out at about half its live weight, and butchering for others was low work
+  on Gran Canaria (054g). Carrying a load costs about 7 MET (Compendium of Physical Activities, backpacking).
+- **[G] Game inferences:**
+  - who owns a guanil in 1495 (here: no one, anyone may take one);
+  - flight and alert distances, and scent from upwind;
+  - the 30% stun and the 22 s before a stunned goat rises;
+  - 1 and 2.5 game hours before the guirres circle and come down;
+  - the supper kcal;
+  - who finds a left kill;
+  - every line.
+- **Gaps:**
+  - no source found for aboriginal hunting of feral goats with stones specifically (as opposed to round-ups);
+  - pre-Hispanic shearwater taking is documented only from the 16th century on (RAE "pardela", 1590, 1634);
+  - nothing on how islanders judged waste of a kill.

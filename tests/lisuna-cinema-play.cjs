@@ -359,8 +359,13 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         let hit=null;
         for(let i=0;i<6&&!hit;i++){
           // Face the nearest goat from 15 m and make it a young one (one stone drops it).
-          await ev(`(()=>{const g=${H}.debug().band.goats.find(e=>!e.dead&&!e.kill16);const q=${H}.trace().site,W=WEB16.W,bx=-Math.sin(W.dirFrom),bz=Math.cos(W.dirFrom);
-            const x=g.x+bx*15,z=g.z+bz*15;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vz=0;P.yaw=Math.atan2(-(g.x-x),-(g.z-z));g.hp16=1;return 1})()`);
+          // Downwind if the line is clear of trunks, else round the goat until it is; eyes level on the goat.
+          const at=await J(`(()=>{const g=${H}.debug().band.goats.find(e=>!e.dead&&!e.kill16);const W=WEB16.W,a0=Math.atan2(-Math.sin(W.dirFrom),Math.cos(W.dirFrom));
+            for(const o of [0,.4,-.4,.8,-.8,1.2,-1.2,1.6,-1.6]){const x=g.x+Math.sin(a0+o)*15,z=g.z+Math.cos(a0+o)*15,y=c117Gy(x,z)+.02;
+              if(Math.abs(y-g.y)>4||lisunaTrunkBetween(x,z,g.x,g.z)||lisunaGrowthBetween(x,y+1.6,z,g.x,g.y+.4,g.z))continue;
+              P.x=x;P.z=z;P.y=y;P.vx=P.vz=0;P.yaw=Math.atan2(-(g.x-x),-(g.z-z));P.pitch=Math.atan2(g.y+.4-(y+1.6),15);g.hp16=1;return o}
+            return null})()`);
+          console.log('stand offset',at);
           await page.waitForTimeout(500);
           await page.evaluate(()=>__padDown(6,true));await page.waitForTimeout(450);
           if(i===0)await shot('stones-aim');

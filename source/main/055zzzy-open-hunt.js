@@ -275,7 +275,9 @@ HH.openHunt16=(()=>{
           if((S16.x-e.x)**2+(S16.y-e.y-.08)**2+(S16.z-e.z)**2<.15*.15){S16.on=false;hit(e);return}
         }
         const gy=c117Gy(S16.x,S16.z);
-        if(S16.y<gy+.03||S16.t>4){
+        // A trunk, a crown or a cardón in the way stops it (the same drawn shapes the lens test uses, 055zzzb).
+        const tree=s===2&&typeof lisunaLensRoom==='function'&&lisunaLensRoom(S16.x,S16.y,S16.z)<-.05;
+        if(S16.y<gy+.03||S16.t>4||tree){
           S16.on=false;
           if(S16.t<=4){sound('clack','audio/sfx/stone-impact.mp3',S16,28,.7);scare(S16.x,S16.z,14);
             if(lizards)for(const e of lizards)if(!e.kill16&&Math.hypot(e.x-S16.x,e.z-S16.z)<4)e.mode16='hide'}
@@ -439,7 +441,8 @@ HH.openHunt16=(()=>{
         leg.pace=k.kind==='goat'?.7:k.kind==='kid'?.85:k.kind==='meat'?.88:1;paced=true;
         const home=L.start&&dist(P,L.start)<HOME&&Math.abs(P.y-L.start.y)<2;
         leg.hint=home?'Y / E · Give it to Mother':(k.kind==='meat'?'Carrying the meat':k.kind==='lizard'?'Carrying the tesumal':'Carrying the '+(k.kind==='kid'?'kid':'goat'))+'     Y / E · Put it down';
-        if(lineT>0)leg.hint=line;
+        // A thought never hides what Y would do at the door.
+        if(lineT>0&&!home)leg.hint=line;
         if(use){
           consumed=true;
           if(home)deliver();
@@ -459,8 +462,8 @@ HH.openHunt16=(()=>{
         if(use){
           kill(st,'dead');finishT=1.3;POSE.k='kneel';POSE.t=0;
           think('I put my knee on its neck and cut, the way Oren does it. It’s quick.',5);
-          return true;
         }
+        return use;
       }
       // A kill at her feet.
       const ki=nearestKill(2.4);
@@ -472,7 +475,6 @@ HH.openHunt16=(()=>{
           if(holdY>0&&(holdY<=.45||k.kind==='lizard'||k.kind==='meat')){carry=ki;k.st='carried';meat=k.kind==='meat';POSE.k='';holdY=0;return true}
           holdY=0;
         }
-        if(lineT>0)leg.hint=line;
         return yDown||use;
       }
       holdY=0;
