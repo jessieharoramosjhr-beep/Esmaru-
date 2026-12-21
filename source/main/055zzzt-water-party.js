@@ -153,7 +153,8 @@ HH.waterParty16=(()=>{
       opts.push(['Leave it all',()=>finish('leave')]);
       ctx.scene('One hand free','Lisuna','I pinch the loose end of the knot. The jug rocks. I can reach one thing before he turns.','guard',opts);
     }
-    return {advance,tick,draw,resolve,menu,mark,rear};
+    // The whistle chase (055zzzw) takes the two men over, and a retry rewinds their walk.
+    return {advance,tick,draw,resolve,menu,mark,rear,lead,active,get age(){return w.age},set age(v){w.age=v;place()}};
   }
   // [G] A loaded sling beside the trail. The stolen knife stays a tool.
   // Lisuna still makes her attack with the bone. Reset the sling on a retry.

@@ -666,11 +666,12 @@ HH.lisunaDays=(()=>{
         chapter:hunt?'THE THIRD DAY · YOUR TIME':night?'THE SECOND NIGHT':'THE SECOND DAY · YOUR TIME',
         goal:kept?'Meet Asha at the spring':hunt?'Follow the Castilian':night?'Go home to Mother':'Meet Dara at the fold',
         hint:wood?.hint||'The day is yours. Walk where you like.',tod:prep?.tod??(kept?.46:.52),reach:2.4,noPin:open&&!open.ready(),
-        hold:()=>!!open||wood?.busy(),cast(h){if(walls()&&!kept&&!night&&!hunt&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h);if(!wood?.busy()){open?.watch?.draw();open?.valley?.draw();open?.party?.draw();open?.pool?.draw();open?.goats?.draw()}},
+        hold:()=>!!open||wood?.busy(),cast(h){if(walls()&&!kept&&!night&&!hunt&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h);if(!wood?.busy()){open?.watch?.draw();open?.valley?.draw();if(!open?.whistle?.busy())open?.party?.draw();open?.whistle?.draw();open?.pool?.draw();open?.goats?.draw()}},
         tick(dt,P,leg,route,i,b,held){
           if(open){
             const result=open.tick(dt,leg,b,held,wood?.busy());
             if(result)return result;
+            open.whistle?.after(leg);
             if(open.sisters()&&wood===null&&!story.wood?.terminalReason)wood=makeWood()||undefined;
             if(!open.sisters()&&wood&&!wood.busy()){wood.close(false);wood=null}
           }
@@ -700,6 +701,7 @@ HH.lisunaDays=(()=>{
           ]);
         }
         if(r==='pool')return HH.tidePools16.play(ctx,open.pool,stage,view,()=>{open.save();free(id,true)});
+        if(r==='whistleFail')return HH.whistle16.resolve(ctx,stage,view,()=>{open.save();free(id,true)});
         if(r==='oren')return HH.roundUp16.talk(ctx,open.goats,stage,view,()=>{open.save();free(id,true)});
         if(r==='herded')return HH.roundUp16.finish(ctx,open.goats,stage,view,()=>{open.save();free(id,true)});
         if(r==='mill')return HH.mothersStone16.play(ctx,HH.birthday16.clearing(L.start),stage,view,()=>{open.save();free(id,true)});
@@ -1094,12 +1096,16 @@ HH.lisunaDays=(()=>{
       const shells=story.prep16?.family?.ivo;
       const thread=shells===1?'Ivo has tied the little shell to my basket. There’s a second loop beside it, empty.\n\n':
         shells===-1?'Ivo is still on the ridge. Mother says he wouldn’t let anyone take his watch.\n\n':'';
+      const warned=story.prep16?.warned16,heard=story.prep16?.flags?.heard16;
+      const whistled=(warned?.ivo?'Ivo whistled back from the ridge yesterday, low and twice. This morning he asks which way I’m going before I’ve stood up.\n\n':'')+
+        (warned?.asha?'Asha is at our door before the fire is lit. “I heard you from the spring. Don’t do that near them again.” She holds my wrist too hard.\n\n':'')+
+        (heard?'Mother doesn’t ask about the whistle. She checks the bar on the door twice.\n\n':'');
       const herd=story.prep16?.family?.oren;
       const milk=herd===1?'There’s a gourd of goat’s milk on our step, still warm. Oren’s knot is on the stopper.\n\n':
         herd===-1?'I can hear Oren’s goats under the rock. He walked past our door before it was light and didn’t stop.\n\n':'';
       const marks=story.prep16?.flags?.traces;
       const cuts=marks?.includes('notches')?'\n\nI run a nail down the leg of my stool. Two little cuts, side by side.':'';
-      scene('The third morning','Ralena',edge+thread+milk+translation+vigil+fold+told+lost+feet+names+cuts,'grief',[
+      scene('The third morning','Ralena',edge+thread+milk+whistled+translation+vigil+fold+told+lost+feet+names+cuts,'grief',[
         [HH.openDays16?'Step outside':'Follow the Castilian from the first landing',()=>{remember();if(HH.openDays16)free('hunt16');else encounter()}]
       ]);
     }

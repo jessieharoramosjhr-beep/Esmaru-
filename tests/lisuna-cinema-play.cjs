@@ -117,8 +117,9 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='hunt'&&process.env.KIT)kept.prep16={leg:'hunt16',tod:.23,items:[process.env.KIT],intel:{words:['agua','cuerda','al alba'],mateoBerth:true}};
     if(PART==='pool')kept.prep16={leg:'spring',tod:.528};
     if(PART==='goats')kept.prep16={leg:'spring',tod:.30};
+    if(PART==='whistle')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
-    const leg={goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
+    const leg={whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -267,7 +268,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
+    if(PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
       const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
       const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
       await page.waitForTimeout(700);
@@ -292,6 +293,55 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.equal(await ev('HH.islandNight.trace().stop'),'spring');
         await press(pad.Y);await page.waitForSelector('#lisunaNight nav button');
         console.log('PASS voluntary meeting with Asha',await title());
+      }else if(PART==='whistle'){
+        // Jessie's whistle near the water party: they come; she fights and loses; retry from the moment heard; run.
+        const W='HH.whistle16.chase',tr='HH.lisunaDays.live()&&HH.whistle16.chase&&({phase:HH.whistle16.chase.phase,fight:HH.whistle16.chase.fight,hp:HH.whistle16.chase.hp,landed:HH.whistle16.chase.landed,result:HH.whistle16.chase.result,men:HH.whistle16.chase.men.map(m=>[m.name,+Math.hypot(m.x-P.x,m.z-P.z).toFixed(1),m.hp])})';
+        // In the open on the spring path, 20 to 40 steps above the water, with the spring in sight (not in a doorway).
+        await near('(()=>{const L=HH.lisunaDays.live().L,r=HH.shore18.state().route;let i=r.length-1;while(i>0&&Math.hypot(r[i].x-L.spring.x,r[i].z-L.spring.z)>.8)i--;const roofed=q=>VALE63.structures.some(h=>!h.removed&&Math.hypot(q.x-h.x-MID81,q.z-h.z-MID81)<BERMR81+2);for(let k=i-22;k>i-44&&k>0;k--){const q=r[k];if(!roofed(q)&&lawLOS(q.x,q.y+1.4,q.z,L.spring.x,L.spring.y+1.2,L.spring.z))return q}return r[Math.max(0,i-30)]})()');
+        await page.waitForTimeout(600);
+        assert.equal(await ev('!!'+W),false);
+        await pad.press(page,pad.RIGHT,520);await page.waitForTimeout(300);
+        assert.ok(await ev('!!'+W),'they heard the whistle');
+        const snap=await J(W+'.snap');console.log('heard at',snap,await J(tr));
+        await ev('(()=>{const m='+W+'.men[0];P.yaw=c117Yaw(m.x-P.x,m.z-P.z);P.pitch=-.05;return 1})()');
+        await page.waitForTimeout(1400);await shot('whistle-heard');
+        // Stand and fight: face the nearest man, alternate strike and guard.
+        let state=null,fightShot=false;
+        for(const until=Date.now()+90000;Date.now()<until;){
+          state=await J(tr);if(!state)break;
+          await ev('(()=>{const c='+W+';if(!c)return 0;let b=null,d=99;for(const m of c.men){const e=Math.hypot(m.x-P.x,m.z-P.z);if(m.down<=0&&e<d){d=e;b=m}}if(b)P.yaw=c117Yaw(b.x-P.x,b.z-P.z);return 1})()');
+          if(state.men.some(m=>m[1]<2.6)){
+            await page.evaluate(()=>window.__padDown(6,false));await press(7);
+            if(state.fight&&!fightShot&&state.landed>=1){fightShot=true;await shot('whistle-fight')}
+            await page.evaluate(()=>window.__padDown(6,true));
+          }
+          if(await page.evaluate(()=>[...document.querySelectorAll('#lisunaNight nav button')].some(b=>b.offsetParent&&/Retry from when/.test(b.innerText))))break;
+          await page.waitForTimeout(140);
+        }
+        await page.evaluate(()=>window.__padDown(6,false));
+        console.log('fight',state);
+        await page.waitForFunction(()=>[...document.querySelectorAll('#lisunaNight nav button')].some(b=>b.offsetParent&&/Retry from when/.test(b.innerText)),null,{timeout:20000});
+        assert.match(await title(),/Mission failed/);
+        const lost=await J(W+'.result');assert.ok(['grabbed','killed'].includes(lost));
+        assert.ok(state.landed>=1,'she landed at least one blow');
+        await page.waitForTimeout(1200);await shot('whistle-failed');
+        await press(pad.A);await page.waitForTimeout(900);
+        const again=await J('({x:P.x,z:P.z,phase:'+W+'?.phase})');
+        assert.ok(Math.hypot(again.x-snap.x,again.z-snap.z)<1.5&&again.phase==='search','retry from the moment heard '+JSON.stringify(again));
+        // Run: back down the path the way she came, away from the water, full stick.
+        await pad.axis(page,1,-1);let escaped=false,run=null;
+        for(const until=Date.now()+100000;Date.now()<until;){
+          run=await J(tr);if(!run){escaped=true;break}
+          if(await page.evaluate(()=>[...document.querySelectorAll('#lisunaNight nav button')].some(b=>b.offsetParent&&/Retry from when/.test(b.innerText))))break;
+          await ev('(()=>{const r=HH.shore18.state().route;let i=0,d=1e9;for(let k=0;k<r.length;k++){const e=Math.hypot(r[k].x-P.x,r[k].z-P.z);if(e<d){d=e;i=k}}const q=r[Math.max(0,i-5)];P.yaw=c117Yaw(q.x-P.x,q.z-P.z);return 1})()');
+          const st=await ev('HH.islandNight.trace().stuck||0');if(st>1&&st<2.4)await press(pad.A);
+          await page.waitForTimeout(140);
+        }
+        await pad.axis(page,1,0);
+        console.log('run',escaped?'escaped':run,await J('HH.shore18.state().lisuna.story.prep16.flags'));
+        assert.ok(escaped,'running down the path lost them');
+        assert.ok(await ev('HH.shore18.state().lisuna.story.prep16.flags.heard16')>=1||await ev('HH.lisunaDays.live().story.prep16.flags.heard16')>=1);
+        console.log('PASS whistle heard, real fight lost, retry from the moment heard, escape on foot');
       }else if(PART==='goats'){
         // Oren's round-up: go round wide, then walk in behind the furthest goat, on the stick, never sprinting.
         await plan(/goats down/);

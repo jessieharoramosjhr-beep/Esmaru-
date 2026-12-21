@@ -54,6 +54,7 @@ HH.openDays16=(()=>{
     const pool=HH.tidePools16?.setup(ctx,p,L,id,reachable);
     const goats=HH.roundUp16?.setup(ctx,p,L,id,reachable,dry);
     const party=HH.waterParty16?.start(ctx,id,p,L,save);
+    const whistle=HH.whistle16?.start(ctx,id,p,L,party,save);
     const valley=HH.valley16?.start(ctx,p,L,id,dry,reachable);
     const watch=HH.shipWatch16?.start(ctx,p,save,dry,reachable);
     const early='Y / E · Wait here until '+when;
@@ -77,6 +78,9 @@ HH.openDays16=(()=>{
         open?'Y at the marker to begin':'Explore until the meeting time';
       if(info!==lastHint){lastHint=info;hint=info+'     ↓ / P · Plans'}
       leg.hint=hint;
+      const call=whistle?.tick(dt,leg,b,held);
+      if(call)return call;
+      if(whistle?.busy())return;
       const result=watch?.tick(dt,leg,b,held);
       if(result)return result;
       const tracking=p.route==='water';
@@ -115,7 +119,7 @@ HH.openDays16=(()=>{
       if(plan||near&&use){save();return plan?'plans':open?'begin':'wait'}
       if((age+=dt)>=45)save();
     }
-    return {p,tick,menu,save,sisters,watch,valley,party,pool,goats,wait:()=>wait(hour),ready};
+    return {p,tick,menu,save,sisters,watch,valley,party,pool,goats,whistle,wait:()=>wait(hour),ready};
   }
   return {start,prepare};
 })();

@@ -1,6 +1,6 @@
 # Lisuna · live implementation handoff
 
-**Next agent** — Start at [Resume here](#resume-here) below. The queued frame checks from 1acc19c all passed on 21 Dec (see "Queued checks · 21 Dec"). Oren's round-up (§3.5) is built and tested (055zzzv). The earlier notes are chronological.
+**Next agent** — Start at [Resume here](#resume-here) below. The queued frame checks from 1acc19c all passed on 21 Dec (see "Queued checks · 21 Dec"). Oren's round-up (§3.5, 055zzzv) and the whistle with its chase and fight (§3.4, 055zzzw) are built and tested. The earlier notes are chronological.
 
 Work on `gameplay/first-light-landing`. Local worktree /workspace/lisuna-days, local branch lisuna/open-days, upstream origin/gameplay/first-light-landing. Do not overwrite the older dirty checkout at /workspace/Esmaru-. For each completed step update this file, commit its files and push `git push origin HEAD:gameplay/first-light-landing`. Verify with git ls-remote. Fetch before pushing and preserve concurrent work. No force push.
 
@@ -138,6 +138,28 @@ Tests:
 
 Known: the pen found on this seed sits at the edge of the village (a well and round houses below it), not on a high cliff, because the scoring prefers a real rock face near home. The pen walls have no collision; goats only enter through the gap. There is no MORTAL16 exertion cost yet.
 
+### The whistle · §3.4 (21 Dec, Claude)
+
+[S Jessie] Recording supplied 21 Dec: game/audio/voice/lisuna/lisuna_whistle_01.mp3 (credited in CREDITS.md). While Lisuna walks freely, hold D-pad right (keyboard H) for 0.3 s to whistle. This is the same slot as the founder layout (BODYPAD16 D-pad right hold), and nothing else uses it in her island. Cooldown 4 s. Module `055zzzw-whistle.js` (HH.whistle16), sources in OPEN-DAYS-SOURCES.md "The whistle and who hears it".
+
+* **Family.** In daylight Ivo (island.site.ridge) and Asha (L.asha) answer within 160 m with the same recording, pitched down and up, from where they are (islandMix16, spatial). A whistle while the water party is ashore warns them: `prep16.warned16.{ivo,asha}`. The spec said `prep16.family.{ivo,asha}`, but `family.ivo` is already Ivo's trust (tide pools), so warnings have their own field. The third morning gains lines for a warned Ivo, a warned Asha and a heard whistle (`flags.heard16`).
+* **The men hear it.** If Gil or Battista is within 45 m while the party is active, the moment is saved (position, tod, the party's walk age, crouch) and they come to the spot. Within 90 m they only look up.
+* **The chase.** They follow the game's path search (findPath, re-planned at most every 0.8 s) and step to the standing level nearest their feet, so roofs and canopies don't block them. They see her as in the water party (line of sight, trunks, crouch), out to 26 m once chasing. They run at 4.1 m/s, 3.2 m/s after 24 s, and slow on climbs. They won't drop more than three blocks. She escapes when they lose sight of her for 5 s and then search for 7 s, or when she is more than 34 m away and unseen. A man in reach while she runs grabs her.
+* **The fight.** Starts when she strikes, kicks or guards with a man within 2.8 m; breaking 4.5 m away goes back to the chase. Controls: LT guard, LB/RB step (14 stamina), RT strike (14), X kick (20); keyboard Shift, Q/R, F, X. Gil slashes with his knife (0.5 s wind-up): 2 damage, 1 through a guard, and a guard holds while she has 28 stamina. Battista lunges to grab (0.55 s wind-up): a step or distance makes him miss and stumble; otherwise she is grabbed. Hitting a man in his wind-up interrupts him. Her hp is 4, or 3 when focus is under 35. Theirs is 9 and 11. A man knocked down gets up after 5 s with 3. Recorded reactions come from 055zzzj.
+* **Mission failed.** Grabbed or killed: "Retry from when they heard me" restores the snapshot and restarts the search; after three failures, "Go back to before I whistled" restores it without the chase.
+* **Saves:** `warned16`, `flags.whistles`, `flags.heard16`, `flags.whistleFails`, all optional.
+* **Wiring:** 055zzzp runs the whistle before the other open-day ticks and skips them during a chase. 055zzzc hides the water party's own draw during a chase, dispatches `whistleFail` and shows the hint after a whistle. 055zzzt exposes `lead`, `active` and an `age` setter.
+
+Tests:
+* `node tests/whistle.cjs` (synthetic): family answer (Ivo and Asha, pitched), no warning without the party; heard at 18 m, saved once, Ivo warned; a chase she escapes by dropping four blocks where they stop at the edge; a fight in which she lands 7 blows and is grabbed; retry restores position, walk age and the search.
+* `PART=whistle node tests/lisuna-cinema-play.cjs`, seed 905357006: heard (men at 21 m); she stands and fights with RT and LT and lands 6 blows; Mission failed (grabbed); retry from the moment heard (position within 1.5 m, phase search); then a full-stick run back down the spring path escapes them; `flags.heard16` = 1; no page errors.
+* Shots: whistle-heard, whistle-fight, whistle-failed.
+* Earlier runs found and fixed: straight-line pursuit stuck at a step (now findPath); ground read as the top of the column, so they could not go under a roof (now the nearest standing level); `lisunaVoice.cue`, not `speak`.
+
+Frame note: on this seed the spring path passes through a round house 22–44 steps above the water, and the test's open-air filter found no clear spot there, so all three frames are indoors. Gil's strike pose (an119 'cross') reads oddly in first person. An outdoor shot and a closer look at the strike are still wanted.
+
+Not built: the shepherd's pole vault, and a heard whistle anywhere other than near the water party. Mateo on Day 3 doesn't react to whistles. After an escape the men return to their walk at once, which can be a visible jump if she is still watching.
+
 ## Resume here
 
 Fetch origin/gameplay/first-light-landing and branch from its current tip. Keep the completed work there. Only Ralena’s memory up to 45dbebd was released on main. Never roll main back or overwrite the separate working copies. Read AGENTS.md and CLAUDE.md first, then docs/plans/LISUNA-OPEN-DAYS.md and OPEN-DAYS-SOURCES.md. Update this log in each commit, build game/hollow-hearth.js from source/main with ESBUILD pointing to esbuild 0.25.12 and python3 build.py, check source/main/INDEX.md line counts and node --check game/hollow-hearth.js, then push and verify the remote hash. No Blender.
@@ -160,4 +182,4 @@ PART=pool node tests/lisuna-cinema-play.cjs
 
 ### Remaining design work
 
-Keep playing as Lisuna until the voluntary third-day attempt. Mateo’s backstory comes in fragments later. Preserve the father question → silence → Ralena’s private memory → cutoff. Avela was killed before Lisuna’s birth and never turned. The shore parties and Ivo are playable parts of the approved plan. Still open are physical exertion and meals through MORTAL16, heard whistles and real escape or combat, changing routines and village memory, the shepherd’s pole evidence decision, night danger and an uninterrupted controller run from supper. Do not call these complete. The queued frame checks and the Oren round-up are done (21 Dec). Next: MORTAL16 exertion and meals across the round-up, limpets and mill; then the heard whistle with chase, escape or a real fight (§3.4, Jessie: she can fight and die, then mission failed). Existing goat72 and drawFauna72 in 011, fold and spatial bleats in 055zzzc, and 055zzzr/055zzzu provide the hooks. Keep handoffs current as each piece lands.
+Keep playing as Lisuna until the voluntary third-day attempt. Mateo’s backstory comes in fragments later. Preserve the father question → silence → Ralena’s private memory → cutoff. Avela was killed before Lisuna’s birth and never turned. The shore parties and Ivo are playable parts of the approved plan. Still open are physical exertion and meals through MORTAL16, the pole vault, changing routines and village memory, the shepherd’s pole evidence decision, night danger and an uninterrupted controller run from supper. Do not call these complete. The queued frame checks and the Oren round-up are done (21 Dec). The whistle (§3.4) is built (21 Dec). Next: MORTAL16 exertion and meals across the round-up, limpets, mill and the chase; then changing routines and village memory (people go home at dark), night danger, and an uninterrupted controller run from the supper. Existing goat72 and drawFauna72 in 011, fold and spatial bleats in 055zzzc, and 055zzzr/055zzzu provide the hooks. Keep handoffs current as each piece lands.

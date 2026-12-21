@@ -78,3 +78,9 @@ Jessie sent these two without a beat in the screenshots, so they are filed by th
 |---|---|---|
 | lisuna_soft_01.mp3 | Soft, quiet | [softly] Nah mah leh-nah neh-vah-rah… |
 | lisuna_fearful_01.mp3 | Fearful | [fearful] Mah-nah… nah mah moh-rah teh-sah… |
+
+## Whistle (21 Dec)
+
+| File | Beat | Source |
+|---|---|---|
+| lisuna_whistle_01.mp3 | Lisuna's whistle across the valleys (D-pad right hold / H, 055zzzw). Ivo and Asha answer with the same recording, pitched down and up | Supplied by Jessie, 21 December 2026, as Whistle_.mp3; 1.3 s, 44.1 kHz mono, kept as supplied |
