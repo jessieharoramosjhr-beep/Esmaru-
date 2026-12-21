@@ -175,6 +175,7 @@ Built [S, the repo]:
 Later, not built:
 - [G] When the unraveling properly starts (her first Castilian kill), read `hunt16`: each left goat adds about 0.02 to
   `d`, a lizard 0.01, a lost goat 0.01. A seed, not a stage. Kills she carried home add nothing.
+- [S Jessie, §8 item 7] Her harsh acts in the three days seed it too, less than a left kill (about 0.005 each [G]).
 - Everything else in this doc.
 - Kaisola changes nothing more: Jessie's rule 2 keeps the three days as seeds only.
 
@@ -304,8 +305,12 @@ be fetched from this session.
    - **Built (21 Dec):** the animal half, in 055zzzz-stalk-eye.js, reading the hunt's own kill record
      (`prep16.hunt16.kills`). The kin half needs her to be able to kill her own people, which only later chapters allow,
      so it is not built: the eye has nothing to read yet. See docs/HANDOFF-LIVE.md.
-7. Do the first-three-days harsh acts (sharp words, a shove, the lamp left dark on night one) seed it too, or only the
-   left kill, as decided?
+7. **First-three-days harsh acts: ANSWERED by Jessie, 21 Dec.** "Yes, but not as significant." Sharp words, a shove,
+   the lamp left dark on night one seed it too, but each counts for less than a kill she leaves. (Her first answer was
+   "Only the left kill for now"; she then changed it to this.)
+   - [G] Weights when the unravelling starts reading the three days (section 6, "Later"): a harsh act about a quarter
+     of a left goat (~0.005 against 0.02), from what people16 already records. Seeds only; Kaisola still changes
+     nothing more (rule 2). Not built: there is nothing to read them yet.
 8. Stage names: plain English in code and docs, with *olsamel* for the last? Any on screen at all, or never named?
 9. **NEW from Jessie, 21 Dec: a route where Lisuna ends up with Mateo (one ending, not every ending).** Not decided yet.
    This item was rewritten after reading the Game Bible and the Mainland Peoples brief (docs/briefs/). The first
