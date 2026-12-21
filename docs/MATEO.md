@@ -114,8 +114,15 @@ open questions are listed in §9; nothing there is settled here.
   Aulinai's face, he finds the body with the goatskin cape weighted at the corners.
 - **[S] Nothing romantic is written between them.** His record leaves romance to the player. The heir's-time menu
   already has a Keilan mother who "married him by her own choice", and a forced wife on the Dark Path.
-- **Proposed, not decided:** a route where Lisuna ends up with him. See
-  [plans/LISUNA-UNRAVELING.md](plans/LISUNA-UNRAVELING.md) §8, item 9, and the open question below.
+- **Jessie's direction, voice call 21 Dec (not built):** one late, opt-in route where Lisuna ends up with him. She is
+  cast out after killing many, her own tribe among them, and helps him and the Castilians take the island. **He knows
+  she is the one who tried to kill him.** She converts by choice (a parked branch has her captured and forced). The
+  heir can be theirs, a Keistila child. Full plan: [plans/LATE-STORY-ROUTES.md](plans/LATE-STORY-ROUTES.md); her side:
+  [plans/LISUNA-UNRAVELING.md](plans/LISUNA-UNRAVELING.md) §8, items 9 and 10.
+- **Jessie, 21 Dec: taking Lisuna is its own mission.** As Mateo, the generic kidnapping and making a woman his wife
+  stays as built (`forced116`). Taking Lisuna specifically is a special mission near the end, as big as her three
+  days, planned "kind of like GTA": scout, choose men, choose the approach, and a plan that holds or falls apart. Not
+  built; see LATE-STORY-ROUTES.md §3.
 
 ## 6. How he plays (built systems that are his)
 
@@ -159,3 +166,8 @@ contact `055h`; the claim `055i`; the heir `041`, `055e`, `055s`. Tests: `tests/
 5. **Lisuna and the heir:** whether Lisuna is the named Keilan mother of the Keistila heir on a route with him. Asked
    21 Dec.
 6. **His face:** the supplied model has no facial rig, so his face cannot yet act the way Lisuna's and the Pale's can.
+7. **His present-day story is thin** (Jessie, voice call 21 Dec). What is written is mostly backstory: the robbery, the
+   name, Gil. When play switches over to him after her first three days, the game needs his own days: what he wants on
+   the island, who he deals with, what the attempt on his life did to him. Not written; nothing to build until it is.
+8. **The heir earned through play** (Jessie: "interesting, but we just don't have enough on Mateo yet"). Parked until
+   item 7 is written.

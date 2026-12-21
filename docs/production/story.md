@@ -30,6 +30,9 @@
 - [LISUNA-VOICE-LINES-HANDOFF.md](../../docs/LISUNA-VOICE-LINES-HANDOFF.md)
 - [MISSION-CRAFT.md](../../docs/MISSION-CRAFT.md)
 - [THE-WEIGHT-OF-A-NAME.md](../../docs/THE-WEIGHT-OF-A-NAME.md)
+- [MATEO.md](../../docs/MATEO.md): Mateo's bible
+- [LISUNA-UNRAVELING.md](../../docs/plans/LISUNA-UNRAVELING.md): Lisuna losing herself; Ralena; the eye's colours
+- [LATE-STORY-ROUTES.md](../../docs/plans/LATE-STORY-ROUTES.md): the middle chapter, the two late routes, the heir
 - [KEILAN-DICTIONARY.md](../../docs/KEILAN-DICTIONARY.md)
 - [KEILAN-CHECKER.md](../../docs/KEILAN-CHECKER.md)
 - [CAVE-DIALOGUE.md](../../docs/CAVE-DIALOGUE.md)

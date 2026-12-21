@@ -35,6 +35,11 @@ staging, `travelTo`, free interval), 055zzzc (days two and three), 055zzzg (firs
   21 Dec], with a skip after repeated
   failures (the existing mission rule in docs/LISUNA-DAYS.md section 1).
 - No prep is required. Nothing done still leads to the attempt, with less to work with (fail forward).
+- **Jessie, voice call 21 Dec: the attempt on Mateo is THE big planned mission of the three days.** The three days
+  are her prep window, planned "kind of like GTA". Her other missions should feel like that too, and so should her
+  approach to killing him. [G, proposed on the call, not confirmed] What planning means here: scout the ship, learn
+  the crew's routines, choose her tools and her route, and the plan holds or falls apart on Day 3. The same shape is
+  planned later for Mateo's mission to take her (docs/plans/LATE-STORY-ROUTES.md §3).
 - Save shape [G]: one optional object on the story save, e.g. `story.prep16 = {intel:{}, items:[], family:{},
   flags:{}}`. Every field optional; old saves load with none of it.
 - 055zzzg reads `prep16` at the attempt: intel unlocks approach routes and timing hints, items unlock actions. Family

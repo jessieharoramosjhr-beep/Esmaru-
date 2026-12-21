@@ -97,8 +97,13 @@ so one game hour is about 1.9 real minutes and one game day stands for about 11 
   from fire (~1 real minute, compressed from the real 20–40); looking at a fire or torch within 8 m sets it back to day.
 - **Levels:** a family elder teaches one lesson per season: fresh print against old, goat against Pale, reading wind for
   scent. Each gives XP and a spoken line; level III (tracks) needs a lesson and practice, not practice alone.
-- **Colours Jessie asked for:** animals and enemies (Pale Ones, armed strangers) leave red prints and a red outline when
-  seen; family and neutral people white. The code now shows animals in gold and people faint; change to match.
+- **Colours Jessie asked for (first brief):** animals and enemies (Pale Ones, armed strangers) leave red prints and a
+  red outline when seen; family and neutral people white.
+- **Colours, changed by Jessie on the voice call, 21 Dec** (LISUNA-UNRAVELING §8 item 6): **animals are white** ("for
+  now", her connection with nature) and turn red if she kills them wantonly; her own people are white and turn red if
+  she starts killing them (all at once or person by person: not decided). Castilians and other strangers stay red.
+  Built for animals on 21 Dec in 055zzzz (docs/HANDOFF-LIVE.md); the kin half waits for the later chapters that let
+  her kill her own people.
 - **Planting as a later payoff:** a mocán is a tree, 6–15 m ([ULPGC study](https://mdc.ulpgc.es/files/original/a5b962757dd65b0034cf665ae00242343d6cd217.pdf)),
   so a seed planted near home gives fruit years later, not in 3 days. Even Ephedra, which sprouts in about 10 days at
   84–99% from fresh seed ([Junta de Andalucía](https://www.juntadeandalucia.es/medioambiente/portal/documents/20151/419652/prot_ephedra_fragilis.pdf)),

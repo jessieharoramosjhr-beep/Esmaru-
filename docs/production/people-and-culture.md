@@ -79,7 +79,12 @@ Lisuna's recorded Keilan: [voice lines handoff](../LISUNA-VOICE-LINES-HANDOFF.md
 - **Losing herself, and her people watching:** [LISUNA-UNRAVELING](../plans/LISUNA-UNRAVELING.md). It covers:
   - the points of no return (a grave betrayal; killing her own people);
   - only Ralena seeing her the same;
+  - Ralena's escalating confrontations, and the hidden threshold where she gives up;
+  - the Eagle Eye colours following what she does (animals and kin);
   - the Mateo route and the heir.
+- **The late story** (Jessie by voice, 21 Dec, not built): [LATE-STORY-ROUTES](../plans/LATE-STORY-ROUTES.md). It covers
+  the new chapter between the arrival and the heir's time, the route with the Castilians (opt-in), the resistance
+  route, Mateo's mission to take Lisuna, and what the heir sees in her.
 - **Memory and witnesses** are shared systems: `event71`, `remember68`, `campaignPerson70`. Hook into them; never build
   a parallel one.
 
@@ -93,11 +98,16 @@ Lisuna's recorded Keilan: [voice lines handoff](../LISUNA-VOICE-LINES-HANDOFF.md
   menu is in [041](../../source/main/041-outlaw-v119-1.js).
 - **The forced wife:** she becomes the heir's mother, untied and widowed
   ([036](../../source/main/036-home-arrival-v118-6.js)).
+- **Jessie, 21 Dec:** the heir can be Lisuna's, with Mateo or with someone else; a Lisuna and Mateo child introduces the
+  Keistila; the heir reads her state and learns the truth from others; a willing convert's child is the most
+  prejudiced. Details and open points: [LATE-STORY-ROUTES §4](../plans/LATE-STORY-ROUTES.md).
 
 ## Gaps (no source found yet, or not decided)
 
 - **The Keistila spelling:** Keistila (Bible) or Keistela (Jessie, 21 Dec).
 - **Lisuna and the heir:** whether Lisuna is the named Keilan mother of the Keistila heir on the Mateo route. Asked
   21 Dec.
+- **The late routes:** the middle chapter's name; whether resistance wins, half-wins or delays; how Mateo's mission to
+  take her fits each route ([LATE-STORY-ROUTES §5](../plans/LATE-STORY-ROUTES.md)).
 - **Wider sources:** no Canary-specific source is cited here yet for Keilan burial or grief rites beyond the briefs. Any
   new research goes in a topic doc and is linked from this page.

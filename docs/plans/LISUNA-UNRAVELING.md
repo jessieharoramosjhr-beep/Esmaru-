@@ -84,9 +84,9 @@ A story beat, not a threshold. When it fires (flag `betrayed`):
   is steadier than it has ever been. Getting better at killing is the horror, not a punishment.
 - **Sleep:** Fraying and down, sleep (SLEEP65) can break with a dream (*losinthu*); she wakes with less rest.
 - **Food:** Cold, eating fills her body as normal (HUNGER16 is untouched) but her thought says it has no taste.
-- **Eagle Eye (055zjx):** [G, needs Jessie] in Cold she holds focus longer on people and lingers on throats and hands.
-  The colour rules for tracks and outlines are being designed separately; whether this system ever touches them is an
-  open question (section 8).
+- **Eagle Eye (055zjx, 055zzzz):** the colours DO follow this system (Jessie, 21 Dec, section 8 item 6). Animals are
+  white, her connection with nature; killing them wantonly turns them red. Her own people turn red once she starts
+  killing them. [G, needs Jessie] in Cold she also holds focus longer on people and lingers on throats and hands.
 - **People:** fewer of them ask her for help; children are called inside when she comes up the path; the household's
   door is barred to her at night after the betrayal (KNOCK16 from the other side).
 - Failure moves the story on: nothing here ends the game or forces a reload.
@@ -281,7 +281,29 @@ be fetched from this session.
    people, but they are not necessarily related. They have no connection to her besides the fact that this is the one
    that betrayed them." So Ralena keeps her warmth (her trust may still fall; that is hers to play). Everyone else turns,
    including the people who loved her most.
-6. Should the stages ever touch Eagle Eye's colours (family outlines, tracks)? Or keep Eagle Eye clean?
+   **Jessie, on the voice call later on 21 Dec: the mother has a limit too, and she says so more than once.**
+   - **Several confrontation scenes, escalating.** Early: worried, asking questions. Middle: pleading, or furious. Last:
+     she walks away.
+   - **What fires them:** the story's milestones are the backbone (first Castilian kill, a deal, a point of no return),
+     plus specific acts as extra triggers: killing someone Ralena knew, killing one of the tribe. "Yes, I love that."
+   - **A hidden final threshold:** about fifty kills, which must include her own people. Past it, Ralena finally gives
+     up on her. Never shown on screen. [G] Fifty is Jessie's rough number; tune in play.
+   - [G] So item 5 holds until that line: after a point of no return only Ralena still sees her the same, and after the
+     threshold not even Ralena does.
+   - Not built. Gaps: the scenes' lines, where each happens, and what "gives up" looks like in play (the door, the
+     lamp, the hum stopping) are still to write.
+6. **Eagle Eye's colours: ANSWERED by Jessie on the voice call, 21 Dec.** The eye does follow her.
+   - **Her own people** (family, the village): white. They shift to red if she starts killing her family. All at once,
+     or person by person, is **not decided**.
+   - **Animals:** "most animals should be outlined in white for now", to show her connection with nature. If she starts
+     killing them like crazy, that changes and they go red.
+   - [G, proposed on the call, Jessie did not confirm] The animal shift is gradual and forgiving: hunting for food does
+     not count; killing for no reason (a kill left where it fell, a lame animal lost) or many kills in a short stretch
+     tips it; it fades back while she only kills what she eats.
+   - Castilians and other strangers stay red as now.
+   - **Built (21 Dec):** the animal half, in 055zzzz-stalk-eye.js, reading the hunt's own kill record
+     (`prep16.hunt16.kills`). The kin half needs her to be able to kill her own people, which only later chapters allow,
+     so it is not built: the eye has nothing to read yet. See docs/HANDOFF-LIVE.md.
 7. Do the first-three-days harsh acts (sharp words, a shove, the lamp left dark on night one) seed it too, or only the
    left kill, as decided?
 8. Stage names: plain English in code and docs, with *olsamel* for the last? Any on screen at all, or never named?
@@ -320,16 +342,36 @@ be fetched from this session.
    above: the landing look, the attempt on his life, the knife, the push toward the Pale One, the shared breath in the
    score.
 
-   **What Jessie said on the voice call** (a recognizer transcript, unconfirmed; to read back to her):
-   - **The route:** she is cast out after killing many, her own people among them. She helps Mateo take the island. He
-     knows she is the one who tried to kill him.
-   - **Two conversion branches:** she converts willingly, wears Castilian clothes, and repeats Castilian talking points;
-     or she is captured and forced.
-   - **The heir:** reads her state in how she carries herself: steady in her own culture, hollow if forced. The heir hears
-     the truth from other people.
-   - **The child of a willing convert:** prejudiced, worse than a Castilian. Some of her old people are bitter, some
-     curious.
-   - **Pretendian ground:** a worry to avoid.
+   **Jessie's direction on the voice call, 21 Dec** (from a speech recognizer, so wording can be off; marked where she
+   did not confirm). The full late-story plan now lives in docs/plans/LATE-STORY-ROUTES.md.
+   - **Where it sits:** late, "when the story's about to end", in a later chapter. Not in Kaisola, not early.
+   - **Opt-in only.** "She's not the killing mother unless you specifically play in that playthrough... make her evil."
+     On that path "she kind of has to be evil". Only on that path, and only if the player chooses it.
+   - **The route:** she is cast out after killing many, her own tribe among them. She helps Mateo and the Castilians
+     take the island. He knows she is the one who tried to kill him.
+   - **Converting:** she converts willingly, wears Castilian clothes, and repeats Castilian talking points ("they were
+     just not civilized enough"). **Parked branch:** she is captured and forced to convert.
+   - **The other late route:** she helps her own people and drives the Castilians out (resistance). Whether that is a
+     full win, partial, or only a delay is **not decided**. "We could write a lot on this."
+   - **The heir** can be hers with Mateo, or with someone else. A Lisuna and Mateo child is "a big introduction on the
+     Keistila people". Whether the heir comes through play is "interesting, but we just don't have enough on Mateo yet".
+   - **The heir reads her state:** steady and proud if she kept her culture; miserable if forced; seemingly content if
+     she chose.
+   - **The heir learns the truth** from other people, or by meeting people of her old tribe by chance. They show a mix of
+     bitterness and curiosity.
+   - **A willing convert's child is prejudiced,** "even worse than a Castilian" (canon already says the Keistila are
+     harder on the Bigbaka than the Castilians are).
+   - **Pretendian ground:** to avoid. [G, proposed on the call, not confirmed] The heir can earn respect from her old
+     people but never gets the identity automatically.
    - [G] The canon frames above carry almost all of this. The work is to make Lisuna the named Keilan mother on this
      route, and to give each of her three states (kept her culture, chose, taken) its own look and lines in the heir's
      time.
+
+10. **NEW, still open after the call (ask one at a time):**
+   - Kin outlines: all her people turn red at once when she kills one of them, or person by person?
+   - The resistance route: a full win, a partial one, or only a delay?
+   - The new middle chapter (between the arrival and the heir's time): its name.
+   - "So you can no longer skip the heir time. Like before." Does that mean removing the title's Heir's Time button
+     (built in 041)? Unclear in the transcript; **to confirm before touching code**.
+   - Is Lisuna the Keilan mother the heir's-time menu already offers?
+   - The Keistila spelling (*Keistila* in the Bible; *Keistela* as typed on 21 Dec).

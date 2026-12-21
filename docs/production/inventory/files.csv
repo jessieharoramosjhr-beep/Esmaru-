@@ -29,7 +29,7 @@ docs/DEV-TOOLS.md,docs,4591,a589dade1cde3f73a48d4a0a83127e4c2b0db634
 docs/ENCOUNTER-MOTION.md,docs,4050,c22808474c83910916f1566cce4978c51ed356cc
 docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-ENCOUNTER.md,docs,16551,004a741ca75b98cc73fd0327c7e443ad8c1042ae
-docs/HANDOFF-LIVE.md,docs,9749,3ad2f59a0e8087546dd2a35605244c35e240da93
+docs/HANDOFF-LIVE.md,docs,10688,ea195992ae1679bb8910c87cc8ff24a2b20ce5aa
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,7941,d4fd8210aa99d1f982a8a897c7c532020020d9c6
 docs/ISLAND-1495.md,docs,34139,2b06dbca6f31156aea3ca69187458fa965bb1d9e
@@ -105,6 +105,7 @@ docs/island/refs/14-cliffs-from-the-sea.jpg,docs/island,378038,6e4e53c48b9c01ceb
 docs/island/refs/15-cliff-beach.jpg,docs/island,185779,3040af3f7f680b555b776978999b7e9b6aac4710
 docs/plans/BODY-CONTROLS.md,docs/plans,19608,f931051510dcf368c542559f979fdfe2f29bc8ae
 docs/plans/ISLAND-PEOPLE.md,docs/plans,23571,d1f1d8c175abc4d4a9eaad52df457b25cd2ead9c
+docs/plans/LATE-STORY-ROUTES.md,docs/plans,5698,e5d9b875066ce62b18129ba30d83a5022ed78ff9
 docs/plans/LISUNA-OPEN-DAYS.md,docs/plans,17892,6d92701611606b1c266085bd35d0d6d6aaa3e8b6
 docs/plans/LISUNA-UNRAVELING.md,docs/plans,27401,514842b8922eb0b9bdaab5d30886830dffd69b68
 docs/plans/OPEN-DAYS-SOURCES.md,docs/plans,13500,15dcd04a4af15862958939ffd30120a2f47417ff
@@ -526,7 +527,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,10629700,8b3481acce60f21abe5cb5a8d0c02cf53f8f12ad
+game/hollow-hearth.js,game,10629988,1022d2990f7fb6a425738af716d963b04d63f958
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1091,7 +1092,7 @@ source/main/055zzzu-tide-pools.js,source/main,7506,ad45f2ea9586c56ee4a5525727592
 source/main/055zzzv-round-up.js,source/main,14832,5afc7143c4abf5366ac4cda7f230abb3de33ddb0
 source/main/055zzzw-whistle.js,source/main,15712,957e3859277f6b0ba222eece34205ace0003c5e5
 source/main/055zzzx-open-body.js,source/main,8976,9a268a99f05e804a9d0cd9a76370aaabe885d6cf
-source/main/055zzzy-open-hunt.js,source/main,35434,4aa4ba105679a602a5f824a90644abf427f11246
+source/main/055zzzy-open-hunt.js,source/main,35721,0f9d26af304fdd06c242ffd212ebe7a006d404ac
 source/main/055zzzz-stalk-eye.js,source/main,13833,911649fc9a20b00c139c7b8b70e720dd0816481c
 source/main/056-close-and-service-worker.js,source/main,1176,03b7836807b9ba8234001f2c1dd604fafbb1dbe0
 source/main/INDEX.md,source/main,77710,977591f981cc458a909f1af15006944e0479a3c6
@@ -1159,7 +1160,7 @@ tests/keilan-check.cjs,tests,4970,f74f485328d0a885a5a3b8fcd0b6da206e7fa65d
 tests/landing-shot.cjs,tests,1231,1b3d6b32cb878445570a0184d764894c1d680046
 tests/lisuna-audio.cjs,tests,1965,d0a26b1c3ee585c96046f3f6d4438d473d3d1327
 tests/lisuna-body.cjs,tests,4217,da440f42c41ed54a1b86d2229a28a9214b0cf88d
-tests/lisuna-cinema-play.cjs,tests,72587,8d01a6907a4bfeb0927a7380c72ccf6a4339934d
+tests/lisuna-cinema-play.cjs,tests,73234,c68dd88fd107666c952d63ee6965da90ef6e5dcb
 tests/lisuna-cinema.cjs,tests,6182,666eccb1ea3836196dc12d57b63f449e9af79f06
 tests/lisuna-days.cjs,tests,14900,1963dac1a751be6ba2d2c82934669a6a0e189268
 tests/lisuna-film.cjs,tests,2713,847e7da561c27d62126b035d06cda6b8be0caa99
