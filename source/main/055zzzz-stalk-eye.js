@@ -28,7 +28,7 @@ HH.stalkEye16=(()=>{
   // People drawn this frame (c117Cast): a fixed table, reused.
   const SLOTS=[];for(let i=0;i<24;i++)SLOTS.push({name:'',x:0,y:0,z:0,yaw:0,seen:-1,lx:NaN,lz:NaN,side:0,vis:false,visT:0,red:false});
   let frame=0,on=false,t=0,openT=0,clock=0,canvas=null,ctx2=null,vig=null,cur=null,dpr=1,wasOn=false;
-  const SC=new Float32Array(3),SD=new Float32Array(3),N16={prints:0,caps:0,miss:0};
+  const SC=new Float32Array(3),SD=new Float32Array(3),N16={prints:0,caps:0,miss:0,casts:0,kept:0,last:''};
   function proj(x,y,z,o){
     const m=mVP,w=m[3]*x+m[7]*y+m[11]*z+m[15];if(w<=.1)return false;
     o[0]=((m[0]*x+m[4]*y+m[8]*z+m[12])/w*.5+.5)*innerWidth*dpr;o[1]=(.5-(m[1]*x+m[5]*y+m[9]*z+m[13])/w*.5)*innerHeight*dpr;o[2]=w;
@@ -36,7 +36,8 @@ HH.stalkEye16=(()=>{
   }
   {const old=c117Cast;c117Cast=function(who,x,y,z,yaw){
     if(on||cur)try{
-      if(document.body.classList.contains('lisuna16')&&who&&who!=='Lisuna'&&who!=='player'){
+      N16.casts++;N16.last=who;
+      if(document.body.classList.contains('lisuna16')&&who&&who!=='Lisuna'&&who!=='player'){N16.kept++;
         let s=null,free=null;
         for(const q of SLOTS){if(q.name===who){s=q;break}if(!free&&q.seen<frame-120)free=q}
         if(!s&&free){s=free;s.name=who;s.lx=s.lz=NaN;s.vis=false;s.visT=0;s.red=!KEI.has(who)}
@@ -183,7 +184,7 @@ HH.stalkEye16=(()=>{
         if((p.focus??100)<cost){line='My eyes won’t hold anything. I need to rest, or sleep.';lineT=4}
         else{
           p.focus=(p.focus??100)-cost;E.chain++;on=true;t=LV[E.lvl].dur;openT=0;spotted.clear();
-          document.body.classList.add('stalk16');breath();N16.prints=N16.caps=N16.miss=0;requestAnimationFrame(loop);
+          document.body.classList.add('stalk16');breath();N16.prints=N16.caps=N16.miss=N16.casts=N16.kept=0;requestAnimationFrame(loop);
           line=E.lvl?'I slow my breath. The ground tells me who walked on it.':'I slow my breath, the way Oren does before he looks for a lost goat. Everything that moves leaves a mark.';lineT=4;
         }
       }

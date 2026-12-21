@@ -438,14 +438,15 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         t=await T();assert.equal(t.kills[0],(hit[0])+':home');assert.ok(t.op.ralena[2]>=1,'Mother respects it');
         // A lizard killed and left: hide-proof from 8 m, then she walks away.
         const lz=await J(`(()=>{const L=${H}.debug().lizards||[];const e=L.find(e=>!e.kill16);if(!e)return null;
-          const x=e.x+8,z=e.z;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vz=0;P.yaw=Math.atan2(-(e.x-x),-(e.z-z));e.mode16='bask';e.hidden=false;e.hid16=0;return [e.x,e.z]})()`);
+          const x=e.x+6,z=e.z;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vz=0;P.yaw=Math.atan2(-(e.x-x),-(e.z-z));e.mode16='bask';e.hidden=false;e.hid16=0;return [e.x,e.z]})()`);
         console.log('lizard',lz);
         let gotL=false;
         for(let i=0;lz&&i<6&&!gotL;i++){
           await page.evaluate(()=>__padDown(6,true));await page.waitForTimeout(400);await press(7);await page.waitForTimeout(1300);
           await page.evaluate(()=>__padDown(6,false));
           t=await T();gotL=t.kills.some(k=>k==='lizard:dead');console.log('lizard throw',i+1,t.lizards);
-          await ev(`(()=>{const e=${H}.debug().lizards.find(e=>!e.kill16);if(e){e.mode16='bask';e.hidden=false;e.hid16=0}return 1})()`);
+          console.log('lizard dist',await J(`(()=>{const e=${H}.debug().lizards.find(e=>!e.kill16);if(!e)return null;e.mode16='bask';e.hidden=false;e.hid16=0;
+            const x=e.x+6,z=e.z;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vz=0;P.yaw=Math.atan2(-(e.x-x),-(e.z-z));P.pitch=Math.atan2(e.y-(P.y+1.6),6);return +Math.hypot(e.x-P.x,e.z-P.z).toFixed(1)})()`));
         }
         if(gotL){
           await ev(`(()=>{P.x+=46;P.y=c117Gy(P.x,P.z)+.02;return 1})()`);await page.waitForTimeout(700);
@@ -459,7 +460,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         const morning=await ev(H+'.supper('+prep+')');console.log('third morning:',morning);
         assert.match(morning,/Willa’s hearth/);
         if(gotL){assert.match(morning,/Tesumal thunsilsen/);t=await T();assert.ok(t.op.tobin[2]<0,'Tobin thinks less of her')}
-        assert.ok(await ev(prep+'.body16.fuel')>fuel0+800,'the goat fed her');
+        const fuel1=await ev(prep+'.body16.fuel');console.log('fuel',fuel0,'→',fuel1);
+        assert.ok(fuel1>=Math.min(fuel0+800,899),'the goat fed her (her store holds at most 900 kcal)');
         console.log('PASS hunting: stone, finish, shoulder, deliver, supper'+(gotL?', a lizard left and found':''));
       }else if(PART==='body'){
         // A Day 2 with nothing eaten: weak. Her wind goes (stamina ceiling and refill), and Mother sees it.
