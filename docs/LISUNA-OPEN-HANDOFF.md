@@ -85,3 +85,7 @@ Both mill replies passed. The new watch projection check passed with zero page e
 ### Keep the two leads separate
 
 The watch now passes the saved founder's DNA and age to the man under the stern lamp just as the ambush does. Eagle Eye spends the focus in prep16.focus, with the founder's core restored synchronously. Rest restores up to 13 focus per hour. Reversed incorrect left and right prompts. tests/ship-watch.cjs now checks three uses and intact founder focus. Rebuilt, syntax and clock tests passed. The night sightline still needs a shot.
+
+### How tall we were · The lamp
+
+055zzzs places two rows of notches near the actual ravine meeting, falling back to the walk for old saves. Nothing points to the first strand. Listen at night for two answering taps, with no identification. The marks echo in Lisuna's own thoughts during the ambush. At the Potter’s door after dark, 033 supplies Elin's line. Stand with Amara or stay away. Only Amara can quiet this call and her true name for Elin stays unheard. After the date gate in 055zzzc the same voice record carries it to the founder’s world. Tests/valley-voices.cjs covers both outcomes, hidden tabs and the acoustic pattern. The build, syntax, open-days and lisuna-days passed. Verify the two shots via PART=valley on the real island. The revised scratch smooth-frame run enabled real rendering after the menus, including lazy shadow draws, and passed without page errors.

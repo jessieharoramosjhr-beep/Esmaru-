@@ -440,7 +440,9 @@ HH.firstEncounter=(()=>{
             if(leap<=0)return 'miss';
           }
           pressed.clear();
-          leg.hint=leap>0?'RT / F · Strike now':armed?'A / Space · Jump, then RT / F · Strike':alert>.18?'He can hear you · Get low':change?'The watch is changing. Close the gap, then crouch.':cover?'Concealed · Stay behind him':'B / C · Crouch and ease forward behind him';
+          if(age<5&&!armed&&!leap&&alert<.12&&story.prep16?.flags?.traces?.includes('notches')){
+            leg.hint='She used to let me win. I want to go home and tell her I knew.';
+          }else leg.hint=leap>0?'RT / F · Strike now':armed?'A / Space · Jump, then RT / F · Strike':alert>.18?'He can hear you · Get low':change?'The watch is changing. Close the gap, then crouch.':cover?'Concealed · Stay behind him':'B / C · Crouch and ease forward behind him';
           if(alert>=1)return 'seen';
         }
       },result=>{

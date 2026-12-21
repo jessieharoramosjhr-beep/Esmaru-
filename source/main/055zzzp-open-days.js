@@ -43,10 +43,12 @@ HH.openDays16=(()=>{
       if(!hunt&&!night&&!p.flags.ground&&p.tod<.6)choices.push(['Grind grain with Mother',()=>{p.route='mill';back()}]);
       ctx.scene('A moment to myself',sleepTimeText65(time()),hunt?
         'I have walked this path a hundred times. Today I count the places a man could hide.':
+        night&&valley?.away()?'A lamp moves behind the potter’s door. I can hear someone outside calling for Amara.':
         night?'I can find our door in the dark. It’s the third one with a stone on the roof. Mother put it there for me.':
         kept?'Asha will come for water at dusk. I can still get there before her.':'Dara wants the lamp at the fold just before first light. I know the way in the dark.','guard',choices);
     }
     function sisters(){return !hunt&&!night&&p.tod>=.45&&p.tod<.525}
+    const valley=HH.valley16?.start(ctx,p,L,id,dry,reachable);
     const watch=HH.shipWatch16?.start(ctx,p,save,dry,reachable);
     const early='Y / E · Wait here until '+when;
     function tick(dt,leg,b,held,busy){
@@ -81,10 +83,12 @@ HH.openDays16=(()=>{
           if(use){save();return 'mill'}
         }
       }
+      const found=valley?.tick(leg,use);
+      if(found){save();return found}
       if(plan||near&&use){save();return plan?'plans':open?'begin':'wait'}
       if((age+=dt)>=45)save();
     }
-    return {p,tick,menu,save,sisters,watch,wait:()=>wait(hour),ready};
+    return {p,tick,menu,save,sisters,watch,valley,wait:()=>wait(hour),ready};
   }
   return {start,prepare};
 })();

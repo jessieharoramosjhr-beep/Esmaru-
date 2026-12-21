@@ -128,6 +128,7 @@ HH.firstNight=(()=>{
       },meal);
     }
     function friend(){
+      story.ravine16={x:P.x,y:P.y,z:P.z};
       const opts=[['Tap twice on the bark.',()=>{story.knocked=true;knock();recognition()}],['Whisper her name.',recognition]];
       if(story.bread)opts.unshift(['Put the bread where she can reach it.',()=>{
         story.offered=true;scene('The smaller piece','Aulinai','She breaks it exactly in half. She puts the larger piece back on the stone for me. She can’t eat hers.','grief',opts.slice(1));

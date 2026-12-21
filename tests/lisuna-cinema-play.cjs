@@ -113,7 +113,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     const base={told:false,bread:false,knocked:true,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard',listen:'heard',sawCloth:true};
     const kept={...base,foldKnock:true,fold:'kept'},told={...base,foldKnock:false,fold:'told',account:'seen'};
     if(PART==='family'||PART==='open'||PART==='watch')kept.prep16={leg:'spring',tod:.10};
-    const leg={family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
+    if(PART==='valley'){kept.asha='safe';kept.prep16={leg:'night16',tod:.68}}
+    const leg={valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -262,7 +263,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
+    if(PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
       const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
       const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
       await page.waitForTimeout(700);
@@ -287,6 +288,26 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.equal(await ev('HH.islandNight.trace().stop'),'spring');
         await press(pad.Y);await page.waitForSelector('#lisunaNight nav button');
         console.log('PASS voluntary meeting with Asha',await title());
+      }else if(PART==='valley'){
+        const toggle=async target=>{
+          await near(target);await page.waitForTimeout(450);await press(pad.Y);
+          await page.waitForSelector('#lisunaNight nav button',{timeout:6000});
+        };
+        const flags=prep+'.flags';
+        console.log('tree',await J(prep+'.tree||null'));
+        await toggle(prep+'.tree.foot');
+        assert.match(await title(),/How tall/);await press(pad.A);
+        await page.waitForFunction(()=>document.querySelector('#lisunaNight p')?.innerText.includes('Two taps'),null,{timeout:12000});
+        await shot('open-notches');await press(pad.A);await page.waitForTimeout(400);
+        assert.ok(await ev(flags+'.traces.includes("answer")'));
+        assert.ok(!await ev(live+'.story.strand'));
+        await toggle(live+'.L.dara');assert.match(await title(),/The lamp/);
+        await shot('open-lamp');await press(pad.A);
+        await page.waitForFunction(()=>document.querySelector('#lisunaNight p')?.innerText.includes('put it down'),null,{timeout:12000});
+        await press(pad.A);await page.waitForTimeout(400);
+        assert.equal(await ev('HH.shore18.state().lisuna.story.prep16.family.amara'),1);
+        assert.ok(!await ev('S118.voice["kin:elin"]?.quiet'));
+        console.log('PASS night answer, no reveal, household saved and no premature change in the founder timeline');
       }else if(PART==='family'){
         await plan(/Grind grain/);
         await near(live+'.L.start');await page.waitForTimeout(400);await press(pad.Y);
