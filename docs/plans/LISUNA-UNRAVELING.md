@@ -39,7 +39,7 @@ Two halves, always read together:
 | **Fraying** | from her first Castilian kill | hands shake after; sleep broken; she checks on family more, or avoids them |
 | **Cold** | many kills, or kills that go against her (unarmed, fleeing, asleep, seen by a child) | hands steady; thoughts flat; food has no taste |
 | **Unkept** | only after a point of no return | Cold, and it can never come back up |
-| **Ash** (hidden, fifth) | very hard to reach: she kills her mother, or kills 300 people (Jessie, 21 Dec; see "Named on screen") | nothing left to keep |
+| **Ash** (hidden, fifth) | very hard to reach: she kills her mother, or 300 people, or 600 animals (Jessie, 21 Dec; see "Named on screen") | nothing left to keep |
 
 [G] Name for the last stage: the Keilan *olsamel*, "pale smoke; the smoke from a hearth no one keeps" (lexicon.json). It
 fits Part One's name: Kaisola is the light kept for someone coming home; olsamel is the hearth no one keeps.
@@ -56,7 +56,7 @@ Everything else about the stages stays indirect (body, thoughts, people, the eye
 | 2 | **Humen · The Dark** (*humen*, dark) | Fraying: her first Castilian kill |
 | 3 | **Silvu · The Cold** (*silvu*, cold) | Cold: many kills, or kills that go against her |
 | 4 | **Olsamel · The Unkept Hearth** (*olsamel*, pale smoke from a hearth no one keeps) | a point of no return |
-| 5 | **Loska · Ash** (*loska*, ash), hidden | she kills her mother (never possible in the first chapters), or she has killed 300 people |
+| 5 | **Loska · Ash** (*loska*, ash), hidden | she kills her mother (never possible in the first chapters), or 300 people, or 600 animals |
 
 - The hearth runs through them: a break, the dark, the cold, smoke from a hearth no one keeps, and then only ash.
 - [G] Stages 1–3 can be climbed back out of before a point of no return. A card shows once, the first time; climbing back
@@ -75,9 +75,12 @@ Everything else about the stages stays indirect (body, thoughts, people, the eye
   - Ralena's ~50-kill threshold (§8 item 5) stays separate: that is where she gives up on her daughter, not Ash.
   - **Animals count too [S Jessie, 21 Dec]:** "Count animals too, but make it so that she can make entire species go
     extinct, or guide raids for different types of animals." Design record only; not built.
-    - [G, advised, Jessie asked "what do you think"] Food kills do not count toward the 300, or a normal hunting player
-      reaches Ash by accident. Animals that count: a kill left to rot (the same rule as the eye), every animal of a kind
-      she drives out of existence on the island, and every animal killed on a raid she guides.
+    - **Its own count [S Jessie, 21 Dec]:** "Kill 600 animals, but it's its own separate and doesn't count the same as
+      human kills, and vice versa." So three separate routes to Ash: her mother; 300 people; 600 animals. People never
+      add to the animal count and animals never add to the people count.
+    - [G, advised; Jessie has not decided] Food kills do not count toward the 600, or a normal hunting player could reach
+      Ash by accident over a long story. Animals that would count: a kill left to rot (the same rule as the eye), every
+      animal of a kind she drives out of existence on the island, and every animal killed on a raid she guides.
     - [G] **Extinction:** each animal kind on the island has a finite number (the guaniles, Oren's herd, the ember
       lizards, birds). If she kills the last of a kind, it is gone for good: Oren loses his herd, her people lose that
       food, the eye has nothing white to show there, and in the heir's time the island simply has none.
