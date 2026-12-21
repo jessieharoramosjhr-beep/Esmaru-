@@ -80,6 +80,40 @@ Jessie replaced it the same day.)
 
 Day 3 is open from breakfast with Ralena until Lisuna chooses to go after Mateo [S Jessie 21 Dec].
 
+## 2d. Free like Jason at the start of GTA 6 [S Jessie 21 Dec]
+
+Jessie: "I want it to show activities that she can generally do throughout gameplay, but I want it to be like in gta 6
+how Jason starts off, you can do most of the things the game offers, but there's certain task that are part of the
+story." Decided in answers the same day:
+
+- **Her toolkit is most of the game:**
+  - food and fire: gather, forage, fish, cook at any fire, eat and drink (her hunger is 055zzzx);
+  - satchel and crafting: carry things, simple tools (cord, staff, torch);
+  - hunting and fighting: hunt, spar, the close combat she uses in the whistle fight;
+  - climbing, swimming, caves, sleeping anywhere, all with real risk to her body.
+- **Off-limits:**
+  - building and town (the Build Book, plots and town management are the founder's);
+  - horses and Castilian goods: nothing that hasn't reached the island in 1495, coin included.
+- **Story tasks show up in all three ways,** a little of each: a map marker with a time window, people coming to find
+  her or calling her, and her own thoughts and the Plans list.
+- **Daily life with her people is both:**
+  - the first time with each person is a scene with dialogue that can change Day 3;
+  - after that it is repeatable work, for food, trust and small rewards.
+  - The people are the village: the four houses and their residents in game/story/cast.json. Each has their trade and
+    routine, and they go home at dark.
+- **Trade:** the Keilan have their own way of trading, not coin. Research needed before building: how pre-conquest
+  islanders exchanged (goats as wealth, gifts and obligation between hearths), plus KEILAN72's words for it.
+- **The Castilians, before Day 3:** she can go after them in free play (the anchorage, the shore parties, the ship),
+  with real danger: caught or killed is mission failed and a retry.
+  - [S Jessie] Coming within 10 feet (about 3 m) of him starts the mission. [G] "Him" is read as Mateo, the Day 3
+    target. To confirm.
+- **Her screen:** minimal, on demand. No bars. Her body shows through breath, posture and thoughts. Satchel and status
+  open on a button.
+- **Open:**
+  - whether she can kill her own people. Jessie asked whether it is in character; see the discussion on 21 Dec, not
+    decided.
+  - the build order for all of this.
+
 ## 3. Activities (all approved)
 
 Each row: how it plays, the systems it must hook (no parallel systems), what it saves, what it gives on Day 3.
