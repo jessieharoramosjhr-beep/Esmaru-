@@ -1,13 +1,16 @@
 /* Lisuna's stalking eye (HH.stalkEye16): Eagle Eye for her island act.
    What: L3 + R3 (V) anywhere in her open days opens the eye for a few seconds. The world goes muted; prints show on the
-   ground, red for animals and enemies (the guaniles, Oren's herd, the lizards, the Castilians, the Pale), white for her
-   people and anyone neutral. Anything she can actually see (in range, on screen, not behind ground or a trunk) is
+   ground, red for enemies (the Castilians, the Pale, any stranger), white for her people and anyone neutral, and white
+   for animals (the guaniles, Oren's herd, the lizards) until her killing turns wanton: kills left where they fell, a
+   lame goat lost, too many in six hours blend them toward red; it fades over two days if she only kills what she eats. Anything she can actually see (in range, on screen, not behind ground or a trunk) is
    outlined in the same colours. It costs her focus (p.focus, the same 0-100 the cliff watch spends); each use without a
    rest costs a tenth more; standing still rests it and sleep fills it (055zzzp). Practice levels it: spotting things
    and finding what she followed lengthen how far and how long she sees.
    Why: Jessie, 21 Dec: "for stalking or eagle eye I want her to be able to see the footprints of animals or enemies in
    red, family or neutral npcs in white, and if she sees them they'll also be outlined in those colors". Her fuel was to
    be a stimulant berry "if it works; if it doesn't, don't use it": it doesn't (docs/plans/STALKING-EYE-SOURCES.md).
+   Jessie, voice call 21 Dec: "most animals should be outlined in white for now", her connection with nature; killing
+   them "like crazy" changes it. Her own people turn red if she kills them: later chapters, not built (nothing to read).
    Research: docs/plans/STALKING-EYE-SOURCES.md
      [S] vigilance falls with lost sleep and recovers with sleep and short rests; the berry candidate (Ephedra fragilis)
          has no measured stimulant in its fruit and no recorded island use, so it is not used.
@@ -18,17 +21,17 @@
    Frame rules: prints live in one Float32Array ring; tracked people in a fixed slot table; one projection scratch; the
    overlay is one 2D canvas above #gl (the muted filter would wash out colour drawn in WebGL), drawn right after render()
    and cleared only while the eye is open or was open last frame; the stage's cast is read after render() too; line-of-sight is checked four times a second per target, not every frame.
-   Saves: prep16.eye16 = {xp, lvl, chain} (optional). Owner claudeA. */
+   Saves: prep16.eye16 = {xp, lvl, chain, wild} (optional; wild marks the thought as said). Owner claudeA. */
 HH.stalkEye16=(()=>{
   const LV=[{xp:0,range:30,dur:10},{xp:40,range:38,dur:12},{xp:110,range:46,dur:14}];
   const COST=12,N=480,F=7;                          // prints: x y z t kind yaw side
   const PR=new Float32Array(N*F);let head=0,count=0;
   const KEI=new Set(['Willa Reed','Ivo Reed','Toma Fen','Nessa Clay','Lina Fen','Amara Vale','Soren Moss','Dara Wren','Oren Clay',
     'Mira Vale','Tobin Moss','Asha Wren','Kellan Fen','Bram Vale','Linnet']);
-  // People on stage: read from C117.cast, the list of bodies the cinema drew last frame (every caller pushes to it,
+  // People on stage: read from C117.cast, the list of bodies the cinema drew last frame, counted per drawn frame (rf) so a slow paint is not "gone" (every caller pushes to it,
   // some without going through c117Cast), into a fixed table, reused.
-  const SLOTS=[];for(let i=0;i<24;i++)SLOTS.push({name:'',x:0,y:0,z:0,yaw:0,seen:-1,lx:NaN,lz:NaN,side:0,vis:false,visT:0,red:false});
-  let frame=0,on=false,t=0,openT=0,clock=0,canvas=null,ctx2=null,vig=null,cur=null,dpr=1,wasOn=false;
+  const SLOTS=[];for(let i=0;i<24;i++)SLOTS.push({name:'',x:0,y:0,z:0,yaw:0,seen:-1e9,lx:NaN,lz:NaN,side:0,vis:false,visT:0,red:false});
+  let rf=0,on=false,t=0,openT=0,clock=0,canvas=null,ctx2=null,vig=null,cur=null,dpr=1,wasOn=false;
   const SC=new Float32Array(3),SD=new Float32Array(3),N16={prints:0,caps:0,miss:0,casts:0,kept:0,last:'',ents:[0,0,0]};
   function proj(x,y,z,o){
     const m=mVP,w=m[3]*x+m[7]*y+m[11]*z+m[15];if(w<=.1)return false;
@@ -36,15 +39,15 @@ HH.stalkEye16=(()=>{
     return true;
   }
   function people(){
-    const list=typeof C117!=='undefined'&&C117.cast;if(!list)return;
+    const list=typeof C117!=='undefined'&&C117.cast;if(!list)return;rf++;
     for(let i=0;i<list.length;i++){
       const a=list[i],who=a.who;N16.casts++;
       if(!who||who==='Lisuna'||who==='player'||a.hidden||!(a.x===a.x))continue;
       N16.kept++;N16.last=who;
       let s=null,free=null;
-      for(const q of SLOTS){if(q.name===who){s=q;break}if(!free&&q.seen<frame-120)free=q}
+      for(const q of SLOTS){if(q.name===who){s=q;break}if(!free&&q.seen<rf-120)free=q}
       if(!s&&free){s=free;s.name=who;s.lx=s.lz=NaN;s.vis=false;s.visT=0;s.red=!KEI.has(who)&&!a.kin16}
-      if(s){s.x=a.x;s.y=a.y;s.z=a.z;s.yaw=a.yaw||0;s.seen=frame}
+      if(s){s.x=a.x;s.y=a.y;s.z=a.z;s.yaw=a.yaw||0;s.seen=rf}
     }
   }
   function print(x,y,z,kind,yaw,side){
@@ -54,10 +57,10 @@ HH.stalkEye16=(()=>{
   // Animals leave prints from where they walked; people from the cast table. Every 0.4 s, if moved 0.7 m.
   let recT=0;
   function record(dt){
-    clock+=dt;frame++;
+    clock+=dt;
     if((recT+=dt)<.4)return;recT=0;
     for(const s of SLOTS){
-      if(s.seen<frame-30||!s.name)continue;
+      if(s.seen<rf-30||!s.name)continue;
       if(s.lx!==s.lx||Math.hypot(s.x-s.lx,s.z-s.lz)>.7){
         if(s.lx===s.lx){const yaw=Math.atan2(-(s.x-s.lx),-(s.z-s.lz));print(s.x,c117Gy(s.x,s.z),s.z,s.red?0:1,yaw,s.side=1-s.side)}
         s.lx=s.x;s.lz=s.z;
@@ -97,15 +100,18 @@ HH.stalkEye16=(()=>{
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
   }
   const RED='rgba(255,52,40,',WHITE='rgba(244,238,226,';
+  // Animals: white (her tie to the living island), blending to red as her killing turns wanton. Eleven steps, built once.
+  const TINT=[];for(let i=0;i<=10;i++){const u=i/10;TINT.push('rgba('+Math.round(244+(255-244)*u)+','+Math.round(238+(52-238)*u)+','+Math.round(226+(40-226)*u)+',')}
+  let wild=0,wildT=0,beast=TINT[0],curP=null;
   // A hollow glowing capsule between two ground points' projections (an outline that reads at any distance).
-  function capsule(ax,ay,az,bx,by,bz,r,red){
+  function capsule(ax,ay,az,bx,by,bz,r,col){
     if(!proj(ax,ay,az,SC)||!proj(bx,by,bz,SD)){N16.miss++;return}
     N16.caps++;
     const px=r*innerHeight*dpr/Math.max(.5,(SC[2]+SD[2])*.5)*1.1;
     const c=ctx2;c.lineCap='round';
     c.globalCompositeOperation='source-over';
-    c.strokeStyle=(red?RED:WHITE)+'.22)';c.lineWidth=px*2+10*dpr;c.beginPath();c.moveTo(SC[0],SC[1]);c.lineTo(SD[0],SD[1]);c.stroke();
-    c.strokeStyle=(red?RED:WHITE)+'.95)';c.lineWidth=px*2+4*dpr;c.stroke();
+    c.strokeStyle=col+'.22)';c.lineWidth=px*2+10*dpr;c.beginPath();c.moveTo(SC[0],SC[1]);c.lineTo(SD[0],SD[1]);c.stroke();
+    c.strokeStyle=col+'.95)';c.lineWidth=px*2+4*dpr;c.stroke();
     c.globalCompositeOperation='destination-out';c.strokeStyle='#000';c.lineWidth=px*2;c.stroke();
     c.globalCompositeOperation='source-over';
   }
@@ -129,15 +135,15 @@ HH.stalkEye16=(()=>{
       if(!proj(fx,y+.03,fz,SC)||!proj(fx-Math.sin(yaw)*s*1.6,y+.03,fz-Math.cos(yaw)*s*1.6,SD))continue;
       const a=Math.max(.15,1-age/90),dx=SD[0]-SC[0],dy=SD[1]-SC[1],len=Math.hypot(dx,dy);
       if(len<.6)continue;
-      c.fillStyle=(kind===1?WHITE:RED)+(a*.85).toFixed(2)+')';
+      c.fillStyle=(kind===1?WHITE:kind===2?beast:RED)+(a*.85).toFixed(2)+')';
       c.beginPath();c.ellipse(SC[0],SC[1],len,Math.max(1.2,len*.5),Math.atan2(dy,dx),0,6.2832);c.fill();N16.prints++;
     }
     // Outlines on what she can see.
     for(const s of SLOTS){
-      if(s.seen<frame-3||!s.name)continue;
+      if(s.seen<rf-3||!s.name)continue;
       const d=Math.hypot(s.x-P.x,s.z-P.z);if(d>R)continue;
       if((s.visT-=1/60)<=0){s.visT=.25;s.vis=sees(s.x,s.y+1.2,s.z)}
-      if(s.vis){capsule(s.x,s.y+.35,s.z,s.x,s.y+1.45,s.z,.3,s.red);seen(s.name,d)}
+      if(s.vis){capsule(s.x,s.y+.35,s.z,s.x,s.y+1.45,s.z,.3,s.red?RED:WHITE);seen(s.name,d)}
     }
     for(const e of ents){
       if(!e.lisuna16||e.dead||e.hidden||e.kill16)continue;N16.ents[0]++;
@@ -145,7 +151,7 @@ HH.stalkEye16=(()=>{
       if((e.visT16=(e.visT16||0)-1/60)<=0){e.visT16=.25;e.vis16=sees(e.x,e.y+.4,e.z)}
       if(!e.vis16)continue;N16.ents[2]++;
       const lz=e.type==='lizard72',L2=(lz?.22:.36)*(e.sz111||1),h=(lz?.06:.42)*(e.sz111||1),fx=-Math.sin(e.yaw||0),fz=-Math.cos(e.yaw||0);
-      capsule(e.x-fx*L2,e.y+h,e.z-fz*L2,e.x+fx*L2,e.y+h,e.z+fz*L2,(lz?.07:.26)*(e.sz111||1),true);
+      capsule(e.x-fx*L2,e.y+h,e.z-fz*L2,e.x+fx*L2,e.y+h,e.z+fz*L2,(lz?.07:.26)*(e.sz111||1),beast);
       seen(e,d);
     }
   }
@@ -165,15 +171,36 @@ HH.stalkEye16=(()=>{
       n.buffer=b;n.connect(f);f.connect(g);g.connect(typeof master!=='undefined'&&master||AC.destination);n.start();
     }catch(_){}
   }
+  // How wanton her killing has been, read from the hunt's own record (055zzzy prep16.hunt16), 0..1. Food costs nothing:
+  // a kill carried home, dressed or eaten adds nothing. A kill she walked away from (told 'left'), a lame one lost, and
+  // a fourth kill or more inside six hours do. Each fades over two days of the three, so it comes back if she only kills
+  // what she eats. [G] weights and the fade are tuning. Jessie, 21 Dec: "most animals should be outlined in white for
+  // now... if she starts killing them like crazy" that changes (docs/plans/LISUNA-UNRAVELING.md §8 item 6).
+  function wanton(p){
+    const R=p.hunt16,K=R?.kills;if(!K||!K.length)return 0;
+    const now=(K.length&&typeof HH.openHunt16?.clock==='function')?HH.openHunt16.clock(p):K[K.length-1].h;
+    let w=0;
+    for(let i=0;i<K.length;i++){
+      const k=K[i];if(k.kind==='meat')continue;
+      const fade=Math.max(0,1-Math.max(0,now-k.h)/48);if(!fade)continue;
+      if(k.st==='lost')w+=.35*fade;
+      else if(k.st==='dead'&&R.told?.['left'+i])w+=(k.kind==='lizard'?.25:.5)*fade;
+      let near=0;for(let j=0;j<i;j++){const q=K[j];if(q.kind!=='meat'&&k.h-q.h<6&&k.h>=q.h)near++}
+      if(near>=3)w+=.25*fade;
+    }
+    return Math.min(1,w);
+  }
+  function tint(p){wild=wanton(p);beast=TINT[Math.round(wild*10)]}
   // One open day.
   function start(p){
     const E=p.eye16??={xp:0,lvl:0,chain:0};E.xp??=0;E.lvl??=0;E.chain??=0;
-    cur=E;ensure();
+    cur=E;curP=p;ensure();
     let prev=false,still=0,line='',lineT=0;
     function close(){on=false;document.body.classList.remove('stalk16')}
     function tick(dt,leg,b,held,busy){
       record(dt);
       if(lineT>0)lineT-=dt;
+      if(on&&(wildT-=dt)<=0){wildT=1;tint(p)}
       const press=(!!b[10]&&!!b[11])||held.has('KeyV'),edge=press&&!prev;prev=press;
       // Rest: standing still brings focus back slowly, and an hour of it resets the chain.
       const sp=Math.hypot(P.vx||0,P.vz||0),min=dt*24/(S.dayLen||45);
@@ -187,15 +214,18 @@ HH.stalkEye16=(()=>{
         else{
           p.focus=(p.focus??100)-cost;E.chain++;on=true;t=LV[E.lvl].dur;openT=0;spotted.clear();
           document.body.classList.add('stalk16');breath();N16.prints=N16.caps=N16.miss=N16.casts=N16.kept=0;N16.ents=[0,0,0];
-          line=E.lvl?'I slow my breath. The ground tells me who walked on it.':'I slow my breath, the way Oren does before he looks for a lost goat. Everything that moves leaves a mark.';lineT=4;
+          tint(p);wildT=1;
+          line=wild>=.5&&!E.wild?'The goats burn in my eyes now, like the strangers do. I didn’t use to see them like this.':
+            E.lvl?'I slow my breath. The ground tells me who walked on it.':'I slow my breath, the way Oren does before he looks for a lost goat. Everything that moves leaves a mark.';lineT=wild>=.5&&!E.wild?6:4;
+          if(wild>=.5)E.wild=1;else if(wild<.2)E.wild=0;
         }
       }
       if(E.say){line=E.say;lineT=5;E.say=''}
     }
     // After the day's other work has written the hint: her thought, unless Y has something to do.
     function after(leg){if(lineT>0&&!(typeof leg.hint==='string'&&leg.hint.startsWith('Y / E')))leg.hint=line}
-    return {tick,after,close,get open(){return on},trace:()=>({on,t:+t.toFixed(2),focus:Math.round(p.focus??100),xp:E.xp,lvl:E.lvl,chain:E.chain,prints:count,
-      slots:SLOTS.filter(s=>s.name&&s.seen>frame-90).map(s=>[s.name,s.red?'red':'white',s.vis])})};
+    return {tick,after,close,get open(){return on},trace:()=>({on,t:+t.toFixed(2),focus:Math.round(p.focus??100),xp:E.xp,lvl:E.lvl,chain:E.chain,prints:count,wild:+wanton(p).toFixed(2),beast,
+      slots:SLOTS.filter(s=>s.name&&s.seen>rf-90).map(s=>[s.name,s.red?'red':'white',s.vis])})};
   }
   // Why each animal in range is or isn't seen (tests and the dev console).
   function why(){const R=LV[cur?.lvl||0].range,out=[];
@@ -205,7 +235,7 @@ HH.stalkEye16=(()=>{
       let trunk=false;try{trunk=!!lisunaTrunkBetween(ex,ez,e.x,e.z)}catch(_){}
       out.push({k:e.kind16||e.type,d:+d.toFixed(1),dy:+(e.y-c117Gy(e.x,e.z)).toFixed(2),ground:+worst.toFixed(2),trunk})}
     return out}
-  return {start,why,stop:()=>{on=false;cur=null;try{document.body.classList.remove('stalk16')}catch(_){}},trace:()=>cur&&{xp:cur.xp,lvl:cur.lvl,chain:cur.chain,on,prints:count,drawn:{...N16},
+  return {start,why,stop:()=>{on=false;cur=null;curP=null;try{document.body.classList.remove('stalk16')}catch(_){}},trace:()=>cur&&{xp:cur.xp,lvl:cur.lvl,chain:cur.chain,on,prints:count,wild:+(curP?wanton(curP):0).toFixed(2),beast,drawn:{...N16},
     canvas:canvas&&[canvas.width,canvas.height,getComputedStyle(canvas).zIndex],
-    slots:SLOTS.filter(s=>s.name&&s.seen>frame-90).map(s=>[s.name,s.red?'red':'white',s.vis,+Math.hypot(s.x-P.x,s.z-P.z).toFixed(1)])}};
+    slots:SLOTS.filter(s=>s.name&&s.seen>rf-90).map(s=>[s.name,s.red?'red':'white',s.vis,+Math.hypot(s.x-P.x,s.z-P.z).toFixed(1)])}};
 })();

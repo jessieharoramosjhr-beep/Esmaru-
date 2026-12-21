@@ -78,7 +78,10 @@ write it from these points.
 
 ## 3. The stalking Eagle Eye for Lisuna (source/main/055zzzz-stalk-eye.js, HH.stalkEye16): built, wired, PART=eye PASSES
 
-**State, 21 Dec evening:** `PART=eye` passes with no page errors. Oren is outlined white at 8 m
+**State, 21 Dec late:** `PART=eye` passes with no page errors, including the new colour checks (white goats; red at
+`wild` .7 after two lost lame goats; her thought). Slot freshness now counts drawn frames (`rf`), not ticks, so a slow
+paint does not drop people from the table; slots start expired (`seen:-1e9`).
+**Earlier, 21 Dec evening:** `PART=eye` passed with no page errors. Oren is outlined white at 8 m
 (qa/lisuna-cinema/eye-oren.png). The goats leave red prints up the slope (eye-goats.png); a goat behind the rise is not
 outlined, which is correct. The too-tired refusal works. Two bugs were fixed:
 1. People are read from `C117.cast` (the list the cinema draws), not by wrapping `c117Cast`: many callers push to the
@@ -89,8 +92,23 @@ outlined, which is correct. The too-tired refusal works. Two bugs were fixed:
 Test trap: tests/lisuna-cinema-play.cjs replaces `render` so it paints only when `window.__paint` is set (software GL).
 Anything that reads the camera (`mVP`) or the cast must `await paint()` first, or it sees zeros and an empty list.
 `HH.stalkEye16.why()` lists each animal in range with the terrain height over the sight line and the trunk test.
+**Colours changed, 21 Dec late (Jessie, voice call; LISUNA-UNRAVELING §8 item 6):** animals are now WHITE by default
+(her connection with nature) and blend toward red as her killing turns wanton. `wanton(p)` reads the hunt's own record
+(`prep16.hunt16.kills`): a kill she walked away from (`told['left'+i]`) adds .5 (a lizard .25), a lame one lost .35, a
+fourth kill or more inside six hours .25; each fades over 48 game-hours; meat entries and kills carried home, dressed
+or delivered add nothing. Eleven precomputed colour steps (`TINT`), read once a second while the eye is open; no
+per-frame strings. At .5 or more she thinks "The goats burn in my eyes now, like the strangers do." once (`eye16.wild`,
+cleared below .2). `HH.openHunt16.clock` is now exported for this. `trace()` shows `wild` and `beast`. Her own people
+turning red when she kills them is **not built**: she cannot kill her own people until later chapters, so there is
+nothing to read. Whether they turn all at once or person by person is still Jessie's to decide.
 Next for the eye: a true silhouette outline (an inverted hull on the GPU) in place of the capsule; elder lessons;
 night eyes; food slowing the drain.
+
+**Design recorded 21 Dec, not built (Jessie: "all the new ideas, just update the documents and leave it alone"):**
+docs/plans/LATE-STORY-ROUTES.md (the middle chapter, the route with the Castilians, the resistance route, Mateo's
+mission to take Lisuna, the heir); LISUNA-UNRAVELING §8 items 5 (Ralena's escalating confrontations and the hidden
+~50-kill threshold), 9 and 10 (open questions); MATEO.md §5 and §9 items 7–8; LISUNA-OPEN-DAYS §2 (the attempt on
+Mateo is the big planned mission). Do not build any of it until Jessie decides.
 
 Research is done (docs/plans/STALKING-EYE-SOURCES.md). The stimulant berry was rejected on the evidence: Ephedra
 fragilis is native and has red cones, but no stimulant has been measured in the fruit and the islanders did not use it.
@@ -154,5 +172,7 @@ the "someone always finds it" thought. Fixes:
 - **`HH.openHunt16.trace().shot`** gives the nearest pass to the target, why the stone stopped, and the target's
   height.
 
-Known flake: twice today the run stopped early at "clock stuck" (line ~283, before any hunt step), and a rerun passed.
-It is not yet explained; rerun once before you debug it.
+"Clock stuck" flake (line ~283, before any part's steps): explained and fixed on 21 Dec late. On software GL the first
+frames after staging can stall while meshes and shaders build, so the clock had not moved within the fixed 0.4 s. The
+test now waits up to 20 s for it to move; a truly stuck clock still fails. After the fix, PART=stones and PART=eye both
+passed first time. One earlier run also missed the "Finish it" press with the goats already running; it did not repeat.

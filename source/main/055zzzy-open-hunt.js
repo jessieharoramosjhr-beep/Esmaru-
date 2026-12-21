@@ -596,5 +596,5 @@ HH.openHunt16=(()=>{
     try{event71('hunt16',{kills:K.length,home,left,lost:K.filter(k=>k.st==='lost').length})}catch(_){}
   }
   // QA: the current day's trace, and its animals (tests/lisuna-cinema-play.cjs PART=stones).
-  return {start,supper,remember,view,KG,SUPPER,trace:()=>cur?.trace(),debug:()=>({band,lizards,live})};
+  return {start,supper,remember,view,KG,SUPPER,clock,trace:()=>cur?.trace(),debug:()=>({band,lizards,live})};
 })();

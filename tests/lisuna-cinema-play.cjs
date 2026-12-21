@@ -277,7 +277,10 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await page.waitForTimeout(700);
       assert.equal(await ev('S.dayLen'),45);
       const early=await ev(prep+'.tod');
+      // The first frames on software GL can stall while meshes and shaders build: wait for the clock to move (up to
+      // 20 s) instead of a fixed beat, so a slow start is not reported as a stuck clock. A truly stuck clock still fails.
       await pad.axis(page,1,-.58);await page.waitForTimeout(420);await pad.axis(page,1,0);
+      try{await page.waitForFunction(([e,x])=>__fix111.ev(x)>e,[early,prep+'.tod'],{timeout:20000})}catch(_){}
       const later=await ev(prep+'.tod');
       if(!(later>early))console.log('clock stuck',early,later,await title(),await J('HH.islandNight.trace()'),await J(live+'.story.prep16.body16'));
       assert.ok(later>early);
@@ -348,7 +351,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.ok(await ev('HH.shore18.state().lisuna.story.prep16.flags.heard16')>=1||await ev('HH.lisunaDays.live().story.prep16.flags.heard16')>=1);
         console.log('PASS whistle heard, real fight lost, retry from the moment heard, escape on foot');
       }else if(PART==='eye'){
-        // The stalking eye (055zzzz): white for her people, red for animals and enemies; prints; focus; too tired.
+        // The stalking eye (055zzzz): white for her people and for animals until she kills wantonly; prints; focus; too tired.
         const E='HH.lisunaDays.live().open?.eye',T=async()=>J(`HH.stalkEye16.trace()`);
         const chord=async()=>{await page.evaluate(()=>{__padDown(10,true);__padDown(11,true)});await page.waitForTimeout(250);await page.evaluate(()=>{__padDown(10,false);__padDown(11,false)});};
         await plan(/Help Oren bring the goats down/);
@@ -372,8 +375,10 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await ev(`(()=>{const q=HH.openHunt16.trace().site,x=q.x+40,z=q.z;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vz=0;return 1})()`);
         await page.waitForFunction(()=>__fix111.ev('!!HH.openHunt16.trace()?.band'),null,{timeout:10000});
         // 22 m from the nearest goat with no trunk between, eyes on it.
-        const standBy=()=>J(`(()=>{const g=HH.openHunt16.debug().band.goats[0];
-          for(let o=0;o<6.28;o+=.4){const x=g.x+Math.sin(o)*22,z=g.z+Math.cos(o)*22,y=c117Gy(x,z)+.02;
+        // A goat still on the slope, from downwind first (so it does not smell her and go), then round it.
+        const standBy=()=>J(`(()=>{const g=HH.openHunt16.debug().band.goats.find(e=>!e.dead&&!e.hidden&&!e.kill16);if(!g)return null;
+          const W=WEB16.W,a0=Math.atan2(-Math.sin(W.dirFrom),Math.cos(W.dirFrom));
+          for(const da of [0,.4,-.4,.8,-.8,1.2,-1.2,1.6,-1.6,2,-2,2.4,-2.4,2.8,-2.8]){const o=a0+da,x=g.x+Math.sin(o)*22,z=g.z+Math.cos(o)*22,y=c117Gy(x,z)+.02;
             if(Math.abs(y-g.y)>5||lisunaTrunkBetween(x,z,g.x,g.z)||lisunaGrowthBetween(x,y+1.6,z,g.x,g.y+.4,g.z))continue;
             P.x=x;P.z=z;P.y=y;P.vx=P.vz=0;P.yaw=Math.atan2(-(g.x-x),-(g.z-z));P.pitch=Math.atan2(g.y+.3-(y+1.6),22);return o}return null})()`);
         console.log('stand',await standBy());
@@ -385,14 +390,27 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         console.log('why',await J('HH.stalkEye16.why()'));
         assert.ok(t.on);assert.ok(t.prints>0,'prints were left');assert.ok(t.xp>0,'seeing earns practice');
         assert.ok(t.drawn.prints>0,'prints were drawn');assert.ok(t.drawn.caps>0,'goats outlined');
+        assert.equal(t.wild,0,'no wanton killing yet');assert.equal(t.beast,'rgba(244,238,226,','animals are white');
         await shot('eye-goats');
+        await page.waitForTimeout(11000);
+        // Two lame goats lost to die on the slope: the eye turns the animals red, and she notices.
+        await ev(`(()=>{const p=${prep},R=p.hunt16??={kills:[],told:{}};R.kills??=[];const h=HH.openHunt16.clock(p);
+          R.kills.push({kind:'guanil',x:0,y:0,z:0,h,st:'lost'},{kind:'guanil',x:0,y:0,z:0,h,st:'lost'});p.focus=100;return 1})()`);
+        console.log('stand wanton',await standBy());await page.waitForTimeout(300);
+        await chord();await page.waitForTimeout(600);
+        const wl=await page.locator('#obj837 p').innerText();console.log('wanton thought:',wl);
+        await page.waitForTimeout(900);await paint();await paint();
+        t=await T();console.log('eye wanton',JSON.stringify({wild:t.wild,beast:t.beast,drawn:t.drawn}));
+        assert.ok(t.on&&t.wild>=.5,'wanton killing counted');assert.notEqual(t.beast,'rgba(244,238,226,','animals no longer white');
+        assert.match(wl,/burn in my eyes/,'she notices');
+        await shot('eye-goats-wanton');
         await page.waitForTimeout(11000);
         // Too tired.
         await ev(prep+'.focus=4');
         await chord();await page.waitForTimeout(400);
         const said=await page.locator('#obj837 p').innerText();console.log('tired:',said);
         assert.match(said,/won’t hold anything/);assert.equal((await T()).on,false);
-        console.log('PASS stalking eye: white Oren, red goats with prints, focus spent, too tired refused');
+        console.log('PASS stalking eye: white Oren, white goats with prints, red after wanton kills, focus spent, too tired refused');
       }else if(PART==='stones'){
         // Hunting (055zzzy): stone a guanil, finish it, shoulder it home to Mother; leave a lizard; the third morning.
         const H='HH.openHunt16',T=async()=>J(H+'.trace()');
