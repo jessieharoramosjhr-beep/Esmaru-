@@ -114,7 +114,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     const kept={...base,foldKnock:true,fold:'kept'},told={...base,foldKnock:false,fold:'told',account:'seen'};
     if(PART==='family'||PART==='open'||PART==='watch')kept.prep16={leg:'spring',tod:.10};
     if(PART==='valley'){kept.asha='safe';kept.prep16={leg:'night16',tod:.68}}
-    const leg={valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
+    if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
+    const leg={water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -263,7 +264,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
+    if(PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
       const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
       const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
       await page.waitForTimeout(700);
@@ -274,7 +275,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       const plan=async re=>{
         await press(pad.DOWN);await page.waitForSelector('#lisunaNight nav button');
         const chose=()=>page.locator('#lisunaNight [aria-current=true]').innerText();
-        for(let i=0;i<6&&!re.test(await chose());i++)await press(pad.DOWN);
+        for(let i=0;i<10&&!re.test(await chose());i++)await press(pad.DOWN);
         assert.match(await chose(),re);await press(pad.A);await page.waitForTimeout(500);
       };
       if(PART==='open'){
@@ -288,6 +289,19 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.equal(await ev('HH.islandNight.trace().stop'),'spring');
         await press(pad.Y);await page.waitForSelector('#lisunaNight nav button');
         console.log('PASS voluntary meeting with Asha',await title());
+      }else if(PART==='water'){
+        await plan(/Shadow the men/);
+        if(!await ev('CB.crouch'))await press(pad.B);
+        assert.ok(await ev('CB.crouch'));
+        await near('(()=>{const L=HH.lisunaDays.live().L,r=HH.shore18.state().route;let i=r.length-1;while(i>0&&Math.hypot(r[i].x-L.spring.x,r[i].z-L.spring.z)>.8)i--;return r[i-4]})()');
+        await page.waitForTimeout(8500);
+        console.log('spring',await J(prep+'.water'),await J(prep+'.intel'));
+        assert.ok(await ev(prep+'.intel.words?.includes("al alba")'));
+        await press(pad.Y);await page.waitForSelector('#lisunaNight nav button',{timeout:7000});
+        assert.match(await title(),/One hand free/);
+        await shot('open-water');await press(pad.A);await page.waitForTimeout(500);
+        assert.ok(await ev('HH.shore18.state().lisuna.story.prep16.items.includes("knife")'));
+        console.log('PASS overheard the water party and took a knife');
       }else if(PART==='valley'){
         const toggle=async target=>{
           await near(target);await page.waitForTimeout(450);await press(pad.Y);

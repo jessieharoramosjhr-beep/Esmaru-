@@ -666,7 +666,7 @@ HH.lisunaDays=(()=>{
         chapter:hunt?'THE THIRD DAY · YOUR TIME':night?'THE SECOND NIGHT':'THE SECOND DAY · YOUR TIME',
         goal:kept?'Meet Asha at the spring':hunt?'Follow the Castilian':night?'Go home to Mother':'Meet Dara at the fold',
         hint:wood?.hint||'The day is yours. Walk where you like.',tod:prep?.tod??(kept?.46:.52),reach:2.4,noPin:open&&!open.ready(),
-        hold:()=>!!open||wood?.busy(),cast(h){if(walls()&&!kept&&!night&&!hunt&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h);if(!wood?.busy()){open?.watch?.draw();open?.valley?.draw()}},
+        hold:()=>!!open||wood?.busy(),cast(h){if(walls()&&!kept&&!night&&!hunt&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h);if(!wood?.busy()){open?.watch?.draw();open?.valley?.draw();open?.party?.draw()}},
         tick(dt,P,leg,route,i,b,held){
           if(open){
             const result=open.tick(dt,leg,b,held,wood?.busy());
@@ -683,6 +683,7 @@ HH.lisunaDays=(()=>{
       },r=>{
         open?.watch?.stop();
         wood?.close(!r||r==='begin');
+        if(r==='caughtWater'||r==='bundle')return open.party.resolve(r,stage,view,()=>{open.save();free(id,true)});
         if(r==='bark16'||r==='door16'){
           const perform=r==='bark16'?open.valley.bark:open.valley.door;
           return perform(stage,view,()=>{open.save();free(id,true)});
@@ -1072,10 +1073,13 @@ HH.lisunaDays=(()=>{
       const mill=story.prep16?.family?.ralena;
       const edge=mill===1?'Mother turns my piece round so the crisp edge is on my left. We both laugh. Then she sees my face.\n\n':
         mill===-1?'There’s flour in the creases of her wrist. I reach to brush it off. She pulls her hand away.\n\n':'';
+      const words=story.prep16?.intel;
+      const translation=words?.words?.includes('al alba')?'“Agua. Cuerda.” Water. Rope. I know those. “Al alba?” Mother stops chewing. “At first light. Where did you hear that?”\n\n':'';
+      if(translation)words.translated=true;
       const vigil=story.prep16?.family?.amara?'“Amara brought the lamp back. She said you kept your eyes shut.” Mother touches the soot on my cheek.\n\n':'';
       const marks=story.prep16?.flags?.traces;
       const cuts=marks?.includes('notches')?'\n\nI run a nail down the leg of my stool. Two little cuts, side by side.':'';
-      scene('The third morning','Ralena',edge+vigil+fold+told+lost+feet+names+cuts,'grief',[
+      scene('The third morning','Ralena',edge+translation+vigil+fold+told+lost+feet+names+cuts,'grief',[
         [HH.openDays16?'Step outside':'Follow the Castilian from the first landing',()=>{remember();if(HH.openDays16)free('hunt16');else encounter()}]
       ]);
     }

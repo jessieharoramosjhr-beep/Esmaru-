@@ -41,6 +41,7 @@ HH.openDays16=(()=>{
       if(!ready()||hunt)choices.push(['Sleep until morning',()=>{wait(night?7.5:6,true);back()}]);
       if(watch&&!p.flags.skipWatch)choices.push(p.route==='watch'?['Leave the watch',()=>{p.route='';back()}]:['Watch the ship from the cliff',()=>{p.route='watch';back()}]);
       if(!hunt&&!night&&!p.flags.ground&&p.tod<.6)choices.push(['Grind grain with Mother',()=>{p.route='mill';back()}]);
+      party?.menu(choices,back);
       ctx.scene('A moment to myself',sleepTimeText65(time()),hunt?
         'I have walked this path a hundred times. Today I count the places a man could hide.':
         night&&valley?.away()?'A lamp moves behind the potter’s door. I can hear someone outside calling for Amara.':
@@ -48,6 +49,7 @@ HH.openDays16=(()=>{
         kept?'Asha will come for water at dusk. I can still get there before her.':'Dara wants the lamp at the fold just before first light. I know the way in the dark.','guard',choices);
     }
     function sisters(){return !hunt&&!night&&p.tod>=.45&&p.tod<.525}
+    const party=HH.waterParty16?.start(ctx,id,p,L,save);
     const valley=HH.valley16?.start(ctx,p,L,id,dry,reachable);
     const watch=HH.shipWatch16?.start(ctx,p,save,dry,reachable);
     const early='Y / E · Wait here until '+when;
@@ -73,6 +75,17 @@ HH.openDays16=(()=>{
       leg.hint=hint;
       const result=watch?.tick(dt,leg,b,held);
       if(result)return result;
+      const tracking=p.route==='water';
+      if(tracking||!near&&!p.route){
+        const task=party?.tick(dt,leg,use);
+        if(task==='tracking')return;
+        if(task)return task;
+        if(tracking&&p.route==='water'){
+          if(plan){save();return 'plans'}
+          if((age+=dt)>=45)save();
+          return;
+        }
+      }else party?.advance(dt);
       if(!hunt&&!night&&p.tod<.6&&!p.flags.ground&&L.start){
         const home=Math.hypot(P.x-L.start.x,P.z-L.start.z)<2.7&&Math.abs(P.y-L.start.y)<2;
         if(p.route==='mill'){
@@ -88,7 +101,7 @@ HH.openDays16=(()=>{
       if(plan||near&&use){save();return plan?'plans':open?'begin':'wait'}
       if((age+=dt)>=45)save();
     }
-    return {p,tick,menu,save,sisters,watch,valley,wait:()=>wait(hour),ready};
+    return {p,tick,menu,save,sisters,watch,valley,party,wait:()=>wait(hour),ready};
   }
   return {start,prepare};
 })();
