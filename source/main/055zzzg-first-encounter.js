@@ -258,7 +258,7 @@ HH.firstEncounter=(()=>{
     lead=island.founder;
     const voice=HH.lisunaVoice;
     voice?.warm(['combat_struggle','combat_grabbed','hurt_severe','combat_desperate','fearful','combat_recover','hurt_minor']);
-    const state=story.encounter??={places:story.wood?.refugePlan||locate(island,L,dry,reachable),bone:'Lisuna',knife:'Mateo',injury:0};
+    const state=story.encounter??={places:story.prep16?.places||story.wood?.refugePlan||locate(island,L,dry,reachable),bone:'Lisuna',knife:'Mateo',injury:0};
     const {centre,angle,approach,hide,refuge}=state.places,home=L.start;
     const u=sin(angle),v=cos(angle);
     const stranger=turnedDNA({dna:castDNA112('encounter.wanderer','m'),uid:991613,paint:[.62,.16,.1]});

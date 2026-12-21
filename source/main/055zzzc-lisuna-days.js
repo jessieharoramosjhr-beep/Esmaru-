@@ -27,7 +27,7 @@
    meshes built once; all of it runs only while the opening owns the clock.
    ===================================================================================================================== */
 HH.lisunaDays=(()=>{
-  const LEGS=new Set(['search','dara','spring','dusk','escort','longway','rescue','treeline']);
+  const LEGS=new Set(['search','dara','spring','dusk','escort','longway','rescue','treeline','night16','hunt16']);
   // Poses on the shared rig through the cinema pose layer (poseBones:pose, 031). Hand-built until Jessie's clips arrive.
   C117_POSE.feed16=(A,D,k,t)=>{C117_POSE.kneel(A,D);A.ra=.95;A.rf=.35;A.rz=.08;A.la=.55;A.lf=1.5;A.lz=-.25;A.T1[0]=-.3;A.H1[0]=-.32+Math.sin(t*.9)*.03};
   C117_POSE.offer16=(A,D,k,t)=>{
@@ -652,15 +652,28 @@ HH.lisunaDays=(()=>{
     }
     // ---------- the free interval ----------
     function free(id,resume){
-      const kept=id==='spring',dest=kept?L.spring:L.gate;
+      const kept=id==='spring',hunt=id==='hunt16',night=id==='night16';
       const site=L.aulinai;
-      const wood=HH.sistersWood?.start(ctx,id,L,dry,reachable);
+      const prep=HH.openDays16?.prepare(story,id,resume);
+      if(hunt&&!prep.places)prep.places=story.wood?.refugePlan||HH.firstEncounter.locate(island,L,dry,reachable);
+      const dest=hunt?prep.places.approach:night?L.start:kept?L.spring:L.gate;
+      const from=prep?.pos;
+      const open=HH.openDays16?.start(ctx,id,resume,L,dest);
+      const makeWood=()=>HH.sistersWood?.start(ctx,id,L,dry,reachable);
+      let wood=!open||open.sisters()?makeWood()||undefined:null;
       if(!resume)ctx.checkpoint(id);
-      ctx.travel(id,dest,{from:resume?(wood?.from||(kept?L.gate:L.dara)):null,free:true,chapter:'THE SECOND DAY · YOUR TIME',
-        goal:kept?'Meet Asha at the spring before dusk':'Be at Oren’s fold before first light',
-        hint:wood?.hint||'The day is yours. Walk where you like. Go to the marker when you are ready.',tod:kept?.46:.52,reach:2.4,
-        hold:()=>wood?.busy(),cast(h){if(walls()&&!kept&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h)},
+      ctx.travel(id,dest,{from:resume?(wood?.from||from||(hunt||night?L.start:kept?L.gate:L.dara)):null,free:true,
+        chapter:hunt?'THE THIRD DAY · YOUR TIME':night?'THE SECOND NIGHT':'THE SECOND DAY · YOUR TIME',
+        goal:kept?'Meet Asha at the spring':hunt?'Follow the Castilian':night?'Go home to Mother':'Meet Dara at the fold',
+        hint:wood?.hint||'The day is yours. Walk where you like.',tod:prep?.tod??(kept?.46:.52),reach:2.4,noPin:open&&!open.ready(),
+        hold:()=>!!open||wood?.busy(),cast(h){if(walls()&&!kept&&!night&&!hunt&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h)},
         tick(dt,P,leg,route,i,b,held){
+          if(open){
+            const result=open.tick(dt,leg,b,held,wood?.busy());
+            if(result)return result;
+            if(open.sisters()&&wood===null&&!story.wood?.terminalReason)wood=makeWood()||undefined;
+            if(!open.sisters()&&wood&&!wood.busy()){wood.close(false);wood=null}
+          }
           if(wood?.tick(dt,leg,b,held))return 'woodFail';
           if(wood?.busy())return;
           // No marker and no hint: only a player who goes back to the black sand finds her.
@@ -668,7 +681,17 @@ HH.lisunaDays=(()=>{
           if(Math.hypot(P.x-site.x-.5,P.z-site.z-.5)<4.2&&lawLOS(P.x,P.y+1.4,P.z,site.x+.5,site.y+.3,site.z+.5))return 'strand';
         }
       },r=>{
-        wood?.close(!r);
+        wood?.close(!r||r==='begin');
+        if(r==='plans'||r==='wait'){
+          const back=()=>{open.save();free(id,true)};
+          if(r==='wait'){open.wait();return back()}
+          stage(h=>{
+            const a=P.yaw;
+            c117Cast('Lisuna',P.x,P.y,P.z,a,'kneel');
+            h.camera(P.x-Math.sin(a+.75)*1.75,P.y+1.22,P.z-Math.cos(a+.75)*1.75,{x:P.x,y:P.y+.95,z:P.z});
+          },prep.tod);
+          return open.menu(back);
+        }
         if(r==='woodFail'){
           const w=story.wood;
           const choices=[['Retry from the warning',()=>{wood.retry();free(id,true)}]];
@@ -676,6 +699,8 @@ HH.lisunaDays=(()=>{
           return scene('Mission failed','Lisuna',w.defeat==='death'?'I lunged a second time. He had his blade out.':'He caught my wrist. The other man took my feet.','grief',choices);
         }
         if(r==='strand')return strand(id);
+        if(hunt)return encounter();
+        if(night)return ending(true);
         if(kept)spring();else dawn();
       });
     }
@@ -1000,7 +1025,8 @@ HH.lisunaDays=(()=>{
       ]);
     }
     // ---------- the end of her act ----------
-    function ending(){
+    function ending(home=false){
+      if(home!==true&&story.fold==='kept'&&HH.openDays16)return free('night16');
       at(L.start,null);
       stage(h=>{
         const x=L.start.x,z=L.start.z,y=gy(L.start);
@@ -1024,7 +1050,7 @@ HH.lisunaDays=(()=>{
         '\n\nI rub the back of my head. I can still feel Hesa’s sleeve stretching in my fist.':
         '\n\nI draw two circles in the crumbs. Hesa. Tavi. I sweep them into my palm before Mother can ask.';
       scene('The third morning','Ralena',fold+told+lost+feet+names,'grief',[
-        ['Follow the Castilian from the first landing',()=>{remember();encounter()}]
+        [HH.openDays16?'Step outside':'Follow the Castilian from the first landing',()=>{remember();if(HH.openDays16)free('hunt16');else encounter()}]
       ]);
     }
     // The people who were there remember it in their own records (remember68) and the island's (event71).
@@ -1050,7 +1076,7 @@ HH.lisunaDays=(()=>{
     }
     if(resume&&HH.firstEncounter?.owns(resume))return encounter(resume);
     if(!resume)return morning();
-    ({search:()=>search(true),dara:()=>daraLeg(true),spring:()=>free('spring',true),dusk:()=>free('dusk',true),
+    ({night16:()=>free('night16',true),hunt16:()=>free('hunt16',true),search:()=>search(true),dara:()=>daraLeg(true),spring:()=>free('spring',true),dusk:()=>free('dusk',true),
       escort:()=>escort('escort',true),longway:()=>escort('longway',true),rescue:()=>rescue(true),treeline:()=>treeline(true)})[resume]();
   }
   // ---------- later, in Mateo's time: the island remembers ----------

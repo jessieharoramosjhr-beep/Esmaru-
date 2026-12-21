@@ -377,7 +377,7 @@ HH.islandNight=(()=>{
       if(trail?.wood){if(act.marker)clearGuide();return}
       marker.x=q.x;marker.y=q.y;marker.z=q.z;
       marker.title=trail?trail.goal:lost?'Last sight of Aulinai':'Follow Aulinai';
-      NAV69.target=act.marker=marker;
+      NAV69.target=act.marker=trail?.noPin?null:marker;
       objectiveTick837();const el=document.getElementById('obj837');
       el.classList.remove('hidden');el.querySelector('small').textContent=chapter||'THE SECOND KNOCK';
       el.querySelector('b').textContent=trail?trail.goal:lost?'Find the coast':'Follow Aulinai';
@@ -505,7 +505,7 @@ HH.islandNight=(()=>{
       if(!o.founder){FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18}
       if(o.from)place(from);else{furthest=0;stuck=0}
       P.yaw=yaw(P,route[Math.min(2,end)]);last=performance.now();
-      guide(trail.free?route[end]:route[Math.min(5,end)]);
+      trail.noPin=o.noPin;guide(trail.free?route[end]:route[Math.min(5,end)]);
     }
     function checkpoint(state){
       // Persist the founder's spawn and inventory, never the temporary actor.

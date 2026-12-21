@@ -1,0 +1,74 @@
+/* Lisuna between missions. docs/plans/LISUNA-OPEN-DAYS.md §§1–2c.
+   Keep her hours on the live island, isolated from the founder's earlier date.
+   Use the sleep clock's asymmetric daylight curve. Only a story beat advances
+   the chapter. A missed hour always comes back. */
+HH.openDays16=(()=>{
+  function prepare(story,id,resume){
+    const p=story.prep16??={};
+    p.flags??={};p.family??={};p.items??=[];p.intel??={};
+    if(p.leg!==id||!Number.isFinite(p.tod)){
+      p.leg=id;p.pos=null;p.route='';
+      p.tod=id==='hunt16'?.075:id==='night16'?.642:resume?.45:.10;
+    }
+    return p;
+  }
+  function start(ctx,id,resume,L,dest){
+    const p=prepare(ctx.story,id,resume),hunt=id==='hunt16',night=id==='night16',kept=id==='spring';
+    const hour=kept?18+10/60:id==='dusk'?5+35/60:7.5;
+    const label=kept?'Meet Asha at the spring':id==='dusk'?'Meet Dara at the fold':night?'Breakfast with Mother':'Follow the Castilian';
+    const when=sleepTimeText65(hour-6);
+    const pos=p.pos??={x:P.x,y:P.y,z:P.z,yaw:P.yaw};
+    let prevY=true,prevPlans=true,age=0,stamp=-1,line='',goal='',lastHint='',hint='',placed=false;
+    const time=()=>phaseOf(p.tod)*24;
+    function until(h){return (h+18-time()+24)%24}
+    function ready(){return hunt||until(hour)<.0001||until(hour)>22.5}
+    function save(){
+      pos.x=P.x;pos.y=P.y;pos.z=P.z;pos.yaw=P.yaw;age=0;
+      ctx.checkpoint(id);
+    }
+    function wait(h,rest=false){
+      const n=until(h)||(rest?24:0);
+      if(n<.001&&!rest)return;
+      const after=(time()+n)%24;
+      p.tod=Math.round(sleepTod65(after/24)*1e9)/1e9;
+      p.hours=(p.hours||0)+n;
+      if(rest)p.flags.rested=true;
+    }
+    function menu(back){
+      const choices=[['Keep walking',back]];
+      if(!hunt&&!ready())choices.push(['Wait until '+when,()=>{wait(hour);back()}]);
+      if(!hunt&&!night&&!ctx.story.wood?.terminalReason&&!sisters())choices.push(['Wait until 15:00',()=>{wait(15);back()}]);
+      if(!ready()||hunt)choices.push(['Sleep until morning',()=>{wait(night?7.5:6,true);back()}]);
+      ctx.scene('A moment to myself',sleepTimeText65(time()),hunt?
+        'I have walked this path a hundred times. Today I count the places a man could hide.':
+        night?'I can find our door in the dark. It’s the third one with a stone on the roof. Mother put it there for me.':
+        kept?'Asha will come for water at dusk. I can still get there before her.':'Dara wants the lamp at the fold just before first light. I know the way in the dark.','guard',choices);
+    }
+    function sisters(){return !hunt&&!night&&p.tod>=.45&&p.tod<.525}
+    const early='Y / E · Wait here until '+when;
+    function tick(dt,leg,b,held,busy){
+      if(document.hidden)return;
+      const y=!!b[3]||held.has('KeyE'),plans=!!b[13]||held.has('KeyP');
+      const use=y&&!prevY,plan=plans&&!prevPlans;prevY=y;prevPlans=plans;
+      if(!placed){placed=true;if(resume&&Number.isFinite(pos.yaw))P.yaw=pos.yaw}
+      if(busy)return;
+      p.tod=(p.tod+dt/(60*S.dayLen))%1;leg.tod=p.tod;
+      const minute=Math.floor(time()*60);
+      const open=ready(),near=Math.hypot(P.x-dest.x,P.z-dest.z)<2.65&&Math.abs(P.y-dest.y)<2.2;
+      leg.noPin=!open;
+      if(minute!==stamp){
+        stamp=minute;line=sleepTimeText65(minute/60);
+        goal=line+'   ·   '+label+(hunt?'':'   '+when);
+      }
+      leg.goal=goal;
+      const info=near?(open?'Y / E · Begin':early):
+        open?'Y at the marker to begin':'Explore until the meeting time';
+      if(info!==lastHint){lastHint=info;hint=info+'     ↓ / P · Plans'}
+      leg.hint=hint;
+      if(plan||near&&use){save();return plan?'plans':open?'begin':'wait'}
+      if((age+=dt)>=45)save();
+    }
+    return {p,tick,menu,save,sisters,wait:()=>wait(hour),ready};
+  }
+  return {start,prepare};
+})();
