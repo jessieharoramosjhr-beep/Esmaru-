@@ -683,6 +683,7 @@ HH.lisunaDays=(()=>{
       },r=>{
         open?.watch?.stop();
         wood?.close(!r||r==='begin');
+        if(r==='mill')return HH.mothersStone16.play(ctx,L.start,stage,view,()=>{open.save();free(id,true)});
         if(r==='seen'){
           const again=skip=>{
             if(skip){prep.flags.skipWatch=true;prep.route=''}
@@ -1064,7 +1065,10 @@ HH.lisunaDays=(()=>{
       const names=!wood?.heardNames?'':wood.grabAttempted?
         '\n\nI rub the back of my head. I can still feel Hesa’s sleeve stretching in my fist.':
         '\n\nI draw two circles in the crumbs. Hesa. Tavi. I sweep them into my palm before Mother can ask.';
-      scene('The third morning','Ralena',fold+told+lost+feet+names,'grief',[
+      const mill=story.prep16?.family?.ralena;
+      const edge=mill===1?'Mother turns my piece round so the crisp edge is on my left. We both laugh. Then she sees my face.\n\n':
+        mill===-1?'There’s flour in the creases of her wrist. I reach to brush it off. She pulls her hand away.\n\n':'';
+      scene('The third morning','Ralena',edge+fold+told+lost+feet+names,'grief',[
         [HH.openDays16?'Step outside':'Follow the Castilian from the first landing',()=>{remember();if(HH.openDays16)free('hunt16');else encounter()}]
       ]);
     }

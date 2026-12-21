@@ -38,6 +38,7 @@ HH.firstNight=(()=>{
     @media(max-height:520px){#lisunaNight{font-size:14px}#lisunaNight article{padding:2vh 4vw}#lisunaNight p,#lisunaNight h2{margin:.45em 0}}
         #lisunaNight{background:transparent;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
     #lisunaNight[hidden],#lisunaNight canvas,#lisunaNight header{display:none}
+    body.lisuna16.pursuit16 #obj837.quiet1199 p{display:block!important;white-space:normal;line-height:1.3}
     body.lisuna16>div:not(#obj837,#compass837,#qg837,#mark837,#chev837){visibility:hidden!important}
     body.lisuna16:not(.pursuit16)>div{visibility:hidden!important}
     #secondKnock::backdrop{background:none}
@@ -370,7 +371,7 @@ HH.firstNight=(()=>{
       const music=S.music&&!direction&&!birthday?.quiet&&!HH.sistersWood?.quiet?S.volume*(island.mix.quiet?.075:chase?.30:.16):0;
       score.volume+= (music-score.volume)*Math.min(1,(performance.now()-musicAt)/220);
       musicAt=performance.now();
-      if(direction&&!document.hidden)direction.input(buttons,prev);
+      if(direction&&!document.hidden)direction.input(buttons,prev,g);
       if(direction&&document.hidden){last=performance.now();return}
       if(chase){island.follow(g,buttons);return}
       const now=performance.now();

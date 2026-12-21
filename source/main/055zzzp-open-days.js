@@ -40,6 +40,7 @@ HH.openDays16=(()=>{
       if(!hunt&&!night&&!ctx.story.wood?.terminalReason&&!sisters())choices.push(['Wait until 15:00',()=>{wait(15);back()}]);
       if(!ready()||hunt)choices.push(['Sleep until morning',()=>{wait(night?7.5:6,true);back()}]);
       if(watch&&!p.flags.skipWatch)choices.push(p.route==='watch'?['Leave the watch',()=>{p.route='';back()}]:['Watch the ship from the cliff',()=>{p.route='watch';back()}]);
+      if(!hunt&&!night&&!p.flags.ground&&p.tod<.6)choices.push(['Grind grain with Mother',()=>{p.route='mill';back()}]);
       ctx.scene('A moment to myself',sleepTimeText65(time()),hunt?
         'I have walked this path a hundred times. Today I count the places a man could hide.':
         night?'I can find our door in the dark. It’s the third one with a stone on the roof. Mother put it there for me.':
@@ -61,7 +62,7 @@ HH.openDays16=(()=>{
       leg.noPin=!open;
       if(minute!==stamp){
         stamp=minute;line=sleepTimeText65(minute/60);
-        goal=line+'   ·   '+label+(hunt?'':'   '+when);
+        goal=line+'   ·   '+label+(hunt||open?'':'   '+when);
       }
       leg.goal=goal;
       const info=near?(open?'Y / E · Begin':early):
@@ -70,6 +71,16 @@ HH.openDays16=(()=>{
       leg.hint=hint;
       const result=watch?.tick(dt,leg,b,held);
       if(result)return result;
+      if(!hunt&&!night&&p.tod<.6&&!p.flags.ground&&L.start){
+        const home=Math.hypot(P.x-L.start.x,P.z-L.start.z)<2.7&&Math.abs(P.y-L.start.y)<2;
+        if(p.route==='mill'){
+          leg.noPin=false;leg.target=L.start;leg.goal='Grind grain with Mother';leg.hint='Return to the house     ↓ / P · Plans';
+        }
+        if(home){
+          leg.hint='Y / E · Help Mother turn the millstone';
+          if(use){save();return 'mill'}
+        }
+      }
       if(plan||near&&use){save();return plan?'plans':open?'begin':'wait'}
       if((age+=dt)>=45)save();
     }
