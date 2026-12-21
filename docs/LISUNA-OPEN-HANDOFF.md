@@ -77,3 +77,7 @@ The scratch controller suite under ../scratch/mem finished before restart. Story
 ### Clear yard, low detail watch
 
 PART=family passed after clearing the fern. The attached open-stone shot shows both faces, stone and bowl. The hand turning the peg still uses a pose layer, without a constrained grip. 055zzzq now carries a deck-only fog range from the actual distance through 055zzzb to 031's staged objects and cast. It does not increase the terrain draw distance. Added mild convergence on Eagle Eye and a low-detail projection check in PART=watch. Inspect open-watch and its new screen projection assertion before calling the watch verified.
+
+### Frame review on seed 905357006
+
+Both mill replies passed. The new watch projection check passed with zero page errors. The ship centre is 53.97 m away, beyond low detail's 44 m fog end. The deck fog ends at 88.97 m. The screenshot shows caravel, sails and boat, with Diego and Samuel in the cast. View qa/lisuna-cinema/open-watch.png. Rechecking the general smooth-frame and eagle-eye tests with real rendering enabled during their checks. Continue the open days plan in section 3.
