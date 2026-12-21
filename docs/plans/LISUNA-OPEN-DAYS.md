@@ -23,7 +23,7 @@ staging, `travelTo`, free interval), 055zzzc (days two and three), 055zzzg (firs
 
 ## 2. The core rule: three days of prep for Mateo [S approved, design G]
 
-- Open the island between story beats on all three days. Story beats keep their clock; between them the player roams,
+- Open the island between story beats on Day 2 and Day 3 (Day 1 is the supper and its night). Story beats keep their clock; between them the player roams,
   and the next beat's start shows as a marker only (as the free interval does now).
 - Everything Lisuna does feeds her attempt on Mateo on Day 3, like GTA heist setup missions:
   - **knows:** intel from the ship watch and the shore parties;
@@ -41,7 +41,7 @@ staging, `travelTo`, free interval), 055zzzc (days two and three), 055zzzg (firs
 Jessie: "I want a full game day to be 45 minutes." Today the default is 10 real minutes (`S.dayLen`, settings 5/10/20 in
 001 line ~909), and Lisuna's act renders fixed hours per scene (055zzzb `todFix`, `trail.tod`) instead of a running clock.
 `phaseOf` (001): tod 0–0.6 is 06:00–18:00, 0.6–1 is the night, so at 45 min daylight is 27 min (2 min 15 s a game hour)
-and night 18 min (1 min 30 s a game hour). Three days hold about 2 h 15 min of play.
+and night 18 min (1 min 30 s a game hour). Day 2 alone is 45 minutes of open play.
 
 Proposed Day 2 [G]: 06:00–08:00 prints, fold, Dara (story, ~5 min); 08:00–11:00 shore party at the spring, family work
 (~7 min); 11:00–15:00 ship watch in clear light, grinding with Ralena, pole routes (~9 min); 15:00–16:30 The Sisters
@@ -54,7 +54,7 @@ Decided with Jessie, 21 Dec [S]:
 - **Beats wait.** A beat's marker shows from its hour; outside its hours she is asked to wait or sleep until they come
   round (GTA-style). The story day moves on only when its beats are done; sleeping past a day leaves them waiting, and
   the ship waits with them.
-- **Day 1 starts on the morning of her birthday** (section 2c).
+- **Day 1 starts at the supper** (section 2c): the open days are Day 2 and Day 3.
 - **Sleep or wait anywhere** (SLEEP65), with the risks of the place: cold without a fire, the Pale at night, being found
   by a shore party.
 
@@ -66,22 +66,14 @@ For the build:
 - Lisuna's act stops rendering fixed hours per scene between beats; the clock runs. Scenes inside a beat may still fix
   their light.
 
-## 2c. Day 1: her birthday morning [S approved 21 Dec; contents G]
+## 2c. Day 1 starts at the supper [S Jessie 21 Dec]
 
-An ordinary day that becomes the last ordinary day: everything the supper mentions is set up in play, and the ship
-arrives at its end. None of it is required: sleeping until supper still gets the supper.
+The game opens on the birthday supper (17:24, 055zzzk), as it does now. Day 1 is only that evening and night: the
+supper and Ralena's memory, the knocks, following Aulinai, the ship and the first landing. The open days are Day 2, a
+full 45-minute day, and Day 3 until the attempt on Mateo. (An earlier draft opened Day 1 on her birthday morning;
+Jessie replaced it the same day.)
 
-| Hours | What happens | Sets up |
-| --- | --- | --- |
-| 06:00 | Lisuna wakes in the Reed House; Ralena is already grinding. "Eighteen today." | The house, Ralena, the grinding stone |
-| Morning | Water from the spring with the jar (the jar mechanic in 055zzzc); the goats with Oren | Jar and herding, taught with nothing at stake |
-| Morning | Asha plaits something behind her back and hides it if Lisuna looks | "Nen rote?" (For me?) at supper |
-| Midday | Ivo recruits her for the bread plan | The bread in her fist and Ivo's scheme at supper |
-| Afternoon | Their tree: Lisuna knocks twice for Aulinai. No answer. | The two knocks, the empty bowl |
-| About 16:00 | A sail far out; nobody is sure what it is | The ship, the unease at the table |
-| 17:24 | The supper (055zzzk) | |
-
-Open: is a sail on the horizon before supper all right for canon? Is about 20 real minutes before supper right?
+Open: how much of Day 3 is open (from Ralena at sunrise until Lisuna chooses to go after Mateo, or a short morning).
 
 ## 3. Activities (all approved)
 
@@ -171,7 +163,7 @@ the D-pad Speak/whistle slot from BODYPAD16 in 055zzz1).
 
 ## 5. Other improvements on the list
 
-- Free time on every day (section 2).
+- Free time on Day 2 and Day 3 (section 2).
 - Meeting Aulinai after the chase: the camera frames Lisuna's leg at the left edge and Aulinai small (055zzzb, the
   `mode==='friend'` camera). Reframe.
 - The chase rubber band (055zzzb `follow`, tests/aulinai-lead.cjs) passed on desktop; run it with DEVICE=iphone.
