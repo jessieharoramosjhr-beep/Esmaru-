@@ -341,17 +341,20 @@ function townTick(dt,realDt){
     computeLandValue();assignHomes();assignJobs();for(const e of V)moodOf(e);
     town.mood=V.length?Math.round(V.reduce((a,e)=>a+e.v.mood,0)/V.length):60;town.foodN=foodCount();computeDemand();town.notes=advisor();checkMilestones();
     if(town.mood>=70&&town.pop>=3){G.mood=1}checkGoals();updateTownChip()}
+  // Keep the economic timers on the calendar. Navigation, combat and
+  // feedback still advance at real speed. Managed homes use dayCount.
+  const calendarDt=dt*10/S.dayLen;
   // lots under construction
-  for(const l of lots)if(l.state==='site'&&!l.bpid){l.t+=dt;if(l.t>=(isCreative()?4:22))completeLot(l)}
+  for(const l of lots)if(l.state==='site'&&!l.bpid){l.t+=isCreative()?dt:calendarDt;if(l.t>=(isCreative()?4:22))completeLot(l)}
   // Homes in valuable, well-developed neighborhoods automatically upgrade when the town can afford the materials.
-  tickHomeUpgrades(dt);
+  tickHomeUpgrades(calendarDt);
   // growth
-  town.growT-=dt;if(town.growT<=0){town.growT=7;
+  town.growT-=calendarDt;if(town.growT<=0){town.growT=7;
     const d=town.demand;if(d.home>8)tryGrow(1);if(d.craft>8)tryGrow(3);if(d.market>8)tryGrow(4);if(d.dmarket>8)tryGrow(7);if(d.office>8)tryGrow(8);if(d.dense>8)tryGrow(6)}
   // farm growth
-  town.farmT=(town.farmT||0)-dt;if(town.farmT<=0){town.farmT=5;const gm=growthMul();for(const i of farmCells){const b=world[i];const f=B[b].farm;if(f===1&&Math.random()<5/45*gm*fertMul(i)||f===2&&Math.random()<5/60*gm*fertMul(i)){const[x,y,z]=idxXYZ(i);setBlock(x,y,z,f===1?BID.farm2:BID.farm3)}}}
+  town.farmT=(town.farmT||0)-calendarDt;if(town.farmT<=0){town.farmT=5;const gm=growthMul();for(const i of farmCells){const b=world[i];const f=B[b].farm;if(f===1&&Math.random()<5/45*gm*fertMul(i)||f===2&&Math.random()<5/60*gm*fertMul(i)){const[x,y,z]=idxXYZ(i);setBlock(x,y,z,f===1?BID.farm2:BID.farm3)}}}
   // immigration
-  town.arriveT-=dt;if(town.arriveT<=0){town.arriveT=(town.pop<4?30:55)*immigMul();
+  town.arriveT-=calendarDt;if(town.arriveT<=0){town.arriveT=(town.pop<4?30:55)*immigMul();
     if(town.free>0&&town.pop<110&&(town.pop<3||(town.mood>=45&&foodCount()>=2)))spawnNewcomer()}
   // raids
   extraTick(dt);raidTick(dt);

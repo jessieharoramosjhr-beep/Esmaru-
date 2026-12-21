@@ -197,7 +197,9 @@ const warned={f:0,w:0,h:0};
 function updateStats(dt){
   if(isCreative()){P.hp=P.hunger=P.thirst=100;return}
   const calm=mode==='calm';const km=calm?.4:gentleNow()?.5:1;
-  const hungerRate=(100/780)*km*(1+(P.sprint?.5:0)),thirstRate=(100/560)*km*(1+(P.sprint?.5:0));
+  // Preserve the original ten-minute day's food and water per island day.
+  const demand=km*(P.sprint?1.5:1)*10/S.dayLen;
+  const hungerRate=100/780*demand,thirstRate=100/560*demand;
   P.hunger=Math.max(0,P.hunger-hungerRate*dt);P.thirst=Math.max(0,P.thirst-thirstRate*dt);
   if(P.hunger>55&&P.thirst>35&&P.hp<100)P.hp=Math.min(100,P.hp+(calm?3:1.6)*dt);
   if((P.hunger<=0||P.thirst<=0)&&(P.hp>8||mode==='survival')){P.hp=Math.max(0,P.hp-1.2*dt);if(mode==='survival'&&P.hp<=0){blackOut();return}}
@@ -906,7 +908,7 @@ function settingsScreen(back){
   ${row('On-screen touch controls','',sel('touch',[['auto','Auto'],['on','Always show'],['off','Hide']]))}
   <h3>World and performance</h3>
   ${row('Day and night','',sel('cycle',[['normal','Normal cycle'],['day','Always daytime']]))}
-  ${row('Length of a day','In real minutes',sel('dayLen',[[5,'5 minutes'],[10,'10 minutes'],[20,'20 minutes']]))}
+  ${row('Length of a day','In real minutes',sel('dayLen',[[5,'5 minutes'],[10,'10 minutes'],[20,'20 minutes'],[45,'45 minutes']]))}
   ${row('Building costs','Free removes material and coin limits for building',sel('buildCost',[['normal','Normal'],['free','Free']]))}
   ${row('Pause time while building','Time stops while you use the Build tools',tog('buildPause',S.buildPause))}
   ${row('View distance','',sel('dist',[[0,'Short (fastest)'],[1,'Medium'],[2,'Far']]))}
@@ -976,7 +978,7 @@ function renderBag(){
 
 /* ===================== SAVE / LOAD ===================== */
 function worldSnapshot63(){const flat=[];for(const[i,b]of edits){flat.push(i,b)}
-    return {v:5,ws:SX,wy:SY,tv:HH_TV,drops:worldDrops.map(q=>({...q})),nextDropId,town:townSave(),seed:SEED,mode,tod,dayCount,frozen:timeFrozen,saplings:treeSaplings.map(s=>({...s})),ptrees:treePlantedSave(),P:{x:P.x,y:P.y,z:P.z,yaw:P.yaw,pitch:P.pitch,hp:P.hp,hunger:P.hunger,thirst:P.thirst,stam:P.stam,flying:P.flying},inv,hotbar,sel,G,goalDone,agg:tribe.agg,spawnPt,edits:flat,terrain:Array.from(terrainOverrides).flat()};
+    return {v:5,dayMinutes16:S.dayLen,ws:SX,wy:SY,tv:HH_TV,drops:worldDrops.map(q=>({...q})),nextDropId,town:townSave(),seed:SEED,mode,tod,dayCount,frozen:timeFrozen,saplings:treeSaplings.map(s=>({...s})),ptrees:treePlantedSave(),P:{x:P.x,y:P.y,z:P.z,yaw:P.yaw,pitch:P.pitch,hp:P.hp,hunger:P.hunger,thirst:P.thirst,stam:P.stam,flying:P.flying},inv,hotbar,sel,G,goalDone,agg:tribe.agg,spawnPt,edits:flat,terrain:Array.from(terrainOverrides).flat()};
 }
 function saveGame(msg){if(!running||demo94IsSandbox())return false;
   try{if(writeSave(JSON.stringify(worldSnapshot63()))===false)throw new Error('Storage full');if(msg)toast('save','Game saved on this device',1800);return true}
@@ -992,6 +994,7 @@ function startGame(newMode,cont){
   inMenu=true;paused=true;running=false;setHud(false);loadingScreen('Shaping the valley…',5);
   setTimeout(()=>{
     if(generation!==startGeneration105)return;
+    S.dayLen=worldDayMinutes16(sv);
     const seed=sv?sv.seed:(window.__seed||((Math.random()*1e9)|0));generate(seed);
     loadingScreen('Planting trees and carving caves…',30);
     setTimeout(()=>{

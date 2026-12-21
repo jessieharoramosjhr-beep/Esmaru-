@@ -218,9 +218,21 @@ function lawResponse(event){
 /* ===================== [HOOK POINTS v102.1] END ===================== */
 
 /* ===================== SETTINGS ===================== */
-const DEF={volume:.6,captions:true,music:true,soundscape:true,paleVoices:true,storyAudio:true,weather:true,haptics:true,fps:false,padLayout:'rd',padHints:false,law:'full',padGuideAuto:false,viewmodel:true,sens:1,ui:1,lefty:false,autojump:true,gestures:false,reduce:true,bright:.5,soft:1,dist:1,quality:1,cycle:'normal',dayLen:10,alerts:true,touch:'auto',buildCost:'normal',buildPause:true,names:true};
+const DEF={volume:.6,captions:true,music:true,soundscape:true,paleVoices:true,storyAudio:true,weather:true,haptics:true,fps:false,padLayout:'rd',padHints:false,law:'full',padGuideAuto:false,viewmodel:true,sens:1,ui:1,lefty:false,autojump:true,gestures:false,reduce:true,bright:.5,soft:1,dist:1,quality:1,cycle:'normal',dayLen:45,alerts:true,touch:'auto',buildCost:'normal',buildPause:true,names:true};
 const S=Object.assign({},DEF);
 try{Object.assign(S,JSON.parse(localStorage.getItem('hh_settings')||'{}'))}catch(e){}
+// Open days §2b. Day speed belongs to the slot. Legacy slots used global
+// settings, with ten minutes implicit if the player never opened Settings.
+function worldDayMinutes16(sv){
+  if(!sv)return 45;
+  let n=sv.dayMinutes16;
+  if(n==null)try{
+    const old=JSON.parse(localStorage.getItem('hh_settings')||'{}');
+    n=old.legacyDay16??old.dayLen;
+  }catch(_){}
+  return n===5||n===10||n===20||n===45?n:10;
+}
+S.legacyDay16=worldDayMinutes16({});
 function saveSettings(){try{localStorage.setItem('hh_settings',JSON.stringify(S))}catch(e){}}
 
 /* ===================== WORLD CONSTANTS ===================== */

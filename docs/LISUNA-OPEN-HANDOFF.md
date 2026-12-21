@@ -37,3 +37,11 @@ PART=skip passed on the rebuilt bundle with no page errors. Short Y talks to Ral
 ### Phone and touch
 
 DEVICE=iphone QUICK=1 REVIEW=1 PART=memory passed with no page errors. Confirmed the seated tap, question, silence, touch drag, run, first effort, release, soft recording, gentle Y reply and persisted supperReply16. See qa/lisuna-cinema/iphone-memory-{rush,catch,safe}.png. This is Chromium with the phone layout and virtual Xbox input. It does not measure handset performance or certify Safari. The earlier timeout during desktop capture came after "He left us" while waiting for the reply. Rerun without the slow screenshot.
+
+## Memory shipped · clock on side branch
+
+45dbebd is confirmed on main and gameplay/first-light-landing. The final desktop QUICK RESIST=1 run passed bitter, sharp, persisted supperReply16 and no page errors. The game publish job is 50722311543. Continue open days on the side branch only.
+
+[S] Open days §2b. Every new game defaults to 45 minutes. Old snapshots without dayMinutes16 use legacyDay16 or their previous global setting, falling back to ten. Changed speeds save with each world. [G] 001 food and water, 004 energy, 011 wait costs and preview, 002 farm trials, growth, noncreative site work, home upgrades and arrivals preserve the old calendar ratios. Healing, sprint stamina, combat, steering, UI and hazard seconds stay real-time. Managed homes (052), 034 gardens, 055zzd year, body, fire and death already use calendar measures. A 32-day year is now 24 hours of unskipped play. Use Settings for shorter years. Long-campaign economy and hardware pacing still need playtesting.
+
+Build, syntax, tests/day-rates.cjs and tests/lisuna-days.cjs passed. Check ../scratch/mem/progress and individual logs for story, eagle-eye, smooth-frame and dragon-tree. Next integrate a moving clock with 055zzzc free and ending via 055zzzb trail.tod. Keep old spring/dusk checkpoints at the Sisters' hour. Keep first encounter opt-in. See docs/plans/OPEN-DAYS-SOURCES.md before implementing activities.

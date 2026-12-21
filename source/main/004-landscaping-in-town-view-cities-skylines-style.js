@@ -745,7 +745,7 @@ const NEED_DEF=[['energy','Energy',''],['hyg','Hygiene',''],['social','Social','
 function syncHyg(){P.hyg=Math.max(0,100-(law.dirt||0))}
 function needsTick(dt){if(!running||bmOn||IN.on)return;syncHyg();if(isCreative()){P.energy=P.social=P.fun=100;return}
   const km=mode==='calm'?.4:gentleNow()?.5:1;const act=ACT.cur;
-  P.energy=Math.max(0,P.energy-(100/1500)*km*dt*(P.sprint?1.6:1));
+  P.energy=Math.max(0,P.energy-(100/1500)*km*dt*10/S.dayLen*(P.sprint?1.6:1));
   P.social=Math.max(0,P.social-(100/1300)*km*dt);P.fun=Math.max(0,P.fun-(100/1400)*km*dt);
   if(act&&act.fill)for(const k in act.fill){if(k==='hyg'){law.dirt=Math.max(0,(law.dirt||0)-act.fill[k]*dt)}else P[k]=Math.min(100,(P[k]||0)+act.fill[k]*dt)}
   if(villagers().some(e=>!e.hidden&&Math.hypot(e.x-P.x,e.z-P.z)<4))P.social=Math.min(100,P.social+.25*dt);

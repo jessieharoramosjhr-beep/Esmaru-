@@ -1568,7 +1568,7 @@ function sleepPreview65(){const h=SLEEP65.hours,t=sleepTarget65(h),waiting=SLEEP
   $('#sleepHours65').textContent=h;$('#sleepUnit65').textContent=waiting?'hours to pass':h===1?'hour of rest':'hours of rest';$('#sleepNow65').textContent='Now '+sleepTimeText65(sleepClock65());
   $('#sleepWake65').textContent=sleepTimeText65(t.clock);$('#sleepDay65').textContent='Day '+t.day+(t.day>dayCount?' · next morning or later':' · today');
   $('#sleepRange65').value=h;$('#sleepArc65').style.setProperty('--rest-angle',h/24*360+'deg');$('#sleepHand65').style.transform='rotate('+((t.hour/24)*360-90)+'deg)';
-  const km=isCreative()?0:mode==='calm'?.4:1,food=waiting?t.seconds*(100/780)*km:h*1.8*km,water=waiting?t.seconds*(100/560)*km:h*2.4*km;
+  const km=isCreative()?0:mode==='calm'?.4:1,elapsed=t.seconds*10/S.dayLen,food=waiting?elapsed*(100/780)*km:h*1.8*km,water=waiting?elapsed*(100/560)*km:h*2.4*km;
   $('#sleepEffect65').textContent=isCreative()?'Creative needs stay full.':(waiting?'Waiting does not restore energy.':`Up to +${Math.round(Math.min(100-(P.energy??100),h*(home?14:12)))} energy; healing needs food, water and no infection.`)+` About ${Math.ceil(food)} hunger and ${Math.ceil(water)} thirst used.`;
   $('#sleepWarning65').textContent=(SURV63.infection?'The pale sickness will keep spreading. ':'')+(!isCreative()&&(P.hunger-food<16||P.thirst-water<16)?'You may wake early to eat or drink. ':'')+(myKids().some(careAge)&&!FAM.nanny?'Young children still need household care while you rest.':'');
   scr.querySelectorAll('[data-sleep-hours65]').forEach(b=>b.classList.toggle('pri',Number(b.dataset.sleepHours65)===h))
@@ -1586,7 +1586,7 @@ function startSleep65(){if(SLEEP65.phase!=='choose')return false;
 }
 function sleepVitals65(dt){const now=sleepClock65(),hours=Math.max(0,now-SLEEP65.lastClock);SLEEP65.lastClock=now;
   if(isCreative()){P.hp=P.energy=P.hunger=P.thirst=P.stam=100;return}
-  if(SLEEP65.kind==='wait'){updateStats(dt);const km=mode==='calm'?.4:gentleNow()?.5:1;P.energy=Math.max(0,(P.energy??100)-dt*100/1500*km);return}
+  if(SLEEP65.kind==='wait'){updateStats(dt);const km=mode==='calm'?.4:gentleNow()?.5:1;P.energy=Math.max(0,(P.energy??100)-dt*100/1500*km*10/S.dayLen);return}
   const km=mode==='calm'?.4:1;P.hunger=Math.max(0,P.hunger-hours*1.8*km);P.thirst=Math.max(0,P.thirst-hours*2.4*km);
   P.energy=Math.min(100,(P.energy??100)+hours*(SLEEP65.kind==='home'?14:12));P.stam=Math.min(100,P.stam+hours*20);
   if(P.hunger>30&&P.thirst>25&&!SURV63.infection)P.hp=Math.min(100,P.hp+hours*(SLEEP65.kind==='home'?6:4));
