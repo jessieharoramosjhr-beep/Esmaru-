@@ -98,8 +98,18 @@ Everything else about the stages stays indirect (body, thoughts, people, the eye
         kill: it counts toward the 600 and pushes her down inside, whoever buys it. (An earlier advised line here said
         selling widened her need; Jessie rejected it.)
       - [G] Feeding is still separate: meat she gives to her own household, or freely to another hearth to eat, stays
-        within need (*molnoma*, to feed, section 2). Open: whether a trade with her own people counts the same as a sale
-        to the Castilians.
+        within need (*molnoma*, to feed, section 2).
+      - **Why selling is wrong [S Jessie, 21 Dec]:** "The biggest thing is that animals in nature is not property. The
+        island is not something that they can give. That literally says it in the game." So selling a wild animal treats
+        the island's life as something owned, and that breaks the keeping (*vastan*) whoever buys it. Read as: a sale
+        to her own people counts the same as a sale to the Castilians (confirm with Jessie). The Castilian sale still
+        adds the small-deal cost below.
+        - [S, the game] The claim (055i-the-claim.js): "A king who has never seen this valley cannot give it to you, and
+          you cannot take it by saying so." The Keilan lexicon: *thaal*, "land held by a hearth, by use not by sale". The
+          Bible on Castilian land deals: the Crown voids the bargain, "the land was the Crown's and nobody else's to
+          sell" (the Batman treaty, 1835).
+        - [G] Kept herds are different: Oren's goats are held by his hearth by use. Killing or selling one of those is
+          taking from Oren, a wrong against a person, not only against the land.
       - [G] **To the Castilians:** it pays better (coin, goods, standing) and feeds the people taking the island. Her
         people see it, through witnesses and word of mouth, as a small deal (§8 item 1): respect and trust fall, but it
         can be come back from. Selling them where the herds are is the guided raid above, not a sale.
