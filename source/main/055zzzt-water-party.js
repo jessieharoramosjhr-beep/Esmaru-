@@ -155,5 +155,49 @@ HH.waterParty16=(()=>{
     }
     return {advance,tick,draw,resolve,menu,mark,rear};
   }
-  return {start};
+  // [G] A loaded sling beside the trail. The stolen knife stays a tool.
+  // Lisuna still makes her attack with the bone. Reset the sling on a retry.
+  C117_BUILD.sling16=d=>{
+    const cord=[.59,.41,.23],wood=[.27,.155,.084];
+    mbCyl(d,[0,0,0],[0,1.24,0],.055,.042,6,wood,true);
+    mbCyl(d,[0,1.16,0],[.39,1.2,0],.038,.029,6,wood,true);
+    for(let i=0;i<3;i++)mbCyl(d,[0,1.1+i*.035,0],[0,1.13+i*.035,0],.061,.061,7,cord);
+  };
+  C117_BUILD.tie16=d=>mbCyl(d,[0,0,0],[0,.34,0],.012,.012,6,[.6,.45,.29]);
+  function diversion(prep,point,angle,mix){
+    const labels={knife:'Cut the jug loose',cord:'Pull down the jug',flint:'Throw flint at the jug'};
+    const items=prep?.items?.filter(item=>Object.hasOwn(labels,item));
+    if(!items?.length)return;
+    const post=point({},4.3,1.04),jar=point({},4.3,.74);
+    let elapsed=-1,used='',hit=false;
+    function tick(dt,p,press){
+      if(elapsed>=0){
+        elapsed+=dt;
+        if(!hit&&elapsed>=.42){hit=true;mix.hit(jar);mix.spill(jar)}
+        return;
+      }
+      if(!press||!available(p))return;
+      used=available(p);elapsed=0;
+    }
+    function available(p){
+      if(elapsed>=0||Math.abs(p.y-jar.y)>1.6)return;
+      const d=dist(p,jar);
+      return items.find(k=>d<(k==='knife'?1.95:k==='cord'?3.6:5.5));
+    }
+    function draw(){
+      const u=clamp(elapsed/.42,0,1),f=u*u;
+      c117Put('sling16',c117TRS(post.x,post.y,post.z,angle+Math.PI));
+      if(!used)c117Put('tie16',c117TRS(jar.x,post.y+.85,jar.z,angle));
+      c117Put('workJug19',c117TRS(jar.x,(post.y+.49)*(1-f)+(jar.y+.13)*f,jar.z,angle,1.55*f));
+    }
+    function hint(p){
+      const k=available(p);
+      return k?'Y / E · '+labels[k]:elapsed>=0&&elapsed<.42?'Wait for the clay to hit.':
+        active()?'He’s looking away. Move now.':'';
+    }
+    const active=()=>hit&&elapsed<4.4;
+    return {draw,tick,active,hint,turn:()=>active()?Math.min(1,(elapsed-.42)*3,(4.4-elapsed)*2):0,
+      get used(){return used},jar};
+  }
+  return {start,diversion};
 })();

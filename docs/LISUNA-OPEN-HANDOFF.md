@@ -99,3 +99,9 @@ PART=valley passed on 905357006 with no page errors. Reviewed open-notches and o
 ### At the knot
 
 PART=water heard all three fragments and persisted the knife with no page errors. First image revealed an unsupported 'reach' pose and an obscured jug. Added kit16, a kneeling reach that stops and listens, plus a tied cloth roll, visible jug and lower angle. The camera keys now separate capture from theft. Rebuilt and passed water-party. Run PART=water again on desktop and DEVICE=iphone and review the lowered shot. Verify small screens can still see the bundle above the options. Real fingers have no IK target.
+
+### The jug in the ravine
+
+[G] The water party left a suspended jug along the approach. At Day 3 home, Y asks Ralena to interpret the fragments if she missed them at breakfast. In the ambush, approach the sling behind Mateo, crouch and press Y (E or Jug). A knife cuts close, cord pulls from a few paces, flint hits from further off. The first usable tool in theft order is offered. One attempt per approach. Listen for the impact. A brief head start forgives footsteps behind him but his frontal sight and the final crouch still count. Spoiling the water independently opens intervals when the men go back to refill. Lisuna keeps the bone and Mateo keeps his own blade. Rebuilt. water-party, open-days, encounter-motion, lisuna-days passed. Check the new PART=hunt KIT=knife fixture with Xbox controls on 905357006. All tests/eagle-eye.cjs assertions passed in the scratch browser on retry with two explicit release frames, rendering every sixth frame and on presses. No shipped Eagle Eye change for this.
+
+Next check the two updated water shots, then the ambush. The fight and water fixtures stage their starting positions. They do not verify the uninterrupted walk from supper.

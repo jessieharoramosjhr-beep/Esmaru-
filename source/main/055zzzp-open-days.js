@@ -96,6 +96,11 @@ HH.openDays16=(()=>{
           if(use){save();return 'mill'}
         }
       }
+      if(hunt&&p.intel.words?.includes('al alba')&&!p.intel.translated&&!near&&
+        Math.hypot(P.x-L.start.x,P.z-L.start.z)<2.7&&Math.abs(P.y-L.start.y)<2){
+        leg.hint='Y / E · Ask Mother about “al alba”';
+        if(use){save();return 'translate'}
+      }
       const found=valley?.tick(leg,use);
       if(found){save();return found}
       if(plan||near&&use){save();return plan?'plans':open?'begin':'wait'}

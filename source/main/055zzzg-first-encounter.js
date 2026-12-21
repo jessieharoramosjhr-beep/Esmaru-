@@ -363,7 +363,7 @@ HH.firstEncounter=(()=>{
       if(!e.repeat)pressed.add(k);down.add(k);return k!==0||phase!=='flight'&&phase!=='homeward'&&phase!=='escape';
     }
     ctx.direct({input,key,tick,locked:()=>phase==='paleFight'||!!stage});
-    live=()=>({phase,index,age,elapsed,alert,armed,hp,foe,enemy,state,guard,swings,dodges,wind,opening,counters,blocks,recovery,evade,hitAt,thrust,stabHit,energy,exposed,attack:motion.attack,pin,groundHits,tackles,kicks});
+    live=()=>({phase,index,age,elapsed,alert,armed,diversion:lure?.used,distracted:lure?.active(),hp,foe,enemy,state,guard,swings,dodges,wind,opening,counters,blocks,recovery,evade,hitAt,thrust,stabHit,energy,exposed,attack:motion.attack,pin,groundHits,tackles,kicks});
     const target={x:0,y:0,z:0},spot={x:0,y:0,z:0};
     function along(q,n,side=0){
       q.x=centre.x+u*n+v*side;q.z=centre.z+v*n-u*side;q.y=c117Gy(q.x,q.z);return q;
@@ -406,7 +406,7 @@ HH.firstEncounter=(()=>{
       target.x=q.x;target.y=q.y+y;target.z=q.z;view(h,name,target,d,.27,dir,name==='empty'?.49:name==='throat'?.19:.16);
     }
     const launch=along({},1.45);
-    let tries=0;
+    let tries=0,lure;
     function approachLeg(retry=false){
       enter('ambush');armed=false;leap=0;
       if(!retry)checkpoint(phase);
@@ -418,20 +418,30 @@ HH.firstEncounter=(()=>{
         const shortcut=dry(centre.x+4.2*u,centre.z+4.2*v);
         if(shortcut&&Math.abs(shortcut.y-centre.y)<.85)from=shortcut;
       }
-      controls([['Low',1],['Jump',0],['Strike',7]]);
+      lure=retry?null:HH.waterParty16?.diversion(story.prep16,along,angle,island.mix);
+      const sick=!!story.prep16?.flags?.waterSpoiled;
+      const moves=[['Low',1],['Jump',0],['Strike',7]];
+      if(lure)moves.push(['Jug',3]);
+      controls(moves);
       ctx.travel(phase,centre,{from,chapter:'DAY THREE · LISUNA',goal:'Approach the Castilian unseen',hint:'B / C · Crouch behind him',tod:.59,hold:()=>true,
         actor(h,speed){
           const a=actor('Lisuna',P,P.yaw,null,0,bone);a.chase16=true;a.spd=speed;a.anim=P.bob*1.8;a.mvf=min(1,speed/2.4);
         },
-        cast(){actor('player',centre,angle,'watch',0,knife);lamp(centre)},
+        cast(){
+          lure?.draw();
+          actor('player',centre,angle-(lure?.turn()||0)*1.36,'watch',0,knife);lamp(centre);
+        },
         tick(dt,p,leg){
           age+=dt;clock+=dt;
           const d=dist(p,centre),back=(p.x-centre.x)*u+(p.z-centre.z)*v;
           const seen=d<7&&lawLOS(centre.x,centre.y+1.53,centre.z,p.x,p.y+P.eye,p.z);
           const loud=!CB.crouch||hypot(p.vx,p.vz)>2.75;
           const cover=!seen||lisunaTrunkBetween(p.x,p.z,centre.x,centre.z);
+          lure?.tick(dt,p,!leap&&back>1&&pressed.has(3));
+          const opening=lure?.active()&&back>.45;
           const change=knowledge?.watchChange&&age%12<4.5&&back>.45;
-          if(!leap)alert=clamp(alert+dt*((!cover&&back<d*.27)||d<.5?4:loud&&d<6&&!change?1.22:-1),0,1);
+          const slow=sick&&age%10<3.5&&back>.45;
+          if(!leap)alert=clamp(alert+dt*((!cover&&back<d*.27)||d<.5?4:loud&&d<6&&!change&&!opening&&!slow?1.22:-1),0,1);
           armed=back>.45&&d<2.65&&CB.crouch&&abs(p.y-centre.y)<1.4&&!cover;
           if(armed&&pressed.has(0))leap=.84;
           if(leap>0){
@@ -440,7 +450,10 @@ HH.firstEncounter=(()=>{
             if(leap<=0)return 'miss';
           }
           pressed.clear();
-          if(age<5&&!armed&&!leap&&alert<.12&&story.prep16?.flags?.traces?.includes('notches')){
+          const action=!armed&&!leap&&alert<.12&&back>1&&lure?.hint(p);
+          if(action)leg.hint=action;
+          else if(slow&&!armed&&!leap&&alert<.12)leg.hint='They’ve gone back for clean water. I can move.';
+          else if(age<5&&!armed&&!leap&&alert<.12&&story.prep16?.flags?.traces?.includes('notches')){
             leg.hint='She used to let me win. I want to go home and tell her I knew.';
           }else leg.hint=leap>0?'RT / F · Strike now':armed?'A / Space · Jump, then RT / F · Strike':alert>.18?'He can hear you · Get low':change?'The watch is changing. Close the gap, then crouch.':cover?'Concealed · Stay behind him':'B / C · Crouch and ease forward behind him';
           if(alert>=1)return 'seen';

@@ -688,6 +688,17 @@ HH.lisunaDays=(()=>{
           const perform=r==='bark16'?open.valley.bark:open.valley.door;
           return perform(stage,view,()=>{open.save();free(id,true)});
         }
+        if(r==='translate'){
+          const q=HH.birthday16.clearing(L.start);
+          stage(h=>{
+            c117Cast('Lisuna',q.x-.58,q.y,q.z,-Math.PI/2,'watch');
+            c117Cast('Mira Vale',q.x+.58,q.y,q.z,Math.PI/2,'watch',{talk:h.talk('Ralena')});
+            view(h,'words16',{x:q.x,y:q.y+1.35,z:q.z},2.7,.18,.31,.15);
+          },prep.tod);
+          return scene('Al alba','Ralena','“At first light.” She makes me say it again, softer. “I want to know why you were close enough to hear it.”','guard',[
+            ['I was listening for Father’s name.',()=>{prep.intel.translated=true;open.save();free(id,true)}]
+          ]);
+        }
         if(r==='mill')return HH.mothersStone16.play(ctx,HH.birthday16.clearing(L.start),stage,view,()=>{open.save();free(id,true)});
         if(r==='seen'){
           const again=skip=>{

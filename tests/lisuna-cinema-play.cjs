@@ -114,6 +114,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     const kept={...base,foldKnock:true,fold:'kept'},told={...base,foldKnock:false,fold:'told',account:'seen'};
     if(PART==='family'||PART==='open'||PART==='watch')kept.prep16={leg:'spring',tod:.10};
     if(PART==='valley'){kept.asha='safe';kept.prep16={leg:'night16',tod:.68}}
+    if(PART==='hunt'&&process.env.KIT)kept.prep16={leg:'hunt16',tod:.23,items:[process.env.KIT],intel:{words:['agua','cuerda','al alba'],mateoBerth:true}};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
     const leg={water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
@@ -359,10 +360,28 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.equal(await ev('HH.shore18.state().lisuna.story.prep16.intel.boats'),1);
         console.log('PASS seen, retry, Eagle Eye, boat saved');
       }else if(PART==='hunt'){
+        if(process.env.KIT){
+          await near(live+'.L.start');await page.waitForTimeout(400);await press(pad.Y);
+          await page.waitForSelector('#lisunaNight nav button',{timeout:7000});
+          assert.match(await title(),/Al alba/);await press(pad.A);await page.waitForTimeout(500);
+          assert.ok(await ev(prep+'.intel.translated'));
+        }
         await near(prep+'.places.approach');await page.waitForTimeout(500);
         assert.equal(await ev('HH.islandNight.trace().stop'),'hunt16');
         await shot('open-approach');await press(pad.Y);
         await page.waitForFunction(()=>__fix111.ev('HH.islandNight.trace()?.stop')==='ambush');
+        if(process.env.KIT){
+          await page.waitForTimeout(350);
+          const trace='HH.firstEncounter.trace()';
+          if(!await ev('CB.crouch'))await press(pad.B);
+          assert.equal(await ev(trace+'.diversion'),'');
+          await press(pad.Y);await page.waitForTimeout(950);
+          console.log('diversion',await J(trace+'.diversion'),await ev(trace+'.distracted'));
+          assert.equal(await ev(trace+'.diversion'),process.env.KIT);
+          assert.ok(await ev(trace+'.distracted'));
+          assert.equal(await ev(trace+'.state.bone'),'Lisuna');
+          await shot('open-distraction');
+        }
         console.log('PASS voluntary ambush');
       }
     }else if(PART==='wave'){

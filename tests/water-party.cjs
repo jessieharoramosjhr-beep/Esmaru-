@@ -40,3 +40,17 @@ pick('bundle',/dirt/);assert.ok(saved.flags.waterSpoiled);assert.equal(spills,1)
 assert.equal(options.some(([t])=>t.includes('knife')),false);
 p.tod=.26;p.route='water';run(1);assert.equal(p.route,'');
 console.log('PASS water party, sight, hearing, retries, saves, separate mornings and spoilage');
+const at=(_,x,z)=>({x,y:0,z}),drop=HH.waterParty16.diversion;
+assert.equal(drop(undefined,at,0,ctx.island.mix),undefined);
+assert.equal(drop({items:['bread']},at,0,ctx.island.mix),undefined);
+for(const [key,d,label] of [['knife',1,/Cut/],['cord',3,/Pull/],['flint',5,/Throw/]]){
+  const prep={items:[key]},a=drop(prep,at,0,ctx.island.mix),far={x:18,y:0,z:0};
+  const q={x:a.jar.x+d,y:0,z:a.jar.z},before=spills;
+  assert.equal(a.hint(far),'');a.tick(.01,far,true);assert.equal(a.used,'');
+  assert.match(a.hint(q),label);a.tick(.01,q,true);assert.equal(a.used,key);
+  assert.equal(a.active(),false);a.tick(.8,q,false);
+  assert.ok(a.active());assert.equal(a.turn(),1);assert.equal(spills,before+1);
+  a.tick(6,q,true);assert.equal(a.active(),false);assert.equal(a.hint(q),'');
+  assert.equal(spills,before+1);assert.deepEqual(prep.items,[key]);
+}
+console.log('PASS three tool ranges, delayed impact, single window and legacy approach');
