@@ -130,7 +130,10 @@ HH.openHunt16=(()=>{
       let lo=1e9,hi=-1e9,ok=0;
       for(let j=0;j<8;j++){const b=j*Math.PI/4,y=groundY(Math.floor(q.x+Math.sin(b)*4),Math.floor(q.z+Math.cos(b)*4));if(y>SEA+2){ok++;lo=Math.min(lo,y);hi=Math.max(hi,y)}}
       if(ok<7)continue;
-      const s=Math.min(hi-lo,7)+(q.y-L.start.y)*.25-Math.abs(r-85)*.04;
+      // Guaniles keep to open crags, not the woods: count the trees round it.
+      let trees=0;for(const tr of treeCanopies)if(!tr.felled&&Math.abs(tr.x-q.x)<14&&Math.abs(tr.z-q.z)<14)trees++;
+      if(trees>3)continue;
+      const s=Math.min(hi-lo,7)+(q.y-L.start.y)*.25-Math.abs(r-85)*.04-trees*1.5;
       list.push({x:q.x,y:q.y,z:q.z,s});
     }
     list.sort((a,b)=>b.s-a.s);
