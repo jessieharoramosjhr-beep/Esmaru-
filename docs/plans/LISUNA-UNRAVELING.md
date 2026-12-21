@@ -246,9 +246,14 @@ be fetched from this session.
 
 ## 8. Open questions for Jessie
 
-1. **The betrayal beat: what is it?** For example: leading Castilians to a hiding place; giving up Aulinai; opening the
-   door at night against the Keeping; trading a person; a killing of kin. Which chapter, and is it a choice or fixed?
-2. Is the betrayal always in the story, or can a player avoid it (and so stay reversible to the end)?
+1. **The betrayal: ANSWERED by Jessie, 21 Dec.** "It's not like a specific moment. It could happen throughout the game
+   depending on how the player plays, but it should be her basically making deals with the Castilians without her
+   people. Like basically her speaking for them." So the point of no return is not one scripted beat. It is
+   player-driven: the first time she makes a deal with the Castilians on her people's behalf, without them. Until then
+   she can be pulled back. [G] Still to design: which deals count (trade, a truce, information, a person, ground, water),
+   and whether a small deal crosses the line or only one that commits the Keilan.
+2. **Can a player avoid it? ANSWERED by the same reply.** Yes. It depends on how the player plays, so a player who never
+   speaks for her people to the Castilians stays reversible to the end.
 3. Does killing her own people later have its own point of no return, or only the betrayal?
 4. Who can she tell? Ralena, Willa, Aulinai? Should telling cost trust even as it heals her?
 5. After the betrayal, does anyone still love her openly (Asha? Ivo?), or does everyone change?
