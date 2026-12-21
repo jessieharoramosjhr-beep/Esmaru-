@@ -190,7 +190,7 @@ The files are pieces of one big script, not standalone modules: a function defin
 | `055zzzi-encounter-takes.js` | 78 | Recorded right-hand grip and wrist samples, paired single-thrust poses and facial expression playback. See docs/ENCOUNTER-MOTION.md. |
 | `055zzzj-lisuna-voice.js` | 127 | Lisuna’s Keilan reaction recordings, world and chapter cues, English captions and playback limits. See docs/LISUNA-VOICE-LINES-HANDOFF.md. |
 | `055zzzk-birthday.js` | 391 | Seated first-person birthday supper, gaze, conversation, eating and departures. Hold Y 10 s to skip to the memory. |
-| `055zzzl-ralena-memory.js` | 406 | Ralena’s seven recorded cues, family, Pale rush and island camera during supper. Hold Y 10 s to skip. |
+| `055zzzl-ralena-memory.js` | 417 | Ralena’s seven recorded cues, family, Pale rush and island camera during supper. Hold Y 10 s to skip. |
 | `055zzzm-sisters-wood.js` | 479 | Day 2 woodland sisters, dialogue, costume and island routes. |
 | `055zzzn-wood-performance.js` | 239 | Day 2 poses, dialogue, cameras and score. |
 | `055zzzo-phone-faces.js` | 33 | PHONEFACE16: on phones, the nearest few people (under 7 m, max 6) get close-up faces instead of the .48 crowd mesh. |

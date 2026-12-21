@@ -138,9 +138,9 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       const meal=()=>J('HH.birthday16.trace()');
       if(ios){
         await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().focus')===0);
-        await page.locator('#table16 button').tap();
+        await page.locator('#table16 > button').tap();
         await page.waitForFunction(()=>document.querySelector('#table16 span')?.textContent.includes('edge'));
-        const bounds=await page.locator('#table16 button').boundingBox();
+        const bounds=await page.locator('#table16 > button').boundingBox();
         assert.ok(bounds.y+bounds.height<=390&&bounds.x>=0);
         await paint();
         await shot('table');
@@ -215,9 +215,14 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await cut(70,'last look');
         await cut(78.55,'return');
       }
+      if(process.env.REVIEW){
+        await cut(21.4,'rush');
+        await cut(28.35,'catch');
+      }
       if(PART!=='memory'||process.env.QUICK){
         await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().memory.clock')>27,null,{timeout:50000});
         if(!resist)await pad.axis(page,1,0);
+        if(!resist&&process.env.REVIEW)await cut(31.7,'safe');
       }
       await page.waitForFunction(()=>!__fix111.ev('HH.birthday16.trace().inside'),null,{timeout:125000});
       await pad.axis(page,1,0);
@@ -340,7 +345,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await hold(3000);
       let m=await meal();
       assert.ok(!m.inside&&!m.asked&&!m.skipped,'a 3 s hold skips nothing');
-      assert.match(await page.locator('#table16 button').innerText(),/Listening to Ralena/);
+      assert.match(await page.locator('#table16 > button').innerText(),/Listening to Ralena/);
       console.log('PASS a short hold talks to Ralena and skips nothing',m.time.toFixed(1));
       await page.evaluate(()=>__padDown(3,true));
       await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().held')>2,null,{timeout:20000});
@@ -374,7 +379,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await page.waitForTimeout(1200);
       console.log('seat',await meal(),await ev('HH.shore18.state().route.length'));
       assert.equal((await meal()).focus,0);
-      assert.match(await page.locator('#table16 button').innerText(),/^Y\s*·\s*Talk to Ralena/);
+      assert.match(await page.locator('#table16 > button').innerText(),/^Y\s*·\s*Talk to Ralena/);
       // Withhold visual polls. Tap entirely between paints, no timeline jump.
       await ev('window.originalPoll16=lisunaOpening.poll;lisunaOpening.poll=only=>{if(only)originalPoll16(true)}');
       const before=(await meal()).time;
@@ -383,7 +388,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await page.evaluate(()=>__padDown(0,false));
       await page.waitForTimeout(520);
       assert.ok((await meal()).time-before>.45,'visible supper clock during slow paint');
-      assert.match(await page.locator('#table16 button').innerText(),/Listening to Ralena/);
+      assert.match(await page.locator('#table16 > button').innerText(),/Listening to Ralena/);
       await ev('lisunaOpening.poll=originalPoll16');
       console.log('PASS A between paints, reply and clock');
       assert.match(await page.locator('#table16 span').textContent(),/edge/);
@@ -401,7 +406,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await pad.axis(page,2,0);
         await press(pad.Y);
         assert.match(await page.locator('#table16 span').textContent(),line);
-        assert.equal(await page.locator('#table16 button').innerText(),'Listening to '+name);
+        assert.equal(await page.locator('#table16 > button').innerText(),'Listening to '+name);
         console.log('PASS Y',name);
       }
       await pad.axis(page,2,-.65);
@@ -410,7 +415,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await page.evaluate(()=>__padAxis(3,1));
       await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().focus')===4);
       await page.evaluate(()=>__padAxis(3,0));
-      assert.match(await page.locator('#table16 button').innerText(),/^Y\s*·\s*Eat/);
+      assert.match(await page.locator('#table16 > button').innerText(),/^Y\s*·\s*Eat/);
       await press(pad.Y);
       assert.equal((await meal()).taken,1);
       await shot('birthday-bread');

@@ -21,3 +21,7 @@ Build, syntax and tests/ralena-memory.cjs pass, including both branches, hidden/
 ### Reply checkpoint
 
 The previous lamp checkpoint was several scenes after supper. Now save the reply on the crisp edge of the bread (supperReply16), retaining the complete first-night story, and restore the same seat and props without replaying the flashback. The film's capture handler owns the W and skip keys. Rebuilt and passed the memory state tests. The first desktop shot run started before this save change. Check the new saved fields on the phone and repeat with RESIST=1 QUICK=1 on desktop before release.
+
+### Shore angles and controller replay
+
+Full desktop RESIST=1 passed through the bitter whisper and sharp reply with no page errors. Raised the lens over the slope and tightened the catch. REVIEW=1 captures those two frames and the soft gesture even on QUICK. The phone replay found that adding three reply buttons made the old test locator ambiguous. Target the direct child button for the main prompt. Recheck soft, hard and skip logs with these changes.

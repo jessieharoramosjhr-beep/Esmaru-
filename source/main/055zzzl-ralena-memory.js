@@ -361,6 +361,17 @@ HH.ralenaMemory=(()=>{
       }
       function lens(name,x,z,height,r,d,y){
         shot=name;point(eye,x,z,height);point(target,r,d,y);
+        if(name==='rush'||name==='fall'){
+          // Sight a line just over the crest, keeping her shoulder in frame.
+          const dx=target.x-eye.x,dz=target.z-eye.z;
+          let floor=eye.y;
+          for(let j=1;j<16;j++){
+            const u=j/16;
+            const ground=c117Gy(eye.x+u*dx,eye.z+u*dz);
+            floor=Math.max(floor,(ground+.14-u*target.y)/(1-u));
+          }
+          eye.y=Math.min(eye.y+1.6,floor);
+        }
         h.camera(eye.x,eye.y,eye.z,target);
       }
       // Match her lifted hand at supper to the hand she raises here.
@@ -370,10 +381,10 @@ HH.ralenaMemory=(()=>{
       else if(t<5.4)lens('blade',1.13-.21*guide*ramp(t,2.65,5.4),4.95,1.38,0,6.1,1.2);
       else if(t<9.5)lens('shock',-.25,f+.98-.25*guide*ramp(t,5.4,9.5),1.36,0,f,1.36);
       else if(t<13.3)lens('fall',-.52,f-.81,1.34,0,6.1,.44);
-      else if(t<18.62)lens('run',1.93,f+1.02,1.08,0,f,1.01);
-      else if(t<22.9)lens('rush',-1.4,f-.91,1.57,0,6.1,.78);
+      else if(t<18.62)lens('run',1.65-.36*guide*force,f+1.02,1.16,0,f,1.07);
+      else if(t<22.9)lens('rush',-.57,f-1.39,1.83+.028*guide*force*sin(stride*2),0,6.1,.44);
       else if(t<25.4)lens('warning',-1.64,f-1.54,1.31,-1.54,f-2.8,1.16);
-      else if(t<31)lens('catch',2.73,f+1.81,1.06,0,f-.19,.86);
+      else if(t<31)lens('catch',1.66,f+1.19,1.42,0,f-.19,1.04);
       else if(t<37)lens('reach',-.91,f+.98,1.26,0,f,1.13);
       else if(t<45.9)lens('struggle',-2.84,f-.54,.74,0,f,.71);
       else if(t<55.85)lens('pull',1.38,f+1.34,1.33,.26,f,1.09);
@@ -388,7 +399,7 @@ HH.ralenaMemory=(()=>{
       if(t>=5.4)c117Light(eye.x,eye.y+.6,eye.z,3.6,amber,.26,false);
       // Narrow only the distant recognition shots, then go back to the player's
       // normal field of view. The look offset survives cuts.
-      night.lens16=t<2.65?.46:t>=69.1&&t<73.2?.68:1;
+      night.lens16=t<2.65?.46:shot==='rush'?.72:t>=69.1&&t<73.2?.68:1;
       return night;
     }
     // Jessie, 20 Dec: a long hold of Y skips the memory. It ends as if the last take had played,
