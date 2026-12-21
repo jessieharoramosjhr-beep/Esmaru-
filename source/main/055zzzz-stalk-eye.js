@@ -28,7 +28,7 @@ HH.stalkEye16=(()=>{
   // People drawn this frame (c117Cast): a fixed table, reused.
   const SLOTS=[];for(let i=0;i<24;i++)SLOTS.push({name:'',x:0,y:0,z:0,yaw:0,seen:-1,lx:NaN,lz:NaN,side:0,vis:false,visT:0,red:false});
   let frame=0,on=false,t=0,openT=0,clock=0,canvas=null,ctx2=null,vig=null,cur=null,dpr=1,wasOn=false;
-  const SC=new Float32Array(3),SD=new Float32Array(3);
+  const SC=new Float32Array(3),SD=new Float32Array(3),N16={prints:0,caps:0,miss:0};
   function proj(x,y,z,o){
     const m=mVP,w=m[3]*x+m[7]*y+m[11]*z+m[15];if(w<=.1)return false;
     o[0]=((m[0]*x+m[4]*y+m[8]*z+m[12])/w*.5+.5)*innerWidth*dpr;o[1]=(.5-(m[1]*x+m[5]*y+m[9]*z+m[13])/w*.5)*innerHeight*dpr;o[2]=w;
@@ -97,7 +97,8 @@ HH.stalkEye16=(()=>{
   const RED='rgba(255,52,40,',WHITE='rgba(244,238,226,';
   // A hollow glowing capsule between two ground points' projections (an outline that reads at any distance).
   function capsule(ax,ay,az,bx,by,bz,r,red){
-    if(!proj(ax,ay,az,SC)||!proj(bx,by,bz,SD))return;
+    if(!proj(ax,ay,az,SC)||!proj(bx,by,bz,SD)){N16.miss++;return}
+    N16.caps++;
     const px=r*innerHeight*dpr/Math.max(.5,(SC[2]+SD[2])*.5)*1.1;
     const c=ctx2;c.lineCap='round';
     c.globalCompositeOperation='source-over';
@@ -106,6 +107,8 @@ HH.stalkEye16=(()=>{
     c.globalCompositeOperation='destination-out';c.strokeStyle='#000';c.lineWidth=px*2;c.stroke();
     c.globalCompositeOperation='source-over';
   }
+  // Drawn in its own animation frame while open, so it uses the camera of the picture on screen (mVP of the last render).
+  function loop(){draw();if(on||wasOn)requestAnimationFrame(loop)}
   function draw(){
     if(!canvas)return;
     if(on&&!document.body.classList.contains('lisuna16')){on=false;document.body.classList.remove('stalk16')}
@@ -124,7 +127,7 @@ HH.stalkEye16=(()=>{
       const a=Math.max(.15,1-age/90),dx=SD[0]-SC[0],dy=SD[1]-SC[1],len=Math.hypot(dx,dy);
       if(len<.6)continue;
       c.fillStyle=(kind===1?WHITE:RED)+(a*.85).toFixed(2)+')';
-      c.beginPath();c.ellipse(SC[0],SC[1],len,Math.max(1.2,len*.5),Math.atan2(dy,dx),0,6.2832);c.fill();
+      c.beginPath();c.ellipse(SC[0],SC[1],len,Math.max(1.2,len*.5),Math.atan2(dy,dx),0,6.2832);c.fill();N16.prints++;
     }
     // Outlines on what she can see.
     for(const s of SLOTS){
@@ -180,7 +183,7 @@ HH.stalkEye16=(()=>{
         if((p.focus??100)<cost){line='My eyes won’t hold anything. I need to rest, or sleep.';lineT=4}
         else{
           p.focus=(p.focus??100)-cost;E.chain++;on=true;t=LV[E.lvl].dur;openT=0;spotted.clear();
-          document.body.classList.add('stalk16');breath();
+          document.body.classList.add('stalk16');breath();N16.prints=N16.caps=N16.miss=0;requestAnimationFrame(loop);
           line=E.lvl?'I slow my breath. The ground tells me who walked on it.':'I slow my breath, the way Oren does before he looks for a lost goat. Everything that moves leaves a mark.';lineT=4;
         }
       }
@@ -188,8 +191,10 @@ HH.stalkEye16=(()=>{
     }
     // After the day's other work has written the hint: her thought, unless Y has something to do.
     function after(leg){if(lineT>0&&!(typeof leg.hint==='string'&&leg.hint.startsWith('Y / E')))leg.hint=line}
-    return {tick,after,draw,close,get open(){return on},trace:()=>({on,t:+t.toFixed(2),focus:Math.round(p.focus??100),xp:E.xp,lvl:E.lvl,chain:E.chain,prints:count,
+    return {tick,after,close,get open(){return on},trace:()=>({on,t:+t.toFixed(2),focus:Math.round(p.focus??100),xp:E.xp,lvl:E.lvl,chain:E.chain,prints:count,
       slots:SLOTS.filter(s=>s.name&&s.seen>frame-5).map(s=>[s.name,s.red?'red':'white',s.vis])})};
   }
-  return {start,draw,stop:()=>{on=false;cur=null;try{document.body.classList.remove('stalk16')}catch(_){}},trace:()=>cur&&{xp:cur.xp,lvl:cur.lvl,chain:cur.chain,on,prints:count}};
+  return {start,stop:()=>{on=false;cur=null;try{document.body.classList.remove('stalk16')}catch(_){}},trace:()=>cur&&{xp:cur.xp,lvl:cur.lvl,chain:cur.chain,on,prints:count,drawn:{...N16},
+    canvas:canvas&&[canvas.width,canvas.height,getComputedStyle(canvas).zIndex],
+    slots:SLOTS.filter(s=>s.name&&s.seen>frame-5).map(s=>[s.name,s.red?'red':'white',s.vis,+Math.hypot(s.x-P.x,s.z-P.z).toFixed(1)])}};
 })();

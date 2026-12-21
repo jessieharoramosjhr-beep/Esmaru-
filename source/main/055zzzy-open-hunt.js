@@ -540,7 +540,7 @@ HH.openHunt16=(()=>{
       leg.noPin=false;leg.target=R.site;leg.goal='The guaniles on the high slope';
       if(dist(P,R.site)<30)p.route='';
     }
-    return cur={tick,draw,menu,get carrying(){return carry>=0},get aiming(){return AIM.on},
+    return cur={tick,draw,menu,get carrying(){return carry>=0},get speaking(){return lineT>0},get aiming(){return AIM.on},
       trace:()=>({site:R.site,rocks:R.rocks?.length||0,kills:R.kills.map(k=>k.kind+':'+k.st),carry,meat,stone:S16.on,
         band:band&&{gone:band.gone,scares:band.scares,goats:band.goats.map(e=>[e.kind16,e.mode16,+dist(P,e).toFixed(1),e.hp16])},
         lizards:lizards&&lizards.map(e=>[e.mode16,!!e.hidden,+dist(P,e).toFixed(1),!!e.kill16]),op:p.people16?.op||null,pose:POSE.k})};

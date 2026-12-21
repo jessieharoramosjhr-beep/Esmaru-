@@ -107,7 +107,7 @@ HH.openDays16=(()=>{
         if(p.route==='mill'){
           leg.noPin=false;leg.target=L.start;leg.goal='Grind grain with Mother';leg.hint='Return to the house     ↓ / P · Plans';
         }
-        if(home&&!quarry?.carrying){
+        if(home&&!quarry?.carrying&&!quarry?.speaking){
           leg.hint='Y / E · Help Mother turn the millstone';
           if(use){save();return 'mill'}
         }
