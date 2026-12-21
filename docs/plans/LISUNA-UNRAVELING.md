@@ -73,6 +73,33 @@ Everything else about the stages stays indirect (body, thoughts, people, the eye
   - [G, advised] Either way the card shows only once she is already Unkept (past a point of no return), so Ash always
     comes after Olsamel.
   - Ralena's ~50-kill threshold (§8 item 5) stays separate: that is where she gives up on her daughter, not Ash.
+  - **Animals count too [S Jessie, 21 Dec]:** "Count animals too, but make it so that she can make entire species go
+    extinct, or guide raids for different types of animals." Design record only; not built.
+    - [G, advised, Jessie asked "what do you think"] Food kills do not count toward the 300, or a normal hunting player
+      reaches Ash by accident. Animals that count: a kill left to rot (the same rule as the eye), every animal of a kind
+      she drives out of existence on the island, and every animal killed on a raid she guides.
+    - [G] **Extinction:** each animal kind on the island has a finite number (the guaniles, Oren's herd, the ember
+      lizards, birds). If she kills the last of a kind, it is gone for good: Oren loses his herd, her people lose that
+      food, the eye has nothing white to show there, and in the heir's time the island simply has none.
+    - [G] **Guiding raids:** one of the paid deals with the Castilians (§8 item 1): she sells where the goats graze or the
+      lizards bask, for coin or standing. To her people it betrays the land itself (*vastan*, the keeping between the
+      living, the dead and the land). Willa and Ralena react.
+    - [S] **It happened on the real islands.** The giant rats of Tenerife and Gran Canaria (*Canariomys bravoi*,
+      *C. tamarani*) disappeared after people settled; one dating study ties *C. bravoi*'s end to European colonisation,
+      while others place it after the first settlers, so the timing is disputed
+      ([Tenerife giant rat](https://en.wikipedia.org/wiki/Tenerife_giant_rat), secondary;
+      [HAL: survived the Holocene climate change, not human settlement](https://hal.sorbonne-universite.fr/hal-03100694/document);
+      [Rando et al., Biol. Lett. 2021](https://ddd.uab.cat/pub/artpub/2021/251227/rsbl.2021.0533.pdf)). The Canary Islands
+      quail went the same way, with cats a likely cause ([summary](https://www.wikipedia.org/wiki/Canary_Islands_Quail),
+      secondary). Across Macaronesia large and flightless island animals were the most prone to extinction by people
+      ([Macaronesian extinctions review, ULL 2025](https://www.ull.es/portal/noticias/en/2025/11/10/declive-silencioso-biodiversidad-macaronesica/);
+      [Oxford repository](https://ora.ox.ac.uk/objects/uuid:476c1a91-a253-4f46-bfdc-267fe4df1ad9/files/rn870zs779)).
+      Settlers changed the islands through fire, clearing, hunting and new pests and weeds
+      ([Human impact, Quat. Sci. Rev. 2020](https://ui.adsabs.harvard.edu/abs/2020QSRv..23906332D)), and the Castilians
+      brought cattle, rabbits, partridges and more ([Gran Canaria study](https://link.springer.com/article/10.1007/s10761-023-00708-4)).
+    - Gaps: no source found that ties Castilian hunting to one particular extinction, or that measures how fast a kind
+      can be wiped out; the giant lizards' fate (*Gallotia goliath*) was not confirmed in this pass. Read Patiño et al.
+      (the Oxford review) in full before tuning numbers. The game's animals are its own; history informs the shape only.
 - Gap: what Ash changes in play beyond the card (her lines, her people, the eye, the ending) is not written. Ask Jessie.
 - Not built.
 
