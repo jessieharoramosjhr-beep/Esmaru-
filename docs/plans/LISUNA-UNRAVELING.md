@@ -103,6 +103,9 @@ Everything else about the stages stays indirect (body, thoughts, people, the eye
     - Gaps: no source found that ties Castilian hunting to one particular extinction, or that measures how fast a kind
       can be wiped out; the giant lizards' fate (*Gallotia goliath*) was not confirmed in this pass. Read Patiño et al.
       (the Oxford review) in full before tuning numbers. The game's animals are its own; history informs the shape only.
+    - **[S Jessie, 21 Dec]** "They will be our own creative direction." Read as: the island's animals, which kinds can
+      be wiped out and how, are Esmaru's own design. The real extinctions above inform it; they do not bind it.
+      (Recorded as heard; confirm the reading with Jessie.)
 - Gap: what Ash changes in play beyond the card (her lines, her people, the eye, the ending) is not written. Ask Jessie.
 - Not built.
 
