@@ -6,7 +6,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 
 Jessie asked for three things on 21 Dec, all to be worked on at the same time:
 
-## 1. Hunting (source/main/055zzzy-open-hunt.js, HH.openHunt16): wired, test written, first run in progress
+## 1. Hunting (source/main/055zzzy-open-hunt.js, HH.openHunt16): wired; PART=stones gets as far as the delivery
 
 Jessie: "make it so that she has to get food, and that's how they're gonna eat. If she kills an animal she doesn't eat,
 or just leaves it there, that's how it introduces that system" (the people system, docs/plans/ISLAND-PEOPLE.md).
@@ -57,20 +57,48 @@ left, guirres, supper. It saves `qa/lisuna-cinema/stones-*.png`; look at them. I
 - Throws missing: check the aim pose and launch.
 - Hint texts not matching: another open-day system may be writing `leg.hint` after the hunt's tick.
 
+Test history:
+- Run 1: hit and stunned at once, but the thought hid "Finish it". Fixed: thoughts never hide a Y prompt.
+- Run 2: the goats were in a pine wood, so trunks blocked every line. Fixed: guaniles keep to open crags (no more than
+  3 trees within 14 m), and stones stop at trunks and crowns (lisunaLensRoom).
+- Run 3: kill, finish, shoulder and the loaded walk (3.05 m/s, no sprint) passed. At the door the mill prompt won.
+  Fixed: the mill steps aside while she carries a kill.
+- Run 4: in progress. If it passes, look at qa/lisuna-cinema/stones-*.png.
+
 Not done yet:
-- the research section "Hunting and the kill" in docs/plans/OPEN-DAYS-SOURCES.md (copy the [S] list from the module
-  header with its links: RAE guanil, the ULPGC/Gobierno de Canarias articles on aboriginal hunting, Agudo et al. 2010);
 - the regression runs PART=goats, body, whistle and pool, plus tests/open-body.cjs;
 - the INDEX row still says "NOT WIRED": update it after the test passes.
 
-## 2. The unravelling (docs/plans/LISUNA-UNRAVELING.md): a helper agent is writing it
+## 2. The unravelling (docs/plans/LISUNA-UNRAVELING.md): DONE, committed (design only; 8 questions for Jessie at its end)
 
 Jessie, by voice: a system about Lisuna losing herself and her people watching it happen. Only seeds in Kaisola (a kill
 left is the first crack). It starts properly when she kills Castilians. It can be reversed until she betrays her people;
 after that there is no way back. If the file exists, check it against CLAUDE.md doc rules and commit it. If it is missing,
 write it from these points.
 
-## 3. The stalking Eagle Eye for Lisuna: research running, nothing built yet
+## 3. The stalking Eagle Eye for Lisuna (source/main/055zzzz-stalk-eye.js, HH.stalkEye16): built, wired, PART=eye running
+
+Research is done (docs/plans/STALKING-EYE-SOURCES.md). The stimulant berry was rejected on the evidence: Ephedra
+fragilis is native and has red cones, but no stimulant has been measured in the fruit and the islanders did not use it.
+What is built:
+- **Fuel:** the eye costs p.focus. Each use without a rest costs a tenth more.
+- **Refill:** standing still brings focus back at 10 an hour, and an hour of rest resets the cost chain. Sleep fills it
+  through 055zzzp's wait.
+- **Levels:** practice (seeing things) raises range from 30 to 46 m and duration from 10 to 14 s.
+- **Prints:** recorded every 0.4 s, into a Float32Array ring of 480, from c117Cast calls (people) and from lisuna16 ents
+  (animals).
+- **Outlines:** a hollow glowing capsule on a 2D canvas above #gl, for things in sight (checked against terrain and
+  trunks, four times a second).
+- **Colours:** red for animals, the Castilians and the Pale; white for her people (the KEI name set).
+
+Still to do from the research:
+- the elder's lessons (a Keilan herder or hunter teaches one lesson a season);
+- night eyes (seeing further away from firelight);
+- slower drain after gofio with milk;
+- the mocán tree as a late-campaign planting payoff;
+- ale must not refill Lisuna (it is a Castilian good).
+
+The original notes follow:
 
 Jessie:
 - "see the footprints of animals or enemies in red, family or neutral npcs in white, and if she sees them they'll also be
