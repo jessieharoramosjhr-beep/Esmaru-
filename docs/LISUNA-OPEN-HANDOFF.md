@@ -1,5 +1,7 @@
 # Lisuna · live implementation handoff
 
+**Next agent** — Start at [Resume here](#resume-here) below. The last code checkpoint is 460f09b. The desktop Sisters test subsequently passed the spring grab, death and retry path. The phone chase and latest ambush and tide-pool frames still need confirmation. The earlier notes are chronological.
+
 Work on `gameplay/first-light-landing`. Local worktree /workspace/lisuna-days, local branch lisuna/open-days, upstream origin/gameplay/first-light-landing. Do not overwrite the older dirty checkout at /workspace/Esmaru-. For each completed step update this file, commit its files and push `git push origin HEAD:gameplay/first-light-landing`. Verify with git ls-remote. Fetch before pushing and preserve concurrent work. No force push.
 
 [S] Jessie asks for Ralena’s memory first, then a verified fast-forward to main, then open days on the side branch. Starting from 6d7292a, which contains the new supper skip, phone faces, Aulinai chase, all delivered recordings and the approved [memory](plans/RALENA-FLASHBACK.md) and [open days](plans/LISUNA-OPEN-DAYS.md) instructions. On docs/repository-organization read the latest docs/briefs/current/GAMEPLAY-BRIEF.md "Sharp tongue" and DECISIONS.md. Keep that library separate.
@@ -112,7 +114,7 @@ Next check the two updated water shots, then the ambush. The fight and water fix
 
 PART=hunt KIT=knife passed the translation, distraction, bone and no page error checks, but the first image faced away from Mateo. Now point the camera at him once when the leg starts and enter low after the berth shortcut. Recheck the new projection assertion. Widened the theft framing for short screens after desktop and phone passed. Build and syntax passed, as did tide-pools, water-party, lisuna-days, open-days, valley-voices, ship-watch, day-rates, ralena-memory and encounter-motion.
 
-## Resume here · Jessie’s credit stop, 21 December
+## Resume here
 
 Fetch origin/gameplay/first-light-landing and branch from its current tip. Keep the completed work there. Only Ralena’s memory up to 45dbebd was released on main. Never roll main back or overwrite the separate working copies. Read AGENTS.md and CLAUDE.md first, then docs/plans/LISUNA-OPEN-DAYS.md and OPEN-DAYS-SOURCES.md. Update this log in each commit, build game/hollow-hearth.js from source/main with ESBUILD pointing to esbuild 0.25.12 and python3 build.py, check source/main/INDEX.md line counts and node --check game/hollow-hearth.js, then push and verify the remote hash. No Blender.
 
