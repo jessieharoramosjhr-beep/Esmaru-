@@ -3,6 +3,10 @@
 Read and follow [`CLAUDE.md`](CLAUDE.md). It is the standard for all work in this repository, whoever does it: Claude,
 Codex or any other agent.
 
+## Find the right files first
+
+Start at [the production library](docs/production/README.md), [complete file inventory](docs/production/inventory/README.md), and [branch map](docs/production/BRANCHES.md). They distinguish editable assets, runtime exports, scripts and mocap, tools, and QA. Before adding an asset, locate its canonical owner and existing pipeline. Follow the filing rules in the production library. Update the relevant production guide and regenerate the inventory with `python3 tools/catalog-repo.py` after staging new or renamed files. Do not treat the index itself as a second source of truth.
+
 ## Required for every agent
 
 Keep a live handoff in `docs/` for the task. Update it as you work and include it in each checkpoint.
