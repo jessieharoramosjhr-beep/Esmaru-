@@ -36,7 +36,7 @@ staging, `travelTo`, free interval), 055zzzc (days two and three), 055zzzg (firs
 - 055zzzg reads `prep16` at the attempt: intel unlocks approach routes and timing hints, items unlock actions,
   helpers appear (a whistle answered, a distraction), heat adds watchers.
 
-## 2b. A 45-minute day [S Jessie 21 Dec; details under discussion]
+## 2b. A 45-minute day [S Jessie 21 Dec]
 
 Jessie: "I want a full game day to be 45 minutes." Today the default is 10 real minutes (`S.dayLen`, settings 5/10/20 in
 001 line ~909), and Lisuna's act renders fixed hours per scene (055zzzb `todFix`, `trail.tod`) instead of a running clock.
@@ -48,16 +48,40 @@ Proposed Day 2 [G]: 06:00–08:00 prints, fold, Dara (story, ~5 min); 08:00–11
 (~3 min); 16:30–18:00 Aulinai's traces, tide pools with Ivo (~3 min); 18:10–19:15 Asha's walk if kept (~2 min);
 19:15–06:00 night danger or sleep (~16 min).
 
+Decided with Jessie, 21 Dec [S]:
+- **The whole game** runs on a 45-minute day, Álvaro included. Check town building, crops and the 32-day year (24 h of
+  play a year at 45 min) still feel right.
+- **Beats wait.** A beat's marker shows from its hour; outside its hours she is asked to wait or sleep until they come
+  round (GTA-style). The story day moves on only when its beats are done; sleeping past a day leaves them waiting, and
+  the ship waits with them.
+- **Day 1 starts on the morning of her birthday** (section 2c).
+- **Sleep or wait anywhere** (SLEEP65), with the risks of the place: cold without a fire, the Pale at night, being found
+  by a shore party.
+
 For the build:
-- Story beats get windows: a beat starts at its hour and waits within a window; missing it plays its fail-forward version.
-- Sleep at home skips the night (SLEEP65).
 - Audit every rate to run on game time before switching. Known real-time rate: `updateStats` in 001 drains hunger
   100/780 per real second (a full belly in 13 min), thirst 100/560. At 45 min a day that starves her three times a day.
   055zzd/055zze/055zzf/055zzj/055zzk already scale with `S.dayLen`.
 - Add 45 to "Length of a day" and make it the default for new games; old saves keep theirs.
+- Lisuna's act stops rendering fixed hours per scene between beats; the clock runs. Scenes inside a beat may still fix
+  their light.
 
-Open (asked 21 Dec): whole game or Lisuna's act only (the 32-day year becomes 24 h of play); beat windows fail forward
-or wait; Day 1 opens on her birthday morning; where sleep/wait is allowed.
+## 2c. Day 1: her birthday morning [S approved 21 Dec; contents G]
+
+An ordinary day that becomes the last ordinary day: everything the supper mentions is set up in play, and the ship
+arrives at its end. None of it is required: sleeping until supper still gets the supper.
+
+| Hours | What happens | Sets up |
+| --- | --- | --- |
+| 06:00 | Lisuna wakes in the Reed House; Ralena is already grinding. "Eighteen today." | The house, Ralena, the grinding stone |
+| Morning | Water from the spring with the jar (the jar mechanic in 055zzzc); the goats with Oren | Jar and herding, taught with nothing at stake |
+| Morning | Asha plaits something behind her back and hides it if Lisuna looks | "Nen rote?" (For me?) at supper |
+| Midday | Ivo recruits her for the bread plan | The bread in her fist and Ivo's scheme at supper |
+| Afternoon | Their tree: Lisuna knocks twice for Aulinai. No answer. | The two knocks, the empty bowl |
+| About 16:00 | A sail far out; nobody is sure what it is | The ship, the unease at the table |
+| 17:24 | The supper (055zzzk) | |
+
+Open: is a sail on the horizon before supper all right for canon? Is about 20 real minutes before supper right?
 
 ## 3. Activities (all approved)
 
