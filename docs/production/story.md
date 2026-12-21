@@ -1,6 +1,6 @@
 # Screenplays, story and cinematics
 
-[Production library](README.md) · [Voice](audio.md) · [Animation](animation.md)
+[Production library](README.md) · [Voice](audio.md) · [Animation](animation.md) · [People & culture](people-and-culture.md)
 
 **Canonical source for supplied drafts:** [script branch / story library](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/script/docs/scripts). Keep originals, readable dialogue, and recording material together there. The user-facing canon and implementation handoffs below are disjoint from raw scripts; do not overwrite a screenplay with a game's generated output.
 

@@ -57,7 +57,7 @@
 | [game/audio/voice/alvaro/no-os-acerqueis.mp3](../../../game/audio/voice/alvaro/no-os-acerqueis.mp3) | 43268 |
 | [game/audio/voice/alvaro/no-quiero-morir.mp3](../../../game/audio/voice/alvaro/no-quiero-morir.mp3) | 75033 |
 | [game/audio/voice/alvaro/quien-anda-ahi.mp3](../../../game/audio/voice/alvaro/quien-anda-ahi.mp3) | 32819 |
-| [game/audio/voice/lisuna/CREDITS.md](../../../game/audio/voice/lisuna/CREDITS.md) | 4370 |
+| [game/audio/voice/lisuna/CREDITS.md](../../../game/audio/voice/lisuna/CREDITS.md) | 4689 |
 | [game/audio/voice/lisuna/lisuna_angry_bastard_01.mp3](../../../game/audio/voice/lisuna/lisuna_angry_bastard_01.mp3) | 48283 |
 | [game/audio/voice/lisuna/lisuna_angry_fuckyou_01.mp3](../../../game/audio/voice/lisuna/lisuna_angry_fuckyou_01.mp3) | 44522 |
 | [game/audio/voice/lisuna/lisuna_combat_angry_01.mp3](../../../game/audio/voice/lisuna/lisuna_combat_angry_01.mp3) | 39506 |
@@ -88,6 +88,7 @@
 | [game/audio/voice/lisuna/lisuna_scream_mother_01.mp3](../../../game/audio/voice/lisuna/lisuna_scream_mother_01.mp3) | 47030 |
 | [game/audio/voice/lisuna/lisuna_scream_terror_01.mp3](../../../game/audio/voice/lisuna/lisuna_scream_terror_01.mp3) | 55807 |
 | [game/audio/voice/lisuna/lisuna_soft_01.mp3](../../../game/audio/voice/lisuna/lisuna_soft_01.mp3) | 50791 |
+| [game/audio/voice/lisuna/lisuna_whistle_01.mp3](../../../game/audio/voice/lisuna/lisuna_whistle_01.mp3) | 37834 |
 | [game/audio/voice/ralena-ptsd/01-ralena-witnessing.mp3](../../../game/audio/voice/ralena-ptsd/01-ralena-witnessing.mp3) | 217139 |
 | [game/audio/voice/ralena-ptsd/02-ralena-running.mp3](../../../game/audio/voice/ralena-ptsd/02-ralena-running.mp3) | 182866 |
 | [game/audio/voice/ralena-ptsd/03-sister-warning.mp3](../../../game/audio/voice/ralena-ptsd/03-sister-warning.mp3) | 138981 |

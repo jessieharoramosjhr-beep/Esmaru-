@@ -30,6 +30,7 @@
 | [tests/controller-gravity.cjs](../../../tests/controller-gravity.cjs) | 6567 |
 | [tests/controller-resume.cjs](../../../tests/controller-resume.cjs) | 5031 |
 | [tests/controller-world-fixes.cjs](../../../tests/controller-world-fixes.cjs) | 15618 |
+| [tests/day-rates.cjs](../../../tests/day-rates.cjs) | 1560 |
 | [tests/death-save.cjs](../../../tests/death-save.cjs) | 12133 |
 | [tests/desire-lines.cjs](../../../tests/desire-lines.cjs) | 13859 |
 | [tests/dev-tools.cjs](../../../tests/dev-tools.cjs) | 13356 |
@@ -58,7 +59,7 @@
 | [tests/landing-shot.cjs](../../../tests/landing-shot.cjs) | 1231 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 4217 |
-| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 41223 |
+| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 72587 |
 | [tests/lisuna-cinema.cjs](../../../tests/lisuna-cinema.cjs) | 6182 |
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 14900 |
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |
@@ -75,6 +76,8 @@
 | [tests/low-run.cjs](../../../tests/low-run.cjs) | 6609 |
 | [tests/mortal-island.cjs](../../../tests/mortal-island.cjs) | 14340 |
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 9944 |
+| [tests/open-body.cjs](../../../tests/open-body.cjs) | 5194 |
+| [tests/open-days.cjs](../../../tests/open-days.cjs) | 2130 |
 | [tests/pale-approach.cjs](../../../tests/pale-approach.cjs) | 1449 |
 | [tests/pale-bite-play.cjs](../../../tests/pale-bite-play.cjs) | 20152 |
 | [tests/pale-bite.cjs](../../../tests/pale-bite.cjs) | 14804 |
@@ -90,6 +93,8 @@
 | [tests/ravine-pad.cjs](../../../tests/ravine-pad.cjs) | 2274 |
 | [tests/river-bath.cjs](../../../tests/river-bath.cjs) | 8455 |
 | [tests/river-world.cjs](../../../tests/river-world.cjs) | 7426 |
+| [tests/round-up.cjs](../../../tests/round-up.cjs) | 4580 |
+| [tests/ship-watch.cjs](../../../tests/ship-watch.cjs) | 1588 |
 | [tests/shore-rest.cjs](../../../tests/shore-rest.cjs) | 2373 |
 | [tests/sickness.cjs](../../../tests/sickness.cjs) | 7732 |
 | [tests/sisters-ask.cjs](../../../tests/sisters-ask.cjs) | 2620 |
@@ -113,12 +118,16 @@
 | [tests/the-company.cjs](../../../tests/the-company.cjs) | 14200 |
 | [tests/the-dead.cjs](../../../tests/the-dead.cjs) | 11404 |
 | [tests/the-knock.cjs](../../../tests/the-knock.cjs) | 7933 |
+| [tests/tide-pools.cjs](../../../tests/tide-pools.cjs) | 2344 |
 | [tests/time-caves.cjs](../../../tests/time-caves.cjs) | 7426 |
 | [tests/title-iphone.cjs](../../../tests/title-iphone.cjs) | 14308 |
 | [tests/torch.cjs](../../../tests/torch.cjs) | 12764 |
 | [tests/vale-footing.cjs](../../../tests/vale-footing.cjs) | 5696 |
+| [tests/valley-voices.cjs](../../../tests/valley-voices.cjs) | 2014 |
 | [tests/watch-care.cjs](../../../tests/watch-care.cjs) | 1608 |
 | [tests/watch-play.cjs](../../../tests/watch-play.cjs) | 3014 |
+| [tests/water-party.cjs](../../../tests/water-party.cjs) | 3236 |
+| [tests/whistle.cjs](../../../tests/whistle.cjs) | 4299 |
 | [tests/wild-arrivals.cjs](../../../tests/wild-arrivals.cjs) | 19379 |
 | [tests/wild-closeup.cjs](../../../tests/wild-closeup.cjs) | 1953 |
 | [tests/wild-voices.cjs](../../../tests/wild-voices.cjs) | 2345 |

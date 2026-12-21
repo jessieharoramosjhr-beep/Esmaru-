@@ -7,6 +7,7 @@ Use the discipline pages as **folders of entry points**, with links to the actua
 | [Characters & model assets](characters.md) | Editable Blender/GLB/FBX, exported meshes, outfits, character docs |
 | [Animation & rigs](animation.md) | Pose systems, skeletons, clips, scene performance, tests |
 | [Motion capture & facial takes](mocap.md) | Capture tools, take data, review lab and privacy rules |
+| [People & culture](people-and-culture.md) | The peoples, tongues, faith, customs, dress, how people see each other, the new peoples and the heir's time; canon briefs first |
 | [Scripts, quests & cinematics](story.md) | Screenplays by character/day, scenes, story data, canon and handoffs |
 | [Voice, music & sound](audio.md) | Voice lines, score, sound effects, recording research |
 | [World, environments & art](world.md) | Island, maps, art, flora, fauna, research, visual standards |

@@ -1,6 +1,6 @@
 # Characters and models
 
-[Production library](README.md) · [Animation](animation.md) · [Voice](audio.md)
+[Production library](README.md) · [Animation](animation.md) · [Voice](audio.md) · [People & culture](people-and-culture.md)
 
 **Source → runtime → evidence.** Edit the source/model in its canonical home; the exported binary and textures belong to the running game. They are distinct files/purposes, not automatically redundant.
 

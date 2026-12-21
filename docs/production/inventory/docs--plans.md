@@ -5,6 +5,9 @@
 | Path | Bytes |
 |---|---:|
 | [docs/plans/BODY-CONTROLS.md](../../plans/BODY-CONTROLS.md) | 19608 |
-| [docs/plans/LISUNA-OPEN-DAYS.md](../../plans/LISUNA-OPEN-DAYS.md) | 13829 |
-| [docs/plans/OPEN-DAYS-SOURCES.md](../../plans/OPEN-DAYS-SOURCES.md) | 2465 |
+| [docs/plans/ISLAND-PEOPLE.md](../../plans/ISLAND-PEOPLE.md) | 23571 |
+| [docs/plans/LISUNA-OPEN-DAYS.md](../../plans/LISUNA-OPEN-DAYS.md) | 17892 |
+| [docs/plans/LISUNA-UNRAVELING.md](../../plans/LISUNA-UNRAVELING.md) | 27401 |
+| [docs/plans/OPEN-DAYS-SOURCES.md](../../plans/OPEN-DAYS-SOURCES.md) | 13500 |
 | [docs/plans/RALENA-FLASHBACK.md](../../plans/RALENA-FLASHBACK.md) | 3173 |
+| [docs/plans/STALKING-EYE-SOURCES.md](../../plans/STALKING-EYE-SOURCES.md) | 14527 |

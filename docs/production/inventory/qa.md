@@ -144,10 +144,11 @@
 | [qa/lisuna-cinema/iphone-memory-catch.png](../../../qa/lisuna-cinema/iphone-memory-catch.png) | 1822920 |
 | [qa/lisuna-cinema/iphone-memory-rush.png](../../../qa/lisuna-cinema/iphone-memory-rush.png) | 1395997 |
 | [qa/lisuna-cinema/iphone-memory-safe.png](../../../qa/lisuna-cinema/iphone-memory-safe.png) | 1702072 |
-| [qa/lisuna-cinema/iphone-table.png](../../../qa/lisuna-cinema/iphone-table.png) | 1741540 |
-| [qa/lisuna-cinema/iphone-wave-eyes.png](../../../qa/lisuna-cinema/iphone-wave-eyes.png) | 1853784 |
-| [qa/lisuna-cinema/iphone-wave-hand.png](../../../qa/lisuna-cinema/iphone-wave-hand.png) | 1694717 |
-| [qa/lisuna-cinema/iphone-wave-trees.png](../../../qa/lisuna-cinema/iphone-wave-trees.png) | 1843806 |
+| [qa/lisuna-cinema/iphone-open-water.jpg](../../../qa/lisuna-cinema/iphone-open-water.jpg) | 96771 |
+| [qa/lisuna-cinema/iphone-table.png](../../../qa/lisuna-cinema/iphone-table.png) | 2184967 |
+| [qa/lisuna-cinema/iphone-wave-eyes.png](../../../qa/lisuna-cinema/iphone-wave-eyes.png) | 2460742 |
+| [qa/lisuna-cinema/iphone-wave-hand.png](../../../qa/lisuna-cinema/iphone-wave-hand.png) | 2169312 |
+| [qa/lisuna-cinema/iphone-wave-trees.png](../../../qa/lisuna-cinema/iphone-wave-trees.png) | 2426563 |
 | [qa/lisuna-cinema/memory-blade.png](../../../qa/lisuna-cinema/memory-blade.png) | 389848 |
 | [qa/lisuna-cinema/memory-canoe.png](../../../qa/lisuna-cinema/memory-canoe.png) | 452415 |
 | [qa/lisuna-cinema/memory-catch.png](../../../qa/lisuna-cinema/memory-catch.png) | 625984 |
@@ -157,6 +158,11 @@
 | [qa/lisuna-cinema/memory-shock.png](../../../qa/lisuna-cinema/memory-shock.png) | 594236 |
 | [qa/lisuna-cinema/memory-struggle.png](../../../qa/lisuna-cinema/memory-struggle.png) | 563754 |
 | [qa/lisuna-cinema/memory-witness.png](../../../qa/lisuna-cinema/memory-witness.png) | 427895 |
+| [qa/lisuna-cinema/open-approach.png](../../../qa/lisuna-cinema/open-approach.png) | 705545 |
+| [qa/lisuna-cinema/open-lamp.png](../../../qa/lisuna-cinema/open-lamp.png) | 362843 |
+| [qa/lisuna-cinema/open-notches.png](../../../qa/lisuna-cinema/open-notches.png) | 686134 |
+| [qa/lisuna-cinema/open-stone.png](../../../qa/lisuna-cinema/open-stone.png) | 784102 |
+| [qa/lisuna-cinema/open-watch.png](../../../qa/lisuna-cinema/open-watch.png) | 468555 |
 | [qa/lisuna-cinema/skip-back.png](../../../qa/lisuna-cinema/skip-back.png) | 523807 |
 | [qa/lisuna-cinema/wave-eyes.png](../../../qa/lisuna-cinema/wave-eyes.png) | 874090 |
 | [qa/lisuna-cinema/wave-hand.png](../../../qa/lisuna-cinema/wave-hand.png) | 798981 |
@@ -214,7 +220,7 @@
 | [qa/sisters-wood/S03.png](../../../qa/sisters-wood/S03.png) | 863670 |
 | [qa/sisters-wood/S04-hesa.png](../../../qa/sisters-wood/S04-hesa.png) | 780484 |
 | [qa/sisters-wood/S04-tavi.png](../../../qa/sisters-wood/S04-tavi.png) | 733768 |
-| [qa/sisters-wood/S04-tree.png](../../../qa/sisters-wood/S04-tree.png) | 834633 |
+| [qa/sisters-wood/S04-tree.png](../../../qa/sisters-wood/S04-tree.png) | 1196786 |
 | [qa/sisters-wood/S06.png](../../../qa/sisters-wood/S06.png) | 766966 |
 | [qa/sisters-wood/S07.png](../../../qa/sisters-wood/S07.png) | 900953 |
 | [qa/sisters-wood/S10.png](../../../qa/sisters-wood/S10.png) | 1177196 |
