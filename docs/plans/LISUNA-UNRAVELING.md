@@ -260,6 +260,11 @@ be fetched from this session.
      come back from.
    [G] Still to design: the list of deals by weight (a little information, trade, a truce, water, ground, a person, a
    hiding place).
+   **Jessie: it is optional, and it pays.** "She doesn't have to betray the people. That's just an option depending on how
+   the player plays. She could make deals with the Castilians, and she's not doing it for no reason: she's doing it for
+   money and for power and all of that. But she doesn't have to be like that. That's just the way the story could go."
+   So every deal offers a real reward (Castilian coin and goods, protection, standing, power over others), and the
+   temptation is the point. The betrayal path is one way the story can go, never the required one.
 2. **Can a player avoid it? ANSWERED by the same reply.** Yes. It depends on how the player plays, so a player who never
    speaks for her people to the Castilians stays reversible to the end.
 3. Does killing her own people later have its own point of no return, or only the betrayal?
