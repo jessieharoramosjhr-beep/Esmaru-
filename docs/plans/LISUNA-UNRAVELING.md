@@ -39,7 +39,7 @@ Two halves, always read together:
 | **Fraying** | from her first Castilian kill | hands shake after; sleep broken; she checks on family more, or avoids them |
 | **Cold** | many kills, or kills that go against her (unarmed, fleeing, asleep, seen by a child) | hands steady; thoughts flat; food has no taste |
 | **Unkept** | only after a point of no return | Cold, and it can never come back up |
-| **Ash** (hidden, fifth) | very hard to reach: Unkept, past the ~50-kill threshold with her own people among them, after Ralena gives up (§8 item 5) | nothing left to keep; see "Named on screen" below |
+| **Ash** (hidden, fifth) | very hard to reach: she kills her mother, or kills 300 people (Jessie, 21 Dec; see "Named on screen") | nothing left to keep |
 
 [G] Name for the last stage: the Keilan *olsamel*, "pale smoke; the smoke from a hearth no one keeps" (lexicon.json). It
 fits Part One's name: Kaisola is the light kept for someone coming home; olsamel is the hearth no one keeps.
@@ -56,12 +56,23 @@ Everything else about the stages stays indirect (body, thoughts, people, the eye
 | 2 | **Humen · The Dark** (*humen*, dark) | Fraying: her first Castilian kill |
 | 3 | **Silvu · The Cold** (*silvu*, cold) | Cold: many kills, or kills that go against her |
 | 4 | **Olsamel · The Unkept Hearth** (*olsamel*, pale smoke from a hearth no one keeps) | a point of no return |
-| 5 | **Loska · Ash** (*loska*, ash), hidden | the hard unlock: Unkept, ~50 kills with her own people among them, Ralena has given up |
+| 5 | **Loska · Ash** (*loska*, ash), hidden | she kills her mother (never possible in the first chapters), or she has killed 300 people |
 
 - The hearth runs through them: a break, the dark, the cold, smoke from a hearth no one keeps, and then only ash.
 - [G] Stages 1–3 can be climbed back out of before a point of no return. A card shows once, the first time; climbing back
   shows in her thoughts and her people, not with another card ("Mother's lamp is lit. She left it for me.").
 - [G] The fifth is never hinted at. Nothing on screen suggests it exists until a player reaches it.
+- **Unlocking Ash [S Jessie, 21 Dec]:** "You have to kill your mom to get loska, but you can't kill her in the first
+  chapters, or kill 300 people."
+  - [G, advised] **Ralena:** only by Lisuna's own hand and on purpose. Ralena dying of sickness, weather, a fire Lisuna
+    did not set, or at someone else's hand does not count. She is the last one who still sees Lisuna the same (§8 item
+    5), so killing her puts out the last kept hearth, and that is why it ends in ash.
+  - [G, advised] **300 people:** people only, by her own hand, counted over the whole story, every people alike. [S] The
+    Bible's town builds toward a census of five hundred, so 300 is more than half of a whole town: only a player who
+    sets out to do it gets there.
+  - [G, advised] Either way the card shows only once she is already Unkept (past a point of no return), so Ash always
+    comes after Olsamel.
+  - Ralena's ~50-kill threshold (§8 item 5) stays separate: that is where she gives up on her daughter, not Ash.
 - Gap: what Ash changes in play beyond the card (her lines, her people, the eye, the ending) is not written. Ask Jessie.
 - Not built.
 
