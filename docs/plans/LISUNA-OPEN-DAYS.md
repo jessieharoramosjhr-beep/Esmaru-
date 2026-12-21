@@ -109,9 +109,16 @@ story." Decided in answers the same day:
     target. To confirm.
 - **Her screen:** minimal, on demand. No bars. Her body shows through breath, posture and thoughts. Satchel and status
   open on a button.
+- **Her own people: she can hurt them, never kill them** [S Jessie 21 Dec]. This holds for the three days played as her.
+  - She can shove, strike or fight an islander, and knock one down who grabs her.
+  - If a blow would kill one of her own, she stops (drops the stone, hands shaking) and they are left knocked down.
+  - [S Jessie] What she does to them changes how her people see her: trust, greetings, who avoids her, what the family
+    says on Day 3 (remember68 and event71). This is the point of it.
+  - [S Jessie] This may change later in the story. Not built now; don't plan for it yet.
+  - Islanders can still die of weather, sickness, the Pale and the Castilians, permanently.
 - **Open:**
-  - whether she can kill her own people. Jessie asked whether it is in character; see the discussion on 21 Dec, not
-    decided.
+  - who "him" is in the 10-feet rule (read as Mateo);
+  - Keilan trade, after research;
   - the build order for all of this.
 
 ## 3. Activities (all approved)
