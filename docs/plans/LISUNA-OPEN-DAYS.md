@@ -31,7 +31,8 @@ staging, `travelTo`, free interval), 055zzzc (days two and three), 055zzzg (firs
   - **family:** how she treated Ivo, Asha, Oren and Ralena, and who she warned, changes what they say to her on Day 3.
     They do not join the attempt [S Jessie 21 Dec].
 - **Getting caught is mission failed** [S Jessie 21 Dec]: caught by the Castilians while watching the ship, shadowing a
-  shore party or whistling near one, the activity fails and retries from where it began, with a skip after repeated
+  shore party or whistling near one, the activity fails and retries from just before she was seen ([G] default,
+  not asked), with a skip after repeated
   failures (the existing mission rule in docs/LISUNA-DAYS.md section 1).
 - No prep is required. Nothing done still leads to the attempt, with less to work with (fail forward).
 - Save shape [G]: one optional object on the story save, e.g. `story.prep16 = {intel:{}, items:[], family:{},
@@ -77,7 +78,7 @@ supper and Ralena's memory, the knocks, following Aulinai, the ship and the firs
 full 45-minute day, and Day 3 until the attempt on Mateo. (An earlier draft opened Day 1 on her birthday morning;
 Jessie replaced it the same day.)
 
-Open: how much of Day 3 is open (from Ralena at sunrise until Lisuna chooses to go after Mateo, or a short morning).
+Day 3 is open from breakfast with Ralena until Lisuna chooses to go after Mateo [S Jessie 21 Dec].
 
 ## 3. Activities (all approved)
 
@@ -98,7 +99,7 @@ the D-pad Speak/whistle slot from BODYPAD16 in 055zzz1).
 - **Plays:** Castilian water parties come ashore to the spring on a schedule (Day 2 and Day 3 mornings). Tail them in
   stealth; get close enough to overhear (Lisuna knows little Castilian: captions show fragments; tell Ralena later and
   she translates the rest); steal a knife, a flint or a cord from a resting man; or spoil the water.
-- **Risk:** caught: mission failed, retry from where the tail began.
+- **Risk:** caught: mission failed, retry from just before she was seen.
 - **Hooks:** crew people (CREW112/campaignPerson70), witnesses (remember68/event71), MORTAL16 for injuries, Ralena's
   Castilian (story/cast.json: she interprets).
 - **Saves:** `prep16.items[]`, `prep16.intel.words[]`, `prep16.flags.waterSpoiled`.
