@@ -1,0 +1,56 @@
+# Complete tracked file inventory
+
+[Production library](../README.md)
+
+Generated from the Git index (or verified recursive tree). Every tracked path is listed except the generated inventory directory itself. Blob sizes are not packed Git storage sizes. Use the branch map for paths on other branches.
+
+[Machine-readable CSV](files.csv)
+
+| Folder | Files | Blob bytes |
+|---|---:|---:|
+| [.github](.github.md) | 1 | 2279 |
+| [docs](docs.md) | 47 | 533074 |
+| [docs/animals](docs--animals.md) | 1 | 29108 |
+| [docs/briefs](docs--briefs.md) | 11 | 20503811 |
+| [docs/concepts](docs--concepts.md) | 8 | 52723361 |
+| [docs/island](docs--island.md) | 22 | 19239689 |
+| [docs/plans](docs--plans.md) | 4 | 39075 |
+| [docs/production](docs--production.md) | 13 | 77737 |
+| [docs/reference](docs--reference.md) | 1 | 141718 |
+| [docs/research](docs--research.md) | 3 | 39639 |
+| [game](game.md) | 23 | 25652678 |
+| [game/audio](game--audio.md) | 1 | 680 |
+| [game/audio/amb](game--audio--amb.md) | 16 | 1572491 |
+| [game/audio/fauna](game--audio--fauna.md) | 10 | 141150 |
+| [game/audio/music](game--audio--music.md) | 123 | 92012581 |
+| [game/audio/sfx](game--audio--sfx.md) | 53 | 1406783 |
+| [game/audio/voice](game--audio--voice.md) | 100 | 7034236 |
+| [game/characters](game--characters.md) | 86 | 105801222 |
+| [game/flora](game--flora.md) | 2 | 1101981 |
+| [game/icons](game--icons.md) | 3 | 81408 |
+| [game/images](game--images.md) | 18 | 1747676 |
+| [game/models](game--models.md) | 1 | 4605148 |
+| [game/soundtrack](game--soundtrack.md) | 21 | 330565 |
+| [game/story](game--story.md) | 5 | 265217 |
+| [game/vendor](game--vendor.md) | 3 | 1033246 |
+| [qa](qa.md) | 246 | 202670501 |
+| [root](root.md) | 13 | 4388885 |
+| [source](source.md) | 7 | 66465 |
+| [source/characters](source--characters.md) | 28 | 306810519 |
+| [source/flora](source--flora.md) | 1 | 29263660 |
+| [source/main](source--main.md) | 205 | 13196885 |
+| [source/soundtrack](source--soundtrack.md) | 4 | 115722 |
+| [tests](tests.md) | 121 | 1051400 |
+| [tools](tools.md) | 4 | 70293 |
+| [tools/alvaro](tools--alvaro.md) | 4 | 32805 |
+| [tools/astc](tools--astc.md) | 1 | 4012 |
+| [tools/cheto](tools--cheto.md) | 1 | 10198 |
+| [tools/dragon-tree](tools--dragon-tree.md) | 1 | 11404 |
+| [tools/keilan](tools--keilan.md) | 5 | 61599 |
+| [tools/lisuna](tools--lisuna.md) | 7 | 34210 |
+| [tools/mantecas](tools--mantecas.md) | 1 | 2061 |
+| [tools/meshy-body](tools--meshy-body.md) | 3 | 21205 |
+| [tools/mocap](tools--mocap.md) | 9 | 24438 |
+| [tools/music](tools--music.md) | 1 | 7536 |
+| [validation](validation.md) | 29 | 1534904 |
+| **Total** | **1267** | **895495255** |
