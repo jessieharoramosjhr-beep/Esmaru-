@@ -17,7 +17,22 @@ HH.ralenaMemory=(()=>{
   const steel={m:'steel16',hand:'r',rot:[1.48,0,0]};
   const recoil=[.25,-.55,.36,-.49],knees=[.43,-2.07,1.32,-1.79],kick=new Float32Array(4);
   const amber=[1,.63,.34],sky=[.53,.71,1];
+  // Only one recollection is on stage. Pose callbacks run after the cast is submitted.
+  const gesture={force:0,rest:0,tap:0};
+  function cradle(A,k){
+    A.ra+=(.28-A.ra)*k;A.rf+=(1.64-A.rf)*k;A.rz+=(-.93-A.rz)*k;
+    A.T1[0]-=.09*k;A.H1[0]-=.21*k;
+  }
   Object.assign(C117_POSE,{
+    expecting16(A,D,t){
+      A.ra=.1;A.rf=.3;A.rz=.2;A.la=.15;A.lf=.42;A.lz=-.14;
+      A.H1[1]=.12*sin(t);cradle(A,.72+.28*ramp(t,2,5));
+    },
+    laugh16(A,D,t){
+      const breath=sin(t*14)*ramp(t,1,2)*(1-ramp(t,4,5));
+      A.T1[0]=-.07+.04*breath;A.H1[0]=.08+.09*breath;
+      A.la=.36;A.lf=.94;A.lz=.12;A.ra=.21;A.rf=.42;A.rz=.14;
+    },
     witness16(A,D,t){
       const k=ramp(t,3,5.6),j=ramp(t,9,12);
       A.T1[0]=-.03-.21*k+.055*sin(4*t)*k;A.H1[0]=.08-.17*j;
@@ -41,16 +56,18 @@ HH.ralenaMemory=(()=>{
     },
     wrench16(A,D,t){
       // The reach, leg extension and recoil come in separate waves of effort.
-      const k=ramp(t,26.3,29.7),effort=k*(1-ramp(t,50,75)),p=t*6.73+sin(t*2.8);
+      const k=ramp(t,26.3,29.7),effort=k*gesture.force*(1-ramp(t,69,73)),p=t*6.73+sin(t*2.8);
       const left=Math.max(0,sin(p))*effort,right=Math.max(0,-sin(p))*effort;
       A.P0[0]=D.legLen-.17*k+.061*effort*sin(2*p);A.T1[0]=-.36+.21*k+.16*effort*sin(p);
       A.T1[2]=effort*.18*sin(p*.61);A.H1[0]=.16-.26*ramp(t,69,81)+.09*effort*cos(p);
       A.la=1.24+.27*left;A.lf=.48+.47*right;A.lz=-.36;
       A.ra=1.35+.45*right-.51*ramp(t,65,81);A.rf=.41+.39*left;A.rz=.27;
+      A.la*=1-.75*gesture.rest;A.lf+=.45*gesture.rest;
+      cradle(A,gesture.rest);
       kick[0]=.39+1.03*left;kick[1]=-.85+.55*left;kick[2]=.55+.92*right;kick[3]=-1.05+.82*right;A.legs=kick;
     },
     holdLeft16(A,D,t){
-      A.T1[0]=-.21;A.ra=.88;A.rf=.89;A.rz=-.32;A.la=.75;A.lf=.8;A.lz=.49;A.H1[1]=-.45;
+      A.T1[0]=-.21;A.ra=.88+.23*gesture.tap;A.rf=.89-.32*gesture.tap;A.rz=-.32;A.la=.75;A.lf=.8;A.lz=.49;A.H1[1]=-.45;
     },
     holdRight16(A,D,t){
       A.T1[0]=-.26;A.la=.89;A.lf=.94;A.lz=.39;A.ra=.73;A.rf=.79;A.rz=-.47;A.H1[1]=.48;
@@ -114,16 +131,83 @@ HH.ralenaMemory=(()=>{
     const sea=island.site.sea,u=-sea[0],v=-sea[1];
     return {x:land.x+u*6.1,z:land.z+v*6.1,u,v,a:Math.atan2(u,v),base:land.y};
   }
+  const extras=['08-ralena-hum','09-ralena-gasp','10-ralena-run-breath','11-ralena-struggle','12-ralena-give-in','13-avela-laugh','ralena_supper_whisper','ralena_supper_whisper_soft'];
+  // Natural breaks in take 11. The voice never starts midway through an effort.
+  const pushes=[.12,1.26,2.10,3.19,4.21,6.43,7.03];
   function create(island){
     const voices=[],people=[],crowd=villagers(),pale=[],town=c117Dna('Mira Vale');
     let set,clock=0,index=-1,local=0,started=false,finished=false,closed=false,source,anchor,startedAt,spoken=0,caption='',shot='',error='';
+    let prelude=6,drive=0,stride=0,force=0,stillFor=0,released=-1,pushed=false,nextBeat=0,beats=0,
+        efforts=0,breathing=false,whisper='',played=0,skipped=false;
+    const layers=[],active=new Set();
+    function sound(i,gain=1,offset=0,length=0){
+      if(document.hidden||!S.volume||!layers[i]||AC.state!=='running')return;
+      const node=AC.createBufferSource(),vol=AC.createGain();
+      vol.gain.value=gain;node.buffer=layers[i];node.connect(vol);vol.connect(master);
+      node.onended=()=>{active.delete(node);node.disconnect();vol.disconnect()};
+      active.add(node);played|=1<<i;
+      if(length)node.start(0,offset,length);else node.start(0,offset);
+      return node;
+    }
+    function stopLayers(){for(const node of active)node.stop();active.clear();breathing=false}
+    function prime(){
+      if(!S.volume||closed||layers.length)return;
+      audioInit();if(!AC||typeof AC.createGain!=='function')return;
+      layers.length=extras.length;
+      for(const [i,name] of extras.entries()){
+        fetch('audio/voice/ralena-ptsd/'+name+'.mp3').then(r=>{
+          if(!r.ok)throw Error(name+' HTTP '+r.status);
+          return r.arrayBuffer();
+        }).then(a=>AC.decodeAudioData(a)).then(buf=>{if(!closed)layers[i]=buf}).catch(e=>{error=e.message});
+      }
+    }
+    function whisperAtTable(){
+      const hard=released<0&&!skipped;
+      whisper=hard?'bitter':'guilty';sound(hard?6:7);
+    }
+    function pulse(g,strong,ms){
+      if(g&&S.haptics!==false&&typeof rumble==='function')rumble(strong,.11,ms);
+    }
+    function perform(old,g){
+      const t=clock,dt=Math.max(0,t-old);
+      if(!dt)return;
+      if(old<4.15&&t>=4.15)sound(1,.68);
+      const running=t>=11.65&&t<24.4,resist=t>=25&&t<69&&released<0;
+      const k=running||resist?drive:0;
+      force+=(k-force)*(1-Math.exp(-dt*7));
+      if(running){
+        stride+=dt*force*13.7;
+        if(force>.21&&!breathing){
+          breathing=sound(2,.48);if(breathing)breathing.loop=true;
+        }
+      }
+      if(breathing&&(!running||force<.15)){breathing.stop();breathing=false}
+      if((running||resist)&&t>=nextBeat){
+        nextBeat=t+.74-.27*force;beats++;pulse(g,.09+.27*force,72);
+      }
+      if(resist){
+        if(k>.22){
+          stillFor=0;
+          if(!pushed){
+            const i=efforts++%6;
+            sound(3,.28+.46*k,pushes[i],pushes[i+1]-pushes[i]);
+            pulse(g,.36*k,115);
+          }
+        }else if(t>=29){
+          stillFor+=dt;
+          if(stillFor>=1.65){released=t;sound(4,.66);pulse(g,.2,58)}
+        }
+        pushed=k>.22;
+      }
+      if(released>=0&&old<released+.37&&t>=released+.37)pulse(g,.2,58);
+    }
     const make=(who,dna,age)=>{
       const a={who,dna,age,x:0,y:0,z:0,yaw:0,anim:0,mvf:0,spd:0,k:0,seed:people.length*.71};
       people.push(a);return a;
     };
     const islandWear=(dna,age,married=true)=>Object.assign(dna,{islandBorn115:true,hhOriginalWear:true,hhOriginalMarried:married,
       hhOriginalRole:'walker',hhOriginalAge:age,mix118:0,out:originalWearPlainOutfits()});
-    const younger=Math.max(19,town.age-18);
+    const younger=32;
     const ralena=make('Ralena',islandWear({...town.dna,hair:{...town.dna.hair,col:0},uid:991700},younger),younger);
     const kin=(id,sex)=>castDNA112('memory.'+id,sex,{skinRGB:town.dna.skinRGB});
     const father=make('Husband',kin('father','m'),27),raider=make('Raider',castDNA112('memory.raider','m'),34);
@@ -168,7 +252,7 @@ HH.ralenaMemory=(()=>{
       }catch(e){error=e.message}
       finally{pending.delete(i)}
     }
-    function warm(){scout();load(0);load(1)}
+    function warm(){scout();prime();load(0);load(1)}
     function silence(){if(source){source.stop();source.disconnect();source=null}}
     function play(){
       silence();
@@ -177,20 +261,29 @@ HH.ralenaMemory=(()=>{
       startedAt=AC.currentTime;anchor=local;source.start(0,local);spoken|=1<<index;
     }
     function visibility(){
-      if(!started||finished)return;
-      if(document.hidden){silence();water.pause()}
-      else {play();water.play().catch(()=>{})}
+      if(!started||closed)return;
+      if(document.hidden){silence();stopLayers();water.pause()}
+      else if(!finished){play();water.play().catch(()=>{})}
     }
     document.addEventListener('visibilitychange',visibility);
     function begin(){
       // Test harnesses may jump from preparation directly to the first shot.
       while(!set){const q=search.next();if(q.done)set=q.value}
-      started=true;index=0;load(0);load(1);play();
+      started=true;prime();load(0);load(1);sound(0,.72);
       foam.x=set.x-set.u*9;foam.z=set.z-set.v*9;
       water.play().catch(()=>{});
     }
-    function step(dt){
+    function step(dt,g,press=false){
       if(finished||document.hidden)return;
+      drive=press?1:clamp((-(g?.axes?.[1]||0)-.18)/.82,0,1);
+      if(prelude>0){
+        if(!(played&1)&&layers[0]&&prelude>4)sound(0,.72,6-prelude);
+        prelude=Math.max(0,prelude-dt);
+        if(!(played&32)&&prelude<=4.7&&prelude>2)sound(5,.8,4.7-prelude);
+        if(prelude>0)return;
+        index=0;play();return;
+      }
+      const lastClock=clock;
       // Bluetooth handoffs and audio interruptions can suspend a visible
       // scene. Keep the captions moving and rejoin the take at this offset.
       if(source&&AC.state!=='running')silence();
@@ -200,9 +293,10 @@ HH.ralenaMemory=(()=>{
       if(local>=clips[index][1]){
         clock-=local-clips[index][1];local=0;silence();
         voices[index]=null;
-        if(++index>=clips.length){finished=true;return}
+        if(++index>=clips.length){finished=true;stopLayers();water.pause();return}
         load(index+1);play();
       }
+      perform(lastClock,g);
       surf.vol=.09+.1*ramp(clock,10,24)-.13*ramp(clock,73,82);
       const lines=clips[index][3];caption='';
       for(const cue of lines)if(local>=cue[0])caption=cue[1];
@@ -217,12 +311,32 @@ HH.ralenaMemory=(()=>{
       C117.cast.push(p);
     }
     const eye={},still={dead:true,lid:1};
+    const morning={...night,tod:.55,sunF:.6,amb:.44,lens16:.86,marine16:{near:4,far:30,color:[.72,.53,.39]}};
+    const hull={};
     function frame(h){
       const t=clock;
       for(const e of crowd)C117.hid.push(e);
-      const run=ramp(t,11.65,24.4),haul=ramp(t,30,69),reach=ramp(t,25.2,29);
-      const f=-6.35+run*9.28-haul*9.73+.16*reach*sin(t*3.1)*(1-ramp(t,55,71));
-      put(ralena,0,f,0,t<11.65?'witness16':t<24.4?null:'wrench16',t>=11.65&&t<24.4?3.6:0);
+      if(prelude>0){
+        const u=6-prelude;
+        put(ralena,-.68,5,-1.44,'expecting16');put(father,.62,5.08,1.51,'laugh16');
+        ralena.k=father.k=u;
+        HH.encounterTakes.face(father,'happy',u,.86,0);
+        HH.encounterTakes.face(ralena,'happy',u,.55,0);
+        point(hull,0,6.5);
+        c117Put('canoe18',c117TRS(hull.x,hull.y-.12,hull.z,set.a+PI/2));
+        lens('canoe',-.97,2.42+(S.reduce?0:.36*ramp(u,0,6)),1.29,.02,5,1.13);
+        c117Light(eye.x,eye.y+.48,eye.z,4,amber,1.16,false);
+        return morning;
+      }
+      const since=released<0?-1:t-released;
+      gesture.rest=ramp(since,.54,2.05);
+      gesture.tap=since>=0&&since<.74?sin(since*PI/.37)**2:0;
+      gesture.force=force;
+      const run=ramp(t,22.9,25.4),haul=ramp(t,30,69),reach=ramp(t,25.2,29);
+      const f=-6.35+run*9.28-haul*9.73+.28*force*reach*(1-ramp(t,69,72))-.22*gesture.rest;
+      put(ralena,0,f,0,t<11.65?'witness16':t<24.4?null:'wrench16',t>=11.65&&t<24.4?4.22*force:0);
+      if(t>=11.65&&t<24.4){ralena.anim=stride;ralena.chase16=force>.35}else ralena.chase16=false;
+      // The sand slips under her feet. Running changes the stride but never closes the gap.
       put(father,0,6.1,PI+.18,'loss16');
       HH.encounterTakes.face(ralena,t<58?'scared':'sad',t,t>4?.96:.6,0);
       if(ralena.face&&ralena.talk)ralena.face.jaw=(t>4.9&&t<73?.86:.35)*(.66+.34*sin(t*16));
@@ -251,7 +365,8 @@ HH.ralenaMemory=(()=>{
       }
       // Match her lifted hand at supper to the hand she raises here.
       const guide=S.reduce?0:1;
-      if(t<2.65)lens('witness',.18,-6.02,1.38,0,6.1,.93);
+      if(since>=0&&since<2.7)lens('safe',-1.19,f+1.67,1.32,-.13,f,1.05);
+      else if(t<2.65)lens('witness',.18,-6.02,1.38,0,6.1,.93);
       else if(t<5.4)lens('blade',1.13-.21*guide*ramp(t,2.65,5.4),4.95,1.38,0,6.1,1.2);
       else if(t<9.5)lens('shock',-.25,f+.98-.25*guide*ramp(t,5.4,9.5),1.36,0,f,1.36);
       else if(t<13.3)lens('fall',-.52,f-.81,1.34,0,6.1,.44);
@@ -278,11 +393,14 @@ HH.ralenaMemory=(()=>{
     }
     // Jessie, 20 Dec: a long hold of Y skips the memory. It ends as if the last take had played,
     // so the supper picks up at Ralena's refusal exactly as it does after the full memory.
-    function skip(){if(!started||finished)return;finished=true;silence();water.pause();caption=''}
-    function close(){closed=true;clearTimeout(job);water.pause();silence();document.removeEventListener('visibilitychange',visibility);voices.length=0}
-    return {warm,begin,step,frame,close,skip,get text(){return caption},get name(){return clips[index]?.[2]},
+    function skip(){if(!started||finished)return;skipped=true;finished=true;index=clips.length;stopLayers();silence();water.pause();caption=''}
+    function close(){closed=true;stopLayers();layers.length=0;clearTimeout(job);water.pause();silence();document.removeEventListener('visibilitychange',visibility);voices.length=0}
+    return {warm,begin,step,frame,close,skip,whisperAtTable,
+      get result(){return skipped?'skipped':released<0?'fought':'yielded'},
+      get prompt(){return clock>=11.65&&clock<24.4?'Run to Avela':clock>=25&&clock<69&&released<0?'Struggle · release to let go':''},
+      get text(){return caption},get name(){return clips[index]?.[2]},
       get active(){return started&&!finished},get started(){return started},
-      trace(){return {index,local,clock,shot,spoken,set,ready,peak,error}}};
+      trace(){return {index,local,clock,shot,spoken,set,ready,peak,error,prelude,force,stride,efforts,released,beats,whisper,played,skipped}}};
   }
   return {create,clips};
 })();

@@ -98,7 +98,11 @@ HH.firstNight=(()=>{
       closed=true;stopSupperClock();meal?.close();island.close();clearTimeout(timer);score.pause();wrap.remove();
     }
     function supper(){
-      scene('The crisp edge','Mother','“I saved you the other end.”\n\nShe’s wrapped it in a leaf. Her thumb keeps folding the same corner.','warm',[
+      const sharp=story.supperReply16==='sharp',quiet=story.supperReply16==='silent';
+      const edge=sharp?'Mother folds the leaf over the bread. Once. Twice. I wait for her to answer. She slides it across the table without looking up.':
+        quiet?'She puts the crisp edge by my hand. I turn it over. On the underside, her thumb has left a little hollow.':
+        '“I saved you the other end.”\n\nShe’s wrapped it in a leaf. Her thumb keeps folding the same corner.';
+      scene('The crisp edge',sharp||quiet?'Lisuna':'Mother',edge,sharp?'grief':'warm',[
         ['Wrap half for Aulinai.',()=>{story.bread=true;reply()}],
         ['Give Mother the other half.',reply]
       ]);

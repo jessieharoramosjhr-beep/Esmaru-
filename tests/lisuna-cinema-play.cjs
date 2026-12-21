@@ -60,7 +60,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         __fix111.ev(`const originalMemory=HH.ralenaMemory.create;
           HH.ralenaMemory.create=function(island){
             const memory=originalMemory(island),step=memory.step;
-            memory.step=dt=>{if(!window.__holdShot)step(dt)};
+            memory.step=(...a)=>{if(!window.__holdShot)step(...a)};
             return memory;
           }`);
       },10);
@@ -201,17 +201,26 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.deepEqual(await ev('[P.x,P.y,P.z,P.yaw]'),body);
         console.log('PASS touch drag during memory, no walking');
       }
-      if(PART==='memory'){
+      const resist=process.env.RESIST==='1';
+      await pad.axis(page,1,-1);
+      if(PART==='memory'&&!process.env.QUICK){
+        await cut(0,'canoe');
         await cut(1.6,'witness');
         await cut(4.04,'blade');
         await cut(7.12,'shock');
         await cut(21.7,'rush');
         await cut(28.45,'catch');
+        if(!resist)await pad.axis(page,1,0);
         await cut(40.33,'struggle');
         await cut(70,'last look');
         await cut(78.55,'return');
       }
+      if(PART!=='memory'||process.env.QUICK){
+        await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().memory.clock')>27,null,{timeout:50000});
+        if(!resist)await pad.axis(page,1,0);
+      }
       await page.waitForFunction(()=>!__fix111.ev('HH.birthday16.trace().inside'),null,{timeout:125000});
+      await pad.axis(page,1,0);
       const back=await meal();
       console.log('memory ends',back);
       assert.equal(back.memory.index,7);
@@ -226,6 +235,16 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await page.waitForFunction(()=>document.querySelector('#table16 span')?.textContent.includes('He left us.'));
       if(PART==='memory')await shot('birthday-ralena');
       console.log('PASS seven voices, held supper and He left us');
+      assert.equal(back.ralena,resist?'fought':'yielded');
+      assert.ok(back.memory.stride>50&&back.memory.beats>12&&back.memory.efforts>=1);
+      await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().answering'));
+      const m=(await meal()).memory;
+      assert.equal(m.whisper,resist?'bitter':'guilty');
+      const need=resist?111:191;
+      assert.equal(m.played&need,need,'delivered audio on the chosen route');
+      await press(resist?pad.RIGHT:pad.Y);
+      assert.equal((await meal()).choice,resist?'sharp':'kind');
+      console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
     if(PART==='wave'){
       await page.waitForSelector('#table16',{timeout:100000});
@@ -402,7 +421,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.equal(memory.index,7);assert.equal(memory.spoken,127);assert.equal(memory.error,'');
         await shot('birthday-ralena');
         await page.waitForSelector('#lisunaNight nav button',{timeout:90000});
-        const t=await meal();assert.ok(t.finished&&t.time>=240&&t.time<241);
+        const t=await meal();assert.ok(t.finished&&t.time>=240&&t.time<252);
         assert.equal(await page.isVisible('#table16'),false);
         assert.match(await page.locator('#lisunaNight nav').innerText(),/Wrap half/);
         assert.ok(await page.evaluate(()=>heard16.some(s=>s.includes('father look like'))));

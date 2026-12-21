@@ -43,8 +43,7 @@ HH.birthday16=(()=>{
     [207,4,'I try to picture him, but I always get your face.'],
     question,
     refusal,
-    [230,0,'He left us.'],
-    [238,0,'Here. Give me your plate.']
+    [230,0,'He left us.']
   ];
   const questionIndex=script.indexOf(question);
   const replies=[
@@ -137,19 +136,35 @@ HH.birthday16=(()=>{
       #table16 b{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));font:600 12px system-ui;letter-spacing:.06em;padding:8px 12px;border-radius:5px;background:#150e0999;border:1px solid #c9b19355;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;opacity:.55;overflow:hidden}
       #table16 b::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:#f3c590}
       #table16 b.on{opacity:1}
+      #table16 #reply16{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:4%;width:92%;text-align:center}
+      #table16 #reply16 button{position:static;transform:none;margin:2px;white-space:normal}
+      #table16.answering output{bottom:max(26%,110px)}
+      #table16 button{touch-action:none}
+      @media(max-width:670px){#table16 #reply16 button{font-size:12px;padding:7px}}
     </style><i></i><output><small></small><span></span></output><button></button><b></b>`;
     wrap.parentElement.append(ui);
+    const answers=document.createElement('div');
+    answers.id='reply16';answers.hidden=true;
+    answers.innerHTML='<button>Y · Ena, inu. (Yes, Mama.)</button><button>→ · You never tell me anything.</button><button>B · Say nothing</button>';
+    ui.append(answers);
     const button=ui.querySelector('button'),by=ui.querySelector('small'),words=ui.querySelector('span');
     // Jessie, 20 Dec: hold Y for ten seconds to skip the supper to Ralena's memory, and again to skip the
     // memory. A tap of Y still talks or eats. Keyboard: hold E, Space or Enter. Touch: hold the corner chip.
     const SKIP=10,hint=ui.querySelector('b');
     let held=0,needUp=false,keyHold=false,touchHold=false,hintText='',hintP=-1;
+    let pushing=false,finger=false,whispered=false,choice='',choiceAt=0,queued='';
+    const options=['kind','sharp','silent'];
+    for(let i=0;i<3;i++)answers.children[i].onclick=()=>{queued=options[i]};
+    button.onpointerdown=e=>{if(memory.active){finger=true;button.setPointerCapture(e.pointerId);e.stopPropagation()}};
+    button.onpointerup=button.onpointercancel=button.onlostpointercapture=()=>{finger=false};
+    const reset=()=>{pushing=finger=touchHold=keyHold=false};
+    addEventListener('blur',reset);
     const keyDown=e=>{if(['Enter','Space','KeyE'].includes(e.code))keyHold=true};
-    const keyUp=e=>{if(['Enter','Space','KeyE'].includes(e.code))keyHold=false};
+    const keyUp=e=>{if(e.code==='KeyW')pushing=false;if(['Enter','Space','KeyE'].includes(e.code))keyHold=false};
     addEventListener('keydown',keyDown);addEventListener('keyup',keyUp);
     hint.onpointerdown=e=>{touchHold=true;e.preventDefault()};
     hint.onpointerup=hint.onpointercancel=hint.onpointerleave=()=>{touchHold=false};
-    function unhook(){removeEventListener('keydown',keyDown);removeEventListener('keyup',keyUp)}
+    function unhook(){removeEventListener('blur',reset);removeEventListener('keydown',keyDown);removeEventListener('keyup',keyUp)}
     function showHint(text,p){
       if(hint.hidden!==!text)hint.hidden=!text;
       if(text!==hintText){hintText=text;hint.textContent=text}
@@ -172,13 +187,13 @@ HH.birthday16=(()=>{
       showHint(where&&((g||!navigator.maxTouchPoints?'Hold Y · ':'Hold · ')+where),where?Math.min(1,held/SKIP):0);
       if(where&&held>=SKIP){
         held=0;needUp=true;
-        if(memory.active)memory.skip();else toMemory();
+        if(memory.active){memory.skip();backAtTable()}else toMemory();
         return true;
       }
       return false;
     }
     const article=wrap.querySelector('article');article.style.display='none';
-    wrap.style.pointerEvents='none';button.onclick=()=>{pending=true};
+    wrap.style.pointerEvents='none';button.onclick=()=>{if(!memory.active)pending=true};
     island.place(seat,centre);island.observeScene(v);
     function say(id,line,duration){
       who=id;until=time+duration;by.textContent=names[id];words.textContent=line;
@@ -215,6 +230,10 @@ HH.birthday16=(()=>{
             c.k=.72*(1-fall);c.look=.33*(1-fall)-.48*ease((time-228)/2);
             c.tilt=-.14*(1-fall)-.17*ease((time-229)/2);
           }
+          if(angry&&story.ralena16==='yielded'){
+            c.look+=.42*ease((time-229)/2);c.tilt-=.13;
+          }
+          if(angry&&time>=229)HH.encounterTakes.face(c,story.ralena16==='fought'?'mad':'sad',time-229,.63,0);
           c117Put('cup',c117TRS(x-.205,y+.628,z-.28,.18));
         }else if(off<0)c.held=cup;
       }
@@ -240,21 +259,48 @@ HH.birthday16=(()=>{
       if(i===4)return taken<3&&time-lastAction>=1.85;
       return time<188&&(!guest[i]||time<guest[i].leave)&&(!reply||answer!==i);
     }
+    function backAtTable(){
+      story.ralena16=memory.result;
+      island.observeScene(v);silent=false;reset();button.hidden=true;
+      words.textContent=by.textContent='';pending=false;who=-1;
+      for(const s of sounds)s.audio.play().catch(()=>{});
+    }
+    function replyToMother(b,prev){
+      if(!whispered){
+        whispered=true;memory.whisperAtTable();
+        say(0,'Veiso si.    Because of you.',3.25);
+      }
+      if(time<236.5)return;
+      if(!choice){
+        answers.hidden=false;ui.classList.add('answering');
+        const pressed=i=>b[i]&&!prev[i];
+        choice=queued||(pressed(15)?'sharp':pressed(3)||pressed(0)?'kind':pressed(1)||time>=246?'silent':'');
+        if(!choice)return;
+        choiceAt=time;story.supperReply16=choice;
+        answers.hidden=true;ui.classList.remove('answering');
+        if(choice==='sharp')say(4,'You never tell me anything.',3.7);
+        if(choice==='kind')say(4,'Ena, inu.    Yes, Mama.',2.9);
+      }
+    }
     function step(g,b,prev,dt){
       if(finished)return;
       if(skipInput(b,dt,g))return;
       const lookDt=Math.min(.18,dt);
       if(memory.active){
-        island.observeInput(g,lookDt);memory.step(dt);
+        island.observeInput(g,lookDt);memory.step(dt,g,pushing||finger);
+        const prompt=memory.prompt;
+        button.disabled=false;button.hidden=!prompt;
+        if(prompt){
+          const label=g?'↑ Left stick · '+prompt:navigator.maxTouchPoints?'Hold · '+prompt:'W · '+prompt;
+          if(button.textContent!==label)button.textContent=label;
+        }
         if(memory.active){
           if(words.textContent!==memory.text)words.textContent=memory.text;
           const speaker=memory.text?memory.name:'';
           if(by.textContent!==speaker)by.textContent=speaker;
           return;
         }
-        memory.close();island.observeScene(v);silent=false;
-        words.textContent=by.textContent='';pending=false;who=-1;
-        for(const s of sounds)s.audio.play().catch(()=>{});
+        backAtTable();
         return;
       }
       if(time<145&&time+dt>=145)memory.warm();
@@ -285,6 +331,7 @@ HH.birthday16=(()=>{
         if(line===refusal)island.mix.hit(centre);
         say(speaker,text,line===question?silenceAt-question[0]:Math.min(6.6,2.2+text.length*.051));
       }
+      if(time>=233.15)replyToMother(b,prev);
       let best=.965;focus=-1;
       const pitch=v.pitch-.069,cp=Math.cos(pitch),fx=-Math.sin(v.pan)*cp,fz=-Math.cos(v.pan)*cp,fy=Math.sin(pitch);
       for(let i=0;i<6;i++){
@@ -314,15 +361,24 @@ HH.birthday16=(()=>{
       button.hidden=!label;
       if(button.textContent!==label)button.textContent=label;
       button.disabled=!can;
-      if(time>=240&&!reply){
+      if(choice&&time-choiceAt>=4.5&&!reply){
+        memory.close();
         finished=true;unhook();ui.remove();article.style.display='';
         island.observeScene(null);wrap.style.pointerEvents='';
         by.textContent=words.textContent='';done();
       }
     }
-    return {step,seat,look:v,get quiet(){return silent},get remembering(){return memory.active},background(h){stage(h,true)},key(e){if(!e.repeat&&['Enter','Space','KeyE'].includes(e.code)){pending=true;return true}return false},
+    return {step,seat,look:v,get quiet(){return silent},get remembering(){return memory.active},background(h){stage(h,true)},key(e){
+        if(e.code==='KeyW'&&memory.active){pushing=true;return true}
+        if(!answers.hidden&&!e.repeat){
+          if(e.code==='ArrowRight'||e.code==='KeyR')queued='sharp';
+          else if(e.code==='Escape'||e.code==='KeyB')queued='silent';
+          else if(['KeyE','Enter','Space'].includes(e.code))queued='kind';
+          if(queued)return true;
+        }
+        if(!e.repeat&&['Enter','Space','KeyE'].includes(e.code)){pending=true;return true}return false},
       close(){unhook();memory.close();ui.remove();for(const sound of sounds)sound.audio.pause()},
-      trace(){return {time,focus,taken,cue,who,asked,silent,held,skipped:!!story.birthdaySkipped,pan:v.pan,pitch:v.pitch,finished,gaze:{...gaze},memory:memory.trace(),inside:memory.active}}};
+      trace(){return {time,focus,taken,choice,answering:!answers.hidden,ralena:story.ralena16,cue,who,asked,silent,held,skipped:!!story.birthdaySkipped,pan:v.pan,pitch:v.pitch,finished,gaze:{...gaze},memory:memory.trace(),inside:memory.active}}};
   }
   return {start,script};
 })();

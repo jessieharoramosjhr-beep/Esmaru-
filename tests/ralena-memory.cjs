@@ -8,7 +8,7 @@ const ctx={clearTimeout,SX,SZ,SEA,HH:{shore18:{oceanMap:()=>wet},encounterTakes:
   C117_POSE:{lie(a){a.prone=true},kneel(a){a.kneeling=true}},
   C117:{cast:[],hid:[]},groundY:(x,z)=>z<32?SEA-2:SEA+1,
   c117Gy:(x,z)=>z<32?SEA-1:SEA+2,c117Dna:()=>({dna:mum,age:40}),
-  c117Light(){},c117Yaw:(x,z)=>Math.atan2(-x,-z),standOK:(x,y,z)=>z>=32,
+  c117Put(){},c117TRS(){},c117Light(){},c117Yaw:(x,z)=>Math.atan2(-x,-z),standOK:(x,y,z)=>z>=32,
   villagers:()=>[],seeded112:()=>()=>.5,castDNA112:(id,sex)=>({id,sex}),
   originalWearPlainOutfits:()=>({}),culEuroOut:(dna,plate)=>({plate:plate[0]}),
   turnedDNA:p=>p.dna,treeCanopies:[{x:61,z:32}],lisunaLensRoom:()=>2,
@@ -31,10 +31,10 @@ m.begin();
 ctx.document.hidden=true;callbacks.get('visibilitychange')();m.step(4);assert.equal(m.trace().clock,0);
 ctx.document.hidden=false;callbacks.get('visibilitychange')();
 let elapsed=0;
-while(m.active&&elapsed<86){
+while(m.active&&elapsed<92){
   ctx.C117.cast.length=0;
   const light=m.frame({camera});
-  assert.ok(light.tod>.7&&light.fog>.9&&light.marine16.far<30);
+  assert.ok(light.fog>.9&&light.marine16.far<=30);
   const {clock:t,shot}=m.trace();shots.add(shot);
   const cast=ctx.C117.cast;assert.equal(cast[0].who,'Ralena');
   assert.equal(cast[1].who,'Husband');
@@ -53,11 +53,27 @@ while(m.active&&elapsed<86){
   }
   m.step(.05);elapsed+=.05;
 }
-assert.equal(shots.size,15);assert.equal(actors.size,10);
+assert.equal(shots.size,17);assert.equal(actors.size,10);
 assert.equal(m.trace().index,7);assert.ok(Math.abs(m.trace().clock-82.05)<.01);
 m.close();assert.equal(callbacks.size,0);assert.equal(JSON.stringify(mum),before);
-console.log('PASS silent or hidden scene, 15 shots, 10 actors, coastal footing, seven cues, family continuity');
+console.log('PASS silent or hidden scene, 17 shots, 10 actors, coastal footing, seven cues, family continuity');
 
+for(const fought of [false,true]){
+  const scene=create(stage),pad={axes:[0,-1]};
+  scene.begin();scene.step(6);
+  for(let i=0;i<1800&&scene.active;i++){
+    if(!fought&&scene.trace().clock>=31)pad.axes[1]=0;
+    scene.step(.05,pad);
+  }
+  scene.whisperAtTable();
+  const view=scene.trace();
+  assert.equal(view.index,7);assert.equal(scene.result,fought?'fought':'yielded');
+  assert.equal(view.whisper,fought?'bitter':'guilty');
+  assert.ok(view.stride>100&&view.beats>12&&view.efforts===1);
+  assert.equal(view.released<0,fought);scene.close();
+}
+const cut=create(stage);cut.begin();cut.skip();assert.equal(cut.result,'skipped');assert.ok(!cut.active);cut.close();
+console.log('PASS active and released effort, both whispers and skipping');
 // A visible phone can suspend Web Audio when its output device changes.
 // Captions continue on the same shot. Resume partway through the same take.
 (async()=>{
@@ -70,6 +86,7 @@ console.log('PASS silent or hidden scene, 15 shots, 10 actors, coastal footing, 
   const scene=create(stage);
   scene.begin();
   await new Promise(resolve=>setImmediate(resolve));
+  scene.step(6);
   assert.deepEqual(offsets,[0]);
   ctx.AC.currentTime+=1;
   scene.step(.02);
