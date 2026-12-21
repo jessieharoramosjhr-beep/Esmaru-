@@ -29,3 +29,7 @@ Full desktop RESIST=1 passed through the bitter whisper and sharp reply with no 
 ### Test timing
 
 Do not let a software-rendered screenshot of the supper swallow the nine-second reply window. QUICK skips this still, and the full shot list holds the table only while capturing it. Production timing is unchanged. The archive, controller guide and recording notes now point to the live behavior. Local tests/ralena-memory.cjs, don-alvaro-retopo.cjs and pet-rigs.cjs passed.
+
+### Skip verified · research ready
+
+PART=skip passed on the rebuilt bundle with no page errors. Short Y talks to Ralena, holding across the transition cannot skip a second time and the second distinct hold returns to her refusal. Desktop reference frames are in qa/lisuna-cinema. The phone replay now taps Ralena and passes touch drag. Check complete soft and hard logs before releasing. Background reading for the next stage is in [Open days sources](plans/OPEN-DAYS-SOURCES.md). No open-days gameplay belongs in the memory release.
