@@ -285,3 +285,18 @@ be fetched from this session.
 7. Do the first-three-days harsh acts (sharp words, a shove, the lamp left dark on night one) seed it too, or only the
    left kill, as decided?
 8. Stage names: plain English in code and docs, with *olsamel* for the last? Any on screen at all, or never named?
+9. **NEW from Jessie, 21 Dec: a route where Lisuna ends up with Mateo.** "I want one of the routes or one of the endings
+   ... for her to be able to end up with Mateo ... I don't want that to be every ending." Asked whether her dealings with
+   the Castilians are a good way to bring them together. Not decided yet; the proposal below waits on her answer.
+   - [G] Proposed: the deals are the doorway, not the price. Mateo is the Castilian she deals with most, so time together
+     comes out of the same choices. Being close to him must not force the betrayal: the strongest version is a route
+     where she is with him AND stays Kept, so the player feels the pull between him and her people every day.
+   - [G] He is living under a dead man's name (docs/THE-WEIGHT-OF-A-NAME.md). She could be the one person who learns he
+     is Mateo, not Álvaro: her secret to keep or to use. That is her power over him, and it keeps the two of them equal.
+   - [G] Optional and nurtured by time together, the way Rockstar describes GTA 6's Jason and Lucia
+     (docs/ROCKSTAR-STANDARD.md, [S] TechRadar); unlike that, this one can fail or end.
+   - [S, to source in docs] Unions between island women and Castilian settlers did happen after the conquest (the
+     genetic studies of Canarian maternal lines, Fregel et al.). It needs the care CLAUDE.md asks for: the power is
+     not equal in 1495, and the game must show what it costs her and her people, not make it a reward.
+   - Still to ask: does being with him always cost her something with her people, or can a kind route bring him toward
+     them instead?
