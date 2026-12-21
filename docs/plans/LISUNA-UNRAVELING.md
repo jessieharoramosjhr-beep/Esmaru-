@@ -276,7 +276,11 @@ be fetched from this session.
    asshole"). A player who stays at least decent keeps those doors open.
    [G] So: anyone whose view of her is high enough is someone she can tell (people16 warmth and trust over a threshold).
    Telling is what pulls her back; it costs nothing extra on its own.
-5. After the betrayal, does anyone still love her openly (Asha? Ivo?), or does everyone change?
+5. **After a point of no return, who still loves her: ANSWERED by Jessie, 21 Dec. Only her mother.** "Her mother's the
+   only one that is going to be able to see her the same. Everybody else, they're close to her because they're her
+   people, but they are not necessarily related. They have no connection to her besides the fact that this is the one
+   that betrayed them." So Ralena keeps her warmth (her trust may still fall; that is hers to play). Everyone else turns,
+   including the people who loved her most.
 6. Should the stages ever touch Eagle Eye's colours (family outlines, tracks)? Or keep Eagle Eye clean?
 7. Do the first-three-days harsh acts (sharp words, a shove, the lamp left dark on night one) seed it too, or only the
    left kill, as decided?
