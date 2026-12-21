@@ -94,17 +94,17 @@ Everything else about the stages stays indirect (body, thoughts, people, the eye
     - **Selling kills [S Jessie, 21 Dec]:** "She could sell, especially to people within her own people, or she could
       sell to Castilians. But if she starts to kill a whole bunch of the animals there for money, that's obviously not
       gonna look good either."
-      - [G, advised] Selling widens need to the people who eat what she sells: a hunter feeding other hearths is doing
-        what a hunter is for. Past what her buyers actually eat, killing for money counts like any other excess: toward
-        the 600, down inside, the eye's animals toward red.
-      - [G] **To her own people:** trade or gift between hearths. Feeding others is already a pull back (*molnoma*, to
-        feed, section 2); a fair trade can be too. Overcharging, or flooding the village with more than it can eat, is
-        not.
-      - [G] **To the Castilians:** it pays better (coin, goods, standing) and it feeds the people taking the island. Her
+      - **Correction [S Jessie, 21 Dec]:** "No, it does count against her, she sells." So a kill she sells is not a food
+        kill: it counts toward the 600 and pushes her down inside, whoever buys it. (An earlier advised line here said
+        selling widened her need; Jessie rejected it.)
+      - [G] Feeding is still separate: meat she gives to her own household, or freely to another hearth to eat, stays
+        within need (*molnoma*, to feed, section 2). Open: whether a trade with her own people counts the same as a sale
+        to the Castilians.
+      - [G] **To the Castilians:** it pays better (coin, goods, standing) and feeds the people taking the island. Her
         people see it, through witnesses and word of mouth, as a small deal (§8 item 1): respect and trust fall, but it
         can be come back from. Selling them where the herds are is the guided raid above, not a sale.
       - [G] **How it shows:** her people comment on the meat in Castilian pots; the herds thin and get warier; the eye
-        turns them red as the excess grows.
+        turns them red as her kills for sale add up.
       - Not built. Gaps: no economy for meat exists yet (prices, who buys, how much a hearth or a camp eats); no source
         checked on Keilan or Canarian trade in meat. Decide with Jessie before building.
     - [G] **Extinction:** each animal kind on the island has a finite number (the guaniles, Oren's herd, the ember
