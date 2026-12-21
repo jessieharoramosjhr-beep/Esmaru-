@@ -250,8 +250,16 @@ be fetched from this session.
    depending on how the player plays, but it should be her basically making deals with the Castilians without her
    people. Like basically her speaking for them." So the point of no return is not one scripted beat. It is
    player-driven: the first time she makes a deal with the Castilians on her people's behalf, without them. Until then
-   she can be pulled back. [G] Still to design: which deals count (trade, a truce, information, a person, ground, water),
-   and whether a small deal crosses the line or only one that commits the Keilan.
+   she can be pulled back.
+   **Jessie, later the same day: how big the betrayal is decides it.** "If she gives up the location and they're already
+   being persecuted, then that is a point of no return. But if it's just something small, they're all gonna look down on
+   her, but it's not necessarily like she can't go back from it." So:
+   - **A grave betrayal** (giving up where her people are while they are being hunted, and anything of that weight) is the
+     point of no return.
+   - **A small deal or betrayal** costs her people's view of her (respect and trust fall across the village) but can be
+     come back from.
+   [G] Still to design: the list of deals by weight (a little information, trade, a truce, water, ground, a person, a
+   hiding place).
 2. **Can a player avoid it? ANSWERED by the same reply.** Yes. It depends on how the player plays, so a player who never
    speaks for her people to the Castilians stays reversible to the end.
 3. Does killing her own people later have its own point of no return, or only the betrayal?
