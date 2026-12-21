@@ -387,5 +387,5 @@ HH.birthday16=(()=>{
       close(){unhook();memory.close();ui.remove();for(const sound of sounds)sound.audio.pause()},
       trace(){return {time,focus,taken,choice,answering:!answers.hidden,ralena:story.ralena16,cue,who,asked,silent,held,skipped:!!story.birthdaySkipped,pan:v.pan,pitch:v.pitch,finished,gaze:{...gaze},memory:memory.trace(),inside:memory.active}}};
   }
-  return {start,script};
+  return {start,script,clearing};
 })();

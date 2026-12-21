@@ -683,7 +683,7 @@ HH.lisunaDays=(()=>{
       },r=>{
         open?.watch?.stop();
         wood?.close(!r||r==='begin');
-        if(r==='mill')return HH.mothersStone16.play(ctx,L.start,stage,view,()=>{open.save();free(id,true)});
+        if(r==='mill')return HH.mothersStone16.play(ctx,HH.birthday16.clearing(L.start),stage,view,()=>{open.save();free(id,true)});
         if(r==='seen'){
           const again=skip=>{
             if(skip){prep.flags.skipWatch=true;prep.route=''}

@@ -19,6 +19,15 @@ HH.mothersStone16=(()=>{
     A.ra=.48+.19*push;A.rf=.68-.27*push;A.rz=.14+.27*across;
     A.la=.44;A.lf=.72;A.lz=-.2;
   };
+  // A hand mill needs a swept patch. Bracken instances aren't terrain
+  // cells and can otherwise pass through the actors and the rotating peg.
+  const add=ib82Add;
+  ib82Add=function(name,x,y,z){
+    const q=C117.stage?.quern;
+    if(q&&C117.depth&&Math.abs(x-q.x)<2.3&&Math.abs(z-q.z)<2.4&&
+      (name==='fern820'||name.startsWith('brack')||name.startsWith('grass')))return;
+    return add.apply(this,arguments);
+  };
   function setting(q,a,k,speaker){
     const y=c117Gy(q.x,q.z),x=q.x,z=q.z,c=Math.cos(a),s=Math.sin(a);
     const lx=x+s*.58,lz=z+c*.58,rx=x-s*.63,rz=z-c*.63;
@@ -33,13 +42,13 @@ HH.mothersStone16=(()=>{
     let t=0,k=0,held=false,touch=false,button=false,phase=0,speaker='',last=0,pending='',through=0;
     const nav=el('nav'),footer=el('footer'),text=el('p'),by=el('small');
     const gaze={pan:0,pitch:0,lean:0,idle:0,headOnly:true};
-    const a=c117Yaw(q.x-P.x,q.z-P.z);
+    const a=Math.PI/2; // Broadside from the supper seat, on the level patch.
     const stone={x:q.x,y:q.y+.49,z:q.z},mother={x:q.x-.61*Math.sin(a),y:q.y+.95,z:q.z-.61*Math.cos(a)};
     stage(h=>{
       setting(q,a,k,t<through?speaker:'');
-      if(phase===2||phase===4)view(h,'quernMother',mother,1.64,.2,a+1.06,.08);
-      else view(h,'quernHands',stone,1.96,.87,a+1.43,.02);
-    },p.tod);
+      if(phase===2||phase===4)view(h,'quernMother',mother,1.68,.24,.55,.17);
+      else view(h,'quernHands',stone,1.92,.93,0,.18);
+    },{tod:p.tod,grade:"none",quern:q,amb:.87});
     island.observeScene(gaze);
     ctx.scene('The worn handle','Ralena','','warm',[]);
     function say(who,line,dur){

@@ -196,5 +196,5 @@ The files are pieces of one big script, not standalone modules: a function defin
 | `055zzzo-phone-faces.js` | 33 | PHONEFACE16: on phones, the nearest few people (under 7 m, max 6) get close-up faces instead of the .48 crowd mesh. |
 | `055zzzp-open-days.js` | 90 | Lisuna’s running clock, free travel and plans between missions. |
 | `055zzzq-ship-watch.js` | 100 | Cliff watch, deck movement and Eagle Eye intel. |
-| `055zzzr-mothers-stone.js` | 108 | The worn handle, shared work and an answer at breakfast. |
+| `055zzzr-mothers-stone.js` | 117 | The worn handle, shared work and an answer at breakfast. |
 | `056-close-and-service-worker.js` | 4 | closes the script; service worker registration (1.14.12: no reload when a new offline copy takes over). Loads last so every file before it, plant life and recorded effects included, runs inside the one program |

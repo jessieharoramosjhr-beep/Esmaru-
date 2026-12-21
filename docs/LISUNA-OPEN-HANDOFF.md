@@ -67,3 +67,9 @@ PART=open passed on desktop. Virtual pad moved Lisuna, opened Plans, waited for 
 PART=hunt passed with no page errors. The test placed Lisuna near the actual encounter approach. She remained in free play until Y, then the existing ambush owned control. The capture shows the restored hint. PART=watch reached failure and retry but the test looked up coordinates on the wrong object. Now reads the same saved shore and sea vector as the landing. Retest underway.
 
 055zzzb reuses haltSide to check terrain, trunks and canopy, frames the pair at the midpoint and brings Lisuna down to Aulinai's level. Respects reduced motion. Rebuilt, rates, hours and ship checks pass. Review the two-shot using DEVICE=iphone node tests/aulinai-lead.cjs on seed 905357006 and adjust if needed. The lead test takes several minutes on this host.
+
+### Resumed at 9275238 · clear the mill
+
+The original mill shot passed input but an overhanging house covered both women. Use the same flat yard as the supper and a broadside shot. SHARP=1 PART=family passed after relocation, but an instanced fern crossed the stone. Exclude the local bracken and grass only in the directed mill shot, leaving the actual island unchanged. Rerun PART=family before marking the art complete. Controller run with the corrected shore accessor passed failure, retry, crouch, focus and saved boat intel. Low-distance screenshot showed the fog swallowing the ship, so fix the optics before release.
+
+The scratch controller suite under ../scratch/mem finished before restart. Story and dragon-tree passed on demand. The same rendering override prevents the Eagle Eye HUD and lazy shadows from being drawn during tests/eagle-eye.cjs and tests/smooth-frame.cjs. Retest with the render loop active. The 45-minute day and later work remain on side only.
