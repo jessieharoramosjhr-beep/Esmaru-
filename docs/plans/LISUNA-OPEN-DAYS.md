@@ -117,7 +117,13 @@ the D-pad Speak/whistle slot from BODYPAD16 in 055zzz1).
 
 ### 3.4 Whistle across the valleys
 - **Plays:** whistle to Ivo or Asha across a ravine: warnings and meeting calls travel faster than walking.
-- **Risk:** the Castilians hear whistles too: whistling near a shore party gets her caught (mission failed).
+- **Risk [S Jessie 21 Dec]:** the Castilians hear whistles too. Whistling near a shore party brings a chase:
+  - she can escape: break line of sight, drop into a ravine, vault away on the pole, hide;
+  - she can fight, but she cannot win: she is small and hungry against armed men (close combat 055zzzh, MORTAL16).
+    She dies, and the mission fails;
+  - grabbed or killed: mission failed, retry from the moment she was heard.
+  [G] Whether being seen elsewhere (ship watch, shadowing) should also start an escapable chase instead of an
+  instant fail is not decided; keep it an instant fail unless Jessie says otherwise.
 - **Hooks:** the D-pad whistle slot (BODYPAD16), the island sound mix (`islandMix16`), villager AI.
 - **Saves:** `prep16.family.{ivo, asha}` warned.
 - **Day 3:** warned family talk differently (they know; they are afraid for her).
