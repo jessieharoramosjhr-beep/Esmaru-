@@ -410,7 +410,14 @@ HH.firstEncounter=(()=>{
     function approachLeg(retry=false){
       enter('ambush');armed=false;leap=0;
       if(!retry)checkpoint(phase);
-      const from=retry?launch:approach;
+      const knowledge=story.prep16?.intel;
+      // A clear lane was surveyed in locate(). Knowing the berth lets her
+      // join his trail halfway along it. Do not move the retry point.
+      let from=retry?launch:approach;
+      if(!retry&&knowledge?.mateoBerth){
+        const shortcut=dry(centre.x+4.2*u,centre.z+4.2*v);
+        if(shortcut&&Math.abs(shortcut.y-centre.y)<.85)from=shortcut;
+      }
       controls([['Low',1],['Jump',0],['Strike',7]]);
       ctx.travel(phase,centre,{from,chapter:'DAY THREE · LISUNA',goal:'Approach the Castilian unseen',hint:'B / C · Crouch behind him',tod:.59,hold:()=>true,
         actor(h,speed){
@@ -423,7 +430,8 @@ HH.firstEncounter=(()=>{
           const seen=d<7&&lawLOS(centre.x,centre.y+1.53,centre.z,p.x,p.y+P.eye,p.z);
           const loud=!CB.crouch||hypot(p.vx,p.vz)>2.75;
           const cover=!seen||lisunaTrunkBetween(p.x,p.z,centre.x,centre.z);
-          if(!leap)alert=clamp(alert+dt*((!cover&&back<d*.27)||d<.5?4:loud&&d<6?1.22:-1),0,1);
+          const change=knowledge?.watchChange&&age%12<4.5&&back>.45;
+          if(!leap)alert=clamp(alert+dt*((!cover&&back<d*.27)||d<.5?4:loud&&d<6&&!change?1.22:-1),0,1);
           armed=back>.45&&d<2.65&&CB.crouch&&abs(p.y-centre.y)<1.4&&!cover;
           if(armed&&pressed.has(0))leap=.84;
           if(leap>0){
@@ -432,7 +440,7 @@ HH.firstEncounter=(()=>{
             if(leap<=0)return 'miss';
           }
           pressed.clear();
-          leg.hint=leap>0?'RT / F · Strike now':armed?'A / Space · Jump, then RT / F · Strike':alert>.18?'He can hear you · Get low':cover?'Concealed · Stay behind him':'B / C · Crouch and ease forward behind him';
+          leg.hint=leap>0?'RT / F · Strike now':armed?'A / Space · Jump, then RT / F · Strike':alert>.18?'He can hear you · Get low':change?'The watch is changing. Close the gap, then crouch.':cover?'Concealed · Stay behind him':'B / C · Crouch and ease forward behind him';
           if(alert>=1)return 'seen';
         }
       },result=>{

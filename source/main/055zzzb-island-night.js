@@ -375,6 +375,7 @@ HH.islandNight=(()=>{
     }
     function guide(q){
       if(trail?.wood){if(act.marker)clearGuide();return}
+      if(trail?.target)q=trail.target;
       marker.x=q.x;marker.y=q.y;marker.z=q.z;
       marker.title=trail?trail.goal:lost?'Last sight of Aulinai':'Follow Aulinai';
       NAV69.target=act.marker=trail?.noPin?null:marker;

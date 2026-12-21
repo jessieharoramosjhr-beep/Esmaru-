@@ -658,7 +658,7 @@ HH.lisunaDays=(()=>{
       if(hunt&&!prep.places)prep.places=story.wood?.refugePlan||HH.firstEncounter.locate(island,L,dry,reachable);
       const dest=hunt?prep.places.approach:night?L.start:kept?L.spring:L.gate;
       const from=prep?.pos;
-      const open=HH.openDays16?.start(ctx,id,resume,L,dest);
+      const open=HH.openDays16?.start(ctx,id,resume,L,dest,dry,reachable);
       const makeWood=()=>HH.sistersWood?.start(ctx,id,L,dry,reachable);
       let wood=!open||open.sisters()?makeWood()||undefined:null;
       if(!resume)ctx.checkpoint(id);
@@ -666,7 +666,7 @@ HH.lisunaDays=(()=>{
         chapter:hunt?'THE THIRD DAY · YOUR TIME':night?'THE SECOND NIGHT':'THE SECOND DAY · YOUR TIME',
         goal:kept?'Meet Asha at the spring':hunt?'Follow the Castilian':night?'Go home to Mother':'Meet Dara at the fold',
         hint:wood?.hint||'The day is yours. Walk where you like.',tod:prep?.tod??(kept?.46:.52),reach:2.4,noPin:open&&!open.ready(),
-        hold:()=>!!open||wood?.busy(),cast(h){if(walls()&&!kept&&!night&&!hunt&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h)},
+        hold:()=>!!open||wood?.busy(),cast(h){if(walls()&&!kept&&!night&&!hunt&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h);if(!wood?.busy())open?.watch?.draw()},
         tick(dt,P,leg,route,i,b,held){
           if(open){
             const result=open.tick(dt,leg,b,held,wood?.busy());
@@ -681,7 +681,22 @@ HH.lisunaDays=(()=>{
           if(Math.hypot(P.x-site.x-.5,P.z-site.z-.5)<4.2&&lawLOS(P.x,P.y+1.4,P.z,site.x+.5,site.y+.3,site.z+.5))return 'strand';
         }
       },r=>{
+        open?.watch?.stop();
         wood?.close(!r||r==='begin');
+        if(r==='seen'){
+          const again=skip=>{
+            if(skip){prep.flags.skipWatch=true;prep.route=''}
+            prep.flags.seen=false;
+            crouch111(true);open.save();free(id,true);
+          };
+          const choices=[['Retry from the skyline',()=>again(false)]];
+          if(prep.flags.watchFails>=3)choices.push(['Leave the watch',()=>again(true)]);
+          stage(h=>{
+            c117Cast('Lisuna',P.x,P.y,P.z,P.yaw,'kneel');
+            view(h,'seen16',{x:P.x,y:P.y+.95,z:P.z},2.1,.36,P.yaw);
+          },prep.tod);
+          return scene('Mission failed','Lisuna','The man at the rail stops walking. His arm comes up. A second man turns to look straight at me.','fear',choices);
+        }
         if(r==='plans'||r==='wait'){
           const back=()=>{open.save();free(id,true)};
           if(r==='wait'){open.wait();return back()}

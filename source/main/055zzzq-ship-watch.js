@@ -1,0 +1,100 @@
+/* Cliff watch. Open days §3.1 and the caravel at 055zzzg's ravine.
+   The same boat and deck as the landing. The watch is an observation,
+   never a marker on the unmarked strand. */
+HH.shipWatch16=(()=>{
+  const steel={m:'steel16',hand:'r',rot:[1.48,0,0]},options={lamps:true};
+  const near=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+  function start(ctx,p,save,dry,reachable){
+    const site=ctx.island.site,q=site.aulinai||site.land,sea=site.sea;
+    const ship={x:q.x+sea[0]*25,z:q.z+sea[1]*25,y:SEA+6,yaw:c117Yaw(sea[0],sea[1])+1.34};
+    const boat={x:q.x+sea[0]*8,z:q.z+sea[1]*8};
+    const intel=p.intel;
+    const clear=a=>lawLOS(a.x,a.y+.93,a.z,ship.x,ship.y,ship.z);
+    if(!p.watch){
+      let best=site.ridge;
+      if(!clear(best)){
+        // Resolve once on this seed, using cells on the walkable ridge.
+        let score=Infinity;
+        for(let i=-12;i<=12;i+=2)for(let j=-12;j<=12;j+=2){
+          const a=dry(best.x+i,best.z+j);
+          if(!a||a.y<SEA+2||near(a,q)<7)continue;
+          const s=near(a,best)-.3*a.y;
+          if(s<score&&clear(a)&&reachable(best,a)){score=s;p.watch=a}
+        }
+      }
+      p.watch??={x:best.x,y:best.y,z:best.z};
+    }
+    let age=0,check=0,visible=false,chord=false,focus=0,exposure=0,notice='',until=0,eye=false;
+    const completed=()=>intel.men&&intel.boats&&intel.weapons&&intel.watchChange&&intel.mateoBerth;
+    function stop(){
+      if(eye){CB.eagle=0;document.body.classList.remove('eagle');eye=false}
+    }
+    function see(key,n,text){
+      intel[key]=n;notice=text;until=age+2.7;focus=0;
+      if(completed())p.route='';
+      save();
+    }
+    function tick(dt,leg,b,held){
+      age+=dt;
+      const selecting=p.route==='watch';
+      const d=near(P,p.watch),on=d<6&&Math.abs(P.y-p.watch.y)<3;
+      if(eye){CB.eagle-=dt;if(CB.eagle<=0)stop()}
+      if(selecting){
+        leg.target=p.watch;leg.noPin=false;leg.goal='Watch the ship from the cliff';
+        leg.hint='B · Get low before the skyline     ↓ · Plans';
+      }
+      const press=b[10]&&b[11]||held.has('KeyV');
+      if(!on||p.flags.skipWatch){chord=press;exposure=focus=0;return}
+      if(press&&!chord){if(eye)stop();else{eagleEye();eye=CB.eagle>0}}
+      chord=press;
+      check-=dt;
+      if(check<=0){check=.15;visible=clear(P)}
+      const daylight=p.tod<.6;
+      const facing=-(Math.sin(P.yaw)*(ship.x-P.x)+Math.cos(P.yaw)*(ship.z-P.z))/Math.max(.1,near(P,ship));
+      const looking=visible&&facing>.94&&Math.abs(P.pitch-Math.atan2(ship.y-P.y-1,near(P,ship)))<.46;
+      if(!selecting&&!eye&&exposure===0)return;
+      const loud=!CB.crouch||Math.hypot(P.vx,P.vz)>2.7;
+      exposure=clamp(exposure+dt*(daylight&&visible&&loud?1:-.85),0,1.45);
+      if(exposure>=1.45){
+        stop();p.flags.watchFails=(p.flags.watchFails||0)+1;
+        p.flags.seen=true;save();return 'seen';
+      }
+      if(exposure>.08){leg.hint='He’s looking up here.   B · Crouch';return}
+      if(!eye){leg.hint='B · Stay low     L3 + R3 / V · Eagle Eye';return}
+      if(!looking){
+        focus=0;
+        leg.hint=!visible?'Move along the edge until the hull clears the rocks':
+          Math.sin(P.yaw)*(ship.z-P.z)-Math.cos(P.yaw)*(ship.x-P.x)>0?'Look right toward the ship':'Look left toward the ship';
+        return;
+      }
+      if(age<until){leg.hint=notice;return}
+      focus+=dt;
+      leg.hint=daylight?'Hold them in sight…':'Watch the lamps…';
+      if(focus<.85)return;
+      if(daylight&&!intel.boats)see('boats',1,'One boat. They have to come back for it.');
+      else if(daylight&&!intel.men)see('men',2,'Two men on deck. One walks. One waits.');
+      else if(daylight&&!intel.weapons)see('weapons',1,'A blade in his right hand. He uses it to pick his teeth.');
+      else if(!intel.watchChange)see('watchChange',true,'They turn their backs together when the watch changes.');
+      else if(!daylight&&!intel.mateoBerth)see('mateoBerth',true,'His hat against the stern light. That’s where he sleeps.');
+      else leg.hint=daylight?'I’ll see where he sleeps when they light the lamps.':'The rest will have to wait for daylight.';
+    }
+    function draw(){
+      if(near(P,ship)>105&&near(P,p.watch)>10)return;
+      const night=p.tod>=.6;
+      options.lamps=night;
+      const M=c117ShipAt(ship.x,ship.z,ship.yaw,age,true,options),r=C117.R;
+      c117BoatAt(boat.x,boat.z,ship.yaw-1.34,age,false);
+      if(!r)return;
+      const step=Math.sin(age*.8),z=r.H.pt(.72,1,1)[2],y=r.H.sheer(.72)-.32;
+      const a=c117Pt(M,[-.76,y,z+1.04*step]),b=c117Pt(M,[.78,y,z+.46]);
+      c117Cast('Diego',a[0],a[1],a[2],ship.yaw+(Math.cos(age*.8)>0?Math.PI:0),null,{spd:.84,anim:age*6,mvf:.48});
+      c117Cast('Samuel',b[0],b[1],b[2],ship.yaw,'watch',{held:steel});
+      if(night){
+        const aft=c117Pt(M,[0,r.ys+r.hc,r.zc0]);
+        c117Cast('player',aft[0],aft[1],aft[2],ship.yaw,'sit',{hat:true});
+      }
+    }
+    return {tick,draw,stop,ship};
+  }
+  return {start};
+})();

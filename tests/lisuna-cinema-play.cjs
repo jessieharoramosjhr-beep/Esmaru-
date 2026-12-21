@@ -112,7 +112,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     await press(pad.A);await page.waitForSelector('#screen [data-own16]');
     const base={told:false,bread:false,knocked:true,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard',listen:'heard',sawCloth:true};
     const kept={...base,foldKnock:true,fold:'kept'},told={...base,foldKnock:false,fold:'told',account:'seen'};
-    const leg={village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
+    if(PART==='open'||PART==='watch')kept.prep16={leg:'spring',tod:.10};
+    const leg={open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -261,7 +262,54 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='wave'){
+    if(PART==='open'||PART==='hunt'||PART==='watch'){
+      const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
+      const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
+      await page.waitForTimeout(700);
+      assert.equal(await ev('S.dayLen'),45);
+      const early=await ev(prep+'.tod');
+      await pad.axis(page,1,-.58);await page.waitForTimeout(420);await pad.axis(page,1,0);
+      assert.ok(await ev(prep+'.tod')>early);
+      const plan=async re=>{
+        await press(pad.DOWN);await page.waitForSelector('#lisunaNight nav button');
+        const chose=()=>page.locator('#lisunaNight [aria-current=true]').innerText();
+        for(let i=0;i<6&&!re.test(await chose());i++)await press(pad.DOWN);
+        assert.match(await chose(),re);await press(pad.A);await page.waitForTimeout(500);
+      };
+      if(PART==='open'){
+        assert.equal(await ev('!!HH.islandNight.marker'),false);
+        assert.equal(await ev('!!HH.sistersWood.trace()'),false);
+        await plan(/15:00/);assert.ok(await ev('!!HH.sistersWood.trace()'));
+        await plan(/18:10/);assert.ok(await ev('!!HH.islandNight.marker'));
+        await shot('open-evening');
+        assert.ok(await ev('HH.shore18.state().lisuna.story.prep16.tod')>.6);
+        await near(live+'.L.spring');await page.waitForTimeout(500);
+        assert.equal(await ev('HH.islandNight.trace().stop'),'spring');
+        await press(pad.Y);await page.waitForSelector('#lisunaNight nav button');
+        console.log('PASS voluntary meeting with Asha',await title());
+      }else if(PART==='watch'){
+        await plan(/Watch the ship/);
+        await near(prep+'.watch');
+        await page.waitForFunction(()=>document.querySelector('#lisunaNight h2')?.textContent==='Mission failed',null,{timeout:9000});
+        assert.equal(await ev(prep+'.flags.watchFails'),1);
+        await press(pad.A);await page.waitForTimeout(500);
+        assert.ok(await ev('CB.crouch'));
+        await ev('(()=>{const s=HH.islandNight.site,q=s.aulinai||s.land,x=q.x+25*s.sea[0]-P.x,z=q.z+25*s.sea[1]-P.z;P.yaw=c117Yaw(x,z);P.pitch=Math.atan2(SEA+5-P.y,Math.hypot(x,z))})()');
+        await page.evaluate(()=>{__padDown(10,true);__padDown(11,true)});
+        await page.waitForTimeout(400);
+        await page.evaluate(()=>{__padDown(10,false);__padDown(11,false)});
+        await page.waitForFunction(()=>__fix111.ev('HH.lisunaDays.live().story.prep16.intel.boats')===1,null,{timeout:8000});
+        await shot('open-watch');
+        assert.equal(await ev('HH.shore18.state().lisuna.story.prep16.intel.boats'),1);
+        console.log('PASS seen, retry, Eagle Eye, boat saved');
+      }else if(PART==='hunt'){
+        await near(prep+'.places.approach');await page.waitForTimeout(500);
+        assert.equal(await ev('HH.islandNight.trace().stop'),'hunt16');
+        await shot('open-approach');await press(pad.Y);
+        await page.waitForFunction(()=>__fix111.ev('HH.islandNight.trace()?.stop')==='ambush');
+        console.log('PASS voluntary ambush');
+      }
+    }else if(PART==='wave'){
       await page.waitForSelector('#table16',{timeout:100000});
       await ev('HH.birthday16.advanceTo(239)');
       console.log('advancing',await J('HH.birthday16.trace()'));

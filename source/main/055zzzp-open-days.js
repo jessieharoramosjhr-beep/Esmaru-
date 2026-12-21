@@ -12,7 +12,7 @@ HH.openDays16=(()=>{
     }
     return p;
   }
-  function start(ctx,id,resume,L,dest){
+  function start(ctx,id,resume,L,dest,dry,reachable){
     const p=prepare(ctx.story,id,resume),hunt=id==='hunt16',night=id==='night16',kept=id==='spring';
     const hour=kept?18+10/60:id==='dusk'?5+35/60:7.5;
     const label=kept?'Meet Asha at the spring':id==='dusk'?'Meet Dara at the fold':night?'Breakfast with Mother':'Follow the Castilian';
@@ -39,19 +39,22 @@ HH.openDays16=(()=>{
       if(!hunt&&!ready())choices.push(['Wait until '+when,()=>{wait(hour);back()}]);
       if(!hunt&&!night&&!ctx.story.wood?.terminalReason&&!sisters())choices.push(['Wait until 15:00',()=>{wait(15);back()}]);
       if(!ready()||hunt)choices.push(['Sleep until morning',()=>{wait(night?7.5:6,true);back()}]);
+      if(watch&&!p.flags.skipWatch)choices.push(p.route==='watch'?['Leave the watch',()=>{p.route='';back()}]:['Watch the ship from the cliff',()=>{p.route='watch';back()}]);
       ctx.scene('A moment to myself',sleepTimeText65(time()),hunt?
         'I have walked this path a hundred times. Today I count the places a man could hide.':
         night?'I can find our door in the dark. It’s the third one with a stone on the roof. Mother put it there for me.':
         kept?'Asha will come for water at dusk. I can still get there before her.':'Dara wants the lamp at the fold just before first light. I know the way in the dark.','guard',choices);
     }
     function sisters(){return !hunt&&!night&&p.tod>=.45&&p.tod<.525}
+    const watch=HH.shipWatch16?.start(ctx,p,save,dry,reachable);
     const early='Y / E · Wait here until '+when;
     function tick(dt,leg,b,held,busy){
       if(document.hidden)return;
       const y=!!b[3]||held.has('KeyE'),plans=!!b[13]||held.has('KeyP');
       const use=y&&!prevY,plan=plans&&!prevPlans;prevY=y;prevPlans=plans;
       if(!placed){placed=true;if(resume&&Number.isFinite(pos.yaw))P.yaw=pos.yaw}
-      if(busy)return;
+      leg.target=null;
+      if(busy){watch?.stop();return}
       p.tod=(p.tod+dt/(60*S.dayLen))%1;leg.tod=p.tod;
       const minute=Math.floor(time()*60);
       const open=ready(),near=Math.hypot(P.x-dest.x,P.z-dest.z)<2.65&&Math.abs(P.y-dest.y)<2.2;
@@ -65,10 +68,12 @@ HH.openDays16=(()=>{
         open?'Y at the marker to begin':'Explore until the meeting time';
       if(info!==lastHint){lastHint=info;hint=info+'     ↓ / P · Plans'}
       leg.hint=hint;
+      const result=watch?.tick(dt,leg,b,held);
+      if(result)return result;
       if(plan||near&&use){save();return plan?'plans':open?'begin':'wait'}
       if((age+=dt)>=45)save();
     }
-    return {p,tick,menu,save,sisters,wait:()=>wait(hour),ready};
+    return {p,tick,menu,save,sisters,watch,wait:()=>wait(hour),ready};
   }
   return {start,prepare};
 })();
