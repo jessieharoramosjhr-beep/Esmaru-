@@ -24,6 +24,9 @@ HH.shipWatch16=(()=>{
       }
       p.watch??={x:best.x,y:best.y,z:best.z};
     }
+    // On low detail the shore fog ends 44 m from the eye, often in front
+    // of the anchorage. Only extend the view for the staged deck and crew.
+    const scope={near:0,far:0};
     let age=0,check=0,visible=false,chord=false,focus=0,exposure=0,notice='',until=0,eye=false;
     const completed=()=>intel.men&&intel.boats&&intel.weapons&&intel.watchChange&&intel.mateoBerth;
     function stop(){
@@ -35,10 +38,15 @@ HH.shipWatch16=(()=>{
       save();
     }
     function tick(dt,leg,b,held){
-      age+=dt;
+      age+=dt;leg.deck16=null;leg.lens16=1;
       const selecting=p.route==='watch';
       const d=near(P,p.watch),on=d<6&&Math.abs(P.y-p.watch.y)<3;
       if(eye){CB.eagle-=dt;if(CB.eagle<=0)stop()}
+      if(d<14){
+        const range=near(P,ship);
+        scope.near=Math.max(23,range*.77);scope.far=Math.max(55,range+35);
+        leg.deck16=scope;
+      }
       if(selecting){
         leg.target=p.watch;leg.noPin=false;leg.goal='Watch the ship from the cliff';
         leg.hint='B · Get low before the skyline     ↓ · Plans';
@@ -51,6 +59,7 @@ HH.shipWatch16=(()=>{
       if(check<=0){check=.15;visible=clear(P)}
       const daylight=p.tod<.6;
       const facing=-(Math.sin(P.yaw)*(ship.x-P.x)+Math.cos(P.yaw)*(ship.z-P.z))/Math.max(.1,near(P,ship));
+      if(eye&&visible&&facing>.94)leg.lens16=.63;
       const looking=visible&&facing>.94&&Math.abs(P.pitch-Math.atan2(ship.y-P.y-1,near(P,ship)))<.46;
       if(!selecting&&!eye&&exposure===0)return;
       const loud=!CB.crouch||Math.hypot(P.vx,P.vz)>2.7;
@@ -73,7 +82,7 @@ HH.shipWatch16=(()=>{
       if(focus<.85)return;
       if(daylight&&!intel.boats)see('boats',1,'One boat. They have to come back for it.');
       else if(daylight&&!intel.men)see('men',2,'Two men on deck. One walks. One waits.');
-      else if(daylight&&!intel.weapons)see('weapons',1,'A blade in his right hand. He uses it to pick his teeth.');
+      else if(daylight&&!intel.weapons)see('weapons',1,'The one who waits has a knife in his right hand.');
       else if(!intel.watchChange)see('watchChange',true,'They turn their backs together when the watch changes.');
       else if(!daylight&&!intel.mateoBerth)see('mateoBerth',true,'His hat against the stern light. That’s where he sleeps.');
       else leg.hint=daylight?'I’ll see where he sleeps when they light the lamps.':'The rest will have to wait for daylight.';

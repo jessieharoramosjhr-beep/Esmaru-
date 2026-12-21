@@ -736,7 +736,8 @@ function c117Draw(L) {
   gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aNor, pr.a.aCol); gl.disable(gl.CULL_FACE);
   gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz);
   const sk = (L && L.sk) || F.sk || skyState(); gl.uniform3fv(pr.u.uSkyCol, sk.sc); gl.uniform1f(pr.u.uSkyLevel, sk.lvl);
-  setFogU(pr, (L && L.fogNear) || F.fogNear || 60, (L && L.fogFar) || F.fogFar || 160, (L && L.fogCol) || F.fogCol || sk.hor);
+  const deck=C117.stage?.deck16;
+  setFogU(pr, deck?.near || (L && L.fogNear) || F.fogNear || 60, deck?.far || (L && L.fogFar) || F.fogFar || 160, (L && L.fogCol) || F.fogCol || sk.hor);
   const amb0 = (L && L.amb) != null ? L.amb : F.amb != null ? F.amb : .4; let n = 0, tris = 0;
   const glow = [];
   for (const q of C117.q) { const me = C117.M[q.m] || (c117Build(q.m) ? C117.M[q.m] : null); if (!me) continue; if (q.add) { glow.push(q); continue; }
@@ -1063,7 +1064,7 @@ HH.on('poseBones:pose', function (A, D, dn, o) { if (!o || !o.pose117) return; c
 
 function c117DrawActors(L) {
   if (!C117.cast.length && !(C117.horses && C117.horses.length)) return; const F = HU.frame || {}, sk = (L && L.sk) || F.sk || skyState(), t = c117Now(), st = C117.stage || {};
-  const LL = { vp: mVP, sc: sk.sc, lvl: sk.lvl, amb: st.amb != null ? st.amb : (L && L.amb) ?? F.amb ?? .4, sunF: st.sunF != null ? st.sunF : 1, bl: st.bl || 0, fogNear: (L && L.fogNear) || F.fogNear || 60, fogFar: (L && L.fogFar) || F.fogFar || 160, fogCol: (L && L.fogCol) || F.fogCol || sk.hor, a: 1 };
+  const LL = { vp: mVP, sc: sk.sc, lvl: sk.lvl, amb: st.amb != null ? st.amb : (L && L.amb) ?? F.amb ?? .4, sunF: st.sunF != null ? st.sunF : 1, bl: st.bl || 0, fogNear: st.deck16?.near || (L && L.fogNear) || F.fogNear || 60, fogFar: st.deck16?.far || (L && L.fogFar) || F.fogFar || 160, fogCol: (L && L.fogCol) || F.fogCol || sk.hor, a: 1 };
   const res = HU.res; HU.res = Math.max(1.3, HU.res || 1); const att = [];
   for (const a of C117.cast) { if (!a.dna) continue;
     // All ten memory actors keep their marks. Only skin bodies in the lens.

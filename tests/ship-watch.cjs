@@ -12,7 +12,7 @@ let w=watch();
 function step(t){for(let i=0;i<30*t;i++){const result=w.tick(1/30,leg,b,keys);if(result)return result}}
 assert.equal(step(1.5),'seen');assert.equal(p.flags.watchFails,1);
 CB.crouch=true;w=watch();b[10]=b[11]=true;los=false;step(1.5);assert.deepEqual(p.intel,{});
-los=true;step(1.5);assert.equal(p.intel.boats,1);
+los=true;step(1.5);assert.equal(p.intel.boats,1);assert.ok(leg.deck16.far>45&&leg.lens16<1);
 b[10]=b[11]=false;step(6);assert.equal(p.intel.men,2);
 b[10]=b[11]=true;step(7);assert.ok(p.intel.weapons&&p.intel.watchChange);assert.ok(!p.intel.mateoBerth);
 w.stop();p.tod=.7;w=watch();CB.crouch=false;step(2);

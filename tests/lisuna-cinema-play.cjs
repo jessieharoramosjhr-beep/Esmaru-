@@ -313,6 +313,14 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await page.evaluate(()=>{__padDown(10,false);__padDown(11,false)});
         await page.waitForFunction(()=>__fix111.ev('HH.lisunaDays.live().story.prep16.intel.boats')===1,null,{timeout:8000});
         await shot('open-watch');
+        const view=await J(`(()=>{
+          const M=C117.q.find(x=>x.m==='caravel')?.M;
+          if(!M)return null;
+          const d=Math.hypot(M[12]-P.x,M[14]-P.z);
+          return {d,far:C117.stage?.deck16?.far,aim:toScreen(M[12],M[13]+5,M[14]),crew:C117.cast.map(x=>x.who)}
+        })()`);
+        console.log('Hull at low detail',view);
+        assert.ok(view?.aim&&view.d+10<view.far&&view.crew.includes('Samuel'));
         assert.equal(await ev('HH.shore18.state().lisuna.story.prep16.intel.boats'),1);
         console.log('PASS seen, retry, Eagle Eye, boat saved');
       }else if(PART==='hunt'){

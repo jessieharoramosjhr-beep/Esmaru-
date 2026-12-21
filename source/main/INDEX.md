@@ -37,7 +37,7 @@ The files are pieces of one big script, not standalone modules: a function defin
 | `028-hygiene-v108-prompts-and-the-clean-readout.js` | 1818 | [HYGIENE v108] PROMPTS AND THE CLEAN READOUT END; [DARK v109] THE DRAGON TREE: STAGE HANGING, THE SCENE, THE CHOICE, HOW; [DARK v109] THE DRAGON TREE: STAGE HANGING, THE SCENE, THE CHOICE, HOW |
 | `029-city-law-v112.js` | 935 | [CITY-LAW v112] BEGIN · claudeA · ROUTES, FIXED CAST, KIT, CENSUS, LAW; [CITY-LAW v112] END; [BUILDBOOK v113] BEGIN · claudeA · THE BUILD BOOK, LABOUR CREWS, ROUND |
 | `030-buildbook-v113.js` | 1467 | [BUILDBOOK v113] END; [MAP v113] BEGIN · claudeA · THE FULL MAP: TASKS AS LETTERS, PICK ONE ; [MAP v113] END; [NARRATIVE v116] BEGIN · claudeB · INTRODUCTIONS & LAND HEARINGS, QUES |
-| `031-narrative-v116.js` | 1612 | [NARRATIVE v116] END; [VISUALS v116] BEGIN · LIGHT, WATER, TREES, EDGES AND THE MIRROR (owne; [VISUALS v116] END; [CINEMA v117] SHIPS, SETS, ACTORS, ACTED CUTSCENES AND CINEMA MODE BEG |
+| `031-narrative-v116.js` | 1613 | [NARRATIVE v116] END; [VISUALS v116] BEGIN · LIGHT, WATER, TREES, EDGES AND THE MIRROR (owne; [VISUALS v116] END; [CINEMA v117] SHIPS, SETS, ACTORS, ACTED CUTSCENES AND CINEMA MODE BEG |
 | `032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js` | 1172 | [CINEMA v117] SHIPS, SETS, ACTORS, ACTED CUTSCENES AND CINEMA MODE END; [ISLANDWEAR v117] BEGIN · ISLAND DRESS FROM THE CONCEPT SHEET, CLOTH A |
 | `033-islandwear-v117.js` | 1037 | [ISLANDWEAR v117] END; [ROPE v118] BEGIN; [ROPE v118] END; [CAPTIVE v118] BEGIN; [CAPTIVE v118] END; [STORY v118] BEGIN · claudeA (story) · OPENERS BY WHAT HAPPENED, THE F |
 | `034-story-v118.js` | 2188 | [STORY v118] END; [KNOCKOUT v118] BEGIN; [KNOCKOUT v118] END; [DISPLAY v118] BEGIN; [DISPLAY v118] END; [BABY v118] BEGIN; [BABY v118] END; [FAMILY v118] BEGIN; [FAMILY v118] END; [IDENTITY v118] BEGIN; [IDENTITY v118] END; [FAMBOOK v118] BEGIN; side quests; [FAMBOOK v118] END; [PEOPLES v118] BEGIN · claudeA (story) · THE MAINLAND PEOPLES, THEIR T |
@@ -195,6 +195,6 @@ The files are pieces of one big script, not standalone modules: a function defin
 | `055zzzn-wood-performance.js` | 239 | Day 2 poses, dialogue, cameras and score. |
 | `055zzzo-phone-faces.js` | 33 | PHONEFACE16: on phones, the nearest few people (under 7 m, max 6) get close-up faces instead of the .48 crowd mesh. |
 | `055zzzp-open-days.js` | 90 | Lisuna’s running clock, free travel and plans between missions. |
-| `055zzzq-ship-watch.js` | 100 | Cliff watch, deck movement and Eagle Eye intel. |
+| `055zzzq-ship-watch.js` | 109 | Cliff watch, deck movement and Eagle Eye intel. |
 | `055zzzr-mothers-stone.js` | 117 | The worn handle, shared work and an answer at breakfast. |
 | `056-close-and-service-worker.js` | 4 | closes the script; service worker registration (1.14.12: no reload when a new offline copy takes over). Loads last so every file before it, plant life and recorded effects included, runs inside the one program |
