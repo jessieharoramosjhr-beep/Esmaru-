@@ -221,3 +221,29 @@ PART=pool node tests/lisuna-cinema-play.cjs
 ### Remaining design work
 
 Keep playing as Lisuna until the voluntary third-day attempt. Mateo’s backstory comes in fragments later. Preserve the father question → silence → Ralena’s private memory → cutoff. Avela was killed before Lisuna’s birth and never turned. The shore parties and Ivo are playable parts of the approved plan. Still open are the pole vault, changing routines and village memory, the shepherd’s pole evidence decision, night danger and an uninterrupted controller run from supper. Do not call these complete. The queued frame checks and the Oren round-up are done (21 Dec). The whistle (§3.4) is built (21 Dec). Exertion and meals (055zzzx) are built and tested (21 Dec). Her people's routines, the three ways they see her (warmth, trust, respect) and all their lines are designed in docs/plans/ISLAND-PEOPLE.md (research: docs/ISLAND-PEOPLE-1495.md). That design is not built: Jessie asked for the doc first, with hunting to be built next (food she brings is how the household eats; a kill left uneaten opens the waste and rot system). After hunting: build the people doc, night danger, and an uninterrupted controller run from the supper. Existing goat72 and drawFauna72 in 011, fold and spatial bleats in 055zzzc, and 055zzzr/055zzzu provide the hooks. Keep handoffs current as each piece lands.
+
+## Hunting (055zzzy-open-hunt.js) · 21 Dec · WRITTEN, NOT WIRED, NOT TESTED
+
+Jessie: "make it so that she has to get food, and that's how they're gonna eat. But if she happens to kill an animal that
+she doesn't eat, or she just leaves it there, that's how it introduces that system" (the people system,
+docs/plans/ISLAND-PEOPLE.md). The module's header holds the design and the sources. Its research section in
+docs/plans/OPEN-DAYS-SOURCES.md ("Hunting and the kill") is still to be written, from the header's [S] list.
+
+The module builds and passes `node --check`, but nothing calls it yet. Paused when Jessie asked for the stalking Eagle Eye.
+
+Exact wiring still to do:
+- **055zzzx (body):** in `tick`, replace `if(busy==='herd')…` with `if(MET[busy]&&busy!=='fight')met=Math.max(met,MET[busy])`.
+  Pass `'carry'` while `quarry.carrying`. The hunt module adds MET.carry=7 and MET.dress=4 itself.
+- **055zzzp (open days):**
+  - Add `const quarry=HH.openHunt16?.start(ctx,p,L,id,dry,reachable)` and return it as `quarry`.
+  - Add `quarry?.menu(choices,back)` in `menu`.
+  - In `tick`, after the whistle-busy check, call
+    `if(quarry?.tick(dt,leg,b,held,use,y,whistle?.busy()))return;`.
+    It returns true when it used Y, which must come before the begin, mill and pool uses.
+- **055zzzc (days):**
+  - Add `open?.quarry?.draw()` in `cast(h)`.
+  - On the third morning, put `HH.openHunt16?.supper(story.prep16)` before the bread offer.
+  - In `remember()`, add `HH.openHunt16?.remember(story.prep16,note)`.
+- **Test:** `tests/open-hunt.cjs`, on the pad:
+  - throw at a goat, finish it, shoulder it, deliver it, check the supper text;
+  - a second run leaves a kill, checks that the third morning says Oren found it, and that `people16.op.oren` respect fell.
