@@ -12,6 +12,10 @@ most a shove, never a fight.
 
 ## How they see her: three things, not one
 
+**Jessie, 21 Dec: they start out thinking well of her.** At the beginning of her three days, her people's view of her is
+already high. It drops only if the player is cruel to them. A player who is at least decent keeps it high, and someone
+whose view is high enough is someone she can confide in (docs/plans/LISUNA-UNRAVELING.md, question 4).
+
 Each of the fourteen keeps three numbers about Lisuna, from −5 to 5:
 - **Warmth:** do they like her.
 - **Trust:** do they believe her, and would they trust her with something.

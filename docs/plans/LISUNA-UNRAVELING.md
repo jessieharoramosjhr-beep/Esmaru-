@@ -270,7 +270,12 @@ be fetched from this session.
 3. **Killing her own people: ANSWERED by Jessie, 21 Dec. It is its own point of no return.** "That's literally her family,
    the people, that's her people right there. She shouldn't be killing them." So there are two separate lines she cannot
    come back from: a grave betrayal, and killing one of her own people (later chapters only; never in Kaisola).
-4. Who can she tell? Ralena, Willa, Aulinai? Should telling cost trust even as it heals her?
+4. **Who she can confide in: ANSWERED by Jessie, 21 Dec.** It depends on each relationship. "If the relationship is up
+   high enough, then she should be able to confide in them." The player can be kind or cruel to anyone. At the start of
+   her three days her people already think well of her, and it only drops if the player is cruel ("if you're a fucking
+   asshole"). A player who stays at least decent keeps those doors open.
+   [G] So: anyone whose view of her is high enough is someone she can tell (people16 warmth and trust over a threshold).
+   Telling is what pulls her back; it costs nothing extra on its own.
 5. After the betrayal, does anyone still love her openly (Asha? Ivo?), or does everyone change?
 6. Should the stages ever touch Eagle Eye's colours (family outlines, tracks)? Or keep Eagle Eye clean?
 7. Do the first-three-days harsh acts (sharp words, a shove, the lamp left dark on night one) seed it too, or only the
