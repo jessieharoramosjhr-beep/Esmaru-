@@ -1,0 +1,101 @@
+# Live handoff: read this first if you are taking over
+
+Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, never delete branches, and never touch `main`
+unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
+"Hunting" section at the end).
+
+Jessie asked for three things on 21 Dec, all to be worked on at the same time:
+
+## 1. Hunting (source/main/055zzzy-open-hunt.js, HH.openHunt16): wired, test written, first run in progress
+
+Jessie: "make it so that she has to get food, and that's how they're gonna eat. If she kills an animal she doesn't eat,
+or just leaves it there, that's how it introduces that system" (the people system, docs/plans/ISLAND-PEOPLE.md).
+
+The module header holds the design and sources. What it does:
+- **The animals:** on Day 2 (open-day legs 'spring' and 'dusk') a band of three guaniles grazes a steep slope found by
+  `findSlope`, 60–120 m from home. Up to three ember lizards bask on raised rocks near home (`findRocks`), between 9:30
+  and 17:30. All state lives on the entities and in `prep16.hunt16`.
+- **Throwing:** hold LT (KeyG) to aim; the nearest animal within 14° and 32 m is picked and marked with a ring. RT (KeyF)
+  throws one stone, in a ballistic arc at V=21 m/s. The error grows with low focus, hunger stage, the target's speed, her
+  own movement and distance.
+- **The goats react:** a goat looks up at 20 m and bolts at 12 m (half that when crouched, more when she sprints). It smells
+  her within 45 m if she is upwind (WEB16.W wind). After three scares the band goes up the cliff for the day.
+- **A hit goat:**
+  - It is stunned when its hp reaches 0, or 30% of the time anyway; otherwise it is lamed and runs on three legs.
+  - A stunned goat gets up again after 22 s, so she must reach it: Y = "Finish it" (kneel).
+  - A lamed goat that gets away is recorded as st 'lost'.
+- **The kill:**
+  - **Carry:** tap Y to shoulder it. Walking slows (leg.pace .7 for a goat, .85 for a kid) and carrying costs MET carry 7.
+  - **Dress it:** hold Y for 3 s. The guts stay (offal prop) and the meat comes with her in the hide (bundle prop).
+  - **Deliver:** Y at home gives it to Mother. She says "Keremi thunsiltha. Kehi, kivo.", and the people view moves:
+    Ralena respect +1, Oren +1, and Willa's hearth warmth +.3.
+- **A kill left:** when she walks 40 m from a kill, her thought says so (the first time: "Someone will find it. On this
+  island, someone always finds it."). Guirres circle after 1 game hour in daylight and come down after 2.5 h. The carcass
+  shrinks (eaten111).
+- **The third morning:** `HH.openHunt16.supper(prep16)` writes what the house ate, and feeds her body
+  (MEALS.supper16 = 900 / 650 / 220 / 120 kcal). It also says who found what was left:
+  - a goat: Oren, in Keilan, "Keremi thunsilsen. Tolesaali molilsen. Hensi?"; Oren respect −1.5 and trust −.5, spread to
+    his house;
+  - a lizard: Tobin, respect −.5;
+  - a lost wounded goat: Oren, respect −.5.
+  `remember()` writes remember68 notes and event71('hunt16').
+- **Saves (optional fields):** `prep16.hunt16 = {kills:[{kind,x,y,z,h,st,meat?}],told:{},site,rocks,bandGone}` and
+  `prep16.people16.op[name] = [warmth, trust, respect]`.
+
+Wiring (done, in the working tree, built):
+- **055zzzp:** `quarry` is started, ticked (it returns true when it used Y), offered in the Plans menu ("Go up after the
+  wild goats"), and returned.
+- **055zzzc:** `open?.quarry?.draw()` in cast(h); the supper text before the bread on the third morning; and
+  `HH.openHunt16?.remember(story.prep16,note)`.
+- **055zzzx:** the body tick takes any MET key as `busy` (it passes 'carry').
+
+Test:
+`ISLAND_SEED=905357006 FULL=0 PART=stones node tests/lisuna-cinema-play.cjs`, run alone, in the background, about
+5–10 minutes. It goes: stand downwind at 15 m, aim, throw, finish, shoulder, walk loaded, deliver, a lizard killed and
+left, guirres, supper. It saves `qa/lisuna-cinema/stones-*.png`; look at them. If it fails:
+- Read the log lines ('throw N', 'carrying', 'delivered:').
+- Throws missing: check the aim pose and launch.
+- Hint texts not matching: another open-day system may be writing `leg.hint` after the hunt's tick.
+
+Not done yet:
+- the research section "Hunting and the kill" in docs/plans/OPEN-DAYS-SOURCES.md (copy the [S] list from the module
+  header with its links: RAE guanil, the ULPGC/Gobierno de Canarias articles on aboriginal hunting, Agudo et al. 2010);
+- the regression runs PART=goats, body, whistle and pool, plus tests/open-body.cjs;
+- the INDEX row still says "NOT WIRED": update it after the test passes.
+
+## 2. The unravelling (docs/plans/LISUNA-UNRAVELING.md): a helper agent is writing it
+
+Jessie, by voice: a system about Lisuna losing herself and her people watching it happen. Only seeds in Kaisola (a kill
+left is the first crack). It starts properly when she kills Castilians. It can be reversed until she betrays her people;
+after that there is no way back. If the file exists, check it against CLAUDE.md doc rules and commit it. If it is missing,
+write it from these points.
+
+## 3. The stalking Eagle Eye for Lisuna: research running, nothing built yet
+
+Jessie:
+- "see the footprints of animals or enemies in red, family or neutral npcs in white, and if she sees them they'll also be
+  outlined in those colours."
+- Its fuel: a stimulant berry "if it works; if it doesn't, don't use it". Otherwise something accurate that levels her
+  eye up or refills it.
+
+A helper agent is writing docs/plans/STALKING-EYE-SOURCES.md with a recommendation. Ephedra (red cones) is the berry
+lead; it is kept only if the evidence holds.
+
+What exists now:
+- 055zjx-eagle-eye.js (EAGLE1) is the founder's eye. It draws DOM marks over a muted canvas (CSS filter on #gl, so colour
+  drawn in WebGL gets washed out; marks must be drawn above the canvas).
+- Lisuna only uses it at the cliff watch (055zzzq), spending p.focus.
+- No outline shader exists anywhere. The human program (huProg in 006) has uColor.
+
+Build plan, not started:
+- **Module:** a new `source/main/055zzzz-stalk-eye.js`. L3+R3 anywhere in her open days opens it, costing p.focus.
+- **Prints:** record positions every 0.5 s into a typed-array ring:
+  - quarry goats, round-up goats and the Castilians (water party and whistle men) in red;
+  - her people (cast actors drawn through c117Cast in her island) in white.
+  Draw the prints on a 2D overlay canvas above #gl, so the filter can't wash them out, as small foreshortened ellipses
+  that fade with age.
+- **Outlines:** for things in line of sight, a glow outline. A real one needs a GPU inverted-hull pass (the human and
+  fauna draws again, slightly inflated, back faces, flat colour, drawn after the filter or with the filter off while the
+  eye is open). A cheap first version is a projected capsule stroke on the overlay.
+- **Fuel:** from the research doc.
+- **Test:** add PART=eye to tests/lisuna-cinema-play.cjs.

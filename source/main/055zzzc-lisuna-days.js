@@ -666,7 +666,7 @@ HH.lisunaDays=(()=>{
         chapter:hunt?'THE THIRD DAY · YOUR TIME':night?'THE SECOND NIGHT':'THE SECOND DAY · YOUR TIME',
         goal:kept?'Meet Asha at the spring':hunt?'Follow the Castilian':night?'Go home to Mother':'Meet Dara at the fold',
         hint:wood?.hint||'The day is yours. Walk where you like.',tod:prep?.tod??(kept?.46:.52),reach:2.4,noPin:open&&!open.ready(),
-        hold:()=>!!open||wood?.busy(),cast(h){if(walls()&&!kept&&!night&&!hunt&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h);if(!wood?.busy()){open?.watch?.draw();open?.valley?.draw();if(!open?.whistle?.busy())open?.party?.draw();open?.whistle?.draw();open?.pool?.draw();open?.goats?.draw()}},
+        hold:()=>!!open||wood?.busy(),cast(h){if(walls()&&!kept&&!night&&!hunt&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h);if(!wood?.busy()){open?.watch?.draw();open?.valley?.draw();if(!open?.whistle?.busy())open?.party?.draw();open?.whistle?.draw();open?.pool?.draw();open?.goats?.draw();open?.quarry?.draw()}},
         tick(dt,P,leg,route,i,b,held){
           if(open){
             const result=open.tick(dt,leg,b,held,wood?.busy());
@@ -1104,10 +1104,11 @@ HH.lisunaDays=(()=>{
       const herd=story.prep16?.family?.oren;
       const milk=herd===1?'There’s a gourd of goat’s milk on our step, still warm. Oren’s knot is on the stopper.\n\n':
         herd===-1?'I can hear Oren’s goats under the rock. He walked past our door before it was light and didn’t stop.\n\n':'';
+      const supper=HH.openHunt16?.supper(story.prep16)||'';
       const bread=HH.openBody16?.offer('breakfast',story.prep16)||'';
       const marks=story.prep16?.flags?.traces;
       const cuts=marks?.includes('notches')?'\n\nI run a nail down the leg of my stool. Two little cuts, side by side.':'';
-      scene('The third morning','Ralena',bread+edge+thread+milk+whistled+translation+vigil+fold+told+lost+feet+names+cuts,'grief',[
+      scene('The third morning','Ralena',supper+bread+edge+thread+milk+whistled+translation+vigil+fold+told+lost+feet+names+cuts,'grief',[
         [HH.openDays16?'Step outside':'Follow the Castilian from the first landing',()=>{remember();if(HH.openDays16)free('hunt16');else encounter()}]
       ]);
     }
@@ -1125,6 +1126,7 @@ HH.lisunaDays=(()=>{
       if(story.asha==='safe')note('Asha Wren','Lisuna walked me home round the goat fold and would not say why.');
       if(story.asha==='asha')note('Asha Wren','Oswin bit me on the path under the fold. Lisuna knew he was there.');
       if(story.asha==='lisuna')note('Asha Wren','Lisuna put her arm between Oswin and me.');
+      HH.openHunt16?.remember(story.prep16,note);
       try{event71('lisunaDays',{fold:story.fold,asha:story.asha||null,treeline:story.treeline||null,strand:story.strand||null})}catch(_){}
     }
     // ---------- resume from a checkpoint ----------

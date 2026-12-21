@@ -85,7 +85,7 @@ HH.openHunt16=(()=>{
   },{id:'claudeA/openHunt16:pose',owner:'claudeA',order:9160});
 
   // ---------- the animals: kept outside start, because the open day is rebuilt after every scene ----------
-  let band=null,lizards=null,keyP=null,mix0=null;
+  let band=null,lizards=null,keyP=null,mix0=null,cur=null;
   const sounds={};
   if(HH.openBody16){HH.openBody16.MET.carry??=7;HH.openBody16.MET.dress??=4}
   const live=[];                        // the kill entities, by index into rec(p).kills
@@ -535,7 +535,7 @@ HH.openHunt16=(()=>{
       leg.noPin=false;leg.target=R.site;leg.goal='The guaniles on the high slope';
       if(dist(P,R.site)<30)p.route='';
     }
-    return {tick,draw,menu,get carrying(){return carry>=0},get aiming(){return AIM.on},
+    return cur={tick,draw,menu,get carrying(){return carry>=0},get aiming(){return AIM.on},
       trace:()=>({site:R.site,rocks:R.rocks?.length||0,kills:R.kills.map(k=>k.kind+':'+k.st),carry,meat,stone:S16.on,
         band:band&&{gone:band.gone,scares:band.scares,goats:band.goats.map(e=>[e.kind16,e.mode16,+dist(P,e).toFixed(1),e.hp16])},
         lizards:lizards&&lizards.map(e=>[e.mode16,!!e.hidden,+dist(P,e).toFixed(1),!!e.kill16]),op:p.people16?.op||null,pose:POSE.k})};
@@ -580,5 +580,6 @@ HH.openHunt16=(()=>{
     if(left)note('Oren Clay','Lisuna stoned a goat on the high slope and left it to the guirres.');
     try{event71('hunt16',{kills:K.length,home,left,lost:K.filter(k=>k.st==='lost').length})}catch(_){}
   }
-  return {start,supper,remember,view,KG,SUPPER};
+  // QA: the current day's trace, and its animals (tests/lisuna-cinema-play.cjs PART=stones).
+  return {start,supper,remember,view,KG,SUPPER,trace:()=>cur?.trace(),debug:()=>({band,lizards,live})};
 })();

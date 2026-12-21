@@ -45,6 +45,7 @@ HH.openDays16=(()=>{
       party?.menu(choices,back);
       pool?.menu(choices,back);
       goats?.menu(choices,back);
+      quarry?.menu(choices,back);
       ctx.scene('A moment to myself',sleepTimeText65(time()),hunt?
         'I have walked this path a hundred times. Today I count the places a man could hide.':
         night&&valley?.away()?'A lamp moves behind the potter’s door. I can hear someone outside calling for Amara.':
@@ -58,17 +59,18 @@ HH.openDays16=(()=>{
     const whistle=HH.whistle16?.start(ctx,id,p,L,party,save);
     const valley=HH.valley16?.start(ctx,p,L,id,dry,reachable);
     const body=HH.openBody16?.start(p);
+    const quarry=HH.openHunt16?.start(ctx,p,L,id,dry,reachable);
     const watch=HH.shipWatch16?.start(ctx,p,save,dry,reachable);
     const early='Y / E · Wait here until '+when;
     function tick(dt,leg,b,held,busy){
       if(document.hidden)return;
       const y=!!b[3]||held.has('KeyE'),plans=!!b[13]||held.has('KeyP');
-      const use=y&&!prevY,plan=plans&&!prevPlans;prevY=y;prevPlans=plans;
+      let use=y&&!prevY;const plan=plans&&!prevPlans;prevY=y;prevPlans=plans;
       if(!placed){placed=true;if(resume&&Number.isFinite(pos.yaw))P.yaw=pos.yaw}
       leg.target=null;
       if(busy){watch?.stop();return}
       p.tod=(p.tod+dt/(60*S.dayLen))%1;leg.tod=p.tod;
-      body?.tick(dt,leg,whistle?.fighting()?'fight':goats?.herd?'herd':'');
+      body?.tick(dt,leg,whistle?.fighting()?'fight':goats?.herd?'herd':quarry?.carrying?'carry':'');
       const minute=Math.floor(time()*60);
       const open=ready(),near=Math.hypot(P.x-dest.x,P.z-dest.z)<2.65&&Math.abs(P.y-dest.y)<2.2;
       leg.noPin=!open;
@@ -84,6 +86,7 @@ HH.openDays16=(()=>{
       const call=whistle?.tick(dt,leg,b,held);
       if(call)return call;
       if(whistle?.busy())return;
+      if(quarry?.tick(dt,leg,b,held,use,y,false))use=false;
       const result=watch?.tick(dt,leg,b,held);
       if(result)return result;
       const tracking=p.route==='water';
@@ -122,7 +125,7 @@ HH.openDays16=(()=>{
       if(plan||near&&use){save();return plan?'plans':open?'begin':'wait'}
       if((age+=dt)>=45)save();
     }
-    return {p,tick,menu,save,sisters,watch,valley,party,pool,goats,whistle,body,wait:()=>wait(hour),ready};
+    return {p,tick,menu,save,sisters,watch,valley,party,pool,goats,whistle,body,quarry,wait:()=>wait(hour),ready};
   }
   return {start,prepare};
 })();

@@ -76,7 +76,7 @@ HH.openBody16=(()=>{
       const min=gameMin(dt),sp=Math.hypot(P.vx||0,P.vz||0);
       let met=sp<.3?MET.rest:P.sprint&&sp>4.8?MET.run:MET.walk;
       if(P.inWater)met=Math.max(met,MET.swim);
-      if(busy==='herd')met=Math.max(met,MET.herd);
+      if(MET[busy]&&busy!=='fight')met=Math.max(met,MET[busy]);
       if(busy==='fight')met=MET.fight;
       spend(p,met,min);
       if(lastY!==null){const dy=P.y-lastY;if(dy>0&&dy<1.5){b.fuel-=dy*CLIMB;b.spent+=dy*CLIMB}}

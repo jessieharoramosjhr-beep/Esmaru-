@@ -117,10 +117,11 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='hunt'&&process.env.KIT)kept.prep16={leg:'hunt16',tod:.23,items:[process.env.KIT],intel:{words:['agua','cuerda','al alba'],mateoBerth:true}};
     if(PART==='pool')kept.prep16={leg:'spring',tod:.528};
     if(PART==='goats')kept.prep16={leg:'spring',tod:.30};
+    if(PART==='stones')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='body')kept.prep16={leg:'spring',tod:.12,body16:{fuel:-1200,ate:{},day:2,said:'',spent:0}};
     if(PART==='whistle')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
-    const leg={body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
+    const leg={stones:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -269,7 +270,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
+    if(PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
       const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
       const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
       await page.waitForTimeout(700);
@@ -345,6 +346,73 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.ok(escaped,'running down the path lost them');
         assert.ok(await ev('HH.shore18.state().lisuna.story.prep16.flags.heard16')>=1||await ev('HH.lisunaDays.live().story.prep16.flags.heard16')>=1);
         console.log('PASS whistle heard, real fight lost, retry from the moment heard, escape on foot');
+      }else if(PART==='stones'){
+        // Hunting (055zzzy): stone a guanil, finish it, shoulder it home to Mother; leave a lizard; the third morning.
+        const H='HH.openHunt16',T=async()=>J(H+'.trace()');
+        await page.waitForFunction(()=>__fix111.ev('!!HH.openHunt16.trace()?.site'),null,{timeout:20000});
+        let t=await T();console.log('site',t.site,'rocks',t.rocks,'clock',await ev('(phaseOf('+prep+'.tod)*24+6)%24'));
+        // Stand 15 m from the slope, downwind of it, so the goats look up but neither bolt nor smell her.
+        const stand=async(r)=>ev(`(()=>{const q=${H}.trace().site,W=WEB16.W,bx=-Math.sin(W.dirFrom),bz=Math.cos(W.dirFrom);
+          const x=q.x+bx*${r},z=q.z+bz*${r};P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vy=P.vz=0;P.yaw=Math.atan2(-(q.x-x),-(q.z-z));return 1})()`);
+        await stand(40);
+        await page.waitForFunction(()=>__fix111.ev('!!HH.openHunt16.trace()?.band'),null,{timeout:10000});
+        let hit=null;
+        for(let i=0;i<6&&!hit;i++){
+          // Face the nearest goat from 15 m and make it a young one (one stone drops it).
+          await ev(`(()=>{const g=${H}.debug().band.goats.find(e=>!e.dead&&!e.kill16);const q=${H}.trace().site,W=WEB16.W,bx=-Math.sin(W.dirFrom),bz=Math.cos(W.dirFrom);
+            const x=g.x+bx*15,z=g.z+bz*15;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vz=0;P.yaw=Math.atan2(-(g.x-x),-(g.z-z));g.hp16=1;return 1})()`);
+          await page.waitForTimeout(500);
+          await page.evaluate(()=>__padDown(6,true));await page.waitForTimeout(450);
+          if(i===0)await shot('stones-aim');
+          await press(7);await page.waitForTimeout(1600);
+          await page.evaluate(()=>__padDown(6,false));
+          t=await T();console.log('throw',i+1,JSON.stringify(t.band),t.kills);
+          hit=t.band.goats.find(g=>g[1]==='stun');
+          if(t.band.gone)break;
+        }
+        assert.ok(hit,'a stone dropped a goat');
+        await ev(`(()=>{const g=${H}.debug().band.goats.find(e=>e.mode16==='stun');P.x=g.x+1.2;P.z=g.z;P.y=c117Gy(P.x,P.z)+.02;P.vx=P.vz=0;return 1})()`);
+        await page.waitForTimeout(300);
+        assert.match(await page.locator('#obj837 p').innerText(),/Finish it/);
+        await press(pad.Y);await page.waitForTimeout(1600);
+        t=await T();assert.equal(t.kills[0],(hit[0])+':dead');
+        await shot('stones-kill');
+        await page.waitForTimeout(200);await press(pad.Y);await page.waitForTimeout(600);
+        t=await T();console.log('carrying',t.carry,t.pose,t.kills);assert.equal(t.carry,0);assert.equal(t.pose,'shoulder');
+        await pad.axis(page,1,-1);await page.waitForTimeout(1500);
+        const v=await J('({v:Math.hypot(P.vx,P.vz),sprint:P.sprint})');await pad.axis(page,1,0);console.log('walking loaded',v);
+        await shot('stones-carry');
+        await near(live+'.L.start');await page.waitForTimeout(500);
+        assert.match(await page.locator('#obj837 p').innerText(),/Give it to Mother/);
+        await press(pad.Y);await page.waitForTimeout(600);
+        const said=await page.locator('#obj837 p').innerText();console.log('delivered:',said);
+        assert.match(said,/Keremi thunsiltha/);
+        t=await T();assert.equal(t.kills[0],(hit[0])+':home');assert.ok(t.op.ralena[2]>=1,'Mother respects it');
+        // A lizard killed and left: hide-proof from 8 m, then she walks away.
+        const lz=await J(`(()=>{const L=${H}.debug().lizards||[];const e=L.find(e=>!e.kill16);if(!e)return null;
+          const x=e.x+8,z=e.z;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vz=0;P.yaw=Math.atan2(-(e.x-x),-(e.z-z));e.mode16='bask';e.hidden=false;e.hid16=0;return [e.x,e.z]})()`);
+        console.log('lizard',lz);
+        let gotL=false;
+        for(let i=0;lz&&i<6&&!gotL;i++){
+          await page.evaluate(()=>__padDown(6,true));await page.waitForTimeout(400);await press(7);await page.waitForTimeout(1300);
+          await page.evaluate(()=>__padDown(6,false));
+          t=await T();gotL=t.kills.some(k=>k==='lizard:dead');console.log('lizard throw',i+1,t.lizards);
+          await ev(`(()=>{const e=${H}.debug().lizards.find(e=>!e.kill16);if(e){e.mode16='bask';e.hidden=false;e.hid16=0}return 1})()`);
+        }
+        if(gotL){
+          await ev(`(()=>{P.x+=46;P.y=c117Gy(P.x,P.z)+.02;return 1})()`);await page.waitForTimeout(700);
+          const left=await page.locator('#obj837 p').innerText();console.log('left:',left);
+          assert.match(left,/someone always finds it/);
+          // Three hours on: the guirres are down on it.
+          await ev(`(()=>{const R=${prep}.hunt16,k=R.kills.find(k=>k.kind==='lizard');k.h-=3;P.x=k.x+9;P.z=k.z+3;P.y=c117Gy(P.x,P.z)+.02;P.yaw=Math.atan2(-(k.x-P.x),-(k.z-P.z));P.pitch=-.25;return 1})()`);
+          await page.waitForTimeout(900);await shot('stones-guirres');
+        }else console.log('NOTE no lizard hit in six throws');
+        const fuel0=await ev(prep+'.body16.fuel');
+        const morning=await ev(H+'.supper('+prep+')');console.log('third morning:',morning);
+        assert.match(morning,/Willa’s hearth/);
+        if(gotL){assert.match(morning,/Tesumal thunsilsen/);t=await T();assert.ok(t.op.tobin[2]<0,'Tobin thinks less of her')}
+        assert.ok(await ev(prep+'.body16.fuel')>fuel0+800,'the goat fed her');
+        console.log('PASS hunting: stone, finish, shoulder, deliver, supper'+(gotL?', a lizard left and found':''));
       }else if(PART==='body'){
         // A Day 2 with nothing eaten: weak. Her wind goes (stamina ceiling and refill), and Mother sees it.
         const B='HH.openBody16';
