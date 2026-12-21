@@ -22,7 +22,7 @@ Weather and a 32-day year drive the field, coast, people and sickness. Food, wat
 - **Player goal:** choose how a character speaks to someone, kindly or with an edge, and live with how people take it.
 - **Inputs:** Y = the kind or ordinary option, as now. D-pad right = the sharp option, aimed at whoever is in view (the same button as Speak (rude) in the [body controls](../../CONTROLLER.md)). D-pad right + X stays the kind greeting. Touch and keyboard need an equal path.
 - **World conditions:** the target is in view and able to hear. The line depends on who it is, the relationship and the moment. Children, the dying and the grieving get no sharp option.
-- **Consequences:** most sharp lines are teasing that earns a laugh. Aimed at the wrong person or at the wrong time, they sting: a colder reply, lower approval, a remembered slight (`remember68`, `event71`). A few story moments offer a sharp answer as a real branch, for example after Ralena refuses to talk about Lisuna’s father: “Ena, inu” (yes, Mama) or “You never tell me anything”, and the night carries which.
+- **Consequences:** most sharp lines are teasing that earns a laugh. Aimed at the wrong person or at the wrong time, they sting: a colder reply, lower approval, a remembered slight (`remember68`, `event71`). A few story moments offer a sharp answer as a real branch, for example when Ralena says “He left us.” after the memory: “Ena, inu” (yes, Mama), “You never tell me anything”, or silence, and the night carries which.
 - **Character:** each character has their own edge. Lisuna teases and, when hurt, snaps; her recorded swears stay for danger and fights, never at the family table. Álvaro’s rude speech keeps its own lines.
 - **Pose/animation:** a head tilt or chin lift on the speaker; the target reacts (laugh, flinch, stiff silence) through `poseBones:pose`.
 - **Dialogue/sound/look:** one reply per target and tone, in the target’s own language (Keilan for Lisuna and her family, with English captions). Laughs and silences are as important as lines.
@@ -38,7 +38,7 @@ Draft lines for the supper (Lisuna):
 | Dara | “Is there any honey left, or did you drink it?” | “Cheeky. Just like your mother.” |
 | Asha | “You tied it so tight my hand’s gone blue.” | “Then I tied it right.” |
 | Ralena | “You count the bread like someone’s going to steal it.” | “Someone usually does.” Colder for a beat. |
-| Ralena, after the refusal | “You never tell me anything.” | No answer. Lisuna leaves the table angry. |
+| Ralena, at “He left us.” | “You never tell me anything.” | No answer. Lisuna leaves the table angry. |
 
 ## Controller and device contract
 
