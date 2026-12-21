@@ -15,6 +15,31 @@ Weather and a 32-day year drive the field, coast, people and sickness. Food, wat
 - **Coast/land:** canoe leaks and patching, surf and dangerous terrain, swimming, paths and seasonal water. Use the existing collision/support model. [Canoe](../../CANOE.md), [sea caves](../../SEA-CAVES.md), [worn paths](../../WORN-PATHS.md).
 - **Movement and interaction:** Use the common pose/body controller, actual work and actor location. Existing statuses (custody, knockdown, death) must not be bypassed by a new input lock. Consult current button map before modifying it.
 
+## Sharp tongue: kind or sharp speech, a staple
+
+**21 Dec 2026 · [A] Jessie:** a sharp-tongued way to speak is a staple mechanic for every playable character, not a one-scene feature ([decision](DECISIONS.md)). It replaces the idea of a plain insult button. **Status:** approved; the body controls already have it for Álvaro (D-pad right, `runSocial` insult/greet in `055zzz1`); not yet built for Lisuna or the supper. Lines below are drafts [G].
+
+- **Player goal:** choose how a character speaks to someone, kindly or with an edge, and live with how people take it.
+- **Inputs:** Y = the kind or ordinary option, as now. D-pad right = the sharp option, aimed at whoever is in view (the same button as Speak (rude) in the [body controls](../../CONTROLLER.md)). D-pad right + X stays the kind greeting. Touch and keyboard need an equal path.
+- **World conditions:** the target is in view and able to hear. The line depends on who it is, the relationship and the moment. Children, the dying and the grieving get no sharp option.
+- **Consequences:** most sharp lines are teasing that earns a laugh. Aimed at the wrong person or at the wrong time, they sting: a colder reply, lower approval, a remembered slight (`remember68`, `event71`). A few story moments offer a sharp answer as a real branch, for example after Ralena refuses to talk about Lisuna’s father: “Ena, inu” (yes, Mama) or “You never tell me anything”, and the night carries which.
+- **Character:** each character has their own edge. Lisuna teases and, when hurt, snaps; her recorded swears stay for danger and fights, never at the family table. Álvaro’s rude speech keeps its own lines.
+- **Pose/animation:** a head tilt or chin lift on the speaker; the target reacts (laugh, flinch, stiff silence) through `poseBones:pose`.
+- **Dialogue/sound/look:** one reply per target and tone, in the target’s own language (Keilan for Lisuna and her family, with English captions). Laughs and silences are as important as lines.
+- **Saved fields:** an optional per-person count of sharp and kind remarks, and the branch picks (old saves load without them).
+- **Notifications:** none. The reaction is the feedback.
+- **Regression and QA:** a controller test per scene that uses it, checking the reply, the approval change and that nothing sharp plays at a forbidden moment.
+
+Draft lines for the supper (Lisuna):
+
+| Target | Lisuna (sharp) | Reply |
+| --- | --- | --- |
+| Ivo | “You eat like a goat.” | “A well-fed goat.” The table laughs. |
+| Dara | “Is there any honey left, or did you drink it?” | “Cheeky. Just like your mother.” |
+| Asha | “You tied it so tight my hand’s gone blue.” | “Then I tied it right.” |
+| Ralena | “You count the bread like someone’s going to steal it.” | “Someone usually does.” Colder for a beat. |
+| Ralena, after the refusal | “You never tell me anything.” | No answer. Lisuna leaves the table angry. |
+
 ## Controller and device contract
 
 Keep agreed core ABXY behavior: Menu pauses, hold Menu Creative; D-pad Down Build Book, hold Down Inventory; A select, B leave/cancel, Y interact. Later body controls shift particular actions; read [current controller](../../CONTROLLER.md) and [body control plan](../../plans/BODY-CONTROLS.md), not only historical 1.10 notes. Preserve ordinary touch and phone access; don't require a touchpad. Test actual results, not a button press alone.
