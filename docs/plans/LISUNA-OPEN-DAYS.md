@@ -36,6 +36,29 @@ staging, `travelTo`, free interval), 055zzzc (days two and three), 055zzzg (firs
 - 055zzzg reads `prep16` at the attempt: intel unlocks approach routes and timing hints, items unlock actions,
   helpers appear (a whistle answered, a distraction), heat adds watchers.
 
+## 2b. A 45-minute day [S Jessie 21 Dec; details under discussion]
+
+Jessie: "I want a full game day to be 45 minutes." Today the default is 10 real minutes (`S.dayLen`, settings 5/10/20 in
+001 line ~909), and Lisuna's act renders fixed hours per scene (055zzzb `todFix`, `trail.tod`) instead of a running clock.
+`phaseOf` (001): tod 0–0.6 is 06:00–18:00, 0.6–1 is the night, so at 45 min daylight is 27 min (2 min 15 s a game hour)
+and night 18 min (1 min 30 s a game hour). Three days hold about 2 h 15 min of play.
+
+Proposed Day 2 [G]: 06:00–08:00 prints, fold, Dara (story, ~5 min); 08:00–11:00 shore party at the spring, family work
+(~7 min); 11:00–15:00 ship watch in clear light, grinding with Ralena, pole routes (~9 min); 15:00–16:30 The Sisters
+(~3 min); 16:30–18:00 Aulinai's traces, tide pools with Ivo (~3 min); 18:10–19:15 Asha's walk if kept (~2 min);
+19:15–06:00 night danger or sleep (~16 min).
+
+For the build:
+- Story beats get windows: a beat starts at its hour and waits within a window; missing it plays its fail-forward version.
+- Sleep at home skips the night (SLEEP65).
+- Audit every rate to run on game time before switching. Known real-time rate: `updateStats` in 001 drains hunger
+  100/780 per real second (a full belly in 13 min), thirst 100/560. At 45 min a day that starves her three times a day.
+  055zzd/055zze/055zzf/055zzj/055zzk already scale with `S.dayLen`.
+- Add 45 to "Length of a day" and make it the default for new games; old saves keep theirs.
+
+Open (asked 21 Dec): whole game or Lisuna's act only (the 32-day year becomes 24 h of play); beat windows fail forward
+or wait; Day 1 opens on her birthday morning; where sleep/wait is allowed.
+
 ## 3. Activities (all approved)
 
 Each row: how it plays, the systems it must hook (no parallel systems), what it saves, what it gives on Day 3.
