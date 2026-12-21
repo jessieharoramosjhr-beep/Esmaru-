@@ -267,7 +267,9 @@ be fetched from this session.
    temptation is the point. The betrayal path is one way the story can go, never the required one.
 2. **Can a player avoid it? ANSWERED by the same reply.** Yes. It depends on how the player plays, so a player who never
    speaks for her people to the Castilians stays reversible to the end.
-3. Does killing her own people later have its own point of no return, or only the betrayal?
+3. **Killing her own people: ANSWERED by Jessie, 21 Dec. It is its own point of no return.** "That's literally her family,
+   the people, that's her people right there. She shouldn't be killing them." So there are two separate lines she cannot
+   come back from: a grave betrayal, and killing one of her own people (later chapters only; never in Kaisola).
 4. Who can she tell? Ralena, Willa, Aulinai? Should telling cost trust even as it heals her?
 5. After the betrayal, does anyone still love her openly (Asha? Ivo?), or does everyone change?
 6. Should the stages ever touch Eagle Eye's colours (family outlines, tracks)? Or keep Eagle Eye clean?
