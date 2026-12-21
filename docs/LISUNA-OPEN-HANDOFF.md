@@ -6,7 +6,7 @@ Work on `gameplay/first-light-landing`. Local worktree /workspace/lisuna-days, l
 
 [S] Avela died before Lisuna was born. A raider cut his throat. He never turned. Only Ralena sees this recollection. See LISUNA.md §1. Preserve the seven original cue offsets and the two separate ten-second skip holds. [G] Let the older sister’s double tap echo the safe signal taught at the table. A sudden release must read as a choice to protect the unborn child. Use the two supplied whispers. The broken edit and additional sound pass are unconfirmed.
 
-## In progress
+## Original work order
 
 Implement the memory in 055zzzl and supper in 055zzzk. Verify run, struggle, release, warmth, whisper and response on both branches. Run node tests/ralena-memory.cjs and the real controller tests in tests/lisuna-cinema-play.cjs with PART=memory, wave, skip, CHROME=/usr/bin/chromium and ISLAND_SEED=905357006. Repeat on DEVICE=iphone one browser at a time. Check captures before release. Build with ESBUILD=/workspace/scratch/fix-audit/build/node_modules/.bin/esbuild python3 build.py then node --check game/hollow-hearth.js. Prior controller work already landed on main in 9c911c5.
 
@@ -33,3 +33,7 @@ Do not let a software-rendered screenshot of the supper swallow the nine-second 
 ### Skip verified · research ready
 
 PART=skip passed on the rebuilt bundle with no page errors. Short Y talks to Ralena, holding across the transition cannot skip a second time and the second distinct hold returns to her refusal. Desktop reference frames are in qa/lisuna-cinema. The phone replay now taps Ralena and passes touch drag. Check complete soft and hard logs before releasing. Background reading for the next stage is in [Open days sources](plans/OPEN-DAYS-SOURCES.md). No open-days gameplay belongs in the memory release.
+
+### Phone and touch
+
+DEVICE=iphone QUICK=1 REVIEW=1 PART=memory passed with no page errors. Confirmed the seated tap, question, silence, touch drag, run, first effort, release, soft recording, gentle Y reply and persisted supperReply16. See qa/lisuna-cinema/iphone-memory-{rush,catch,safe}.png. This is Chromium with the phone layout and virtual Xbox input. It does not measure handset performance or certify Safari. The earlier timeout during desktop capture came after "He left us" while waiting for the reply. Rerun without the slow screenshot.
