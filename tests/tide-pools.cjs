@@ -2,8 +2,8 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const SX=128,SZ=96,SEA=7,terrainHeights=new Uint8Array(SX*SZ).fill(SEA);
 const water=(x,z)=>terrainHeights[x+z*SX]=SEA-1;
-for(let x=0;x<SX;x++)water(x,20);
-const HH={},P={},document={hidden:false,createElement(){return {remove(){}}}};
+for(let x=0;x<SX;x++)for(let z=0;z<=20;z++)water(x,z);
+const HH={shore18:{oceanMap:()=>terrainHeights.map(h=>+(h<SEA))}},P={},document={hidden:false,createElement(){return {remove(){}}}};
 const env={HH,document,terrainHeights,SX,SZ,SEA,P,SEA119:{gath:[{kind:'pool',x:30.5,z:22.5}]},
   standOK:(x,y,z)=>terrainHeights[x+z*SX]===y-1,c117Gy:()=>SEA+1,g119At:()=>null,C117_BUILD:{}};
 vm.runInNewContext(fs.readFileSync('source/main/055zzzu-tide-pools.js','utf8'),env);

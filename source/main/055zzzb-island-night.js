@@ -349,7 +349,7 @@ HH.islandNight=(()=>{
       }
       // The game clock is hour = phaseOf(tod)*24+6 (001): 0 is 06:00, 0.6 is 18:00, night runs 0.6 to 1. Supper 17:24, the
       // coast 16:54, the lamp walks 20:24; from "Before dawn" home 04:45, Asha 05:05, Ivo, the lookout and the first oar 05:30.
-      return {deck16:trail?.deck16,lens16:trail?.lens16,amb:trail?.actor||reveal?1.04:undefined,tod:trail?.tod??(chapter?(stop==='ridge'?.983:stop==='weaver'?.969:.68):mode==='home'?(predawn?.958:.57):.65),grade:'none'};
+      return {lane16:trail?.lane16,deck16:trail?.deck16,lens16:trail?.lens16,amb:trail?.actor||reveal?1.04:undefined,tod:trail?.tod??(chapter?(stop==='ridge'?.983:stop==='weaver'?.969:.68):mode==='home'?(predawn?.958:.57):.65),grade:'none'};
     }
     function light(q){
       const floor=c117Gy(q.x,q.z),h=floor+.61;

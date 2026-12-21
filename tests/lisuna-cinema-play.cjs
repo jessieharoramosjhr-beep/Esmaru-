@@ -386,7 +386,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         }
         await near(prep+'.places.approach');await page.waitForTimeout(500);
         assert.equal(await ev('HH.islandNight.trace().stop'),'hunt16');
-        await shot('open-approach');await press(pad.Y);
+        if(!process.env.KIT)await shot('open-approach');
+        await press(pad.Y);
         await page.waitForFunction(()=>__fix111.ev('HH.islandNight.trace()?.stop')==='ambush');
         if(process.env.KIT){
           await page.waitForTimeout(350);
@@ -404,6 +405,10 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
             return {screen:toScreen(q.x,q.y+1,q.z),size:[innerWidth,innerHeight],x:P.x,y:P.y,z:P.z,q};
           })()`);
           console.log('subject',subject);
+          assert.ok(await ev(`(()=>{
+            const q=HH.firstEncounter.trace().state.places.centre;
+            return !cityPlant1205({kind:'cardon',s:1,x:(P.x+q.x)/2,z:(P.z+q.z)/2})
+          })()`),'the staged sightline must be clear of a full-height cardón');
           assert.ok(subject.screen&&subject.screen.every((v,i)=>v>subject.size[i]*.22&&v<subject.size[i]*.78));
         }
         console.log('PASS voluntary ambush');

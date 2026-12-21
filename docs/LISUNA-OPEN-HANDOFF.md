@@ -111,3 +111,27 @@ Next check the two updated water shots, then the ambush. The fight and water fix
 [G] At Plans during open daylight choose Gather limpets with Ivo. On the wet rock press Y / E once each time the wash draws back. The rhythm is local to the activity. [S] Opening line tg3Limpets is from 041, shore criteria from 038 sea119Build. [G] Ivo saved a little shell that Aulinai used to wear in her hair. Ask him to thread it or blame him for the watch. The trust value is prep16.family.ivo, the reward 9 personal focus and a story change at the third breakfast. It does not touch the founder’s provisions. MORTAL16 hunger and the Oren round-up are still open. Test with PART=pool, SHARP=1 for the second reply. First desktop attempt saw no ambient sea plan in the test browser. Added a fallback using actual shore cells and a wet rock prop, restricted to walkable ground outside 32 m of the unmarked strand. Attempt again before release. Unit tests in tide-pools caught and fixed two lifts within one wash.
 
 PART=hunt KIT=knife passed the translation, distraction, bone and no page error checks, but the first image faced away from Mateo. Now point the camera at him once when the leg starts and enter low after the berth shortcut. Recheck the new projection assertion. Widened the theft framing for short screens after desktop and phone passed. Build and syntax passed, as did tide-pools, water-party, lisuna-days, open-days, valley-voices, ship-watch, day-rates, ralena-memory and encounter-motion.
+
+## Resume here · Jessie’s credit stop, 21 December
+
+Fetch origin/gameplay/first-light-landing and branch from its current tip. Keep the completed work there. Only Ralena’s memory up to 45dbebd was released on main. Never roll main back or overwrite the separate working copies. Read AGENTS.md and CLAUDE.md first, then docs/plans/LISUNA-OPEN-DAYS.md and OPEN-DAYS-SOURCES.md. Update this log in each commit, build game/hollow-hearth.js from source/main with ESBUILD pointing to esbuild 0.25.12 and python3 build.py, check source/main/INDEX.md line counts and node --check game/hollow-hearth.js, then push and verify the remote hash. No Blender.
+
+### What to check first
+
+* Latest phone water-party shot qa/lisuna-cinema/iphone-open-water.jpg passed virtual pad Y → knife including saved items and no page errors. The wider angle keeps the entire bundle above the buttons. This is Chromium emulation, not a phone or physical pad.
+* PART=pool passed on desktop after the lazy terrain fallback. The first ledge was dark under an overhang. The latest change uses shore18.oceanMap and looks out to sea, moves lifted limpets into the bowl and updates the count immediately. Rebuilt and passed node tests/tide-pools.cjs. Verify new PART=pool on device, both selection and shot. Check third morning thread and blame variants. Preserve Aulinai’s death as an optional return, never a waypoint.
+* PART=hunt KIT=knife reached the correct translation and diversion with the bone intact. After the yaw fix Mateo projected at (520,309) in a 1040×620 viewport, but a cardón filled the frame. The latest 055zzzb and 055zzzg now pass lane16 through the approach stage to the plant visibility filter. No vegetation is deleted. Check open-distraction.png manually. A centred projection alone did not prove visibility. The new assertion checks the filter too. If it still fails inspect C117.stage and drawFlora119/ibAdd in 036. Keep the player’s look free after initial placement.
+* In this same Cloud machine only, ../scratch/mem/progress plus sisters-wood-play.log, aulinai-lead.log, hunt.log and pool.log track sequential queued runs. Check timestamps before trusting a past pass. The hunt and pool logs are replaced each run. Results after this checkpoint are unconfirmed. Copy only verified shots to qa/lisuna-cinema. If unavailable use the repo commands below. Run one heavy browser at a time, with Playwright installed and CHROME pointing to Chromium.
+
+```sh
+export CHROME=/usr/bin/chromium ISLAND_SEED=905357006 FULL=0
+SHOTS=S04-tree node tests/sisters-wood-play.cjs
+DEVICE=iphone node tests/aulinai-lead.cjs
+PART=hunt KIT=knife node tests/lisuna-cinema-play.cjs
+PART=pool SHARP=1 DEVICE=iphone node tests/lisuna-cinema-play.cjs
+PART=pool node tests/lisuna-cinema-play.cjs
+```
+
+### Remaining design work
+
+Keep playing as Lisuna until the voluntary third-day attempt. Mateo’s backstory comes in fragments later. Preserve the father question → silence → Ralena’s private memory → cutoff. Avela was killed before Lisuna’s birth and never turned. The shore parties and Ivo are playable parts of the approved plan. Still open are the Oren round-up, physical exertion and meals through MORTAL16, heard whistles and real escape or combat, changing routines and village memory, the shepherd’s pole evidence decision, night danger and an uninterrupted controller run from supper. Do not call these complete. Next start with the queued frame checks, then the remaining family work in §3.5. Existing goat72 and drawFauna72 in 011, fold and spatial bleats in 055zzzc, and 055zzzr/055zzzu provide the hooks. Keep handoffs current as each piece lands.

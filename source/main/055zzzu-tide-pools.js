@@ -8,12 +8,24 @@ HH.tidePools16=(()=>{
   function find(L,reachable){
     // Ambient spawn may still be asleep on a resumed morning. Use the same
     // ground and water test as sea119Build, without spawning the sea twice.
-    const candidates=[];
+    const candidates=[],ocean=HH.shore18.oceanMap();
     function add(x,z,priority){
       const h=cell(x,z);
       if(h<SEA||h>SEA+2||L.aulinai&&Math.hypot(x-L.aulinai.x,z-L.aulinai.z)<32)return;
       if(!sides.some(a=>cell(x+2*Math.sin(a),z+2*Math.cos(a))<SEA||cell(x+Math.sin(a),z+Math.cos(a))<SEA))return;
-      candidates.push({x,z,y:h+1,score:priority+Math.hypot(x-L.start.x,z-L.start.z)});
+      // Face open water. An inlet under a bridge can have a water cell too.
+      const px=x|0,pz=z|0;
+      for(const a of sides){
+        const dx=-Math.round(Math.cos(a)),dz=Math.round(Math.sin(a));
+        const wet=d=>ocean[px+dx*d+(pz+dz*d)*SX];
+        if(!(wet(1)||wet(2))||!wet(4))continue;
+        let cost=priority+Math.hypot(x-L.start.x,z-L.start.z);
+        if(!wet(8)||!wet(12))cost+=55;
+        if(h===SEA)cost+=25;
+        const floor=cell(x-2*dx,z-2*dz);
+        if(floor>h+1)cost+=48;
+        candidates.push({x,z,y:h+1,a,score:cost});
+      }
     }
     for(const g of SEA119.gath)if(g.kind==='limpet'||g.kind==='pool')add(g.x,g.z,0);
     for(let z=4;z<SZ-4;z+=2)for(let x=4;x<SX-4;x+=2){
@@ -28,14 +40,12 @@ HH.tidePools16=(()=>{
     candidates.sort((a,b)=>a.score-b.score);
     let attempts=0;
     for(const q of candidates){
-      for(const a of [0,Math.PI/2]){
-        const x=Math.round(Math.sin(a)),z=Math.round(Math.cos(a));
-        if(![-1,0,1].every(i=>standOK((q.x|0)+x*i,q.y,(q.z|0)+z*i)&&
-          Math.abs(c117Gy(q.x+x*i,q.z+z*i)-q.y)<.34))continue;
-        if(reachable(L.start,q))return {x:q.x,y:q.y,z:q.z,a};
-        if(++attempts===15)return;
-        break;
-      }
+      const a=q.a;
+      const x=Math.round(Math.sin(a)),z=Math.round(Math.cos(a));
+      if(![-1,0,1].every(i=>standOK((q.x|0)+x*i,q.y,(q.z|0)+z*i)&&
+        Math.abs(c117Gy(q.x+x*i,q.z+z*i)-q.y)<.34))continue;
+      if(reachable(L.start,q))return {x:q.x,y:q.y,z:q.z,a};
+      if(++attempts===15)return;
     }
   }
   C117_BUILD.limpet16=d=>{
@@ -70,7 +80,10 @@ HH.tidePools16=(()=>{
       const {x,y,z,a}=q,s=Math.sin(a),c=Math.cos(a);
       c117Cast('Ivo Reed',x-.81*s,y,z-.81*c,a+Math.PI,'kneel',{talk:who==='Ivo'});
       c117Put('wetRock16',c117TRS(x,y,z,a));
-      for(let j=count;j<3;j++)c117Put('limpet16',c117TRS(x+(j-1)*.17,y+(j===1?.16:.136),z,a));
+      for(let j=0;j<3;j++){
+        const u=j<count?-.44:0,v=(j-1)*(j<count?.054:.17);
+        c117Put('limpet16',c117TRS(x+u*c+v*s,y+(j<count?.087+j*.024:j===1?.16:.136),z-u*s+v*c,a));
+      }
       c117Put('bowl16',c117TRS(x-.44*c,y,z+.44*s,a));
     }
     return {tick,draw,menu};
@@ -89,6 +102,7 @@ HH.tidePools16=(()=>{
     island.observeScene(gaze);
     ctx.scene('The smallest shell','Ivo','Tesenkaili tesensa aatha.\nThere are limpets on the stones. I have seen them.','warm',[]);
     const b=document.createElement('button'),footer=el('footer');
+    b.textContent='Wait for the wash';footer.textContent='Right stick to look';
     el('nav').append(b);b.onclick=()=>{push=true};
     function say(who,line){
       speaker=who;el('small').textContent=who;el('p').textContent=line;
@@ -104,7 +118,7 @@ HH.tidePools16=(()=>{
     function tick(dt){
       if(document.hidden){push=false;return}
       t+=dt;age+=dt;wait-=dt;
-      if(t<4.4){push=false;b.textContent='Wait for the wash';footer.textContent='Right stick to look';return}
+      if(t<4.4){push=false;return}
       if(count===3){
         if(age<4.6)return;
         ctx.direct(null);island.observeScene(null);footer.textContent='↑ ↓ Choose    A / Enter Act';
@@ -125,11 +139,11 @@ HH.tidePools16=(()=>{
       if(push&&wait<=0){
         if(ready){
           count++;wait=4.1-(t-4.4)%4.1;age=0;island.mix.hit(q);b.disabled=true;
+          b.textContent='Wait for the wash';footer.textContent='In the bowl    '+count+' / 3';
           if(count===3){b.remove();footer.textContent='';say('Ivo','“I kept the one you wanted. You know. The little one.”')}
           else say(count===1?'Lisuna':'Ivo',count===1?'“You always made us put the little ones back.”':'“I remember. You two used to check my basket.”');
         }else{miss++;wait=.5;island.mix.hit(q,true)}
       }
-      if(wait>0&&ready)b.textContent='Wait for the wash';
       b.disabled=wait>0;push=false;
     }
     ctx.direct({tick,input,key,locked:()=>true});

@@ -7,6 +7,18 @@ HH.firstEncounter=(()=>{
   const {sin,cos,PI,min,max,abs,hypot}=Math;
   const unit=x=>clamp(x,0,1),smooth=x=>unit(x)**2*(3-2*unit(x)),mix=(a,b,k)=>a+(b-a)*unit(k);
   const dist=(a,b)=>hypot(a.x-b.x,a.z-b.z);
+  // The actors and lens share the same clearing. The terrain ray misses
+  // the broad cardón mesh. Keep the saved plants intact outside the shot.
+  const showPlant=cityPlant1205;
+  cityPlant1205=function(f){
+    const lane=C117.stage?.lane16;
+    if(lane&&(f.kind==='cardon'||f.kind==='tabaiba'||f.kind==='bracken')){
+      const x=f.x-lane.x,z=f.z-lane.z,n=x*lane.u+z*lane.v;
+      const r=(f.kind==='cardon'?1.7:1.1)*(f.s||1);
+      if(n>-r&&n<8+r&&abs(x*lane.v-z*lane.u)<r+.65)return false;
+    }
+    return showPlant(f);
+  };
   const names={L:'Lisuna',R:'Ralena',M:'Mateo',I:''};
   const lines=[
     ["L", "Hensi… ¿por qué tú venir aquí? ¿Qué queréis?\nWhy… why you come here? What do you want?"],
@@ -405,7 +417,7 @@ HH.firstEncounter=(()=>{
     function frame(h,q,y,d,dir,name){
       target.x=q.x;target.y=q.y+y;target.z=q.z;view(h,name,target,d,.27,dir,name==='empty'?.49:name==='throat'?.19:.16);
     }
-    const launch=along({},1.45);
+    const launch=along({},1.45),lane={x:centre.x,z:centre.z,u,v};
     let tries=0,lure;
     function approachLeg(retry=false){
       enter('ambush');armed=false;leap=0;
@@ -437,6 +449,7 @@ HH.firstEncounter=(()=>{
           const seen=d<7&&lawLOS(centre.x,centre.y+1.53,centre.z,p.x,p.y+P.eye,p.z);
           const loud=!CB.crouch||hypot(p.vx,p.vz)>2.75;
           const cover=!seen||lisunaTrunkBetween(p.x,p.z,centre.x,centre.z);
+          leg.lane16=lane;
           lure?.tick(dt,p,!leap&&back>1&&pressed.has(3));
           const opening=lure?.active()&&back>.45;
           const change=knowledge?.watchChange&&age%12<4.5&&back>.45;
