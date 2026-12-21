@@ -198,5 +198,5 @@ The files are pieces of one big script, not standalone modules: a function defin
 | `055zzzq-ship-watch.js` | 122 | Cliff watch, deck movement and Eagle Eye intel. |
 | `055zzzr-mothers-stone.js` | 117 | The worn handle, shared work and an answer at breakfast. |
 | `055zzzs-valley-voices.js` | 137 | The two rows of notches and Amara’s vigil. |
-| `055zzzt-water-party.js` | 137 | Morning water party at the spring. |
+| `055zzzt-water-party.js` | 159 | Morning water party at the spring. |
 | `056-close-and-service-worker.js` | 4 | closes the script; service worker registration (1.14.12: no reload when a new offline copy takes over). Loads last so every file before it, plant life and recorded effects included, runs inside the one program |

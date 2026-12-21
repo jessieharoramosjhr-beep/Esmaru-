@@ -299,7 +299,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.ok(await ev(prep+'.intel.words?.includes("al alba")'));
         await press(pad.Y);await page.waitForSelector('#lisunaNight nav button',{timeout:7000});
         assert.match(await title(),/One hand free/);
-        await shot('open-water');await press(pad.A);await page.waitForTimeout(500);
+        await page.waitForTimeout(1800);await shot('open-water');await press(pad.A);await page.waitForTimeout(500);
         assert.ok(await ev('HH.shore18.state().lisuna.story.prep16.items.includes("knife")'));
         console.log('PASS overheard the water party and took a knife');
       }else if(PART==='valley'){

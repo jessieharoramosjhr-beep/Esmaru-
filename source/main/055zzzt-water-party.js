@@ -2,6 +2,24 @@
    January journal entries. [G] Two men, a stretch of the real spring path
    and a single chance to reach their kit each morning. */
 HH.waterParty16=(()=>{
+  // Lisuna lets the knot slide through her fingers, listening over her shoulder.
+  C117_POSE.kit16=(A,D,k,t)=>{
+    C117_POSE.kneel(A,D);
+    const u=clamp(k/.92,0,1),reach=u*u*(3-2*u),listen=clamp((k-1.1)/.65,0,1);
+    A.T1[0]=-.24-.54*reach;A.T1[1]=-.1*reach;
+    A.H1[0]=-.36+.56*listen;A.H1[1]=-.38*listen+.035*Math.sin(t*1.9);
+    A.la=.4;A.lf=1.22;A.lz=.23;
+    A.ra=.4+.16*reach;A.rf=1.18-.98*reach;A.rz=-.16;
+  };
+  C117_BUILD.kit16=d=>{
+    const sail=[.62,.49,.32],rope=[.24,.14,.085];
+    mbEll(d,[0,.11,0],[.27,.12,.14],sail,8);
+    for(const x of [-.125,.125]){
+      mbBox(d,x,.215,0,.022,.026,.14,rope);
+      for(const z of [-.12,.12])mbBox(d,x,.11,z,.022,.17,.02,rope);
+    }
+    mbEll(d,[.125,.24,.018],[.04,.032,.052],rope,6);
+  };
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
   const jug={hand:'r',m:'workJug19',off:[0,-.085,0],upright:true,grip:.36};
   const blade={m:'steel16',hand:'r',rot:[1.48,0,0]};
@@ -13,6 +31,9 @@ HH.waterParty16=(()=>{
     while(end>0&&dist(road[end],L.spring)>.8)end--;
     if(end<8)return;
     const from=Math.max(0,end-26),mark=road[end-4],length=end-from;
+    const angleKit=c117Yaw(road[end-2].x-mark.x,road[end-2].z-mark.z);
+    const kit={x:mark.x-.58*Math.sin(angleKit),z:mark.z-.58*Math.cos(angleKit)};
+    const jar={x:kit.x-.43*Math.cos(angleKit),z:kit.z+.43*Math.sin(angleKit)};
     const log=p.water??={};
     const w=log[day]??={age:0,failures:0};
     const lead={},rear={};
@@ -98,8 +119,8 @@ HH.waterParty16=(()=>{
       const b=c117Cast('Battista',rear.x,c117Gy(rear.x,rear.z),rear.z,rear.yaw,rest?'watch':null);
       a.held=blade;b.held=rest?null:jug;
       if(rest){
-        c117Put('workJug19',c117TRS(mark.x,c117Gy(mark.x,mark.z),mark.z,0));
-        c117Put('band16',c117TRS(mark.x+.23,c117Gy(mark.x+.23,mark.z),mark.z,1.25,1.5,0,1.5));
+        c117Put('workJug19',c117TRS(jar.x,c117Gy(jar.x,jar.z)-.055,jar.z,angleKit));
+        c117Put('kit16',c117TRS(kit.x,c117Gy(kit.x,kit.z),kit.z,angleKit));
         a.talk=w.age%4<2;b.talk=!a.talk;
       }else{
         a.spd=b.spd=1.26;a.anim=walk*4;b.anim=a.anim+.78;a.mvf=b.mvf=.82;
@@ -107,10 +128,11 @@ HH.waterParty16=(()=>{
     }
     function resolve(result,stage,view,back){
       const caught=result==='caughtWater';
-      const target={x:P.x,y:P.y+.75,z:P.z},angle=c117Yaw(rear.x-P.x,rear.z-P.z);
+      const q=caught?P:mark,angle=caught?c117Yaw(rear.x-P.x,rear.z-P.z):angleKit;
+      const target={x:q.x-.53*Math.sin(angle),y:q.y+.56,z:q.z-.53*Math.cos(angle)};
       stage(h=>{
-        draw();c117Cast('Lisuna',P.x,P.y,P.z,angle,caught?'kneel':'reach',{k:Math.min(1,h.beat)});
-        view(h,'waterKit',target,2.38,.77,angle+1.44,.21);
+        draw();c117Cast('Lisuna',q.x,q.y,q.z,angle,caught?'kneel':'kit16',{k:h.beat});
+        view(h,(caught?'waterSeen':'waterKit')+day,target,2.03,.72,angle+.85,.29);
       },p.tod);
       function finish(what){
         w.done=what;p.route='';
@@ -121,7 +143,7 @@ HH.waterParty16=(()=>{
       if(caught){
         const options=[['Retry from here',()=>{w.grace=2.5;crouch111(true);back()}]];
         if(w.failures>=3)options.push(['Let them go',()=>finish('skip')]);
-        return ctx.scene('Mission failed','Lisuna','Gil sees me in the water before he turns around.','fear',options);
+        return ctx.scene('Mission failed','Lisuna','One of them calls out. The other blocks my way home.','fear',options);
       }
       const opts=[];
       for(const [item,label] of [['knife','Take the small knife'],['cord','Pull out a length of cord'],['flint','Take the flint']]){

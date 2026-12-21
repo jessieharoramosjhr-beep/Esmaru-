@@ -5,7 +5,7 @@ const HH={shore18:{state:()=>({route})}},P={...route[25]},CB={crouch:true};
 let spills=0,saved,options,visible=true;
 const ctx={scene(t,s,line,m,opts){options=opts},island:{mix:{hit(){},spill(){spills++}}}};
 vm.runInNewContext(fs.readFileSync('source/main/055zzzt-water-party.js','utf8'),{
-  HH,P,CB,clamp:(a,l,h)=>Math.min(h,Math.max(l,a)),lawLOS:()=>visible,lisunaTrunkBetween:()=>false,
+  HH,P,CB,C117_POSE:{},C117_BUILD:{},clamp:(a,l,h)=>Math.min(h,Math.max(l,a)),lawLOS:()=>visible,lisunaTrunkBetween:()=>false,
   c117Yaw:(x,z)=>Math.atan2(-x,-z),crouch111:c=>CB.crouch=c
 });
 let p={tod:.12,intel:{},items:[],flags:{},route:'water'};
