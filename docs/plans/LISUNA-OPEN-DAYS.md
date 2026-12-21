@@ -80,6 +80,15 @@ Jessie replaced it the same day.)
 
 Day 3 is open from breakfast with Ralena until Lisuna chooses to go after Mateo [S Jessie 21 Dec].
 
+## 2e. Names of the parts [S Jessie 21 Dec]
+
+- **Part One · Kaisola.** Lisuna's three days, from the supper to the attempt on Mateo. *Kaisola* is KEILAN72's word
+  for the night light kept for someone coming home: the lamp left lit or dark for Aulinai.
+  - [G] Card: "Kaisola · The Kept Light".
+- **Part Two · The First Landing.** Mateo's part, from his boat on the black sand where hers ends.
+- [G] Not yet on screen: the scene labels ("THE SECOND DAY · YOUR TIME", "Mateo · First encounter") stay as they are,
+  and a part card is still to be designed.
+
 ## 2d. Free like Jason at the start of GTA 6 [S Jessie 21 Dec]
 
 Jessie: "I want it to show activities that she can generally do throughout gameplay, but I want it to be like in gta 6
