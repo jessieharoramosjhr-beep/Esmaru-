@@ -254,6 +254,43 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       const end=await ev('[P.x,P.z]');
       assert.ok(Math.hypot(end[0]-start[0],end[1]-start[2])>.4);
       console.log('PASS distant figure, greeting, eye line and stick movement',start,end);
+      if(process.env.LEAD==='1'){
+        // Jessie, 21 Dec: Lisuna must never catch Aulinai on the way. Sprint at her, cutting
+        // every corner, then stand still and see that she waits and looks back.
+        const lead=()=>J('HH.islandNight.trace().lead');
+        const aim=()=>ev('(()=>{const r=HH.islandNight.trace().runner;P.yaw=c117Yaw(r[0]-P.x,r[2]-P.z);return 1})()');
+        let near=Infinity,top=0,samples=0;
+        const run=async ms=>{
+          await pad.axis(page,1,-1);
+          for(const until=Date.now()+ms;Date.now()<until;){
+            await aim();const l=await lead();
+            if(l.lost||l.i>l.limit)break;
+            near=Math.min(near,l.gap);top=Math.max(top,l.v);samples++;
+            await page.waitForTimeout(90);
+          }
+          await pad.axis(page,1,0);
+        };
+        await run(2600);await shot('lead-sprint');
+        console.log('sprint',{near:+near.toFixed(2),top:+top.toFixed(2),samples},await lead());
+        await page.waitForTimeout(2600);
+        const wait=await lead();console.log('stood still',wait);
+        if(!wait.lost&&wait.i<=wait.limit){assert.ok(wait.v<.5,'she waits for Lisuna');assert.ok(wait.gap<17)}
+        await shot('lead-waits');
+        await run(30000);
+        console.log('to the end',{near:+near.toFixed(2),top:+top.toFixed(2),samples},await lead());
+        assert.ok(samples>10,'the chase was sampled');
+        assert.ok(near>=3.2,'Lisuna never caught Aulinai on the way: '+near.toFixed(2)+' m');
+        assert.ok(top>6.4,'she outpaces a sprint when pressed');
+        await pad.axis(page,1,-1);
+        for(let i=0;i<120&&!(await lead()).lost;i++){
+          const l=await lead();if(l.i>l.limit&&l.gap<3.1)break;await aim();await page.waitForTimeout(120);
+        }
+        await pad.axis(page,1,0);
+        const last=await lead();console.log('meeting',last);
+        assert.equal(last.lost,false,'she was not lost');
+        await page.waitForTimeout(1500);await shot('lead-meet');
+        console.log('PASS Aulinai stays ahead: closest '+near.toFixed(2)+' m, top speed '+top.toFixed(2)+' m/s');
+      }
     }else if(PART==='memory'){
       await page.waitForSelector('#lisunaNight nav button',{timeout:40000});
     }else if(PART==='skip'){
