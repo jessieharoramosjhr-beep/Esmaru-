@@ -119,8 +119,10 @@ the D-pad Speak/whistle slot from BODYPAD16 in 055zzz1).
 - **Plays:** whistle to Ivo or Asha across a ravine: warnings and meeting calls travel faster than walking.
 - **Risk [S Jessie 21 Dec]:** the Castilians hear whistles too. Whistling near a shore party brings a chase:
   - she can escape: break line of sight, drop into a ravine, vault away on the pole, hide;
-  - she can fight, but she cannot win: she is small and hungry against armed men (close combat 055zzzh, MORTAL16).
-    She dies, and the mission fails;
+  - she can turn and really fight them with the normal combat (close combat 055zzzh, damage through MORTAL16). It is
+    NOT an automatic fail and there is no scripted loss: she can land blows, but they are armed, bigger and stronger
+    and she is small and hungry, so the fight goes against her on its own terms. Tune their strength so she loses;
+    the mission fails only when she actually dies;
   - grabbed or killed: mission failed, retry from the moment she was heard.
   [G] Whether being seen elsewhere (ship watch, shadowing) should also start an escapable chase instead of an
   instant fail is not decided; keep it an instant fail unless Jessie says otherwise.
