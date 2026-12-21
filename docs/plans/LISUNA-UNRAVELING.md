@@ -300,3 +300,17 @@ be fetched from this session.
      not equal in 1495, and the game must show what it costs her and her people, not make it a reward.
    - Still to ask: does being with him always cost her something with her people, or can a kind route bring him toward
      them instead?
+   - **What the story files already say about the two of them** (searched 21 Dec: docs/, the Game Bible, the Music and
+     Language briefs). Nothing romantic is written anywhere. What is written:
+     - [S Bible, LISUNA-PLAN] At the landing she watches him from the path and runs when he sees her.
+     - [S Bible] Day three is her attempt on his life: she follows the Castilian she saw at the landing. The bone falls
+       from her hand; he can pick it up. She can turn back and push him toward the Pale stranger; "her most frightening
+       thought that night is how badly she wanted the stranger to catch him". She leaves with his knife and a bruised
+       face, and the encounter record keeps it.
+     - [S Music brief] "Bring Mateo's breath into Lisuna's flight": the score already ties their two bodies together.
+     - [S THE-WEIGHT-OF-A-NAME] He grew up poor, learned to charm, became dangerous and hungry for power, and lives
+       under a dead man's name (Álvaro). Gil is his only confidant.
+     - [S Bible] The world already has mixed families after the conquest: mixed marriages and resettlement broke up the
+       old households, and a Keilan-Catholic faith grows in mixed families.
+     - [G] So any route to him starts from violence and a stolen knife, not a meeting of eyes. The knife is the thread:
+       she keeps it; what she does with it, and whether she ever gives it back, can carry the whole route.
