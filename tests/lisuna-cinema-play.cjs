@@ -57,7 +57,13 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       const id=setInterval(()=>{
         if(!window.__fix111)return;
         clearInterval(id);
-        __fix111.ev(`const originalMemory=HH.ralenaMemory.create;
+        __fix111.ev(`const startMeal=HH.birthday16.start;
+          HH.birthday16.start=function(...args){
+            const meal=startMeal(...args),step=meal.step;
+            meal.step=(...a)=>{if(!window.__holdTable)step(...a)};
+            return meal;
+          };
+          const originalMemory=HH.ralenaMemory.create;
           HH.ralenaMemory.create=function(island){
             const memory=originalMemory(island),step=memory.step;
             memory.step=(...a)=>{if(!window.__holdShot)step(...a)};
@@ -238,7 +244,11 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).who,0);
       console.log('PASS Ralena cuts her off back at the table');
       await page.waitForFunction(()=>document.querySelector('#table16 span')?.textContent.includes('He left us.'));
-      if(PART==='memory')await shot('birthday-ralena');
+      if(PART==='memory'&&!process.env.QUICK){
+        await page.evaluate(()=>window.__holdTable=true);
+        await shot('birthday-ralena');
+        await page.evaluate(()=>window.__holdTable=false);
+      }
       console.log('PASS seven voices, held supper and He left us');
       assert.equal(back.ralena,resist?'fought':'yielded');
       assert.ok(back.memory.stride>50&&back.memory.beats>12&&back.memory.efforts>=1);
@@ -647,6 +657,6 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     assert.equal(await ev('HH.lisunaTalk.err'),null);
     assert.deepEqual(errors,[]);
     console.log('PASS no page errors');
-  }catch(e){failed=true;console.log('FAIL',e.message)}
+  }catch(e){failed=true;console.log('FAIL',e.stack)}
   finally{clearTimeout(kill);await browser.close();server.close();process.exit(failed?1:0)}
 })();

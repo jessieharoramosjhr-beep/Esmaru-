@@ -25,3 +25,7 @@ The previous lamp checkpoint was several scenes after supper. Now save the reply
 ### Shore angles and controller replay
 
 Full desktop RESIST=1 passed through the bitter whisper and sharp reply with no page errors. Raised the lens over the slope and tightened the catch. REVIEW=1 captures those two frames and the soft gesture even on QUICK. The phone replay found that adding three reply buttons made the old test locator ambiguous. Target the direct child button for the main prompt. Recheck soft, hard and skip logs with these changes.
+
+### Test timing
+
+Do not let a software-rendered screenshot of the supper swallow the nine-second reply window. QUICK skips this still, and the full shot list holds the table only while capturing it. Production timing is unchanged. The archive, controller guide and recording notes now point to the live behavior. Local tests/ralena-memory.cjs, don-alvaro-retopo.cjs and pet-rigs.cjs passed.

@@ -1,6 +1,6 @@
 # Ralena's flashback, level up: build plan (decided 21 Dec 2026)
 
-Status: decided with Jessie, recordings delivered, NOT built. Jessie: Codex builds it. Live discussion copy: the Claude
+Implemented on gameplay/first-light-landing. See [verification and release status](../LISUNA-OPEN-HANDOFF.md). Live discussion copy: the Claude
 doc "Esmaru: levelling up Ralena's flashback". Code: source/main/055zzzl-ralena-memory.js (the memory),
 source/main/055zzzk-birthday.js (the supper). Canon: docs/LISUNA.md section 1.
 
@@ -37,7 +37,7 @@ efforts, one per push), 12-ralena-give-in, 13-avela-laugh, ralena_supper_whisper
 Ralena's memory, never Lisuna's. The raider cut his throat, the Pale consumed his body, he never turned: no shot may
 suggest he rises. No spectacle. Lisuna learns nothing from it; Ralena still refuses to tell. Aulinai is not in it.
 
-## Tests to write
+## Controller acceptance criteria
 
 Extend tests/lisuna-cinema-play.cjs (PART=memory, PART=wave): drive the run and the struggle on the virtual Xbox pad,
 both branches (fight to the end, give in early); check the saved flag and the whisper take chosen; the hold-Y skip

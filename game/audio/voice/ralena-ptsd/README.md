@@ -16,7 +16,7 @@ The birthday scene plays these in order. See source/main/055zzzl-ralena-memory.j
 
 ## Added 21 Dec 2026 (Jessie, ElevenLabs): the playable flashback and the supper whisper
 
-Not wired into the game yet. Planned use is in the "levelling up Ralena's flashback" doc and docs/LISUNA-HANDOFF.md.
+The playable memory uses these takes in 055zzzl. See [the handoff](../../../../docs/LISUNA-OPEN-HANDOFF.md) for the branching whispers and tests.
 Audio is unchanged from the upload (44.1 kHz mono MP3, 128 kbps).
 
 | Clip | Speaker | Use | Duration |
