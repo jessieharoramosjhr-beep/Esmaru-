@@ -112,10 +112,16 @@ story." Decided in answers the same day:
 - **Her own people: she can wound them with words, not fight them** [S Jessie 21 Dec]. This holds for the three days played as her.
   - She can talk badly to them (the sharp tongue), throw things at them, and at most shove them.
   - She cannot fight them: no strikes, kicks or combat with an islander, and she never kills one.
+  - [S Jessie 21 Dec] Other ways to be harsh, none of them violent, all remembered:
+    - refuse to help when asked;
+    - spread something she overheard (it travels through remember68 and event71 and can reach the person it is about);
+    - walk out in the middle of a conversation.
+  - [S Jessie 21 Dec] Her character should be malleable: the player shapes who she is through these small kind or cruel
+    choices.
   - Combat stays for the Castilians (and the Pale where the story puts them).
   - [S Jessie] What she does to them changes how her people see her: trust, greetings, who avoids her, what the family
     says on Day 3 (remember68 and event71). This is the point of it.
-  - [S Jessie] This may change later in the story. Not built now; don't plan for it yet.
+  - [S Jessie] Later in the story she will be able to kill them. Not in this part. Not built now; don't plan for it yet.
   - Islanders can still die of weather, sickness, the Pale and the Castilians, permanently.
 - **Open:**
   - who "him" is in the 10-feet rule (read as Mateo);
