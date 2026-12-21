@@ -207,11 +207,11 @@ HH.islandNight=(()=>{
     // The highest ground 0.9 m round a lens. A lens just above its own ground can still sit against a rising slope and see
     // only the drawn surface (seed 905357006, the lamp: 0.6 m over its ground, 0.21 m over the slope beside it).
     function ringGround(x,z){let g=-1e9;for(let i=0;i<8;i++){const a=i*Math.PI/4;g=Math.max(g,c117Gy(x+Math.sin(a)*.9,z+Math.cos(a)*.9))}return g}
-    function haltSide(x,y,z,mx,mz,ly,ux,uz){
+    function haltSide(x,y,z,mx,mz,ly,ux,uz,side=1.9){
       if(Math.abs(HALT.x-x)<.01&&Math.abs(HALT.z-z)<.01&&Math.abs(HALT.px-P.x)<.3&&Math.abs(HALT.pz-P.z)<.3)return;
       HALT.x=x;HALT.z=z;HALT.px=P.x;HALT.pz=P.z;HALT.sx=ux;HALT.sz=uz;HALT.k=1;HALT.room=-99;
       for(const k of HALT_K)for(const t of HALT_TURNS){
-        const c=Math.cos(t),s=Math.sin(t),sx=ux*c-uz*s,sz=ux*s+uz*c,lx=mx+sx*1.9*k,lz=mz+sz*1.9*k;
+        const c=Math.cos(t),s=Math.sin(t),sx=ux*c-uz*s,sz=ux*s+uz*c,lx=mx+sx*side*k,lz=mz+sz*side*k;
         if(cameraBlocked63(lx,ly,lz)||ly-c117Gy(lx,lz)<.5||ly-ringGround(lx,lz)<.45)continue;
         if(!lawLOS(lx,ly,lz,x,y+1.1,z)||!lawLOS(lx,ly,lz,P.x,P.y+1.1,P.z))continue;
         if(lisunaTrunkBetween(lx,lz,x,z)||lisunaTrunkBetween(lx,lz,P.x,P.z))continue;
@@ -322,9 +322,15 @@ HH.islandNight=(()=>{
           }
         }
         if(mode==='friend'){
-          c117Cast('Lisuna',P.x,P.y,P.z,yaw(P,runner),title==='The smaller piece'?'reach':'watch',{k:Math.min(1,beat),talk:speaker==='Lisuna'&&beat<speech});
-          const a=yaw(P,runner);
-          camera(P.x+Math.cos(a)*1.8,P.y+1.4,P.z-Math.sin(a)*1.8,{x:runner.x,y:runner.y+.9,z:runner.z});
+          // Sit at her height. Keep both faces in the same plane, with a
+          // clear sight line past the trees from the same side of the pair.
+          const a=yaw(P,runner),x=runner.x,z=runner.z,y=c117Gy(x,z),py=c117Gy(P.x,P.z);
+          const mx=(x+P.x)*.5,mz=(z+P.z)*.5,ly=Math.max(y,py)+1.14;
+          const side=Math.max(1.65,dist(P,runner)*.94);
+          haltSide(x,y,z,mx,mz,ly,Math.cos(a),-Math.sin(a),side);
+          c117Cast('Lisuna',P.x,py,P.z,a,'kneel',{talk:speaker==='Lisuna'&&beat<speech,look:-.14});
+          const push=S.reduce?1:1-.055*Math.min(1,beat/4);
+          camera(mx+HALT.sx*side*HALT.k*push,ly,mz+HALT.sz*side*HALT.k*push,{x:mx,y:(py+y)*.5+.87,z:mz});
         }
       }else{
         const [dx,dz]=sea,t=seaTime;

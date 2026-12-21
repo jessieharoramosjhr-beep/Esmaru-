@@ -307,7 +307,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.equal(await ev(prep+'.flags.watchFails'),1);
         await press(pad.A);await page.waitForTimeout(500);
         assert.ok(await ev('CB.crouch'));
-        await ev('(()=>{const s=HH.islandNight.site,q=s.aulinai||s.land,x=q.x+25*s.sea[0]-P.x,z=q.z+25*s.sea[1]-P.z;P.yaw=c117Yaw(x,z);P.pitch=Math.atan2(SEA+5-P.y,Math.hypot(x,z))})()');
+        await ev('(()=>{const s=HH.shore18.state(),q=s.aulinai||s.land,x=q.x+25*q.sea[0]-P.x,z=q.z+25*q.sea[1]-P.z;P.yaw=c117Yaw(x,z);P.pitch=Math.atan2(SEA+5-P.y,Math.hypot(x,z))})()');
         await page.evaluate(()=>{__padDown(10,true);__padDown(11,true)});
         await page.waitForTimeout(400);
         await page.evaluate(()=>{__padDown(10,false);__padDown(11,false)});
