@@ -1,0 +1,161 @@
+# Mateo: who he is, how the game tells him, and what is built
+
+Jessie, 21 Dec 2026: make a document for Mateo "the way that Lisuna has one", from the updates built into the game.
+
+This file is his bible, the partner of [LISUNA.md](LISUNA.md). It is built from what is already in the game:
+- the cast record [`game/story/cast.json`](../game/story/cast.json) (`pc.founder`, `crew.gil`);
+- the module headers in `source/main/`;
+- [CHANGES.md](../CHANGES.md);
+- the Game Bible's release sections ([docs/briefs](briefs/));
+- the story docs he appears in.
+
+Tags: **[S]** sourced (canon, Jessie, a brief, the built game); **[G]** a game inference. Conflicts between sources and
+open questions are listed in §9; nothing there is settled here.
+
+## 1. Who he is
+
+- **[S] cast.json `pc.founder`** (status "jessie-2026-11-23"):
+  - **Name:** Mateo Arnal, 23. Known as Don Álvaro de Lerma; addressed as "Álvaro", "Steward", "Don Álvaro".
+  - **Role:** "Founder and steward of Ash Vale under a stolen charter". He "lands as steward, not lord".
+  - **Secret:** "His real name. Only Gil knows it. Exposure would hang him for the wagons and void the charter."
+  - **Look:** "23, clean shaven, olive skin, dark hair, blue eyes. Young enough that settlers doubt the hidalgo name, old
+    enough to carry it."
+  - **Voice:** "Quick, plain, a little too charming; drops the Don when tired. Never says his own name."
+  - **Languages:** Castilian native, no Keilan at the start. He can sign the charter name but cannot read Latin.
+  - **Starting gear:** sword, dagger, the charter, stolen royal gold.
+  - **Kin:** none at the start. "Kin are made during play (marriage, children, adopted household)."
+  - **Romance:** "The player decides. He can be with men or women. Settlers and Fray Tomás react; the island does not
+    care." (the Bible repeats this under "Court someone").
+- **[S] Game Bible, "What the game is":** "Mateo Arnal, 23, robbed two of the king's wagons with Gil and took a dead
+  hidalgo's name and charter. He lands as Don Álvaro de Lerma, steward of Ash Vale. Only Gil knows his real name."
+- **[S] Jessie's direction** ([THE-WEIGHT-OF-A-NAME.md](THE-WEIGHT-OF-A-NAME.md)):
+  - **Childhood:** he never knew his parents. He remembers several temporary caretakers. By thirteen he was on his own,
+    and adults groomed him into criminal work.
+  - **Who he became:** he grew up poor, learned to charm people, and became dangerous and hungry for power.
+  - **Gil:** Gil and Mateo knew each other for only a few months, through paid theft. Gil only knew him as an adult.
+  - **The hidalgo:** he accidentally killed the real Álvaro during the robbery.
+  - **What comes later:** a relative of the dead man will come looking.
+- **[S] [LISUNA-OPENING.md](LISUNA-OPENING.md):** Fernando Arnal recruited him at thirteen. Fernando's fate is reserved
+  for discovery in play. "Keep the nobleman's fall distinct from Fernando's death."
+- **[S] The gate is fixed:** "Mateo made the boy open it twice. Choosing a detail to remember never rewrites the event."
+- **[S] How to write him** (THE-WEIGHT-OF-A-NAME):
+  - "Do not diagnose Mateo or use trauma to explain away his cruelty. His appetite for authority predates the accident."
+  - "Avoid treating childhood exploitation as an inevitable path to adult cruelty."
+  - The player decides "whether Mateo perpetuates the conditions that shaped him once he has power on the island".
+
+## 2. Gil, the one man who knows
+
+- **[S] cast.json `crew.gil`:**
+  - **Who:** 36. A woodcutter and fixer who "keeps his share in his head".
+  - **What he wants:** "His full share of the gold, and land of his own that no clerk can trace."
+  - **What he fears:** "That Mateo grows into the dead man's name and forgets who carried the other end of the chest."
+  - **Voice:** "Low, amused, threatening only when he smiles. 'Not so close. We are not friends here.'"
+  - **On the Dark Path** he is "the first person Mateo must buy, silence or bury". If Mateo never pays Gil's share, or
+    turns on him, Gil can expose the real name to the Crown, on any route.
+- **[S] Built (119.3), Gil's secret:** "Alone with you, Gil sometimes slips: 'Mateo. ...Don Álvaro. Habit.'"
+- **[S] Built, the landing talk** (Bible, "Gil · what the landing will cost"):
+  - "Three logs are nine coins. After that we can discuss what you think my friendship is worth."
+  - "My share paid, and a reason to believe the next ship will find us alive."
+  - "I owe you exactly what we agreed. Anything beyond that needs a price or a better reason."
+- **[S] Built, the debt across the generations** (Bible, heir sections):
+  - If the father paid Gil's share: "He paid me my half in the end, coin by coin, and my silence came with it. A silence
+    is not left in a will."
+  - In the heir's time Gil offers "Ask about my father" and says the name aloud: "Mateo Arnal, not Álvaro de Lerma".
+    The heir can pay (up to 40 coins), promise, or refuse: "Then I am a free man with a story. Ships carry letters."
+  - If Gil sold the name in the founder's time, that scene does not appear.
+
+## 3. How the game tells his story (built)
+
+| Beat | What is built | Where |
+|---|---|---|
+| **The opening film** | Two scored chapters told by an outside narrator in third person (Lisuna alone tells her own story). They show the three purses, the charter sewn into the coat, the inn where Fernando taught him to steal, the wagon accident (the only death shown), and the order on deck: "his first taste here of having a man wait for him". B or Escape skips it. | [LISUNA-OPENING.md](LISUNA-OPENING.md); `game/alvaro-opening.mp4`; `tools/lisuna/render.cjs --alvaro` |
+| **The five cuts** | After Lisuna's third day, cut back to the ship and "the hesitation before Mateo answers to another man's name". The four landing milestones (the lookout answer, cargo, windbreak, drawing water) each reveal the next memory in order. | [THE-WEIGHT-OF-A-NAME.md](THE-WEIGHT-OF-A-NAME.md) |
+| **One Story** | Every story lands at the canoe as a guest. After the cargo is ashore a shipmate asks what he came for: take the Dark Path at once, stay a guest, or leave it to what he does. It is never asked again. | `055zz-one-story.js` (Jessie, 15 Dec) |
+| **The sisters** | Before the Story, the title asks "Do you own slaves?" about Hesa and Tavi. He bought them in Seville as interpreters without knowing which island they came from. No: freed, with a notary's letters. Yes: held under the bill-of-sale names. | `055zzr-sisters-ask.js`, `055l-two-women.js`, [two sisters research](research/two-sisters.md) |
+| **First contact** | Five beats, because "the simple 1 interaction over land right felt so boring and honestly tone deaf": the raid seven summers ago, the interpreter (Mira Vale, who is Ralena, Lisuna's mother), the ground, guest terms, and what he brings. Every answer is remembered. | `055h-first-contact.js` |
+| **The first hour** | Gil's logs at the landing; Willa's wood and the latch; Ivo's test with the staff; the supper where "Amara decides where you sit"; barring the door before the last light. | Bible 119.2/119.3; `055u-willa-wood.js` |
+| **The claim** | Claiming used land is read aloud from the charter in front of the household, who answer. He can still roll it up. If he presses it, the household holds its field. To make it true he must have the crew drive them off, send for a writ, or withdraw. Willa: "Then your charter has travelled farther than its manners." | `055i-the-claim.js` |
+| **Unasked ground** | Building or taking water before he is asked brings a household member to the site. | `055b-unasked-ground.js` |
+| **The Dark Path** | He takes a house, holds captives and runs a harder colony. He can take a house while holding someone. There is a forced wife, and captives can be asked to stay. | `041-outlaw-v119-1.js`, `055zzp-take-house-holding.js`, `030`, `036` |
+| **The first encounter** (Lisuna's Day 3) | Control passes to Mateo only for his fight with the Pale One: the fallen bone (Y), barehanded or armed, guard on LT, light or heavy RT. | `055zzzg-first-encounter.js`, [FIRST-ENCOUNTER.md](FIRST-ENCOUNTER.md) |
+| **His death and the heir** | Eighteen years on he dies of the coast fever. The heir is his daughter or son: settler-born (Teresa Lugo) or "of two hearths" (a Keilan mother, so the heir is Keistila). | `041` (HR3_START), `055e`, `055s`, Bible "Starting in the heir's time" |
+
+## 4. His body, his look and his voice (built)
+
+- **Body:** Jessie's supplied 2K model and hairpiece, normalised to 1.72 m, on the game's pose system
+  ([ALVARO-APPEARANCE.md](ALVARO-APPEARANCE.md); CHANGES 1.14.3). It has no facial blendshapes, so face mocap needs a
+  new facial rig. `055ztb` keeps his body on old saves.
+- **Clothes:** the supplied medieval outfit is his everyday wear: red doublet, open coat, hose, boots, belt with pouch
+  and dagger. The flat cap is optional. **Look at your reflection** at any water's edge changes clothes (`055zy`).
+- **His body follows his food** (`055zzp-alvaro-body.js`): once a night his mesh takes the shape his eating has given
+  it, from starving to the maximum-weight sculpt.
+- **Voice:** all his recorded lines go through one voice (`PALE_VOICE`), only while the player is the founder
+  ([ALVARO-VOICE.md](ALVARO-VOICE.md)).
+  - **Everyday lines** (`055zzt`): petting an animal («Ven aquí, pequeño», unexpectedly gentle), a broken sleep, the
+    dark, drinking, a corpse, an unexplained noise, escaping a fight, thorns.
+  - **Combat** (`055zzo`): taunts routed by who he fights (the enslaved, the Keilan, settlers). "The words are his, not
+    the game's view ... written so the player hears what he is, not as spectacle."
+  - **Pale encounters and hunger:** `055zjv`, `055zzj`.
+- **To Lisuna, at the throat** (`055zzzg`): «¿Y a ti qué te importa?»; «Estúpida perra salvaje.»; «¿Ah, sí? ¿Y cómo
+  piensas impedírmelo?». The Language brief: "Her face changes on Mateo's insult because she understands every word."
+
+## 5. Lisuna and Mateo (what is written)
+
+- **[S] At the landing:** she watches him from the path and runs when he sees her ([LISUNA-PLAN.md](LISUNA-PLAN.md)).
+- **[S] Day three** (Bible; Gameplay brief): she follows "the Castilian she saw at the landing".
+  - She has the bone at his throat. He insults her. The bone falls, and he can pick it up.
+  - She can turn back and push him toward the Pale One: "I had the knife. I didn't run. I went back. I gave him to the
+    Pale."
+  - She leaves with his knife and a bruised face. The encounter record keeps it.
+- **[S] The Music brief:** "Bring Mateo's breath into Lisuna's flight." The Language brief: "Let the breath carry over
+  from Mateo to Lisuna."
+- **[S] Memory crosses perspective** ([ROCKSTAR-STANDARD.md](ROCKSTAR-STANDARD.md); [LISUNA-DAYS.md](LISUNA-DAYS.md)):
+  what Lisuna does on her days is waiting in Mateo's world when his clock catches up. For example, if she covered
+  Aulinai's face, he finds the body with the goatskin cape weighted at the corners.
+- **[S] Nothing romantic is written between them.** His record leaves romance to the player. The heir's-time menu
+  already has a Keilan mother who "married him by her own choice", and a forced wife on the Dark Path.
+- **Proposed, not decided:** a route where Lisuna ends up with him. See
+  [plans/LISUNA-UNRAVELING.md](plans/LISUNA-UNRAVELING.md) §8, item 9, and the open question below.
+
+## 6. How he plays (built systems that are his)
+
+- **The founder's game:** survival (hunger, thirst, weather, fire), building, and the town's laws.
+- **The screen:** the Outlaw layout (119.1); health, stamina and focus cores; the law banner (WITNESS, CRIME REPORTED,
+  WANTED).
+- **Fighting** (119.0 Bare Knuckles, 119.1 Outlaw): the knife, the lasso, the hogtie, the shoulder carry, witnesses,
+  climbing and vaulting.
+- **How the island answers him:** standing with the Originals; memory of what he did (`event71`, `remember68`); honra
+  among the settlers; the claim and the writ.
+- **Family:** courting, a partner, a family at a home they share, the family book, and the heir.
+
+## 7. What the island sees in him [G, from the built lines]
+
+- **The Keilan:** the keepers of the island's wood, the spring and the names judge him by what he does with his hands
+  (the latch, the wood, the water), not by the charter.
+- **The settlers and the friar:** they judge his name and rank. Doubt follows "the hidalgo name" because he is young.
+- **Gil:** the only one who sees Mateo. Every scene with Gil alone is the one place the mask can slip.
+
+## 8. Where he lives in the code
+
+`pc.founder` in cast.json; `castId` 'pc.founder' (`055ztb`); `ALVARO_MESH` (`055zy`); `ALVARO_BODY` (`055zzp`);
+`ALVARO_LIFE16` (`055zzt`); `ALVARO_COMBAT_VOICE` (`055zzo`); `PALE_VOICE` (`055zjv`); `STORY1` (`055zz`); first
+contact `055h`; the claim `055i`; the heir `041`, `055e`, `055s`. Tests: `tests/controller-alvaro.cjs`,
+`tests/first-encounter.cjs`.
+
+## 9. Conflicts and gaps (for Jessie)
+
+1. **How the real Álvaro died.** The sources disagree:
+   - cast.json (canon): he robbed the wagons and "murdered everyone who saw it", and "took a dead man's name from his
+     coffin";
+   - cast.json (proposed): the hidalgo "died of fever on the way to the port";
+   - THE-WEIGHT-OF-A-NAME (Jessie's direction): Mateo "accidentally killed the real Álvaro during the robbery";
+   - LISUNA-OPENING: the hidalgo "died accidentally in a later robbery".
+
+   Which is canon?
+2. **His origin.** "Medina del Campo, a muleteer family" (proposed in cast.json) against "never knew his parents ...
+   several temporary caretakers" (Jessie). The muleteer line looks superseded; to confirm.
+3. **Fernando Arnal's fate** is held back for play. Nothing yet says where or how it is found.
+4. **The dead man's relative** who comes looking: proposed scenes only; not built.
+5. **Lisuna and the heir:** whether Lisuna is the named Keilan mother of the Keistila heir on a route with him. Asked
+   21 Dec.
+6. **His face:** the supplied model has no facial rig, so his face cannot yet act the way Lisuna's and the Pale's can.

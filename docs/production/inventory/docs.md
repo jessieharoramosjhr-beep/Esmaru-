@@ -38,6 +38,7 @@
 | [docs/LISUNA-PLAN.md](../../LISUNA-PLAN.md) | 3323 |
 | [docs/LISUNA-VOICE-LINES-HANDOFF.md](../../LISUNA-VOICE-LINES-HANDOFF.md) | 1695 |
 | [docs/LISUNA.md](../../LISUNA.md) | 9414 |
+| [docs/MATEO.md](../../MATEO.md) | 14064 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
 | [docs/PALE-BITE.md](../../PALE-BITE.md) | 10923 |
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
