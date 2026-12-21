@@ -109,9 +109,10 @@ story." Decided in answers the same day:
     target. To confirm.
 - **Her screen:** minimal, on demand. No bars. Her body shows through breath, posture and thoughts. Satchel and status
   open on a button.
-- **Her own people: she can hurt them, never kill them** [S Jessie 21 Dec]. This holds for the three days played as her.
-  - She can shove, strike or fight an islander, and knock one down who grabs her.
-  - If a blow would kill one of her own, she stops (drops the stone, hands shaking) and they are left knocked down.
+- **Her own people: she can wound them with words, not fight them** [S Jessie 21 Dec]. This holds for the three days played as her.
+  - She can talk badly to them (the sharp tongue), throw things at them, and at most shove them.
+  - She cannot fight them: no strikes, kicks or combat with an islander, and she never kills one.
+  - Combat stays for the Castilians (and the Pale where the story puts them).
   - [S Jessie] What she does to them changes how her people see her: trust, greetings, who avoids her, what the family
     says on Day 3 (remember68 and event71). This is the point of it.
   - [S Jessie] This may change later in the story. Not built now; don't plan for it yet.
