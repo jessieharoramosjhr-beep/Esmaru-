@@ -159,12 +159,12 @@ HH.birthday16=(()=>{
     button.onpointerup=button.onpointercancel=button.onlostpointercapture=()=>{finger=false};
     const reset=()=>{pushing=finger=touchHold=keyHold=false};
     addEventListener('blur',reset);
-    const keyDown=e=>{if(['Enter','Space','KeyE'].includes(e.code))keyHold=true};
+
     const keyUp=e=>{if(e.code==='KeyW')pushing=false;if(['Enter','Space','KeyE'].includes(e.code))keyHold=false};
-    addEventListener('keydown',keyDown);addEventListener('keyup',keyUp);
+    addEventListener('keyup',keyUp);
     hint.onpointerdown=e=>{touchHold=true;e.preventDefault()};
     hint.onpointerup=hint.onpointercancel=hint.onpointerleave=()=>{touchHold=false};
-    function unhook(){removeEventListener('blur',reset);removeEventListener('keydown',keyDown);removeEventListener('keyup',keyUp)}
+    function unhook(){removeEventListener('blur',reset);removeEventListener('keyup',keyUp)}
     function showHint(text,p){
       if(hint.hidden!==!text)hint.hidden=!text;
       if(text!==hintText){hintText=text;hint.textContent=text}
@@ -361,14 +361,21 @@ HH.birthday16=(()=>{
       button.hidden=!label;
       if(button.textContent!==label)button.textContent=label;
       button.disabled=!can;
-      if(choice&&time-choiceAt>=4.5&&!reply){
+      if(choice&&time-choiceAt>=4.5&&!reply)finishMeal();
+    }
+    function finishMeal(){
         memory.close();
         finished=true;unhook();ui.remove();article.style.display='';
         island.observeScene(null);wrap.style.pointerEvents='';
         by.textContent=words.textContent='';done();
-      }
     }
-    return {step,seat,look:v,get quiet(){return silent},get remembering(){return memory.active},background(h){stage(h,true)},key(e){
+    function resumeEdge(){
+      taken=story.birthdayBites||0;
+      time=251;asked=true;choice=story.supperReply16||'silent';
+      finishMeal();
+    }
+    return {step,resumeEdge,seat,look:v,get quiet(){return silent},get remembering(){return memory.active},background(h){stage(h,true)},key(e){
+        if(['Enter','Space','KeyE'].includes(e.code))keyHold=true;
         if(e.code==='KeyW'&&memory.active){pushing=true;return true}
         if(!answers.hidden&&!e.repeat){
           if(e.code==='ArrowRight'||e.code==='KeyR')queued='sharp';

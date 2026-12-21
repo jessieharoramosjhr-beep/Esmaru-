@@ -417,11 +417,18 @@ HH.firstNight=(()=>{
       if(!dir||stick!=null)stick=dir;
     }
     const saved=HH.shore18.state().lisuna;
-    if(saved?.pending&&saved.leg&&saved.story){
+    const edge=saved?.pending&&saved.leg==='supperReply16'&&saved.story;
+    if(saved?.pending&&saved.leg&&saved.story&&!edge){
       Object.assign(story,saved.story);
       if(HH.lisunaDays.owns(saved.leg))days(saved.leg);else depart(saved.leg,true);
     }else{
-      birthday=meal=HH.birthday16.start(island,wrap,story,()=>{stopSupperClock();birthday=null;supper()});
+      if(edge)Object.assign(story,edge);
+      birthday=meal=HH.birthday16.start(island,wrap,story,()=>{
+        stopSupperClock();birthday=null;
+        if(!edge)island.checkpoint({leg:'supperReply16',story:{...story}});
+        supper();
+      });
+      if(edge)meal.resumeEdge();
       if(window.__HH_TEST){
         HH.birthday16.trace=()=>meal?.trace();
         HH.birthday16.advanceTo=t=>{while(birthday&&!meal.remembering&&meal.trace().time<t)meal.step(null,[],[],.18)};

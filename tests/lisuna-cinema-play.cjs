@@ -325,6 +325,11 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       }
     }else if(PART==='memory'){
       await page.waitForSelector('#lisunaNight nav button',{timeout:40000});
+      const saved=await J('HH.shore18.state().lisuna');
+      assert.equal(saved.leg,'supperReply16');
+      assert.equal(saved.story.ralena16,process.env.RESIST==='1'?'fought':'yielded');
+      assert.equal(saved.story.supperReply16,process.env.RESIST==='1'?'sharp':'kind');
+      console.log('PASS the checkpoint retains both perspectives');
     }else if(PART==='skip'){
       // Jessie, 20 Dec: hold Y ten seconds to skip the supper to the memory, and again to skip the memory.
       await page.waitForSelector('#table16');
