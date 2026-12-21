@@ -285,32 +285,51 @@ be fetched from this session.
 7. Do the first-three-days harsh acts (sharp words, a shove, the lamp left dark on night one) seed it too, or only the
    left kill, as decided?
 8. Stage names: plain English in code and docs, with *olsamel* for the last? Any on screen at all, or never named?
-9. **NEW from Jessie, 21 Dec: a route where Lisuna ends up with Mateo.** "I want one of the routes or one of the endings
-   ... for her to be able to end up with Mateo ... I don't want that to be every ending." Asked whether her dealings with
-   the Castilians are a good way to bring them together. Not decided yet; the proposal below waits on her answer.
-   - [G] Proposed: the deals are the doorway, not the price. Mateo is the Castilian she deals with most, so time together
-     comes out of the same choices. Being close to him must not force the betrayal: the strongest version is a route
-     where she is with him AND stays Kept, so the player feels the pull between him and her people every day.
-   - [G] He is living under a dead man's name (docs/THE-WEIGHT-OF-A-NAME.md). She could be the one person who learns he
-     is Mateo, not Álvaro: her secret to keep or to use. That is her power over him, and it keeps the two of them equal.
-   - [G] Optional and nurtured by time together, the way Rockstar describes GTA 6's Jason and Lucia
-     (docs/ROCKSTAR-STANDARD.md, [S] TechRadar); unlike that, this one can fail or end.
-   - [S, to source in docs] Unions between island women and Castilian settlers did happen after the conquest (the
-     genetic studies of Canarian maternal lines, Fregel et al.). It needs the care CLAUDE.md asks for: the power is
-     not equal in 1495, and the game must show what it costs her and her people, not make it a reward.
-   - Still to ask: does being with him always cost her something with her people, or can a kind route bring him toward
-     them instead?
-   - **What the story files already say about the two of them** (searched 21 Dec: docs/, the Game Bible, the Music and
-     Language briefs). Nothing romantic is written anywhere. What is written:
-     - [S Bible, LISUNA-PLAN] At the landing she watches him from the path and runs when he sees her.
-     - [S Bible] Day three is her attempt on his life: she follows the Castilian she saw at the landing. The bone falls
-       from her hand; he can pick it up. She can turn back and push him toward the Pale stranger; "her most frightening
-       thought that night is how badly she wanted the stranger to catch him". She leaves with his knife and a bruised
-       face, and the encounter record keeps it.
-     - [S Music brief] "Bring Mateo's breath into Lisuna's flight": the score already ties their two bodies together.
-     - [S THE-WEIGHT-OF-A-NAME] He grew up poor, learned to charm, became dangerous and hungry for power, and lives
-       under a dead man's name (Álvaro). Gil is his only confidant.
-     - [S Bible] The world already has mixed families after the conquest: mixed marriages and resettlement broke up the
-       old households, and a Keilan-Catholic faith grows in mixed families.
-     - [G] So any route to him starts from violence and a stolen knife, not a meeting of eyes. The knife is the thread:
-       she keeps it; what she does with it, and whether she ever gives it back, can carry the whole route.
+9. **NEW from Jessie, 21 Dec: a route where Lisuna ends up with Mateo (one ending, not every ending).** Not decided yet.
+   This item was rewritten after reading the Game Bible and the Mainland Peoples brief (docs/briefs/). The first
+   version guessed; this one cites.
+
+   **What the canon already has** [S, Game Bible v1.10 and Mainland Peoples brief; code as noted]
+   - **Keistila** "(Jessie's word: Keilan + Kastila)": children of an island hearth and a Castilian one. Islanders say
+     *tavikeila*, "of two hearths"; the friar's book writes *mestizo*. "Keistila are counted as two hearths, not half."
+     They "call themselves Keistila and laugh at the friar's word when the watch is gone." Jessie typed it *Keistela*
+     on 21 Dec: the spelling needs confirming.
+   - **None of the new peoples exist in the founder's game.** "They take a generation to grow." Children born then "dress
+     by their parent's people". On the heir's first day the Keistila wear the mixed dress and speak Tolvaana first.
+   - **The heir's time already offers a Keistila heir.** On the Dark Path the heir is "a daughter or a son; settler-born
+     (mother Teresa Lugo, from the ships) or of two hearths (a Keilan mother, so the heir is Keistila)". The menu text
+     (041-outlaw, HR3_START) reads: "Her mother is Keilan, and married him by her own choice." The mother is not named.
+     The founder is Mateo, so Lisuna could be that Keilan mother.
+   - **A forced wife already exists on the Dark Path** (030-buildbook `forced116`; 036-home-arrival): "The forced wife is
+     the heir's mother now: she is untied and stays as the widow of the house." The years panel says she "raised [the
+     heir] in the house she was carried into". A captive who trusts him (60+) can be cut loose and asked to stay; if she
+     stays, "That was mine to decide." So both of Jessie's branches have a frame already: by her own choice, and taken.
+   - **The Keistila as they see themselves** (119.9): "Tavikeila centres Castilian life: church, name, law, a Castilian
+     match, the Book. Keilan things are ornament ... Anxious about their standing, they are harder on the Bigbaka than
+     the Castilians are." Isabel Wren goes inside when the others talk that way. This is Jessie's "worse than a
+     Castilian" idea, already canon toward the Bigbaka.
+   - **Mixed children's dress** (Mainland brief): "Dressed by the household that raises them; a Keilan mother's hearth
+     dresses them island." A Lisuna who wears Castilian clothes would raise a child dressed Castilian.
+   - **Faith:** the law book sets forced baptism; under it "the friar may come to ask". Tavikeila keeps "a cross on the
+     gable and a kaisola lamp at the door, both faiths".
+   - **The real name:** in the heir's time Gil can tell the heir "Mateo Arnal, not Álvaro de Lerma".
+   - **How it happened in the Canaries** [S per the brief: Baucells Mesa; Miteva 2024]: "through work and marriage over
+     generations, an ethnic identity turned into a class".
+
+   **What the story files say about Lisuna and Mateo themselves.** Nothing romantic is written anywhere. See the list
+   above: the landing look, the attempt on his life, the knife, the push toward the Pale One, the shared breath in the
+   score.
+
+   **What Jessie said on the voice call** (a recognizer transcript, unconfirmed; to read back to her):
+   - **The route:** she is cast out after killing many, her own people among them. She helps Mateo take the island. He
+     knows she is the one who tried to kill him.
+   - **Two conversion branches:** she converts willingly, wears Castilian clothes, and repeats Castilian talking points;
+     or she is captured and forced.
+   - **The heir:** reads her state in how she carries herself: steady in her own culture, hollow if forced. The heir hears
+     the truth from other people.
+   - **The child of a willing convert:** prejudiced, worse than a Castilian. Some of her old people are bitter, some
+     curious.
+   - **Pretendian ground:** a worry to avoid.
+   - [G] The canon frames above carry almost all of this. The work is to make Lisuna the named Keilan mother on this
+     route, and to give each of her three states (kept her culture, chose, taken) its own look and lines in the heir's
+     time.
