@@ -356,7 +356,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await ev(`(()=>{const q=${prep}.goats16,a=q.a,x=q.x+Math.sin(a)*9,z=q.z+Math.cos(a)*9;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vz=0;P.yaw=Math.atan2(-(q.x-x),-(q.z-z));P.pitch=-.08;return 1})()`);
         await page.waitForTimeout(800);
         const f0=await ev(prep+'.focus');
-        await chord();await page.waitForTimeout(900);
+        // The harness paints only on request (software GL); the eye reads the cast and draws right after a paint.
+        await chord();await page.waitForTimeout(900);await paint();await paint();
         let t=await T();console.log('eye at the pen',t,await J(`HH.lisunaDays.live().story.prep16.eye16`));
         assert.ok(t.on,'the eye opened');assert.ok(await ev(prep+'.focus')<f0-10,'it cost focus');
         console.log('drawn at the pen',t.drawn,'canvas',t.canvas,'slots',JSON.stringify(t.slots));
@@ -371,14 +372,17 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await ev(`(()=>{const q=HH.openHunt16.trace().site,x=q.x+40,z=q.z;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vz=0;return 1})()`);
         await page.waitForFunction(()=>__fix111.ev('!!HH.openHunt16.trace()?.band'),null,{timeout:10000});
         // 22 m from the nearest goat with no trunk between, eyes on it.
-        console.log('stand',await J(`(()=>{const g=HH.openHunt16.debug().band.goats[0];
+        const standBy=()=>J(`(()=>{const g=HH.openHunt16.debug().band.goats[0];
           for(let o=0;o<6.28;o+=.4){const x=g.x+Math.sin(o)*22,z=g.z+Math.cos(o)*22,y=c117Gy(x,z)+.02;
             if(Math.abs(y-g.y)>5||lisunaTrunkBetween(x,z,g.x,g.z)||lisunaGrowthBetween(x,y+1.6,z,g.x,g.y+.4,g.z))continue;
-            P.x=x;P.z=z;P.y=y;P.vx=P.vz=0;P.yaw=Math.atan2(-(g.x-x),-(g.z-z));P.pitch=Math.atan2(g.y+.3-(y+1.6),22);return o}return null})()`));
+            P.x=x;P.z=z;P.y=y;P.vx=P.vz=0;P.yaw=Math.atan2(-(g.x-x),-(g.z-z));P.pitch=Math.atan2(g.y+.3-(y+1.6),22);return o}return null})()`);
+        console.log('stand',await standBy());
         // Let them graze a while so they leave prints, then walk her a few steps nearer to stir them.
         await page.waitForTimeout(9000);
-        await chord();await page.waitForTimeout(1500);
+        console.log('stand again',await standBy());await page.waitForTimeout(300);
+        await chord();await page.waitForTimeout(1500);await paint();await paint();
         t=await T();console.log('eye at the goats',JSON.stringify(t));
+        console.log('why',await J('HH.stalkEye16.why()'));
         assert.ok(t.on);assert.ok(t.prints>0,'prints were left');assert.ok(t.xp>0,'seeing earns practice');
         assert.ok(t.drawn.prints>0,'prints were drawn');assert.ok(t.drawn.caps>0,'goats outlined');
         await shot('eye-goats');

@@ -16,8 +16,8 @@
    Shown in: gameplay (who is where, which way they went), look (muted world, vignette, prints, outlines), her thoughts
    when it opens and when she is too tired; sound: a low breath in when it opens.
    Frame rules: prints live in one Float32Array ring; tracked people in a fixed slot table; one projection scratch; the
-   overlay is one 2D canvas above #gl (the muted filter would wash out colour drawn in WebGL), cleared only while the eye
-   is open or was open last frame; line-of-sight is checked four times a second per target, not every frame.
+   overlay is one 2D canvas above #gl (the muted filter would wash out colour drawn in WebGL), drawn right after render()
+   and cleared only while the eye is open or was open last frame; the stage's cast is read after render() too; line-of-sight is checked four times a second per target, not every frame.
    Saves: prep16.eye16 = {xp, lvl, chain} (optional). Owner claudeA. */
 HH.stalkEye16=(()=>{
   const LV=[{xp:0,range:30,dur:10},{xp:40,range:38,dur:12},{xp:110,range:46,dur:14}];
@@ -25,27 +25,28 @@ HH.stalkEye16=(()=>{
   const PR=new Float32Array(N*F);let head=0,count=0;
   const KEI=new Set(['Willa Reed','Ivo Reed','Toma Fen','Nessa Clay','Lina Fen','Amara Vale','Soren Moss','Dara Wren','Oren Clay',
     'Mira Vale','Tobin Moss','Asha Wren','Kellan Fen','Bram Vale','Linnet']);
-  // People drawn this frame (c117Cast): a fixed table, reused.
+  // People on stage: read from C117.cast, the list of bodies the cinema drew last frame (every caller pushes to it,
+  // some without going through c117Cast), into a fixed table, reused.
   const SLOTS=[];for(let i=0;i<24;i++)SLOTS.push({name:'',x:0,y:0,z:0,yaw:0,seen:-1,lx:NaN,lz:NaN,side:0,vis:false,visT:0,red:false});
   let frame=0,on=false,t=0,openT=0,clock=0,canvas=null,ctx2=null,vig=null,cur=null,dpr=1,wasOn=false;
-  const SC=new Float32Array(3),SD=new Float32Array(3),N16={prints:0,caps:0,miss:0,casts:0,kept:0,last:''};
+  const SC=new Float32Array(3),SD=new Float32Array(3),N16={prints:0,caps:0,miss:0,casts:0,kept:0,last:'',ents:[0,0,0]};
   function proj(x,y,z,o){
     const m=mVP,w=m[3]*x+m[7]*y+m[11]*z+m[15];if(w<=.1)return false;
     o[0]=((m[0]*x+m[4]*y+m[8]*z+m[12])/w*.5+.5)*innerWidth*dpr;o[1]=(.5-(m[1]*x+m[5]*y+m[9]*z+m[13])/w*.5)*innerHeight*dpr;o[2]=w;
     return true;
   }
-  {const old=c117Cast;c117Cast=function(who,x,y,z,yaw){
-    if(on||cur)try{
-      N16.casts++;N16.last=who;
-      if(document.body.classList.contains('lisuna16')&&who&&who!=='Lisuna'&&who!=='player'){N16.kept++;
-        let s=null,free=null;
-        for(const q of SLOTS){if(q.name===who){s=q;break}if(!free&&q.seen<frame-120)free=q}
-        if(!s&&free){s=free;s.name=who;s.lx=s.lz=NaN;s.vis=false;s.visT=0;s.red=!KEI.has(who)}
-        if(s){s.x=x;s.y=y;s.z=z;s.yaw=yaw||0;s.seen=frame}
-      }
-    }catch(_){}
-    return old.apply(this,arguments);
-  }}
+  function people(){
+    const list=typeof C117!=='undefined'&&C117.cast;if(!list)return;
+    for(let i=0;i<list.length;i++){
+      const a=list[i],who=a.who;N16.casts++;
+      if(!who||who==='Lisuna'||who==='player'||a.hidden||!(a.x===a.x))continue;
+      N16.kept++;N16.last=who;
+      let s=null,free=null;
+      for(const q of SLOTS){if(q.name===who){s=q;break}if(!free&&q.seen<frame-120)free=q}
+      if(!s&&free){s=free;s.name=who;s.lx=s.lz=NaN;s.vis=false;s.visT=0;s.red=!KEI.has(who)&&!a.kin16}
+      if(s){s.x=a.x;s.y=a.y;s.z=a.z;s.yaw=a.yaw||0;s.seen=frame}
+    }
+  }
   function print(x,y,z,kind,yaw,side){
     const o=head*F;PR[o]=x;PR[o+1]=y;PR[o+2]=z;PR[o+3]=clock;PR[o+4]=kind;PR[o+5]=yaw;PR[o+6]=side;
     head=(head+1)%N;if(count<N)count++;
@@ -108,8 +109,9 @@ HH.stalkEye16=(()=>{
     c.globalCompositeOperation='destination-out';c.strokeStyle='#000';c.lineWidth=px*2;c.stroke();
     c.globalCompositeOperation='source-over';
   }
-  // Drawn in its own animation frame while open, so it uses the camera of the picture on screen (mVP of the last render).
-  function loop(){draw();if(on||wasOn)requestAnimationFrame(loop)}
+  // Right after each render: the cast list and mVP are the ones of the picture just drawn, so the outlines sit on the
+  // bodies with no frame of lag. (The open day's tick runs inside the stage, before this frame's cast is pushed.)
+  {const r0=render;render=function(){const r=r0.apply(this,arguments);if(cur){try{people();if(on||wasOn)draw()}catch(_){}}return r}}
   function draw(){
     if(!canvas)return;
     if(on&&!document.body.classList.contains('lisuna16')){on=false;document.body.classList.remove('stalk16')}
@@ -138,10 +140,10 @@ HH.stalkEye16=(()=>{
       if(s.vis){capsule(s.x,s.y+.35,s.z,s.x,s.y+1.45,s.z,.3,s.red);seen(s.name,d)}
     }
     for(const e of ents){
-      if(!e.lisuna16||e.dead||e.hidden||e.kill16)continue;
-      const d=Math.hypot(e.x-P.x,e.z-P.z);if(d>R)continue;
+      if(!e.lisuna16||e.dead||e.hidden||e.kill16)continue;N16.ents[0]++;
+      const d=Math.hypot(e.x-P.x,e.z-P.z);if(d>R)continue;N16.ents[1]++;
       if((e.visT16=(e.visT16||0)-1/60)<=0){e.visT16=.25;e.vis16=sees(e.x,e.y+.4,e.z)}
-      if(!e.vis16)continue;
+      if(!e.vis16)continue;N16.ents[2]++;
       const lz=e.type==='lizard72',L2=(lz?.22:.36)*(e.sz111||1),h=(lz?.06:.42)*(e.sz111||1),fx=-Math.sin(e.yaw||0),fz=-Math.cos(e.yaw||0);
       capsule(e.x-fx*L2,e.y+h,e.z-fz*L2,e.x+fx*L2,e.y+h,e.z+fz*L2,(lz?.07:.26)*(e.sz111||1),true);
       seen(e,d);
@@ -184,7 +186,7 @@ HH.stalkEye16=(()=>{
         if((p.focus??100)<cost){line='My eyes won’t hold anything. I need to rest, or sleep.';lineT=4}
         else{
           p.focus=(p.focus??100)-cost;E.chain++;on=true;t=LV[E.lvl].dur;openT=0;spotted.clear();
-          document.body.classList.add('stalk16');breath();N16.prints=N16.caps=N16.miss=N16.casts=N16.kept=0;requestAnimationFrame(loop);
+          document.body.classList.add('stalk16');breath();N16.prints=N16.caps=N16.miss=N16.casts=N16.kept=0;N16.ents=[0,0,0];
           line=E.lvl?'I slow my breath. The ground tells me who walked on it.':'I slow my breath, the way Oren does before he looks for a lost goat. Everything that moves leaves a mark.';lineT=4;
         }
       }
@@ -193,9 +195,17 @@ HH.stalkEye16=(()=>{
     // After the day's other work has written the hint: her thought, unless Y has something to do.
     function after(leg){if(lineT>0&&!(typeof leg.hint==='string'&&leg.hint.startsWith('Y / E')))leg.hint=line}
     return {tick,after,close,get open(){return on},trace:()=>({on,t:+t.toFixed(2),focus:Math.round(p.focus??100),xp:E.xp,lvl:E.lvl,chain:E.chain,prints:count,
-      slots:SLOTS.filter(s=>s.name&&s.seen>frame-5).map(s=>[s.name,s.red?'red':'white',s.vis])})};
+      slots:SLOTS.filter(s=>s.name&&s.seen>frame-90).map(s=>[s.name,s.red?'red':'white',s.vis])})};
   }
-  return {start,stop:()=>{on=false;cur=null;try{document.body.classList.remove('stalk16')}catch(_){}},trace:()=>cur&&{xp:cur.xp,lvl:cur.lvl,chain:cur.chain,on,prints:count,drawn:{...N16},
+  // Why each animal in range is or isn't seen (tests and the dev console).
+  function why(){const R=LV[cur?.lvl||0].range,out=[];
+    for(const e of ents){if(!e.lisuna16||e.dead||e.hidden||e.kill16)continue;const d=Math.hypot(e.x-P.x,e.z-P.z);if(d>R)continue;
+      const ex=P.x,ey=P.y+1.6,ez=P.z,y=e.y+.4;let worst=-9;
+      for(let u=.15;u<.95;u+=.16){const px=ex+(e.x-ex)*u,pz=ez+(e.z-ez)*u,py=ey+(y-ey)*u;worst=Math.max(worst,c117Gy(px,pz)-py)}
+      let trunk=false;try{trunk=!!lisunaTrunkBetween(ex,ez,e.x,e.z)}catch(_){}
+      out.push({k:e.kind16||e.type,d:+d.toFixed(1),dy:+(e.y-c117Gy(e.x,e.z)).toFixed(2),ground:+worst.toFixed(2),trunk})}
+    return out}
+  return {start,why,stop:()=>{on=false;cur=null;try{document.body.classList.remove('stalk16')}catch(_){}},trace:()=>cur&&{xp:cur.xp,lvl:cur.lvl,chain:cur.chain,on,prints:count,drawn:{...N16},
     canvas:canvas&&[canvas.width,canvas.height,getComputedStyle(canvas).zIndex],
-    slots:SLOTS.filter(s=>s.name&&s.seen>frame-5).map(s=>[s.name,s.red?'red':'white',s.vis,+Math.hypot(s.x-P.x,s.z-P.z).toFixed(1)])}};
+    slots:SLOTS.filter(s=>s.name&&s.seen>frame-90).map(s=>[s.name,s.red?'red':'white',s.vis,+Math.hypot(s.x-P.x,s.z-P.z).toFixed(1)])}};
 })();

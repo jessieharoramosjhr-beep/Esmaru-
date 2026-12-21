@@ -76,7 +76,21 @@ left is the first crack). It starts properly when she kills Castilians. It can b
 after that there is no way back. If the file exists, check it against CLAUDE.md doc rules and commit it. If it is missing,
 write it from these points.
 
-## 3. The stalking Eagle Eye for Lisuna (source/main/055zzzz-stalk-eye.js, HH.stalkEye16): built, wired, PART=eye running
+## 3. The stalking Eagle Eye for Lisuna (source/main/055zzzz-stalk-eye.js, HH.stalkEye16): built, wired, PART=eye PASSES
+
+**State, 21 Dec evening:** `PART=eye` passes with no page errors. Oren is outlined white at 8 m
+(qa/lisuna-cinema/eye-oren.png). The goats leave red prints up the slope (eye-goats.png); a goat behind the rise is not
+outlined, which is correct. The too-tired refusal works. Two bugs were fixed:
+1. People are read from `C117.cast` (the list the cinema draws), not by wrapping `c117Cast`: many callers push to the
+   list directly.
+2. The overlay is drawn and the cast read inside a wrapper on `render()`. The open day's tick runs inside the stage,
+   before this frame's cast exists.
+
+Test trap: tests/lisuna-cinema-play.cjs replaces `render` so it paints only when `window.__paint` is set (software GL).
+Anything that reads the camera (`mVP`) or the cast must `await paint()` first, or it sees zeros and an empty list.
+`HH.stalkEye16.why()` lists each animal in range with the terrain height over the sight line and the trunk test.
+Next for the eye: a true silhouette outline (an inverted hull on the GPU) in place of the capsule; elder lessons;
+night eyes; food slowing the drain.
 
 Research is done (docs/plans/STALKING-EYE-SOURCES.md). The stimulant berry was rejected on the evidence: Ephedra
 fragilis is native and has red cones, but no stimulant has been measured in the fruit and the islanders did not use it.
