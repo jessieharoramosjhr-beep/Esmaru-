@@ -106,8 +106,29 @@ Everything else about the stages stays indirect (body, thoughts, people, the eye
         systems, and if she's going outside of those systems, and she's still over-killing." So the Keilan's own ways of
         sharing meat between hearths are fine; selling outside them, while killing past need, counts against her. The
         Castilian sale also adds the small-deal cost below.
-        - Gap: the Keilan's own systems for sharing a kill (who gets which part, what is owed back) are not written.
-          Write them before building; Keilan customs are invented for a fictional people (ISLAND-1495.md).
+        - **How the Keilan share a kill** (discussed with Jessie, 21 Dec; Keilan customs are invented for a fictional
+          people, ISLAND-1495.md):
+          - **[S Jessie] Who cuts Lisuna's kill in the three days: her mother and Willa.** Ralena as the keeper
+            (*keilatan*) of their house, Willa as the Keeping. The built supper already has Ralena send "a leg to
+            Willa's hearth before she let anyone eat" (055zzzy).
+          - [G, proposed, not yet confirmed] The hunter (*esutha*) does not own the kill: she brings it home and gives
+            it up. The cutters divide it while people watch and may ask for their share. Hearths in need eat first (a
+            widow, *reerun*; a hearth with no hunter), then the rest. A round-up of wild goats belongs to all who came;
+            goats with Oren's mark go back to Oren. The hunter is not paid: she earns standing, and the right to ask
+            when she is the one in need (*horaa*, debt). Words: *kune* meat, *vaise* to share a table with, *molnoma*
+            to feed.
+          - [S] Grounding: among the Hadza the successful hunter does not control where his kill goes
+            ([PubMed](https://pubmed.ncbi.nlm.nih.gov/11282309/)); among the Ache an older man carves the cooked meat
+            while others watch and press for bigger shares, "demand sharing" in Peterson's term
+            ([Utah repository](https://collections.lib.utah.edu/dl_files/75/e7/75e78435650bfafcd915169cb39a0dae3e14af94.pdf);
+            [Hawkes et al.](https://collections.lib.utah.edu/dl_files/6f/80/6f80eeaaee1db864e8a998aaa32a4247c5f43f13.pdf));
+            near-equal Hadza outcomes rest on social pressure and demand sharing
+            ([EurekAlert, 2026](https://www.eurekalert.org/news-releases/1126959)). On the Canaries loose stock was
+            gathered together in the *apañada* into a stone pen "for distribution among the owners", and unmarked
+            (*guanil*) animals were sorted from marked ones ([RAE](https://www.rae.es/tdhle/apanada);
+            [ULPGC, Janey](https://accedacris.ulpgc.es/bitstream/10553/119103/1/ApanadaJaney.pdf)). Gap: the Ache and
+            Hadza summaries were read through abstracts and excerpts only.
+          - Selling breaks it: a sale goes around Ralena and Willa and turns a kill into her property.
         - [S, the game] The claim (055i-the-claim.js): "A king who has never seen this valley cannot give it to you, and
           you cannot take it by saying so." The Keilan lexicon: *thaal*, "land held by a hearth, by use not by sale". The
           Bible on Castilian land deals: the Crown voids the bargain, "the land was the Crown's and nobody else's to

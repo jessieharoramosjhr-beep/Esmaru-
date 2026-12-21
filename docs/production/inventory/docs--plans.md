@@ -8,7 +8,7 @@
 | [docs/plans/ISLAND-PEOPLE.md](../../plans/ISLAND-PEOPLE.md) | 23571 |
 | [docs/plans/LATE-STORY-ROUTES.md](../../plans/LATE-STORY-ROUTES.md) | 5698 |
 | [docs/plans/LISUNA-OPEN-DAYS.md](../../plans/LISUNA-OPEN-DAYS.md) | 18442 |
-| [docs/plans/LISUNA-UNRAVELING.md](../../plans/LISUNA-UNRAVELING.md) | 31431 |
+| [docs/plans/LISUNA-UNRAVELING.md](../../plans/LISUNA-UNRAVELING.md) | 45081 |
 | [docs/plans/OPEN-DAYS-SOURCES.md](../../plans/OPEN-DAYS-SOURCES.md) | 13500 |
 | [docs/plans/RALENA-FLASHBACK.md](../../plans/RALENA-FLASHBACK.md) | 3173 |
 | [docs/plans/STALKING-EYE-SOURCES.md](../../plans/STALKING-EYE-SOURCES.md) | 14966 |

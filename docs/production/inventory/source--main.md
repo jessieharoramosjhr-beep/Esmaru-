@@ -217,6 +217,6 @@
 | [source/main/055zzzw-whistle.js](../../../source/main/055zzzw-whistle.js) | 15712 |
 | [source/main/055zzzx-open-body.js](../../../source/main/055zzzx-open-body.js) | 8976 |
 | [source/main/055zzzy-open-hunt.js](../../../source/main/055zzzy-open-hunt.js) | 35727 |
-| [source/main/055zzzz-stalk-eye.js](../../../source/main/055zzzz-stalk-eye.js) | 16362 |
+| [source/main/055zzzz-stalk-eye.js](../../../source/main/055zzzz-stalk-eye.js) | 17099 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
 | [source/main/INDEX.md](../../../source/main/INDEX.md) | 77710 |

@@ -380,6 +380,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
           const W=WEB16.W,a0=Math.atan2(-Math.sin(W.dirFrom),Math.cos(W.dirFrom));
           for(const da of [0,.4,-.4,.8,-.8,1.2,-1.2,1.6,-1.6,2,-2,2.4,-2.4,2.8,-2.8]){const o=a0+da,x=g.x+Math.sin(o)*22,z=g.z+Math.cos(o)*22,y=c117Gy(x,z)+.02;
             if(Math.abs(y-g.y)>5||lisunaTrunkBetween(x,z,g.x,g.z)||lisunaGrowthBetween(x,y+1.6,z,g.x,g.y+.4,g.z))continue;
+            let rise=false;for(let u=.1;u<.95;u+=.1){if(c117Gy(x+(g.x-x)*u,z+(g.z-z)*u)>y+1.6+(g.y+.4-y-1.6)*u-.15){rise=true;break}}if(rise)continue;
             P.x=x;P.z=z;P.y=y;P.vx=P.vz=0;P.yaw=Math.atan2(-(g.x-x),-(g.z-z));P.pitch=Math.atan2(g.y+.3-(y+1.6),22);return o}return null})()`);
         console.log('stand',await standBy());
         // Let them graze a while so they leave prints, then walk her a few steps nearer to stir them.
@@ -393,8 +394,15 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.equal(t.wild,0,'no wanton killing yet');assert.equal(t.beast,'rgba(244,238,226,','animals are white');
         await shot('eye-goats');
         await page.waitForTimeout(11000);
-        // Two lame goats lost to die on the slope: the eye turns the animals red, and she notices.
+        // Need: two goats brought home in a day feed her hearth and cost nothing; a third is past need.
+        const W=async()=>(await T()).wild;
         await ev(`(()=>{const p=${prep},R=p.hunt16??={kills:[],told:{}};R.kills??=[];const h=HH.openHunt16.clock(p);
+          R.kills.push({kind:'goat',x:0,y:0,z:0,h:h-1,st:'home'},{kind:'goat',x:0,y:0,z:0,h,st:'home'});return 1})()`);
+        assert.equal(await W(),0,'two goats for the hearth are within need');
+        await ev(`(()=>{const p=${prep};p.hunt16.kills.push({kind:'goat',x:0,y:0,z:0,h:HH.openHunt16.clock(p),st:'home'});return 1})()`);
+        const w3=await W();console.log('third goat',w3);assert.ok(w3>0&&w3<.5,'a third goat is past need, a little');
+        // Two lame goats lost to die on the slope: the eye turns the animals red, and she notices.
+        await ev(`(()=>{const p=${prep},R=p.hunt16;const h=HH.openHunt16.clock(p);
           R.kills.push({kind:'guanil',x:0,y:0,z:0,h,st:'lost'},{kind:'guanil',x:0,y:0,z:0,h,st:'lost'});p.focus=100;return 1})()`);
         console.log('stand wanton',await standBy());await page.waitForTimeout(300);
         await chord();await page.waitForTimeout(600);
@@ -410,7 +418,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await chord();await page.waitForTimeout(400);
         const said=await page.locator('#obj837 p').innerText();console.log('tired:',said);
         assert.match(said,/won’t hold anything/);assert.equal((await T()).on,false);
-        console.log('PASS stalking eye: white Oren, white goats with prints, red after wanton kills, focus spent, too tired refused');
+        console.log('PASS stalking eye: white Oren, white goats with prints, need-based kills, red after wanton kills, focus spent, too tired refused');
       }else if(PART==='stones'){
         // Hunting (055zzzy): stone a guanil, finish it, shoulder it home to Mother; leave a lizard; the third morning.
         const H='HH.openHunt16',T=async()=>J(H+'.trace()');

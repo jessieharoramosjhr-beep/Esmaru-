@@ -2,7 +2,7 @@
    What: L3 + R3 (V) anywhere in her open days opens the eye for a few seconds. The world goes muted; prints show on the
    ground, red for enemies (the Castilians, the Pale, any stranger), white for her people and anyone neutral, and white
    for animals (the guaniles, Oren's herd, the lizards) until her killing turns wanton: kills left where they fell, a
-   lame goat lost, too many in six hours blend them toward red; it fades over two days if she only kills what she eats. Anything she can actually see (in range, on screen, not behind ground or a trunk) is
+   lame goat lost, kills past what her hearth can eat blend them toward red; it fades over two days if she only kills what they eat. Anything she can actually see (in range, on screen, not behind ground or a trunk) is
    outlined in the same colours. It costs her focus (p.focus, the same 0-100 the cliff watch spends); each use without a
    rest costs a tenth more; standing still rests it and sleep fills it (055zzzp). Practice levels it: spotting things
    and finding what she followed lengthen how far and how long she sees.
@@ -171,22 +171,30 @@ HH.stalkEye16=(()=>{
       n.buffer=b;n.connect(f);f.connect(g);g.connect(typeof master!=='undefined'&&master||AC.destination);n.start();
     }catch(_){}
   }
-  // How wanton her killing has been, read from the hunt's own record (055zzzy prep16.hunt16), 0..1. Food costs nothing:
-  // a kill carried home, dressed or eaten adds nothing. A kill she walked away from (told 'left'), a lame one lost, and
-  // a fourth kill or more inside six hours do. Each fades over two days of the three, so it comes back if she only kills
-  // what she eats. [G] weights and the fade are tuning. Jessie, 21 Dec: "most animals should be outlined in white for
-  // now... if she starts killing them like crazy" that changes (docs/plans/LISUNA-UNRAVELING.md §8 item 6).
+  // How wanton her killing has been, read from the hunt's own record (055zzzy prep16.hunt16), 0..1.
+  // Jessie, 21 Dec: food kills don't count, but only enough that she and her family would have enough to eat; past
+  // that, it counts against her (docs/plans/LISUNA-UNRAVELING.md, "Food kills, up to need"). So the line is need:
+  // a kill counts only when the fresh meat her hearth already has from the hours before covers what it can eat.
+  // A kill she walked away from (told 'left') or a lame one lost counts whatever the need. Each fades over two days of
+  // the three, so it comes back if she only kills what they eat.
+  // [S] a goat dresses out at about half its live weight (OPEN-DAYS-SOURCES); raw goat meat about 109 kcal/100 g (USDA).
+  // [G] a guanil ~30 kg live, so ~12 kg of meat, ~13,000 kcal; a kid about 5,000; a tesumal ~150; four eat at her
+  // hearth in the three days, ~2,000 kcal each a day; fresh meat keeps ~48 h (gap: no source yet on keeping meat on
+  // the islands). Need over that window: 4 x 2,000 x 2 = 16,000 kcal, so a second goat is fine and a third is not.
+  const KC={goat:13000,kid:5000,lizard:150},KEEP=48,NEED=4*2000*KEEP/24;
+  function wasted(R,i){const k=R.kills[i];return k.st==='lost'||(k.st==='dead'&&!!R.told?.['left'+i])}
   function wanton(p){
     const R=p.hunt16,K=R?.kills;if(!K||!K.length)return 0;
-    const now=(K.length&&typeof HH.openHunt16?.clock==='function')?HH.openHunt16.clock(p):K[K.length-1].h;
+    const now=typeof HH.openHunt16?.clock==='function'?HH.openHunt16.clock(p):K[K.length-1].h;
     let w=0;
     for(let i=0;i<K.length;i++){
       const k=K[i];if(k.kind==='meat')continue;
       const fade=Math.max(0,1-Math.max(0,now-k.h)/48);if(!fade)continue;
-      if(k.st==='lost')w+=.35*fade;
-      else if(k.st==='dead'&&R.told?.['left'+i])w+=(k.kind==='lizard'?.25:.5)*fade;
-      let near=0;for(let j=0;j<i;j++){const q=K[j];if(q.kind!=='meat'&&k.h-q.h<6&&k.h>=q.h)near++}
-      if(near>=3)w+=.25*fade;
+      if(k.st==='lost'){w+=.35*fade;continue}
+      if(wasted(R,i)){w+=(k.kind==='lizard'?.25:.5)*fade;continue}
+      let had=0;
+      for(let j=0;j<i;j++){const q=K[j];if(q.kind!=='meat'&&!wasted(R,j)&&k.h>=q.h&&k.h-q.h<KEEP)had+=KC[q.kind]||0}
+      if(had>=NEED)w+=(k.kind==='lizard'?.1:.3)*fade;
     }
     return Math.min(1,w);
   }
