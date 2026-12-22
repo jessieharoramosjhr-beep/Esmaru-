@@ -191,6 +191,27 @@ docs/scripts/lisuna/day-02/the-trade/ (README beats and branches, dialogue sheet
   - the village going quiet;
   - Ralena's hum.
 
+## Autosave that survives the game closing, 22 Dec: BUILT, PART=save PASSES
+
+Jessie: "add checkpoints that autosave because the game will kind of close a lot and I'll lose progress. It kind of
+already does that, but make it better."
+- **Already there:**
+  - The founder's world saves every 25 s, and on hide and pagehide (`bgSave`, 007).
+  - Lisuna's act saves at story checkpoints; her open days every 45 s and at plans (055zzzp).
+- **New:** `source/main/055zzzze-autosave.js` (HH.autosave16).
+  - Lisuna's act saves the moment the game is hidden, frozen (Chrome freezes and discards background tabs on
+    low-memory Chromebooks) or closed, through her own checkpoint. The checkpoint swaps the founder back in.
+  - A plain world save during her act (`bgSave` on hide) goes to her checkpoint instead. It used to call `saveGame`
+    straight, which writes `P` and the body as they are, so it could store Lisuna's position over the founder's.
+  - Her open days also save 1.5 s after a kill, a delivery, a sale, a refused trade or a stage card.
+    - Hooks: 055zzzy `keep()`, 055zzzzc `judge`.
+    - The open days hand over their `save()` on every frame (055zzzp).
+  - The founder's world also saves on Chrome's `freeze` event.
+- **Test:** `PART=save` in tests/lisuna-cinema-play.cjs passes with no page errors. It checks: the kill is in the save;
+  hiding saves where she stood (within 1.5 m); the founder's saved `P` never changes; the world save is routed.
+- **Not covered:** a crash while the page is visible and in front (iOS ending it for memory) sends no event. That case
+  relies on the 45 s timer and the event saves.
+
 ## Performance on iPhone 13/14 and old Chromebooks, 22 Dec: STARTED, UNTESTED
 
 Jessie: "make sure performance is amazing on iPhone 13 and 14 and chromebooks even the old ass ones."

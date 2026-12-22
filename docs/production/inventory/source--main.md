@@ -207,7 +207,7 @@
 | [source/main/055zzzm-sisters-wood.js](../../../source/main/055zzzm-sisters-wood.js) | 24640 |
 | [source/main/055zzzn-wood-performance.js](../../../source/main/055zzzn-wood-performance.js) | 12641 |
 | [source/main/055zzzo-phone-faces.js](../../../source/main/055zzzo-phone-faces.js) | 2143 |
-| [source/main/055zzzp-open-days.js](../../../source/main/055zzzp-open-days.js) | 6889 |
+| [source/main/055zzzp-open-days.js](../../../source/main/055zzzp-open-days.js) | 6999 |
 | [source/main/055zzzq-ship-watch.js](../../../source/main/055zzzq-ship-watch.js) | 5916 |
 | [source/main/055zzzr-mothers-stone.js](../../../source/main/055zzzr-mothers-stone.js) | 6116 |
 | [source/main/055zzzs-valley-voices.js](../../../source/main/055zzzs-valley-voices.js) | 7078 |
@@ -216,10 +216,11 @@
 | [source/main/055zzzv-round-up.js](../../../source/main/055zzzv-round-up.js) | 14832 |
 | [source/main/055zzzw-whistle.js](../../../source/main/055zzzw-whistle.js) | 15712 |
 | [source/main/055zzzx-open-body.js](../../../source/main/055zzzx-open-body.js) | 8976 |
-| [source/main/055zzzy-open-hunt.js](../../../source/main/055zzzy-open-hunt.js) | 41379 |
+| [source/main/055zzzy-open-hunt.js](../../../source/main/055zzzy-open-hunt.js) | 41549 |
 | [source/main/055zzzz-stalk-eye.js](../../../source/main/055zzzz-stalk-eye.js) | 15518 |
 | [source/main/055zzzzb-animal-rot.js](../../../source/main/055zzzzb-animal-rot.js) | 11544 |
-| [source/main/055zzzzc-unravel.js](../../../source/main/055zzzzc-unravel.js) | 16876 |
+| [source/main/055zzzzc-unravel.js](../../../source/main/055zzzzc-unravel.js) | 16905 |
 | [source/main/055zzzzd-trade.js](../../../source/main/055zzzzd-trade.js) | 11283 |
+| [source/main/055zzzze-autosave.js](../../../source/main/055zzzze-autosave.js) | 4592 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 78939 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 79405 |

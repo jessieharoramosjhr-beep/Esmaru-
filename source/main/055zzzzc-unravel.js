@@ -63,7 +63,7 @@ HH.unravel16 = (() => {
     'The lamp is lit. It isn’t for me.', ''];
   function judge(u, back) {
     const s = stageOf(u), was = u.stage ?? 0; u.stage = s;
-    if (s > was && !u.cards[s]) { u.cards[s] = 1; card(s); if (FIRST[s] && (s !== 3 || u.n.people)) say(FIRST[s], 7) }
+    if (s > was && !u.cards[s]) { u.cards[s] = 1; card(s); HH.autosave16?.soon('card'); if (FIRST[s] && (s !== 3 || u.n.people)) say(FIRST[s], 7) }
     else if (s < was && back) say(back, 7);                // climbing back shows in her thoughts, never with a card
   }
 

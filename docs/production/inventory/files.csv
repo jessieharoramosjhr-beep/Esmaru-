@@ -29,9 +29,9 @@ docs/DEV-TOOLS.md,docs,4591,a589dade1cde3f73a48d4a0a83127e4c2b0db634
 docs/ENCOUNTER-MOTION.md,docs,4050,c22808474c83910916f1566cce4978c51ed356cc
 docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-ENCOUNTER.md,docs,16551,004a741ca75b98cc73fd0327c7e443ad8c1042ae
-docs/HANDOFF-LIVE.md,docs,17949,6e54d1d0266c79e59e0214166e583aee0551cbee
+docs/HANDOFF-LIVE.md,docs,19575,6285f5a9a0b6e3490617ebc4447cbf229d6523b9
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
-docs/IPHONE.md,docs,7941,d4fd8210aa99d1f982a8a897c7c532020020d9c6
+docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
 docs/ISLAND-1495.md,docs,34139,2b06dbca6f31156aea3ca69187458fa965bb1d9e
 docs/ISLAND-PEOPLE-1495.md,docs,5958,a72769fae7d3fbbc6488c986c8114b0d56e6cfbf
 docs/KEILAN-CHECKER.md,docs,3098,bf1b3042071aab3330358cd9308dea3eb74a2dd8
@@ -130,7 +130,7 @@ docs/reference/trade-ui-codex.png,docs/reference,3729248,e8e9e20883feb66b184d761
 docs/research/captivity-and-survival.md,docs/research,14144,9479b374089ab19e7007bb6e8c89ece89d4df44a
 docs/research/peoples-appearance.md,docs/research,10182,41912d666cb43d25c7daaaaeb556716196d1e693
 docs/research/two-sisters.md,docs/research,15313,463f95f9e590715e4f163bfacc582d3f7345a5e7
-docs/scripts/lisuna/day-01/the-second-knock/elevenlabs.md,docs/scripts,2526,52c1942b4e9d2097b0bc028ae7cef96946f11cc2
+docs/scripts/lisuna/day-01/the-second-knock/elevenlabs.md,docs/scripts,5154,2d80897ca2f8ec42676ad2e88736f1f35ddadb4d
 docs/scripts/lisuna/day-02/the-trade/README.md,docs/scripts,9117,13a7117e7e5155c6fd009e02a77c8a5029447f54
 docs/scripts/lisuna/day-02/the-trade/dialogue.md,docs/scripts,5036,841d7d3b4d5574e9bc96e69819146cafddb033ec
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
@@ -531,7 +531,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,10657454,f2a1768f37848c009742a1c714b1ba3238d082c3
+game/hollow-hearth.js,game,10659163,fb51bd9550da7750a417b4c866f8da6dcfe4406c
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1087,7 +1087,7 @@ source/main/055zzzl-ralena-memory.js,source/main,21870,09b394eb401c26cd81dcc4de3
 source/main/055zzzm-sisters-wood.js,source/main,24640,f4a317f034cfbc48e874c28f09bb5767e70361a9
 source/main/055zzzn-wood-performance.js,source/main,12641,34bb67aad447abfb55dd469b8693d9680cb9dc3b
 source/main/055zzzo-phone-faces.js,source/main,2143,d21b120a38e82bde4af0adb8a596e1afab68daca
-source/main/055zzzp-open-days.js,source/main,6889,ed04c2fad9babb8ec1511da618bd00b24be50343
+source/main/055zzzp-open-days.js,source/main,6999,e2c8c1045d629e047ac62657dda81368d9cbd067
 source/main/055zzzq-ship-watch.js,source/main,5916,a55c390b3981ed96c124a63b5adcff768585e77f
 source/main/055zzzr-mothers-stone.js,source/main,6116,84353fe10a88f002f52260476a220953a6fe8c90
 source/main/055zzzs-valley-voices.js,source/main,7078,03982e1c1e7cbcb9232264ea9fcc275d99180f23
@@ -1096,13 +1096,14 @@ source/main/055zzzu-tide-pools.js,source/main,7506,ad45f2ea9586c56ee4a5525727592
 source/main/055zzzv-round-up.js,source/main,14832,5afc7143c4abf5366ac4cda7f230abb3de33ddb0
 source/main/055zzzw-whistle.js,source/main,15712,957e3859277f6b0ba222eece34205ace0003c5e5
 source/main/055zzzx-open-body.js,source/main,8976,9a268a99f05e804a9d0cd9a76370aaabe885d6cf
-source/main/055zzzy-open-hunt.js,source/main,41379,30055ae1305909b59c9f366006d38b33f2a35c76
+source/main/055zzzy-open-hunt.js,source/main,41549,0f47db8ab99add2718ebbe2c8bed5a5b2405aab1
 source/main/055zzzz-stalk-eye.js,source/main,15518,bf69c930850d705dacda4b29a8270f04734d7b3b
 source/main/055zzzzb-animal-rot.js,source/main,11544,df55c369f6bfc50f9acad37f0b21612df4d737f9
-source/main/055zzzzc-unravel.js,source/main,16876,d5db48f360bb13c6c72b6d7247d2ac9294c1060f
+source/main/055zzzzc-unravel.js,source/main,16905,c839a70098f0c62e074ab528a5bc33c7aeed0fb8
 source/main/055zzzzd-trade.js,source/main,11283,b494d9f129217a987dc6f960afff2aaf336e8a54
+source/main/055zzzze-autosave.js,source/main,4592,d2db11e76bd98330eaf21fcef4c599587a014c85
 source/main/056-close-and-service-worker.js,source/main,1176,03b7836807b9ba8234001f2c1dd604fafbb1dbe0
-source/main/INDEX.md,source/main,78939,92aa4778d75c01b48721f411a84410ab5b9e8799
+source/main/INDEX.md,source/main,79405,e6c939c6e58d15fdc43a82ae3520419af5250e8e
 source/neighbourhood-stories.js,source,7641,45c19f35ac162149b3a17f49a7a223f733d09175
 source/plant-life.js,source,25880,7f8da1abf1607c8b484f07d8ee80322c8f18bdad
 source/sfx-bank.js,source,4486,dbfc0159ff850712ba638399b56a2037d024616a
@@ -1167,7 +1168,7 @@ tests/keilan-check.cjs,tests,4970,f74f485328d0a885a5a3b8fcd0b6da206e7fa65d
 tests/landing-shot.cjs,tests,1231,1b3d6b32cb878445570a0184d764894c1d680046
 tests/lisuna-audio.cjs,tests,1965,d0a26b1c3ee585c96046f3f6d4438d473d3d1327
 tests/lisuna-body.cjs,tests,4217,da440f42c41ed54a1b86d2229a28a9214b0cf88d
-tests/lisuna-cinema-play.cjs,tests,92771,13873f0609efd1614857759a4bbada78a11fd635
+tests/lisuna-cinema-play.cjs,tests,96338,bb3537e8bfca9039aa77838b2c471aa01cbe97b7
 tests/lisuna-cinema.cjs,tests,6182,666eccb1ea3836196dc12d57b63f449e9af79f06
 tests/lisuna-days.cjs,tests,14900,1963dac1a751be6ba2d2c82934669a6a0e189268
 tests/lisuna-film.cjs,tests,2713,847e7da561c27d62126b035d06cda6b8be0caa99

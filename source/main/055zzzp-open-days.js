@@ -59,12 +59,13 @@ HH.openDays16=(()=>{
     const whistle=HH.whistle16?.start(ctx,id,p,L,party,save);
     const valley=HH.valley16?.start(ctx,p,L,id,dry,reachable);
     const body=HH.openBody16?.start(p);
-    const quarry=HH.openHunt16?.start(ctx,p,L,id,dry,reachable);
+    const quarry=HH.openHunt16?.start(ctx,p,L,id,dry,reachable,save);
     const eye=HH.stalkEye16?.start(p);
     const watch=HH.shipWatch16?.start(ctx,p,save,dry,reachable);
     const early='Y / E · Wait here until '+when;
     function tick(dt,leg,b,held,busy){
       if(document.hidden)return;
+      HH.autosave16?.legSave(save);   // hidden, frozen or closed: her day saves through this (055zzzze)
       const y=!!b[3]||held.has('KeyE'),plans=!!b[13]||held.has('KeyP');
       let use=y&&!prevY;const plan=plans&&!prevPlans;prevY=y;prevPlans=plans;
       if(!placed){placed=true;if(resume&&Number.isFinite(pos.yaw))P.yaw=pos.yaw}

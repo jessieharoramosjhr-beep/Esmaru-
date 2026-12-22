@@ -184,7 +184,8 @@ HH.openHunt16=(()=>{
   }
 
   // ---------- one open day ----------
-  function start(ctx,p,L,id,dry,reachable){
+  function start(ctx,p,L,id,dry,reachable,save16){
+    const keep=why=>HH.autosave16?.soon(why);   // a kill, a delivery, a sale: saved 1.5 s later (055zzzze)
     const R=rec(p),day2=id==='spring'||id==='dusk';
     if(keyP!==p){clearAll();live.length=0;keyP=p}
     if(!day2&&band){for(const e of band.goats)if(!e.kill16)drop(e);band=null}
@@ -212,7 +213,7 @@ HH.openHunt16=(()=>{
     function kill(e,how){
       // e becomes a kill on record; its entity stays as the corpse.
       const k={kind:e.kind16,x:+e.x.toFixed(2),y:+e.y.toFixed(2),z:+e.z.toFixed(2),h:+clock(p).toFixed(2),st:how};
-      R.kills.push(k);const i=R.kills.length-1;live[i]=e;e.kill16=1;e.k16=k;
+      R.kills.push(k);const i=R.kills.length-1;live[i]=e;e.kill16=1;e.k16=k;keep('kill');
       if(how==='dead')Object.assign(e,{state:'dead',down72:true,hp:1,carcass72:{q:2,at:0,was:1},vx:0,vz:0});
       return i;
     }
@@ -410,10 +411,10 @@ HH.openHunt16=(()=>{
       sound('coin','audio/sfx/metal.mp3',P,12,.5);
       const T=TRADE[who],part=k.st!=='sold'?' I still have the rest on my shoulders.':'';
       think((r.pay==='coin'?'He counts the coins into my palm, each with their king on it. He doesn’t look at me while he does it.':T[2])+part,8);
-      HH.unravel16?.sold(i,who);
+      HH.unravel16?.sold(i,who);keep('sold');
     }
     function dealt(who,r){
-      if(r.act==='refused'){R.kills[carry].refused16=who;think('He waves me off and turns his back. I stand there with the goat on my shoulders like a fool.',7);return}
+      if(r.act==='refused'){R.kills[carry].refused16=who;keep('refused');think('He waves me off and turns his back. I stand there with the goat on my shoulders like a fool.',7);return}
       if(r.act==='deal')sell(who,r);
     }
     // Home: Mother and Willa cut it. Asking for supplies is the hunter's right in their own system (horaa, a debt).
@@ -429,7 +430,7 @@ HH.openHunt16=(()=>{
     }
     function deliver(){
       const k=R.kills[carry],e=live[carry];
-      k.st='home';drop(e);live[carry]=null;carry=-1;
+      k.st='home';drop(e);live[carry]=null;carry=-1;keep('home');
       const who=meat||k.kind!=='lizard';
       if(who){view(p,'ralena',.5,0,1);view(p,'oren',0,0,1,false);for(const n of ['willa','ivo','toma','nessa'])view(p,n,.3,0,0,false)}
       else view(p,'tobin',.4,0,.2,false);

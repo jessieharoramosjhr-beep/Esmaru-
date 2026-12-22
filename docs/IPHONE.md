@@ -16,6 +16,20 @@ does about it. **[S]** = sourced, **[G]** = our inference from sourced facts. Ga
 - **[G] The old First Light / Dark Path menu** showed while loading because the first title was drawn before later
   modules wrapped `titleScreen`. It is now drawn again once everything has loaded.
 
+## Saving before the phone closes the game (`055zzzze` AUTOSAVE16)
+- **[S] A hidden page can be ended without warning.** MDN, "Document: visibilitychange event": on mobile,
+  `visibilitychange` (hidden) is the last event a page can reliably observe; `unload` may never fire.
+  <https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event>
+- **[S] Chrome freezes, then discards, background tabs.** Chrome's Page Lifecycle API: `freeze` is the last event
+  before a frozen tab may be discarded (Chromebooks with little memory do this often).
+  <https://developer.chrome.com/docs/web-platform/page-lifecycle-api>
+- **What the game does:**
+  - The world saves on hide and pagehide (007).
+  - Lisuna's act now saves on hide, pagehide and freeze through her own checkpoint.
+  - Her open days also save just after a kill, a sale or a delivery.
+- **Gap:** Apple documents no fixed time a hidden Home Screen app is kept. A crash while the game is in front sends
+  no event, so the timed saves cover that case.
+
 ## Sound needs a touch (`055zzzB` WAKE16)
 - **[S] Audio only starts inside a gesture.** iOS Safari starts or resumes Web Audio (`AudioContext`) only inside a user
   gesture. `touchstart` is reported not to count; `touchend` and `click` do.

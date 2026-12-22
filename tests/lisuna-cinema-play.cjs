@@ -122,10 +122,11 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='rot')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='unravel')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='perf')kept.prep16={leg:'spring',tod:.30,focus:100};
+    if(PART==='save')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='body')kept.prep16={leg:'spring',tod:.12,body16:{fuel:-1200,ate:{},day:2,said:'',spent:0}};
     if(PART==='whistle')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
-    const leg={perf:'spring',unravel:'spring',rot:'spring',eye:'spring',stones:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
+    const leg={save:'spring',perf:'spring',unravel:'spring',rot:'spring',eye:'spring',stones:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -274,7 +275,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='perf'||PART==='unravel'||PART==='rot'||PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
+    if(PART==='save'||PART==='perf'||PART==='unravel'||PART==='rot'||PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
       const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
       const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
       await page.waitForTimeout(700);
@@ -293,6 +294,43 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         for(let i=0;i<10&&!re.test(await chose());i++)await press(pad.DOWN);
         assert.match(await chose(),re);await press(pad.A);await page.waitForTimeout(500);
       };
+      if(PART==='save'){
+        // Autosave (055zzzze): a kill is kept 1.5 s later; hiding the game saves her day where she stands; a plain
+        // world save during her act never writes Lisuna over the founder.
+        const H='HH.openHunt16',A='HH.autosave16';
+        const night=`(()=>{const d=JSON.parse(localStorage.getItem(slotKey(curSlot))||'null');const seen=new Set();let hit=null;
+          const walk=o=>{if(!o||typeof o!=='object'||seen.has(o)||hit)return;seen.add(o);if(o.lisuna&&o.lisuna.pending&&o.lisuna.story){hit=o.lisuna;return}for(const k in o)walk(o[k])};walk(d);
+          return {P:d&&d.P,leg:hit&&hit.leg,pos:hit&&hit.story.prep16&&hit.story.prep16.pos,kills:(hit&&hit.story.prep16&&hit.story.prep16.hunt16&&hit.story.prep16.hunt16.kills||[]).map(k=>k.kind+':'+k.st)}})()`;
+        await page.waitForFunction(()=>__fix111.ev('!!HH.openHunt16.trace()?.site'),null,{timeout:20000});
+        const before=await J(night);console.log('saved before',JSON.stringify(before));
+        await ev(`(()=>{const q=${H}.trace().site,x=q.x+40,z=q.z;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vz=0;return 1})()`);
+        await page.waitForFunction(()=>__fix111.ev('!!HH.openHunt16.trace()?.band'),null,{timeout:10000});
+        for(let k=0;k<4;k++){await paint();await page.waitForTimeout(150)}
+        assert.ok(await J(`${A}.stats().legAge`)>=0,'the open days handed over their save');
+        // 1. A kill, then 1.5 s: kept.
+        const i=await J(`(()=>{const g=${H}.debug().band.goats.find(e=>!e.dead&&!e.kill16&&!e.hidden);return g?${H}.debug().kill(g,'dead'):-1})()`);
+        assert.ok(i>=0,'a goat killed');
+        for(let k=0;k<8;k++){await paint();await page.waitForTimeout(300)}
+        const afterKill=await J(night);console.log('after the kill',JSON.stringify(afterKill),JSON.stringify(await J(A+'.stats()')));
+        assert.ok(afterKill.kills.some(k=>/:dead$/.test(k)),'the kill is in the save');
+        assert.deepEqual(afterKill.P,before.P,'the founder is untouched');
+        // 2. Walk away, then the game is hidden: her day is saved where she stands.
+        await ev('(()=>{P.x+=7;P.z+=3;P.y=c117Gy(P.x,P.z)+.02;return 1})()');
+        for(let k=0;k<4;k++){await paint();await page.waitForTimeout(250)}
+        const here=await J('({x:+P.x.toFixed(1),z:+P.z.toFixed(1)})');
+        await page.waitForTimeout(900);
+        await ev(`(()=>{Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'));
+          delete document.visibilityState;delete document.hidden;return 1})()`);
+        const hid=await J(night),st=await J(A+'.stats()');console.log('after hiding',JSON.stringify(hid),JSON.stringify(st),here);
+        assert.ok(hid.pos&&Math.hypot(hid.pos.x-here.x,hid.pos.z-here.z)<1.5,'saved where she stood');
+        assert.deepEqual(hid.P,before.P,'the founder is still untouched');
+        assert.ok(st.hidden>=1&&st.now>=2,'hiding saved her day');
+        // 3. A plain world save during her act goes to her checkpoint.
+        const r0=st.routed;await ev('saveGame(false)');const st2=await J(A+'.stats()');
+        assert.ok(st2.routed===r0+1,'the world save was routed');assert.deepEqual((await J(night)).P,before.P);
+        assert.equal(st2.err,'');
+        console.log('PASS autosave: a kill kept, saved where she stood on hiding, founder never overwritten');
+      }else
       if(PART==='perf'){
         // Frame cost on her island, with the real render loop running (no paint gate). The CPU is slowed to stand in
         // for the weak devices: THROTTLE (default 6 on the Chromebook profile, 2 on the iPhone, 1 on desktop). The

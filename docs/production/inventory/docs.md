@@ -22,9 +22,9 @@
 | [docs/ENCOUNTER-MOTION.md](../../ENCOUNTER-MOTION.md) | 4050 |
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 17949 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 19575 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
-| [docs/IPHONE.md](../../IPHONE.md) | 7941 |
+| [docs/IPHONE.md](../../IPHONE.md) | 8964 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34139 |
 | [docs/ISLAND-PEOPLE-1495.md](../../ISLAND-PEOPLE-1495.md) | 5958 |
 | [docs/KEILAN-CHECKER.md](../../KEILAN-CHECKER.md) | 3098 |
