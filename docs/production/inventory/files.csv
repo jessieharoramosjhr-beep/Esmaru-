@@ -29,7 +29,7 @@ docs/DEV-TOOLS.md,docs,4591,a589dade1cde3f73a48d4a0a83127e4c2b0db634
 docs/ENCOUNTER-MOTION.md,docs,4050,c22808474c83910916f1566cce4978c51ed356cc
 docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-ENCOUNTER.md,docs,16551,004a741ca75b98cc73fd0327c7e443ad8c1042ae
-docs/HANDOFF-LIVE.md,docs,37217,67d68653439b7eee85a9d5e21756dd794cd7b351
+docs/HANDOFF-LIVE.md,docs,38696,ee7680f819cbfa3e07f0522ea584e2a00b756891
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
 docs/ISLAND-1495.md,docs,34139,2b06dbca6f31156aea3ca69187458fa965bb1d9e
@@ -831,12 +831,12 @@ qa/lisuna/supper.png,qa,491987,6a25a28350a7ce09bc98242b6c41113c443db7ac
 qa/lisuna/surf.png,qa,735477,ba56d72ca09c8a56541f101fa335988f13cbc59c
 qa/lisuna/warning.png,qa,556071,bfc74c1a5b7c62a37be68c1c4f259b31a6afc347
 qa/lisuna/watch.png,qa,733439,901ba405c1c1f0ce9c1a0d7e66657d4812d08a77
-qa/pale-bite/1-the-fever.png,qa,1393628,8c748e5fe8254dbf5e30afe98ee73c8de08fcffa
-qa/pale-bite/2-the-body.png,qa,1503272,192b42952143026361003cfb0bf65f51d11f03af
-qa/pale-bite/3-woke-pale.png,qa,1071881,b7b93e76e551737d62f15ed3f4007f963432e81c
+qa/pale-bite/1-the-fever.png,qa,1338299,495df9a5f82cdc94050158e90215ee4948ab0fc6
+qa/pale-bite/2-the-body.png,qa,1451127,74b2edab7e3ea4e624da54de2d977622ca6cb30e
+qa/pale-bite/3-woke-pale.png,qa,1064656,25fe9504f2f66fa42ca5f3b92763a93e79b63c20
 qa/pale-bite/4-refused.png,qa,1508862,dbeaff4111f06aec409be102790c3753a843890c
 qa/pale-bite/5-taken.png,qa,1493045,369c1c52c2f5a38c0b006d3325f21c5c419a17e2
-qa/pale-bite/6-the-choice.png,qa,1046038,19ba70f9c8af7f79ccef232e5d500f95f6757ea5
+qa/pale-bite/6-the-choice.png,qa,1019477,4e9663335782988ce02a375406c05fda6ce9701a
 qa/pale-bodies/1-feral-speaking-whole.png,qa,1394741,d2fcc31c45f578d929e4af258b9fa5f16c569da9
 qa/pale-bodies/2-after-nights.png,qa,1362214,f5d66eabe98c052ce3cba680cc325c21883e4b85
 qa/shoulder-step.png,qa,498716,0134f673d1fb6bf9bcfeebee166cd45a08cfe0fb
@@ -1232,7 +1232,7 @@ tests/npc-paths.cjs,tests,9944,238227ea9d32a954b614685789f04279701f66db
 tests/open-body.cjs,tests,5194,751f9677f18951e8be03fb5adacf4907f21abfd2
 tests/open-days.cjs,tests,2130,2bfd4b8354ccf71c5f55ba3b863d1a0b80f3b9a3
 tests/pale-approach.cjs,tests,1449,f4508bd91ddd62a435ea4e6b1408327c250644b4
-tests/pale-bite-play.cjs,tests,18444,babf4e52234144c7f490e121e6a5712d1d5301a1
+tests/pale-bite-play.cjs,tests,18992,49e61cbfd712de0477f1cd74baf8f91ea4e36b26
 tests/pale-bite.cjs,tests,14272,5f1f8592b7b20e0a26fd13366ac36f24e0c006bd
 tests/pale-bodies.cjs,tests,9061,5262594941e4764babfac46f99c57f91b07d02c4
 tests/pale-household.cjs,tests,1010,18bb2cc7b05ec6da7040f3d4a28b1dd5f08ada76

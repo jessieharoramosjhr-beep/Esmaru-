@@ -4,6 +4,17 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Crafting, 22 Dec (design started, nothing built yet)
+- Jessie: "How can we level up the crafting, both mechanically and aesthetically", then "Start writing a document on
+  this. Call it crafting", then "That one pole that they use to, like, jump from cliffs... should be an important stuff
+  to craft. And it should also be a weapon."
+- The design and the research are in `docs/CRAFTING.md` (copy of the Claude doc "Crafting", which Jessie comments on).
+- Sourced: the Tenerife museum's "Los guanches desde la arqueología" has shepherds' poles 2.5 to 3 m long with goat-horn
+  tips, for getting about on the slopes, and shorter two-pointed throwing staves (the *banot*).
+- First build when Jessie says go: the obsidian flake, then the pole (make it, leap with it, fight with it), on the pad.
+- The environment now allows the ULL, ULPGC, Tenerife museum, RAE and Journal of Lithic Studies sites (Jessie approved).
+  mdc.ulpgc.es still answers 403 to scripts; accedacris pages are a JavaScript app.
+
 ## Decision, 22 Dec: we stay on our own engine
 
 Jessie: "Let's just continue to build on our own engine then."
@@ -29,8 +40,9 @@ Jessie: "Let's just continue to build on our own engine then."
 - **To eat someone, they must be tied up first, and the eating plays out** (EAT16, `055zzzzm-eaten-alive.js`). Jessie:
   "you have to eat them alive", "Make it so that you have to tie them up and then you could eat them."
   - Only a person bound with rope can be eaten.
-  - The act: close in, the bite, the struggle against the ropes, still, black, no body left. B stops it before they go
-    still.
+  - The act follows Jessie's six-frame reference (`docs/concepts/the-cure/`): first-person hands on them, "THE CURE" bar
+    with "Feeding…", a Fever bar that drains only if they carry the cure, "B Stop", the red creeping in until it takes the
+    screen, then the empty ground and "Cure complete". B stops it before they go still.
   - The old path (med71's panel, then a 3 s black screen) never fed on the pad on 22 Dec: the bearer lived. EAT16 calls
     feedLiving71 itself.
   - Docs: PALE-BITE.md "The cure". Tests: `tests/eaten-alive.cjs` PASS; `tests/pale-bite-play.cjs` rewritten to bind and
