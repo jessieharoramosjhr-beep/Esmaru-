@@ -41,7 +41,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   // The pad does the action named, as a player does: aim, then hold Y for every action (055zzz1: a hold of 0.42 s) and
   // page through them with "Something else"; with one action only, Y does it on a tap. Reports whether the pad did it.
   const MORE = '^(More|Something else)\\b';
-  const padAct = async (re, exp, h = 1) => {
+  const padAct = async (re, exp, h = 1, keep = false) => {
     await clear(); await unscene(); await settle();
     if (exp) {
       for (let i=0;i<8;i++){
@@ -74,9 +74,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
         await page.evaluate(async m => window.__padChoose(m, '#pie'), MORE).catch(() => {}); await page.waitForTimeout(700);
       }
     }
-    if (!chose) console.log('    pad missed /' + re + '/ (aimed at ' + who + ', ' + n + ' actions, ' + JSON.stringify(why) + '); the menu showed', JSON.stringify(seen.slice(0, 30)));
+    if (!chose) console.log('    pad missed /' + re + '/ (aimed at ' + who + ', ' + n + ' actions, ' + JSON.stringify(why) + '); the menu showed', JSON.stringify(seen.slice(0, 30)), 'heed', JSON.stringify(await J(`(()=>{const t=${exp||'null'};return{who:HEED16.who&&HEED16.who.v&&HEED16.who.v.name,held:HEED16.held,err:HEED16.err,tgt:tgtEnt&&tgtEnt.v&&tgtEnt.v.name,d:t?+Math.hypot(t.x-P.x,t.z-P.z).toFixed(2):null,state:t&&t.state,flee:!!(t&&t.flee),hold:!!(t&&t.hold63),story:!!(t&&t.v&&t.v.story69)}})()`)));
     await page.waitForTimeout(900);
-    await unscene(); await settle();
+    // A choice that opens its own panel (the terrible choice) is left open for the next step: B would close it.
+    if (!(keep && chose)) { await unscene(); await settle(); }
     return chose;
   };
   const until = async (expr, ms = 15000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await J(expr) === true) return true; await page.waitForTimeout(500); } return false; };
@@ -156,7 +157,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(/^Consider feeding on/.test(acts[0] || ''), 'bitten, the one cure leads the Y list');
   ok(!acts.some(x => /blood|^Drink|^Ask .* for/.test(x)), 'nothing about blood is offered');
   await G(place(c, 0, -1.3));
-  const chose = await padAct('^Consider feeding on', E(c));
+  const chose = await padAct('^Consider feeding on', E(c), 1, true);
   await page.waitForTimeout(800); await shot('4-the-choice-to-eat');
   const went = await page.evaluate(async () => !!(await window.__padChoose('Go through with it', '#screen'))).catch(() => false);
   await until(`med71().people[id71(P)].course===null`, 20000); await page.waitForTimeout(1200);
@@ -167,7 +168,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(cured.bearerAlive === false && cured.role === 'immune' && cured.carries > 0 && cured.inf === 0, 'the bearer is dead of it; the player carries the cure now');
   await clear(); await shot('5-after');
   /* 6. Carrying the cure, the player is not taken by a new bite. */
-  ok(await J(`PALEBITE16.bite(P,'a Pale','the test')`) === false, 'a new bite does not take: the player carries the cure');
+  ok(await J(`record71(P).role==='immune'&&!record71(P).course&&PALEBITE16.bite(P,'a Pale','the test')===false`) === true, 'a new bite does not take: the player carries the cure');
 
   /* 7. Dying infected, of anything, is the canon choice */
   await clear(); await unscene();
