@@ -75,6 +75,8 @@ open questions are listed in §9; nothing there is settled here.
   - **The choice his story builds toward** (Jessie, 22 Dec): "you could help her, but it would fuck up your relationship
     ... it wouldn't look good for you ... if you want to be able to do what you need to do, it would be in your best
     interest to just leave these girls alone."
+  - **Scripted, not built:** [What Did He Say](scripts/mateo/voyage/what-did-he-say/README.md), the voyage night when Gil tells
+    him and he says nothing. New ideas in it (the left hand, the coat, the house) wait for Jessie's yes.
   - **Gil is his way up** (Jessie, 22 Dec): "helping them in any way" damages his relationship with Gil, "and Gil is gonna be
     the one who helps him advance the most in the game."
     - Any help counts, not only stopping the marriage.

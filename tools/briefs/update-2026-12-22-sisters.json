@@ -31,6 +31,10 @@
      "Jessie, 22 December: “you could help her, but it would fuck up your relationship … it would be in your best interest to just leave these girls alone.” Helping Hesa costs Mateo with Gil and the crew. Leaving her is the practical road. Helping them in any way damages him with Gil, and Gil will be the one who helps him advance the most in the game. Freeing them later, after “Yes,” stays possible at a cost. Not scripted or built."
     ],
     [
+     "Proposed: What Did He Say",
+     "A voyage memory played as Mateo. The ship’s master knew the real Don Álvaro, and Gil saves Mateo with a lie, gives him his coat and promises him a house. Then he says he is marrying Hesa, and Mateo says nothing. Script only; its new ideas wait for Jessie’s yes. docs/scripts/mateo/voyage/what-did-he-say/."
+    ],
+    [
      "Still open",
      "Whether Gil gives up the name at once or holds it over Mateo; whether helping always saves Hesa; how this sits beside the built route where Mateo marries one of the sisters."
     ],
@@ -58,6 +62,10 @@
     [
      "Gil is Mateo’s way up",
      "Jessie, 22 December: Gil will be the one who helps Mateo advance the most, and helping the sisters in any way damages that. Gil’s help has to be built first; today he mostly sells logs and keeps the name. Without it, losing him costs the player nothing."
+    ],
+    [
+     "Proposed: three silences",
+     "In What Did He Say, one speak prompt is used three times: a line he cannot finish, a table question where silence works best, and a blank prompt where Mateo tries and says nothing. Script only; its new ideas wait for Jessie’s yes. docs/scripts/mateo/voyage/what-did-he-say/."
     ],
     [
      "Status",
@@ -134,6 +142,10 @@
     [
      "Next",
      "Jessie reads the script. Then add the freed version to the same encounter, not a parallel one, and test both answers on the controller."
+    ],
+    [
+     "Second script",
+     "What Did He Say, Mateo’s side of the same silence, in the same format. No code changed. Script only; its new ideas wait for Jessie’s yes. docs/scripts/mateo/voyage/what-did-he-say/."
     ],
     [
      "Status",
