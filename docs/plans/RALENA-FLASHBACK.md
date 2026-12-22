@@ -22,9 +22,117 @@ source/main/055zzzk-birthday.js (the supper). Canon: docs/LISUNA.md section 1.
    choice (Ena, inu / You never tell me anything / silence), then Aulinai appears behind Ralena (supper doc).
    Both words pass tools/keilan/check.cjs.
 
-Also proposed and not yet confirmed by Jessie: the broken-memory edit (a repeated shot, half-second flashes of the
-supper fire, darker edges and thicker fog each time; lens and grade only, cheap on phones) and the sound pass (bare
-feet on shingle, breath, heartbeat, one blade sound, silence when the Pale arrive, the supper fire bleeding in).
+## Level 2, 22 Dec: the broken memory and the sound pass (built)
+
+[S] Jessie, 22 Dec: "keep leveling up the Ralena flashback scene". Built from the two proposals above, in the doc's order.
+- **Research.**
+  - [S] Intrusive trauma memories are mostly brief sensory fragments, felt as happening now (Ehlers & Clark 2000,
+    Behaviour Research and Therapy 38:319–345; summary: <https://pmc.ncbi.nlm.nih.gov/articles/PMC3072671>).
+  - [S] They repeat the moments of peak distress, the "hotspots" (Holmes, Grey & Young 2005, J Behav Ther Exp
+    Psychiatry 36:3–17, doi 10.1016/j.jbtep.2004.11.002; Grey & Holmes 2008 found about 80% of intrusions match a
+    hotspot).
+  - [G] So the memory repeats only her hotspot, cuts to the present once, and stays mostly in order: the seven takes
+    are the spine and are never cut.
+- **The hotspot returns.**
+  - At 38.9 s, just after "He's right there! Right there!", the blade cuts back in for half a second: the steel, the
+    raider's arm, Avela's hand going to his throat, nobody else.
+  - It is louder than the first time, and the voices and surf drop away under it.
+- **The present cuts in.**
+  - Half a second at the supper, from Ralena's seat: Lisuna's face across the fire, worried. The supper fire comes up
+    under it.
+  - When: 2.75 s after she lets go (right after her hand goes to her belly), or at 64.9 s if she fights to the end.
+  - [G] Only the player can read whose eyes these are, so Lisuna learns nothing (canon guardrail).
+- **Edges and fog close in.**
+  - Each cut darkens the edges (one fixed overlay; opacity 0 → .3 → .48 → .6 at the last look).
+  - The fog draws in (far 24 → 21.8 → 19.6 m).
+  - No post-processing pass, no canvas filter: cheap on phones.
+- **Sound.**
+  - Bare feet on shingle, one footfall per stride (`sfx/step-gravel`, onsets measured from the file).
+  - The heartbeat is now heard as well as felt: a two-beat pulse built once in Web Audio, with an upper partial so
+    phone speakers carry it.
+  - One blade sound at the cut (`sfx/blade`), and again in the hotspot.
+  - The surf falls away when the Pale come (20.5–24.5 s) and returns for the last look.
+  - The supper fire (`amb/fire`) bleeds in under the sea on the way in, in the present cut, and on the way back.
+- **Code and tests.**
+  - Code: 055zzzl (`present`, `trace().flash/level/heard/edge/far`); 055zzzk draws the present when
+    `memory.present`.
+  - `tests/ralena-memory.cjs` checks the cut order and timing on both branches, the edges and fog, the overlay's
+    removal, and the sound on a recording audio graph.
+  - PART=memory captures `memory-blade-again` and `memory-present`.
+- **Ties to the night (built).**
+  - Back at the table, as Ralena whispers "Veiso si.", her hand goes to her stomach for about 3 s (pose
+    `supperBelly16` in 055zzzk, the same reach as the memory's cradle).
+  - Watching her while she says it (gaze within about 18° for 0.8 s) saves `story.belly16`, optional so old saves load.
+  - The next afternoon (the second day's free interval, about 15:00), at home, Lisuna thinks: "“Because of you.” And her hand went to her stomach
+    when she said it. Like I was still in there." (055zzze; once, only if she watched).
+  - [G] This feeds Lisuna's misreading, that he left because of her. She still never learns what Ralena saw.
+  - Jessie to check the wording.
+  - Tests: PART=memory checks the pose and the flag; `tests/lisuna-talk.cjs` checks the thought: shown only if she
+    watched, and only once, in the free afternoon (not at dusk).
+
+## Level 3, 22 Dec: trauma on screen, the plain choice, and the night remembers it (built)
+
+[S] Jessie, 22 Dec: "use cinematic techniques to really show the trauma"; "when she's fighting back ... tap A and have
+the controller vibrate"; "you pick a button on whether or not you want to save him, or let him go. Either way, you
+can't"; "have the later scenes remember the choice"; "find ... free sound effects"; "the perpetrator basically just
+disappears"; "it's daytime, and then it randomly goes night"; "keep it time accurate".
+
+- **Research.**
+  - [S] Under extreme threat people report tunnel vision (82%), diminished sound (84%) and slow motion (62%): Artwohl
+    2002, FBI Law Enforcement Bulletin 71(10):18–24.
+  - [G] Built from that: edges that close in with her effort and pulse with her heart; her sister's and
+    brother-in-law's voices muffled while she fights; the blade hotspot in slow motion (0.4 s over 0.7 s).
+  - Film grammar, no period claim: a handheld camera that kicks on each heartbeat; a dolly zoom in the run, driven by
+    how hard you push, so the strand stretches away the harder she runs.
+  - Left out on purpose: the ringing ears of war films. That ring follows gunfire and blasts, and there is no blast on
+    this strand in about 1477.
+- **The struggle is A taps.** Each tap is a blow against their arms, a strong rumble in the hands, and an effort in her
+  voice once the last has finished. Keyboard: tap W. Touch: tap the button.
+- **The choice is plain.** From 29 s, when they have hold of her, two buttons: "Tap A · Save him" and "B · Let him go"
+  (keyboard W and S; touch, two buttons). B lets go at once. Never pressing B means she never let go: 'fought'. He dies
+  either way. A B press is latched until the next step that moves the clock, so it can never be lost.
+- **Later scenes remember it** (`story.ralena16`, already saved, optional):
+  - At supper, as before: colder face and a bitter whisper if she held on; softer and guilty if she let go.
+  - That night (055zzz6, "The crisp edge"): held on, "Mother scrubs the bowls long after they’re clean. Her knuckles
+    are white on the rim." Let go, "Mother touches my hair every time she passes, the way she did when I was small. She
+    doesn’t seem to know she’s doing it."
+  - The third morning (055zzzc): held on, "“Stay off the shore after dark.” Mother says it to the fire, not to me.
+    “Whoever calls your name.”" Let go, "“You kicked so hard, before you were born,” Mother says, out of nowhere. “I
+    never told you that.” She doesn’t say why she’s telling me now."
+  - [G] All four lines are mine; Jessie to check the wording. Lisuna sees only how her mother acts; Ralena never says
+    what happened (she blocked it out: docs/LISUNA.md section 1).
+- **Continuity fixes.**
+  - The raider no longer vanishes at 12.8 s. He walks away down the waterline at 1.15 m/s with the steel in his hand
+    until the sea fog takes him, and is drawn until he is past the fog's far edge. [G] Raiders came and went by sea.
+  - One night, start to end. The warm opening was lit as 17:00 sun; now it is the same night sky, warmed by the clay oil
+    lamp (aulin, KEILAN72) she carried down. She sets it on the sand; it burns there for the whole memory.
+  - The canoe and the lamp stay put for the whole memory (the canoe used to vanish after the opening). Both sit clear of
+    every path.
+- **Movement and staging (22 Dec, Jessie: "they're sliding"; "they're not really moving that much"; the run "gets
+  stuck. And then it like glitches"; plus a nine-frame reference board for the struggle).**
+  - Feet follow the ground: every person's gait phase advances by the distance they actually moved, at the rig's own
+    stride for that speed, backwards when they move backwards. It used to run on the clock whatever the body did.
+  - The run moves: the stick carries her down the strand, 1.3 m/s at first, tiring to about 0.25 m/s at her mark
+    (9.28 m, where her sister reaches her, clear of the Pale), still moving while you push. She used to run on the spot,
+    then jump 9 m in 2.5 s. Her body runs in slow motion, 2.6 times slower than real, like the blade ([S] Artwohl 2002,
+    time slowing); the legs match the ground, so no foot slides.
+  - The struggle, from the board: she lunges at him, her left arm straining out, her head up; her sister's husband has
+    her round the ribs from behind, his head at her shoulder; her sister hauls her right arm back with both hands; both
+    sit back into it, knees bent. They haul her back in tugs (about one every 1.6 s): each heave straightens her and drags
+    them all a step; each A tap throws her forward. Their faces play the captured fear and grief too.
+  - When she lets go, they back away steadily with her held between them, her knees gone, a hand to her belly.
+  - New shots: over her shoulder, her hand straining toward his body and the Pale over it (31 to 37 s); close on the
+    three faces (55.85 to 63.4 s). [G] The board is set in a pine wood; the memory stays on the strand (canon).
+- **Sound, all CC0** (game/audio/sfx/CREDITS.md and MANIFEST.json, reproducible from tools/audio-sources.json):
+  - sand and pebble steps for her run (replacing gravel); his steps in the wash as he walks off, fading;
+  - a recorded heartbeat (Heartbeat #1, DenisChardonnet, BigSoundBank), the synthetic one kept as fallback;
+  - goatskin creak in their grip (Leather, Vendarro, Freesound): they wear hide, the tamarco, so leather, not cloth;
+  - punches, quieter, for her fists.
+- **Tests.** `tests/ralena-memory.cjs` (taps, rumble per tap, the choice, the latched B, dolly zoom, muffling,
+  slow motion, the raider never blinking out, one night, canoe and lamp every frame, every new sound);
+  `tests/lisuna-days.cjs` (the third morning both ways); `tests/supper-controller.cjs` (the night line; its stale page
+  stub repaired); PART=memory in `tests/lisuna-cinema-play.cjs` (taps on the pad, B at 30.2 s, the choice buttons,
+  the raider in the fall and rush shots, all seven sounds).
 
 ## Audio delivered (game/audio/voice/ralena-ptsd/, see its README)
 

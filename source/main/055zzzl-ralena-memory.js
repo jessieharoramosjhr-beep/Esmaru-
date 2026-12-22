@@ -1,6 +1,42 @@
 // Ralena's private recollection. No campaign entities are spawned, killed or aged.
 // Cue offsets in seconds, measured from the head of each unmodified recording.
 // English captions are performance translations, not new Keilan dictionary entries.
+//
+// Level up, 22 Dec (docs/plans/RALENA-FLASHBACK.md, "It comes back broken" and "Sound"; Jessie: "keep leveling up the
+// Ralena flashback scene"). It returns the way a trauma memory does, not like a film:
+// - [S] Intrusive trauma memories are mostly brief sensory fragments, felt as happening now (Ehlers & Clark 2000,
+//   Behaviour Research and Therapy 38:319-345), and they repeat the moments of peak distress, the "hotspots"
+//   (Holmes, Grey & Young 2005, J Behav Ther Exp Psychiatry 36:3-17, doi 10.1016/j.jbtep.2004.11.002).
+// - [G] So the blade, her hotspot, cuts back in once while she fights (half a second, louder than it was), and the
+//   present cuts in once: her daughter's face across the supper fire, seen from Ralena's seat (055zzzk draws it),
+//   right after she lets go, or late in the struggle if she never does. Each cut darkens the edges and thickens the fog.
+// - Sound: bare feet on shingle with each stride, a heartbeat you can hear as well as feel, one blade sound, the surf
+//   falling away when the Pale come, and the supper fire bleeding in under the surf on the way in and out.
+// Cost: one fixed overlay (opacity changes only), the fog distance, and short buffer sounds on events. Nothing per frame.
+//
+// Level 3, 22 Dec (Jessie: "use cinematic techniques to really show the trauma ... when she's fighting back the player
+// has to tap A and have the controller vibrate"; "I like all these ideas, do all of them").
+// - [S] Under extreme threat people report tunnel vision, muffled or lost sound ("auditory exclusion") and time slowing
+//   (Artwohl 2002, "Perceptual and memory distortion during officer-involved shootings", FBI Law Enforcement Bulletin
+//   71(10):18-24: tunnel vision 82%, diminished sound 84%, slow motion 62%). Film borrows the same three:
+//   [S] the muffled world and ringing ears after the blast in Saving Private Ryan (sound designer Gary Rydstrom), the
+//   dolly zoom (Vertigo, Jaws) for a world stretching away, and handheld camera for panic.
+// - Built from those, cheaply: a handheld shake that kicks on each heartbeat; a dolly zoom in the run, driven by how
+//   hard you push, so Avela slides away the harder she runs; edges that close in with her effort and pulse with her
+//   heart; her sister's and brother-in-law's voices muffled while she fights, coming back clear when she stops; the
+//   blade hotspot in slow motion.
+// - Movement (Jessie, 22 Dec: sliding, a run that sticks then jumps, bodies that barely move): feet follow the ground,
+//   the run moves with the stick in slow motion, and the struggle is staged from Jessie's reference board.
+// - No ringing ears (Jessie, 22 Dec: keep it true to the time). That film ring follows gunfire and blasts; there is no
+//   blast on this strand. The muffling stays: it is what the stress studies report.
+// - Sound sources, all CC0 (game/audio/sfx/CREDITS.md): sand and pebble steps, steps in the wash, a recorded heartbeat
+//   (Heartbeat #1, DenisChardonnet, BigSoundBank), goatskin creak in their grip (Leather, Vendarro, Freesound),
+//   punches for her fists. They wear hide (the tamarco, docs/LISUNA.md section 2), so the grip is leather, not cloth.
+// - The struggle is A taps: every tap is a blow against their arms, a heavy rumble in the hands, and an effort in her
+//   voice when the last one has finished. Keyboard: tap W. Touch: tap.
+// - The choice is plain (Jessie: "you pick a button on whether or not you want to save him, or let him go. Either way,
+//   you can't."). From 29 s, when they have hold of her, two buttons: tap A, Save him; B, Let him go. B lets go at once.
+//   Never pressing B means she never let go: 'fought'. He dies either way. story.ralena16 keeps it for later scenes.
 HH.ralenaMemory=(()=>{
   const clips=[
     ['01-ralena-witnessing',12.51,'Ralena',[[.2,'Avela?'],[2.15,'No. No…'],[4.92,'Avela!'],[6.94,'No!'],[8.33,'Avela! Avela!']]],
@@ -14,14 +50,25 @@ HH.ralenaMemory=(()=>{
   const {sin,cos,PI,hypot,abs}=Math;
   const smooth=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
   const ramp=(v,l,h)=>smooth((v-l)/(h-l));
+  const running16=t=>t>=11.65&&t<69;   // the run and the struggle: her body at full effort
   const steel={m:'steel16',hand:'r',rot:[1.48,0,0]};
   const recoil=[.25,-.55,.36,-.49],knees=[.43,-2.07,1.32,-1.79],kick=new Float32Array(4);
   const amber=[1,.63,.34],sky=[.53,.71,1];
   // Only one recollection is on stage. Pose callbacks run after the cast is submitted.
-  const gesture={force:0,rest:0,tap:0};
+  const gesture={force:0,rest:0,tap:0,heave:0};
   function cradle(A,k){
     A.ra+=(.28-A.ra)*k;A.rf+=(1.64-A.rf)*k;A.rz+=(-.93-A.rz)*k;
     A.T1[0]-=.09*k;A.H1[0]-=.21*k;
+  }
+  // Legs between a braced stance and the walk cycle (rig97Write's own walk legs: thigh = +-sw, shin = kl/kr), then a
+  // sag. w is the weight of the brace (0 = the walk cycle carries the legs); s the weight of the sag.
+  const legBuf=new Float32Array(4);
+  function blendLegs(A,a0,a1,a2,a3,w,s0,s1,s2,s3,s){
+    const k=A.skirtLong??1,sw=A.sw||0;
+    const w0=sw*k,w1=(A.kl??0)*k,w2=-sw*k,w3=(A.kr??0)*k;
+    legBuf[0]=w0+(a0-w0)*w;legBuf[1]=w1+(a1-w1)*w;legBuf[2]=w2+(a2-w2)*w;legBuf[3]=w3+(a3-w3)*w;
+    if(s>0){legBuf[0]+=(s0-legBuf[0])*s;legBuf[1]+=(s1-legBuf[1])*s;legBuf[2]+=(s2-legBuf[2])*s;legBuf[3]+=(s3-legBuf[3])*s}
+    A.legs=legBuf;
   }
   Object.assign(C117_POSE,{
     expecting16(A,D,t){
@@ -54,23 +101,47 @@ HH.ralenaMemory=(()=>{
       if(k>.3)A.legs=knees;
       if(fall>.98)C117_POSE.lie(A,D);
     },
+    // The struggle, staged from Jessie's reference board (22 Dec, nine frames): she lunges at him, one arm straining
+    // out toward his body, fingers spread; her sister's husband has her round the ribs from behind, his head beside
+    // hers; her sister hauls her other arm back with both hands; both of them sit back into it, knees bent, feet dug
+    // in. Each heave of theirs straightens her and drags her a step; each blow of hers throws her forward again. When
+    // she lets go she sags back into their arms, knees gone, one hand to her belly. (Jessie, 22 Dec: "it looks so
+    // unnatural"; "they're not really moving that much".) Legs: braced, and stumbling back on the walk cycle (stepped
+    // by the ground covered, see put) while a heave drags them.
+    // Rig signs: lz > 0 brings the left arm in across the body, rz < 0 the right; the opposite spreads them.
     wrench16(A,D,t){
-      // The reach, leg extension and recoil come in separate waves of effort.
-      const k=ramp(t,26.3,29.7),effort=k*gesture.force*(1-ramp(t,69,73)),p=t*6.73+sin(t*2.8);
-      const left=Math.max(0,sin(p))*effort,right=Math.max(0,-sin(p))*effort;
-      A.P0[0]=D.legLen-.17*k+.061*effort*sin(2*p);A.T1[0]=-.36+.21*k+.16*effort*sin(p);
-      A.T1[2]=effort*.18*sin(p*.61);A.H1[0]=.16-.26*ramp(t,69,81)+.09*effort*cos(p);
-      A.la=1.24+.27*left;A.lf=.48+.47*right;A.lz=-.36;
-      A.ra=1.35+.45*right-.51*ramp(t,65,81);A.rf=.41+.39*left;A.rz=.27;
-      A.la*=1-.75*gesture.rest;A.lf+=.45*gesture.rest;
+      const k=ramp(t,26.3,29.7),end=1-ramp(t,69,73),rest=gesture.rest*k,live=k*(1-gesture.rest)*end;
+      const effort=k*gesture.force*end,p=t*6.73+sin(t*2.8),heave=gesture.heave*live;
+      const left=Math.max(0,sin(p))*effort,right=Math.max(0,-sin(p))*effort,shake=sin(t*23)*live;
+      const lean=(.58+.2*effort)*live-.3*heave;
+      A.P0[0]=D.legLen-.1*live-.06*heave-.15*rest+.05*effort*sin(2*p);
+      A.T1[0]=-.05-lean+.24*rest;
+      A.T1[1]=.18*live+.1*effort*sin(p*.5);
+      A.T1[2]=.14*effort*sin(p*.61)+.035*sin(t*9.7)*live;
+      A.H1[0]=.1+.72*lean-.34*rest-.26*ramp(t,69,81)*(1-gesture.rest)+.07*effort*cos(p);
+      A.H1[1]=-.12*live+.2*rest;A.H1[2]=.08*effort*sin(p*.7)+.16*rest;
+      A.la=(1.95-.4*gesture.heave+.1*left+.03*shake)*live+.3*(1-k);   // stays aimed at him as they straighten herA.lf=.12+.35*heave+.25*(1-k);A.lz=.1;
+      A.ra=-.34*live+.2*(1-k);A.rf=.28+.2*heave;A.rz=.3;
+      A.la+=(.22-A.la)*gesture.rest;A.lf+=(.35-A.lf)*gesture.rest;   // the reaching arm falls
       cradle(A,gesture.rest);
-      kick[0]=.39+1.03*left;kick[1]=-.85+.55*left;kick[2]=.55+.92*right;kick[3]=-1.05+.82*right;A.legs=kick;
+      blendLegs(A,.62+.25*left,-.5+.2*left,-.28+.3*right,-.3-.35*right,live*(1-.85*gesture.heave),0,0,0,0,0);
+      if(rest>0){legBuf[1]-=.38*rest*end;legBuf[3]-=.38*rest*end;legBuf[0]+=.12*rest*end;legBuf[2]+=.12*rest*end}   // knees gone
     },
-    holdLeft16(A,D,t){
-      A.T1[0]=-.21;A.ra=.88+.23*gesture.tap;A.rf=.89-.32*gesture.tap;A.rz=-.32;A.la=.75;A.lf=.8;A.lz=.49;A.H1[1]=-.45;
+    // Her sister, at her right, both hands round her right forearm, pulling it back; she sits back into each heave.
+    pullArm16(A,D,t){
+      const h=gesture.heave,j=gesture.force*sin(t*6.73);
+      A.P0[0]=D.legLen-.06-.1*h;A.T1[0]=-.12+.38*h;A.T1[1]=-.12+.06*j;A.T1[2]=.06*j;
+      A.la=.72-.12*h+.23*gesture.tap;A.lf=.62-.25*h;A.lz=-.1;A.ra=.82-.14*h;A.rf=.74-.28*h;A.rz=-.18;
+      A.H1[1]=-.32+.1*sin(t*1.9);A.H1[0]=.12+.04*sin(t*5.1);A.H1[2]=-.06;
+      blendLegs(A,.38,-.5,-.38,-.18,1-.85*h,0,0,0,0,0);
     },
-    holdRight16(A,D,t){
-      A.T1[0]=-.26;A.la=.89;A.lf=.94;A.lz=.39;A.ra=.73;A.rf=.79;A.rz=-.47;A.H1[1]=.48;
+    // Her sister's husband, behind her, arms locked round her ribs, his head at her shoulder; weight back on each heave.
+    hug16(A,D,t){
+      const h=gesture.heave,j=gesture.force*sin(t*6.73+1);
+      A.P0[0]=D.legLen-.1-.08*h;A.T1[0]=-.32+.3*h;A.T1[2]=-.05*j;
+      A.la=.86;A.lf=.95;A.lz=.5;A.ra=.86;A.rf=.95;A.rz=-.5;
+      A.H1[1]=.32;A.H1[0]=-.15+.05*h;A.H1[2]=.06*sin(t*1.3);
+      blendLegs(A,.18,-.5,-.45,-.22,1-.85*h,0,0,0,0,0);
     },
     hunger16(A,D,t){
       C117_POSE.kneel(A,D);A.T1[0]=-.82-.21*sin(t*3);A.H1[0]=-.44;
@@ -131,6 +202,11 @@ HH.ralenaMemory=(()=>{
     const sea=island.site.sea,u=-sea[0],v=-sea[1];
     return {x:land.x+u*6.1,z:land.z+v*6.1,u,v,a:Math.atan2(u,v),base:land.y};
   }
+  // Footfalls in step-gravel.mp3 (onsets measured from the file), one per stride.
+  // Step onsets in the CC0 recordings (game/audio/sfx/CREDITS.md), measured at 18 dB under the peak, less 20 ms.
+  const STEPS=[.44,.88,1.33,1.8],WASH=[.42,.87,1.33,1.79],BLOWS=[.01,.57,1.13,1.69],HIDE=[0,.46,.92,1.38,1.84,2.3];
+  const BLADE_AGAIN=38.9;            // just after "He's right there! Right there!" (take 04 at 7.66 s)
+  const FLASH=.7,PRESENT=.55,EDGE=[0,.3,.48,.6];
   const extras=['08-ralena-hum','09-ralena-gasp','10-ralena-run-breath','11-ralena-struggle','12-ralena-give-in','13-avela-laugh','ralena_supper_whisper','ralena_supper_whisper_soft'];
   // Natural breaks in take 11. The voice never starts midway through an effort.
   const pushes=[.12,1.26,2.10,3.19,4.21,6.43,7.03];
@@ -139,28 +215,91 @@ HH.ralenaMemory=(()=>{
     let set,clock=0,index=-1,local=0,started=false,finished=false,closed=false,source,anchor,startedAt,spoken=0,caption='',shot='',error='';
     let prelude=6,drive=0,stride=0,force=0,stillFor=0,released=-1,pushed=false,nextBeat=0,beats=0,
         efforts=0,breathing=false,whisper='',played=0,skipped=false;
-    const layers=[],active=new Set();
-    function sound(i,gain=1,offset=0,length=0){
-      if(document.hidden||!S.volume||!layers[i]||AC.state!=='running')return;
+    // The broken memory: flash is '' | 'blade' | 'present'; level counts the cuts so far (edges and fog).
+    let flash='',level=0,lastStep=0,heard=0,bus=null,fireNode=null,fireGain=null,heart=null,vig=null,vigV=-1,vigCut=false;
+    // Level 3: taps against their arms, the heartbeat kick, the dolly zoom, the muffled world.
+    let runDist=0,runV=0,runLook=0;   // metres she has covered on the strand, her speed, the gait the rig is shown
+    let energy=0,taps=0,idle=0,effortUntil=0,aWas=false,bWas=false,tapLatch=false,letLatch=false,beatAt=-9,dolly=0,lp=null,muffle=20000,edgeBase=0;
+    const layers=[],fx=[],active=new Set();
+    // Sand and pebbles under her feet (the strand), his steps in the wash as he walks off, her blows on their arms.
+    // A recorded heartbeat (the synthetic one is the fallback), and goatskin creaking in their grip: they wear hide.
+    const FX=['sfx/step-sand','sfx/blade','amb/fire','sfx/heart',null,'sfx/step-water','sfx/fist-variants','sfx/leather-grab'];
+    function emit(buf,gain,offset,length,rate,out){
+      if(document.hidden||!S.volume||!buf||AC.state!=='running')return;
       const node=AC.createBufferSource(),vol=AC.createGain();
-      vol.gain.value=gain;node.buffer=layers[i];node.connect(vol);vol.connect(master);
+      vol.gain.value=gain;node.buffer=buf;if(rate)node.playbackRate.value=rate;node.connect(vol);vol.connect(out===true?master:out||bus||master);   // true: past the voice bus
       node.onended=()=>{active.delete(node);node.disconnect();vol.disconnect()};
-      active.add(node);played|=1<<i;
+      active.add(node);
       if(length)node.start(0,offset,length);else node.start(0,offset);
       return node;
     }
-    function stopLayers(){for(const node of active)node.stop();active.clear();breathing=false}
+    function sound(i,gain=1,offset=0,length=0){
+      const node=emit(layers[i],gain,offset,length);
+      if(node)played|=1<<i;
+      return node;
+    }
+    // fx bits in `heard`: 1 step, 2 blade, 4 fire, 8 heart, 32 his steps in the wash, 64 her blows, 128 hide in their grip.
+    function effect(i,gain,offset=0,length=0,rate=0){
+      const node=emit(i===3?fx[3]||heart:fx[i],gain,offset,length,rate,true);
+      if(node)heard|=1<<i;
+      return node;
+    }
+    function stopLayers(){for(const node of active)node.stop();active.clear();breathing=false;fireNode=null}
+    function duck(v){if(bus&&Math.abs(bus.gain.value-v)>.01)bus.gain.setTargetAtTime(v,AC.currentTime,.025)}
+    // Auditory exclusion: the voices on the bus lose their top end. Written only when the target changes.
+    function hear(hz){if(lp&&hz!==muffle){muffle=hz;lp.frequency.setTargetAtTime(hz,AC.currentTime,hz<20000?.08:.25)}}
+
+    // A low two-beat pulse with an upper partial, so phone speakers carry it too. Built once.
+    function heartBuffer(){
+      const rate=AC.sampleRate,n=Math.round(rate*.46),b=AC.createBuffer(1,n,rate),d=b.getChannelData(0);
+      for(const [at,f,a] of [[0,54,1],[.17,46,.72]]){
+        const s0=Math.round(at*rate);
+        for(let j=0;j<n-s0;j++){const t=j/rate,e=a*Math.exp(-t*24)*(1-Math.exp(-t*380));d[s0+j]+=e*(Math.sin(2*PI*f*t)+.38*Math.sin(2*PI*f*2.1*t))}
+      }
+      return b;
+    }
     function prime(){
       if(!S.volume||closed||layers.length)return;
       audioInit();if(!AC||typeof AC.createGain!=='function')return;
       layers.length=extras.length;
+      try{
+        bus=AC.createGain();fireGain=AC.createGain();fireGain.gain.value=0;fireGain.connect(master);
+        if(typeof AC.createBiquadFilter==='function'){lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=20000;lp.Q.value=.5;bus.connect(lp);lp.connect(master)}
+        else bus.connect(master);
+        if(typeof AC.createBuffer==='function')heart=heartBuffer();
+      }catch(e){bus=fireGain=lp=null;error=e.message}
       for(const [i,name] of extras.entries()){
         fetch('audio/voice/ralena-ptsd/'+name+'.mp3').then(r=>{
           if(!r.ok)throw Error(name+' HTTP '+r.status);
           return r.arrayBuffer();
         }).then(a=>AC.decodeAudioData(a)).then(buf=>{if(!closed)layers[i]=buf}).catch(e=>{error=e.message});
       }
+      for(const [i,name] of FX.entries()){
+        if(!name)continue;
+        fetch('audio/'+name+'.mp3').then(r=>{
+          if(!r.ok)throw Error(name+' HTTP '+r.status);
+          return r.arrayBuffer();
+        }).then(a=>AC.decodeAudioData(a)).then(buf=>{if(!closed)fx[i]=buf}).catch(e=>{error=e.message});
+      }
     }
+    // The supper fire under the surf: on the way in, in the present flash, and on the way back.
+    function fireLevel(v){
+      if(!fireGain)return;
+      if(v>.004&&!fireNode&&fx[2]&&!document.hidden&&AC.state==='running'){fireNode=emit(fx[2],1,0,0,0,fireGain);if(fireNode){fireNode.loop=true;heard|=4}}
+      if(Math.abs(fireGain.gain.value-v)>.004)fireGain.gain.value=v;
+    }
+    // One fixed overlay: the edges darken with each cut. Not a div: body.lisuna16>div is hidden (055zzz6).
+    function edges(v,instant){
+      if(!vig){
+        vig=document.createElement('section');vig.id='ralena16edge';
+        vig.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:5;opacity:0;'+
+          'background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 38%,rgba(4,6,10,.94) 100%)';
+        document.body.appendChild(vig);
+      }
+      if(v===vigV&&instant===vigCut)return;vigV=v;vigCut=instant;
+      vig.style.transition=instant?'none':'opacity .22s ease';vig.style.opacity=String(v);
+    }
+    function dropEdges(){if(vig){vig.remove();vig=null;vigV=-1}}
     function whisperAtTable(){
       const hard=released<0&&!skipped;
       whisper=hard?'bitter':'guilty';sound(hard?6:7);
@@ -171,38 +310,68 @@ HH.ralenaMemory=(()=>{
     function perform(old,g){
       const t=clock,dt=Math.max(0,t-old);
       if(!dt)return;
+      const tapped=tapLatch,letGo=letLatch;tapLatch=letLatch=false;
+      if(old<3.86&&t>=3.86)effect(1,.42);     // one sound for the blade
       if(old<4.15&&t>=4.15)sound(1,.68);
+      // His steps in the wash as he walks away, fading. Unhurried.
+      if(t>=5.9&&t<12.6){
+        const n=Math.floor((t-5.9)/.62);
+        if(Math.floor((old-5.9)/.62)<n||old<5.9)effect(5,.2*(1-(t-5.9)/7.2),WASH[n%4],.32,.94);
+      }
       const running=t>=11.65&&t<24.4,resist=t>=25&&t<69&&released<0;
-      const k=running||resist?drive:0;
+      // The struggle is A taps: each one a blow against their arms, felt in the hands.
+      if(resist&&tapped){
+        energy=Math.min(1.25,energy+.34);taps++;idle=0;pulse(g,.62,150);
+        effect(7,.2+.2*Math.min(1,energy),HIDE[taps%6],.4,.9+.05*(taps*3%4));         // their grip on her goatskin
+        effect(6,.07+.1*Math.min(1,energy),BLOWS[taps%4],.36,.82+.06*(taps*5%4));   // her fists on their arms
+        if(t>=effortUntil){
+          const i=efforts++%6,len=pushes[i+1]-pushes[i];
+          sound(3,.32+.4*Math.min(1,energy),pushes[i],len);effortUntil=t+len*.8;
+        }
+      }
+      energy*=Math.exp(-dt*1.6);
+      const k=running?drive:resist?Math.min(1,energy):0;
       force+=(k-force)*(1-Math.exp(-dt*7));
+      // She moves when you push (Jessie, 22 Dec: it "gets stuck. And then it like glitches"). She used to run on the
+      // spot and then jump 9 m in 2.5 s. Now the stick carries her down the strand: 1.3 m/s at first, tiring to about
+      // 0.5 m/s as she nears him (soft sand, eight months gone, and in a nightmare the gap never closes), but she never
+      // stops while you push. Her body runs in slow motion, 2.6 times slower than real, like the blade (Artwohl 2002,
+      // time slowing [S]): the rig is shown a run of 2.6 times her speed and the gait phase follows the ground at that
+      // gait's stride, so no foot slides. As she tires the run sinks into stumbling steps. From 22.9 s her sister is
+      // coming; she stumbles on by herself until the grab at 25.4 s, wherever she has got to.
+      if(t>=11.65&&t<25.4){
+        // She never passes her mark (9.28 m, where her sister reaches her, clear of the Pale round him): with full push
+        // she gets there as the run ends, at about 0.25 m/s; without it she covers about 2 m.
+        const room=Math.max(0,1-runDist/9.6);
+        let v=running?1.3*force*Math.sqrt(room):0;
+        if(t>=22.9)v=Math.max(v,.9*room*(1-ramp(t,24.6,25.4)));
+        runV=v;runLook=2.6*v;
+        const ds=Math.min(v*dt,9.28-runDist);runDist+=ds;
+        stride+=ds*(typeof gait99StrideK==='function'?gait99StrideK(runLook):2.6);
+      }else runV=runLook=0;
       if(running){
-        stride+=dt*force*13.7;
+        // Bare feet on shingle: a footfall each half cycle of the stride.
+        const foot=Math.floor(stride/PI);
+        if(foot>lastStep){lastStep=foot;if(force>.15)effect(0,.2+.36*force,STEPS[foot%4],.3,.9+.05*(foot*7%5))}
         if(force>.21&&!breathing){
           breathing=sound(2,.48);if(breathing)breathing.loop=true;
         }
       }
       if(breathing&&(!running||force<.15)){breathing.stop();breathing=false}
       if((running||resist)&&t>=nextBeat){
-        nextBeat=t+.74-.27*force;beats++;pulse(g,.09+.27*force,72);
+        nextBeat=t+.74-.27*force;beats++;beatAt=t;pulse(g,.09+.27*force,72);effect(3,.2+.42*force);
       }
+      // The choice, from 29 s: B lets him go. Taps and silence both keep her holding on.
       if(resist){
-        if(k>.22){
-          stillFor=0;
-          if(!pushed){
-            const i=efforts++%6;
-            sound(3,.28+.46*k,pushes[i],pushes[i+1]-pushes[i]);
-            pulse(g,.36*k,115);
-          }
-        }else if(t>=29){
-          stillFor+=dt;
-          if(stillFor>=1.65){released=t;sound(4,.66);pulse(g,.2,58)}
-        }
-        pushed=k>.22;
+        idle=tapped?0:idle+dt;stillFor=idle;
+        if(t>=29&&letGo){released=t;sound(4,.66);pulse(g,.2,58)}
       }
+      // The harder she runs, the further the strand stretches (the rush shot's dolly zoom).
+      if(t>=18.62&&t<22.9)dolly=Math.min(1,dolly+dt*force*.42);
       if(released>=0&&old<released+.37&&t>=released+.37)pulse(g,.2,58);
     }
     const make=(who,dna,age)=>{
-      const a={who,dna,age,x:0,y:0,z:0,yaw:0,anim:0,mvf:0,spd:0,k:0,seed:people.length*.71};
+      const a={who,dna,age,x:0,y:0,z:0,yaw:0,anim:0,mvf:0,spd:0,k:0,seed:people.length*.71,ph16:0,d16:-9,v16:0};
       people.push(a);return a;
     };
     const islandWear=(dna,age,married=true)=>Object.assign(dna,{islandBorn115:true,hhOriginalWear:true,hhOriginalMarried:married,
@@ -257,7 +426,7 @@ HH.ralenaMemory=(()=>{
     function play(){
       silence();
       if(document.hidden||!S.volume||!voices[index]||!master||AC.state!=='running')return;
-      source=AC.createBufferSource();source.buffer=voices[index];source.connect(master);
+      source=AC.createBufferSource();source.buffer=voices[index];source.connect(bus||master);
       startedAt=AC.currentTime;anchor=local;source.start(0,local);spoken|=1<<index;
     }
     function visibility(){
@@ -269,15 +438,22 @@ HH.ralenaMemory=(()=>{
     function begin(){
       // Test harnesses may jump from preparation directly to the first shot.
       while(!set){const q=search.next();if(q.done)set=q.value}
-      started=true;prime();load(0);load(1);sound(0,.72);
+      started=true;night.marine16.far=24;prime();load(0);load(1);sound(0,.72);
       foam.x=set.x-set.u*9;foam.z=set.z-set.v*9;
       water.play().catch(()=>{});
     }
-    function step(dt,g,press=false){
+    function step(dt,g,press=false,tap=false,release=false){
       if(finished||document.hidden)return;
       drive=press?1:clamp((-(g?.axes?.[1]||0)-.18)/.82,0,1);
+      const aNow=!!(g?.buttons?.[0]?.pressed||g?.buttons?.[0]?.value>.5);
+      // Latched until a step that moves the clock: the voice clock can stand still for a step, and one press of B
+      // must never be lost on it.
+      if(tap||aNow&&!aWas)tapLatch=true;aWas=aNow;
+      const bNow=!!(g?.buttons?.[1]?.pressed||g?.buttons?.[1]?.value>.5);
+      if(release||bNow&&!bWas)letLatch=true;bWas=bNow;
       if(prelude>0){
         if(!(played&1)&&layers[0]&&prelude>4)sound(0,.72,6-prelude);
+        fireLevel(.3*(1-ramp(6-prelude,0,3.2)));   // the supper fire still under the sea, fading
         prelude=Math.max(0,prelude-dt);
         if(!(played&32)&&prelude<=4.7&&prelude>2)sound(5,.8,4.7-prelude);
         if(prelude>0)return;
@@ -293,11 +469,32 @@ HH.ralenaMemory=(()=>{
       if(local>=clips[index][1]){
         clock-=local-clips[index][1];local=0;silence();
         voices[index]=null;
-        if(++index>=clips.length){finished=true;stopLayers();water.pause();return}
+        if(++index>=clips.length){finished=true;stopLayers();water.pause();dropEdges();duck(1);flash='';return}
         load(index+1);play();
       }
       perform(lastClock,g);
-      surf.vol=.09+.1*ramp(clock,10,24)-.13*ramp(clock,73,82);
+      // The broken memory: the hotspot returns, then the present, each leaving the edges darker.
+      const t=clock,presentAt=released>=0&&released<61?released+2.75:64.9;
+      const was=flash;
+      flash=t>=BLADE_AGAIN&&t<BLADE_AGAIN+FLASH?'blade':t>=presentAt&&t<presentAt+PRESENT?'present':'';
+      level=(t>=BLADE_AGAIN+FLASH)+(t>=presentAt+PRESENT)+(t>=69.1);
+      if(flash!==was){
+        if(flash==='blade'){effect(1,.62);duck(.22)}
+        else if(flash==='present')duck(.3);
+        else duck(1);
+      }
+      // Tunnel vision: the edges close in with her effort and pulse with her heart.
+      edgeBase=EDGE[level];
+      const tunnel=flash?0:(running16(t)?.2*force:0)+.1*Math.exp(-(t-beatAt)*6)*(t<69?1:0);
+      edges(flash==='blade'?.78:flash==='present'?0:Math.round(Math.min(.86,edgeBase+tunnel)*25)/25,!!(flash||was));
+      // Auditory exclusion: while she fights, her sister's and brother-in-law's pleas go dull; they come back clear
+      // when she stops. The blade cut takes the top off everything.
+      hear(flash==='blade'?700:(index===4||index===5)&&released<0&&force>.35?1100:20000);
+      night.marine16.far=24-2.2*Math.min(level,2);
+      // When the Pale come everything goes quiet: the surf falls away until the last look.
+      const quiet=.82*ramp(t,20.5,24.5)*(1-ramp(t,67.5,71));
+      surf.vol=Math.max(0,(.09+.1*ramp(t,10,24))*(1-quiet)-.13*ramp(t,73,82))*(flash?0:1);
+      fireLevel(flash==='present'?.5:.3*ramp(t,74,81.6));
       const lines=clips[index][3];caption='';
       for(const cue of lines)if(local>=cue[0])caption=cue[1];
     }
@@ -305,14 +502,57 @@ HH.ralenaMemory=(()=>{
     function point(p,r,f,h=0){
       p.x=set.x+set.v*r-set.u*f;p.z=set.z-set.u*r-set.v*f;p.y=c117Gy(p.x,p.z)+h;
     }
-    function put(p,r,f,a,pose,speed=0){
-      point(p,r,f);p.yaw=set.a+a;p.pose=pose;p.k=clock;p.mvf=Math.min(1,speed/1.8);
-      p.spd=speed;p.anim=clock*(speed>2?12:6)+p.seed;p.talk=!!caption&&(index===2||index===5?p===sister:index===4?p===brother:p===ralena);
+    // Feet follow the ground (Jessie, 22 Dec: "they're sliding"). The walk cycle used to run on the clock whatever the
+    // body did. Now each person's gait phase advances by the distance they actually moved, at the rig's own stride for
+    // that speed, backwards when they move backwards. A cut (a jump of over 1.2 m) does not count as a step.
+    function tugged(t){
+      if(t<30)return 0;if(t>=69)return 1;
+      const q=(t-30)/1.6,tug=Math.min(1,(q-Math.floor(q))/.55);
+      return Math.min(1,(Math.floor(q)+smooth(tug))/24.4);
+    }
+    function put(p,r,f,a,pose){
+      const ox=p.x,oz=p.z;
+      point(p,r,f);p.yaw=set.a+a;p.pose=pose;p.k=clock;
+      const dx=p.x-ox,dz=p.z-oz,d=Math.hypot(dx,dz),dt=clock-p.d16;
+      if(dt>0&&dt<.3&&d<1.2){
+        p.v16+=(d/dt-p.v16)*Math.min(1,dt*9);
+        p.ph16+=(dx*sin(p.yaw)+dz*cos(p.yaw)>0?-1:1)*d*(typeof gait99StrideK==='function'?gait99StrideK(p.v16):2.6);
+      }else if(!(dt>=0&&dt<.3))p.v16=0;
+      if(dt)p.d16=clock;
+      p.spd=p.v16;p.mvf=Math.min(1,p.v16/1.2);p.anim=p.ph16+p.seed;p.talk=!!caption&&(index===2||index===5?p===sister:index===4?p===brother:p===ralena);
       C117.cast.push(p);
     }
     const eye={},still={dead:true,lid:1};
-    const morning={...night,tod:.55,sunF:.6,amb:.44,lens16:.86,marine16:{near:4,far:30,color:[.72,.53,.39]}};
-    const hull={};
+    // Their faces too (the reference: all three faces are the scene). The captured performance, sampled into a pooled
+    // object per person (no allocation per frame); the jaw is left to the voice while they speak.
+    const holdFace=[{},{}];
+    function plead(p,slot,key,time,weight){
+      const C=typeof CAPF!=='undefined'&&typeof CAPK!=='undefined'&&typeof BFACE!=='undefined'&&BFACE.cap&&CAPF[key];
+      if(!C||C.f.length<2){p.face=null;return}
+      const n=C.f.length,per=(n-1)/C.fps,ph=(time+slot*7.3)%(2*per),x=(ph<per?ph:2*per-ph)*C.fps;
+      const i=Math.min(n-2,Math.floor(x)),u=x-i,a=C.f[i],b=C.f[i+1],out=holdFace[slot];
+      for(let j=0;j<CAPK.length;j++){
+        const key=CAPK[j];
+        if(p.talk&&(key==='jaw'||key==='part'||key==='press'||key==='lipsOut'))delete out[key];
+        else out[key]=(a[j]+(b[j]-a[j])*u)*weight;
+      }
+      p.face=out;
+    }
+    // One night, start to end (Jessie, 22 Dec: the warm opening was afternoon light, then it "randomly goes night").
+    // The warmth comes from the lamp she carried down to the canoe (aulin, a clay oil lamp: KEILAN72 objects), not from
+    // the sun. She sets it on the sand and it keeps burning there through everything that follows. Built once.
+    const evening={...night,amb:.26,lens16:.86,marine16:{near:2.6,far:27,color:night.marine16.color}};
+    const hull={},lamp={},LAMP_FLAME={add:true,tint:[1,.6,.28],a:.5};
+    // The canoe and the lamp stay where they were left for the whole memory (they used to vanish after the opening).
+    // Both sit clear of every path: his walk off (+r), the Pale closing on him (landward of 6.1 m), the family behind her.
+    function drawShore(){
+      point(hull,-1.9,7.2);
+      c117Put('canoe18',c117TRS(hull.x,hull.y-.12,hull.z,set.a+PI/2));
+      point(lamp,-1,5.7);
+      c117Put('bowl16',c117TRS(lamp.x,lamp.y,lamp.z,0,0,0,.55));
+      c117Put('glow',c117TRS(lamp.x,lamp.y+.09,lamp.z,0,0,0,.14),LAMP_FLAME);
+      c117Light(lamp.x,lamp.y+.35,lamp.z,3.4,amber,1.2,true);
+    }
     function frame(h){
       const t=clock;
       for(const e of crowd)C117.hid.push(e);
@@ -322,44 +562,75 @@ HH.ralenaMemory=(()=>{
         ralena.k=father.k=u;
         HH.encounterTakes.face(father,'happy',u,.86,0);
         HH.encounterTakes.face(ralena,'happy',u,.55,0);
-        point(hull,0,6.5);
-        c117Put('canoe18',c117TRS(hull.x,hull.y-.12,hull.z,set.a+PI/2));
+        drawShore();
         lens('canoe',-.97,2.42+(S.reduce?0:.36*ramp(u,0,6)),1.29,.02,5,1.13);
-        c117Light(eye.x,eye.y+.48,eye.z,4,amber,1.16,false);
-        return morning;
+        c117Light(eye.x,eye.y+.48,eye.z,4,amber,.62,false);
+        return evening;
+      }
+      drawShore();
+      if(flash==='blade'){
+        // The hotspot, again: the steel, the arm, his hand going to his throat. Nobody else is there.
+        // In slow motion: about 0.4 s of the cut stretched over the 0.7 s flash.
+        const k=3.95+.3*clamp((t-BLADE_AGAIN)/FLASH,0,1);
+        put(ralena,0,-6.35,0,'witness16');put(father,0,6.1,PI+.18,'loss16');father.k=k;father.face=null;
+        put(raider,.09,6.37,PI+.18,'seize16');raider.k=k;raider.held=steel;
+        lens('blade',.98,4.95,1.38,0,6.1,1.42);   // closer than the first time: the hands at his throat
+        c117Light(raider.x+set.v*1.6,raider.y+1.7,raider.z-set.u*1.6,2.5,sky,.69,false);
+        c117Light(father.x-set.u*1.96,father.y+2.4,father.z-set.v*1.96,4.5,sky,1.58,false);
+        night.lens16=.56;
+        return night;
       }
       const since=released<0?-1:t-released;
       gesture.rest=ramp(since,.54,2.05);
       gesture.tap=since>=0&&since<.74?sin(since*PI/.37)**2:0;
       gesture.force=force;
-      const run=ramp(t,22.9,25.4),haul=ramp(t,30,69),reach=ramp(t,25.2,29);
-      const f=-6.35+run*9.28-haul*9.73+.28*force*reach*(1-ramp(t,69,72))-.22*gesture.rest;
-      put(ralena,0,f,0,t<11.65?'witness16':t<24.4?null:'wrench16',t>=11.65&&t<24.4?4.22*force:0);
-      if(t>=11.65&&t<24.4){ralena.anim=stride;ralena.chase16=force>.35}else ralena.chase16=false;
+      // They haul her back in tugs, about one every 1.6 s: a heave and a stumble, then a pause as she fights. (It used
+      // to be one smooth glide, which read as sliding.)
+      // Once she lets go there is nothing to fight: they back away steadily with her held between them.
+      const q=Math.max(0,t-30)/1.6,tug=Math.min(1,(q-Math.floor(q))/.55),reach=ramp(t,25.2,29);
+      let haul=tugged(t);
+      if(released>=0&&t<69){const from=Math.max(30,released),h0=tugged(from);haul=t<from?haul:h0+(1-h0)*smooth((t-from)/(69-from))}
+      gesture.heave=t>=30&&t<69&&released<0?sin(PI*tug):0;
+      const f=-6.35+runDist-haul*(runDist+.45)+.28*force*reach*(1-ramp(t,69,72))-.22*gesture.rest;
+      put(ralena,0,f,0,t<11.65?'witness16':t<24.4?null:'wrench16');
+      if(t>=11.65&&t<25.4){
+        ralena.anim=ralena.ph16=stride;ralena.spd=runLook;ralena.mvf=Math.min(1,runLook/1.8);
+      }
+      // Not the player's body: chase16 would hand her the player's own crouch and jump (055x reads P and the pad).
+      ralena.chase16=false;
       // The sand slips under her feet. Running changes the stride but never closes the gap.
       put(father,0,6.1,PI+.18,'loss16');
       HH.encounterTakes.face(ralena,t<58?'scared':'sad',t,t>4?.96:.6,0);
       if(ralena.face&&ralena.talk)ralena.face.jaw=(t>4.9&&t<73?.86:.35)*(.66+.34*sin(t*16));
       father.face=t>=7?still:null;
-      if(t<12.8){
-        const out=ramp(t,5.35,12.8);
-        put(raider,.09+out*6,6.37+out*2,PI+.18-1.49*ramp(t,5.2,6.36),t<5.76?'seize16':null,out?3:0);
-        raider.held=steel;
+      // After the blade he walks away down the waterline, unhurried, the steel still in his hand, and the sea fog takes
+      // him. (Jessie, 22 Dec: he used to vanish mid-shot at 12.8 s.) He is drawn until he is past the fog's far edge,
+      // so he never pops out of a frame. [G] Raiders came and went by sea, so he keeps to the wash.
+      {
+        const u=Math.max(0,t-5.35),d=u<1?.5*u*u:u-.5;   // eases off from standing, then a steady 1.15 m/s
+        const r=.09+1.15*d,fw=Math.min(9.3,6.37+.3*d);
+        if(r<34){
+          put(raider,r,fw,PI+.18-1.49*ramp(t,5.2,6.36),t<5.76?'seize16':null);
+          raider.held=steel;
+        }
       }
       if(t>=19.5){
-        const gap=1-reach,follow=f-.19-gap*2.8;
-        put(sister,-.33-gap*1.7,follow,-.79,t<28.1?null:'holdLeft16',gap?3.2:.82);
-        put(brother,.34+gap*1.23,follow-.08,.79,t<28.1?null:'holdRight16',gap?3.4:.93);
+        // Her sister's husband comes up behind her, her sister at her right (the reference board).
+        const gap=1-reach,follow=f-gap*2.8;
+        put(brother,.03+gap*.9,follow-.36,-.06,t<28.1?null:'hug16');
+        put(sister,.43+gap*1.5,follow-.08,.95*reach,t<28.1?null:'pullArm16');
+        plead(sister,0,t<58?'scared':'sad',t,.9);plead(brother,1,'scared',t,.7);
       }
       if(t>=19.7)for(let i=0;i<pale.length;i++){
         const p=pale[i],angle=i*1.27,r=.66*cos(angle),d=.65*sin(angle),u=clamp((t-20-i*1.31)/6.7,0,1);
         // Enter along the strand, parallel to the surf.
         const x=(i%2?1:-1)*(6.3+i*.59)*(1-u)+r,z=6.1+d-(1-u)*(.49+i*.62);
         p.pale.ph=t*9+i;p.pale.act.t=t+i;
-        put(p,x,z,c117Yaw(-x,6.1-z),u>=1?'hunger16':null,u<1?3.8:0);
+        put(p,x,z,c117Yaw(-x,6.1-z),u>=1?'hunger16':null);
         if(u>=1)p.k=t+i*1.6;
       }
       function lens(name,x,z,height,r,d,y){
+        if(name==='rush')z-=.81-1.0*smooth(dolly);   // dolly in on her shoulder while the lens widens (below)
         shot=name;point(eye,x,z,height);point(target,r,d,y);
         if(name==='rush'||name==='fall'){
           // Sight a line just over the crest, keeping her shoulder in frame.
@@ -371,6 +642,13 @@ HH.ralenaMemory=(()=>{
             floor=Math.max(floor,(ground+.14-u*target.y)/(1-u));
           }
           eye.y=Math.min(eye.y+1.6,floor);
+        }
+        // Handheld: a breathing drift, harder with her effort, kicked down on each heartbeat. The target moves less
+        // than the eye, so it reads as a hand holding the camera, not the world shaking.
+        if(!S.reduce&&name!=='canoe'){
+          const a=.005+(running16(t)?.03*force:0)+(flash==='blade'?.016:0),kick=-.03*Math.exp(-(t-beatAt)*14)*(t<69?1:0);
+          const ox=a*(sin(t*11.3)+.5*sin(t*23.7)),oy=a*.7*sin(t*13.9+1)+kick,oz=a*.6*sin(t*9.1+2);
+          eye.x+=ox;eye.y+=oy;eye.z+=oz;target.x+=.55*ox;target.y+=.55*oy;target.z+=.55*oz;
         }
         h.camera(eye.x,eye.y,eye.z,target);
       }
@@ -385,10 +663,12 @@ HH.ralenaMemory=(()=>{
       else if(t<22.9)lens('rush',-.57,f-1.39,1.83+.028*guide*force*sin(stride*2),0,6.1,.44);
       else if(t<25.4)lens('warning',-1.64,f-1.54,1.31,-1.54,f-2.8,1.16);
       else if(t<31)lens('catch',1.66,f+1.19,1.42,0,f-.19,1.04);
-      else if(t<37)lens('reach',-.91,f+.98,1.26,0,f,1.13);
+      // Over her shoulder, her hand straining toward his body and the Pale standing over it (reference frame 7).
+      else if(t<37)lens('reach',-.64,f-.28,1.52,-.05,6.1,.5);
       else if(t<45.9)lens('struggle',-2.84,f-.54,.74,0,f,.71);
       else if(t<55.85)lens('pull',1.38,f+1.34,1.33,.26,f,1.09);
-      else if(t<63.4)lens('hold',-1.1,f+.95,1.2,-.25,f-.1,1.12);
+      // Close on the three faces, hers in front, theirs at her shoulders (reference frames 6 and 9).
+      else if(t<63.4)lens('hold',-.52,f+.98,1.36,.06,f+.18,1.3);
       else if(t<69.1)lens('retreat',2.24,f-1.54,1.38,0,f,.84);
       else if(t<73.2)lens('last look',.2,f+.19,1.42,.05,6.1,.56);
       else lens('return',.19,f+1.15-.36*guide*ramp(t,73.2,81.9),1.18,0,f,1.13);
@@ -399,19 +679,27 @@ HH.ralenaMemory=(()=>{
       if(t>=5.4)c117Light(eye.x,eye.y+.6,eye.z,3.6,amber,.26,false);
       // Narrow only the distant recognition shots, then go back to the player's
       // normal field of view. The look offset survives cuts.
-      night.lens16=t<2.65?.46:shot==='rush'?.72:t>=69.1&&t<73.2?.68:1;
+      // The rush: subject size held (distance × lens constant) while the strand behind him stretches away.
+      night.lens16=t<2.65?.46:shot==='rush'?.45+.38*smooth(dolly):t>=69.1&&t<73.2?.68:1;
       return night;
     }
     // Jessie, 20 Dec: a long hold of Y skips the memory. It ends as if the last take had played,
     // so the supper picks up at Ralena's refusal exactly as it does after the full memory.
-    function skip(){if(!started||finished)return;skipped=true;finished=true;index=clips.length;stopLayers();silence();water.pause();caption=''}
-    function close(){closed=true;stopLayers();layers.length=0;clearTimeout(job);water.pause();silence();document.removeEventListener('visibilitychange',visibility);voices.length=0}
+    function skip(){if(!started||finished)return;skipped=true;finished=true;index=clips.length;stopLayers();silence();water.pause();caption='';flash='';dropEdges();duck(1)}
+    function close(){closed=true;stopLayers();layers.length=0;fx.length=0;clearTimeout(job);water.pause();silence();dropEdges();document.removeEventListener('visibilitychange',visibility);voices.length=0}
     return {warm,begin,step,frame,close,skip,whisperAtTable,
       get result(){return skipped?'skipped':released<0?'fought':'yielded'},
-      get prompt(){return clock>=11.65&&clock<24.4?'Run to Avela':clock>=25&&clock<69&&released<0?'Struggle · release to let go':''},
+      get prompt(){return clock>=11.65&&clock<24.4?'Run to Avela':clock>=25&&clock<69&&released<0?(clock>=29?'Save him':'Fight them'):''},
+      // The two-button choice is open: Save him (taps) or Let him go (B).
+      get choosing(){return started&&!finished&&clock>=29&&clock<69&&released<0},
+      get tapping(){return started&&!finished&&clock>=25&&clock<69&&released<0},
       get text(){return caption},get name(){return clips[index]?.[2]},
       get active(){return started&&!finished},get started(){return started},
-      trace(){return {index,local,clock,shot,spoken,set,ready,peak,error,prelude,force,stride,efforts,released,beats,whisper,played,skipped}}};
+      // 055zzzk draws the supper from Ralena's seat while this is true (the present cutting in).
+      get present(){return started&&!finished&&flash==='present'},
+      trace(){return {runDist,runV,runLook,index,local,clock,shot,spoken,set,ready,peak,error,prelude,force,stride,efforts,released,beats,whisper,played,skipped,
+        flash,level,heard,far:night.marine16.far,edge:vig?+vig.style.opacity:-1,edgeBase,steps:lastStep,taps,energy,dolly,muffle,
+        lens:night.lens16}}};
   }
-  return {create,clips};
+  return {create,clips,gesture};   // gesture: read by the struggle poses; the pose lab sets it to pose them
 })();

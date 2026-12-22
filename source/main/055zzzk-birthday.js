@@ -54,6 +54,8 @@ HH.birthday16=(()=>{
   ];
   const standLegs=new Float32Array(4),cup={m:'cup',hand:'r',off:[0,-.035,0]};
   const seatLegs=[1.5,-1.5,1.45,-1.42],flame=[1,.43,.13],warm=[1,.54,.26];
+  // The present cutting into Ralena's memory: the supper's own light, a long lens on her daughter's face. Built once.
+  const NOW16={tod:.6,grade:'none',amb:1.24,lens16:.42};
   const ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
   C117_POSE.supper16=(a,d,k,t)=>{
     const rise=clamp(-k,0,1),item=clamp(k,0,1);
@@ -64,6 +66,12 @@ HH.birthday16=(()=>{
     a.H1[0]=-.09*item+.037*Math.sin(t*1.7);
     a.la=.66-.57*rise;a.lf=1.03-.84*rise;a.lz=-.22;
     a.ra=.84-.72*rise+.19*item;a.rf=.58+item*1.48-.39*rise;a.rz=.23-.18*item;
+  };
+  // Back at the table, as she whispers "Veiso si.", her hand goes to her stomach for a beat (k: how far).
+  // The player has just seen why (055zzzl); Lisuna only sees the gesture. Same reach as the memory's cradle.
+  C117_POSE.supperBelly16=(a,d,k,t)=>{
+    C117_POSE.supper16(a,d,0,t);
+    a.ra+=(.28-a.ra)*k;a.rf+=(1.64-a.rf)*k;a.rz+=(-.93-a.rz)*k;a.T1[0]-=.06*k;a.H1[0]-=.12*k;
   };
   C117_BUILD.table16=d=>{
     const light=[.43,.252,.125],dark=[.22,.104,.056],edge=[.62,.395,.17];
@@ -136,6 +144,8 @@ HH.birthday16=(()=>{
       #table16 b{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));font:600 12px system-ui;letter-spacing:.06em;padding:8px 12px;border-radius:5px;background:#150e0999;border:1px solid #c9b19355;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;opacity:.55;overflow:hidden}
       #table16 b::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:#f3c590}
       #table16 b.on{opacity:1}
+      #table16 #choose16{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:4%;width:92%;text-align:center}
+      #table16 #choose16 button{position:static;transform:none;margin:2px 6px;min-width:9em}
       #table16 #reply16{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:4%;width:92%;text-align:center}
       #table16 #reply16 button{position:static;transform:none;margin:2px;white-space:normal}
       #table16.answering output{bottom:max(26%,110px)}
@@ -147,16 +157,23 @@ HH.birthday16=(()=>{
     answers.id='reply16';answers.hidden=true;
     answers.innerHTML='<button>Y · Ena, inu. (Yes, Mama.)</button><button>→ · You never tell me anything.</button><button>B · Say nothing</button>';
     ui.append(answers);
+    // The choice in Ralena's memory: two buttons, as plain as the reply at the table.
+    const choose=document.createElement('div');
+    choose.id='choose16';choose.hidden=true;
+    choose.innerHTML='<button></button><button></button>';
+    ui.append(choose);
     const button=ui.querySelector('button'),by=ui.querySelector('small'),words=ui.querySelector('span');
     // Jessie, 20 Dec: hold Y for ten seconds to skip the supper to Ralena's memory, and again to skip the
     // memory. A tap of Y still talks or eats. Keyboard: hold E, Space or Enter. Touch: hold the corner chip.
     const SKIP=10,hint=ui.querySelector('b');
     let held=0,needUp=false,keyHold=false,touchHold=false,hintText='',hintP=-1;
-    let pushing=false,finger=false,whispered=false,choice='',choiceAt=0,queued='';
+    let pushing=false,finger=false,tapQueued=false,letQueued=false,whispered=false,choice='',choiceAt=0,queued='',whisperAt=-1,noticed=0;
     const options=['kind','sharp','silent'];
     for(let i=0;i<3;i++)answers.children[i].onclick=()=>{queued=options[i]};
-    button.onpointerdown=e=>{if(memory.active){finger=true;button.setPointerCapture(e.pointerId);e.stopPropagation()}};
+    button.onpointerdown=e=>{if(memory.active){finger=true;tapQueued=true;button.setPointerCapture(e.pointerId);e.stopPropagation()}};
     button.onpointerup=button.onpointercancel=button.onlostpointercapture=()=>{finger=false};
+    choose.children[0].onpointerdown=e=>{if(memory.active){tapQueued=true;e.stopPropagation()}};
+    choose.children[1].onpointerdown=e=>{if(memory.active){letQueued=true;e.stopPropagation()}};
     const reset=()=>{pushing=finger=touchHold=keyHold=false};
     addEventListener('blur',reset);
 
@@ -199,7 +216,10 @@ HH.birthday16=(()=>{
       who=id;until=time+duration;by.textContent=names[id];words.textContent=line;
     }
     function stage(h,background=false){
-      if(memory.active)return memory.frame(h);
+      if(memory.active&&!memory.present)return memory.frame(h);
+      // Ralena's memory breaks (055zzzl): half a second of the present cuts in, the table seen from her seat,
+      // her daughter's face across the fire. Lisuna learns nothing; only the player sees whose eyes these are.
+      const present=memory.active;
       const flicker=S.reduce?1:1+.05*Math.sin(time*9)+.035*Math.sin(time*23);
       c117Put('table16',c117TRS(x,y,z,0));
       c117Put('fireBig',c117TRS(fire.x,y,fire.z,time*.18,0,0,.33*flicker),{add:true,tint:flame,a:.74});
@@ -210,7 +230,7 @@ HH.birthday16=(()=>{
         const p=guest[i],off=time-p.leave,walk=clamp((off-1.2)/5,0,1);
         const px=x+p.x,pz=z+p.z,a=c117Yaw(x-px,seat.z-pz);
         c117Put('stool',c117TRS(px,y,pz,a,0,0,.9));
-        if(off>6.2)continue;
+        if(off>6.2||present&&i===0)continue;
         const away=i===1?-1:1,dx=away*walk*3.5,dz=-walk*4;
         const angry=i===0&&time>=refusal[0];
         const remembering=i===0&&asked&&!angry;
@@ -234,6 +254,10 @@ HH.birthday16=(()=>{
             c.look+=.42*ease((time-229)/2);c.tilt-=.13;
           }
           if(angry&&time>=229)HH.encounterTakes.face(c,story.ralena16==='fought'?'mad':'sad',time-229,.63,0);
+          if(angry&&whisperAt>=0){
+            const w=time-whisperAt,b=ease(w/.6)*(1-ease((w-2.6)/.7));
+            if(b>0){c.pose='supperBelly16';c.k=b}
+          }
           c117Put('cup',c117TRS(x-.205,y+.628,z-.28,.18));
         }else if(off<0)c.held=cup;
       }
@@ -247,7 +271,14 @@ HH.birthday16=(()=>{
       for(let j=taken;j<3;j++)c117Put('cake16',c117TRS(x+(j-1)*.066,y+.661+(2-j)*.024,z+.31,j,0,0,.76));
       const u=time-lastAction,lift=u<1.85?ease(u/.8)*(1-ease((u-1.12)/.73)):0;
       if(background)return;
-      c117Cast('Lisuna',x,y,seat.z,0,'supper16',{eyes16:true,k:lift,held:u<1.02?bite:null});
+      const lisuna=c117Cast('Lisuna',x,y,seat.z,0,'supper16',{eyes16:!present,k:lift,held:u<1.02?bite:null,look:present?.03:undefined});
+      if(present){
+        HH.encounterTakes.face(lisuna,'sad',time,.5,0);
+        const g0=guest[0];
+        h.camera(x+g0.x,y+1.1,z+g0.z+.14,{x,y:y+1.02,z:seat.z});
+        NOW16.tod=.572+.078*ease(time/240);
+        return NOW16;
+      }
       const ey=y+1.068+(S.reduce?0:.004*Math.sin(time*2.3))-.038*lift;
       const pan=finished?v.pan:0,pitch=(finished?v.pitch:0)-.069;
       h.camera(x+v.lean*.08,ey,seat.z-.09,{x:x+v.lean*.08-Math.sin(pan),y:ey+Math.tan(pitch),z:seat.z-.09-Math.cos(pan)});
@@ -261,13 +292,13 @@ HH.birthday16=(()=>{
     }
     function backAtTable(){
       story.ralena16=memory.result;
-      island.observeScene(v);silent=false;reset();button.hidden=true;
+      island.observeScene(v);silent=false;reset();button.hidden=true;choose.hidden=true;
       words.textContent=by.textContent='';pending=false;who=-1;
       for(const s of sounds)s.audio.play().catch(()=>{});
     }
     function replyToMother(b,prev){
       if(!whispered){
-        whispered=true;memory.whisperAtTable();
+        whispered=true;whisperAt=time;memory.whisperAtTable();
         say(0,'Veiso si.    Because of you.',3.25);
       }
       if(time<236.5)return;
@@ -287,11 +318,18 @@ HH.birthday16=(()=>{
       if(skipInput(b,dt,g))return;
       const lookDt=Math.min(.18,dt);
       if(memory.active){
-        island.observeInput(g,lookDt);memory.step(dt,g,pushing||finger);
-        const prompt=memory.prompt;
-        button.disabled=false;button.hidden=!prompt;
-        if(prompt){
-          const label=g?'↑ Left stick · '+prompt:navigator.maxTouchPoints?'Hold · '+prompt:'W · '+prompt;
+        // The run is the stick (or W, or a held finger); the struggle is taps on A (or W, or the button).
+        island.observeInput(g,lookDt);memory.step(dt,g,pushing||finger,tapQueued,letQueued);tapQueued=letQueued=false;
+        const prompt=memory.prompt,choosing=memory.choosing;
+        button.disabled=false;button.hidden=!prompt||choosing;
+        if(choose.hidden!==!choosing)choose.hidden=!choosing;
+        if(choosing){
+          const save=(g?'Tap A · ':navigator.maxTouchPoints?'Tap · ':'Tap W · ')+'Save him',go=(g?'B · ':navigator.maxTouchPoints?'':'S · ')+'Let him go';
+          if(choose.children[0].textContent!==save)choose.children[0].textContent=save;
+          if(choose.children[1].textContent!==go)choose.children[1].textContent=go;
+        }else if(prompt){
+          const label=memory.tapping?(g?'Tap A · ':navigator.maxTouchPoints?'Tap · ':'Tap W · ')+prompt:
+            g?'↑ Left stick · '+prompt:navigator.maxTouchPoints?'Hold · '+prompt:'W · '+prompt;
           if(button.textContent!==label)button.textContent=label;
         }
         if(memory.active){
@@ -332,6 +370,12 @@ HH.birthday16=(()=>{
         say(speaker,text,line===question?silenceAt-question[0]:Math.min(6.6,2.2+text.length*.051));
       }
       if(time>=233.15)replyToMother(b,prev);
+      // Watching her while she says it (the gesture, not the words) is kept: Lisuna thinks of it the next afternoon (the free interval, about 15:00).
+      if(whisperAt>=0&&!story.belly16){
+        const w=time-whisperAt;
+        if(w>=.4&&w<=3.2&&Math.abs(v.pan)<.32)noticed+=dt;
+        if(noticed>=.8)story.belly16=true;
+      }
       let best=.965;focus=-1;
       const pitch=v.pitch-.069,cp=Math.cos(pitch),fx=-Math.sin(v.pan)*cp,fz=-Math.cos(v.pan)*cp,fy=Math.sin(pitch);
       for(let i=0;i<6;i++){
@@ -376,7 +420,8 @@ HH.birthday16=(()=>{
     }
     return {step,resumeEdge,seat,look:v,get quiet(){return silent},get remembering(){return memory.active},background(h){stage(h,true)},key(e){
         if(['Enter','Space','KeyE'].includes(e.code))keyHold=true;
-        if(e.code==='KeyW'&&memory.active){pushing=true;return true}
+        if(e.code==='KeyW'&&memory.active){if(!e.repeat)tapQueued=true;pushing=true;return true}
+        if(e.code==='KeyS'&&memory.active){if(!e.repeat)letQueued=true;return true}
         if(!answers.hidden&&!e.repeat){
           if(e.code==='ArrowRight'||e.code==='KeyR')queued='sharp';
           else if(e.code==='Escape'||e.code==='KeyB')queued='silent';
@@ -385,7 +430,7 @@ HH.birthday16=(()=>{
         }
         if(!e.repeat&&['Enter','Space','KeyE'].includes(e.code)){pending=true;return true}return false},
       close(){unhook();memory.close();ui.remove();for(const sound of sounds)sound.audio.pause()},
-      trace(){return {time,focus,taken,choice,answering:!answers.hidden,ralena:story.ralena16,cue,who,asked,silent,held,skipped:!!story.birthdaySkipped,pan:v.pan,pitch:v.pitch,finished,gaze:{...gaze},memory:memory.trace(),inside:memory.active}}};
+      trace(){return {time,focus,taken,choice,answering:!answers.hidden,ralena:story.ralena16,belly:!!story.belly16,whisperAt,cue,who,asked,silent,held,skipped:!!story.birthdaySkipped,pan:v.pan,pitch:v.pitch,finished,gaze:{...gaze},memory:memory.trace(),inside:memory.active}}};
   }
   return {start,script,clearing};
 })();

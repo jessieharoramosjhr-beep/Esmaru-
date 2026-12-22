@@ -1109,7 +1109,10 @@ HH.lisunaDays=(()=>{
       const bread=HH.openBody16?.offer('breakfast',story.prep16)||'';
       const marks=story.prep16?.flags?.traces;
       const cuts=marks?.includes('notches')?'\n\nI run a nail down the leg of my stool. Two little cuts, side by side.':'';
-      scene('The third morning','Ralena',supper+bread+edge+thread+milk+whistled+translation+vigil+fold+told+lost+feet+names+cuts,'grief',[
+      // Two nights on, Ralena still carries her choice on the strand (055zzzl, story.ralena16). She never says what it was.
+      const strand=story.ralena16==='fought'?'“Stay off the shore after dark.” Mother says it to the fire, not to me. “Whoever calls your name.”\n\n':
+        story.ralena16==='yielded'?'“You kicked so hard, before you were born,” Mother says, out of nowhere. “I never told you that.” She doesn’t say why she’s telling me now.\n\n':'';
+      scene('The third morning','Ralena',strand+supper+bread+edge+thread+milk+whistled+translation+vigil+fold+told+lost+feet+names+cuts,'grief',[
         [HH.openDays16?'Step outside':'Follow the Castilian from the first landing',()=>{remember();if(HH.openDays16)free('hunt16');else encounter()}]
       ]);
     }

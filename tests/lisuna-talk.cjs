@@ -155,6 +155,17 @@ const text=w=>w.T.debug()?.cur?.[1];
   assert.ok(!f.T.shown.some(l=>/Aulinai/.test(l[2])&&!/spring/.test(l[2])),'no hint of the strand');
   console.log('PASS alone: the search, the free afternoon');
 }
+// 5b. She watched Mother's hand at "Veiso si." (055zzzk story.belly16): one thought at home in the second day's free afternoon (about 15:00), only then.
+{
+  const seen=world();seen.story.belly16=true;seen.travel('spring');seen.ctx.P.x=-40;
+  for(let t=0;t<40;t+=.1)seen.tick(.1);
+  assert.ok(seen.T.shown.some(l=>/Like I was still in there/.test(l[2])),'the gesture, remembered');
+  const not=world();not.travel('spring');not.ctx.P.x=-40;for(let t=0;t<40;t+=.1)not.tick(.1);
+  assert.ok(!not.T.shown.some(l=>/still in there/.test(l[2])),'only if she watched');
+  const dusk=world();dusk.story.belly16=true;dusk.travel('dusk');dusk.ctx.P.x=-40;for(let t=0;t<40;t+=.1)dusk.tick(.1);
+  assert.ok(!dusk.T.shown.some(l=>/still in there/.test(l[2])),'once, in the free afternoon, not at dusk');
+  console.log('PASS the second afternoon: her mother\'s hand, only if she watched');
+}
 // 6. A leg with no talk leaves nothing on.
 {
   const w=world();w.travel('morning');assert.equal(w.T.on,false);w.tick(3);assert.equal(w.T.err,null);

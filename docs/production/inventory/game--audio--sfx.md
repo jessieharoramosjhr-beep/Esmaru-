@@ -4,8 +4,8 @@
 
 | Path | Bytes |
 |---|---:|
-| [game/audio/sfx/CREDITS.md](../../../game/audio/sfx/CREDITS.md) | 14991 |
-| [game/audio/sfx/MANIFEST.json](../../../game/audio/sfx/MANIFEST.json) | 79046 |
+| [game/audio/sfx/CREDITS.md](../../../game/audio/sfx/CREDITS.md) | 15545 |
+| [game/audio/sfx/MANIFEST.json](../../../game/audio/sfx/MANIFEST.json) | 82293 |
 | [game/audio/sfx/blade.mp3](../../../game/audio/sfx/blade.mp3) | 9764 |
 | [game/audio/sfx/cat.mp3](../../../game/audio/sfx/cat.mp3) | 25244 |
 | [game/audio/sfx/cattle.mp3](../../../game/audio/sfx/cattle.mp3) | 41444 |
@@ -23,12 +23,14 @@
 | [game/audio/sfx/fist-variants.mp3](../../../game/audio/sfx/fist-variants.mp3) | 23444 |
 | [game/audio/sfx/goat.mp3](../../../game/audio/sfx/goat.mp3) | 13724 |
 | [game/audio/sfx/hammer.mp3](../../../game/audio/sfx/hammer.mp3) | 23444 |
+| [game/audio/sfx/heart.mp3](../../../game/audio/sfx/heart.mp3) | 9405 |
 | [game/audio/sfx/hen.mp3](../../../game/audio/sfx/hen.mp3) | 31364 |
 | [game/audio/sfx/hoof.mp3](../../../game/audio/sfx/hoof.mp3) | 23804 |
 | [game/audio/sfx/horse-breath.mp3](../../../game/audio/sfx/horse-breath.mp3) | 8324 |
 | [game/audio/sfx/horse.mp3](../../../game/audio/sfx/horse.mp3) | 32804 |
 | [game/audio/sfx/index.html](../../../game/audio/sfx/index.html) | 28946 |
 | [game/audio/sfx/insect-buzz.mp3](../../../game/audio/sfx/insect-buzz.mp3) | 21644 |
+| [game/audio/sfx/leather-grab.mp3](../../../game/audio/sfx/leather-grab.mp3) | 28485 |
 | [game/audio/sfx/lynx.mp3](../../../game/audio/sfx/lynx.mp3) | 25604 |
 | [game/audio/sfx/metal.mp3](../../../game/audio/sfx/metal.mp3) | 11924 |
 | [game/audio/sfx/owl.mp3](../../../game/audio/sfx/owl.mp3) | 41444 |

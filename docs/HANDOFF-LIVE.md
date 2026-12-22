@@ -191,6 +191,56 @@ docs/scripts/lisuna/day-02/the-trade/ (README beats and branches, dialogue sheet
   - the village going quiet;
   - Ralena's hum.
 
+## Ralena's flashback, level 3, 22 Dec: BUILT (see docs/plans/RALENA-FLASHBACK.md "Level 3")
+
+- **Struggle and choice:** A taps (W, touch tap) with a rumble per tap. From 29 s, "Tap A · Save him" or
+  "B · Let him go" (S on keyboard, two touch buttons). He dies either way. `story.ralena16` = fought/yielded.
+- **Remembered later:** the night after supper (055zzz6) and the third morning (055zzzc) each have a line for each
+  choice. All [G]: Jessie to check the wording.
+- **Cinema:** handheld kick on heartbeats, a dolly zoom in the run, tunnel-vision edges, muffled voices while she
+  fights, the hotspot in slow motion. No ear-ring: it is a gunfire convention.
+- **Continuity:** the raider walks off into the fog (no longer vanishes); one night from the start (the lamplit opening
+  replaces the afternoon light); the canoe and a clay oil lamp stay on the sand.
+- **Sound, all CC0:** sand steps, wash steps, a recorded heartbeat (BigSoundBank), leather creak (Freesound), fists.
+  Credited in game/audio/sfx/CREDITS.md and MANIFEST.json, reproducible from tools/audio-sources.json, cached by sw.js.
+- **Environment:** a personal cloud environment "esmaru-" now allows bigsoundbank.com, freesound.org,
+  cdn.freesound.org and opengameart.org.
+- **Bug fixed:** inputs on a step where the voice clock stood still were dropped, which could lose a single B press.
+  They are now latched.
+- **Tests:** `tests/ralena-memory.cjs`, `tests/lisuna-days.cjs`, `tests/lisuna-talk.cjs` and
+  `tests/supper-controller.cjs` (its stale stub repaired) all PASS. PART=memory: see the commit message for the run.
+- **Movement and staging (built):** feet follow the ground (no sliding); the run moves with the stick in slow motion
+  and arrives on its mark; the struggle staged from Jessie's reference board (lunge and reach, the hold from behind,
+  the arm pulled back, tugs, faces); a steady retreat after letting go; two new shots (over the shoulder, the faces).
+- **Lisuna's arms (built):** the jump layer (055x) threw both arms up and out whenever a foot lost the ground for a
+  moment on rough terrain (at running speed, the leap pose: the "T pose" Jessie kept seeing). Now the running arms
+  carry on unless the drop lasts over 0.2 s, and the leap's arms belong to a jump the player made. Test:
+  `tests/air-arms.cjs`. The jump layer's per-frame objects are now pooled.
+- **Lisuna's hair (built):** below the ears it trails her head on a spring, bounces with her steps, drifts, and hangs
+  toward the ground when she bends (055zzz7 vertex shader, one spring per person). Test: `tests/lisuna-body.cjs`.
+
+## Ralena's flashback, level 2, 22 Dec: BUILT (see docs/plans/RALENA-FLASHBACK.md "Level 2")
+
+Jessie: "keep leveling up the Ralena flashback scene". This builds the three proposals still open in the plan.
+- **It comes back broken (055zzzl):**
+  - The blade cuts back in once (38.9 s, closer and louder).
+  - The present cuts in once, drawn by 055zzzk: Lisuna's face from Ralena's seat, 2.75 s after she lets go, or at
+    64.9 s if she fights to the end.
+  - Each cut darkens the edges (one overlay) and draws the fog in.
+- **Sound:** steps on shingle, an audible heartbeat, one blade sound, the surf falling away when the Pale come, and
+  the supper fire in and out. The voices duck under the blade cut.
+- **Ties to the night:**
+  - Ralena's hand goes to her stomach at "Veiso si."
+  - If the player watched, `story.belly16` is saved, and Lisuna thinks of it at home the next afternoon (about 15:00).
+- **Research:** Ehlers & Clark 2000; Holmes, Grey & Young 2005 (hotspots). Sources are in the plan.
+- **Tests:**
+  - `tests/ralena-memory.cjs` PASSES, including the sound graph.
+  - `tests/lisuna-talk.cjs` ALL PASS.
+  - PART=memory (desktop, fought route) PASSES: flashes at 33.4 s and 39.0 s, all four sounds, no page errors.
+  - Shots: qa/lisuna-cinema/memory-present.png, memory-blade-again.png and birthday-belly.png.
+- **Not yet run:** DEVICE=iphone and RESIST=1 replays of PART=memory with these changes.
+- **Open:** Jessie to check the morning thought's wording.
+
 ## Lisuna's voice in the opening film, 22 Dec: BUILT, tests/lisuna-opening-voice.cjs PASSES
 
 - **What it is:** Jessie's 20 ElevenLabs takes (Keilan) are in `game/lisuna-opening.mp4`, under the English captions.

@@ -100,9 +100,12 @@ HH.firstNight=(()=>{
     }
     function supper(){
       const sharp=story.supperReply16==='sharp',quiet=story.supperReply16==='silent';
-      const edge=sharp?'Mother folds the leaf over the bread. Once. Twice. I wait for her to answer. She slides it across the table without looking up.':
+      // Her choice in the memory (055zzzl, story.ralena16) stays with her after supper. Lisuna sees only how she acts.
+      const after=story.ralena16==='fought'?'Mother scrubs the bowls long after they’re clean. Her knuckles are white on the rim.\n\n':
+        story.ralena16==='yielded'?'Mother touches my hair every time she passes, the way she did when I was small. She doesn’t seem to know she’s doing it.\n\n':'';
+      const edge=after+(sharp?'Mother folds the leaf over the bread. Once. Twice. I wait for her to answer. She slides it across the table without looking up.':
         quiet?'She puts the crisp edge by my hand. I turn it over. On the underside, her thumb has left a little hollow.':
-        '“I saved you the other end.”\n\nShe’s wrapped it in a leaf. Her thumb keeps folding the same corner.';
+        '“I saved you the other end.”\n\nShe’s wrapped it in a leaf. Her thumb keeps folding the same corner.');
       scene('The crisp edge',sharp||quiet?'Lisuna':'Mother',edge,sharp?'grief':'warm',[
         ['Wrap half for Aulinai.',()=>{story.bread=true;reply()}],
         ['Give Mother the other half.',reply]

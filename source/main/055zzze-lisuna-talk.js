@@ -126,6 +126,9 @@ HH.lisunaTalk=(()=>{
       const L=live.L;
       return [
         T('Mother is grinding. She grinds when she can’t sleep, and she hasn’t slept.',{place:L.start,r:10}),
+        // She watched Mother's hand go to her stomach at "Veiso si." (055zzzk story.belly16). It feeds her
+        // misreading, that he left because of her; she never learns what Ralena saw.
+        ...(id==='spring'&&s.belly16===true?[T('“Because of you.” And her hand went to her stomach when she said it. Like I was still in there.',{place:L.start,r:14})]:[]),
         T(kept?'Not today. If Oren sees me at his wall he’ll think I’ve changed my mind.':'Tomorrow, before light. Dara said a lamp, a rope and nobody else.',{place:L.fold,r:22}),
         T('Aulinai used to put her whole face in the spring and come up laughing with her hair full of water.',{place:L.spring,r:8}),
         T(kept?'Dara’s ferry knot is on her post. Same as every day. She doesn’t know.':'Dara hasn’t tied a new knot today.',{place:L.dara,r:7}),

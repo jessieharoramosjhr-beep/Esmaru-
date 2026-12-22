@@ -12,6 +12,8 @@
    her hands); meshFor gives an empty mesh, so the native draw only poses the bones; then her parts are drawn with
    rig97Upload's bones. Two face controls from rig.py, blink and jaw, are baked as a 4-byte attribute: she blinks, and
    her jaw moves when she talks. No allocation per frame: the empty mesh records and uniforms are reused.
+   Her hair moves (22 Dec, Jessie: "she literally looks like a doll"): below the ears it trails the head on a spring,
+   bounces with her steps, drifts, and hangs toward the ground when she bends; the scalp stays put. Vertex shader only.
    Research: docs/LISUNA.md (stature 160 cm from the ULPGC skeletal study of Lanzarote women [S]; her dress [S]/[G]).
    ===================================================================================================================== */
 const LISUNA_BODY = (() => {
@@ -90,12 +92,20 @@ const LISUNA_BODY = (() => {
     const deriv = !!gl.getExtension('OES_standard_derivatives');
     prog = L116.mk0(`precision highp float;
  attribute vec3 aP,aN;attribute vec2 aUV;attribute vec4 aJ,aW,aM;
- uniform mat4 uVP;uniform vec3 uCam,uO[26];uniform vec2 uFace;uniform float uMorph;
+ uniform mat4 uVP;uniform vec3 uCam,uO[26];uniform vec2 uFace;uniform float uMorph,uHair;uniform vec4 uSway;
  varying vec3 vInjury;varying vec2 vUV;varying vec3 vN,vP;varying float vD;
  ${rig97BoneSrc()}
  void main(){vec3 p0=aP;p0.yz+=aM.xy*uFace.x*uMorph;p0.yz+=aM.zw*uFace.y*uMorph;
  mat4 A=boneAt(aJ.x),B=boneAt(aJ.y),C=boneAt(aJ.z),D=boneAt(aJ.w);
  vec4 p=(A*vec4(p0-uO[int(aJ.x+.5)],1.))*aW.x+(B*vec4(p0-uO[int(aJ.y+.5)],1.))*aW.y+(C*vec4(p0-uO[int(aJ.z+.5)],1.))*aW.z+(D*vec4(p0-uO[int(aJ.w+.5)],1.))*aW.w;
+ // Her hair moves (Jessie, 22 Dec: "it looks so stiff ... she literally looks like a doll"). Below the ears the long
+ // hair trails the head's motion on a spring (uSway.xyz, from the CPU), drifts a little, and hangs toward the ground
+ // when she bends or tips her head instead of standing out rigid. Nothing at the scalp moves.
+ if(uHair>.5){float L=max(0.,1.5-aP.y),hw=clamp(L/.38,0.,1.);hw*=hw;
+  vec3 up=normalize(boneAt(2.)[1].xyz);float g=.7*smoothstep(.2,.7,up.y);
+  vec3 sw=uSway.xyz*hw+(up-vec3(0.,1.,0.))*L*g;
+  float side=aP.x*7.;sw.x+=sin(uSway.w*1.7+aP.y*11.+side)*.007*hw;sw.z+=sin(uSway.w*1.3+aP.y*9.-side*.7)*.006*hw;
+  p.xyz+=sw;}
  vN=normalize((A*vec4(aN,0.)).xyz*aW.x+(B*vec4(aN,0.)).xyz*aW.y+(C*vec4(aN,0.)).xyz*aW.z+(D*vec4(aN,0.)).xyz*aW.w);
  // Rest coordinates of the eye and lip morphs, so the injury follows the skinned face.
  vInjury=vec3(1.-smoothstep(.24,1.,length((aP-vec3(.032,1.483,-.063))/vec3(.047,.037,.043))),
@@ -125,6 +135,26 @@ const LISUNA_BODY = (() => {
     return [blink, jaw];
   }
   let O26 = null;
+  /* the hair spring, one per person drawn with her body (no allocation per frame once each exists): the hair trails the
+     head's velocity by 45 ms on an underdamped spring, so it swings past and settles when she starts, stops or bobs */
+  const sway = new WeakMap(); api.sway = new Float32Array(3);
+  function hairSway(d, B, now) {
+    const hx = B[44], hy = B[45], hz = B[46];
+    let s = sway.get(d);
+    if (!s) { s = { x: hx, y: hy, z: hz, ox: 0, oy: 0, oz: 0, vx: 0, vy: 0, vz: 0, t: now }; sway.set(d, s); return s; }
+    let dt = now - s.t; if (dt <= 0) return s;
+    s.t = now;
+    const jump = Math.hypot(hx - s.x, hy - s.y, hz - s.z);
+    if (dt > .25 || jump > .5) { s.x = hx; s.y = hy; s.z = hz; s.ox = s.oy = s.oz = s.vx = s.vy = s.vz = 0; return s; }   /* a cut */
+    dt = Math.min(dt, .05);
+    const lag = .045, K = 55, C = 7, cap = .1;
+    const tx = -(hx - s.x) / dt * lag, ty = -(hy - s.y) / dt * lag, tz = -(hz - s.z) / dt * lag;
+    s.x = hx; s.y = hy; s.z = hz;
+    s.vx += (K * (tx - s.ox) - C * s.vx) * dt; s.vy += (K * (ty - s.oy) - C * s.vy) * dt; s.vz += (K * (tz - s.oz) - C * s.vz) * dt;
+    s.ox = Math.max(-cap, Math.min(cap, s.ox + s.vx * dt)); s.oy = Math.max(-cap * .5, Math.min(cap * .5, s.oy + s.vy * dt));
+    s.oz = Math.max(-cap, Math.min(cap, s.oz + s.vz * dt));
+    return s;
+  }
   const SAMPLE = [3, 4, 7, 8, 2, 19, 22]; api.sample = new Float32Array(21); /* a few posed joints, for the tests */
   const draw0 = drawHumanMesh;
   drawHumanMesh = function (d, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
@@ -148,6 +178,8 @@ const LISUNA_BODY = (() => {
     if (injury) gl.uniform1f(u.uDirt, injury * .72);
     gl.uniform1f(u.uWet, old.u.uBathWet ? Number(gl.getUniform(old.p, old.u.uBathWet)) || 0 : 0);
     const f = face(t || 0, !!(opts && opts.talk)); gl.uniform2f(u.uFace, f[0], f[1]);
+    const now = performance.now() / 1000, hs = hairSway(d, B, now);
+    gl.uniform4f(u.uSway, hs.ox, hs.oy, hs.oz, now % 1000); api.sway[0] = hs.ox; api.sway[1] = hs.oy; api.sway[2] = hs.oz;
     const hc = data.hairColor || [.01, .006, .005]; gl.uniform3f(u.uHairC, hc[0], hc[1], hc[2]);
     setFogU(pr, L.fogNear ?? 40, L.fogFar ?? 200, L.fogCol || [.6, .7, .8]);
     const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0);

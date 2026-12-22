@@ -38,8 +38,8 @@ function world(){
   return ctx;
 }
 // One playthrough. picks: label patterns chosen in order; legs: what each leg does (tick script or arrival).
-function playthrough(picks,legs={},resume,listen="heard"){
-  const w=world(),story={lamp:'shielded'},log=[],cps=[];let finished=false,stageFn=null;
+function playthrough(picks,legs={},resume,listen="heard",preset={}){
+  const w=world(),story={lamp:'shielded',...preset},log=[],cps=[],texts={};let finished=false,stageFn=null;
   const island={
     site:{start:{x:100,y:20,z:100},beach:{x:100,y:18,z:40},ridge:{x:90,y:22,z:60},land:{x:95,y:18,z:45},aulinai:w.shore.aulinai,sea:[0,-1]},
     place(q){Object.assign(w.P,{x:q.x,y:q.y??20,z:q.z})},
@@ -59,7 +59,7 @@ function playthrough(picks,legs={},resume,listen="heard"){
       v.seen=listen==='heard';done(listen);
     },
     onFrame(fn){frame=fn},
-    scene(title,speaker,text,mood,opts){frame=null;log.push(title);options=opts;stageFn?.(helpers)},
+    scene(title,speaker,text,mood,opts){frame=null;log.push(title);texts[title]=text;options=opts;stageFn?.(helpers)},
     knock(){},el:()=>({}),clock:()=>99,
     checkpoint:leg=>cps.push(leg),
     travel(id,dest,o,done){
@@ -90,7 +90,18 @@ function playthrough(picks,legs={},resume,listen="heard"){
     assert.ok(i>=0,'no choice '+pick+' in '+options.map(o=>o[0]).join(' | ')+' after '+log.at(-1));
     options[i][1]();
   }
-  return {w,story,log,cps,finished,cams};
+  return {w,story,log,cps,finished,cams,texts};
+}
+// Ralena's choice in her memory (055zzzl story.ralena16) is still with her on the third morning. Old saves have none.
+{
+  const picks=[/prints/,/over the wall/,/Keep his secret/,/Promise/,/long way/,/Mother/,/first landing/];
+  const held=playthrough(picks,{},undefined,'heard',{ralena16:'fought'}).texts['The third morning'];
+  const gave=playthrough(picks,{},undefined,'heard',{ralena16:'yielded'}).texts['The third morning'];
+  const none=playthrough(picks).texts['The third morning'];
+  assert.match(held,/^“Stay off the shore after dark\.”/);assert.doesNotMatch(held,/kicked/);
+  assert.match(gave,/^“You kicked so hard, before you were born,”/);assert.doesNotMatch(gave,/shore after dark/);
+  assert.doesNotMatch(none,/shore after dark|kicked so hard/);
+  console.log('PASS the third morning remembers whether she let him go');
 }
 // Every scene camera stands outside both round houses' berms.
 function assertOutside(cams){

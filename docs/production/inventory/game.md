@@ -10,7 +10,7 @@
 | [game/city-law-engine.js](../../../game/city-law-engine.js) | 22700 |
 | [game/coast-hazards.js](../../../game/coast-hazards.js) | 11734 |
 | [game/dark-path-engine.js](../../../game/dark-path-engine.js) | 8077 |
-| [game/hollow-hearth.js](../../../game/hollow-hearth.js) | 10659163 |
+| [game/hollow-hearth.js](../../../game/hollow-hearth.js) | 10673524 |
 | [game/housing-stories.js](../../../game/housing-stories.js) | 4658 |
 | [game/index.html](../../../game/index.html) | 88761 |
 | [game/lisuna-opening.mp4](../../../game/lisuna-opening.mp4) | 4547845 |
@@ -23,7 +23,7 @@
 | [game/play-esmaru-v110.html](../../../game/play-esmaru-v110.html) | 205 |
 | [game/settlement-stories.js](../../../game/settlement-stories.js) | 7344 |
 | [game/sfx-bank.js](../../../game/sfx-bank.js) | 4486 |
-| [game/sfx-catalog.js](../../../game/sfx-catalog.js) | 5425 |
+| [game/sfx-catalog.js](../../../game/sfx-catalog.js) | 5613 |
 | [game/store.js](../../../game/store.js) | 8072 |
-| [game/sw.js](../../../game/sw.js) | 11514 |
+| [game/sw.js](../../../game/sw.js) | 11569 |
 | [game/tree-law.js](../../../game/tree-law.js) | 5189 |

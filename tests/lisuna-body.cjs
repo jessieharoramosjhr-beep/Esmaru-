@@ -41,6 +41,15 @@ const server = http.createServer((req, res) => {
         assert.ok(drop>.1,state+' elbow stays at shoulder height');
       }
       if (!seen[state]) seen[state] = joints;
+      // Her hair moves (Jessie, 22 Dec: "it looks so stiff"): the spring follows her head's motion while she runs,
+      // and settles while she stands.
+      if (state === 'run' || state === 'idle-neutral') {
+        let most = 0;
+        for (let k = 0; k < 16; k++) { const w = await page.evaluate(() => Array.from(LISUNA_BODY.sway)); most = Math.max(most, Math.hypot(...w)); await page.waitForTimeout(50); }
+        console.log(state, 'hair sway', most.toFixed(4));
+        if (state === 'run') assert.ok(most > .002, 'her hair swings while she runs: ' + most);
+        else assert.ok(most < .03, 'her hair settles while she stands: ' + most);
+      }
       await page.screenshot({ path: path.join(shots, i + '-' + state + '.png') });
     }
     const diff = (a, b) => a && b ? a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) : 0;

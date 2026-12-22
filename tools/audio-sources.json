@@ -661,6 +661,34 @@
       "retrieved": "2026-12-08",
       "research_note": "A real domestic rooster crow, retained at natural pitch. Replaces the authored dawn rooster synthesizer; not used for the swamphen or fictional wild birds.",
       "supporting_references": []
+    },
+    "heart": {
+      "title": "Heartbeat #1",
+      "author": "DenisChardonnet",
+      "source_url": "https://bigsoundbank.com/heartbeat-1-s0243.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/mp3/0243.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "One human heartbeat, lub-dub.",
+      "sha256": "2fb07dbf8b9027686cd3e1553dd9dd8befc17be34cea55c8dcd91747a2fef8f3",
+      "retrieved": "2026-12-22",
+      "research_note": "Ralena's heartbeat in her memory (055zzzl), played one beat at a time at her own rate.",
+      "supporting_references": []
+    },
+    "leather-grab": {
+      "title": "Leather",
+      "author": "Vendarro",
+      "source_url": "https://freesound.org/people/Vendarro/sounds/399540/",
+      "download_url": "https://cdn.freesound.org/previews/399/399540_4519159-lq.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Leather creaks and rustles, handled.",
+      "sha256": "c89f38ab12bf47c00535987a9a60b93cf83c88624f54c53908cc514c833b1926",
+      "retrieved": "2026-12-22",
+      "research_note": "The sister's and her husband's grip on Ralena's goatskin (the tamarco) in the struggle. Modern leather standing in for tanned goat hide; the Freesound preview (lossy) is the source.",
+      "supporting_references": [
+        "docs/LISUNA.md section 2 (dress)"
+      ]
     }
   },
   "assets": {
@@ -1571,6 +1599,54 @@
       "peak_dbfs": -6,
       "file": "audio/sfx/rooster.mp3",
       "raw_name": "rooster.mp3"
+    },
+    "heart": {
+      "source": "heart",
+      "clips": [
+        [
+          0,
+          0.8
+        ]
+      ],
+      "highpass_hz": 30,
+      "lowpass_hz": 9000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/heart.mp3",
+      "raw_name": "bsb-0243.mp3"
+    },
+    "leather-grab": {
+      "source": "leather-grab",
+      "clips": [
+        [
+          0.19,
+          0.4
+        ],
+        [
+          1.6,
+          0.4
+        ],
+        [
+          3.11,
+          0.4
+        ],
+        [
+          4.99,
+          0.4
+        ],
+        [
+          6.52,
+          0.4
+        ],
+        [
+          8.03,
+          0.4
+        ]
+      ],
+      "highpass_hz": 60,
+      "lowpass_hz": 9000,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/leather-grab.mp3",
+      "raw_name": "fs-399540.mp3"
     }
   },
   "cues": {

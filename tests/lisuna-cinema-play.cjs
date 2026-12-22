@@ -194,9 +194,24 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
           else assert.ok(island,name);
         }
         if(id==='struggle')assert.equal(cast.filter(c=>c[0].startsWith('Pale ')).length,5);
+        // He walks off down the waterline into the fog; he no longer vanishes at 12.8 s.
+        if(id==='fall'||id==='rush')assert.ok(cast.some(c=>c[0]==='Raider'),'the raider is still walking away');
         assert.equal(await ev('gl.getError()'),0);
         await ev('AC.resume().then(()=>window.__holdShot=false)');
         console.log(id,await meal(),await ev('C117.cast.map(a=>a.who)'),await ev('gl.getError()'));
+      };
+      // The broken memory (055zzzl, 22 Dec): the hotspot and the present cut in for half a second each.
+      const flashShot=async(kind,name)=>{
+        await page.waitForFunction(k=>__fix111.ev('HH.birthday16.trace().memory.flash')===k,kind,{timeout:100000,polling:'raf'});
+        await ev('window.__holdShot=true;AC.suspend()');
+        const m=(await meal()).memory;assert.equal(m.flash,kind);
+        await shot('memory-'+name);
+        const cast=await J('C117.cast.map(a=>[a.who,!!a.eyes16])');
+        if(kind==='blade'){assert.ok(cast.some(c=>c[0]==='Raider'));assert.ok(!cast.some(c=>c[0].startsWith('Pale ')),'nobody else in the hotspot')}
+        if(kind==='present'){assert.ok(cast.some(c=>c[0]==='Lisuna'&&!c[1]),'her face, seen from Ralena\'s seat');assert.ok(!cast.some(c=>c[0]==='Mira Vale'))}
+        assert.equal(await ev('gl.getError()'),0);
+        await ev('AC.resume().then(()=>window.__holdShot=false)');
+        console.log('flash',kind,JSON.stringify({clock:m.clock,level:m.level,edge:m.edge,far:m.far,heard:m.heard}));
       };
       const body=await ev('[P.x,P.y,P.z,P.yaw]');
       await pad.axis(page,0,1);await pad.axis(page,1,-1);
@@ -223,15 +238,49 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       }
       const resist=process.env.RESIST==='1';
       await pad.axis(page,1,-1);
+      // The struggle on the controller: tap A from 25 s (two frames down, four up). On the yielding route, B once at
+      // 30.2 s, after the choice opens at 29 s. A finger on the pad, frame by frame, so every tap reaches the game.
+      await page.evaluate(resist=>{
+        let n=0,bAt=0;
+        const loop=()=>{
+          const t=HH.birthday16.trace(),m=t.memory;
+          if(t.finished||m.index>=7&&m.clock>70){__padDown(0,false);__padDown(1,false);return}
+          const c=m.clock,fight=c>=25&&c<69&&m.released<0&&!window.__holdShot;
+          if(fight)__padDown(0,++n%6<2);else if(n){__padDown(0,false)}
+          if(!resist&&fight&&c>=30.2&&!bAt){__padDown(1,true);bAt=performance.now()}
+          if(bAt&&performance.now()-bAt>160)__padDown(1,false);
+          requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+      },resist);
+      // The choice is plain: two buttons, Save him and Let him go.
+      const choiceShot=async()=>{
+        await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().memory.clock')>=29.4,null,{timeout:100000,polling:'raf'});
+        await ev('window.__holdShot=true;AC.suspend()');
+        assert.deepEqual(await page.locator('#choose16 button').allInnerTexts(),['Tap A · Save him','B · Let him go']);
+        assert.equal(await page.locator('#table16 > button').isHidden(),true);
+        assert.ok((await meal()).memory.taps>=8,'she has been fighting them with A');
+        await shot('memory-choice');
+        await ev('AC.resume().then(()=>window.__holdShot=false)');
+        console.log('PASS the choice: Tap A · Save him, B · Let him go');
+      };
       if(PART==='memory'&&!process.env.QUICK){
         await cut(0,'canoe');
         await cut(1.6,'witness');
         await cut(4.04,'blade');
         await cut(7.12,'shock');
+        await cut(12.4,'fall');
         await cut(21.7,'rush');
         await cut(28.45,'catch');
+        await choiceShot();
         if(!resist)await pad.axis(page,1,0);
+        if(!resist)await flashShot('present','present');
+        // Fighting to the end: the shots from Jessie's reference board (over her shoulder, the hold, the faces).
+        if(resist)await cut(33.5,'reach');
+        await flashShot('blade','blade-again');
         await cut(40.33,'struggle');
+        if(resist){await cut(50,'pull');await cut(58.5,'hold')}
+        if(resist)await flashShot('present','present');
         await cut(70,'last look');
         await cut(78.55,'return');
       }
@@ -241,8 +290,10 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       }
       if(PART!=='memory'||process.env.QUICK){
         await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().memory.clock')>27,null,{timeout:50000});
+        await choiceShot();
         if(!resist)await pad.axis(page,1,0);
         if(!resist&&process.env.REVIEW)await cut(31.7,'safe');
+        if(process.env.REVIEW){if(!resist)await flashShot('present','present');await flashShot('blade','blade-again')}
       }
       await page.waitForFunction(()=>!__fix111.ev('HH.birthday16.trace().inside'),null,{timeout:125000});
       await pad.axis(page,1,0);
@@ -252,6 +303,11 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal(back.memory.ready,7);assert.ok(back.memory.peak<=2);
       assert.equal(back.memory.spoken,127);
       assert.equal(back.memory.error,'');
+      assert.equal(back.memory.heard&239,239,'steps, blade, fire, heart, his steps in the wash, her blows and the hide in their grip all sounded');
+      assert.equal(back.memory.edge,-1,'the edge overlay left with the memory');
+      assert.equal(await page.locator('#choose16').isHidden(),true,'the choice leaves with the memory');
+      assert.ok(resist?back.memory.taps>60:back.memory.released>=30.2&&back.memory.released<31.5,'taps '+back.memory.taps+' released '+back.memory.released);
+      assert.ok(back.memory.dolly>.3,'the strand stretched as she ran');
       assert.equal(back.pan,glance.pan);assert.equal(back.pitch,glance.pitch);
       assert.ok(back.time>=223.8&&back.time<226);
       await page.waitForFunction(()=>document.querySelector('#table16 span')?.textContent.startsWith('Enough, Lisuna.'));
@@ -265,8 +321,18 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       }
       console.log('PASS seven voices, held supper and He left us');
       assert.equal(back.ralena,resist?'fought':'yielded');
-      assert.ok(back.memory.stride>50&&back.memory.beats>12&&back.memory.efforts>=1);
+      assert.ok(back.memory.stride>15&&back.memory.runDist>8&&back.memory.beats>12&&back.memory.efforts>=1,'run '+back.memory.runDist+' stride '+back.memory.stride);
+      // As she whispers, her hand goes to her stomach; watching her is kept for Lisuna's thought the next afternoon.
+      await page.waitForFunction(()=>{const t=__fix111.ev('HH.birthday16.trace()');return t.whisperAt>=0&&t.time-t.whisperAt>1.1},null,{timeout:30000,polling:'raf'});
+      await page.evaluate(()=>window.__holdTable=true);
+      await paint();   // this harness renders only on request: draw the held moment before reading the cast
+      const belly=await J('({t:HH.birthday16.trace().time,w:HH.birthday16.trace().whisperAt,cast:C117.cast.filter(a=>a.who==="Mira Vale").map(a=>[a.pose,a.k])})');
+      console.log('belly',JSON.stringify(belly));
+      assert.ok(belly.cast.some(c=>c[0]==='supperBelly16'&&c[1]>.5),'her hand at her stomach');
+      if(PART==='memory'&&!process.env.QUICK)await shot('birthday-belly');
+      await page.evaluate(()=>window.__holdTable=false);
       await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().answering'));
+      assert.equal((await meal()).belly,true,'she watched her mother say it');
       const m=(await meal()).memory;
       assert.equal(m.whisper,resist?'bitter':'guilty');
       const need=resist?111:191;

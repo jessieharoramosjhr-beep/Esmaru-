@@ -5,6 +5,8 @@
    along the ground.
    - Jump: legs stretch and the arms swing up as you rise, the knees tuck at the top, the legs reach down and the arms
      open for balance as you fall. Moving fast it is a leap instead: legs split front and back, arms up and out.
+     Only a jump the player made, or a drop lasting over 0.2 s, moves the arms (22 Dec: a stumble on rough ground
+     used to throw them up and out, Lisuna's "T pose").
    - Landing: the knees give and the hips drop, deepest about a tenth of a second in, back up in about 0.4 s
      (Jessie: knees +20 degrees, hips down about 10 cm for a small hop; a full jump lands deeper). Big falls keep
      the parkour landing and roll.
@@ -14,6 +16,10 @@
    The pelvis height comes from the leg angles, so the feet stay on the ground. Third-person body only; nothing here
    changes physics, controls or the first-person view. */
 const JC124 = { J: { air: false, t0: 0, vyMin: 0, hv: 0, leadL: true, landT: -9, landK: 0 }, lab: null };
+/* pooled scratch for jc124Air (no allocation per frame): two leg buffers alternate, since A.legs is read as the
+   previous pose on the next call; one sample object for the player's flight */
+const AIR16 = { k3: [0, 0, 0], cur: [0, 0, 0, 0], legs: [[0, 0, 0, 0], [0, 0, 0, 0]], flip: 0,
+  s: { vy: 0, hv: 0, ta: 0, leadL: true, hop: false } };
 function jc124S(a, b, x) { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); }
 /* how far the pelvis comes down for these leg angles (thigh .49 and shin .51 of the leg): the longer leg reaches the ground */
 function jc124Drop(D, L) {
@@ -29,7 +35,9 @@ function jc124Air(A, D, s, fight) {
   /* [thighL, shinL, thighR, shinR]: + thigh is forward, - shin bends the knee */
   const SJ = [[.12, -.18, .06, -.24], [.78, -1.3, .68, -1.2], [.28, -.42, .18, -.32]];
   const LP = [[.95, -.38, -.55, -1.15], [1.05, -.55, -.45, -1.3], [.62, -.3, -.22, -.85]]; /* lead leg first */
-  const k3 = [rise, apex, fall], cur = jc124Legs(A), legs = [0, 0, 0, 0];
+  const k3 = AIR16.k3, cur = AIR16.cur, legs = AIR16.legs[AIR16.flip ^= 1];
+  k3[0] = rise; k3[1] = apex; k3[2] = fall;
+  if (A.legs) { for (let i = 0; i < 4; i++) cur[i] = A.legs[i]; } else { const sw = A.sw || 0; cur[0] = sw; cur[1] = A.kl || 0; cur[2] = -sw; cur[3] = A.kr || 0; }
   for (let i = 0; i < 4; i++) {
     let sj = 0, lp = 0;
     for (let p = 0; p < 3; p++) { sj += SJ[p][i] * k3[p]; lp += LP[p][s.leadL ? i : (i + 2) % 4] * k3[p]; }
@@ -42,13 +50,19 @@ function jc124Air(A, D, s, fight) {
   A.T1[0] += (lean - A.T1[0]) * w;
   A.H1[0] += (.05 * rise + .12 * apex + .06 * fall + .05 * leap) * w;
   if (fight) return;
-  /* arms: up and forward rising, in at the top, out for balance falling; a leap throws them up and out (Jessie's leap) */
-  const la = (1.0 * rise + .55 * apex + .3 * fall) * (1 - leap) + (1.9 * (rise + apex) + .9 * fall) * leap;
-  const lz = (.12 * rise + .45 * apex + .75 * fall) * (1 - leap) + (.7 * (rise + apex) + .8 * fall) * leap;
-  const lf = (.35 * rise + .55 * apex + .3 * fall) * (1 - leap) + .3 * leap;
-  A.la += (la - A.la) * w; A.ra += (la - A.ra) * w;
-  A.lz += (-lz - A.lz) * w; A.rz += (lz - A.rz) * w;
-  A.lf += (lf - A.lf) * w; A.rf += (lf - A.rf) * w;
+  /* arms: up and forward rising, in at the top, out for balance falling; a leap throws them up and out (Jessie's leap).
+     Only for a real jump or a real drop (Jessie, 22 Dec: Lisuna's arms "always are stuck in the T pose"). A foot losing
+     the ground for a moment on rough terrain (s.hop === false) used to throw both arms up and out: at running speed that
+     is the leap pose, arms above the shoulders. Now the running arms carry on unless the drop lasts over 0.2 s, and the
+     leap's arms belong to a jump the player made. */
+  const unplanned = s.hop === false, aw = w * (unplanned ? jc124S(.2, .45, s.ta) : 1), lp = unplanned ? 0 : leap;
+  if (aw <= 0) return;
+  const la = (1.0 * rise + .55 * apex + .3 * fall) * (1 - lp) + (1.9 * (rise + apex) + .9 * fall) * lp;
+  const lz = (.12 * rise + .45 * apex + .75 * fall) * (1 - lp) + (.7 * (rise + apex) + .8 * fall) * lp;
+  const lf = (.35 * rise + .55 * apex + .3 * fall) * (1 - lp) + .3 * lp;
+  A.la += (la - A.la) * aw; A.ra += (la - A.ra) * aw;
+  A.lz += (-lz - A.lz) * aw; A.rz += (lz - A.rz) * aw;
+  A.lf += (lf - A.lf) * aw; A.rf += (lf - A.rf) * aw;
 }
 /* landing: u 0..1 through the landing, k how hard */
 function jc124Land(A, D, u, k, fight) {
@@ -177,7 +191,8 @@ function jc124Player(A, D, dn, o) {
     const ta=now-J.t0-(J.hop?0:.075);
     if(ta<=0)return;
     if(low>0)A.P0[0]+=(D.legLen-A.P0[0])*jc124S(0,.09,ta);
-    jc124Air(A, D, { vy: P.vy || 0, hv: J.hv, ta, leadL: J.leadL }, !free);
+    const S16 = AIR16.s; S16.vy = P.vy || 0; S16.hv = J.hv; S16.ta = ta; S16.leadL = J.leadL; S16.hop = !!J.hop;
+    jc124Air(A, D, S16, !free);
     return;
   }
   if (J.air) {
