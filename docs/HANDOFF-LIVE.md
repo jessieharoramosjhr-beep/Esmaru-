@@ -4,6 +4,17 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Decision, 22 Dec: we stay on our own engine
+
+Jessie: "Let's just continue to build on our own engine then."
+- Unreal was considered and set aside: a full rebuild of the 227 modules, and it doesn't play from a link on the iPhone
+  and Chromebook. The UE 5.9 browser export is experimental and uses the phone renderer. Agents can't run the Unreal
+  editor from the cloud machine, and Epic's Unreal Engine Skills plugin for Claude Code needs the editor on a strong
+  local PC.
+- Raise the look inside our engine instead: Blender glTF models (as with the dragon tree), Jessie's mocap clips, faces.
+- Making the engine reusable for other games (an engine/ and game split, data files, a browser editor) was offered as a
+  plan, not started. Jessie hasn't asked for it yet.
+
 ## Two corrections from Jessie, 22 Dec
 
 - **The Pale cure is eating the whole person, never blood.** Jessie: "I never said nothing about blood. They have to eat
@@ -15,6 +26,15 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   - Docs: PALE-BITE.md §1 and "The cure", LISUNA-DAYS.md, LISUNA-HANDOFF.md, INDEX.
   - Tests: `tests/pale-bite.cjs` PASS. `tests/pale-bite-play.cjs` was rewritten for it (steps 5 and 6) and has not been run
     on the pad yet.
+- **To eat someone, they must be tied up first, and the eating plays out** (EAT16, `055zzzzm-eaten-alive.js`). Jessie:
+  "you have to eat them alive", "Make it so that you have to tie them up and then you could eat them."
+  - Only a person bound with rope can be eaten.
+  - The act: close in, the bite, the struggle against the ropes, still, black, no body left. B stops it before they go
+    still.
+  - The old path (med71's panel, then a 3 s black screen) never fed on the pad on 22 Dec: the bearer lived. EAT16 calls
+    feedLiving71 itself.
+  - Docs: PALE-BITE.md "The cure". Tests: `tests/eaten-alive.cjs` PASS; `tests/pale-bite-play.cjs` rewritten to bind and
+    eat on the pad. See its result below.
 - **What reaches the dead is what matters in their culture.** New module `055zzzzl-names-belong.js` (NAMES16).
   - The Keilan are reached by the true name (033, unchanged).
   - A dead Castilian, English or French settler can still be quieted at the door, but by prayer for the soul (the
