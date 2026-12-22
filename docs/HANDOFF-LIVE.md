@@ -218,6 +218,14 @@ docs/scripts/lisuna/day-02/the-trade/ (README beats and branches, dialogue sheet
   `tests/air-arms.cjs`. The jump layer's per-frame objects are now pooled.
 - **Lisuna's hair (built):** below the ears it trails her head on a spring, bounces with her steps, drifts, and hangs
   toward the ground when she bends (055zzz7 vertex shader, one spring per person). Test: `tests/lisuna-body.cjs`.
+- **Tests run 22 Dec (commit 26cd4ea):** ralena-memory, air-arms, supper-controller, lisuna-days, lisuna-talk,
+  lisuna-body, low-run and smooth-frame all PASS; PART=memory PASS both ways (let go, and RESIST=1), no page errors.
+  Two small changes came after the last browser run (Ralena no longer flagged chase16; her reach stays aimed during a
+  heave); the unit tests cover them. Not run this round: DEVICE=iphone QUICK REVIEW, story.cjs, eagle-eye.cjs.
+- **Pose lab (scratch, not in the repo):** the struggle trio can be posed in `?charlab` by wrapping drawHumanMesh
+  through `__fix111.ev` and setting `HH.ralenaMemory.gesture` (force, heave, rest). Rig signs: lz > 0 brings the left
+  arm in, rz < 0 the right.
+- **Open for Jessie:** the four "remembers the choice" lines and the belly thought are [G], awaiting their OK.
 
 ## Ralena's flashback, level 2, 22 Dec: BUILT (see docs/plans/RALENA-FLASHBACK.md "Level 2")
 
