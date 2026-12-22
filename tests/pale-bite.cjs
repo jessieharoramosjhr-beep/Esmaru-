@@ -166,4 +166,28 @@ function world() {
   for (const p of w.KEILAN72.phrases) for (const x of p.words) for (const s of x.sfx) assert.ok(['li', 'n', 'sa', 'ki', 've', 'ra', 'il', 'on', 'tha', 'sen', 'ka', 'ruu', 'ne'].includes(s), s);
   assert.equal(w.PALEBITE16.err, null, 'no errors caught inside PALEBITE16');
 }
-console.log('PASS the Pale infection: death not a switch, 95 in 100, rising, the player choice, the fever, the cure is a bearer eaten whole and alive, saves');
+// 12. The set bearer (Jessie, 22 Dec: "one set cure for the story and then two random ones"): Lina Fen always.
+{
+  const setup = () => {
+    const w = world(), d = w.d; let n = 0;
+    w.addBearer71 = (id, source) => { const k = 'c' + (++n); d.cures[k] = { key: k, person: Number(id), status: 'living', source }; return d.cures[k]; };
+    const mk = (id, name) => { const e = w.ent(id, name, id, id, { native63: true }); w.ents.push(e); return e; };
+    return { w, d, lina: mk(30, 'Lina Fen'), ivo: mk(31, 'Ivo Reed'), toma: mk(32, 'Toma Fen'), soren: mk(33, 'Soren Moss') };
+  };
+  const src = d => Object.values(d.cures).map(c => c.person + ':' + c.source).sort().join(' ');
+  // The landfall draw picked two others: Lina is added as the third, once.
+  let { w, d } = setup(); w.addBearer71(31, 'initial'); w.addBearer71(32, 'initial');
+  w.PALEBITE16.setBearer(d); w.PALEBITE16.setBearer(d);
+  assert.equal(d.setBearer16, 30); assert.equal(src(d), '30:story 31:initial 32:initial', 'Lina plus the two drawn, once');
+  // The draw picked Lina herself: hers becomes the set one, and one more is drawn from the others, so two are random.
+  ({ w, d } = setup()); w.addBearer71(30, 'initial'); w.addBearer71(31, 'initial'); w.PALEBITE16.setBearer(d);
+  const c = Object.values(d.cures); assert.equal(c.length, 3); assert.equal(c.filter(x => x.source === 'initial').length, 2, 'two random');
+  assert.equal(c.filter(x => x.person === 30).length, 1); assert.equal(c.find(x => x.person === 30).source, 'story');
+  // Lina already dead (an older save): nobody is set, nothing breaks.
+  ({ w, d } = setup()); const l = w.ents.find(e => e.v.name === 'Lina Fen'); l.dead = true; w.PALEBITE16.setBearer(d);
+  assert.equal(d.setBearer16, null); assert.equal(Object.keys(d.cures).length, 0);
+  // Not in the world yet: tried again later.
+  ({ w, d } = setup()); w.ents.splice(w.ents.findIndex(e => e.v.name === 'Lina Fen'), 1); w.PALEBITE16.setBearer(d); assert.equal(d.setBearer16, undefined);
+  assert.equal(w.PALEBITE16.err, null);
+}
+console.log('PASS the Pale infection: death not a switch, 95 in 100, rising, the player choice, the fever, the cure is a bearer eaten whole and alive, Lina Fen carries it in the story, saves');

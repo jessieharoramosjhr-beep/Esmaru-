@@ -58,6 +58,11 @@ Jessie's words, from the session that continued Codex's Lisuna work:
   - roles assigned to Originals at landfall: immune 30%, carrier 25%, the rest susceptible;
   - care that slows a course by 65% while it lasts;
   - bearers: two Originals at landfall, inherited by half their children;
+  - **Jessie, 22 Dec: "Have one set cure for the story and then have two random ones."** In a story campaign Lina Fen,
+    the healer (81), always carries the cure, and the two drawn at landfall are drawn from everyone else (`setBearer`
+    in 055zzzd; saved as `setBearer16`; tests `pale-bite.cjs` §12 and `pale-bite-play.cjs`). Jessie chose her from four
+    (Lina, Asha Wren, Oren Clay, Ralena). **[G]** She fits: asked for a cure she says only "There may be. Certainty is
+    not a medicine" (Game Bible), and the Bible says a bearer hides it, because being known for it is dangerous.;
   - learning who is a bearer through a healer's three samples;
   - the old cure: "a person, eaten alive, before you turn";
   - hybrids who rise after death (`rise72`).

@@ -47,8 +47,10 @@ Jessie: "Let's just continue to build on our own engine then."
   plays and that B cuts it). The shepherd's pole was made with Meshy, as two poles: horn tip (Keilan, from the start) and
   silver iron tip (after trading with the Castilians; Jessie: stronger and lasts longer). Files in `game/models/craft/`,
   details in `docs/CRAFTING.md` ("The model"). Nothing draws them yet.
-- **Who carries the cure (Jessie asked, 22 Dec):** not a set person. med71 picks two Originals at random when the
-  campaign starts, and half their children inherit it, so it changes from game to game. Lisuna's story names no bearer.
+- **Who carries the cure (Jessie, 22 Dec):** "one set cure for the story and then two random ones". Lina Fen, the
+  healer, always carries it in a story campaign; med71's two drawn at landfall come from everyone else (055zzzd
+  `setBearer`, saved as `setBearer16`). Logic test passes; the pad test checks it on its next run. Still to do: the Game
+  Bible docx says "The cure is a bearer's blood" (out of date) and names no bearer.
 - **EAT16 voice lines, 22 Dec:** `docs/EAT16-VOICE-LINES.md` (Jessie records them in ElevenLabs). Jessie: most people
   have no children, and calling for a mother was odd; read the story and the briefs. The Keilan lines now come from the
   Language Brief canon (the nunuli in the hearth prayer, the curse "Si tamoki ma nuveon"), and EAT16's captions too.

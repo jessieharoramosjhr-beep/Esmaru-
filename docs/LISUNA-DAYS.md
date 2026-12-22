@@ -218,7 +218,8 @@ change the 95% roll.
 through its stages. Ralena knows (she smells the cloth), and others may find out. Lisuna can die and turn, and the
 player can help or fail to. [G] In the build: when the treeline night ends with Asha or Lisuna under the fold, 055zzzc
 calls `PALEBITE16.bite` on her ("Oswin Reed", "the path under the fold"). Lisuna's bite line hides it ("It's nothing. A goat
-caught me on the wall."). Her only way through is to eat a bearer, the whole person, alive, before she turns. [G] Open: an Original who rolled immune at landfall (30%) shrugs the bite off, so on some seeds
+caught me on the wall."). Her only way through is to eat a bearer, the whole person, alive, before she turns. [S] Jessie,
+22 Dec: one bearer is set for the story, Lina Fen the healer, plus two drawn at random (docs/PALE-BITE.md §2). [G] Open: an Original who rolled immune at landfall (30%) shrugs the bite off, so on some seeds
 Lisuna's bite stays a wound. Asked in `docs/PALE-BITE.md` §6.
 
 **[S] Who a bite infects: "Everyone, player too."** Villagers, crew, family and the player. A player who dies infected

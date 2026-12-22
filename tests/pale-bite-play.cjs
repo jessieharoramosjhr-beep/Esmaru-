@@ -86,6 +86,11 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   for (let i = 0; i < 25; i++) { if (await run() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
   await clear();
   ok(await J(`typeof PALEBITE16==='object'&&!!med71()`), 'PALEBITE16 is loaded and the campaign keeps medical records');
+  // Jessie, 22 Dec: "one set cure for the story and then two random ones": Lina Fen, plus two others drawn at landfall.
+  const sb = await J(`(()=>{const d=ensureMedical71(),c=Object.values(d.cures||{}).filter(x=>x.status==='living'),n=id=>{const e=entity71(id);return e&&e.v?e.v.name:id};
+    return{set:d.setBearer16!=null?n(d.setBearer16):d.setBearer16,story:c.filter(x=>x.source==='story').map(x=>n(x.person)),initial:c.filter(x=>x.source==='initial').map(x=>n(x.person))}})()`);
+  console.log('    bearers', JSON.stringify(sb));
+  ok(sb.set === 'Lina Fen' && sb.story.join() === 'Lina Fen' && sb.initial.length === 2 && !sb.initial.includes('Lina Fen'), 'Lina Fen carries the cure in the story, and two others at random');
   await G(`(S.mortal16=false,1)`);
   const ppl = await J(`ents.filter(e=>e.type==='villager'&&!e.dead&&e.v&&(e.v.age??30)>=18&&(e.v.age??30)<55&&e.v.name!=='Lisuna').slice(0,4).map(e=>e.v.name)`);
   console.log('    people', JSON.stringify(ppl));

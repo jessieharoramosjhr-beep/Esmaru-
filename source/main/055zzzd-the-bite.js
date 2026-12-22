@@ -7,6 +7,8 @@
    - Dying with the infection, of anything (a fall, a knife, hunger), makes you Pale: the record is marked to rise.
    - The infection kills about 95 percent of the time: a roll at the end of the course. Island care slows the course and
      eases it, which buys time for the cure; it never changes the odds.
+   - Who carries it (Jessie, 22 Dec): "one set cure for the story and then two random ones": Lina Fen, the healer,
+     always, plus med71's two Originals drawn at landfall from everyone else (see setBearer below).
    - The cure is med71's own: a bearer (med71 bearers), eaten whole and alive, before you turn (feedLiving71). The bearer
      dies of it and the one who ate becomes the bearer; a bearer already dead cures nothing. Jessie, 22 Dec: "They have to
      eat the whole person, not just drink a little bit of blood." (A blood cure built here on 18 Dec from a misread line
@@ -254,6 +256,35 @@ const PALEBITE16 = (() => {
     } catch (x) { err(x, 'acts'); }
     return a;
   }, { id: 'bite16/acts', owner: 'claudeA', order: 99447 });
+  /* ---------- the set bearer: Lina Fen (Jessie, 22 Dec) ---------- */
+  // "Have one set cure for the story and then have two random ones." In a story campaign Lina Fen, the healer, always
+  // carries the cure, and med71's two Originals drawn at landfall are drawn from everyone else. Chosen by Jessie from four
+  // (Lina, Asha, Oren, Ralena): Lina is the one who, asked for a cure, says only "There may be"; the Game Bible: a bearer
+  // hides it, because being known for it is dangerous. Saved as d.setBearer16 (her id, or null if she was already dead);
+  // a save from before this gets her on its next load. Half her children inherit it, as for any bearer (med71).
+  const SET_BEARER = 'Lina Fen';
+  function setBearer(d) {
+    if (!d || d.setBearer16 !== undefined) return d;
+    const all = villagers(), lina = all.find(e => e.v && e.v.name === SET_BEARER);
+    if (!lina) return d;                                   // not in this world yet: the next call tries again
+    const id = id71(lina), q = d.people[id] || record71(lina);
+    if (!q || !q.alive || lina.dead) { d.setBearer16 = null; return d; }
+    const initial = Object.values(d.cures || {}).filter(c => c.source === 'initial' && c.status === 'living'), hers = initial.find(c => c.person === id);
+    if (hers) {                                            // the draw picked her: hers becomes the set one, and one more is drawn
+      hers.source = 'story';
+      const hybrids = (typeof CAMP70 !== 'undefined' && CAMP70.secrets && CAMP70.secrets.hybrids) || [];
+      const pool = all.filter(e => e !== lina && e.v && e.v.native63 && !e.dead && !hybrids.includes(uid68(e)) && !bearers71(id71(e)).length);
+      if (pool.length) addBearer71(id71(pool[Math.floor(random71() * pool.length)]), 'initial');
+    } else if (!bearers71(id).length) addBearer71(id, 'story');
+    d.setBearer16 = id;
+    try { event71('setBearer', { person: id, name: SET_BEARER, source: 'Jessie, 22 Dec: one set cure for the story' }); } catch (_) {}
+    return d;
+  }
+  if (typeof ensureMedical71 === 'function') {
+    const oldEnsure = ensureMedical71;
+    ensureMedical71 = function () { const d = oldEnsure.apply(this, arguments); try { setBearer(d); } catch (x) { err(x, 'set bearer'); } return d; };
+  }
+  api.setBearer = setBearer; api.SET_BEARER = SET_BEARER;
   api.lines = LINES;
   return api;
 })();
