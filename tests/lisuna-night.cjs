@@ -313,7 +313,7 @@ const server=http.createServer((req,res)=>{
     // Later systems keep their own records on the same story (the encounter, open days, the unravelling, Ralena's
     // memory and the ravine spot); the night's own choices are compared below without them.
     const {pathLine,talk16,waterLeft,listen,sawCloth,track:trace,lamp,trust,cord,post,foldKnock,fold,account,treeline,asha,pace,strand,
-      encounter,prep16,unravel16,ralena16,supperReply16,ravine16,knot16,mouthful16,...first}=result;
+      encounter,prep16,unravel16,ralena16,supperReply16,ravine16,knot16,mouthful16,belly16,...first}=result;   // belly16: what she saw at supper (055zzzk)
     if(!secret)assert.equal(knot16,true,'Lisuna tied the cord on Oren\'s wrist');
     if(encounter)assert.equal(encounter.complete,true,'the first landing encounter finished');
     assert.deepEqual([lamp,trust,cord,post],secret?['dark',false,'wrist','guard']:['shielded',true,'home','alone']);

@@ -18,6 +18,8 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - Briefs: a second 22 Dec page in all eight (`tools/briefs/update-2026-12-22b.json`). lead_page.py fixed for a Word
   brief it has already led once (it took a picture paragraph as the note template).
 - Not done: dreams for sleep in the main game (SLEEP65). The lines are Claude's, waiting on Jessie.
+- Regression: `ISLAND_SEED=905357006 node tests/lisuna-night.cjs` PASS (the test now leaves out `belly16`, the supper
+  observation 055zzzk saves, which it was wrongly comparing as a night choice).
 - Queued after it (approved 22 Dec, tasks "Days 1-8"): the free afternoon's places speak; her body in first person;
   whistles heard everywhere; water and wild food; the night (bite dream, Ralena's hum); trade up close; the watch at
   the landing (Tavi and Hesa); the shepherd's pole in the three days.
