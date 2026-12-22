@@ -61,11 +61,12 @@
 | [tests/hunger-body.cjs](../../../tests/hunger-body.cjs) | 24570 |
 | [tests/island-life.cjs](../../../tests/island-life.cjs) | 3188 |
 | [tests/keilan-check.cjs](../../../tests/keilan-check.cjs) | 4970 |
+| [tests/kill-memory.cjs](../../../tests/kill-memory.cjs) | 5480 |
 | [tests/landing-shot.cjs](../../../tests/landing-shot.cjs) | 1231 |
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 6656 |
-| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 107103 |
+| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 115138 |
 | [tests/lisuna-cinema.cjs](../../../tests/lisuna-cinema.cjs) | 6182 |
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 15798 |
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |

@@ -103,7 +103,9 @@ def update_docx(upd, name, b):
     heading = next(p for p in P if p.style.name == 'Heading 1')
     sub = next(p for p in P[:20] if p.runs and p.runs[0].bold and p.style.name == 'Normal')
     body = next(p for p in P[:20] if p.style.name == 'Normal' and p._p.find(qn('w:pPr')) is not None and not (p.runs and p.runs[0].bold))
-    note = next(p for p in P[:30] if p.style.name == 'Normal' and p._p.find(qn('w:pPr')) is None and p.runs and p.runs[0].text and not p.runs[0].bold)
+    # The note is a text paragraph, never a picture (both fixes from the 22 Dec sessions, kept together).
+    words = lambda p: p._p.find('.//' + qn('w:drawing')) is None and any(r.text.strip() for r in p.runs)
+    note = next(p for p in P[:30] if p.style.name == 'Normal' and p._p.find(qn('w:pPr')) is None and p.runs and not p.runs[0].bold and words(p))
 
     def clone(tpl, text):
         el = copy.deepcopy(tpl._p)
@@ -111,9 +113,13 @@ def update_docx(upd, name, b):
         if ppr is not None:
             for pb in ppr.findall(qn('w:pageBreakBefore')): ppr.remove(pb)
         rs = el.findall(qn('w:r'))
-        for r in rs[1:]: el.remove(r)
-        for t in rs[0].findall(qn('w:t'))[1:]: rs[0].remove(t)
-        t = rs[0].find(qn('w:t')); t.text = text; t.set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
+        keep = next((r for r in rs if r.find(qn('w:t')) is not None), rs[0])   # the first run that carries text
+        for r in rs:
+            if r is not keep: el.remove(r)
+        for t in keep.findall(qn('w:t'))[1:]: keep.remove(t)
+        t = keep.find(qn('w:t'))
+        if t is None: t = keep.makeelement(qn('w:t'), {}); keep.append(t)
+        t.text = text; t.set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
         return el
 
     def keep_next(el):                  # a subhead never ends a page on its own

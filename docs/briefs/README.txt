@@ -19,3 +19,6 @@ Every brief now opens with a page dated 22 December: the cure as a person eaten 
 
 22 December, The Sisters: free on paper • script, not built
 Six briefs open with a page on the freed version of the woods scene: Bible, Gameplay and Controller, Language, Music, Reference Art and Development Notes. Mainland Peoples and Playtest Screenshots are untouched, as nothing in them changed. Made from tools/briefs/update-2026-12-22-sisters.json.
+
+22 December update (2): kill memories. Every brief now opens with a second 22 December page, "Kill memories", in front
+of the earlier 22 December pages (tools/briefs/update-2026-12-22b.json, applied with tools/briefs/lead_page.py).

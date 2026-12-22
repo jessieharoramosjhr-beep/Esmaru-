@@ -1,6 +1,6 @@
 # Kill memories: every kill comes back in her dreams (KILLMEM16)
 
-Status: design agreed with Jessie on 22 Dec; **building** (see "Build plan" and docs/HANDOFF-LIVE.md).
+Status: **built 22 Dec** in `source/main/055zzzzn-kill-memory.js` (HH.killMemory16); tested on the pad (see "As built").
 
 ## What Jessie asked for (22 Dec)
 - Typed: "if she kills people, that she'll have like flashbacks of exactly how it went down. So it'll kind of be like a
@@ -75,3 +75,33 @@ Status: design agreed with Jessie on 22 Dec; **building** (see "Build plan" and 
 3. `tests/kill-memory.cjs` (logic) and a pad run (`PART=` in tests/lisuna-cinema-play.cjs): kill a goat, sleep, the
    dream plays from her eyes, focus drops, the day flash at the place; a later stage plays from outside.
 4. Docs, INDEX row, handoff, briefs (Game Bible, Gameplay, Music, Development Notes).
+
+## As built (22 Dec)
+- **Recording**: her pose (x, y, z, yaw, pitch, speed) and up to six nearby living things (x, y, z, yaw, down) at 10 Hz in
+  typed rings of 8 s; the six are picked every 0.5 s, nearest first, what is in front of her first. Her act runs on the
+  island's own loop, so the open days' tick (055zzzp) drives the recorder; the game's `tick:after` drives it elsewhere.
+- **Kills**: the hunt's record (055zzzy, `st:'dead'`: a finished goat or kid, a stoned lizard) and `combat:kill` with her as
+  the attacker (a person, or an animal in a fight). A lamed goat that gets away (`lost`) is not dreamt: she did not see
+  it die [G]. A kill in a scripted scene that does not tick the recorder is kept at once as a still memory (her where she
+  is, them where they fell).
+- **Dreams**: "Sleep until morning" in any open day; on the third morning (055zzzc `quiet`) if that night had no sleep.
+  Which one: the oldest not yet dreamt, then people before animals, the fewest nights first [G].
+- **Pieces** (plan): band 0 the run (4 s) then the worst second three times; band 1 3 s and twice; bands 2 to 3 2.5 s
+  and once. From the second night (bands 0 to 2) the run is cut into three pieces out of order. The repeats run at 70%
+  speed. From the third night the dead turn to her in the worst second (bands 0 to 1).
+- **Look**: canvas `saturate` .25 / .2 / .12 / none (not on phones; re-applied each frame while dreaming), the dark edges
+  .55 / .5 / .4 / .25 inside the act's dialog, a hard cut between pieces; the world through a 620 Hz low-pass on the
+  master bus (bands 0 to 2) and the one sound past it. Score silent ("Asleep", "Awake" in 055zzzzj).
+- **Views**: band 0 her eyes, the lens pulled onto them over the last 1.5 s and held in the repeats, pushing in; band 1
+  drifting back over her shoulder; bands 2 to 3 from outside and above (Silvu higher).
+- **Sounds**: goat or kid `audio/fauna/goat-bleat.mp3`; lizard `audio/sfx/stone-impact.mp3`; a person the first 1.8 s of
+  `audio/voice/eat16/eat_m_scream_01` or `eat_f_scream_01` (wordless there); waking (band 0)
+  `audio/voice/lisuna/lisuna_hurt_severe_01` (filed as the overwhelming-fear take). Gap: no take recorded for waking.
+- **Cost**: focus −25 / −15 / −8 / −8 after the night's rest.
+- **Day flash**: within about 4.5 m of the place, a night or more after the kill, once per place per night.
+- **Save**: optional `story.mem16 {list, nights, next, leg, third}`; each memory `{id, kind, who, sex, how, x, y, z, tod, F, K,
+  her[F*6], them[F*5], n, night, stage, fl}`; at most 24 keep their frames, people longest.
+- **Tests**: `tests/kill-memory.cjs` (logic) and `PART=dream` in `tests/lisuna-cinema-play.cjs` (pad): PASS, no page errors.
+  Screenshots: `qa/lisuna-cinema/dream-eyes.png`, `dream-hotspot.png`, `dream-outside.png`, `dream-awake.png`.
+- **Not done**: sleep in the main game after her act (SLEEP65) plays no dreams. The waking thoughts and day-flash lines
+  are Claude's and are [G] until Jessie approves or replaces them.

@@ -118,6 +118,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='pool')kept.prep16={leg:'spring',tod:.528};
     if(PART==='goats')kept.prep16={leg:'spring',tod:.30};
     if(PART==='stones')kept.prep16={leg:'spring',tod:.30,focus:100};
+    if(PART==='dream')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='eye')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='rot')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='unravel')kept.prep16={leg:'spring',tod:.30,focus:100};
@@ -126,7 +127,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='body')kept.prep16={leg:'spring',tod:.12,body16:{fuel:-1200,ate:{},day:2,said:'',spent:0}};
     if(PART==='whistle')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
-    const leg={save:'spring',perf:'spring',unravel:'spring',rot:'spring',eye:'spring',stones:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara',ash:'search',jar:'longway'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:PART==='jar'?{...kept,waterLeft:100}:PART==='ash'?{...base}:kept;
+    const leg={save:'spring',perf:'spring',unravel:'spring',rot:'spring',eye:'spring',stones:'spring',dream:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara',ash:'search',jar:'longway'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:PART==='jar'?{...kept,waterLeft:100}:PART==='ash'?{...base}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -342,7 +343,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='save'||PART==='perf'||PART==='unravel'||PART==='rot'||PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
+    if(PART==='save'||PART==='perf'||PART==='dream'||PART==='unravel'||PART==='rot'||PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
       const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
       const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
       await page.waitForTimeout(700);
@@ -645,6 +646,86 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.ok(!await J(U+'.kinRed()'));await ev(U+'.killed({who:"kin"})');assert.ok(await J(U+'.kinRed()'),'her people turn red in the eye');
         assert.equal(u.stats.err,'');
         console.log('PASS unravelling: Kosvu, traded at Dara’s and on the beach, shared at home, supper, Humen, Olsamel, Loska, the eye');
+      }else if(PART==='dream'){
+        // Kill memories (055zzzzn): a goat stoned and finished on the pad is recorded; "Sleep until morning" plays it
+        // back as a dream through her eyes, the worst second three times; she wakes with focus gone. By day at the place,
+        // a flash. Colder later (UNRAVEL16 Silvu): a person's death is dreamt from outside and above.
+        const H='HH.openHunt16',K='HH.killMemory16',U='HH.unravel16',T=async()=>J(H+'.trace()'),Kt=async()=>J(K+'.trace()');
+        await page.waitForFunction(()=>__fix111.ev('!!HH.openHunt16.trace()?.site'),null,{timeout:20000});
+        await ev(`(()=>{const q=${H}.trace().site,W=WEB16.W,bx=-Math.sin(W.dirFrom),bz=Math.cos(W.dirFrom),x=q.x+bx*40,z=q.z+bz*40;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vy=P.vz=0;return 1})()`);
+        await page.waitForFunction(()=>__fix111.ev('!!HH.openHunt16.trace()?.band'),null,{timeout:10000});
+        let k=await Kt();console.log('recorder',JSON.stringify({ticks:k.ticks,slots:k.slots,err:k.err}));
+        assert.ok(k.ticks>0,'the recorder runs in her days');assert.equal(k.list.length,0,'nothing to remember yet');
+        let hit=null;
+        for(let i=0;i<10&&!hit;i++){
+          await J(`(()=>{const g=${H}.debug().band.goats.find(e=>!e.dead&&!e.kill16);const W=WEB16.W,a0=Math.atan2(-Math.sin(W.dirFrom),Math.cos(W.dirFrom));
+            for(const o of [0,.4,-.4,.8,-.8,1.2,-1.2,1.6,-1.6]){const x=g.x+Math.sin(a0+o)*15,z=g.z+Math.cos(a0+o)*15,y=c117Gy(x,z)+.02;
+              if(Math.abs(y-g.y)>4||lisunaTrunkBetween(x,z,g.x,g.z))continue;
+              P.x=x;P.z=z;P.y=y;P.vx=P.vz=0;P.yaw=Math.atan2(-(g.x-x),-(g.z-z));P.pitch=Math.atan2(g.y+.4-(y+1.6),15);g.hp16=1;return o}
+            return null})()`);
+          await page.waitForTimeout(500);
+          await page.evaluate(()=>__padDown(6,true));await page.waitForTimeout(450);
+          await press(7);await page.waitForTimeout(1600);
+          await page.evaluate(()=>__padDown(6,false));
+          const t=await T();hit=t.band.goats.find(g=>g[1]==='stun');console.log('throw',i+1,JSON.stringify(t.band),'shot',JSON.stringify(t.shot));
+          if(t.band.gone){await page.waitForTimeout(4000);if((await T()).band.gone)break}
+        }
+        // The throw is chance (055zzzy: a third of hits stun). If every stone missed, stun the nearest goat the way a hit
+        // does (055zzzy hit()); the finish below is still on the pad, and the recorder has watched it all along.
+        if(!hit){
+          console.log('every stone missed: stunning one as a hit would');
+          await ev(`(()=>{const g=${H}.debug().band.goats.filter(e=>!e.kill16).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];
+            Object.assign(g,{mode16:'stun',t16:22,vx:0,vz:0,down72:true,state:'dead'});return 1})()`);
+          await page.waitForTimeout(300);hit=(await T()).band.goats.find(g=>g[1]==='stun');
+        }
+        assert.ok(hit,'a goat is down');
+        // Walk up to it on the stick, then finish it with Y: the recorder has her approach.
+        await ev(`(()=>{const g=${H}.debug().band.goats.find(e=>e.mode16==='stun'),a=Math.atan2(-(g.x-P.x),-(g.z-P.z));P.x=g.x+Math.sin(a)*3.2;P.z=g.z+Math.cos(a)*3.2;P.y=c117Gy(P.x,P.z)+.02;P.vx=P.vz=0;P.yaw=a;P.pitch=-.35;return 1})()`);
+        await pad.axis(page,1,-.6);await page.waitForTimeout(900);await pad.axis(page,1,0);
+        await ev(`(()=>{const g=${H}.debug().band.goats.find(e=>e.mode16==='stun');P.x=g.x+1.2;P.z=g.z;P.y=c117Gy(P.x,P.z)+.02;P.vx=P.vz=0;P.yaw=Math.atan2(-(g.x-P.x),-(g.z-P.z));P.pitch=-.6;return 1})()`);
+        await page.waitForTimeout(300);
+        assert.match(await page.locator('#obj837 p').innerText(),/Finish it/);
+        await press(pad.Y);
+        await page.waitForFunction(k=>__fix111.ev(k+'.trace().made')>=1,K,{timeout:40000});
+        k=await Kt();console.log('memory',JSON.stringify(k.list));
+        const m0=k.list[0];assert.equal(m0.kind,hit[0]);assert.ok(m0.F>=20&&m0.K>=10,'frames before and after the kill');assert.equal(m0.stage,0);
+        // The night: Plans, "Sleep until morning".
+        await plan(/Sleep until morning/);
+        await page.waitForFunction(k=>!!__fix111.ev(k+'.trace().play'),K,{timeout:20000});
+        k=await Kt();console.log('dream',JSON.stringify(k.play));assert.equal(k.play.band,0);assert.equal(k.play.segs,4,'the run, then the worst second three times');
+        await page.waitForTimeout(1200);await paint();await shot('dream-eyes');
+        k=await Kt();console.log('look',JSON.stringify({her:k.her,them:k.them,cam:k.cam,edge:k.edge,filter:k.filter,phone:k.phone,grade:k.grade,q:k.queued}),
+          'memory',JSON.stringify(await J(`(()=>{const m=${live}.story.mem16.list[0];return {K:m.K,F:m.F,x:m.x,z:m.z,her0:m.her.slice(0,6),herK:m.her.slice(m.K*6,m.K*6+6),them0:m.them.slice(0,5),themK:m.them.slice(m.K*5,m.K*5+5)}})()`)));
+        assert.equal(k.play.view,'eyes','through her own eyes');
+        assert.equal(await ev('document.body.classList.contains("mem16on")'),true);
+        await page.waitForFunction(k=>__fix111.ev(k+'.trace().play?.seg')>=2,K,{timeout:90000});await paint();await shot('dream-hotspot');
+        k=await Kt();console.log('hotspot',JSON.stringify(k.play),'filter',await ev('(document.getElementById("gl")||{style:{}}).style.filter'));
+        await page.waitForFunction(()=>/Awake/.test(document.querySelector('#lisunaNight h2')?.textContent||''),null,{timeout:120000});
+        k=await Kt();console.log('woke',k.woke,'cost',k.cost,'sounds',k.sounds);
+        assert.match(k.woke,/I woke up with my hands shut tight/);assert.equal(k.cost,25);assert.equal(k.dreams,1);assert.equal(k.list[0].n,1);
+        assert.ok(await J(prep+'.focus')<=75,'a broken night costs focus');
+        assert.equal(await ev('document.body.classList.contains("mem16on")'),false,'the dream is over');
+        await shot('dream-awake');
+        await press(pad.A);await page.waitForTimeout(800);
+        // By day, at the place: a flash.
+        await ev(`(()=>{const m=${live}.story.mem16.list[0];P.x=m.x+1.5;P.z=m.z;P.y=c117Gy(P.x,P.z)+.02;P.vx=P.vz=0;return 1})()`);
+        await page.waitForFunction(k=>__fix111.ev(k+'.trace().flashes')>=1,K,{timeout:30000});
+        k=await Kt();console.log('flash',k.flash);assert.match(k.flash,/Here\. I held it down here\.|Here\. The little one\./);
+        // Colder: Silvu (stage 3) through the unravelling's own API, then a person killed (through the recorder's API).
+        for(let i=0;i<4&&(await J(U+'.trace()'))?.stage<3;i++)await ev(U+'.killed({who:"castilian"})');
+        const u=await J(U+'.trace()');console.log('stage',u.stage,u.d);assert.ok(u.stage>=3);
+        const who=await J(`(()=>{const e=ents.find(q=>q.v&&!q.dead&&!q.hidden&&q.v.name&&Math.hypot(q.x-P.x,q.z-P.z)<60)||ents.find(q=>q.v&&!q.dead&&q.v.name);
+          e.x=P.x-2;e.z=P.z;e.y=c117Gy(e.x,e.z);${K}.take(e,'person',{who:e.v.name,sex:sexOf(e),how:'fight'});return e.v.name})()`);
+        await page.waitForFunction(k=>__fix111.ev(k+'.trace().made')>=2,K,{timeout:40000});
+        await plan(/Sleep until morning/);
+        await page.waitForFunction(k=>!!__fix111.ev(k+'.trace().play'),K,{timeout:20000});
+        k=await Kt();console.log('dream 2',who,JSON.stringify(k.play));assert.equal(k.play.band,2);assert.equal(k.play.id,2,'the one not dreamt yet');
+        await page.waitForTimeout(1200);await paint();await shot('dream-outside');
+        k=await Kt();assert.equal(k.play.view,'outside','from outside, the way a guirre sees it');
+        await page.waitForFunction(()=>/Awake/.test(document.querySelector('#lisunaNight h2')?.textContent||''),null,{timeout:120000});
+        k=await Kt();console.log('woke 2',k.woke,k.cost);assert.match(k.woke,/I watched it from above/);assert.equal(k.cost,8);
+        assert.equal(k.err,'');
+        console.log('PASS kill memories: recorded, dreamt through her eyes on the pad, focus lost, the day flash, colder from outside');
       }else if(PART==='rot'){
         // Animals rot (055zzzzb): a goat she kills and walks away from goes through ROT16's stages; she sees it change and
         // says so as she passes. Days are stepped with ROT16's own decay (one call is one game day at the spot).

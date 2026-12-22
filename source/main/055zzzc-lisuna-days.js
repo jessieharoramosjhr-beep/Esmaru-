@@ -1173,6 +1173,7 @@ HH.lisunaDays=(()=>{
     // goats in the thorn below the wall, nothing said and no music; then what she keeps from Ralena. Once per act.
     let still=false;
     function quiet(then){
+      if(HH.killMemory16?.morning(ctx,()=>quiet(then)))return;   // a kill dreamt first, if the night had no sleep (055zzzzn)
       const Q=HH.lisunaMorning;still=true;
       const s=L.start,b=island.site.beach||s;let ox=b.x-s.x,oz=b.z-s.z;const ol=Math.hypot(ox,oz)||1;ox/=ol;oz/=ol;
       const goats=Q.place(s,ox,oz,dry),q=goats.q;ox=goats.ox;oz=goats.oz;const f=c117Yaw(ox,oz),sx=-oz,sz=ox;

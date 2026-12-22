@@ -18,7 +18,7 @@ const SCORE16 = { on: true, want: 'hearth', level: 1, silentUntil: 0, quiet: '',
 {
   const C = SCORE16, BASE = 'audio/music/polished2/score-culture_keilan_';
   const MOOD = { warm: ['hearth', 1], grief: ['grief', 1], fear: ['danger', 1], guard: ['danger', .55] };
-  const SILENT = { 'The peg': s => s === 'Oren', 'One back': () => true, 'The treeline': s => s === 'Dara', Morning: () => true, 'What I didn’t tell Mother': () => true };
+  const SILENT = { 'The peg': s => s === 'Oren', 'One back': () => true, 'The treeline': s => s === 'Dara', Morning: () => true, 'What I didn’t tell Mother': () => true, Asleep: () => true, Awake: () => true };   // the kill dreams (055zzzzn)
   const els = new Map(), idle = new Map();
   let last = performance.now();
   function scene(title, speaker, mood) {
