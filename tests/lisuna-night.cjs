@@ -277,6 +277,14 @@ const server=http.createServer((req,res)=>{
         await step(/Mother/);
       }
     }
+    // The quiet morning before Ralena speaks (055zzzzk): eight silent seconds, then the card and "Go in.".
+    if(await ev('!!HH.lisunaMorning?.on')){
+      await page.waitForFunction(()=>/Go in/.test(document.querySelector('#lisunaNight [aria-current=true]')?.textContent||''),null,{timeout:90000});
+      console.log('morning',await ev('JSON.stringify(HH.lisunaMorning.debug())'));
+      await shot('days-quiet-card');await step(/Go in/);
+      await page.waitForFunction(()=>/third morning/i.test(document.querySelector('#lisunaNight h2')?.textContent||''),null,{timeout:30000});
+      await page.waitForSelector('#lisunaNight nav button',{timeout:30000});
+    }
     await shot('days-three-nights');
     if(await ev('!!HH.openDays16')){
       // Open days (055zzzp): the third day is hers. She walks to the approach above the first landing and begins with Y.
