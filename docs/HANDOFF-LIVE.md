@@ -24,6 +24,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
     screen), which named the 60-vertex instanced mesh drawn by `drawTreesI` → `ib82Flush`.
   - Not done: a trunk cannot tilt down a slope (the instanced shaders take only a yaw), and the broken-off part is not
     drawn lower down.
+- **On main:** Jessie asked; main fast-forwarded to 83f6cd7 (the three fixes) on 22 Dec, "Publish game" succeeded.
 - **Verification:** tests/fallen-rest.cjs PASS. tests/lisuna-night.cjs on seed 501758608 with DAYS_FIXTURE=1
   DAYS_SHOTS=1: "PASS Xbox supper to canoe" (the hunt16 walk and the encounter pad included), no page errors; the new
   qa/lisuna/days-treeline.png has no bars (looked at). Not rerun this round: story, eagle-eye, smooth-frame,
