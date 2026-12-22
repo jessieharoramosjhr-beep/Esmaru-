@@ -4,7 +4,8 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const SX=96,SZ=96,SEA=18,wet=new Uint8Array(SX*SZ),callbacks=new Map();
 for(let z=0;z<32;z++)for(let x=0;x<SX;x++)wet[x+z*SX]=1;
 const mum={uid:35,frame:.3,hair:{col:2},skinRGB:[.51,.3,.21],out:{everyday:{}}};
-const ctx={clearTimeout,SX,SZ,SEA,HH:{shore18:{oceanMap:()=>wet},encounterTakes:{face(){}}},
+const hooks={};
+const ctx={clearTimeout,SX,SZ,SEA,performance,HH:{shore18:{oceanMap:()=>wet},encounterTakes:{face(){}},on(name,fn,opt){(hooks[name]=hooks[name]||[]).push({fn,order:opt.order,id:opt.id})}},
   C117_POSE:{lie(a){a.prone=true},kneel(a){a.kneeling=true}},
   C117:{cast:[],hid:[]},groundY:(x,z)=>z<32?SEA-2:SEA+1,
   c117Gy:(x,z)=>z<32?SEA-1:SEA+2,c117Dna:()=>({dna:mum,age:40}),
@@ -20,6 +21,41 @@ const ctx={clearTimeout,SX,SZ,SEA,HH:{shore18:{oceanMap:()=>wet},encounterTakes:
 const overlays=new Set();
 vm.runInNewContext(fs.readFileSync('source/main/055zzzl-ralena-memory.js','utf8'),ctx);
 const {clips,create}=ctx.HH.ralenaMemory;
+// Ralena's body (Jessie, 22 Dec: "improve animations for Ralena too"): the layer from the research, run through the same
+// hooks the game runs. Freeze, the startle on its delays, a breath before each line, an 8-12 Hz tremor, sobbing, no snaps.
+{
+  const B=ctx.HH.ralenaMemory.body,st=B.state,P=ctx.C117_POSE,D={legLen:.8};
+  const hs=(hooks['poseBones:pose']||[]).sort((p,q)=>p.order-q.order);
+  assert.deepEqual(hs.map(h=>h.id),['claudeA-ralena16-snap','claudeA-ralena16-body'],'two hooks: snapshot before the poses (8990), body after (9100)');
+  const dn={uid:991700},gait=()=>({la:.1,lf:.4,lz:0,ra:-.1,rf:.4,rz:0,T1:[-.05,0,0],H1:[.02,0,0],P0:[.8,0,0]});
+  // one frame as the game draws it: the gait, the snapshot hook, the actor's pose (order 9000), the body hook
+  const frame=(t,pose,base)=>{const A=base||gait();st.t=t;st.at=performance.now();st.prelude=false;st.stride=t*7;
+    hs[0].fn(A,D,dn);if(pose)P[pose](A,D,t);hs[1].fn(A,D,dn);return A;};
+  const poseAt=t=>t<11.65?'witness16':t<24.4?null:'wrench16';
+  // freeze: nothing moves between "Avela?" and "No. No..."
+  let lo=9,hi=-9;for(let t=1;t<1.9;t+=.02){const A=frame(t,'witness16');lo=Math.min(lo,A.T1[0]);hi=Math.max(hi,A.T1[0])}
+  assert.ok(hi-lo<.004,'frozen: the chest stays still '+(hi-lo).toFixed(4));
+  // the startle: the head ducks within a quarter second of the blade
+  const before=frame(3.7,'witness16').H1[0];let duck=0,duckAt=0;
+  for(let t=3.7;t<4.4;t+=.01){const d=before-frame(t,'witness16').H1[0];if(d>duck){duck=d;duckAt=t}}
+  assert.ok(duck>.15&&duckAt>3.85&&duckAt<4.05,'she flinches at the blade: '+duck.toFixed(3)+' at '+duckAt.toFixed(2));
+  // breath: in before "Avela!" (4.92), out through it
+  assert.ok(B.lungs(4.9)>.9&&B.lungs(4.5)<.6&&B.lungs(6.4)<.4,'a gasp before the line, let out through it');
+  // tremor: 8-12 Hz in her elbows after the blade
+  let cross=0,prev=0;const base=frame(7,'witness16').lf;
+  for(let t=7;t<8;t+=.002){const v=frame(t,'witness16').lf-base,sg=Math.sign(v);if(prev&&sg&&sg!==prev)cross++;if(sg)prev=sg}
+  assert.ok(cross/2>=7&&cross/2<=13,'her hands shake at '+(cross/2)+' Hz');
+  // sobbing: catches of breath on her last line
+  let peaks=0,last=0,rise=false;for(let t=80.58;t<81.3;t+=.005){const v=frame(t,'wrench16').T1[0];if(v<last&&rise)peaks++;rise=v>last;last=v}
+  assert.ok(peaks>=3,'she sobs: '+peaks+' catches of breath');
+  // no snaps across the pose changes: the run starts at 11.65 s, they take hold at 24.4 s
+  let worst=0;for(const edge of [11.65,24.4]){let A0=null;for(let t=edge-.2;t<edge+.6;t+=1/60){const A=frame(t,poseAt(t));
+    if(A0)worst=Math.max(worst,Math.abs(A.la-A0.la),Math.abs(A.ra-A0.ra),Math.abs(A.lf-A0.lf),Math.abs(A.rf-A0.rf),Math.abs(A.T1[0]-A0.T1[0]));A0={la:A.la,ra:A.ra,lf:A.lf,rf:A.rf,T1:[A.T1[0]]}}}
+  assert.ok(worst<.09,'no snap between poses: largest change in a frame '+worst.toFixed(3));
+  // the canoe prelude is not hers to haunt
+  st.prelude=true;const calm=gait();hs[1].fn(calm,D,dn);assert.deepEqual(calm.H1,[.02,0,0]);st.prelude=false;
+  console.log('PASS Ralena\'s body: frozen, flinches at '+duckAt.toFixed(2)+' s, breathes with her lines, hands shake at '+(cross/2)+' Hz, '+peaks+' sobs, no snap ('+worst.toFixed(3)+')');
+}
 const folder='game/audio/voice/ralena-ptsd/';
 assert.equal(clips.length,7);
 for(const [key,duration,,lines] of clips){

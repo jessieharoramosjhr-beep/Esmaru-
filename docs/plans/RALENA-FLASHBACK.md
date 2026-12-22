@@ -134,6 +134,38 @@ disappears"; "it's daytime, and then it randomly goes night"; "keep it time accu
   stub repaired); PART=memory in `tests/lisuna-cinema-play.cjs` (taps on the pad, B at 30.2 s, the choice buttons,
   the raider in the fall and rush shots, all seven sounds).
 
+## Her body, 22 Dec (built)
+
+Jessie: "Improve animations for Ralena too." Ralena is Lisuna's mother; this is her memory. Layered on whatever her body
+is doing (witnessing, running, held) by two poseBones hooks keyed to her memory body (uid 991700), so her run keeps the
+walk system's hips and shoulders (`055zzzl`, `ralenaBody`).
+
+- **Freeze.** [S] Shown a horror, people go still: body sway drops and the heart slows (Azevedo et al. 2005,
+  Psychophysiology, 48 volunteers on a stabilometric platform viewing mutilation pictures; Roelofs et al. 2010,
+  Psychological Science, angry faces; Roelofs 2017, "Freeze for action", Phil Trans R Soc B; summaries at
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC5332864 and https://www.eurekalert.org/news-releases/789298).
+  [G] Between "Avela?" and "No. No..." (0.5 to 2.2 s) she holds her breath and nothing moves.
+- **Startle at the blade.** [S] The startle pattern (Landis & Hunt 1939) begins within 100 ms; reported latencies: eye
+  blink 20-40 ms, head 60-120 ms, shoulders 100-121 ms, arms 125-195 ms, legs 145-395 ms (https://www.wikipedia.org/wiki/Startle,
+  https://apps.dtic.mil/sti/pdfs/AD1058975.pdf; secondary summaries, the 1939 paper itself not read).
+  [G] The cut lands at 3.72 s; she flinches at 3.8 s: head down at +0.09 s, shoulders +0.11, arms in +0.16, knees +0.25.
+- **Breath.** [G] A gasp in the 0.38 s before each of her lines (their cue times), the air spent through the line; fast
+  shallow breaths between lines once she has seen. [S] Running, one breath to each pair of strides: runners lock
+  breathing to their stride, often 2:1 (Bramble & Carrier 1983, "Running and breathing in mammals", Science 219:251-256).
+- **Tremor.** [S] Physiological tremor sits around 8-12 Hz; adrenaline makes it bigger, visible to the eye
+  (https://en.wikipedia.org/wiki/Physiologic_tremor; Am Fam Physician 2003;68:1545, https://www.aafp.org/afp/2003/1015/p1545.html).
+  No evidence that fear changes the frequency. [G] Her elbows and shoulders shake at 8.6-11.3 Hz after the blade and
+  again once she has let go.
+- **Sobbing.** [S] "A rapid series of convulsive inspiratory efforts, causing but little air to enter the chest, followed
+  by one long expiration" (Yeo, Manual of Physiology, https://chestofbooks.com/health/physiology/Manual/Modified-Movements-Of-The-Respiratory-Muscles.html;
+  an old text). [G] Four catches of breath, then one long breath out, every 2.3 s, after she lets go and on her last
+  line ([sobbing] at 80.6 s).
+- **No snaps.** The witnessing pose fades into the run over 0.65 s (it used to jump in one frame, about 1 rad at the
+  arms); the run's swinging arms fade into the struggle over 1.1 s.
+- **Test:** `tests/ralena-memory.cjs` "PASS Ralena's body" (frozen chest, flinch time, gasp before a line, tremor
+  frequency, sob catches, largest change in a frame across both pose changes, the canoe prelude untouched).
+- **Gaps:** no source for breathing while screaming lines; the startle latencies are from secondary summaries.
+
 ## Audio delivered (game/audio/voice/ralena-ptsd/, see its README)
 
 08-ralena-hum (warm opening), 09-ralena-gasp (blade), 10-ralena-run-breath (loop), 11-ralena-struggle (cut into

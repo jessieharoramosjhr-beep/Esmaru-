@@ -108,3 +108,14 @@ assert.equal(nodes.get('nav').children[0].textContent,'Wrap half for Aulinai.');
 // She let him go in the memory (story.ralena16): after supper she keeps touching Lisuna's hair.
 assert.match(nodes.get('p').textContent,/^Mother touches my hair every time she passes/);
 console.log('PASS same-sample look and tap, held A, hidden tab, slow frames, single memory and timer cleanup');
+// Ralena at the table (22 Dec): frozen at Lisuna's question, then fast breath and shaking hands once she is back.
+{
+  const B=ctx.HH.birthday16.body,st=B.state,D={legLen:.8};
+  const at=(time,tt,silent)=>{st.time=time;st.silent=silent;const A={T1:[0,0,0],P0:[0,0,0],H1:[0,0,0],la:0,lf:0,lz:0,ra:0,rf:0,rz:0};
+    ctx.C117_POSE.supper16(A,D,0,tt);B.apply(A,tt);return A};
+  const drift=(time,silent)=>{let lo=9,hi=-9;for(let tt=0;tt<4;tt+=.05){const v=at(time,tt,silent).T1[0];lo=Math.min(lo,v);hi=Math.max(hi,v)}return hi-lo};
+  assert.ok(drift(215,false)>.02&&drift(220,true)<.002,'she goes still at the question: '+drift(215,false).toFixed(3)+' -> '+drift(220,true).toFixed(4));
+  let shake=0;for(let tt=0;tt<.5;tt+=.002)shake=Math.max(shake,Math.abs(at(226,tt,false).lf-at(250,tt,false).lf));
+  assert.ok(shake>.008,'her hands shake after the memory: '+shake.toFixed(3));
+  console.log('PASS Ralena at the table: still at the question, shaking after');
+}

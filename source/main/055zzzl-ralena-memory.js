@@ -70,6 +70,74 @@ HH.ralenaMemory=(()=>{
     if(s>0){legBuf[0]+=(s0-legBuf[0])*s;legBuf[1]+=(s1-legBuf[1])*s;legBuf[2]+=(s2-legBuf[2])*s;legBuf[3]+=(s3-legBuf[3])*s}
     A.legs=legBuf;
   }
+  // Ralena's body (22 Dec, Jessie: "improve animations for Ralena too"). Layered on top of whatever she is doing
+  // (witnessing, running, held) by two poseBones hooks keyed to her memory body (uid 991700), so her run keeps the walk
+  // system's hips and shoulders. Research: docs/plans/RALENA-FLASHBACK.md, "Her body".
+  // - Freeze: shown a horror, people go still: body sway drops and the heart slows (Azevedo et al. 2005, Psychophysiology;
+  //   Roelofs et al. 2010, Psychological Science; Roelofs 2017, Phil Trans R Soc B) [S]. Between "Avela?" and "No. No..."
+  //   she holds her breath and nothing moves.
+  // - Startle at the blade: the startle pattern (Landis & Hunt 1939) starts within 0.1 s; the head moves at about
+  //   60-120 ms, the shoulders 100-120 ms, the arms 125-195 ms, the legs 145-395 ms [S]. Each part flinches on its delay.
+  // - Breath: a gasp before each line and the air spent through it; between lines fast shallow panic breaths [G].
+  //   Running, one breath to each stride pair, the 2:1 coupling runners fall into (Bramble & Carrier 1983, Science) [S].
+  // - Tremor: physiological tremor sits at about 8-12 Hz and adrenaline makes it bigger, visible (Wikipedia, Physiologic
+  //   tremor; Am Fam Physician 2003;68:1545) [S]. Her hands shake after the blade, and again once she has let go.
+  // - Sobbing: "a rapid series of convulsive inspiratory efforts ... followed by one long expiration" (Yeo, Manual of
+  //   Physiology) [S]. After she lets go and on her last line.
+  // - No snaps: the witnessing pose fades into the run, and the run's swinging arms into the struggle.
+  // Nothing allocates per frame.
+  const BODY16={uid:991700,t:0,at:-1e9,stride:0,prelude:false,err:null,applied:0};
+  const SAID=[.2,2.15,4.92,6.94,8.33,13.02,14.54,16.59,19.15,21.24,30.64,34.15,35.64,38.17,40.68,42.85,44.82,69.2,72.38,74.6,77.99,79.19],SOB=80.61,STARTLE=3.8;
+  const snapB=new Float32Array(15);
+  function snapA(A){
+    snapB[0]=A.la;snapB[1]=A.lf;snapB[2]=A.lz;snapB[3]=A.ra;snapB[4]=A.rf;snapB[5]=A.rz;
+    for(let i=0;i<3;i++){snapB[6+i]=A.T1[i];snapB[9+i]=A.H1[i];snapB[12+i]=A.P0[i]}
+  }
+  function towardSnap(A,w){   // w = 1: all the way back to the body before the pose
+    if(!(w>0))return;
+    A.la+=(snapB[0]-A.la)*w;A.lf+=(snapB[1]-A.lf)*w;A.lz+=(snapB[2]-A.lz)*w;A.ra+=(snapB[3]-A.ra)*w;A.rf+=(snapB[4]-A.rf)*w;A.rz+=(snapB[5]-A.rz)*w;
+    for(let i=0;i<3;i++){A.T1[i]+=(snapB[6+i]-A.T1[i])*w;A.H1[i]+=(snapB[9+i]-A.H1[i])*w;A.P0[i]+=(snapB[12+i]-A.P0[i])*w}
+  }
+  const env=(x,a,d)=>x<0?0:x<a?x/a:Math.exp(-(x-a)/d);
+  // How full her lungs are, 0 to 1, from her lines: a gasp in the 0.38 s before each, let out through it.
+  function lungs(t){
+    let b=0;
+    for(let i=0;i<SAID.length;i++){const c=SAID[i],u=t-c;
+      if(u>-.38&&u<=0)b=Math.max(b,smooth((u+.38)/.38));else if(u>0&&u<6)b=Math.max(b,Math.exp(-u/1.1));}
+    return b;
+  }
+  function ralenaBody(A,D,t){
+    const fear=ramp(t,.4,1.2),freeze=ramp(t,.5,.9)*(1-ramp(t,1.95,2.25)),running=t>=11.65&&t<25.4;
+    // No snaps: the witnessing pose fades into the run; the run's arms fade into the struggle.
+    if(t>=11.65&&t<12.3){const w=smooth((t-11.65)/.65);snapA(A);C117_POSE.witness16(A,D,11.64);towardSnap(A,w)}
+    else if(t>=24.4&&t<25.5)towardSnap(A,1-smooth((t-24.4)/1.1));
+    // Startle at the blade, each part on its own delay.
+    const eH=env(t-STARTLE-.09,.07,.3),eS=env(t-STARTLE-.11,.07,.3),eA=env(t-STARTLE-.16,.08,.35),eL=env(t-STARTLE-.25,.1,.4);
+    A.H1[0]-=.26*eH;A.T1[0]-=.12*eS;A.la+=.18*eA;A.ra+=.12*eA;A.lf+=.5*eA;A.rf+=.3*eA;A.lz+=.12*eA;A.rz-=.12*eA;A.P0[0]-=.04*eL;
+    // Breath: held in the freeze, a gasp before each line; panting between; locked to her stride while she runs.
+    let b=lungs(t);
+    if(running)b=Math.max(b*.8,.5+.5*Math.sin(BODY16.stride));
+    else b=Math.max(b,fear*(1-freeze)*.45*(.5+.5*Math.sin(t*3.5)));
+    if(freeze>0)b+=(.75-b)*freeze;
+    const sobW=Math.max(.85*gesture.rest,ramp(t,80.3,80.8))*(1-ramp(t,83,85));
+    b*=1-sobW;
+    A.T1[0]+=.055*(b-.5);A.H1[0]+=.035*(b-.5);A.P0[0]+=.007*(b-.5);
+    // Sobbing: four catches of breath, then one long breath out, every 2.3 s.
+    if(sobW>0){
+      const u=(t-SOB+23)%2.3,ex=smooth(clamp((u-.62)/1.3,0,1))*(1-smooth(clamp((u-2.05)/.25,0,1)));
+      const si=env(u,.05,.09)+env(u-.16,.05,.09)+env(u-.32,.05,.09)+env(u-.48,.05,.09);
+      A.T1[0]+=sobW*(.05*si-.07*ex);A.H1[0]+=sobW*(.06*si-.08*ex);A.P0[0]+=sobW*(.009*si-.012*ex);A.la+=sobW*.03*si;A.ra+=sobW*.03*si;
+    }
+    // Tremor in her hands: after the blade, and again once she has let go.
+    const amp=.016*ramp(t,4.2,6)*(t<11.65?1:0)+.013*Math.max(gesture.rest,ramp(t,69.5,72));
+    if(amp>0){A.lf+=amp*sin(t*58.4);A.rf+=amp*sin(t*67.2+1);A.la+=amp*.5*sin(t*54+2);A.ra+=amp*.5*sin(t*71+.5);A.H1[2]+=amp*.25*sin(t*62.2)}
+    BODY16.applied++;
+  }
+  if(HH.on){
+    const mine=dn=>dn&&dn.uid===BODY16.uid&&!BODY16.prelude&&(typeof performance==='undefined'||performance.now()-BODY16.at<500);
+    HH.on('poseBones:pose',function(A,D,dn){if(mine(dn))snapA(A)},{id:'claudeA-ralena16-snap',owner:'claudeA',order:8990});
+    HH.on('poseBones:pose',function(A,D,dn){if(!mine(dn))return;try{ralenaBody(A,D,BODY16.t)}catch(e){BODY16.err=String(e&&e.message||e)}},{id:'claudeA-ralena16-body',owner:'claudeA',order:9100});
+  }
   Object.assign(C117_POSE,{
     expecting16(A,D,t){
       A.ra=.1;A.rf=.3;A.rz=.2;A.la=.15;A.lf=.42;A.lz=-.14;
@@ -555,6 +623,7 @@ HH.ralenaMemory=(()=>{
     }
     function frame(h){
       const t=clock;
+      BODY16.t=t;BODY16.stride=stride;BODY16.prelude=prelude>0;BODY16.at=typeof performance!=='undefined'?performance.now():0;
       for(const e of crowd)C117.hid.push(e);
       if(prelude>0){
         const u=6-prelude;
@@ -701,5 +770,5 @@ HH.ralenaMemory=(()=>{
         flash,level,heard,far:night.marine16.far,edge:vig?+vig.style.opacity:-1,edgeBase,steps:lastStep,taps,energy,dolly,muffle,
         lens:night.lens16}}};
   }
-  return {create,clips,gesture};   // gesture: read by the struggle poses; the pose lab sets it to pose them
+  return {create,clips,gesture,body:{state:BODY16,apply:ralenaBody,snap:snapA,lungs}};   // gesture: read by the struggle poses; the pose lab sets it to pose them
 })();

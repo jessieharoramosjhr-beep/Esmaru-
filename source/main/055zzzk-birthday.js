@@ -67,6 +67,25 @@ HH.birthday16=(()=>{
     a.la=.66-.57*rise;a.lf=1.03-.84*rise;a.lz=-.22;
     a.ra=.84-.72*rise+.19*item;a.rf=.58+item*1.48-.39*rise;a.rz=.23-.18*item;
   };
+  // Ralena at the table (22 Dec, Jessie: "improve animations for Ralena too"), the same body truths as her memory
+  // (055zzzl "Her body"; docs/plans/RALENA-FLASHBACK.md). When Lisuna's question lands she freezes: breath held, the
+  // table pose's slow breathing and head drift stopped (reduced sway, Azevedo et al. 2005; Roelofs 2017) [S]. Back from
+  // the memory, her breath comes fast and her hands shake (physiological tremor, 8-12 Hz, made visible by adrenaline) [S]
+  // for about ten seconds while she masters it, harder if she fought in the memory [G]. A hook keyed to her table body.
+  const SUP16={dna:null,at:-1e9,time:0,silent:false,fought:false};
+  function supperBody(A,tt){
+    const time=SUP16.time,f=SUP16.silent?1:clamp((time-silenceAt+.3)/.3,0,1)*(time<memoryAt?1:0);
+    if(f>0){A.T1[0]+=(.02-.015*Math.sin(tt*2))*f;A.H1[0]-=.037*Math.sin(tt*1.7)*f}
+    const a=(SUP16.fought?1:.75)*ease((time-refusal[0])/.4)*(1-ease((time-232)/8));
+    if(a>0){
+      A.T1[0]+=.04*a*Math.sin(time*3.6);A.H1[0]+=.02*a*Math.sin(time*3.6-.4);
+      const m=.012*a;A.lf+=m*Math.sin(tt*58.4);A.rf+=m*Math.sin(tt*67.2+1);A.la+=m*.5*Math.sin(tt*54+2);A.ra+=m*.5*Math.sin(tt*71+.5);
+    }
+  }
+  if(HH.on)HH.on('poseBones:pose',function(A,D,dn){
+    if(!dn||dn!==SUP16.dna||!(performance.now()-SUP16.at<500))return;
+    try{supperBody(A,A.t||0)}catch(_){}
+  },{id:'claudeA-ralena16-supper',owner:'claudeA',order:9100});
   // Back at the table, as she whispers "Veiso si.", her hand goes to her stomach for a beat (k: how far).
   // The player has just seen why (055zzzl); Lisuna only sees the gesture. Same reach as the memory's cradle.
   C117_POSE.supperBelly16=(a,d,k,t)=>{
@@ -237,6 +256,7 @@ HH.birthday16=(()=>{
         const talking=who===i&&time<until,drink=!remembering&&!angry&&!talking&&off<0?Math.max(0,Math.sin(Math.min(Math.PI,((time+i*5.3)%17)*1.18))):0;
         const c=c117Cast(p.who,px+dx,walk?c117Gy(px+dx,pz+dz):y,pz+dz,a+(c117Yaw(away*3.5,-4)-a)*ease(off-.52),walk?null:'supper16',
           {talk:talking,k:off>0?-ease(off/1.2):drink,look:talking?.04:Math.sin(time*.62+i)*.25,spd:walk?1.1:0,anim:time*7,mvf:walk?.64:0});
+        if(i===0){SUP16.dna=c.dna;SUP16.at=performance.now();SUP16.time=time;SUP16.silent=silent&&!memory.started;SUP16.fought=story.ralena16==='fought'}
         if(angry||remembering){
           // She starts to show Lisuna, then stops. Match the raised hand
           // across the cut and lower it on the first words back at supper.
@@ -432,5 +452,5 @@ HH.birthday16=(()=>{
       close(){unhook();memory.close();ui.remove();for(const sound of sounds)sound.audio.pause()},
       trace(){return {time,focus,taken,choice,answering:!answers.hidden,ralena:story.ralena16,belly:!!story.belly16,whisperAt,cue,who,asked,silent,held,skipped:!!story.birthdaySkipped,pan:v.pan,pitch:v.pitch,finished,gaze:{...gaze},memory:memory.trace(),inside:memory.active}}};
   }
-  return {start,script,clearing};
+  return {start,script,clearing,body:{state:SUP16,apply:supperBody}};
 })();

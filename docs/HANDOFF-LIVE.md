@@ -225,6 +225,18 @@ docs/scripts/lisuna/day-02/the-trade/ (README beats and branches, dialogue sheet
   stays out of her body; shots qa/lisuna-body/9-hair-turn.png and 10-hair-run.png). In the lab she runs sideways to
   her facing, so the run shot shows her hair swinging out to the side. Setting `S.hair16 = false` turns the strands off.
   Not yet looked at in the story scenes (the opening, the supper, the canoe).
+- **Ralena's body (built, 22 Dec, Jessie: "improve animations for Ralena too"):** Ralena is Lisuna's mother; the
+  flashback is hers. A layer on her memory body (055zzzl `ralenaBody`, hooks claudeA-ralena16-snap at 8990 and
+  claudeA-ralena16-body at 9100, keyed to uid 991700, off during the canoe prelude): she freezes and holds her breath
+  before "No. No...", flinches at the blade (head, then shoulders, arms, knees, on measured startle delays), gasps
+  before each line, breathes with her stride while running, her hands shake at 8.6-11.3 Hz after the blade and after
+  letting go, and she sobs (four catches, one long breath out) on her last line. The witnessing pose now fades into the
+  run and the run into the struggle (it snapped about 1 rad in one frame before). At the supper (055zzzk) she goes still
+  at Lisuna's question and her breath and hands shake for about ten seconds after the memory. Research:
+  `docs/plans/RALENA-FLASHBACK.md` "Her body". Tests: ralena-memory "PASS Ralena's body", supper-controller "PASS
+  Ralena at the table" PASS. Browser: PART=memory PASS (fought route, no page errors, shots in qa/lisuna-cinema);
+  supper-skip PASS on the new build; PART=birthday TABLE_ONLY PASS. The startle is off-frame in the blade shot (the camera
+  is on the killing); it was checked by numbers only. Not run this round: smooth-frame, story, iPhone.
 - **Tests run 22 Dec (commit 26cd4ea):** ralena-memory, air-arms, supper-controller, lisuna-days, lisuna-talk,
   lisuna-body, low-run and smooth-frame all PASS; PART=memory PASS both ways (let go, and RESIST=1), no page errors.
   Two small changes came after the last browser run (Ralena no longer flagged chase16; her reach stays aimed during a
