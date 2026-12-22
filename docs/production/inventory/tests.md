@@ -51,6 +51,7 @@
 | [tests/fog-lite.cjs](../../../tests/fog-lite.cjs) | 8783 |
 | [tests/gravity.cjs](../../../tests/gravity.cjs) | 7046 |
 | [tests/ground-combat.cjs](../../../tests/ground-combat.cjs) | 4229 |
+| [tests/hair-strands.cjs](../../../tests/hair-strands.cjs) | 8386 |
 | [tests/heed-play.cjs](../../../tests/heed-play.cjs) | 7000 |
 | [tests/holding-house.cjs](../../../tests/holding-house.cjs) | 13605 |
 | [tests/houses-check.cjs](../../../tests/houses-check.cjs) | 5227 |
@@ -59,7 +60,7 @@
 | [tests/keilan-check.cjs](../../../tests/keilan-check.cjs) | 4970 |
 | [tests/landing-shot.cjs](../../../tests/landing-shot.cjs) | 1231 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
-| [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 4875 |
+| [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 6656 |
 | [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 101440 |
 | [tests/lisuna-cinema.cjs](../../../tests/lisuna-cinema.cjs) | 6182 |
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 15798 |

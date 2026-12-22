@@ -44,14 +44,36 @@ const server = http.createServer((req, res) => {
       // Her hair moves (Jessie, 22 Dec: "it looks so stiff"): the spring follows her head's motion while she runs,
       // and settles while she stands.
       if (state === 'run' || state === 'idle-neutral') {
+        if (state === 'idle-neutral') await page.waitForTimeout(2500);   /* a turn swings the hair for a few seconds */
         let most = 0;
         for (let k = 0; k < 16; k++) { const w = await page.evaluate(() => Array.from(LISUNA_BODY.sway)); most = Math.max(most, Math.hypot(...w)); await page.waitForTimeout(50); }
         console.log(state, 'hair sway', most.toFixed(4));
         if (state === 'run') assert.ok(most > .002, 'her hair swings while she runs: ' + most);
-        else assert.ok(most < .03, 'her hair settles while she stands: ' + most);
+        else assert.ok(most < .045, 'her hair settles while she stands (a breeze still moves it a little): ' + most);
       }
       await page.screenshot({ path: path.join(shots, i + '-' + state + '.png') });
     }
+    // The strands (HAIR16, Jessie: "research how actual hair flows"): on, simulated, never inside her body, and a quick
+    // turn leaves the long hair behind before it follows.
+    const strands = await page.evaluate(() => ({ on: LISUNA_BODY.strands, maxV: LISUNA_BODY.maxV, err: LISUNA_BODY.hairErr || null }));
+    console.log('strands', JSON.stringify(strands));
+    assert.equal(strands.on, 1, 'hair strands on');
+    await page.evaluate(() => { CHARLAB.set({ state: 'idle-neutral', view: 'full' }); CHARLAB.people[0].yaw = 2.6; });
+    await page.waitForTimeout(1500);
+    let lag = 0, clear = 1, nan = false;
+    for (let k = 0; k < 24; k++) {
+      const r = await page.evaluate(k => { const p = CHARLAB.people[0]; p.yaw = 2.6 + Math.min(1, k / 6) * 1.5; const h = LISUNA_BODY.hair;
+        return h ? { lag: Math.hypot(h.tip[0], h.tip[2]), clear: h.clear, nan: Array.from(h.x).some(v => !(v === v)), steps: h.steps } : null; }, k);
+      if (r) { lag = Math.max(lag, r.lag); clear = Math.min(clear, r.clear); nan = nan || r.nan; }
+      if (k === 4) await page.screenshot({ path: path.join(shots, '9-hair-turn.png') });
+      await page.waitForTimeout(33);
+    }
+    console.log('turn lag', lag.toFixed(3), 'clear', clear.toFixed(4));
+    assert.ok(lag > .015, 'a quick turn leaves her hair behind: ' + lag);
+    assert.ok(clear > -.006 && !nan, 'the strands stay out of her body and finite');
+    await page.evaluate(() => { CHARLAB.set({ state: 'run', view: 'full' }); CHARLAB.people[0].yaw = 2.4; });
+    await page.waitForTimeout(900);
+    await page.screenshot({ path: path.join(shots, '10-hair-run.png') });
     const diff = (a, b) => a && b ? a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) : 0;
     const draws = await page.evaluate(() => LISUNA_BODY.draws);
     console.log('draws', draws, 'walk vs idle', diff(seen.walk, seen['idle-neutral']).toFixed(3), 'run vs idle', diff(seen.run, seen['idle-neutral']).toFixed(3));

@@ -218,6 +218,13 @@ docs/scripts/lisuna/day-02/the-trade/ (README beats and branches, dialogue sheet
   `tests/air-arms.cjs`. The jump layer's per-frame objects are now pooled.
 - **Lisuna's hair (built):** below the ears it trails her head on a spring, bounces with her steps, drifts, and hangs
   toward the ground when she bends (055zzz7 vertex shader, one spring per person). Test: `tests/lisuna-body.cjs`.
+- **Lisuna's hair as strands (built, 22 Dec, Jessie: "research how actual hair flows"):** HAIR16 (055zzz6z) simulates
+  seven guide strands from her hair mesh; 055zzz7 bends every hair vertex with its two nearest guides. Research and every
+  choice: `docs/research/HAIR-MOTION.md`. Tests: `tests/hair-strands.cjs` (standing, running, a stop, bending, a head
+  turn, wind, collisions, 30/60 fps, cuts, no allocation) PASS; `tests/lisuna-body.cjs` PASS (strands on, turn lag,
+  stays out of her body; shots qa/lisuna-body/9-hair-turn.png and 10-hair-run.png). In the lab she runs sideways to
+  her facing, so the run shot shows her hair swinging out to the side. Setting `S.hair16 = false` turns the strands off.
+  Not yet looked at in the story scenes (the opening, the supper, the canoe).
 - **Tests run 22 Dec (commit 26cd4ea):** ralena-memory, air-arms, supper-controller, lisuna-days, lisuna-talk,
   lisuna-body, low-run and smooth-frame all PASS; PART=memory PASS both ways (let go, and RESIST=1), no page errors.
   Two small changes came after the last browser run (Ralena no longer flagged chase16; her reach stays aimed during a

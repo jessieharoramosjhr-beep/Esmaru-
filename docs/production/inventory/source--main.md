@@ -186,7 +186,8 @@
 | [source/main/055zzz4-lisuna.js](../../../source/main/055zzz4-lisuna.js) | 6579 |
 | [source/main/055zzz5-lisuna-shore.js](../../../source/main/055zzz5-lisuna-shore.js) | 15867 |
 | [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 27128 |
-| [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 16144 |
+| [source/main/055zzz6z-hair-strands.js](../../../source/main/055zzz6z-hair-strands.js) | 17304 |
+| [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 19116 |
 | [source/main/055zzz8-lisuna-home.js](../../../source/main/055zzz8-lisuna-home.js) | 6151 |
 | [source/main/055zzz9-lisuna-voice.js](../../../source/main/055zzz9-lisuna-voice.js) | 8270 |
 | [source/main/055zzzA-title-camera.js](../../../source/main/055zzzA-title-camera.js) | 6645 |
@@ -223,4 +224,4 @@
 | [source/main/055zzzzd-trade.js](../../../source/main/055zzzzd-trade.js) | 11283 |
 | [source/main/055zzzze-autosave.js](../../../source/main/055zzzze-autosave.js) | 4592 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 80592 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 81117 |

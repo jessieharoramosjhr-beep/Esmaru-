@@ -29,7 +29,7 @@ docs/DEV-TOOLS.md,docs,4591,a589dade1cde3f73a48d4a0a83127e4c2b0db634
 docs/ENCOUNTER-MOTION.md,docs,4050,c22808474c83910916f1566cce4978c51ed356cc
 docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-ENCOUNTER.md,docs,16551,004a741ca75b98cc73fd0327c7e443ad8c1042ae
-docs/HANDOFF-LIVE.md,docs,24829,e791f335f8d55af556e505ec59c71b61283eb4b7
+docs/HANDOFF-LIVE.md,docs,26446,3bff94b90c838f53f153f9101a127ad4cf8f3122
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
 docs/ISLAND-1495.md,docs,34139,2b06dbca6f31156aea3ca69187458fa965bb1d9e
@@ -129,6 +129,7 @@ docs/production/testing.md,docs/production,10671,e28e3f244afe6372edf5587411d3fbc
 docs/production/world.md,docs/production,3114,1615243a3895557c36ecaf73c53e7ce6abc17e09
 docs/reference/Esmaru-Canary-Islands-Plant-Reference.pdf,docs/reference,141718,00c685dafc5a857a66edb9f830b60feb2a3b2547
 docs/reference/trade-ui-codex.png,docs/reference,3729248,e8e9e20883feb66b184d761295cca954d9f0b713
+docs/research/HAIR-MOTION.md,docs/research,7283,1d24a52bc8df2311f0602ab9e3fc1708ce6e829b
 docs/research/captivity-and-survival.md,docs/research,14144,9479b374089ab19e7007bb6e8c89ece89d4df44a
 docs/research/peoples-appearance.md,docs/research,10182,41912d666cb43d25c7daaaaeb556716196d1e693
 docs/research/two-sisters.md,docs/research,15313,463f95f9e590715e4f163bfacc582d3f7345a5e7
@@ -535,7 +536,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,10673524,969de1bc00fbf91fa3f23c7ed17d97626d08ee9f
+game/hollow-hearth.js,game,10683664,feed01b0760a716bdbf6b59221e6f26b2597811e
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -715,14 +716,16 @@ qa/hunger-body/2-feeding-a-starving-villager.png,qa,1233641,b097cee26320df9ba85a
 qa/hunger-body/2a-the-action-menu.png,qa,989710,64767e99b0a7d15022fdcf5616403ddc6daae1c3
 qa/hunger-body/2b-holding-out-food.png,qa,1216523,2518b345f52e190a00b8d9e53287549b3b88d9cd
 qa/hunger-body/3-a-dying-villager.png,qa,1368930,3699ec3a19726f5ca26059f76ce739643eb41632
-qa/lisuna-body/0-idle-neutral.png,qa,320760,dd83a02371ae71ebff18faed30e6896ffe29c929
-qa/lisuna-body/1-idle-neutral.png,qa,293620,3fffff3d28ec63d452c28294b15afd2ee94315cc
-qa/lisuna-body/2-idle-neutral.png,qa,306870,fe60a5f92ea1e9c16bac496341c0d051d47742eb
-qa/lisuna-body/3-idle-afraid.png,qa,312719,fb0181ff17bfaa4a2868fa466cc3e0325ae2158c
-qa/lisuna-body/4-walk.png,qa,318796,84762ca71ac834cd03f4812099d99dbe73479414
-qa/lisuna-body/5-run.png,qa,322521,25b91ab5c6beb81a639c007fd3902b8bb68a2a17
-qa/lisuna-body/6-talk.png,qa,331172,6d95997539730dcd46ce018e27b4dd0ce3cfffb3
-qa/lisuna-body/7-idle-grief.png,qa,318674,e262f6f5706253be5df952541960d44e6251fee8
+qa/lisuna-body/0-idle-neutral.png,qa,320205,07acf4ef14b28ac28e901ee0ff6b3998233d1d67
+qa/lisuna-body/1-idle-neutral.png,qa,291983,1b8653cb1a6a7c7cb89138b83349f4bf3da32fdf
+qa/lisuna-body/10-hair-run.png,qa,316079,87abaaf25d437c614923f022746dfbef30d0ac00
+qa/lisuna-body/2-idle-neutral.png,qa,307199,a147be2c750a98983e88b7f0a2185946cd4e6d2e
+qa/lisuna-body/3-idle-afraid.png,qa,315344,6b8522835473099cdd5eb86652e56546e8f8da03
+qa/lisuna-body/4-walk.png,qa,319818,8854a22b64ec636a1c4fb132ca136ca9e4871be8
+qa/lisuna-body/5-run.png,qa,324627,f26917114cabe08b664b3ebdae96012c88101b70
+qa/lisuna-body/6-talk.png,qa,330530,06d231b174626ad3fa34125551e9367e72b389b2
+qa/lisuna-body/7-idle-grief.png,qa,319719,b9b06cd73a3b226190105ed6b8e12da28ba48bc0
+qa/lisuna-body/9-hair-turn.png,qa,308458,db8a09fca71d0930738e8c23bcd56c80e9fe7017
 qa/lisuna-cinema/birthday-belly.png,qa,605694,029ef91d755a7700cba71db3f5f9e0a3e7397bb2
 qa/lisuna-cinema/birthday-bread.png,qa,751008,503774099ae558d05334950b5361e93b3c5c700a
 qa/lisuna-cinema/birthday-ralena.png,qa,550210,38ac206bbdd8611f1c326727670a58daa38e1707
@@ -838,7 +841,7 @@ qa/sisters-wood/S12.png,qa,892015,1818a281b5af70ccfb63ed8d8342cfa6f063f905
 qa/sisters-wood/iphone-S03.png,qa,2545892,ff1ad4bdca4b141ebaf4e001b9590c7f3e277c8e
 qa/sisters-wood/iphone-S07.png,qa,2685111,16cf3b741c0984b60c06a9bc87bcf7cf15e355ff
 qa/sisters-wood/iphone-S12.png,qa,2602746,a4042e7ec45e26afd453735cd8b99c7c19cee75d
-qa/smooth-frame/1-playing.png,qa,800063,88ed5eaba8a1e701467ea742f7fc97ff334dc016
+qa/smooth-frame/1-playing.png,qa,447117,ced1d41acc44593d01068395fb1b4972406c5679
 qa/story/1-canoe-panel.png,qa,423832,420d82ff0fc53c21aeb232f0bc3e1feb77d9efd3
 qa/story/2-what-we-came-for.png,qa,503347,bbc4a67f321ff74c2f25cad0dc54cd3f39d5ff4c
 qa/story/4-after.png,qa,973813,8c4a0cb71ce786285bbcab7c30e94307358dab32
@@ -1080,7 +1083,8 @@ source/main/055zzz3-dev-tools.js,source/main,41959,6787bf4f6cd6adb0b77c15e44c262
 source/main/055zzz4-lisuna.js,source/main,6579,669b0cd6d84b769c53ebe9c1cc84d8c0356a913b
 source/main/055zzz5-lisuna-shore.js,source/main,15867,f51dfcb5c9769e4e5e5cb4f154479395b1045ba2
 source/main/055zzz6-lisuna-night.js,source/main,27128,c1496448196aa7f5cc8b113cf3f6b60b8f42f889
-source/main/055zzz7-lisuna-body.js,source/main,16144,e25ae7eacb13040dcb5673002e8376ff80173920
+source/main/055zzz6z-hair-strands.js,source/main,17304,bd763cab7b80e0642e32da0b5fb0dc636356916f
+source/main/055zzz7-lisuna-body.js,source/main,19116,1f806ff31d37ca187f64552e34516bd29172509e
 source/main/055zzz8-lisuna-home.js,source/main,6151,c106f7853a70f55d7a4944ec25240c07ecc6df88
 source/main/055zzz9-lisuna-voice.js,source/main,8270,1e65faf453f1fa0551379adecc56ed36ee3833e1
 source/main/055zzzA-title-camera.js,source/main,6645,6fe03f415ab0428c52ebd77805c6d29e361c658d
@@ -1117,7 +1121,7 @@ source/main/055zzzzc-unravel.js,source/main,16905,c839a70098f0c62e074ab528a5bc33
 source/main/055zzzzd-trade.js,source/main,11283,b494d9f129217a987dc6f960afff2aaf336e8a54
 source/main/055zzzze-autosave.js,source/main,4592,d2db11e76bd98330eaf21fcef4c599587a014c85
 source/main/056-close-and-service-worker.js,source/main,1176,03b7836807b9ba8234001f2c1dd604fafbb1dbe0
-source/main/INDEX.md,source/main,80592,67fc92e90763c16e006e60c24c7077c6df664647
+source/main/INDEX.md,source/main,81117,3096192281b7c2438181cb4391626e87b3330b0d
 source/neighbourhood-stories.js,source,7641,45c19f35ac162149b3a17f49a7a223f733d09175
 source/plant-life.js,source,25880,7f8da1abf1607c8b484f07d8ee80322c8f18bdad
 source/sfx-bank.js,source,4486,dbfc0159ff850712ba638399b56a2037d024616a
@@ -1174,6 +1178,7 @@ tests/first-touch.cjs,tests,11756,04cd94a96c4ccd632f876ae25333d7735d1867dc
 tests/fog-lite.cjs,tests,8783,29e059c42bf22ac70e8fbe03659e1330c81f4914
 tests/gravity.cjs,tests,7046,1bf11c560759204ac035cfde1db9a9c3d365b5fa
 tests/ground-combat.cjs,tests,4229,f46d4743b49ebdd647968ca66e478dc67badb983
+tests/hair-strands.cjs,tests,8386,502224c349dc685d063fb224e444ec0809e2d2b1
 tests/heed-play.cjs,tests,7000,cb4d88913ebc5713c47932d2f3657d8db718b509
 tests/holding-house.cjs,tests,13605,4e01429637a357ab47306386fe2e479c8449c195
 tests/houses-check.cjs,tests,5227,d56d5e51a654d614e5b067c889fec96a6f4cd289
@@ -1182,7 +1187,7 @@ tests/island-life.cjs,tests,3188,385f2a40cea8d1eb77937de8a1518b72e522b7ee
 tests/keilan-check.cjs,tests,4970,f74f485328d0a885a5a3b8fcd0b6da206e7fa65d
 tests/landing-shot.cjs,tests,1231,1b3d6b32cb878445570a0184d764894c1d680046
 tests/lisuna-audio.cjs,tests,1965,d0a26b1c3ee585c96046f3f6d4438d473d3d1327
-tests/lisuna-body.cjs,tests,4875,268728f3a0c72b3428324b1925d00bb818bd50ce
+tests/lisuna-body.cjs,tests,6656,c1d8aa17ff3e63a2250b254a0a6534116b443d71
 tests/lisuna-cinema-play.cjs,tests,101440,c92795f257fc1fd6a893b55a8a039fbfc864e25c
 tests/lisuna-cinema.cjs,tests,6182,666eccb1ea3836196dc12d57b63f449e9af79f06
 tests/lisuna-days.cjs,tests,15798,ccfc203fe436d353cc4cf5d7915ec4403000086b

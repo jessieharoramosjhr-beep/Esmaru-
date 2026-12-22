@@ -12,14 +12,17 @@
    her hands); meshFor gives an empty mesh, so the native draw only poses the bones; then her parts are drawn with
    rig97Upload's bones. Two face controls from rig.py, blink and jaw, are baked as a 4-byte attribute: she blinks, and
    her jaw moves when she talks. No allocation per frame: the empty mesh records and uniforms are reused.
-   Her hair moves (22 Dec, Jessie: "she literally looks like a doll"): below the ears it trails the head on a spring,
-   bounces with her steps, drifts, and hangs toward the ground when she bends; the scalp stays put. Vertex shader only.
+   Her hair moves (22 Dec, Jessie: "she literally looks like a doll", then "research how actual hair flows"): seven
+   simulated guide strands (HAIR16, 055zzz6z) swing, trail, bounce, rest on her back and shoulders, drift in the island's
+   wind and settle; each hair vertex follows its two nearest guides in the vertex shader, so the waves of her hair mesh
+   are kept. Simulated only within 22 m of the camera; past that, and on a device short of vertex uniforms, the hair
+   keeps the one-spring sway it had before.
    Research: docs/LISUNA.md (stature 160 cm from the ULPGC skeletal study of Lanzarote women [S]; her dress [S]/[G]).
    ===================================================================================================================== */
 const LISUNA_BODY = (() => {
   const api = { ready: false, error: null, draws: 0, meta: null, id: 'orig.lisuna' }, root = 'characters/lisuna/';
   const is = d => d && d.castId === api.id;
-  let data = null, prog = null, parts = null, tex = null, empty = null;
+  let data = null, prog = null, parts = null, tex = null, empty = null, hairM = null, strands = 0;
   const poseMesh = new Map();
   function image(name) {
     return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(Error(name)); im.src = root + name; });
@@ -49,6 +52,7 @@ const LISUNA_BODY = (() => {
         n: data.parts[n].indices, stride: data.parts[n].stride, morph: i === 0 }));
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); gl.bindBuffer(gl.ARRAY_BUFFER, ab);
       tex = ims.map(texture); empty = gl.createBuffer();
+      if (typeof HAIR16 !== 'undefined') try { hairM = HAIR16.build(new Float32Array(bins[4]), 8, data.parts.hair.vertices, data.origins); api.hairModel = hairM; } catch (e) { api.hairErr = String(e && e.message || e); }
       api.ready = true;
     } catch (e) { api.error = String(e && e.message || e); console.error('Lisuna body:', e); }
   })();
@@ -90,22 +94,36 @@ const LISUNA_BODY = (() => {
   function program() {
     if (prog) return prog;
     const deriv = !!gl.getExtension('OES_standard_derivatives');
+    /* the strands need G*N + G + 1 more vertex uniforms; bones as uniforms already take 56 x 4 */
+    const SG = typeof HAIR16 !== 'undefined' ? HAIR16.G : 0, SN = typeof HAIR16 !== 'undefined' ? HAIR16.N : 0;
+    const maxV = gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS) || 128, used = (RIG97.tex ? 0 : 224) + 26 + 4 + 12;
+    strands = hairM && hairM.ok && SG && maxV >= used + SG * SN + SG + 8 ? 1 : 0; api.strands = strands; api.maxV = maxV;
+    const HS = strands ? `uniform vec3 uHD[${SG * SN}];uniform float uHYt[${SG}];` : '';
+    const HV = strands ? `float ha=atan(aP.x,aP.z-${HAIR16.CZ.toFixed(4)}),hs=clamp((ha-(${HAIR16.AMIN.toFixed(5)}))/${(HAIR16.AMAX - HAIR16.AMIN).toFixed(5)},0.,1.)*${(SG - 1).toFixed(1)};
+  float hg=min(floor(hs),${(SG - 2).toFixed(1)}),hw=hs-hg;int i0=int(hg+.5);
+  float hyt=mix(uHYt[i0],uHYt[i0+1],hw),hu=clamp((${HAIR16.YR.toFixed(3)}-aP.y)/max(.05,${HAIR16.YR.toFixed(3)}-hyt),0.,1.)*${(SN - 1).toFixed(1)};
+  float hk=min(floor(hu),${(SN - 2).toFixed(1)}),hf=hu-hk;int j0=i0*${SN}+int(hk+.5);int j1=j0+${SN};
+  vec3 sw=mix(mix(uHD[j0],uHD[j0+1],hf),mix(uHD[j1],uHD[j1+1],hf),hw);float hw2=hu/${(SN - 1).toFixed(1)};` : '';
     prog = L116.mk0(`precision highp float;
  attribute vec3 aP,aN;attribute vec2 aUV;attribute vec4 aJ,aW,aM;
- uniform mat4 uVP;uniform vec3 uCam,uO[26];uniform vec2 uFace;uniform float uMorph,uHair;uniform vec4 uSway;
+ uniform mat4 uVP;uniform vec3 uCam,uO[26];uniform vec2 uFace;uniform float uMorph,uHair,uStrands;uniform vec4 uSway;${HS}
  varying vec3 vInjury;varying vec2 vUV;varying vec3 vN,vP;varying float vD;
  ${rig97BoneSrc()}
  void main(){vec3 p0=aP;p0.yz+=aM.xy*uFace.x*uMorph;p0.yz+=aM.zw*uFace.y*uMorph;
  mat4 A=boneAt(aJ.x),B=boneAt(aJ.y),C=boneAt(aJ.z),D=boneAt(aJ.w);
  vec4 p=(A*vec4(p0-uO[int(aJ.x+.5)],1.))*aW.x+(B*vec4(p0-uO[int(aJ.y+.5)],1.))*aW.y+(C*vec4(p0-uO[int(aJ.z+.5)],1.))*aW.z+(D*vec4(p0-uO[int(aJ.w+.5)],1.))*aW.w;
- // Her hair moves (Jessie, 22 Dec: "it looks so stiff ... she literally looks like a doll"). Below the ears the long
- // hair trails the head's motion on a spring (uSway.xyz, from the CPU), drifts a little, and hangs toward the ground
- // when she bends or tips her head instead of standing out rigid. Nothing at the scalp moves.
- if(uHair>.5){float L=max(0.,1.5-aP.y),hw=clamp(L/.38,0.,1.);hw*=hw;
+ // Her hair moves (Jessie, 22 Dec: "it looks so stiff ... she literally looks like a doll"). With the strands on, each
+ // hair vertex follows its two nearest simulated guides (HAIR16): its angle round the head picks the guides, its height
+ // picks the points along them. Otherwise (far away, or too few uniforms) the old single spring sways it.
+ if(uHair>.5){
+  ${strands ? `if(uStrands>.5){${HV}
+   float side=aP.x*7.;sw.x+=sin(uSway.w*1.7+aP.y*11.+side)*.0025*hw2;sw.z+=sin(uSway.w*1.3+aP.y*9.-side*.7)*.002*hw2;
+   p.xyz+=sw;}else{` : '{'}
+  float L=max(0.,1.5-aP.y),hw=clamp(L/.38,0.,1.);hw*=hw;
   vec3 up=normalize(boneAt(2.)[1].xyz);float g=.7*smoothstep(.2,.7,up.y);
   vec3 sw=uSway.xyz*hw+(up-vec3(0.,1.,0.))*L*g;
   float side=aP.x*7.;sw.x+=sin(uSway.w*1.7+aP.y*11.+side)*.007*hw;sw.z+=sin(uSway.w*1.3+aP.y*9.-side*.7)*.006*hw;
-  p.xyz+=sw;}
+  p.xyz+=sw;}}
  vN=normalize((A*vec4(aN,0.)).xyz*aW.x+(B*vec4(aN,0.)).xyz*aW.y+(C*vec4(aN,0.)).xyz*aW.z+(D*vec4(aN,0.)).xyz*aW.w);
  // Rest coordinates of the eye and lip morphs, so the injury follows the skinned face.
  vInjury=vec3(1.-smoothstep(.24,1.,length((aP-vec3(.032,1.483,-.063))/vec3(.047,.037,.043))),
@@ -138,6 +156,7 @@ const LISUNA_BODY = (() => {
   /* the hair spring, one per person drawn with her body (no allocation per frame once each exists): the hair trails the
      head's velocity by 45 ms on an underdamped spring, so it swings past and settles when she starts, stops or bobs */
   const sway = new WeakMap(); api.sway = new Float32Array(3);
+  const strandState = new WeakMap(), windOut = [0, 0, 0], zeroHD = new Float32Array(typeof HAIR16 !== 'undefined' ? HAIR16.G * HAIR16.N * 3 : 3);
   function hairSway(d, B, now) {
     const hx = B[44], hy = B[45], hz = B[46];
     let s = sway.get(d);
@@ -180,6 +199,20 @@ const LISUNA_BODY = (() => {
     const f = face(t || 0, !!(opts && opts.talk)); gl.uniform2f(u.uFace, f[0], f[1]);
     const now = performance.now() / 1000, hs = hairSway(d, B, now);
     gl.uniform4f(u.uSway, hs.ox, hs.oy, hs.oz, now % 1000); api.sway[0] = hs.ox; api.sway[1] = hs.oy; api.sway[2] = hs.oz;
+    /* the strands: within 22 m of the camera, in the island's wind; the shader falls back to the spring otherwise */
+    let live = 0;
+    if (strands) {
+      let st = strandState.get(d); if (!st) { st = HAIR16.state(hairM); strandState.set(d, st); }
+      const near = Math.hypot(B[44] - camEx, B[45] - camEy, B[46] - camEz) < 22 && S.hair16 !== false;
+      if (near) {
+        if (typeof wind117 === 'function') wind117(B[44], B[45], B[46], windOut); else windOut[0] = windOut[1] = windOut[2] = 0;
+        HAIR16.step(hairM, st, B, now, windOut[0], windOut[1], windOut[2], y);
+        live = st.live ? 1 : 0;
+        if (live) { api.sway[0] = st.tip[0]; api.sway[1] = st.tip[1]; api.sway[2] = st.tip[2]; api.hair = st; }
+      } else if (st.live) HAIR16.reset(st);
+      gl.uniform3fv(u['uHD[0]'], live ? st.disp : zeroHD); gl.uniform1fv(u['uHYt[0]'], hairM.yt);
+    }
+    gl.uniform1f(u.uStrands, live);
     const hc = data.hairColor || [.01, .006, .005]; gl.uniform3f(u.uHairC, hc[0], hc[1], hc[2]);
     setFogU(pr, L.fogNear ?? 40, L.fogFar ?? 200, L.fogCol || [.6, .7, .8]);
     const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0);
