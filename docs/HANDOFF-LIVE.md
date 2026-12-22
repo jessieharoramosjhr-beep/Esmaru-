@@ -20,6 +20,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   --package=meshy-cli@0.4.0 -- meshy …`; the session is saved in `/root/.config/meshy/` (this container only; a new
   container needs a new sign-in). Balance at sign-in: 627 credits. Estimate for the shepherd's pole (text to a
   textured model): 30 credits, not yet spent; waiting for Jessie's yes. Animation stays made in our own code.
+
 ## Decision, 22 Dec: we stay on our own engine
 
 Jessie: "Let's just continue to build on our own engine then."
