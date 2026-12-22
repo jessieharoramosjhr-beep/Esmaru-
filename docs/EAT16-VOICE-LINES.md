@@ -60,18 +60,25 @@ channel the other recorded lines use, with captions kept.
 | File | Who | Where it plays |
 |---|---|---|
 | `game/audio/voice/eat16/eat_m_scream_01.mp3` | a man (Jessie, ElevenLabs, 22 Dec: "Here's a male scream for getting eaten alive"), 1.96 s, no words | EAT16, at the bite, from any man being eaten; B cuts it off |
-| `game/audio/voice/eat16/eat_f_scream_01.mp3` | a Keilan woman (Jessie, ElevenLabs, 22 Dec: "Here's the woman scream"), 7.6 s: a scream, a breath, "Ne remus!" (help me!) at about 2.9 s, then more screaming | EAT16, at the bite, from a Keilan woman only (it has Keilan words); B cuts it off |
+| `game/audio/voice/eat16/eat_m_scream_02.mp3` | a Keilan man (Jessie, ElevenLabs voice "Bubba Marshal", 22 Dec), 15.2 s. Prompt: `[screaming] AAAAAAAH! [distressed] AAAAAAAAAAAAAHHHHHHHHHHH! [sobbing] REEEEEEEEEH MOOOOOOOS! TEH-MESS TAAAAAAAAH-LOH, REH-MOOS [exhales sharply] [crying] AHHHHH AHHHHHHHHHHHHH!` "Remus!" at about 5 s, "Temes talo, remus!" at about 7 s | EAT16, at the bite, from a Keilan man only, taking turns with 01 |
+| `game/audio/voice/eat16/eat_f_scream_01.mp3` | a Keilan woman (Jessie, ElevenLabs voice "Jessica Anne Bogart", 22 Dec: "Here's the woman scream"), 7.6 s. Prompt: `[screaming in agony] AAAAAAHHHHHHHHHHHHHHHHHH!!! [gasping] NEH REH-MOOOOOOOOOS [shrieking] AHHHHHH! [high pitched] AAAAHHHHHHHHHHHH`. "Ne remus" at 2.9–4.6 s, the shriek at 4.9 s | EAT16, at the bite, from a Keilan woman only (it has Keilan words); B cuts it off |
 
 How they play:
 - More screams join the pools in EAT16 (`SCREAMS.m`, `SCREAMS.f`) as they come; they take turns. A clip with words is
   marked with its language (`CLIP[k].keilan`), so a Castilian woman has the captions only until a Castilian take exists.
-- Levels: hers peaks about 5 dB above his, so it plays at 0.5 and his at 0.85 (`CLIP[k].g`); both then peak alike.
-- The voice follows the body: full at the bite, down to 40% as the struggle weakens, gone over 0.9 s once they go
-  still. Her take is longer than the struggle, and nobody screams once still [G].
-- Captions follow the take (`CLIP[k].cues`: "AAAAH!" at the bite, "NE REMUS! NE REMUS!" at 2.85 s) in place of the
-  written lines, so what is read is what is heard. [G] the cue time and that she says it twice: no transcript of the take.
-- "Ne remus!" is canon: *remus*, help (Language Brief dictionary), and the game's own cry "Nen vosa! Ne remus!"
-  (050 PLEAS). Pronunciation is not set in the brief; Jessie used "REH-moos" [G].
+- Levels: man 01 peaks at -5.7 dB, the two Keilan takes near 0 dB, so they play at 0.85, 0.47 and 0.5 (`CLIP[k].g`)
+  and all peak alike.
+- **The struggle lasts as long as the take** (`ST.x`, up to 12 s more): the act was about 4 s from the bite to the
+  stillness, which cut both Keilan takes off before or during their words. Jessie's takes show how long the agony runs.
+  With man 02 the act runs about 15 s from the bite. [G] Jessie can ask for the old length back; the takes would then
+  need trimming.
+- The voice follows the body: full at the bite, down to 55% as the struggle weakens, gone over 0.9 s once they go still.
+- Captions follow the take (`CLIP[k].cues`) in place of the written lines, so what is read is what is heard: man 02
+  "AAAAAH!", "REMUS!" (4.9 s), "TEMES TALO, REMUS!" (6.9 s), "AAAHHH!" (11.2 s); the woman "AAAAAH!", "NE REMUS!"
+  (2.85 s), "AAAHHH!" (4.85 s). Timed from the waveform against Jessie's prompts [G].
+- The words are canon: *remus*, help (Language Brief dictionary); the game's own cries "Remus! Temes talo, remus!"
+  (help! someone, help!) and "Nen vosa! Ne remus!" (050 PLEAS). Pronunciation is not set in the brief; Jessie's prompts
+  sound them out as REH-moos, TEH-mess TAH-loh, NEH REH-moos [G].
 
 ## The short set: while they are being eaten (Jessie, 22 Dec)
 

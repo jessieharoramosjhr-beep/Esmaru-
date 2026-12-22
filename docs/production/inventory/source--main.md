@@ -230,6 +230,6 @@
 | [source/main/055zzzzj-lisuna-score.js](../../../source/main/055zzzzj-lisuna-score.js) | 4455 |
 | [source/main/055zzzzk-lisuna-morning.js](../../../source/main/055zzzzk-lisuna-morning.js) | 6861 |
 | [source/main/055zzzzl-names-belong.js](../../../source/main/055zzzzl-names-belong.js) | 7171 |
-| [source/main/055zzzzm-eaten-alive.js](../../../source/main/055zzzzm-eaten-alive.js) | 24801 |
+| [source/main/055zzzzm-eaten-alive.js](../../../source/main/055zzzzm-eaten-alive.js) | 25596 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
 | [source/main/INDEX.md](../../../source/main/INDEX.md) | 86191 |

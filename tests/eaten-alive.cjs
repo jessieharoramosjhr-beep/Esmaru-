@@ -84,17 +84,33 @@ assert.ok(fetched.includes('audio/voice/eat16/eat_m_scream_01.mp3'), 'the man\'s
   assert.ok(said.includes('¡Socorro! ¡Que alguien me ayude!'), 'she has the written scream line'); w.BODYPAD16.raw[1] = true; tick(null, .05); w.BODYPAD16.raw[1] = false;
   // A Keilan woman: hers loads as the act starts and plays at the bite; the captions follow what she says on the take;
   // the voice weakens with her and is gone once she is still.
+  w.AC.decodeAudioData = () => Promise.resolve({ duration: 7.63 });
   const asha = mk('Asha Wren', { hold63: { left: 90 }, v: { name: 'Asha Wren', age: 30, sex: 'f', native63: true, dna: { uid: 9 } } }); w.ents.push(asha);
   w.feedingChoice71(asha); panelButtons[0][2]();
   assert.ok(fetched.includes('audio/voice/eat16/eat_f_scream_01.mp3'), 'her scream is fetched when the act starts');
   for (let i = 0; i < 5; i++) await new Promise(r => setImmediate(r));
   const f0 = played.length, s0 = said.length, cut0 = cut.length; run(1);
   assert.equal(played.length, f0 + 1, 'a Keilan woman screams at the bite'); assert.equal(E.state().scream, 'eat_f_scream_01');
-  assert.ok(said.slice(s0).includes('AAAAH!') && !said.slice(s0).includes('NUVETAN! NUVETAN!'), 'the caption is the take\'s, not the written line');
-  run(3.2); assert.ok(said.slice(s0).includes('NE REMUS! NE REMUS!'), '"Ne remus!" is captioned when she says it');
-  const mid = E.state().vol; assert.ok(mid > 0 && mid < .5, 'her voice weakens with the struggle (' + mid + ')');
-  run(1.8); assert.equal(E.ST.ph, 'still'); assert.equal(E.state().vol, 0); assert.equal(cut.length, cut0 + 1, 'her voice is gone once she is still');
+  assert.ok(said.slice(s0).includes('AAAAAH!') && !said.slice(s0).includes('NUVETAN! NUVETAN!'), 'the caption is the take\'s, not the written line');
+  // the struggle lasts as long as her 7.6 s take (stubbed here at 7.63 s), so her words and last scream are heard
+  assert.ok(Math.abs(E.ST.x - (E.ST.ts + 7.63 - 5)) < .01, 'the struggle lasts as long as her take (' + E.ST.x + ')');
+  run(3.2); assert.ok(said.slice(s0).includes('NE REMUS!'), '"Ne remus!" is captioned when she says it');
+  run(1.6); assert.equal(E.ST.ph, 'thrash', 'still fighting the ropes at 6 s: the take is not cut off');
+  assert.ok(said.slice(s0).includes('AAAHHH!'), 'her shriek is captioned');
+  const mid = E.state().vol; assert.ok(mid > .25 && mid < .5, 'her voice weakens a little with the struggle (' + mid + ')');
+  run(5 + E.ST.x + 1 - E.ST.t); assert.equal(E.ST.ph, 'still'); assert.equal(E.state().vol, 0); assert.equal(cut.length, cut0 + 1, 'her voice is gone once she is still');
   assert.ok(!said.slice(s0).includes('…nunuli… keilasa aiko…'), 'no written fading line over her own voice');
-  w.BODYPAD16.raw[1] = true; tick(null, .05);
-  console.log('PASS tied up, then eaten alive: only the tied are offered, the act plays through, B stops it, no body is left, the recorded screams play (his; hers for a Keilan woman, dying as she goes still)');
+  w.BODYPAD16.raw[1] = true; tick(null, .05); w.BODYPAD16.raw[1] = false;
+  // A Keilan man, on his turn for the long take: "Remus!" then "Temes talo, remus!", captioned as he says them.
+  w.AC.decodeAudioData = () => Promise.resolve({ duration: 15.15 });
+  const oren = mk('Oren Clay', { hold63: { left: 90 }, v: { name: 'Oren Clay', age: 32, native63: true, dna: { uid: 11 } } }); w.ents.push(oren);
+  E.ST.screams = 1; w.feedingChoice71(oren); panelButtons[0][2]();
+  assert.ok(fetched.includes('audio/voice/eat16/eat_m_scream_02.mp3'), 'the Keilan man\'s take is fetched');
+  for (let i = 0; i < 5; i++) await new Promise(r => setImmediate(r));
+  const s1 = said.length; run(1); assert.equal(E.state().scream, 'eat_m_scream_02');
+  run(5.2); assert.ok(said.slice(s1).includes('REMUS!'), '"Remus!" is captioned');
+  run(2); assert.ok(said.slice(s1).includes('TEMES TALO, REMUS!'), '"Temes talo, remus!" is captioned');
+  run(5); assert.equal(E.ST.ph, 'thrash', 'he still fights at 13 s: the struggle runs to the end of his take');
+  assert.ok(E.ST.x <= 12, 'never more than 12 s longer'); w.BODYPAD16.raw[1] = true; tick(null, .05); w.BODYPAD16.raw[1] = false;
+  console.log('PASS tied up, then eaten alive: only the tied are offered, the act plays through, B stops it, no body is left, the recorded screams play (his; the Keilan takes for a Keilan man or woman, as long as the take, captioned as said)');
 })().catch(e => { console.error(e); process.exit(1); });

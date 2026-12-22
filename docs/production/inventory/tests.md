@@ -38,7 +38,7 @@
 | [tests/don-alvaro-retopo.cjs](../../../tests/don-alvaro-retopo.cjs) | 2297 |
 | [tests/dragon-tree.cjs](../../../tests/dragon-tree.cjs) | 6808 |
 | [tests/eagle-eye.cjs](../../../tests/eagle-eye.cjs) | 13093 |
-| [tests/eaten-alive.cjs](../../../tests/eaten-alive.cjs) | 10321 |
+| [tests/eaten-alive.cjs](../../../tests/eaten-alive.cjs) | 11978 |
 | [tests/encounter-motion.cjs](../../../tests/encounter-motion.cjs) | 2764 |
 | [tests/encounter-pad.cjs](../../../tests/encounter-pad.cjs) | 5642 |
 | [tests/fallen-rest.cjs](../../../tests/fallen-rest.cjs) | 3535 |
