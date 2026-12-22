@@ -191,6 +191,19 @@ docs/scripts/lisuna/day-02/the-trade/ (README beats and branches, dialogue sheet
   - the village going quiet;
   - Ralena's hum.
 
+## Performance on iPhone 13/14 and old Chromebooks, 22 Dec: STARTED, UNTESTED
+
+Jessie: "make sure performance is amazing on iPhone 13 and 14 and chromebooks even the old ass ones."
+- **Already there:** iPhones and Chromebooks with 4 GB or less, or 4 cores or less, start in phone mode (051).
+- **New, not yet run to the end:** `PART=perf` in tests/lisuna-cinema-play.cjs.
+  - It stages her Day 2, runs the real render loop, slows the CPU (THROTTLE; 6× on `DEVICE=chromebook`, 2× on
+    `DEVICE=iphone`), and walks and looks around for SECS seconds.
+  - It writes frame milliseconds (p50, p90, p99, max) and the top functions by self time to `qa/perf/<device>-x<rate>.json`.
+  - The first Chromebook run was stopped before it finished.
+- **Seen in code:** the cinema layer that draws her island (`c117Put`, `c117TRS` in 031) makes a new object and new
+  matrices for every item, every frame. The rot flies add more. Pool them if the profile shows it.
+- **Next:** run `DEVICE=chromebook PART=perf`, then `DEVICE=iphone PART=perf`. Fix the top costs and measure again.
+
 ## Animals rot (21 Dec late): built, PART=rot PASSES
 
 From the voice call ("extending the full rotting to animals": "Yes"). `source/main/055zzzzb-animal-rot.js`,

@@ -47,7 +47,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     await ctx.addInitScript(()=>{
       window.__HH_TEST=1;
       localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:1,reduce:true}));
-      const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;render=function(){if(window.__paint){window.__paint=false;originalRender()}}')}},10);
+      const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;window.__origRender=render;render=function(){if(window.__paint){window.__paint=false;originalRender()}}')}},10);
       // A pad that can rumble, so the rope's rumble is measured where the game sends it.
       const id2=setInterval(()=>{if(window.__pad){clearInterval(id2);window.__rumbles=[];window.__pad.vibrationActuator={playEffect:(t,o)=>{window.__rumbles.push(o);return Promise.resolve()}}}},10);
     });
@@ -121,10 +121,11 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='eye')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='rot')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='unravel')kept.prep16={leg:'spring',tod:.30,focus:100};
+    if(PART==='perf')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='body')kept.prep16={leg:'spring',tod:.12,body16:{fuel:-1200,ate:{},day:2,said:'',spent:0}};
     if(PART==='whistle')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
-    const leg={unravel:'spring',rot:'spring',eye:'spring',stones:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
+    const leg={perf:'spring',unravel:'spring',rot:'spring',eye:'spring',stones:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -273,7 +274,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='unravel'||PART==='rot'||PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
+    if(PART==='perf'||PART==='unravel'||PART==='rot'||PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
       const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
       const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
       await page.waitForTimeout(700);
@@ -292,6 +293,44 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         for(let i=0;i<10&&!re.test(await chose());i++)await press(pad.DOWN);
         assert.match(await chose(),re);await press(pad.A);await page.waitForTimeout(500);
       };
+      if(PART==='perf'){
+        // Frame cost on her island, with the real render loop running (no paint gate). The CPU is slowed to stand in
+        // for the weak devices: THROTTLE (default 6 on the Chromebook profile, 2 on the iPhone, 1 on desktop). The
+        // numbers are main-thread milliseconds per animation frame; software GL adds its own drawing time, so they
+        // are a ceiling, not a device measurement.
+        const cdp=await ctx.newCDPSession(page),rate=+(process.env.THROTTLE||(cr?6:ios?2:1)),secs=+(process.env.SECS||16);
+        await ev(`(()=>{if(window.__fm)return 1;const raf=window.requestAnimationFrame.bind(window);
+          const F=window.__fm={on:false,n:0,t:new Float64Array(16384),d:new Float32Array(16384)};
+          window.requestAnimationFrame=cb=>raf(ts=>{const a=performance.now();try{cb(ts)}finally{if(F.on&&F.n<16384){F.t[F.n]=ts;F.d[F.n]=performance.now()-a;F.n++}}});
+          render=window.__origRender||render;return 1})()`);
+        await page.waitForTimeout(3000);   // let the loop settle on its own
+        await cdp.send('Emulation.setCPUThrottlingRate',{rate});
+        await cdp.send('Profiler.enable');await cdp.send('Profiler.setSamplingInterval',{interval:400});
+        await page.waitForTimeout(2000);
+        const s0=await J('({...SMOOTH16.state(),level:DR.level,ents:ents.length,hu:HU.cache.size,dpr:devicePixelRatio,w:cv.width,h:cv.height})');
+        await ev('__fm.n=0;__fm.on=true');const w0=Date.now();
+        await cdp.send('Profiler.start');
+        await pad.axis(page,1,-.8);
+        for(let i=0;i<secs/2;i++){await pad.axis(page,2,i%2?.55:-.55);await page.waitForTimeout(2000)}
+        for(let i=0;i<4;i++)await pad.axis(page,i,0);
+        const {profile}=await cdp.send('Profiler.stop');const wall=(Date.now()-w0)/1000;
+        await ev('__fm.on=false');await cdp.send('Emulation.setCPUThrottlingRate',{rate:1});
+        const fm=await J('(()=>{const F=__fm,by=new Map();for(let i=0;i<F.n;i++)by.set(F.t[i],(by.get(F.t[i])||0)+F.d[i]);return [...by.values()]})()');
+        const s1=await J('({...SMOOTH16.state(),level:DR.level,ents:ents.length,hu:HU.cache.size})');
+        const q=(a,p)=>{const b=[...a].sort((x,y)=>x-y);return +(b[Math.min(b.length-1,Math.floor(p*b.length))]||0).toFixed(1)};
+        const self=new Map(),node=new Map(profile.nodes.map(n=>[n.id,n]));let total=0;
+        for(let i=0;i<profile.samples.length;i++){const n=node.get(profile.samples[i]),dt=(profile.timeDeltas[i]||0)/1000,f=n.callFrame;
+          if(f.functionName==='(idle)')continue;total+=dt;const k=(f.functionName||'(anon)')+' @'+(f.lineNumber+1)+(f.url&&!/hollow-hearth/.test(f.url)?' '+f.url.split('/').pop():'');self.set(k,(self.get(k)||0)+dt)}
+        const top=[...self].sort((a,b)=>b[1]-a[1]).slice(0,40).map(([k,v])=>[k,+v.toFixed(1),+(100*v/total).toFixed(1)]);
+        const R={device:DEVICE||'desktop',throttle:rate,wall:+wall.toFixed(1),frames:fm.length,fps:+(fm.length/wall).toFixed(1),
+          ms:{p50:q(fm,.5),p90:q(fm,.9),p99:q(fm,.99),max:q(fm,1)},over33:fm.filter(x=>x>33).length,over50:fm.filter(x=>x>50).length,
+          before:s0,after:s1,busyMs:+total.toFixed(0),top};
+        fs.mkdirSync(path.join(__dirname,'..','qa','perf'),{recursive:true});
+        fs.writeFileSync(path.join(__dirname,'..','qa','perf',(DEVICE||'desktop')+'-x'+rate+'.json'),JSON.stringify(R,null,1));
+        console.log('perf',JSON.stringify({...R,top:undefined}));
+        for(const t of top)console.log('  ',t[1]+'ms',t[2]+'%',t[0]);
+        console.log('PASS frame cost measured on',R.device,'at',rate+'x');
+      }else
       if(PART==='open'){
         assert.equal(await ev('!!HH.islandNight.marker'),false);
         assert.equal(await ev('!!HH.sistersWood.trace()'),false);
