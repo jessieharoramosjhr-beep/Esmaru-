@@ -46,7 +46,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const padAct = async (re, exp, h = 1, keep = false) => {
     await clear(); await unscene(); await settle();
     if (exp) {
-      for (let i=0;i<8;i++){
+      // Track them like a player with the right stick: a fevered villager walks home (SICK16 civicWant), and eight frames
+      // were not always enough to land the crosshair on someone walking (run 14: "Look over the yard").
+      for (let i=0;i<40;i++){
         await aim(exp,h);
         if(await J(`!(${exp})?.v||tgtEnt===(${exp})`))break;
       }
@@ -192,7 +194,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await until(`EAT16.ST.ph==='after'||!EAT16.ST.on`, 120000); await page.waitForTimeout(1600);
   // Jessie's reference: only the compass, the Fever bar, THE CURE and B Stop. Run 13 still showed the core rings and the
   // Bloodied notice; nothing else on screen may show while the act runs.
-  const shown = await page.evaluate(() => ['#padHints', '#pr70', '#hud119', '#hyg108', '#obj837', '#hotbar', '#stats'].filter(q => {
+  const shown = await page.evaluate(() => ['#padHints', '#pr70', '#hud119', '#hyg108', '#gath119', '#plantTip', '#cbPrompt', '#obj837', '#hotbar', '#stats'].filter(q => {
     const e = document.querySelector(q); if (!e || !e.getClientRects().length) return false;
     const st = getComputedStyle(e); return st.visibility !== 'hidden' && st.display !== 'none' && +st.opacity > .05; })).catch(e => ['ERR ' + e.message]);
   const actOn = await J(`EAT16.ST.on`);
