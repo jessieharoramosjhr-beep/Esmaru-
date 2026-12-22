@@ -4,13 +4,21 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Kill memories, 22 Dec: DESIGN AGREED, BUILDING (docs/KILL-MEMORY.md)
+- Jessie: every kill comes back in Lisuna's dreams, animals too, from the start; the dreams twist and turn colder as she
+  loses herself, but never stop. Plus: broken pieces, one loud sound, her eyes then outside, day flashes, lost rest.
+- Research and the build plan are in docs/KILL-MEMORY.md. Module to come: `055zzzzn-kill-memory.js` (KILLMEM16).
+- Also approved the same day, queued after it (tasks "Days 1-8"): the free afternoon's places speak; her body in first
+  person; whistles heard everywhere; water and wild food; the night (bite dream, Ralena's hum); trade up close; the
+  watch at the landing (Tavi and Hesa); the shepherd's pole in the three days.
+
 ## The Keilan screams, 22 Dec (Jessie: "Here's the woman scream", "Here's the male one and what I put")
 - `game/audio/voice/eat16/eat_f_scream_01.mp3` (7.6 s, "Ne remus") and `eat_m_scream_02.mp3` (15.2 s, "Remus! Temes
   talo, remus!"), with Jessie's ElevenLabs prompts in docs/EAT16-VOICE-LINES.md "Recorded and in the game".
 - EAT16 plays them for Keilan victims only, levelled to match; captions follow each take; **the struggle now lasts as
   long as the take** (`ST.x`, up to 12 s more), because the 4 s act cut the words off. Jessie can ask for the old length.
 - `tests/eaten-alive.cjs` PASS (Castilian woman, Keilan woman, Keilan man on the long take). The pad test eats Ivo Reed
-  on the short take, so the long take has been checked by the logic test only. Run 16 checks the act is unchanged.
+  on the short take, so the long take has been checked by the logic test only. Run 16 PASSED every step, no page errors.
 
 ## The briefs, 22 Dec (Jessie: "Any work that you're doing needs to be updated in all of the briefs")
 - Every file in `docs/briefs/` opens with a page dated 22 December. It covers the work since the last brief update on
