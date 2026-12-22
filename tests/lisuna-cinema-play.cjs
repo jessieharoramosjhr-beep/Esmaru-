@@ -575,6 +575,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await near(live+'.L.start');await page.waitForTimeout(500);
         assert.match(await page.locator('#obj837 p').innerText(),/Give it to Mother/);
         await press(pad.Y);await page.waitForTimeout(600);
+        const share=await J('HH.trade16?.trace()');console.log('sharing',share&&share.kind);
+        if(share&&share.on){assert.equal(share.kind,'hearth');await press(pad.A);await page.waitForTimeout(600);}   // Keilan sharing: A gives it to the hearth
         const said=await page.locator('#obj837 p').innerText();console.log('delivered:',said);
         assert.match(said,/Keremi thunsiltha/);
         t=await T();assert.equal(t.kills[0],(hit[0])+':home');assert.ok(t.op.ralena[2]>=1,'Mother respects it');
