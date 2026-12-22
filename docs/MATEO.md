@@ -69,7 +69,16 @@ open questions are listed in §9; nothing there is settled here.
   - **The purchase** (Jessie): "When they bought those women, Mateo did want to help them, but Gil had other intentions."
   - **[G]** The secret is the real name above. He paid for her freedom, then for his own safety with her.
   - The sisters learn that he knew: `docs/scripts/lisuna/day-02/the-sisters-free-on-paper/`.
-  - **Open:** what it costs him to speak up, and whether that saves Hesa. A candidate for section 9, item 7.
+  - **The choice his story builds toward** (Jessie, 22 Dec): "you could help her, but it would fuck up your relationship
+    ... it wouldn't look good for you ... if you want to be able to do what you need to do, it would be in your best
+    interest to just leave these girls alone."
+  - **[G] How to make that true in play (proposed, not approved, not built):**
+    - *Leave them alone:* the easy road, and the game never calls it wrong. Gil works and keeps quiet, the crew stay
+      loyal, the settlement goes up on time. The cost comes later, to Hesa first, and through the sisters' memory.
+    - *Help her:* it costs at once. Gil stops working and may give up the name; the crew's men think less of a steward
+      who sides with an island woman against his own man; building and trade slow down.
+    - No hidden reward for helping. If kindness secretly pays best, it is not a choice.
+  - **Open:** whether helping always saves Hesa, and whether Gil talks at once or holds the name over him.
 
 ## 3. How the game tells his story (built)
 

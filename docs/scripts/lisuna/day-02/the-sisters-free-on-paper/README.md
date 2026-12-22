@@ -22,11 +22,12 @@ Jessie, 22 December: “though they’re technically free, they’re not really 
 - The man Hesa is being forced to marry is **Gil**.
 - **Mateo knows and says nothing**, because Gil “is also keeping some secrets for him.” The game already has the secret: Gil alone knows Don Álvaro is Mateo Arnal, and the name would hang him. The scene shows that he knew, not why.
 - “When they bought those women, Mateo did want to help them, but Gil had other intentions.” New line for this: Gil, “Don Álvaro paid. I picked you.”
+- **Mateo’s own story builds toward the choice** to help Hesa, at real cost to him, or leave the sisters alone, which is in his best interest. See `docs/MATEO.md`, section 2.
 
 ## Open, for Jessie
 
-1. What happens when Mateo finally speaks up, and what Gil does with the name if he does.
-2. Whether Hesa can be saved that way on Mateo’s freed route.
+1. Whether Gil gives up the name at once if Mateo helps, or holds it over him.
+2. Whether helping always saves Hesa on Mateo’s freed route.
 3. How this sits beside the built route where Mateo himself marries one of the sisters.
 4. Whether Fray Tomás knows Hesa has not agreed.
 5. Final Keilan, including Hesa’s one whispered word, and a native read of the Castilian.
