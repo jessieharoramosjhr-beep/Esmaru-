@@ -4,7 +4,7 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
-## Crafting, 22 Dec (design started, nothing built yet)
+## Crafting, 22 Dec (design written; building starts with the pole)
 - Jessie: "How can we level up the crafting, both mechanically and aesthetically", then "Start writing a document on
   this. Call it crafting", then "That one pole that they use to, like, jump from cliffs... should be an important stuff
   to craft. And it should also be a weapon."
@@ -14,6 +14,12 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - First build when Jessie says go: the obsidian flake, then the pole (make it, leap with it, fight with it), on the pad.
 - The environment now allows the ULL, ULPGC, Tenerife museum, RAE and Journal of Lithic Studies sites (Jessie approved).
   mdc.ulpgc.es still answers 403 to scripts; accedacris pages are a JavaScript app.
+
+- **Decision, 22 Dec: models and animation stay made in our own code** (Jessie: "let's just keep animating the same
+  way that we have"). No Meshy and no Blender for now. Crafted items (the pole, flakes, pots) are built in code like
+  the rest of the props. A Meshy sign-in was started and cancelled before approval; the environment still allows
+  api.meshy.ai and www.meshy.ai (harmless; remove in Settings if wanted). If Meshy is ever used here, its CLI needs
+  NODE_USE_ENV_PROXY=1 to reach the network.
 
 ## Decision, 22 Dec: we stay on our own engine
 
