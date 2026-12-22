@@ -20,7 +20,7 @@
     ],
     [
      "When they bought them",
-     "Jessie, 22 December: “When they bought those women, Mateo did want to help them, but Gil had other intentions.” In the scene Gil tells Hesa, “We both paid. Half of it was mine.” Don Álvaro did not pay on his own. Mateo did a good thing and then failed to protect it. He did not sell her."
+     "Jessie, 22 December: “When they bought those women, Mateo did want to help them, but Gil had other intentions.” They both paid. Gil bought Hesa, meaning to marry her. Mateo planned no marriage; he bought Tavi because they were sisters. In the scene Gil tells Hesa: “The letters, yes. You, I bought. He bought your sister.” Mateo did a good thing and then failed to protect it. He did not sell her. All of this applies only when the player frees them at the title."
     ],
     [
      "Mateo knows",
@@ -45,7 +45,7 @@
    "sections": [
     [
      "One encounter, two versions",
-     "The game reads both sisters’ saved status when the encounter starts and plays the held or the freed version for the whole scene. Today the built scene does not read it, so both answers play the held version."
+     "The game should read the saved title answer when the encounter starts and play the held or the freed version for the whole scene. Today the built scene does not read it, so both answers play the held version."
     ],
     [
      "The reach",
@@ -125,7 +125,7 @@
     ],
     [
      "What was written",
-     "A second script in the original’s format, with a dialogue sheet and an acceptance table. No game code changed and no game test was run. The built lines where Mateo marries a freed sister (055l-two-women.js) do not know about Gil’s claim and need rewriting. So do the title answer (055zzr-sisters-ask.js) and the arrival note, which say Mateo paid alone; Gil paid half."
+     "A second script in the original’s format, with a dialogue sheet and an acceptance table. No game code changed and no game test was run. The built lines where Mateo marries a freed sister (055l-two-women.js) do not know about Gil’s claim and need rewriting. So does the arrival note, which says Mateo bought both; Gil bought Hesa."
     ],
     [
      "Next",

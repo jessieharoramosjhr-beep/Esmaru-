@@ -67,8 +67,10 @@ open questions are listed in §9; nothing there is settled here.
 - **Gil and Hesa** (Jessie, 22 Dec; script only, not built): on the freed route Gil is forcing Hesa to marry him. Mateo
   knows and says nothing because Gil "is also keeping some secrets for him."
   - **The purchase** (Jessie): "When they bought those women, Mateo did want to help them, but Gil had other intentions."
-    They both paid; "Don Alvaro did not pay on his own." The built text still says he did (`055zzr`, `055l`): to change.
-  - **[G]** The secret is the real name above. He helped pay for her freedom, then paid for his own safety with her.
+    They both paid. Gil bought Hesa "with the intention of marrying her". Mateo "did not plan to marry one"; he bought
+    Tavi because they were sisters (reading to confirm). The arrival note in `055l` says he bought both: to change.
+    **[G]** Keeping them together is also what holds Hesa: she will not leave Tavi.
+  - **[G]** The secret is the real name above. He kept the sisters together, then paid for his own safety with one of them.
   - The sisters learn that he knew: `docs/scripts/lisuna/day-02/the-sisters-free-on-paper/`.
   - **The choice his story builds toward** (Jessie, 22 Dec): "you could help her, but it would fuck up your relationship
     ... it wouldn't look good for you ... if you want to be able to do what you need to do, it would be in your best
@@ -79,6 +81,11 @@ open questions are listed in §9; nothing there is settled here.
     - *Help her:* it costs at once. Gil stops working and may give up the name; the crew's men think less of a steward
       who sides with an island woman against his own man; building and trade slow down.
     - No hidden reward for helping. If kindness secretly pays best, it is not a choice.
+  - **Only when the player frees them at the title** (Jessie). It does not apply to "Yes. They are mine."
+  - **Freed later, from a "Yes" start.** Jessie: "maybe ... he could free them if they are enslaved later on, but I don't
+    know." Already built in `055l`: he can write a letter himself, Fray Tomás can press him to, or their family can take
+    them home. **[G] Proposed, not decided:** keep it, but as amends, not a way into the freed story. They remember
+    being kept, he gets no credit for good intentions, and the first thing a free Hesa may do is leave.
   - **Open:** whether helping always saves Hesa, and whether Gil talks at once or holds the name over him.
 
 ## 3. How the game tells his story (built)

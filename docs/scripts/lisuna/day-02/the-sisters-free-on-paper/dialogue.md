@@ -42,7 +42,7 @@ Lisuna’s English text is a gloss. Record only approved Keilan. Castilian trans
 | S07.35 | Hesa | No nos hace falta permiso. | We don’t need permission. | over her |
 | S07.36 | Gil | ¿Ah, no? | Oh, no? |  |
 | S07.37 | Hesa | Somos libres. Don Álvaro pagó las cartas. | We’re free. Don Álvaro paid for the letters. |  |
-| S07.38 | Gil | Pagamos los dos. La mitad la puse yo. | We both paid. Half of it was mine. |  |
+| S07.38 | Gil | Las cartas, sí. A ti te compré yo. Él compró a tu hermana. | The letters, yes. You, I bought. He bought your sister. |  |
 | S07.39 | Gil | A ver. Enséñame la tuya. | Let’s see. Show me yours. |  |
 | S07.40 | Tavi | Están en el barco, señor. | They’re on the ship, sir. | too quickly |
 | S07.41 | Gil | El papel dice que no eres esclava. No dice que seas castellana. | The paper says you’re not a slave. It doesn’t say you’re Castilian. |  |

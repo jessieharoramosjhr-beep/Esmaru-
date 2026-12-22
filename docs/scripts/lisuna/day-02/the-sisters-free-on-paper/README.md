@@ -21,13 +21,16 @@ Jessie, 22 December: “though they’re technically free, they’re not really 
 
 - The man Hesa is being forced to marry is **Gil**.
 - **Mateo knows and says nothing**, because Gil “is also keeping some secrets for him.” The game already has the secret: Gil alone knows Don Álvaro is Mateo Arnal, and the name would hang him. The scene shows that he knew, not why.
-- “When they bought those women, Mateo did want to help them, but Gil had other intentions.” **They both paid**; Don Álvaro did not pay on his own. Gil: “We both paid. Half of it was mine.”
+- “When they bought those women, Mateo did want to help them, but Gil had other intentions.” **They both paid.** Gil bought Hesa, meaning to marry her. Mateo planned no marriage; he bought Tavi because they were sisters. Gil: “The letters, yes. You, I bought. He bought your sister.”
+- **Only when the player frees them at the title.** Mateo’s good intentions do not apply to “Yes. They are mine.”
 - **Mateo’s own story builds toward the choice** to help Hesa, at real cost to him, or leave the sisters alone, which is in his best interest. See `docs/MATEO.md`, section 2.
 
 ## Open, for Jessie
 
-1. Whether Gil gives up the name at once if Mateo helps, or holds it over him.
-2. Whether helping always saves Hesa on Mateo’s freed route.
-3. How this sits beside the built route where Mateo himself marries one of the sisters.
-4. Whether Fray Tomás knows Hesa has not agreed.
-5. Final Keilan, including Hesa’s one whispered word, and a native read of the Castilian.
+1. Freeing them later from a “Yes” start: the game already allows it. Proposed in `docs/MATEO.md`, section 2.
+2. Confirm the reading: Gil bought Hesa, Mateo bought Tavi, and Mateo paid the notary for both letters.
+3. Whether Gil gives up the name at once if Mateo helps, or holds it over him.
+4. Whether helping always saves Hesa on Mateo’s freed route.
+5. How this sits beside the built route where Mateo himself marries one of the sisters.
+6. Whether Fray Tomás knows Hesa has not agreed.
+7. Final Keilan, including Hesa’s one whispered word, and a native read of the Castilian.
