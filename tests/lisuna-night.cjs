@@ -99,7 +99,7 @@ const server=http.createServer((req,res)=>{
         }
         await page.waitForTimeout(105);
         if(await ev('!NAV69.target&&HH.islandNight.trace()?.stuck>2.5'))await press(pad.Y);
-        if(i%10===0)console.log(await ev('[P.x,P.y,P.z, NAV69.target?.title,P.hitX,P.hitZ]'));
+        if(i%10===0||process.env.CHASE_LOG)console.log(await ev('[P.x,P.y,P.z, NAV69.target?.title,P.hitX,P.hitZ]'),process.env.CHASE_LOG?JSON.stringify(await ev('(()=>{const t=HH.islandNight.trace();return t&&{lead:t.lead,blind:t.blind,vis:t.vis,stuck:t.stuck,progress:t.progress}})()')):'');
       }
       await page.evaluate(()=>__padAxis(2,0));
       assert.ok(await page.isVisible('#lisunaNight'));
@@ -123,6 +123,8 @@ const server=http.createServer((req,res)=>{
         if(await page.isVisible('#lisunaNight'))break;
         const state=await ev('[P.x,P.y,P.z,NAV69.target?.title,document.querySelector("#obj837 p")?.textContent,P.hitX,P.hitZ,CB.crouch,Math.hypot(P.vx,P.vz)]');
         if(i%10===0)console.log(id,JSON.stringify(state),JSON.stringify(await ev('HH.islandNight.trace()')));
+        // Open days (055zzzp): arriving before the meeting hour, Lisuna waits there with Y, then begins with Y.
+        if(/^Y \/ E · (Wait here until|Begin)/.test(state[4]||'')){await page.evaluate(()=>{__padAxis(1,0);__padAxis(2,0)});await press(pad.Y);await page.waitForTimeout(400);continue}
         const soft=quiet&&/Ivo signals|below the skyline/.test(state[4]);
         await pad.trail(page,soft?-.72:o.slow?-.5:-1);
         await page.waitForTimeout(105);
@@ -268,7 +270,21 @@ const server=http.createServer((req,res)=>{
         await travel('escort',false,{slow:true});await shot(process.env.JAR?'days-water':'days-home');await step(/Mother/);
       }
     }
-    await shot('days-three-nights');await step(/first landing/);
+    await shot('days-three-nights');
+    if(await ev('!!HH.openDays16')){
+      // Open days (055zzzp): the third day is hers. She walks to the approach above the first landing and begins with Y.
+      await step(/Step outside/);
+      console.log('third day leg',await ev('HH.shore18.state().lisuna.leg'));
+      await page.evaluate(()=>__padAxis(1,-1));
+      for(let i=0;i<1400&&await ev("HH.islandNight.trace()?.stop")!=='ambush';i++){
+        const hint=await ev('document.querySelector("#obj837 p")?.textContent||""');
+        if(i%10===0)console.log('hunt16',JSON.stringify(await ev('[P.x,P.y,P.z,NAV69.target?.title]')),hint);
+        if(/^Y \/ E · Begin/.test(hint)){await page.evaluate(()=>{__padAxis(1,0);__padAxis(2,0)});await press(pad.Y);await page.waitForTimeout(500);continue}
+        await pad.trail(page,-1);await page.waitForTimeout(105);
+      }
+      await page.evaluate(()=>{__padAxis(1,0);__padAxis(2,0)});
+      assert.equal(await ev("HH.islandNight.trace()?.stop"),'ambush','Lisuna reached the first landing on her third day');
+    }else await step(/first landing/);
     await require('./encounter-pad.cjs')(page,ev,press,shot);
 
     await page.waitForFunction(()=>document.querySelector('#secondKnock video')?.dataset.story==='alvaro');

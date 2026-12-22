@@ -22,7 +22,8 @@ const ctx={
 vm.runInNewContext(fs.readFileSync('source/main/055zzzj-lisuna-voice.js','utf8'),ctx);
 const api=ctx.HH.lisunaVoice,flush=()=>new Promise(ok=>setImmediate(ok));
 (async()=>{
-  const names=fs.readdirSync('game/audio/voice/lisuna').filter(n=>n.endsWith('.mp3')).sort();
+  // lisuna_whistle_01.mp3 shares the folder but belongs to the whistle (055zzzw), not to her voiced lines.
+  const names=fs.readdirSync('game/audio/voice/lisuna').filter(n=>n.endsWith('.mp3')&&n!=='lisuna_whistle_01.mp3').sort();
   assert.equal(names.length,30);
   assert.deepEqual(Object.keys(api.lines).map(k=>'lisuna_'+k+'_01.mp3').sort(),names);
   assert.equal(api.cue('missing'),false);

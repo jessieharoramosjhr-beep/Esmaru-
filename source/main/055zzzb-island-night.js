@@ -170,7 +170,7 @@ HH.islandNight=(()=>{
     const save={crouch:CB.crouch,player:{...P},dna:FAM.dna,age:FAM.age,camera:S.camera63,nav:NAV69.target,cinema:S.cinema117};
     const dna=site.dna||randomDNA('f',{skin:.12});
     Object.assign(dna,{storyWear16:'Aulinai',islandBorn115:true,hhOriginalAge:19,fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
-    const runner={...route[Math.min(5,end)],i:Math.min(6,end),anim:0,mvf:0,v:0,wait:false,done:false};
+    const runner={...route[Math.min(5,end)],i:Math.min(6,end),anim:0,mvf:0,v:0,wait:false,done:false,gaveUp:false};
     const marker={title:'Follow Aulinai',person:0,auto837:true};
     const act={camera:null,marker:null,shot:{dur:1,act117:stage}};
     let speech=0,mood='',mode='home',title='',speaker='',time=0,beat=0,progress=0,last=performance.now(),lost=false;
@@ -178,7 +178,7 @@ HH.islandNight=(()=>{
     const moon16=[.57,.71,1];
     let gaze=0,custom=null,todFix=null,predawn=false;
     const canoe=HH.canoe18.state().boat;
-    let seen={...runner},blind=0,control=null,drag=null,look=0,tilt=0,seaTime=0;
+    let lastVis=false,seen={...runner},blind=0,control=null,drag=null,look=0,tilt=0,seaTime=0;
     const held=new Set(),crew=CREW112.map(n=>campaignPerson70(n)).filter(Boolean);
     const start=points[0],beach=points.at(-1);
     const surf=new Audio('audio/amb/surf-shingle.mp3');
@@ -439,7 +439,7 @@ HH.islandNight=(()=>{
         close={x:close.x,y:spot.y+1.23,z:close.z};
       }
       route=[seat,...first,...second];end=route.length-1;
-      Object.assign(runner,spot,{i:first.length+1,anim:0,mvf:0,v:0,wait:false,done:false});
+      Object.assign(runner,spot,{i:first.length+1,anim:0,mvf:0,v:0,wait:false,done:false,gaveUp:false});
       Object.assign(seen,runner);
       place(seat);P.y=seat.y+.0001;P.yaw=yaw(P,runner);
       const face={x:runner.x,y:c117Gy(runner.x,runner.z)+1.16,z:runner.z};
@@ -615,9 +615,19 @@ HH.islandNight=(()=>{
         return;
       }
       const visible=dist(P,runner)<15&&lawLOS(P.x,P.y+1.45,P.z,runner.x,runner.y+1.18,runner.z);
+      lastVis=visible;
       // While she waits for Lisuna, losing sight of her counts half as fast.
-      if(!lost&&visible){Object.assign(seen,runner);blind=0}else blind+=dt*(runner.wait?.5:1);
-      if(!lost&&(blind>3||dist(P,runner)>17))lost=true;
+      // 22 Dec fix: losing her takes time. Before, 17 m lost her at once, and her own drift past
+      // the 13 m stop could carry her there while Lisuna was following (lost in 0.2 s out of sight).
+      // Now in view and near (or Lisuna coming toward her) keeps her. Out of sight she stops and steps
+      // back into view (below). Left waiting in view with Lisuna not coming, after ~6 s she gives up and
+      // runs on; she is lost only once she is out of sight, so she never vanishes in front of Lisuna.
+      const gap16=dist(P,runner),closing16=(P.vx*(runner.x-P.x)+P.vz*(runner.z-P.z))/Math.max(.1,gap16)>1.2;
+      if(!lost&&visible)Object.assign(seen,runner);
+      if(runner.gaveUp&&visible&&gap16<10)runner.gaveUp=false;
+      if(!lost&&visible&&(gap16<13||closing16)&&!runner.gaveUp)blind=0;else blind+=dt*(runner.wait?.5:1);
+      if(!lost&&!runner.done&&blind>3&&visible)runner.gaveUp=true;
+      if(!lost&&((blind>3&&!visible)||gap16>26))lost=true;
       const limit=Math.max(6,end-6);
       if(runner.i>limit)runner.done=true;
       if(!lost&&!runner.done){
@@ -626,9 +636,12 @@ HH.islandNight=(()=>{
         // Lisuna can run, fall back and she slows, then stops and looks back for her.
         const gap=dist(P,runner);
         // She stops past 13 m and only moves on once Lisuna is inside 10 m, so she never flickers at the edge.
-        let want=gap>(runner.wait?10:13)?0:clamp(4.6+(9-gap)*.7,2.4,8.2);
+        let want=runner.gaveUp?6.2:gap>(runner.wait?10:13)?0:clamp(4.6+(9-gap)*.7,2.4,8.2);
+        // Hidden by a bend or a trunk, she stops and looks back for Lisuna; comeBack steps her into view.
+        if(!runner.gaveUp&&!visible&&blind>.6)want=0;
         if(gap<3.5)want=Math.max(want,Math.hypot(P.vx,P.vz)+1.5);
-        runner.v+=(want-runner.v)*Math.min(1,dt*(want>runner.v?6:2.2));
+        // When she chooses to stop she stops within about a metre, not drifting on away from Lisuna.
+        runner.v+=(want-runner.v)*Math.min(1,dt*(want>runner.v?6:want===0?7:2.2));
         runner.mvf=runner.v>.3?1:0;
         if(runner.mvf){
           const goal=route[runner.i],d=dist(runner,goal),k=Math.min(1,dt*runner.v/Math.max(.001,d));
@@ -681,7 +694,7 @@ HH.islandNight=(()=>{
       look=clamp(look-dt*(dz(g?.axes[2]||0)+(drag?drag.dx/100:0)+(held.has('ArrowRight')?1:0)-(held.has('ArrowLeft')?1:0)),-.65,.65);
       tilt=clamp(tilt-dt*(dz(g?.axes[3]||0)+(drag?drag.dy/100:0)),-.28,.52);
     }
-    if(window.__HH_TEST)act.trace=()=>({length:route.length,tod:trail?.tod,reveal:reveal?.t,runner:[runner.x,runner.y,runner.z],lead:{v:runner.v,i:runner.i,limit:Math.max(6,end-6),gap:dist(P,runner),lost,done:!!runner.done,wait:!!runner.wait},observer:observer&&{...observer},seed:SEED,stop,progress,furthest,stuck,near:route.slice(progress,progress+4),
+    if(window.__HH_TEST)act.trace=()=>({blind,vis:lastVis,length:route.length,tod:trail?.tod,reveal:reveal?.t,runner:[runner.x,runner.y,runner.z],lead:{v:runner.v,i:runner.i,limit:Math.max(6,end-6),gap:dist(P,runner),lost,done:!!runner.done,wait:!!runner.wait},observer:observer&&{...observer},seed:SEED,stop,progress,furthest,stuck,near:route.slice(progress,progress+4),
       halt:{k:HALT.k,room:+HALT.room.toFixed(2),side:[+HALT.sx.toFixed(2),+HALT.sz.toFixed(2)],camera:act.camera&&[+act.camera.x.toFixed(1),+act.camera.y.toFixed(1),+act.camera.z.toFixed(1)]}});
     return {mix,founder:save.dna,ravine:points,observeScene,observeInput,scene,chase,follow,close,watch,travel,travelTo,checkpoint,
       setStage(fn,t,halt=false){custom=fn;todFix=t??null;if(halt)mode='halt'},

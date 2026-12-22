@@ -223,3 +223,23 @@ stuck), stand still, run to the end. Seed 905357006: PASS. Closest 7.19 m on the
 errors. Shots lead-sprint, lead-waits, lead-meet (untracked).
 Known issue, not from this change: the meeting camera frames Lisuna's leg at the left edge and Aulinai small.
 Not tested: iPhone emulation, touch drag.
+
+### Aulinai was lost while Lisuna followed (22 Dec fix) · tested
+Found replaying `tests/lisuna-night.cjs` on island seed 628957967: Lisuna trailed the marker and still lost Aulinai,
+so the bread scene never came. Two causes in `055zzzb` `follow()`:
+- More than 17 m lost her at once. Her own drift past the 13 m stop (she slowed at 2.2/s) carried her there while
+  Lisuna followed the winding path: lost after 0.2 s out of sight, and she was in view again a second later.
+- A bend hid her for 3 s while she ran 10 m ahead on the same path, and she was lost; then she vanished in plain sight
+  6 m from Lisuna (a lost Aulinai leaves the cast).
+
+Now:
+- When she chooses to stop she brakes at 7/s (about a metre).
+- Out of sight for 0.6 s, she stops and looks back, and `comeBack` steps her into view.
+- In view and near (inside 13 m), or with Lisuna coming toward her, she is kept.
+- Left waiting in view with Lisuna not coming, after about 6 s she gives up and runs on (`runner.gaveUp`, cleared if
+  Lisuna gets inside 10 m in view). She is lost only once she is out of sight (blind over 3 s), or past 26 m.
+- Standing still still loses her (the LOST route), but she runs off first instead of vanishing.
+
+Test: seed 628957967, never lost in 396 samples, the farthest gap 15.2 m, the longest out of sight 1.2 s, and the
+meeting at 3.06 m. `trace()` adds `blind` and `vis`; `CHASE_LOG=1` prints them each step in lisuna-night.cjs. Also
+fixed in that test: at Dara's fold (open days) Lisuna now presses Y to wait for 05:35.

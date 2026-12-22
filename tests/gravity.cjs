@@ -13,7 +13,7 @@ const ctx={SX:256,SZ:256,worldDrops:[],inp:{mx:0,mz:0},keys:{},S:{autojump:false
   kbMove:()=>[0,0],body106Recovering:()=>false,riding:()=>false,waterAt:()=>false,
   mode:'survival',isCreative:()=>false,damagePlayer:d=>{loss+=d},sfx:{step(){}},
   clamp:(x,a,b)=>Math.max(a,Math.min(b,x)),terrainPoint111:()=>floor,
-  groundY:()=>1,bodyBlocked111:(x,y)=>y<2};
+  groundY:()=>1,bodyBlocked111:(x,y)=>y<2,BR119:{tk:false,gnd:false}};
 vm.runInNewContext([
   'const WALK111={skin:.0001};',
   section('001','const stepAssist11410=', 'function updateEnt('),
