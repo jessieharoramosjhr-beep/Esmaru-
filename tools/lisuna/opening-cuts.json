@@ -1,0 +1,146 @@
+{
+ "about": "Written by tools/lisuna/score.py. Card i runs from cuts[i] to cuts[i+1]; the title card from cuts[12] to duration.",
+ "cuts": [
+  0.0,
+  6.25,
+  15.84,
+  26.04,
+  33.87,
+  41.76,
+  51.45,
+  59.14,
+  67.23,
+  72.84,
+  77.84,
+  82.84,
+  87.84
+ ],
+ "duration": 93.9167,
+ "knocks": [
+  46.47,
+  70.14,
+  71.39
+ ],
+ "takes": [
+  {
+   "take": "lisuna_opening_01",
+   "card": 0,
+   "at": 0.9,
+   "len": 4.6
+  },
+  {
+   "take": "lisuna_opening_02a",
+   "card": 1,
+   "at": 6.7,
+   "len": 2.28
+  },
+  {
+   "take": "lisuna_opening_02b",
+   "card": 1,
+   "at": 9.28,
+   "len": 1.93
+  },
+  {
+   "take": "lisuna_opening_02c",
+   "card": 1,
+   "at": 11.51,
+   "len": 3.58
+  },
+  {
+   "take": "lisuna_opening_03a",
+   "card": 2,
+   "at": 16.29,
+   "len": 5.0
+  },
+  {
+   "take": "lisuna_opening_03b",
+   "card": 2,
+   "at": 21.59,
+   "len": 3.7
+  },
+  {
+   "take": "lisuna_opening_04a",
+   "card": 3,
+   "at": 26.49,
+   "len": 3.1
+  },
+  {
+   "take": "lisuna_opening_04b",
+   "card": 3,
+   "at": 29.89,
+   "len": 3.23
+  },
+  {
+   "take": "lisuna_opening_05a",
+   "card": 4,
+   "at": 34.32,
+   "len": 1.47
+  },
+  {
+   "take": "lisuna_opening_05b",
+   "card": 4,
+   "at": 36.09,
+   "len": 4.92
+  },
+  {
+   "take": "lisuna_opening_06a",
+   "card": 5,
+   "at": 42.21,
+   "len": 3.71
+  },
+  {
+   "take": "lisuna_opening_06b",
+   "card": 5,
+   "at": 47.47,
+   "len": 3.23
+  },
+  {
+   "take": "lisuna_opening_07a",
+   "card": 6,
+   "at": 51.9,
+   "len": 2.97
+  },
+  {
+   "take": "lisuna_opening_07b",
+   "card": 6,
+   "at": 55.17,
+   "len": 3.22
+  },
+  {
+   "take": "lisuna_opening_08a",
+   "card": 7,
+   "at": 59.59,
+   "len": 3.01
+  },
+  {
+   "take": "lisuna_opening_08b",
+   "card": 7,
+   "at": 62.9,
+   "len": 3.58
+  },
+  {
+   "take": "lisuna_opening_09",
+   "card": 8,
+   "at": 67.68,
+   "len": 1.91
+  },
+  {
+   "take": "lisuna_opening_10",
+   "card": 9,
+   "at": 73.29,
+   "len": 1.5
+  },
+  {
+   "take": "lisuna_opening_11",
+   "card": 10,
+   "at": 78.29,
+   "len": 3.76
+  },
+  {
+   "take": "lisuna_opening_12",
+   "card": 11,
+   "at": 83.29,
+   "len": 3.04
+  }
+ ]
+}

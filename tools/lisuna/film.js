@@ -1,4 +1,6 @@
 // The second knock. A silhouette film for the new Story. docs/LISUNA-OPENING.md
+// Each card lasts as long as Lisuna's line: tools/lisuna/opening-cuts.json, written by score.py
+// with her voice, and given to this script as LISUNA_CUTS by render.cjs.
 const LISUNA_FILM=(()=>{
  const lines=[
   'Mother says that when the wind was right,|you could hear the schools from here.',
@@ -14,9 +16,13 @@ const LISUNA_FILM=(()=>{
   'She kept looking back to see if I was following.',
   'Then I saw what she had come to show me.'
  ];
- const duration=66, {sin,cos,PI}=Math;
+ const CUT=typeof LISUNA_CUTS!=='undefined'?LISUNA_CUTS:{cuts:[0,5,10,15,20,25,30,35,40,45,50,55,60],duration:66};
+ const duration=CUT.duration, cuts=CUT.cuts, {sin,cos,PI}=Math;
  function draw(c,t){
-  const i=Math.floor(t/5), night=i>=5, fire=i===7||i===8, coast=i===3||i===4||i>=11;
+  let i=0;while(i<12&&t>=cuts[i+1])i++;
+  // u: the moment on the old 5-second cards, for what travels across a card (the boat).
+  const u=i<12?5*i+5*(t-cuts[i])/(cuts[i+1]-cuts[i]):60+t-cuts[12];
+  const night=i>=5, fire=i===7||i===8, coast=i===3||i===4||i>=11;
   const ink='#0c151b', shade=night?'#182932':'#452c2a', light=fire?'#ffc574':night?'#cae1cf':'#ffe2a3';
   let seed=42;
   const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
@@ -51,7 +57,7 @@ const LISUNA_FILM=(()=>{
     const y=rnd()*220,x=rnd()*1050-60;
     rect(x+sin(t+y)*8,295+y+sin(t*1.5+x)*2,5+y*rnd()*.16,1+y/125,Math.abs(x-moon)<30+y*.55?light+'88':'#95b3af33')
    }
-   c.save();c.translate(i<5?390+t*8:700-(t-55)*9,300+sin(t*1.6)*3);c.rotate(.023*sin(t*1.3));const scale=i<5?.7:1.1;c.scale(scale,scale);
+   c.save();c.translate(i<5?390+u*8:700-(u-55)*9,300+sin(t*1.6)*3);c.rotate(.023*sin(t*1.3));const scale=i<5?.7:1.1;c.scale(scale,scale);
    poly(ink,-122,-35,107,-30,84,0,-84,0);
    for(let m=0;m<3;m++){
     const x=-70+m*66,h=m===1?195:136;
@@ -98,7 +104,7 @@ const LISUNA_FILM=(()=>{
   }else{
    rect(0,0,960,540,'#080e12e8');c.fillStyle=light;c.font='64px Georgia,serif';c.fillText('E S M A R U',480,258);c.font='21px Georgia,serif';c.fillText('Those Who Come Home',480,307)
   }
-  c.globalAlpha=Math.max(0,1-Math.min(t,duration-t,Math.abs(t-60))/.8);rect(0,0,960,540,'#05080c');c.globalAlpha=1
+  c.globalAlpha=Math.max(0,1-Math.min(t,duration-t,Math.abs(t-cuts[12]))/.8);rect(0,0,960,540,'#05080c');c.globalAlpha=1
  }
  return {draw,duration};
 })();

@@ -191,6 +191,24 @@ docs/scripts/lisuna/day-02/the-trade/ (README beats and branches, dialogue sheet
   - the village going quiet;
   - Ralena's hum.
 
+## Lisuna's voice in the opening film, 22 Dec: BUILT, tests/lisuna-opening-voice.cjs PASSES
+
+- **What it is:** Jessie's 20 ElevenLabs takes (Keilan) are in `game/lisuna-opening.mp4`, under the English captions.
+  - Takes: `tools/lisuna/voice/` (not deployed).
+  - Cue sheet: `docs/scripts/lisuna/day-01/the-second-knock/elevenlabs.md`.
+- **What changed:**
+  - `tools/lisuna/score.py` measures the takes, makes each card as long as its line (at least 5 s), maps the old score
+    onto the new cards, mixes her voice with the score stepping back, and writes `tools/lisuna/opening-cuts.json`.
+  - `film.js` reads the cards; `render.cjs` passes them in.
+  - The film is 93.9 s (was 66).
+- **The game code is unchanged:** 055zzz4 plays the film to its end, whatever its length.
+- **Tests:**
+  - `tests/lisuna-opening-voice.cjs` PASSES: every take is heard where its caption is (correlation 0.65 to 0.99),
+    the film's length matches, and in the game it plays with sound, B skips, and the end hands over. No page errors.
+  - `tests/lisuna-film.cjs` (Mateo's film) passes.
+- **Rebuild:** docs/LISUNA-OPENING.md.
+- **Open:** *ilmilmatavi* ("fifty", take 03a) still awaits Jessie's approval.
+
 ## Autosave that survives the game closing, 22 Dec: BUILT, PART=save PASSES
 
 Jessie: "add checkpoints that autosave because the game will kind of close a lot and I'll lose progress. It kind of

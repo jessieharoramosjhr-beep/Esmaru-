@@ -200,7 +200,9 @@
 | [qa/lisuna/lamp.png](../../../qa/lisuna/lamp.png) | 664714 |
 | [qa/lisuna/lookout.png](../../../qa/lisuna/lookout.png) | 841852 |
 | [qa/lisuna/low-run.png](../../../qa/lisuna/low-run.png) | 969679 |
-| [qa/lisuna/mateo-at-sea.png](../../../qa/lisuna/mateo-at-sea.png) | 124703 |
+| [qa/lisuna/mateo-at-sea.png](../../../qa/lisuna/mateo-at-sea.png) | 153661 |
+| [qa/lisuna/opening-voice-cards.jpg](../../../qa/lisuna/opening-voice-cards.jpg) | 94010 |
+| [qa/lisuna/opening-voice-play.png](../../../qa/lisuna/opening-voice-play.png) | 203457 |
 | [qa/lisuna/pursuit.png](../../../qa/lisuna/pursuit.png) | 635613 |
 | [qa/lisuna/supper.png](../../../qa/lisuna/supper.png) | 491987 |
 | [qa/lisuna/surf.png](../../../qa/lisuna/surf.png) | 735477 |

@@ -65,6 +65,7 @@
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |
 | [tests/lisuna-life.cjs](../../../tests/lisuna-life.cjs) | 7882 |
 | [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 22503 |
+| [tests/lisuna-opening-voice.cjs](../../../tests/lisuna-opening-voice.cjs) | 5954 |
 | [tests/lisuna-reactions.cjs](../../../tests/lisuna-reactions.cjs) | 3101 |
 | [tests/lisuna-route.cjs](../../../tests/lisuna-route.cjs) | 4708 |
 | [tests/lisuna-shore.cjs](../../../tests/lisuna-shore.cjs) | 3544 |

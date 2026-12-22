@@ -22,7 +22,7 @@
 | [docs/ENCOUNTER-MOTION.md](../../ENCOUNTER-MOTION.md) | 4050 |
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 19575 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 20761 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34139 |
@@ -34,7 +34,7 @@
 | [docs/LISUNA-HANDOFF.md](../../LISUNA-HANDOFF.md) | 27791 |
 | [docs/LISUNA-MISSION-PASS.md](../../LISUNA-MISSION-PASS.md) | 9212 |
 | [docs/LISUNA-OPEN-HANDOFF.md](../../LISUNA-OPEN-HANDOFF.md) | 39637 |
-| [docs/LISUNA-OPENING.md](../../LISUNA-OPENING.md) | 3589 |
+| [docs/LISUNA-OPENING.md](../../LISUNA-OPENING.md) | 4655 |
 | [docs/LISUNA-PLAN.md](../../LISUNA-PLAN.md) | 3323 |
 | [docs/LISUNA-VOICE-LINES-HANDOFF.md](../../LISUNA-VOICE-LINES-HANDOFF.md) | 1695 |
 | [docs/LISUNA.md](../../LISUNA.md) | 9414 |

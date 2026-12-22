@@ -13,7 +13,7 @@
 | [game/hollow-hearth.js](../../../game/hollow-hearth.js) | 10659163 |
 | [game/housing-stories.js](../../../game/housing-stories.js) | 4658 |
 | [game/index.html](../../../game/index.html) | 88761 |
-| [game/lisuna-opening.mp4](../../../game/lisuna-opening.mp4) | 3528525 |
+| [game/lisuna-opening.mp4](../../../game/lisuna-opening.mp4) | 4547845 |
 | [game/manifest.json](../../../game/manifest.json) | 658 |
 | [game/mh-data.js](../../../game/mh-data.js) | 5479123 |
 | [game/neighbourhood-stories.js](../../../game/neighbourhood-stories.js) | 7641 |

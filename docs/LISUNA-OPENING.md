@@ -6,7 +6,21 @@
 
 [S] Nature is conscious and divine in Keilan belief. The gods express it. The dead may return to nature, stay near kin, journey or be reborn. The Pale are human, ancestral and part of nature. Circumstances and necessity matter in judgments of killing. Even cruel leaders may receive blessings. Conversion entails pressure to abandon practices condemned as demonic. Communities can regard this as betrayal. Coercion, resistance, secret practice and return are possible. No new gameplay rules are introduced by this film.
 
-Rebuild from the repository root with NumPy, Playwright, Chromium and FFmpeg.
+## Her voice (22 Dec 2026)
+
+Lisuna speaks the film in Keilan, under the English captions: Jessie's 20 ElevenLabs takes in `tools/lisuna/voice/`
+(credits there; cue sheet `docs/scripts/lisuna/day-01/the-second-knock/elevenlabs.md`).
+- Each card lasts as long as its line, at least 5 s; the title card keeps 6 s. The film is about 94 s (it was 66).
+- `score.py` measures the takes, sets the cards and writes them to `tools/lisuna/opening-cuts.json`. `render.cjs`
+  hands that file to `film.js`.
+- The score keeps its place on each card through a time map; held notes sustain over a longer card. The two-tap
+  knock sits between "Aulinai and I were the last two children here" and "Two knocks meant I'm here", and twice
+  after "Halfway through supper, I heard it".
+- The music steps back about 5 dB while she speaks.
+- Test: `node tests/lisuna-opening-voice.cjs`. It checks that every take is heard under its caption, the film's
+  length, and that in the game it plays with sound, B skips it and the end hands over. Cards: `qa/lisuna/opening-voice-cards.jpg`.
+
+Rebuild from the repository root with NumPy, SciPy, Playwright, Chromium and FFmpeg.
 
 ```sh
 python3 tools/lisuna/score.py

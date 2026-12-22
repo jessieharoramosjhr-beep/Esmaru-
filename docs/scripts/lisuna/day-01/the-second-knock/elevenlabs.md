@@ -17,12 +17,15 @@ generation. The tag in square brackets is the direction, not spoken. Save as 44.
 not shown.
 
 Split into short takes, each with the film caption it belongs to. The audio title is the file name (`.mp3`).
-Lines 01 to 08 have two or three takes; play them back to back inside the line's 5-second window.
+
+**Recorded 22 Dec 2026, and in the film.** Jessie supplied all 20 takes (line 01 as one take). They are kept as supplied
+in `tools/lisuna/voice/`. `tools/lisuna/score.py` places them under their captions, and each card now lasts as long
+as its line (at least 5 s), so the film runs about 94 s instead of 66. To change a take, replace its file and rebuild
+the film (docs/LISUNA-OPENING.md).
 
 | Audio title | English (film caption) | ElevenLabs input | Keilan |
 |---|---|---|---|
-| lisuna_opening_01a | Mother says that when the wind was right, | [softly, remembering] Ee-noo-rah: soo-thoo-meen keh-hee aah kay, | Inura: suthumin kehi aa kei, |
-| lisuna_opening_01b | you could hear the schools from here. | [softly, remembering] Mye-seh-lee teh-sah-veh see-loh-sehn. | maiseli tesave silosen. |
+| lisuna_opening_01 | Mother says that when the wind was right, you could hear the schools from here. | [softly, remembering] Ee-noo-rah: soo-thoo-meen keh-hee aah kay, mye-seh-lee teh-sah-veh see-loh-sehn. | Inura: suthumin kehi aa kei, maiseli tesave silosen. |
 | lisuna_opening_02a | Then came the raids. | [quietly, flat] Ee-loo hee-lee-rehl eye-keel-sehn. | Ilu hilirel aikilsen. |
 | lisuna_opening_02b | Then the sickness. | [quietly, flat] Ee-loo kohs-lah eye-keel-sehn. | Ilu kosla aikilsen. |
 | lisuna_opening_02c | The people who came back hungry, we called the Pale. | [quiet, careful] Thoo-sahn noo-veel tah-loh-lee noo-veh-tahn neh-rah hoo-lah-rooh. | Thusan nuvil taloli nuvetan nera hularuu. |
