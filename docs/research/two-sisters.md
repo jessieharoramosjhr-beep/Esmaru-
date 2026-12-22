@@ -33,7 +33,7 @@ How to write and play her **[G]**:
 
 **Gap:** no sources on autism have been looked up for this yet.
 
-**The rule (Jessie, 22 Dec).** Hesa, the older sister: enslaved, she dies; freed, she is forced to marry **Gil**. Tavi, the younger: she survives and gets home either way. Mateo never marries either of them; the Dark Path bargain was removed from the game the same day.
+**The rule (Jessie, 22 Dec).** Hesa, the older sister: enslaved, she dies; freed, she is forced to marry **Gil**. Tavi, the younger: freed, she gets home; enslaved, she gets home only if Lisuna carries her, and otherwise Gil and another man kill both sisters (Jessie, later on 22 Dec). Mateo never marries either of them; the Dark Path bargain was removed from the game the same day.
 
 ### Why from this island, not another
 

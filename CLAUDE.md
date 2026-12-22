@@ -47,6 +47,8 @@ Each system shows in all four of these:
   don't know how to read the danger.
 - **Death is permanent for them.** Bodies stay where people die, decay, and are buried through the churchyard and
   gravedigging.
+- **Nobody tidies up a mission's dead** (Jessie, 22 Dec 2026): anyone who dies in a mission and isn't picked up is left to
+  rot. They go through every stage and animals eat them, until someone carries or buries them or the sea takes them.
 - **Respect history:**
   - the Keilan already lost many to earlier sickness;
   - the enslaved and the conquest are written with care, without spectacle;

@@ -18,7 +18,7 @@ Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this 
 - **Companion script, 22 Dec, not built:** [What Did He Say](scripts/mateo/voyage/what-did-he-say/README.md), the same silence from Mateo's side on the voyage. Its README lists what needs approval.
 - **What follows (Jessie, 22 Dec), planned, not built:** Gil kidnaps Tavi after she gets home. [plans/MATEO-TWO-ROADS.md](plans/MATEO-TWO-ROADS.md).
 - **Done (22 Dec):** Mateo can no longer court or marry Hesa or Tavi for love (`055l-two-women.js`; Jessie: “cut it”). Old saves keep an existing marriage. The Dark Path bargain was removed later the same day.
-- **The rule (Jessie, 22 Dec).** Hesa, the older sister: enslaved, she dies; freed, she is forced to marry **Gil**. Tavi, the younger: she survives and gets home either way. Mateo never marries either of them; the Dark Path bargain was removed from the game the same day. This replaces “keep Hesa's fate open” below. When and how she dies is open.
+- **The rule (Jessie, 22 Dec).** Hesa, the older sister: enslaved, she dies; freed, she is forced to marry **Gil**. Tavi, the younger: freed, she gets home; enslaved, she gets home only if Lisuna carries her, and otherwise Gil and another man kill both sisters (Jessie, later on 22 Dec). Mateo never marries either of them; the Dark Path bargain was removed from the game the same day. This replaces “keep Hesa's fate open” below. When and how she dies is open.
 - **Decision (Jessie, 22 Dec):** Hesa is autistic. How to write her: [research/two-sisters.md](research/two-sisters.md).
 - **Decision (Jessie, 22 Dec):** there is "no actual closeness" between Mateo and Gil; "they bond over cruelty." Gil thinks they are friends. He reminds Mateo of the man who brought him up, "so he loves and hates him."
 - **After that:** [Four Men](scripts/mateo/ash-vale/four-men/README.md), where the camp blames the Keilan for Gil. Not built.
@@ -29,10 +29,10 @@ Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this 
 - **Scripts:** the Word document was rendered and looked at.
 - **Next:** Jessie reads it and settles the open list in its README. Then add it as a second version of the same encounter, choosing by the saved title answer (`ownSlaves16`), and play both answers on the controller.
 
-## Two scenes still to write (Jessie, 22 Dec 2026)
+## The two missing scenes (Jessie, 22 Dec 2026)
 
-1. **Hesa's bargain (freed).** She agrees to marry Gil if he lets Tavi go home. Tavi goes once she is well enough to walk. Then Gil breaks his word: [What You Paid For](scripts/mateo/ash-vale/what-you-paid-for/README.md).
-2. **Hesa's death (enslaved).** She dies getting Tavi out. Jessie: "yes she tells her she's not gonna let her keep protecting her and essentially sacrifices herself." Read as: Tavi says she won't let Hesa keep protecting her, and Hesa does it one last time. **Check that reading with Jessie before writing.**
+1. **Hesa's bargain (freed): still to write.** She agrees to marry Gil if he lets Tavi go home. Tavi goes once she is well enough to walk. Then Gil breaks his word: [What You Paid For](scripts/mateo/ash-vale/what-you-paid-for/README.md).
+2. **Hesa's death (enslaved): scripted, not built.** [Two Steps Out](scripts/lisuna/later/two-steps-out/README.md). Its README lists what blocks building.
 
 ## Resume here · gameplay checked at 5c1e47b
 

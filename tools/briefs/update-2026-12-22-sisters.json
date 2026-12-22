@@ -52,7 +52,7 @@
     ],
     [
      "Still open",
-     "The two scenes not yet written: Hesa’s bargain with Gil, and Hesa’s death."
+     "Hesa’s bargain with Gil is not written. How Lisuna becomes playable again after her third day is not decided."
     ],
     [
      "What Mateo and Gil are",
@@ -60,11 +60,19 @@
     ],
     [
      "Hesa",
-     "She is autistic (Jessie). If she is enslaved she dies getting Tavi out; if she is freed she marries Gil so that he will let Tavi go home, and he breaks his word. Tavi, the younger, survives and gets home either way. How to write her: docs/research/two-sisters.md."
+     "She is autistic (Jessie). If she is enslaved she dies on the shore; if she is freed she marries Gil so that he will let Tavi go home, and he breaks his word. Tavi gets home, except that on the enslaved route she lives only if Lisuna carries her. How to write her: docs/research/two-sisters.md."
     ],
     [
      "Four Men",
      "Script only. The camp comes for revenge for Gil. The village runs to its homes, Mira comes out alone to face the armed men, and they take Tobin, who is innocent. Mateo can go along and even kill him, object and be ignored, own up, free him, or tell a better story. If he kills Tobin he can never join the Keilan. docs/scripts/mateo/ash-vale/four-men/."
+    ],
+    [
+     "Two Steps Out",
+     "Script only, enslaved route, played as Lisuna. Hesa’s foot is caught as the tide comes in; she dies whatever the player does. Tavi will not leave her. Lisuna can knock her out and carry her home, or leave her, and then Gil and another man kill both. Trying or not, and telling the family or lying, change what follows. docs/scripts/lisuna/later/two-steps-out/."
+    ],
+    [
+     "The dead stay",
+     "Jessie’s rule for every mission: anyone who dies and is not picked up is left to rot, and the animals eat them, until someone carries or buries them."
     ],
     [
      "Status",
@@ -104,6 +112,10 @@
      "Villagers use the existing flee behaviour to run home and bar their doors. Then a confrontation the player can step into, a search, one night with four unmarked roads, and a morning. Saying “we’re going too far” changes nothing by itself. Taking the rope is one held press. docs/scripts/mateo/ash-vale/four-men/."
     ],
     [
+     "Scripted: Two Steps Out",
+     "Every sensible attempt to free Hesa can be made and none works, and the player is told so honestly. One blow, then a real carry over wet rock; or walk away. The dead stay where they fell after every mission. docs/scripts/lisuna/later/two-steps-out/."
+    ],
+    [
      "Status",
      "Script only, waiting for Jessie to read it. Not built. docs/scripts/lisuna/day-02/the-sisters-free-on-paper/."
     ]
@@ -133,6 +145,10 @@
      "Mira speaks Castilian and never carries a lie without saying it is one. Tobin has a few words of builder’s Castilian. Jessie’s “speaks English” is Castilian in the game. Keilan pending; needs a native read."
     ],
     [
+     "Two Steps Out",
+     "All three women speak Keilan. Tavi’s is a child’s, with holes, and turns to Castilian when she is frightened. Arkaitz has one short line in Basque, pending."
+    ],
+    [
      "Status",
      "Script only, waiting for Jessie to read it. Not built. docs/scripts/lisuna/day-02/the-sisters-free-on-paper/."
     ]
@@ -158,6 +174,10 @@
      "No score when the village runs: feet, doors, a pot rolling, silence. None for the confession or the rope."
     ],
     [
+     "Two Steps Out",
+     "No score. Hesa sings the childhood tune alone and loud, and it stops after “two steps out.” The phrase is never finished. Both parts are heard together only if Tavi is left with her."
+    ],
+    [
      "Status",
      "Script only, waiting for Jessie to read it. Not built. docs/scripts/lisuna/day-02/the-sisters-free-on-paper/."
     ]
@@ -181,6 +201,10 @@
     [
      "Four Men",
      "An empty village with one man in front of a door; one unarmed woman facing four armed men; dust in a bar of sunlight. No body is shown for effect."
+    ],
+    [
+     "Two Steps Out",
+     "Moonlit wet rock and one lantern. No death is shown. The dead are seen afterwards from the cliff path, never framed close by the game."
     ],
     [
      "Status",
@@ -214,6 +238,10 @@
     [
      "Third and fourth scripts",
      "What You Paid For and Four Men. Four Men depends on the first and reuses scapegoat72 and markMissing71 in 011. No code changed in this round. docs/scripts/mateo/ash-vale/four-men/."
+    ],
+    [
+     "Fifth script",
+     "Two Steps Out. Blocked by: no way to play Lisuna after her third day; the goat cliffs are not a place yet; birds do not visibly feed. Reuses the family’s night attempt in 055l, the tide and ROT16. docs/scripts/lisuna/later/two-steps-out/."
     ],
     [
      "Status",
