@@ -21,6 +21,7 @@ Jessie, 22 December: “though they’re technically free, they’re not really 
 
 - The man Hesa is being forced to marry is **Gil**.
 - **Mateo knows and says nothing**, because Gil “is also keeping some secrets for him.” The game already has the secret: Gil alone knows Don Álvaro is Mateo Arnal, and the name would hang him. The scene shows that he knew, not why.
+- “When they bought those women, Mateo did want to help them, but Gil had other intentions.” New line for this: Gil, “Don Álvaro paid. I picked you.”
 
 ## Open, for Jessie
 

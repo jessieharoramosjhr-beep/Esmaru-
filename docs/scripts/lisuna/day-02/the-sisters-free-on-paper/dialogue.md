@@ -42,29 +42,30 @@ Lisuna’s English text is a gloss. Record only approved Keilan. Castilian trans
 | S07.35 | Hesa | No nos hace falta permiso. | We don’t need permission. | over her |
 | S07.36 | Gil | ¿Ah, no? | Oh, no? |  |
 | S07.37 | Hesa | Somos libres. Don Álvaro pagó las cartas. | We’re free. Don Álvaro paid for the letters. |  |
-| S07.38 | Gil | A ver. Enséñame la tuya. | Let’s see. Show me yours. |  |
-| S07.39 | Tavi | Están en el barco, señor. | They’re on the ship, sir. | too quickly |
-| S07.40 | Gil | El papel dice que no eres esclava. No dice que seas castellana. | The paper says you’re not a slave. It doesn’t say you’re Castilian. |  |
-| S07.41 | Hesa | Keilan pending | One word a ten-year-old would have known | under her breath |
-| S07.42 | Gil | En cristiano. | In Christian. |  |
-| S07.43 | Gil | Vas a ser mi mujer. Ve aprendiendo a contestarme. | You’re going to be my wife. Start learning how to answer me. |  |
-| S07.44 | Hesa | Yo no he dicho que sí. | I haven’t said yes. |  |
-| S07.45 | Gil | Nadie te lo ha preguntado. | Nobody asked you. | without any anger |
-| S07.46 | Hesa | Don Álvaro no lo va a permitir. | Don Álvaro won’t allow it. | her last card |
-| S07.47 | Gil | Don Álvaro ya lo sabe. | Don Álvaro already knows. | low, amused |
-| S07.48 | Hesa | ¿Y qué dijo? | What did he say? |  |
-| S07.49 | Gil | Nada. | Nothing. |  |
-| S07.50 | Gil | Antes eras más callada. Me gustabas más. | You used to be quieter. I liked you better. |  |
-| S07.51 | Tavi | Ya vamos, señor. | We’re coming, sir. |  |
-| S07.52 | Gil | Tú, lejos de la comida. A saber qué traéis de esas islas. | You, keep away from the food. God knows what you people bring from those islands. | to Tavi, stepping back from her |
-| S08.53 | Hesa | Podríamos subir. Con ella. | We could go up. With her. |  |
-| S08.54 | Tavi | ¿Y si allí tampoco nos quieren? | And if they don’t want us up there either? |  |
-| S09.55 | Gil | ¿Quién es esa? | Who is that? |  |
-| S09.56 | Tavi | No la conocemos, señor. | We don’t know her, sir. | too quickly |
-| S09.57 | Gil | Pues es igual que vosotras. | Well, she’s just like you. | looking from Lisuna to Hesa and back |
-| S09.58 | Gil | Andando. | Move along. |  |
-| S10.59 | Lisuna | Keilan pending | There’s no rope. I looked for one. Why don’t they run? | thought, not spoken |
-| S12.60 | Lisuna | Keilan pending | Leave them alone. | controlled anger |
-| S12.61 | Gil | Es mi mujer. | She’s my wife. | reasonable, almost amused |
-| S12.62 | Hesa | ¡No lo soy! | I am not! |  |
-| S12.63 | Tavi | Vete. ¡Por favor! | Go. Please! | urgent, to Lisuna |
+| S07.38 | Gil | Don Álvaro pagó. Yo te escogí. | Don Álvaro paid. I picked you. |  |
+| S07.39 | Gil | A ver. Enséñame la tuya. | Let’s see. Show me yours. |  |
+| S07.40 | Tavi | Están en el barco, señor. | They’re on the ship, sir. | too quickly |
+| S07.41 | Gil | El papel dice que no eres esclava. No dice que seas castellana. | The paper says you’re not a slave. It doesn’t say you’re Castilian. |  |
+| S07.42 | Hesa | Keilan pending | One word a ten-year-old would have known | under her breath |
+| S07.43 | Gil | En cristiano. | In Christian. |  |
+| S07.44 | Gil | Vas a ser mi mujer. Ve aprendiendo a contestarme. | You’re going to be my wife. Start learning how to answer me. |  |
+| S07.45 | Hesa | Yo no he dicho que sí. | I haven’t said yes. |  |
+| S07.46 | Gil | Nadie te lo ha preguntado. | Nobody asked you. | without any anger |
+| S07.47 | Hesa | Don Álvaro no lo va a permitir. | Don Álvaro won’t allow it. | her last card |
+| S07.48 | Gil | Don Álvaro ya lo sabe. | Don Álvaro already knows. | low, amused |
+| S07.49 | Hesa | ¿Y qué dijo? | What did he say? |  |
+| S07.50 | Gil | Nada. | Nothing. |  |
+| S07.51 | Gil | Antes eras más callada. Me gustabas más. | You used to be quieter. I liked you better. |  |
+| S07.52 | Tavi | Ya vamos, señor. | We’re coming, sir. |  |
+| S07.53 | Gil | Tú, lejos de la comida. A saber qué traéis de esas islas. | You, keep away from the food. God knows what you people bring from those islands. | to Tavi, stepping back from her |
+| S08.54 | Hesa | Podríamos subir. Con ella. | We could go up. With her. |  |
+| S08.55 | Tavi | ¿Y si allí tampoco nos quieren? | And if they don’t want us up there either? |  |
+| S09.56 | Gil | ¿Quién es esa? | Who is that? |  |
+| S09.57 | Tavi | No la conocemos, señor. | We don’t know her, sir. | too quickly |
+| S09.58 | Gil | Pues es igual que vosotras. | Well, she’s just like you. | looking from Lisuna to Hesa and back |
+| S09.59 | Gil | Andando. | Move along. |  |
+| S10.60 | Lisuna | Keilan pending | There’s no rope. I looked for one. Why don’t they run? | thought, not spoken |
+| S12.61 | Lisuna | Keilan pending | Leave them alone. | controlled anger |
+| S12.62 | Gil | Es mi mujer. | She’s my wife. | reasonable, almost amused |
+| S12.63 | Hesa | ¡No lo soy! | I am not! |  |
+| S12.64 | Tavi | Vete. ¡Por favor! | Go. Please! | urgent, to Lisuna |

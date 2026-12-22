@@ -66,6 +66,7 @@ open questions are listed in §9; nothing there is settled here.
 
 - **Gil and Hesa** (Jessie, 22 Dec; script only, not built): on the freed route Gil is forcing Hesa to marry him. Mateo
   knows and says nothing because Gil "is also keeping some secrets for him."
+  - **The purchase** (Jessie): "When they bought those women, Mateo did want to help them, but Gil had other intentions."
   - **[G]** The secret is the real name above. He paid for her freedom, then for his own safety with her.
   - The sisters learn that he knew: `docs/scripts/lisuna/day-02/the-sisters-free-on-paper/`.
   - **Open:** what it costs him to speak up, and whether that saves Hesa. A candidate for section 9, item 7.
