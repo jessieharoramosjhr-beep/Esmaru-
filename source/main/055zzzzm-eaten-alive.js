@@ -104,7 +104,7 @@ const EAT16 = (() => {
         [['feedConfirm71', 'Go through with it', () => { closePanel(); start(victim); }], ['feedLeave71', 'Leave them', closePanel]]);
     } catch (x) { err(x, 'choice'); return false; }
   };
-  function start(e) {
+  function start(e) { ST.ties = null;
     if (ST.on || !tied(e) || P.dead) return false;
     let carries = false; try { carries = bearers71(id71(e)).length > 0; } catch (_) {}
     Object.assign(ST, { on: true, e, uid: (e.v.dna && e.v.dna.uid) ?? -1, t: 0, ph: 'close', yaw0: P.yaw, px: P.x, pz: P.z, hp0: P.hp, keilan: !!e.v.native63, said: 0, bit: false,
@@ -149,7 +149,10 @@ const EAT16 = (() => {
     P.vx = P.vz = 0;
     const u = clamp(t / CLOSE, 0, 1); P.x += (ST.px - P.x) * Math.min(1, dt * 6); P.z += (ST.pz - P.z) * Math.min(1, dt * 6);
     // the throat: a hogtied person (033) lies on their side on the ground
-    const low = !!e.hold63.hog118, dx = e.x - P.x, dz = e.z - P.z, ny = (e.y || P.y) + (low ? .3 : e.v.sitting || e.hold63.feet ? .75 : 1.3);
+    // Once they are eaten the ropes are gone with them (played 22 Dec: e.hold63 is null in the dark phase), so the
+    // last known ties are kept for the end of the act.
+    const hh = e.hold63 || ST.ties || (ST.ties = {}); if (e.hold63) ST.ties = e.hold63;
+    const low = !!hh.hog118, dx = e.x - P.x, dz = e.z - P.z, ny = (e.y || P.y) + (low ? .3 : e.v.sitting || hh.feet ? .75 : 1.3);
     let amp = 0;
     if (t < CLOSE) ST.ph = 'close';
     else if (t < BITE) { if (ST.ph !== 'bite') { ST.ph = 'bite'; ST.bit = true;

@@ -18,7 +18,7 @@ const w = {
   med71: () => ({ people: { 1: { alive: true, course: { stage: 'incubating' } } } }), id71: () => 1, bearers71: () => [], identity71: e => ({ name: e.v.name }),
   feedingChoice71: (v, corpse) => 'corpse:' + !!corpse,
   panel70: (t, b, btns) => { panelButtons = btns; return true; }, closePanel() {}, htmlText67: t => t,
-  feedLiving71: (eater, victim) => { fed.push(victim.v.name); victim.dead = true; victim.hp = 0; w.props.push({ tid: 'body', victim: victim.v.name, cx: victim.x, cz: victim.z }); return { id: 9 }; },
+  feedLiving71: (eater, victim) => { fed.push(victim.v.name); victim.dead = true; victim.hp = 0; victim.hold63 = null; /* as villagerDies: the ropes go with them (pad run, 22 Dec) */ w.props.push({ tid: 'body', victim: victim.v.name, cx: victim.x, cz: victim.z }); return { id: 9 }; },
   removeProp: p => { removed.push(p.victim); w.props.splice(w.props.indexOf(p), 1); },
   witnessesAt: () => [witness], crime: (k) => crimes.push(k), remember68: (e, k) => mem.push([e.v.name, k]), bumpFeel() {},
   playerDNA: () => ({ uid: 0 }), npcSay: (e, t) => said.push(t), toast: (k, t) => toasts.push(t), CBS: { grunt() {} }, rumble() {}, burstCol() {}, bn: () => 'B',
