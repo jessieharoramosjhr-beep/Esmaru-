@@ -119,3 +119,30 @@ console.log('PASS same-sample look and tap, held A, hidden tab, slow frames, sin
   assert.ok(shake>.008,'her hands shake after the memory: '+shake.toFixed(3));
   console.log('PASS Ralena at the table: still at the question, shaking after');
 }
+// Eyes at the table (22 Dec): listeners look at whoever talks, the speaker looks away as a line starts and back at
+// the end, blinks at the conversational rate, and Ralena does not blink while she is frozen.
+{
+  const E=ctx.HH.birthday16.eyes,yawOf=(dx,dz)=>Math.atan2(-dx,-dz),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+  const oldYaw=ctx.c117Yaw;ctx.c117Yaw=yawOf;
+  const seats=[[0,-.94],[-1.17,-.12],[1.2,.03],[.89,-.88]],lis={x:0,z:1.04},fire={x:-1.57,z:-.99};
+  const G=seats.map(([x,z])=>({x,z})),yaw=seats.map(([x,z])=>yawOf(-x,lis.z-z)),out={want:0,ly:0};
+  // Ivo (2) speaks a 4 s line; Dara (3) listens
+  let onIvo=0,n=0;
+  for(let u=0;u<4;u+=.05){E.gaze(out,3,100+u,yaw[3],G[3].x,G[3].z,2,u,4-u,G,lis,fire);n++;
+    if(Math.abs(wrap(yaw[3]+out.want-yawOf(G[2].x-G[3].x,G[2].z-G[3].z)))<.05)onIvo++}
+  assert.ok(onIvo/n>.7&&onIvo/n<.9,'Dara watches Ivo while he talks, with glances away: '+(onIvo/n).toFixed(2));
+  E.gaze(out,2,100.2,yaw[2],G[2].x,G[2].z,2,.2,3.8,G,lis,fire);
+  assert.ok(Math.abs(wrap(yaw[2]+out.want-yawOf(fire.x-G[2].x,fire.z-G[2].z)))<.9&&out.ly<0,'Ivo looks away as his line starts');
+  E.gaze(out,2,103.7,yaw[2],G[2].x,G[2].z,2,3.7,.3,G,lis,fire);
+  assert.ok(Math.abs(out.want)<.05,'and at Lisuna as it ends');
+  ctx.c117Yaw=oldYaw;
+  // blinks: the face's own clock (010), driven by blink16
+  const dna={uid:77},S2={nb:0,bt:-1};ctx.FST=new Map([[77,S2]]);
+  const run=(secs,frozen)=>{let blinks=0;for(let k=0;k<secs*60;k++){const now=500+k/60+(frozen?1000:0);E.blink(1,dna,now,false,frozen);
+    if(now>S2.nb&&S2.bt<0){S2.bt=0;S2.nb=now+2.2+4.5*((k*.618)%1);blinks++}if(S2.bt>=0){S2.bt+=1/60;if(S2.bt>=.15)S2.bt=-1}}return blinks/secs*60};
+  const rate=run(180,false),still=run(20,true);
+  assert.ok(rate>20&&rate<32,'blinks at the conversational rate: '+rate.toFixed(1)+' a minute');
+  assert.equal(still,0,'no blink while frozen');
+  delete ctx.FST;
+  console.log('PASS eyes at the table: listeners on the speaker '+(onIvo/n*100).toFixed(0)+'%, the speaker looks away then back, '+rate.toFixed(0)+' blinks a minute, none frozen');
+}

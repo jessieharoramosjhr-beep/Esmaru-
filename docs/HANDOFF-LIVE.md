@@ -237,6 +237,25 @@ docs/scripts/lisuna/day-02/the-trade/ (README beats and branches, dialogue sheet
   Ralena at the table" PASS. Browser: PART=memory PASS (fought route, no page errors, shots in qa/lisuna-cinema);
   supper-skip PASS on the new build; PART=birthday TABLE_ONLY PASS. The startle is off-frame in the blade shot (the camera
   is on the killing); it was checked by numbers only. Not run this round: smooth-frame, story, iPhone.
+- **Mouths and eyes (built, 22 Dec, Jessie: "I like the new ideas, add those"):** In Ralena's memory (055zzzl) the
+  speaker's jaw (Ralena, her sister, her sister's husband) follows the loudness of their own recording, measured once
+  per line, 0.1 s ahead, corrected for the face's jaw easing (`HH.ralenaMemory.mouth`). At the supper (055zzzk,
+  `HH.birthday16.eyes`) the guests watch whoever talks, glance at the fire or their bowl, the speaker looks away as a
+  line starts and at Lisuna as it ends, eyes first and head after, blinks at about 24 a minute (listeners blink as a
+  line ends), and Ralena does not blink while frozen at Lisuna's question. Research: `docs/plans/RALENA-FLASHBACK.md`
+  "Mouths and eyes". Tests: ralena-memory "PASS Ralena's mouth", supper-controller "PASS eyes at the table",
+  lisuna-cinema-play PART=birthday logs "eyes at the table". Asked of Jessie (ElevenLabs, 22 Dec): Ralena's eight
+  supper lines and a shaky breath after the memory; with those her mouth can follow her voice at the table too.
+- **Four more for Ralena's memory (built, 22 Dec, Jessie said yes to the voice-call ideas):** after she lets go the
+  surf returns, then the night insects (amb/night-insects.mp3), then the voices clear; if she never lets go, surf and
+  insects return at the last look. Her reaching arm shakes while they hold her (no finger joints in the rig), and a
+  swallowed line that straightened that elbow is fixed. New shot `freeze` (1.15 s to the blade): her face, the camera
+  creeping in; a jolt at the blade. The colour drains to 40% as she gives in or at the last look (canvas filter, not
+  on phones; the sea fog greys everywhere). Research and gaps: `docs/plans/RALENA-FLASHBACK.md` "Four more".
+  Tests 22 Dec: ralena-memory (8 PASS), supper-controller (3 PASS), PART=memory PASS both routes (let go; RESIST=1),
+  PART=birthday TABLE_ONLY PASS (heads follow their eyes frame by frame), no page errors. Shots looked at:
+  memory-witness, memory-freeze (new), memory-reach, memory-last (grey). Not run this round: smooth-frame, story,
+  DEVICE=iphone. Lisuna's hair in her daytime scenes (days-* shots) not yet re-shot with the strands.
 - **Tests run 22 Dec (commit 26cd4ea):** ralena-memory, air-arms, supper-controller, lisuna-days, lisuna-talk,
   lisuna-body, low-run and smooth-frame all PASS; PART=memory PASS both ways (let go, and RESIST=1), no page errors.
   Two small changes came after the last browser run (Ralena no longer flagged chase16; her reach stays aimed during a

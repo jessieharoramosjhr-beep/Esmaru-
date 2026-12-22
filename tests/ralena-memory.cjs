@@ -45,6 +45,10 @@ const {clips,create}=ctx.HH.ralenaMemory;
   let cross=0,prev=0;const base=frame(7,'witness16').lf;
   for(let t=7;t<8;t+=.002){const v=frame(t,'witness16').lf-base,sg=Math.sign(v);if(prev&&sg&&sg!==prev)cross++;if(sg)prev=sg}
   assert.ok(cross/2>=7&&cross/2<=13,'her hands shake at '+(cross/2)+' Hz');
+  // her reaching arm shakes while they hold her
+  let lo2=9,hi2=-9,c2=0,p2=0;const b2=frame(45,'wrench16').lf;
+  for(let t=45;t<46;t+=.002){const v=frame(t,'wrench16').lf;lo2=Math.min(lo2,v);hi2=Math.max(hi2,v);const sg=Math.sign(v-b2);if(p2&&sg&&sg!==p2)c2++;if(sg)p2=sg}
+  assert.ok(hi2-lo2>.03,'her reaching hand shakes: '+(hi2-lo2).toFixed(3));
   // sobbing: catches of breath on her last line
   let peaks=0,last=0,rise=false;for(let t=80.58;t<81.3;t+=.005){const v=frame(t,'wrench16').T1[0];if(v<last&&rise)peaks++;rise=v>last;last=v}
   assert.ok(peaks>=3,'she sobs: '+peaks+' catches of breath');
@@ -54,6 +58,26 @@ const {clips,create}=ctx.HH.ralenaMemory;
   assert.ok(worst<.09,'no snap between poses: largest change in a frame '+worst.toFixed(3));
   // the canoe prelude is not hers to haunt
   st.prelude=true;const calm=gait();hs[1].fn(calm,D,dn);assert.deepEqual(calm.H1,[.02,0,0]);st.prelude=false;
+  // Her mouth from her recording: a test line, silence for 1 s, then 2 s of a voice at 4 syllables a second.
+  {
+    const M=ctx.HH.ralenaMemory.mouth,sr=8000,x=new Float32Array(sr*3.5);
+    for(let i=sr;i<sr*3;i++){const u=i/sr;x[i]=Math.sin(2*Math.PI*180*u)*.5*(1-Math.cos(2*Math.PI*4*(u-1)))*.5}
+    const env=M.envelope({sampleRate:sr,length:x.length,getChannelData:()=>x});
+    assert.ok(env&&Math.abs(env.length-210)<=1,'one value per 1/60 s: '+(env&&env.length));
+    assert.equal(M.jaw(null,1),-1,'no track: the old wobble stays');
+    assert.ok(M.jaw(env,.5)===0,'closed in the silence');
+    // the face eases toward the target at 7 a second; follow it at 60 fps and compare with the loudness itself
+    let c=0,c0=0,sum=0,sum0=0,peak=0,peak0=0,opened=-1;
+    for(let t=0;t<3.4;t+=1/60){const k=Math.min(1,7/60),T=M.jaw(env,t);c+=(T-c)*k;
+      const plain=env[Math.min(env.length-1,Math.max(0,Math.round((t+M.lead)*60)))];c0+=(plain-c0)*k;
+      if(opened<0&&c>.05)opened=t;
+      if(t>1.5&&t<2.9){const truth=env[Math.round((t+1/60+M.lead)*60)];/* after this step the jaw stands one frame on */sum+=Math.abs(c-truth);sum0+=Math.abs(c0-truth);peak=Math.max(peak,c);peak0=Math.max(peak0,c0)}}
+    assert.ok(opened>.85&&opened<1.02,'the mouth opens just before the voice: '+opened.toFixed(3));
+    assert.ok(sum<sum0*.35,'the eased jaw lands on the loudness: error '+sum.toFixed(2)+' against '+sum0.toFixed(2)+' uncorrected');
+    if(process.env.DIAG)console.log('mouth',peak,peak0,sum,sum0,Math.max(...env));
+    assert.ok(peak>.85&&peak0<peak,'syllables stay full: '+peak.toFixed(2)+' (uncorrected '+peak0.toFixed(2)+')');
+    console.log('PASS Ralena\'s mouth: opens '+((1-opened)*1000).toFixed(0)+' ms before her voice, follows each syllable (error '+sum.toFixed(2)+' vs '+sum0.toFixed(2)+')');
+  }
   console.log('PASS Ralena\'s body: frozen, flinches at '+duckAt.toFixed(2)+' s, breathes with her lines, hands shake at '+(cross/2)+' Hz, '+peaks+' sobs, no snap ('+worst.toFixed(3)+')');
 }
 const folder='game/audio/voice/ralena-ptsd/';
@@ -122,7 +146,7 @@ while(m.active&&elapsed<92){
   }
   m.step(.05);elapsed+=.05;
 }
-assert.equal(shots.has('safe'),false,'she never let go, so no safe shot');assert.equal(shots.size,16);assert.equal(actors.size,10);
+assert.equal(shots.has('safe'),false,'she never let go, so no safe shot');assert.equal(shots.size,17);assert.ok(shots.has('freeze'),'her face while she freezes');assert.equal(actors.size,10);
 // Nobody pressed B, so she never let go: the blade comes back at 38.9 s, the present cuts in at 64.9 s.
 assert.ok(preludeFrames>50,'the warm opening was played: '+preludeFrames);
 assert.ok(raiderGone>20&&raiderGone<40,'the raider walks into the fog, gone at '+raiderGone);
@@ -137,13 +161,13 @@ assert.ok(Math.abs(m.trace().far-19.6)<1e-9,'the fog closed in');
 assert.equal(overlays.size,0,'the edge overlay leaves with the memory');
 assert.equal(m.trace().index,7);assert.ok(Math.abs(m.trace().clock-82.05)<.01);
 m.close();assert.equal(callbacks.size,0);assert.equal(JSON.stringify(mum),before);
-console.log('PASS silent or hidden scene, 16 shots (held on), 10 actors, coastal footing, seven cues, family continuity');
+console.log('PASS silent or hidden scene, 17 shots (held on), 10 actors, coastal footing, seven cues, family continuity');
 
 // The run is the stick; the struggle is A taps (about four a second). The choice from 29 s: B lets him go.
 const rumbles=[];ctx.rumble=(strong,weak,ms)=>rumbles.push([strong,ms]);
 for(const fought of [false,true]){
   const scene=create(stage),pad={axes:[0,-1],buttons:[{pressed:false},{pressed:false}]};
-  scene.begin();scene.step(6);rumbles.length=0;let early=false;
+  scene.begin();scene.step(6);rumbles.length=0;let early=false;const back={surf:-1,insects:-1,clear:-1,muffled:false},pale=[];
   for(let i=0;i<1800&&scene.active;i++){
     const t=scene.trace().clock;
     pad.buttons[0].pressed=t>=25&&(fought||t<31)&&i%5<2;
@@ -153,6 +177,11 @@ for(const fought of [false,true]){
     if(!fought&&t>=31&&t<31.05){pad.buttons[1].pressed=true;scene.step(0,pad);pad.buttons[1].pressed=false}
     if(!fought&&t>=26.1&&t<27&&scene.trace().released>=0)early=true;
     if(t>=29.5&&t<30)assert.equal(scene.choosing,true,'the choice is open');
+    // Surfacing: after she lets go (or at the last look) the surf comes back, then the insects, then clear voices.
+    {const v=scene.trace(),from=fought?67.5:v.released;
+      if(from>0&&t>from){if(back.surf<0&&v.surfVol>.05)back.surf=t;if(back.insects<0&&v.insects>.03)back.insects=t;
+        if(!fought&&t<from+3&&v.hearing<=1000)back.muffled=true;if(!fought&&back.clear<0&&v.hearing>=20000&&t>from+1)back.clear=t}
+      if(t>40&&t<40.05||t>64&&t<64.05||t>79&&t<79.05)pale.push([Math.round(t),v.drain]);}
     // The stick carries her: she covers ground from the first push, about 1.8 m/s at first, and never stands still.
     if(t>=13&&t<13.05)assert.ok(scene.trace().runV>1,'running at '+scene.trace().runV);
     if(t>=22.85&&t<22.9)assert.ok(scene.trace().runDist>8.8&&scene.trace().runV>.25,'she got near him and is still moving: '+scene.trace().runV.toFixed(2)+' m/s, '+scene.trace().runDist.toFixed(2));
@@ -171,6 +200,12 @@ for(const fought of [false,true]){
   assert.equal(scene.choosing,false);
   assert.equal(view.level,3);
   assert.equal(view.released<0,fought);scene.close();
+  assert.ok(back.surf>0&&back.insects>back.surf+1,(fought?'at the last look':'after she lets go')+' the surf comes back first, then the insects: '+back.surf.toFixed(1)+', '+back.insects.toFixed(1));
+  if(!fought)assert.ok(back.muffled&&back.clear>back.insects,'the voices clear last: '+back.clear.toFixed(1));
+  const d=Object.fromEntries(pale);
+  assert.ok(fought?d[40]===1&&d[64]===1&&d[79]<=.45:d[40]<=.5&&d[79]<=.45,'the colour drains as she sags: '+JSON.stringify(d));
+  if(fought)assert.equal(overlays.size,0,'edges and drain cleared');
+  console.log('PASS surfacing ('+(fought?'fought':'let go')+'): surf '+back.surf.toFixed(1)+' s, insects '+back.insects.toFixed(1)+' s'+(fought?'':', voices clear '+back.clear.toFixed(1)+' s')+', colour '+JSON.stringify(d));
 }
 const cut=create(stage);cut.begin();cut.skip();assert.equal(cut.result,'skipped');assert.ok(!cut.active);cut.close();
 console.log('PASS active and released effort, both whispers and skipping');

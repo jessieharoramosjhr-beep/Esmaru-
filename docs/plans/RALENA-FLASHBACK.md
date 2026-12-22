@@ -166,6 +166,60 @@ walk system's hips and shoulders (`055zzzl`, `ralenaBody`).
   frequency, sob catches, largest change in a frame across both pose changes, the canoe prelude untouched).
 - **Gaps:** no source for breathing while screaming lines; the startle latencies are from secondary summaries.
 
+## Mouths and eyes, 22 Dec (built)
+
+Jessie: "I like the new ideas, add those." Ralena is Lisuna's mother.
+
+- **Mouths from the recordings (memory, 055zzzl).** [S] The mouth-opening area follows the voice's loudness
+  envelope, both modulated at 2-7 Hz, and the visible mouth starts moving 100-300 ms before the voice
+  (Chandrasekaran et al. 2009, "The natural statistics of audiovisual speech", PLoS Comput Biol 5:e1000436,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC2700967). [S] Louder speech opens the jaw further, but far from in proportion
+  to the sound pressure (Schulman 1989, "Articulatory dynamics of loud and normal speech", JASA 85:295; abstract only).
+  [G] Each decoded line is measured once into a 60-a-second loudness track in decibels (30 dB below her loud parts is
+  closed), so "Avela?" whispered still moves her mouth and "Avela!" screamed opens it widest; the speaker's jaw reads
+  it 0.1 s ahead. The face eases its jaw at 7 a second (010), which flattened syllables to about a third; the target
+  now carries the slope over 7, so the eased jaw lands on the loudness itself (test error 6.1 against 23.5). Works for
+  Ralena, her sister and her sister's husband. No track (test stubs, a failed decode): the old wobble stays.
+- **Eyes at the supper (055zzzk).** [S] Listeners look at the speaker most of the time, about 75% against the
+  speaker's 40% (Argyle 1975, via https://www.frontiersin.org/articles/10.3389/fpsyg.2016.01582); listeners hold long
+  looks broken by short glances away, and over 70% of utterances begin with the speaker looking away and end with
+  the speaker looking at the listener (Kendon 1967, via the same review and PMC4550266). [S] Blinks: about 17 a minute
+  at rest, 26 in conversation (Bentivoglio et al. 1997, https://pubmed.ncbi.nlm.nih.gov/9399231/); speaking raises it
+  further (Brych et al. 2021, https://pmc.ncbi.nlm.nih.gov/articles/PMC8500445); listeners' blinks gather near the
+  end of the speaker's turn (Hömke, Holler & Levinson 2018, PLoS ONE). [G] The guests watch whoever talks (79% in the
+  test), glance at the fire or their bowl, the speaker looks at the fire as a line starts and at Lisuna as it ends,
+  the eyes move first and the head follows at about 8 a second, half the listeners blink as a line ends, blinks run at
+  about 24 a minute (speaking: faster), and Ralena does not blink while frozen at Lisuna's question.
+- **Gaps:** Kendon 1967 and Argyle 1975 read through reviews, not the originals; no source for blink suppression
+  under fear (inferred). Ralena's supper lines are captions only, so her mouth there still uses the generic wobble
+  (recordings asked of Jessie, 22 Dec: her eight supper lines and a shaky breath after the memory).
+- **Tests:** ralena-memory "PASS Ralena's mouth"; supper-controller "PASS eyes at the table".
+
+## Four more, 22 Dec (built)
+
+Jessie said yes to four ideas raised on the voice call (Ralena is Lisuna's mother; this is her memory):
+
+- **The world comes back one sound at a time.** [S] Under extreme threat most people report diminished sound
+  (Artwohl 2002, FBI Law Enforcement Bulletin 71(10):18-24: diminished sound 84%), already used for the muffled pleas.
+  [G] The order of return is ours: once she lets go, the surf returns over 0.4-2.4 s, the night insects in the scrub
+  behind the strand (amb/night-insects.mp3, a second spatial layer) over 2.4-4.4 s, and her family's voices clear
+  from a 900 Hz muffle over 4.4-6.4 s. If she never lets go, the surf and insects come back at the last look
+  (67.5 s on) and the voices stay clear for her own last lines. No source found for the order sound returns in.
+- **Her reaching hand shakes.** [S] Fatigue, effort and anxiety enlarge physiological tremor (Am Fam Physician 2003).
+  [G] While they hold her, her reaching (left) arm shakes at about 9-10 Hz, less while she heaves. The rig has no
+  finger joints, so the hand and forearm shake together. Found and fixed on the way: a comment had swallowed the line
+  that straightens that elbow, so her reach kept a bent elbow.
+- **The camera.** [G] A new shot, `freeze`: from 1.15 s to the blade her face, the camera creeping 0.5 m closer
+  while she stands frozen. At the blade (3.74 s) the handheld camera takes a jolt that dies away over about a second.
+  Both off with reduced motion where the handheld already is.
+- **The colour drains.** [G] As she gives in to their arms (from 0.5 s after letting go) or as the last look takes him
+  (69-78 s), saturation falls to 40%, through the same canvas filter the cinema grades use; the present cut stays in
+  full colour, and the filter clears when the memory ends or is skipped. Off when grades are off (`S.grade117`).
+  Phones skip the canvas filter (frame rules); on every device the sea fog greys with it, which costs nothing.
+- **Tests:** ralena-memory "PASS surfacing" (both routes: surf, then insects, then voices; the colour at 40, 64 and
+  79 s), the body check now includes the shaking reach, 17 shots with `freeze`; lisuna-cinema-play cuts at `witness`
+  (0.3 s) and `freeze` (2.1 s).
+
 ## Audio delivered (game/audio/voice/ralena-ptsd/, see its README)
 
 08-ralena-hum (warm opening), 09-ralena-gasp (blade), 10-ralena-run-breath (loop), 11-ralena-struggle (cut into

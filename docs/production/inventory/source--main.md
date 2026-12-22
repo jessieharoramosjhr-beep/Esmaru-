@@ -203,8 +203,8 @@
 | [source/main/055zzzh-close-combat.js](../../../source/main/055zzzh-close-combat.js) | 4399 |
 | [source/main/055zzzi-encounter-takes.js](../../../source/main/055zzzi-encounter-takes.js) | 3711 |
 | [source/main/055zzzj-lisuna-voice.js](../../../source/main/055zzzj-lisuna-voice.js) | 7196 |
-| [source/main/055zzzk-birthday.js](../../../source/main/055zzzk-birthday.js) | 24825 |
-| [source/main/055zzzl-ralena-memory.js](../../../source/main/055zzzl-ralena-memory.js) | 44322 |
+| [source/main/055zzzk-birthday.js](../../../source/main/055zzzk-birthday.js) | 30874 |
+| [source/main/055zzzl-ralena-memory.js](../../../source/main/055zzzl-ralena-memory.js) | 55691 |
 | [source/main/055zzzm-sisters-wood.js](../../../source/main/055zzzm-sisters-wood.js) | 24640 |
 | [source/main/055zzzn-wood-performance.js](../../../source/main/055zzzn-wood-performance.js) | 12641 |
 | [source/main/055zzzo-phone-faces.js](../../../source/main/055zzzo-phone-faces.js) | 2143 |
@@ -224,4 +224,4 @@
 | [source/main/055zzzzd-trade.js](../../../source/main/055zzzzd-trade.js) | 11283 |
 | [source/main/055zzzze-autosave.js](../../../source/main/055zzzze-autosave.js) | 4592 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 81117 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 81672 |

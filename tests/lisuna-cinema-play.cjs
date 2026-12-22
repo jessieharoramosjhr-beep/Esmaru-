@@ -266,7 +266,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       };
       if(PART==='memory'&&!process.env.QUICK){
         await cut(0,'canoe');
-        await cut(1.6,'witness');
+        await cut(.3,'witness');
+        await cut(2.1,'freeze');
         await cut(4.04,'blade');
         await cut(7.12,'shock');
         await cut(12.4,'fall');
@@ -1127,6 +1128,23 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await press(pad.Y);
       assert.equal((await meal()).taken,1);
       await shot('birthday-bread');
+      {
+        // Eyes at the table: the guests' heads follow their eyes to whoever is talking.
+        // Draw 12 frames (the harness paints on request): each head ends near where its eyes went (glances and new lines move the target, so most, not all).
+        const eyes=await page.evaluate(async()=>{const E=HH.birthday16.eyes.state,rows=[];
+          for(let k=0;k<12;k++){window.__paint=true;for(let w=0;w<900&&window.__paint;w++)await new Promise(r=>setTimeout(r,50));const t=HH.birthday16.trace();rows.push({frames:E.frames,who:t.who,time:+t.time.toFixed(2),look:[...E.look].map(v=>+v.toFixed(2)),want:[...E.want].map(v=>+v.toFixed(2))})}
+          return {rows,err:E.err}});
+        for(const r of eyes.rows)console.log('eyes at the table',JSON.stringify(r));
+        assert.equal(eyes.err,null);
+        let near=0,all=0,turned=0;
+        for(const r of eyes.rows.slice(4))for(let i=0;i<4;i++){all++;if(Math.abs(r.look[i]-r.want[i])<.2)near++;if(Math.abs(r.look[i])>.15)turned++;
+          assert.ok(Number.isFinite(r.look[i])&&Math.abs(r.look[i])<=.86,'head turns stay in range')}
+        const first=eyes.rows[0],last=eyes.rows[eyes.rows.length-1];
+        assert.ok(last.frames>=first.frames+10,'the table is drawn while we watch: '+(last.frames-first.frames)+' frames');
+        const moved=first.look.some((v,i)=>Math.abs(v-last.look[i])>.02)||first.look.every((v,i)=>Math.abs(v-first.want[i])<.05);
+        assert.ok(moved,'heads move toward their targets');
+        assert.ok(near/all>.6&&turned>0,'heads follow the eyes: '+near+'/'+all+' near their target, '+turned+' turned');
+      }
       if(!process.env.TABLE_ONLY){
         await page.evaluate(()=>__padAxis(3,-.55));
         await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().pitch')>-.08);

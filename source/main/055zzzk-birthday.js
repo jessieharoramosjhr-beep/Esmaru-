@@ -86,6 +86,40 @@ HH.birthday16=(()=>{
     if(!dn||dn!==SUP16.dna||!(performance.now()-SUP16.at<500))return;
     try{supperBody(A,A.t||0)}catch(_){}
   },{id:'claudeA-ralena16-supper',owner:'claudeA',order:9100});
+  // Eyes at the table (22 Dec, Jessie: "add those"). Who looks at whom, and when they blink:
+  // - Listeners look at the speaker most of the time, about 75% against the speaker's 40% (Argyle 1975; across studies
+  //   listeners 30-80%, speakers 20-65%) [S]. Listeners hold long looks broken by short glances away (Kendon 1967) [S].
+  // - Speakers look away as a line starts and back at the listener as it ends: over 70% of utterances in Kendon's
+  //   corpus (Kendon 1967) [S].
+  // - The eyes lead and the head follows a moment later [G, ordinary eye-head coordination].
+  // - Blinks: about 17 a minute at rest and 26 in conversation (Bentivoglio et al. 1997, Mov Disord 12:1028) [S];
+  //   speaking itself raises the rate further (Brych et al. 2021, PLoS ONE, PMC8500445) [S]; listeners' blinks gather
+  //   near the end of the speaker's turn (Hömke, Holler & Levinson 2018, PLoS ONE) [S, from the abstract].
+  //   [G] Ralena does not blink while she is frozen at Lisuna's question.
+  const EYE16={look:new Float32Array(4),want:new Float32Array(4),frames:0,lastT:0,next:new Float64Array(4),open:new Uint8Array(4),n:new Uint32Array(4),eyes:[{},{},{},{}],last:0,turnEnd:-9,err:null};
+  const hash16=(a,b)=>{const v=Math.sin(a*12.9898+b*78.233)*43758.5453;return v-Math.floor(v)};
+  const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
+  // Where guest i looks (head yaw relative to the body, and the eyes on top), speaker: who is talking (0-3 guests,
+  // 4 Lisuna, -1 nobody), u: seconds into that line, left: seconds of it still to go.
+  function gaze16(out,i,time,yaw,px,pz,speaker,u,left,G,lis,fireP){
+    let tx=lis.x,tz=lis.z,ly=0;
+    const glance=((time*.27+i*.31)%1)<.22;   // about a fifth of the time somewhere else for a moment
+    if(speaker===i){
+      if(u<.6)tx=fireP.x,tz=fireP.z,ly=-.25;              // looks away as the line starts
+      else if(left>.8&&((time*.21+i*.4)%1)<.55){const j=(i+1+(Math.floor(time*.21+i*.4)%2))%4;if(G[j])tx=G[j].x,tz=G[j].z}
+    }else if(speaker>=0&&speaker<4&&G[speaker]&&!glance)tx=G[speaker].x,tz=G[speaker].z;
+    else if(speaker<0&&glance)tx=fireP.x,tz=fireP.z,ly=-.2;
+    else if(glance&&speaker>=0)ly=-.45;                    // down at the bowl
+    out.want=Math.max(-.85,Math.min(.85,wrapA(c117Yaw(tx-px,tz-pz)-yaw)));out.ly=ly;return out;
+  }
+  // Pull the face's own blink clock (010 faceUniforms, FST) onto the conversational rate.
+  function blink16(i,dna,now,speaking,frozen){
+    if(typeof FST==='undefined'||!dna)return;
+    const S2=FST.get(dna.uid);if(!S2)return;
+    if(frozen){S2.nb=now+1;EYE16.next[i]=now+.4;return}
+    if(S2.bt>=0){if(!EYE16.open[i]){EYE16.open[i]=1;const mean=speaking?2:2.4;EYE16.next[i]=now+mean*(.35+1.3*hash16(EYE16.n[i]++,i))}}
+    else{EYE16.open[i]=0;if(EYE16.next[i]<now-5)EYE16.next[i]=now+hash16(i,now|0)*2;S2.nb=EYE16.next[i]}
+  }
   // Back at the table, as she whispers "Veiso si.", her hand goes to her stomach for a beat (k: how far).
   // The player has just seen why (055zzzl); Lisuna only sees the gesture. Same reach as the memory's cradle.
   C117_POSE.supperBelly16=(a,d,k,t)=>{
@@ -149,7 +183,7 @@ HH.birthday16=(()=>{
       const audio=new Audio('audio/amb/'+file+'.mp3');audio.loop=true;
       sounds.push(island.mix.add(audio,fire,6,file==='fire'?.31:.105));audio.play().catch(()=>{});
     }
-    let time=0,cue=0,until=0,who=-1,focus=-1,lastAction=-9,taken=0,finished=false,reply=false,pending=false,answer=-1;
+    let time=0,cue=0,until=0,saidAt=0,who=-1,focus=-1,lastAction=-9,taken=0,finished=false,reply=false,pending=false,answer=-1;
     let asked=false,silent=false;
     const ui=document.createElement('aside');
     ui.id='table16';
@@ -231,8 +265,18 @@ HH.birthday16=(()=>{
     const article=wrap.querySelector('article');article.style.display='none';
     wrap.style.pointerEvents='none';button.onclick=()=>{if(!memory.active)pending=true};
     island.place(seat,centre);island.observeScene(v);
+    const gz={want:0,ly:0},lisP={x:0,z:0},G16=[null,null,null,null],G16P=[{x:0,z:0},{x:0,z:0},{x:0,z:0},{x:0,z:0}];
+    // the head follows the eyes at about 8 a second; walking guests keep their old drift
+    function eyeLook(i,px,pz,a,speaking,off,dtE){
+      if(off>0)return Math.sin(time*.62+i)*.25;
+      lisP.x=x;lisP.z=seat.z;
+      for(let j=0;j<4;j++){const q=guest[j];G16[j]=time-q.leave<0?(G16P[j].x=x+q.x,G16P[j].z=z+q.z,G16P[j]):null}
+      gaze16(gz,i,time,a,px,pz,speaking,time-saidAt,until-time,G16,lisP,fire);
+      EYE16.want[i]=gz.want;EYE16.look[i]+=(gz.want-EYE16.look[i])*Math.min(1,dtE*8);
+      return EYE16.look[i];
+    }
     function say(id,line,duration){
-      who=id;until=time+duration;by.textContent=names[id];words.textContent=line;
+      who=id;until=time+duration;saidAt=time;by.textContent=names[id];words.textContent=line;
     }
     function stage(h,background=false){
       if(memory.active&&!memory.present)return memory.frame(h);
@@ -245,6 +289,9 @@ HH.birthday16=(()=>{
       c117Light(fire.x,fire.y,fire.z,6,warm,1.85*flicker,true);
       c117Put('lantern',c117TRS(x-.46,y+.61,z-.09,.3,0,0,.56));
       c117Light(x-.46,y+1.01,z-.09,3.5,warm,1.18*flicker,true);
+      // heads ease on the supper's own clock; blinks stay on the face's clock (performance.now, as 010 does)
+      const nowS=performance.now()/1000,dtE=Math.min(.1,Math.max(0,time-EYE16.lastT)),speaking=time<until?who:-1;EYE16.last=nowS;EYE16.lastT=time;EYE16.frames++;
+      if(speaking<0&&EYE16.turnEnd<0)EYE16.turnEnd=nowS;else if(speaking>=0)EYE16.turnEnd=-1;
       for(let i=0;i<guest.length;i++){
         const p=guest[i],off=time-p.leave,walk=clamp((off-1.2)/5,0,1);
         const px=x+p.x,pz=z+p.z,a=c117Yaw(x-px,seat.z-pz);
@@ -255,7 +302,14 @@ HH.birthday16=(()=>{
         const remembering=i===0&&asked&&!angry;
         const talking=who===i&&time<until,drink=!remembering&&!angry&&!talking&&off<0?Math.max(0,Math.sin(Math.min(Math.PI,((time+i*5.3)%17)*1.18))):0;
         const c=c117Cast(p.who,px+dx,walk?c117Gy(px+dx,pz+dz):y,pz+dz,a+(c117Yaw(away*3.5,-4)-a)*ease(off-.52),walk?null:'supper16',
-          {talk:talking,k:off>0?-ease(off/1.2):drink,look:talking?.04:Math.sin(time*.62+i)*.25,spd:walk?1.1:0,anim:time*7,mvf:walk?.64:0});
+          {talk:talking,k:off>0?-ease(off/1.2):drink,look:eyeLook(i,px,pz,a,speaking,off,dtE),spd:walk?1.1:0,anim:time*7,mvf:walk?.64:0});
+        if(!walk&&off<0)try{
+          // the eyes get there first; listeners blink as a turn ends
+          const g=EYE16.eyes[i];g.lx=Math.max(-1,Math.min(1,(gz.want-EYE16.look[i])/.55));g.ly=gz.ly;if(!c.face)c.face=g;
+          const frozen=i===0&&silent&&!memory.started;
+          if(EYE16.turnEnd>0&&nowS-EYE16.turnEnd<.05&&hash16(i,saidAt)<.5)EYE16.next[i]=Math.min(EYE16.next[i],nowS+.1+.2*hash16(saidAt,i));
+          blink16(i,c.dna,nowS,talking,frozen);
+        }catch(e){EYE16.err=String(e&&e.message||e)}
         if(i===0){SUP16.dna=c.dna;SUP16.at=performance.now();SUP16.time=time;SUP16.silent=silent&&!memory.started;SUP16.fought=story.ralena16==='fought'}
         if(angry||remembering){
           // She starts to show Lisuna, then stops. Match the raised hand
@@ -452,5 +506,5 @@ HH.birthday16=(()=>{
       close(){unhook();memory.close();ui.remove();for(const sound of sounds)sound.audio.pause()},
       trace(){return {time,focus,taken,choice,answering:!answers.hidden,ralena:story.ralena16,belly:!!story.belly16,whisperAt,cue,who,asked,silent,held,skipped:!!story.birthdaySkipped,pan:v.pan,pitch:v.pitch,finished,gaze:{...gaze},memory:memory.trace(),inside:memory.active}}};
   }
-  return {start,script,clearing,body:{state:SUP16,apply:supperBody}};
+  return {start,script,clearing,body:{state:SUP16,apply:supperBody},eyes:{state:EYE16,gaze:gaze16,blink:blink16}};
 })();

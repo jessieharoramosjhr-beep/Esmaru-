@@ -10,5 +10,5 @@
 | [docs/plans/LISUNA-OPEN-DAYS.md](../../plans/LISUNA-OPEN-DAYS.md) | 19078 |
 | [docs/plans/LISUNA-UNRAVELING.md](../../plans/LISUNA-UNRAVELING.md) | 49163 |
 | [docs/plans/OPEN-DAYS-SOURCES.md](../../plans/OPEN-DAYS-SOURCES.md) | 13500 |
-| [docs/plans/RALENA-FLASHBACK.md](../../plans/RALENA-FLASHBACK.md) | 12424 |
+| [docs/plans/RALENA-FLASHBACK.md](../../plans/RALENA-FLASHBACK.md) | 20502 |
 | [docs/plans/STALKING-EYE-SOURCES.md](../../plans/STALKING-EYE-SOURCES.md) | 15379 |
