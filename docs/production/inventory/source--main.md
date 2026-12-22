@@ -185,7 +185,7 @@
 | [source/main/055zzz3-dev-tools.js](../../../source/main/055zzz3-dev-tools.js) | 41959 |
 | [source/main/055zzz4-lisuna.js](../../../source/main/055zzz4-lisuna.js) | 6579 |
 | [source/main/055zzz5-lisuna-shore.js](../../../source/main/055zzz5-lisuna-shore.js) | 15867 |
-| [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 27128 |
+| [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 27500 |
 | [source/main/055zzz6z-hair-strands.js](../../../source/main/055zzz6z-hair-strands.js) | 17304 |
 | [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 19116 |
 | [source/main/055zzz8-lisuna-home.js](../../../source/main/055zzz8-lisuna-home.js) | 6151 |
@@ -194,7 +194,7 @@
 | [source/main/055zzzB-first-touch.js](../../../source/main/055zzzB-first-touch.js) | 7461 |
 | [source/main/055zzza-aulinai.js](../../../source/main/055zzza-aulinai.js) | 3471 |
 | [source/main/055zzzb-island-night.js](../../../source/main/055zzzb-island-night.js) | 43885 |
-| [source/main/055zzzc-lisuna-days.js](../../../source/main/055zzzc-lisuna-days.js) | 84863 |
+| [source/main/055zzzc-lisuna-days.js](../../../source/main/055zzzc-lisuna-days.js) | 95061 |
 | [source/main/055zzzd-the-bite.js](../../../source/main/055zzzd-the-bite.js) | 23698 |
 | [source/main/055zzzd1-heed.js](../../../source/main/055zzzd1-heed.js) | 2588 |
 | [source/main/055zzze-lisuna-talk.js](../../../source/main/055zzze-lisuna-talk.js) | 23684 |
@@ -225,5 +225,9 @@
 | [source/main/055zzzze-autosave.js](../../../source/main/055zzzze-autosave.js) | 4592 |
 | [source/main/055zzzzf-fallen-rest.js](../../../source/main/055zzzzf-fallen-rest.js) | 6854 |
 | [source/main/055zzzzg-lens-drawn-plants.js](../../../source/main/055zzzzg-lens-drawn-plants.js) | 3868 |
+| [source/main/055zzzzh-lisuna-hands.js](../../../source/main/055zzzzh-lisuna-hands.js) | 14221 |
+| [source/main/055zzzzi-lisuna-aftershock.js](../../../source/main/055zzzzi-lisuna-aftershock.js) | 6236 |
+| [source/main/055zzzzj-lisuna-score.js](../../../source/main/055zzzzj-lisuna-score.js) | 4455 |
+| [source/main/055zzzzk-lisuna-morning.js](../../../source/main/055zzzzk-lisuna-morning.js) | 6861 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 82145 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 84789 |

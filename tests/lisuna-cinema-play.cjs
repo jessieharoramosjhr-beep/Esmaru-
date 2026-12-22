@@ -126,7 +126,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='body')kept.prep16={leg:'spring',tod:.12,body16:{fuel:-1200,ate:{},day:2,said:'',spent:0}};
     if(PART==='whistle')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
-    const leg={save:'spring',perf:'spring',unravel:'spring',rot:'spring',eye:'spring',stones:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:kept;
+    const leg={save:'spring',perf:'spring',unravel:'spring',rot:'spring',eye:'spring',stones:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara',ash:'search',jar:'longway'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:PART==='jar'?{...kept,waterLeft:100}:PART==='ash'?{...base}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -1277,6 +1277,12 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal(await ev('HH.islandNight.active&&!!document.querySelector("#lisunaNight")'),true);
       await page.evaluate(()=>__padDown(0,false));
       await shot('cine-bite');
+      // Lisuna's body (055zzzzi): her hands shake and she holds the bitten arm; the rope yanks Oswin back (055zzzc).
+      const after=await J('AFTER16.debug()');console.log('after the bite',after);
+      assert.ok(after.shake>.5&&after.why==='attack','her hands shake after the attack');
+      assert.equal(after.bitten,true,'she holds the bitten arm');
+      assert.equal(after.err,null);
+      await page.waitForTimeout(1400);await paint();await shot('cine-yank');
       // The held A must not also take the next choice.
       assert.match(await title(),/The peg \/ Oren/,'the held button does not skip the next scene');
       await page.waitForFunction(()=>!__fix111.ev('HH.lisunaCinema.debug().ducked'),null,{timeout:30000});
@@ -1349,6 +1355,34 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await shot('cine-hold-dara');
       console.log('PASS the reaction hold: "He asked for you" cuts to Dara and holds');
     }
+    // Lisuna's hands (055zzzzh): the ash on the heel print, and Asha's jar set down and the first mouthful.
+    const hands=name=>require('./hands-pad.cjs')(page,ev,name);
+    // Move the pad's focus down the choices to the one wanted, then A.
+    const focusAndPress=async re=>{
+      await page.waitForSelector('#lisunaNight nav button',{timeout:60000});
+      const chose=()=>page.locator('#lisunaNight [aria-current=true]').innerText();
+      for(let i=0;i<6&&!re.test(await chose());i++)await press(pad.DOWN);
+      assert.match(await chose(),re);await press(pad.A);
+    };
+    if(PART==='ash'){
+      if(!await ev('CB.crouch'))await press(pad.B);
+      await page.waitForFunction(()=>/One set/.test(document.querySelector('#lisunaNight h2')?.textContent||''),null,{timeout:90000});
+      await page.waitForTimeout(700);await shot('hands-ash');
+      await hands('ash');await page.waitForTimeout(500);await shot('hands-ash-clear');
+      assert.match(await page.locator('#lisunaNight p').textContent(),/goes a thumb past it/);
+      console.log('PASS the ash: brushed off the heel stroke by stroke on the right stick');
+    }
+    if(PART==='jar'){
+      await travel({stick:-.5});
+      console.log('scene',await title());
+      await page.waitForTimeout(600);await shot('hands-jar');
+      await hands('jar');await page.waitForTimeout(1700);await shot('hands-jar-asha');
+      assert.match(await page.locator('#lisunaNight [aria-current=true]').textContent(),/Drink the first mouthful/);
+      await press(pad.A);await hands('drink');await shot('hands-drink');
+      assert.equal(await ev('HH.lisunaDays.live().story.mouthful16'),true);
+      assert.match(await page.locator('#lisunaNight p').textContent(),/blame the hill/);
+      console.log('PASS the jar: set down by her door with A held, lifted by Asha, the first mouthful drunk');
+    }
     if(PART==='name'){
       // Hurry for a moment so the rope pulls and the pad rumbles, then the pace Oren needs.
       let hurried=0;
@@ -1368,6 +1402,25 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await shot('cine-name');
       await page.waitForFunction(()=>!__fix111.ev('HH.lisunaCinema.debug().ducked'),null,{timeout:30000});
       console.log('PASS the treeline: the rope rumbles, the name is unheard, the island comes back');
+      // The bowl on the root (055zzzzh), then the quiet morning (055zzzzk) and the card before Ralena speaks.
+      await page.locator('#lisunaNight nav button').filter({hasText:/bowl/}).waitFor({timeout:30000});
+      await focusAndPress(/bowl/);await hands('bowl');await shot('hands-bowl');
+      await focusAndPress(/Go home to Mother/);
+      await page.waitForFunction(()=>/Morning/.test(document.querySelector('#lisunaNight h2')?.textContent||''),null,{timeout:60000});
+      assert.equal(await page.locator('#lisunaNight nav button').count(),0,'the morning holds with no choices');
+      const score=await J('SCORE16.debug()');console.log('score in the morning',score);
+      assert.equal(score.silent,true,'no music in the quiet morning');
+      const still=await J('HH.lisunaMorning.debug()');console.log('morning',still);
+      assert.ok(still.goats>=2,'Oren\'s goats are there');
+      await page.waitForTimeout(3500);await paint();await shot('quiet-morning');
+      await page.waitForFunction(()=>/tell Mother/.test(document.querySelector('#lisunaNight h2')?.textContent||''),null,{timeout:20000});
+      const card=await page.locator('#lisunaNight p').textContent();console.log('card',JSON.stringify(card));
+      assert.match(card,/Where the bowl is/);
+      await shot('quiet-card');
+      await focusAndPress(/Go in/);
+      await page.waitForFunction(()=>/third morning/i.test(document.querySelector('#lisunaNight h2')?.textContent||''),null,{timeout:30000});
+      assert.equal(await ev('HH.lisunaMorning.err'),null);
+      console.log('PASS the quiet morning: goats, silence, the card, then Ralena');
     }
     assert.equal(await ev('HH.lisunaCinema.err'),null);
     assert.equal(await ev('HH.lisunaTalk.err'),null);

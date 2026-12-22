@@ -4,6 +4,48 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## The first three days, ideas 2 to 6 (22 Dec, Jessie: "Do two, three, four, and five, six", "Build it as you play and test with the controller")
+
+Full write-up, research and the card's lines: docs/LISUNA-BODY-MEMORY.md. Every piece was played on the virtual Xbox pad.
+- **2. Her hands** (`055zzzzh`, HANDS16). Five beats are now played rather than read:
+  - the ash off the heel print (right stick side to side);
+  - the cord on Oren's wrist (left stick round twice, then pull);
+  - Asha's jar set down, and the first mouthful (hold A);
+  - the bowl on the root (hold A).
+
+  A scene with no choices now ignores A and the stick (055zzz6 `input`; before, it threw).
+- **3. Her body remembers** (`055zzzzi`, AFTER16):
+  - a fright tremor after the fold, the attack and the ferry call;
+  - breath after running;
+  - the bitten forearm held, then favoured.
+- **4. The attack at the peg** (055zzzc `fold`):
+  - Oswin lunges at Asha's arm, and the rope yanks him back;
+  - a close low shot once Oren has him;
+  - Oren's lamp on the wall.
+- **5. The music** (`055zzzzj`, SCORE16): mood picks the Keilan cue. It goes silent after the bite, during Dara's
+  naming and through the quiet morning.
+- **6. The quiet morning** (`055zzzzk`, HH.lisunaMorning): the step, the goats at first light, eight silent seconds,
+  then "What I didn't tell Mother", before Ralena's scene.
+- **Tests:**
+
+  | Test | Result |
+  | --- | --- |
+  | lisuna-night.cjs, told route (seed 501758608, DAYS_FIXTURE=1), the cord and the bowl on the pad | PASS "Xbox supper to canoe" |
+  | lisuna-cinema-play.cjs `PART=jar` (seed 905357006) | PASS |
+  | lisuna-cinema-play.cjs `PART=ash` | PASS |
+  | lisuna-cinema-play.cjs `PART=bite`: shaking 0.995 and the arm held | PASS |
+  | lisuna-cinema-play.cjs `PART=name`: the bowl, the morning (2 goats, silent), the card "Where the bowl is." | PASS |
+
+  The pad helper is `tests/hands-pad.cjs`.
+- **Also fixed:** Oswin stayed kneeling at the treeline after the text said he had walked into the trees. He is now gone
+  once the choice is made (055zzzc `edge`).
+- **Not looked at yet:** the cord scene was restaged after the told-route run (the lens was behind Lisuna, her back
+  hid the knot). Lisuna and Oren now stand side-on a step outside the gap with the lens outside, and days-knot.png
+  must be retaken (lisuna-night told route, seed 501758608, DAYS_FIXTURE=1 DAYS_SHOTS=1).
+- **Known:** on seed 905357006 the ash shot can only find room behind Lisuna. Not rerun yet: story, eagle-eye,
+  smooth-frame, dragon-tree, and the lisuna-night SECRET/LOST routes after these changes.
+- **Next:** idea 1, wake up the free afternoon (docs/plans/LISUNA-OPEN-DAYS.md §4).
+
 ## Bugs fixed 22 Dec (Jessie: "If you notice any bugs, even if it's not something that you did, still fix it")
 
 - **Aulinai lost in the ravine chase** while Lisuna followed the marker (055zzzb). Fixed and committed in 88743cd;

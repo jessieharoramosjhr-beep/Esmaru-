@@ -82,6 +82,8 @@ HH.firstNight=(()=>{
       liveBeat=null;
       const spoken=text.match(/^“([^”]+)/)?.[1];
       island.scene(title,speaker,spoken?Math.min(6,spoken.length*.062):0,mood);
+      // The score follows the scene's mood (055zzzzj, SCORE16).
+      if(typeof SCORE16!=='undefined')SCORE16.scene(title,speaker,mood);
       el('h2').textContent=title;el('small').textContent=speaker;el('p').textContent=text;
       el('.pace').replaceChildren();walk=null;choices=options;
       const nav=el('nav');nav.replaceChildren();
@@ -96,7 +98,7 @@ HH.firstNight=(()=>{
       hit();clearTimeout(timer);timer=setTimeout(hit,340);
     }
     function exit(){
-      closed=true;stopSupperClock();meal?.close();island.close();clearTimeout(timer);score.pause();wrap.remove();
+      closed=true;stopSupperClock();meal?.close();island.close();clearTimeout(timer);score.pause();if(typeof SCORE16!=='undefined')SCORE16.close();wrap.remove();
     }
     function supper(){
       const sharp=story.supperReply16==='sharp',quiet=story.supperReply16==='silent';
@@ -367,13 +369,14 @@ HH.firstNight=(()=>{
       },resume);
     }
     function input(k){
-      if(closed||birthday||direction||chase||reel||walk?.crawl)return;
+      // A scene with no choices (a held beat, or Lisuna's hands at work, 055zzzzh) ignores A and the stick.
+      if(closed||birthday||direction||chase||reel||walk?.crawl||!choices?.length)return;
       if(k===0)choices[focus][1]();
       else if(k)select(focus+k);
     }
     function frame(g,buttons,prev,inputOnly=false){
       const music=S.music&&!direction&&!birthday?.quiet&&!HH.sistersWood?.quiet?S.volume*(island.mix.quiet?.075:chase?.30:.16):0;
-      score.volume+= (music-score.volume)*Math.min(1,(performance.now()-musicAt)/220);
+      if(typeof SCORE16==='undefined'||!SCORE16.mix(score,music))score.volume+= (music-score.volume)*Math.min(1,(performance.now()-musicAt)/220);
       musicAt=performance.now();
       if(direction&&!document.hidden)direction.input(buttons,prev,g);
       if(direction&&document.hidden){last=performance.now();return}

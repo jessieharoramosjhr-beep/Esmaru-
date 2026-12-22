@@ -109,6 +109,8 @@ const server=http.createServer((req,res)=>{
       const current=await page.locator('#lisunaNight [aria-current=true]').textContent();
       console.log(current);assert.match(current,label);await press(b);
     };
+    // Lisuna's hands (055zzzzh, HANDS16), played on the pad: tests/hands-pad.cjs.
+    const hands=name=>require('./hands-pad.cjs')(page,ev,name);
     if(!fixture)await page.waitForSelector('#lisunaNight nav button',{timeout:360000});
     console.log(fixture?'Search fixture loaded':'Supper loaded');if(!fixture)await shot('supper');assert.equal(await ev('HH.lisuna.error'),null);
     // Quiet near the watch. Half stick for a companion, full stick to leave them behind.
@@ -222,7 +224,7 @@ const server=http.createServer((req,res)=>{
       await page.waitForSelector('#lisunaNight:not([hidden])',{timeout:30000});
       assert.match(await page.locator('#lisunaNight h2').innerText(),/One set/);
       await page.waitForTimeout(800);
-      await shot('days-heel');
+      await shot('days-heel');await hands('ash');await shot('days-heel-clear');
       console.log('Reading the print',await ev(`JSON.stringify({lens:HH.lisunaDays.debug().views,cast:C117.cast.map(c=>[c.who,c.x,c.y,c.z]),pos:[P.x,P.y,P.z]})`));
       await step(/Tap our/);await step(/Follow the sound/);
       assert.equal(await ev('HH.shore18.state().lisuna.story.track'),'call');
@@ -253,8 +255,8 @@ const server=http.createServer((req,res)=>{
       console.log('dara staging',await ev(`JSON.stringify((()=>{const d=HH.lisunaDays.debug(),r=v=>+v.toFixed(1),dara=C117.cast.find(c=>c.who==='Dara Wren');
         return {P:[r(P.x),r(P.z)],dara:dara&&[r(dara.x),r(dara.z)],view:(d.views.find(v=>v[0]==='dara')||[])[1],
           houses:d.houses.filter(h=>Math.hypot(h.x-P.x,h.z-P.z)<16).map(h=>[r(h.x),r(h.z),h.r])}})())`));await step(/-tha/);await step(/Leave her/);
-      await travel('dusk');await shot('days-dawn');await step(/lamp/);
-      await travel('treeline',false,{slow:true});await shot('days-treeline');await step(/bowl/);await step(/Mother/);
+      await travel('dusk');await shot('days-dawn');await hands('cord');await shot('days-knot');await step(/lamp/);
+      await travel('treeline',false,{slow:true});await shot('days-treeline');await step(/bowl/);await hands('bowl');await shot('days-bowl');await step(/Mother/);
     }else{
       await step(/Keep his secret/);await shot('days-peg');await step(/Promise/);
       await travel('spring');await shot('days-spring');if(process.env.JAR)await press(pad.DOWN);await step(process.env.JAR?/Take the jar/:/long way/);
@@ -267,7 +269,12 @@ const server=http.createServer((req,res)=>{
           await step(/Pull Asha/);await step(/Yes/);
         }else{await step(/Pull Asha/);await step(/Bind/)}
       }else{
-        await travel('escort',false,{slow:true});await shot(process.env.JAR?'days-water':'days-home');await step(/Mother/);
+        await travel('escort',false,{slow:true});await shot(process.env.JAR?'days-water':'days-home');
+        if(process.env.JAR){
+          await hands('jar');await shot('days-jar-down');
+          if(/Drink/.test(await page.locator('#lisunaNight [aria-current=true]').textContent())){await step(/Drink/);await hands('drink');await shot('days-drink')}
+        }
+        await step(/Mother/);
       }
     }
     await shot('days-three-nights');
@@ -298,7 +305,8 @@ const server=http.createServer((req,res)=>{
     // Later systems keep their own records on the same story (the encounter, open days, the unravelling, Ralena's
     // memory and the ravine spot); the night's own choices are compared below without them.
     const {pathLine,talk16,waterLeft,listen,sawCloth,track:trace,lamp,trust,cord,post,foldKnock,fold,account,treeline,asha,pace,strand,
-      encounter,prep16,unravel16,ralena16,supperReply16,ravine16,...first}=result;
+      encounter,prep16,unravel16,ralena16,supperReply16,ravine16,knot16,mouthful16,...first}=result;
+    if(!secret)assert.equal(knot16,true,'Lisuna tied the cord on Oren\'s wrist');
     if(encounter)assert.equal(encounter.complete,true,'the first landing encounter finished');
     assert.deepEqual([lamp,trust,cord,post],secret?['dark',false,'wrist','guard']:['shielded',true,'home','alone']);
     assert.deepEqual({foldKnock,fold,account,treeline,asha},secret?{foldKnock:true,fold:'kept',account:undefined,treeline:undefined,asha:lost?(track?'clear':'asha'):'safe'}:{foldKnock:false,fold:'told',account:'seen',treeline:'bowl',asha:undefined});
