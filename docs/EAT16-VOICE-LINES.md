@@ -55,15 +55,30 @@ names carry that weight only for the Keilan (NAMES16, `docs/LISUNA-DAYS.md` §13
 Not wired in yet: the game still shows these as captions only. Once the files exist they go through the one voice
 channel the other recorded lines use, with captions kept.
 
-## The short set Jessie asked for (22 Dec): while they are being eaten
+## The short set: while they are being eaten (Jessie, 22 Dec)
 
-Jessie: these are for while they are actively being eaten, in agonizing pain. They play in the thrash phase.
+Jessie: these are for while they are actively being eaten, in agonizing pain; and "read the story, read the briefs
+again": most of these people have no children, and calling for their mother was odd. The lines below come from the
+canon in the Language Brief (v1.1, pp. 11-13) and the Game Bible, not from family ties the victim may not have:
+
+- The Keilan call the dead home through the *nunuli*, the grandparents: the hearth prayer is "Nunuli, keilasa aiko"
+  (Grandparents, come to the hearth) and "Nuvetanve nera vasta" (Keep us from the Pale). [S: Language Brief p. 12]
+- Their worst curse is "Si tamoki ma nuveon": you will not come home. Curses are the only sentences said without an
+  evidence ending. [S: Language Brief p. 11, p. 13]
+- *Nuvetan* is what the Pale are called; the one eating them is that to a Keilan. [S: KEILAN72]
+- "Ne ma molo" (don't eat me) follows "Nen esen ma hula" (do not say my true name): the thing, then *ma*, then the
+  verb. [S: Language Brief p. 11]
+- *Kivo* (child) said to an adult is an insult, so no one is called that here. [S: Language Brief p. 13]
+- Keilan has no gendered pronoun, so any of these can be either voice. [S: KEILAN72]
 
 | File | Text to paste | Meaning |
 |---|---|---|
-| `eat_m_kei_agony_01` | [screaming in agonizing pain, being eaten alive] AAAAAHHH! MANA! MANAAA! | No! |
-| `eat_m_kei_agony_02` | [shrieking in agony, sobbing, gasping between screams] INU— INU! AAAHHH— INUUU! | Mother! |
-| `eat_m_kei_agony_03` | [choking, sobbing in unbearable pain, voice breaking] Mana… aaahh… mana… hhh… AAAHHH! | No… no… |
+| `eat_m_kei_agony_01` | [screaming in agonizing pain, being eaten alive] AAAAAHHH! NUVETAN! NUVETAAAN! | The Pale! |
+| `eat_m_kei_agony_02` | [shrieking in agony, gasping between screams] Nunuli! NUNULI! AAAHHH! | Grandparents! (the dead, called as at the hearth) |
+| `eat_m_kei_agony_03` | [choking, weeping in unbearable pain, voice breaking] Ne ma molo… aaahh… ne ma molo… hhh… | Don't eat me… |
 | `eat_f_kei_agony_01` | [screaming in agonizing pain, being eaten alive] AAAAAHHH! MANA! MANAAA! | No! |
-| `eat_f_kei_agony_02` | [shrieking in agony, sobbing between screams] NEN KIVO— AAAHHH! KIVOOO! | My child! |
-| `eat_f_kei_agony_03` | [gasping, weeping in unbearable pain, voice breaking] Inu… aaahh… inu… hhh… AAAHHH! | Mother… |
+| `eat_f_kei_agony_02` | [shrieking through sobs, in agony, cursing] Si tamoki ma nuveon! AAAHHH! | You will not come home! (the curse) |
+| `eat_f_kei_agony_03` | [weeping, gasping, in unbearable pain, fading] Nunuli… keilasa aiko… aaahh… | Grandparents… come to the hearth… |
+
+The longer sets above were written before this and assume family the victim may not have (children, a mother,
+a father). Do not record those lines: *inu*, *atho*, "I have children", "I swear it on my mother". The rest can stay.

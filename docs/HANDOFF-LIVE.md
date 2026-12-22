@@ -37,6 +37,11 @@ Jessie: "Let's just continue to build on our own engine then."
   - Docs: PALE-BITE.md §1 and "The cure", LISUNA-DAYS.md, LISUNA-HANDOFF.md, INDEX.
   - Tests: `tests/pale-bite.cjs` PASS. `tests/pale-bite-play.cjs` was rewritten for it (steps 5 and 6) and has not been run
     on the pad yet.
+- **EAT16 voice lines, 22 Dec:** `docs/EAT16-VOICE-LINES.md` (Jessie records them in ElevenLabs). Jessie: most people
+  have no children, and calling for a mother was odd; read the story and the briefs. The Keilan lines now come from the
+  Language Brief canon (the nunuli in the hearth prayer, the curse "Si tamoki ma nuveon"), and EAT16's captions too.
+- **Out of date in the Game Bible (docx):** its page "The cure is a bearer's blood" (18 Dec) is superseded: Jessie, 22 Dec,
+  "They have to eat the whole person". The code and `docs/PALE-BITE.md` are current; the Bible page is not yet fixed.
 - **EAT16 status, 22 Dec:** the logic test `tests/eaten-alive.cjs` passes. The controller test
   `tests/pale-bite-play.cjs` is not passing yet. The bind works on the pad, but the test read the result before the 3.6 s
   tie finished; headless game time runs at about a sixth of real time. The wait is now fixed, and the rerun is next.

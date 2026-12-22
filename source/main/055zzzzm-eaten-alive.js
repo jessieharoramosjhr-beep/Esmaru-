@@ -3,7 +3,7 @@
    player can now only do it to someone who is tied up: bound with rope (hold63: med71's "Bind hands · 1 rope", which
    033 makes a hogtie on the ground, or 030's captive ties). Grabbed, carried or held captive without rope is not enough. With them tied, "Consider feeding on X"
    comes into the Y list; med71's warning panel follows, and "Go through with it" plays the act instead of a black screen:
-   - you close in and crouch to them; they see it and plead (Castilian, or Keilan: mana "no", inu "mother");
+   - you close in and crouch to them; they see it and plead (Castilian, or Keilan: mana "no", "ne ma molo" "don't eat me", nunuli "grandparents", the dead);
    - the bite: a jolt on the pad, a grunt, a little dark spray, and they scream. Anyone in earshot hears it (crime);
    - they thrash against the ropes, weaker and weaker, the pad pulsing like a heart that slows; the view shakes;
    - they go still, the screen goes black, and they are gone: med71 records them consumed alive, and the body is not left.
@@ -16,7 +16,7 @@
    Why: Jessie, 22 Dec: "you have to kill them to eat them. You can't just like interact and eat them", then "you have to
    eat them alive", then "Make it so that you have to tie them up and then you could eat them."
    Research: [S] Jessie (above); [S] canon: med71 ("The only cure is a person, eaten alive, before you turn", the act
-   kept out of sight), KEILAN72 (mana, inu, nuvetan). [G] the beats, the timings, the lines and the poses. There is no
+   kept out of sight), KEILAN72 (mana, nunuli, nuvetan) and the Language Brief v1.1 (pp. 11-13). [G] the beats, the timings, the lines and the poses. There is no
    real-world source for this; it is written with care and kept short, and the black screen hides the rest.
    Cost: nothing unless the act runs; then one state object, scalars, no allocation per frame. Owner claudeA. */
 const EAT16 = (() => {
@@ -68,9 +68,12 @@ const EAT16 = (() => {
   const infected = () => { try { const q = med71().people[id71(P)]; return !!(q && q.alive && q.course && (q.course.stage === 'incubating' || q.course.stage === 'symptoms')); } catch (_) { return false; } };
   const say = (e, t, ms) => { try { npcSay(e, t, ms || 2200); } catch (_) {} };
   const LINES = {
-    plead: [['What are you doing? Why are you looking at me like that?', 'No. No, no, no—'], ['Veste… mana.', 'Mana. Mana. Inu—']],
-    scream: [['¡Socorro! ¡Que alguien me ayude!', 'NO— GOD, NO—'], ['MANA— MANA!', 'INU! INU!']],
-    fade: [['please…', '…'], ['…inu…', '…']],
+    // No family the victim may not have (Jessie, 22 Dec: most have no children; calling for a mother was odd). The Keilan
+    // call the dead home through the nunuli, the grandparents (the hearth prayer, Language Brief p. 12); "Ne ma molo"
+    // follows "Nen esen ma hula" (p. 11); "Si tamoki ma nuveon" is their worst curse (p. 13). docs/EAT16-VOICE-LINES.md.
+    plead: [['What are you doing? Why are you looking at me like that?', 'No. No, no, no—'], ['Veste… ne ma molo.', 'Mana. Mana. Mana—']],
+    scream: [['¡Socorro! ¡Que alguien me ayude!', 'NO— GOD, NO—'], ['NUVETAN! NUVETAN!', 'NUNULI! NUNULI!']],
+    fade: [['please…', '…'], ['…nunuli… keilasa aiko…', '…']],
     seen: [['God in heaven— they’re EATING them!', 'Run— RUN! Get the watch!'], ['Nuvetan! NUVETAN!', 'Nuvetan—']]
   };
   const pick = (k, i) => LINES[k][ST.keilan ? 1 : 0][i | 0];
