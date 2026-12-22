@@ -4,6 +4,10 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Voice lines wanted, 22 Dec: docs/VOICE-LINES-WANTED.md
+- The one list of ElevenLabs takes the game is waiting for (Lisuna waking from a kill memory; Ralena's eight supper
+  lines and a breath; the EAT16 short set). Jessie sends the files in chat; name, place and wire them, then strike them.
+
 ## Kill memories, 22 Dec: BUILT AND TESTED (docs/KILL-MEMORY.md)
 - Jessie: every kill comes back in Lisuna's dreams, animals too, from the start; the dreams twist and turn colder as she
   loses herself, but never stop. Plus: broken pieces, one loud sound, her eyes then outside, day flashes, lost rest.

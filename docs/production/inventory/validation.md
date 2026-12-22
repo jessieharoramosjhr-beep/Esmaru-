@@ -27,7 +27,7 @@
 | [validation/sfx-smoke.log](../../../validation/sfx-smoke.log) | 269 |
 | [validation/sfx.json](../../../validation/sfx.json) | 376 |
 | [validation/sisters-performances.json](../../../validation/sisters-performances.json) | 2130 |
-| [validation/sisters-story.json](../../../validation/sisters-story.json) | 1234 |
+| [validation/sisters-story.json](../../../validation/sisters-story.json) | 1233 |
 | [validation/sites-crowds-controller.json](../../../validation/sites-crowds-controller.json) | 1430 |
 | [validation/sofia/import-report.json](../../../validation/sofia/import-report.json) | 3112 |
 | [validation/sofia/rig-landmarks.png](../../../validation/sofia/rig-landmarks.png) | 84012 |
