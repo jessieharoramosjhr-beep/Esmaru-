@@ -22,8 +22,7 @@
      you refuse comes for them in the night (a taken house keeps them in, at a price).
    - "wife" while held: the steward's word, answered with silence; harsher from everyone.
    - married for love: cut (Jessie, 22 Dec 2026). Old saves that hold one still read correctly.
-   - married as a bargain (Dark Path): she marries you so you will free her sister; Fray makes you free them both first.
-     A price, not a marriage, to the Keilan; children wait on her trust (st116FamilyGate).
+   - married as a bargain (Dark Path): cut (Jessie, 22 Dec 2026: Gil is the one who marries Hesa). Old saves still read correctly.
    No sexual content and no consent implied where there is none. */
 (function () {
   'use strict';
@@ -143,7 +142,7 @@
       ] });
   }
   function heldScene(e, w) {
-    const r = recOf(e), sis = nameOf(sisterOf(w)), trust = fr(e), sisE = entOf(sisterOf(w));
+    const r = recOf(e), sis = nameOf(sisterOf(w)), trust = fr(e);
     const ch = [
       { id: 'name', text: '“What is your name? Your own.”', run: () => { r.voy1125 = dayCount || 1;
         if (trust >= 8) { r.ownName = r.ownName || dayCount || 1; F(e, 3); storyResponse69(e, w.own + '. My grandfather gave it to me in a round house, on an island you think you are going to take. Say it right, or do not say it.'); }
@@ -155,7 +154,6 @@
         if (ok) note('You wrote a letter of freedom for ' + w.own + ', who came ashore in your hold as ' + w.imposed + '.');
         storyResponse69(e, ok ? w.own + '. Write that on it, not the other one. Then I decide where I sleep.' : 'Your paper says otherwise.'); } }
     ];
-    if (!FAM.partner && sisE && held(sisE)) ch.push({ id: 'bargain', text: '“Marry me, and I will write your sister’s letter of freedom.”', run: () => { r.voy1125 = dayCount || 1; bargain(e, w, sisE); } });
     return playStoryScene69({ id: 'two1125-held-' + w.key, actor: e, title: w.imposed + ' · the bill of sale', gesture: 'guarded',
       line: w.key === 'hesa'
         ? '(She stands between you and her sister. Her Castilian is a kitchen’s, a few words at a time.)\n\nYou bought us because we are islanders. You tell your men I am your ' + word() + '.' + (word() === 'wife' ? ' The friar did not say any words over us.' : '') + ' Your paper says I am yours. It does not say I am anything else. And the Pope says a Christian from the islands cannot be anybody’s.'
@@ -164,32 +162,16 @@
   }
 
   /* ---------- marriage ---------- */
-  function wedFamily(e, kind) { FAM.partner = e.v.name; FAM.court = ''; e.v.spouse = true; const r = recOf(e); r.wed1125 = kind; r.wedDay1125 = dayCount || 1;
-    try { crier(FAM.me + ' and ' + e.v.name + ' were married today' + (kind === 'love' ? ', before the friar and before her grandfather’s fire.' : '. She married to free her sister.')); } catch (_) {} }
   /* Marriage for love is cut. Jessie, 22 Dec 2026: "Okay, yeah, cut it." He and Gil bought them; a free sister is not courted
      by either road (the question that stood here, or the ordinary flirt / court / propose menus). A save that already holds
-     such a marriage keeps it. The Dark Path bargain, a price and not a romance, is unchanged. */
+     such a marriage keeps it. The Dark Path bargain ("Marry me, and I will write your sister's letter") is cut too: "Gil was
+     supposed to be the one marrying her." The code below only reads old saves that hold either marriage. */
   const noCourt = e => !!(W(e) && FAM.partner !== e.v.name);
   { const old = canRomance; canRomance = function (e) { return !noCourt(e) && old.apply(this, arguments); }; }
   { const old = famActs; famActs = function (e) { const o = old.apply(this, arguments); return noCourt(e) && Array.isArray(o) ? o.filter(x => !/^(Flirt|Ask to court|Propose)/.test(x && x.n || '')) : o; }; }
   if (typeof romanceSceneEligible69 === 'function') { const old = romanceSceneEligible69; romanceSceneEligible69 = function (e) { return !noCourt(e) && old.apply(this, arguments); }; }
   if (typeof dateAvailable76 === 'function') { const old = dateAvailable76; dateAvailable76 = function (e) { return !noCourt(e) && old.apply(this, arguments); }; }
-  function bargain(e, w, sisE) {
-    const t = T(), sw = sisterOf(w), friar = person('Fray Tomás');
-    return playStoryScene69({ id: 'two1125-bargain-' + w.key, actor: e, title: w.imposed + ' · a price', gesture: 'guarded',
-      line: '(She looks at ' + sisE.v.name + ' for a long time.)\n\nWrite her paper first. Then I will stand in front of your friar.\n\n' + (friar ? '(Fray Tomás, when you bring it to him:) I will not marry a free man to a woman he owns. Write both letters, or find another priest.' : '(There is no priest. You write both letters and have the crew witness them.)'),
-      choices: [
-        { id: 'yes', text: 'Write both letters, and marry her.', run: () => {
-          freeOne(sisE, 'bargain'); freeOne(e, 'bargain'); wedFamily(e, 'bargain'); F(e, -5); F(sisE, 4);
-          mem(e, 'bargain1125', 'Married the steward so my sister would be free. That is all it was.');
-          if (t.kin) { stand('originals', -3, 'Bought a wife with her sister’s freedom'); for (const n of MOSS) { const m = person(n); if (m) mem(m, 'bargain1125', 'The steward paid for ' + w.own + ' with her sister’s paper and called it a marriage.'); } }
-          note('You married ' + w.own + ' for her sister’s freedom. ' + (friar ? 'Fray Tomás made you write both letters first.' : 'You wrote both letters first.') + ' Both are free. One is your wife in the book.');
-          toast('two1125', w.own + ' is your wife in the book, and free, and so is ' + sw.own + '. She married you for her sister. Children wait on her trust.', 7500);
-          storyResponse69(e, 'It is done. ' + sw.own + ' is free. Do not ask me to be glad.'); } },
-        { id: 'no', text: '“Forget it.”', run: () => { F(e, -2); storyResponse69(e, 'I will not forget you asked.'); } }
-      ] });
-  }
-  /* a bargain wife answers for herself until she trusts you (same rule as the forced wives of st116) */
+  /* old saves: a bargain wife answers for herself until she trusts you (same rule as the forced wives of st116) */
   { const old = st116FamilyGate; st116FamilyGate = function (e) { try { if (W(e) && wed(e) === 'bargain' && fr(e) < 60) { say(e, fr(e) < 20 ? 'No.' : fr(e) < 45 ? 'Do not ask me that.' : 'Not yet. Maybe not ever.', 3600); return false; } } catch (_) {} return old.apply(this, arguments); }; }
 
   /* ---------- the family knows them ---------- */

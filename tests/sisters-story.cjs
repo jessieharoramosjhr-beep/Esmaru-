@@ -59,6 +59,14 @@ const server = http.createServer((req, res) => {
     assert.deepEqual(setup.map(x=>x.held),mode === 'The Dark Path' ? [true,true] : [false,false]);
     console.log('PASS '+mode+' spawns both sisters with the correct freedom status');
     if(mode === 'The Dark Path') {
+      // Jessie, 22 Dec 2026: Gil is the one who marries Hesa. Mateo is never offered the marriage bargain.
+      for(let i=0;i<2;i++) {
+        await G(`(() => { tgtEnt=HH.two1125.find()[${i}]; actionsFor().find(a=>a.n==='Talk to '+tgtEnt.v.name).fn(); })()`);
+        await page.waitForSelector('.sceneLine69');
+        assert(!/Marry me/.test(await page.evaluate(()=>document.body.innerText)),'the marriage bargain is still offered');
+        await G('endStoryScene69(false)');
+      }
+      console.log('PASS Dark Path: no marriage bargain');
       for(let i=0;i<2;i++) {
         await G(`(() => { tgtEnt=HH.two1125.find()[${i}]; actionsFor().find(a=>a.n==='Talk to '+tgtEnt.v.name).fn(); })()`);
         await choose('free'); await choose('end');

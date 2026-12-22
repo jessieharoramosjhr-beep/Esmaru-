@@ -33,7 +33,7 @@ How to write and play her **[G]**:
 
 **Gap:** no sources on autism have been looked up for this yet.
 
-**Her fate (Jessie, 22 Dec):** enslaved, she dies; freed, she is forced to marry Gil.
+**The rule (Jessie, 22 Dec).** Hesa, the older sister: enslaved, she dies; freed, she is forced to marry **Gil**. Tavi, the younger: she survives and gets home either way. Mateo never marries either of them; the Dark Path bargain was removed from the game the same day.
 
 ### Why from this island, not another
 
@@ -99,7 +99,7 @@ The state lives in their `society72.enslaved` records, so the game's existing sy
 - **What she says:** "Your paper says I am yours. It does not say I am anything else."
 - **What changes:** Every later reaction is harsher, including the family's −10 instead of −6.
 
-### Married for love
+### Married for love: CUT 22 Dec 2026, kept here for old saves only
 
 - **When:** She must be free, trust you (friendship 40 or more), and it must be at least four days after landing.
 - **She answers for herself.** "Fourteen years nobody asked me anything. Now you ask me this." Before the reunion she asks for the friar, and her people too if they are ever found. After it, "before your friar, and before my grandfather's fire. Both, or neither."
@@ -109,7 +109,7 @@ The state lives in their `society72.enslaved` records, so the game's existing sy
   - Battista and prejudiced settlers turn on you a little.
 - **Uses the game's family system** (`FAM.partner`).
 
-### Married as a bargain (Dark Path)
+### Married as a bargain (Dark Path): CUT 22 Dec 2026, kept here for old saves only
 
 - **The offer:** "Marry me, and I will write your sister's letter of freedom." She accepts for her sister. Fray Tomás won't marry a man to a woman he owns, so both letters are written first and both sisters are free.
 - **Her trust drops:** "It is done. Tavi is free. Do not ask me to be glad."

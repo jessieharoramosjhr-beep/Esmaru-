@@ -114,7 +114,7 @@ the story is really about him [S]. So:
 
 - **MATEO.md §9 item 7:** this gives him his present-day story: rise with Gil, or leave.
 - **Hesa or Tavi as his wife (`055l`, built).** "Married for love" was cut on 22 Dec at Jessie's word. Neither sister can be courted
-  now; old saves that hold such a marriage still load. The Dark Path bargain is unchanged.
+  now; old saves that hold such a marriage still load. The Dark Path bargain is cut too: Gil is the one who marries Hesa.
 - **LATE-STORY-ROUTES:** the road out and Route A (Lisuna helps the Castilians take the island) cannot both be true in one
   game. It fits beside Route B, where the Keilan resist.
 - **Existing guest route, language learning, memory and approval** carry most of this. Build on them.

@@ -1,7 +1,7 @@
 {
  "label": "E S M A R U   /   22 DECEMBER 2026   •   THE SISTERS",
  "footer": "Current direction   /   Earlier editions follow for reference",
- "closing": "This page adds to the other 22 December pages behind it. The scripts on it are not built. The one game change is the cut marriage.",
+ "closing": "This page adds to the other 22 December pages behind it. The scripts on it are not built. The one game change is that Mateo can no longer marry either sister.",
  "briefs": {
   "Esmaru-v1.10-Game-Bible.docx": {
    "title": "The Sisters: free on paper",
@@ -43,8 +43,8 @@
      "Jessie, 22 December: he does not have to be compliant. He can kill Gil to keep his name and hide the body before the crew finds out. “If you do it sneaky enough, like nobody will know at all.” How the player plays decides what the camp believes. If Gil’s axe is left behind, they blame the Keilan (approved)."
     ],
     [
-     "Cut: marrying them for love",
-     "Mateo can no longer court or marry Hesa or Tavi for love (Jessie: “cut it”). This is in the game now. Old saves keep an existing marriage; the Dark Path bargain is unchanged."
+     "Cut: Mateo marrying either sister",
+     "Mateo can no longer court or marry Hesa or Tavi for love (Jessie: “cut it”). This is in the game now. The Dark Path bargain, where he could marry one to free the other, is out too: Gil is the one who marries Hesa. Old saves keep an existing marriage."
     ],
     [
      "Mateo’s road out",
@@ -52,7 +52,7 @@
     ],
     [
      "Still open",
-     "Whether Gil gives up the name at once or holds it over Mateo; when and how an enslaved Hesa dies, since the built Dark Path bargain marriage does not fit that; what owning up costs Mateo."
+     "Whether Gil gives up the name at once or holds it over Mateo; when and how an enslaved Hesa dies; what owning up costs Mateo."
     ],
     [
      "What Mateo and Gil are",
@@ -60,7 +60,7 @@
     ],
     [
      "Hesa",
-     "She is autistic (Jessie). If she is enslaved she dies; if she is freed she is forced to marry Gil. How to write her: docs/research/two-sisters.md."
+     "She is autistic (Jessie). If she is enslaved she dies; if she is freed she is forced to marry Gil. Tavi, the younger, survives and gets home either way. How to write her: docs/research/two-sisters.md."
     ],
     [
      "Four Men",
@@ -209,7 +209,7 @@
     ],
     [
      "Changed in the game",
-     "055l-two-women.js: marriage for love removed, and the ordinary flirt, court and propose menus no longer work on either sister. tests/sisters-story.cjs passes on both paths. Its later steps (plans and wages) sometimes failed in earlier runs, with and without this change; cause not found. What You Paid For is script only. docs/scripts/mateo/ash-vale/what-you-paid-for/."
+     "055l-two-women.js: marriage for love and the Dark Path marriage bargain removed, and the ordinary flirt, court and propose menus no longer work on either sister. tests/sisters-story.cjs passes on both paths. Its later steps (plans and wages) sometimes failed in earlier runs, with and without this change; cause not found. What You Paid For is script only. docs/scripts/mateo/ash-vale/what-you-paid-for/."
     ],
     [
      "Third and fourth scripts",
