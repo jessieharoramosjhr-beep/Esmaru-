@@ -4,6 +4,21 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Two corrections from Jessie, 22 Dec
+
+- **The Pale cure is eating the whole person, never blood.** Jessie: "I never said nothing about blood. They have to eat
+  the whole person." The blood cure in `055zzzd` (a bowl asked of a bearer, taken from a body, drunk) was built on 18 Dec
+  from a misread line. It is removed.
+  - The cure is med71's own: a bearer, held, eaten whole and alive (`feedLiving71`, "Consider feeding on" in the Y
+    list). It now closes the bite's course, and while the player is bitten that action leads the Y list.
+  - The eater carries the cure afterwards (immune), so a new bite does not take.
+  - Docs: PALE-BITE.md §1 and "The cure", LISUNA-DAYS.md, LISUNA-HANDOFF.md, INDEX.
+  - Tests: `tests/pale-bite.cjs` PASS. `tests/pale-bite-play.cjs` was rewritten for it (steps 5 and 6) and has not been run
+    on the pad yet.
+- **A true name works only for the Keilan.** New module `055zzzzl-names-belong.js` (NAMES16). At a door at night, an
+  outsider's name does nothing; their dead stop only once buried. Docs: LISUNA-DAYS.md §13. Test: `tests/names-belong.cjs`
+  PASS. Not played on the pad at a door yet.
+
 ## The first three days, ideas 2 to 6 (22 Dec, Jessie: "Do two, three, four, and five, six", "Build it as you play and test with the controller")
 
 Full write-up, research and the card's lines: docs/LISUNA-BODY-MEMORY.md. Every piece was played on the virtual Xbox pad.

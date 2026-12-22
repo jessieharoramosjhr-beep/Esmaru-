@@ -1,4 +1,4 @@
-# The Pale infection: the bite, the dying and the blood
+# The Pale infection: the bite, the dying and the cure
 
 Module: `source/main/055zzzd-the-bite.js` (`PALEBITE16`). Tests: `tests/pale-bite.cjs` (logic) and
 `tests/pale-bite-play.cjs` (in the game, on the virtual Xbox pad). Started 18 Dec 2026.
@@ -34,12 +34,17 @@ Jessie's words, from the session that continued Codex's Lisuna work:
 - **Turning is dying:** "When you turn pale, that means that you did die."
 - **Dying infected, of anything, makes you Pale:** "Dying with the infection should make you pale."
 - **The odds:** "The infection should kill about 95 percent of the time."
-- **The cure:** "They can make it if the cure give them some of their blood (which bffr will the really want to) so unless
-  you're close to them or you kill them."
+- **The cure (corrected 22 Dec):** "I never said nothing about blood. They have to eat the whole person … not just
+  drink a little bit of blood." The cure is med71's own and the Game Bible's: a bearer, eaten whole and alive, before
+  you turn ("The only cure is a person, eaten alive, before you turn", 011). The bearer dies of it, and the one who ate
+  carries the cure from then on. A bearer already dead cures nothing.
+  - What went wrong: on 18 Dec a line was recorded here as Jessie's, "They can make it if the cure give them some of their
+    blood (which bffr will the really want to) so unless you're close to them or you kill them." It was read as a blood
+    cure, and a bowl of blood was built (asked of a bearer, taken from a body, drunk). Jessie never said that. It was
+    removed on 22 Dec. Anything about blood as a cure is wrong.
 - **The fever:** "a fever that can kill", in stages over days, hooked into SICK16. The option Jessie picked said island care
-  improves the odds but never makes it safe. Her later 95% figure and the blood cure settle how: **[G]** care slows the
-  course, which buys time to reach a bearer, but it does not change the roll at the end. Without blood, care alone still
-  loses about 19 times in 20.
+  improves the odds but never makes it safe. **[G]** Care slows the course, which buys time to find a bearer, but it does
+  not change the roll at the end. Without the cure, care alone still loses about 19 times in 20.
 - **Who:** "Everyone, player too."
 - **Lisuna:** if she takes the bite, she "hides it; it can kill her".
 
@@ -132,13 +137,12 @@ Jessie's words, from the session that continued Codex's Lisuna work:
 
 ### The cure
 
-- **Asking:** near a bearer you know about (the samples), while someone is infected: *Ask them for some of their blood*.
-  - A bearer gives only to someone close: partner, their own child, or friendship of 50 or more. They say *Vosa nomontha*.
-  - Otherwise they refuse with *Nen vosa ma nomontha* and a reason ("If they learn what my blood does, they'll bleed me
-    dry"). Asking costs 5 regard and is remembered. One answer a day.
-- **Taking:** a bearer's body gives blood for three hours after death: *Take their blood*. Witnesses cost standing.
-- **Using it:** the bowl keeps for six hours. *Drink* it yourself or *Give* it to someone infected nearby. The course clears,
-  and both people remember.
+- **Eating a bearer, whole and alive** (med71's `feedLiving71`, Jessie 22 Dec). Hold someone (tie them with rope, or
+  hold them in a grapple) and the Y list offers *Consider feeding on them*. "A terrible choice": going through with it
+  kills them. If they carried the cure and you are infected, the course ends and you carry the cure from then on (a
+  bearer is immune, so a new bite does not take). If they did not, nothing is cured and they are dead all the same.
+- While the player is bitten, *Consider feeding on* leads the Y list (it pages three at a time).
+- Only Jessie's rule: no bowl, no asking a bearer, no taking blood from the dead (all removed 22 Dec).
 
 ## 5. What we take from other games
 

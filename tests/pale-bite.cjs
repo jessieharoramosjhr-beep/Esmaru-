@@ -1,7 +1,7 @@
 // Run from the repository root: node tests/pale-bite.cjs
 // Drives PALEBITE16 (055zzzd) in a stubbed world: Jessie's 18 Dec rules for the Pale infection. Turning is a death; about 95%
-// die at the end of a course; dying infected of anything marks the rise; the player gets the canon choice; a bearer's blood
-// is given to someone close, refused otherwise, or taken from a fresh body; the bowl spoils; old saves load.
+// die at the end of a course; dying infected of anything marks the rise; the player gets the canon choice; the one cure is
+// a bearer eaten whole and alive (Jessie, 22 Dec), which closes the bite's course; old saves load.
 const fs = require('node:fs'), assert = require('node:assert/strict'), vm = require('node:vm');
 const code = fs.readFileSync('source/main/055zzzd-the-bite.js', 'utf8');
 const OWNERS = ['claudeA', 'claudeB', 'sol', 'bea', 'codex', 'mantecas', 'claude1', 'claude2', 'lead'];
@@ -39,6 +39,14 @@ function world() {
     courseTimes72: q => q && q.id === 1 ? { incubation: 2, symptoms: 6 } : { incubation: 24, symptoms: 72 },
     courseTick71() { for (const q of Object.values(d.people)) if (q.alive && q.course && q.course.stage === 'symptoms' && q.course.end) { const e = ctx.entity71(q.id); if (e) ctx.turnPerson71(e, q); } },
     death63: turned => calls.push(['death63', turned]),
+    // med71's live feeding, reduced: the one eaten dies; if they carried the cure and the eater was ill, the eater becomes
+    // the bearer (immune, course closed).
+    feedLiving71(eater, victim) {
+      const A = d.people[ctx.id71(eater)], B = d.people[ctx.id71(victim)]; if (!A?.alive || !B?.alive) return false;
+      const lines = ctx.bearers71(B.id);
+      if (lines.length && A.course) { for (const c of lines) c.status = 'transferred'; d.cures['n' + A.id] = { person: A.id, status: 'living' }; A.role = 'immune'; A.course = null; }
+      B.alive = false; calls.push(['eaten', B.id]); return { id: calls.length, kind: 'feeding' };
+    },
     person, ent
   };
   ctx.globalThis = ctx; ctx.window = ctx;
@@ -118,67 +126,44 @@ function world() {
   const n = w.said.length; scan(2.1); assert.equal(w.said.length, n, 'once per stage');
   e.v.cared16 = w.dayCount; scan(2.1); assert.equal(q.course.careUntil, 108, 'nursing buys eight hours');
 }
-// 9. The cure: asked of someone close, refused otherwise (once a day), taken from a fresh body, used, spoiled.
+// 9. The cure: a bearer, eaten whole and alive (med71's feedLiving71). It closes the bite's course; eating someone who does
+// not carry the cure does not; there is no blood, no bowl, no asking. While bitten, the act leads the Y list.
 {
-  const w = world(), b = w.ent(20, 'Tesu', .5, 0, { native63: true }), sick = w.ent(7, 'Asha Wren', 1, 1); w.ents.push(b, sick);
-  w.person(20, { role: 'immune' }); w.d.cures.c1 = { key: 'c1', person: 20, status: 'living' };
-  w.person(7, { course: { stage: 'symptoms', route: 'bite' } }); w.person(1, {});
-  const acts = w.hook('actionsFor:filter');
-  assert.ok(!acts([]).some(a => /Ask Tesu/.test(a.n)), 'not offered until you know they are a bearer');
-  w.d.knowledge[1] = { 20: { bearer: { id: 1 } } };
-  const ask = acts([]).find(a => /Ask Tesu/.test(a.n)); assert.ok(ask);
-  assert.equal(ask.fn(), 'refused'); assert.equal(w.law.rel.Tesu, -5); assert.ok(w.said.some(([, id]) => id === 'bite16Refuse'));
-  assert.equal(w.PALEBITE16.ask(b), 'asked', 'one answer a day');
-  w.dayCount++; w.law.rel.Tesu = 60; assert.equal(w.PALEBITE16.ask(b), 'given'); assert.ok(w.said.some(([, id]) => id === 'bite16Give'));
-  const give = acts([]).find(a => /Give Asha Wren/.test(a.n)); assert.ok(give, 'give it to the bitten');
-  assert.equal(give.fn(), true); assert.equal(w.d.people[7].course, null); assert.equal(w.d.people[7].cleared16.how, 'blood');
-  assert.equal(w.PALEBITE16.bowl, null);
-  // Killed for it: a bearer's body gives blood for three hours, once.
-  const body = { tid: 'body', cx: .2, cz: .2, victim: 'Tesu', bodySource63: 20 }; w.props.push(body);
-  w.d.cures.c1.status = 'lost'; w.d.cures.c1.ended = 99;
-  w.person(1, { course: { stage: 'incubating', route: 'bite' } });
-  const take = acts([]).find(a => /Take Tesu/.test(a.n)); assert.ok(take); assert.equal(take.fn(), true);
-  assert.ok(!acts([]).some(a => /Take Tesu/.test(a.n)), 'once');
-  const drink = acts([]).find(a => /Drink/.test(a.n)); assert.ok(drink);
-  // The bowl keeps six hours.
-  w.setClock(107); w.hook('tick:after', 'bite16/scan')(2.1); assert.equal(w.PALEBITE16.bowl, null); assert.ok(w.toasts.some(t => /no good/.test(t)));
-  const w2 = world(); w2.person(20, {}); w2.d.cures.c1 = { person: 20, status: 'lost', ended: 90 }; w2.person(1, { course: { stage: 'symptoms' } });
-  w2.props.push({ tid: 'body', cx: 0, cz: 0, bodySource63: 20 }); assert.ok(!w2.hook('actionsFor:filter')([]).some(a => /Take/.test(a.n)), 'too late after three hours');
+  const w = world(), b = w.ent(20, 'Tesu', .5, 0, { native63: true }), o = w.ent(21, 'Ivo', .5, .5); w.ents.push(b, o);
+  w.person(20, {}); w.d.cures.c1 = { key: 'c1', person: 20, status: 'living' }; w.person(21, {});
+  const me = w.person(1, { course: { stage: 'symptoms', route: 'bite' }, dose: 2, turnPending: true });
+  assert.ok(w.feedLiving71(w.P, o)); assert.ok(me.course, 'eating someone who does not carry it cures nothing');
+  assert.ok(w.feedLiving71(w.P, b)); assert.equal(me.course, null); assert.equal(me.cleared16.how, 'eaten'); assert.equal(me.cleared16.from, 20);
+  assert.equal(me.dose, 0); assert.ok(!me.turnPending); assert.equal(w.SURV63.infection, 0); assert.equal(w.PALEBITE16.cured, 1);
+  assert.ok(w.toasts.some(t => /fever has gone/.test(t)));
+  assert.equal(w.d.people[20].alive, false, 'the bearer dies of it');
+  for (const k of ['ask', 'take', 'cure', 'bowl']) assert.equal(w.PALEBITE16[k], undefined, 'no blood cure: ' + k);
+  // An eater who was not ill: nothing of the bite's to close.
+  const w2 = world(), b2 = w2.ent(20, 'Tesu', .5, 0); w2.ents.push(b2); w2.person(20, {}); w2.d.cures.c1 = { person: 20, status: 'living' };
+  const me2 = w2.person(1, {}); w2.feedLiving71(w2.P, b2); assert.equal(me2.cleared16, undefined); assert.equal(w2.PALEBITE16.cured, 0);
+  // The Y list: bitten, "Consider feeding on" leads; not bitten, the list is left alone; nothing about blood.
+  const w3 = world(); w3.person(1, { course: { stage: 'incubating', route: 'bite' } });
+  const list = [{ n: 'Talk' }, { n: 'Trade' }, { n: 'Consider feeding on Tesu' }];
+  const out = w3.hook('actionsFor:filter')(list.slice()); assert.equal(out[0].n, 'Consider feeding on Tesu');
+  assert.ok(!out.some(x => /blood|Drink|Ask .* for/.test(x.n)));
+  const w4 = world(); w4.person(1, {}); assert.equal(w4.hook('actionsFor:filter')(list.slice())[0].n, 'Talk');
+  // Cured this way, the player carries the cure now (a bearer is immune): a new bite does not take. The fold reminder
+  // stays one-shot for villagers.
+  assert.equal(w.PALEBITE16.bite(w.P, 'second'), false, 'the new bearer is immune');
+  const a = w.ent(7, 'Asha Wren', 1, 1); w.ents.push(a); assert.ok(w.PALEBITE16.bite(a, 'Oswin')); assert.ok(!w.PALEBITE16.bite(a, 'Oswin'));
 }
-// A completed course can be followed by another real infection. Keep the
-// fold event a one-time exposure even after the patient recovers.
+// 10. Saves: nothing extra is written; an older save that carried a bowl of blood loads and the bowl is ignored.
 {
-  const w=world(), q=w.person(1,{dose:2,turnPending:true}), api=w.PALEBITE16;
-  assert.ok(api.bite(w.P,'first'));
-  api.bowl={from:9,how:'given',at:100};
-  assert.ok(api.cure(w.P));assert.equal(q.dose,0);assert.ok(!q.turnPending);
-  assert.ok(api.bite(w.P,'second'));assert.ok(!api.bite(w.P,'third'));
-  const body={tid:'body',cx:1,cz:0,bodySource63:20,victim:'Tesu'};
-  w.props.push(body);
-  for(const key of ['a','b'])w.d.cures[key]={person:20,status:'lost',ended:100};
-  const menu=w.hook('actionsFor:filter'), take=menu([]).find(a=>/^Take /.test(a.n));
-  body.cx=5;assert.equal(take.fn(),false);
-  body.cx=1;assert.ok(take.fn());assert.ok(menu([]).find(a=>/^Drink/.test(a.n)).fn());
-  assert.equal(q.cleared16.from,20);assert.ok(!api.take(body));
-  assert.ok(api.bite(w.P,'third'));
-  api.bowl={at:90,from:12,how:'given'};assert.equal(api.cure(w.P),false);
-  assert.ok(q.course);
-  const a=w.ent(7,'Asha Wren',1,1);w.ents.push(a);assert.ok(api.bite(a,'Oswin'));
-  api.bowl={at:100,from:12,how:'given'};assert.ok(api.cure(a));assert.ok(!api.bite(a,'Oswin'));
-}
-// 10. Save and load: the bowl rides along; an old save without it loads clean.
-{
-  const w = world(); w.PALEBITE16.bowl = { from: 20, at: 101, how: 'taken' };
-  const saved = w.hook('extSave:filter')({}); assert.deepEqual({ ...saved.bite16.bowl }, { from: 20, at: 101, how: 'taken' });
-  w.PALEBITE16.bowl = null; w.hook('extLoad:after')(JSON.parse(JSON.stringify(saved))); assert.equal(w.PALEBITE16.bowl.from, 20);
-  w.hook('extLoad:after')({}); assert.equal(w.PALEBITE16.bowl, null);
-  assert.equal(w.hook('extSave:filter')({}).bite16, undefined, 'nothing written when there is no bowl');
+  const w = world();
+  assert.ok(!w.hooks.some(([e, , o]) => e === 'extSave:filter' && o.id === 'bite16/save'), 'nothing written');
+  assert.ok(!w.hooks.some(([e, , o]) => e === 'extLoad:after' && o.id === 'bite16/load'), 'an old bowl is simply not read');
 }
 // 11. Keilan lines are registered with glosses and known suffixes.
 {
   const w = world(); const ids = w.KEILAN72.phrases.map(p => p.id);
-  for (const id of ['bite16Blood', 'bite16Give', 'bite16Refuse', 'bite16Home']) assert.ok(ids.includes(id));
+  for (const id of ['bite16Blood', 'bite16Home']) assert.ok(ids.includes(id));
+  for (const id of ['bite16Give', 'bite16Refuse']) assert.ok(!ids.includes(id), 'no lines about giving blood');
   for (const p of w.KEILAN72.phrases) for (const x of p.words) for (const s of x.sfx) assert.ok(['li', 'n', 'sa', 'ki', 've', 'ra', 'il', 'on', 'tha', 'sen', 'ka', 'ruu', 'ne'].includes(s), s);
   assert.equal(w.PALEBITE16.err, null, 'no errors caught inside PALEBITE16');
 }
-console.log('PASS the Pale infection: death not a switch, 95 in 100, rising, the player choice, the fever, the blood, saves');
+console.log('PASS the Pale infection: death not a switch, 95 in 100, rising, the player choice, the fever, the cure is a bearer eaten whole and alive, saves');

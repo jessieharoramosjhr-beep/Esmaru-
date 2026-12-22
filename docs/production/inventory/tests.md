@@ -69,7 +69,7 @@
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 15798 |
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |
 | [tests/lisuna-life.cjs](../../../tests/lisuna-life.cjs) | 7882 |
-| [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 25051 |
+| [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 25718 |
 | [tests/lisuna-opening-voice.cjs](../../../tests/lisuna-opening-voice.cjs) | 5954 |
 | [tests/lisuna-reactions.cjs](../../../tests/lisuna-reactions.cjs) | 3238 |
 | [tests/lisuna-route.cjs](../../../tests/lisuna-route.cjs) | 4708 |
@@ -81,12 +81,13 @@
 | [tests/living-web.cjs](../../../tests/living-web.cjs) | 10583 |
 | [tests/low-run.cjs](../../../tests/low-run.cjs) | 6609 |
 | [tests/mortal-island.cjs](../../../tests/mortal-island.cjs) | 14340 |
+| [tests/names-belong.cjs](../../../tests/names-belong.cjs) | 2569 |
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 9944 |
 | [tests/open-body.cjs](../../../tests/open-body.cjs) | 5194 |
 | [tests/open-days.cjs](../../../tests/open-days.cjs) | 2130 |
 | [tests/pale-approach.cjs](../../../tests/pale-approach.cjs) | 1449 |
-| [tests/pale-bite-play.cjs](../../../tests/pale-bite-play.cjs) | 20152 |
-| [tests/pale-bite.cjs](../../../tests/pale-bite.cjs) | 14804 |
+| [tests/pale-bite-play.cjs](../../../tests/pale-bite-play.cjs) | 18366 |
+| [tests/pale-bite.cjs](../../../tests/pale-bite.cjs) | 14272 |
 | [tests/pale-bodies.cjs](../../../tests/pale-bodies.cjs) | 9061 |
 | [tests/pale-household.cjs](../../../tests/pale-household.cjs) | 1010 |
 | [tests/pale-performance.cjs](../../../tests/pale-performance.cjs) | 27164 |

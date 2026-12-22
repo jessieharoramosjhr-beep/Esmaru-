@@ -3,9 +3,10 @@
    - the player nurses them with the pad, which slows the course;
    - at the end of the course she dies of it (a real death, a body, the cause named) and wakes Pale at night from the body;
    - one in twenty lives, clear of it;
-   - the player, bitten, asks a known bearer for blood: refused when not close, given when close; drinks it on the pad;
-   - a bearer killed for it: blood taken from the body on the pad, drunk;
-   - the bowl rides in the save; the player dying infected of anything is the canon choice (the Pale sickness);
+   - the player, bitten, holds a bearer: "Consider feeding on" leads the Y list, and going through with it on the pad
+     (the bearer eaten whole and alive, Jessie 22 Dec: "They have to eat the whole person") cures the player, who now
+     carries the cure, so a new bite does not take; nothing about blood is offered;
+   - the player dying infected of anything is the canon choice (the Pale sickness);
    - no page errors. Screenshots: qa/pale-bite/. Run: node tests/pale-bite-play.cjs */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.MUTE = process.env.MUTE ?? '1'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'pale-bite'); fs.mkdirSync(OUT, { recursive: true });
@@ -142,65 +143,43 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const R=random71;random71=()=>.99;try{courseTick71(0)}finally{random71=R}return{dead:!!e.dead,course:q.course,how:q.cleared16&&q.cleared16.how}})()`);
   ok(!lived.dead && lived.course === null && lived.how === 'survived', 'one in twenty lives, clear of it');
 
-  /* 5. The player is bitten. A known bearer refuses when not close, gives when close; drunk on the pad */
+  /* 5. The player is bitten. The one cure is a bearer, held, eaten whole and alive (Jessie, 22 Dec), chosen on the pad. */
   const c = ppl[2];
   await G(`(tod=.3,setCamera63('first'),1)`);
-  const setup = await J(`(()=>{const me=id71(P),q=record71(P);q.course=null;q.bite16=undefined;PALEBITE16.bite(P,'a Pale','the test');
-    const e=${E(c)},id=id71(e);if(!bearers71(id).length)addBearer71(id,'test');const d=med71();(d.knowledge[me]||(d.knowledge[me]={}))[id]={bearer:{id:0}};law.rel[e.v.name]=0;
+  const setup = await J(`(()=>{const q=record71(P);q.course=null;q.bite16=undefined;q.role='susceptible';PALEBITE16.bite(P,'a Pale','the test');
+    const e=${E(c)},id=id71(e);if(!bearers71(id).length)addBearer71(id,'test');window.__bearerId=id;
+    e.hold63={left:90,incident:null,custody:false}; /* bound with rope, as the Y list's tie does (011): set, not played */
     return{mine:q.course&&q.course.stage,bearer:bearers71(id).length}})()`);
-  ok(setup.mine === 'incubating' && setup.bearer === 1, 'the player is bitten; ' + c + ' is a bearer the player knows about');
+  ok(setup.mine === 'incubating' && setup.bearer === 1, 'the player is bitten; ' + c + ' carries the cure and is held');
   await G(place(c, 0, -1.3)); await page.waitForTimeout(800);
   const acts = await J(`actionsFor().map(x=>x.n)`); console.log('    actions', JSON.stringify(acts));
-  ok(acts.some(x => /^Ask .* for some of their blood/.test(x)), 'the pad offers to ask the bearer for blood');
+  ok(/^Consider feeding on/.test(acts[0] || ''), 'bitten, the one cure leads the Y list');
+  ok(!acts.some(x => /blood|^Drink|^Ask .* for/.test(x)), 'nothing about blood is offered');
   await G(place(c, 0, -1.3));
-  const asked = await padAct('^Ask .* for some of their blood', E(c));
-  await page.waitForTimeout(1200); await shot('4-refused');
-  ok(await J(`PALEBITE16.bowl===null&&med71().people[id71(${E(c)})].asked16===dayCount`), 'not close: the bearer refuses (' + (asked ? 'pad' : 'missed') + ')');
-  await G(`(dayCount++,law.rel[${JSON.stringify(c)}]=60,1)`);
-  // Walk back up to them: a refused bearer goes about their day.
-  await G(place(c, 0, -1.3)); await until(`actionsFor().some(x=>/^Ask .* for some of their blood/.test(x.n))`, 30000);
-  await G(place(c, 0, -1.3));
-  const asked2 = await padAct('^Ask .* for some of their blood', E(c));
-  ok(await J(`!!PALEBITE16.bowl&&PALEBITE16.bowl.how==='given'`), 'close: the bearer gives a bowl of blood (' + (asked2 ? 'pad' : 'missed') + ')');
-  const saved = await J(`(()=>{const s=extSave();return !!(s&&s.bite16&&s.bite16.bowl)})()`);
-  ok(saved, 'the bowl rides in the save');
-  await G(place(c, 0, -1.3));
-  const drank = await padAct('^Drink');
-  ok(await J(`med71().people[id71(P)].course===null&&SURV63.infection===0&&med71().people[id71(P)].cleared16.how==='blood'`), 'drinking it clears the player (' + (drank ? 'pad' : 'missed') + ')');
-
-  /* 6. Killed for it: a bearer's body gives blood for a few hours */
-  const k = ppl[3];
-  const kill = await J(`(()=>{if(!PALEBITE16.bite(P,'a Pale','the test'))return false;const e=${E(k)},id=id71(e);if(!bearers71(id).length)addBearer71(id,'test');
-    e.x=P.x;e.z=P.z-1;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1.01;e.v.deathCause69='violence';villagerDies(e);window.__deadId=id;return 1})()`);
-  ok(kill===1,'a second bite starts a new course after the first cure');
-  // What the Take action depends on, printed when it is missing (the player infected, a fresh lost cure, the body in reach).
-  const why = () => J(`(()=>{const d=med71(),id=window.__deadId,body=props.find(p=>p.tid==='body'&&Number(p.bodySource63)===id),mine=d.people[id71(P)];
-    return{now:+now71().toFixed(3),mine:mine.course&&mine.course.stage,role:mine.role,dist:body?+Math.hypot(body.cx-P.x,body.cz-P.z).toFixed(2):null,consumed:!!(d.consumed&&d.consumed[id]),IN:!!IN.on,bm:typeof bmOn!=='undefined'&&!!bmOn,err:PALEBITE16.err,
-      cures:Object.values(d.cures).filter(c=>c.person===id).map(c=>({s:c.status,age:c.ended!=null?+(now71()-c.ended).toFixed(3):null,bled:!!c.bled16}))}})()`);
-  await until(`props.some(p=>p.tid==='body'&&Number(p.bodySource63)===window.__deadId)`, 90000);
-  const kill2 = await J(`(()=>{const id=window.__deadId,body=props.find(p=>p.tid==='body'&&Number(p.bodySource63)===id);
-    const lost=Object.values(med71().cures).find(c=>c.person===id);return{body:!!body,status:lost&&lost.status}})()`);
-  console.log('    killed', JSON.stringify(kill2));
-  ok(kill2.body && kill2.status === 'lost', 'the bearer is dead; the body lies there');
-  await page.waitForTimeout(900);
-  console.log('    take needs', JSON.stringify(await why()));
-  const took = await padAct('^Take .*blood$', `props.find(p=>p.tid==='body'&&Number(p.bodySource63)===window.__deadId)`, .2);
-  if (!took) console.log('    after the miss', JSON.stringify(await why()));
-  ok(await J(`!!PALEBITE16.bowl&&PALEBITE16.bowl.how==='taken'`), 'blood taken from the body (' + (took ? 'pad' : 'missed') + ')');
-  await shot('5-taken');
-  const again=await padAct('^Drink');
-  ok(again && await J(`med71().people[id71(P)].course===null&&med71().people[id71(P)].cleared16.from===window.__deadId`), 'and it clears the player');
+  const chose = await padAct('^Consider feeding on', E(c));
+  await page.waitForTimeout(800); await shot('4-the-choice-to-eat');
+  const went = await page.evaluate(async () => !!(await window.__padChoose('Go through with it', '#screen'))).catch(() => false);
+  await until(`med71().people[id71(P)].course===null`, 20000); await page.waitForTimeout(1200);
+  const cured = await J(`(()=>{const d=med71(),me=d.people[id71(P)],b=d.people[window.__bearerId];
+    return{course:me.course,how:me.cleared16&&me.cleared16.how,from:me.cleared16&&me.cleared16.from,role:me.role,carries:bearers71(id71(P)).length,bearerAlive:b&&b.alive,inf:SURV63.infection}})()`);
+  console.log('    eaten', JSON.stringify(cured));
+  ok(chose && went && cured.course === null && cured.how === 'eaten' && cured.from === await J('window.__bearerId'), 'going through with it on the pad cures the player (' + (chose ? 'pad' : 'missed') + ', ' + (went ? 'pad' : 'missed') + ')');
+  ok(cured.bearerAlive === false && cured.role === 'immune' && cured.carries > 0 && cured.inf === 0, 'the bearer is dead of it; the player carries the cure now');
+  await clear(); await shot('5-after');
+  /* 6. Carrying the cure, the player is not taken by a new bite. */
+  ok(await J(`PALEBITE16.bite(P,'a Pale','the test')`) === false, 'a new bite does not take: the player carries the cure');
 
   /* 7. Dying infected, of anything, is the canon choice */
   await clear(); await unscene();
-  const dies = await J(`(()=>{const q=record71(P);const bit=PALEBITE16.bite(P,'a Pale','the test');const pend=SURV63.pending;death63(false);return{cause:q.deathCause,bit,pend,alive:q.alive,sick:sick71(id71(P))}})()`);
+  // Made susceptible again for this check only (the player carries the cure after step 5).
+  const dies = await J(`(()=>{const q=record71(P);q.role='susceptible';const bit=PALEBITE16.bite(P,'a Pale','the test');const pend=SURV63.pending;death63(false);return{cause:q.deathCause,bit,pend,alive:q.alive,sick:sick71(id71(P))}})()`);
   console.log('    player death', JSON.stringify(dies));
   // 044 owns the canon choice: the panel opens and nothing is recorded until the player picks.
   const choice = await J(`(()=>{const h=[...document.querySelectorAll('#screen h2,#screen h3,#screen b')].map(x=>x.textContent).join(' | ');const b=[...document.querySelectorAll('#screen button')].map(x=>x.textContent.trim());return{h,b,pending:SURV63.pending,dead:!!P.dead}})()`);
   console.log('    the choice', JSON.stringify(choice));
   ok(dies.bit && choice.pending && /cold reaches your hands/i.test(choice.h) && choice.b.some(x => /Wake as a Pale One/.test(x)), 'the player falls while infected, of anything: the canon choice, wake Pale or hand on the story');
   await page.waitForTimeout(2500); await shot('6-the-choice');
-  ok(nursed && asked && asked2 && drank && took && again,'all six treatment actions selected on the controller');
+  ok(nursed && chose && went, 'nursing, the choice to eat, and going through with it all selected on the controller');
   const st = await J(`({err:PALEBITE16.err,sick:SICK16.STATS.err||null})`);
   ok(!st.err && !st.sick && !errors.length, 'no page errors ' + JSON.stringify(st) + ' ' + errors.slice(0, 3).join(' | '));
   console.log(fails ? 'FAIL' : 'ALL PASS');

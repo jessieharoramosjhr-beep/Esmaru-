@@ -22,7 +22,7 @@
 | [docs/ENCOUNTER-MOTION.md](../../ENCOUNTER-MOTION.md) | 4050 |
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 35906 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 37044 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34139 |
@@ -30,9 +30,9 @@
 | [docs/KEILAN-CHECKER.md](../../KEILAN-CHECKER.md) | 3098 |
 | [docs/KEILAN-DICTIONARY.md](../../KEILAN-DICTIONARY.md) | 13387 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
-| [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 21655 |
+| [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 23307 |
 | [docs/LISUNA-FIRST-NIGHT.md](../../LISUNA-FIRST-NIGHT.md) | 11626 |
-| [docs/LISUNA-HANDOFF.md](../../LISUNA-HANDOFF.md) | 29313 |
+| [docs/LISUNA-HANDOFF.md](../../LISUNA-HANDOFF.md) | 29402 |
 | [docs/LISUNA-MISSION-PASS.md](../../LISUNA-MISSION-PASS.md) | 9212 |
 | [docs/LISUNA-OPEN-HANDOFF.md](../../LISUNA-OPEN-HANDOFF.md) | 39637 |
 | [docs/LISUNA-OPENING.md](../../LISUNA-OPENING.md) | 4655 |
@@ -41,7 +41,7 @@
 | [docs/LISUNA.md](../../LISUNA.md) | 9414 |
 | [docs/MATEO.md](../../MATEO.md) | 15327 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
-| [docs/PALE-BITE.md](../../PALE-BITE.md) | 10923 |
+| [docs/PALE-BITE.md](../../PALE-BITE.md) | 11519 |
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 7788 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 9680 |

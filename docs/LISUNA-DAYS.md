@@ -203,8 +203,9 @@ name. Once Mateo's clock has passed that morning (first arrival + 2 days), `quie
 day Jessie made it harder:
 - [S] "When you turn pale, that means that you did die." Turning is dying, never a change in a living person.
 - [S] "The infection should kill about 95 percent of the time."
-- [S] "They can make it if the cure give them some of their blood (which bffr will the really want to) so unless you're
-  close to them or you kill them." The cure is a bearer's blood, given by someone who loves you or taken from their body.
+- [S] The cure (Jessie, 22 Dec): "They have to eat the whole person … not just drink a little bit of blood." A bearer,
+  eaten whole and alive, before you turn (med71's own cure). An 18 Dec line recorded here as a blood cure was misread;
+  Jessie never said it, and the blood cure was removed (docs/PALE-BITE.md §1).
 - [S] "Dying with the infection should make you pale." Dying infected of anything (a fall, a blade, hunger) wakes Pale.
 
 The research, the rules and the open questions are in `docs/PALE-BITE.md`. **Status, 18 Dec 2026:** `PALEBITE16`
@@ -217,8 +218,7 @@ change the 95% roll.
 through its stages. Ralena knows (she smells the cloth), and others may find out. Lisuna can die and turn, and the
 player can help or fail to. [G] In the build: when the treeline night ends with Asha or Lisuna under the fold, 055zzzc
 calls `PALEBITE16.bite` on her ("Oswin Reed", "the path under the fold"). Lisuna's bite line hides it ("It's nothing. A goat
-caught me on the wall."). Her only way through is a bearer's blood, and the two bearers are Originals who must love her
-or be killed for it. [G] Open: an Original who rolled immune at landfall (30%) shrugs the bite off, so on some seeds
+caught me on the wall."). Her only way through is to eat a bearer, the whole person, alive, before she turns. [G] Open: an Original who rolled immune at landfall (30%) shrugs the bite off, so on some seeds
 Lisuna's bite stays a wound. Asked in `docs/PALE-BITE.md` §6.
 
 **[S] Who a bite infects: "Everyone, player too."** Villagers, crew, family and the player. A player who dies infected
@@ -239,3 +239,23 @@ of it. On the rope walk Oren talks to Oswin the whole way and ends with "I kept 
 line. In the free afternoon, places speak, but the first strand stays silent so Aulinai's body is not hinted. The lines,
 rules and next waves are in [LISUNA-MISSION-PASS.md](LISUNA-MISSION-PASS.md), and the research is in
 [ROCKSTAR-STANDARD.md](ROCKSTAR-STANDARD.md). The new lines are English stand-ins, and they need Jessie's check.
+
+## 13. Why a true name works, and only for the Keilan (Jessie, 22 Dec 2026)
+
+- [S] Jessie: "the reason that saying their names brings them back is because their names and their culture has so much
+  significance. Once the Castilians or other people start to come into the mix, saying their name isn't going to mean
+  shit because it might not have the same significance that it does in this culture."
+- [S] Canon it rests on: every Keilan has an *esen*, a true name given at their first hearth and kept inside the family.
+  "To say it aloud is to call that person home" (KEILAN72, 011). Dara saying Oswin's true name at the treeline, and a
+  loved one naming a voice at the door (033), work because of that.
+- [G] In the build (`055zzzzl-names-belong.js`, NAMES16): at a door at night, a dead settler's, Castilian's or other
+  outsider's name does nothing.
+  - With the player at the bar, the night is outlasted: "It didn't even stop to listen."
+  - Alone, the household's try fails like any failed naming, and the bar comes up.
+  - Their dead still stop once buried (033: only the unburied come back). The first time, a hint says so.
+  - Keilan dead and the Pale kin in the cast are unchanged.
+  - Test: `tests/names-belong.cjs` PASS (logic). Not yet played on the pad at a door.
+- Gap: no source on Guanche (Canarian aboriginal) naming beliefs was used. The *esen* is the game's own Keilan culture.
+- Open for Jessie: a settler who has married into a hearth, or a child born on the island to settlers, could be given an
+  *esen*. The build treats them by the dead person's own record (`isl`) for now.
+
