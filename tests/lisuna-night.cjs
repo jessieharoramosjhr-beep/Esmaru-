@@ -295,7 +295,11 @@ const server=http.createServer((req,res)=>{
     assert.equal(result.track,track?'call':undefined);
     assert.equal(result.listen,process.env.CALL?'called':'heard');
     if(process.env.JAR)assert.ok(result.waterLeft>=0&&result.waterLeft<=100);
-    const {pathLine,talk16,waterLeft,listen,sawCloth,track:trace,lamp,trust,cord,post,foldKnock,fold,account,treeline,asha,pace,strand,...first}=result;
+    // Later systems keep their own records on the same story (the encounter, open days, the unravelling, Ralena's
+    // memory and the ravine spot); the night's own choices are compared below without them.
+    const {pathLine,talk16,waterLeft,listen,sawCloth,track:trace,lamp,trust,cord,post,foldKnock,fold,account,treeline,asha,pace,strand,
+      encounter,prep16,unravel16,ralena16,supperReply16,ravine16,...first}=result;
+    if(encounter)assert.equal(encounter.complete,true,'the first landing encounter finished');
     assert.deepEqual([lamp,trust,cord,post],secret?['dark',false,'wrist','guard']:['shielded',true,'home','alone']);
     assert.deepEqual({foldKnock,fold,account,treeline,asha},secret?{foldKnock:true,fold:'kept',account:undefined,treeline:undefined,asha:lost?(track?'clear':'asha'):'safe'}:{foldKnock:false,fold:'told',account:'seen',treeline:'bowl',asha:undefined});
     assert.deepEqual(first,secret?{...(lost?{lost:true}:{}),told:false,bread:false,knocked:false,noise:1,warning:'silent'}:{told:true,bread:true,offered:true,knocked:true,noise:0,warning:'boat'});

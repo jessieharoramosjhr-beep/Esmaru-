@@ -38,7 +38,7 @@ docs/KEILAN-CHECKER.md,docs,3098,bf1b3042071aab3330358cd9308dea3eb74a2dd8
 docs/KEILAN-DICTIONARY.md,docs,13387,90f12d2552e7be4f95a7db5f0b5588376b741f73
 docs/LISUNA-DAYS.md,docs,21655,836eb8f656edbe147299ece144732d0e989ef520
 docs/LISUNA-FIRST-NIGHT.md,docs,11626,f32ad8a8a3e113da3bbd94c6c09750c2ee1cbdb8
-docs/LISUNA-HANDOFF.md,docs,27791,402f12f1aeb4c5869530048c5b07e5cf35bb3993
+docs/LISUNA-HANDOFF.md,docs,29313,6f455f26cce1175246246518d45d21b16e1de5cc
 docs/LISUNA-MISSION-PASS.md,docs,9212,e0324deab271927809610c8282c38aa22ae443a2
 docs/LISUNA-OPEN-HANDOFF.md,docs,39637,7dcdc074438bc7693a0c3610b46a2a6c496e28a4
 docs/LISUNA-OPENING.md,docs,4655,664c2e4b3e0c8f2f0cc9aca16688aaea550ae27d
@@ -536,7 +536,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,10693328,5dd3df60bd15f5d2ed2e1ee03ec92d9be5fe54ef
+game/hollow-hearth.js,game,10693751,d8bea27dad189f68281394f3f1339a36344e3052
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -788,16 +788,16 @@ qa/lisuna-talk/talk-line.png,qa,832002,75a0f341daa35bbebd63a1ec83b481a9c9ed673b
 qa/lisuna-talk/talk-prompt.png,qa,846266,b9fdc9c05a3c2102f2c2727abaf954ce2e254373
 qa/lisuna-talk/talk-resume.png,qa,888486,74813f8f22e7fd1ca439cccc082a1b167381605b
 qa/lisuna/days-attack.png,qa,809066,4de13c1f48c2f300cb05ac64f7622bd9f28d32c2
-qa/lisuna/days-dara.png,qa,899500,050b53106226092eef90ac27455c6e8f4e23e58b
-qa/lisuna/days-dawn.png,qa,827215,e0d59633f945695350d705efe3b92a4d166c7d39
-qa/lisuna/days-fold.png,qa,945444,cc8ea6161ac49bcc00b14567089f95f79ed7df86
-qa/lisuna/days-hands.png,qa,752211,f02c652f5e64e533337fdd603af8d6ef74b2362a
+qa/lisuna/days-dara.png,qa,845985,4ee6753e603a20ad1f8784c22ab7b5b2f1c61a1b
+qa/lisuna/days-dawn.png,qa,685430,825d209020310085b6c301b009d6f507b539616c
+qa/lisuna/days-fold.png,qa,759356,49f4357a0d2572351c195b49bcd6ace7b349eb3a
+qa/lisuna/days-hands.png,qa,727516,a8103ebb5200e890118706bcd090f82e35f9de4e
 qa/lisuna/days-heel.png,qa,661412,8bef48c61c234c7ed77b75104e9b739626ef6741
 qa/lisuna/days-home.png,qa,644793,360604bc06c893097aa61246e065a34cd97bff76
 qa/lisuna/days-peg.png,qa,955221,0e403a6ef2a96cc5986fd4f8b95e2dba4822dc5e
 qa/lisuna/days-spring.png,qa,947151,527536f37f242c0921d56b85a6570397f60bbf59
-qa/lisuna/days-three-nights.png,qa,600189,c475ae8565e0c410fd454559b0b69d75e05aa4b9
-qa/lisuna/days-treeline.png,qa,883827,8027d4be189772708ea19344d007ed35901e0921
+qa/lisuna/days-three-nights.png,qa,589998,6029346fc4a868965f108b856897e7433f36d994
+qa/lisuna/days-treeline.png,qa,883738,ced6fc00b1343567ba0aff398fbb072b1fd9cc70
 qa/lisuna/encounter-approach.png,qa,466467,d219b26bca7039511ef08aa8ac5a4692626deb3b
 qa/lisuna/encounter-fight.png,qa,453509,04bc5faf73a0151a189e81e9be0c3c10c0c44748
 qa/lisuna/encounter-grip.png,qa,460739,791836dedaabcbf3bfdc9833cae9f5bc90d228bb
@@ -1091,7 +1091,7 @@ source/main/055zzz9-lisuna-voice.js,source/main,8270,1e65faf453f1fa0551379adecc5
 source/main/055zzzA-title-camera.js,source/main,6645,6fe03f415ab0428c52ebd77805c6d29e361c658d
 source/main/055zzzB-first-touch.js,source/main,7461,38d4045b25f93e38d14cc05b067bd5522344fe44
 source/main/055zzza-aulinai.js,source/main,3471,55b10a72469f395548e1adf96b80f6be4c4c70d9
-source/main/055zzzb-island-night.js,source/main,42694,bc2ccc7deeb48c439948f332a37dc9010e5593ad
+source/main/055zzzb-island-night.js,source/main,43885,5c84f25b0911f33995ab2b78b083d41c6f26294e
 source/main/055zzzc-lisuna-days.js,source/main,84863,00b70eaf06d7bae3b276cfe054fe0cddeb596029
 source/main/055zzzd-the-bite.js,source/main,23698,835e231df80d571d29404f202acffee747897900
 source/main/055zzzd1-heed.js,source/main,2588,836d1316c1bb84fc51451cb77dd8c92c843e2e71
@@ -1121,6 +1121,7 @@ source/main/055zzzzb-animal-rot.js,source/main,11544,df55c369f6bfc50f9acad37f0b2
 source/main/055zzzzc-unravel.js,source/main,16905,c839a70098f0c62e074ab528a5bc33c7aeed0fb8
 source/main/055zzzzd-trade.js,source/main,11283,b494d9f129217a987dc6f960afff2aaf336e8a54
 source/main/055zzzze-autosave.js,source/main,4592,d2db11e76bd98330eaf21fcef4c599587a014c85
+source/main/055zzzzf-fallen-rest.js,source/main,6854,abe3194724ed178c704a7b0ec9ee07264c684841
 source/main/056-close-and-service-worker.js,source/main,1176,03b7836807b9ba8234001f2c1dd604fafbb1dbe0
 source/main/INDEX.md,source/main,81672,5723dc60753d7c6aecf235a79c2fcb91cd989078
 source/neighbourhood-stories.js,source,7641,45c19f35ac162149b3a17f49a7a223f733d09175
@@ -1168,6 +1169,7 @@ tests/dragon-tree.cjs,tests,6808,6f4ba372790f500b0d8bb3666121b1fa8472782a
 tests/eagle-eye.cjs,tests,13093,eac1d386fccae313fe9d8b2afa4c63a168585ab7
 tests/encounter-motion.cjs,tests,2764,67a0921e248cde21105f4d016f591ef044b82dca
 tests/encounter-pad.cjs,tests,5642,0f09e90a69bac80f47ce87bc11229a30792fa626
+tests/fallen-rest.cjs,tests,3535,aa2e018367f0d0d02ca720370f2710c596ff4375
 tests/fire-bite.cjs,tests,10085,867eb4fa8b116de7c8bd894423ba1a059898d9ed
 tests/fire-hands.cjs,tests,30677,6cf08554432aa8c6b761b724dee42c5d84b89198
 tests/fire-look.cjs,tests,10642,6ab086d3a6df40c6a4a93813fc1e9cc0a1cedf1f
@@ -1177,7 +1179,7 @@ tests/first-light-budget.cjs,tests,2028,b265b86b5eda2320aaa85c776ea9cdffb05b1c5c
 tests/first-strand.cjs,tests,1203,e477e37459ed512c08bb180bda2337e150b25858
 tests/first-touch.cjs,tests,11756,04cd94a96c4ccd632f876ae25333d7735d1867dc
 tests/fog-lite.cjs,tests,8783,29e059c42bf22ac70e8fbe03659e1330c81f4914
-tests/gravity.cjs,tests,7046,1bf11c560759204ac035cfde1db9a9c3d365b5fa
+tests/gravity.cjs,tests,7073,cfd3485ceb5b837668dae8d87c7d0d4fcc8a1999
 tests/ground-combat.cjs,tests,4229,f46d4743b49ebdd647968ca66e478dc67badb983
 tests/hair-strands.cjs,tests,8386,502224c349dc685d063fb224e444ec0809e2d2b1
 tests/heed-play.cjs,tests,7000,cb4d88913ebc5713c47932d2f3657d8db718b509
@@ -1194,9 +1196,9 @@ tests/lisuna-cinema.cjs,tests,6182,666eccb1ea3836196dc12d57b63f449e9af79f06
 tests/lisuna-days.cjs,tests,15798,ccfc203fe436d353cc4cf5d7915ec4403000086b
 tests/lisuna-film.cjs,tests,2713,847e7da561c27d62126b035d06cda6b8be0caa99
 tests/lisuna-life.cjs,tests,7882,08d53e8ad1faeebd4b157ee90ae367027a192fd4
-tests/lisuna-night.cjs,tests,22503,b38ce257f5322392ab10044afecce2411af4b607
+tests/lisuna-night.cjs,tests,24028,d34ee91c81be3c89cda78a38288bf837465a9cb4
 tests/lisuna-opening-voice.cjs,tests,5954,833a92ccc7becb58867ce98b54d8855ed580c58a
-tests/lisuna-reactions.cjs,tests,3101,7771ca6de81f6f2c5345bf00a95978a9434f52d4
+tests/lisuna-reactions.cjs,tests,3238,5b7f285c758c9602cf08881a8eae2a971954d1ff
 tests/lisuna-route.cjs,tests,4708,f6d223c78a30f07085f49ab4f71bb2d40720c461
 tests/lisuna-shore.cjs,tests,3544,a5ffd5dc2b871398271af944d896746155d35dc3
 tests/lisuna-talk-play.cjs,tests,9212,813c4a767ab7b728771f53e2fa9f32ac54fe4408

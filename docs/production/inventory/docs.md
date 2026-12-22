@@ -31,7 +31,7 @@
 | [docs/KEILAN-DICTIONARY.md](../../KEILAN-DICTIONARY.md) | 13387 |
 | [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 21655 |
 | [docs/LISUNA-FIRST-NIGHT.md](../../LISUNA-FIRST-NIGHT.md) | 11626 |
-| [docs/LISUNA-HANDOFF.md](../../LISUNA-HANDOFF.md) | 27791 |
+| [docs/LISUNA-HANDOFF.md](../../LISUNA-HANDOFF.md) | 29313 |
 | [docs/LISUNA-MISSION-PASS.md](../../LISUNA-MISSION-PASS.md) | 9212 |
 | [docs/LISUNA-OPEN-HANDOFF.md](../../LISUNA-OPEN-HANDOFF.md) | 39637 |
 | [docs/LISUNA-OPENING.md](../../LISUNA-OPENING.md) | 4655 |

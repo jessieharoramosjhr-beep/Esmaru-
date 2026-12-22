@@ -193,7 +193,7 @@
 | [source/main/055zzzA-title-camera.js](../../../source/main/055zzzA-title-camera.js) | 6645 |
 | [source/main/055zzzB-first-touch.js](../../../source/main/055zzzB-first-touch.js) | 7461 |
 | [source/main/055zzza-aulinai.js](../../../source/main/055zzza-aulinai.js) | 3471 |
-| [source/main/055zzzb-island-night.js](../../../source/main/055zzzb-island-night.js) | 42694 |
+| [source/main/055zzzb-island-night.js](../../../source/main/055zzzb-island-night.js) | 43885 |
 | [source/main/055zzzc-lisuna-days.js](../../../source/main/055zzzc-lisuna-days.js) | 84863 |
 | [source/main/055zzzd-the-bite.js](../../../source/main/055zzzd-the-bite.js) | 23698 |
 | [source/main/055zzzd1-heed.js](../../../source/main/055zzzd1-heed.js) | 2588 |
@@ -223,5 +223,6 @@
 | [source/main/055zzzzc-unravel.js](../../../source/main/055zzzzc-unravel.js) | 16905 |
 | [source/main/055zzzzd-trade.js](../../../source/main/055zzzzd-trade.js) | 11283 |
 | [source/main/055zzzze-autosave.js](../../../source/main/055zzzze-autosave.js) | 4592 |
+| [source/main/055zzzzf-fallen-rest.js](../../../source/main/055zzzzf-fallen-rest.js) | 6854 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
 | [source/main/INDEX.md](../../../source/main/INDEX.md) | 81672 |

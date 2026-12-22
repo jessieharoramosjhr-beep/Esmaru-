@@ -4,6 +4,34 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Bugs fixed 22 Dec (Jessie: "If you notice any bugs, even if it's not something that you did, still fix it")
+
+- **Aulinai lost in the ravine chase** while Lisuna followed the marker (055zzzb). Fixed and committed in 88743cd;
+  details in docs/LISUNA-HANDOFF.md, "Aulinai was lost while Lisuna followed".
+- **Stale tests** after open days, the encounter and the unravelling (lisuna-night, gravity, lisuna-reactions): updated
+  in 88743cd. lisuna-night now also leaves out the newer story records (encounter, prep16, unravel16, ralena16,
+  supperReply16, ravine16) from its comparison of the night's own choices, and checks the encounter finished.
+- **Dark bars floating across the treeline** (qa/lisuna/days-treeline.png, seed 501758608, DAYS_FIXTURE=1): fallen
+  dead trees (plant life 054, mesh fall11) were one level log as long as the tree was tall, kept at the stump's height
+  for its whole length. On a slope a 20.6 m trunk hung over a hollow at Lisuna's eye height. New module
+  `source/main/055zzzzf-fallen-rest.js` (FALLEN16) turns each trunk to the direction where it rests (16 tried) and shows
+  only the part that rests where none holds it all; trunk and shadow (l116Add) agree. Research and gaps: docs/PLANTS.md,
+  "Fallen trunks lie on the ground". Test: tests/fallen-rest.cjs PASS.
+  - How it was found, for the next bug like it: the fog, both shadow maps, the worn-path map, the G119 ground and a stale
+    chunk mesh were each ruled out by switching them off in the same frame. What settled it: drawing the frame in the
+    terrain's position-debug colours (`window.__dbgP=1`; the bar stayed dark, so it was not ground), then reading the bar
+    pixel back after every draw call of one frame (the scene draws into an off-screen target first: read that, not the
+    screen), which named the 60-vertex instanced mesh drawn by `drawTreesI` → `ib82Flush`.
+  - Not done: a trunk cannot tilt down a slope (the instanced shaders take only a yaw), and the broken-off part is not
+    drawn lower down.
+- **Verification:** tests/fallen-rest.cjs PASS. tests/lisuna-night.cjs on seed 501758608 with DAYS_FIXTURE=1
+  DAYS_SHOTS=1: "PASS Xbox supper to canoe" (the hunt16 walk and the encounter pad included), no page errors; the new
+  qa/lisuna/days-treeline.png has no bars (looked at). Not rerun this round: story, eagle-eye, smooth-frame,
+  dragon-tree, DEVICE=iphone, and PART=wave LEAD=1 (Aulinai's lead) in lisuna-cinema-play.
+- **Found, not fixed yet:** in qa/lisuna/days-dawn.png ("Before first light") the story camera stands inside a young
+  palm's crown; its fronds sway across the middle of the shot and hide Oren and the fold. The camera picks its spot
+  without checking plants (houses only).
+
 Jessie asked for three things on 21 Dec, all to be worked on at the same time:
 
 ## 1. Hunting (source/main/055zzzy-open-hunt.js, HH.openHunt16): wired; PART=stones gets as far as the delivery

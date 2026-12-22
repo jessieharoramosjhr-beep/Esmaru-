@@ -152,6 +152,37 @@ The save field is `plantLife11`. It is optional. An old save has no such field a
 
 The shader amplitudes are not field measurements. They are chosen so a dragon tree reads as stiff, a palm as a crown of fronds, a pine as needles in a gust, and a cardón as still, using the forms in those sources and in the meshes already in the game (flora v119, “drawn from life”).
 
+## Fallen trunks lie on the ground (22 Dec, 055zzzzf FALLEN16)
+
+A dead tree that has fallen (phase `fallen`, mesh `fall11`) was one straight, level log, as long as the tree was tall,
+kept at its stump's height for its whole length. On a slope the far end hung in the air. In Lisuna's treeline scene
+(seed 501758608) a 20.6 m trunk ran out level over a hollow at eye height and read as a dark bar floating across the
+valley; a second one further off made a paler bar.
+
+What the real thing does:
+- [S] A trunk on flat ground touches the soil along its whole length. On steep or rough ground it touches only in places,
+  across or along the contour (USDA Forest Service, Pacific Northwest Research Station, GTR-164).
+  https://www.fs.usda.gov/pnw/pubs/gtr164.pdf
+- [S] Logs settle into the soil under their own weight before they decay much, gaining ground contact ("Surface Covering of Downed
+  Logs: Drivers of a Neglected Process in Dead Wood Ecology"). https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2951364/
+- [S] Logs slide on very steep slopes, above about 35 degrees, mostly when wet (deadwood hazard modelling, Natural
+  Hazards and Earth System Sciences 26, 4843, 2026).
+  https://nhess.copernicus.org/articles/26/4843/2026/nhess-26-4843-2026.pdf
+
+What the game does now:
+- [G] Each fallen trunk tries the 16 directions around the one it fell in, nearest first, and lies along the one where it
+  rests longest. On a slope that usually means across it, along the contour.
+- [G] A trunk may bridge a dip between two supports (up to 6 m with up to 1.2 m of air under it) and keep a free end of up
+  to 2.5 m. Up to a quarter of its thickness of air (0.15 to 0.4 m) still counts as lying on the ground.
+- [G] Where no direction lets the whole trunk rest, only the part that rests is shown, as if it broke where it hit.
+  A trunk that meets a bank stops against it.
+- The drawn trunk and its shadow share the same direction and length.
+
+Gaps: no source found for where a falling trunk breaks on uneven ground, or for how often trunks end up across the slope
+rather than down it. The instanced shaders take only a yaw, so a trunk cannot tilt down a slope; the broken-off part is not
+drawn lying lower down. Tested by `tests/fallen-rest.cjs` (fake terrain) and the treeline shot in
+`tests/lisuna-night.cjs` (`qa/lisuna/days-treeline.png`).
+
 ## Known limits
 
 - Seedlings are scaled adult meshes. A dragon seedling has a forked crown too early. A palm seedling has a trunk too early.
