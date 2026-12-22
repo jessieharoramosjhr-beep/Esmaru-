@@ -18,6 +18,23 @@ The code is `source/main/055l-two-women.js`.
 - **Where they grew up:** In the lord's kitchen on Lanzarote, with other island captives. Then they were sold on to Seville.
 - **Why they are on the boat:** The founder bought them in Seville as interpreters ("islanders") without knowing which island they were from. They realise it's home the first time they hear the Keilan speak.
 
+### Hesa is autistic (Jessie, 22 Dec 2026)
+She is the older sister. Nobody in the story has a word for it. Jessie reviews how she is written.
+
+How to write and play her **[G]**:
+- She says exactly what she means and answers the question that was asked. Lying is hard, and she has to practise it.
+- She watches hands and mouths more than eyes. She prepares lines and puts things in order.
+- She dislikes a touch she did not expect, a rough coat that smells, and sudden noise.
+- She hums or taps the song, two steps out and one step home, to steady herself.
+- She feels a great deal and often shows it later, alone. She is not cold.
+- The crew call her odd. Gil takes her stillness for calm. Tavi has always understood her.
+- Her careful listening also comes from fourteen years of captivity. Captivity did not cause her autism.
+- She is not a puzzle, a genius or a truth machine, and being autistic is not the sad part of her story.
+
+**Gap:** no sources on autism have been looked up for this yet.
+
+**Her fate (Jessie, 22 Dec):** enslaved, she dies; freed, she is forced to marry Gil.
+
 ### Why from this island, not another
 
 First I made them from another island (Gran Canaria) whose tongue is a cousin of Keilan. Then Jessie asked for the Keilan to recognise them as cousins. That only works if the families were in contact. The evidence says they weren't:

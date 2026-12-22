@@ -42,10 +42,8 @@ Fray Tomás is the man in our company who says it, and the others find him tirin
 
 ## 3. The mission: Gil takes Tavi back [G beats; the event is Jessie's]
 
-**Why he wants her.** It depends on how Hesa's story ended:
-- *Hesa was forced to marry him:* Tavi is what keeps Hesa from running. "With the little one here, this one won't go
-  over the side."
-- *Hesa died escaping:* he paid for a wife and has none, and he blames the people who opened the door to her sister.
+**Why he wants her.** On the freed route Hesa is always forced to marry him (Jessie, 22 Dec). Tavi is what keeps Hesa from running. "With the little one here, this one won't go
+over the side."
 
 **Why he needs Mateo.** Gil bought Hesa. Mateo bought Tavi. "She's yours. You paid. Who's going to say anything if a man
 goes to fetch what he paid for?" The kindest thing Mateo ever did is the excuse. There is a letter of freedom; Gil knows
@@ -59,8 +57,10 @@ The beats are in the script. In short:
   believes: he left, he was taken, he was murdered, or Mateo did it. Done carefully, nobody ever knows and nothing brings it
   back later.
 
-**Killing Gil is not the way out of the theme [G].** If his axe is left behind, the camp blames the Keilan, and Mateo has to
-speak or keep quiet once more. It also ends the best help in the game, and nobody is left who knows his name.
+**Mateo and Gil.** Jessie, 22 Dec: there is "no actual closeness" between Mateo and Gil; "they bond over cruelty." Gil thinks they are friends. He reminds Mateo of the man who brought him up, "so he loves and hates him." Neither the player nor Mateo should mourn him.
+
+**Killing Gil is not the way out of the theme.** If his axe is left behind, the camp blames the Keilan, and Mateo has to
+speak or keep quiet once more. Approved by Jessie and scripted: [Four Men](../scripts/mateo/ash-vale/four-men/README.md), plan in [SOMEBODY-UP-THE-SLOPE.md](SOMEBODY-UP-THE-SLOPE.md). It also ends the best help in the game, and nobody is left who knows his name.
 
 **It fits what is built.** `055zzf` keeps and decays bodies; carrying, digging and witnesses exist; the event where Gil sells
 the name (`030`, `st115GilTick`) looks for a living Gil. The heir's scene with Gil must also check that he is alive.
@@ -78,6 +78,8 @@ then, that needs Jessie's decision first.
   is that behind you?"
 
 ## 5. The road out: leaving his people [Jessie's direction; G steps]
+
+**It closes for good if Mateo kills Tobin himself** (Jessie, 22 Dec).
 
 He does not join by being kind while living in camp. He leaves.
 

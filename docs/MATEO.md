@@ -64,6 +64,10 @@ open questions are listed in §9; nothing there is settled here.
     The heir can pay (up to 40 coins), promise, or refuse: "Then I am a free man with a story. Ships carry letters."
   - If Gil sold the name in the founder's time, that scene does not appear.
 
+- **What they are to each other** (Jessie, 22 Dec): there is "no actual closeness" between Mateo and Gil; "they bond over cruelty." Gil thinks they are friends. He reminds Mateo of the man who brought him up, "so he loves and hates him." Mateo "was friendly cause he knew his secret but that's it."
+  - **[G]** That man is Fernando Arnal: the stool by the fire, the supper kept for him, then the purse. Gil has never heard of him. Fernando's fate stays reserved.
+- **Hesa's fate** (Jessie, 22 Dec): enslaved, she dies; freed, she is forced to marry Gil. When and how she dies is open. The built Dark Path bargain, where a held Hesa can marry Mateo, does not fit this and needs a decision.
+- **If he kills Gil and leaves the axe** the camp blames the Keilan: [Four Men](scripts/mateo/ash-vale/four-men/README.md), script only. If Mateo kills Tobin, he can never join the Keilan (Jessie).
 - **Gil and Hesa** (Jessie, 22 Dec; script only, not built): on the freed route Gil is forcing Hesa to marry him. Mateo
   knows and says nothing because Gil "is also keeping some secrets for him."
   - **The purchase** (Jessie): "When they bought those women, Mateo did want to help them, but Gil had other intentions."

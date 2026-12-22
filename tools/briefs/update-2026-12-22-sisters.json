@@ -40,7 +40,7 @@
     ],
     [
      "Mateo can kill Gil",
-     "Jessie, 22 December: he does not have to be compliant. He can kill Gil to keep his name and hide the body before the crew finds out. “If you do it sneaky enough, like nobody will know at all.” How the player plays decides what the camp believes. Proposed: if Gil’s axe is left behind, they blame the Keilan, and Mateo must speak or stay quiet."
+     "Jessie, 22 December: he does not have to be compliant. He can kill Gil to keep his name and hide the body before the crew finds out. “If you do it sneaky enough, like nobody will know at all.” How the player plays decides what the camp believes. If Gil’s axe is left behind, they blame the Keilan (approved)."
     ],
     [
      "Cut: marrying them for love",
@@ -52,7 +52,19 @@
     ],
     [
      "Still open",
-     "Whether Gil gives up the name at once or holds it over Mateo; what decides whether Hesa dies or is married to him; whether helping always saves her."
+     "Whether Gil gives up the name at once or holds it over Mateo; when and how an enslaved Hesa dies, since the built Dark Path bargain marriage does not fit that; what owning up costs Mateo."
+    ],
+    [
+     "What Mateo and Gil are",
+     "No real closeness: they bond over cruelty. Gil thinks they are friends. Mateo is friendly because Gil knows his secret, and Gil reminds him of the man who brought him up, so he loves him and hates him (Jessie)."
+    ],
+    [
+     "Hesa",
+     "She is autistic (Jessie). If she is enslaved she dies; if she is freed she is forced to marry Gil. How to write her: docs/research/two-sisters.md."
+    ],
+    [
+     "Four Men",
+     "Script only. The camp comes for revenge for Gil. The village runs to its homes, Mira comes out alone to face the armed men, and they take Tobin, who is innocent. Mateo can go along and even kill him, object and be ignored, own up, free him, or tell a better story. If he kills Tobin he can never join the Keilan. docs/scripts/mateo/ash-vale/four-men/."
     ],
     [
      "Status",
@@ -88,6 +100,10 @@
      "The player leads up the slope, calls Tavi out, ties her on his own button and carries her down. A second “No” refuses. Killing Gil is never prompted; the player then has until first light to hide him, clean up and take his things. Everything that exposes him can be seen and prevented. No morality meter. docs/scripts/mateo/ash-vale/what-you-paid-for/."
     ],
     [
+     "Scripted: Four Men",
+     "Villagers use the existing flee behaviour to run home and bar their doors. Then a confrontation the player can step into, a search, one night with four unmarked roads, and a morning. Saying “we’re going too far” changes nothing by itself. Taking the rope is one held press. docs/scripts/mateo/ash-vale/four-men/."
+    ],
+    [
      "Status",
      "Script only, waiting for Jessie to read it. Not built. docs/scripts/lisuna/day-02/the-sisters-free-on-paper/."
     ]
@@ -113,6 +129,10 @@
      "All Castilian except one Keilan word Soren says asleep: a small word for a small girl, not chosen yet. Gil’s last words are “Mateo. Soy yo.” Needs a native read."
     ],
     [
+     "Four Men",
+     "Mira speaks Castilian and never carries a lie without saying it is one. Tobin has a few words of builder’s Castilian. Jessie’s “speaks English” is Castilian in the game. Keilan pending; needs a native read."
+    ],
+    [
      "Status",
      "Script only, waiting for Jessie to read it. Not built. docs/scripts/lisuna/day-02/the-sisters-free-on-paper/."
     ]
@@ -134,6 +154,10 @@
      "No score at the rope or in the killing. Gil hums a tune going up and coming down; if he dies it never plays again. Breakfast keeps the ordinary camp music."
     ],
     [
+     "Four Men",
+     "No score when the village runs: feet, doors, a pot rolling, silence. None for the confession or the rope."
+    ],
+    [
      "Status",
      "Script only, waiting for Jessie to read it. Not built. docs/scripts/lisuna/day-02/the-sisters-free-on-paper/."
     ]
@@ -153,6 +177,10 @@
     [
      "What You Paid For",
      "New props: a door bar, one bowl then two, Gil’s lantern on its side still lit, his axe and tied bag. New poses: shoes in hand, the wrist tie, the bite, Hesa holding out a wet cloth. Kept short and never glamorous."
+    ],
+    [
+     "Four Men",
+     "An empty village with one man in front of a door; one unarmed woman facing four armed men; dust in a bar of sunlight. No body is shown for effect."
     ],
     [
      "Status",
@@ -182,6 +210,10 @@
     [
      "Changed in the game",
      "055l-two-women.js: marriage for love removed, and the ordinary flirt, court and propose menus no longer work on either sister. tests/sisters-story.cjs passes on both paths. Its later steps (plans and wages) sometimes failed in earlier runs, with and without this change; cause not found. What You Paid For is script only. docs/scripts/mateo/ash-vale/what-you-paid-for/."
+    ],
+    [
+     "Third and fourth scripts",
+     "What You Paid For and Four Men. Four Men depends on the first and reuses scapegoat72 and markMissing71 in 011. No code changed in this round. docs/scripts/mateo/ash-vale/four-men/."
     ],
     [
      "Status",

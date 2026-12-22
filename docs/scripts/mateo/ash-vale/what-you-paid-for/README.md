@@ -24,13 +24,18 @@ How the killing ends depends on how it was played: nobody ever knows · the Keil
 4. If he cuts her loose, Arkaitz is on the path and she is caught anyway, unless he deals with Gil.
 5. The friar asking what to write.
 6. Gil's last words: "Mateo. It's me."
-7. If Hesa is alive she packs Gil's bag, wipes Mateo's hands and says "I was asleep."
-8. If Gil's axe is left behind, the camp blames the Keilan and Mateo has to speak or stay quiet.
+7. Hesa packs Gil's bag, wipes Mateo's hands and says "I was asleep."
+8. *Approved 22 Dec:* if Gil's axe is left behind, the camp blames the Keilan. It leads to [Four Men](../four-men/README.md).
 9. The next ship is the deadline for getting Tavi back.
+10. The joke about the bowl, and the bread Gil packed for Mateo.
+
+## Decided
+
+- On the freed route Hesa is alive and forced to marry Gil. If she is enslaved, she dies (Jessie, 22 Dec).
+- Jessie, 22 Dec: there is "no actual closeness" between Mateo and Gil; "they bond over cruelty." Gil thinks they are friends. He reminds Mateo of the man who brought him up, "so he loves and hates him."
 
 ## Open
 
-- What decides whether Hesa died or was forced to marry him.
 - Whether Tavi is visibly pregnant by then. If she is, the carry has to be rewritten.
 - The rescue mission is not written.
 - Keilan approval, a native read of the Castilian, and a reader from the Canary Islands.

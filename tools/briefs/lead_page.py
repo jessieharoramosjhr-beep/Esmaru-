@@ -105,7 +105,7 @@ def update_docx(upd, name, b):
     body = next(p for p in P[:20] if p.style.name == 'Normal' and p._p.find(qn('w:pPr')) is not None and not (p.runs and p.runs[0].bold))
     # The note is a text paragraph, never a picture (both fixes from the 22 Dec sessions, kept together).
     words = lambda p: p._p.find('.//' + qn('w:drawing')) is None and any(r.text.strip() for r in p.runs)
-    note = next(p for p in P[:30] if p.style.name == 'Normal' and p._p.find(qn('w:pPr')) is None and p.runs and not p.runs[0].bold and words(p))
+    note = next(p for p in P[:80] if p.style.name == 'Normal' and p._p.find(qn('w:pPr')) is None and p.runs and not p.runs[0].bold and words(p))
 
     def clone(tpl, text):
         el = copy.deepcopy(tpl._p)

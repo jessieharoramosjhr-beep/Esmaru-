@@ -18,6 +18,10 @@ Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this 
 - **Companion script, 22 Dec, not built:** [What Did He Say](scripts/mateo/voyage/what-did-he-say/README.md), the same silence from Mateo's side on the voyage. Its README lists what needs approval.
 - **What follows (Jessie, 22 Dec), planned, not built:** Gil kidnaps Tavi after she gets home. [plans/MATEO-TWO-ROADS.md](plans/MATEO-TWO-ROADS.md).
 - **Done (22 Dec):** Mateo can no longer court or marry Hesa or Tavi for love (`055l-two-women.js`; Jessie: “cut it”). Old saves keep an existing marriage. The Dark Path bargain is unchanged.
+- **Decision (Jessie, 22 Dec), Hesa's fate:** enslaved, she dies; freed, she is forced to marry Gil. This replaces “keep Hesa's fate open” below. When and how she dies is open, and the built Dark Path bargain marriage conflicts with it.
+- **Decision (Jessie, 22 Dec):** Hesa is autistic. How to write her: [research/two-sisters.md](research/two-sisters.md).
+- **Decision (Jessie, 22 Dec):** there is "no actual closeness" between Mateo and Gil; "they bond over cruelty." Gil thinks they are friends. He reminds Mateo of the man who brought him up, "so he loves and hates him."
+- **After that:** [Four Men](scripts/mateo/ash-vale/four-men/README.md), where the camp blames the Keilan for Gil. Not built.
 - **Next script:** [What You Paid For](scripts/mateo/ash-vale/what-you-paid-for/README.md), where Gil wants Tavi back. Not built.
 - **Tests (22 Dec, the cut marriage):** the new courting check in `tests/sisters-story.cjs` passes. On the merged build the whole test passes on First Light and on The Dark Path. Earlier First Light runs, with and without this change, sometimes stopped later, at the plans and wages; cause not found. Also passing: story, sisters-ask, kill-memory, dragon-tree, smooth-frame, eagle-eye.
 - **Scripts:** the Word document was rendered and looked at.
