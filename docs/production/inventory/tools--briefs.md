@@ -4,5 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [tools/briefs/lead_page.py](../../../tools/briefs/lead_page.py) | 8337 |
+| [tools/briefs/lead_page.py](../../../tools/briefs/lead_page.py) | 8778 |
+| [tools/briefs/update-2026-12-22-sisters.json](../../../tools/briefs/update-2026-12-22-sisters.json) | 9972 |
 | [tools/briefs/update-2026-12-22.json](../../../tools/briefs/update-2026-12-22.json) | 14214 |
+| [tools/briefs/update-2026-12-22b.json](../../../tools/briefs/update-2026-12-22b.json) | 7863 |

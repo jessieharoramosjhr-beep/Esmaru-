@@ -39,7 +39,7 @@ HH.openDays16=(()=>{
       const choices=[['Keep walking',back]];
       if(!hunt&&!ready())choices.push(['Wait until '+when,()=>{wait(hour);back()}]);
       if(!hunt&&!night&&!ctx.story.wood?.terminalReason&&!sisters())choices.push(['Wait until 15:00',()=>{wait(15);back()}]);
-      if(!ready()||hunt)choices.push(['Sleep until morning',()=>{wait(night?7.5:6,true);back()}]);
+      if(!ready()||hunt)choices.push(['Sleep until morning',()=>{wait(night?7.5:6,true);if(!HH.killMemory16?.night(ctx,p,back))back()}]);   // what she killed comes back first (055zzzzn)
       if(watch&&!p.flags.skipWatch)choices.push(p.route==='watch'?['Leave the watch',()=>{p.route='';back()}]:['Watch the ship from the cliff',()=>{p.route='watch';back()}]);
       if(!hunt&&!night&&!p.flags.ground&&p.tod<.6)choices.push(['Grind grain with Mother',()=>{p.route='mill';back()}]);
       party?.menu(choices,back);
@@ -72,6 +72,7 @@ HH.openDays16=(()=>{
       leg.target=null;
       if(busy){watch?.stop();return}
       p.tod=(p.tod+dt/(60*S.dayLen))%1;leg.tod=p.tod;
+      HH.killMemory16?.tick(dt);   // her kills are recorded as they happen (055zzzzn)
       body?.tick(dt,leg,whistle?.fighting()?'fight':goats?.herd?'herd':quarry?.carrying?'carry':'');
       const minute=Math.floor(time()*60);
       const open=ready(),near=Math.hypot(P.x-dest.x,P.z-dest.z)<2.65&&Math.abs(P.y-dest.y)<2.2;

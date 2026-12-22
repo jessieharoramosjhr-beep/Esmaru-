@@ -143,6 +143,10 @@
 | [qa/lisuna-cinema/cine-strand.png](../../../qa/lisuna-cinema/cine-strand.png) | 500412 |
 | [qa/lisuna-cinema/cine-yank.png](../../../qa/lisuna-cinema/cine-yank.png) | 775640 |
 | [qa/lisuna-cinema/cliff-watch.png](../../../qa/lisuna-cinema/cliff-watch.png) | 511675 |
+| [qa/lisuna-cinema/dream-awake.png](../../../qa/lisuna-cinema/dream-awake.png) | 726374 |
+| [qa/lisuna-cinema/dream-eyes.png](../../../qa/lisuna-cinema/dream-eyes.png) | 840851 |
+| [qa/lisuna-cinema/dream-hotspot.png](../../../qa/lisuna-cinema/dream-hotspot.png) | 937703 |
+| [qa/lisuna-cinema/dream-outside.png](../../../qa/lisuna-cinema/dream-outside.png) | 808867 |
 | [qa/lisuna-cinema/hands-ash-clear.png](../../../qa/lisuna-cinema/hands-ash-clear.png) | 428458 |
 | [qa/lisuna-cinema/hands-ash.png](../../../qa/lisuna-cinema/hands-ash.png) | 436602 |
 | [qa/lisuna-cinema/hands-bowl.png](../../../qa/lisuna-cinema/hands-bowl.png) | 801782 |

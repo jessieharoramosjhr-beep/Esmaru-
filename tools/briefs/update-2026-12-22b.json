@@ -1,0 +1,77 @@
+{
+  "label": "E S M A R U   /   22 DECEMBER 2026   •   KILL MEMORIES",
+  "footer": "Current direction   /   Earlier editions follow for reference",
+  "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+  "briefs": {
+    "Esmaru-v1.10-Game-Bible.docx": {
+      "title": "Every kill comes back",
+      "sections": [
+        ["What Jessie asked", "Every kill Lisuna makes comes back in her dreams, the animals too, from the very first. At the start she is innocent and could not kill even an animal unless the player made her do it. The dreams twist over time, and as she loses herself the way she dreams changes, but she never stops dreaming about it."],
+        ["How it plays", "The next time she sleeps after a kill, it comes back the way it happened, through her own eyes. It is broken into pieces, and the worst second comes three times. One sound stays loud (their cry, the bleat, the stone) and everything else is muffled, with the colour drained and the edges dark. She wakes with a thought, and the broken night costs her focus."],
+        ["It twists", "On the first night it is the event as it was. From the second night the pieces come out of order. From the third night, the dead turn to look at her in the worst second."],
+        ["As she loses herself", "Up to Kosvu: her own eyes, three repeats, and she wakes with a whimper. Humen: shorter, with the view drifting back over her shoulder. Silvu: from outside and above, the way a guirre sees it, once, and she wakes without a sound. Olsamel and Loska: from outside, in plain colour and sound, with nothing flinching. It still comes every night."],
+        ["By day", "A night or more later, back at the place, she gets a flash of it: the dark edges, the drained colour, the one sound and her thought (“Here. I held it down here.”, and later, flatly, “This is where it happened.”)."],
+        ["Lines to approve", "Her waking thoughts and day-flash lines were written by Claude and are marked as guesses until Jessie approves or replaces them. The research and the whole design are in docs/KILL-MEMORY.md."]
+      ],
+      "closing": "This page leads the Bible. The pages that follow are earlier editions; where they differ, this page governs. Sources: docs/KILL-MEMORY.md."
+    },
+    "Esmaru-v1.10-Reference-Art-Brief.docx": {
+      "title": "How a kill memory looks",
+      "sections": [
+        ["Not a video", "The game keeps what happened: where she stood and looked, where they were, and when they fell. It replays that on the cinema cast, so the memory can be seen through her eyes or from outside."],
+        ["The look", "The colour is drained, more as she goes colder. The edges are dark, each piece ends on a hard cut, and the view pushes in on the worst second. The colder stages watch from outside and above. Phones keep the dark edges but skip the full-screen colour filter (the frame rules)."],
+        ["Bodies", "A goat lies on its side and a person lies on the ground. From the third night the dead turn to her. A small lizard model was made for the dream."]
+      ]
+    },
+    "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+      "title": "Sleep, a dream, and what it costs",
+      "sections": [
+        ["When it plays", "Plans (D-pad down), then “Sleep until morning” on any open day: if she has killed, a dream plays before the morning. On the third morning, if she did not sleep that night, it plays before she sits on the step. A ends the waking card (“Get up.”)."],
+        ["What it costs", "Focus after the night: −25 while she is innocent, −15 at Humen, −8 when colder. She still sleeps and rests."],
+        ["Which kill", "First the oldest she has not dreamt yet. After that, people come before animals, and the kills dreamt least come first."],
+        ["By day", "Coming within about 4.5 m of where she killed, a night or more later, brings a short flash and a rumble on the pad, once per place per night."],
+        ["What counts", "Goats, kids and lizards she kills on the hunt, and anyone or anything she kills in a fight. A lamed goat that gets away is not dreamt, because she did not see it die."]
+      ]
+    },
+    "Esmaru-v1.10-Language-Brief.pdf": {
+      "title": "Kill memories: no new Keilan",
+      "sections": [
+        ["Her thoughts", "Her waking lines and day flashes are her thoughts, written in English like her other thoughts on screen."],
+        ["The one sound", "A person's cry in the dream is the first 1.8 seconds of the recorded eaten-alive screams. That part is wordless, so a Castilian is never given Keilan words. The woman's take only says “Ne remus” after 2.8 s, which the dream cuts off."]
+      ]
+    },
+    "Esmaru-v1.10-Music-Brief.pdf": {
+      "title": "The dream has no score",
+      "sections": [
+        ["No score", "The score goes silent for the dream (“Asleep”) and the waking card (“Awake”), as it does for the morning on the step."],
+        ["One sound loud", "Everything in the game's mix is muffled (a low-pass at about 620 Hz), while the one sound (their cry, the bleat or the stone) plays past it at full level. From Olsamel on, nothing is muffled."],
+        ["Waking", "While she is innocent she wakes with a whimper: lisuna_hurt_severe_01, filed as the overwhelming-fear take. There is no take recorded for waking itself."]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "Built on 22 December: kill memories",
+      "sections": [
+        ["Module", "055zzzzn-kill-memory.js (HH.killMemory16). It records her pose and up to six nearby living things at 10 Hz in typed rings holding 8 s, choosing which things every 0.5 s. A kill copies the 6 s before and the 1.5 s after into the save."],
+        ["Hooks", "Kills come from the hunt's record (055zzzy) and from combat:kill with her as the attacker. Recording runs from the open days' tick (055zzzp), because her act runs on the island's own loop, not the game tick. A kill in a scripted scene is kept at once, without a run-up. Nights: “Sleep until morning” in 055zzzp, and the third morning in 055zzzc. The stage comes from UNRAVEL16, and 055zzzzj keeps the score silent for Asleep and Awake."],
+        ["Save", "An optional story.mem16 {list, nights, next, leg, third}. At most 24 memories keep their frames, and people keep theirs longest. Old saves load with no memories."],
+        ["Fixed on the way", "The dark edges have to sit inside her act's modal dialog (#secondKnock), which is in the browser's top layer. Animals now stand on the ground they were on, the canvas filter is re-applied while she dreams, and a memory that loses its frames past the cap no longer keeps a stale cached copy."],
+        ["Tests", "tests/kill-memory.cjs (logic) and PART=dream in tests/lisuna-cinema-play.cjs: stone and finish a goat on the pad, sleep, the dream through her eyes, waking, the focus cost, the day flash, then a colder dream from outside. Both pass with no page errors."],
+        ["Not covered yet", "Sleep in the main game after her act (SLEEP65) does not play dreams yet."]
+      ]
+    },
+    "Esmaru-v1.10-Mainland-Peoples-Brief.pdf": {
+      "title": "Kill memories include Castilians",
+      "sections": [
+        ["Anyone she kills", "A Castilian she kills comes back in her dreams like anyone else. The cry in the dream is wordless, so it never puts words of the wrong language in their mouths."]
+      ]
+    },
+    "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+      "title": "22 December: kill memories",
+      "images": [
+        ["qa/lisuna-cinema/dream-hotspot.png", "The worst second, through her eyes (innocent)"],
+        ["qa/lisuna-cinema/dream-outside.png", "Silvu: a dream from outside and above"],
+        ["qa/lisuna-cinema/dream-awake.png", "Awake: her thought, and the night's cost"]
+      ]
+    }
+  }
+}

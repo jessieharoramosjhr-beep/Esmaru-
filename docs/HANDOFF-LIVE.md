@@ -4,13 +4,23 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
-## Kill memories, 22 Dec: DESIGN AGREED, BUILDING (docs/KILL-MEMORY.md)
+## Kill memories, 22 Dec: BUILT AND TESTED (docs/KILL-MEMORY.md)
 - Jessie: every kill comes back in Lisuna's dreams, animals too, from the start; the dreams twist and turn colder as she
   loses herself, but never stop. Plus: broken pieces, one loud sound, her eyes then outside, day flashes, lost rest.
-- Research and the build plan are in docs/KILL-MEMORY.md. Module to come: `055zzzzn-kill-memory.js` (KILLMEM16).
-- Also approved the same day, queued after it (tasks "Days 1-8"): the free afternoon's places speak; her body in first
-  person; whistles heard everywhere; water and wild food; the night (bite dream, Ralena's hum); trade up close; the
-  watch at the landing (Tavi and Hesa); the shepherd's pole in the three days.
+- Module `source/main/055zzzzn-kill-memory.js` (HH.killMemory16). Hooks added: 055zzzp (recorder tick in the open days;
+  "Sleep until morning" plays a dream first), 055zzzc `quiet()` (third morning, if no sleep that night), 055zzzzj (score
+  silent for "Asleep" and "Awake"). Everything else is in the module; the as-built detail is in docs/KILL-MEMORY.md.
+- Tests: `node tests/kill-memory.cjs` PASS; `ISLAND_SEED=905357006 FULL=0 PART=dream node tests/lisuna-cinema-play.cjs`
+  PASS (goat stoned and finished on the pad, sleep, dream through her eyes, wake line, focus −25, the day flash, then a
+  person dreamt from outside at Silvu, −8), no page errors. The stone throw is chance-based; the test allows ten.
+- Found and fixed while testing: her act runs in a modal dialog (#secondKnock, the top layer), so overlays must be
+  inside it; the main `tick:after` does not run during her act; animal heights can sit under the terrain.
+- Briefs: a second 22 Dec page in all eight (`tools/briefs/update-2026-12-22b.json`). lead_page.py fixed for a Word
+  brief it has already led once (it took a picture paragraph as the note template).
+- Not done: dreams for sleep in the main game (SLEEP65). The lines are Claude's, waiting on Jessie.
+- Queued after it (approved 22 Dec, tasks "Days 1-8"): the free afternoon's places speak; her body in first person;
+  whistles heard everywhere; water and wild food; the night (bite dream, Ralena's hum); trade up close; the watch at
+  the landing (Tavi and Hesa); the shepherd's pole in the three days.
 
 ## The Keilan screams, 22 Dec (Jessie: "Here's the woman scream", "Here's the male one and what I put")
 - `game/audio/voice/eat16/eat_f_scream_01.mp3` (7.6 s, "Ne remus") and `eat_m_scream_02.mp3` (15.2 s, "Remus! Temes
