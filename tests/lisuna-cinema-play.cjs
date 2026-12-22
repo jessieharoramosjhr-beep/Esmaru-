@@ -299,13 +299,14 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         // numbers are main-thread milliseconds per animation frame; software GL adds its own drawing time, so they
         // are a ceiling, not a device measurement.
         const cdp=await ctx.newCDPSession(page),rate=+(process.env.THROTTLE||(cr?6:ios?2:1)),secs=+(process.env.SECS||16);
+        page.on('crash',()=>console.log('PAGE CRASH'));page.on('close',()=>console.log('PAGE CLOSED'));browser.on('disconnected',()=>console.log('BROWSER GONE'));
+        await cdp.send('Profiler.enable');await cdp.send('Profiler.setSamplingInterval',{interval:400});
         await ev(`(()=>{if(window.__fm)return 1;const raf=window.requestAnimationFrame.bind(window);
           const F=window.__fm={on:false,n:0,t:new Float64Array(16384),d:new Float32Array(16384)};
           window.requestAnimationFrame=cb=>raf(ts=>{const a=performance.now();try{cb(ts)}finally{if(F.on&&F.n<16384){F.t[F.n]=ts;F.d[F.n]=performance.now()-a;F.n++}}});
           render=window.__origRender||render;return 1})()`);
         await page.waitForTimeout(3000);   // let the loop settle on its own
         await cdp.send('Emulation.setCPUThrottlingRate',{rate});
-        await cdp.send('Profiler.enable');await cdp.send('Profiler.setSamplingInterval',{interval:400});
         await page.waitForTimeout(2000);
         const s0=await J('({...SMOOTH16.state(),level:DR.level,ents:ents.length,hu:HU.cache.size,dpr:devicePixelRatio,w:cv.width,h:cv.height})');
         await ev('__fm.n=0;__fm.on=true');const w0=Date.now();
