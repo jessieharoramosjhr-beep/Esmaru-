@@ -29,7 +29,7 @@ docs/DEV-TOOLS.md,docs,4591,a589dade1cde3f73a48d4a0a83127e4c2b0db634
 docs/ENCOUNTER-MOTION.md,docs,4050,c22808474c83910916f1566cce4978c51ed356cc
 docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-ENCOUNTER.md,docs,16551,004a741ca75b98cc73fd0327c7e443ad8c1042ae
-docs/HANDOFF-LIVE.md,docs,16880,6448911cb2a3de2d7a0f7a304a90ea37e68e2de4
+docs/HANDOFF-LIVE.md,docs,17949,6e54d1d0266c79e59e0214166e583aee0551cbee
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,7941,d4fd8210aa99d1f982a8a897c7c532020020d9c6
 docs/ISLAND-1495.md,docs,34139,2b06dbca6f31156aea3ca69187458fa965bb1d9e
@@ -130,6 +130,7 @@ docs/reference/trade-ui-codex.png,docs/reference,3729248,e8e9e20883feb66b184d761
 docs/research/captivity-and-survival.md,docs/research,14144,9479b374089ab19e7007bb6e8c89ece89d4df44a
 docs/research/peoples-appearance.md,docs/research,10182,41912d666cb43d25c7daaaaeb556716196d1e693
 docs/research/two-sisters.md,docs/research,15313,463f95f9e590715e4f163bfacc582d3f7345a5e7
+docs/scripts/lisuna/day-01/the-second-knock/elevenlabs.md,docs/scripts,2526,52c1942b4e9d2097b0bc028ae7cef96946f11cc2
 docs/scripts/lisuna/day-02/the-trade/README.md,docs/scripts,9117,13a7117e7e5155c6fd009e02a77c8a5029447f54
 docs/scripts/lisuna/day-02/the-trade/dialogue.md,docs/scripts,5036,841d7d3b4d5574e9bc96e69819146cafddb033ec
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
@@ -823,7 +824,7 @@ qa/sisters-wood/S12.png,qa,892015,1818a281b5af70ccfb63ed8d8342cfa6f063f905
 qa/sisters-wood/iphone-S03.png,qa,2545892,ff1ad4bdca4b141ebaf4e001b9590c7f3e277c8e
 qa/sisters-wood/iphone-S07.png,qa,2685111,16cf3b741c0984b60c06a9bc87bcf7cf15e355ff
 qa/sisters-wood/iphone-S12.png,qa,2602746,a4042e7ec45e26afd453735cd8b99c7c19cee75d
-qa/smooth-frame/1-playing.png,qa,855109,64f68071a05a4e1ac4e530cadea796d1cf93bc98
+qa/smooth-frame/1-playing.png,qa,800063,88ed5eaba8a1e701467ea742f7fc97ff334dc016
 qa/story/1-canoe-panel.png,qa,423832,420d82ff0fc53c21aeb232f0bc3e1feb77d9efd3
 qa/story/2-what-we-came-for.png,qa,503347,bbc4a67f321ff74c2f25cad0dc54cd3f39d5ff4c
 qa/story/4-after.png,qa,973813,8c4a0cb71ce786285bbcab7c30e94307358dab32
@@ -1166,7 +1167,7 @@ tests/keilan-check.cjs,tests,4970,f74f485328d0a885a5a3b8fcd0b6da206e7fa65d
 tests/landing-shot.cjs,tests,1231,1b3d6b32cb878445570a0184d764894c1d680046
 tests/lisuna-audio.cjs,tests,1965,d0a26b1c3ee585c96046f3f6d4438d473d3d1327
 tests/lisuna-body.cjs,tests,4217,da440f42c41ed54a1b86d2229a28a9214b0cf88d
-tests/lisuna-cinema-play.cjs,tests,87074,4a6b2a201acaba526eb889f658c28d60c8ae8b91
+tests/lisuna-cinema-play.cjs,tests,92771,13873f0609efd1614857759a4bbada78a11fd635
 tests/lisuna-cinema.cjs,tests,6182,666eccb1ea3836196dc12d57b63f449e9af79f06
 tests/lisuna-days.cjs,tests,14900,1963dac1a751be6ba2d2c82934669a6a0e189268
 tests/lisuna-film.cjs,tests,2713,847e7da561c27d62126b035d06cda6b8be0caa99

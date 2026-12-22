@@ -331,6 +331,12 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         console.log('perf',JSON.stringify({...R,top:undefined}));
         for(const t of top)console.log('  ',t[1]+'ms',t[2]+'%',t[0]);
         console.log('PASS frame cost measured on',R.device,'at',rate+'x');
+        // Calls that make the CPU wait for the GPU (a pipeline stall on real hardware), counted per frame with their caller.
+        await ev(String.raw`(()=>{const C={};window.__glc=C;for(const g of [typeof gl!=="undefined"?gl:null].filter(Boolean))for(const m of ['getError','getUniform','getShaderParameter','getProgramParameter','getParameter','readPixels','checkFramebufferStatus','finish','getUniformLocation','getAttribLocation','getActiveUniform','getBufferSubData','clientWaitSync','getQueryParameter','getShaderInfoLog','getProgramInfoLog']){const f=g[m];if(!f||f.__w)continue;const w=function(){const st=(new Error().stack||'').split('\n').slice(2,4).map(x=>x.trim().replace(/^at /,'').replace(/\(?https?:[^)]*\/([^/?)]+)(\?[^:)]*)?:(\d+):\d+\)?/,'$1:$3')).join(' < ');const k=m+' | '+st;C[k]=(C[k]||0)+1;return f.apply(this,arguments)};w.__w=1;g[m]=w}__fm.n=0;__fm.on=true;return 1})()`);
+        await pad.axis(page,1,-.8);await pad.axis(page,2,.5);await page.waitForTimeout(+(process.env.SECS2||10)*1000);for(let i=0;i<4;i++)await pad.axis(page,i,0);
+        const gc=await J('(()=>{__fm.on=false;const fr=new Set();for(let i=0;i<__fm.n;i++)fr.add(__fm.t[i]);return {frames:fr.size,calls:Object.entries(__glc).sort((a,b)=>b[1]-a[1]).slice(0,30)}})()');
+        console.log('sync GL calls over',gc.frames,'frames');for(const [k,n] of gc.calls)console.log('   ',(n/Math.max(1,gc.frames)).toFixed(1)+'/frame',n,k.slice(0,230));
+        fs.writeFileSync(path.join(__dirname,'..','qa','perf',(DEVICE||'desktop')+'-sync-gl.json'),JSON.stringify(gc,null,1));
       }else
       if(PART==='open'){
         assert.equal(await ev('!!HH.islandNight.marker'),false);
