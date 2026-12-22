@@ -54,3 +54,14 @@ names carry that weight only for the Keilan (NAMES16, `docs/LISUNA-DAYS.md` §13
 
 Not wired in yet: the game still shows these as captions only. Once the files exist they go through the one voice
 channel the other recorded lines use, with captions kept.
+
+## The short set Jessie asked for (22 Dec): three Keilan men's lines, three Keilan women's lines
+
+| File | Text to paste | Meaning |
+|---|---|---|
+| `eat_m_kei_plead_02` | [panicked, pleading] Ne ma molo. Ne ma molo! | Don't eat me. |
+| `eat_m_kei_bite_03` | [screaming in agony] MANA— MANA! INU! | No! No! Mother! |
+| `eat_m_kei_fade_02` | [whispering] Nen esen… | My true name… |
+| `eat_f_kei_beg_01` | [begging, crying] Tavu! Tavu! Nen kivo… | Wait! Wait! My child… (*kivo*, child; "Nen kivo" as "Nen inu") |
+| `eat_f_kei_bite_01` | [screaming in agony] MANA— AAAAAHHH! | No— |
+| `eat_f_kei_fade_01` | [weak, crying] inu… keila… | Mother… hearth… |
