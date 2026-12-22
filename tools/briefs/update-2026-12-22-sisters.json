@@ -36,7 +36,7 @@
     ],
     [
      "Gil takes Tavi back",
-     "Scripted, not built: What You Paid For. Gil wants back the one sister who got home, and Mateo is there doing most of the work. If he does it she is gone for that playthrough, unless the player chooses to get her back. He can also refuse. The player should feel the question: “how good could you be having company like Gil?” docs/scripts/mateo/ash-vale/what-you-paid-for/."
+     "Scripted, not built: What You Paid For. Gil wants back the one sister who got home, and Mateo is there doing most of the work. He does not know where she lives, so he has to stalk and explore first. If he does it she is gone for that playthrough, unless the player chooses to get her back. He can also refuse. The player should feel the question: “how good could you be having company like Gil?” docs/scripts/mateo/ash-vale/what-you-paid-for/."
     ],
     [
      "Mateo can kill Gil",
@@ -52,7 +52,7 @@
     ],
     [
      "Still open",
-     "Whether Gil gives up the name at once or holds it over Mateo; when and how an enslaved Hesa dies; what owning up costs Mateo."
+     "The two scenes not yet written: Hesa’s bargain with Gil, and Hesa’s death."
     ],
     [
      "What Mateo and Gil are",
@@ -60,7 +60,7 @@
     ],
     [
      "Hesa",
-     "She is autistic (Jessie). If she is enslaved she dies; if she is freed she is forced to marry Gil. Tavi, the younger, survives and gets home either way. How to write her: docs/research/two-sisters.md."
+     "She is autistic (Jessie). If she is enslaved she dies getting Tavi out; if she is freed she marries Gil so that he will let Tavi go home, and he breaks his word. Tavi, the younger, survives and gets home either way. How to write her: docs/research/two-sisters.md."
     ],
     [
      "Four Men",
@@ -97,7 +97,7 @@
     ],
     [
      "Scripted: What You Paid For",
-     "The player leads up the slope, calls Tavi out, ties her on his own button and carries her down. A second “No” refuses. Killing Gil is never prompted; the player then has until first light to hide him, clean up and take his things. Everything that exposes him can be seen and prevented. No morality meter. docs/scripts/mateo/ash-vale/what-you-paid-for/."
+     "First Mateo has to find where she lives: two to four days of following, tracking, asking or visiting as a guest, with no markers. What he learns changes the night. Then the player leads up the slope, calls Tavi out, ties her on his own button and carries her down. A second “No” refuses. Killing Gil is never prompted; the player then has until first light to hide him, clean up and take his things. Everything that exposes him can be seen and prevented. No morality meter. docs/scripts/mateo/ash-vale/what-you-paid-for/."
     ],
     [
      "Scripted: Four Men",
@@ -209,7 +209,7 @@
     ],
     [
      "Changed in the game",
-     "055l-two-women.js: marriage for love and the Dark Path marriage bargain removed, and the ordinary flirt, court and propose menus no longer work on either sister. tests/sisters-story.cjs passes on both paths. Its later steps (plans and wages) sometimes failed in earlier runs, with and without this change; cause not found. What You Paid For is script only. docs/scripts/mateo/ash-vale/what-you-paid-for/."
+     "055l-two-women.js: marriage for love and the Dark Path marriage bargain removed, and the ordinary flirt, court and propose menus no longer work on either sister. tests/sisters-story.cjs passes on both paths. Its on-and-off failure was a sister falling ill by chance mid-test; the test now allows for it. What You Paid For is script only. docs/scripts/mateo/ash-vale/what-you-paid-for/."
     ],
     [
      "Third and fourth scripts",

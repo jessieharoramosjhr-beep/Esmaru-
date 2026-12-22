@@ -157,17 +157,20 @@ const server = http.createServer((req, res) => {
       assert.match(await page.locator('.sceneLine69').innerText(), /mother argued/); await choose('end');
     }
     console.log('PASS Moss family reactions carried by a nearby sister');
+    // They refuse a walk or an invitation when asleep, ill or after dark. The game runs on while the test talks, so each step
+    // that needs a willing sister sets those conditions first, and says what had changed.
+    const willing = async () => { const was=await G(`(() => { const o=[]; for(const e of [${h},${t}]){ if(e.v.sleeping)o.push(e.v.name+' asleep'); if(e.v.sick>0)o.push(e.v.name+' ill'); e.v.sleeping=false;e.v.sick=0;e.v.foe=null; } if(gameHour()<6||gameHour()>=19)o.push('hour '+gameHour().toFixed(1)); tod=.5; return o; })()`); if(was.length)console.log('  reset before the next step: '+was.join(', ')); };
     // Each sister sets her own terms; the company pays actual coins and brings actual food.
     await G(`dayCount=8;tod=.5;CAMP70.two1125.ready=dayCount;HH.sistersHome.plan(${h})`); await choose('agree'); await choose('end');
     await G(`HH.sistersHome.plan(${t})`); await choose('new'); await choose('end');
     assert.deepEqual(await G('HH.sistersHome.state().plans'),{hesa:'wages',tavi:'neighbours'});
-    await G(`law.purse=1;HH.sistersHome.hire(${h})`); await choose('pay'); await choose('end');
+    await willing();await G(`law.purse=1;HH.sistersHome.hire(${h})`); await choose('pay'); await choose('end');
     assert.equal(await G('law.purse'),1);
-    await G(`law.purse=10;HH.sistersHome.hire(${h})`); await choose('pay');
+    await willing();await G(`law.purse=10;HH.sistersHome.hire(${h})`); await choose('pay');
     assert.equal(await G('law.purse'),8);assert.equal(await G(`HH.bondageLife.state(${h}).coins`),2);
-    await G(`delete HH.sistersHome.state().following.hesa;HH.sistersHome.hire(${h})`);
+    await willing();await G(`delete HH.sistersHome.state().following.hesa;HH.sistersHome.hire(${h})`);
     assert.equal(await page.locator('[data-choice69="pay"]').count(),0);await choose('end');
-    await G(`HH.sistersHome.invite(${t})`);await choose('walk');
+    await willing();await G(`HH.sistersHome.invite(${t})`);await choose('walk');
     assert.deepEqual(await G('HH.sistersHome.state().following'),{hesa:'hearth',tavi:'hearth'});
     await G(`(() => { const e=${h};e.x=P.x+6;e.z=P.z;paused=false;inMenu=false;pathBudget=5;HH.sistersHome.follow(e,.05); })()`);
     assert(await G(`Math.hypot(${h}.x-P.x,${h}.z-P.z)>4`),'following must walk, not teleport');

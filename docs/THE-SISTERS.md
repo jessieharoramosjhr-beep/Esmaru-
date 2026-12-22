@@ -23,10 +23,16 @@ Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this 
 - **Decision (Jessie, 22 Dec):** there is "no actual closeness" between Mateo and Gil; "they bond over cruelty." Gil thinks they are friends. He reminds Mateo of the man who brought him up, "so he loves and hates him."
 - **After that:** [Four Men](scripts/mateo/ash-vale/four-men/README.md), where the camp blames the Keilan for Gil. Not built.
 - **Next script:** [What You Paid For](scripts/mateo/ash-vale/what-you-paid-for/README.md), where Gil wants Tavi back. Not built.
-- **Tests (22 Dec, the cut marriage):** the new courting check in `tests/sisters-story.cjs` passes. On the merged build the whole test passes on First Light and on The Dark Path. Earlier First Light runs, with and without this change, sometimes stopped later, at the plans and wages; cause not found. Also passing: story, sisters-ask, kill-memory, dragon-tree, smooth-frame, eagle-eye.
-- **Tests (22 Dec, the cut bargain):** build and syntax check pass. `sisters-story` (with a new Dark Path check that no bargain is offered), `sisters-ask` and `story` were still running when this was committed; results to be added.
+- **Tests (22 Dec, the cut marriage):** the new courting check in `tests/sisters-story.cjs` passes. On the merged build the whole test passes on First Light and on The Dark Path. Earlier First Light runs, with and without this change, sometimes stopped later, at the plans and wages; cause found later the same day, below. Also passing: story, sisters-ask, kill-memory, dragon-tree, smooth-frame, eagle-eye.
+- **Tests (22 Dec, the cut bargain):** build and syntax check pass. `sisters-story` passes on First Light and The Dark Path (with a new check that no bargain is offered), and `sisters-ask` and `story` pass.
+- **The on-and-off failure, solved (22 Dec):** at the wages and supper steps a sister had fallen ill by chance during the test, and an ill sister refuses a walk. The game was right. The test now sets those conditions first.
 - **Scripts:** the Word document was rendered and looked at.
 - **Next:** Jessie reads it and settles the open list in its README. Then add it as a second version of the same encounter, choosing by the saved title answer (`ownSlaves16`), and play both answers on the controller.
+
+## Two scenes still to write (Jessie, 22 Dec 2026)
+
+1. **Hesa's bargain (freed).** She agrees to marry Gil if he lets Tavi go home. Tavi goes once she is well enough to walk. Then Gil breaks his word: [What You Paid For](scripts/mateo/ash-vale/what-you-paid-for/README.md).
+2. **Hesa's death (enslaved).** She dies getting Tavi out. Jessie: "yes she tells her she's not gonna let her keep protecting her and essentially sacrifices herself." Read as: Tavi says she won't let Hesa keep protecting her, and Hesa does it one last time. **Check that reading with Jessie before writing.**
 
 ## Resume here · gameplay checked at 5c1e47b
 

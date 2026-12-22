@@ -49,10 +49,12 @@ over the side."
 goes to fetch what he paid for?" The kindest thing Mateo ever did is the excuse. There is a letter of freedom; Gil knows
 which hem it is sewn into.
 
+**He has to find her first** (Jessie, 22 Dec): he does not know where they live, so he stalks, explores and prepares.
+
 The beats are in the script. In short:
 - *He does it.* The player leads, calls her out, ties her and carries her down. In the morning everyone in camp has a reason
   not to ask. Tavi is lost to that game unless the player chooses, unprompted, to get her back.
-- *He refuses.* Warning the family saves her; going to bed does not. Gil gives up the name either way.
+- *He refuses.* Warning the family saves her; going to bed does not. Gil writes to the family in Spain either way.
 - *He kills Gil.* Never offered by a prompt. The body, the blood, the witnesses and Gil's things decide what the camp
   believes: he left, he was taken, he was murdered, or Mateo did it. Done carefully, nobody ever knows and nothing brings it
   back later.

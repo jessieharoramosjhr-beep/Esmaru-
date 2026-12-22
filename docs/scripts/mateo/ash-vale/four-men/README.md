@@ -20,20 +20,20 @@ Opens only if Mateo killed Gil unseen in What You Paid For and left Gil's axe be
 - Everyone runs to their homes in fear; one Keilan who speaks the language comes out; there is a confrontation.
 - If Mateo goes along he can be the one to kill Tobin. If he says they are going too far, they take Tobin anyway and he chooses what to do.
 - If he kills Tobin, he can never join the Keilan.
+- Left to the writer by Jessie: owning up costs his name, his land and his place in the crew, not automatically his life. If he lets others kill Tobin, the road to the Keilan stays open but much longer.
 - The player should not feel too guilty about Gil.
 - There is no real closeness between Mateo and Gil. They bond over cruelty. Gil thinks they are friends. Gil reminds Mateo of the man who brought him up, so he loves him and hates him.
 
 ## Needs Jessie's yes
 
-1. What owning up costs. Jessie said "I don't know." Proposed: his name, his land and his place in the crew, not automatically his life.
-2. The crew refusing to hear his confession, because without Don Álvaro they lose their land.
-3. The dust from the roof, and Tobin's false confession.
-4. Hesa telling the truth and not being believed.
-5. The leak in Mateo's roof, exactly where Tobin pointed.
-6. If others kill Tobin and Mateo lets them: the road to the Keilan stays open but much longer.
-7. The next part, The Loan, played as Lisuna.
+1. The crew refusing to hear his confession, because without Don Álvaro they lose their land.
+2. The dust from the roof, and Tobin's false confession.
+3. Hesa telling the truth and not being believed.
+4. The leak in Mateo's roof, exactly where Tobin pointed.
+5. The next part, The Loan, played as Lisuna.
 
 ## Open
 
+- Lisuna goes after Mateo on her third day. The crew would probably suspect her too, and this script never mentions it.
 - Keilan lines, a native read of the Castilian, and a reader from the Canary Islands.
 - What You Paid For has to be built first.

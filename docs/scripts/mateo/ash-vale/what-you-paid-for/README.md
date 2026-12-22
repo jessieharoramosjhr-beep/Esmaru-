@@ -6,12 +6,20 @@
 
 Tavi got home. Gil wants her back and asks Mateo. Played as Mateo, on the freed route only.
 
+## First he has to find her (Jessie, 22 Dec 2026)
+
+Mateo does not know where she lives. He has to prepare, stalk and explore. It takes two to four days with no markers.
+
+- **Ways in [suggested]:** follow Tobin home from work, read the ground, ask in the camp, ask Hesa (she will not tell him, and warns them), or walk in as a guest and be fed.
+- **What he learns** changes the night: which house, who sleeps last, the dog, the way down.
+- **The path he marks** for Gil is the one the four men follow later in [Four Men](../four-men/README.md).
+
 ## Three ways through (Jessie, 22 Dec 2026)
 
 | Road | What happens |
 |---|---|
 | **He does it** | Mateo does most of the work: the path, the dog, calling her out by her own name, the rope, the carry. She is taken. Getting her back is optional; if the player never does, she is gone for that playthrough. |
-| **He refuses** | Gil goes with Arkaitz. Mateo can warn the family, go to bed, or go after Gil. If Gil lives, he gives up the name. |
+| **He refuses** | Gil goes with Arkaitz. Mateo can warn the family, go to bed, or go after Gil. If Gil lives, he writes to the dead man's family in Spain. |
 | **He kills Gil** | No prompt offers it. He has until first light to hide the body, clean up and take Gil's things. |
 
 How the killing ends depends on how it was played: nobody ever knows · the Keilan are blamed · the body is found · Mateo is suspected · Mateo is caught.
@@ -31,6 +39,9 @@ How the killing ends depends on how it was played: nobody ever knows · the Keil
 
 ## Decided
 
+- Hesa's bargain: she marries Gil so that he will let Tavi go home. He breaks it.
+- Gil's threat is a letter to the family in Spain. The crew would rather not know.
+- Fernando Arnal is the man who brought Mateo up.
 - On the freed route Hesa is alive and forced to marry Gil. If she is enslaved, she dies (Jessie, 22 Dec).
 - Jessie, 22 Dec: there is "no actual closeness" between Mateo and Gil; "they bond over cruelty." Gil thinks they are friends. He reminds Mateo of the man who brought him up, "so he loves and hates him."
 
