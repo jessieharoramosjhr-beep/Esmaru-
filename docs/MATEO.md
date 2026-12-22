@@ -75,6 +75,14 @@ open questions are listed in §9; nothing there is settled here.
   - **The choice his story builds toward** (Jessie, 22 Dec): "you could help her, but it would fuck up your relationship
     ... it wouldn't look good for you ... if you want to be able to do what you need to do, it would be in your best
     interest to just leave these girls alone."
+  - **Gil is his way up** (Jessie, 22 Dec): "helping them in any way" damages his relationship with Gil, "and Gil is gonna be
+    the one who helps him advance the most in the game."
+    - Any help counts, not only stopping the marriage.
+    - **[G] Proposed:** small help (food, medicine for Tavi, their real names, their wages) cools Gil a step at a time;
+      stopping the marriage breaks it. What he gives has to be worth more than what anyone else gives: timber and
+      hands, goods with no questions, land no clerk has written down, a warning before the Crown comes, and his silence.
+    - **Gap:** in what is built he mostly sells logs, wants his share and keeps the name. He is not yet the main way up.
+      That has to be built first, or losing him costs nothing.
   - **[G] How to make that true in play (proposed, not approved, not built):**
     - *Leave them alone:* the easy road, and the game never calls it wrong. Gil works and keeps quiet, the crew stay
       loyal, the settlement goes up on time. The cost comes later, to Hesa first, and through the sisters' memory.
@@ -84,7 +92,7 @@ open questions are listed in §9; nothing there is settled here.
   - **Only when the player frees them at the title** (Jessie). It does not apply to "Yes. They are mine."
   - **Freed later, from a "Yes" start.** Jessie: "maybe ... he could free them if they are enslaved later on, but I don't
     know." Already built in `055l`: he can write a letter himself, Fray Tomás can press him to, or their family can take
-    them home. **[G] Proposed, not decided:** keep it, but as amends, not a way into the freed story. They remember
+    them home. Jessie agreed (22 Dec) to keep it at a cost. **[G]** How: as amends, not a way into the freed story. They remember
     being kept, he gets no credit for good intentions, and the first thing a free Hesa may do is leave.
   - **Open:** whether helping always saves Hesa, and whether Gil talks at once or holds the name over him.
 

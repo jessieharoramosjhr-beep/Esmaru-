@@ -13,7 +13,8 @@ Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this 
 - **Decision (Jessie, 22 Dec):** “When they bought those women, Mateo did want to help them, but Gil had other intentions.”
 - **Decision (Jessie, 22 Dec):** Mateo can help Hesa, but it hurts him; leaving the sisters alone is in his best interest. His story builds toward that choice (`MATEO.md`, section 2). Not scripted yet.
 - **Decision (Jessie, 22 Dec):** both paid. Gil bought Hesa, meaning to marry her; Mateo bought Tavi because they were sisters (reading to confirm). The arrival note in `055l-two-women.js` says Mateo bought both. Change it when building.
-- **Decision (Jessie, 22 Dec):** this backstory applies only when the player frees them at the title. Freeing them later stays open; proposal in `MATEO.md`, section 2.
+- **Decision (Jessie, 22 Dec):** this backstory applies only when the player frees them at the title. Freeing them later stays possible, at a cost; see `MATEO.md`, section 2.
+- **Decision (Jessie, 22 Dec):** helping the sisters in any way damages Mateo with Gil, and Gil is the one who helps him advance the most. Gil is not built that way yet (`MATEO.md`, section 2).
 - **Known conflict:** `055l-two-women.js` lets Mateo marry a freed sister with no word of Gil. Rewrite before building.
 - **Tests:** none run; no game code changed. The Word document was rendered and looked at.
 - **Next:** Jessie reads it and settles the open list in its README. Then add it as a second version of the same encounter, choosing by the saved title answer (`ownSlaves16`), and play both answers on the controller.
