@@ -12,8 +12,8 @@ const witness = mk('Ana', { x: 5 });
 let panelButtons = null;
 const w = {
   P, ents: [P, tiedOne, loose, witness], props: [], tgtEnt: null, bmOn: false, IN: { on: false }, FAM: { age: 30 },
-  running: true, paused: false, inMenu: false, CB: { grap: null }, PAD: { on: true }, BODYPAD16: { raw: new Array(18).fill(false) },
-  document: { getElementById: () => null, createElement: () => ({ style: {}, innerHTML: '', querySelector: () => ({ style: {}, textContent: '' }) }), body: { appendChild() {} }, querySelector: () => ({ style: {} }) }, matchMedia: () => ({ matches: false }), performance: { now: () => 0 }, setTimeout: f => f(),
+  held: () => ({ id: 'axe_1' }), running: true, paused: false, inMenu: false, CB: { grap: null }, PAD: { on: true }, BODYPAD16: { raw: new Array(18).fill(false) },
+  document: { getElementById: () => null, createElement: () => ({ style: {}, innerHTML: '', querySelector: () => ({ style: {}, textContent: '' }) }), body: { appendChild() {}, classList: { add(c) { w.__cls = c; }, remove() { w.__cls = ''; } } }, head: { appendChild() {} }, querySelector: () => ({ style: {} }) }, matchMedia: () => ({ matches: false }), performance: { now: () => 0 }, setTimeout: f => f(),
   HH: { on: (n, f, o) => { (hooks[n] = hooks[n] || []).push([f, o]); } },
   med71: () => ({ people: { 1: { alive: true, course: { stage: 'incubating' } } } }), id71: () => 1, bearers71: () => [], identity71: e => ({ name: e.v.name }),
   feedingChoice71: (v, corpse) => 'corpse:' + !!corpse,
@@ -46,7 +46,11 @@ w.BODYPAD16.raw[1] = true; tick(null, .05); w.BODYPAD16.raw[1] = false;
 assert.equal(E.ST.on, false); assert.equal(fed.length, 0); assert.ok(!tiedOne.dead && tiedOne.hold63 && tiedOne.hp < 30);
 assert.ok(mem.some(([n, k]) => n === 'Ivo Reed' && /bitten/.test(k))); assert.equal(E.ST.stopped, 1);
 // Through to the end: eaten, no body, witnesses remember, the companions judge it.
-w.feedingChoice71(tiedOne); panelButtons[0][2](); const seen = new Set(); run(12.5, () => seen.add(E.ST.ph));
+w.feedingChoice71(tiedOne); panelButtons[0][2](); const seen = new Set(); let handsFree = true, cls = true;
+run(12.5, () => { seen.add(E.ST.ph); if (E.ST.on && E.ST.t > .1) { if (w.held() !== null) handsFree = false; if (w.__cls !== 'eat16on') cls = false; } });
+assert.ok(handsFree, 'both hands on them: nothing is in hand while it plays');
+assert.ok(cls, 'the usual hints, quest card and minimap step aside while it plays');
+assert.equal(w.held().id, 'axe_1', 'the tool is back in hand after'); assert.equal(w.__cls, '', 'and the screen is back');
 for (const ph of ['close', 'bite', 'thrash', 'still', 'dark', 'after']) assert.ok(seen.has(ph), 'phase ' + ph);
 assert.deepEqual(fed, ['Ivo Reed']); assert.deepEqual(removed, ['Ivo Reed'], 'eaten whole: no body left');
 assert.ok(crimes.includes('murder')); assert.ok(mem.some(([n, k]) => n === 'Ana' && k === 'eat16'));

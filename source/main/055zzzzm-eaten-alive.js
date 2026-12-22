@@ -41,6 +41,13 @@ const EAT16 = (() => {
       + '<div style="position:absolute;right:2.4%;bottom:6%;color:#eadfcb;font-size:13px;text-shadow:0 1px 3px #000;display:flex;align-items:center;gap:7px">'
       + '<span data-k="key" style="display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid #d9443a;color:#d9443a;font-size:11px;font-weight:700">B</span>Stop</div>';
     (document.body || document.documentElement).appendChild(d);
+    // While it plays, the screen holds only what the reference shows: the compass, the Fever bar, THE CURE and B Stop.
+    // The button hints, the quest card, the minimap and the hotbar step aside (played 22 Dec: "Interact Y / Focus LT"
+    // ran into "B Stop" and the Fever bar sat on the minimap).
+    const st = document.createElement('style');
+    st.textContent = 'body.eat16on #padHints,body.eat16on #obj837,body.eat16on #qg837,body.eat16on #mm111,body.eat16on [id*=minimap],'
+      + 'body.eat16on [class*=minimap],body.eat16on #hotbar,body.eat16on #goals,body.eat16on #stats,body.eat16on #topbtns{visibility:hidden!important}';
+    (document.head || document.documentElement).appendChild(st);
     const q = k => d.querySelector('[data-k="' + k + '"]');
     H.el = d; H.wash = q('wash'); H.vig = q('vig'); H.bar = q('bar'); H.sub = q('sub'); H.fev = q('fev'); H.fevWrap = q('fevWrap'); H.key = q('key');
     return d;
@@ -50,12 +57,12 @@ const EAT16 = (() => {
   function blur(px) { if (phone) return; px = Math.round(px * 2) / 2; if (px === H.blur) return; H.blur = px; try { const c = document.querySelector('canvas'); if (c) c.style.filter = px > 0 ? 'blur(' + px + 'px)' : ''; } catch (_) {} }
   function show(p, red, wash, text, fever) {
     try {
-      hud(); H.el.style.display = 'block'; H.bar.style.width = (p * 100).toFixed(1) + '%'; H.vig.style.opacity = red.toFixed(3); H.wash.style.opacity = wash.toFixed(3);
+      hud(); if (!H.on) { H.on = 1; document.body.classList.add('eat16on'); } H.el.style.display = 'block'; H.bar.style.width = (p * 100).toFixed(1) + '%'; H.vig.style.opacity = red.toFixed(3); H.wash.style.opacity = wash.toFixed(3);
       if (H.sub.textContent !== text) H.sub.textContent = text;
       if (fever == null) H.fevWrap.style.display = 'none'; else { H.fevWrap.style.display = 'block'; H.fev.style.width = (fever * 100).toFixed(1) + '%'; }
     } catch (_) {}
   }
-  function hide() { blur(0); try { if (H.el) H.el.style.display = 'none'; } catch (_) {} }
+  function hide() { blur(0); try { if (H.el) H.el.style.display = 'none'; if (H.on) { H.on = 0; document.body.classList.remove('eat16on'); } } catch (_) {} }
   const fade = o => { if (!o) hide(); };
   const tied = e => !!(e && e.hold63 && !e.dead && !e.carried63 && e.v && e.type === 'villager' && (e.v.age ?? 30) >= 18);
   const infected = () => { try { const q = med71().people[id71(P)]; return !!(q && q.alive && q.course && (q.course.stage === 'incubating' || q.course.stage === 'symptoms')); } catch (_) { return false; } };
@@ -204,6 +211,9 @@ const EAT16 = (() => {
     } catch (x) { err(x, 'tick'); ST.on = false; hide(); }
     return r;
   }, { id: 'eat16/tick', owner: 'claudeA', order: 99442 });
+  // Both hands are on them in the reference, so whatever was in hand is not drawn or swung while it plays. held() is
+  // the one place the viewmodel and the fight ask what is in hand (000); wrapped, not edited.
+  if (typeof held === 'function') { const oldHeld = held; held = function () { return ST.on ? null : oldHeld.apply(this, arguments); }; }
   HH.on('startGame:before', function () { ST.on = false; ST.e = null; hide(); }, { id: 'eat16/reset', owner: 'claudeA', order: 99443 });
   try { if (typeof COMP16 !== 'undefined' && COMP16.BASE) COMP16.BASE.eatalive = -30; } catch (_) {}
   return { ST, start, stop, tied, victimNear, state: () => ({ on: ST.on, ph: ST.ph, t: +ST.t.toFixed(2), eaten: ST.eaten, stopped: ST.stopped, last: ST.last, end: ST.end, carries: ST.carries, err: ST.err }) };

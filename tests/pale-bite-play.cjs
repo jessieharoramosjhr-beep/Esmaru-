@@ -177,11 +177,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const chose = await padAct('^Consider feeding on', E(c), .3, true);
   await page.waitForTimeout(800); await shot('4-the-choice-to-eat');
   const went = await page.evaluate(async () => !!(await window.__padChoose('Go through with it', '#screen'))).catch(() => false);
-  await until(`EAT16.ST.ph==='thrash'`, 8000); await page.waitForTimeout(700); await shot('4b-the-bite');
+  // The act is about 12 s of game time; headless that is over a minute of real time, so the waits are long.
+  await until(`EAT16.ST.ph==='thrash'`, 60000); await page.waitForTimeout(700); await shot('4b-the-bite');
   const mid = await J(`EAT16.state()`); console.log('    the act', JSON.stringify(mid));
-  await until(`EAT16.ST.ph==='still'`, 8000); await shot('4c-the-red');
-  await until(`EAT16.ST.ph==='after'||!EAT16.ST.on`, 12000); await page.waitForTimeout(1600); await shot('4d-cure-complete');
-  await until(`EAT16.ST.eaten>0||!EAT16.ST.on`, 20000);
+  await until(`EAT16.ST.ph==='still'`, 90000); await shot('4c-the-red');
+  await until(`EAT16.ST.ph==='after'||!EAT16.ST.on`, 120000); await page.waitForTimeout(1600); await shot('4d-cure-complete');
+  await until(`EAT16.ST.eaten>0||!EAT16.ST.on`, 120000);
   await until(`med71().people[id71(P)].course===null`, 8000); await page.waitForTimeout(2500);
   const cured = await J(`(()=>{const d=med71(),me=d.people[id71(P)],b=d.people[window.__bearerId];
     return{course:me.course,how:me.cleared16&&me.cleared16.how,from:me.cleared16&&me.cleared16.from,role:me.role,carries:bearers71(id71(P)).length,bearerAlive:b&&b.alive,inf:SURV63.infection,
@@ -198,7 +199,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* 7. Dying infected, of anything, is the canon choice */
   await clear(); await unscene();
   // Made susceptible again for this check only (the player carries the cure after step 5).
-  const dies = await J(`(()=>{const q=record71(P);q.role='susceptible';const bit=PALEBITE16.bite(P,'a Pale','the test');const pend=SURV63.pending;death63(false);return{cause:q.deathCause,bit,pend,alive:q.alive,sick:sick71(id71(P))}})()`);
+  const dies = await J(`(()=>{const q=record71(P);q.role='susceptible';q.course=null;const bit=PALEBITE16.bite(P,'a Pale','the test');const pend=SURV63.pending;death63(false);return{cause:q.deathCause,bit,pend,alive:q.alive,sick:sick71(id71(P))}})()`);
   console.log('    player death', JSON.stringify(dies));
   // 044 owns the canon choice: the panel opens and nothing is recorded until the player picks.
   const choice = await J(`(()=>{const h=[...document.querySelectorAll('#screen h2,#screen h3,#screen b')].map(x=>x.textContent).join(' | ');const b=[...document.querySelectorAll('#screen button')].map(x=>x.textContent.trim());return{h,b,pending:SURV63.pending,dead:!!P.dead}})()`);

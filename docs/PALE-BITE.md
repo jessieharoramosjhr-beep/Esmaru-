@@ -162,7 +162,10 @@ Jessie's words, from the session that continued Codex's Lisuna work:
       judge it hard (COMP16, −30).
     - B on the pad stops it at any point before they go still. They live, bitten and still tied, and they remember it.
   - **The look, from Jessie's reference** (22 Dec, six frames, `docs/concepts/the-cure/the-cure-reference.jpg`):
-    - In first person, both hands reach down and press on them.
+    - In first person, both hands reach down and press on them. Whatever was in hand is put away for the act (the
+      first pad run, 22 Dec, still showed an axe).
+    - Only the compass and the act's own bars stay on screen: the button hints, quest card, minimap, hotbar and stats
+      step aside while it plays.
     - The bottom of the screen shows "THE CURE" with a bar filling as you feed and "Feeding…" under it, a Fever bar at
       the left, and "B Stop" at the right.
     - A red vignette creeps in, the view blurs (not on phones), and the red takes the screen. It clears on the empty
