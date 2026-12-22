@@ -231,12 +231,12 @@
 | [qa/lisuna/surf.png](../../../qa/lisuna/surf.png) | 735477 |
 | [qa/lisuna/warning.png](../../../qa/lisuna/warning.png) | 556071 |
 | [qa/lisuna/watch.png](../../../qa/lisuna/watch.png) | 733439 |
-| [qa/pale-bite/1-the-fever.png](../../../qa/pale-bite/1-the-fever.png) | 1391128 |
-| [qa/pale-bite/2-the-body.png](../../../qa/pale-bite/2-the-body.png) | 1534189 |
-| [qa/pale-bite/3-woke-pale.png](../../../qa/pale-bite/3-woke-pale.png) | 1118308 |
+| [qa/pale-bite/1-the-fever.png](../../../qa/pale-bite/1-the-fever.png) | 1397476 |
+| [qa/pale-bite/2-the-body.png](../../../qa/pale-bite/2-the-body.png) | 1480605 |
+| [qa/pale-bite/3-woke-pale.png](../../../qa/pale-bite/3-woke-pale.png) | 1079021 |
 | [qa/pale-bite/4-refused.png](../../../qa/pale-bite/4-refused.png) | 1508862 |
 | [qa/pale-bite/5-taken.png](../../../qa/pale-bite/5-taken.png) | 1493045 |
-| [qa/pale-bite/6-the-choice.png](../../../qa/pale-bite/6-the-choice.png) | 866563 |
+| [qa/pale-bite/6-the-choice.png](../../../qa/pale-bite/6-the-choice.png) | 672037 |
 | [qa/pale-bodies/1-feral-speaking-whole.png](../../../qa/pale-bodies/1-feral-speaking-whole.png) | 1394741 |
 | [qa/pale-bodies/2-after-nights.png](../../../qa/pale-bodies/2-after-nights.png) | 1362214 |
 | [qa/shoulder-step.png](../../../qa/shoulder-step.png) | 498716 |

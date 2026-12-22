@@ -38,7 +38,7 @@
 | [tests/don-alvaro-retopo.cjs](../../../tests/don-alvaro-retopo.cjs) | 2297 |
 | [tests/dragon-tree.cjs](../../../tests/dragon-tree.cjs) | 6808 |
 | [tests/eagle-eye.cjs](../../../tests/eagle-eye.cjs) | 13093 |
-| [tests/eaten-alive.cjs](../../../tests/eaten-alive.cjs) | 8449 |
+| [tests/eaten-alive.cjs](../../../tests/eaten-alive.cjs) | 10321 |
 | [tests/encounter-motion.cjs](../../../tests/encounter-motion.cjs) | 2764 |
 | [tests/encounter-pad.cjs](../../../tests/encounter-pad.cjs) | 5642 |
 | [tests/fallen-rest.cjs](../../../tests/fallen-rest.cjs) | 3535 |
@@ -87,7 +87,7 @@
 | [tests/open-body.cjs](../../../tests/open-body.cjs) | 5194 |
 | [tests/open-days.cjs](../../../tests/open-days.cjs) | 2130 |
 | [tests/pale-approach.cjs](../../../tests/pale-approach.cjs) | 1449 |
-| [tests/pale-bite-play.cjs](../../../tests/pale-bite-play.cjs) | 23377 |
+| [tests/pale-bite-play.cjs](../../../tests/pale-bite-play.cjs) | 24401 |
 | [tests/pale-bite.cjs](../../../tests/pale-bite.cjs) | 16332 |
 | [tests/pale-bodies.cjs](../../../tests/pale-bodies.cjs) | 9061 |
 | [tests/pale-household.cjs](../../../tests/pale-household.cjs) | 1010 |

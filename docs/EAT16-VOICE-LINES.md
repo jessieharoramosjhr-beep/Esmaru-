@@ -59,10 +59,19 @@ channel the other recorded lines use, with captions kept.
 
 | File | Who | Where it plays |
 |---|---|---|
-| `game/audio/voice/eat16/eat_m_scream_01.mp3` | a man (Jessie, ElevenLabs, 22 Dec: "Here's a male scream for getting eaten alive"), 1.96 s | EAT16, at the bite, from the one being eaten; B cuts it off |
+| `game/audio/voice/eat16/eat_m_scream_01.mp3` | a man (Jessie, ElevenLabs, 22 Dec: "Here's a male scream for getting eaten alive"), 1.96 s, no words | EAT16, at the bite, from any man being eaten; B cuts it off |
+| `game/audio/voice/eat16/eat_f_scream_01.mp3` | a Keilan woman (Jessie, ElevenLabs, 22 Dec: "Here's the woman scream"), 7.6 s: a scream, a breath, "Ne remus!" (help me!) at about 2.9 s, then more screaming | EAT16, at the bite, from a Keilan woman only (it has Keilan words); B cuts it off |
 
-More screams join the pools in EAT16 (`SCREAMS.m`, `SCREAMS.f`) as they come; they take turns. A woman being eaten has
-the captions only until a woman's scream is recorded.
+How they play:
+- More screams join the pools in EAT16 (`SCREAMS.m`, `SCREAMS.f`) as they come; they take turns. A clip with words is
+  marked with its language (`CLIP[k].keilan`), so a Castilian woman has the captions only until a Castilian take exists.
+- Levels: hers peaks about 5 dB above his, so it plays at 0.5 and his at 0.85 (`CLIP[k].g`); both then peak alike.
+- The voice follows the body: full at the bite, down to 40% as the struggle weakens, gone over 0.9 s once they go
+  still. Her take is longer than the struggle, and nobody screams once still [G].
+- Captions follow the take (`CLIP[k].cues`: "AAAAH!" at the bite, "NE REMUS! NE REMUS!" at 2.85 s) in place of the
+  written lines, so what is read is what is heard. [G] the cue time and that she says it twice: no transcript of the take.
+- "Ne remus!" is canon: *remus*, help (Language Brief dictionary), and the game's own cry "Nen vosa! Ne remus!"
+  (050 PLEAS). Pronunciation is not set in the brief; Jessie used "REH-moos" [G].
 
 ## The short set: while they are being eaten (Jessie, 22 Dec)
 

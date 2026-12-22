@@ -57,6 +57,7 @@
 | [game/audio/voice/alvaro/no-os-acerqueis.mp3](../../../game/audio/voice/alvaro/no-os-acerqueis.mp3) | 43268 |
 | [game/audio/voice/alvaro/no-quiero-morir.mp3](../../../game/audio/voice/alvaro/no-quiero-morir.mp3) | 75033 |
 | [game/audio/voice/alvaro/quien-anda-ahi.mp3](../../../game/audio/voice/alvaro/quien-anda-ahi.mp3) | 32819 |
+| [game/audio/voice/eat16/eat_f_scream_01.mp3](../../../game/audio/voice/eat16/eat_f_scream_01.mp3) | 138981 |
 | [game/audio/voice/eat16/eat_m_scream_01.mp3](../../../game/audio/voice/eat16/eat_m_scream_01.mp3) | 48283 |
 | [game/audio/voice/lisuna/CREDITS.md](../../../game/audio/voice/lisuna/CREDITS.md) | 4689 |
 | [game/audio/voice/lisuna/lisuna_angry_bastard_01.mp3](../../../game/audio/voice/lisuna/lisuna_angry_bastard_01.mp3) | 48283 |

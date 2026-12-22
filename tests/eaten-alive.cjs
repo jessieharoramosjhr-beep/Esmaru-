@@ -76,8 +76,25 @@ assert.ok(fetched.includes('audio/voice/eat16/eat_m_scream_01.mp3'), 'the man\'s
   assert.equal(E.ST.ph, 'bite'); assert.equal(played.length, n + 1, 'the recorded scream plays at the bite');
   assert.equal(E.state().scream, 'eat_m_scream_01'); assert.equal(E.state().audioErr, null);
   w.BODYPAD16.raw[1] = true; tick(null, .05); w.BODYPAD16.raw[1] = false; assert.equal(cut.length, 1, 'B cuts the scream off');
-  const woman = mk('Asha', { hold63: { left: 90 }, v: { name: 'Asha', age: 30, sex: 'f', dna: { uid: 9 } } }); w.ents.push(woman);
-  w.feedingChoice71(woman); panelButtons[0][2](); const m = played.length; run(1);
-  assert.equal(played.length, m, 'no man\'s scream from a woman: hers come when they are recorded'); w.BODYPAD16.raw[1] = true; tick(null, .05);
-  console.log('PASS tied up, then eaten alive: only the tied are offered, the act plays through, B stops it, no body is left, the recorded scream plays');
+  // A Castilian woman: Jessie's woman's scream is in Keilan ("Ne remus!"), so she has the written captions only.
+  const ines = mk('Inés', { hold63: { left: 90 }, v: { name: 'Inés', age: 30, sex: 'f', dna: { uid: 8 } } }); w.ents.push(ines);
+  w.feedingChoice71(ines); panelButtons[0][2](); const m = played.length;
+  assert.ok(!fetched.some(u => /eat_f_/.test(u)), 'no Keilan scream is fetched for a Castilian woman'); run(1);
+  assert.equal(played.length, m, 'no man\'s scream from a woman, and no Keilan one from a Castilian');
+  assert.ok(said.includes('¡Socorro! ¡Que alguien me ayude!'), 'she has the written scream line'); w.BODYPAD16.raw[1] = true; tick(null, .05); w.BODYPAD16.raw[1] = false;
+  // A Keilan woman: hers loads as the act starts and plays at the bite; the captions follow what she says on the take;
+  // the voice weakens with her and is gone once she is still.
+  const asha = mk('Asha Wren', { hold63: { left: 90 }, v: { name: 'Asha Wren', age: 30, sex: 'f', native63: true, dna: { uid: 9 } } }); w.ents.push(asha);
+  w.feedingChoice71(asha); panelButtons[0][2]();
+  assert.ok(fetched.includes('audio/voice/eat16/eat_f_scream_01.mp3'), 'her scream is fetched when the act starts');
+  for (let i = 0; i < 5; i++) await new Promise(r => setImmediate(r));
+  const f0 = played.length, s0 = said.length, cut0 = cut.length; run(1);
+  assert.equal(played.length, f0 + 1, 'a Keilan woman screams at the bite'); assert.equal(E.state().scream, 'eat_f_scream_01');
+  assert.ok(said.slice(s0).includes('AAAAH!') && !said.slice(s0).includes('NUVETAN! NUVETAN!'), 'the caption is the take\'s, not the written line');
+  run(3.2); assert.ok(said.slice(s0).includes('NE REMUS! NE REMUS!'), '"Ne remus!" is captioned when she says it');
+  const mid = E.state().vol; assert.ok(mid > 0 && mid < .5, 'her voice weakens with the struggle (' + mid + ')');
+  run(1.8); assert.equal(E.ST.ph, 'still'); assert.equal(E.state().vol, 0); assert.equal(cut.length, cut0 + 1, 'her voice is gone once she is still');
+  assert.ok(!said.slice(s0).includes('…nunuli… keilasa aiko…'), 'no written fading line over her own voice');
+  w.BODYPAD16.raw[1] = true; tick(null, .05);
+  console.log('PASS tied up, then eaten alive: only the tied are offered, the act plays through, B stops it, no body is left, the recorded screams play (his; hers for a Keilan woman, dying as she goes still)');
 })().catch(e => { console.error(e); process.exit(1); });

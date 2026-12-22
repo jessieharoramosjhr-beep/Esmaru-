@@ -4,9 +4,9 @@
 
 | Path | Bytes |
 |---|---:|
-| [AGENTS.md](../../../AGENTS.md) | 3253 |
+| [AGENTS.md](../../../AGENTS.md) | 3562 |
 | [CHANGES.md](../../../CHANGES.md) | 106635 |
-| [CLAUDE.md](../../../CLAUDE.md) | 6294 |
+| [CLAUDE.md](../../../CLAUDE.md) | 6652 |
 | [Esmaru-sound-update.zip](../../../Esmaru-sound-update.zip) | 4229733 |
 | [HANDOFF-Esmaru-v1.10.md](../../../HANDOFF-Esmaru-v1.10.md) | 6973 |
 | [MOBILE-AUDIO-HANDOFF.txt](../../../MOBILE-AUDIO-HANDOFF.txt) | 1480 |

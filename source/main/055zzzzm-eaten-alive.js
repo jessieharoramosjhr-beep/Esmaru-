@@ -20,7 +20,7 @@
    real-world source for this; it is written with care and kept short, and the black screen hides the rest.
    Cost: nothing unless the act runs; then one state object, scalars, no allocation per frame. Owner claudeA. */
 const EAT16 = (() => {
-  const ST = { screams: 0, src: null, lastScream: '', audioErr: null, on: false, e: null, uid: -1, t: 0, ph: '', yaw0: 0, px: 0, pz: 0, hp0: 0, keilan: false, said: 0, bit: false, amp: 0, done: 0, stopped: 0, eaten: 0, hintTie: false, hintStop: false, err: null, last: null };
+  const ST = { screams: 0, src: null, sg: null, cues: null, ci: 0, ts: 0, lastScream: '', audioErr: null, on: false, e: null, uid: -1, t: 0, ph: '', yaw0: 0, px: 0, pz: 0, hp0: 0, keilan: false, said: 0, bit: false, amp: 0, done: 0, stopped: 0, eaten: 0, hintTie: false, hintStop: false, err: null, last: null };
   const CLOSE = .8, BITE = 1.3, THRASH = 5, STILL = 6.2, DARK = 8.6, CLEAR = 1.2, END = DARK + 3; /* the red clears in CLEAR s, then the last line holds */
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   const err = (x, w) => { if (!ST.err) ST.err = w + ': ' + String(x && x.stack || x); };
@@ -80,15 +80,21 @@ const EAT16 = (() => {
   };
   const pick = (k, i) => LINES[k][ST.keilan ? 1 : 0][i | 0];
   // Jessie's recorded screams (audio/voice/eat16/, made in ElevenLabs; 22 Dec: "Here's a male scream for getting eaten
-  // alive"). One plays at the bite, from the one being eaten; B cuts it off. Women's screams join the 'f' pool when they
-  // come; until then a woman has the captions only. Loaded when an act starts (a 2 s clip), played through the game's
-  // own mix (master), so the volume setting and mute apply.
-  const SCREAMS = { m: ['eat_m_scream_01'], f: [] }, sbuf = {};
+  // alive"; later "Here's the woman scream"). One plays at the bite, from the one being eaten; B cuts it off. Loaded when
+  // an act starts, played through the game's own mix (master), so the volume setting and mute apply.
+  // - The man's (2 s) has no words, so it serves any man. The woman's (7.6 s) says "Ne remus!" (Keilan, "help me!", as in
+  //   the game's own cry "Nen vosa! Ne remus!"), so only a Keilan woman gets it; anyone else has the captions only.
+  // - g: the clip's level, so both peak alike (hers peaks about 5 dB above his). cues: captions on the clip's own clock,
+  //   matching what is heard, in place of the written scream lines.
+  // - The voice weakens with the struggle and dies as they go still: her take runs past the stillness, and nobody
+  //   screams once still [G].
+  const SCREAMS = { m: ['eat_m_scream_01'], f: ['eat_f_scream_01'] }, sbuf = {};
+  const CLIP = { eat_m_scream_01: { g: .85 }, eat_f_scream_01: { g: .5, keilan: 1, cues: [[0, 'AAAAH!'], [2.85, 'NE REMUS! NE REMUS!']] } };
   const sexOfE = e => { try { return sexOf(e); } catch (_) { return e && e.v && e.v.sex === 'f' ? 'f' : 'm'; } };
   function loadScreams(sex) {
     try { if (typeof audioInit === 'function') audioInit(); } catch (_) {}
     if (typeof AC === 'undefined' || !AC) return;
-    for (const k of SCREAMS[sex] || []) if (sbuf[k] === undefined) {
+    for (const k of SCREAMS[sex] || []) if (sbuf[k] === undefined && (!CLIP[k].keilan || ST.keilan)) {
       sbuf[k] = null;
       fetch('audio/voice/eat16/' + k + '.mp3').then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); })
         .then(b => AC.decodeAudioData(b)).then(x => { sbuf[k] = x; }).catch(x => { sbuf[k] = false; ST.audioErr = k + ' ' + x.message; });
@@ -96,14 +102,21 @@ const EAT16 = (() => {
   }
   function scream(e) {
     try {
-      const pool = SCREAMS[sexOfE(e)] || [], k = pool[(ST.screams++) % (pool.length || 1)], b = k && sbuf[k];
+      const pool = (SCREAMS[sexOfE(e)] || []).filter(k => !CLIP[k].keilan || ST.keilan), k = pool[(ST.screams++) % (pool.length || 1)], b = k && sbuf[k];
       if (!b || typeof AC === 'undefined' || !AC || typeof master === 'undefined' || !master) return false;
-      const src = AC.createBufferSource(), g = AC.createGain(); src.buffer = b; g.gain.value = .85;
-      src.connect(g); g.connect(master); src.onended = () => { try { src.disconnect(); g.disconnect(); } catch (_) {} if (ST.src === src) ST.src = null; };
-      src.start(); ST.src = src; ST.lastScream = k; return true;
+      const src = AC.createBufferSource(), g = AC.createGain(); src.buffer = b; g.gain.value = CLIP[k].g;
+      src.connect(g); g.connect(master); src.onended = () => { try { src.disconnect(); g.disconnect(); } catch (_) {} if (ST.src === src) { ST.src = null; ST.sg = null; } };
+      src.start(); ST.src = src; ST.sg = g; ST.lastScream = k; ST.cues = CLIP[k].cues || null; ST.ci = 0; ST.ts = ST.t; return true;
     } catch (_) { return false; }
   }
-  function hush() { const s = ST.src; ST.src = null; if (s) try { s.stop(); } catch (_) {} }
+  function hush() { const s = ST.src; ST.src = null; ST.sg = null; ST.cues = null; if (s) try { s.stop(); } catch (_) {} }
+  // The voice follows the body: full at the bite, weaker as the struggle weakens, gone as they go still (one AudioParam
+  // write a frame while a clip plays; nothing allocated).
+  function voice(e, vol) {
+    if (ST.sg) { const v = CLIP[ST.lastScream].g * vol; ST.sg.gain.value = v; if (v <= .001) hush(); }
+    const c = ST.cues; if (!c) return;
+    while (ST.ci < c.length && ST.t - ST.ts >= c[ST.ci][0]) { say(e, c[ST.ci][1], 2400); ST.ci++; }
+  }
   // Only someone tied up can be eaten. med71's own offer (held, captive or grappled) is replaced by this one.
   function victimNear() {
     const t = typeof tgtEnt !== 'undefined' ? tgtEnt : null;
@@ -135,7 +148,7 @@ const EAT16 = (() => {
     if (ST.on || !tied(e) || P.dead) return false;
     let carries = false; try { carries = bearers71(id71(e)).length > 0; } catch (_) {}
     Object.assign(ST, { on: true, e, uid: (e.v.dna && e.v.dna.uid) ?? -1, t: 0, ph: 'close', yaw0: P.yaw, px: P.x, pz: P.z, hp0: P.hp, keilan: !!e.v.native63, said: 0, bit: false,
-      sick: infected(), carries, end: '' });
+      sick: infected(), carries, end: '', cues: null, ci: 0, ts: 0 });
     try { hud(); H.key.textContent = typeof PAD !== 'undefined' && PAD.on ? bn(1) : 'B'; } catch (_) {}
     const dx = P.x - e.x, dz = P.z - e.z, d = Math.hypot(dx, dz) || 1; ST.px = e.x + dx / d * .55; ST.pz = e.z + dz / d * .55;
     say(e, pick('plead', 0), 2600); loadScreams(sexOfE(e));
@@ -185,16 +198,18 @@ const EAT16 = (() => {
     else if (t < BITE) { if (ST.ph !== 'bite') { ST.ph = 'bite'; ST.bit = true;
         try { CBS.grunt(); } catch (_) {} try { if (typeof PAD !== 'undefined' && PAD.on) rumble(1, .9, 380); } catch (_) {}
         try { burstCol(e.x, ny + .05, e.z, [.32, .03, .03], 7, 1.2); } catch (_) {}
-        say(e, pick('scream', 0), 2400); scream(e);
+        if (!scream(e) || !ST.cues) say(e, pick('scream', 0), 2400); else voice(e, 1);
         try { crime('assault', e.x, e.z, e); } catch (_) {}
         try { const W = witnessesAt(e.x, e.z) || []; const w = W.find(o => o !== e && o.v); if (w) setTimeout(() => say(w, LINES.seen[w.v.native63 ? 1 : 0][0], 3000), 700); } catch (_) {} }
       amp = 1; }
     else if (t < THRASH) { ST.ph = 'thrash'; const k = (t - BITE) / (THRASH - BITE); amp = 1 - .85 * k;
-      if (ST.said < 1 && k > .25) { ST.said = 1; say(e, pick('scream', 1), 2200); }
-      if (ST.said < 2 && k > .75) { ST.said = 2; say(e, pick('fade', 0), 2000); }
+      if (ST.cues || ST.ci) voice(e, .4 + .6 * amp);   // a recording with its own words: its captions, not the written ones
+      else { if (ST.sg) voice(e, .4 + .6 * amp);
+        if (ST.said < 1 && k > .25) { ST.said = 1; say(e, pick('scream', 1), 2200); }
+        if (ST.said < 2 && k > .75) { ST.said = 2; say(e, pick('fade', 0), 2000); } }
       // a heartbeat on the pad that slows and weakens
       try { const beat = .55 + 1.1 * k, ph = (t - BITE) % beat; if (ph < dt && typeof PAD !== 'undefined' && PAD.on) rumble(.6 * amp, .4 * amp, 120); } catch (_) {} }
-    else if (t < STILL) ST.ph = 'still';
+    else if (t < STILL) { ST.ph = 'still'; if (ST.sg) voice(e, .4 * clamp(1 - (t - THRASH) / .9, 0, 1)); }
     else if (t < DARK) { if (ST.ph !== 'dark') { ST.ph = 'dark'; eaten(); if (!ST.on) return; } }
     else if (t < END) ST.ph = 'after';
     else { ST.on = false; ST.ph = ''; ST.e = null; hide(); return; }
@@ -252,6 +267,6 @@ const EAT16 = (() => {
   if (typeof npcSay === 'function') { const oldSay = npcSay; npcSay = function () { if (ST.on && !ST.own) return; return oldSay.apply(this, arguments); }; }
   HH.on('startGame:before', function () { ST.on = false; ST.e = null; hide(); }, { id: 'eat16/reset', owner: 'claudeA', order: 99443 });
   try { if (typeof COMP16 !== 'undefined' && COMP16.BASE) COMP16.BASE.eatalive = -30; } catch (_) {}
-  return { ST, start, stop, tied, victimNear, state: () => ({ on: ST.on, ph: ST.ph, t: +ST.t.toFixed(2), eaten: ST.eaten, stopped: ST.stopped, last: ST.last, end: ST.end, carries: ST.carries, err: ST.err, scream: ST.lastScream, screams: ST.screams, audioErr: ST.audioErr }) };
+  return { ST, start, stop, tied, victimNear, state: () => ({ on: ST.on, ph: ST.ph, t: +ST.t.toFixed(2), eaten: ST.eaten, stopped: ST.stopped, last: ST.last, end: ST.end, carries: ST.carries, err: ST.err, scream: ST.lastScream, screams: ST.screams, cue: ST.ci, vol: ST.sg ? +ST.sg.gain.value.toFixed(3) : 0, audioErr: ST.audioErr }) };
 })();
 window.EAT16 = EAT16;

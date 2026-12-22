@@ -1,8 +1,8 @@
 path,category,blob_bytes,git_object_sha
 .github/workflows/pages.yml,.github,2279,09fca0b2204db01d3c06523a85417aa712d48481
-AGENTS.md,root,3253,24d1ab58cc22e4a8be92ebb6223dd026450db441
+AGENTS.md,root,3562,71bfe51833e82b272aa2ed8cc3b8b3850176a6f0
 CHANGES.md,root,106635,eae338462c14f1b9e676caa0abaefb165c21e080
-CLAUDE.md,root,6294,6d39d885fdb022e42660d5b294593c4fa90ad4b3
+CLAUDE.md,root,6652,c452cbb62aff0cb9078681c7c5b2a507d07a3d2f
 Esmaru-sound-update.zip,root,4229733,ab13308dd5317fd4a38da6e5fcd62e0b5e02ac3c
 HANDOFF-Esmaru-v1.10.md,root,6973,95db846b7201e0beedbfa4de19790352bba69e00
 MOBILE-AUDIO-HANDOFF.txt,root,1480,a22c5ffceceaac5a33371499c4a28e9fba8d6167
@@ -27,11 +27,11 @@ docs/CONTROLLER.md,docs,11640,33e04a0248c143b30643041f5d7bc7ddcf6b93be
 docs/COOKING.md,docs,6855,e63d1a25a16e41490d1f2ce4e03e3e7e3fa193af
 docs/CRAFTING.md,docs,15764,dffa9189b1914d47077262c17d1fc08f8afcc086
 docs/DEV-TOOLS.md,docs,4591,a589dade1cde3f73a48d4a0a83127e4c2b0db634
-docs/EAT16-VOICE-LINES.md,docs,6175,caaca024fccbe4d5a8a9b981f395961d35e67661
+docs/EAT16-VOICE-LINES.md,docs,7302,f6cd4bf2e50f58d04782a8efe6529c5ea96c8a2f
 docs/ENCOUNTER-MOTION.md,docs,4050,c22808474c83910916f1566cce4978c51ed356cc
 docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-ENCOUNTER.md,docs,16551,004a741ca75b98cc73fd0327c7e443ad8c1042ae
-docs/HANDOFF-LIVE.md,docs,42434,e394416326a8627372f1f87904ede82caf8331bd
+docs/HANDOFF-LIVE.md,docs,44173,4ec2ec53ed71da48f9112df4edef27e7e8306ad3
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
 docs/ISLAND-1495.md,docs,34139,2b06dbca6f31156aea3ca69187458fa965bb1d9e
@@ -74,7 +74,7 @@ docs/briefs/Esmaru-v1.10-Music-Brief.pdf,docs/briefs,684134,1b04528fe654fe3ade4b
 docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf,docs/briefs,6524587,a4ad9f7bb454d115ead7daaeb68bf59e2c3f8145
 docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx,docs/briefs,6542113,72c4674bf0ab8e59164eb1e87a1da824f74f6bf3
 docs/briefs/PLAYTEST-LOG.md,docs/briefs,9481,7c0e47181be96a35816356269ed3eab0b3f65692
-docs/briefs/README.txt,docs/briefs,1475,10a4ca9c8105e618cf15ca8a656cea0baf281f90
+docs/briefs/README.txt,docs/briefs,2197,8e4712d3bc880d09e9b4fba750ee61c2da0d8247
 docs/concepts/lisuna-birthday-outfit.png,docs/concepts,2634800,9e3b47af15851bee5b9c6f0d024e95aa26a183b9
 docs/concepts/lisuna-woven-warrior.blend,docs/concepts,6861725,47a89b9f5743131eaf30f914cbc505e42692e11b
 docs/concepts/lisuna/Lisuna.blend,docs/concepts,31044314,a4be12b44f444b8a168e3f871962532e27964935
@@ -399,6 +399,7 @@ game/audio/voice/alvaro/no-me-cabe-un-bocado-mas.mp3,game/audio/voice,87990,5ec7
 game/audio/voice/alvaro/no-os-acerqueis.mp3,game/audio/voice,43268,615f7577a92ed7c4aabd34c866eedcdcb95af5e1
 game/audio/voice/alvaro/no-quiero-morir.mp3,game/audio/voice,75033,c55a99f1e703abeafad5952750087bf25c835daf
 game/audio/voice/alvaro/quien-anda-ahi.mp3,game/audio/voice,32819,620e06dc2f6460c5937ac9e31af71de2e02a865c
+game/audio/voice/eat16/eat_f_scream_01.mp3,game/audio/voice,138981,3f5fa562203a09840b33d48766bba6c6205c1a11
 game/audio/voice/eat16/eat_m_scream_01.mp3,game/audio/voice,48283,6305738edb20c88cd12294f084280c4996174fbb
 game/audio/voice/lisuna/CREDITS.md,game/audio/voice,4689,a864030f6e6eb2c9431d881e6dff6d24c574174d
 game/audio/voice/lisuna/lisuna_angry_bastard_01.mp3,game/audio/voice,48283,86b3bf8d036ee70d40bfc33b1f0e6a6ccc2e6562
@@ -541,7 +542,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,10735597,6900dd66a11cde1bc6335ef9aa4a9cd1d5232153
+game/hollow-hearth.js,game,10736477,3b9c8bb2222ebd6ebf2acf1cb41a4bf1a2f1c4a7
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -841,12 +842,12 @@ qa/lisuna/supper.png,qa,491987,6a25a28350a7ce09bc98242b6c41113c443db7ac
 qa/lisuna/surf.png,qa,735477,ba56d72ca09c8a56541f101fa335988f13cbc59c
 qa/lisuna/warning.png,qa,556071,bfc74c1a5b7c62a37be68c1c4f259b31a6afc347
 qa/lisuna/watch.png,qa,733439,901ba405c1c1f0ce9c1a0d7e66657d4812d08a77
-qa/pale-bite/1-the-fever.png,qa,1391128,f7bc681c0ef28772d2ab9dcb84fb026066bd2803
-qa/pale-bite/2-the-body.png,qa,1534189,ab64ba08f8abded020bcd35b1d448358f8a2804f
-qa/pale-bite/3-woke-pale.png,qa,1118308,f5f71c8be691e6442217ebf9a08cf83645f75e46
+qa/pale-bite/1-the-fever.png,qa,1397476,8cf32cc8cda5901d23e19d95d4f01c7ba666f721
+qa/pale-bite/2-the-body.png,qa,1480605,57f5e1dad3c96a3823c1851eeb70e5d529e515f3
+qa/pale-bite/3-woke-pale.png,qa,1079021,eafaef4ad605cc4581422ca0f3f79c90ba970908
 qa/pale-bite/4-refused.png,qa,1508862,dbeaff4111f06aec409be102790c3753a843890c
 qa/pale-bite/5-taken.png,qa,1493045,369c1c52c2f5a38c0b006d3325f21c5c419a17e2
-qa/pale-bite/6-the-choice.png,qa,866563,5dff174f2bd0f8c1684bd2f6d9633abbe1d60895
+qa/pale-bite/6-the-choice.png,qa,672037,828c07a5717d0999f63c730f1c06af8e745d978b
 qa/pale-bodies/1-feral-speaking-whole.png,qa,1394741,d2fcc31c45f578d929e4af258b9fa5f16c569da9
 qa/pale-bodies/2-after-nights.png,qa,1362214,f5d66eabe98c052ce3cba680cc325c21883e4b85
 qa/shoulder-step.png,qa,498716,0134f673d1fb6bf9bcfeebee166cd45a08cfe0fb
@@ -1149,7 +1150,7 @@ source/main/055zzzzi-lisuna-aftershock.js,source/main,6236,d76ee29e42dbbe17f7ec3
 source/main/055zzzzj-lisuna-score.js,source/main,4455,01323305ef0fa0bd7a3ba23431efd5717936d6a7
 source/main/055zzzzk-lisuna-morning.js,source/main,6861,cbad580586d0b08cf6e95ababc47398f7e9dd3d4
 source/main/055zzzzl-names-belong.js,source/main,7171,604ffddd70dbef138b37213edf3cdca4daa6bac2
-source/main/055zzzzm-eaten-alive.js,source/main,22823,fdfe06ebaebb5992af5d9cc1ea4e0a989c539da2
+source/main/055zzzzm-eaten-alive.js,source/main,24801,f2d76dd7b61b2c57d9c71eb0588404b04caa1fc6
 source/main/056-close-and-service-worker.js,source/main,1176,03b7836807b9ba8234001f2c1dd604fafbb1dbe0
 source/main/INDEX.md,source/main,86191,6872ae687a1dd88f5fed75aff5cb98c5cba8aadc
 source/models/craft/shepherd-pole.glb,source/models,4269908,03095c0b2ea4c6cf3531f8e5b9c970258376e656
@@ -1196,7 +1197,7 @@ tests/dev-tools.cjs,tests,13356,b3c71b37e434d2015ae818e2466c66e7ae13cf75
 tests/don-alvaro-retopo.cjs,tests,2297,8e98ad7b4c186f82cb7dc1358ba80c4487c4963e
 tests/dragon-tree.cjs,tests,6808,6f4ba372790f500b0d8bb3666121b1fa8472782a
 tests/eagle-eye.cjs,tests,13093,eac1d386fccae313fe9d8b2afa4c63a168585ab7
-tests/eaten-alive.cjs,tests,8449,264144ddae743ef3c3d1fc1505b3471c9b6e00c0
+tests/eaten-alive.cjs,tests,10321,ab4d14431deb5cd2ecdd57575f621be39b621199
 tests/encounter-motion.cjs,tests,2764,67a0921e248cde21105f4d016f591ef044b82dca
 tests/encounter-pad.cjs,tests,5642,0f09e90a69bac80f47ce87bc11229a30792fa626
 tests/fallen-rest.cjs,tests,3535,aa2e018367f0d0d02ca720370f2710c596ff4375
@@ -1245,7 +1246,7 @@ tests/npc-paths.cjs,tests,9944,238227ea9d32a954b614685789f04279701f66db
 tests/open-body.cjs,tests,5194,751f9677f18951e8be03fb5adacf4907f21abfd2
 tests/open-days.cjs,tests,2130,2bfd4b8354ccf71c5f55ba3b863d1a0b80f3b9a3
 tests/pale-approach.cjs,tests,1449,f4508bd91ddd62a435ea4e6b1408327c250644b4
-tests/pale-bite-play.cjs,tests,23377,9b67733c0538afd825e263fd484246a87bb9c957
+tests/pale-bite-play.cjs,tests,24401,dcb3953915d5e10afb0c383cb0e1e1ef35dc5895
 tests/pale-bite.cjs,tests,16332,4be7925e52da52e7f48103d20d8aec8450cc7906
 tests/pale-bodies.cjs,tests,9061,5262594941e4764babfac46f99c57f91b07d02c4
 tests/pale-household.cjs,tests,1010,18bb2cc7b05ec6da7040f3d4a28b1dd5f08ada76
@@ -1307,6 +1308,8 @@ tools/alvaro/export_outfit.py,tools/alvaro,22822,674cbed8b5c5fd531184a0f181b5c23
 tools/alvaro/inspect_model.py,tools/alvaro,1706,59768098fcaf950ce6d2e220e2e7d60a7e6fce84
 tools/astc/build_astc.py,tools/astc,4012,4003fc19b5b670f5be93527287511eb6f97feafc
 tools/audio-sources.json,tools,60878,6d1eb29b66a36168fc1776f64c1f09ca2d0d4800
+tools/briefs/lead_page.py,tools/briefs,8337,50acdf76744dbbc69d16aba10a8d1390958cc5e5
+tools/briefs/update-2026-12-22.json,tools/briefs,13794,583f331bb0a2e72e6faac82810ca508ca9f83def
 tools/build-sfx.py,tools,4773,1c2993284903b9083f29c67bd32c163571a8348f
 tools/catalog-repo.py,tools,5261,90ade2fefbc58b02c347c1a5bbea3247c3112541
 tools/cheto/export_model.py,tools/cheto,10198,b473cb9945cea88c8b5c5c22bcf41cbad109d6be

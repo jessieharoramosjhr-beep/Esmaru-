@@ -4,6 +4,12 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## The woman's scream, 22 Dec (Jessie: "Here's the woman scream")
+- `game/audio/voice/eat16/eat_f_scream_01.mp3` (7.6 s, Keilan "Ne remus!"). EAT16 plays it at the bite for a Keilan
+  woman only, at 0.5 to match his peak; her voice weakens with the struggle and dies as she goes still; the captions
+  follow the take. Details: docs/EAT16-VOICE-LINES.md "Recorded and in the game". `tests/eaten-alive.cjs` PASS.
+- Not yet heard in the browser: the next `tests/pale-bite-play.cjs` run uses Ivo Reed (a man).
+
 ## The briefs, 22 Dec (Jessie: "Any work that you're doing needs to be updated in all of the briefs")
 - Every file in `docs/briefs/` opens with a page dated 22 December. It covers the work since the last brief update on
   19 Dec (Codex, ea293b2): the cure, tying before eating, the cries, losing herself, the open days and hunting, Ralena's
