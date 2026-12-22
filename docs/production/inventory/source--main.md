@@ -224,5 +224,6 @@
 | [source/main/055zzzzd-trade.js](../../../source/main/055zzzzd-trade.js) | 11283 |
 | [source/main/055zzzze-autosave.js](../../../source/main/055zzzze-autosave.js) | 4592 |
 | [source/main/055zzzzf-fallen-rest.js](../../../source/main/055zzzzf-fallen-rest.js) | 6854 |
+| [source/main/055zzzzg-lens-drawn-plants.js](../../../source/main/055zzzzg-lens-drawn-plants.js) | 3868 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 81672 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 82145 |

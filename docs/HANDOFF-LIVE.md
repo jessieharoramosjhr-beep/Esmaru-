@@ -28,9 +28,12 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   DAYS_SHOTS=1: "PASS Xbox supper to canoe" (the hunt16 walk and the encounter pad included), no page errors; the new
   qa/lisuna/days-treeline.png has no bars (looked at). Not rerun this round: story, eagle-eye, smooth-frame,
   dragon-tree, DEVICE=iphone, and PART=wave LEAD=1 (Aulinai's lead) in lisuna-cinema-play.
-- **Found, not fixed yet:** in qa/lisuna/days-dawn.png ("Before first light") the story camera stands inside a young
-  palm's crown; its fronds sway across the middle of the shot and hide Oren and the fold. The camera picks its spot
-  without checking plants (houses only).
+- **Story lens inside a young palm** (qa/lisuna/days-dawn.png, "Before first light"): the lens stood 2.78 m from a
+  wild Canary palm that plant life draws young (palmS2); the lens check (055zzzb lisunaLensRoom, LENS_KIND16) took it
+  for a grown palm with its crown from 6.7 m up and tested only the stem, so the fronds swayed across the shot and hid
+  Oren and the fold. New module `source/main/055zzzzg-lens-drawn-plants.js` (LENSPLANT16) also measures each plant and
+  plant-life tree as drawn (its stage mesh's own vertices, scaled). Test: tests/lens-plants.cjs PASS. Same seed: the
+  lens now stands 6.7 m from the palm and the shot shows the fold, Oren and Oswin clearly (looked at).
 
 Jessie asked for three things on 21 Dec, all to be worked on at the same time:
 
