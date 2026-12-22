@@ -64,6 +64,12 @@ open questions are listed in §9; nothing there is settled here.
     The heir can pay (up to 40 coins), promise, or refuse: "Then I am a free man with a story. Ships carry letters."
   - If Gil sold the name in the founder's time, that scene does not appear.
 
+- **Gil and Hesa** (Jessie, 22 Dec; script only, not built): on the freed route Gil is forcing Hesa to marry him. Mateo
+  knows and says nothing because Gil "is also keeping some secrets for him."
+  - **[G]** The secret is the real name above. He paid for her freedom, then for his own safety with her.
+  - The sisters learn that he knew: `docs/scripts/lisuna/day-02/the-sisters-free-on-paper/`.
+  - **Open:** what it costs him to speak up, and whether that saves Hesa. A candidate for section 9, item 7.
+
 ## 3. How the game tells his story (built)
 
 | Beat | What is built | Where |

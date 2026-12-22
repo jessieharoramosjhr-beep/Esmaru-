@@ -16,11 +16,15 @@
     ],
     [
      "The man",
-     "He never calls Hesa his property. He tells her she is going to be his wife. “I haven’t said yes.” “Nobody asked you.” The men still use Juana and Ana. The marriage is a threat, never a romance. Tavi’s pregnancy stays hidden."
+     "It is Gil (Jessie, 22 December). He never calls Hesa his property. He tells her she is going to be his wife. “I haven’t said yes.” “Nobody asked you.” The men still use Juana and Ana. The marriage is a threat, never a romance. Tavi’s pregnancy stays hidden."
+    ],
+    [
+     "Mateo knows",
+     "“Don Álvaro won’t allow it.” “Don Álvaro already knows.” Mateo says nothing because Gil keeps secrets for him (Jessie, 22 December). Only Gil knows he is Mateo Arnal, and that name would hang him. The scene shows that he knew. Why he kept quiet is for his own story."
     ],
     [
      "Still open",
-     "Who the man is; whether Mateo knows about the marriage and let it stand; who arranged it; whether Hesa can be saved on Mateo’s freed route."
+     "What happens when Mateo speaks up, and what Gil does with the name; whether Hesa can be saved that way; how this sits beside the built route where Mateo marries one of the sisters."
     ],
     [
      "Status",
@@ -41,7 +45,7 @@
     ],
     [
      "Hide, leave, follow, confront",
-     "The routes are the original’s. Following leads to a camp with no rope and no guard. Confronting the crew still ends in death or capture."
+     "The routes are the original’s. Following leads to a camp with no rope and no guard. Confronting the crew still ends in death or capture. Both sisters remember that Don Álvaro knew about the marriage and did nothing."
     ],
     [
      "Status",
@@ -62,7 +66,7 @@
     ],
     [
      "“En cristiano”",
-     "The crewman’s order to speak Castilian. The phrase is old in Spanish, but no dated example from the 1490s was found, so the line is provisional. All the Castilian needs a native read."
+     "Gil’s order to speak Castilian. The phrase is old in Spanish, but no dated example from the 1490s was found, so the line is provisional. All the Castilian needs a native read."
     ],
     [
      "Status",
@@ -79,7 +83,7 @@
     ],
     [
      "Where the music stops",
-     "It stops on “Come home with me.” Three seconds of silence follow. The two steps are leaves underfoot only. Nothing swells when Hesa answers the crewman and nothing falls when he answers her."
+     "It stops on “Come home with me.” Three seconds of silence follow. The two steps are leaves underfoot only. Nothing swells when Hesa answers Gil and nothing falls when he answers her. Two more seconds of silence follow “Don Álvaro already knows.”"
     ],
     [
      "Status",
@@ -113,7 +117,7 @@
     ],
     [
      "What was written",
-     "A second script in the original’s format, with a dialogue sheet and an acceptance table. No game code changed and no game test was run."
+     "A second script in the original’s format, with a dialogue sheet and an acceptance table. No game code changed and no game test was run. The built lines where Mateo marries a freed sister (055l-two-women.js) do not know about Gil’s claim and need rewriting."
     ],
     [
      "Next",

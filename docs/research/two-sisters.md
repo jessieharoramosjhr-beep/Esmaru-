@@ -55,7 +55,7 @@ The state lives in their `society72.enslaved` records, so the game's existing sy
   - "They work off their passage first." Originals −3, and the sisters' trust drops. "We owe you work. Not our lives."
   - "I did not know. I swear it." Originals +3. "Then the sea did it."
 
-- **Free on paper** (Jessie, 22 Dec): “though they’re technically free, they’re not really free.” The crew still treats them badly as women and as people who are not Castilian, and Hesa is being forced to marry. Script, not built: `docs/scripts/lisuna/day-02/the-sisters-free-on-paper/`. The happier freed lines above need a reread against it.
+- **Free on paper** (Jessie, 22 Dec): “though they’re technically free, they’re not really free.” The crew still treats them badly as women and as people who are not Castilian, and Hesa is being forced to marry Gil. Mateo knows and says nothing, because Gil keeps his secrets. Script, not built: `docs/scripts/lisuna/day-02/the-sisters-free-on-paper/`. The happier freed lines above need a reread against it.
 - **[S]** Seville's letters of freedom could be given, bought, or conditional on more years of service ([Fernández Chaves, 1512–1600](https://revistas.usc.gal/index.php/ohm/article/view/8741/13090); search summary only, and later than 1495).
 - **Gap:** no source found on freed Canary women in a ship's company, or on how such a marriage was arranged.
 

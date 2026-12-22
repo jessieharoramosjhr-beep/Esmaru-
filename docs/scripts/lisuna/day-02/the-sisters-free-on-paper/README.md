@@ -13,14 +13,19 @@ Jessie, 22 December: “though they’re technically free, they’re not really 
 | S01–02 | Hear the voices near the dragon tree, walk past or approach. |
 | S03–04 | Speak and listen. Hesa says they are free. Lisuna tells her to come home, and nobody can answer. |
 | S05–06 | Hold out a hand once, or let the warning pass. Hesa walks two steps and stops for Tavi. |
-| S07–09 | Hide, leave, or remain in sight. Hesa answers the crewman back and it changes nothing. |
+| S07–09 | Hide, leave, or remain in sight. Hesa answers Gil back and it changes nothing: “Don Álvaro already knows.” |
 | S10–11 | Follow them to a camp with no rope and no guard. |
 | S12–13 | Confront the crew and fail, or distract them. |
 
+## Decided by Jessie, 22 December
+
+- The man Hesa is being forced to marry is **Gil**.
+- **Mateo knows and says nothing**, because Gil “is also keeping some secrets for him.” The game already has the secret: Gil alone knows Don Álvaro is Mateo Arnal, and the name would hang him. The scene shows that he knew, not why.
+
 ## Open, for Jessie
 
-1. Who the crewman is. The script leaves him unnamed; the built scene uses Gil.
-2. Whether Mateo knows about the marriage and let it stand.
-3. Who arranged it, and whether Fray Tomás knows Hesa has not agreed.
-4. Whether Hesa can be saved on Mateo’s freed route.
+1. What happens when Mateo finally speaks up, and what Gil does with the name if he does.
+2. Whether Hesa can be saved that way on Mateo’s freed route.
+3. How this sits beside the built route where Mateo himself marries one of the sisters.
+4. Whether Fray Tomás knows Hesa has not agreed.
 5. Final Keilan, including Hesa’s one whispered word, and a native read of the Castilian.
