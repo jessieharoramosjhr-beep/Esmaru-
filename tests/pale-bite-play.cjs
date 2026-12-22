@@ -105,7 +105,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await G(`(()=>{const h=window.__biter,i=ents.indexOf(h);if(i>=0)ents.splice(i,1);if(CB.lock===h)CB.lock=null;if(CB.engaged===h)CB.engaged=null;return 1})()`);
   await G(`(()=>{const q=med71().people[id71(${E(a)})];q.course.elapsed=30;courseTick71(0);return 1})()`);
   await G(place(a, 0, -2.2)); await G(`(setCamera63('third'),P.yaw=0,1)`);
-  await until(`!!${E(a)}.v.s16`, 90000);
+  if (!(await until(`!!${E(a)}.v.s16`, 90000))) // flaky in runs 8 and 11: say why the fever scan did not draw it
+    console.log('    no fever drawn', JSON.stringify(await J(`(()=>{const e=${E(a)},d=med71(),q=d&&d.people[id71(e)];return{running,inMenu,paused,dead:!!e.dead,
+      found:q?entity71(q.id)===e:null,stage:q&&q.course&&q.course.stage,route:q&&q.course&&q.course.route,bite16:!!(q&&q.bite16),
+      err:typeof PALEBITE16!=='undefined'?PALEBITE16.error||null:'no module',menu:typeof menuOpen!=='undefined'?menuOpen:null,day:dayCount}})()`)));
   const fev = await J(`(()=>{const e=${E(a)},q=med71().people[id71(e)];return{stage:q.course.stage,s16:e.v.s16&&{k:e.v.s16.k,pale:e.v.s16.pale16,sev:e.v.s16.sev},bite:!!q.bite16}})()`);
   console.log('    fever', JSON.stringify(fev));
   ok(fev.stage === 'symptoms' && fev.s16 && fev.s16.k === 'wound' && fev.s16.pale === 1 && fev.bite, 'the bite becomes a festering fever (SICK16 draws it)');

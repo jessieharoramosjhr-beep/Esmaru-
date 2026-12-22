@@ -45,7 +45,7 @@ const EAT16 = (() => {
     // The button hints, the quest card, the minimap and the hotbar step aside (played 22 Dec: "Interact Y / Focus LT"
     // ran into "B Stop" and the Fever bar sat on the minimap).
     const st = document.createElement('style');
-    st.textContent = 'body.eat16on #padHints,body.eat16on #obj837,body.eat16on #qg837,body.eat16on #mm111,body.eat16on [id*=minimap],'
+    st.textContent = 'body.eat16on #padHints,body.eat16on #pr70,body.eat16on #obj837,body.eat16on #qg837,body.eat16on #mm111,body.eat16on [id*=minimap],'
       + 'body.eat16on [class*=minimap],body.eat16on #hotbar,body.eat16on #goals,body.eat16on #stats,body.eat16on #topbtns{visibility:hidden!important}';
     (document.head || document.documentElement).appendChild(st);
     const q = k => d.querySelector('[data-k="' + k + '"]');
@@ -66,7 +66,7 @@ const EAT16 = (() => {
   const fade = o => { if (!o) hide(); };
   const tied = e => !!(e && e.hold63 && !e.dead && !e.carried63 && e.v && e.type === 'villager' && (e.v.age ?? 30) >= 18);
   const infected = () => { try { const q = med71().people[id71(P)]; return !!(q && q.alive && q.course && (q.course.stage === 'incubating' || q.course.stage === 'symptoms')); } catch (_) { return false; } };
-  const say = (e, t, ms) => { try { npcSay(e, t, ms || 2200); } catch (_) {} };
+  const say = (e, t, ms) => { ST.own = 1; try { npcSay(e, t, ms || 2200); } catch (_) {} ST.own = 0; };
   const LINES = {
     // No family the victim may not have (Jessie, 22 Dec: most have no children; calling for a mother was odd). The Keilan
     // call the dead home through the nunuli, the grandparents (the hearth prayer, Language Brief p. 12); "Ne ma molo"
@@ -245,6 +245,9 @@ const EAT16 = (() => {
   // Both hands are on them in the reference, so whatever was in hand is not drawn or swung while it plays. held() is
   // the one place the viewmodel and the fight ask what is in hand (000); wrapped, not edited.
   if (typeof held === 'function') { const oldHeld = held; held = function () { return ST.on ? null : oldHeld.apply(this, arguments); }; }
+  // Only the act's own lines while it plays (pad run, 22 Dec: a passer-by's "Your goat was in my cabbages!" captioned
+  // over the bite). Everyone else's chatter waits; the victim's cries and the witness's shout come from here.
+  if (typeof npcSay === 'function') { const oldSay = npcSay; npcSay = function () { if (ST.on && !ST.own) return; return oldSay.apply(this, arguments); }; }
   HH.on('startGame:before', function () { ST.on = false; ST.e = null; hide(); }, { id: 'eat16/reset', owner: 'claudeA', order: 99443 });
   try { if (typeof COMP16 !== 'undefined' && COMP16.BASE) COMP16.BASE.eatalive = -30; } catch (_) {}
   return { ST, start, stop, tied, victimNear, state: () => ({ on: ST.on, ph: ST.ph, t: +ST.t.toFixed(2), eaten: ST.eaten, stopped: ST.stopped, last: ST.last, end: ST.end, carries: ST.carries, err: ST.err, scream: ST.lastScream, screams: ST.screams, audioErr: ST.audioErr }) };

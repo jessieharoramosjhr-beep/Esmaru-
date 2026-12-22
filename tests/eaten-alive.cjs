@@ -53,7 +53,10 @@ assert.equal(E.ST.on, false); assert.equal(fed.length, 0); assert.ok(!tiedOne.de
 assert.ok(mem.some(([n, k]) => n === 'Ivo Reed' && /bitten/.test(k))); assert.equal(E.ST.stopped, 1);
 // Through to the end: eaten, no body, witnesses remember, the companions judge it.
 w.feedingChoice71(tiedOne); panelButtons[0][2](); const seen = new Set(); let handsFree = true, cls = true;
-run(12.5, () => { seen.add(E.ST.ph); if (E.ST.on && E.ST.t > .1) { if (w.held() !== null) handsFree = false; if (w.__cls !== 'eat16on') cls = false; } });
+let chatter = 0;
+run(12.5, () => { seen.add(E.ST.ph); if (E.ST.on && E.ST.t > .1) { if (w.held() !== null) handsFree = false; if (w.__cls !== 'eat16on') cls = false;
+  if (E.ST.t > 3 && !chatter) { const n = said.length; w.npcSay(witness, 'Your goat was in my cabbages!'); chatter = said.length - n + 1; } } });
+assert.equal(chatter, 1, 'a passer-by\'s chatter is not captioned over the act');
 assert.ok(handsFree, 'both hands on them: nothing is in hand while it plays');
 assert.ok(cls, 'the usual hints, quest card and minimap step aside while it plays');
 assert.equal(w.held().id, 'axe_1', 'the tool is back in hand after'); assert.equal(w.__cls, '', 'and the screen is back');
