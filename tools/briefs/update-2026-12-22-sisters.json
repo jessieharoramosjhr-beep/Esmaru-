@@ -20,7 +20,7 @@
     ],
     [
      "When they bought them",
-     "Jessie, 22 December: “When they bought those women, Mateo did want to help them, but Gil had other intentions.” In the scene Gil tells Hesa, “Don Álvaro paid. I picked you.” Mateo did a good thing and then failed to protect it. He did not sell her."
+     "Jessie, 22 December: “When they bought those women, Mateo did want to help them, but Gil had other intentions.” In the scene Gil tells Hesa, “We both paid. Half of it was mine.” Don Álvaro did not pay on his own. Mateo did a good thing and then failed to protect it. He did not sell her."
     ],
     [
      "Mateo knows",
@@ -125,7 +125,7 @@
     ],
     [
      "What was written",
-     "A second script in the original’s format, with a dialogue sheet and an acceptance table. No game code changed and no game test was run. The built lines where Mateo marries a freed sister (055l-two-women.js) do not know about Gil’s claim and need rewriting."
+     "A second script in the original’s format, with a dialogue sheet and an acceptance table. No game code changed and no game test was run. The built lines where Mateo marries a freed sister (055l-two-women.js) do not know about Gil’s claim and need rewriting. So do the title answer (055zzr-sisters-ask.js) and the arrival note, which say Mateo paid alone; Gil paid half."
     ],
     [
      "Next",

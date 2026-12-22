@@ -67,7 +67,8 @@ open questions are listed in §9; nothing there is settled here.
 - **Gil and Hesa** (Jessie, 22 Dec; script only, not built): on the freed route Gil is forcing Hesa to marry him. Mateo
   knows and says nothing because Gil "is also keeping some secrets for him."
   - **The purchase** (Jessie): "When they bought those women, Mateo did want to help them, but Gil had other intentions."
-  - **[G]** The secret is the real name above. He paid for her freedom, then for his own safety with her.
+    They both paid; "Don Alvaro did not pay on his own." The built text still says he did (`055zzr`, `055l`): to change.
+  - **[G]** The secret is the real name above. He helped pay for her freedom, then paid for his own safety with her.
   - The sisters learn that he knew: `docs/scripts/lisuna/day-02/the-sisters-free-on-paper/`.
   - **The choice his story builds toward** (Jessie, 22 Dec): "you could help her, but it would fuck up your relationship
     ... it wouldn't look good for you ... if you want to be able to do what you need to do, it would be in your best
