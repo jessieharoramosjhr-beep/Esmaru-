@@ -12,3 +12,6 @@ Lisuna’s inner voice • gameplay/first-light-landing
 The first page of the Language Brief gives the current Keilan and English for the four thoughts. See ../LISUNA-VOICE-LINES-HANDOFF.md for the separate reaction recordings.
 
 The supper and night shore lead the current story, art, language, music, controller and development briefs. See ../ISLAND-1495.md for the current test status.
+
+22 December update • gameplay/first-light-landing
+Every brief now opens with a page dated 22 December: the cure as a person eaten whole and alive (Lina Fen in the story, two more at random), tying before eating, what the eaten cry, Lisuna losing herself, her open days and hunting, Ralena's memory, the shepherd's pole (horn, then iron after trade) and the closing-time autosave. The Bible's 18 December page "The cure is a bearer's blood" is corrected in place. The Mainland Peoples brief remains current; its page names one open question (how the mainland peoples reach their dead). Made with tools/briefs/lead_page.py from tools/briefs/update-2026-12-22.json; the next update adds a new JSON and runs the same tool.

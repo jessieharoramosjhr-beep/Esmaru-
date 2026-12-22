@@ -189,7 +189,14 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await until(`EAT16.ST.ph==='thrash'`, 60000); await page.waitForTimeout(700); await shot('4b-the-bite');
   const mid = await J(`EAT16.state()`); console.log('    the act', JSON.stringify(mid));
   await until(`EAT16.ST.ph==='still'`, 90000); await shot('4c-the-red');
-  await until(`EAT16.ST.ph==='after'||!EAT16.ST.on`, 120000); await page.waitForTimeout(1600); await shot('4d-cure-complete');
+  await until(`EAT16.ST.ph==='after'||!EAT16.ST.on`, 120000); await page.waitForTimeout(1600);
+  // Jessie's reference: only the compass, the Fever bar, THE CURE and B Stop. Run 13 still showed the core rings and the
+  // Bloodied notice; nothing else on screen may show while the act runs.
+  const shown = await page.evaluate(() => ['#padHints', '#pr70', '#hud119', '#hyg108', '#obj837', '#hotbar', '#stats'].filter(q => {
+    const e = document.querySelector(q); if (!e || !e.getClientRects().length) return false;
+    const st = getComputedStyle(e); return st.visibility !== 'hidden' && st.display !== 'none' && +st.opacity > .05; })).catch(e => ['ERR ' + e.message]);
+  const actOn = await J(`EAT16.ST.on`);
+  await shot('4d-cure-complete');
   await until(`EAT16.ST.eaten>0||!EAT16.ST.on`, 120000);
   await until(`med71().people[id71(P)].course===null`, 8000); await page.waitForTimeout(2500);
   const cured = await J(`(()=>{const d=med71(),me=d.people[id71(P)],b=d.people[window.__bearerId];
@@ -197,6 +204,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
       body:props.some(p=>p.tid==='body'&&p.victim===${JSON.stringify(c)}),eat:EAT16.state()}})()`);
   console.log('    eaten', JSON.stringify(cured));
   ok(mid.ph === 'thrash' || mid.ph === 'still', 'the act plays: the bite, then they fight the ropes');
+  ok(actOn !== true || shown.length === 0, 'only the act\'s own bars show while it runs' + (shown.length ? ': ' + shown.join(' ') : ''));
   ok(chose && went && cured.course === null && cured.how === 'eaten' && cured.from === await J('window.__bearerId'), 'going through with it on the pad cures the player (' + (chose ? 'pad' : 'missed') + ', ' + (went ? 'pad' : 'missed') + ')');
   ok(cured.bearerAlive === false && cured.role === 'immune' && cured.carries > 0 && cured.inf === 0, 'the bearer is dead of it; the player carries the cure now');
   ok(cured.body === false, 'eaten whole: no body is left');

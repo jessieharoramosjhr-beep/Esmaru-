@@ -42,10 +42,11 @@ const EAT16 = (() => {
       + '<span data-k="key" style="display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid #d9443a;color:#d9443a;font-size:11px;font-weight:700">B</span>Stop</div>';
     (document.body || document.documentElement).appendChild(d);
     // While it plays, the screen holds only what the reference shows: the compass, the Fever bar, THE CURE and B Stop.
+    // The core rings (#hud119) and the Bloodied notice (#hyg108) come back when it ends (QA run 13, 22 Dec).
     // The button hints, the quest card, the minimap and the hotbar step aside (played 22 Dec: "Interact Y / Focus LT"
     // ran into "B Stop" and the Fever bar sat on the minimap).
     const st = document.createElement('style');
-    st.textContent = 'body.eat16on #padHints,body.eat16on #pr70,body.eat16on #obj837,body.eat16on #qg837,body.eat16on #mm111,body.eat16on [id*=minimap],'
+    st.textContent = 'body.eat16on #padHints,body.eat16on #pr70,body.eat16on #hud119,body.eat16on #hyg108,body.eat16on #obj837,body.eat16on #qg837,body.eat16on #mm111,body.eat16on [id*=minimap],'
       + 'body.eat16on [class*=minimap],body.eat16on #hotbar,body.eat16on #goals,body.eat16on #stats,body.eat16on #topbtns{visibility:hidden!important}';
     (document.head || document.documentElement).appendChild(st);
     const q = k => d.querySelector('[data-k="' + k + '"]');
