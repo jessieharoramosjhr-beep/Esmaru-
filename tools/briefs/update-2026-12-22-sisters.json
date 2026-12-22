@@ -1,0 +1,129 @@
+{
+ "label": "E S M A R U   /   22 DECEMBER 2026   •   THE SISTERS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page adds to the other 22 December pages behind it. It is a script decision; nothing on it is built yet.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The Sisters: free on paper",
+   "sections": [
+    [
+     "Free, and not free",
+     "If the player answers “No” to “Do you own slaves?”, Hesa and Tavi have letters of freedom. Jessie, 22 December: “though they’re technically free, they’re not really free.” They are still women in that time, they are not Castilian, and the men of the crew treat them badly for both. Hesa is still being forced to marry a man she did not choose."
+    ],
+    [
+     "Two woods scenes",
+     "The woods scene on Lisuna’s second day now has two scripts. The original is for “Yes. They are mine.” The new one is for “No. I paid the notary.” In it Hesa tells Lisuna “Somos libres.” Lisuna answers: then come home with me. Nobody can answer her, because Tavi is too ill to walk and Hesa will not leave her."
+    ],
+    [
+     "The man",
+     "He never calls Hesa his property. He tells her she is going to be his wife. “I haven’t said yes.” “Nobody asked you.” The men still use Juana and Ana. The marriage is a threat, never a romance. Tavi’s pregnancy stays hidden."
+    ],
+    [
+     "Still open",
+     "Who the man is; whether Mateo knows about the marriage and let it stand; who arranged it; whether Hesa can be saved on Mateo’s freed route."
+    ],
+    [
+     "Status",
+     "Script only, waiting for Jessie to read it. Not built. docs/scripts/lisuna/day-02/the-sisters-free-on-paper/."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The Sisters: free on paper",
+   "sections": [
+    [
+     "One encounter, two versions",
+     "The game reads both sisters’ saved status when the encounter starts and plays the held or the freed version for the whole scene. Today the built scene does not read it, so both answers play the held version."
+    ],
+    [
+     "The reach",
+     "Same input as the original’s grab. In the freed version Lisuna holds out her hand, Hesa takes it, walks two steps and stops when Tavi speaks. Nobody is hit. One reach only."
+    ],
+    [
+     "Hide, leave, follow, confront",
+     "The routes are the original’s. Following leads to a camp with no rope and no guard. Confronting the crew still ends in death or capture."
+    ],
+    [
+     "Status",
+     "Script only, waiting for Jessie to read it. Not built. docs/scripts/lisuna/day-02/the-sisters-free-on-paper/."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Language-Brief.pdf": {
+   "title": "The Sisters: free on paper",
+   "sections": [
+    [
+     "Who speaks what",
+     "Lisuna speaks Keilan and has one Castilian word here: “¿Libres?” Hesa and Tavi answer in Castilian. The marriage is said in Castilian; the player reads it and Lisuna catches only pieces."
+    ],
+    [
+     "Keilan pending",
+     "All of Lisuna’s lines are glosses. Hesa whispers one Keilan word that a ten-year-old would have known; the word is not chosen. No new Keilan was made up."
+    ],
+    [
+     "“En cristiano”",
+     "The crewman’s order to speak Castilian. The phrase is old in Spanish, but no dated example from the 1490s was found, so the line is provisional. All the Castilian needs a native read."
+    ],
+    [
+     "Status",
+     "Script only, waiting for Jessie to read it. Not built. docs/scripts/lisuna/day-02/the-sisters-free-on-paper/."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Music-Brief.pdf": {
+   "title": "The Sisters: free on paper",
+   "sections": [
+    [
+     "The same two motifs",
+     "Hesa’s breath call and Tavi’s struck-wood answer. The captivity arrangement is not used, because it would answer the scene’s question for the player."
+    ],
+    [
+     "Where the music stops",
+     "It stops on “Come home with me.” Three seconds of silence follow. The two steps are leaves underfoot only. Nothing swells when Hesa answers the crewman and nothing falls when he answers her."
+    ],
+    [
+     "Status",
+     "Script only, waiting for Jessie to read it. Not built. docs/scripts/lisuna/day-02/the-sisters-free-on-paper/."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The Sisters: free on paper",
+   "sections": [
+    [
+     "The same clothes",
+     "The freed sisters look exactly as the held sisters do. The one new visible thing is the shape of a folded paper under the stitching of Tavi’s hem, seen when she presses it."
+    ],
+    [
+     "What to look for",
+     "The slope to the houses stays in frame as a way out nobody takes. At the camp: two beds apart by the goats, a man’s coat folded on Hesa’s, no rope. New poses: the hand taken, two steps and a stop, the leaf picked from her hair."
+    ],
+    [
+     "Status",
+     "Script only, waiting for Jessie to read it. Not built. docs/scripts/lisuna/day-02/the-sisters-free-on-paper/."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Script: The Sisters, free on paper",
+   "sections": [
+    [
+     "What was found",
+     "The title’s answer is saved, but 055zzzm-sisters-wood.js never checks whether the sisters are held or freed. Both answers play the held scene."
+    ],
+    [
+     "What was written",
+     "A second script in the original’s format, with a dialogue sheet and an acceptance table. No game code changed and no game test was run."
+    ],
+    [
+     "Next",
+     "Jessie reads the script. Then add the freed version to the same encounter, not a parallel one, and test both answers on the controller."
+    ],
+    [
+     "Status",
+     "Script only, waiting for Jessie to read it. Not built. docs/scripts/lisuna/day-02/the-sisters-free-on-paper/."
+    ]
+   ]
+  }
+ }
+}

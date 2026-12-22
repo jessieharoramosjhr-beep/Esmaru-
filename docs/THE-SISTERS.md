@@ -2,6 +2,16 @@
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
 
+## Freed version · script written 22 Dec, not built
+
+[Script and dialogue sheet](scripts/lisuna/day-02/the-sisters-free-on-paper/README.md)
+
+- **Purpose:** the woods scene for a player who answered “No. I paid the notary for their letters of freedom.” The original stays for “Yes.”
+- **Finding:** `055zzr-sisters-ask.js` and `055l-two-women.js` save the answer, but `055zzzm-sisters-wood.js` never reads held or freed. Both answers play the held scene.
+- **Decision (Jessie, 22 Dec):** they are “technically free” but “not really free”: women in that time, not Castilian, and Hesa “still being forced to marry that man.” The freed version says the marriage aloud in Castilian; the original keeps it hidden.
+- **Tests:** none run; no game code changed. The Word document was rendered and looked at.
+- **Next:** Jessie reads it and settles the open list in its README. Then add it as a second version of the same encounter, choosing by both sisters' saved status, and play both answers on the controller.
+
 ## Resume here · gameplay checked at 5c1e47b
 
 [In-game frames](../qa/sisters-wood/README.md) · [Living story brief](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/docs/repository-organization/docs/briefs/current/STORY-SCRIPT.md) · [Screenplay and dialogue](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/script/docs/scripts/lisuna/day-02/the-sisters)

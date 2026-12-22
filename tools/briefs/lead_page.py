@@ -103,7 +103,7 @@ def update_docx(upd, name, b):
     heading = next(p for p in P if p.style.name == 'Heading 1')
     sub = next(p for p in P[:20] if p.runs and p.runs[0].bold and p.style.name == 'Normal')
     body = next(p for p in P[:20] if p.style.name == 'Normal' and p._p.find(qn('w:pPr')) is not None and not (p.runs and p.runs[0].bold))
-    note = next(p for p in P[:30] if p.style.name == 'Normal' and p._p.find(qn('w:pPr')) is None and p.runs and not p.runs[0].bold)
+    note = next(p for p in P[:30] if p.style.name == 'Normal' and p._p.find(qn('w:pPr')) is None and p.runs and p.runs[0].text and not p.runs[0].bold)
 
     def clone(tpl, text):
         el = copy.deepcopy(tpl._p)

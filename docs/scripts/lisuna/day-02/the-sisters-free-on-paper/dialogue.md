@@ -1,0 +1,66 @@
+# The Sisters: Free on Paper · dialogue sheet
+
+Lisuna’s English text is a gloss. Record only approved Keilan. Castilian translations are for the audience.
+
+| Cue | Speaker | Spoken text | English | Direction |
+|---|---|---|---|---|
+| S01.00 | Tavi | ¡Hesa, date prisa con el agua! | Hesa, hurry up with the water! | shouting through tears |
+| S01.01 | Hesa | ¡Ya voy! ¡No te levantes! | I’m coming! Don’t get up! |  |
+| S01.02 | Tavi | ¡Pues corre! ¡Que ya nos estarán buscando! | Then hurry! They’ll be looking for us by now! |  |
+| S01.03 | Tavi | Por favor. Si me ve así otra vez, me echa a la playa. | Please. If he sees me like this again, he’ll throw me off onto the beach. |  |
+| S01.04 | Lisuna | Keilan pending | Stupid foreigners. | muttering, audible through the trees |
+| S01.05 | Hesa | ¿Estúpidas? | Stupid? | calling back, startled and offended |
+| S03.06 | Lisuna | Keilan pending | You understood me? Who are you? |  |
+| S03.07 | Hesa | Hablas keilan. | You speak Keilan. | almost disbelieving |
+| S03.08 | Lisuna | Keilan pending | Of course I do. How do you know it? |  |
+| S03.09 | Tavi | Hesa. Vámonos. | Hesa. Let’s go. | low, impatient |
+| S03.10 | Hesa | Hace mucho que no se lo oigo hablar a nadie más. | I haven’t heard anyone else speak it in so long. |  |
+| S03.11 | Lisuna | Keilan pending | Where are you from? |  |
+| S04.12 | Hesa | No me acuerdo de mucho. Había montañas. Y árboles con ramas como esas. | I don’t remember much. There were mountains. And trees with branches like those. |  |
+| S04.13 | Lisuna | Keilan pending | We have those here. |  |
+| S04.14 | Hesa | El olor… las montañas. Tavi, ¿y si ya estuvimos aquí? | The smell… the mountains. Tavi, what if we’ve been here before? |  |
+| S04.15 | Lisuna | Keilan pending | Then why are you dressed like them? |  |
+| S04.16 | Tavi | Porque es lo que nos dan. | Because it’s what they give us. | sharp, exhausted |
+| S04.17 | Lisuna | Keilan pending | You belong to them? |  |
+| S04.18 | Hesa | No. Somos libres. Hay un papel. | No. We’re free. There’s a paper. |  |
+| S04.19 | Lisuna | ¿Libres? | Free? | the one Castilian word, trying it in her mouth |
+| S04.20 | Hesa | Que nadie es dueño de mí. | That nobody owns me. |  |
+| S04.21 | Lisuna | Keilan pending | Then get up. Come home with me. | as if it were the simplest thing in the world |
+| S04.22 | Tavi | Libre no es lo mismo que poder irse. | Free isn’t the same as being able to leave. | quietly, to Hesa, not to Lisuna |
+| S06.23 | Lisuna | Keilan pending | Come. Before they get here. | holding out her hand |
+| S06.24 | Tavi | Si te vas tú, me quedo yo con él. | If you go, I’m the one left with him. | not loud; she can’t get up |
+| S06.25 | Lisuna | Keilan pending | Bring her. Both of you. I know where we can hide. |  |
+| S06.26 | Tavi | No puedo ni ponerme de pie. | I can’t even stand up. |  |
+| S06.27 | Lisuna | Keilan pending | You said nobody owns you! |  |
+| S06.28 | Hesa | Eso dice el papel. | That’s what the paper says. |  |
+| S05.29 | Man | ¡Juana! ¡Ana! | Juana! Ana! | closer, off-screen |
+| S05.30 | Lisuna | Keilan pending | Those aren’t your names. |  |
+| S05.31 | Tavi | Vete. Antes de que te vean. | Go. Before they see you. | barely above a whisper |
+| S07.32 | Tavi | Déjame hablar a mí. | Let me do the talking. | to Hesa |
+| S07.33 | Crewman | ¿Quién os ha dado permiso? | Who gave you permission? |  |
+| S07.34 | Tavi | Nadie, señor. Estaba mala y… | Nobody, sir. I was sick and… |  |
+| S07.35 | Hesa | No nos hace falta permiso. | We don’t need permission. | over her |
+| S07.36 | Crewman | ¿Ah, no? | Oh, no? |  |
+| S07.37 | Hesa | Somos libres. Don Álvaro pagó las cartas. | We’re free. Don Álvaro paid for the letters. |  |
+| S07.38 | Crewman | A ver. Enséñame la tuya. | Let’s see. Show me yours. |  |
+| S07.39 | Tavi | Están en el barco, señor. | They’re on the ship, sir. | too quickly |
+| S07.40 | Crewman | El papel dice que no eres esclava. No dice que seas castellana. | The paper says you’re not a slave. It doesn’t say you’re Castilian. |  |
+| S07.41 | Hesa | Keilan pending | One word a ten-year-old would have known | under her breath |
+| S07.42 | Crewman | En cristiano. | In Christian. |  |
+| S07.43 | Crewman | Vas a ser mi mujer. Ve aprendiendo a contestarme. | You’re going to be my wife. Start learning how to answer me. |  |
+| S07.44 | Hesa | Yo no he dicho que sí. | I haven’t said yes. |  |
+| S07.45 | Crewman | Nadie te lo ha preguntado. | Nobody asked you. | without any anger |
+| S07.46 | Crewman | Antes eras más callada. Me gustabas más. | You used to be quieter. I liked you better. |  |
+| S07.47 | Tavi | Ya vamos, señor. | We’re coming, sir. |  |
+| S07.48 | Crewman | Tú, lejos de la comida. A saber qué traéis de esas islas. | You, keep away from the food. God knows what you people bring from those islands. | to Tavi, stepping back from her |
+| S08.49 | Hesa | Podríamos subir. Con ella. | We could go up. With her. |  |
+| S08.50 | Tavi | ¿Y si allí tampoco nos quieren? | And if they don’t want us up there either? |  |
+| S09.51 | Crewman | ¿Quién es esa? | Who is that? |  |
+| S09.52 | Tavi | No la conocemos, señor. | We don’t know her, sir. | too quickly |
+| S09.53 | Crewman | Pues es igual que vosotras. | Well, she’s just like you. | looking from Lisuna to Hesa and back |
+| S09.54 | Crewman | Andando. | Move along. |  |
+| S10.55 | Lisuna | Keilan pending | There’s no rope. I looked for one. Why don’t they run? | thought, not spoken |
+| S12.56 | Lisuna | Keilan pending | Leave them alone. | controlled anger |
+| S12.57 | Crewman | Es mi mujer. | She’s my wife. | reasonable, almost amused |
+| S12.58 | Hesa | ¡No lo soy! | I am not! |  |
+| S12.59 | Tavi | Vete. ¡Por favor! | Go. Please! | urgent, to Lisuna |
