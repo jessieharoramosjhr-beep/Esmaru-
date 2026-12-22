@@ -42,7 +42,7 @@
 | [docs/LISUNA.md](../../LISUNA.md) | 9414 |
 | [docs/MATEO.md](../../MATEO.md) | 15327 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
-| [docs/PALE-BITE.md](../../PALE-BITE.md) | 14497 |
+| [docs/PALE-BITE.md](../../PALE-BITE.md) | 14749 |
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 7788 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 9680 |

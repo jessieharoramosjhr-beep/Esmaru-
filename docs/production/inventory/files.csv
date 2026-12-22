@@ -49,7 +49,7 @@ docs/LISUNA-VOICE-LINES-HANDOFF.md,docs,1695,6926a9465239e53e20a04085fe6300134e4
 docs/LISUNA.md,docs,9414,3c6e257fd7dce870d4095451b195e5cc8ed65d40
 docs/MATEO.md,docs,15327,d64307186e1aa14badc2623e8ce30cbae10140e9
 docs/MISSION-CRAFT.md,docs,5649,a1b91966da6bbe8d736cf834d79d0bb1e1d52801
-docs/PALE-BITE.md,docs,14497,48e129a9df2708cd4b3598488d00c9da51aa9ede
+docs/PALE-BITE.md,docs,14749,8e256200b72751ff297c4bb78b13e98fa03db5b0
 docs/PALE-FACES.md,docs,6307,9127b1d8872bf9159b74d4a912cf1b66d1dc2657
 docs/PALE-FEEDING.md,docs,7788,869e2f12b3ac98a313276ff639314dbf49c01cc9
 docs/PALE-PERFORMANCE.md,docs,9680,5cbc5da36532c23eb3dc1464f9b79cc57b7f7c14
@@ -539,7 +539,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,10732296,d27b883c12aa833c8c024562dc9b4793a6dd8974
+game/hollow-hearth.js,game,10732893,81a070d5779cc07dcff20cdc0c40ea4acb52313d
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1141,7 +1141,7 @@ source/main/055zzzzi-lisuna-aftershock.js,source/main,6236,d76ee29e42dbbe17f7ec3
 source/main/055zzzzj-lisuna-score.js,source/main,4455,01323305ef0fa0bd7a3ba23431efd5717936d6a7
 source/main/055zzzzk-lisuna-morning.js,source/main,6861,cbad580586d0b08cf6e95ababc47398f7e9dd3d4
 source/main/055zzzzl-names-belong.js,source/main,7171,604ffddd70dbef138b37213edf3cdca4daa6bac2
-source/main/055zzzzm-eaten-alive.js,source/main,18468,4aeda4d5b9a6f3e098a3aa28217e2a1e1352bc43
+source/main/055zzzzm-eaten-alive.js,source/main,19655,1d15c5b06189c0f6343ec72a3413aefaed1a9c78
 source/main/056-close-and-service-worker.js,source/main,1176,03b7836807b9ba8234001f2c1dd604fafbb1dbe0
 source/main/INDEX.md,source/main,86191,6872ae687a1dd88f5fed75aff5cb98c5cba8aadc
 source/neighbourhood-stories.js,source,7641,45c19f35ac162149b3a17f49a7a223f733d09175
@@ -1187,7 +1187,7 @@ tests/dev-tools.cjs,tests,13356,b3c71b37e434d2015ae818e2466c66e7ae13cf75
 tests/don-alvaro-retopo.cjs,tests,2297,8e98ad7b4c186f82cb7dc1358ba80c4487c4963e
 tests/dragon-tree.cjs,tests,6808,6f4ba372790f500b0d8bb3666121b1fa8472782a
 tests/eagle-eye.cjs,tests,13093,eac1d386fccae313fe9d8b2afa4c63a168585ab7
-tests/eaten-alive.cjs,tests,5722,32967ca14c2729e25d69a530a890b5ed31f55d64
+tests/eaten-alive.cjs,tests,6289,19169016ac743d73fd17925ea4c49f8e80ccb55b
 tests/encounter-motion.cjs,tests,2764,67a0921e248cde21105f4d016f591ef044b82dca
 tests/encounter-pad.cjs,tests,5642,0f09e90a69bac80f47ce87bc11229a30792fa626
 tests/fallen-rest.cjs,tests,3535,aa2e018367f0d0d02ca720370f2710c596ff4375
@@ -1236,7 +1236,7 @@ tests/npc-paths.cjs,tests,9944,238227ea9d32a954b614685789f04279701f66db
 tests/open-body.cjs,tests,5194,751f9677f18951e8be03fb5adacf4907f21abfd2
 tests/open-days.cjs,tests,2130,2bfd4b8354ccf71c5f55ba3b863d1a0b80f3b9a3
 tests/pale-approach.cjs,tests,1449,f4508bd91ddd62a435ea4e6b1408327c250644b4
-tests/pale-bite-play.cjs,tests,22008,cf1c2937521ddbeb376b6c722aa894d6ff16a828
+tests/pale-bite-play.cjs,tests,22135,53154b47e46e684e4b3198f36a300bbb9b01507c
 tests/pale-bite.cjs,tests,14272,5f1f8592b7b20e0a26fd13366ac36f24e0c006bd
 tests/pale-bodies.cjs,tests,9061,5262594941e4764babfac46f99c57f91b07d02c4
 tests/pale-household.cjs,tests,1010,18bb2cc7b05ec6da7040f3d4a28b1dd5f08ada76
