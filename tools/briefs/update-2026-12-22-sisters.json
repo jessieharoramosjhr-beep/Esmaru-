@@ -1,7 +1,7 @@
 {
  "label": "E S M A R U   /   22 DECEMBER 2026   •   THE SISTERS",
  "footer": "Current direction   /   Earlier editions follow for reference",
- "closing": "This page adds to the other 22 December pages behind it. It is a script decision; nothing on it is built yet.",
+ "closing": "This page adds to the other 22 December pages behind it. The scripts on it are not built. The one game change is the cut marriage.",
  "briefs": {
   "Esmaru-v1.10-Game-Bible.docx": {
    "title": "The Sisters: free on paper",
@@ -36,7 +36,15 @@
     ],
     [
      "Gil takes Tavi back",
-     "Jessie, 22 December: Gil kidnaps the one sister who makes it home. The player should feel the question: “how good could you be having company like Gil?” Many people “just didn’t question the people around them,” and the story shows it. Planned, not built: docs/plans/MATEO-TWO-ROADS.md."
+     "Scripted, not built: What You Paid For. Gil wants back the one sister who got home, and Mateo is there doing most of the work. If he does it she is gone for that playthrough, unless the player chooses to get her back. He can also refuse. The player should feel the question: “how good could you be having company like Gil?” docs/scripts/mateo/ash-vale/what-you-paid-for/."
+    ],
+    [
+     "Mateo can kill Gil",
+     "Jessie, 22 December: he does not have to be compliant. He can kill Gil to keep his name and hide the body before the crew finds out. “If you do it sneaky enough, like nobody will know at all.” How the player plays decides what the camp believes. Proposed: if Gil’s axe is left behind, they blame the Keilan, and Mateo must speak or stay quiet."
+    ],
+    [
+     "Cut: marrying them for love",
+     "Mateo can no longer court or marry Hesa or Tavi for love (Jessie: “cut it”). This is in the game now. Old saves keep an existing marriage; the Dark Path bargain is unchanged."
     ],
     [
      "Mateo’s road out",
@@ -44,7 +52,7 @@
     ],
     [
      "Still open",
-     "Whether Gil gives up the name at once or holds it over Mateo; whether helping always saves Hesa; how this sits beside the built route where Mateo marries one of the sisters."
+     "Whether Gil gives up the name at once or holds it over Mateo; what decides whether Hesa dies or is married to him; whether helping always saves her."
     ],
     [
      "Status",
@@ -76,8 +84,8 @@
      "In What Did He Say, one speak prompt is used three times: a line he cannot finish, a table question where silence works best, and a blank prompt where Mateo tries and says nothing. Script only; its new ideas wait for Jessie’s yes. docs/scripts/mateo/voyage/what-did-he-say/."
     ],
     [
-     "Planned: two roads",
-     "Gil asks for a small favour, and it is Tavi’s kidnapping. The player can go, stay, refuse or warn her family; every outcome carries on. No morality meter. Mateo then rises with Gil or leaves to live with the Keilan. docs/plans/MATEO-TWO-ROADS.md."
+     "Scripted: What You Paid For",
+     "The player leads up the slope, calls Tavi out, ties her on his own button and carries her down. A second “No” refuses. Killing Gil is never prompted; the player then has until first light to hide him, clean up and take his things. Everything that exposes him can be seen and prevented. No morality meter. docs/scripts/mateo/ash-vale/what-you-paid-for/."
     ],
     [
      "Status",
@@ -101,6 +109,10 @@
      "Gil’s order to speak Castilian. The phrase is old in Spanish, but no dated example from the 1490s was found, so the line is provisional. All the Castilian needs a native read."
     ],
     [
+     "What You Paid For",
+     "All Castilian except one Keilan word Soren says asleep: a small word for a small girl, not chosen yet. Gil’s last words are “Mateo. Soy yo.” Needs a native read."
+    ],
+    [
      "Status",
      "Script only, waiting for Jessie to read it. Not built. docs/scripts/lisuna/day-02/the-sisters-free-on-paper/."
     ]
@@ -116,6 +128,10 @@
     [
      "Where the music stops",
      "It stops on “Come home with me.” Three seconds of silence follow. The two steps are leaves underfoot only. Nothing swells when Hesa answers Gil and nothing falls when he answers her. Two more seconds of silence follow “Don Álvaro already knows.”"
+    ],
+    [
+     "What You Paid For",
+     "No score at the rope or in the killing. Gil hums a tune going up and coming down; if he dies it never plays again. Breakfast keeps the ordinary camp music."
     ],
     [
      "Status",
@@ -135,6 +151,10 @@
      "The slope to the houses stays in frame as a way out nobody takes. At the camp: two beds apart by the goats, a man’s coat folded on Hesa’s, no rope. New poses: the hand taken, two steps and a stop, the leaf picked from her hair."
     ],
     [
+     "What You Paid For",
+     "New props: a door bar, one bowl then two, Gil’s lantern on its side still lit, his axe and tied bag. New poses: shoes in hand, the wrist tie, the bite, Hesa holding out a wet cloth. Kept short and never glamorous."
+    ],
+    [
      "Status",
      "Script only, waiting for Jessie to read it. Not built. docs/scripts/lisuna/day-02/the-sisters-free-on-paper/."
     ]
@@ -149,7 +169,7 @@
     ],
     [
      "What was written",
-     "A second script in the original’s format, with a dialogue sheet and an acceptance table. No game code changed and no game test was run. The built lines where Mateo marries a freed sister (055l-two-women.js) do not know about Gil’s claim and need rewriting. So does the arrival note, which says Mateo bought both; Gil bought Hesa."
+     "A second script in the original’s format, with a dialogue sheet and an acceptance table. Still to rewrite when it is built: the arrival note in 055l-two-women.js, which says Mateo bought both. Gil bought Hesa."
     ],
     [
      "Next",
@@ -158,6 +178,10 @@
     [
      "Second script",
      "What Did He Say, Mateo’s side of the same silence, in the same format. No code changed. Script only; its new ideas wait for Jessie’s yes. docs/scripts/mateo/voyage/what-did-he-say/."
+    ],
+    [
+     "Changed in the game",
+     "055l-two-women.js: marriage for love removed, and the ordinary flirt, court and propose menus no longer work on either sister. The new check in tests/sisters-story.cjs passes. Later steps of that test (the sisters’ plans and wages) fail at changing places, with and without this change, and need a fix. What You Paid For is script only. docs/scripts/mateo/ash-vale/what-you-paid-for/."
     ],
     [
      "Status",

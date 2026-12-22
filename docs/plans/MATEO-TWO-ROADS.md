@@ -1,6 +1,7 @@
 # Mateo: good company, and the road out · design record, not built
 
-Status: Jessie's direction, typed 22 Dec 2026. Nothing here is built. The mission in §3 has no script yet.
+Status: Jessie's direction, typed 22 Dec 2026. Nothing here is built. The mission in §3 is scripted:
+[What You Paid For](../scripts/mateo/ash-vale/what-you-paid-for/README.md).
 
 - **[Jessie]** what Jessie wrote. - **[canon]** already in the docs or the game.
 - **[S]** sourced history (search summaries only; full texts not opened). - **[G]** proposed here, not approved.
@@ -21,6 +22,12 @@ Related: [../MATEO.md](../MATEO.md) §2 · [LATE-STORY-ROUTES.md](LATE-STORY-ROU
 - A path where Mateo can "help the Keelan people, maybe even be able to marry into one of the families without having to
   force it and being able to join their culture. But ... he's gonna have to stop being a piece of shit."
 - "He would leave his own people and he would like be living with them and like helping them."
+- "Yes, he's there. He's actually the one that's doing most of the work."
+- "She's gone for the rest of that playthrough because getting her back is optional."
+- "You don't have to be compliant ... you could literally kill Gil if you don't want yourself to be found out and hide his
+  body before the crew finds out." "If you do it sneaky enough, like nobody will know at all. But like depending on how the
+  player plays."
+- On marrying Hesa or Tavi for love: "Okay, yeah, cut it."
 - "Let's not make it a trope. Let's try to like make it as respectful as possible."
 
 ## 2. The idea in one line [G]
@@ -44,24 +51,19 @@ Fray Tomás is the man in our company who says it, and the others find him tirin
 goes to fetch what he paid for?" The kindest thing Mateo ever did is the excuse. There is a letter of freedom; Gil knows
 which hem it is sewn into.
 
-| Beat | What happens | What the player can do |
-|---|---|---|
-| 1. The favour | Gil asks at the house he built for Mateo. He is cheerful. He only needs someone to hold the lamp. | Agree, say nothing (Gil takes it as yes), refuse, or ask to think. |
-| 2. The walk | Night, up the slope. Gil is good company. Each thing he asks for is small. | Turn back at any point. He goes on without him. |
-| 3. The door | Keilan houses, a fire, two bowls set out. Nobody has been told to be afraid. | Hold the lamp; knock and warn them; stand in the way. |
-| 4. Tavi | She sees Gil, then sees who is holding the lamp. | The moment the mission is about. No music, no prompt on screen for it. |
-| 5. Morning | Tavi is in camp. Breakfast. Nobody asks where she came from. | Say something, or eat. |
+The beats are in the script. In short:
+- *He does it.* The player leads, calls her out, ties her and carries her down. In the morning everyone in camp has a reason
+  not to ask. Tavi is lost to that game unless the player chooses, unprompted, to get her back.
+- *He refuses.* Warning the family saves her; going to bed does not. Gil gives up the name either way.
+- *He kills Gil.* Never offered by a prompt. The body, the blood, the witnesses and Gil's things decide what the camp
+  believes: he left, he was taken, he was murdered, or Mateo did it. Done carefully, nobody ever knows and nothing brings it
+  back later.
 
-**Beat 5 is the real mission.** Each of the crew has a reason, said in passing: Battista counts what a guide is worth.
-Samuel treats her wrists and does not ask. Inés says the girl is better fed here. Diego looks at the sea. Arkaitz was
-asleep. Fray Tomás says it is a sin, and somebody passes him the bread. Then they look at Mateo, who has not spoken either.
+**Killing Gil is not the way out of the theme [G].** If his axe is left behind, the camp blames the Keilan, and Mateo has to
+speak or keep quiet once more. It also ends the best help in the game, and nobody is left who knows his name.
 
-**Outcomes, all of which carry on:**
-- *He helped:* Gil is closer than ever, and the house, land and trade come faster. The Keilan know who held the lamp.
-- *He stayed home:* it happens anyway. Gil tells him about it as a favour to him. Staying out is not the same as stopping it.
-- *He refused or warned them:* it may still happen. Gil is finished with him. This is where the cost already recorded in
-  MATEO.md §2 falls due, and where the road in §5 can open.
-- *He stopped it by force:* one of the men may die. Nobody on the slope thanks him.
+**It fits what is built.** `055zzf` keeps and decays bodies; carrying, digging and witnesses exist; the event where Gil sells
+the name (`030`, `st115GilTick`) looks for a living Gil. The heir's scene with Gil must also check that he is alive.
 
 **Care.** Taking her is frightening and short. No sexual violence, on screen or hinted for effect. Tavi is a person with
 her own plan: she can hide, lie, bite, and remember. Her pregnancy stays under the existing secret; if she is showing by
@@ -79,7 +81,7 @@ then, that needs Jessie's decision first.
 
 He does not join by being kind while living in camp. He leaves.
 
-1. **He stops.** He gives up Gil's help, the house and the title that goes with them.
+1. **He stops.** He leaves Gil, or Gil is dead and he stops hiding behind it. He gives up Gil's help, the house and the title that goes with them.
 2. **He says his name.** Mateo Arnal, to the people he wronged. It can hang him. It also takes away Gil's hold.
 3. **He helps bring her home, if she wants that,** and is not thanked. Tavi owes him nothing, forgiveness included.
 4. **He goes with no place promised.** He may be turned away. He works where he is told, by people who do not trust him.
@@ -109,8 +111,8 @@ the story is really about him [S]. So:
 ## 7. What it touches
 
 - **MATEO.md §9 item 7:** this gives him his present-day story: rise with Gil, or leave.
-- **Hesa or Tavi as his wife (`055l`, built).** Advice: take "married for love" away from the freed route. He was one of
-  the two men who bought them. Needs Jessie's yes.
+- **Hesa or Tavi as his wife (`055l`, built).** "Married for love" was cut on 22 Dec at Jessie's word. Neither sister can be courted
+  now; old saves that hold such a marriage still load. The Dark Path bargain is unchanged.
 - **LATE-STORY-ROUTES:** the road out and Route A (Lisuna helps the Castilians take the island) cannot both be true in one
   game. It fits beside Route B, where the Keilan resist.
 - **Existing guest route, language learning, memory and approval** carry most of this. Build on them.
@@ -124,8 +126,6 @@ the story is really about him [S]. So:
 
 ## 9. Open, for Jessie
 
-1. Is Mateo there when Gil takes Tavi? Proposed: he is asked, and the player decides.
-2. Can Tavi be got back again, or is she lost to that game?
-3. Remove "married for love" to Hesa or Tavi on the freed route?
-4. If the player answered "Yes. They are mine," is the road out still open to him? Proposed: yes, but longer, and Tavi's
+1. Can the road out open after a murder nobody knows about? Proposed: only if he tells the Keilan himself.
+2. If the player answered "Yes. They are mine," is the road out still open to him? Proposed: yes, but longer, and Tavi's
    family may never speak to him.

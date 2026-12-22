@@ -88,6 +88,9 @@ open questions are listed in §9; nothing there is settled here.
     him and he says nothing. New ideas in it (the left hand, the coat, the house) wait for Jessie's yes.
   - **Where it leads** (Jessie, 22 Dec): Gil kidnaps Tavi back from her people, and Mateo can rise with Gil or leave his
     own people and live with the Keilan. Plan, not built: [plans/MATEO-TWO-ROADS.md](plans/MATEO-TWO-ROADS.md).
+  - **Mateo can kill him** (Jessie, 22 Dec): he can refuse to help take Tavi, or kill Gil to keep his name and hide the body
+    before the crew finds out. "If you do it sneaky enough, like nobody will know at all." How it is played decides. Scripted,
+    not built: [What You Paid For](scripts/mateo/ash-vale/what-you-paid-for/README.md).
   - **Gil is his way up** (Jessie, 22 Dec): "helping them in any way" damages his relationship with Gil, "and Gil is gonna be
     the one who helps him advance the most in the game."
     - Any help counts, not only stopping the marriage.

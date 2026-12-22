@@ -48,7 +48,7 @@ The state lives in their `society72.enslaved` records, so the game's existing sy
 ### Freed (First Light start, or freed later)
 
 - **Their first scene:** "We will talk for you, for wages. We will not lie for you." Battista sneers at the notary's paper.
-- **Teaching:** three Keilan words a day, four once you're married.
+- **Teaching:** three Keilan words a day.
 - **Interpreting:** after two days, they interpret when they stand near you and the person you're talking to (052 `bridge`).
 - **The reunion** (Tobin or Soren Moss sees them). "Grandfather has set two bowls at the treeline every winter since." You answer:
   - "They are free. Their home is wherever they choose." Originals +6. They eat at their grandfather's fire every night and still work for wages.
@@ -57,6 +57,7 @@ The state lives in their `society72.enslaved` records, so the game's existing sy
 
 - **Free on paper** (Jessie, 22 Dec): “though they’re technically free, they’re not really free.” The crew still treats them badly as women and as people who are not Castilian, and Hesa is being forced to marry Gil. Mateo knows and says nothing, because Gil keeps his secrets. Both men paid: Gil bought Hesa, meaning to marry her; Mateo wanted to help, and bought Tavi so they would stay together. Suggested: one bill, in Don Álvaro’s name, paid from the stolen gold. Script, not built: `docs/scripts/lisuna/day-02/the-sisters-free-on-paper/`. The happier freed lines above need a reread against it.
 - **[S]** Seville's letters of freedom could be given, bought, or conditional on more years of service ([Fernández Chaves, 1512–1600](https://revistas.usc.gal/index.php/ohm/article/view/8741/13090); search summary only, and later than 1495).
+- **Marriage for love is cut** (Jessie, 22 Dec 2026). Any older line here about a chosen marriage describes old saves only.
 - **Gap:** no source found on freed Canary women in a ship's company, or on how such a marriage was arranged.
 
 ### Held (Dark Path start)

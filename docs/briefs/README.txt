@@ -17,5 +17,5 @@ The supper and night shore lead the current story, art, language, music, control
 Every brief now opens with a page dated 22 December: the cure as a person eaten whole and alive (Lina Fen in the story, two more at random), tying before eating, what the eaten cry, Lisuna losing herself, her open days and hunting, Ralena's memory, the shepherd's pole (horn, then iron after trade) and the closing-time autosave. The Bible's 18 December page "The cure is a bearer's blood" is corrected in place. The Mainland Peoples brief remains current; its page names one open question (how the mainland peoples reach their dead). Made with tools/briefs/lead_page.py from tools/briefs/update-2026-12-22.json; the next update adds a new JSON and runs the same tool.
 
 
-22 December, The Sisters: free on paper • script, not built
-Six briefs open with a page on the freed version of the woods scene: Bible, Gameplay and Controller, Language, Music, Reference Art and Development Notes. Mainland Peoples and Playtest Screenshots are untouched, as nothing in them changed. Made from tools/briefs/update-2026-12-22-sisters.json.
+22 December, The Sisters: free on paper • scripts, not built; one game change (Mateo can no longer marry a sister for love)
+Six briefs open with a page on the freed version of the woods scene and the Mateo and Gil scripts that follow it: Bible, Gameplay and Controller, Language, Music, Reference Art and Development Notes. Mainland Peoples and Playtest Screenshots are untouched, as nothing in them changed. Made from tools/briefs/update-2026-12-22-sisters.json.

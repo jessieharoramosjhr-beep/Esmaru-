@@ -70,6 +70,13 @@ const server = http.createServer((req, res) => {
     const h = entity('hesa'), t = entity('tavi');
     const actions = await G(`(() => { tgtEnt=${h}; return actionsFor().map(x=>x.n); })()`);
     assert(actions.includes('Words Kept · read the book with Hesa'));
+    // Jessie, 22 Dec 2026: marriage for love is cut. However fond a free sister is, no road offers it.
+    const courting = await G(`(() => { const out=[],d=dayCount,a=FAM.age; dayCount=30; FAM.age=Math.max(25,a||0); for(const e of HH.two1125.find()){ const n=e.v.name,rom=FAM.rom[n],court=FAM.court; addFriend(e,60); FAM.rom[n]=90; FAM.court=n; tgtEnt=e;
+      out.push(canRomance(e), romanceSceneEligible69(e), dateAvailable76(e), ...actionsFor().concat(famActs(e)).map(x=>x&&x.n||'').filter(n=>/marry|^Flirt|court|^Propose/i.test(n))); FAM.rom[n]=rom||0; FAM.court=court; } dayCount=d; FAM.age=a;
+      const other=villagers().find(e=>!HH.two1125.isSister(e)&&(e.v.age??30)>=18&&!e.v.kin&&!e.v.partner66&&!e.v.court66); return {out,other:other?canRomance(other):null}; })()`);
+    assert(courting.out.every(x=>!x), 'a sister can still be courted: '+JSON.stringify(courting.out));
+    if(!(await G('FAM.partner'))) assert.equal(courting.other,true,'ordinary courting still works for everyone else');
+    console.log('PASS neither sister can be courted or married for love');
     await G(`HH.sistersStory.personal(${h})`);
     await choose('listen');
     assert.match(await page.locator('.sceneLine69').innerText(), /remember|listening|Good/);

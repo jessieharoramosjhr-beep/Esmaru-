@@ -21,8 +21,7 @@
      is speaking for you). Fray Tomás confronts you with the bulls. Their family knows them, demands them back, and if
      you refuse comes for them in the night (a taken house keeps them in, at a price).
    - "wife" while held: the steward's word, answered with silence; harsher from everyone.
-   - married for love: a free sister who trusts you can say yes. Fray and her grandfather's fire both; you become kin
-     to the Moss hearth. Prejudiced settlers turn on you a little.
+   - married for love: cut (Jessie, 22 Dec 2026). Old saves that hold one still read correctly.
    - married as a bargain (Dark Path): she marries you so you will free her sister; Fray makes you free them both first.
      A price, not a marriage, to the Keilan; children wait on her trust (st116FamilyGate).
    No sexual content and no consent implied where there is none. */
@@ -167,24 +166,14 @@
   /* ---------- marriage ---------- */
   function wedFamily(e, kind) { FAM.partner = e.v.name; FAM.court = ''; e.v.spouse = true; const r = recOf(e); r.wed1125 = kind; r.wedDay1125 = dayCount || 1;
     try { crier(FAM.me + ' and ' + e.v.name + ' were married today' + (kind === 'love' ? ', before the friar and before her grandfather’s fire.' : '. She married to free her sister.')); } catch (_) {} }
-  function askLove(e, w) {
-    const t = T(), r = recOf(e), k = T().kin ? person('Soren Moss') : null;
-    if (fr(e) < 40 || r.refused1125 === dayCount) { r.refused1125 = dayCount; F(e, 1); say(e, fr(e) < 20 ? 'You hired me to talk. Not this.' : 'Ask me again when you know me. Not before.', 3800); return; }
-    return playStoryScene69({ id: 'two1125-ask-' + w.key, actor: e, title: w.own + ' · a question', gesture: 'warmth',
-      line: 'Fourteen years nobody asked me anything. Now you ask me this.\n\n(She is quiet a long time.)\n\n' + (t.kin ? 'Yes. Before your friar, and before my grandfather’s fire. Both, or neither.' : 'Yes. Before your friar. And if I ever find my own people, before them too.'),
-      choices: [
-        { id: 'both', text: t.kin ? '“Both. The friar and your grandfather’s fire.”' : '“Before the friar, and before your people when we find them.”', run: () => {
-          wedFamily(e, 'love'); F(e, 10);
-          if (t.kin) { stand('originals', 6, 'Married into the Moss hearth before the friar and the fire'); for (const n of MOSS) { const m = person(n); if (m) { F(m, 12); mem(m, 'wed1125', 'The newcomer married ' + w.own + ' at our fire, the old way and theirs.'); } } }
-          else stand('originals', 3, 'Married a woman of the islands of her own will');
-          for (const o of villagers()) { if (o === e || o.v.native63 || o.v.name === 'Fray Tomás') continue; try { const p = prejOf72(o); if (p && p.prej >= 60) F(o, -2); } catch (_) {} }
-          say(person('Fray Tomás'), 'She said yes in her own voice. I heard it. That is the whole of a marriage, and the rest is ink.', 4600);
-          say(person('Battista'), 'A slave girl from the goat cliffs. The Crown will laugh at us.', 4000);
-          note('You married ' + w.own + ' before Fray Tomás' + (t.kin ? ' and before Soren Moss’s fire. The Moss hearth sets a bowl for you now.' : '.'));
-          storyResponse69(e, t.kin ? '(At the fire Soren Moss puts a bowl of barley in your hands and says something you do not need translated.)' : 'Then I am your wife, and I am still free. Do not forget which came first.'); } },
-        { id: 'wait', text: '“Not yet. Let us wait.”', run: () => { r.refused1125 = dayCount; storyResponse69(e, 'Waiting I know how to do.'); } }
-      ] });
-  }
+  /* Marriage for love is cut. Jessie, 22 Dec 2026: "Okay, yeah, cut it." He and Gil bought them; a free sister is not courted
+     by either road (the question that stood here, or the ordinary flirt / court / propose menus). A save that already holds
+     such a marriage keeps it. The Dark Path bargain, a price and not a romance, is unchanged. */
+  const noCourt = e => !!(W(e) && FAM.partner !== e.v.name);
+  { const old = canRomance; canRomance = function (e) { return !noCourt(e) && old.apply(this, arguments); }; }
+  { const old = famActs; famActs = function (e) { const o = old.apply(this, arguments); return noCourt(e) && Array.isArray(o) ? o.filter(x => !/^(Flirt|Ask to court|Propose)/.test(x && x.n || '')) : o; }; }
+  if (typeof romanceSceneEligible69 === 'function') { const old = romanceSceneEligible69; romanceSceneEligible69 = function (e) { return !noCourt(e) && old.apply(this, arguments); }; }
+  if (typeof dateAvailable76 === 'function') { const old = dateAvailable76; dateAvailable76 = function (e) { return !noCourt(e) && old.apply(this, arguments); }; }
   function bargain(e, w, sisE) {
     const t = T(), sw = sisterOf(w), friar = person('Fray Tomás');
     return playStoryScene69({ id: 'two1125-bargain-' + w.key, actor: e, title: w.imposed + ' · a price', gesture: 'guarded',
@@ -281,8 +270,7 @@
         if (!r.voy1125) { const item = { n: h ? 'Talk to ' + e.v.name : 'Ask ' + e.v.name + ' about the voyage', story105: true, story: true, fn: () => (h ? heldScene(e, w) : freeScene(e, w)) };
           const i = list.findIndex(x => x && x.n === 'Talk to ' + e.v.name); if (i >= 0) list[i] = item; else list.unshift(item); return list; }
         if (h) { if (t.ready && t.forced !== dayCount) add('Make ' + e.v.name + ' speak to the islanders for you today', () => forceInterp(e)); add('Talk to ' + e.v.name + ' about the bill of sale', () => heldScene(e, w)); }
-        else { if (t.lesson !== dayCount) add('Learn island words from ' + e.v.name, () => lesson(e));
-          if (!FAM.partner && !wed(e) && !all().some(x => wed(x)) && fr(e) >= 25 && (dayCount || 1) >= (t.landed || 1) + 4) add('Ask ' + e.v.name + ' to marry you', () => askLove(e, w)); }
+        else if (t.lesson !== dayCount) add('Learn island words from ' + e.v.name, () => lesson(e));
         return list; }
       if (e.v.native63 && t.kin && t.kinBy === uid68(e) && !t.kinDone) list.unshift({ n: 'Hear what ' + e.v.name + ' says about Hesa and Tavi', story105: true, story: true, fn: () => kinScene(e) });
       if (e.v.name === 'Fray Tomás' && !t.fray && t.frayAsk && all().some(held)) list.unshift({ n: 'Fray Tomás has something to say about Juana and Ana', story105: true, story: true, fn: () => frayScene(e) });
@@ -328,6 +316,6 @@
             note('In the night the Moss hearth took Hesa and Tavi home. The settlers call it theft.'); } } }
     } catch (_) {} }, { id: 'two1125/tick', owner: 'claudeA' });
 
-  HH.two1125 = { women: WOMEN, find: all, isSister: e => !!W(e), isHeld: e => !!(W(e) && held(e)), spawn: spawnTwo, lengua, lesson, kinScene, frayScene, askLove, state: () => ({ ...T() }), _t: 0 };
+  HH.two1125 = { women: WOMEN, find: all, isSister: e => !!W(e), isHeld: e => !!(W(e) && held(e)), spawn: spawnTwo, lengua, lesson, kinScene, frayScene, state: () => ({ ...T() }), _t: 0 };
 })();
 /* ===================== [TWO SISTERS ON THE BOAT v1.12.5] END ===================== */
