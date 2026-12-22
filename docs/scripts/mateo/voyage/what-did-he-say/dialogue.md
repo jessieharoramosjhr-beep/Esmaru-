@@ -40,10 +40,11 @@ Everyone speaks Castilian. English is for the audience. The Castilian needs a na
 | V08.33 | Mateo | ¿Qué le pasa? | What about her? |  |
 | V08.34 | Gil | Nada. Que me caso con ella. | Nothing. I’m marrying her. |  |
 | V08.35 | Gil | Con cura y todo. Como Dios manda. | With a priest and everything. The way God says. |  |
-| V08.36 | Gil | ¿Para qué crees que la compré? Yo iba a por una. El que se empeñó en llevarse a la hermana fuiste tú. | Why do you think I bought her? I went for one. You’re the one who had to have the sister too. |  |
-| V08.37 | Gil | Y mira, me vino bien. Con la pequeña aquí, esta no se tira al agua. | And look, it did me a favour. With the little one here, this one won’t go over the side. |  |
-| V09.38 | Mateo | Gil… | Gil— | third press only; stops himself |
-| V09.39 | Gil | Mateo. | Mateo. | gently; the quietest line in the scene |
-| V10.40 | Gil | Pues ya está. | That’s that, then. | content |
-| V10.41 | Gil | Se la llevo. Que hace frío. | I’ll take it to her. It’s cold. |  |
-| V13.42 | Gil | ¿Te gusta? | You like it? | cheerful, mouth full of pegs |
+| V08.36 | Gil | Una esclava te la quita un obispo. Una mujer, no. | A bishop can take a slave off you. Not a wife. | practical |
+| V08.37 | Gil | ¿Para qué crees que la compré? De mi parte salió. Yo iba a por una. El que se empeñó en llevarse a la hermana fuiste tú. | Why do you think I bought her? She came out of my share. I went for one. You’re the one who had to have the sister too. |  |
+| V08.38 | Gil | Y mira, me vino bien. Con la pequeña aquí, esta no se tira al agua. | And look, it did me a favour. With the little one here, this one won’t go over the side. |  |
+| V09.39 | Mateo | Gil… | Gil— | third press only; stops himself |
+| V09.40 | Gil | Mateo. | Mateo. | gently; the quietest line in the scene |
+| V10.41 | Gil | Pues ya está. | That’s that, then. | content |
+| V10.42 | Gil | Se la llevo. Que hace frío. | I’ll take it to her. It’s cold. |  |
+| V13.43 | Gil | ¿Te gusta? | You like it? | cheerful, mouth full of pegs |

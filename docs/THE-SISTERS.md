@@ -12,7 +12,7 @@ Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this 
 - **Decision (Jessie, 22 Dec):** the man is **Gil**. Mateo knows and says nothing, because Gil is keeping secrets for him.
 - **Decision (Jessie, 22 Dec):** “When they bought those women, Mateo did want to help them, but Gil had other intentions.”
 - **Decision (Jessie, 22 Dec):** Mateo can help Hesa, but it hurts him; leaving the sisters alone is in his best interest. His story builds toward that choice (`MATEO.md`, section 2). Not scripted yet.
-- **Decision (Jessie, 22 Dec):** both paid. Gil bought Hesa, meaning to marry her; Mateo bought Tavi because they were sisters (reading to confirm). The arrival note in `055l-two-women.js` says Mateo bought both. Change it when building.
+- **Decision (Jessie, 22 Dec):** both paid. Gil bought Hesa, meaning to marry her; Mateo bought Tavi to keep them together (confirmed). The arrival note in `055l-two-women.js` says Mateo bought both. Change it when building.
 - **Decision (Jessie, 22 Dec):** this backstory applies only when the player frees them at the title. Freeing them later stays possible, at a cost; see `MATEO.md`, section 2.
 - **Decision (Jessie, 22 Dec):** helping the sisters in any way damages Mateo with Gil, and Gil is the one who helps him advance the most. Gil is not built that way yet (`MATEO.md`, section 2).
 - **Companion script, 22 Dec, not built:** [What Did He Say](scripts/mateo/voyage/what-did-he-say/README.md), the same silence from Mateo's side on the voyage. Its README lists what needs approval.

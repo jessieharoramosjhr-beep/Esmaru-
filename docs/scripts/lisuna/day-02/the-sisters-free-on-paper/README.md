@@ -29,7 +29,7 @@ Jessie, 22 December: “though they’re technically free, they’re not really 
 
 ## Open, for Jessie
 
-1. Confirm the reading: Gil bought Hesa, Mateo bought Tavi, and Mateo paid the notary for both letters.
+1. Both paid for from the stolen gold, Hesa out of Gil’s half, on one bill in Don Álvaro’s name. Suggested, so that Gil can pay and Hesa can not know.
 2. Whether Gil gives up the name at once if Mateo helps, or holds it over him.
 3. Whether helping always saves Hesa on Mateo’s freed route.
 4. How this sits beside the built route where Mateo himself marries one of the sisters.

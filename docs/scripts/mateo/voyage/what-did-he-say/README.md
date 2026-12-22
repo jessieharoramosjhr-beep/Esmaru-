@@ -22,6 +22,8 @@ A memory from the voyage, played as Mateo, only when the player freed the sister
 3. The house with the bar on the inside.
 4. Mateo letting Hesa believe he bought them both.
 5. The player can try to speak, and Mateo still says nothing.
+6. Gil’s reason for a wife and not a slave: “A bishop can take a slave off you. Not a wife.”
+7. Both women paid for from the stolen gold, on one bill in Don Álvaro’s name.
 
 ## Open
 

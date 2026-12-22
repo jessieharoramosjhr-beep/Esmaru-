@@ -68,8 +68,17 @@ open questions are listed in §9; nothing there is settled here.
   knows and says nothing because Gil "is also keeping some secrets for him."
   - **The purchase** (Jessie): "When they bought those women, Mateo did want to help them, but Gil had other intentions."
     They both paid. Gil bought Hesa "with the intention of marrying her". Mateo "did not plan to marry one"; he bought
-    Tavi because they were sisters (reading to confirm). The arrival note in `055l` says he bought both: to change.
+    Tavi because he noticed her and "wanted to keep them together" (confirmed 22 Dec). The arrival note in `055l` says he bought both: to change.
     **[G]** Keeping them together is also what holds Hesa: she will not leave Tavi.
+  - **Does it fit their stories?** (checked 22 Dec at Jessie's ask)
+    - *Mateo: yes.* No parents, passed between keepers, alone at thirteen. Gil only knew him as an adult, so Gil cannot
+      know why. It sits beside the gate and the wagons; it does not cancel them.
+    - *Hesa and Tavi: yes.* Taken together at ten and seven, never apart in fourteen years; Hesa sang so Tavi would stop
+      crying. To buy one would have been the first time.
+    - *Gil: with two repairs [G].* Mateo still owes him his half, so he had no gold of his own: Hesa comes out of his
+      share. And he needs a reason to want a wife: a slave from the islands could be ordered freed, a wife could not.
+    - *One line has to change:* in `055l` a freed sister says "You paid the house in Seville". The bill can carry only
+      Don Álvaro's name, so Hesa believes it until Gil tells her.
   - **[G]** The secret is the real name above. He kept the sisters together, then paid for his own safety with one of them.
   - The sisters learn that he knew: `docs/scripts/lisuna/day-02/the-sisters-free-on-paper/`.
   - **The choice his story builds toward** (Jessie, 22 Dec): "you could help her, but it would fuck up your relationship
