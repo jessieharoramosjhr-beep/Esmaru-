@@ -16,6 +16,7 @@ Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this 
 - **Decision (Jessie, 22 Dec):** this backstory applies only when the player frees them at the title. Freeing them later stays possible, at a cost; see `MATEO.md`, section 2.
 - **Decision (Jessie, 22 Dec):** helping the sisters in any way damages Mateo with Gil, and Gil is the one who helps him advance the most. Gil is not built that way yet (`MATEO.md`, section 2).
 - **Companion script, 22 Dec, not built:** [What Did He Say](scripts/mateo/voyage/what-did-he-say/README.md), the same silence from Mateo's side on the voyage. Its README lists what needs approval.
+- **What follows (Jessie, 22 Dec), planned, not built:** Gil kidnaps Tavi after she gets home. [plans/MATEO-TWO-ROADS.md](plans/MATEO-TWO-ROADS.md).
 - **Known conflict:** `055l-two-women.js` lets Mateo marry a freed sister with no word of Gil. Rewrite before building.
 - **Tests:** none run; no game code changed. The Word document was rendered and looked at.
 - **Next:** Jessie reads it and settles the open list in its README. Then add it as a second version of the same encounter, choosing by the saved title answer (`ownSlaves16`), and play both answers on the controller.

@@ -77,6 +77,8 @@ open questions are listed in §9; nothing there is settled here.
     interest to just leave these girls alone."
   - **Scripted, not built:** [What Did He Say](scripts/mateo/voyage/what-did-he-say/README.md), the voyage night when Gil tells
     him and he says nothing. New ideas in it (the left hand, the coat, the house) wait for Jessie's yes.
+  - **Where it leads** (Jessie, 22 Dec): Gil kidnaps Tavi back from her people, and Mateo can rise with Gil or leave his
+    own people and live with the Keilan. Plan, not built: [plans/MATEO-TWO-ROADS.md](plans/MATEO-TWO-ROADS.md).
   - **Gil is his way up** (Jessie, 22 Dec): "helping them in any way" damages his relationship with Gil, "and Gil is gonna be
     the one who helps him advance the most in the game."
     - Any help counts, not only stopping the marriage.
@@ -203,5 +205,6 @@ contact `055h`; the claim `055i`; the heir `041`, `055e`, `055s`. Tests: `tests/
 7. **His present-day story is thin** (Jessie, voice call 21 Dec). What is written is mostly backstory: the robbery, the
    name, Gil. When play switches over to him after her first three days, the game needs his own days: what he wants on
    the island, who he deals with, what the attempt on his life did to him. Not written; nothing to build until it is.
+   Direction given 22 Dec: [plans/MATEO-TWO-ROADS.md](plans/MATEO-TWO-ROADS.md).
 8. **The heir earned through play** (Jessie: "interesting, but we just don't have enough on Mateo yet"). Parked until
    item 7 is written.

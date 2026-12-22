@@ -86,5 +86,6 @@ Gap: what happens in the new middle chapter is not written beyond this: it is wh
 4. "So you can no longer skip the heir time. Like before." Remove the title's Heir's Time button (041)? Unclear;
    confirm before touching code.
 5. How Mateo's mission to take her fits each route.
-6. Mateo's present-day story for the switch-over (what he does after her attempt).
+6. Mateo's present-day story for the switch-over (what he does after her attempt). Direction given 22 Dec:
+   [MATEO-TWO-ROADS.md](MATEO-TWO-ROADS.md). His road out cannot share a game with Route A.
 7. Spelling: *Keistila* (Bible) or *Keistela* (typed 21 Dec).
