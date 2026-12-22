@@ -25,6 +25,12 @@ const w = {
   COMP16: { BASE: {}, deed: k => deeds.push(k) }, Math, String, Number, Object, Array
 };
 w.window = w;
+// The recorded scream (audio/voice/eat16): a stub mix that notes what plays and what is cut off.
+const fetched = [], played = [], cut = [];
+w.fetch = url => { fetched.push(url); return Promise.resolve({ ok: true, arrayBuffer: () => Promise.resolve(new ArrayBuffer(8)) }); };
+w.AC = { decodeAudioData: () => Promise.resolve({ duration: 1.96 }), createGain: () => ({ gain: { value: 1 }, connect() {}, disconnect() {} }),
+  createBufferSource: () => ({ connect() {}, disconnect() {}, start() { played.push(this.buffer); }, stop() { cut.push(1); } }) };
+w.master = {}; w.sexOf = e => e.v.sex || 'm';
 vm.runInNewContext(fs.readFileSync('source/main/055zzzzm-eaten-alive.js', 'utf8') + ';this.EAT16 = EAT16;', w);
 const E = w.EAT16, filter = hooks['actionsFor:filter'][0][0], tick = hooks['tick:filter'][0][0];
 for (const [, o] of Object.values(hooks).flat()) assert.equal(o.owner, 'claudeA');
@@ -58,4 +64,17 @@ assert.deepEqual(deeds, ['eatalive']); assert.equal(E.ST.on, false); assert.equa
 assert.ok(toasts.some(t => /fever is still in you/.test(t)), 'still infected after: the honest line');
 assert.equal(E.ST.end, 'They carried nothing', 'the bar ends honestly when they were no bearer');
 assert.ok(said.length >= 3, 'they plead and scream'); assert.equal(E.ST.err, null);
-console.log('PASS tied up, then eaten alive: only the tied are offered, the act plays through, B stops it, no body is left');
+assert.ok(fetched.includes('audio/voice/eat16/eat_m_scream_01.mp3'), 'the man\'s scream is fetched when the act starts');
+// Once loaded, the man screams at the bite, and B cuts the scream off with the act.
+(async () => {
+  for (let i = 0; i < 5; i++) await new Promise(r => setImmediate(r));
+  const man = mk('Oswin Reed', { hold63: { left: 90 } }); w.ents.push(man); P.hp = 100;
+  w.feedingChoice71(man); panelButtons[0][2](); const n = played.length; run(1);
+  assert.equal(E.ST.ph, 'bite'); assert.equal(played.length, n + 1, 'the recorded scream plays at the bite');
+  assert.equal(E.state().scream, 'eat_m_scream_01'); assert.equal(E.state().audioErr, null);
+  w.BODYPAD16.raw[1] = true; tick(null, .05); w.BODYPAD16.raw[1] = false; assert.equal(cut.length, 1, 'B cuts the scream off');
+  const woman = mk('Asha', { hold63: { left: 90 }, v: { name: 'Asha', age: 30, sex: 'f', dna: { uid: 9 } } }); w.ents.push(woman);
+  w.feedingChoice71(woman); panelButtons[0][2](); const m = played.length; run(1);
+  assert.equal(played.length, m, 'no man\'s scream from a woman: hers come when they are recorded'); w.BODYPAD16.raw[1] = true; tick(null, .05);
+  console.log('PASS tied up, then eaten alive: only the tied are offered, the act plays through, B stops it, no body is left, the recorded scream plays');
+})().catch(e => { console.error(e); process.exit(1); });

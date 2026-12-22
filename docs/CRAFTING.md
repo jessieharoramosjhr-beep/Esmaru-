@@ -92,6 +92,30 @@ What it does \[G\]:
 - **Fighting:** long reach, sweeps and strikes, holding someone off, blocking. A short two-pointed *banot* is made the same way and can be thrown \[S\].
 - **Wear:** a cracked pole can break mid-leap. You check it, oil it and re-tip it.
 
+### The model: two poles, horn and iron (made 22 Dec)
+
+The pole was modelled with Meshy from a text prompt built on the museum research above: one straight, pale, scraped
+juniper pole about 2.8 m long, a pointed goat-horn tip, no metal, no carving. Meshy made the tip silver-grey, and Jessie
+kept that as a second pole (22 Dec: "Keep both models. Have the silver end be for after they meet the Castellans and
+start trading with them", then "it should be more powerful and … more durable as well"):
+
+| Pole | Tip | When | Power and wear |
+|---|---|---|---|
+| `shepherd-pole-horn` | goat horn, bound with rawhide | from the start: the Keilan pole \[S\] | the base pole |
+| `shepherd-pole-iron` | iron, silver-grey | only after meeting the Castilians and trading with them \[G, Jessie\] | hits harder and lasts longer \[Jessie\] |
+
+- Files: `game/models/craft/shepherd-pole-horn` and `-iron` (`.bin` + `.json`, 19 KB each: 1,400 triangles near, 160
+  far, colour on every vertex, the dragon tree's packed form). The pole lies along +z, tip at z = 0, 2.8 m long.
+- Made by `tools/craft/export_pole.mjs` from `source/models/craft/shepherd-pole.glb` (Meshy's 114k-triangle model and
+  its 2048 px colour map, 4.3 MB). The horn pole is the same mesh with the tip recoloured; the shading is Meshy's.
+- Look checked: `qa/craft/pole-tips-horn-iron.png` (the two tips side by side), `qa/craft/pole-horn.png`.
+- Not in the game yet: nothing draws these files so far. The numbers (how much harder, how much longer) come when the
+  pole is built as an item.
+- Meshy, for the record: preview task 01a29e9e (20 credits), refine task 01a29ea0 (10 credits, texture at 2k, no PBR).
+  Prompt: "A Guanche shepherd's leaping pole from the Canary Islands, about 2.8 meters long: one straight, slender, pale
+  wooden staff of scraped juniper, slightly uneven and hand-made, polished with fat, with a pointed goat-horn tip fitted
+  on the lower end. No metal, no carving, no decoration. Isolated object, lying straight."
+
 ### Materials come from the living land
 
 - Each material has a place and a season, hooked into the Canary year (`WEB16`) and the field \[G\]. For example: obsidian on the high lava fields, clay after the rains, rush by the water, skins from the goats you keep.

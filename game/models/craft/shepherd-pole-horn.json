@@ -1,0 +1,46 @@
+{
+ "source": "Meshy text-to-3d, 22 Dec 2026 (preview 01a29e9e, refine 01a29ea0); tools/craft/export_pole.mjs",
+ "tip": "goat horn with a rawhide binding: the Keilan pole [S]",
+ "length": 2.8,
+ "axis": "+z, tip point at z = 0, butt at z = length",
+ "levels": {
+  "near": {
+   "verts": 702,
+   "tris": 1400,
+   "min": [
+    -0.03844,
+    -0.03426,
+    0.00008
+   ],
+   "max": [
+    0.0369,
+    0.03409,
+    2.8
+   ],
+   "pos": 0,
+   "nor": 4212,
+   "col": 6320,
+   "idx": 8428
+  },
+  "far": {
+   "verts": 82,
+   "tris": 160,
+   "min": [
+    -0.0375,
+    -0.03426,
+    0.00309
+   ],
+   "max": [
+    0.0347,
+    0.03351,
+    2.79829
+   ],
+   "pos": 16828,
+   "nor": 17320,
+   "col": 17568,
+   "idx": 17816
+  }
+ },
+ "radius": 0.0278,
+ "tipLength": 0.273
+}

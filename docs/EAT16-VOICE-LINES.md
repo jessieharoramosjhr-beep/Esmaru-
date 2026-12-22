@@ -55,6 +55,15 @@ names carry that weight only for the Keilan (NAMES16, `docs/LISUNA-DAYS.md` §13
 Not wired in yet: the game still shows these as captions only. Once the files exist they go through the one voice
 channel the other recorded lines use, with captions kept.
 
+## Recorded and in the game
+
+| File | Who | Where it plays |
+|---|---|---|
+| `game/audio/voice/eat16/eat_m_scream_01.mp3` | a man (Jessie, ElevenLabs, 22 Dec: "Here's a male scream for getting eaten alive"), 1.96 s | EAT16, at the bite, from the one being eaten; B cuts it off |
+
+More screams join the pools in EAT16 (`SCREAMS.m`, `SCREAMS.f`) as they come; they take turns. A woman being eaten has
+the captions only until a woman's scream is recorded.
+
 ## The short set: while they are being eaten (Jessie, 22 Dec)
 
 Jessie: these are for while they are actively being eaten, in agonizing pain; and "read the story, read the briefs

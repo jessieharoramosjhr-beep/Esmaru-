@@ -27,10 +27,11 @@ docs/CONTROLLER.md,docs,11640,33e04a0248c143b30643041f5d7bc7ddcf6b93be
 docs/COOKING.md,docs,6855,e63d1a25a16e41490d1f2ce4e03e3e7e3fa193af
 docs/CRAFTING.md,docs,13765,2dfe041a56a00c8cff5ee2f186575131c45eb807
 docs/DEV-TOOLS.md,docs,4591,a589dade1cde3f73a48d4a0a83127e4c2b0db634
+docs/EAT16-VOICE-LINES.md,docs,5721,2351dab44adee5597bc18ca8fbd56df10123aba3
 docs/ENCOUNTER-MOTION.md,docs,4050,c22808474c83910916f1566cce4978c51ed356cc
 docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-ENCOUNTER.md,docs,16551,004a741ca75b98cc73fd0327c7e443ad8c1042ae
-docs/HANDOFF-LIVE.md,docs,40392,10e522c32f1f6bf2dfe6df911cac30ad8ee959ea
+docs/HANDOFF-LIVE.md,docs,41568,3efcb4244852ecbe3e4489bbabe0bc2b4b367c22
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
 docs/ISLAND-1495.md,docs,34139,2b06dbca6f31156aea3ca69187458fa965bb1d9e
@@ -539,7 +540,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,10732893,81a070d5779cc07dcff20cdc0c40ea4acb52313d
+game/hollow-hearth.js,game,10733000,6e12f09a9f62df4337691c23ec75ba17284e9d4e
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -833,12 +834,12 @@ qa/lisuna/supper.png,qa,491987,6a25a28350a7ce09bc98242b6c41113c443db7ac
 qa/lisuna/surf.png,qa,735477,ba56d72ca09c8a56541f101fa335988f13cbc59c
 qa/lisuna/warning.png,qa,556071,bfc74c1a5b7c62a37be68c1c4f259b31a6afc347
 qa/lisuna/watch.png,qa,733439,901ba405c1c1f0ce9c1a0d7e66657d4812d08a77
-qa/pale-bite/1-the-fever.png,qa,945334,78bd630c684849653f01054e13c7fed5dadef684
-qa/pale-bite/2-the-body.png,qa,1508562,be25c46e5b55f793f4f0fbb31a2ac5fcdb9cfeca
-qa/pale-bite/3-woke-pale.png,qa,1097929,e8479c4c42143a06b4fc32e7f653d6c23b72299a
+qa/pale-bite/1-the-fever.png,qa,929644,74148c43e903f3dd5c5cbb000d70398127ce8a00
+qa/pale-bite/2-the-body.png,qa,1511658,1d3e552b32873103d4aac285f7384d4a81916f4a
+qa/pale-bite/3-woke-pale.png,qa,1088064,623b693d8b9f2218776095326fc9da51c62573a3
 qa/pale-bite/4-refused.png,qa,1508862,dbeaff4111f06aec409be102790c3753a843890c
 qa/pale-bite/5-taken.png,qa,1493045,369c1c52c2f5a38c0b006d3325f21c5c419a17e2
-qa/pale-bite/6-the-choice.png,qa,980531,5f187e97849ce505e95cc6619ea52db4a2686a65
+qa/pale-bite/6-the-choice.png,qa,838559,b93e90e96fe329685725317206bced45b16d640b
 qa/pale-bodies/1-feral-speaking-whole.png,qa,1394741,d2fcc31c45f578d929e4af258b9fa5f16c569da9
 qa/pale-bodies/2-after-nights.png,qa,1362214,f5d66eabe98c052ce3cba680cc325c21883e4b85
 qa/shoulder-step.png,qa,498716,0134f673d1fb6bf9bcfeebee166cd45a08cfe0fb
@@ -1141,7 +1142,7 @@ source/main/055zzzzi-lisuna-aftershock.js,source/main,6236,d76ee29e42dbbe17f7ec3
 source/main/055zzzzj-lisuna-score.js,source/main,4455,01323305ef0fa0bd7a3ba23431efd5717936d6a7
 source/main/055zzzzk-lisuna-morning.js,source/main,6861,cbad580586d0b08cf6e95ababc47398f7e9dd3d4
 source/main/055zzzzl-names-belong.js,source/main,7171,604ffddd70dbef138b37213edf3cdca4daa6bac2
-source/main/055zzzzm-eaten-alive.js,source/main,19655,1d15c5b06189c0f6343ec72a3413aefaed1a9c78
+source/main/055zzzzm-eaten-alive.js,source/main,20410,290de46a4f3098bb92e76e043d128fa47c7192bb
 source/main/056-close-and-service-worker.js,source/main,1176,03b7836807b9ba8234001f2c1dd604fafbb1dbe0
 source/main/INDEX.md,source/main,86191,6872ae687a1dd88f5fed75aff5cb98c5cba8aadc
 source/neighbourhood-stories.js,source,7641,45c19f35ac162149b3a17f49a7a223f733d09175
@@ -1187,7 +1188,7 @@ tests/dev-tools.cjs,tests,13356,b3c71b37e434d2015ae818e2466c66e7ae13cf75
 tests/don-alvaro-retopo.cjs,tests,2297,8e98ad7b4c186f82cb7dc1358ba80c4487c4963e
 tests/dragon-tree.cjs,tests,6808,6f4ba372790f500b0d8bb3666121b1fa8472782a
 tests/eagle-eye.cjs,tests,13093,eac1d386fccae313fe9d8b2afa4c63a168585ab7
-tests/eaten-alive.cjs,tests,6289,19169016ac743d73fd17925ea4c49f8e80ccb55b
+tests/eaten-alive.cjs,tests,6375,be73fef9ea4b8b14d7bfe862610a7196468fc81c
 tests/encounter-motion.cjs,tests,2764,67a0921e248cde21105f4d016f591ef044b82dca
 tests/encounter-pad.cjs,tests,5642,0f09e90a69bac80f47ce87bc11229a30792fa626
 tests/fallen-rest.cjs,tests,3535,aa2e018367f0d0d02ca720370f2710c596ff4375

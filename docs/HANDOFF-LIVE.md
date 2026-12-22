@@ -43,6 +43,12 @@ Jessie: "Let's just continue to build on our own engine then."
   - Docs: PALE-BITE.md §1 and "The cure", LISUNA-DAYS.md, LISUNA-HANDOFF.md, INDEX.
   - Tests: `tests/pale-bite.cjs` PASS. `tests/pale-bite-play.cjs` was rewritten for it (steps 5 and 6) and has not been run
     on the pad yet.
+- **22 Dec, later:** Jessie's first recorded scream is in EAT16 (a man's, at the bite; `tests/eaten-alive.cjs` checks it
+  plays and that B cuts it). The shepherd's pole was made with Meshy, as two poles: horn tip (Keilan, from the start) and
+  silver iron tip (after trading with the Castilians; Jessie: stronger and lasts longer). Files in `game/models/craft/`,
+  details in `docs/CRAFTING.md` ("The model"). Nothing draws them yet.
+- **Who carries the cure (Jessie asked, 22 Dec):** not a set person. med71 picks two Originals at random when the
+  campaign starts, and half their children inherit it, so it changes from game to game. Lisuna's story names no bearer.
 - **EAT16 voice lines, 22 Dec:** `docs/EAT16-VOICE-LINES.md` (Jessie records them in ElevenLabs). Jessie: most people
   have no children, and calling for a mother was odd; read the story and the briefs. The Keilan lines now come from the
   Language Brief canon (the nunuli in the hearth prayer, the curse "Si tamoki ma nuveon"), and EAT16's captions too.
