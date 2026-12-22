@@ -14,3 +14,4 @@
 | [docs/concepts/lisuna/rear.png](../../concepts/lisuna/rear.png) | 666282 |
 | [docs/concepts/ralena-memory/README.md](../../concepts/ralena-memory/README.md) | 1038 |
 | [docs/concepts/ralena-memory/struggle-reference.jpg](../../concepts/ralena-memory/struggle-reference.jpg) | 257901 |
+| [docs/concepts/the-cure/the-cure-reference.jpg](../../concepts/the-cure/the-cure-reference.jpg) | 230973 |

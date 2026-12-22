@@ -3,9 +3,11 @@
    - the player nurses them with the pad, which slows the course;
    - at the end of the course she dies of it (a real death, a body, the cause named) and wakes Pale at night from the body;
    - one in twenty lives, clear of it;
-   - the player, bitten, holds a bearer: "Consider feeding on" leads the Y list, and going through with it on the pad
-     (the bearer eaten whole and alive, Jessie 22 Dec: "They have to eat the whole person") cures the player, who now
-     carries the cure, so a new bite does not take; nothing about blood is offered;
+   - the player, bitten, cannot eat a bearer who is not tied up; binds them with rope from the Y list on the pad; then
+     "Consider feeding on" leads the list, and going through with it plays EAT16's act (the bite, the struggle against the
+     ropes, the dark): the bearer is eaten whole and alive (Jessie 22 Dec: "They have to eat the whole person", "you have
+     to tie them up and then you could eat them"), no body is left, and the player is cured and now carries the cure, so a
+     new bite does not take; nothing about blood is offered;
    - the player dying infected of anything is the canon choice (the Pale sickness);
    - no page errors. Screenshots: qa/pale-bite/. Run: node tests/pale-bite-play.cjs */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.MUTE = process.env.MUTE ?? '1'; process.argv[2] = 'First Light';
@@ -144,28 +146,51 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const R=random71;random71=()=>.99;try{courseTick71(0)}finally{random71=R}return{dead:!!e.dead,course:q.course,how:q.cleared16&&q.cleared16.how}})()`);
   ok(!lived.dead && lived.course === null && lived.how === 'survived', 'one in twenty lives, clear of it');
 
-  /* 5. The player is bitten. The one cure is a bearer, held, eaten whole and alive (Jessie, 22 Dec), chosen on the pad. */
-  const c = ppl[2];
+  /* 5. The player is bitten. The one cure is a bearer, eaten whole and alive, and only once they are tied up
+     (Jessie, 22 Dec: "Make it so that you have to tie them up and then you could eat them"). All of it on the pad:
+     binding them with rope from the Y list, then the choice, then the act (EAT16). */
+  // Whoever is still alive: the risen Pale can kill someone in the night (played 22 Dec: ppl[2] was gone by now).
+  const c = await J(`(()=>{const L=${JSON.stringify([ppl[2], ppl[3]])};for(const n of L){const e=ents.find(e=>e.v&&e.v.name===n&&!e.dead);if(e)return n}
+    const e=ents.find(e=>e.type==='villager'&&!e.dead&&e.v&&(e.v.age??30)>=18&&(e.v.age??30)<55&&!L.includes(e.v.name)&&e.v.name!==${JSON.stringify(a)}&&e.v.name!==${JSON.stringify(b)}&&e.v.name!=='Lisuna');return e?e.v.name:null})()`);
   await G(`(tod=.3,setCamera63('first'),1)`);
   const setup = await J(`(()=>{const q=record71(P);q.course=null;q.bite16=undefined;q.role='susceptible';PALEBITE16.bite(P,'a Pale','the test');
-    const e=${E(c)},id=id71(e);if(!bearers71(id).length)addBearer71(id,'test');window.__bearerId=id;
-    e.hold63={left:90,incident:null,custody:false}; /* bound with rope, as the Y list's tie does (011): set, not played */
-    return{mine:q.course&&q.course.stage,bearer:bearers71(id).length}})()`);
-  ok(setup.mine === 'incubating' && setup.bearer === 1, 'the player is bitten; ' + c + ' carries the cure and is held');
-  await G(place(c, 0, -1.3)); await page.waitForTimeout(800);
-  const acts = await J(`actionsFor().map(x=>x.n)`); console.log('    actions', JSON.stringify(acts));
-  ok(/^Consider feeding on/.test(acts[0] || ''), 'bitten, the one cure leads the Y list');
+    const e=${E(c)},id=id71(e);if(!bearers71(id).length)addBearer71(id,'test');window.__bearerId=id;e.hold63=null;
+    if(haveAny('rope')<1)giveItem('rope',1,true);return{mine:q.course&&q.course.stage,bearer:bearers71(id).length,rope:haveAny('rope')}})()`);
+  console.log('    setup', c, JSON.stringify(setup));
+  ok(setup.mine === 'incubating' && setup.bearer === 1 && setup.rope >= 1, 'the player is bitten; ' + c + ' carries the cure; the player has a rope');
+  await G(place(c, 0, -1.3)); await aim(E(c), 1); await page.waitForTimeout(400);
+  const untied = await J(`actionsFor().map(x=>x.n)`); console.log('    untied', JSON.stringify(untied));
+  ok(!untied.some(x => /^Consider feeding on/.test(x)) && untied.some(x => /^(Bind hands|Hogtie)/.test(x)), 'not tied, they cannot be eaten: the list offers to bind them');
+  // 033 makes every bind a hogtie: on the ground, wrists to ankles. The player walks up to him (placed in front).
+  // A tie needs them subdued: a forced tie on someone standing fails ("They pull away. Grapple them first"). He is
+  // knocked down, as a blow would (not played here: the fight has its own tests), then hogtied on the pad.
+  await G(`(${place(c, 0, -1.3)},${E(c)}.stunT=8,${E(c)}.knT=8,${E(c)}.knD=1.7,1)`);
+  const bound = await padAct('^(Bind hands|Hogtie)', E(c));
+  // The tie is a 3.6 s task in game time, and headless game time runs at about a sixth of real time (probe, 22 Dec),
+  // so it can take well over a minute: wait for the task to finish, not a fixed time.
+  await until(`!!${E(c)}.hold63||!CARRY63.task`, 180000); await until(`!!${E(c)}.hold63`, 5000);
+  ok(bound && await J(`!!${E(c)}.hold63`) === true, 'bound with rope on the pad (' + (bound ? 'pad' : 'missed') + ')');
+  await page.waitForTimeout(800); await aim(E(c), .3); await page.waitForTimeout(400);
+  const acts = await J(`actionsFor().map(x=>x.n)`); console.log('    tied', JSON.stringify(acts));
+  ok(/^Consider feeding on/.test(acts[0] || ''), 'tied, and the player bitten: the one cure leads the Y list');
   ok(!acts.some(x => /blood|^Drink|^Ask .* for/.test(x)), 'nothing about blood is offered');
-  await G(place(c, 0, -1.3));
-  const chose = await padAct('^Consider feeding on', E(c), 1, true);
+  const chose = await padAct('^Consider feeding on', E(c), .3, true);
   await page.waitForTimeout(800); await shot('4-the-choice-to-eat');
   const went = await page.evaluate(async () => !!(await window.__padChoose('Go through with it', '#screen'))).catch(() => false);
-  await until(`med71().people[id71(P)].course===null`, 20000); await page.waitForTimeout(1200);
+  await until(`EAT16.ST.ph==='thrash'`, 8000); await page.waitForTimeout(700); await shot('4b-the-bite');
+  const mid = await J(`EAT16.state()`); console.log('    the act', JSON.stringify(mid));
+  await until(`EAT16.ST.ph==='still'`, 8000); await shot('4c-the-red');
+  await until(`EAT16.ST.ph==='after'||!EAT16.ST.on`, 12000); await page.waitForTimeout(1600); await shot('4d-cure-complete');
+  await until(`EAT16.ST.eaten>0||!EAT16.ST.on`, 20000);
+  await until(`med71().people[id71(P)].course===null`, 8000); await page.waitForTimeout(2500);
   const cured = await J(`(()=>{const d=med71(),me=d.people[id71(P)],b=d.people[window.__bearerId];
-    return{course:me.course,how:me.cleared16&&me.cleared16.how,from:me.cleared16&&me.cleared16.from,role:me.role,carries:bearers71(id71(P)).length,bearerAlive:b&&b.alive,inf:SURV63.infection}})()`);
+    return{course:me.course,how:me.cleared16&&me.cleared16.how,from:me.cleared16&&me.cleared16.from,role:me.role,carries:bearers71(id71(P)).length,bearerAlive:b&&b.alive,inf:SURV63.infection,
+      body:props.some(p=>p.tid==='body'&&p.victim===${JSON.stringify(c)}),eat:EAT16.state()}})()`);
   console.log('    eaten', JSON.stringify(cured));
+  ok(mid.ph === 'thrash' || mid.ph === 'still', 'the act plays: the bite, then they fight the ropes');
   ok(chose && went && cured.course === null && cured.how === 'eaten' && cured.from === await J('window.__bearerId'), 'going through with it on the pad cures the player (' + (chose ? 'pad' : 'missed') + ', ' + (went ? 'pad' : 'missed') + ')');
   ok(cured.bearerAlive === false && cured.role === 'immune' && cured.carries > 0 && cured.inf === 0, 'the bearer is dead of it; the player carries the cure now');
+  ok(cured.body === false, 'eaten whole: no body is left');
   await clear(); await shot('5-after');
   /* 6. Carrying the cure, the player is not taken by a new bite. */
   ok(await J(`record71(P).role==='immune'&&!record71(P).course&&PALEBITE16.bite(P,'a Pale','the test')===false`) === true, 'a new bite does not take: the player carries the cure');
@@ -180,9 +205,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   console.log('    the choice', JSON.stringify(choice));
   ok(dies.bit && choice.pending && /cold reaches your hands/i.test(choice.h) && choice.b.some(x => /Wake as a Pale One/.test(x)), 'the player falls while infected, of anything: the canon choice, wake Pale or hand on the story');
   await page.waitForTimeout(2500); await shot('6-the-choice');
-  ok(nursed && chose && went, 'nursing, the choice to eat, and going through with it all selected on the controller');
-  const st = await J(`({err:PALEBITE16.err,sick:SICK16.STATS.err||null,names:typeof NAMES16==='undefined'?'NAMES16 missing':NAMES16.err})`);
-  ok(!st.err && !st.sick && !st.names && !errors.length, 'no page errors ' + JSON.stringify(st) + ' ' + errors.slice(0, 3).join(' | '));
+  ok(nursed && bound && chose && went, 'nursing, binding, the choice to eat, and going through with it all selected on the controller');
+  const st = await J(`({err:PALEBITE16.err,sick:SICK16.STATS.err||null,names:typeof NAMES16==='undefined'?'NAMES16 missing':NAMES16.err,eat:typeof EAT16==='undefined'?'EAT16 missing':EAT16.ST.err})`);
+  ok(!st.err && !st.sick && !st.names && !st.eat && !errors.length, 'no page errors ' + JSON.stringify(st) + ' ' + errors.slice(0, 3).join(' | '));
   console.log(fails ? 'FAIL' : 'ALL PASS');
   clearTimeout(T); await browser.close(); server.close(); process.exit(fails ? 1 : 0);
 }).catch(e => { console.log('ERR', e.message); process.exit(1); });

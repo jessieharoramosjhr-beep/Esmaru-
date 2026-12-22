@@ -137,12 +137,50 @@ Jessie's words, from the session that continued Codex's Lisuna work:
 
 ### The cure
 
-- **Eating a bearer, whole and alive** (med71's `feedLiving71`, Jessie 22 Dec). Hold someone (tie them with rope, or
-  hold them in a grapple) and the Y list offers *Consider feeding on them*. "A terrible choice": going through with it
-  kills them. If they carried the cure and you are infected, the course ends and you carry the cure from then on (a
-  bearer is immune, so a new bite does not take). If they did not, nothing is cured and they are dead all the same.
-- While the player is bitten, *Consider feeding on* leads the Y list (it pages three at a time).
+- **A bearer, tied up, then eaten whole and alive** (med71's `feedLiving71`; the act is EAT16,
+  `055zzzzm-eaten-alive.js`).
+  - [S] Jessie, 22 Dec:
+    - "They have to eat the whole person."
+    - "you have to kill them to eat them. You can't just like interact and eat them."
+    - "you have to eat them alive."
+    - "Make it so that you have to tie them up and then you could eat them."
+  - **Tied up first.** Only someone bound with rope (`hold63`) can be eaten. That means med71's "Bind hands · 1 rope", a
+    timed task in the Y list, or 030's captive ties. Grabbing, carrying or holding someone captive without rope is not
+    enough, and the offer does not appear.
+    To tie someone they must be subdued first: knocked down, yielded, or grappled. A forced tie on someone standing fails
+    ("They pull away. Grapple them first"). So the whole chain is fight, then tie, then eat. 033 makes every bind by the
+    player a hogtie, on the ground.
+  - **Then the choice.** "Consider feeding on X" comes into the Y list. med71's warning follows: they cannot get away, it
+    will kill them, it will not be quick, and nobody can promise it cures.
+  - **Then the act.** "Go through with it" plays the act instead of going straight to black:
+    - You close in and crouch to them; they see it and plead (Castilian, or Keilan: *mana* "no", *inu* "mother").
+    - The bite: a jolt on the pad, a grunt, a little dark spray. They scream, and anyone in earshot hears (a crime).
+    - They thrash against the ropes, weaker each time; the pad pulses like a slowing heart; the view shakes.
+    - They go still, the red takes the whole screen, and they are gone. med71 records them as consumed alive, and no body
+      is left. The red clears on the empty ground.
+    - Witnesses remember it and are afraid (a Keilan cries *nuvetan*, the Pale), it is murder if seen, and the companions
+      judge it hard (COMP16, −30).
+    - B on the pad stops it at any point before they go still. They live, bitten and still tied, and they remember it.
+  - **The look, from Jessie's reference** (22 Dec, six frames, `docs/concepts/the-cure/the-cure-reference.jpg`):
+    - In first person, both hands reach down and press on them.
+    - The bottom of the screen shows "THE CURE" with a bar filling as you feed and "Feeding…" under it, a Fever bar at
+      the left, and "B Stop" at the right.
+    - A red vignette creeps in, the view blurs (not on phones), and the red takes the screen. It clears on the empty
+      ground with "Cure complete".
+    - [G] The Fever bar only drains if they really carry the cure. If they don't, it stays full, the line at the end is
+      "They carried nothing", and a player who sees it isn't working can still press B and let them live.
+  - **The outcome:**
+    - If they carried the cure and you are infected, the course ends and you carry the cure from then on. A bearer is
+      immune, so a new bite does not take.
+    - If they did not, nothing is cured and they are dead all the same: "Whatever they were, they carried nothing."
+  - While the player is bitten, *Consider feeding on* leads the Y list (it pages three at a time). The first time an
+    infected player grabs someone, a hint says they must be tied up first.
+- [G] The beats, timings, lines and poses are the game's own. There is no real-world source for this; it is kept short,
+  and the red hides the rest.
 - Only Jessie's rule: no bowl, no asking a bearer, no taking blood from the dead (all removed 22 Dec).
+- Tests:
+  - `tests/eaten-alive.cjs` (logic) PASS.
+  - `tests/pale-bite-play.cjs` plays it on the pad: binding, the choice, the act, no body, cured.
 
 ## 5. What we take from other games
 

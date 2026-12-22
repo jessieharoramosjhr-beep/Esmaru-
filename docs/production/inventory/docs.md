@@ -18,11 +18,12 @@
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
 | [docs/CONTROLLER.md](../../CONTROLLER.md) | 11640 |
 | [docs/COOKING.md](../../COOKING.md) | 6855 |
+| [docs/CRAFTING.md](../../CRAFTING.md) | 13765 |
 | [docs/DEV-TOOLS.md](../../DEV-TOOLS.md) | 4591 |
 | [docs/ENCOUNTER-MOTION.md](../../ENCOUNTER-MOTION.md) | 4050 |
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 38696 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 40392 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34139 |
@@ -41,7 +42,7 @@
 | [docs/LISUNA.md](../../LISUNA.md) | 9414 |
 | [docs/MATEO.md](../../MATEO.md) | 15327 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
-| [docs/PALE-BITE.md](../../PALE-BITE.md) | 11519 |
+| [docs/PALE-BITE.md](../../PALE-BITE.md) | 14497 |
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 7788 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 9680 |

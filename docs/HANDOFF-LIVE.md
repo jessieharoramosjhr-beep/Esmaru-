@@ -37,6 +37,11 @@ Jessie: "Let's just continue to build on our own engine then."
   - Docs: PALE-BITE.md §1 and "The cure", LISUNA-DAYS.md, LISUNA-HANDOFF.md, INDEX.
   - Tests: `tests/pale-bite.cjs` PASS. `tests/pale-bite-play.cjs` was rewritten for it (steps 5 and 6) and has not been run
     on the pad yet.
+- **EAT16 status, 22 Dec:** the logic test `tests/eaten-alive.cjs` passes. The controller test
+  `tests/pale-bite-play.cjs` is not passing yet. The bind works on the pad, but the test read the result before the 3.6 s
+  tie finished; headless game time runs at about a sixth of real time. The wait is now fixed, and the rerun is next.
+  Run 8 also failed the fever and nursing steps, which passed in runs 6 and 7. The browser's GPU process had restarted
+  in that run (cause not confirmed).
 - **To eat someone, they must be tied up first, and the eating plays out** (EAT16, `055zzzzm-eaten-alive.js`). Jessie:
   "you have to eat them alive", "Make it so that you have to tie them up and then you could eat them."
   - Only a person bound with rope can be eaten.

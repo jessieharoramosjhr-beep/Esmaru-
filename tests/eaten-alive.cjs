@@ -1,0 +1,57 @@
+// Run from the repository root: node tests/eaten-alive.cjs
+// EAT16 (055zzzzm): the Pale cure is a bearer eaten alive, and only someone tied up can be eaten (Jessie, 22 Dec: "Make it
+// so that you have to tie them up and then you could eat them"). Checks: the Y list offers it only for a tied adult; the
+// choice refuses anyone untied; the act runs close, bite, thrash, still, dark; feedLiving71 is called at the dark and the
+// body is not left; B before they go still stops it and they live; the witnesses remember; no allocation is checked by eye.
+const fs = require('node:fs'), assert = require('node:assert/strict'), vm = require('node:vm');
+const hooks = {}, toasts = [], said = [], fed = [], removed = [], crimes = [], mem = [], deeds = [];
+const P = { x: 0, z: 0, y: 10, eye: 1.6, yaw: 0, pitch: 0, hp: 100, vx: 0, vz: 0 };
+const mk = (name, extra) => Object.assign({ type: 'villager', x: 1.2, z: 0, y: 10, hp: 30, v: { name, age: 30, dna: { uid: name.length } } }, extra);
+const tiedOne = mk('Ivo Reed', { hold63: { left: 90 } }), loose = mk('Toma Fen', { x: -1, v: { name: 'Toma Fen', age: 30, captive: true, dna: { uid: 7 } } });
+const witness = mk('Ana', { x: 5 });
+let panelButtons = null;
+const w = {
+  P, ents: [P, tiedOne, loose, witness], props: [], tgtEnt: null, bmOn: false, IN: { on: false }, FAM: { age: 30 },
+  running: true, paused: false, inMenu: false, CB: { grap: null }, PAD: { on: true }, BODYPAD16: { raw: new Array(18).fill(false) },
+  document: { getElementById: () => null, createElement: () => ({ style: {}, innerHTML: '', querySelector: () => ({ style: {}, textContent: '' }) }), body: { appendChild() {} }, querySelector: () => ({ style: {} }) }, matchMedia: () => ({ matches: false }), performance: { now: () => 0 }, setTimeout: f => f(),
+  HH: { on: (n, f, o) => { (hooks[n] = hooks[n] || []).push([f, o]); } },
+  med71: () => ({ people: { 1: { alive: true, course: { stage: 'incubating' } } } }), id71: () => 1, bearers71: () => [], identity71: e => ({ name: e.v.name }),
+  feedingChoice71: (v, corpse) => 'corpse:' + !!corpse,
+  panel70: (t, b, btns) => { panelButtons = btns; return true; }, closePanel() {}, htmlText67: t => t,
+  feedLiving71: (eater, victim) => { fed.push(victim.v.name); victim.dead = true; victim.hp = 0; w.props.push({ tid: 'body', victim: victim.v.name, cx: victim.x, cz: victim.z }); return { id: 9 }; },
+  removeProp: p => { removed.push(p.victim); w.props.splice(w.props.indexOf(p), 1); },
+  witnessesAt: () => [witness], crime: (k) => crimes.push(k), remember68: (e, k) => mem.push([e.v.name, k]), bumpFeel() {},
+  playerDNA: () => ({ uid: 0 }), npcSay: (e, t) => said.push(t), toast: (k, t) => toasts.push(t), CBS: { grunt() {} }, rumble() {}, burstCol() {}, bn: () => 'B',
+  COMP16: { BASE: {}, deed: k => deeds.push(k) }, Math, String, Number, Object, Array
+};
+w.window = w;
+vm.runInNewContext(fs.readFileSync('source/main/055zzzzm-eaten-alive.js', 'utf8') + ';this.EAT16 = EAT16;', w);
+const E = w.EAT16, filter = hooks['actionsFor:filter'][0][0], tick = hooks['tick:filter'][0][0];
+for (const [, o] of Object.values(hooks).flat()) assert.equal(o.owner, 'claudeA');
+assert.equal(w.COMP16.BASE.eatalive, -30);
+// The Y list: med71's offer (held or captive) is removed; it is offered only for the tied one.
+let a = filter([{ n: 'Consider feeding on Toma Fen', fn() {} }, { n: 'Look' }]);
+assert.equal(a.map(x => x.n).join('|'), 'Look|Consider feeding on Ivo Reed');
+tiedOne.hold63 = null; a = filter([{ n: 'Consider feeding on Toma Fen' }]); assert.equal(a.length, 0, 'nobody tied, nothing offered'); tiedOne.hold63 = { left: 90 };
+// The choice: untied is refused; the remains keep med71's own panel.
+assert.equal(w.feedingChoice71(loose), false); assert.match(toasts.pop(), /tied up first/);
+assert.equal(w.feedingChoice71({}, true), 'corpse:true');
+assert.ok(w.feedingChoice71(tiedOne)); assert.equal(panelButtons.map(b => b[1]).join('|'), 'Go through with it|Leave them');
+// B before they go still: they live, bitten and tied, and remember.
+panelButtons[0][2](); assert.equal(E.ST.on, true); assert.equal(E.ST.ph, 'close');
+const run = (secs, onEach) => { for (let t = 0; t < secs; t += .05) { tick(null, .05); if (onEach) onEach(); } };
+run(2.5); assert.equal(E.ST.ph, 'thrash'); assert.ok(crimes.includes('assault'), 'the bite is heard');
+assert.ok(Math.hypot(P.x - tiedOne.x, P.z - tiedOne.z) < .7, 'the eater closes in');
+w.BODYPAD16.raw[1] = true; tick(null, .05); w.BODYPAD16.raw[1] = false;
+assert.equal(E.ST.on, false); assert.equal(fed.length, 0); assert.ok(!tiedOne.dead && tiedOne.hold63 && tiedOne.hp < 30);
+assert.ok(mem.some(([n, k]) => n === 'Ivo Reed' && /bitten/.test(k))); assert.equal(E.ST.stopped, 1);
+// Through to the end: eaten, no body, witnesses remember, the companions judge it.
+w.feedingChoice71(tiedOne); panelButtons[0][2](); const seen = new Set(); run(12.5, () => seen.add(E.ST.ph));
+for (const ph of ['close', 'bite', 'thrash', 'still', 'dark', 'after']) assert.ok(seen.has(ph), 'phase ' + ph);
+assert.deepEqual(fed, ['Ivo Reed']); assert.deepEqual(removed, ['Ivo Reed'], 'eaten whole: no body left');
+assert.ok(crimes.includes('murder')); assert.ok(mem.some(([n, k]) => n === 'Ana' && k === 'eat16'));
+assert.deepEqual(deeds, ['eatalive']); assert.equal(E.ST.on, false); assert.equal(E.ST.eaten, 1);
+assert.ok(toasts.some(t => /fever is still in you/.test(t)), 'still infected after: the honest line');
+assert.equal(E.ST.end, 'They carried nothing', 'the bar ends honestly when they were no bearer');
+assert.ok(said.length >= 3, 'they plead and scream'); assert.equal(E.ST.err, null);
+console.log('PASS tied up, then eaten alive: only the tied are offered, the act plays through, B stops it, no body is left');

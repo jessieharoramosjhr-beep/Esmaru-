@@ -9,17 +9,17 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | Folder | Files | Blob bytes |
 |---|---:|---:|
 | [.github](.github.md) | 1 | 2279 |
-| [docs](docs.md) | 51 | 648606 |
+| [docs](docs.md) | 52 | 667045 |
 | [docs/animals](docs--animals.md) | 1 | 29108 |
 | [docs/briefs](docs--briefs.md) | 11 | 20503811 |
-| [docs/concepts](docs--concepts.md) | 10 | 52982300 |
+| [docs/concepts](docs--concepts.md) | 11 | 53213273 |
 | [docs/island](docs--island.md) | 22 | 19239689 |
 | [docs/plans](docs--plans.md) | 8 | 166499 |
 | [docs/production](docs--production.md) | 14 | 89381 |
 | [docs/reference](docs--reference.md) | 2 | 3870966 |
 | [docs/research](docs--research.md) | 4 | 46922 |
 | [docs/scripts](docs--scripts.md) | 3 | 19548 |
-| [game](game.md) | 23 | 26867879 |
+| [game](game.md) | 23 | 26879594 |
 | [game/audio](game--audio.md) | 1 | 680 |
 | [game/audio/amb](game--audio--amb.md) | 16 | 1572491 |
 | [game/audio/fauna](game--audio--fauna.md) | 10 | 141150 |
@@ -34,14 +34,14 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [game/soundtrack](game--soundtrack.md) | 21 | 330565 |
 | [game/story](game--story.md) | 5 | 265217 |
 | [game/vendor](game--vendor.md) | 3 | 1033246 |
-| [qa](qa.md) | 275 | 223705355 |
+| [qa](qa.md) | 275 | 223364152 |
 | [root](root.md) | 13 | 4388885 |
 | [source](source.md) | 7 | 66653 |
 | [source/characters](source--characters.md) | 28 | 306810519 |
 | [source/flora](source--flora.md) | 1 | 29263660 |
-| [source/main](source--main.md) | 228 | 13525925 |
+| [source/main](source--main.md) | 229 | 13545204 |
 | [source/soundtrack](source--soundtrack.md) | 4 | 115722 |
-| [tests](tests.md) | 137 | 1201768 |
+| [tests](tests.md) | 138 | 1210506 |
 | [tools](tools.md) | 4 | 72562 |
 | [tools/alvaro](tools--alvaro.md) | 4 | 32805 |
 | [tools/astc](tools--astc.md) | 1 | 4012 |
@@ -54,4 +54,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/mocap](tools--mocap.md) | 9 | 24438 |
 | [tools/music](tools--music.md) | 1 | 7536 |
 | [validation](validation.md) | 29 | 1534904 |
-| **Total** | **1376** | **924049859** |
+| **Total** | **1380** | **923997800** |
