@@ -18,13 +18,13 @@
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
 | [docs/CONTROLLER.md](../../CONTROLLER.md) | 11640 |
 | [docs/COOKING.md](../../COOKING.md) | 6855 |
-| [docs/CRAFTING.md](../../CRAFTING.md) | 13765 |
+| [docs/CRAFTING.md](../../CRAFTING.md) | 15764 |
 | [docs/DEV-TOOLS.md](../../DEV-TOOLS.md) | 4591 |
-| [docs/EAT16-VOICE-LINES.md](../../EAT16-VOICE-LINES.md) | 5721 |
+| [docs/EAT16-VOICE-LINES.md](../../EAT16-VOICE-LINES.md) | 6175 |
 | [docs/ENCOUNTER-MOTION.md](../../ENCOUNTER-MOTION.md) | 4050 |
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 41568 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 42434 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34139 |
@@ -32,7 +32,7 @@
 | [docs/KEILAN-CHECKER.md](../../KEILAN-CHECKER.md) | 3098 |
 | [docs/KEILAN-DICTIONARY.md](../../KEILAN-DICTIONARY.md) | 13387 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
-| [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 25324 |
+| [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 25448 |
 | [docs/LISUNA-FIRST-NIGHT.md](../../LISUNA-FIRST-NIGHT.md) | 11626 |
 | [docs/LISUNA-HANDOFF.md](../../LISUNA-HANDOFF.md) | 29402 |
 | [docs/LISUNA-MISSION-PASS.md](../../LISUNA-MISSION-PASS.md) | 9212 |
@@ -43,7 +43,7 @@
 | [docs/LISUNA.md](../../LISUNA.md) | 9414 |
 | [docs/MATEO.md](../../MATEO.md) | 15327 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
-| [docs/PALE-BITE.md](../../PALE-BITE.md) | 14749 |
+| [docs/PALE-BITE.md](../../PALE-BITE.md) | 15340 |
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 7788 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 9680 |

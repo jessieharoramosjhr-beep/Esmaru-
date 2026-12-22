@@ -67,6 +67,8 @@
 | [qa/caves/1-chamber-dark.png](../../../qa/caves/1-chamber-dark.png) | 464153 |
 | [qa/caves/2-mouth-from-outside.png](../../../qa/caves/2-mouth-from-outside.png) | 1116276 |
 | [qa/caves/3-spring-in-the-pool.png](../../../qa/caves/3-spring-in-the-pool.png) | 1195328 |
+| [qa/craft/pole-horn.png](../../../qa/craft/pole-horn.png) | 93386 |
+| [qa/craft/pole-tips-horn-iron.png](../../../qa/craft/pole-tips-horn-iron.png) | 33920 |
 | [qa/dev-tools/1-panel-story.png](../../../qa/dev-tools/1-panel-story.png) | 590271 |
 | [qa/dev-tools/2-typed-coordinates.png](../../../qa/dev-tools/2-typed-coordinates.png) | 1583082 |
 | [qa/dev-tools/3-cave-chamber.png](../../../qa/dev-tools/3-cave-chamber.png) | 438901 |
@@ -229,12 +231,12 @@
 | [qa/lisuna/surf.png](../../../qa/lisuna/surf.png) | 735477 |
 | [qa/lisuna/warning.png](../../../qa/lisuna/warning.png) | 556071 |
 | [qa/lisuna/watch.png](../../../qa/lisuna/watch.png) | 733439 |
-| [qa/pale-bite/1-the-fever.png](../../../qa/pale-bite/1-the-fever.png) | 929644 |
-| [qa/pale-bite/2-the-body.png](../../../qa/pale-bite/2-the-body.png) | 1511658 |
-| [qa/pale-bite/3-woke-pale.png](../../../qa/pale-bite/3-woke-pale.png) | 1088064 |
+| [qa/pale-bite/1-the-fever.png](../../../qa/pale-bite/1-the-fever.png) | 1391128 |
+| [qa/pale-bite/2-the-body.png](../../../qa/pale-bite/2-the-body.png) | 1534189 |
+| [qa/pale-bite/3-woke-pale.png](../../../qa/pale-bite/3-woke-pale.png) | 1118308 |
 | [qa/pale-bite/4-refused.png](../../../qa/pale-bite/4-refused.png) | 1508862 |
 | [qa/pale-bite/5-taken.png](../../../qa/pale-bite/5-taken.png) | 1493045 |
-| [qa/pale-bite/6-the-choice.png](../../../qa/pale-bite/6-the-choice.png) | 838559 |
+| [qa/pale-bite/6-the-choice.png](../../../qa/pale-bite/6-the-choice.png) | 866563 |
 | [qa/pale-bodies/1-feral-speaking-whole.png](../../../qa/pale-bodies/1-feral-speaking-whole.png) | 1394741 |
 | [qa/pale-bodies/2-after-nights.png](../../../qa/pale-bodies/2-after-nights.png) | 1362214 |
 | [qa/shoulder-step.png](../../../qa/shoulder-step.png) | 498716 |

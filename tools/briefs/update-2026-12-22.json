@@ -1,0 +1,97 @@
+{
+  "label": "E S M A R U   /   22 DECEMBER 2026   •   CAMPAIGN UPDATE",
+  "footer": "Current direction   /   Earlier editions follow for reference",
+  "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+  "briefs": {
+    "Esmaru-v1.10-Game-Bible.docx": {
+      "title": "The cure, losing herself and the open days",
+      "sections": [
+        ["The cure is a person", "Jessie, 22 December: “I never said nothing about blood. They have to eat the whole person … not just drink a little bit of blood.” The only cure is a bearer, tied up, then eaten whole and alive before the bitten one turns. The bearer dies of it and no body is left. The one who ate carries the cure from then on, and a new bite does not take. A bearer already dead cures nothing. This replaces the blood cure of 18 December."],
+        ["Who carries it", "In the story Lina Fen, the healer, always carries the cure (Jessie chose her on 22 December). Two more Originals carry it at random in each game, and half a bearer’s children inherit it. A bearer hides it, because being known for it is dangerous. Asked for a cure, Lina says only “There may be. Certainty is not a medicine.”"],
+        ["How it plays", "Only someone tied with rope can be eaten, so they are fought down and bound first. The act is slow and close: their pleading, the bite, the struggle against the ropes, the stillness, the dark. It can be stopped until they go still; then they live, bitten and tied, and remember it. Witnesses remember it too, and the companions judge it."],
+        ["What the eaten cry", "They do not call for children or a mother they may not have. A Keilan calls the grandparents, as in the hearth prayer (Nunuli, keilasa aiko), names the Pale (Nuvetan), begs (Ne ma molo, “don’t eat me”) or curses (Si tamoki ma nuveon, “you will not come home”)."],
+        ["What reaches the dead", "For the Keilan, the true name. For a dead Castilian, English or French settler a name means little; prayer for the soul does: the Paternóster and the promised masses. Jessie: “It doesn’t mean that they can’t still be woken up. It’s just gonna look different.”"],
+        ["Losing herself", "Lisuna can lose herself, and her people watch it happen. Four stages show on screen: Kosvu (the break), Humen (the dark), Silvu (the cold) and Olsamel (the unkept hearth). A fifth, Loska (ash), stays hidden. In the first three days only seeds are planted: a kill left to rot is the first crack. It starts properly when she kills Castilians. Selling kills and killing past what her hearth eats count against her; eating what she kills, keeping the lamp lit and kindness to family ground her. Once she betrays her people there is no way back, and even those who loved her treat her differently. Ash takes killing her mother (never in the first chapters), 300 people or 600 animals."],
+        ["Her days", "Day one starts at the supper; days two and three are open, and a day lasts 45 minutes. She hunts for the house with stones, guaniles on the steep slopes and lizards on warm rocks, carries the kill home and gives it to her mother. A kill left is found, and someone says so at supper."],
+        ["Ralena’s memory", "In the memory Ralena can fight to save him or let him go. He dies either way. What she chose comes back that night and on the third morning."],
+        ["The shepherd’s pole", "The long pole for leaping down slopes is also a weapon, and one of the most important things to make. A Keilan pole has a goat-horn tip bound with rawhide. An iron tip comes only after meeting the Castilians and trading with them; it hits harder and lasts longer. Details: docs/CRAFTING.md."]
+      ],
+      "closing": "This page leads the Bible. The pages that follow are earlier editions; where they differ, this page governs. Sources: docs/PALE-BITE.md, docs/plans/LISUNA-UNRAVELING.md, docs/CRAFTING.md, docs/LISUNA-DAYS.md.",
+      "fixes": [
+        ["The cure is a bearer’s blood", "The cure is a bearer, eaten whole and alive (corrected 22 December)"],
+        ["“They can make it if the cure gives them some of their blood.”", "Corrected 22 December. Jessie: “I never said nothing about blood. They have to eat the whole person … not just drink a little bit of blood.” The only cure is a bearer, tied up, then eaten whole and alive before the bitten one turns. The bearer dies of it, and the one who ate carries the cure from then on. A bearer hides it, because being known for it is dangerous. In the story Lina Fen always carries it, with two more drawn at random. The blood cure first written here on 18 December came from a misread line.", "whole"],
+        ["whether a cured person becomes a bearer; ", "", "part"]
+      ]
+    },
+    "Esmaru-v1.10-Reference-Art-Brief.docx": {
+      "title": "The cure seen, the pole and bodies that remember",
+      "sections": [
+        ["The cure", "Built from Jessie’s six-frame board (docs/concepts/the-cure). First person and close, both hands on them, nothing in hand. Only the compass and the act’s bars stay on screen: “THE CURE” with “Feeding…”, the Fever bar and “B Stop”. Red creeps in from the edges until it takes the screen, then the empty ground and “Cure complete”. The blur is left out on phones."],
+        ["The shepherd’s pole", "One straight, pale pole of scraped juniper, 2.8 m long, darker and glossy where hands grip it, rounded at the butt. The Keilan tip is goat horn, grey-brown and darkest at the point, bound with dark rawhide. The iron tip, after trade with the Castilians, is silver-grey. Left: horn. Right: iron.", "qa/craft/pole-tips-horn-iron.png"],
+        ["Hair and bodies", "Lisuna’s hair moves as seven simulated strands: it trails her head, swings out when she runs and hangs when she bends. Her arms no longer fly up on rough ground. Ralena freezes at the question, flinches at the blade, breathes with her stride, shakes afterwards and sobs on her last line."],
+        ["Faces", "At the table the guests watch whoever talks, glance at the fire or their bowl, and blink about 24 times a minute. In the memory each speaker’s jaw follows their own recording, and the colour drains to grey as Ralena gives in."],
+        ["The eye and the land", "Lisuna’s Eagle Eye mutes the world and shows prints. Animals show white and turn red only when her killing goes past what her hearth can eat. Fallen trunks lie on the ground along the slope instead of hanging level."],
+        ["Trade", "The trade screens follow Jessie’s design image (docs/reference/trade-ui-codex.png): her people’s doors, the Castilians at the landing, coin, a part kept back."]
+      ]
+    },
+    "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+      "title": "Tie, feed, hunt and trade on the pad",
+      "sections": [
+        ["The cure on the pad", "Only someone tied can be eaten. Fight them down, then Y binds them with rope; it takes a few seconds and they must stay still. With them tied and the player bitten, “Consider feeding on…” leads the Y list. A chooses “Go through with it”. B stops it until they go still. Whatever was in hand is put away for the act."],
+        ["Hunting with stones", "Hold LT to aim at the nearest animal and RT to throw. Y finishes a stunned goat and shoulders it, holding Y for three seconds dresses it, and Y at home gives it to her mother. Goats look up at 20 m and bolt at 12 m, nearer if she crouches; upwind they smell her."],
+        ["Her hands", "Four moments are played, not read: the ash off the heel print (right stick side to side), Asha’s jar and the first mouthful (hold A), the cord on Oren’s wrist (left stick twice round, then pull back) and the bowl on the root (hold A). Holding A, the arrow keys or a drag on a touch screen also finish each one."],
+        ["Ralena’s memory", "From 29 seconds, tap A to fight to save him or press B to let him go. He dies either way. At the supper, hold Y for ten seconds to skip to the memory, and again to skip it."],
+        ["The eye and the saves", "L3 and R3 together open Lisuna’s Eagle Eye for a few seconds; it tires her. The game saves when it is hidden, frozen or closed, and 1.5 seconds after a kill, a delivery or a sale."],
+        ["The pole", "The shepherd’s pole is designed (leap, herd and fight; horn first, iron after trade, stronger and longer-lasting) and modelled. It is not in the hand yet."]
+      ]
+    },
+    "Esmaru-v1.10-Language-Brief.pdf": {
+      "title": "What the eaten cry, and who hears a name",
+      "sections": [
+        ["While they are eaten", "The Keilan lines come from this brief’s own canon, not from family the victim may not have. Veste… ne ma molo (outsider… don’t eat me). Nuvetan! (the Pale). Nunuli! (grandparents). Nunuli… keilasa aiko (grandparents… come to the hearth). Si tamoki ma nuveon (you will not come home), a curse, so it carries no evidence ending."],
+        ["To check", "Ne ma molo follows Nen esen ma hula: the thing, then ma, then the verb. It is built by analogy and needs checking. No one being eaten is called kivo (child): said to an adult it is an insult (this brief, p. 13). The mother calls (inu) and “my child” were removed."],
+        ["Names and prayer", "A true name reaches the Keilan dead. A settler’s dead are reached by prayer for the soul, the Paternóster and the promised masses, in Castilian."],
+        ["Her voice in the opening", "Twenty recorded Keilan takes play under the English captions, and the film now runs 93.9 seconds. Ilmilmatavi (fifty, take 03a) awaits approval."],
+        ["Stage names", "Losing herself is named in Keilan: Kosvu, the break; Humen, the dark; Silvu, the cold; Olsamel, pale smoke from a hearth no one keeps; Loska, ash, which stays hidden."]
+      ]
+    },
+    "Esmaru-v1.10-Music-Brief.pdf": {
+      "title": "Silence, a scream and the score stepping back",
+      "sections": [
+        ["Lisuna’s days", "Her mood picks the Keilan cue. The music goes silent after the bite, through Dara’s naming and through the quiet morning."],
+        ["The memory", "Steps on shingle, a heartbeat, one blade sound. The surf falls away when the Pale come. After she lets go the surf returns, then the night insects, then the voices clear. No ringing in the ears: that belongs to gunfire. Sources are CC0 (BigSoundBank, Freesound) and credited in game/audio/sfx/CREDITS.md."],
+        ["The cure", "No score. At the bite comes Jessie’s recorded scream (a man’s, about two seconds); a woman has captions only until hers is recorded. The pad’s rumble is a heartbeat that slows and weakens. B cuts the scream off."],
+        ["The opening film", "The score steps back under Lisuna’s twenty takes. The film now runs 93.9 seconds."]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "Built on 21 and 22 December",
+      "sections": [
+        ["New modules", "EAT16 (the eating), NAMES16 (what reaches the dead), HANDS16, AFTER16, SCORE16, the quiet morning, HAIR16, FALLEN16, UNRAVEL16, TRADE16 and the closing-time autosave; Lina Fen as the set bearer in PALEBITE16. All on gameplay/first-light-landing."],
+        ["Tests", "eaten-alive, pale-bite, names-belong, hair-strands and fallen-rest pass. The pad run of pale-bite-play passes from the bite through binding, the act and “Cure complete”, with no page errors. Its fever step failed twice in recent runs and passed in the others; the test now says why if it fails again."],
+        ["Models", "We stay on our own engine. Props can be made with Meshy, signed in on the cloud machine (its command line needs NODE_USE_ENV_PROXY=1), and converted by tools/craft/export_pole.mjs: the pole went from 114,000 triangles and 4.3 MB to 1,400 triangles and 19 KB, with colour on every vertex."],
+        ["Headless timing", "In the headless browser game time runs at about a sixth of real time. Wait for a task to finish, not for a clock."],
+        ["Still to run", "story, eagle-eye, smooth-frame and dragon-tree after these changes, and an iPhone pass."]
+      ]
+    },
+    "Esmaru-v1.10-Mainland-Peoples-Brief.pdf": {
+      "title": "No change, one open question",
+      "sections": [
+        ["Current", "No new mainland people or languages were defined on 21 or 22 December. This brief remains current."],
+        ["The dead", "The game now reaches the dead by what matters in each culture: the Keilan by the true name, Latin Christian settlers by prayer for the soul. The mainland peoples’ own ways are not decided, and for now the game treats them as Castilian. This is an open question for Jessie."],
+        ["The cure", "A Pale bite and its cure apply to everyone, the mainland peoples too."]
+      ]
+    },
+    "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+      "title": "22 December",
+      "images": [
+        ["qa/pale-bite/4b-the-bite.png", "The cure: the bite, hands empty"],
+        ["qa/pale-bite/4c-the-red.png", "The red takes the screen"],
+        ["qa/pale-bite/4d-cure-complete.png", "Cure complete"],
+        ["qa/craft/pole-tips-horn-iron.png", "The pole: horn tip and iron tip"],
+        ["qa/lisuna-cinema/memory-freeze.png", "Ralena freezes before the blade"],
+        ["qa/lisuna-cinema/trade-dara.png", "Trading with Dara"]
+      ]
+    }
+  }
+}

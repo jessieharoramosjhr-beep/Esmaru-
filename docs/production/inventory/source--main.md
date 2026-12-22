@@ -195,7 +195,7 @@
 | [source/main/055zzza-aulinai.js](../../../source/main/055zzza-aulinai.js) | 3471 |
 | [source/main/055zzzb-island-night.js](../../../source/main/055zzzb-island-night.js) | 43885 |
 | [source/main/055zzzc-lisuna-days.js](../../../source/main/055zzzc-lisuna-days.js) | 95061 |
-| [source/main/055zzzd-the-bite.js](../../../source/main/055zzzd-the-bite.js) | 18737 |
+| [source/main/055zzzd-the-bite.js](../../../source/main/055zzzd-the-bite.js) | 21266 |
 | [source/main/055zzzd1-heed.js](../../../source/main/055zzzd1-heed.js) | 2588 |
 | [source/main/055zzze-lisuna-talk.js](../../../source/main/055zzze-lisuna-talk.js) | 23684 |
 | [source/main/055zzzf-lisuna-cinema.js](../../../source/main/055zzzf-lisuna-cinema.js) | 14786 |
@@ -230,6 +230,6 @@
 | [source/main/055zzzzj-lisuna-score.js](../../../source/main/055zzzzj-lisuna-score.js) | 4455 |
 | [source/main/055zzzzk-lisuna-morning.js](../../../source/main/055zzzzk-lisuna-morning.js) | 6861 |
 | [source/main/055zzzzl-names-belong.js](../../../source/main/055zzzzl-names-belong.js) | 7171 |
-| [source/main/055zzzzm-eaten-alive.js](../../../source/main/055zzzzm-eaten-alive.js) | 20410 |
+| [source/main/055zzzzm-eaten-alive.js](../../../source/main/055zzzzm-eaten-alive.js) | 22823 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
 | [source/main/INDEX.md](../../../source/main/INDEX.md) | 86191 |

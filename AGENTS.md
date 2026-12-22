@@ -31,6 +31,9 @@ In short:
 - **Test as you play on the virtual Xbox controller,** with checks, screenshots in `qa/`, no page errors, and one heavy
   browser test at a time.
 - **Keep model identifiers out of the repo.** Old saves must keep loading.
+- **Update the briefs too** (Jessie, 22 Dec: "Any work that you're doing needs to be updated in all of the briefs").
+  Read `docs/briefs/` before a change, and when work lands add a dated leading page to every brief it touches with
+  `tools/briefs/lead_page.py` (see its header and `docs/briefs/README.txt`).
 
 ## Controller standard
 

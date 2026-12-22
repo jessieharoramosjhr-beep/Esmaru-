@@ -4,6 +4,16 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## The briefs, 22 Dec (Jessie: "Any work that you're doing needs to be updated in all of the briefs")
+- Every file in `docs/briefs/` opens with a page dated 22 December. It covers the work since the last brief update on
+  19 Dec (Codex, ea293b2): the cure, tying before eating, the cries, losing herself, the open days and hunting, Ralena's
+  memory, the pole and the autosave. The Bible's old blood-cure page is corrected in place; README.txt has a paragraph.
+- **How to update them next time:** write `tools/briefs/update-YYYY-MM-DD.json` (one entry per brief: a title, short
+  sections, optional images and in-place fixes), then run `python3 tools/briefs/lead_page.py <that file>` from the repo
+  root. Try it first on copies with `BRIEFS_DIR=<a scratch folder>`. A brief already led by that update is skipped.
+  PDFs get a page in the briefs' design (teal band, gold label, rust headings); the Word files get a Heading 1 section.
+- **Rule from Jessie:** any work done goes into the briefs as well, not only into `docs/`.
+
 ## Crafting, 22 Dec (design written; building starts with the pole)
 - Jessie: "How can we level up the crafting, both mechanically and aesthetically", then "Start writing a document on
   this. Call it crafting", then "That one pole that they use to, like, jump from cliffs... should be an important stuff
@@ -49,13 +59,13 @@ Jessie: "Let's just continue to build on our own engine then."
   details in `docs/CRAFTING.md` ("The model"). Nothing draws them yet.
 - **Who carries the cure (Jessie, 22 Dec):** "one set cure for the story and then two random ones". Lina Fen, the
   healer, always carries it in a story campaign; med71's two drawn at landfall come from everyone else (055zzzd
-  `setBearer`, saved as `setBearer16`). Logic test passes; the pad test checks it on its next run. Still to do: the Game
-  Bible docx says "The cure is a bearer's blood" (out of date) and names no bearer.
+  `setBearer`, saved as `setBearer16`). Logic test passes, and pad run 13 shows it in the game: Lina Fen ('story'),
+  plus Soren Moss and Dara Wren drawn at random (seed 905357006).
 - **EAT16 voice lines, 22 Dec:** `docs/EAT16-VOICE-LINES.md` (Jessie records them in ElevenLabs). Jessie: most people
   have no children, and calling for a mother was odd; read the story and the briefs. The Keilan lines now come from the
   Language Brief canon (the nunuli in the hearth prayer, the curse "Si tamoki ma nuveon"), and EAT16's captions too.
-- **Out of date in the Game Bible (docx):** its page "The cure is a bearer's blood" (18 Dec) is superseded: Jessie, 22 Dec,
-  "They have to eat the whole person". The code and `docs/PALE-BITE.md` are current; the Bible page is not yet fixed.
+- **The Game Bible's cure page is fixed (22 Dec):** "The cure is a bearer's blood" (18 Dec) now reads as the cure eaten
+  whole and alive, in place, and the 22 December leading page says it first.
 - **EAT16 status, 22 Dec:** the logic test `tests/eaten-alive.cjs` passes. The controller test
   `tests/pale-bite-play.cjs` is not passing yet. The bind works on the pad, but the test read the result before the 3.6 s
   tie finished; headless game time runs at about a sixth of real time. The wait is now fixed, and the rerun is next.

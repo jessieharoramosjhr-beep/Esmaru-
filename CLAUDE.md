@@ -93,6 +93,10 @@ Each system shows in all four of these:
 - **Checkpoints and handoffs for all agents.** Start or update a task handoff in `docs/` as you work. Record the
   work branch, purpose, files and decisions, last working state, tests run and their results, known issues and
   exact next steps another agent can take. Mark anything untested or incomplete clearly.
+- **Update the briefs too.** Jessie, 22 Dec: "Any work that you're doing needs to be updated in all of the briefs."
+  Read `docs/briefs/` before building, and when work lands give each brief it touches a dated leading page with
+  `tools/briefs/lead_page.py` (a JSON of titles and short sections; see the tool's header). Correct out-of-date pages in
+  place.
 - As soon as each coherent piece is done, commit the relevant files and updated instructions together and push
   the side branch. Verify the push. Do this throughout the session, including before a context limit or handover.
   Keep unrelated edits out. If pushing fails, preserve the local commit and report the branch, commit and blocker.
