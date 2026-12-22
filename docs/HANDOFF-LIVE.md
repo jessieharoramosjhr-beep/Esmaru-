@@ -15,12 +15,11 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - The environment now allows the ULL, ULPGC, Tenerife museum, RAE and Journal of Lithic Studies sites (Jessie approved).
   mdc.ulpgc.es still answers 403 to scripts; accedacris pages are a JavaScript app.
 
-- **Decision, 22 Dec: models and animation stay made in our own code** (Jessie: "let's just keep animating the same
-  way that we have"). No Meshy and no Blender for now. Crafted items (the pole, flakes, pots) are built in code like
-  the rest of the props. A Meshy sign-in was started and cancelled before approval; the environment still allows
-  api.meshy.ai and www.meshy.ai (harmless; remove in Settings if wanted). If Meshy is ever used here, its CLI needs
-  NODE_USE_ENV_PROXY=1 to reach the network.
-
+- **Models, 22 Dec: Meshy is signed in and works here** (Jessie signed in after first saying "keep doing it the way we
+  have", once it was clear it runs in this cloud session). Run it with `NODE_USE_ENV_PROXY=1 npm exec --yes
+  --package=meshy-cli@0.4.0 -- meshy …`; the session is saved in `/root/.config/meshy/` (this container only; a new
+  container needs a new sign-in). Balance at sign-in: 627 credits. Estimate for the shepherd's pole (text to a
+  textured model): 30 credits, not yet spent; waiting for Jessie's yes. Animation stays made in our own code.
 ## Decision, 22 Dec: we stay on our own engine
 
 Jessie: "Let's just continue to build on our own engine then."
