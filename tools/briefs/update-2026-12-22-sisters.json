@@ -181,7 +181,7 @@
     ],
     [
      "Changed in the game",
-     "055l-two-women.js: marriage for love removed, and the ordinary flirt, court and propose menus no longer work on either sister. The new check in tests/sisters-story.cjs passes. Later steps of that test (the sisters’ plans and wages) fail at changing places, with and without this change, and need a fix. What You Paid For is script only. docs/scripts/mateo/ash-vale/what-you-paid-for/."
+     "055l-two-women.js: marriage for love removed, and the ordinary flirt, court and propose menus no longer work on either sister. tests/sisters-story.cjs passes on both paths. Its later steps (plans and wages) sometimes failed in earlier runs, with and without this change; cause not found. What You Paid For is script only. docs/scripts/mateo/ash-vale/what-you-paid-for/."
     ],
     [
      "Status",

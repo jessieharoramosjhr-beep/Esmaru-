@@ -19,7 +19,7 @@ Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this 
 - **What follows (Jessie, 22 Dec), planned, not built:** Gil kidnaps Tavi after she gets home. [plans/MATEO-TWO-ROADS.md](plans/MATEO-TWO-ROADS.md).
 - **Done (22 Dec):** Mateo can no longer court or marry Hesa or Tavi for love (`055l-two-women.js`; Jessie: “cut it”). Old saves keep an existing marriage. The Dark Path bargain is unchanged.
 - **Next script:** [What You Paid For](scripts/mateo/ash-vale/what-you-paid-for/README.md), where Gil wants Tavi back. Not built.
-- **Tests (22 Dec, the cut marriage):** the new courting check in `tests/sisters-story.cjs` passes. The same test then stops later, at the sisters' plans and wages, at a different step each run. The build before this change stops there too. Known issue; not fixed.
+- **Tests (22 Dec, the cut marriage):** the new courting check in `tests/sisters-story.cjs` passes. On the merged build the whole test passes on First Light and on The Dark Path. Earlier First Light runs, with and without this change, sometimes stopped later, at the plans and wages; cause not found. Also passing: story, sisters-ask, kill-memory, dragon-tree, smooth-frame, eagle-eye.
 - **Scripts:** the Word document was rendered and looked at.
 - **Next:** Jessie reads it and settles the open list in its README. Then add it as a second version of the same encounter, choosing by the saved title answer (`ownSlaves16`), and play both answers on the controller.
 
