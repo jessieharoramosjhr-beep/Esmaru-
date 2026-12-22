@@ -11,7 +11,8 @@
 // tools/lisuna/alvaro.js has nineteen six-second beats. Start on the ship
 // Lisuna saw. The remaining beats play in order as the landing advances.
 const MATEO_REELS16=[[90,114],[0,24],[24,48],[48,72],[72,90]];
-function lisunaOpening(begin, island=false, memory=null) {
+// later: one of Lisuna's days or nights inside Mateo's story (HH.whoWakes16, 055zzzzo): no film before or after.
+function lisunaOpening(begin, island=false, memory=null, later=false) {
   if (document.getElementById('secondKnock')) return;
   if(!island&&memory===null)HH.firstNight.stage(null);
   const modal = document.createElement('dialog');
@@ -42,7 +43,7 @@ function lisunaOpening(begin, island=false, memory=null) {
     play.parentElement.style.display='none';
     chapter=HH.firstNight.play(modal,outcome=>{
       chapter=null;result=outcome;
-      playMemory(0);
+      if(later)finish();else playMemory(0);
     });
   }
   function playMemory(index){

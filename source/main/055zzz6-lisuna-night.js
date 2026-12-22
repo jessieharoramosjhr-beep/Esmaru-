@@ -424,7 +424,7 @@ HH.firstNight=(()=>{
       else if(dir&&stick!=null&&dir!==stick)input(dir);
       if(!dir||stick!=null)stick=dir;
     }
-    const saved=HH.shore18.state().lisuna;
+    const saved=HH.whoWakes16?.saved()||HH.shore18.state().lisuna;   // a later day of hers (055zzzzo), or her first act
     const edge=saved?.pending&&saved.leg==='supperReply16'&&saved.story;
     if(saved?.pending&&saved.leg&&saved.story&&!edge){
       Object.assign(story,saved.story);

@@ -770,6 +770,7 @@ function firstBank18(s,boat,route,beds){
    lisunaOpening(after,false,index);
  }
  function nightSave(state){
+  if(HH.whoWakes16?.keep(state))return saveGame(false); /* one of her later days (055zzzzo) */
   if(!R.lisuna?.pending)return false;
   R.lisuna={pending:true,...state};
   return saveGame(false);
