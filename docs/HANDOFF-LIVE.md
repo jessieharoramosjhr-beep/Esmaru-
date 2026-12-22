@@ -15,9 +15,11 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   - Docs: PALE-BITE.md §1 and "The cure", LISUNA-DAYS.md, LISUNA-HANDOFF.md, INDEX.
   - Tests: `tests/pale-bite.cjs` PASS. `tests/pale-bite-play.cjs` was rewritten for it (steps 5 and 6) and has not been run
     on the pad yet.
-- **A true name works only for the Keilan.** New module `055zzzzl-names-belong.js` (NAMES16). At a door at night, an
-  outsider's name does nothing; their dead stop only once buried. Docs: LISUNA-DAYS.md §13. Test: `tests/names-belong.cjs`
-  PASS. Not played on the pad at a door yet.
+- **What reaches the dead is what matters in their culture.** New module `055zzzzl-names-belong.js` (NAMES16).
+  - The Keilan are reached by the true name (033, unchanged).
+  - A dead Castilian, English or French settler can still be quieted at the door, but by prayer for the soul (the
+    Paternóster, the promised masses), with 033's odds and risks.
+  - Docs: LISUNA-DAYS.md §13. Test: `tests/names-belong.cjs` PASS. Not played on the pad at a door yet.
 
 ## The first three days, ideas 2 to 6 (22 Dec, Jessie: "Do two, three, four, and five, six", "Build it as you play and test with the controller")
 

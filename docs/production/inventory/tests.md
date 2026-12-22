@@ -81,12 +81,12 @@
 | [tests/living-web.cjs](../../../tests/living-web.cjs) | 10583 |
 | [tests/low-run.cjs](../../../tests/low-run.cjs) | 6609 |
 | [tests/mortal-island.cjs](../../../tests/mortal-island.cjs) | 14340 |
-| [tests/names-belong.cjs](../../../tests/names-belong.cjs) | 2569 |
+| [tests/names-belong.cjs](../../../tests/names-belong.cjs) | 5276 |
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 9944 |
 | [tests/open-body.cjs](../../../tests/open-body.cjs) | 5194 |
 | [tests/open-days.cjs](../../../tests/open-days.cjs) | 2130 |
 | [tests/pale-approach.cjs](../../../tests/pale-approach.cjs) | 1449 |
-| [tests/pale-bite-play.cjs](../../../tests/pale-bite-play.cjs) | 18366 |
+| [tests/pale-bite-play.cjs](../../../tests/pale-bite-play.cjs) | 18444 |
 | [tests/pale-bite.cjs](../../../tests/pale-bite.cjs) | 14272 |
 | [tests/pale-bodies.cjs](../../../tests/pale-bodies.cjs) | 9061 |
 | [tests/pale-household.cjs](../../../tests/pale-household.cjs) | 1010 |

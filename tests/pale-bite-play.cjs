@@ -180,8 +180,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(dies.bit && choice.pending && /cold reaches your hands/i.test(choice.h) && choice.b.some(x => /Wake as a Pale One/.test(x)), 'the player falls while infected, of anything: the canon choice, wake Pale or hand on the story');
   await page.waitForTimeout(2500); await shot('6-the-choice');
   ok(nursed && chose && went, 'nursing, the choice to eat, and going through with it all selected on the controller');
-  const st = await J(`({err:PALEBITE16.err,sick:SICK16.STATS.err||null})`);
-  ok(!st.err && !st.sick && !errors.length, 'no page errors ' + JSON.stringify(st) + ' ' + errors.slice(0, 3).join(' | '));
+  const st = await J(`({err:PALEBITE16.err,sick:SICK16.STATS.err||null,names:typeof NAMES16==='undefined'?'NAMES16 missing':NAMES16.err})`);
+  ok(!st.err && !st.sick && !st.names && !errors.length, 'no page errors ' + JSON.stringify(st) + ' ' + errors.slice(0, 3).join(' | '));
   console.log(fails ? 'FAIL' : 'ALL PASS');
   clearTimeout(T); await browser.close(); server.close(); process.exit(fails ? 1 : 0);
 }).catch(e => { console.log('ERR', e.message); process.exit(1); });

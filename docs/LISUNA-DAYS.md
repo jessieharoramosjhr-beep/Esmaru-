@@ -240,22 +240,46 @@ line. In the free afternoon, places speak, but the first strand stays silent so 
 rules and next waves are in [LISUNA-MISSION-PASS.md](LISUNA-MISSION-PASS.md), and the research is in
 [ROCKSTAR-STANDARD.md](ROCKSTAR-STANDARD.md). The new lines are English stand-ins, and they need Jessie's check.
 
-## 13. Why a true name works, and only for the Keilan (Jessie, 22 Dec 2026)
+## 13. What reaches the dead is what matters in their culture (Jessie, 22 Dec 2026)
 
 - [S] Jessie: "the reason that saying their names brings them back is because their names and their culture has so much
   significance. Once the Castilians or other people start to come into the mix, saying their name isn't going to mean
   shit because it might not have the same significance that it does in this culture."
-- [S] Canon it rests on: every Keilan has an *esen*, a true name given at their first hearth and kept inside the family.
-  "To say it aloud is to call that person home" (KEILAN72, 011). Dara saying Oswin's true name at the treeline, and a
-  loved one naming a voice at the door (033), work because of that.
-- [G] In the build (`055zzzzl-names-belong.js`, NAMES16): at a door at night, a dead settler's, Castilian's or other
-  outsider's name does nothing.
-  - With the player at the bar, the night is outlasted: "It didn't even stop to listen."
-  - Alone, the household's try fails like any failed naming, and the bar comes up.
-  - Their dead still stop once buried (033: only the unburied come back). The first time, a hint says so.
-  - Keilan dead and the Pale kin in the cast are unchanged.
+- [S] Jessie, after: "what's bringing them back is the significance... for the Castilians, that wouldn't have the same
+  significance. It doesn't mean that they can't still be woken up. It's just gonna look different."
+- [S] The Keilan: every Keilan has an *esen*, a true name given at their first hearth and kept inside the family. "To say
+  it aloud is to call that person home" (KEILAN72, 011). This is why Dara saying Oswin's true name at the treeline works,
+  and a loved one naming a voice at the door (033).
+- [S] Castilians of the 1400s:
+  - Wills paid for masses and prayers for the testator's soul, often many of them.
+    - Vivanco, *Death in Fifteenth-Century Castile* (2004):
+      https://cambridge.org/core/books/death-in-fifteenthcentury-castile-ideologies-of-the-elites/bereaved/B02817C789DDA36EF9463E35BEDBE805
+    - Portilla González (2016), the Sigüenza wills: https://revistas.uned.es/index.php/ETFIII/article/download/14046/14384/30740
+  - Spanish folk belief: the *ánimas en pena* are souls not yet at rest. They need the prayers and alms of the living,
+    and rest once they get them.
+    - https://folklorethursday.com/?p=1587
+    - https://www.ugr.es/universidad/noticias/experto-ugr-repasa-leyendas-tradiciones-noche-difuntos
+  - What carries weight for a Castilian is the soul and the prayers owed it, not the name.
+- [S] The English and French of the 1490s were Latin Christians too, with the same purgatory and masses for the dead.
+- [G] In the build (`055zzzzl-names-belong.js`, NAMES16):
+  - **Keilan dead and the Pale kin in the cast:** 033's naming, unchanged.
+  - **A dead Castilian, English or French settler:**
+    - At the bar, the choice is "Pray for X's soul with her" instead of the name.
+    - The one who loved them kneels with a hand on the bar and says the Paternóster for the soul. On the amen the tapping
+      stops. With the player there: "I'll have the masses said for you. All of them. Rest."
+    - The next morning's promise reads "I will pray for X's soul", not "I will say the name".
+    - Same odds and risks as 033's naming. With the player, most of the time it works; if not, something gets an arm
+      through: "It didn't want prayers. It wanted the door." Alone, half the time; if not, the bar comes up.
+    - The first time, a hint: "A true name calls home only one of the Keilan. The settlers' dead are reached by prayer
+      for the soul."
+  - Each dead person's people is written into 033's record of the death (`S118.dead[].folk`, optional). Older saves without
+    it read as Keilan when the dead were islanders, Castilian otherwise.
   - Test: `tests/names-belong.cjs` PASS (logic). Not yet played on the pad at a door.
-- Gap: no source on Guanche (Canarian aboriginal) naming beliefs was used. The *esen* is the game's own Keilan culture.
-- Open for Jessie: a settler who has married into a hearth, or a child born on the island to settlers, could be given an
-  *esen*. The build treats them by the dead person's own record (`isl`) for now.
-
+- Gaps:
+  - No source on Guanche (Canarian aboriginal) naming beliefs was used. The *esen* is the game's own Keilan culture.
+  - The Paternóster as the prayer said at a door is a game choice [G]. No source shows people praying at a door against a
+    returning dead.
+- Open for Jessie:
+  - A settler who has married into a hearth, or a child born on the island to settlers, could be given an *esen*. The
+    build goes by the dead person's own record for now.
+  - The Keilan who were baptised: name or prayer, or both?
