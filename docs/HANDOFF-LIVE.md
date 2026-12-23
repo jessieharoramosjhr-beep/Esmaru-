@@ -7,7 +7,8 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 ## The birthday supper's voices, 22 Dec: FILES COMING IN, NOT WIRED
 - In: Lisuna, 20 takes (`game/audio/voice/lisuna/lisuna_supper_01..20.mp3`, notes in its CREDITS.md). Ralena, 13 takes
   (`game/audio/voice/ralena-ptsd/ralena_supper_01..12.mp3` and `ralena_breath_after_01.mp3`, notes in its README.md).
-- To come from Jessie: Asha 10, Ivo 7, Dara 7. All in Keilan.
+  Asha, 10 takes (`game/audio/voice/asha/asha_supper_01..10.mp3`, notes in its CREDITS.md; take 03 needs the next cue moved).
+- To come from Jessie: Ivo 7, Dara 7. All in Keilan.
 - No code changed; the supper (055zzzk, 055zzz6) still shows captions only. Suggested: wire it once everyone is in, so nobody
   at the table is silent beside a voiced speaker. Each folder's notes say which captions to hold longer.
 

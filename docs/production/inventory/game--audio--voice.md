@@ -57,6 +57,17 @@
 | [game/audio/voice/alvaro/no-os-acerqueis.mp3](../../../game/audio/voice/alvaro/no-os-acerqueis.mp3) | 43268 |
 | [game/audio/voice/alvaro/no-quiero-morir.mp3](../../../game/audio/voice/alvaro/no-quiero-morir.mp3) | 75033 |
 | [game/audio/voice/alvaro/quien-anda-ahi.mp3](../../../game/audio/voice/alvaro/quien-anda-ahi.mp3) | 32819 |
+| [game/audio/voice/asha/CREDITS.md](../../../game/audio/voice/asha/CREDITS.md) | 3164 |
+| [game/audio/voice/asha/asha_supper_01.mp3](../../../game/audio/voice/asha/asha_supper_01.mp3) | 70017 |
+| [game/audio/voice/asha/asha_supper_02.mp3](../../../game/audio/voice/asha/asha_supper_02.mp3) | 80466 |
+| [game/audio/voice/asha/asha_supper_03.mp3](../../../game/audio/voice/asha/asha_supper_03.mp3) | 119754 |
+| [game/audio/voice/asha/asha_supper_04.mp3](../../../game/audio/voice/asha/asha_supper_04.mp3) | 108470 |
+| [game/audio/voice/asha/asha_supper_05.mp3](../../../game/audio/voice/asha/asha_supper_05.mp3) | 37834 |
+| [game/audio/voice/asha/asha_supper_06.mp3](../../../game/audio/voice/asha/asha_supper_06.mp3) | 103454 |
+| [game/audio/voice/asha/asha_supper_07.mp3](../../../game/audio/voice/asha/asha_supper_07.mp3) | 61240 |
+| [game/audio/voice/asha/asha_supper_08.mp3](../../../game/audio/voice/asha/asha_supper_08.mp3) | 107216 |
+| [game/audio/voice/asha/asha_supper_09.mp3](../../../game/audio/voice/asha/asha_supper_09.mp3) | 84228 |
+| [game/audio/voice/asha/asha_supper_10.mp3](../../../game/audio/voice/asha/asha_supper_10.mp3) | 86736 |
 | [game/audio/voice/eat16/eat_f_scream_01.mp3](../../../game/audio/voice/eat16/eat_f_scream_01.mp3) | 138981 |
 | [game/audio/voice/eat16/eat_m_scream_01.mp3](../../../game/audio/voice/eat16/eat_m_scream_01.mp3) | 48283 |
 | [game/audio/voice/eat16/eat_m_scream_02.mp3](../../../game/audio/voice/eat16/eat_m_scream_02.mp3) | 259353 |
