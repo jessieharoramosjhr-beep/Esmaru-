@@ -16,7 +16,7 @@
 | [source/main/008-combat-v104.js](../../../source/main/008-combat-v104.js) | 160710 |
 | [source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js](../../../source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js) | 188400 |
 | [source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js](../../../source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js) | 232306 |
-| [source/main/011-phase-2c-v54-the-face-scan.js](../../../source/main/011-phase-2c-v54-the-face-scan.js) | 1393050 |
+| [source/main/011-phase-2c-v54-the-face-scan.js](../../../source/main/011-phase-2c-v54-the-face-scan.js) | 1393059 |
 | [source/main/012-v82-the-look-pass-owner-2-november.js](../../../source/main/012-v82-the-look-pass-owner-2-november.js) | 167554 |
 | [source/main/013-v83-1-light-and-dread.js](../../../source/main/013-v83-1-light-and-dread.js) | 95658 |
 | [source/main/014-town-view-overhead-city-builder.js](../../../source/main/014-town-view-overhead-city-builder.js) | 143973 |
@@ -89,7 +89,7 @@
 | [source/main/055i-the-claim.js](../../../source/main/055i-the-claim.js) | 16103 |
 | [source/main/055j-tide.js](../../../source/main/055j-tide.js) | 60641 |
 | [source/main/055k-peoples-looks.js](../../../source/main/055k-peoples-looks.js) | 10940 |
-| [source/main/055l-two-women.js](../../../source/main/055l-two-women.js) | 33166 |
+| [source/main/055l-two-women.js](../../../source/main/055l-two-women.js) | 33068 |
 | [source/main/055m-sisters-story.js](../../../source/main/055m-sisters-story.js) | 19376 |
 | [source/main/055n-sisters-home.js](../../../source/main/055n-sisters-home.js) | 12539 |
 | [source/main/055o-captivity-and-personhood.js](../../../source/main/055o-captivity-and-personhood.js) | 11074 |
@@ -149,7 +149,7 @@
 | [source/main/055zzc-smooth-frame.js](../../../source/main/055zzc-smooth-frame.js) | 11650 |
 | [source/main/055zzd-living-web.js](../../../source/main/055zzd-living-web.js) | 24624 |
 | [source/main/055zze-mortal-island.js](../../../source/main/055zze-mortal-island.js) | 29132 |
-| [source/main/055zzf-the-dead.js](../../../source/main/055zzf-the-dead.js) | 18655 |
+| [source/main/055zzf-the-dead.js](../../../source/main/055zzf-the-dead.js) | 21069 |
 | [source/main/055zzg-sickness.js](../../../source/main/055zzg-sickness.js) | 15570 |
 | [source/main/055zzh-supplied-bodies.js](../../../source/main/055zzh-supplied-bodies.js) | 27707 |
 | [source/main/055zzh-the-knock.js](../../../source/main/055zzh-the-knock.js) | 14754 |
@@ -194,7 +194,7 @@
 | [source/main/055zzzB-first-touch.js](../../../source/main/055zzzB-first-touch.js) | 7461 |
 | [source/main/055zzza-aulinai.js](../../../source/main/055zzza-aulinai.js) | 3471 |
 | [source/main/055zzzb-island-night.js](../../../source/main/055zzzb-island-night.js) | 44101 |
-| [source/main/055zzzc-lisuna-days.js](../../../source/main/055zzzc-lisuna-days.js) | 95569 |
+| [source/main/055zzzc-lisuna-days.js](../../../source/main/055zzzc-lisuna-days.js) | 95748 |
 | [source/main/055zzzd-the-bite.js](../../../source/main/055zzzd-the-bite.js) | 21266 |
 | [source/main/055zzzd1-heed.js](../../../source/main/055zzzd1-heed.js) | 2588 |
 | [source/main/055zzze-lisuna-talk.js](../../../source/main/055zzze-lisuna-talk.js) | 23684 |
@@ -208,11 +208,11 @@
 | [source/main/055zzzm-sisters-wood.js](../../../source/main/055zzzm-sisters-wood.js) | 24640 |
 | [source/main/055zzzn-wood-performance.js](../../../source/main/055zzzn-wood-performance.js) | 12641 |
 | [source/main/055zzzo-phone-faces.js](../../../source/main/055zzzo-phone-faces.js) | 2143 |
-| [source/main/055zzzp-open-days.js](../../../source/main/055zzzp-open-days.js) | 8483 |
+| [source/main/055zzzp-open-days.js](../../../source/main/055zzzp-open-days.js) | 9395 |
 | [source/main/055zzzq-ship-watch.js](../../../source/main/055zzzq-ship-watch.js) | 6470 |
 | [source/main/055zzzr-mothers-stone.js](../../../source/main/055zzzr-mothers-stone.js) | 6116 |
 | [source/main/055zzzs-valley-voices.js](../../../source/main/055zzzs-valley-voices.js) | 7078 |
-| [source/main/055zzzt-water-party.js](../../../source/main/055zzzt-water-party.js) | 9419 |
+| [source/main/055zzzt-water-party.js](../../../source/main/055zzzt-water-party.js) | 9655 |
 | [source/main/055zzzu-tide-pools.js](../../../source/main/055zzzu-tide-pools.js) | 7506 |
 | [source/main/055zzzv-round-up.js](../../../source/main/055zzzv-round-up.js) | 14832 |
 | [source/main/055zzzw-whistle.js](../../../source/main/055zzzw-whistle.js) | 16098 |
@@ -234,8 +234,10 @@
 | [source/main/055zzzzn-kill-memory.js](../../../source/main/055zzzzn-kill-memory.js) | 28023 |
 | [source/main/055zzzzo-who-wakes.js](../../../source/main/055zzzzo-who-wakes.js) | 13299 |
 | [source/main/055zzzzp-village-day.js](../../../source/main/055zzzzp-village-day.js) | 15149 |
-| [source/main/055zzzzq-two-steps-out.js](../../../source/main/055zzzzq-two-steps-out.js) | 60585 |
-| [source/main/055zzzzr-first-body.js](../../../source/main/055zzzzr-first-body.js) | 8874 |
+| [source/main/055zzzzq-two-steps-out.js](../../../source/main/055zzzzq-two-steps-out.js) | 60844 |
+| [source/main/055zzzzr-first-body.js](../../../source/main/055zzzzr-first-body.js) | 9067 |
 | [source/main/055zzzzs-whistle-heard.js](../../../source/main/055zzzzs-whistle-heard.js) | 7605 |
+| [source/main/055zzzzt-the-days-after.js](../../../source/main/055zzzzt-the-days-after.js) | 51467 |
+| [source/main/055zzzzu-water-food.js](../../../source/main/055zzzzu-water-food.js) | 16567 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 90164 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 91499 |
