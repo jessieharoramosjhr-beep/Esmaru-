@@ -45,6 +45,10 @@ and the mission pause" (Settings → Story replays Lisuna's missions in a hidden
 Restart checkpoint and, after three tries, Skip checkpoint; tools/briefs/update-2026-12-23f.json). Update (5),
 tools/briefs/update-2026-12-23e.json (Two Steps Out and the hands), is written but not yet applied to the briefs.
 
+23 December update (7): the supper voices. Every brief now opens with a 23 December page, "The supper voices" (all 57
+takes of A Place at Supper play at the table and after it, in Keilan with English captions; the 16 supper words join the
+game's dictionary; Ralena's hearth hum is her two new takes at fifty; tools/briefs/update-2026-12-23g.json).
+
 22 December, A Place at Supper • script and 57 recordings, not hooked up
 Three briefs open with a page on the birthday supper's voices: Game Bible, Language and Development Notes. The others are
 untouched, as nothing in them changed. Made from tools/briefs/update-2026-12-22-supper.json.
