@@ -33,7 +33,7 @@ docs/ENCOUNTER-MOTION.md,docs,4050,c22808474c83910916f1566cce4978c51ed356cc
 docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-BODY.md,docs,7370,bef9ea0098f7c1029e0392c371d920979bcdd12c
 docs/FIRST-ENCOUNTER.md,docs,16551,004a741ca75b98cc73fd0327c7e443ad8c1042ae
-docs/HANDOFF-LIVE.md,docs,73856,04ee600461ab190c330645d3cc00d9bdbd6b43d2
+docs/HANDOFF-LIVE.md,docs,74551,08753c152a401d56d0ef2787bf0990b25c73f796
 docs/HANDS.md,docs,4701,09fbd7bcf3f9cbb74152b0da741c5d5c6dab171c
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
@@ -681,7 +681,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,11437651,4494b9624346879d3c295299052c699242c13a39
+game/hollow-hearth.js,game,11446595,c334265a56c030be0c59e263a420e74de51ba6f7
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1384,10 +1384,11 @@ source/main/055zzzzv-bite-night.js,source/main,19530,e5e0b217a506d05b74cc1628576
 source/main/055zzzzw-hand-motion.js,source/main,8424,630c960dcc9af854f103a1bdf9d6eb9e9beb36ec
 source/main/055zzzzx-story-replay.js,source/main,29976,3f4e0df640980d5ad812250f0b579d60a521bc9c
 source/main/055zzzzy-supper-voices.js,source/main,19944,605d54ff49d4b88ca5c090dcbacd0979e6c8c339
-source/main/055zzzzz-landing-crawl.js,source/main,37275,3886257291b6eb63fbd7fe20b1671e5bc5221c22
+source/main/055zzzzz-landing-crawl.js,source/main,38810,e518ab5302400e83c1ee185581cfed6f8a6e5528
 source/main/055zzzzz1-night-score.js,source/main,18473,ba456115077efc7d5e9c4f587165f4697daea79e
+source/main/055zzzzz2-crawl-rig.js,source/main,17559,9e1e07a268e84f00083b5eb0292025c350a2466c
 source/main/056-close-and-service-worker.js,source/main,1176,03b7836807b9ba8234001f2c1dd604fafbb1dbe0
-source/main/INDEX.md,source/main,99747,7ae075d73c48e22e4d9812ad7dca60a636ba8d69
+source/main/INDEX.md,source/main,100884,40ac0a488d21428173ebf549c154d8d8cc856479
 source/models/craft/shepherd-pole.glb,source/models,4269908,03095c0b2ea4c6cf3531f8e5b9c970258376e656
 source/neighbourhood-stories.js,source,7641,45c19f35ac162149b3a17f49a7a223f733d09175
 source/plant-life.js,source,25880,7f8da1abf1607c8b484f07d8ee80322c8f18bdad
