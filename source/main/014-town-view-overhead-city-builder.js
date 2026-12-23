@@ -677,12 +677,14 @@ function vx84FireDraw() { tickFire119(); } /* v119 claudeA: flames, sparks, smok
 /* ---------- 5: drawn motion (people and animals hold poses on twos) ---------- */
 const DRAWN84 = { fps: 12 };
 function drawnOn84() { return S.motion84 !== false; }
+/* Poses are held on twos only while the drawn look is on. It has been off by default since 1.13, and without the ink a held pose reads as a stutter. */
+function heldPoses84() { return S.drawn84 === 'ink' || S.drawn84 === 'paint'; }
 { /* HH-TODO: Original called 2 times or captured for deferred use (v101:19858). */ const old = drawHumanMesh; drawHumanMesh = function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts) {
-  if (drawnOn84() && typeof t === 'number' && !(opts && (opts.player63 || opts.cas))) { const k = DRAWN84.fps, off = ((Number(dn && dn.uid) || 0) % 7) / (k * 7); const a = Array.prototype.slice.call(arguments); a[10] = Math.floor((t + off) * k) / k - off; if (typeof anim === 'number') a[8] = Math.floor(anim * 8) / 8; return old.apply(this, a); }
+  if (drawnOn84() && heldPoses84() && typeof t === 'number' && !(opts && (opts.player63 || opts.cas))) { const k = DRAWN84.fps, off = ((Number(dn && dn.uid) || 0) % 7) / (k * 7); const a = Array.prototype.slice.call(arguments); a[10] = Math.floor((t + off) * k) / k - off; if (typeof anim === 'number') a[8] = Math.floor(anim * 8) / 8; return old.apply(this, a); }
   return old.apply(this, arguments); }; }
 { const old = drawQuad72; drawQuad72 = function (B, M, coat, dk, e, step, walk, down, t) {
   if (!e || down || !drawnOn84()) return old.apply(this, arguments);
-  const k = DRAWN84.fps, seed = e.seed72 || 0, tq = Math.floor((t + seed) * k) / k, sq = Math.floor((step || 0) * 10) / 10;
+  const k = DRAWN84.fps, seed = e.seed72 || 0, hold = heldPoses84(), tq = hold ? Math.floor((t + seed) * k) / k : t + seed, sq = hold ? Math.floor((step || 0) * 10) / 10 : step || 0;
   /* breathing, gait bob and pitch, idle weight shift */
   const br = 1 + Math.sin(tq * 1.9 + seed) * .018 * (1 - walk), bob = Math.abs(Math.sin(sq * 6.2832)) * .045 * walk, pitch = Math.sin(sq * 12.566) * .035 * walk, roll = Math.sin(tq * .45 + seed) * .025 * (1 - walk);
   /* notice the player: an idle animal within 9 m turns its body toward you, and back when you leave */
@@ -884,7 +886,7 @@ function cine84Tour() { return cine84Play('island-film', [], { next: tour84, fad
       + T('Sun shafts', 'Light through the trees at golden hour, moonbeams at night, lightning you can see', 'shafts84')
       + T('Ravine fog', 'Fog pools in low ground at dusk and dawn and rises as dread and the colony grow', 'fog84')
       + T('Living fire', 'Flickering flames and rising embers on hearths, torches and fires', 'flames84')
-      + T('Drawn motion', 'People and animals move on twos like hand drawn animation; animals breathe, flick and watch you', 'motion84')
+      + T('Drawn motion', 'Animals breathe, flick and watch you, and plants move. With the drawn look on, people and animals also move on twos like hand drawn animation', 'motion84')
       + T('Cinematic moments', 'The opening reels the first time you land, and Watch the island in the pause menu', 'cine84')); } } catch (_) {}
   return r; }; }
 window.VX84 = { play: cine84Play, stop: cine84Stop, CAM: CAM84, tour: cine84Tour, landfall: cine84Landfall, strike: p => vx84Strike(p), moments: VX84.moments, get on() { return CINE84.on; }, get fires() { return VX84.fires.map(f => ({ x: +f.x.toFixed(1), y: +f.y.toFixed(1), z: +f.z.toFixed(1), kind: f.kind, s: f.s })); }, get embers() { return VX84.emb.length; }, report: () => ({ drawn: S.drawn84, shafts: S.shafts84, fog: S.fog84, flames: S.flames84, motion: S.motion84, cine: S.cine84, fires: VX84.fires.length, embers: VX84.emb.length, film: CINE84.on ? CINE84.name : null, off: VX84.off, fails: VX84.fail, lfT: +VX84.lfT.toFixed(1), lfDone: VX84.lfDone, day: dayCount, camp: typeof campaignOn70 === "function" && campaignOn70(), ok: cine84Ok(), menu: inMenu, paused }) };

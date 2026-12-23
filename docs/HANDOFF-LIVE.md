@@ -9,6 +9,14 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   running, swimming, the water, the Pale Ones, punching, stabbing and the cutting, and push each piece as it is finished.
 - Everything is in `docs/MOVEMENT.md`: the audit of what falls short, the research, the decisions and where each piece
   stands.
+- **Built:** walking, running, setting off, stopping and turning on real footfalls (`055zzzzza-stride.js`, `HH.stride16`),
+  and skirts and tunics that lie on the legs (`055zzzzzb-cloth-on-legs.js`, `HH.cloth16`). Small edits: `001` reads the
+  walk's own head bob; `014` holds poses on twos only in the drawn looks.
+- **Checked:** eight tests that need no browser pass, and the walk was measured and photographed in the running game.
+  **Not run yet:** `tests/stride.cjs` from start to finish, the browser tests for these systems, the per-wave tests.
+- **Cinematic walks (Jessie, 23 Dec: like Until Dawn, for the scenes in the missions only, for now):** research and design in
+  `docs/CINEMATIC-PLAY.md`. No camera code yet.
+- **Still open:** stairs, swimming, the water, the Pale Ones, punching, stabbing, cutting and eating for the cure.
 
 ## The night's score and the crawl from the landing, 23 Dec (tasks #63, #64, #65): BUILT
 - Branch `gameplay/first-light-landing`. Jessie, 22-23 Dec: the sneak away from the landing was confusing; "be on the

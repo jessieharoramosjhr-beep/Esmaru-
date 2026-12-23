@@ -14,8 +14,9 @@ physics as well", and "As soon as you finish with anything... push it to the sid
 |---|---|
 | Audit of the animations | Done, below |
 | Research: walking and running | Done, below |
-| Walking and running | In progress (`source/main/055zzzzza-stride.js`) |
-| Feet on the ground you see | In progress, same module |
+| Walking and running | Built (`source/main/055zzzzza-stride.js`). See "How people walk and run now" |
+| Skirts and tunics on the new legs | Built (`source/main/055zzzzzb-cloth-on-legs.js`). See "Cloth on the legs" |
+| Feet on the ground you see | Slopes work. Stairs still clip the step edges: known issues, below |
 | Swimming, then the water | Not started |
 | Pale Ones, punching, stabbing, cutting | Not started |
 
@@ -100,16 +101,65 @@ the figures below were read in search results, not in the opened papers. Check t
 - Gaps: no table of hip angle and stride length by running speed was found, and no shoulder swing angles.
 
 **Decisions [G]**
-- Cadence. Jessie's reference clip runs at 3.85 steps a second at a jog and 5.5 at a sprint. No human sprinter reaches 5.5; the
-  top of the real range is about 4.5 to 5. The new law gives 3.2 steps a second at a jog and 4.6 at full sprint: the quick
-  end of what a body can do, and the closest a real one gets to the clip.
-- The stride grows with speed: 1.5 m at a stroll (1.3 m/s), 2.75 m at a jog, 3.8 m at full sprint.
-- Total lean about 8 degrees at a jog and 12 at a sprint.
-- A long skirt shortens the step and quickens it instead of drawing the legs smaller than the ground they cover.
+- One law gives stride and cadence for every size of body, from the speed and the leg **as it is drawn**. People in the world
+  are drawn at 85% of life size, so their steps are shorter and quicker than a full-size body's at the same speed.
+  Correction, 23 Dec: this page first gave 3.2 steps a second at a jog and 4.6 at a sprint. Those are full-size figures.
+
+  | Speed | Drawn man: stride, steps a second | Full-size body |
+  |---|---|---|
+  | 0.9 m/s, a stroll | 1.04 m, 1.7 | 1.24 m, 1.5 |
+  | 1.3 m/s, a walk | 1.24 m, 2.1 | 1.49 m, 1.8 |
+  | 1.8 m/s, a hurry | 1.46 m, 2.5 | 1.75 m, 2.1 |
+  | 4.4 m/s, a jog | 2.32 m, 3.8 | 2.75 m, 3.2 |
+  | 8.8 m/s, a full sprint | 3.13 m, 5.6 | 3.83 m, 4.6 |
+
+- That lands on Jessie's own clips, which run at 3.85 steps a second at a jog and 5.5 at a sprint.
+- Lean is about 0.13 rad at a jog, 0.17 to 0.18 at a full sprint, and 2 to 5 degrees walking.
+- A long skirt no longer shrinks the legs: they cover the ground they are drawn on, and the cloth goes over them.
+
+## How people walk and run now (`055zzzzza-stride.js`, `HH.stride16`)
+- **One stride is solved ahead of time** as a small table, for 13 stride lengths, walking and running, barefoot, in shoes and in
+  boots. Walking rides over the standing leg with Jessie's own knee curve (IMG_2423). Running is a bounce with real time in
+  the air.
+- **A foot that lands stays where it landed.** The hips move over it, the leg is solved to reach it, the foot rolls from heel
+  to toe, and it lies along the slope.
+- **Setting off,** the foot that is further back goes first. **Stopping,** the foot in the air comes down, then the rear foot
+  steps in under the body. Turning on the spot uses the same small steps.
+- **Up and down hill** the steps shorten with the grade.
+- **Footfalls drive** the step sound, the footprints and the first-person view, so they agree.
+- Limps, drunkenness, age, loads, jumps, crouches, fights, the crawl and the story's own poses still have the last word: this
+  writes the legs only when nothing else has.
+- Beyond 24 m people use the tables without the ground solve. Nothing is allocated per frame.
+- Settings, Walk, Classic brings back the old walk. The cloth over the legs stays as it is now either way.
+- **A bug found on the way:** the "drawn on twos" film look was holding everyone but the player to 12 poses a second, whatever
+  look was chosen. It now holds poses only when the drawn looks (ink, paint) are on (`014`).
+
+## Cloth on the legs (`055zzzzzb-cloth-on-legs.js`, `HH.cloth16`)
+Full strides pushed the legs out through long dresses, and the short tunic already had holes in the old walk.
+- In the people's vertex shader, hanging cloth asks how far each leg stands out past it, front and back, and rests on the
+  furthest: the thigh, pulled tight over the knee, pulled over the heel behind, and hanging straight from there.
+- Cloth turns about the waist as it is pushed, so it lifts and keeps its length instead of stretching.
+- The same rule carries it over the lap when someone kneels, sits or crouches. People lying down and riders keep the old hold.
+- Each person's leg thickness is measured once from their mesh. No new draw calls and no per-frame work on the CPU beyond two
+  uniforms per person.
+- **Not covered:** the leads' own meshes (Lisuna, Álvaro) have their own shaders. The Keilan wraps are simulated cloth (`032`) and
+  were measured: no more cloth inside the body than with the old walk (worst 53 to 74 mm on 0.1% of points).
+
+## Checks so far, 23 Dec
+- Passed with the new walk (no browser needed): `low-run`, `gravity`, `encounter-motion`, `air-arms`, `close-combat`,
+  `ground-combat`, `eaten-alive`, `vale-footing`.
+- Measured in the running game on the virtual controller: a planted foot moves 0.1 mm a frame walking, and the ball of the foot
+  drifts 0 to 7 mm a frame at a jog while the foot rolls. Planted feet stay still after stopping.
+- **Not run yet:** `tests/stride.cjs` from start to finish, the browser tests for the systems touched (`controller-gravity`,
+  `pale-performance`, `lisuna-body`, `hands`, `first-encounter`, `npc-paths`), and the four per-wave tests.
+
+## Known issues, walking
+- On stairs the ball of the foot still goes up to 125 mm into the step edge, and the hips drop too far going down.
+- Going down steep ground the rear foot should leave sooner.
+- A small dark patch under some men's belts (belly through the tunic top) was there before this work.
 
 ## Next steps
-1. Finish `055zzzzza-stride.js`: stride tables, feet that stay where they land and follow the slope, arms through the hip
-   line, a real run, skirts, step sound and prints on the drawn footfall. Test: `tests/stride.cjs`.
+1. Stairs, and one ground lookup for the feet that matches what is drawn (roofs, stepping stones, worn steps).
 2. Swimming and the water together, starting with why the swimmer sits below the drawn surface (suspected: the tide moves
    the drawn sea but not the swimmer).
 3. Pale Ones, punching, stabbing, cutting and eating for the cure.

@@ -678,7 +678,7 @@ function render(){if(CAS.on){renderCAS();return}if(IN.on){renderInterior();retur
     const mist=C117.stage.marine16;fogNear=mist.near;fogFar=mist.far;fogCol=mist.color;
   }
   if(uw){fogNear=.5;fogFar=24;fogCol=[.09*(.3+.7*sk.day),.28*(.3+.7*sk.day),.46*(.3+.7*sk.day)]}
-  const bob=(!S.reduce&&P.onGround&&!bmOn)?Math.sin(P.bob)*.035:0;
+  const bob=(!S.reduce&&P.onGround&&!bmOn)?(P.bobY16??Math.sin(P.bob)*.035):0;
   let CY=bmOn?BC.yaw:P.yaw+(VB.ky||0),CP=bmOn?BC.pitch:P.pitch+(VB.kp||0);
   if(bmOn){camEx=BC.ex;camEy=BC.ey;camEz=BC.ez}else{camEx=P.x;camEy=feetVis()+P.eye+bob-VB.dip;camEz=P.z}
   {const c=(typeof cinematicFrame69==='function'?cinematicFrame69():null)||(typeof fightFrame106==='function'?fightFrame106():null)/* v106 claudeA: the fight camera */;if(c){camEx=c.x;camEy=c.y;camEz=c.z;CY=c.yaw;CP=c.pitch}else if(typeof cameraFrame63==='function')cameraFrame63()}
