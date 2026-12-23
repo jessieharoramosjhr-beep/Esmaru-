@@ -2,7 +2,7 @@
 
 **Status:** Canon-led working brief, 18 December 2026. Read [Decisions](DECISIONS.md) alongside this brief. Do not infer that all design is playable.
 
-**20 Dec 2026 · [The Sisters](STORY-SCRIPT.md)** [A] Hesa, 24, and Tavi, 21, are the same women Lisuna may meet near the dragon tree. The crew calls them Juana and Ana. Keep the woodland encounter separate from Ralena’s memory and from Álvaro’s freedom choices. **22 Dec update [A]:** Hesa dies getting Tavi out on the enslaved route, or agrees to marry Gil so Tavi can go home on the freed route. Both scenes await writing. Only Tavi returns to her people. Mateo no longer has a route to marry either sister. [Latest handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/gameplay/first-light-landing/docs/THE-SISTERS.md). [Sources and decisions](DECISIONS.md)
+**20 Dec 2026 · [The Sisters](STORY-SCRIPT.md)** [A] Hesa, 24, and Tavi, 21, are the same women Lisuna may meet near the dragon tree. The crew calls them Juana and Ana. Keep the woodland encounter separate from Ralena’s memory and from Álvaro’s freedom choices. **23 Dec update [A/I]:** the later enslaved-route night, [Two Steps Out](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/plans/TWO-STEPS-OUT-BUILD.md), is built: Hesa dies and Tavi returns only if Lisuna carries her. If Lisuna leaves both, both die. On the freed route Hesa agrees to marry Gil so Tavi can go home; that bargain still awaits writing. Mateo no longer has a route to marry either sister. [Latest handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/gameplay/first-light-landing/docs/THE-SISTERS.md). [Sources and decisions](DECISIONS.md)
 
 ## Identity and premise
 
