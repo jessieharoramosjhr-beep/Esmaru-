@@ -9,4 +9,4 @@
 | [tools/briefs/update-2026-12-22.json](../../../tools/briefs/update-2026-12-22.json) | 14214 |
 | [tools/briefs/update-2026-12-22b.json](../../../tools/briefs/update-2026-12-22b.json) | 7863 |
 | [tools/briefs/update-2026-12-22c.json](../../../tools/briefs/update-2026-12-22c.json) | 6046 |
-| [tools/briefs/update-2026-12-23.json](../../../tools/briefs/update-2026-12-23.json) | 4885 |
+| [tools/briefs/update-2026-12-23.json](../../../tools/briefs/update-2026-12-23.json) | 5329 |

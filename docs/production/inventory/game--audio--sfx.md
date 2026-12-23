@@ -4,9 +4,10 @@
 
 | Path | Bytes |
 |---|---:|
-| [game/audio/sfx/CREDITS.md](../../../game/audio/sfx/CREDITS.md) | 15843 |
-| [game/audio/sfx/MANIFEST.json](../../../game/audio/sfx/MANIFEST.json) | 83873 |
+| [game/audio/sfx/CREDITS.md](../../../game/audio/sfx/CREDITS.md) | 16209 |
+| [game/audio/sfx/MANIFEST.json](../../../game/audio/sfx/MANIFEST.json) | 85516 |
 | [game/audio/sfx/blade.mp3](../../../game/audio/sfx/blade.mp3) | 9764 |
+| [game/audio/sfx/breath_blown.mp3](../../../game/audio/sfx/breath_blown.mp3) | 52080 |
 | [game/audio/sfx/cat.mp3](../../../game/audio/sfx/cat.mp3) | 25244 |
 | [game/audio/sfx/cattle.mp3](../../../game/audio/sfx/cattle.mp3) | 41444 |
 | [game/audio/sfx/clay-break.mp3](../../../game/audio/sfx/clay-break.mp3) | 18764 |

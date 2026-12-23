@@ -235,6 +235,6 @@
 | [source/main/055zzzzo-who-wakes.js](../../../source/main/055zzzzo-who-wakes.js) | 13299 |
 | [source/main/055zzzzp-village-day.js](../../../source/main/055zzzzp-village-day.js) | 15042 |
 | [source/main/055zzzzq-two-steps-out.js](../../../source/main/055zzzzq-two-steps-out.js) | 60585 |
-| [source/main/055zzzzr-first-body.js](../../../source/main/055zzzzr-first-body.js) | 6490 |
+| [source/main/055zzzzr-first-body.js](../../../source/main/055zzzzr-first-body.js) | 8874 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 89412 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 89413 |

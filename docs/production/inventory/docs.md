@@ -23,9 +23,9 @@
 | [docs/EAT16-VOICE-LINES.md](../../EAT16-VOICE-LINES.md) | 8380 |
 | [docs/ENCOUNTER-MOTION.md](../../ENCOUNTER-MOTION.md) | 4050 |
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
-| [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 6228 |
+| [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 49693 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 49970 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34139 |
@@ -57,7 +57,7 @@
 | [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 18974 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5504 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
-| [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 4048 |
+| [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 4092 |
 | [docs/WORLD-SERVICES-AND-SAVES.md](../../WORLD-SERVICES-AND-SAVES.md) | 3220 |
 | [docs/WORN-PATHS.md](../../WORN-PATHS.md) | 11274 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |

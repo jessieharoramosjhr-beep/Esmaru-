@@ -196,8 +196,8 @@
 | [qa/lisuna-cinema/quiet-card.png](../../../qa/lisuna-cinema/quiet-card.png) | 472878 |
 | [qa/lisuna-cinema/quiet-morning.png](../../../qa/lisuna-cinema/quiet-morning.png) | 497005 |
 | [qa/lisuna-cinema/skip-back.png](../../../qa/lisuna-cinema/skip-back.png) | 667645 |
-| [qa/lisuna-cinema/sway-blown.png](../../../qa/lisuna-cinema/sway-blown.png) | 955120 |
-| [qa/lisuna-cinema/sway-rush.png](../../../qa/lisuna-cinema/sway-rush.png) | 992105 |
+| [qa/lisuna-cinema/sway-blown.png](../../../qa/lisuna-cinema/sway-blown.png) | 1027705 |
+| [qa/lisuna-cinema/sway-rush.png](../../../qa/lisuna-cinema/sway-rush.png) | 944839 |
 | [qa/lisuna-cinema/wave-eyes.png](../../../qa/lisuna-cinema/wave-eyes.png) | 874090 |
 | [qa/lisuna-cinema/wave-hand.png](../../../qa/lisuna-cinema/wave-hand.png) | 798981 |
 | [qa/lisuna-cinema/wave-trees.png](../../../qa/lisuna-cinema/wave-trees.png) | 850723 |
