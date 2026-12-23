@@ -36,9 +36,15 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
     to step around" (055zzzb) gets her past, as on the walks. The test bot does the same.
   - Aulinai's movements ("level up the pale friend's movements"): waiting on Jessie's answer about wordless sounds.
   - Not tried on a real iPhone.
-  - Next (Jessie, 23 Dec, "doable"): ground adaptation for the crawl rig. Two-bone IK puts her hands and knees on the
-    real ground (planted while she pulls), the body tilts with the slope, the pelvis follows the planted limbs. Jessie's
-    pasted notes on crawl rigs are the brief; see `docs/LANDING-CRAWL.md` once it is written up.
+  - IN PROGRESS (Jessie, 23 Dec, "doable", task #67): the crawl rig, `055zzzzz2-crawl-rig.js` (CRAWLRIG16), a FIRST
+    PASS pushed so Jessie can see it moving. Built and probed on island 905357006 (a scratch probe, not a repo test):
+    the hands land on the sand (wrist 0.04-0.05 m over it) and take turns, left then right, lifting about 0.17 m as they
+    swing forward; the knee opposite the reaching hand draws up and out along the sand; the body tips so the hips rest
+    on the sand behind the head; the sand-drag sound plays as each hand lands; no page errors. 055zzzzz now lowers her
+    eyes to 0.27 m over the sand under them (her floor P.y can be up to half a metre over the sand on a slope).
+    NOT DONE YET: `tests/landing-crawl.cjs` not re-run with the rig (its hands-on-screen check may need the new reach);
+    the body's tilt clamp (-0.45..0.6 rad) is too tight going downhill (to widen to -0.8); ground-contact asserts and
+    side shots to add to the test; the write-up in `docs/LANDING-CRAWL.md`; the briefs.
   - Briefs: `tools/briefs/update-2026-12-23i.json` is written but NOT applied yet (fold the IK in, then apply it and add
     the README line).
 

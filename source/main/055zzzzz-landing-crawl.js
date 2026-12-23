@@ -223,6 +223,9 @@ HH.landingCrawl16 = (() => {
     A.la = 1.57 + .95 * l + tr; A.lf = 1.15 - .9 * l; A.lz = .12;
     A.ra = 1.57 + .95 * r - tr; A.rf = 1.15 - .9 * r; A.rz = -.12;
     A.legs[0] = .06 + .4 * r; A.legs[1] = -.2 - .9 * r; A.legs[2] = .06 + .4 * l; A.legs[3] = -.2 - .9 * l;
+    // On the ground (055zzzzz2, CRAWLRIG16): the slope, the knees drawn with the opposite hand; its pass after the rig
+    // plants the hands and lays the legs down. The arms above are what shows if it is off.
+    if (typeof CRAWLRIG16 !== 'undefined') CRAWLRIG16.legs(A);
   };
   // Gil, the lantern held up and out at his side, looking along it.
   C117_POSE.lantern16 = (A, D, k, t) => { C117_POSE.watch(A, D, k, t); A.ra = 1.35; A.rf = .55; A.rz = -.3; A.la = .15; A.lf = .45; A.T1[1] = .1 * Math.sin(t * .5); };
@@ -236,19 +239,34 @@ HH.landingCrawl16 = (() => {
     const lift = Math.max(0, c117Gy(P.x + fx * .2, P.z + fz * .2) - P.y);
     O.me.k = st.stroke >= 0 ? st.stroke : stroke; O.me.pinLow16 = Math.max(0, .56 - lift) / .49;
     // Cast on her own floor (P.y: sand, a rock, a root); seat() then puts her eyes at the lens once eyes() has placed it.
-    // She stays level on a slope: tipping the rig's hips (P0[1]) moves the drawn body away from the measured eye point
-    // (a probe on a 33-degree bank, 23 Dec), and only her hands are ever in view.
+    // The slope is the crawl rig's (055zzzzz2): it tips her so her hips rest on the sand and puts her head back at the lens.
     me = c117Cast('Lisuna', bx, P.y, bz, P.yaw, 'crawl16', O.me);
+    // Her hands and knees on the ground (055zzzzz2): the steps for this frame; none while she holds still for the light.
+    // Her chest and hips sway with the hand that reaches.
+    if (typeof CRAWLRIG16 !== 'undefined') {
+      CRAWLRIG16.stroke = st.stroke; CRAWLRIG16.plan(P, st.phase === 'held');
+      if (st.stroke < 0 && CRAWLRIG16.live()) me.k = CRAWLRIG16.k();
+    }
   }
   // Her eyes at the lens, whatever the ground does: the body is placed from the camera (run after eyes() has put it), not
   // from the sand. EYE is where the lens sits on the drawn rig in the crawl pose, measured (23 Dec): 0.49 m ahead of the
   // actor's point and 0.32 m above it.
-  const EYE_F = .49, EYE_U = .32;
+  const EYE_F = .49, EYE_U = .32, EYE_TOP = .27;
   function seat(L) { me.x = L.x + Math.sin(me.yaw) * EYE_F; me.z = L.z + Math.cos(me.yaw) * EYE_F; me.y = L.y - EYE_U; }
+  // Her eyes no higher than EYE_TOP over the sand under them or just ahead. Her floor (P.y) is the highest ground under her
+  // whole footprint, up to half a metre over the sand on a steep bank, which held her head up there with her hands
+  // hanging short of the ground (a probe of the crawl rig, 23 Dec). Low enough that, propped on her arms, her hands reach
+  // the sand ahead of her eyes.
+  function lower(L) {
+    const g = Math.max(c117Gy(L.x, L.z), c117Gy(L.x - Math.sin(P.yaw) * .25, L.z - Math.cos(P.yaw) * .25));
+    if (L.y > g + EYE_TOP) L.y = g + EYE_TOP;
+  }
   // The men every frame of the crawl; in a test (cam3) a camera from her side, to see the crawl itself.
   function crawlCast(h) {
     cast(seaT);
+    if (st.phase === 'crawl' || st.phase === 'held') lower(h.lens);
     if (me) seat(h.lens);
+    if (typeof CRAWLRIG16 !== 'undefined') CRAWLRIG16.lens = h.lens;
     if (st.cam3 === 'fp' && me) me.eyes16 = false;
     else if (st.cam3 && me) {
       me.eyes16 = false;
@@ -346,6 +364,7 @@ HH.landingCrawl16 = (() => {
   function crawl() {
     timers++;
     st.phase = 'crawl'; st.exposure = 0; st.cT = 0; st.cool = 3; stroke = 0; lastHalf = 0; beatT = .4; breathT = 2.5; creakT = 6; chainT = 10;
+    if (typeof CRAWLRIG16 !== 'undefined') CRAWLRIG16.reset();
     try { crouch111(true); } catch (_) { CB.crouch = true; }
     if (!oars && !st.landed) oars = sound('oars', .55 * far(start.x + sea0 * range(), start.z + sea1 * range(), 12), pan(start.x + sea0 * 20, start.z + sea1 * 20), true);
     api.travel('crawl16', dest, { from: { x: P.x, y: P.y, z: P.z }, pace: .42, noJump: true, goal: 'Crawl to the trees', hint: HINT.crawl, tod: .66,
@@ -358,9 +377,9 @@ HH.landingCrawl16 = (() => {
     st.speed = sp; if (sp > st.vmax) st.vmax = sp;
     st.progress = route.length > 1 ? progress / (route.length - 1) : 0;
     gilWalk(dt);
-    // The stroke follows the ground she covers: two pulls a metre, and each pull drags sand.
+    // Each pull drags sand: as each hand lands (the crawl rig, 055zzzzz2), or else two pulls a metre of ground covered.
     stroke += sp * dt;
-    const half = Math.floor(stroke * 2);
+    const half = typeof CRAWLRIG16 !== 'undefined' && CRAWLRIG16.live() ? CRAWLRIG16.plants : Math.floor(stroke * 2);
     if (half !== lastHalf) { lastHalf = half; sandN = (sandN + 1) & 3; sound(SAND[sandN], .45 + .5 * clamp(sp / st.vmax, 0, 1)); }
     const mx = G.x, mz = G.z;
     const dMen = Math.min(Math.hypot(P.x - mx, P.z - mz), st.landed ? Math.hypot(P.x - alvX, P.z - alvZ) : 99);
@@ -441,6 +460,7 @@ HH.landingCrawl16 = (() => {
   }
   function done(r) {
     if (oars) { stop(oars, .6); oars = null; }
+    if (typeof CRAWLRIG16 !== 'undefined') CRAWLRIG16.stop();
     if (r === 'caught') return caught();
     safe();
   }
