@@ -596,11 +596,13 @@ ${W === "vP" ? "void rk16(inout vec3 n){gRkAO=1.;gRkA=step(.5,vG.w);if(gRkA>.5)n
    corner of the map, which drew a fingerprint swirl (found 23 Dec 2026) */
 vec3 g9grass(G9Q vec3 w,float nr,float wetc){float pv=g9n(w.xz*.13)*.6+g9n(w.xz*.37+8.)*.4;
  float dry=clamp(smoothstep(.62,.3,wetc)*.7+uG9Dry*(.35+.7*(1.-wetc))+.04+(pv-.5)*.85,.08,.84);
- G9Q vec2 q=w.xz*.56+vec2(g9n(w.xz*.21+3.),g9n(w.xz*.21+29.))*.55;vec4 a=sfT(q),b=sfT(q.yx*.27+.4);
+ G9Q vec2 q=w.xz*.56+vec2(g9n(w.xz*.21+3.),g9n(w.xz*.21+29.))*.55;vec4 a=sfT(q),b=sfS(w.xz*.23+.37);
  float dd=mix(dry,smoothstep(dry+.12,dry-.12,a.a),nr*.8);
- vec3 live=mix(vec3(.088,.122,.05),vec3(.14,.172,.068),pv),dead=mix(vec3(.262,.234,.136),vec3(.208,.186,.106),g9n(w.xz*.8+5.));
- vec3 c=mix(live,dead,dd)*(.36+1.8*mix(.36,a.b,.35+.65*nr))*(.62+1.05*b.b);
- return c*g9lit((a.rg*2.-1.)*.55*nr);}
+ vec3 live=mix(vec3(.094,.112,.046),vec3(.146,.156,.068),pv),dead=mix(vec3(.262,.234,.142),vec3(.205,.184,.11),g9n(w.xz*.8+5.));
+ vec3 c=mix(live,dead,dd)*(.56+1.22*mix(.36,a.b,.35+.55*nr))*(.72+.56*b.b);
+ /* the soil shows where the sward is thin: dark volcanic earth, most of it on the dry side */
+ float br=smoothstep(.6,.82,g9n(w.xz*.61+21.)*.72+b.b*.3+.16*(dry-.35))*(1.-.75*a.b*nr);c=mix(c,vec3(.088,.074,.058)*(.5+b.b),br*.8);
+ return c*g9lit((a.rg*2.-1.)*.42*nr*(1.-br)+(b.rg*2.-1.)*.3*br);}
 /* the bed. [S] The shallow rock of the islands wears brown algae (Cystoseira, Padina) and pink coralline crust, and the sandy
    floors carry meadows of seagrass (Cymodocea nodosa, the sebadales). [G] the shares and the colours, kept dull: under water
    they were lemon and candy pink. rk rock, sg seagrass, alg how much light the rock gets, bs black sand */
@@ -616,6 +618,18 @@ vec3 g9seabed(G9Q vec3 w,float nr,float rk,float sg,float alg,float bs){vec4 s1=
  return c;}
 float g9wa(){if(uCut<.01&&vUV.x>-.5&&uCamF.y>vP.y+.05){vec3 V=normalize(uCamF-vP);float fr=pow(1.-max(V.y,0.),3.);return .4+.6*fr;}return 1.;}
 vec3 g9bed(G9Q vec3 w,float nr,vec4 C){G9Q vec2 jq=(w.xz+vec2(g9n(w.xz*.62)-.5,g9n(w.xz*.62+17.3)-.5)*1.6+vec2(g9n(w.xz*2.7+5.)-.5,g9n(w.xz*2.7+41.)-.5)*.5)/float(SXF);vec4 B=texture2D(uG9B,jq);return g9seabed(w,nr,B.r,B.g,max(0.,1.-C.b*1.9922),1.);}
+/* the trodden earth of a path. 055zzv lays out where; this is what it is made of. [S] The island's soils are brown to red-brown, weathered from ash
+   and basalt (docs/WORN-PATHS.md). Fine earth packed by feet, darker where the ash shows, chips of basalt pressed into it, blades of grass
+   leaning over its edge. It was pale pink with white grains like rice (fix, 23 Dec 2026) */
+vec3 g9path(G9Q vec3 w,vec3 c,float wet,float nr){if(uPathOn>1.5)return worn16(c,wet);float m=texture2D(uPathM,w.xz*uPathW).r;if(m<.004)return c;
+ float e1=g9n(w.xz*.7),e2=g9n(w.xz*2.6+7.1),e3=g9n(w.xz*9.3+3.3);vec4 s1=sfS(w.xz*.41+.2),s2=sfS(w.zx*1.7+.6);float bl=sfT(w.xz*.56).b;
+ float edge=(1.-m)*1.6+(e1-.5)*.42+(e2-.5)*.3+(e3-.5)*.14+(bl-.35)*.42*nr,cov=1.-smoothstep(.84,1.03,edge);
+ c*=mix(vec3(1.),vec3(1.02,.94,.82),(1.-smoothstep(.95,1.35,edge))*.5);if(cov<.004)return c;
+ vec3 so=mix(vec3(.212,.162,.116),vec3(.142,.117,.097),e1);so=mix(so,vec3(.088,.08,.074),smoothstep(.6,.84,e2)*.55);so*=(.46+1.06*s1.b)*(.62+.78*s2.b);
+ vec2 g=(s1.rg*2.-1.)*.42+(s2.rg*2.-1.)*.3*nr;
+ if(nr>.02)for(int k=0;k<2;k++){vec3 v=g9v(w.xz*(k==0?5.3:12.)+float(k)*9.7);float in1=step(k==0?.86:.74,v.z)*(1.-smoothstep(.2+.14*fract(v.z*37.),.26+.14*fract(v.z*37.),v.x));if(in1>.01)so=mix(so,mix(vec3(.105,.1,.096),vec3(.225,.2,.17),fract(v.z*91.))*(.62+.6*(1.-v.x*2.4))*(.6+.8*s2.b),in1*nr*(k==0?.92:.7)*(.4+.6*smoothstep(.2,.9,edge)));}
+ so*=g9lit(g);so*=1.-.46*wet;so=mix(so,vec3(.05,.044,.038),wet*smoothstep(.66,.84,1.-e1)*.55);
+ return mix(c,so,cov);}
 vec3 ground(vec3 p,vec2 u){if(uG9On<.5){wornGate16=0.;vec3 c0=ground0(p,u);wornGate16=1.;return uPathOn>.5&&vG.w<.5?worn16(c0,vG.y):c0;}gWet=0.;
  /* the light works the rock out first; when it is off (town view, shadows off) do it here */
  ${W === "vP" ? "" : "if(uL116On<.5)"}{vec3 nn=vG.w>.5?vec3(.6,.3,.6):vec3(0.,1.,0.);rk16(nn);}G9Q vec3 w=${W};float k=-u.x-1.;float sk=vG.w,sl=vG.x;
@@ -637,7 +651,7 @@ vec3 ground(vec3 p,vec2 u){if(uG9On<.5){wornGate16=0.;vec3 c0=ground0(p,u);wornG
  /* steep ground is the same rock as the cliffs (rk16) */
  if(sk<.5&&w.y>sea-.3)c=mix(c,gRk,gRkA);
  /* worn paths (055zzv) go on last, over this grass, or the grass hides four fifths of the earth (fix, 16 Dec) */
- if(uPathOn>.5&&sk<.5)c=worn16(c,vG.y);
+ if(uPathOn>.5&&sk<.5)c=g9path(w,c,vG.y,nr);
  if(w.y<sea+1.3&&sk<.5&&w.y>sea-.6){float sw=sea+.32+.22*sin(uG9T*.42+w.x*.07+w.z*.05)+.08*sin(uG9T*1.13+w.x*.21);/* the edge of the wash is ragged: on level sand a clean height drew it as rows of squares (fix, 23 Dec) */float hy=w.y+(g9n(w.xz*1.7)-.5)*.2+(g9n(w.xz*5.9+7.)-.5)*.07;float wet=1.-smoothstep(sw-.02,sw+.1,hy);
   /* bands, as on a real beach: under the wash; the sand it has just left, dark and shining (the mirror is put on in g119Relink); the
      damp strip up to the last high water, where weed is left lying. Brief: wet sand #242321, dry #49443c */

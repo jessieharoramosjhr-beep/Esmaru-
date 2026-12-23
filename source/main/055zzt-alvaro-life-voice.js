@@ -96,7 +96,7 @@ const ALVARO_LIFE16 = (() => {
      microtask, once the health has gone. The cardón's bump is the scratch above (036), not counted twice. Darnel is
      poison, not a plant hurt. The small ones (rush, itch, sap) speak at most once in 20 s, and not every time. */
   if (typeof C113 !== 'undefined' && C113 && typeof C113.plantHit === 'function') { const old = C113.plantHit; C113.plantHit = function (kind, how) { const e = old.apply(this, arguments);
-      try { if (e && how !== 'bump' && kind !== 'darnel' && (e.hp > 0 || e.prick || e.itch || e.sting || e.burn)) { const big = kind === 'cardon' || kind === 'palm';
+      try { if (e && founder() && how !== 'bump' && kind !== 'darnel' && (e.hp > 0 || e.prick || e.itch || e.sting || e.burn)) { const big = kind === 'cardon' || kind === 'palm';
           if (big || (now() - (thorn.minorT || -1e9) > 20 && Math.random() < .6)) { if (!big) thorn.minorT = now(); Promise.resolve().then(() => plantHurt(big ? 'stab' : 'scratch', kind + ' ' + how)); } } } catch (_) {}
       return e; }; }
 

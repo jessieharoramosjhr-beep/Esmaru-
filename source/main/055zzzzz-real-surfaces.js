@@ -87,7 +87,7 @@ void main(){float e=1./uN;vec4 t=texture2D(uH,vU);vec2 d=vec2(H(vU-vec2(e,0.))-H
 const SURF16_TURF = SURF16_NOISE + `
 void main(){const float P=44.;vec2 x=vU*P,i=floor(x),f=fract(x);float z=-1.;vec2 sl=vec2(0.);float hue=.5;
  for(int y=-2;y<=2;y++)for(int X=-2;X<=2;X++)for(int k=0;k<2;k++){vec2 g=vec2(float(X),float(y)),c=mod(i+g,P);float s=float(k)*37.;vec2 o=h2(c+s),r=h2(c+s+13.);float r3=h1(c+s+23.);
-  float an=6.283*(gn(c/P,6.,71.)*.9+.5)+(r.x-.5)*2.6;vec2 d=vec2(cos(an),sin(an)),p=f-g-o;float L=1.1+1.25*r.y,t=dot(p,d)/L;if(t<0.||t>1.)continue;
+  float an=6.283*(gn(c/P,6.,71.)*.9+.5)+(r.x-.5)*4.4;vec2 d=vec2(cos(an),sin(an)),p=f-g-o;float L=1.1+1.25*r.y,t=dot(p,d)/L;if(t<0.||t>1.)continue;
   float w=(.085+.075*r3)*(1.-t*t*.9),q=dot(p,vec2(-d.y,d.x))-(r3-.5)*.9*t*t;float m=abs(q)/w;if(m>1.)continue;
   float zz=.16+.62*t*(.55+.45*r.x)+.2*h1(c+s+43.)-.1*m;if(zz>z){z=zz;sl=vec2(-d.y,d.x)*(q/w)*.62-d*.16;hue=h1(c+s+53.);}}
  if(z<0.){float n=gn(vU,96.,5.);gl_FragColor=vec4(.5+.12*gn(vU,60.,7.),.5+.12*gn(vU,60.,8.),.10+.07*n,.9);}

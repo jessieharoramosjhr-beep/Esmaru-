@@ -269,22 +269,26 @@ function scatterBuild82() {
     const gk = (x >> 3) * 4096 + (z >> 3); let g = SC82.grid.get(gk); if (!g) SC82.grid.set(gk, g = { x: (x >> 3) * 8 + 4, z: (z >> 3) * 8 + 4, y: gy, items: [], ver: -2 }); g.items.push(it); SC82.items.push(it);
   }
 }
+/* claudeA 23 Dec 2026: nothing grows where feet have worn the ground bare (055zzv) */
+function worn82(x, z) { const W = HH.worn16, D = W && W.data; if (!D) return 0; const N = SX * 2, X = Math.floor(x * 2), Z = Math.floor(z * 2); return X >= 0 && Z >= 0 && X < N && Z < N ? D[(X + Z * N) * 2] : 0; }
 function gcValid82(it) {
   const x = it.cx, z = it.cz, b = get(x, it.gy, z), i = x + z * SX;
-  it.ok = (b === GRASS || (it.k === 'rock' && (b === DIRT || b === STONE))) && get(x, it.gy + 1, z) === AIR && !pcell.has(IDX(x, it.gy + 1, z)) && !roadG[i] && !lotAt[i];
+  it.ok = (b === GRASS || (it.k === 'rock' && (b === DIRT || b === STONE))) && get(x, it.gy + 1, z) === AIR && !pcell.has(IDX(x, it.gy + 1, z)) && !roadG[i] && !lotAt[i] && worn82(it.x, it.z) < (it.k === 'tuft' || it.k === 'flw' ? 88 : 40);
   if (it.ok) { it.sun = sunFrac(x, it.gy + 1, z); it.bl = blight[IDX(x, Math.min(SY - 1, it.gy + 1), z)] / 10; }
 }
+/* claudeA 23 Dec 2026: seen through the player's own eyes a plant stays where it is, and only the leaves against the lens thin out (055zzzzz5). The follow camera still looks past the bush it is in */
+function ownEyes82() { return !bmOn && !(typeof CINE84 !== 'undefined' && CINE84.on) && Math.abs(camEx - P.x) < .5 && Math.abs(camEz - P.z) < .5; }
 function scatterDraw82() {
-  if (!SC82.items.length) return; const q = gcQ82(), fx = bmOn ? bm.fx : camEx, fz = bmOn ? bm.fz : camEz, D = 76 * q + 6;
+  if (!SC82.items.length) return; const eyes = ownEyes82(); const q = gcQ82(), fx = bmOn ? bm.fx : camEx, fz = bmOn ? bm.fz : camEz, D = 76 * q + 6, ver = worldVer + (HH.worn16 ? HH.worn16.builds : 0) * 1e7;
   for (const g of SC82.grid.values()) {
     const dx = g.x - fx, dz = g.z - fz; if (dx * dx + dz * dz > D * D) continue;
     if (!frusSphere(g.x, g.y + 1, g.z, 8)) continue;
-    if (g.ver !== worldVer) { g.ver = worldVer; for (const it of g.items) gcValid82(it); }
+    if (g.ver !== ver) { g.ver = ver; for (const it of g.items) gcValid82(it); }
     for (const it of g.items) {
       if (!it.ok) continue; const ex = it.x - fx, ez = it.z - fz, far = GC82[it.k].far * q;
       if (ex * ex + ez * ez > far * far) continue;
       /* lead 119.2: the follow camera passes through bushes now, so a bush the lens is inside is not drawn (no wall of leaves over the screen) */
-      if (!bmOn && it.k !== 'rock' && ex * ex + ez * ez < (it.s * .75 + .45) * (it.s * .75 + .45) && camEy < it.y + 1.6 * it.sy + .3) continue;
+      if (!eyes && !bmOn && it.k !== 'rock' && ex * ex + ez * ez < (it.s * .75 + .45) * (it.s * .75 + .45) && camEy < it.y + 1.6 * it.sy + .3) continue;
       /* v83.1: wildflowers thin out as the colony spreads (the island looks a little emptier each season) */
       if (it.k === 'flw' && typeof LOOK831 !== 'undefined' && hash81(it.cx, it.cz, 833) < LOOK831.k * .75) continue;
       ib82Add(it.m, it.x, it.y, it.z, it.yaw, it.s, it.sy, it.s, 1, 1, 1, it.sun, it.bl);

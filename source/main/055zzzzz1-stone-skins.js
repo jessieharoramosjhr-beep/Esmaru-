@@ -12,11 +12,21 @@
 
    Research (docs/VILLAGE-REALISM.md): [S] houses of the time were round or oval, of dry unhewn stone, half sunk, with a roof of
    beams under earth. [S] the island's rock is dark basalt, full of gas holes. [G] how much lichen and how dry the turf. */
-const SKIN16 = { miss: [], done: {}, loc: null, STONE: /^(rock82|cairn835|spiral834)/ };
+const SKIN16 = { miss: [], done: {}, loc: null, STONE: /^(rock82|cairn835|spiral834)/, OLD: /^dragold82/ };
 const SKIN16_WORDS = `
 vec3 gSk=vec3(0.);float gSkO=1.;
 /* a stone: its colour, how open its cracks are, and the leaning of its broken face */
 vec3 skStone(SFQ vec3 w,vec3 N,vec3 C,float s,float amt,float rust){vec3 b;vec4 t=sfR3(w*s,sfW(N),b);float g=dot(C,vec3(.3,.59,.11));gSk=sfRock(t,mix(C,vec3(g)*vec3(1.03,1.,.95),.7),rust);gSkO=mix(.5,1.,t.a);return normalize(N+b*amt);}
+`;
+/* the old dragon tree. Its scan carries colour but no bark, so it stood there like clay. [S, the art brief] a bundle of aerial roots grown together into
+   flutes: grey-brown, ridged along its length, paler where the ridges catch the weather. The leaves keep the scan's own colour */
+const SKIN16_OLD = `
+vec3 skOld(SFQ vec3 w,vec3 N,vec3 C){float grn=smoothstep(-.005,.03,C.g-max(C.r,C.b));if(grn>.98){gSk=C;return N;}vec3 a=sfW(N);
+ float tw=sin(w.y*.55+w.x*.4)*.16+sin(w.y*1.3+w.z*.7)*.05;vec4 x=sfR(vec2((w.z+tw)*.62,w.y*.115)),z=sfR(vec2((w.x-tw)*.62+.3,w.y*.115)),y=sfR(w.xz*.4);vec4 t=x*a.x+z*a.z+y*a.y;
+ vec4 u=sfS(vec2(w.z*1.5,w.y*.42))*a.x+sfS(vec2(w.x*1.5,w.y*.42))*a.z+sfS(w.xz*.9)*a.y;
+ vec3 b=vec3(0.,(x.g*2.-1.)*.25,x.r*2.-1.)*a.x+vec3(z.r*2.-1.,(z.g*2.-1.)*.25,0.)*a.z+vec3(y.r*2.-1.,0.,y.g*2.-1.)*a.y;b.xz+=(u.rg*2.-1.)*.35*(1.-a.y);
+ float L=dot(C,vec3(.3,.59,.11)),k=smoothstep(.16,.74,t.b*.62+u.b*.5);vec3 bk=mix(vec3(.095,.078,.06),vec3(.37,.33,.27),k)*mix(.5,1.,t.a)*(.62+.72*L);
+ gSk=mix(bk,C,grn);gSkO=mix(mix(.5,1.,t.a),1.,grn);return normalize(N+b*.85*(1.-grn));}
 `;
 /* the same words the ground uses for its grass (038 g9grass), so a turf roof belongs to the field round it */
 const SKIN16_HOME = `
@@ -29,7 +39,7 @@ vec3 skHome(SFQ vec3 w,vec3 N,vec3 C){float mx=max(C.r,max(C.g,C.b)),mn=min(C.r,
   /* the settlers' limed walls: trowelled plaster, not rock */
   if(lime>.01){vec4 s=sfS(vec2(w.x+w.z,w.y)*.3);gSk=mix(gSk,C*(.78+.45*s.b),lime);gSkO=mix(gSkO,1.,lime);}}
  if(grn>.02){vec3 a=sfW(N);vec4 t=sfT(w.xz*.56)*a.y+sfT(w.zy*.56+.3)*a.x+sfT(w.xy*.56+.6)*a.z;float pv=skN(w.xz*.7+w.y)*.6+skN(w.xz*1.9-w.y)*.4,dry=clamp(.3+uSkDry*.5+(pv-.5)*.9,.1,.92);
-  float dd=mix(dry,smoothstep(dry+.12,dry-.12,t.a),.7);vec3 c=mix(mix(vec3(.088,.122,.05),vec3(.14,.172,.068),pv),mix(vec3(.262,.234,.136),vec3(.208,.186,.106),skN(w.xz*2.7)),dd)*(.36+1.8*t.b)*1.12;
+  float dd=mix(dry,smoothstep(dry+.12,dry-.12,t.a),.7);vec3 c=mix(mix(vec3(.094,.112,.046),vec3(.146,.156,.068),pv),mix(vec3(.262,.234,.142),vec3(.205,.184,.11),skN(w.xz*2.7)),dd)*(.56+1.22*t.b)*1.05;
   vec2 q=t.rg*2.-1.;gSk=mix(gSk,c,grn);gSkO=mix(gSkO,.5+.5*smoothstep(.1,.5,t.b),grn);n=normalize(mix(n,N+(vec3(q.x,0.,q.y)*a.y+vec3(0.,q.y,q.x)*a.x+vec3(q.x,q.y,0.)*a.z)*.5,grn));}
  /* the wall stands in the ground: less sky reaches its foot */
  float up=w.y-texture2D(uL116Hn,(w.xz+.5)*uL116HW).b*${SY.toFixed(1)};gSkO*=mix(.42,1.,smoothstep(-.2,1.5,up));return n;}
@@ -49,8 +59,8 @@ function skin16(r, vs, fs) {
     /* the old light leaned on a made-up sun for every wall; the real one is in lit already */
     put('*uAmb+L116P))*vS;', '*uAmb+L116P))*mix(vS,1.,step(.5,uL116On));', 'made-up sun'); put('vec3 c=vC*lit;', 'vec3 c=(uL116On>.5?gSk:vC)*lit;', 'colour');
   } else if (fs.indexOf('uniform vec4 uLifeC,uLifeD;') >= 0 && vs.indexOf('attribute vec4 iC;') >= 0) {
-    name = 'boulders'; words('uniform float uStone16;');
-    put(flip, flip + `if(uStone16>.5)n116=skStone(vL116W,n116,vC*1.15,.9,.9,step(vL116W.y,${(SEA + 5).toFixed(1)}));`, 'surface');
+    name = 'boulders'; words('uniform float uStone16;' + SKIN16_OLD);
+    put(flip, flip + `if(uStone16>1.5)n116=skOld(vL116W,n116,vC);else if(uStone16>.5)n116=skStone(vL116W,n116,vC*1.15,.9,.9,step(vL116W.y,${(SEA + 5).toFixed(1)}));`, 'surface');
     put(hem, 'vec3 hem116=mix(uL116G,uL116F,up116)*gSkO;', 'open sky'); put(amb, 'L116A*=gSkO;' + amb, 'shade');
     put('*vBl)*vS;', '*vBl)*(uStone16*uL116On>.5?1.:vS);', 'made-up sun'); put('vec3 col=vC*lit;', 'vec3 col=(uStone16*uL116On>.5?gSk:vC)*lit;', 'colour');
   } else if (vs.indexOf('attribute float aW;') >= 0 && vs.indexOf('uWind') >= 0) {
@@ -72,7 +82,7 @@ if (typeof STW_COL111 !== 'undefined') STW_COL111.splice(0, STW_COL111.length, [
 /* which of the instanced shapes are stone. Asked once a shape a frame, while its own shader is in use (the same place as 036 and 054) */
 { const old = ib82Mesh; ib82Mesh = function (name) { const m = old.apply(this, arguments);
   if (F119.inFlush && IB82.prog && IB82.prog.p) { const p = IB82.prog.p; if (!SKIN16.loc || SKIN16.loc.p !== p) SKIN16.loc = { p, u: gl.getUniformLocation(p, 'uStone16') };
-    if (m.stone16 === undefined) m.stone16 = SKIN16.STONE.test(name) ? 1 : 0; if (SKIN16.loc.u) gl.uniform1f(SKIN16.loc.u, m.stone16); }
+    if (m.stone16 === undefined) m.stone16 = SKIN16.STONE.test(name) ? 1 : SKIN16.OLD.test(name) ? 2 : 0; if (SKIN16.loc.u) gl.uniform1f(SKIN16.loc.u, m.stone16); }
   return m; }; }
 /* how dry the season has made the turf on the roofs: the same number the ground's grass gets (038) */
 { const old = drawHouses; drawHouses = function () { const pr = HS.prog, u = pr && pr.u && pr.u.uSkDry; if (u) { gl.useProgram(pr.p); gl.uniform1f(u, G119.dry ?? .4); } return old.apply(this, arguments); }; }

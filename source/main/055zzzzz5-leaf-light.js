@@ -25,16 +25,16 @@ const hx16 = (h, k) => { const n = parseInt(h.slice(1), 16), f = v => (v / 255) 
 
 /* ---------- 1. what each plant is made of, and how it takes the wind and the year ---------- */
 /* mv: stem, limbs and sprays, twist of a feathered leaf (m), flutter. ls: light let through, wax, how tight the flash, sheen against the sky.
-   ln: how much of its own lean a leaf keeps; sp: how far the shadow is read toward the sun (m), so a spray does not shade itself */
+   eg: 0 where a card is one blade and may be seen edge on (a card that is a whole spray fades out there); ln: how much of its own lean a leaf keeps; sp: how far the shadow is read toward the sun (m), so a spray does not shade itself */
 const PLANT16 = {
-  palm: { mv: [.05, 1, .1, .22], ls: [.75, .34, 20, .3], ln: .5, sp: .34, dry: '#C5AB75', bk: { s: [0, .12, .1, .78], a: '#4f463a', b: '#9d9280', r: .03 } },
-  islpine: { mv: [.9, 1.7, 0, .14], ls: [.5, .16, 26, .1], ln: .5, sp: .4, dry: '#B5A078', yg: '#A4B978', bk: { s: [1, 0, 0, 0], a: '#3a2b25', b: '#a08674', r: .03, f: 1 } },
-  dragon: { mv: [.3, 1.5, 0, .3], ls: [.45, .26, 24, .24], ln: .6, sp: .22, dry: '#B79A62', bk: { s: [0, .3, .7, 0], a: '#57514a', b: '#b0a799', r: .02 } },
+  palm: { mv: [.05, 1, .1, .22], ls: [.75, .34, 20, .3], ln: .5, sp: .34, dry: '#C5AB75', bk: { s: [0, .16, .2, .64], a: '#5a5146', b: '#968c7b', r: .02 } },
+  islpine: { g: 1.95, mv: [.9, 1.7, 0, .14], ls: [.5, .16, 26, .1], ln: .5, sp: .4, dry: '#B5A078', yg: '#A4B978', bk: { s: [1, 0, 0, 0], a: '#41342d', b: '#b09a89', r: .034, f: 1 } },
+  dragon: { eg: 0, mv: [.3, 1.5, 0, .3], ls: [.45, .26, 24, .24], ln: .6, sp: .22, dry: '#B79A62', bk: { s: [0, .3, .7, 0], a: '#57514a', b: '#b0a799', r: .02 } },
   laurel: { mv: [.6, 1.6, 0, .28], ls: [.72, .55, 34, .34], ln: .62, sp: .34, dry: '#A58A4E', yg: '#9BAF63', bk: { s: [0, 0, 1, 0], a: '#454036', b: '#8b8272', r: .016, m: .85 } },
   heath: { mv: [.8, 1.6, 0, .18], ls: [.42, .05, 14, .06], ln: .5, sp: .26, dry: '#8E7B52', yg: '#A9B77F', bk: { s: [.15, .85, 0, 0], a: '#4a382e', b: '#9a7f6b', r: .02, m: .35 } },
   sabina: { mv: [.3, 1.4, 0, .3], ls: [.25, .07, 16, .05], ln: .5, sp: .24, dry: '#7F6B45', bk: { s: [0, 1, 0, 0], a: '#54443a', b: '#ab9683', r: .025 } },
-  cardon: { mv: [1, 0, 0, 0], ls: [0, .1, 20, 0], ln: .5, sp: .1, dry: '#C3B49C', bk: { s: [0, 0, 1, 0], a: '#4c7058', b: '#7f9f72', r: .004, k: 1 } },
-  tabaiba: { mv: [.3, 1.6, 0, .4], ls: [.5, .07, 14, .1], ln: .55, sp: .1, dry: '#C4AB88', bk: { s: [0, 0, 1, 0], a: '#5a5346', b: '#918873', r: .006 } },
+  cardon: { mv: [1, 0, 0, 0], ls: [0, .1, 20, 0], ln: .5, sp: .1, dry: '#C3B49C', bk: { s: [0, 0, 1, 0], a: '#5a7a5c', b: '#93ad7c', r: .004, k: 1 } },
+  tabaiba: { g: 1.32, mv: [.3, 1.6, 0, .4], ls: [.34, .07, 14, .1], ln: .55, sp: .1, dry: '#C4AB88', bk: { s: [.08, .32, .6, 0], a: '#48433a', b: '#918876', r: .018 } },
   rush: { mv: [0, 2, 0, .3], ls: [.3, .14, 22, .06], ln: .45, sp: .08, dry: '#C5AF83', bk: { s: [0, 0, 1, 0], a: '#3F5840', b: '#6f8052', r: .002 } },
   bracken: { mv: [.15, 1.1, .05, .3], ls: [.85, .05, 12, .12], ln: .5, sp: .1, dry: '#A9764A', yg: '#A9C16D', bk: { s: [0, 0, 1, 0], a: '#5a4a30', b: '#8d7449', r: .002 } },
   orchil: { mv: [0, 0, 0, 0], ls: [.1, 0, 10, 0], ln: .5, sp: .05, dry: '#C1C0AA', bk: { s: [.3, .1, .6, 0], a: '#24211f', b: '#6a635b', r: .02 } },
@@ -43,14 +43,17 @@ const PLANT16 = {
   olive: { mv: [.5, 2, 0, .3], ls: [.4, .16, 22, .3], ln: .6, sp: .24, dry: '#8f8653', bk: { s: [.22, .78, 0, 0], a: '#4a443b', b: '#a59c8c', r: .03 } },
   vine: { mv: [.2, 2.4, 0, .25], ls: [.95, .1, 18, .14], ln: .6, sp: .1, dry: '#B5692F', yg: '#A5BF5C', bk: { s: [0, 1, 0, 0], a: '#2e2119', b: '#7b6149', r: .012 } },
   almond: { mv: [.5, 1.5, 0, .3], ls: [.7, .14, 22, .16], ln: .6, sp: .24, dry: '#b99a50', bk: { s: [.6, .4, 0, 0], a: '#2a221d', b: '#7a6a5e', r: .03 } },
-  cereal: { mv: [0, 1, 0, .3], ls: [.6, .1, 14, .12], ln: .4, sp: .06, dry: '#CFAE66', bk: { s: [0, 0, 1, 0], a: '#6b6a3e', b: '#a9a468', r: .002 } },
-  cane: { mv: [.8, 1.5, 0, .3], ls: [.8, .16, 18, .16], ln: .5, sp: .12, dry: '#BFA76C', bk: { s: [0, 0, 1, 0], a: '#6f7440', b: '#a7a45e', r: .002 } },
+  cereal: { eg: 0, mv: [0, 1, 0, .3], ls: [.6, .1, 14, .12], ln: .4, sp: .06, dry: '#CFAE66', bk: { s: [0, 0, 1, 0], a: '#6b6a3e', b: '#a9a468', r: .002 } },
+  cane: { eg: 0, mv: [.8, 1.5, 0, .3], ls: [.8, .16, 18, .16], ln: .5, sp: .12, dry: '#BFA76C', bk: { s: [0, 0, 1, 0], a: '#6f7440', b: '#a7a45e', r: .002 } },
+  mocan: { g: .8, mv: [.3, 1.7, 0, .4], ls: [.55, .4, 30, .26], ln: .6, sp: .12, dry: '#8d7f50', yg: '#9BAF63', bk: { s: [0, .4, .6, 0], a: '#3b342b', b: '#83786a', r: .008 } },
   shrub: { mv: [.3, 1.8, 0, .4], ls: [.5, .22, 24, .16], ln: .55, sp: .12, dry: '#8d7f50', bk: { s: [0, 1, 0, 0], a: '#3b3026', b: '#7b6a58', r: .006 } },
   broom: { mv: [.3, 1.8, 0, .4], ls: [.45, .06, 14, .08], ln: .45, sp: .1, dry: '#9d8d58', bk: { s: [0, 1, 0, 0], a: '#3b3026', b: '#7b6a58', r: .006 } },
-  grass: { mv: [0, 1.2, 0, .6], ls: [.8, .1, 14, .12], ln: .35, sp: .05, dry: '#8f8260', bk: { s: [0, 0, 1, 0], a: '#5a5a3a', b: '#8a8658', r: .002 } },
+  grass: { g: .98, mv: [0, 1.2, 0, .6], ls: [.55, .08, 14, .08], ln: .35, sp: .05, dry: '#7d7252', bk: { s: [0, 0, 1, 0], a: '#5a5a3a', b: '#8a8658', r: .002 } },
   dead: { mv: [1, .4, 0, 0], ls: [0, 0, 10, 0], ln: .5, sp: .06, dry: '#9a8f80', bk: { s: [.25, .75, 0, 0], a: '#4d463e', b: '#b1a898', r: .05 } }
 };
-PLANT16.flower = Object.assign({}, PLANT16.grass, { ls: [.9, .04, 12, .1] }); PLANT16.dates = Object.assign({}, PLANT16.palm, { mv: [.05, 1, 0, .1], ls: [.25, .3, 26, .1], dry: '#8a5a2a' }); PLANT16.straw = Object.assign({}, PLANT16.rush, { mv: [0, 0, 0, 0] });
+PLANT16.flower = Object.assign({}, PLANT16.grass, { g: 1.3, ls: [.8, .04, 12, .1] }); PLANT16.dates = Object.assign({}, PLANT16.palm, { mv: [.05, 1, 0, .1], ls: [.25, .3, 26, .1], dry: '#8a5a2a' }); PLANT16.straw = Object.assign({}, PLANT16.rush, { mv: [0, 0, 0, 0] });
+/* the trees that lean toward you on a haunted night (036). The rule went by the old mesh names, so since the trees got ages none did */
+const HAUNT16 = new Set(['islpine', 'dragon', 'palm', 'laurel', 'heath', 'sabina', 'dead']);
 const WKEY16 = { dates: 'palm', flower: 'grass', straw: 'orchil', dead: 'cardon' };
 /* the year, 0 on the first day of spring, .25 summer, .5 autumn, .75 winter: [when, how much, when, how much ...] */
 const YEAR16 = {
@@ -85,15 +88,16 @@ vec3 move16(vec3 p,float h,float w,float ph,float ty,float v,float inst,out floa
  float ff=uTime*uFr.w+dot(p,vec3(3.1,2.3,2.7))+bp;d+=vec3(sin(ff),.6*sin(ff*1.+1.7),cos(ff))*uMw.x*k*w*sw*step(.5,ty);
  return d;}
 `;
-const LEAFVS16 = `precision highp float;attribute vec3 aPos,aNor,aCol;attribute vec4 iA,iB,iC;uniform mat4 uVP;uniform vec3 uCam,uLkF;uniform vec4 uHt,uPk9,uSw;uniform vec2 uPu9[4];
+const LEAFVS16 = `precision highp float;attribute vec3 aPos,aNor,aCol;attribute vec4 iA,iB,iC;uniform mat4 uVP;uniform vec3 uCam,uLkF;uniform vec4 uHt,uPk9,uSw,uTip;uniform vec2 uPu9[4];
 varying vec3 vUv;varying vec4 vK,vTi,vMo;
 ${MOVE16}void main(){float c=cos(iA.w),s=sin(iA.w);vec3 ci=floor(aCol+.0005),cf=clamp((aCol-ci)/.96,0.,1.);float w=max(length(aNor)-1.,0.),inst=rnd16(iA.xz);
  vec3 q=aPos*iB.xyz;float h=max(q.y,0.);vec3 wp=vec3(c*q.x+s*q.z,q.y,-s*q.x+c*q.z)+iA.xyz;float gu;wp+=move16(wp,h,w,cf.z,ci.z,ci.y,inst,gu);
  if(uPk9.x>0.){for(int k9=0;k9<4;k9++){vec2 dp9=wp.xz-uPu9[k9];float dd9=length(dp9);float r9=uPk9.y*max(iB.x,.7);if(dd9<r9){float f9=(r9-dd9)/r9;f9=f9*f9*(3.-2.*f9);float hh9=clamp(q.y/uPk9.z,0.,1.);wp.xz+=dp9/(dd9+.05)*f9*uPk9.x*hh9;wp.y-=f9*uPk9.x*.3*hh9*hh9;}}}
  if(uHt.x>0.){vec2 to=uCam.xz-iA.xz;float dl=length(to)+.001;float seen=dot(normalize(iA.xyz+vec3(0.,2.,0.)-uCam),uLkF);float lean=uHt.x*smoothstep(.86,.3,seen)*smoothstep(46.,8.,dl);float tw=step(.9,fract(sin(floor(uTime*2.3+iA.x*1.7)*12.9898+iA.z*.31)*43758.5453));wp.xz+=to/dl*h*h*.022*lean+vec2(.7,.45)*h*h*.012*tw*uHt.x*sin(uTime*31.+iA.x);}
  vec3 nq=aNor/max(abs(iB.xyz),vec3(.001));vec3 n=normalize(vec3(c*nq.x+s*nq.z,nq.y,-s*nq.x+c*nq.z));
+ if(uTip.z!=0.){vec3 r9=wp-iA.xyz;float a9=dot(r9.xz,uTip.xy),b9=r9.y;r9.xz+=uTip.xy*(a9*uTip.w+b9*uTip.z-a9);r9.y=b9*uTip.w-a9*uTip.z;wp=iA.xyz+r9;a9=dot(n.xz,uTip.xy);b9=n.y;n.xz+=uTip.xy*(a9*uTip.w+b9*uTip.z-a9);n.y=b9*uTip.w-a9*uTip.z;}
  float leaf=step(.5,ci.z)*(1.-step(1.5,ci.z))+step(2.5,ci.z),r1=fract(cf.y*7.31+cf.z*3.17+inst);
- vUv=leaf>.5?vec3(ci.xy/vec2(2048.,1024.)+vec2(step(r1,uSw.y)*uSw.x,0.),h):vec3(ci.xy/256.,h);
+ vUv=leaf>.5?vec3(ci.xy/vec2(2048.,1024.)+vec2(step(r1,uSw.y)*uSw.x*(1.-step(1535.5,ci.x)*step(639.5,ci.y)),0.),h):vec3(ci.xy/256.,h);
  vK=ci.z<.5?vec4(aCol*iC.rgb,0.):vec4(cf.x,cf.y,cf.z,ci.z);vTi=iC;vMo=vec4(gu,iB.w,inst,length(uCam-wp));gl_Position=uVP*vec4(wp,1.);}`;
 const LEAFHEAD16 = `precision mediump float;
 #ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -102,7 +106,7 @@ precision highp float;
 uniform vec3 uSkyCol;uniform float uSkyLevel,uAmb;varying vec3 vUv;varying vec4 vK,vTi,vMo;
 `;
 /* both have a plain main of their own, for a machine without the light pass; the full one goes in after the light and the cloud are wired in */
-const LEAFFS16 = () => LEAFHEAD16 + `uniform sampler2D uLeaf16,uForm16;uniform vec4 uLs,uDy,uYg,uLm;uniform float uQ16,uTs;
+const LEAFFS16 = () => LEAFHEAD16 + `uniform sampler2D uLeaf16,uForm16;uniform vec4 uLs,uDy,uYg,uLm;uniform float uQ16,uTs,uEg;
 ${FOGF}
 void main(){vec4 t=texture2D(uLeaf16,vUv.xy);if(t.a<.5)discard;vec3 al=t.rgb*t.rgb*.86*vTi.rgb;gl_FragColor=vec4(post(al*max(uSkyCol*uSkyLevel*vMo.y,vec3(.8,.88,1.)*uAmb)*(.5+.6*vK.x),vMo.w),1.);}`;
 const BARKFS16 = () => LEAFHEAD16 + `uniform sampler2D uBark16;uniform vec4 uBs,uBr;uniform vec3 uBa,uBb;
@@ -115,7 +119,7 @@ const LEAFMAIN16 = cloud => `void main(){
  vec3 V=uL116Cam-vL116W;float D=vMo.w;vec3 dX=dFdx(vL116W),dY=dFdy(vL116W);vec2 ux=dFdx(vUv.xy),uy=dFdy(vUv.xy);
  V/=max(length(V),.001);vec3 F=cross(dX,dY);F/=max(length(F),1e-9);if(dot(F,V)<0.)F=-F;float ed=on?dot(F,V):1.;
  /* a spray seen from its edge would show as a line, and one against the lens as a wall: both thin away */
- if(t.a<.5+.42*smoothstep(.2,.03,ed)+.55*smoothstep(1.4,.5,D))discard;
+ if(t.a<.5+.42*uEg*smoothstep(.3,.07,ed)+.55*smoothstep(1.4,.5,D))discard;
  /* colour: the sheet, this tree's own shade of green, this spray's age, the season */
  float dr=vK.y;vec3 al=t.rgb*t.rgb*.86*uLm.w*vTi.rgb;al*=mix(vec3(.9,.97,.92),vec3(1.1,1.03,.95),vMo.z)*mix(1.1,.9,fract(dr*5.7+vK.z*2.3));
  float lu=dot(al,vec3(.3,.59,.11));al=mix(al,uYg.rgb*(.25+lu*4.2/uLm.w),(1.-smoothstep(uYg.w*.4,uYg.w+.02,dr))*.62*step(.001,uYg.w));
@@ -173,7 +177,7 @@ function leaf16Progs() {
   if (LW16.leaf) return true; if (LW16.err) return false;
   try {
     const leaf = mkProg(LEAFVS16, LEAFFS16()), bark = mkProg(LEAFVS16, BARKFS16()), PK = typeof L116 !== 'undefined' && L116.PK || C117_PK;
-    const vs = `precision highp float;attribute vec3 aPos,aNor,aCol;attribute vec4 iA;attribute vec3 iB;uniform mat4 uL;uniform vec4 uSw;varying vec2 vUv;\n${MOVE16}void main(){float c=cos(iA.w),s=sin(iA.w);vec3 ci=floor(aCol+.0005),cf=clamp((aCol-ci)/.96,0.,1.),q=aPos*iB;float w=max(length(aNor)-1.,0.),inst=rnd16(iA.xz),gu;vec3 wp=vec3(c*q.x+s*q.z,q.y,-s*q.x+c*q.z)+iA.xyz;wp+=move16(wp,max(q.y,0.),w,cf.z,ci.z,ci.y,inst,gu);vUv=ci.xy/vec2(2048.,1024.)+vec2(step(fract(cf.y*7.31+cf.z*3.17+inst),uSw.y)*uSw.x,0.);gl_Position=uL*vec4(wp,1.);}`;
+    const vs = `precision highp float;attribute vec3 aPos,aNor,aCol;attribute vec4 iA;attribute vec3 iB;uniform mat4 uL;uniform vec4 uSw;varying vec2 vUv;\n${MOVE16}void main(){float c=cos(iA.w),s=sin(iA.w);vec3 ci=floor(aCol+.0005),cf=clamp((aCol-ci)/.96,0.,1.),q=aPos*iB;float w=max(length(aNor)-1.,0.),inst=rnd16(iA.xz),gu;vec3 wp=vec3(c*q.x+s*q.z,q.y,-s*q.x+c*q.z)+iA.xyz;wp+=move16(wp,max(q.y,0.),w,cf.z,ci.z,ci.y,inst,gu);vUv=ci.xy/vec2(2048.,1024.)+vec2(step(fract(cf.y*7.31+cf.z*3.17+inst),uSw.y)*uSw.x*(1.-step(1535.5,ci.x)*step(639.5,ci.y)),0.);gl_Position=uL*vec4(wp,1.);}`;
     const mk = L116.mk0 || mkProg; LW16.so = mk(vs, PK); LW16.sl = mk(vs, PK.replace(/void\s+main\s*\(\s*\)\s*\{/, 'uniform sampler2D uLeaf16;varying vec2 vUv;void main(){if(texture2D(uLeaf16,vUv).a<.5)discard;'));
     LW16.leaf = leaf; LW16.bark = bark; LW16.buf = gl.createBuffer(); return true;
   } catch (e) { LW16.err = String(e && e.message || e).slice(0, 600); try { console.warn('leaf light', LW16.err); } catch (_) {} return false; }
@@ -216,23 +220,26 @@ function leaf16Gather() {
   }
   return o;
 }
+function leaf16Set(u, leaf, M, R) {
+  const L = M.leaf16, K = R.K; leaf16Year(R, L); leaf16Move(u, R); const P = M.push; gl.uniform4f(u.uPk9, P ? P[0] : 0, P ? P[1] : 0, P ? P[2] : 1, 0); if (u.uHt) gl.uniform4f(u.uHt, typeof treeHaunt831 === 'function' && HAUNT16.has(L.key) ? treeHaunt831('pine82') : 0, 0, 0, 0);
+    if (leaf) { const l = K.ls; gl.uniform4f(u.uLs, l[0], l[1], l[2], l[3]); gl.uniform4f(u.uLm, K.ln, K.sp, LW16.still ? 0 : Math.min(1, R.W.flutter * 7) * LW16.wind, R.gain); gl.uniform4f(u.uDy, R.dry[0], R.dry[1], R.dry[2], R.dr); gl.uniform4f(u.uYg, R.yg[0], R.yg[1], R.yg[2], R.y); gl.uniform1f(u.uEg, K.eg ?? 1); }
+    else { const b = K.bk; gl.uniform4f(u.uBs, b.s[0], b.s[1], b.s[2], b.s[3]); gl.uniform4f(u.uBr, b.r, b.m || 0, b.f || 0, b.k || 0); gl.uniform3f(u.uBa, R.ba[0], R.ba[1], R.ba[2]); gl.uniform3f(u.uBb, R.bb[0], R.bb[1], R.bb[2]); }
+}
 function leaf16Pass(pr, leaf, sk, amb, fogNear, fogFar, fogCol) {
   const u = pr.u, A = pr.a, ext = IB.ext, q = S.quality ?? 1; gl.useProgram(pr.p); enableAttrs(A.aPos, A.aNor, A.aCol, A.iA, A.iB, A.iC);
   gl.uniformMatrix4fv(u.uVP, false, mVP); gl.uniform3f(u.uCam, camEx, camEy, camEz); gl.uniform3fv(u.uSkyCol, sk.sc); gl.uniform1f(u.uSkyLevel, sk.lvl); gl.uniform1f(u.uAmb, amb); setFogU(pr, fogNear, fogFar, fogCol); gl.uniform1f(u.uTime, LW16.t);
-  const pu = u['uPu9[0]'] || u.uPu9; if (pu) gl.uniform2fv(pu, F119.pu);
+  const pu = u['uPu9[0]'] || u.uPu9; if (pu) gl.uniform2fv(pu, F119.pu); gl.uniform4f(u.uTip, 0, 0, 0, 1);
   if (leaf) { gl.uniform1i(u.uLeaf16, 0); if (u.uForm16) gl.uniform1i(u.uForm16, 2); gl.uniform1f(u.uQ16, LEAF16.form ? 1 : 0); gl.uniform1f(u.uTs, LW16.t); } else gl.uniform1i(u.uBark16, 0);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, leaf ? LEAF16.tex : LEAF16.bark);
   if (leaf) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, LEAF16.form); gl.activeTexture(gl.TEXTURE0); }
   for (const a of [A.iA, A.iB, A.iC]) ext.vertexAttribDivisorANGLE(a, 1);
   for (let i = 0; i < LW16.n; i++) {
-    const M = LW16.nm[i], n0 = leaf ? M.n0 : 0, n = leaf ? M.n - M.n0 : M.n0; if (n <= 0) continue; const L = M.leaf16, R = leaf16Rec(M.lname, M), K = R.K; leaf16Year(R, L); leaf16Move(u, R);
-    const P = M.push; gl.uniform4f(u.uPk9, P ? P[0] : 0, P ? P[1] : 0, P ? P[2] : 1, 0); if (u.uHt) gl.uniform4f(u.uHt, typeof treeHaunt831 === 'function' ? treeHaunt831(M.lname) : 0, 0, 0, 0);
-    if (leaf) { const l = K.ls; gl.uniform4f(u.uLs, l[0], l[1], l[2], l[3]); gl.uniform4f(u.uLm, K.ln, K.sp, LW16.still ? 0 : Math.min(1, R.W.flutter * 7) * LW16.wind, R.gain); gl.uniform4f(u.uDy, R.dry[0], R.dry[1], R.dry[2], R.dr); gl.uniform4f(u.uYg, R.yg[0], R.yg[1], R.yg[2], R.y); }
-    else { const b = K.bk; gl.uniform4f(u.uBs, b.s[0], b.s[1], b.s[2], b.s[3]); gl.uniform4f(u.uBr, b.r, b.m || 0, b.f || 0, b.k || 0); gl.uniform3f(u.uBa, R.ba[0], R.ba[1], R.ba[2]); gl.uniform3f(u.uBb, R.bb[0], R.bb[1], R.bb[2]); }
+    const M = LW16.nm[i], n0 = leaf ? M.n0 : 0, n = leaf ? M.n - M.n0 : M.n0; if (n <= 0) continue; const R = leaf16Rec(M.lname, M); leaf16Set(u, leaf, M, R);
     gl.bindBuffer(gl.ARRAY_BUFFER, M.buf); gl.vertexAttribPointer(A.aPos, 3, gl.FLOAT, false, 36, 0); if (A.aNor !== undefined) gl.vertexAttribPointer(A.aNor, 3, gl.FLOAT, false, 36, 12); gl.vertexAttribPointer(A.aCol, 3, gl.FLOAT, false, 36, 24);
     const o = LW16.off[i] * 48; gl.bindBuffer(gl.ARRAY_BUFFER, LW16.buf); gl.vertexAttribPointer(A.iA, 4, gl.FLOAT, false, 48, o); gl.vertexAttribPointer(A.iB, 4, gl.FLOAT, false, 48, o + 16); gl.vertexAttribPointer(A.iC, 4, gl.FLOAT, false, 48, o + 32);
     ext.drawArraysInstancedANGLE(gl.TRIANGLES, n0, n, LW16.cnt[i]); LW16.st.tris += n / 3 * LW16.cnt[i];
   }
+  if (TT.fall.length) leaf16Falls(pr, leaf);
   for (const a of [A.iA, A.iB, A.iC]) ext.vertexAttribDivisorANGLE(a, 0);
 }
 { const old = ib82Flush; ib82Flush = function (sk, amb, fogNear, fogFar, fogCol) {
@@ -254,11 +261,21 @@ function leaf16Pass(pr, leaf, sk, amb, fogNear, fogFar, fogCol) {
 const DRESS16 = new WeakMap();
 if (typeof plFloraDress === 'function') { const old = plFloraDress; plFloraDress = function (f) { const r = old.apply(this, arguments); if (f && r) DRESS16.set(f, r); return r; }; }
 { const old = l116Casters; l116Casters = function (cx, cz) {
-  const plan = F119.plan; if (!LW16.leaf || !plan || IN.on) return old.apply(this, arguments); let n0 = 0; F119.plan = null; try { n0 = old.apply(this, arguments) || 0; } finally { F119.plan = plan; }
+  const plan = F119.plan; if (!LW16.leaf || !plan || IN.on) return old.apply(this, arguments); let n0 = 0; F119.plan = null; try { treesAs16(cx, cz); n0 = old.apply(this, arguments) || 0; } finally { F119.plan = plan; }
   const R = Math.min(L116.R + 6, 40), R2 = R * R, one = f => { const dx = f.x - cx, dz = f.z - cz, d2 = dx * dx + dz * dz; if (d2 > R2 || (d2 > 17 * 17 && SMALL119.has(f.kind))) return; if (f.crop && (f.kind === 'onion' || f.kind === 'cabbage' || f.kind === 'wheat') && gone119(f)) return;
     let D = DRESS16.get(f); if (!D && typeof plFloraDress === 'function') { try { D = plFloraDress(f); } catch (_) {} } if (D && D.hide) return; const m = D && D.mesh || plantMesh119(f), M = IB82.M[m]; if (!M) return;
     const yaw = M.yaw ? hash81(Math.floor(f.x * 4), Math.floor(f.z * 4), 77) * 6.2832 : f.rot; l116Add(m, f.x, f.y - .03, f.z, yaw, D ? D.sx : f.s, D ? D.sy : f.s, D ? D.sz : f.s); n0++; };
+  for (const b of bushes16()) if ((b.x - cx) ** 2 + (b.z - cz) ** 2 < 400) { const M = IB82.M[b.m]; l116Add(b.m, b.x, b.y, b.z, M && M.yaw ? hash81(Math.floor(b.x * 4), Math.floor(b.z * 4), 77) * 6.2832 : b.a, b.s, b.s, b.s); n0++; }
   for (const f of plan) one(f); if (F119.crops) for (const f of F119.crops) one(f); if (F119.extra) for (const f of F119.extra) one(f); return n0; }; }
+/* 031 asked for a tree's shape by its kind alone and got whichever tree was dressed last: a sapling could throw a grown pine's shadow. Each now hands over its own */
+function treesAs16(cx, cz) {
+  const R2 = (L116.R + 10) ** 2, season = treeSeason();
+  for (const tr of treeCanopies) { const dx = tr.x - cx, dz = tr.z - cz; if (dx * dx + dz * dz > R2 || tr.felled) continue; const P0 = tr._mc && tr._mc.P; if (!P0) continue;
+    /* 031 left out the dead ones, standing or lying */
+    if ((tr._phase === 'snag' || tr._phase === 'fallen') && P0.length === 1 && !treeTall(tr)) { const q = P0[0], M = IB82.M[q[0]]; l116Add(q[0], tr.x, tr.y + q[2], tr.z, M && M.yaw ? hash81(Math.floor(tr.x * 4), Math.floor(tr.z * 4), 77) * 6.2832 : 0, q[4], q[5], q[6]); continue; }
+    const L = tr._l116 || (tr._l116 = { k: '', P: null, o: null });
+    if (L.o === P0) continue; L.o = P0; L.P = P0; L.k = season + ':' + tr.h + ':' + tr.sp; }
+}
 HH.on('light116:shadow', function (Mx) {
   if (!LW16.leaf || !LEAF16.ok) return; const lvl = (S.quality ?? 1) === 0 ? 'L' : 'M', ext = IB.ext; leaf16Frame(); LW16.st.shade = 0;
   for (let pass = 0; pass < 2; pass++) { const pr = pass ? LW16.sl : LW16.so, u = pr.u, A = pr.a; let set = false;
@@ -276,9 +293,55 @@ HH.on('light116:shadow', function (Mx) {
 /* the dates hung at one height on every palm: they now follow the trunk of the palm they are on, and a young palm has none */
 { const old = ibAdd; ibAdd = function (mesh, x, y, z, yaw, sx, sy, sz, r, g, b, a, emit, sunF, bl) {
   if (typeof mesh === 'string') { const c0 = mesh.charCodeAt(0);
-    if (c0 === 112 && mesh.startsWith('palmS')) { const k = Math.round(x * 8) * 65536 + Math.round(z * 8), st = mesh.charCodeAt(5) - 48; if (LW16.palms.get(k) !== st) LW16.palms.set(k, st); }
-    else if (mesh === 'drag82pdate') { const st = LW16.palms.get(Math.round(x * 8) * 65536 + Math.round(z * 8)); if (st !== undefined) { if (st < 3) return; if (st === 4) return old.call(this, mesh, x, y + 1.75 * sy, z, yaw, sx, sy, sz, r, g, b, a, emit, sunF, bl); } } }
+    if (c0 === 112 && mesh.startsWith('palmS')) { const k = Math.round(x * 8) * 65536 + Math.round(z * 8), v = (mesh.charCodeAt(5) - 48) * 1000 + y; if (LW16.palms.get(k) !== v) LW16.palms.set(k, v); }
+    else if (mesh === 'drag82pdate') { const v = LW16.palms.get(Math.round(x * 8) * 65536 + Math.round(z * 8)); if (v !== undefined) { const st = Math.floor(v / 1000), y1 = v - st * 1000; if (st < 3) return; return old.call(this, mesh, x, y1 + (st === 4 ? 1.75 * sy : 0), z, yaw, sx, sy, sz, r, g, b, a, emit, sunF, bl); } } }
   return old.apply(this, arguments); }; }
+/* the trees came from the block world and stood with their foot down inside the ground block, so every flare, root and fallen trunk was
+   about a metre under the grass (055zzzzf and 055zzzzg already took the ground as a tree's foot). The foot now meets the drawn ground */
+function treeFoot16(tr) {
+  const v = typeof worldVer !== 'undefined' ? worldVer : 0; if (tr._ftv === v) return tr._ft; tr._ftv = v; let y = null; try { y = surfY(tr.x, tr.z); } catch (_) {}
+  return tr._ft = (y == null || !(y === y) ? tr.y + 1 : Math.max(tr.y + .2, Math.min(tr.y + 2.4, y))) - .05;
+}
+/* what a plant looks like today was worked out for every plant in every frame, a handful of new objects each time. It changes over days:
+   each plant now looks again about twice a second, at its own moment, or at once when the hour turns */
+let now16 = 0, hour16 = -1;
+const beat16 = () => { now16 = performance.now(); try { hour16 = Math.floor(plNow() * 24); } catch (_) { hour16 = 0; } };
+if (typeof plFloraDress === 'function') { const old = plFloraDress; plFloraDress = function (f) {
+  if (f && f._t16 > now16 && f._h16 === hour16) return f._d16; const r = old.apply(this, arguments);
+  if (f && typeof f === 'object' && now16) { f._d16 = r; f._h16 = hour16; f._t16 = now16 + 420 + (Math.abs(f.x * 7.919) % 1) * 300; } return r; }; }
+if (typeof plDressTree === 'function') { const old = plDressTree; plDressTree = function (tr, sp) {
+  const v = typeof worldVer !== 'undefined' ? worldVer : 0, still = typeof TC112 !== 'undefined' && TC112.vis;
+  if (tr && !still && tr._t16 > now16 && tr._h16 === hour16 && tr._ftv === v && tr._phase === 'live') { PL.dress = tr._d16; return tr._lk; }
+  const r = old.apply(this, arguments), d = PL.dress; if (!tr || !d || !r || r === 'gone' || sp === 'dragonold' || !IB82.M[d.mesh]) return r;
+  d.y0 = treeFoot16(tr) - tr.y; tr._lk = r + ':' + d.y0.toFixed(2); if (now16) { tr._d16 = d; tr._h16 = hour16; tr._t16 = now16 + 420 + (Math.abs(tr.x * 7.919 + tr.z * 3.77) % 1) * 300; } return tr._lk; }; }
+{ const old = treeModel; treeModel = function (sp) { const r = old.apply(this, arguments), d = PL.dress; if (d && d.y0 && d.sp === sp && r.length === 1 && r[0][0] === d.mesh) r[0][2] = d.y0; return r; }; }
+{ const old = drawTreesI; drawTreesI = function () { beat16(); return old.apply(this, arguments); }; }
+/* a felled tree goes over as the tree it was. 008 drew it from the old building pieces, and a palm or a pine turned into a brown lump as it fell */
+{ const old = treeFallStart; treeFallStart = function (tr) {
+  let d = null; try { plDressTree(tr, spOf(tr)); const q = PL.dress; if (LW16.ready && q && q.mesh && IB82.M[q.mesh] && IB82.M[q.mesh].leaf16) d = { mesh: q.mesh, sx: q.sx, sy: q.sy, sz: q.sz, t: q.tint, y: treeFoot16(tr) }; } catch (_) {}
+  const n = TT.fall.length, r = old.apply(this, arguments), f = TT.fall[n]; if (d && f) { f.own16 = d; f.P = []; } return r; }; }
+const FALL16 = new Float32Array(12);
+function leaf16Falls(pr, leaf) {
+  const u = pr.u, A = pr.a, ext = IB.ext; let any = false;
+  for (const f of TT.fall) { const d = f.own16; if (!d) continue; const lv = (f.x - camEx) ** 2 + (f.z - camEz) ** 2 > 30 * 30 ? 'M' : '', name = IB82.M[d.mesh + lv] ? d.mesh + lv : d.mesh, M = ib82Mesh(name); if (!M || !M.leaf16) continue; const n0 = leaf ? M.n0 : 0, n = leaf ? M.n - M.n0 : M.n0; if (n <= 0) continue;
+    const R = leaf16Rec(name, M), gone = 1 - f.fade, F = FALL16; leaf16Set(u, leaf, M, R); any = true; gl.uniform4f(u.uTip, Math.sin(f.dir), Math.cos(f.dir), Math.sin(f.th), Math.cos(f.th));
+    F[0] = f.x; F[1] = d.y - gone * 1.4; F[2] = f.z; F[3] = M.yaw ? hash81(Math.floor(f.x * 4), Math.floor(f.z * 4), 77) * 6.2832 : 0; F[4] = d.sx * (leaf ? 1 - gone * .6 : 1); F[5] = d.sy * (leaf ? 1 - gone * .3 : 1); F[6] = d.sz * (leaf ? 1 - gone * .6 : 1); F[7] = 1; F[8] = F[9] = F[10] = d.t; F[11] = 0;
+    gl.bindBuffer(gl.ARRAY_BUFFER, M.buf); gl.vertexAttribPointer(A.aPos, 3, gl.FLOAT, false, 36, 0); if (A.aNor !== undefined) gl.vertexAttribPointer(A.aNor, 3, gl.FLOAT, false, 36, 12); gl.vertexAttribPointer(A.aCol, 3, gl.FLOAT, false, 36, 24);
+    gl.bindBuffer(gl.ARRAY_BUFFER, LW16.fbuf || (LW16.fbuf = gl.createBuffer())); gl.bufferData(gl.ARRAY_BUFFER, F, gl.STREAM_DRAW); gl.vertexAttribPointer(A.iA, 4, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(A.iB, 4, gl.FLOAT, false, 48, 16); gl.vertexAttribPointer(A.iC, 4, gl.FLOAT, false, 48, 32);
+    ext.drawArraysInstancedANGLE(gl.TRIANGLES, n0, n, 1); }
+  if (any) gl.uniform4f(u.uTip, 0, 0, 0, 1);
+}
+/* ---------- 7. the berry bushes, and ground that feet keep bare ---------- */
+const BUSH16 = { by: new Map(), list: [], stale: false, clear: [], next: 0 };
+/* each chunk of ground hands over its berry bushes when it is made, instead of baking three lumps into its mesh (009) */
+if (typeof bushLumps === 'function') { const old = bushLumps; bushLumps = function (c) {
+  if (!LW16.ready || (LEAF16.tried && !LEAF16.ok)) return old.apply(this, arguments); const k = c.cx + c.cz * 4096, L = [], x0 = c.cx * CH, z0 = c.cz * CH;
+  for (let z = z0; z < z0 + CH; z++) for (let x = x0; x < x0 + CH; x++) { const h = terrainHeights[x + z * SX]; if (!(h >= 0 && h < SY - 2)) continue; const i = IDX(x, h + 1, z); if (world[i] !== BID.bush || saplingCellSet.has(i) || (typeof rfBand === 'function' && rfBand(x, z))) continue;
+    const y = surfY(x + .5, z + .5); L.push({ x: x + .5, y: (y == null ? h + 1 : y) - .02, z: z + .5, s: .85 + hash3(x, z, 331, SEED) * .45, a: hash3(x, z, 333, SEED) * 6.28, m: 'mocan16' + (hash3(x, z, 335, SEED) < .5 ? 0 : 1) }); }
+  if (L.length || BUSH16.by.has(k)) { BUSH16.by.set(k, L); BUSH16.stale = true; } }; }
+function bushes16() { if (BUSH16.stale) { BUSH16.stale = false; BUSH16.list.length = 0; for (const L of BUSH16.by.values()) for (const b of L) BUSH16.list.push(b); } return BUSH16.list; }
+{ const old = scatterDraw82; scatterDraw82 = function () { const r = old.apply(this, arguments); if (LW16.ready && !IN.on) { const R = bmOn ? 90 : 62, fx = bmOn ? bm.fx : camEx, fz = bmOn ? bm.fz : camEz, eyes = ownEyes82();
+  for (const b of bushes16()) { const dx = b.x - fx, dz = b.z - fz, d2 = dx * dx + dz * dz; if (d2 > R * R || (!eyes && !bmOn && d2 < .8) || !frusSphere(b.x, b.y + .5, b.z, 1.1)) continue; ibAdd(b.m, b.x, b.y, b.z, b.a, b.s, b.s, b.s, 1, 1, 1, 1, 0, 1, 0); } } return r; }; }
 /* the meadow sets its own tuft builders each time the edges are remade (055zc): ours go back in */
 if (typeof meadDefs113 === 'function') { const old = meadDefs113; meadDefs113 = function () { const r = old.apply(this, arguments); if (LW16.ready) plants16Again(); return r; }; }
 /* wood first in each mesh and leaves after, so each pass draws one piece. Called by the builders of 055zzzzz4 */

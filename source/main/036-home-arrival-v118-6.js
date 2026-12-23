@@ -1459,7 +1459,7 @@ function bracken119(f) { const season = typeof treeSeason === 'function' ? treeS
 function gone119(f) { const g = F119.gath[f.id]; return g !== undefined && g > dayCount; }
 function drawFlora119() {
   if (IN.on || CAS.on || typeof treeCanopies === 'undefined' || !IB.ext) return;
-  const F = floraPlan119(), C = cropPlan119(), now = performance.now() / 1000, R = bmOn ? 100 : (S.dist === 0 ? 50 : S.dist === 1 ? 62 : 76) * (typeof FOG119 !== 'undefined' ? FOG119.k : 1), R2 = R * R, RS = Math.min(R, (S.quality ?? 1) >= 2 ? 44 : 34), RS2 = RS * RS;
+  const eyes = ownEyes82(), F = floraPlan119(), C = cropPlan119(), now = performance.now() / 1000, R = bmOn ? 100 : (S.dist === 0 ? 50 : S.dist === 1 ? 62 : 76) * (typeof FOG119 !== 'undefined' ? FOG119.k : 1), R2 = R * R, RS = Math.min(R, (S.quality ?? 1) >= 2 ? 44 : 34), RS2 = RS * RS;
   F119.st.drawn = 0;
   const one = f => {
     if (!cityPlant1205(f)) return; /* codex 120.5: full plant radius clears streets and door approaches */
@@ -1468,7 +1468,7 @@ function drawFlora119() {
     let dress = null; try { if (typeof plFloraDress === 'function') dress = plFloraDress(f); } catch (_) {}
     if (dress && dress.hide) return;
     const scx = dress ? dress.sx : f.s, scy = dress ? dress.sy : f.s, scz = dress ? dress.sz : f.s;
-    const Hc = Math.max((TALL119[f.kind] || 1.2) * f.s, scy * ((TALL119[f.kind] || 1.2))); if (!frusSphere(f.x, f.y + Hc * .5, f.z, Hc * .62 + 1)) return; if (!bmOn && d2 < (Math.min(Hc, 6) * .32 + (CINE84.on ? 1.7 : .55)) ** 2 && camEy < f.y + Hc + .3 && Hc < 4) return; /* claudeA 119.3: a low plant the follow camera is inside is not drawn. Tall crowns stay, or the camera would erase the tree you are standing under. */
+    const Hc = Math.max((TALL119[f.kind] || 1.2) * f.s, scy * ((TALL119[f.kind] || 1.2))); if (!frusSphere(f.x, f.y + Hc * .5, f.z, Hc * .62 + 1)) return; if (!eyes && !bmOn && d2 < (Math.min(Hc, 6) * .32 + (CINE84.on ? 1.7 : .55)) ** 2 && camEy < f.y + Hc + .3 && Hc < 4) return; /* claudeA 119.3: a low plant the follow camera is inside is not drawn. Tall crowns stay, or the camera would erase the tree you are standing under. */
     let mesh = (dress && dress.mesh) || plantMesh119(f); if (!dress && f.kind === 'bracken' && bracken119(f)) mesh = 'brackr119' + (f.v || 0);
     let ox = 0, oz = 0; const sh = F119.shake.get(f.id); if (sh) { const k = (now - sh) / .7; if (k > 1) F119.shake.delete(f.id); else { ox = Math.sin(now * 38) * .06 * (1 - k); oz = Math.cos(now * 31) * .05 * (1 - k); } }
     ibAdd(mesh, f.x + ox, f.y - .03, f.z + oz, f.rot, scx, scy, scz, 1, 1, 1, 1, 0, 1, 0); F119.st.drawn++;
