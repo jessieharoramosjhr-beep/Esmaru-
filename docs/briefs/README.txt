@@ -33,3 +33,6 @@ with tools/briefs/lead_page.py).
 23 December update (2): whistles heard everywhere. Every brief now opens with a second 23 December page, "Whistles heard
 everywhere" (the village, the ship's watch and Mateo hear Lisuna's whistle; tools/briefs/update-2026-12-23b.json, applied
 with tools/briefs/lead_page.py).
+
+23 December update (3): water and wild food. Every brief now opens with a third 23 December page, "Water and wild food"
+(thirst, the spring, fern root, dates and the sailors' biscuit feeding the supper; tools/briefs/update-2026-12-23c.json).

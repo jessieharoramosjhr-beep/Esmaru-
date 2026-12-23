@@ -137,6 +137,7 @@ HH.waterParty16=(()=>{
       function finish(what){
         w.done=what;p.route='';
         if(what==='spill'){p.flags.waterSpoiled=true;ctx.island.mix.spill(mark)}
+        else if(what==='biscuit'){HH.waterFood16?.stole(p);ctx.island.mix.hit(mark)}   // eaten on the way or taken home (055zzzzu)
         else if(what!=='skip'&&what!=='leave'){p.items.push(what);ctx.island.mix.hit(mark)}
         back();
       }
@@ -149,6 +150,7 @@ HH.waterParty16=(()=>{
       for(const [item,label] of [['knife','Take the small knife'],['cord','Pull out a length of cord'],['flint','Take the flint']]){
         if(!p.items.includes(item))opts.push([label,()=>finish(item)]);
       }
+      if(HH.waterFood16&&!p.food16?.stole)opts.push(['Take a ship’s biscuit',()=>finish('biscuit')]);
       if(!p.flags.waterSpoiled)opts.push(['Tip dirt into their jug',()=>finish('spill')]);
       opts.push(['Leave it all',()=>finish('leave')]);
       ctx.scene('One hand free','Lisuna','I pinch the loose end of the knot. The jug rocks. I can reach one thing before he turns.','guard',opts);

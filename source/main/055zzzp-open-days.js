@@ -72,6 +72,7 @@ HH.openDays16=(()=>{
     const whistle=HH.whistle16?.start(ctx,id,p,L,party,save);
     const valley=later?null:HH.valley16?.start(ctx,p,L,id,dry,reachable);
     const body=HH.openBody16?.start(p);
+    const water=HH.waterFood16?.start(ctx,p,L,id,body,party);   // thirst, the spring, fern root, dates (055zzzzu)
     const quarry=HH.openHunt16?.start(ctx,p,L,id,dry,reachable,save);
     const eye=HH.stalkEye16?.start(p);
     const watch=later?null:HH.shipWatch16?.start(ctx,p,save,dry,reachable);
@@ -91,6 +92,7 @@ HH.openDays16=(()=>{
       HH.killMemory16?.tick(dt);   // her kills are recorded as they happen (055zzzzn)
       HH.village16?.tick(dt,p);HH.firstBody16?.step();   // the village keeps its own day around her (055zzzzp)
       body?.tick(dt,leg,whistle?.fighting()?'fight':goats?.herd?'herd':quarry?.carrying?'carry':'');
+      water?.drain(dt,whistle?.fighting()?'fight':goats?.herd?'herd':'');
       const minute=Math.floor(time()*60);
       const open=ready(),near=Math.hypot(P.x-dest.x,P.z-dest.z)<2.65&&Math.abs(P.y-dest.y)<2.2;
       leg.noPin=!open;
@@ -125,6 +127,8 @@ HH.openDays16=(()=>{
           return;
         }
       }else party?.advance(dt);
+      // Drinking and gathering (055zzzzu), after the water party (its bundle comes first) and never over an open meeting.
+      if(water?.tick(dt,leg,use,near&&open)){use=false;if(water.busy)return}
       if(!hunt&&!night&&p.tod<.6&&!p.flags.ground&&L.start){
         const home=Math.hypot(P.x-L.start.x,P.z-L.start.z)<2.7&&Math.abs(P.y-L.start.y)<2;
         if(p.route==='mill'){
@@ -150,7 +154,7 @@ HH.openDays16=(()=>{
       if(plan||near&&use){save();return plan||later?'plans':open?'begin':'wait'}
       if((age+=dt)>=45)save();
     }
-    return {p,tick,menu,save,sisters,watch,village,valley,party,pool,goats,whistle,body,quarry,eye,after,wait:()=>wait(hour),ready};
+    return {p,tick,menu,save,sisters,watch,village,valley,party,pool,goats,whistle,body,water,quarry,eye,after,wait:()=>wait(hour),ready};
   }
   return {start,prepare};
 })();

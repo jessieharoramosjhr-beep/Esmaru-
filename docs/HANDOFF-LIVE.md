@@ -4,6 +4,33 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Water and wild food, 23 Dec (task #52, "Days 4"): BUILT
+- Branch `gameplay/first-light-landing`. Jessie approved it 22 Dec: "she gets thirsty and drinks at the spring. She can
+  gather wild food or steal from the shore party, and day two's evening gets a meal."
+- The day-two supper already existed (055zzzy tells it on the third morning from her hunting), so nothing adds a second
+  meal: the wild food and the biscuit go into that supper.
+- New module `055zzzzu-water-food.js` (HH.waterFood16). Design, research, gaps: `docs/WATER-FOOD.md`.
+  - Thirst in litres (`prep16.body16.water`, optional), on the game clock by METs and WEB16 heat. Thirsty 0.5 L;
+    parched 1 L (stamina ceiling 85%); dry 2 L (65%). Thirst also makes 055zzzzr's breath and sway heavier.
+  - Y at the spring: she kneels (the view leans forward and down, never into walls) and scoops until full. Not while
+    the water party is at the spring. Meals give water; Ralena at the quern: "Ela ithe, kivo."
+  - Y at bracken digs the root (4 s); Y at a palm picks dates in season (WEB16 spring and summer). Each plant once a day.
+  - The water party's bundle: "Take a ship's biscuit". Very hungry, she eats it (thirstier); otherwise it goes home.
+  - The third-morning supper adds the fern root, the dates and the biscuit (Ralena: "Don't bring their bread into
+    this house again.").
+  - Hooks: 055zzzx (meal, pass, offer wrapped), 055zzzp (start, drain, tick after the water party's tracking, never
+    over an open meeting), 055zzzzr (lens, weight), 055zzzt (the biscuit), 055zzzy (supper wrapped).
+- Test: `ISLAND_SEED=905357006 PART=drink node tests/lisuna-cinema-play.cjs` PASS, no page errors: parched with
+  stamina capped at 85; biscuit kept; 4 scoops to full and the stamina back; a root dug; dates picked; running costs
+  water; the supper has all three. Shots: qa/lisuna-cinema/drink-bundle.png, drink-spring.png, dig-fern.png.
+- Fixed while testing: her prompts took Y from the water party's bundle (now after its tracking); her last thought hid
+  a new prompt for 5 s (a prompt now clears it); the forward lean could push the camera into the well housing and
+  crash the page (now only into open air).
+- Known: qa/lisuna-cinema/dig-fern.png doesn't show the fern she digs (the bracken draws elsewhere; check its size and
+  the lens at 1.1 m). Left out of the brief.
+- Known: the spring has no water drawn in the world (it never had; the place line about Aulinai plays there). A stone
+  basin there would be new art: not built, waiting on Jessie.
+
 ## Whistles heard everywhere, 23 Dec (task #51, "Days 3"): BUILT
 - Branch `gameplay/first-light-landing`. Jessie approved it 22 Dec: "anyone in range hears her whistle, not just near the
   water party, and Mateo reacts to it on day three".

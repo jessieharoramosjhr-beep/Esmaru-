@@ -50,7 +50,7 @@ HH.firstBody16=(()=>{
       t+=dt;M.steps++;
       const A=typeof AFTER16!=='undefined'?AFTER16:null;
       try{A?.update?.()}catch(_){}
-      const st=stage(),w=WEIGHT[st]||1;M.stage=st;
+      const st=stage(),w=(WEIGHT[st]||1)*(HH.waterFood16?.weight?.()||1);M.stage=st;   // thirst weighs on her too (055zzzzu)
       const exert=Math.min(1,(A?.exert||0)*w),e2=exert*exert;M.exert=exert;
       const speed=Math.hypot(P.vx||0,P.vz||0),moving=speed>.6;
       // Setting off after standing more than 4 s opens a short window for the head rush.
@@ -113,6 +113,7 @@ HH.firstBody16=(()=>{
   function apply(lens,a){
     if(!M.on||!lens||a?.who!=='Lisuna')return;
     step();
+    HH.waterFood16?.lens(lens);   // kneeling to drink or dig (055zzzzu): a deliberate move, kept under Reduce Motion
     if(typeof S!=='undefined'&&S.reduce)return;
     const c=Math.cos(lens.yaw),s=Math.sin(lens.yaw),x=M.swayX,z=M.swayZ;
     lens.x+=c*x-s*z;lens.z+=-s*x-c*z;
