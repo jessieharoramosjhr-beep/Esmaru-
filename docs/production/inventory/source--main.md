@@ -195,7 +195,7 @@
 | [source/main/055zzzA-title-camera.js](../../../source/main/055zzzA-title-camera.js) | 6645 |
 | [source/main/055zzzB-first-touch.js](../../../source/main/055zzzB-first-touch.js) | 7461 |
 | [source/main/055zzza-aulinai.js](../../../source/main/055zzza-aulinai.js) | 3471 |
-| [source/main/055zzzb-island-night.js](../../../source/main/055zzzb-island-night.js) | 44101 |
+| [source/main/055zzzb-island-night.js](../../../source/main/055zzzb-island-night.js) | 44708 |
 | [source/main/055zzzc-lisuna-days.js](../../../source/main/055zzzc-lisuna-days.js) | 95802 |
 | [source/main/055zzzd-the-bite.js](../../../source/main/055zzzd-the-bite.js) | 21266 |
 | [source/main/055zzzd1-heed.js](../../../source/main/055zzzd1-heed.js) | 2588 |
@@ -243,5 +243,6 @@
 | [source/main/055zzzzu-water-food.js](../../../source/main/055zzzzu-water-food.js) | 16567 |
 | [source/main/055zzzzv-bite-night.js](../../../source/main/055zzzzv-bite-night.js) | 18427 |
 | [source/main/055zzzzw-hand-motion.js](../../../source/main/055zzzzw-hand-motion.js) | 8424 |
+| [source/main/055zzzzx-story-replay.js](../../../source/main/055zzzzx-story-replay.js) | 29851 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 94157 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 95405 |

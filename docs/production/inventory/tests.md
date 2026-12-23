@@ -120,6 +120,7 @@
 | [tests/smoke.cjs](../../../tests/smoke.cjs) | 5401 |
 | [tests/smooth-frame.cjs](../../../tests/smooth-frame.cjs) | 6689 |
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
+| [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 11570 |
 | [tests/story.cjs](../../../tests/story.cjs) | 11554 |
 | [tests/strays-closeup.cjs](../../../tests/strays-closeup.cjs) | 2120 |
 | [tests/strike-pad.cjs](../../../tests/strike-pad.cjs) | 1341 |
