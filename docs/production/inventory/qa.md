@@ -127,11 +127,11 @@
 | [qa/lisuna-body/6-talk.png](../../../qa/lisuna-body/6-talk.png) | 330530 |
 | [qa/lisuna-body/7-idle-grief.png](../../../qa/lisuna-body/7-idle-grief.png) | 319719 |
 | [qa/lisuna-body/9-hair-turn.png](../../../qa/lisuna-body/9-hair-turn.png) | 308458 |
-| [qa/lisuna-cinema/afternoon-asha.png](../../../qa/lisuna-cinema/afternoon-asha.png) | 812506 |
-| [qa/lisuna-cinema/afternoon-dara.png](../../../qa/lisuna-cinema/afternoon-dara.png) | 729356 |
-| [qa/lisuna-cinema/afternoon-mother-side.png](../../../qa/lisuna-cinema/afternoon-mother-side.png) | 925140 |
-| [qa/lisuna-cinema/afternoon-mother.png](../../../qa/lisuna-cinema/afternoon-mother.png) | 986233 |
-| [qa/lisuna-cinema/afternoon-oren.png](../../../qa/lisuna-cinema/afternoon-oren.png) | 984383 |
+| [qa/lisuna-cinema/afternoon-asha.png](../../../qa/lisuna-cinema/afternoon-asha.png) | 810769 |
+| [qa/lisuna-cinema/afternoon-dara.png](../../../qa/lisuna-cinema/afternoon-dara.png) | 726751 |
+| [qa/lisuna-cinema/afternoon-mother-side.png](../../../qa/lisuna-cinema/afternoon-mother-side.png) | 926087 |
+| [qa/lisuna-cinema/afternoon-mother.png](../../../qa/lisuna-cinema/afternoon-mother.png) | 982030 |
+| [qa/lisuna-cinema/afternoon-oren.png](../../../qa/lisuna-cinema/afternoon-oren.png) | 983764 |
 | [qa/lisuna-cinema/afternoon-village.png](../../../qa/lisuna-cinema/afternoon-village.png) | 998023 |
 | [qa/lisuna-cinema/birthday-belly.png](../../../qa/lisuna-cinema/birthday-belly.png) | 592069 |
 | [qa/lisuna-cinema/birthday-bread.png](../../../qa/lisuna-cinema/birthday-bread.png) | 689730 |
@@ -196,6 +196,8 @@
 | [qa/lisuna-cinema/quiet-card.png](../../../qa/lisuna-cinema/quiet-card.png) | 472878 |
 | [qa/lisuna-cinema/quiet-morning.png](../../../qa/lisuna-cinema/quiet-morning.png) | 497005 |
 | [qa/lisuna-cinema/skip-back.png](../../../qa/lisuna-cinema/skip-back.png) | 667645 |
+| [qa/lisuna-cinema/sway-blown.png](../../../qa/lisuna-cinema/sway-blown.png) | 955120 |
+| [qa/lisuna-cinema/sway-rush.png](../../../qa/lisuna-cinema/sway-rush.png) | 992105 |
 | [qa/lisuna-cinema/wave-eyes.png](../../../qa/lisuna-cinema/wave-eyes.png) | 874090 |
 | [qa/lisuna-cinema/wave-hand.png](../../../qa/lisuna-cinema/wave-hand.png) | 798981 |
 | [qa/lisuna-cinema/wave-trees.png](../../../qa/lisuna-cinema/wave-trees.png) | 850723 |
@@ -290,8 +292,8 @@
 | [qa/torch/3-torch-raised.png](../../../qa/torch/3-torch-raised.png) | 1206797 |
 | [qa/torch/4-torch-arson.png](../../../qa/torch/4-torch-arson.png) | 1348591 |
 | [qa/who-wakes/01-who-wakes.png](../../../qa/who-wakes/01-who-wakes.png) | 463742 |
-| [qa/who-wakes/02-lisuna-awake.png](../../../qa/who-wakes/02-lisuna-awake.png) | 946584 |
-| [qa/who-wakes/03-her-evening.png](../../../qa/who-wakes/03-her-evening.png) | 853097 |
+| [qa/who-wakes/02-lisuna-awake.png](../../../qa/who-wakes/02-lisuna-awake.png) | 643177 |
+| [qa/who-wakes/03-her-evening.png](../../../qa/who-wakes/03-her-evening.png) | 844141 |
 | [qa/y-centre/1-canoe-at-centre.png](../../../qa/y-centre/1-canoe-at-centre.png) | 1434888 |
 | [qa/y-centre/2-y-opens-canoe.png](../../../qa/y-centre/2-y-opens-canoe.png) | 969194 |
 | [qa/y-centre/3-facing-shipmate.png](../../../qa/y-centre/3-facing-shipmate.png) | 1326163 |
