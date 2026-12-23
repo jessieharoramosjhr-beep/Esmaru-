@@ -137,6 +137,11 @@
 | [qa/lisuna-cinema/birthday-bread.png](../../../qa/lisuna-cinema/birthday-bread.png) | 689730 |
 | [qa/lisuna-cinema/birthday-ralena.png](../../../qa/lisuna-cinema/birthday-ralena.png) | 538502 |
 | [qa/lisuna-cinema/birthday-table.png](../../../qa/lisuna-cinema/birthday-table.png) | 709126 |
+| [qa/lisuna-cinema/bite-alone.png](../../../qa/lisuna-cinema/bite-alone.png) | 771030 |
+| [qa/lisuna-cinema/bite-dream-gap.png](../../../qa/lisuna-cinema/bite-dream-gap.png) | 808926 |
+| [qa/lisuna-cinema/bite-dream-turn.png](../../../qa/lisuna-cinema/bite-dream-turn.png) | 792691 |
+| [qa/lisuna-cinema/bite-dream-worst.png](../../../qa/lisuna-cinema/bite-dream-worst.png) | 757888 |
+| [qa/lisuna-cinema/bite-hearth.png](../../../qa/lisuna-cinema/bite-hearth.png) | 685670 |
 | [qa/lisuna-cinema/chromebook-cliff-watch.png](../../../qa/lisuna-cinema/chromebook-cliff-watch.png) | 671813 |
 | [qa/lisuna-cinema/chromebook-terrace.png](../../../qa/lisuna-cinema/chromebook-terrace.png) | 577402 |
 | [qa/lisuna-cinema/cine-bite.png](../../../qa/lisuna-cinema/cine-bite.png) | 768118 |
@@ -273,10 +278,10 @@
 | [qa/sisters-wood/iphone-S07.png](../../../qa/sisters-wood/iphone-S07.png) | 2685111 |
 | [qa/sisters-wood/iphone-S12.png](../../../qa/sisters-wood/iphone-S12.png) | 2602746 |
 | [qa/smooth-frame/1-playing.png](../../../qa/smooth-frame/1-playing.png) | 978854 |
-| [qa/story/1-canoe-panel.png](../../../qa/story/1-canoe-panel.png) | 549003 |
-| [qa/story/2-what-we-came-for.png](../../../qa/story/2-what-we-came-for.png) | 1154986 |
-| [qa/story/4-after.png](../../../qa/story/4-after.png) | 1313775 |
-| [qa/story/5-title.png](../../../qa/story/5-title.png) | 1364189 |
+| [qa/story/1-canoe-panel.png](../../../qa/story/1-canoe-panel.png) | 508350 |
+| [qa/story/2-what-we-came-for.png](../../../qa/story/2-what-we-came-for.png) | 1038857 |
+| [qa/story/4-after.png](../../../qa/story/4-after.png) | 1425435 |
+| [qa/story/5-title.png](../../../qa/story/5-title.png) | 1399706 |
 | [qa/story/8-ford.png](../../../qa/story/8-ford.png) | 264110 |
 | [qa/supplied-bodies/1-woman-man-dressed.png](../../../qa/supplied-bodies/1-woman-man-dressed.png) | 680775 |
 | [qa/supplied-bodies/2-fat-woman-fat-man-muscular-man.png](../../../qa/supplied-bodies/2-fat-woman-fat-man-muscular-man.png) | 682441 |

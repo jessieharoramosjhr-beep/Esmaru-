@@ -7,6 +7,7 @@
 | [docs/ALVARO-APPEARANCE.md](../../ALVARO-APPEARANCE.md) | 11485 |
 | [docs/ALVARO-VOICE.md](../../ALVARO-VOICE.md) | 7776 |
 | [docs/AUDIO-RESEARCH.md](../../AUDIO-RESEARCH.md) | 26409 |
+| [docs/BITE-NIGHT.md](../../BITE-NIGHT.md) | 9369 |
 | [docs/BODY-SHAPE.md](../../BODY-SHAPE.md) | 26223 |
 | [docs/CANARY-YEAR.md](../../CANARY-YEAR.md) | 15496 |
 | [docs/CANOE.md](../../CANOE.md) | 4411 |
@@ -25,7 +26,7 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 53982 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 57259 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34139 |
@@ -38,12 +39,12 @@
 | [docs/LISUNA-FIRST-NIGHT.md](../../LISUNA-FIRST-NIGHT.md) | 11626 |
 | [docs/LISUNA-HANDOFF.md](../../LISUNA-HANDOFF.md) | 29402 |
 | [docs/LISUNA-MISSION-PASS.md](../../LISUNA-MISSION-PASS.md) | 9212 |
-| [docs/LISUNA-OPEN-HANDOFF.md](../../LISUNA-OPEN-HANDOFF.md) | 39891 |
+| [docs/LISUNA-OPEN-HANDOFF.md](../../LISUNA-OPEN-HANDOFF.md) | 40137 |
 | [docs/LISUNA-OPENING.md](../../LISUNA-OPENING.md) | 4655 |
 | [docs/LISUNA-PLAN.md](../../LISUNA-PLAN.md) | 3323 |
 | [docs/LISUNA-VOICE-LINES-HANDOFF.md](../../LISUNA-VOICE-LINES-HANDOFF.md) | 1695 |
 | [docs/LISUNA.md](../../LISUNA.md) | 9414 |
-| [docs/MATEO.md](../../MATEO.md) | 21855 |
+| [docs/MATEO.md](../../MATEO.md) | 21860 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
 | [docs/PALE-BITE.md](../../PALE-BITE.md) | 15340 |
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
@@ -54,10 +55,10 @@
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
 | [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19645 |
 | [docs/TEST-CRASH.md](../../TEST-CRASH.md) | 3434 |
-| [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 18974 |
+| [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 19276 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5504 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
-| [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 4092 |
+| [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 4724 |
 | [docs/WATER-FOOD.md](../../WATER-FOOD.md) | 7545 |
 | [docs/WHISTLE-HEARD.md](../../WHISTLE-HEARD.md) | 4120 |
 | [docs/WORLD-SERVICES-AND-SAVES.md](../../WORLD-SERVICES-AND-SAVES.md) | 3220 |

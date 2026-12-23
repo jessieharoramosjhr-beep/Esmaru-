@@ -16,7 +16,7 @@
 | [source/main/008-combat-v104.js](../../../source/main/008-combat-v104.js) | 160710 |
 | [source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js](../../../source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js) | 188400 |
 | [source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js](../../../source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js) | 232306 |
-| [source/main/011-phase-2c-v54-the-face-scan.js](../../../source/main/011-phase-2c-v54-the-face-scan.js) | 1393059 |
+| [source/main/011-phase-2c-v54-the-face-scan.js](../../../source/main/011-phase-2c-v54-the-face-scan.js) | 1393491 |
 | [source/main/012-v82-the-look-pass-owner-2-november.js](../../../source/main/012-v82-the-look-pass-owner-2-november.js) | 167554 |
 | [source/main/013-v83-1-light-and-dread.js](../../../source/main/013-v83-1-light-and-dread.js) | 95658 |
 | [source/main/014-town-view-overhead-city-builder.js](../../../source/main/014-town-view-overhead-city-builder.js) | 143973 |
@@ -149,7 +149,7 @@
 | [source/main/055zzc-smooth-frame.js](../../../source/main/055zzc-smooth-frame.js) | 11650 |
 | [source/main/055zzd-living-web.js](../../../source/main/055zzd-living-web.js) | 24624 |
 | [source/main/055zze-mortal-island.js](../../../source/main/055zze-mortal-island.js) | 29132 |
-| [source/main/055zzf-the-dead.js](../../../source/main/055zzf-the-dead.js) | 21069 |
+| [source/main/055zzf-the-dead.js](../../../source/main/055zzf-the-dead.js) | 22157 |
 | [source/main/055zzg-sickness.js](../../../source/main/055zzg-sickness.js) | 15570 |
 | [source/main/055zzh-supplied-bodies.js](../../../source/main/055zzh-supplied-bodies.js) | 27707 |
 | [source/main/055zzh-the-knock.js](../../../source/main/055zzh-the-knock.js) | 14754 |
@@ -194,7 +194,7 @@
 | [source/main/055zzzB-first-touch.js](../../../source/main/055zzzB-first-touch.js) | 7461 |
 | [source/main/055zzza-aulinai.js](../../../source/main/055zzza-aulinai.js) | 3471 |
 | [source/main/055zzzb-island-night.js](../../../source/main/055zzzb-island-night.js) | 44101 |
-| [source/main/055zzzc-lisuna-days.js](../../../source/main/055zzzc-lisuna-days.js) | 95748 |
+| [source/main/055zzzc-lisuna-days.js](../../../source/main/055zzzc-lisuna-days.js) | 95802 |
 | [source/main/055zzzd-the-bite.js](../../../source/main/055zzzd-the-bite.js) | 21266 |
 | [source/main/055zzzd1-heed.js](../../../source/main/055zzzd1-heed.js) | 2588 |
 | [source/main/055zzze-lisuna-talk.js](../../../source/main/055zzze-lisuna-talk.js) | 23684 |
@@ -231,13 +231,14 @@
 | [source/main/055zzzzk-lisuna-morning.js](../../../source/main/055zzzzk-lisuna-morning.js) | 6861 |
 | [source/main/055zzzzl-names-belong.js](../../../source/main/055zzzzl-names-belong.js) | 7171 |
 | [source/main/055zzzzm-eaten-alive.js](../../../source/main/055zzzzm-eaten-alive.js) | 25596 |
-| [source/main/055zzzzn-kill-memory.js](../../../source/main/055zzzzn-kill-memory.js) | 28023 |
+| [source/main/055zzzzn-kill-memory.js](../../../source/main/055zzzzn-kill-memory.js) | 28589 |
 | [source/main/055zzzzo-who-wakes.js](../../../source/main/055zzzzo-who-wakes.js) | 13299 |
 | [source/main/055zzzzp-village-day.js](../../../source/main/055zzzzp-village-day.js) | 15149 |
-| [source/main/055zzzzq-two-steps-out.js](../../../source/main/055zzzzq-two-steps-out.js) | 60844 |
+| [source/main/055zzzzq-two-steps-out.js](../../../source/main/055zzzzq-two-steps-out.js) | 61251 |
 | [source/main/055zzzzr-first-body.js](../../../source/main/055zzzzr-first-body.js) | 9067 |
 | [source/main/055zzzzs-whistle-heard.js](../../../source/main/055zzzzs-whistle-heard.js) | 7605 |
-| [source/main/055zzzzt-the-days-after.js](../../../source/main/055zzzzt-the-days-after.js) | 51467 |
+| [source/main/055zzzzt-the-days-after.js](../../../source/main/055zzzzt-the-days-after.js) | 54306 |
 | [source/main/055zzzzu-water-food.js](../../../source/main/055zzzzu-water-food.js) | 16567 |
+| [source/main/055zzzzv-bite-night.js](../../../source/main/055zzzzv-bite-night.js) | 18427 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 91499 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 92395 |
