@@ -52,6 +52,23 @@ played one after the other at the hearth in 055zzzzv). Nothing more is needed he
 |---|---|
 | `game/audio/voice/ralena-ptsd/14-ralena-hearth-hum.mp3` | [a tired woman of fifty, humming softly to herself late at night by a fire, lips closed, the same slow tune, no words] mm-mm-mmm… mm-mm… mmm… |
 
+## 7. The chase after Aulinai, and the ravine (055zzzb chase, 055zzz6 friend() and recognition())
+Jessie asked, 23 Dec, for lines Lisuna says while she chases Aulinai. During the chase she says nothing yet; at the
+ravine she has two spoken lines, one for each way of calling her. The Keilan is the voice-over set in
+`tests/keilan-check.cjs`, and all three lines are RIGHT in the sentence checker (`tools/keilan/check.cjs --sentences`).
+Spelled out the way the earlier takes were (a = ah, e = eh, i = ee, o = oh, u = oo; ai = eye; au = ow; th as in thin).
+Eleven v3, Lisuna's voice, one line per generation.
+
+| File | English | Keilan | Text to paste |
+|---|---|---|---|
+| `game/audio/voice/lisuna/lisuna_ravine_whisper_01.mp3` | (Whisper her name.) Aulinai… | Aulinai… | [an eighteen-year-old girl whispering in the dark woods, out of breath, careful, calling a friend who might run] Ow-lee-nye… |
+| `game/audio/voice/lisuna/lisuna_ravine_remember_01.mp3` | You remember. (after Aulinai answers her two taps) | Si orilitha. | [breathless, barely above a whisper, relief and grief breaking through] See oh-ree-lee-thah. |
+| `game/audio/voice/lisuna/lisuna_ravine_wait_01.mp3` | Aulinai, wait. I'm not afraid of you. | Aulinai, tavu! Ne si ma tohutha. | [out of breath, urgent but gentle, trying not to scare her away] Ow-lee-nye, tah-voo! Neh see mah toh-hoo-thah. |
+| `game/audio/voice/lisuna/lisuna_chase_breath_01.mp3` | (running after her, no words) |  | [a teenage girl running hard barefoot through dark woods at night, ragged frightened breathing through the mouth, no words] hah… hah… hh-hah… hah… hh… hah-hah… hah… |
+
+Not hooked up yet. The two ravine lines open their pages (`“You remember.”`, `“Aulinai, wait. …”`), so they can join
+055zzzzy's after-the-table lines; the whisper goes with the choice "Whisper her name."; the breath loops under the chase.
+
 ## 6. Two Steps Out, the night Hesa dies (055zzzzq, docs/scripts/lisuna/later/two-steps-out/)
 Everything in this mission is a caption for now. The Castilian lines below can be recorded once a native speaker has read
 them. The Keilan lines (all of Hesa's, and most of Lisuna's and Tavi's) wait for approved Keilan, so they aren't listed.
