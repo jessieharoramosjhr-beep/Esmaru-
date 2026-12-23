@@ -69,7 +69,7 @@
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 6656 |
-| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 148417 |
+| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 149046 |
 | [tests/lisuna-cinema.cjs](../../../tests/lisuna-cinema.cjs) | 6182 |
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 15798 |
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |
@@ -87,6 +87,7 @@
 | [tests/low-run.cjs](../../../tests/low-run.cjs) | 6609 |
 | [tests/mortal-island.cjs](../../../tests/mortal-island.cjs) | 14340 |
 | [tests/names-belong.cjs](../../../tests/names-belong.cjs) | 5276 |
+| [tests/night-score.cjs](../../../tests/night-score.cjs) | 10645 |
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 9944 |
 | [tests/open-body.cjs](../../../tests/open-body.cjs) | 5194 |
 | [tests/open-days.cjs](../../../tests/open-days.cjs) | 2130 |
