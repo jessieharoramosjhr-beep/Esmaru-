@@ -44,7 +44,11 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - Regressions: `node tests/first-encounter.cjs` PASS (ambush through refuge, founder restored); `SEED=905357006 node
   tests/story.cjs` ALL PASS, no page errors. Without SEED, story.cjs makes a random island: one run had no reachable
   coastal landing, so 052 fell back to the village start and every landing check failed (not this change; run it with
-  SEED).
+  SEED). `ISLAND_SEED=905357006 node tests/supper-skip.cjs` PASS (the Y hold through the supper and the memory, no
+  page errors). `node tests/dev-tools.cjs`: all 26 checks up to the two-day wait PASS (Settings and its Developer tools
+  switch on the pad, the hub, the panel, go-to, the map, the wait to 13:00); stopped during the two-day wait, which
+  takes about 30 minutes under SwiftShader and does not touch this change. Not run this time: eagle-eye, smooth-frame,
+  dragon-tree.
 - Fixed while testing: the resize reload put the replay in the first empty slot (slot 2) instead of 7; the audio woke
   under the pause, and the score (a plain audio element) played on under it; the pad had no focus in Settings inside the act (it now starts on Story; Done, the main button, is at
   the foot of the panel).
