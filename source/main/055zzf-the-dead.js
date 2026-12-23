@@ -230,7 +230,18 @@ const ROT16 = (() => {
       if ((p.claim16 === 'parish' || p.claim16 === 'none') && !p.paid16) a.push({ n: 'Pay for a grave (' + PAUPER + ' coins)', ic: '', fn: () => { if (pay(PAUPER, 'grave')) { p.paid16 = 'player'; STATS.paid++; if (!p.found) bodyFound(p); toast('rot16', 'You paid for ' + p.victim + '’s grave.', 2600); try { if (typeof deed72 === 'function') deed72('grave16', 3, 'You paid to bury ' + p.victim + '.'); } catch (_) {} } } });
     } catch (_) {} return a;
   }, { id: 'lead/rot16:acts', owner: 'lead', order: 99435 });
-  /* save: the body props carry add16/dry16/claim16/paid16 themselves (props save their fields); the dig count rides on town */
+  /* save: 005 rebuilds every body from its place and name alone, so what these systems know about each one rides here and is
+     laid back on it: how far gone, dried, eaten, whose claim, paid for, a mission's dead. Older saves have none of it and
+     the bodies start again from fresh, as they did. The dig count rides on town. */
+  const KEPT = ['add16', 'dry16', 'at16', 'claim16', 'paid16', 'parishAsked16', 'reported16', 'place16', 'eaten72', 'eat16', 'bones16', 'mission16', 'by16'];
+  HH.on('extSave:filter', d => {
+    try { const L = []; for (const p of props) if (p.tid === 'body' && !p.living63) { const o = {}; for (const k of KEPT) if (p[k] !== undefined) o[k] = typeof p[k] === 'number' ? +p[k].toFixed(3) : p[k]; L.push([p.victim, p.x, p.z, o]); } d.rot16 = L; } catch (_) {}
+    return d;
+  }, { id: 'lead/rot16:save', owner: 'lead', order: 180340 });
+  HH.on('extLoad:filter', (r, d) => {
+    try { for (const [n, x, z, o] of d && d.rot16 || []) { const p = props.find(p => p.tid === 'body' && p.victim === n && p.x === x && p.z === z); if (p) for (const k of KEPT) if (o[k] !== undefined) p[k] = o[k]; } } catch (_) {}
+    return r;
+  }, { id: 'lead/rot16:load', owner: 'lead', order: 180340 });
   return { STATS, stageOf, lookOf, look, decay, claimFor, claimed, keilanTake, NAMES, pass, describe, inMission };
 })();
 

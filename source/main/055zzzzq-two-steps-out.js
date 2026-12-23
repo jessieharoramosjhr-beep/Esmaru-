@@ -295,7 +295,7 @@ HH.twoSteps16=(()=>{
     let beat='',age=0,clock=0,queue=[],line=null,lineT=0,talking='',btn=[],was=[],leg0=null,route=[],si=0,cueAt=0,fx=0;
     let work='',workK=0,workHeld=0,shake=0,pick=0,strikeK=-1,dropK=0,liftK=0,faceK=0,tilt=0,settle=0,poleOut=false,slip=0,slipT=0,weedT=0,stillT=0,lampSteps=0,lampAt=0,lampStop=0,men=false,over=false,waking=0,ground=null,crawl=0,quiet=0,looked=0,leaving=false,dark=1,caughtAt=0,door=0,barK=0,helped=false;
     const h={i:0,x:S.x,y:S.y,z:S.z,yaw:0,anim:0,mvf:0,pose:null,k:0},tv={i:0,x:S.x,y:S.y,z:S.z,yaw:0,anim:0,mvf:0,pose:null,k:0},tmp={x:0,y:0,z:0},mid={get x(){return (h.x*1.3+tv.x)/2.3},get y(){return h.y},get z(){return (h.z*1.3+tv.z)/2.3}};
-    const N0={sea:R.sea??SEA+.16};live={sea:N0.sea,state:()=>({beat,age,clock,line:line&&line[1],queue:queue.length,sea:live.sea-SEA,work,workK,used:R.used.slice(),steps:lampSteps,lamp:[lamp.x,lamp.y,lamp.z],song:song&&{n:song.n,stop:!!song.stop},hesa:[h.x,h.y,h.z,h.pose],tavi:[tv.x,tv.y,tv.z,tv.pose,tv.i],si,R:{...R},P:[P.x,P.y,P.z],aim:aim(),part,route:route.length,over,leaving,waking,ground:!!ground,walk:inbound.length,home:homeward.length,way:way.length,talked:R.talked,open:asked>=8,prompt:!!hint.childElementCount,S:[S.x,S.z]}),fast:n=>{fx=n},R};
+    const N0={sea:R.sea??SEA+.16};live={sea:N0.sea,state:()=>({beat,age,clock,line:line&&line[1],queue:queue.length,sea:live.sea-SEA,work,workK,used:R.used.slice(),steps:lampSteps,lamp:[lamp.x,lamp.y,lamp.z],song:song&&{n:song.n,stop:!!song.stop},hesa:[h.x,h.y,h.z,h.pose],tavi:[tv.x,tv.y,tv.z,tv.pose,tv.i],si,R:{pleas:R.pleas,turnedBack:!!R.turnedBack,putDown:R.putDown,falls:R.falls,fails:R.fails},P:[P.x,P.y,P.z],aim:aim(),part,route:route.length,over,leaving,waking,ground:!!ground,walk:inbound.length,home:homeward.length,way:way.length,talked:R.talked,open:asked>=8,still:stillT,prompt:!!hint.childElementCount,S:[S.x,S.z]}),fast:n=>{fx=n},R};
     const sea=v=>{live.sea=R.sea=v};
     const aim=()=>{let b=0,d=1e9;for(let k=0;k<route.length;k++){const q=hypot(route[k].x-P.x,route[k].z-P.z);if(q<d){d=q;b=k}}const q=route[min(route.length-1,b+2)];return q?[q.x,q.z,b]:null};
     // ---------- lines ----------
@@ -463,7 +463,7 @@ HH.twoSteps16=(()=>{
         const lead=max(i,shoreI>0?0:0),far=i<h.i-7;
         if(part==='walk'||part==='best'||part==='name'){
           // They lead. If she gets in front of them they hurry past her, and she gives way.
-          const v=far?0:i>h.i-1?3.5:2.05;leg.pace=part==='name'?.66:i>h.i-1.4?.36:.78;
+          const v=far?0:i>h.i-1?3.5:2.05;easy(leg,part==='name'?.66:i>h.i-1.4?.36:.78);
           step(tv,min(max(lead+4.2,h.i+1.5),gate===si?si+2.4:gate+1.5),asked===2?0:v*1.12,dt);
           step(h,min(lead+2.6,tv.i-1.15,gate),asked===2?0:v,dt);
         }else{h.mvf=max(0,h.mvf-dt*4);tv.mvf=max(0,tv.mvf-dt*4);leg.pace=.6}
@@ -516,7 +516,7 @@ HH.twoSteps16=(()=>{
       },
       // H14, H15
       carry16(dt,leg,i){
-        leg.pace=.64;leg.goal='Get her off the rock';rise(dt,.004,1);
+        easy(leg,.64);leg.goal='Get her off the rock';rise(dt,.004,1);
         if(!song&&!over&&age>2.2)sing({open:true,vol:.62,on(n,last){if(n<3||last)first(last?'song2':'song1')},end(){quiet=.001;men=true}});
         h.pose=men?h.pose:'sing16';h.k=1;turnTo(h,lamp,dt);
         // On the steps the lantern stops. It swings toward the singing. It goes the other way.
@@ -547,7 +547,7 @@ HH.twoSteps16=(()=>{
         }
         slips(dt,leg);
         // Standing in the open too long undoes what Hesa is doing.
-        stillT=hypot(P.vx,P.vz)<.25&&!ground&&d<26&&!men?stillT+dt:max(0,stillT-dt*2);
+        stillT=hypot(P.vx,P.vz)<.25&&hypot(inp.mx,inp.mz)<.1&&!ground&&d<26&&!men?stillT+dt:max(0,stillT-dt*2);
         if(stillT>16||lampSteps>=30&&d<12)return 'seen';
         leg.hint=weedT>.25?'Weed. Ease the stick.':stillT>8?'Someone on the rock will be seen.':quiet?'':'';
       },
@@ -652,13 +652,15 @@ HH.twoSteps16=(()=>{
         if(liftK>=1.6){R.carriedTavi=true;R.left=false;strikeK=-1;enter('carry16')}}
       return;
     }
+    // Half a stick is half the pace. The walk's own curve squares it, which at these speeds is standing still.
+    function easy(leg,base){const raw=min(1,hypot(inp.mx,inp.mz)/(leg.pace||1));leg.pace=min(.99,base/Math.sqrt(max(raw,.3)))}
     function slips(dt,leg){
       if(slipT>0){slipT-=dt;leg.freeze=true;return}
-      const v=hypot(P.vx,P.vz),fast=v>(beat==='carry16'?1.02:3.5)&&(btn.axis??1);
+      const v=hypot(P.vx,P.vz),fast=v>(beat==='carry16'?.8:1.22);   // a full throw of the stick, at the speed each walk allows
       const on=weed(floor(P.x),floor(P.z))&&P.y<SEA+1.2;
       weedT=on&&fast?weedT+dt:max(0,weedT-dt*.7);
       if(weedT>.25&&weedT-dt<=.25)feel(.12,.22,90);
-      if(weedT>(beat==='carry16'?.95:.8)){
+      if(weedT>(beat==='carry16'?1.25:.8)){
         weedT=0;slipT=1.7;P.vx=P.vz=0;once(live.sea>SEA+.4?'splash-entry':'step-water',here,8,.8);feel(.6,.4,260);
         if(beat==='carry16'&&!ground){R.falls++;R.cold+=12}
       }
