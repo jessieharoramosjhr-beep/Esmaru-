@@ -70,12 +70,13 @@ Eleven v3, Lisuna's voice, one line per generation.
 the whisper and the running breath. The two ravine lines open their pages (`“You remember.”`, `“Aulinai, wait. …”`), so they can join
 055zzzzy's after-the-table lines; the whisper goes with the choice "Whisper her name."; the breath loops under the chase.
 
-## 8. Crawling away from the landing (055zzz6 cross()/ship(), to be rebuilt as a crawl)
+## 8. Crawling away from the landing (055zzzzz, the crawl: RECORDED AND HOOKED UP)
 Jessie, 23 Dec: the sneak away is confusing; she should be "literally on the ground, crawling away, scared as hell,
 like she's heard the stories", played with the stick, and "scared, but also a little bit mad... she knows that it
-exists, but she never thought that it would happen to her". The lines run from fear to anger. Her brother and sister
-were taken before she was born, so she says it with *-sen* (I was told); the men in front of her take *-tha* (I see
-it myself): the stories become real in her grammar. All the Keilan is RIGHT in the sentence checker (a first draft, "Keroli, ne hene" for
+exists, but she never thought that it would happen to her". The lines run from fear to anger. Her twin brother and
+sister were taken at twelve (docs/LISUNA.md); she says it with *-sen* (I was told), as a story she grew up with, and the
+men in front of her take *-tha* (I see it myself): the stories become real in her grammar ([G]; whether she saw them
+taken is not written anywhere yet). All the Keilan is RIGHT in the sentence checker (a first draft, "Keroli, ne hene" for
 "Ancestors, hide me", was WRONG and was replaced by "Keroli…"). Eleven v3, Lisuna's voice, one line per generation.
 
 | File | English | Keilan | Text to paste |
@@ -92,7 +93,10 @@ it myself): the stories become real in her grammar. All the Keilan is RIGHT in t
 | `lisuna_crawl_hold_01.mp3` | (a man's voice turns toward her) |  | [holding her breath in terror, then letting it out in a silent shaky rush, no words] mm… … hhhhh… |
 | `lisuna_crawl_rage_01.mp3` | (fear turning to anger) |  | [furious and terrified, a shaking breath out through clenched teeth, swallowing a sob, no words] hhnn… hhh… nnh… |
 
-All in `game/audio/voice/lisuna/`. Not hooked up: the crawl itself is still to be built.
+All in `game/audio/voice/lisuna/`. Jessie's takes arrived on 23 Dec and play in the crawl (055zzzzz,
+docs/LANDING-CRAWL.md), all but `lisuna_crawl_rage_01.mp3`: Jessie couldn't capture it, so it is left out and the rage cue
+carries that moment. If it is recorded later, add it to `FILES` and `LOUD` in 055zzzzz and play it with "They won't take
+me." (`wont`).
 
 ## 6. Two Steps Out, the night Hesa dies (055zzzzq, docs/scripts/lisuna/later/two-steps-out/)
 Everything in this mission is a caption for now. The Castilian lines below can be recorded once a native speaker has read

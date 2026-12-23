@@ -4,6 +4,44 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## The night's score and the crawl from the landing, 23 Dec (tasks #63, #64, #65): BUILT
+- Branch `gameplay/first-light-landing`. Jessie, 22-23 Dec: the sneak away from the landing was confusing; "be on the
+  ground, like, crawling away, like, scared as hell, like she's heard the stories", scared "but also a little bit mad";
+  music for the woods, the boat, the crawl and the run, "scary as hell", built on the Keilan tune, with themes for Lisuna
+  and Aulinai; Ralena's flashback scored to the scene.
+- **The score** (pushed in e353fc5): `055zzzzz1-night-score.js` (MUSICPOOL16, NIGHT16), cues rendered by
+  `tools/music/render-night.py` into `game/audio/music/night/`. Design, research and gaps: `docs/NIGHT-SCORE.md`. Test
+  `tests/night-score.cjs` (PART=woods, PART=memory): PASS, no page errors.
+- **The crawl** (this section's new work): `055zzzzz-landing-crawl.js` (HH.landingCrawl16) replaces the three timed
+  covers (`cross()` in 055zzz6 stays as the fallback when there is no beach site or the trees are under 6 m away).
+  How it plays, research ([S] FM 21-75 low crawl, freezing studies, horn lanterns, the cranequin, the slave raids),
+  games studied, save, tuning and gaps: `docs/LANDING-CRAWL.md`.
+  - Small hooks: `055zzz6` `crawl(resume)` and the 'crawl16' resume; `055zzzb` `travel(..., from)` (the walk home starts
+    where she reached the trees), `travelTo` `noJump`, and `HH.islandNight.leg` / `skipLeg()` from outside the act;
+    `055zzzzx` lists "Crawl to the trees" in The Second Knock and allows its skip.
+  - Sounds: Jessie's ten crawl takes (`game/audio/voice/lisuna/lisuna_crawl_*.mp3`, credits in that folder) and nine
+    CC0 Freesound recordings cut to `game/audio/sfx/night/` (credits there).
+  - Save: leg `crawl16`, `story.crawl16` (both optional; old saves never have them).
+- First person: the probe that found why her hands didn't show (camera ahead of her eyes, arms spread, body on the bare
+  ground under a camera on a rock, a lens that went inside a log) is written up in `docs/LANDING-CRAWL.md`, "Her body in
+  first person". `055zzzb` gained `pinBack16` (the lens back over P) for it, and the crawl now places her body from
+  the lens (`seat()` in 055zzzzz: the actor 0.49 m behind and 0.32 m under it, measured on the rig), so the camera and
+  the body can't part on a slope or a rock. She reaches the trees at the path's end, or within 3 m of it once 80% of
+  the path is behind her (the goal can sit up a bank she can't crawl up).
+- Tests: `tests/landing-crawl.cjs` (new; prints the island seed, `ISLAND_SEED` replays one): PASS on islands 905357006 and 114137314 (a steep bank where the path climbs 8 m), both hands on screen, no page errors.
+  `tests/lisuna-night.cjs` now goes through the crawl (A to get down, then the leg is skipped) where it used to time the
+  three covers: NOT RE-RUN YET after the crawl went in (next step).
+- Known issues and next steps:
+  - The route to the trees is the ravine path back up; where it climbs over something, the HUD's "Path blocked · Y / E
+    to step around" (055zzzb) gets her past, as on the walks. The test bot does the same.
+  - Aulinai's movements ("level up the pale friend's movements"): waiting on Jessie's answer about wordless sounds.
+  - Not tried on a real iPhone.
+  - Next (Jessie, 23 Dec, "doable"): ground adaptation for the crawl rig. Two-bone IK puts her hands and knees on the
+    real ground (planted while she pulls), the body tilts with the slope, the pelvis follows the planted limbs. Jessie's
+    pasted notes on crawl rigs are the brief; see `docs/LANDING-CRAWL.md` once it is written up.
+  - Briefs: `tools/briefs/update-2026-12-23i.json` is written but NOT applied yet (fold the IK in, then apply it and add
+    the README line).
+
 ## The village realism pass and black sand, 23 Dec: UNDER DISCUSSION, NO GAME CODE CHANGED
 - Branches `claude/intelligent-planck-7e918e` and `gameplay/first-light-landing`. Jessie, 23 Dec: level up the Keilan
   village, homes, plants, stones, cliffs, sky, grass, sand, water, light, rotting bodies and animation for realism and the

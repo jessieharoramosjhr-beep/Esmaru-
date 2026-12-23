@@ -43,7 +43,7 @@ HH.story16=(()=>{
   const KEPT={...DAY,foldKnock:true,fold:'kept'},TOLD={...DAY,foldKnock:false,fold:'told',account:'seen'};
   const MEET={told:false,bread:false,knocked:false,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard'};
   const CHAPTERS=[
-    ['The Second Knock',[['supper','The birthday supper'],['supperReply16','Follow Aulinai',B0]]],
+    ['The Second Knock',[['supper','The birthday supper'],['supperReply16','Follow Aulinai',B0],['crawl16','Crawl to the trees',B0]]],
     ['A Light to Come Home To',[['lamp','Reach the homecoming light',N1],['home','Go home to Ralena',{...N1,lamp:'dark'}]]],
     ['The Cliff Watch',[['weaver','Find Asha on the spring path',{...N1,lamp:'dark',trust:false}],
       ['ridge','Reach Ivo below the skyline',{...N1,lamp:'dark',trust:false,cord:'wrist'}]]],
@@ -61,9 +61,10 @@ HH.story16=(()=>{
   const byId=id=>MISSIONS.find(m=>m.id===id)||null;
   const byLeg=leg=>MISSIONS.find(m=>m.leg===(leg||null)||m.also.includes(leg))||null;
   // A skip ends the walk where it would end, so the leg's own arrival code runs. Only legs whose arrival is their ending:
-  // 055zzz6 depart() (lamp, home, weaver, ridge: done(exposed=false)), 055zzzc's walks, and its free stretches, whose
+  // 055zzz6 depart() (lamp, home, weaver, ridge: done(exposed=false)), the crawl from the landing (055zzzzz: done(false) is
+  // reaching the trees), 055zzzc's walks, and its free stretches, whose
   // done(false) is their own meeting (spring, the fold at dusk, home at night, the Castilian).
-  const SKIP=new Set(['lamp','home','weaver','ridge','search','dara','spring','dusk','escort','longway','rescue','night16','treeline','hunt16']);
+  const SKIP=new Set(['crawl16','lamp','home','weaver','ridge','search','dara','spring','dusk','escort','longway','rescue','night16','treeline','hunt16']);
   const TRIES=3;
   // ---------- storage ----------
   const ls={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){note(e);return false}},
