@@ -126,8 +126,16 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   menu offers "restart checkpoint or skip checkpoint if you've failed multiple times… only during missions".
 - New module `055zzzzx-story-replay.js` (HH.story16). Design, research (RDR2 Progress → Story, GTA V Replay Mission and
   its skip after three fails, GTA 6 restart checkpoint), gaps: `docs/STORY-REPLAY.md`.
-  - Settings has a Story button everywhere Settings opens (title, founder's pause, Lisuna's pause): 9 chapters, 17
-    missions of Lisuna's act in story order, named by the act's own goal text.
+  - Settings has a Story button everywhere Settings opens (title, founder's pause, Lisuna's pause): 9 chapters, 18
+    missions of Lisuna's act in story order (the crawl, Crawl to the trees, is the 18th), named by the act's own goal
+    text.
+  - LOCKED UNTIL PLAYED (task #61; Jessie, 23 Dec: "Locked until you've played"): a mission opens once her own story
+    reaches it (the supper at the act's start, the rest at their checkpoints through `HH.shore18.nightSave`). A replay
+    opens nothing. A locked mission is a dim dashed button reading "Locked" with no name (no spoilers), and the pad
+    skips it. Stories from before the lock are read once from slots 1-6 (in her act: up to its leg; act over: all).
+    Kept in `localStorage` `hh_story16_played`; `HH.story16.played(id)` / `mark(id)`. The `.btn` fade-in animation
+    overrides inline opacity, so the dimming is by colour and border. Tests: `tests/story-replay.cjs` PASS (4 open, 14
+    locked, a replay opens nothing); `tests/lisuna-night.cjs` asserts each leg it reaches is open (not yet run).
   - A replay runs in hidden slot 7 (SLOTS stays 6) on a new island, staged with `HH.firstNight.stage` the way the tests
     stage legs. `firstEmpty` answers 7 only while a replay starts (startCampaign70, and 005's startGame gate after
     009's resize reload). `hh_last` is put back after every slot-7 write; the player's slots and save points are never

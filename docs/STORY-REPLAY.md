@@ -72,6 +72,21 @@ Tags: **[S]** sourced, **[G]** a game decision drawn from the sourced facts.
 - **Mission complete:** a replay ends at the next mission's checkpoint or at the act's end, with Play it again and
   Leave the replay.
 
+## Locked until played (23 Dec)
+- Jessie, 23 Dec, answering the open question below: "Locked until you've played".
+- A mission opens in the list once her own story has reached it: the supper when her act starts, every other mission
+  at its checkpoint (`HH.shore18.nightSave`). A replay opens nothing, and her later days open nothing new.
+- [G] A locked mission shows as a greyed button that reads "Locked", with no name, so the list spoils nothing (a name
+  such as "Survive the Pale One" would). The pad skips it.
+- Stories played before the lock: the first time the list is needed, each of the player's own slots is read once.
+  - A slot in the middle of her act opens every mission up to its leg, in list order.
+  - A slot whose act is over opens them all.
+  - [G] Gap: a slot only says where the story stands, not which branch it took, so a branch it never took may open too
+    (for example Meet Asha at the spring for a story that told).
+- Kept in `localStorage` `hh_story16_played` (`{missionId: 1}`), apart from the world saves; nothing is added to them.
+- Tests: `tests/story-replay.cjs` (a slot at the lamp opens the supper to the lamp, 14 of 18 locked, a replay opens nothing),
+  `tests/lisuna-night.cjs` (her own story opens each mission it reaches).
+
 ## Gaps and what is not in it yet
 - Mateo's story (the First Light landing), Two Steps Out and Lisuna's later days are not in the list, and the
   checkpoint buttons do not show there. Their missions start in other ways (`HH.whoWakes16`, the founder's world).
@@ -81,5 +96,5 @@ Tags: **[S]** sourced, **[G]** a game decision drawn from the sourced facts.
 - No source says how many tries a skip should wait for in a story game like this one. Three is GTA V's number.
 - A replay uses a new random island, like a new Story does. A seed with no reachable landing fails the same way a new
   Story would.
-- Open question for Jessie: should missions a player has not reached yet be locked? For now every mission is open,
-  which suits testing.
+- Locking (asked, answered): see "Locked until played" above. Testing a mission no story has reached now needs a
+  story that reaches it (or `HH.story16.mark(id)` in a test).

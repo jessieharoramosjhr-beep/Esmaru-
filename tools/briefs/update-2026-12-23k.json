@@ -1,0 +1,50 @@
+{
+  "label": "E S M A R U   /   23 DECEMBER 2026   •   STORY MISSIONS LOCKED UNTIL PLAYED",
+  "footer": "Current direction   /   Earlier editions follow for reference",
+  "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+  "briefs": {
+    "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+      "title": "Settings → Story: locked until played",
+      "sections": [
+        [
+          "What Jessie asked",
+          "23 Dec, on the Story list in Settings: \"Locked until you've played\"."
+        ],
+        [
+          "How it works",
+          "A mission opens in the list once the player's own story has reached it: the supper when her act starts, every other mission when its checkpoint is saved. A replay opens nothing. A locked mission shows as a dim, dashed button reading \"Locked\" with no name, so the list spoils nothing; the pad skips it."
+        ],
+        [
+          "Stories played before",
+          "The first time the list is needed, the player's own slots are read once: a story in the middle of her act opens every mission up to where it stands; a finished act opens them all."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "Settings → Story: locked until played",
+      "sections": [
+        [
+          "Module",
+          "055zzzzx-story-replay.js (HH.story16): played(id), mark(id); localStorage hh_story16_played {missionId: 1}, apart from the world saves. Marked on the act's start (HH.firstNight.play) and on each checkpoint (HH.shore18.nightSave), never in the replay slot."
+        ],
+        [
+          "Look",
+          "The game's .btn fade-in animation overrides an inline opacity, so a locked button is dimmed by its colour and a dashed border."
+        ],
+        [
+          "Tests",
+          "tests/story-replay.cjs: a slot at the lamp opens the supper to the lamp, 14 of 18 locked, and the replay opens nothing (PASS). tests/lisuna-night.cjs checks that each leg her own story reaches opens its mission."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+      "title": "Settings → Story: locked until played",
+      "images": [
+        [
+          "qa/story-replay/story-list-locked.png",
+          "The Story list: the missions played so far, then the locked ones, dim and nameless"
+        ]
+      ]
+    }
+  }
+}

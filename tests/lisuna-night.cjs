@@ -124,9 +124,13 @@ const server=http.createServer((req,res)=>{
     const hands=name=>require('./hands-pad.cjs')(page,ev,name);
     if(!fixture)await page.waitForSelector('#lisunaNight nav button',{timeout:360000});
     console.log(fixture?'Search fixture loaded':'Supper loaded');if(!fixture)await shot('supper');assert.equal(await ev('HH.lisuna.error'),null);
+    if(!fixture)assert.equal(await ev("HH.story16.played('supper')"),true,'the supper opens in Settings → Story once her story starts');
     // Quiet near the watch. Half stick for a companion, full stick to leave them behind.
     const travel=async (id,quiet=false,o={})=>{
       assert.equal(await ev('HH.shore18.state().lisuna.leg'),id);
+      // Her own story opens each mission it reaches in Settings → Story (055zzzzx; Jessie: "Locked until you've played").
+      const mid=await ev(`(HH.story16.missions.find(m=>m.leg===${JSON.stringify(id)}||m.also.includes(${JSON.stringify(id)}))||{}).id||''`);
+      if(mid)assert.equal(await ev(`HH.story16.played(${JSON.stringify(mid)})`),true,'her own story opens '+mid+' in Settings → Story');
       assert.equal(await ev('playerDNA().castId'),'orig.lisuna');
       const low=quiet||o.slow;
       if(low&&!await ev('CB.crouch'))await press(pad.B);
