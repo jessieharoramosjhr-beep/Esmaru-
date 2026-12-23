@@ -84,15 +84,21 @@ Tags: **[S]** sourced, **[G]** a game decision drawn from the sourced facts.
   - [G] Gap: a slot only says where the story stands, not which branch it took, so a branch it never took may open too
     (for example Meet Asha at the spring for a story that told).
 - Kept in `localStorage` `hh_story16_played` (`{missionId: 1}`), apart from the world saves; nothing is added to them.
-- Tests: `tests/story-replay.cjs` (a slot at the lamp opens the supper to the lamp, 14 of 18 locked, a replay opens nothing),
+- Tests: `tests/story-replay.cjs` (a slot at the lamp opens the supper to the lamp, 17 of 21 locked, a replay opens nothing),
   `tests/lisuna-night.cjs` (her own story opens each mission it reaches).
 
 ## Gaps and what is not in it yet
 - Mateo's story (the First Light landing), Two Steps Out and Lisuna's later days are not in the list, and the
   checkpoint buttons do not show there. Their missions start in other ways (`HH.whoWakes16`, the founder's world).
   They need their own staging before they can be listed.
-- The first encounter's flight, homeward and escape legs are not listed. They have never been started from a stage, so
-  they are reached by playing on from Survive the Pale One.
+- Listed since 23 Dec (task #62, Jessie: "yes all story missions"): the first encounter's own walks after the fight,
+  Find somewhere safe (flight, under The Third Day), and a new chapter, The Third Night: Return to Ralena (homeward)
+  and Leave the village unseen (escape). 055zzzg resumes each from its checkpoint; its defaults stand in for the
+  fight's outcome (she has the knife, one wound). Leaving the village is a sneak: standing up near Ralena is seen in
+  about a second, so a player crouches at once. `tests/story-replay-more.cjs` replays all three on the pad (each walk
+  ended where it would end, then Mission complete): PASS.
+- Still not listed: Mateo's chapter (A Place at the Fire), Two Steps Out and her later days. They start in other ways
+  (the act's result into the landing, `HH.whoWakes16`); see the plan below.
 - No source says how many tries a skip should wait for in a story game like this one. Three is GTA V's number.
 - A replay uses a new random island, like a new Story does. A seed with no reachable landing fails the same way a new
   Story would.
