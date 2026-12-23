@@ -26,7 +26,7 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 74728 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 76825 |
 | [docs/HANDS.md](../../HANDS.md) | 4701 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
@@ -35,7 +35,7 @@
 | [docs/KEILAN-CHECKER.md](../../KEILAN-CHECKER.md) | 7750 |
 | [docs/KEILAN-DICTIONARY.md](../../KEILAN-DICTIONARY.md) | 21928 |
 | [docs/KILL-MEMORY.md](../../KILL-MEMORY.md) | 9614 |
-| [docs/LANDING-CRAWL.md](../../LANDING-CRAWL.md) | 22830 |
+| [docs/LANDING-CRAWL.md](../../LANDING-CRAWL.md) | 23343 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
 | [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 25448 |
 | [docs/LISUNA-FIRST-NIGHT.md](../../LISUNA-FIRST-NIGHT.md) | 11626 |
@@ -48,6 +48,7 @@
 | [docs/LISUNA.md](../../LISUNA.md) | 9414 |
 | [docs/MATEO.md](../../MATEO.md) | 21860 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
+| [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |
 | [docs/PALE-BITE.md](../../PALE-BITE.md) | 15340 |
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |

@@ -277,6 +277,11 @@
 | [qa/lisuna/surf.png](../../../qa/lisuna/surf.png) | 735477 |
 | [qa/lisuna/warning.png](../../../qa/lisuna/warning.png) | 556071 |
 | [qa/lisuna/watch.png](../../../qa/lisuna/watch.png) | 733439 |
+| [qa/night-eyes/1-crawl.png](../../../qa/night-eyes/1-crawl.png) | 757058 |
+| [qa/night-eyes/2-called.png](../../../qa/night-eyes/2-called.png) | 769177 |
+| [qa/night-eyes/3-caught.png](../../../qa/night-eyes/3-caught.png) | 723399 |
+| [qa/night-eyes/4-trees-sitting-up.png](../../../qa/night-eyes/4-trees-sitting-up.png) | 664942 |
+| [qa/night-eyes/5-twig.png](../../../qa/night-eyes/5-twig.png) | 774440 |
 | [qa/night-score/memory-hearth.png](../../../qa/night-score/memory-hearth.png) | 501914 |
 | [qa/night-score/memory-letgo.png](../../../qa/night-score/memory-letgo.png) | 657450 |
 | [qa/night-score/spectrograms.png](../../../qa/night-score/spectrograms.png) | 1176818 |
