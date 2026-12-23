@@ -1,0 +1,112 @@
+{
+  "label": "E S M A R U   /   23 DECEMBER 2026   •   WATER AND WILD FOOD",
+  "footer": "Current direction   /   Earlier editions follow for reference",
+  "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+  "briefs": {
+    "Esmaru-v1.10-Game-Bible.docx": {
+      "title": "Water and wild food",
+      "sections": [
+        [
+          "What Jessie approved",
+          "Lisuna gets thirsty and drinks at the spring. She can gather wild food or steal from the shore party, and day two's evening gets a meal."
+        ],
+        [
+          "Thirst",
+          "Her body now runs short of water as well as food: faster when she runs or herds, and faster in the heat. Thirsty, then parched (she tires sooner), then dry (much sooner). Meals, Oren's milk and Ralena's water jar help; the spring fixes it."
+        ],
+        [
+          "Wild food",
+          "She can dig bracken root, which is only food once Mother roasts it, and pick Canary palm dates in their season. Each plant gives once a day."
+        ],
+        [
+          "The sailors' biscuit",
+          "The water party's bundle now holds a ship's biscuit. Very hungry, she eats it on the way, and it leaves her thirstier. Otherwise she takes it home, and Mother breaks it into the pot without a word: “Don't bring their bread into this house again.”"
+        ],
+        [
+          "The supper",
+          "Day two's supper was already told on the third morning, from her hunting. Now the fern root, the dates and the biscuit go into it as well."
+        ]
+      ],
+      "closing": "Design and research: docs/WATER-FOOD.md."
+    },
+    "Esmaru-v1.10-Reference-Art-Brief.docx": {
+      "title": "Water and wild food",
+      "sections": [
+        [
+          "Poses",
+          "In first person she leans forward and down to drink or dig, and comes back up. No new models: the spring, bracken and palms are the ones already in the world."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+      "title": "Water and wild food",
+      "sections": [
+        [
+          "Y",
+          "Y at the spring drinks. Y at bracken digs the root (about four seconds). Y at a palm picks dates in season. Not while the Castilian water party is at the spring."
+        ],
+        [
+          "Thirst",
+          "Parched lowers the stamina ceiling to 85%; dry to 65%, with a slower refill."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Language-Brief.pdf": {
+      "title": "Water and wild food",
+      "sections": [
+        [
+          "Ralena",
+          "“Ela ithe, kivo.” Drink water, child. She says it when Lisuna comes to the quern parched, on the pattern of Oren's “Roluu ithe” (drink the milk). Checked with tools/keilan/check.cjs."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Music-Brief.pdf": {
+      "title": "Water and wild food",
+      "sections": [
+        [
+          "Sound",
+          "Water scooped by hand at the spring and soil dug for the root, from sounds already in the game (water-hand, step-mud)."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "Water and wild food",
+      "sections": [
+        [
+          "Module",
+          "055zzzzu-water-food.js (HH.waterFood16). It wraps 055zzzx meal, pass and offer; 055zzzy supper; it hooks 055zzzp, 055zzzt and 055zzzzr."
+        ],
+        [
+          "Save",
+          "prep16.body16.water and prep16.food16, both optional; old saves start a little thirsty."
+        ],
+        [
+          "Test",
+          "PART=drink in tests/lisuna-cinema-play.cjs on the virtual Xbox pad, seed 905357006."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Mainland-Peoples-Brief.pdf": {
+      "title": "Water and wild food",
+      "sections": [
+        [
+          "Castilians",
+          "The shore party came for the spring's water. Their bundle holds a ship's biscuit, the sailors' staple; a Keilan girl can steal it."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+      "title": "Water and wild food",
+      "images": [
+        [
+          "qa/lisuna-cinema/drink-bundle.png",
+          "The water party's bundle: “Take a ship's biscuit”"
+        ],
+        [
+          "qa/lisuna-cinema/drink-spring.png",
+          "Parched, she kneels to drink at the spring"
+        ]
+      ]
+    }
+  }
+}

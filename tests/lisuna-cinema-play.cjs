@@ -11,6 +11,8 @@
 //   PART=afternoon: the free afternoon wakes up (055zzzzp): the village moves around her on the pad; Mother at the quern,
 //     Oren at the fold wall, Dara at her door with the knot on her post, Asha grinding at her door, the spring heard.
 //   PART=heard: whistles heard everywhere (055zzzzs): the village looks up; the ship watch hears her on the cliff.
+//   PART=drink: water and wild food (055zzzzu): parched, she takes the sailors' biscuit, drinks at the spring, digs fern
+//     root and picks dates (in season); the supper on the third morning has what she brought.
 //   PART=sway: her body in first person (055zzzzr): weak, the head rush on setting off and up from a crouch, breath and
 //     sway while she gets her breath back after a run; still when rested; no rush when fed.
 //   PART=hold: Dara's door. Say "He asked for you" and the camera cuts to Dara and holds on her (a reaction hold).
@@ -132,10 +134,11 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='save')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='body')kept.prep16={leg:'spring',tod:.12,body16:{fuel:-1200,ate:{},day:2,said:'',spent:0}};
     if(PART==='heard')kept.prep16={leg:'spring',tod:.3};
+    if(PART==='drink')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}},body16:{fuel:300,water:1.3,ate:{},day:2,said:'',spent:0}};
     if(PART==='sway')kept.prep16={leg:'spring',tod:.3,body16:{fuel:-1300,ate:{},day:2,said:'',spent:0}};
     if(PART==='whistle')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
-    const leg={save:'spring',perf:'spring',unravel:'spring',rot:'spring',eye:'spring',stones:'spring',dream:'spring',afternoon:'spring',sway:'spring',heard:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara',ash:'search',jar:'longway'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:PART==='jar'?{...kept,waterLeft:100}:PART==='ash'?{...base}:kept;
+    const leg={save:'spring',perf:'spring',unravel:'spring',rot:'spring',eye:'spring',stones:'spring',dream:'spring',afternoon:'spring',sway:'spring',heard:'spring',drink:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara',ash:'search',jar:'longway'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:PART==='jar'?{...kept,waterLeft:100}:PART==='ash'?{...base}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -351,7 +354,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='save'||PART==='perf'||PART==='dream'||PART==='afternoon'||PART==='sway'||PART==='heard'||PART==='unravel'||PART==='rot'||PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
+    if(PART==='save'||PART==='perf'||PART==='dream'||PART==='afternoon'||PART==='sway'||PART==='heard'||PART==='drink'||PART==='unravel'||PART==='rot'||PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
       const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
       const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
       await page.waitForTimeout(700);
@@ -700,6 +703,71 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await look('Asha Wren','afternoon-asha',2.6,.5,true);
         const errs=await J('HH.village16.M.err');assert.equal(errs,'');
         console.log('PASS free afternoon: the village moves, Mother grinds, Oren at his wall, Dara at her door, Asha at hers, the spring');
+      }else if(PART==='drink'){
+        // Water and wild food (055zzzzu). She starts parched (1.3 L short) and fed. The water party's bundle: the biscuit.
+        // The spring: kneel and drink. A bracken root dug, once per plant. Dates if they are in season. The supper.
+        const Wt=async()=>J('HH.waterFood16.trace()'),hint=()=>page.locator('#obj837 p').innerText();
+        await page.waitForFunction(()=>__fix111.ev('HH.waterFood16.trace().plants>0'),null,{timeout:30000});
+        let w=await Wt();console.log('start',JSON.stringify(w));
+        assert.equal(w.err,'');assert.equal(w.stage,'parched');
+        await ev('P.stam=100');await page.waitForTimeout(500);
+        const low=await ev('P.stam');console.log('parched stamina',low);assert.ok(low<=85.01,'parched: the stamina ceiling falls');
+        // The bundle, as PART=water reaches it.
+        await plan(/Shadow the men/);
+        if(!await ev('CB.crouch'))await press(pad.B);
+        await near('(()=>{const L=HH.lisunaDays.live().L,r=HH.shore18.state().route;let i=r.length-1;while(i>0&&Math.hypot(r[i].x-L.spring.x,r[i].z-L.spring.z)>.8)i--;return r[i-4]})()');
+        await page.waitForTimeout(8500);
+        await press(pad.Y);await page.waitForSelector('#lisunaNight nav button',{timeout:7000});
+        assert.match(await title(),/One hand free/);
+        const chose=()=>page.locator('#lisunaNight [aria-current=true]').innerText();
+        for(let i=0;i<7&&!/biscuit/.test(await chose());i++)await press(pad.DOWN);
+        assert.match(await chose(),/biscuit/,'the biscuit is in the bundle');await shot('drink-bundle');await press(pad.A);
+        await page.waitForTimeout(800);
+        w=await Wt();console.log('took',w.biscuit,JSON.stringify(w.food));
+        assert.equal(w.food.biscuit,1);assert.equal(w.biscuit,'kept','fed, she keeps it for home');
+        if(await ev('CB.crouch'))await press(pad.B);
+        // The spring.
+        await near(live+'.L.spring');await page.waitForTimeout(700);console.log('well',await J('(()=>{const w=HH.shore18.state().route.at(-1),L=HH.lisunaDays.live().L;return [+Math.hypot(w.x-L.spring.x,w.z-L.spring.z).toFixed(1)]})()'));
+        let said=await hint();console.log('at the spring:',said);assert.match(said,/Drink at the spring/);
+        await press(pad.Y);await page.waitForTimeout(1300);
+        w=await Wt();console.log('drinking',w.act,w.lens,w.scoops);
+        assert.equal(w.act,'drink');assert.ok(w.lens>.5,'she kneels: the view goes down to the water');
+        await shot('drink-spring');
+        await page.waitForFunction(()=>__fix111.ev('HH.waterFood16.trace().drinks>=1'),null,{timeout:9000});
+        w=await Wt();console.log('drank',JSON.stringify({water:w.water,stage:w.stage,scoops:w.scoops,sound:w.sound}));
+        assert.ok(w.water<=.06,'she drank her fill');assert.ok(w.scoops>=2);assert.equal(w.stage,'');
+        await ev('P.stam=100');await page.waitForTimeout(500);
+        assert.ok(await ev('P.stam')>95,'watered, her full stamina comes back');
+        // Fern root: the nearest bracken in the field, from 1.1 m, facing it.
+        const by=kind=>`(()=>{let b=null,bd=1e9;const L=HH.lisunaDays.live().L;
+          for(const q of floraPlan90()){if(${kind==='palm'?"q.kind!=='palm'":"q.kind!=='bracken'"}||Math.hypot(q.x-L.start.x,q.z-L.start.z)>250)continue;
+            const d=Math.hypot(q.x-P.x,q.z-P.z);if(d<bd){bd=d;b=q}}
+          ${kind==='palm'?"for(const t of treeCanopies){if(t.felled||t._fell||t.sp!=='palm119'||Math.hypot(t.x-L.start.x,t.z-L.start.z)>250)continue;const d=Math.hypot(t.x-P.x,t.z-P.z);if(d<bd){bd=d;b=t}}":''}
+          if(!b)return null;const gy0=c117Gy(b.x,b.z);
+          for(const r of [1.1,1.4,.9])for(let k=0;k<12;k++){const a=k*Math.PI/6,x=b.x+Math.sin(a)*r,z=b.z+Math.cos(a)*r,y=c117Gy(x,z);
+            if(Math.abs(y-gy0)<1&&!coll(x,y+.05,z,P.hw,P.h)&&!waterAt(x,y,z)){P.x=x;P.y=y;P.z=z;P.vx=P.vz=0;P.yaw=c117Yaw(b.x-x,b.z-z);P.pitch=-.45;return [+bd.toFixed(1),r,k,b.sp||b.kind]}}return null})()`;
+        console.log('bracken',await J(by('bracken')));await page.waitForTimeout(700);
+        said=await hint();console.log('at the bracken:',said);assert.match(said,/Dig the bracken root/);
+        await press(pad.Y);await page.waitForTimeout(1600);
+        w=await Wt();assert.equal(w.act,'dig');await ev('P.pitch=-.18');await shot('dig-fern');
+        await page.waitForFunction(()=>__fix111.ev('HH.waterFood16.trace().food.fern>=1'),null,{timeout:8000});
+        await page.waitForTimeout(600);said=await hint();console.log('after digging:',said);
+        assert.match(said,/Raw it would make me sick|dug this one already/);
+        // Dates, if they are ripe.
+        console.log('palm',await J(by('palm')));await page.waitForTimeout(700);
+        w=await Wt();said=await hint();console.log('at the palm:',said,'ripe',w.ripe,'season',await J('WEB16.state().season'));
+        if(w.ripe){assert.match(said,/Pick dates|fallen dates/);await press(pad.Y);await page.waitForTimeout(500);assert.equal((await Wt()).food.dates,1)}
+        else assert.match(said,/green and hard/);
+        // Work makes her thirsty again.
+        const before=(await Wt()).water;
+        await page.keyboard.down('ShiftLeft');await pad.axis(page,1,-1);await pad.axis(page,0,.35);await page.waitForTimeout(7000);
+        await pad.axis(page,1,0);await pad.axis(page,0,0);await page.keyboard.up('ShiftLeft');
+        w=await Wt();console.log('after running',before,'->',w.water,'temp',w.temp);
+        assert.ok(w.water>before,'running costs water');
+        // The supper on the third morning (055zzzy), with what she brought home.
+        const morning=await ev('HH.openHunt16.supper('+prep+')');console.log('third morning:',morning);
+        assert.match(morning,/fern root/);assert.match(morning,/Castilian biscuit/);
+        console.log('PASS water and wild food: parched, the biscuit, the spring, fern root, the supper');
       }else if(PART==='heard'){
         // Whistles heard everywhere (055zzzzs). By the houses at noon: the Keilan in the open look up toward her. On the
         // cliff watch: low, the man at the rail looks up and she keeps still; standing, he sees her.
