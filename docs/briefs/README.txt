@@ -39,3 +39,8 @@ with tools/briefs/lead_page.py).
 
 23 December update (4): the second night. Every brief now opens with a fourth 23 December page, "The second night"
 (the bite comes back as a dream; at home Lisuna wakes to Ralena humming at the hearth; tools/briefs/update-2026-12-23d.json).
+
+23 December update (6): story replay and the mission pause. Every brief now opens with a 23 December page, "Story replay
+and the mission pause" (Settings → Story replays Lisuna's missions in a hidden seventh world; her act gets a pause with
+Restart checkpoint and, after three tries, Skip checkpoint; tools/briefs/update-2026-12-23f.json). Update (5),
+tools/briefs/update-2026-12-23e.json (Two Steps Out and the hands), is written but not yet applied to the briefs.

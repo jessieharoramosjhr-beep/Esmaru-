@@ -4,6 +4,51 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Story replay and the mission pause, 23 Dec (tasks #58 and #59): BUILT
+- Branch `gameplay/first-light-landing`. Jessie, 23 Dec: Settings → Story lists the chapters and missions so any can be
+  replayed "for fun (it won't give them new stats…) but also to test the missions easier"; and in a mission the pause
+  menu offers "restart checkpoint or skip checkpoint if you've failed multiple times… only during missions".
+- New module `055zzzzx-story-replay.js` (HH.story16). Design, research (RDR2 Progress → Story, GTA V Replay Mission and
+  its skip after three fails, GTA 6 restart checkpoint), gaps: `docs/STORY-REPLAY.md`.
+  - Settings has a Story button everywhere Settings opens (title, founder's pause, Lisuna's pause): 9 chapters, 17
+    missions of Lisuna's act in story order, named by the act's own goal text.
+  - A replay runs in hidden slot 7 (SLOTS stays 6) on a new island, staged with `HH.firstNight.stage` the way the tests
+    stage legs. `firstEmpty` answers 7 only while a replay starts (startCampaign70, and 005's startGame gate after
+    009's resize reload). `hh_last` is put back after every slot-7 write; the player's slots and save points are never
+    written. Leave wipes every slot-7 key (save, `_auto`, `_pt*`, shots, meta, points, autos, `hh_story16[7]`).
+  - Her act had no pause (Start and Escape did nothing). Now Start, Escape, or a round button on coarse pointers opens
+    `#pause16` inside `#secondKnock`: Resume, Restart checkpoint (mission only), Skip checkpoint (after 3 tries at the
+    same checkpoint; a try is a "Mission failed" scene or a Restart; only on the walks in `SKIP`), Settings, Save and go
+    to title (replay: Leave the replay). Frozen while open: the act's poll is not called (`lisunaOpening.poll` is now an
+    accessor), `AC` is held suspended (sound players call `audioInit()` from timers, so the menu tick re-suspends), and
+    the `<audio>` elements her act started (the 055zzz6 score, islandMix16 beds) are paused until Resume
+    (`HTMLMediaElement.prototype.play` is wrapped to track them, only during her act).
+  - Restart: `slotKey(n)+'_cp16'` is copied at act start and at each new checkpoint leg; Restart writes it back and
+    reloads through `hh_auto`. Skip: 055zzzb's new `skipLeg()` ends the walk the way an unseen arrival does, so the
+    leg's own arrival scene and choices still play.
+  - A replay ends at the next checkpoint outside the mission (escort includes longway) or at the act's end: Mission
+    complete, Play it again (back to `slotKey(7)+'_start16'`) or Leave the replay.
+  - Later days (whoWakes16) get the pause without the two mission buttons.
+- Not in it yet (said plainly to Jessie, not built): Mateo / First Light, Two Steps Out, later16, flight / homeward /
+  escape legs are not listed and get no Restart/Skip.
+- Open question for Jessie: should missions a player hasn't reached be locked? For now they are open to everyone (for
+  testing), always in the hidden slot.
+- Test: `node tests/story-replay.cjs` PASS, no page errors: title → Settings → Story on the pad (9 chapters, 17
+  missions), Reach the homecoming light in slot 7 with the player's save, `hh_last` and world entry unchanged, Start
+  pauses (no Skip yet, she does not move, audio suspended), Settings and Story inside her act (Replaying now) and back,
+  Restart (tries 1), Skip after 3 → the Kaisola lamp scene, "Pinch out the wick" → Mission complete, Leave → title, no
+  slot-7 keys left. Shots: `qa/story-replay/*.png`.
+- Briefs: `tools/briefs/update-2026-12-23f.json` applied to all 8 (README line (6)). The other session's
+  `update-2026-12-23e.json` (Two Steps Out and the hands) is committed but not applied; running it later puts its
+  page in front of this one (lead_page.py only checks the first page, so do not run 23f again).
+- Regressions: `node tests/first-encounter.cjs` PASS (ambush through refuge, founder restored); `SEED=905357006 node
+  tests/story.cjs` ALL PASS, no page errors. Without SEED, story.cjs makes a random island: one run had no reachable
+  coastal landing, so 052 fell back to the village start and every landing check failed (not this change; run it with
+  SEED).
+- Fixed while testing: the resize reload put the replay in the first empty slot (slot 2) instead of 7; the audio woke
+  under the pause, and the score (a plain audio element) played on under it; the pad had no focus in Settings inside the act (it now starts on Story; Done, the main button, is at
+  the foot of the panel).
+
 ## The birthday supper's voices, 22 Dec: FILES COMING IN, NOT WIRED
 - In: Lisuna, 20 takes (`game/audio/voice/lisuna/lisuna_supper_01..20.mp3`, notes in its CREDITS.md). Ralena, 13 takes
   (`game/audio/voice/ralena-ptsd/ralena_supper_01..12.mp3` and `ralena_breath_after_01.mp3`, notes in its README.md).
