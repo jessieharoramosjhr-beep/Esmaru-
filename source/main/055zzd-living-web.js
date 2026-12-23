@@ -228,7 +228,7 @@
     if (!nx && !nz) { const I = typeof isl119 === 'function' ? isl119() : { cx: SX / 2, cz: SZ / 2 }; const ox = x - I.cx, oz = z - I.cz, l = Math.hypot(ox, oz) || 1; nx = ox / l; nz = oz / l; }
     const nw = Math.max(0, (nx * -.7071 + nz * -.7071)), se = Math.max(0, (nx * .7071 + nz * .7071) * .7 + (nx * .5 + nz * .866) * .3);
     const h = W.swellNW * (.25 + nw * .95) + W.swellSE * (.3 + se * .7);
-    return clamp(h * (1 - .32 * (typeof shell119 === "function" ? shell119(x,z) : 0)), 0, 1.6);
+    return clamp(h * (1 - .32 * (typeof lee119 === "function" ? lee119(x,z) : 0)), 0, 1.6);
   }
   function seaWord(h) { return h > 1 ? 'huge' : h > .7 ? 'heavy' : h > .45 ? 'rough' : h > .25 ? 'moderate' : 'calm'; }
 

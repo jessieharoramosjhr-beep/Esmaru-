@@ -503,7 +503,7 @@ HH.on('drawProps:gate',function(){if(!IB.ext||!PF.L)return;
 },{id:'drawProps@v105:instances',owner:'codex',stage:'drawProps#instances105'});
 const PF={L:null};
 /* ---------- ground decoration: one coloured mesh per chunk ---------- */
-const DECO_COL={grass:[.28,.43,.16],rock:[[.31,.32,.30],[.43,.43,.39],[.53,.51,.45]],flower:[[.88,.43,.59],[.96,.78,.29],[.86,.82,.68]]};
+const DECO_COL={grass:[.28,.43,.16],rock:[[.18,.176,.17],[.225,.215,.203],[.275,.25,.215]]/* basalt (23 Dec 2026): they were pale greys, white on black sand; 055zzzzz1 gives them the rock's surface */,flower:[[.88,.43,.59],[.96,.78,.29],[.86,.82,.68]]};
 let progV=null;function vProg(){if(progV)return progV;progV=mkProg(`attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;attribute float aW;uniform mat4 uVP;uniform vec3 uCam;uniform float uTime,uWind;varying float vS,vD;varying vec3 vC;
 void main(){vec3 p=aPos;float h=clamp(fract(p.y)*2.6,0.,1.)*aW;float sw=sin(uTime*1.8+p.x*.55+p.z*.37)+.45*sin(uTime*3.1+p.x*1.3-p.z*.8);p.x+=sw*h*.07*uWind;p.z+=sw*h*.045*uWind;gl_Position=uVP*vec4(p,1.);vec3 n=normalize(aNor);vS=clamp(.72+.28*n.y+.06*n.x,.45,1.);vD=length(aPos-uCam);vC=aCol;}`,
 `precision mediump float;uniform vec3 uSkyCol;uniform float uSkyLevel,uAmb,uSunF;varying float vS,vD;varying vec3 vC;${FOGF}

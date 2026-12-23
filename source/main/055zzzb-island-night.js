@@ -376,7 +376,7 @@ HH.islandNight=(()=>{
     function delta(){
       const now=performance.now(),dt=Math.min(.12,(now-last)/1000);last=now;time+=dt;beat+=dt;
       if(mode==='coast')seaTime+=dt;
-      seaBed.vol=(mode==='home'?0:mode==='coast'?.62:.49)*(1-.28*shell119(beach.x,beach.z));
+      seaBed.vol=(mode==='home'?0:mode==='coast'?.62:.49)*(1-.28*lee119(beach.x,beach.z));
       mix.tick(dt,mode!=='chase'&&beat<speech);
       return dt;
     }

@@ -792,7 +792,8 @@ const SEAF={m:null};function seaFloor(){} /* 1.10.2: replaced; the working versi
    1. Edge smoothing (the offscreen picture has no built in antialiasing).
    2. Tilt shift in the town view: the top and bottom of the screen blur as you zoom out, so the town looks like a
       model (Settings: Tilt shift, off, light or strong).
-   3. Soft contact shadows: corners, the foot of every wall and the ground under eaves darken (High detail only).
+   3. Soft contact shadows: corners, the foot of every wall and the ground under eaves darken (High detail only). Within 26 m:
+      farther off they were a pixel or two wide and drew a black pen line round every leaf and ledge (fix, 23 Dec 2026).
    4. Glow round fires, lanterns and lit windows at night.
    5. Distance haze in the colour of the sky, and a seasonal grade: green grey spring, dusty summer, rusty autumn,
       cold blue winter, a little bluer at night. A faint film grain on top.
@@ -834,7 +835,7 @@ if(ct>max(.045,mx*.1)){vec3 av=abs(l1-l2)>abs(l3-l4)?(a1+a2):(a3+a4);c=mix(c,(av
 float d=LD(u);
 if(uDof.z>0.){float k=uDof.z*smoothstep(.35,uDof.y,d-uDof.x);if(k>.03){vec3 s=c;float ws=1.;float r=k*7.;for(int i=0;i<8;i++){float an=float(i)*.785+.39;vec2 o=vec2(cos(an),sin(an))*uPx*r;vec2 p1=u+o,p2=u+o*.5;float w1=step(uDof.x+.3,LD(p1)),w2=step(uDof.x+.3,LD(p2));s+=texture2D(uC,p1).rgb*w1+texture2D(uC,p2).rgb*w2;ws+=w1+w2;}c=mix(c,s/ws,clamp(k*1.3,0.,1.));}}
 if(uTilt>0.){float k=uTilt*smoothstep(.1,.46,abs(u.y-uFocus));if(k>.04){vec3 s=c;float r=k*7.;for(int i=0;i<8;i++){float an=float(i)*.785+.39;vec2 o=vec2(cos(an),sin(an))*uPx*r;s+=texture2D(uC,u+o).rgb+texture2D(uC,u+o*.45).rgb;}c=mix(c,s/17.,clamp(k*1.5,0.,1.));}}
-if(uAO>0.&&d<uNF.y*.9){float oc=0.;float rad=clamp(42./d,1.5,16.);for(int i=0;i<6;i++){float an=float(i)*1.047+.52;float rr=i<3?1.:.55;vec2 o=vec2(cos(an),sin(an))*uPx*rad*rr;float df=d-LD(u+o);oc+=smoothstep(.04*d*.05+.03,.5,df)*(1.-smoothstep(1.4,3.8,df));}c*=1.-uAO*clamp(oc/6.,0.,1.)*.6*(1.-smoothstep(55.,120.,d));}
+if(uAO>0.&&d<26.){float oc=0.;float rad=clamp(42./d,1.5,16.);for(int i=0;i<6;i++){float an=float(i)*1.047+.52;float rr=i<3?1.:.55;vec2 o=vec2(cos(an),sin(an))*uPx*rad*rr;float df=d-LD(u+o);oc+=smoothstep(.04*d*.05+.03,.5,df)*(1.-smoothstep(1.4,3.8,df));}c*=1.-uAO*clamp(oc/6.,0.,1.)*.6*(1.-smoothstep(10.,26.,d));}
 if(uBloom>0.){vec3 b=vec3(0.);for(int i=0;i<8;i++){float an=float(i)*.785;vec2 o=vec2(cos(an),sin(an))*uPx*9.;vec3 s=texture2D(uC,u+o).rgb;vec3 s2=texture2D(uC,u+o*2.2).rgb;
   b+=s*max(0.,lum(s)-.5)*step(s.b*1.12,s.r)+s2*.6*max(0.,lum(s2)-.5)*step(s2.b*1.12,s2.r);}c+=b*(uBloom*.32);}
 float hz=uHaze*(1.-exp(-max(0.,d-24.)*.0045));c=mix(c,uHazeC,clamp(hz,0.,.5));
@@ -860,7 +861,7 @@ function postDraw(lvl){const pr=postProg();const w=cv.width,h=cv.height;gl.viewp
   try{postDraw(lvl)}catch(e){if(++POST.fail>3){POST.ok=false;console.warn('post off',e)}}return r}}
 
 /* ---------- 6. night windows by household ---------- */
-const HSL={tex:null,data:new Uint8Array(256*4),t:0};
+const HSL={tex:null,data:new Uint8Array(256*4),t:0}; /* the windows' light is read from slot 4: it sat in 6, where the sun's shadow map is (031), so house walls took their sun shadow from this picture (fix, 23 Dec 2026) */
 function hsSlot(m,slot){const s=Math.min(255,slot);for(let i=9;i<m.length;i+=10)if(m[i]>.5)m[i]=1+s}
 function hsLitUpdate(){const D=HSL.data;D.fill(0);D[0]=255;if(!HSL.occ)HSL.occ=new Uint8Array(256);HSL.occ.fill(0);const L=HS.slots||[];const V=villagers();const night=skyDay()<.45;
   for(let k=0;k<L.length&&k<255;k++){const l=L[k];let home=0,awake=0;const cx=l.x+l.W/2,cz=l.z+l.D/2,R=Math.max(l.W,l.D)*.75+1.5;
@@ -868,11 +869,11 @@ function hsLitUpdate(){const D=HSL.data;D.fill(0);D[0]=255;if(!HSL.occ)HSL.occ=n
     const d=BP_DEF[l.plan]||{};const tier=d.tier||1;const work=l.key&&l.key!=='home';
     let lit=awake?(.42+.12*Math.min(5,tier)):home?.08:0;if(work&&!awake&&!home)lit=0;if(l.state!=='done')lit=0;if(POST.dbgLit)lit=POST.dbgLit;
     D[(k+1)*4]=Math.round(Math.min(1,lit)*255);HSL.occ[k+1]=home>0&&l.state==='done'?1:0}
-  if(!HSL.tex){HSL.tex=gl.createTexture();gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,HSL.tex);for(const[p,v]of[[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,p,v)}
-  else{gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,HSL.tex)}
+  if(!HSL.tex){HSL.tex=gl.createTexture();gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,HSL.tex);for(const[p,v]of[[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,p,v)}
+  else{gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,HSL.tex)}
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,1,0,gl.RGBA,gl.UNSIGNED_BYTE,D);gl.activeTexture(gl.TEXTURE0)}
 function hsLitBind(pr){const now=performance.now();if(!HSL.tex||now-HSL.t>1200){HSL.t=now;try{hsLitUpdate()}catch(e){}}
-  gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,HSL.tex);gl.uniform1i(pr.u.uLit,6);gl.uniform1f(pr.u.uTm,(now/1000)%600);gl.activeTexture(gl.TEXTURE0)}
+  gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,HSL.tex);gl.uniform1i(pr.u.uLit,4);gl.uniform1f(pr.u.uTm,(now/1000)%600);gl.activeTexture(gl.TEXTURE0)}
 /* dense homes and dense market zone colours were so dark they read as holes in the ground under the grade */
 Object.assign(ZCOL,{6:[.14,.6,.24,.6],7:[.22,.32,.86,.6]});
 /* test hook: window.__skipDraw=['drawProps',...] leaves those passes out */
