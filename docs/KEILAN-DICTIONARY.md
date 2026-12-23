@@ -146,7 +146,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | emu | granary |
 | ena | yes |
 | ensu | empty |
-| ensukeske | empty-headed, stupid (waiting for the author) |
+| ensukeske | empty-headed, stupid |
 | esa | name used in the house |
 | esen | name |
 | esmaru | the island; literally true ground |

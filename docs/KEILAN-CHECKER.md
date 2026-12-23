@@ -116,4 +116,5 @@ The sentence check, first run (22 Dec):
 - **The opening film, recorded:** `lisuna_opening_07a` has "Olmeli" (moons), but -li is only for people and animals: "Olme olsu
   ethonluu ta thutasilka." `lisuna_opening_03a` puts "husuha ilmilmatavi" (fifty years) after the verb. Both are still understood.
 - **The game's captions:** "Kastila ulultha" (041) is spelled outside the rule; ulu + -il- + -tha is "uliltha".
-- Jessie decides whether to record these again or to allow the thing to come first for emphasis.
+- Jessie, 22 Dec: the three supper lines will be recorded again, so the doer comes first stays the rule. The two opening-film lines
+  are left as they are.

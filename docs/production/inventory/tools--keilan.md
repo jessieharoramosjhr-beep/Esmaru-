@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [tools/keilan/additions.json](../../../tools/keilan/additions.json) | 5518 |
+| [tools/keilan/additions.json](../../../tools/keilan/additions.json) | 5531 |
 | [tools/keilan/check.cjs](../../../tools/keilan/check.cjs) | 15532 |
 | [tools/keilan/dictionary.json](../../../tools/keilan/dictionary.json) | 16048 |
 | [tools/keilan/extract.py](../../../tools/keilan/extract.py) | 7809 |

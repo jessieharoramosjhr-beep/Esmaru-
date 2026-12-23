@@ -75,7 +75,7 @@ Flagged from measurements only. Jessie has not said whether she will redo them; 
 ## Three lines with the words in the wrong order
 
 Found by the sentence check on 22 December, after recording. By the Language Brief the doer comes first, so these say something
-else. Jessie decides whether to record them again (same file names) or to allow it as emphasis. Details:
+else. Jessie is recording them again under the same file names (22 Dec). Use the corrected Keilan; do not treat the old order as a rule. Details:
 [KEILAN-CHECKER.md](../../../../KEILAN-CHECKER.md).
 
 | File | Recorded | By the brief it says | Should be |
