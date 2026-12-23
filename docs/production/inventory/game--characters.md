@@ -46,6 +46,8 @@
 | [game/characters/don-alvaro/roughness.astc](../../../game/characters/don-alvaro/roughness.astc) | 626436 |
 | [game/characters/don-alvaro/roughness.png](../../../game/characters/don-alvaro/roughness.png) | 1050535 |
 | [game/characters/don-alvaro/scalp.bin](../../../game/characters/don-alvaro/scalp.bin) | 121800 |
+| [game/characters/hands/f.jpg](../../../game/characters/hands/f.jpg) | 181601 |
+| [game/characters/hands/m.jpg](../../../game/characters/hands/m.jpg) | 175979 |
 | [game/characters/lisuna/body.bin](../../../game/characters/lisuna/body.bin) | 833292 |
 | [game/characters/lisuna/body.idx](../../../game/characters/lisuna/body.idx) | 277764 |
 | [game/characters/lisuna/body.jpg](../../../game/characters/lisuna/body.jpg) | 32850 |

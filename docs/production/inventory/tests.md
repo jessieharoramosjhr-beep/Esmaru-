@@ -18,7 +18,7 @@
 | [tests/body-controls.cjs](../../../tests/body-controls.cjs) | 13011 |
 | [tests/canoe-bail.cjs](../../../tests/canoe-bail.cjs) | 9100 |
 | [tests/cap.cjs](../../../tests/cap.cjs) | 2357 |
-| [tests/capture-pets-review.cjs](../../../tests/capture-pets-review.cjs) | 5651 |
+| [tests/capture-pets-review.cjs](../../../tests/capture-pets-review.cjs) | 5671 |
 | [tests/carcass-closeup.cjs](../../../tests/carcass-closeup.cjs) | 4432 |
 | [tests/cave-wash.cjs](../../../tests/cave-wash.cjs) | 776 |
 | [tests/caves-carve.cjs](../../../tests/caves-carve.cjs) | 12126 |
@@ -26,11 +26,11 @@
 | [tests/caves-play.cjs](../../../tests/caves-play.cjs) | 14494 |
 | [tests/close-combat.cjs](../../../tests/close-combat.cjs) | 3555 |
 | [tests/coast-hazards.cjs](../../../tests/coast-hazards.cjs) | 9791 |
-| [tests/controller-alvaro.cjs](../../../tests/controller-alvaro.cjs) | 6396 |
-| [tests/controller-carry-bath-clothing.cjs](../../../tests/controller-carry-bath-clothing.cjs) | 9063 |
+| [tests/controller-alvaro.cjs](../../../tests/controller-alvaro.cjs) | 6416 |
+| [tests/controller-carry-bath-clothing.cjs](../../../tests/controller-carry-bath-clothing.cjs) | 9083 |
 | [tests/controller-gravity.cjs](../../../tests/controller-gravity.cjs) | 6567 |
 | [tests/controller-resume.cjs](../../../tests/controller-resume.cjs) | 5031 |
-| [tests/controller-world-fixes.cjs](../../../tests/controller-world-fixes.cjs) | 15618 |
+| [tests/controller-world-fixes.cjs](../../../tests/controller-world-fixes.cjs) | 15638 |
 | [tests/day-rates.cjs](../../../tests/day-rates.cjs) | 1560 |
 | [tests/death-save.cjs](../../../tests/death-save.cjs) | 12133 |
 | [tests/desire-lines.cjs](../../../tests/desire-lines.cjs) | 13859 |
@@ -56,6 +56,7 @@
 | [tests/ground-combat.cjs](../../../tests/ground-combat.cjs) | 4229 |
 | [tests/hair-strands.cjs](../../../tests/hair-strands.cjs) | 8386 |
 | [tests/hands-pad.cjs](../../../tests/hands-pad.cjs) | 2276 |
+| [tests/hands.cjs](../../../tests/hands.cjs) | 10015 |
 | [tests/heed-play.cjs](../../../tests/heed-play.cjs) | 7000 |
 | [tests/holding-house.cjs](../../../tests/holding-house.cjs) | 13605 |
 | [tests/houses-check.cjs](../../../tests/houses-check.cjs) | 5227 |
@@ -132,7 +133,7 @@
 | [tests/time-caves.cjs](../../../tests/time-caves.cjs) | 7426 |
 | [tests/title-iphone.cjs](../../../tests/title-iphone.cjs) | 14308 |
 | [tests/torch.cjs](../../../tests/torch.cjs) | 12764 |
-| [tests/two-steps-out.cjs](../../../tests/two-steps-out.cjs) | 21617 |
+| [tests/two-steps-out.cjs](../../../tests/two-steps-out.cjs) | 22095 |
 | [tests/vale-footing.cjs](../../../tests/vale-footing.cjs) | 5696 |
 | [tests/valley-voices.cjs](../../../tests/valley-voices.cjs) | 2014 |
 | [tests/watch-care.cjs](../../../tests/watch-care.cjs) | 1608 |

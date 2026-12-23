@@ -10,7 +10,7 @@
 | [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/dialogue.md](../../scripts/lisuna/day-02/the-sisters-free-on-paper/dialogue.md) | 6241 |
 | [docs/scripts/lisuna/day-02/the-trade/README.md](../../scripts/lisuna/day-02/the-trade/README.md) | 9117 |
 | [docs/scripts/lisuna/day-02/the-trade/dialogue.md](../../scripts/lisuna/day-02/the-trade/dialogue.md) | 5036 |
-| [docs/scripts/lisuna/later/two-steps-out/Esmaru_Two_Steps_Out_Playable_Scene_and_Codex_Brief.docx](../../scripts/lisuna/later/two-steps-out/Esmaru_Two_Steps_Out_Playable_Scene_and_Codex_Brief.docx) | 460439 |
+| [docs/scripts/lisuna/later/two-steps-out/Esmaru_Two_Steps_Out_Playable_Scene_and_Codex_Brief.docx](../../scripts/lisuna/later/two-steps-out/Esmaru_Two_Steps_Out_Playable_Scene_and_Codex_Brief.docx) | 460443 |
 | [docs/scripts/lisuna/later/two-steps-out/README.md](../../scripts/lisuna/later/two-steps-out/README.md) | 2606 |
 | [docs/scripts/lisuna/later/two-steps-out/dialogue.md](../../scripts/lisuna/later/two-steps-out/dialogue.md) | 5283 |
 | [docs/scripts/mateo/ash-vale/four-men/Esmaru_Four_Men_Playable_Scene_and_Codex_Brief.docx](../../scripts/mateo/ash-vale/four-men/Esmaru_Four_Men_Playable_Scene_and_Codex_Brief.docx) | 566689 |

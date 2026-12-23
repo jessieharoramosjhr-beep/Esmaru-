@@ -9,7 +9,7 @@
 | [docs/AUDIO-RESEARCH.md](../../AUDIO-RESEARCH.md) | 26409 |
 | [docs/BITE-NIGHT.md](../../BITE-NIGHT.md) | 9369 |
 | [docs/BODY-SHAPE.md](../../BODY-SHAPE.md) | 26223 |
-| [docs/CANARY-YEAR.md](../../CANARY-YEAR.md) | 15496 |
+| [docs/CANARY-YEAR.md](../../CANARY-YEAR.md) | 16150 |
 | [docs/CANOE.md](../../CANOE.md) | 4411 |
 | [docs/CARRY-BATH-WARDROBE-PETS.md](../../CARRY-BATH-WARDROBE-PETS.md) | 3587 |
 | [docs/CAVE-DIALOGUE.md](../../CAVE-DIALOGUE.md) | 11850 |
@@ -26,7 +26,8 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 57259 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 60286 |
+| [docs/HANDS.md](../../HANDS.md) | 4701 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34139 |
@@ -58,7 +59,7 @@
 | [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 19276 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5504 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
-| [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 4724 |
+| [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 6598 |
 | [docs/WATER-FOOD.md](../../WATER-FOOD.md) | 7545 |
 | [docs/WHISTLE-HEARD.md](../../WHISTLE-HEARD.md) | 4120 |
 | [docs/WORLD-SERVICES-AND-SAVES.md](../../WORLD-SERVICES-AND-SAVES.md) | 3220 |

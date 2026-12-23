@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [source/main/000-start-hh-core-and-settings.js](../../../source/main/000-start-hh-core-and-settings.js) | 112385 |
+| [source/main/000-start-hh-core-and-settings.js](../../../source/main/000-start-hh-core-and-settings.js) | 112683 |
 | [source/main/000z-astc-textures.js](../../../source/main/000z-astc-textures.js) | 3763 |
 | [source/main/001-physics.js](../../../source/main/001-physics.js) | 101926 |
 | [source/main/002-props-furniture-services-workplaces.js](../../../source/main/002-props-furniture-services-workplaces.js) | 125890 |
@@ -36,14 +36,14 @@
 | [source/main/028-hygiene-v108-prompts-and-the-clean-readout.js](../../../source/main/028-hygiene-v108-prompts-and-the-clean-readout.js) | 268445 |
 | [source/main/029-city-law-v112.js](../../../source/main/029-city-law-v112.js) | 184539 |
 | [source/main/030-buildbook-v113.js](../../../source/main/030-buildbook-v113.js) | 311175 |
-| [source/main/031-narrative-v116.js](../../../source/main/031-narrative-v116.js) | 196095 |
+| [source/main/031-narrative-v116.js](../../../source/main/031-narrative-v116.js) | 196178 |
 | [source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js](../../../source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js) | 151550 |
 | [source/main/033-islandwear-v117.js](../../../source/main/033-islandwear-v117.js) | 143410 |
 | [source/main/034-story-v118.js](../../../source/main/034-story-v118.js) | 338864 |
 | [source/main/035-peoples-v118.js](../../../source/main/035-peoples-v118.js) | 114820 |
 | [source/main/036-home-arrival-v118-6.js](../../../source/main/036-home-arrival-v118-6.js) | 182308 |
 | [source/main/037-flora-v119.js](../../../source/main/037-flora-v119.js) | 68368 |
-| [source/main/038-human-ground-v118-9.js](../../../source/main/038-human-ground-v118-9.js) | 148034 |
+| [source/main/038-human-ground-v118-9.js](../../../source/main/038-human-ground-v118-9.js) | 148507 |
 | [source/main/039-sea-v119.js](../../../source/main/039-sea-v119.js) | 109081 |
 | [source/main/040-anim-v119.js](../../../source/main/040-anim-v119.js) | 138846 |
 | [source/main/041-outlaw-v119-1.js](../../../source/main/041-outlaw-v119-1.js) | 369097 |
@@ -87,7 +87,7 @@
 | [source/main/055g-sledgehammer.js](../../../source/main/055g-sledgehammer.js) | 10493 |
 | [source/main/055h-first-contact.js](../../../source/main/055h-first-contact.js) | 17051 |
 | [source/main/055i-the-claim.js](../../../source/main/055i-the-claim.js) | 16103 |
-| [source/main/055j-tide.js](../../../source/main/055j-tide.js) | 60641 |
+| [source/main/055j-tide.js](../../../source/main/055j-tide.js) | 60865 |
 | [source/main/055k-peoples-looks.js](../../../source/main/055k-peoples-looks.js) | 10940 |
 | [source/main/055l-two-women.js](../../../source/main/055l-two-women.js) | 33068 |
 | [source/main/055m-sisters-story.js](../../../source/main/055m-sisters-story.js) | 19376 |
@@ -97,9 +97,11 @@
 | [source/main/055q-graphics-lost.js](../../../source/main/055q-graphics-lost.js) | 5117 |
 | [source/main/055r-bug-catcher.js](../../../source/main/055r-bug-catcher.js) | 23635 |
 | [source/main/055s-heir-fixes.js](../../../source/main/055s-heir-fixes.js) | 23164 |
-| [source/main/055t-hands.js](../../../source/main/055t-hands.js) | 73614 |
+| [source/main/055t-hands.js](../../../source/main/055t-hands.js) | 82891 |
 | [source/main/055u-willa-wood.js](../../../source/main/055u-willa-wood.js) | 20913 |
-| [source/main/055v-body-hands.js](../../../source/main/055v-body-hands.js) | 23746 |
+| [source/main/055uz-hand-mesh-data.js](../../../source/main/055uz-hand-mesh-data.js) | 424030 |
+| [source/main/055v-body-hands.js](../../../source/main/055v-body-hands.js) | 42655 |
+| [source/main/055va-hand-skin.js](../../../source/main/055va-hand-skin.js) | 12985 |
 | [source/main/055w-face-capture.js](../../../source/main/055w-face-capture.js) | 55950 |
 | [source/main/055x-jump-and-crouch.js](../../../source/main/055x-jump-and-crouch.js) | 13787 |
 | [source/main/055y-stared-at.js](../../../source/main/055y-stared-at.js) | 10261 |
@@ -113,7 +115,7 @@
 | [source/main/055zd-river-valley.js](../../../source/main/055zd-river-valley.js) | 6741 |
 | [source/main/055ze-river-head-cave.js](../../../source/main/055ze-river-head-cave.js) | 22835 |
 | [source/main/055zf-city-big-island.js](../../../source/main/055zf-city-big-island.js) | 15045 |
-| [source/main/055zg-coast-hazards.js](../../../source/main/055zg-coast-hazards.js) | 34010 |
+| [source/main/055zg-coast-hazards.js](../../../source/main/055zg-coast-hazards.js) | 37055 |
 | [source/main/055zg-shore-climb.js](../../../source/main/055zg-shore-climb.js) | 14326 |
 | [source/main/055zh-pale-performance-data.js](../../../source/main/055zh-pale-performance-data.js) | 305704 |
 | [source/main/055zhb-face-take-data.js](../../../source/main/055zhb-face-take-data.js) | 477461 |
@@ -136,7 +138,7 @@
 | [source/main/055zs-alvaro.js](../../../source/main/055zs-alvaro.js) | 10501 |
 | [source/main/055zs-don-alvaro-retopo.js](../../../source/main/055zs-don-alvaro-retopo.js) | 5635 |
 | [source/main/055zsz-legs-view.js](../../../source/main/055zsz-legs-view.js) | 1846 |
-| [source/main/055zt-alvaro-mesh.js](../../../source/main/055zt-alvaro-mesh.js) | 15933 |
+| [source/main/055zt-alvaro-mesh.js](../../../source/main/055zt-alvaro-mesh.js) | 18876 |
 | [source/main/055ztb-alvaro-keeps-his-body.js](../../../source/main/055ztb-alvaro-keeps-his-body.js) | 5518 |
 | [source/main/055zu-wardrobe-recovery.js](../../../source/main/055zu-wardrobe-recovery.js) | 6285 |
 | [source/main/055zv-cheto-mesh.js](../../../source/main/055zv-cheto-mesh.js) | 6839 |
@@ -187,7 +189,7 @@
 | [source/main/055zzz5-lisuna-shore.js](../../../source/main/055zzz5-lisuna-shore.js) | 15867 |
 | [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 27578 |
 | [source/main/055zzz6z-hair-strands.js](../../../source/main/055zzz6z-hair-strands.js) | 17304 |
-| [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 19116 |
+| [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 25520 |
 | [source/main/055zzz8-lisuna-home.js](../../../source/main/055zzz8-lisuna-home.js) | 6151 |
 | [source/main/055zzz9-lisuna-voice.js](../../../source/main/055zzz9-lisuna-voice.js) | 8270 |
 | [source/main/055zzzA-title-camera.js](../../../source/main/055zzzA-title-camera.js) | 6645 |
@@ -234,11 +236,12 @@
 | [source/main/055zzzzn-kill-memory.js](../../../source/main/055zzzzn-kill-memory.js) | 28589 |
 | [source/main/055zzzzo-who-wakes.js](../../../source/main/055zzzzo-who-wakes.js) | 13299 |
 | [source/main/055zzzzp-village-day.js](../../../source/main/055zzzzp-village-day.js) | 15149 |
-| [source/main/055zzzzq-two-steps-out.js](../../../source/main/055zzzzq-two-steps-out.js) | 61251 |
+| [source/main/055zzzzq-two-steps-out.js](../../../source/main/055zzzzq-two-steps-out.js) | 66334 |
 | [source/main/055zzzzr-first-body.js](../../../source/main/055zzzzr-first-body.js) | 9067 |
 | [source/main/055zzzzs-whistle-heard.js](../../../source/main/055zzzzs-whistle-heard.js) | 7605 |
-| [source/main/055zzzzt-the-days-after.js](../../../source/main/055zzzzt-the-days-after.js) | 54306 |
+| [source/main/055zzzzt-the-days-after.js](../../../source/main/055zzzzt-the-days-after.js) | 54326 |
 | [source/main/055zzzzu-water-food.js](../../../source/main/055zzzzu-water-food.js) | 16567 |
 | [source/main/055zzzzv-bite-night.js](../../../source/main/055zzzzv-bite-night.js) | 18427 |
+| [source/main/055zzzzw-hand-motion.js](../../../source/main/055zzzzw-hand-motion.js) | 8424 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 92395 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 94157 |

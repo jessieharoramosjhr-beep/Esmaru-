@@ -13,7 +13,7 @@
 | [docs/production/characters.md](../characters.md) | 4256 |
 | [docs/production/engineering.md](../engineering.md) | 1657 |
 | [docs/production/gameplay.md](../gameplay.md) | 2277 |
-| [docs/production/mocap.md](../mocap.md) | 3376 |
+| [docs/production/mocap.md](../mocap.md) | 3858 |
 | [docs/production/people-and-culture.md](../people-and-culture.md) | 9407 |
 | [docs/production/story.md](../story.md) | 6236 |
 | [docs/production/testing.md](../testing.md) | 10671 |
