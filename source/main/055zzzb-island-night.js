@@ -502,9 +502,10 @@ HH.islandNight=(()=>{
     }
     function travelTo(id,dest,o,done){
       const from=o.from||{x:P.x,y:P.y,z:P.z},x=dest.x|0,y=dest.y|0,z=dest.z|0;
-      const ids=findPath(from.x|0,from.y|0,from.z|0,nearGoal(x,z,y,2),x,y,z,30000);
-      const link=ids?.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}))||[];
-      route=o.via&&via16(from,o.via,dest)||walkableLeg([{x:from.x,y:from.y,z:from.z},...link,{x:dest.x,y:dest.y,z:dest.z}]);
+      // route: a leg that has already found its own way (055zzzzp keeps to the tidal shelf).
+      const ids=!o.route&&findPath(from.x|0,from.y|0,from.z|0,nearGoal(x,z,y,2),x,y,z,30000);
+      const link=ids?ids.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02})):[];
+      route=o.route||o.via&&via16(from,o.via,dest)||walkableLeg([{x:from.x,y:from.y,z:from.z},...link,{x:dest.x,y:dest.y,z:dest.z}]);
       end=route.length-1;progress=0;stop=id;custom=null;
       chapter=o.chapter||'';
       trail={actor:o.actor,pace:o.pace,goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,held:o.held,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95};

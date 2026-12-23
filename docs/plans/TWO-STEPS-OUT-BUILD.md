@@ -17,5 +17,14 @@ and forth."
   (055zzz6), `nightSave` asks `HH.whoWakes16.keep` (052).
 - Test: `tests/who-wakes.cjs`, about 2 minutes. Last result: PASS.
 
-## Part 2: the mission. In progress.
-See the next sections of this file as they are filled in.
+## Part 2: the mission. In progress (23 December 2026).
+- `source/main/055zzzzp-two-steps-out.js` (HH.twoSteps16) is the whole night: bar16, stone16, choice16, carry16, left16, home16.
+  **It does not open in play yet**: `due()` waits for `HH.stepsAfter16`, the days after (055zzzzq, not written yet).
+- Played by hand in a browser and looked at: the bar, the walk, the four attempts on the stone, the choice, the blow, the
+  carry, putting Tavi down and picking her up. **Not played yet:** the last lines of the walk into the fall, `left16`, `home16`,
+  the pad, touch, and going back after a failure. No test in `tests/` yet.
+- `travelTo` (055zzzb) takes `o.route`, so a leg can stay on the tidal shelf instead of finding its own way.
+- Fixed on the way, for the whole game: the sea reads its reflection from texture unit 5, and skinned bones (023) and cave
+  rock (055zzs) borrow that unit in the same frame. Near caves or people the water was painted in coloured bands. The water
+  pass in 001 now puts its own texture back first.
+- Rule for bodies (Jessie, 22 Dec, CLAUDE.md §4) is still to build in ROT16: a mission's dead are left where they fell.
