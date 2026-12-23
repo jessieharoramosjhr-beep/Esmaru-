@@ -14,7 +14,10 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
     glances, the narrowing and the twigs in the woods.
   - `055zzzzz-landing-crawl.js`: glances on the call, the lantern's light, the keel and the chains; the breath let go
     on release; the trees and caught scenes glide from her last view (`glide` in its trace).
-  - `055zzzzz2-crawl-rig.js`: the hips roll along a bank (steep bank on island 114137314: a knee sank 0.30 m).
+  - `055zzzzz2-crawl-rig.js`: a hip roll along a bank was tried and is OFF (`HROLL = 0`): on the steep bank of island
+    114137314 it lifted the other leg 0.56 m off the sand. The knee there still sinks 0.30 m into the bank, and
+    `tests/landing-crawl.cjs` fails its knee check on that island (it passes on 905357006). Next step for whoever
+    picks it up: check `solve`/`turn` in `leg()` against a rolled root, then turn HROLL back on.
   - `tests/night-eyes.cjs` (new), `qa/night-eyes/`.
 - Decisions:
   - The player never loses the pad (Half-Life 2's rule). A glance is at most about 30° and gives way to the right stick.
@@ -27,8 +30,8 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   - the walk home: a twig pulled her eyes 0.5 rad, and the right stick took them back;
   - Reduce Motion: no glance; no page errors.
   The shots are in `qa/night-eyes/`.
-- Next: `tests/landing-crawl.cjs` on 114137314 (the hip roll is NOT yet checked on that steep bank) and 905357006; then
-  the regressions (story, eagle-eye, smooth-frame, dragon-tree, lisuna-night, night-score).
+- Next: the regressions (story, eagle-eye, smooth-frame, dragon-tree, lisuna-night, night-score) have NOT been run for
+  this wave; then the hip roll (above).
 
 ## The night's score and the crawl from the landing, 23 Dec (tasks #63, #64, #65): BUILT
 - Branch `gameplay/first-light-landing`. Jessie, 22-23 Dec: the sneak away from the landing was confusing; "be on the

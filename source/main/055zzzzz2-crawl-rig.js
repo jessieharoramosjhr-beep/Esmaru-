@@ -41,7 +41,7 @@ const CRAWLRIG16 = (() => {
   // hip and turns out at the knee; how much further the shoulder reaches (metres) and how far the collarbone may swing
   // for it; how far her chest may roll to lie along a bank.
   const REACH = .45, ARM = .97, IN = .04, STEP = 1.2, SWING = .3, LIFT = .14, WRIST = .045, KNEE = .06, ANKLE = .07,
-    PELVIS = .13, HEAD_F = .06, HEAD_U = .05, OPEN = 1.15, TURN = Math.PI / 2, PRO = .06, PRO_A = .4, ROLL = .45, HROLL = .6,
+    PELVIS = .13, HEAD_F = .06, HEAD_U = .05, OPEN = 1.15, TURN = Math.PI / 2, PRO = .06, PRO_A = .4, ROLL = .45, HROLL = 0,
     NOPLANT = Object.freeze([0, 0]);
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v, ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
   const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
@@ -250,9 +250,11 @@ const CRAWLRIG16 = (() => {
     hTRS(Ls, Ls[12], Ls[13], Ls[14], k, tw, 0);
     redo(SUB.shin[i]);
   }
-  // Across a bank her hips lie along it too: the whole body turned about the pelvis's own long axis (the rig's root has
-  // no roll of its own when she lies face down), so a leg drawn up and out on the uphill side opens along the slope and
-  // its knee reaches the sand there (on a steep bank, 23 Dec, island 114137314, it sank 0.30 m into it).
+  // Across a bank her hips should lie along it too: the whole body turned about the pelvis's own long axis (the rig's
+  // root has no roll of its own when she lies face down), so a leg drawn up and out on the uphill side opens along the
+  // slope and its knee reaches the sand there (on a steep bank, 23 Dec, island 114137314, it sank 0.30 m into it).
+  // OFF (HROLL 0): tried on that bank it ran to its limit and lifted the other leg 0.56 m off the sand with the shin
+  // pointing up; the legs' solves need to be checked against a rolled pelvis first (docs/LANDING-CRAWL.md).
   function hips(base) {
     const L = api.L, c = Math.cos(api.hroll), s = Math.sin(api.hroll);
     if (Math.abs(api.hroll) < 1e-4) return;
