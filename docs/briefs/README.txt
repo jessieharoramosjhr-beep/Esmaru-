@@ -36,3 +36,6 @@ with tools/briefs/lead_page.py).
 
 23 December update (3): water and wild food. Every brief now opens with a third 23 December page, "Water and wild food"
 (thirst, the spring, fern root, dates and the sailors' biscuit feeding the supper; tools/briefs/update-2026-12-23c.json).
+
+23 December update (4): the second night. Every brief now opens with a fourth 23 December page, "The second night"
+(the bite comes back as a dream; at home Lisuna wakes to Ralena humming at the hearth; tools/briefs/update-2026-12-23d.json).

@@ -9,7 +9,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - Jessie: use my hands on Lisuna's body; use my mocap and make up new motion too; improve how they move and how they look; a more
   masculine version for Mateo or a male heir.
 - One sculpted hand in two versions (`tools/hands/bake-hand.py` -> `055uz`), worn by Lisuna (`055zzz7`) and Mateo (`055zt`) through
-  `055va` HANDSKIN, by every native body (`055v`), and in first person (`055t`). What the hands do in each story pose: `055zzzzv`.
+  `055va` HANDSKIN, by every native body (`055v`), and in first person (`055t`). What the hands do in each story pose: `055zzzzw`.
 - Also fixed: Jessie's captured finger spread was read backwards; villagers' wrists sat 3 cm too low; seven poses in
   055zzzzq/055zzzzt shared names with older ones and replaced them (renamed); Tavi's face filled the screen while she was carried.
 - Looked at so far: still pictures and short strips in the character lab, first-person sword, axe, bow, fists and reach, the carry.
@@ -27,6 +27,37 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   people; wading up a bank out of the water needed a jump. The waterline is smooth and rip currents look like rip currents
   (055j, 038, 055zg); the lantern no longer comes almost twice as fast; Soren waits where someone can sit down beside him.
 - Test: `tests/two-steps-out.cjs`, on the pad. `PART=night|left|again|tavi`, one at a time.
+
+## The second night: the bite dream and Ralena's hum, 23 Dec (task #53, "Days 5"): BUILT
+- Branch `gameplay/first-light-landing`. Jessie approved it 22 Dec (item 7): "Night: a broken-sleep dream after the
+  bite, and Ralena humming at the hearth."
+- New module `055zzzzv-bite-night.js` (HH.biteNight16). Design, research, gaps: `docs/BITE-NIGHT.md`.
+  - The night after Oswin bites (`story.asha` `lisuna` or `asha`), her sleep breaks: the bite comes back in KILLMEM16's
+    dream look (now shared as `HH.killMemory16.look`): the gap in the fold's wall at dusk, the jar, his head turning to
+    her (`face16`), then the worst second three times, longer each time. Her eyes; over her right shoulder for the
+    bite; from outside at bands 2-3. Her scream from the bite is the one sound past the muffle.
+  - Awake at home (02:00), at the family's hearth from the birthday supper (`HH.birthday16.clearing`, the supper's
+    fire spot): through Lisuna's eyes from her mat, Ralena ("Mira Vale") kneels at the embers with her back to her,
+    feeding them (`feed16`) and humming (`08-ralena-hum`, 3 times). The muffle opens and the colour comes back with the
+    hum (`look.lift`, 2.2 s). Focus -12, "Lie down again."
+  - Awake away (more than 12 m from `L.start`): no fire, no hum, focus -25, "Wait for first light."
+  - One dream a night: that night the bite comes instead of a kill (KILLMEM16 dreams it later).
+  - Hooks: wraps `HH.killMemory16.night` (Plans in `night16`) and `.morning` (the step at first light). 055zzzc now puts
+    `oswin` in `live`. Save: `story.bite16` (optional). Scene titles Asleep/Awake keep the score silent.
+- Test: `ISLAND_SEED=905357006 FULL=0 PART=bitenight node tests/lisuna-cinema-play.cjs` PASS, no page errors: the
+  dream at home (6 pieces, his face in the turn, over her shoulder for the bite, her scream once), awake at the hearth
+  through her eyes (lens 0.38 m up), the hum and the muffle opening, focus -12; the same night away (no hum, -25); no
+  second dream at home at 07:30. Shots: qa/lisuna-cinema/bite-dream-gap.png, bite-dream-turn.png, bite-dream-worst.png, bite-hearth.png,
+  bite-alone.png.
+- Fixed while testing: the turn showed his back (the scene's own -1.5 rad turns him away from her spot; now he turns
+  toward her by the short way); the bite shot was mostly her hair (now behind her right shoulder, low); at the door
+  stone the lens sat among the wall stones and then Ralena knelt on them (now the supper's clearing, open for 2 m).
+- Also fixed (a bug noticed, not mine): `tests/story.cjs` failed "speaker above the choices" (Gil's head out of the top
+  of the frame, 1.2 m from the lens) after the push-in of the over-the-shoulder shot. 011 `shotAt78` now applies the
+  crown rule from `close_them` to `ots_them` too. story.cjs ALL PASS after it (that run framed Fray Tomás at 2.1 m, so
+  the close Gil case was not re-seen; the rule keeps the crown inside 80% of the half-height by construction).
+- Lines (waking, home, away) are Claude's, waiting on Jessie. A take of Ralena humming at 50 is on
+  `docs/VOICE-LINES-WANTED.md` §5.
 
 ## Water and wild food, 23 Dec (task #52, "Days 4"): BUILT
 - Branch `gameplay/first-light-landing`. Jessie approved it 22 Dec: "she gets thirsty and drinks at the spring. She can
@@ -485,9 +516,9 @@ docs/scripts/lisuna/day-02/the-trade/ (README beats and branches, dialogue sheet
 - **Later:**
   - live witnesses to a sale (now told only in the supper);
   - Cold and Unkept pose layers;
-  - the broken-sleep dream;
+  - the broken-sleep dream (in her act's second night: built 23 Dec, 055zzzzv; SLEEP65 in the main game still not);
   - the village going quiet;
-  - Ralena's hum.
+  - Ralena's hum (heard at the hearth on the second night, 055zzzzv; stopping after the betrayal still not built).
 
 ## Ralena's flashback, level 3, 22 Dec: BUILT (see docs/plans/RALENA-FLASHBACK.md "Level 3")
 

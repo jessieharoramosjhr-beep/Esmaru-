@@ -1,209 +1,124 @@
 {
- "label": "E S M A R U   /   23 DECEMBER 2026   •   TWO STEPS OUT, AND THE HANDS",
- "footer": "Current direction   /   Earlier editions follow for reference",
- "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
- "briefs": {
-  "Esmaru-v1.10-Game-Bible.docx": {
-   "title": "Two Steps Out: Hesa’s death and what follows",
-   "sections": [
-    [
-     "What Jessie approved",
-     "Hesa dies on the enslaved route, played as Lisuna, whatever the player does. Lisuna can try to free her or not. Tavi won’t leave her. Lisuna can knock Tavi out and carry her home, or leave them both, and then Gil and Arkaitz kill them. Hesa sings to draw the lantern away. It is built and plays from the bar on the store door to the two bowls Soren keeps warm."
-    ],
-    [
-     "Who wakes",
-     "From five days after the landing, a full night’s sleep asks who wakes: X for Mateo, B for Lisuna. The family’s night comes three nights after the question first opens, or sooner once their kinsman has heard “They are mine”."
-    ],
-    [
-     "What follows from the choice",
-     "If Tavi was carried and Lisuna tried and told the truth: five of them go down at the next low water with poles and a rope. If she lied: Tavi keeps it, or it comes out at supper. If she didn’t try: Tavi says it in front of everyone. If both were left: two bodies on the rocks, and Soren waits with two bowls until he’s told or Ivo reads the ground. Tavi forgives being knocked out only after about forty days, and only by not stopping her humming."
-    ],
-    [
-     "The dead are left where they fall",
-     "Anyone who dies in a mission and isn’t picked up is left to rot, goes through every stage and is eaten. Lisuna can bury them alone at night. Nobody else tidies them away."
-    ],
-    [
-     "Mateo’s side",
-     "Gil’s bed is empty in the morning. Arkaitz answers one question. The camp’s dog comes in with a shoe. If Mateo speaks to Tavi she goes indoors; every older talk, supper and lesson with her is closed."
-    ],
-    [
-     "Hands",
-     "Lisuna wears Jessie’s own hands, sculpted from their photos and videos, in her own skin colour. Mateo and a male heir wear a masculine version: broader, heavier in the thumb and joints, more tendon and vein. Villagers wear one or the other. Jessie’s clips move the fingers wherever they fit, and new hand shapes were made for the scenes they don’t cover."
-    ]
-   ],
-   "closing": "Script: docs/scripts/lisuna/later/two-steps-out. Handoff, and the lines waiting for Jessie: docs/plans/TWO-STEPS-OUT-BUILD.md.",
-   "fixes": [
-    [
-     "Hesa’s bargain with Gil is not written. How Lisuna becomes playable again after her third day is not decided.",
-     "Hesa’s bargain with Gil is not written. How Lisuna becomes playable again was decided on 22 December and is built: when Mateo sleeps through a night the game asks who wakes, X for Mateo, B for Lisuna, from five days after the landing.",
-     "whole"
-    ],
-    [
-     "Script only, enslaved route, played as Lisuna. Hesa’s foot is caught as the tide comes in;",
-     "Built on 23 December. Enslaved route, played as Lisuna. Hesa’s foot is caught as the tide comes in; she dies whatever the player does. Tavi will not leave her. Lisuna can knock her out and carry her home, or leave her, and then Gil and Arkaitz kill both. Trying or not, and telling the family or lying, change what follows. docs/scripts/lisuna/later/two-steps-out/.",
-     "whole"
-    ],
-    [
-     "The scripts on it are not built.",
-     "Of the scripts on it, only Two Steps Out is built (23 December).",
-     "part"
-    ]
-   ]
-  },
-  "Esmaru-v1.10-Reference-Art-Brief.docx": {
-   "title": "Two Steps Out: figures and props",
-   "sections": [
-    [
-     "Poses",
-     "Built by hand on the rig: caught by the foot, arm in to the shoulder, holding on, the blow, carried over the shoulder, sitting with two bowls, sitting with a hurt head, scraping a stick, pulling a rope, reading the ground, digging with the hands, and the two dead on the rock. Mocap for the carry, the blow and the digging would replace them."
-    ],
-    [
-     "Props",
-     "The barred store door, Lisuna’s pole and its broken half, the lantern, two covered bowls, a cloak over a body, a rope, stones over a grave, a shoe, Hesa’s headcloth."
-    ],
-    [
-     "Animals",
-     "Gulls and ravens that lift when someone comes near, guirres overhead, crabs at low water. Their places come from the clock, so they cost nothing between frames."
-    ],
-    [
-     "Hands",
-     "One sculpted hand in two versions, from tools/hands/bake-hand.py: folds at the joints, tendons, webbing, nails, palm lines, and veins on the masculine one. Used in third and first person. Children still wear a scaled-down adult hand."
-    ]
-   ]
-  },
-  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
-   "title": "Two Steps Out: how it plays",
-   "sections": [
-    [
-     "Who wakes",
-     "While the night runs: X for Mateo, B for Lisuna. Morning waits for the answer."
-    ],
-    [
-     "At the store and on the shore",
-     "Hold X to lift the bar. Walk; ease the stick on weed or she slips. X asks Hesa how far."
-    ],
-    [
-     "Her foot",
-     "Hold X to work at the stones; LB or RB for something else. Pull, pack, dig, the pole, a last heave. None of them frees her. Walking away is also a choice."
-    ],
-    [
-     "Tavi",
-     "X talks to her. Hold Y to hit her. Carrying her, keep moving: standing in the open gets you seen. Y puts her down when she struggles, X picks her up."
-    ],
-    [
-     "Afterwards",
-     "Y sits with Soren, with Tavi or by the rocks. After dark, X at the rocks buries them. Plans gains “Go down to the rocks with them” on the family’s day."
-    ],
-    [
-     "Hands you see",
-     "In first person the hand on the sword, axe and bow, the fists and the reaching hand are the new ones: masculine for Mateo and a male heir, Jessie’s for a female heir. Carrying Tavi, you see Lisuna’s hands closed on her wrists."
-    ]
-   ]
-  },
-  "Esmaru-v1.10-Language-Brief.pdf": {
-   "title": "Two Steps Out: lines",
-   "sections": [
-    [
-     "Captions only",
-     "Keilan lines show as English for the audience until a speaker approves them. Castilian: «¿Quién más viene?», «Ésa. Ésa no.», «No pasa nada.», «¡Ayúdame!», «Siempre digo que he sido yo.»"
-    ],
-    [
-     "Added while building, not yet approved",
-     "Battista to the dog: «¡Quita, chucho!» (Get off, mutt!) Arkaitz’s line from the script, «Le dejé la luz.» (I left her the light), is in. Both need a native read."
-    ],
-    [
-     "Names",
-     "Tavi counts stones in Castilian and loses words after the blow; she never loses Hesa’s name."
-    ]
-   ]
-  },
-  "Esmaru-v1.10-Music-Brief.pdf": {
-   "title": "Two Steps Out: the song",
-   "sections": [
-    [
-     "What it does",
-     "Hesa sings to pull the lantern toward her while Lisuna carries Tavi away. It stops when the men reach her. There is no other music that night."
-    ],
-    [
-     "Now",
-     "The game’s own voices carry the tune, open for the song and closed for the hum. Wanted: a recorded voice for Hesa, and Tavi humming the same tune."
-    ],
-    [
-     "Later",
-     "Tavi hums it while she works from about day twenty and stops when Lisuna comes near. After about forty days she doesn’t stop."
-    ]
-   ]
-  },
-  "Esmaru-v1.10-Development-Notes.pdf": {
-   "title": "Two Steps Out and the days after",
-   "sections": [
-    [
-     "Modules",
-     "055zzzzq-two-steps-out.js (HH.twoSteps16), 055zzzzt-the-days-after.js (HH.stepsAfter16), 055zzzzo-who-wakes.js (HH.whoWakes16). Record: CAMP70.twoSteps16, optional; old saves have none."
-    ],
-    [
-     "The dead",
-     "ROT16 (055zzf): mission16 marks anyone who dies in a mission. A saved game used to rebuild every body fresh, with no claim; ROT16 now saves decay, drying, eating, claim, payment and the mark."
-    ],
-    [
-     "Other fixes",
-     "The sea was painted in coloured bands near caves and people (texture unit 5, 001). Wading up a bank no longer needs a jump. The old night that brought both sisters home without the player is gone (055l)."
-    ],
-    [
-     "Test",
-     "tests/two-steps-out.cjs on the virtual Xbox pad: PART=night, left, again, tavi. Results in docs/plans/TWO-STEPS-OUT-BUILD.md."
-    ],
-    [
-     "Hands",
-     "055uz (data), 055va HANDSKIN (supplied bodies), 055v (native bodies, poses, springs), 055t (first person), 055zzzzv HANDMOTION16 (what the hands do in each story pose). The finger spread in Jessie’s captured clips was read backwards; it is corrected in play. Four new poses had taken the names of older ones and replaced them; they are renamed. All of it: docs/HANDS.md."
-    ],
-    [
-     "The shore",
-     "The waterline is smooth instead of stepped, and rip currents show as a darker, calmer lane through the breakers instead of a pale rectangle. Gil’s lantern no longer comes almost twice as fast as it should."
-    ]
-   ]
-  },
-  "Esmaru-v1.10-Mainland-Peoples-Brief.pdf": {
-   "title": "Two Steps Out: who is in it",
-   "sections": [
-    [
-     "Arkaitz",
-     "The second man on the rock is Arkaitz, the Basque in the crew. Gil kills Tavi because she heard Mateo’s real name. Arkaitz kills Hesa so she isn’t left to drown."
-    ],
-    [
-     "The sisters",
-     "Taken from this island by raiders from Lanzarote as children and sold in Seville under the names Juana and Ana. The killing is not shown as spectacle: the player hears the song stop."
-    ]
-   ]
-  },
-  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
-   "title": "Two Steps Out",
-   "images": [
-    [
-     "qa/two-steps-out/02-the-shore.png",
-     "The way home by the shore, at the lowest water of the month"
-    ],
-    [
-     "qa/two-steps-out/03-her-foot.png",
-     "Hesa’s foot is between two stones. The sea is coming in"
-    ],
-    [
-     "qa/two-steps-out/05-tavi-wont-go.png",
-     "Tavi won’t leave her"
-    ],
-    [
-     "qa/two-steps-out/06-carrying-her.png",
-     "Carrying Tavi out. Behind her, Hesa starts to sing"
-    ],
-    [
-     "qa/two-steps-out/12-low-water.png",
-     "The next low water: five of them, poles and a rope"
-    ],
-    [
-     "qa/two-steps-out/13-her-cloak.png",
-     "Soren puts his cloak over her"
-    ]
-   ]
+  "label": "E S M A R U   /   23 DECEMBER 2026   •   THE SECOND NIGHT",
+  "footer": "Current direction   /   Earlier editions follow for reference",
+  "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+  "briefs": {
+    "Esmaru-v1.10-Game-Bible.docx": {
+      "title": "The second night: the bite dream and Ralena's hum",
+      "sections": [
+        [
+          "What Jessie approved",
+          "Night: a broken-sleep dream after the bite, and Ralena humming at the hearth."
+        ],
+        [
+          "The dream",
+          "The night after Oswin bites (Lisuna's arm, or Asha's), Lisuna's sleep breaks. The bite comes back in pieces, in the same dream look as her kill memories: dark edges, drained colour, the world muffled. Oswin over Asha at the gap in the wall at dusk, Asha's jar in the thorns, his head turning to her, then the worst second three times, slower each time. Her own scream from the bite is the one sound that gets through."
+        ],
+        [
+          "Waking at home",
+          "She wakes at about two in the morning, at the family's hearth where the birthday supper was. Through her eyes from her mat: Ralena kneels at the embers with her back to her, feeding them and humming the tune from her memory. The sound and colour of the world come back with the hum, and Lisuna lies down again."
+        ],
+        [
+          "Waking away from home",
+          "If she slept out, there is no fire and nobody awake. She kneels in the dark until first light, and the night costs her more."
+        ],
+        [
+          "One dream a night",
+          "That night the bite comes instead of a kill. A kill she has not dreamt yet comes on a later night."
+        ]
+      ],
+      "closing": "Design and research: docs/BITE-NIGHT.md."
+    },
+    "Esmaru-v1.10-Reference-Art-Brief.docx": {
+      "title": "The second night",
+      "sections": [
+        [
+          "Poses",
+          "One new hand-built pose on the shared rig: Oswin straightening off Asha to look at Lisuna. Ralena uses the existing pose of kneeling to feed a fire. Lisuna is not seen at the hearth: the shot is through her eyes from her mat."
+        ],
+        [
+          "Light",
+          "The hearth at night is the birthday supper's fire, burned down to embers: a small flame and one warm light round Ralena's back. No new models: the fold, the post and the jar are the ones from the attack scene."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+      "title": "The second night",
+      "sections": [
+        [
+          "Plans",
+          "D-pad down, then \"Sleep until morning\" on the free second night, or walk home. Within 12 m of the door the night is at home."
+        ],
+        [
+          "Cost",
+          "A broken night at home costs focus 12 (\"Lie down again\", A). Away from home it costs 25 (\"Wait for first light\"). The dream itself takes no input."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Language-Brief.pdf": {
+      "title": "The second night",
+      "sections": [
+        [
+          "Lines",
+          "Ralena says nothing: she hums, and does not turn round. Lisuna's waking lines are English placeholders waiting on Jessie: \"I wake with my arm held tight against my chest. The cloth is wet through.\" and, for Asha's arm, \"I wake with my hand shut on nothing. I had her cloak. I had it.\""
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Music-Brief.pdf": {
+      "title": "The second night",
+      "sections": [
+        [
+          "Sound",
+          "No score while she sleeps or wakes. In the dream the world is muffled and only her scream gets through. At home, Ralena's recorded hum (the tune from her memory at the supper) plays three times over the fire's crackle, and the muffle opens as it starts."
+        ],
+        [
+          "Wanted",
+          "A take of Ralena at fifty humming the same tune (14-ralena-hearth-hum); the take now used is Ralena at about 32."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "The second night",
+      "sections": [
+        [
+          "Module",
+          "055zzzzv-bite-night.js (HH.biteNight16). Wraps HH.killMemory16.night and .morning. The dream look is now shared from 055zzzzn as HH.killMemory16.look (with a new lift(sec) that opens the muffle slowly). 055zzzc puts Oswin's DNA in its live state."
+        ],
+        [
+          "Save",
+          "story.bite16 = {who, home, cost}, optional, written when she wakes."
+        ],
+        [
+          "Test",
+          "PART=bitenight in tests/lisuna-cinema-play.cjs: the dream at home with the hum, the same night away without it, and no second dream at home at 07:30."
+        ],
+        [
+          "Fix",
+          "011's over-the-shoulder shot now keeps the speaker's head inside the frame when they stand close (tests/story.cjs had failed on it)."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Mainland-Peoples-Brief.pdf": {
+      "title": "The second night",
+      "sections": [
+        [
+          "Castilians",
+          "Nothing changes for the Castilians or the mainland peoples. The second night belongs to the Keilan household: Lisuna, Ralena at the hearth, and the bite at the fold."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+      "title": "The second night",
+      "images": [
+        [
+          "qa/lisuna-cinema/bite-dream-worst.png",
+          "The dream: over Lisuna's shoulder, Oswin's teeth on her arm, colour drained"
+        ],
+        [
+          "qa/lisuna-cinema/bite-hearth.png",
+          "She wakes at home: through her eyes, Ralena at the embers with her back to her, humming"
+        ]
+      ]
+    }
   }
- }
 }

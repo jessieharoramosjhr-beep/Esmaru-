@@ -68,3 +68,25 @@ for module in (B / 'source/soundtrack').glob('*.js'):
     subprocess.run([e, str(module), '--minify-whitespace', '--legal-comments=none',
                     '--charset=utf8', '--log-level=error',
                     '--outfile=' + str(D / 'soundtrack' / module.name)], check=True)
+
+# 3. Story poses live in one shared table (C117_POSE), so a second one of the same name silently replaces the first, in the
+#    older scene too. That happened eight times before 23 Dec 2026. Say so; give the newer pose another name.
+owners = {}
+for p in parts:
+    text, names = p.read_text(encoding='utf-8'), set()
+    names.update(re.findall(r'C117_POSE\.(\w+)\s*=[^=]', text))
+    for m in re.finditer(r'Object\.assign\(C117_POSE,\s*\{', text):
+        depth, i = 1, m.end()
+        while depth and i < len(text):
+            if depth == 1 and (n := re.compile(r'(\w+)\s*\(A\b[^)]*\)\s*\{').match(text, i)) and not re.match(r'[\w.]', text[i - 1]):
+                names.add(n.group(1))
+                i = n.end()
+                depth += 1
+                continue
+            depth += {'{': 1, '}': -1}.get(text[i], 0)
+            i += 1
+    for n in names:
+        owners.setdefault(n, []).append(p.name)
+for n, files in sorted(owners.items()):
+    if len(files) > 1:
+        print(f'WARNING: the pose {n} is defined in {" and ".join(files)}; the last one replaces the others everywhere.')

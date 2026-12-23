@@ -378,7 +378,7 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
             const mean = B.take(kind === 'talk' ? 'grin' : o.take16 || 'watch', s, (t || now) * .8 + (un % 53) * 1.9, LIVE), w = (kind === 'talk' ? .8 : o.take16 ? o.takeW16 : 1) * (1 - pace) * red;
             if (mean) for (let i = 0; i < 20; i++) goal[i] += (LIVE[i] - mean[i]) * w;
             for (let f = 1; f < 5; f++) goal[f * 4] += .05 * vary; }
-          else if (o.take16) { const mean = B.take(o.take16, s, (t || now) + (un % 53) * 1.9, LIVE), w = (o.takeW16 == null ? .7 : o.takeW16) * red; if (mean) for (let i = 0; i < 20; i++) goal[i] += (LIVE[i] - mean[i]) * w; }   /* the pose's own shape, moved by the clip it names (055zzzzv) */
+          else if (o.take16) { const mean = B.take(o.take16, s, (t || now) + (un % 53) * 1.9, LIVE), w = (o.takeW16 == null ? .7 : o.takeW16) * red; if (mean) for (let i = 0; i < 20; i++) goal[i] += (LIVE[i] - mean[i]) * w; }   /* the pose's own shape, moved by the clip it names (055zzzzw) */
           const cap = o.paleCaptureHands && o.paleCaptureHands[s];
           if (cap && cap.length === 20 && cap.every(Number.isFinite)) { const w = o.paleCaptureWeight == null ? 1 : o.paleCaptureWeight; captured(cap, CAP); for (let i = 0; i < 20; i++) goal[i] += (CAP[i] - goal[i]) * w; }
         }

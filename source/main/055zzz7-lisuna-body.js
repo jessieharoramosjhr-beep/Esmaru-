@@ -20,7 +20,7 @@
    Her hands are Jessie's (23 Dec: "use my hands on her body"). The supplied model has fingers but one bone a hand, so no
    finger of hers ever moved. At load the model's hands come off at the wrist and the hand sculpted from Jessie's photos and
    videos goes on (055uz, fitted and drawn by 055va HANDSKIN): fifteen bones a hand, 055v's poses and springs, and
-   Jessie's captured fingers wherever a pose asks for them (055zzzzv says which clip goes where). Her own skin colour,
+   Jessie's captured fingers wherever a pose asks for them (055zzzzw says which clip goes where). Her own skin colour,
    measured above the wrist. docs/HANDS.md. The wrist joint moves up 4 cm to where her wrist is: it was in
    the palm, so the hand bent in the middle and held things sat in her fingers. The forearm now shares its turn along its
    length instead of all at the wrist.

@@ -139,7 +139,7 @@ HH.twoSteps16=(()=>{
   Object.assign(C117_POSE,{
     caught16(A,D,k,t){A.legs=[.2,-.34,-.1,-.12];A.P0[0]=D.legLen*.975;A.T1[0]=-.05-.05*sin(t*1.1);A.T1[2]=.05*sin(t*.8);A.la=.22;A.ra=.3;A.lf=.62;A.rf=.7;A.lz=.16;A.rz=-.16;A.H1[0]=-.1},
     palm16(A,D,k){C117_POSE.watch(A,D,k,0);A.ra=1.42*k;A.rf=.18;A.rz=-.06;A.H1[1]=-.3*k},
-    face16(A,D,k,t){C117_POSE.caught16(A,D,k,t);const e=ease(k);A.la=.22+.78*e;A.ra=.3+.7*e;A.lf=.62+.2*e;A.rf=.7+.12*e;A.lz=.16-.36*e;A.rz=-.16+.36*e;A.H1[0]=-.1-.12*e},
+    hideFace16(A,D,k,t){C117_POSE.caught16(A,D,k,t);const e=ease(k);A.la=.22+.78*e;A.ra=.3+.7*e;A.lf=.62+.2*e;A.rf=.7+.12*e;A.lz=.16-.36*e;A.rz=-.16+.36*e;A.H1[0]=-.1-.12*e},
     held16(A,D,k,t){A.legs=[.2,-.4,-.1,-.3];A.T1[0]=.02;A.H1[0]=.18;A.la=A.ra=.5;A.lf=A.rf=1.25;A.lz=-.2;A.rz=.2},
     ears16(A,D,k){const e=ease(k);A.la=.1+1.32*e;A.ra=.1+1.32*e;A.lf=.3+.65*e;A.rf=.3+.65*e;A.lz=.04-.2*e;A.rz=-.04+.2*e},
     laughOut16(A,D,k,t){A.la=A.ra=.86;A.lf=A.rf=2.2;A.lz=-.3;A.rz=.3;A.T1[0]=-.22+.05*sin(t*15)*k;A.H1[0]=-.24+.04*sin(t*15)*k},
@@ -526,8 +526,8 @@ HH.twoSteps16=(()=>{
         if(!asked){asked=1;say('H10a',.5,'H10b','H10c',.6,'H10d',()=>{tv.pose='held16';tv.up=1},1.1,'H10e',.5,'H10f',.7,'H11a',()=>{asked=3},2.6,'H11b',.3,'H11c',.4,()=>{asked=5},.6,'H12a',.4,()=>{asked=6},'H12b',.7,()=>{asked=8;R.open=1;ctx.checkpoint('choice16')})}
         if(tv.up){put16(tv,dt);turnTo(tv,h,dt)}
         if(strikeK<0&&dist(P,S)<4)gaze(dt,asked===6||asked===7?lamp:asked<8||openT<3?(talking==='Tavi'&&!tv.up?tv:mid):null,asked===6||asked===7?.2:1.42);
-        if(asked>=3&&asked<5){faceK=min(1,faceK+dt*.8);h.pose='face16';h.k=faceK;turnTo(h,tv,dt)}
-        else if(asked>=5){faceK=max(0,faceK-dt);h.pose=faceK?'face16':'caught16';h.k=faceK;turnTo(h,asked===6?lamp:P,dt);if(tv.pose!=='drop16')tv.pose='hugHer16'}
+        if(asked>=3&&asked<5){faceK=min(1,faceK+dt*.8);h.pose='hideFace16';h.k=faceK;turnTo(h,tv,dt)}
+        else if(asked>=5){faceK=max(0,faceK-dt);h.pose=faceK?'hideFace16':'caught16';h.k=faceK;turnTo(h,asked===6?lamp:P,dt);if(tv.pose!=='drop16')tv.pose='hugHer16'}
         else{h.pose='caught16';turnTo(h,tv.up?tv:P,dt)}
         if(asked>=8){
           openT+=dt;

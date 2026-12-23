@@ -201,6 +201,13 @@ HH.killMemory16=(()=>{
       else if(!on&&LP){master.disconnect();LP.disconnect();LP=null;master.connect(AC.destination)}
     }catch(_){}
   }
+  // The world comes back slowly (the hum at the hearth, 055zzzzv BITENIGHT16): the low-pass opens over sec, then
+  // comes out of the chain.
+  function lift(sec){
+    if(!LP)return;
+    try{LP.frequency.cancelScheduledValues(AC.currentTime);LP.frequency.setTargetAtTime(18000,AC.currentTime,Math.max(.05,sec/4))}catch(_){}
+    setTimeout(()=>{if(LP)muffle(false)},sec*1000);
+  }
   const CRY={goat:'audio/fauna/goat-bleat.mp3',kid:'audio/fauna/goat-bleat.mp3',lizard:'audio/sfx/stone-impact.mp3',
     m:'audio/voice/eat16/eat_m_scream_01.mp3',f:'audio/voice/eat16/eat_f_scream_01.mp3',wake:'audio/voice/lisuna/lisuna_hurt_severe_01.mp3'};
   const cryOf=m=>CRY[m.kind]||(m.kind==='person'?CRY[m.sex==='f'?'f':'m']:CRY.lizard);
@@ -443,6 +450,8 @@ HH.killMemory16=(()=>{
   };
   return {
     M,night,morning,take,stop,bandOf,tick:dt=>tick(dt,'days'),debug:{plan,wakeLine,frames,trim,store,flashCheck},
+    // The dream look, for the other dreams of her act (055zzzzv, the bite): one look, not a second one.
+    look:{edges,drain,muffle,lift,sound,load,CRY,stage,phone,muffled:()=>!!LP},
     trace:()=>{const sto=story(),st=sto?.mem16;return {made:M.made,dreams:M.dreams,flashes:M.flashes,ticks:M.ticks,cost:M.cost,err:M.err,
       woke:M.woke,flash:M.flash,sounds:M.sounds||0,play:M.play&&{...M.play},pend:pend.length,slots:SLOT.filter(s=>s.e).length,
       list:st?st.list.map(m=>({id:m.id,kind:m.kind,who:m.who,F:m.F,K:m.K,n:m.n,night:m.night,stage:m.stage,fl:m.fl})):[],nights:st?.nights??0,leg:st?.leg??'',

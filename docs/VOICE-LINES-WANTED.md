@@ -58,7 +58,16 @@ would replace it.
 | `game/audio/voice/lisuna/lisuna_breath_blown_01.mp3` | [out of breath after a hard run, a teenage girl, panting hard through the mouth, slowly calming] hhh-hah… hhh-hah… hhh… hah… hhh… |
 | `game/audio/voice/lisuna/lisuna_breath_dizzy_01.mp3` | [standing up too fast, light-headed and hungry, a weak unsteady breath] mm… hhh… |
 
-## 5. Two Steps Out, the night Hesa dies (055zzzzq, docs/scripts/lisuna/later/two-steps-out/)
+## 5. Ralena humming at the hearth, at 50 (055zzzzv, docs/BITE-NIGHT.md)
+On the second night after the bite, Lisuna wakes to her mother humming at the hearth. For now it is young Ralena's take
+from her memory (`08-ralena-hum`, about 32). A take of Ralena at 50, the same tune, would replace it (and could serve at
+the supper too, the `14-ralena-supper-hum` the folder's README lists).
+
+| File | Text to paste |
+|---|---|
+| `game/audio/voice/ralena-ptsd/14-ralena-hearth-hum.mp3` | [a tired woman of fifty, humming softly to herself late at night by a fire, lips closed, the same slow tune, no words] mm-mm-mmm… mm-mm… mmm… |
+
+## 6. Two Steps Out, the night Hesa dies (055zzzzq, docs/scripts/lisuna/later/two-steps-out/)
 Everything in this mission is a caption for now. The Castilian lines below can be recorded once a native speaker has read
 them. The Keilan lines (all of Hesa's, and most of Lisuna's and Tavi's) wait for approved Keilan, so they aren't listed.
 

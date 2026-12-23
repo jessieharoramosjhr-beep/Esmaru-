@@ -199,6 +199,7 @@ Regression after this change (seed 905357006, one at a time): PART=goats 4/4 pen
 Not built: no drink or thirst; no other source of food on the island (wild food, stealing from the shore party); the Day 2 evening has no meal (the plan has none); Mateo's time doesn't read `body16`.
 Built 23 Dec: the slump and the breath now show in first person (055zzzzr FIRSTBODY16, docs/FIRST-BODY.md).
 Built 23 Dec: thirst, the spring, fern root, dates and the sailors' biscuit, all feeding the supper on the third morning (055zzzzu WATER_FOOD16, docs/WATER-FOOD.md). Still not built: Mateo's time doesn't read `body16`.
+Built 23 Dec: the second night after the bite breaks with the bite as a dream (KILLMEM16's look), and at home she wakes to Ralena humming at the hearth; away from home there is no hum and it costs more (055zzzzv BITENIGHT16, docs/BITE-NIGHT.md).
 
 ## Resume here
 
