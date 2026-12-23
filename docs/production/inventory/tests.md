@@ -75,7 +75,7 @@
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 15798 |
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |
 | [tests/lisuna-life.cjs](../../../tests/lisuna-life.cjs) | 7882 |
-| [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 25626 |
+| [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 26170 |
 | [tests/lisuna-opening-voice.cjs](../../../tests/lisuna-opening-voice.cjs) | 5954 |
 | [tests/lisuna-reactions.cjs](../../../tests/lisuna-reactions.cjs) | 3238 |
 | [tests/lisuna-route.cjs](../../../tests/lisuna-route.cjs) | 4708 |
@@ -124,7 +124,7 @@
 | [tests/smoke.cjs](../../../tests/smoke.cjs) | 5401 |
 | [tests/smooth-frame.cjs](../../../tests/smooth-frame.cjs) | 6689 |
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
-| [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 11570 |
+| [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 13007 |
 | [tests/story.cjs](../../../tests/story.cjs) | 11554 |
 | [tests/strays-closeup.cjs](../../../tests/strays-closeup.cjs) | 2120 |
 | [tests/strike-pad.cjs](../../../tests/strike-pad.cjs) | 1341 |
