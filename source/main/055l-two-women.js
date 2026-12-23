@@ -286,18 +286,18 @@
       if (A.some(held)) {
         if (!t.frayAsk && dayCount >= (t.landed || 1) + 2) t.frayAsk = dayCount;
         if (t.kin && t.drain < 8 && t.drainDay !== dayCount) { t.drainDay = dayCount; t.drain++; stand('originals', -1, 'Holds two Moss daughters'); }
-        if (t.rescueAt && dayCount >= t.rescueAt && gameHour() < 5) { t.rescueAt = (dayCount || 1) + 2; t.tries++;
+        if (t.rescueAt && dayCount >= t.rescueAt && gameHour() < 5 && !HH.twoSteps16?.waits()) { t.rescueAt = (dayCount || 1) + 2; t.tries++;
           const house = (() => { try { return typeof st115MyHouse === 'function' && !!st115MyHouse(); } catch (_) { return false; } })();
-          if (house) { stand('originals', -2, 'Kept the Moss daughters behind a barred door');
-            toast('two1125', 'In the night someone tried your door. In the morning there are two bowls of barley on the step, one for each sister.', 7000);
-            note('The Moss hearth came for Hesa and Tavi in the night and found the door barred. They left two bowls of barley on the step.'); }
-          else { const k = villagers().find(v => v.v && uid68(v) === t.kinBy) || person('Tobin Moss');
-            for (const e of A.filter(held)) { freeOne(e, 'rescued'); recOf(e).kin1125 = k ? uid68(k) : 0; goHome(e, k); }
-            try { scapegoat72('The islanders took the steward’s two women in the night.', 4); } catch (_) {}
-            toast('two1125', 'In the night ' + (k ? k.v.name : 'the Moss hearth') + ' came for Hesa and Tavi. They are gone to their grandfather’s fire. The bill of sale is still in your chest.', 8000);
-            note('In the night the Moss hearth took Hesa and Tavi home. The settlers call it theft.'); } } }
+          /* The night itself is Lisuna's to play (055zzzzq, Two Steps Out) and waits for her. On an older start without
+             her, the family still tries, and is seen or barred. It never brings both sisters home: held, Hesa does not
+             get home on any road (Jessie, 22 Dec 2026). */
+          stand('originals', -2, 'Kept the Moss daughters behind a barred door');
+          toast('two1125', (house ? 'In the night someone tried your door.' : 'In the night someone came as far as the store. Samuel was awake.') + ' In the morning there are two bowls of barley on the step, one for each sister.', 7000);
+          note('The Moss hearth came for Hesa and Tavi in the night and could not get them out. They left two bowls of barley on the step.'); } }
     } catch (_) {} }, { id: 'two1125/tick', owner: 'claudeA' });
 
-  HH.two1125 = { women: WOMEN, find: all, isSister: e => !!W(e), isHeld: e => !!(W(e) && held(e)), spawn: spawnTwo, lengua, lesson, kinScene, frayScene, state: () => ({ ...T() }), _t: 0 };
+  HH.two1125 = { women: WOMEN, find: all, isSister: e => !!W(e), isHeld: e => !!(W(e) && held(e)), spawn: spawnTwo, lengua, lesson, kinScene, frayScene, state: () => ({ ...T() }), _t: 0,
+    /* for Two Steps Out and the days after (055zzzzq, 055zzzzr) */
+    release: e => freeOne(e, 'rescued'), goHome, rec: recOf, person, rename, live: T };
 })();
 /* ===================== [TWO SISTERS ON THE BOAT v1.12.5] END ===================== */

@@ -43,6 +43,7 @@ HH.openDays16=(()=>{
         if(late())choices.push(['Go home and sleep',()=>{
           // Her kills come back first (055zzzzn), then the night runs.
           const bed=()=>{ctx.story.wakes16='sleep';ctx.finish()};
+          if(after?.evening(back))return;   // supper first, if Tavi has something to say at it (055zzzzr)
           if(!HH.killMemory16?.night(ctx,p,bed))bed();
         }]);
         else choices.push(['Wait until evening',()=>{wait(18.25);back()}]);
@@ -56,6 +57,7 @@ HH.openDays16=(()=>{
       pool?.menu(choices,back);
       goats?.menu(choices,back);
       quarry?.menu(choices,back);
+      after?.menu(choices,back);
       ctx.scene('A moment to myself',sleepTimeText65(time()),hunt?
         'I have walked this path a hundred times. Today I count the places a man could hide.':
         later?(late()?'The lamps are lit. Mother will have left the door for me.':'Nobody needs me until dark. That used to be the best part of a day.'):
@@ -74,6 +76,7 @@ HH.openDays16=(()=>{
     const eye=HH.stalkEye16?.start(p);
     const watch=later?null:HH.shipWatch16?.start(ctx,p,save,dry,reachable);
     const village=HH.village16?.start(ctx,p,L,id);   // who is where on her free time, the querns, Dara's post (055zzzzp)
+    const after=HH.stepsAfter16?.start(ctx,p,L,id,dry,reachable);   // the days after Two Steps Out (055zzzzr)
     const early='Y / E · Wait here until '+when;
     function tick(dt,leg,b,held,busy){
       if(document.hidden)return;
@@ -105,6 +108,9 @@ HH.openDays16=(()=>{
       eye?.tick(dt,leg,b,held,!!whistle?.busy());
       if(whistle?.busy())return;
       if(quarry?.tick(dt,leg,b,held,use,y,false))use=false;
+      const said=quarry?.carrying?undefined:after?.tick(dt,leg,b,held,use);
+      if(said){save();return said}
+      if(said==='')use=false;
       const result=watch?.tick(dt,leg,b,held);
       if(result)return result;
       const tracking=p.route==='water';
@@ -143,7 +149,7 @@ HH.openDays16=(()=>{
       if(plan||near&&use){save();return plan||later?'plans':open?'begin':'wait'}
       if((age+=dt)>=45)save();
     }
-    return {p,tick,menu,save,sisters,watch,village,valley,party,pool,goats,whistle,body,quarry,eye,wait:()=>wait(hour),ready};
+    return {p,tick,menu,save,sisters,watch,village,valley,party,pool,goats,whistle,body,quarry,eye,after,wait:()=>wait(hour),ready};
   }
   return {start,prepare};
 })();

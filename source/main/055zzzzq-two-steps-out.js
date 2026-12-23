@@ -743,6 +743,8 @@ HH.twoSteps16=(()=>{
     if(resume==='home16')home();else walk(LEGS.has(resume)?resume:'bar16');
   }
   function settings16(){return S}
-  return {owns:leg=>LEGS.has(leg),first:'bar16',due,play,locate,sisters,held,fresh,stats:()=>({...STATS}),state:()=>live?.state?.()||null,fast:n=>live?.fast?.(n),
+  return {owns:leg=>LEGS.has(leg),first:'bar16',due,play,locate,sisters,held,fresh,lookout,
+    waits:()=>{try{return held()&&!CAMP70.twoSteps16&&HH.whoWakes16.possible()}catch(_){return false}},   // the family's try is this night, not 055l's
+    voice:{box:voiceBox,note,CALL,BEAT},stats:()=>({...STATS}),state:()=>live?.state?.()||null,fast:n=>live?.fast?.(n),
     after(story){HH.stepsAfter16?.settle(story)},mateoLine(){return HH.stepsAfter16?.mateoLine?.()||''},LINES:N,TRY};
 })();

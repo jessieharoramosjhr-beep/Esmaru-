@@ -13,7 +13,12 @@
    summer and the player can watch it change: summer coast ~7 game days to bones, winter heights most of a year.
    Shown: decay tints and swells the body on the GPU (uRot16 in the human shader), a stain on the ground, flies and their
    buzz; passers-by react and name the dead (or can't); the gravedigger digs a real grave (limited per day) before lowering.
-   Unclaimed bodies (no kin, no community, no one paying) stay where they lie until someone pays or carries them. */
+   Unclaimed bodies (no kin, no community, no one paying) stay where they lie until someone pays or carries them.
+   THE MISSION DEAD (Jessie, 22 Dec 2026: "anyone who dies in a mission and isn't picked up will be left to rot"). A body
+   made while a mission is on carries mission16: no kin, parish, gravedigger or Keilan party comes for it by itself. It
+   goes through every stage, the animals open it by the third day (vultures find a body within about a day [S]; the third
+   day is [G]), and it ends when someone carries it, buries it or pays for it, or, below the high-water line, when the sea
+   has had the bones for three days. A body that has been picked up once is an ordinary body again. */
 const ROT16 = (() => {
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   /* stage thresholds in degree days (game days x mean C above 4) */
@@ -41,7 +46,14 @@ const ROT16 = (() => {
   function dryAt(x, z) { try { if (typeof WEB16 !== 'undefined' && WEB16.F.built) { const i = WEB16.ci(x, z), F = WEB16.F, r = WEB16.W.reg, lee = WEB16.sideOf(i) < -.2;
     const air = r === 'calima' ? 1.4 : r === 'front' ? .1 : r === 'still' ? .5 : lee ? .85 : .45;
     return air + (1 - F.water[i]) * .3 + Math.max(0, tempAt(x, z) - 26) * .04; } } catch (_) {} return .5; }
-  const STATS = { bodies: 0, stages: {}, reacts: 0, keilan: 0, dug: 0, paid: 0, reported: 0 };
+  const STATS = { bodies: 0, stages: {}, reacts: 0, keilan: 0, dug: 0, paid: 0, reported: 0, mission: 0, sea: 0 };
+  /* a mission is on: Lisuna's act, a scene that has to be finished, or whatever sets HH.mission16.on */
+  const inMission = () => { try { return !!(HH.mission16 && HH.mission16.on || HH.islandNight && HH.islandNight.active || CINE69.scene && CINE69.scene.mission); } catch (_) { return false; } };
+  { const old = addProp; addProp = function (id) { const p = old.apply(this, arguments);
+      if (id === 'body' && p && p.mission16 === undefined && !BODY63.carry && !p.campaignStory16 && inMission()) { p.mission16 = dayCount || 1; p.claim16 = 'none'; STATS.mission++; } return p; }; }
+  /* the island's clock in hours. Days the player slept through, or lived as Lisuna, still pass over the dead. */
+  const clock = () => { try { return (dayCount || 0) * 24 + phaseOf(tod) * 24; } catch (_) { return 0; } };
+  function passed(p, dh) { const now = clock(), gap = now - (p.at16 ?? now); p.at16 = now; return gap > dh + .5 && gap < 2400 ? gap : dh; }
   function decay(p, dh) {
     const t = tempAt(p.cx, p.cz), sun = (() => { try { return typeof sunFrac === 'function' ? sunFrac(Math.floor(p.cx), p.y + .5, Math.floor(p.cz)) : 1 } catch (_) { return 1 } })();
     let r = Math.max(0, t - 4) / 24 * dh; /* degree days */
@@ -90,6 +102,7 @@ const ROT16 = (() => {
     } finally { for (const k of fake) delete FUNERAL68.tasks[k]; }
   };
   function claimed(p) {
+    if (p.mission16 && !p.paid16) return false; /* the mission dead wait for someone who chooses to */
     if (p.paid16 || p.claim16 === 'kin' || !p.claim16) return true;
     if (p.claim16 === 'parish') { if ((town.coin || 0) >= PAUPER && !p.parishAsked16) { town.coin -= PAUPER; p.paid16 = 'parish'; STATS.paid++; return true; } return false; }
     return false; /* keilan (their own take them), none */
@@ -151,13 +164,24 @@ const ROT16 = (() => {
     if (kin && typeof remember68 === 'function') try { remember68(e, 'lostfound16', 'Found ' + p.victim + ' lying ' + (p.place16 || 'out on the land') + ', ' + NAMES[st] + '.') } catch (_) {}
     STATS.reacts++;
   }
+  /* ---------- the mission dead: opened by the animals out of sight, and at the end the sea's ---------- */
+  function missionDead(p) {
+    const far = Math.hypot(p.cx - P.x, p.cz - P.z) > 26, days = dayCount - (p.dayDied || dayCount);
+    if (!p.eaten72 && far && days >= (p.eat16 || 3)) p.eaten72 = true;
+    if (stageOf(p) !== 'remains') { p.bones16 = 0; return false; }
+    if (!p.bones16) p.bones16 = dayCount;
+    let tidal = false; try { tidal = p.y <= SEA + 1 && TIDE1125.tidal(p.cx, p.cz); } catch (_) {}
+    if (!tidal || !far || dayCount - p.bones16 < 3) return false;
+    STATS.sea++; try { HH.run('dead16:sea', p); } catch (_) {} removeProp(p, false); return true;
+  }
   /* ---------- the pass, once a real second ---------- */
   let acc = 0;
   function pass(dt) {
     acc += dt; if (acc < 1) return; const dh = acc / ghs(); acc = 0; let n = 0;
     for (let k = props.length - 1; k >= 0; k--) {
       const p = props[k]; if (p.tid !== 'body' || p.living63) continue; n++;
-      decay(p, dh);
+      decay(p, passed(p, dh));
+      if (p.mission16 && missionDead(p)) continue;
       const st = stageOf(p); if (st !== p.stage16) { p.stage16 = st; STATS.stages[st] = (STATS.stages[st] || 0) + 1; }
       if (p.claim16 === 'keilan' && (dayCount - (p.dayDied || dayCount)) >= 1 && !p.funeral68) { keilanTake(p); continue; }
       /* passers-by within a few steps notice it (the stronger the smell, the farther) */
@@ -207,7 +231,7 @@ const ROT16 = (() => {
     } catch (_) {} return a;
   }, { id: 'lead/rot16:acts', owner: 'lead', order: 99435 });
   /* save: the body props carry add16/dry16/claim16/paid16 themselves (props save their fields); the dig count rides on town */
-  return { STATS, stageOf, lookOf, look, decay, claimFor, claimed, keilanTake, NAMES, pass, describe };
+  return { STATS, stageOf, lookOf, look, decay, claimFor, claimed, keilanTake, NAMES, pass, describe, inMission };
 })();
 
 window.ROT16 = ROT16; /* for the debug harness and tests */
