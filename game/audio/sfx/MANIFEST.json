@@ -689,6 +689,22 @@
       "supporting_references": [
         "docs/LISUNA.md section 2 (dress)"
       ]
+    },
+    "quern": {
+      "title": "quern1.aif",
+      "author": "neilg",
+      "source_url": "https://freesound.org/people/neilg/sounds/18797/",
+      "download_url": "https://cdn.freesound.org/previews/18/18797_39093-hq.mp3",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidence": "Freesound description: \"sound of rotary quern grinding bere-meal\"; tags field-recording, grain, handmill, iron-age.",
+      "sha256": "7b59ce9c986cb053ba8649b970fcb5498216caf2a7656b4f8aba7b18a5fa8866",
+      "retrieved": "2026-12-22",
+      "research_note": "Ralena turning her rotary hand quern on the second day (docs/LISUNA.md section 2: rotary querns of volcanic stone were household objects on pre-European Gran Canaria). Bere is an old barley; the Keilan grind toasted barley. The Freesound preview (lossy) is the source.",
+      "supporting_references": [
+        "docs/LISUNA.md section 2 (querns)",
+        "docs/VILLAGE-DAY.md"
+      ]
     }
   },
   "assets": {
@@ -2395,6 +2411,24 @@
       "license": "CC0 1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "changes": "Cuts, mono conversion, filters, normalization, fades and MP3 encoding; see processing."
+    },
+    "quern": {
+      "file": "audio/sfx/quern.mp3",
+      "source": "quern",
+      "source_cuts": [
+        [
+          5.0,
+          12.0
+        ]
+      ],
+      "duration": 12.042,
+      "sample_rate": 44100,
+      "channels": 1,
+      "bytes": 144867,
+      "sha256": "1e2fdc56c4aa673cc2df69e41a1c488763828d3ca8f9fccb11e5b72f155dfed3",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Cut 5-17 s, mono, 70 Hz high-pass, loudness normalization (-20 LUFS), 0.25 s fade in and 0.3 s fade out, MP3 96 kbps."
     }
   },
   "cues": {

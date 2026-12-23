@@ -8,6 +8,8 @@
 //   Add TABLE_ONLY=1 to PART=birthday for the seated controller interactions alone.
 //   PART=wave advances only the dinner clock and plays the memory, choices and greeting at normal speed.
 //   PART=village: first-person Cliff Watch, door and ground support, controller walk to Asha.
+//   PART=afternoon: the free afternoon wakes up (055zzzzp): the village moves around her on the pad; Mother at the quern,
+//     Oren at the fold wall, Dara at her door with the knot on her post, Asha grinding at her door, the spring heard.
 //   PART=hold: Dara's door. Say "He asked for you" and the camera cuts to Dara and holds on her (a reaction hold).
 //   PART=name: lead Oswin to the trees on the rope. Hurrying rumbles the pad. At the trees the true name is unheard: the
 //     island falls silent while Dara speaks.
@@ -119,6 +121,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='goats')kept.prep16={leg:'spring',tod:.30};
     if(PART==='stones')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='dream')kept.prep16={leg:'spring',tod:.30,focus:100};
+    if(PART==='afternoon')kept.prep16={leg:'spring',tod:+(process.env.TOD||.45),focus:100};
     if(PART==='eye')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='rot')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='unravel')kept.prep16={leg:'spring',tod:.30,focus:100};
@@ -127,7 +130,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='body')kept.prep16={leg:'spring',tod:.12,body16:{fuel:-1200,ate:{},day:2,said:'',spent:0}};
     if(PART==='whistle')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
-    const leg={save:'spring',perf:'spring',unravel:'spring',rot:'spring',eye:'spring',stones:'spring',dream:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara',ash:'search',jar:'longway'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:PART==='jar'?{...kept,waterLeft:100}:PART==='ash'?{...base}:kept;
+    const leg={save:'spring',perf:'spring',unravel:'spring',rot:'spring',eye:'spring',stones:'spring',dream:'spring',afternoon:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara',ash:'search',jar:'longway'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:PART==='jar'?{...kept,waterLeft:100}:PART==='ash'?{...base}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -343,7 +346,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='save'||PART==='perf'||PART==='dream'||PART==='unravel'||PART==='rot'||PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
+    if(PART==='save'||PART==='perf'||PART==='dream'||PART==='afternoon'||PART==='unravel'||PART==='rot'||PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
       const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
       const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
       await page.waitForTimeout(700);
@@ -646,6 +649,52 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.ok(!await J(U+'.kinRed()'));await ev(U+'.killed({who:"kin"})');assert.ok(await J(U+'.kinRed()'),'her people turn red in the eye');
         assert.equal(u.stats.err,'');
         console.log('PASS unravelling: Kosvu, traded at Dara’s and on the beach, shared at home, supper, Humen, Olsamel, Loska, the eye');
+      }else if(PART==='afternoon'){
+        // The free afternoon wakes up (055zzzzp VILLAGE16): the village runs its own day around her on the pad, and the places
+        // her thoughts name are true when she gets there: Mother at the quern, Oren at the fold wall, Dara at her door with
+        // the knot on her post, Asha grinding at her door; a third of the rest keep to the house.
+        const V='HH.village16',Vt=async()=>J(V+'.trace()');
+        const who=`(()=>{const L=HH.lisunaDays.live().L,o=[];for(const e of ents)if(e&&e.v&&e.v.native63&&!e.dead&&Math.hypot(e.x-L.start.x,e.z-L.start.z)<90)
+          o.push([e.v.name,+e.x.toFixed(1),+e.z.toFixed(1)]);return o})()`;
+        await page.waitForFunction(()=>__fix111.ev('HH.village16.trace().ticks>30'),null,{timeout:20000});
+        let v=await Vt();console.log('stage',JSON.stringify(v.stage),'hour',v.hour,'leg',v.leg,'kept',v.kept,'anchors',v.anchors);
+        assert.equal(v.leg,'spring');assert.equal(v.kept,true);assert.equal(v.anchors,4,'Mother, Oren, Dara and Asha have their places');
+        const a=await J(who);
+        // Walk her down the path on the pad while the village runs: left stick forward for a few seconds.
+        await pad.axis(page,1,-1);await page.waitForTimeout(4000);await pad.axis(page,1,0);
+        for(let k=0;k<5;k++){await page.waitForTimeout(6000);v=await Vt();console.log('village',k,v.hour,'near',v.near,'home',v.home,'sound',JSON.stringify(v.sound),v.err||'');
+          for(const q of v.people)if(['Mira Vale','Oren Clay','Dara Wren','Asha Wren'].includes(q[0])||k===4)console.log('  ',JSON.stringify(q))}
+        assert.equal(v.err,'',v.err);
+        const b=await J(who);let moved=0;for(let i=0;i<Math.min(a.length,b.length);i++)if(Math.hypot(a[i][1]-b[i][1],a[i][2]-b[i][2])>.5)moved++;
+        console.log('moved',moved,'of',a.length);assert.ok(moved>=a.length/2,'most of the village moves around her');
+        const P4=Object.fromEntries(v.people.map(q=>[q[0],q]));
+        const at=(n,task)=>{const q=P4[n],s=v.stage.people[n];return q&&q[9]===task&&Math.hypot(q[1]-s[1],q[2]-s[2])<1.3};
+        assert.ok(at('Mira Vale','quern')&&P4['Mira Vale'][7]&&/^i_(quern|pour)$/.test(P4['Mira Vale'][7]),'Mother kneels at her quern: '+JSON.stringify(P4['Mira Vale']));
+        assert.ok(at('Oren Clay','watch16'),'Oren keeps watch at the fold wall: '+JSON.stringify(P4['Oren Clay']));
+        assert.ok(at('Dara Wren','net'),'Dara is at her door: '+JSON.stringify(P4['Dara Wren']));
+        assert.ok(at('Asha Wren','quern'),'Asha grinds at her door: '+JSON.stringify(P4['Asha Wren']));
+        assert.ok(v.home>0,'some keep to the house on the tense day');
+        assert.ok(v.sound&&v.sound.spring,'the spring is heard');
+        // Look at each place from a few metres off, as she would walking past, then aim from the real camera.
+        const look=async(name,file,dist=3.6,lift=1.1,side=false)=>{
+          const r=await J(`(()=>{const e=ents.find(x=>x&&x.v&&x.v.name===${JSON.stringify(name)});if(!e)return null;
+            const a0=${side?'(e.yaw||0)+Math.PI/2':'0'};for(let i=0;i<16;i++){const a=a0+(i%2?-1:1)*Math.ceil(i/2)*Math.PI/8,x=e.x+${dist}*Math.sin(a),z=e.z+${dist}*Math.cos(a),y=c117Gy(x,z);
+              if(Math.abs(y-e.y)>1.2||!standOK(Math.floor(x),Math.floor(y+.5),Math.floor(z))||coll(x,y+.05,z,P.hw,P.h)||waterAt(x,y,z)||!lawLOS(x,y+1.5,z,e.x,e.y+1.2,e.z))continue;
+              P.x=x;P.y=y+.02;P.z=z;P.vx=P.vz=0;P.yaw=c117Yaw(e.x-x,e.z-z);P.pitch=Math.atan2(e.y+${lift}-(y+1.4),${dist});return [i,e.v.act,e.v.pose68||'']}
+            return 'no clear bearing'})()`);
+          await page.waitForTimeout(1500);
+          const seen=await J(`(()=>{const e=ents.find(x=>x&&x.v&&x.v.name===${JSON.stringify(name)});
+            return {d:+Math.hypot(e.x-P.x,e.z-P.z).toFixed(2),yaw:+P.yaw.toFixed(2),want:+c117Yaw(e.x-P.x,e.z-P.z).toFixed(2),P:[+P.x.toFixed(1),+P.z.toFixed(1)],e:[+e.x.toFixed(1),+e.z.toFixed(1)],
+              hidden:!!e.hidden,act:e.v.act,pose:e.v.pose68||'',drawn:HH.village16.M.drawn,eyaw:+(e.yaw||0).toFixed(2),ryaw:e.ryaw!=null?+e.ryaw.toFixed(2):null,q:C117.q.filter(o=>/quern16|mill16|door/.test(o.m)).map(o=>o.m)}})()`);
+          console.log('look',name,JSON.stringify(r),JSON.stringify(seen));await shot(file);
+        };
+        await look('Mira Vale','afternoon-mother',2.6,.6);
+        await look('Mira Vale','afternoon-mother-side',2.2,.5,true);
+        await look('Oren Clay','afternoon-oren');
+        await look('Dara Wren','afternoon-dara',3.2,.9);
+        await look('Asha Wren','afternoon-asha',2.6,.5,true);
+        const errs=await J('HH.village16.M.err');assert.equal(errs,'');
+        console.log('PASS free afternoon: the village moves, Mother grinds, Oren at his wall, Dara at her door, Asha at hers, the spring');
       }else if(PART==='dream'){
         // Kill memories (055zzzzn): a goat stoned and finished on the pad is recorded; "Sleep until morning" plays it
         // back as a dream through her eyes, the worst second three times; she wakes with focus gone. By day at the place,

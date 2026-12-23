@@ -73,6 +73,7 @@ HH.openDays16=(()=>{
     const quarry=HH.openHunt16?.start(ctx,p,L,id,dry,reachable,save);
     const eye=HH.stalkEye16?.start(p);
     const watch=later?null:HH.shipWatch16?.start(ctx,p,save,dry,reachable);
+    const village=HH.village16?.start(ctx,p,L,id);   // who is where on her free time, the querns, Dara's post (055zzzzp)
     const early='Y / E · Wait here until '+when;
     function tick(dt,leg,b,held,busy){
       if(document.hidden)return;
@@ -85,6 +86,7 @@ HH.openDays16=(()=>{
       p.tod=(p.tod+dt/(60*S.dayLen))%1;leg.tod=p.tod;
       if(later&&p.tod>.955){ctx.story.wakes16='sleep';return 'late'}   // five in the morning: she drops where she is
       HH.killMemory16?.tick(dt);   // her kills are recorded as they happen (055zzzzn)
+      HH.village16?.tick(dt,p);   // the village keeps its own day around her (055zzzzp)
       body?.tick(dt,leg,whistle?.fighting()?'fight':goats?.herd?'herd':quarry?.carrying?'carry':'');
       const minute=Math.floor(time()*60);
       const open=ready(),near=Math.hypot(P.x-dest.x,P.z-dest.z)<2.65&&Math.abs(P.y-dest.y)<2.2;
@@ -141,7 +143,7 @@ HH.openDays16=(()=>{
       if(plan||near&&use){save();return plan||later?'plans':open?'begin':'wait'}
       if((age+=dt)>=45)save();
     }
-    return {p,tick,menu,save,sisters,watch,valley,party,pool,goats,whistle,body,quarry,eye,wait:()=>wait(hour),ready};
+    return {p,tick,menu,save,sisters,watch,village,valley,party,pool,goats,whistle,body,quarry,eye,wait:()=>wait(hour),ready};
   }
   return {start,prepare};
 })();

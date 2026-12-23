@@ -4,6 +4,22 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## The free afternoon wakes up, 22 Dec (task #44): BUILT, PART=afternoon PASSES (docs/VILLAGE-DAY.md)
+- Jessie's ideas 1 and 3 (approved): the village no longer stands frozen in Lisuna's free time, and the places her
+  thoughts name are true when she gets there. Module `source/main/055zzzzp-village-day.js` (HH.village16), hooked
+  from 055zzzp (tick and start) and 055zzzc (draw in the act's cast).
+- Why it was frozen: her act owns the frame, so the main tick never ran; and only townTick refills `pathBudget`, so
+  only three routes were ever found. Now the open days step villagers within 70 m on her clock and refill the budget.
+- Day two (spring/dusk legs): Ralena (Mira Vale) kneels at a drawn quern by the house, heard (new
+  `game/audio/sfx/quern.mp3`, neilg CC BY 4.0, credited), until "Grind grain with Mother" is done; Oren at the fold
+  wall; Dara at her door with the ferry knot on her post (kept) or bare post (told); Asha grinds at her door; the
+  spring is heard; a third of the others stay home in daylight.
+- Test: `CHROME=/usr/bin/chromium ISLAND_SEED=905357006 PART=afternoon node tests/lisuna-cinema-play.cjs`. Shots in
+  `qa/lisuna-cinema/afternoon-*.png`. Note for anyone writing camera probes in her act: this harness only renders on
+  a screenshot, so `camEx/camEz` and anything drawn are stale between shots. Aim from P, not the camera.
+- Not built yet (§4, approved): ship talk between villagers, goats moved to the caves, food hidden; day three (doors
+  shut, lookouts on the ridges).
+
 ## Voice lines wanted, 22 Dec: docs/VOICE-LINES-WANTED.md
 - The one list of ElevenLabs takes the game is waiting for (Lisuna waking from a kill memory; Ralena's eight supper
   lines and a breath; the EAT16 short set). Jessie sends the files in chat; name, place and wire them, then strike them.
