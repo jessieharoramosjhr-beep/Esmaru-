@@ -86,7 +86,7 @@ HH.openDays16=(()=>{
       p.tod=(p.tod+dt/(60*S.dayLen))%1;leg.tod=p.tod;
       if(later&&p.tod>.955){ctx.story.wakes16='sleep';return 'late'}   // five in the morning: she drops where she is
       HH.killMemory16?.tick(dt);   // her kills are recorded as they happen (055zzzzn)
-      HH.village16?.tick(dt,p);   // the village keeps its own day around her (055zzzzp)
+      HH.village16?.tick(dt,p);HH.firstBody16?.step();   // the village keeps its own day around her (055zzzzp)
       body?.tick(dt,leg,whistle?.fighting()?'fight':goats?.herd?'herd':quarry?.carrying?'carry':'');
       const minute=Math.floor(time()*60);
       const open=ready(),near=Math.hypot(P.x-dest.x,P.z-dest.z)<2.65&&Math.abs(P.y-dest.y)<2.2;

@@ -239,6 +239,7 @@ HH.islandNight=(()=>{
       lens.z=z-Math.cos(yaw)*reach-Math.sin(yaw)*sway;
       lens.y=lastFloor+(a?.who==='player'?1.39:1.27)-.38*low+lift;
       lens.yaw=yaw;lens.pitch=pitch;
+      HH.firstBody16?.apply(lens,a);   // her breath, sway and head rush through her eyes (055zzzzr)
       if(a)a.eyes16=true;
       act.camera=lens;
     }

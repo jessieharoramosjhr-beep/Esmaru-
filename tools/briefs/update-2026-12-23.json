@@ -1,0 +1,116 @@
+{
+  "label": "E S M A R U   /   23 DECEMBER 2026   •   HER BODY THROUGH HER EYES",
+  "footer": "Current direction   /   Earlier editions follow for reference",
+  "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+  "briefs": {
+    "Esmaru-v1.10-Game-Bible.docx": {
+      "title": "Lisuna's body in first person",
+      "sections": [
+        [
+          "What Jessie approved",
+          "Her body in first person: sway and breath when she is tired or hungry. Her rig already slumped and breathed in third person; now the view through her eyes carries the same body."
+        ],
+        [
+          "What you feel",
+          "After a hard run, standing, the view rises and falls with each breath and sways slowly while she gets her breath back. Empty or weak from hunger, standing up from a crouch or setting off after standing a while, the ground tilts for a moment. Weak and climbing, her step shakes."
+        ],
+        [
+          "Hunger and effort",
+          "Hunger alone does not make her sway while she stands rested. It makes the same run tire her more (one and a half times when weak), and it brings the head rush and the shaking legs. This matches her own thoughts: “The ground tilts when I stand up too fast” and “My legs shake on the slope.”"
+        ],
+        [
+          "Still to come",
+          "A recorded take of Lisuna panting (asked for in the voice list). Reduce Motion turns all of this off."
+        ]
+      ],
+      "closing": "Design and research: docs/FIRST-BODY.md."
+    },
+    "Esmaru-v1.10-Reference-Art-Brief.docx": {
+      "title": "Lisuna's body in first person",
+      "sections": [
+        [
+          "The view",
+          "No new art. The first-person camera moves with her breath (up to about a centimetre), sways up to about two centimetres while she stands blown, and dips for a second and a half on a head rush. The movement is small on purpose: the spine keeps the head steady through a breath."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+      "title": "Lisuna's body in first person",
+      "sections": [
+        [
+          "Running",
+          "Sprinting builds her exertion. Stop after a long run and the view breathes and sways until she recovers."
+        ],
+        [
+          "Hunger",
+          "On a day without food, rising from a crouch (B) or setting off at a run after standing makes the ground tilt for a moment, at most once in 25 seconds. Eating stops it."
+        ],
+        [
+          "Settings",
+          "Reduce Motion turns the first-person sway and breath off."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Language-Brief.pdf": {
+      "title": "Lisuna's body in first person",
+      "sections": [
+        [
+          "Lines",
+          "No new lines. The view now shows what her hunger thoughts already say."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Music-Brief.pdf": {
+      "title": "Lisuna's body in first person",
+      "sections": [
+        [
+          "Breath",
+          "Wanted: a take of Lisuna panting after a hard run and a weak, dizzy breath on standing (docs/VOICE-LINES-WANTED.md section 4). Until then only her one recorded catch of breath plays."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "Lisuna's body in first person",
+      "sections": [
+        [
+          "Module",
+          "055zzzzr-first-body.js (HH.firstBody16). step() runs on the open days' logic tick and also steps AFTER16 (AFTER16.update, now exposed). apply() is called last in 055zzzb's eyes() and only adds the offsets."
+        ],
+        [
+          "Rules",
+          "No allocation, no new save fields, Lisuna only, off with Reduce Motion."
+        ],
+        [
+          "Test",
+          "PART=sway in tests/lisuna-cinema-play.cjs, seed 905357006, on the virtual Xbox pad: still at rest, the head rush on setting off and rising, breath and sway after the run, no rush once fed. PASS, no page errors."
+        ],
+        [
+          "Note",
+          "The test harness turns Reduce Motion on, so the test turns it off. The harness draws a frame only for screenshots, so the state lives on the logic tick, not in drawing."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Mainland-Peoples-Brief.pdf": {
+      "title": "Lisuna's body in first person",
+      "sections": [
+        [
+          "Who",
+          "Lisuna only. No change for other peoples."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+      "title": "Lisuna's body in first person",
+      "images": [
+        [
+          "qa/lisuna-cinema/sway-rush.png",
+          "Weak from hunger, setting off at a run: the view dips"
+        ],
+        [
+          "qa/lisuna-cinema/sway-blown.png",
+          "Standing blown after the run: the view breathes and sways"
+        ]
+      ]
+    }
+  }
+}

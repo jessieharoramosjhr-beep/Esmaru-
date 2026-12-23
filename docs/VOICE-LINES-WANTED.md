@@ -47,3 +47,12 @@ short set". Three takes are in so far (`eat_m_scream_01`, `eat_m_scream_02`, `ea
 
 A Castilian woman has captions only until a Castilian take exists; the Castilian man's set is in the EAT16 doc (skip the
 lines with children or a mother, as that doc says).
+
+## 4. Lisuna out of breath, in first person (055zzzzr, docs/FIRST-BODY.md)
+The view already rises and falls with her breath after a run. A take of her breathing would let you hear it too. Until it
+exists, only her one catch of breath (`lisuna_combat_recover_01`) plays, once a run.
+
+| File | Text to paste |
+|---|---|
+| `game/audio/voice/lisuna/lisuna_breath_blown_01.mp3` | [out of breath after a hard run, a teenage girl, panting hard through the mouth, slowly calming] hhh-hah… hhh-hah… hhh… hah… hhh… |
+| `game/audio/voice/lisuna/lisuna_breath_dizzy_01.mp3` | [standing up too fast, light-headed and hungry, a weak unsteady breath] mm… hhh… |

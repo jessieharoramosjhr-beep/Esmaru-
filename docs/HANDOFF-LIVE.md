@@ -4,6 +4,25 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Her body in first person, 23 Dec (task #50, "Days 2"): BUILT
+- Branch `gameplay/first-light-landing`. Jessie approved it 22 Dec: "her body in first person (sway and breath when
+  tired or hungry)".
+- New module `055zzzzr-first-body.js` (HH.firstBody16). Design, research and gaps: `docs/FIRST-BODY.md`.
+  - Breath: blown after running (AFTER16), the view rises and falls with each breath.
+  - Tired sway: standing while blown, the view sways while she gets her breath back.
+  - Head rush: empty or weak, rising from a crouch or setting off after standing, the view dips and wobbles.
+  - Shaking legs: weak and climbing, a fine shake in the step.
+  - Weak work counts 1.6 times toward her exertion. Rested and hungry, the view stays still.
+- Hooks:
+  - `step()` runs on the open days' logic tick (055zzzp) and steps `AFTER16.update` (now exposed in 055zzzzi).
+  - `apply()` is called last in 055zzzb's `eyes()`.
+  - Off with Reduce Motion. No allocation, no new save fields.
+- Test: `ISLAND_SEED=905357006 PART=sway node tests/lisuna-cinema-play.cjs` PASS, no page errors.
+  - Note: this harness turns Reduce Motion on, so the test turns it off.
+  - Shots: qa/lisuna-cinema/sway-rush.png and sway-blown.png.
+- Not built:
+  - A panting take of Lisuna. Asked for in `docs/VOICE-LINES-WANTED.md` §4.
+  - The climbing shake is seen in the trace but not asserted.
 ## The free afternoon wakes up, 22 Dec (task #44): BUILT, PART=afternoon PASSES (docs/VILLAGE-DAY.md)
 - Jessie's ideas 1 and 3 (approved): the village no longer stands frozen in Lisuna's free time, and the places her
   thoughts name are true when she gets there. Module `source/main/055zzzzp-village-day.js` (HH.village16), hooked

@@ -92,5 +92,6 @@ const AFTER16 = { on: true, shake: 0, why: '', exert: 0, breath: 0, caught: fals
     } catch (err) { A16.err = err.message; }
   }, { id: 'claude2-after16-pose', owner: 'claude2', order: 9500 });
   function debug() { return { shake: +A16.shake.toFixed(3), why: A16.why, exert: +A16.exert.toFixed(3), caught: A16.caught, bitten: A16.bitAt >= 0, applied: A16.applied, log: A16.log.slice(), err: A16.err }; }
-  Object.assign(A16, { fright, bitten, debug, reset() { A16.shake = 0; A16.exert = 0; A16.bitAt = -1; A16.caught = false; t = 0; } });
+  // update: also stepped from the game's logic (055zzzzr), so her breath keeps time when few frames are drawn.
+  Object.assign(A16, { fright, bitten, debug, update, reset() { A16.shake = 0; A16.exert = 0; A16.bitAt = -1; A16.caught = false; t = 0; } });
 }
