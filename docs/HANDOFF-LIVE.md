@@ -4,12 +4,12 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
-## Lisuna's supper takes, 22 Dec: FILES IN, NOT WIRED
-- All 20 of Jessie's takes for the birthday supper are in `game/audio/voice/lisuna/lisuna_supper_01..20.mp3`. Lines, Keilan and
-  timing notes: `game/audio/voice/lisuna/CREDITS.md`. No code changed; the supper (055zzzk, 055zzz6) still shows captions only.
-- She recorded them in Keilan. The English Ralena supper lines in `docs/VOICE-LINES-WANTED.md` section 2 are replaced by Keilan
-  ones; ask Jessie for her sheet before anyone records those.
-- Next: play each take with its caption, and wait for Ralena, Asha, Ivo and Dara.
+## The birthday supper's voices, 22 Dec: FILES COMING IN, NOT WIRED
+- In: Lisuna, 20 takes (`game/audio/voice/lisuna/lisuna_supper_01..20.mp3`, notes in its CREDITS.md). Ralena, 13 takes
+  (`game/audio/voice/ralena-ptsd/ralena_supper_01..12.mp3` and `ralena_breath_after_01.mp3`, notes in its README.md).
+- To come from Jessie: Asha 10, Ivo 7, Dara 7. All in Keilan.
+- No code changed; the supper (055zzzk, 055zzz6) still shows captions only. Suggested: wire it once everyone is in, so nobody
+  at the table is silent beside a voiced speaker. Each folder's notes say which captions to hold longer.
 
 ## The hands, 23 Dec: BUILT, regression run still to do
 - Branches `claude/gallant-lovelace-8ewby0` and `gameplay/first-light-landing`. Everything about them: `docs/HANDS.md`.

@@ -14,23 +14,10 @@ with `lisuna_hurt_severe_01` until this exists.
 
 No words: the waking thoughts are still Claude's placeholders, captions only, until Jessie approves or replaces them.
 
-## 2. Ralena at the birthday supper (055zzzk), asked 22 Dec
-Her supper lines are captions only, so her mouth there uses a generic wobble. With these, it follows her voice
-(`HH.ralenaMemory.mouth`), as in her memory. Her "Veiso si. Because of you." whisper is already recorded.
-
-| File | Text to paste | When |
-|---|---|---|
-| `ralena_supper_01` | [warm, mildly scolding] Ivo, let the girl eat. | Ivo teases over the bread |
-| `ralena_supper_02` | [fond, protective] It's her birthday. I gave them to her. | Lisuna has both ends |
-| `ralena_supper_03` | [dry, not looking up] Put it back, Ivo. | Ivo reaches behind her |
-| `ralena_supper_04` | [tired, kind] Go on home, Asha. I'll keep the fire in. | the guests leave |
-| `ralena_supper_05` | [soft, caught off guard] There. You do that just like him. | Lisuna smiles |
-| `ralena_supper_06` | [quiet, far away] Your father. You smile on one side first. | after "Like who?" |
-| `ralena_supper_07` | [flat, closing the subject] He left us. | the last of it |
-| `ralena_supper_08` | [sharp, then her voice shakes] Enough, Lisuna. I'm not speaking about this. | if Lisuna presses |
-| `ralena_breath_after_01` | [a shaky breath, trying not to cry] hhh… hhh… | back at the table after the memory |
-
-Folder: `game/audio/voice/ralena-ptsd/`.
+## 2. Ralena at the birthday supper (055zzzk): ALL IN, 22 Dec
+Jessie recorded them in Keilan, not English, with five more than were asked for (twelve lines and the breath). They are in
+`game/audio/voice/ralena-ptsd/`; words, meanings and timing are in its README. Not wired yet. Still to come for the same
+supper: Asha (10), Ivo (7) and Dara (7), also in Keilan.
 
 ## 3. Eaten alive, the short set (EAT16, docs/EAT16-VOICE-LINES.md)
 Six Keilan agony lines written from the Language Brief canon; prompts, meanings and sources are in that doc under "The

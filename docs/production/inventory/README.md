@@ -9,7 +9,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | Folder | Files | Blob bytes |
 |---|---:|---:|
 | [.github](.github.md) | 1 | 2279 |
-| [docs](docs.md) | 61 | 766579 |
+| [docs](docs.md) | 61 | 765671 |
 | [docs/animals](docs--animals.md) | 1 | 29108 |
 | [docs/briefs](docs--briefs.md) | 11 | 45435422 |
 | [docs/concepts](docs--concepts.md) | 11 | 53213273 |
@@ -25,7 +25,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [game/audio/fauna](game--audio--fauna.md) | 10 | 141150 |
 | [game/audio/music](game--audio--music.md) | 123 | 92012581 |
 | [game/audio/sfx](game--audio--sfx.md) | 57 | 1649308 |
-| [game/audio/voice](game--audio--voice.md) | 124 | 9011938 |
+| [game/audio/voice](game--audio--voice.md) | 137 | 10103731 |
 | [game/characters](game--characters.md) | 88 | 106158802 |
 | [game/flora](game--flora.md) | 2 | 1101981 |
 | [game/icons](game--icons.md) | 3 | 81408 |
@@ -58,4 +58,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/mocap](tools--mocap.md) | 9 | 24438 |
 | [tools/music](tools--music.md) | 1 | 7536 |
 | [validation](validation.md) | 29 | 1534904 |
-| **Total** | **1519** | **998260277** |
+| **Total** | **1532** | **999351162** |
