@@ -66,7 +66,8 @@ Eleven v3, Lisuna's voice, one line per generation.
 | `game/audio/voice/lisuna/lisuna_ravine_wait_01.mp3` | Aulinai, wait. I'm not afraid of you. | Aulinai, tavu! Ne si ma tohutha. | [out of breath, urgent but gentle, trying not to scare her away] Ow-lee-nye, tah-voo! Neh see mah toh-hoo-thah. |
 | `game/audio/voice/lisuna/lisuna_chase_breath_01.mp3` | (running after her, no words) |  | [a teenage girl running hard barefoot through dark woods at night, ragged frightened breathing through the mouth, no words] hah… hah… hh-hah… hah… hh… hah-hah… hah… |
 
-Not hooked up yet. The two ravine lines open their pages (`“You remember.”`, `“Aulinai, wait. …”`), so they can join
+**Received 23 Dec and in the game:** `lisuna_ravine_remember_01` and `lisuna_ravine_wait_01` (055zzzzy). Still wanted:
+the whisper and the running breath. The two ravine lines open their pages (`“You remember.”`, `“Aulinai, wait. …”`), so they can join
 055zzzzy's after-the-table lines; the whisper goes with the choice "Whisper her name."; the breath loops under the chase.
 
 ## 6. Two Steps Out, the night Hesa dies (055zzzzq, docs/scripts/lisuna/later/two-steps-out/)
