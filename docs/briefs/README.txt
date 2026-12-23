@@ -63,6 +63,10 @@ night's score, the crawl and its rig" (the night scored from the Keilan tune; th
 stick, freezing when the lantern comes near; her hands planted on the sand in turn, a knee drawn up and out, her body
 lying along the slope; tools/briefs/update-2026-12-23i.json).
 
+23 December update (12): a script for every mission in Lisuna's act. The Game Bible, Language brief and Development
+Notes open with a page on the fourteen new scripts in docs/scripts, one per mission, with their ElevenLabs lines. The others
+are untouched, as no game code changed (tools/briefs/update-2026-12-23l.json).
+
 23 December update (7): the supper voices. Every brief now opens with a 23 December page, "The supper voices" (all 57
 takes of A Place at Supper play at the table and after it, in Keilan with English captions; the 16 supper words join the
 game's dictionary; Ralena's hearth hum is her two new takes at fifty; tools/briefs/update-2026-12-23g.json).

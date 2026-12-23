@@ -1,0 +1,82 @@
+{
+  "label": "E S M A R U   /   23 DECEMBER 2026   •   A SCRIPT FOR EVERY MISSION",
+  "footer": "Current direction   /   Earlier editions follow for reference",
+  "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+  "briefs": {
+    "Esmaru-v1.10-Game-Bible.docx": {
+      "title": "Every mission in Lisuna’s act has its own script",
+      "sections": [
+        [
+          "What Jessie asked",
+          "23 Dec: scripts for the missions that don’t have one yet, in the same layout as A Place at Supper, one document per mission so the voices can be recorded on separate occasions."
+        ],
+        [
+          "Night one",
+          "Follow Aulinai; Crawl to the Trees; A Light to Come Home To; A Broken Thread; The Cliff Watch."
+        ],
+        [
+          "Day two",
+          "Follow the Bare Prints; The Ferry Knot; The Long Way; Get to Asha."
+        ],
+        [
+          "Day three",
+          "The Treeline; The Third Morning; Follow the Castilian (the open days); The First Encounter; Where Have You Been. The last two come from Jessie’s own First Encounter & Aftermath screenplay."
+        ],
+        [
+          "What is new and what isn’t",
+          "The English is the game’s own, word for word, and no story was added. The Keilan, the acting notes and the voice lists are new. No voices are hooked up yet."
+        ],
+        [
+          "Open for Jessie",
+          "Get to Asha says Asha calls Oswin by his house name but never says which name. The Treeline: Oren’s nickname for him, Osi, is also the Keilan word for “but”. Both are Jessie’s to settle."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Language-Brief.pdf": {
+      "title": "Every mission in Lisuna’s act has its own script",
+      "sections": [
+        [
+          "What there is",
+          "Fourteen new scripts in docs/scripts/lisuna, each with the Keilan, a word-for-word reading and the line spelled by sound for ElevenLabs. No new Keilan words were made. All lines were run through the sentence checker; none is marked wrong or unreadable."
+        ],
+        [
+          "Ways round missing words",
+          "“Should have”: she says what she did or didn’t do (“I didn’t kill him”). Left-handed: “his strong hand was on the heart’s side.” Noon: “the sun on top.” A fox: the ash wolf. A tail: “the back end.” The right endings: “you spoke true.”"
+        ],
+        [
+          "Three hammer blows",
+          "“You are not supposed to die protecting me” is Si nen kivo aatha. Ne si vastaruu. Si ne ma vasta: you are my child, I guard you, don’t you guard me."
+        ],
+        [
+          "Names added to the checker",
+          "Amara, Lina, Oren, Osi, Oswin, Willa. Osi is also the word for “but”."
+        ],
+        [
+          "Not checked",
+          "The Castilian in The First Encounter has not been read by a Spanish speaker for the period."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "Every mission in Lisuna’s act has its own script",
+      "sections": [
+        [
+          "Where",
+          "docs/scripts/README.md lists every mission. Each folder has the Word script, elevenlabs.md, dialogue.md and a README that says where to hook the voices up."
+        ],
+        [
+          "How they are made",
+          "tools/scripts/missions/NAME.py is the source. SHOTS=folder python3 tools/scripts/voice_script.py NAME builds it. The tool refuses a line whose English isn’t in source/main, and a line that is never placed in the script."
+        ],
+        [
+          "Not done",
+          "No voice is hooked up. The Third Morning is one long page of text and should be split into one page per speech first."
+        ],
+        [
+          "Tests",
+          "tests/keilan-check.cjs and tests/keilan-sentences.cjs pass. Every Word file was turned into a PDF and checked: no text falls off a page. No game code changed."
+        ]
+      ]
+    }
+  }
+}

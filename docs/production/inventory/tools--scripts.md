@@ -8,6 +8,15 @@
 | [tools/scripts/missions/a-light-to-come-home-to.py](../../../tools/scripts/missions/a-light-to-come-home-to.py) | 13630 |
 | [tools/scripts/missions/crawl-to-the-trees.py](../../../tools/scripts/missions/crawl-to-the-trees.py) | 11912 |
 | [tools/scripts/missions/follow-aulinai.py](../../../tools/scripts/missions/follow-aulinai.py) | 9162 |
+| [tools/scripts/missions/follow-the-bare-prints.py](../../../tools/scripts/missions/follow-the-bare-prints.py) | 15412 |
+| [tools/scripts/missions/follow-the-castilian.py](../../../tools/scripts/missions/follow-the-castilian.py) | 21304 |
+| [tools/scripts/missions/get-to-asha.py](../../../tools/scripts/missions/get-to-asha.py) | 8568 |
 | [tools/scripts/missions/the-cliff-watch.py](../../../tools/scripts/missions/the-cliff-watch.py) | 14376 |
+| [tools/scripts/missions/the-ferry-knot.py](../../../tools/scripts/missions/the-ferry-knot.py) | 9200 |
+| [tools/scripts/missions/the-first-encounter.py](../../../tools/scripts/missions/the-first-encounter.py) | 13192 |
+| [tools/scripts/missions/the-long-way.py](../../../tools/scripts/missions/the-long-way.py) | 24410 |
+| [tools/scripts/missions/the-third-morning.py](../../../tools/scripts/missions/the-third-morning.py) | 13830 |
+| [tools/scripts/missions/the-treeline.py](../../../tools/scripts/missions/the-treeline.py) | 11864 |
+| [tools/scripts/missions/where-have-you-been.py](../../../tools/scripts/missions/where-have-you-been.py) | 17733 |
 | [tools/scripts/say.py](../../../tools/scripts/say.py) | 2648 |
-| [tools/scripts/voice_script.py](../../../tools/scripts/voice_script.py) | 15285 |
+| [tools/scripts/voice_script.py](../../../tools/scripts/voice_script.py) | 15537 |

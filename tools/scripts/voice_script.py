@@ -28,13 +28,13 @@ class Mission:
     def __init__(self):
         self.body, self.lines, self.voices, self.keilan_notes, self.new_words, self.sec = [], {}, {}, [], [], 0
 
-    def line(self, id, who, keilan, english, tag, how, literal='', note='', under='Free', lang='Keilan', folder=None, optional=False, recorded=False, cue=''):
+    def line(self, id, who, keilan, english, tag, how, literal='', note='', under='Free', lang='Keilan', folder=None, optional=False, recorded=False, cue='', joined=False):
         self.lines[id] = dict(id=id, who=who, keilan=keilan, english=english, tag=tag, how=how, literal=literal, note=note or tag, under=under,
-                              lang=lang, folder=folder or who.lower(), optional=optional, recorded=recorded, cue=cue)
+                              lang=lang, folder=folder or who.lower(), optional=optional, recorded=recorded, cue=cue, joined=joined)
 
     def L(self, rows, **common):
         """Lines in short form, one per row: id | who | Keilan | English | tag | how to say it | word for word | note | flags.
-        The note is what the script shows beside the name. Flags: optional, recorded, lang=..., under=..., folder=... (separated by ;)."""
+        The note is what the script shows beside the name. Flags: optional, recorded, joined (the game puts this sentence together from pieces), lang=..., under=..., folder=... (separated by ;)."""
         for row in rows.strip().splitlines():
             if not row.strip(): continue
             c = [x.strip() for x in row.split('|')] + [''] * 9
@@ -58,7 +58,8 @@ class Mission:
 
 
 def paste(l):
-    words = say(l['keilan']) if l['lang'] == 'Keilan' else l['keilan']
+    # In a Castilian line, {braces} mark a Keilan word: it is spelled by sound too.
+    words = say(l['keilan']) if l['lang'] == 'Keilan' else re.sub(r'\{(.+?)\}', lambda m: say(m[1]), l['keilan'])
     return f"[{l['tag']}] {words}".strip()
 
 
@@ -153,7 +154,7 @@ def word_file(M, path, shots):
         if kind != 'say': P(kind, v); continue
         l = M.lines[v]; p = D.add_paragraph(style='Dialogue'); p.paragraph_format.keep_together = True
         r = p.add_run(f"{l['who'].upper()} — {l['lang']} ({l['note']})"); r.bold = True
-        if l['keilan']: r.add_break(); p.add_run(l['keilan'])
+        if l['keilan']: r.add_break(); p.add_run(re.sub('[{}]', '', l['keilan']))
         r = p.add_run(); r.italic = True; r.font.size = Pt(11); r.add_break(); r.add_text(l['english'])
         r = p.add_run(); r.font.size = Pt(9); r.add_break()
         r.add_text(f"Voice: {l['id']}.mp3" + (', recorded' if l['recorded'] else ', optional' if l['optional'] else ', to record'))
@@ -223,8 +224,8 @@ def main():
         return
     # The English is the game's own, word for word: every line must be found in the game's source.
     import glob
-    src = ''.join(open(f, encoding='utf8').read() for f in sorted(glob.glob(ROOT + '/source/main/055*.js'))).replace("\\'", "'").replace('\\n', ' ')
-    lost = [l['english'] for l in M.lines.values() if l['english'] not in src and not l['english'].startswith('(')]
+    src = ''.join(open(f, encoding='utf8').read() for f in sorted(glob.glob(ROOT + '/source/main/*.js'))).replace("\\'", "'").replace('\\n', ' ')
+    lost = [l['english'] for l in M.lines.values() if not l['joined'] and l['english'] not in src and not l['english'].startswith('(')]
     for t in lost: print('NOT IN THE GAME:', t)
     if lost: sys.exit(1)
     out = f'{ROOT}/docs/scripts/{M.folder}'; os.makedirs(out, exist_ok=True)
