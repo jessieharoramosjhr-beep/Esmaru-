@@ -3,6 +3,7 @@
 Written by `tools/keilan/check.cjs`; do not edit by hand. Every word the checker verifies is saved here with a definition.
 Roots come from the language brief and KEILAN72 (`tools/keilan/lexicon.json`); the forms below are roots plus endings.
 [G] Verified means the word and its sounds follow the brief's rules. It does not mean the sentence it came from is correct.
+To check a whole sentence, see docs/KEILAN-CHECKER.md.
 
 ## Pending the author's approval
 
@@ -118,6 +119,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | aanokitha | evidence (true mark) |
 | aansa | alone |
 | aanve | a broken Keeping; a debt to the dead |
+| aanvetan | a breaker of the Keeping |
 | aate | dance |
 | aho | bone |
 | aiko | come |
@@ -127,6 +129,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | alve | live |
 | anai | food |
 | aroru | storm |
+| atel | net (new root) |
 | athi | seed |
 | atho | father |
 | aulimaan | storm eagle |
@@ -136,20 +139,26 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | aunsi | the warmth of the dead in the hearth smoke |
 | ekumas | cloud |
 | ela | water |
+| elakuthe | to be baptised; literally to take the water |
+| elatol | river; literally water path |
 | elaveesa | a spring |
 | elve | answer |
 | emu | granary |
 | ena | yes |
 | ensu | empty |
+| ensukeske | empty-headed, stupid (waiting for the author) |
 | esa | name used in the house |
 | esen | name |
 | esmaru | the island; literally true ground |
 | esutha | hunter |
 | ethonluu | before |
+| ethun | to use (new root) |
 | eto | never |
 | eval | walk |
 | hai | who? |
+| haulel | steam; literally hot breath, from hauli |
 | hauli | breath |
+| haumal | horse; the tall beast the Castilians ride |
 | havun | smoke |
 | heimes | quiet |
 | heme | chicken |
@@ -159,14 +168,18 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | henta | die |
 | hesu | cough |
 | heti | teach |
+| hiko | fig, the settlers’ tree (loanword from higo) |
 | hilirel | war |
 | himal | grave |
 | himaltesen | grave stone |
 | himutis | twin |
 | hirail | sleeping mat |
+| hisnehi | sound (new root) |
 | hiva | weep |
 | hivasu | sad |
 | hoka | carry |
+| hokatan | one who is held, a slave; literally one carried off |
+| hokavavu | bag (hoka carry + vavu basket) |
 | homu | buy |
 | honthon | king |
 | horaa | debt |
@@ -175,18 +188,23 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | hula | call |
 | hulaka | bobo auk |
 | hulavaana | pray |
+| huleka | bell; literally the caller |
 | hulil | sky |
 | humei | night |
 | humeisa | at night, tonight |
+| humeitole | to run to the woods by night (the Castilians say alzado, risen) |
 | humen | dark |
+| humenvaalu | black sand, the beaches of the north |
 | humono | owl |
 | huno | wear |
+| hunsoin | to send (new root) |
 | huse | all, every |
 | husuha | year |
 | hutha | to, toward |
 | huthin | only |
 | huure | womb |
 | huva | sleep |
+| huvaveel | bedroll (huva sleep + veel cloth) |
 | huvel | bed, sleeping place |
 | ihel | the rains |
 | ilma | five |
@@ -203,12 +221,15 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | ithe | drink |
 | ivuus | knife |
 | kaala | open |
+| kaalan | free, unheld; from kaala, to open |
 | kaalavaana | explanation (open speech) |
 | kaavi | day |
 | kaimo | love |
 | kaimon | spouse, partner |
+| kaimoni | a wedding; literally partner-making |
 | kaisola | the night light kept for those coming home |
 | kaivo | how? |
+| kamana | bell (loanword from campana) |
 | kamu | set free |
 | karu | ear |
 | kastila | Castilian, Castilians (loanword) |
@@ -227,22 +248,30 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | keilan | the hearth people; their language |
 | keilatan | keeper: an adult who holds a hearth and its land |
 | keilun | sword |
+| keivami | toasted barley meal, eaten stirred into milk or water (the settlers call it gofio, as on the Canaries) |
 | keivu | hot |
 | keivun | heart |
 | kelnukan | grandchild |
+| kemau | to press (new root) |
 | kenau | god |
 | keremi | goat |
 | kero | ancestor |
 | kesa | cut |
 | kesamolu | a piece, a slice |
+| kesel | the curved wooden scraper for the skin, from kesa |
 | keske | head |
 | kesmun | a grove under a cutting ban |
+| kesumi | sea urchin; anything that leaves spines in you |
 | kihimu | weaver |
 | kinlulul | captive, enslaved |
 | kitha | a mark |
+| kithakosu | keyboard (kitha mark + kosu wood) |
 | kithanoma | to write (mark-give) |
 | kithatamo | book (house of marks) |
+| kithavasta | the kept mark: a written agreement both sides keep (what the Castilians call las paces) |
 | kitheke | to read (literally to see marks) |
+| kitheketan | the friar; literally one who reads marks aloud |
+| kithetan | mark-maker: the friar who writes in the European marks |
 | kivo | child |
 | kivomu | young person, not yet chosen |
 | kivon | young, new |
@@ -253,6 +282,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | kosla | sickness |
 | kosu | tree |
 | kosunute | a branch |
+| kosuviiken | pine nut (kosu tree + viiken nut) |
 | kosvu | break |
 | kotii | palm oil |
 | kula | ask |
@@ -260,19 +290,24 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | kumo | bowl |
 | kune | meat |
 | kuthe | take |
+| kuthetan | a taker: one who takes what belongs to a hearth |
 | kutho | arrow |
 | kuunes | bow |
+| kuvai | plant fibre (new root) |
 | lahe | woman |
 | laka | tooth |
 | lake | count, number |
+| lakemavi | a ration; literally counted bread |
 | lakenel | tally stick |
 | lakesu | count |
 | lakus | red |
 | lameki | flatbread of island grain |
+| lamul | ring, loop (new root) |
 | lasele | crocodile |
 | lasivo | dune hare |
 | lason | sing |
 | laume | song |
+| laumetamo | chapel, church; literally song house |
 | laumoi | dance |
 | lauve | full |
 | laveruun | town |
@@ -301,17 +336,21 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | ma | not |
 | mailo | a fishing ground under a closing |
 | maise | fish |
+| malno | deer (new root) |
 | mana | no |
 | masai | sweet |
 | masothol | freedom |
 | mauhas | canoe |
 | mavathi | a crumb |
 | mave | mouth |
+| maveste | not-guest: one who broke guesthood |
 | mavi | bread |
+| mavilun | wheat; literally bread field |
 | mavisel | the end or crust of a loaf |
 | meirin | very |
 | meis | three |
 | meisilma | fifteen; three hands |
+| meiskeila | of three hearths: someone of an island hearth, a Castilian one and a mainland one |
 | metho | drum |
 | miholo | hill |
 | milol | star |
@@ -327,11 +366,13 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | muhaa | short |
 | munmi | market |
 | murisa | barrow rat |
+| musen | foul, filthy; what spoils water |
 | muvi | with |
 | muvu | black |
 | nala | hold |
 | nale | swear an oath |
 | nasi | we (with you) |
+| natau | a blow, a hit (new root) |
 | naurol | heavy |
 | ne | I, me |
 | nehus | bad |
@@ -345,10 +386,13 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | nesis | big |
 | nethuso | price |
 | neti | work |
+| netikosu | workbench (neti work + kosu tree) |
+| netimolu | tool (neti work + molu thing) |
 | nitelmaan | shrine |
 | noinisthe | friend |
 | noisun | white, pale |
 | noku | make |
+| nokutolmi | recipe (noku make + tolmi path) |
 | noma | give |
 | nuhil | yam |
 | nule | leaf |
@@ -358,6 +402,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | nutehula | to wave; a wave of the hand |
 | nutekatu | the wrist |
 | nutekosvu | the elbow |
+| nutemolu | the hand row (hotbar) (nute hand + molu thing) |
 | nuve | come home, return |
 | nuvetan | the Pale; literally those who come home |
 | nuvikei | night shearwater |
@@ -367,7 +412,9 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | olsu | many, much |
 | olvun | forest |
 | olvunki | uphill, inland |
+| olvunsel | the edge of the woods, where food is left for the Pale |
 | orili | remember |
+| orilikitha | bookmark (orili remember + kitha mark (vastakitha is taken: a Crown paper)) |
 | osi | but |
 | othii | build |
 | othon | tears |
@@ -375,8 +422,13 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | raho | bee, honey |
 | raleta | ash crane |
 | ranol | run |
+| rarel | to play; a game (new root) |
+| rarelkitha | code (rarel game + kitha mark: the game's marks) |
+| rarelmolu | controller (rarel play + molu thing) |
+| rareltalo | player (rarel play + talo person) |
 | rasau | crab |
 | reerun | widow, widower |
+| reivohe | picture (new root) |
 | remo | oyster, shellfish |
 | remus | help |
 | rethau | well, healthy |
@@ -386,10 +438,12 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | roluu | milk |
 | roma | bind, chain |
 | romatami | a knot |
+| romaveel | bandage (roma bind + veel cloth) |
 | roolthula | monkey |
 | rosi | peace |
 | rosnun | bring |
 | rote | gift |
+| rovi | rush, the reed cut for fibre (new root) |
 | ruka | gold |
 | rulensi | life |
 | ruukan | one who carries the dead's knowledge (a grave keeper, or a Pale who has eaten) |
@@ -399,13 +453,18 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | sailautho | after |
 | samel | smoke of burned herbs |
 | sameli | the herb burned in bloom season |
+| samelsau | a smoke bath of burned herbs (the Originals’ way of getting clean) |
 | sanu | place |
 | sanvoi | praise-singer, |
 | sasil | strong |
 | sasvu | healer |
+| sauli | to wash, to bathe |
+| saulin | clean, washed |
 | sela | side |
 | selen | sibling |
+| selii | to choose (from sela, side: to take a side) |
 | selvis | wash |
+| sesu | part, chapter (new root) |
 | sethelnee | man |
 | si | you (one person) |
 | sika | on top of |
@@ -420,29 +479,40 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | sive | false |
 | sohethu | leopard |
 | solotin | hill pig |
+| solvas | problem (new root) |
 | soro | shore |
 | sotoin | sand |
 | sovamo | master, owner of a |
+| sove | to wash |
 | sulo | lie, tell a lie |
 | sulokitha | lie-marks: European writing (bitter, since the slaving ship's report) |
+| sulotan | a liar |
+| sunel | a stink, a bad smell |
+| sunkehel | rotten-skin: an insult for Castilians |
+| sunu | to stink |
 | suri | cow, cattle |
 | suthumin | wind |
 | suun | fire |
+| suunluthe | brick (suun fire + luthe earth) |
 | ta | he, she, they (one |
 | taaren | sun |
+| taaresen | coin; literally sun-stone, for the gold the Castilians count |
 | tale | they (several) |
 | talo | person |
 | taloli | people |
 | tama | old |
 | tamaru | elder |
+| tamensu | a house whose people are gone (taken or dead) |
 | tami | rope |
 | tamo | house |
 | tamosen | household: everyone who sleeps at one hearth |
+| tamovasta | one kept in a house against their will: a hostage |
 | tano | long |
 | tasin | small |
 | tathireil | law |
 | tauvel | a thousand |
 | tavi | two |
+| tavikeila | of two hearths: someone raised by an island hearth and a Castilian one |
 | tavilma | ten |
 | tavu | wait |
 | te | this |
@@ -457,9 +527,12 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | tensi | know |
 | tesa | here |
 | tesen | stone |
+| tesenkai | limpet ("stone-clinger") |
 | tesumal | ember lizard |
 | tevon | farmer |
 | thaal | land held by a hearth, by use not by sale |
+| thaalkitha | a land grant on paper (the Castilian data); literally land-marks |
+| thaalkivo | heir; literally land child |
 | thamei | a coming of age, when a person chooses keeper or walker |
 | thamo | to bury |
 | thara | first hand, with -tha |
@@ -477,10 +550,13 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | thilu | to twist |
 | thinlis | a little, few |
 | thintinvun | oath |
+| thohiiri | bundle (new root) |
 | thoike | have |
 | thoiku | wave |
 | thonku | in, at |
+| thosus | to try; a test (new root) |
 | thota | stand |
+| thukin | to fix, to mend (new root) |
 | thumi | spear |
 | thunso | kill |
 | thusa | hunger |
@@ -490,6 +566,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | thuthu | sick |
 | thuvan | smith |
 | tihun | far |
+| tiru | clean |
 | tithul | sit |
 | titoi | yesterday |
 | titu | palm wine, beer |
@@ -499,6 +576,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | tole | go |
 | tolesaa | vulture |
 | toletan | walker: an adult who works the paths, sea and woods |
+| tolkivo | a child of both hearths; literally half child, said fondly inside the house and not outside it |
 | tolmi | road, path |
 | tolmivaana | story |
 | tolnuvetan | hybrid; literally half come home |
@@ -513,9 +591,12 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | ulme | forget |
 | ulsi | bless |
 | ulu | plant, sow |
+| ulumai | cloud; the wet cloud that lies on the slopes |
+| ulumaivena | the cloud sea: the cloud lying below the high ground like water |
 | ulun | field |
 | urasken | black aurochs |
 | uthu | hate |
+| vaalu | sand |
 | vaana | speech, a language; to speak |
 | vaanakaala | to explain (open speech) |
 | vailo | to change |
@@ -523,28 +604,35 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | vanu | word, speech |
 | vasi | beautiful |
 | vasta | keep, guard |
+| vastakitha | a Crown paper, any written law; literally keeping-marks: marks that make people do things |
 | vastan | the Keeping: the duties between the living, the dead and the land |
 | vaumi | learn |
 | vavu | basket |
 | veel | cloth |
+| veelsun | a stinking rag: an insult for Castilian clothes |
 | veeltami | a thread |
 | veesa | door |
 | veesatan | door one: an adult who is neither keeper nor walker, or both, and stands between hearth and path |
 | veevunain | baby |
 | veiso | because |
 | veken | fight |
+| velthe | wound (new root) |
 | vena | sea |
 | venaki | downhill, seaward (used instead of compass points) |
 | venakitha | sea-marks: European writing (neutral) |
 | venatamo | ship |
+| venatemalos | sea turtle ("sea stoneback") |
+| venathathan | coin (vena sea + thathan cowrie: the cowrie that came by sea) |
 | venomau | sea wolf (seal) |
 | vera | death |
 | veste | guest, stranger |
 | vetatha | thunder |
+| viiken | nut (new root) |
 | vika | be born |
 | vikakaavi | a birthday |
 | vilnas | mud |
 | vimo | bitter |
+| vinu | wine (loanword from vino); the settlers’ sour red water |
 | vithi | pay |
 | vohaume | dog |
 | voi | where? |
@@ -552,6 +640,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | volse | burn |
 | voote | belly |
 | vosa | blood |
+| vosatan | blood-one: a killer of people at the hearth |
 | vuha | voice |
 | vumon | laugh |
 | vumonsel | to smile; a smile |

@@ -5,97 +5,120 @@
       "gloss": "a piece, a slice",
       "status": "approved",
       "made": "kesa (cut) + molu (thing)",
-      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026",
+      "kind": "noun"
     },
     "mavisel": {
       "gloss": "the end or crust of a loaf",
       "status": "approved",
       "made": "mavi (bread) + sel, as in olvunsel, the edge of the woods",
-      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026",
+      "kind": "noun"
     },
     "mavathi": {
       "gloss": "a crumb",
       "status": "approved",
       "made": "mavi (bread) + athi (seed): a bread seed",
-      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026",
+      "kind": "noun"
     },
     "romatami": {
       "gloss": "a knot",
       "status": "approved",
       "made": "roma (bind) + tami (rope)",
-      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026",
+      "kind": "noun"
     },
     "veeltami": {
       "gloss": "a thread",
       "status": "approved",
       "made": "veel (cloth) + tami (rope)",
-      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026",
+      "kind": "noun"
     },
     "nutekatu": {
       "gloss": "the wrist",
       "status": "approved",
       "made": "nute (hand) + katu (neck): the neck of the hand",
-      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026",
+      "kind": "noun"
     },
     "nutekosvu": {
       "gloss": "the elbow",
       "status": "approved",
       "made": "nute (hand) + kosvu (break): where the arm breaks",
-      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026",
+      "kind": "noun"
     },
     "nutehula": {
       "gloss": "to wave; a wave of the hand",
       "status": "approved",
       "made": "nute (hand) + hula (call): a hand call",
-      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026",
+      "kind": "verb"
     },
     "vumonsel": {
       "gloss": "to smile; a smile",
       "status": "approved",
       "made": "vumon (laugh) + sel (edge): the edge of a laugh",
-      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026",
+      "kind": "verb"
     },
     "lumikitha": {
       "gloss": "a footprint",
       "status": "approved",
       "made": "lumi (foot) + kitha (mark)",
-      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026",
+      "kind": "noun"
     },
     "elaveesa": {
       "gloss": "a spring",
       "status": "approved",
       "made": "ela (water) + veesa (door): the water's door",
-      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026",
+      "kind": "noun"
     },
     "kosunute": {
       "gloss": "a branch",
       "status": "approved",
       "made": "kosu (tree) + nute (hand): a tree's hand",
-      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026",
+      "kind": "noun"
     },
     "vikakaavi": {
       "gloss": "a birthday",
       "status": "approved",
       "made": "vika (be born) + kaavi (day)",
-      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026",
+      "kind": "noun"
     },
     "theiru": {
       "gloss": "fast, quick",
       "status": "approved",
       "made": "new root",
-      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026",
+      "kind": "adverb"
     },
     "thilu": {
       "gloss": "to twist",
       "status": "approved",
       "made": "new root",
-      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026",
+      "kind": "verb"
     },
     "temulo": {
       "gloss": "to be stuck",
       "status": "approved",
       "made": "new root",
-      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026",
+      "kind": "verb"
+    },
+    "ensukeske": {
+      "gloss": "empty-headed, stupid",
+      "status": "pending",
+      "made": "ensu (empty) + keske (head)",
+      "from": "The Sisters, waiting for Jessie",
+      "kind": "adjective"
     }
   },
   "names": {

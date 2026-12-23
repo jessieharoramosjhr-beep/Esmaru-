@@ -48,3 +48,6 @@ tools/briefs/update-2026-12-23e.json (Two Steps Out and the hands), is written b
 22 December, A Place at Supper • script and 57 recordings, not hooked up
 Three briefs open with a page on the birthday supper's voices: Game Bible, Language and Development Notes. The others are
 untouched, as nothing in them changed. Made from tools/briefs/update-2026-12-22-supper.json.
+
+22 December, the Keilan sentence check • tool only
+The Language brief opens with a page on it. The others are untouched. Made from tools/briefs/update-2026-12-22-sentences.json.

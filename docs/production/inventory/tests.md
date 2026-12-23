@@ -63,6 +63,7 @@
 | [tests/hunger-body.cjs](../../../tests/hunger-body.cjs) | 24570 |
 | [tests/island-life.cjs](../../../tests/island-life.cjs) | 3188 |
 | [tests/keilan-check.cjs](../../../tests/keilan-check.cjs) | 5647 |
+| [tests/keilan-sentences.cjs](../../../tests/keilan-sentences.cjs) | 6480 |
 | [tests/kill-memory.cjs](../../../tests/kill-memory.cjs) | 5480 |
 | [tests/landing-shot.cjs](../../../tests/landing-shot.cjs) | 1231 |
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |

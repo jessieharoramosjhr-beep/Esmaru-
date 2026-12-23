@@ -4,9 +4,14 @@
 Sources (all in the repo, nothing invented here):
   - docs/briefs/Esmaru-v1.10-Language-Brief.pdf  dictionary table (Keilan column), songs, prayer, phrases
   - source/main/011-phase-2c-v54-the-face-scan.js  KEILAN72: lexicon, names, phrases, chatter, record
+  - source/main/049-creator-life-v120-5.js  keilanAdd: the brief's newer words, as the game teaches them
+  - any other source/main module that adds words to KEILAN72 (WORDS108 and the like)
+Each word also gets a class (verb, noun, person, animal, adjective, adverb, number, question, pronoun, particle), which the
+sentence check needs. The class comes from the word's place in the brief's table, which is laid out by kind, then from the
+game's own "pos", then from KINDS below.
 Needs pdftotext (poppler). Run from the repo root:  python3 tools/keilan/extract.py
 """
-import json, re, subprocess, sys
+import glob, json, re, subprocess, sys
 
 BRIEF = 'docs/briefs/Esmaru-v1.10-Language-Brief.pdf'
 SRC = 'source/main/011-phase-2c-v54-the-face-scan.js'
@@ -48,8 +53,8 @@ if m:
             add(bits[0], bits[1] if len(bits) > 1 else '', 'brief Keilan culture words')
 
 # 3. KEILAN72 in the game source.
-line = open(SRC, encoding='utf8').read().split('\n')[2593]
-d = json.loads(line[line.index('{'):line.rindex('}') + 1])
+code = open(SRC, encoding='utf8').read()
+d, _ = json.JSONDecoder().raw_decode(code[code.index('const KEILAN72=') + len('const KEILAN72='):])
 for x in d['lexicon']:
     add(x['w'], x.get('gloss', ''), 'KEILAN72 lexicon')
 names = {}
@@ -63,6 +68,47 @@ for section_name in ('phrases', 'chatter', 'record'):
                 add(w['lemma'], '', 'KEILAN72 ' + section_name)
 for t in toks(d['grammar'].get('questions', '') + ' ' + d['grammar'].get('commands', '')):
     pass
+
+# 3b. Newer words: the brief's 1.1 additions as the game holds them, and every module that adds to KEILAN72.
+pos = {x['w'].lower(): x.get('pos') for x in d['lexicon']}
+late = open('source/main/049-creator-life-v120-5.js', encoding='utf8').read()
+for key in ('"keilanAdd":', '"learn":'):   # the 242 everyday words, then the crafting and update-note words
+    more, _ = json.JSONDecoder().raw_decode(late[late.index(key) + len(key):])
+    for x in more:
+        add(x['w'], x['gloss'], 'brief 1.1 words (049)')
+for f in sorted(glob.glob('source/main/*.js')):
+    t = open(f, encoding='utf8').read()
+    if 'KEILAN72.lexicon.push' not in t: continue
+    for m in re.finditer(r"\{ ?w: ?'([a-z]+)', gloss: ?'((?:[^'\\\\]|\\\\.)*)'(?:[^{}]*?pos: ?'([a-z]+)')?", t):
+        add(m.group(1), m.group(2).replace("\\'", "'"), 'game: ' + f.split('/')[-1]); pos.setdefault(m.group(1), m.group(3))
+
+# 3c. What kind of word each one is. The brief's table runs: small words, people, body, nature, things, verbs, qualities, numbers.
+order = [w for w in (re.split(r'\s{2,}', l.strip())[1:2] or [''] for l in text[start:].split('\n')) for w in w if re.fullmatch('[a-z]+', w or '')]
+at = {w: i for i, w in reversed(list(enumerate(order)))}
+RANGES = [('person', 'talo', 'reerun'), ('noun', 'keske', 'sise'), ('noun', 'kaavi', 'silvel'), ('animal', 'tove', 'tolesaa'),
+          ('noun', 'anai', 'kenau'), ('verb', 'aa', 'vaumi'), ('adjective', 'kehi', 'vimo'), ('number', 'aan', 'tauvel')]
+KINDS = {
+    'pronoun': 'ne si ta nasi nera sile tale', 'question': 'hai hen voi kaun hensi kaivo',
+    'number': 'aan tavi meis kathu ilma ilmaan ilmatavi ilmameis ilmakathu tavilma kathilma ilmilma ilmilmakathu tauvel meisilma',
+    'adverb': 'tesa kosa kauthes leve huthin meirin teku tekaavi titoi rimankul nerethu eto ethonluu sailautho ilu tekuve olvunki venaki humeisa thara tihun thethel tutho sika',
+    'particle': 'te ko le osi momau kei veiso ma ena mana huse temes olsu thinlis muvi hutha mokis thonku kura',
+    'verb': 'kithanoma temi vailo vaanakaala aumi kaumi kemau selii ethun rarel thukin thosus hunsoin thamo vaise molnoma kitheke hula nelve lakesu sauli sove sunu vaana kitha elakuthe humeitole',
+    'adjective': 'kaalan saulin tiru musen silvu keivu', 'animal': 'malno', 'noun': 'sela molu sanu tovel kaimoni vastan vastakitha thamei tamensu solvas lamul hisnehi thohiiri atel sesu reivohe velthe natau',
+    'person': 'kastila keilan ruukan'}
+KIND_OF = {w: k for k, ws in KINDS.items() for w in ws.split()}
+def kind(w):
+    if w in KIND_OF: return KIND_OF[w]
+    for k, a, b in RANGES:
+        if w in at and at.get(a, 1e9) <= at[w] <= at.get(b, -1): return k
+    p = pos.get(w)
+    if p in ('verb', 'adjective', 'adverb', 'pronoun', 'number', 'particle'): return p
+    g = words[w]['gloss']
+    if re.search(r'lizard|rat$|dove|tortoise|seal|auk|goat|pig|reedhen|hare|shearwater|crane|wolf|lynx|viper|centipede|aurochs|owl|vulture|eagle|limpet|urchin|horse|turtle|deer', g): return 'animal'
+    if w.endswith('tan') or re.search(r'\bone who|person|people|partner|someone|child', g): return 'person'
+    if g.startswith('to ') : return 'verb'
+    if p == 'adj': return 'adjective'
+    return 'noun'
+for w in words: words[w]['kind'] = kind(w)
 
 # 4. Fixed pieces of grammar.
 grammar = {

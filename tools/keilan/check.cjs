@@ -12,11 +12,17 @@
 // tools/keilan/dictionary.json, and docs/KEILAN-DICTIONARY.md is rewritten. Words built by rule (numbers) are saved as
 // "pending" until the author approves them. Unknown words and words that break the sound rules are never saved.
 //
+// And whether the whole sentence is right (grammar.cjs):
+//   node tools/keilan/check.cjs "Si ko romatami vastiltha. | You kept that knot."   give the English after a bar to compare
+//   node tools/keilan/check.cjs --sentences --file lines.txt                        only the sentence answers, for a long list
+//
 // What it checks:  1. every word is a dictionary root, an attested form, a name, a number, or a root plus the
 // endings in KEILAN72 (plural -li, cases -n -sa -ki -ve -ra, tense -il- -on-, evidence -tha -sen -ka -ruu, question -ne).
 // 2. the sound rules (consonants, open syllables or final n/l/s, no doubled consonants, h only starts a syllable).
-// It cannot check grammar, word order, or meaning. Words built by rule are reported as "derived" so the author can approve them.
-// Exit code 1 when a word is unknown or breaks the sound rules.
+// 3. each sentence: RIGHT, LOOK, WRONG or CAN'T TELL, with a word-for-word reading. Rules and sources: docs/KEILAN-CHECKER.md.
+// It reads grammar and matches meanings word by word; it cannot judge tone or idiom. Words built by rule are reported as
+// "derived" so the author can approve them.
+// Exit code 1 when a word is unknown or breaks the sound rules, or a sentence is WRONG.
 'use strict';
 const fs = require('fs'), path = require('path');
 const dir = __dirname;
@@ -37,6 +43,7 @@ for (const n of Object.keys(lex.names)) names.set(n.toLowerCase(), 'name');
 for (const [n, v] of Object.entries(add.names)) names.set(n.toLowerCase(), v.status);
 for (const n of ['Esmaru', 'Kastila', 'Keilan']) names.set(n.toLowerCase(), 'name');
 const numerals = lex.grammar.numerals;
+const grammar = require('./grammar.cjs')(lex, add, names);
 const derivedPhrases = new Set(Object.keys(add.derived));
 
 // Endings, outermost first. A word peels them in this order: evidence/question, case, plural, tense.
@@ -121,6 +128,9 @@ function checkWord(raw, store = loadStore()) {
   if (attested.has(w)) return {word: raw, status: 'ok', note: 'attested in ' + attested.get(w) + ' (no definition on file)', sound: [], gloss: null};
   const n = numeral(w);
   if (n) return {word: raw, status: derivedPhrases.has(w) ? 'pending' : 'derived', note: 'number: ' + n.join(' + '), sound: sp, gloss: 'number built from ' + n.join(' + '), parts: n};
+  const p = grammar.parse(w);   // a name with an ending: Aulinaiki, to Aulinai
+  if (p && p.kind === 'name') return {word: raw, status: 'name', note: 'name + ' + ENDING_GLOSS['-' + (p.case || p.evidence)]};
+  if (p && p.evidence === 'ne' && p.tense === 'on') return {word: raw, status: 'ok', note: p.root + ' -on -ne (' + p.gloss + ')', sound: [], gloss: p.gloss + ' + future + question', parts: [p.root, '-on', '-ne']};
   return {word: raw, status: 'unknown', note: 'not in the dictionary and not built from it', sound: sp};
 }
 
@@ -145,12 +155,13 @@ function approve(words, store) {
 function dictionaryDoc(store) {
   const rows = (filter) => Object.entries(store.forms).filter(([, v]) => filter(v)).sort(([a], [b]) => a.localeCompare(b))
     .map(([w, v]) => '| ' + w + ' | ' + v.gloss + ' | ' + v.seen.replace(/\|/g, '/') + ' |').join('\n');
-  const roots2 = [...roots.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([w, v]) => '| ' + w + ' | ' + (v.gloss || '') + ' |').join('\n');
+  const roots2 = [...roots.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([w, v]) => '| ' + w + ' | ' + (v.gloss || '') + (v.status === 'pending' ? ' (waiting for the author)' : '') + ' |').join('\n');
   return `# Keilan dictionary
 
 Written by \`tools/keilan/check.cjs\`; do not edit by hand. Every word the checker verifies is saved here with a definition.
 Roots come from the language brief and KEILAN72 (\`tools/keilan/lexicon.json\`); the forms below are roots plus endings.
 [G] Verified means the word and its sounds follow the brief's rules. It does not mean the sentence it came from is correct.
+To check a whole sentence, see docs/KEILAN-CHECKER.md.
 
 ## Pending the author's approval
 
@@ -222,9 +233,38 @@ function print(sentences, count) {
   if (count.derived || count.pending) console.log('derived/pending words are built by rule and need the author to approve them as canon.');
 }
 
+// A line is "Keilan" or "Keilan | English".
+function checkSentences(text) {
+  return text.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const [k, en] = l.split(/\s*\|\s*/); return grammar.line(k, en || null); });
+}
+
+function printSentences(lines) {
+  const n = {};
+  console.log('\nSENTENCES');
+  for (const r of lines) {
+    n[r.verdict] = (n[r.verdict] || 0) + 1;
+    console.log('\n[' + r.verdict + '] ' + r.keilan + (r.english ? '   =   ' + r.english : ''));
+    console.log('  word for word: ' + r.parts.map(p => p.reads || '(' + p.unknown.join(', ') + '?)').join('  //  '));
+    for (const p of r.parts) {
+      for (const x of p.unknown) console.log('  cannot read "' + x + '"');
+      for (const x of p.wrong) console.log('  WRONG: ' + x);
+      for (const x of p.look) console.log('  look: ' + x);
+    }
+    if (r.meaning) {
+      for (const x of r.meaning.bad) console.log('  WRONG: ' + x);
+      for (const x of r.meaning.look) console.log('  look: ' + x);
+      for (const x of r.meaning.notes) console.log('  note: ' + x);
+      if (r.meaning.missing.length) console.log('  only in the English: ' + r.meaning.missing.join(', '));
+      if (r.meaning.extra.length) console.log('  only in the Keilan: ' + r.meaning.extra.join(', '));
+    }
+  }
+  console.log('\n' + JSON.stringify(n));
+}
+
 function main(argv) {
   const noLearn = argv.includes('--no-learn');
-  argv = argv.filter(a => a !== '--no-learn');
+  const only = argv.includes('--sentences');
+  argv = argv.filter(a => a !== '--no-learn' && a !== '--sentences');
   const store = loadStore();
   if (argv[0] === '--approve') {
     const done = approve(argv.slice(1), store);
@@ -242,14 +282,16 @@ function main(argv) {
     }
   } else text = argv.join(' ');
   if (!text.trim()) { console.error('usage: node tools/keilan/check.cjs "Keilan text" | --file f | --script f.md | --approve word'); return 2; }
-  const sentences = checkText(text, store), count = summarise(sentences);
-  print(sentences, count);
+  const keilanOnly = text.split('\n').map(l => l.split('|')[0]).join('\n');
+  const sentences = checkText(keilanOnly, store), count = summarise(sentences), lines = checkSentences(text);
+  if (!only) print(sentences, count);
+  printSentences(lines);
   if (!noLearn) {
     const added = learn(sentences, store);
     if (added.length) { save(store); console.log('saved to the dictionary with definitions: ' + added.join(', ')); }
   }
-  return count.unknown || count.sound ? 1 : 0;
+  return count.unknown || count.sound || lines.some(l => l.verdict === 'WRONG') ? 1 : 0;
 }
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
-module.exports = {checkWord, checkText, summarise, sound, analyse, learn, approve, dictionaryDoc};
+module.exports = {checkSentences, grammar, checkWord, checkText, summarise, sound, analyse, learn, approve, dictionaryDoc};

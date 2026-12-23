@@ -72,6 +72,18 @@ Flagged from measurements only. Jessie has not said whether she will redo them; 
 - `asha_supper_05`, "Leave that one": much quieter than her others.
 - `ivo_supper_02`, "I cut eight…": a 1.6 s pause in the middle. It may be the joke.
 
+## Three lines with the words in the wrong order
+
+Found by the sentence check on 22 December, after recording. By the Language Brief the doer comes first, so these say something
+else. Jessie decides whether to record them again (same file names) or to allow it as emphasis. Details:
+[KEILAN-CHECKER.md](../../../../KEILAN-CHECKER.md).
+
+| File | Recorded | By the brief it says | Should be |
+|---|---|---|---|
+| `lisuna_supper_04` | Ko nehus romatami si vastiltha. | That awful knot kept you. | Si ko nehus romatami vastiltha. |
+| `ralena_supper_08` | Te ne ma lenontha. | This will not speak me. | Ne te ma lenontha. |
+| `ralena_supper_09` | Ko mavisel siki ne vastiltha. | That bread end kept me for you. | Ne ko mavisel siki vastiltha. |
+
 ## New Keilan words
 
 Made for this scene and approved by Jessie on 22 December. They are in the dictionary (`tools/keilan/additions.json`,
@@ -97,5 +109,3 @@ words from in the game (`KEILAN72` in 011); add them there when the voices are h
 | theiru | fast, quick | new root |
 | thilu | to twist | new root |
 | temulo | to be stuck | new root |
-
-The checker still marks `Aulinaiki` and `Ivove` as unknown: they are names with an ending, which it does not read yet.
