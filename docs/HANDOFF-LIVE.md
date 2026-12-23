@@ -30,8 +30,12 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   - the walk home: a twig pulled her eyes 0.5 rad, and the right stick took them back;
   - Reduce Motion: no glance; no page errors.
   The shots are in `qa/night-eyes/`.
-- Next: the regressions (story, eagle-eye, smooth-frame, dragon-tree, lisuna-night, night-score) have NOT been run for
-  this wave; then the hip roll (above).
+- `main` fast-forwarded to `ce7e3d0` on Jessie's word (23 Dec: "Push any committed side branch to main. If it's
+  finished"); "Publish game" run 51392975047 passed. `tests/story.cjs` passed on that build first. Other sessions'
+  branches were left out, as their own handoffs mark them in progress or not finished: `claude/kind-turing-ar6khu`
+  (movement), `claude/quirky-shannon-679xsr` (the leads' look), `claude/intelligent-planck-7e918e` (real surfaces).
+- Next: the other regressions (eagle-eye, smooth-frame, dragon-tree, lisuna-night, night-score, story-replay), then
+  the hip roll (above).
 
 ## The night's score and the crawl from the landing, 23 Dec (tasks #63, #64, #65): BUILT
 - Branch `gameplay/first-light-landing`. Jessie, 22-23 Dec: the sneak away from the landing was confusing; "be on the
