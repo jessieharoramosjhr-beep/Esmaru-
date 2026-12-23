@@ -99,7 +99,9 @@ HH.whistle16=(()=>{
       const s=sounds(ctx.island.mix);ME.x=P.x;ME.y=P.y+1.5;ME.z=P.z;play(s.me);cool=COOL;
       p.flags.whistles=(p.flags.whistles||0)+1;
       const ashore=party?.active?.();
-      say(ashore?'Two long, one short. Too loud. Too close to the water.':'Two long, one short. It goes all the way down the valley.');
+      // Anyone in range hears it too: Keilan in the open look up, the ship's watch turns (055zzzzs).
+      const others=HH.whistleHeard16?.heard(p,id!=='night16'&&p.tod<.6)||'';
+      say((ashore?'Two long, one short. Too loud. Too close to the water.':'Two long, one short. It goes all the way down the valley.')+others,others?4.6:3.4);
       if(id!=='night16'&&p.tod<.6)for(const [key,,at] of family){
         if(!at||dist(P,at)>FAMILY)continue;
         reply.push({key,at,t:1.6+dist(P,at)/340+Math.random()*.6,warn:!!ashore});
@@ -268,5 +270,7 @@ HH.whistle16=(()=>{
     ctx.scene('Mission failed','Lisuna',grabbed?'Battista’s hand closes round my arm. I can’t pull it loose. Gil is calling down to the boat, out of breath.':
       'I don’t see the knife. My legs go, and then the ground. Battista is shouting at him to stop.','fear',opts);
   }
-  return {start,resolve,get chase(){return chase}};
+  // Her whistle anywhere else in her act (055zzzzs: Mateo on day three), on the same island mix.
+  function blow(mix,x,y,z){const s=sounds(mix);ME.x=x;ME.y=y;ME.z=z;play(s.me)}
+  return {start,resolve,blow,get chase(){return chase}};
 })();

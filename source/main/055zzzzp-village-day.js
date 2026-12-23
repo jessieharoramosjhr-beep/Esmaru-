@@ -233,6 +233,7 @@ HH.village16=(()=>{
       for(let i=0;i<ents.length;i++){
         const e=ents[i];if(skip(e,girl))continue;
         const dx=e.x-P.x,dz=e.z-P.z;if(dx*dx+dz*dz>FAR*FAR)continue;
+        if(HH.whistleHeard16?.holds(e))continue;   // stopped by her whistle, looking toward it (055zzzzs)
         updateEnt(e,dt);n++;
       }
       M.near=n;M.stepped+=n;

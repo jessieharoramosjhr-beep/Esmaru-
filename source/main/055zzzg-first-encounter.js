@@ -295,7 +295,7 @@ HH.firstEncounter=(()=>{
     ui.innerHTML='<style>body.pursuit16 #qg837,body.pursuit16 #mark837{display:none!important}body.pursuit16 #obj837.quiet1199 p{display:block!important}#encounter16{position:absolute;inset:0;pointer-events:none;color:#fff3dc;font:clamp(15px,2.2vw,22px)/1.36 Georgia,serif;text-shadow:0 1px 5px #000}#encounter16 output{position:absolute;bottom:7%;width:100%;box-sizing:border-box;padding:10px 13%;background:linear-gradient(90deg,transparent,#080809c9 22%,#080809c9 78%,transparent);white-space:pre-line;text-align:center}#encounter16 output:empty{display:none}#encounter16 small{display:block;font:600 11px system-ui;letter-spacing:.16em;text-transform:uppercase;color:#efc285;margin-bottom:3px}#encounter16 aside{position:absolute;top:9%;width:100%;text-align:center;font:600 15px system-ui}#encounter16 nav{position:absolute;right:3%;bottom:3%;display:flex;gap:5px;pointer-events:auto}#encounter16 button{background:#15191cca;border:1px solid #ebd5ac99;color:inherit;padding:9px;border-radius:6px;touch-action:none}</style><output aria-live="polite"></output><aside></aside><nav></nav>';
     wrap.parentElement.append(ui);el('article').style.display='none';
     const sub=ui.querySelector('output'),hint=ui.querySelector('aside'),touch=ui.querySelector('nav');
-    const down=new Set(),pressed=new Set(),map={Space:0,KeyB:1,KeyX:2,KeyE:3,KeyQ:4,KeyR:5,KeyF:7,ShiftLeft:6,Enter:0};
+    const down=new Set(),pressed=new Set(),map={Space:0,KeyB:1,KeyX:2,KeyE:3,KeyQ:4,KeyR:5,KeyF:7,ShiftLeft:6,Enter:0,KeyH:15};
     let buttons=[],phase='',age=0,index=-1,elapsed=0,duration=0,playing=null,advance=null,stage=null;
     let watchStart=0;
     let alert=0,armed=false,leap=0,breath=0,inner='',clock=0;
@@ -431,6 +431,8 @@ HH.firstEncounter=(()=>{
         if(shortcut&&Math.abs(shortcut.y-centre.y)<.85)from=shortcut;
       }
       lure=retry?null:HH.waterParty16?.diversion(story.prep16,along,angle,island.mix);
+      // Her whistle still works here, and he hears it (055zzzzs).
+      const ear=HH.whistleHeard16?.ear(island.mix);
       const sick=!!story.prep16?.flags?.waterSpoiled;
       const moves=[['Low',1],['Jump',0],['Strike',7]];
       if(lure)moves.push(['Jug',3]);
@@ -441,7 +443,7 @@ HH.firstEncounter=(()=>{
         },
         cast(){
           lure?.draw();
-          actor('player',centre,angle-(lure?.turn()||0)*1.36,'watch',0,knife);lamp(centre);
+          actor('player',centre,angle-(lure?.turn()||0)*1.36+(ear?.offset(angle)||0),'watch',0,knife);lamp(centre);
         },
         tick(dt,p,leg){
           age+=dt;clock+=dt;
@@ -454,7 +456,8 @@ HH.firstEncounter=(()=>{
           const opening=lure?.active()&&back>.45;
           const change=knowledge?.watchChange&&age%12<4.5&&back>.45;
           const slow=sick&&age%10<3.5&&back>.45;
-          if(!leap)alert=clamp(alert+dt*((!cover&&back<d*.27)||d<.5?4:loud&&d<6&&!change&&!opening&&!slow?1.22:-1),0,1);
+          const heard=ear?ear.tick(dt,p,held(15),d,cover,centre,angle):0;
+          if(!leap)alert=clamp(alert+heard+dt*((!cover&&back<d*.27)||d<.5?4:loud&&d<6&&!change&&!opening&&!slow?1.22:ear?.listening?0:-1),0,1);
           armed=back>.45&&d<2.65&&CB.crouch&&abs(p.y-centre.y)<1.4&&!cover;
           if(armed&&pressed.has(0))leap=.84;
           if(leap>0){
@@ -469,6 +472,7 @@ HH.firstEncounter=(()=>{
           else if(age<5&&!armed&&!leap&&alert<.12&&story.prep16?.flags?.traces?.includes('notches')){
             leg.hint='She used to let me win. I want to go home and tell her I knew.';
           }else leg.hint=leap>0?'RT / F · Strike now':armed?'A / Space · Jump, then RT / F · Strike':alert>.18?'He can hear you · Get low':change?'The watch is changing. Close the gap, then crouch.':cover?'Concealed · Stay behind him':'B / C · Crouch and ease forward behind him';
+          if(ear?.line&&!leap)leg.hint=ear.line;
           if(alert>=1)return 'seen';
         }
       },result=>{

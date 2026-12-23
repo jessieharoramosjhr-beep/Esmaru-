@@ -29,3 +29,7 @@ of the earlier 22 December pages (tools/briefs/update-2026-12-22b.json, applied 
 23 December update: her body through her eyes. Every brief now opens with a 23 December page, "Lisuna's body in first
 person" (breath, sway and the head rush in her view when tired or hungry; tools/briefs/update-2026-12-23.json, applied
 with tools/briefs/lead_page.py).
+
+23 December update (2): whistles heard everywhere. Every brief now opens with a second 23 December page, "Whistles heard
+everywhere" (the village, the ship's watch and Mateo hear Lisuna's whistle; tools/briefs/update-2026-12-23b.json, applied
+with tools/briefs/lead_page.py).

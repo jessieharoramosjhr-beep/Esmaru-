@@ -4,6 +4,25 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Whistles heard everywhere, 23 Dec (task #51, "Days 3"): BUILT
+- Branch `gameplay/first-light-landing`. Jessie approved it 22 Dec: "anyone in range hears her whistle, not just near the
+  water party, and Mateo reacts to it on day three".
+- New module `055zzzzs-whistle-heard.js` (HH.whistleHeard16). Design, research and gaps: `docs/WHISTLE-HEARD.md`.
+  - Village: Keilan in the open within 90 m by day look up toward her. Anyone walking (not at work) stops and turns to
+    it. Her thought says so.
+  - Ship watch: whistled on the cliff in view of the deck, the man at the rail looks straight up. Low and still, she is
+    missed; standing, she is seen ("Mission failed").
+  - Day three: in the approach, Mateo turns to the sound and listens for 6 s («¿Quién anda ahí?»). Far off and still,
+    he gives up («Nada. El viento.»); close in his sight, he sees her.
+- Small hooks in 055zzzw (`heard`, `blow`), 055zzzzp (`holds`), 055zzzq (`hear`) and 055zzzg (the `ear`; D-pad right
+  / H in the approach).
+- Tests:
+  - `WHISTLE=1 node tests/first-encounter.cjs` PASS, no page errors.
+  - `ISLAND_SEED=905357006 PART=heard node tests/lisuna-cinema-play.cjs` PASS, no page errors (10 Keilan heard by the
+    houses; Ralena looks up from the quern; the ship watch looks up).
+  - Shots: qa/lisuna-cinema/heard-village.png, heard-watch-seen.png, qa/lisuna/encounter-whistle-seen.png.
+- Not built: answering whistles from Keilan other than Ivo and Asha. Nobody asked for them.
+
 ## Her body in first person, 23 Dec (task #50, "Days 2"): BUILT
 - Branch `gameplay/first-light-landing`. Jessie approved it 22 Dec: "her body in first person (sway and breath when
   tired or hungry)".

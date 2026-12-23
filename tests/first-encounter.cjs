@@ -2,7 +2,7 @@ process.env.CHROME||='/usr/bin/chromium';process.env.ISLAND_SEED||='905357006';p
 // Launch the real pending chapter at the ravine checkpoint on a generated island.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('playwright'), pad=require('./xbox-pad.cjs');
-const pin=process.env.PIN==='1',strike=process.env.STRIKE==='1';
+const pin=process.env.PIN==='1',strike=process.env.STRIKE==='1',whistle=process.env.WHISTLE==='1';
 const lost=process.env.LOST==='1',secret=lost||process.env.SECRET==='1';
 
 const root=path.resolve('game');
@@ -68,8 +68,9 @@ const server=http.createServer((req,res)=>{
     if(process.env.ISLAND_SEED)assert.equal(generated,seed);
     if(pin)await require('./ravine-pad.cjs')(page,ev,press,shot);
     if(strike)await require('./strike-pad.cjs')(page,ev,press,shot);
-    if(!pin&&!strike)await require('./encounter-pad.cjs')(page,ev,press,shot);
-    if(!pin&&!strike){
+    if(whistle)await require('./encounter-whistle.cjs')(page,ev,press,shot);
+    if(!pin&&!strike&&!whistle)await require('./encounter-pad.cjs')(page,ev,press,shot);
+    if(!pin&&!strike&&!whistle){
       const proof=await page.evaluate(()=>({thoughts:[...__thoughts],spoken:[...__reactions],
         played:__fix111.ev('HH.lisunaVoice.played'),error:__fix111.ev('HH.lisunaVoice.error')}));
       console.log('recorded voice and captions',proof);
@@ -86,6 +87,6 @@ const server=http.createServer((req,res)=>{
       assert.equal(decoded,30);
     }
     assert.deepEqual(errors,[]);
-    console.log(strike?'PASS armed fight and return to Lisuna':pin?'PASS ravine ground combat':'PASS ambush through refuge, founder restored');
+    console.log(whistle?'PASS whistle in the approach, no page errors':strike?'PASS armed fight and return to Lisuna':pin?'PASS ravine ground combat':'PASS ambush through refuge, founder restored');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());
