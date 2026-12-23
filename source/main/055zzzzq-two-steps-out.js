@@ -1,7 +1,7 @@
 /* =====================================================================================================================
-   055zzzzp STEPS16 (HH.twoSteps16): Two Steps Out. The night the Moss family comes for the sisters. The player is Lisuna.
+   055zzzzq STEPS16 (HH.twoSteps16): Two Steps Out. The night the Moss family comes for the sisters. The player is Lisuna.
    Script, approved by Jessie on 22 Dec 2026: docs/scripts/lisuna/later/two-steps-out (cues H01 to H18 here; H19 to H22,
-   the days after, in 055zzzzq).
+   the days after, in 055zzzzr).
    What: on the route where the player owns Hesa and Tavi, B on the "who wakes" question (055zzzzo) on the night the
    family tries wakes Lisuna in the dark. She lifts the bar and brings them along the shore at low water. Hesa's foot goes
    between two stones. Everything the player tries does something and none of it is enough. The sea rises. A lantern comes
@@ -694,7 +694,7 @@ HH.twoSteps16=(()=>{
     }
     function walk(id){
       set(id);
-      const q=id==='bar16'?T:foot(S.x+u.x*(id==='left16'?11:1.5),S.z+u.z*(id==='left16'?11:1.5))||homeward[1];
+      const q=id==='bar16'?T:id==='left16'?homeward.find(p=>dist(p,S)>10.5)||homeward[1]:foot(S.x+u.x*1.5,S.z+u.z*1.5)||homeward[1];
       if(resume!==id||id==='bar16'&&!R.started){R.started=1;ctx.checkpoint(id)}
       ctx.travel('steps16',E,{from:{x:q.x,y:max(q.y,SEA+.02),z:q.z},route:id==='bar16'?whole:homeward,chapter:'LISUNA · THE GOAT CLIFFS',goal:'',hint:'',tod:.862,noPin:true,free:true,reach:2.6,
         actor:self,cast:draw,tick,hold:()=>beat==='bar16'||beat==='stone16'||beat==='choice16'||beat==='carry16'&&(!!ground||waking<3)||beat==='left16'&&!over
@@ -714,12 +714,12 @@ HH.twoSteps16=(()=>{
       let bowls=2,down=false;
       stage(H=>{
         c117Cast('Soren Moss',sx,sy,sz,yaw(q,P),'bowls16',{talk:H.talk('Soren'),look:R.carriedTavi?.1*sin(clock2()*.4):-.12});
-        for(let n=0;n<2;n++)if(n<bowls){const bx=sx-sin(a)*.62+ax*(n?.2:-.2),bz=sz-cos(a)*.62+az*(n?.2:-.2),by=c117Gy(bx,bz);c117Put('bowl16',c117TRS(bx,by,bz,0,0,0,1));c117Put('cloth16',c117TRS(bx,by,bz,.4,0,0,1))}
+        for(let n=0;n<2;n++)if(n<bowls){const bx=sx-sin(a)*.62+ax*(n?.2:-.2),bz=sz-cos(a)*.62+az*(n?.2:-.2),by=c117Gy(bx,bz);c117Put('bowl16',c117TRS(bx,by,bz,0,0,0,1));c117Put('cloth16',c117TRS(bx,by,bz,.4,0,0,1),{tint:[.5,.46,.4]})}
         c117Cast('Lisuna',P.x,P.y,P.z,yaw(P,q),down||!R.carriedTavi?'watch':'tote16',{talk:H.talk('Lisuna')});
-        if(R.carriedTavi){const tx=down?P.x+ax*.95:P.x-sin(a)*.3,tz=down?P.z+az*.95:P.z-cos(a)*.3;c117Cast(TN,tx,down?c117Gy(tx,tz):P.y+.28,tz,yaw({x:tx,z:tz},q),down?'slump16':'back16',{airborne:!down,talk:H.talk('Tavi'),held:bowls?undefined:{hand:'r',m:'bowl16',off:[0,-.09,0],upright:true}})}
+        if(R.carriedTavi){const tx=down?P.x+ax*.95:P.x-sin(a)*.2,tz=down?P.z+az*.95:P.z-cos(a)*.2;if(down&&!bowls){const bx=tx+sin(a)*.5-ax*.12,bz=tz+cos(a)*.5-az*.12;c117Put('bowl16',c117TRS(bx,c117Gy(bx,bz),bz,0,0,0,1))}c117Cast(TN,tx,down?c117Gy(tx,tz):P.y-.1,tz,yaw({x:tx,z:tz},q),down?'slump16':'back16',{airborne:!down,talk:H.talk('Tavi'),held:bowls?undefined:{hand:'r',m:'bowl16',off:[0,-.09,0],upright:true}})}
         c117Light(sx+ax*1.2,sy+1.5,sz+az*1.2,6,[1,.62,.34],.95,true);
         view(H,'bowls16'+(R.carriedTavi?1:0),{x:mx,y:(P.y+sy)/2+1.0,z:mz},3,.42,a+PI/2,.3);
-      },.955);
+      },.955,true);
       const clock2=()=>ctx.clock?.()||0;
       const S1=(title,who,text,mood,opts)=>ctx.scene(title,who,text,mood,opts);
       const end=()=>{story.wakes16='mission';ctx.finish()};

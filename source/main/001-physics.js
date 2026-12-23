@@ -185,6 +185,8 @@ function updatePlayer(dt){
   if(P.flying&&P.onGround&&downHeld){P.flying=false;updateFlyUI()}
   if(S.autojump&&moving&&P.onGround&&(P.hitX||P.hitZ)&&!P.flying&&terrainPoint111(P.x,P.z)===null){
     if(!coll(P.x,P.y+1.001,P.z,P.hw,P.h)&&!coll(P.x+wx*.42,P.y+1.01,P.z+wz*.42,P.hw,P.h)){const ax=Math.floor(P.x+wx*.42),az=Math.floor(P.z+wz*.42);if(natStep(ax,az,P.y)){P.y=Math.floor(P.y+.01)+1.001;P.vy=0}else{P.vy=7.9*launchScale1145;P.onGround=false}}}
+  // Auto-jump used to stop at the waterline: a wader pushed at a bank one block high and stayed there until jump was held (23 Dec).
+  else if(S.autojump&&moving&&P.inWater&&(P.hitX||P.hitZ)&&!P.flying&&!coll(P.x,P.y+1.001,P.z,P.hw,P.h)&&!coll(P.x+wx*.42,P.y+1.01,P.z+wz*.42,P.hw,P.h))P.vy=Math.max(P.vy,2.6);
   if(P.y<-8){P.y=spawnPt.y;P.x=spawnPt.x;P.z=spawnPt.z}
   const bx=P.hw+.2;P.x=clamp(P.x,bx,SX-bx);P.z=clamp(P.z,bx,SZ-bx);
   // footsteps

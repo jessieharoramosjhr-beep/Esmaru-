@@ -12,7 +12,7 @@
    when she sleeps, the island's clock moves to her bedtime and the night then runs through the ordinary sleep (011), so
    the crew, the weather, hunger and danger all pass as they always do. [G] Mateo ate and worked that day: he is not
    starved by a day the player did not play, and he is told in one line what he did with it.
-   One night can hold more than a morning: if a night of hers is due (HH.twoSteps16.due(), 055zzzzp) B wakes her in the
+   One night can hold more than a morning: if a night of hers is due (HH.twoSteps16.due(), 055zzzzq) B wakes her in the
    dark for it, and it ends in Mateo's bed.
    Saves: CAMP70.wakes16 {story, live, nights, days}. live is {leg, story} while she is awake; a save made then opens on
    her. Old saves have no field: they are Mateo's, and the question starts once their fifth day has passed.

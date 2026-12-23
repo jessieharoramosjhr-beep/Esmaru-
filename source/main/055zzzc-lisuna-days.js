@@ -469,10 +469,10 @@ HH.lisunaDays=(()=>{
       for(const e of ents)if(e?.v&&!e.dead&&!e.hidden&&Math.abs(e.x-q.x)<4.5&&Math.abs(e.z-q.z)<4.5)hidden.push(e);
     }
     function at(q,face){island.place(q,face);views.clear();bystanders(q);placed=true}
-    function stage(fn,t){
+    function stage(fn,t,halt){
       if(!placed){views.clear();bystanders(P)}
       placed=false;
-      island.setStage(h=>{for(let i=0;i<hidden.length;i++)C117.hid.push(hidden[i]);fn(h);return t},t);
+      island.setStage(h=>{for(let i=0;i<hidden.length;i++)C117.hid.push(hidden[i]);fn(h);return t},t,halt);
     }
     // ---------- day two ----------
     function morning(){
