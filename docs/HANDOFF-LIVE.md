@@ -4,6 +4,25 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## A script and a voice sheet for every mission, 23 Dec: WRITTEN, NO VOICES YET
+- Branch `gameplay/first-light-landing`. Jessie: "Just format what's already made into the scripts like how we have it", with
+  the ElevenLabs lines in Keilan, then "get the scripts formatted for the other missions ... separate it so that I can do
+  the voiceovers on separate occasions."
+- `docs/scripts/README.md` lists them. Each mission is a file in `tools/scripts/missions/`; `tools/scripts/voice_script.py NAME`
+  writes its Word script, `elevenlabs.md`, `dialogue.md` and `README.md`. `tools/scripts/say.py` spells Keilan out by sound and
+  matches all 56 recorded supper lines.
+- Rules: the English is the game's own, word for word. Nothing is invented; the Keilan and the acting notes are new. Every
+  line goes through `tools/keilan/check.cjs --sentences`. No new Keilan words without Jessie.
+- `tools/keilan/grammar.cjs` learned plain synonyms (girl, strand, boat, sail, whoever, stop, move), so good lines pass.
+- No game code changed. Voices are not hooked up; each README says how.
+- Every mission in the Story list (055zzzzx) now has one, fourteen in this batch. Sent to Jessie to record.
+- `voice_script.py` stops on a line whose English isn't in `source/main` (`joined` marks one the game assembles) and on a
+  line never placed in the script. Checked: both Keilan tests pass; every Word file converted to PDF with no lost text.
+- Open for Jessie: which name Asha calls Oswin in Get to Asha; Oren's "Osi" is also the word for "but"; voices for Oren,
+  Oswin, Amara, Elin, Gil and Battista.
+- Next: when takes arrive, put them in `game/audio/voice/<name>/` under the file names in the sheets and hook them up as each
+  README says. The Third Morning must first be split into one page per speech. Mateo's side has only four scripts.
+
 ## Her eyes at night: a cinematic first person, 23 Dec (task #68): BUILT
 - Branch `gameplay/first-light-landing`. Jessie, 23 Dec: "Is there any way to make it feel cinematic in first person?",
   then "Yes. All of it." to: breath and a crawl bob, a narrow view with a soft edge, short head turns toward something in
@@ -136,6 +155,11 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
     Kept in `localStorage` `hh_story16_played`; `HH.story16.played(id)` / `mark(id)`. The `.btn` fade-in animation
     overrides inline opacity, so the dimming is by colour and border. Tests: `tests/story-replay.cjs` PASS (4 open, 14
     locked, a replay opens nothing); `tests/lisuna-night.cjs` asserts each leg it reaches is open (not yet run).
+  - ALL STORY MISSIONS (task #62, in progress; Jessie: "yes all story missions"): the first encounter's walks after the
+    fight are listed (Find somewhere safe; a new chapter The Third Night: Return to Ralena, Leave the village unseen),
+    10 chapters and 21 missions; `tests/story-replay-more.cjs` PASS (flight, homeward, escape). Next: Mateo's chapter
+    (lookout and cargo can be staged from a finished act's result through `HH.firstNight.stage`; later stages need the
+    world built), then Two Steps Out and her later days (`HH.whoWakes16`, `HH.twoSteps16`).
   - A replay runs in hidden slot 7 (SLOTS stays 6) on a new island, staged with `HH.firstNight.stage` the way the tests
     stage legs. `firstEmpty` answers 7 only while a replay starts (startCampaign70, and 005's startGame gate after
     009's resize reload). `hh_last` is put back after every slot-7 write; the player's slots and save points are never

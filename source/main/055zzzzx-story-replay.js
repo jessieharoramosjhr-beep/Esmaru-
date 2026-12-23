@@ -57,7 +57,11 @@ HH.story16=(()=>{
     ['The Second Night',[['night16','Go home to Mother',{...KEPT,asha:'safe',prep16:{leg:'night16',tod:.68}}]]],
     ['The Third Morning',[['treeline','Lead Oswin to the treeline',TOLD]]],
     ['The Third Day',[['hunt16','Follow the Castilian',{...KEPT,prep16:{leg:'hunt16',tod:.23}}],
-      ['ambush','Approach the Castilian unseen',MEET],['paleFight','Survive the Pale One',MEET]]]
+      ['ambush','Approach the Castilian unseen',MEET],['paleFight','Survive the Pale One',MEET],
+      ['flight','Find somewhere safe',MEET]]],
+    // The first encounter's own walks after the fight (055zzzg resumes each: flight(), journey()). Its defaults stand in
+    // for the fight's outcome: she has the knife, the bone stayed where it was, one wound.
+    ['The Third Night',[['homeward','Return to Ralena',MEET],['escape','Leave the village unseen',MEET]]]
   ];
   const MISSIONS=[];
   for(const [chapter,list] of CHAPTERS)for(const [id,name,story,also] of list)
