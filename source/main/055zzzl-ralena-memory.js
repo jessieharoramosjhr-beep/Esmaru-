@@ -822,6 +822,8 @@ HH.ralenaMemory=(()=>{
     function skip(){if(!started||finished)return;skipped=true;finished=true;index=clips.length;stopLayers();silence();water.pause();cicada.pause();caption='';flash='';dropEdges();duck(1)}
     function close(){closed=true;stopLayers();layers.length=0;fx.length=0;clearTimeout(job);water.pause();cicada.pause();silence();dropEdges();document.removeEventListener('visibilitychange',visibility);voices.length=0}
     return {warm,begin,step,frame,close,skip,whisperAtTable,
+      // NIGHT16 (055zzzzz1) scores the memory on its own clock: read every frame, so plain values, no trace object.
+      get clock(){return clock},get force(){return force},get released(){return released},get finished(){return finished},get closed(){return closed},
       get result(){return skipped?'skipped':released<0?'fought':'yielded'},
       get prompt(){return clock>=11.65&&clock<24.4?'Run to Avela':clock>=25&&clock<69&&released<0?(clock>=29?'Save him':'Fight them'):''},
       // The two-button choice is open: Save him (taps) or Let him go (B).
