@@ -113,6 +113,7 @@ HH.openDays16=(()=>{
       if(said==='')use=false;
       const result=watch?.tick(dt,leg,b,held);
       if(result)return result;
+      if(said===''){if(plan){save();return 'plans'}if((age+=dt)>=45)save();return}   // one prompt at a time: this one
       const tracking=p.route==='water';
       if(tracking||!near&&!p.route){
         const task=party?.tick(dt,leg,use);

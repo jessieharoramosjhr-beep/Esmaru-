@@ -23,7 +23,7 @@
    stateless (their places come from the clock) and drawn only within sight; the bodies are drawn only within 65 m.
    ===================================================================================================================== */
 HH.stepsAfter16=(()=>{
-  const {sin,cos,PI,min,max,abs,hypot,floor}=Math,unit=x=>clamp(x,0,1);
+  const {sin,cos,atan2,sign,PI,min,max,abs,hypot,floor}=Math,unit=x=>clamp(x,0,1);
   const dist=(a,b)=>hypot(a.x-b.x,a.z-b.z),yaw=(a,b)=>c117Yaw(b.x-a.x,b.z-a.z);
   const STATS={err:'',drawn:0,birds:0};
   const IVO=5,LATE=9,HUM=20,FORGIVE=40;   // days. [G]
@@ -56,7 +56,7 @@ HH.stepsAfter16=(()=>{
     const t=two.live();t.rescueAt=0;t.kinDone=t.kinDone||'taken';t.ready=t.ready||D;
     try{scapegoat72('The islanders took the steward’s two women in the night.',4)}catch(_){}
     try{campaignEvent70('steps16','The bar was off the store door in the morning and there was nobody inside. '+T.names.hesa+' and '+T.names.tavi+' are gone.')}catch(_){}
-    bind();
+    bind();if(carried)places();   // worked out now, while the screen is dark (about half a second)
     // Mateo wakes. What he can see, and nothing else.
     setTimeout(()=>{try{if(running&&!HH.islandNight.active)toast('steps16','Gil’s bed is empty. His boots are by the fire, wet to the ankle.',7000)}catch(_){}},3500);
   }
@@ -77,6 +77,13 @@ HH.stepsAfter16=(()=>{
       const q={x:qx+.5,y:y+.02,z:qz+.5};if(!ok||ok(q))return q;
     }
     return null;
+  }
+  // Open ground: she can be walked up to and seen, not a gap between two walls.
+  function open(q,need=6){
+    for(const s of VALE63.structures||[])if(s&&!s.removed&&s.W&&q.x>s.x-1.1&&q.x<s.x+s.W+1.1&&q.z>s.z-1.1&&q.z<s.z+s.D+1.1)return false;
+    const g=c117Gy(q.x,q.z);for(let i=0;i<4;i++)if(abs(c117Gy(q.x+sin(i*PI/2)*.8,q.z+cos(i*PI/2)*.8)-g)>.24)return false;   // level enough to sit on
+    let n=0;for(let i=0;i<8;i++){const x=q.x+sin(i*PI/4)*2.7,z=q.z+cos(i*PI/4)*2.7;if(abs(c117Gy(x,z)-q.y)<1.3&&!cameraBlocked63(x,q.y+1.2,z)&&lawLOS(q.x,q.y+1.1,q.z,x,q.y+1.25,z)&&!lisunaLensInTree(x,q.y+1.2,z))n++}
+    return n>=need;
   }
   // ---------- the bodies: the record is the truth, the prop is what the world acts on (ROT16, carrying, the wolves) ----------
   const prop=b=>props.find(p=>p.tid==='body'&&p.own16===b.key);
@@ -121,6 +128,8 @@ HH.stepsAfter16=(()=>{
     if((T.believes||T.keeps)&&L.length&&far&&(n>=LATE||n>=IVO&&L.every(b=>prop(b)?.eaten72))){
       T.ivo=T.known=dayCount;T.how='ground';fetched(T,'family');T.believes=T.keeps=false}
     if((T.believes||T.keeps)&&h>=20&&T.bowlDay!==dayCount){T.bowlDay=dayCount;T.bowls++}
+    // After two days somebody in the house has put her in their own clothes (034: dress follows the hearth). [G]
+    if(T.carried&&!T.dressed&&n>=2){const e=taviEnt(),d=e&&dnaOf(e);if(d){T.dressed=dayCount;d.idn118=e.v.idn118={lean:-45,born:'keilan',crown:null,day:dayCount};d.islandBorn115=true;d.mix118=0;d._v=(d._v||0)+1}}
     // Script §14. Nobody is told, ever.
     if(T.carried&&T.hid.o<0&&n>=7)T.hid.o=T.hid.c/90+T.hid.f*.55-T.hid.r*.22<1?1:0;
   }
@@ -133,14 +142,14 @@ HH.stepsAfter16=(()=>{
   // ---------- Tavi in the island's own day: the shade, and later her work ----------
   const taviEnt=()=>{const T=rec();return T?.carried?person('Tavi')||person(T.names.tavi):null};
   function places(){
-    const T=rec();if(!T)return null;if(T.at)return T.at;
+    const T=rec(),ok=q=>open(q)&&(!T.hm||hypot(q.x-T.hm[0],q.z-T.hm[1])>7.5);if(!T)return null;if(T.at)return T.at;
     const k=HH.two1125.person('Soren Moss')||HH.two1125.person('Tobin Moss'),h=k&&propById(k.v.home);if(!h)return null;
-    const door={x:h.cx,z:h.cz};let tree=null,bd=15;
-    for(const t of treeCanopies){if(t.felled)continue;const d=dist(t,door);if(d<bd&&d>2.4){const q=freeSpot(t.x,t.z,1.1,2);if(q){bd=d;tree={q,t}}}}
-    const q=tree?.q||freeSpot(door.x,door.z,2.6,8);if(!q)return null;
+    const door={x:h.cx,z:h.cz};let tree=null,bd=22;
+    for(const t of treeCanopies){if(t.felled)continue;const d=dist(t,door);if(d<bd&&d>2.4){const q=freeSpot(t.x,t.z,1.1,2,ok);if(q){bd=d;tree={q,t}}}}
+    const q=tree?.q||freeSpot(door.x,door.z,2.6,13,ok)||freeSpot(door.x,door.z,2.6,10);if(!q)return null;
     const at={house:[q.x,q.y,q.z,+yaw(tree?tree.t:door,q).toFixed(2)],door:[door.x,door.z]};
     // The last house: the one farthest from Soren's that people still live in.
-    let far=null,fd=0;for(const s of VALE63.structures||[]){if(!s||s.removed||!s.W)continue;const x=s.x+s.W/2,z=s.z+s.D/2,d=hypot(x-door.x,z-door.z);if(d>fd&&d<90){const f=freeSpot(x,z,3.6,8);if(f){fd=d;far={f,x,z}}}}
+    let far=null,fd=0;for(const s of VALE63.structures||[]){if(!s||s.removed||!s.W)continue;const x=s.x+s.W/2,z=s.z+s.D/2,d=hypot(x-door.x,z-door.z);if(d>fd&&d<90){const f=freeSpot(x,z,3.6,8,ok);if(f){fd=d;far={f,x,z}}}}
     at.last=far?[far.f.x,far.f.y,far.f.z,+yaw({x:far.x,z:far.z},far.f).toFixed(2)]:at.house;
     return T.at=at;
   }
@@ -171,6 +180,7 @@ HH.stepsAfter16=(()=>{
     work16(A,D,k,t){floorSit(A,D);A.legs=[1.5,-2.3,1.42,-2.24];const s=sin(t*4.6);A.T1[0]=-.24;A.la=.62;A.lf=1.1;A.lz=-.3;A.ra=.7+.14*s;A.rf=1.05-.24*s;A.rz=.3;A.H1[0]=-.2},
     cover16(A,D,k,t){A.la=1.02;A.lf=2.25;A.lz=-.42;A.ra=.1;A.rf=.3;A.H1[0]=-.06;A.H1[1]=-.25;A.T1[1]=-.1},
     read16(A,D,k,t){C117_POSE.kneel(A,D);A.T1[0]=-.42;A.H1[0]=-.34;A.ra=1.05+.05*sin(t*.9);A.rf=.24;A.la=.7;A.lf=1.3;A.lz=-.2},
+    grave16(A,D,k,t){C117_POSE.kneel(A,D);const s=sin(t*3.6);A.T1[0]=-.62-.05*s;A.H1[0]=-.16;A.la=1.02+.2*s;A.ra=1.02-.2*s;A.lf=.5-.3*s;A.rf=.5+.3*s;A.lz=.14;A.rz=-.14},
     rope16(A,D,k,t){A.legs=[.5,-.5,-.34,-.3];A.P0[0]=D.legLen*.94;A.T1[0]=.12+.05*sin(t*1.5);A.la=A.ra=1.12+.06*sin(t*1.5);A.lf=.4;A.rf=.62;A.lz=-.2;A.rz=.18}
   });
   // ---------- meshes, built once ----------
@@ -184,9 +194,12 @@ HH.stepsAfter16=(()=>{
   C117_BUILD.crab16=d=>{mbEll(d,[0,.03,0],[.055,.022,.04],[.42,.13,.07],6,.15,3);for(const s of [-1,1]){mbEll(d,[s*.06,.035,-.045],[.022,.014,.024],[.5,.17,.08],5);for(let i=0;i<3;i++)mbCyl(d,[s*.045,.03,-.01+i*.022],[s*.1,.0,-.02+i*.03],.006,.003,3,[.36,.12,.07])}};
   C117_BUILD.shoe16=d=>{mbEll(d,[0,.03,0],[.042,.035,.115],[.27,.18,.11],6,.1,4);mbEll(d,[0,.055,.05],[.034,.03,.05],[.12,.08,.05],5)};
   C117_BUILD.scarf16=d=>{for(let i=0;i<5;i++)mbEll(d,[(c117H(i,1,2)-.5)*.3,.02+i*.006,(c117H(i,2,2)-.5)*.26],[.13,.014,.09],[.5,.46,.39],6,.3,i+60)};
-  C117_BUILD.cairn16=d=>{for(let i=0;i<34;i++){const r=c117H(i,1,9),a=c117H(i,2,9)*6.283,k=i/34,s=.13+c117H(i,3,9)*.09,v=.2+c117H(i,4,9)*.1;mbEll(d,[sin(a)*r*(.42-.2*k),.05+k*.3,cos(a)*r*(.86-.4*k)],[s,s*.62,s*.9],[v,v*.96,v*.95],5,.2,i+90)}};
+  // A cloak over somebody lying down, head at -z; and one metre of rope along -z.
+  C117_BUILD.shroud16=d=>{for(const [x,y,z,a,b,c,i] of [[0,.13,-.72,.15,.14,.15,1],[0,.13,-.34,.27,.15,.34,2],[.01,.14,.06,.26,.15,.3,3],[-.02,.11,.42,.2,.12,.36,4],[.02,.12,.74,.14,.13,.13,5],[0,.04,0,.36,.05,.86,6]])mbEll(d,[x,y,z],[a,b,c],[.27+.02*(i%2),.215,.155],9,.13,i+40)};
+  C117_BUILD.rope16=d=>{mbCyl(d,[0,0,0],[0,0,-1],.014,.014,5,[.44,.36,.24]);for(let i=0;i<9;i++)mbEll(d,[.004*(i%2?1:-1),.004,-.05-i*.11],[.017,.016,.03],[.37,.3,.19],4,.1,i+50)};
+  C117_BUILD.cairn16=d=>{for(let i=0;i<34;i++){const r=c117H(i,1,9),a=c117H(i,2,9)*6.283,k=i/34,s=.13+c117H(i,3,9)*.09,v=.1+c117H(i,4,9)*.07;mbEll(d,[sin(a)*r*(.42-.2*k),.05+k*.3,cos(a)*r*(.86-.4*k)],[s,s*.62,s*.9],[v,v*.96,v*.95],5,.2,i+90)}};
   // ---------- the ledge as it is, in either life ----------
-  let near16=0;
+  let near16=0,taken=false;   // taken: they are being carried up in the scene that is on
   // hour: whose clock; who: whose eyes. In Lisuna's act this runs inside her cast, otherwise after the island is drawn.
   function ledge(T,hour,dt){
     const s=site();if(!s)return;const S={x:s.stone[0],z:s.stone[2]},d=hypot(S.x-camEx,S.z-camEz);if(d>95)return;
@@ -235,7 +248,7 @@ HH.stepsAfter16=(()=>{
   HH.on('drawProps:filter',r=>{
     const T=rec();if(!T||!HU.frame||S.people===false)return r;
     for(const b of T.bodies){
-      if(b.st!=='lies'||!b.dna||(b.x-camEx)**2+(b.z-camEz)**2>65*65)continue;
+      if(taken||b.st!=='lies'||!b.dna||(b.x-camEx)**2+(b.z-camEz)**2>65*65)continue;
       const st=stage(b),up=b.key==='hesa'&&!['advanced','remains','leather'].includes(st),res=HU.res,pick=huPick(b.dna,b.age,'everyday',null,2);if(!pick)continue;
       const wash=tideSurf1125()>b.y+.7?1:0,pose=b.key==='tavi'?'deadReach16':up?'deadHeld16':'deadHeap16';
       try{HU.res=max(1,pick);drawHumanMesh(b.dna,b.age,'everyday',null,b.x,up||b.key==='tavi'?b.y:b.y+.32,b.z,b.a,0,0,performance.now()/1000,{pose117:pose,k117:wash,noGround118:true,corpse63:true,face:{dead:true,lid:1}},rideL(1))}
@@ -280,7 +293,7 @@ HH.stepsAfter16=(()=>{
     const T=rec();run=null;if(!T||id!=='later16')return null;
     daily(hourOf(p.tod));
     const s=site(),S={x:s.stone[0],y:c117Gy(s.stone[0],s.stone[2]),z:s.stone[2]},E={x:s.exit[0],y:s.exit[1]+.02,z:s.exit[2]};
-    const trees=L.edge||L.gate,home=L.start,seatQ=T.carried?seat(T):null;
+    const trees=L.edge||L.gate,home=L.start,seatQ=(()=>{if(!T.carried)return null;T.hm=[+home.x.toFixed(1),+home.z.toFixed(1)];const q=seat(T);if(q&&hypot(q.x-home.x,q.z-home.z)<=7.5){T.at=null;return seat(T)}return q})();   // never on top of the millstone
     const F=p.after16??={};   // this day only
     const low=T.fetch===dayCount?lowWater(dayCount):0,hour=()=>hourOf(p.tod);
     let line='',lineT=0,hum=null,talkK='';
@@ -328,7 +341,7 @@ HH.stepsAfter16=(()=>{
       if(hint||lineT>0)leg.hint=hint||line;
       return hint?'':undefined;
     }
-    const ivoQ=()=>T.ivoAt||(T.ivoAt=(q=>({x:q.x,y:q.y,z:q.z}))(freeSpot(home.x,home.z,5,11)||home));
+    const ivoQ=()=>T.ivoAt||(T.ivoAt=(q=>({x:q.x,y:q.y,z:q.z}))(freeSpot(home.x,home.z,4,11,open)||freeSpot(home.x,home.z,5,11)||home));
     // She hums it while she works. For a long time she stops when Lisuna comes in.
     function tune(dt,d,h){
       const V=HH.twoSteps16.voice,n=days(T);if(n<HUM||!V||d>18){hum?.stop();return}
@@ -362,22 +375,39 @@ HH.stepsAfter16=(()=>{
     }
     // Five of them round the stone.
     const WORK=[['Tobin Moss','lever16',.95,-.5,{hand:'r',m:'pole16',rot:[.6,0,.2]}],['Oren Clay','lever16',.4,-1.15,{hand:'r',m:'pole16',rot:[.6,0,.2]}],['Toma Fen','rope16',2.3,.25,0],['Ivo Reed','dig16',-.5,.75,0],['Soren Moss','kneel',-.75,-.35,0]];
-    function party(H,done){
+    function party(H){
       const l=max(.1,dist(S,E)),u={x:(E.x-S.x)/l,z:(E.z-S.z)/l},t=performance.now()/1000;
       WORK.forEach(([n,pose,f,s,hold],i)=>{
-        const x=S.x+u.x*f+u.z*s,z=S.z+u.z*f-u.x*s;let ps=pose;
-        if(done)ps=n==='Ivo Reed'?'watch':n==='Soren Moss'?'grieve':'watch';
-        c117Cast(person(n)?n:family(7)[i]||n,x,c117Gy(x,z),z,yaw({x,z},S)+(done&&n==='Ivo Reed'?.6:0),ps,{k:.55+.4*sin(t*1.3+i),held:hold||undefined,talk:H?.talk?.(n.split(' ')[0])})});
+        const x=S.x+u.x*f+u.z*s,z=S.z+u.z*f-u.x*s;
+        c117Cast(person(n)?n:family(7)[i]||n,x,c117Gy(x,z),z,yaw({x,z},S),pose,{k:.55+.4*sin(t*1.3+i),held:hold||undefined,talk:H?.talk?.(n.split(' ')[0])})});
     }
     // ---------- scenes ----------
     function play(r,stage,view,back){
       const what=r.slice(6),h0=hour(),here={x:P.x,y:P.y,z:P.z},scene=(t,w,x,m,c)=>ctx.scene(t,w,x,m,c),Li=(H,a,pose,o)=>c117Cast('Lisuna',P.x,P.y,P.z,a,pose||'watch',{talk:H.talk('Lisuna'),...o});
       const go=(n=0)=>()=>{if(n)spend(n);talkK='';back()};
-      ({tavi,front,supper,soren:bowls,sit,bury,fetch,ivo})[what]();
+      // A lens that can see every head in the scene over the ground, across the line between them, clear of trees and of the
+      // dialogue panel. Worked out once for each shot; view() has the last word.
+      const aims=new Map(),head=(o,h=.95)=>({x:o.x,y:c117Gy(o.x,o.z)+h,z:o.z});
+      function lens(H,key,heads,d,hgt=.3,drop=.42,face){   // face: the way they are looking, if the lens should be in front of them
+        let q=aims.get(key);
+        if(!q){
+          const n=heads.length,t={x:0,y:0,z:0};for(const e of heads){t.x+=e.x/n;t.y+=e.y/n;t.z+=e.z/n}
+          const line=yaw(heads[0],heads[n-1]);let best=null;
+          for(const r of [d,d*1.35,d*.8])for(let i=0;i<24;i++){
+            const a=i*PI/12,x=t.x+sin(a)*r,z=t.z+cos(a)*r,g=c117Gy(x,z),y=max(t.y+hgt,g+.95);if(y-t.y>1.7||y-g>2.5||cameraBlocked63(x,y,z)||lisunaLensInTree(x,y,z))continue;
+            let ok=true;for(const e of heads)if(!lawLOS(x,y,z,e.x,e.y,e.z))ok=false;else for(let k=1;k<8&&ok;k++){const u=k/8;if(c117Gy(x+(e.x-x)*u,z+(e.z-z)*u)+.12>y+(e.y-y)*u)ok=false}
+            if(!ok)continue;const v=abs(sin(a-line))*1.4-abs(r-d)*.5-(y-t.y-hgt)+(face==null?0:cos(a-face)*.9);if(!best||v>best.v)best={v,a,r,h:y-t.y}}
+          aims.set(key,q=best?{t,...best}:{t,a:line+PI/2,r:d,h:hgt});
+        }
+        view(H,key,q.t,q.r,q.h,q.a,drop);
+      }
+      try{({tavi,front,supper,soren:bowls,sit,bury,fetch,ivo})[what]()}catch(err){fail(err);taken=false;back()}   // never leave her standing in an empty frame
       function tavi(){
-        const q=seatQ,a=yaw(q,here),n=days(T),mid={x:(q.x+P.x)/2,y:P.y+.75,z:(q.z+P.z)/2};let eyes=false;
-        stage(H=>{const e=taviEnt();if(e)c117CastEnt(e,q.x,c117Gy(q.x,q.z),q.z,q.a,n>=7?'work16':'shade16',{talk:H.talk('Tavi'),look:eyes?.35:0,face:eyes||n>=7?undefined:{lid:1}});
-          Li(H,yaw(P,q),'ground16');view(H,'tavi16',mid,2.7,.34,a+PI/2,.12)},p.tod);
+        const q=seatQ,n=days(T);let eyes=false,best=null;
+        for(let i=0;i<9;i++){const b=q.a+PI/2+(i%2?1:-1)*((i+1)>>1)*.32,x=q.x+sin(b)*1.25,z=q.z+cos(b)*1.25,v=abs(c117Gy(x,z)-c117Gy(q.x,q.z))+i*.03;if(!best||v<best.v)best={x,z,v}}   // beside her, on the same ground
+        ctx.island.place({x:best.x,y:c117Gy(best.x,best.z)+.02,z:best.z},{x:best.x-sin(q.a),z:best.z-cos(q.a)});
+        stage(H=>{const e=taviEnt();if(e)c117CastEnt(e,q.x,c117Gy(q.x,q.z),q.z,q.a,n>=7?'work16':'shade16',{talk:H.talk('Tavi'),look:eyes?.4*sign(sin(yaw(q,P)-q.a)):0,face:eyes||n>=7?undefined:{lid:1}});
+          Li(H,q.a,'ground16',{look:.3*sign(sin(yaw(P,q)-q.a))});lens(H,'tavi16',[head(q),head(P)],2.7,.2,.42,q.a+PI)},p.tod);
         const quiet=t=>{T.rest+=F.rest?0:1;if(!F.rest)T.hid.r++;F.rest=1;scene('In the shade','Tavi',t,'grief',[['Stay',go(1)],['Leave her be',go()]])};
         const open=T.known||T.tv,first=T.known&&T.tried&&!T.tv||T.keeps&&n>=2&&!T.tv;
         if(first&&T.known){T.tv=1;T.tvDay=dayCount;eyes=true;return scene('In the shade','Tavi','She has her back against the trunk and her eyes shut. The bowl next to her is full.\n\nShe opens them to look at my hands, not at me.\n\n“I saw your hands.”\n\nThen she shuts them again.','grief',[['Sit with her',go(1)],['Leave her be',go()]])}
@@ -387,11 +417,11 @@ HH.stepsAfter16=(()=>{
         if(n>=7)return quiet('She works. I work next to her. She doesn’t tell me to go.');
         quiet(['She doesn’t open her eyes. The light hurts her.','She’s been sick again. Somebody has put clean sand down.','She asks me for the… She opens and shuts her hand. She can’t find the word. It’s water. She wanted water.','She doesn’t open her eyes.','She holds her head as if it were full to the top.'][n%5]);
       }
-      function cast5(H,c,who,sit,r=1.5){const N=family(who);N.forEach((n,i)=>{const a=i/N.length*4.6+.5,x=c.x+sin(a)*r,z=c.z+cos(a)*r;c117Cast(n,x,c117Gy(x,z),z,yaw({x,z},c),sit?'eat16':'watch',{talk:H.talk(n.split(' ')[0])})})}
+      function cast5(H,c,who,sit,r=1.5){const N=family(who);N.forEach((n,i)=>{const a=-1.35+i*.8,x=c.x+sin(a)*r,z=c.z+cos(a)*r;c117Cast(n,x,c117Gy(x,z),z,yaw({x,z},c),sit?'eat16':'watch',{talk:H.talk(n.split(' ')[0])})})}
       function front(){
         T.tv=1;T.tvDay=dayCount;const q=seatQ,a=yaw(q,here);
         stage(H=>{const e=taviEnt();if(e)c117CastEnt(e,q.x,c117Gy(q.x,q.z),q.z,yaw(q,P),'watch',{talk:H.talk('Tavi')});cast5(H,q,4,false,2.3);Li(H,yaw(P,q));
-          view(H,'front16',{x:q.x,y:q.y+1.25,z:q.z},3.6,.25,a+.5,.1)},p.tod);
+          lens(H,'front16',[head(q,1.4),head(P,1.4)],3.2,.2,.3)},p.tod);
         const out=()=>{T.bed='last';T.at=T.at||places();back()};
         scene('Soren’s door','Tavi','Everyone is there. She gets up when she hears my feet. She has to hold the tree.\n\n“You decided she was dead before she was.”','grief',[['…',()=>scene('Soren’s door','Lisuna','Nobody tells her to sit down. Nobody looks at me.\n\nBy the evening she has carried her blanket to the last house. She wouldn’t let anyone take the other end of it.','grief',[['Go',out]])]]);
       }
@@ -400,7 +430,7 @@ HH.stepsAfter16=(()=>{
         stage(H=>{cast5(H,c,5,true,1.55);const e=taviEnt(),x=c.x-1.3,z=c.z-.7;if(e)c117CastEnt(e,x,c117Gy(x,z),z,yaw({x,z},c),'shade16',{talk:H.talk('Tavi'),face:talkK==='tavi'?undefined:{lid:1}});
           c117Cast('Lisuna',c.x+.2,c117Gy(c.x+.2,c.z-1.6),c.z-1.6,yaw({x:c.x+.2,z:c.z-1.6},c),'eat16',{talk:H.talk('Lisuna')});
           for(let i=0;i<4;i++){const a=i*1.5+.4,x=c.x+sin(a)*.62,z=c.z+cos(a)*.62;c117Put('bowl16',c117TRS(x,c117Gy(x,z),z,0,0,0,1))}
-          c117Light(c.x,c.y+1,c.z,6,[1,.58,.3],1,true);view(H,'supper16'+talkK,{x:c.x,y:c.y+.75,z:c.z},3.3,.75,.4)},todOf(20));
+          c117Light(c.x,c.y+1,c.z,6,[1,.58,.3],1,true);lens(H,'supper16'+talkK,talkK?[head({x:c.x-1.3,z:c.z-.7}),head({x:c.x+.2,z:c.z-1.6})]:[head({x:c.x-1.3,z:c.z-.7}),head(c,.8),head({x:c.x+.2,z:c.z-1.6})],talkK?2.2:3.5,talkK?.2:.6,.42,talkK?yaw({x:c.x-.55,z:c.z-1.15},c)+PI:undefined)},todOf(20));
         const done=k=>{T.supper=0;T.known=dayCount;T.how=k;T.fetch=dayCount+1;T.bed='last';T.tv=1;T.tvDay=dayCount;spend(max(0,20.5-h0));back()};
         scene('Supper','Soren','“Tell it again,” Soren says. “From the stones.”\n\nTavi has her eyes shut. She hasn’t eaten.','fear',[
           ['“She slipped. The water took her. We looked.”',()=>{talkK='tavi';
@@ -412,7 +442,7 @@ HH.stepsAfter16=(()=>{
       function bowls(){
         const q=trees,a=yaw(q,home)+PI,n=T.believes?2:1,sx=q.x+cos(a)*1.0,sz=q.z-sin(a)*1.0;ctx.island.place({x:sx,y:c117Gy(sx,sz)+.02,z:sz},{x:sx-sin(a),z:sz-cos(a)});
         stage(H=>{bowlsAt(n,H.talk('Soren'));Li(H,a,'ground16');c117Light(q.x,q.y+1.4,q.z,5,[1,.62,.34],.5,true);
-          view(H,'late16'+talkK,{x:q.x-sin(a)*.2+cos(a)*.5,y:q.y+.8,z:q.z-cos(a)*.2-sin(a)*.5},2.9,.3,a+.7,.2)},p.tod);
+          lens(H,'late16'+talkK,[head(q),head(P)],talkK?2.4:2.9,.3)},p.tod);
         T.satWith=dayCount;
         const k=max(0,T.bowls),t=!T.sorenSaid&&n>1?'He moves over so there’s room.\n\n“They’re slow. Hesa counts the steps.”':n>1?['Two bowls. He’s put a stone on each cloth, for the wind.','He turns one of the bowls so the chipped side is away from the path.','He counts the people who come out of the trees. It’s only Oren, with the goats.'][k%3]:'One bowl, with a cloth on it. He moves over so there’s room.';
         T.sorenSaid=1;
@@ -425,41 +455,57 @@ HH.stepsAfter16=(()=>{
       }
       function sit(){
         const L2=lying(T),b=L2[0];T.sat++;
-        stage(H=>{Li(H,yaw(P,b),'ground16',{look:.2});view(H,'rock16'+T.sat,{x:P.x,y:P.y+.6,z:P.z},3.2,.5,P.yaw+PI*.85,.1)},p.tod);
+        stage(H=>{Li(H,yaw(P,b),'ground16',{look:.2});lens(H,'rock16'+T.sat,[head(P),head(b,.5)],3,.5,.42)},p.tod);
         scene('The rocks','Lisuna',tideSurf1125()>SEA+.7?'I sit until the water is up to my feet.':'I sit down where the rock is dry. The water’s a long way out.','grief',[['Stay',go(1)],['Go back up',go()]]);
       }
       // Alone, in the dark, until morning.
       function bury(){
         const L2=lying(T),q=graveSpot(),n=L2.length;if(!q)return back();
-        ctx.island.place({x:q.x,y:q.y,z:q.z},S);
-        stage(H=>{Li(H,q.a+PI/2,'grieve');view(H,'grave16',{x:q.x,y:q.y+.6,z:q.z},3.1,.6,q.a+PI*.75,.1)},p.tod);
-        scene('Above the tide','Lisuna',(n>1?'There’s sand under the cliff, above the line of the weed. I carry them up one at a time. ':'There’s sand under the cliff, above the line of the weed. I carry her up. ')+(L2.some(b=>b.key==='hesa')?'Her foot comes out of the stones now.':'')+'\n\nI dig with a flat stone and then with my hands.','grief',[['Dig',()=>{
-          for(const b of L2){const pr=prop(b);b.st='lisuna';if(pr){try{remember63({n:b.name,d:T.day,buried:true,cave16:true,place:'the sand above the goat cliffs',home:'Laid in the sand above the goat cliffs, under stones.'});delete CEM63.pending[b.name]}catch(_){}removeProp(pr,false)}}
-          T.grave={x:q.x,z:q.z,a:q.a,n};T.buried='lisuna';T.buriedDay=dayCount;p.tod=.945;
-          stage(H=>{ledge(T,5,.016);c117Cast('Lisuna',q.x-sin(q.a+PI/2)*1.3,c117Gy(q.x-sin(q.a+PI/2)*1.3,q.z-cos(q.a+PI/2)*1.3),q.z-cos(q.a+PI/2)*1.3,q.a+PI*1.5,'ground16',{});view(H,'grave16b',{x:q.x,y:q.y+.5,z:q.z},3.4,.8,q.a+PI*.75,.1)},.945);
-          scene('Above the tide','Lisuna',(n>1?'Two of them, side by side.':'One, by herself.')+' I put the last stone on when I can already see my hands.','grief',[['Go home',back]]);
+        const side=i=>({x:q.x+i*1.5,z:q.z}),at={x:q.x+.1,z:q.z+1.15},w=q.sand?'There’s sand':'There’s a level place';
+        ctx.island.place({x:at.x,y:c117Gy(at.x,at.z)+.02,z:at.z},q);taken=true;
+        stage(H=>{Li(H,yaw(at,q),'grave16');for(let i=0;i<n;i++){const o={x:q.x-1.7-i*.85,z:q.z+.2};c117Put('shroud16',c117TRS(o.x,c117Gy(o.x,o.z),o.z,.12+i*.2,0,0,1))}
+          c117Light(q.x+2,c117Gy(q.x,q.z)+3.4,q.z+2,9,[.5,.62,.95],.5);lens(H,'grave16',[head(at,.7),head({x:q.x-1.7,z:q.z+.2},.3)],3.2,.7)},p.tod);
+        scene('Above the tide','Lisuna',w+(n>1?' under the cliff, above the line of the weed. I carry them up one at a time. ':' under the cliff, above the line of the weed. I carry her up. ')+(L2.some(b=>b.key==='hesa')?'Her foot comes out of the stones now.':'')+'\n\nI dig with a flat stone and then with my hands.','grief',[['Dig',()=>{
+          for(const b of L2){const pr=prop(b);b.st='lisuna';if(pr){try{remember63({n:b.name,d:T.day,buried:true,cave16:true,place:'the ground above the goat cliffs',home:'Laid in the ground above the goat cliffs, under stones.'});delete CEM63.pending[b.name]}catch(_){}removeProp(pr,false)}}
+          T.grave={x:q.x,z:q.z,a:q.a,n};T.buried='lisuna';T.buriedDay=dayCount;taken=false;p.tod=todOf(5.4);
+          const by={x:side(n-1).x+1.25,z:q.z+.35},mid={x:q.x+(n-1)*.75,z:q.z};ctx.island.place({x:by.x,y:c117Gy(by.x,by.z)+.02,z:by.z},mid);
+          stage(H=>{ledge(T,5.4,.016);Li(H,yaw(by,mid),'ground16');lens(H,'grave16b',[head(by,.8),head(q,.4)],3.3,.7)},todOf(6.05));
+          scene('Above the tide','Lisuna',(n>1?'Two of them, side by side.':'One, by herself.')+' I put the last stone on when I can already see my hands.','grief',[['Go home',()=>{ctx.story.wakes16='sleep';ctx.finish()}]]);
         }]]);
       }
       function graveSpot(){
-        for(const c of [E,S])for(let r=0;r<14;r+=1)for(let i=0;i<12;i++){const a=i*PI/6,x=floor(c.x+sin(a)*r)+.5,z=floor(c.z+cos(a)*r)+.5,y=groundY(floor(x),floor(z))+1;
+        for(const sand of [true,false])for(const c of [E,S])for(let r=0;r<14;r+=1)for(let i=0;i<12;i++){const a=i*PI/6,x=floor(c.x+sin(a)*r)+.5,z=floor(c.z+cos(a)*r)+.5,y=groundY(floor(x),floor(z))+1;
           if(y<SEA+2||y>SEA+5||!standOK(floor(x),y,floor(z))||!standOK(floor(x)+1,groundY(floor(x)+1,floor(z))+1,floor(z)))continue;
-          if(abs(c117Gy(x+1.4,z)-c117Gy(x,z))>.5)continue;return {x,y:y+.02,z,a:0}}
+          if(sand&&(get(floor(x),y-1,floor(z))!==SAND||get(floor(x)+1,y-1,floor(z))!==SAND)||abs(c117Gy(x+1.4,z)-c117Gy(x,z))>.5)continue;return {x,y:y+.02,z,a:0,sand}}
         return null;
       }
       function fetch(){
-        const L2=lying(T),l=max(.1,dist(S,E)),u={x:(E.x-S.x)/l,z:(E.z-S.z)/l},q={x:S.x+u.x*3-u.z*1.2,z:S.z+u.z*3+u.x*1.2};let done=false;p.route='';
+        const L2=lying(T),l=max(.1,dist(S,E)),u={x:(E.x-S.x)/l,z:(E.z-S.z)/l},q={x:S.x+u.x*3-u.z*1.2,z:S.z+u.z*3+u.x*1.2};let part=0;p.route='';
         ctx.island.place({x:q.x,y:c117Gy(q.x,q.z)+.02,z:q.z},S);
-        stage(H=>{ledge(T,hour(),.016);party(H,done);Li(H,yaw(P,S),done?'watch':'rope16');view(H,'five16'+done,{x:S.x+u.x*.6,y:S.y+.95,z:S.z+u.z*.6},done?3.1:4.2,done?.35:.9,yaw(S,E)+(done?.9:1.9),.15)},p.tod);
-        const end=()=>{T.went=dayCount;fetched(T,'family');spend(2);T.ivoSaid=dayCount;back()};
-        const two=L2.length>1,blade=L2.some(b=>b.by!=='the sea');
-        const said=()=>{done=true;scene('Low water','Ivo',(T.pole?'Ivo is looking at the broken pole.':'Ivo looks at the stone. Then he looks at my hands, which have nothing wrong with them.')+'\n\n“It took five of us. In daylight. With the water out.”\n\nHe doesn’t say it to me.','grief',[['Go home with them',end]])};
-        const read=()=>scene('Low water','Ivo','He’s on one knee where the rock is dry.\n\n“A blade did this. Two men in boots came down, and went back up.”','grief',[['…',said]]);
-        scene('Low water','Lisuna','Five of them round the big stone, with poles and a rope. Nobody talks. Tobin counts with his chin and they all lean at once.\n\nThey give me the end of the rope.','grief',[['Pull',()=>scene('Low water','Soren',(two?'They bring them out onto the dry rock, one and then the other.':'They bring her out onto the dry rock.')+' Soren puts his cloak over '+(two?'both of them. It isn’t wide enough.':'her and tucks it in, all the way round.'),'grief',[['…',blade?read:said]])]]);
+        // Where the rock is dry: the highest level place an arm's reach up from the stone.
+        let D=null;for(let r=1.8;r<4.4;r+=.4)for(let i=-3;i<4;i++){const a=yaw(S,E)+i*.35,x=S.x-sin(a)*r,z=S.z-cos(a)*r,g=c117Gy(x,z),rough=max(abs(c117Gy(x+.7,z)-g),abs(c117Gy(x-.7,z)-g),abs(c117Gy(x,z+.7)-g),abs(c117Gy(x,z-.7)-g)),v=min(g-tideSurf1125(),.5)*2-rough*3-r*.1;if(!D||v>D.v)D={x,z,v,a}}
+        const two=L2.length>1,blade=L2.some(b=>b.by!=='the sea'),lay2=i=>({x:D.x+cos(D.a)*(i-(two?.5:0))*.8,z:D.z-sin(D.a)*(i-(two?.5:0))*.8});
+        const cord=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,d=hypot(dx,dz);c117Put('rope16',c117TRS(a.x,a.y,a.z,c117Yaw(dx,dz),atan2(dy,d),0,[1,1,hypot(d,dy)]))};
+        const hand=(o,to)=>{const a=yaw(o,to);return {x:o.x-sin(a)*.44,y:c117Gy(o.x,o.z)+.98,z:o.z-cos(a)*.44}};
+        stage(H=>{ledge(T,hour(),.016);
+          if(!part){party(H);const t={x:S.x+u.x*2.3+u.z*.25,z:S.z+u.z*2.3-u.x*.25},h=hand(t,S);cord({x:S.x,y:c117Gy(S.x,S.z)+.44,z:S.z},h);cord(h,hand(P,S));Li(H,yaw(P,S),'rope16');view(H,'five16',{x:S.x+u.x*.6,y:S.y+.95,z:S.z+u.z*.6},4.2,.9,yaw(S,E)+1.9,.15);return}
+          for(let i=0;i<L2.length;i++){const o=lay2(i);c117Put('shroud16',c117TRS(o.x,c117Gy(o.x,o.z),o.z,D.a+.1*i,0,0,1))}
+          // Soren by their heads, Ivo where the ground can be read, the rest standing back with their hands empty.
+          const spot=(a,r)=>({x:D.x-sin(D.a+a)*r,z:D.z-cos(D.a+a)*r}),C=(n,o,ps,o2)=>c117Cast(n,o.x,c117Gy(o.x,o.z),o.z,yaw(o,D),ps,{talk:H.talk(n.split(' ')[0]),...o2});
+          C('Soren Moss',spot(.35,1.3),'kneel');C('Ivo Reed',spot(-1.5,1.75),part===2?'read16':'watch',part===3&&T.pole?{held:{hand:'l',m:'halfPole16',rot:[1.2,0,0]},look:.3}:undefined);
+          C('Tobin Moss',spot(2.5,2.1),'watch');C('Oren Clay',spot(-2.6,2.2),'watch');C('Toma Fen',spot(3.4,2.5),'watch');
+          Li(H,yaw(P,D),'watch');view(H,'five16b'+(part>1),part>1?{...spot(-1.2,1.1),y:c117Gy(D.x,D.z)+.8}:{x:D.x,y:c117Gy(D.x,D.z)+.55,z:D.z},part>1?2.7:3.5,part>1?.3:.8,D.a+(part>1?-2.3:2.2),.15)},p.tod);
+        const end=()=>{taken=false;T.went=dayCount;fetched(T,'family');spend(2);T.ivoSaid=dayCount;back()};
+        const said=()=>{part=3;scene('Low water','Ivo',(T.pole?'Ivo is looking at the broken pole.':T.hands?'Ivo looks at the stone. Then he looks at my hands.':'Ivo looks at the stone. Then he looks at my hands, which have nothing wrong with them.')+'\n\n“It took five of us. In daylight. With the water out.”\n\nHe doesn’t say it to me.','grief',[['Go home with them',end]])};
+        const read=()=>{part=2;scene('Low water','Ivo','He’s on one knee where the rock is dry.\n\n“A blade did this. Two men in boots came down, and went back up.”','grief',[['…',said]])};
+        scene('Low water','Lisuna','Five of them round the big stone, with poles and a rope. Nobody talks. Tobin counts with his chin and they all lean at once.\n\nThey give me the end of the rope.','grief',[['Pull',()=>{part=1;taken=true;
+          const w={x:D.x-sin(D.a+1.5)*2.1,z:D.z-cos(D.a+1.5)*2.1};ctx.island.place({x:w.x,y:c117Gy(w.x,w.z)+.02,z:w.z},D);
+          scene('Low water','Soren',(two?'They bring them out onto the dry rock, one and then the other.':'They bring her out onto the dry rock.')+' Soren puts his cloak over '+(two?'both of them. It isn’t wide enough.':'her and tucks it in, all the way round.'),'grief',[['…',blade?read:said]])}]]);
       }
       function ivo(){
         const q=ivoQ(),c=HH.birthday16.clearing(home);T.ivoSaid=dayCount;ctx.island.place({x:q.x+1.5,y:c117Gy(q.x+1.5,q.z)+.02,z:q.z},q);
         stage(H=>{c117Cast('Ivo Reed',q.x,c117Gy(q.x,q.z),q.z,yaw(q,P),'read16',{talk:H.talk('Ivo'),held:T.carried&&T.pole?{hand:'l',m:'halfPole16',rot:[1.2,0,0]}:undefined});Li(H,yaw(P,q));
-          view(H,'ivo16',{x:q.x+.7,y:q.y+.8,z:q.z},2.9,.35,yaw(q,P)+PI/2,.15)},p.tod);
+          lens(H,'ivo16',[head(q,.9),head(P,1.35)],2.8,.25,.35)},p.tod);
         if(T.carried)return scene('At the door','Ivo','He’s squatting where I have to step over him.\n\n“Her foot was in the stones.'+(T.pole?' Somebody broke a pole.':T.hands?' Somebody dug round it with their hands.':'')+'”\n\nHe looks up.\n\n“You said she fell.”','grief',[['Say nothing',go()]]);
         scene('At the door','Ivo','He’s squatting where I have to step over him, drawing in the dust with a stick.\n\n“A blade did this. Two men in boots came down, and went back up.”','grief',[['…',()=>
           scene('At the door','Ivo','“And before them, one barefoot woman went away by herself. Walking. Not running.”\n\nHe isn’t looking at the dust any more. He’s looking at my foot. He’s known it since I was four.','grief',[['Say nothing',go()]])]]);
@@ -470,7 +516,7 @@ HH.stepsAfter16=(()=>{
     }
     // At home, before she lies down.
     function evening(go){if(!T.supper||!taviEnt())return false;p.route='supper16';go();return true}
-    function stop(){hum?.stop();if(run===api)run=null}
+    function stop(){taken=false;hum?.stop();if(run===api)run=null}
     const api={tick,draw,menu,play,evening,stop,p,get line(){return line},state:()=>({low,steps,seat:seatQ,trees:{x:trees.x,z:trees.z},ivo:ivoQ(),S,E,hour:hour()})};
     return run=api;
   }

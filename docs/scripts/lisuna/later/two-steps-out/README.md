@@ -2,7 +2,7 @@
 
 [Word document](Esmaru_Two_Steps_Out_Playable_Scene_and_Codex_Brief.docx) · [Dialogue sheet](dialogue.md) · [The sisters' handoff](../../../../THE-SISTERS.md)
 
-**Script only. Not built. Do not build it until Jessie has read and approved it.**
+**Approved by Jessie on 22 December 2026 and built on 23 December.** The night is `source/main/055zzzzq-two-steps-out.js`; everything after it is `055zzzzr-the-days-after.js`. What has been played and what has not: [the handoff](../../../../plans/TWO-STEPS-OUT-BUILD.md).
 
 Enslaved route only, played as Lisuna. She brings the sisters home along the shore; Hesa's foot is caught and the tide is coming in.
 
@@ -21,13 +21,16 @@ Enslaved route only, played as Lisuna. She brings the sisters home along the sho
 - Whether Tavi's pregnancy goes on depends on how the player plays. If it does not, the player never learns of it.
 - Anyone who dies in a mission and is not picked up is left to rot, and animals eat them. Now a rule in `CLAUDE.md` §4.
 
-## Before it can be built
+## What Jessie answered
 
-1. **How Lisuna becomes playable that night.** After her third day the game is played as Mateo, and nothing hands control back.
-2. **The goat cliffs do not exist as a place** in the game; they are only spoken of.
-3. **Jessie's yes** on: the second man being Arkaitz, and that he kills Hesa; Tavi having heard Mateo's real name; the song drawing the lantern.
-4. New animation: caught standing in water, hands on the face, the struggle on the back, birds and crabs feeding.
-5. Keilan and Castilian approval, and recordings. Captions can stand in while building.
-6. What happens to Hesa if the player frees the sisters after answering "Yes."
+1. **How Lisuna becomes playable that night.** "When the player goes to sleep at night and the times start to skip it all ask you who you want to play as when you wake up, X for Mateo, B for lisuna. But we have to play as Mateo but a while before you can start to switch back and forth." Built: `055zzzzo-who-wakes.js`.
+2. **The second man.** "Do what you think is best." Arkaitz stays, and he kills Hesa so she isn't left to drown.
+3. **The song drawing the lantern.** "Yes love it."
+
+## Still open
+
+1. Keilan and Castilian approval, and recordings. Captions stand in for now.
+2. What happens to Hesa if the player frees the sisters after answering "Yes."
+3. Lines the build added that are not in the script. They are listed in the handoff and wait for Jessie.
 
 **Next script:** the enslaved version of What You Paid For. If Tavi was carried she never saw Hesa die, so Mateo can tell her Hesa is alive. If both died, that mission never opens.
