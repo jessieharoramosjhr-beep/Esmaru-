@@ -71,6 +71,14 @@
 | [game/audio/voice/eat16/eat_f_scream_01.mp3](../../../game/audio/voice/eat16/eat_f_scream_01.mp3) | 138981 |
 | [game/audio/voice/eat16/eat_m_scream_01.mp3](../../../game/audio/voice/eat16/eat_m_scream_01.mp3) | 48283 |
 | [game/audio/voice/eat16/eat_m_scream_02.mp3](../../../game/audio/voice/eat16/eat_m_scream_02.mp3) | 259353 |
+| [game/audio/voice/ivo/CREDITS.md](../../../game/audio/voice/ivo/CREDITS.md) | 2429 |
+| [game/audio/voice/ivo/ivo_supper_01.mp3](../../../game/audio/voice/ivo/ivo_supper_01.mp3) | 71271 |
+| [game/audio/voice/ivo/ivo_supper_02.mp3](../../../game/audio/voice/ivo/ivo_supper_02.mp3) | 131457 |
+| [game/audio/voice/ivo/ivo_supper_03.mp3](../../../game/audio/voice/ivo/ivo_supper_03.mp3) | 81720 |
+| [game/audio/voice/ivo/ivo_supper_04.mp3](../../../game/audio/voice/ivo/ivo_supper_04.mp3) | 62494 |
+| [game/audio/voice/ivo/ivo_supper_05.mp3](../../../game/audio/voice/ivo/ivo_supper_05.mp3) | 91751 |
+| [game/audio/voice/ivo/ivo_supper_06.mp3](../../../game/audio/voice/ivo/ivo_supper_06.mp3) | 96767 |
+| [game/audio/voice/ivo/ivo_supper_07.mp3](../../../game/audio/voice/ivo/ivo_supper_07.mp3) | 77541 |
 | [game/audio/voice/lisuna/CREDITS.md](../../../game/audio/voice/lisuna/CREDITS.md) | 9083 |
 | [game/audio/voice/lisuna/lisuna_angry_bastard_01.mp3](../../../game/audio/voice/lisuna/lisuna_angry_bastard_01.mp3) | 48283 |
 | [game/audio/voice/lisuna/lisuna_angry_fuckyou_01.mp3](../../../game/audio/voice/lisuna/lisuna_angry_fuckyou_01.mp3) | 44522 |

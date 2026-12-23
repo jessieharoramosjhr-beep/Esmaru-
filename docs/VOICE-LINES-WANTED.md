@@ -16,8 +16,9 @@ No words: the waking thoughts are still Claude's placeholders, captions only, un
 
 ## 2. Ralena at the birthday supper (055zzzk): ALL IN, 22 Dec
 Jessie recorded them in Keilan, not English, with five more than were asked for (twelve lines and the breath). They are in
-`game/audio/voice/ralena-ptsd/`; words, meanings and timing are in its README. Not wired yet. Asha's ten are in too
-(`game/audio/voice/asha/`). Still to come for the same supper: Ivo (7) and Dara (7), also in Keilan.
+`game/audio/voice/ralena-ptsd/`; words, meanings and timing are in its README. Not wired yet. Asha's ten and Ivo's
+seven are in too (`game/audio/voice/asha/`, `game/audio/voice/ivo/`). Still to come for the same supper: Dara (7), also in
+Keilan.
 
 ## 3. Eaten alive, the short set (EAT16, docs/EAT16-VOICE-LINES.md)
 Six Keilan agony lines written from the Language Brief canon; prompts, meanings and sources are in that doc under "The
