@@ -2,7 +2,7 @@
 
 [Word document](Esmaru_Two_Steps_Out_Playable_Scene_and_Codex_Brief.docx) · [Dialogue sheet](dialogue.md) · [The sisters' handoff](../../../../THE-SISTERS.md)
 
-**Approved by Jessie on 22 December 2026 and built on 23 December.** The night is `source/main/055zzzzq-two-steps-out.js`; everything after it is `055zzzzr-the-days-after.js`. What has been played and what has not: [the handoff](../../../../plans/TWO-STEPS-OUT-BUILD.md).
+**Approved by Jessie on 22 December 2026 and built on 23 December.** The night is `source/main/055zzzzq-two-steps-out.js`; everything after it is `055zzzzt-the-days-after.js`. What has been played and what has not: [the handoff](../../../../plans/TWO-STEPS-OUT-BUILD.md).
 
 Enslaved route only, played as Lisuna. She brings the sisters home along the shore; Hesa's foot is caught and the tide is coming in.
 

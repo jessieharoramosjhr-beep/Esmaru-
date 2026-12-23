@@ -19,7 +19,7 @@ and forth."
 
 ## Part 2: the mission. In progress (23 December 2026).
 - `source/main/055zzzzq-two-steps-out.js` (HH.twoSteps16) is the whole night: bar16, stone16, choice16, carry16, left16, home16.
-  **It does not open in play yet**: `due()` waits for `HH.stepsAfter16`, the days after (055zzzzr, not written yet).
+  **It does not open in play yet**: `due()` waits for `HH.stepsAfter16`, the days after (055zzzzt, not written yet).
 - Played by hand in a browser and looked at: the bar, the walk, the four attempts on the stone, the choice, the blow, the
   carry, putting Tavi down and picking her up. **Not played yet:** the last lines of the walk into the fall, `left16`, `home16`,
   the pad, touch, and going back after a failure. No test in `tests/` yet.

@@ -1,7 +1,7 @@
 /* =====================================================================================================================
    055zzzzq STEPS16 (HH.twoSteps16): Two Steps Out. The night the Moss family comes for the sisters. The player is Lisuna.
    Script, approved by Jessie on 22 Dec 2026: docs/scripts/lisuna/later/two-steps-out (cues H01 to H18 here; H19 to H22,
-   the days after, in 055zzzzr).
+   the days after, in 055zzzzt).
    What: on the route where the player owns Hesa and Tavi, B on the "who wakes" question (055zzzzo) on the night the
    family tries wakes Lisuna in the dark. She lifts the bar and brings them along the shore at low water. Hesa's foot goes
    between two stones. Everything the player tries does something and none of it is enough. The sea rises. A lantern comes
@@ -41,7 +41,7 @@ HH.twoSteps16=(()=>{
   // Valle has still seen where they sleep: the third night after Lisuna can be played. [G]
   function due(){
     try{
-      if(!HH.stepsAfter16)return false;   // the days after (055zzzzr) must be there to receive it
+      if(!HH.stepsAfter16)return false;   // the days after (055zzzzt) must be there to receive it
       if(CAMP70.twoSteps16||!held())return false;
       const t=two().state(),open=CAMP70.wakes16?.open;
       if(!open||!(t.rescueAt?dayCount>=t.rescueAt:dayCount>=open+3))return false;

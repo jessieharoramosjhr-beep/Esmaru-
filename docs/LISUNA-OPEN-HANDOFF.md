@@ -196,7 +196,8 @@ Tests:
 
 Regression after this change (seed 905357006, one at a time): PART=goats 4/4 penned in 70 s; PART=pool, three limpets and the reply saved; PART=family, the stone and the reply saved; PART=whistle passed twice. All with no page errors. The first two PART=whistle runs failed at the shared opening check that the clock moves during a 420 ms walk, before any whistle code ran. That check now logs `clock stuck` with the title and the leg trace if it happens again. Cause not found; treat it as a flake to watch.
 
-Not built: the slump is not visible in first person (no camera sway or breath yet); no drink or thirst; no other source of food on the island (wild food, stealing from the shore party); the Day 2 evening has no meal (the plan has none); Mateo's time doesn't read `body16`.
+Not built: no drink or thirst; no other source of food on the island (wild food, stealing from the shore party); the Day 2 evening has no meal (the plan has none); Mateo's time doesn't read `body16`.
+Built 23 Dec: the slump and the breath now show in first person (055zzzzr FIRSTBODY16, docs/FIRST-BODY.md).
 
 ## Resume here
 

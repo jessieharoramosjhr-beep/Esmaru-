@@ -10,6 +10,9 @@
 //   PART=village: first-person Cliff Watch, door and ground support, controller walk to Asha.
 //   PART=afternoon: the free afternoon wakes up (055zzzzp): the village moves around her on the pad; Mother at the quern,
 //     Oren at the fold wall, Dara at her door with the knot on her post, Asha grinding at her door, the spring heard.
+//   PART=heard: whistles heard everywhere (055zzzzs): the village looks up; the ship watch hears her on the cliff.
+//   PART=sway: her body in first person (055zzzzr): weak, the head rush on setting off and up from a crouch, breath and
+//     sway while she gets her breath back after a run; still when rested; no rush when fed.
 //   PART=hold: Dara's door. Say "He asked for you" and the camera cuts to Dara and holds on her (a reaction hold).
 //   PART=name: lead Oswin to the trees on the rope. Hurrying rumbles the pad. At the trees the true name is unheard: the
 //     island falls silent while Dara speaks.
@@ -128,9 +131,11 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='perf')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='save')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='body')kept.prep16={leg:'spring',tod:.12,body16:{fuel:-1200,ate:{},day:2,said:'',spent:0}};
+    if(PART==='heard')kept.prep16={leg:'spring',tod:.3};
+    if(PART==='sway')kept.prep16={leg:'spring',tod:.3,body16:{fuel:-1300,ate:{},day:2,said:'',spent:0}};
     if(PART==='whistle')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
-    const leg={save:'spring',perf:'spring',unravel:'spring',rot:'spring',eye:'spring',stones:'spring',dream:'spring',afternoon:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara',ash:'search',jar:'longway'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:PART==='jar'?{...kept,waterLeft:100}:PART==='ash'?{...base}:kept;
+    const leg={save:'spring',perf:'spring',unravel:'spring',rot:'spring',eye:'spring',stones:'spring',dream:'spring',afternoon:'spring',sway:'spring',heard:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara',ash:'search',jar:'longway'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:PART==='jar'?{...kept,waterLeft:100}:PART==='ash'?{...base}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -346,7 +351,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='save'||PART==='perf'||PART==='dream'||PART==='afternoon'||PART==='unravel'||PART==='rot'||PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
+    if(PART==='save'||PART==='perf'||PART==='dream'||PART==='afternoon'||PART==='sway'||PART==='heard'||PART==='unravel'||PART==='rot'||PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
       const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
       const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
       await page.waitForTimeout(700);
@@ -695,6 +700,94 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await look('Asha Wren','afternoon-asha',2.6,.5,true);
         const errs=await J('HH.village16.M.err');assert.equal(errs,'');
         console.log('PASS free afternoon: the village moves, Mother grinds, Oren at his wall, Dara at her door, Asha at hers, the spring');
+      }else if(PART==='heard'){
+        // Whistles heard everywhere (055zzzzs). By the houses at noon: the Keilan in the open look up toward her. On the
+        // cliff watch: low, the man at the rail looks up and she keeps still; standing, he sees her.
+        const H='HH.whistleHeard16',Ht=async()=>J(H+'.trace()'),blow=()=>pad.press(page,15,350);
+        await page.waitForFunction(()=>__fix111.ev('HH.village16.trace().ticks>20'),null,{timeout:30000});
+        await blow();await page.waitForTimeout(700);
+        let h=await Ht();const said=await page.locator('#obj837 p').innerText();
+        console.log('by the houses',JSON.stringify(h),'thought:',said);
+        assert.equal(h.err,'');assert.ok(h.heard>=2,'Keilan in range hear her');assert.ok(h.looking.length>=2,'they look up');
+        assert.match(said,/people stop and look up|heads come up/);
+        // See it: Ralena (Mira Vale) kneeling at her quern. Lisuna stands about 6 m off her right side and whistles again;
+        // Ralena's head turns to the sound. (Setup only places her; the whistle is the pad.)
+        await page.waitForFunction(()=>__fix111.ev('HH.village16.trace().people.find(r=>r[0]==="Mira Vale")?.[8]'),null,{timeout:60000});
+        console.log('beside Ralena',await J(`(()=>{const e=ents.find(q=>q.v&&q.v.name==='Mira Vale');
+          for(const da of [1.25,1.05,1.45,.85,1.65])for(const r of [6,5,7]){const a=e.yaw+da,x=e.x-Math.sin(a)*r,z=e.z-Math.cos(a)*r,y=c117Gy(x,z);
+            if(Math.abs(y-e.y)<1.2&&!coll(x,y+.05,z,P.hw,P.h)&&!waterAt(x,y,z)&&lawLOS(x,y+1.4,z,e.x,e.y+1,e.z)){
+              P.x=x;P.y=y;P.z=z;P.vx=P.vz=0;P.yaw=c117Yaw(e.x-x,e.z-z);P.pitch=Math.atan2(e.y+.8-y-1.4,r);return [da,r]}}return null})()`));
+        await page.waitForTimeout(4200);   // the whistle rests 4 s
+        await blow();await page.waitForTimeout(900);
+        h=await Ht();console.log('beside Ralena, looking',h.looking.includes('Mira Vale'));
+        assert.ok(h.looking.includes('Mira Vale'),'Ralena looks up');
+        await shot('heard-village');
+        // The cliff watch, low.
+        await near(prep+'.watch');await press(pad.B);await page.waitForTimeout(4500);
+        assert.ok(await ev('CB.crouch'));
+        await blow();await page.waitForTimeout(300);
+        h=await Ht();const hint=await page.locator('#obj837 p').innerText();console.log('on the watch, low',h.ship,'hint:',hint);
+        assert.equal(h.ship,'looked','in view of the deck, the watch looks up');
+        await page.waitForTimeout(3500);
+        assert.notEqual(await page.locator('#lisunaNight h2').textContent().catch(()=>''),'Mission failed','low and still, he looks away again');
+        assert.ok(!(await ev(prep+'.flags.seen')),'not seen');
+        // Standing: he sees her.
+        await press(pad.B);await page.waitForTimeout(4200);
+        assert.ok(!(await ev('CB.crouch')));
+        await blow();
+        await page.waitForFunction(()=>document.querySelector('#lisunaNight h2')?.textContent==='Mission failed',null,{timeout:6000});
+        assert.equal(await ev(prep+'.flags.watchFails'),1);
+        await shot('heard-watch-seen');
+        console.log('PASS whistles heard: the village looks up; the ship watch looks up, low she is missed, standing she is seen');
+      }else if(PART==='sway'){
+        // Her body in first person (055zzzzr FIRSTBODY16), weak from a day without food. Rested, the view is still (hunger
+        // alone is no sway). Setting off at a run after standing, the ground tilts. After the run, standing, the view rises
+        // and falls with her breath and sways while she gets it back. Up from a crouch, the ground tilts again; fed, not.
+        const F='HH.firstBody16',Ft=async()=>J(F+'.trace()');
+        // Reduce Motion off: this harness turns it on, and with it on the view stays still by design.
+        await ev('(S.reduce=false,1)');
+        assert.equal(await ev('HH.openBody16.stage('+prep+')'),'weak');
+        await page.waitForFunction(()=>__fix111.ev('HH.firstBody16.M.steps>30'),null,{timeout:20000});
+        // Face the longest clear run of ground from here (the pad drives; this only chooses where she looks).
+        const open=()=>J(`(()=>{let best=0,yaw=P.yaw;for(let k=0;k<16;k++){const a=k*Math.PI/8;let d=0;
+          for(;d<30;d+=1){const x=P.x-Math.sin(a)*d,z=P.z-Math.cos(a)*d,y=c117Gy(x,z);if(Math.abs(y-P.y)>d*.35+1||coll(x,y+.05,z,P.hw,P.h)||waterAt(x,y,z))break}
+          if(d>best){best=d;yaw=a}}P.yaw=yaw;P.pitch=-.05;return [best,+yaw.toFixed(2)]})()`);
+        console.log('facing',await open());
+        await ev('(AFTER16.exert=0,HH.firstBody16.reset(),1)');await page.waitForTimeout(5000);
+        let f=await Ft();console.log('rested',JSON.stringify(f));
+        assert.equal(f.err,'');assert.ok(f.maxBreath<.0005&&f.maxSway<.001,'rested and weak, the view is still');
+        assert.equal(f.heard,0,'rested, no breathing heard');
+        const r0=f.rushes;
+        await ev('(P.stam=65,1)');await pad.axis(page,1,-1);await page.waitForTimeout(900);
+        f=await Ft();console.log('setting off',JSON.stringify(f));
+        assert.ok(f.rushes>r0,'weak, setting off at a run after standing: the ground tilts');
+        await shot('sway-rush');
+        // Run in a wide circle (right stick a little to the side) so she stays on the open ground she started on.
+        await pad.axis(page,2,.4);await page.waitForTimeout(9000);
+        const run=await J('({exert:+AFTER16.exert.toFixed(2),v:+Math.hypot(P.vx,P.vz).toFixed(2),stam:+P.stam.toFixed(1)})');console.log('ran',JSON.stringify(run));
+        await pad.axis(page,1,0);await pad.axis(page,2,0);
+        assert.ok(run.exert>.3,'the run left her blown');
+        await page.waitForTimeout(500);console.log('facing',await open());
+        await ev('(HH.firstBody16.reset(),1)');await page.waitForTimeout(3500);
+        f=await Ft();console.log('blown, standing',JSON.stringify(f));
+        assert.ok(f.maxBreath>.003,'blown: the view rises and falls with each breath');
+        assert.ok(f.maxSway>.004,'tired: the view sways while she gets her breath back');
+        assert.equal(f.sound,'ok','the breaths loaded');assert.ok(f.heard>=2,'blown: her breathing is heard, a breath at a time');
+        await shot('sway-blown');
+        // The rush rests 25 s between. Then down (B) and up (B): the ground tilts again.
+        await page.waitForTimeout(12000);
+        const r1=(await Ft()).rushes;
+        await press(pad.B);await page.waitForTimeout(1500);await press(pad.B);await page.waitForTimeout(500);
+        f=await Ft();console.log('up from a crouch',JSON.stringify(f),'crouch',await ev('CB.crouch'));
+        assert.ok(f.rushes>r1,'weak, up from a crouch: the ground tilts');
+        // Fed: up from a crouch is just standing up.
+        await ev(`(${prep}.body16.fuel=300,1)`);await page.waitForTimeout(26000);
+        const r2=(await Ft()).rushes;
+        await press(pad.B);await page.waitForTimeout(1500);await press(pad.B);await page.waitForTimeout(500);
+        f=await Ft();console.log('fed, up from a crouch',JSON.stringify(f));
+        assert.equal(f.stage,'');assert.equal(f.rushes,r2,'fed, no head rush');
+        assert.equal(f.err,'');
+        console.log('PASS first-person body: still at rest, the head rush, breath and sway after the run, fed no rush');
       }else if(PART==='dream'){
         // Kill memories (055zzzzn): a goat stoned and finished on the pad is recorded; "Sleep until morning" plays it
         // back as a dream through her eyes, the worst second three times; she wakes with focus gone. By day at the place,

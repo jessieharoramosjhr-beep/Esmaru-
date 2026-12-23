@@ -41,12 +41,13 @@
 | [tests/eaten-alive.cjs](../../../tests/eaten-alive.cjs) | 11978 |
 | [tests/encounter-motion.cjs](../../../tests/encounter-motion.cjs) | 2764 |
 | [tests/encounter-pad.cjs](../../../tests/encounter-pad.cjs) | 5642 |
+| [tests/encounter-whistle.cjs](../../../tests/encounter-whistle.cjs) | 3593 |
 | [tests/fallen-rest.cjs](../../../tests/fallen-rest.cjs) | 3535 |
 | [tests/fire-bite.cjs](../../../tests/fire-bite.cjs) | 10085 |
 | [tests/fire-hands.cjs](../../../tests/fire-hands.cjs) | 30677 |
 | [tests/fire-look.cjs](../../../tests/fire-look.cjs) | 10642 |
 | [tests/fire.cjs](../../../tests/fire.cjs) | 28782 |
-| [tests/first-encounter.cjs](../../../tests/first-encounter.cjs) | 6303 |
+| [tests/first-encounter.cjs](../../../tests/first-encounter.cjs) | 6489 |
 | [tests/first-light-budget.cjs](../../../tests/first-light-budget.cjs) | 2028 |
 | [tests/first-strand.cjs](../../../tests/first-strand.cjs) | 1203 |
 | [tests/first-touch.cjs](../../../tests/first-touch.cjs) | 11756 |
@@ -66,7 +67,7 @@
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 6656 |
-| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 120299 |
+| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 128131 |
 | [tests/lisuna-cinema.cjs](../../../tests/lisuna-cinema.cjs) | 6182 |
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 15798 |
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |

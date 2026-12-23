@@ -1,4 +1,4 @@
-// Two Steps Out (055zzzzq, HH.twoSteps16) and the days after it (055zzzzr, HH.stepsAfter16), played on the virtual Xbox pad.
+// Two Steps Out (055zzzzq, HH.twoSteps16) and the days after it (055zzzzt, HH.stepsAfter16), played on the virtual Xbox pad.
 // PART=night   Mateo sleeps, the game asks, B: the bar, the walk home by the shore, Hesa's foot. Four tries on the stone.
 //              Tavi won't go: hit her, carry her out while Hesa sings, tell Soren the truth.
 // PART=left    From the choice: walk away from both of them, and lie about it. Then nine days: the bodies stay on the ledge,

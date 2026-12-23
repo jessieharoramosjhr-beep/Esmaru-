@@ -23,8 +23,9 @@
 | [docs/EAT16-VOICE-LINES.md](../../EAT16-VOICE-LINES.md) | 8380 |
 | [docs/ENCOUNTER-MOTION.md](../../ENCOUNTER-MOTION.md) | 4050 |
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
+| [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 48331 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 51449 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34139 |
@@ -37,7 +38,7 @@
 | [docs/LISUNA-FIRST-NIGHT.md](../../LISUNA-FIRST-NIGHT.md) | 11626 |
 | [docs/LISUNA-HANDOFF.md](../../LISUNA-HANDOFF.md) | 29402 |
 | [docs/LISUNA-MISSION-PASS.md](../../LISUNA-MISSION-PASS.md) | 9212 |
-| [docs/LISUNA-OPEN-HANDOFF.md](../../LISUNA-OPEN-HANDOFF.md) | 39637 |
+| [docs/LISUNA-OPEN-HANDOFF.md](../../LISUNA-OPEN-HANDOFF.md) | 39672 |
 | [docs/LISUNA-OPENING.md](../../LISUNA-OPENING.md) | 4655 |
 | [docs/LISUNA-PLAN.md](../../LISUNA-PLAN.md) | 3323 |
 | [docs/LISUNA-VOICE-LINES-HANDOFF.md](../../LISUNA-VOICE-LINES-HANDOFF.md) | 1695 |
@@ -56,7 +57,8 @@
 | [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 18974 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5504 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
-| [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 3386 |
+| [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 4092 |
+| [docs/WHISTLE-HEARD.md](../../WHISTLE-HEARD.md) | 4120 |
 | [docs/WORLD-SERVICES-AND-SAVES.md](../../WORLD-SERVICES-AND-SAVES.md) | 3220 |
 | [docs/WORN-PATHS.md](../../WORN-PATHS.md) | 11274 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |

@@ -43,7 +43,7 @@ HH.openDays16=(()=>{
         if(late())choices.push(['Go home and sleep',()=>{
           // Her kills come back first (055zzzzn), then the night runs.
           const bed=()=>{ctx.story.wakes16='sleep';ctx.finish()};
-          if(after?.evening(back))return;   // supper first, if Tavi has something to say at it (055zzzzr)
+          if(after?.evening(back))return;   // supper first, if Tavi has something to say at it (055zzzzt)
           if(!HH.killMemory16?.night(ctx,p,bed))bed();
         }]);
         else choices.push(['Wait until evening',()=>{wait(18.25);back()}]);
@@ -76,7 +76,7 @@ HH.openDays16=(()=>{
     const eye=HH.stalkEye16?.start(p);
     const watch=later?null:HH.shipWatch16?.start(ctx,p,save,dry,reachable);
     const village=HH.village16?.start(ctx,p,L,id);   // who is where on her free time, the querns, Dara's post (055zzzzp)
-    const after=HH.stepsAfter16?.start(ctx,p,L,id,dry,reachable);   // the days after Two Steps Out (055zzzzr)
+    const after=HH.stepsAfter16?.start(ctx,p,L,id,dry,reachable);   // the days after Two Steps Out (055zzzzt)
     const early='Y / E · Wait here until '+when;
     function tick(dt,leg,b,held,busy){
       if(document.hidden)return;
@@ -89,7 +89,7 @@ HH.openDays16=(()=>{
       p.tod=(p.tod+dt/(60*S.dayLen))%1;leg.tod=p.tod;
       if(later&&p.tod>.955){ctx.story.wakes16='sleep';return 'late'}   // five in the morning: she drops where she is
       HH.killMemory16?.tick(dt);   // her kills are recorded as they happen (055zzzzn)
-      HH.village16?.tick(dt,p);   // the village keeps its own day around her (055zzzzp)
+      HH.village16?.tick(dt,p);HH.firstBody16?.step();   // the village keeps its own day around her (055zzzzp)
       body?.tick(dt,leg,whistle?.fighting()?'fight':goats?.herd?'herd':quarry?.carrying?'carry':'');
       const minute=Math.floor(time()*60);
       const open=ready(),near=Math.hypot(P.x-dest.x,P.z-dest.z)<2.65&&Math.abs(P.y-dest.y)<2.2;

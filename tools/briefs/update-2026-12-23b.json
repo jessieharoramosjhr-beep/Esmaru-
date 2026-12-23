@@ -1,0 +1,112 @@
+{
+  "label": "E S M A R U   /   23 DECEMBER 2026   •   WHISTLES HEARD EVERYWHERE",
+  "footer": "Current direction   /   Earlier editions follow for reference",
+  "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+  "briefs": {
+    "Esmaru-v1.10-Game-Bible.docx": {
+      "title": "Whistles heard everywhere",
+      "sections": [
+        [
+          "What Jessie approved",
+          "Anyone in range hears Lisuna's whistle, not just the water party, and Mateo reacts to it on day three."
+        ],
+        [
+          "The village",
+          "By day, Keilan in the open within about 90 m look up toward her. Anyone walking stops and turns to the sound; anyone at work only looks up."
+        ],
+        [
+          "The ship",
+          "Whistled on the cliff where she watches the ship, in view of the deck, the man at the rail looks straight up. Low and still, she is missed. Standing, she is seen."
+        ],
+        [
+          "Mateo, day three",
+          "While she creeps up on him, a whistle makes him turn to where it came from and listen: «¿Quién anda ahí?» Far off and still, he gives up: «Nada. El viento.» Close and in his sight, he sees her."
+        ]
+      ],
+      "closing": "Design and research: docs/WHISTLE-HEARD.md."
+    },
+    "Esmaru-v1.10-Reference-Art-Brief.docx": {
+      "title": "Whistles heard everywhere",
+      "sections": [
+        [
+          "Poses",
+          "No new art. Villagers turn their heads up to 60 degrees toward the sound (the existing gaze layer). Mateo turns his whole body toward it."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+      "title": "Whistles heard everywhere",
+      "sections": [
+        [
+          "Whistle",
+          "Hold D-pad right (keyboard H). It now also works in day three's approach to Mateo."
+        ],
+        [
+          "Risk",
+          "On the cliff watch, whistle only when low. In the approach, a whistle puts Mateo on alert for six seconds: stay still and out of his sight, or he finds you."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Language-Brief.pdf": {
+      "title": "Whistles heard everywhere",
+      "sections": [
+        [
+          "Mateo's lines",
+          "«¿Quién anda ahí?» (Who's there?) and «Nada. El viento.» (Nothing. The wind.) Plain Castilian, captions only until a take exists."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Music-Brief.pdf": {
+      "title": "Whistles heard everywhere",
+      "sections": [
+        [
+          "Sound",
+          "Her recorded whistle now plays in day three's approach too, on the island mix."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "Whistles heard everywhere",
+      "sections": [
+        [
+          "Module",
+          "055zzzzs-whistle-heard.js (HH.whistleHeard16). Hooks: 055zzzw heard/blow, 055zzzzp holds, 055zzzq hear, 055zzzg ear."
+        ],
+        [
+          "Rules",
+          "A fixed pool of 24 hearers filled only when she whistles; no allocation per frame; no new save fields."
+        ],
+        [
+          "Tests",
+          "WHISTLE=1 tests/first-encounter.cjs and PART=heard in tests/lisuna-cinema-play.cjs, seed 905357006, on the virtual Xbox pad. Both PASS, no page errors."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Mainland-Peoples-Brief.pdf": {
+      "title": "Whistles heard everywhere",
+      "sections": [
+        [
+          "Castilians",
+          "The ship's watch and Mateo hear a Keilan whistle and turn to it; they do not understand it."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+      "title": "Whistles heard everywhere",
+      "images": [
+        [
+          "qa/lisuna-cinema/heard-village.png",
+          "Ralena (centre, at her quern) turns toward Lisuna's whistle"
+        ],
+        [
+          "qa/lisuna-cinema/heard-watch-seen.png",
+          "Whistling on the cliff, standing: the ship's watch sees her"
+        ],
+        [
+          "qa/lisuna/encounter-whistle-seen.png",
+          "Day three, close and in his sight: Mateo sees her"
+        ]
+      ]
+    }
+  }
+}

@@ -1,5 +1,5 @@
 /* =====================================================================================================================
-   055zzzzr AFTER16 (HH.stepsAfter16): the days after Two Steps Out. Cues H19 to H22 of the script Jessie approved on
+   055zzzzt (HH.stepsAfter16): the days after Two Steps Out. Cues H19 to H22 of the script Jessie approved on
    22 Dec 2026 (docs/scripts/lisuna/later/two-steps-out); the night itself is 055zzzzq.
    What: one record, CAMP70.twoSteps16, holds what Lisuna did and said that night, and everything after reads it.
      - Tavi, if she was carried home: a headache for days, eyes shut in the shade, words gone. What she says to Lisuna
@@ -526,4 +526,4 @@ HH.stepsAfter16=(()=>{
   function mateoLine(){const T=rec();if(!T)return '';const n=days(T);return n<=2?'His own bed. Gil isn’t talking this morning.':''}
   return {settle,mateoLine,start,daily,bind,lowWater,places,STATS,record:rec,prep:()=>run?.p||null,state:()=>run?.state()||null};
 })();
-/* ===================== END 055zzzzr ===================== */
+/* ===================== END 055zzzzt ===================== */

@@ -705,6 +705,21 @@
         "docs/LISUNA.md section 2 (querns)",
         "docs/VILLAGE-DAY.md"
       ]
+    },
+    "breath_blown": {
+      "title": "Female Breathing Heavily (2)",
+      "author": "OwlStorm",
+      "source_url": "https://freesound.org/people/OwlStorm/sounds/151215/",
+      "download_url": "https://cdn.freesound.org/previews/151/151215_140737-hq.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Freesound description: \"A female breathes heavily. Could be used for exercising or running.\"; tags breath, breathing, exercise, female, huff, puff.",
+      "sha256": "2181745f0ca317edb08c99ca687693b99a85339378ff4047f877cdaff9f2b048",
+      "retrieved": "2026-12-23",
+      "research_note": "Lisuna out of breath after running, heard in first person (055zzzzr, docs/FIRST-BODY.md). Five breaths, played one per breath of her view. Breath with little voice, so it does not stand in for her ElevenLabs voice. The Freesound preview (lossy) is the source.",
+      "supporting_references": [
+        "docs/FIRST-BODY.md"
+      ]
     }
   },
   "assets": {
@@ -2429,6 +2444,24 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "changes": "Cut 5-17 s, mono, 70 Hz high-pass, loudness normalization (-20 LUFS), 0.25 s fade in and 0.3 s fade out, MP3 96 kbps."
+    },
+    "breath_blown": {
+      "file": "audio/sfx/breath_blown.mp3",
+      "source": "breath_blown",
+      "source_cuts": [
+        [
+          0.0,
+          4.31
+        ]
+      ],
+      "duration": 4.269,
+      "sample_rate": 44100,
+      "channels": 1,
+      "bytes": 52080,
+      "sha256": "4d1131ba9cb5e669ec901ffdab46a628fc42694cc02406f41a82e21ea6c35a0e",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Mono conversion, 90 Hz high-pass, loudness normalization (-20 LUFS) and MP3 encoding; no cuts. The game plays five breaths from it by offset."
     }
   },
   "cues": {
@@ -2621,5 +2654,5 @@
     ]
   },
   "processing": "Reviewed cuts; mono 32 kHz, high/low-pass, per-clip peak -6 dBFS, 5 ms attack / 20 ms release, 60 ms gaps, MP3 80 kbps. No animal pitch shifts. Sources may themselves be lossy; no mastering claim.",
-  "total_bytes": 1321690
+  "total_bytes": 1373770
 }

@@ -297,7 +297,7 @@
     } catch (_) {} }, { id: 'two1125/tick', owner: 'claudeA' });
 
   HH.two1125 = { women: WOMEN, find: all, isSister: e => !!W(e), isHeld: e => !!(W(e) && held(e)), spawn: spawnTwo, lengua, lesson, kinScene, frayScene, state: () => ({ ...T() }), _t: 0,
-    /* for Two Steps Out and the days after (055zzzzq, 055zzzzr) */
+    /* for Two Steps Out and the days after (055zzzzq, 055zzzzt) */
     release: e => freeOne(e, 'rescued'), goHome, rec: recOf, person, rename, live: T };
 })();
 /* ===================== [TWO SISTERS ON THE BOAT v1.12.5] END ===================== */

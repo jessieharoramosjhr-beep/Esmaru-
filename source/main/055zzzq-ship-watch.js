@@ -116,7 +116,16 @@ HH.shipWatch16=(()=>{
         c117Cast('player',aft[0],aft[1],aft[2],ship.yaw,'sit',founder);
       }
     }
-    return {tick,draw,stop,ship};
+    // Her whistle (055zzzzs): on the cliff in view of the deck by day, the man at the rail looks straight up; within
+    // 400 m elsewhere he only turns toward the shore. [S] a whistle carries past 1 km (055zzzw).
+    function hear(q,daylight){
+      if(!daylight||near(q,ship)>400)return '';
+      const d=near(P,p.watch),on=d<6&&Math.abs(P.y-p.watch.y)<3;
+      if(on&&!p.flags.skipWatch&&clear(P)){exposure=Math.max(exposure,.95);return 'looked'}
+      return 'turned';
+    }
+    return live={tick,draw,stop,ship,hear};
   }
-  return {start};
+  let live=null;
+  return {start,hear:(q,daylight)=>live?.hear(q,daylight)||''};
 })();

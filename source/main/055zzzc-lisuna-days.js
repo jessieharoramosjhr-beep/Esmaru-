@@ -735,7 +735,7 @@ HH.lisunaDays=(()=>{
             ['I was listening for Father’s name.',()=>{prep.intel.translated=true;open.save();free(id,true)}]
           ]);
         }
-        if(typeof r==='string'&&r.startsWith('after:'))return open.after.play(r,stage,view,()=>{open.save();free(id,true)});   // 055zzzzr
+        if(typeof r==='string'&&r.startsWith('after:'))return open.after.play(r,stage,view,()=>{open.save();free(id,true)});   // 055zzzzt
         if(r==='pool')return HH.tidePools16.play(ctx,open.pool,stage,view,()=>{open.save();free(id,true)});
         if(r==='whistleFail')return HH.whistle16.resolve(ctx,stage,view,()=>{open.save();free(id,true)});
         if(r==='oren')return HH.roundUp16.talk(ctx,open.goats,stage,view,()=>{open.save();free(id,true)});
