@@ -215,8 +215,13 @@ HH.landingCrawl16 = (() => {
   // and lz/rz below zero / above zero spread the arms. So the reaching arm goes forward and a little down (la 2.52) with
   // the forearm nearly straight (lf .25), the elbows in (lz .12, rz -.12): the reaching hand lands about 15 cm ahead of
   // her eyes and comes into the lower corner of the view; the pulling arm is under her chest.
+  // A body that stands still comes to the pose with no leg angles (006 leaves legs null unless a state sets them): the
+  // crawl brings its own, set up once. Without them the pose stopped at its first leg line (031 runs poses inside a
+  // silent try), so her knees, the rig's tilt and the standing-foot switch never reached the body (found 23 Dec).
+  const LEGS16 = [0, 0, 0, 0];
   C117_POSE.crawl16 = (A, D, k, t) => {
     const ph = k * Math.PI * 2, s = Math.sin(ph), l = .5 + .5 * s, r = .5 - .5 * s, tr = S.reduce ? 0 : .025 * Math.sin(t * 23);
+    if (!A.legs) A.legs = LEGS16;
     A.P0[0] = .15; A.P0[1] = -1.5; A.P0[2] = 0; A.P0[3] = .07 * s;
     A.T1[0] = .2; A.T1[1] = .07 * s; A.T1[2] = 0;
     A.H1[0] = .9 + .03 * Math.sin(t * 2.1); A.H1[1] = -.05 * s; A.H1[2] = 0;
@@ -251,12 +256,14 @@ HH.landingCrawl16 = (() => {
   // Her eyes at the lens, whatever the ground does: the body is placed from the camera (run after eyes() has put it), not
   // from the sand. EYE is where the lens sits on the drawn rig in the crawl pose, measured (23 Dec): 0.49 m ahead of the
   // actor's point and 0.32 m above it.
-  const EYE_F = .49, EYE_U = .32, EYE_TOP = .27;
+  const EYE_F = .49, EYE_U = .32, EYE_TOP = .21;
   function seat(L) { me.x = L.x + Math.sin(me.yaw) * EYE_F; me.z = L.z + Math.cos(me.yaw) * EYE_F; me.y = L.y - EYE_U; }
   // Her eyes no higher than EYE_TOP over the sand under them or just ahead. Her floor (P.y) is the highest ground under her
   // whole footprint, up to half a metre over the sand on a steep bank, which held her head up there with her hands
   // hanging short of the ground (a probe of the crawl rig, 23 Dec). Low enough that, propped on her arms, her hands reach
-  // the sand ahead of her eyes.
+  // the sand ahead of her eyes and land in the lower view: at 0.27 m the planted hands sat at the bottom edge of the view
+  // or under it (her arms are short on this rig, 0.31 m shoulder to wrist); at 0.21 m they land a good way into it, and
+  // her eyes are nearer the "hand's breadth over the sand" Jessie's scene asks for.
   function lower(L) {
     const g = Math.max(c117Gy(L.x, L.z), c117Gy(L.x - Math.sin(P.yaw) * .25, L.z - Math.cos(P.yaw) * .25));
     if (L.y > g + EYE_TOP) L.y = g + EYE_TOP;

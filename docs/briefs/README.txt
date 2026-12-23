@@ -50,6 +50,11 @@ Controller, and Development Notes. The others are untouched, as nothing in them 
 dunes are corrected in place in the Game Bible and the Reference Art Brief. The game still draws pale sand
 (docs/VILLAGE-REALISM.md). Made from tools/briefs/update-2026-12-23h.json.
 
+23 December update (9): the night's score, the crawl and its rig. Every brief now opens with a 23 December page, "The
+night's score, the crawl and its rig" (the night scored from the Keilan tune; the crawl away from the landing on the left
+stick, freezing when the lantern comes near; her hands planted on the sand in turn, a knee drawn up and out, her body
+lying along the slope; tools/briefs/update-2026-12-23i.json).
+
 23 December update (7): the supper voices. Every brief now opens with a 23 December page, "The supper voices" (all 57
 takes of A Place at Supper play at the table and after it, in Keilan with English captions; the 16 supper words join the
 game's dictionary; Ralena's hearth hum is her two new takes at fifty; tools/briefs/update-2026-12-23g.json).

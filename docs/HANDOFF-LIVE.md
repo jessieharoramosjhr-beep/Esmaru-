@@ -36,17 +36,19 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
     to step around" (055zzzb) gets her past, as on the walks. The test bot does the same.
   - Aulinai's movements ("level up the pale friend's movements"): waiting on Jessie's answer about wordless sounds.
   - Not tried on a real iPhone.
-  - IN PROGRESS (Jessie, 23 Dec, "doable", task #67): the crawl rig, `055zzzzz2-crawl-rig.js` (CRAWLRIG16), a FIRST
-    PASS pushed so Jessie can see it moving. Built and probed on island 905357006 (a scratch probe, not a repo test):
-    the hands land on the sand (wrist 0.04-0.05 m over it) and take turns, left then right, lifting about 0.17 m as they
-    swing forward; the knee opposite the reaching hand draws up and out along the sand; the body tips so the hips rest
-    on the sand behind the head; the sand-drag sound plays as each hand lands; no page errors. 055zzzzz now lowers her
-    eyes to 0.27 m over the sand under them (her floor P.y can be up to half a metre over the sand on a slope).
-    NOT DONE YET: `tests/landing-crawl.cjs` not re-run with the rig (its hands-on-screen check may need the new reach);
-    the body's tilt clamp (-0.45..0.6 rad) is too tight going downhill (to widen to -0.8); ground-contact asserts and
-    side shots to add to the test; the write-up in `docs/LANDING-CRAWL.md`; the briefs.
-  - Briefs: `tools/briefs/update-2026-12-23i.json` is written but NOT applied yet (fold the IK in, then apply it and add
-    the README line).
+  - The crawl rig (Jessie, 23 Dec, "doable", task #67): `055zzzzz2-crawl-rig.js` (CRAWLRIG16), written up in
+    `docs/LANDING-CRAWL.md`. `tests/landing-crawl.cjs` PASSES on island 905357006 (23 Dec): the hands take turns
+    landing (wrists 0.01-0.03 m over the sand), hips 0.13 m, knees 0.06-0.08 m, her body within 0.08 rad of her view,
+    both palms come into view in first person (held mid-reach, and 10 and 4 of about 50 frames while crawling), no page
+    errors. Island 114137314 (the steep bank) NOT re-run yet with the rig.
+    Found and fixed on the way: since the first crawl, `C117_POSE.crawl16` threw at its first leg line (a standing body
+    has `A.legs` null; 031 runs poses in a silent catch), so the knees, the body's tilt and the rig's pitch never reached
+    the body. The pose now brings its own leg angles. Other poses that start with `if(!A.legs) return` (055zzk fire,
+    055zzm cook-at-fire, 055zzn into-the-fire, 055zzzzm eaten-alive) skip a standing body the same way: worth a look by
+    their owners.
+    Her eyes now sit at most 0.21 m over the sand (055zzzzz `lower()`, was 0.27), so the planted hands land in the lower
+    view; the swing lifts early and lands late, so a reach shows before the hand lands.
+  - Briefs: `tools/briefs/update-2026-12-23i.json` applied 23 Dec (the night's score, the crawl and its rig).
 
 ## The village realism pass and black sand, 23 Dec: UNDER DISCUSSION, NO GAME CODE CHANGED
 - Branches `claude/intelligent-planck-7e918e` and `gameplay/first-light-landing`. Jessie, 23 Dec: level up the Keilan

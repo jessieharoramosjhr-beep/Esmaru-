@@ -143,21 +143,123 @@ reading `HU.bones`: 2 head, 3/5 shoulders, 4/6 elbows, 19/21 hands) and put them
   be a rock or a root): on one island the body was half a metre under the camera. Now the body is placed from the
   camera: once eyes() has put the lens, `seat()` puts the actor 0.49 m behind it and 0.32 m under it, the eye point
   measured on the drawn rig in this pose. Tipping her along a slope (the root pitch `P0[1]`) was tried on a 33-degree
-  bank and dropped: the drawn body moved half a metre off the measured eye point.
+  bank and dropped at first: the drawn body moved half a metre off the measured eye point. The crawl rig (below) now
+  tips her and then moves the whole drawn body so her head is back at the lens.
 - The rig's directions, measured: a positive `T1` raises the chest; `la` swings the arm forward (with this chest,
   la − 2.87 rad from level); `lf` curls the forearm up from the upper arm.
 - Result: the reaching hand lands about 15-20 cm ahead of her eyes and 14 cm to the side; with the view tipped down
   (pitch −0.42 when the crawl starts) each hand reaches into the lower corner in turn. `tests/landing-crawl.cjs` checks
   both hands come on screen (shots `4b-left-hand`, `4c-right-hand`).
 
+## The crawl rig: her hands and knees on the sand (CRAWLRIG16, 23 Dec)
+Module: `source/main/055zzzzz2-crawl-rig.js`, a pass after the rig is written for the crawl pose only.
+
+**The brief.** Jessie, 23 Dec, pasted notes on crawl rigs. The notes ask for an IK skeleton combined with procedural
+ground detection, "so the character's limbs adapt to uneven terrain rather than clipping into the floor". They name:
+- two-bone IK for each arm and leg, with world-space targets;
+- raycast ground snapping under each limb;
+- a step when a limb drifts too far from its rest spot;
+- opposite limbs paired, with phase offsets;
+- the pelvis height eased from the planted limbs;
+- the spine and head aimed on their own;
+- light enough for the web and phones.
+
+Then "doable".
+
+**What we take from them, and how:**
+- **Two-bone IK, solved exactly.** Each arm is solved in the clavicle's own frame from the rig's own bone lengths: the
+  elbow angle from the reach (law of cosines), then the swing and spread that point the arm at the hand. This is the
+  same method as the rig's planted-foot solve (`rig106FootLock`, 025), and exact for two bones, so no CCD iterations.
+- **Ground by height lookups, not raycasts.** The terrain is a height field: `c117Gy(x, z)` is the drawn surface at a
+  point, exact and cheaper than a ray. About ten lookups a frame: each hand's target, each knee, each ankle, the hips.
+- **The step rule.** A hand stays where it landed while she pulls herself up to it. Once it is a stride behind where
+  she would reach to, it steps: one hand at a time, the one furthest behind first, so the hands take turns. A swing
+  takes 0.3 s and lifts the hand about 14 cm clear of the sand: up and forward first, down onto the sand last, so the
+  reach shows in the lower view before the hand lands. No step while she holds still for the light: her hands
+  stay pressed into the sand.
+- **Opposite limbs.** [S] FM 21-75's high crawl pairs them, "your right elbow and left knee, then your left elbow and
+  right knee". Its low crawl pulls a leg forward as the arms push forward, then pushes with that leg as the arms pull.
+  (Paraphrased from the manual's chapter 3; the FAS copy linked under Research could not be re-read from this
+  session.) [G] Here the knee across from the reaching hand draws up as that hand swings, and pushes back out as she
+  pulls on the hand. Her chest and hips sway with the same beat: the pose's stroke comes from the rig.
+- **The drawn-up leg opens out along the sand.** [G] Drawn straight up under her, a bent knee kicks the foot into the
+  air (the first probe showed exactly that). So the hip opens, the knee slides up beside her, and the knee turns out so
+  the shin lies on its inner side with the foot down: the frog-legged low crawl in the manuals' pictures. A leg that
+  pushes lies straight back, knee and ankle on the sand, toes dug in.
+- **The pelvis on the sand.** Her head is held at the camera (first person). The hips are held a hand's breadth over the
+  sand behind it by feedback on the body's pitch: each frame the drawn hip is measured against the sand under it and the
+  pitch moves to close the gap. It settles in about a quarter of a second at any frame rate. So the body lies along a
+  slope, head up the bank or down it.
+- **Spine and head.** In first person the head is the camera's, so "aiming" it is the player's look. The chest and head
+  keep the pose's own raise.
+- **Her eyes stay low.** Her floor (`P.y`) is the highest ground under her whole footprint, up to half a metre over the
+  sand on a steep bank, and the camera followed it there. Her hands then hung short of the ground. Now the crawl keeps
+  her eyes at most 0.21 m over the sand under them or just ahead (055zzzzz `lower()`). At 0.27 m the planted hands sat
+  at the bottom edge of the view or under it (on this rig her arms are short); at 0.21 m they land a good way into the
+  lower view, and her eyes are nearer the "hand's breadth over the sand" of the scene.
+- **Sound.** The sand-drag sound plays as each hand lands, so the pull you see is the pull you hear (055zzzzz used to
+  play it every half metre).
+- **Hand shapes.** Planted fingers dig in (055zzzzw's 'claw'). A swinging hand is half open. Both keep a tremor.
+- **Her body turns with her view.** 023 turns every body after its heading on a spring, head first, the way a person
+  turns on the spot (`nat95State`). Lying down in first person, that left her body behind her view while she turned
+  (a probe, 23 Dec: 0.8 to 1.7 rad behind during a fast spin), and the hands, placed by her view, reached across it.
+  The rig holds her crawling body to her view; the hands stepping round after her are the turn.
+- **The shoulder reaches too.** [S] At the breastbone the collarbone swings forward and back about 35° in all, its
+  shoulder end moving forward as it protracts (Kenhub, "Sternoclavicular joint",
+  https://www.kenhub.com/en/library/anatomy/sternoclavicular-joint; GPnotebook, "Sternoclavicular joint anatomy:
+  movements", https://gpnotebook.com/en-GB/pages/musculoskeletal-medicine/sternoclavicular-joint-anatomy/movements;
+  the figure as quoted in web search results; neither page could be opened from this session, so check it there).
+  [G] So a long reach carries the shoulder forward. Her hands reach 6 cm further than the arm alone. When a hand is past
+  the arm's length, the collarbone turns about its breastbone end toward it, up to 0.4 rad (23°, inside that range), and
+  settles back as she pulls up to the hand. In first person this puts a landing hand further into the view.
+- **Across a bank she lies along it.** [G] Lying across a slope, both shoulders rest about as high over the sand. Her
+  chest now rolls (the pose's twist down the spine) until they do, by the same kind of feedback as the tilt, up to
+  0.45 rad. On the test beach the ground rises steeply to her left in places (about 30°); without the roll her left shoulder sat
+  2.5 cm off the sand there and the right 17 cm.
+- **Found and fixed: the pose stopped halfway.** A body that is not walking comes to the pose with no leg angles (006
+  leaves them empty). The crawl pose wrote into them, failed there, and 031 runs poses inside a silent catch. So from the
+  first crawl on, her drawn-up knees, the rig's tilt and roll, and switching off the standing-foot solve never reached the
+  body; the tilt feedback just ran into its limit. The pose now brings its own leg angles (set up once).
+- **Reaching from where she is now.** The hands are aimed from her shoulders, kept as offsets from where she is and
+  which way she faces. So a body that was not drawn for a while (a long frame, or a test that draws only for its
+  shots) still reaches from where she is, not from where she was. The first test run caught this: her left hand
+  reached back to her face.
+
+**Measured on island 905357006** (`tests/landing-crawl.cjs`, 23 Dec, after the pose fix; the test machine draws under
+one frame a second, so the game steps are 0.1 s):
+- Planted wrists sit 0.01-0.03 m over the sand (target 0.045, the palm's thickness under the wrist). A swinging hand
+  rises to about 0.17 m.
+- The hands take turns: 2 and 2 steps, then 4 and 3 on another run; 5 to 7 hands landed in about 45 drawn frames.
+- Knees sit 0.06-0.08 m over the sand, ankles 0.05-0.15 m (the drawn-up leg's foot is higher). The hip joint sits
+  0.13 m (target 0.13). Her body points within 0.04-0.08 rad of where she looks.
+- Her eyes sit 0.15 m over the sand at the foot of the test bank (at most 0.21 m anywhere).
+- On the test path the ground rises steeply to her left (about 30°). The chest rolls 0.3-0.45 rad to lie along it: both
+  shoulders 0.08-0.09 m over the sand (before the roll, 0.025 m and 0.17 m). The downhill shoulder reaches forward up to
+  0.4 rad.
+- In first person, held mid-reach: the left palm at (-0.41, -0.41) on screen, the right palm at (0.30, -0.93), both in
+  view (`4b-left-hand`, `4c-right-hand`). Crawling: the left palm was in view in 10-11 of about 50 drawn frames, the
+  right in 4 (its sand is lower). Before the eyes came down to 0.21 m and the swing lifted early: left 2, right 0.
+- On this body the arm from shoulder to wrist is 0.31 m, so a hand lands about 0.2 m ahead of its shoulder.
+- No page errors and no rig errors.
+
+**Cost.** One body; about eighty 4×4 matrix products and fourteen height lookups a frame while she crawls, nothing
+otherwise. Nothing is allocated per frame.
+
 ## Gaps and next steps
 - The crawl pose is built by hand on the rig (no mocap yet). If Jessie records a crawl, replace `C117_POSE.crawl16`.
-- On a steep bank she lies level: the physics stands her on the highest ground under her (terrainSupport111), so from
-  the side her legs are off the slope behind her (seen only from the test's side camera; in first person only her hands
-  show). A body laid along the slope needs the root pitch measured against the eye point first.
+- The crawl rig's hands land on the drawn terrain (`c117Gy`), not on rocks, roots or logs placed on it: over a prop they
+  sink into it. The body's tilt is clamped (-0.8 to 0.6 rad from the pose); past that, on a cliff-steep bank, the hips
+  leave the sand.
+- When she turns on the spot, the planted hands stay put and step round after her one at a time. A fast turn can leave
+  a hand behind her for a moment.
+- The chest rolls with a bank, but the hips don't roll (a real crawl also rolls them a little toward the drawn-up leg).
+  The rig's root has no roll about her length when she lies face down, so it would need its own pass.
+- Where the sand falls away on one side (a bank), the hand on that side reaches down below the view, as it would. On the
+  test path along the foot of a bank the right hand shows in 4 of about 50 frames, the left in 10.
 - Where the path climbs over something she can't crawl over, the HUD's "Path blocked · Y / E to step around" (055zzzb)
   takes her past, as on the walks. A route chosen to avoid such places would be better.
-- On this rig her hands reach only 15-20 cm past her eyes, so they show in the lower corners, not the middle of the
-  view; looking up (right stick) takes them out of view, as it would.
+- On this rig her arms are short (0.31 m shoulder to wrist; with the shoulder's reach a hand lands about 0.36 m ahead of
+  its shoulder), so a planted hand is only a little ahead of her eyes and shows at the bottom of the view; the reaching
+  hand shows best. Looking up (right stick) takes them out of view, as it would.
 - Not tested on a real iPhone; the sounds go through Web Audio and the music through MUSICPOOL16 (docs/NIGHT-SCORE.md).
 - No rage line yet ("I won't let them"): Jessie could not capture it.

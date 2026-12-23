@@ -2,6 +2,9 @@
 //   - From the 'crawl16' checkpoint: the tide line, the lamps on the tide cue's cut, "They're here.", A to get down.
 //   - She crawls on the left stick, eyes a hand's breadth over the sand, slower than a walk; the crawl's music and her
 //     sounds play; a side camera (test only) shows the crawl itself.
+//   - The crawl rig (055zzzzz2), over a stretch drawn frame by frame: her hands land on the sand one at a time and each
+//     comes into view, her hips and knees lie on the sand, and her body turns with her view. A held reach of each hand
+//     is pictured (4b, 4c) and the crawl seen from the side (4d).
 //   - The man calls out: she holds still on the pad and the light moves off. Called again, she moves: they have her, the
 //     failed scene, A to retry from the sand.
 //   - Steering on the right stick she reaches the trees: the safe scene, then the way home, and the walk home (lamp)
@@ -40,7 +43,7 @@ const server=http.createServer((req,res)=>{
       window.__HH_TEST=1;
       localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:1,reduce:true,music:true,volume:.8}));
       // Draw only when a shot asks (software rendering is slow); the game's own clocks run on.
-      const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;render=function(){if(window.__paint){window.__paint=false;originalRender()}}')}},10);
+      const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;render=function(){if(window.__live||window.__paint){window.__paint=false;originalRender()}}')}},10);
     });
     const page=await ctx.newPage();
     page.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});
@@ -102,23 +105,63 @@ const server=http.createServer((req,res)=>{
     await ev('HH.landingCrawl16.state.cam3=true');
     await shot('4-crawl-side');
     await ev('HH.landingCrawl16.state.cam3=false');
-    // Her hands in first person: each reaching hand comes into the view in turn. The bones of the body drawn under the
-    // camera (the actor nearest P) are read on a drawn frame and put through the frame's own view-projection.
-    await ev(`(()=>{const d0=drawHumanMesh;drawHumanMesh=function(dna,age,ok,eff,x,y,z){const r=d0.apply(this,arguments);try{if(Math.hypot(x-P.x,z-P.z)<1.3){const B=HU.bones,g=i=>[B[i*16+12],B[i*16+13],B[i*16+14]];window.__hands16={l:g(19),r:g(21),le:g(4),re:g(6),vp:Array.from(mVP)}}}catch(_){}return r}})()`);
-    const handsOnScreen=async(stroke,name)=>{
-      await ev('HH.landingCrawl16.state.stroke='+stroke+';window.__hands16=null');
-      await shot(name);
+    // Her hands in first person. The bones of the body drawn under the camera (the crawling body, pose crawl16) are read
+    // on a drawn frame and put through the frame's own view-projection; the palm is 10 cm on from the wrist bone along the
+    // forearm (the wrist itself can sit just under the frame).
+    await ev(`(()=>{const d0=drawHumanMesh;drawHumanMesh=function(dna,age,ok,eff,x,y,z,yaw){const r=d0.apply(this,arguments);try{const o=arguments[11];if(o&&o.pose117==='crawl16'){const B=HU.bones,g=i=>[B[i*16+12],B[i*16+13],B[i*16+14]];window.__hands16={l:g(19),r:g(21),le:g(4),re:g(6),hip:g(0),chest:g(1),ls:g(3),rs:g(5),lk:g(8),rk:g(10),la:g(22),ra:g(24),yaw,vp:Array.from(mVP)};const S=window.__seen16;if(S){const M=mVP,H=window.__hands16,v=(w,e)=>{const d=Math.hypot(w[0]-e[0],w[1]-e[1],w[2]-e[2])||1,p=[0,1,2].map(i=>w[i]+(w[i]-e[i])/d*.1),W=M[3]*p[0]+M[7]*p[1]+M[11]*p[2]+M[15];if(W<=.08)return 0;const x=(M[0]*p[0]+M[4]*p[1]+M[8]*p[2]+M[12])/W,y=(M[1]*p[0]+M[5]*p[1]+M[9]*p[2]+M[13])/W;return Math.abs(x)<1&&Math.abs(y)<1?1:0};S[0]+=v(H.l,H.le);S[1]+=v(H.r,H.re);S[2]++}}}catch(_){}return r}})()`);
+    // The rig eases her tilt and roll in over a few frames, and this machine draws a frame only for a shot: a few frames
+    // are drawn in a row first, as a player's screen would.
+    const settle=async n=>{const n0=await J('CRAWLRIG16.n'),t0=Date.now();await ev('window.__live=true');
+      while((await J('CRAWLRIG16.n'))<n0+n&&Date.now()-t0<60000)await page.waitForTimeout(250);await ev('window.__live=false')};
+    // A reach held (.25 the left hand, .75 the right) for a picture of each. Where the sand under that hand lies far
+    // below her eyes (a bank falling away on that side) the hand goes down out of the view, as it would; whether each
+    // hand comes into view is checked over a stretch of crawling below.
+    const reachShot=async(stroke,name)=>{
+      await stick(0,0);await ev('HH.landingCrawl16.state.stroke='+stroke);await settle(6);
+      await ev('window.__hands16=null');await shot(name);
       const c=await J('window.__hands16');assert.ok(c,'her body drawn under the camera');
       const M=c.vp,ndc=p=>{const W=M[3]*p[0]+M[7]*p[1]+M[11]*p[2]+M[15];return W<=.08?null:[(M[0]*p[0]+M[4]*p[1]+M[8]*p[2]+M[12])/W,(M[1]*p[0]+M[5]*p[1]+M[9]*p[2]+M[13])/W]};
-      // The palm: 10 cm on from the wrist bone along the forearm (the wrist itself can sit just under the frame).
       const w=stroke<.5?c.l:c.r,e=stroke<.5?c.le:c.re,d=Math.hypot(w[0]-e[0],w[1]-e[1],w[2]-e[2])||1;
       const h=ndc([0,1,2].map(i=>w[i]+(w[i]-e[i])/d*.1));
       console.log(name,stroke<.5?'left':'right','palm on screen at',h&&h.map(v=>+v.toFixed(2)),'wrist',ndc(w)?.map(v=>+v.toFixed(2)));
-      assert.ok(h&&Math.abs(h[0])<1&&Math.abs(h[1])<1,'her '+(stroke<.5?'left':'right')+' hand reaches into view: '+JSON.stringify(h));
+      console.log('  ',JSON.stringify(await J(`(()=>{const c=window.__hands16,cam=HH.islandNight.trace().halt.camera,o=p=>+(p[1]-c117Gy(p[0],p[2])).toFixed(3);
+        const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),rel=p=>[+((p[0]-cam[0])*fx+(p[2]-cam[2])*fz).toFixed(3),+((p[0]-cam[0])*Math.cos(P.yaw)-(p[2]-cam[2])*Math.sin(P.yaw)).toFixed(3),+(p[1]-cam[1]).toFixed(3)];
+        return {eyeOver:o(cam),wrists:[o(c.l),o(c.r)],shoulders:[o(c.ls),o(c.rs)],hip:o(c.hip),relL:rel(c.l),relR:rel(c.r),relLS:rel(c.ls),relRS:rel(c.rs),rig:CRAWLRIG16.trace()}})()`)));
     };
-    await handsOnScreen(.25,'4b-left-hand');
-    await handsOnScreen(.75,'4c-right-hand');
+    await reachShot(.25,'4b-left-hand');
+    await reachShot(.75,'4c-right-hand');
     await ev('HH.landingCrawl16.state.stroke=-1');
+    // The crawl rig (055zzzzz2): her hands land on the sand and stay while she pulls, one at a time, the knee across from
+    // the reaching hand drawn up; the body lies along the ground, her eyes at the camera, and turns with her view. Every
+    // frame is drawn for this stretch (the rig steps on drawn frames; this machine draws about one a second).
+    const n0=(await J('CRAWLRIG16.trace()')).n,tr0=Date.now();
+    await ev('window.__live=true;window.__seen16=[0,0,0]');
+    while((await J('CRAWLRIG16.n'))<n0+24&&Date.now()-tr0<150000){
+      if((await T()).phase!=='crawl')break;
+      const d=await J(toMarker);await stick(Math.max(-1,Math.min(1,-d*2)),Math.abs(d)>1.2?-.3:-1);await page.waitForTimeout(400);
+    }
+    await ev('window.__live=false');await stick(0,0);
+    const seen=await J('(s=>{window.__seen16=null;return s})(window.__seen16)');
+    console.log('palms in view while she crawls: left',seen[0],'right',seen[1],'of',seen[2],'frames');
+    assert.ok(seen[0]>=1&&seen[1]>=1,'each hand comes into view while she crawls: '+seen);
+    // Read on the last frame she was drawn in first person (the side camera below is only a picture).
+    const rig=await J('CRAWLRIG16.trace()'),bd=await J('window.__hands16');
+    const gy=await J('(b=>[b.l,b.r,b.hip,b.lk,b.rk,b.la,b.ra].map(p=>p[1]-c117Gy(p[0],p[2])))(window.__hands16)');
+    await ev('HH.landingCrawl16.state.cam3=true');
+    await shot('4d-rig-side');
+    await ev('HH.landingCrawl16.state.cam3=false');
+    const turn=Math.atan2(-(bd.chest[0]-bd.hip[0]),-(bd.chest[2]-bd.hip[2]))-bd.yaw,off=Math.abs(Math.atan2(Math.sin(turn),Math.cos(turn)));
+    console.log('rig',JSON.stringify(rig),'over the sand: wrists',gy[0].toFixed(3),gy[1].toFixed(3),'hip',gy[2].toFixed(3),
+      'knees',gy[3].toFixed(3),gy[4].toFixed(3),'ankles',gy[5].toFixed(3),gy[6].toFixed(3),'body off her view',off.toFixed(2));
+    assert.ok(rig.init&&!rig.err,'the crawl rig runs: '+rig.err);
+    assert.ok(rig.steps[0]>=1&&rig.steps[1]>=1,'both hands step: '+rig.steps);
+    assert.ok(Math.abs(rig.steps[0]-rig.steps[1])<=2,'the hands take turns: '+rig.steps);
+    assert.ok(rig.plants>=2,'her hands land on the sand: '+rig.plants);
+    assert.ok(Math.min(gy[0],gy[1])>-.05&&Math.min(gy[0],gy[1])<.1,'a hand on the sand: '+gy[0].toFixed(3)+' '+gy[1].toFixed(3));
+    assert.ok(gy[2]>-.03&&gy[2]<.3,'her hips on the sand: '+gy[2].toFixed(3));
+    assert.ok(gy[3]>-.05&&gy[3]<.2&&gy[4]>-.05&&gy[4]<.2,'her knees on the sand: '+gy[3].toFixed(3)+' '+gy[4].toFixed(3));
+    assert.ok(off<.15,'her body turns with her view: '+off.toFixed(2));
+    console.log('PASS the crawl rig: hands planted in turn, knees and hips on the sand');
     await page.waitForTimeout(1500);
     t=await T();const p1=await J('[P.x,P.z]'),moved=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]);
     console.log('crawl',t,'moved',moved.toFixed(2),'eyes over her floor',eyeOver,'over the ground mesh',overMesh);
