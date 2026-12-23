@@ -18,7 +18,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [docs/production](docs--production.md) | 14 | 90026 |
 | [docs/reference](docs--reference.md) | 2 | 3870966 |
 | [docs/research](docs--research.md) | 4 | 49464 |
-| [docs/scripts](docs--scripts.md) | 27 | 6371295 |
+| [docs/scripts](docs--scripts.md) | 43 | 7110397 |
 | [game](game.md) | 23 | 27606829 |
 | [game/audio](game--audio.md) | 1 | 680 |
 | [game/audio/amb](game--audio--amb.md) | 16 | 1572491 |
@@ -51,12 +51,12 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/craft](tools--craft.md) | 1 | 11267 |
 | [tools/dragon-tree](tools--dragon-tree.md) | 1 | 11404 |
 | [tools/hands](tools--hands.md) | 1 | 31923 |
-| [tools/keilan](tools--keilan.md) | 6 | 128382 |
+| [tools/keilan](tools--keilan.md) | 6 | 128991 |
 | [tools/lisuna](tools--lisuna.md) | 29 | 1507107 |
 | [tools/mantecas](tools--mantecas.md) | 1 | 2061 |
 | [tools/meshy-body](tools--meshy-body.md) | 3 | 21205 |
 | [tools/mocap](tools--mocap.md) | 9 | 24438 |
 | [tools/music](tools--music.md) | 5 | 59167 |
-| [tools/scripts](tools--scripts.md) | 3 | 31014 |
+| [tools/scripts](tools--scripts.md) | 7 | 75037 |
 | [validation](validation.md) | 29 | 1534904 |
-| **Total** | **1679** | **1040851381** |
+| **Total** | **1699** | **1041635115** |

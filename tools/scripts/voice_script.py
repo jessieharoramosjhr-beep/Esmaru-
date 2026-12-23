@@ -32,6 +32,17 @@ class Mission:
         self.lines[id] = dict(id=id, who=who, keilan=keilan, english=english, tag=tag, how=how, literal=literal, note=note or tag, under=under,
                               lang=lang, folder=folder or who.lower(), optional=optional, recorded=recorded, cue=cue)
 
+    def L(self, rows, **common):
+        """Lines in short form, one per row: id | who | Keilan | English | tag | how to say it | word for word | note | flags.
+        The note is what the script shows beside the name. Flags: optional, recorded, lang=..., under=..., folder=... (separated by ;)."""
+        for row in rows.strip().splitlines():
+            if not row.strip(): continue
+            c = [x.strip() for x in row.split('|')] + [''] * 9
+            extra = dict(common)
+            for f in filter(None, (x.strip() for x in c[8].split(';'))):
+                k, eq, v = f.partition('='); extra[k] = v if eq else True
+            self.line(*c[:8], **extra)
+
     def add(self, kind, text): self.body.append((kind, text))
     def h(self, t): self.sec += 1; self.add('h', f'{self.sec}. {t}')
     def h2(self, t): self.add('h2', t)
@@ -101,7 +112,7 @@ def groups(M):
         ls = [l for l in M.lines.values() if l['who'] == who and not l['optional'] and not l['recorded']]
         if ls: out.append((f"{who} ({len(ls)} take{'s' if len(ls) > 1 else ''})", about, ls))
     opt = [l for l in M.lines.values() if l['optional'] and not l['recorded']]
-    if opt: out.append((f"Only if you want them: {M.optional_title} ({len(opt)} takes)", M.optional_note, opt))
+    if opt: out.append((f"Only if you want them: {M.optional_title} ({len(opt)} take{'s' if len(opt) > 1 else ''})", M.optional_note, opt))
     done = [l for l in M.lines.values() if l['recorded']]
     return out, done
 
@@ -122,6 +133,7 @@ def word_file(M, path, shots):
     parts = [0]
 
     def P(kind, text):
+        text = text.replace('`', '')
         p = D.add_paragraph(style=STYLE[kind])
         if kind in ('kick', 'h', 'h2'): p.paragraph_format.keep_with_next = True
         a, sep, c = text.partition('||')
@@ -135,7 +147,7 @@ def word_file(M, path, shots):
     for t in M.intro: P('p', t)
     if M.frames:
         p = D.add_paragraph(); p.alignment = 1; p.paragraph_format.keep_with_next = True
-        p.add_run().add_picture(board([f for f, _ in M.frames], shots), width=Emu(4937760)); P('n', M.frame_note)
+        p.add_run().add_picture(board([f for f, _ in M.frames], shots), width=Emu(4937760)); P('n', re.sub(r'section \d+', f'section {M.sec + 1}', M.frame_note))
     part('PART I — PLAYABLE SCREENPLAY')
     for kind, v in M.body:
         if kind != 'say': P(kind, v); continue
@@ -165,7 +177,7 @@ def word_file(M, path, shots):
         table(D, T0, [3000, 1500, 4860], [['File', 'Speaker', 'Words']] + [[l['id'], l['who'], l['english']] for l in done])
     kei = [l for l in M.lines.values() if l['lang'] == 'Keilan' and l['keilan']]
     if kei:
-        P('h', f'{n + 4}. The Keilan')
+        P('h', f'{n + 4}. The Keilan'); D.paragraphs[-1].paragraph_format.page_break_before = True
         for t in M.keilan_notes: P('p', t)
         table(D, T0, [1007, 2736, 2880, 2736], [['Who', 'English', 'Keilan', 'Word for word']] + [[l['who'], l['english'], l['keilan'], l['literal']] for l in kei])
     for s in D.sections:
@@ -209,6 +221,12 @@ def main():
         for l in M.lines.values():
             if l['lang'] == 'Keilan' and l['keilan']: print(l['keilan'], '|', l['english'])
         return
+    # The English is the game's own, word for word: every line must be found in the game's source.
+    import glob
+    src = ''.join(open(f, encoding='utf8').read() for f in sorted(glob.glob(ROOT + '/source/main/055*.js'))).replace("\\'", "'").replace('\\n', ' ')
+    lost = [l['english'] for l in M.lines.values() if l['english'] not in src and not l['english'].startswith('(')]
+    for t in lost: print('NOT IN THE GAME:', t)
+    if lost: sys.exit(1)
     out = f'{ROOT}/docs/scripts/{M.folder}'; os.makedirs(out, exist_ok=True)
     unused = set(M.lines) - {v for k, v in M.body if k == 'say'}
     if unused: sys.exit('never placed in the script: ' + ', '.join(sorted(unused)))

@@ -4,12 +4,28 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/scripts/README.md](../../scripts/README.md) | 755 |
+| [docs/scripts/README.md](../../scripts/README.md) | 1238 |
+| [docs/scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx) | 132333 |
+| [docs/scripts/lisuna/day-01/a-broken-thread/README.md](../../scripts/lisuna/day-01/a-broken-thread/README.md) | 710 |
+| [docs/scripts/lisuna/day-01/a-broken-thread/dialogue.md](../../scripts/lisuna/day-01/a-broken-thread/dialogue.md) | 1715 |
+| [docs/scripts/lisuna/day-01/a-broken-thread/elevenlabs.md](../../scripts/lisuna/day-01/a-broken-thread/elevenlabs.md) | 5486 |
+| [docs/scripts/lisuna/day-01/a-light-to-come-home-to/Esmaru_A_Light_to_Come_Home_To_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-light-to-come-home-to/Esmaru_A_Light_to_Come_Home_To_Playable_Scene_and_Voice_Lines.docx) | 194405 |
+| [docs/scripts/lisuna/day-01/a-light-to-come-home-to/README.md](../../scripts/lisuna/day-01/a-light-to-come-home-to/README.md) | 1015 |
+| [docs/scripts/lisuna/day-01/a-light-to-come-home-to/dialogue.md](../../scripts/lisuna/day-01/a-light-to-come-home-to/dialogue.md) | 3029 |
+| [docs/scripts/lisuna/day-01/a-light-to-come-home-to/elevenlabs.md](../../scripts/lisuna/day-01/a-light-to-come-home-to/elevenlabs.md) | 8725 |
 | [docs/scripts/lisuna/day-01/a-place-at-supper/Esmaru_A_Place_at_Supper_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-place-at-supper/Esmaru_A_Place_at_Supper_Playable_Scene_and_Voice_Lines.docx) | 440403 |
 | [docs/scripts/lisuna/day-01/a-place-at-supper/README.md](../../scripts/lisuna/day-01/a-place-at-supper/README.md) | 7497 |
 | [docs/scripts/lisuna/day-01/a-place-at-supper/dialogue.md](../../scripts/lisuna/day-01/a-place-at-supper/dialogue.md) | 16376 |
 | [docs/scripts/lisuna/day-01/a-place-at-supper/elevenlabs.md](../../scripts/lisuna/day-01/a-place-at-supper/elevenlabs.md) | 27409 |
-| [docs/scripts/lisuna/day-01/the-cliff-watch/Esmaru_The_Cliff_Watch_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/the-cliff-watch/Esmaru_The_Cliff_Watch_Playable_Scene_and_Voice_Lines.docx) | 322533 |
+| [docs/scripts/lisuna/day-01/crawl-to-the-trees/Esmaru_Crawl_to_the_Trees_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/crawl-to-the-trees/Esmaru_Crawl_to_the_Trees_Playable_Scene_and_Voice_Lines.docx) | 178555 |
+| [docs/scripts/lisuna/day-01/crawl-to-the-trees/README.md](../../scripts/lisuna/day-01/crawl-to-the-trees/README.md) | 813 |
+| [docs/scripts/lisuna/day-01/crawl-to-the-trees/dialogue.md](../../scripts/lisuna/day-01/crawl-to-the-trees/dialogue.md) | 2683 |
+| [docs/scripts/lisuna/day-01/crawl-to-the-trees/elevenlabs.md](../../scripts/lisuna/day-01/crawl-to-the-trees/elevenlabs.md) | 4518 |
+| [docs/scripts/lisuna/day-01/follow-aulinai/Esmaru_Follow_Aulinai_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/follow-aulinai/Esmaru_Follow_Aulinai_Playable_Scene_and_Voice_Lines.docx) | 197996 |
+| [docs/scripts/lisuna/day-01/follow-aulinai/README.md](../../scripts/lisuna/day-01/follow-aulinai/README.md) | 881 |
+| [docs/scripts/lisuna/day-01/follow-aulinai/dialogue.md](../../scripts/lisuna/day-01/follow-aulinai/dialogue.md) | 1635 |
+| [docs/scripts/lisuna/day-01/follow-aulinai/elevenlabs.md](../../scripts/lisuna/day-01/follow-aulinai/elevenlabs.md) | 4115 |
+| [docs/scripts/lisuna/day-01/the-cliff-watch/Esmaru_The_Cliff_Watch_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/the-cliff-watch/Esmaru_The_Cliff_Watch_Playable_Scene_and_Voice_Lines.docx) | 322538 |
 | [docs/scripts/lisuna/day-01/the-cliff-watch/README.md](../../scripts/lisuna/day-01/the-cliff-watch/README.md) | 1217 |
 | [docs/scripts/lisuna/day-01/the-cliff-watch/dialogue.md](../../scripts/lisuna/day-01/the-cliff-watch/dialogue.md) | 2523 |
 | [docs/scripts/lisuna/day-01/the-cliff-watch/elevenlabs.md](../../scripts/lisuna/day-01/the-cliff-watch/elevenlabs.md) | 7626 |

@@ -11,4 +11,8 @@ The new ones are made by `tools/scripts/voice_script.py` from `tools/scripts/mis
 | Mission | In the game's Story list | Voices |
 |---|---|---|
 | [A Place at Supper](lisuna/day-01/a-place-at-supper/) | The birthday supper | recorded, playing |
+| [Follow Aulinai](lisuna/day-01/follow-aulinai/) | Follow Aulinai | 2 recorded, 2 to record, 3 optional |
+| [Crawl to the Trees](lisuna/day-01/crawl-to-the-trees/) | Crawl to the trees | 12 recorded, 3 to record, 1 optional |
+| [A Light to Come Home To](lisuna/day-01/a-light-to-come-home-to/) | Reach the homecoming light; Go home to Ralena | 13 to record, 3 optional |
+| [A Broken Thread](lisuna/day-01/a-broken-thread/) | Find Asha on the spring path | 5 to record, 1 optional |
 | [The Cliff Watch](lisuna/day-01/the-cliff-watch/) | Reach Ivo below the skyline | 7 to record, 4 optional |

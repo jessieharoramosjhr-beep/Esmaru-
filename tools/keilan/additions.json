@@ -145,6 +145,26 @@
     "Dara": {
       "gloss": "Dara Wren, the witness (game/story/cast.json)",
       "status": "attested"
+    },
+    "Oren": {
+      "gloss": "Oren Clay, carrier and herder (game/story/cast.json)",
+      "status": "attested"
+    },
+    "Oswin": {
+      "gloss": "Oswin Reed, the ferryman, Dara's brother, now Pale (game/story/cast.json)",
+      "status": "attested"
+    },
+    "Osi": {
+      "gloss": "what Oren calls Oswin (game/story/cast.json)",
+      "status": "attested"
+    },
+    "Willa": {
+      "gloss": "Willa Reed, keeper of the Hearth House (game/story/cast.json)",
+      "status": "attested"
+    },
+    "Lina": {
+      "gloss": "Lina Fen, the healer (game/story/cast.json)",
+      "status": "attested"
     }
   },
   "derived": {
