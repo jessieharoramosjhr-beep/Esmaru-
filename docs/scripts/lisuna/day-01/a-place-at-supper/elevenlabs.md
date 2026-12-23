@@ -17,7 +17,7 @@ All 57 were recorded on 22 December 2026. This sheet is for making a take again:
 | `lisuna_supper_01` | [innocent, mouth half full] Thay-roo tee-thool. | You ought to sit down faster. | Straight back at Ivo, no pause. Sweet voice, zero guilt. Clip it short so it lands like a slap on the hand. | Theiru tithul. | 3.5 s |
 | `lisuna_supper_02` | [caught, stalling] Hehn noo-teh? | Which one? | She knows exactly what Dara means. Stretch the first word while she thinks, then lift at the end. | Hen nute? | 2.5 s |
 | `lisuna_supper_03` | [surprised joy] Nehn tah-mee! Neh koh thoo-tah-seel-kah. | My cord! I thought I’d lost it. | A gasp first, then the two words burst out loud. The second sentence comes down softer, on a breath of relief. | Nen tami! Ne ko thutasilka. | 3.6 s |
-| `lisuna_supper_04` | [touched, hiding it in a complaint] Koh neh-hoos roh-mah-tah-mee see vahs-teel-thah. | You left that awful knot in. | Pretend to complain. Lean on “neh-hoos” (awful), then let the voice go warm on the last word. She loves that knot. | Ko nehus romatami si vastiltha. | 3.4 s |
+| `lisuna_supper_04` | [teasing] See koh neh-hoos roh-mah-tah-mee… vahs-teel-thah! | You left that awful knot in. | Pretend to complain. Lean on “neh-hoos” (awful), then let the voice go warm on the last word. She loves that knot. | Si ko nehus romatami vastiltha. | 3.4 s |
 | `lisuna_supper_05` | [laughing at the memory, warm] Ow-lee-nye koh lah-kah-rah roh-meel-thah. Neh tah koh-soo-sah nah-leel-thah. | Aulinai tied it with her teeth. I was holding her up a tree. | Telling a favorite story. Start already laughing, and let the laugh get into “lah-kah-rah” (teeth). Bright on Aulinai’s name. | Aulinai ko lakara romiltha. Ne ta kosusa naliltha. | 5.1 s |
 | `lisuna_supper_06` | [indignant, smiling] Neh-rah mah teh-moo-leel-thah. Neh Ow-lee-nye-kee noo-teh-hoo-leel-thah. | We weren’t stuck. I was waving to Aulinai. | Big fake offense on “mah” (not). Then prouder and quicker, as if this proves it. | Nera ma temuliltha. Ne Aulinaiki nutehuliltha. | 4.1 s, long |
 | `lisuna_supper_07` | [proud, explaining a secret rule] Aahn: reh-moos. Thay-roo tah-vee: roh-see, eye-koh. | One means help. Two quick ones mean it’s safe to come out. | Slow and clear, like teaching a child a rule. A small stop after “Aahn” and after “tah-vee.” The last word is soft, an invitation. The player has to remember this. | Aan: remus. Theiru tavi: rosi, aiko. | 5.0 s |
@@ -48,8 +48,8 @@ All 57 were recorded on 22 December 2026. This sheet is for making a take again:
 | `ralena_supper_05` | [soft, caught off guard] Teh. Koh voo-mohn-sehl tahn aah-thah. | There. You do that just like him. | It slips out. Small happy breath on “Teh,” then slower. By the last word she hears what she has said. | Te. Ko vumonsel tan aatha. | 3.7 s |
 | `ralena_supper_06` | [quiet, far away] Seen ah-thoh. Aahn seh-lah-sah see voo-mohn-sehl-thah, ee-loo tah-vee. | Your father. You smile on one side first. | Far away, looking at Lisuna and seeing him. Pause after “ah-thoh” (father). The rest is almost a smile. | Sin atho. Aan selasa si vumonseltha, ilu tavi. | 4.1 s, long |
 | `ralena_supper_07` | [flat, closing the subject] Tah nah-see-veh toh-leel-thah. | He left us. | Flat as a stone. No tears. Every word the same weight, then stop dead. | Ta nasive toliltha. | 2.6 s |
-| `ralena_supper_08` | [sharp, then her voice shakes] Tool-meh, Lee-soo-nah. Teh neh mah leh-nohn-thah. | Enough, Lisuna. I’m not speaking about this. | “Tool-meh” is a door slamming. Then her voice shakes on the second sentence, and she forces it quiet. | Tulme, Lisuna. Te ne ma lenontha. | 4.2 s |
-| `ralena_supper_09` | [gentle, an apology she can’t say] Koh mah-vee-sehl see-kee neh vahs-teel-thah. | I saved you the other end. | Soft. She can’t say sorry, so she says this. Small and careful, hoping it is enough. | Ko mavisel siki ne vastiltha. | Free |
+| `ralena_supper_08` | [angry] TOOL-MEH, Lee-soo-nah! [voice breaking] Neh teh… mah leh-nohn-thah. | Enough, Lisuna. I’m not speaking about this. | “Tool-meh” is a door slamming. Then her voice shakes on the second sentence, and she forces it quiet. | Tulme, Lisuna. Ne te ma lenontha. | 4.2 s |
+| `ralena_supper_09` | [softly] Neh koh mah-vee-sehl… see-kee vahs-teel-thah. | I saved you the other end. | Soft. She can’t say sorry, so she says this. Small and careful, hoping it is enough. | Ne ko mavisel siki vastiltha. | Free |
 | `ralena_supper_10` | [barely moving her lips, afraid] Lee-soo-nah. Hye koh-sah aah-neh? | Lisuna. Who’s out there? | Lips hardly move. Her name first, on a held breath. Then the question, slower and lower. Real fear. | Lisuna. Hai kosa aane? | Free |
 | `ralena_supper_11` | [sly, conspiring with her daughter] Koo-theh. Mah-vee-sehl vohl-seh. Too-thoh nah-lah. Ee-voh theh-kohn-kah. | Here. The crisp edge. Keep it low or Ivo’ll see. | Smuggling. Four tiny whispers with gaps, eyes on Ivo. Enjoying herself. | Kuthe. Mavisel volse. Tutho nala. Ivo thekonka. | 4.5 s |
 | `ralena_supper_12` | [fond, laughing under her breath] Mah-vah-thee seen thow-toh-sah aah-thah. Kye-voh noh-keel-neh? | You’ve got crumbs in your hair. How did you manage that? | Amused and fond. The laugh gets out on the question. | Mavathi sin thautosa aatha. Kaivo nokilne? | 4.5 s |
@@ -153,7 +153,7 @@ Do not make these again. They are in `game/audio/voice/ralena-ptsd/`.
 | Asha | Give me your wrist. No, the other one. | Sin nutekatu noma. Mana, ko aan. | Give your wrist. No, that one. |
 | Lisuna | My cord! I thought I’d lost it. | Nen tami! Ne ko thutasilka. | My cord! I had lost it, or so I worked out. |
 | Asha | It was in the wash. Nearly came apart in my hands. | Ne veel selvisiltha. Nen nutesa thethel kosviltha. | I washed cloth. In my hands it nearly broke. |
-| Lisuna | You left that awful knot in. | Ko nehus romatami si vastiltha. | That bad knot, you kept it. |
+| Lisuna | You left that awful knot in. | Si ko nehus romatami vastiltha. | You kept that bad knot. |
 | Asha | I tried to undo it. You should’ve seen your face. | Ne kaala thasviltha. Osi sin sisun thekiltha! | I wanted to open it. But I saw your face! |
 | Lisuna | Aulinai tied it with her teeth. I was holding her up a tree. | Aulinai ko lakara romiltha. Ne ta kosusa naliltha. | Aulinai bound it with teeth. I held her in a tree. |
 | Dara | Was that the night you two got stuck up there? | Ko humeisa sile kosusa temulilne? | That night, were you two stuck in the tree? |
@@ -177,11 +177,11 @@ Do not make these again. They are in `game/audio/voice/ralena-ptsd/`.
 | Ralena | Your father. You smile on one side first. | Sin atho. Aan selasa si vumonseltha, ilu tavi. | Your father. On one side you smile, then two. |
 | Lisuna | I try to picture him, but I always get your face. | Ne tan sisun losinthutha, osi nerethu sin sisun theketha. | I dream his face, but always I see your face. |
 | Lisuna | What did my father look like, Mama? | Inu, nen athon sisun kaivo aane? | Mother, how is my father’s face? |
-| Ralena | Enough, Lisuna. I’m not speaking about this. | Tulme, Lisuna. Te ne ma lenontha. | Close it, Lisuna. This I will not speak. |
+| Ralena | Enough, Lisuna. I’m not speaking about this. | Tulme, Lisuna. Ne te ma lenontha. | Close it, Lisuna. I will not speak this. |
 | Ralena | He left us. | Ta nasive toliltha. | He went from us. I saw it. |
 | Lisuna | Yes, Mama. | Ena, inu. | Yes, Mother. |
 | Lisuna | You never tell me anything. | Si neki eto lenutha. | You never speak to me, I see it. |
-| Ralena | I saved you the other end. | Ko mavisel siki ne vastiltha. | That bread-end I kept for you. |
+| Ralena | I saved you the other end. | Ne ko mavisel siki vastiltha. | I kept that bread-end for you. |
 | Lisuna | Aulinai’ll make me hold them up side by side. | Aulinai lenonka: tavi kesamolu nala, theke! | Aulinai will say, I reckon: hold the two pieces, look! |
 | Lisuna | Mama, here. Sit with me a little longer. | Inu, kuthe. Thinlis ne muvi tithul. | Mother, take. Sit with me a little. |
 | Ralena | Lisuna. Who’s out there? | Lisuna. Hai kosa aane? | Lisuna. Who is there? |

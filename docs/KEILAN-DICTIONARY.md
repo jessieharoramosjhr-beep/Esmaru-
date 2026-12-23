@@ -41,7 +41,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | kuthilsen | take + past + I was told | Venatamo nen selenli kuthilsen. |
 | lakara | tooth + with, by | Aulinai ko lakara romiltha. |
 | lenonka | say, speak + future + I worked it out | Tasin noma, ta lenonka. |
-| lenontha | say, speak + future + I saw it myself | Te ne ma lenontha. |
+| lenontha | say, speak + future + I saw it myself | Ne te ma lenontha. |
 | lenutha | say, speak + I saw it myself | Si neki eto lenutha. |
 | losinthutha | dream + I saw it myself | Ne tan sisun losinthutha, osi nerethu sin sisun theketha. |
 | lotunki | back + toward | Ta lotunki nerethu thekiltha: Si evalne? |

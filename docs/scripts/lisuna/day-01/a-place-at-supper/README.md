@@ -35,8 +35,8 @@ Suggestions from reading the code and measuring the files. Nothing here has been
 1. **Where a line starts.** `say(id, line, duration)` in 055zzzk is the one door for the scripted lines, the optional talk,
    the bowl and the answers to Ralena. Key the takes by the English line (each is unique). [dialogue.md](dialogue.md) has the pairs.
 2. **Hold each caption for its take.** `until` comes from the length of the English. Use the file's length when there is a
-   take, or the words vanish and the mouth stops before the voice does. Sixteen takes outlast their caption today:
-   ivo 02, 05, 06; asha 03, 04, 06, 08; lisuna 05, 06, 11; ralena 03, 06, 07, 11, 12; dara 07.
+   take, or the words vanish and the mouth stops before the voice does. Eighteen takes outlast their caption today:
+   ivo 02, 05, 06; asha 03, 04, 06, 08; lisuna 04, 05, 06, 11; ralena 03, 06, 07, 08, 11, 12; dara 07.
 3. **Two takes run into the next line.** Ivo 02 (cue at 9 s) ends 1.8 s after Lisuna's cue at 14 s. Asha 03 (56 s) ends 0.14 s
    after Lisuna's cue at 62 s. Moving those two Lisuna cues to about 16 s and 62.5 s clears both and still ends before the
    following line. The other scripted takes fit.
@@ -72,17 +72,11 @@ Flagged from measurements only. Jessie has not said whether she will redo them; 
 - `asha_supper_05`, "Leave that one": much quieter than her others.
 - `ivo_supper_02`, "I cut eight…": a 1.6 s pause in the middle. It may be the joke.
 
-## Three lines with the words in the wrong order
+## Three takes replaced
 
-Found by the sentence check on 22 December, after recording. By the Language Brief the doer comes first, so these say something
-else. Jessie is recording them again under the same file names (22 Dec). Use the corrected Keilan; do not treat the old order as a rule. Details:
-[KEILAN-CHECKER.md](../../../../KEILAN-CHECKER.md).
-
-| File | Recorded | By the brief it says | Should be |
-|---|---|---|---|
-| `lisuna_supper_04` | Ko nehus romatami si vastiltha. | That awful knot kept you. | Si ko nehus romatami vastiltha. |
-| `ralena_supper_08` | Te ne ma lenontha. | This will not speak me. | Ne te ma lenontha. |
-| `ralena_supper_09` | Ko mavisel siki ne vastiltha. | That bread end kept me for you. | Ne ko mavisel siki vastiltha. |
+`lisuna_supper_04`, `ralena_supper_08` and `ralena_supper_09` were recorded again on 22 December, because the first takes had the words in
+the wrong order. The files, the script and the sheets all hold the new ones. All 57 lines now pass the sentence check
+([KEILAN-CHECKER.md](../../../../KEILAN-CHECKER.md)).
 
 ## New Keilan words
 

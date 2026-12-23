@@ -87,7 +87,7 @@
 | [game/audio/voice/ivo/ivo_supper_05.mp3](../../../game/audio/voice/ivo/ivo_supper_05.mp3) | 91751 |
 | [game/audio/voice/ivo/ivo_supper_06.mp3](../../../game/audio/voice/ivo/ivo_supper_06.mp3) | 96767 |
 | [game/audio/voice/ivo/ivo_supper_07.mp3](../../../game/audio/voice/ivo/ivo_supper_07.mp3) | 77541 |
-| [game/audio/voice/lisuna/CREDITS.md](../../../game/audio/voice/lisuna/CREDITS.md) | 9105 |
+| [game/audio/voice/lisuna/CREDITS.md](../../../game/audio/voice/lisuna/CREDITS.md) | 9199 |
 | [game/audio/voice/lisuna/lisuna_angry_bastard_01.mp3](../../../game/audio/voice/lisuna/lisuna_angry_bastard_01.mp3) | 48283 |
 | [game/audio/voice/lisuna/lisuna_angry_fuckyou_01.mp3](../../../game/audio/voice/lisuna/lisuna_angry_fuckyou_01.mp3) | 44522 |
 | [game/audio/voice/lisuna/lisuna_combat_angry_01.mp3](../../../game/audio/voice/lisuna/lisuna_combat_angry_01.mp3) | 39506 |
@@ -121,7 +121,7 @@
 | [game/audio/voice/lisuna/lisuna_supper_01.mp3](../../../game/audio/voice/lisuna/lisuna_supper_01.mp3) | 49537 |
 | [game/audio/voice/lisuna/lisuna_supper_02.mp3](../../../game/audio/voice/lisuna/lisuna_supper_02.mp3) | 53299 |
 | [game/audio/voice/lisuna/lisuna_supper_03.mp3](../../../game/audio/voice/lisuna/lisuna_supper_03.mp3) | 68763 |
-| [game/audio/voice/lisuna/lisuna_supper_04.mp3](../../../game/audio/voice/lisuna/lisuna_supper_04.mp3) | 65002 |
+| [game/audio/voice/lisuna/lisuna_supper_04.mp3](../../../game/audio/voice/lisuna/lisuna_supper_04.mp3) | 82974 |
 | [game/audio/voice/lisuna/lisuna_supper_05.mp3](../../../game/audio/voice/lisuna/lisuna_supper_05.mp3) | 112231 |
 | [game/audio/voice/lisuna/lisuna_supper_06.mp3](../../../game/audio/voice/lisuna/lisuna_supper_06.mp3) | 115993 |
 | [game/audio/voice/lisuna/lisuna_supper_07.mp3](../../../game/audio/voice/lisuna/lisuna_supper_07.mp3) | 85482 |
@@ -152,7 +152,7 @@
 | [game/audio/voice/ralena-ptsd/11-ralena-struggle.mp3](../../../game/audio/voice/ralena-ptsd/11-ralena-struggle.mp3) | 138981 |
 | [game/audio/voice/ralena-ptsd/12-ralena-give-in.mp3](../../../game/audio/voice/ralena-ptsd/12-ralena-give-in.mp3) | 78794 |
 | [game/audio/voice/ralena-ptsd/13-avela-laugh.mp3](../../../game/audio/voice/ralena-ptsd/13-avela-laugh.mp3) | 73779 |
-| [game/audio/voice/ralena-ptsd/README.md](../../../game/audio/voice/ralena-ptsd/README.md) | 5274 |
+| [game/audio/voice/ralena-ptsd/README.md](../../../game/audio/voice/ralena-ptsd/README.md) | 5331 |
 | [game/audio/voice/ralena-ptsd/ralena_breath_after_01.mp3](../../../game/audio/voice/ralena-ptsd/ralena_breath_after_01.mp3) | 76287 |
 | [game/audio/voice/ralena-ptsd/ralena_supper_01.mp3](../../../game/audio/voice/ralena-ptsd/ralena_supper_01.mp3) | 66256 |
 | [game/audio/voice/ralena-ptsd/ralena_supper_02.mp3](../../../game/audio/voice/ralena-ptsd/ralena_supper_02.mp3) | 84228 |
@@ -161,8 +161,8 @@
 | [game/audio/voice/ralena-ptsd/ralena_supper_05.mp3](../../../game/audio/voice/ralena-ptsd/ralena_supper_05.mp3) | 81720 |
 | [game/audio/voice/ralena-ptsd/ralena_supper_06.mp3](../../../game/audio/voice/ralena-ptsd/ralena_supper_06.mp3) | 104708 |
 | [game/audio/voice/ralena-ptsd/ralena_supper_07.mp3](../../../game/audio/voice/ralena-ptsd/ralena_supper_07.mp3) | 73779 |
-| [game/audio/voice/ralena-ptsd/ralena_supper_08.mp3](../../../game/audio/voice/ralena-ptsd/ralena_supper_08.mp3) | 75033 |
-| [game/audio/voice/ralena-ptsd/ralena_supper_09.mp3](../../../game/audio/voice/ralena-ptsd/ralena_supper_09.mp3) | 67510 |
+| [game/audio/voice/ralena-ptsd/ralena_supper_08.mp3](../../../game/audio/voice/ralena-ptsd/ralena_supper_08.mp3) | 93005 |
+| [game/audio/voice/ralena-ptsd/ralena_supper_09.mp3](../../../game/audio/voice/ralena-ptsd/ralena_supper_09.mp3) | 71271 |
 | [game/audio/voice/ralena-ptsd/ralena_supper_10.mp3](../../../game/audio/voice/ralena-ptsd/ralena_supper_10.mp3) | 67510 |
 | [game/audio/voice/ralena-ptsd/ralena_supper_11.mp3](../../../game/audio/voice/ralena-ptsd/ralena_supper_11.mp3) | 121426 |
 | [game/audio/voice/ralena-ptsd/ralena_supper_12.mp3](../../../game/audio/voice/ralena-ptsd/ralena_supper_12.mp3) | 99274 |

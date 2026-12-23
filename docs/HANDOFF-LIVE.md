@@ -60,8 +60,8 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - `extract.py` was broken and is fixed; the word list grew by 87 roots the briefs and the game already had, each with a kind.
 - Tests: `node tests/keilan-sentences.cjs` (136 canon sentences, 23 broken on purpose) and `node tests/keilan-check.cjs` pass. No game
   code changed, so no game tests were run.
-- Coming from Jessie: new takes of `lisuna_supper_04`, `ralena_supper_08` and `ralena_supper_09` (word order; see the supper README).
-  Until they arrive the files in the repo are the old ones. The word ensukeske (stupid) is approved, for The Sisters.
+- The three supper lines it found (`lisuna_supper_04`, `ralena_supper_08`, `ralena_supper_09`) were recorded again by Jessie the same day and are
+  replaced in the repo. All 57 supper lines pass. The word ensukeske (stupid) is approved, for The Sisters.
 
 ## The birthday supper's voices, 22 Dec: ALL RECORDED, NOT WIRED, READY FOR AN AGENT
 - Start here: `docs/scripts/lisuna/day-01/a-place-at-supper/README.md`. It has the script, a sheet matching all 57 takes to

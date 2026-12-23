@@ -107,8 +107,9 @@ Writing `hula` + `-il-` + `-ruu` gives `hulilruu`, which breaks the rule that l 
 
 The sentence check, first run (22 Dec):
 
-- **The birthday supper, recorded:** three lines put the thing before the doer, so by the brief they say something else.
-  | File | Recorded | Says | Should be |
+- **The birthday supper, recorded:** three lines put the thing before the doer, so by the brief they said something else. **Fixed:** recorded
+  again the same day under the same names.
+  | File | First take | Said | Now |
   |---|---|---|---|
   | `lisuna_supper_04` | Ko nehus romatami si vastiltha. | That awful knot kept you. | Si ko nehus romatami vastiltha. |
   | `ralena_supper_08` | Tulme, Lisuna. Te ne ma lenontha. | This will not speak me. | Tulme, Lisuna. Ne te ma lenontha. |
@@ -116,5 +117,4 @@ The sentence check, first run (22 Dec):
 - **The opening film, recorded:** `lisuna_opening_07a` has "Olmeli" (moons), but -li is only for people and animals: "Olme olsu
   ethonluu ta thutasilka." `lisuna_opening_03a` puts "husuha ilmilmatavi" (fifty years) after the verb. Both are still understood.
 - **The game's captions:** "Kastila ulultha" (041) is spelled outside the rule; ulu + -il- + -tha is "uliltha".
-- Jessie, 22 Dec: the three supper lines will be recorded again, so the doer comes first stays the rule. The two opening-film lines
-  are left as they are.
+- So the doer comes first stays the rule. The two opening-film lines are left as they are.

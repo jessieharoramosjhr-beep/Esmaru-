@@ -40,7 +40,9 @@ Keilan; the English is the game's own caption. **Not wired yet: the game does no
 Some words are new, made for this scene and in the dictionary (`tools/keilan`) since 22 Dec: vumonsel (smile), mavisel (bread end), mavathi (crumb).
 
 When wiring: no take's voice runs into the next line. Take 07 (3.55 s) meets the whisper at 233.15 s with its silent tail only
-(the voice ends at 2.99 s). Captions for 03, 06, 07, 11 and 12 end before the voice does, so hold them for the length of the take.
+(the voice ends at 2.99 s). Captions for 03, 06, 07, 08, 11 and 12 end before the voice does, so hold them for the length of the take.
+
+08 and 09 were recorded again the same day to put the words in the right order.
 
 | File | Length | Caption | Keilan | ElevenLabs input |
 |---|---|---|---|---|
@@ -51,8 +53,8 @@ When wiring: no take's voice runs into the next line. Take 07 (3.55 s) meets the
 | `ralena_supper_05.mp3` | 4.05 s | There. You do that just like him. | Te. Ko vumonsel tan aatha. | [soft, caught off guard] Teh. Koh voo-mohn-sehl tahn aah-thah. |
 | `ralena_supper_06.mp3` | 5.49 s | Your father. You smile on one side first. | Sin atho. Aan selasa si vumonseltha, ilu tavi. | [quiet, far away] Seen ah-thoh. Aahn seh-lah-sah see voo-mohn-sehl-thah, ee-loo tah-vee. |
 | `ralena_supper_07.mp3` | 3.55 s | He left us. | Ta nasive toliltha. | [flat, closing the subject] Tah nah-see-veh toh-leel-thah. |
-| `ralena_supper_08.mp3` | 3.63 s | Enough, Lisuna. I’m not speaking about this. | Tulme, Lisuna. Te ne ma lenontha. | [sharp, then her voice shakes] Tool-meh, Lee-soo-nah. Teh neh mah leh-nohn-thah. |
-| `ralena_supper_09.mp3` | 3.16 s | I saved you the other end. | Ko mavisel siki ne vastiltha. | [gentle, an apology she can’t say] Koh mah-vee-sehl see-kee neh vahs-teel-thah. |
+| `ralena_supper_08.mp3` | 4.75 s | Enough, Lisuna. I’m not speaking about this. | Tulme, Lisuna. Ne te ma lenontha. | [angry] TOOL-MEH, Lee-soo-nah! [voice breaking] Neh teh… mah leh-nohn-thah. |
+| `ralena_supper_09.mp3` | 3.40 s | I saved you the other end. | Ne ko mavisel siki vastiltha. | [softly] Neh koh mah-vee-sehl… see-kee vahs-teel-thah. |
 | `ralena_supper_10.mp3` | 3.16 s | Lisuna. Who’s out there? | Lisuna. Hai kosa aane? | [barely moving her lips, afraid] Lee-soo-nah. Hye koh-sah aah-neh? |
 | `ralena_supper_11.mp3` | 6.53 s | Here. The crisp edge. Keep it low or Ivo’ll see. | Kuthe. Mavisel volse. Tutho nala. Ivo thekonka. | [sly, conspiring with her daughter] Koo-theh. Mah-vee-sehl vohl-seh. Too-thoh nah-lah. Ee-voh theh-kohn-kah. |
 | `ralena_supper_12.mp3` | 5.15 s | You’ve got crumbs in your hair. How did you manage that? | Mavathi sin thautosa aatha. Kaivo nokilne? | [fond, laughing under her breath] Mah-vah-thee seen thow-toh-sah aah-thah. Kye-voh noh-keel-neh? |

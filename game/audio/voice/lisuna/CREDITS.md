@@ -94,15 +94,17 @@ Some words are new, made for this scene and in the dictionary (`tools/keilan`) s
 nutehula (wave), mavisel (bread end), kesamolu (piece), kosunute (branch).
 
 When wiring: take 06 (6.19 s) runs past Dara's line at 91 s by its silent tail only (the voice ends at 5.93 s), and take 12
-(4.28 s) meets the silence at 219.25 s the same way (voice ends at 3.96 s). Captions for 05, 06 and 11 end before the voice
+(4.28 s) meets the silence at 219.25 s the same way (voice ends at 3.96 s). Captions for 04, 05, 06 and 11 end before the voice
 does, so hold them for the length of the take.
+
+04 was recorded again the same day to put the words in the right order (the first take said the knot kept her).
 
 | File | Length | Caption | Keilan | ElevenLabs input |
 |---|---|---|---|---|
 | lisuna_supper_01.mp3 | 2.04 s | You ought to sit down faster. | Theiru tithul. | [innocent, mouth half full] Thay-roo tee-thool. |
 | lisuna_supper_02.mp3 | 2.27 s | Which one? | Hen nute? | [caught, stalling] Hehn noo-teh? |
 | lisuna_supper_03.mp3 | 3.24 s | My cord! I thought I’d lost it. | Nen tami! Ne ko thutasilka. | [surprised joy] Nehn tah-mee! Neh koh thoo-tah-seel-kah. |
-| lisuna_supper_04.mp3 | 3.00 s | You left that awful knot in. | Ko nehus romatami si vastiltha. | [touched, hiding it in a complaint] Koh neh-hoos roh-mah-tah-mee see vahs-teel-thah. |
+| lisuna_supper_04.mp3 | 4.13 s | You left that awful knot in. | Si ko nehus romatami vastiltha. | [teasing] See koh neh-hoos roh-mah-tah-mee… vahs-teel-thah! |
 | lisuna_supper_05.mp3 | 5.96 s | Aulinai tied it with her teeth. I was holding her up a tree. | Aulinai ko lakara romiltha. Ne ta kosusa naliltha. | [laughing at the memory, warm] Ow-lee-nye koh lah-kah-rah roh-meel-thah. Neh tah koh-soo-sah nah-leel-thah. |
 | lisuna_supper_06.mp3 | 6.19 s | We weren’t stuck. I was waving to Aulinai. | Nera ma temuliltha. Ne Aulinaiki nutehuliltha. | [indignant, smiling] Neh-rah mah teh-moo-leel-thah. Neh Ow-lee-nye-kee noo-teh-hoo-leel-thah. |
 | lisuna_supper_07.mp3 | 4.28 s | One means help. Two quick ones mean it’s safe to come out. | Aan: remus. Theiru tavi: rosi, aiko. | [proud, explaining a secret rule] Aahn: reh-moos. Thay-roo tah-vee: roh-see, eye-koh. |

@@ -55,6 +55,12 @@ test('sentences broken on purpose are caught: ' + BROKEN.length, () => {
     assert.strictEqual(r.verdict, want, k + ' was ' + r.verdict); assert.ok(why.test(said), k + ' gave another reason: ' + said);
   }
 });
+test('every recorded supper line passes', () => {
+  const md = fs.readFileSync(path.join(root, 'docs/scripts/lisuna/day-01/a-place-at-supper/dialogue.md'), 'utf8');
+  const rows = md.split('\n').filter(l => /_supper_\d+\.mp3/.test(l)).map(l => l.split('|').map(x => x.trim()));
+  assert.strictEqual(rows.length, 56);
+  assert.deepStrictEqual(rows.map(r => grammar.line(r[5], r[6])).filter(r => r.verdict === 'WRONG' || r.verdict === "CAN'T TELL").map(r => r.keilan), []);
+});
 test('the mended sentences are right', () => {
   for (const l of ['Ne ela thekiltha. | I saw water.', 'Hen thekilne? | What did you see?', 'Tamo ensu aatha. | The house is empty.', 'Ne ela ma ithetha. | I do not drink water.', 'Kastila humeisa aikonka. | The Castilians will come tonight.',
     'Ne tamoki tolontha. | I will go home.', 'Si ko romatami vastiltha. | You kept that knot.', 'Ne te ma lenontha. | I’m not speaking about this.']) assert.strictEqual(checkSentences(l)[0].verdict, 'RIGHT', l);
