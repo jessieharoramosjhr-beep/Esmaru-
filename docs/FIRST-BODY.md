@@ -24,6 +24,7 @@ First person now shows the same body:
 | Tired sway | Standing still while blown | Drifts slowly side to side (up to about 1.6 cm) and fore and aft, at two slow rates near 0.3 and 0.2 Hz |
 | Head rush | Empty or weak: getting up from a crouch, or setting off at a run after standing more than 4 s | Dips and wobbles for 1.5 s. At most once every 25 s |
 | Shaking legs | Weak, climbing | A fine shake in the step |
+| Breathing, heard | Blown (exertion over about a fifth), running or standing | One recorded breath with each breath of the view, as the out-breath begins; louder the harder she is blown |
 
 Weak from hunger, the same run tires her more: her exertion counts 1.25 times when empty and 1.6 times when weak, so
 she breathes and sways more after the same run. This matches 055zzzx, where weak drops her stamina ceiling to 65.
@@ -63,8 +64,9 @@ sway of a fasting teenager after exercise. The game's amplitudes are judged by e
 
 ## Rules kept
 - It only acts for Lisuna's first-person view in her island act (`a.who === 'Lisuna'` in 055zzzb's `eyes()`).
-- It does nothing with Reduce Motion on (`S.reduce`).
-- A few multiplies a frame and no allocation.
+- The motion is off with Reduce Motion on (`S.reduce`). The breathing still plays (it is sound, not motion).
+- A few multiplies a frame and no allocation; one buffer source per breath heard (about once a second).
+- The breaths hold off for 4.5 s while her recorded catch of breath (AFTER16's `combat_recover`) plays.
 - No new save fields: it reads AFTER16 and the open-day save's `body16`.
 
 ## Test
@@ -83,12 +85,21 @@ Result, 23 Dec (seed 905357006): PASS, no page errors.
 - After the run: exertion 1 (weak), breath up to 1.1 cm, sway up to 2.2 cm.
 - Up from a crouch: head rush 2.
 - Fed: no rush.
+- Breathing heard: none while rested; 7 breaths by the time she stood blown, 27 over the whole test; the clip loaded.
 - The climbing shake appeared during the run (0.4 cm) but the test does not assert it.
 
 Screenshots (looked at): `qa/lisuna-cinema/sway-rush.png` (the view dipped while setting off) and
 `qa/lisuna-cinema/sway-blown.png` (standing blown, looking out over the slope to the sea). A still cannot show the
 motion; the traces are the evidence.
 
+## The breathing sound
+`game/audio/sfx/breath_blown.mp3` comes from "Female Breathing Heavily (2)" by OwlStorm, freesound 151215, CC0. It is
+mono, high-passed at 90 Hz and normalized to -20 LUFS.
+- It holds five breaths at 0.08, 0.90, 1.73, 2.52 and 3.37 s. Each is about 0.8 s: the out-breath, then the in-breath.
+- The game plays one at a time and never the same one twice running.
+- It is breath with little voice, so it does not stand in for her ElevenLabs voice.
+- [G] The recording breathes at about 1.2 breaths a second. The view's breath runs at up to 0.75 a second (AFTER16), so
+  there is a short pause after each in-breath. Only one breath plays per cycle, so they never overlap.
+
 ## Not built
-- No breath sound in first person beyond AFTER16's one recorded catch of breath (`combat_recover`). A looped panting
-  clip of Lisuna would help. It is listed in `docs/VOICE-LINES-WANTED.md`.
+- A take of Lisuna's own voice panting would replace the recording. It is listed in `docs/VOICE-LINES-WANTED.md` §4.

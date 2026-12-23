@@ -715,6 +715,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await ev('(AFTER16.exert=0,HH.firstBody16.reset(),1)');await page.waitForTimeout(5000);
         let f=await Ft();console.log('rested',JSON.stringify(f));
         assert.equal(f.err,'');assert.ok(f.maxBreath<.0005&&f.maxSway<.001,'rested and weak, the view is still');
+        assert.equal(f.heard,0,'rested, no breathing heard');
         const r0=f.rushes;
         await ev('(P.stam=65,1)');await pad.axis(page,1,-1);await page.waitForTimeout(900);
         f=await Ft();console.log('setting off',JSON.stringify(f));
@@ -730,6 +731,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         f=await Ft();console.log('blown, standing',JSON.stringify(f));
         assert.ok(f.maxBreath>.003,'blown: the view rises and falls with each breath');
         assert.ok(f.maxSway>.004,'tired: the view sways while she gets her breath back');
+        assert.equal(f.sound,'ok','the breaths loaded');assert.ok(f.heard>=2,'blown: her breathing is heard, a breath at a time');
         await shot('sway-blown');
         // The rush rests 25 s between. Then down (B) and up (B): the ground tilts again.
         await page.waitForTimeout(12000);

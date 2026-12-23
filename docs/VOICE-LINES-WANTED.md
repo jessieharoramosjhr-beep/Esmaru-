@@ -49,8 +49,9 @@ A Castilian woman has captions only until a Castilian take exists; the Castilian
 lines with children or a mother, as that doc says).
 
 ## 4. Lisuna out of breath, in first person (055zzzzr, docs/FIRST-BODY.md)
-The view already rises and falls with her breath after a run. A take of her breathing would let you hear it too. Until it
-exists, only her one catch of breath (`lisuna_combat_recover_01`) plays, once a run.
+The view already rises and falls with her breath after a run, and you hear a breath with each one. For now the breaths
+come from a free recording of a woman breathing hard (`audio/sfx/breath_blown.mp3`). A take of Lisuna's own voice
+would replace it.
 
 | File | Text to paste |
 |---|---|

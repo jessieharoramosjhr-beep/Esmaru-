@@ -12,7 +12,7 @@
         ],
         [
           "What you feel",
-          "After a hard run, standing, the view rises and falls with each breath and sways slowly while she gets her breath back. Empty or weak from hunger, standing up from a crouch or setting off after standing a while, the ground tilts for a moment. Weak and climbing, her step shakes."
+          "After a hard run, standing, the view rises and falls with each breath and sways slowly while she gets her breath back. Empty or weak from hunger, standing up from a crouch or setting off after standing a while, the ground tilts for a moment. Weak and climbing, her step shakes. While she is blown you hear her breathe, one breath with each breath of the view."
         ],
         [
           "Hunger and effort",
@@ -20,7 +20,7 @@
         ],
         [
           "Still to come",
-          "A recorded take of Lisuna panting (asked for in the voice list). Reduce Motion turns all of this off."
+          "A take of Lisuna's own voice panting, to replace the free recording now used (asked for in the voice list). Reduce Motion turns the motion off; the breathing still plays."
         ]
       ],
       "closing": "Design and research: docs/FIRST-BODY.md."
@@ -39,7 +39,7 @@
       "sections": [
         [
           "Running",
-          "Sprinting builds her exertion. Stop after a long run and the view breathes and sways until she recovers."
+          "Sprinting builds her exertion. While she is blown you hear her breathe. Stop after a long run and the view breathes and sways until she recovers."
         ],
         [
           "Hunger",
@@ -47,7 +47,7 @@
         ],
         [
           "Settings",
-          "Reduce Motion turns the first-person sway and breath off."
+          "Reduce Motion turns the first-person sway and breath motion off. The breathing sound still plays."
         ]
       ]
     },
@@ -65,7 +65,7 @@
       "sections": [
         [
           "Breath",
-          "Wanted: a take of Lisuna panting after a hard run and a weak, dizzy breath on standing (docs/VOICE-LINES-WANTED.md section 4). Until then only her one recorded catch of breath plays."
+          "Her breathing is now heard: one breath per breath of the view, louder the harder she is blown, from a free CC0 recording (OwlStorm, freesound 151215). Wanted: a take of Lisuna's own voice panting and a weak, dizzy breath on standing (docs/VOICE-LINES-WANTED.md section 4) to replace it."
         ]
       ]
     },
@@ -78,11 +78,11 @@
         ],
         [
           "Rules",
-          "No allocation, no new save fields, Lisuna only, off with Reduce Motion."
+          "No allocation per frame (one buffer source per breath heard), no new save fields, Lisuna only, motion off with Reduce Motion."
         ],
         [
           "Test",
-          "PART=sway in tests/lisuna-cinema-play.cjs, seed 905357006, on the virtual Xbox pad: still at rest, the head rush on setting off and rising, breath and sway after the run, no rush once fed. PASS, no page errors."
+          "PART=sway in tests/lisuna-cinema-play.cjs, seed 905357006, on the virtual Xbox pad: still at rest, the head rush on setting off and rising, breath and sway after the run, no rush once fed. PASS, no page errors. 27 breaths heard over the run, none while she rested."
         ],
         [
           "Note",

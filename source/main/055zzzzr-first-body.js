@@ -8,6 +8,10 @@
    - Head rush: empty or weak, getting up from a crouch or setting off after standing a while, the view dips and wobbles
      for a second and a half ("The ground tilts when I stand up too fast", 055zzzx). At most once in 25 s.
    - Shaking legs: weak, climbing, a fine shake in the step ("My legs shake on the slope", 055zzzx).
+   - Her breathing, heard: while she is blown, one recorded breath plays with each breath of the view (the out-breath as
+     the view sinks), louder the harder she is blown, running or standing. It holds off while her recorded catch of
+     breath (AFTER16's combat_recover) plays. audio/sfx/breath_blown.mp3: OwlStorm, "Female Breathing Heavily (2)",
+     freesound 151215, CC0; five breaths, one at a time, never the same twice running.
    Hunger on its own does not make her sway while she stands rested: in healthy young adults lower blood glucose did not
    increase quiet-standing sway (NIOSH 2020). It shows as the head rush and the shaking legs, and in how fast she tires.
    Why: Jessie approved "her body in first person (sway and breath when tired or hungry)" (22 Dec, the first three days,
@@ -19,10 +23,14 @@
    How: step() keeps the body state on the game's logic (the open days' tick, 055zzzp, every frame; and from apply when
    other legs draw her view). 055zzzb's eyes() builds her first-person lens each frame and calls apply(lens, actor) last,
    which only adds the offsets step() worked out. Only for Lisuna in her island act. A few multiplies a frame, no
-   allocation; off with Reduce Motion (S.reduce). */
+   allocation (one buffer source per breath heard, about once a second); the motion is off with Reduce Motion (S.reduce),
+   the breathing is not. */
 HH.firstBody16=(()=>{
   const M={on:true,breathY:0,breathP:0,swayX:0,swayZ:0,rushY:0,rushP:0,rush:0,rushes:0,shake:0,stage:'',exert:0,steps:0,applied:0,
-    maxBreath:0,maxSway:0,maxShake:0,err:''};
+    maxBreath:0,maxSway:0,maxShake:0,heard:0,sound:'',err:''};
+  // The five breaths in breath_blown.mp3: start and length in seconds (out-breath first, then the in-breath).
+  const BREATHS=[[.08,.82],[.9,.83],[1.73,.79],[2.52,.85],[3.37,.88]];
+  let buf=null,loading=false,out=null,lastPhase=0,lastBreath=-1,caught=false,holdTill=0;
   let last=0,t=0,still=0,setOff=0,wasLow=false,rushAt=-1e9,rushT=0,lastY=null,climb=0;
   // [G] Weak work tires her sooner (055zzzx: her stamina ceiling falls to 65 when weak): the same run reads as more.
   const WEIGHT={'':1,hungry:1,empty:1.25,weak:1.6};
@@ -37,7 +45,7 @@ HH.firstBody16=(()=>{
     const now=performance.now();
     if(now-last<4)return;
     const dt=Math.min(.1,(now-last)/1000);last=now;
-    if(!M.on||typeof S!=='undefined'&&S.reduce||!her()){clear();lastY=null;return}
+    if(!M.on||!her()){clear();lastY=null;return}
     try{
       t+=dt;M.steps++;
       const A=typeof AFTER16!=='undefined'?AFTER16:null;
@@ -68,10 +76,38 @@ HH.firstBody16=(()=>{
       const dy=lastY===null?0:P.y-lastY;lastY=P.y;
       climb=Math.max(0,climb*Math.exp(-dt/.6)+(moving&&dy>0&&dy<.5?dy*8:0));
       M.shake=st==='weak'?Math.min(1,climb)*.004*Math.sin(t*41)*Math.sin(t*7.3):0;
+      hear(A,exert,now);
       if(Math.abs(M.breathY)>M.maxBreath)M.maxBreath=Math.abs(M.breathY);
       if(Math.abs(M.swayX)>M.maxSway)M.maxSway=Math.abs(M.swayX);
       if(Math.abs(M.shake)>M.maxShake)M.maxShake=Math.abs(M.shake);
     }catch(err){M.err=String(err&&err.stack||err).slice(0,300);clear()}
+  }
+  // Her breathing, heard: a breath each time AFTER16's breath turns to the out-breath (its phase passes pi).
+  function hear(A,exert,now){
+    if(!A)return;
+    const ph=A.breath,turned=lastPhase<Math.PI&&ph>=Math.PI;lastPhase=ph;
+    // Her recorded catch of breath (about 4 s) speaks for itself: hold the breaths while it plays.
+    if(A.caught&&!caught)holdTill=now+4500;
+    caught=!!A.caught;
+    if(exert<.22||document.hidden||typeof S!=='undefined'&&(!S.volume||S.sfx===false))return;
+    if(!buf){load();return}
+    if(!turned||now<holdTill||typeof AC==='undefined'||!AC||typeof master==='undefined'||!master)return;
+    try{
+      if(!out){out=AC.createGain();out.connect(master)}
+      let k=Math.floor(Math.random()*BREATHS.length);if(k===lastBreath)k=(k+1)%BREATHS.length;lastBreath=k;
+      const src=AC.createBufferSource();src.buffer=buf;src.connect(out);
+      out.gain.value=.5*Math.min(1,(exert-.2)/.7);
+      src.onended=()=>src.disconnect();
+      src.start(0,BREATHS[k][0],BREATHS[k][1]);
+      M.heard++;
+    }catch(err){M.sound=String(err.message||err)}
+  }
+  function load(){
+    if(loading)return;loading=true;
+    try{audioInit()}catch(_){}
+    if(typeof AC==='undefined'||!AC||typeof fetch!=='function'){loading=false;return}
+    fetch('audio/sfx/breath_blown.mp3').then(r=>{if(!r.ok)throw Error(String(r.status));return r.arrayBuffer()})
+      .then(b=>AC.decodeAudioData(b)).then(b=>{buf=b;M.sound='ok'}).catch(e=>{M.sound=String(e.message||e)}).finally(()=>{if(!buf)setTimeout(()=>loading=false,10000)});
   }
   // Last in 055zzzb's eyes(): add the body to her first-person lens. x is to her right, z ahead of her.
   function apply(lens,a){
@@ -85,7 +121,7 @@ HH.firstBody16=(()=>{
     M.applied++;
   }
   function trace(){return {on:M.on,stage:M.stage,exert:+M.exert.toFixed(3),breathY:+M.breathY.toFixed(4),swayX:+M.swayX.toFixed(4),
-    maxBreath:+M.maxBreath.toFixed(4),maxSway:+M.maxSway.toFixed(4),maxShake:+M.maxShake.toFixed(4),rush:M.rush,rushes:M.rushes,shake:+M.shake.toFixed(4),steps:M.steps,applied:M.applied,err:M.err}}
+    maxBreath:+M.maxBreath.toFixed(4),maxSway:+M.maxSway.toFixed(4),maxShake:+M.maxShake.toFixed(4),rush:M.rush,rushes:M.rushes,shake:+M.shake.toFixed(4),heard:M.heard,sound:M.sound,steps:M.steps,applied:M.applied,err:M.err}}
   function reset(){M.maxBreath=M.maxSway=M.maxShake=0}
   return {M,step,apply,trace,reset};
 })();
