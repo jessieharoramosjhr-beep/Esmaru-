@@ -55,6 +55,10 @@ playing as Mateo or male heir".
   the forearm at the wrist, so ropes, bracelets and held things moved up with it.
 - Lisuna's joint moved up 4 cm. Mateo's moved to the narrowest part of his mesh.
 
+## Tests
+- `tests/hands.cjs` (about a minute): the character lab. `PART=pad`: first person on the virtual Xbox controller. Pictures: `qa/hands/`.
+- It checks that skin shows in every picture: a shader fault once left Mateo undrawn while every number still looked right.
+
 ## Gaps
 - No source was found for the timings of gesture phases, for wrist-to-finger angles, or for how veins differ by sex.
 - Children wear a scaled-down adult hand. A child's hand is shorter in the fingers and fuller; that is not modelled.

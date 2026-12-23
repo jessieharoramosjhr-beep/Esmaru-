@@ -38,3 +38,9 @@
 - [sisters-wood.cjs](../../tests/sisters-wood.cjs)
 
 The two tracked MP4s are runtime opening videos, not the raw mocap library. For new source footage keep an owner-controlled private directory, record the capture ID and derived take filename in the appropriate performance log, and share only review-approved derived results.
+
+## Hands: one known fault in the captured data
+`retarget.py` stores the spread between the fingers backwards (they cross as the hand opens) and gives the thumb a constant
+offset. The data already in the game keeps those numbers; `captured()` in `source/main/055v-body-hands.js` corrects them in play.
+If the tool is ever fixed, bake the clips again and take the correction out in the same change, or they will be corrected twice.
+Which clip is used where: [HANDS.md](../HANDS.md).

@@ -73,12 +73,12 @@ const ALVARO_MESH=(()=>{
  if(uCover>.5){float r=aBody.y,y=aBody.x;bool cov=r<.5&&y>uWaist-.10&&y<uCollar||r>.5&&r<2.5||(r<.5&&y<uWaist+.08||r>4.5&&r<6.5)&&y>.065;if(cov)p.xyz-=vN*.016;}
  vP=p.xyz;vUV=aUV;vD=length(p.xyz-uCam);gl_Position=uVP*p;}`,
  `${deriv?'#extension GL_OES_standard_derivatives : enable\n':''}precision highp float;
- uniform vec4 uWear;uniform float uCollar,uWaist,uCover,uCut,uGut;uniform vec3 uUnder;uniform sampler2D uAlbedo,uNormal,uRough;uniform vec3 uLight,uSky,uCam;uniform float uAmbient,uLevel,uKeyStrength,uDirt,uBlood,uWet,uAlpha,uFeet,uHair;
+ uniform highp float uWrist;uniform vec4 uWear;uniform float uCollar,uWaist,uCover,uCut,uGut;uniform vec3 uUnder;uniform sampler2D uAlbedo,uNormal,uRough;uniform vec3 uLight,uSky,uCam;uniform float uAmbient,uLevel,uKeyStrength,uDirt,uBlood,uWet,uAlpha,uFeet,uHair;
  varying vec2 vUV;varying vec3 vN,vP;varying float vD;varying vec4 vFace;varying vec3 vBody;${FOGF}
  uniform float uEyes16;
  void main(){if(uEyes16>.5&&(vFace.w>.25||vD<.155))discard;if(uHair<.5){float r=vBody.y,y=vBody.x;
  bool torso=r<.5&&y>uWaist-.10&&y<uCollar;
- bool sleeve=r>.5&&r<2.5&&(uWear.y>1.5||r<1.5&&y>uCollar-.24);
+ bool sleeve=r>.5&&r<2.5&&(uWear.y>1.5||r<1.5&&y>uCollar-.24)&&!(r>1.5&&y<uWrist);
  bool pants=(r<.5&&y<uWaist+.08||r>4.5&&r<6.5)&&y>.065;
  bool shoe=r>6.5&&r<7.5||r>5.5&&r<6.5&&y<uWear.w;
  if(uCover>.5&&!shoe&&(torso||sleeve||pants)){gl_FragColor=vec4(post(uUnder*(uSky*max(.16,uAmbient)*.55+.35)*max(.6,uLevel),vD),uAlpha);return;}
@@ -107,7 +107,7 @@ const ALVARO_MESH=(()=>{
   const key=L.lab?.key||skyState().sd||[.4,.8,-.45];gl.uniform3fv(pr.u.uLight,key);gl.uniform3fv(pr.u.uSky,L.sc);gl.uniform1f(pr.u.uAmbient,L.amb);gl.uniform1f(pr.u.uLevel,L.lvl);gl.uniform1f(pr.u.uKeyStrength,L.sunF);gl.uniform1f(pr.u.uAlpha,L.a??1);gl.uniform1f(pr.u.uFeet,y);
   const old=huProg();const dirt0=old.u.uDirt?Number(gl.getUniform(old.p,old.u.uDirt))||0:0,blood0=old.u.uBlood?Number(gl.getUniform(old.p,old.u.uBlood))||0:0,wet0=old.u.uBathWet?Number(gl.getUniform(old.p,old.u.uBathWet))||0:0;gl.uniform1f(pr.u.uDirt,dirt0);gl.uniform1f(pr.u.uBlood,blood0);gl.uniform1f(pr.u.uWet,wet0);
   const outfit=eff||d.out[ok]||d.out.everyday,cover=!original.armsOnly63,W=cover&&!legsOnly&&wearing(d,ok,outfit)?api.wearFor(d,ok,outfit):null;
-  if(W)gl.uniform4f(pr.u.uWear,1,2,1,.30);else gl.uniform4f(pr.u.uWear,cover&&outfit.top!=='bare'?1:0,outfit.sleeves==='short'?1:2,cover&&['trousers','hose'].includes(outfit.bottom)?1:0,cover&&outfit.shoes!=='bare'?(outfit.shoes==='boots'?.30:.08):0);gl.uniform1f(pr.u.uCollar,data.origins[14][1]-.035);gl.uniform1f(pr.u.uWaist,data.origins[0][1]);
+  if(W)gl.uniform4f(pr.u.uWear,1,2,1,.30);else gl.uniform4f(pr.u.uWear,cover&&outfit.top!=='bare'?1:0,outfit.sleeves==='short'?1:2,cover&&['trousers','hose'].includes(outfit.bottom)?1:0,cover&&outfit.shoes!=='bare'?(outfit.shoes==='boots'?.30:.08):0);gl.uniform1f(pr.u.uCollar,data.origins[14][1]-.035);gl.uniform1f(pr.u.uWrist,hands?data.origins[19][1]+.075:-9); /* the skin at the wrist stays under a sleeve's cuff, so no gap shows above the hand */gl.uniform1f(pr.u.uWaist,data.origins[0][1]);
   const sw=old.uSw?gl.getUniform(old.p,old.uSw):null;gl.uniform3f(pr.u.uSw,sw?.[0]||0,sw?.[1]||0,sw?.[2]||0);const under=data.outfit?.sleeveColor||[.4,.3,.27];gl.uniform3f(pr.u.uUnder,under[0]*.45,under[1]*.45,under[2]*.45);
   gl.uniform1f(pr.u.uCover,W?1:0);gl.uniform1f(pr.u.uSwOn,0);gl.uniform1f(pr.u.uCut,-99);if(pr.u.uGut)gl.uniform1f(pr.u.uGut,api.gut||0);
   setFogU(pr,L.fogNear,L.fogFar,L.fogCol);const cull=gl.isEnabled(gl.CULL_FACE);gl.disable(gl.CULL_FACE);gl.uniform1f(pr.u.uHair,0);gl.drawArrays(gl.TRIANGLES,0,original.armsOnly63?data.armVertices:legsOnly?api.legVertices:data.vertices);gl.uniform1f(pr.u.uCover,0);

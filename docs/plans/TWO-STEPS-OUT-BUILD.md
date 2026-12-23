@@ -55,9 +55,11 @@ Waiting for a yes, a change or a cut:
 - Mateo's morning: “His own bed. Gil isn't talking this morning.” and “Gil's bed is empty. His boots are by the fire, wet to
   the ankle.”
 - Mateo speaking to Tavi: “She knows the voice before she sees who it is. She gets up and goes in.”
-- Battista to the dog that brings the shoe: «¡Quita, chucho!» (The dog and the shoe are the build's too.)
+- Battista to the dog that brings the shoe: «¡Quita, chucho!» (The dog and the shoe are in the script; the words are the build's.)
 - Ivo at the door when both were left: “And before them, one barefoot woman went away by herself. Walking. Not running.” When
   Tavi was carried and Lisuna lied: “You said she fell.”
+- When the lantern reaches the rock with Lisuna still on it: “I was still on the rock when the light came down onto it.” The hint
+  before it: “The light is nearly at the rock. Keep going.”
 - Soren: the single bowl when he knows; the turned bowl; the stone on each cloth. Nessa: “What's died down there?”
 - Narration at supper, at Soren's door, at low water and at the burial, and Tavi's quiet days in the shade.
 - Tavi is in island dress after two days. Ivo reads the ground on day 5 if the bodies are eaten, day 9 at the latest. The tune
@@ -69,7 +71,6 @@ TESTS_HERE
 ## Not done
 - Recordings: every line is a caption. The song is played by the game's own instrument voices, not sung.
 - Keilan and Castilian lines need approval by a speaker.
-- The caption shows a line twice when Spanish and English are the same word (“No. / No.”).
 - If the sisters are freed later in the game after answering “Yes”, Hesa's fate is not written.
 
 ## Next

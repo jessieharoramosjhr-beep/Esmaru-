@@ -446,14 +446,18 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     if (hg) { const r = rAt(hg.g, hg.g.yc); cap(ma(hg.G.p, hg.b, Math.max(hg.g.y0, hg.g.yc - .14)), ma(hg.G.p, hg.b, Math.min(hg.g.y1, hg.g.yc + .2)), r, 6); }
     /* occlusion at each vertex from the other parts (dark between the fingers, inside the fist, where the hand meets the handle) */
     const nc = caps.length; for (let i = 0; i < nc; i++) { const C = caps[i], o = i * 9; let e = 0; for (let k = 0; k < 3; k++) { OCC[o + k] = C.a[k]; const d = C.b[k] - C.a[k]; OCC[o + 3 + k] = d; e += d * d; } OCC[o + 6] = e > 1e-12 ? 1 / e : 0; OCC[o + 7] = C.r; OCC[o + 8] = C.part; }
-    for (let k = 0; k < nv; k++) { const o2 = k * ST, px = VB[o2], py = VB[o2 + 1], pz = VB[o2 + 2], nx = VB[o2 + 3], ny = VB[o2 + 4], nz = VB[o2 + 5], part = PART[k]; let oc = 1;
+    /* the dark between the fingers: a quarter of the points each frame, the rest keep theirs, since a hand changes little in three
+       frames. All of them at once when the hand comes up, or takes another shape or thing. */
+    const sh = SHADE[J.side < 0 ? 0 : 1], all = sh.n !== nv || sh.key !== J.key, ph = sh.f = (sh.f + 1) & 3; sh.n = nv; sh.key = J.key;
+    for (let k = 0; k < nv; k++) { if (!all && (k & 3) !== ph) { VB[k * ST + 9] *= sh.v[k]; continue; }
+      const o2 = k * ST, px = VB[o2], py = VB[o2 + 1], pz = VB[o2 + 2], nx = VB[o2 + 3], ny = VB[o2 + 4], nz = VB[o2 + 5], part = PART[k]; let oc = 1;
       for (let i = 0; i < nc; i++) { const o = i * 9; if (OCC[o + 8] === part) continue; const ax = px - OCC[o], ay = py - OCC[o + 1], az = pz - OCC[o + 2], dx = OCC[o + 3], dy = OCC[o + 4], dz = OCC[o + 5]; let t = (ax * dx + ay * dy + az * dz) * OCC[o + 6]; t = t < 0 ? 0 : t > 1 ? 1 : t;
         const vx = dx * t - ax, vy = dy * t - ay, vz = dz * t - az, d2 = vx * vx + vy * vy + vz * vz, r = OCC[o + 7]; if (d2 > r * r * 25 || d2 < 1e-12) continue; const d = Math.sqrt(d2), cs = (nx * vx + ny * vy + nz * vz) / d; if (cs <= 0) continue;
         const x = r / Math.max(d, r * 1.03); oc *= 1 - Math.min(.8, cs * x * x * .9); }
-      VB[o2 + 9] *= oc; }
+      sh.v[k] = oc; VB[o2 + 9] *= oc; }
     return { nv };
   }
-  const CAPU = new Float32Array(28 * 4), OCC = new Float64Array(24 * 9);
+  const CAPU = new Float32Array(28 * 4), OCC = new Float64Array(24 * 9), SHADE = [0, 1].map(() => ({ v: new Float32Array(MAXV), n: 0, f: 0, key: '' }));
   function draw(J, Lt) {
     const pr = prog(); gl.useProgram(pr.p); const at = [pr.a.aPos, pr.a.aNor, pr.a.aCol, pr.a.aX, pr.a.aS].filter(x => x !== undefined && x >= 0); enableAttrs(...at);
     if (!H.vbo) { H.vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, H.vbo); gl.bufferData(gl.ARRAY_BUFFER, VB.byteLength, gl.DYNAMIC_DRAW); }
@@ -568,7 +572,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     /* the sleeve's slack swings against the arm's acceleration and settles */
     { if (!st.cl || fresh) { st.cl = [0, 0, 0]; st.clv = [0, 0, 0]; } let tg = scl(st.acc, -.0011); const tl = len(tg); if (tl > .005) tg = scl(tg, .005 / tl);
       let t = dt; while (t > 1e-6) { const h = Math.min(t, 1 / 120); t -= h; for (let c = 0; c < 3; c++) { const a = 81 * (tg[c] - st.cl[c]) - 2 * .32 * 9 * st.clv[c]; st.clv[c] += a * h; st.cl[c] += st.clv[c] * h; } } }
-    const J = { O: fr.O, L: fr.L, F: fr.F, D: fr.D, S, thick: th, T: tones(H.skinOv || job.skin), ang: st.a, cup: st.cup, sp: st.sp, thd: st.thd, thr: st.thr, ad, vb: job.vb, G, grip: g && pz.k === 'grip' ? g : null,
+    const J = { side, key: pz.key + (fresh ? "+" : ""), O: fr.O, L: fr.L, F: fr.F, D: fr.D, S, thick: th, T: tones(H.skinOv || job.skin), ang: st.a, cup: st.cup, sp: st.sp, thd: st.thd, thr: st.thr, ad, vb: job.vb, G, grip: g && pz.k === 'grip' ? g : null,
       Ed: Edist, up: [job.vb.r[1], job.vb.u[1], job.vb.f[1]], clv: st.cl, slv: job.sleeve || [.42, .32, .22], cuf: job.cuff || [.3, .22, .15] };
     build(J); const Lt = H.light || (H.light = frameLight(job.vb)); draw(J, Lt);
     if (H.debug) { let mn = [9, 9, 9], mx = [-9, -9, -9]; for (let k = 0; k < nv; k++) if (PART[k] !== 6) for (let c = 0; c < 3; c++) { mn[c] = Math.min(mn[c], VB[k * ST + c]); mx[c] = Math.max(mx[c], VB[k * ST + c]); }
