@@ -4,6 +4,12 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Movement, swimming and water, 23 Dec: IN PROGRESS
+- Branch `claude/kind-turing-ar6khu` (its own side branch, started from `795f5ab`). Jessie, 23 Dec: level up walking,
+  running, swimming, the water, the Pale Ones, punching, stabbing and the cutting, and push each piece as it is finished.
+- Everything is in `docs/MOVEMENT.md`: the audit of what falls short, the research, the decisions and where each piece
+  stands.
+
 ## The supper voices and Ralena's hearth hum, 23 Dec (task #60): BUILT
 - Branch `gameplay/first-light-landing`. Jessie, 23 Dec: "read the README in docs/scripts/lisuna/day-01/a-place-at-supper
   and hook up the voices." All 57 takes play at A Place at Supper and after the table.
