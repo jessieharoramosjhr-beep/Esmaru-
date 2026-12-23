@@ -1,6 +1,103 @@
 {
-  "_note": "Words and names used in the Lisuna voice-over script (Keilan lines for docs/LISUNA-OPENING.md and docs/LISUNA-FIRST-NIGHT.md) that are not rows of the language brief's dictionary. Nothing here is a new root: each entry is attested elsewhere in the repo, or built by a rule the brief states. (aumi and ilu, which this script uses, are rows of the brief's Keilan culture-words list and are read from there.) status 'pending' = built by rule, waiting for the author to approve it as canon.",
-  "words": {},
+  "_note": "Words and names used in the Lisuna voice-over script (Keilan lines for docs/LISUNA-OPENING.md and docs/LISUNA-FIRST-NIGHT.md) that are not rows of the language brief's dictionary. Each entry is attested elsewhere in the repo, built by a rule the brief states, or approved by Jessie (status 'approved'; 'made' says what it is built from, or that it is a new root). (aumi and ilu, which this script uses, are rows of the brief's Keilan culture-words list and are read from there.) status 'pending' = built by rule, waiting for the author to approve it as canon.",
+  "words": {
+    "kesamolu": {
+      "gloss": "a piece, a slice",
+      "status": "approved",
+      "made": "kesa (cut) + molu (thing)",
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+    },
+    "mavisel": {
+      "gloss": "the end or crust of a loaf",
+      "status": "approved",
+      "made": "mavi (bread) + sel, as in olvunsel, the edge of the woods",
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+    },
+    "mavathi": {
+      "gloss": "a crumb",
+      "status": "approved",
+      "made": "mavi (bread) + athi (seed): a bread seed",
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+    },
+    "romatami": {
+      "gloss": "a knot",
+      "status": "approved",
+      "made": "roma (bind) + tami (rope)",
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+    },
+    "veeltami": {
+      "gloss": "a thread",
+      "status": "approved",
+      "made": "veel (cloth) + tami (rope)",
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+    },
+    "nutekatu": {
+      "gloss": "the wrist",
+      "status": "approved",
+      "made": "nute (hand) + katu (neck): the neck of the hand",
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+    },
+    "nutekosvu": {
+      "gloss": "the elbow",
+      "status": "approved",
+      "made": "nute (hand) + kosvu (break): where the arm breaks",
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+    },
+    "nutehula": {
+      "gloss": "to wave; a wave of the hand",
+      "status": "approved",
+      "made": "nute (hand) + hula (call): a hand call",
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+    },
+    "vumonsel": {
+      "gloss": "to smile; a smile",
+      "status": "approved",
+      "made": "vumon (laugh) + sel (edge): the edge of a laugh",
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+    },
+    "lumikitha": {
+      "gloss": "a footprint",
+      "status": "approved",
+      "made": "lumi (foot) + kitha (mark)",
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+    },
+    "elaveesa": {
+      "gloss": "a spring",
+      "status": "approved",
+      "made": "ela (water) + veesa (door): the water's door",
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+    },
+    "kosunute": {
+      "gloss": "a branch",
+      "status": "approved",
+      "made": "kosu (tree) + nute (hand): a tree's hand",
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+    },
+    "vikakaavi": {
+      "gloss": "a birthday",
+      "status": "approved",
+      "made": "vika (be born) + kaavi (day)",
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+    },
+    "theiru": {
+      "gloss": "fast, quick",
+      "status": "approved",
+      "made": "new root",
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+    },
+    "thilu": {
+      "gloss": "to twist",
+      "status": "approved",
+      "made": "new root",
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+    },
+    "temulo": {
+      "gloss": "to be stuck",
+      "status": "approved",
+      "made": "new root",
+      "from": "A Place at Supper, approved by Jessie 22 Dec 2026"
+    }
+  },
   "names": {
     "Aulinai": {
       "gloss": "Lisuna's friend, nineteen (docs/LISUNA-OPENING.md)",
@@ -12,6 +109,18 @@
     },
     "Ralena": {
       "gloss": "Lisuna's mother; the true name (esen) of Mira Vale in KEILAN72",
+      "status": "attested"
+    },
+    "Ivo": {
+      "gloss": "Ivo Reed, the watcher (game/story/cast.json)",
+      "status": "attested"
+    },
+    "Asha": {
+      "gloss": "Asha Wren, singer and weaver (game/story/cast.json)",
+      "status": "attested"
+    },
+    "Dara": {
+      "gloss": "Dara Wren, the witness (game/story/cast.json)",
       "status": "attested"
     }
   },

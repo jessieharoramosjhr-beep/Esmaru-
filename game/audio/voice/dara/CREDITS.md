@@ -6,7 +6,7 @@ Supplied by Jessie, 22 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono
 English is the game's own caption. **Not wired yet: the game does not play these.** 06 and 07 are the optional lines when
 Lisuna talks to her. The script, timing and hookup notes: `docs/scripts/lisuna/day-01/a-place-at-supper/`.
 
-New words, not in `tools/keilan` yet: temulo (be stuck), nutehula (wave), nutekosvu (elbow), kesamolu (piece).
+New words, in the dictionary (`tools/keilan`) since 22 Dec: temulo (be stuck), nutehula (wave), nutekosvu (elbow), kesamolu (piece).
 
 No take's voice runs into the next line. The caption for 07 ends before the voice does.
 

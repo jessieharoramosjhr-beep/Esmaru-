@@ -7,7 +7,7 @@ Supplied by Jessie, 22 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono
 does not play these.** 06 and 07 are the optional lines when Lisuna talks to him. He says "Ralena", her true name, on
 purpose: they survived together and are family (Jessie, 22 Dec).
 
-One word is new, made for this scene and not in `tools/keilan` yet: kesamolu (piece).
+One word is new, made for this scene and in the dictionary (`tools/keilan`) since 22 Dec: kesamolu (piece).
 
 When wiring:
 - Take 02 starts at 9 s and its voice ends 6.83 s later, about 1.8 s past Lisuna's cue at 14 s ("You ought to sit down

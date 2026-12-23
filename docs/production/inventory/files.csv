@@ -33,14 +33,14 @@ docs/ENCOUNTER-MOTION.md,docs,4050,c22808474c83910916f1566cce4978c51ed356cc
 docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-BODY.md,docs,7370,bef9ea0098f7c1029e0392c371d920979bcdd12c
 docs/FIRST-ENCOUNTER.md,docs,16551,004a741ca75b98cc73fd0327c7e443ad8c1042ae
-docs/HANDOFF-LIVE.md,docs,65533,5ca742b661bd728e042bf7768705f3fd4b005144
+docs/HANDOFF-LIVE.md,docs,65629,db8f99f0b56e824eb0e4dc84ccfe1dc32f5e3372
 docs/HANDS.md,docs,4701,09fbd7bcf3f9cbb74152b0da741c5d5c6dab171c
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
 docs/ISLAND-1495.md,docs,34139,2b06dbca6f31156aea3ca69187458fa965bb1d9e
 docs/ISLAND-PEOPLE-1495.md,docs,5958,a72769fae7d3fbbc6488c986c8114b0d56e6cfbf
 docs/KEILAN-CHECKER.md,docs,3098,bf1b3042071aab3330358cd9308dea3eb74a2dd8
-docs/KEILAN-DICTIONARY.md,docs,13387,90f12d2552e7be4f95a7db5f0b5588376b741f73
+docs/KEILAN-DICTIONARY.md,docs,17297,3f8f77a7cd5a5f67876e73240c0e6dc9f40937c1
 docs/KILL-MEMORY.md,docs,9614,e496ead6b11f1578c6ed470074ee6376f6cbf538
 docs/LISUNA-BODY-MEMORY.md,docs,11046,aaf44fb47cea2f2bed3250c4fc564a5efa28a5fa
 docs/LISUNA-DAYS.md,docs,25448,d0746a9e7a16561d4f41bbd919eb54835f34e98f
@@ -77,7 +77,7 @@ docs/briefs/.gitattributes,docs/briefs,28,61e72f926a14785d5fb34b4092624434cf273f
 docs/briefs/Esmaru-v1.10-Development-Notes.pdf,docs/briefs,965674,e4889a7ae3f6dc6ecbb2ff742cbc0abad7ca1a81
 docs/briefs/Esmaru-v1.10-Game-Bible.docx,docs/briefs,5088181,0056a717cb867bef866b332f11959198608e0a04
 docs/briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf,docs/briefs,896852,2e7e0c6aa659a7cf41e82d1b3ef5d21a5dd256fe
-docs/briefs/Esmaru-v1.10-Language-Brief.pdf,docs/briefs,1185507,df2d62e9805a1e1432f3f2d73254fe15a3a8ab9b
+docs/briefs/Esmaru-v1.10-Language-Brief.pdf,docs/briefs,1185603,9b235bd7408c1eaffc37d93309b21eafafcfb7da
 docs/briefs/Esmaru-v1.10-Mainland-Peoples-Brief.pdf,docs/briefs,1030786,979adce15a9afb1d93a2686b134826f74e5f6d63
 docs/briefs/Esmaru-v1.10-Music-Brief.pdf,docs/briefs,1272097,8787736b02b2aede7a03e3278804c93c4ab1c5bc
 docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf,docs/briefs,29169806,9367fa556542574e8832fe9a29746e4f3b87df37
@@ -149,8 +149,8 @@ docs/research/HAIR-MOTION.md,docs/research,7283,1d24a52bc8df2311f0602ab9e3fc1708
 docs/research/captivity-and-survival.md,docs/research,14144,9479b374089ab19e7007bb6e8c89ece89d4df44a
 docs/research/peoples-appearance.md,docs/research,10182,41912d666cb43d25c7daaaaeb556716196d1e693
 docs/research/two-sisters.md,docs/research,17855,4a0ef4e364465fd76b41c4a02f0d02ca460970bd
-docs/scripts/lisuna/day-01/a-place-at-supper/Esmaru_A_Place_at_Supper_Playable_Scene_and_Voice_Lines.docx,docs/scripts,440384,c1620609c9bfddc37c4437ed90cce2fc6ca92a25
-docs/scripts/lisuna/day-01/a-place-at-supper/README.md,docs/scripts,6634,d94df7353c1d16709fb0678a7107802052c8103a
+docs/scripts/lisuna/day-01/a-place-at-supper/Esmaru_A_Place_at_Supper_Playable_Scene_and_Voice_Lines.docx,docs/scripts,440397,24f357de9b35c13450a958e62a5cc6a7d28d15bc
+docs/scripts/lisuna/day-01/a-place-at-supper/README.md,docs/scripts,6977,d9320e320291a8fef11a8d37ce26c26857038c04
 docs/scripts/lisuna/day-01/a-place-at-supper/dialogue.md,docs/scripts,16376,cabfb817239087a94597bc0b809e99383c3fd251
 docs/scripts/lisuna/day-01/a-place-at-supper/elevenlabs.md,docs/scripts,27464,c0f398c41c664b22e49a3d3bf65c82cfbb28e6cc
 docs/scripts/lisuna/day-01/the-second-knock/elevenlabs.md,docs/scripts,5395,fedd500ab44850d07e227ba84cc709d6c2ea03f9
@@ -432,7 +432,7 @@ game/audio/voice/alvaro/no-me-cabe-un-bocado-mas.mp3,game/audio/voice,87990,5ec7
 game/audio/voice/alvaro/no-os-acerqueis.mp3,game/audio/voice,43268,615f7577a92ed7c4aabd34c866eedcdcb95af5e1
 game/audio/voice/alvaro/no-quiero-morir.mp3,game/audio/voice,75033,c55a99f1e703abeafad5952750087bf25c835daf
 game/audio/voice/alvaro/quien-anda-ahi.mp3,game/audio/voice,32819,620e06dc2f6460c5937ac9e31af71de2e02a865c
-game/audio/voice/asha/CREDITS.md,game/audio/voice,3164,2fc0f9e37f84cac9caebb73b5ecde489a0141cf1
+game/audio/voice/asha/CREDITS.md,game/audio/voice,3186,d0d694a39c227418f520cb72f0b8c19823faa3b7
 game/audio/voice/asha/asha_supper_01.mp3,game/audio/voice,70017,ab03e4070e17ba71f9d53a2e2332f15212a98231
 game/audio/voice/asha/asha_supper_02.mp3,game/audio/voice,80466,33beebccf04295686472828251c1e2d7db160a8b
 game/audio/voice/asha/asha_supper_03.mp3,game/audio/voice,119754,6ff31ed98cd9c00f16886c55f032052a59290718
@@ -443,7 +443,7 @@ game/audio/voice/asha/asha_supper_07.mp3,game/audio/voice,61240,cf359e06d530316d
 game/audio/voice/asha/asha_supper_08.mp3,game/audio/voice,107216,8f580c75bd504319fb4fad68787d59764d8b64f2
 game/audio/voice/asha/asha_supper_09.mp3,game/audio/voice,84228,b3f2dbb08d7631696dd284164f9243dca35f80a6
 game/audio/voice/asha/asha_supper_10.mp3,game/audio/voice,86736,adae9dd29348473228ac914c84391deed20f863d
-game/audio/voice/dara/CREDITS.md,game/audio/voice,2006,c48a75c1ae73e8b2ae28f3ee57e92f4c0e573771
+game/audio/voice/dara/CREDITS.md,game/audio/voice,2028,99aba33ae3b342e804b7faf2a2591a656e30c867
 game/audio/voice/dara/dara_supper_01.mp3,game/audio/voice,65002,66dd9596af3cc367fc2154365e438cb5c04b519c
 game/audio/voice/dara/dara_supper_02.mp3,game/audio/voice,78794,fc629e11c44e0bf01f5fa5b89f21d6b003e4048e
 game/audio/voice/dara/dara_supper_03.mp3,game/audio/voice,86736,e592fddc6897a724a1f5ecef217ce974e533e23a
@@ -454,7 +454,7 @@ game/audio/voice/dara/dara_supper_07.mp3,game/audio/voice,103454,9c738d89ffbb177
 game/audio/voice/eat16/eat_f_scream_01.mp3,game/audio/voice,138981,3f5fa562203a09840b33d48766bba6c6205c1a11
 game/audio/voice/eat16/eat_m_scream_01.mp3,game/audio/voice,48283,6305738edb20c88cd12294f084280c4996174fbb
 game/audio/voice/eat16/eat_m_scream_02.mp3,game/audio/voice,259353,d3462d5f7482666ad1c11b606eef94fb7167b85e
-game/audio/voice/ivo/CREDITS.md,game/audio/voice,2429,61877e7ae70aeaa584f2e5cefec379ccff9b3453
+game/audio/voice/ivo/CREDITS.md,game/audio/voice,2451,4a87038d0b93be76b3939434b262e2d81c404768
 game/audio/voice/ivo/ivo_supper_01.mp3,game/audio/voice,71271,947150358daef27e5e7eb7833d2449b1fc926d4b
 game/audio/voice/ivo/ivo_supper_02.mp3,game/audio/voice,131457,1c84203a647498d711628f0c4dce3a6571679199
 game/audio/voice/ivo/ivo_supper_03.mp3,game/audio/voice,81720,fde42cfb89f65f2b7f4e8adc73d0015b39d08f1f
@@ -462,7 +462,7 @@ game/audio/voice/ivo/ivo_supper_04.mp3,game/audio/voice,62494,9252111c7c9c1f1e82
 game/audio/voice/ivo/ivo_supper_05.mp3,game/audio/voice,91751,caf208545eedbff61a279fc8ad72eeb778be1dd0
 game/audio/voice/ivo/ivo_supper_06.mp3,game/audio/voice,96767,750bdb7b6a546cd1cf2c475d73300f83ae9c4167
 game/audio/voice/ivo/ivo_supper_07.mp3,game/audio/voice,77541,0154e76859ed42979ce4e4b87308b894443b9764
-game/audio/voice/lisuna/CREDITS.md,game/audio/voice,9083,d8dcfab931ed9a66de6856a375c8d29e9c37523e
+game/audio/voice/lisuna/CREDITS.md,game/audio/voice,9105,ec83ec183c6ec017605ad86392f2d374f6ca9bd9
 game/audio/voice/lisuna/lisuna_angry_bastard_01.mp3,game/audio/voice,48283,86b3bf8d036ee70d40bfc33b1f0e6a6ccc2e6562
 game/audio/voice/lisuna/lisuna_angry_fuckyou_01.mp3,game/audio/voice,44522,6afc3714bee9cea97c40d6855877dc7f7c3ac434
 game/audio/voice/lisuna/lisuna_combat_angry_01.mp3,game/audio/voice,39506,c872bed982a65678c05d50a270f25bf4b4a20cdd
@@ -527,7 +527,7 @@ game/audio/voice/ralena-ptsd/10-ralena-run-breath.mp3,game/audio/voice,149430,c3
 game/audio/voice/ralena-ptsd/11-ralena-struggle.mp3,game/audio/voice,138981,c056cfba8acd4aab796f0e39af551329dac9c6e1
 game/audio/voice/ralena-ptsd/12-ralena-give-in.mp3,game/audio/voice,78794,de5c4ca83995b1bfb06b107e168f21840d20f861
 game/audio/voice/ralena-ptsd/13-avela-laugh.mp3,game/audio/voice,73779,4d5f6d02809ff9abc35938b621f97d2fe46c2867
-game/audio/voice/ralena-ptsd/README.md,game/audio/voice,5252,1eebb94850eb0c8d0a512480dc53e5e8718413ce
+game/audio/voice/ralena-ptsd/README.md,game/audio/voice,5274,9b5f79b4708d20704cce3721d8b283f6770434a7
 game/audio/voice/ralena-ptsd/ralena_breath_after_01.mp3,game/audio/voice,76287,112a4ccde8e4f8bdbf8c77f348c6f7f5f6c3931c
 game/audio/voice/ralena-ptsd/ralena_supper_01.mp3,game/audio/voice,66256,6335ca4cc144ae1280f996e773607ab13869693c
 game/audio/voice/ralena-ptsd/ralena_supper_02.mp3,game/audio/voice,84228,d7fed17cd17031eb019fedcf8b683db0d64382fd
@@ -1389,7 +1389,7 @@ tests/holding-house.cjs,tests,13605,4e01429637a357ab47306386fe2e479c8449c195
 tests/houses-check.cjs,tests,5227,d56d5e51a654d614e5b067c889fec96a6f4cd289
 tests/hunger-body.cjs,tests,24570,41382a8d52ee703caa1f118866c065df4c8a1b73
 tests/island-life.cjs,tests,3188,385f2a40cea8d1eb77937de8a1518b72e522b7ee
-tests/keilan-check.cjs,tests,4970,f74f485328d0a885a5a3b8fcd0b6da206e7fa65d
+tests/keilan-check.cjs,tests,5647,7695ac7141fb68952417b9a97b4db5a5cf027221
 tests/kill-memory.cjs,tests,5480,d20bcf043e20360bdd3de1a88056589b4c1d0d38
 tests/landing-shot.cjs,tests,1231,1b3d6b32cb878445570a0184d764894c1d680046
 tests/lens-plants.cjs,tests,2316,de110320eed5508cb85fd7326aabd7d0db763401
@@ -1484,7 +1484,7 @@ tools/astc/build_astc.py,tools/astc,4012,4003fc19b5b670f5be93527287511eb6f97feaf
 tools/audio-sources.json,tools,60878,6d1eb29b66a36168fc1776f64c1f09ca2d0d4800
 tools/briefs/lead_page.py,tools/briefs,8778,99fd9dfe11108154a20821c2e662e786262ad2f2
 tools/briefs/update-2026-12-22-sisters.json,tools/briefs,16014,f2cb2daf4a561d9b19b5994f11847819d509ac2c
-tools/briefs/update-2026-12-22-supper.json,tools/briefs,3340,db4d36e68933bec85bbfd2892e387253ff9d3522
+tools/briefs/update-2026-12-22-supper.json,tools/briefs,3424,df995eadafc34c416f32fc68cfa9143bf8239268
 tools/briefs/update-2026-12-22.json,tools/briefs,14214,7074f35d79c6e47746fb6c44e5b389920ff54748
 tools/briefs/update-2026-12-22b.json,tools/briefs,7863,efceb0d4433d4cb72d72e044f5a929ef8ca484be
 tools/briefs/update-2026-12-22c.json,tools/briefs,6046,c8326383f1af3430b2dff5ec6e5bc1a5bbf45874
@@ -1500,9 +1500,9 @@ tools/cheto/export_model.py,tools/cheto,10198,b473cb9945cea88c8b5c5c22bcf41cbad1
 tools/craft/export_pole.mjs,tools/craft,11267,da9cb2b9ac8d6111d0aec0fc3e7fc840ccc2951d
 tools/dragon-tree/export_tree.mjs,tools/dragon-tree,11404,12a8e9cbe1bdeac04e6986b8192b54a82edbbb89
 tools/hands/bake-hand.py,tools/hands,31923,d7b77066660bf832d5197760a7ad60008a788ea0
-tools/keilan/additions.json,tools/keilan,1339,c7d41205efea6a863f4e83307c2b6794b08fc06c
+tools/keilan/additions.json,tools/keilan,4952,aad5f88d2f415a7361c87e27b860e78d2813040a
 tools/keilan/check.cjs,tools/keilan,12836,615c3bcfec71b916e65c2e29da0165b4302b21d6
-tools/keilan/dictionary.json,tools/keilan,7228,3e9968c4e13ebc8e2a27cb7837c7dc6840cb2819
+tools/keilan/dictionary.json,tools/keilan,16048,31b70a581b7ffeecae677720cf1e2a3672bfca43
 tools/keilan/extract.py,tools/keilan,4063,80194973e29d70692d4e2c88a3b6a8b49d2f4335
 tools/keilan/lexicon.json,tools/keilan,36458,011d05383e45c3b3d627b22764c9ebe3ab76ed34
 tools/lisuna/alvaro-score.sh,tools/lisuna,478,e1abfbd65326a2263197f4a121f00b3c2046f204

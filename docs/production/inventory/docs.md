@@ -26,14 +26,14 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 65533 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 65629 |
 | [docs/HANDS.md](../../HANDS.md) | 4701 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34139 |
 | [docs/ISLAND-PEOPLE-1495.md](../../ISLAND-PEOPLE-1495.md) | 5958 |
 | [docs/KEILAN-CHECKER.md](../../KEILAN-CHECKER.md) | 3098 |
-| [docs/KEILAN-DICTIONARY.md](../../KEILAN-DICTIONARY.md) | 13387 |
+| [docs/KEILAN-DICTIONARY.md](../../KEILAN-DICTIONARY.md) | 17297 |
 | [docs/KILL-MEMORY.md](../../KILL-MEMORY.md) | 9614 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
 | [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 25448 |

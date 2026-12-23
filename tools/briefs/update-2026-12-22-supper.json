@@ -42,7 +42,7 @@
     ],
     [
      "Status",
-     "Jessie asked for new words where Keilan had none. They pass the sound rules and match nothing in the game's lists. They have not been checked against real languages and are not in the game's dictionary until Jessie says so."
+     "Approved by Jessie, 22 December, and recorded. They are in the dictionary (tools/keilan, docs/KEILAN-DICTIONARY.md) and pass the sound rules. They match nothing in the game's lists and have not been checked against real languages. Still to do: add them to the words the player learns in the game (KEILAN72)."
     ],
     [
      "No he or she",

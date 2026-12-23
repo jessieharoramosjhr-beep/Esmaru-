@@ -37,7 +37,7 @@ Still to record (optional): `14-ralena-supper-hum.mp3`, Ralena at 50 humming the
 Supplied by Jessie, 22 December 2026, Eleven v3, Ralena at 50. Kept as supplied: 44.1 kHz mono MP3, 128 kbps. She speaks
 Keilan; the English is the game's own caption. **Not wired yet: the game does not play these.**
 
-Some words are new, made for this scene and not in `tools/keilan` yet: vumonsel (smile), mavisel (bread end), mavathi (crumb).
+Some words are new, made for this scene and in the dictionary (`tools/keilan`) since 22 Dec: vumonsel (smile), mavisel (bread end), mavathi (crumb).
 
 When wiring: no take's voice runs into the next line. Take 07 (3.55 s) meets the whisper at 233.15 s with its silent tail only
 (the voice ends at 2.99 s). Captions for 03, 06, 07, 11 and 12 end before the voice does, so hold them for the length of the take.

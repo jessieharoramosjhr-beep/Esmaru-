@@ -74,8 +74,10 @@ Flagged from measurements only. Jessie has not said whether she will redo them; 
 
 ## New Keilan words
 
-Made for this scene. They pass the sound rules in `tools/keilan/check.cjs` and match nothing in the game's word lists. They
-have not been checked against real languages, and **they are not in `tools/keilan` yet: ask Jessie before adding them.**
+Made for this scene and approved by Jessie on 22 December. They are in the dictionary (`tools/keilan/additions.json`,
+[KEILAN-DICTIONARY.md](../../../../KEILAN-DICTIONARY.md)), and `tools/keilan/check.cjs` accepts them with their endings. They match nothing
+in the game's word lists. They have not been checked against real languages. They are not in the list the player learns
+words from in the game (`KEILAN72` in 011); add them there when the voices are hooked up.
 
 | Word | Means | Made from |
 |---|---|---|
@@ -95,3 +97,5 @@ have not been checked against real languages, and **they are not in `tools/keila
 | theiru | fast, quick | new root |
 | thilu | to twist | new root |
 | temulo | to be stuck | new root |
+
+The checker still marks `Aulinaiki` and `Ivove` as unknown: they are names with an ending, which it does not read yet.

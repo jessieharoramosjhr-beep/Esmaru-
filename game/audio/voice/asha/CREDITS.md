@@ -6,7 +6,7 @@ Supplied by Jessie, 22 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono
 `asha_supper_08_.mp3` and was renamed). She speaks Keilan; the English is the game's own caption. **Not wired yet: the game
 does not play these.** 09 and 10 are the optional lines when Lisuna talks to her.
 
-Some words are new, made for this scene and not in `tools/keilan` yet: mavisel (bread end), nutekatu (wrist), elaveesa
+Some words are new, made for this scene and in the dictionary (`tools/keilan`) since 22 Dec: mavisel (bread end), nutekatu (wrist), elaveesa
 (spring), lumikitha (footprint), vikakaavi (birthday), veeltami (thread), thilu (twist).
 
 When wiring:

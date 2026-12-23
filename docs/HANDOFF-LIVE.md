@@ -60,7 +60,9 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - No code changed, so no game tests were run. Checked: every file matches what Jessie sent, every link resolves, lengths and
   loudness measured. Nobody has listened to them in the scene yet.
 - Next: wire `say()` in 055zzzk and the first scenes of 055zzz6, then run the supper tests named in the README.
-- Waiting on Jessie: five takes flagged for a listen, and whether the 16 new Keilan words go into `tools/keilan`.
+- The 16 new Keilan words are approved by Jessie and in `tools/keilan` (`node tests/keilan-check.cjs` passes). Not yet in the
+  game's own `KEILAN72` list.
+- Waiting on Jessie: five takes flagged for a listen.
 
 ## The hands, 23 Dec: BUILT, regression run still to do
 - Branches `claude/gallant-lovelace-8ewby0` and `gameplay/first-light-landing`. Everything about them: `docs/HANDS.md`.

@@ -90,7 +90,7 @@ Jessie sent these two without a beat in the screenshots, so they are filed by th
 Supplied by Jessie, 22 December 2026, one take per line, Eleven v3. Kept as supplied: 44.1 kHz mono MP3, 128 kbps, no
 processing. She speaks Keilan; the English is the game's own caption. **Not wired yet: the game does not play these.**
 
-Some words are new, made for this scene and not in `tools/keilan` yet: theiru (fast), romatami (knot), temulo (be stuck),
+Some words are new, made for this scene and in the dictionary (`tools/keilan`) since 22 Dec: theiru (fast), romatami (knot), temulo (be stuck),
 nutehula (wave), mavisel (bread end), kesamolu (piece), kosunute (branch).
 
 When wiring: take 06 (6.19 s) runs past Dara's line at 91 s by its silent tail only (the voice ends at 5.93 s), and take 12
