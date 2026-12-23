@@ -2,7 +2,11 @@
    Seawater drinking, the hazardous plants already in Esmaru, and six Canary-coast hazards.
    Rules live in coast-hazards.js (CoastHazards) so they can be tested without WebGL.
    Saves: optional field coast113. Missing on an old save, which loads with no effects.
-   Visuals: one reused buffer, drawn only near the sea, skipped entirely inland. Phone quality draws fewer quads, still one draw. */
+   Visuals: one fixed square, shaped in the shader, drawn with the sea and only near it. Nothing is rebuilt per frame.
+   A rip is a darker, calmer lane running out through the breakers, where the water is deeper, and a break in the incoming
+   waves (US National Weather Service), with foam along its margins (OCU, Spain) [S, read as search extracts only]; the foam
+   drifting out to sea is [G]. Sources and links: docs/CANARY-YEAR.md. It used to be a flat pale rectangle painted over the finished picture: it lay across rocks,
+   boats and people, and glowed at night (fix, 23 Dec). */
 const C113 = typeof CoastHazards !== 'undefined' ? CoastHazards : null;
 const HZ = C113 ? C113.blank() : { salt: 0 };
 HZ.cd = Object.create(null);
@@ -19,7 +23,6 @@ HZ.slowAcc = 0;
 HZ.scrapeClock = 0;
 HZ.jy = [{ x: 0, z: 0, y: 0, life: 0 }, { x: 0, z: 0, y: 0, life: 0 }, { x: 0, z: 0, y: 0, life: 0 }, { x: 0, z: 0, y: 0, life: 0 }];
 HZ.band = [{ x: 0, z: 0, on: 0 }, { x: 0, z: 0, on: 0 }, { x: 0, z: 0, on: 0 }];
-HZ.vert = new Float32Array(7 * 6 * 16);
 HZ.icon = Object.create(null);
 HZ.exitWas = false;
 
@@ -163,6 +166,22 @@ HZ.exitWas = false;
       const dx = x - I.cx, dz = z - I.cz, l = Math.hypot(dx, dz) || 1;
       return [dx / l, dz / l];
     } catch (_) { return [0, 1]; }
+  }
+
+  function seaCell(x, z) {
+    x = Math.floor(x); z = Math.floor(z);
+    if (x < 0 || z < 0 || x >= SX || z >= SZ) return true;
+    return get(x, SEA, z) === WATER;
+  }
+  /* which way the open water lies from here: in a bay that is not always straight out from the middle of the island */
+  function outToSea(x, z) {
+    let sx = 0, sz = 0;
+    for (let i = 0; i < 16; i++) {
+      const a = i * Math.PI / 8, c = Math.cos(a), s = Math.sin(a);
+      for (let r = 4; r <= 12; r += 4) if (seaCell(x + c * r, z + s * r)) { sx += c; sz += s; }
+    }
+    const l = Math.hypot(sx, sz);
+    return l > 2 ? [sx / l, sz / l] : seaward(x, z);
   }
 
   function paint(force) {
@@ -322,19 +341,22 @@ HZ.exitWas = false;
       apply(hit, { key: 'hzwave' });
       try { P.vx *= 0.2; P.vz *= 0.2; P.vy = Math.max(P.vy || 0, 3.2); } catch (_) {}
     }
-    /* rip bands off the beach, anchored once while you are on that shore */
+    /* rip bands off the beach, anchored once while you are on that shore. Each starts at the waterline and needs open water to run in */
     const beach = ((g.sand > 0.4 || g.black > 0.4 || g.pebble > 0.35) && g.rock < 0.45 && dist < 6);
     if (beach || (wet && dist < 5 && g.rock < 0.5)) {
-      const dir = seaward(x, z);
-      const side = [-dir[1], dir[0]];
-      if (!HZ.band[0].on || Math.hypot(HZ.band[1].x - x, HZ.band[1].z - z) > 28) {
+      if (!HZ.anchor || Math.hypot(HZ.ax - x, HZ.az - z) > 28) {
+        HZ.anchor = 1; HZ.ax = x; HZ.az = z;
+        const dir = outToSea(x, z);
         for (let i = 0; i < 3; i++) {
-          const o = (i - 1) * 7;
-          HZ.band[i].x = x + side[0] * o + dir[0] * 2.2;
-          HZ.band[i].z = z + side[1] * o + dir[1] * 2.2;
-          HZ.band[i].on = 1;
-          HZ.band[i].dx = dir[0];
-          HZ.band[i].dz = dir[1];
+          const b = HZ.band[i], o = (i - 1) * 7;
+          b.on = 0; b.dx = dir[0]; b.dz = dir[1];
+          for (let k = -3; k < 10; k++) {
+            const bx = x - dir[1] * o + dir[0] * k, bz = z + dir[0] * o + dir[1] * k;
+            if (!seaCell(bx, bz)) continue;
+            let open = 0;
+            for (let m = 1; m <= 8; m++) if (seaCell(bx + dir[0] * m, bz + dir[1] * m)) open++;
+            if (open >= 7) { b.x = bx - dir[0] * 0.6; b.z = bz - dir[1] * 0.6; b.on = 1; break; }
+          }
         }
       }
     }
@@ -479,61 +501,62 @@ HZ.exitWas = false;
     if (mode === 'against') once('rip', 8, function () { say('hzrip', 'A rip is pulling you out. Swim across it, not against it.'); });
   }
 
-  function put(o, x, y, z, r, g, b, a) {
-    const v = HZ.vert;
-    if (o + 7 > v.length) return o;
-    v[o] = x; v[o + 1] = y; v[o + 2] = z; v[o + 3] = r; v[o + 4] = g; v[o + 5] = b; v[o + 6] = a;
-    return o + 7;
+  /* one square, shaped by the shader: 0 a rip, 1 the wash of a wave over the ledge, 2 a man o' war */
+  let prog = null, buf = null;
+  function makeProg() {
+    buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, 0, 1, 0, 1, 1, -1, 0, 1, 1, -1, 1]), gl.STATIC_DRAW);
+    return prog = mkProg(`attribute vec2 aQ;uniform mat4 uVP;uniform vec4 uB;uniform vec3 uS,uCam;varying vec2 vQ,vS;varying float vD;
+void main(){vec2 p=uB.xy+vec2(-uB.w,uB.z)*aQ.x*uS.x+uB.zw*aQ.y*uS.y;vec3 w=vec3(p.x,uS.z,p.y);vQ=vec2(aQ.x*uS.x,aQ.y*uS.y);vS=uS.xy;vD=length(w-uCam);gl_Position=uVP*vec4(w,1.);}`,
+`precision mediump float;uniform vec3 uSkyCol;uniform float uSkyLevel,uAmb,uT,uKind,uK;varying vec2 vQ,vS;varying float vD;${FOGF}
+float h2(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+void main(){vec3 lv=max(uSkyCol*uSkyLevel,vec3(.8,.88,1.)*uAmb),fc=vec3(.90,.93,.93)*(.12+.88*lv),c=fc;float a=0.,al=vQ.y/vS.y;
+ if(uKind<.5){float s=abs(vQ.x+(n2(vec2(vQ.y*.33-uT*.05,3.))-.5)*1.7)/(vS.x*mix(.4,.74,smoothstep(.5,.95,al)));
+  float ends=smoothstep(0.,.2,al)*(1.-smoothstep(.62,1.,al)),lane=(1.-smoothstep(.25,1.05,s))*ends;
+  float rim=smoothstep(.55,.95,s)*(1.-smoothstep(.95,1.35,s))*ends;
+  float st=smoothstep(.5,.74,n2(vec2(vQ.x*2.3,vQ.y*1.1-uT*.8))*.6+n2(vec2(vQ.x*5.1,vQ.y*2.9-uT*1.5))*.4);
+  float fo=clamp(rim*st+lane*st*.13,0.,1.);c=mix(vec3(.03,.13,.17)*(.12+.88*lv),fc,fo);a=clamp(lane*.32+fo*.6,0.,1.);}
+ else if(uKind<1.5){vec2 q=vec2(vQ.x/vS.x,al*2.-1.);float n=n2(vQ*3.1+vec2(0.,uT*.6))*.6+n2(vQ*7.3-vec2(uT*.4,0.))*.4;
+  a=(1.-smoothstep(.2,.95,length(q)+(n-.5)*.9))*(.35+.6*n)*uK;}
+ else{vec2 q=vec2(vQ.x/vS.x,al*2.-1.);float r=length(q*vec2(1.,1.25)),body=1.-smoothstep(.62,.8,r),crest=(1.-smoothstep(.05,.2,abs(q.x+.12*q.y)))*body;
+  c=mix(mix(vec3(.16,.24,.62),vec3(.55,.66,.93),smoothstep(-.7,.6,q.y-q.x*.4)),vec3(.86,.45,.72),crest*.75)*(.12+.88*lv);a=body*.86*uK;}
+ if(a<.01)discard;gl_FragColor=vec4(post(c,vD),a);}`);
   }
-  function quad(o, x0, y, z0, x1, z1, x2, z2, x3, z3, r, g, b, a) {
-    o = put(o, x0, y, z0, r, g, b, a); o = put(o, x1, y, z1, r, g, b, a); o = put(o, x2, y, z2, r, g, b, a);
-    o = put(o, x0, y, z0, r, g, b, a); o = put(o, x2, y, z2, r, g, b, a); o = put(o, x3, y, z3, r, g, b, a);
-    return o;
+  function piece(kind, k, x, z, dx, dz, w, len, y) {
+    const u = prog.u;
+    gl.uniform1f(u.uKind, kind); gl.uniform1f(u.uK, k);
+    gl.uniform4f(u.uB, x, z, dx, dz); gl.uniform3f(u.uS, w, len, y);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    HZ.drawn++;
   }
-
+  /* drawn in the sea's own pass, so land, boats and people hide it as they hide the water */
   function drawWorld() {
-    if (!HZ.nearSea || typeof progO === 'undefined' || !progO || typeof gl === 'undefined') return;
-    if (typeof bmOn !== 'undefined' && bmOn) return;
-    if (typeof IN !== 'undefined' && IN.on) return;
-    const phone = typeof S !== 'undefined' && S.quality === 0;
-    const ySea = (typeof tideSurf1125 === 'function' ? tideSurf1125() : SEA + 0.88) + 0.04;
-    let o = 0;
-    const nBand = phone ? 2 : 3;
-    for (let i = 0; i < nBand; i++) {
-      const b = HZ.band[i];
-      if (!b.on) continue;
-      const dx = b.dx || 0, dz = b.dz || 1, sx = -dz, sz = dx;
-      const len = 12, w = 1.6;
-      o = quad(o, b.x - sx * w, ySea, b.z - sz * w, b.x + sx * w, b.z + sz * w, b.x + sx * w + dx * len, b.z + sz * w + dz * len, b.x - sx * w + dx * len, b.z - sz * w + dz * len, 0.35, 0.75, 0.85, 0.28);
-    }
-    if (HZ.wave > 0) {
-      const d = seaward(P.x, P.z);
-      const y = (typeof groundY === 'function' ? groundY(Math.floor(P.x), Math.floor(P.z)) : SEA) + 0.2;
-      const fx = P.x + d[0] * 1.4, fz = P.z + d[1] * 1.4, s = phone ? 0.8 : 1.3;
-      o = quad(o, fx - s, y, fz - 0.3, fx + s, fz - 0.3, fx + s, fz + 0.45, fx - s, fz + 0.45, 0.92, 0.95, 0.96, phone ? 0.35 : 0.5);
-    }
-    const nJ = phone ? 2 : 4;
-    for (let i = 0; i < nJ; i++) {
-      const j = HZ.jy[i];
-      if (j.life <= 0) continue;
-      const s = 0.28;
-      o = quad(o, j.x - s, j.y + 0.15, j.z - s * 0.4, j.x + s, j.z - s * 0.4, j.x + s * 0.3, j.z + s, j.x - s * 0.3, j.z + s, 0.25, 0.35, 0.85, 0.8);
-    }
-    if (o < 21) return;
-    if (!HZ.buf) HZ.buf = gl.createBuffer();
-    gl.useProgram(progO.p);
-    enableAttrs(progO.a.aPos, progO.a.aCol);
-    gl.uniformMatrix4fv(progO.u.uVP, false, mVP);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    gl.depthMask(false);
+    HZ.drawn = 0;
+    if (!HZ.nearSea || typeof gl === 'undefined' || !PF.L) return;
+    if (typeof bmOn !== 'undefined' && bmOn || typeof IN !== 'undefined' && IN.on) return;
+    const phone = typeof S !== 'undefined' && S.quality === 0, nBand = phone ? 2 : 3, nJ = phone ? 2 : 4;
+    let any = HZ.wave > 0;
+    for (let i = 0; i < nBand && !any; i++) any = !!HZ.band[i].on;
+    for (let i = 0; i < nJ && !any; i++) any = HZ.jy[i].life > 0;
+    if (!any) return;
+    if (!prog) makeProg();
+    const L = PF.L, u = prog.u, ySea = tideSurf1125() + 0.03;
+    gl.useProgram(prog.p);
+    enableAttrs(prog.a.aQ);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.vertexAttribPointer(prog.a.aQ, 2, gl.FLOAT, false, 0, 0);
+    gl.uniformMatrix4fv(u.uVP, false, mVP); gl.uniform3f(u.uCam, camEx, camEy, camEz);
+    gl.uniform3fv(u.uSkyCol, L.sk.sc); gl.uniform1f(u.uSkyLevel, L.sk.lvl); gl.uniform1f(u.uAmb, L.amb);
+    gl.uniform1f(u.uT, (performance.now() / 1000) % 600); setFogU(prog, L.fogNear, L.fogFar, L.fogCol);
     gl.disable(gl.CULL_FACE);
-    gl.bindBuffer(gl.ARRAY_BUFFER, HZ.buf);
-    gl.bufferData(gl.ARRAY_BUFFER, HZ.vert.subarray(0, o), gl.DYNAMIC_DRAW);
-    gl.vertexAttribPointer(progO.a.aPos, 3, gl.FLOAT, false, 28, 0);
-    gl.vertexAttribPointer(progO.a.aCol, 4, gl.FLOAT, false, 28, 12);
-    gl.drawArrays(gl.TRIANGLES, 0, o / 7);
-    gl.depthMask(true);
+    for (let i = 0; i < nBand; i++) { const b = HZ.band[i]; if (b.on) piece(0, 1, b.x, b.z, b.dx, b.dz, 2.7, 13, ySea); }
+    if (HZ.wave > 0) {
+      const d = seaward(P.x, P.z), x = P.x + d[0] * 0.8, z = P.z + d[1] * 0.8;
+      piece(1, Math.min(1, HZ.wave / 0.8) * 0.8, x, z, d[0], d[1], 1.9, 1.7, c117Gy(x + d[0] * 0.8, z + d[1] * 0.8) + 0.07);
+    }
+    for (let i = 0; i < nJ; i++) { const j = HZ.jy[i]; if (j.life > 0) piece(2, Math.min(1, j.life / 4), j.x, j.z, 0.8, 0.6, 0.11, 0.34, j.y + 0.05); }
     gl.enable(gl.CULL_FACE);
   }
 
@@ -680,18 +703,25 @@ HZ.exitWas = false;
         VB.kp = (VB.kp || 0) + Math.sin(t * 1.15 + 1.2) * a * 0.7;
       }
     } catch (_) {}
-    const r = _rd.apply(this, arguments);
-    try { drawWorld(); } catch (_) {}
+    return _rd.apply(this, arguments);
+  };
+  const _sheet = tideSheet1125;
+  tideSheet1125 = function () {
+    const r = _sheet.apply(this, arguments);
+    if (HZ.nearSea) {
+      try { drawWorld(); } catch (e) { HZ.err = e && e.message; }
+      gl.useProgram(progT.p); enableAttrs(progT.a.aPos, progT.a.aUV, progT.a.aL);
+    }
     return r;
   };
 
   if (typeof HH !== 'undefined' && HH.on) {
     HH.on('extSave:filter', function (d) { try { d.coast113 = C113.pack(HZ); } catch (_) {} return d; }, { id: 'coast113-save', owner: 'claudeA', order: 1134 });
-    HH.on('extLoad:filter', function (r, d) { try { const n = C113.unpack(d && d.coast113); const cd = HZ.cd, jy = HZ.jy, band = HZ.band, vert = HZ.vert, icon = HZ.icon; Object.assign(HZ, n); HZ.cd = cd; HZ.jy = jy; HZ.band = band; HZ.vert = vert; HZ.icon = icon; HZ.hudKey = ''; } catch (_) {} return r; }, { id: 'coast113-load', owner: 'claudeA', order: 1134 });
+    HH.on('extLoad:filter', function (r, d) { try { const n = C113.unpack(d && d.coast113); const cd = HZ.cd, jy = HZ.jy, band = HZ.band, icon = HZ.icon; Object.assign(HZ, n); HZ.cd = cd; HZ.jy = jy; HZ.band = band; HZ.icon = icon; HZ.anchor = 0; HZ.hudKey = ''; } catch (_) {} return r; }, { id: 'coast113-load', owner: 'claudeA', order: 1134 });
   }
   if (typeof extReset === 'function') {
     const _rs = extReset;
-    extReset = function () { const r = _rs.apply(this, arguments); try { const keep = { cd: HZ.cd, jy: HZ.jy, band: HZ.band, vert: HZ.vert, icon: HZ.icon }; Object.assign(HZ, C113.blank(), keep); HZ.t = 0; HZ.wasWet = false; HZ.windHeld = 0; HZ.blown = 0; HZ.waveN = -1; HZ.surgeN = -1; HZ.hudKey = ''; HZ.scrapes = 0; } catch (_) {} return r; };
+    extReset = function () { const r = _rs.apply(this, arguments); try { const keep = { cd: HZ.cd, jy: HZ.jy, band: HZ.band, icon: HZ.icon }; Object.assign(HZ, C113.blank(), keep); HZ.t = 0; HZ.wasWet = false; HZ.windHeld = 0; HZ.blown = 0; HZ.waveN = -1; HZ.surgeN = -1; HZ.hudKey = ''; HZ.scrapes = 0; HZ.anchor = 0; for (let i = 0; i < 3; i++) HZ.band[i].on = 0; } catch (_) {} return r; };
   }
 
   window.__coast113 = {

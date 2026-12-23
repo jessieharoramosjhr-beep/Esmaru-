@@ -183,7 +183,7 @@ HH.stepsAfter16=(()=>{
     cover16(A,D,k,t){A.la=1.02;A.lf=2.25;A.lz=-.42;A.ra=.1;A.rf=.3;A.H1[0]=-.06;A.H1[1]=-.25;A.T1[1]=-.1},
     read16(A,D,k,t){C117_POSE.kneel(A,D);A.T1[0]=-.42;A.H1[0]=-.34;A.ra=1.05+.05*sin(t*.9);A.rf=.24;A.la=.7;A.lf=1.3;A.lz=-.2},
     grave16(A,D,k,t){C117_POSE.kneel(A,D);const s=sin(t*3.6);A.T1[0]=-.62-.05*s;A.H1[0]=-.16;A.la=1.02+.2*s;A.ra=1.02-.2*s;A.lf=.5-.3*s;A.rf=.5+.3*s;A.lz=.14;A.rz=-.14},
-    rope16(A,D,k,t){A.legs=[.5,-.5,-.34,-.3];A.P0[0]=D.legLen*.94;A.T1[0]=.12+.05*sin(t*1.5);A.la=A.ra=1.12+.06*sin(t*1.5);A.lf=.4;A.rf=.62;A.lz=-.2;A.rz=.18}
+    haul16(A,D,k,t){A.legs=[.5,-.5,-.34,-.3];A.P0[0]=D.legLen*.94;A.T1[0]=.12+.05*sin(t*1.5);A.la=A.ra=1.12+.06*sin(t*1.5);A.lf=.4;A.rf=.62;A.lz=-.2;A.rz=.18}
   });
   // ---------- meshes, built once ----------
   const bird=(d,o,open)=>{   // body along z, head at −z
@@ -310,7 +310,7 @@ HH.stepsAfter16=(()=>{
     const T=rec();run=null;if(!T||id!=='later16')return null;
     daily(hourOf(p.tod));
     const s=site(),S={x:s.stone[0],y:c117Gy(s.stone[0],s.stone[2]),z:s.stone[2]},E={x:s.exit[0],y:s.exit[1]+.02,z:s.exit[2]};
-    const trees=L.edge||L.gate,home=L.start,seatQ=(()=>{if(!T.carried)return null;T.hm=[+home.x.toFixed(1),+home.z.toFixed(1)];const q=seat(T);if(q&&hypot(q.x-home.x,q.z-home.z)<=7.5){T.at=null;return seat(T)}return q})();   // never on top of the millstone
+    const trees=HH.twoSteps16.lastTrees(L,dry),home=L.start,seatQ=(()=>{if(!T.carried)return null;T.hm=[+home.x.toFixed(1),+home.z.toFixed(1)];const q=seat(T);if(q&&hypot(q.x-home.x,q.z-home.z)<=7.5){T.at=null;return seat(T)}return q})();   // never on top of the millstone
     const F=p.after16??={};   // this day only
     const low=T.fetch===dayCount?lowWater(dayCount):0,hour=()=>hourOf(p.tod);
     let line='',lineT=0,hum=null,talkK='';
@@ -402,10 +402,10 @@ HH.stepsAfter16=(()=>{
     function bowlsAt(n,talk){
       const q=trees,a=yaw(q,home)+PI,y=c117Gy(q.x,q.z),ax=cos(a),az=-sin(a);
       c117Cast('Soren Moss',q.x,y,q.z,a,'bowls16',{talk,look:.08*sin(performance.now()/2600)});
-      for(let i=0;i<n;i++){const o=n>1?(i?.2:-.2):0,bx=q.x-sin(a)*.62+ax*o,bz=q.z-cos(a)*.62+az*o,by=c117Gy(bx,bz);c117Put('bowl16',c117TRS(bx,by,bz,0,0,0,1));c117Put('cloth16',c117TRS(bx,by,bz,.4,0,0,1),{tint:[.5,.46,.4]})}
+      for(let i=0;i<n;i++){const o=n>1?(i?.2:-.2):0,bx=q.x-sin(a)*.62+ax*o,bz=q.z-cos(a)*.62+az*o,by=c117Gy(bx,bz);c117Put('barley16',c117TRS(bx,by,bz,0,0,0,1));c117Put('cloth16',c117TRS(bx,by,bz,.4,0,0,1),{tint:[.5,.46,.4]})}
     }
     // Five of them round the stone.
-    const WORK=[['Tobin Moss','lever16',.95,-.5,{hand:'r',m:'pole16',rot:[.6,0,.2]}],['Oren Clay','lever16',.4,-1.15,{hand:'r',m:'pole16',rot:[.6,0,.2]}],['Toma Fen','rope16',2.3,.25,0],['Ivo Reed','dig16',-.5,.75,0],['Soren Moss','kneel',-.75,-.35,0]];
+    const WORK=[['Tobin Moss','lever16',.95,-.5,{hand:'r',m:'pole16',rot:[.6,0,.2]}],['Oren Clay','lever16',.4,-1.15,{hand:'r',m:'pole16',rot:[.6,0,.2]}],['Toma Fen','haul16',2.3,.25,0],['Ivo Reed','dig16',-.5,.75,0],['Soren Moss','kneel',-.75,-.35,0]];
     function party(H){
       const l=max(.1,dist(S,E)),u={x:(E.x-S.x)/l,z:(E.z-S.z)/l},t=performance.now()/1000;
       WORK.forEach(([n,pose,f,s,hold],i)=>{
@@ -461,7 +461,7 @@ HH.stepsAfter16=(()=>{
         const c=HH.birthday16.clearing(home);island16(c);
         stage(H=>{around(H,'fire',c,5,-1.35,.8,1.55,'eat16');const e=taviEnt(),x=c.x-1.3,z=c.z-.7;if(e)c117CastEnt(e,x,c117Gy(x,z),z,yaw({x,z},c),'shade16',{talk:H.talk('Tavi'),face:talkK==='tavi'?undefined:{lid:1}});
           c117Cast('Lisuna',c.x+.2,c117Gy(c.x+.2,c.z-1.6),c.z-1.6,yaw({x:c.x+.2,z:c.z-1.6},c),'eat16',{talk:H.talk('Lisuna')});
-          for(let i=0;i<4;i++){const a=i*1.5+.4,x=c.x+sin(a)*.62,z=c.z+cos(a)*.62;c117Put('bowl16',c117TRS(x,c117Gy(x,z),z,0,0,0,1))}
+          for(let i=0;i<4;i++){const a=i*1.5+.4,x=c.x+sin(a)*.62,z=c.z+cos(a)*.62;c117Put('barley16',c117TRS(x,c117Gy(x,z),z,0,0,0,1))}
           c117Light(c.x,c.y+1,c.z,6,[1,.58,.3],1,true);lens(H,'supper16'+talkK,talkK?[head({x:c.x-1.3,z:c.z-.7}),head({x:c.x+.2,z:c.z-1.6})]:[head({x:c.x-1.3,z:c.z-.7}),head(c,.8),head({x:c.x+.2,z:c.z-1.6})],talkK?2.2:3.5,talkK?.2:.6,.42,talkK?yaw({x:c.x-.55,z:c.z-1.15},c)+PI:undefined)},todOf(20));
         const done=k=>{T.supper=0;T.known=dayCount;T.how=k;T.fetch=dayCount+1;T.bed='last';T.tv=1;T.tvDay=dayCount;spend(max(0,20.5-h0));back()};
         scene('Supper','Soren','“Tell it again,” Soren says. “From the stones.”\n\nTavi has her eyes shut. She hasn’t eaten.','fear',[

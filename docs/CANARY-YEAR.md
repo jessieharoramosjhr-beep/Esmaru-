@@ -34,6 +34,14 @@ The game's year is 32 days in four seasons of 8 days: 0 spring, 1 summer, 2 autu
   - [Euronews 2026: rockfalls after rain in Gran Canaria](https://www.euronews.com/2026/03/30/in-gran-canaria-heavy-rainfall-is-the-main-factor-behind-frequent-rockfalls)
   - [Dartmouth Flood Observatory: Canary Islands](https://floodobservatory.colorado.edu/wiki/Canary_Islands)
 
+**How a rip current looks** (23 Dec 2026; read as search extracts, the pages themselves would not open)
+- A darker lane of deeper water between sandbars, and a break in the pattern of incoming waves [S:
+  [US National Weather Service](https://www.weather.gov/media/safety/2021_RipCurrentBasics_final.pdf)].
+- It can also show none of these signs [S: same service], so the game never promises that a calm sea is safe.
+- Water of another colour from sand and weed dragged out, with foam at the edges [S:
+  [OCU](https://www.ocu.org/consumo-familia/viajes-vacaciones/consejos/evitar-ahogamientos-en-verano)].
+- Foam drifting out to sea along the lane [G].
+
 ## Land and life
 - **Growing season:**
   - It starts in late autumn with the rains and ends in early spring to early summer (Sentinel-2 study).

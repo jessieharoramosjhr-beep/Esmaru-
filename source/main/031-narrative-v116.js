@@ -1069,7 +1069,7 @@ function c117DrawActors(L) {
   for (const a of C117.cast) { if (!a.dna) continue;
     // All ten memory actors keep their marks. Only skin bodies in the lens.
     if(st.marine16&&!frusSphere(a.x,a.y+.84,a.z,1.66))continue;
-    const o = { pose117: a.pose, noGround118: !!a.airborne, k117: a.k || 0, look117: a.look, tilt117: a.tilt, chase16: !!a.chase16, spd: a.spd ?? (a.mvf ? 1.2 : 0), talk: !!a.talk, face: a.face || undefined, wave: false };
+    const o = { pose117: a.pose, noGround118: !!a.airborne, k117: a.k || 0, look117: a.look, tilt117: a.tilt, chase16: !!a.chase16, spd: a.spd ?? (a.mvf ? 1.2 : 0), talk: !!a.talk, face: a.face || undefined, wave: false }; if (a.held) o.held16 = a.held; /* 055zzzzv: the hand that holds it closes on it */
     if(a.eyes16){
       if(S.viewmodel===false)continue;
       o.eyes16=true;

@@ -115,7 +115,7 @@ function fpBare1214() { return HAND1214.bare ? HAND1214.bare.apply(null, argumen
   const archW = (i, cup) => FING[i].w - cup * [.0016, 0, .0032, .0078][i];
 
   /* ---------- the vertex buffer: position, normal, colour, (occlusion, material, u, v), s ---------- */
-  const ST = 14, MAXV = 3200, VB = new Float32Array(MAXV * ST), CEN = new Float32Array(MAXV * 3), PART = new Uint8Array(MAXV);
+  const ST = 14, MAXV = 6400, VB = new Float32Array(MAXV * ST), CEN = new Float32Array(MAXV * 3), PART = new Uint8Array(MAXV);
   let nv = 0; const grids = [];
   function vput(p, c, col, ao, mat, u, v, s, part) {
     if (nv >= MAXV) return; const o = nv * ST; VB[o] = p[0]; VB[o + 1] = p[1]; VB[o + 2] = p[2]; VB[o + 6] = col[0]; VB[o + 7] = col[1]; VB[o + 8] = col[2];
@@ -133,11 +133,55 @@ function fpBare1214() { return HAND1214.bare ? HAND1214.bare.apply(null, argumen
         let l = Math.hypot(nx, ny, nz); if (l < 1e-12) { nx = ox; ny = oy; nz = oz; l = Math.hypot(nx, ny, nz) || 1; }
         if (nx * ox + ny * oy + nz * oz < 0) l = -l; VB[id * ST + 3] = nx / l; VB[id * ST + 4] = ny / l; VB[id * ST + 5] = nz / l; } } }
   function indexBuf() {
-    const key = grids.map(g => g.R + ',' + g.M + (g.closed ? 'c' : 'o')).join(';'); let ib = H.ibos.get(key); if (ib) return ib;
+    const key = grids.map(g => g.R + ',' + g.M + (g.closed ? 'c' : 'o')).join(';') + (sculpt ? sculpt.sex + sculpt.at : ''); let ib = H.ibos.get(key); if (ib) return ib;
     const I = []; for (const g of grids) { const { o, R, M, closed } = g; const J = closed ? M : M - 1;
       for (let i = 0; i < R - 1; i++) for (let j = 0; j < J; j++) { const a = o + i * M + j, b = o + i * M + (j + 1) % M, c = o + (i + 1) * M + (j + 1) % M, d = o + (i + 1) * M + j; I.push(a, b, c, a, c, d); } }
+    if (sculpt) for (const f of sculpt.F) I.push(f + sculpt.at);
     const b = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(I), gl.STATIC_DRAW);
     ib = { b, n: I.length }; if (H.ibos.size > 24) { for (const v of H.ibos.values()) gl.deleteBuffer(v.b); H.ibos.clear(); } H.ibos.set(key, ib); return ib; }
+
+  /* ---------- the sculpted hand (23 Dec 2026) ----------
+     Jessie: "improve those hand animation too please", "Not just motion but the way it looks", "make a more masculine version of my hand
+     for playing as Mateo or male heir". The joints, grips, springs and light below are unchanged; what they move is now the hand
+     baked from Jessie's own (055uz, tools/hands/bake-hand.py): the masculine sculpt for Mateo and a male heir, Jessie's for a
+     female heir. Each vertex follows one or two of the same seventeen bones the solver already places. The tubes stay as the
+     fallback if the sculpt is missing. */
+  let sculpt = null; const SCULPT = {}, BM = new Float64Array(17 * 12), QV = [0, 0, 0];
+  const BPH = [[.046, .032, .027], [.040, .025, .019], [.045, .029, .021], [.042, .027, .020], [.033, .020, .018]], BTH = nrm([-.34, -.80, -.50]);
+  /* the thumb's own rest axes in the sculpt: along it, and square to its nail */
+  const BTA = (() => { const g = orth(nrm([-.5, -.4, 1]), BTH), p = orth([-1, 0, 0], BTH), Y = scl(nrm(add(scl(g, .62), scl(p, .38))), -1); return { X: crs(Y, BTH), Y, Z: BTH }; })();
+  function sculptOf() {
+    if (typeof BHANDS === 'undefined' || !BHANDS.on || !BHANDS.tape || H.tubes) return null; const sex = H.sexOv || BHANDS.sexOf(playerDNA()); if (SCULPT[sex]) return SCULPT[sex]; const M = BHANDS.tape(sex, 0); if (!M) return null;
+    /* bone origins; the wrist drawn to this arm; which part each vertex belongs to */
+    const O = [[0, 0, 0], [0, 0, 0]]; for (const f of BHANDS.layout({ H: 1.75, faR: .045 }, 1)) for (let k = 0; k < 3; k++) O.push(f[k]);
+    const F = Array.from(M.F), extra = [], seen = new Map(), P = new Float32Array(M.n * 3), P2 = new Float32Array(M.n * 3), part = new Uint8Array(M.n), up = new Float32Array(M.n), w = new Float32Array(M.n);
+    for (let i = 0; i < M.n; i++) { let x = M.P[i * 3], y = M.P[i * 3 + 1], z = M.P[i * 3 + 2]; const arm = M.b[i] < 2 && M.b2[i] < 2, q = sm(-.042, -.002, y), tuck = 1 - .10 * sm(.004, .018, y);
+      if (arm) { x *= (1 + ((x > 0 ? .0160 : .0172) / .0185 - 1) * q) * tuck; z *= (1 + (.0268 / .026 - 1) * q) * tuck; }
+      const a = O[M.b[i]], b = O[M.b2[i]]; P[i * 3] = x - a[0]; P[i * 3 + 1] = y - a[1]; P[i * 3 + 2] = z - a[2]; P2[i * 3] = x - b[0]; P2[i * 3 + 1] = y - b[1]; P2[i * 3 + 2] = z - b[2];
+      const d = M.w[i] > .5 ? M.b2[i] : M.b[i]; part[i] = d < 2 ? 0 : 1 + ((d - 2) / 3 | 0); up[i] = sm(-.026, .008, y); w[i] = arm ? BHANDS.foreShare(y) : M.w[i]; if (arm) w[i] = M.b[i] === 1 ? w[i] : 1 - w[i]; }
+    /* one part per triangle: the vertices along each border are doubled, so the shader never blends two part numbers */
+    for (let t = 0; t < F.length; t += 3) { const q = Math.max(part[F[t]], part[F[t + 1]], part[F[t + 2]]); for (let k = 0; k < 3; k++) { const i = F[t + k]; if (part[i] === q) continue; const id = i * 8 + q; if (!seen.has(id)) { seen.set(id, M.n + extra.length / 2); extra.push(i, q); } F[t + k] = seen.get(id); } }
+    return SCULPT[sex] = { sex, M, F, extra, P, P2, part, up, w, col: new Float32Array(M.n * 3), skin: '', at: 0, wide: sex === 'm' ? 1.12 : 1 };
+  }
+  const bset = (b, x, y, z, t) => { const o = b * 12; for (let i = 0; i < 3; i++) { BM[o + i] = x[i]; BM[o + 3 + i] = y[i]; BM[o + 6 + i] = z[i]; BM[o + 9 + i] = t[i]; } };
+  function sculptArm(J, af) { const { O, L, F, D, S, thick: th } = J; bset(0, scl(af.Y, S * th), scl(af.Z, -S), scl(af.X, -S * th), O); bset(1, scl(D, S * th), scl(F, -S * 1.047), scl(L, -S * sculpt.wide), O); }
+  /* a point of the forearm (d up the arm from the wrist, lat to the thumb side, ver to the back), bent the way the sculpt bends there */
+  function armPoint(d, lat, ver, th) { const x = ver / th, z = -lat / th, u = BHANDS.foreShare(d), v = 1 - u, p = [0, 0, 0]; for (let k = 0; k < 3; k++) p[k] = u * (BM[k] * x + BM[3 + k] * d + BM[6 + k] * z + BM[9 + k]) + v * (BM[12 + k] * x + BM[15 + k] * d + BM[18 + k] * z + BM[21 + k]); return p; }
+  function sculptPut(J, chains, tch, af) {
+    const { O, L, F, D, S, T, thick: th } = J, C = sculpt, M = C.M, sk = J.T.dors, key = sk[0] + ',' + sk[1] + ',' + sk[2];
+    for (let f = 0; f < 5; f++) { const ch = f ? chains[f - 1] : tch, len = f ? FING[f - 1].L : THUMB.L;
+      for (let k = 0; k < 3; k++) { const R = ch.R[k + 1], y = len[k] / BPH[f][k] * S, t = S * th; if (f) bset(2 + f * 3 + k, scl(R.Y, t), scl(R.Z, -y), scl(R.X, -t), ch.p[k]);
+        else { const col = j => [0, 1, 2].map(i => (R.X[i] * BTA.X[j] + R.Y[i] * BTA.Y[j]) * t + R.Z[i] * BTA.Z[j] * y); bset(2 + k, col(0), col(1), col(2), ch.p[k]); } } }
+    if (C.skin !== key) { C.skin = key; const tn = BHANDS.tones(sk); for (let i = 0; i < M.n; i++) { BHANDS.skinAt(M, i, tn, QV); const c = lrp(T.palm, T.dors, sm(-.4, .4, M.N[i * 3])), u = C.up[i]; for (let k = 0; k < 3; k++) C.col[i * 3 + k] = QV[k] + (c[k] - QV[k]) * u; } }
+    C.at = nv; const { P, P2, w } = C;
+    for (let i = 0; i < M.n; i++) { const o = (nv + i) * ST, q = i * 3, a = M.b[i] * 12, b = M.b2[i] * 12, u = w[i], v = 1 - u, x = P[q], y = P[q + 1], z = P[q + 2], x2 = P2[q], y2 = P2[q + 1], z2 = P2[q + 2], nx = M.N[q], ny = M.N[q + 1], nz = M.N[q + 2];
+      for (let k = 0; k < 3; k++) { VB[o + k] = v * (BM[a + k] * x + BM[a + 3 + k] * y + BM[a + 6 + k] * z + BM[a + 9 + k]) + u * (BM[b + k] * x2 + BM[b + 3 + k] * y2 + BM[b + 6 + k] * z2 + BM[b + 9 + k]);
+        VB[o + 3 + k] = v * (BM[a + k] * nx + BM[a + 3 + k] * ny + BM[a + 6 + k] * nz) + u * (BM[b + k] * nx + BM[b + 3 + k] * ny + BM[b + 6 + k] * nz); VB[o + 6 + k] = C.col[q + k]; }
+      const l = 1 / (Math.hypot(VB[o + 3], VB[o + 4], VB[o + 5]) || 1); VB[o + 3] *= l; VB[o + 4] *= l; VB[o + 5] *= l;
+      VB[o + 9] = 1; VB[o + 10] = 200 + C.part[i]; VB[o + 11] = M.UV[i * 2] / 65535; VB[o + 12] = M.UV[i * 2 + 1] / 65535; VB[o + 13] = C.up[i]; PART[nv + i] = C.part[i]; }
+    const E = C.extra; for (let k = 0; k < E.length; k += 2) { const to = nv + M.n + k / 2, o = to * ST, f = (nv + E[k]) * ST; VB.copyWithin(o, f, f + ST); VB[o + 10] = 200 + E[k + 1]; PART[to] = E[k + 1]; }
+    nv += M.n + E.length / 2;
+  }
 
   /* ---------- skin tones from the character's skin ---------- */
   function tones(sk) {
@@ -188,7 +232,7 @@ function fpBare1214() { return HAND1214.bare ? HAND1214.bare.apply(null, argumen
   }
   function fingerChain(i, A, sp, cup, O, L, F, D, S) {
     const f = FING[i], k = clamp01(A[0] / 1.4), spl = f.so * sp * (1 - k) + f.sc * k;
-    const Rb = abd({ X: L, Y: D, Z: F }, spl), p0 = ma(ma(ma(O, L, f.u * S), F, f.v * S), D, archW(i, cup) * S);
+    const Rb = abd({ X: L, Y: D, Z: F }, spl), p0 = ma(ma(ma(O, L, f.u * S * (sculpt ? sculpt.wide : 1)), F, f.v * S), D, archW(i, cup) * S);
     const R0 = flex(Rb, A[0]), p1 = ma(p0, R0.Z, f.L[0] * S), R1 = flex(R0, A[1]), p2 = ma(p1, R1.Z, f.L[1] * S), R2 = flex(R1, A[2]), p3 = ma(p2, R2.Z, f.L[2] * S);
     return { p: [p0, p1, p2, p3], R: [Rb, R0, R1, R2], A };
   }
@@ -203,12 +247,12 @@ function fpBare1214() { return HAND1214.bare ? HAND1214.bare.apply(null, argumen
   /* ---------- the grip, solved: each joint closes until something touches ---------- */
   const GA = .2, GVC = .068;
   function solveGrip(g, S, th) {
-    const key = (g ? g.id : 'none') + ':' + S.toFixed(3) + ':' + th.toFixed(3); let R = H.solved.get(key); if (R) return R;
+    const key = (sculpt ? sculpt.sex : '') + (g ? g.id : 'none') + ':' + S.toFixed(3) + ':' + th.toFixed(3); let R = H.solved.get(key); if (R) return R;
     const L = [1, 0, 0], F = [0, 1, 0], D = [0, 0, 1], O = [0, 0, 0], ca = Math.cos(GA), sa = Math.sin(GA), Hd = [ca, sa, 0], cup = .55;
-    const tpc = palmPt(GVC / .09, -Math.PI / 2, cup, [1, 1, 1, 1])[1] * -S, yc = g.yc, r0 = rAt(g, yc), C = [0, GVC * S, -(tpc + r0) + .0008];
+    /* the sculpt's flesh is fuller than the tubes': its own measure, so the fingers stop on the handle and not in it */ const rk = sculpt ? (sculpt.sex === 'm' ? 1.26 : 1.12) : 1, tpc = palmPt(GVC / .09, -Math.PI / 2, cup, [1, 1, 1, 1])[1] * -S + (sculpt ? .0022 * S : 0), yc = g.yc, r0 = rAt(g, yc), C = [0, GVC * S, -(tpc + r0) + .0008];
     const rAtF = p => rAt(g, yc + dot(sub(p, C), Hd)), squash = .0004;
     const out = { f: [], th: null, yc, r0, tpc };
-    for (let i = 0; i < 4; i++) { const A = [.12, .12, .06], MAX = [1.6, 1.9, 1.25], rr = FING[i].r.map(x => x * S * th);
+    for (let i = 0; i < 4; i++) { const A = [.12, .12, .06], MAX = [1.6, 1.9, 1.25], rr = FING[i].r.map(x => x * S * th * rk);
       const pen = (j) => { const ch = fingerChain(i, A, 0, cup, O, L, F, D, S); for (let q = j; q < 3; q++) { const mid = lrp(ch.p[q], ch.p[q + 1], .5), rad = (rr[q] + rr[q + 1]) * .5 * RY * PADK[q];
           if (segLine(ch.p[q], ch.p[q + 1], C, Hd) < rAtF(mid) + rad - squash) return true; } return false; };
       for (let j = 0; j < 3; j++) { if (pen(j)) continue; let hit = -1; const lo = A[j];
@@ -216,7 +260,7 @@ function fpBare1214() { return HAND1214.bare ? HAND1214.bare.apply(null, argumen
         if (hit < 0) { A[j] = MAX[j]; continue; } let a0 = hit - .05, a1 = hit; for (let it = 0; it < 12; it++) { const m = (a0 + a1) / 2; A[j] = m; if (pen(j)) a1 = m; else a0 = m; } A[j] = a0; }
       out.f.push(A.slice()); }
     /* the thumb wraps the other way round the handle and comes to rest on the index and middle fingers */
-    const ich = fingerChain(0, out.f[0], 0, cup, O, L, F, D, S), mch = fingerChain(1, out.f[1], 0, cup, O, L, F, D, S), irr = FING[0].r.map(x => x * S * th), trr = THUMB.r.map(x => x * S * th);
+    const ich = fingerChain(0, out.f[0], 0, cup, O, L, F, D, S), mch = fingerChain(1, out.f[1], 0, cup, O, L, F, D, S), irr = FING[0].r.map(x => x * S * th * rk), trr = THUMB.r.map(x => x * S * th * rk);
     const tA = [0, .05, .05], tpen = j => { const ch = thumbChain(tA[1], tA[2], GRIP_TH.d, GRIP_TH.roll, O, L, F, D, S);
       for (let q = Math.max(1, j); q < 3; q++) { const rad = (trr[q] + trr[q + 1]) * .5 * RY, mid = lrp(ch.p[q], ch.p[q + 1], .5);
         if (segLine(ch.p[q], ch.p[q + 1], C, Hd) < rAtF(mid) + rad - squash) return true;
@@ -229,7 +273,7 @@ function fpBare1214() { return HAND1214.bare ? HAND1214.bare.apply(null, argumen
 
   /* ---------- the fist, solved: the fingers fold until their pads meet the palm, the thumb closes over the index and middle ---------- */
   function solveFist(S, th) {
-    const key = 'fist:' + S.toFixed(3) + ':' + th.toFixed(3); let R = H.solved.get(key); if (R) return R;
+    const key = (sculpt ? sculpt.sex : '') + 'fist:' + S.toFixed(3) + ':' + th.toFixed(3); let R = H.solved.get(key); if (R) return R;
     const L = [1, 0, 0], F = [0, 1, 0], D = [0, 0, 1], O = [0, 0, 0], cup = POSE.fist.cup, fl = [1, 1, 1, 1], squash = .0004, TH = H.FIST_TH || POSE.fist.th;
     const palmW = (u, v) => { const t = clamp01(v / vAtLat(u)); let best = 0, bd = 9; for (let k = 1; k < 24; k++) { const q = palmPt(t, -Math.PI + k / 24 * Math.PI, cup, fl), dd = Math.abs(q[0] * th - u); if (dd < bd) { bd = dd; best = q[1] * th; } } return best; };
     const out = { f: [], th: null };
@@ -252,20 +296,23 @@ function fpBare1214() { return HAND1214.bare ? HAND1214.bare.apply(null, argumen
   /* ---------- the shader: the scene's sun, sky and torchlight, crisp capsule shadows, creases and nails ---------- */
   function prog() {
     if (H.prog) return H.prog;
+    const der = typeof BHANDS !== 'undefined' && BHANDS.glsl && gl.getExtension('OES_standard_derivatives');
     H.prog = mkProg(`attribute vec3 aPos,aNor,aCol;attribute vec4 aX;attribute float aS;uniform mat4 uVP,uM;uniform vec3 uCam;varying vec3 vP,vN,vC;varying vec4 vX;varying float vS,vD;
 void main(){vec4 w=uM*vec4(aPos,1.);vP=aPos;vN=aNor;vC=aCol;vX=aX;vS=aS;vD=length(w.xyz-uCam);gl_Position=uVP*w;}`,
-`#ifdef GL_FRAGMENT_PRECISION_HIGH
+`${der ? '#extension GL_OES_standard_derivatives : enable\n' : ''}#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
 #endif
 uniform vec3 uSunV,uSunC,uSky,uGnd,uBLc,uUpV,uBlV;uniform vec4 uCaps[28];uniform float uNC,uDbg;uniform vec2 uSkG;varying vec3 vP,vN,vC;varying vec4 vX;varying float vS,vD;${FOGF}
+uniform sampler2D uHMap;uniform float uHOn;uniform vec3 uHSkin;${typeof BHANDS !== 'undefined' && BHANDS.glsl ? BHANDS.glsl + (der ? BHANDS.glslBump : '') : 'vec3 handTone(vec3 s,vec3 m){return s;}'}
 float ln(float x,float c,float w){float d=(x-c)/w;return exp(-d*d);}
 float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+vec2(1.,1.)),f.x),f.y);}
 float shad(vec3 p,vec3 L,float pt){float s=1.;for(int i=0;i<14;i++){if(float(i)>=uNC)break;vec4 A=uCaps[i*2];vec4 B4=uCaps[i*2+1];vec3 B=B4.xyz;vec3 d2=B-A.xyz,r0=p-A.xyz;float e=max(dot(d2,d2),1e-8),b=dot(L,d2),c=dot(L,r0),f=dot(d2,r0);if(abs(B4.w-pt)<.5&&length(r0-d2*clamp(f/e,0.,1.))<A.w*1.5)continue;float dn=e-b*b;float t=dn>1e-9?max((b*f-c*e)/dn,0.):0.;float u=clamp((b*t+f)/e,0.,1.);vec3 q=A.xyz+d2*u;t=max(dot(q-p,L),0.);s=min(s,smoothstep(A.w*.88,A.w*1.06,length(p+L*t-q)));}return s;}
-void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX.x,u=vX.z,v=vX.w,s=vS;vec3 al=vC;float skin=1.-step(2.5,m);float spP=18.,spI=.06;
- if(m<.5){float th=step(9.5,u);float uu=u-10.*th;float pal=smoothstep(-.12,-.55,s),dor=smoothstep(.25,.8,s);
+void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX.x,u=vX.z,v=vX.w,s=vS;vec3 al=vC;float hd=step(150.,vX.y);if(hd>.5){m=2.;pt=floor(vX.y-199.5);}float skin=1.-step(2.5,m);float spP=18.,spI=.06;
+ if(hd>.5){if(uHOn>.5){vec3 q=texture2D(uHMap,vec2(u,v)).rgb;float nl=smoothstep(.55,.72,q.b);al=mix(handTone(uHSkin,q),vC,s);${der ? 'N=handBump(uHMap,vec2(u,v),N,vP,1.-s);' : ''}spP=mix(18.,60.,nl);spI=mix(.06,.30,nl);}}
+ else if(m<.5){float th=step(9.5,u);float uu=u-10.*th;float pal=smoothstep(-.12,-.55,s),dor=smoothstep(.25,.8,s);
   float cr=(1.-th)*(ln(uu,.40,.016)+.75*ln(uu,.45,.012))+ln(uu,.975,.014)+.85*ln(uu,1.03,.012)+.85*ln(uu,1.975,.014);
   float cu=uu+.035*v*v;float wr=.5+.5*cos(cu*6.2832*26.);float kw=wr*(ln(uu,1.,.065)+.8*ln(uu,2.,.05)+(1.-th)*.5*ln(uu,0.,.07));
   al*=1.-.34*cr*pal-.16*kw*dor;al*=.97+.05*vn(vec2(uu*38.,atan(s,v)*5.));}
@@ -321,6 +368,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
 
   /* ---------- one hand: frames, joints, mesh, contact, occlusion, draw ---------- */
   const caps = [], SLV0 = .166; /* where the rolled sleeve begins, up the forearm from the wrist */
+  const ARMT = [.206, .186, .166, .148, .128, .104, .08, .056, .036, .02, .008], ARMS = [.206, .186, .166, .148, .128, .104, .08, .056, .040, .028, .018, .010, .002];
   function build(J) {
     nv = 0; grids.length = 0; caps.length = 0;
     const { O, L, F, D, S, T, ang, cup } = J, th = J.thick, fl = [0, 1, 2, 3].map(i => clamp01(ang[i * 3] / 1.4));
@@ -329,24 +377,24 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
        the elbow, the brachioradialis swelling on the thumb side, flatter and narrower at the wrist */
     const M = 24, ad = J.ad, Za = scl(ad, -1), Xa = orth(L, Za), Ya = orth(orth(D, Za), Xa), pf = { X: L, Y: D, Z: F }, af = { X: Xa, Y: Ya, Z: Za };
     const armR = (d, c0, s0) => { const e = 2 / (2 + .7 * (1 - sm(0, .07, d))), c = Math.sign(c0) * Math.pow(Math.abs(c0), e), s = Math.sign(s0) * Math.pow(Math.abs(s0), e), k = clamp01(d / .2), W = (.0262 + .0075 * Math.pow(k, 1.2)) * th * (1 + .1 * sm(.08, .2, d) * Math.max(0, c) * (.6 + .4 * s)), Td = (.0152 + .0085 * Math.pow(k, 1.3)) * th, Tp = (.0162 + .009 * Math.pow(k, 1.3)) * th; return [W * c, (s > 0 ? Td : Tp) * s]; };
-    const o = nv; let R = 0; const skR = [];
-    for (const d of [.206, .186, .166, .148, .128, .104, .08, .056, .036, .02, .008]) { const fr = d < .06 ? fbl(af, pf, Math.pow(1 - d / .06, 2) * .92) : af, Cc = ma(O, ad, d * S), rr = new Float64Array(M);
-      for (let j = 0; j < M; j++) { const ph = j / M * TAU, c = Math.cos(ph), s = Math.sin(ph), [lat, ver] = armR(d, c, s); rr[j] = Math.hypot(lat, ver);
-        vput(add(Cc, add(scl(fr.X, lat * S), scl(fr.Y, ver * S))), Cc, lrp(T.palm, T.dors, sm(-.4, .4, s)), 1 - .5 * sm(SLV0 - .014, SLV0 + .004, d), 2, d * 8, ph, s, 0); } R++; skR.unshift({ d, r: rr }); }
-    const TS = [0, .1, .22, .35, .48, .6, .71, .8, .88, .94, .98, 1, 1.02, 1.035, 1.045];
+    const o = nv; let R = 0; const skR = []; if (sculpt) sculptArm(J, af);
+    for (const d of sculpt ? ARMS : ARMT) { const inn = sculpt && d < .004 ? .90 : 1; const fr = d < .06 ? fbl(af, pf, Math.pow(1 - d / .06, 2) * .92) : af, Cc = ma(O, ad, d * S), rr = new Float64Array(M);
+      for (let j = 0; j < M; j++) { const ph = j / M * TAU, c = Math.cos(ph), s = Math.sin(ph), a2 = armR(d, c, s), lat = a2[0] * inn, ver = a2[1] * inn; rr[j] = Math.hypot(lat, ver);
+        vput(sculpt && d < .06 ? armPoint(d, lat, ver, th) : add(Cc, add(scl(fr.X, lat * S), scl(fr.Y, ver * S))), Cc, lrp(T.palm, T.dors, sm(-.4, .4, s)), 1 - .5 * sm(SLV0 - .014, SLV0 + .004, d), 2, d * 8, ph, s, 0); } R++; skR.unshift({ d, r: rr }); }
+    if (!sculpt) { const TS = [0, .1, .22, .35, .48, .6, .71, .8, .88, .94, .98, 1, 1.02, 1.035, 1.045];
     for (const t of TS) { const cap = t > 1 ? [1, .85, .58, .22][Math.round((t - 1) / .015)] || .22 : 1, Cc = Pl(0, vAtLat(0) * Math.min(1, t), 0);
       for (let j = 0; j < M; j++) { const ph = j / M * TAU, s = Math.sin(ph); const q = palmPt(Math.min(1, t), ph, cup, fl); let lat = q[0] * th, ver = q[1] * th, vv = q[2];
         if (t > 1) { lat *= cap; ver = ver * cap + (1 - cap) * .0012; vv = vAtLat(q[0]) + (1 - cap) * .0062 + (s < 0 ? .0085 * Math.pow(-s, 1.5) * cap : 0); }
         const df = sm(-.3, .3, s); let col = lrp(T.palm, T.dors, df);
         if (s > 0 && t > .82) { let kb = 0; for (let i = 0; i < 4; i++) kb += Math.exp(-Math.pow((q[0] - FING[i].u) / .0062, 2)); col = lrp(col, T.knuck, Math.min(1, kb) * sm(.82, 1, t) * .55 * s); }
-        vput(Pl(lat, vv, ver), Cc, col, 1, 1, q[0] / .0386, Math.min(1.05, t), s, 0); } R++; }
+        vput(Pl(lat, vv, ver), Cc, col, 1, 1, q[0] / .0386, Math.min(1.05, t), s, 0); } R++; } }
     grid(o, R, M, true);
     /* fingers */
     const chains = [];
     for (let i = 0; i < 4; i++) { const ch = fingerChain(i, [ang[i * 3], ang[i * 3 + 1], ang[i * 3 + 2]], J.sp, cup, O, L, F, D, S); chains.push(ch);
-      digit(ch, FING[i].r.map(x => x * S * th), FING[i].L.map(x => x * S), null, 0, 2 + i, T, false); }
+      if (!sculpt) digit(ch, FING[i].r.map(x => x * S * th), FING[i].L.map(x => x * S), null, 0, 2 + i, T, false); }
     const tch = thumbChain(ang[12], ang[13], J.thd, J.thr, O, L, F, D, S);
-    if (!H.dbgNoThumb) digit({ p: tch.p, R: tch.R, A: [0, ang[12], ang[13]] }, THUMB.r.map(x => x * S * th), THUMB.L.map(x => x * S), null, 10, 1, T, true);
+    if (sculpt) sculptPut(J, chains, tch, af); else if (!H.dbgNoThumb) digit({ p: tch.p, R: tch.R, A: [0, ang[12], ang[13]] }, THUMB.r.map(x => x * S * th), THUMB.L.map(x => x * S), null, 10, 1, T, true);
     const handEnd = nv;
     /* the handle */
     let hg = null;
@@ -381,10 +429,11 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
       for (const q of skR) if (q.d >= s0) for (let j = 0; j < M; j++) qa.sleeve = Math.min(qa.sleeve, (radAt(slR, q.d, j) - q.r[j]) * S);
       for (const q of slR) if (q.d <= k1) for (let j = 0; j < M; j++) qa.sleeve = Math.min(qa.sleeve, (q.r[j] - radAt(skR, q.d, j)) * S); }
     if (hg) { const { g, G, b } = hg;
-      for (let k = 0; k < handEnd; k++) { const o2 = k * ST, q = [VB[o2] - G.p[0], VB[o2 + 1] - G.p[1], VB[o2 + 2] - G.p[2]], y = dot(q, b);
-        if (y < g.y0 - .004 || y > g.y1 + .004) continue; const rad = sub(q, scl(b, y)), d = len(rad), r = rAt(g, y), gap = d - r, part = PART[k];
-        if (VB[o2 + 10] % 10 !== 3) { if (part >= 2 && part <= 5) qa.fingers[part - 2] = Math.min(qa.fingers[part - 2], gap); else if (part === 1) qa.thumb = Math.min(qa.thumb, gap); else qa.palm = Math.min(qa.palm, gap); }
-        if (gap < -qa.press && d > 1e-6) { const nd = (r - qa.press) / d; VB[o2] = G.p[0] + b[0] * y + rad[0] * nd; VB[o2 + 1] = G.p[1] + b[1] * y + rad[1] * nd; VB[o2 + 2] = G.p[2] + b[2] * y + rad[2] * nd; } } }
+      const gx = G.p[0], gy = G.p[1], gz = G.p[2];
+      for (let k = 0; k < handEnd; k++) { const o2 = k * ST, q0 = VB[o2] - gx, q1 = VB[o2 + 1] - gy, q2 = VB[o2 + 2] - gz, y = q0 * b[0] + q1 * b[1] + q2 * b[2];
+        if (y < g.y0 - .004 || y > g.y1 + .004) continue; const r0 = q0 - b[0] * y, r1 = q1 - b[1] * y, r2 = q2 - b[2] * y, d = Math.hypot(r0, r1, r2); if (d > .05) continue; const r = rAt(g, y), gap = d - r, part = PART[k];
+        if (VB[o2 + 10] >= 200 || VB[o2 + 10] % 10 !== 3) { if (part >= 2 && part <= 5) qa.fingers[part - 2] = Math.min(qa.fingers[part - 2], gap); else if (part === 1) qa.thumb = Math.min(qa.thumb, gap); else qa.palm = Math.min(qa.palm, gap); }
+        if (gap < -qa.press && d > 1e-6) { const nd = (r - qa.press) / d; VB[o2] = gx + b[0] * y + r0 * nd; VB[o2 + 1] = gy + b[1] * y + r1 * nd; VB[o2 + 2] = gz + b[2] * y + r2 * nd; } } }
     J.qa = qa;
     normals();
     /* casters: the palm, the thumb, each finger's proximal and middle phalanx, the handle */
@@ -396,13 +445,15 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     cap(ma(O, ad, .206 * S), ma(O, ad, Math.min(J.Ed, .3 * S)), .031 * S * th, 7);
     if (hg) { const r = rAt(hg.g, hg.g.yc); cap(ma(hg.G.p, hg.b, Math.max(hg.g.y0, hg.g.yc - .14)), ma(hg.G.p, hg.b, Math.min(hg.g.y1, hg.g.yc + .2)), r, 6); }
     /* occlusion at each vertex from the other parts (dark between the fingers, inside the fist, where the hand meets the handle) */
-    for (let k = 0; k < nv; k++) { const o2 = k * ST, p = [VB[o2], VB[o2 + 1], VB[o2 + 2]], n = [VB[o2 + 3], VB[o2 + 4], VB[o2 + 5]], part = PART[k]; let oc = 1;
-      for (const C of caps) { if (C.part === part) continue; const q = closestOnSeg(p, C.a, C.b), dv = sub(q, p), d = len(dv); if (d > C.r * 5 || d < 1e-6) continue;
-        const cs = dot(n, dv) / d; if (cs <= 0) continue; const x = C.r / Math.max(d, C.r * 1.03); oc *= 1 - Math.min(.8, cs * x * x * .9); }
+    const nc = caps.length; for (let i = 0; i < nc; i++) { const C = caps[i], o = i * 9; let e = 0; for (let k = 0; k < 3; k++) { OCC[o + k] = C.a[k]; const d = C.b[k] - C.a[k]; OCC[o + 3 + k] = d; e += d * d; } OCC[o + 6] = e > 1e-12 ? 1 / e : 0; OCC[o + 7] = C.r; OCC[o + 8] = C.part; }
+    for (let k = 0; k < nv; k++) { const o2 = k * ST, px = VB[o2], py = VB[o2 + 1], pz = VB[o2 + 2], nx = VB[o2 + 3], ny = VB[o2 + 4], nz = VB[o2 + 5], part = PART[k]; let oc = 1;
+      for (let i = 0; i < nc; i++) { const o = i * 9; if (OCC[o + 8] === part) continue; const ax = px - OCC[o], ay = py - OCC[o + 1], az = pz - OCC[o + 2], dx = OCC[o + 3], dy = OCC[o + 4], dz = OCC[o + 5]; let t = (ax * dx + ay * dy + az * dz) * OCC[o + 6]; t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const vx = dx * t - ax, vy = dy * t - ay, vz = dz * t - az, d2 = vx * vx + vy * vy + vz * vz, r = OCC[o + 7]; if (d2 > r * r * 25 || d2 < 1e-12) continue; const d = Math.sqrt(d2), cs = (nx * vx + ny * vy + nz * vz) / d; if (cs <= 0) continue;
+        const x = r / Math.max(d, r * 1.03); oc *= 1 - Math.min(.8, cs * x * x * .9); }
       VB[o2 + 9] *= oc; }
     return { nv };
   }
-  const CAPU = new Float32Array(28 * 4);
+  const CAPU = new Float32Array(28 * 4), OCC = new Float64Array(24 * 9);
   function draw(J, Lt) {
     const pr = prog(); gl.useProgram(pr.p); const at = [pr.a.aPos, pr.a.aNor, pr.a.aCol, pr.a.aX, pr.a.aS].filter(x => x !== undefined && x >= 0); enableAttrs(...at);
     if (!H.vbo) { H.vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, H.vbo); gl.bufferData(gl.ARRAY_BUFFER, VB.byteLength, gl.DYNAMIC_DRAW); }
@@ -417,9 +468,10 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     const nc = Math.min(14, caps.length); for (let i = 0; i < nc; i++) { const C = caps[i], sr = C.r * .86; CAPU.set([C.a[0], C.a[1], C.a[2], sr, C.b[0], C.b[1], C.b[2], C.part], i * 8); /* a part never shadows itself */ }
     if (u['uCaps[0]']) gl.uniform4fv(u['uCaps[0]'], CAPU); gl.uniform1f(u.uNC, H.ncOv ?? nc); if (u.uDbg) gl.uniform1f(u.uDbg, H.dbgMode || 0); if (u.uSkG) gl.uniform2f(u.uSkG, ...(H.skG || [.4, .12]));
     const A = H.args || []; setFogU(pr, 200, 400, A[5] || [.7, .8, .9]); if (u.uShd) gl.uniform1f(u.uShd, 0);
+    const unit = gl.getParameter(gl.ACTIVE_TEXTURE), map = sculpt ? BHANDS.map(sculpt.sex) : null; gl.activeTexture(gl.TEXTURE0); const oldT = gl.getParameter(gl.TEXTURE_BINDING_2D); if (map) gl.bindTexture(gl.TEXTURE_2D, map); gl.uniform1i(u.uHMap, 0); gl.uniform1f(u.uHOn, map ? 1 : 0); gl.uniform3fv(u.uHSkin, J.T.dors);
     const cull = gl.isEnabled(gl.CULL_FACE); if (cull) gl.disable(gl.CULL_FACE);
     gl.drawElements(gl.TRIANGLES, ib.n, gl.UNSIGNED_SHORT, 0);
-    if (cull) gl.enable(gl.CULL_FACE); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null); restoreProgE();
+    if (cull) gl.enable(gl.CULL_FACE); gl.bindTexture(gl.TEXTURE_2D, oldT); gl.activeTexture(unit); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null); restoreProgE();
   }
 
   /* ---------- character size ---------- */
@@ -454,7 +506,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
   const Rblend = (A, B, t) => { const c1 = nrm(lrp(A[1], B[1], t)), c2 = orth(lrp(A[2], B[2], t), c1), c0 = orth(orth(lrp(A[0], B[0], t), c1), c2); return [c0, c1, c2]; };
   const Rmul = (R, Q) => [0, 1, 2].map(k => [R[0][0] * Q[k][0] + R[1][0] * Q[k][1] + R[2][0] * Q[k][2], R[0][1] * Q[k][0] + R[1][1] * Q[k][1] + R[2][1] * Q[k][2], R[0][2] * Q[k][0] + R[1][2] * Q[k][1] + R[2][2] * Q[k][2]]);
   function drawJob0(job) {
-    const now = performance.now() / 1000, st = stateOf(job.side), pz = poseOf(job), side = job.side, sz = H.sz || (H.sz = sizeOf()), S = sz.S, th = sz.th;
+    const now = performance.now() / 1000, st = stateOf(job.side), pz = poseOf(job), side = job.side, sz = H.sz || (H.sz = sizeOf()), S = sz.S, th = sz.th; sculpt = sculptOf();
     const dt = cl(now - (st.t || now), 0, .1); st.t = now; const fresh = st.seenF < H.f - 2 && now - st.seen > .25; st.seen = now; st.seenF = H.f; /* hidden for a frame or more and a quarter second */
     let G = { p: job.G.p.slice(), R: job.G.R.map(c => c.slice()) };
     if (!job.pose && pz.k !== 'grip') { const nk = H.near ?? .8; G.p = [G.p[0] * nk, G.p[1] * nk + .01, G.p[2] * nk]; } /* nearer the eye, as for tools (vmPose) */

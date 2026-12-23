@@ -142,16 +142,21 @@ HH.twoSteps16=(()=>{
     face16(A,D,k,t){C117_POSE.caught16(A,D,k,t);const e=ease(k);A.la=.22+.78*e;A.ra=.3+.7*e;A.lf=.62+.2*e;A.rf=.7+.12*e;A.lz=.16-.36*e;A.rz=-.16+.36*e;A.H1[0]=-.1-.12*e},
     held16(A,D,k,t){A.legs=[.2,-.4,-.1,-.3];A.T1[0]=.02;A.H1[0]=.18;A.la=A.ra=.5;A.lf=A.rf=1.25;A.lz=-.2;A.rz=.2},
     ears16(A,D,k){const e=ease(k);A.la=.1+1.32*e;A.ra=.1+1.32*e;A.lf=.3+.65*e;A.rf=.3+.65*e;A.lz=.04-.2*e;A.rz=-.04+.2*e},
-    laugh16(A,D,k,t){A.la=A.ra=.86;A.lf=A.rf=2.2;A.lz=-.3;A.rz=.3;A.T1[0]=-.22+.05*sin(t*15)*k;A.H1[0]=-.24+.04*sin(t*15)*k},
+    laughOut16(A,D,k,t){A.la=A.ra=.86;A.lf=A.rf=2.2;A.lz=-.3;A.rz=.3;A.T1[0]=-.22+.05*sin(t*15)*k;A.H1[0]=-.24+.04*sin(t*15)*k},
     armIn16(A,D,k,t){C117_POSE.kneel(A,D);A.P0[0]=D.legLen*.5;A.T1[0]=-1.02+.05*sin(t*2.3);A.T1[1]=.32;A.ra=1.5;A.rf=.12+.12*sin(t*2.3);A.rz=-.08;A.la=.72;A.lf=.6;A.lz=.3;A.H1[1]=.78;A.H1[0]=.2},
-    hug16(A,D,k,t){A.P0[0]=D.legLen*.9;A.legs=[.42,-.7,.08,-.5];A.T1[0]=-.34;A.la=A.ra=1.05;A.lf=A.rf=1.02;A.lz=-.42;A.rz=.42;A.H1[0]=-.16;A.H1[1]=.62;A.T1[2]=.03*sin(t*5)},
+    hugHer16(A,D,k,t){A.P0[0]=D.legLen*.9;A.legs=[.42,-.7,.08,-.5];A.T1[0]=-.34;A.la=A.ra=1.05;A.lf=A.rf=1.02;A.lz=-.42;A.rz=.42;A.H1[0]=-.16;A.H1[1]=.62;A.T1[2]=.03*sin(t*5)},
     drop16(A,D,k,t){const e=ease(k);A.P0[0]=D.legLen*(.9-.42*e);A.legs=[.42+.5*e,-.7-1.3*e,.08+1.1*e,-.5-1.1*e];A.T1[0]=-.34-.5*e;A.T1[2]=.22*e;A.la=1.05-.8*e;A.ra=1.05-.9*e;A.lf=A.rf=1.02-.7*e;A.lz=-.42+.4*e;A.rz=.42-.4*e;A.H1[0]=-.16-.5*e;A.H1[1]=.62-.3*e},
     lift16(A,D,k,t){C117_POSE.caught16(A,D,k,t);const e=ease(k);A.T1[0]=-.42*e;A.la=.22+.95*e;A.ra=.3+.9*e;A.lf=.62-.2*e;A.rf=.7-.3*e;A.lz=-.12*e;A.rz=.12*e},
     sing16(A,D,k,t){C117_POSE.caught16(A,D,k,t);const b=.5+.5*sin(t*1.35);A.T1[0]=.06+.05*b;A.H1[0]=.24+.06*b;A.la=.3;A.ra=.34;A.lf=.8;A.rf=.86},
-    back16(A,D,k,t){A.P0[0]=D.legLen*.95;A.legs=[1.12,-1.2,1.08,-1.14];A.T1[0]=-.3;const w=k*.16;A.la=1.43+w*1.4*sin(t*7.1);A.ra=1.36+w*1.4*sin(t*6.3+1);A.lf=.26+w*2.4*sin(t*5.7);A.rf=.34+w*2.4*sin(t*6.6+2);A.lz=.27;A.rz=-.22;A.H1[0]=-.42+.3*k;A.H1[1]=.3},
-    stagger16(A,D,k,t){const s=sin(t*3.1),c=sin(t*1.7);A.P0[0]=D.legLen*(.93+.02*abs(s));A.legs=[.12+.42*s,-.3-.34*max(0,s),.12-.42*s,-.3-.34*max(0,-s)];A.T1[0]=-.4+.06*c;A.T1[1]=.1*s;A.la=.75+.25*c;A.ra=.6-.3*s;A.lf=.5;A.rf=.62+.2*c;A.lz=-.42;A.rz=.5;A.H1[0]=.24}, // on her feet again, dazed, wading back to her sister
-    slump16(A,D,k,t){C117_POSE.sit(A,D);A.T1[0]=-.42+.02*sin(t*1.4);A.H1[0]=-.3;A.la=.5;A.ra=.55;A.lf=1.15;A.rf=1.2;A.lz=-.3;A.rz=.3},
-    bowls16(A,D,k,t){C117_POSE.sit(A,D);A.T1[0]=-.14;A.la=.62;A.ra=.62;A.lf=.7;A.rf=.7;A.lz=-.02;A.rz=.02;A.H1[0]=.06+.02*sin(t*.7)},
+    // Tavi on her back: her arms hang down over Lisuna's shoulders until she wakes (k), and then she fights
+    // Over the shoulders, the way one woman alone carries another: Tavi's arms round Lisuna's neck, Lisuna holding both wrists in front,
+    // Tavi's head down beside the right shoulder. The arm angles were solved so the hands meet the wrists. k: 0 out cold, .35 stirring, .9 awake.
+    back16(A,D,k,t){const w=k<.2?0:k*k;A.P0[0]=D.legLen*.95;A.legs=[.3+w*.5*sin(t*5.1),-.55-w*.35*(1+sin(t*5.1+.6)),.18+w*.5*sin(t*5.1+2.6),-.4-w*.35*(1+sin(t*5.1+3.2))];A.T1[0]=-.3+w*.07*sin(t*4.3);A.T1[2]=-.3+w*.06*sin(t*3.1);
+      A.H1[0]=-.34+.26*ease((k-.25)/.4)+w*.12*sin(t*6.3);A.H1[1]=.35+w*.25*sin(t*4.7);A.la=1.39+.012*sin(t*2.6)+w*.05*sin(t*7.1);A.ra=1.52+.012*sin(t*2.6+.7)+w*.05*sin(t*6.3+1);A.lf=w*.08*(1+sin(t*5.7));A.rf=.01+w*.08*(1+sin(t*5.2+2));A.lz=0;A.rz=-.03},
+    backOff16(A,D,k,t){const s=sin(t*3.1),c=sin(t*1.7);A.P0[0]=D.legLen*(.93+.02*abs(s));A.legs=[.12+.42*s,-.3-.34*max(0,s),.12-.42*s,-.3-.34*max(0,-s)];A.T1[0]=-.4+.06*c;A.T1[1]=.1*s;A.la=.75+.25*c;A.ra=.6-.3*s;A.lf=.5;A.rf=.62+.2*c;A.lz=-.42;A.rz=.5;A.H1[0]=.24}, // on her feet again, dazed, wading back to her sister
+    passBowl16(A,D,k,t){C117_POSE.bowls16(A,D,k,t);const e=ease(k);A.T1[0]=-.12-.14*e;A.T1[1]=-.3*e;A.ra=.56+.42*e;A.rf=.74-.36*e;A.rz=.02+.2*e;A.H1[0]=.06},
+    straighten16(A,D,k,t){C117_POSE.bowls16(A,D,k,t);const e=ease(k);A.T1[0]=-.12-.34*e;A.la=.5+.42*e+.03*sin(t*1.7)*e;A.ra=.56+.36*e-.03*sin(t*1.7)*e;A.lf=.8-.42*e;A.rf=.74-.36*e},
+    lap16(A,D,k,t){C117_POSE.bowls16(A,D,k,t);A.T1[0]=-.22+.015*sin(t*1.3);A.la=.46;A.ra=.46;A.lf=1.2;A.rf=1.2;A.lz=-.02;A.rz=.02;A.H1[0]=-.34},
     // Lisuna's own hands, seen from her eyes. k is how far the effort has gone.
     barUp16(A,D,k,t){A.la=A.ra=.86+.62*k;A.lf=A.rf=.5-.2*k;A.lz=-.02;A.rz=.02;A.T1[0]=-.1-.08*k+.01*sin(t*22)*k},
     pull16(A,D,k,t){const s=sin(t*8)*.03*k;A.T1[0]=-.52+.18*k;A.la=A.ra=.9+s;A.lf=A.rf=.42+.3*k;A.lz=.22;A.rz=-.22},
@@ -160,8 +165,11 @@ HH.twoSteps16=(()=>{
     lever16(A,D,k,t){A.T1[0]=-.3-.24*k;A.la=1.18-.46*k+.012*sin(t*24)*k;A.ra=1.0-.42*k+.012*sin(t*25)*k;A.lf=.62;A.rf=.86;A.lz=-.18;A.rz=.06},
     heave16(A,D,k,t){A.T1[0]=-.62+.22*k;A.la=A.ra=.88-.1*k+.012*sin(t*23)*k;A.lf=A.rf=.44;A.lz=.1;A.rz=-.1},
     strike16(A,D,k,t){const up=ease(k/.42),dn=ease((k-.46)/.16);A.ra=.5+1.5*up-1.02*dn;A.rf=1.5-.5*up-.62*dn;A.rz=.1+.16*dn;A.la=.5;A.lf=1.1;A.T1[1]=.24*up-.42*dn;A.T1[0]=-.06-.2*dn},
-    tote16(A,D,k,t){A.la=A.ra=.42;A.lf=A.rf=1.72;A.lz=-.32;A.rz=.32;A.T1[0]-=.26}
+    tote16(A,D,k,t){A.la=1.14+.012*sin(t*2.6);A.ra=.98+.012*sin(t*2.6+.7);A.lf=1.56;A.rf=1.77;A.lz=.25;A.rz=-.62;A.T1[0]-=.2}   // a wrist in each hand
   });
+  // Tavi's knees go round her sister's friend, not through her, and while she is out her hands hang from the wrist.
+  const LIMP=[-.78,-.66];
+  HH.on('poseBones:pose',(A,D,dn,o)=>{const q=o?.pose117;if(q==='tote16'){o._ly=-.26;o._ry=-.47;o.hand104='grip'}else if(q==='back16'){o._ly=.13;o._ry=.53;o.splay=.42;if((o.k117||0)<.3)o.paleCaptureWrists=LIMP;else o.hand104=(o.k117>.6)?'fist':'claw'}},{id:'steps16-carried',owner:'claudeA',order:9001});
   // ---------- meshes, built once ----------
   const basalt=(k,s)=>{const v=(c117H(k,s,3)-.5)*.05;return [.15+v,.145+v,.155+v]},wood=[.33,.24,.15],wet=[.2,.16,.12];
   C117_BUILD.storeWall16=d=>{   // the front of the company's store: planks off the ship, a doorway, a low roof
@@ -180,8 +188,12 @@ HH.twoSteps16=(()=>{
   C117_BUILD.pole16=d=>{mbCyl(d,[0,-.9,0],[0,1.15,0],.026,.02,7,[.46,.34,.2],true)};
   C117_BUILD.halfPole16=d=>{mbCyl(d,[0,-.7,0],[0,.28,0],.026,.023,7,[.4,.3,.18],true);for(let i=0;i<4;i++)mbCyl(d,[(i-1.5)*.011,.26,0],[(i-1.5)*.016,.36+.05*(i%2),0],.009,.002,4,[.66,.52,.33])};
   C117_BUILD.weed16=d=>{for(let i=0;i<7;i++){const a=i*.9,r=.12+c117H(i,1,4)*.34;mbEll(d,[sin(a)*r,.012,cos(a)*r],[.2+c117H(i,2,4)*.12,.02,.13],[.08,.12+c117H(i,3,4)*.05,.05],5,.3,i)}};
+  C117_BUILD.barley16=d=>{   // toasted barley, the way the village eats it (bowl16 is the feeding bowl from the fold: it has blood in it)
+    mbCyl(d,[0,0,0],[0,.082,0],.06,.122,14,[.5,.25,.12],true);mbCyl(d,[0,.072,0],[0,.088,0],.125,.125,14,[.62,.36,.19],true);
+    mbCyl(d,[0,.088,0],[0,.09,0],.108,.108,14,[.62,.5,.31],true);mbEll(d,[.012,.09,-.008],[.078,.026,.07],[.7,.58,.37],7,.16,4);
+  };
   C117_BUILD.shoes16=d=>{for(const s of [-1,1]){mbEll(d,[s*.055,-.1,.02],[.042,.045,.115],[.31,.21,.13],5);mbCyl(d,[s*.05,-.06,0],[0,.1,-.03],.006,.006,4,[.45,.37,.26])}};
-  C117_BUILD.cloth16=d=>{mbEll(d,[0,.105,0],[.17,.045,.17],[.74,.68,.56],6,.14,9);mbCyl(d,[0,.05,0],[0,.1,0],.165,.16,12,[.7,.63,.5])};
+  C117_BUILD.cloth16=d=>{mbEll(d,[0,.092,0],[.14,.036,.14],[.74,.68,.56],7,.12,9);mbCyl(d,[0,.03,0],[0,.092,0],.15,.137,12,[.7,.63,.5])};
   // ---------- the sea of this night ----------
   { const old=tideSurf1125;tideSurf1125=function(){return live?.sea!=null?live.sea:old.apply(this,arguments)} }
   // ---------- one voice, or two ----------
@@ -229,13 +241,29 @@ HH.twoSteps16=(()=>{
     ask1:['Lisuna','Tavi. Tavi, come on.'],ask2:['Lisuna','Please.'],ask3:['Lisuna','They’re coming.'],
     song1:['Hesa','Two steps out. One step home.',1],song2:['Hesa','Two steps out.',1],
     H15a:['Tavi','Bájame.\nPut me down.'],H15b:['Tavi','Bájame. Bájame, que está cantando.\nPut me down. Put me down, she’s singing.'],
-    H16a:['Gil','Anda, que hace frío. Suéltala.\nCome on, it’s cold. Let go of her.'],H16b:['Tavi','No.\nNo.'],
+    H16a:['Gil','Anda, que hace frío. Suéltala.\nCome on, it’s cold. Let go of her.'],H16b:['Tavi','No.'],
     H16c:['Arkaitz','Ésta no sale de ahí, Gil. Está cogida.\nThis one’s not coming out of there, Gil. She’s caught.'],H16d:['Gil','Ya lo veo.\nSo I see.'],
     H16e:['Gil','La pequeña sabe una cosa que no tiene que saber.\nThe little one knows something she shouldn’t.'],H16f:['Arkaitz','Something short, in his own language.',1]
   };
   const TRY={pull:{name:'Pull her free',T:2.5,pose:'pull16'},pack:{name:'Pack wet weed round her ankle',T:2.7,pose:'pack16'},dig:{name:'Dig out the small stones',T:3.3,pose:'dig16'},
     pole:{name:'Lever the big stone with my pole',T:3.5,pose:'lever16'},heave:{name:'Wait for the swell and heave',T:3.8,pose:'heave16'}};
   const fresh=()=>({v:1,heardName:false,askedHowFar:false,used:[],effort:0,near:0,handsTorn:0,poleLeft:false,talked:false,pleas:0,carriedTavi:false,falls:0,cold:0,putDown:0,left:false,turnedBack:false,said:'',sea:null,fails:0});
+
+  // The last trees before the houses, where Soren waits: level, and no boulder, bush or trunk where anyone sits or stands
+  // (012's ground cover is drawn, not built, so `dry` doesn't know about it). Kept, so every evening is the same place.
+  const clear=(q,r)=>{try{if(plant106(q.x,c117Gy(q.x,q.z)+.3,q.z,r))return false}catch(_){}for(const t of treeCanopies)if(!t.felled&&hypot(t.x-q.x,t.z-q.z)<.8+r)return false;return true};
+  const LAST={key:'',q:null};
+  function lastTrees(L,dry){
+    const e=L.edge||L.gate,key=e.x+','+e.z+','+L.start.x;if(LAST.key===key&&LAST.q)return LAST.q;
+    let best=null;
+    for(let r=0;r<=9&&!best;r+=1)for(let i=0;i<(r?12:1);i++){
+      const b=i*PI/6,c=dry(e.x+sin(b)*r,e.z+cos(b)*r);if(!c)continue;
+      const a=yaw(c,L.start)+PI,out={x:c.x-sin(a)*1.9,z:c.z-cos(a)*1.9},by={x:c.x+cos(a),z:c.z-sin(a)},y=c117Gy(c.x,c.z);
+      if(abs(c117Gy(out.x,out.z)-y)>.45||abs(c117Gy(by.x,by.z)-y)>.35||!dry(out.x,out.z)||!clear(c,.6)||!clear(out,.75)||!clear(by,.5))continue;
+      if(lisunaLensRoom(out.x,y+1.4,out.z)<.7||lisunaGrowthBetween(out.x,y+1.4,out.z,c.x,y+.7,c.z)||lisunaGrowthBetween(out.x,y+1.2,out.z,by.x,y+.7,by.z))continue;   // nothing hanging between her eyes and him
+      best=c;break}
+    LAST.key=key;return LAST.q=best||e;
+  }
 
   function play(ctx,env,resume){
     const {story,island,el}=ctx,{L,at,stage,view,dry}=env,site=locate();
@@ -297,7 +325,7 @@ HH.twoSteps16=(()=>{
     const h={i:0,x:S.x,y:S.y,z:S.z,yaw:0,anim:0,mvf:0,pose:null,k:0},tv={i:0,x:S.x,y:S.y,z:S.z,yaw:0,anim:0,mvf:0,pose:null,k:0},tmp={x:0,y:0,z:0},mid={get x(){return (h.x*1.3+tv.x)/2.3},get y(){return h.y},get z(){return (h.z*1.3+tv.z)/2.3}};
     const N0={sea:R.sea??SEA+.16};live={sea:N0.sea,state:()=>({beat,age,clock,line:line&&line[1],queue:queue.length,sea:live.sea-SEA,work,workK,used:R.used.slice(),steps:lampSteps,lamp:[lamp.x,lamp.y,lamp.z],song:song&&{n:song.n,stop:!!song.stop},hesa:[h.x,h.y,h.z,h.pose],tavi:[tv.x,tv.y,tv.z,tv.pose,tv.i],si,R:{pleas:R.pleas,turnedBack:!!R.turnedBack,putDown:R.putDown,falls:R.falls,fails:R.fails},P:[P.x,P.y,P.z],aim:aim(),part,route:route.length,over,leaving,waking,ground:!!ground,walk:inbound.length,home:homeward.length,way:way.length,talked:R.talked,open:asked>=8,still:stillT,prompt:!!hint.childElementCount,S:[S.x,S.z]}),fast:n=>{fx=n},R};
     const sea=v=>{live.sea=R.sea=v};
-    const aim=()=>{let b=0,d=1e9;for(let k=0;k<route.length;k++){const q=hypot(route[k].x-P.x,route[k].z-P.z);if(q<d){d=q;b=k}}const q=route[min(route.length-1,b+2)];return q?[q.x,q.z,b]:null};
+    const aim=()=>{const back=beat==='choice16'||beat==='carry16'||beat==='left16';let b=back?si:0,d=1e9;for(let k=b,e=back?route.length:min(route.length,si+1);k<e;k++){const q=hypot(route[k].x-P.x,route[k].z-P.z);if(q<d){d=q;b=k}}const q=route[min(route.length-1,b+2)];return q?[q.x,q.z,b]:null};
     // ---------- lines ----------
     function say(...ids){for(const id of ids)queue.push(typeof id==='string'?N[id]:id)}
     function first(...ids){queue.unshift(...ids.map(id=>typeof id==='string'?N[id]:id))}
@@ -311,6 +339,7 @@ HH.twoSteps16=(()=>{
     }
     const calm=()=>!line&&!queue.length;
     // ---------- walking the sisters along the path ----------
+    const gone=i=>unit((i-si)/max(1,route.length-1-si));   // how far home from the stone; the way in is on the same route
     function along(o,i){i=clamp(i,0,route.length-1);const a=floor(i),b=min(route.length-1,a+1),k=i-a;o.x=route[a].x+(route[b].x-route[a].x)*k;o.z=route[a].z+(route[b].z-route[a].z)*k;o.y=c117Gy(o.x,o.z)}
     function step(a,goal,speed,dt){
       const from=a.i,d=goal-a.i,m=clamp(d,-speed*dt,speed*dt);
@@ -355,9 +384,9 @@ HH.twoSteps16=(()=>{
         if(!R.carriedTavi&&!(men&&dist(P,S)>7)){const c=cast(TN,tv,'Tavi');if(beat==='bar16')c.held={hand:'l',m:'shoes16'}}
       }
       if(R.carriedTavi&&!ground&&beat==='carry16'){
-        const b=.1,s=.03;tv.x=P.x+sin(P.yaw)*b+cos(P.yaw)*s;tv.z=P.z+cos(P.yaw)*b-sin(P.yaw)*s;
+        const b=.08,s=.08;tv.x=P.x+sin(P.yaw)*b+cos(P.yaw)*s;tv.z=P.z+cos(P.yaw)*b-sin(P.yaw)*s;
         c117Cast(TN,tv.x,P.y+.14+(slipT>0?-.3*sin(PI*unit(slipT/1.7)):0),tv.z,P.yaw,'back16',{airborne:true,k:waking===2?.9:waking===1?.35:0,talk:talking==='Tavi'});
-      }else if(ground)c117Cast(TN,ground.x,max(c117Gy(ground.x,ground.z),live.sea-1.02),ground.z,ground.yaw,'stagger16',{talk:talking==='Tavi'});
+      }else if(ground)c117Cast(TN,ground.x,max(c117Gy(ground.x,ground.z),live.sea-1.02),ground.z,ground.yaw,'backOff16',{talk:talking==='Tavi'});
       // The lantern is small and far, and it is the only warm thing there is.
       if(lampSteps>=0){
         const d=hypot(lamp.x-camEx,lamp.z-camEz),s=clamp(d*.075,.9,3.4);
@@ -448,7 +477,7 @@ HH.twoSteps16=(()=>{
           if(h.i>=g1-.6&&calm()&&asked===4)go('ship');
         }else if(part==='ship'){   // H05: her palm on the rock
           gate=g1;h.pose='palm16';h.k=ease(partT/1.1);
-          if(partT>.9&&asked===4){asked=5;say('H05a',.5,'H05b',()=>{tv.pose='laugh16';tv.k=1;once2laugh();},1.15,'H05c',.5)}
+          if(partT>.9&&asked===4){asked=5;say('H05a',.5,'H05b',()=>{tv.pose='laughOut16';tv.k=1;once2laugh();},1.15,'H05c',.5)}
           turnTo(tv,h,dt);
           if(asked===5&&partT>2&&calm()){tv.pose=null;h.pose=null;go('best')}
         }else if(part==='best'){   // H06: the player may ask one thing, or nothing
@@ -498,7 +527,7 @@ HH.twoSteps16=(()=>{
         if(tv.up){put16(tv,dt);turnTo(tv,h,dt)}
         if(strikeK<0&&dist(P,S)<4)gaze(dt,asked===6||asked===7?lamp:asked<8||openT<3?(talking==='Tavi'&&!tv.up?tv:mid):null,asked===6||asked===7?.2:1.42);
         if(asked>=3&&asked<5){faceK=min(1,faceK+dt*.8);h.pose='face16';h.k=faceK;turnTo(h,tv,dt)}
-        else if(asked>=5){faceK=max(0,faceK-dt);h.pose=faceK?'face16':'caught16';h.k=faceK;turnTo(h,asked===6?lamp:P,dt);if(tv.pose!=='drop16')tv.pose='hug16'}
+        else if(asked>=5){faceK=max(0,faceK-dt);h.pose=faceK?'face16':'caught16';h.k=faceK;turnTo(h,asked===6?lamp:P,dt);if(tv.pose!=='drop16')tv.pose='hugHer16'}
         else{h.pose='caught16';turnTo(h,tv.up?tv:P,dt)}
         if(asked>=8){
           openT+=dt;
@@ -522,7 +551,7 @@ HH.twoSteps16=(()=>{
         // On the steps the lantern stops. It swings toward the singing. It goes the other way.
         if(lampStop===0&&age>5){lampStop=3.4;lampSteps=min(lampSteps,20)}
         if(lampStop>0){lampStop-=dt;if(lampStop<=0)lampStop=-1}
-        else if(lampStop<0&&!men)lampSteps=min(30,lampSteps+dt*(i>route.length*.55?1.05:.4));
+        else if(lampStop<0&&!men)lampSteps=min(30,lampSteps+dt*(gone(i)>.55?1.05:.4));
         if(song&&!song.stop&&lampSteps>=29.4&&song.n>=3)song.stop=true;
         const d=dist(P,S);
         if(!ground)R.cold+=dt*(live.sea>SEA+.45&&d<40?1:0);
@@ -540,7 +569,7 @@ HH.twoSteps16=(()=>{
           const near=dist(P,g)<2;
           prompt(near?[['X','Pick her up']]:[]);
           if(near&&press(2)){ground=null;prompt([]);feel(.2,.2,140)}
-          else if(dist(P,g)>15){R.carriedTavi=false;R.left=true;put(tv,S.x+u.x*.7,S.z+u.z*.7,S);tv.pose='hug16';ground=null;prompt([]);sing(null);enter('left16');return}
+          else if(dist(P,g)>15){R.carriedTavi=false;R.left=true;put(tv,S.x+u.x*.7,S.z+u.z*.7,S);tv.pose='hugHer16';ground=null;prompt([]);sing(null);enter('left16');return}
         }else{
           prompt(waking===2&&!quiet?[['Y','Put her down']]:[]);
           if(waking===2&&!quiet&&press(3)){R.putDown++;ground={x:P.x-sin(P.yaw)*.9,z:P.z-cos(P.yaw)*.9,yaw:0};ground.yaw=yaw(ground,S)}
@@ -548,16 +577,17 @@ HH.twoSteps16=(()=>{
         slips(dt,leg);
         // Standing in the open too long undoes what Hesa is doing.
         stillT=hypot(P.vx,P.vz)<.25&&hypot(inp.mx,inp.mz)<.1&&!ground&&d<26&&!men?stillT+dt:max(0,stillT-dt*2);
-        if(stillT>16||lampSteps>=30&&d<12)return 'seen';
-        leg.hint=weedT>.25?'Weed. Ease the stick.':stillT>8?'Someone on the rock will be seen.':quiet?'':'';
+        if(stillT>16)return 'seen';
+        if(lampSteps>=30&&d<12)return 'slow';
+        leg.hint=weedT>.25?'Weed. Ease the stick.':stillT>8?'Someone on the rock will be seen.':lampSteps>23&&d<12?'The light is nearly at the rock. Keep going.':'';
       },
       // H16
       left16(dt,leg,i){
         leg.goal='Go home';leg.hint='';rise(dt,.004,1);
-        h.pose='caught16';tv.pose='hug16';
+        h.pose='caught16';tv.pose='hugHer16';
         if(!asked){asked=1;sing({open:false,vol:.3,tavi:true})}
         if(!men){
-          lampSteps=min(30,lampSteps+dt*(.5+.5*unit(i/route.length)));
+          lampSteps=min(30,lampSteps+dt*(.5+.5*gone(i)));
           if(dist(P,S)<4.2&&lampSteps<27){R.turnedBack=true;R.left=false;sing(null);prompt([]);const k=lampSteps;enter('choice16',true);lampSteps=k;asked=8;tv.up=1;return}
           if(lampSteps>=30){men=true;partT=0;say(1,'H16a',.4,'H16b',.7,'H16c','H16d',2.4,'H16e',2.2,()=>{if(song)song.tavi=false},5,'H16f',()=>{sing(null)},4,()=>{over=true})}
         }else if(dist(P,S)<15&&!over)return 'taken';
@@ -576,7 +606,7 @@ HH.twoSteps16=(()=>{
       const q=side(.68),x=q.x,z=q.z,d=hypot(x-tv.x,z-tv.z);
       if(!tv.run&&asked<2&&beat==='stone16'){turnTo(tv,h,dt);return}
       if(d>.08){const m=min(d,dt*3.4);tv.x+=(x-tv.x)*m/d;tv.z+=(z-tv.z)*m/d;tv.y=c117Gy(tv.x,tv.z);tv.anim+=m*5.2;tv.mvf=1;tv.pose=null;turnTo(tv,h,dt)}
-      else{tv.mvf=0;turnTo(tv,h,dt);tv.pose=live.sea>SEA+.86?'hug16':'armIn16'}
+      else{tv.mvf=0;turnTo(tv,h,dt);tv.pose=live.sea>SEA+.86?'hugHer16':'armIn16'}
     }
     // Tavi works from Lisuna's left or right, never between her and Hesa: the player has to see both faces.
     let sideA=null;const spot={x:0,z:0};
@@ -681,7 +711,7 @@ HH.twoSteps16=(()=>{
       put(h,S.x,S.z,w0);h.y=S.y-SUNK;h.pose='caught16';
       put(tv,S.x+u.x*2.3,S.z+u.z*2.3,S);
       if(id==='stone16'){R.sea=clamp(R.sea,SEA+.3,SEA+.42);R.used.length=0;R.poleLeft=false;lampSteps=0}
-      if(id==='choice16'){R.sea=clamp(R.sea,SEA+.7,SEA+.86);lampSteps=R.open?6:4;tv.run=1;if(R.open){asked=8;tv.up=1;put16(tv);tv.yaw=yaw(tv,S);tv.pose='hug16'}}
+      if(id==='choice16'){R.sea=clamp(R.sea,SEA+.7,SEA+.86);lampSteps=R.open?6:4;tv.run=1;if(R.open){asked=8;tv.up=1;put16(tv);tv.yaw=yaw(tv,S);tv.pose='hugHer16'}}
       if(id==='carry16'){R.carriedTavi=true;R.sea=clamp(R.sea,SEA+.84,SEA+.95);lampSteps=16}
       if(id==='left16'){R.left=true;R.sea=clamp(R.sea,SEA+.5,SEA+.95);lampSteps=8;put16(tv);tv.yaw=yaw(tv,S)}
       lamp.x=way[0].x;lamp.y=way[0].y+1;lamp.z=way[0].z;for(let k=0;k<20;k++)lampTo(.3);
@@ -703,49 +733,67 @@ HH.twoSteps16=(()=>{
       },r=>{
         if(r==='taken')return R.carriedTavi?fail('I put her down. They were on the rock before I could lift her again.','carry16'):fail(R.left?'I went back down. They were already on the rock.':'I stood there too long. They were on the rock before I moved.','choice16');
         if(r==='seen')return fail('I stopped in the open. The lantern turned round.','carry16');
+        if(r==='slow')return fail('I was still on the rock when the light came down onto it.','carry16');
         home();
       });
-      if(id!=='bar16'){P.yaw=id==='left16'||id==='carry16'?c117Yaw(u.x,u.z):c117Yaw(S.x-P.x,S.z-P.z);P.pitch=id==='carry16'?-.06:-.3}
+      if(id!=='bar16'){P.yaw=id==='left16'||id==='carry16'?c117Yaw(u.x,u.z):c117Yaw(S.x-P.x,S.z-P.z);P.pitch=-.3}
     }
-    // ---------- H17, H18: two bowls ----------
+    // ---------- H17, H18: two bowls. Through her own eyes, as the script has it (C09): he looks at her, then behind her, and
+    // the shot holds for as long as he goes on looking behind her ----------
     function home(){
       close();R.leg='home16';ctx.checkpoint('home16');
-      const q=L.edge||L.gate,a=yaw(q,L.start),f=dry(q.x-sin(a)*1.9,q.z-cos(a)*1.9)||q;
+      const q=lastTrees(L,dry),a=yaw(q,L.start)+PI,sa=sin(a),ca=cos(a),f={x:q.x-sa*2.15,z:q.z-ca*2.15};f.y=c117Gy(f.x,f.z)+.02;   // she comes up from the shore, and the shore is what he looks at
       at(f,q);
-      const sx=q.x,sz=q.z,sy=c117Gy(sx,sz),ax=cos(a),az=-sin(a),mx=(P.x+sx)/2,mz=(P.z+sz)/2;
-      let bowls=2,down=false;
+      const sy=c117Gy(q.x,q.z),tx=q.x+ca*.98-sa*.12,tz=q.z-sa*.98-ca*.12,ty=c117Gy(tx,tz),aim={x:0,y:0,z:0};
+      let down=false,said=0,had=true;
+      const G={yaw:0,tilt:0,last:0},turn=(y,l,dt)=>{const e=1-Math.exp(-dt*3.4);G.yaw+=(y-G.yaw)*e;G.tilt+=(l-G.tilt)*e};
       stage(H=>{
-        c117Cast('Soren Moss',sx,sy,sz,yaw(q,P),'bowls16',{talk:H.talk('Soren'),look:R.carriedTavi?.1*sin(clock2()*.4):-.12});
-        for(let n=0;n<2;n++)if(n<bowls){const bx=sx-sin(a)*.62+ax*(n?.2:-.2),bz=sz-cos(a)*.62+az*(n?.2:-.2),by=c117Gy(bx,bz);c117Put('bowl16',c117TRS(bx,by,bz,0,0,0,1));c117Put('cloth16',c117TRS(bx,by,bz,.4,0,0,1),{tint:[.5,.46,.4]})}
-        c117Cast('Lisuna',P.x,P.y,P.z,yaw(P,q),down||!R.carriedTavi?'watch':'tote16',{talk:H.talk('Lisuna')});
-        if(R.carriedTavi){const tx=down?P.x+ax*.95:P.x-sin(a)*.2,tz=down?P.z+az*.95:P.z-cos(a)*.2;if(down&&!bowls){const bx=tx+sin(a)*.5-ax*.12,bz=tz+cos(a)*.5-az*.12;c117Put('bowl16',c117TRS(bx,c117Gy(bx,bz),bz,0,0,0,1))}c117Cast(TN,tx,down?c117Gy(tx,tz):P.y-.1,tz,yaw({x:tx,z:tz},q),down?'slump16':'back16',{airborne:!down,talk:H.talk('Tavi'),held:bowls?undefined:{hand:'r',m:'bowl16',off:[0,-.09,0],upright:true}})}
-        c117Light(sx+ax*1.2,sy+1.5,sz+az*1.2,6,[1,.62,.34],.95,true);
-        view(H,'bowls16'+(R.carriedTavi?1:0),{x:mx,y:(P.y+sy)/2+1.0,z:mz},3,.42,a+PI/2,.3);
-      },.955,true);
-      const clock2=()=>ctx.clock?.()||0;
+        const t=performance.now()/1000,dt=min(.1,max(0,t-G.last)),b=H.beat;G.last=t;had=R.carriedTavi;
+        const took=down&&b>2.7,sway=S.reduce?0:1,e=down?ease(min(1,b/1.4)):0;
+        // where he looks
+        if(!said){if(b<1.5)turn(0,.3,dt);else if(had&&b<3)turn(.13,.34,dt);else turn(had?-.44:.36,.1,dt)}   // at her; at who is on her back; then behind her, and he stays there
+        else if(down)had?turn(took?-.1:-.72,took?-.22:.04,dt):turn(.02,-.3,dt);
+        else if(R.said==='silence')had?turn(.13,.34,dt):turn(0,b<3.4?.32:-.24,dt);
+        else turn(R.said==='lie'&&had&&b>1.8?.13:0,.32,dt);
+        const soren=c117Cast('Soren Moss',q.x,sy,q.z,a,down?(had?(took?'bowls16':'passBowl16'):'straighten16'):'bowls16',{k:e,talk:H.talk('Soren'),look:G.yaw,tilt:G.tilt,held:down&&had&&!took?{hand:'r',m:'barley16',off:[0,-.085,0],upright:true}:undefined});
+        if(said||b>3)HH.encounterTakes.face(soren,'sad',b,down?.7:.45,0);
+        for(let n=0;n<2;n++){
+          if(down&&had&&(took||n===0))continue;
+          const bx=q.x-sa*.54+ca*(n?.17:-.17),bz=q.z-ca*.54-sa*(n?.17:-.17),by=c117Gy(bx,bz);
+          c117Put('barley16',c117TRS(bx,by,bz,0,0,0,1));c117Put('cloth16',c117TRS(bx,by,bz,.4+n*.3,0,0,1),{tint:[.74,.68,.58]});
+        }
+        const me=c117Cast('Lisuna',P.x,P.y,P.z,a+PI,down?'kneel':had?'tote16':'watch',{talk:H.talk('Lisuna')});me.eyes16=true;
+        if(had&&!down)c117Cast(TN,P.x+sin(a+PI)*.08+cos(a+PI)*.08,P.y+.14,P.z+cos(a+PI)*.08-sin(a+PI)*.08,a+PI,'back16',{airborne:true,k:.2,talk:H.talk('Tavi')});
+        else if(had){const c=c117Cast(TN,tx,ty,tz,a+(took?.28:.06),took?'lap16':'slump16',{talk:H.talk('Tavi'),look:took?.1:-.62,held:took?[{hand:'l',m:'barley16',off:[0,-.085,0],upright:true},{hand:'r',m:'barley16',off:[0,-.085,0],upright:true}]:undefined});HH.encounterTakes.face(c,'sad',b,.8,0)}
+        // before light: the sky on their faces, and a little of the houses' fire behind him
+        c117Light(q.x-sa*1.5-ca*1.1,sy+1.8,q.z-ca*1.5+sa*1.1,5,[.66,.74,1],1.25,false);
+        c117Light(q.x+sa*.5-ca*1.3,sy+1.15,q.z+ca*.5+sa*1.3,2.6,[1,.6,.32],.55,false);
+        const side=e*.46*(had?1:0);
+        aim.x=q.x-sa*.12+ca*side;aim.y=sy+.24+.08*e;aim.z=q.z-ca*.12-sa*side;
+        H.camera(P.x+sa*.1+ca*(.014*sin(t*.8)*sway),P.y+1.39-(had?.4:.5)*e+.008*sin(t*2.1)*sway,P.z+ca*.1-sa*(.014*sin(t*.8)*sway),aim);
+      },.968,true);
       const S1=(title,who,text,mood,opts)=>ctx.scene(title,who,text,mood,opts);
       const end=()=>{story.wakes16='mission';ctx.finish()};
       if(R.carriedTavi)S1('Two bowls','Soren','He’s sitting on the ground at the last trees. Two bowls, with cloths on them to keep them warm. He looks at me, and at who’s on my back. Then he looks behind me.\n\n“Where is the other one?”','grief',ways());
       else S1('Two bowls','Soren','He’s sitting on the ground at the last trees. Two bowls, with cloths on them to keep them warm. He looks at me. Then he looks behind me.\n\n“They’re slow. Hesa counts the steps.”\n\nHe goes on looking.','grief',ways());
       function ways(){return [['Tell him what happened',truth],['Lie to him',lie],['Say nothing',silent]]}
-      function truth(){R.said='truth';
+      function truth(){R.said='truth';said=1;
         S1('Two bowls','Lisuna',R.carriedTavi?'“Her foot was caught. She told me to take Tavi. I hit Tavi, and I took her.”':'“Her foot was caught. Tavi wouldn’t leave her. I left them there.”','grief',[['Wait',after]])}
-      function lie(){R.said='lie';
+      function lie(){R.said='lie';said=1;
         S1('Two bowls','Lisuna',R.carriedTavi?'“She fell. We couldn’t find her.”\n\nTavi is on my back. I can feel her breathing. She’s listening.':'“They weren’t there. The store was empty.”','grief',[['Wait',after]])}
-      function silent(){R.said='silence';
+      function silent(){R.said='silence';said=1;
         if(R.carriedTavi)S1('Two bowls','Tavi','“Her foot was in the stones. She told her to hit me. She hit me.” She has to stop to find the words. “She was singing. Then she wasn’t.”','grief',[['Wait',after]]);
         else S1('Two bowls','Soren','I can’t make my mouth do it. He looks at my face for a while, and then he stops looking behind me.\n\nHe doesn’t ask twice.','grief',[['Wait',after]])}
       function after(){
         down=true;
-        if(R.carriedTavi)S1('Two bowls','Tavi','He holds one out to her. She won’t take it.\n\nThen she takes both.','grief',[['Go in',()=>{bowls=0;end()}]]);
+        if(R.carriedTavi)S1('Two bowls','Tavi','He holds one out to her. She won’t take it.\n\nThen she takes both.','grief',[['Go in',end]]);
         else S1('Two bowls','Soren',R.said==='lie'?'He nods. He puts the cloths straight.\n\n“Then I’ll come down tomorrow.”':'He puts the cloths straight. He doesn’t get up.','grief',[['Go in',end]]);
-        if(R.carriedTavi)setTimeout(()=>{bowls=0},2600);
       }
     }
     if(resume==='home16')home();else walk(LEGS.has(resume)?resume:'bar16');
   }
   function settings16(){return S}
-  return {owns:leg=>LEGS.has(leg),first:'bar16',due,play,locate,sisters,held,fresh,lookout,
+  return {owns:leg=>LEGS.has(leg),first:'bar16',due,play,locate,sisters,held,fresh,lookout,lastTrees,clear,
     waits:()=>{try{return held()&&!CAMP70.twoSteps16&&HH.whoWakes16.possible()}catch(_){return false}},   // the family's try is this night, not 055l's
     voice:{box:voiceBox,note,CALL,BEAT},stats:()=>({...STATS}),state:()=>live?.state?.()||null,fast:n=>live?.fast?.(n),
     after(story){HH.stepsAfter16?.settle(story)},mateoLine(){return HH.stepsAfter16?.mateoLine?.()||''},LINES:N,TRY};

@@ -4,6 +4,30 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## The hands, 23 Dec: BUILT, regression run still to do
+- Branches `claude/gallant-lovelace-8ewby0` and `gameplay/first-light-landing`. Everything about them: `docs/HANDS.md`.
+- Jessie: use my hands on Lisuna's body; use my mocap and make up new motion too; improve how they move and how they look; a more
+  masculine version for Mateo or a male heir.
+- One sculpted hand in two versions (`tools/hands/bake-hand.py` -> `055uz`), worn by Lisuna (`055zzz7`) and Mateo (`055zt`) through
+  `055va` HANDSKIN, by every native body (`055v`), and in first person (`055t`). What the hands do in each story pose: `055zzzzv`.
+- Also fixed: Jessie's captured finger spread was read backwards; villagers' wrists sat 3 cm too low; seven poses in
+  055zzzzq/055zzzzt shared names with older ones and replaced them (renamed); Tavi's face filled the screen while she was carried.
+- Looked at so far: still pictures and short strips in the character lab, first-person sword, axe, bow, fists and reach, the carry.
+- Not done: the regression run (`lisuna-body`, `lisuna-life`, `encounter-motion`, `fire-hands`, `pale-performance`, the Mateo
+  tests), frame rate on a phone, Lisuna's held things checked one by one after her wrist joint moved, a hand test of its own.
+- Known: Lisuna's skirt opens like a tube when she sits or kneels, seen from the front (older fault, not from this work).
+
+## Two Steps Out and the days after it, 23 Dec: BUILT
+- Branches `claude/gallant-lovelace-8ewby0` and `gameplay/first-light-landing`. Jessie approved the script on 22 Dec.
+- Full handoff: `docs/plans/TWO-STEPS-OUT-BUILD.md` (what each choice leads to, tests, what is waiting for Jessie).
+- Modules: `055zzzzo-who-wakes.js` (X for Mateo, B for Lisuna at night), `055zzzzq-two-steps-out.js` (the night Hesa dies),
+  `055zzzzt-the-days-after.js` (everything that follows). One optional record: `CAMP70.twoSteps16`.
+- For every mission: anyone who dies and isn't picked up is left to rot (ROT16 `mission16`, 055zzf).
+- Fixed for the whole game: bodies lost their decay on every reload; the sea was painted in coloured bands near caves and
+  people; wading up a bank out of the water needed a jump. The waterline is smooth and rip currents look like rip currents
+  (055j, 038, 055zg); the lantern no longer comes almost twice as fast; Soren waits where someone can sit down beside him.
+- Test: `tests/two-steps-out.cjs`, on the pad. `PART=night|left|again|tavi`, one at a time.
+
 ## Water and wild food, 23 Dec (task #52, "Days 4"): BUILT
 - Branch `gameplay/first-light-landing`. Jessie approved it 22 Dec: "she gets thirsty and drinks at the spring. She can
   gather wild food or steal from the shore party, and day two's evening gets a meal."

@@ -24,7 +24,9 @@ function tideSurf1125() { try { if (typeof running !== 'undefined' && !running) 
     const h = tideDays1125() * 24; return TIDE1125.mean + tideAmp1125() * Math.cos(2 * Math.PI * (h - 4) / TIDE1125.period); } catch (_) { return SEA + .88; } }
 function tideOff1125() { return tideSurf1125() - (SEA + .88); }
 function tideHigh1125() { return TIDE1125.mean + TIDE1125.spring; }
-/* the sheet of sea over the low beach: drawn at the water's level, so it only shows when the tide stands above the sand */
+/* the sheet of sea over the low beach: drawn at the water's level, so it only shows where the ground is lower than the tide.
+   The ground slopes down to the sea inside the last blocks of land, so there is always some of it to cover. It was only drawn
+   at the highest tides, and the rest of the time the sea stopped in a straight line at the edge of a block (fix, 23 Dec) */
 const TIDESHEET1125 = { m: null, key: '' };
 function tideSheet1125(drawM) { const H = TIDE1125; if (!H.tidal) return; const m = H.maskNow ? H.maskNow() : null; if (!m) return;
   const key = H.maskVer + ':' + H.maskT; if (TIDESHEET1125.key !== key) { TIDESHEET1125.key = key;
@@ -33,7 +35,7 @@ function tideSheet1125(drawM) { const H = TIDE1125; if (!H.tidal) return; const 
       let x1 = x + 1; while (x1 < SX && m[x1 + z * SX] && get(x1, SEA, z) !== WATER) x1++; /* one strip per run */
       const k = V.length / 8; for (const [px, pz] of [[x, z + 1], [x1, z + 1], [x1, z], [x, z]]) V.push(px, y, pz, u, v, 1, 0, 1); I.push(k, k + 1, k + 2, k, k + 2, k + 3); x = x1 - 1; }
     TIDESHEET1125.m = upload(TIDESHEET1125.m, V, I); }
-  if (TIDESHEET1125.m && tideSurf1125() > SEA + 1.0) drawM(TIDESHEET1125.m); }
+  if (TIDESHEET1125.m) drawM(TIDESHEET1125.m); }
 (function () {
   'use strict';
   const T = TIDE1125;

@@ -517,6 +517,9 @@ const FACES=[
  {n:[0,0,-1],c:[[1,0,0],[0,0,0],[0,1,0],[1,1,0]],s:.88,k:2}];
 FACES.forEach(f=>{const ax=f.n[0]?0:f.n[1]?1:2;const o=[0,1,2].filter(a=>a!==ax);f.a1=o[0];f.a2=o[1]});
 const UVC=[[0,1],[1,1],[1,0],[0,0]];
+/* does this corner of the water touch land? The foam runs from the corners on the shore and fades out to sea. It used to be
+   painted block by block, so the shallows were pale squares with hard edges (fix, 23 Dec) */
+function shoreAt16(cx,y,cz){for(let x=cx-1;x<=cx;x++)for(let z=cz-1;z<=cz;z++){const a=get(x,y,z),b=get(x,y+1,z);if((a&&a!==WATER)||(b&&b!==WATER))return true}return false}
 const AOF=[.5,.68,.84,1];
 const aoOpq=(x,y,z)=>{if(!inB(x,y,z))return 0;const b=world[IDX(x,y,z)];return b&&B[b].ao?1:0};
 function aoAt(x,y,z,F,c){
@@ -551,11 +554,11 @@ function meshChunk(c){
     if(b===WATER){
       for(let f=0;f<6;f++){const F=FACES[f];const nx=x+F.n[0],ny=y+F.n[1],nz=z+F.n[2];if(ny<0)continue;const nb=get(nx,ny,nz);
         if(nb===WATER)continue;if(nb&&!B[nb].trans)continue;if(nx<0||nz<0||nx>=SX||nz>=SZ)continue;
-        const above=get(x,y+1,z)===WATER;const top=above?1:.88;let shore=0;if(F.n[1]===1&&!above){for(const[ox,oz]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){const nb2=get(x+ox,y,z+oz),nb3=get(x+ox,y+1,z+oz);if((nb2&&nb2!==WATER)||(nb3&&nb3!==WATER)){shore=2;break}}}
+        const above=get(x,y+1,z)===WATER;const top=above?1:.88,open=F.n[1]===1&&!above;
         const sf=sunFrac(nx,ny,nz),bl=inB(nx,ny,nz)?blight[IDX(nx,ny,nz)]/10:0;
         const uv=tileUV(T.water);
         for(let k=0;k<4;k++){const q=F.c[k];const py=q[1]?top:0;
-          WV.push(x+q[0],y+py,z+q[2],UVC[k][0]?uv[2]:uv[0],UVC[k][1]?uv[3]:uv[1],sf,bl,F.s+shore)}
+          WV.push(x+q[0],y+py,z+q[2],UVC[k][0]?uv[2]:uv[0],UVC[k][1]?uv[3]:uv[1],sf,bl,F.s+(open&&shoreAt16(x+q[0],y,z+q[2])?2:0))}
         WI.push(wn,wn+1,wn+2,wn,wn+2,wn+3);wn+=4}
       continue}
     for(let f=0;f<6;f++){const F=FACES[f];const nx=x+F.n[0],ny=y+F.n[1],nz=z+F.n[2];if(ny<0)continue;
@@ -641,9 +644,9 @@ float crossSlope=sin(vP.z*5.2-vP.x*3.7+uT*2.45+w)*.032*rippleFade;
 t.rgb=mix(t.rgb*vec3(.38,.63,.66),vec3(.39,.59,.61),.13+.085*w+.04*w2);
 vec3 Vv=normalize(uCamF-vP);float frn=pow(1.-max(Vv.y,0.),2.5);t.rgb=mix(t.rgb,uSkyCol*(.55+.35*uSkyLevel)+vec3(.04),frn*.55);vec3 nw=normalize(vec3(w*.09+w2*.05-crossSlope,1.,w2*.09-w*.04+crossSlope));
 vec3 Hh=normalize(Vv+normalize(vec3(.4,.8,-.45)));t.rgb+=vec3(1.,.95,.85)*pow(max(dot(nw,Hh),0.),110.)*.55*uSkyLevel;
-float foam=vL.z>1.5?1.:0.;float fp=.5+.5*sin(vP.x*2.3+vP.z*1.9+uT*2.2)*sin(vP.z*2.7-uT*1.6);t.rgb=mix(t.rgb,vec3(.8,.85,.81),foam*(.19+.38*fp));}if(vP.y>uClip.w&&distance(vP.xz,uClip.xy)<uClip.z)discard;
+float foam=clamp((vL.z-1.)*.5,0.,1.);foam*=foam*(3.-2.*foam);float fp=.5+.5*sin(vP.x*2.3+vP.z*1.9+uT*2.2)*sin(vP.z*2.7-uT*1.6);t.rgb=mix(t.rgb,vec3(.8,.85,.81),foam*(.19+.38*fp));}if(vP.y>uClip.w&&distance(vP.xz,uClip.xy)<uClip.z)discard;
 float shv=uShOn>0.?texture2D(uShM,vP.xz*uShW).r*uShOn:0.;vec3 sky=uSkyCol*(vL.x*uSkyLevel)*(1.-shv);vec3 amb=vec3(.80,.88,1.)*uAmb*(1.-shv*.35);vec3 bl=vec3(1.,.74,.44)*(vL.y*vL.y*1.25);
-vec3 lit=(max(sky,amb)+bl)*(vL.z>1.5?vL.z-2.:vL.z);vec3 c=post(t.rgb*lit,vD);gl_FragColor=vec4(c,t.a*uAlpha);if(uDbgP>.5)gl_FragColor=vec4(fract(vP.x/256.),fract(vP.z/256.),vP.y/64.,1.);}`);
+vec3 lit=(max(sky,amb)+bl)*(uCut<.01&&vUV.x>-.5?min(vL.z,1.):vL.z>1.5?vL.z-2.:vL.z);vec3 c=post(t.rgb*lit,vD);gl_FragColor=vec4(c,t.a*uAlpha);if(uDbgP>.5)gl_FragColor=vec4(fract(vP.x/256.),fract(vP.z/256.),vP.y/64.,1.);}`);
 const progE=mkProg(`attribute vec3 aPos;attribute vec3 aNor;uniform mat4 uVP,uModel;uniform vec3 uCam;uniform vec4 uSun;varying float vS,vD,vK;
 void main(){vec4 wp=uModel*vec4(aPos,1.);gl_Position=uVP*wp;vec3 n=normalize((uModel*vec4(aNor,0.)).xyz);float sk=max(dot(n,uSun.xyz),0.);vK=sk*clamp(uSun.w,0.,1.);vS=mix(clamp(.72+.28*n.y+.06*n.x,.45,1.),clamp(.56+.16*n.y+.42*sk,.4,1.12),clamp(uSun.w,0.,1.));vD=length(wp.xyz-uCam);}`,
 `precision mediump float;uniform vec4 uColor;uniform vec3 uSkyCol;uniform float uSkyLevel,uAmb,uSunF,uBL,uEmit;varying float vS,vD,vK;${FOGF}

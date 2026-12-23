@@ -17,12 +17,19 @@
    wind and settle; each hair vertex follows its two nearest guides in the vertex shader, so the waves of her hair mesh
    are kept. Simulated only within 22 m of the camera; past that, and on a device short of vertex uniforms, the hair
    keeps the one-spring sway it had before.
+   Her hands are Jessie's (23 Dec: "use my hands on her body"). The supplied model has fingers but one bone a hand, so no
+   finger of hers ever moved. At load the model's hands come off at the wrist and the hand sculpted from Jessie's photos and
+   videos goes on (055uz, fitted and drawn by 055va HANDSKIN): fifteen bones a hand, 055v's poses and springs, and
+   Jessie's captured fingers wherever a pose asks for them (055zzzzv says which clip goes where). Her own skin colour,
+   measured above the wrist. docs/HANDS.md. The wrist joint moves up 4 cm to where her wrist is: it was in
+   the palm, so the hand bent in the middle and held things sat in her fingers. The forearm now shares its turn along its
+   length instead of all at the wrist.
    Research: docs/LISUNA.md (stature 160 cm from the ULPGC skeletal study of Lanzarote women [S]; her dress [S]/[G]).
    ===================================================================================================================== */
 const LISUNA_BODY = (() => {
   const api = { ready: false, error: null, draws: 0, meta: null, id: 'orig.lisuna' }, root = 'characters/lisuna/';
   const is = d => d && d.castId === api.id;
-  let data = null, prog = null, parts = null, tex = null, empty = null, hairM = null, strands = 0;
+  let data = null, prog = null, parts = null, hands = null, tex = null, empty = null, hairM = null, strands = 0;
   const poseMesh = new Map();
   function image(name) {
     return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(Error(name)); im.src = root + name; });
@@ -40,6 +47,55 @@ const LISUNA_BODY = (() => {
     gl.bindTexture(gl.TEXTURE_2D, prior); gl.activeTexture(unit); return t;
   }
   function buffer(target, bytes) { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, bytes, gl.STATIC_DRAW); return b; }
+  /* Take the model's hands off and fit Jessie's. Everything is done once, on the file's own bytes, before upload.
+     CUT is where her wrist is narrowest (measured: 54 mm wide down to 0.91 m, then the thumb begins); JOINT is the wrist. */
+  const CUT = .906, JOINT = .901;
+  function fitHands(bin, idx, im) {
+    const st = data.parts.body.stride, n = data.parts.body.vertices, body = bin.slice(0), F = new Float32Array(body), B8 = new Uint8Array(body), old = new Uint16Array(idx), O = data.origins, k9 = st / 4;
+    const near = [], arm = new Uint8Array(n), box = [[9, -9, 9, -9], [9, -9, 9, -9]], tone = [0, 0, 0, 0], ring = [0, 1].map(() => Array.from({ length: HANDSKIN.BINS }, () => [0, 0, 0, 0])), cv = document.createElement('canvas'), g = (cv.width = cv.height = 1, cv.getContext('2d', { willReadFrequently: true }));
+    const px = (u, v, q) => { g.drawImage(im, u * im.width - 3, v * im.height - 3, 6, 6, 0, 0, 1, 1); const c = g.getImageData(0, 0, 1, 1).data; for (const t of [tone, q]) { t[0] += c[0] / 255; t[1] += c[1] / 255; t[2] += c[2] / 255; t[3]++; } };
+    for (let i = 0; i < n; i++) {
+      const j = i * st + 24, x = F[i * k9], y = F[i * k9 + 1], z = F[i * k9 + 2]; let w = 0;
+      for (let q = 0; q < 4; q++) { const b = B8[j + q]; if (b === 3 || b === 4 || b === 19 || b === 5 || b === 6 || b === 21) w += B8[j + 4 + q]; }
+      if (w < 128) continue;
+      const s = x > 0 ? 1 : 0; arm[i] = s + 1;
+      if (Math.abs(y - CUT) < .009) { const q = box[s]; if (y >= CUT - .002) { q[0] = Math.min(q[0], x); q[1] = Math.max(q[1], x); q[2] = Math.min(q[2], z); q[3] = Math.max(q[3], z); } }
+      if (y > CUT && y < CUT + .035) near.push(i);
+    }
+    const O56 = O.map(v => v.slice()), wr = [];
+    for (let s = 0; s < 2; s++) {
+      const h = s ? 21 : 19, e = s ? 6 : 4, q = box[s], c = [(q[0] + q[1]) / 2, JOINT, (q[2] + q[3]) / 2];
+      wr.push({ cx: 0, cz: 0, rx: (q[1] - q[0]) / 2, rz: (q[3] - q[2]) / 2 });
+      O[h] = O56[h] = c; O[h - 1] = O56[h - 1] = O[e].map((v, i) => v + (c[i] - v) * .52);
+    }
+    data.dims.fa = Math.hypot(O[19][0] - O[4][0], O[19][1] - O[4][1], O[19][2] - O[4][2]); data.dims.faR = .0428;   /* her own hand is 72 mm across the knuckles */
+    const D = data.dims, clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+    /* the forearm: its turn is shared from the elbow to the wrist, and the last 4 cm go over to the hand */
+    for (let i = 0; i < n; i++) if (arm[i]) {
+      const s = arm[i] - 1, e = s ? 6 : 4, h = s ? 21 : 19, y = F[i * k9 + 1], j = i * st + 24; if (y > 1.02) continue;
+      const wh = y > JOINT + .018 ? .35 * clamp01((JOINT + .04 - y) / .022) : .35 + .3 * clamp01((JOINT + .018 - y) / .018), wt = clamp01((1.02 - y) / (1.02 - CUT)) * (1 - wh);
+      const a = Math.round(wh * 255), b = Math.round(wt * 255);
+      B8[j] = e; B8[j + 1] = h - 1; B8[j + 2] = h; B8[j + 3] = 0; B8[j + 4] = 255 - a - b; B8[j + 5] = b; B8[j + 6] = a; B8[j + 7] = 0;
+    }
+    /* the cut: whole triangles below it go; one that crosses it is drawn in to the wrist, inside the new hand */
+    const index = new Uint16Array(old.length); let m = 0;
+    for (let t = 0; t < old.length; t += 3) {
+      const a = old[t], b = old[t + 1], c = old[t + 2];
+      if (arm[a] && arm[b] && arm[c] && F[a * k9 + 1] < CUT && F[b * k9 + 1] < CUT && F[c * k9 + 1] < CUT) continue;
+      index[m++] = a; index[m++] = b; index[m++] = c;
+    }
+    for (let i = 0; i < n; i++) if (arm[i] && F[i * k9 + 1] < CUT) {
+      const s = arm[i] - 1, c = O[s ? 21 : 19], w = wr[s], dx = F[i * k9] - c[0], dz = F[i * k9 + 2] - c[2], r = Math.hypot(dx / w.rx, dz / w.rz) || 1, k = Math.min(1, .94 / r);
+      F[i * k9] = c[0] + dx * k; F[i * k9 + 1] = CUT; F[i * k9 + 2] = c[2] + dz * k;
+    }
+    /* the skin's colour, all round each wrist, so the new hand carries on where the forearm stops */
+    for (const i of near) { const s = arm[i] - 1, c = O[s ? 21 : 19], q = ring[s][HANDSKIN.bin((F[i * k9] - c[0]) * (s ? 1 : -1), F[i * k9 + 2] - c[2])]; if (q[3] < 6) px(F[i * k9 + 4], F[i * k9 + 5], q); }
+    const sk = tone.slice(0, 3).map(v => v / (tone[3] || 1)), rings = ring.map(R => R.map((q, i) => { for (let k = 0; k < R.length; k++) { const a = R[(i + k) % R.length], b = R[(i - k + R.length) % R.length], p = a[3] ? a : b; if (p[3]) return [p[0] / p[3], p[1] / p[3], p[2] / p[3]]; } return sk; }));
+    /* the new hands: Jessie's, sculpted (HANDSKIN, 055va) */
+    for (let s = 0; s < 2; s++) { const base = s ? 41 : 26, h = s ? 21 : 19, L = BHANDS.layout(D, s ? 1 : -1); for (let f = 0; f < 5; f++) for (let k = 0; k < 3; k++) O56[base + f * 3 + k] = L[f][k].map((v, i) => v + O[h][i]); }
+    const made = HANDSKIN.fit({ D, O: O56, sex: 'f', sk, wr, ring: rings }); if (!made) throw Error('no sculpted hand');
+    return { body, index: index.slice(0, m), hands: made, info: { vertices: made.lod[0].vertices, triangles: made.lod[0].n / 3, cut: (old.length - m) / 3, skin: sk.map(v => +v.toFixed(3)), wrist: wr[0], joint: O[19].map(v => +v.toFixed(4)) } };
+  }
   api.loading = (async () => {
     try {
       const get = async u => { const r = await fetch(root + u); if (!r.ok) throw Error(u + ' ' + r.status); return r; };
@@ -47,9 +103,12 @@ const LISUNA_BODY = (() => {
       const names = ['body', 'clothes', 'hair'];
       const bins = await Promise.all(names.flatMap(n => [n + '.bin', n + '.idx']).map(u => get(u).then(r => r.arrayBuffer())));
       const ims = await Promise.all(['body.jpg', 'clothes.jpg', 'hair-normal.jpg'].map(image));
+      let fit = null;
+      if (typeof BHANDS !== 'undefined' && BHANDS.on && typeof HANDSKIN !== 'undefined') try { fit = fitHands(bins[0], bins[1], ims[0]); bins[0] = fit.body; bins[1] = fit.index; } catch (e) { fit = null; api.handErr = String(e && e.stack || e).slice(0, 400); }
       const eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING);
       parts = names.map((n, i) => ({ name: n, vb: buffer(gl.ARRAY_BUFFER, bins[i * 2]), ib: buffer(gl.ELEMENT_ARRAY_BUFFER, bins[i * 2 + 1]),
         n: data.parts[n].indices, stride: data.parts[n].stride, morph: i === 0 }));
+      if (fit) { parts[0].n = fit.index.length; hands = fit.hands; api.hands = fit.info; }
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); gl.bindBuffer(gl.ARRAY_BUFFER, ab);
       tex = ims.map(texture); empty = gl.createBuffer();
       if (typeof HAIR16 !== 'undefined') try { hairM = HAIR16.build(new Float32Array(bins[4]), 8, data.parts.hair.vertices, data.origins); api.hairModel = hairM; } catch (e) { api.hairErr = String(e && e.message || e); }
@@ -190,12 +249,12 @@ const LISUNA_BODY = (() => {
     const key = (L.lab && L.lab.key) || skyState().sd || [.4, .8, -.45];
     gl.uniform3fv(u.uLight, key); gl.uniform3fv(u.uSky, L.sc || [1, 1, 1]); gl.uniform1f(u.uAmbient, L.amb ?? .4); gl.uniform1f(u.uLevel, L.lvl ?? 1);
     gl.uniform1f(u.uKeyStrength, L.sunF ?? 1); gl.uniform1f(u.uAlpha, L.a ?? 1); gl.uniform1f(u.uFeet, y);
-    const old = huProg(); for (const k of ['uDirt', 'uBlood']) gl.uniform1f(u[k], old.u[k] ? Number(gl.getUniform(old.p, old.u[k])) || 0 : 0);
+    const old = huProg(), dirt0 = old.u.uDirt ? Number(gl.getUniform(old.p, old.u.uDirt)) || 0 : 0, blood0 = old.u.uBlood ? Number(gl.getUniform(old.p, old.u.uBlood)) || 0 : 0, bathWet = old.u.uBathWet ? Number(gl.getUniform(old.p, old.u.uBathWet)) || 0 : 0; gl.uniform1f(u.uDirt, dirt0); gl.uniform1f(u.uBlood, blood0);
     const injury = opts?.face?.encounter16 || 0;
     gl.uniform1f(u.uEyes16,opts?.eyes16?1:0);
     gl.uniform1f(u.uInjury, injury);
     if (injury) gl.uniform1f(u.uDirt, injury * .72);
-    gl.uniform1f(u.uWet, old.u.uBathWet ? Number(gl.getUniform(old.p, old.u.uBathWet)) || 0 : 0);
+    gl.uniform1f(u.uWet, bathWet);
     const f = face(t || 0, !!(opts && opts.talk)); gl.uniform2f(u.uFace, f[0], f[1]);
     const now = performance.now() / 1000, hs = hairSway(d, B, now);
     gl.uniform4f(u.uSway, hs.ox, hs.oy, hs.oz, now % 1000); api.sway[0] = hs.ox; api.sway[1] = hs.oy; api.sway[2] = hs.oz;
@@ -238,6 +297,7 @@ const LISUNA_BODY = (() => {
       gl.bindTexture(gl.TEXTURE_2D, prevT); gl.activeTexture(unit); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb);
       if (cull) gl.enable(gl.CULL_FACE);
     }
+    if (hands) HANDSKIN.draw(hands, L, y, bathWet, injury ? injury * .72 : dirt0, blood0, !!opts?.eyes16, (data.roughness || [])[0] ?? .6, B[316], B[317], B[318]);
     return result;
   };
   /* the character lab (?charlab&lisuna): her body on the native rig, for the tests and for Jessie to look at */

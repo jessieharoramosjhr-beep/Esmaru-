@@ -37,7 +37,7 @@ async function run(part){
     const page=await ctx.newPage();
     page.on('pageerror',e=>errors.push(e.stack||e.message));
     const G=c=>page.evaluate(s=>__fix111.ev(s),c),J=async c=>JSON.parse(await G(`JSON.stringify(${c})`)),wait=ms=>page.waitForTimeout(ms),url='http://127.0.0.1:'+server.address().port+'/index.html?qa';
-    dump=()=>G(`JSON.stringify({sleep:SLEEP65.phase,e:SLEEP65.elapsed,tot:SLEEP65.total,wakes:HH.whoWakes16.stats(),live:CAMP70.wakes16&&CAMP70.wakes16.live&&CAMP70.wakes16.live.leg,island:HH.islandNight.active,night:HH.twoSteps16.stats(),after:HH.stepsAfter16.STATS,day:dayCount,paused,inMenu,card:(document.querySelector('#lisunaNight')||{}).innerText})`);
+    dump=()=>G(`JSON.stringify({sleep:SLEEP65.phase,e:SLEEP65.elapsed,tot:SLEEP65.total,wakes:HH.whoWakes16.stats(),live:CAMP70.wakes16&&CAMP70.wakes16.live&&CAMP70.wakes16.live.leg,island:HH.islandNight.active,night:HH.twoSteps16.stats(),after:HH.stepsAfter16.STATS,day:dayCount,paused,inMenu,card:(document.querySelector('#lisunaNight')||{}).innerText,goal:document.getElementById('obj837')?.innerText,tod,steps:CAMP70.twoSteps16&&{...CAMP70.twoSteps16,bodies:0,night:0},trees:HH.stepsAfter16.state()?.trees,P:[P.x,P.y,P.z].map(v=>+v.toFixed(1)),soren:(q=>q&&[q.v?.x,q.v?.z,q.x,q.z,q.dead])(HH.two1125.person('Soren Moss'))})`);
     const until=(c,ms=30000)=>page.waitForFunction(s=>window.__fix111&&__fix111.ev(s),c,{timeout:ms});
     let rate=1;const fast=n=>G(`HH.twoSteps16.fast(${rate=n})`);
     const shot=async n=>{
@@ -135,7 +135,7 @@ async function run(part){
       const p0=await J('props.filter(p=>p.own16).map(p=>[p.own16,+p.cx.toFixed(1),+p.cz.toFixed(1),Math.round(p.add16)])');
       // Closed and opened again.
       await G('saveGame(false)');await wait(900);await title(false);await until('running&&!!CAMP70.twoSteps16',180000);await wait(1500);await G(`(()=>{${clear}HH.stepsAfter16.daily()})()`);
-      const p1=await J('props.filter(p=>p.own16).map(p=>[p.own16,+p.cx.toFixed(1),+p.cz.toFixed(1),Math.round(p.add16)])');assert.deepEqual(p1,p0,'the bodies changed over a reload');
+      const p1=await J('props.filter(p=>p.own16).map(p=>[p.own16,+p.cx.toFixed(1),+p.cz.toFixed(1),Math.round(p.add16)])');assert.deepEqual(p1.map(q=>q.slice(0,3)),p0.map(q=>q.slice(0,3)),'the bodies moved over a reload');assert(p1.every((q,i)=>q[3]>=p0[i][3]&&q[3]-p0[i][3]<=2),'their decay changed over a reload '+JSON.stringify([p0,p1]));   // the clock runs on a little while it loads
       assert(await G(`props.filter(p=>p.own16).every(p=>p.mission16)`),'the rule was lost in the save');mark('reloaded: still there');
       const ledge=await J('CAMP70.goatCliffs16.stone'),L={x:ledge[0],z:ledge[2]};
       await wake(12);await at(L,-4.2,-2.2);await wait(1500);await shot('09-the-third-day');
