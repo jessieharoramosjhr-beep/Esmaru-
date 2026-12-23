@@ -123,3 +123,7 @@ them. The Keilan lines (all of Hesa's, and most of Lisuna's and Tavi's) wait for
 phrase, not beautiful. The tune is in 3/4, about 97 beats a minute: D E D F, E D, D E G F, E D. Cut the last one off after
 E D. Then Tavi humming the same tune with her mouth closed. No words until the Keilan is approved. Until then the game's own
 instrument voices carry it.
+
+## 9. The rest of Lisuna's missions, one script each (docs/scripts/README.md)
+Jessie, 23 Dec: "separate it so that I can do the voiceovers on separate occasions." From here on the lines live in each
+mission's own `elevenlabs.md`, not in this file. The table in `docs/scripts/README.md` says which are still to record.

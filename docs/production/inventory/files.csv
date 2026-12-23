@@ -33,7 +33,7 @@ docs/ENCOUNTER-MOTION.md,docs,4050,c22808474c83910916f1566cce4978c51ed356cc
 docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-BODY.md,docs,7370,bef9ea0098f7c1029e0392c371d920979bcdd12c
 docs/FIRST-ENCOUNTER.md,docs,16551,004a741ca75b98cc73fd0327c7e443ad8c1042ae
-docs/HANDOFF-LIVE.md,docs,78405,d711122ed3b9c23535b720b5484cf1997278767f
+docs/HANDOFF-LIVE.md,docs,79666,0eedb122e76ad2ce66d96fd68c6cd8ee5ebab2a3
 docs/HANDS.md,docs,4701,09fbd7bcf3f9cbb74152b0da741c5d5c6dab171c
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
@@ -72,7 +72,7 @@ docs/THE-SISTERS.md,docs,19276,5b506f4eac05d15cc419cf3dca898f48683952d8
 docs/THE-WEIGHT-OF-A-NAME.md,docs,5504,6ff3343d70ace81f27cacfac0a218e4d6d141b24
 docs/VILLAGE-DAY.md,docs,6029,f53c8791f5256848630446c13f377c7e85f5c931
 docs/VILLAGE-REALISM.md,docs,17225,8b488f0dc7f66daa2b1ae6e47dcfe430b38cc48a
-docs/VOICE-LINES-WANTED.md,docs,10608,76dd519236b0168c9d7783913befbb09f232b72e
+docs/VOICE-LINES-WANTED.md,docs,10927,02b16a315705acdd8382ee6ffc275d6172e23761
 docs/WATER-FOOD.md,docs,7545,0e877aea536970d6bf62051f271626ed9afeb75b
 docs/WHISTLE-HEARD.md,docs,4120,22c0ff3b5bd9f70d8cdb366abbcb9e93b5d279bf
 docs/WORLD-SERVICES-AND-SAVES.md,docs,3220,31e849f0dd0959518a633e5d6d833b5200c3a62b
@@ -154,10 +154,15 @@ docs/research/HAIR-MOTION.md,docs/research,7283,1d24a52bc8df2311f0602ab9e3fc1708
 docs/research/captivity-and-survival.md,docs/research,14144,9479b374089ab19e7007bb6e8c89ece89d4df44a
 docs/research/peoples-appearance.md,docs/research,10182,41912d666cb43d25c7daaaaeb556716196d1e693
 docs/research/two-sisters.md,docs/research,17855,4a0ef4e364465fd76b41c4a02f0d02ca460970bd
+docs/scripts/README.md,docs/scripts,755,a9ca8cd880c159254f7bff1c5bbed62c088eb7fb
 docs/scripts/lisuna/day-01/a-place-at-supper/Esmaru_A_Place_at_Supper_Playable_Scene_and_Voice_Lines.docx,docs/scripts,440403,19685a54335395a1233f63dadeb659e190aff74f
 docs/scripts/lisuna/day-01/a-place-at-supper/README.md,docs/scripts,7497,ec17b9c614129596bfb725a8b2d3dffed95b0b58
 docs/scripts/lisuna/day-01/a-place-at-supper/dialogue.md,docs/scripts,16376,8849f2e92a404b87dfd1ec57352fca4f20a4d701
 docs/scripts/lisuna/day-01/a-place-at-supper/elevenlabs.md,docs/scripts,27409,37854ac37e20bbfd74abdbffea07f1666f125b51
+docs/scripts/lisuna/day-01/the-cliff-watch/Esmaru_The_Cliff_Watch_Playable_Scene_and_Voice_Lines.docx,docs/scripts,322533,1de089690454e77879ba5e09c344ff70726e88e5
+docs/scripts/lisuna/day-01/the-cliff-watch/README.md,docs/scripts,1217,1e194375c75ef81e07c24ca5800bddfba75a3e73
+docs/scripts/lisuna/day-01/the-cliff-watch/dialogue.md,docs/scripts,2523,d4388632812ca3c11f029b120d05466c3bf01777
+docs/scripts/lisuna/day-01/the-cliff-watch/elevenlabs.md,docs/scripts,7626,041d9e58a6c5bd8dc0c7730d4fb4c55c05b54b81
 docs/scripts/lisuna/day-01/the-second-knock/elevenlabs.md,docs/scripts,5395,fedd500ab44850d07e227ba84cc709d6c2ea03f9
 docs/scripts/lisuna/day-02/the-sisters-free-on-paper/Esmaru_The_Sisters_Free_on_Paper_Playable_Scene_and_Codex_Brief.docx,docs/scripts,2887753,c590ddae9fdde582d03614f9bcc320e1d198ee42
 docs/scripts/lisuna/day-02/the-sisters-free-on-paper/README.md,docs/scripts,3137,83195f1d29cb67d210571bb54163f98236df6c67
@@ -1592,7 +1597,7 @@ tools/keilan/additions.json,tools/keilan,5531,818c8ca0d77464e02347c5ce3e4434c549
 tools/keilan/check.cjs,tools/keilan,15532,6f99a5a51a6a20d39107016e454163454a9326c7
 tools/keilan/dictionary.json,tools/keilan,16048,e0e1f261d2a242b7e510d803c9b5e072ec630cad
 tools/keilan/extract.py,tools/keilan,7809,aecd24bf7655e243644a03e1d80df891c365a447
-tools/keilan/grammar.cjs,tools/keilan,26056,8180a75b2bfab48d8854d3ba0ffed23ee82be31a
+tools/keilan/grammar.cjs,tools/keilan,26281,50671d7ac906c458c1d01a65cf26e2f26f0f956d
 tools/keilan/lexicon.json,tools/keilan,57181,6ee4786de9d4bbd1df32e55af0523949f904b88c
 tools/lisuna/alvaro-score.sh,tools/lisuna,478,e1abfbd65326a2263197f4a121f00b3c2046f204
 tools/lisuna/alvaro.js,tools/lisuna,6426,a074763ee4b5252a938c3646b889783562a6c7e2
@@ -1641,6 +1646,9 @@ tools/music/night-qa/levels.py,tools/music,1269,81d9befda461b79ae9846618a439b4fb
 tools/music/night-qa/sheet.py,tools/music,2007,91d131e27735cedd0d3909ff6440cf406058d23f
 tools/music/render-night.py,tools/music,47255,6623fbb4fe6893438b5d0753cb4ef05ed998c8e1
 tools/music/render-sisters.cjs,tools/music,7536,f2ac25f67dceb2b76fd2b9259eca570b8eb176fb
+tools/scripts/missions/the-cliff-watch.py,tools/scripts,14376,48b641995b706c0b4b4d71cc118388a0c779b0a3
+tools/scripts/say.py,tools/scripts,2648,4006afc15e08e7b52e499b7485dafc3fe4baa36c
+tools/scripts/voice_script.py,tools/scripts,13990,bcc6ab51c5b70c17c02e8bd0c044a6a83a96fef1
 validation/alvaro/import-report.json,validation,970,b1320e208814f643a77b54da57d78d748ef5f753
 validation/assemblies.log,validation,373,a4fad0889a5caad14eb695d17000744c9667b49e
 validation/audio-manifest.json,validation,23345,5f9389e2356f5736a63c49bc9b8e6ef439c49350

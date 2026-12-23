@@ -4,6 +4,20 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## A script and a voice sheet for every mission, 23 Dec: IN PROGRESS
+- Branch `gameplay/first-light-landing`. Jessie: "Just format what's already made into the scripts like how we have it", with
+  the ElevenLabs lines in Keilan, then "get the scripts formatted for the other missions ... separate it so that I can do
+  the voiceovers on separate occasions."
+- `docs/scripts/README.md` lists them. Each mission is a file in `tools/scripts/missions/`; `tools/scripts/voice_script.py NAME`
+  writes its Word script, `elevenlabs.md`, `dialogue.md` and `README.md`. `tools/scripts/say.py` spells Keilan out by sound and
+  matches all 56 recorded supper lines.
+- Rules: the English is the game's own, word for word. Nothing is invented; the Keilan and the acting notes are new. Every
+  line goes through `tools/keilan/check.cjs --sentences`. No new Keilan words without Jessie.
+- `tools/keilan/grammar.cjs` learned plain synonyms (girl, strand, boat, sail, whoever, stop, move), so good lines pass.
+- No game code changed. Voices are not hooked up; each README says how.
+- Next: the missions in the Story list (055zzzzx) that `docs/scripts/README.md` doesn't have yet, in story order. Then one
+  page on them in the Game Bible, Language brief and Development Notes.
+
 ## Her eyes at night: a cinematic first person, 23 Dec (task #68): BUILT
 - Branch `gameplay/first-light-landing`. Jessie, 23 Dec: "Is there any way to make it feel cinematic in first person?",
   then "Yes. All of it." to: breath and a crawl bob, a narrow view with a soft edge, short head turns toward something in
