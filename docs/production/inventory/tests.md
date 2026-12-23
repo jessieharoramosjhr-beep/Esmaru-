@@ -65,6 +65,7 @@
 | [tests/keilan-check.cjs](../../../tests/keilan-check.cjs) | 5647 |
 | [tests/keilan-sentences.cjs](../../../tests/keilan-sentences.cjs) | 6956 |
 | [tests/kill-memory.cjs](../../../tests/kill-memory.cjs) | 5480 |
+| [tests/landing-crawl.cjs](../../../tests/landing-crawl.cjs) | 14004 |
 | [tests/landing-shot.cjs](../../../tests/landing-shot.cjs) | 1231 |
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
@@ -74,7 +75,7 @@
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 15798 |
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |
 | [tests/lisuna-life.cjs](../../../tests/lisuna-life.cjs) | 7882 |
-| [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 25773 |
+| [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 25626 |
 | [tests/lisuna-opening-voice.cjs](../../../tests/lisuna-opening-voice.cjs) | 5954 |
 | [tests/lisuna-reactions.cjs](../../../tests/lisuna-reactions.cjs) | 3238 |
 | [tests/lisuna-route.cjs](../../../tests/lisuna-route.cjs) | 4708 |

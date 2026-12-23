@@ -34,6 +34,16 @@
 | [game/audio/sfx/leather-grab.mp3](../../../game/audio/sfx/leather-grab.mp3) | 28485 |
 | [game/audio/sfx/lynx.mp3](../../../game/audio/sfx/lynx.mp3) | 25604 |
 | [game/audio/sfx/metal.mp3](../../../game/audio/sfx/metal.mp3) | 11924 |
+| [game/audio/sfx/night/CREDITS.md](../../../game/audio/sfx/night/CREDITS.md) | 1842 |
+| [game/audio/sfx/night/chains.mp3](../../../game/audio/sfx/night/chains.mp3) | 33272 |
+| [game/audio/sfx/night/creak.mp3](../../../game/audio/sfx/night/creak.mp3) | 24182 |
+| [game/audio/sfx/night/oars.mp3](../../../game/audio/sfx/night/oars.mp3) | 144867 |
+| [game/audio/sfx/night/ratchet.mp3](../../../game/audio/sfx/night/ratchet.mp3) | 14778 |
+| [game/audio/sfx/night/sand-1.mp3](../../../game/audio/sfx/night/sand-1.mp3) | 9135 |
+| [game/audio/sfx/night/sand-2.mp3](../../../game/audio/sfx/night/sand-2.mp3) | 7881 |
+| [game/audio/sfx/night/sand-3.mp3](../../../game/audio/sfx/night/sand-3.mp3) | 7881 |
+| [game/audio/sfx/night/sand-4.mp3](../../../game/audio/sfx/night/sand-4.mp3) | 7881 |
+| [game/audio/sfx/night/shackles.mp3](../../../game/audio/sfx/night/shackles.mp3) | 9762 |
 | [game/audio/sfx/owl.mp3](../../../game/audio/sfx/owl.mp3) | 41444 |
 | [game/audio/sfx/page.mp3](../../../game/audio/sfx/page.mp3) | 7964 |
 | [game/audio/sfx/pig.mp3](../../../game/audio/sfx/pig.mp3) | 5084 |
