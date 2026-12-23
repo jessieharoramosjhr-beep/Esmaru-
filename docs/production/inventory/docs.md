@@ -25,7 +25,7 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 49970 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 51449 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34139 |
@@ -58,6 +58,7 @@
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5504 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
 | [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 4092 |
+| [docs/WHISTLE-HEARD.md](../../WHISTLE-HEARD.md) | 4120 |
 | [docs/WORLD-SERVICES-AND-SAVES.md](../../WORLD-SERVICES-AND-SAVES.md) | 3220 |
 | [docs/WORN-PATHS.md](../../WORN-PATHS.md) | 11274 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |

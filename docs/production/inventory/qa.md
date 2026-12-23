@@ -159,6 +159,8 @@
 | [qa/lisuna-cinema/hands-drink.png](../../../qa/lisuna-cinema/hands-drink.png) | 642911 |
 | [qa/lisuna-cinema/hands-jar-asha.png](../../../qa/lisuna-cinema/hands-jar-asha.png) | 652651 |
 | [qa/lisuna-cinema/hands-jar.png](../../../qa/lisuna-cinema/hands-jar.png) | 675526 |
+| [qa/lisuna-cinema/heard-village.png](../../../qa/lisuna-cinema/heard-village.png) | 925223 |
+| [qa/lisuna-cinema/heard-watch-seen.png](../../../qa/lisuna-cinema/heard-watch-seen.png) | 844538 |
 | [qa/lisuna-cinema/iphone-bank-0.png](../../../qa/lisuna-cinema/iphone-bank-0.png) | 2336874 |
 | [qa/lisuna-cinema/iphone-bank-2.png](../../../qa/lisuna-cinema/iphone-bank-2.png) | 1706342 |
 | [qa/lisuna-cinema/iphone-bank-3.png](../../../qa/lisuna-cinema/iphone-bank-3.png) | 2051697 |
@@ -230,6 +232,7 @@
 | [qa/lisuna/encounter-refuge.png](../../../qa/lisuna/encounter-refuge.png) | 596763 |
 | [qa/lisuna/encounter-stab.png](../../../qa/lisuna/encounter-stab.png) | 462786 |
 | [qa/lisuna/encounter-watch.png](../../../qa/lisuna/encounter-watch.png) | 386580 |
+| [qa/lisuna/encounter-whistle-seen.png](../../../qa/lisuna/encounter-whistle-seen.png) | 631034 |
 | [qa/lisuna/encounter-woods.png](../../../qa/lisuna/encounter-woods.png) | 399294 |
 | [qa/lisuna/first-oar.png](../../../qa/lisuna/first-oar.png) | 497538 |
 | [qa/lisuna/lamp.png](../../../qa/lisuna/lamp.png) | 664714 |
