@@ -66,7 +66,7 @@
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 6656 |
-| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 115138 |
+| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 120299 |
 | [tests/lisuna-cinema.cjs](../../../tests/lisuna-cinema.cjs) | 6182 |
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 15798 |
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |
@@ -109,7 +109,7 @@
 | [tests/sisters-ask.cjs](../../../tests/sisters-ask.cjs) | 2620 |
 | [tests/sisters-music.cjs](../../../tests/sisters-music.cjs) | 2051 |
 | [tests/sisters-performances.cjs](../../../tests/sisters-performances.cjs) | 7735 |
-| [tests/sisters-story.cjs](../../../tests/sisters-story.cjs) | 22613 |
+| [tests/sisters-story.cjs](../../../tests/sisters-story.cjs) | 23303 |
 | [tests/sisters-wood-play.cjs](../../../tests/sisters-wood-play.cjs) | 9845 |
 | [tests/sisters-wood.cjs](../../../tests/sisters-wood.cjs) | 4294 |
 | [tests/skinning-closeup.cjs](../../../tests/skinning-closeup.cjs) | 4246 |
@@ -137,6 +137,7 @@
 | [tests/watch-play.cjs](../../../tests/watch-play.cjs) | 3014 |
 | [tests/water-party.cjs](../../../tests/water-party.cjs) | 3236 |
 | [tests/whistle.cjs](../../../tests/whistle.cjs) | 4299 |
+| [tests/who-wakes.cjs](../../../tests/who-wakes.cjs) | 7365 |
 | [tests/wild-arrivals.cjs](../../../tests/wild-arrivals.cjs) | 19379 |
 | [tests/wild-closeup.cjs](../../../tests/wild-closeup.cjs) | 1953 |
 | [tests/wild-voices.cjs](../../../tests/wild-voices.cjs) | 2345 |

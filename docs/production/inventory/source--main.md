@@ -57,7 +57,7 @@
 | [source/main/049-creator-life-v120-5.js](../../../source/main/049-creator-life-v120-5.js) | 234960 |
 | [source/main/050-creative-play-v1-1.js](../../../source/main/050-creative-play-v1-1.js) | 199600 |
 | [source/main/051-resistance-v1-3.js](../../../source/main/051-resistance-v1-3.js) | 97715 |
-| [source/main/052-homes-in-a-day-v1-6.js](../../../source/main/052-homes-in-a-day-v1-6.js) | 238301 |
+| [source/main/052-homes-in-a-day-v1-6.js](../../../source/main/052-homes-in-a-day-v1-6.js) | 238396 |
 | [source/main/053-neighbours-and-common-ground-v1-10.js](../../../source/main/053-neighbours-and-common-ground-v1-10.js) | 99 |
 | [source/main/054-plant-life.js](../../../source/main/054-plant-life.js) | 39512 |
 | [source/main/054-wild-arrivals-v1-11.js](../../../source/main/054-wild-arrivals-v1-11.js) | 74990 |
@@ -183,9 +183,9 @@
 | [source/main/055zzz1-body-controls.js](../../../source/main/055zzz1-body-controls.js) | 17641 |
 | [source/main/055zzz2-torch.js](../../../source/main/055zzz2-torch.js) | 7428 |
 | [source/main/055zzz3-dev-tools.js](../../../source/main/055zzz3-dev-tools.js) | 41959 |
-| [source/main/055zzz4-lisuna.js](../../../source/main/055zzz4-lisuna.js) | 6579 |
+| [source/main/055zzz4-lisuna.js](../../../source/main/055zzz4-lisuna.js) | 6729 |
 | [source/main/055zzz5-lisuna-shore.js](../../../source/main/055zzz5-lisuna-shore.js) | 15867 |
-| [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 27500 |
+| [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 27578 |
 | [source/main/055zzz6z-hair-strands.js](../../../source/main/055zzz6z-hair-strands.js) | 17304 |
 | [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 19116 |
 | [source/main/055zzz8-lisuna-home.js](../../../source/main/055zzz8-lisuna-home.js) | 6151 |
@@ -194,7 +194,7 @@
 | [source/main/055zzzB-first-touch.js](../../../source/main/055zzzB-first-touch.js) | 7461 |
 | [source/main/055zzza-aulinai.js](../../../source/main/055zzza-aulinai.js) | 3471 |
 | [source/main/055zzzb-island-night.js](../../../source/main/055zzzb-island-night.js) | 43885 |
-| [source/main/055zzzc-lisuna-days.js](../../../source/main/055zzzc-lisuna-days.js) | 95187 |
+| [source/main/055zzzc-lisuna-days.js](../../../source/main/055zzzc-lisuna-days.js) | 95559 |
 | [source/main/055zzzd-the-bite.js](../../../source/main/055zzzd-the-bite.js) | 21266 |
 | [source/main/055zzzd1-heed.js](../../../source/main/055zzzd1-heed.js) | 2588 |
 | [source/main/055zzze-lisuna-talk.js](../../../source/main/055zzze-lisuna-talk.js) | 23684 |
@@ -208,7 +208,7 @@
 | [source/main/055zzzm-sisters-wood.js](../../../source/main/055zzzm-sisters-wood.js) | 24640 |
 | [source/main/055zzzn-wood-performance.js](../../../source/main/055zzzn-wood-performance.js) | 12641 |
 | [source/main/055zzzo-phone-faces.js](../../../source/main/055zzzo-phone-faces.js) | 2143 |
-| [source/main/055zzzp-open-days.js](../../../source/main/055zzzp-open-days.js) | 7174 |
+| [source/main/055zzzp-open-days.js](../../../source/main/055zzzp-open-days.js) | 8460 |
 | [source/main/055zzzq-ship-watch.js](../../../source/main/055zzzq-ship-watch.js) | 5916 |
 | [source/main/055zzzr-mothers-stone.js](../../../source/main/055zzzr-mothers-stone.js) | 6116 |
 | [source/main/055zzzs-valley-voices.js](../../../source/main/055zzzs-valley-voices.js) | 7078 |
@@ -232,5 +232,7 @@
 | [source/main/055zzzzl-names-belong.js](../../../source/main/055zzzzl-names-belong.js) | 7171 |
 | [source/main/055zzzzm-eaten-alive.js](../../../source/main/055zzzzm-eaten-alive.js) | 25596 |
 | [source/main/055zzzzn-kill-memory.js](../../../source/main/055zzzzn-kill-memory.js) | 28023 |
+| [source/main/055zzzzo-who-wakes.js](../../../source/main/055zzzzo-who-wakes.js) | 13299 |
+| [source/main/055zzzzp-village-day.js](../../../source/main/055zzzzp-village-day.js) | 15042 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 86992 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 88310 |
