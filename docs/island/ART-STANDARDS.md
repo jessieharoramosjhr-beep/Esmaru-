@@ -9,6 +9,8 @@ Each step of the expansion has to meet these before it ships. Where the game alr
 - Black volcanic beaches, rounded callao stones, weathered dark rock, varied native plants, natural shorelines, restrained medieval building.
 - Nothing modern in the starting era. Modern photos are geology references only: no paths, roads, rails, signs or buildings copied from them.
 - Gold sand only in 2026 (standing rule).
+- **Every beach is black sand, sheltered bays too** (Jessie, 23 Dec 2026: "Remember it's black sand"). The pale shell sand and
+  turquoise shallows of the 1495 page are withdrawn. Shallows over black sand are dark teal.
 - Never erase an existing landmark or Indigenous settlement silently. Ash Vale, The Free Quarters, Camino del Puerto and The landing keep their names and routes.
 
 ## Palette (from the brief's swatches; it says they are suggestions, not sampled from photos)

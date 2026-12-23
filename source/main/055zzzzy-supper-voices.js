@@ -4,7 +4,8 @@
    What: Jessie's 57 recorded takes play at the table (docs/scripts/lisuna/day-01/a-place-at-supper/README.md):
      Lisuna 01-20, Ralena 01-12 and her breath after the memory, Asha 01-10, Ivo 01-07, Dara 01-07. They speak Keilan;
      the English stays as the caption, and each caption holds for its take. The scripted lines, the optional talk (Y on
-     a face), the bowl, Lisuna's answer to her mother, and after the table Ralena 09/10 and Lisuna 15-18.
+     a face), the bowl, Lisuna's answer to her mother, and after the table Ralena 09/10 and Lisuna 15-18. Since 23 Dec also
+     Lisuna's two lines at the ravine, the end of the chase ("You remember." / "Aulinai, wait. I'm not afraid of you.").
    Why: Jessie, 23 Dec: "read the README ... and hook up the voices." The README's twelve points are kept:
      1 takes keyed by the English line; 2 captions hold for the file length; 3 Lisuna's cues move 14 to 16 s and 62 to
      62.5 s (Ivo 02 and Asha 03 run into them); 4 a scripted line waits for the take before it, and a take fades when
@@ -89,13 +90,16 @@ HH.supperVoice16=(()=>{
   ['dara','dara_supper_07',3,5.41,5.25,-20.1,'Keep your elbow there. I’m hiding the last piece from Ivo.'],
   ['lisuna','lisuna_supper_19',4,4.36,4.06,-23.2,'I put it where she likes it. She can see the path from here.'],
   ['lisuna','lisuna_supper_20',4,1.88,1.57,-22.8,'It’s gone cold.'],
+  // The ravine at the end of the chase (055zzz6 recognition()), Jessie's takes of 23 Dec.
+  ['lisuna','lisuna_ravine_remember_01',4,3.40,3.06,-26.9,'You remember.'],
+  ['lisuna','lisuna_ravine_wait_01',4,3.79,3.49,-21.8,'Aulinai, wait. I’m not afraid of you.'],
   ];
   const BY=new Map();for(const t of TAKES)BY.set(t[6],t);
   const ORDER=TAKES.map(t=>t[1]);
   const MAX=12,TARGET=-20,VOX=.95,LATE=.6;
   const V={on:true,said:[],asks:0,why:'',jaw:0,played:0,faded:0,held:0,cut:0,error:'',last:'',lastAfter:'',loaded:0,mouth:0,breath:0,keilan:0};
   const bufs=new Map(),envs=new Map(),loading=new Map();
-  let view=null,cur=null,after=null,holdT=0,holdFor=0,breathed=false,lastTime=0,started=false;
+  let view=null,cur=null,after=null,holdT=0,holdFor=0,breathed=false,lastTime=0;
   const ok=()=>!!S.volume&&typeof AC!=='undefined'&&!!AC&&AC.state!=='closed'&&typeof master!=='undefined'&&!!master;
   const norm=line=>{const s=String(line||'');const i=s.search(/\s{3,}/);return (i>=0?s.slice(i).trim():s).trim()};
   function load(t){
@@ -115,7 +119,8 @@ HH.supperVoice16=(()=>{
   const T=name=>TAKES[ORDER.indexOf(name)];
   const REPLY=[['ralena_supper_11','ralena_supper_12'],['asha_supper_09','asha_supper_10'],['ivo_supper_06','ivo_supper_07'],
     ['dara_supper_06','dara_supper_07'],['lisuna_supper_19','lisuna_supper_20']];
-  const AFTER=new Set(['ralena_supper_09','lisuna_supper_15','lisuna_supper_16','ralena_supper_10','lisuna_supper_17','lisuna_supper_18']);
+  const AFTER=new Set(['ralena_supper_09','lisuna_supper_15','lisuna_supper_16','ralena_supper_10','lisuna_supper_17','lisuna_supper_18',
+    'lisuna_ravine_remember_01','lisuna_ravine_wait_01']);
   const BREATH='ralena_breath_after_01';
   function warmReplies(){for(const r of REPLY)load(T(r[0]))}
   function gainOf(t){const db=Math.max(-3,Math.min(6,(TARGET-t[5])*.6));return VOX*Math.pow(10,db/20)}
@@ -135,7 +140,7 @@ HH.supperVoice16=(()=>{
   function drop(c,sec=.2){if(c){if(c.n&&!c.n.ended){silence(c.n,sec);V.faded++}c.n=null}}
   // ---------- the supper (055zzzk) ----------
   function begin(v){
-    view=v;cur=null;after=null;holdT=0;holdFor=0;breathed=false;lastTime=0;started=true;
+    view=v;cur=null;after=null;holdT=0;holdFor=0;breathed=false;lastTime=0;
     for(let i=0;i<4;i++)load(TAKES[i]);warmReplies();
     return api;
   }
@@ -216,8 +221,9 @@ HH.supperVoice16=(()=>{
   }
   function quotes(text){const out=[];const re=/“([^”]+)”/g;let m;while((m=re.exec(text)))out.push([m[1].trim(),m.index]);return out}
   function scene(text){
-    if(!view&&!started)return 0;
     text=String(text||'');
+    // At the ravine, warm both of her lines (which one she says depends on the choice).
+    if(/Her wrists are thinner/.test(text))for(const n of ['lisuna_ravine_remember_01','lisuna_ravine_wait_01'])load(T(n));
     // Warm the lines that can follow: the knock's question, and her two answers.
     if(/Sit with me|side by side/.test(text))for(const n of ['ralena_supper_10','lisuna_supper_17','lisuna_supper_18'])load(T(n));
     for(const [line,at] of quotes(text)){

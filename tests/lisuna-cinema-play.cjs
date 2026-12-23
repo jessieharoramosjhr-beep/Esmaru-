@@ -1419,7 +1419,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await page.waitForSelector('#table16');
       const meal=()=>J('HH.birthday16.trace()'),vo=async()=>(await meal()).voice,cap=()=>page.locator('#table16 span').textContent();
       const until=async(js,ms=20000)=>page.waitForFunction(js=>!!__fix111.ev(js),js,{timeout:ms});
-      assert.ok(await ev('!!HH.supperVoice16&&HH.supperVoice16.takes.length===57'),'57 takes');
+      assert.ok(await ev('!!HH.supperVoice16&&HH.supperVoice16.takes.length===59'),'57 supper takes and 2 at the ravine');
       assert.deepEqual(await J('HH.birthday16.script.filter(l=>l[1]===4).slice(0,4).map(l=>l[0])'),[16,23,51,62.5],'Lisuna moved to 16 s and 62.5 s');
       await until('HH.birthday16.trace().voice.cur==="ivo_supper_01"&&HH.birthday16.trace().voice.playing',30000);
       console.log('PASS Ivo heard in his own take',await vo());
@@ -1496,6 +1496,13 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await press(pad.A);
         await until('HH.supperVoice16.trace().after==="'+take+'"',6000);
         await until('HH.supperVoice16.trace().afterPlaying',6000);
+        console.log('heard',take);
+      }
+      // The ravine lines, as their pages open (recognition() in 055zzz6 passes the page text the same way).
+      for(const [text,take] of [['“You remember.”\n\nTwo soft taps answer. Then she runs.','lisuna_ravine_remember_01'],
+        ['“Aulinai, wait. I’m not afraid of you.”\n\nShe flinches at my voice.','lisuna_ravine_wait_01']]){
+        await page.evaluate(t=>__fix111.ev('HH.supperVoice16.scene('+JSON.stringify(t)+')'),text);
+        await until('HH.supperVoice16.trace().after==="'+take+'"&&HH.supperVoice16.trace().afterPlaying',6000);
         console.log('heard',take);
       }
       const K=await J('["kesamolu","mavisel","vikakaavi","theiru","temulo"].map(w=>LEX72.has(w))');

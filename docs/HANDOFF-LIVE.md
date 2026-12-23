@@ -10,6 +10,61 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - Everything is in `docs/MOVEMENT.md`: the audit of what falls short, the research, the decisions and where each piece
   stands.
 
+## The night's score and the crawl from the landing, 23 Dec (tasks #63, #64, #65): BUILT
+- Branch `gameplay/first-light-landing`. Jessie, 22-23 Dec: the sneak away from the landing was confusing; "be on the
+  ground, like, crawling away, like, scared as hell, like she's heard the stories", scared "but also a little bit mad";
+  music for the woods, the boat, the crawl and the run, "scary as hell", built on the Keilan tune, with themes for Lisuna
+  and Aulinai; Ralena's flashback scored to the scene.
+- **The score** (pushed in e353fc5): `055zzzzz1-night-score.js` (MUSICPOOL16, NIGHT16), cues rendered by
+  `tools/music/render-night.py` into `game/audio/music/night/`. Design, research and gaps: `docs/NIGHT-SCORE.md`. Test
+  `tests/night-score.cjs` (PART=woods, PART=memory): PASS, no page errors.
+- **The crawl** (this section's new work): `055zzzzz-landing-crawl.js` (HH.landingCrawl16) replaces the three timed
+  covers (`cross()` in 055zzz6 stays as the fallback when there is no beach site or the trees are under 6 m away).
+  How it plays, research ([S] FM 21-75 low crawl, freezing studies, horn lanterns, the cranequin, the slave raids),
+  games studied, save, tuning and gaps: `docs/LANDING-CRAWL.md`.
+  - Small hooks: `055zzz6` `crawl(resume)` and the 'crawl16' resume; `055zzzb` `travel(..., from)` (the walk home starts
+    where she reached the trees), `travelTo` `noJump`, and `HH.islandNight.leg` / `skipLeg()` from outside the act;
+    `055zzzzx` lists "Crawl to the trees" in The Second Knock and allows its skip.
+  - Sounds: Jessie's ten crawl takes (`game/audio/voice/lisuna/lisuna_crawl_*.mp3`, credits in that folder) and nine
+    CC0 Freesound recordings cut to `game/audio/sfx/night/` (credits there).
+  - Save: leg `crawl16`, `story.crawl16` (both optional; old saves never have them).
+- First person: the probe that found why her hands didn't show (camera ahead of her eyes, arms spread, body on the bare
+  ground under a camera on a rock, a lens that went inside a log) is written up in `docs/LANDING-CRAWL.md`, "Her body in
+  first person". `055zzzb` gained `pinBack16` (the lens back over P) for it, and the crawl now places her body from
+  the lens (`seat()` in 055zzzzz: the actor 0.49 m behind and 0.32 m under it, measured on the rig), so the camera and
+  the body can't part on a slope or a rock. She reaches the trees at the path's end, or within 3 m of it once 80% of
+  the path is behind her (the goal can sit up a bank she can't crawl up).
+- Tests: `tests/landing-crawl.cjs` (new; prints the island seed, `ISLAND_SEED` replays one): PASS on islands 905357006 and 114137314 (a steep bank where the path climbs 8 m), both hands on screen, no page errors.
+  `tests/lisuna-night.cjs` now goes through the crawl (A to get down, then the leg is skipped) where it used to time the
+  three covers: NOT RE-RUN YET after the crawl went in (next step).
+- Known issues and next steps:
+  - The route to the trees is the ravine path back up; where it climbs over something, the HUD's "Path blocked · Y / E
+    to step around" (055zzzb) gets her past, as on the walks. The test bot does the same.
+  - Aulinai's movements ("level up the pale friend's movements"): waiting on Jessie's answer about wordless sounds.
+  - Not tried on a real iPhone.
+  - IN PROGRESS (Jessie, 23 Dec, "doable", task #67): the crawl rig, `055zzzzz2-crawl-rig.js` (CRAWLRIG16), a FIRST
+    PASS pushed so Jessie can see it moving. Built and probed on island 905357006 (a scratch probe, not a repo test):
+    the hands land on the sand (wrist 0.04-0.05 m over it) and take turns, left then right, lifting about 0.17 m as they
+    swing forward; the knee opposite the reaching hand draws up and out along the sand; the body tips so the hips rest
+    on the sand behind the head; the sand-drag sound plays as each hand lands; no page errors. 055zzzzz now lowers her
+    eyes to 0.27 m over the sand under them (her floor P.y can be up to half a metre over the sand on a slope).
+    NOT DONE YET: `tests/landing-crawl.cjs` not re-run with the rig (its hands-on-screen check may need the new reach);
+    the body's tilt clamp (-0.45..0.6 rad) is too tight going downhill (to widen to -0.8); ground-contact asserts and
+    side shots to add to the test; the write-up in `docs/LANDING-CRAWL.md`; the briefs.
+  - Briefs: `tools/briefs/update-2026-12-23i.json` is written but NOT applied yet (fold the IK in, then apply it and add
+    the README line).
+
+## The village realism pass and black sand, 23 Dec: UNDER DISCUSSION, NO GAME CODE CHANGED
+- Branches `claude/intelligent-planck-7e918e` and `gameplay/first-light-landing`. Jessie, 23 Dec: level up the Keilan
+  village, homes, plants, stones, cliffs, sky, grass, sand, water, light, rotting bodies and animation for realism and the
+  missions; "Let's discuss"; "Remember it's black sand".
+- Read `docs/VILLAGE-REALISM.md`: what was measured, what a throwaway test showed (`qa/village-realism/`), the rock code, the
+  proposed order. **Wait for Jessie's go-ahead before building,** except where Jessie says otherwise.
+- **Decided:** every beach is black sand, sheltered bays too. The docs and five briefs now say so. The game still draws pale
+  sand (`shelf119` in `038`, and the four other places the page lists).
+- **Open:** lower the 7 m domes to about 5.5 m, or keep them.
+- Tests: none run, because no game file changed. Nothing was tried on a phone.
+
 ## The supper voices and Ralena's hearth hum, 23 Dec (task #60): BUILT
 - Branch `gameplay/first-light-landing`. Jessie, 23 Dec: "read the README in docs/scripts/lisuna/day-01/a-place-at-supper
   and hook up the voices." All 57 takes play at A Place at Supper and after the table.

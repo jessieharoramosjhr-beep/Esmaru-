@@ -88,7 +88,7 @@ Jessie sent these two without a beat in the screenshots, so they are filed by th
 ## The birthday supper (22 Dec, 055zzzk and the start of 055zzz6)
 
 Supplied by Jessie, 22 December 2026, one take per line, Eleven v3. Kept as supplied: 44.1 kHz mono MP3, 128 kbps, no
-processing. She speaks Keilan; the English is the game's own caption. **Not wired yet: the game does not play these.**
+processing. She speaks Keilan; the English is the game's own caption. Wired on 23 Dec by `source/main/055zzzzy-supper-voices.js`.
 
 Some words are new, made for this scene and in the dictionary (`tools/keilan`) since 22 Dec: theiru (fast), romatami (knot), temulo (be stuck),
 nutehula (wave), mavisel (bread end), kesamolu (piece), kosunute (branch).
@@ -121,3 +121,34 @@ does, so hold them for the length of the take.
 | lisuna_supper_18.mp3 | 3.63 s | A branch. | Kosunute aatha. | [too light, lying badly] Koh-soo-noo-teh aah-thah. |
 | lisuna_supper_19.mp3 | 4.36 s | I put it where she likes it. She can see the path from here. | Tan sanusa nomiltha. Tesave ta tolmi thekonka. | [soft, certain she is coming] Tahn sah-noo-sah noh-meel-thah. Teh-sah-veh tah tohl-mee theh-kohn-kah. |
 | lisuna_supper_20.mp3 | 1.88 s | It’s gone cold. | Teku silvu aatha. | [flat, quiet] Teh-koo seel-voo aah-thah. |
+
+## The ravine, the end of the chase (23 Dec, 055zzz6 recognition())
+
+Supplied by Jessie, 23 December 2026, Eleven v3, kept as supplied (44.1 kHz mono MP3, 128 kbps). Played by
+`055zzzzy-supper-voices.js` as their pages open. Keilan checked RIGHT by `tools/keilan/check.cjs --sentences`.
+
+| File | Length | Caption | Keilan | ElevenLabs input |
+|---|---|---|---|---|
+| lisuna_ravine_remember_01.mp3 | 3.40 s | You remember. | Si orilitha. | [breathless, barely above a whisper, relief and grief breaking through] See oh-ree-lee-thah. |
+| lisuna_ravine_wait_01.mp3 | 3.79 s | Aulinai, wait. I’m not afraid of you. | Aulinai, tavu! Ne si ma tohutha. | [out of breath, urgent but gentle, trying not to scare her away] Ow-lee-nye, tah-voo! Neh see mah toh-hoo-thah. |
+
+## The crawl from the landing (23 Dec 2026)
+
+Supplied by Jessie, 23 December 2026 (10 files), for the crawl away from the boat (055zzzzz CRAWL16,
+docs/LANDING-CRAWL.md). Kept as supplied; the game levels each take part way to -20 LUFS when it plays. Scared, and mad:
+she has heard the stories all her life and never thought it would happen to her. A rage line ("I won't let them",
+rage_01) was asked for and could not be captured, so it is left out.
+
+| File | Beat | Keilan | English |
+|---|---|---|---|
+| lisuna_crawl_01.mp3 | She drops to the sand | Ma theke. Ma theke. | Don't look. Don't look. |
+| lisuna_crawl_02.mp3 | The lamps on the water | Tale tesa aatha. | They're here. |
+| lisuna_crawl_03.mp3 | Part way (40%) | Tale nen selenli kuthilsen. | They took my brother and sister. |
+| lisuna_crawl_04.mp3 | Early (15%), with the chains | Tale ne romonka. | They'll chain me. |
+| lisuna_crawl_05.mp3 | Two thirds, with the rage cue | Tale ne ma kuthonka. | They won't take me. |
+| lisuna_crawl_06.mp3 | After the light has moved off her | Inu… | Mama… |
+| lisuna_crawl_07.mp3 | The light nearly has her | Keroli… | Ancestors… |
+| lisuna_crawl_08.mp3 | Near the trees | Tole. Tole. | Go. Go. |
+| lisuna_crawl_breath_01.mp3 | Her breath as she crawls | (breathing) | |
+| lisuna_crawl_hold_01.mp3 | Her held breath when the man calls | (held breath) | |
+

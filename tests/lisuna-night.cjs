@@ -109,6 +109,17 @@ const server=http.createServer((req,res)=>{
       const current=await page.locator('#lisunaNight [aria-current=true]').textContent();
       console.log(current);assert.match(current,label);await press(b);
     };
+    // The landing is a crawl now (055zzzzz, tests/landing-crawl.cjs plays it on the stick): get down on A, then the pause
+    // menu's Skip checkpoint ends the leg at the trees. watched: she lay still and saw where they will take the boat.
+    const crawlAway=async watched=>{
+      await page.waitForFunction(()=>__fix111.ev('HH.landingCrawl16.trace().offered'),null,{timeout:60000,polling:250});
+      await step(/Get down/);
+      await page.waitForFunction(()=>__fix111.ev('HH.landingCrawl16.trace().phase==="crawl"'),null,{timeout:20000,polling:250});
+      if(watched)await ev('HH.landingCrawl16.state.observed=4');
+      assert.ok(await ev('HH.islandNight.skipLeg()'));
+      await page.waitForFunction(()=>document.querySelector('#lisunaNight h2')?.textContent==='The way home',null,{timeout:20000});
+      await page.waitForSelector('#lisunaNight nav button');
+    };
     // Lisuna's hands (055zzzzh, HANDS16), played on the pad: tests/hands-pad.cjs.
     const hands=name=>require('./hands-pad.cjs')(page,ev,name);
     if(!fixture)await page.waitForSelector('#lisunaNight nav button',{timeout:360000});
@@ -162,36 +173,14 @@ const server=http.createServer((req,res)=>{
       const second=async label=>{await press(pad.DOWN);await step(label)};
       await second(/Give Mother/);await step(/Pass/);await second(/branch/);await pursue();
       if(!lost){await second(/Whisper/);await step(/tracks/)}
-      const crossAt=async safe=>{
-        await page.waitForFunction(safe=>{
-          const percent=parseFloat(document.querySelector('.wash i').style.left);
-          return safe?percent>=36&&percent<54:percent<18;
-        },safe);
-        await step(/Cross/);
-      };
-      if(lost){
-        for(let i=1;i<=3;i++){
-          await crossAt(false);
-          assert.equal(await page.locator('#lisunaNight h2').innerText(),'Mission failed');
-          assert.equal(await page.locator('#lisunaNight nav button').count(),i<3?1:2);
-          if(i<3)await step(/Retry/);else await second(/Skip the crossing/);
-        }
-      }else{
-        await press(pad.B);await crossAt(false);
-        await crossAt(true);await crossAt(true);
-        await page.waitForSelector('#lisunaNight nav:not([hidden])');await step(/Slip away/);
-      }
+      await crawlAway(false);
       await second(/Keep the trail/);
     }else{
       await step(/Wrap/);await step(/Pass/);await step(/lamp/);await pursue();
       await step(/bread/);await step(/Tap/);await step(/tracks/);
-      await shot('surf');
-      for(let i=0;i<3;i++){
-        await press(pad.DOWN);await step(/Wait for/);
-        await page.waitForFunction(()=>!document.querySelector('#lisunaNight nav').hidden);
-      }
-      await page.waitForFunction(()=>document.querySelector('#lisunaNight p')?.textContent.includes('hauling'));
-      await shot('watch');await step(/Slip away/);await step(/Warn/);
+      await crawlAway(true);
+      assert.match(await page.locator('#lisunaNight p').textContent(),/moving the boat/);
+      await shot('watch');await step(/Warn/);
     }
     await travel('lamp');await shot('lamp');console.log('lamp staging',await ev('JSON.stringify(HH.islandNight.trace()?.halt)'));
     if(secret)await press(pad.DOWN);

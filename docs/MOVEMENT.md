@@ -14,12 +14,26 @@ physics as well", and "As soon as you finish with anything... push it to the sid
 |---|---|
 | Audit of the animations | Done, below |
 | Research: walking and running | Done, below |
-| Walking and running | In progress (`source/main/055zzzzz-stride.js`) |
+| Walking and running | In progress (`source/main/055zzzzza-stride.js`) |
 | Feet on the ground you see | In progress, same module |
 | Swimming, then the water | Not started |
 | Pale Ones, punching, stabbing, cutting | Not started |
 
 Nothing marked "not started" has been changed in the game.
+
+## Other branches, checked 23 Dec
+Jessie: "Also check for any other committed side branches." All 29 branches were compared with `main`.
+- `gameplay/first-light-landing` (shared): finished work, the night's score, the crawl from the landing and its rig.
+  **Merged into this branch**, so everything here is built on it. The crawl sets `A.legs` itself, so the new walk leaves
+  it alone. Modules here are named `055zzzzza-...` onward so that they load after it.
+- `claude/intelligent-planck-7e918e`: an unfinished, untested checkpoint of how the sea, sky, sand and rock *look*
+  (`055zzzzz2-living-sea.js`, edits to `001`, `038`, `039`). It says "no geometry": it repaints the water pixel by pixel and
+  moves nothing. **Not merged.** The water physics here must not edit the same lines: hook `HH.canoe18.waterBegin`, change
+  only the vertex position in the water pass, and leave `vP` as it is (its shader tests `vP.y` against the sea level).
+- `claude/quirky-shannon-679xsr`: documents only (the leads' look).
+- `claude/fix-1.14.8`, `claude/fix-1.14.9`, `claude/fix-deploy-version`: their swimming fix is already in the game.
+- The `cursor/*` branches, `script`, `docs/repository-organization`: older; nothing there touches this work.
+- Every other branch has nothing that `main` lacks.
 
 ## What this is built from
 The raw videos are not in the repository and were not reachable (they live outside it, see `docs/production/mocap.md`). The
@@ -94,7 +108,7 @@ the figures below were read in search results, not in the opened papers. Check t
 - A long skirt shortens the step and quickens it instead of drawing the legs smaller than the ground they cover.
 
 ## Next steps
-1. Finish `055zzzzz-stride.js`: stride tables, feet that stay where they land and follow the slope, arms through the hip
+1. Finish `055zzzzza-stride.js`: stride tables, feet that stay where they land and follow the slope, arms through the hip
    line, a real run, skirts, step sound and prints on the drawn footfall. Test: `tests/stride.cjs`.
 2. Swimming and the water together, starting with why the swimmer sits below the drawn surface (suspected: the tide moves
    the drawn sea but not the swimmer).

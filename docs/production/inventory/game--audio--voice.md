@@ -87,7 +87,7 @@
 | [game/audio/voice/ivo/ivo_supper_05.mp3](../../../game/audio/voice/ivo/ivo_supper_05.mp3) | 91751 |
 | [game/audio/voice/ivo/ivo_supper_06.mp3](../../../game/audio/voice/ivo/ivo_supper_06.mp3) | 96767 |
 | [game/audio/voice/ivo/ivo_supper_07.mp3](../../../game/audio/voice/ivo/ivo_supper_07.mp3) | 77541 |
-| [game/audio/voice/lisuna/CREDITS.md](../../../game/audio/voice/lisuna/CREDITS.md) | 9199 |
+| [game/audio/voice/lisuna/CREDITS.md](../../../game/audio/voice/lisuna/CREDITS.md) | 11343 |
 | [game/audio/voice/lisuna/lisuna_angry_bastard_01.mp3](../../../game/audio/voice/lisuna/lisuna_angry_bastard_01.mp3) | 48283 |
 | [game/audio/voice/lisuna/lisuna_angry_fuckyou_01.mp3](../../../game/audio/voice/lisuna/lisuna_angry_fuckyou_01.mp3) | 44522 |
 | [game/audio/voice/lisuna/lisuna_combat_angry_01.mp3](../../../game/audio/voice/lisuna/lisuna_combat_angry_01.mp3) | 39506 |
@@ -96,6 +96,16 @@
 | [game/audio/voice/lisuna/lisuna_combat_overwhelmed_01.mp3](../../../game/audio/voice/lisuna/lisuna_combat_overwhelmed_01.mp3) | 37834 |
 | [game/audio/voice/lisuna/lisuna_combat_recover_01.mp3](../../../game/audio/voice/lisuna/lisuna_combat_recover_01.mp3) | 80466 |
 | [game/audio/voice/lisuna/lisuna_combat_struggle_01.mp3](../../../game/audio/voice/lisuna/lisuna_combat_struggle_01.mp3) | 47030 |
+| [game/audio/voice/lisuna/lisuna_crawl_01.mp3](../../../game/audio/voice/lisuna/lisuna_crawl_01.mp3) | 82974 |
+| [game/audio/voice/lisuna/lisuna_crawl_02.mp3](../../../game/audio/voice/lisuna/lisuna_crawl_02.mp3) | 61240 |
+| [game/audio/voice/lisuna/lisuna_crawl_03.mp3](../../../game/audio/voice/lisuna/lisuna_crawl_03.mp3) | 65002 |
+| [game/audio/voice/lisuna/lisuna_crawl_04.mp3](../../../game/audio/voice/lisuna/lisuna_crawl_04.mp3) | 87990 |
+| [game/audio/voice/lisuna/lisuna_crawl_05.mp3](../../../game/audio/voice/lisuna/lisuna_crawl_05.mp3) | 77541 |
+| [game/audio/voice/lisuna/lisuna_crawl_06.mp3](../../../game/audio/voice/lisuna/lisuna_crawl_06.mp3) | 71271 |
+| [game/audio/voice/lisuna/lisuna_crawl_07.mp3](../../../game/audio/voice/lisuna/lisuna_crawl_07.mp3) | 42014 |
+| [game/audio/voice/lisuna/lisuna_crawl_08.mp3](../../../game/audio/voice/lisuna/lisuna_crawl_08.mp3) | 48283 |
+| [game/audio/voice/lisuna/lisuna_crawl_breath_01.mp3](../../../game/audio/voice/lisuna/lisuna_crawl_breath_01.mp3) | 159461 |
+| [game/audio/voice/lisuna/lisuna_crawl_hold_01.mp3](../../../game/audio/voice/lisuna/lisuna_crawl_hold_01.mp3) | 110977 |
 | [game/audio/voice/lisuna/lisuna_fearful_01.mp3](../../../game/audio/voice/lisuna/lisuna_fearful_01.mp3) | 65002 |
 | [game/audio/voice/lisuna/lisuna_hurt_minor_01.mp3](../../../game/audio/voice/lisuna/lisuna_hurt_minor_01.mp3) | 39506 |
 | [game/audio/voice/lisuna/lisuna_hurt_plant_01.mp3](../../../game/audio/voice/lisuna/lisuna_hurt_plant_01.mp3) | 70017 |
@@ -114,6 +124,8 @@
 | [game/audio/voice/lisuna/lisuna_mutter_men_01.mp3](../../../game/audio/voice/lisuna/lisuna_mutter_men_01.mp3) | 67510 |
 | [game/audio/voice/lisuna/lisuna_mutter_shutup_01.mp3](../../../game/audio/voice/lisuna/lisuna_mutter_shutup_01.mp3) | 53299 |
 | [game/audio/voice/lisuna/lisuna_pain_persistent_01.mp3](../../../game/audio/voice/lisuna/lisuna_pain_persistent_01.mp3) | 87990 |
+| [game/audio/voice/lisuna/lisuna_ravine_remember_01.mp3](../../../game/audio/voice/lisuna/lisuna_ravine_remember_01.mp3) | 71271 |
+| [game/audio/voice/lisuna/lisuna_ravine_wait_01.mp3](../../../game/audio/voice/lisuna/lisuna_ravine_wait_01.mp3) | 77541 |
 | [game/audio/voice/lisuna/lisuna_scream_agony_01.mp3](../../../game/audio/voice/lisuna/lisuna_scream_agony_01.mp3) | 55807 |
 | [game/audio/voice/lisuna/lisuna_scream_mother_01.mp3](../../../game/audio/voice/lisuna/lisuna_scream_mother_01.mp3) | 47030 |
 | [game/audio/voice/lisuna/lisuna_scream_terror_01.mp3](../../../game/audio/voice/lisuna/lisuna_scream_terror_01.mp3) | 55807 |
