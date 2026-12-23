@@ -296,6 +296,9 @@ HH.islandNight=(()=>{
           if(a?.pinEye16){
             lens.y-=a.pinLow16*.49;
             lens.pitch+=(-.91-lens.pitch)*a.pinEye16;
+            // Down on the ground the lens comes back over where she is (inside her collision), so a rock or a log at
+            // eye height can't take it inside (055zzzzz, the crawl).
+            if(a.pinBack16){lens.x+=Math.sin(lens.yaw)*a.pinBack16;lens.z+=Math.cos(lens.yaw)*a.pinBack16}
           }
         }
         if(trail){
@@ -470,18 +473,25 @@ HH.islandNight=(()=>{
       const link=ids?.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}))||[];
       return outbound=walkableLeg([start,...link,...ridge]);
     }
-    function travel(id,goal,hint,done){
+    // from (23 Dec, 055zzzzz): where she already stands (the crawl ends at the trees, part way up the path home). The leg
+    // starts at the nearest point of its path, within 6 m, and she starts from where she is instead of the leg's start.
+    function travel(id,goal,hint,done,from){
       const toward=id==='weaver'||id==='ridge';
       const path=toward?road():homeward;
       const split=toward?Math.min(24,Math.floor(path.length*.52)):fork;
       route=id==='lamp'||id==='weaver'?path.slice(0,split+1):path.slice(split);
       if(route.length<3)route=path;
-      end=route.length-1;progress=0;stop=id;
+      let near=-1;
+      // From where she stands (the crawl's trees, 055zzzzz): the route from its point nearest her. Up to 25 m off it she
+      // stays where she is and the marker leads her onto it; the old 6 m limit put her back at the route's start, on the
+      // beach, where the walk home had been re-planned around a drop (seed 905357006, 23 Dec).
+      if(from){let b=25;for(let i=0;i<route.length;i++){const d=dist(from,route[i]);if(d<b){b=d;near=i}}if(near>0&&route.length-near>=3)route=route.slice(near);else if(near<0)from=null}
+      end=route.length-1;progress=0;stop=id;custom=null;
       chapter=toward?'THE CLIFF WATCH':'A LIGHT TO COME HOME TO';
       trail={goal,hint,done,exposure:0};
       document.body.classList.add('pursuit16');mode='chase';sound();controls(true);
       FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18;
-      place(route[0]);P.yaw=yaw(P,route[Math.min(2,end)]);last=performance.now();
+      place(from||route[0]);P.yaw=yaw(P,route[Math.min(2,end)]);last=performance.now();
       guide(route[Math.min(5,end)]);
     }
     // A leg to any place on the island (055zzzc): from where Lisuna stands, solved by the same pathfinder.
@@ -509,7 +519,7 @@ HH.islandNight=(()=>{
       route=o.route||o.via&&via16(from,o.via,dest)||walkableLeg([{x:from.x,y:from.y,z:from.z},...link,{x:dest.x,y:dest.y,z:dest.z}]);
       end=route.length-1;progress=0;stop=id;custom=null;
       chapter=o.chapter||'';
-      trail={actor:o.actor,pace:o.pace,goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,held:o.held,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95};
+      trail={actor:o.actor,pace:o.pace,goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,held:o.held,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95,noJump:!!o.noJump};
       document.body.classList.add('pursuit16');mode='chase';sound();controls(true);
       if(!o.founder){FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18}
       if(o.from)place(from);else{furthest=0;stuck=0}
@@ -572,7 +582,7 @@ HH.islandNight=(()=>{
       if(inp.mz<=.3||trail?.freeze||Math.hypot(P.x-STEP.ax,P.z-STEP.az)>.6){
         STEP.ax=P.x;STEP.az=P.z;stuck=0;
       }else stuck+=dt;
-      inp.jump=!!b[0]||held.has('Space');
+      inp.jump=!trail?.noJump&&(!!b[0]||held.has('Space'));   // noJump: lying in the sand (055zzzzz)
       // A gentle stick walks the long road. A full throw still runs.
       if((stop==='weaver'||stop==='ridge')&&!P.sprint&&!CB.crouch){
         inp.mz*=.59;inp.mx*=.59;
@@ -698,7 +708,7 @@ HH.islandNight=(()=>{
     }
     if(window.__HH_TEST)act.trace=()=>({blind,vis:lastVis,length:route.length,tod:trail?.tod,reveal:reveal?.t,runner:[runner.x,runner.y,runner.z],lead:{v:runner.v,i:runner.i,limit:Math.max(6,end-6),gap:dist(P,runner),lost,done:!!runner.done,wait:!!runner.wait},observer:observer&&{...observer},seed:SEED,stop,progress,furthest,stuck,near:route.slice(progress,progress+4),
       halt:{k:HALT.k,room:+HALT.room.toFixed(2),side:[+HALT.sx.toFixed(2),+HALT.sz.toFixed(2)],camera:act.camera&&[+act.camera.x.toFixed(1),+act.camera.y.toFixed(1),+act.camera.z.toFixed(1)]}});
-    return {mix,founder:save.dna,ravine:points,observeScene,observeInput,scene,chase,follow,close,watch,travel,travelTo,checkpoint,
+    return act.api={mix,founder:save.dna,ravine:points,homeward,observeScene,observeInput,scene,chase,follow,close,watch,travel,travelTo,checkpoint,
       // The pause menu's Skip checkpoint (055zzzzx, STORY16): the walk she is on ends the way an unseen arrival does, at
       // its end, so the leg's own arrival code runs and its scene and choices stay the player's. STORY16 offers it only
       // on the legs where arrival is the leg's ending (a free stretch ends in its own meeting); never the chase.
@@ -708,5 +718,7 @@ HH.islandNight=(()=>{
       place(q,face){place(q);if(face)P.yaw=yaw(P,face)},
       get site(){return {start,beach,ridge:ridge.at(-1),land:shore.land,aulinai:site===shore.aulinai?site:null,sea}},setLamp(on){lamp=on},key:keysDown,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};
   }
-  return {begin,trace:()=>live?.trace?.(),get active(){return !!live},get marker(){return live?.marker}};
+  // The walk she is on, and the pause menu's skip, from outside the act too (tests and other modules).
+  return {begin,trace:()=>live?.trace?.(),get active(){return !!live},get marker(){return live?.marker},
+    get leg(){return live?.api?.leg||null},skipLeg:()=>!!live?.api&&live.api.skipLeg()};
 })();

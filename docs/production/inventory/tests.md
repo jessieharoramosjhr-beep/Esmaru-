@@ -65,6 +65,7 @@
 | [tests/keilan-check.cjs](../../../tests/keilan-check.cjs) | 5647 |
 | [tests/keilan-sentences.cjs](../../../tests/keilan-sentences.cjs) | 6956 |
 | [tests/kill-memory.cjs](../../../tests/kill-memory.cjs) | 5480 |
+| [tests/landing-crawl.cjs](../../../tests/landing-crawl.cjs) | 18645 |
 | [tests/landing-shot.cjs](../../../tests/landing-shot.cjs) | 1231 |
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
@@ -74,7 +75,7 @@
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 15798 |
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |
 | [tests/lisuna-life.cjs](../../../tests/lisuna-life.cjs) | 7882 |
-| [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 25773 |
+| [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 26170 |
 | [tests/lisuna-opening-voice.cjs](../../../tests/lisuna-opening-voice.cjs) | 5954 |
 | [tests/lisuna-reactions.cjs](../../../tests/lisuna-reactions.cjs) | 3238 |
 | [tests/lisuna-route.cjs](../../../tests/lisuna-route.cjs) | 4708 |
@@ -87,6 +88,7 @@
 | [tests/low-run.cjs](../../../tests/low-run.cjs) | 6609 |
 | [tests/mortal-island.cjs](../../../tests/mortal-island.cjs) | 14340 |
 | [tests/names-belong.cjs](../../../tests/names-belong.cjs) | 5276 |
+| [tests/night-eyes.cjs](../../../tests/night-eyes.cjs) | 14499 |
 | [tests/night-score.cjs](../../../tests/night-score.cjs) | 10645 |
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 9944 |
 | [tests/open-body.cjs](../../../tests/open-body.cjs) | 5194 |
@@ -122,7 +124,7 @@
 | [tests/smoke.cjs](../../../tests/smoke.cjs) | 5401 |
 | [tests/smooth-frame.cjs](../../../tests/smooth-frame.cjs) | 6689 |
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
-| [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 11570 |
+| [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 13007 |
 | [tests/story.cjs](../../../tests/story.cjs) | 11554 |
 | [tests/strays-closeup.cjs](../../../tests/strays-closeup.cjs) | 2120 |
 | [tests/strike-pad.cjs](../../../tests/strike-pad.cjs) | 1341 |

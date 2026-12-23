@@ -133,7 +133,7 @@ HH.firstNight=(()=>{
       island.chase(lost=>{
         meal?.close();meal=null;
         chase=false;stick=-1;
-        if(lost){story.lost=true;cross(0)}else friend();
+        if(lost){story.lost=true;crawl()}else friend();
       },meal);
     }
     function friend(){
@@ -146,8 +146,20 @@ HH.firstNight=(()=>{
     }
     function recognition(){
       scene('The smaller piece','Lisuna',story.knocked?'“You remember.”\n\nTwo soft taps answer. Then she runs.':'“Aulinai, wait. I’m not afraid of you.”\n\nShe flinches at my voice. I lose her among the trunks.','grief',[
-        ['Follow her tracks to the tide line.',()=>cross(0)]
+        ['Follow her tracks to the tide line.',()=>crawl()]
       ]);
+    }
+    // 23 Dec (055zzzzz, CRAWL16): the landing is a belly crawl on the stick, from the tide line to the trees, in place of the
+    // three timed covers below. cross() stays as the fallback for an island with no path home to crawl along.
+    function crawl(resume){
+      if(HH.landingCrawl16?.play({story,island,scene,el,decide,
+        direct:fn=>{direction=fn},
+        checkpoint:leg=>island.checkpoint({leg,story:{...story}}),
+        travel(id,dest,o,done){
+          chase=true;stick=-1;
+          island.travelTo(id,dest,o,r=>{chase=false;stick=null;el('footer').textContent='↑ ↓ Choose    A / Enter Act';done(r)});
+        }},resume))return;
+      cross(0);
     }
     // A performed conversation. No click-through between lines and no movement
     // until the actors yield the scene. Interventions use their own edge-triggered inputs.
@@ -290,7 +302,7 @@ HH.firstNight=(()=>{
         if(leg==='weaver')return weaver();
         if(exposed)return skyline();
         lookout();
-      });
+      },leg==='lamp'?story.crawl16?.at:null);   // after the crawl, the walk home starts at the trees (055zzzzz)
     }
     function lamp(){
       scene('Kaisola','Lisuna','When I was small, I asked Mother how Father would know me if he came home. She said, “You’ll be the one holding the lamp.”\n\nFrom the sea you can follow our lamps all the way home.', 'fear',[
@@ -432,7 +444,7 @@ HH.firstNight=(()=>{
     const edge=saved?.pending&&saved.leg==='supperReply16'&&saved.story;
     if(saved?.pending&&saved.leg&&saved.story&&!edge){
       Object.assign(story,saved.story);
-      if(HH.lisunaDays.owns(saved.leg))days(saved.leg);else depart(saved.leg,true);
+      if(saved.leg==='crawl16')crawl(true);else if(HH.lisunaDays.owns(saved.leg))days(saved.leg);else depart(saved.leg,true);
     }else{
       if(edge)Object.assign(story,edge);
       birthday=meal=HH.birthday16.start(island,wrap,story,()=>{

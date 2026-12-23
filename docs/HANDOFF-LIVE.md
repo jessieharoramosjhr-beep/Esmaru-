@@ -4,6 +4,85 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Her eyes at night: a cinematic first person, 23 Dec (task #68): BUILT
+- Branch `gameplay/first-light-landing`. Jessie, 23 Dec: "Is there any way to make it feel cinematic in first person?",
+  then "Yes. All of it." to: breath and a crawl bob, a narrow view with a soft edge, short head turns toward something in
+  the woods, no cuts. Then "research, build, and play at the same time, testing with controller".
+- Read `docs/NIGHT-EYES.md` (research with [S]/[G], what each part does, the gaps).
+- Files:
+  - `source/main/055zzzzz3-night-eyes.js` (NIGHTEYES16, new): breath, strokes, held breath and pulse, the breath out,
+    glances, the narrowing and the twigs in the woods.
+  - `055zzzzz-landing-crawl.js`: glances on the call, the lantern's light, the keel and the chains; the breath let go
+    on release; the trees and caught scenes glide from her last view (`glide` in its trace).
+  - `055zzzzz2-crawl-rig.js`: a hip roll along a bank was tried and is OFF (`HROLL = 0`): on the steep bank of island
+    114137314 it lifted the other leg 0.56 m off the sand. The knee there still sinks 0.30 m into the bank, and
+    `tests/landing-crawl.cjs` fails its knee check on that island (it passes on 905357006). Next step for whoever
+    picks it up: check `solve`/`turn` in `leg()` against a rolled root, then turn HROLL back on.
+  - `tests/night-eyes.cjs` (new), `qa/night-eyes/`.
+- Decisions:
+  - The player never loses the pad (Half-Life 2's rule). A glance is at most about 30° and gives way to the right stick.
+  - Reduce Motion turns off the motion, the glances and the narrowing.
+  - The night's halts (the lamp, Asha, Ivo) keep their two-shots.
+- Tests: `tests/night-eyes.cjs` PASSES on island 905357006 (23 Dec), on the virtual pad with Reduce Motion off:
+  - the crawl: 5 strokes, the view's breath 5.3 mm at 0.35 Hz;
+  - called: her eyes 0.6 rad toward the voice while `P.yaw` stayed put, breath held (0.15 mm), a pulse, the breath out;
+  - caught and the trees: `glide.gap` 0 (no cut), from a view 1.5 s old on this slow machine;
+  - the walk home: a twig pulled her eyes 0.5 rad, and the right stick took them back;
+  - Reduce Motion: no glance; no page errors.
+  The shots are in `qa/night-eyes/`.
+- `main` fast-forwarded to `ce7e3d0` on Jessie's word (23 Dec: "Push any committed side branch to main. If it's
+  finished"); "Publish game" run 51392975047 passed. `tests/story.cjs` passed on that build first. Other sessions'
+  branches were left out, as their own handoffs mark them in progress or not finished: `claude/kind-turing-ar6khu`
+  (movement), `claude/quirky-shannon-679xsr` (the leads' look), `claude/intelligent-planck-7e918e` (real surfaces).
+- Next: the other regressions (eagle-eye, smooth-frame, dragon-tree, lisuna-night, night-score, story-replay), then
+  the hip roll (above).
+
+## The night's score and the crawl from the landing, 23 Dec (tasks #63, #64, #65): BUILT
+- Branch `gameplay/first-light-landing`. Jessie, 22-23 Dec: the sneak away from the landing was confusing; "be on the
+  ground, like, crawling away, like, scared as hell, like she's heard the stories", scared "but also a little bit mad";
+  music for the woods, the boat, the crawl and the run, "scary as hell", built on the Keilan tune, with themes for Lisuna
+  and Aulinai; Ralena's flashback scored to the scene.
+- **The score** (pushed in e353fc5): `055zzzzz1-night-score.js` (MUSICPOOL16, NIGHT16), cues rendered by
+  `tools/music/render-night.py` into `game/audio/music/night/`. Design, research and gaps: `docs/NIGHT-SCORE.md`. Test
+  `tests/night-score.cjs` (PART=woods, PART=memory): PASS, no page errors.
+- **The crawl** (this section's new work): `055zzzzz-landing-crawl.js` (HH.landingCrawl16) replaces the three timed
+  covers (`cross()` in 055zzz6 stays as the fallback when there is no beach site or the trees are under 6 m away).
+  How it plays, research ([S] FM 21-75 low crawl, freezing studies, horn lanterns, the cranequin, the slave raids),
+  games studied, save, tuning and gaps: `docs/LANDING-CRAWL.md`.
+  - Small hooks: `055zzz6` `crawl(resume)` and the 'crawl16' resume; `055zzzb` `travel(..., from)` (the walk home starts
+    where she reached the trees), `travelTo` `noJump`, and `HH.islandNight.leg` / `skipLeg()` from outside the act;
+    `055zzzzx` lists "Crawl to the trees" in The Second Knock and allows its skip.
+  - Sounds: Jessie's ten crawl takes (`game/audio/voice/lisuna/lisuna_crawl_*.mp3`, credits in that folder) and nine
+    CC0 Freesound recordings cut to `game/audio/sfx/night/` (credits there).
+  - Save: leg `crawl16`, `story.crawl16` (both optional; old saves never have them).
+- First person: the probe that found why her hands didn't show (camera ahead of her eyes, arms spread, body on the bare
+  ground under a camera on a rock, a lens that went inside a log) is written up in `docs/LANDING-CRAWL.md`, "Her body in
+  first person". `055zzzb` gained `pinBack16` (the lens back over P) for it, and the crawl now places her body from
+  the lens (`seat()` in 055zzzzz: the actor 0.49 m behind and 0.32 m under it, measured on the rig), so the camera and
+  the body can't part on a slope or a rock. She reaches the trees at the path's end, or within 3 m of it once 80% of
+  the path is behind her (the goal can sit up a bank she can't crawl up).
+- Tests: `tests/landing-crawl.cjs` (new; prints the island seed, `ISLAND_SEED` replays one): PASS on islands 905357006 and 114137314 (a steep bank where the path climbs 8 m), both hands on screen, no page errors.
+  `tests/lisuna-night.cjs` now goes through the crawl (A to get down, then the leg is skipped) where it used to time the
+  three covers: NOT RE-RUN YET after the crawl went in (next step).
+- Known issues and next steps:
+  - The route to the trees is the ravine path back up; where it climbs over something, the HUD's "Path blocked · Y / E
+    to step around" (055zzzb) gets her past, as on the walks. The test bot does the same.
+  - Aulinai's movements ("level up the pale friend's movements"): waiting on Jessie's answer about wordless sounds.
+  - Not tried on a real iPhone.
+  - The crawl rig (Jessie, 23 Dec, "doable", task #67): `055zzzzz2-crawl-rig.js` (CRAWLRIG16), written up in
+    `docs/LANDING-CRAWL.md`. `tests/landing-crawl.cjs` PASSES on island 905357006 (23 Dec): the hands take turns
+    landing (wrists 0.01-0.03 m over the sand), hips 0.13 m, knees 0.06-0.08 m, her body within 0.08 rad of her view,
+    both palms come into view in first person (held mid-reach, and 10 and 4 of about 50 frames while crawling), no page
+    errors. Island 114137314 (the steep bank) NOT re-run yet with the rig.
+    Found and fixed on the way: since the first crawl, `C117_POSE.crawl16` threw at its first leg line (a standing body
+    has `A.legs` null; 031 runs poses in a silent catch), so the knees, the body's tilt and the rig's pitch never reached
+    the body. The pose now brings its own leg angles. Other poses that start with `if(!A.legs) return` (055zzk fire,
+    055zzm cook-at-fire, 055zzn into-the-fire, 055zzzzm eaten-alive) skip a standing body the same way: worth a look by
+    their owners.
+    Her eyes now sit at most 0.21 m over the sand (055zzzzz `lower()`, was 0.27), so the planted hands land in the lower
+    view; the swing lifts early and lands late, so a reach shows before the hand lands.
+  - Briefs: `tools/briefs/update-2026-12-23i.json` applied 23 Dec (the night's score, the crawl and its rig).
+
 ## The village realism pass and black sand, 23 Dec: UNDER DISCUSSION, NO GAME CODE CHANGED
 - Branches `claude/intelligent-planck-7e918e` and `gameplay/first-light-landing`. Jessie, 23 Dec: level up the Keilan
   village, homes, plants, stones, cliffs, sky, grass, sand, water, light, rotting bodies and animation for realism and the
@@ -47,8 +126,16 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   menu offers "restart checkpoint or skip checkpoint if you've failed multiple times… only during missions".
 - New module `055zzzzx-story-replay.js` (HH.story16). Design, research (RDR2 Progress → Story, GTA V Replay Mission and
   its skip after three fails, GTA 6 restart checkpoint), gaps: `docs/STORY-REPLAY.md`.
-  - Settings has a Story button everywhere Settings opens (title, founder's pause, Lisuna's pause): 9 chapters, 17
-    missions of Lisuna's act in story order, named by the act's own goal text.
+  - Settings has a Story button everywhere Settings opens (title, founder's pause, Lisuna's pause): 9 chapters, 18
+    missions of Lisuna's act in story order (the crawl, Crawl to the trees, is the 18th), named by the act's own goal
+    text.
+  - LOCKED UNTIL PLAYED (task #61; Jessie, 23 Dec: "Locked until you've played"): a mission opens once her own story
+    reaches it (the supper at the act's start, the rest at their checkpoints through `HH.shore18.nightSave`). A replay
+    opens nothing. A locked mission is a dim dashed button reading "Locked" with no name (no spoilers), and the pad
+    skips it. Stories from before the lock are read once from slots 1-6 (in her act: up to its leg; act over: all).
+    Kept in `localStorage` `hh_story16_played`; `HH.story16.played(id)` / `mark(id)`. The `.btn` fade-in animation
+    overrides inline opacity, so the dimming is by colour and border. Tests: `tests/story-replay.cjs` PASS (4 open, 14
+    locked, a replay opens nothing); `tests/lisuna-night.cjs` asserts each leg it reaches is open (not yet run).
   - A replay runs in hidden slot 7 (SLOTS stays 6) on a new island, staged with `HH.firstNight.stage` the way the tests
     stage legs. `firstEmpty` answers 7 only while a replay starts (startCampaign70, and 005's startGame gate after
     009's resize reload). `hh_last` is put back after every slot-7 write; the player's slots and save points are never

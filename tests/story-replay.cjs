@@ -47,6 +47,9 @@ const server=http.createServer((req,res)=>{
       localStorage.setItem('hh_last','1');
       const m=JSON.parse(localStorage.getItem('hh_meta')||'{}');m[1]={name:'My island',mode:'survival',day:4};localStorage.setItem('hh_meta',JSON.stringify(m));
     });
+    // Another story of hers, in its own slot, that has reached the lamp: the list opens the missions up to it (Jessie, 23
+    // Dec: "Locked until you've played"), read once from the player's slots as no mission was marked before the lock.
+    await page.evaluate(()=>localStorage.setItem('hh_save_2',JSON.stringify({mode:'survival',dayCount:1,shore18:{on:true,lisuna:{pending:true,leg:'lamp'}}})));
     const before=await page.evaluate(()=>({save:localStorage.getItem('hh_save'),last:localStorage.getItem('hh_last'),meta1:JSON.parse(localStorage.getItem('hh_meta')||'{}')[1]}));
 
     console.log('1. Title → Settings → Story on the pad');
@@ -54,11 +57,19 @@ const server=http.createServer((req,res)=>{
     await page.waitForSelector('#screen #story16set');
     assert.ok(await pad.choose(page,'^Story','#screen'),'Story in Settings');
     await page.waitForSelector('#screen .story16 [data-m16]');
-    const list=await page.$$eval('#screen .story16',p=>({chapters:[...p[0].querySelectorAll('h3')].map(h=>h.textContent),missions:[...p[0].querySelectorAll('[data-m16]')].map(b=>b.textContent)}));
+    const list=await page.$$eval('#screen .story16',p=>({chapters:[...p[0].querySelectorAll('h3')].map(h=>h.textContent),missions:[...p[0].querySelectorAll('[data-m16]')].map(b=>b.textContent),
+      locked:[...p[0].querySelectorAll('[data-lock16]')].map(b=>({id:b.dataset.lock16,text:b.textContent,off:b.disabled}))}));
     console.log('  chapters',list.chapters.join(' | '));
-    assert.equal(list.chapters.length,9);assert.equal(list.missions.length,17);
-    assert.equal(list.chapters[0],'The Second Knock');assert.ok(list.missions.includes('Reach the homecoming light'));
+    console.log('  open',list.missions.join(' | '),'· locked',list.locked.length);
+    assert.equal(list.chapters.length,9);assert.equal(list.chapters[0],'The Second Knock');
+    assert.deepEqual(list.missions,['The birthday supper','Follow Aulinai','Crawl to the trees','Reach the homecoming light'],'open up to the lamp her story reached');
+    assert.equal(list.locked.length,14,"18 missions, 4 open");assert.ok(list.locked.some(l=>l.id==="home"));
+    assert.ok(list.locked.every(l=>l.off&&/^Locked/.test(l.text)&&!/Go home|Pale/.test(l.text)),'locked: disabled, no name');
+    assert.deepEqual((await J('HH.story16.trace().played')).sort(),['crawl16','lamp','supper','supperReply16']);
     await shot('story-list',false);
+    await page.evaluate(()=>document.querySelector('#screen [data-lock16]')?.scrollIntoView({block:'center'}));
+    await shot('story-list-locked',false);
+    await page.evaluate(()=>document.querySelector('#screen .story16')?.scrollIntoView({block:'start'}));
     assert.ok(await pad.choose(page,'^Reach the homecoming light','#screen'));
     await page.waitForSelector('#screen [data-a=play16]');
     await shot('story-ask',false);
@@ -146,6 +157,7 @@ const server=http.createServer((req,res)=>{
       return {keys:k.filter(x=>/^hh_save_7|^hh_shot_7_/.test(x)),meta7:JSON.parse(localStorage.getItem('hh_meta')||'{}')[7]||null,ix:JSON.parse(localStorage.getItem('hh_story16')||'{}')[7]||null,ss:sessionStorage.getItem('story16')}});
     console.log('  left',JSON.stringify(left));
     assert.deepEqual(left,{keys:[],meta7:null,ix:null,ss:null});
+    assert.deepEqual((await J('HH.story16.trace().played')).sort(),['crawl16','lamp','supper','supperReply16'],'a replay opens nothing: home stays locked');
     assert.notEqual(await ev('curSlot'),7);
     await shot('title-after',false);
     assert.deepEqual(errors,[]);
