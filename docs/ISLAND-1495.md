@@ -6,7 +6,7 @@
 
 [S] [Virgin Islands National Park, Nature](https://www.nps.gov/viis/learn/nature/index.htm) describes mountainous land falling sharply to beaches, seagrass and reefs, with both dry and moist forest. [The weather research](CANARY-YEAR.md) records the trade winds, cloud belt and winter Atlantic swell. [Island references](island/PHOTO-BRIEF.md) document volcanic rock and steep coastal relief. [The plant record](INVASIVES.md) distinguishes arrival dates from actual establishment.
 
-[G] Retain the peak, ravines, cultivated slopes and dark exposed beaches. Give low sheltered bays shell sand over a light seabed, blue-green water with seagrass and a quieter wash. Rock, reef and steep ravine mouths stay dark. A light bed is a clue to the gentler landing, never a guarantee of safe water. The coastal mask, colour, walking resistance and attenuation are invented tuning. Keep imported golden dune sand in the modern time cave. The new date does not populate fields with every crop carried across the Atlantic.
+[G] Retain the peak, ravines and cultivated slopes. **Every beach on the island is black sand** (Jessie, 23 Dec 2026: "Remember it's black sand"). This page used to give low sheltered bays pale shell sand over a light seabed. That is withdrawn, and the game still draws it until step 1 of [the village realism pass](VILLAGE-REALISM.md) is built. Sheltered bays keep their seagrass and quieter wash. The coastal mask, walking resistance and attenuation are invented tuning. Keep imported golden dune sand in the modern time cave. The new date does not populate fields with every crop carried across the Atlantic.
 
 ## One light across the island
 

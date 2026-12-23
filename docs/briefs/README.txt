@@ -45,6 +45,11 @@ and the mission pause" (Settings → Story replays Lisuna's missions in a hidden
 Restart checkpoint and, after three tries, Skip checkpoint; tools/briefs/update-2026-12-23f.json). Update (5),
 tools/briefs/update-2026-12-23e.json (Two Steps Out and the hands), is written but not yet applied to the briefs.
 
+23 December update (8): black sand. Five briefs open with a page on it: Game Bible, Reference Art, Music, Gameplay and
+Controller, and Development Notes. The others are untouched, as nothing in them changed. The shell sand line and the golden
+dunes are corrected in place in the Game Bible and the Reference Art Brief. The game still draws pale sand
+(docs/VILLAGE-REALISM.md). Made from tools/briefs/update-2026-12-23h.json.
+
 23 December update (7): the supper voices. Every brief now opens with a 23 December page, "The supper voices" (all 57
 takes of A Place at Supper play at the table and after it, in Keilan with English captions; the 16 supper words join the
 game's dictionary; Ralena's hearth hum is her two new takes at fifty; tools/briefs/update-2026-12-23g.json).

@@ -4,6 +4,17 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## The village realism pass and black sand, 23 Dec: UNDER DISCUSSION, NO GAME CODE CHANGED
+- Branches `claude/intelligent-planck-7e918e` and `gameplay/first-light-landing`. Jessie, 23 Dec: level up the Keilan
+  village, homes, plants, stones, cliffs, sky, grass, sand, water, light, rotting bodies and animation for realism and the
+  missions; "Let's discuss"; "Remember it's black sand".
+- Read `docs/VILLAGE-REALISM.md`: what was measured, what a throwaway test showed (`qa/village-realism/`), the rock code, the
+  proposed order. **Wait for Jessie's go-ahead before building,** except where Jessie says otherwise.
+- **Decided:** every beach is black sand, sheltered bays too. The docs and five briefs now say so. The game still draws pale
+  sand (`shelf119` in `038`, and the four other places the page lists).
+- **Open:** lower the 7 m domes to about 5.5 m, or keep them.
+- Tests: none run, because no game file changed. Nothing was tried on a phone.
+
 ## The supper voices and Ralena's hearth hum, 23 Dec (task #60): BUILT
 - Branch `gameplay/first-light-landing`. Jessie, 23 Dec: "read the README in docs/scripts/lisuna/day-01/a-place-at-supper
   and hook up the voices." All 57 takes play at A Place at Supper and after the table.

@@ -1,0 +1,124 @@
+{
+ "label": "E S M A R U   /   23 DECEMBER 2026   •   BLACK SAND",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Black sand on every beach",
+   "sections": [
+    [
+     "What Jessie said",
+     "Jessie, 23 December: \"Remember it's black sand.\" So every beach on the island is black, sheltered bays too."
+    ],
+    [
+     "What it replaces",
+     "The 1495 page put turquoise water over light shell sand round the headland. That line is corrected in place. Golden dunes belong only to the modern time cave."
+    ],
+    [
+     "Reading a safe landing",
+     "A sheltered bay shows itself by a calmer swell, a quieter wash and seagrass, no longer by pale sand."
+    ],
+    [
+     "Where the game stands",
+     "Not built yet. The game still draws pale sand in sheltered bays. Changing it is the first step of the realism pass in docs/VILLAGE-REALISM.md, which is being discussed with Jessie."
+    ]
+   ],
+   "fixes": [
+    [
+     "the water clears to turquoise and light shell sand",
+     "Trade winds push low cloud into the laurel forest. Water cuts the volcanic slopes into ravines. On the exposed coast, dark cinder gives way to a slick band of basalt. Around the headland the swell drops, the wash quietens and seagrass shows through the shallows. The sand is black there too. Let the player read shelter from these changes."
+    ],
+    [
+     "Golden dunes on the south-east coast; rope lava",
+     "Golden dunes (an earlier build; now only in the modern time cave); rope lava along its flow."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Black sand, and realism",
+   "sections": [
+    [
+     "What Jessie said",
+     "Jessie, 23 December: \"Remember it's black sand.\" So every beach on the island is black, sheltered bays too. On the look of the village and the missions: \"I'm going for realism\" and \"remember realism, and smart illusions.\""
+    ],
+    [
+     "Black sand",
+     "Coarse and charcoal when dry, near black and glossy where the sea wets it, mirroring the sky. Water over it is dark teal. Turquoise needs a pale sea bed, so it goes with the pale sand."
+    ],
+    [
+     "What changes in this brief",
+     "The shell sand line on the 1495 page and the golden dunes in the ground list are corrected in place. Golden sand is only for the modern time cave."
+    ],
+    [
+     "What the realism pass covers",
+     "Plants, homes, stones, cliffs, sky, grass, sand, water, light, the rotting bodies and animation. The findings and test pictures are in docs/VILLAGE-REALISM.md. How to do it is being discussed with Jessie."
+    ],
+    [
+     "Where the game stands",
+     "Not built yet. The game still draws pale sand in sheltered bays."
+    ]
+   ],
+   "fixes": [
+    [
+     "the water clears to turquoise and light shell sand",
+     "Trade winds push low cloud into the laurel forest. Water cuts the volcanic slopes into ravines. On the exposed coast, dark cinder gives way to a slick band of basalt. Around the headland the swell drops, the wash quietens and seagrass shows through the shallows. The sand is black there too. Let the player read shelter from these changes."
+    ],
+    [
+     "Golden dunes on one stretch of the dry south coast",
+     "Golden dunes (Maspalomas): for the modern time cave only. The island's own sand is black everywhere. Honey-gold sand covered in fine regular wind ripples, lit crests, soft trough shadows. Footprints that fade."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Music-Brief.pdf": {
+   "title": "Black sand on every beach",
+   "sections": [
+    [
+     "What Jessie said",
+     "Jessie, 23 December: \"Remember it's black sand.\" So every beach on the island is black, sheltered bays too."
+    ],
+    [
+     "What it replaces",
+     "The page \"What the coast tells you\" says the water clears to turquoise over light shell sand round the headland. The sand is black there too, and the shallows are dark."
+    ],
+    [
+     "What still holds",
+     "The shelter is heard: round the headland the swell drops and the wash quietens. Let the player read it by ear."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Black sand on every beach",
+   "sections": [
+    [
+     "What Jessie said",
+     "Jessie, 23 December: \"Remember it's black sand.\" So every beach on the island is black, sheltered bays too."
+    ],
+    [
+     "Reading a safe landing",
+     "Pale sand is no longer the sign of a gentle bay. The player reads a calmer swell, a quieter wash and seagrass."
+    ],
+    [
+     "Where the game stands",
+     "Not built yet. The game still draws pale sand in sheltered bays. Changing it is the first step of the realism pass in docs/VILLAGE-REALISM.md, which is being discussed with Jessie. Pale sand also slows walking slightly more than black sand. That goes with it."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Black sand: what to change",
+   "sections": [
+    [
+     "Decision",
+     "Jessie, 23 December: \"Remember it's black sand.\" So every beach on the island is black, sheltered bays too."
+    ],
+    [
+     "In the code",
+     "038 writes the pale beds (shelf119) and draws them (chalk and shoal in the ground shader). The atlas (045), the swell (055zzd), the surf volume (055zzzb) and walking speed (038) read the same value. tests/lisuna-cinema-play.cjs counts pale and black sand cells."
+    ],
+    [
+     "Where it stands",
+     "Not built. Findings, measurements and tested code for black sand, stone, cliffs, house shadows and grass: docs/VILLAGE-REALISM.md. Pictures: qa/village-realism."
+    ]
+   ]
+  }
+ }
+}
