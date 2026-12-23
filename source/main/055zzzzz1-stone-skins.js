@@ -66,6 +66,9 @@ function skin16(r, vs, fs) {
 }
 if (typeof l116Patch === 'function') { const old = l116Patch; l116Patch = function (vs, fs) { const r = old.apply(this, arguments); if (!r || !r.fs) return r; try { return skin16(r, vs, fs); } catch (e) { SKIN16.miss.push('error ' + String(e && e.message || e).slice(0, 120)); return r; } }; }
 if (typeof l116Link === 'function') { const old = l116Link; l116Link = function (vs, fs) { const pr = old.apply(this, arguments); if (pr && pr.u && pr.u.uSfR) { const was = gl.getParameter(gl.CURRENT_PROGRAM); surf16Units(pr); gl.useProgram(was); } return pr; }; }
+/* the island's dry-stone walls, terraces and old ruins (054h) go through the homes' shader too, but their stones were pale brick colours, so a
+   ruin on the south beach read as a castle. The same basalt as everything else, a few weathered brown */
+if (typeof STW_COL111 !== 'undefined') STW_COL111.splice(0, STW_COL111.length, [.29, .265, .235], [.25, .243, .234], [.215, .2, .183], [.33, .3, .255], [.19, .182, .174], [.285, .235, .19]);
 /* which of the instanced shapes are stone. Asked once a shape a frame, while its own shader is in use (the same place as 036 and 054) */
 { const old = ib82Mesh; ib82Mesh = function (name) { const m = old.apply(this, arguments);
   if (F119.inFlush && IB82.prog && IB82.prog.p) { const p = IB82.prog.p; if (!SKIN16.loc || SKIN16.loc.p !== p) SKIN16.loc = { p, u: gl.getUniformLocation(p, 'uStone16') };

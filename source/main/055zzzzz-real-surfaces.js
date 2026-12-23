@@ -3,15 +3,17 @@
    as well as water, I'm going for realism" ... "remember realism, and smart illusions" ... "Also the cliffs and stones and
    natural terrains also need a level up, they need realism as well" ... "Remember it's black sand".
 
-   What it does: draws three small surfaces ONCE, on the graphics chip, and lets every rock, wall, beach, path, roof and
-   field on the island use them. Nothing is downloaded and nothing is drawn again per frame.
-     rock   weathered basalt: broken facets, gas-bubble pits, wandering cracks, two sorts of lichen
+   What it does: draws four small surfaces ONCE, on the graphics chip, and lets every rock, wall, beach, path, roof, field
+   and wave on the island use them. Nothing is downloaded and nothing is drawn again per frame.
+     rock   weathered basalt: broken facets, gas-bubble pits, straight cracks that meet in threes, two sorts of lichen
      soft   sand and earth: trodden lumps, clods and grains
      turf   short grass seen from above: real blades lying over one another, living and dead
+     wave   the sea's skin: seventy wavelets of every size running mostly with the wind, and a lace of foam
    Each is one RGBA picture that tiles without a seam:
      red, green   the slope of the surface (which way it leans), so the sun and the fire catch it
-     blue         how light or dark it is (rock and soft), how high in the sward (turf)
-     alpha        how open it is: 1 on the surface, 0 down a crack (rock, soft); which blades are dead (turf)
+     blue         how light or dark it is (rock and soft), how high in the sward (turf), how high the wave stands (wave)
+     alpha        how open it is: 1 on the surface, 0 down a crack (rock, soft); which blades are dead (turf); how thick the
+                  foam lies (wave)
 
    Why this way (the cheap illusion): the ground shader used to work out dozens of layers of noise for every pixel of every
    frame and still read as painted. One lookup of a baked picture costs a phone less than one of those layers, and it carries
@@ -19,10 +21,10 @@
      [S] Tenerife's beach sand is basalt crumbs, clinopyroxene, olivine and a little magnetite, 0.25 to 0.4 mm.
      [S] Canary basalt is vesicular: full of gas-bubble holes.  [G] The size and number of the pits here.
 
-   Used by: 038 (the ground shader), the round houses (006, 012), the island's stones (012 ib82), 055zzzzz1 (light).
-   Free picture slots: 2, 3 and 8. The character meshes (055zt, 055zv) borrow slots 0 to 2 and put them back; 055zs uses 3 for
+   Used by: 038 (the ground shader), 055zzzzz1 (the round houses, boulders and loose stones), 055zzzzz2 (the sea).
+   Picture slots: 2, 3 and 8, and 4 for the sea while the ground and the water are drawn (the houses and people take 4 after). The character meshes (055zt, 055zv) borrow slots 0 to 2 and put them back; 055zs uses 3 for
    one still, so all three are bound again at the start of every frame. */
-const SURF16 = { N: 0, ok: false, err: null, tex: {}, unit: { rock: 8, soft: 2, turf: 3 }, ms: 0 };
+const SURF16 = { N: 0, ok: false, err: null, tex: {}, unit: { rock: 8, soft: 2, turf: 3, wave: 4 }, ms: 0 };
 const SURF16_NOISE = `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -46,14 +48,17 @@ vec2 pit(vec2 u,float P,float s,float on){vec2 x=u*P,i=floor(x),f=fract(x);float
 `;
 /* pass one: height in 16 bits (red, green), tone (blue), openness (alpha) */
 const SURF16_ROCK = SURF16_NOISE + `
-/* a wandering crack: how far this point is from the line, in tile widths (value over steepness, so crossings leave no blot) */
-float line(vec2 u,float P,float Q,float s,float k){vec2 e=vec2(.002,0.);float a=gn(u,P,s)+k*gn(u,Q,s+1.),b=gn(u+e,P,s)+k*gn(u+e,Q,s+1.),c=gn(u+e.yx,P,s)+k*gn(u+e.yx,Q,s+1.);return abs(a)/(length(vec2(b-a,c-a))/.002+P*.12);}
+/* cracks: the straight edges between cells, meeting three at a time, the way cooling rock breaks. How far this point is from the nearest, in tile
+   widths. They were the zero lines of a smooth noise first, and close up those read as black worms */
+float crk(vec2 u,float P,float s){vec2 x=u*P,i=floor(x),f=fract(x),m=vec2(0.),r0=vec2(0.);float d0=9.;
+ for(int y=-1;y<=1;y++)for(int X=-1;X<=1;X++){vec2 g=vec2(float(X),float(y)),r=g+h2(mod(i+g,P)+s)*.86+.07-f;float d=dot(r,r);if(d<d0){d0=d;m=g;r0=r;}}
+ d0=9.;for(int y=-2;y<=2;y++)for(int X=-2;X<=2;X++){vec2 g=m+vec2(float(X),float(y)),r=g+h2(mod(i+g,P)+s)*.86+.07-f,e=r-r0;if(dot(e,e)>1e-4)d0=min(d0,dot(.5*(r+r0),normalize(e)));}return d0/P;}
 void main(){vec2 u=vU;vec2 q=u+vec2(gn(u,5.,1.),gn(u,5.,9.))*.022+vec2(gn(u,19.,3.),gn(u,19.,4.))*.006;
  float big=gn(u,3.,11.)+.5*gn(u,6.,12.)+.25*gn(u,12.,13.);float mid=gn(u,14.,21.)+.6*gn(u,28.,22.)+.36*gn(u,56.,23.);float fine=gn(u,96.,31.)+.7*gn(u,192.,32.);float grit=gn(u,384.,41.);
  float fa=facet(q,5.,51.,20.),fb=facet(q,12.,61.,20.),fc=facet(q,29.,71.,18.);
  float zone=smoothstep(-.25,.45,gn(u,4.,81.)+.4*gn(u,9.,82.));vec2 p1=pit(q,34.,91.,.5),p2=pit(u,78.,95.,.55);float pits=max(p1.x*(.35+.65*zone),p2.x*.7*(.3+.7*zone));
- float c1=line(q,4.,11.,101.,.35),c2=line(q,7.,23.,111.,.3);float cm=smoothstep(-.02,.3,gn(u,3.,103.)),cn=smoothstep(.02,.35,gn(u,5.,113.));
- float crack=max((1.-smoothstep(.0008,.0045,c1))*cm,(1.-smoothstep(.0006,.003,c2))*cn*.75);
+ vec2 qc=u+vec2(gn(u,17.,7.),gn(u,17.,8.))*.006+vec2(gn(u,71.,9.),gn(u,71.,10.))*.0016;float c1=crk(qc,5.,101.),c2=crk(qc,12.,111.);float cm=smoothstep(.0,.3,gn(u,3.,103.)+.55*gn(u,14.,104.)),cn=smoothstep(.06,.34,gn(u,5.,113.)+.5*gn(u,21.,114.));
+ float crack=max((1.-smoothstep(.0004,.0012+.0022*cm,c1))*cm,(1.-smoothstep(.0003,.0009+.0012*cn,c2))*cn*.75);
  float h=.26*big+.11*mid+.045*fine+.016*grit+.95*fa+.46*fb+.17*fc-.30*pits+.05*p1.y-.40*crack;
  float tone=.44+.05*big+.07*mid+.075*fine+.05*grit+.09*fa+.05*fb-.17*pits-.2*crack;
  /* lichen: crusts with a lobed edge, thick in some places and missing in others */
@@ -87,6 +92,17 @@ void main(){const float P=44.;vec2 x=vU*P,i=floor(x),f=fract(x);float z=-1.;vec2
   float zz=.16+.62*t*(.55+.45*r.x)+.2*h1(c+s+43.)-.1*m;if(zz>z){z=zz;sl=vec2(-d.y,d.x)*(q/w)*.62-d*.16;hue=h1(c+s+53.);}}
  if(z<0.){float n=gn(vU,96.,5.);gl_FragColor=vec4(.5+.12*gn(vU,60.,7.),.5+.12*gn(vU,60.,8.),.10+.07*n,.9);}
  else gl_FragColor=vec4(sl*.5+.5,clamp(z,0.,1.),hue);}`;
+/* the sea's skin. Each wavelet leans the next ones over a little, so the crests are sharp and never repeat in rows; every size
+   carries about the same steepness, as on real water. Foam: round holes of three sizes in a web, thick where alpha is high */
+const SURF16_WAVE = SURF16_NOISE + `
+float hole(vec2 u,float P,float s){vec2 x=u*P,i=floor(x),f=fract(x);float d=9.;for(int y=-1;y<=1;y++)for(int X=-1;X<=1;X++){vec2 g=vec2(float(X),float(y)),o=h2(mod(i+g,P)+s)*.8+.1;d=min(d,length(g+o-f));}return d;}
+void main(){vec2 w=vU,G=vec2(0.);float H=0.,A=0.;
+ for(int i=0;i<70;i++){float f=float(i),o=f/70.,r1=h1(vec2(f*1.7+.3,3.1)),r2=h1(vec2(f*2.3+.7,7.7)),r3=h1(vec2(f*3.1+.1,11.3));float an=(r1+r2-1.)*(1.+.75*o);
+  vec2 k=floor(2.2*pow(2.,o*5.3)*vec2(cos(an),sin(an))+.5);if(k.x<.5&&abs(k.y)<.5)k=vec2(1.,0.);float l=length(k),p=6.28318*(dot(k,w)+r3),s=sin(p),c=cos(p),e=exp(1.5*(s-1.)),a=(1.2-.55*o)/l;
+  H+=a*e;A+=a;G+=k*(a*c*e*1.5);w-=k/l*(a*c*e)*.055;}
+ G*=.115;vec2 q=vU+vec2(gn(vU,5.,1.),gn(vU,5.,2.))*.035+vec2(gn(vU,17.,3.),gn(vU,17.,4.))*.012;
+ float t=min(min(hole(q,7.,5.)*1.15,hole(q,17.,9.)*1.25+.12),hole(vU,43.,13.)*1.2+.26)+.16*gn(vU,4.,21.)+.06*gn(vU,90.,23.);
+ gl_FragColor=vec4(clamp(G,-1.,1.)*.5+.5,clamp(H/A*2.1-.28,0.,1.),clamp(t,0.,1.));}`;
 function surf16Bake() {
   const t0 = performance.now(), S16 = SURF16; S16.tried = true;
   const q = window.EsmaruPerf131?.enabled() ? 0 : S.quality ?? 1, N = S16.N = q >= 2 && !iosGpu131 ? 1024 : 512;
@@ -107,7 +123,7 @@ function surf16Bake() {
     const out = {};
     /* the last number is how strong the relief is: tile heights are 4 units tall, the slope is per tile width */
     for (const [name, fs, k] of [['rock', SURF16_ROCK, .115], ['soft', SURF16_SOFT, .1]]) { gl.bindTexture(gl.TEXTURE_2D, null); draw(fs, tmp); const t = tex(true); draw(SURF16_SLOPE, t, tmp, k); out[name] = t; }
-    { const t = tex(true); gl.bindTexture(gl.TEXTURE_2D, null); draw(SURF16_TURF, t); out.turf = t; }
+    for (const [name, fs] of [['turf', SURF16_TURF], ['wave', SURF16_WAVE]]) { const t = tex(true); gl.bindTexture(gl.TEXTURE_2D, null); draw(fs, t); out[name] = t; }
     gl.bindFramebuffer(gl.FRAMEBUFFER, wasF);
     const an = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
     for (const k in out) { gl.bindTexture(gl.TEXTURE_2D, out[k]); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
@@ -125,7 +141,7 @@ function surf16Bake() {
 function surf16Ready() { return SURF16.ok || (!SURF16.tried && surf16Bake()); }
 function surf16Bind() { if (!SURF16.ok) return; for (const k in SURF16.unit) { gl.activeTexture(gl.TEXTURE0 + SURF16.unit[k]); gl.bindTexture(gl.TEXTURE_2D, SURF16.tex[k]); } gl.activeTexture(gl.TEXTURE0); }
 /* point a program's surface slots at the baked pictures. Once is enough: a program keeps the numbers. */
-function surf16Units(pr) { const u = pr && pr.u; if (!u || !(u.uSfR || u.uSfS || u.uSfT)) return false; gl.useProgram(pr.p); if (u.uSfR) gl.uniform1i(u.uSfR, SURF16.unit.rock); if (u.uSfS) gl.uniform1i(u.uSfS, SURF16.unit.soft); if (u.uSfT) gl.uniform1i(u.uSfT, SURF16.unit.turf); return true; }
+function surf16Units(pr) { const u = pr && pr.u; if (!u || !(u.uSfR || u.uSfS || u.uSfT || u.uSfW)) return false; gl.useProgram(pr.p); if (u.uSfR) gl.uniform1i(u.uSfR, SURF16.unit.rock); if (u.uSfS) gl.uniform1i(u.uSfS, SURF16.unit.soft); if (u.uSfT) gl.uniform1i(u.uSfT, SURF16.unit.turf); if (u.uSfW) gl.uniform1i(u.uSfW, SURF16.unit.wave); return true; }
 /* ---------- the shader words every user shares ----------
    sfR, sfS, sfT read a surface; sfR3 wraps the rock round a shape from three sides and gives its relief; sfRock turns that into
    the colour of weathered basalt. If the bake failed the same words give a plain, even surface, so nothing stops working. */
@@ -136,13 +152,15 @@ const SURF16_HEAD = `
 #define SFQ mediump
 #endif
 `;
-const SURF16_READ = `uniform sampler2D uSfR,uSfS,uSfT;
+const SURF16_READ = `uniform sampler2D uSfR,uSfS,uSfT,uSfW;
 vec4 sfR(SFQ vec2 p){return texture2D(uSfR,p);}
 vec4 sfS(SFQ vec2 p){return texture2D(uSfS,p);}
 vec4 sfT(SFQ vec2 p){return texture2D(uSfT,p);}
+vec4 sfV(SFQ vec2 p){return texture2D(uSfW,p);}
 `, SURF16_PLAIN = `vec4 sfR(SFQ vec2 p){return vec4(.5,.5,.45,1.);}
 vec4 sfS(SFQ vec2 p){return vec4(.5,.5,.47,1.);}
 vec4 sfT(SFQ vec2 p){return vec4(.5,.5,.36,.55);}
+vec4 sfV(SFQ vec2 p){return vec4(.5,.5,.4,.3);}
 `;
 const SURF16_WORDS = `
 vec3 sfW(vec3 N){vec3 a=abs(N);a*=a;a*=a;return a/(a.x+a.y+a.z);}

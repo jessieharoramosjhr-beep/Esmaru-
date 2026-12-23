@@ -28,7 +28,7 @@
   ];
   const YEARS = { normal: { front: 1, calima: 1, t: 0 }, wet: { front: 1.5, calima: .7, t: -.5 }, dry: { front: .45, calima: 1.3, t: .8 }, calima: { front: .7, calima: 1.6, t: 1.2 } };
   const LINES = {
-    trades: ['The trade wind sets in from the north-east. Cloud is building on the north slopes.', 'The north-easterly is back. Land on the pale sand behind the reef. The black stones will be taking the swell.'],
+    trades: ['The trade wind sets in from the north-east. Cloud is building on the north slopes.', 'The north-easterly is back. Land behind the reef, where the wash is quiet. The open beaches will be taking the swell.'],
     front: ['An Atlantic front is coming in from the north-west. Rain on the high ground first.', 'The sky to the north-west has gone black. Rain is coming.'],
     storm: ['A storm front is on the island. Keep out of the ravines.'],
     calima: ['Calima. Hot, dusty air from Africa turns the sky yellow-grey.', 'The wind has gone round to the east. Dust and heat: calima.'],

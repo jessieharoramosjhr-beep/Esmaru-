@@ -522,7 +522,7 @@ const G119GLSL = (W) => surf16Lib() + `
 #else
 #define G9Q mediump
 #endif
-uniform sampler2D uG9A,uG9B,uG9C;uniform float uG9T,uG9Dry,uG9Sea,uG9Day,uG9On,uG9Det,uG9Wn,uG9Gold;uniform vec2 uG9Wd;uniform G9Q vec2 uG9I;
+uniform sampler2D uG9A,uG9B,uG9C;uniform G9Q float uG9T;uniform float uG9Dry,uG9Sea,uG9Day,uG9On,uG9Det,uG9Wn,uG9Gold;uniform vec2 uG9Wd;uniform G9Q vec2 uG9I;
 ${W === "vP" ? "const vec3 L116Ld=vec3(.4,.8,-.45),uL116C=vec3(1.);const float L116S=1.;" : ""}
 G9Q float g9h(G9Q vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float g9n(G9Q vec2 p){G9Q vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.-2.*f);return mix(mix(g9h(i),g9h(i+vec2(1.,0.)),f.x),mix(g9h(i+vec2(0.,1.)),g9h(i+vec2(1.,1.)),f.x),f.y);}
@@ -572,7 +572,7 @@ vec3 g9pebble(G9Q vec3 w,float nr){vec3 o=vec3(.052,.049,.046);
    dykes. [G] Each flow is a hard band standing proud over a crumbling one, and a few of the crumbling ones are baked red.
    The bands go into the light as well as the colour, so a ledge catches the sun and shades what is under it. rk16 runs before the sun is
    worked out (g119Relink puts it there) and leaves the colour, the share of rock and the openness for ground() */
-vec3 gRk=vec3(.2);float gRkA=0.,gRkAO=1.,gWet=0.;
+vec3 gRk=vec3(.2);float gRkA=0.,gRkAO=1.,gWet=0.,gDf=0.;
 vec3 rkCliff(G9Q vec3 w,vec3 N,float sea){vec3 an=sfW(N),b1,b2;vec4 t1=sfR3(w*vec3(.083,.06,.083),an,b1),t2=sfR3(w*.37+vec3(.31,.17,.53),an,b2);
  G9Q vec2 fr=w.xz-uG9I;float wy=w.y+length(fr)*.14+(g9f(w.xz*.045)-.5)*4.5+(g9n(w.xz*.55)-.5)*.6+(t1.a-.8)*1.4+(t2.b-.44)*.5;
  float y=wy*.3+g9n(vec2(3.7,wy*.105))*1.7,L=floor(y),f=y-L,r=g9h(vec2(L,3.7)),r2=g9h(vec2(L,9.1)),rub=.12+.26*r;
@@ -642,18 +642,22 @@ vec3 ground(vec3 p,vec2 u){if(uG9On<.5){wornGate16=0.;vec3 c0=ground0(p,u);wornG
   /* bands, as on a real beach: under the wash; the sand it has just left, dark and shining (the mirror is put on in g119Relink); the
      damp strip up to the last high water, where weed is left lying. Brief: wet sand #242321, dry #49443c */
   float soft=smoothstep(.2,.6,max(A.r,A.g)),damp=(1.-smoothstep(sea+.45,sea+1.1,hy))*(1.-wet);c*=(1.-.5*wet)*(1.-.34*damp*soft);
-  float wrack=(1.-smoothstep(.02,.13,abs(hy-sea-1.02-(g9n(w.xz*.33+3.)-.5)*.34)))*soft*smoothstep(.46,.64,g9n(w.xz*2.7+5.))*(1.-uG9Gold);if(wrack>.01)c=mix(c,vec3(.058,.045,.028)*(.5+sfS(w.xz*1.3).b),wrack*.8);
-  gWet=max(wet*smoothstep(sea-.04,sea+.08,w.y),.4*damp*smoothstep(.4,.7,g9n(w.xz*.8)))*soft;
+  /* its width is a width on the sand too: on a level terrace at that height it lay in brown pools metres across (fix, 23 Dec) */
+  float wrack=(1.-smoothstep(.1,.42,abs(hy-sea-1.02-(g9n(w.xz*.33+3.)-.5)*.34)/(.03+sl*.9)))*smoothstep(.04,.13,sl)*soft*smoothstep(.46,.64,g9n(w.xz*2.7+5.))*(1.-uG9Gold);if(wrack>.01)c=mix(c,vec3(.058,.045,.028)*(.5+sfS(w.xz*1.3).b),wrack*.8);
+  /* the film of water stands in the low places and has drained from the rest */
+  gWet=max(wet*smoothstep(sea-.04,sea+.08,w.y)*(.3+.7*smoothstep(.3,.62,g9n(w.xz*.55+11.)*.65+sfS(w.xz*.31).a*.45+(sw-hy)*.5)),.35*damp*smoothstep(.4,.7,g9n(w.xz*.8)))*soft;
   /* foam: a soft ragged edge on the wash, and torn lace that thins behind it as it runs back. Its width is a width on the sand, not a
      height, so a steep bank gets none here (it drew white lightning down them); the sea's own ring breaks against those */
   float flat16=1.-smoothstep(.12,.42,sl),fo=0.;if(flat16>.01){float up=(hy-sw)/(.012+sl*.5),la=g9n(w.xz*4.1+uG9T*.12)*.5+g9n(w.xz*9.7-uG9T*.09)*.32+g9n(w.xz*23.)*.18*nr+.09*(1.-nr);
    float ed=exp(-abs(up)*(up>0.?3.:1.1)),tail=exp(min(up,0.)*.28)*step(up,.4);fo=max(ed*smoothstep(.34,.6,la+ed*.12),tail*smoothstep(.5,.64,la)*.6)*flat16*smoothstep(.25,.5,g9n(w.xz*.45+uG9T*.05)+.18);}
 c=mix(c,vec3(.66,.69,.68),min(fo,1.)*.8);gWet*=1.-min(fo,1.);}
  if(w.y<sea){float dw=sea-w.y,near16=1.-smoothstep(9.,34.,vD),ca=0.;
+  /* seen from above, the way to the bed is part air and part water: the haze belongs to the air, the water takes the rest (the deep floor used to fade to the colour of the sky) */
+  float air16=uCamF.y>sea?clamp((uCamF.y-sea)/max(uCamF.y-w.y,.01),0.,1.):1.,d16=length(uCamF-vP),way16=d16*(1.-air16);gDf=d16*air16; /* not vD: the open sea's floor is one huge sheet, and a distance carried across it from its corners is wrong */
   /* the net of light a rippled surface throws on the bed: hand-sized near the top, wider and fainter with depth */
   if(near16>.01&&uG9Day>.02){G9Q vec2 q=(w.xz+vec2(g9n(w.xz*.8+uG9T*.1),g9n(w.xz*.8+9.-uG9T*.08))*.9)*mix(3.1,1.7,smoothstep(.2,3.,dw));float t=uG9T*.8;float c1=abs(sin(q.x+sin(q.y*1.31+t)*1.3+t*.8)),c2=abs(sin(q.y*1.13+sin(q.x*1.71-t*1.1)*1.2-t*.6));
    ca=pow(1.-min(c1,c2),4.)*uG9Day*L116S*exp(-dw*.28)*smoothstep(0.,.35,dw)*near16;}
-  c*=1.+ca*.95;c*=exp(-vec3(.42,.075,.06)*dw);c=mix(c,vec3(.022,.115,.135)*(.45+.55*uG9Day),1.-exp(-dw*.16));}
+  c*=1.+ca*.95;c*=exp(-vec3(.42,.075,.06)*dw);c=mix(c,vec3(.022,.115,.135)*(.45+.55*uG9Day),1.-exp(-dw*.16-way16*.06));}
  return c;}
 `;
 function g119Relink() {
@@ -661,12 +665,14 @@ function g119Relink() {
   const sh = gl.getAttachedShaders(pr.p); if (!sh || sh.length < 2) return false; let vs = null, fs = null;
   for (const s of sh) { const t = gl.getShaderParameter(s, gl.SHADER_TYPE), src = gl.getShaderSource(s); if (t === gl.VERTEX_SHADER) vs = src; else fs = src; }
   if (fs.indexOf('vec3 ground0(') >= 0) { G119.linked = true; return true; }
+  if (window.__HH_TEST) G119.src = fs; /* tests can link the ground again from its first text */
   const head = 'vec3 ground(vec3 p,vec2 u){', at = fs.indexOf(head), ins = fs.indexOf('uniform vec4 uDT,uGS;'); if (at < 0 || ins < 0) { G119.err = 'ground() not found'; return false; }
   const W = fs.indexOf('vL116W') >= 0 ? 'vL116W' : 'vP';
   /* the water: nearly clear looking straight down, reflective toward the horizon (Fresnel), so the shallows show their bottom */
   fs = fs.replace('gl_FragColor=vec4(c,mix(t.a*uAlpha,1.,', 'gl_FragColor=vec4(c,mix(t.a*uAlpha*g9wa(),1.,').replace('gl_FragColor=vec4(c,t.a*uAlpha);', 'gl_FragColor=vec4(c,t.a*uAlpha*g9wa());');
   let f2 = fs.slice(0, at) + 'vec3 ground0(vec3 p,vec2 u){' + fs.slice(at + head.length);
-  const ins2 = f2.indexOf('uniform vec4 uDT,uGS;'); f2 = f2.slice(0, ins2) + G119GLSL(W).replace(/float\(SXF\)/g, SX.toFixed(1)) + '\n' + f2.slice(ins2);
+  const ins2 = f2.indexOf('uniform vec4 uDT,uGS;'); const sea16 = W === 'vL116W' && typeof SEA16_GLSL === 'function' ? SEA16_GLSL() : '';
+  f2 = f2.slice(0, ins2) + (G119GLSL(W) + sea16).replace(/float\(SXF\)/g, SX.toFixed(1)) + '\n' + f2.slice(ins2);
   /* the rock leans the light before the sun is worked out; ao116 is how much open sky a point sees (cracks here, walls and trunks from the light's height map, 055zzzzz1); wet
      sand takes the mirror picture the water already has, or the horizon's colour where there is none (Performance) */
   if (W === 'vL116W') { const put = (a, b) => { if (f2.indexOf(a) < 0) { G119.miss.push(a.slice(0, 40)); return; } f2 = f2.replace(a, () => b); };
@@ -675,7 +681,11 @@ function g119Relink() {
     put('L116Ld=uL116D;float sh116=', 'rk16(n116);ao116*=mix(1.,gRkAO,gRkA);L116Ld=uL116D;float sh116=');
     put('vec3 hem116=mix(uL116G,uL116F,up116);', 'vec3 hem116=mix(uL116G,uL116F,up116)*ao116;');
     put('L116P=l116pts(vL116W,n116);', 'L116A*=ao116;L116P=l116pts(vL116W,n116);');
-    put('vec4 t=vUV.x<-.5?vec4(ground(vP,vUV),1.):texture2D(uTex,vUV);', 'vec4 t=vUV.x<-.5?vec4(ground(vP,vUV),1.):texture2D(uTex,vUV);if(vUV.x<-.5&&gWet>.01&&uL116Rf<.5){vec3 Vw=normalize(uCamF-vP);vec2 rn=vec2(g9n(vP.xz*2.3),g9n(vP.xz*2.3+9.))-.5;vec3 mir=uFogCol;if(uL116RfOn>.5){vec2 ru=gl_FragCoord.xy*uL116RfPx;ru.y=1.-ru.y;mir=texture2D(uL116RfT,clamp(ru+rn*.018,.002,.998)).rgb;}L116R=vec4(mir,gWet*(.05+.8*pow(1.-max(Vw.y,0.),2.6)));L116Sp=uL116C*pow(max(dot(normalize(vec3(rn.x*.16,1.,rn.y*.16)),normalize(Vw+L116Ld)),0.),90.)*gWet*L116S*.8;}'); }
+    put('vec4 t=vUV.x<-.5?vec4(ground(vP,vUV),1.):texture2D(uTex,vUV);', 'gDf=vD;vec4 t=vUV.x<-.5?vec4(ground(vP,vUV),1.):texture2D(uTex,vUV);if(vUV.x<-.5&&gWet>.01&&uL116Rf<.5){vec3 Vw=normalize(uCamF-vP);vec4 rs=sfS(vP.xz*.83);vec2 rn=vec2(g9n(vP.xz*2.3),g9n(vP.xz*2.3+9.))-.5+(rs.rg*2.-1.)*.35;vec3 mir=uFogCol;if(uL116RfOn>.5){vec2 ru=gl_FragCoord.xy*uL116RfPx;ru.y=1.-ru.y;ru+=vec2(rn.x*.012,abs(rn.y)*.03+.006);mir=(texture2D(uL116RfT,clamp(ru,.002,.998)).rgb*1.2+texture2D(uL116RfT,clamp(ru+vec2(.003,.018),.002,.998)).rgb+texture2D(uL116RfT,clamp(ru+vec2(-.003,.045),.002,.998)).rgb*.8)/3.;}L116R=vec4(mir,gWet*(.02+.9*pow(1.-min(1.,max(Vw.y,0.)+.055),5.)));L116Sp=uL116C*pow(max(dot(normalize(vec3(rn.x*.2,1.,rn.y*.2)),normalize(Vw+L116Ld)),0.),120.)*gWet*L116S*(.15+1.1*smoothstep(.4,.7,rs.b));}');
+    put('vec3 c=post(t.rgb*lit,vD);', 'vec3 c=post(t.rgb*lit,gDf);'); }
+  /* flat water seen from above is the living sea's to draw (055zzzzz2); the lines after this stay for waterfalls, under water and the reflection pass */
+  if (sea16) { const a = 'if(uCut<.01&&vUV.x>-.5){if(uCanoeDry>.5){', i = f2.lastIndexOf(a), e = i < 0 ? -1 : f2.indexOf('discard;}', i); if (e < 0) G119.miss.push('sea16'); else { const hull = f2.slice(i + 'if(uCut<.01&&vUV.x>-.5){'.length, e + 'discard;}'.length);
+    f2 = f2.slice(0, i) + 'if(uCut<.01&&vUV.x>-.5&&uG9On>.5&&uG9S.x>.001&&uL116Rf<.5&&uCamF.y>vP.y+uG9S.w+.02&&abs(normalize(cross(dFdx(vP),dFdy(vP))).y)>.6){' + hull + 'if(vP.y>uClip.w&&distance(vP.xz,uClip.xy)<uClip.z)discard;g9water(max(L116K*(vL.x*uSkyLevel),L116A*uAmb)+L116B*(vL.y*vL.y*1.25)+L116P);if(uDbgP>.5)gl_FragColor=vec4(fract(vP.x/256.),fract(vP.z/256.),vP.y/64.,1.);return;}' + f2.slice(i); } }
   if (typeof FOG119 !== 'undefined' && FOG119.patchT) f2 = FOG119.patchT(f2, W); /* [FOG v119]: cloud shadows in the ground light */
   /* compile and link, keeping attribute locations and every uniform value */
   const mk = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
