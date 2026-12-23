@@ -6367,6 +6367,11 @@ function shotAt78(kind, e, side, held) {
     /* slow push-in while you choose */
     const k = Math.min(1, (held || 0) / (tender ? 9 : 12)) * (tender ? .55 : .4);
     x += (tx - x) * k * .35; z += (tz - z) * k * .35; y += (ty - y) * k * .2;
+    /* 23 Dec claude1: the crown rule from close_them. Standing close, the push-in could lift the speaker's head out of
+       the top of the frame (tests/story.cjs: Gil at y -0.03, 1.2 m from the lens). */
+    const range = Math.hypot(tx - x, tz - z), crown = e.y + H * 1.06;
+    const topAngle = Math.atan2(crown - y, range) - Math.atan(.80 * Math.tan(fov * Math.PI / 360));
+    ty = Math.max(ty, y + Math.tan(topAngle) * range);
   }
   for (let t = .12; t <= 1; t += .1) { const px = tx + (x - tx) * t, py = ty + (y - ty) * t, pz = tz + (z - tz) * t; if (cameraBlocked63(px, py, pz) || crownBlocked78(px, py, pz) || camSolid106(px, py, pz, .12)) return null; }
   if (blocker106([x, y, z], [tx, ty, tz], e, kind === 'close_them' || kind === 'establish' ? true : kind === 'ots_them' ? .2 : false)) return null; /* v106 claudeA: never film a bystander's back */

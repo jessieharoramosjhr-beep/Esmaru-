@@ -380,7 +380,7 @@ HH.lisunaDays=(()=>{
     oswin.uid??=9160;Object.assign(oswin,{fat:.01,fit:.08,skinRGB:[.74,.72,.68]});
     const trail=walker(),pal={x:0,y:0,z:0,yaw:0,anim:0,mvf:0},pal2={x:0,y:0,z:0,yaw:0,anim:0,mvf:0},pal3={x:0,y:0,z:0,yaw:0,anim:0,mvf:0};
     // What the talk on the way (055zzze) reads: the places, the companions and the rope.
-    live={story,L,pal,pal2,pal3,tension:0};
+    live={story,L,pal,pal2,pal3,tension:0,oswin};   // oswin: the bite dream draws him (055zzzzv)
     const pale=(x,y,z,a,pose,o)=>{C117.cast.push(Object.assign({who:'Oswin Reed',dna:oswin,age:47,x,y,z,yaw:a,pose,k:0,pale:{uid:oswin.uid,k:['tilt']}},o||{}))};
     const gy=q=>c117Gy(q.x,q.z);
     let failures=0,callAge=0;

@@ -1,0 +1,124 @@
+{
+  "label": "E S M A R U   /   23 DECEMBER 2026   •   THE SECOND NIGHT",
+  "footer": "Current direction   /   Earlier editions follow for reference",
+  "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+  "briefs": {
+    "Esmaru-v1.10-Game-Bible.docx": {
+      "title": "The second night: the bite dream and Ralena's hum",
+      "sections": [
+        [
+          "What Jessie approved",
+          "Night: a broken-sleep dream after the bite, and Ralena humming at the hearth."
+        ],
+        [
+          "The dream",
+          "The night after Oswin bites (Lisuna's arm, or Asha's), Lisuna's sleep breaks. The bite comes back in pieces, in the same dream look as her kill memories: dark edges, drained colour, the world muffled. Oswin over Asha at the gap in the wall at dusk, Asha's jar in the thorns, his head turning to her, then the worst second three times, slower each time. Her own scream from the bite is the one sound that gets through."
+        ],
+        [
+          "Waking at home",
+          "She wakes at about two in the morning, at the family's hearth where the birthday supper was. Through her eyes from her mat: Ralena kneels at the embers with her back to her, feeding them and humming the tune from her memory. The sound and colour of the world come back with the hum, and Lisuna lies down again."
+        ],
+        [
+          "Waking away from home",
+          "If she slept out, there is no fire and nobody awake. She kneels in the dark until first light, and the night costs her more."
+        ],
+        [
+          "One dream a night",
+          "That night the bite comes instead of a kill. A kill she has not dreamt yet comes on a later night."
+        ]
+      ],
+      "closing": "Design and research: docs/BITE-NIGHT.md."
+    },
+    "Esmaru-v1.10-Reference-Art-Brief.docx": {
+      "title": "The second night",
+      "sections": [
+        [
+          "Poses",
+          "One new hand-built pose on the shared rig: Oswin straightening off Asha to look at Lisuna. Ralena uses the existing pose of kneeling to feed a fire. Lisuna is not seen at the hearth: the shot is through her eyes from her mat."
+        ],
+        [
+          "Light",
+          "The hearth at night is the birthday supper's fire, burned down to embers: a small flame and one warm light round Ralena's back. No new models: the fold, the post and the jar are the ones from the attack scene."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+      "title": "The second night",
+      "sections": [
+        [
+          "Plans",
+          "D-pad down, then \"Sleep until morning\" on the free second night, or walk home. Within 12 m of the door the night is at home."
+        ],
+        [
+          "Cost",
+          "A broken night at home costs focus 12 (\"Lie down again\", A). Away from home it costs 25 (\"Wait for first light\"). The dream itself takes no input."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Language-Brief.pdf": {
+      "title": "The second night",
+      "sections": [
+        [
+          "Lines",
+          "Ralena says nothing: she hums, and does not turn round. Lisuna's waking lines are English placeholders waiting on Jessie: \"I wake with my arm held tight against my chest. The cloth is wet through.\" and, for Asha's arm, \"I wake with my hand shut on nothing. I had her cloak. I had it.\""
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Music-Brief.pdf": {
+      "title": "The second night",
+      "sections": [
+        [
+          "Sound",
+          "No score while she sleeps or wakes. In the dream the world is muffled and only her scream gets through. At home, Ralena's recorded hum (the tune from her memory at the supper) plays three times over the fire's crackle, and the muffle opens as it starts."
+        ],
+        [
+          "Wanted",
+          "A take of Ralena at fifty humming the same tune (14-ralena-hearth-hum); the take now used is Ralena at about 32."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "The second night",
+      "sections": [
+        [
+          "Module",
+          "055zzzzv-bite-night.js (HH.biteNight16). Wraps HH.killMemory16.night and .morning. The dream look is now shared from 055zzzzn as HH.killMemory16.look (with a new lift(sec) that opens the muffle slowly). 055zzzc puts Oswin's DNA in its live state."
+        ],
+        [
+          "Save",
+          "story.bite16 = {who, home, cost}, optional, written when she wakes."
+        ],
+        [
+          "Test",
+          "PART=bitenight in tests/lisuna-cinema-play.cjs: the dream at home with the hum, the same night away without it, and no second dream at home at 07:30."
+        ],
+        [
+          "Fix",
+          "011's over-the-shoulder shot now keeps the speaker's head inside the frame when they stand close (tests/story.cjs had failed on it)."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Mainland-Peoples-Brief.pdf": {
+      "title": "The second night",
+      "sections": [
+        [
+          "Castilians",
+          "Nothing changes for the Castilians or the mainland peoples. The second night belongs to the Keilan household: Lisuna, Ralena at the hearth, and the bite at the fold."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+      "title": "The second night",
+      "images": [
+        [
+          "qa/lisuna-cinema/bite-dream-worst.png",
+          "The dream: over Lisuna's shoulder, Oswin's teeth on her arm, colour drained"
+        ],
+        [
+          "qa/lisuna-cinema/bite-hearth.png",
+          "She wakes at home: through her eyes, Ralena at the embers with her back to her, humming"
+        ]
+      ]
+    }
+  }
+}

@@ -368,7 +368,8 @@ None is wired to a scene, because the scenes do not exist.
 
 Still to build here [G]:
 - Pose layers for Cold (still, gaze held) and Unkept (stops at the door).
-- The dream that breaks sleep (SLEEP65).
+- The dream that breaks sleep (SLEEP65) in the main game. In her act the second night after the bite now breaks with the
+  bite as a dream, and at home Ralena's hum grounds her (055zzzzv, docs/BITE-NIGHT.md, 23 Dec).
 - The village going quiet as she comes near.
 - Ralena's hum stopping after the betrayal.
 

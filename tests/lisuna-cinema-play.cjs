@@ -13,6 +13,9 @@
 //   PART=heard: whistles heard everywhere (055zzzzs): the village looks up; the ship watch hears her on the cliff.
 //   PART=drink: water and wild food (055zzzzu): parched, she takes the sailors' biscuit, drinks at the spring, digs fern
 //     root and picks dates (in season); the supper on the third morning has what she brought.
+//   PART=bitenight: the second night after the bite (055zzzzv): asleep at home, the bite comes back in pieces (her eyes,
+//     over her shoulder for the worst second); she wakes to Ralena humming at the hearth. Then asleep away from home:
+//     no hum, a bigger cost. Then at home at 07:30: no second dream, the morning step.
 //   PART=sway: her body in first person (055zzzzr): weak, the head rush on setting off and up from a crouch, breath and
 //     sway while she gets her breath back after a run; still when rested; no rush when fed.
 //   PART=hold: Dara's door. Say "He asked for you" and the camera cuts to Dara and holds on her (a reaction hold).
@@ -134,11 +137,12 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='save')kept.prep16={leg:'spring',tod:.30,focus:100};
     if(PART==='body')kept.prep16={leg:'spring',tod:.12,body16:{fuel:-1200,ate:{},day:2,said:'',spent:0}};
     if(PART==='heard')kept.prep16={leg:'spring',tod:.3};
+    if(PART==='bitenight'){kept.asha='lisuna';kept.prep16={leg:'night16',tod:.68,focus:100}}
     if(PART==='drink')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}},body16:{fuel:300,water:1.3,ate:{},day:2,said:'',spent:0}};
     if(PART==='sway')kept.prep16={leg:'spring',tod:.3,body16:{fuel:-1300,ate:{},day:2,said:'',spent:0}};
     if(PART==='whistle')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
-    const leg={save:'spring',perf:'spring',unravel:'spring',rot:'spring',eye:'spring',stones:'spring',dream:'spring',afternoon:'spring',sway:'spring',heard:'spring',drink:'spring',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara',ash:'search',jar:'longway'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:PART==='jar'?{...kept,waterLeft:100}:PART==='ash'?{...base}:kept;
+    const leg={save:'spring',perf:'spring',unravel:'spring',rot:'spring',eye:'spring',stones:'spring',dream:'spring',afternoon:'spring',sway:'spring',heard:'spring',drink:'spring',bitenight:'night16',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara',ash:'search',jar:'longway'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:PART==='jar'?{...kept,waterLeft:100}:PART==='ash'?{...base}:kept;
     if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
@@ -354,7 +358,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).choice,resist?'sharp':'kind');
       console.log('PASS run, effort, heartbeat, whisper and reply',m.whisper);
     }
-    if(PART==='save'||PART==='perf'||PART==='dream'||PART==='afternoon'||PART==='sway'||PART==='heard'||PART==='drink'||PART==='unravel'||PART==='rot'||PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
+    if(PART==='save'||PART==='perf'||PART==='dream'||PART==='afternoon'||PART==='sway'||PART==='heard'||PART==='drink'||PART==='bitenight'||PART==='unravel'||PART==='rot'||PART==='eye'||PART==='stones'||PART==='body'||PART==='whistle'||PART==='goats'||PART==='pool'||PART==='water'||PART==='valley'||PART==='family'||PART==='open'||PART==='hunt'||PART==='watch'){
       const live='HH.lisunaDays.live()',prep=live+'.story.prep16';
       const near=async place=>ev('(()=>{const q='+place+';P.x=q.x;P.y=q.y;P.z=q.z;P.vx=P.vy=P.vz=0;return 1})()');
       await page.waitForTimeout(700);
@@ -768,6 +772,79 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         const morning=await ev('HH.openHunt16.supper('+prep+')');console.log('third morning:',morning);
         assert.match(morning,/fern root/);assert.match(morning,/Castilian biscuit/);
         console.log('PASS water and wild food: parched, the biscuit, the spring, fern root, the supper');
+      }else if(PART==='bitenight'){
+        const N='HH.biteNight16',Bt=()=>J(N+'.trace()');
+        assert.equal(await ev(live+'.story.asha'),'lisuna');assert.equal(await ev(prep+'.leg'),'night16');
+        // 1. Asleep at home: Plans, "Sleep until morning", beside the door stone.
+        await near(live+'.L.start');await page.waitForTimeout(500);
+        const f0=await ev(prep+'.focus');
+        await plan(/Sleep until morning/);
+        await page.waitForFunction(n=>__fix111.ev(n+'.trace().phase')==='dream',N,{timeout:20000});
+        let b=await Bt();console.log('dream',JSON.stringify(b));
+        assert.equal(b.home,1);assert.equal(b.who,'lisuna');assert.equal(b.band,0);assert.equal(b.segs,6,'three pieces, then the worst second three times');
+        assert.equal(await title(),'Asleep / Lisuna');
+        assert.equal(await ev('document.body.classList.contains("mem16on")'),true,'the text box is hidden while she dreams');
+        await paint();await shot('bite-dream-gap');
+        const cast=await J('C117.cast.map(a=>a.who+":"+a.pose)');console.log('cast',JSON.stringify(cast),'view',(await Bt()).view);
+        assert.ok(cast.some(c=>/^Oswin Reed:bite16/.test(c)),'Oswin is in the dream');assert.ok(cast.some(c=>/^Asha Wren:/.test(c)),'Asha is in the dream');
+        assert.equal((await Bt()).view,'eyes','through her eyes');
+        b=await Bt();assert.ok(b.muffled,'the world is muffled');
+        await page.waitForFunction(n=>__fix111.ev(n+'.trace().piece')==='turn',N,{timeout:20000});
+        await page.waitForTimeout(900);await paint();await shot('bite-dream-turn');
+        assert.ok((await J('C117.cast.map(a=>a.pose)')).includes('face16'),'he turns to her');
+        await page.waitForFunction(n=>__fix111.ev(n+'.trace().piece')==='worst',N,{timeout:20000});
+        await page.waitForTimeout(700);await paint();await shot('bite-dream-worst');
+        b=await Bt();console.log('worst',JSON.stringify(b),'cast',JSON.stringify(await J('C117.cast.map(a=>a.who+":"+a.pose)')));
+        assert.equal(b.view,'shoulder','over her shoulder for the bite');
+        assert.ok((await J('C117.cast.map(a=>a.who+":"+a.pose)')).includes('Lisuna:reach'),'her arm between them');
+        await page.waitForFunction(()=>/Awake/.test(document.querySelector('#lisunaNight h2')?.textContent||''),null,{timeout:60000});
+        await paint();b=await Bt();console.log('awake',JSON.stringify(b));
+        assert.equal(b.phase,'wake');assert.equal(b.view,'hearth');assert.equal(b.cost,12);assert.equal(b.dreams,1);
+        assert.ok(b.screams>=1,'her scream got past the muffle');
+        assert.match(await ev('document.querySelector("#lisunaNight p").textContent'),/arm held tight[\s\S]*Mother is at the hearth[\s\S]*humming/);
+        assert.deepEqual(await J(live+'.story.bite16'),{who:'lisuna',home:1,cost:12});
+        assert.equal(f0,100);assert.equal(await ev(prep+'.focus'),88,'rested to 100 by the night, less 12 for the broken sleep');
+        // The hum starts a breath after she wakes; the muffle and the drained colour lift with it.
+        await page.waitForFunction(n=>__fix111.ev(n+'.trace().lifted')===1,N,{timeout:8000});
+        // The muffle opens over 2.2 s (a page timer, late under software GL): wait for it, up to 10 s.
+        await page.waitForFunction(n=>__fix111.ev(n+'.trace().muffled')===false,N,{timeout:10000}).catch(()=>{});
+        b=await Bt();console.log('hum',JSON.stringify(b));
+        assert.ok(b.hums>=1,'Ralena is humming');assert.equal(b.muffled,false,'the world comes back with the hum');
+        const hc=await J('C117.cast.map(a=>a.who+":"+a.pose)');
+        assert.ok(hc.includes('Mira Vale:feed16'),'Ralena at the hearth, feeding the embers');
+        const lens=await J('[camEy-c117Gy(camEx,camEz)]');console.log('lens above the ground',lens);assert.ok(lens[0]<.7,'through her eyes from the mat');
+        await paint();await shot('bite-hearth');
+        await press(pad.A);
+        await page.waitForFunction(n=>!__fix111.ev(n+'.trace().playing'),N,{timeout:8000});
+        await page.waitForTimeout(600);
+        assert.equal(await ev('document.body.classList.contains("mem16on")'),false);
+        const t1=await ev(prep+'.tod');console.log('back in the leg at',t1,await title());
+        // 2. The same night slept away from home (reached in play by sleeping out): reset for the test.
+        await ev(`(()=>{delete ${live}.story.bite16;${prep}.tod=.68;return 1})()`);
+        await near(live+'.L.spring');await page.waitForTimeout(500);
+        assert.ok(await ev(`Math.hypot(P.x-${live}.L.start.x,P.z-${live}.L.start.z)`)>12,'the spring is away from home');
+        await plan(/Sleep until morning/);
+        await page.waitForFunction(n=>__fix111.ev(n+'.trace().phase')==='dream',N,{timeout:20000});
+        assert.equal((await Bt()).home,0);
+        await page.waitForFunction(()=>/Awake/.test(document.querySelector('#lisunaNight h2')?.textContent||''),null,{timeout:60000});
+        await paint();b=await Bt();console.log('awake alone',JSON.stringify(b));
+        assert.equal(b.view,'alone');assert.equal(b.cost,25);assert.equal(b.muffled,false);
+        assert.match(await ev('document.querySelector("#lisunaNight p").textContent'),/no fire here and nobody awake/);
+        await page.waitForTimeout(1500);
+        b=await Bt();assert.equal(b.hums,1,'no hum away from home');
+        await paint();await shot('bite-alone');
+        await press(pad.A);
+        await page.waitForFunction(n=>!__fix111.ev(n+'.trace().playing'),N,{timeout:8000});
+        await page.waitForTimeout(600);
+        // 3. Home at 07:30: Y at the door. One dream a night: no second dream, then the step at first light.
+        assert.ok(await ev('HH.killMemory16.trace().dreams')===0,'no kill was dreamt in its place');
+        await near(live+'.L.start');await page.waitForTimeout(900);
+        console.log('hint',await ev('document.querySelector("#obj837 p")?.textContent'));
+        await press(pad.Y);
+        await page.waitForFunction(()=>/Morning|The third morning/.test(document.querySelector('#lisunaNight h2')?.textContent||''),null,{timeout:30000});
+        b=await Bt();console.log('morning',await title(),JSON.stringify(b));
+        assert.equal(b.dreams,2);assert.equal(b.playing,false,'no second dream that night');
+        console.log('PASS the bite dream at home with the hum, away without it, and one dream a night');
       }else if(PART==='heard'){
         // Whistles heard everywhere (055zzzzs). By the houses at noon: the Keilan in the open look up toward her. On the
         // cliff watch: low, the man at the rail looks up and she keeps still; standing, he sees her.
