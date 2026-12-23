@@ -309,7 +309,13 @@
 | [qa/sisters-wood/iphone-S03.png](../../../qa/sisters-wood/iphone-S03.png) | 2545892 |
 | [qa/sisters-wood/iphone-S07.png](../../../qa/sisters-wood/iphone-S07.png) | 2685111 |
 | [qa/sisters-wood/iphone-S12.png](../../../qa/sisters-wood/iphone-S12.png) | 2602746 |
-| [qa/smooth-frame/1-playing.png](../../../qa/smooth-frame/1-playing.png) | 978854 |
+| [qa/smooth-frame/1-playing.png](../../../qa/smooth-frame/1-playing.png) | 993568 |
+| [qa/story-replay-more/escape-1-staged.png](../../../qa/story-replay-more/escape-1-staged.png) | 385242 |
+| [qa/story-replay-more/escape-2-complete.png](../../../qa/story-replay-more/escape-2-complete.png) | 36303 |
+| [qa/story-replay-more/flight-1-staged.png](../../../qa/story-replay-more/flight-1-staged.png) | 452038 |
+| [qa/story-replay-more/flight-2-complete.png](../../../qa/story-replay-more/flight-2-complete.png) | 200575 |
+| [qa/story-replay-more/homeward-1-staged.png](../../../qa/story-replay-more/homeward-1-staged.png) | 390123 |
+| [qa/story-replay-more/homeward-2-complete.png](../../../qa/story-replay-more/homeward-2-complete.png) | 170024 |
 | [qa/story-replay/act-settings.png](../../../qa/story-replay/act-settings.png) | 84876 |
 | [qa/story-replay/act-story.png](../../../qa/story-replay/act-story.png) | 84654 |
 | [qa/story-replay/replay-complete.png](../../../qa/story-replay/replay-complete.png) | 118430 |
