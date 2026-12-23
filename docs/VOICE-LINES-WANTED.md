@@ -70,6 +70,30 @@ Eleven v3, Lisuna's voice, one line per generation.
 the whisper and the running breath. The two ravine lines open their pages (`“You remember.”`, `“Aulinai, wait. …”`), so they can join
 055zzzzy's after-the-table lines; the whisper goes with the choice "Whisper her name."; the breath loops under the chase.
 
+## 8. Crawling away from the landing (055zzz6 cross()/ship(), to be rebuilt as a crawl)
+Jessie, 23 Dec: the sneak away is confusing; she should be "literally on the ground, crawling away, scared as hell,
+like she's heard the stories", played with the stick, and "scared, but also a little bit mad... she knows that it
+exists, but she never thought that it would happen to her". The lines run from fear to anger. Her brother and sister
+were taken before she was born, so she says it with *-sen* (I was told); the men in front of her take *-tha* (I see
+it myself): the stories become real in her grammar. All the Keilan is RIGHT in the sentence checker (a first draft, "Keroli, ne hene" for
+"Ancestors, hide me", was WRONG and was replaced by "Keroli…"). Eleven v3, Lisuna's voice, one line per generation.
+
+| File | English | Keilan | Text to paste |
+|---|---|---|---|
+| `lisuna_crawl_01.mp3` | Don't look. Don't look. | Ma theke. Ma theke. | [whispering to herself, terrified, voice shaking, lying flat on the sand] Mah theh-keh. Mah theh-keh. |
+| `lisuna_crawl_02.mp3` | They're here. | Tale tesa aatha. | [a shocked whisper, the stories were true, fear turning to disbelief] Tah-leh teh-sah aah-thah. |
+| `lisuna_crawl_03.mp3` | They took my brother and sister. | Tale nen selenli kuthilsen. | [whispered through clenched teeth, bitter and furious, close to tears] Tah-leh nehn seh-lehn-lee koo-theel-sehn. |
+| `lisuna_crawl_04.mp3` | They'll chain me. | Tale ne romonka. | [a terrified whisper, her breath catching] Tah-leh neh roh-mohn-kah. |
+| `lisuna_crawl_05.mp3` | They won't take me. | Tale ne ma kuthonka. | [low and furious, a whispered vow, shaking with anger] Tah-leh neh mah koo-thohn-kah. |
+| `lisuna_crawl_06.mp3` | Mama… | Inu… | [a tiny frightened whimper, barely a breath] Ee-noo… |
+| `lisuna_crawl_07.mp3` | Ancestors… | Keroli… | [a desperate whispered plea] Keh-roh-lee… |
+| `lisuna_crawl_08.mp3` | Go. Go. | Tole. Tole. | [an urgent whisper, pushing herself on] Toh-leh. Toh-leh. |
+| `lisuna_crawl_breath_01.mp3` | (crawling, no words) |  | [an eighteen-year-old girl crawling on her belly over sand in the dark, terrified, trying to breathe without making a sound, shaky breaths, no words] hh… hhh… hh… hhh… hh… |
+| `lisuna_crawl_hold_01.mp3` | (a man's voice turns toward her) |  | [holding her breath in terror, then letting it out in a silent shaky rush, no words] mm… … hhhhh… |
+| `lisuna_crawl_rage_01.mp3` | (fear turning to anger) |  | [furious and terrified, a shaking breath out through clenched teeth, swallowing a sob, no words] hhnn… hhh… nnh… |
+
+All in `game/audio/voice/lisuna/`. Not hooked up: the crawl itself is still to be built.
+
 ## 6. Two Steps Out, the night Hesa dies (055zzzzq, docs/scripts/lisuna/later/two-steps-out/)
 Everything in this mission is a caption for now. The Castilian lines below can be recorded once a native speaker has read
 them. The Keilan lines (all of Hesa's, and most of Lisuna's and Tavi's) wait for approved Keilan, so they aren't listed.
