@@ -216,10 +216,10 @@
 | [qa/lisuna-cinema/skip-back.png](../../../qa/lisuna-cinema/skip-back.png) | 717594 |
 | [qa/lisuna-cinema/sway-blown.png](../../../qa/lisuna-cinema/sway-blown.png) | 1027705 |
 | [qa/lisuna-cinema/sway-rush.png](../../../qa/lisuna-cinema/sway-rush.png) | 944839 |
-| [qa/lisuna-cinema/voices-after.png](../../../qa/lisuna-cinema/voices-after.png) | 654003 |
-| [qa/lisuna-cinema/voices-breath.png](../../../qa/lisuna-cinema/voices-breath.png) | 765431 |
-| [qa/lisuna-cinema/voices-ivo.png](../../../qa/lisuna-cinema/voices-ivo.png) | 801706 |
-| [qa/lisuna-cinema/voices-ralena-reply.png](../../../qa/lisuna-cinema/voices-ralena-reply.png) | 791471 |
+| [qa/lisuna-cinema/voices-after.png](../../../qa/lisuna-cinema/voices-after.png) | 663543 |
+| [qa/lisuna-cinema/voices-breath.png](../../../qa/lisuna-cinema/voices-breath.png) | 776994 |
+| [qa/lisuna-cinema/voices-ivo.png](../../../qa/lisuna-cinema/voices-ivo.png) | 796897 |
+| [qa/lisuna-cinema/voices-ralena-reply.png](../../../qa/lisuna-cinema/voices-ralena-reply.png) | 784101 |
 | [qa/lisuna-cinema/wave-eyes.png](../../../qa/lisuna-cinema/wave-eyes.png) | 874090 |
 | [qa/lisuna-cinema/wave-hand.png](../../../qa/lisuna-cinema/wave-hand.png) | 798981 |
 | [qa/lisuna-cinema/wave-trees.png](../../../qa/lisuna-cinema/wave-trees.png) | 850723 |
@@ -266,6 +266,10 @@
 | [qa/lisuna/surf.png](../../../qa/lisuna/surf.png) | 735477 |
 | [qa/lisuna/warning.png](../../../qa/lisuna/warning.png) | 556071 |
 | [qa/lisuna/watch.png](../../../qa/lisuna/watch.png) | 733439 |
+| [qa/night-score/memory-hearth.png](../../../qa/night-score/memory-hearth.png) | 501914 |
+| [qa/night-score/memory-letgo.png](../../../qa/night-score/memory-letgo.png) | 657450 |
+| [qa/night-score/spectrograms.png](../../../qa/night-score/spectrograms.png) | 1176818 |
+| [qa/night-score/woods-edge.png](../../../qa/night-score/woods-edge.png) | 817476 |
 | [qa/pale-bite/1-the-fever.png](../../../qa/pale-bite/1-the-fever.png) | 1344055 |
 | [qa/pale-bite/2-the-body.png](../../../qa/pale-bite/2-the-body.png) | 1492658 |
 | [qa/pale-bite/3-woke-pale.png](../../../qa/pale-bite/3-woke-pale.png) | 1089426 |
@@ -338,6 +342,9 @@
 | [qa/two-steps-out/12-low-water.png](../../../qa/two-steps-out/12-low-water.png) | 612797 |
 | [qa/two-steps-out/13-her-cloak.png](../../../qa/two-steps-out/13-her-cloak.png) | 593932 |
 | [qa/two-steps-out/14-the-tune.png](../../../qa/two-steps-out/14-the-tune.png) | 703057 |
+| [qa/village-realism/2026-12-23-before-after.jpg](../../../qa/village-realism/2026-12-23-before-after.jpg) | 673507 |
+| [qa/village-realism/2026-12-23-cliffs.jpg](../../../qa/village-realism/2026-12-23-cliffs.jpg) | 327342 |
+| [qa/village-realism/2026-12-23-needs-work.jpg](../../../qa/village-realism/2026-12-23-needs-work.jpg) | 363042 |
 | [qa/who-wakes/01-who-wakes.png](../../../qa/who-wakes/01-who-wakes.png) | 463742 |
 | [qa/who-wakes/02-lisuna-awake.png](../../../qa/who-wakes/02-lisuna-awake.png) | 643177 |
 | [qa/who-wakes/03-her-evening.png](../../../qa/who-wakes/03-her-evening.png) | 844141 |
