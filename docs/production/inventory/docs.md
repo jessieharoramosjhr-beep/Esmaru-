@@ -7,7 +7,7 @@
 | [docs/ALVARO-APPEARANCE.md](../../ALVARO-APPEARANCE.md) | 11485 |
 | [docs/ALVARO-VOICE.md](../../ALVARO-VOICE.md) | 7776 |
 | [docs/AUDIO-RESEARCH.md](../../AUDIO-RESEARCH.md) | 26409 |
-| [docs/BITE-NIGHT.md](../../BITE-NIGHT.md) | 9369 |
+| [docs/BITE-NIGHT.md](../../BITE-NIGHT.md) | 9562 |
 | [docs/BODY-SHAPE.md](../../BODY-SHAPE.md) | 26223 |
 | [docs/CANARY-YEAR.md](../../CANARY-YEAR.md) | 16150 |
 | [docs/CANOE.md](../../CANOE.md) | 4411 |
@@ -26,7 +26,7 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 66538 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 69148 |
 | [docs/HANDS.md](../../HANDS.md) | 4701 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
@@ -56,11 +56,12 @@
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
 | [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19645 |
 | [docs/STORY-REPLAY.md](../../STORY-REPLAY.md) | 6322 |
+| [docs/SUPPER-VOICES.md](../../SUPPER-VOICES.md) | 4747 |
 | [docs/TEST-CRASH.md](../../TEST-CRASH.md) | 3434 |
 | [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 19276 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5504 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
-| [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 5611 |
+| [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 5497 |
 | [docs/WATER-FOOD.md](../../WATER-FOOD.md) | 7545 |
 | [docs/WHISTLE-HEARD.md](../../WHISTLE-HEARD.md) | 4120 |
 | [docs/WORLD-SERVICES-AND-SAVES.md](../../WORLD-SERVICES-AND-SAVES.md) | 3220 |

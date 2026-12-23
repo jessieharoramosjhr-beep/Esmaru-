@@ -187,7 +187,7 @@
 | [source/main/055zzz3-dev-tools.js](../../../source/main/055zzz3-dev-tools.js) | 41959 |
 | [source/main/055zzz4-lisuna.js](../../../source/main/055zzz4-lisuna.js) | 6729 |
 | [source/main/055zzz5-lisuna-shore.js](../../../source/main/055zzz5-lisuna-shore.js) | 15867 |
-| [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 27578 |
+| [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 28021 |
 | [source/main/055zzz6z-hair-strands.js](../../../source/main/055zzz6z-hair-strands.js) | 17304 |
 | [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 25520 |
 | [source/main/055zzz8-lisuna-home.js](../../../source/main/055zzz8-lisuna-home.js) | 6151 |
@@ -205,7 +205,7 @@
 | [source/main/055zzzh-close-combat.js](../../../source/main/055zzzh-close-combat.js) | 4399 |
 | [source/main/055zzzi-encounter-takes.js](../../../source/main/055zzzi-encounter-takes.js) | 3711 |
 | [source/main/055zzzj-lisuna-voice.js](../../../source/main/055zzzj-lisuna-voice.js) | 7196 |
-| [source/main/055zzzk-birthday.js](../../../source/main/055zzzk-birthday.js) | 30874 |
+| [source/main/055zzzk-birthday.js](../../../source/main/055zzzk-birthday.js) | 31888 |
 | [source/main/055zzzl-ralena-memory.js](../../../source/main/055zzzl-ralena-memory.js) | 55691 |
 | [source/main/055zzzm-sisters-wood.js](../../../source/main/055zzzm-sisters-wood.js) | 24640 |
 | [source/main/055zzzn-wood-performance.js](../../../source/main/055zzzn-wood-performance.js) | 12641 |
@@ -241,8 +241,9 @@
 | [source/main/055zzzzs-whistle-heard.js](../../../source/main/055zzzzs-whistle-heard.js) | 7605 |
 | [source/main/055zzzzt-the-days-after.js](../../../source/main/055zzzzt-the-days-after.js) | 54326 |
 | [source/main/055zzzzu-water-food.js](../../../source/main/055zzzzu-water-food.js) | 16567 |
-| [source/main/055zzzzv-bite-night.js](../../../source/main/055zzzzv-bite-night.js) | 18427 |
+| [source/main/055zzzzv-bite-night.js](../../../source/main/055zzzzv-bite-night.js) | 19530 |
 | [source/main/055zzzzw-hand-motion.js](../../../source/main/055zzzzw-hand-motion.js) | 8424 |
 | [source/main/055zzzzx-story-replay.js](../../../source/main/055zzzzx-story-replay.js) | 29851 |
+| [source/main/055zzzzy-supper-voices.js](../../../source/main/055zzzzy-supper-voices.js) | 19330 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 95405 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 95967 |

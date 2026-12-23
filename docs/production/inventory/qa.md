@@ -213,9 +213,13 @@
 | [qa/lisuna-cinema/open-watch.png](../../../qa/lisuna-cinema/open-watch.png) | 468555 |
 | [qa/lisuna-cinema/quiet-card.png](../../../qa/lisuna-cinema/quiet-card.png) | 472878 |
 | [qa/lisuna-cinema/quiet-morning.png](../../../qa/lisuna-cinema/quiet-morning.png) | 497005 |
-| [qa/lisuna-cinema/skip-back.png](../../../qa/lisuna-cinema/skip-back.png) | 715882 |
+| [qa/lisuna-cinema/skip-back.png](../../../qa/lisuna-cinema/skip-back.png) | 717594 |
 | [qa/lisuna-cinema/sway-blown.png](../../../qa/lisuna-cinema/sway-blown.png) | 1027705 |
 | [qa/lisuna-cinema/sway-rush.png](../../../qa/lisuna-cinema/sway-rush.png) | 944839 |
+| [qa/lisuna-cinema/voices-after.png](../../../qa/lisuna-cinema/voices-after.png) | 654003 |
+| [qa/lisuna-cinema/voices-breath.png](../../../qa/lisuna-cinema/voices-breath.png) | 765431 |
+| [qa/lisuna-cinema/voices-ivo.png](../../../qa/lisuna-cinema/voices-ivo.png) | 801706 |
+| [qa/lisuna-cinema/voices-ralena-reply.png](../../../qa/lisuna-cinema/voices-ralena-reply.png) | 791471 |
 | [qa/lisuna-cinema/wave-eyes.png](../../../qa/lisuna-cinema/wave-eyes.png) | 874090 |
 | [qa/lisuna-cinema/wave-hand.png](../../../qa/lisuna-cinema/wave-hand.png) | 798981 |
 | [qa/lisuna-cinema/wave-trees.png](../../../qa/lisuna-cinema/wave-trees.png) | 850723 |

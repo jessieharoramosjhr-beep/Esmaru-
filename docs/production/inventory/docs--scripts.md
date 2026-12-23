@@ -5,7 +5,7 @@
 | Path | Bytes |
 |---|---:|
 | [docs/scripts/lisuna/day-01/a-place-at-supper/Esmaru_A_Place_at_Supper_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-place-at-supper/Esmaru_A_Place_at_Supper_Playable_Scene_and_Voice_Lines.docx) | 440403 |
-| [docs/scripts/lisuna/day-01/a-place-at-supper/README.md](../../scripts/lisuna/day-01/a-place-at-supper/README.md) | 7203 |
+| [docs/scripts/lisuna/day-01/a-place-at-supper/README.md](../../scripts/lisuna/day-01/a-place-at-supper/README.md) | 7497 |
 | [docs/scripts/lisuna/day-01/a-place-at-supper/dialogue.md](../../scripts/lisuna/day-01/a-place-at-supper/dialogue.md) | 16376 |
 | [docs/scripts/lisuna/day-01/a-place-at-supper/elevenlabs.md](../../scripts/lisuna/day-01/a-place-at-supper/elevenlabs.md) | 27409 |
 | [docs/scripts/lisuna/day-01/the-second-knock/elevenlabs.md](../../scripts/lisuna/day-01/the-second-knock/elevenlabs.md) | 5395 |

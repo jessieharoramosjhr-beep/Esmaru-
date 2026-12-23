@@ -152,7 +152,9 @@
 | [game/audio/voice/ralena-ptsd/11-ralena-struggle.mp3](../../../game/audio/voice/ralena-ptsd/11-ralena-struggle.mp3) | 138981 |
 | [game/audio/voice/ralena-ptsd/12-ralena-give-in.mp3](../../../game/audio/voice/ralena-ptsd/12-ralena-give-in.mp3) | 78794 |
 | [game/audio/voice/ralena-ptsd/13-avela-laugh.mp3](../../../game/audio/voice/ralena-ptsd/13-avela-laugh.mp3) | 73779 |
-| [game/audio/voice/ralena-ptsd/README.md](../../../game/audio/voice/ralena-ptsd/README.md) | 5331 |
+| [game/audio/voice/ralena-ptsd/14-ralena-hearth-hum-b.mp3](../../../game/audio/voice/ralena-ptsd/14-ralena-hearth-hum-b.mp3) | 214631 |
+| [game/audio/voice/ralena-ptsd/14-ralena-hearth-hum.mp3](../../../game/audio/voice/ralena-ptsd/14-ralena-hearth-hum.mp3) | 133965 |
+| [game/audio/voice/ralena-ptsd/README.md](../../../game/audio/voice/ralena-ptsd/README.md) | 5657 |
 | [game/audio/voice/ralena-ptsd/ralena_breath_after_01.mp3](../../../game/audio/voice/ralena-ptsd/ralena_breath_after_01.mp3) | 76287 |
 | [game/audio/voice/ralena-ptsd/ralena_supper_01.mp3](../../../game/audio/voice/ralena-ptsd/ralena_supper_01.mp3) | 66256 |
 | [game/audio/voice/ralena-ptsd/ralena_supper_02.mp3](../../../game/audio/voice/ralena-ptsd/ralena_supper_02.mp3) | 84228 |
