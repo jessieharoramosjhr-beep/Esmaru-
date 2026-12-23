@@ -50,6 +50,11 @@ Controller, and Development Notes. The others are untouched, as nothing in them 
 dunes are corrected in place in the Game Bible and the Reference Art Brief. The game still draws pale sand
 (docs/VILLAGE-REALISM.md). Made from tools/briefs/update-2026-12-23h.json.
 
+23 December update (10): her eyes at night. Six briefs open with a 23 December page, "Her eyes at night" (the night's
+first person made cinematic without taking the pad away: breath and the crawl's strokes in the view, held breath and a
+pulse, glances toward a voice, a light or a twig breaking in the woods, the view narrowing with the fear, no cuts after
+the crawl; tools/briefs/update-2026-12-23j.json). The Language and Mainland Peoples briefs are untouched.
+
 23 December update (9): the night's score, the crawl and its rig. Every brief now opens with a 23 December page, "The
 night's score, the crawl and its rig" (the night scored from the Keilan tune; the crawl away from the landing on the left
 stick, freezing when the lantern comes near; her hands planted on the sand in turn, a knee drawn up and out, her body

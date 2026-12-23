@@ -220,6 +220,11 @@ Then "doable".
   leaves them empty). The crawl pose wrote into them, failed there, and 031 runs poses inside a silent catch. So from the
   first crawl on, her drawn-up knees, the rig's tilt and roll, and switching off the standing-foot solve never reached the
   body; the tilt feedback just ran into its limit. The pose now brings its own leg angles (set up once).
+- **Her hips along a bank too.** On island 114137314 the path runs along a steep bank, and a knee drawn up and out on the
+  uphill side sank 0.30 m into the sand: with the hips level, a leg opened 66° to the side can only lift its knee about
+  0.17 m. The rig's root has no roll about her length when she lies face down, so the pass turns the whole body about
+  the pelvis's long axis (up to 0.6 rad), by feedback until both hip joints sit as high over the sand under them; the
+  chest's own roll goes on top. Then the drawn-up leg opens along the slope and its knee reaches the sand.
 - **Reaching from where she is now.** The hands are aimed from her shoulders, kept as offsets from where she is and
   which way she faces. So a body that was not drawn for a while (a long frame, or a test that draws only for its
   shots) still reaches from where she is, not from where she was. The first test run caught this: her left hand
@@ -252,8 +257,8 @@ otherwise. Nothing is allocated per frame.
   leave the sand.
 - When she turns on the spot, the planted hands stay put and step round after her one at a time. A fast turn can leave
   a hand behind her for a moment.
-- The chest rolls with a bank, but the hips don't roll (a real crawl also rolls them a little toward the drawn-up leg).
-  The rig's root has no roll about her length when she lies face down, so it would need its own pass.
+- Across a bank the hips now roll with it (below), but a real crawl also rolls them a little toward the drawn-up leg; the
+  rig doesn't do that yet.
 - Where the sand falls away on one side (a bank), the hand on that side reaches down below the view, as it would. On the
   test path along the foot of a bank the right hand shows in 4 of about 50 frames, the left in 10.
 - Where the path climbs over something she can't crawl over, the HUD's "Path blocked · Y / E to step around" (055zzzb)

@@ -33,7 +33,7 @@
      about seventy matrix products and ten height lookups a frame while she crawls; nothing at all otherwise.
    ===================== */
 const CRAWLRIG16 = (() => {
-  const api = { on: true, active: false, err: null, n: 0, lens: null, pitch: 0, roll: 0, drawL: 0, drawR: 0, stroke: -1, seat: true, steps: [0, 0], plants: 0 };
+  const api = { on: true, active: false, err: null, n: 0, lens: null, pitch: 0, roll: 0, hroll: 0, drawL: 0, drawR: 0, stroke: -1, seat: true, steps: [0, 0], plants: 0 };
   // Tuning ([G]): the furthest a hand reaches ahead of its shoulder and the share of her arm's length it reaches to; how
   // far inside the shoulder; how far it pulls back, as a share of that reach, before it steps again (to a little behind
   // the shoulder); how long a swing takes and how high it lifts; the wrist and knee joints rest that far over the sand;
@@ -41,13 +41,13 @@ const CRAWLRIG16 = (() => {
   // hip and turns out at the knee; how much further the shoulder reaches (metres) and how far the collarbone may swing
   // for it; how far her chest may roll to lie along a bank.
   const REACH = .45, ARM = .97, IN = .04, STEP = 1.2, SWING = .3, LIFT = .14, WRIST = .045, KNEE = .06, ANKLE = .07,
-    PELVIS = .13, HEAD_F = .06, HEAD_U = .05, OPEN = 1.15, TURN = Math.PI / 2, PRO = .06, PRO_A = .4, ROLL = .45,
+    PELVIS = .13, HEAD_F = .06, HEAD_U = .05, OPEN = 1.15, TURN = Math.PI / 2, PRO = .06, PRO_A = .4, ROLL = .45, HROLL = .6,
     NOPLANT = Object.freeze([0, 0]);
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v, ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
   const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
   const hand = () => ({ x: 0, y: 0, z: 0, fx: 0, fy: 0, fz: 0, cx: 0, cy: 0, cz: 0, u: 1, sw: false, d0: 0, st: .25, flat: 1 });
   const H = [hand(), hand()], SH = new Float32Array(6), SO = new Float32Array(6), LEG = new Float32Array(4), OUT = new Float32Array(16);
-  const ROT = new Float32Array(16), PROA = new Float32Array(2); ROT[15] = 1;
+  const ROT = new Float32Array(16), PROA = new Float32Array(2), RY = new Float32Array(16); ROT[15] = 1; RY[5] = 1; RY[15] = 1;
   let last = 0, init = false, shOk = false, yaw = 0, fx = 0, fz = -1, rx = 1, rz = 0, SUB = null, lx0 = 0, lz0 = 0, armLen = .4, dt0 = 0;
   const gy = (x, z) => c117Gy(x, z);
 
@@ -55,7 +55,8 @@ const CRAWLRIG16 = (() => {
   function subs() {
     if (SUB || typeof RIG97 === 'undefined' || !RIG97.par || !RIG97.order) return SUB;
     const under = root => { const k = new Uint8Array(56), out = []; for (const i of RIG97.order) if (i === root || (RIG97.par[i] >= 0 && k[RIG97.par[i]])) { k[i] = 1; out.push(i); } return Int16Array.from(out); };
-    SUB = { clav: [under(16), under(17)], arm: [under(3), under(5)], hand: [under(19), under(21)], thigh: [under(7), under(9)], shin: [under(8), under(10)] };
+    SUB = { clav: [under(16), under(17)], arm: [under(3), under(5)], hand: [under(19), under(21)], thigh: [under(7), under(9)], shin: [under(8), under(10)],
+      body: under(0).filter(i => i !== 0) };
     return SUB;
   }
   function redo(list) {
@@ -138,7 +139,7 @@ const CRAWLRIG16 = (() => {
   // On from the first frame of a crawl until 055zzzzz says it is over (the trees, caught, or the act ends); by frames, not
   // by the clock, since a frame can be long (a test draws one only for a screenshot).
   api.live = () => api.on && api.active;
-  api.reset = () => { init = false; shOk = false; api.pitch = 0; api.roll = 0; api.drawL = api.drawR = 0; };
+  api.reset = () => { init = false; shOk = false; api.pitch = 0; api.roll = 0; api.hroll = 0; api.drawL = api.drawR = 0; };
   // The pose's stroke (k) from the steps, so her chest, hips and head sway with the hand that reaches: sin(2πk) is +1 as
   // the left hand reaches (the right knee drawn), -1 as the right does.
   api.k = () => Math.asin(clamp(api.drawR - api.drawL, -1, 1)) / (2 * Math.PI);
@@ -249,9 +250,20 @@ const CRAWLRIG16 = (() => {
     hTRS(Ls, Ls[12], Ls[13], Ls[14], k, tw, 0);
     redo(SUB.shin[i]);
   }
-  function pass(L) {
+  // Across a bank her hips lie along it too: the whole body turned about the pelvis's own long axis (the rig's root has
+  // no roll of its own when she lies face down), so a leg drawn up and out on the uphill side opens along the slope and
+  // its knee reaches the sand there (on a steep bank, 23 Dec, island 114137314, it sank 0.30 m into it).
+  function hips(base) {
+    const L = api.L, c = Math.cos(api.hroll), s = Math.sin(api.hroll);
+    if (Math.abs(api.hroll) < 1e-4) return;
+    RY[0] = c; RY[2] = -s; RY[8] = s; RY[10] = c;
+    hMul(L[0], L[0], RY); hMul(HM.w[0], base, L[0]); HU.bones.set(HM.w[0], 0);
+    redo(SUB.body);
+  }
+  function pass(L, base) {
     if (!subs()) return;
     api.L = L;
+    if (base) hips(base);
     if (api.seat) seat();
     const w = HM.w;
     SH[0] = w[3][12]; SH[1] = w[3][13]; SH[2] = w[3][14]; SH[3] = w[5][12]; SH[4] = w[5][13]; SH[5] = w[5][14]; shOk = true;
@@ -268,13 +280,17 @@ const CRAWLRIG16 = (() => {
     const C1 = w[1], al = Math.hypot(C1[4], C1[5], C1[6]) || 1, vx = SH[3] - SH[0], vz = SH[5] - SH[2];
     const kr = (C1[6] * vx - C1[4] * vz) / al, gap = (SH[4] - gy(SH[3], SH[5])) - (SH[1] - gy(SH[0], SH[2]));
     if (Math.abs(kr) > .05) api.roll = clamp(api.roll - clamp(gap / kr, -.3, .3) * Math.min(1, dt0 * 4), -ROLL, ROLL);
+    // The hips the same way, from the two hip joints over the sand under them (the roll above is the chest's on top).
+    const W0 = w[0], a0 = Math.hypot(W0[4], W0[5], W0[6]) || 1, HL = w[7], HR = w[9], hx = HR[12] - HL[12], hz = HR[14] - HL[14];
+    const kh = (W0[6] * hx - W0[4] * hz) / a0, hg = (HR[13] - gy(HR[12], HR[14])) - (HL[13] - gy(HL[12], HL[14]));
+    if (Math.abs(kh) > .03) api.hroll = clamp(api.hroll - clamp(hg / kh, -.3, .3) * Math.min(1, dt0 * 4), -HROLL, HROLL);
     if (!init) return;
     arm(0); arm(1); leg(0); leg(1);
     api.L = null;
   }
   { const old = rig97Write; rig97Write = function (base, L, D, dn, o, A) {
       const r = old.apply(this, arguments);
-      if (o && o.pose117 === 'crawl16' && api.live()) try { pass(L); } catch (x) { api.err = api.err || String(x && x.stack || x); api.L = null; }
+      if (o && o.pose117 === 'crawl16' && api.live()) try { pass(L, base); } catch (x) { api.err = api.err || String(x && x.stack || x); api.L = null; }
       return r;
     };
     try { window.rig97Write = rig97Write; } catch (_) {} }
@@ -298,7 +314,7 @@ const CRAWLRIG16 = (() => {
   }, { id: 'crawl-rig16-hands', owner: 'claudeA', order: 99000 });
   // For tests: each hand's point and state, the pitch, the knees' draw.
   api.trace = () => ({ init, steps: api.steps.slice(), plants: api.plants, armLen: +armLen.toFixed(3), pitch: +api.pitch.toFixed(3), drawL: +api.drawL.toFixed(2), drawR: +api.drawR.toFixed(2),
-    shoulders: [+PROA[0].toFixed(2), +PROA[1].toFixed(2)], roll: +api.roll.toFixed(3),
+    shoulders: [+PROA[0].toFixed(2), +PROA[1].toFixed(2)], roll: +api.roll.toFixed(3), hroll: +(api.hroll || 0).toFixed(3),
     hands: H.map(h => ({ sw: h.sw, u: +h.u.toFixed(2), at: [+h.cx.toFixed(2), +h.cy.toFixed(2), +h.cz.toFixed(2)], ground: +gy(h.cx, h.cz).toFixed(2) })), n: api.n, err: api.err });
   return api;
 })();

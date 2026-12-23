@@ -177,7 +177,11 @@ HH.landingCrawl16 = (() => {
   // Gil's search: once ashore he walks the beach above the landing, out and back and side to side, slowly; when the man
   // calls he comes towards the sound and stops a few metres short to look; after that he turns back down the beach.
   function gilWalk(dt) {
+    const was = st.landed;
     st.landed = range() <= 6;   // on the clock, not on a drawn frame: the game state never waits for a paint
+    // The keel grinds onto the sand: her eyes go to it (055zzzzz3), if she is down on the sand by then.
+    if (st.landed && !was && (st.phase === 'crawl' || st.phase === 'held'))
+      HH.nightEyes16?.glance(landX, c117Gy(landX, landZ) + .6, landZ, { why: 'keel', hold: 1, max: .5 });
     if (!st.landed) {
       // Still in the boat: the lantern comes in with it, Gil looking at the shore.
       const r = range(); G.x = start.x + sea0 * (r + 1.2); G.z = start.z + sea1 * (r + 1.2); G.yaw = G.look = angle + Math.PI; G.v = 0;
@@ -274,6 +278,7 @@ HH.landingCrawl16 = (() => {
     if (st.phase === 'crawl' || st.phase === 'held') lower(h.lens);
     if (me) seat(h.lens);
     if (typeof CRAWLRIG16 !== 'undefined') CRAWLRIG16.lens = h.lens;
+    if (h.lens && (st.phase === 'crawl' || st.phase === 'held') && !st.cam3) fromEyes(h.lens);
     if (st.cam3 === 'fp' && me) me.eyes16 = false;
     else if (st.cam3 && me) {
       me.eyes16 = false;
@@ -288,6 +293,28 @@ HH.landingCrawl16 = (() => {
     const c = Math.cos(pitch);
     eye.x = x - Math.sin(yaw) * 4 * c; eye.y = y + Math.sin(pitch) * 4; eye.z = z - Math.cos(yaw) * 4 * c;
     h.camera(x, y, z, eye);
+  }
+  // No cuts (Jessie, 23 Dec: make the first person cinematic, "Yes. All of it."; docs/NIGHT-EYES.md). The scene after
+  // the crawl starts where her eyes were and moves to its own view on the game's clock: she sits up against the trunk;
+  // a hand in her hair drags her head up. FROM is her last crawling view (crawlCast); glide.gap is how far the first
+  // frame of the new scene is from it (0 with no cut). Reduce Motion cuts, as before.
+  const FROM = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, ok: false, at: 0 }, GLIDE = { t: -1, dur: 1, gap: -1, last: 0, done: 0, age: -1 };
+  function fromEyes(L) { FROM.x = L.x; FROM.y = L.y; FROM.z = L.z; FROM.yaw = L.yaw; FROM.pitch = L.pitch; FROM.ok = true; FROM.at = performance.now(); }
+  function glideFrom(dur) {
+    GLIDE.t = FROM.ok && !S.reduce ? 0 : -1; GLIDE.dur = dur; GLIDE.gap = -1; GLIDE.last = 0;
+    GLIDE.age = FROM.ok ? Math.round(performance.now() - FROM.at) : -1; FROM.ok = false;
+  }
+  function glide(h, x, y, z, yaw, pitch) {
+    if (GLIDE.t >= 0) {
+      const now = performance.now(), dt = GLIDE.last ? Math.min(.1, (now - GLIDE.last) / 1000) : 0;
+      GLIDE.last = now; GLIDE.t += dt;
+      const u = ease(GLIDE.t / GLIDE.dur);
+      x = FROM.x + (x - FROM.x) * u; y = FROM.y + (y - FROM.y) * u; z = FROM.z + (z - FROM.z) * u;
+      yaw = FROM.yaw + wrap(yaw - FROM.yaw) * u; pitch = FROM.pitch + (pitch - FROM.pitch) * u;
+      if (GLIDE.gap < 0) GLIDE.gap = Math.hypot(x - FROM.x, y - FROM.y, z - FROM.z) + Math.abs(wrap(yaw - FROM.yaw));
+      if (GLIDE.t >= GLIDE.dur) { GLIDE.t = -1; GLIDE.done++; }
+    }
+    look(h, x, y, z, yaw, pitch);
   }
   const SHORE = { tod: .66, grade: 'none', lens16: 1 }, TREES = { tod: .66, grade: 'none', lens16: 1 }, CAUGHT = { tod: .66, grade: 'none', lens16: .9 };
   // The tide line and the drop: her own eyes, standing, then down on the sand and turned from the sea to the trees.
@@ -312,7 +339,7 @@ HH.landingCrawl16 = (() => {
     gilWalk(dt);
     cast(seaT);
     const y = c117Gy(P.x, P.z) + .85, yaw = c117Yaw(start.x - P.x, start.z - P.z) + .05 * Math.sin(st.t * .5);
-    look(h, P.x, y, P.z, yaw, -.07);
+    glide(h, P.x, y, P.z, yaw, -.07);
     return TREES;
   }
   // Caught: face down in the sand, Álvaro over her reaching down, Gil holding the lantern on her.
@@ -322,7 +349,7 @@ HH.landingCrawl16 = (() => {
     c117Cast('player', ax, c117Gy(ax, az), az, c117Yaw(P.x - ax, P.z - az), 'reach', O.over);
     c117Cast('Gil', gx, c117Gy(gx, gz), gz, c117Yaw(P.x - gx, P.z - gz), 'lantern16', O.lamp);
     c117Light(gx, c117Gy(gx, gz) + 1.5, gz, 3.6, CAUGHT_LIGHT, 1.6, true);
-    look(h, P.x, gy + .3, P.z, c117Yaw(ax - P.x, az - P.z), .5);
+    glide(h, P.x, gy + .3, P.z, c117Yaw(ax - P.x, az - P.z), .5);
     return CAUGHT;
   }
 
@@ -398,7 +425,10 @@ HH.landingCrawl16 = (() => {
       st.exposure = clamp(st.exposure + rate * dt, 0, 1);
       st.cool -= dt;
       if (st.exposure >= .8 && !seen.keroli) say('keroli');
-      if (lit > .2 && !st.lit) { st.lit = true; night()?.sting('sting-light', { level: .8 }); }
+      if (lit > .2 && !st.lit) {
+        st.lit = true; night()?.sting('sting-light', { level: .8 });
+        HH.nightEyes16?.glance(G.x, c117Gy(G.x, G.z) + 1.5, G.z, { why: 'light', hold: .8, max: .5 });   // her eyes to the lantern
+      }
       else if (lit < .02) st.lit = false;
       if (st.exposure >= .55 && st.cool <= 0) hold();
     } else if (st.phase === 'held') {
@@ -427,7 +457,10 @@ HH.landingCrawl16 = (() => {
     }
     for (const [at, k] of PROGRESS) if (st.progress >= at && !seen[k] && st.phase === 'crawl' && st.t > capUntil - 1.2) {
       say(k);
-      if (k === 'chain') { sound('chains', .9 * far(landX, landZ, 10), pan(landX, landZ)); chainT = 12; }
+      if (k === 'chain') {
+        sound('chains', .9 * far(landX, landZ, 10), pan(landX, landZ)); chainT = 12;
+        HH.nightEyes16?.glance(landX, c117Gy(landX, landZ) + .5, landZ, { why: 'chains', hold: .9, max: .45, delay: .25 });
+      }
       if (k === 'wont') night()?.sting('rage', { level: .9 });
       break;
     }
@@ -456,6 +489,7 @@ HH.landingCrawl16 = (() => {
     if (N) { N.sting('sting-voice'); N.dip(.3, 4.6); }
     const ax = st.landed ? alvX : start.x + sea0 * range(), az = st.landed ? alvZ : start.z + sea1 * range();
     sound('quien', far(ax, az, 14), pan(ax, az));
+    HH.nightEyes16?.glance(ax, c117Gy(ax, az) + 1.5, az, { why: 'called', hold: 1.6, max: .6, delay: .2 });   // her eyes to the voice
     later(700, () => { if (st.phase === 'held') sound('hold', .9); });
     later(1300, () => { if (st.phase === 'held') sound('ratchet', .8 * far(ax, az, 10), pan(ax, az)); });
     caption = ''; capUntil = 0;
@@ -463,6 +497,7 @@ HH.landingCrawl16 = (() => {
   function release() {
     st.phase = 'crawl'; st.exposure = .3; st.cool = 5; api.story.noise = 1; G.back = 9;
     caption = 'The light hangs over me. Then it goes back down the beach.'; capUntil = st.t + 3.2;
+    sound('breath', .7);   // the breath she held, let go (the view sinks with it, 055zzzzz3)
     if (!seen.mama) later(1800, () => { if (st.phase === 'crawl') say('mama'); });
   }
   function done(r) {
@@ -479,6 +514,7 @@ HH.landingCrawl16 = (() => {
     if (!api.story.noise) api.story.noise = st.held ? 1 : 0;
     const N = night();
     if (N) { N.sting('sting-safe'); N.bed('', { fall: 3 }); N.dread = .2; }
+    glideFrom(1.6);
     isl.setStage(stageTrees, .66, true);
     api.scene('The trees', 'Lisuna', 'Bark at my back. My hands won’t stop shaking.\n\nThey didn’t see me.' + (st.watched ? ' And I know where they mean to take the boat.' : ''), 'guard', []);
     api.direct({ input() {}, tick: safeTick, key: () => false, locked: () => true });
@@ -499,6 +535,7 @@ HH.landingCrawl16 = (() => {
     const N = night();
     if (N) { N.stopAll(.25); N.hold('crawl16'); N.dread = .9; N.beat(1); }
     sound('adonde', 1.2, pan(alvX || landX, alvZ || landZ)); sound('ratchet', .9);
+    glideFrom(.7);
     isl.setStage(stageCaught, .66, true);
     api.direct(null);
     api.scene('Mission failed', 'The landing', st.caught === 'moved'
@@ -570,7 +607,8 @@ HH.landingCrawl16 = (() => {
     return { phase: st.phase, t: +st.t.toFixed(2), exposure: +st.exposure.toFixed(3), observed: +st.observed.toFixed(2), held: st.held, fails: st.fails,
       progress: +st.progress.toFixed(3), speed: +st.speed.toFixed(2), vmax: +st.vmax.toFixed(2), inPool: +st.inPool.toFixed(2), facing: +G.facing.toFixed(2), landed: st.landed,
       gil: [+G.x.toFixed(1), +G.z.toFixed(1), +G.v.toFixed(2)], said: st.said, loads: st.loads, played: st.played, caught: st.caught, revealAt,
-      seaT: +seaT.toFixed(2), lens: +lensK.toFixed(3), offered: st.offered, start, dest, err: st.err };
+      seaT: +seaT.toFixed(2), lens: +lensK.toFixed(3), offered: st.offered, start, dest, err: st.err,
+      glide: { t: +GLIDE.t.toFixed(2), dur: GLIDE.dur, gap: +GLIDE.gap.toFixed(3), done: GLIDE.done, age: GLIDE.age } };
   }
   return { play, trace, state: st, lines: LINES };
 })();

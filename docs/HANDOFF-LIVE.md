@@ -4,6 +4,32 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Her eyes at night: a cinematic first person, 23 Dec (task #68): BUILT
+- Branch `gameplay/first-light-landing`. Jessie, 23 Dec: "Is there any way to make it feel cinematic in first person?",
+  then "Yes. All of it." to: breath and a crawl bob, a narrow view with a soft edge, short head turns toward something in
+  the woods, no cuts. Then "research, build, and play at the same time, testing with controller".
+- Read `docs/NIGHT-EYES.md` (research with [S]/[G], what each part does, the gaps).
+- Files:
+  - `source/main/055zzzzz3-night-eyes.js` (NIGHTEYES16, new): breath, strokes, held breath and pulse, the breath out,
+    glances, the narrowing and the twigs in the woods.
+  - `055zzzzz-landing-crawl.js`: glances on the call, the lantern's light, the keel and the chains; the breath let go
+    on release; the trees and caught scenes glide from her last view (`glide` in its trace).
+  - `055zzzzz2-crawl-rig.js`: the hips roll along a bank (steep bank on island 114137314: a knee sank 0.30 m).
+  - `tests/night-eyes.cjs` (new), `qa/night-eyes/`.
+- Decisions:
+  - The player never loses the pad (Half-Life 2's rule). A glance is at most about 30° and gives way to the right stick.
+  - Reduce Motion turns off the motion, the glances and the narrowing.
+  - The night's halts (the lamp, Asha, Ivo) keep their two-shots.
+- Tests: `tests/night-eyes.cjs` PASSES on island 905357006 (23 Dec), on the virtual pad with Reduce Motion off:
+  - the crawl: 5 strokes, the view's breath 5.3 mm at 0.35 Hz;
+  - called: her eyes 0.6 rad toward the voice while `P.yaw` stayed put, breath held (0.15 mm), a pulse, the breath out;
+  - caught and the trees: `glide.gap` 0 (no cut), from a view 1.5 s old on this slow machine;
+  - the walk home: a twig pulled her eyes 0.5 rad, and the right stick took them back;
+  - Reduce Motion: no glance; no page errors.
+  The shots are in `qa/night-eyes/`.
+- Next: `tests/landing-crawl.cjs` on 114137314 (the hip roll is NOT yet checked on that steep bank) and 905357006; then
+  the regressions (story, eagle-eye, smooth-frame, dragon-tree, lisuna-night, night-score).
+
 ## The night's score and the crawl from the landing, 23 Dec (tasks #63, #64, #65): BUILT
 - Branch `gameplay/first-light-landing`. Jessie, 22-23 Dec: the sneak away from the landing was confusing; "be on the
   ground, like, crawling away, like, scared as hell, like she's heard the stories", scared "but also a little bit mad";
