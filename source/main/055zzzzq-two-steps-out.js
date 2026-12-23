@@ -41,7 +41,7 @@ HH.twoSteps16=(()=>{
   // Valle has still seen where they sleep: the third night after Lisuna can be played. [G]
   function due(){
     try{
-      if(!HH.stepsAfter16)return false;   // the days after (055zzzzq) must be there to receive it
+      if(!HH.stepsAfter16)return false;   // the days after (055zzzzr) must be there to receive it
       if(CAMP70.twoSteps16||!held())return false;
       const t=two().state(),open=CAMP70.wakes16?.open;
       if(!open||!(t.rescueAt?dayCount>=t.rescueAt:dayCount>=open+3))return false;

@@ -4,8 +4,8 @@
 
 | Path | Bytes |
 |---|---:|
-| [game/audio/sfx/CREDITS.md](../../../game/audio/sfx/CREDITS.md) | 15545 |
-| [game/audio/sfx/MANIFEST.json](../../../game/audio/sfx/MANIFEST.json) | 82293 |
+| [game/audio/sfx/CREDITS.md](../../../game/audio/sfx/CREDITS.md) | 15843 |
+| [game/audio/sfx/MANIFEST.json](../../../game/audio/sfx/MANIFEST.json) | 83873 |
 | [game/audio/sfx/blade.mp3](../../../game/audio/sfx/blade.mp3) | 9764 |
 | [game/audio/sfx/cat.mp3](../../../game/audio/sfx/cat.mp3) | 25244 |
 | [game/audio/sfx/cattle.mp3](../../../game/audio/sfx/cattle.mp3) | 41444 |
@@ -36,6 +36,7 @@
 | [game/audio/sfx/owl.mp3](../../../game/audio/sfx/owl.mp3) | 41444 |
 | [game/audio/sfx/page.mp3](../../../game/audio/sfx/page.mp3) | 7964 |
 | [game/audio/sfx/pig.mp3](../../../game/audio/sfx/pig.mp3) | 5084 |
+| [game/audio/sfx/quern.mp3](../../../game/audio/sfx/quern.mp3) | 144867 |
 | [game/audio/sfx/rabbit-move.mp3](../../../game/audio/sfx/rabbit-move.mp3) | 11564 |
 | [game/audio/sfx/rat-feed.mp3](../../../game/audio/sfx/rat-feed.mp3) | 15524 |
 | [game/audio/sfx/reedhen.mp3](../../../game/audio/sfx/reedhen.mp3) | 31364 |

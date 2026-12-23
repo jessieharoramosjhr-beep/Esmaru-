@@ -1,0 +1,70 @@
+{
+  "label": "E S M A R U   /   22 DECEMBER 2026   •   THE VILLAGE WAKES",
+  "footer": "Current direction   /   Earlier editions follow for reference",
+  "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+  "briefs": {
+    "Esmaru-v1.10-Game-Bible.docx": {
+      "title": "The village lives through Lisuna's free time",
+      "sections": [
+        ["What Jessie approved", "While Lisuna has her free time on day two, everyone in the village used to stand frozen in place. Now people work, talk and walk around, and the places her thoughts name are true when she gets there: her mother grinding, Oren's wall, the spring, Dara's knot and Asha's door."],
+        ["Who is where", "Ralena (villager Mira Vale) kneels at a rotary quern by the house. The stone turns and you hear it until Lisuna grinds with her. Oren keeps watch at the fold wall, where Oswin is. Dara is at her door. On the kept route her ferry knot is on her door post and she works a cord. On the told route the post is bare and she watches the fold. Asha grinds by her door, and the spring is heard."],
+        ["A tense day", "Day two is tense (the open-days plan, section 4): a third of the other Keilan stay home in daylight. Everyone else keeps their day's work: querns, pots, hides, nets, the walls, the smoke at the doors. In the evening people go home."],
+        ["Still to come", "Talk of the ship between villagers, goats moved to the caves and food hidden on day two. Day three: doors shut and lookouts on the ridges."]
+      ],
+      "closing": "This page leads the Bible. The pages that follow are earlier editions; where they differ, this page governs. Sources: docs/VILLAGE-DAY.md."
+    },
+    "Esmaru-v1.10-Reference-Art-Brief.docx": {
+      "title": "The village at work on day two",
+      "sections": [
+        ["The quern", "A rotary hand quern of volcanic stone: a lower stone, a turning upper stone with a feed hole and a wooden handle. It was the household mill on pre-European Gran Canaria (docs/LISUNA.md section 2). Ralena kneels to it, with the top stone turning in time with her arms."],
+        ["Dara's post", "A driftwood post by her door. On the kept route the ferry knot is tied on it: two passes and a pull, with the tails hanging. On the told route the post is bare."],
+        ["Poses", "The village's own work poses: kneeling at the quern, net mending, stacking stone, smoking a doorway. Oren stands at the wall, watching."]
+      ]
+    },
+    "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+      "title": "Day two: the village moves around her",
+      "sections": [
+        ["Walking past", "In her free time on day two, the people around her are going about their day, not standing in rows at their doors. Walking near her mother's quern, Oren's wall, Dara's door, Asha's door or the spring shows what her thought says."],
+        ["Grinding with Mother", "Plans (D-pad down), then “Grind grain with Mother”: walk home and press Y at the door. Ralena is already at the quern. Once they have ground together, she stops."],
+        ["Who stays home", "A third of the other Keilan stay in the house in daylight. It is always the same people."]
+      ]
+    },
+    "Esmaru-v1.10-Language-Brief.pdf": {
+      "title": "The village wakes: no new words",
+      "sections": [
+        ["Lines", "No new lines. The thoughts that name these places were already written (055zzze). Ship talk between villagers is not written yet."]
+      ]
+    },
+    "Esmaru-v1.10-Music-Brief.pdf": {
+      "title": "Two places are heard",
+      "sections": [
+        ["The quern", "A field recording of a rotary quern grinding barley (“quern1.aif” by neilg, freesound, CC BY 4.0, credited in game/audio/sfx/CREDITS.md). It is heard from Ralena's and Asha's querns only while they are turning them, within about 9 m."],
+        ["The spring", "The game's small-stream recording, looped at the spring, within about 8 m."]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "Built on 22 December: the village wakes",
+      "sections": [
+        ["Why it froze", "Her act owns the frame (lisunaOpening.poll), so the main tick never ran. Also, only townTick refills pathBudget, so only three routes were ever found in her whole act."],
+        ["Module", "055zzzzp-village-day.js (HH.village16). From the open days' tick it steps the Keilan villagers within 70 m through updateEnt, on her clock, and refills the route budget. 055zzc already runs updateEnt on a fixed step and blends the drawn positions."],
+        ["Places", "isl81 work spots (011) answer with the story's spot while she is in her act. Two quiet tasks were added: watch16 and wait16. A civicWant filter keeps a third of the others home on day two. The querns and Dara's post are drawn in the act's cast (C117 queue). Nothing is saved, and nothing is left in the world."],
+        ["Tests", "PART=afternoon in tests/lisuna-cinema-play.cjs. She walks on the pad while the village runs. It checks that most people move, that Mother, Oren, Dara and Asha are at their places doing their work, that some stay home and that the spring is heard. It passes with no page errors (seed 905357006)."],
+        ["Note", "That harness renders only when it takes a screenshot, so camera globals are stale between shots."]
+      ]
+    },
+    "Esmaru-v1.10-Mainland-Peoples-Brief.pdf": {
+      "title": "The village wakes: the Keilan only",
+      "sections": [
+        ["Who moves", "Only the Keilan villagers near Lisuna are woken in her free time. The crew and the sisters keep to their own story."]
+      ]
+    },
+    "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+      "title": "22 December: the village wakes",
+      "images": [
+        ["qa/lisuna-cinema/afternoon-mother-side.png", "Ralena at the quern by the house"],
+        ["qa/lisuna-cinema/afternoon-dara.png", "Dara at her door; the ferry knot on her post"],
+        ["qa/lisuna-cinema/afternoon-oren.png", "Oren keeping watch at the fold wall"]
+      ]
+    }
+  }
+}

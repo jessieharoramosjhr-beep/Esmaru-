@@ -127,6 +127,12 @@
 | [qa/lisuna-body/6-talk.png](../../../qa/lisuna-body/6-talk.png) | 330530 |
 | [qa/lisuna-body/7-idle-grief.png](../../../qa/lisuna-body/7-idle-grief.png) | 319719 |
 | [qa/lisuna-body/9-hair-turn.png](../../../qa/lisuna-body/9-hair-turn.png) | 308458 |
+| [qa/lisuna-cinema/afternoon-asha.png](../../../qa/lisuna-cinema/afternoon-asha.png) | 812506 |
+| [qa/lisuna-cinema/afternoon-dara.png](../../../qa/lisuna-cinema/afternoon-dara.png) | 729356 |
+| [qa/lisuna-cinema/afternoon-mother-side.png](../../../qa/lisuna-cinema/afternoon-mother-side.png) | 925140 |
+| [qa/lisuna-cinema/afternoon-mother.png](../../../qa/lisuna-cinema/afternoon-mother.png) | 986233 |
+| [qa/lisuna-cinema/afternoon-oren.png](../../../qa/lisuna-cinema/afternoon-oren.png) | 984383 |
+| [qa/lisuna-cinema/afternoon-village.png](../../../qa/lisuna-cinema/afternoon-village.png) | 998023 |
 | [qa/lisuna-cinema/birthday-belly.png](../../../qa/lisuna-cinema/birthday-belly.png) | 592069 |
 | [qa/lisuna-cinema/birthday-bread.png](../../../qa/lisuna-cinema/birthday-bread.png) | 689730 |
 | [qa/lisuna-cinema/birthday-ralena.png](../../../qa/lisuna-cinema/birthday-ralena.png) | 538502 |
@@ -244,6 +250,7 @@
 | [qa/pale-bodies/1-feral-speaking-whole.png](../../../qa/pale-bodies/1-feral-speaking-whole.png) | 1394741 |
 | [qa/pale-bodies/2-after-nights.png](../../../qa/pale-bodies/2-after-nights.png) | 1362214 |
 | [qa/shoulder-step.png](../../../qa/shoulder-step.png) | 498716 |
+| [qa/sisters-ask/1-ashore.png](../../../qa/sisters-ask/1-ashore.png) | 1293427 |
 | [qa/sisters-wood/README.md](../../../qa/sisters-wood/README.md) | 1284 |
 | [qa/sisters-wood/S01.png](../../../qa/sisters-wood/S01.png) | 1161082 |
 | [qa/sisters-wood/S03.png](../../../qa/sisters-wood/S03.png) | 863670 |
@@ -258,10 +265,10 @@
 | [qa/sisters-wood/iphone-S07.png](../../../qa/sisters-wood/iphone-S07.png) | 2685111 |
 | [qa/sisters-wood/iphone-S12.png](../../../qa/sisters-wood/iphone-S12.png) | 2602746 |
 | [qa/smooth-frame/1-playing.png](../../../qa/smooth-frame/1-playing.png) | 978854 |
-| [qa/story/1-canoe-panel.png](../../../qa/story/1-canoe-panel.png) | 717818 |
-| [qa/story/2-what-we-came-for.png](../../../qa/story/2-what-we-came-for.png) | 1021045 |
-| [qa/story/4-after.png](../../../qa/story/4-after.png) | 1352825 |
-| [qa/story/5-title.png](../../../qa/story/5-title.png) | 1360344 |
+| [qa/story/1-canoe-panel.png](../../../qa/story/1-canoe-panel.png) | 549003 |
+| [qa/story/2-what-we-came-for.png](../../../qa/story/2-what-we-came-for.png) | 1154986 |
+| [qa/story/4-after.png](../../../qa/story/4-after.png) | 1313775 |
+| [qa/story/5-title.png](../../../qa/story/5-title.png) | 1364189 |
 | [qa/story/8-ford.png](../../../qa/story/8-ford.png) | 264110 |
 | [qa/supplied-bodies/1-woman-man-dressed.png](../../../qa/supplied-bodies/1-woman-man-dressed.png) | 680775 |
 | [qa/supplied-bodies/2-fat-woman-fat-man-muscular-man.png](../../../qa/supplied-bodies/2-fat-woman-fat-man-muscular-man.png) | 682441 |
@@ -282,6 +289,9 @@
 | [qa/torch/2-torch-lit.png](../../../qa/torch/2-torch-lit.png) | 1210038 |
 | [qa/torch/3-torch-raised.png](../../../qa/torch/3-torch-raised.png) | 1206797 |
 | [qa/torch/4-torch-arson.png](../../../qa/torch/4-torch-arson.png) | 1348591 |
+| [qa/who-wakes/01-who-wakes.png](../../../qa/who-wakes/01-who-wakes.png) | 463742 |
+| [qa/who-wakes/02-lisuna-awake.png](../../../qa/who-wakes/02-lisuna-awake.png) | 946584 |
+| [qa/who-wakes/03-her-evening.png](../../../qa/who-wakes/03-her-evening.png) | 853097 |
 | [qa/y-centre/1-canoe-at-centre.png](../../../qa/y-centre/1-canoe-at-centre.png) | 1434888 |
 | [qa/y-centre/2-y-opens-canoe.png](../../../qa/y-centre/2-y-opens-canoe.png) | 969194 |
 | [qa/y-centre/3-facing-shipmate.png](../../../qa/y-centre/3-facing-shipmate.png) | 1326163 |

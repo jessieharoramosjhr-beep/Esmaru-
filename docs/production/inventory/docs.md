@@ -24,7 +24,7 @@
 | [docs/ENCOUNTER-MOTION.md](../../ENCOUNTER-MOTION.md) | 4050 |
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 46518 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 48331 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34139 |
@@ -42,7 +42,7 @@
 | [docs/LISUNA-PLAN.md](../../LISUNA-PLAN.md) | 3323 |
 | [docs/LISUNA-VOICE-LINES-HANDOFF.md](../../LISUNA-VOICE-LINES-HANDOFF.md) | 1695 |
 | [docs/LISUNA.md](../../LISUNA.md) | 9414 |
-| [docs/MATEO.md](../../MATEO.md) | 21293 |
+| [docs/MATEO.md](../../MATEO.md) | 21855 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
 | [docs/PALE-BITE.md](../../PALE-BITE.md) | 15340 |
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
@@ -53,8 +53,10 @@
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
 | [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19645 |
 | [docs/TEST-CRASH.md](../../TEST-CRASH.md) | 3434 |
-| [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 18196 |
+| [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 18974 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5504 |
+| [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
+| [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 3386 |
 | [docs/WORLD-SERVICES-AND-SAVES.md](../../WORLD-SERVICES-AND-SAVES.md) | 3220 |
 | [docs/WORN-PATHS.md](../../WORN-PATHS.md) | 11274 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |

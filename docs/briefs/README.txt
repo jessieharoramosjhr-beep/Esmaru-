@@ -22,3 +22,6 @@ Six briefs open with a page on the freed version of the woods scene and the Mate
 
 22 December update (2): kill memories. Every brief now opens with a second 22 December page, "Kill memories", in front
 of the earlier 22 December pages (tools/briefs/update-2026-12-22b.json, applied with tools/briefs/lead_page.py).
+
+22 December update (3): the village wakes. Every brief now opens with a third 22 December page, "The village wakes"
+(the village lives through Lisuna's free time; tools/briefs/update-2026-12-22c.json, applied with tools/briefs/lead_page.py).
