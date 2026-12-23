@@ -6,6 +6,7 @@
 |---|---:|
 | [tools/briefs/lead_page.py](../../../tools/briefs/lead_page.py) | 8778 |
 | [tools/briefs/update-2026-12-22-sisters.json](../../../tools/briefs/update-2026-12-22-sisters.json) | 16014 |
+| [tools/briefs/update-2026-12-22-supper.json](../../../tools/briefs/update-2026-12-22-supper.json) | 3340 |
 | [tools/briefs/update-2026-12-22.json](../../../tools/briefs/update-2026-12-22.json) | 14214 |
 | [tools/briefs/update-2026-12-22b.json](../../../tools/briefs/update-2026-12-22b.json) | 7863 |
 | [tools/briefs/update-2026-12-22c.json](../../../tools/briefs/update-2026-12-22c.json) | 6046 |

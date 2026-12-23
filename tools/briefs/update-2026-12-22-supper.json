@@ -1,0 +1,75 @@
+{
+ "label": "E S M A R U   /   22 DECEMBER 2026   •   A PLACE AT SUPPER",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "A Place at Supper: the voices",
+   "sections": [
+    [
+     "The table is family",
+     "Jessie, 22 December: “They are all very close because they survived together, they are family despite not being related.” Ivo calls Ralena by her true name out loud, and that is on purpose."
+    ],
+    [
+     "The script",
+     "Lisuna's birthday supper is written up as a playable script with every recording named under its line. The scene and its English are unchanged. The Keilan and the acting direction are new."
+    ],
+    [
+     "What Lisuna hears",
+     "In Keilan, “He left us” ends in -tha, “I saw it myself.” Lisuna hears that he walked away. The player knows what Ralena saw."
+    ],
+    [
+     "Still to do",
+     "The 57 recordings are in the game's folders and are not hooked up."
+    ]
+   ],
+   "closing": "Script and recordings: docs/scripts/lisuna/day-01/a-place-at-supper/."
+  },
+  "Esmaru-v1.10-Language-Brief.pdf": {
+   "title": "A Place at Supper: Keilan",
+   "sections": [
+    [
+     "The whole table speaks",
+     "Lisuna, Ralena, Asha, Ivo and Dara speak Keilan at the birthday supper. The English is the caption. The spoken lines use this brief's grammar; every line is listed with its word-for-word sense in the script."
+    ],
+    [
+     "New words made for the scene",
+     "kesamolu, a piece. mavisel, the end of a loaf. mavathi, a crumb. romatami, a knot. veeltami, a thread. nutekatu, the wrist (neck of the hand). nutekosvu, the elbow (where the arm breaks). nutehula, to wave (hand call). vumonsel, to smile (the edge of a laugh). lumikitha, a footprint. elaveesa, a spring (the water's door). kosunute, a branch (a tree's hand). vikakaavi, a birthday."
+    ],
+    [
+     "New roots",
+     "theiru, fast. thilu, to twist. temulo, to be stuck."
+    ],
+    [
+     "Status",
+     "Jessie asked for new words where Keilan had none. They pass the sound rules and match nothing in the game's lists. They have not been checked against real languages and are not in the game's dictionary until Jessie says so."
+    ],
+    [
+     "No he or she",
+     "“That smile is his” does not say whose, so Lisuna's “Hain?” (Whose?) is a real question."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "A Place at Supper: 57 takes",
+   "sections": [
+    [
+     "Where they are",
+     "game/audio/voice/: lisuna (lisuna_supper_01 to 20), ralena-ptsd (ralena_supper_01 to 12 and ralena_breath_after_01), asha (10), ivo (7), dara (7). As supplied, 44.1 kHz mono MP3."
+    ],
+    [
+     "Not wired",
+     "No code changed. The table is 055zzzk, the crisp edge and two knocks are the start of 055zzz6. say() is the one door for the table's lines."
+    ],
+    [
+     "Watch for",
+     "Ivo 02 and Asha 03 run into the next cue. Sixteen takes outlast their caption. The breath after the memory needs the clock held. Skip, pause and close must stop the voice."
+    ],
+    [
+     "Read first",
+     "docs/scripts/lisuna/day-01/a-place-at-supper/README.md."
+    ]
+   ]
+  }
+ }
+}

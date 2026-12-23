@@ -4,6 +4,10 @@
 
 | Path | Bytes |
 |---|---:|
+| [docs/scripts/lisuna/day-01/a-place-at-supper/Esmaru_A_Place_at_Supper_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-place-at-supper/Esmaru_A_Place_at_Supper_Playable_Scene_and_Voice_Lines.docx) | 440384 |
+| [docs/scripts/lisuna/day-01/a-place-at-supper/README.md](../../scripts/lisuna/day-01/a-place-at-supper/README.md) | 6634 |
+| [docs/scripts/lisuna/day-01/a-place-at-supper/dialogue.md](../../scripts/lisuna/day-01/a-place-at-supper/dialogue.md) | 16376 |
+| [docs/scripts/lisuna/day-01/a-place-at-supper/elevenlabs.md](../../scripts/lisuna/day-01/a-place-at-supper/elevenlabs.md) | 27464 |
 | [docs/scripts/lisuna/day-01/the-second-knock/elevenlabs.md](../../scripts/lisuna/day-01/the-second-knock/elevenlabs.md) | 5395 |
 | [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/Esmaru_The_Sisters_Free_on_Paper_Playable_Scene_and_Codex_Brief.docx](../../scripts/lisuna/day-02/the-sisters-free-on-paper/Esmaru_The_Sisters_Free_on_Paper_Playable_Scene_and_Codex_Brief.docx) | 2887753 |
 | [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/README.md](../../scripts/lisuna/day-02/the-sisters-free-on-paper/README.md) | 3137 |

@@ -53,14 +53,14 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   under the pause, and the score (a plain audio element) played on under it; the pad had no focus in Settings inside the act (it now starts on Story; Done, the main button, is at
   the foot of the panel).
 
-## The birthday supper's voices, 22 Dec: FILES COMING IN, NOT WIRED
-- In: Lisuna, 20 takes (`game/audio/voice/lisuna/lisuna_supper_01..20.mp3`, notes in its CREDITS.md). Ralena, 13 takes
-  (`game/audio/voice/ralena-ptsd/ralena_supper_01..12.mp3` and `ralena_breath_after_01.mp3`, notes in its README.md).
-  Asha, 10 takes (`game/audio/voice/asha/asha_supper_01..10.mp3`, notes in its CREDITS.md; take 03 needs the next cue moved).
-  Ivo, 7 takes (`game/audio/voice/ivo/ivo_supper_01..07.mp3`, notes in its CREDITS.md; take 02 needs the next cue moved).
-- To come from Jessie: Dara 7. All in Keilan.
-- No code changed; the supper (055zzzk, 055zzz6) still shows captions only. Suggested: wire it once everyone is in, so nobody
-  at the table is silent beside a voiced speaker. Each folder's notes say which captions to hold longer.
+## The birthday supper's voices, 22 Dec: ALL RECORDED, NOT WIRED, READY FOR AN AGENT
+- Start here: `docs/scripts/lisuna/day-01/a-place-at-supper/README.md`. It has the script, a sheet matching all 57 takes to
+  their lines, and what to watch for when hooking them up. Jessie asked for this to be left to another agent.
+- Takes: Lisuna 20, Ralena 13, Asha 10, Ivo 7, Dara 7, in their folders under `game/audio/voice/`, as supplied.
+- No code changed, so no game tests were run. Checked: every file matches what Jessie sent, every link resolves, lengths and
+  loudness measured. Nobody has listened to them in the scene yet.
+- Next: wire `say()` in 055zzzk and the first scenes of 055zzz6, then run the supper tests named in the README.
+- Waiting on Jessie: five takes flagged for a listen, and whether the 16 new Keilan words go into `tools/keilan`.
 
 ## The hands, 23 Dec: BUILT, regression run still to do
 - Branches `claude/gallant-lovelace-8ewby0` and `gameplay/first-light-landing`. Everything about them: `docs/HANDS.md`.

@@ -44,3 +44,7 @@ with tools/briefs/lead_page.py).
 and the mission pause" (Settings → Story replays Lisuna's missions in a hidden seventh world; her act gets a pause with
 Restart checkpoint and, after three tries, Skip checkpoint; tools/briefs/update-2026-12-23f.json). Update (5),
 tools/briefs/update-2026-12-23e.json (Two Steps Out and the hands), is written but not yet applied to the briefs.
+
+22 December, A Place at Supper • script and 57 recordings, not hooked up
+Three briefs open with a page on the birthday supper's voices: Game Bible, Language and Development Notes. The others are
+untouched, as nothing in them changed. Made from tools/briefs/update-2026-12-22-supper.json.

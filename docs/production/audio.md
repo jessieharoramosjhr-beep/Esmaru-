@@ -6,6 +6,7 @@
 
 - [game/audio/voice/alvaro](../../game/audio/voice/alvaro)
 - [game/audio/voice/asha](../../game/audio/voice/asha)
+- [game/audio/voice/dara](../../game/audio/voice/dara)
 - [game/audio/voice/ivo](../../game/audio/voice/ivo)
 - [game/audio/voice/lisuna](../../game/audio/voice/lisuna)
 - [game/audio/voice/ralena-ptsd](../../game/audio/voice/ralena-ptsd)

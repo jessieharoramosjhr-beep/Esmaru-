@@ -69,10 +69,10 @@
 | [qa/caves/3-spring-in-the-pool.png](../../../qa/caves/3-spring-in-the-pool.png) | 1195328 |
 | [qa/craft/pole-horn.png](../../../qa/craft/pole-horn.png) | 93386 |
 | [qa/craft/pole-tips-horn-iron.png](../../../qa/craft/pole-tips-horn-iron.png) | 33920 |
-| [qa/dev-tools/1-panel-story.png](../../../qa/dev-tools/1-panel-story.png) | 590271 |
-| [qa/dev-tools/2-typed-coordinates.png](../../../qa/dev-tools/2-typed-coordinates.png) | 1583082 |
-| [qa/dev-tools/3-cave-chamber.png](../../../qa/dev-tools/3-cave-chamber.png) | 438901 |
-| [qa/dev-tools/4-map-crosshair.png](../../../qa/dev-tools/4-map-crosshair.png) | 1301771 |
+| [qa/dev-tools/1-panel-story.png](../../../qa/dev-tools/1-panel-story.png) | 461500 |
+| [qa/dev-tools/2-typed-coordinates.png](../../../qa/dev-tools/2-typed-coordinates.png) | 1503135 |
+| [qa/dev-tools/3-cave-chamber.png](../../../qa/dev-tools/3-cave-chamber.png) | 445637 |
+| [qa/dev-tools/4-map-crosshair.png](../../../qa/dev-tools/4-map-crosshair.png) | 1113407 |
 | [qa/dev-tools/4b-world-report.png](../../../qa/dev-tools/4b-world-report.png) | 733307 |
 | [qa/dev-tools/5-after-jump.png](../../../qa/dev-tools/5-after-jump.png) | 1268495 |
 | [qa/dragon-tree/1-from-the-vale.png](../../../qa/dragon-tree/1-from-the-vale.png) | 1286180 |
@@ -213,7 +213,7 @@
 | [qa/lisuna-cinema/open-watch.png](../../../qa/lisuna-cinema/open-watch.png) | 468555 |
 | [qa/lisuna-cinema/quiet-card.png](../../../qa/lisuna-cinema/quiet-card.png) | 472878 |
 | [qa/lisuna-cinema/quiet-morning.png](../../../qa/lisuna-cinema/quiet-morning.png) | 497005 |
-| [qa/lisuna-cinema/skip-back.png](../../../qa/lisuna-cinema/skip-back.png) | 667645 |
+| [qa/lisuna-cinema/skip-back.png](../../../qa/lisuna-cinema/skip-back.png) | 715882 |
 | [qa/lisuna-cinema/sway-blown.png](../../../qa/lisuna-cinema/sway-blown.png) | 1027705 |
 | [qa/lisuna-cinema/sway-rush.png](../../../qa/lisuna-cinema/sway-rush.png) | 944839 |
 | [qa/lisuna-cinema/wave-eyes.png](../../../qa/lisuna-cinema/wave-eyes.png) | 874090 |

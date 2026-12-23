@@ -14,11 +14,9 @@ with `lisuna_hurt_severe_01` until this exists.
 
 No words: the waking thoughts are still Claude's placeholders, captions only, until Jessie approves or replaces them.
 
-## 2. Ralena at the birthday supper (055zzzk): ALL IN, 22 Dec
-Jessie recorded them in Keilan, not English, with five more than were asked for (twelve lines and the breath). They are in
-`game/audio/voice/ralena-ptsd/`; words, meanings and timing are in its README. Not wired yet. Asha's ten and Ivo's
-seven are in too (`game/audio/voice/asha/`, `game/audio/voice/ivo/`). Still to come for the same supper: Dara (7), also in
-Keilan.
+## 2. The birthday supper (055zzzk): ALL IN, 22 Dec
+Jessie recorded the whole table in Keilan: Lisuna 20, Ralena 13, Asha 10, Ivo 7, Dara 7. The script, the sheet that matches
+each take to its line, and the notes for hooking them up are in `docs/scripts/lisuna/day-01/a-place-at-supper/`. Not wired.
 
 ## 3. Eaten alive, the short set (EAT16, docs/EAT16-VOICE-LINES.md)
 Six Keilan agony lines written from the Language Brief canon; prompts, meanings and sources are in that doc under "The
