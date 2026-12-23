@@ -4,6 +4,32 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## The supper voices and Ralena's hearth hum, 23 Dec (task #60): BUILT
+- Branch `gameplay/first-light-landing`. Jessie, 23 Dec: "read the README in docs/scripts/lisuna/day-01/a-place-at-supper
+  and hook up the voices." All 57 takes play at A Place at Supper and after the table.
+- New module `055zzzzy-supper-voices.js` (HH.supperVoice16). The README's twelve points, how each was done, research and
+  gaps: `docs/SUPPER-VOICES.md`. Small hooks (each commented with 055zzzzy):
+  - `055zzzk-birthday.js`: `say()` holds the caption for the take; `step()` calls `tick(time)` and `hold(dt)` (the
+    breath after the memory); a scripted line now waits for the one before it (`who===-1`, except the question, so the
+    clock pinned at 215 can't deadlock); `stage()` sets each guest's jaw from `jaw(i)`; `close()`/`finishMeal()` stop;
+    `trace()` adds `until` and `voice`.
+  - `055zzz6-lisuna-night.js`: `scene()` calls `scene(text)` (a quoted line plays with its page); choices with a quoted
+    answer are wrapped to call `pick(label)` (pad, tap or key); `exit()` stops.
+  - Lisuna's cues move 14 to 16 s and 62 to 62.5 s by editing `HH.birthday16.script` at load.
+  - The 16 supper Keilan words go into `KEILAN72.lexicon` and `LEX72` at load (tier 2).
+- Ralena's hearth hum (055zzzzv): Jessie's two new takes of her at 50, `game/audio/voice/ralena-ptsd/14-ralena-hearth-hum.mp3`
+  (7.3 s) and `-b.mp3` (12.4 s), play one after the other in place of `08-ralena-hum` x3 (the fallback). `B.takes` in the
+  trace says how many played. `docs/BITE-NIGHT.md`, the folder README and `docs/VOICE-LINES-WANTED.md` §5 updated.
+- Tests: `tests/supper-voices.cjs` (new, PART=voices in lisuna-cinema-play.cjs, `ISLAND_SEED=905357006`): PASS, no page
+  errors. Ivo heard in his take with his mouth moving (jaw 0.3-0.4); captions held for the take; Lisuna waits for Ivo's
+  take (16 s cue); pressing A over Dara fades her and Ralena answers (jaw 0.8-1.2); a hidden tab stops the voice and it
+  resumes mid-take; nothing plays in the memory; back at the table the clock holds 2.8 s for the breath, then "Enough,
+  Lisuna."; "He left us."; "Ena, inu." on Y; after the table Ralena 09, Lisuna 15, Ralena 10, Lisuna 17; the 16 words
+  are in LEX72; at most 12 buffers. Shots `qa/lisuna-cinema/voices-*.png` viewed. `tests/supper-controller.cjs` (node,
+  no voices): PASS. In the harness a frame can take 2-3 s (it paints on request), so the test allows for that.
+- Not done: Ralena 09/10 after the table drive no mouth (those pages do not show her face up close); Lisuna 17/18 play as
+  the chase starts rather than before it.
+
 ## Story replay and the mission pause, 23 Dec (tasks #58 and #59): BUILT
 - Branch `gameplay/first-light-landing`. Jessie, 23 Dec: Settings → Story lists the chapters and missions so any can be
   replayed "for fun (it won't give them new stats…) but also to test the missions easier"; and in a mission the pause

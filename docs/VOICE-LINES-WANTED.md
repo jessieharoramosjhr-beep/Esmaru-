@@ -45,9 +45,8 @@ would replace it.
 | `game/audio/voice/lisuna/lisuna_breath_dizzy_01.mp3` | [standing up too fast, light-headed and hungry, a weak unsteady breath] mm… hhh… |
 
 ## 5. Ralena humming at the hearth, at 50 (055zzzzv, docs/BITE-NIGHT.md)
-On the second night after the bite, Lisuna wakes to her mother humming at the hearth. For now it is young Ralena's take
-from her memory (`08-ralena-hum`, about 32). A take of Ralena at 50, the same tune, would replace it (and could serve at
-the supper too, the `14-ralena-supper-hum` the folder's README lists).
+**Received 23 Dec 2026 and in the game** (two takes: `14-ralena-hearth-hum.mp3` and `14-ralena-hearth-hum-b.mp3`,
+played one after the other at the hearth in 055zzzzv). Nothing more is needed here.
 
 | File | Text to paste |
 |---|---|

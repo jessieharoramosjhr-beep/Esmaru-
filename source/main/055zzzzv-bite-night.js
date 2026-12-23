@@ -9,7 +9,7 @@
        (the teeth closing) again, slower each time. Through her eyes; over her shoulder for the worst second so the arm
        reads; from outside when she is further gone (bands 2-3, KILLMEM16's rule).
      - She wakes in the dark. At home, Ralena (villager "Mira Vale") is at the hearth with her back to her, feeding the
-       embers and humming (game/audio/voice/ralena-ptsd/08-ralena-hum.mp3). The sound and the colour of the world come
+       embers and humming (game/audio/voice/ralena-ptsd/14-ralena-hearth-hum.mp3 and -b, Jessie's takes of her at 50). The sound and the colour of the world come
        back with the hum, and Lisuna sleeps again: the broken night costs focus 12. Away from home nobody is awake and
        there is no fire: she sits up until first light and it costs focus 25 (KILLMEM16's own scale, by band).
      - One dream a night: that night the bite comes instead of a kill. KILLMEM16 dreams the kill on a later night.
@@ -26,7 +26,10 @@
 HH.biteNight16=(()=>{
   const B={on:true,dreams:0,woke:'',cost:0,home:-1,who:'',piece:'',view:'',seg:-1,segs:0,band:-1,screams:0,hums:0,
     lifted:0,phase:'',err:''};
+  // Ralena at 50 humming at the hearth: Jessie's two takes (23 Dec), one after the other. Her young hum from the memory
+  // (08, about 32), three times over, stays as the fallback if they cannot load. The takes are about 4 dB louder than 08.
   const HUM='audio/voice/ralena-ptsd/08-ralena-hum.mp3',FIRE='audio/amb/fire.mp3';
+  const HUMS=['audio/voice/ralena-ptsd/14-ralena-hearth-hum.mp3','audio/voice/ralena-ptsd/14-ralena-hearth-hum-b.mp3'];
   // The sound she made at the bite (055zzzc bitten(): scream_agony for her arm, scream_terror for Asha's), past the muffle.
   const SCREAM={lisuna:'audio/voice/lisuna/lisuna_scream_agony_01.mp3',asha:'audio/voice/lisuna/lisuna_scream_terror_01.mp3'};
   const NIGHT=.8667,DUSK=.642,EYE=1.39,HOME=12,HUM_GAP=1.4;   // NIGHT: 02:00 on the act's clock (phaseOf, 001)
@@ -62,6 +65,18 @@ HH.biteNight16=(()=>{
       const g=AC.createGain();g.gain.value=S.volume*vol;g.connect(master);
       const out={g,srcs:[]},t0=AC.currentTime+.05;
       for(let i=0;i<times;i++){const s=AC.createBufferSource();s.buffer=b;s.loop=!!loop;s.connect(g);s.start(t0+i*(b.duration+gap));out.srcs.push(s)}
+      return out;
+    }catch(_){return null}
+  }
+  // Her hum: the takes in turn, with a breath between them.
+  function hum(vol,gap){
+    try{
+      const list=HUMS.map(u=>bufs[u]).filter(Boolean);
+      if(!list.length)return voice(HUM,vol,3,gap);
+      if(!S.volume||typeof AC==='undefined'||!AC||AC.state==='closed'||typeof master==='undefined'||!master)return null;
+      const g=AC.createGain();g.gain.value=S.volume*vol*.62;g.connect(master);
+      const out={g,srcs:[],takes:list.length};let t=AC.currentTime+.05;
+      for(const b of list){const s=AC.createBufferSource();s.buffer=b;s.connect(g);s.start(t);out.srcs.push(s);t+=b.duration+gap}
       return out;
     }catch(_){return null}
   }
@@ -113,7 +128,7 @@ HH.biteNight16=(()=>{
     const y0=f+Math.PI,yawH=c117Yaw(H.x-O.x,H.z-O.z),dy=((yawH-y0)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;
     cur={ctx,p,back,path,sto,L,who,band,home,f,u,v,sx,sz,ms,osw,hid,segs,dy,si:0,t:0,end:-1,phase:'dream',screamed:false,
       hid2:[],fireM:null,hum:null,fire:null,humT:0,left:false};
-    K.load(SCREAM[who]);K.load(K.CRY.wake);load(HUM);load(FIRE);
+    K.load(SCREAM[who]);K.load(K.CRY.wake);load(HUM);for(const u of HUMS)load(u);load(FIRE);
     document.body.classList.add('mem16on');
     ctx.island.setStage(draw,DUSK);
     ctx.scene('Asleep','Lisuna','','fear',[]);
@@ -230,7 +245,7 @@ HH.biteNight16=(()=>{
       // A breath of the muffled dark, then the hum, and the world comes back with it.
       c.humT=setTimeout(()=>{
         if(cur!==c||c.left)return;
-        c.hum=voice(HUM,.62,3,HUM_GAP);c.fire=voice(FIRE,.2,1,0,true);if(c.hum)B.hums++;
+        c.hum=hum(.62,HUM_GAP);B.takes=c.hum?.takes||0;c.fire=voice(FIRE,.2,1,0,true);if(c.hum)B.hums++;
         K.lift(2.2);B.lifted=1;soften();K.edges(.18,2400);
       },1200);
     }else{K.muffle(false);K.drain(1,true);K.edges(.42,600)}

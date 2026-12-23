@@ -4,12 +4,14 @@
 [Dialogue and voice sheet](dialogue.md) · [Lines for making a take again](elevenlabs.md) ·
 [The staging](../../../../LISUNA-FIRST-NIGHT.md) · [Ralena's memory](../../../../plans/RALENA-FLASHBACK.md)
 
-**The scene is built. Its voices are recorded but not hooked up.** Jessie, 22 December: "Don't hook it up, just put all the
-voice lines along the script, that way another agent can do it."
+**The voices are hooked up (23 December).** Jessie, 23 Dec: "read the README ... and hook up the voices." The code is
+`source/main/055zzzzy-supper-voices.js` (`HH.supperVoice16`); how each point below was done is in
+[docs/SUPPER-VOICES.md](../../../../SUPPER-VOICES.md). The test is `tests/supper-voices.cjs` (virtual Xbox pad).
+(Before that, 22 Dec: "Don't hook it up, just put all the voice lines along the script, that way another agent can do it.")
 
 Lisuna's eighteenth birthday supper, her first day. Played as Lisuna. The code is `source/main/055zzzk-birthday.js` (the
 table) and the start of `source/main/055zzz6-lisuna-night.js` (the crisp edge, two knocks). The game shows English captions
-and nobody speaks, except Ralena's memory and her whisper, which already play.
+and everyone at the table now speaks in their own recorded take, in Keilan, with the English as the caption.
 
 ## The voices
 

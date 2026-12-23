@@ -1,0 +1,64 @@
+{
+ "label": "E S M A R U   /   23 DECEMBER 2026   •   THE SUPPER VOICES",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The supper voices",
+   "sections": [
+    ["What Jessie asked", "Hook up the voices of A Place at Supper, Lisuna's eighteenth birthday supper, as the scene's README sets out."],
+    ["Everyone at the table speaks", "Lisuna, Ralena, Asha, Ivo and Dara now say every line in their own recorded take, 57 in all, in Keilan. The English stays as the caption, and each caption stays up for as long as the take."],
+    ["The room listens", "A line waits for the one before it to be said. When Lisuna talks to someone across a line, that line fades and they answer her. Each voice comes from its seat and moves as she turns her head."],
+    ["After the memory", "Back at the table, Ralena breathes, and the room waits for her before she says \"Enough, Lisuna.\""],
+    ["After the table", "Ralena's \"I saved you the other end.\" (only after the kind answer), Lisuna's two answers, Ralena's \"Lisuna. Who's out there?\" after the two knocks, and Lisuna's last word as she goes."],
+    ["Her hum at the hearth", "The night after the bite, Ralena hums at the hearth in Jessie's two new takes of her at fifty, in place of her young hum from the memory."]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The supper voices",
+   "sections": [
+    ["Mouths", "At supper each guest's mouth follows their own voice, from the same loudness track as Ralena's memory, a tenth of a second ahead. Lisuna is the camera and has no mouth. No new art."]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The supper voices",
+   "sections": [
+    ["On the pad", "Nothing new to press. Y on a face still talks to them; it now fades the line being said and they answer in their own voice. Holding Y to skip the supper or the memory stops the voices with it, and the replay pause holds them where they are."]
+   ]
+  },
+  "Esmaru-v1.10-Language-Brief.pdf": {
+   "title": "The supper voices",
+   "sections": [
+    ["Keilan at the table", "The family speaks Keilan at supper, with the English as the caption. The sixteen words made for the supper and approved by Jessie on 22 December are now in the game's dictionary, so they can be heard and learned like the rest: kesamolu, mavisel, mavathi, romatami, veeltami, nutekatu, nutekosvu, nutehula, vumonsel, lumikitha, elaveesa, kosunute, vikakaavi, theiru, thilu and temulo."]
+   ]
+  },
+  "Esmaru-v1.10-Music-Brief.pdf": {
+   "title": "The supper voices",
+   "sections": [
+    ["Sound", "Voices are levelled part way toward one loudness, so the quiet lines Jessie recorded stay quiet. Each is panned to the speaker's seat. The silence after Lisuna's question stays silent. Ralena's hearth hum, the night after the bite, is now her two takes at fifty."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The supper voices",
+   "sections": [
+    ["Module", "source/main/055zzzzy-supper-voices.js (HH.supperVoice16), with small hooks in 055zzzk (say, step, stage, close) and 055zzz6 (scene, choices, exit). Takes keyed by the English line; at most 12 decoded at once."],
+    ["Docs and test", "docs/SUPPER-VOICES.md (the README's twelve points and the research); tests/supper-voices.cjs on the virtual Xbox pad, shots in qa/lisuna-cinema/voices-*.png."],
+    ["Save", "Nothing new is saved."]
+   ]
+  },
+  "Esmaru-v1.10-Mainland-Peoples-Brief.pdf": {
+   "title": "The supper voices",
+   "sections": [
+    ["Castilians", "No change: the supper is the family alone, in Keilan."]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "The supper voices",
+   "images": [
+    ["qa/lisuna-cinema/voices-ivo.png", "Dara says \"Lisuna. Open your hand.\" in her own voice, in Keilan, with the English as the caption"],
+    ["qa/lisuna-cinema/voices-breath.png", "Back from the memory: the room waits while Ralena breathes"],
+    ["qa/lisuna-cinema/voices-after.png", "After the table: \"I saved you the other end.\""]
+   ]
+  }
+ }
+}

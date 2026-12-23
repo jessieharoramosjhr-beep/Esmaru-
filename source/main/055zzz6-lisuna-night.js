@@ -81,10 +81,14 @@ HH.firstNight=(()=>{
     function scene(title,speaker,text,mood,options){
       liveBeat=null;
       const spoken=text.match(/^“([^”]+)/)?.[1];
-      island.scene(title,speaker,spoken?Math.min(6,spoken.length*.062):0,mood);
+      // A recorded line after the table plays with its page (055zzzzy); the speaker talks for as long as the take.
+      const take=HH.supperVoice16?.scene(text)||0;
+      island.scene(title,speaker,spoken?Math.max(Math.min(6,spoken.length*.062),take):0,mood);
       // The score follows the scene's mood (055zzzzj, SCORE16).
       if(typeof SCORE16!=='undefined')SCORE16.scene(title,speaker,mood);
       el('h2').textContent=title;el('small').textContent=speaker;el('p').textContent=text;
+      // A quoted answer is said aloud as it is chosen, by tap, key or pad (055zzzzy).
+      if(HH.supperVoice16&&options.some(o=>o[0].includes('“')))options=options.map(([label,fn])=>[label,()=>{HH.supperVoice16.pick(label);fn()}]);
       el('.pace').replaceChildren();walk=null;choices=options;
       const nav=el('nav');nav.replaceChildren();
       for(const [label,fn] of options){
@@ -98,7 +102,7 @@ HH.firstNight=(()=>{
       hit();clearTimeout(timer);timer=setTimeout(hit,340);
     }
     function exit(){
-      closed=true;stopSupperClock();meal?.close();island.close();clearTimeout(timer);score.pause();if(typeof SCORE16!=='undefined')SCORE16.close();wrap.remove();
+      closed=true;stopSupperClock();meal?.close();HH.supperVoice16?.stop();island.close();clearTimeout(timer);score.pause();if(typeof SCORE16!=='undefined')SCORE16.close();wrap.remove();
     }
     function supper(){
       const sharp=story.supperReply16==='sharp',quiet=story.supperReply16==='silent';

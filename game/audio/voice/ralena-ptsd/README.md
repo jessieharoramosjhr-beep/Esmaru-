@@ -29,8 +29,11 @@ Audio is unchanged from the upload (44.1 kHz mono MP3, 128 kbps).
 | `13-avela-laugh.mp3` | Avela | Warm opening | 3.55 s |
 | `ralena_supper_whisper.mp3` | Ralena (50) | "Veiso si." (Because of you.) after "He left us.", bitter: fought to the end | 1.88 s |
 | `ralena_supper_whisper_soft.mp3` | Ralena (50) | The same, guilty: gave in early | 3.00 s |
+| `14-ralena-hearth-hum.mp3` | Ralena (50) | The night after the bite, humming at the hearth (055zzzzv), first | 7.31 s |
+| `14-ralena-hearth-hum-b.mp3` | Ralena (50) | The same, second take, played after the first | 12.36 s |
 
-Still to record (optional): `14-ralena-supper-hum.mp3`, Ralena at 50 humming the warm-opening tune at supper.
+Both hearth hums were recorded by Jessie on 23 Dec 2026 (ElevenLabs, Ralena's voice at 50: "a tired woman of fifty,
+humming softly to herself late at night by a fire, lips closed, slow and gentle, no words").
 
 ## The birthday supper (22 Dec, 055zzzk and the start of 055zzz6)
 
