@@ -28,12 +28,15 @@ function tideHigh1125() { return TIDE1125.mean + TIDE1125.spring; }
    The ground slopes down to the sea inside the last blocks of land, so there is always some of it to cover. It was only drawn
    at the highest tides, and the rest of the time the sea stopped in a straight line at the edge of a block (fix, 23 Dec) */
 const TIDESHEET1125 = { m: null, key: '' };
+/* the same light and foam at every corner as open water in the sun */
+function plain1125(x, z) { for (let i = 0; i < 4; i++) { const q = seaCorner16(x + (i & 1), SEA, z + (i >> 1)); if (q[0] !== 1 || q[1] !== 0 || q[2] !== 1) return false; } return true; }
 function tideSheet1125(drawM) { const H = TIDE1125; if (!H.tidal) return; const m = H.maskNow ? H.maskNow() : null; if (!m) return;
   const key = H.maskVer + ':' + H.maskT; if (TIDESHEET1125.key !== key) { TIDESHEET1125.key = key;
     const y = SEA + .88, uv = tileUV(T.water), u = (uv[0] + uv[2]) / 2, v = (uv[1] + uv[3]) / 2, V = [], I = [];
     for (let z = 0; z < SZ; z++) for (let x = 0; x < SX; x++) { if (!m[x + z * SX]) continue; const b = get(x, SEA, z); if (b === WATER) continue; /* open water already has its surface */
-      let x1 = x + 1; while (x1 < SX && m[x1 + z * SX] && get(x1, SEA, z) !== WATER) x1++; /* one strip per run */
-      const k = V.length / 8; for (const [px, pz] of [[x, z + 1], [x1, z + 1], [x1, z], [x, z]]) V.push(px, y, pz, u, v, 1, 0, 1); I.push(k, k + 1, k + 2, k, k + 2, k + 3); x = x1 - 1; }
+      let x1 = x + 1; if (plain1125(x, z)) while (x1 < SX && m[x1 + z * SX] && get(x1, SEA, z) !== WATER && plain1125(x1, z)) x1++; /* one strip per run of open, unshaded water */
+      const k = V.length / 8, f = [0, 0, 0, 0]; let c = 0; for (const [px, pz] of [[x, z + 1], [x1, z + 1], [x1, z], [x, z]]) { const q = seaCorner16(px, SEA, pz); V.push(px, y, pz, u, v, q[0], q[1], q[2]); f[c++] = q[2]; }
+      if (f[0] !== f[2] && f[1] === f[3]) I.push(k + 1, k + 2, k + 3, k + 1, k + 3, k); else I.push(k, k + 1, k + 2, k, k + 2, k + 3); x = x1 - 1; }
     TIDESHEET1125.m = upload(TIDESHEET1125.m, V, I); }
   if (TIDESHEET1125.m) drawM(TIDESHEET1125.m); }
 (function () {

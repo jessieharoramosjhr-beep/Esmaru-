@@ -47,7 +47,7 @@ const HUNGER16 = (() => {
     const ffmN = s.W * (1 - s.pavg) * hk * (1 + ((d.baseFit ?? d.fit ?? .4) - .4) * .35), ffm = ffmN * (1 + ((d.fit ?? .4) - (d.baseFit ?? d.fit ?? .4)) * .35);
     const p = pctOf(d, d.fat ?? .35), fm = ffm * p / (1 - p);
     b = d.bm16 = { fm: +fm.toFixed(2), ffm: +ffm.toFixed(2), ffmN: +ffmN.toFixed(2), wh: +(ffmN / (1 - s.pavg)).toFixed(2), low: keep ? keep.low : 1, burn: keep ? keep.burn : 0 };
-    if ((d.starve1 || 0) > 0) { b.ffm = Math.max(b.ffmN * .5, b.ffm * (1 - d.starve1 * .25)); b.fm = Math.max(.6, b.fm * (1 - d.starve1 * .6)); } /* a starved save comes back starved */
+    if (!keep && (d.starve1 || 0) > 0) { b.ffm = Math.max(b.ffmN * .5, b.ffm * (1 - d.starve1 * .25)); b.fm = Math.max(.6, b.fm * (1 - d.starve1 * .6)); } /* a starved save comes back starved; a body already weighed is not starved twice */
     d._s16 = [d.fat ?? .35, d.fit ?? .4]; return b;
   }
   api.bm = bm;
@@ -58,7 +58,9 @@ const HUNGER16 = (() => {
   function sync(d) {
     /* lean that comes with stored fat (about a quarter of a gain, Forbes) is not muscle: muscle is lean above what the fat carries */
     const b = bm(d), p = b.fm / (b.fm + b.ffm), s0 = SX[sexOfD(d)], fmN = b.ffmN * s0.pavg / (1 - s0.pavg), r = (b.ffm - .3 * Math.max(0, b.fm - fmN)) / b.ffmN, r2 = q(d);
-    const fat = fatOf(d, p), fit = clamp(r >= 1 ? .4 + (r - 1) / .25 * .6 : .4 + (r - 1) / .15 * .4, 0, 1), st = +clamp((.95 - r2) / .33, 0, 1).toFixed(3);
+    /* bm() reads muscle from the person's own build (baseFit), so it is written back from there too. It used to be written back from an average
+       person's .4, and the next reading took a tenth of a strong villager's weight for muscle they had never lost */
+    const own = d.baseFit ?? .4, fat = fatOf(d, p), fit = clamp(own + (r - 1) * (r >= 1 ? 2.4 : 8 / 3), 0, 1), st = +clamp((.95 - r2) / .33, 0, 1).toFixed(3);
     const was = [Math.round((d.fat ?? .35) * 20), Math.round((d.fit ?? .4) * 20), Math.round((d.starve1 || 0) * 20)];
     d.fat = +Math.min(1, fat).toFixed(4); d.fit = +fit.toFixed(4); if (st > 0) d.starve1 = st; else delete d.starve1;
     if (r2 < b.low) b.low = +r2.toFixed(3);

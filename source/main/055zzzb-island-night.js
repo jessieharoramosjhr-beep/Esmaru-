@@ -509,7 +509,7 @@ HH.islandNight=(()=>{
       route=o.route||o.via&&via16(from,o.via,dest)||walkableLeg([{x:from.x,y:from.y,z:from.z},...link,{x:dest.x,y:dest.y,z:dest.z}]);
       end=route.length-1;progress=0;stop=id;custom=null;
       chapter=o.chapter||'';
-      trail={actor:o.actor,pace:o.pace,goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,held:o.held,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95};
+      trail={actor:o.actor,pace:o.pace,goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,held:o.held,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95,climb:o.climb};
       document.body.classList.add('pursuit16');mode='chase';sound();controls(true);
       if(!o.founder){FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18}
       if(o.from)place(from);else{furthest=0;stuck=0}
@@ -579,7 +579,12 @@ HH.islandNight=(()=>{
       }
       if(trail?.pace<1){inp.mx*=trail.pace;inp.mz*=trail.pace;P.sprint=false}
       if(trail?.freeze){P.vx=P.vz=0;P.sprint=false;inp.jump=false}
-      else for(let left=dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
+      else{
+        for(let left=dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
+        // Out of the water: the game does this after its own step (041, 054k), which her acts never reach. A swimmer pushed
+        // at a shelf just under the surface and stayed there (pad run, 23 Dec). trail.climb: how high a ledge she may take.
+        if(typeof sc3Tick==='function'&&(SC3.on||SW119.swim)){SC3.max=trail?.climb;try{sc3Tick(Math.min(dt,.1))}finally{SC3.max=null}}
+      }
       // If forward movement cannot clear a procedural obstruction, offer a local step
       // past it. Never advance the objective, skip a cutscene, or snap the player unasked.
       const recover=!trail?.wood&&(b[3]||held.has('KeyE'));

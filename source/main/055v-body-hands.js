@@ -238,7 +238,7 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
     if (!B.on || !r || !r.v || r.stride !== 16 || !r.D || r.bhands1216) return;
     const D = r.D, V = r.v, n = r.n, O = rig97Origins(D), K = D.H / 1.75;
     const isHand = b => b === 19 || b === 21 || (b >= 26 && b <= 55);
-    const keep = new Uint8Array(n).fill(1), side = [[], []], arm = [[0, 0, 0, 0], [0, 0, 0, 0]];
+    const keep = new Uint8Array(n).fill(1), arm = [[0, 0, 0, 0], [0, 0, 0, 0]];
     const col = [[0, 0, 0, 0], [0, 0, 0, 0]], mcs = [new Map(), new Map()];
     for (let i = 0; i < n; i++) {
       const o = i * 16, b = Math.floor(V[o + 9] + .02);
@@ -246,36 +246,58 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
       const s = (b === 20 || b === 21 || b >= 41) ? 1 : 0, Oh = O[s ? 21 : 19], ob = O[b];
       const y = V[o + 1] + ob[1];
       if (isHand(b) || y < Oh[1] + .006 * K) keep[i] = 2;
-      /* the wrist band: what the new palm has to cover */
-      if (!isHand(b) && y > Oh[1] + .004 * K && y < Oh[1] + .030 * K) { side[s].push([V[o] + ob[0] - Oh[0], V[o + 2] + ob[2] - Oh[2]]); const c = arm[s]; c[0] += V[o + 6]; c[1] += V[o + 7]; c[2] += V[o + 8]; c[3]++; }
       if (isHand(b) && y < Oh[1] - .02 * K) { const c = col[s]; c[0] += V[o + 6]; c[1] += V[o + 7]; c[2] += V[o + 8]; c[3]++; const m = mcs[s]; m.set(V[o + 12], (m.get(V[o + 12]) || 0) + 1); }
     }
     if (!col[0][3] || !col[1][3]) return; /* no hands on this mesh (a gloved or partial body): leave it alone */
-    /* the wrists: centre and half sizes of the band of forearm just above the cut */
-    const WR = side.map((P, s) => { if (P.length < 7) return { cx: 0, cz: 0, rx: .019 * K, rz: .026 * K }; let mx = 0, mz = 0; for (const q of P) { mx += q[0]; mz += q[1]; } mx /= P.length; mz /= P.length; let ax = 0, az = 0; for (const q of P) { ax = Math.max(ax, Math.abs(q[0] - mx)); az = Math.max(az, Math.abs(q[1] - mz)); }
-      return { cx: clamp((s ? -1 : 1) * mx, -.01 * K, .01 * K), cz: clamp(mz, -.01 * K, .01 * K), rx: clamp(ax, .013 * K, .028 * K), rz: clamp(az, .018 * K, .036 * K) }; });
+    /* The wrists. These arms have few points: often no ring at all between the palm and a hand's length up the forearm, and the
+       arm's middle there lies more than a centimetre to the thumb's side of the joint. So the arm's surface is cut across just
+       above the joint to find that middle, the forearm is brought over the joint a little at a time from the elbow down, and it
+       ends at a wrist of the right size. Real ones measure about 154 mm round for women and 176 mm for men (docs/HANDS.md). */
+    const S = scales(D), sex = B.sexOf(dn), big = sex === 'm' ? 1.22 : 1.15, sideOf = b => b === 20 || b === 21 || b === 6 || (b >= 41 && b <= 55) ? 1 : b === 18 || b === 19 || b === 4 || (b >= 26 && b <= 40) ? 0 : -1;
+    const wr0 = () => ({ cx: 0, cz: 0, rx: .0185 * K * S.t * big / 1.04, rz: .026 * K * S.w * big / 1.04 }), WR = [wr0(), wr0()], SKIN = [0, 0], MID = [[0, 0], [0, 0]], SLEEVE = [false, false];
+    for (let s = 0; s < 2; s++) {
+      const Oh = O[s ? 21 : 19], lv = Oh[1] + .014 * K, box = [[9, -9, 9, -9, 0], [9, -9, 9, -9, 0]]; let cloth = 0, best = -1; for (const [k, v] of mcs[s]) if (v > best) { best = v; SKIN[s] = k; }
+      for (let t = 0; t + 2 < n; t += 3) for (let k = 0; k < 3; k++) {
+        const i = (t + k) * 16, bi = Math.floor(V[i + 9] + .02); if (sideOf(bi) !== s) continue;
+        const yi = V[i + 1] + O[bi][1], skin = V[i + 12] === SKIN[s];
+        if (skin && !isHand(bi) && yi < Oh[1] + .1 * K) { const c = arm[s]; c[0] += V[i + 6]; c[1] += V[i + 7]; c[2] += V[i + 8]; c[3]++; }
+        if (!skin && yi > Oh[1] + .07 * K && yi < Oh[1] + .17 * K) cloth++;
+        const j = (t + (k + 1) % 3) * 16, bj = Math.floor(V[j + 9] + .02); if (sideOf(bj) !== s) continue;
+        const yj = V[j + 1] + O[bj][1]; if ((yi > lv) === (yj > lv)) continue;
+        const f = (lv - yi) / (yj - yi), x = (V[i] + O[bi][0]) * (1 - f) + (V[j] + O[bj][0]) * f - Oh[0], z = (V[i + 2] + O[bi][2]) * (1 - f) + (V[j + 2] + O[bj][2]) * f - Oh[2];
+        for (const g of skin ? box : [box[1]]) { g[0] = Math.min(g[0], x); g[1] = Math.max(g[1], x); g[2] = Math.min(g[2], z); g[3] = Math.max(g[3], z); g[4]++; }
+      }
+      SLEEVE[s] = cloth > 5 && box[1][4] - box[0][4] > 11; /* cloth round the wrist and up the arm: not a bracelet */
+      const g = SLEEVE[s] || box[0][4] < 12 ? box[1] : box[0]; if (g[4] > 5) MID[s] = [clamp((g[0] + g[1]) / 2, -.02 * K, .02 * K), clamp((g[2] + g[3]) / 2, -.02 * K, .02 * K)];
+    }
     /* every triangle of the old hand goes (no draw call uses a range inside a body mesh: they all draw 0..n). One that crosses the cut
        is drawn in to the wrist, just inside the new hand, and bends with it: the arm used to end in a torn edge there */
     const outV = [], SH = B.foreShare(.006); let cut = 0;
     for (let t = 0; t + 2 < n; t += 3) {
       const low = (keep[t] === 2) + (keep[t + 1] === 2) + (keep[t + 2] === 2);
       if (low === 3) { cut++; continue; }
+      { const b = sideOf(Math.floor(V[t * 16 + 9] + .02)); if (b >= 0 && SLEEVE[b] && V[t * 16 + 12] === SKIN[b]) { cut++; continue; } } /* scraps of bare arm inside a sleeve poked out of it */
       for (let i = t; i < t + 3; i++) {
-        const j = i * 16; if (keep[i] !== 2) { for (let q = 0; q < 16; q++) outV.push(V[j + q]); continue; }
-        const b = Math.floor(V[j + 9] + .02), s = b === 20 || b === 21 || b >= 41 ? 1 : 0, h = s ? 21 : 19, w = WR[s], mx = s ? -w.cx : w.cx, dx = V[j] + O[b][0] - O[h][0] - mx, dz = V[j + 2] + O[b][2] - O[h][2] - w.cz, k = Math.min(1, .93 / (Math.hypot(dx / w.rx, dz / w.rz) || 1));
-        outV.push(mx + dx * k, .006 * K, w.cz + dz * k); for (let q = 3; q < 9; q++) outV.push(V[j + q]); outV.push(h, h - 1, SH, V[j + 12], O[h][0] - O[h - 1][0], O[h][1] - O[h - 1][1], O[h][2] - O[h - 1][2]);
+        const j = i * 16, b = Math.floor(V[j + 9] + .02), s = sideOf(b), h = s ? 21 : 19;
+        if (s < 0) { for (let q = 0; q < 16; q++) outV.push(V[j + q]); continue; }
+        const w = WR[s], skin = V[j + 12] === SKIN[s], y = V[j + 1] + O[b][1] - O[h][1], over = 1 - sm(0, .2 * K, y);
+        let dx = V[j] + O[b][0] - O[h][0] - MID[s][0] * over, dz = V[j + 2] + O[b][2] - O[h][2] - MID[s][1] * over; const r = Math.hypot(dx / w.rx, dz / w.rz) || 1;
+        if (keep[i] !== 2) { /* close to the hand an arm is no wider than its wrist, or the heel of the old palm would stand out over it */
+          const most = 1.02 + .5 * sm(.006 * K, .055 * K, y) + (skin ? 0 : .16); if (y < .055 * K && r > most) { dx *= most / r; dz *= most / r; }
+          outV.push(dx + O[h][0] - O[b][0], V[j + 1], dz + O[h][2] - O[b][2]); for (let q = 3; q < 16; q++) outV.push(V[j + q]); continue; }
+        const k = (skin ? .97 : 1.17) / r; /* bare skin ends just inside the new hand; a sleeve ends around it, as a cuff */
+        outV.push(dx * k, .006 * K, dz * k); for (let q = 3; q < 9; q++) outV.push(V[j + q]); outV.push(h, h - 1, SH, V[j + 12], O[h][0] - O[h - 1][0], O[h][1] - O[h - 1][1], O[h][2] - O[h - 1][2]);
       }
     }
     /* a kept vertex blended toward a finger bone keeps only its own bone, or the new fingers would drag it */
     for (let o = 0; o < outV.length; o += 16) { const b2 = Math.floor(outV[o + 10] + .02); if (b2 >= 26 && b2 <= 55 && outV[o + 11] > 0) { outV[o + 10] = Math.floor(outV[o + 9] + .02); outV[o + 11] = 0; } }
     const N = (HU.res || 1) >= 1.2 ? 8 : (HU.res || 1) >= .8 ? 6 : 5;
     for (let s = 0; s < 2; s++) {
-      const c = col[s], sk = [c[0] / c[3], c[1] / c[3], c[2] / c[3]], T = tones(sk);
-      let mc = 0, best = -1; for (const [k, v] of mcs[s]) if (v > best) { best = v; mc = k; }
+      const c = col[s], sk = [c[0] / c[3], c[1] / c[3], c[2] / c[3]], T = tones(sk), mc = SKIN[s];
       const wr = WR[s], a = arm[s]; wr.col = a[3] ? [a[0] / a[3], a[1] / a[3], a[2] / a[3]] : sk;
-      if (!sculpted(outV, O, D, s, T, mc, wr, N, B.sexOf(dn))) buildHand(outV, O, D, s, T, mc, wr, N);
+      if (!sculpted(outV, O, D, s, T, mc, wr, N, sex)) buildHand(outV, O, D, s, T, mc, wr, N);
     }
-    r.v = new Float32Array(outV); r.n = outV.length / 16; r.bhands1216 = { cut, n0: n, n: r.n }; B.built++; B.info = r.bhands1216; B.n0 = (B.n0 || 0) + n; B.n1 = (B.n1 || 0) + r.n;
+    r.v = new Float32Array(outV); r.n = outV.length / 16; r.bhands1216 = { cut, n0: n, n: r.n, wr: WR }; B.built++; B.info = r.bhands1216; B.n0 = (B.n0 || 0) + n; B.n1 = (B.n1 || 0) + r.n;
   }
   HH.on('buildHuman:filter', function (r, dn, age, ok) { try { rebuild(r, dn); } catch (e) { fail(e); } return r; }, { id: 'buildHuman@bodyhands1216', owner: 'claudeA', order: 950000 });
 

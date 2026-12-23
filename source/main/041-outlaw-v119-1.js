@@ -441,7 +441,7 @@ function sc3Tick(dt) {
   if (!solidAt(ax, fy, az) && !solidAt(ax, fy + 1, az)) { SC3.push = 0; return; } /* nothing in the way */
   SC3.push += dt; if (SC3.push < .22) return;
   const top = sc3Ledge(ax, az, fy), surf = (typeof SW119 !== 'undefined' && SW119.surf != null) ? SW119.surf : SEA + 1;
-  if (top != null && top - surf <= 2.6 && top - P.y <= 3.8) { const bx = ax + .5 - dx * .05, bz = az + .5 - dz * .05; if (coll(bx, top + .02, bz, P.hw, P.h)) return;
+  if (top != null && top - surf <= (SC3.max ?? 2.6) && top - P.y <= 3.8) { const bx = ax + .5 - dx * .05, bz = az + .5 - dz * .05; if (coll(bx, top + .02, bz, P.hw, P.h)) return;
     const hgt = Math.max(.3, top - P.y); SC3.on = { t: 0, dur: .3 + hgt * .32, a: [P.x, P.y, P.z], b: [bx, top + .02, bz] }; SC3.push = 0;
     if (!isCreative()) P.stam = Math.max(0, P.stam - 4 - hgt * 3); try { sw119Sfx('haul'); } catch (_) {} return; }
   if (SC3.push > 1.4 && SW119 && SW119.swim && performance.now() > SC3.hintT) { SC3.hintT = performance.now() + 25000; SC3.fail++;

@@ -20,19 +20,19 @@ const T=setTimeout(()=>{console.log('TIMEOUT');process.exit(2);},900000);
  const shot=async name=>{await frames(3);await page.screenshot({path:path.join(OUT,name+'.png'),timeout:120000}).catch(e=>console.log('   (screenshot skipped: '+e.message.split('\n')[0]+')'));};
  const pass=m=>console.log('PASS '+m);
 
- await page.goto(`http://localhost:${server.address().port}/index.html`,{timeout:120000});await page.waitForFunction(()=>window.__fix111&&/First Light/.test(document.body.innerText),null,{timeout:120000});
- await choose('First Light');await page.waitForFunction(()=>__fix111.ev('running'),null,{timeout:120000});for(let i=0;i<5;i++)await button(1);await ev(`closePanel();paused=inMenu=false;S.cine84=false;timeFrozen=true;`);
+ await page.goto(`http://localhost:${server.address().port}/index.html`,{timeout:120000});await page.waitForFunction(()=>window.__fix111&&!document.getElementById('boot110')&&/The Story|First Light/.test(document.body.innerText),null,{timeout:120000});
+ // the Story opens with Lisuna's film (B skips it), then asks about the sisters
+ await choose('The Story');await page.waitForSelector('#secondKnock',{state:'attached',timeout:60000});await page.waitForTimeout(2500);for(let i=0;i<20&&!await page.$('#screen [data-own16]');i++){await button(1);await page.waitForTimeout(1200);}
+ await choose('No');await page.waitForFunction(()=>window.__fix111&&__fix111.ev('running'),null,{timeout:120000});for(let i=0;i<5;i++)await button(1);await ev(`closePanel();paused=inMenu=false;S.cine84=false;timeFrozen=true;`);
  await page.waitForFunction(()=>window.ALVARO_MESH?.outfitReady||window.ALVARO_MESH?.outfitError,null,{timeout:120000});assert.equal(await ev(`ALVARO_MESH.outfitError`),null);
  await page.waitForFunction(()=>__fix111.ev(`law.outfit==='alvaroMedieval1'`),null,{timeout:30000});
  assert.deepEqual(await ev(`({o:law.outfit,w:law.wardrobe.includes('alvaroMedieval1'),hat:ALVARO_WEAR.state().hat,cast:playerDNA().castId})`),{o:'alvaroMedieval1',w:true,hat:true,cast:'pc.founder'});pass('a new First Light founder wears the medieval outfit with the cap on');
 
- if(!await ev(`thirdPerson63()`)){await button(9);await choose('Switch to third person');}for(let i=0;i<3;i++)await button(1);await ev(`closePanel();paused=inMenu=false;`);
- let d=await ev(`({o:ALVARO_MESH.outfitDraws,h:ALVARO_MESH.hatDraws})`);await frames(20);let d2=await ev(`({o:ALVARO_MESH.outfitDraws,h:ALVARO_MESH.hatDraws,nat:ALVARO_MESH.clothingVertices||0})`);
- assert.ok(d2.o>d.o&&d2.h>d.h,'outfit and cap drawn in third person '+JSON.stringify([d,d2]));pass('outfit and cap are drawn on his body in third person');
- // the cloth spring: walking forward swings the coat skirt (sway uniform non-zero while moving)
- await page.evaluate(()=>__xbox.axes[1]=-.8);await frames(30);const sw=await ev(`(()=>{const p=ALVARO_MESH.meta&&huProg();const v=gl.getUniform(p.p,p.uSw);return Math.hypot(v[0],v[1],v[2]);})()`);await page.evaluate(()=>__xbox.axes[1]=0);
- assert.ok(sw>.001,'clothing spring moves while walking '+sw);pass('the clothing spring drives the outfit while walking ('+sw.toFixed(4)+')');
- await shot('1-third-person');
+ // the game is played at eye level (130e660), so his body is drawn in scenes and reflections: here, walking, the way a scene draws him
+ await ev(`closePanel();paused=inMenu=false;`);
+ const scene=JSON.parse(await ev(`(()=>{const a=[ALVARO_MESH.outfitDraws,ALVARO_MESH.hatDraws],sk=skyState();while(gl.getError());let sw=0;for(let i=0;i<40;i++){drawHumanMesh(playerDNA(),FAM.age,FAM.dna.wear||'everyday',null,P.x,P.y,P.z-2-i*.05,0,i*.35,1,1+i/30,{},{vp:mVP,sc:sk.sc,lvl:1,amb:.5,sunF:1,bl:0,fogNear:50,fogFar:100,fogCol:[0,0,0],a:1});const p=huProg(),v=gl.getUniform(p.p,p.uSw||p.u.uSw);if(v)sw=Math.max(sw,Math.hypot(v[0],v[1],v[2]))}return JSON.stringify({o:ALVARO_MESH.outfitDraws-a[0],h:ALVARO_MESH.hatDraws-a[1],e:gl.getError(),sw})})()`));
+ console.log('scene',JSON.stringify(scene));assert.ok(scene.o>0&&scene.h>0&&!scene.e,'outfit and cap drawn on his body '+JSON.stringify(scene));pass('outfit and cap are drawn on his body');
+ assert.ok(scene.sw>.001,'clothing spring moves while walking '+scene.sw);pass('the clothing spring drives the outfit while walking ('+scene.sw.toFixed(4)+')');
 
  // place him on a river bank (fixture), then the game's guide, Y, and the action menu
  assert.equal(await ev(`ALVARO_WEAR.state().guided`),true);pass('the guide was shown when he first reached water (the landing beach)');await ev(`ALVARO_WEAR.state().guided=false`);
@@ -63,7 +63,7 @@ const T=setTimeout(()=>{console.log('TIMEOUT');process.exit(2);},900000);
  for(let i=0;i<ti;i++)await button(12);await button(0);assert.equal(await ev(`law.outfit`),'alvaroMedieval1');pass('older wardrobe items are offered and worn ('+list.join(', ')+')');
  await button(2);assert.equal(await ev(`ALVARO_WEAR.state().hat`),false);
  await button(1);assert.equal(await ev(`ALVARO_WEAR.active`),false);assert.equal(await ev(`cv.style.transform`),'');pass('Xbox B leaves the water');
- await ev(`closePanel();paused=inMenu=false;`);await frames(10);await shot('6-third-person-no-cap');
+ await ev(`closePanel();paused=inMenu=false;`);await frames(10);
 
  // river bathing still puts the outfit back on
  if(await ev(`RIVER_BATH.canStart()`)){await ev(`RIVER_BATH.begin()`);assert.equal(await ev(`law.outfit`),'bathRiver1');await ev(`RIVER_BATH.end(true)`);assert.equal(await ev(`law.outfit`),'alvaroMedieval1');pass('a river bath restores the medieval outfit');}

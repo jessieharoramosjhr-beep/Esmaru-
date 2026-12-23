@@ -520,6 +520,11 @@ const UVC=[[0,1],[1,1],[1,0],[0,0]];
 /* does this corner of the water touch land? The foam runs from the corners on the shore and fades out to sea. It used to be
    painted block by block, so the shallows were pale squares with hard edges (fix, 23 Dec) */
 function shoreAt16(cx,y,cz){for(let x=cx-1;x<=cx;x++)for(let z=cz-1;z<=cz;z++){const a=get(x,y,z),b=get(x,y+1,z);if((a&&a!==WATER)||(b&&b!==WATER))return true}return false}
+/* light, lamplight and foam at a corner of the sea's surface. The chunks' water and the tide's sheet (055j) both ask here,
+   so the sea is one surface: each had its own light, foam and tile colour, and the seam between them showed as hard-edged panes */
+const SEAC16=new Float32Array(3);
+function seaCorner16(cx,y,cz){let s=0,l=0,n=0;for(let x=cx-1;x<=cx;x++)for(let z=cz-1;z<=cz;z++){const a=get(x,y+1,z);if(a&&a!==WATER&&!B[a].trans)continue;n++;s+=sunFrac(x,y+1,z);if(inB(x,y+1,z))l+=blight[IDX(x,y+1,z)]}
+  SEAC16[0]=n?s/n:1;SEAC16[1]=n?l/(n*10):0;SEAC16[2]=shoreAt16(cx,y,cz)?3:1;return SEAC16}
 const AOF=[.5,.68,.84,1];
 const aoOpq=(x,y,z)=>{if(!inB(x,y,z))return 0;const b=world[IDX(x,y,z)];return b&&B[b].ao?1:0};
 function aoAt(x,y,z,F,c){
@@ -554,12 +559,16 @@ function meshChunk(c){
     if(b===WATER){
       for(let f=0;f<6;f++){const F=FACES[f];const nx=x+F.n[0],ny=y+F.n[1],nz=z+F.n[2];if(ny<0)continue;const nb=get(nx,ny,nz);
         if(nb===WATER)continue;if(nb&&!B[nb].trans)continue;if(nx<0||nz<0||nx>=SX||nz>=SZ)continue;
+        /* the tide's sheet (055j) carries the sea on over low ground: the cut side of the last block showed through it as dark hard-edged panes */
+        if(!nb&&F.n[1]===0&&y===SEA&&groundY(nx,nz)<SEA)continue;
         const above=get(x,y+1,z)===WATER;const top=above?1:.88,open=F.n[1]===1&&!above;
         const sf=sunFrac(nx,ny,nz),bl=inB(nx,ny,nz)?blight[IDX(nx,ny,nz)]/10:0;
-        const uv=tileUV(T.water);
+        const uv=tileUV(T.water),sea=open&&y===SEA,um=(uv[0]+uv[2])/2,vm=(uv[1]+uv[3])/2;let f0=0,f1=0,f2=0;
         for(let k=0;k<4;k++){const q=F.c[k];const py=q[1]?top:0;
-          WV.push(x+q[0],y+py,z+q[2],UVC[k][0]?uv[2]:uv[0],UVC[k][1]?uv[3]:uv[1],sf,bl,F.s+(open&&shoreAt16(x+q[0],y,z+q[2])?2:0))}
-        WI.push(wn,wn+1,wn+2,wn,wn+2,wn+3);wn+=4}
+          if(sea){const c=seaCorner16(x+q[0],y,z+q[2]);if(k===0)f0=c[2];else if(k===1)f1=c[2];else if(k===2)f2=c[2];else if(f1===c[2])f1=0;WV.push(x+q[0],y+py,z+q[2],um,vm,c[0],c[1],c[2])}
+          else WV.push(x+q[0],y+py,z+q[2],UVC[k][0]?uv[2]:uv[0],UVC[k][1]?uv[3]:uv[1],sf,bl,F.s+(open&&shoreAt16(x+q[0],y,z+q[2])?2:0))}
+        /* one odd corner: cut the square so that corner has its own triangle, or a crease crosses the water */
+        if(sea&&f0!==f2&&!f1)WI.push(wn+1,wn+2,wn+3,wn+1,wn+3,wn);else WI.push(wn,wn+1,wn+2,wn,wn+2,wn+3);wn+=4}
       continue}
     for(let f=0;f<6;f++){const F=FACES[f];const nx=x+F.n[0],ny=y+F.n[1],nz=z+F.n[2];if(ny<0)continue;
       const nb=get(nx,ny,nz);if(nb&&!(skinCells&&skinCells.has(IDX(nx,ny,nz)))){const nd=B[nb];if(!(nd.trans&&nb!==b)&&!treeTrunkCells.has(IDX(nx,ny,nz))&&!saplingCellSet.has(IDX(nx,ny,nz)))continue}

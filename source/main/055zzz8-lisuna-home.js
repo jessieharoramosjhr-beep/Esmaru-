@@ -87,6 +87,11 @@ const LISUNA_HOME = (() => {
     spawnBeside(findV(MOTHER));
   }
   const hook = id => ({ id: 'lisuna-home/' + id, owner: 'codex', order: 180280 });
+  /* in a scene she is always herself. With no resident of that name in the Valle (an old save, or she has died) the cast
+     drew a stranger from random DNA in her place */
+  let own = null;
+  HH.on('c117Dna:filter', (r, who) => who === NAME && !(r && r.e) ? { dna: own || (own = castDNA112(ID, 'f')), age: 18 } : r,
+    { id: 'lisuna-home/cast', owner: 'codex', order: 1195, stage: 'c117Dna#playfix1194' });
   HH.on('tick:after', keepHome, hook('tick'));
   HH.on('extSave:filter', d => { d.lisunaHome16 = findV(NAME) ? 'home' : 'gone'; return d; }, hook('save'));
   HH.on('extLoad:after', d => { try { ensure(d); } catch (e) { console.error('Lisuna home', e); } }, hook('load'));

@@ -1,4 +1,4 @@
-/* Álvaro keeps his supplied body in third person (055ztb). First Light on the virtual Xbox controller:
+/* Álvaro keeps his supplied body (055ztb), in scenes and reflections; play itself is at eye level. First Light on the virtual Xbox controller:
    a founder loaded unmarked (as saves from before 11 Dec are) is marked again and drawn with the supplied mesh;
    an heir is never marked. Screenshots: qa/alvaro-body/. Run: node tests/alvaro-body.cjs */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1';   /* 1x pixels: SwiftShader renders 2x at about one frame a second */ process.argv[2] = 'First Light';
@@ -22,7 +22,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await page.screenshot({ path: path.join(OUT, '1-old-save-before.png'), timeout: 120000 }).catch(e => console.log('   (screenshot skipped: ' + e.message.split('\n')[0] + ')'));
   await G(`(FAM.trueName112=FAM.__tn,1)`); for (let i = 0; i < 15; i++) { await page.waitForTimeout(1000); if (await G('FAM.dna.castId') === 'pc.founder') break; } await page.waitForTimeout(500);
   s = await st(); ok(s.cast === 'pc.founder' && s.mesh, 'repair marks him again (within a second of running frames) ' + JSON.stringify(s) + ' ' + await G('JSON.stringify([ALVARO_KEEP.why,ALVARO_KEEP.checks,ALVARO_KEEP.last,FAM.trueName112,FAM.castId112])'));
-  const d0 = s.draws; await page.waitForTimeout(5000); s = await st(); ok(s.draws > d0, 'supplied mesh is being drawn in third person (' + d0 + ' -> ' + s.draws + ')');
+  /* the game is played at eye level since 130e660, so his body is only drawn in scenes and reflections: draw him once, the way a scene does */
+  const drew = await G(`(() => { const d0 = ALVARO_MESH.draws, sk = skyState(); while (gl.getError()); drawHumanMesh(playerDNA(), FAM.age, FAM.dna.wear || 'everyday', null, P.x, P.y, P.z - 2, 0, 0, 0, 1, {}, { vp: mVP, sc: sk.sc, lvl: 1, amb: .5, sunF: 1, bl: 0, fogNear: 50, fogFar: 100, fogCol: [0, 0, 0], a: 1 }); return JSON.stringify([ALVARO_MESH.draws - d0, gl.getError()]); })()`);
+  ok(drew === '[1,0]', 'his supplied body draws in a scene without a fault ' + drew);
   await clear(); await page.waitForTimeout(1200); await page.screenshot({ path: path.join(OUT, '2-old-save-after.png'), timeout: 120000 }).catch(e => console.log('   (screenshot skipped: ' + e.message.split('\n')[0] + ')'));
   /* the load path */
   ok(await G(`(delete FAM.dna.castId,ALVARO_KEEP.keep('load'))`) === true, 'load hook marks an unmarked founder');

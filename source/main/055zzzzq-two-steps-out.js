@@ -251,7 +251,13 @@ HH.twoSteps16=(()=>{
 
   // The last trees before the houses, where Soren waits: level, and no boulder, bush or trunk where anyone sits or stands
   // (012's ground cover is drawn, not built, so `dry` doesn't know about it). Kept, so every evening is the same place.
-  const clear=(q,r)=>{try{if(plant106(q.x,c117Gy(q.x,q.z)+.3,q.z,r))return false}catch(_){}for(const t of treeCanopies)if(!t.felled&&hypot(t.x-q.x,t.z-q.z)<.8+r)return false;return true};
+  // Nobody bumps into a fern, so plant106 leaves them out. But a person sitting in one is hidden by it.
+  function ferny(q,r){
+    if(typeof SC82==='undefined')return false;const a=floor(q.x)>>3,b=floor(q.z)>>3;
+    for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const g=SC82.grid.get((a+i)*4096+b+j);if(g)for(const it of g.items)if(it.k==='fern'&&it.ok!==false&&hypot(it.x-q.x,it.z-q.z)<r+.6*it.s)return true}
+    return false;
+  }
+  const clear=(q,r,trunk=.8)=>{try{if(ferny(q,r*.6)||plant106(q.x,c117Gy(q.x,q.z)+.3,q.z,r))return false}catch(_){}for(const t of treeCanopies)if(!t.felled&&hypot(t.x-q.x,t.z-q.z)<trunk+r)return false;return true};
   const LAST={key:'',q:null};
   function lastTrees(L,dry){
     const e=L.edge||L.gate,key=e.x+','+e.z+','+L.start.x;if(LAST.key===key&&LAST.q)return LAST.q;
@@ -259,7 +265,7 @@ HH.twoSteps16=(()=>{
     for(let r=0;r<=9&&!best;r+=1)for(let i=0;i<(r?12:1);i++){
       const b=i*PI/6,c=dry(e.x+sin(b)*r,e.z+cos(b)*r);if(!c)continue;
       const a=yaw(c,L.start)+PI,out={x:c.x-sin(a)*1.9,z:c.z-cos(a)*1.9},by={x:c.x+cos(a),z:c.z-sin(a)},y=c117Gy(c.x,c.z);
-      if(abs(c117Gy(out.x,out.z)-y)>.45||abs(c117Gy(by.x,by.z)-y)>.35||!dry(out.x,out.z)||!clear(c,.6)||!clear(out,.75)||!clear(by,.5))continue;
+      if(abs(c117Gy(out.x,out.z)-y)>.45||abs(c117Gy(by.x,by.z)-y)>.35||!dry(out.x,out.z)||!clear(c,.6)||!clear(out,.75)||!clear(by,.5)||!clear({x:(c.x+out.x)/2,z:(c.z+out.z)/2},.6))continue;
       if(lisunaLensRoom(out.x,y+1.4,out.z)<.7||lisunaGrowthBetween(out.x,y+1.4,out.z,c.x,y+.7,c.z)||lisunaGrowthBetween(out.x,y+1.2,out.z,by.x,y+.7,by.z))continue;   // nothing hanging between her eyes and him
       best=c;break}
     LAST.key=key;return LAST.q=best||e;
@@ -357,7 +363,15 @@ HH.twoSteps16=(()=>{
     }
     // ---------- drawing ----------
     const MOON=[.5,.66,1],WARM=[1,.5,.16],FLAME=[1,.86,.6],lens={x:0,y:0,z:0};
-    function cast(who,a,name){const c=c117Cast(who,a.x,a.y,a.z,a.yaw,a.pose,{k:a.k,talk:talking===name,anim:a.anim,mvf:a.pose?0:a.mvf,spd:a.pose?0:a.mvf*1.7});return c}
+    // On the way they walk close, and the player can walk into them. Nobody is drawn inside her eyes: nearer than an arm's
+    // length, a walker is drawn to her own side of the path instead, a little more the closer she is.
+    const near={x:0,y:0,z:0},ARM=.95;
+    function room(a,side){
+      const x=(a.x-P.x)/ARM,z=(a.z-P.z)/ARM,d=hypot(x,z);if(d>=1)return a;
+      const w=(1-d)*1.4*side,vx=x+cos(P.yaw)*w,vz=z-sin(P.yaw)*w,r=ARM*(.85+.15*d)/max(hypot(vx,vz),.01);
+      near.x=P.x+vx*r;near.z=P.z+vz*r;near.y=c117Gy(near.x,near.z);return near;
+    }
+    function cast(who,a,name){const q=beat==='bar16'?room(a,name==='Tavi'?1:-1):a,c=c117Cast(who,q.x,q.y,q.z,a.yaw,a.pose,{k:a.k,talk:talking===name,anim:a.anim,mvf:a.pose?0:a.mvf,spd:a.pose?0:a.mvf*1.7});return c}
     function draw(H){
       const t=clock;
       c117Light(P.x+1.1,P.y+3.2,P.z+.8,8,MOON,.74,false);
@@ -728,7 +742,7 @@ HH.twoSteps16=(()=>{
       set(id);
       const q=id==='bar16'?T:id==='left16'?homeward.find(p=>dist(p,S)>10.5)||homeward[1]:foot(S.x+u.x*1.5,S.z+u.z*1.5)||homeward[1];
       if(resume!==id||id==='bar16'&&!R.started){R.started=1;ctx.checkpoint(id)}
-      ctx.travel('steps16',E,{from:{x:q.x,y:max(q.y,SEA+.02),z:q.z},route:id==='bar16'?whole:homeward,chapter:'LISUNA · THE GOAT CLIFFS',goal:'',hint:'',tod:.862,noPin:true,free:true,reach:2.6,
+      ctx.travel('steps16',E,{from:{x:q.x,y:max(q.y,SEA+.02),z:q.z},route:id==='bar16'?whole:homeward,chapter:'LISUNA · THE GOAT CLIFFS',goal:'',hint:'',tod:.862,noPin:true,free:true,reach:2.6,climb:.35,
         actor:self,cast:draw,tick,hold:()=>beat==='bar16'||beat==='stone16'||beat==='choice16'||beat==='carry16'&&(!!ground||waking<3)||beat==='left16'&&!over
       },r=>{
         if(r==='taken')return R.carriedTavi?fail('I put her down. They were on the rock before I could lift her again.','carry16'):fail(R.left?'I went back down. They were already on the rock.':'I stood there too long. They were on the rock before I moved.','choice16');
@@ -793,6 +807,10 @@ HH.twoSteps16=(()=>{
     if(resume==='home16')home();else walk(LEGS.has(resume)?resume:'bar16');
   }
   function settings16(){return S}
+  // The sisters are not stock villagers. The passers-by's small talk gave Hesa "Your goat was in my cabbages!" on landing
+  // day (pad run, 23 Dec), and newborns and heirs could be given either name.
+  if(typeof convStart==='function'){const old=convStart;convStart=function(a,b){for(const e of [a,b])if(HH.two1125?.rec?.(e)?.two1125)return;return old.apply(this,arguments)}}
+  if(typeof ST115_ISLAND_NAMES!=='undefined')for(const [n,o] of [['Tavi','Taya'],['Hesa','Ilen']]){const i=ST115_ISLAND_NAMES.indexOf(n);if(i>=0)ST115_ISLAND_NAMES[i]=o}
   return {owns:leg=>LEGS.has(leg),first:'bar16',due,play,locate,sisters,held,fresh,lookout,lastTrees,clear,
     waits:()=>{try{return held()&&!CAMP70.twoSteps16&&HH.whoWakes16.possible()}catch(_){return false}},   // the family's try is this night, not 055l's
     voice:{box:voiceBox,note,CALL,BEAT},stats:()=>({...STATS}),state:()=>live?.state?.()||null,fast:n=>live?.fast?.(n),

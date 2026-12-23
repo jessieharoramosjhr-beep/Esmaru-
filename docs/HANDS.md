@@ -54,6 +54,13 @@ playing as Mateo or male heir".
 - Villagers' hands hung from a joint about 3 cm below their real wrist, which made the wrist long and heavy. `bodyDims` now ends
   the forearm at the wrist, so ropes, bracelets and held things moved up with it.
 - Lisuna's joint moved up 4 cm. Mateo's moved to the narrowest part of his mesh.
+- Villagers' arms have few points near the wrist, and the arm's middle there sits more than a centimetre off the joint. On some men
+  that left a step where arm and hand met. The forearm is now brought over the joint, a little at a time from the elbow down, and
+  ends at a wrist of the right size: 1.22 times Jessie's for men and 1.15 for women, before each person's own build.
+  - [S, extract] US Army measurements put the middle value at about 176 mm round for men and 154 mm for women (a
+    [hand-size table](https://madegooddesigns.com/tools/hand-size-chart/) made from the public ANSUR II data; the official
+    [report](https://apps.dtic.mil/sti/tr/pdf/ADA611869.pdf) was not opened). [G] Soldiers today stand in for islanders of the 1400s.
+- A sleeve ends around the hand, as a cuff. It used to end inside it, and skin showed through in a jagged edge.
 
 ## Tests
 - `tests/hands.cjs` (about a minute): the character lab. `PART=pad`: first person on the virtual Xbox controller. Pictures: `qa/hands/`.

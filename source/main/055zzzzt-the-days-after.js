@@ -143,7 +143,7 @@ HH.stepsAfter16=(()=>{
   // ---------- Tavi in the island's own day: the shade, and later her work ----------
   const taviEnt=()=>{const T=rec();return T?.carried?person('Tavi')||person(T.names.tavi):null};
   function places(){
-    const T=rec(),ok=q=>open(q)&&(!T.hm||hypot(q.x-T.hm[0],q.z-T.hm[1])>7.5);if(!T)return null;if(T.at)return T.at;
+    const T=rec(),ok=q=>open(q)&&HH.twoSteps16.clear(q,.5,.2)&&(!T.hm||hypot(q.x-T.hm[0],q.z-T.hm[1])>7.5);if(!T)return null;if(T.at)return T.at;
     const k=HH.two1125.person('Soren Moss')||HH.two1125.person('Tobin Moss'),h=k&&propById(k.v.home);if(!h)return null;
     const door={x:h.cx,z:h.cz};let tree=null,bd=22;
     for(const t of treeCanopies){if(t.felled)continue;const d=dist(t,door);if(d<bd&&d>2.4){const q=freeSpot(t.x,t.z,1.1,2,ok);if(q){bd=d;tree={q,t}}}}
@@ -375,7 +375,7 @@ HH.stepsAfter16=(()=>{
     function arc(key,c,n,a0,da,r){
       let A=ARCS.get(key);if(A)return A;A=[];const y=c117Gy(c.x,c.z);
       for(let i=0;i<n;i++){let best=null;
-        for(const k of [1,1.25,.8,1.5])for(const o of [0,.25,-.25,.5,-.5]){const a=a0+i*da+o,x=c.x+sin(a)*r*k,z=c.z+cos(a)*r*k,h=abs(c117Gy(x,z)-y);if(h>.6||A.some(p=>hypot(p.x-x,p.z-z)<.8))continue;const v=abs(k-1)+abs(o)+h;if(!best||v<best.v)best={x,z,v}}
+        for(const k of [1,1.25,.8,1.5])for(const o of [0,.25,-.25,.5,-.5]){const a=a0+i*da+o,x=c.x+sin(a)*r*k,z=c.z+cos(a)*r*k,h=abs(c117Gy(x,z)-y);if(h>.6||A.some(p=>hypot(p.x-x,p.z-z)<.8))continue;const v=abs(k-1)+abs(o)+h+(HH.twoSteps16.clear({x,z},.35,.3)?0:5);if(!best||v<best.v)best={x,z,v}}
         if(best)A.push(best)}
       ARCS.set(key,A);return A;
     }
