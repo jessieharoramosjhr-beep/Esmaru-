@@ -55,3 +55,7 @@ untouched, as nothing in them changed. Made from tools/briefs/update-2026-12-22-
 
 22 December, the Keilan sentence check • tool only
 The Language brief opens with a page on it. The others are untouched. Made from tools/briefs/update-2026-12-22-sentences.json.
+
+23 December update (8): realism, and one look for both leads. The Reference Art brief opens with it, and its three old
+"painted realism" lines are corrected in place (Jessie, 23 Dec: "make sure they're both in the same art style, I'm going
+for realism"). The other briefs follow when the work itself lands (tools/briefs/update-2026-12-23h.json; docs/LEADS-LOOK.md).
