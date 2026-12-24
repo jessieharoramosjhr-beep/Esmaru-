@@ -141,8 +141,15 @@ a neighbour: *Ne si ma hokonka*, "I'm not carrying you", his own boundary turned
 a trait of hers and becomes something the player earns or does not. Three profiles, one enemy: Oren-taught Lisuna,
 untaught Lisuna, Mateo.
 
-**The one condition this rests on:** the later descent has to be **forced**. If a player can keep declining to go down,
-the debt never comes due and the poison route really is free. Flagged for Jessie.
+**And it does not rest on a forced descent** [S Jessie, 24 Dec: "There['re] still pale ones on the top part of the
+island too lmao so it's not like it's useless"]. I had flagged this as the condition the whole idea hung on, and it
+isn't one. The Pale are not only underground: night danger is already an open-days activity (section 3.7 of
+`docs/plans/LISUNA-OPEN-DAYS.md` — voices at the door, `055zj` Pale encounters, PALEBITE16), and the open days already
+count *knowing how the Pale move at night* as a Day 3 payoff.
+
+So the debt comes due wherever she is. Caves by day, the slopes and the doors by night. A player who took the poison
+meets their first Pale alone, in the dark, above ground, with nobody calling the three rules — which is worse than
+meeting one underground with Oren, and needs no scripted descent to force it. **The tax is ambient.**
 
 ### How fast it kills [S Jessie, 24 Dec 2026]
 
