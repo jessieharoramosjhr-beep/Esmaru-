@@ -83,6 +83,17 @@ made of (locks, single hairs, braids, knots, the soft hairline) is in `tools/hai
 | `tied-back` | Pulled back in a tied knot, with or without a beard | Oren |
 | `short-curls` | Short, wind-rough curls | Dara |
 | `cropped` | Close crop | Ivo |
+| `pinned-braid` | Middle parting, one braid wound at the nape and held with a carved bone pin, its end over the shoulder | Willa |
+| `temple-plaits` | Loose and wavy, a narrow plait with small shells at each temple | Aulinai |
+| `loose-long` | Left alone, long, with one thin plait | being made for Soren |
+| `close-curls` | Curls cut close to the head | being made for Toma |
+| `thin-crop` | Thin, cropped short | being made for Lina |
+
+**On Lisuna** (24 Dec 2026): ten of these are grown on her own head, in her own dark brown, over her own shoulders and dress
+(`tools/hair/lisuna_styles.py`, `game/characters/hair/lisuna-<style>`). She keeps her long loose hair until something changes it:
+`HAIRSET16.wear('two-braids')` (`055zzz7e-hair-set.js`), `wear(null)` to go back. The save remembers it. To try them on her, open
+`charlab.html?lisuna`: a button for each style, with what the style says about the person who wears it, since hair marks rank, work
+and mourning here. What she wears in the story has not changed.
 
 To try a style on someone: `python tools/hair/people.py <bodies> <out> <heads> asha-wren="slick braid"`. To make it theirs, change
 `HAIR` in their file, then repaint the scalp and pack (tools/people/README.md).

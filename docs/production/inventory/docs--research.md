@@ -5,7 +5,7 @@
 | Path | Bytes |
 |---|---:|
 | [docs/research/CLOTH-MATERIALS.md](../../research/CLOTH-MATERIALS.md) | 5525 |
-| [docs/research/HAIR-LOOK.md](../../research/HAIR-LOOK.md) | 7125 |
+| [docs/research/HAIR-LOOK.md](../../research/HAIR-LOOK.md) | 8145 |
 | [docs/research/HAIR-MOTION.md](../../research/HAIR-MOTION.md) | 7283 |
 | [docs/research/PEOPLE-LOOK.md](../../research/PEOPLE-LOOK.md) | 11233 |
 | [docs/research/captivity-and-survival.md](../../research/captivity-and-survival.md) | 14144 |
