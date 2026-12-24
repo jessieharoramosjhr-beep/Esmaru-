@@ -203,10 +203,11 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - **Tests:** `node tests/pole-and-flesh.cjs` — 17 checks, passing. `tests/pale-bite.cjs` and `tests/eaten-alive.cjs`
   still pass. `python3 build.py` and `node --check game/hollow-hearth.js` clean.
 - **Known not done, do this next:**
-  1. **The controller run.** Nothing here has been played on the virtual Xbox pad and there are no screenshots in `qa/`.
-     The pole especially: `look()`'s ground walk is tuned against a stubbed terrain, not against the real island, so the
-     crossing and descent limits will want moving once a person has jumped a real barranco with it.
-  0. **The saves of all four modules were broken and the controller run found it (24 Dec).** POLE16, DOSE16, KIT16 and
+  1. **The controller run is done for the pole and the house** (`tests/her-safe-house.cjs`, PART=chase and PART=day,
+     shots in `qa/safe-house/`), played inside her own act. `look()`'s ground walk is still tuned against a stubbed
+     terrain: the crossing and descent limits will want moving once a person has ridden a real barranco with it.
+  0. **The saves of all four modules were broken and the controller run found it (24 Dec).** POLE16, DOSE16, KIT16 (now
+     deleted) and
      SAFE16 all kept their record on `story.<name>`. **There is no `story` global in this codebase** - every `story` is
      a function-local (`const story = W.story || copy(shore()?.lisuna) || {}` in `055zzzzo`, `const story = () =>
      HH.lisunaDays?.live?.()?.story` in `055zzzzc`), so each write threw a ReferenceError that the modules' own
@@ -216,15 +217,19 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
      record in its own closure and carries it in the save through the `extSave`/`extLoad` hooks it already had.
      DOSE16's intel read now comes off the shore record, `HH.shore18.state().lisuna.prep16.intel`, where `055zzzzo`
      really keeps it. **If you add a module here, do not reach for `story`.**
-  2. **The pole and the knife are now in her hands** (KIT16, `055zzzzzq-lisuna-kit.js`, 24 Dec): given once whenever the
-     player is Lisuna, on the hotbar, used like any other weapon. **Not yet confirmed in a running game** — KIT16 asks
-     whose part is being played with `HH.whoWakes16.awake` and `HH.shore18.state().lisuna.leg`, copying 055zzzzx's own
-     test, and that pairing has only been exercised against stubs. The first build of it used
-     `HH.lisunaDays.live()`, which is wrong twice over and is worth knowing about if something similar is written
-     again: it is not set until a scripted leg of her days has run, and it is never set back to null, so she would
-     start empty-handed and Mateo would later be handed her knife. If the pad run shows the kit not arriving, this
-     predicate is the first place to look. `DOSE16.mark`/`taste`/`whoTakes` are still waiting for
-     the mission, which is the only part deliberately unbuilt.
+  2. **The pole and the knife are hers, and the house is where the pole lives** (SAFE16, `055zzzzzr-her-safe-house.js`,
+     24 Dec). KIT16 (`055zzzzzq-lisuna-kit.js`) is **deleted**. It put the pole and the knife in `inv` whenever it
+     thought the player was Lisuna, and that was wrong at the root: **in the ordinary game the player is never Lisuna.**
+     She is played inside the island act (`055zzzb`), where `inv` and `held()` are the founder's and no hotbar is on the
+     screen, so a pole in that inventory was in Mateo's pocket. Everything about the pole in her hands now lives in her
+     act: POLE16 draws it and gives it her blows (`HH.pole16.act`), and SAFE16 owns the spot by her door, the head turn
+     on Aulinai's wave, the Pick up / Leave button inside her act's own layer, the walk up to it, and the put-back. It
+     is **played and seen** on the pad in `tests/her-safe-house.cjs` (PART=chase, PART=day) with shots in
+     `qa/safe-house/`. `DOSE16.mark`/`taste`/`whoTakes` are still waiting for the mission, which is the only part
+     deliberately unbuilt. One fault found by reading and not yet fixed: `DOSE16.knows()` reads
+     `state().lisuna.prep16`, but prep16 really lives at `lisuna.story.prep16` (and at
+     `CAMP70.wakes16.live.story.prep16` on one of her days inside his story), so the intel she picks up does not reach
+     it yet. Fix that with the mission.
   3. The pole has no third-person animation of its own: it draws in first person and carries on the back, and a thrust
      uses the sword class's existing motion.
   4. The open questions at the end of `docs/plans/LISUNA-POISON.md` are for Jessie, not for the next agent. The first

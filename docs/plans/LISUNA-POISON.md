@@ -40,8 +40,10 @@ These came out of her answers on 24 December and they are the whole frame.
    Nothing new is invented, and crucially **nothing changes island-wide**: a Pale body lying in a river still infects
    nobody. Only swallowing the flesh does.
 3. **Turning is dying.** Jessie, 18 December: *"When you turn pale, that means that you did die."* Nobody changes while
-   they are alive. The man sickens over days, dies, and gets up six hours later at night (`rise72`). So the mission's
-   outcome is a funeral, then a monster, then a camp that blames the village.
+   they are alive. Swallowed, the course is faster than a bite [S Jessie, 24 Dec: *"Ok yes ingestion is faster than a
+   bite"*]: about sixteen hours raw, about twenty-seven seared, against the days a bite takes. He sickens, dies, and
+   gets up six hours later at night (`rise72`). So the mission's outcome is a funeral, then a monster, then a camp that
+   blames the village — all of it inside a day or two, not a week.
 4. **Cooking it properly ruins it.** `docs/COOKING.md`: cooked through, Pale flesh heals; seared, "red at the bone", it
    does a little of both; raw it infects. "Not fully" is the whole instruction, and `DOSE16.mark` refuses a portion that
    was cooked through.
@@ -236,7 +238,7 @@ game with them. This list is so she can see the price before anything is built.
 |---|---|
 | `055zzzzzn-shepherds-pole.js` POLE16 | The lanza: crossing a barranco, riding a drop down the shaft (both PK119 moves), 3.4 m reach, a point that kills, and it can break. Research and the named gaps: `docs/SHEPHERDS-POLE.md` |
 | `055zzzzzo-bone-blade.js` BONE16 | Her carved bone knife, `ivuus16`. Tool type `dagger`, so COOK16's `cutPale` takes it. Hers, not crafted |
-| `055zzzzzq-lisuna-kit.js` KIT16 | What she carries. The pole and the bone knife go into her inventory and onto her hotbar whenever the player is Lisuna, given once each, so they are picked, held and swung like any other weapon. Jessie, 24 Dec: "Also put the bone and Shepards pole in her inventory, she should be able to use like any other weapon." A lost one stays lost |
+| `055zzzzzr-her-safe-house.js` SAFE16 | Her house is her safe house. The pole lives on one spot outside her door; Aulinai's wave turns her head to it and Y sends her up for it; she leans it back on the same spot, sleeps there, and a pole that split under her is replaced by morning. Jessie, 24 Dec: "she has to pick it up from her house as she goes for alunai", "she takes it everywhere for protection". In her hands it is a weapon like any other (POLE16's own grip, jab, sweep, guard and parry on her rig). The first version handed the kit to whoever the player was; that is gone |
 | `055zzzzzp-dosed-food.js` DOSE16 | Pale flesh in water or food. `mark(what, o)` / `taste(e, what)` / `playerTaste(what)`. One mouthful, one person, flesh route, cooked-through refused, the immune and children untouched, marks stale after three days |
 
 One change to an existing module: `055zzzd-the-bite.js`'s fever scan now reads a course taken by eating as well as one

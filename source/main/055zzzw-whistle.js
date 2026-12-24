@@ -12,6 +12,11 @@
          shout carries about 200 m (Meyer, in Knowable Magazine).
      [G] the hearing distances (45 m to place her, 90 m to look up), the family's 160 m, the men's speeds, the
          climbing rule, every number in the fight and every line.
+   Her pole (24 Dec, POLE16.act, 055zzzzzn): with the shepherd's pole in her hands she can open the fight from further off,
+   RT stabs past their reach and X swings the shaft at both of them, and while she holds the point on a man he does not
+   walk onto it. He waits for his moment and comes in behind it. [G] The point does not kill Gil or Battista here: it
+   stops in the quilting of their coats, as it did for a man in a padded doublet. Without the pole it is hands and feet, as
+   before, and now you see her throw them.
    Frame rules: two men, scratch objects reused, no allocation in the step; sounds made once per island session. */
 HH.whistle16=(()=>{
   const PLACE=45,LOOK=90,FAMILY=160,HOLD=.3,COOL=4;
@@ -86,7 +91,7 @@ HH.whistle16=(()=>{
     // A hungry body tires sooner; it does not hit softer (open days body, 055zzzx).
     const wind=HH.openBody16?.fight(p)||{top:100,rate:1};
     chase={p,party,snap,phase:'search',t:0,react:.9,lost:0,look:0,fight:false,seenX:snap.x,seenZ:snap.z,check:0,seen:false,
-      hp:p.focus!=null&&p.focus<35?3:4,max:p.focus!=null&&p.focus<35?3:4,stam:wind.top,top:wind.top,rate:wind.rate,evade:0,ax:0,swing:0,kind:'',guard:false,
+      hp:p.focus!=null&&p.focus<35?3:4,max:p.focus!=null&&p.focus<35?3:4,stam:wind.top,top:wind.top,rate:wind.rate,evade:0,ax:0,kind:'',blow:null,note:'',noteT:0,coat:0,guard:false,
       men:[man('Gil',party.lead),man('Battista',party.rear)],result:'',hint:'',landed:0,taken:0,prev:[]};
   }
   function start(ctx,id,p,L,party,save){
@@ -148,8 +153,21 @@ HH.whistle16=(()=>{
       whistles:()=>p.flags.whistles||0};
   }
   // The chase and the fight. Returns 'whistleFail' when she is grabbed or killed.
+  function struck(B){const C=chase;if(!C)return;HH.pole16.act.find(B,C.men,landed)}
+  function landed(m,d){
+    const C=chase,B=C.blow;if(!B)return;
+    m.hp-=B.dmg;m.stun=B.stun;m.wind=0;m.rush=0;m.cool=Math.max(m.cool,.8);C.landed++;
+    if(B.push){const l=d||1;stride(m,m.x+(m.x-P.x)/l,m.z+(m.z-P.z)/l,B.push,.25)}
+    try{(B.push?CBS.blunt:CBS.punch)()}catch(_){}
+    HH.closeCombat?.pulse?.(.3,.5,70);
+    if(C.kind==='jab'&&!C.coat){C.coat=1;C.note='The point goes into the quilting of his coat and stops there.';C.noteT=3}
+    if(m.hp<=0){m.down=5;m.hp=0}
+    if(C.landed===1)HH.lisunaVoice?.cue('combat_desperate',true);
+  }
+  // Whether her point is on him: braced, facing him, and he is not already on his way in.
+  function kept(m,d){return chase.guard&&!m.rush&&d>1.3&&-(Math.sin(P.yaw)*(m.x-P.x)+Math.cos(P.yaw)*(m.z-P.z))/Math.max(d,.01)>.72}
   function run(dt,leg,b,held){
-    const C=chase,p=C.p,pr=C.prev;
+    const C=chase,p=C.p,pr=C.prev,W=HH.pole16?.act,pole=!!W?.ready;
     const press=(i,k)=>(!!b[i]||held.has(k))&&!pr[i];
     const strike=press(7,'KeyF'),kick=press(2,'KeyX'),stepL=press(4,'KeyQ'),stepR=press(5,'KeyR');
     C.guard=!!b[6]||held.has('ShiftLeft');
@@ -162,32 +180,20 @@ HH.whistle16=(()=>{
     if(C.seen){C.phase='chase';C.lost=0;C.look=0;C.seenX=P.x;C.seenZ=P.z}
     else if(C.phase==='chase')C.lost+=dt;
     const near=Math.min(g.down>0?99:dist(P,g),bt.down>0?99:dist(P,bt));
-    if(!C.fight&&near<2.8&&(strike||kick||C.guard))C.fight=true;
-    if(C.fight&&near>4.5){C.fight=false;C.phase='chase'}
+    if(!C.fight&&near<(pole?3.8:2.8)&&(strike||kick||C.guard))C.fight=true;
+    if(C.fight&&near>(pole?5.4:4.5)){C.fight=false;C.phase='chase'}
+    W?.guard(C.fight||pole&&C.guard,C.guard);
     C.stam=Math.min(C.top,C.stam+dt*(C.guard?2:12)*C.rate);
-    C.evade=Math.max(0,C.evade-dt);C.swing=Math.max(0,C.swing-dt);
+    C.evade=Math.max(0,C.evade-dt);
     if((stepL||stepR)&&C.stam>=14&&!C.evade){C.stam-=14;C.evade=.34;C.ax=stepL?-1:1;CBS.swish(false)}
     if(C.evade>0){
       const x=P.x+Math.cos(P.yaw)*C.ax*dt*2.45,z=P.z-Math.sin(P.yaw)*C.ax*dt*2.45;
       if(!coll(x,P.y+.05,z,P.hw,P.h)&&Math.abs(c117Gy(x,z)-P.y)<.55){P.x=x;P.z=z}
     }
-    if(C.fight&&(strike||kick)&&!C.swing&&C.stam>=(kick?20:14)){
-      C.stam-=kick?20:14;C.swing=kick?.5:.38;C.kind=kick?'kick':'strike';CBS.swish(kick);
-      // The nearest standing man in front of her, inside reach.
-      let tgt=null,best=9;
-      for(const m of C.men){
-        if(m.down>0)continue;const d=dist(P,m);if(d>(kick?2.2:2.05))continue;
-        const ahead=-(Math.sin(P.yaw)*(m.x-P.x)+Math.cos(P.yaw)*(m.z-P.z))/Math.max(d,.01);
-        if(ahead>.35&&d<best){best=d;tgt=m}
-      }
-      if(tgt){
-        tgt.hp-=kick?1.5:1;tgt.stun=kick?.8:.5;tgt.wind=0;tgt.cool=Math.max(tgt.cool,.8);C.landed++;
-        if(kick){const l=dist(P,tgt)||1;stride(tgt,tgt.x+(tgt.x-P.x)/l,tgt.z+(tgt.z-P.z)/l,4,.25)}
-        try{(kick?CBS.blunt:CBS.punch)()}catch(_){}
-        HH.closeCombat?.pulse?.(.3,.5,70);
-        if(tgt.hp<=0){tgt.down=5;tgt.hp=0}
-        if(C.landed===1)HH.lisunaVoice?.cue('combat_desperate',true);
-      }
+    // Her blow (055zzzzzn has what each is worth): the pole's point and shaft, or her fists and feet.
+    if(C.fight&&(strike||kick)&&W&&!W.busy){
+      const kind=pole?kick?'sweep':'jab':kick?'kick':'strike',B=W.BLOWS[kind];
+      if(C.stam>=B.stam&&W.swing(kind,struck)){C.stam-=B.stam;C.kind=kind;C.blow=B}
     }
     // The men.
     for(const m of C.men){
@@ -196,11 +202,16 @@ HH.whistle16=(()=>{
       const d=dist(m,P);
       if(C.fight&&d<3.2){
         m.yaw=c117Yaw(P.x-m.x,P.z-m.z);
-        if(d>1.5&&!m.wind)go(m,P.x,P.y,P.z,1.6,dt);else m.v=0;
+        m.rush=Math.max(0,(m.rush||0)-dt);
+        const off=pole&&kept(m,d)?2.75:1.5;
+        if(d>off&&!m.wind)go(m,P.x,P.y,P.z,m.rush?3.6:1.6,dt);
+        else if(off>2&&d<2.45&&!m.wind)stride(m,m.x*2-P.x,m.z*2-P.z,1.3,dt),m.yaw=c117Yaw(P.x-m.x,P.z-m.z);   // off the point, still facing her
+        else m.v=0;
         if(m.wind>0){
           m.wind-=dt;
           if(m.wind<=0)hit(m,d);
-        }else if((m.cool-=dt)<=0&&d<2.1){m.wind=m.name==='Gil'?.5:.55;m.cool=m.name==='Gil'?1.5+Math.random()*.7:2.6+Math.random()*.8}
+        }else if((m.cool-=dt)<=0&&d<2.1){m.wind=m.name==='Gil'?.5:.55;m.cool=m.name==='Gil'?1.5+Math.random()*.7:2.6+Math.random()*.8;m.rush=0}
+        else if(pole&&m.cool<=0&&!m.rush)m.rush=.7;   // he picks his moment and comes in behind the point
         continue;
       }
       if(C.phase==='search'){
@@ -228,7 +239,8 @@ HH.whistle16=(()=>{
       return;
     }
     leg.goal=C.fight?'Lisuna  '+C.hp+'/'+C.max+'   ·   Stamina '+Math.floor(C.stam):C.seen?'They’ve seen me':'They’re looking for me';
-    leg.hint=C.fight?'LT · Guard    LB / RB · Step    RT · Strike    X · Kick    Run to break away':
+    if(C.noteT>0)C.noteT-=dt;
+    leg.hint=C.noteT>0?C.note:C.fight?(pole?'LT · Guard    LB / RB · Step    RT · Stab    X · Swing the pole    Run to break away':'LT · Guard    LB / RB · Step    RT · Strike    X · Kick    Run to break away'):
       C.phase==='search'?'Stay low. Get out of their sight.':C.seen?'Run. Break their line of sight, or drop where they can’t follow.':
       'They’ve lost me. Stay hidden.';
   }
@@ -238,9 +250,12 @@ HH.whistle16=(()=>{
       if(m.name==='Battista'){m.stun=.6;HH.lisunaVoice?.cue('mock_tooslow',true)}
       return;
     }
+    const pole=!!HH.pole16?.act.ready;
+    // The shaft between them: he gets a hand on that and not on her, while she has the strength to hold it.
+    if(m.name==='Battista'&&pole&&C.guard&&C.stam>=24){C.stam-=24;m.stun=.7;HH.pole16.act.parry();try{CBS.blunt()}catch(_){};HH.closeCombat?.pulse?.(.35,.4,90);return}
     if(m.name==='Battista'){C.result='grabbed';HH.lisunaVoice?.cue('combat_grabbed',true);return}
-    // Gil has a knife. A guard on the forearm holds while she has the strength for it.
-    if(C.guard&&C.stam>=28){C.stam-=28;try{CBS.blunt()}catch(_){};HH.closeCombat?.pulse?.(.35,.4,90);return}
+    // Gil has a knife. A guard on the forearm holds while she has the strength for it; on the shaft it costs her less.
+    if(C.guard&&C.stam>=(pole?18:28)){C.stam-=pole?18:28;HH.pole16?.act.parry();try{CBS.blunt()}catch(_){};HH.closeCombat?.pulse?.(.35,.4,90);return}
     C.hp-=C.guard?1:2;C.taken++;try{CBS.slash()}catch(_){}
     HH.closeCombat?.pulse?.(.8,.9,160);
     HH.lisunaVoice?.cue(C.hp<=1?'hurt_severe':'hurt_stab',true);

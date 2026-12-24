@@ -1096,7 +1096,9 @@ function c117DrawActors(L) {
     if (a.held) for (const h of [].concat(a.held)) { const m = bm(h.belt ? 0 : h.hand === 'l' ? 19 : 21); if (!m) continue; const o2 = h.off || [0, 0, 0]; let M = mM(m, mT(o2[0], o2[1], o2[2])); if (h.rot) M = mM(M, mRx(h.rot[0] || 0), mRy(h.rot[1] || 0), mRz(h.rot[2] || 0)); if (h.s) M = mM(M, mS(h.s, h.s, h.s));
       // Keep liquid vessels upright while following the animated palm. The
       // vertical offset locates the grip on a handle or under a bowl.
-      if (h.upright) M = c117TRS(M[12], M[13] - (h.grip || 0), M[14], a.yaw, 0, 0, h.s);
+      // A pole is the same thing with a lean of its own (055zzzzzn): yaw and pitch from her facing, and how far it has slid
+      // through the hand.
+      if (h.upright) { M = c117TRS(M[12], M[13] - (h.grip || 0), M[14], a.yaw + (h.yaw || 0), h.pitch || 0, 0, h.s); if (h.slide) M = mM(M, mT(0, h.slide, 0)); }
       att.push({ m: h.m, M, tint: h.tint }); if (h.glow) { const p = c117Pt(M, [0, h.glow.dy || .18, 0]); att.push({ m: 'glow', M: c117TRS(p[0], p[1], p[2], 0, 0, 0, h.glow.s || 1), add: true, tint: h.glow.c || K117.glass, a: .5 }); } }
     if (!a.eyes16 && (a.hat || a.scarf)) { const m = bm(2); if (m) { const D = a._D || (a._D = bodyDims(a.dna, a.age)); att.push({ m: a.scarf ? 'scarf' : 'hat', M: mM(m, mT(0, D.headH * (a.scarf ? .5 : .82), a.scarf ? .0 : -.01)), tint: a.scarfC }); } } }
   HU.res = res;

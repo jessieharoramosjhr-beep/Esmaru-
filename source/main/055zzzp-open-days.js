@@ -35,14 +35,14 @@ HH.openDays16=(()=>{
       p.tod=Math.round(sleepTod65(after/24)*1e9)/1e9;
       p.hours=(p.hours||0)+n;
       HH.openBody16?.pass(p,n,rest);
-      if(rest){p.flags.rested=true;p.focus=Math.min(100,(p.focus??100)+13*n)}
+      if(rest){p.flags.rested=true;p.focus=Math.min(100,(p.focus??100)+13*n);HH.safeHouse16?.slept()}   // her pole is on its spot when she wakes at home (055zzzzzr)
     }
     function menu(back){
       const choices=[['Keep walking',back]];
       if(later){
         if(late())choices.push(['Go home and sleep',()=>{
           // Her kills come back first (055zzzzn), then the night runs.
-          const bed=()=>{ctx.story.wakes16='sleep';ctx.finish()};
+          const bed=()=>{ctx.story.wakes16='sleep';HH.safeHouse16?.slept(true);ctx.finish()};
           if(after?.evening(back))return;   // supper first, if Tavi has something to say at it (055zzzzt)
           if(!HH.killMemory16?.night(ctx,p,bed))bed();
         }]);
@@ -58,6 +58,7 @@ HH.openDays16=(()=>{
       goats?.menu(choices,back);
       quarry?.menu(choices,back);
       after?.menu(choices,back);
+      hungry?.menu(choices,back);
       ctx.scene('A moment to myself',sleepTimeText65(time()),hunt?
         'I have walked this path a hundred times. Today I count the places a man could hide.':
         later?(late()?'The lamps are lit. Mother will have left the door for me.':'Nobody needs me until dark. That used to be the best part of a day.'):
@@ -78,6 +79,7 @@ HH.openDays16=(()=>{
     const watch=later?null:HH.shipWatch16?.start(ctx,p,save,dry,reachable);
     const village=HH.village16?.start(ctx,p,L,id);   // who is where on her free time, the querns, Dara's post (055zzzzp)
     const after=HH.stepsAfter16?.start(ctx,p,L,id,dry,reachable);   // the days after Two Steps Out (055zzzzt)
+    const hungry=HH.hungryMen16?.start(ctx,p,L,id,party,dry,reachable);   // The Hungry Men (055zzzzzs)
     const early='Y / E · Wait here until '+when;
     function tick(dt,leg,b,held,busy){
       if(document.hidden)return;
@@ -113,6 +115,9 @@ HH.openDays16=(()=>{
       const said=quarry?.carrying?undefined:after?.tick(dt,leg,b,held,use);
       if(said){save();return said}
       if(said==='')use=false;
+      const hungry16=quarry?.carrying||goats?.herd?undefined:hungry?.tick(dt,leg,b,held,use);
+      if(hungry16){save();return hungry16}
+      if(hungry16==='')use=false;
       const result=watch?.tick(dt,leg,b,held);
       if(result)return result;
       if(said===''){if(plan){save();return 'plans'}if((age+=dt)>=45)save();return}   // one prompt at a time: this one
@@ -154,7 +159,7 @@ HH.openDays16=(()=>{
       if(plan||near&&use){save();return plan||later?'plans':open?'begin':'wait'}
       if((age+=dt)>=45)save();
     }
-    return {p,tick,menu,save,sisters,watch,village,valley,party,pool,goats,whistle,body,water,quarry,eye,after,wait:()=>wait(hour),ready};
+    return {p,tick,menu,save,sisters,watch,village,valley,party,pool,goats,whistle,body,water,quarry,eye,after,hungry,wait:()=>wait(hour),ready};
   }
   return {start,prepare};
 })();

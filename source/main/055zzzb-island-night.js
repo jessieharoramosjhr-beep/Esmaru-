@@ -1,5 +1,8 @@
 // First Light uses the same world, rig, physics, camera, navigation and cinema queue as the canoe landing.
 // The opening poll owns the clock until dawn, so the daytime simulation and its autosave never run as Lisuna.
+// 24 Dec 2026: her shepherd's pole (055zzzzzr, SAFE16). While Lisuna looks round for it at the start of the chase, or runs
+// up to the house for it, Aulinai can't be lost, and stands and watches her (`hold16`); the walk's own prompt gives way when
+// the pole's is up (`after`); and the api shows the walk she is on (`trail`, `stop`) without making an object.
 // A scene lens must not stand in a tree or a tall plant. Trunks, crowns and plants are drawn meshes, wider than anything
 // the terrain test sees: lisunaLensRoom measures how far a lens stands outside the nearest one (negative: inside it).
 // Each kind is a trunk or stem (radius under the crown) and a crown (radius, and the band from where it starts to the
@@ -437,7 +440,7 @@ HH.islandNight=(()=>{
       }
       // The game clock is hour = phaseOf(tod)*24+6 (001): 0 is 06:00, 0.6 is 18:00, night runs 0.6 to 1. Supper 17:24, the
       // coast 16:54, the lamp walks 20:24; from "Before dawn" home 04:45, Asha 05:05, Ivo, the lookout and the first oar 05:30.
-      return {lane16:trail?.lane16,deck16:trail?.deck16,lens16:trail?.lens16,amb:trail?.actor||reveal?1.04:undefined,tod:trail?.tod??(chapter?(stop==='ridge'?.983:stop==='weaver'?.969:.68):mode==='home'?(predawn?.958:.57):.65),grade:'none'};
+      return {lane16:trail?.lane16,deck16:trail?.deck16,lens16:trail?.lens16??HH.safeHouse16?.lens,amb:trail?.actor||reveal?1.04:undefined,tod:trail?.tod??(chapter?(stop==='ridge'?.983:stop==='weaver'?.969:.68):mode==='home'?(predawn?.958:.57):.65),grade:'none'};
     }
     function light(q){
       const floor=c117Gy(q.x,q.z),h=floor+.61;
@@ -722,6 +725,7 @@ HH.islandNight=(()=>{
       if(trail){
         const early=trail.tick?.(dt,P,trail,route,progress,b,held);
         if(early!==undefined){const leg=trail;trail=null;restore();mode='halt';leg.done(early);return}
+        HH.safeHouse16?.after(trail);
         const d=dist(P,route[end]),danger=stop==='ridge'&&d<14;
         if(danger){
           const loud=!CB.crouch||Math.hypot(P.vx,P.vz)>2.7;
@@ -742,10 +746,11 @@ HH.islandNight=(()=>{
       // Now in view and near (or Lisuna coming toward her) keeps her. Out of sight she stops and steps
       // back into view (below). Left waiting in view with Lisuna not coming, after ~6 s she gives up and
       // runs on; she is lost only once she is out of sight, so she never vanishes in front of Lisuna.
+      const hold16=HH.safeHouse16?.hold||0;   // her pole: 1, Aulinai can't be lost; 2, she stands and watches Lisuna get it
       const gap16=dist(P,runner),closing16=(P.vx*(runner.x-P.x)+P.vz*(runner.z-P.z))/Math.max(.1,gap16)>1.2;
       if(!lost&&visible)Object.assign(seen,runner);
       if(runner.gaveUp&&visible&&gap16<10)runner.gaveUp=false;
-      if(!lost&&visible&&(gap16<13||closing16)&&!runner.gaveUp)blind=0;else blind+=dt*(runner.wait?.5:1);
+      if(hold16||!lost&&visible&&(gap16<13||closing16)&&!runner.gaveUp)blind=0;else blind+=dt*(runner.wait?.5:1);
       if(!lost&&!runner.done&&blind>3&&visible)runner.gaveUp=true;
       if(!lost&&((blind>3&&!visible)||gap16>26))lost=true;
       const limit=Math.max(6,end-6);
@@ -760,6 +765,7 @@ HH.islandNight=(()=>{
         // Hidden by a bend or a trunk, she stops and looks back for Lisuna; comeBack steps her into view.
         if(!runner.gaveUp&&!visible&&blind>.6)want=0;
         if(gap<3.5)want=Math.max(want,Math.hypot(P.vx,P.vz)+1.5);
+        if(hold16===2)want=0;
         // When she chooses to stop she stops within about a metre, not drifting on away from Lisuna.
         runner.v+=(want-runner.v)*Math.min(1,dt*(want>runner.v?6:want===0?7:2.2));
         runner.mvf=runner.v>.3?1:0;
@@ -768,7 +774,7 @@ HH.islandNight=(()=>{
           runner.yaw=yaw(runner,goal);runner.anim+=dt*12*Math.min(1.6,runner.v/4.6);
           runner.x+=(goal.x-runner.x)*k;runner.y+=(goal.y-runner.y)*k;runner.z+=(goal.z-runner.z)*k;
           if(k===1)runner.i++;
-        }else comeBack(dt,visible);
+        }else comeBack(dt,visible||hold16===2);
         runner.wait=want===0;
       }else if(!lost){
         // At the end of her path she has chosen to stop: she waits for Lisuna, and comes back into view if she must.
@@ -821,6 +827,7 @@ HH.islandNight=(()=>{
       // its end, so the leg's own arrival code runs and its scene and choices stay the player's. STORY16 offers it only
       // on the legs where arrival is the leg's ending (a free stretch ends in its own meeting); never the chase.
       get leg(){return trail?{id:stop,free:!!trail.free,goal:trail.goal||''}:null},
+      get trail(){return trail},get stop(){return stop},get runner(){return trail?null:runner},
       skipLeg(){if(!trail||mode==='halt')return false;const q=route[end],b=route[end-1];
         if(q)place(q);
         // Asha and Ivo stand on the last point: she stops in front of them, as she does when she walks there.

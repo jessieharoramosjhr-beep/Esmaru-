@@ -269,6 +269,19 @@ HH.openHunt16=(()=>{
         think('It stumbles and keeps going, on three legs.',4);
       }
     }
+    // Her pole reaches them too, if she can get that close (055zzzzzn, 24 Dec): the point goes in and it is dead, not stunned.
+    function jab(B){
+      const A=HH.pole16?.act;if(!A||carry>=0||finishT>0||dressing>=0)return;
+      const on=e=>{
+        if(e.kill16||e.hid16)return;
+        try{CBS.slash()}catch(_){}
+        if(e.kind16==='lizard'){kill(e,'dead');think('The point pins it to the rock.',4);return}
+        kill(e,'dead');sound('bleat','audio/fauna/goat-bleat.mp3',e,34,1);scare(e.x,e.z,40);
+        think(e.kind16==='kid'?'The kid drops off the point. The others are already gone up the rocks.':'In behind the shoulder, the way Ivo showed me. It takes two steps and lies down.',5);
+      };
+      if(band&&A.find(B,band.goats,on))return;
+      if(lizards)A.find(B,lizards,on);
+    }
     function swept(cx,cy,cz){
       const ax=S16.ox,ay=S16.oy,az=S16.oz,dx=S16.x-ax,dy=S16.y-ay,dz=S16.z-az,l2=dx*dx+dy*dy+dz*dz;
       let u=l2>0?((cx-ax)*dx+(cy-ay)*dy+(cz-az)*dz)/l2:0;u=u<0?0:u>1?1:u;
@@ -619,7 +632,7 @@ HH.openHunt16=(()=>{
       leg.noPin=false;leg.target=R.site;leg.goal='The guaniles on the high slope';
       if(dist(P,R.site)<30)p.route='';
     }
-    return cur={tick,draw,menu,kill,think,get carrying(){return carry>=0},get speaking(){return lineT>0},get aiming(){return AIM.on},
+    return cur={tick,draw,menu,kill,think,jab,get busy(){return AIM.on||carry>=0||finishT>0||dressing>=0||!!HH.trade16?.open},get carrying(){return carry>=0},get speaking(){return lineT>0},get aiming(){return AIM.on},
       trace:()=>({site:R.site,coin:p.coin16||0,shore:shore?{x:shore.x,z:shore.z}:null,items:p.items.slice(),rocks:R.rocks?.length||0,kills:R.kills.map(k=>k.kind+':'+k.st),carry,meat,stone:S16.on,shot:{near:+S16.near.toFixed(2),end:S16.end,to:S16.tg?.kind16||'',tdy:+(S16.tdy||0).toFixed(2),pitch:+(S16.pitch||0).toFixed(3),at:[+S16.x.toFixed(2),+S16.y.toFixed(2),+S16.z.toFixed(2)],tg:S16.tg?[+S16.tg.x.toFixed(2),+S16.tg.y.toFixed(2),+S16.tg.z.toFixed(2)]:null},aimAt:AIM.e?.kind16||'',
         band:band&&{gone:band.gone,scares:band.scares,goats:band.goats.map(e=>[e.kind16,e.mode16,+dist(P,e).toFixed(1),e.hp16])},
         lizards:lizards&&lizards.map(e=>[e.mode16,!!e.hidden,+dist(P,e).toFixed(1),!!e.kill16]),op:p.people16?.op||null,pose:POSE.k})};
@@ -665,5 +678,5 @@ HH.openHunt16=(()=>{
     try{event71('hunt16',{kills:K.length,home,left,lost:K.filter(k=>k.st==='lost').length})}catch(_){}
   }
   // QA: the current day's trace, and its animals (tests/lisuna-cinema-play.cjs PART=stones).
-  return {start,supper,remember,view,KG,SUPPER,clock,trace:()=>cur?.trace(),say:(t,s)=>cur?.think?.(t,s),debug:()=>({band,lizards,live,kill:(e,how)=>cur?.kill?.(e,how)})};
+  return {start,supper,remember,busy:()=>!!cur?.busy,jab:B=>cur?.jab(B),view,KG,SUPPER,clock,trace:()=>cur?.trace(),say:(t,s)=>cur?.think?.(t,s),debug:()=>({band,lizards,live,kill:(e,how)=>cur?.kill?.(e,how)})};
 })();

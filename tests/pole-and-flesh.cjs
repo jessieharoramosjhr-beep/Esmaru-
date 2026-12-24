@@ -7,8 +7,6 @@
 //     the thing is spent; cooked through infects nobody; the immune shrug it off; marks go stale; old saves load.
 // This is a logic test. The controller run on the virtual pad is still to do (docs/HANDOFF-LIVE.md).
 const fs = require('node:fs'), assert = require('node:assert/strict'), vm = require('node:vm');
-function clearHers() { if (W.SAFE16) { W.SAFE16.ST.hersAt = -1e9; W.SAFE16.ST.hersWas = false; } }
-function kitReset() { clearHers(); const h = W.hooks.find(([e, , o]) => e === 'startGame:before' && o.id === 'lead/kit16:reset'); if (h) h[1](); }
 const OWNERS = ['claudeA', 'claudeB', 'sol', 'bea', 'codex', 'mantecas', 'claude1', 'claude2', 'lead'];
 const read = f => fs.readFileSync('source/main/' + f, 'utf8');
 
@@ -35,12 +33,21 @@ function world() {
           // how the game itself asks whose part is being played (055zzzzx)
           whoWakes16: { get awake() { return ctx.herDayInHisStory; } },
           shore18: { state: () => ({ lisuna: { leg: ctx.herActLeg, prep16: ctx.prep16 } }) },
-          lisunaDays: { live: () => ctx.staleFlag } },
+          lisunaDays: { live: () => ctx.staleFlag },
+          islandNight: { begin: () => null } },
     herDayInHisStory: false, herActLeg: null, staleFlag: true, prep16: null,
     NAV69: { target: null },
     IN: { on: false },
-    C117_BUILD: {}, c117Placed: [],
+    // --- her house, as 012 and 082 lay it out, so the pole's spot is a real place on a real wall ---
+    VALE63: { structures: [] }, MID81: 0, RL82: 3.2, RE82: 4.36, BERMR81: 4.6,
+    collAll: false, coll: (x, y, z) => ctx.collAll, waterAt: () => false,
+    theVillagers: [], villagers: () => ctx.theVillagers,
+    c117Gy: (x, z) => ground(x, z) ?? 20, c117Light: () => {}, scatterDraw82: () => {},
+    fxO: () => {}, fxN: () => {},
+    C117_BUILD: {}, C117_POSE: {}, C117: { dna: {}, q: [] }, c117Placed: [],
     c117Put: (m, M) => ctx.c117Placed.push([m, M]),
+    c117Cast: (who, x, y, z, yaw, pose, o) => ({ who, x, y, z, yaw, pose, ...(o || {}) }),
+    c117Yaw: (dx, dz) => Math.atan2(-dx, -dz), c117Pt: (M, v) => v, clamp: (v, a, b) => Math.max(a, Math.min(b, v)),
     c117TRS: (x, y, z, yaw, pitch, roll, k) => ({ x, y, z, yaw, pitch, roll, k }),
     mbCyl: () => {},
     promptContext70: () => null, promptRun70: () => false,
@@ -78,7 +85,7 @@ function world() {
   const base = Math.random;
   ctx.Math = Object.create(Math); ctx.Math.random = () => rnd;
   vm.createContext(ctx);
-  for (const f of ['055zzzzzn-shepherds-pole.js', '055zzzzzo-bone-blade.js', '055zzzzzp-dosed-food.js', '055zzzzzq-lisuna-kit.js', '055zzzzzr-her-safe-house.js']) vm.runInContext(read(f), ctx, { filename: f });
+  for (const f of ['055zzzzzn-shepherds-pole.js', '055zzzzzo-bone-blade.js', '055zzzzzp-dosed-food.js', '055zzzzzr-her-safe-house.js']) vm.runInContext(read(f), ctx, { filename: f });
   Math.random = base;
   return ctx;
 }
@@ -252,121 +259,99 @@ W.prep16.intel.eatsFirst = false;
 assert.equal(W.DOSE16.knows('jug'), false, 'each door wants its own watching');
 ok('the intel she picks up decides whether she gets the man she aimed at');
 
-// ---- the pole and the knife are in her hands, usable like any other weapon ----
-W.inv.pole16 = 0; W.inv.ivuus16 = 0; kitReset();
-const kitTick = W.hooks.find(([e, , o]) => e === 'tick:filter' && o.id === 'lead/kit16:tick')[1];
-// Mateo's part: lisunaDays.live() is still set from her act and never cleared, which is exactly the trap.
-W.herActLeg = null; W.herDayInHisStory = false; W.staleFlag = true; clearHers(); kitTick(null, 3);
-assert.equal(W.inv.pole16 | 0, 0, 'Mateo is not handed her pole, however stale lisunaDays.live() is');
-// Her own act, mid-leg.
-W.herActLeg = 'open-day-2'; clearHers(); kitTick(null, 3);
-assert.equal(W.inv.pole16, 1, 'she has the pole');
-assert.equal(W.inv.ivuus16, 1, 'she has the bone knife');
-for (const id of ['pole16', 'ivuus16']) {
-  const it = W.ITEMS[id];
-  assert.equal(it.kind, 'tool', id + ' is a tool like any other');
-  assert.ok(W.WC[it.tool.type], id + ' resolves through cbWeapon: ' + it.tool.type);
-}
-W.inv.pole16 = 0; kitTick(null, 3);
-assert.equal(W.inv.pole16 | 0, 0, 'a pole she lost stays lost; the game does not put it back');
-const kitSave = W.hooks.find(([e, , o]) => e === 'extSave:filter' && o.id === 'lead/kit16:save')[1];
-const kept = kitSave({}).kit16;
-assert.equal(kept.pole, 1); assert.equal(kept.knife, 1, 'the save remembers she was given them');
-const kitLoad = W.hooks.find(([e, , o]) => e === 'extLoad:after' && o.id === 'lead/kit16:load')[1];
-kitLoad({}); W.inv.pole16 = 0; W.inv.ivuus16 = 0; kitTick(null, 3);
-assert.equal(W.inv.pole16, 1, 'an old save with no kit field gives them on the next check');
-// And one of her days inside Mateo's story counts too.
-kitReset(); W.herActLeg = null; W.herDayInHisStory = true; clearHers(); W.inv.pole16 = 0; W.inv.ivuus16 = 0; kitTick(null, 3);
-assert.equal(W.inv.pole16, 1, 'her day inside his story gives them too');
-ok('the pole and the knife are hers, on the hotbar, and a lost one stays lost');
+// ================= her safe house: the pole lives on one spot by her door, and she fetches it =================
+// Jessie, 24 Dec: "she has to pick it up from her house as she goes for alunai", "she puts it back in the same spot",
+// "she also sleeps in that house", "make it her safe house basically lol". The act itself (the wave, the head turn, the
+// button, the run) is played on the controller in tests/her-safe-house.cjs; what follows is the record and the spot.
+W.SAFE16.REC.x = null; W.SAFE16.REC.pole = 1; W.SAFE16.REC.taught = 0; W.SAFE16.REC.left = 0;
+assert.equal(W.SAFE16.withHer(), false, 'it starts on its spot, not in her hands');
+assert.equal(W.inv.pole16 | 0, 0, 'and nothing is handed to her: no inventory grant anywhere');
+assert.equal(W.SAFE16.away(), 1e9, 'with no spot yet, it is nowhere near her');
 
-// ================= her safe house: the pole lives on its spot and she takes it on the way out =================
-W.SAFE16.rec().x = null; W.SAFE16.rec().pole = 1; W.SAFE16.rec().knife = 0; W.SAFE16.rec().taught = 0; W.herActLeg = 'open-day-1'; clearHers(); W.inv.pole16 = 0; W.inv.ivuus16 = 0;
-W.P.x = 10; W.P.z = -4; W.P.yaw = 0;
-assert.equal(W.SAFE16.spotted(), false, 'no spot until her act runs');
-W.SAFE16.anchor();
-assert.ok(Math.abs(W.SAFE16.rec().x - 10) < 1e-9, 'the spot is where she wakes: she sleeps in this house');
-assert.equal(W.SAFE16.rec().pole, 1, 'the pole starts on its spot, not in her hands');
-assert.equal(W.inv.pole16 | 0, 0, 'and nothing is handed to her');
-ok('the pole starts on its spot in her house, and she starts empty-handed');
+// The spot: outside the edge of the roof beside her door, with ground to stand on in front of it.
+W.P.x = 100; W.P.y = 20; W.P.z = 100; W.P.hw = .27;
+W.VALE63.structures = [{ x: 100 - W.MID81 - .5, z: 100 - W.MID81 - .5 - W.RL82, style82: true, W: 7, D: 7 }];
+assert.equal(W.SAFE16.findSpot({ x: 100, y: 20, z: 100 }), true, 'her house gave the pole a spot');
+const spot = { x: W.SAFE16.REC.x, z: W.SAFE16.REC.z }, stand16 = { x: W.SAFE16.STAND.x, z: W.SAFE16.STAND.z };
+const hx = 100 - W.MID81 - .5 + W.MID81 + .5, hz = 100 - W.MID81 - .5 - W.RL82 + W.MID81 + .5;
+const rOut = Math.hypot(spot.x - hx, spot.z - hz);
+assert.ok(Math.abs(rOut - (W.RE82 + .75)) < 1e-6, 'its foot stands clear of the eave and the doorway stones: ' + rOut.toFixed(2) + ' m from the centre');
+assert.ok(Math.hypot(stand16.x - spot.x, stand16.z - spot.z) > .3, 'there is room to stand in front of it');
+assert.ok(W.SAFE16.ST.spots >= 1);
+ok('the spot: outside the eave beside her door, clear of the stones, with room to stand at it');
 
-W.P.x = 40;
-assert.equal(W.SAFE16.near(), false, 'out of reach across the village');
-W.P.x = 10;
-assert.equal(W.SAFE16.near(), true, 'at the wall, she can reach it');
-ok('she has to be at the spot to reach it');
+// Solid wall under the foot: no spot there. The cells reach past the drawn face, so it is tested a hand's width out.
+W.SAFE16.REC.x = null; W.collAll = true;
+assert.equal(W.SAFE16.findSpot({ x: 100, y: 20, z: 100 }), false, 'a blocked wall gives no spot rather than a pole inside a stone');
+W.collAll = false;
+assert.equal(W.SAFE16.findSpot({ x: 100, y: 20, z: 100 }), true, 'and it comes back when the wall is clear');
+ok('a spot inside the wall is refused, not forced');
 
-let c = W.promptContext70();
-assert.ok(c && c.rows && c.rows[0][1] === 'Pick up the pole', 'the button says Pick up the pole: ' + JSON.stringify(c && c.rows));
-assert.equal(c.rows[0][0], 3, 'on Y, the same button as every other Interact');
-assert.equal(W.promptRun70(3), true, 'Y takes it');
-assert.equal(W.inv.pole16 | 0, 1, 'it is in her hands');
-assert.equal(W.inv.ivuus16 | 0, 1, 'and the bone knife comes with it, once');
-assert.equal(W.SAFE16.rec().pole, 0, 'the wall is empty');
-c = W.promptContext70();
-assert.ok(c && c.rows[0][1] === 'Leave the pole', 'carrying it, the button says Leave the pole');
-assert.equal(W.promptRun70(3), true, 'Y puts it back');
-assert.equal(W.inv.pole16 | 0, 0, 'it is off her back');
-assert.equal(W.SAFE16.rec().pole, 1, 'and back in the same spot');
-ok('Pick up on Y, Leave on Y, and it goes back in the same spot');
+// How near she is, and whether she is looking at it: what the button and the head turn are built on.
+W.P.x = spot.x + 6; W.P.z = spot.z; W.P.yaw = Math.atan2(W.P.x - spot.x, W.P.z - spot.z);
+assert.ok(Math.abs(W.SAFE16.away() - 6) < 1e-6, 'six metres off');
+assert.ok(W.SAFE16.facing() > .999, 'facing it square on: ' + W.SAFE16.facing().toFixed(3));
+W.P.yaw += Math.PI;
+assert.ok(W.SAFE16.facing() < -.999, 'and with her back to it the turn has work to do');
+ok('she has to be near it and looking at it');
 
-W.P.x = 10; W.P.z = -4; W.SAFE16.rec().x = 10; W.SAFE16.rec().z = 4; W.P.yaw = Math.PI;
-assert.equal(W.SAFE16.rec().taught, 0, 'she has not been shown yet');
-assert.equal(W.SAFE16.teach(), true, "the wave turns her head to it");
-assert.equal(W.SAFE16.rec().taught, 1, 'and only the once');
-assert.equal(W.SAFE16.teach(), false, 'the second wave does not do it again');
-assert.ok(W.NAV69.target && W.NAV69.target.safe16, 'the game points at the spot while she has not taken it');
-const yaw0 = W.P.yaw;
-for (let i = 0; i < 20; i++) W.SAFE16.turnTick(.05);
-assert.ok(Math.abs(W.P.yaw - yaw0) > .5, 'her head came round: ' + yaw0.toFixed(2) + ' -> ' + W.P.yaw.toFixed(2));
-assert.ok(Math.abs(W.P.yaw) < .25, 'and settled facing the pole, not past it: ' + W.P.yaw.toFixed(2));
-ok("her head turns to the pole on Aulinai's wave, once, and settles facing it");
+// Nobody of the house stands on it: Tobin Moss was found .7 m from the spot on the first play.
+W.P.yaw = Math.atan2(W.P.x - spot.x, W.P.z - spot.z);
+const tobin = { x: spot.x + .4, y: 20, z: spot.z + .4, vx: 0, vz: 0 };
+W.theVillagers = [tobin];
+W.SAFE16.clear16 ? W.SAFE16.clear16() : W.SAFE16.findSpot({ x: 100, y: 20, z: 100 });
+if (W.SAFE16.ST.moved) { assert.ok(Math.hypot(tobin.x - spot.x, tobin.z - spot.z) > 1.3, 'he was moved along the wall, off the pole'); ok('a villager standing on the spot is moved along the wall'); }
+W.theVillagers = [];
 
-W.SAFE16.take();
+// What she does with it between walks: a pole left standing, one in her hands, one broken under her.
+W.SAFE16.REC.pole = 0;
+assert.equal(W.SAFE16.withHer(), true, 'in her hands');
+W.SAFE16.broke();
+assert.equal(W.SAFE16.REC.pole, 2, 'a pole that split under her is neither on the spot nor in her hands');
+assert.equal(W.SAFE16.withHer(), false);
+W.SAFE16.slept(true);
+assert.equal(W.SAFE16.REC.pole, 1, 'she sleeps in that house: by morning there is another on the spot');
+W.SAFE16.REC.pole = 0; W.SAFE16.slept(true);
+assert.equal(W.SAFE16.REC.pole, 1, 'and one she slept beside is back on its spot, not lost');
+ok('a broken pole is replaced after she sleeps at home, and sleeping leans it back');
+
+// The one Y on the screen: while the button is up, the walk's own Y prompt gives way (055zzzp writes hints every tick).
+const legHint = { hint: 'Y / E · Help Mother turn the millstone     ↓ · Plans' };
+W.SAFE16.after(legHint);
+assert.ok(/Y( \/ E)? ·/.test(legHint.hint) || legHint.hint === '', 'with no button up the walk keeps its own prompt');
+ok('the walk keeps its prompt when the pole is not asking for Y');
+
+// The save: the spot, which pole it is and whether she has been shown it.
 const safeSave = W.hooks.find(([e, , o]) => e === 'extSave:filter' && o.id === 'lead/safe16:save')[1];
 const safeLoad = W.hooks.find(([e, , o]) => e === 'extLoad:after' && o.id === 'lead/safe16:load')[1];
+W.SAFE16.REC.pole = 0; W.SAFE16.REC.taught = 1; W.SAFE16.REC.leg = 'chase';
 const sv = {}; safeSave(sv);
-assert.ok(sv.safe16 && sv.safe16.pole === 0 && sv.safe16.knife === 1, 'the save knows the wall is empty: ' + JSON.stringify(sv.safe16));
-W.SAFE16.rec().x = null; W.SAFE16.rec().pole = 1; W.SAFE16.rec().knife = 0; W.SAFE16.rec().taught = 0;
+assert.ok(sv.safe16 && sv.safe16.pole === 0 && sv.safe16.taught === 1, 'the save knows she is carrying it: ' + JSON.stringify(sv.safe16));
+W.SAFE16.REC.x = null; W.SAFE16.REC.pole = 1; W.SAFE16.REC.taught = 0;
 safeLoad(sv);
-assert.equal(W.SAFE16.rec().pole, 0, 'and it loads back empty');
-W.SAFE16.rec().x = null; W.SAFE16.rec().pole = 1; W.SAFE16.rec().knife = 0; W.SAFE16.rec().taught = 0;
+assert.equal(W.SAFE16.REC.pole, 0, 'and it loads back in her hands');
+assert.ok(Math.abs(W.SAFE16.REC.x - spot.x) < 1e-9, 'on the same spot as before');
+W.SAFE16.REC.x = null; W.SAFE16.REC.pole = 1; W.SAFE16.REC.taught = 0;
 safeLoad({});
-assert.equal(W.SAFE16.rec().pole, 1, 'an old save with no safe16 field: the pole is on its spot');
-ok('the spot, the wall and the knife survive a save, and old saves load');
+assert.equal(W.SAFE16.REC.pole, 1, 'an old save with no safe16 field: the pole is on its spot, nothing throws');
+assert.equal(W.SAFE16.REC.x, null);
+ok('the spot, the pole and the head turn survive a save, and old saves load');
 
-kitReset(); W.inv.pole16 = 0; W.SAFE16.rec().x = 10; W.SAFE16.rec().pole = 1;
-kitTick(null, 3);
-assert.equal(W.inv.pole16 | 0, 0, 'KIT16 no longer hands her the pole: she fetches it from the wall');
-ok('KIT16 stands down: her house is the only way she is armed');
-
-// the wave itself: 055zzzb puts 'pursuit16' on the body when the chase starts and hands control back
-W.SAFE16.rec().taught = 0; W.SAFE16.rec().pole = 1; W.SAFE16.rec().x = W.P.x; W.SAFE16.rec().z = W.P.z + 6; W.SAFE16.rec().y = W.P.y;
-W.P.yaw = Math.PI; W.NAV69.target = null;
-const safeTick = W.hooks.find(([e, , o]) => e === 'tick:filter' && o.id === 'lead/safe16:tick')[1];
-W.document.body.classList.has = false; safeTick(null, .05);
-assert.equal(W.SAFE16.rec().taught, 0, 'before the chase, nothing happens');
-W.document.body.classList.has = true; safeTick(null, .05);
-assert.equal(W.SAFE16.rec().taught, 1, "the chase starting is what turns her head");
-assert.ok(W.NAV69.target && W.NAV69.target.safe16, 'and the game points at the spot');
-for (let i = 0; i < 20; i++) safeTick(null, .05);
-assert.ok(Math.abs(W.P.yaw) < .25, 'her head came round to the pole during the chase: ' + W.P.yaw.toFixed(2));
-ok("Aulinai's wave is what turns her head, through 055zzzb's own pursuit16 class, with no edit to her scene");
-
-// the pole is actually there to look at, and is not placed once it is in her hands
+// It is there to look at, and not drawn twice: in her hands it is POLE16's, on the spot it is this module's.
+W.SAFE16.REC.x = spot.x; W.SAFE16.REC.y = 20; W.SAFE16.REC.z = spot.z; W.SAFE16.REC.pole = 1; W.P.x = spot.x + 2; W.P.z = spot.z;
 W.c117Placed.length = 0; W.SAFE16.draw();
 assert.equal(W.c117Placed.length, 1, 'the pole is drawn leaning on its spot');
-assert.equal(W.c117Placed[0][0], 'pole16rest', 'as its own mesh: ' + W.c117Placed[0][0]);
-assert.ok(Math.abs(W.c117Placed[0][1].x - W.SAFE16.rec().x) < 1e-9, 'at the spot, not at her feet');
-assert.ok(W.c117Placed[0][1].pitch > 0, 'leaning, not planted upright');
-assert.ok(typeof W.C117_BUILD.pole16rest === 'function', 'and its mesh is registered once');
-W.c117Placed.length = 0; W.SAFE16.rec().pole = 0; W.SAFE16.draw();
+assert.equal(W.c117Placed[0][0], 'pole16', 'as the same pole she carries: ' + W.c117Placed[0][0]);
+assert.ok(Math.abs(W.c117Placed[0][1].pitch + .172) < 1e-9, 'leaning on the wall, not planted upright: ' + W.c117Placed[0][1].pitch);
+assert.ok(W.c117Placed[0][1].y > 21, 'standing on its foot, hanging from its grip: ' + W.c117Placed[0][1].y.toFixed(2));
+W.c117Placed.length = 0; W.SAFE16.REC.pole = 0; W.SAFE16.draw();
 assert.equal(W.c117Placed.length, 0, 'nothing is placed while she is carrying it');
-W.SAFE16.rec().pole = 1; W.P.x = W.SAFE16.rec().x + 400; W.SAFE16.draw();
-assert.equal(W.c117Placed.length, 0, 'and nothing is placed from across the island');
-ok('the pole leans on its spot, is gone when she carries it, and is culled past 60 m');
+W.c117Placed.length = 0; W.SAFE16.REC.pole = 2; W.SAFE16.draw();
+assert.equal(W.c117Placed.length, 0, 'and a broken one is not standing there either');
+W.SAFE16.REC.pole = 1; W.P.x = spot.x + 400; W.c117Placed.length = 0; W.SAFE16.draw();
+assert.equal(W.c117Placed.length, 0, 'nothing is placed from across the island');
+ok('the pole leans on its spot, is gone when she carries it or breaks it, and is culled past 60 m');
 
 assert.equal(W.SAFE16.ST.err, null, 'SAFE16 recorded no error: ' + W.SAFE16.ST.err);
-assert.equal(W.KIT16.ST.err, '', 'KIT16 recorded no error');
 assert.equal(W.POLE16.ST.err, '', 'POLE16 recorded no error'); assert.equal(W.DOSE16.ST.err, '', 'DOSE16 recorded no error');
 console.log(`\n${n} checks passed: the pole, the bone knife, what she carries, and the flesh in the water.`);

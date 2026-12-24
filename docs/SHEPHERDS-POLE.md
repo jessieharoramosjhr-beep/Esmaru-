@@ -95,7 +95,7 @@ wider one is refused; a 4.5 m cliff reads as a descent and a 9 m one is refused;
 where the ground is; a descent spends breath; a hard plant near the limit splits the pole and hurts her; the bone knife
 is a dagger-type blade, hers, and only one is ever given.
 
-**Not yet done:** the run on the virtual Xbox pad with screenshots in `qa/`. See `docs/HANDOFF-LIVE.md`.
+**Played on the pad** in Lisuna's own act: `tests/her-safe-house.cjs` (PART=chase, PART=day), shots in `qa/safe-house/`.
 
 
 ## Where she keeps it [S Jessie, 24 Dec 2026]
@@ -110,10 +110,13 @@ against. The first time, in the middle of Aulinai's wave and the chase that foll
 head to it and the game's own Interact prompt reads **Pick up the pole**, on Y.
 
 **Why a spot and not a gift.** [G] Handing her the kit means something has to answer "is the player Lisuna right now?",
-and that question is answered badly here: KIT16's first version keyed off `HH.lisunaDays.live()`, which is set only once
-a scripted leg of her days has run and is never set back to null, so she would start empty-handed and Mateo would later
-be handed her bone knife. A spot in her own house needs no such test, because the house is only there in her act. The
-realism argument came second and the bug argument came first.
+and in this codebase every answer to that is wrong. The first version (KIT16, now deleted) keyed off
+`HH.lisunaDays.live()`, which is set only once a scripted leg of her days has run and is never set back to null, so she
+would start empty-handed and Mateo would later be handed her bone knife. The deeper fault was the inventory itself: **in
+the ordinary game the player is never Lisuna.** She is played inside the island act (`055zzzb`), where `inv` and
+`held()` belong to the founder and the hotbar is not on the screen. A pole put in that inventory is in Mateo's pocket,
+not in her hands. So the pole lives on a spot in her own house, which is only there in her act, and POLE16 draws it in
+her hands and gives it her own blows (`HH.pole16.act`). The realism argument came second; the bug argument came first.
 
 **The knife is not the pole.** [G] It is a belt knife, so she keeps it on her once she has it; three metres of Canary
 pine goes back against the wall. That is the honest reading of "she puts it back".
@@ -121,17 +124,20 @@ pine goes back against the wall. That is the honest reading of "she puts it back
 Built in `055zzzzzr-her-safe-house.js` (SAFE16). Checks: `tests/pole-and-flesh.cjs` (27) and `tests/her-safe-house.cjs`
 (on the controller, screenshots in `qa/safe-house/`).
 
-**What the controller run proves, and what it does not** (24 Dec, `tests/her-safe-house.cjs`, ALL PASS, 21 checks,
-shots in `qa/safe-house/`). Proven in the running game: the modules load without a bad hook owner; the pole and the
-bone knife are real items the weapon table resolves at reach 3.4 as a `sword`, not fists; the house takes a spot and
-she starts empty-handed; the camera turns her head from behind the pole to facing it (pi -> 0.00) and settles; the
-prompt reads **Pick up the pole** on Y and flips to **Leave the pole** when she carries it; the pole lands on the
-hotbar; it goes back on the same spot, not wherever she stood; no page errors.
+**What the controller run proves** (24 Dec, `tests/her-safe-house.cjs`, played in her real act, shots in
+`qa/safe-house/`). The first two versions of this test stood in the founder's shoes in the ordinary game and passed
+while the feature did nothing where she is actually played; that is why the test now boots The Story, plays the supper
+and waits for Aulinai's wave. Seen in the running game and in the pictures: her house gives the pole a spot with its
+foot clear of the eave and of the tall doorway stones, and a villager standing on it is moved along the wall; on the
+wave the camera turns her head to it (`facing()` 1.00 from behind her shoulder) and warm door light finds the wood; the
+button inside her act's own layer reads **Y / E · Pick up the pole**; Y walks her up to it at 4.2 m/s, her hand closes
+on the shaft, and `took` goes to 1 with the record saying the pole is in her hands; Aulinai waits through all of it and
+is not lost; she runs on into the night with the pole drawn two-handed in her hands, frame after frame. On an open day
+the button at the spot reads **Leave the pole**, Y leans it back on the same spot (to the millimetre, not where she
+stood), where it is drawn leaning; RT stabs with it; a pole she broke is back on its spot once she has slept.
 
-The second run, with both pieces in, is ALL PASS at 28 checks. The resting pole is proven to be registered as a mesh
-and queued into `C117.q` at the spot, and not queued while she carries it - but **no screenshot actually shows it
-leaning against the wall**: the shot that would have caught it has the notebook open across the view. It has been
-checked in the draw queue, not with eyes.
+**Still only checked in the draw queue, not with eyes:** nothing now. The leaning pole was photographed clear of the
+doorway stones on the third live run (`LEAN .172`, `OUT .75` came out of those pictures).
 
 Not proven, and worth knowing: the harness starts The Story, so the run stands in her act with `whoWakes16.awake` and
 plays at the landing rather than in her house - it tests the mechanic, not the scene. The Y press in that run went to
