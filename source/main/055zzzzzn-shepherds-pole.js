@@ -1,5 +1,5 @@
 /* =====================================================================================================================
-   055zzzzz7 POLE16 (HH.pole16): the shepherd's pole — the islanders' lanza.
+   055zzzzzn POLE16 (HH.pole16): the shepherd's pole — the islanders' lanza.
 
    What: a long pole, carried on the back, that does two things the island already needed.
    1. It moves her. Plant it at the lip of a barranco and cross, or plant it over a drop and ride the shaft down.
@@ -28,7 +28,7 @@
    existing cbWeapon, and the pole sits in 007's back slot beside the axe and the palo.
    Frame rules: the probes run only on a jump press, never per frame. Nothing is allocated in the tick.
    Save: story.pole16 {broke} (optional; an old save simply has none).
-   Test: tests/pole.cjs (logic) and PART=pole in tests/lisuna-cinema-play.cjs (on the pad).
+   Test: tests/pole-and-flesh.cjs (logic), tests/her-safe-house.cjs (on the pad).
    ===================================================================================================================== */
 const POLE16 = (() => {
   const LEN = 3.1;                 /* metres of shaft [S: 2–4 m] */

@@ -170,8 +170,8 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   through a system he knows far too well, a pack of feral Pale is the player's first real Pale fight, and his shame
   when she asks how he knows is the whole of what she learns. Two doors off Oren — ask him for cardon and owe him a favour, or go down with him — one per playthrough, and skipping the caves is charged later in untaught Pale combat and a colder Oren. 42 Keilan lines check RIGHT, 2 LOOK, none WRONG. The Castilian is given in real spelling with a sounded-out table under it,
   one paste per line. Mission file: `tools/scripts/missions/the-hungry-men.py`.
-- **New modules:** `055zzzzz7-shepherds-pole.js` (POLE16), `055zzzzz8-bone-blade.js` (BONE16),
-  `055zzzzz9-dosed-food.js` (DOSE16). One line changed in `055zzzd-the-bite.js` so a course taken by eating shows the
+- **New modules:** `055zzzzzn-shepherds-pole.js` (POLE16), `055zzzzzo-bone-blade.js` (BONE16),
+  `055zzzzzp-dosed-food.js` (DOSE16). One line changed in `055zzzd-the-bite.js` so a course taken by eating shows the
   same fever as one taken from a bite.
 - **Tests:** `node tests/pole-and-flesh.cjs` — 17 checks, passing. `tests/pale-bite.cjs` and `tests/eaten-alive.cjs`
   still pass. `python3 build.py` and `node --check game/hollow-hearth.js` clean.
@@ -189,7 +189,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
      record in its own closure and carries it in the save through the `extSave`/`extLoad` hooks it already had.
      DOSE16's intel read now comes off the shore record, `HH.shore18.state().lisuna.prep16.intel`, where `055zzzzo`
      really keeps it. **If you add a module here, do not reach for `story`.**
-  2. **The pole and the knife are now in her hands** (KIT16, `055zzzzza-lisuna-kit.js`, 24 Dec): given once whenever the
+  2. **The pole and the knife are now in her hands** (KIT16, `055zzzzzq-lisuna-kit.js`, 24 Dec): given once whenever the
      player is Lisuna, on the hotbar, used like any other weapon. **Not yet confirmed in a running game** — KIT16 asks
      whose part is being played with `HH.whoWakes16.awake` and `HH.shore18.state().lisuna.leg`, copying 055zzzzx's own
      test, and that pairing has only been exercised against stubs. The first build of it used
