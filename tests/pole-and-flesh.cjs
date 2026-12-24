@@ -29,7 +29,12 @@ function world() {
     BW16: { places: [{ k: 'back', n: 'Back', types: ['axe', 'mace', 'club', 'staff', 'bow'] }] },
     Math, Object, String, Number, JSON, Map, Set, Array, Boolean, isNaN, parseInt, parseFloat,
     performance: { now: () => 1e6 }, console,
-    HH: { on: (e, f, o) => hooks.push([e, f, o]), lisunaDays: { live: () => ctx.isLisuna }, whoWakes16: { get awake() { return false; } } },
+    HH: { on: (e, f, o) => hooks.push([e, f, o]),
+          // how the game itself asks whose part is being played (055zzzzx)
+          whoWakes16: { get awake() { return ctx.herDayInHisStory; } },
+          shore18: { state: () => ({ lisuna: { leg: ctx.herActLeg } }) },
+          lisunaDays: { live: () => ctx.staleFlag } },
+    herDayInHisStory: false, herActLeg: null, staleFlag: true,
     isLisuna: false,
     document: { createElement: () => ({ getContext: () => ({ fillRect() {}, set fillStyle(v) {} }), toDataURL: () => 'data:,', set width(v) {}, set height(v) {} }) },
     // --- helpers ---
@@ -239,9 +244,11 @@ ok('the intel she picks up decides whether she gets the man she aimed at');
 // ---- the pole and the knife are in her hands, usable like any other weapon ----
 W.inv.pole16 = 0; W.inv.ivuus16 = 0; W.story.kit16 = null;
 const kitTick = W.hooks.find(([e, , o]) => e === 'tick:filter' && o.id === 'lead/kit16:tick')[1];
-W.isLisuna = false; kitTick(null, 3);
-assert.equal(W.inv.pole16 | 0, 0, 'Mateo is not handed her pole');
-W.isLisuna = true; kitTick(null, 3);
+// Mateo's part: lisunaDays.live() is still set from her act and never cleared, which is exactly the trap.
+W.herActLeg = null; W.herDayInHisStory = false; W.staleFlag = true; kitTick(null, 3);
+assert.equal(W.inv.pole16 | 0, 0, 'Mateo is not handed her pole, however stale lisunaDays.live() is');
+// Her own act, mid-leg.
+W.herActLeg = 'open-day-2'; kitTick(null, 3);
 assert.equal(W.inv.pole16, 1, 'she has the pole');
 assert.equal(W.inv.ivuus16, 1, 'she has the bone knife');
 for (const id of ['pole16', 'ivuus16']) {
@@ -257,6 +264,9 @@ assert.equal(kept.pole, 1); assert.equal(kept.knife, 1, 'the save remembers she 
 const kitLoad = W.hooks.find(([e, , o]) => e === 'extLoad:after' && o.id === 'lead/kit16:load')[1];
 kitLoad({}); W.inv.pole16 = 0; W.inv.ivuus16 = 0; kitTick(null, 3);
 assert.equal(W.inv.pole16, 1, 'an old save with no kit field gives them on the next check');
+// And one of her days inside Mateo's story counts too.
+W.story.kit16 = null; W.herActLeg = null; W.herDayInHisStory = true; W.inv.pole16 = 0; W.inv.ivuus16 = 0; kitTick(null, 3);
+assert.equal(W.inv.pole16, 1, 'her day inside his story gives them too');
 ok('the pole and the knife are hers, on the hotbar, and a lost one stays lost');
 
 assert.equal(W.KIT16.ST.err, '', 'KIT16 recorded no error');

@@ -26,7 +26,13 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
      The pole especially: `look()`'s ground walk is tuned against a stubbed terrain, not against the real island, so the
      crossing and descent limits will want moving once a person has jumped a real barranco with it.
   2. **The pole and the knife are now in her hands** (KIT16, `055zzzzza-lisuna-kit.js`, 24 Dec): given once whenever the
-     player is Lisuna, on the hotbar, used like any other weapon. `DOSE16.mark`/`taste`/`whoTakes` are still waiting for
+     player is Lisuna, on the hotbar, used like any other weapon. **Not yet confirmed in a running game** — KIT16 asks
+     whose part is being played with `HH.whoWakes16.awake` and `HH.shore18.state().lisuna.leg`, copying 055zzzzx's own
+     test, and that pairing has only been exercised against stubs. The first build of it used
+     `HH.lisunaDays.live()`, which is wrong twice over and is worth knowing about if something similar is written
+     again: it is not set until a scripted leg of her days has run, and it is never set back to null, so she would
+     start empty-handed and Mateo would later be handed her knife. If the pad run shows the kit not arriving, this
+     predicate is the first place to look. `DOSE16.mark`/`taste`/`whoTakes` are still waiting for
      the mission, which is the only part deliberately unbuilt.
   3. The pole has no third-person animation of its own: it draws in first person and carries on the back, and a thrust
      uses the sword class's existing motion.

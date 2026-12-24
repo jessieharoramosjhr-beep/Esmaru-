@@ -27,12 +27,18 @@ const KIT16 = (() => {
   const ST = { pole: 0, knife: 0, err: '' };
   const rec = () => { try { return story.kit16 || (story.kit16 = { pole: 0, knife: 0 }); } catch (_) { return { pole: 0, knife: 0 }; } };
 
-  /* Is the player Lisuna? Her own days, or one of her days inside Mateo's story. */
+  /* Is the player Lisuna? This is the game's own way of asking whose part is being played, copied from 055zzzzx's
+     story replay: `whoWakes16.awake` for one of her days inside Mateo's story, and otherwise the leg of her own act
+     on `shore18`'s state.
+
+     NOT `HH.lisunaDays.live()`, which was the first thing tried here and is wrong twice over: it is only set once a
+     scripted leg of her days has run, so she would walk around her own island with empty hands until one did, and it
+     is never set back to null, so once it had been set Mateo would be handed her knife. */
   function hers() {
     try {
-      if (HH.lisunaDays && HH.lisunaDays.live && HH.lisunaDays.live()) return true;
-      if (HH.whoWakes16 && HH.whoWakes16.awake) return true;
-      return false;
+      if (HH.whoWakes16 && HH.whoWakes16.awake) return true;      /* her day, inside his story */
+      const leg = HH.shore18 && HH.shore18.state && HH.shore18.state();
+      return !!(leg && leg.lisuna && leg.lisuna.leg);             /* her own act is the one running */
     } catch (_) { return false; }
   }
 
