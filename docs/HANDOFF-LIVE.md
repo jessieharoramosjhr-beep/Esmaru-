@@ -25,6 +25,16 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   1. **The controller run.** Nothing here has been played on the virtual Xbox pad and there are no screenshots in `qa/`.
      The pole especially: `look()`'s ground walk is tuned against a stubbed terrain, not against the real island, so the
      crossing and descent limits will want moving once a person has jumped a real barranco with it.
+  0. **The saves of all four modules were broken and the controller run found it (24 Dec).** POLE16, DOSE16, KIT16 and
+     SAFE16 all kept their record on `story.<name>`. **There is no `story` global in this codebase** - every `story` is
+     a function-local (`const story = W.story || copy(shore()?.lisuna) || {}` in `055zzzzo`, `const story = () =>
+     HH.lisunaDays?.live?.()?.story` in `055zzzzc`), so each write threw a ReferenceError that the modules' own
+     `try/catch` swallowed, and every read came back empty. Nothing looked wrong: no page error, no module error, and
+     every stub test passed, because the stubs supplied a `story` object the game does not have. It only showed when the
+     game was played - the pole's spot never stuck, so the Pick up prompt never appeared. Each module now keeps its
+     record in its own closure and carries it in the save through the `extSave`/`extLoad` hooks it already had.
+     DOSE16's intel read now comes off the shore record, `HH.shore18.state().lisuna.prep16.intel`, where `055zzzzo`
+     really keeps it. **If you add a module here, do not reach for `story`.**
   2. **The pole and the knife are now in her hands** (KIT16, `055zzzzza-lisuna-kit.js`, 24 Dec): given once whenever the
      player is Lisuna, on the hotbar, used like any other weapon. **Not yet confirmed in a running game** — KIT16 asks
      whose part is being played with `HH.whoWakes16.awake` and `HH.shore18.state().lisuna.leg`, copying 055zzzzx's own

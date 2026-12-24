@@ -96,3 +96,32 @@ where the ground is; a descent spends breath; a hard plant near the limit splits
 is a dagger-type blade, hers, and only one is ever given.
 
 **Not yet done:** the run on the virtual Xbox pad with screenshots in `qa/`. See `docs/HANDOFF-LIVE.md`.
+
+
+## Where she keeps it [S Jessie, 24 Dec 2026]
+
+> "She should have the bone and the pole from the beginning, or she has to pick it up from her house as she goes for
+> Aulinai, she takes it everywhere for protection" · "And she puts it back in the same spot when she's not using, she
+> also sleeps in that house" · "Make it her safe house basically lol"
+
+The pole is not handed to Lisuna. It leans on one spot in her house, she takes it on her way out, and she puts it back
+on the same spot when she is done. Her house is her safe house: she sleeps there, and that is the wall the pole stands
+against. The first time, in the middle of Aulinai's wave and the chase that follows (`055zzzb`), the camera turns her
+head to it and the game's own Interact prompt reads **Pick up the pole**, on Y.
+
+**Why a spot and not a gift.** [G] Handing her the kit means something has to answer "is the player Lisuna right now?",
+and that question is answered badly here: KIT16's first version keyed off `HH.lisunaDays.live()`, which is set only once
+a scripted leg of her days has run and is never set back to null, so she would start empty-handed and Mateo would later
+be handed her bone knife. A spot in her own house needs no such test, because the house is only there in her act. The
+realism argument came second and the bug argument came first.
+
+**The knife is not the pole.** [G] It is a belt knife, so she keeps it on her once she has it; three metres of Canary
+pine goes back against the wall. That is the honest reading of "she puts it back".
+
+Built in `055zzzzzc-her-safe-house.js` (SAFE16). Checks: `tests/pole-and-flesh.cjs` (27) and `tests/her-safe-house.cjs`
+(on the controller, screenshots in `qa/safe-house/`).
+
+**Still to do:** the pole has no resting model at the spot yet - the game points at it with the NAV69 guide marker and
+the head turn, but there is nothing leaning on the wall to look at. `c117Put` needs a mesh registered in `C117_BUILD`,
+the way `055zzzzz8-the-common.js` registers `aulin16`. And `SAFE16.teach()` is not yet called from Aulinai's wave in
+`055zzzb`: the turn and the prompt work and are tested, but the scene does not fire them.
