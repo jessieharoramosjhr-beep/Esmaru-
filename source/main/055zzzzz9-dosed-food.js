@@ -1,5 +1,5 @@
 /* =====================================================================================================================
-   055zzzzz6 DOSE16 (HH.dose16): Pale flesh put into water or food.
+   055zzzzz9 DOSE16 (HH.dose16): Pale flesh put into water or food.
 
    What: a vessel or a meal can be made to carry Pale flesh — wrung into a water jug, cut fine into a pot, cooked and
    handed over as a gift. Whoever swallows the first of it takes the Pale sickness by med71's own FLESH route, and then

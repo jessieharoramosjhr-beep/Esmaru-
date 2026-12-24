@@ -1,5 +1,5 @@
 /* =====================================================================================================================
-   055zzzzz4 POLE16 (HH.pole16): the shepherd's pole — the islanders' lanza.
+   055zzzzz7 POLE16 (HH.pole16): the shepherd's pole — the islanders' lanza.
 
    What: a long pole, carried on the back, that does two things the island already needed.
    1. It moves her. Plant it at the lip of a barranco and cross, or plant it over a drop and ride the shaft down.

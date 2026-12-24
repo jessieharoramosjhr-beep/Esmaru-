@@ -4,7 +4,7 @@ Jessie's optional mission, proposed and decided on 24 December 2026. **The missi
 are. This is the design record: her decisions in her words, what is settled, what it costs, and what is still open.
 
 Script package: `docs/scripts/lisuna/open/the-hungry-men/`.
-Mechanics: `source/main/055zzzzz4-shepherds-pole.js`, `055zzzzz5-bone-blade.js`, `055zzzzz6-dosed-food.js`.
+Mechanics: `source/main/055zzzzz7-shepherds-pole.js`, `055zzzzz8-bone-blade.js`, `055zzzzz9-dosed-food.js`.
 Research: `docs/SHEPHERDS-POLE.md`, `docs/COOKING.md`, `docs/PALE-BITE.md`.
 
 ## 1. The idea, in Jessie's words
@@ -97,9 +97,9 @@ game with them. This list is so she can see the price before anything is built.
 
 | Module | What it is |
 |---|---|
-| `055zzzzz4-shepherds-pole.js` POLE16 | The lanza: crossing a barranco, riding a drop down the shaft (both PK119 moves), 3.4 m reach, a point that kills, and it can break. Research and the named gaps: `docs/SHEPHERDS-POLE.md` |
-| `055zzzzz5-bone-blade.js` BONE16 | Her carved bone knife, `ivuus16`. Tool type `dagger`, so COOK16's `cutPale` takes it. Hers, not crafted |
-| `055zzzzz6-dosed-food.js` DOSE16 | Pale flesh in water or food. `mark(what, o)` / `taste(e, what)` / `playerTaste(what)`. One mouthful, one person, flesh route, cooked-through refused, the immune and children untouched, marks stale after three days |
+| `055zzzzz7-shepherds-pole.js` POLE16 | The lanza: crossing a barranco, riding a drop down the shaft (both PK119 moves), 3.4 m reach, a point that kills, and it can break. Research and the named gaps: `docs/SHEPHERDS-POLE.md` |
+| `055zzzzz8-bone-blade.js` BONE16 | Her carved bone knife, `ivuus16`. Tool type `dagger`, so COOK16's `cutPale` takes it. Hers, not crafted |
+| `055zzzzz9-dosed-food.js` DOSE16 | Pale flesh in water or food. `mark(what, o)` / `taste(e, what)` / `playerTaste(what)`. One mouthful, one person, flesh route, cooked-through refused, the immune and children untouched, marks stale after three days |
 
 One change to an existing module: `055zzzd-the-bite.js`'s fever scan now reads a course taken by eating as well as one
 taken from a bite, so an infected man shows the same stages, the same lines and the same 95% roll. It is the same

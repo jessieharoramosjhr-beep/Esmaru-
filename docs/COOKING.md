@@ -102,7 +102,7 @@ a river still infects nobody, because only swallowing the flesh does.
 What follows from that, and from **[J]** "only one person ingest it and turns (canon)":
 
 - **One mouthful, one person.** A dosed vessel infects the FIRST person to swallow from it and is then spent. It cannot
-  take a second. `DOSE16` (`source/main/055zzzzz6-dosed-food.js`) enforces it, and it is the cap on the whole of
+  take a second. `DOSE16` (`source/main/055zzzzz9-dosed-food.js`) enforces it, and it is the cap on the whole of
   The Hungry Men (`docs/plans/LISUNA-POISON.md`).
 - **Cooked through still ruins it.** The rule above holds: through the fire the sickness burns out and the flesh heals
   instead, so a portion cooked properly doses nobody and `DOSE16.mark` refuses it. Seared — "red at the bone" — still

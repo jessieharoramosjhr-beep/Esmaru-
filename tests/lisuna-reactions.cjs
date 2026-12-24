@@ -24,8 +24,11 @@ const api=ctx.HH.lisunaVoice,flush=()=>new Promise(ok=>setImmediate(ok));
 (async()=>{
   // lisuna_whistle_01.mp3 shares the folder but belongs to the whistle (055zzzw), not to her voiced lines.
   const names=fs.readdirSync('game/audio/voice/lisuna').filter(n=>n.endsWith('.mp3')&&n!=='lisuna_whistle_01.mp3').sort();
-  assert.equal(names.length,30);
-  assert.deepEqual(Object.keys(api.lines).map(k=>'lisuna_'+k+'_01.mp3').sort(),names);
+  // Later scenes keep their takes in the same folder (the supper, the ravine, the crawl), so each file must be a line here or be credited.
+  const mine=Object.keys(api.lines).map(k=>'lisuna_'+k+'_01.mp3'),credits=fs.readFileSync('game/audio/voice/lisuna/CREDITS.md','utf8');
+  assert.equal(mine.length,30);
+  assert.deepEqual(mine.filter(n=>!names.includes(n)),[],'every line has its recording');
+  assert.deepEqual(names.filter(n=>!mine.includes(n)&&!credits.includes(n)&&!credits.includes(n.replace('.mp3',''))),[],'every other take is credited');
   assert.equal(api.cue('missing'),false);
   api.cue('combat_grabbed');api.stop();await flush();
   assert.equal(api.played,0,'late decode must not cross a cut');

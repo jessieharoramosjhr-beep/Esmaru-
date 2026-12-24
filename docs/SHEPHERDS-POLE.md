@@ -1,6 +1,6 @@
 # The shepherd's pole, and a blade of bone
 
-Research for POLE16 (`source/main/055zzzzz4-shepherds-pole.js`) and BONE16 (`source/main/055zzzzz5-bone-blade.js`).
+Research for POLE16 (`source/main/055zzzzz7-shepherds-pole.js`) and BONE16 (`source/main/055zzzzz8-bone-blade.js`).
 Asked for by Jessie on 24 December 2026: Lisuna "should be able to fight, she's 18, was taught to fight by her people and
 should have one of the stick things as a weapon as well as her carved bone knife", and "the Shepard pole helps her go
 through the island faster, and she stabs enemies with the sharp part of it or hits them with [it]".
@@ -48,7 +48,7 @@ Claims are tagged **[S]** sourced or **[G]** a game inference from sourced facts
 
 ## 3. What was built from it
 
-`source/main/055zzzzz4-shepherds-pole.js` (POLE16). Item `pole16`, "Shepherd's Pole", made of 4 sticks and 3 fibre — no
+`source/main/055zzzzz7-shepherds-pole.js` (POLE16). Item `pole16`, "Shepherd's Pole", made of 4 sticks and 3 fibre — no
 iron in the recipe. It carries on the back beside the axe and the palo (`BW16`).
 
 | | Value | Why |
@@ -76,7 +76,7 @@ stands anyway — her father could fight, and they killed him from behind.
 
 ## 4. The bone knife
 
-`source/main/055zzzzz5-bone-blade.js` (BONE16). Item `ivuus16`, "Carved Bone Knife" — *ivuus* is Keilan for knife.
+`source/main/055zzzzz8-bone-blade.js` (BONE16). Item `ivuus16`, "Carved Bone Knife" — *ivuus* is Keilan for knife.
 
 - **[S]** The islanders' cutting edge is stone or bone. Espinosa records *tabonas*, obsidian flakes, used to bleed and
   to cut. Iron blades on this island in 1495 are Castilian.

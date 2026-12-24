@@ -99,7 +99,7 @@ const BFACE = { on: true, cap: true, err: null, patched: false, xt: null, dbg: n
       const W = 128, H = texH(BFACE.n), D = new Uint8Array(W * H * 4).fill(128);
       U.forEach((A, u) => { if (u >= BFACE.n || (u + 1) * 40 > H) return; for (let i = 0; i < n; i++) { const r = Math.floor(i / W), c = i - r * W, o = ((u * 40 + r) * W + c) * 4;
         for (let k = 0; k < 3; k++) D[o + k] = Math.max(1, Math.min(255, Math.round(A[i * 3 + k] / mx * 127 + 128))); D[o + 3] = 255; } });
-      const tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, tx);
+      const tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, tx);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, D);
       for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
       gl.activeTexture(gl.TEXTURE0); HMH.xt = tx; HMH.xs = mx; BFACE.xt = H;

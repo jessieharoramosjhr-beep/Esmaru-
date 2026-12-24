@@ -53,7 +53,7 @@ function world() {
   const base = Math.random;
   ctx.Math = Object.create(Math); ctx.Math.random = () => rnd;
   vm.createContext(ctx);
-  for (const f of ['055zzzzz4-shepherds-pole.js', '055zzzzz5-bone-blade.js', '055zzzzz6-dosed-food.js']) vm.runInContext(read(f), ctx, { filename: f });
+  for (const f of ['055zzzzz7-shepherds-pole.js', '055zzzzz8-bone-blade.js', '055zzzzz9-dosed-food.js']) vm.runInContext(read(f), ctx, { filename: f });
   Math.random = base;
   return ctx;
 }

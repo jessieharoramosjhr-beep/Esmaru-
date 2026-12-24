@@ -188,12 +188,12 @@ the D-pad Speak/whistle slot from BODYPAD16 in 055zzz1).
   Jessie asked for the pole anyway on 24 Dec, so it is built with the gap named rather than papered over, and without
   iron: fire-hardened pine with a bone point. What the sources do support is the functional account — herders working
   ground with no path — which is why the mechanic earns its place.
-- **Built, 24 Dec 2026: POLE16, `source/main/055zzzzz4-shepherds-pole.js`.** `pole16`, carried on the back, 3.1 m [S].
+- **Built, 24 Dec 2026: POLE16, `source/main/055zzzzz7-shepherds-pole.js`.** `pole16`, carried on the back, 3.1 m [S].
   Two **PK119** moves rather than a parallel movement system: `polecross` over a barranco up to 4.3 m, and `poledrop`
   riding the shaft down a drop of 1.6–6.2 m, which is what the real *salto* is mostly for [S]. Breath per metre; past
   72% of the limit the shaft splits, she loses it and lands on it, as this section asked. In a fight it has the longest
   reach in the game (3.4 m) and, unlike 034's club and palo, the point kills — Jessie, 24 Dec: "she stabs enemies with
-  the sharp part of it". Her bone knife came with it (BONE16, `055zzzzz5-bone-blade.js`). Test
+  the sharp part of it". Her bone knife came with it (BONE16, `055zzzzz8-bone-blade.js`). Test
   `node tests/pole-and-flesh.cjs`; the controller run is still to do.
 
 ### 3.3b Feed the hungry men (optional, 24 Dec 2026)

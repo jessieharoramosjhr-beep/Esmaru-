@@ -10,9 +10,9 @@
 
 Not built. The script is for Jessie's read. What is built and tested underneath it, on 24 December:
 
-- `source/main/055zzzzz4-shepherds-pole.js` — POLE16, the lanza: crossing a barranco, riding a drop down the shaft, and the longest reach in the game with a point that kills.
-- `source/main/055zzzzz5-bone-blade.js` — BONE16, her carved bone knife, a dagger-type blade so COOK16's `cutPale` takes it.
-- `source/main/055zzzzz6-dosed-food.js` — DOSE16, Pale flesh in water or food: one mouthful, one person, by med71's flesh route.
+- `source/main/055zzzzz7-shepherds-pole.js` — POLE16, the lanza: crossing a barranco, riding a drop down the shaft, and the longest reach in the game with a point that kills.
+- `source/main/055zzzzz8-bone-blade.js` — BONE16, her carved bone knife, a dagger-type blade so COOK16's `cutPale` takes it.
+- `source/main/055zzzzz9-dosed-food.js` — DOSE16, Pale flesh in water or food: one mouthful, one person, by med71's flesh route.
 - `node tests/pole-and-flesh.cjs` — 17 checks, passing. The controller run on the virtual pad is still to do.
 
 ## The three rules this script may not break [S Jessie, 24 Dec 2026]

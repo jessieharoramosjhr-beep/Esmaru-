@@ -47,7 +47,7 @@
   "Esmaru-v1.10-Development-Notes.pdf": {
    "title": "Built on 24 December: the pole, the knife, the dosing",
    "sections": [
-    ["Three modules", "055zzzzz4-shepherds-pole.js (POLE16), 055zzzzz5-bone-blade.js (BONE16) and 055zzzzz6-dosed-food.js (DOSE16). The mission they are for is not built: Jessie asked for the mechanics only."],
+    ["Three modules", "055zzzzz7-shepherds-pole.js (POLE16), 055zzzzz8-bone-blade.js (BONE16) and 055zzzzz9-dosed-food.js (DOSE16). The mission they are for is not built: Jessie asked for the mechanics only."],
     ["Nothing parallel", "The pole's two moves are registered with the existing parkour system, not beside it. The bone knife takes the dagger tool type so every check that already asks for a blade accepts it. The dosing uses the flesh infection route the sickness already has, and its one change elsewhere is a single line so that a course taken by eating shows the same fever as one taken from a bite."],
     ["Research and its gaps", "docs/SHEPHERDS-POLE.md records the sources for the pole and names what they do not support: the practice is not attested for the 1490s, and the iron point is post-conquest. Built without iron, with the gap written down."],
     ["Tests", "node tests/pole-and-flesh.cjs passes with 17 checks; tests/pale-bite.cjs and tests/eaten-alive.cjs still pass. The controller run is outstanding."]
