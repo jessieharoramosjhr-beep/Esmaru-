@@ -47,7 +47,10 @@ const POLE16 = (() => {
 
   const has = () => { try { const h = held(); return !!(h && h.kind === 'tool' && h.tool && h.tool.type === 'pole'); } catch (_) { return false; } };
   const carried = () => { try { return has() || (inv.pole16 | 0) > 0; } catch (_) { return false; } };
-  const rec = () => { try { return story.pole16 || (story.pole16 = { broke: 0 }); } catch (_) { return { broke: 0 }; } };
+  /* Kept in the module and carried in the save by the hooks below. There is no `story` global in this codebase:
+     every `story` is a function-local, so the old `story.pole16` threw and the catch hid it. Found on the controller. */
+  const REC = { broke: 0 };
+  const rec = () => REC;
 
   /* ---------- what is in front: a gap to cross, or a drop to ride down ---------- */
   /* Walks forward along the ground in 0.25 m steps. The first step with no support under it is the lip; after it we

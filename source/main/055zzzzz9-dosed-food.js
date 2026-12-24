@@ -23,7 +23,7 @@
    `palemeat16` and the player's dose (055zzm), which is untouched — a player who eats it themselves goes through
    COOK16 exactly as before.
    Frame rules: one 2 s poll shared with nothing, no allocation in it; the marks are a short fixed list.
-   Save: story.dose16 {marks:[...]} (optional; an old save has none and loads).
+   Save: dose16 {marks:[...]} through extSave/extLoad (optional; an old save has none and loads).
    Test: tests/dosed-food.cjs.
    ===================================================================================================================== */
 const DOSE16 = (() => {
@@ -31,7 +31,10 @@ const DOSE16 = (() => {
   const ST = { marked: 0, taken: 0, refused: 0, err: '' };
   const api = {};
 
-  const rec = () => { try { return story.dose16 || (story.dose16 = { marks: [] }); } catch (_) { return { marks: [] }; } };
+  /* In the module, carried in the save by the hooks below. `story` is not a global here - every one is a
+     function-local - so the old `story.dose16` threw and the catch hid it. Found by playing it on the pad. */
+  const REC = { marks: [] };
+  const rec = () => REC;
   const err = (x, where) => { ST.err = where + ': ' + String(x && x.message || x); };
   const D = () => { try { return typeof ensureMedical71 === 'function' ? ensureMedical71() : null; } catch (_) { return null; } };
 
@@ -97,8 +100,14 @@ const DOSE16 = (() => {
      it she is guessing, and the roster decides: Diego hands the bowl to Arkaitz, the wrong man lifts the jug. */
   api.INTEL = { jug: 'drinksFirst', bowl: 'eatsFirst', pot: 'potFirst' };
   api.knows = function (what) {
-    try { const k = api.INTEL[what]; return !!(k && story.prep16 && story.prep16.intel && story.prep16.intel[k]); }
-    catch (_) { return false; }
+    /* prep16 is kept on the shore record (055zzzzo writes it there as `story.prep16` on a local that is copied back
+       from `shore()?.lisuna`), so that is where it is read from, not from a `story` global that does not exist. */
+    try {
+      const k = api.INTEL[what]; if (!k) return false;
+      const s = HH.shore18 && HH.shore18.state && HH.shore18.state();
+      const pr = s && s.lisuna && s.lisuna.prep16;
+      return !!(pr && pr.intel && pr.intel[k]);
+    } catch (_) { return false; }
   };
   /* roster: everyone who could reach this vessel, in the order the scene would have them reach it.
      aimed: the one she meant. Returns whoever actually takes the first mouthful, or null for an empty roster. */

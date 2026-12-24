@@ -20,19 +20,29 @@
 
    Hooks: 000's `giveItem`, which already puts a new item in the first empty hotbar slot. No other module is edited.
    Frame rules: one check every two seconds, shared with nothing, allocating nothing; it stops asking once both are out.
-   Save: story.kit16 {pole, knife} — both optional, so an old save loads and simply gets them on the next check.
+   Save: kit16 {pole, knife} — both optional, so an old save loads and simply gets them on the next check.
    Test: tests/pole-and-flesh.cjs.
    ===================================================================================================================== */
 const KIT16 = (() => {
   const ST = { pole: 0, knife: 0, err: '' };
-  const rec = () => { try { return story.kit16 || (story.kit16 = { pole: 0, knife: 0 }); } catch (_) { return { pole: 0, knife: 0 }; } };
+  /* In the module, carried in the save by the hooks below; `story` is no global here. See 055zzzzzc for the whole story. */
+  const REC = { pole: 0, knife: 0 };
+  const rec = () => REC;
 
-  /* Is the player Lisuna? Her own days, or one of her days inside Mateo's story. */
+  /* Is the player Lisuna? This is the game's own way of asking whose part is being played, copied from 055zzzzx's
+     story replay: `whoWakes16.awake` for one of her days inside Mateo's story, and otherwise the leg of her own act
+     on `shore18`'s state.
+
+     NOT `HH.lisunaDays.live()`, which was the first thing tried here and is wrong twice over: it is only set once a
+     scripted leg of her days has run, so she would walk around her own island with empty hands until one did, and it
+     is never set back to null, so once it had been set Mateo would be handed her knife. */
   function hers() {
     try {
-      if (HH.lisunaDays && HH.lisunaDays.live && HH.lisunaDays.live()) return true;
-      if (HH.whoWakes16 && HH.whoWakes16.awake) return true;
-      return false;
+      /* SAFE16 does this properly and caches it: shore18.state() is a deep JSON copy and this runs on the tick. */
+      if (HH.safeHouse16 && HH.safeHouse16.hers) return HH.safeHouse16.hers();
+      if (HH.whoWakes16 && HH.whoWakes16.awake) return true;      /* her day, inside his story */
+      const leg = HH.shore18 && HH.shore18.state && HH.shore18.state();
+      return !!(leg && leg.lisuna && leg.lisuna.leg);             /* her own act is the one running */
     } catch (_) { return false; }
   }
 
@@ -60,7 +70,10 @@ const KIT16 = (() => {
       if (!running || paused || inMenu) return r;
       const R = rec(); if (R.pole && R.knife) return r;          /* both out: stop asking */
       acc += dt || 0; if (acc < 2) return r; acc = 0;
-      if (hers()) give(false);
+      /* Jessie, 24 Dec: the pole lives on its spot in her house and she takes it on the way out, so nothing is handed
+         over here any more. SAFE16 (055zzzzzc) is the only way she is armed. Kept as the fallback for a save that is
+         already past the house with neither in hand, so nobody is left defenceless by the change. */
+      if (hers() && !(HH.safeHouse16 && HH.safeHouse16.spotted())) give(false);
     } catch (x) { ST.err = 'tick: ' + String(x && x.message || x); }
     return r;
   }, { id: 'lead/kit16:tick', owner: 'lead', order: 99507 });
