@@ -189,3 +189,13 @@ game's own caption. Hooked up in `055zzzzy-supper-voices.js`; the script is in `
 | lisuna_watch_thought_02.mp3 | 4.99 s | The fourth knot presses into my palm. I listen for the second knock. | Nen romatami nutesa kemautha. Ne tavi natau tavutha. | thought, if she kept the cord |
 | lisuna_watch_thought_03.mp3 | 5.80 s | I picture Mother smoothing the cord across her knee. She’ll know whose knot it is. | Ne inun nute tamisa losinthutha. Ta tensonka: hain romatami. | thought, if she sent the cord home |
 | lisuna_watch_thought_04.mp3 | 5.72 s | Wood against wood. I nearly call out. Then the blade of an oar comes out of the water. | Kosura kosu. Ne thethel hulatha. Ilu venave kosu aikotha. | thought |
+
+## The Ferry Knot (23 Dec)
+
+Supplied by Jessie, 23 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono MP3 (renamed only). Keilan is spoken; the English is the
+game's own caption. Hooked up in `055zzzzy-supper-voices.js`; the script is in `docs/scripts/lisuna/day-02/the-ferry-knot/`. 
+
+| File | Length | Caption | Keilan | Direction |
+|---|---|---|---|---|
+| lisuna_knot_01.mp3 | 8.20 s | I saw him at the post. Oren was with him. That’s all I can swear to. | Ne tesensa ta thekiltha. Oren tara aailtha. Ne huthin ko naletha. | careful, choosing each word |
+| lisuna_knot_02.mp3 | 2.12 s | He asked for you. | Ta siki kuliltha. | gentle, not quite true |

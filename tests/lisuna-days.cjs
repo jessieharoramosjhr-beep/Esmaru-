@@ -46,7 +46,7 @@ function playthrough(picks,legs={},resume,listen="heard",preset={}){
     setStage(fn){stageFn=fn},
     travelTo(){throw new Error('days must use ctx.travel')}
   };
-  const cams=[],helpers={camera:(x,y,z)=>cams.push(x,z),light(){},beat:1,talk:()=>false};
+  const cams=[],helpers={home:q=>({x:q.x,y:q.y||0,z:q.z,sx:0,sz:1,d:2.6,near:[]}),camera:(x,y,z)=>cams.push(x,z),light(){},beat:1,talk:()=>false,says:()=>({talk:false})};
   let options=[],frame;
   const ctx={story,island,
     perform(lines,v,done){

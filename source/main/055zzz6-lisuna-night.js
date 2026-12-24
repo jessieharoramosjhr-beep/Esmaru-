@@ -193,11 +193,13 @@ HH.firstNight=(()=>{
       const [speaker,text,duration,shot]=r.lines[r.i];
       r.elapsed=0;r.v.shot=shot;r.v.speaker=speaker;
       el('small').textContent=speaker;el('p').textContent=text;
-      island.scene('The bowl',speaker,duration-.48,'guard');
+      const said=HH.supperVoice16?.pages.page(text);   // a line lasts as long as its voice
+      r.lasts=said?Math.max(duration,said.len+.75):duration;
+      island.scene('The bowl',speaker,r.lasts-.48,'guard');
     }
     function stopReel(reason){
       if(!reel)return;
-      const r=reel;reel=null;
+      const r=reel;reel=null;HH.supperVoice16?.pages.hush();
       island.observeScene(null);el('nav').replaceChildren();stick=null;
       el('footer').textContent='↑ ↓ Choose    A / Enter Act';
       r.done(reason);
@@ -217,7 +219,7 @@ HH.firstNight=(()=>{
       }
       const msg=r.danger>.6&&!v.known?'Oren is turning · crouch or ease back':v.shot==='hands'&&v.seen?'Blood is soaking through Oren’s bandage.':v.low?'Low behind the wall':'Right stick / drag to look · left stick / A D to lean · C / X / Y';
       if(el('footer').textContent!==msg)el('footer').textContent=msg;
-      if(r.elapsed>=r.lines[r.i][2]){
+      if(r.elapsed>=r.lasts){
         if(++r.i===r.lines.length)return stopReel('heard');
         reelLine(r);
       }

@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/scripts/README.md](../../scripts/README.md) | 3176 |
+| [docs/scripts/README.md](../../scripts/README.md) | 3215 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx) | 131315 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/README.md](../../scripts/lisuna/day-01/a-broken-thread/README.md) | 805 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/dialogue.md](../../scripts/lisuna/day-01/a-broken-thread/dialogue.md) | 1771 |
@@ -30,18 +30,18 @@
 | [docs/scripts/lisuna/day-01/the-cliff-watch/dialogue.md](../../scripts/lisuna/day-01/the-cliff-watch/dialogue.md) | 2604 |
 | [docs/scripts/lisuna/day-01/the-cliff-watch/elevenlabs.md](../../scripts/lisuna/day-01/the-cliff-watch/elevenlabs.md) | 3608 |
 | [docs/scripts/lisuna/day-01/the-second-knock/elevenlabs.md](../../scripts/lisuna/day-01/the-second-knock/elevenlabs.md) | 5395 |
-| [docs/scripts/lisuna/day-02/follow-the-bare-prints/Esmaru_Follow_the_Bare_Prints_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-02/follow-the-bare-prints/Esmaru_Follow_the_Bare_Prints_Playable_Scene_and_Voice_Lines.docx) | 268564 |
-| [docs/scripts/lisuna/day-02/follow-the-bare-prints/README.md](../../scripts/lisuna/day-02/follow-the-bare-prints/README.md) | 945 |
-| [docs/scripts/lisuna/day-02/follow-the-bare-prints/dialogue.md](../../scripts/lisuna/day-02/follow-the-bare-prints/dialogue.md) | 4051 |
-| [docs/scripts/lisuna/day-02/follow-the-bare-prints/elevenlabs.md](../../scripts/lisuna/day-02/follow-the-bare-prints/elevenlabs.md) | 12011 |
+| [docs/scripts/lisuna/day-02/follow-the-bare-prints/Esmaru_Follow_the_Bare_Prints_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-02/follow-the-bare-prints/Esmaru_Follow_the_Bare_Prints_Playable_Scene_and_Voice_Lines.docx) | 267845 |
+| [docs/scripts/lisuna/day-02/follow-the-bare-prints/README.md](../../scripts/lisuna/day-02/follow-the-bare-prints/README.md) | 1521 |
+| [docs/scripts/lisuna/day-02/follow-the-bare-prints/dialogue.md](../../scripts/lisuna/day-02/follow-the-bare-prints/dialogue.md) | 4161 |
+| [docs/scripts/lisuna/day-02/follow-the-bare-prints/elevenlabs.md](../../scripts/lisuna/day-02/follow-the-bare-prints/elevenlabs.md) | 8688 |
 | [docs/scripts/lisuna/day-02/get-to-asha/Esmaru_Get_to_Asha_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-02/get-to-asha/Esmaru_Get_to_Asha_Playable_Scene_and_Voice_Lines.docx) | 110591 |
 | [docs/scripts/lisuna/day-02/get-to-asha/README.md](../../scripts/lisuna/day-02/get-to-asha/README.md) | 792 |
 | [docs/scripts/lisuna/day-02/get-to-asha/dialogue.md](../../scripts/lisuna/day-02/get-to-asha/dialogue.md) | 1553 |
 | [docs/scripts/lisuna/day-02/get-to-asha/elevenlabs.md](../../scripts/lisuna/day-02/get-to-asha/elevenlabs.md) | 4906 |
-| [docs/scripts/lisuna/day-02/the-ferry-knot/Esmaru_The_Ferry_Knot_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-02/the-ferry-knot/Esmaru_The_Ferry_Knot_Playable_Scene_and_Voice_Lines.docx) | 104260 |
-| [docs/scripts/lisuna/day-02/the-ferry-knot/README.md](../../scripts/lisuna/day-02/the-ferry-knot/README.md) | 825 |
-| [docs/scripts/lisuna/day-02/the-ferry-knot/dialogue.md](../../scripts/lisuna/day-02/the-ferry-knot/dialogue.md) | 2584 |
-| [docs/scripts/lisuna/day-02/the-ferry-knot/elevenlabs.md](../../scripts/lisuna/day-02/the-ferry-knot/elevenlabs.md) | 7445 |
+| [docs/scripts/lisuna/day-02/the-ferry-knot/Esmaru_The_Ferry_Knot_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-02/the-ferry-knot/Esmaru_The_Ferry_Knot_Playable_Scene_and_Voice_Lines.docx) | 103328 |
+| [docs/scripts/lisuna/day-02/the-ferry-knot/README.md](../../scripts/lisuna/day-02/the-ferry-knot/README.md) | 1199 |
+| [docs/scripts/lisuna/day-02/the-ferry-knot/dialogue.md](../../scripts/lisuna/day-02/the-ferry-knot/dialogue.md) | 2661 |
+| [docs/scripts/lisuna/day-02/the-ferry-knot/elevenlabs.md](../../scripts/lisuna/day-02/the-ferry-knot/elevenlabs.md) | 4979 |
 | [docs/scripts/lisuna/day-02/the-long-way/Esmaru_The_Long_Way_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-02/the-long-way/Esmaru_The_Long_Way_Playable_Scene_and_Voice_Lines.docx) | 203511 |
 | [docs/scripts/lisuna/day-02/the-long-way/README.md](../../scripts/lisuna/day-02/the-long-way/README.md) | 986 |
 | [docs/scripts/lisuna/day-02/the-long-way/dialogue.md](../../scripts/lisuna/day-02/the-long-way/dialogue.md) | 10862 |

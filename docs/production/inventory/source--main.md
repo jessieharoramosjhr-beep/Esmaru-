@@ -187,7 +187,7 @@
 | [source/main/055zzz3-dev-tools.js](../../../source/main/055zzz3-dev-tools.js) | 41959 |
 | [source/main/055zzz4-lisuna.js](../../../source/main/055zzz4-lisuna.js) | 6729 |
 | [source/main/055zzz5-lisuna-shore.js](../../../source/main/055zzz5-lisuna-shore.js) | 15867 |
-| [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 30243 |
+| [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 30418 |
 | [source/main/055zzz6z-hair-strands.js](../../../source/main/055zzz6z-hair-strands.js) | 17304 |
 | [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 25520 |
 | [source/main/055zzz8-lisuna-home.js](../../../source/main/055zzz8-lisuna-home.js) | 6151 |
@@ -195,8 +195,8 @@
 | [source/main/055zzzA-title-camera.js](../../../source/main/055zzzA-title-camera.js) | 6645 |
 | [source/main/055zzzB-first-touch.js](../../../source/main/055zzzB-first-touch.js) | 7461 |
 | [source/main/055zzza-aulinai.js](../../../source/main/055zzza-aulinai.js) | 3471 |
-| [source/main/055zzzb-island-night.js](../../../source/main/055zzzb-island-night.js) | 49549 |
-| [source/main/055zzzc-lisuna-days.js](../../../source/main/055zzzc-lisuna-days.js) | 95802 |
+| [source/main/055zzzb-island-night.js](../../../source/main/055zzzb-island-night.js) | 53395 |
+| [source/main/055zzzc-lisuna-days.js](../../../source/main/055zzzc-lisuna-days.js) | 96152 |
 | [source/main/055zzzd-the-bite.js](../../../source/main/055zzzd-the-bite.js) | 21266 |
 | [source/main/055zzzd1-heed.js](../../../source/main/055zzzd1-heed.js) | 2588 |
 | [source/main/055zzze-lisuna-talk.js](../../../source/main/055zzze-lisuna-talk.js) | 23684 |
@@ -244,10 +244,10 @@
 | [source/main/055zzzzv-bite-night.js](../../../source/main/055zzzzv-bite-night.js) | 19530 |
 | [source/main/055zzzzw-hand-motion.js](../../../source/main/055zzzzw-hand-motion.js) | 8424 |
 | [source/main/055zzzzx-story-replay.js](../../../source/main/055zzzzx-story-replay.js) | 32700 |
-| [source/main/055zzzzy-supper-voices.js](../../../source/main/055zzzzy-supper-voices.js) | 31171 |
+| [source/main/055zzzzy-supper-voices.js](../../../source/main/055zzzzy-supper-voices.js) | 35060 |
 | [source/main/055zzzzz-landing-crawl.js](../../../source/main/055zzzzz-landing-crawl.js) | 42224 |
 | [source/main/055zzzzz1-night-score.js](../../../source/main/055zzzzz1-night-score.js) | 18473 |
 | [source/main/055zzzzz2-crawl-rig.js](../../../source/main/055zzzzz2-crawl-rig.js) | 24132 |
 | [source/main/055zzzzz3-night-eyes.js](../../../source/main/055zzzzz3-night-eyes.js) | 15495 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 103781 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 104095 |

@@ -9,11 +9,11 @@
 | [tools/scripts/missions/a-light-to-come-home-to.py](../../../tools/scripts/missions/a-light-to-come-home-to.py) | 14197 |
 | [tools/scripts/missions/crawl-to-the-trees.py](../../../tools/scripts/missions/crawl-to-the-trees.py) | 11912 |
 | [tools/scripts/missions/follow-aulinai.py](../../../tools/scripts/missions/follow-aulinai.py) | 9162 |
-| [tools/scripts/missions/follow-the-bare-prints.py](../../../tools/scripts/missions/follow-the-bare-prints.py) | 15412 |
+| [tools/scripts/missions/follow-the-bare-prints.py](../../../tools/scripts/missions/follow-the-bare-prints.py) | 16160 |
 | [tools/scripts/missions/follow-the-castilian.py](../../../tools/scripts/missions/follow-the-castilian.py) | 21304 |
 | [tools/scripts/missions/get-to-asha.py](../../../tools/scripts/missions/get-to-asha.py) | 8568 |
 | [tools/scripts/missions/the-cliff-watch.py](../../../tools/scripts/missions/the-cliff-watch.py) | 14831 |
-| [tools/scripts/missions/the-ferry-knot.py](../../../tools/scripts/missions/the-ferry-knot.py) | 9200 |
+| [tools/scripts/missions/the-ferry-knot.py](../../../tools/scripts/missions/the-ferry-knot.py) | 9647 |
 | [tools/scripts/missions/the-first-encounter.py](../../../tools/scripts/missions/the-first-encounter.py) | 13192 |
 | [tools/scripts/missions/the-long-way.py](../../../tools/scripts/missions/the-long-way.py) | 24410 |
 | [tools/scripts/missions/the-third-morning.py](../../../tools/scripts/missions/the-third-morning.py) | 13830 |

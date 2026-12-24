@@ -153,6 +153,13 @@ HH.islandNight=(()=>{
     }
     return cells;
   }
+  // 007's fireflies are small flat cubes: right for a walk, squares on the lens in a held close picture. While one is on
+  // screen they go up out of sight.
+  let still16=false;
+  { const old=drawAmbient;drawAmbient=function(){
+    const F=live&&still16&&WX.fly;if(F)for(let o=0;o<F.length;o+=4){F[o]=camEx;F[o+1]=600;F[o+2]=camEz}
+    return old.apply(this,arguments);
+  } }
   function begin(root,knock){
     const shore=HH.shore18.state(),site=shore.aulinai||shore.land;
     const girl=LISUNA_HOME.entity(),mother=LISUNA_HOME.mother();
@@ -228,6 +235,40 @@ HH.islandNight=(()=>{
         if(room>HALT.room+.05){HALT.room=room;HALT.sx=sx;HALT.sz=sz;HALT.k=k}
       }
     }
+    // Home: mother and daughter kneel facing each other on the path to the door. A round house (012) has its door on the +z
+    // side with stones lining the first 1.8 m, so they sit just past those, in the middle, the open door and the hearth behind
+    // them, and the lens stands out along the path, between the stones. The side the lens stands on is found once: open air, clear sight of both faces, the most room; +z wins ties. Neighbours standing close by are left out of
+    // the picture (it's the middle of the night, and nobody else is meant to hear this).
+    const HOME16={for:null,x:0,y:0,z:0,sx:0,sz:1,d:2.6,room:-99,near:[]};
+    function homeSide(q){
+      const H=HOME16;if(H.for===q)return H;
+      let x=q.x,z=q.z,y=c117Gy(x,z),door=false;
+      for(const h of VALE63.structures||[]){
+        if(!h.style82||h.removed)continue;
+        const cx=h.x+MID81+.5,cz=h.z+MID81+.5+RL82;
+        if(Math.abs(q.x-cx)>2.5||q.z<cz||q.z>cz+5)continue;
+        for(const d of [2.6,3,3.4]){
+          const g=c117Gy(cx,cz+d);
+          if(Math.abs(g-y)<1.2&&Math.abs(c117Gy(cx-.6,cz+d)-g)<.2&&Math.abs(c117Gy(cx+.6,cz+d)-g)<.2){x=cx;z=cz+d;y=g;door=true;break}
+        }
+        break;
+      }
+      H.for=q;H.x=x;H.y=y;H.z=z;H.sx=0;H.sz=1;H.d=door?2.2:2.6;H.room=-99;H.near.length=0;
+      for(const e of ents)if(e?.v&&!e.dead&&!e.hidden&&Math.abs(e.x-x)<6&&Math.abs(e.z-z)<6)H.near.push(e);
+      for(const d of [2.6,2.2,3])for(let i=0;i<(door?3:16);i++){   // on the path: straight out, or a little to either side
+        const t=(i&1?-1:1)*((i+1)>>1)*Math.PI/8,sx=Math.sin(t),sz=Math.cos(t),lx=x+sx*d,ly=y+1.32,lz=z+sz*d;
+        if(cameraBlocked63(lx,ly,lz)||ly-c117Gy(lx,lz)<.5||ly-ringGround(lx,lz)<.3)continue;
+        let bad=0,room=Math.min(1.2,lisunaLensRoom(lx,ly,lz))-Math.abs(t)*(door?.4:.05);
+        for(const k of [-.58,.58]){
+          const ax=x+sz*k,az=z-sx*k,ay=c117Gy(ax,az);
+          if(!lawLOS(lx,ly,lz,ax,ay+.95,az)||cameraBlocked63(ax,ay+.8,az))bad++;
+          room-=Math.abs(ay-y)*3+(lisunaGrowthBetween(lx,ly,lz,ax,ay+.95,az)?3:0);
+        }
+        if(bad)room-=6*bad;
+        if(room>H.room+.02){H.room=room;H.sx=sx;H.sz=sz;H.d=d}
+      }
+      return H;
+    }
     // The same posed actor owns the view and the held object. Keep the
     // horizon independent of head-bone rotation and use the gait for sway.
     const lens={x:0,y:0,z:0,yaw:0,pitch:0};
@@ -253,7 +294,7 @@ HH.islandNight=(()=>{
     }
     // The mouth follows the recorded voice when the page is spoken (055zzzzy), and the old talking flag when it isn't.
     let act16='';
-    const REACH16=.78,LIP16={Lisuna:{jaw:0},Ivo:{jaw:0},Gil:{jaw:0},Ralena:{jaw:0},Asha:{jaw:0}};
+    const LEVEL16={x:NaN,z:NaN,d:0,w:1},REACH16=.78,LIP16={Lisuna:{jaw:0},Ivo:{jaw:0},Gil:{jaw:0},Ralena:{jaw:0},Asha:{jaw:0},Oren:{jaw:0},Oswin:{jaw:0},Dara:{jaw:0}};
     function says16(who,flag){
       const V=HH.supperVoice16?.pages,s=V?V.speaker():null;
       if(s===null)return {talk:flag};
@@ -263,6 +304,7 @@ HH.islandNight=(()=>{
     function stage(){
       for(const e of crew)C117.hid.push(e);
       if(girl)C117.hid.push(girl);
+      still16=mode==='home'||mode==='halt';
       // Later days (055zzzc) stage their own scenes in the same world, with the same camera rules.
       if(custom&&mode==='halt'){
         const hour=custom(helpers);
@@ -300,19 +342,32 @@ HH.islandNight=(()=>{
         const hand=grab===undefined?0:grab===null?Math.max(0,beat-1.4)/1.7:Math.max(0,grab)/2.9,k16=Math.min(1,hand);
         let lx=P.x,ly16=P.y,lz=P.z;
         if(stop==='ridge'){const d=dist(P,q),w=Math.min(1,REACH16/Math.max(.01,d));lx=x+(P.x-x)*w;lz=z+(P.z-z)*w;ly16=w<1?c117Gy(lx,lz):P.y}
+        // On the slope below Asha she steps up level with her, so both faces are in the picture (found once per page).
+        if(stop==='weaver'){
+          const d=Math.max(.01,dist(P,q));
+          if(LEVEL16.x!==x||LEVEL16.z!==z||Math.abs(LEVEL16.d-d)>.3){
+            LEVEL16.x=x;LEVEL16.z=z;LEVEL16.d=d;let best=1e9;
+            for(let r=Math.min(d,1.9);r>=.95;r-=.12){const drop=Math.abs(c117Gy(x+(P.x-x)*r/d,z+(P.z-z)*r/d)-y),cost=Math.max(0,drop-.3)*4+(1.9-r)*.2;if(cost<best){best=cost;LEVEL16.w=r/d}}
+          }
+          lx=x+(P.x-x)*LEVEL16.w;lz=z+(P.z-z)*LEVEL16.w;ly16=c117Gy(lx,lz);
+        }
         if(who)c117Cast(who,x,y,z,a+Math.PI,stop==='ridge'?k16>0?'handUp16':'kneel':'watch',{...says16(who.split(' ')[0],speaker!=='Lisuna'&&beat<speech),look:.14*(1-k16),k:k16});
         if(stop==='lamp'&&lamp)light(q);
         c117Cast('Lisuna',lx,ly16,lz,a,stop==='lamp'?'kneel':stop==='ridge'?k16>0?'catch16':'kneel':'watch',{...says16('Lisuna',speaker==='Lisuna'&&beat<speech),look:-.1*(1-k16),k:k16});
         const side=1.9-(S.reduce?0:.22*Math.min(1,beat/5)),h=stop==='weaver'?1.05:.64;
         const mx=(x+P.x)*.5,mz=(z+P.z)*.5,ly=Math.max(y,P.y)+h+.45;
         haltSide(x,y,z,mx,mz,ly,dz,-dx);
-        camera(mx+HALT.sx*side*HALT.k,ly,mz+HALT.sz*side*HALT.k,{x:mx,y:(y+P.y)*.5+h,z:mz});
+        // Look a little under them: the words cover the bottom third of the picture.
+        camera(mx+HALT.sx*side*HALT.k,ly,mz+HALT.sz*side*HALT.k,{x:mx,y:(y+P.y)*.5+h-.18,z:mz});
       }else if(mode==='home'){
-        const x=start.x,z=start.z,y=c117Gy(x,z);
-        c117Cast('Lisuna',x-.58,y,z,-Math.PI/2,'kneel',{...says16('Lisuna',speaker==='Lisuna'&&beat<speech),look:.12});
-        c117Cast('Mira Vale',x+.58,y,z,Math.PI/2,title==='Two knocks'?'watch':mood==='grief'?'grieve':'kneel',says16('Ralena',(speaker==='Mother'||speaker==='Ralena')&&beat<speech));
-        c117Light(x,y+.5,z+.5,lamp?5:2,[1,.51,.21],lamp?1:.45,true);
-        camera(x+.18,y+1.32,z+2.6,{x,y:y+.96,z});
+        const H=homeSide(start),x=H.x,y=H.y,z=H.z,rx=H.sz,rz=-H.sx;
+        for(let i=0;i<H.near.length;i++)C117.hid.push(H.near[i]);
+        c117Cast('Lisuna',x-rx*.58,c117Gy(x-rx*.58,z-rz*.58),z-rz*.58,c117Yaw(rx,rz),'kneel',{...says16('Lisuna',speaker==='Lisuna'&&beat<speech),look:.12});
+        c117Cast('Mira Vale',x+rx*.58,c117Gy(x+rx*.58,z+rz*.58),z+rz*.58,c117Yaw(-rx,-rz),title==='Two knocks'?'watch':mood==='grief'?'grieve':'kneel',says16('Ralena',(speaker==='Mother'||speaker==='Ralena')&&beat<speech));
+        c117Light(x+H.sx*.5,y+.5,z+H.sz*.5,lamp?5:2,[1,.51,.21],lamp?1:.45,true);
+        // The words cover the bottom third, so the lens looks a little under their faces and they sit above the text.
+        const push=S.reduce?0:.16*Math.min(1,beat/7);
+        camera(x+H.sx*(H.d-push)+rx*.18,y+1.32,z+H.sz*(H.d-push)+rz*.18,{x,y:y+.72,z});
       }else if(mode==='chase'||mode==='friend'){
         if(mode==='chase'){
           const first=C117.cast.length;
@@ -391,7 +446,7 @@ HH.islandNight=(()=>{
       c117Put('glow',c117TRS(q.x,h+.16,q.z,0,0,0,.65),{add:true,tint:K117.glass,a:.55});
       c117Light(q.x,h+.33,q.z,5,[1,.46,.16],1,true);
     }
-    const helpers={get lens(){return lens},camera,light,yaw,dist,get beat(){return beat},talk:who=>speaker===who&&beat<speech,get P(){return P}};
+    const helpers={get lens(){return lens},home:homeSide,camera,light,yaw,dist,get beat(){return beat},talk:who=>speaker===who&&beat<speech,says:who=>says16(who,speaker===who&&beat<speech),get P(){return P}};
     function draw(){
       // Pace only the expensive paint. Read buttons and advance every cue on every poll.
       if(document.hidden||window.EsmaruPerf131&&!window.EsmaruPerf131.acceptFrame(performance.now()))return;

@@ -16,6 +16,7 @@
 | [tests/blueprint-story.cjs](../../../tests/blueprint-story.cjs) | 7880 |
 | [tests/boardwalk-ruins.cjs](../../../tests/boardwalk-ruins.cjs) | 15998 |
 | [tests/body-controls.cjs](../../../tests/body-controls.cjs) | 13011 |
+| [tests/bowl-and-knot.cjs](../../../tests/bowl-and-knot.cjs) | 9819 |
 | [tests/canoe-bail.cjs](../../../tests/canoe-bail.cjs) | 9100 |
 | [tests/cap.cjs](../../../tests/cap.cjs) | 2357 |
 | [tests/capture-pets-review.cjs](../../../tests/capture-pets-review.cjs) | 5671 |
@@ -73,7 +74,7 @@
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 6656 |
 | [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 149097 |
 | [tests/lisuna-cinema.cjs](../../../tests/lisuna-cinema.cjs) | 6182 |
-| [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 15798 |
+| [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 15879 |
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |
 | [tests/lisuna-life.cjs](../../../tests/lisuna-life.cjs) | 7882 |
 | [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 27117 |

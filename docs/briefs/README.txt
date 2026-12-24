@@ -81,3 +81,6 @@ The Language brief opens with a page on it. The others are untouched. Made from 
 23 December update (13): three more missions speak. Game Bible, Gameplay and Controller, Language, Music and Development
 Notes open with a page on it (tools/briefs/update-2026-12-23m.json, applied with tools/briefs/lead_page.py). Mainland Peoples,
 Reference Art and Playtest Screenshots are untouched, as nothing in them changed.
+
+23 December update (14): Oren and Dara speak. Game Bible, Gameplay and Controller, Language and Development Notes open with a
+page on it (tools/briefs/update-2026-12-23n.json, applied with tools/briefs/lead_page.py). The others are untouched.

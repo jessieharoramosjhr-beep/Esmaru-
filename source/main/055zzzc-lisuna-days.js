@@ -402,8 +402,8 @@ HH.lisunaDays=(()=>{
     function inside(h,phase){
       const p=L.post,py=gy(p),u=Math.sin(L.face),v=Math.cos(L.face);
       // Oswin sits with his back to the post; Oren kneels an arm's length in front of him, facing him.
-      pale(p.x+u*.3,py,p.z+v*.3,L.face+Math.PI,phase==='feed'?'gnaw16':'tied16',{talk:h?.talk('Oswin')});
-      c117Cast('Oren Clay',p.x+u*1.15,py,p.z+v*1.15,L.face,phase==='peg'?'kneel':'feed16',{talk:h?.talk('Oren'),held:phase==='feed'?FEED_HELD:BAND_HELD});
+      pale(p.x+u*.3,py,p.z+v*.3,L.face+Math.PI,phase==='feed'?'gnaw16':'tied16',{...h?.says('Oswin')});
+      c117Cast('Oren Clay',p.x+u*1.15,py,p.z+v*1.15,L.face,phase==='peg'?'kneel':'feed16',{...h?.says('Oren'),held:phase==='feed'?FEED_HELD:BAND_HELD});
     }
     function fold(h,phase){
       walls();
@@ -422,16 +422,16 @@ HH.lisunaDays=(()=>{
         const yank=story.asha&&!clear?clamp(h.beat/1.15,0,1):story.asha?1:0,ye=yank*yank*(3-2*yank);
         const sx=a.x+u*(.6-.44*pull+.09*lunge-.62*ye),sz=a.z+v*(.6-.44*pull+.09*lunge-.62*ye);
         c117Cast('Asha Wren',a.x+u*(1.6+.06*lunge)+v*pull*.43,ay,a.z+v*(1.6+.06*lunge)-u*pull*.43,back,
-          clear||calling?'drawBack16':story.asha==='lisuna'?'kneel':'clutch16',{k:calling?turn:pull,talk:h.talk('Asha')});
+          clear||calling?'drawBack16':story.asha==='lisuna'?'kneel':'clutch16',{k:calling?turn:pull,...h.says('Asha')});
         pale(sx,ay,sz,back+Math.PI-turn*1.5,calling?'hear16':story.asha&&!clear&&ye<.9?'bite16':story.asha?'tied16':'bite16',{k:turn});
         if(story.asha){
           // Oren behind him on the rope: leaning back to haul, then holding it.
           const ox=sx-u*.75,oz=sz-v*.75;
-          c117Cast('Oren Clay',ox,c117Gy(ox,oz),oz,back+Math.PI,'rope16',{k:clear?.4:1-.45*ye,talk:h.talk('Oren'),held:BAND_HELD});
+          c117Cast('Oren Clay',ox,c117Gy(ox,oz),oz,back+Math.PI,'rope16',{k:clear?.4:1-.45*ye,...h.says('Oren'),held:BAND_HELD});
           span(ox+u*.25,ay+1.02,oz+v*.25,sx,ay+(ye>=.9?.62:1.18),sz);
         }
         c117Put('workJug19',c117TRS(a.x+Math.sin(back+.6)*2.2,ay,a.z+Math.cos(back+.6)*2.2,1.4,1.57,0,1));
-        c117Cast('Lisuna',P.x,P.y,P.z,c117Yaw(a.x+u*1.6-P.x,a.z+v*1.6-P.z),story.asha==='lisuna'?'clutch16':calling?'ferry16':clear?'reach':'watch',{k:calling?turn:pull,talk:h.talk('Lisuna')});
+        c117Cast('Lisuna',P.x,P.y,P.z,c117Yaw(a.x+u*1.6-P.x,a.z+v*1.6-P.z),story.asha==='lisuna'?'clutch16':calling?'ferry16':clear?'reach':'watch',{k:calling?turn:pull,...h.says('Lisuna')});
         at3(SEEN[0],a.x+u*1.6,ay+.65,a.z+v*1.6);at3(SEEN[1],a.x+u*.6,ay+.95,a.z+v*.6);
         // Two shots: the wide decision (lower and closer than before, 19 Dec it read as small figures in the brush), and
         // once Oren has him, a close low shot on the three of them at the wall.
@@ -452,10 +452,10 @@ HH.lisunaDays=(()=>{
       if(phase==='dawn'){
         // Oswin still at the post; Oren stands beside him, the rope on his wrist, looking out at the gate.
         pale(p.x+u*.3,py,p.z+v*.3,L.face+Math.PI,'tied16');
-        c117Cast('Oren Clay',p.x+u*.6+v*.8,py,p.z+v*.6-u*.8,L.face+Math.PI,'watch',{talk:h.talk('Oren'),held:BAND_HELD});
-        c117Cast('Dara Wren',L.gate.x+Math.cos(L.face)*1.2,gy(L.gate),L.gate.z-Math.sin(L.face)*1.2,yaw(L.gate,p),'watch',{talk:h.talk('Dara')});
+        c117Cast('Oren Clay',p.x+u*.6+v*.8,py,p.z+v*.6-u*.8,L.face+Math.PI,'watch',{...h.says('Oren'),held:BAND_HELD});
+        c117Cast('Dara Wren',L.gate.x+Math.cos(L.face)*1.2,gy(L.gate),L.gate.z-Math.sin(L.face)*1.2,yaw(L.gate,p),'watch',{...h.says('Dara')});
       }else inside(h,phase);
-      c117Cast('Lisuna',P.x,P.y,P.z,yaw(P,p),phase==='peg'?'kneel':'watch',{talk:h.talk('Lisuna'),look:-.08});
+      c117Cast('Lisuna',P.x,P.y,P.z,yaw(P,p),phase==='peg'?'kneel':'watch',{...h.says('Lisuna'),look:-.08});
       // A wide two-shot from the side: Lisuna at the gap and the pair at the post, 4.3 m apart, often on a slope.
       const qx=p.x+u*.7,qz=p.z+v*.7,mx=(P.x+qx)/2,mz=(P.z+qz)/2;
       // The lens must see the pair at the post and Lisuna's head, not only the point between them.
@@ -478,7 +478,7 @@ HH.lisunaDays=(()=>{
     function morning(){
       stage(h=>{
         const a=yaw(P,island.site.land);
-        c117Cast('Lisuna',P.x,P.y,P.z,a,'kneel',{talk:h.talk('Lisuna'),look:.1});
+        c117Cast('Lisuna',P.x,P.y,P.z,a,'kneel',{...h.says('Lisuna'),look:.1});
         view(h,'morning',at3(T,P.x+Math.sin(a)*2,P.y+.7,P.z+Math.cos(a)*2),3.6,.75,a+Math.PI-.35);
       },.035);
       const dark=story.lamp==='dark'?'I put the lamp out last night. If she came home, she found the house dark.':'The lamp burned all night. Mother kept it. Nobody came to it.';
@@ -555,7 +555,7 @@ HH.lisunaDays=(()=>{
           const e=H.name==='ash'?H.k:0,cx=q.x+.09*Math.cos(a),cz=q.z-.09*Math.sin(a);
           if(e<.97)c117Put('ashCover16',c117TRS(cx,c117Gy(cx,cz)+.02,cz,a,0,0,1.08*(1-.8*e)));
         }
-        c117Cast('Lisuna',x,y,z,a,brushing?'brush16':'trace16',{k:h.beat,talk:h.talk('Lisuna')});
+        c117Cast('Lisuna',x,y,z,a,brushing?'brush16':'trace16',{k:h.beat,...h.says('Lisuna')});
         view(h,'heel',at3(T,q.x+Math.sin(a)*.29,ground+.4,q.z+Math.cos(a)*.29),1.6,1.15,a+1.37,.26,2);
       },.058);
       if(lens)views.set('heel',lens);
@@ -578,6 +578,7 @@ HH.lisunaDays=(()=>{
       H.begin(ctx,{name:'ash',kind:'rub',need:6,stroke:'brush',end:'brush',hint:'Right stick side to side · brush the ash off the heel    (or hold A)'},read);
     }
     function prints(){
+      HH.supperVoice16?.pages.warm('bowl');
       at(L.gate,L.post);stage(h=>fold(h,'feed'),.065);
       const read=story.track==='call'?'There it is again. The ferry song. Whoever answered me is inside the wall.':story.track==='heel'?'The same long heel, pressed deep into the ash at Oren’s gate.':'The prints end at Oren’s fold. Long toes. The weight on the outside edge, but heavier than hers.';
       scene('Where the goats sleep','Lisuna',read+'\n\nInside the wall someone is eating. Someone else is humming to him, the way you hum to a child with a fever.','fear',[
@@ -600,11 +601,11 @@ HH.lisunaDays=(()=>{
         const lift=clamp(h.beat/1.45,0,1);
         const k=hand?lift:v.shot==='oswin'?1:0;
         pale(p.x+u*.3,y,p.z+w*.3,a+Math.PI,hand||v.shot==='oswin'?'receive16':'gnaw16',
-          {k,talk:h.talk('Oswin'),look:v.shot==='oswin'?.25*lift:.04,tilt:v.shot==='oswin'?.15*lift:0});
+          {k,...h.says('Oswin'),look:v.shot==='oswin'?.25*lift:.04,tilt:v.shot==='oswin'?.15*lift:0});
         c117Cast('Oren Clay',p.x+u*1.38,y,p.z+w*1.38,a,'offer16',
-          {talk:h.talk('Oren'),k,held:FEED_HELD,look:v.known&&!hand?.6:.04});
+          {...h.says('Oren'),k,held:FEED_HELD,look:v.known&&!hand?.6:.04});
         c117Cast('Lisuna',P.x+.22*v.lean*w,P.y,P.z-.22*v.lean*u,yaw(P,p),v.low?'kneel':'wall16',
-          {talk:h.talk('Lisuna'),k:v.lean,look:v.pan*.54,tilt:v.pitch*.48});
+          {...h.says('Lisuna'),k:v.lean,look:v.pan*.54,tilt:v.pitch*.48});
         if(listening){
           view(h,'at-wall',at3(T,P.x,P.y+1.13,P.z),2.35,.5,a+2.4,.29);
         }else{
@@ -651,6 +652,7 @@ HH.lisunaDays=(()=>{
       ]);
     }
     function daraLeg(resume){
+      HH.supperVoice16?.pages.warm('knot');   // Dara's takes are fetched on the walk to her door
       if(!resume)ctx.checkpoint('dara');
       ctx.travel('dara',L.dara,{from:resume?L.gate:null,chapter:'THE SECOND MORNING',goal:'Find Dara at the Potter’s House',hint:'She will be at the door with the ferry knots. She always is, at this hour.',tod:.1,reach:2.4},()=>{
         // Dara comes out onto her doorstep and Lisuna stands in front of her, on the line out from the door: round houses
@@ -666,8 +668,8 @@ HH.lisunaDays=(()=>{
         const dara={x:P.x+(L.dara.x-P.x)*k,z:P.z+(L.dara.z-P.z)*k};
         stage(h=>{
           const d=dara,dy=gy(d),a=yaw(P,d);
-          c117Cast('Dara Wren',d.x,dy,d.z,a+Math.PI,'watch',{talk:h.talk('Dara')});
-          c117Cast('Lisuna',P.x,P.y,P.z,a,'watch',{talk:h.talk('Lisuna')});
+          c117Cast('Dara Wren',d.x,dy,d.z,a+Math.PI,'watch',{...h.says('Dara')});
+          c117Cast('Lisuna',P.x,P.y,P.z,a,'watch',{...h.says('Lisuna')});
           at3(SEEN[0],d.x,dy+1.5,d.z);at3(SEEN[1],P.x,P.y+1.5,P.z);
           view(h,'dara',at3(T,(d.x+P.x)/2,(dy+P.y)/2+1.1,(d.z+P.z)/2),3.2,.4,a+Math.PI/2,.3,2);
         },.11);
@@ -728,7 +730,7 @@ HH.lisunaDays=(()=>{
           const q=HH.birthday16.clearing(L.start);
           stage(h=>{
             c117Cast('Lisuna',q.x-.58,q.y,q.z,-Math.PI/2,'watch');
-            c117Cast('Mira Vale',q.x+.58,q.y,q.z,Math.PI/2,'watch',{talk:h.talk('Ralena')});
+            c117Cast('Mira Vale',q.x+.58,q.y,q.z,Math.PI/2,'watch',{...h.says('Ralena')});
             view(h,'words16',{x:q.x,y:q.y+1.35,z:q.z},2.7,.18,.31,.15);
           },prep.tod);
           return scene('Al alba','Ralena','“At first light.” She makes me say it again, softer. “I want to know why you were close enough to hear it.”','guard',[
@@ -809,7 +811,7 @@ HH.lisunaDays=(()=>{
         const x=bx,z=bz,y=by,a=c117Yaw(x-P.x,z-P.z);
         if(s.dna&&!s.dna.storyWear16)Object.assign(s.dna,{storyWear16:'Aulinai',islandBorn115:true,hhOriginalAge:19});
         C117.cast.push({who:'Aulinai',dna:s.dna,age:19,x,y,z,yaw:a+1.2,pose:'lie',k:0,pale:{uid:s.dna?.uid??19,k:['tilt']}});
-        c117Cast('Lisuna',P.x,P.y,P.z,a,story.strand==='sat'||story.strandKnock?'kneel':'grieve',{talk:h.talk('Lisuna')});
+        c117Cast('Lisuna',P.x,P.y,P.z,a,story.strand==='sat'||story.strandKnock?'kneel':'grieve',{...h.says('Lisuna')});
         // Far enough back to hold both of them, however far from her Lisuna stopped.
         at3(SEEN[0],P.x,P.y+1.15,P.z);at3(SEEN[1],x,y+.25,z);
         view(h,'strand',at3(T,(x+P.x)/2,(y+P.y)/2+.66,(z+P.z)/2),
@@ -838,8 +840,8 @@ HH.lisunaDays=(()=>{
       stage(h=>{
         // Asha beside the spring, a step from Lisuna; they face each other, side-on to the lens.
         const q=L.spring,a=yaw(q,L.wide),ax=q.x+Math.sin(a+1.6)*1.1,az=q.z+Math.cos(a+1.6)*1.1,ay=gy(q),toAsha=c117Yaw(ax-P.x,az-P.z);
-        c117Cast('Asha Wren',ax,ay,az,toAsha+Math.PI,'carry',{talk:h.talk('Asha'),held:JAR_HELD});
-        c117Cast('Lisuna',P.x,P.y,P.z,toAsha,'watch',{talk:h.talk('Lisuna')});
+        c117Cast('Asha Wren',ax,ay,az,toAsha+Math.PI,'carry',{...h.says('Asha'),held:JAR_HELD});
+        c117Cast('Lisuna',P.x,P.y,P.z,toAsha,'watch',{...h.says('Lisuna')});
         at3(SEEN[0],ax,ay+1.5,az);at3(SEEN[1],P.x,P.y+1.5,P.z);
         view(h,'spring',at3(T,(ax+P.x)/2,(ay+P.y)/2+1,(az+P.z)/2),3,.45,toAsha+Math.PI/2,.3,2);
       },.608);
@@ -935,15 +937,15 @@ HH.lisunaDays=(()=>{
       stage(h=>{
         if(jar==='held'||jar==='drink'||jar==='back'){
           const e=jar==='back'?1:H.name===(jar==='held'?'jar':'drink')?H.k:0;
-          c117Cast('Asha Wren',ax,ay,az,toAsha+Math.PI,jar==='back'?'jar16':'watch',{talk:h.talk('Asha'),held:jar==='back'?JAR_HELD:null,look:jar==='held'?.3*e:0});
-          c117Cast('Lisuna',P.x,P.y,P.z,toAsha,jar==='held'?'setDown16':jar==='drink'?'drink16':'watch',{k:e,talk:h.talk('Lisuna'),held:jar==='drink'||jar==='held'&&e<.98?JAR_HELD:null});
+          c117Cast('Asha Wren',ax,ay,az,toAsha+Math.PI,jar==='back'?'jar16':'watch',{...h.says('Asha'),held:jar==='back'?JAR_HELD:null,look:jar==='held'?.3*e:0});
+          c117Cast('Lisuna',P.x,P.y,P.z,toAsha,jar==='held'?'setDown16':jar==='drink'?'drink16':'watch',{k:e,...h.says('Lisuna'),held:jar==='drink'||jar==='held'&&e<.98?JAR_HELD:null});
           if(jar==='held'&&e>=.98)c117Put('workJug19',c117TRS(jx,c117Gy(jx,jz),jz,toAsha));
         }else{
         // After Lisuna set it down, Asha first lifts it off the stones (the same lowering, run backwards).
         const pick=H?clamp(1-h.beat/1.1,0,1):0,offer=clamp((h.beat-(H?1.3:.48))/1.38,0,1);
         c117Cast('Asha Wren',ax,ay,az,toAsha+Math.PI,!carrying?'watch':pick>0?'setDown16':'share16',
-          {talk:h.talk('Asha'),held:carrying?JAR_HELD:null,k:pick>0?pick:offer,look:carrying?0:.38*offer});
-        c117Cast('Lisuna',P.x,P.y,P.z,toAsha,'watch',{talk:h.talk('Lisuna'),tilt:carrying?-.16*offer:0});
+          {...h.says('Asha'),held:carrying?JAR_HELD:null,k:pick>0?pick:offer,look:carrying?0:.38*offer});
+        c117Cast('Lisuna',P.x,P.y,P.z,toAsha,'watch',{...h.says('Lisuna'),tilt:carrying?-.16*offer:0});
         }
         if(!carrying)c117Put('workJug19',c117TRS(ax+.4*Math.cos(out),ay,az-.4*Math.sin(out),0));
         c117Light(mx,ay+1.42,mz,3.6,light,.85,true);
@@ -1067,12 +1069,12 @@ HH.lisunaDays=(()=>{
       const sx=-oz,sz=ox,cx=L.gate.x+ox*1.05,cz=L.gate.z+oz*1.05;
       const lx=cx+sx*.31,lz=cz+sz*.31,rx=cx-sx*.31,rz=cz-sz*.31,ly=c117Gy(lx,lz),ry=c117Gy(rx,rz);
       const tied=tying==='tied'||H.name==='cord'&&H.k>=1;
-      c117Cast('Oren Clay',rx,ry,rz,c117Yaw(sx,sz),tied?'watch':'wrist16',{talk:h.talk('Oren'),held:BAND_HELD});
-      c117Cast('Lisuna',lx,ly,lz,c117Yaw(-sx,-sz),tying==='tie'?'tie16':'watch',{k:H.name==='cord'?H.k:1,talk:h.talk('Lisuna')});
+      c117Cast('Oren Clay',rx,ry,rz,c117Yaw(sx,sz),tied?'watch':'wrist16',{...h.says('Oren'),held:BAND_HELD});
+      c117Cast('Lisuna',lx,ly,lz,c117Yaw(-sx,-sz),tying==='tie'?'tie16':'watch',{k:H.name==='cord'?H.k:1,...h.says('Lisuna')});
       const ky=(ly+ry)/2+(tied?.82:1.02);
       span(p.x+u*.3,py+.55,p.z+v*.3,cx,ky,cz);
       const dxx=cx+sx*1.25-ox*.2,dzz=cz+sz*1.25-oz*.2,dy=c117Gy(dxx,dzz);
-      c117Cast('Dara Wren',dxx,dy,dzz,c117Yaw(cx-dxx,cz-dzz),'lamp16',{talk:h.talk('Dara')});
+      c117Cast('Dara Wren',dxx,dy,dzz,c117Yaw(cx-dxx,cz-dzz),'lamp16',{...h.says('Dara')});
       c117Light(dxx,dy+1.05,dzz,4.2,[1,.55,.25],.9,true);
       at3(SEEN[0],lx,ly+1.4,lz);at3(SEEN[1],rx,ry+1.4,rz);
       view(h,'knot',at3(T,cx,ky-.05,cz),2.5,.3,Math.atan2(ox-sx*.45,oz-sz*.45),.12,2);
@@ -1143,14 +1145,14 @@ HH.lisunaDays=(()=>{
         // Once he has walked into the trees (story.treeline is set by the choice after it), he is gone from the shot; he
         // was left kneeling at the edge while the text said he had walked in.
         if(!story.treeline)pale(ox,qy,oz,a,'knot16');
-        c117Cast('Dara Wren',q.x+fx*.7-sx*.9,qy,q.z+fz*.7-sz*.9,c117Yaw(ox-q.x-fx*.7+sx*.9,oz-q.z-fz*.7+sz*.9),'watch',{talk:h.talk('Dara')});
-        c117Cast('Oren Clay',q.x+sx*1.1,qy,q.z+sz*1.1,a,story.treeline==='home'?'watch':'grieve',{talk:h.talk('Oren'),held:BAND_HELD});
+        c117Cast('Dara Wren',q.x+fx*.7-sx*.9,qy,q.z+fz*.7-sz*.9,c117Yaw(ox-q.x-fx*.7+sx*.9,oz-q.z-fz*.7+sz*.9),'watch',{...h.says('Dara')});
+        c117Cast('Oren Clay',q.x+sx*1.1,qy,q.z+sz*1.1,a,story.treeline==='home'?'watch':'grieve',{...h.says('Oren'),held:BAND_HELD});
         if(bowl){
           // Lisuna's hands (055zzzzh): she kneels and sets Oren's bowl on a root, a little way into the light.
           const e=bowl==='hand'&&HANDS16.name==='bowl'?HANDS16.k:1;
-          c117Cast('Lisuna',P.x,P.y,P.z,a,'setBowl16',{k:e,talk:h.talk('Lisuna'),held:e<.97?FEED_HELD[1]:null});
+          c117Cast('Lisuna',P.x,P.y,P.z,a,'setBowl16',{k:e,...h.says('Lisuna'),held:e<.97?FEED_HELD[1]:null});
           if(e>=.97){const bx=P.x+fx*.62,bz=P.z+fz*.62,by=c117Gy(bx,bz);c117Put('root16',c117TRS(bx,by,bz,a+.4,0,0,1));c117Put('bowl16',c117TRS(bx,by+.19,bz,a,0,0,1))}
-        }else c117Cast('Lisuna',P.x,P.y,P.z,a,'lamp16',{talk:h.talk('Lisuna')});
+        }else c117Cast('Lisuna',P.x,P.y,P.z,a,'lamp16',{...h.says('Lisuna')});
         c117Light(P.x,P.y+1,P.z,4,[1,.5,.2],.8,true);
         at3(SEEN[0],ox,qy+1.4,oz);at3(SEEN[1],P.x,P.y+1.4,P.z);
         view(h,'edge',at3(T,q.x+fx*.75,qy+1.1,q.z+fz*.75),3.6,.45,a+Math.PI/2-.5,.3,2);
@@ -1183,7 +1185,7 @@ HH.lisunaDays=(()=>{
       stage(h=>{
         const y=gy(q);
         c117Put('step16',c117TRS(q.x,y,q.z,f,0,0,1));
-        c117Cast('Lisuna',q.x,y,q.z,f,'stepSit16',{talk:h.talk('Lisuna')});
+        c117Cast('Lisuna',q.x,y,q.z,f,'stepSit16',{...h.says('Lisuna')});
         Q.draw(goats,h.beat);
         // The lens stands out past the goats, looking back up at her on the step: the goats in front, her face beyond.
         at3(SEEN[0],q.x,y+1.05,q.z);at3(SEEN[1],goats.mx,goats.my+.6,goats.mz);
@@ -1204,11 +1206,13 @@ HH.lisunaDays=(()=>{
       if(!still&&HH.lisunaMorning?.on)return quiet(()=>ending(true));
       at(L.start,null);
       stage(h=>{
-        const x=L.start.x,z=L.start.z,y=gy(L.start);
-        c117Cast('Lisuna',x-.58,y,z,-Math.PI/2,'kneel',{talk:h.talk('Lisuna'),look:.12});
-        c117Cast('Mira Vale',x+.58,y,z,Math.PI/2,'kneel',{talk:h.talk('Ralena')});
-        c117Light(x,y+.5,z+.5,5,[1,.51,.21],1,true);
-        h.camera(x+.18,y+1.32,z+2.6,{x,y:y+.96,z});
+        // On the path to the open door, as in the night (055zzzb homeSide).
+        const H=h.home(L.start),x=H.x,y=H.y,z=H.z,rx=H.sz,rz=-H.sx;
+        for(let i=0;i<H.near.length;i++)C117.hid.push(H.near[i]);
+        c117Cast('Lisuna',x-rx*.58,c117Gy(x-rx*.58,z-rz*.58),z-rz*.58,c117Yaw(rx,rz),'kneel',{...h.says('Lisuna'),look:.12});
+        c117Cast('Mira Vale',x+rx*.58,c117Gy(x+rx*.58,z+rz*.58),z+rz*.58,c117Yaw(-rx,-rz),'kneel',{...h.says('Ralena')});
+        c117Light(x+H.sx*.5,y+.5,z+H.sz*.5,5,[1,.51,.21],1,true);
+        h.camera(x+H.sx*H.d+rx*.18,y+1.32,z+H.sz*H.d+rz*.18,{x,y:y+.72,z});
       },.055);
       const fold=story.fold==='told'?(story.account==='seen'?'“Dara came to me after. She said you told it with the right endings. She didn’t say anything else. From Dara that is a great deal.”':'“Dara says you told her he asked for her. Did he?”'):
         story.asha==='clear'?'“Asha came here shaking. Asked if I’d known too.” Mother waits for me to answer. “I had to ask her what she meant.”':

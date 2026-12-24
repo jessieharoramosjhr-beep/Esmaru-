@@ -14,16 +14,24 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   Ivo's hand (`catch16`/`handUp16`); the first oar pushes in on her, then cuts to the shore on Gil's "¿Don Álvaro?" and Mateo turns.
 - Fixed on the way: the pause menu's Skip checkpoint stood her on the same spot as Asha or Ivo.
 - Tests: `tests/spoken-pages.cjs` (ROUTE=0..4), `tests/cliff-watch.cjs` (WARNING, CORD, MUTE), `supper-voices.cjs`, `lisuna-night.cjs`:
-  pass on island 905357006, 24 Dec,
-  except that `lisuna-night.cjs` was last seen stopping at "Go home to Mother." on the third morning, on the build before this too: its
-  95 ms tap fell between two slow frames. The test now presses again; the scene itself was checked on its own. Pictures in `qa/spoken-pages/` and `qa/cliff-watch/`.
+  all pass on
+  island 905357006, 24 Dec. A 95 ms tap could fall between two slow frames in `lisuna-night.cjs`; the test now presses again.
+  Pictures in `qa/spoken-pages/` and `qa/cliff-watch/`.
 - To voice another mission: put the files in place, add rows to `TAKES` and `PAGES`, call `pages.warm('name')` on the way there,
   mark the lines `recorded` in `tools/scripts/missions/` and run `tools/scripts/voice_script.py`.
-- Known: the night's fireflies show as flat squares when one drifts close to the lens (older fault).
+- The night's fireflies showed as flat squares close to the lens; they are out of sight while a held picture is on screen.
 - Castilian sounded out (Jessie, 23 Dec: "For the Castilian lines, can you also sound them out phonetically?"):
   `tools/scripts/castilian_sound.py`. `voice_script.py` adds it to a mission's sheet and Word file; scripts without a sheet
   have a `castilian-sounds.md` (`--sheets` remakes them). Modern Castile, not checked by a Spanish speaker yet.
-- Next: Oren's ten takes for The Bowl and the seven for The Ferry Knot (in chat, 23 Dec), then Oswin's.
+- Then, the same evening: Follow the Bare Prints (Oren's 10) and The Ferry Knot (Dara 5, Lisuna 2). A line over the wall lasts
+  as long as its voice; text after a voice waits for it. `tests/bowl-and-knot.cjs` (ROUTE=0..3, MUTE): all pass, 24 Dec. Pictures in
+  `qa/bowl-and-knot/`.
+- Framing (`055zzzb`): at home the two kneel in the middle of the door path with the lens out along it (`homeSide()`; the third
+  morning uses it too), neighbours close by are left out; Lisuna steps up level with Asha on the slope.
+- PAUSED at Jessie's word (24 Dec, "then you could stop for now"): village hunger, Lisuna's hands, swimming out of the water,
+  Two Steps Out's later days. That work is unfinished and partly untested, and is NOT in `main` or the shared branch. It is kept on
+  the branch `claude/two-steps-out-wip`; its voice files are older than these, so take this branch's versions when merging.
+- Next: Oswin's two lines and Lisuna's "Dara has to know. He's her brother." for the bowl; then The Long Way.
 
 ## A script and a voice sheet for every mission, 23 Dec: WRITTEN, VOICES COMING IN
 - Branch `gameplay/first-light-landing`. Jessie: "Just format what's already made into the scripts like how we have it", with

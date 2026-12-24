@@ -16,8 +16,8 @@ The new ones are made by `tools/scripts/voice_script.py` from `tools/scripts/mis
 | [A Light to Come Home To](lisuna/day-01/a-light-to-come-home-to/) | Reach the homecoming light; Go home to Ralena | 13 recorded and hooked up, 3 optional |
 | [A Broken Thread](lisuna/day-01/a-broken-thread/) | Find Asha on the spring path | 6 recorded and hooked up |
 | [The Cliff Watch](lisuna/day-01/the-cliff-watch/) | Reach Ivo below the skyline | 11 recorded and hooked up |
-| [Follow the Bare Prints](lisuna/day-02/follow-the-bare-prints/) | Follow the bare prints | 13 to record, 5 optional |
-| [The Ferry Knot](lisuna/day-02/the-ferry-knot/) | Find Dara at the Potter’s House | 7 to record, 4 optional |
+| [Follow the Bare Prints](lisuna/day-02/follow-the-bare-prints/) | Follow the bare prints | 10 recorded and hooked up, 3 to record, 5 optional |
+| [The Ferry Knot](lisuna/day-02/the-ferry-knot/) | Find Dara at the Potter’s House | 7 recorded and hooked up, 4 optional |
 | [The Long Way](lisuna/day-02/the-long-way/) | Meet Asha at the spring; Walk Asha home the long way | 52 to record, 6 optional |
 | [Get to Asha](lisuna/day-02/get-to-asha/) | Get to Asha | 5 to record, 3 optional |
 | [The Treeline](lisuna/day-03/the-treeline/) | Meet Dara at the fold; Lead Oswin to the treeline | 12 to record, 5 optional |

@@ -7,7 +7,7 @@
      a face), the bowl, Lisuna's answer to her mother, and after the table Ralena 09/10 and Lisuna 15-18. Since 23 Dec also
      Lisuna's two lines at the ravine, the end of the chase ("You remember." / "Aulinai, wait. I'm not afraid of you.").
      Spoken pages (PAGES, 23 Dec): A Light to Come Home To (Ralena 6, Lisuna 7), A Broken Thread (Asha 5, Lisuna 1) and
-     The Cliff Watch (Ivo 4, Lisuna 6, Gil 1). A page is a list of takes with silences between them; each paragraph comes
+     The Cliff Watch (Ivo 4, Lisuna 6, Gil 1); Follow the Bare Prints (Oren 10); The Ferry Knot (Dara 5, Lisuna 2). A page is a list of takes with silences between them; each paragraph comes
      up when its voice starts; a quoted choice in ASK is said out loud before the answer; a thought moves no mouth; a
      remembered line (PAST) and a voice down at the water (FAR) are filtered. A new scene needs rows in TAKES and PAGES.
    Why: Jessie, 23 Dec: "read the README ... and hook up the voices." The README's twelve points are kept:
@@ -117,6 +117,25 @@ HH.supperVoice16=(()=>{
   ['asha','asha_thread_04',1,5.96,5.74,-25.0,'You know whose it is. You’re doing that thing where you look at my hands instead of my face.'],
   ['asha','asha_thread_05',1,6.11,5.80,-24.9,'Go low when you see Ivo. A man on the water can count every head on that ridge.'],
   ['lisuna','lisuna_thread_thought_01',4,4.83,4.50,-26.4,'Three knots and a fourth pulled tight against them. I tied that one with my teeth.'],
+  // The bowl (055zzzc bowl(), walker1(), peg(), tell()): Oren, Jessie's takes of 23 Dec.
+  ['oren','oren_bowl_01',7,3.32,3.01,-25.0,'Lisuna. Shut the gate behind you. Slowly.'],
+  ['oren','oren_bowl_02',7,4.21,3.94,-26.2,'Easy. Here. Hold it with both hands.'],
+  ['oren','oren_bowl_03',7,5.15,4.84,-24.5,'I kept your place in the boat. Nobody sits there.'],
+  ['oren','oren_bowl_04',7,5.56,5.24,-22.8,'I can see you, Lisuna. How many people did you bring?'],
+  ['oren','oren_bowl_05',7,2.59,2.34,-20.6,'Keep your voice down. He can hear you.'],
+  ['oren','oren_bowl_06',7,10.19,9.91,-21.6,'You tapped twice on the path. He answered you. Two on the gunwale, one back. He used to hold the ferry for a late passenger.'],
+  ['oren','oren_bowl_07',7,10.84,10.62,-23.4,'The peg came out of the post after moonrise. I found him above the landing, below Ivo, sitting where you’d been. I think he was following you.'],
+  ['oren','oren_bowl_08',7,9.40,9.07,-23.7,'Asha takes the water down past this wall at dusk. Walk her home the long way. A few days. Don’t tell her why.'],
+  ['oren','oren_bowl_09',7,1.80,1.59,-28.9,'Tami romatha.'],
+  ['oren','oren_bowl_10',7,11.81,11.50,-20.8,'Then you tell her. Not your mother. Not Willa. You. And you tell it the way Dara wants things told: only what you saw.'],
+  // The ferry knot (055zzzc daraLeg(), account()): Dara and Lisuna, Jessie's takes of 23 Dec.
+  ['dara','dara_knot_01',3,5.80,5.44,-20.1,'Lisuna. You have the face people bring to this door when the count is wrong.'],
+  ['dara','dara_knot_02',3,4.60,4.38,-19.5,'Say it the way you saw it. Only what you saw.'],
+  ['dara','dara_knot_03',3,4.13,3.86,-22.2,'At first light I’ll say his name. Bring a lamp.'],
+  ['dara','dara_knot_04',3,4.28,3.91,-20.4,'Did you see him say it, or do you want him to have said it?'],
+  ['dara','dara_knot_05',3,6.77,6.51,-22.1,'It doesn’t matter. At first light I’ll say his name. Bring a lamp.'],
+  ['lisuna','lisuna_knot_01',4,8.20,7.86,-22.5,'I saw him at the post. Oren was with him. That’s all I can swear to.'],
+  ['lisuna','lisuna_knot_02',4,2.12,1.83,-22.9,'He asked for you.'],
   // The cliff watch (055zzz6 lookout() and vigil()), Jessie's takes of 23 Dec. Spoken pages: see PAGES below.
   ['ivo','ivo_watch_01',5,6.92,6.71,-19.7,'Right where you said. I moved the water carriers before they came.'],
   ['ivo','ivo_watch_02',5,6.53,6.18,-20.2,'We saw the sail. We didn’t see the little boat until it was under us.'],
@@ -305,10 +324,26 @@ HH.supperVoice16=(()=>{
     // The two knocks are heard first (0 and .34 s). Gil is the last thing heard, from below.
     [/^Ne silotha/,[['lisuna_watch_02',.75,0],['lisuna_watch_thought_04',.45,1],['gil_watch_01',.35,2]]]
   ];
-  const ASK=new Set(['lisuna_watch_01','lisuna_home_02']);   // choices that are said out loud before the answer comes
+  // The bowl: his lines over the wall, one page each; then his answer, which opens differently for what she did.
+  PAGES.push([/^“Lisuna\. Shut the gate/,[['oren_bowl_01',.25,0]]],[/^“Easy\. Here/,[['oren_bowl_02',.25,0]]],[/^“I kept your place/,[['oren_bowl_03',.25,0]]],
+    [/^We drive it with a stone/,[['oren_bowl_08',3.6,1],['oren_bowl_09',1.1,2]]],
+    [/^He looks at me for a long time/,[['oren_bowl_10',2.6,1]]]);
+  for(const [open,take] of [['',''],['“I can see you, Lisuna[^”]*”\\s+','oren_bowl_04'],['“Keep your voice down[^”]*”\\s+','oren_bowl_05']])for(const tapped of [false,true]){
+    const list=[];
+    if(take)list.push([take,.2,0]);
+    if(tapped)list.push(['oren_bowl_06',take?.9:.35,list.length]);
+    list.push(['oren_bowl_07',list.length?1.1:.35,list.length]);
+    PAGES.push([new RegExp('^'+open+(tapped?'“You tapped twice[^”]*”\\s+':'')+'“The peg came out'),list]);
+  }
+  // The ferry knot: Dara waits for the truth, Lisuna gives it, the knot is pulled tight, and then the sentence.
+  PAGES.push([/^“Lisuna\. You have the face/,[['dara_knot_01',.35,0],['dara_knot_02',1.1,1]]],
+    [/^“I saw him at the post/,[['lisuna_knot_01',.5,0],['dara_knot_03',2.8,2]]],
+    [/^I show her how the cloth/,[['dara_knot_03',5,2]]],
+    [/^She doesn’t look up/,[['dara_knot_04',1.6,1],['dara_knot_05',1.5,2]]]);
+  const ASK=new Set(['lisuna_watch_01','lisuna_home_02','lisuna_knot_02']);   // choices that are said out loud before the answer comes
   const FAR=new Set(['gil_watch_01']);      // heard from down at the water until the picture gets there
   const PAST=new Set(['ralena_home_01']);   // remembered: softer, dulled, with a little room behind it
-  const WHO={lisuna:'Lisuna',ivo:'Ivo',gil:'Gil','ralena-ptsd':'Ralena',asha:'Asha'};
+  const WHO={lisuna:'Lisuna',ivo:'Ivo',gil:'Gil','ralena-ptsd':'Ralena',asha:'Asha',oren:'Oren',dara:'Dara'};
   let seq=null;
   const thought=n=>n.includes('_thought_')||PAST.has(n);
   // Fetch the takes that open a scene's pages ahead of it: 'home', 'thread' or 'watch', the middle of the file names. The
@@ -323,7 +358,12 @@ HH.supperVoice16=(()=>{
     drop(after,.2);after=null;
     let len=0;for(const [n,gap] of p[1])len+=gap+T(n)[4];
     const q=begin2(p[1]);
-    return {len,shown:i=>{for(let k=0;k<q.list.length;k++)if(q.list[k][2]===i)return q.done||q.started[k]!==undefined;return true}};
+    // A paragraph with no voice of its own that follows a spoken one waits for it (not for a remembered line).
+    return {len,shown:i=>{
+      let before=-1;
+      for(let k=0;k<q.list.length;k++){if(q.list[k][2]===i)return q.done||q.started[k]!==undefined;if(q.list[k][2]<i&&!PAST.has(q.list[k][0]))before=k}
+      return before<0||q.done||q.i>before||q.i===before&&q.started[before]>T(q.list[before][0])[4]-.25;
+    }};
   }
   // A choice said out loud: how long the page waits for her before the answer, or 0.
   function ask(label){
@@ -378,7 +418,7 @@ HH.supperVoice16=(()=>{
   }
   // The picture has cut to the shore: the voice from below is close now.
   function near(){if(seq&&seq.far){seq.far.frequency.setTargetAtTime(9000,AC.currentTime,.05);seq.n&&seq.n.g.gain.setTargetAtTime(gainOf(T(seq.list[seq.i][0])),AC.currentTime,.05);seq.far=null}}
-  const pages={page,ask,run,at,speaker,lips,near,warm};
+  const pages={page,ask,run,at,speaker,lips,near,warm,hush};
   function stop(){
     hush();
     drop(cur,.2);cur=null;if(after){clearTimeout(after.timer);drop(after,.2)}after=null;
