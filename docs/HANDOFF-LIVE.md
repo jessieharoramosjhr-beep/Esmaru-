@@ -4,6 +4,38 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Cliffs, cave mouths and falling leaves, 24 Dec: BUILT. The rest of the cave and terrain work: NOT BUILT
+
+- Jessie, 24 Dec: "finish the cave, cliff and terrain work", "photo realism not just realism". Then, the same day: "Finish what you're doing than come to and an
+  end", so the session stopped after this piece. What it had left is listed below for whoever goes on.
+- **Built:** `055zzzzzl-crags.js` (CRAG16: cliffs and steep hillsides are one closed rock surface), `055zzzzzk-cave-mouths.js` (MOUTH16: the lava tubes'
+  mouths), `055zzzzzm-falling-leaves.js` (LITTER16). Research and how it is made: `docs/CLIFFS.md`, `docs/PLANTS.md` ("What falls").
+- **Fixed on the way:** black boxes in the hillsides (bare block faces beside leaves and trunks); trees buried by a levelled plot; rock in shade that was
+  black at noon (`rkCliff`, 038).
+- **Tests on main plus this piece, 24 Dec:** `cliffs` passes on this exact build. On the build one step earlier (before the new character models came
+  in): `cliffs`, `caves-play`, `story`, `dragon-tree` and `eagle-eye` pass, all on the fixed island (`SEED=905357006`). Before that, on the same rock: `caves-look`, `landing-ways` and
+  `smooth-frame`.
+  - `tests/cliffs.cjs` (new; pictures `qa/cliffs/`) also fails if the game wrote anything in its own problem log. That check found a real fault: the boulders were asked for
+    under a name that does not exist (`rock82`; the shapes are `rock820` to `rock822`), and it stopped the drawing of the small scattered things near a cave mouth.
+- No phone and no real graphics card was tried. The pictures were judged with the finishing pass kept on.
+- **Seen in the test's pictures and not touched:** a flat grey slab beside the way into the second mouth, and a green plot edge that cuts straight across a slope (`qa/cliffs/cliff-3`).
+- `tests/caves-play.cjs`: "and he lands again" now counts frames. Without a graphics card the chamber draws about one picture a second (the same on untouched main), so a
+  jump takes longer than the 20 seconds it was given.
+- **Still to do, in the order planned:**
+  1. *Sea caves:* nearly black at midday (`scExpo112` in 054k opens to 2.3; about 3.4 and more bounce light was the plan), a flat slab over the mouth of cave 0,
+     jagged dark edges where the cave meets the island, layers too even, a stretched pebble slab near mouth 2, floating stones in the river cave.
+  2. *The way into the time caves:* today a white flash (`tcTick112`, 054i). Plan: the cave's own fog (`TC112.rk`, `tcFogU112`) closes until nothing is seen, the
+     other time is built inside it, and it opens again; the same in reverse, with sound. Free module name: `055zzzzzn-`.
+  3. *Cuts Jessie approved on 23 Dec (docs/THE-CALLING.md), still in the game:* the random draw in `tcStart112`, the car chase and punch (054m), the coins, goods and
+     standing paid for people given to the cave (`ofGift112`, 054n). In their place: people given to it come home weeks later, hungry, to your door.
+  4. *Terrain:* black sand looks reddish and patterned at low sun; glare at golden hour; a hard dashed shadow line; orange crates on the landing beach and a plain
+     crate on the common; a hard line between deep blue and teal water; egg-shaped stones near 162,169 and 170,165; neon ferns; the grass pattern changing along a hard
+     diagonal near 182,167; dark rectangles near 204,259; a checkered floor patch near 176,153; foam with hard edges on the night beach; a bare tree standing in the
+     sea off Ralena's strand. Coordinates are for island 905357006.
+  5. *Mission shots:* two to four composed shots a scene. A first try is `055zzzzzc-shots.js` on `claude/intelligent-planck-7e918e`, never run.
+  6. *Sea and sky.*
+  7. *First Light sometimes starts without a landing* on a random island (see "Avela's death", tests).
+
 ## New models: Lisuna, Ralena, Asha, Oren, Dara and Ivo, 24 Dec: BUILT
 - Branch `claude/quirky-shannon-679xsr`, pushed to `main` when done. Jessie: "I want photorealism, not just realism", "the characters
   in the mission should look just as good as the main character. Everybody should be a main character in their own way", "It looks like
@@ -17,7 +49,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   How a person is made: `tools/people/README.md`. Why each looks as they do: `docs/research/PEOPLE-LOOK.md`.
 - Ralena is old, with white hair and brows (Jessie: "Ralena is supposed to be old, give her white hair"). Her card in `game/story/cast.json` said
   "middle-aged, greying" and is corrected; its age still says 50, the age Jessie recorded her at. In her memory of the raid she is
-  thirty-two and dark, and keeps the game's older body there until she has a young model.
+  thirty-two and dark, with a model of her own (`ralena-young`): the same bones, dark brows, dark hair in the loose knot of Jessie's memory board.
 - Before making or changing anyone: read their row in "The fifteen" (Reference Art Brief) and their card in `cast.json`, and check the
   finished model against both (Jessie: "look at the character briefs so you don't make mistakes like this again").
 - They load during the opening film. If they are late, the supper stays dark a moment longer (nine seconds at most), so nobody
@@ -27,19 +59,23 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - Light on skin: past the light of a lit cheek on Jessie's own sheet, more light adds much less (`lsSkin`), so a low sun at the supper table
   no longer turns brown faces pale. Check any new light with `tests/people-look.cjs supper` and look at the first picture.
 - Next, in this order (nothing below is started unless it says so):
-  1. Polish on these six: the pale speck at the corner of the mouth, bodies a little more orange than faces, Dara's angular curls, the
-     ends of Oren's beard, a pale streak on his forearm; a young, dark-haired Ralena for her memory of the raid.
-  2. The rest of her people, one push each: Aulinai and Oswin, then Amara, Willa, Lina, Kellan, Soren, Bram, Toma, Nessa, Tobin.
-  3. Clothes: real goatskin, rush and plait on the garments of `docs/CLOTHING.md` (`tools/cloth/tiles.py` makes the
-     tiles: unfinished, on the work branch only, nothing in the game uses it yet), and tops, sashes, sandals and beads that fit each body instead of floating.
+  1. Clothes (Jessie: "work on the clothes first and then finish the rest of her people", "make the clothes for the people that are
+     unfinished first"): shared pieces that fit any body, in real goatskin, rush and plait (`docs/CLOTHING.md`; `tools/cloth/tiles.py`
+     makes the tiles, nothing in the game uses them yet). Order: Aulinai, Oswin, Amara, Willa, Lina, Kellan, Soren, Bram, Toma, Nessa,
+     Tobin, then the five who have new models, then the villagers.
+  2. The rest of her people's models, in that same order, one push each. Jessie, later the same day: "do all of this work at the same time".
+  3. Polish on these six: the pale speck at the corner of the mouth, bodies a little more orange than faces, Dara's angular curls, the
+     ends of Oren's beard, a pale streak on his forearm.
   4. Mateo: his hair and cap, then the same skin and light as these.
 - Seen, not looked into: (a) in the first seconds of the supper on a slow machine, house walls and a crate can show as raw blocks while the
   world loads; (b) `tests/story.cjs` on the merged build stopped passing at "dry, stationary start": on that island the founder slides 1.4 m
   down a steep bank (grade .70) at the canoe; the rest of that run was not finished; (c) `tests/smooth-frame.cjs` gives "NaN" at its lazy
   shadow step because the page takes longer than the test's 20 seconds here, so that step is unproven, not failed; (d) Hesa and Tavi stand
   in Lisuna's village in settlers' gowns before any ship; (e) the ravine fight on uneven islands (seed 847347741).
-- Jessie's sheet shows Ralena's hair long and loose and Asha's in loose waves. The memory board and the cast list give Ralena a low knot
-  under a woven band and Asha two braids, and that is what was built. Ask which they want.
+- Ralena's hair is settled: white, slicked straight back into one long braid (Jessie: "slick back and in the braid. I really like that").
+  Hairstyles are a set anyone can wear, one file each in `tools/hair/styles/`. Jessie: "save any hairstyle, like, even if I don't end up using it", also for Lisuna. Never delete one.
+- Everyone with a model has one file of their own, `tools/people/cast/<name>.py`: face, skin, eyes, hair.
+- Still to ask Jessie: Asha in two braids (cast list, as built) or loose waves (sheet)? Oren's "mended coat always on": he is drawn bare-chested.
 
 ## The Keilan are brown, and differ from each other, 24 Dec: BUILT
 - Branch `claude/quirky-shannon-679xsr`, pushed to `main` when done. Jessie: "Make sure none of these people look white. They're
@@ -78,8 +114,9 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   - Face down on a wound, blood goes into the ground and does not spray (055zzzzzh).
 - **Tests:** `tests/avela.cjs` (new; pictures `qa/avela/`), `tests/ralena-memory.cjs` (boat checks added).
 - **Tests run on main plus this piece, 24 Dec:** `avela` all 24 checks pass, `ralena-memory` 8 of 8, `lisuna-cinema-play` passes, `story` and `dragon-tree` pass,
-  `eagle-eye` passes on the fixed island (`SEED=905357006`). `wounds` passed on the build before the merge and was running again when this was pushed.
-  - `smooth-frame`: one check reads nothing ("phones redraw the sun shadow lazily", NaN). It does the same on untouched main.
+  `eagle-eye` passes on the fixed island (`SEED=905357006`). `wounds` passes too (it finished just after the push).
+  - `smooth-frame` passes. One of its checks ("phones redraw the sun shadow lazily") reads NaN when four browsers share the machine; it did so on untouched
+    main too.
   - `eagle-eye` failed twice on random islands: there was no canoe landing, and First Light left the player in the village with the notebook open
     (most likely `choose()` in 052 found no landing place; not proven). The landing code is not part of this piece. A new player can meet it. **Not fixed.**
 - No phone and no real graphics card was tried. The pictures were judged with the finishing pass kept on.

@@ -90,6 +90,14 @@ Leaves seen far off keep their real cover because each smaller copy of the sheet
 
 [G] throughout; the rates still come from the wind table below. One wind drives the leaves and the shadows they throw. A gust is three waves travelling with the wind. The trunk leans least, limbs follow a moment later, sprays swing about their own stalk, and leaves flutter fastest. Palm fronds and fern fronds also twist along the rib. Every rate is a whole number of turns in the ten minutes the shader clock runs, so nothing jumps when it starts again. With drawn motion switched off the plants hold still.
 
+## What falls (24 Dec 2026, `055zzzzzm-falling-leaves`)
+- In a wind the nearest pine drops old brown needles, still in threes, and a laurel drops single leaves. They ride the gust, turn, land and lie there for
+  about a minute. Before, small upright boxes fell and vanished on the ground.
+- [S] Canary pine needles come in threes, 15 to 30 cm (the Gymnosperm Database copy in "Sources").
+- [S, search summary only] Falling particles tend to turn their largest side down ([APS Physics, 2024](https://physics.aps.org/articles/v17/9)).
+- [G] How fast they come down (1.3 m/s for needles, 0.9 for a leaf), how many, and how long they lie.
+- **Gaps:** no study was found of when this pine sheds, or of how fast its needles fall. A palm drops nothing here: its dead fronds stay on as a skirt [G].
+
 ## When a plant hurts Lisuna
 
 Jessie, 23 Dec 2026: "make sure that like [Lisuna]'s voice lines are wired to when she gets hurt on the plants, because I feel like I never hear her like make any noise whenever she like scrapes herself." The mechanic had never reached her: the spines, scratches and falls belonged to the founder's own loop, which does not run in her act. `055zzzzz6-lisuna-hurt.js` (`HH.hurt16`) gives her the same rules (055zg) and her own recordings.

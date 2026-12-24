@@ -25,8 +25,9 @@
 | [tests/cave-wash.cjs](../../../tests/cave-wash.cjs) | 776 |
 | [tests/caves-carve.cjs](../../../tests/caves-carve.cjs) | 12126 |
 | [tests/caves-look.cjs](../../../tests/caves-look.cjs) | 8393 |
-| [tests/caves-play.cjs](../../../tests/caves-play.cjs) | 14494 |
+| [tests/caves-play.cjs](../../../tests/caves-play.cjs) | 14728 |
 | [tests/cliff-watch.cjs](../../../tests/cliff-watch.cjs) | 9564 |
+| [tests/cliffs.cjs](../../../tests/cliffs.cjs) | 9578 |
 | [tests/close-combat.cjs](../../../tests/close-combat.cjs) | 3555 |
 | [tests/coast-hazards.cjs](../../../tests/coast-hazards.cjs) | 9791 |
 | [tests/controller-alvaro.cjs](../../../tests/controller-alvaro.cjs) | 6416 |
@@ -76,7 +77,7 @@
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 9150 |
-| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 149207 |
+| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 149629 |
 | [tests/lisuna-cinema.cjs](../../../tests/lisuna-cinema.cjs) | 6182 |
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 15879 |
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |

@@ -36,7 +36,7 @@ def main(me, slug, out, W=2048):
     from faces import FACES
     edge = noise3(P, .030, 71) * .0035 + noise3(P, .006, 72) * .0009; hip, waist = O[7][1], O[0][1]; low = hip - .080 + .070 * S(.03, .17, ax) + edge; top = waist + .050 - .012 * S(-.02, .10, zz) + edge; on = S(-.0006, .0006, y - low) * S(-.0006, .0006, top - y) * (arm < .5); hem = np.minimum(np.abs(y - low), np.abs(top - y))
     if FACES[slug]['sex'] < .5: lo, hi = sh[1] - .212 + edge, sh[1] - .064 + .012 * S(.05, .13, ax) + edge; band = S(-.0006, .0006, y - lo) * S(-.0006, .0006, hi - y) * (arm < .62); hem = np.where(band > on, np.minimum(np.abs(y - lo), np.abs(hi - y)), hem); on = np.maximum(on, band)
-    hide = np.log(lin(np.array([206, 190, 164]) / 255.)) + (noise3(P, .022, 73) * .10 + noise3(P, .0035, 74) * .07 + noise3(P * [1, .5, 1], .0010, 75) * .10 - .35 * np.exp(-((hem - .004) / .0007) ** 2) * (np.sin((ax + y * .3) * 900) > 0) - .30 * np.exp(-hem / .0012))[:, None]
+    hide = np.log(lin(np.array(w.get('wrap', (206, 190, 164))) / 255.)) + (noise3(P, .022, 73) * .10 + noise3(P, .0035, 74) * .07 + noise3(P * [1, .5, 1], .0010, 75) * .10 - .35 * np.exp(-((hem - .004) / .0007) ** 2) * (np.sin((ax + y * .3) * 900) > 0) - .30 * np.exp(-hem / .0012))[:, None]
     col = col * (1 - on[:, None]) + hide * on[:, None]
     C = np.zeros((W, W, 3)); C[m] = np.exp(col); Image.fromarray((np.clip(srgb(grow(C, m)), 0, 1) * 255 + .5).astype('u1')).resize((1024, 1024), Image.BOX).save(out + '/body.png'); print('body picture', m.mean().round(2), 'of the square used, mean skin', (srgb(np.exp(col).mean(0)) * 255).round())
 

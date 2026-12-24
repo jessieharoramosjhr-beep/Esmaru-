@@ -104,43 +104,25 @@ def person(slug, own=None, roots=None):
     for k in ('lips', 'brow', 'hair', 'root', 'freckles', 'red', 'lids', 'pores', 'net', 'ref'):
         if k in W: setattr(L, k, W[k])
     def more(a):
-        M = Marks(a, L.seed + 1); M.ink = M.scar = None; W['marks'](M); M.cut(); c = M.c
+        M = Marks(a, L.seed + 1); M.ink = M.scar = None; CAST[slug].marks(M, sys.modules[__name__]); M.cut(); c = M.c
         if M.scar is not None: c = c + M.scar[:, None] * [.32, .42, .46] * np.where(a['lip'] > .4, .8, 1)[:, None]
         if M.ink is not None: L.ink = (M.ink, M.inkc)
         return c, M.H, M.R
     under = W.get('under', 1); L.more = more; L.roots = roots and (lambda *a: 1 - (1 - roots(*a).clip(0, 1)) ** under); return L      # under: how closely short hair stands, so how little skin shows between
 
 
-def ralena(M): age_lines(M, 1.02, brow=1.0, eyes=1.12, mouth=1.02, neck=1.15); weather(M, .85, 130, .16)
-def asha(M): age_lines(M, .24, brow=.45, eyes=1.5, mouth=1.15, neck=.6); weather(M, .75, 26, .18)              # laughs with her eyes
-def dara(M): age_lines(M, .50, brow=.95, eyes=1.45, mouth=.90, neck=1.1); weather(M, 1.15, 80, .28)             # looks at the water all day: glare, wind, salt
-def oren(M): age_lines(M, .36, brow=1.15, eyes=1.1, mouth=.6, neck=.8); weather(M, .85, 34, .20); stubble(M, 1., col=(.014, .009, .0068), long=.0015, dens=.85); undercoat(M, .90, (.014, .009, .0068))   # the skin under a full beard (the beard itself: tools/hair/people.py)
-def ivo(M):
-    age_lines(M, .30, brow=1.2, eyes=1.0, mouth=.7, neck=.6); weather(M, .80, 24, .15); stubble(M, .85)
-    scar(M, [(.0098, 1.4535), (.0088, 1.4475), (.0079, 1.4425), (.0074, 1.4385)], wide=1.0, pale=.60, deep=.40)     # "a healed split lip"
-
-
 # Jessie, 24 Dec 2026: "Make sure none of these people look white. They're literally from the Canary Islands." Every tone here is brown and
 # golden: the order and depth of the cast file (game/story/cast.json: Ivo and Dara darkest, Ralena lightest at 43 in Lab lightness), the hue
 # of Jessie's own sheet of the fifteen (docs/concepts/keilan/fifteen-sheet.png: 57 to 60, 40 to 50 where the light falls). An earlier set
 # was 10 to 15 lighter and taken from flushed cheeks (hue 49 to 53): it came out pink. Lips are rose brown, a little darker than the skin.
-WHO = {
-    # Jessie: "Ralena is supposed to be old, give her white hair": a life outdoors, as brown as her daughter, deep lines, sun spots, white brows
-    'mira-vale': dict(tone=(137, 93, 62), freckles=.12, brow=dict(thick=1.0, up=-.0006, arch=.0006, tilt=-.0010, n=760, full=.85, long=1.05), hair=[.520, .445, .340], root=[.150, .112, .080], age=1.0, sun=.8, spots=130, lips=([0.159, 0.060, 0.044], [0.231, 0.091, 0.065]), red=.6, lids=1.5, marks=ralena),
-    # "Medium height, strong singer's chest": warm brown, full dark-rose lips, soft high brows, a few freckles from the sun
-    'asha-wren': dict(tone=(123, 81, 52), freckles=.10, brow=dict(thick=.95, up=.0010, arch=.0016, tilt=.0004, n=700, full=.80, long=1.0), hair=[.020, .013, .010], root=[.018, .012, .009], lips=([0.133, 0.042, 0.030], [0.200, 0.069, 0.049]), red=.6, lids=1.25, marks=asha),
-    # "Wiry, short hair, sea-roughened skin": sea-burned, darkest over the bones, dry lips, thin brows bleached at the ends
-    'dara-wren': dict(tone=(115, 74, 47), freckles=.22, brow=dict(thick=.80, up=-.0004, arch=.0002, tilt=-.0004, n=560, full=.70, long=.90), hair=[.018, .0118, .0088], root=[.0062, .0042, .0033], lips=([0.111, 0.043, 0.031], [0.163, 0.066, 0.046]), red=.6, lids=1.15, under=2.0, marks=dara),
-    # "Big, soft-spoken, beard": brown, heavy brows that almost meet
-    'oren-clay': dict(tone=(119, 80, 52), freckles=.05, brow=dict(thick=1.30, up=-.0014, arch=-.0002, tilt=-.0012, n=980, full=.95, long=1.20), hair=[.017, .0105, .0075], root=[.016, .010, .0072], lips=([0.107, 0.044, 0.033], [0.152, 0.062, 0.045]), red=.6, lids=.9, marks=oren),
-    # "Lean fighter's build, close-cropped hair, a healed split lip": deep brown, stubble, straight low brows
-    'ivo-reed': dict(tone=(104, 66, 43), freckles=.04, brow=dict(thick=1.12, up=-.0016, arch=-.0006, tilt=.0006, n=860, full=.90, long=1.0), hair=[.018, .012, .009], root=[.0050, .0036, .0029], lips=([0.091, 0.037, 0.028], [0.131, 0.053, 0.040]), red=.6, lids=.9, under=2.4, marks=ivo),
-}
+# Each person's own: cast/<name>.py (SKIN and marks).
+from cast import CAST
+WHO = {k: p.SKIN for k, p in CAST.items()}
 
 
 def scalp(slug, p, dumps, grooms, heads):
     """how dark their own hair makes the skin it grows from (tools/hair/roots.py), on their own head"""
-    sys.path.insert(0, os.path.join(HERE, '..', 'hair')); import people as salon; from roots import roots; o = np.load(f'{grooms}/{slug}-groom.npy', allow_pickle=True).item(); H = salon.Person(dumps, slug, salon.WHO[slug][1], heads=heads).H; nh = int(p['nh']); T = p['I'][(p['I'] < nh).all(1)]
+    sys.path.insert(0, os.path.join(HERE, '..', 'hair')); import people as salon; from roots import roots; o = np.load(f'{grooms}/{slug}-groom.npy', allow_pickle=True).item(); H = salon.person(dumps, slug, heads, grooms)[0].H; nh = int(p['nh']); T = p['I'][(p['I'] < nh).all(1)]
     return lambda v, q, m, I, noise: roots(H, o, raster(p['UV'][:nh], T, SIZE, SIZE, p['P'][:nh])[0][m][q].astype(float), noise)
 
 

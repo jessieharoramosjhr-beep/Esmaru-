@@ -4,12 +4,19 @@
 
 | Path | Bytes |
 |---|---:|
-| [tools/people/README.md](../../../tools/people/README.md) | 3249 |
-| [tools/people/body.py](../../../tools/people/body.py) | 7390 |
-| [tools/people/dump.cjs](../../../tools/people/dump.cjs) | 5758 |
-| [tools/people/faces.py](../../../tools/people/faces.py) | 7707 |
+| [tools/people/README.md](../../../tools/people/README.md) | 3575 |
+| [tools/people/body.py](../../../tools/people/body.py) | 7405 |
+| [tools/people/cast/__init__.py](../../../tools/people/cast/__init__.py) | 664 |
+| [tools/people/cast/asha-wren.py](../../../tools/people/cast/asha-wren.py) | 1767 |
+| [tools/people/cast/dara-wren.py](../../../tools/people/cast/dara-wren.py) | 1841 |
+| [tools/people/cast/ivo-reed.py](../../../tools/people/cast/ivo-reed.py) | 1917 |
+| [tools/people/cast/mira-vale.py](../../../tools/people/cast/mira-vale.py) | 2504 |
+| [tools/people/cast/oren-clay.py](../../../tools/people/cast/oren-clay.py) | 1800 |
+| [tools/people/cast/ralena-young.py](../../../tools/people/cast/ralena-young.py) | 2181 |
+| [tools/people/dump.cjs](../../../tools/people/dump.cjs) | 5998 |
+| [tools/people/faces.py](../../../tools/people/faces.py) | 3230 |
 | [tools/people/lod.mjs](../../../tools/people/lod.mjs) | 1124 |
-| [tools/people/pack.py](../../../tools/people/pack.py) | 10076 |
+| [tools/people/pack.py](../../../tools/people/pack.py) | 9710 |
 | [tools/people/person.py](../../../tools/people/person.py) | 15112 |
-| [tools/people/skin.py](../../../tools/people/skin.py) | 18259 |
+| [tools/people/skin.py](../../../tools/people/skin.py) | 15442 |
 | [tools/people/template.py](../../../tools/people/template.py) | 13560 |

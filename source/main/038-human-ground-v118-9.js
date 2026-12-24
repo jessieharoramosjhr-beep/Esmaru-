@@ -593,14 +593,14 @@ vec3 rkCliff(G9Q vec3 w,vec3 N,float sea){vec3 an=sfW(N),b1,b2;vec4 t1=sfR3(w*ve
  vec3 grey=mix(vec3(.142,.137,.132),vec3(.235,.22,.2),r2),rock=mix(grey,vec3(.27,.215,.152),smoothstep(.5,.85,g9f(w.xz*.11+w.y*.07))*.6);
  vec3 loose=mix(vec3(.15,.13,.11),vec3(.225,.135,.095),step(.74,r)*smoothstep(.25,.6,g9n(vec2(al*.09,L*3.1))));
  vec3 c=mix(mix(loose,rock,hard),vec3(.115,.112,.112),dyke*.8);
- c=sfRock(t2,c*1.12,step(w.y,sea+7.))*mix(.62,1.,t1.a)*mix(.8,1.2,smoothstep(.3,.62,t1.b));
+ c=sfRock(t2,c*1.12,step(w.y,sea+7.))*mix(.74,1.04,t1.a)*mix(.84,1.2,smoothstep(.3,.62,t1.b));
  /* runs of damp, and the upright joints of the thick flows */
  float jn=g9n(vec2(al*1.5,w.y*.13));c*=1.-.28*smoothstep(.55,.82,jn)*hard;
  vec3 n=N+b1*1.35+b2*.85;n.y+=.8*lip*(1.-dyke)-.7*(1.-hard)*(1.-dyke);n=normalize(n);
  /* dry grass takes the ledges above the salt, spray keeps the foot dark */
  float led=smoothstep(.5,.78,n.y)*smoothstep(.35,.6,g9n(w.xz*.55+7.))*smoothstep(sea+3.,sea+7.,w.y);c=mix(c,mix(vec3(.105,.12,.055),vec3(.25,.21,.115),g9n(w.xz*.9))*(.5+1.1*t2.b),led*.85);
  float spray=1.-smoothstep(sea+.5,sea+2.6,w.y+(g9n(w.xz*.8)-.5)*1.4);c*=1.-.5*spray;
- gRkAO=mix(mix(.45,1.,hard),1.,dyke)*mix(.55,1.,t1.a)*mix(.6,1.,t2.a);gRk=c;return n;}
+ gRkAO=mix(mix(.72,1.,hard),1.,dyke)*mix(.68,1.,t1.a)*mix(.72,1.,t2.a);gRk=c;return n;}
 ${W === "vP" ? "void rk16(inout vec3 n){gRkAO=1.;gRkA=step(.5,vG.w);if(gRkA>.5)n=rkCliff(vP,n,uG9Sea);}" : `void rk16(inout vec3 n){gRkA=0.;gRkAO=1.;if(uG9On<.5||vUV.x>-.5)return;float cl=step(.5,vG.w);gRkA=max(cl,1.-smoothstep(.55,.76,n.y));if(gRkA<.01)return;
  vec2 q=texture2D(uL116Hn,(vL116W.xz+.5)*uL116HW).rg*2.-1.;vec3 nb=cl>.5?normalize(n+vec3(q.x,sqrt(max(0.,1.-dot(q,q))),q.y)*.9):n;n=normalize(mix(n,rkCliff(vL116W,nb,uG9Sea),gRkA));}`}
 /* short grass: real blades from the baked turf (055zzzzz), living ones and dead ones side by side. How many are dead follows the

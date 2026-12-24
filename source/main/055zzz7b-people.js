@@ -16,7 +16,7 @@
    ===================================================================================================================== */
 const PEOPLE16 = (() => {
   const LS = LEADSKIN16, api = { on: true, err: null, draws: 0, far: 0, last: null, sets: new Map() }, root = 'characters/people/';
-  const OWN = new Set(['mira-vale', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed']); api.own = OWN;
+  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed']); api.own = OWN;
   const low = () => (S.quality ?? 1) === 0 || HU.res < .7, state = new WeakMap();
   let mine = null, swept = 0;
   api.range = () => low() ? 10 : 22;
@@ -37,7 +37,8 @@ const PEOPLE16 = (() => {
     e.state = 2; e.used = performance.now();
     e.wait = (async () => {
       const V = gl.ARRAY_BUFFER, E = gl.ELEMENT_ARRAY_BUFFER, ask = async u => { const r = await fetch(root + u); if (!r.ok) throw Error(u + ' ' + r.status); return r; };
-      const [J, bin, ...ims] = await Promise.all([ask(name + '.json').then(r => r.json()), ask(name + '.bin').then(r => r.arrayBuffer()), ...['skin', 'bend', 'body'].map(k => image(name + '-' + k + '.jpg'))]);
+      const J = await ask(name + '.json').then(r => r.json()), v = J.pics ? '?v=' + J.pics : '';   /* pics: the pictures' own mark, so a changed picture is fetched again (sw.js keeps pictures by address) */
+      const [bin, ...ims] = await Promise.all([ask(name + '.bin').then(r => r.arrayBuffer()), ...['skin', 'bend', 'body'].map(k => image(name + '-' + k + '.jpg' + v))]);
       const put = (t, n) => { const b = buffer(t, new Uint8Array(bin, J.blocks[n][0], J.blocks[n][1])); e.gpu.push(b); return b; };
       e.J = J; e.vb = put(V, 'skin'); await frame(); e.ib = put(E, 'skinI'); e.fb = put(E, 'farI'); await frame();
       e.face = { eyeV: put(V, 'eye'), eyeI: put(E, 'eyeI'), eyeN: J.eyeIndices, eyes: J.eyes.map(v => new Float32Array(v)), fineV: put(V, 'hair'), fineI: put(E, 'hairI'), fineN: J.fine.indices, lashN: J.fine.lash, head: new Float32Array(J.origins[2]), fineMorph: J.fineMorph,
@@ -56,12 +57,13 @@ const PEOPLE16 = (() => {
      They start to load, one after another, when the opening film starts (or the night she left off in is picked up again), and stay
      for as long as her act lasts. If they are still on their way when a scene opens, it stays dark a moment longer: nobody is
      seen to change face in front of her. Nine seconds at most; then the scene goes on with whoever is there. */
-  const CAST = ['mira-vale', 'asha-wren', 'ivo-reed', 'dara-wren', 'oren-clay'], hairOf = n => typeof STRAND16 !== 'undefined' ? STRAND16.sets.get(n) : null; let coming = null;
+  /* LATER: met only once supper is under way (Ralena at thirty-two, in her memory of the raid): last in the queue, no scene waits for her */
+  const CAST = ['mira-vale', 'asha-wren', 'ivo-reed', 'dara-wren', 'oren-clay'], LATER = ['ralena-young'], hairOf = n => typeof STRAND16 !== 'undefined' ? STRAND16.sets.get(n) : null; let coming = null;
   const here = n => { const e = api.sets.get(n), h = hairOf(n); return !!e && (e.state === 1 || e.state === -1) && (!h || h.state !== 0); }, wanted = () => api.on && S.people16 !== false;
   api.cast = CAST; api.ready = () => !wanted() || CAST.every(here);
   api.preload = function () {
-    if (!wanted() || coming || CAST.every(n => here(n) && api.sets.get(n).keep)) return coming || Promise.resolve();
-    return coming = (async () => { for (const n of CAST) { const e = get(n); e.keep = true; if (typeof STRAND16 !== 'undefined' && STRAND16.on()) STRAND16.set(n); await e.wait; await frame(); } })().catch(x => { api.err = String(x && x.message || x); }).then(() => { coming = null; });
+    if (!wanted() || coming || [...CAST, ...LATER].every(n => here(n) && api.sets.get(n).keep)) return coming || Promise.resolve();
+    return coming = (async () => { for (const n of [...CAST, ...LATER]) { const e = get(n); e.keep = true; if (typeof STRAND16 !== 'undefined' && STRAND16.on()) STRAND16.set(n); await e.wait; await frame(); } })().catch(x => { api.err = String(x && x.message || x); }).then(() => { coming = null; });
   };
   function hold(chapter, root) {
     const go = chapter.frame, dark = document.createElement('div'), until = performance.now() + 9000; dark.id = 'arriving16'; dark.style.cssText = 'position:absolute;inset:0;z-index:4;background:#050403;pointer-events:none;transition:opacity .9s'; root.appendChild(dark); api.held = 0;

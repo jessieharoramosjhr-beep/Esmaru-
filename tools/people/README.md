@@ -25,15 +25,19 @@ Change the hair and `pack.py` has to run again (the hair's shade is stored with 
 
 | File | What it holds |
 | --- | --- |
-| `faces.py` | `FACES`: who they are as a face, a mix of the base's grown heads and their own features |
-| `skin.py` | `WHO`: tone, sun, age, freckles, brows, beard shadow, scars; the painters for lines, spots and stubble |
+| `cast/<name>.py` | **one file for each person**, with Jessie's words for them at the top: `FACE` (shape), `SKIN` and `marks` (tone, sun, age, freckles, brows, stubble, scars), `LOOK` (eyes, lashes), `HAIR` (a style from `tools/hair/styles`, the hairline, the colours) |
+| `faces.py` | shapes the head: a mix of the base's grown heads and their own features |
+| `skin.py` | paints the head: the painters for lines, spots, stubble and scars |
 | `body.py` | sun and dust, elbows, knees, feet, and the undyed goatskin everyone has on under their clothes, so nobody is ever undressed |
-| `pack.py` | `LOOK`: eyes, lids and gaze; draws skin in under the game's clothes; two levels of detail; writes the files |
+| `pack.py` | eyes, lids and gaze; draws skin in under the game's clothes; two levels of detail; writes the files |
 | `lod.mjs` | the lighter list of triangles for a few metres off (meshoptimizer) |
 | `dump.cjs` | opens the game's character lab and writes out each person as the game builds them |
 
-To put someone in the game: a `FACES` and a `WHO` entry, a groom in `tools/hair/people.py`, a `LOOK` entry, then their slug in `OWN`
+To put someone in the game: their file in `cast/` with a hairstyle from the set, then their slug in `OWN`
 of `055zzz6zb-people-hair.js` and `055zzz7b-people.js` (and in `CAST` there if they are in Lisuna's first days).
 
 Looks follow, in this order: what Jessie says, their pictures (`docs/concepts`), `game/story/cast.json`, the briefs. Ages and
-clothes are never changed here. A picture that has been pushed must get a new name when it changes: `game/sw.js` keeps pictures.
+clothes are never changed here.
+
+Pictures are kept by address on players' devices (`game/sw.js`). `pack.py` writes a mark of the pictures (`pics`) into the person's `.json` and
+the game asks for `<name>-skin.jpg?v=<pics>`, so a repainted person reaches everyone at once.

@@ -77,10 +77,10 @@ def stems(r, n, count, hw, wander, z0, z1, tone, fibre, cross=.02):
 
 def make(name):
     r = np.random.default_rng(dict(hide=3, suede=5, fur=7, rush=11, twine=13, plait=17, weave=19)[name]); N = PIX.get(name, 512) * 2; mm = N / (SIZE[name][0] * 1000); p = Pile(N)
-    if name == 'hide':
-        p.lay(*hair(r, N, 190, 10 * mm, 15 * mm, .085 * mm, .42, 9., .10, .80, loose=.05)); p.lay(*hair(r, N, 60, 13 * mm, 19 * mm, .080 * mm, .55, 13., .16, .92, loose=.10)); return p.out(name, SIZE[name], .50, (3, 9, 26), soft=.8, gap=.44, floor_tone=.34, lift=1.06)
-    if name == 'fur':
-        p.lay(*hair(r, N, 330, 15 * mm, 46 * mm, .17 * mm, .50, 26., .16, .70, close=.92, loose=.01, own=.26)); p.lay(*hair(r, N, 150, 11 * mm, 56 * mm, .15 * mm, .60, 38., .22, .92, close=.94, loose=.03, own=.22)); return p.out(name, SIZE[name], .30, (6, 20, 60), soft=1.1, gap=.60, floor_tone=.12, lift=1.10)
+    if name == 'hide':                                       # short hair that lies one way in small locks, over a thick even undercoat
+        p.lay(*hair(r, N, 170, 5 * mm, 11 * mm, .075 * mm, .15, 4., .05, .82, close=.35, loose=.0, own=.05)); p.lay(*hair(r, N, 95, 5.5 * mm, 14 * mm, .080 * mm, .20, 9., .07, .90, close=.80, loose=.004, own=.10)); return p.out(name, SIZE[name], .42, (4, 12, 34), soft=1.2, gap=.22, floor_tone=.60, lift=1.02)
+    if name == 'fur':                                        # a winter goat's long coat: wavy locks one over another, tips drawn to points
+        p.lay(*hair(r, N, 330, 15 * mm, 46 * mm, .17 * mm, .20, 22., .08, .74, close=.86, loose=.0, own=.18)); p.lay(*hair(r, N, 170, 11 * mm, 56 * mm, .15 * mm, .26, 34., .11, .92, close=.93, loose=.008, own=.18)); return p.out(name, SIZE[name], .28, (6, 20, 60), soft=1.5, gap=.42, floor_tone=.42, lift=1.08)
     if name == 'rush':
         for c, hw, z0, z1, tone in [(74, 1.25, 0, 3, .50), (62, 1.3, 5, 9, .68), (44, 1.35, 11, 17, .82), (10, .7, 20, 23, .95)]:
             for q in stems(r, N, c, hw * mm, 2.3 * mm, z0, z1, tone, 9): p.lay(*q, flat=.8)
@@ -110,7 +110,7 @@ def make(name):
             for k in range(3): o = r.uniform(-.7, .7, (n, 1)) * .55 * mm; p.lay((X + (o if d else 0)).astype(np.float32), (Y + (0 if d else o)).astype(np.float32), .10 * mm, (z + .42 * mm).astype(np.float32), (c * np.exp(r.normal(0, .12, (n, 1)))).astype(np.float32))
         return p.out(name, SIZE[name], .42, (2, 5, 12), soft=.8, gap=.45, floor_tone=.2)
     # suede: a soft nap of short fibres over a skin that has folded in the same places for years
-    h = sum(np.abs(smooth(r, N, c)) ** .6 * a for c, a in ((14, 3.4), (31, 2.0), (67, 1.1))) + smooth(r, N, 300) * .55; p.h[:] = h.ravel(); p.c[:] = (.80 + .06 * smooth(r, N, 9) + .05 * smooth(r, N, 90)).ravel(); X, Y, W, Z, C = hair(r, N, 60, 2.2 * mm, 1.9 * mm, .06 * mm, .9, .9, .2, .84, close=.3, loose=.3); Z = Z + h[Y.astype(int) % N, X.astype(int) % N]; p.lay(X, Y, W, Z.astype(np.float32), C); return p.out(name, SIZE[name], .42, (3, 9, 20), soft=.9, gap=.26)
+    h = sum(np.abs(smooth(r, N, c)) ** 1.15 * a for c, a in ((14, 5.0), (31, 2.4), (67, 1.1))) + smooth(r, N, 300) * .50; p.h[:] = h.ravel(); p.c[:] = (.80 + .06 * smooth(r, N, 9) + .05 * smooth(r, N, 90)).ravel(); X, Y, W, Z, C = hair(r, N, 60, 2.2 * mm, 1.9 * mm, .06 * mm, .9, .9, .2, .84, close=.3, loose=.3); Z = Z + h[Y.astype(int) % N, X.astype(int) % N]; p.lay(X, Y, W, Z.astype(np.float32), C); return p.out(name, SIZE[name], .34, (4, 14, 40), soft=1.3, gap=.07)
 
 
 if __name__ == '__main__':
