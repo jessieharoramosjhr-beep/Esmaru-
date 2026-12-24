@@ -6,7 +6,7 @@
 |---|---:|
 | [source/main/000-start-hh-core-and-settings.js](../../../source/main/000-start-hh-core-and-settings.js) | 112684 |
 | [source/main/000z-astc-textures.js](../../../source/main/000z-astc-textures.js) | 3763 |
-| [source/main/001-physics.js](../../../source/main/001-physics.js) | 102774 |
+| [source/main/001-physics.js](../../../source/main/001-physics.js) | 102786 |
 | [source/main/002-props-furniture-services-workplaces.js](../../../source/main/002-props-furniture-services-workplaces.js) | 125890 |
 | [source/main/003-one-building-system-plans-lots-builders-upgrades.js](../../../source/main/003-one-building-system-plans-lots-builders-upgrades.js) | 134429 |
 | [source/main/004-landscaping-in-town-view-cities-skylines-style.js](../../../source/main/004-landscaping-in-town-view-cities-skylines-style.js) | 135771 |
@@ -19,7 +19,7 @@
 | [source/main/011-phase-2c-v54-the-face-scan.js](../../../source/main/011-phase-2c-v54-the-face-scan.js) | 1393491 |
 | [source/main/012-v82-the-look-pass-owner-2-november.js](../../../source/main/012-v82-the-look-pass-owner-2-november.js) | 170168 |
 | [source/main/013-v83-1-light-and-dread.js](../../../source/main/013-v83-1-light-and-dread.js) | 95848 |
-| [source/main/014-town-view-overhead-city-builder.js](../../../source/main/014-town-view-overhead-city-builder.js) | 144871 |
+| [source/main/014-town-view-overhead-city-builder.js](../../../source/main/014-town-view-overhead-city-builder.js) | 145226 |
 | [source/main/015-story-v85.js](../../../source/main/015-story-v85.js) | 53424 |
 | [source/main/016-piece-01.js](../../../source/main/016-piece-01.js) | 39277 |
 | [source/main/017-piece-02.js](../../../source/main/017-piece-02.js) | 134402 |
@@ -57,7 +57,7 @@
 | [source/main/049-creator-life-v120-5.js](../../../source/main/049-creator-life-v120-5.js) | 234960 |
 | [source/main/050-creative-play-v1-1.js](../../../source/main/050-creative-play-v1-1.js) | 199600 |
 | [source/main/051-resistance-v1-3.js](../../../source/main/051-resistance-v1-3.js) | 97715 |
-| [source/main/052-homes-in-a-day-v1-6.js](../../../source/main/052-homes-in-a-day-v1-6.js) | 238399 |
+| [source/main/052-homes-in-a-day-v1-6.js](../../../source/main/052-homes-in-a-day-v1-6.js) | 238391 |
 | [source/main/053-neighbours-and-common-ground-v1-10.js](../../../source/main/053-neighbours-and-common-ground-v1-10.js) | 99 |
 | [source/main/054-plant-life.js](../../../source/main/054-plant-life.js) | 39512 |
 | [source/main/054-wild-arrivals-v1-11.js](../../../source/main/054-wild-arrivals-v1-11.js) | 74990 |
@@ -185,14 +185,14 @@
 | [source/main/055zzz1-body-controls.js](../../../source/main/055zzz1-body-controls.js) | 17641 |
 | [source/main/055zzz2-torch.js](../../../source/main/055zzz2-torch.js) | 7428 |
 | [source/main/055zzz3-dev-tools.js](../../../source/main/055zzz3-dev-tools.js) | 41959 |
-| [source/main/055zzz4-lisuna.js](../../../source/main/055zzz4-lisuna.js) | 6729 |
+| [source/main/055zzz4-lisuna.js](../../../source/main/055zzz4-lisuna.js) | 7202 |
 | [source/main/055zzz5-lisuna-shore.js](../../../source/main/055zzz5-lisuna-shore.js) | 15867 |
 | [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 30665 |
 | [source/main/055zzz6z-hair-strands.js](../../../source/main/055zzz6z-hair-strands.js) | 19907 |
 | [source/main/055zzz6za-strand-hair.js](../../../source/main/055zzz6za-strand-hair.js) | 16671 |
 | [source/main/055zzz6zb-people-hair.js](../../../source/main/055zzz6zb-people-hair.js) | 7791 |
 | [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 24999 |
-| [source/main/055zzz7a-lead-skin.js](../../../source/main/055zzz7a-lead-skin.js) | 23397 |
+| [source/main/055zzz7a-lead-skin.js](../../../source/main/055zzz7a-lead-skin.js) | 23940 |
 | [source/main/055zzz7b-people.js](../../../source/main/055zzz7b-people.js) | 14570 |
 | [source/main/055zzz8-lisuna-home.js](../../../source/main/055zzz8-lisuna-home.js) | 6151 |
 | [source/main/055zzz9-lisuna-voice.js](../../../source/main/055zzz9-lisuna-voice.js) | 8270 |
@@ -279,5 +279,7 @@
 | [source/main/055zzzzzk-cave-mouths.js](../../../source/main/055zzzzzk-cave-mouths.js) | 22759 |
 | [source/main/055zzzzzl-crags.js](../../../source/main/055zzzzzl-crags.js) | 19358 |
 | [source/main/055zzzzzm-falling-leaves.js](../../../source/main/055zzzzzm-falling-leaves.js) | 5435 |
+| [source/main/055zzzzzs-stride.js](../../../source/main/055zzzzzs-stride.js) | 64727 |
+| [source/main/055zzzzzt-cloth-on-legs.js](../../../source/main/055zzzzzt-cloth-on-legs.js) | 8285 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 119206 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 120363 |

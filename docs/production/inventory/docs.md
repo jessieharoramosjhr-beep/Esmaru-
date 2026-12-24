@@ -16,6 +16,7 @@
 | [docs/CAVES-PLAN.md](../../CAVES-PLAN.md) | 17664 |
 | [docs/CAVES.md](../../CAVES.md) | 6704 |
 | [docs/CINEMATIC-EMOTION.md](../../CINEMATIC-EMOTION.md) | 27524 |
+| [docs/CINEMATIC-PLAY.md](../../CINEMATIC-PLAY.md) | 12299 |
 | [docs/CLIFFS.md](../../CLIFFS.md) | 4164 |
 | [docs/CLOTHING.md](../../CLOTHING.md) | 16726 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
@@ -28,7 +29,7 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 113346 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 115591 |
 | [docs/HANDS.md](../../HANDS.md) | 4701 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
@@ -41,7 +42,7 @@
 | [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 9813 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
 | [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 25674 |
-| [docs/LISUNA-FIRST-NIGHT.md](../../LISUNA-FIRST-NIGHT.md) | 11626 |
+| [docs/LISUNA-FIRST-NIGHT.md](../../LISUNA-FIRST-NIGHT.md) | 11886 |
 | [docs/LISUNA-HANDOFF.md](../../LISUNA-HANDOFF.md) | 29402 |
 | [docs/LISUNA-MISSION-PASS.md](../../LISUNA-MISSION-PASS.md) | 9212 |
 | [docs/LISUNA-OPEN-HANDOFF.md](../../LISUNA-OPEN-HANDOFF.md) | 40137 |
@@ -51,6 +52,7 @@
 | [docs/LISUNA.md](../../LISUNA.md) | 11587 |
 | [docs/MATEO.md](../../MATEO.md) | 23181 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
+| [docs/MOVEMENT.md](../../MOVEMENT.md) | 12312 |
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |
 | [docs/PALE-BITE.md](../../PALE-BITE.md) | 16585 |

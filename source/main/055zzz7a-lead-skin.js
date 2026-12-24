@@ -29,6 +29,9 @@ vec3 lsQ,lsE,lsL;float lsU;float lsOil;   // the fires and lamps near her, taken
 // used to that light: there skin goes golden, not red. Same brightness, less colour.
 vec3 lsTone(vec3 c,float e){float m=max(c.r,max(c.g,c.b));if(m<1e-4)return vec3(0.);vec3 t=pow(c/m,vec3(e));return t*(dot(c,vec3(.3,.59,.11))/dot(t,vec3(.3,.59,.11)));}
 vec3 lsLin(vec3 c){return c*(c*(c*.305306+.682171)+.012523);}
+// Moonlight, and the blue lamps that stand for it in a scene: brown skin sends back mostly red, and an eye in the dark hardly sees
+// red [S: the Purkinje shift], so by the moon it looks darker than by a fire of the same strength, never grey or pale (Jessie: "none
+// of these people look white"). A blue lamp therefore counts half, and keeps its blue (in lsLight). [G] how much: matched to the people beside them.
 // Back to the space the game's colour step (post) works in, and then its reverse: that step greys warm colours and squeezes the
 // bright ones, so skin of (171,112,82) reached the screen as (156,118,89). Fitted over eleven skin, lip and brow colours at seven
 // brightnesses (tools/leads/colour_fit.py): each now lands within a few points of itself. Night, fog and grim looks still act on it.
@@ -39,9 +42,9 @@ void lsLight(float thin){lsOil=1.;lsT=1.;lsBy=-9.;lsQ=vec3(0.,1.,0.);lsE=lsL=vec
 #ifdef L116Q
  if(uL116On>.5){vec3 b=uSky*uLevel*uKeyStrength;float a=uAmbient*(.72+.28*L116S);
   lsG=max(uL116G*b,vec3(.64,.62,.58)*a);lsF=max(uL116F*b,vec3(.82,.90,1.06)*a);lsC=uL116C*b;lsC=lsTone(lsC,mix(.50,1.,smoothstep(.45,.85,lsC.b/max(lsC.r,1e-4))));lsD=uL116D;lsS=L116S;
-  vec3 q=vec3(0.);float s=0.;for(int i=0;i<${LAMPS};i++){vec4 p=uL116PL[i];if(p.w>0.){vec3 d=p.xyz-vL116W;float r2=dot(d,d),R2=p.w*p.w;if(r2<R2){float f=1.-r2/R2;f*=f/(1.+r2*.05);vec3 c=uL116PC[i].rgb*f;lsE+=c;q+=d*(c.r*inversesqrt(r2+1e-4));s+=c.r;}}}
+  vec3 q=vec3(0.);float s=0.;for(int i=0;i<${LAMPS};i++){vec4 p=uL116PL[i];if(p.w>0.){vec3 d=p.xyz-vL116W;float r2=dot(d,d),R2=p.w*p.w;if(r2<R2){float f=1.-r2/R2;f*=f/(1.+r2*.05);vec3 c=uL116PC[i].rgb*f;c*=1.-.5*smoothstep(1.05,1.45,c.b/max(c.r,1e-4));lsE+=c;q+=d*(c.r*inversesqrt(r2+1e-4));s+=c.r;}}}
   if(s>1e-4){float l=length(q);lsQ=q/max(l,1e-4);lsU=l/s;}
-  lsP=lsTone(lsE*.20+L116B*uBounce,.30);lsE=lsTone(lsE,.30)*.92;lsL=lsE*lsE;
+  float co=smoothstep(1.,1.4,lsE.b/max(lsE.r,1e-4)),te=mix(.30,1.,co);lsP=lsTone(lsE*.20+L116B*uBounce,te);lsE=lsTone(lsE,te)*mix(.92,.80,co);lsL=lsE*lsE;
   if(thin>.02)lsT=l116sh(vL116W+uL116D*.06,uL116D);
  }else
 #endif

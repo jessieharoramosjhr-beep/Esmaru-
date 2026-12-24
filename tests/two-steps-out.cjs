@@ -61,7 +61,7 @@ async function run(part){
       await page.goto(url,{timeout:120000});
       await page.waitForFunction(()=>window.__fix111&&!document.getElementById('boot110'),null,{timeout:180000});
       if(first){
-        await pad.choose(page,'The Story','#screen');await page.waitForSelector('#secondKnock');await pad.press(page,pad.B);
+        await pad.choose(page,'The Story','#screen');await page.waitForSelector('#secondKnock');await pad.asMateo(page);
         await page.waitForSelector('#screen [data-own16]');await pad.choose(page,'^Yes','#screen');
       }else await pad.choose(page,'Continue','#screen');
     };

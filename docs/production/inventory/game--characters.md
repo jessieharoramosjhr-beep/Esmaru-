@@ -131,10 +131,10 @@
 | [game/characters/people/oren-clay.bin](../../../game/characters/people/oren-clay.bin) | 2020612 |
 | [game/characters/people/oren-clay.json](../../../game/characters/people/oren-clay.json) | 2376 |
 | [game/characters/people/ralena-young-bend.jpg](../../../game/characters/people/ralena-young-bend.jpg) | 137835 |
-| [game/characters/people/ralena-young-body.jpg](../../../game/characters/people/ralena-young-body.jpg) | 64915 |
+| [game/characters/people/ralena-young-body.jpg](../../../game/characters/people/ralena-young-body.jpg) | 59415 |
 | [game/characters/people/ralena-young-skin.jpg](../../../game/characters/people/ralena-young-skin.jpg) | 91670 |
-| [game/characters/people/ralena-young.bin](../../../game/characters/people/ralena-young.bin) | 2028136 |
-| [game/characters/people/ralena-young.json](../../../game/characters/people/ralena-young.json) | 2391 |
+| [game/characters/people/ralena-young.bin](../../../game/characters/people/ralena-young.bin) | 2029816 |
+| [game/characters/people/ralena-young.json](../../../game/characters/people/ralena-young.json) | 2400 |
 | [game/characters/sofia/albedo.png](../../../game/characters/sofia/albedo.png) | 184 |
 | [game/characters/sofia/mesh.bin](../../../game/characters/sofia/mesh.bin) | 2603520 |
 | [game/characters/sofia/model.json](../../../game/characters/sofia/model.json) | 1533 |

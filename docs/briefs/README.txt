@@ -135,3 +135,6 @@ character in their own way"). The Reference Art brief, the Game Bible, the Devel
 
 24 December update: cliffs and cave mouths, real rock. The Reference Art brief and the Development Notes open with it
 (tools/briefs/update-2026-12-24e.json; docs/CLIFFS.md, pictures in qa/cliffs).
+
+24 December update: a new Story starts as Lisuna. The Gameplay and Controller brief and the Development Notes open with it
+(tools/briefs/update-2026-12-24-story-start.json, applied with tools/briefs/lead_page.py).

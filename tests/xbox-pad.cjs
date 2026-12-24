@@ -45,9 +45,12 @@ const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const navigated = e => /Execution context was destroyed|Target closed|navigation/i.test(String(e && e.message || e));
 const choose = (page, pattern, scope) => page.evaluate(([p, s]) => window.__padChoose(p, s), [pattern, scope || '']).catch(e => { if (navigated(e)) return true; throw e; });
 const press = (page, button, ms) => page.evaluate(([b, m]) => window.__padPress(b, m), [button, ms || 160]);
+/* The Story opens on Lisuna's film, and skipping it goes to her first night. A test of Mateo's own story asks for his landing
+   here; the game itself has no such button (055zzz4). */
+const asMateo = async page => { await page.evaluate(() => { window.__asMateo16 = true; }); await press(page, B); };
 const axis = (page, index, value) => page.evaluate(([i, v]) => window.__padAxis(i, v), [index, value]);
 
-module.exports = { install, choose, press, axis, escape, A, B, X, Y, LB, RB, VIEW, MENU, UP, DOWN, LEFT, RIGHT };
+module.exports = { install, choose, press, asMateo, axis, escape, A, B, X, Y, LB, RB, VIEW, MENU, UP, DOWN, LEFT, RIGHT };
 
 // Test player for island travel. Read the next bend and drive both sticks.
 // Production never steers toward a waypoint. Ease off for tight turns.

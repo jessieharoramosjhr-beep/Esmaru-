@@ -62,6 +62,20 @@ itself could not be opened from this session's network, only what the search eng
   comes from their own entry in `game/story/cast.json`. The painted heads: Ralena lightness 44, Asha 39, Oren 38, Dara 36, Ivo 32, all at
   hue 57 to 61. `tests/people-look.cjs` and `tests/keilan-look.cjs` read it back off the running game by day, at dusk and at night.
 
+## Brown skin by moonlight
+
+Seen on 24 Dec in Ralena's memory of the raid: by the moon the new faces came out a pale grey beside her sister, whose skin has the same
+colour. That breaks Jessie's rule ("Make sure none of these people look white").
+
+- [S] As the light goes, an eye turns from its cones to its rods, and its best colour moves from green (about 555 nm) to blue-green (507
+  nm): "the reds become much darker or black, while the blues become much brighter" (the Purkinje shift).
+  https://en.wikipedia.org/wiki/Purkinje_effect and
+  https://www.scientificamerican.com/article/why-do-colors-change-during-a-solar-eclipse/ (search summaries)
+- [G] Our brown skins send back four to five times as much red as blue, so by the moon they go darker than pale things of the same
+  brightness by day (her rush skirt, a white flower), and stay brown.
+- [G] So a blue lamp in a scene, and the moon is one, counts half on skin and hair and keeps its own blue; it used to be turned nearly
+  white first, as firelight is on purpose. Fire, lamps and day are as before. `lsLight` in `source/main/055zzz7a-lead-skin.js`.
+
 ## Hair and beards
 
 Read as search summaries only (the university's own pages could not be opened from here):
