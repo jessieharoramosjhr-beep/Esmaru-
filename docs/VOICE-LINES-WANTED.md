@@ -131,3 +131,30 @@ instrument voices carry it.
 ## 9. The rest of Lisuna's missions, one script each (docs/scripts/README.md)
 Jessie, 23 Dec: "separate it so that I can do the voiceovers on separate occasions." From here on the lines live in each
 mission's own `elevenlabs.md`, not in this file. The table in `docs/scripts/README.md` says which are still to record.
+
+## 10. When Lisuna fails a mission (055zzzzzt, docs/THE-MOMENT.md)
+Jessie, 24 Dec: "It should be a cinematic, dramatic, slow motion reaction, any voice over you need from eleven labs?" Yes, these eight. Each plays
+once under a close-up of her face, in slow motion, with only her heart beside it, so every take has to stand on its own.
+
+Lisuna's own voice, Eleven v3, one line per generation, 2 to 4 seconds each. Dry: no echo, no music, nothing behind her (the game adds the space round it).
+Until they are in, she uses the nearest cries she already has, slowed a little.
+
+| File | When | English | Keilan | Text to paste |
+|---|---|---|---|---|
+| `lisuna_fail_spotted_01.mp3` | A light finds her | (no words) |  | [an eighteen-year-old girl hiding in the dark, suddenly seen, one sharp terrified breath in that stops dead, holding it, then a tiny shaking breath out, no words] hhh! … … hh… hhh… |
+| `lisuna_fail_spotted_02.mp3` | A man looks straight at her | No… | Mana… | [all the air leaving her, a horrified whisper, she knows they have seen her] hhh… Mah-nah… |
+| `lisuna_fail_caught_01.mp3` | A hand in her hair | (no words) |  | [grabbed by the hair from behind, a short cry cut off, then straining and fighting through clenched teeth, no words] Ah! nnngh… hhh… nnGH! |
+| `lisuna_fail_caught_02.mp3` | She is being dragged | They won't take me! | Tale ne ma kuthonka! | [screaming in rage and terror while she is dragged away, her voice cracking] Tah-leh neh mah koo-thohn-KAH! |
+| `lisuna_fail_struck_01.mp3` | A bolt or a blade | (no words) |  | [the breath knocked out of her, one small shocked gasp, then trying to breathe in and not being able to, quiet, no words] hh! … hh… h… hhh… |
+| `lisuna_fail_struck_02.mp3` | On the ground, fading | Mother… | Inu… | [lying on the ground, very weak, slow breaths getting further apart, calling for her mother in a whisper] hhh… … hhh… … Ee-noo… … hhh… |
+| `lisuna_fail_water_01.mp3` | Out of the sea | (no words) |  | [coming up out of the sea half drowned, choking, coughing up water, dragging the air in, no words] kh-HAAH! … kh-kh… hhaah… kh… |
+| `lisuna_fail_late_01.mp3` | Somebody else was taken | No. No, no… | Mana. Mana, mana… | [watching someone she loves being taken and too far away to stop it, her voice breaking, not loud] Mah-nah. Mah-nah, mah-nah… |
+
+All in `game/audio/voice/lisuna/`. To hook one up: add its name to `TAKES` in 055zzzzzt.
+
+**Two more, if you want them: the men.** A shout, heard slowed and far away under her heartbeat. Any grown Castilian man's voice, not Gil's calm one.
+
+| File | When | English | Text to paste |
+|---|---|---|---|
+| `man_fail_spotted_01.mp3` | A light finds her | There! | [a grown man shouting across a dark beach, sudden] ¡Allí! ¡Allí! |
+| `man_fail_caught_01.mp3` | A hand in her hair | I've got her! | [a grown man shouting, out of breath, close] ¡La tengo! |

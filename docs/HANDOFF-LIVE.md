@@ -4,6 +4,20 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## The moment she fails, 24 Dec: BUILT
+
+- Jessie, 24 Dec: "When she fails a mission, I want it to be like a kind of like a close up of her face and the reaction ... different each time. Depending on how she gets caught", then "It should be a
+  cinematic, dramatic, slow motion reaction, any voice over you need from eleven labs?"
+- **Built:** `055zzzzzt-the-moment.js` (MOMENT16, `HH.moment16`). Every page of her act titled "Mission failed" opens on her face in slow motion; the words rise after it, or at once on A; the next A chooses.
+  Five kinds (spotted, caught, struck, fallen, late), told apart by the page's words (`TELLS`). Design, research and how to extend it: `docs/THE-MOMENT.md`.
+- **Voice takes wanted from Jessie:** `docs/VOICE-LINES-WANTED.md`, section 10 (eight of Lisuna's, two optional shouts). When a file is in, add its name to `TAKES`. Until then her nearest cries play, slowed.
+- **Pitfalls it met:** (1) `055zzz7b` puts a page's own `frame` back once its faces are in, which silently drops a plain wrapper round `HH.firstNight.play().frame`; this module uses an accessor. (2) `nat95State` (023) turns
+  every body after its yaw on a spring, so on a cut the chest keeps unwinding for over a second: set `bodyYaw`/`headYaw` to the yaw for a posed actor. (3) Under a wide crown `lisunaLensRoom` refuses every place near her; that rule is skipped there.
+  (4) A body laid flat on a slope ends with its face in the sand: she lies along the slope, facing down it.
+- **Tests (only what was seen to finish):** `tests/the-moment.cjs` ALL PASS (279 s; `ONLY=texts` runs the word check alone in a second). Pictures looked at: `qa/the-moment/sheet.jpg`, `qa/landing-crawl/6-caught.png`. On the build over ff2f010, passed: `landing-crawl`, `whistle`, `water-party`, `lisuna-days`, `lisuna-cinema-play`, `ralena-memory`, `story`, `story-start`, `eagle-eye`, `dragon-tree`. On the build over a6f10bf, passed: `smooth-frame`, alone on the machine; the others were not run again there (that merge only brought hair and people models). **Not passing:** `two-steps-out`. All four parts in one run: `again` and `tavi` pass, `night` and `left` time out. Alone, `night` passes; `left` times out at line 145 (Soren, "left them on the rocks") and plain main (ff2f010) times out at the same line, so it was there before. No phone or real graphics card tried.
+- **Not done:** Mateo's failure pages (`052`, "Mission failed · The landing") do not have it.
+- Free module name: `055zzzzzu-`.
+
 ## Plants stand on the ground, 24 Dec: BUILT
 
 - Jessie, 24 Dec: "I want you to fix how the plants are. A lot of the plants I noticed are like floating everywhere and it just looks like wrong."
@@ -49,7 +63,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   1. *Sea caves:* nearly black at midday (`scExpo112` in 054k opens to 2.3; about 3.4 and more bounce light was the plan), a flat slab over the mouth of cave 0,
      jagged dark edges where the cave meets the island, layers too even, a stretched pebble slab near mouth 2, floating stones in the river cave.
   2. *The way into the time caves:* today a white flash (`tcTick112`, 054i). Plan: the cave's own fog (`TC112.rk`, `tcFogU112`) closes until nothing is seen, the
-     other time is built inside it, and it opens again; the same in reverse, with sound. Free module name: `055zzzzzt-`.
+     other time is built inside it, and it opens again; the same in reverse, with sound. Free module name: `055zzzzzu-`.
   3. *Cuts Jessie approved on 23 Dec (docs/THE-CALLING.md), still in the game:* the random draw in `tcStart112`, the car chase and punch (054m), the coins, goods and
      standing paid for people given to the cave (`ofGift112`, 054n). In their place: people given to it come home weeks later, hungry, to your door.
   4. *Terrain:* black sand looks reddish and patterned at low sun; glare at golden hour; a hard dashed shadow line; orange crates on the landing beach and a plain

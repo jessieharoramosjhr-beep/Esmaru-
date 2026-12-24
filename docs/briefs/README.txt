@@ -142,3 +142,7 @@ character in their own way"). The Reference Art brief, the Game Bible, the Devel
 24 December update: every plant stands on the ground you see (Jessie: "A lot of the plants I noticed are like floating everywhere").
 The Reference Art brief and the Development Notes open with it (tools/briefs/update-2026-12-24f.json; docs/PLANTS.md, "Where the
 foot goes", pictures in qa/rooted-plants).
+
+24 December update: the moment she fails, a close-up of Lisuna in slow motion before every "Mission failed" page (Jessie: "a
+close up of her face and the reaction ... different each time"). The Reference Art brief, the Gameplay and Controller brief and
+the Development Notes open with it (tools/briefs/update-2026-12-24g.json; docs/THE-MOMENT.md, pictures in qa/the-moment).
