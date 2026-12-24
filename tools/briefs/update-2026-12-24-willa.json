@@ -1,0 +1,59 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   WILLA, AND THE RAVINE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Willa Reed, with a face of her own",
+   "sections": [
+    [
+     "Who she is",
+     "Seventy-four, keeper of the first hearth. Small and straight-backed; \"a quiet, stubborn face that has buried people\"."
+    ],
+    [
+     "Her face",
+     "A small square face under a low forehead, large eyes set far apart that fall at the outside, the forked lines of seventy years of sun and smoke, a short broad nose, a narrow mouth. Deep brown skin.",
+     "qa/people-look/willa.jpg"
+    ],
+    [
+     "Her hair",
+     "White, one long braid wound at the nape and held with her bone shawl pin, the end over her shoulder. The style is saved as \"pinned-braid\" and anyone can wear it."
+    ],
+    [
+     "Her clothes",
+     "Still the old ones in this picture. The new hide, fringe and shaggy cape are being made."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The ravine fight has room",
+   "sections": [
+    [
+     "What was wrong",
+     "On some islands the ambush in the ravine was laid along a narrow strip on a steep bank. Lisuna slid off it on her way in, and the fight could not be won or lost."
+    ],
+    [
+     "Now",
+     "The place needs level ground beside the line as well as along it, so she can walk in, get into reach and jump on every island. The controls are the same."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Willa's model and the ravine",
+   "sections": [
+    [
+     "Willa",
+     "tools/people/cast/willa-reed.py, hair tools/hair/styles/pinned-braid.py. person.py can lay small folds under the jaw flat (UNFOLD = True in a person's file). In the game: willa-reed in OWN in 055zzz6zb and 055zzz7b."
+    ],
+    [
+     "The ravine",
+     "locate() in 055zzzg-first-encounter.js: level ground .6 and 1.1 m to each side of the line, three searches from strict to the old rule. docs/FIRST-ENCOUNTER.md."
+    ],
+    [
+     "Tests",
+     "tests/people-look.cjs lab; tests/first-encounter.cjs on islands 847347741 and 905357006."
+    ]
+   ]
+  }
+ }
+}

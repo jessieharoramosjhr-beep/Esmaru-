@@ -14,10 +14,11 @@
 | [tools/people/cast/mira-vale.py](../../../tools/people/cast/mira-vale.py) | 2504 |
 | [tools/people/cast/oren-clay.py](../../../tools/people/cast/oren-clay.py) | 1800 |
 | [tools/people/cast/ralena-young.py](../../../tools/people/cast/ralena-young.py) | 2181 |
+| [tools/people/cast/willa-reed.py](../../../tools/people/cast/willa-reed.py) | 5451 |
 | [tools/people/dump.cjs](../../../tools/people/dump.cjs) | 5998 |
 | [tools/people/faces.py](../../../tools/people/faces.py) | 3230 |
 | [tools/people/lod.mjs](../../../tools/people/lod.mjs) | 1124 |
 | [tools/people/pack.py](../../../tools/people/pack.py) | 9710 |
-| [tools/people/person.py](../../../tools/people/person.py) | 15112 |
+| [tools/people/person.py](../../../tools/people/person.py) | 16678 |
 | [tools/people/skin.py](../../../tools/people/skin.py) | 15442 |
 | [tools/people/template.py](../../../tools/people/template.py) | 13560 |

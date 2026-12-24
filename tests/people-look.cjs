@@ -16,7 +16,7 @@ const server=http.createServer((q,r)=>{const f=path.resolve(ROOT,'.'+decodeURICo
 const lin=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4,F=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;
 const lab=c=>{const [r,g,b]=c.map(lin),x=F((.4124*r+.3576*g+.1805*b)/.95047),y=F(.2126*r+.7152*g+.0722*b),z=F((.0193*r+.1192*g+.9505*b)/1.08883),A=500*(x-y),B=200*(y-z);return {L:116*y-16,C:Math.hypot(A,B),h:(Math.atan2(B,A)*180/Math.PI+360)%360}};
 const say=q=>'L'+q.L.toFixed(0)+' h'+q.h.toFixed(0)+' C'+q.C.toFixed(0);
-const CAST=JSON.parse(fs.readFileSync(path.join(ROOT,'story/cast.json'))).people,WHO=['mira-vale','asha-wren','oren-clay','dara-wren','ivo-reed'];
+const CAST=JSON.parse(fs.readFileSync(path.join(ROOT,'story/cast.json'))).people,WHO=['mira-vale','asha-wren','oren-clay','dara-wren','ivo-reed','willa-reed'];
 const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},Number(process.env.MAX_MS||400000));
 const ok=(v,what)=>{assert.ok(v,what);console.log('PASS',what)},ARGS=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required'];
 const ERR=`[typeof PEOPLE16==='undefined'?'no PEOPLE16':PEOPLE16.err,PEOPLEHAIR16.err,STRAND16.err,HANDSKIN.err,LEADSKIN16.err].filter(Boolean)`;

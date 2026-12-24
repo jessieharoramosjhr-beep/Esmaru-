@@ -64,8 +64,8 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - Jessie, 24 Dec: "make the clothes for the people that are unfinished first ... Just work on all of the clothes for the her people in general", "save any
   hairstyle, like, even if I don't end up using it", "make a young version of her for the flashback" (done), "Don't stop, do all of this work at the same time."
 - **Live on `main`:** the hairstyles as a saved set (`tools/hair/styles/`, `python3 tools/hair/people.py` lists them), Ralena's white braid, young Ralena, brown skin by
-  moonlight, and a supper that opens on a finished place.
-- **Being made, side by side, not in the game yet:** models for Aulinai, Oswin, Amara, Willa, Lina, Kellan, Soren, Bram, Toma, Nessa and Tobin (`tools/people/cast/`,
+  moonlight, and a supper that opens on a finished place. **Willa Reed** (24 Dec, late): old, white braid wound at the nape with her bone shawl pin.
+- **Being made, side by side, not in the game yet:** models for Aulinai (pale), Oswin, Amara, Lina, Kellan, Soren, Bram, Toma, Nessa and Tobin (`tools/people/cast/`,
   `game/characters/people/`, `game/characters/hair/`); every style grown on Lisuna's head with a module to choose one (`055zzz7e-hair-set.js`); one cloth for everybody
   (`055zzz7c-cloth-look.js`: hide, rush, plait and how they hang) and clothes cut to each body (`055zzz7d-dress.js`); and Mateo:
   head, skin, body and arms in the same light (`055zzz7f-mateo.js`), full dark curls and a soft wool cap (`055zzz7g-cap.js`). His hair turns from gold to dark brown because his card says so
@@ -113,7 +113,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   world loads; (b) `tests/story.cjs` on the merged build stopped passing at "dry, stationary start": on that island the founder slides 1.4 m
   down a steep bank (grade .70) at the canoe; the rest of that run was not finished; (c) `tests/smooth-frame.cjs` gives "NaN" at its lazy
   shadow step because the page takes longer than the test's 20 seconds here, so that step is unproven, not failed; (d) Hesa and Tavi stand
-  in Lisuna's village in settlers' gowns before any ship; (e) the ravine fight on uneven islands (seed 847347741).
+  in Lisuna's village in settlers' gowns before any ship.
 - Ralena's hair is settled: white, slicked straight back into one long braid (Jessie: "slick back and in the braid. I really like that").
   Hairstyles are a set anyone can wear, one file each in `tools/hair/styles/`. Jessie: "save any hairstyle, like, even if I don't end up using it", also for Lisuna. Never delete one.
 - Everyone with a model has one file of their own, `tools/people/cast/<name>.py`: face, skin, eyes, hair.
@@ -197,9 +197,9 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - The trees she is making for are always on dry land now: on some islands the point fell in the sea (`geometry()` in `055zzzzz`).
 - Tests: `tests/landing-ways.cjs` (run, swim, climb, limits; TRACE=1 prints each step), `tests/landing-crawl.cjs` (B now gets her up),
   `tests/night-eyes.cjs`, `tests/lisuna-night.cjs` (supper to canoe on seed 398148222). All pass on 24 Dec.
-- Known and older than this work: on some islands Mateo's first fight with the Pale is laid across a gully and he never attacks
-  (`ISLAND_SEED=847347741 node tests/first-encounter.cjs` stops at "Expected grapple", on the build before this one too). Next:
-  `055zzzg-first-encounter.js` and `055zzt-place-first.js` should ask for level drawn ground between the approach, the middle and the Pale.
+- **Fixed, 24 Dec, late:** on some islands the ravine fight (Lisuna's ambush, Mateo and the Pale) was laid along a strip a stride wide on a steep bank. She slid
+  off it on her way in and nothing she pressed reached him. `locate()` in `055zzzg` now also wants level ground 1.1 m to each side of the line
+  (a finer search if the first finds none; the old rule only as the last resort). Checked with `ISLAND_SEED=847347741 node tests/first-encounter.cjs`.
 - Known: while she climbs in first person her hands are out of view (`qa/landing-ways/climb-1-hands.png`), and the drops she throws up
   swimming are too white at night.
 

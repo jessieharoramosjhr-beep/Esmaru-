@@ -39,6 +39,7 @@
 | [tools/briefs/update-2026-12-24-ralena-braid.json](../../../tools/briefs/update-2026-12-24-ralena-braid.json) | 2213 |
 | [tools/briefs/update-2026-12-24-story-start.json](../../../tools/briefs/update-2026-12-24-story-start.json) | 2080 |
 | [tools/briefs/update-2026-12-24-the-caves.json](../../../tools/briefs/update-2026-12-24-the-caves.json) | 3904 |
+| [tools/briefs/update-2026-12-24-willa.json](../../../tools/briefs/update-2026-12-24-willa.json) | 2361 |
 | [tools/briefs/update-2026-12-24a.json](../../../tools/briefs/update-2026-12-24a.json) | 3197 |
 | [tools/briefs/update-2026-12-24b.json](../../../tools/briefs/update-2026-12-24b.json) | 3491 |
 | [tools/briefs/update-2026-12-24c.json](../../../tools/briefs/update-2026-12-24c.json) | 7587 |

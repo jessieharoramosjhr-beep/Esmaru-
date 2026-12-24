@@ -64,6 +64,8 @@
 | [game/characters/hair/ralena-young.json](../../../game/characters/hair/ralena-young.json) | 1371 |
 | [game/characters/hair/strands-512.jpg](../../../game/characters/hair/strands-512.jpg) | 143756 |
 | [game/characters/hair/strands.jpg](../../../game/characters/hair/strands.jpg) | 540648 |
+| [game/characters/hair/willa-reed.bin](../../../game/characters/hair/willa-reed.bin) | 2439384 |
+| [game/characters/hair/willa-reed.json](../../../game/characters/hair/willa-reed.json) | 1930 |
 | [game/characters/hands/f.jpg](../../../game/characters/hands/f.jpg) | 181601 |
 | [game/characters/hands/m.jpg](../../../game/characters/hands/m.jpg) | 175979 |
 | [game/characters/lisuna/base-1k.jpg](../../../game/characters/lisuna/base-1k.jpg) | 92495 |
@@ -142,6 +144,11 @@
 | [game/characters/people/ralena-young-skin.jpg](../../../game/characters/people/ralena-young-skin.jpg) | 91670 |
 | [game/characters/people/ralena-young.bin](../../../game/characters/people/ralena-young.bin) | 2029816 |
 | [game/characters/people/ralena-young.json](../../../game/characters/people/ralena-young.json) | 2400 |
+| [game/characters/people/willa-reed-bend.jpg](../../../game/characters/people/willa-reed-bend.jpg) | 219889 |
+| [game/characters/people/willa-reed-body.jpg](../../../game/characters/people/willa-reed-body.jpg) | 79065 |
+| [game/characters/people/willa-reed-skin.jpg](../../../game/characters/people/willa-reed-skin.jpg) | 73777 |
+| [game/characters/people/willa-reed.bin](../../../game/characters/people/willa-reed.bin) | 2029576 |
+| [game/characters/people/willa-reed.json](../../../game/characters/people/willa-reed.json) | 2392 |
 | [game/characters/sofia/albedo.png](../../../game/characters/sofia/albedo.png) | 184 |
 | [game/characters/sofia/mesh.bin](../../../game/characters/sofia/mesh.bin) | 2603520 |
 | [game/characters/sofia/model.json](../../../game/characters/sofia/model.json) | 1533 |

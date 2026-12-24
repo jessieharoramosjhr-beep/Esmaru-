@@ -190,10 +190,10 @@
 | [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 30665 |
 | [source/main/055zzz6z-hair-strands.js](../../../source/main/055zzz6z-hair-strands.js) | 19907 |
 | [source/main/055zzz6za-strand-hair.js](../../../source/main/055zzz6za-strand-hair.js) | 17016 |
-| [source/main/055zzz6zb-people-hair.js](../../../source/main/055zzz6zb-people-hair.js) | 7791 |
+| [source/main/055zzz6zb-people-hair.js](../../../source/main/055zzz6zb-people-hair.js) | 7805 |
 | [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 24999 |
 | [source/main/055zzz7a-lead-skin.js](../../../source/main/055zzz7a-lead-skin.js) | 23940 |
-| [source/main/055zzz7b-people.js](../../../source/main/055zzz7b-people.js) | 18354 |
+| [source/main/055zzz7b-people.js](../../../source/main/055zzz7b-people.js) | 18368 |
 | [source/main/055zzz8-lisuna-home.js](../../../source/main/055zzz8-lisuna-home.js) | 6151 |
 | [source/main/055zzz9-lisuna-voice.js](../../../source/main/055zzz9-lisuna-voice.js) | 8270 |
 | [source/main/055zzzA-title-camera.js](../../../source/main/055zzzA-title-camera.js) | 6645 |
@@ -205,7 +205,7 @@
 | [source/main/055zzzd1-heed.js](../../../source/main/055zzzd1-heed.js) | 2588 |
 | [source/main/055zzze-lisuna-talk.js](../../../source/main/055zzze-lisuna-talk.js) | 23684 |
 | [source/main/055zzzf-lisuna-cinema.js](../../../source/main/055zzzf-lisuna-cinema.js) | 14796 |
-| [source/main/055zzzg-first-encounter.js](../../../source/main/055zzzg-first-encounter.js) | 56606 |
+| [source/main/055zzzg-first-encounter.js](../../../source/main/055zzzg-first-encounter.js) | 57452 |
 | [source/main/055zzzh-close-combat.js](../../../source/main/055zzzh-close-combat.js) | 4399 |
 | [source/main/055zzzi-encounter-takes.js](../../../source/main/055zzzi-encounter-takes.js) | 3711 |
 | [source/main/055zzzj-lisuna-voice.js](../../../source/main/055zzzj-lisuna-voice.js) | 7196 |
