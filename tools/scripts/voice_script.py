@@ -18,6 +18,7 @@ from docx.shared import Emu, Pt
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from say import say
+import castilian_sound as castilian
 ROOT = os.path.dirname(os.path.dirname(HERE))
 TEMPLATE = ROOT + '/docs/scripts/lisuna/day-01/a-place-at-supper/Esmaru_A_Place_at_Supper_Playable_Scene_and_Voice_Lines.docx'
 STYLE = dict(kick='Section Kicker', title='Title', sub='Subtitle', h='Heading 1', h2='Heading 2', n='Small Note', p='Normal', d='Direction')
@@ -30,7 +31,7 @@ class Mission:
 
     def line(self, id, who, keilan, english, tag, how, literal='', note='', under='Free', lang='Keilan', folder=None, optional=False, recorded=False, cue='', joined=False):
         self.lines[id] = dict(id=id, who=who, keilan=keilan, english=english, tag=tag, how=how, literal=literal, note=note or tag, under=under,
-                              lang=lang, folder=folder or who.lower(), optional=optional, recorded=recorded, cue=cue, joined=joined)
+                              lang=lang, folder=folder or {'ralena': 'ralena-ptsd'}.get(who.lower(), who.lower()), optional=optional, recorded=recorded, cue=cue, joined=joined)
 
     def L(self, rows, **common):
         """Lines in short form, one per row: id | who | Keilan | English | tag | how to say it | word for word | note | flags.
@@ -61,6 +62,12 @@ def paste(l):
     # In a Castilian line, {braces} mark a Keilan word: it is spelled by sound too.
     words = say(l['keilan']) if l['lang'] == 'Keilan' else re.sub(r'\{(.+?)\}', lambda m: say(m[1]), l['keilan'])
     return f"[{l['tag']}] {words}".strip()
+
+
+def sounded(l):
+    """A Castilian line spelled by sound, or '' (tools/scripts/castilian_sound.py; Jessie, 23 Dec)."""
+    if l['lang'] != 'Castilian' or not l['keilan']: return ''
+    return f"[{l['tag']}] " + castilian.sound(re.sub(r'\{(.+?)\}', lambda m: '{' + say(m[1]) + '}', l['keilan']))
 
 
 def table(D, T0, widths, rows):
@@ -169,10 +176,12 @@ def word_file(M, path, shots):
     part('PART III — VOICE LINES BY PERSON')
     P('h', f'{n + 3}. Lines for ElevenLabs')
     for t in HOW + M.how: P('p', t)
+    if any(sounded(l) for l in M.lines.values() if not l['recorded']):
+        P('p', 'The Castilian. ||' + castilian.TRY); P('p', 'Castilian sounds. ||' + castilian.KEY.replace('How it reads. ', ''))
     gs, done = groups(M)
     for title, about, ls in gs:
         P('h2', title); P('p', 'Voice. ||' + about)
-        table(D, T0, [2232, 3672, 3456], [['File and time', 'Paste this, and what it means', 'How to say it']] + [[f"{l['id']}\n{l['under']}", f"{paste(l)}\n{l['english']}", l['how']] for l in ls])
+        table(D, T0, [2232, 3672, 3456], [['File and time', 'Paste this, and what it means', 'How to say it']] + [[f"{l['id']}\n{l['under']}", f"{paste(l)}\n" + (f"Sounded out: {sounded(l)}\n" if sounded(l) else '') + l['english'], l['how']] for l in ls])
     if done:
         P('h2', 'Already recorded. Do not make these again')
         table(D, T0, [3000, 1500, 4860], [['File', 'Speaker', 'Words']] + [[l['id'], l['who'], l['english']] for l in done])
@@ -197,6 +206,8 @@ def markdown(M, out, doc):
     for title, about, ls in gs:
         e += [f'## {title}', '', f'**Voice.** {about}', '', '| File | Paste this | What it means | How to say it | Keilan spelling | Keep under |', '|---|---|---|---|---|---|']
         e += [f"| `{l['id']}` | {cell(paste(l))} | {cell(l['english'])} | {cell(l['how'])} | {l['keilan'] if l['lang'] == 'Keilan' else '(' + l['lang'] + ')'} | {l['under']} |" for l in ls] + ['']
+        sp = [l for l in ls if sounded(l)]
+        if sp: e += ['**The Castilian, sounded out.** ' + castilian.TRY, '', '| File | Sounded out: paste this instead |', '|---|---|'] + [f"| `{l['id']}` | {cell(sounded(l))} |" for l in sp] + ['', castilian.KEY, '']
     if done: e += ['## Already recorded', '', '| File | Speaker | Words |', '|---|---|---|'] + [f"| `{l['id']}` | {l['who']} | {cell(l['english'])} |" for l in done] + ['']
     kei = [l for l in M.lines.values() if l['lang'] == 'Keilan' and l['keilan']]
     if kei: e += ['## Check the Keilan', '', '| Who | English | Keilan | Word for word |', '|---|---|---|---|'] + [f"| {l['who']} | {cell(l['english'])} | {l['keilan']} | {l['literal']} |" for l in kei] + ['']

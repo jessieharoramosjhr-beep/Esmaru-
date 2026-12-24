@@ -1419,7 +1419,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await page.waitForSelector('#table16');
       const meal=()=>J('HH.birthday16.trace()'),vo=async()=>(await meal()).voice,cap=()=>page.locator('#table16 span').textContent();
       const until=async(js,ms=20000)=>page.waitForFunction(js=>!!__fix111.ev(js),js,{timeout:ms});
-      assert.ok(await ev('!!HH.supperVoice16&&HH.supperVoice16.takes.length===59'),'57 supper takes and 2 at the ravine');
+      assert.ok(await ev('!!HH.supperVoice16&&HH.supperVoice16.takes.filter(t=>/_supper_|_breath_|_ravine_/.test(t[1])).length===59'),'57 supper takes and 2 at the ravine');
       assert.deepEqual(await J('HH.birthday16.script.filter(l=>l[1]===4).slice(0,4).map(l=>l[0])'),[16,23,51,62.5],'Lisuna moved to 16 s and 62.5 s');
       await until('HH.birthday16.trace().voice.cur==="ivo_supper_01"&&HH.birthday16.trace().voice.playing',30000);
       console.log('PASS Ivo heard in his own take',await vo());

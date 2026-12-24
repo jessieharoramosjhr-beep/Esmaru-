@@ -16,7 +16,10 @@ No words: the waking thoughts are still Claude's placeholders, captions only, un
 
 ## 2. The birthday supper (055zzzk): ALL IN, 22 Dec
 Jessie recorded the whole table in Keilan: Lisuna 20, Ralena 13, Asha 10, Ivo 7, Dara 7. The script, the sheet that matches
-each take to its line, and the notes for hooking them up are in `docs/scripts/lisuna/day-01/a-place-at-supper/`. Not wired.
+each take to its line, and the notes for hooking them up are in `docs/scripts/lisuna/day-01/a-place-at-supper/`. Hooked up on 23 Dec.
+
+Also in and hooked up, 23 Dec: The Cliff Watch (11), A Light to Come Home To (13), A Broken Thread (6). What is still wanted for
+each mission is in `docs/scripts/README.md` and that mission's `elevenlabs.md`.
 
 ## 3. Eaten alive, the short set (EAT16, docs/EAT16-VOICE-LINES.md)
 Six Keilan agony lines written from the Language Brief canon; prompts, meanings and sources are in that doc under "The

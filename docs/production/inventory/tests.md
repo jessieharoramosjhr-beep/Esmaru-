@@ -24,6 +24,7 @@
 | [tests/caves-carve.cjs](../../../tests/caves-carve.cjs) | 12126 |
 | [tests/caves-look.cjs](../../../tests/caves-look.cjs) | 8393 |
 | [tests/caves-play.cjs](../../../tests/caves-play.cjs) | 14494 |
+| [tests/cliff-watch.cjs](../../../tests/cliff-watch.cjs) | 9564 |
 | [tests/close-combat.cjs](../../../tests/close-combat.cjs) | 3555 |
 | [tests/coast-hazards.cjs](../../../tests/coast-hazards.cjs) | 9791 |
 | [tests/controller-alvaro.cjs](../../../tests/controller-alvaro.cjs) | 6416 |
@@ -70,12 +71,12 @@
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 6656 |
-| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 149046 |
+| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 149097 |
 | [tests/lisuna-cinema.cjs](../../../tests/lisuna-cinema.cjs) | 6182 |
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 15798 |
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |
 | [tests/lisuna-life.cjs](../../../tests/lisuna-life.cjs) | 7882 |
-| [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 26170 |
+| [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 26385 |
 | [tests/lisuna-opening-voice.cjs](../../../tests/lisuna-opening-voice.cjs) | 5954 |
 | [tests/lisuna-reactions.cjs](../../../tests/lisuna-reactions.cjs) | 3238 |
 | [tests/lisuna-route.cjs](../../../tests/lisuna-route.cjs) | 4708 |
@@ -123,6 +124,7 @@
 | [tests/sleep-pad.cjs](../../../tests/sleep-pad.cjs) | 8459 |
 | [tests/smoke.cjs](../../../tests/smoke.cjs) | 5401 |
 | [tests/smooth-frame.cjs](../../../tests/smooth-frame.cjs) | 6689 |
+| [tests/spoken-pages.cjs](../../../tests/spoken-pages.cjs) | 8755 |
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
 | [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 13007 |
 | [tests/story.cjs](../../../tests/story.cjs) | 11554 |

@@ -3,8 +3,7 @@
 ## The birthday supper (22 Dec, 055zzzk)
 
 Supplied by Jessie, 22 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono MP3, 128 kbps (01 arrived as
-`ivo_supper_01_.mp3` and was renamed). He speaks Keilan; the English is the game's own caption. **Not wired yet: the game
-does not play these.** 06 and 07 are the optional lines when Lisuna talks to him. He says "Ralena", her true name, on
+`ivo_supper_01_.mp3` and was renamed). He speaks Keilan; the English is the game's own caption. Hooked up on 23 Dec (`055zzzzy-supper-voices.js`). 06 and 07 are the optional lines when Lisuna talks to him. He says "Ralena", her true name, on
 purpose: they survived together and are family (Jessie, 22 Dec).
 
 One word is new, made for this scene and in the dictionary (`tools/keilan`) since 22 Dec: kesamolu (piece).
@@ -24,3 +23,15 @@ When wiring:
 | ivo_supper_05.mp3 | 4.68 s | You can see through the back of that head. | Sin keske lotunsa ainul thoiketha. | [defeated, impressed] Seen kehs-keh loh-toon-sah eye-nool thoy-keh-thah. |
 | ivo_supper_06.mp3 | 4.99 s | Slide me a piece under the table. I’ll drop the whole thing. | Tutho neki kesamolu noma. Ne ulmontha. | [whispering, hopeless thief] Too-thoh neh-kee keh-sah-moh-loo noh-mah. Neh ool-mohn-thah. |
 | ivo_supper_07.mp3 | 3.79 s | Your mother and I used to do this to your grandmother. | Sin inu le ne, te sin nunuki nokiltha. | [nostalgic, mischievous] Seen ee-noo leh neh, teh seen noo-noo-kee noh-keel-thah. |
+
+## The Cliff Watch (23 Dec)
+
+Supplied by Jessie, 23 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono MP3 (renamed only). Keilan is spoken; the English is the
+game's own caption. Hooked up in `055zzzzy-supper-voices.js`; the script is in `docs/scripts/lisuna/day-01/the-cliff-watch/`. 
+
+| File | Length | Caption | Keilan | Direction |
+|---|---|---|---|---|
+| ivo_watch_01.mp3 | 6.92 s | Right where you said. I moved the water carriers before they came. | Si lenil sanusa. Tale aiko ethonluu, ne elan taloli olvunki rosnuniltha. | whispering, a quiet respect |
+| ivo_watch_02.mp3 | 6.53 s | We saw the sail. We didn’t see the little boat until it was under us. | Nera venatamon veel thekiltha. Mauhas tutho aa ethonluu, nera ma thekiltha. | whispering, angry with himself |
+| ivo_watch_03.mp3 | 5.96 s | You were on the strand. How long have you known there were men out there? | Si soroki tolilka. Sethelneeli kosa aatha: si kaunve tensine? | whispering, hurt, holding his temper |
+| ivo_watch_04.mp3 | 6.11 s | I heard someone on the path. I called out twice. Whoever it was stopped walking. | Ne tolmisa temes talo sililtha. Ne tavi huliltha. Ilu ta thotilka. | whispering, careful, uneasy |

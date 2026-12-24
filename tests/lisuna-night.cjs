@@ -198,6 +198,8 @@ const server=http.createServer((req,res)=>{
     assert.ok(lookout&&lookout.y>await ev('SEA+1.5'));
     assert.equal(await ev('waterAt(P.x,P.y,P.z)'),false);
     await shot('lookout');console.log('lookout staging',await ev('JSON.stringify(HH.islandNight.trace()?.halt)'));await step(/girl pass/);
+    // She asks out loud and Ivo's answer waits for her voice (055zzzzy pages).
+    await page.waitForFunction(()=>/I heard someone/.test(document.querySelector("#lisunaNight p").textContent),null,{timeout:20000});
     if(secret)await press(pad.DOWN);
     await step(secret?/Ask him/:/Take his/);await step(/Listen/);
     assert.ok(await page.locator('#lisunaNight nav').isHidden());

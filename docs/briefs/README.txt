@@ -77,3 +77,7 @@ untouched, as nothing in them changed. Made from tools/briefs/update-2026-12-22-
 
 22 December, the Keilan sentence check • tool only
 The Language brief opens with a page on it. The others are untouched. Made from tools/briefs/update-2026-12-22-sentences.json.
+
+23 December update (13): three more missions speak. Game Bible, Gameplay and Controller, Language, Music and Development
+Notes open with a page on it (tools/briefs/update-2026-12-23m.json, applied with tools/briefs/lead_page.py). Mainland Peoples,
+Reference Art and Playtest Screenshots are untouched, as nothing in them changed.

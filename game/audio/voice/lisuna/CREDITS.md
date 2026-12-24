@@ -152,3 +152,40 @@ rage_01) was asked for and could not be captured, so it is left out.
 | lisuna_crawl_breath_01.mp3 | Her breath as she crawls | (breathing) | |
 | lisuna_crawl_hold_01.mp3 | Her held breath when the man calls | (held breath) | |
 
+## A Light to Come Home To (23 Dec)
+
+Supplied by Jessie, 23 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono MP3 (renamed only). Keilan is spoken; the English is the
+game's own caption. Hooked up in `055zzzzy-supper-voices.js`; the script is in `docs/scripts/lisuna/day-01/a-light-to-come-home-to/`. 
+
+| File | Length | Caption | Keilan | Direction |
+|---|---|---|---|---|
+| lisuna_home_01.mp3 | 3.16 s | It was only a branch, Mother. | Huthin kosunute aailtha, inu. | too light, lying |
+| lisuna_home_02.mp3 | 3.87 s | I still think he might come home. | Ne nerethu nelotha: ta nuvonka. | small, stubborn |
+| lisuna_home_03.mp3 | 4.36 s | At the bend. I should have run faster. | Tolmi thilil sanusa. Ne theiru ma ranoliltha. | blaming herself |
+| lisuna_home_04.mp3 | 3.08 s | She gave me the bigger piece. | Ta neki nesis kesamolu nomiltha. | wondering, close to tears |
+| lisuna_home_05.mp3 | 2.35 s | She answered me. | Ta neki elviltha. | soft, certain |
+| lisuna_home_06.mp3 | 3.40 s | I don’t know. I think I frightened her. | Ne ma tensitha. Ta ne tohilka. | ashamed, very small |
+| lisuna_home_07.mp3 | 4.83 s | I thought you’d be there to tell me. | Ne neliltha: si kosa aa, neki lenu. | a child’s hurt |
+
+## A Broken Thread (23 Dec)
+
+Supplied by Jessie, 23 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono MP3 (renamed only). Keilan is spoken; the English is the
+game's own caption. Hooked up in `055zzzzy-supper-voices.js`; the script is in `docs/scripts/lisuna/day-01/a-broken-thread/`. A thought: no mouth moves.
+
+| File | Length | Caption | Keilan | Direction |
+|---|---|---|---|---|
+| lisuna_thread_thought_01.mp3 | 4.83 s | Three knots and a fourth pulled tight against them. I tied that one with my teeth. | Meis romatami, ilu kathu. Ne ko lakara romiltha. | thought, not spoken |
+
+## The Cliff Watch (23 Dec)
+
+Supplied by Jessie, 23 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono MP3 (renamed only). Keilan is spoken; the English is the
+game's own caption. Hooked up in `055zzzzy-supper-voices.js`; the script is in `docs/scripts/lisuna/day-01/the-cliff-watch/`. The thoughts move no mouth.
+
+| File | Length | Caption | Keilan | Direction |
+|---|---|---|---|---|
+| lisuna_watch_01.mp3 | 2.35 s | Did a girl pass you? | Kivon lahe tesa tolilne? | whispering, trying to sound calm |
+| lisuna_watch_02.mp3 | 1.65 s | I hear it. | Ne silotha. | barely a breath, hope rising |
+| lisuna_watch_thought_01.mp3 | 3.71 s | His hand starts up again. I catch it. | Tan nute kauthes thotatha. Ne kuthetha. | thought, not spoken |
+| lisuna_watch_thought_02.mp3 | 4.99 s | The fourth knot presses into my palm. I listen for the second knock. | Nen romatami nutesa kemautha. Ne tavi natau tavutha. | thought, if she kept the cord |
+| lisuna_watch_thought_03.mp3 | 5.80 s | I picture Mother smoothing the cord across her knee. She’ll know whose knot it is. | Ne inun nute tamisa losinthutha. Ta tensonka: hain romatami. | thought, if she sent the cord home |
+| lisuna_watch_thought_04.mp3 | 5.72 s | Wood against wood. I nearly call out. Then the blade of an oar comes out of the water. | Kosura kosu. Ne thethel hulatha. Ilu venave kosu aikotha. | thought |

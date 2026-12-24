@@ -71,6 +71,7 @@ HH.firstNight=(()=>{
       supperTimer=null;
       document.removeEventListener('visibilitychange',resetSupperClock);
     }
+    let held=null,cue=null;
     let direction=null,reel=null,liveBeat=null,musicAt=performance.now();
     function select(i){
       focus=(i+choices.length)%choices.length;
@@ -83,12 +84,18 @@ HH.firstNight=(()=>{
       const spoken=text.match(/^“([^”]+)/)?.[1];
       // A recorded line after the table plays with its page (055zzzzy); the speaker talks for as long as the take.
       const take=HH.supperVoice16?.scene(text)||0;
-      island.scene(title,speaker,spoken?Math.max(Math.min(6,spoken.length*.062),take):0,mood);
+      // A page spoken take by take (055zzzzy, PAGES): each paragraph shows when its voice starts.
+      held=null;cue=HH.supperVoice16?.pages.page(text)||null;
+      island.scene(title,speaker,spoken?Math.max(Math.min(6,spoken.length*.062),take):0,mood,/I catch it\.$/.test(text)?'catch16':'');
       // The score follows the scene's mood (055zzzzj, SCORE16).
       if(typeof SCORE16!=='undefined')SCORE16.scene(title,speaker,mood);
       el('h2').textContent=title;el('small').textContent=speaker;el('p').textContent=text;
+      if(cue){
+        const box=el('p');box.replaceChildren();
+        text.split('\n\n').forEach((s,i)=>{const b=document.createElement('span');b.textContent=(i?'\n\n':'')+s;b.style.cssText='transition:opacity .35s;opacity:'+(i?0:1);box.appendChild(b)});
+      }
       // A quoted answer is said aloud as it is chosen, by tap, key or pad (055zzzzy).
-      if(HH.supperVoice16&&options.some(o=>o[0].includes('“')))options=options.map(([label,fn])=>[label,()=>{HH.supperVoice16.pick(label);fn()}]);
+      if(HH.supperVoice16&&options.some(o=>o[0].includes('“')))options=options.map(([label,fn])=>[label,()=>{const t=HH.supperVoice16.pages.ask(label);if(t)return hold(label,t,fn);HH.supperVoice16.pick(label);fn()}]);
       el('.pace').replaceChildren();walk=null;choices=options;
       const nav=el('nav');nav.replaceChildren();
       for(const [label,fn] of options){
@@ -96,6 +103,12 @@ HH.firstNight=(()=>{
         b.onclick=e=>{e.stopPropagation();if(!closed)fn()};nav.appendChild(b);
       }
       if(choices.length)select(0);
+    }
+    // She asks out loud first: the page waits for her voice, then the answer comes. A goes on.
+    function hold(label,t,fn){
+      const go=()=>{held=null;el('nav').hidden=false;fn()};
+      held={until:clock+t,go};choices=[['',go]];focus=0;cue=null;
+      el('small').textContent='Lisuna';el('p').textContent=label;el('nav').hidden=true;
     }
     function knock(q=P){
       const hit=()=>island.mix.hit(q);
@@ -288,6 +301,7 @@ HH.firstNight=(()=>{
       if(!resume)island.checkpoint({leg,story:{...story}});
       island.setLamp(story.lamp!=='dark');
       chase=true;stick=-1;
+      const near={lamp:'home',home:'home',weaver:'thread',ridge:'watch'}[leg];if(near)HH.supperVoice16?.pages.warm(near);   // the lines waiting where she is going
       const goals={
         lamp:['Reach the homecoming light','Follow the path back through the ravine.'],
         home:['Go home to Ralena',story.warning==='silent'?'Get inside without waking the others.':'Take the warning to the Reed House.'],
@@ -364,10 +378,11 @@ HH.firstNight=(()=>{
       story.post=post;
       scene('The first oar','Lisuna',story.cord==='wrist'?'The fourth knot presses into my palm. I listen for the second knock.':'I picture Mother smoothing the cord across her knee. She’ll know whose knot it is.' ,'grief',[
         ['Listen.',()=>{
-          knock();lastOar=clock+6;
+          knock();
           scene('The first oar','Lisuna','Ne silotha.  I hear it.\n\nWood against wood. I nearly call out. Then the blade of an oar comes out of the water.\n\n“Don Álvaro?”','fear',[
             ['Stay until first light.',()=>{if(clock>=lastOar)days()}]
           ]);
+          lastOar=clock+Math.max(6,cue?cue.len+1:0);   // after Gil's voice, once the picture has had a moment
           el('nav').hidden=true;el('footer').textContent='';
         }]
       ]);
@@ -412,6 +427,9 @@ HH.firstNight=(()=>{
         return;
       }
       const dt=Math.min(.18,(now-last)/1000);clock+=dt;last=now;
+      HH.supperVoice16?.pages.run(dt);
+      if(cue){const box=el('p').children;for(let i=1;i<box.length;i++)if(box[i].style.opacity==='0'&&cue.shown(i))box[i].style.opacity='1'}
+      if(held&&clock>=held.until){held.go();return}
       if(direction){direction.tick(dt);if(direction&&!chase)island.paint();return}
       if(reel){
         if(!document.hidden)reelFrame(g,buttons,prev,dt);

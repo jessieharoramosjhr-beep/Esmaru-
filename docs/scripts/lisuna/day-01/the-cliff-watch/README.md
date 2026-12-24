@@ -2,19 +2,22 @@
 
 [Word script](Esmaru_The_Cliff_Watch_Playable_Scene_and_Voice_Lines.docx) · [Dialogue and voice sheet](dialogue.md) · [ElevenLabs lines](elevenlabs.md)
 
-**Built and playable. No voices yet.** In Settings → Story it is “Reach Ivo below the skyline”. The English is the game’s own, word for word; the Keilan and the acting direction are new (23 December).
+**Built and playable. Its eleven lines are recorded and hooked up.** In Settings → Story it is “Reach Ivo below the skyline”. The English is the game’s own, word for word; the Keilan and the acting direction are new (23 December).
 
-**Voices:** 7 to record, 4 optional.
+**Voices:** 0 to record, 11 already recorded.
 
-## Hooking the voices up [G]
+## How the voices play [G]
 
-- `055zzzzy-supper-voices.js` already plays a quoted line that opens a page and a quoted choice, so Ivo's four lines and “Did a girl pass you?” only need rows in `TAKES`.
-- “The first oar” needs its own cue. “Ne silotha” is not in quotation marks, and Gil's call would land on top of it. Try her line after the second knock and his at about 2.6 s, before the cut at 3.4 s.
-- His hand starting up and her catching it is text only. It needs a pose.
+- Jessie's eleven takes (23 December) are rows in `TAKES` and `PAGES` in `055zzzzy-supper-voices.js`. Each paragraph of a page comes up when its voice starts.
+- “Did a girl pass you?” is said out loud before Ivo answers.
+- Her thought about his hand is acted: his hand starts up again, she closes hers on it and brings it down (`catch16`, `handUp16` in `055zzzb`).
+- “The first oar”: a slow push in on her while she listens, then the cut to the shore on Gil's call. Mateo turns his head to him.
+- With the sound off, everything keeps its old timing.
+- `tests/cliff-watch.cjs` plays it on the controller. Files and lengths are in the CREDITS.md beside each voice.
 
 ## Pick by ear
 
 - Ivo must sound like his supper takes (`game/audio/voice/ivo/`).
-- Gil has no voice yet. Whoever is picked here also plays him in the later scripts.
+- Gil's voice here is his voice in the later scripts too: use the same one for Four Men, What You Paid For and Two Steps Out.
 
 Made with `python3 tools/scripts/voice_script.py the-cliff-watch`. Change the mission file in `tools/scripts/missions/`, not these pages.

@@ -3,8 +3,7 @@
 ## The birthday supper (22 Dec, 055zzzk)
 
 Supplied by Jessie, 22 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono MP3, 128 kbps (08 arrived as
-`asha_supper_08_.mp3` and was renamed). She speaks Keilan; the English is the game's own caption. **Not wired yet: the game
-does not play these.** 09 and 10 are the optional lines when Lisuna talks to her.
+`asha_supper_08_.mp3` and was renamed). She speaks Keilan; the English is the game's own caption. Hooked up on 23 Dec (`055zzzzy-supper-voices.js`). 09 and 10 are the optional lines when Lisuna talks to her.
 
 Some words are new, made for this scene and in the dictionary (`tools/keilan`) since 22 Dec: mavisel (bread end), nutekatu (wrist), elaveesa
 (spring), lumikitha (footprint), vikakaavi (birthday), veeltami (thread), thilu (twist).
@@ -27,3 +26,16 @@ When wiring:
 | asha_supper_08.mp3 | 5.64 s | Happy birthday. Hide that other piece before Ivo gets back. | Lenkee vikakaavi. Ivo nuve ethonluu, ko mavi hene. | [warm, whispering, trying to leave her smiling] Lehn-keeh vee-kah-kaah-vee. Ee-voh noo-veh eh-thohn-looh, koh mah-vee heh-neh. |
 | asha_supper_09.mp3 | 4.21 s | I did the red thread twice this time. That ought to hold. | Lakus veeltami tavi nokiltha. Teku temonka. | [proud of her work, showing it off] Lah-koos veehl-tah-mee tah-vee noh-keel-thah. Teh-koo teh-mohn-kah. |
 | asha_supper_10.mp3 | 4.36 s | Give it here. It’ll lie flat if you twist it under. | Neki noma. Si tutho thilu kei, kehi huvonka. | [patient, kind, taking over] Neh-kee noh-mah. See too-thoh thee-loo kay, keh-hee hoo-vohn-kah. |
+
+## A Broken Thread (23 Dec)
+
+Supplied by Jessie, 23 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono MP3 (renamed only). Keilan is spoken; the English is the
+game's own caption. Hooked up in `055zzzzy-supper-voices.js`; the script is in `docs/scripts/lisuna/day-01/a-broken-thread/`. 
+
+| File | Length | Caption | Keilan | Direction |
+|---|---|---|---|---|
+| asha_thread_01.mp3 | 6.19 s | I lost the turn in the dark. I had to feel my way along the wall. | Ne humensa tolmi thutasiltha. Ne nutera tesen naliltha, ilu evaliltha. | low, shaken |
+| asha_thread_02.mp3 | 7.16 s | Your lamp brought me home. Look what caught on the thorn below it. | Sin aulin ne tamoki rosnuniltha. Tan tuthosa te kesumisa temuliltha. Theke. | low, warm, then curious |
+| asha_thread_03.mp3 | 8.05 s | Your mother sent me to find you. Ivo’s on the cliff path. Someone went by him barefoot. | Sin inu ne hunsoiniltha: si therin. Ivo tolmisa aatha. Temes talo kehel lumira ta thethel tolilsen. | passing on a message, uneasy |
+| asha_thread_04.mp3 | 5.96 s | You know whose it is. You’re doing that thing where you look at my hands instead of my face. | Si tensika: hain te. Si nen nute theketha, nen sisun ma theketha. | gentle, catching out a friend |
+| asha_thread_05.mp3 | 6.11 s | Go low when you see Ivo. A man on the water can count every head on that ridge. | Si Ivo theke kei, tutho tole. Venasa sethelnee huse keske lakesonka. | low, serious, a warning |

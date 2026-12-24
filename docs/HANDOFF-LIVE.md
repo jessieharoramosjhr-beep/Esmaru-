@@ -4,7 +4,26 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
-## A script and a voice sheet for every mission, 23 Dec: WRITTEN, NO VOICES YET
+## Three missions speak: the lamp and Ralena, Asha and the cord, the cliff watch, 23 Dec: BUILT
+- Branch `gameplay/first-light-landing`. Jessie sent the takes and said: "As soon as you wire those in, just push that to main".
+- 30 takes under `game/audio/voice/` (gil, ivo, lisuna, asha, ralena-ptsd). Tables with lengths are in each folder's CREDITS.md / README.md.
+- `055zzzzy` has "spoken pages": rows in `TAKES` and `PAGES`. A page is its takes in order with the silences between them;
+  each paragraph fades up as its voice starts; `ASK` choices are said out loud before the answer; thoughts and the remembered
+  line move no mouth; the page follows the audio clock, so a dropped frame can't put them apart. Muted play keeps the old timings.
+- `055zzzb`: every speaker's mouth follows the take (`says16`; Ralena's never moved in this scene before); Lisuna catches
+  Ivo's hand (`catch16`/`handUp16`); the first oar pushes in on her, then cuts to the shore on Gil's "¿Don Álvaro?" and Mateo turns.
+- Fixed on the way: the pause menu's Skip checkpoint stood her on the same spot as Asha or Ivo.
+- Tests: `tests/spoken-pages.cjs` (ROUTE=0..4), `tests/cliff-watch.cjs` (WARNING, CORD, MUTE), `supper-voices.cjs`, `lisuna-night.cjs`:
+  all pass on island 905357006, 24 Dec. Pictures in `qa/spoken-pages/` and `qa/cliff-watch/`.
+- To voice another mission: put the files in place, add rows to `TAKES` and `PAGES`, call `pages.warm('name')` on the way there,
+  mark the lines `recorded` in `tools/scripts/missions/` and run `tools/scripts/voice_script.py`.
+- Known: the night's fireflies show as flat squares when one drifts close to the lens (older fault).
+- Castilian sounded out (Jessie, 23 Dec: "For the Castilian lines, can you also sound them out phonetically?"):
+  `tools/scripts/castilian_sound.py`. `voice_script.py` adds it to a mission's sheet and Word file; scripts without a sheet
+  have a `castilian-sounds.md` (`--sheets` remakes them). Modern Castile, not checked by a Spanish speaker yet.
+- Next: Oren's ten takes for The Bowl and the seven for The Ferry Knot (in chat, 23 Dec), then Oswin's.
+
+## A script and a voice sheet for every mission, 23 Dec: WRITTEN, VOICES COMING IN
 - Branch `gameplay/first-light-landing`. Jessie: "Just format what's already made into the scripts like how we have it", with
   the ElevenLabs lines in Keilan, then "get the scripts formatted for the other missions ... separate it so that I can do
   the voiceovers on separate occasions."
