@@ -30,6 +30,7 @@ const LISUNA_BODY = (() => {
   const api = { ready: false, error: null, draws: 0, meta: null, id: 'orig.lisuna' }, root = 'characters/lisuna/';
   const is = d => d && d.castId === api.id;
   let data = null, prog = null, parts = null, hands = null, tex = null, empty = null, hairM = null, strands = 0;
+  let skirtM = null, skirt = 0; /* her skirt's cloth guides (055zzz6y) */
   const poseMesh = new Map();
   function image(name) {
     return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(Error(name)); im.src = root + name; });
@@ -109,6 +110,17 @@ const LISUNA_BODY = (() => {
       parts = names.map((n, i) => ({ name: n, vb: buffer(gl.ARRAY_BUFFER, bins[i * 2]), ib: buffer(gl.ELEMENT_ARRAY_BUFFER, bins[i * 2 + 1]),
         n: data.parts[n].indices, stride: data.parts[n].stride, morph: i === 0 }));
       if (fit) { parts[0].n = fit.index.length; hands = fit.hands; api.hands = fit.info; }
+      if (typeof BLIGHT16 !== 'undefined' && BLIGHT16.on) try { /* the shade that stays in folds, under the arm, the sash and the hem (055zzzzzd) */
+        const sets = names.map((n, i) => { const st = data.parts[n].stride, f = new Float32Array(bins[i * 2]), b = new Int8Array(bins[i * 2]), k = st / 4;
+          return { n: data.parts[n].vertices, p: (j, o) => { o[0] = f[j * k]; o[1] = f[j * k + 1]; o[2] = f[j * k + 2]; }, q: (j, o) => { o[0] = b[j * st + 12]; o[1] = b[j * st + 13]; o[2] = b[j * st + 14]; }, tri: () => new Uint16Array(bins[i * 2 + 1]) }; });
+        BLIGHT16.shade(sets, 'lisuna').forEach((b, i) => {
+          if (i === 0) { /* a short hide wrap under the skirt, drawn on the body, so that nothing ever shows if cloth lifts */
+            const f = new Float32Array(bins[0]), by = new Uint8Array(bins[0]), k = data.parts.body.stride / 4; for (let j = 0; j < data.parts.body.vertices; j++) { let q = 0; for (let c = 1; c < 4; c++) if (by[j * k * 4 + 28 + c] > by[j * k * 4 + 28 + q]) q = c; const bone = by[j * k * 4 + 24 + q], y = f[j * k + 1], x = f[j * k]; if ((bone === 0 || bone === 7 || bone === 9 || bone === 11) && y > .655 + .012 * Math.sin(x * 61) && y < .985) b[j * 4 + 3] = 0; } }
+          if (i === 1 && typeof SKIRT16 !== 'undefined') try { /* the skirt below her sash hangs from cloth guides (SKIRT16, 055zzz6y) */
+            const by = new Uint8Array(bins[2]); skirtM = SKIRT16.build({ n: data.parts.clothes.vertices, p: sets[1].p, w: (j, J, W) => { for (let q = 0; q < 4; q++) { J[q] = by[j * 32 + 24 + q]; W[q] = by[j * 32 + 28 + q] / 255; } }, hang: () => 1, top: .93, origins: data.origins, bytes: b, areal: 1.4, size: data.height || 1.6 }); api.skirtModel = skirtM;
+          } catch (e) { skirtM = null; api.skirtErr = String(e && e.message || e); }
+          parts[i].xb = BLIGHT16.buffer(b); });
+      } catch (e) { api.shadeErr = String(e && e.message || e); }
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); gl.bindBuffer(gl.ARRAY_BUFFER, ab);
       tex = ims.map(texture); empty = gl.createBuffer();
       if (typeof HAIR16 !== 'undefined') try { hairM = HAIR16.build(new Float32Array(bins[4]), 8, data.parts.hair.vertices, data.origins); api.hairModel = hairM; } catch (e) { api.hairErr = String(e && e.message || e); }
@@ -157,15 +169,16 @@ const LISUNA_BODY = (() => {
     const SG = typeof HAIR16 !== 'undefined' ? HAIR16.G : 0, SN = typeof HAIR16 !== 'undefined' ? HAIR16.N : 0;
     const maxV = gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS) || 128, used = (RIG97.tex ? 0 : 224) + 26 + 4 + 12;
     strands = hairM && hairM.ok && SG && maxV >= used + SG * SN + SG + 8 ? 1 : 0; api.strands = strands; api.maxV = maxV;
+    skirt = skirtM && skirtM.ok && maxV >= used + (strands ? SG * SN + SG + 8 : 0) + 44 ? 1 : 0; api.skirtOn = skirt;
     const HS = strands ? `uniform vec3 uHD[${SG * SN}];uniform float uHYt[${SG}];` : '';
     const HV = strands ? `float ha=atan(aP.x,aP.z-${HAIR16.CZ.toFixed(4)}),hs=clamp((ha-(${HAIR16.AMIN.toFixed(5)}))/${(HAIR16.AMAX - HAIR16.AMIN).toFixed(5)},0.,1.)*${(SG - 1).toFixed(1)};
   float hg=min(floor(hs),${(SG - 2).toFixed(1)}),hw=hs-hg;int i0=int(hg+.5);
   float hyt=mix(uHYt[i0],uHYt[i0+1],hw),hu=clamp((${HAIR16.YR.toFixed(3)}-aP.y)/max(.05,${HAIR16.YR.toFixed(3)}-hyt),0.,1.)*${(SN - 1).toFixed(1)};
   float hk=min(floor(hu),${(SN - 2).toFixed(1)}),hf=hu-hk;int j0=i0*${SN}+int(hk+.5);int j1=j0+${SN};
   vec3 sw=mix(mix(uHD[j0],uHD[j0+1],hf),mix(uHD[j1],uHD[j1+1],hf),hw);float hw2=hu/${(SN - 1).toFixed(1)};` : '';
-    prog = L116.mk0(`precision highp float;
+    prog = (typeof BLIGHT16 !== 'undefined' ? BLIGHT16.mk : L116.mk0)(`precision highp float;
  attribute vec3 aP,aN;attribute vec2 aUV;attribute vec4 aJ,aW,aM;
- uniform mat4 uVP;uniform vec3 uCam,uO[26];uniform vec2 uFace;uniform float uMorph,uHair,uStrands;uniform vec4 uSway;${HS}
+ uniform mat4 uVP;uniform vec3 uCam,uO[26];uniform vec2 uFace;uniform float uMorph,uHair,uStrands,uCloth;uniform vec4 uSway;${HS}${skirt ? SKIRT16.decl : ''}
  varying vec3 vInjury;varying vec2 vUV;varying vec3 vN,vP;varying float vD;
  ${rig97BoneSrc()}
  void main(){vec3 p0=aP;p0.yz+=aM.xy*uFace.x*uMorph;p0.yz+=aM.zw*uFace.y*uMorph;
@@ -187,13 +200,20 @@ const LISUNA_BODY = (() => {
  // Rest coordinates of the eye and lip morphs, so the injury follows the skinned face.
  vInjury=vec3(1.-smoothstep(.24,1.,length((aP-vec3(.032,1.483,-.063))/vec3(.047,.037,.043))),
                1.-smoothstep(.25,1.,length((aP-vec3(.016,1.425,-.069))/vec3(.014,.022,.023))),aP.y);
+ ${skirt ? SKIRT16.VS + `
+ /* the thigh under the skirt sits a little inside itself, so a long step never shows it through the plait */
+ if(uSkOn>.5&&uCloth<.5&&uHair<.5&&(aJ.x<.5||abs(aJ.x-7.)<.5||abs(aJ.x-9.)<.5))p.xyz-=vN*.012*smoothstep(.50,.57,aP.y)*(1.-smoothstep(.93,.98,aP.y));` : ''}
  vP=p.xyz;vUV=aUV;vD=length(p.xyz-uCam);gl_Position=uVP*p;}`,
  `${deriv ? '#extension GL_OES_standard_derivatives : enable\n' : ''}precision highp float;
- uniform float uEyes16,uInjury;uniform sampler2D uAlbedo;uniform vec3 uLight,uSky,uCam,uHairC;uniform float uAmbient,uLevel,uKeyStrength,uDirt,uBlood,uWet,uAlpha,uFeet,uHair,uRough;
+ uniform float uEyes16,uInjury,uCloth;uniform sampler2D uAlbedo;uniform vec3 uLight,uSky,uCam,uHairC;uniform float uAmbient,uLevel,uKeyStrength,uDirt,uBlood,uWet,uAlpha,uFeet,uHair,uRough;
  varying vec3 vInjury;varying vec2 vUV;varying vec3 vN,vP;varying float vD;${FOGF}
- void main(){if(uEyes16>.5&&(vInjury.z>1.335||vD<.135))discard;vec3 n=normalize(vN);
+ void main(){if(uEyes16>.5&&(vInjury.z>1.335||vD<.135))discard;vec3 n=normalize(vN),g16=n;
  ${deriv ? `if(uHair>.5){vec3 pX=dFdx(vP),pY=dFdy(vP);vec2 tX=dFdx(vUV),tY=dFdy(vUV);vec3 T=pX*tY.y-pY*tX.y,B=-pX*tY.x+pY*tX.x;float inv=inversesqrt(max(dot(T,T),dot(B,B))+.000001);vec3 nm=texture2D(uAlbedo,vUV).xyz*2.-1.;n=normalize(n*max(.2,nm.z)+(T*inv*nm.x+B*inv*nm.y)*.7);}` : ''}
  vec3 c=uHair>.5?uHairC*7.:texture2D(uAlbedo,vUV).rgb;
+ float wrap=0.;
+ #ifdef BL16
+ wrap=uHair<.5&&uCloth<.5?1.-vX16.w:0.;if(wrap>.5)c=vec3(.21,.135,.09)*(.65+.8*dot(c,vec3(.3,.59,.11)))*(.9+.1*sin(vP.y*310.+sin(vP.x*90.)*2.));
+ #endif
  c=mix(c,vec3(.135,.044,.064),vInjury.x*uInjury*.65);
  c=mix(c,vec3(.21,.009,.006),vInjury.y*smoothstep(.45,.9,uInjury));
  float diff=max(0.,(dot(n,normalize(uLight))+.15)/1.15);
@@ -201,8 +221,17 @@ const LISUNA_BODY = (() => {
  float h=vP.y-uFeet,grain=.5+.5*sin(vP.x*127.+vP.z*47.)*sin(vP.y*139.);
  float dirt=uDirt*(.3+.4*grain)*(.2+.8*(1.-smoothstep(.1,.9,h)));c=mix(c,c*vec3(.43,.34,.25),clamp(dirt,0.,.65));
  float stain=uBlood*(.35+.45*grain)*smoothstep(.4,.9,h)*(1.-smoothstep(1.4,1.7,h));c=mix(c,vec3(.09,.003,.002),clamp(stain,0.,.85));
+ #ifdef BL16
+ // the island's own light (055zzzzzd). The palm weave, the stitches and the hide's grain stand up from their own picture
+ float ao=vX16.x;
+ if(uHair>.5)c=hair16(c,n,g16,.5,uWet,ao);
+ else if(uCloth>.5){float palm=1.-smoothstep(.955,.985,vInjury.z);n=relief16(uAlbedo,vUV,n,mix(.0045,.0065,palm));c=bl16(c,n,g16,0.,mix(.66,.52,palm),mix(.55,.3,palm),uWet,ao);}
+ else c=wrap>.5?bl16(c,n,g16,0.,.6,.35,uWet,ao):bl16(c,n,g16,1.,.5,0.,uWet,ao);
+ #else
  vec3 H=normalize(normalize(uLight)+normalize(uCam-vP));float spec=pow(max(0.,dot(n,H)),mix(10.,75.,1.-uRough*.8))*(.025+uWet*.16+uHair*.05);
- c=c*lit*max(.6,uLevel)+spec;gl_FragColor=vec4(post(c,vD),uAlpha);}`);
+ c=c*lit*max(.6,uLevel)+spec;
+ #endif
+ gl_FragColor=vec4(post(c,vD),uAlpha);}`);
     return prog;
   }
   /* blink every few seconds; the jaw moves while she talks (the native talk flag) */
@@ -215,7 +244,7 @@ const LISUNA_BODY = (() => {
   /* the hair spring, one per person drawn with her body (no allocation per frame once each exists): the hair trails the
      head's velocity by 45 ms on an underdamped spring, so it swings past and settles when she starts, stops or bobs */
   const sway = new WeakMap(); api.sway = new Float32Array(3);
-  const strandState = new WeakMap(), windOut = [0, 0, 0], zeroHD = new Float32Array(typeof HAIR16 !== 'undefined' ? HAIR16.G * HAIR16.N * 3 : 3);
+  const skirtState = new WeakMap(), strandState = new WeakMap(), windOut = [0, 0, 0], zeroHD = new Float32Array(typeof HAIR16 !== 'undefined' ? HAIR16.G * HAIR16.N * 3 : 3);
   function hairSway(d, B, now) {
     const hx = B[44], hy = B[45], hz = B[46];
     let s = sway.get(d);
@@ -248,7 +277,7 @@ const LISUNA_BODY = (() => {
     gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); rig97Upload(pr); gl.uniform3f(u.uCam, camEx, camEy, camEz);
     const key = (L.lab && L.lab.key) || skyState().sd || [.4, .8, -.45];
     gl.uniform3fv(u.uLight, key); gl.uniform3fv(u.uSky, L.sc || [1, 1, 1]); gl.uniform1f(u.uAmbient, L.amb ?? .4); gl.uniform1f(u.uLevel, L.lvl ?? 1);
-    gl.uniform1f(u.uKeyStrength, L.sunF ?? 1); gl.uniform1f(u.uAlpha, L.a ?? 1); gl.uniform1f(u.uFeet, y);
+    gl.uniform1f(u.uKeyStrength, L.sunF ?? 1); gl.uniform1f(u.uAlpha, L.a ?? 1); gl.uniform1f(u.uFeet, y); if (pr.bl16) BLIGHT16.set(pr, L);
     const old = huProg(), dirt0 = old.u.uDirt ? Number(gl.getUniform(old.p, old.u.uDirt)) || 0 : 0, blood0 = old.u.uBlood ? Number(gl.getUniform(old.p, old.u.uBlood)) || 0 : 0, bathWet = old.u.uBathWet ? Number(gl.getUniform(old.p, old.u.uBathWet)) || 0 : 0; gl.uniform1f(u.uDirt, dirt0); gl.uniform1f(u.uBlood, blood0);
     const injury = opts?.face?.encounter16 || 0;
     gl.uniform1f(u.uEyes16,opts?.eyes16?1:0);
@@ -272,6 +301,9 @@ const LISUNA_BODY = (() => {
       gl.uniform3fv(u['uHD[0]'], live ? st.disp : zeroHD); gl.uniform1fv(u['uHYt[0]'], hairM.yt);
     }
     gl.uniform1f(u.uStrands, live);
+    if (skirt) { let st = skirtState.get(d); if (!st) skirtState.set(d, st = SKIRT16.state());
+      if (S.cloth117 !== false && Math.hypot(B[12] - camEx, B[13] - camEy, B[14] - camEz) < 22) { if (typeof wind117 === 'function') wind117(B[12], B[13] - .3, B[14], windOut); else windOut[0] = windOut[1] = windOut[2] = 0; SKIRT16.step(skirtM, st, B, now, windOut[0], windOut[1], windOut[2], y, bathWet); } else if (st.live) SKIRT16.reset(st);
+      SKIRT16.set(gl, u, skirtM, st); api.skirt = st; }
     const hc = data.hairColor || [.01, .006, .005]; gl.uniform3f(u.uHairC, hc[0], hc[1], hc[2]);
     setFogU(pr, L.fogNear ?? 40, L.fogFar ?? 200, L.fogCol || [.6, .7, .8]);
     const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0);
@@ -280,14 +312,16 @@ const LISUNA_BODY = (() => {
     try {
       for (let i = 0; i < (opts?.eyes16?2:3); i++) {
         const p = parts[i], s = p.stride;
-        if (p.morph) enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aM); else { enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.vertexAttrib4f(a.aM, 0, 0, 0, 0); }
+        if (a.aX16 !== undefined) { if (p.morph) enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aM, a.aX16); else enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aX16); BLIGHT16.bind(pr, p.xb, data.parts[p.name].vertices); }
+        else if (p.morph) enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aM); else enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW);
+        if (!p.morph) gl.vertexAttrib4f(a.aM, 0, 0, 0, 0);
         gl.bindBuffer(gl.ARRAY_BUFFER, p.vb);
         gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, s, 0); gl.vertexAttribPointer(a.aN, 3, gl.BYTE, true, s, 12);
         gl.vertexAttribPointer(a.aUV, 2, gl.FLOAT, false, s, 16); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, s, 24);
         gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, s, 28);
         if (p.morph) gl.vertexAttribPointer(a.aM, 4, gl.BYTE, true, s, 32);
         gl.uniform1f(u.uMorph, p.morph ? data.morphScale || 0 : 0);
-        gl.uniform1f(u.uHair, i === 2 ? 1 : 0); gl.uniform1f(u.uRough, (data.roughness || [])[i] ?? .6);
+        gl.uniform1f(u.uHair, i === 2 ? 1 : 0); if (u.uCloth) gl.uniform1f(u.uCloth, i === 1 ? 1 : 0); gl.uniform1f(u.uRough, (data.roughness || [])[i] ?? .6);
         gl.bindTexture(gl.TEXTURE_2D, tex[i]);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.ib); gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_SHORT, 0);
       }

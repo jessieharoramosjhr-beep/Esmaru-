@@ -273,7 +273,7 @@ function scatterBuild82() {
 function worn82(x, z) { const W = HH.worn16, D = W && W.data; if (!D) return 0; const N = SX * 2, X = Math.floor(x * 2), Z = Math.floor(z * 2); return X >= 0 && Z >= 0 && X < N && Z < N ? D[(X + Z * N) * 2] : 0; }
 function gcValid82(it) {
   const x = it.cx, z = it.cz, b = get(x, it.gy, z), i = x + z * SX;
-  it.ok = (b === GRASS || (it.k === 'rock' && (b === DIRT || b === STONE))) && get(x, it.gy + 1, z) === AIR && !pcell.has(IDX(x, it.gy + 1, z)) && !roadG[i] && !lotAt[i] && worn82(it.x, it.z) < (it.k === 'tuft' || it.k === 'flw' ? 88 : 40);
+  it.ok = (b === GRASS || (it.k === 'rock' && (b === DIRT || b === STONE))) && get(x, it.gy + 1, z) === AIR && !pcell.has(IDX(x, it.gy + 1, z)) && !roadG[i] && !lotAt[i];
   if (it.ok) { it.sun = sunFrac(x, it.gy + 1, z); it.bl = blight[IDX(x, Math.min(SY - 1, it.gy + 1), z)] / 10; }
 }
 /* claudeA 23 Dec 2026: seen through the player's own eyes a plant stays where it is, and only the leaves against the lens thin out (055zzzzz5). The follow camera still looks past the bush it is in */
@@ -304,7 +304,7 @@ function scatterDraw82() {
    Blocks still give collision, rooms and light: a round room (cells within 3.2 of the centre), dry stone walls, a
    stepped ceiling that clears the rafter cone, earth above it shaped like the dome, two posts. What you see is drawn:
    outside in the house buffer (js9h), inside in its own firelit pass. New campaigns only; older saves keep v81 houses. */
-const RIN82 = 3.2, RL82 = 3.42, YW82 = 3, YC82 = 4.8, RE82 = 5.1, YE82 = 4.0, YA82 = 7.0;
+const RIN82 = 3.2, RL82 = 3.42, YW82 = 3, YC82 = 4.8, RE82 = 5.1, YE82 = 4.0, YA82 = 5.5;   /* YA82 was 7: Jessie said yes to a low earth roof, 23 Dec 2026 (055zzzzz7) */
 const inside82 = (u, v) => Math.hypot(u - MID81, v - MID81) <= RIN82;
 const coneY82 = r => YW82 + Math.max(0, Math.min(1, (RL82 - r) / (RL82 - .42))) * (YC82 - YW82);
 const domeY82 = r => YE82 + (YA82 - YE82) * Math.pow(Math.max(0, 1 - (r / RE82) ** 2), .6);
@@ -352,6 +352,8 @@ HH.on('extLoad:after',function(){
   for(const h of VALE63.structures||[])if(h.style82&&h.seated16!==2&&!h.removed){seatVale16(h);h.seated16=2}
   WALK111.patches.clear();
 },{id:'vale16/terrace',owner:'codex',order:191000});
+/* the top solid cell of the roof over a cell whose ceiling is at c. Not above the drawn earth, so nobody stands on air */
+const roofTop82 = (u, v, c) => Math.max(c, Math.round(domeY82(Math.hypot(u - MID81, v - MID81)) - 1));
 function rebuildHouse82(h, broken) {
   // The two northern homes back onto the ridge, the potter sits halfway
   // down and the hearth opens on the common. Only set levels at creation.
@@ -373,7 +375,7 @@ function rebuildHouse82(h, broken) {
   }
   const put = (u, y, v, b) => { const X = x0 + u, Z = z0 + v; if (!inB(X, y, Z)) return; setBlock(X, y, Z, b); h.blocks.push([X, y, Z, b]); };
   const touches = (u, v) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, c]) => inside82(u + a, v + c));
-  const roofTop = (u, v, c) => Math.max(c + 1, Math.round(domeY82(Math.hypot(u - MID81, v - MID81)) - 1));
+  const roofTop = roofTop82;
   for (let v = -2; v <= N81 + 1; v++) for (let u = -2; u <= N81 + 1; u++) {
     const X = x0 + u, Z = z0 + v; if (X < 2 || Z < 2 || X >= SX - 2 || Z >= SZ - 2) continue;
     const d = Math.hypot(u - MID81, v - MID81), inside = inside82(u, v), door = u === MID81 && v === N81 - 1, lane = u === MID81 && v >= N81 - 1;
@@ -455,7 +457,7 @@ function valeBank16(s,h,grid,seed){
     const a=i*.1-.5;
     rim.push([cx+Math.sin(a)*6.98,g+.989,cz+Math.cos(a)*6.98]);
   }
-  const n=rim.length,base=[],shoulder=[],floor=[cx,g+.976,cz];
+  const n=rim.length,base=[],shoulder=[],toe=[],floor=[cx,g+.976,cz],H16=HH.homes16;
   for(let i=0;i<n;i++){
     const p=rim[i],u=(p[0]-cx)/6.98,v=(p[2]-cz)/6.98;
     let ground=g+.5;
@@ -475,6 +477,9 @@ function valeBank16(s,h,grid,seed){
     const run=lane?.14:.14+.29*noise;
     shoulder.push([p[0]+u*run,lane?g+.98:g+1.005+.1*noise,p[2]+v*run]);
     base.push([p[0]+u*.24,Math.min(g-.36,ground-.7),p[2]+v*.24]);
+    /* claudeA 23 Dec 2026: where the ground is near, the sod runs down to it. It used to end in the air as a dark rim */
+    let foot=null;if(H16&&!lane){const near=terrainPoint111(cx+u*7.5,cz+v*7.5),drop=g+1-near;if(Number.isFinite(near)&&drop<1.3){const r=7.25+Math.max(0,drop)*1.15+.2*noise,y=terrainPoint111(cx+u*r,cz+v*r);if(Number.isFinite(y)&&y<g+1.2)foot=[cx+u*r,y-.08,cz+v*r]}}
+    toe.push(foot);
   }
   function tri(a,b,c,color){
     const norm=nrm82(cross82([b[0]-a[0],b[1]-a[1],b[2]-a[2]],[c[0]-a[0],c[1]-a[1],c[2]-a[2]]));
@@ -484,7 +489,8 @@ function valeBank16(s,h,grid,seed){
     const j=(i+1)%n,p=rim[i],q=rim[j],a=base[i],b=base[j];
     const grass=scl82(moss,.96+.33*hash81(i,seed,19));
     tri(p,shoulder[i],q,grass);tri(q,shoulder[i],shoulder[j],grass);
-    tri(shoulder[i],a,shoulder[j],earth);tri(shoulder[j],a,b,earth);
+    const ta=toe[i]||a,tb=toe[j]||b,slope=toe[i]&&toe[j]?mix82(grass,[.2,.2,.115],.35):earth;
+    tri(shoulder[i],ta,shoulder[j],slope);tri(shoulder[j],ta,tb,slope);if(toe[i]&&toe[j])continue;
     // A sealed earthen plinth. Drop both corners below the lower contact,
     // including at changes in the natural ground triangles.
     const low=Math.min(a[1],b[1]),l=[a[0],low,a[2]],r=[b[0],low,b[2]];
@@ -495,7 +501,7 @@ function valeBank16(s,h,grid,seed){
     const ledge=Math.min(7,g+1-low);
     // Lava blocks key into both the battered face and the sod. The marks
     // on the stone are the same baked lichen and pores as the house wall.
-    if(ledge>1.55&&!(nz>.9&&Math.abs(nx)<.18)){
+    if(ledge>1.55&&!H16&&!(nz>.9&&Math.abs(nx)<.18)){
       const f=hash81(i,seed,107),id=seed+i*7;
       const pos=edge(.35+.35*f,.055+.15*f,.29);
       lump82(s,{x:pos[0],y:pos[1],z:pos[2],rx:.42+.18*f,ry:.19+.17*f,rz:.36,
@@ -505,6 +511,7 @@ function valeBank16(s,h,grid,seed){
       const rand=hash81(i+seed,k,87),d=k*.43;
       const start=k%2?.24+.15*rand:.015,end=k%2?1.28:1.02;
       const reach=.32+.15*rand+.17*d/ledge;
+      if(H16){const m=edge((start+end)/2,d+.215,reach-.16),q=seed+i*3.1+k*11.7;H16.block(s,m[0],m[1],m[2],Math.atan2(nx,nz),(end-start)*w/2-.006,.21+rand*.012,.27,q,H16.tone(q,k));continue;}
       const A=edge(start,d+.025,reach),B=edge(end,d+.02,reach);
       const C=edge(end-.035,d+.397,reach+.05),D=edge(start+.02,d+.42,reach+.05);
       const crest=edge((start+end)*.5,d+.13+rand*.09,reach+.09+rand*.045);
@@ -549,6 +556,7 @@ function valeBank16(s,h,grid,seed){
       if(Math.abs(u+side)<=1&&get(x+side,y,z)===BID.cpath)continue;
       for(let j=0;j<3;j++){
         const k=id*3+side+j*19,f=hash81(id,j,side);
+        if(HH.homes16){HH.homes16.block(s,x+.5+side*(.62+.14*f),y+.8-.34*j,z+.56+.31*j,(f-.5)*.5,.3+.14*f,.21+.05*f,.36+.1*f,k+31,HH.homes16.tone(k,j),{jag:.2,bev:.2});continue;}
         lump82(s,{x:x+.5+side*(.58+.16*f),y:y+.82-.34*j,z:z+.58+.31*j,
           rx:.34+.17*f,ry:.24+.15*f,rz:.51,seg:6,ring:3,yaw:f*.45,sq:.58,rough:.31,
           seed:k,col:stoneCol82(BASALT82[Math.floor(f*6)],k)});
@@ -590,8 +598,11 @@ function islMesh82(h) {
   // Back each surviving course separately. A missing lower stone must
   // neither expose the sky above a lintel nor seal a player-made breach.
   valeWall16(s,cx,g,cz,R,wallAt);
+  /* claudeA 23 Dec 2026: 055zzzzz7 lays the wall in broken basalt, with the slabs, beam ends, sod and grass of a low roof. Without it, the old field stones */
+  const H16 = HH.homes16, c16 = { cx, cz, g, R, sd, wallAt, bankY, cut, broken };
+  if (H16) { H16.wall(s, c16); H16.eave(s, c16); }
   /* big field stones in rough courses, lichen on their tops (ref 02, the house close-up) */
-  for (let k = 0; k < 5; k++) {
+  for (let k = 0; k < (H16 ? 0 : 5); k++) {
     let a = hash81(h.x, k, 1) * .4;
     while (a < 6.2832) {
       const u = hash81(Math.floor(a * 100), k, h.z), rx = .3 + u * .2, ry = (.22 + hash81(k, Math.floor(a * 50), 3) * .07) * (k < 2 ? 1.12 : 1), y = g + 1.32 + k * .5 + (k === 4 ? .12 : 0) + (hash81(k, Math.floor(a * 50), 9) - .5) * .1;
@@ -605,29 +616,32 @@ function islMesh82(h) {
     }
   }
   /* capstones under the eave */
-  for (let i = 0; i < 30; i++) { const a = (i + .5) / 30 * 6.2832; if (!wallAt(a, g + 3.5)) continue; lump82(s, { x: cx + Math.sin(a) * (R - .1), y: g + 3.98, z: cz + Math.cos(a) * (R - .1), rx: .55, ry: .1, rz: .42, yaw: a, seg: 7, ring: 3, rough: .18, seed: sd + i, col: stoneCol82(BASALT82[i % 6], sd + i, .7) }); }
+  if (!H16) for (let i = 0; i < 30; i++) { const a = (i + .5) / 30 * 6.2832; if (!wallAt(a, g + 3.5)) continue; lump82(s, { x: cx + Math.sin(a) * (R - .1), y: g + 3.98, z: cz + Math.cos(a) * (R - .1), rx: .55, ry: .1, rz: .42, yaw: a, seg: 7, ring: 3, rough: .18, seed: sd + i, col: stoneCol82(BASALT82[i % 6], sd + i, .7) }); }
   /* the door: jambs, a long lintel stone, a threshold, stepping stones out along the lane */
-  for (const sgn of [-1, 1]) { const a = sgn * .27; for (let j = 0; j < 3; j++) { const hy = [.38, .36, .3][j], y = g + 1 + [.38, 1.12, 1.78][j]; lump82(s, { x: cx + Math.sin(a) * (R + .06), y, z: cz + Math.cos(a) * (R + .06), rx: .28 - j * .02, ry: hy, rz: .34, yaw: -a + Math.PI / 2 + (j - 1) * .08, seg: 9, ring: 5, rough: .18, sq: .5, seed: sd + sgn * 3 + j, col: stoneCol82(BASALT82[(j + 1) % 6], sd + sgn + j) }); } }
-  if (broken !== 2) lump82(s, { x: cx, y: g + 3.3, z: cz + R + .1, rx: 1.12, ry: .19, rz: .38, seg: 12, ring: 5, rough: .12, sq: .45, seed: sd + 5, col: stoneCol82(BASALT82[3], sd + 5) });
+  if (!H16) for (const sgn of [-1, 1]) { const a = sgn * .27; for (let j = 0; j < 3; j++) { const hy = [.38, .36, .3][j], y = g + 1 + [.38, 1.12, 1.78][j]; lump82(s, { x: cx + Math.sin(a) * (R + .06), y, z: cz + Math.cos(a) * (R + .06), rx: .28 - j * .02, ry: hy, rz: .34, yaw: -a + Math.PI / 2 + (j - 1) * .08, seg: 9, ring: 5, rough: .18, sq: .5, seed: sd + sgn * 3 + j, col: stoneCol82(BASALT82[(j + 1) % 6], sd + sgn + j) }); } }
+  if (!H16 && broken !== 2) lump82(s, { x: cx, y: g + 3.3, z: cz + R + .1, rx: 1.12, ry: .19, rz: .38, seg: 12, ring: 5, rough: .12, sq: .45, seed: sd + 5, col: stoneCol82(BASALT82[3], sd + 5) });
   lump82(s, { x: cx, y: g + 1.03, z: cz + R + .15, rx: .72, ry: .07, rz: .42, seg: 8, ring: 3, rough: .15, seed: sd + 6, col: stoneCol82(BASALT82[2], sd + 6, .3) });
   for (let j = 0; j < 4; j++) lump82(s, { x: cx + (hash81(j, h.x, 1) - .5) * .25, y: g + 1.02, z: cz + R + .95 + j * .72, rx: .32 + hash81(j, 2, h.z) * .1, ry: .05, rz: .26, yaw: hash81(j, 3, 4) * 3, seg: 8, ring: 3, rough: .2, seed: sd + 20 + j, col: stoneCol82(BASALT82[(j + 2) % 6], sd + j, .5) });
   /* the cut through the bank to the door, lined with low stone */
   for (const sgn of [-1, 1]) for (let j = 0; j < 4; j++) { const z = cz + R + .3 + j * .5, x = cx + sgn * .92; lump82(s, { x, y: g + 1.25, z, rx: .24, ry: .26, rz: .28, seg: 7, ring: 4, rough: .25, seed: sd + j * 13 + sgn, col: stoneCol82(BASALT82[(j + 2) % 6], sd + j) }); lump82(s, { x, y: g + 1.72, z: z + .1, rx: .2, ry: .19, rz: .26, seg: 7, ring: 3, rough: .25, seed: sd + j * 7 + sgn, col: stoneCol82(BASALT82[j % 6], sd + j + 1) }); }
-  /* the living roof: a tall earth dome under grass, tufts and flowers (refs 01, 02) */
+  /* the living roof: an earth dome under grass, tufts and flowers (refs 01, 02) */
+  let roof16 = null;
   if (broken !== 2) {
-    let present = 0, total = 0; for (const [x, y, z, b] of h.blocks) if (b === BID.dirt && y >= g + 4) { total++; if (get(x, y, z) === b) present++; }
+    let present = 0, total = 0; for (const [x, y, z, b] of h.blocks) if (y >= g + 4 && (b === BID.dirt || b === BID.slate || b === BID.beam)) { total++; if (get(x, y, z) === b) present++; }
     if (total && present / total > .85) {
       const RN = 15, SG = 48, gc = grassCol82(sd), pt = (i, k) => { const t = i / RN, r = (RE82 - .02) * (1 - t), a = k / SG * 6.2832, x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r; return [x, g + (i === 0 ? YE82 - .14 : domeY82(r)) + (fbm82(x * .6, 3, z * .6) - .5) * .26 * (1 - t * .3) + (vn82(x * 1.7, 1, z * 1.7) - .5) * .1, z]; };
       const G = []; for (let i = 0; i <= RN; i++) { const row = []; for (let k = 0; k < SG; k++) row.push(pt(i, k)); G.push(row); }
       for (let i = 0; i < RN; i++) for (let k = 0; k < SG; k++) { if (broken === 1 && Math.cos((k + .5) / SG * 6.2832) < 0) continue; const q = [G[i][k], G[i + 1][k], G[i + 1][(k + 1) % SG], G[i][k], G[i + 1][(k + 1) % SG], G[i][(k + 1) % SG]]; const n = nrm82(cross82([q[1][0] - q[0][0], q[1][1] - q[0][1], q[1][2] - q[0][2]], [q[2][0] - q[0][0], q[2][1] - q[0][1], q[2][2] - q[0][2]])), nn = n[1] < 0 ? [-n[0], -n[1], -n[2]] : n; for (let j = 0; j < 6; j++) { const p = q[j], ii = j === 1 || j === 2 || j === 4 ? i + 1 : i; s.v(p[0], p[1], p[2], nn[0], nn[1], nn[2], ii === 0 ? mix82(gc(p, nn), [.2, .17, .12], .3) : gc(p, nn)); } }
-      for (let i = 0; i < 16; i++) { const r = (RE82 - .4) * Math.sqrt(hash81(i, sd, 41)), a = hash81(sd, i, 42) * 6.2832, x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r; if (broken === 1 && z < cz) continue; lump82(s, { x, y: g + domeY82(r) + .05, z, rx: .26 + hash81(i, 1, sd) * .2, ry: .16, rz: .24, yaw: a, seg: 7, ring: 4, rough: .5, seed: sd + i, col: (p, n) => mix82(grassCol82(sd + i)(p, n), [.42, .44, .22], Math.max(0, n[1]) * .3) }); }
+      if (H16) H16.sod(s, c16, SG, k => broken === 1 && Math.cos((k + .5) / SG * 6.2832) < 0 ? null : G[0][k]);
+      for (let i = 0; i < (H16 ? 0 : 16); i++) { const r = (RE82 - .4) * Math.sqrt(hash81(i, sd, 41)), a = hash81(sd, i, 42) * 6.2832, x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r; if (broken === 1 && z < cz) continue; lump82(s, { x, y: g + domeY82(r) + .05, z, rx: .26 + hash81(i, 1, sd) * .2, ry: .16, rz: .24, yaw: a, seg: 7, ring: 4, rough: .5, seed: sd + i, col: (p, n) => mix82(grassCol82(sd + i)(p, n), [.42, .44, .22], Math.max(0, n[1]) * .3) }); }
       /* Turf trails over the eave in uneven strands rather than a cut rim. */
-      for (let i = 0; i < 192; i++) {
+      for (let i = 0; i < (H16 ? 0 : 192); i++) {
         const a = (i + hash81(i, sd, 81) * .8) / 192 * Math.PI * 2, r = RE82 - .045;
         const x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r; if (broken === 1 && z < cz) continue;
         blade82(s, { p: [x, g + YE82 + .06, z], d: [Math.sin(a) * .35, -.15, Math.cos(a) * .35], len: .38 + hash81(i, sd, 82) * .42, w: .035 + hash81(i, sd, 83) * .035, droop: .7, seg: 3, c0: [.3, .36, .17], c1: [.38, .35, .19] });
       }
-      tufts82(s, 360, i => { const r = RE82 * Math.sqrt(hash81(i, sd, 11)) * .97, a = hash81(sd, i, 12) * 6.2832, x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r; return broken === 1 && z < cz ? null : [x, g + domeY82(r) + (fbm82(x * .6, 3, z * .6) - .5) * .22, z]; }, sd, { len: .36, flowers: .2 });
+      roof16 = (r, x, z) => g + domeY82(r) + (fbm82(x * .6, 3, z * .6) - .5) * .22;
+      if (!H16) tufts82(s, 360, i => { const r = RE82 * Math.sqrt(hash81(i, sd, 11)) * .97, a = hash81(sd, i, 12) * 6.2832, x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r; return broken === 1 && z < cz ? null : [x, g + domeY82(r) + (fbm82(x * .6, 3, z * .6) - .5) * .22, z]; }, sd, { len: .36, flowers: .2 });
     } else for (const [x, y, z, b] of h.blocks) if (b === BID.dirt && get(x, y, z) === b && get(x, y + 1, z) !== b) lump82(s, { x: x + .5, y: y + .62, z: z + .5, rx: .72, ry: .42, rz: .72, seg: 8, ring: 4, rough: .3, seed: x * 7 + z, col: grassCol82(sd) });
   }
   /* earth banked up the wall all round, open at the door */
@@ -636,7 +650,7 @@ function islMesh82(h) {
     for (let k = 0; k < NA; k++) for (let i = 0; i < NR; i++) { const q = [G[k][i], G[k + 1][i], G[k + 1][i + 1], G[k][i], G[k + 1][i + 1], G[k][i + 1]]; let n = nrm82(cross82([q[1][0] - q[0][0], q[1][1] - q[0][1], q[1][2] - q[0][2]], [q[2][0] - q[0][0], q[2][1] - q[0][1], q[2][2] - q[0][2]])); if (n[1] < 0) n = [-n[0], -n[1], -n[2]]; for (const p of q) s.v(p[0], p[1], p[2], n[0], n[1], n[2], i >= NR - 1 ? mix82(gc(p, n), [.34, .27, .19], .25) : gc(p, n)); }
     for (const sgn of [-1, 1]) { const a = sgn * A0; for (let i = 0; i < NR; i++) { const r0 = R - .12 + i / NR * 2.35, r1 = R - .12 + (i + 1) / NR * 2.35, n = [Math.cos(a) * sgn, 0, -Math.sin(a) * sgn], P = (r, y) => [cx + Math.sin(a) * r, y, cz + Math.cos(a) * r]; for (const q of [P(r0, g + 1), P(r1, g + 1), P(r1, bankY(r1)), P(r0, g + 1), P(r1, bankY(r1)), P(r0, bankY(r0))]) s.v(q[0], q[1], q[2], n[0], n[1], n[2], [.3, .23, .16]); } }
     valeBank16(s,h,G,sd);
-    tufts82(s, 140, i => { const a = A0 + hash81(i, sd, 21) * (6.2832 - 2 * A0), rr = R + hash81(sd, i, 22) * 2.1, x = cx + Math.sin(a) * rr, z = cz + Math.cos(a) * rr; return [x, bankY(rr), z]; }, sd + 7, { len: .28, flowers: .18 });
+    if (H16) H16.grass(h, c16, roof16, bankY); else tufts82(s, 140, i => { const a = A0 + hash81(i, sd, 21) * (6.2832 - 2 * A0), rr = R + hash81(sd, i, 22) * 2.1, x = cx + Math.sin(a) * rr, z = cz + Math.cos(a) * rr; return [x, bankY(rr), z]; }, sd + 7, { len: .28, flowers: .18 });
     for (let i = 0; i < 9; i++) { const a = A0 + hash81(i, sd, 31) * (6.2832 - 2 * A0), rr = R + .9 + hash81(sd, i, 32) * 1.3; lump82(s, { x: cx + Math.sin(a) * rr, y: bankY(rr) + .04, z: cz + Math.cos(a) * rr, rx: .22 + hash81(i, 3, sd) * .2, ry: .14, rz: .2, seg: 8, ring: 4, rough: .25, seed: sd + i * 3, col: stoneCol82(BASALT82[i % 6], sd + i) }); }
   }
   /* things left at the door: a rush basket, a net bag on a peg, clay pots (ref 02) */

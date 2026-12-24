@@ -26,6 +26,9 @@ Jessie, 16 December: "the paths are intersections all ugly". Jessie sent four ph
 - **The Meadow Path.** Jessie: "keep the grass and flowers on the side as a different type of path". It is the same
   earth with long grass and wildflower patches thick along both sides, like the path trodden through long grass in the
   first photo. Plants close to the tread are trampled, but those just beyond it grow on [S: Dale & Weaver; CSIRO].
+- **The colour, from 23 December.** The earth is now dark, packed volcanic soil with ash and pressed basalt chips, to sit
+  with the black sand and the island's rock [G]. The shape of the path, the gravel at its edges and the bare tread stay as
+  Jessie asked. It is drawn by `g9path` in `038`. Tufts, flowers and shrubs no longer grow on worn ground (012, 055zzzzz5).
 - **Puddles.** After rain, compacted low spots hold water, because compaction cuts infiltration [G, from the USDA
   compaction finding].
 - **Crossings.** Where two paths meet, the ground is worn by both, so a crossing is one worn patch with no seam [G]. This

@@ -594,7 +594,7 @@ function drawAmbient(L){if(!L||!IB.ext||IN.on)return;const now=performance.now()
     const nf=(sd<.3&&se!==3&&WX.r<.25)?(q===0?8:16):0;if(!WX.fly)WX.fly=wxPool(16,4);const F=WX.fly;
     for(let i=0;i<16;i++){const o=i*4;if(i>=nf){F[o+1]=-999;continue}if(F[o+1]<-500||Math.hypot(F[o]-cx,F[o+2]-cz)>10){F[o]=cx+(Math.random()*2-1)*8;F[o+2]=cz+(Math.random()*2-1)*8;F[o+1]=topAt(F[o],F[o+2])+.4+Math.random()*1.4;F[o+3]=Math.random()*6.28}
       const ph=F[o+3];F[o]+=Math.sin(now*.7+ph)*dt*.5;F[o+2]+=Math.cos(now*.6+ph*1.3)*dt*.5;F[o+1]+=Math.sin(now*1.1+ph)*dt*.2;const b=Math.max(0,Math.sin(now*2.2+ph*3));if(b<.05)continue;
-      ibAdd('cube',F[o],F[o+1],F[o+2],0,.075,.075,.075,1,.93,.45,b,1,1,0)}
+      /* claudeA 23 Dec 2026: a small round light with a faint glow, not a yellow cube; none against the lens */if(Math.hypot(F[o]-camEx,F[o+1]-camEy,F[o+2]-camEz)<1.4)continue;ibAdd('ell81',F[o],F[o+1],F[o+2],0,.014,.014,.014,1,.96,.6,b,1,1,0);ibAdd('ell81',F[o],F[o+1],F[o+2],0,.045,.045,.045,.8,.85,.3,b*.16,1,1,0)}
     /* autumn leaves drift down near trees */
     const nl=se===2?(q===0?10:22):se===0?4:0;if(!WX.leaf)WX.leaf=wxPool(22,5);const Lf=WX.leaf;
     for(let i=0;i<22;i++){const o=i*5;if(i>=nl){Lf[o+1]=-999;continue}

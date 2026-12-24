@@ -4,6 +4,31 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Realism pass, saved 24 Dec on `claude/intelligent-planck-7e918e` ONLY: UNFINISHED, DO NOT MERGE AS IT IS
+- One checkpoint of everything in the working tree, so nothing is lost. **Not on `gameplay/first-light-landing` or `main`.** It
+  starts from an older `main` and has not been merged with what landed since. Plants and houses will be pushed separately,
+  each from its own tested copy.
+- It builds and passes `node --check`. **This mixed tree has not been through the test suite.** What was looked at was looked at
+  in still pictures.
+
+| Piece | Files | State |
+|---|---|---|
+| Plants, plant pain lines | 055zzzzz4, 055zzzzz5, `tests/lisuna-reactions.cjs` | Built; most tests passed on a separate copy. Not passed there: `night-eyes` failed once on a busy machine, `supper-voices` timed out, `fog-lite`, `alvaro-life-voice` and `pale-voice` did not finish, `night-score` not run |
+| Houses, roofs, village light, spring | 055zzzzz7, 055zzzzz8, 055zzzzz9, 012, 013, 031, 038 | `tests/village-homes.cjs` passed on a separate copy; regressions not run |
+| Cliffs | 055zzzzza | Rough: holes, stray pale pieces |
+| Bodies | 055zzzzzb | Known bug: a body loses its head, arms and legs while a stain is drawn (`drawStains()` leaves GL state behind) |
+| Mission shots | 055zzzzzc | Never run |
+| Islanders' clothes | 032, 010, 011 | Changes all fifteen looks. Seen at noon, at dusk and running, no test |
+| Light on bodies | 055zzzzzd, 055zzz7, 055zt, 055va | Seen at noon only on Lisuna and Mateo. Its header points to `docs/BODIES-AND-CLOTHES.md`, which is not written |
+| Skirt and coat movement | 055zzz6y, 055zzz7, 055zt | Mateo's coat worked. Lisuna's skirt flipped up to her waist; the cause (bone weights not adding up to one) is fixed and a hide wrap is drawn under it, but **the fix has not been looked at**. Its header points to a section of `docs/CLOTHING.md` that is not written |
+
+- **Characters and villagers belong to another agent now** (Jessie, 24 Dec: "I've got another agent working on the main character
+  and npcs you could work on something else"). Of the clothes, Jessie said: "I do like how the clothing looks now, so you don't
+  have to completely change it. I'm just showing you what the plan was." So nothing in the last three rows goes further from here:
+  take what is useful, or leave it. The concept pictures are in `docs/concepts/keilan/` and `docs/concepts/mateo/`.
+- Next: finish the plant tests, then the house tests, each on its own copy; then black sand at low sun, cliffs, bodies, shots,
+  sea and sky, cave animations.
+
 ## A script and a voice sheet for every mission, 23 Dec: WRITTEN, NO VOICES YET
 - Branch `gameplay/first-light-landing`. Jessie: "Just format what's already made into the scripts like how we have it", with
   the ElevenLabs lines in Keilan, then "get the scripts formatted for the other missions ... separate it so that I can do
@@ -102,16 +127,28 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
     view; the swing lifts early and lands late, so a reach shows before the hand lands.
   - Briefs: `tools/briefs/update-2026-12-23i.json` applied 23 Dec (the night's score, the crawl and its rig).
 
-## The village realism pass and black sand, 23 Dec: UNDER DISCUSSION, NO GAME CODE CHANGED
-- Branches `claude/intelligent-planck-7e918e` and `gameplay/first-light-landing`. Jessie, 23 Dec: level up the Keilan
-  village, homes, plants, stones, cliffs, sky, grass, sand, water, light, rotting bodies and animation for realism and the
-  missions; "Let's discuss"; "Remember it's black sand".
-- Read `docs/VILLAGE-REALISM.md`: what was measured, what a throwaway test showed (`qa/village-realism/`), the rock code, the
-  proposed order. **Wait for Jessie's go-ahead before building,** except where Jessie says otherwise.
-- **Decided:** every beach is black sand, sheltered bays too. The docs and five briefs now say so. The game still draws pale
-  sand (`shelf119` in `038`, and the four other places the page lists).
-- **Open:** lower the 7 m domes to about 5.5 m, or keep them.
-- Tests: none run, because no game file changed. Nothing was tried on a phone.
+## The village realism pass, 23 Dec: PLANTS, SAND AND LISUNA'S HURTS BUILT; THE REST TO COME
+- Work branch `claude/intelligent-planck-7e918e`; finished pieces also go to `gameplay/first-light-landing` and `main`
+  (Jessie, 23 Dec: "as soon as you finish anything, just push it to main"). Jessie approved the whole plan in
+  `docs/VILLAGE-REALISM.md` ("Ok do all of that").
+- **Built:**
+  - Every plant in the plant brief, with roots, seasons, wind and shadows: `docs/PLANTS.md`, "How the plants are drawn now".
+    Modules 055zzzzz3-leaf-atlas, 055zzzzz4-living-plants, 055zzzzz5-leaf-light; small edits in 012 and 036.
+  - Black sand on every beach, darker shallows, drier grass, dark paths: 038, 055zzzzz-real-surfaces, 055zzzzz2-living-sea.
+  - Lisuna cries out when plants, rocks and falls hurt her: 055zzzzz6-lisuna-hurt, `tests/lisuna-hurt.cjs`.
+  - Faults fixed: trees stood about a metre too low; the shadow map (slot 6) was overwritten by window and face textures; a
+    plant vanished when Lisuna's own eyes were inside it.
+- **Decided:** roofs come down from 7 m to about 5.5 m (not built).
+- **The caves and the Pale:** the approved rule is in `docs/THE-CALLING.md`. Nothing in the cave code has changed yet.
+- **Known faults:** low sun glares and turns the black sand reddish; house stones look like sausages; the bank round each
+  house ends in a floating dark rim; eave grass looks like icicles; the settlers' well, crate, barrel and torch stand in the
+  common before any ship; the river cave has floating stones and stretched rock; `054k` still copies the old grass colours; a
+  cut timber (055zo) blocks along a different line than it is drawn on.
+- **Not tried:** a real phone, and speed against the old build.
+- **Next, in order:** rocks (house stones, cliffs, cave mouths), roofs, village light, the settlers' kit, lantern and spring,
+  sea and sky at low sun, the rotting bodies, mission shots, cave animations. Hands and mocap belong to another agent, and
+  so do the voice-over lines.
+@@TESTS@@
 
 ## The supper voices and Ralena's hearth hum, 23 Dec (task #60): BUILT
 - Branch `gameplay/first-light-landing`. Jessie, 23 Dec: "read the README in docs/scripts/lisuna/day-01/a-place-at-supper

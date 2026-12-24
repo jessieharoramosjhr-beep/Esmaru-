@@ -47,8 +47,8 @@ tools/briefs/update-2026-12-23e.json (Two Steps Out and the hands), is written b
 
 23 December update (8): black sand. Five briefs open with a page on it: Game Bible, Reference Art, Music, Gameplay and
 Controller, and Development Notes. The others are untouched, as nothing in them changed. The shell sand line and the golden
-dunes are corrected in place in the Game Bible and the Reference Art Brief. The game still draws pale sand
-(docs/VILLAGE-REALISM.md). Made from tools/briefs/update-2026-12-23h.json.
+dunes are corrected in place in the Game Bible and the Reference Art Brief. Black sand was built later the
+same day (docs/VILLAGE-REALISM.md). Made from tools/briefs/update-2026-12-23h.json.
 
 23 December update (11): Story missions locked until played. The Gameplay and Controller brief, the Development Notes and
 the Playtest Screenshots open with it (Jessie: "Locked until you've played"; tools/briefs/update-2026-12-23k.json).
@@ -66,6 +66,11 @@ lying along the slope; tools/briefs/update-2026-12-23i.json).
 23 December update (12): a script for every mission in Lisuna's act. The Game Bible, Language brief and Development
 Notes open with a page on the fourteen new scripts in docs/scripts, one per mission, with their ElevenLabs lines. The others
 are untouched, as no game code changed (tools/briefs/update-2026-12-23l.json).
+
+23 December update (13): living plants, black sand and the calling. Seven briefs open with it: Game Bible, Reference Art,
+Gameplay and Controller, Language, Music, Development Notes and Playtest Screenshots. The inked plant descriptions are
+corrected in place in the Bible and the Reference Art Brief. The Mainland Peoples brief is untouched
+(tools/briefs/update-2026-12-23m.json).
 
 23 December update (7): the supper voices. Every brief now opens with a 23 December page, "The supper voices" (all 57
 takes of A Place at Supper play at the table and after it, in Keilan with English captions; the 16 supper words join the

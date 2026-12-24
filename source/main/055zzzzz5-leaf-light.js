@@ -1,4 +1,4 @@
-/* ===================== [LEAF LIGHT 16] BEGIN · owner claudeA · HH.light16 =====================
+/* ===================== [LEAF LIGHT 16] BEGIN · owner claudeA =====================
    Jessie, 23 Dec 2026: "take a look at the plant brief ... and then you go off of that", and "We are going for realism. These plants
    literally need to reflect that. Make them look as realistic as you can."
 
@@ -304,10 +304,16 @@ function treeFoot16(tr) {
 }
 /* what a plant looks like today was worked out for every plant in every frame, a handful of new objects each time. It changes over days:
    each plant now looks again about twice a second, at its own moment, or at once when the hour turns */
-let now16 = 0, hour16 = -1;
-const beat16 = () => { now16 = performance.now(); try { hour16 = Math.floor(plNow() * 24); } catch (_) { hour16 = 0; } };
+let now16 = 0, hour16 = -1; const EDGE16 = { builds: -1 };
+/* the grass along the edges (031) grew across the paths too */
+function bare16() { EDGE16.builds = HH.worn16 ? HH.worn16.builds : -1; if (typeof EDGE116 === 'undefined') return; for (const c of EDGE116.cells.values()) { let w = 0; const it = c.it; for (let i = 0; i < it.length; i++) if (worn82(it[i][1], it[i][3]) < 88) it[w++] = it[i]; EDGE116.n -= it.length - w; it.length = w; } }
+if (typeof l116EdgeBuild === 'function') { const old = l116EdgeBuild; l116EdgeBuild = function () { const r = old.apply(this, arguments); try { bare16(); } catch (_) {} return r; }; }
+const beat16 = () => { now16 = performance.now(); if (HH.worn16 && EDGE16.builds !== HH.worn16.builds) bare16(); try { hour16 = Math.floor(plNow() * 24); } catch (_) { hour16 = 0; } };
+/* the scattered tufts, flowers and shrubs too. It is asked last, because the yard rule of 048 puts back any plant that stands on grass */
+if (typeof gcValid82 === 'function') { const old = gcValid82; gcValid82 = function (it) { old.apply(this, arguments); if (it.ok && it.k !== 'rock' && worn82(it.x, it.z) > (it.k === 'tuft' || it.k === 'flw' ? 70 : 40)) it.ok = false; }; }
+const BARE16 = { hide: true }, LOW16 = new Set(['bracken', 'tabaiba', 'rushb']);
 if (typeof plFloraDress === 'function') { const old = plFloraDress; plFloraDress = function (f) {
-  if (f && f._t16 > now16 && f._h16 === hour16) return f._d16; const r = old.apply(this, arguments);
+  if (f && f._t16 > now16 && f._h16 === hour16) return f._d16; const r = f && LOW16.has(f.kind) && !f.crop && worn82(f.x, f.z) > 70 ? BARE16 : old.apply(this, arguments);
   if (f && typeof f === 'object' && now16) { f._d16 = r; f._h16 = hour16; f._t16 = now16 + 420 + (Math.abs(f.x * 7.919) % 1) * 300; } return r; }; }
 if (typeof plDressTree === 'function') { const old = plDressTree; plDressTree = function (tr, sp) {
   const v = typeof worldVer !== 'undefined' ? worldVer : 0, still = typeof TC112 !== 'undefined' && TC112.vis;

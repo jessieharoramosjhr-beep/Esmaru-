@@ -88,8 +88,8 @@ function forks16(s, ends, foot, lv, o) {
 
 /* the roots a grown tree stands on: they leave the trunk above the ground and go under within a stride */
 function roots16(s, R, c, r, n, L, o) {
-  for (let i = 0; i < n; i++) { const a = (i + .7 * R()) / n * 6.2832, b = a + (R() - .5) * 1.1, k = L * (.65 + .7 * R()), x = Math.cos(a), z = Math.sin(a), u = Math.cos(b), v = Math.sin(b), q = r * (.75 + .5 * R()), at = (d, e) => [c[0] + x * r * d + u * e, 0, c[2] + z * r * d + v * e], P = [at(.42, 0), at(1.05, 0), at(1.25, k * .45), at(1.3, k)];
-    P[0][1] = r * 1.5; P[1][1] = r * .42; P[2][1] = -q * .08; P[3][1] = -.5; limb16(s, P.map((p, j) => ({ p, r: q * [.44, .46, .34, .16][j] })), { seg: 6, rep: o.rep ? Math.max(1, o.rep - 1) : 1, tile: o.tile || .5, sh: p => .5 + .5 * sm16(0, .5, p[1]), tip: o.tip, v0: R() }); }
+  for (let i = 0; i < n; i++) { const a = (i + .7 * R()) / n * 6.2832, b = a + (R() - .5) * 1.1, k = L * (.8 + .75 * R()), x = Math.cos(a), z = Math.sin(a), u = Math.cos(b), v = Math.sin(b), q = r * (.75 + .5 * R()), at = (d, e) => [c[0] + x * r * d + u * e, 0, c[2] + z * r * d + v * e], P = [at(.42, 0), at(1.05, 0), at(1.25, k * .5), at(1.3, k)];
+    P[0][1] = r * 1.5; P[1][1] = r * .42; P[2][1] = -q * .3; P[3][1] = -1.05; limb16(s, P.map((p, j) => ({ p, r: q * [.44, .46, .34, .16][j] })), { seg: 6, rep: o.rep ? Math.max(1, o.rep - 1) : 1, tile: o.tile || .5, sh: p => .5 + .5 * sm16(0, .5, p[1]), tip: o.tip, v0: R() }); }
 }
 
 /* ---------- the trees ---------- */

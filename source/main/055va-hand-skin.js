@@ -74,7 +74,7 @@ const HANDSKIN = (() => {
   api.fingers = function (D, O) { for (let s = 0; s < 2; s++) { const base = s ? 41 : 26, w = O[s ? 21 : 19], L = BHANDS.layout(D, s ? 1 : -1); for (let f = 0; f < 5; f++) for (let k = 0; k < 3; k++) O[base + f * 3 + k] = L[f][k].map((v, i) => v + w[i]); } };
   function program() {
     if (prog) return prog; const der = !!gl.getExtension('OES_standard_derivatives');
-    return prog = L116.mk0(`precision highp float;
+    return prog = (typeof BLIGHT16 !== 'undefined' ? BLIGHT16.mk : L116.mk0)(`precision highp float;
  attribute vec3 aP,aN,aO;attribute vec2 aUV;attribute vec4 aJ,aW,aM;uniform mat4 uVP;uniform vec3 uCam;varying vec2 vUV;varying vec3 vN,vP;varying vec4 vC;varying float vD;
  ${rig97BoneSrc()}
  // each vertex is stored from its own bone, with the step to the bone it bends toward
@@ -83,7 +83,7 @@ const HANDSKIN = (() => {
  `${der ? '#extension GL_OES_standard_derivatives : enable\n' : ''}precision highp float;
  uniform sampler2D uMap;uniform float uMapOn,uEyes16,uAmbient,uLevel,uKeyStrength,uDirt,uBlood,uWet,uAlpha,uFeet,uRough;uniform vec3 uSkin,uLight,uSky,uCam;varying vec2 vUV;varying vec3 vN,vP;varying vec4 vC;varying float vD;${FOGF}
  ${BHANDS.glsl}${der ? BHANDS.glslBump : ''}
- void main(){if(uEyes16>.5&&vD<.10)discard;vec3 n=normalize(vN),c=vC.rgb;float nail=0.;
+ void main(){if(uEyes16>.5&&vD<.10)discard;vec3 n=normalize(vN),g16=n,c=vC.rgb;float nail=0.;
  if(uMapOn>.5){vec3 m=texture2D(uMap,vUV).rgb;nail=smoothstep(.55,.72,m.b);c=mix(handTone(uSkin,m),vC.rgb,vC.a);${der ? 'n=handBump(uMap,vUV,n,vP,1.-vC.a);' : ''}}
  vec3 l=normalize(uLight);float d0=dot(n,l),diff=max(0.,(d0+.15)/1.15);
  vec3 lit=uSky*max(.16,uAmbient)*.55+vec3(1.,.94,.84)*diff*max(.1,uKeyStrength)*.95;
@@ -91,8 +91,13 @@ const HANDSKIN = (() => {
  float h=vP.y-uFeet,grain=.5+.5*sin(vP.x*127.+vP.z*47.)*sin(vP.y*139.);
  float dirt=uDirt*(.3+.4*grain)*(.2+.8*(1.-smoothstep(.1,.9,h)));c=mix(c,c*vec3(.43,.34,.25),clamp(dirt,0.,.65));
  float stain=uBlood*(.35+.45*grain)*smoothstep(.4,.9,h)*(1.-smoothstep(1.4,1.7,h));c=mix(c,vec3(.09,.003,.002),clamp(stain,0.,.85));
+ #ifdef BL16
+ c=bl16(c,n,g16,1.,mix(.5,.28,nail),0.,uWet,1.);
+ #else
  vec3 H=normalize(l+normalize(uCam-vP));float nh=max(0.,dot(n,H)),spec=pow(nh,mix(10.,75.,1.-uRough*.8))*(.025+uWet*.16)+pow(nh,70.)*nail*.22;
- c=c*lit*max(.6,uLevel)+spec*max(.15,uKeyStrength);gl_FragColor=vec4(post(c,vD),uAlpha);}`);
+ c=c*lit*max(.6,uLevel)+spec*max(.15,uKeyStrength);
+ #endif
+ gl_FragColor=vec4(post(c,vD),uAlpha);}`);
   }
   /* call with no vertex array assumptions: sets its own program, attributes and buffers, and puts texture 0 and the index buffer back */
   api.draw = function (h, L, y, wet, dirt, blood, eyes, rough, hx, hy, hz) {
@@ -105,7 +110,8 @@ const HANDSKIN = (() => {
       gl.uniform3f(u.uSkin, h.sk[0], h.sk[1], h.sk[2]); gl.uniform1f(u.uMapOn, map ? 1 : 0); setFogU(pr, L.fogNear ?? 40, L.fogFar ?? 200, L.fogCol || FOG0);
       const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const old = gl.getParameter(gl.TEXTURE_BINDING_2D), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), cull = gl.isEnabled(gl.CULL_FACE); gl.disable(gl.CULL_FACE);
       if (map) gl.bindTexture(gl.TEXTURE_2D, map); gl.uniform1i(u.uMap, 0);
-      enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aM, a.aO); gl.bindBuffer(gl.ARRAY_BUFFER, g.vb);
+      if (a.aX16 !== undefined) { enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aM, a.aO, a.aX16); BLIGHT16.bind(pr, null, g.vertices); BLIGHT16.set(pr, L); } else enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aM, a.aO);
+      gl.bindBuffer(gl.ARRAY_BUFFER, g.vb);
       gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(a.aN, 3, gl.BYTE, true, 48, 12); gl.vertexAttribPointer(a.aUV, 2, gl.UNSIGNED_SHORT, true, 48, 16);
       gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, 48, 24); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, 48, 28); gl.vertexAttribPointer(a.aM, 4, gl.UNSIGNED_BYTE, true, 48, 32); gl.vertexAttribPointer(a.aO, 3, gl.FLOAT, false, 48, 36);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, g.ib); gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_SHORT, 0);

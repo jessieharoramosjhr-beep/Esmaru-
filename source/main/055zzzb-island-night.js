@@ -358,8 +358,7 @@ HH.islandNight=(()=>{
     function light(q){
       const floor=c117Gy(q.x,q.z),h=floor+.61;
       c117Put('stool',c117TRS(q.x,floor,q.z,0,0,0,1.3));
-      c117Put('lantern',c117TRS(q.x,h,q.z,0,0,0,.72));
-      c117Put('glow',c117TRS(q.x,h+.16,q.z,0,0,0,.65),{add:true,tint:K117.glass,a:.55});
+      aulin16(q.x,h,q.z,0,1.1);   // a clay cup of fat (055zzzzz8); it was an iron and glass lantern
       c117Light(q.x,h+.33,q.z,5,[1,.46,.16],1,true);
     }
     const helpers={get lens(){return lens},camera,light,yaw,dist,get beat(){return beat},talk:who=>speaker===who&&beat<speech,get P(){return P}};

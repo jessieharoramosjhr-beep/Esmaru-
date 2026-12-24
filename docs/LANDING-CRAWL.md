@@ -98,7 +98,7 @@ Tags: **[S]** sourced, **[G]** a game inference from sourced facts.
   "El comercio de los esclavos canarios en Italia a finales del siglo XV", ULL
   ([riull.ull.es](https://riull.ull.es/xmlui/handle/915/23551)); Manuel Lobo Cabrera on Las Palmas and the cabalgadas
   ([mdc.ulpgc.es](https://mdc.ulpgc.es/files/original/d63fd09005ab433098fc74d435c66aee7daf4b59.pdf)).
-- [S, game canon] Her twin siblings, a boy and a girl, were taken when she was twelve (docs/LISUNA.md). So "They took
+- [S, game canon] Her twin siblings, a boy and a girl, were taken at twelve, before she was born (docs/LISUNA.md). So "They took
   my brother and sister" and "They'll chain me" are her stories becoming real, which is where the anger comes from.
 - Written with care: no one is shown chained or hurt in this scene; the threat is heard (chains on the boat, the
   crank, the shouts) and felt (the light, her heart), not staged as spectacle.

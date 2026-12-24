@@ -1,6 +1,7 @@
 # The village realism pass
 
-**Status, 23 Dec 2026: under discussion with Jessie. Nothing in the game has changed.** This page holds what was found,
+**Status, 23 Dec 2026: approved by Jessie ("Ok do all of that") and being built.** Black sand, the plants, the ground and the
+open sea are in the game; docs/HANDOFF-LIVE.md says what is left. This page holds what was found,
 what was tried in a throwaway copy of the running game, and the order proposed. Branches:
 `claude/intelligent-planck-7e918e` and `gameplay/first-light-landing`.
 
@@ -15,7 +16,7 @@ what was tried in a throwaway copy of the running game, and the order proposed. 
 - "Also the cliffs and stones and natural terrains also need a level up, they need realism as well"
 
 ## Decided
-- **The sand is black, on every beach.** The game breaks this today.
+- **The sand is black, on every beach.** Built on 23 December. What follows is how the pale sand got in.
   - **Where the pale sand came from:** Jessie asked for an island that blends the Caribbean and the Canaries. The 1495 page
     turned that into "the water clears to turquoise and light shell sand shows through the shallows" ([G]), and the line
     went into the Art Brief, the Game Bible and the Music Brief. The same Art Brief says "Not ... Caribbean beach tropics.
@@ -103,8 +104,32 @@ square flecks on the sand need to become fine grains.
 
 **Missions** (from existing captures)
 - The peg at 19:15 is too dark and the figures are small.
-- Dusk turns the old tree purple. Fireflies are pale squares.
+- Dusk turns the old tree purple. Fireflies were pale squares until 23 Dec. They are small round lights now, and none comes
+  within a step of the eye. **Gap:** no source was found that says flashing fireflies live in the Canaries.
 - The sea shows a grey band and a stepped edge under a bright blue strip at the horizon.
+
+## Built: the houses and the common (24 Dec 2026)
+**Houses** (`055zzzzz7-homes.js`, hooks in `012`)
+- [S] Dry unhewn stone, half sunk, beams and stone slabs under earth. The wall is laid the way a mason lays it: each block goes on the
+  lowest open place, big ones span two, small ones fill the gaps. About 400 stones a house, tall stones at the door, one long stone
+  over it. Every stone has its own piece of rock texture, so a crack never runs on into the next one.
+- [S] slabs on the wall head and the ends of the beams; [G] a torn edge of sod with its soil showing, and the island's own grass on top.
+- [G] The roof is 5.5 m at its middle (it was 7). The rooms inside are as they were. In an old save the hidden earth of the tall
+  roof is taken off when the save opens, only where nobody changed it.
+- The sod round each wall runs down to the ground. Where the drop is over 1.3 m a stone face holds it.
+
+**The common** (`055zzzzz8-the-common.js`)
+- While the player is Lisuna in her own days, the settlers' barrel, torch, second fire, crate, flag, churchyard with English headstones
+  and paper records are not there. They are only hidden: the save keeps them, and they come back when her act ends.
+- The village well is a spring, for her and for Mateo: a dark pool under a basalt ledge with water running into it.
+  [G] all of it. A search summary says early settlements stood near natural springs, but the papers behind it could not be opened from
+  this machine, so that is **not confirmed**. **Gap:** no source was found on how the islanders kept or lined a village spring.
+- The village fire stands in a ring of broken stones with ash and leaning logs. Loose field stones are cut along the planes rock breaks on.
+- The lamp in Lisuna's home and on her mother's table is a clay cup with fat and a wick. [G], a guess. **Gap:** no source was found that
+  says how a home on these islands was lit. **To check:** a search summary says that Diego Cuscoy's study of Tenerife's pottery (Museo
+  Arqueológico de Tenerife, 1971) has the heading "Pocillos. ¿Lámparas?" (small cups, lamps with a question mark). The study could not be
+  opened from this machine, so neither the heading nor what he says under it is confirmed. [S, excerpt] *Tea*, the other candidate, is
+  the resinous heart of the old Canary pine ([RAE](https://www.rae.es/tdhle/tea)).
 
 ## The order proposed
 Finish one place first, the common with Ralena's steps and the spring, at noon, golden hour and night. Then the landing
@@ -133,14 +158,21 @@ cove and its cliffs, where the black sand, the bodies and two missions meet. The
 - [S, excerpt] Cliffs: Los Gigantes shows thin basalt lava flows that dip about 5 to 15 degrees toward the sea, cut by upright
   dykes, with scoria cones between them ([Teno Massif notes](https://sites.google.com/site/carpebble/home/geology/tenerife/los-gigantes)).
   The red baked bands (almagre) are already in the Game Bible. **Gap:** today's search found no source for them.
+- The open sea. [S, excerpt] "The sea in the distance is about the same color as the sky at a height of 20° to 30°, and darker
+  than the sky immediately above the horizon" (after Minnaert, quoted in
+  [US patent 6,512,846](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6512846)). [S, excerpt] The slopes of the
+  waves grow with the wind: their mean square rises in a straight line with wind speed
+  ([Cox and Munk 1954](https://data-ww3.ifremer.fr/BIB/Cox_Munk_JOSA1954.pdf)). [G] So the far sea takes the colour of the sky
+  well above the horizon, and a rough sea spreads the sun's path wider. Our sum for the average slope is our own. **Gap:** both
+  were read as search excerpts, not whole, and no source was read for the sun flattening at the horizon.
 - Roofs. **No source says what shape they were.**
   - [S] Beams and stone slabs under a cake of clay (`ISLAND-PEOPLE-1495.md`, El Museo Canario).
   - [S, excerpt] At El Agujero on Gran Canaria the roofs are lost and "were probably made of wooden beams, branches, or sod";
     the walls are dry stone, double, packed with small stones
     ([Archaeology Magazine](https://archive.archaeology.org/online/features/canary/agujero.html)).
   - The Art Brief asks for a flat roof with earth and grass on it. The game has 7 m domes ("tall grassy domes", Jessie, 2 Nov).
-  - [G] A low earth roof of about 5.5 m fits all of these better and should still clear the 4.8 m rooms inside. **Open: Jessie
-    decides.**
+  - [G] A low earth roof of about 5.5 m fits all of these better and should still clear the 4.8 m rooms inside. **Jessie said yes,
+    23 Dec 2026.**
   - **Gap:** the 2020s paper with a proposed roof at La Fortaleza could not be opened from this machine
     ([PMC10897890](https://pmc.ncbi.nlm.nih.gov/articles/PMC10897890)).
 

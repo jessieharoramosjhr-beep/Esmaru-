@@ -100,6 +100,7 @@ HH.animalRot16 = (() => {
     try {
       // Lisuna's island draws its things through the cinema layer instead (c117Marks, called from 055zzzy's draw): the
       // instanced box there stood the stain up on end.
+      if (HH.bodies16 && BODY16.on) return r;   // 055zzzzzb draws the ground and the flies now, on her island too
       if (!(IB.ext && PF.L) || S.rot16aMarks === false || document.body.classList.contains('lisuna16')) return r; const t = performance.now() / 1000; let any = false;
       for (let i = 0; i < ents.length; i++) {
         const e = ents[i]; if (!isCarc(e) || !e.rot16a || (e.x - camEx) ** 2 + (e.z - camEz) ** 2 > 900) continue;
@@ -124,7 +125,7 @@ HH.animalRot16 = (() => {
     C117_BUILD.fly16a = d => mbEll(d, [0, 0, 0], [.014, .01, .018], [.04, .04, .035], 4, 0, 32);
   }
   function c117Marks() {
-    if (S.rot16aMarks === false || typeof c117Put !== 'function') return;
+    if (S.rot16aMarks === false || typeof c117Put !== 'function' || HH.bodies16 && BODY16.on) return;
     const t = performance.now() / 1000;
     for (let i = 0; i < ents.length; i++) {
       const e = ents[i]; if (!isCarc(e) || !e.rot16a || (e.x - P.x) ** 2 + (e.z - P.z) ** 2 > 400) continue;  // within 20 m
@@ -157,7 +158,7 @@ HH.animalRot16 = (() => {
     return r;
   }, { id: 'claudeA/rot16a:buzz', owner: 'claudeA', order: 99443 });
   return {
-    STATS, stageOf, c117Marks,
+    STATS, stageOf, c117Marks, isCarc,
     trace: () => ({ ...STATS, list: ents.filter(e => isCarc(e) && e.rot16a).slice(0, 8).map(e => [e.type, e.kind16 || '', +e.rot16a.add16.toFixed(1), ROT16.stageOf(e.rot16a)]) })
   };
 })();

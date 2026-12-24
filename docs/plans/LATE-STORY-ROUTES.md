@@ -1,5 +1,7 @@
 # Late story: the chapter between, the two routes, and the heir · design record, not built
 
+> **23 Dec 2026:** the rule that ties the caves, the names, the first Pale One and the scientists together is in [THE-CALLING.md](../THE-CALLING.md): the cave gives everyone back, but someone who loves you has to call you home.
+
 Status: Jessie's direction by voice, 21 Dec 2026. It comes from a speech-recognizer transcript, so wording can be off
 and every line should be read back to her. Nothing here is built and nothing should be until it is decided and written.
 Jessie, 21 Dec: "all the new ideas, just update the documents and leave it alone."

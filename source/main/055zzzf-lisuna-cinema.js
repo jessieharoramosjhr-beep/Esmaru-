@@ -38,7 +38,7 @@
    - Nothing is allocated per frame.
    ========================================================================================================================== */
 HH.lisunaCinema=(()=>{
-  const api={pushes:0,heard:[],holds:0,rumbles:0,cuts:[],err:null,get ducked(){return duckUntil>0&&performance.now()<duckUntil+1200}};
+  const api={pushes:0,heard:[],holds:0,rumbles:0,cuts:[],err:null,/* read by the shot director, 055zzzzzc */get holding(){return holding()},get hold(){return sc&&sc.hold||null},get ducked(){return duckUntil>0&&performance.now()<duckUntil+1200}};
   const PUSH=.32,PUSH_T=7;
   const OUT={x:0,y:0,z:0,yaw:0,pitch:0,fov:undefined};
   let sc=null,wrapEl=null,rumbleT=0,duckUntil=0;

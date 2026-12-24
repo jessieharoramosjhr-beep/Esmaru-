@@ -173,6 +173,21 @@ The game's year is 32 days in four seasons of 8 days: 0 spring, 1 summer, 2 autu
   each stage lasts at least a game day in summer and the player sees it change as they pass: about 7–9 game days to bones on
   a summer coast, most of a year on the winter heights. The stage order and the drivers (heat, scavengers, sun and dry air)
   follow the sources above; only the clock is compressed.
+- **What a body does to the ground, and how it comes apart** (24 Dec 2026, built in `055zzzzzb-bodies.js`; read as search
+  extracts, not the full papers):
+  - A body releases a strong, local pulse of carbon and nutrients into the soil. The place becomes a habitat for flies,
+    beetles and pioneer plants [S: Carter, Yellowlees and Tibbett 2007,
+    [Cadaver decomposition in terrestrial ecosystems](https://link.springer.com/doi/10.1007/s00114-006-0159-1)].
+  - A one-year pig study found more ammonium, nitrogen, phosphorus and potassium in the soil in the first two months, with
+    nitrate rising later [S: [cadaver imprint on soil](https://openscience.ub.uni-mainz.de/bitstream/20.500.12030/9089/1/cadaver_imprint_on_soil_chemi-20230509092705654.pdf)].
+  - Head and neck, trunk, and limbs decay at different rates, so they are scored apart [S:
+    [validation of the body scoring method (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5920129)].
+  - Skin mummifies in both sun and shade in a central Texas study, and vultures do most of the scavenging there; it stops
+    once the body is a skeleton [S: [AAFS 2011 H82](https://www.aafs.org/sites/default/files/media/documents/AAFS-2011-H82.pdf),
+    [AAFS 2012 H50](https://www.aafs.org/sites/default/files/media/documents/AAFS-2012-H50.pdf)].
+  - **Gap, no source found:** the order in which bone shows, how clothes change it, and grass dying and then growing back
+    greener. The game shows face, hands and feet first, cloth sinking and rotting into holes, yellow grass and then a
+    thicker green patch [G]. Every size and time is [G] too.
 - **Shivering stops** in moderate hypothermia (below about 32 °C core) and cooling speeds up, because the body's own heat
   goes with it [S: NCBI hypothermia review, under "Dying"].
 

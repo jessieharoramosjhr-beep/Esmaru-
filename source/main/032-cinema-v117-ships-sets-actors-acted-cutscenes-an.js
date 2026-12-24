@@ -18,7 +18,7 @@
       with the ground, and with walls, rocks and other solid blocks around them.
    4. Air: one wind field for the island (weather, the hour, gusts that travel across the vale, eddies). Cloth and hair both
       read it; the old hair and hem sway (windVec, hBreeze) now come from the same air, so a gust moves hair and hems together.
-   5. Hand drawn: a cloth shader of its own: rush plait, palm strips, suede goatskin with sewn panels, incised lines and stitched
+   5. (24 Dec 2026: the pen lines and hatching are gone; relief, folds and shade take their place.) A cloth shader of its own: rush plait, palm strips, suede goatskin with sewn panels, incised lines and stitched
       leather strips, painted soot and ochre zigzag bands and diamonds, mends, sun-bleach, hem dirt, frayed and knotted fringe,
       ragged hems, layered fur tufts (two shell layers), hair strands with two highlights, ink edges and hatching in the shade.
    6. Light: the program is patched by light116 like every world shader (sun or moon key, the shadow map, sky fill, ground
@@ -85,62 +85,89 @@ const ISW117_C = { pale: [.70, .61, .46], bleach: [.78, .70, .55], sand: [.63, .
   wool: [.69, .64, .55], woolD: [.5, .46, .39], bigBrown: [.38, .27, .18], bigBlue: [.2, .24, .34], doublet: [.17, .13, .11], iron: [.24, .24, .25] };
 /* skirt / over: hanging tiers. cape: tamarco (sewn goatskin, incised), shag (fur), or plait (painted palm-fibre mat).
    shawl: a patterned wrap from the left shoulder across the chest to the right side. len: waist, hip, thigh, knee, calf, ankle. */
+/* 24 Dec 2026. Jessie: "historically they didn't actually cover up that much until after colonization ... reflect that without
+   showing nudity", and "Use what we already have as well too I don't want it do be copying them either". So each person keeps the pieces
+   and the small things they already had here; the concept sheet only guides weight and shape (a wide sash, torn hems, a full
+   cape); and people go lighter: bare shoulders and waists, shorter skirts, the cape or shawl put on when it is cold, wet or
+   late (isw117Warm). Women's chests, everyone's hips, and anyone under 18 are always covered. docs/CLOTHING.md
+   skirt: dip = cut higher in front, panel = a second hide wrapped over it. cape: half = two animals, point = longer behind. */
 ISW117.looks = {
-  'Willa Reed': { top: 'wrap', topC: 'pale', topEdge: 'dark', belt: 'dark', pin: 1, beads: 'bone',
-    skirt: { len: 'calf', mat: 'rush', c0: 'pale', c1: 'tan', tier: .58, fringe: .09, tatter: .07, flare: .05 },
-    over: { len: 'thigh', mat: 'hide', c0: 'tan', c1: 'brown', fringe: .16, tatter: .05 },
-    cape: { kind: 'tamarco', len: 'calf', c0: 'tan', c1: 'brown', c2: 'ink', c3: 'furT', pat: 'diamond', fringe: .07, tatter: .05, open: .55, seams: 7 } },
-  'Aulinai': { top: 'shift', topC: 'dark', topEdge: 'tan', belt: 'brown', beads: 'shell', cord: 1,
-    skirt: { len: 'knee', mat: 'rush', c0: 'tan', c1: 'brown', tier: .55, fringe: .09, tatter: .18, flare: .05 } },
-  'Toma Fen': { top: 'strap', topC: 'tan', topEdge: 'dark', belt: 'brown', cuff: 1, beads: 'clay',
-    skirt: { len: 'knee', mat: 'hide', c0: 'dark', c1: 'brown', tier: .5, fringe: .08, tatter: .12, flare: .04 } },
-  'Nessa Clay': { top: 'band', topC: 'dark', topEdge: 'ink', belt: 'dark', pouch: 1, beads: 'clay', scraper: 1,
-    skirt: { len: 'calf', mat: 'rush', c0: 'pale', c1: 'sand', tier: .62, fringe: .07, tatter: .1, flare: .05 },
-    over: { len: 'knee', mat: 'hide', c0: 'brown', c1: 'dark', fringe: .1, tatter: .12, split: 1 } },
-  'Ivo Reed': { top: 'bare', belt: 'dark', beads: 'bone',
-    skirt: { len: 'knee', mat: 'hide', c0: 'brown', c1: 'dark', tier: .55, fringe: .07, tatter: .1, flare: .04 },
-    cape: { kind: 'shag', len: 'waist', c0: 'sand', c1: 'tan', c2: 'brown', c3: 'tan', fringe: .2, tatter: .05, open: .95 } },
-  'Amara Vale': { top: 'wrap', topC: 'sand', topEdge: 'dark', belt: 'dark', pouch: 1, beads: 'shell',
-    skirt: { len: 'calf', mat: 'rush', c0: 'sand', c1: 'brown', tier: .52, fringe: .1, tatter: .08, flare: .05 },
-    over: { len: 'knee', mat: 'palm', c0: 'tan', c1: 'brown', fringe: .2, tatter: .06 },
-    shawl: { len: .36, mat: 'plait', c0: 'sand', c1: 'tan', c2: 'soot', pat: 'zig', fringe: .14 } },
-  'Soren Moss': { top: 'wrap', topC: 'dark', topEdge: 'ink', belt: 'brown', beads: 'bone', smoke: 1,
-    skirt: { len: 'knee', mat: 'hide', c0: 'dark', c1: 'brown', tier: .5, fringe: .08, tatter: .1, flare: .04 },
-    cape: { kind: 'shag', len: 'hip', c0: 'furT', c1: 'furD', c2: 'dark', c3: 'furD', fringe: .14, tatter: .06, open: .9 } },
-  'Lina Fen': { top: 'shift', topC: 'pale', topEdge: 'brown', belt: 'brown', rope: 1, pouch: 1, herbs: 1, beads: 'bone',
-    skirt: { len: 'calf', mat: 'rush', c0: 'pale', c1: 'pale', tier: 0, fringe: .06, tatter: .14, flare: .04, border: 1 } },
-  'Dara Wren': { top: 'band', topC: 'brown', topEdge: 'ink', belt: 'dark', beads: 'shell', knot: 1,
-    skirt: { len: 'knee', mat: 'hide', c0: 'dark', c1: 'brown', tier: .55, fringe: .08, tatter: .1, flare: .04 },
-    cape: { kind: 'tamarco', len: 'knee', c0: 'sand', c1: 'tan', c2: 'dark', c3: 'furT', pat: 'strips', fringe: .08, tatter: .06, open: 1.05, seams: 6 } },
-  'Oren Clay': { top: 'bare', belt: 'dark', beads: 'clay',
-    skirt: { len: 'knee', mat: 'hide', c0: 'dark', c1: 'brown', tier: .55, fringe: .07, tatter: .1, flare: .04 },
-    cape: { kind: 'shag', len: 'thigh', c0: 'furT', c1: 'tan', c2: 'furD', c3: 'furD', fringe: .18, tatter: .05, open: .8, mend: 1 } },
-  'Mira Vale': { top: 'wrap', topC: 'dark', topEdge: 'ink', belt: 'tan', beads: 'shell',
-    skirt: { len: 'calf', mat: 'rush', c0: 'tan', c1: 'brown', tier: .6, fringe: .08, tatter: .08, flare: .05, border: 1 },
-    over: { len: 'knee', mat: 'plait', c0: 'sand', c1: 'tan', c2: 'soot', pat: 'zig', fringe: .12, tatter: .04 },
-    shawl: { len: .4, mat: 'plait', c0: 'sand', c1: 'tan', c2: 'soot', pat: 'zig', fringe: .12 } },
-  'Tobin Moss': { top: 'strap', topC: 'brown', topEdge: 'ink', belt: 'dark', cord: 1, beads: 'clay',
-    skirt: { len: 'knee', mat: 'hide', c0: 'brown', c1: 'dark', tier: .5, fringe: .08, tatter: .12, flare: .04 } },
-  'Sela Reed': { top: 'shift', topC: 'bleach', topEdge: 'tan', sleeves: 1, belt: 'tan', pouch: 1, beads: 'shell',
-    skirt: { len: 'calf', mat: 'rush', c0: 'bleach', c1: 'sand', tier: .64, fringe: .07, tatter: .12, flare: .05 } },
-  'Kellan Fen': { top: 'wrap', topC: 'dark', topEdge: 'ink', belt: 'brown', tally: 1, beads: 'bone',
-    skirt: { len: 'knee', mat: 'hide', c0: 'dark', c1: 'brown', tier: .55, fringe: .07, tatter: .1, flare: .04 },
-    cape: { kind: 'plait', len: 'knee', c0: 'tan', c1: 'sand', c2: 'soot', c3: 'brown', pat: 'zigv', fringe: .1, tatter: .05, open: .7 } },
-  'Asha Wren': { top: 'shift', topC: 'pale', topEdge: 'brown', belt: 'brown', beads: 'shell', collar: 1,
-    skirt: { len: 'knee', mat: 'rush', c0: 'pale', c1: 'tan', tier: .56, fringe: .08, tatter: .1, flare: .05 },
-    shawl: { len: .34, mat: 'plait', c0: 'tan', c1: 'sand', c2: 'soot', pat: 'zig', fringe: .14 } },
-  'Bram Vale': { top: 'wrap', topC: 'dark', topEdge: 'ink', belt: 'dark', beads: 'clay', strapClasp: 1,
-    skirt: { len: 'knee', mat: 'hide', c0: 'brown', c1: 'dark', tier: .52, fringe: .08, tatter: .1, flare: .04 },
-    cape: { kind: 'shag', len: 'hip', c0: 'furT', c1: 'tan', c2: 'soot', c3: 'furD', pat: 'diamond', fringe: .16, tatter: .05, open: .85 } }
+  'Willa Reed': { isl: 1, top: 'cross', topC: 'pale', topEdge: 'brown', belt: 'dark', pin: 1, beads: 'bone',
+    skirt: { len: 'knee', mat: 'hide', c0: 'pale', c1: 'sand', ragged: 1, fringe: .1, tatter: .1, flare: .05, panel: { at: .64, w: .17, len: .84, c: 'brown' } },
+    cape: { kind: 'tamarco', len: 'knee', c0: 'tan', c1: 'brown', c2: 'ink', c3: 'furT', pat: 'diamond', half: 1, fringe: .16, tatter: .09, open: .62, seams: 7, slant: .04 } },
+  'Aulinai': { isl: 1, top: 'shift', topC: 'dark', topEdge: 'tan', belt: 'brown', beads: 'shell', cord: 1,
+    skirt: { len: 'knee', mat: 'rush', c0: 'tan', c1: 'brown', ragged: 1, fringe: .22, tatter: .18, flare: .05 } },
+  'Toma Fen': { isl: 1, top: 'strap', topC: 'tan', topEdge: 'dark', belt: 'dark', cuff: 1, beads: 'clay', pad: 1,
+    skirt: { len: 'short', mat: 'hide', c0: 'dark', c1: 'brown', ragged: 1, fringe: .06, tatter: .14, flare: .04, panel: { at: .36, w: .1, len: .94, c: 'brown' } } },
+  'Nessa Clay': { isl: 1, top: 'band', topC: 'dark', topEdge: 'ink', straps: 1, belt: 'dark', pouch: 1, beads: 'clay', scraper: 1,
+    skirt: { len: 'knee', mat: 'rush', c0: 'pale', c1: 'sand', ragged: 1, fringe: .2, tatter: .12, flare: .05 },
+    over: { len: 'above', mat: 'hide', c0: 'brown', c1: 'dark', ragged: 1, fringe: .06, tatter: .14, split: 1.6 } },
+  'Ivo Reed': { isl: 1, top: 'bare', belt: 'dark', beads: 'bone',
+    skirt: { len: 'short', mat: 'palm', c0: 'brown', c1: 'dark', ragged: 1, fringe: .1, tatter: .12, flare: .04 },
+    cape: { kind: 'shag', len: 'thigh', c0: 'sand', c1: 'tan', c2: 'brown', c3: 'tan', fringe: .26, tatter: .08, open: 1.05, slant: .13 } },
+  'Amara Vale': { isl: 1, top: 'band', topC: 'sand', topEdge: 'dark', belt: 'dark', pouch: 1, beads: 'shell',
+    skirt: { len: 'knee', mat: 'rush', c0: 'sand', c1: 'brown', ragged: 1, fringe: .22, tatter: .12, flare: .05, dip: .12, dipAt: .35 },
+    over: { len: .36, mat: 'palm', c0: 'tan', c1: 'brown', ragged: 1, fringe: .26, tatter: .1, split: 1.2 },
+    shawl: { len: .4, mat: 'plait', c0: 'sand', c1: 'tan', c2: 'soot', pat: 'zig', fringe: .16, tatter: .08 } },
+  'Soren Moss': { isl: 1, top: 'bare', belt: 'brown', beads: 'bone', smoke: 1, pouch: 1,
+    skirt: { len: 'short', mat: 'hide', c0: 'brown', c1: 'dark', ragged: 1, fringe: .06, tatter: .12, flare: .04 },
+    cape: { kind: 'shag', len: 'hip', c0: 'furT', c1: 'furD', c2: 'dark', c3: 'furD', fringe: .2, tatter: .1, open: .85 } },
+  'Lina Fen': { isl: 1, top: 'halter', topC: 'pale', topEdge: 'brown', belt: 'brown', rope: 1, pouch: 2, herbs: 1, beads: 'bone',
+    skirt: { len: 'knee', mat: 'rush', c0: 'pale', c1: 'sand', ragged: 1, fringe: .24, tatter: .16, flare: .04, border: 1 } },
+  'Dara Wren': { isl: 1, top: 'cross', topC: 'sand', topEdge: 'brown', belt: 'dark', beads: 'shell', knot: 1,
+    skirt: { len: 'short', mat: 'hide', c0: 'brown', c1: 'dark', ragged: 1, fringe: .07, tatter: .12, flare: .04 },
+    cape: { kind: 'tamarco', len: 'thigh', c0: 'sand', c1: 'tan', c2: 'dark', c3: 'furT', pat: 'strips', fringe: .05, tatter: .1, open: 1.05, seams: 6, point: .16 } },
+  'Oren Clay': { isl: 1, top: 'bare', belt: 'dark', sashH: .17, beads: 'clay',
+    skirt: { len: 'short', mat: 'hide', c0: 'dark', c1: 'brown', ragged: 1, fringe: .07, tatter: .12, flare: .04, panel: { at: .5, w: .12, len: .84, c: 'sand' } },
+    cape: { kind: 'shag', len: 'thigh', c0: 'furT', c1: 'tan', c2: 'furD', c3: 'furD', fringe: .2, tatter: .09, open: .8, mend: 1, slant: .07 } },
+  'Mira Vale': { isl: 1, top: 'band', topC: 'dark', topEdge: 'ink', straps: 1, belt: 'tan', thong: 'dark', beads: 'shell', pouch: 1,
+    skirt: { len: 'knee', mat: 'rush', c0: 'tan', c1: 'brown', ragged: 1, fringe: .2, tatter: .1, flare: .05, border: 1 },
+    over: { len: 'above', mat: 'plait', c0: 'sand', c1: 'tan', c2: 'soot', pat: 'zig', ragged: 1, fringe: .14, tatter: .08, split: 1.3 },
+    shawl: { len: .4, mat: 'plait', c0: 'sand', c1: 'tan', c2: 'soot', pat: 'zig', fringe: .14, tatter: .06 } },
+  'Tobin Moss': { isl: 1, top: 'strap', topC: 'brown', topEdge: 'ink', belt: 'dark', cord: 1, beads: 'clay', pad: 1,
+    skirt: { len: 'short', mat: 'hide', c0: 'brown', c1: 'dark', ragged: 1, fringe: .07, tatter: .14, flare: .04, panel: { at: .78, w: .07, len: 1.1, c: 'dark' } } },
+  'Sela Reed': { isl: 1, top: 'shift', topC: 'bleach', topEdge: 'tan', sleeves: 1, belt: 'tan', thong: 'brown', pouch: 1, beads: 'shell',
+    skirt: { len: 'knee', mat: 'rush', c0: 'bleach', c1: 'sand', ragged: 1, fringe: .2, tatter: .14, flare: .05, dip: .08 } },
+  'Kellan Fen': { isl: 1, top: 'bare', belt: 'brown', tally: 1, beads: 'bone',
+    skirt: { len: 'short', mat: 'palm', c0: 'dark', c1: 'tan', ragged: 1, fringe: .1, tatter: .12, flare: .04 },
+    cape: { kind: 'plait', len: 'thigh', c0: 'tan', c1: 'sand', c2: 'soot', c3: 'brown', pat: 'zigv', fringe: .16, tatter: .08, open: .8, point: .1 } },
+  'Asha Wren': { isl: 1, top: 'halter', topC: 'pale', topEdge: 'brown', belt: 'brown', beads: 'shell', collar: 1, pouch: 2,
+    skirt: { len: 'knee', mat: 'rush', c0: 'pale', c1: 'tan', ragged: 1, fringe: .22, tatter: .12, flare: .05 },
+    shawl: { len: .38, mat: 'plait', c0: 'tan', c1: 'sand', c2: 'soot', pat: 'zig', fringe: .16, tatter: .08 } },
+  'Bram Vale': { isl: 1, top: 'bare', belt: 'dark', beads: 'clay', strapClasp: 1,
+    skirt: { len: 'short', mat: 'hide', c0: 'brown', c1: 'dark', ragged: 1, fringe: .07, tatter: .12, flare: .04, panel: { at: .5, w: .09, len: .9, c: 'tan' } },
+    cape: { kind: 'shag', len: 'thigh', c0: 'furT', c1: 'tan', c2: 'soot', c3: 'furD', pat: 'diamond', fringe: .22, tatter: .09, open: .85 } }
 };
+/* the cape and the shawl are for the cold: on below about 18 C (sooner for the old), in rain, and from dusk. Decided when a person comes
+   into view, or far off, so nobody's cape appears while you look at them. Without the island's weather (the lab) all is worn. */
+const ISW117_AIR = new Map(), ISW117_LIGHT = new WeakMap();
+function isw117Warm(dn, look, dist, x, z) {
+  const L = look.L; if (!L.isl || !(L.cape || L.shawl)) return look;
+  const uid = Number(dn.uid), now = performance.now(); let a = ISW117_AIR.get(uid); if (!a) { a = { on: true, seen: -1e9 }; ISW117_AIR.set(uid, a); if (ISW117_AIR.size > 400) ISW117_AIR.delete(ISW117_AIR.keys().next().value); }
+  if (now - a.seen > 5000 || dist > 26 && now - (a.t || 0) > 5000) { a.t = now; a.on = true;
+    try { if (typeof WEB16 !== 'undefined' && !(typeof CHARLAB !== 'undefined' && CHARLAB.on)) { const hr = gameHour(), i = WEB16.ci(x, z), wet = typeof WX !== 'undefined' && WX ? WX.r || 0 : 0;
+      a.temp = WEB16.tempAt(i); a.on = a.temp < 18 + (look.age >= 60 ? 3 : 0) + (isw117H(uid * 7.7) - .5) * 2 + 3.5 * Math.max(0, Math.min(1, hr < 12 ? (8 - hr) / 1.5 : (hr - 17.5) / 3)) || wet > .2; } } catch (_) {} }
+  a.seen = now; if (ISW117.capes ?? a.on) return look; /* ISW117.capes: true or false holds it for a test or a scene */
+  let q = ISW117_LIGHT.get(L); if (!q) { q = Object.assign({}, L); delete q.cape; delete q.shawl; ISW117_LIGHT.set(L, q); }
+  look.L = q; look.key += ':warm'; return look; /* isw117LookOf hands out a fresh one each call */
+}
 /* island-born children, the player once taught, anyone else in island dress: a look from their role, sex and uid */
 function isw117Generic(dn, role, fem, kid, age) {
   const u = Number(dn.uid) || 7, h = k => isw117H(u * 13.7 + k), pick = (A, k) => A[Math.floor(h(k) * A.length) % A.length];
-  const sk = { len: kid ? 'knee' : fem ? 'calf' : 'knee', mat: pick(['rush', 'hide', 'rush', 'palm'], 1), c0: pick(['pale', 'sand', 'tan', 'brown', 'dark'], 2), c1: pick(['tan', 'brown', 'dark'], 3), tier: h(4) < .7 ? .5 + h(5) * .15 : 0, fringe: .06 + h(6) * .05, tatter: .06 + h(7) * .07, flare: .045 };
-  const L = { top: kid ? (fem ? 'band' : 'bare') : fem ? pick(['wrap', 'band', 'shift'], 8) : pick(['bare', 'strap', 'wrap'], 9), topC: pick(['pale', 'sand', 'brown', 'dark'], 10), topEdge: 'dark', belt: pick(['dark', 'brown', 'tan'], 11), beads: pick(['clay', 'bone', 'shell'], 12), skirt: sk };
-  if (!kid && (role === 'herder' || h(13) < .3)) L.cape = { kind: role === 'herder' ? 'shag' : pick(['tamarco', 'shag'], 14), len: role === 'herder' ? 'knee' : 'hip', c0: pick(['furT', 'sand', 'tan'], 15), c1: 'tan', c2: 'dark', c3: 'furD', pat: 'strips', fringe: .12, tatter: .05, open: .9, seams: 6 };
+  const young = kid || (age != null && age < 18); /* anyone under 18: covered from shoulder to knee */
+  const sk = { ragged: 1, len: young || fem ? 'knee' : 'short', mat: pick(['rush', 'hide', 'rush', 'palm'], 1), c0: pick(['pale', 'sand', 'tan', 'brown', 'dark'], 2), c1: pick(['tan', 'brown', 'dark'], 3), tier: 0, fringe: .09 + h(6) * .1, tatter: .09 + h(7) * .07, flare: .045 };
+  const L = { isl: 1, straps: h(17) < .5 ? 1 : 0, top: young ? 'shift' : fem ? pick(['cross', 'band', 'halter'], 8) : pick(['bare', 'strap', 'bare'], 9), topC: pick(['pale', 'sand', 'brown', 'dark'], 10), topEdge: 'dark', belt: pick(['dark', 'brown', 'tan'], 11), beads: pick(['clay', 'bone', 'shell'], 12), skirt: sk };
+  if (!kid && (role === 'herder' || h(13) < .3)) L.cape = { kind: role === 'herder' ? 'shag' : pick(['tamarco', 'shag'], 14), len: role === 'herder' ? 'knee' : 'thigh', c0: pick(['furT', 'sand', 'tan'], 15), c1: 'tan', c2: 'dark', c3: 'furD', pat: 'strips', fringe: .16, tatter: .09, open: .9, seams: 6, point: h(18) * .12, slant: h(19) * .08 };
   else if (!kid && fem && h(16) < .45) L.shawl = { len: .32, mat: 'plait', c0: 'sand', c1: 'tan', c2: 'soot', pat: 'zig', fringe: .12 };
   return L;
+}
+/* The rule that no outfit table can break (Jessie, 24 Dec 2026: "without showing nudity"): a woman's chest is always covered, and anyone
+   under 18 is covered from shoulder to knee. Checked on every look; tests/keilan-dress.cjs goes through the whole cast. */
+const ISW117_OPEN = new Set(['bare', 'strap']), ISW117_GROWN = new Set(['bare', 'strap', 'band', 'cross', 'halter']), ISW117_DECENT = new WeakMap();
+function isw117Decent(L, fem, age) {
+  const top = L.top || 'bare', young = age < 18, need = young && ISW117_GROWN.has(top) ? 'shift' : fem && ISW117_OPEN.has(top) ? 'cross' : null, low = young && L.skirt && (L.skirt.len === 'short' || L.skirt.len === 'above' || L.skirt.len === 'thigh');
+  if (!need && !low) return L; const k = (need || top) + (low ? 1 : 0); let m = ISW117_DECENT.get(L); if (!m) ISW117_DECENT.set(L, m = {});
+  return m[k] || (m[k] = Object.assign({}, L, { top: need || top, topC: need === 'cross' ? 'sand' : L.topC || 'tan', topEdge: L.topEdge || 'dark' }, low ? { skirt: Object.assign({}, L.skirt, { len: 'knee' }) } : null));
 }
 function isw117LookOf(dn, age) {
   if (!dn || S.cloth117 === false) return null;
@@ -166,7 +193,7 @@ function isw117LookOf(dn, age) {
   const name = dn.storyWear16 || dn.hhLabName || (typeof originalWearName === 'function' ? originalWearName(dn) : null);
   const a = Number(dn.hhOriginalAge || age || 30), kid = (age ?? a) < 13, fem = (dn.frame ?? .5) < .5;
   const L = !kid && name && ISW117.looks[name] ? ISW117.looks[name] : isw117Generic(dn, dn.hhOriginalRole || 'walker', fem, kid, a);
-  return { L, name: name || null, kid, fem, age: a, key: (name || 'g' + dn.uid) + (kid ? ':k' : '') };
+  return { L: isw117Decent(L, fem, a), name: name || null, kid, fem, age: a, key: (name || 'g' + dn.uid) + (kid ? ':k' : '') };
 }
 
 /* ---------- 3. the body as measured: per-bone slices from the person's own mesh ---------- */
@@ -232,7 +259,7 @@ HH.on('buildHuman:filter', function (r, dn, age, ok) { try { if (dn && isw117Loo
 /* ---------- 4. building a piece of cloth ---------- */
 function isw117LenY(name, P) {
   const O = P.O, D = P.D, K = P.K, knee = O[8][1], ank = O[22][1], hip = O[0][1];
-  return ({ waist: hip + .1 * K, hip: hip - .07 * K, thigh: hip - D.thigh * .5, knee: knee - .04 * K, calf: knee - (knee - ank) * .55, ankle: ank + .07 * K })[name] ?? (typeof name === 'number' ? name : knee);
+  return ({ waist: hip + .1 * K, hip: hip - .07 * K, thigh: hip - D.thigh * .5, above: knee + .06 * K, short: knee + .15 * K, knee: knee - .04 * K, calf: knee - (knee - ank) * .55, ankle: ank + .07 * K })[name] ?? (typeof name === 'number' ? name : knee);
 }
 /* rest shapes are made in model space (the rest pose), then pinned rows go into their bone's own space */
 function isw117MakePiece(kind, spec, P, opt) {
@@ -246,21 +273,25 @@ function isw117MakePiece(kind, spec, P, opt) {
     const C = opt.C || 24, R = opt.R || 9; pc.closed = true; pc.C = C; pc.R = R; pc.pinB = 0; pc.margin = (kind === 'over' ? .02 : .015) * K;
     const yTop = O[0][1] + .07 * K, yHem0 = isw117LenY(spec.len, P); rest = new Float32Array(C * R * 3);
     /* a front split leaves a gap at the front (th = pi); otherwise the wrap closes */
-    const gap = spec.split ? .55 : 0; if (gap) { pc.closed = false; }
+    const gap = spec.split ? (spec.split > 1 ? spec.split : .55) : 0; if (gap) { pc.closed = false; }
     const sd = (Number(P.sig) % 97) * .13 + (kind === 'over' ? 5 : 0);
     for (let a = 0; a < C; a++) { const th = gap ? (Math.PI + gap / 2) + (TAU - gap) * a / (C - 1) : a / C * TAU;
       /* the hem is uneven: longer at the back and where the wrap overlaps, a little ragged column to column */
-      const yHem = yHem0 - (.025 * Math.cos(th) + .02 * (isw117H(a + sd) - .5) + .015 * Math.sin(th * 2 + sd)) * K;
+      const yHem = yHem0 - ((spec.ragged ? .034 : .025) * Math.cos(th) + (spec.ragged ? .05 : .02) * (isw117H(a + sd) - .5) + .015 * Math.sin(th * 2 + sd) - (spec.dip || 0) * Math.pow(Math.max(0, -Math.cos(th + (spec.dipAt || 0))), 3) - (spec.slant || 0) * Math.sin(th)) * K;
       for (let r = 0; r < R; r++) { const f = r / (R - 1), y = yTop + (yHem - yTop) * f;
         /* more cloth than body: alternating pleats that deepen toward the hem, so the skirt hangs in folds */
         const pleat = (a % 2 ? 1 : -1) * (.004 + .016 * f) * K * (kind === 'over' ? .8 : 1);
-        const rad = hang(P.core, yTop, y, th, pc.margin + (kind === 'over' ? .006 * K : 0)) + (spec.flare || .04) * K * f * f * .9 + (r === 0 ? 0 : .003 * K + pleat);
+        const rad = hang(P.core, yTop, y, th, (r === 0 && spec.ragged ? .007 * K : pc.margin) + (kind === 'over' ? .006 * K : 0)) + (spec.flare || .04) * K * f * f * .9 + (r === 0 ? 0 : .003 * K + pleat * (r === 1 ? .3 : 1));
         const o = (a * R + r) * 3; rest[o] = Math.sin(th) * rad; rest[o + 1] = y; rest[o + 2] = zc + Math.cos(th) * rad; } }
+  } else if (kind === 'sash') {
+    /* soft leather wound round the waist with a thinner belt over it: rides on the hips, no simulation */
+    const C = 26, R = 5, h = (spec.h || .125) * K, yc = O[0][1] + .085 * K; pc.closed = true; pc.C = C; pc.R = R; pc.pinB = 0; pc.margin = .02 * K; pc.mat = 'hide'; pc.rigid = true; rest = new Float32Array(C * R * 3);
+    for (let a = 0; a < C; a++) { const th = a / C * TAU, dy = .012 * K * Math.sin(th * 1 + Number(P.sig) % 7); for (let r = 0; r < R; r++) { const f = r / (R - 1), y = yc + h * (.5 - f) + dy * (f - .5) * 2, up = Math.max(0, Math.min(1, (y - O[0][1] - .055 * K) / (.085 * K))), rad = isw117RadDir(P.core, y, th) + (.034 - .029 * up) * K + .004 * K * Math.sin(f * Math.PI), o = (a * R + r) * 3; rest[o] = Math.sin(th) * rad; rest[o + 1] = y; rest[o + 2] = zc + Math.cos(th) * rad; } }
   } else if (kind === 'cape') {
     const C = opt.C || 17, R = opt.R || 12, open = spec.open ?? .8, th0 = Math.PI - open / 2; pc.C = C; pc.R = R; pc.pinB = 1; pc.margin = .022 * K;
     const yPin = O[14][1] - .006 * K, yHem = isw117LenY(spec.len, P); rest = new Float32Array(C * R * 3);
     for (let a = 0; a < C; a++) { const th = -th0 + 2 * th0 * a / (C - 1);
-      const yH = yHem - (.03 * Math.cos(th) * (spec.kind === 'shag' ? 1.6 : 1) + .03 * (isw117H(a * 3.1 + 2) - .5)) * K;
+      const yH = yHem - (.03 * Math.cos(th) * (spec.kind === 'shag' ? 1.6 : 1) + (spec.slant ? .055 : .03) * (isw117H(a * 3.1 + 2) - .5) - (spec.slant || 0) * Math.sin(th) + (spec.point || 0) * Math.pow(Math.max(0, Math.cos(th)), 4)) * K;
       for (let r = 0; r < R; r++) { const f = r / (R - 1), drop = Math.pow(f, 1.3), y = yPin + (yH - yPin) * drop;
         const pleat = r > 1 ? (a % 2 ? 1 : -1) * .012 * K * f : 0;
         const rad = r === 0 ? isw117RadDir(P.full, yPin, th) + pc.margin * .9 + .012 * K : hang(P.full, yPin, y, th, pc.margin) + .018 * K * f + pleat;
@@ -296,9 +327,9 @@ function isw117MakePiece(kind, spec, P, opt) {
   if (!rest) return null;
   const N = pc.C * pc.R; pc.N = N; pc.restM = rest;
   /* pinned top row in the pin bone's space */
-  const Ob = O[pc.pinB]; pc.pinL = new Float32Array(pc.C * 3); pc.pinIdx = new Int32Array(pc.C);
-  for (let a = 0; a < pc.C; a++) { const i = a * pc.R; pc.pinIdx[a] = i; pc.pinL[a * 3] = rest[i * 3] - Ob[0]; pc.pinL[a * 3 + 1] = rest[i * 3 + 1] - Ob[1]; pc.pinL[a * 3 + 2] = rest[i * 3 + 2] - Ob[2]; }
-  pc.inv = new Float32Array(N).fill(1); for (let a = 0; a < pc.C; a++) pc.inv[a * pc.R] = 0;
+  const Ob = O[pc.pinB]; const rows = kind === 'skirt' && spec.ragged ? 2 : 1, nP = pc.C * rows; /* the sash binds the top of an islander's skirt: two rows held, so it never bulges over it */ pc.pinL = new Float32Array(nP * 3); pc.pinIdx = new Int32Array(nP);
+  for (let a = 0; a < nP; a++) { const i = (a % pc.C) * pc.R + (a >= pc.C ? 1 : 0); pc.pinIdx[a] = i; pc.pinL[a * 3] = rest[i * 3] - Ob[0]; pc.pinL[a * 3 + 1] = rest[i * 3 + 1] - Ob[1]; pc.pinL[a * 3 + 2] = rest[i * 3 + 2] - Ob[2]; }
+  pc.inv = new Float32Array(N).fill(1); for (let a = 0; a < nP; a++) pc.inv[pc.pinIdx[a]] = 0;
   /* constraints: structure (along and across), shear, and bend (every second particle) */
   const I = [], Rr = [], Kk = [], id = (a, r) => (((a % pc.C) + pc.C) % pc.C) * pc.R + r, d3 = (i, j) => Math.hypot(rest[i * 3] - rest[j * 3], rest[i * 3 + 1] - rest[j * 3 + 1], rest[i * 3 + 2] - rest[j * 3 + 2]);
   const add = (i, j, k) => { I.push(i, j); Rr.push(d3(i, j)); Kk.push(k); };
@@ -337,8 +368,9 @@ function isw117State(dn, look, P, actor) {
     if (L.skirt) { const sk = isw117MakePiece('skirt', L.skirt, P, { C: 24, R: look.kid ? 7 : 11 }); if (sk) pieces.push(sk); }
     if (L.net) { const nt = isw117MakePiece('over', L.net, P, { C: 22, R: look.kid ? 6 : 8, layer: 1 }); if (nt) pieces.push(nt); }
     if (L.over && (!look.kid || L.mix || L.main)) { const ov = isw117MakePiece('over', L.over, P, { C: 22, R: look.kid ? 6 : 8, layer: L.net ? 2 : 1 }); if (ov) pieces.push(ov); }
-    if (L.belt && !look.kid) for (const [th, ln] of [[-2.45, .2], [-2.62, .16]]) { const t = isw117MakePiece('tie', { mat: L.beltMat || 'hide', c0: L.belt, c1: L.beltC1 || L.belt, c2: L.beltC2 || 'ink', len: ln, fringe: .25, tatter: 0 }, P, { th, len: ln, layer: 2 }); if (t) pieces.push(t); }
-    if (L.pouch && !look.kid) { const pu = isw117MakePiece('pouch', { mat: 'hide', c0: 'hide', c1: 'brown', c2: 'ink', c3: 'brown', fringe: 0, tatter: 0, pouch: 1 }, P, { th: 2.2, layer: 2 }); if (pu) pieces.push(pu); }
+    if (L.isl && L.belt && !look.kid) { const s = isw117MakePiece('sash', { mat: 'hide', c0: L.belt, c1: L.thong || 'tan', c2: 'ink', c3: 'dark', h: L.sashH, fringe: 0, tatter: 0, sash: 1 }, P, { layer: 2 }); if (s) pieces.push(s); }
+    if (L.belt && !look.kid) for (const [th, ln] of L.isl ? [[-2.5, .33], [-2.68, .25]] : [[-2.45, .2], [-2.62, .16]]) { const t = isw117MakePiece('tie', { mat: L.beltMat || 'hide', c0: L.isl ? L.thong || 'tan' : L.belt, c1: L.beltC1 || L.belt, c2: L.beltC2 || 'ink', len: ln, fringe: .25, tatter: 0 }, P, { th, len: ln, layer: 2 }); if (t) pieces.push(t); }
+    if (L.pouch && !look.kid) { const pu = isw117MakePiece('pouch', { mat: 'hide', c0: 'hide', c1: 'brown', c2: 'ink', c3: 'brown', fringe: 0, tatter: 0, pouch: 1 }, P, { th: 2.2, layer: 2 }); if (pu) pieces.push(pu); if (L.pouch > 1) { const p2 = isw117MakePiece('pouch', { mat: 'hide', c0: 'tan', c1: 'brown', c2: 'ink', c3: 'brown', fringe: 0, tatter: 0, pouch: 1 }, P, { th: -1.9, layer: 2 }); if (p2) pieces.push(p2); } }
     if (L.shawl && (!look.kid || L.main)) { const sh = isw117MakePiece('shawl', L.shawl, P, { C: 24, R: 6, layer: 3 }); if (sh) pieces.push(sh); }
     if (L.cape && !look.kid) { const cp = isw117MakePiece('cape', L.cape, P, { C: 17, R: ({ waist: 7, hip: 8, thigh: 10, knee: 11, calf: 12 })[L.cape.len] || 11, layer: 4 }); if (cp) pieces.push(cp); }
     const hs = dn.hair && dn.hair.style; if (S.hair117 !== false && !look.kid && ['long', 'wavy'].includes(hs)) {
@@ -427,14 +459,14 @@ function isw117Step(st, B, dt, lod, ent) {
   for (const pc of st.pieces) {
     const N = pc.N, p = pc.p, q = pc.q, pb = pc.pinB, Ob = P.O[pb], rm = pc.restM;
     if (jump || pc.fresh) { for (let i = 0; i < N; i++) { isw117Xf(B, pb * 16, rm[i * 3] - Ob[0], rm[i * 3 + 1] - Ob[1], rm[i * 3 + 2] - Ob[2], pin); p[i * 3] = q[i * 3] = pin[0]; p[i * 3 + 1] = q[i * 3 + 1] = pin[1]; p[i * 3 + 2] = q[i * 3 + 2] = pin[2]; } pc.sideT.fill(0); pc.fresh = false; }
-    if (lod >= 2) { /* far: the rest drape follows the bones, no physics */
+    if (lod >= 2 || pc.rigid) { /* far, or bound to the body: the rest drape follows the bones, no physics */
       for (let i = 0; i < N; i++) { isw117Xf(B, pb * 16, rm[i * 3] - Ob[0], rm[i * 3 + 1] - Ob[1], rm[i * 3 + 2] - Ob[2], pin); p[i * 3] = q[i * 3] = pin[0]; p[i * 3 + 1] = q[i * 3 + 1] = pin[1]; p[i * 3 + 2] = q[i * 3 + 2] = pin[2]; }
       continue; }
     const settle = jump ? (st.init ? 6 : ISW117.settle > 0 ? 16 : 3) : 0, total = steps + settle, damp = pc.damp, kN = .55 * pc.drag, kT = .07 * pc.drag, nrm = pc.nrm, inv = pc.inv;
     for (let s = 0; s < total; s++) {
       const warm = s < settle, hh = warm ? 1 / 60 : h;
       /* pins follow the bone */
-      for (let a = 0; a < pc.C; a++) { const i = pc.pinIdx[a]; isw117Xf(B, pb * 16, pc.pinL[a * 3], pc.pinL[a * 3 + 1], pc.pinL[a * 3 + 2], pin); q[i * 3] = warm ? pin[0] : p[i * 3]; q[i * 3 + 1] = warm ? pin[1] : p[i * 3 + 1]; q[i * 3 + 2] = warm ? pin[2] : p[i * 3 + 2]; p[i * 3] = pin[0]; p[i * 3 + 1] = pin[1]; p[i * 3 + 2] = pin[2]; }
+      for (let a = 0; a < pc.pinIdx.length; a++) { const i = pc.pinIdx[a]; isw117Xf(B, pb * 16, pc.pinL[a * 3], pc.pinL[a * 3 + 1], pc.pinL[a * 3 + 2], pin); q[i * 3] = warm ? pin[0] : p[i * 3]; q[i * 3 + 1] = warm ? pin[1] : p[i * 3 + 1]; q[i * 3 + 2] = warm ? pin[2] : p[i * 3 + 2]; p[i * 3] = pin[0]; p[i * 3 + 1] = pin[1]; p[i * 3 + 2] = pin[2]; }
       /* verlet with gravity and air: drag against the wind relative to the cloth (the face catches the air, the edge slips through) */
       for (let i = 0; i < N; i++) { if (!inv[i]) continue; const o = i * 3;
         const vx = (p[o] - q[o]) * damp, vy = (p[o + 1] - q[o + 1]) * damp, vz = (p[o + 2] - q[o + 2]) * damp;
@@ -461,7 +493,7 @@ function isw117Step(st, B, dt, lod, ent) {
       }
       if (IT === 0) { pushes += isw117Bodies(st, pc, B, sc, hulls, world, ground); pushes += isw117Cells(st, pc, B, sc, hulls); }
     }
-    if (pc.kind !== 'tie' && pc.kind !== 'hair' && pc.kind !== 'pouch' && st.pieces.length > 1) { const H = isw117Hull(pc, st); if (H) { H.m = pc.margin * .5 + .012 * P.K; hulls.push(H); } }
+    if (pc.kind !== 'tie' && pc.kind !== 'hair' && pc.kind !== 'pouch' && !pc.rigid && st.pieces.length > 1) { const H = isw117Hull(pc, st); if (H) { H.m = pc.margin * .5 + .012 * P.K; hulls.push(H); } }
   }
   ISW117.stat.pushes += pushes;
 }
@@ -520,9 +552,12 @@ function isw117Prog() {
   const vs = `attribute vec3 aPos;attribute vec3 aNor;attribute vec2 aUV;attribute vec2 aK;attribute vec3 aT;
 uniform mat4 uVP;uniform vec3 uCam;uniform float uShell;
 varying vec3 vN,vV,vW,vT;varying vec2 vUV;varying float vD,vAO,vK;
-void main(){vec3 p=aPos+aNor*uShell;vW=p;vN=aNor;vT=aT;vV=uCam-p;vD=length(vV);vUV=aUV;vAO=aK.x;vK=aK.y;gl_Position=uVP*vec4(p,1.);}`;
-  const fs = `precision mediump float;
-uniform vec3 uSkyCol,uSunD,uSunC;uniform float uSkyLevel,uAmb,uSunF,uBL,uA,uShade,uSunUp;uniform vec4 uRim;
+void main(){vec3 p=aPos+aNor*uShell;vW=p;vN=aNor;vT=aT;vV=uCam-p;vD=length(vV);vUV=aUV;vAO=aK.x;vK=aK.y;gl_Position=uVP*vec4(p,1.);/* a flat cell of cloth cuts a little into a round hip: it is drawn where it is but wins against what lies up to 16 mm in front */vec4 nz=uVP*vec4(p+vV*(.016/max(vD,.2)),1.);gl_Position.z=nz.z/nz.w*gl_Position.w;}`;
+  /* 24 Dec 2026 (Jessie: "really add as much realism as you can"): the drawn style is gone from the cloth. No ink edges, no hatching.
+     Folds, strands, locks and stitches are heights now: the light finds them (relief from screen derivatives). docs/CLOTHING.md */
+  const der = typeof L116 !== 'undefined' && L116.der;
+  const fs = `${der ? '#extension GL_OES_standard_derivatives : enable\n' : ''}precision highp float;
+uniform vec3 uSkyCol,uSunD,uSunC;uniform float uSkyLevel,uAmb,uSunF,uBL,uA,uShade,uSunUp;uniform vec4 uRim;uniform vec4 uPan,uX2;uniform vec3 uC4;
 uniform vec3 uC0,uC1,uC2,uC3;uniform vec4 uPat,uMat,uHem,uX;uniform vec2 uSz;uniform float uSh;
 varying vec3 vN,vV,vW,vT;varying vec2 vUV;varying float vD,vAO,vK;
 ${FOGF}
@@ -532,6 +567,10 @@ float n11(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h11(i)
 float n21(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
 float ink(float d,float w){return 1.-smoothstep(w*.55,w,abs(d));}
 float zig(float x){return abs(fract(x)-.5)*2.;}
+float fb(vec2 p){return n21(p)*.58+n21(p*2.13+7.)*.28+n21(p*4.4+3.)*.14;}
+/* patches of hide: which patch, how far to its seam, and how far along the seam (metres) */
+vec3 patch21(vec2 p,float s){vec2 g=floor(p/s),f=p/s-g,b1=vec2(0.),b2=vec2(0.);float d1=9.,d2=9.,id=0.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 o=vec2(float(i),float(j));float h=h21(g+o),k=h21(g+o+17.);vec2 q=o+vec2(.15+.7*h,.15+.7*k)-f;float d=dot(q,q);if(d<d1){d2=d1;b2=b1;d1=d;b1=q;id=h;}else if(d<d2){d2=d;b2=q;}}
+ vec2 e=normalize(b2-b1+.0001);return vec3(id,dot(.5*(b1+b2),e)*s,dot(p,vec2(-e.y,e.x)));}
 void main(){
 vec2 uv=vUV;float sd=uMat.w;vec2 m=vec2(uv.x*uSz.x,uv.y*uSz.y);float mat=uMat.x;
 float isHair=step(4.5,mat)*(1.-step(5.5,mat)),isBroc=step(5.5,mat)*(1.-step(6.5,mat)),isNet=step(6.5,mat)*(1.-step(7.5,mat)),isStrip=step(7.5,mat)*(1.-step(8.5,mat)),isBand=step(8.5,mat)*(1.-step(9.5,mat)),isBark=step(9.5,mat)*(1.-step(10.5,mat)),isWool=step(10.5,mat),isFur=step(2.5,mat)*(1.-step(3.5,mat)),isHide=step(1.5,mat)*(1.-step(2.5,mat)),isPalm=step(.5,mat)*(1.-step(1.5,mat)),isPlait=step(3.5,mat)*(1.-step(4.5,mat));
@@ -539,7 +578,7 @@ float isHair=step(4.5,mat)*(1.-step(5.5,mat)),isBroc=step(5.5,mat)*(1.-step(6.5,
 float hj=n11(m.x*7.+sd)*.55+n11(m.x*23.+sd*2.)*.3+n11(m.x*61.+sd*4.)*.15;
 /* torn notches: now and then a deep V where the hem caught on rock */
 float nc=fract(m.x*3.1+sd*.37);float notch=step(.82,h11(floor(m.x*3.1+sd*.37)+sd))*max(0.,1.-abs(nc-.5)*5.);
-float vEnd=1.-uPat.w*(.2+.8*hj)-notch*.09;
+float rag=n11(m.x*2.7+sd*1.9);rag=rag*rag*.75+.25*n11(m.x*11.+sd);float vEnd=1.-uPat.w*(.12+.5*hj+.95*rag)-notch*.07;float H=0.,occ=1.;/* height in metres, and shade kept in folds and gaps */float px=clamp(vD*.0016,.0006,.05);/* about one pixel, in metres */
 if(uv.y>vEnd)discard;
 float fr=uPat.z*(.75+.5*n11(m.x*5.+sd*3.));float vF=vEnd-fr;float strand=0.;
 if(fr>0.&&uv.y>vF){float sN=uHem.y;float k=smoothstep(vF,vEnd,uv.y);float su=m.x*sN+sin(uv.y*uSz.y*40.+m.x*9.+sd)*.22*k+n11(m.x*13.+sd)*.6;float id=floor(su);float fs=fract(su);
@@ -557,9 +596,16 @@ vec2 mw=m+vec2(n21(m*vec2(9.,7.)+sd)-.5,n21(m*vec2(7.,11.)+sd+4.)-.5)*.012;vec3 
 /* sun-bleach on the shoulders and upper skirt, dirt and wear at the hem */
 c=mix(c,c*vec3(1.12,1.08,1.0),(1.-smoothstep(0.,.35,uv.y))*.5*(1.-isHair));
 c=mix(c,c*vec3(.72,.66,.6),smoothstep(.62,1.,uv.y)*uHem.w);c=mix(c,vec3(.26,.2,.14),smoothstep(.8,1.,uv.y)*uHem.w*.35);
-/* rush plait (0): over-under rows; palm (1): strips with a midrib; plait (4): fine diagonal twill */
-if(mat<.5){float row=floor(m.y*55.);float ph=mod(row,2.);float wv=fract(m.x*30.+ph*.5);c*=.93+.09*smoothstep(.1,.5,wv)*smoothstep(.95,.6,wv);c*=1.-.12*ink(fract(m.y*55.)-.5,.14);c*=.96+.08*h21(vec2(floor(m.x*30.+ph*.5),row));c*=.94+.12*n21(vec2(m.x*3.,m.y*40.)+sd);}
-if(isPalm>.5){float sx=m.x*26.;float sf=fract(sx);c*=.88+.16*h11(floor(sx)+sd);c*=1.-.25*ink(sf,.07);c=mix(c,c*1.12,ink(sf-.5,.06)*.5);c*=.95+.05*sin(m.y*150.+floor(sx));}
+/* the folds every hanging cloth falls into: they start at the waist and deepen toward the hem */
+{float wide=mix(.062,.092,isHide+isFur);float wp=n21(vec2(m.x*4.6,m.y*1.6)+sd)*1.5+n21(vec2(m.x*1.7,m.y*3.1)+sd*2.)*.8;float f=sin(6.2832*(m.x/wide+wp));float dp=smoothstep(.0,.45,uv.y)*(1.-isHair)*(1.-uX.w)*(1.-uX2.x);H+=(mat<.5?.0022:.0048)*dp*f;occ*=1.-dp*.34*smoothstep(.1,-1.,f);
+ float cr=fb(vec2(m.x*17.,m.y*24.)+sd);H+=.0016*(cr-.5)*(isHide+isPlait+isFur)*(1.-uX2.x);}
+/* rush (0): a plaited waistband, then loose strands that hang side by side, each its own colour, with dark between them */
+if(mat<.5&&strand<.5){float dt=1.-smoothstep(.0016,.0045,px);
+  if(uv.y<.12){vec2 q=vec2(m.x/.011,m.y/.0085);float co=floor(q.x),sg=mod(co,2.)<.5?1.:-1.,fx=fract(q.x)-.5,fy=fract(q.y+sg*fx*.9)-.5;float hh=sqrt(max(0.,1.-4.*fy*fy))*sqrt(max(0.,1.-3.2*fx*fx));H+=.0016*hh*dt;occ*=mix(.8,.5+.5*hh,dt);c*=.84+.3*h21(vec2(co,floor(q.y+sg*fx*.9)));}
+  else{float su=m.x/.0052+sin(m.y*19.+n11(m.x*40.)*7.)*.35+n11(m.x*31.+sd)*2.;float id=floor(su),fx=fract(su)-.5;float hh=sqrt(max(0.,1.-3.6*fx*fx));float lay=h11(id*1.3+sd);H+=(.0012*hh+.0016*lay)*dt;occ*=mix(.86,(.42+.58*hh)*(.72+.28*lay),dt);
+    c*=mix(1.,.66+.56*h11(id+sd*3.),dt);c=mix(c,uC1,step(.8,h11(id*2.7+sd))*.55*dt);c*=.94+.1*n21(vec2(id,m.y*30.));}}
+/* palm (1): split leaf strips, folded along the rib, some dyed */
+if(isPalm>.5&&strand<.5){float sx=m.x/.021+n21(vec2(m.x*9.,m.y*2.)+sd)*.5;float id=floor(sx),fx=fract(sx)-.5;float dt=1.-smoothstep(.005,.014,px);H+=.0032*(.5-abs(fx))*2.*dt+.0012*h11(id+sd)*dt;occ*=mix(.9,.55+.45*smoothstep(.5,.3,abs(fx)),dt);c*=.74+.42*h11(id+sd);c=mix(c,uC1,step(.62,h11(id*1.9+sd))*.7);c*=.93+.1*n21(vec2(m.x*330.,m.y*9.));}
 if(isBroc>.5){/* brocade: a fine satin weave, then a woven damask of gold flowers and scrolling vines (C1) outlined dark (C2), worn bare at the hem and folds */
   c*=.94+.06*step(.5,fract(m.x*140.+step(.5,fract(m.y*140.))*.5));vec2 q=vec2(m.x/.085,m.y/.11);float row=floor(q.y);q.x+=mod(row,2.)*.5;vec2 cf=fract(q)-.5;vec2 ci=floor(q);
   float r=length(cf*vec2(1.,1.25));float a=atan(cf.y,cf.x);float pet=.2+.07*cos(a*6.)+.025*cos(a*12.+1.);float flower=1.-smoothstep(pet-.015,pet+.01,r);float eye=1.-smoothstep(.04,.06,r);
@@ -586,47 +632,57 @@ if(isBark>.5){c*=.82+.3*n21(vec2(m.x*220.,m.y*14.)+sd);float rib=ink(fract(m.y*3
   float thinP=smoothstep(.72,.86,n21(m*vec2(14.,9.)+sd*2.));c=mix(c,c*1.25,thinP*.6);c=mix(c,uC1*.8,smoothstep(.78,.92,n21(vec2(m.x*40.,m.y*3.)+sd+5.))*.5);}
 /* wool (11): issued coarse undyed wool or linen: an uneven tabby with slubs, grey-brown, dirt and sweat dark in the folds */
 if(isWool>.5){float wv=step(.5,fract(m.x*90.))+step(.5,fract(m.y*90.));c*=.9+.08*mod(wv,2.);c*=.86+.22*n21(vec2(m.x*30.,m.y*240.)+sd);c*=1.-.15*smoothstep(.65,.9,n21(m*vec2(4.,7.)+sd+11.));}
-if(isPlait>.5){float tw=fract((m.x+m.y)*60.)-.5;float tw2=fract((m.x-m.y)*60.)-.5;c*=.92+.08*step(0.,tw*tw2);c*=1.-.08*ink(fract(m.y*30.)-.5,.08);}
-/* goatskin (2): suede grain, sewn panels with running stitch, incised lines and stitched darker leather strips */
-if(isHide>.5){c*=.93+.1*n21(m*vec2(180.,140.));float pn=uHem.z;if(pn>0.){float su=uv.x*pn;float pid=floor(su);c*=.88+.2*h11(pid+sd*3.);float sf=fract(su);
-    float seam=ink(sf,.02)+ink(sf-1.,.02);c*=1.-.3*seam;float st=step(.45,fract(m.y*48.+pid*.3));c=mix(c,uC2*1.25,ink(abs(sf-.035)-.0,.012)*st*.8);c=mix(c,uC2*1.25,ink(abs(sf-.965),.012)*st*.8);}
-  if(uX.x>.5){float ln=fract(m.y*7.+.2*zig(m.x*6.));float inc=ink(ln-.5,.05);c*=1.-.32*inc;c=mix(c,c*1.18,ink(ln-.56,.03)*.6);}
-  if(uX.y>.5){float sy=fract(m.y*3.2-.3);float strip=step(.42,sy)*step(sy,.58);c=mix(c,uC1*.8*(.9+.2*br2),strip);float sl=step(.5,fract(m.x*55.));c=mix(c,uC2*1.3,(ink(sy-.44,.012)+ink(sy-.56,.012))*sl*.8);}}
-/* fur (3): layered tufts with dark crescents beneath, strand streaks */
-if(isFur>.5){vec2 tq=vec2(m.x*22.+n21(m*vec2(4.,9.)+sd)*1.4,m.y*11.+n21(m*vec2(13.,3.)+sd)*.8);float row=floor(tq.y);float tx=fract(tq.x+h11(row+sd)*.5);float ty=fract(tq.y);
-  float lock=abs(tx-.5)*2.;float tuft=1.-smoothstep(.1,.95,lock+(1.-ty)*.3);float crescent=smoothstep(.75,1.,ty)*(1.-lock);
-  c=mix(c*.62,c*1.1,smoothstep(.0,.8,ty)*(.55+.45*tuft));c*=1.-.35*crescent;c*=.8+.34*n21(vec2(m.x*150.,m.y*10.)+sd);
-  c=mix(c,uC1*1.05,smoothstep(.5,.75,n21(m*vec2(5.,3.)+sd))*.55);c=mix(c,uC2,smoothstep(.62,.85,n21(m*vec2(3.,2.)+sd+9.))*.4);}
+if(isPlait>.5){float dt=1.-smoothstep(.0012,.0036,px);vec2 q=vec2(m.x,m.y)/.0066;float rw=floor(q.y);float fx=fract(q.x*.5+rw*.5)-.5,fy=fract(q.y)-.5;float hh=(1.-3.2*fx*fx)*(1.-3.4*fy*fy);H+=.0011*max(0.,hh)*dt;occ*=mix(.92,.62+.38*max(0.,hh),dt);c*=.88+.2*h21(vec2(floor(q.x*.5+rw*.5),rw)+sd)*dt;}
+/* goatskin (2): patches from different goats, the hair left on and rubbed thin, sewn edge over edge with thick plant cord */
+if(isHide>.5){vec2 w=m+vec2(n21(m*9.+sd)-.5,n21(m*9.+sd+5.)-.5)*.05;vec3 pt2=patch21(w+sd*1.7,mix(.27,.2,step(.5,uHem.z)));float dt=1.-smoothstep(.0006,.0022,px);
+  float mk=smoothstep(.42,.6,fb(m*vec2(5.5,4.2)+pt2.x*31.+sd)+(pt2.x-.5)*.34);c=mix(c*(.86+.3*pt2.x),uC1*(.84+.3*br),mk*(1.-uX2.x)*.8);
+  float hr=n21(vec2(m.x*430.+n21(m*31.)*6.,m.y*46.)+sd);H+=.0007*hr*dt;c*=mix(1.,.8+.38*hr,dt*.8);c*=.9+.16*n21(m*vec2(60.,34.)+sd);
+  if(uX2.x<.5&&uX.w<.5){float e=pt2.y,st=1.-smoothstep(.0011,.004,px);H-=.0022*(1.-smoothstep(.0,.0045,e));occ*=1.-.45*(1.-smoothstep(.0,.005,e));c=mix(c,vec3(.6,.49,.35),(1.-smoothstep(.0035,.0075,e))*.5);
+    float s=fract(pt2.z/.017+e*22.)-.5;float sw=(1.-smoothstep(.13,.2,abs(s)))*(1.-smoothstep(.0085,.0105,e));H+=.0024*sw*(1.-9.*s*s)*st;c=mix(c,vec3(.52,.40,.25)*(.8+.3*br2),sw*mix(.55,.95,st));}
+if(uX.y>1.5){float sy=fract(m.y*3.2-.3);float strip=step(.42,sy)*step(sy,.58);c=mix(c,uC1*.8*(.9+.2*br2),strip);float sl=step(.5,fract(m.x*55.));c=mix(c,uC2*1.3,(ink(sy-.44,.012)+ink(sy-.56,.012))*sl*.8);}}
+/* fleece (3): curled locks that hang in rows, dark at the root and pale at the tip */
+if(isFur>.5){float dt=1.-smoothstep(.004,.014,px);vec2 w=m+vec2(fb(m*11.+sd)-.5,fb(m*9.+sd+6.)-.5)*.075;float hh=0.,id=0.,tp=0.;
+  for(int k=0;k<2;k++){float kk=float(k);vec2 q=vec2(w.x*(27.+kk*13.)+kk*.37,w.y*(13.+kk*6.));float cx=floor(q.x);q.y+=h11(cx*1.7+sd+kk*9.)*7.;float cy=floor(q.y);vec2 f=vec2(q.x-cx-.5,q.y-cy);float r=h21(vec2(cx,cy)+sd+kk*5.);f.x+=sin(f.y*5.+r*6.)*.2;float lk=max(0.,1.-3.9*f.x*f.x)*smoothstep(0.,.3,f.y)*(1.-.75*smoothstep(.72,1.,f.y+abs(f.x)*.6));lk*=.75+.35*r;if(lk>hh){hh=lk;id=r;tp=f.y;}}
+  float str=n21(vec2(w.x*260.+id*40.,w.y*30.));H+=(.0075*hh+.0014*str)*dt;occ*=mix(.86,.4+.6*hh,dt);c*=mix(1.,(.66+.42*tp)*(.82+.32*id)*(.8+.34*str),dt);
+  c=mix(c,uC1*1.05,smoothstep(.45,.75,fb(m*vec2(4.,3.)+sd))*.6);c=mix(c,uC2,smoothstep(.6,.85,n21(m*vec2(2.6,1.8)+sd+9.))*.55);}
 /* hair (5): strands, a little grey and sun at the ends */
 if(isHair>.5){c*=.8+.35*n21(vec2(m.x*140.,m.y*6.)+sd);c=mix(c,c*1.25,smoothstep(.6,1.,uv.y)*.25);}
 /* tiers: a lower tier in the second colour with an inked, ragged join */
-if(uHem.x>0.){float tb=uHem.x+(hj-.5)*.05+.012*sin(m.x*21.);float t=smoothstep(tb-.006,tb+.006,uv.y);c=mix(c,uC1*(.86+.22*br),t);c*=1.-.5*ink(uv.y-tb,.012);
-  float knot=step(.5,fract(m.x*9.));c=mix(c,uC2,ink(uv.y-tb-.02,.008)*knot*.6);}
+if(uHem.x>0.){float tb=uHem.x+(hj-.5)*.05+.012*sin(m.x*21.);float t=smoothstep(tb-.006,tb+.006,uv.y);c=mix(c,uC1*(.86+.22*br),t);occ*=1.-.4*ink(uv.y-tb,.02);
+}
+/* a second hide wrapped over the first and tucked in the belt: one colour, a torn edge, and the shade it throws */
+if(uPan.w>.5&&strand<.5){float du=(abs(fract(uv.x-uPan.x+.5)-.5)-uPan.y)*uSz.x;float rg=(fb(vec2(m.y*13.,sd))-.5)*.035;float dv=(uv.y-uPan.z)*uSz.y+(fb(vec2(m.x*15.,sd+4.))-.5)*.06;float ed=max(du+rg,dv);float in1=1.-smoothstep(-.0015,.0015,ed);
+  float hr=n21(vec2(m.x*390.,m.y*41.)+sd);vec3 k=uC4*(.78+.3*fb(m*vec2(14.,9.)+sd+2.)+.14*hr);k=mix(k,vec3(.62,.5,.36),smoothstep(-.012,-.002,ed)*.45);c=mix(c,k,in1);H+=.0045*in1;occ*=1.-(1.-in1)*.5*(1.-smoothstep(.0,.022,ed));}
 /* painted patterns: 1 zigzag bands, 2 diamonds, 3 border band at the hem, 4 vertical zigzag panels (Kellan), 5 strips */
 float pt=uPat.x;vec3 pc=uC2;
-if(pt>.5&&pt<1.5){vec2 m=mw;float yb=m.y/.11;float bi=floor(yb);float f=fract(yb);if(mod(bi,2.)>.5){float z=.5+.26*(zig(m.x/.05)*2.-1.);float l1=ink(f-z+.1,.035),l2=ink(f-z-.1,.035);float fill=step(z-.1,f)*step(f,z+.1);
-    c=mix(c,pc*(.9+.2*br),fill*.85);c=mix(c,pc*.6,max(l1,l2));float dots=ink(length(vec2(fract(m.x/.05)-.5,(f-.15)*.6)),.07)+ink(length(vec2(fract(m.x/.05),f-.85)),.07);c=mix(c,pc,dots*.8);}
-  else{c*=1.-.35*(ink(f-.04,.02)+ink(f-.96,.02));}}
-if(pt>1.5&&pt<2.5){vec2 m=mw;vec2 dq=vec2(m.x/.065,m.y/.08);vec2 df=fract(dq)-.5;float dd=abs(df.x)+abs(df.y);c=mix(c,pc*.85,ink(dd-.38,.05)*.9);c=mix(c,uC1*.9,step(dd,.2)*step(.5,mod(floor(dq.x)+floor(dq.y),2.))*.8);c=mix(c,pc,ink(dd,.07)*.7);}
-if(pt>2.5&&pt<3.5){vec2 m=mw;float b0=.74,b1=.86;float f=(uv.y-b0)/(b1-b0);if(f>0.&&f<1.){float z=.5+.3*(zig(m.x/.06)*2.-1.);c=mix(c,pc*(.9+.2*br),step(abs(f-z),.16)*.85);c*=1.-.4*(ink(f,.06)+ink(f-1.,.06));}}
-if(pt>3.5&&pt<4.5){vec2 m=mw;float xb=m.x/.11;float bi=floor(xb);float f=fract(xb);if(mod(bi,2.)>.5){float z=.5+.24*(zig(m.y/.06)*2.-1.);float fill=step(abs(f-z),.11);c=mix(c,pc*(.9+.2*br),fill*.85);c*=1.-.45*(ink(f-z-.11,.03)+ink(f-z+.11,.03));}else c*=1.-.3*(ink(f-.04,.02)+ink(f-.96,.02));}
+if(pt>.5&&pt<1.5){vec2 m=mw;float worn=.6+.4*smoothstep(.22,.6,fb(m*31.+sd));float yb=m.y/.11;float bi=floor(yb);float f=fract(yb);if(mod(bi,2.)>.5){float z=.5+.26*(zig(m.x/.05)*2.-1.);float fill=smoothstep(.13,.09,abs(f-z));
+    float dots=(1.-smoothstep(.05,.08,length(vec2(fract(m.x/.05)-.5,(f-.15)*.6))))+(1.-smoothstep(.05,.08,length(vec2(fract(m.x/.05)-.5,f-.88))));c=mix(c,pc*(.9+.5*br),clamp(fill+dots,0.,1.)*.86*worn);}
+  else{c=mix(c,uC1,.22*worn);}}
+if(pt>1.5&&pt<2.5){vec2 m=mw;vec2 dq=vec2(m.x/.065,m.y/.08);vec2 df=fract(dq)-.5;float dd=abs(df.x)+abs(df.y);c=mix(c,pc*1.4,ink(dd-.38,.06)*.55);c=mix(c,uC1*.9,step(dd,.2)*step(.5,mod(floor(dq.x)+floor(dq.y),2.))*.5);}
+if(pt>2.5&&pt<3.5){vec2 m=mw;float b0=.74,b1=.86;float f=(uv.y-b0)/(b1-b0);if(f>0.&&f<1.){float z=.5+.3*(zig(m.x/.06)*2.-1.);c=mix(c,pc*(.9+.4*br),smoothstep(.17,.13,abs(f-z))*.8);}}
+if(pt>3.5&&pt<4.5){vec2 m=mw;float xb=m.x/.11;float bi=floor(xb);float f=fract(xb);if(mod(bi,2.)>.5){float z=.5+.24*(zig(m.y/.06)*2.-1.);float fill=step(abs(f-z),.11);c=mix(c,pc*(.9+.4*br),fill*.82*(.6+.4*smoothstep(.22,.6,fb(m*31.+sd))));}}
 if(pt>4.5){float sy=fract(m.y*2.6);c=mix(c,uC1*.82,step(.46,sy)*step(sy,.58));float stc=step(.5,fract(m.x*60.));c=mix(c,pc*1.3,(ink(sy-.46,.01)+ink(sy-.58,.01))*stc*.8);}
 /* mends: a darker patch sewn on with big stitches */
 if(uX.z>.5){vec2 mq=m-vec2(uSz.x*.62,uSz.y*.45);mq+=vec2(n21(m*14.+sd),n21(m*14.+sd+3.))*.02-.01;vec2 a=abs(mq)-vec2(.055+.012*sin(mq.y*40.),.04+.01*sin(mq.x*33.));float box=max(a.x,a.y);if(box<0.){c=mix(c,uC1*.78*(.9+.2*br2),.9);}float edge=ink(box,.008);float st=step(.5,fract((mq.x+mq.y)*40.));c=mix(c,uC2*1.2,edge*st*.9);}
 if(uX.w>.5){float fl=.42+.06*sin(uv.x*6.283);c*=uv.y<fl?1.08:.92;c=mix(c,uC2,ink(uv.y-fl,.025)*.9);c=mix(c,uC2*1.4,ink(uv.y-fl+.06,.012)*step(.5,fract(uv.x*14.))*.8);float tg=ink(length(vec2((uv.x-.5)*uSz.x,(uv.y-fl-.04)*uSz.y)),.009);c=mix(c,vec3(.8,.74,.62),tg);c*=1.-.4*(ink(uv.x,.05)+ink(uv.x-1.,.05));}
 /* frayed fringe: knotted heads, then lighter frayed tips */
 if(strand>.5){c*=.86+.18*fract(strand*7.3);c=mix(c,uC2,ink(uv.y-vF-.01,.01)*.85);c=mix(c,c*1.22,smoothstep(vF+fr*.4,vEnd,uv.y)*.45);}
+if(uX2.y>.5){float hf=smoothstep(.42,.58,uv.x+(fb(m*7.+sd)-.5)*.22);c=mix(c,c*uC1/max(uC0,vec3(.05)),hf);}/* a cape made of two animals */
 /* the inside: fur side in on tamarcos, raw flesh side on hide, the same weave elsewhere */
 if(!gl_FrontFacing&&isHair<.5){c=uC3*(.82+.22*n21(m*vec2(60.,10.)+sd));if(isFur+isHide>.5)c*=.8+.3*n21(vec2(m.x*110.,m.y*12.));}
 /* the top edge: a rolled, stitched collar on capes and a waistband on skirts */
-c*=1.-.35*ink(uv.y-.025,.02)*(1.-isHair);
+occ*=1.-.35*(1.-smoothstep(.0,.05,uv.y))*(1.-isHair);
+if(uX2.x>.5){float a=uv.x*6.2832;float y=uv.y*3.2+.42*sin(a+sd)+.2*sin(a*2.+sd*2.);float wr=fract(y);float cr=fb(vec2(m.x*34.,y*5.)+sd);H+=.0045*sqrt(max(0.,wr*(1.-wr)*4.))+.002*cr;occ*=.5+.5*smoothstep(0.,.22,wr);c*=.8+.34*cr;c=mix(c,c*1.35,smoothstep(.55,.9,wr)*.4);float bt=uv.y-.52-.05*sin(a+sd*3.);float b1=1.-smoothstep(.09,.12,abs(bt));H+=.005*b1*sqrt(max(0.,1.-bt*bt*70.));occ*=1.-.45*(1.-b1)*(1.-smoothstep(.11,.22,abs(bt)));c=mix(c,uC1*(.8+.34*cr),b1);}
 /* ---- light ---- */
-vec3 n=normalize(vN);vec3 V=normalize(vV);if(dot(n,V)<0.)n=-n;vec3 Ld=length(uSunD)>.1?normalize(uSunD):normalize(vec3(.4,.8,-.45));float nl=dot(n,Ld);float key=uShade*uSunUp;
+vec3 n=normalize(vN);vec3 V=normalize(vV);if(dot(n,V)<0.)n=-n;
+/* sash (uX2.x): wraps of soft leather wound round the waist, each lying over the last */
+${der ? `{vec3 sx=dFdx(vW),sy=dFdy(vW),r1=cross(sy,n),r2=cross(n,sx);float dt=dot(sx,r1);vec3 g=(dFdx(H)*r1+dFdy(H)*r2)*sign(dt)/max(abs(dt),1e-9);g*=min(1.,1.3/max(length(g),.0001));n=normalize(n-g*(gl_FrontFacing?1.:.5));}` : ''}
+vec3 Ld=length(uSunD)>.1?normalize(uSunD):normalize(vec3(.4,.8,-.45));float nl=dot(n,Ld);float key=uShade*uSunUp;
 float wrap=mix(.42,.28,isHide);float d=clamp((nl+wrap)/(1.+wrap),0.,1.);
 float s=.46+.54*d*key+.28*(1.-key)*(n.y*.5+.5);vec3 warm=mix(vec3(1.),uSunC,d*key);vec3 hemi=mix(vec3(.80,.74,.66),vec3(1.03,1.03,1.05),n.y*.5+.5);
 vec3 lit=(max(uSkyCol*uSkyLevel*uSunF,vec3(.80,.88,1.)*uAmb)+vec3(1.,.74,.44)*uBL);
 /* folds and contact: where the simulation pressed cloth into the body or bunched it, and under the collar */
-float ao=mix(.58,1.,vAO)*(.86+.14*smoothstep(0.,.12,uv.y));
+float ao=mix(.58,1.,vAO)*occ;
 /* light through thin rush, palm and hair when the sun is behind it */
 float thin=uMat.y;float tr=thin*pow(max(dot(-V,Ld),0.),3.)*(.35+.65*(1.-abs(nl)))*key;
 /* suede and fur catch light at grazing angles; hair has two highlights along the strand */
@@ -639,10 +695,6 @@ vec3 col=c*lit*s*hemi*ao*warm+c*uSunC*tr*1.35*lit+sheen*c*1.6+spec+c*uSunC*back*
 /* firelight on the hem reads warmer and the inside of the cloth glows a little where it is thin */
 col+=c*vec3(1.,.62,.32)*uBL*.25*thin*(1.-max(dot(n,V),0.));
 if(uRim.w>0.){float rr=pow(1.-max(dot(n,V),0.),2.2)*max(dot(n,normalize(uRim.xyz)),0.);col+=c*vec3(1.05,1.,.95)*rr*uRim.w;}
-/* drawn by hand: inked silhouette edges and hatching that thickens into the shade */
-float ed=abs(dot(normalize(vN),V));col*=mix(.55,1.,smoothstep(.04,.3,ed));
-float lum=dot(col,vec3(.3,.59,.11));float hs=smoothstep(.34,.1,lum);float hl=ink(fract((uv.x*uSz.x*38.+uv.y*uSz.y*26.))-.5,.18);float hl2=ink(fract((uv.x*uSz.x*38.-uv.y*uSz.y*26.))-.5,.16);
-col*=1.-.16*hs*hl-.12*smoothstep(.2,.05,lum)*hl2;
 gl_FragColor=vec4(post(col,vD),uA);}`;
   ISW117.prog = mkProg(vs, fs); return ISW117.prog;
 }
@@ -696,9 +748,12 @@ function isw117Uniforms(pr, pc, look, dn, age) {
   if (u.uPat) gl.uniform4f(u.uPat, pat, 0, fringe, tatter);
   const thin = { rush: .75, palm: .85, plait: .55, hide: .18, fur: .3, hair: .6, brocade: .25, net: .9, strip: .5, band: .45, bark: .4, wool: .3 }[pc.mat] || .5, sheen = { hide: .45, fur: .9, hair: .3, rush: .15, palm: .2, plait: .2, brocade: .6, net: .15, strip: .12, band: .14, bark: .2, wool: .1 }[pc.mat] || .2;
   if (u.uMat) gl.uniform4f(u.uMat, mat, thin, sheen, (Number(dn.uid) % 97) * .37 + pc.layer * 3.1);
-  const tier = pc.kind === 'skirt' ? (sp.tier || 0) : 0, strands = pc.kind === 'tie' ? 120 : mat === 3 ? 95 : mat === 7 ? 70 : 85, seams = isCape && pc.mat === 'hide' ? (sp.seams || 6) : 0;
+  const tier = pc.kind === 'skirt' ? (sp.tier || 0) : 0, strands = pc.kind === 'tie' ? 120 : mat === 0 ? 190 : mat === 3 ? 95 : mat === 7 ? 70 : 85, seams = isCape && pc.mat === 'hide' ? (sp.seams || 6) : 0;
   if (u.uHem) gl.uniform4f(u.uHem, tier, strands, seams, look.rag ? 1.6 : pc.kind === 'skirt' || pc.kind === 'over' ? 1 : isCape ? .6 : .2);
   if (u.uX) gl.uniform4f(u.uX, isCape && pc.mat === 'hide' ? 1 : 0, isCape && pc.mat === 'hide' && sp.pat === 'strips' ? 1 : 0, sp.mend || look.rag ? 1 : 0, pc.kind === 'pouch' ? 1 : 0);
+  const pn = sp.panel; if (u.uPan) gl.uniform4f(u.uPan, pn ? pn.at : 0, pn ? pn.w : 0, pn ? pn.len : 0, pn ? 1 : 0);
+  if (pn && u.uC4) { const c4 = isw117Col(pn.c, 'brown'), k = rag ? .6 : 1; gl.uniform3f(u.uC4, c4[0] * k, c4[1] * k, c4[2] * k); }
+  if (u.uX2) gl.uniform4f(u.uX2, sp.sash ? 1 : 0, sp.half ? 1 : 0, 0, 0);
   /* physical size of the piece, so every pattern has the same scale on everyone */
   if (u.uSz) { const K = look.Kk || 1; gl.uniform2f(u.uSz, pc.sizeU || 1, pc.sizeV || .6); }
 }
@@ -720,7 +775,7 @@ function isw118Gather(st, uid, x, z) { const out = st.oth || (st.oth = new Float
 HH.on('drawHumanMesh:after', function (dn, age, ok, eff, x, y, z) { try { isw118Capture(dn, x, z); } catch (_) {} }, { id: 'drawHumanMesh@cloth118-capture', owner: 'claudeB', order: 850000 });
 function isw117Draw(dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
   if (S.cloth117 === false || !L || !L.vp) return;
-  const look0 = isw117LookOf(dn, age); if (!look0) return; const look = opts && opts.pale ? Object.assign({}, look0, { rag: 1 }) : look0;
+  const look0 = isw117LookOf(dn, age); if (!look0) return; const lookW = isw117Warm(dn, look0, Math.hypot(x - camEx, z - camEz), x, z), look = opts && opts.pale ? Object.assign({}, lookW, { rag: 1 }) : lookW;
   const P = ISW117.prof.get(Number(dn.uid)); if (!P) return;
   const st = isw117State(dn, look, P, !!(opts && opts.pose117)); if (!st.pieces.length) return;
   const t0 = performance.now(), now = t0 / 1000, B = HU.bones;
@@ -779,7 +834,7 @@ HH.on('render:before', function () {
 /* capes, skirts and hair throw their shadows into the sun or moon map, through the shadow pass's own caster hook (v117) */
 function isw117Shadow(M) {
   const Q = ISW117.shadowPrev || ISW117.shadowQ; if (!Q || !Q.length || typeof L116 === 'undefined' || !L116.dprog) return; const dp = L116.dprog; gl.useProgram(dp.p); enableAttrs(dp.a.aPos); gl.uniformMatrix4fv(dp.u.uL, false, M);
-  const seen = new Set(); for (const st of Q) { if (seen.has(st)) continue; seen.add(st); for (const pc of st.pieces) { if (!pc.vb || !pc.ib || !gl.isBuffer(pc.vb) || !gl.isBuffer(pc.ib) || pc.kind === 'tie') continue;
+  const seen = new Set(); for (const st of Q) { if (seen.has(st)) continue; seen.add(st); for (const pc of st.pieces) { if (!pc.vb || !pc.ib || !gl.isBuffer(pc.vb) || !gl.isBuffer(pc.ib) || pc.kind === 'tie' || pc.kind === 'sash') continue;
     gl.bindBuffer(gl.ARRAY_BUFFER, pc.vb); gl.vertexAttribPointer(dp.a.aPos, 3, gl.FLOAT, false, 52, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, pc.ib); gl.drawElements(gl.TRIANGLES, pc.ni, gl.UNSIGNED_SHORT, 0); } }
 }
 HH.on('light116:shadow', function (M) { try { isw117Shadow(M); } catch (err) { ISW117.stat.shadowErr = String(err && err.message || err); } }, { id: 'islandwear117-shadow', owner: 'claudeB' });
@@ -802,18 +857,23 @@ function isw117Surface(dn, out, kid, look) {
     wrap: (g, t, y, J, i) => { if (g === 0) { const a = (J.neck[1] - .32) - y, b = y - (J.shL[1] - 2.35); return Math.min(a, b) * .5; } if (g === 2) return (J.neck[1] - .25) - y; if (g === 4) return (.16 - t) * .5; return OUT; },
     shift: (g, t, y, J, i) => { if (g === 0) return Math.min(.3, ((J.neck[1] - .36) - y) * .5); if (g === 1) return .3; if (g === 7) return (.16 - t) * .6; if (g === 4) return L.sleeves ? (.32 - t) * .5 : (.08 - t) * .5; if (g === 2) return (J.neck[1] - .3) - y; return OUT; },
     strap: (g, t, y, J, i) => { if (g !== 0 && g !== 2 && !(g === 4 && t < .07)) return OUT; const [x] = vtx(i); const ax = J.shL[0] * 1.02, ay = J.shL[1] + .2, bx = -J.hpL[0] * 1.15, by = J.hpL[1] + 1.05; const dx = bx - ax, dy = by - ay, l = Math.hypot(dx, dy), d = Math.abs((x - ax) * dy - (y - ay) * dx) / l; return (.42 - d) * .5; },
+    /* 24 Dec: lighter tops. cross: a chest cloth with one end carried over the left shoulder; halter: a deep neck on two straps, bare at the waist */
+    cross: (g, t, y, J, i) => { if (g !== 0 && g !== 2 && !(g === 4 && t < .07)) return OUT; const [x] = vtx(i), s = J.shL[0] < 0 ? -1 : 1, bd = g === 0 ? Math.min((J.shL[1] - .5) - y, y - (J.shL[1] - 2.05)) * .5 : OUT; const ax = s * Math.abs(J.shL[0]) * .8, ay = J.shL[1] + .3, bx = -s * .9, by = J.shL[1] - 1.9, dx = bx - ax, dy = by - ay, l = Math.hypot(dx, dy), d = Math.abs((x - ax) * dy - (y - ay) * dx) / l; return Math.max(bd, y > J.shL[1] - 2 ? (.4 - d) * .5 : OUT); },
+    halter: (g, t, y, J, i) => { if (g !== 0) return OUT; const [x] = vtx(i), ax = Math.abs(x), top = J.shL[1] - .5 + .3 * Math.exp(-(ax - .72) * (ax - .72) / .06) - Math.max(0, ax - 1) * .5; return Math.min(top - y, y - (J.shL[1] - 2.25)) * .5; },
     bare: null }[L.top || 'bare'];
-  if (topF) G.push({ k: 'isl-top', off: .007, hem: .012, col: topC, colorAt: i => { const [x, y, z] = vtx(i); let c = grain(i, topC); const w = Math.sin((y * 6 + x * 4) * 3.1416); if (L.top === 'wrap') c = c.map(v => v * (w > .85 ? .78 : 1)); if (L.top === 'strap') c = c.map(v => v * (Math.abs(Math.sin(y * 9 + x * 9)) > .93 ? .72 : 1)); return c; }, f: topF });
+  /* thin straps on a chest band; a scrap of hide on the shoulder that carries the load */
+  if (L.pad) G.push({ k: 'isl-pad', off: .016, hem: .02, col: col('furD'), colorAt: i => { const [x, y, z] = vtx(i); const n = Math.sin(x * 41 + z * 23) * Math.sin(y * 37) * .5 + .5; return col('furD').map(v => v * (.7 + .7 * n)); }, f: (g, t, y, J, i) => { if (g !== 0 && g !== 4) return OUT; const [x, yy, z] = vtx(i); return .62 - Math.hypot((x - J.shL[0]) * .9, (yy - J.shL[1] - .1) * 1.1, z - (J.shL[2] || 0)) + .07 * Math.sin(x * 13 + z * 17); } });
+  if (topF) G.push({ k: 'isl-top', off: .0095, hem: .012, col: topC, colorAt: i => { const [x, y, z] = vtx(i); let c = grain(i, topC); const w = Math.sin((y * 6 + x * 4) * 3.1416); if (L.top === 'wrap') c = c.map(v => v * (w > .85 ? .78 : 1)); if (L.top === 'strap') c = c.map(v => v * (Math.abs(Math.sin(y * 9 + x * 9)) > .93 ? .72 : 1)); return c; }, f: topF });
   /* wrap tops and shifts: an inked, stitched hem band along the neckline */
-  if (L.top === 'wrap' || L.top === 'shift' || L.top === 'band') G.push({ k: 'isl-trim', off: .0095, hem: 0, col: edge, colorAt: i => grain(i, edge), f: (g, t, y, J) => { if (g !== 0) return OUT; const top = L.top === 'band' ? J.shL[1] - .5 : J.neck[1] - (L.top === 'shift' ? .36 : .32), bot = L.top === 'band' ? J.shL[1] - 2.0 : L.top === 'wrap' ? J.shL[1] - 2.35 : -9; return Math.max(.07 - Math.abs(y - top + .04), bot > -9 ? .07 - Math.abs(y - bot - .04) : -1); } });
+  if (L.top === 'wrap' || L.top === 'shift' || L.top === 'band' || L.top === 'cross') G.push({ k: 'isl-trim', off: .0125, hem: 0, col: edge, colorAt: i => grain(i, edge), f: (g, t, y, J) => { if (g !== 0) return OUT; const bnd = L.top === 'band' || L.top === 'cross', top = bnd ? J.shL[1] - .5 : J.neck[1] - (L.top === 'shift' ? .36 : .32), bot = bnd ? J.shL[1] - 2.0 : L.top === 'wrap' ? J.shL[1] - 2.35 : -9; return Math.max(.07 - Math.abs(y - top + .04), bot > -9 ? .07 - Math.abs(y - bot - .04) : -1); } });
   /* the sash: several wraps of hide or rush at the waist, the wraps drawn crossing */
-  if (L.belt && !kid) { const bc = col(L.belt); G.push({ k: 'isl-sash', off: .013, hem: .006, col: bc, colorAt: i => { const [x, y, z] = vtx(i); const w = Math.sin((y * 9 + x * 3.5 + z * 2) * 3.1416); let c = grain(i, bc).map(v => v * (w > .7 ? .74 : w < -.85 ? 1.12 : 1)); if (L.rope && Math.sin(y * 40 + x * 22) > .6) c = c.map(v => v * .8); return c; },
-      f: (g, t, y, J) => (g === 0 || g === 1) ? .32 - Math.abs(y - (J.hpL[1] + .98)) * 1.15 : OUT }); }
+  if (L.belt && !kid && !(L.isl && S.cloth117 !== false)) { const bc = col(L.belt); /* islanders wear the cloth sash of isw117State */ G.push({ k: 'isl-sash', off: .013, hem: .006, col: bc, colorAt: i => { const [x, y, z] = vtx(i); const w = Math.sin((y * 9 + x * 3.5 + z * 2) * 3.1416); let c = grain(i, bc).map(v => v * (w > .7 ? .74 : w < -.85 ? 1.12 : 1)); if (L.rope && Math.sin(y * 40 + x * 22) > .6) c = c.map(v => v * .8); return c; },
+      f: (g, t, y, J) => (g === 0 || g === 1) ? (L.isl ? .5 : .32) - Math.abs(y - (J.hpL[1] + .98)) * 1.15 : OUT }); }
   /* sandals: a hide sole, a toe thong and ankle ties wound up the shin */
   let fy0 = Infinity, fz1 = -Infinity; try { for (let i = 0; i < MB.n; i++) if (MB.gc[i] === 9) { const y = MB.pos[i * 3 + 1], z = MB.pos[i * 3 + 2]; if (y < fy0) fy0 = y; if (z > fz1) fz1 = z; } } catch (_) {}
   const sol = col('brown'), thong = col('dark');
   if (isFinite(fy0)) G.push({ k: 'isl-sandal', off: .0045, hem: .008, col: sol, colorAt: i => { const [x, y] = vtx(i); return grain(i, y < fy0 + .1 ? sol.map(v => v * .8) : thong); },
-    f: (g, t, y, J, i) => { if (g === 9) { const [x, yy, z] = vtx(i); if (yy < fy0 + .14) return .2; if (Math.abs(z - (fz1 - .5)) < .055 && yy < fy0 + .42) return .06; const ay = J.anL ? J.anL[1] - .12 : fy0 + .7; if (Math.abs(yy - ay) < .06) return .05; const ax = J.anL ? x - J.anL[0] : x; if (Math.abs(Math.abs(ax) * .8 - (yy - fy0 - .15) * .9) < .05 && yy > fy0 + .1 && yy < ay) return .04; return OUT; }
+    f: (g, t, y, J, i) => { if (L.isl) return g === 9 ? (fy0 + .17 - y) * .8 : OUT; if (g === 9) { const [x, yy, z] = vtx(i); if (yy < fy0 + .14) return .2; if (Math.abs(z - (fz1 - .5)) < .055 && yy < fy0 + .42) return .06; const ay = J.anL ? J.anL[1] - .12 : fy0 + .7; if (Math.abs(yy - ay) < .06) return .05; const ax = J.anL ? x - J.anL[0] : x; if (Math.abs(Math.abs(ax) * .8 - (yy - fy0 - .15) * .9) < .05 && yy > fy0 + .1 && yy < ay) return .04; return OUT; }
       if (g === 8 && t > .8) { const [x, yy, z] = vtx(i); const a = Math.atan2(z - (J.anL ? J.anL[2] : 0), x - (J.anL ? J.anL[0] : 0)); const s = Math.sin(yy * 9 + a * 1.0); return Math.abs(s) > .82 ? .06 : OUT; } return OUT; } });
   return G;
 }
@@ -827,7 +887,8 @@ function isw117Details(M, D, dn, age, look) {
   const L = look.L, K = D.H / 1.75, T = D.torso, u = Number(dn.uid) || 3, col = k => isw117Col(k, 'tan'), old = look.age >= 60;
   const prev = HFX; HFX = null;
   try {
-    if (!look.kid) {
+    const laid = L.isl && HMB.on && (HU.res || 1) >= .9; /* isw117Cords lays these on the finished skin */
+    if (!look.kid && !laid) {
       /* the necklace: clay beads, bone plates or shells, strung in a sag, a pendant at the centre */
       const kind = L.beads || 'clay', ny = T * .935, rx = D.shH * .5, rz = D.chD * .66 + (look.fem ? D.bust * .3 : 0), N = old ? 17 : 13;
       for (let j = 0; j < N; j++) { const t = j / (N - 1), a = Math.PI * (1.1 + .8 * t), x = Math.cos(a) * rx, z = Math.sin(a) * rz - .024 * K, y = ny - .034 * K * Math.sin(t * Math.PI);
@@ -839,18 +900,73 @@ function isw117Details(M, D, dn, age, look) {
       if (L.pin) { hEll(M, 1, [D.shH * .32, T * .86, -D.chD - .035 * K - D.bust * .5], [.006 * K, .022 * K, .004 * K], [.86, .8, .66], { seg: 6, ring: 4, rot: .5 }); }
       if (L.knot) { for (let k = 0; k < 3; k++) hEll(M, 1, [(k - 1) * .009 * K, T * .965, -D.chD * .72 - .012 * K], [.006 * K, .005 * K, .005 * K], [.19, .35, .48], { seg: 6, ring: 3 }); }
       if (L.collar) { for (let j = 0; j < 9; j++) { const a = Math.PI * (1.2 + .6 * j / 8); hEll(M, 1, [Math.cos(a) * D.shH * .42, T * .955, Math.sin(a) * D.chD * .6 - .012 * K], [.0035 * K, .0035 * K, .0035 * K], j % 2 ? [.55, .22, .12] : [.9, .86, .78], { seg: 5, ring: 3 }); } }
+    }
+    if (!look.kid) {
       /* the pouch on the sash: a flap, a drawstring and a toggle (tagged so the cloth measure leaves it out) */
       if (L.herbs) { for (let k = 0; k < 4; k++) hEll(M, 0, [-D.waH * .7 + k * .006 * K, -.03 * K - k * .004 * K, -D.waD * .4], [.004 * K, .03 * K, .004 * K], k % 2 ? [.3, .38, .2] : [.38, .42, .24], { seg: 5, ring: 3, rot: .3 - k * .12 }); }
       if (L.scraper) hEll(M, 0, [D.waH * .55, -.02 * K, D.waD * .7], [.02 * K, .04 * K, .006 * K], [.16, .14, .13], { seg: 6, ring: 3, rot: .4 });
       if (L.tally) hEll(M, 0, [-D.waH * .8, -.06 * K, -D.waD * .3], [.006 * K, .07 * K, .006 * K], [.5, .38, .24], { seg: 6, ring: 4 });
       if (L.smoke) { hEll(M, 0, [-D.waH * .82, -.02 * K, -D.waD * .2], [.012 * K, .045 * K, .012 * K], [.36, .4, .26], { seg: 6, ring: 4, rot: .2 }); }
     }
+    /* plaited wrist cuffs of palm cord, on most grown people */
+    if (L.isl && !look.kid) for (const b of [4, 6]) { if (b === 4 && L.cuff || isw117H(u * 3.3 + b) < .3) continue; const R = D.faR * .82 + .005 * K, rg = []; for (let q = 0; q < 7; q++) rg.push({ y: -D.fa * (.93 - q * .022), rx: R * (q % 2 ? 1.05 : .98), rz: R * (q % 2 ? .97 : .9) });
+      hTube(M, b, rg, (i, a) => { const k = Math.sin(a * 9 + (i % 2 ? 1.57 : 0)) * .5 + .5; return [.36, .25, .15].map(v => v * (.62 + .55 * k)); }, { seg: 14, capTop: false }); }
     /* Toma's clay cuff, Tobin's cord, Ivo's door cord, Bram's strap clasp */
     if (L.cuff) { const R = D.faR * .95 + .006 * K; hTube(M, 4, [{ y: -D.fa * .78, rx: R, rz: R * .9 }, { y: -D.fa * .62, rx: R * 1.02, rz: R * .92 }], (i, a) => [.47, .29, .19].map(v => v * (.9 + .1 * Math.sin(a * 7))), { seg: 12, capTop: false }); }
     if (L.cord) hTube(M, 0, [{ y: .045 * K, rx: D.waH + .02 * K, rz: D.waD + .02 * K }, { y: .035 * K, rx: D.waH + .021 * K, rz: D.waD + .021 * K }], (i, a) => Math.sin(a * 22) > 0 ? [.42, .33, .2] : [.3, .23, .14], { seg: 24 });
     try { if (dn.charlabIvo || look.name === 'Ivo Reed') ivo106Cord(M, D); } catch (_) {}
   } finally { HFX = prev; }
 }
+/* 24 Dec 2026: what is thinner than the body mesh (sandal laces, straps, a string of beads) cannot be painted on it without breaking
+   into flecks, so it is laid on the finished skin as real cord. A table of the skin's radius round an axis is read once per build, for
+   the two nearest detail levels only; nothing here runs per frame. */
+function isw117Table(ids, W, ax, lo, hi, nu, na, cy) {
+  const A = ax === 0 ? 1 : 0, B = ax === 2 ? 1 : 2, R = new Float32Array(nu * na), ca = new Float32Array(nu), cb = new Float32Array(nu), n = new Float32Array(nu), bin = v => Math.max(0, Math.min(nu - 1, Math.floor((v - lo) / (hi - lo) * nu)));
+  for (const i of ids) { const u = W[i * 3 + ax]; if (u < lo || u > hi) continue; const k = bin(u); ca[k] += W[i * 3 + A]; cb[k] += W[i * 3 + B]; n[k]++; }
+  for (let k = 0; k < nu; k++) if (n[k]) { ca[k] /= n[k]; cb[k] = cy != null ? cy : cb[k] / n[k]; }
+  for (let q = 0; q < 2; q++) for (let k = 0; k < nu; k++) if (!n[k]) { const j = k && n[k - 1] ? k - 1 : k < nu - 1 && n[k + 1] ? k + 1 : -1; if (j >= 0) { ca[k] = ca[j]; cb[k] = cb[j]; n[k] = .5; } }
+  for (const i of ids) { const u = W[i * 3 + ax]; if (u < lo || u > hi) continue; const k = bin(u), da = W[i * 3 + A] - ca[k], db = W[i * 3 + B] - cb[k], a = Math.floor(((Math.atan2(db, da) / 6.28318531 + 1) % 1) * na) % na; R[k * na + a] = Math.max(R[k * na + a], Math.hypot(da, db)); }
+  for (let q = 0; q < na; q++) for (let k = 0; k < nu; k++) for (let a = 0; a < na; a++) if (!R[k * na + a]) { const l = R[k * na + (a + na - 1) % na], m = R[k * na + (a + 1) % na]; if (l || m) R[k * na + a] = l && m ? (l + m) / 2 : (l || m) * .999; }
+  /* the point on the skin at u along the axis and angle a round it, lifted off by up; [x,y,z, nx,ny,nz] */
+  return (u, a, up) => { const fu = Math.max(0, Math.min(nu - 1.001, (u - lo) / (hi - lo) * nu - .5)), k = Math.floor(fu), f = fu - k, k1 = Math.min(nu - 1, k + 1), fa = (((a / 6.28318531) % 1 + 1) % 1) * na - .5, a0 = (Math.floor(fa) + na) % na, g = fa - Math.floor(fa), a1 = (a0 + 1) % na;
+    const rr = (R[k * na + a0] * (1 - g) + R[k * na + a1] * g) * (1 - f) + (R[k1 * na + a0] * (1 - g) + R[k1 * na + a1] * g) * f + up, c = Math.cos(a), s = Math.sin(a), o = [0, 0, 0, 0, 0, 0]; o[ax] = u; o[A] = ca[k] * (1 - f) + ca[k1] * f + c * rr; o[B] = cb[k] * (1 - f) + cb[k1] * f + s * rr; o[3 + A] = c; o[3 + B] = s; return o; };
+}
+/* a flat cord along a path of skin points: two faces with a ridge, so it catches light like a twisted thong */
+function isw117Cord(M, b, O, path, w, h, col) {
+  const L = [], C = [], E = []; for (let i = 0; i < path.length; i++) { const p = path[i], q0 = path[Math.max(0, i - 1)], q1 = path[Math.min(path.length - 1, i + 1)], tx = q1[0] - q0[0], ty = q1[1] - q0[1], tz = q1[2] - q0[2]; let sx = ty * p[5] - tz * p[4], sy = tz * p[3] - tx * p[5], sz = tx * p[4] - ty * p[3]; const l = Math.hypot(sx, sy, sz) || 1; sx /= l; sy /= l; sz /= l;
+    const x = p[0] - O[b][0], y = p[1] - O[b][1], z = p[2] - O[b][2]; L.push([x - sx * w, y - sy * w, z - sz * w]); E.push([x + sx * w, y + sy * w, z + sz * w]); C.push([x + p[3] * h, y + p[4] * h, z + p[5] * h, p[3], p[4], p[5], sx, sy, sz]); }
+  for (let i = 0; i + 1 < path.length; i++) { const a = C[i], c = C[i + 1], k = .82 + .3 * (i % 2), cc = col.map(v => v * k), dk = col.map(v => v * .5), nl = q => [q[3] * .75 - q[6] * .65, q[4] * .75 - q[7] * .65, q[5] * .75 - q[8] * .65], nr = q => [q[3] * .75 + q[6] * .65, q[4] * .75 + q[7] * .65, q[5] * .75 + q[8] * .65], a3 = [a[0], a[1], a[2]], c3 = [c[0], c[1], c[2]];
+    hQuad(M, b, [L[i], a3, c3, L[i + 1]], [nl(a), nl(a), nl(c), nl(c)], [dk, cc, cc, dk]); hQuad(M, b, [a3, E[i], E[i + 1], c3], [nr(a), nr(a), nr(c), nr(c)], [cc, dk, dk, cc]); }
+}
+function isw117Cords(M, D, dn, age, look) {
+  const F = HMB.surf, L = look.L; if (!F || F.lod > 1 || !L.isl) return; const { W, O, S, s } = F, J = S.J, K = D.H / 1.75, gc = MB.gc, n = MB.n, near = F.lod === 0, u = Number(dn.uid) || 3, prev = HFX; HFX = null;
+  try {
+    const leg = [[], []], foot = [[], []], up = []; const yN = (J.neck[1] - S.foot) * s;
+    for (let i = 0; i < n; i++) { const g = gc[i], x = W[i * 3], y = W[i * 3 + 1]; if (g === 8) leg[x < 0 ? 0 : 1].push(i); else if (g === 9) foot[x < 0 ? 0 : 1].push(i); else if ((g === 0 || g === 2) && y > yN - .3 * K && y < yN + .05 * K) up.push(i); }
+    /* sandals: a strap across the toes, one over the instep, then one long lace crossed up the ankle and tied off */
+    const lace = isw117Col(L.lace || 'brown', 'brown').map(v => v * .8), H = isw117H(u * 5.1) * .06;
+    if (!look.kid || look.age > 5) for (const q of [0, 1]) { const b = q ? 10 : 8; if (!leg[q].length || !foot[q].length) continue; let y0 = 9, z0 = 9, z1 = -9; for (const i of foot[q]) { y0 = Math.min(y0, W[i * 3 + 1]); z0 = Math.min(z0, W[i * 3 + 2]); z1 = Math.max(z1, W[i * 3 + 2]); }
+      const FT = isw117Table(foot[q], W, 2, z0, z1, 12, 20, y0 + .012 * K), N = near ? 10 : 6, fl = z1 - z0; /* the toes point to -z */
+      for (const [at, tilt] of [[.2, .03], [.5, .06], [.56, -.06]]) { const pa = []; for (let i = 0; i <= N; i++) { const a = Math.PI * (.02 + .96 * i / N); pa.push(FT(z0 + fl * (at + tilt * (i / N - .5) * 2), a, .0016 * K)); } isw117Cord(M, b, O, pa, .0052 * K, .0034 * K, lace); }
+      const LT = isw117Table(leg[q], W, 1, y0 + .06 * K, y0 + .3 * K, 14, 18), top = y0 + (.2 + H) * K, m = near ? 26 : 14;
+      for (const d of [1, -1]) { const pa = []; for (let i = 0; i <= m; i++) { const f = i / m; pa.push(LT(y0 + .085 * K + (top - y0 - .085 * K) * f, -Math.PI / 2 + d * f * Math.PI * 3, .0016 * K)); } isw117Cord(M, b, O, pa, .0036 * K, .003 * K, lace); }
+      const pa = []; for (let i = 0; i <= (near ? 14 : 8); i++) pa.push(LT(top, i / (near ? 14 : 8) * Math.PI * 2, .002 * K)); isw117Cord(M, b, O, pa, .0042 * K, .0036 * K, lace); }
+    /* the two thin straps that hold a chest band up */
+    if ((L.straps && L.top === 'band' || L.top === 'halter') && !look.kid) for (const d of [-1, 1]) { const x0 = d * .078 * K, ids = []; for (let i = 0; i < n; i++) if (gc[i] === 0 && Math.abs(W[i * 3] - x0) < .022 * K && W[i * 3 + 1] > yN - .32 * K) ids.push(i); if (ids.length < 8) continue; const yb = (J.shL[1] - (L.top === 'halter' ? .42 : .62) - S.foot) * s, T = isw117Table(ids, W, 0, x0 - .022 * K, x0 + .022 * K, 1, 26, null), pa = [], N = near ? 22 : 12; let on = 0;
+        for (let i = 0; i <= N * 2; i++) { const p = T(x0, -i / (N * 2) * Math.PI * 2, .002 * K); p[0] = x0; if (p[1] > yb) { pa.push(p); on = 1; } }
+        if (on) { pa.sort((a, b) => Math.atan2(a[1] - yb + .02, a[2]) - Math.atan2(b[1] - yb + .02, b[2])); isw117Cord(M, 1, O, pa, .006 * K, .003 * K, isw117Col(L.topEdge || 'dark', 'dark').map(v => v * 1.25)); } }
+    /* round the neck: the cord lies on the skin (or on the shift), the beads ride on it; a worked piece hangs at the throat */
+    if (!look.kid && up.length > 40) { const T = isw117Table(up, W, 1, yN - .3 * K, yN + .05 * K, 16, 28), kind = L.beads || 'clay', old = look.age >= 60, lift = L.top === 'shift' ? .012 * K : .0035 * K, half = 2.1, y0 = yN - .012 * K, sag = (.085 + isw117H(u * 2.3) * .035) * K, N = near ? 34 : 20, at = (f, l) => { const q = (f - .5) * 2, y = y0 - sag * (1 - Math.pow(Math.abs(q), 1.7)); return T(y, -Math.PI / 2 + q * half, l); };
+      const pa = []; for (let i = 0; i <= N; i++) pa.push(at(i / N, lift * .5)); isw117Cord(M, 1, O, pa, .0016 * K, .0018 * K, [.2, .14, .09]);
+      const bead = (p, r, c, o) => hEll(M, 1, [p[0] - O[1][0], p[1] - O[1][1], p[2] - O[1][2]], r.map(v => v * K), c, o || { seg: near ? 7 : 5, ring: 3 }), nb = old ? 23 : 17;
+      for (let j = 0; j < nb; j++) { const f = .2 + .6 * j / (nb - 1), p = at(f, lift), w = isw117H(j * 3.7 + u); if (kind === 'bone' && j % 2) bead(p, [.0036, .0105, .0036], [.8 + w * .08, .75 + w * .06, .62]); else if (kind === 'shell' && j % 3 === 1) bead(p, [.0075, .0062, .0036], [.86, .82, .74 + w * .06]); else bead(p, [.0044 + w * .0012, .0046, .0044], j % 4 === 0 ? [.5, .22, .12] : kind === 'clay' ? [.42 + w * .08, .27, .18] : [.72, .67 + w * .05, .56]); }
+      const c = at(.5, lift + .001 * K); c[1] -= .013 * K; bead(c, [.0075, .014, .0042], [.34, .21, .12], { seg: 8, ring: 4 });
+      if (L.knot) for (let k = 0; k < 3; k++) bead(at(.43 + k * .022, lift + .002 * K), [.006, .0052, .005], [.17, .31, .43]);
+      if (L.collar) for (let j = 0; j < 11; j++) bead(T(y0 - .004 * K - .016 * K * Math.sin(Math.PI * j / 10), -Math.PI / 2 + (j / 10 - .5) * 2.4, lift), [.0036, .0036, .0036], j % 2 ? [.52, .21, .12] : [.84, .8, .72], { seg: 5, ring: 3 });
+      if (L.pin) { const x0 = (J.shL[0] < 0 ? 1 : -1) * D.shH * .55, z = T(yN - .1 * K, Math.atan2(-1, x0 / (D.chD + .001)), .018 * K); hEll(M, 1, [z[0] - O[1][0], z[1] - O[1][1], z[2] - O[1][2]], [.0055 * K, .026 * K, .0045 * K], [.82, .76, .62], { seg: 6, ring: 4, rot: .7 }); } }
+  } catch (e) { ISW117.stat.cordErr = String(e && e.stack || e).slice(0, 400); } finally { HFX = prev; }
+}
+{ const old = mhbBuild; mhbBuild = function (M, D, dn, age) { const r = old.apply(this, arguments); if (r) { let look = null; try { look = isw117LookOf(dn, age); } catch (_) {} if (look && look.L && look.L.isl) isw117Cords(M, D, dn, age, look); } return r; }; }
 /* replace the v105 hide tunic, wrapped skirt tube and box tamarco for anyone the new dress covers */
 /* hosted, not wrapped: a gate skips the old piece when the new dress covers the person, a filter swaps the surface garments */
 originalLook105 = HH.host('originalLook105', originalLook105, 'originalLook105#islandwear117');
