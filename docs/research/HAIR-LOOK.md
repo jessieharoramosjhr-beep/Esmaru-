@@ -57,7 +57,7 @@ or punishment, or (later) what Castilians do to islanders they baptize or enslav
 | Who | Hair | From |
 | --- | --- | --- |
 | Lisuna | Long, close to the top of the head, parted, down both sides of her face and over her shoulders | brief, Jessie's picture |
-| Ralena (Mira Vale), old, keeper | White, parted, swept back over the tops of the ears under a woven band, wound low in a loose knot with strands come down | [J] "supposed to be old, give her white hair"; the band from the cast file; the knot from her memory board |
+| Ralena (Mira Vale), 50, looks old, keeper | White, no parting, slicked straight back flat to the head, bound low at the back with a dark woven band, one thick braid down her back. Style: `slick braid` | [J] "supposed to be old, give her white hair"; [J] "keep her hairstyle like similar to how it was before … slick back and in the braid. I really like that"; the band from the cast file. The parted waves in a loose knot she had for a few hours stay in the set as `wound knot` |
 | Asha, 32, keeper | Two braids | cast; [G] worn in front |
 | Willa, 74, keeper | Long white braid pinned with the shawl pin | cast |
 | Lina, 81, healer | Cropped white | cast |
@@ -65,3 +65,24 @@ or punishment, or (later) what Castilians do to islanders they baptize or enslav
 | Ivo, 32 | Close-cropped | cast |
 | Oren, 32 | Short, with a beard | cast; [G] short hair |
 | Amara, 32 | Long and loose, with a hearth clasp | cast |
+
+## The set of hairstyles
+
+Jessie, 24 Dec 2026: "Keep multiple hairstyles though, so that it could be reused with different characters." And: "save any
+hairstyle, like, even if I don't end up using it, save it, because what if I wanna reuse it?", also on Lisuna.
+
+Every style is one file in `tools/hair/styles/` and is grown on whichever head it is given, so any style fits anyone. What they are
+made of (locks, single hairs, braids, knots, the soft hairline) is in `tools/hair/groom.py`. `HAIR` in a person's own file
+(`tools/people/cast/<name>.py`) says which style they wear, on which hairline, in which colours. **Never delete a style file.**
+
+| Style | What it is | Worn by |
+|---|---|---|
+| `slick-braid` | Combed flat straight back, a woven band, one thick braid down the spine | Ralena |
+| `wound-knot` | Middle parting, swept back over the ears under a rush band, loose low knot, strands come loose at the brow | Ralena at thirty-two, in her memory of the raid |
+| `two-braids` | Parted, a braid over each shoulder | Asha |
+| `tied-back` | Pulled back in a tied knot, with or without a beard | Oren |
+| `short-curls` | Short, wind-rough curls | Dara |
+| `cropped` | Close crop | Ivo |
+
+To try a style on someone: `python tools/hair/people.py <bodies> <out> <heads> asha-wren="slick braid"`. To make it theirs, change
+`HAIR` in their file, then repaint the scalp and pack (tools/people/README.md).

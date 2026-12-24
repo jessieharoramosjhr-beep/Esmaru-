@@ -5,19 +5,14 @@ Lashes and brow hairs are grown on Lisuna's head, where the lids and brows are k
 the bit of skin it stands in, turned the way that skin is turned on this face.
   MESHOPT=<folder of meshoptimizer> python tools/people/pack.py <lisuna.npz> <template.npz> <folder of persons> <dumps> <grooms> <slug>...
                                                                                                      (numpy, scipy, Pillow, bpy; node)"""
-import base64, subprocess, tempfile, os, sys
+import base64, hashlib, subprocess, tempfile, os, sys
 ME = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ME); sys.path.insert(0, os.path.join(ME, '..', 'leads'))
 from export import *
 from scipy.spatial import cKDTree
 OUT_ = os.path.normpath(ME + '/../../game/characters/people') + '/'
 # the eyes: outer and inner colour of the iris; lash and brow colour (linear light); sex for the sculpted hands
-LOOK = {
-    'mira-vale': dict(sex='f', iris=[[.0175, .0092, .0050], [.0520, .0225, .0088]], tones=[.030, .024, .019, .520, .445, .340]),
-    'asha-wren': dict(sex='f', iris=[[.0160, .0082, .0046], [.0460, .0195, .0080]], tones=[.0070, .0050, .0042, .0165, .0108, .0082]),        # brown, warm
-    'dara-wren': dict(sex='f', iris=[[.0105, .0062, .0042], [.0270, .0125, .0062]], tones=[.0075, .0054, .0045, .0160, .0106, .0080]),        # near-black
-    'oren-clay': dict(sex='m', iris=[[.0155, .0082, .0047], [.0430, .0190, .0080]], tones=[.0070, .0050, .0041, .0150, .0096, .0070]),        # brown
-    'ivo-reed': dict(sex='m', iris=[[.0095, .0060, .0043], [.0230, .0112, .0060]], tones=[.0065, .0048, .0042, .0140, .0094, .0075]),         # near-black
-}
+from cast import CAST
+LOOK = {k: p.LOOK for k, p in CAST.items()}      # each person's own: cast/<name>.py
 
 
 def carried(hairs, lash, t, z):
@@ -37,7 +32,7 @@ def carried(hairs, lash, t, z):
     return out, lash
 
 
-def under_clothes(z, J, deep=.0035, most=.014):
+def under_clothes(z, J, deep=.0035, most=.028):
     """skin that clothes cover is drawn in a few millimetres, and further where it would stand out through them: the game's clothes were cut to
     another body. The edge of what is covered stays where it is, so neck, wrists and shins keep their shape"""
     v = np.frombuffer(base64.b64decode(J['v']), '<f4').reshape(-1, 16).astype(float); O = np.array([o[:3] for o in J['O']], float); b0, b2, w2, mat = np.floor(v[:, 9] + .02).astype(int), np.round(v[:, 10]).astype(int), v[:, 11], np.round(v[:, 12]).astype(int) % 32
@@ -75,8 +70,11 @@ def person(L, t, folder, dumps, grooms, slug, brow=260):
     r = lambda v: [round(float(x), 5) for x in v]; look = LOOK[slug]; q = np.argmin(((t['hP'] - [[-.032, 1.499, .056]]) ** 2).sum(1)); q2 = np.argmin(((t['hP'] - [[-.014, 1.441, .070]]) ** 2).sum(1)); K = float(z['skull'][3]) / .982; gr = skin_tone(pics)
     js = dict(version=1, who=slug, origins=[r(o) for o in O[:26]], blocks=blocks, head=head, n=int(I.size), farHead=int(la.size), far=int(la.size + lb.size), eyes=[r(np.r_[e[:3] * G, e[3]]) for e in z['eyes']], eyeIndices=int(EI.size), fine=dict(indices=int(HI.size), lash=nl, hairs=count), morph=[round(s, 6) for s in sc], fineMorph=[round(s, 6) for s in hs],
               hands=dict(sex=look['sex'], wr=wr, ring=ring, sk=[round(float(v), 3) for v in np.mean(ring, (0, 1))]), dims={k: round(float(v), 4) for k, v in J['D'].items() if isinstance(v, (int, float))}, iris=look['iris'], tones=look['tones'], eyeM=r([*(z['P'][q] * G), .043 * K]), lipM=r([*(z['P'][q2] * G), .018 * K]), tone=gr)
-    os.makedirs(OUT_, exist_ok=True); open(f'{OUT_}{slug}.bin', 'wb').write(data); json.dump(js, open(f'{OUT_}{slug}.json', 'w'), separators=(',', ':')); print(slug, 'points', len(V), 'triangles', I.size // 3, 'fine hairs', count, len(data) // 1024, 'KB')
+    os.makedirs(OUT_, exist_ok=True)
     for nm, src, k in (('skin', 'skin.png', 91), ('bend', 'skin-n.png', 92), ('body', 'body.png', 88)): im = Image.open(pics + src).convert('RGB').resize((1024, 1024), Image.LANCZOS); im.save(f'{OUT_}{slug}-{nm}.jpg', quality=k, subsampling=0, optimize=True); print(' ', nm, os.path.getsize(f'{OUT_}{slug}-{nm}.jpg') // 1024, 'KB', end='')
+    # a returning player keeps pictures by address (sw.js), so a changed picture gets a new one: the page asks for <name>.jpg?v=<pics>
+    js['pics'] = hashlib.sha1(b''.join(open(f'{OUT_}{slug}-{nm}.jpg', 'rb').read() for nm in ('skin', 'bend', 'body'))).hexdigest()[:8]
+    open(f'{OUT_}{slug}.bin', 'wb').write(data); json.dump(js, open(f'{OUT_}{slug}.json', 'w'), separators=(',', ':')); print(slug, 'points', len(V), 'triangles', I.size // 3, 'fine hairs', count, len(data) // 1024, 'KB')
     print()
 
 

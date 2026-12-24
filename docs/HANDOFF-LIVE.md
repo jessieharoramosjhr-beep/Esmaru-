@@ -63,7 +63,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   How a person is made: `tools/people/README.md`. Why each looks as they do: `docs/research/PEOPLE-LOOK.md`.
 - Ralena is old, with white hair and brows (Jessie: "Ralena is supposed to be old, give her white hair"). Her card in `game/story/cast.json` said
   "middle-aged, greying" and is corrected; its age still says 50, the age Jessie recorded her at. In her memory of the raid she is
-  thirty-two and dark, and keeps the game's older body there until she has a young model.
+  thirty-two and dark, with a model of her own (`ralena-young`): the same bones, dark brows, dark hair in the loose knot of Jessie's memory board.
 - Before making or changing anyone: read their row in "The fifteen" (Reference Art Brief) and their card in `cast.json`, and check the
   finished model against both (Jessie: "look at the character briefs so you don't make mistakes like this again").
 - They load during the opening film. If they are late, the supper stays dark a moment longer (nine seconds at most), so nobody
@@ -73,19 +73,23 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - Light on skin: past the light of a lit cheek on Jessie's own sheet, more light adds much less (`lsSkin`), so a low sun at the supper table
   no longer turns brown faces pale. Check any new light with `tests/people-look.cjs supper` and look at the first picture.
 - Next, in this order (nothing below is started unless it says so):
-  1. Polish on these six: the pale speck at the corner of the mouth, bodies a little more orange than faces, Dara's angular curls, the
-     ends of Oren's beard, a pale streak on his forearm; a young, dark-haired Ralena for her memory of the raid.
-  2. The rest of her people, one push each: Aulinai and Oswin, then Amara, Willa, Lina, Kellan, Soren, Bram, Toma, Nessa, Tobin.
-  3. Clothes: real goatskin, rush and plait on the garments of `docs/CLOTHING.md` (tiles started in the session's own files, not in the
-     game), and tops, sashes, sandals and beads that fit each body instead of floating.
+  1. Clothes (Jessie: "work on the clothes first and then finish the rest of her people", "make the clothes for the people that are
+     unfinished first"): shared pieces that fit any body, in real goatskin, rush and plait (`docs/CLOTHING.md`; `tools/cloth/tiles.py`
+     makes the tiles, nothing in the game uses them yet). Order: Aulinai, Oswin, Amara, Willa, Lina, Kellan, Soren, Bram, Toma, Nessa,
+     Tobin, then the five who have new models, then the villagers.
+  2. The rest of her people's models, in that same order, one push each. Jessie, later the same day: "do all of this work at the same time".
+  3. Polish on these six: the pale speck at the corner of the mouth, bodies a little more orange than faces, Dara's angular curls, the
+     ends of Oren's beard, a pale streak on his forearm.
   4. Mateo: his hair and cap, then the same skin and light as these.
 - Seen, not looked into: (a) in the first seconds of the supper on a slow machine, house walls and a crate can show as raw blocks while the
   world loads; (b) `tests/story.cjs` on the merged build stopped passing at "dry, stationary start": on that island the founder slides 1.4 m
   down a steep bank (grade .70) at the canoe; the rest of that run was not finished; (c) `tests/smooth-frame.cjs` gives "NaN" at its lazy
   shadow step because the page takes longer than the test's 20 seconds here, so that step is unproven, not failed; (d) Hesa and Tavi stand
   in Lisuna's village in settlers' gowns before any ship; (e) the ravine fight on uneven islands (seed 847347741).
-- Jessie's sheet shows Ralena's hair long and loose and Asha's in loose waves. The memory board and the cast list give Ralena a low knot
-  under a woven band and Asha two braids, and that is what was built. Ask which they want.
+- Ralena's hair is settled: white, slicked straight back into one long braid (Jessie: "slick back and in the braid. I really like that").
+  Hairstyles are a set anyone can wear, one file each in `tools/hair/styles/`. Jessie: "save any hairstyle, like, even if I don't end up using it", also for Lisuna. Never delete one.
+- Everyone with a model has one file of their own, `tools/people/cast/<name>.py`: face, skin, eyes, hair.
+- Still to ask Jessie: Asha in two braids (cast list, as built) or loose waves (sheet)? Oren's "mended coat always on": he is drawn bare-chested.
 
 ## The Keilan are brown, and differ from each other, 24 Dec: BUILT
 - Branch `claude/quirky-shannon-679xsr`, pushed to `main` when done. Jessie: "Make sure none of these people look white. They're

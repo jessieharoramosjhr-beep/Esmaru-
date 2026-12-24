@@ -47,36 +47,8 @@ def align(V, R, idx):
     a, c = V[idx].mean(0), R[idx].mean(0); s = np.sqrt(((R[idx] - c) ** 2).sum() / ((V[idx] - a) ** 2).sum()); return (V - a) * s + c
 
 
-E = 'caucasian'; A = 'african'; S = 'asian'
-# Each person: eth, sex, age, own features (weights of the base's own shapes), and "of": a share of Lisuna's head for her mother.
-FACES = {
-    # Keeper of names, 50: Jessie's board: long oval face, high broad cheekbones, straight nose with a soft tip, heavy straight brows,
-    # deep-set eyes, full lower lip, firm chin. Thirty years on: hollower cheeks, heavier lids, lines from nose to mouth. Her daughter's
-    # face first: broad cheeks, a soft nose with real width at the wings, full lips.
-    # Jessie, 24 Dec 2026: "Ralena is supposed to be old": the shape is that of a woman of seventy, with her daughter's bones under it.
-    'mira-vale': dict(eth={E: .50, A: .50}, sex=.04, age=70, of=.60, own={
-        'head/head-oval': .20, 'cheek/*cheek-bones-incr': .65, 'cheek/*cheek-volume-decr': .16, 'cheek/*cheek-inner-decr': .15, 'chin/chin-prominent-incr': .10, 'chin/chin-height-incr': .06, 'chin/chin-width-decr': .10,
-        'eyes/*eye-eyefold-down': .46, 'eyes/*eye-bag-incr': .40, 'eyes/*eye-scale-incr': .22, 'eyes/*eye-corner2-down': .06, 'mouth/mouth-laugh-lines-in': .55, 'mouth/mouth-upperlip-volume-incr': .08, 'mouth/mouth-lowerlip-volume-incr': .20, 'mouth/mouth-angles-up': .22, 'mouth/mouth-scale-horiz-incr': .08,
-        'nose/nose-scale-vert-incr': .08, 'nose/nose-width3-incr': .10, 'nose/nose-point-width-incr': .12}),
-    # "Medium height, strong singer's chest, hair in two braids": a round open face that is always near a smile: full cheeks, wide full mouth,
-    # wide-set eyes, a short broad nose.
-    'asha-wren': dict(eth={E: .50, A: .50}, sex=.0, age=30, own={
-        'head/head-round': .22, 'head/head-oval': .15, 'cheek/*cheek-volume-incr': .10, 'cheek/*cheek-bones-incr': .55, 'cheek/*cheek-trans-up': .25, 'mouth/mouth-scale-horiz-incr': .22, 'mouth/mouth-upperlip-volume-incr': .05, 'mouth/mouth-lowerlip-volume-incr': .12,
-        'mouth/mouth-dimples-in': .45, 'mouth/mouth-angles-up': .55, 'nose/nose-scale-vert-decr': .10, 'nose/nose-point-up': .12, 'eyes/*eye-scale-incr': .60, 'eyes/*eye-trans-out': .12, 'eyes/*eye-corner2-up': .20, 'chin/chin-width-decr': .38, 'chin/chin-prominent-incr': .15}),
-    # "Wiry, short hair, sea-roughened skin, always looking at the water": a long narrow face, all bone: high cheekbones over hollows, a long nose with
-    # a bump, a straight thin mouth, eyes narrowed by glare.
-    'dara-wren': dict(eth={E: .50, A: .50}, sex=.14, age=37, own={
-        'head/head-rectangular': .22, 'head/head-diamond': .30, 'head/head-fat-decr': .35, 'cheek/*cheek-volume-decr': .55, 'cheek/*cheek-bones-incr': .55, 'cheek/*cheek-inner-decr': .35, 'nose/nose-scale-vert-incr': .22, 'nose/nose-hump-incr': .26, 'nose/nose-width2-decr': .10,
-        'mouth/mouth-scale-horiz-incr': .14, 'mouth/mouth-upperlip-volume-decr': .06, 'mouth/mouth-laugh-lines-in': .22, 'eyes/*eye-height2-decr': .35, 'eyes/*eye-eyefold-down': .30, 'eyes/*eye-corner2-down': .15, 'chin/chin-prominent-incr': .22, 'chin/chin-bones-incr': .25, 'chin/chin-width-decr': .12}),
-    # "Big, soft-spoken, heavy shoulders, beard": a broad square head on a thick neck, a wide soft nose, heavy brow, and kind eyes that turn down outside.
-    'oren-clay': dict(eth={E: .46, A: .54}, sex=1., age=36, own={
-        'head/head-square': .28, 'head/head-fat-incr': .22, 'head/head-scale-horiz-incr': .12, 'cheek/*cheek-volume-incr': .25, 'nose/nose-scale-horiz-incr': .08, 'nose/nose-width2-incr': .12, 'nose/nose-point-width-incr': .20, 'nose/nose-point-down': .10, 'nose/nose-volume-incr': .25, 'eyes/*eye-corner2-down': .45, 'eyes/*eye-bag-incr': .20,
-        'eyes/*eye-eyefold-down': .25, 'eyebrows/eyebrows-trans-forward': .30, 'mouth/mouth-lowerlip-volume-incr': .25, 'mouth/mouth-scale-horiz-incr': .10, 'chin/chin-width-incr': .25, 'neck/measure-neck-circ-incr': .20}),
-    # "Lean fighter's build, close-cropped hair, a healed split lip": a hard wedge of a face, cheekbones, a nose that has been broken, narrow steady eyes.
-    'ivo-reed': dict(eth={E: .50, A: .50}, sex=1., age=31, own={
-        'head/head-invertedtriangular': .22, 'head/head-fat-decr': .30, 'cheek/*cheek-bones-incr': .50, 'cheek/*cheek-volume-decr': .50, 'cheek/*cheek-inner-decr': .30, 'nose/nose-hump-incr': .35, 'nose/nose-width1-incr': .20, 'nose/nose-scale-vert-incr': .10, 'eyes/*eye-height2-decr': .28, 'eyes/*eye-eyefold-angle-down': .20, 'eyes/*eye-corner2-up': .18,
-        'eyebrows/eyebrows-trans-down': .25, 'eyebrows/eyebrows-trans-forward': .20, 'mouth/mouth-upperlip-volume-incr': .10, 'mouth/mouth-lowerlip-volume-incr': .15, 'chin/chin-bones-incr': .30, 'chin/chin-prominent-incr': .18, 'chin/chin-jaw-drop-incr': .15}),
-}
+from cast import CAST
+FACES = {k: p.FACE for k, p in CAST.items()}      # each person's own file: cast/<name>.py. eth, sex, age, own features (weights of the base's own shapes), and "of": a share of Lisuna's head
 
 
 def make(b, who):

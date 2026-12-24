@@ -13,13 +13,13 @@
 const PEOPLEHAIR16 = (() => {
   const S16 = STRAND16, api = { on: true, err: null, draws: 0, bare: 0, last: null }, FAR = 42;
   /* everyone with a head of hair of their own */
-  const OWN = new Set(['mira-vale', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed']);
+  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed']);
   const slugs = new Map(), state = new WeakMap(), wear = new Map();
   /* the name a person goes by in the cast: 'mira-vale' for Ralena. Looked up once a person */
   function slug(dn) {
     let s = slugs.get(dn.uid); if (s && s.id === dn.castId) return s.slug; let n = '';
     if (dn.castId && String(dn.castId).startsWith('orig.')) n = String(dn.castId).slice(5); else try { n = (originalWearName(dn) || '').toLowerCase().replace(/[^a-z]+/g, '-'); } catch (_) {}
-    if (n === 'mira-vale' && dn.hhOriginalAge < 45) n = ''; /* Ralena is old and white-haired now (Jessie, 24 Dec 2026); in her memory of the raid (055zzzl) she is young and dark */
+    if (n === 'mira-vale' && dn.hhOriginalAge < 45) n = 'ralena-young'; /* Ralena is old and white-haired now (Jessie, 24 Dec 2026); in her memory of the raid (055zzzl) she is thirty-two and dark: a model of her own */
     if (slugs.size > 400) slugs.clear(); slugs.set(dn.uid, { id: dn.castId, slug: n }); return n;
   }
   /* the head of hair a person wears, or null: not for the leads (their own modules), nor for the pale, who are drawn as they are */

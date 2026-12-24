@@ -34,6 +34,7 @@
 | [tools/briefs/update-2026-12-24-new-faces.json](../../../tools/briefs/update-2026-12-24-new-faces.json) | 4618 |
 | [tools/briefs/update-2026-12-24-photorealism.json](../../../tools/briefs/update-2026-12-24-photorealism.json) | 7164 |
 | [tools/briefs/update-2026-12-24-plants.json](../../../tools/briefs/update-2026-12-24-plants.json) | 10960 |
+| [tools/briefs/update-2026-12-24-ralena-braid.json](../../../tools/briefs/update-2026-12-24-ralena-braid.json) | 2213 |
 | [tools/briefs/update-2026-12-24-the-caves.json](../../../tools/briefs/update-2026-12-24-the-caves.json) | 3904 |
 | [tools/briefs/update-2026-12-24a.json](../../../tools/briefs/update-2026-12-24a.json) | 3197 |
 | [tools/briefs/update-2026-12-24b.json](../../../tools/briefs/update-2026-12-24b.json) | 3491 |

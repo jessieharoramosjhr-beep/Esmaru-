@@ -34,7 +34,7 @@
 | [source/main/026-talking-to-people-v104.js](../../../source/main/026-talking-to-people-v104.js) | 73295 |
 | [source/main/027-ko-v105-knockouts-and-grudges.js](../../../source/main/027-ko-v105-knockouts-and-grudges.js) | 113205 |
 | [source/main/028-hygiene-v108-prompts-and-the-clean-readout.js](../../../source/main/028-hygiene-v108-prompts-and-the-clean-readout.js) | 268445 |
-| [source/main/029-city-law-v112.js](../../../source/main/029-city-law-v112.js) | 184540 |
+| [source/main/029-city-law-v112.js](../../../source/main/029-city-law-v112.js) | 184572 |
 | [source/main/030-buildbook-v113.js](../../../source/main/030-buildbook-v113.js) | 311175 |
 | [source/main/031-narrative-v116.js](../../../source/main/031-narrative-v116.js) | 198189 |
 | [source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js](../../../source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js) | 152098 |
@@ -190,10 +190,10 @@
 | [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 30665 |
 | [source/main/055zzz6z-hair-strands.js](../../../source/main/055zzz6z-hair-strands.js) | 19907 |
 | [source/main/055zzz6za-strand-hair.js](../../../source/main/055zzz6za-strand-hair.js) | 16671 |
-| [source/main/055zzz6zb-people-hair.js](../../../source/main/055zzz6zb-people-hair.js) | 7738 |
+| [source/main/055zzz6zb-people-hair.js](../../../source/main/055zzz6zb-people-hair.js) | 7791 |
 | [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 24999 |
 | [source/main/055zzz7a-lead-skin.js](../../../source/main/055zzz7a-lead-skin.js) | 23397 |
-| [source/main/055zzz7b-people.js](../../../source/main/055zzz7b-people.js) | 14189 |
+| [source/main/055zzz7b-people.js](../../../source/main/055zzz7b-people.js) | 14570 |
 | [source/main/055zzz8-lisuna-home.js](../../../source/main/055zzz8-lisuna-home.js) | 6151 |
 | [source/main/055zzz9-lisuna-voice.js](../../../source/main/055zzz9-lisuna-voice.js) | 8270 |
 | [source/main/055zzzA-title-camera.js](../../../source/main/055zzzA-title-camera.js) | 6645 |
@@ -280,4 +280,4 @@
 | [source/main/055zzzzzl-crags.js](../../../source/main/055zzzzzl-crags.js) | 19358 |
 | [source/main/055zzzzzm-falling-leaves.js](../../../source/main/055zzzzzm-falling-leaves.js) | 5435 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 119101 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 119206 |
