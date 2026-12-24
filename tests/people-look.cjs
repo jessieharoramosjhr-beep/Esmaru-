@@ -4,7 +4,8 @@
 // lab: each of them close, turned and whole, in qa/people-look/lab.jpg. Their own model is what is drawn, nothing throws, their skin is
 //   brown on face, arm and hand, and no two are the same; far off, dead for days, or with the models switched off, the person the game
 //   always built is drawn instead, so nobody is ever missing.
-// supper: Lisuna's birthday on the virtual Xbox pad. Everyone at the table is there from the first picture she sees; shots in qa/people-look.
+// supper: Lisuna's birthday on the virtual Xbox pad. Everyone at the table is there from the first picture she sees, and so is the place:
+//   the dark lifts only when no ground near her is still raw blocks (supper-0.jpg is the first thing she sees); shots in qa/people-look.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright'),pad=require('./xbox-pad.cjs');
 const ROOT=path.resolve(process.env.GAME||path.join(__dirname,'../game')),OUT=path.join(__dirname,'../qa/people-look');fs.mkdirSync(OUT,{recursive:true});
@@ -59,6 +60,8 @@ async function atSupper(browser){
   await page.waitForFunction(()=>!document.querySelector('#boot110')&&document.querySelector('#newCampaign70')?.innerText.includes('The Story'),null,{timeout:150000});
   assert.ok(await pad.choose(page,'The Story','#screen'));await page.waitForSelector('#secondKnock');await pad.press(page,pad.A,95);await page.waitForSelector('#screen [data-own16]');assert.ok(await pad.choose(page,'^No','#screen'));
   await page.waitForSelector('#table16',{state:'attached',timeout:150000});await page.waitForFunction(()=>window.__fix111&&__fix111.ev('PEOPLE16.ready()'),null,{timeout:90000});
+  await page.waitForFunction(()=>!document.querySelector('#arriving16'),null,{timeout:60000});const first=await ev('PEOPLE16.first');console.log('  when the dark lifted:',JSON.stringify(first));
+  ok(first&&first.pictures>=1&&first.raw===0,'the houses and the ground were finished before she could see them');await page.screenshot({path:path.join(OUT,'supper-0.jpg'),type:'jpeg',quality:88,timeout:120000});
   for(const [t,name] of [[12,'supper-1'],[95,'supper-2'],[200,'supper-3']]){await ev(`HH.birthday16.advanceTo(${t})`);await page.waitForTimeout(2600);await page.screenshot({path:path.join(OUT,name+'.jpg'),type:'jpeg',quality:88,timeout:120000})}
   const s=await ev(`({seen:window.__seen,held:PEOPLE16.held||0,err:${ERR}})`);console.log('  drawn with their own model, and without:',JSON.stringify(s.seen),'dark for',s.held,'frames');
   ok(['mira-vale','asha-wren','dara-wren','ivo-reed'].every(k=>s.seen[k]&&s.seen[k][0]>0),'her mother, Asha, Dara and Ivo sit at the table with faces of their own');

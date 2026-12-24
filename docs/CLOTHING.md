@@ -148,6 +148,8 @@ own body). It stays. The number of islanders simulated in full at once is limite
 - **Gap:** no source was found for a law making islanders wear Castilian clothes. That baptized or enslaved islanders are put into them
   is the Art Brief's own story rule.
 
+**How hide, rush and plait look and hang,** seams, shoes and what stays unknown: `docs/research/CLOTH-MATERIALS.md` (24 Dec 2026).
+
 **How it was made:**
 
 - **[S]** The tamarco was sewn from goat or sheep hide worked as soft as chamois, with goat gut or thongs, using bone awls;

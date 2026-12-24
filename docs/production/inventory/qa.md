@@ -299,7 +299,7 @@
 | [qa/lisuna-cinema/open-watch.png](../../../qa/lisuna-cinema/open-watch.png) | 468555 |
 | [qa/lisuna-cinema/quiet-card.png](../../../qa/lisuna-cinema/quiet-card.png) | 472878 |
 | [qa/lisuna-cinema/quiet-morning.png](../../../qa/lisuna-cinema/quiet-morning.png) | 497005 |
-| [qa/lisuna-cinema/skip-back.png](../../../qa/lisuna-cinema/skip-back.png) | 717594 |
+| [qa/lisuna-cinema/skip-back.png](../../../qa/lisuna-cinema/skip-back.png) | 847286 |
 | [qa/lisuna-cinema/sway-blown.png](../../../qa/lisuna-cinema/sway-blown.png) | 1027705 |
 | [qa/lisuna-cinema/sway-rush.png](../../../qa/lisuna-cinema/sway-rush.png) | 944839 |
 | [qa/lisuna-cinema/voices-after.png](../../../qa/lisuna-cinema/voices-after.png) | 657607 |
@@ -376,9 +376,10 @@
 | [qa/people-look/lab.jpg](../../../qa/people-look/lab.jpg) | 380724 |
 | [qa/people-look/ralena-braid.jpg](../../../qa/people-look/ralena-braid.jpg) | 73064 |
 | [qa/people-look/ralena-young.jpg](../../../qa/people-look/ralena-young.jpg) | 168405 |
-| [qa/people-look/supper-1.jpg](../../../qa/people-look/supper-1.jpg) | 155699 |
-| [qa/people-look/supper-2.jpg](../../../qa/people-look/supper-2.jpg) | 146369 |
-| [qa/people-look/supper-3.jpg](../../../qa/people-look/supper-3.jpg) | 130219 |
+| [qa/people-look/supper-0.jpg](../../../qa/people-look/supper-0.jpg) | 157361 |
+| [qa/people-look/supper-1.jpg](../../../qa/people-look/supper-1.jpg) | 147182 |
+| [qa/people-look/supper-2.jpg](../../../qa/people-look/supper-2.jpg) | 142617 |
+| [qa/people-look/supper-3.jpg](../../../qa/people-look/supper-3.jpg) | 128012 |
 | [qa/plants/berry-bush.jpg](../../../qa/plants/berry-bush.jpg) | 301909 |
 | [qa/plants/black-beach.jpg](../../../qa/plants/black-beach.jpg) | 196010 |
 | [qa/plants/dragon-trees.jpg](../../../qa/plants/dragon-trees.jpg) | 285198 |

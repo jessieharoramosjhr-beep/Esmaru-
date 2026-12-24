@@ -24,7 +24,7 @@ docs/CAVES-PLAN.md,docs,17664,b74a39b05873f6f96ad45105cb48214318b1c0ad
 docs/CAVES.md,docs,6704,a59136bc45818ccf1fbfe793fa2be4346831b95d
 docs/CINEMATIC-EMOTION.md,docs,27524,1963383aa96509f707108383df69c6b8e4fdb184
 docs/CLIFFS.md,docs,4164,b6e662e8eddc85288f9efd14fce34b8ae3c6c6aa
-docs/CLOTHING.md,docs,16726,c92b6bc0cdc04819a52f7ebbefed3795c8cdaea4
+docs/CLOTHING.md,docs,16858,3955fff8cbf42948d2073d78757798cb018456e3
 docs/CONTROLLER-FOLLOWUP.md,docs,3925,a28440c08217d6424e76aff33f46e2b6e28a19af
 docs/CONTROLLER.md,docs,11640,33e04a0248c143b30643041f5d7bc7ddcf6b93be
 docs/COOKING.md,docs,9348,cacf8341b0892e8b691e7e8c58e7a84ad75bc4e0
@@ -35,7 +35,7 @@ docs/ENCOUNTER-MOTION.md,docs,4050,c22808474c83910916f1566cce4978c51ed356cc
 docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-BODY.md,docs,7370,bef9ea0098f7c1029e0392c371d920979bcdd12c
 docs/FIRST-ENCOUNTER.md,docs,16551,004a741ca75b98cc73fd0327c7e443ad8c1042ae
-docs/HANDOFF-LIVE.md,docs,113346,c567fdfb48c9ffd028ac9ca2e1c737fea9176cfe
+docs/HANDOFF-LIVE.md,docs,115491,d5044112f96dfdc32b450602693b8501b2572220
 docs/HANDS.md,docs,4701,09fbd7bcf3f9cbb74152b0da741c5d5c6dab171c
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
@@ -160,6 +160,7 @@ docs/production/testing.md,docs/production,10671,e28e3f244afe6372edf5587411d3fbc
 docs/production/world.md,docs/production,3114,1615243a3895557c36ecaf73c53e7ce6abc17e09
 docs/reference/Esmaru-Canary-Islands-Plant-Reference.pdf,docs/reference,141718,00c685dafc5a857a66edb9f830b60feb2a3b2547
 docs/reference/trade-ui-codex.png,docs/reference,3729248,e8e9e20883feb66b184d761295cca954d9f0b713
+docs/research/CLOTH-MATERIALS.md,docs/research,5525,2c5a9b0464899fb28636a1ea8a3e69f107bd371a
 docs/research/HAIR-LOOK.md,docs/research,7125,00b290cf4e4e1eaa3e483907e7bdc2c06c63c08e
 docs/research/HAIR-MOTION.md,docs/research,7283,1d24a52bc8df2311f0602ab9e3fc1708ce6e829b
 docs/research/PEOPLE-LOOK.md,docs/research,10784,650f368b2fb32578611a795334c4d929716e6bb3
@@ -869,7 +870,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,11949932,9e88aec25870853c019f1fdc02e964daa2aa20ca
+game/hollow-hearth.js,game,11950332,c5305b44e5647c22e9051065ad9f2458b9a43af9
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1237,7 +1238,7 @@ qa/lisuna-cinema/open-stone.png,qa,784102,b15eec5ceb82f6cb781aa35ade636b5ae40ff9
 qa/lisuna-cinema/open-watch.png,qa,468555,1cd265d945b2c4fab9ce3b96760bd8ac08cbf7c7
 qa/lisuna-cinema/quiet-card.png,qa,472878,cc7c46c94ed8583c53661679d274ba22850bd6d4
 qa/lisuna-cinema/quiet-morning.png,qa,497005,2a3a8f95446c16b5131592c29ae578bf3df4acbb
-qa/lisuna-cinema/skip-back.png,qa,717594,c7073de2e0da19d5aca77f7c21e7a5b513a321d2
+qa/lisuna-cinema/skip-back.png,qa,847286,63420904be3003602f30323e7f4afb0411a1c267
 qa/lisuna-cinema/sway-blown.png,qa,1027705,d5e6acd92e5a00671cae0da6c282088e258c93d6
 qa/lisuna-cinema/sway-rush.png,qa,944839,6bf68cf82340c2c2b11a142e15b0f3f7cecc7bbb
 qa/lisuna-cinema/voices-after.png,qa,657607,56e3347c8071024e1304a96d81ce33b704497388
@@ -1314,9 +1315,10 @@ qa/pale-bodies/2-after-nights.png,qa,1362214,f5d66eabe98c052ce3cba680cc325c21883
 qa/people-look/lab.jpg,qa,380724,c594995cc06987e2a0f7f93c663697d817f41c44
 qa/people-look/ralena-braid.jpg,qa,73064,374697268a1c3a13aa190dd0c6111337cf288630
 qa/people-look/ralena-young.jpg,qa,168405,ad684841b963ebf4e2e3df4e0745104bb227646c
-qa/people-look/supper-1.jpg,qa,155699,4db7efbb7e33ab9cd86d9aa861eaca4a6d5572c2
-qa/people-look/supper-2.jpg,qa,146369,b5eaaacfc91c7526d4f2a38991f0f034e7d7d81d
-qa/people-look/supper-3.jpg,qa,130219,15361e93b5d240c469fd8e100cd121ab2c7f6348
+qa/people-look/supper-0.jpg,qa,157361,e37b243bdb90bcd633bd68e5f5b58bda5bb21406
+qa/people-look/supper-1.jpg,qa,147182,c3d44ad00d7e5287b9ac2420bbc00ed12b2f8627
+qa/people-look/supper-2.jpg,qa,142617,ad49647c07ecf222185c71d2252fa777a0ce22c8
+qa/people-look/supper-3.jpg,qa,128012,37609b69287c82c4c6c8085742e91cdc027a615e
 qa/plants/berry-bush.jpg,qa,301909,ac249b907f4ab6865fb159f307dba0daea67e9d7
 qa/plants/black-beach.jpg,qa,196010,ea7c97efa04aff9a2eeedb3991e8f39edb4184b5
 qa/plants/dragon-trees.jpg,qa,285198,5bc13f5b3aa627fb94454b1a16eb962e4f6f9aaf
@@ -1668,7 +1670,7 @@ source/main/055zzz6za-strand-hair.js,source/main,16671,ba8781b024a6cca5685a0aeee
 source/main/055zzz6zb-people-hair.js,source/main,7791,51555b49942b70bc1d2941bd0a422b3080bb841f
 source/main/055zzz7-lisuna-body.js,source/main,24999,129e505c4f691e6a185c090a086e53469f86c9cf
 source/main/055zzz7a-lead-skin.js,source/main,23940,b94bf0b05d126ab32b6adfbd07b432bf065422f1
-source/main/055zzz7b-people.js,source/main,14570,1f69a799137aa8d7c73b1cc6c7e729638640934f
+source/main/055zzz7b-people.js,source/main,15629,0cf2147e919c2f77bebfade9dd497e7505da77ba
 source/main/055zzz8-lisuna-home.js,source/main,6151,c106f7853a70f55d7a4944ec25240c07ecc6df88
 source/main/055zzz9-lisuna-voice.js,source/main,8270,1e65faf453f1fa0551379adecc56ed36ee3833e1
 source/main/055zzzA-title-camera.js,source/main,6645,6fe03f415ab0428c52ebd77805c6d29e361c658d
@@ -1755,7 +1757,7 @@ source/main/055zzzzzk-cave-mouths.js,source/main,22759,a39b5c27c9a785982ab2db0dc
 source/main/055zzzzzl-crags.js,source/main,19358,20437cdaa399cbf9eb0a8949f7ea61a7d3009ff4
 source/main/055zzzzzm-falling-leaves.js,source/main,5435,43fadbde8d3d3e2b753f67b64363bd0b2814333d
 source/main/056-close-and-service-worker.js,source/main,1176,03b7836807b9ba8234001f2c1dd604fafbb1dbe0
-source/main/INDEX.md,source/main,119206,b3de63d3a20ccf7372f19af19e0c0eae2e8fbe68
+source/main/INDEX.md,source/main,119301,2195f0b377f357a0d4b250a03d18f5df5be88964
 source/models/craft/shepherd-pole.glb,source/models,4269908,03095c0b2ea4c6cf3531f8e5b9c970258376e656
 source/neighbourhood-stories.js,source,7641,45c19f35ac162149b3a17f49a7a223f733d09175
 source/plant-life.js,source,25880,7f8da1abf1607c8b484f07d8ee80322c8f18bdad
@@ -1871,7 +1873,7 @@ tests/pale-household.cjs,tests,1010,18bb2cc7b05ec6da7040f3d4a28b1dd5f08ada76
 tests/pale-performance.cjs,tests,27164,1039024da55289783cec874381cd9701157da353
 tests/pale-voice.cjs,tests,16575,83dd63feee1056a5865f6bbf0f65292f0809e139
 tests/paths-check.cjs,tests,10227,d80faef1816b91003601bb21fbc451332df2eeff
-tests/people-look.cjs,tests,10205,93680b0a55e531b8cdbc21d82e0a2f8a7c881469
+tests/people-look.cjs,tests,10747,0f3aa0979dac9530a06d20ae12e3c1e3adf3492b
 tests/pet-rigs.cjs,tests,1326,a78dd36e92ea42367ff9a9b5d3cfdaaf204c20e9
 tests/plant-life.cjs,tests,7467,2f2871aa8a0d9ed8e863ddefd9f8f27aa0e77390
 tests/plant-voice.cjs,tests,2618,0206720a8752a160c5d81287a4e2803514b83db6

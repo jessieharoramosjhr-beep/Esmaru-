@@ -65,20 +65,29 @@ const PEOPLE16 = (() => {
     if (!wanted() || coming || [...CAST, ...LATER].every(n => here(n) && api.sets.get(n).keep)) return coming || Promise.resolve();
     return coming = (async () => { for (const n of [...CAST, ...LATER]) { const e = get(n); e.keep = true; if (typeof STRAND16 !== 'undefined' && STRAND16.on()) STRAND16.set(n); await e.wait; await frame(); } })().catch(x => { api.err = String(x && x.message || x); }).then(() => { coming = null; });
   };
+  /* And the place itself. When a scene opens, the ground round it is still being put together, nearest piece first, a few thousandths of a
+     second a picture: raw blocks showed in the house walls, and at supper a crate stood where Ralena sits. So the first pictures are drawn
+     behind the dark, where a pause for building is not seen, and it lifts once nothing within 44 metres is waiting: after three pictures,
+     or 2.6 seconds on a slow machine. Her family may already be talking: voices in the dark, then the table. */
+  let painted = 0;
+  const raw = () => { let n = 0; for (const i of dirtyChunks) { const c = chunks[i]; if (c && Math.hypot((c.cx + .5) * CH - camEx, (c.cz + .5) * CH - camEz) < 44) n++; } return n; };
   function hold(chapter, root) {
-    const go = chapter.frame, dark = document.createElement('div'), until = performance.now() + 9000; dark.id = 'arriving16'; dark.style.cssText = 'position:absolute;inset:0;z-index:4;background:#050403;pointer-events:none;transition:opacity .9s'; root.appendChild(dark); api.held = 0;
-    chapter.frame = function () { if (!api.ready() && performance.now() < until) { api.held++; return; } chapter.frame = go; dark.style.opacity = 0; setTimeout(() => dark.remove(), 1000); return go.apply(this, arguments); }; return chapter;
+    const go = chapter.frame, dark = document.createElement('div'), until = performance.now() + 9000; let from = -1, late = 0; dark.id = 'arriving16'; dark.style.cssText = 'position:absolute;inset:0;z-index:4;background:#050403;pointer-events:none;transition:opacity .9s'; root.appendChild(dark); api.held = 0;
+    chapter.frame = function () { const now = performance.now(); if (!api.ready() && now < until) { api.held++; return; } if (from < 0) { from = painted; late = now + 2600; }
+      const n = painted - from; while (n && raw() && performance.now() - now < 2500) if (!processDirty(1)) break;
+      if ((n >= 3 || n && now > late) && !raw() || now > late + 6000) { api.first = { pictures: n, raw: raw() }; chapter.frame = go; dark.style.opacity = 0; setTimeout(() => dark.remove(), 1000); }
+      return go.apply(this, arguments); }; return chapter;
   }
   if (typeof HH !== 'undefined' && HH.firstNight && HH.firstNight.play) {
     const stage0 = HH.firstNight.stage, play0 = HH.firstNight.play;
     HH.firstNight.stage = function () { api.preload(); return stage0.apply(this, arguments); };
     HH.firstNight.play = function (root, next) {
       api.preload(); const c = play0.call(this, root, function () { for (const e of api.sets.values()) e.keep = false; return next.apply(this, arguments); });
-      return c && c.frame && !api.ready() ? hold(c, root) : c;
+      return c && c.frame ? hold(c, root) : c;
     };
   }
   HH.on('render:before', function () {
-    const now = performance.now(); if (now - swept < 9000) return; swept = now;
+    painted++; const now = performance.now(); if (now - swept < 9000) return; swept = now;
     for (const e of api.sets.values()) if (e.state === 1 && !e.keep && now - e.used > 120000) free(e);
   }, { id: 'render@people16', owner: 'claudeB', order: 7, stage: 'render#light116' });
   /* PEOPLEHAIR16 (055zzz6zb) asks before each person is drawn: undefined, they have no model; null, not this time; or the model.
