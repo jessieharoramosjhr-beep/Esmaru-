@@ -30,7 +30,8 @@
 const SAFE16 = (() => {
   'use strict';
 
-  const ST = { err: null, turning: 0, taught: 0, from: 0, d: 0, t: 0 };
+  /* hersAt/hersWas are the cache below; they are on ST so a test, or anyone debugging, can see and clear it. */
+  const ST = { err: null, turning: 0, taught: 0, from: 0, d: 0, t: 0, hersAt: -1e9, hersWas: false };
   const NEAR = 2.4;                    /* how close she stands to reach the spot */
   const TURN = .7;                     /* seconds of the head turn */
   const SHOW = 60;                     /* metres: past this the spot is not worth pointing at */
@@ -47,12 +48,22 @@ const SAFE16 = (() => {
   const REC = { x: null, y: null, z: null, pole: 1, knife: 0, taught: 0 };
   function rec() { return REC; }
 
-  /* Her act is the one running. The house only exists there, so this is a sanity check, not the gate KIT16 needed. */
+  /* Her act is the one running. The house only exists there, so this is a sanity check, not the gate KIT16 needed.
+
+     Cached, and this matters: HH.shore18.state() is `JSON.parse(JSON.stringify(R))` (052, line 778), a deep copy of the
+     whole shore record. This is asked from the tick and from the prompt, both every frame, so calling it straight was
+     an allocation per frame of something large - the exact thing CLAUDE.md section 5 forbids. The cheap signal
+     (whoWakes16.awake) is read every time; the copy is taken at most once a second, which is far finer than the rate at
+     which whose-act-this-is can change. */
   function hers() {
     try {
       if (HH.whoWakes16 && HH.whoWakes16.awake) return true;
+      const t = (typeof now71 === 'function' ? now71() * 3600 : (performance && performance.now ? performance.now() / 1000 : 0));
+      if (t - ST.hersAt < 1) return ST.hersWas;
+      ST.hersAt = t;
       const s = HH.shore18 && HH.shore18.state && HH.shore18.state();
-      return !!(s && s.lisuna && s.lisuna.leg);
+      ST.hersWas = !!(s && s.lisuna && s.lisuna.leg);
+      return ST.hersWas;
     } catch (_) { return false; }
   }
 

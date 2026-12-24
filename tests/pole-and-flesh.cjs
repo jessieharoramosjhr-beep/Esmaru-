@@ -7,7 +7,8 @@
 //     the thing is spent; cooked through infects nobody; the immune shrug it off; marks go stale; old saves load.
 // This is a logic test. The controller run on the virtual pad is still to do (docs/HANDOFF-LIVE.md).
 const fs = require('node:fs'), assert = require('node:assert/strict'), vm = require('node:vm');
-function kitReset() { const h = W.hooks.find(([e, , o]) => e === 'startGame:before' && o.id === 'lead/kit16:reset'); if (h) h[1](); }
+function clearHers() { if (W.SAFE16) { W.SAFE16.ST.hersAt = -1e9; W.SAFE16.ST.hersWas = false; } }
+function kitReset() { clearHers(); const h = W.hooks.find(([e, , o]) => e === 'startGame:before' && o.id === 'lead/kit16:reset'); if (h) h[1](); }
 const OWNERS = ['claudeA', 'claudeB', 'sol', 'bea', 'codex', 'mantecas', 'claude1', 'claude2', 'lead'];
 const read = f => fs.readFileSync('source/main/' + f, 'utf8');
 
@@ -249,10 +250,10 @@ ok('the intel she picks up decides whether she gets the man she aimed at');
 W.inv.pole16 = 0; W.inv.ivuus16 = 0; kitReset();
 const kitTick = W.hooks.find(([e, , o]) => e === 'tick:filter' && o.id === 'lead/kit16:tick')[1];
 // Mateo's part: lisunaDays.live() is still set from her act and never cleared, which is exactly the trap.
-W.herActLeg = null; W.herDayInHisStory = false; W.staleFlag = true; kitTick(null, 3);
+W.herActLeg = null; W.herDayInHisStory = false; W.staleFlag = true; clearHers(); kitTick(null, 3);
 assert.equal(W.inv.pole16 | 0, 0, 'Mateo is not handed her pole, however stale lisunaDays.live() is');
 // Her own act, mid-leg.
-W.herActLeg = 'open-day-2'; kitTick(null, 3);
+W.herActLeg = 'open-day-2'; clearHers(); kitTick(null, 3);
 assert.equal(W.inv.pole16, 1, 'she has the pole');
 assert.equal(W.inv.ivuus16, 1, 'she has the bone knife');
 for (const id of ['pole16', 'ivuus16']) {
@@ -269,12 +270,12 @@ const kitLoad = W.hooks.find(([e, , o]) => e === 'extLoad:after' && o.id === 'le
 kitLoad({}); W.inv.pole16 = 0; W.inv.ivuus16 = 0; kitTick(null, 3);
 assert.equal(W.inv.pole16, 1, 'an old save with no kit field gives them on the next check');
 // And one of her days inside Mateo's story counts too.
-kitReset(); W.herActLeg = null; W.herDayInHisStory = true; W.inv.pole16 = 0; W.inv.ivuus16 = 0; kitTick(null, 3);
+kitReset(); W.herActLeg = null; W.herDayInHisStory = true; clearHers(); W.inv.pole16 = 0; W.inv.ivuus16 = 0; kitTick(null, 3);
 assert.equal(W.inv.pole16, 1, 'her day inside his story gives them too');
 ok('the pole and the knife are hers, on the hotbar, and a lost one stays lost');
 
 // ================= her safe house: the pole lives on its spot and she takes it on the way out =================
-W.SAFE16.rec().x = null; W.SAFE16.rec().pole = 1; W.SAFE16.rec().knife = 0; W.SAFE16.rec().taught = 0; W.herActLeg = 'open-day-1'; W.inv.pole16 = 0; W.inv.ivuus16 = 0;
+W.SAFE16.rec().x = null; W.SAFE16.rec().pole = 1; W.SAFE16.rec().knife = 0; W.SAFE16.rec().taught = 0; W.herActLeg = 'open-day-1'; clearHers(); W.inv.pole16 = 0; W.inv.ivuus16 = 0;
 W.P.x = 10; W.P.z = -4; W.P.yaw = 0;
 assert.equal(W.SAFE16.spotted(), false, 'no spot until her act runs');
 W.SAFE16.anchor();

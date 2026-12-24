@@ -38,6 +38,8 @@ const KIT16 = (() => {
      is never set back to null, so once it had been set Mateo would be handed her knife. */
   function hers() {
     try {
+      /* SAFE16 does this properly and caches it: shore18.state() is a deep JSON copy and this runs on the tick. */
+      if (HH.safeHouse16 && HH.safeHouse16.hers) return HH.safeHouse16.hers();
       if (HH.whoWakes16 && HH.whoWakes16.awake) return true;      /* her day, inside his story */
       const leg = HH.shore18 && HH.shore18.state && HH.shore18.state();
       return !!(leg && leg.lisuna && leg.lisuna.leg);             /* her own act is the one running */

@@ -48,7 +48,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* 3. her house takes a spot, and she starts with nothing in her hands */
   /* The harness starts The Story, not Lisuna's act, so SAFE16's "is this her part?" test is false and the prompt
      rightly stays hidden. Her act is reached through the shore record, so the leg is set here to stand in her shoes. */
-  await G('(()=>{const s=HH.shore18.state();if(s&&s.lisuna)s.lisuna.leg=s.lisuna.leg||"open-day-1";return 1})()');
+  /* The harness starts The Story, not Lisuna's act. shore18.state() hands back a deep copy, so a leg cannot be set on
+     it from here; stand in her act with whoWakes16.awake instead, which is the game's own signal for one of her days. */
+  await G('(()=>{HH.whoWakes16={awake:true};return 1})()');
   ok(await J('SAFE16.hers()') === true, 'standing in her act, so the house is hers');
   await G('SAFE16.anchor()');
   const start = await J('({spot:SAFE16.spotted(),pole:SAFE16.rec().pole,held:inv.pole16|0,knife:inv.ivuus16|0})');
