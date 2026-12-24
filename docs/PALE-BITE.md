@@ -198,7 +198,19 @@ Jessie's words, from the session that continued Codex's Lisuna work:
 - **Bite-means-death zombie stories:** we keep the dread, but leave a human, costly way out. The cure is a person who has to
   choose you, or be killed for you.
 
-## 6. Open questions for Jessie
+## 6. Taken by eating, not by a bite (24 Dec 2026)
+
+Jessie: **[J]** "if it's put in water or food it's flesh so". A course can now start by swallowing Pale flesh — in a water
+jug, a pot or a cooked portion — and when it does it is **the same sickness, not a second one**: the same incubation and
+symptoms, the same fever shown the same way, and the same roll of about nineteen in twenty at the end. The only change in
+this module is one line in the fever scan, which used to look only for `route === 'bite'` and now reads `'flesh'` too.
+The dosing itself lives in `DOSE16` (`source/main/055zzzzz6-dosed-food.js`), the design in
+`docs/plans/LISUNA-POISON.md`, and the cooking rule in `docs/COOKING.md`.
+
+A dosed vessel infects exactly one person, the first to drink or eat from it: **[J]** "only one person ingest it and turns
+(canon)". The 95% is untouched.
+
+## 7. Open questions for Jessie
 
 - **Keilan carriers.** Should Originals with the carrier role (25%) also face the 95%? Today they are sick and always
   survive, as carriers. That makes the real death rate among infected Originals nearer 64%. When they do die, they now wake

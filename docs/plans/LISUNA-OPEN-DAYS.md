@@ -182,8 +182,29 @@ the D-pad Speak/whistle slot from BODYPAD16 in 055zzz1).
 - **Hooks:** movement (001 updatePlayer via wrappers, never an edit), MORTAL16, sound (pole on rock, landing).
 - **Saves:** nothing required; known routes can be remembered as `prep16.flags.routes`.
 - **Day 3:** routes nobody else can take; an escape line from the attempt.
-- **Research first (from memory, not sourced):** the Canarian shepherd's pole jump: how far back it is attested, and
-  whether the 1490s are supported. If not supported for 1495, say so and ask Jessie before building.
+- **Research done, 24 Dec 2026: `docs/SHEPHERDS-POLE.md`.** The answer to the question this section asked is **no**: the
+  *salto del pastor* is **not attested for the 1490s**. The Guanche origin is the usual claim and the sources themselves
+  say it is unproven; the earliest descriptions are 19th-century travellers'. The iron *regatón* is post-conquest too.
+  Jessie asked for the pole anyway on 24 Dec, so it is built with the gap named rather than papered over, and without
+  iron: fire-hardened pine with a bone point. What the sources do support is the functional account — herders working
+  ground with no path — which is why the mechanic earns its place.
+- **Built, 24 Dec 2026: POLE16, `source/main/055zzzzz4-shepherds-pole.js`.** `pole16`, carried on the back, 3.1 m [S].
+  Two **PK119** moves rather than a parallel movement system: `polecross` over a barranco up to 4.3 m, and `poledrop`
+  riding the shaft down a drop of 1.6–6.2 m, which is what the real *salto* is mostly for [S]. Breath per metre; past
+  72% of the limit the shaft splits, she loses it and lands on it, as this section asked. In a fight it has the longest
+  reach in the game (3.4 m) and, unlike 034's club and palo, the point kills — Jessie, 24 Dec: "she stabs enemies with
+  the sharp part of it". Her bone knife came with it (BONE16, `055zzzzz5-bone-blade.js`). Test
+  `node tests/pole-and-flesh.cjs`; the controller run is still to do.
+
+### 3.3b Feed the hungry men (optional, 24 Dec 2026)
+- **Plays:** she overhears on the spring path that the crew are starving, her mother translates it at breakfast, and from
+  there she may go down into the caves, cut flesh off a Pale One and give it to them half cooked. One mission, three
+  doors: the water jug on the spring path, a cooked bowl traded at the landing, or the camp pot at night.
+- **Rules:** one mouthful, one man; in water or food it is flesh; turning is dying; cooking it through ruins it.
+- **Design:** `docs/plans/LISUNA-POISON.md`. **Script:** `docs/scripts/lisuna/open/the-hungry-men/`.
+- **Built:** the mechanics only (POLE16, BONE16, DOSE16). **The mission itself is not built** — Jessie, 24 Dec: "don't
+  build the mission but just mechanics needed that we don't have yet".
+- **Opens:** only after she has shadowed the water party at least once (3.2). Nothing marks it.
 
 ### 3.4 Whistle across the valleys
 - **Plays:** whistle to Ivo or Asha across a ravine: warnings and meeting calls travel faster than walking.

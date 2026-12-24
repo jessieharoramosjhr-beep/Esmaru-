@@ -92,6 +92,29 @@ and smoke-tainted [G].
   struggle round, heave, the backwards flight, the fire roaring up, the watcher). The bodies are the game's own rig,
   with no borrowed anatomy.
 
+## Pale flesh put into water or food (24 Dec 2026)
+
+Jessie asked whether the sickness travels in water. Her answer settles it: **[J]** "yes if it's put in water or food it's
+flesh so". So dosing a jug, a pot or a bowl is not a new kind of transmission at all. It is med71's existing **flesh**
+route, the same route as eating it off the bone, and that is why it changes nothing anywhere else: a Pale body lying in
+a river still infects nobody, because only swallowing the flesh does.
+
+What follows from that, and from **[J]** "only one person ingest it and turns (canon)":
+
+- **One mouthful, one person.** A dosed vessel infects the FIRST person to swallow from it and is then spent. It cannot
+  take a second. `DOSE16` (`source/main/055zzzzz6-dosed-food.js`) enforces it, and it is the cap on the whole of
+  The Hungry Men (`docs/plans/LISUNA-POISON.md`).
+- **Cooked through still ruins it.** The rule above holds: through the fire the sickness burns out and the flesh heals
+  instead, so a portion cooked properly doses nobody and `DOSE16.mark` refuses it. Seared — "red at the bone" — still
+  carries it, at about half the dose, exactly as `paleDose` already has it. **[J]** "not fully lol" is the instruction.
+- **The immune take nothing** (med71's 30% at landfall), and children are never dosed.
+- **Turning is still dying.** Whoever swallows it sickens over days, dies about nineteen times in twenty, and gets up six
+  hours later at night. Nobody changes while they are alive.
+- **It is the same sickness, so it shows the same way.** `055zzzd-the-bite.js`'s fever scan now reads a course taken by
+  eating as well as one taken from a bite: the same stages, the same lines, the same roll.
+- **[G]** A mark nobody took goes stale after three days: water is tipped out, a pot is scoured, meat goes off.
+
+
 ## Gaps
 - **Guanche taboos around butchery:** a claim that the Guanche treated butchers as unclean was not found in the
   sources searched ([ULPGC](https://mdc.ulpgc.es/files/original/b83e2f4184a73235875b6255da55de1ff8e7a75d.pdf)

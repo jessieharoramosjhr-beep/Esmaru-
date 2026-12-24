@@ -174,7 +174,9 @@ const PALEBITE16 = (() => {
   }, { id: 'bite16/scan', owner: 'claudeA', order: 190010 });
   function scan(d) {
     for (const k in d.people) {
-      const q = d.people[k]; if (!q.alive || !q.course || q.course.route !== 'bite' || !ill(q.course.stage)) continue;
+      // 24 Dec: a course taken by eating (DOSE16, 055zzzzz6) shows the same fever as a bite. Jessie: "if it's put in
+      // water or food it's flesh", and it is the same sickness, so it keeps the same stages, lines and 95% roll.
+      const q = d.people[k]; if (!q.alive || !q.course || (q.course.route !== 'bite' && q.course.route !== 'flesh') || !ill(q.course.stage)) continue;
       if (!q.bite16) q.bite16 = { by: null, where: null, day: dayCount, at: q.course.exposedAt ?? now71() };
       const e = entity71(q.id); if (!e) continue;
       if (e === P) { player(q); continue; }

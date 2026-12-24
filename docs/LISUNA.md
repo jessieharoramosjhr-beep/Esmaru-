@@ -128,6 +128,24 @@ facts. Gaps are named at the end.
 | He is the one you play | She is played first: her night opens the Story (055zzz8) |
 | Remembered by the island (event71, remember68) | She remembers him: what she saw on the path, what he said at first contact |
 
+## 5b. What she carries, and who taught her [S Jessie, 24 Dec 2026]
+
+> "she should be able to fight, she's 18, was taught to fight by her people and should have one of the stick things as a
+> weapon as well as her carved bone knife"
+
+- **The shepherd's pole** (`pole16`, POLE16). The islanders' *lanza*: she crosses barrancos with it and rides it down
+  cliffs, and in a fight it is the longest reach in the game and the point kills. Research and the named gaps:
+  `docs/SHEPHERDS-POLE.md`.
+- **Her carved bone knife** (`ivuus16`, BONE16). Hers, not crafted. *Ivuus* is Keilan for knife. It is the only blade an
+  islander owns, and a worse edge than Castilian steel.
+- **Who taught her [G, Jessie delegated the choice: "You pick, I want a man and woman to have taught her"]:**
+  **Ivo Reed**, 32, the pole — `cast.json` already has Arkaitz respecting Ivo's staff more than he admits — and
+  **Nessa Clay**, 32, of the Hearth House, hide maker and *esen* Silonai, from *silo*, to hear: keeper of secrets. She
+  taught Lisuna to use a blade on a body, which is why she is the one who notices what is on it later.
+- **Able to fight is not able to win.** Jessie: "the reason she's so scared is because she had heard the story, he father
+  also could fight like crazy, and also these men are armed." Avela could fight and was killed from behind and eaten.
+  Nothing should make her brave by making the Castilians weak.
+
 ## 6. Gaps (no source found, or the author must decide)
 
 - **Is Bram Vale (50, the other interpreter) her kin?** Her father was killed. Not assumed.

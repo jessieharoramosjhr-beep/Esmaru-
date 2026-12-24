@@ -25,6 +25,7 @@ The new ones are made by `tools/scripts/voice_script.py` from `tools/scripts/mis
 | [Follow the Castilian](lisuna/day-03/follow-the-castilian/) | Follow the Castilian from the first landing | 47 to record, 2 optional |
 | [The First Encounter](lisuna/day-03/the-first-encounter/) | Approach the Castilian unseen; Survive the Pale One | 12 to record, 12 optional |
 | [Where Have You Been](lisuna/day-03/where-have-you-been/) | plays straight after The First Encounter | 44 to record, 5 optional |
+| [The Hungry Men](lisuna/open/the-hungry-men/) | Optional, any open day. **Not built**: the script came first | 25 to record, 4 optional |
 
 ## Castilian, sounded out
 
@@ -33,5 +34,6 @@ Jessie, 23 December: "For the Castilian lines, can you also sound them out phone
 [The Trade](lisuna/day-02/the-trade/castilian-sounds.md), [The Sisters, free on paper](lisuna/day-02/the-sisters-free-on-paper/castilian-sounds.md),
 [Two Steps Out](lisuna/later/two-steps-out/castilian-sounds.md), [What Did He Say](mateo/voyage/what-did-he-say/castilian-sounds.md),
 [What You Paid For](mateo/ash-vale/what-you-paid-for/castilian-sounds.md), [Four Men](mateo/ash-vale/four-men/castilian-sounds.md).
+The Hungry Men has its Castilian both ways in its own ElevenLabs sheet: a sounded-out table per voice, under the real spelling.
 Made by `tools/scripts/castilian_sound.py`. The rules are for modern Castile, like Mateo's recorded takes; no Spanish speaker
 has checked them yet.

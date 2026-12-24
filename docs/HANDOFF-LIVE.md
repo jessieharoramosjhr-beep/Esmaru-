@@ -4,6 +4,33 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## The Hungry Men: the mechanics, 24 Dec: BUILT. The mission: NOT BUILT
+
+- Branch `claude/epic-ritchie-1iyrqa`. Jessie, 24 Dec: "Also work on that Shepards pole and any gameplay necessary for
+  this mission, don't build the mission but just mechanics needed that we don't have yet." So the mission is deliberately
+  not built, and the script was written first, as she asked.
+- **Design record:** `docs/plans/LISUNA-POISON.md` (her decisions in her words, the three doors, what killing each man
+  costs the story, and four open questions for her). **Research:** `docs/SHEPHERDS-POLE.md`.
+- **Script package:** `docs/scripts/lisuna/open/the-hungry-men/` — Word script, README, dialogue sheet and ElevenLabs
+  sheet, 25 takes to record and 4 optional. The Castilian is given in real spelling with a sounded-out table under it,
+  one paste per line. Mission file: `tools/scripts/missions/the-hungry-men.py`.
+- **New modules:** `055zzzzz4-shepherds-pole.js` (POLE16), `055zzzzz5-bone-blade.js` (BONE16),
+  `055zzzzz6-dosed-food.js` (DOSE16). One line changed in `055zzzd-the-bite.js` so a course taken by eating shows the
+  same fever as one taken from a bite.
+- **Tests:** `node tests/pole-and-flesh.cjs` — 17 checks, passing. `tests/pale-bite.cjs` and `tests/eaten-alive.cjs`
+  still pass. `python3 build.py` and `node --check game/hollow-hearth.js` clean.
+- **Known not done, do this next:**
+  1. **The controller run.** Nothing here has been played on the virtual Xbox pad and there are no screenshots in `qa/`.
+     The pole especially: `look()`'s ground walk is tuned against a stubbed terrain, not against the real island, so the
+     crossing and descent limits will want moving once a person has jumped a real barranco with it.
+  2. **Nothing calls the new mechanics yet.** `BONE16.give()` is not wired into her act, `POLE16`'s item is craftable but
+     nothing gives her one, and `DOSE16.mark`/`taste` are waiting for the mission.
+  3. The pole has no third-person animation of its own: it draws in first person and carries on the back, and a thrust
+     uses the sword class's existing motion.
+  4. The four open questions at the end of `docs/plans/LISUNA-POISON.md` are for Jessie, not for the next agent.
+- **Brief leading pages:** `tools/briefs/update-2026-12-24-hungry-men.json`, applied to the Bible, the Gameplay and
+  Controller brief, the Language brief, the Reference Art brief and the Development Notes.
+
 ## Three missions speak: the lamp and Ralena, Asha and the cord, the cliff watch, 23 Dec: BUILT
 - Branch `gameplay/first-light-landing`. Jessie sent the takes and said: "As soon as you wire those in, just push that to main".
 - 30 takes under `game/audio/voice/` (gil, ivo, lisuna, asha, ralena-ptsd). Tables with lengths are in each folder's CREDITS.md / README.md.
