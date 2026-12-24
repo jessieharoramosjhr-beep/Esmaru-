@@ -14,4 +14,4 @@
 | [docs/plans/RALENA-FLASHBACK.md](../../plans/RALENA-FLASHBACK.md) | 20502 |
 | [docs/plans/SOMEBODY-UP-THE-SLOPE.md](../../plans/SOMEBODY-UP-THE-SLOPE.md) | 3137 |
 | [docs/plans/STALKING-EYE-SOURCES.md](../../plans/STALKING-EYE-SOURCES.md) | 15379 |
-| [docs/plans/TWO-STEPS-OUT-BUILD.md](../../plans/TWO-STEPS-OUT-BUILD.md) | 5761 |
+| [docs/plans/TWO-STEPS-OUT-BUILD.md](../../plans/TWO-STEPS-OUT-BUILD.md) | 5889 |

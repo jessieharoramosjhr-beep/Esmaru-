@@ -4,6 +4,219 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## A script and a voice sheet for every mission, 23 Dec: WRITTEN, NO VOICES YET
+- Branch `gameplay/first-light-landing`. Jessie: "Just format what's already made into the scripts like how we have it", with
+  the ElevenLabs lines in Keilan, then "get the scripts formatted for the other missions ... separate it so that I can do
+  the voiceovers on separate occasions."
+- `docs/scripts/README.md` lists them. Each mission is a file in `tools/scripts/missions/`; `tools/scripts/voice_script.py NAME`
+  writes its Word script, `elevenlabs.md`, `dialogue.md` and `README.md`. `tools/scripts/say.py` spells Keilan out by sound and
+  matches all 56 recorded supper lines.
+- Rules: the English is the game's own, word for word. Nothing is invented; the Keilan and the acting notes are new. Every
+  line goes through `tools/keilan/check.cjs --sentences`. No new Keilan words without Jessie.
+- `tools/keilan/grammar.cjs` learned plain synonyms (girl, strand, boat, sail, whoever, stop, move), so good lines pass.
+- No game code changed. Voices are not hooked up; each README says how.
+- Every mission in the Story list (055zzzzx) now has one, fourteen in this batch. Sent to Jessie to record.
+- `voice_script.py` stops on a line whose English isn't in `source/main` (`joined` marks one the game assembles) and on a
+  line never placed in the script. Checked: both Keilan tests pass; every Word file converted to PDF with no lost text.
+- Open for Jessie: which name Asha calls Oswin in Get to Asha; Oren's "Osi" is also the word for "but"; voices for Oren,
+  Oswin, Amara, Elin, Gil and Battista.
+- Next: when takes arrive, put them in `game/audio/voice/<name>/` under the file names in the sheets and hook them up as each
+  README says. The Third Morning must first be split into one page per speech. Mateo's side has only four scripts.
+
+## Her eyes at night: a cinematic first person, 23 Dec (task #68): BUILT
+- Branch `gameplay/first-light-landing`. Jessie, 23 Dec: "Is there any way to make it feel cinematic in first person?",
+  then "Yes. All of it." to: breath and a crawl bob, a narrow view with a soft edge, short head turns toward something in
+  the woods, no cuts. Then "research, build, and play at the same time, testing with controller".
+- Read `docs/NIGHT-EYES.md` (research with [S]/[G], what each part does, the gaps).
+- Files:
+  - `source/main/055zzzzz3-night-eyes.js` (NIGHTEYES16, new): breath, strokes, held breath and pulse, the breath out,
+    glances, the narrowing and the twigs in the woods.
+  - `055zzzzz-landing-crawl.js`: glances on the call, the lantern's light, the keel and the chains; the breath let go
+    on release; the trees and caught scenes glide from her last view (`glide` in its trace).
+  - `055zzzzz2-crawl-rig.js`: a hip roll along a bank was tried and is OFF (`HROLL = 0`): on the steep bank of island
+    114137314 it lifted the other leg 0.56 m off the sand. The knee there still sinks 0.30 m into the bank, and
+    `tests/landing-crawl.cjs` fails its knee check on that island (it passes on 905357006). Next step for whoever
+    picks it up: check `solve`/`turn` in `leg()` against a rolled root, then turn HROLL back on.
+  - `tests/night-eyes.cjs` (new), `qa/night-eyes/`.
+- Decisions:
+  - The player never loses the pad (Half-Life 2's rule). A glance is at most about 30° and gives way to the right stick.
+  - Reduce Motion turns off the motion, the glances and the narrowing.
+  - The night's halts (the lamp, Asha, Ivo) keep their two-shots.
+- Tests: `tests/night-eyes.cjs` PASSES on island 905357006 (23 Dec), on the virtual pad with Reduce Motion off:
+  - the crawl: 5 strokes, the view's breath 5.3 mm at 0.35 Hz;
+  - called: her eyes 0.6 rad toward the voice while `P.yaw` stayed put, breath held (0.15 mm), a pulse, the breath out;
+  - caught and the trees: `glide.gap` 0 (no cut), from a view 1.5 s old on this slow machine;
+  - the walk home: a twig pulled her eyes 0.5 rad, and the right stick took them back;
+  - Reduce Motion: no glance; no page errors.
+  The shots are in `qa/night-eyes/`.
+- `main` fast-forwarded to `ce7e3d0` on Jessie's word (23 Dec: "Push any committed side branch to main. If it's
+  finished"); "Publish game" run 51392975047 passed. `tests/story.cjs` passed on that build first. Other sessions'
+  branches were left out, as their own handoffs mark them in progress or not finished: `claude/kind-turing-ar6khu`
+  (movement), `claude/quirky-shannon-679xsr` (the leads' look), `claude/intelligent-planck-7e918e` (real surfaces).
+- Next: the other regressions (eagle-eye, smooth-frame, dragon-tree, lisuna-night, night-score, story-replay), then
+  the hip roll (above).
+
+## The night's score and the crawl from the landing, 23 Dec (tasks #63, #64, #65): BUILT
+- Branch `gameplay/first-light-landing`. Jessie, 22-23 Dec: the sneak away from the landing was confusing; "be on the
+  ground, like, crawling away, like, scared as hell, like she's heard the stories", scared "but also a little bit mad";
+  music for the woods, the boat, the crawl and the run, "scary as hell", built on the Keilan tune, with themes for Lisuna
+  and Aulinai; Ralena's flashback scored to the scene.
+- **The score** (pushed in e353fc5): `055zzzzz1-night-score.js` (MUSICPOOL16, NIGHT16), cues rendered by
+  `tools/music/render-night.py` into `game/audio/music/night/`. Design, research and gaps: `docs/NIGHT-SCORE.md`. Test
+  `tests/night-score.cjs` (PART=woods, PART=memory): PASS, no page errors.
+- **The crawl** (this section's new work): `055zzzzz-landing-crawl.js` (HH.landingCrawl16) replaces the three timed
+  covers (`cross()` in 055zzz6 stays as the fallback when there is no beach site or the trees are under 6 m away).
+  How it plays, research ([S] FM 21-75 low crawl, freezing studies, horn lanterns, the cranequin, the slave raids),
+  games studied, save, tuning and gaps: `docs/LANDING-CRAWL.md`.
+  - Small hooks: `055zzz6` `crawl(resume)` and the 'crawl16' resume; `055zzzb` `travel(..., from)` (the walk home starts
+    where she reached the trees), `travelTo` `noJump`, and `HH.islandNight.leg` / `skipLeg()` from outside the act;
+    `055zzzzx` lists "Crawl to the trees" in The Second Knock and allows its skip.
+  - Sounds: Jessie's ten crawl takes (`game/audio/voice/lisuna/lisuna_crawl_*.mp3`, credits in that folder) and nine
+    CC0 Freesound recordings cut to `game/audio/sfx/night/` (credits there).
+  - Save: leg `crawl16`, `story.crawl16` (both optional; old saves never have them).
+- First person: the probe that found why her hands didn't show (camera ahead of her eyes, arms spread, body on the bare
+  ground under a camera on a rock, a lens that went inside a log) is written up in `docs/LANDING-CRAWL.md`, "Her body in
+  first person". `055zzzb` gained `pinBack16` (the lens back over P) for it, and the crawl now places her body from
+  the lens (`seat()` in 055zzzzz: the actor 0.49 m behind and 0.32 m under it, measured on the rig), so the camera and
+  the body can't part on a slope or a rock. She reaches the trees at the path's end, or within 3 m of it once 80% of
+  the path is behind her (the goal can sit up a bank she can't crawl up).
+- Tests: `tests/landing-crawl.cjs` (new; prints the island seed, `ISLAND_SEED` replays one): PASS on islands 905357006 and 114137314 (a steep bank where the path climbs 8 m), both hands on screen, no page errors.
+  `tests/lisuna-night.cjs` now goes through the crawl (A to get down, then the leg is skipped) where it used to time the
+  three covers: NOT RE-RUN YET after the crawl went in (next step).
+- Known issues and next steps:
+  - The route to the trees is the ravine path back up; where it climbs over something, the HUD's "Path blocked · Y / E
+    to step around" (055zzzb) gets her past, as on the walks. The test bot does the same.
+  - Aulinai's movements ("level up the pale friend's movements"): waiting on Jessie's answer about wordless sounds.
+  - Not tried on a real iPhone.
+  - The crawl rig (Jessie, 23 Dec, "doable", task #67): `055zzzzz2-crawl-rig.js` (CRAWLRIG16), written up in
+    `docs/LANDING-CRAWL.md`. `tests/landing-crawl.cjs` PASSES on island 905357006 (23 Dec): the hands take turns
+    landing (wrists 0.01-0.03 m over the sand), hips 0.13 m, knees 0.06-0.08 m, her body within 0.08 rad of her view,
+    both palms come into view in first person (held mid-reach, and 10 and 4 of about 50 frames while crawling), no page
+    errors. Island 114137314 (the steep bank) NOT re-run yet with the rig.
+    Found and fixed on the way: since the first crawl, `C117_POSE.crawl16` threw at its first leg line (a standing body
+    has `A.legs` null; 031 runs poses in a silent catch), so the knees, the body's tilt and the rig's pitch never reached
+    the body. The pose now brings its own leg angles. Other poses that start with `if(!A.legs) return` (055zzk fire,
+    055zzm cook-at-fire, 055zzn into-the-fire, 055zzzzm eaten-alive) skip a standing body the same way: worth a look by
+    their owners.
+    Her eyes now sit at most 0.21 m over the sand (055zzzzz `lower()`, was 0.27), so the planted hands land in the lower
+    view; the swing lifts early and lands late, so a reach shows before the hand lands.
+  - Briefs: `tools/briefs/update-2026-12-23i.json` applied 23 Dec (the night's score, the crawl and its rig).
+
+## The village realism pass and black sand, 23 Dec: UNDER DISCUSSION, NO GAME CODE CHANGED
+- Branches `claude/intelligent-planck-7e918e` and `gameplay/first-light-landing`. Jessie, 23 Dec: level up the Keilan
+  village, homes, plants, stones, cliffs, sky, grass, sand, water, light, rotting bodies and animation for realism and the
+  missions; "Let's discuss"; "Remember it's black sand".
+- Read `docs/VILLAGE-REALISM.md`: what was measured, what a throwaway test showed (`qa/village-realism/`), the rock code, the
+  proposed order. **Wait for Jessie's go-ahead before building,** except where Jessie says otherwise.
+- **Decided:** every beach is black sand, sheltered bays too. The docs and five briefs now say so. The game still draws pale
+  sand (`shelf119` in `038`, and the four other places the page lists).
+- **Open:** lower the 7 m domes to about 5.5 m, or keep them.
+- Tests: none run, because no game file changed. Nothing was tried on a phone.
+
+## The supper voices and Ralena's hearth hum, 23 Dec (task #60): BUILT
+- Branch `gameplay/first-light-landing`. Jessie, 23 Dec: "read the README in docs/scripts/lisuna/day-01/a-place-at-supper
+  and hook up the voices." All 57 takes play at A Place at Supper and after the table.
+- New module `055zzzzy-supper-voices.js` (HH.supperVoice16). The README's twelve points, how each was done, research and
+  gaps: `docs/SUPPER-VOICES.md`. Small hooks (each commented with 055zzzzy):
+  - `055zzzk-birthday.js`: `say()` holds the caption for the take; `step()` calls `tick(time)` and `hold(dt)` (the
+    breath after the memory); a scripted line now waits for the one before it (`who===-1`, except the question, so the
+    clock pinned at 215 can't deadlock); `stage()` sets each guest's jaw from `jaw(i)`; `close()`/`finishMeal()` stop;
+    `trace()` adds `until` and `voice`.
+  - `055zzz6-lisuna-night.js`: `scene()` calls `scene(text)` (a quoted line plays with its page); choices with a quoted
+    answer are wrapped to call `pick(label)` (pad, tap or key); `exit()` stops.
+  - Lisuna's cues move 14 to 16 s and 62 to 62.5 s by editing `HH.birthday16.script` at load.
+  - The 16 supper Keilan words go into `KEILAN72.lexicon` and `LEX72` at load (tier 2).
+- Ralena's hearth hum (055zzzzv): Jessie's two new takes of her at 50, `game/audio/voice/ralena-ptsd/14-ralena-hearth-hum.mp3`
+  (7.3 s) and `-b.mp3` (12.4 s), play one after the other in place of `08-ralena-hum` x3 (the fallback). `B.takes` in the
+  trace says how many played. `docs/BITE-NIGHT.md`, the folder README and `docs/VOICE-LINES-WANTED.md` §5 updated.
+- Tests: `tests/supper-voices.cjs` (new, PART=voices in lisuna-cinema-play.cjs, `ISLAND_SEED=905357006`): PASS, no page
+  errors. Ivo heard in his take with his mouth moving (jaw 0.3-0.4); captions held for the take; Lisuna waits for Ivo's
+  take (16 s cue); pressing A over Dara fades her and Ralena answers (jaw 0.8-1.2); a hidden tab stops the voice and it
+  resumes mid-take; nothing plays in the memory; back at the table the clock holds 2.8 s for the breath, then "Enough,
+  Lisuna."; "He left us."; "Ena, inu." on Y; after the table Ralena 09, Lisuna 15, Ralena 10, Lisuna 17; the 16 words
+  are in LEX72; at most 12 buffers. Shots `qa/lisuna-cinema/voices-*.png` viewed. `tests/supper-controller.cjs` (node,
+  no voices): PASS. In the harness a frame can take 2-3 s (it paints on request), so the test allows for that.
+- Not done: Ralena 09/10 after the table drive no mouth (those pages do not show her face up close); Lisuna 17/18 play as
+  the chase starts rather than before it.
+
+## Story replay and the mission pause, 23 Dec (tasks #58 and #59): BUILT
+- Branch `gameplay/first-light-landing`. Jessie, 23 Dec: Settings → Story lists the chapters and missions so any can be
+  replayed "for fun (it won't give them new stats…) but also to test the missions easier"; and in a mission the pause
+  menu offers "restart checkpoint or skip checkpoint if you've failed multiple times… only during missions".
+- New module `055zzzzx-story-replay.js` (HH.story16). Design, research (RDR2 Progress → Story, GTA V Replay Mission and
+  its skip after three fails, GTA 6 restart checkpoint), gaps: `docs/STORY-REPLAY.md`.
+  - Settings has a Story button everywhere Settings opens (title, founder's pause, Lisuna's pause): 9 chapters, 18
+    missions of Lisuna's act in story order (the crawl, Crawl to the trees, is the 18th), named by the act's own goal
+    text.
+  - LOCKED UNTIL PLAYED (task #61; Jessie, 23 Dec: "Locked until you've played"): a mission opens once her own story
+    reaches it (the supper at the act's start, the rest at their checkpoints through `HH.shore18.nightSave`). A replay
+    opens nothing. A locked mission is a dim dashed button reading "Locked" with no name (no spoilers), and the pad
+    skips it. Stories from before the lock are read once from slots 1-6 (in her act: up to its leg; act over: all).
+    Kept in `localStorage` `hh_story16_played`; `HH.story16.played(id)` / `mark(id)`. The `.btn` fade-in animation
+    overrides inline opacity, so the dimming is by colour and border. Tests: `tests/story-replay.cjs` PASS (4 open, 14
+    locked, a replay opens nothing); `tests/lisuna-night.cjs` asserts each leg it reaches is open (not yet run).
+  - A replay runs in hidden slot 7 (SLOTS stays 6) on a new island, staged with `HH.firstNight.stage` the way the tests
+    stage legs. `firstEmpty` answers 7 only while a replay starts (startCampaign70, and 005's startGame gate after
+    009's resize reload). `hh_last` is put back after every slot-7 write; the player's slots and save points are never
+    written. Leave wipes every slot-7 key (save, `_auto`, `_pt*`, shots, meta, points, autos, `hh_story16[7]`).
+  - Her act had no pause (Start and Escape did nothing). Now Start, Escape, or a round button on coarse pointers opens
+    `#pause16` inside `#secondKnock`: Resume, Restart checkpoint (mission only), Skip checkpoint (after 3 tries at the
+    same checkpoint; a try is a "Mission failed" scene or a Restart; only on the walks in `SKIP`), Settings, Save and go
+    to title (replay: Leave the replay). Frozen while open: the act's poll is not called (`lisunaOpening.poll` is now an
+    accessor), `AC` is held suspended (sound players call `audioInit()` from timers, so the menu tick re-suspends), and
+    the `<audio>` elements her act started (the 055zzz6 score, islandMix16 beds) are paused until Resume
+    (`HTMLMediaElement.prototype.play` is wrapped to track them, only during her act).
+  - Restart: `slotKey(n)+'_cp16'` is copied at act start and at each new checkpoint leg; Restart writes it back and
+    reloads through `hh_auto`. Skip: 055zzzb's new `skipLeg()` ends the walk the way an unseen arrival does, so the
+    leg's own arrival scene and choices still play.
+  - A replay ends at the next checkpoint outside the mission (escort includes longway) or at the act's end: Mission
+    complete, Play it again (back to `slotKey(7)+'_start16'`) or Leave the replay.
+  - Later days (whoWakes16) get the pause without the two mission buttons.
+- Not in it yet (said plainly to Jessie, not built): Mateo / First Light, Two Steps Out, later16, flight / homeward /
+  escape legs are not listed and get no Restart/Skip.
+- Open question for Jessie: should missions a player hasn't reached be locked? For now they are open to everyone (for
+  testing), always in the hidden slot.
+- Test: `node tests/story-replay.cjs` PASS, no page errors: title → Settings → Story on the pad (9 chapters, 17
+  missions), Reach the homecoming light in slot 7 with the player's save, `hh_last` and world entry unchanged, Start
+  pauses (no Skip yet, she does not move, audio suspended), Settings and Story inside her act (Replaying now) and back,
+  Restart (tries 1), Skip after 3 → the Kaisola lamp scene, "Pinch out the wick" → Mission complete, Leave → title, no
+  slot-7 keys left. Shots: `qa/story-replay/*.png`.
+- Briefs: `tools/briefs/update-2026-12-23f.json` applied to all 8 (README line (6)). The other session's
+  `update-2026-12-23e.json` (Two Steps Out and the hands) is committed but not applied; running it later puts its
+  page in front of this one (lead_page.py only checks the first page, so do not run 23f again).
+- Regressions: `node tests/first-encounter.cjs` PASS (ambush through refuge, founder restored); `SEED=905357006 node
+  tests/story.cjs` ALL PASS, no page errors. Without SEED, story.cjs makes a random island: one run had no reachable
+  coastal landing, so 052 fell back to the village start and every landing check failed (not this change; run it with
+  SEED). `ISLAND_SEED=905357006 node tests/supper-skip.cjs` PASS (the Y hold through the supper and the memory, no
+  page errors). `node tests/dev-tools.cjs`: all 26 checks up to the two-day wait PASS (Settings and its Developer tools
+  switch on the pad, the hub, the panel, go-to, the map, the wait to 13:00); stopped during the two-day wait, which
+  takes about 30 minutes under SwiftShader and does not touch this change. Not run this time: eagle-eye, smooth-frame,
+  dragon-tree.
+- Fixed while testing: the resize reload put the replay in the first empty slot (slot 2) instead of 7; the audio woke
+  under the pause, and the score (a plain audio element) played on under it; the pad had no focus in Settings inside the act (it now starts on Story; Done, the main button, is at
+  the foot of the panel).
+
+## Keilan checker reads whole sentences, 22 Dec: BUILT
+- Jessie: "Update the checker to know if a sentence is right as well." `tools/keilan/grammar.cjs`, used by `check.cjs`. Give it the
+  English too: `node tools/keilan/check.cjs "Keilan. | English."` Answers RIGHT, LOOK, WRONG or CAN'T TELL. Rules, sources and limits:
+  `docs/KEILAN-CHECKER.md`.
+- `extract.py` was broken and is fixed; the word list grew by 87 roots the briefs and the game already had, each with a kind.
+- Tests: `node tests/keilan-sentences.cjs` (136 canon sentences, 23 broken on purpose) and `node tests/keilan-check.cjs` pass. No game
+  code changed, so no game tests were run.
+- The three supper lines it found (`lisuna_supper_04`, `ralena_supper_08`, `ralena_supper_09`) were recorded again by Jessie the same day and are
+  replaced in the repo. All 57 supper lines pass. The word ensukeske (stupid) is approved, for The Sisters.
+
+## The birthday supper's voices, 22 Dec: ALL RECORDED, NOT WIRED, READY FOR AN AGENT
+- Start here: `docs/scripts/lisuna/day-01/a-place-at-supper/README.md`. It has the script, a sheet matching all 57 takes to
+  their lines, and what to watch for when hooking them up. Jessie asked for this to be left to another agent.
+- Takes: Lisuna 20, Ralena 13, Asha 10, Ivo 7, Dara 7, in their folders under `game/audio/voice/`, as supplied.
+- No code changed, so no game tests were run. Checked: every file matches what Jessie sent, every link resolves, lengths and
+  loudness measured. Nobody has listened to them in the scene yet.
+- Next: wire `say()` in 055zzzk and the first scenes of 055zzz6, then run the supper tests named in the README.
+- The 16 new Keilan words are approved by Jessie and in `tools/keilan` (`node tests/keilan-check.cjs` passes). Not yet in the
+  game's own `KEILAN72` list.
+- Waiting on Jessie: five takes flagged for a listen.
+
 ## The hands, 23 Dec: BUILT, regression run still to do
 - Branches `claude/gallant-lovelace-8ewby0` and `gameplay/first-light-landing`. Everything about them: `docs/HANDS.md`.
 - Jessie: use my hands on Lisuna's body; use my mocap and make up new motion too; improve how they move and how they look; a more

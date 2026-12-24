@@ -71,6 +71,7 @@ HH.firstNight=(()=>{
       supperTimer=null;
       document.removeEventListener('visibilitychange',resetSupperClock);
     }
+    let held=null,cue=null;
     let direction=null,reel=null,liveBeat=null,musicAt=performance.now();
     function select(i){
       focus=(i+choices.length)%choices.length;
@@ -81,10 +82,20 @@ HH.firstNight=(()=>{
     function scene(title,speaker,text,mood,options){
       liveBeat=null;
       const spoken=text.match(/^“([^”]+)/)?.[1];
-      island.scene(title,speaker,spoken?Math.min(6,spoken.length*.062):0,mood);
+      // A recorded line after the table plays with its page (055zzzzy); the speaker talks for as long as the take.
+      const take=HH.supperVoice16?.scene(text)||0;
+      // A page spoken take by take (055zzzzy, PAGES): each paragraph shows when its voice starts.
+      held=null;cue=HH.supperVoice16?.pages.page(text)||null;
+      island.scene(title,speaker,spoken?Math.max(Math.min(6,spoken.length*.062),take):0,mood,/I catch it\.$/.test(text)?'catch16':'');
       // The score follows the scene's mood (055zzzzj, SCORE16).
       if(typeof SCORE16!=='undefined')SCORE16.scene(title,speaker,mood);
       el('h2').textContent=title;el('small').textContent=speaker;el('p').textContent=text;
+      if(cue){
+        const box=el('p');box.replaceChildren();
+        text.split('\n\n').forEach((s,i)=>{const b=document.createElement('span');b.textContent=(i?'\n\n':'')+s;b.style.cssText='transition:opacity .35s;opacity:'+(i?0:1);box.appendChild(b)});
+      }
+      // A quoted answer is said aloud as it is chosen, by tap, key or pad (055zzzzy).
+      if(HH.supperVoice16&&options.some(o=>o[0].includes('“')))options=options.map(([label,fn])=>[label,()=>{const t=HH.supperVoice16.pages.ask(label);if(t)return hold(label,t,fn);HH.supperVoice16.pick(label);fn()}]);
       el('.pace').replaceChildren();walk=null;choices=options;
       const nav=el('nav');nav.replaceChildren();
       for(const [label,fn] of options){
@@ -93,12 +104,18 @@ HH.firstNight=(()=>{
       }
       if(choices.length)select(0);
     }
+    // She asks out loud first: the page waits for her voice, then the answer comes. A goes on.
+    function hold(label,t,fn){
+      const go=()=>{held=null;el('nav').hidden=false;fn()};
+      held={until:clock+t,go};choices=[['',go]];focus=0;cue=null;
+      el('small').textContent='Lisuna';el('p').textContent=label;el('nav').hidden=true;
+    }
     function knock(q=P){
       const hit=()=>island.mix.hit(q);
       hit();clearTimeout(timer);timer=setTimeout(hit,340);
     }
     function exit(){
-      closed=true;stopSupperClock();meal?.close();island.close();clearTimeout(timer);score.pause();if(typeof SCORE16!=='undefined')SCORE16.close();wrap.remove();
+      closed=true;stopSupperClock();meal?.close();HH.supperVoice16?.stop();island.close();clearTimeout(timer);score.pause();if(typeof SCORE16!=='undefined')SCORE16.close();wrap.remove();
     }
     function supper(){
       const sharp=story.supperReply16==='sharp',quiet=story.supperReply16==='silent';
@@ -129,7 +146,7 @@ HH.firstNight=(()=>{
       island.chase(lost=>{
         meal?.close();meal=null;
         chase=false;stick=-1;
-        if(lost){story.lost=true;cross(0)}else friend();
+        if(lost){story.lost=true;crawl()}else friend();
       },meal);
     }
     function friend(){
@@ -142,8 +159,20 @@ HH.firstNight=(()=>{
     }
     function recognition(){
       scene('The smaller piece','Lisuna',story.knocked?'“You remember.”\n\nTwo soft taps answer. Then she runs.':'“Aulinai, wait. I’m not afraid of you.”\n\nShe flinches at my voice. I lose her among the trunks.','grief',[
-        ['Follow her tracks to the tide line.',()=>cross(0)]
+        ['Follow her tracks to the tide line.',()=>crawl()]
       ]);
+    }
+    // 23 Dec (055zzzzz, CRAWL16): the landing is a belly crawl on the stick, from the tide line to the trees, in place of the
+    // three timed covers below. cross() stays as the fallback for an island with no path home to crawl along.
+    function crawl(resume){
+      if(HH.landingCrawl16?.play({story,island,scene,el,decide,
+        direct:fn=>{direction=fn},
+        checkpoint:leg=>island.checkpoint({leg,story:{...story}}),
+        travel(id,dest,o,done){
+          chase=true;stick=-1;
+          island.travelTo(id,dest,o,r=>{chase=false;stick=null;el('footer').textContent='↑ ↓ Choose    A / Enter Act';done(r)});
+        }},resume))return;
+      cross(0);
     }
     // A performed conversation. No click-through between lines and no movement
     // until the actors yield the scene. Interventions use their own edge-triggered inputs.
@@ -272,6 +301,7 @@ HH.firstNight=(()=>{
       if(!resume)island.checkpoint({leg,story:{...story}});
       island.setLamp(story.lamp!=='dark');
       chase=true;stick=-1;
+      if(leg==='ridge')HH.supperVoice16?.pages.warm();   // Ivo's lines are ready before she reaches him
       const goals={
         lamp:['Reach the homecoming light','Follow the path back through the ravine.'],
         home:['Go home to Ralena',story.warning==='silent'?'Get inside without waking the others.':'Take the warning to the Reed House.'],
@@ -286,7 +316,7 @@ HH.firstNight=(()=>{
         if(leg==='weaver')return weaver();
         if(exposed)return skyline();
         lookout();
-      });
+      },leg==='lamp'?story.crawl16?.at:null);   // after the crawl, the walk home starts at the trees (055zzzzz)
     }
     function lamp(){
       scene('Kaisola','Lisuna','When I was small, I asked Mother how Father would know me if he came home. She said, “You’ll be the one holding the lamp.”\n\nFrom the sea you can follow our lamps all the way home.', 'fear',[
@@ -348,10 +378,11 @@ HH.firstNight=(()=>{
       story.post=post;
       scene('The first oar','Lisuna',story.cord==='wrist'?'The fourth knot presses into my palm. I listen for the second knock.':'I picture Mother smoothing the cord across her knee. She’ll know whose knot it is.' ,'grief',[
         ['Listen.',()=>{
-          knock();lastOar=clock+6;
+          knock();
           scene('The first oar','Lisuna','Ne silotha.  I hear it.\n\nWood against wood. I nearly call out. Then the blade of an oar comes out of the water.\n\n“Don Álvaro?”','fear',[
             ['Stay until first light.',()=>{if(clock>=lastOar)days()}]
           ]);
+          lastOar=clock+Math.max(6,cue?cue.len+1:0);   // after Gil's voice, once the picture has had a moment
           el('nav').hidden=true;el('footer').textContent='';
         }]
       ]);
@@ -396,6 +427,9 @@ HH.firstNight=(()=>{
         return;
       }
       const dt=Math.min(.18,(now-last)/1000);clock+=dt;last=now;
+      HH.supperVoice16?.pages.run(dt);
+      if(cue){const box=el('p').children;for(let i=1;i<box.length;i++)if(box[i].style.opacity==='0'&&cue.shown(i))box[i].style.opacity='1'}
+      if(held&&clock>=held.until){held.go();return}
       if(direction){direction.tick(dt);if(direction&&!chase)island.paint();return}
       if(reel){
         if(!document.hidden)reelFrame(g,buttons,prev,dt);
@@ -428,7 +462,7 @@ HH.firstNight=(()=>{
     const edge=saved?.pending&&saved.leg==='supperReply16'&&saved.story;
     if(saved?.pending&&saved.leg&&saved.story&&!edge){
       Object.assign(story,saved.story);
-      if(HH.lisunaDays.owns(saved.leg))days(saved.leg);else depart(saved.leg,true);
+      if(saved.leg==='crawl16')crawl(true);else if(HH.lisunaDays.owns(saved.leg))days(saved.leg);else depart(saved.leg,true);
     }else{
       if(edge)Object.assign(story,edge);
       birthday=meal=HH.birthday16.start(island,wrap,story,()=>{

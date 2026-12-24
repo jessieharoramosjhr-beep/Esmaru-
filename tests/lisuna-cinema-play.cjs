@@ -143,10 +143,10 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     if(PART==='whistle')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
     if(PART==='water')kept.prep16={leg:'spring',tod:.12,water:{2:{age:24,failures:0}}};
     const leg={save:'spring',perf:'spring',unravel:'spring',rot:'spring',eye:'spring',stones:'spring',dream:'spring',afternoon:'spring',sway:'spring',heard:'spring',drink:'spring',bitenight:'night16',body:'spring',whistle:'spring',goats:'spring',pool:'spring',water:'spring',valley:'night16',family:'spring',open:'spring',watch:'spring',hunt:'hunt16',village:'weaver',bite:'rescue',strand:'spring',name:'treeline',hold:'dara',ash:'search',jar:'longway'}[PART],story=PART==='name'?told:PART==='hold'?{...base,foldKnock:false,fold:'told'}:PART==='jar'?{...kept,waterLeft:100}:PART==='ash'?{...base}:kept;
-    if(!['birthday','wave','memory','skip'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
+    if(!['birthday','wave','memory','skip','voices'].includes(PART))await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
-    if(!['birthday','wave','memory','skip'].includes(PART)){
+    if(!['birthday','wave','memory','skip','voices'].includes(PART)){
     await page.waitForFunction(l=>__fix111.ev(`HH.islandNight.trace()?.stop==='${l}'`),leg,{timeout:150000});
     console.log('staged',PART,leg,await ev('SEED'));
 
@@ -1412,6 +1412,104 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal(saved.story.ralena16,process.env.RESIST==='1'?'fought':'yielded');
       assert.equal(saved.story.supperReply16,process.env.RESIST==='1'?'sharp':'kind');
       console.log('PASS the checkpoint retains both perspectives');
+    }else if(PART==='voices'){
+      // Jessie, 23 Dec: hook up the supper voices (055zzzzy). Each line is heard in its own recorded take, the caption
+      // holds for it, mouths follow it, talking over a line fades it, a hidden tab stops it, and Ralena breathes after
+      // the memory before she refuses. After the table: her line, Lisuna's two answers and the knock's question.
+      await page.waitForSelector('#table16');
+      const meal=()=>J('HH.birthday16.trace()'),vo=async()=>(await meal()).voice,cap=()=>page.locator('#table16 span').textContent();
+      const until=async(js,ms=20000)=>page.waitForFunction(js=>!!__fix111.ev(js),js,{timeout:ms});
+      assert.ok(await ev('!!HH.supperVoice16&&HH.supperVoice16.takes.length===59'),'57 supper takes and 2 at the ravine');
+      assert.deepEqual(await J('HH.birthday16.script.filter(l=>l[1]===4).slice(0,4).map(l=>l[0])'),[16,23,51,62.5],'Lisuna moved to 16 s and 62.5 s');
+      await until('HH.birthday16.trace().voice.cur==="ivo_supper_01"&&HH.birthday16.trace().voice.playing',30000);
+      console.log('PASS Ivo heard in his own take',await vo());
+      // The harness draws only on request (__paint): the mouth is set as the table is drawn, so draw while he talks.
+      const mouthOf=async(i,n)=>{let j=0;for(let k=0;k<n;k++){await paint();j=Math.max(j,await ev('HH.birthday16.eyes.state.eyes['+i+'].jaw||0'))}return j};
+      await until('HH.birthday16.trace().voice.cur==="ivo_supper_02"&&HH.birthday16.trace().voice.playing',30000);
+      // "I cut eight…" (7.16 s) holds past its old caption time (4.3 s).
+      let m=await meal();
+      assert.ok(m.who===2&&m.until-m.time>6.4,'caption held for the take: '+(m.until-m.time).toFixed(2));
+      assert.match(await cap(),/I cut eight/);
+      let j=await mouthOf(2,3);
+      assert.ok(j>.15,'Ivo’s mouth follows his voice: '+j.toFixed(2)+' '+JSON.stringify(await vo()));
+      await shot('voices-ivo');
+      console.log('PASS Ivo’s mouth follows his take',j.toFixed(2));
+      // Lisuna answers at 16 s, not over it.
+      await until('HH.supperVoice16.state.said.some(x=>x.startsWith("lisuna_supper_01@"))',20000);
+      const at=async n=>+(await J('HH.supperVoice16.state.said.find(x=>x.startsWith("'+n+'@"))')).split('@')[1];
+      const t16=await at('lisuna_supper_01'),t9=await at('ivo_supper_02');
+      // The harness paints slowly (a frame can take a second or two here), so allow for one long frame.
+      assert.ok(t16>=15.95&&t16>=t9+7.1&&t16<t9+14,'Lisuna at 16 s, after Ivo’s take: '+t9+' '+t16);
+      console.log('PASS the caption holds for the take; Lisuna waits to 16 s',t16.toFixed(2),await J('HH.supperVoice16.state.said'));
+      // Talk over the next line on the pad: it fades and Ralena answers in her take, caption held for 6.5 s.
+      await until('(t=>t.voice.playing&&t.who!==0&&t.who!==-1)(HH.birthday16.trace())',30000);
+      const faded=(await vo()).faded;console.log('talking over',(await vo()).cur);
+      await press(pad.A);
+      await until('HH.birthday16.trace().voice.cur==="ralena_supper_11"',4000);
+      m=await meal();
+      assert.ok(m.voice.faded>faded,'Dara faded');assert.ok(m.until-m.time>5.9,'caption held for the take: '+(m.until-m.time).toFixed(2));
+      await until('HH.birthday16.trace().voice.playing',6000);
+      j=await mouthOf(0,4);
+      assert.ok(j>.12,'Ralena’s mouth: '+j.toFixed(2));
+      await shot('voices-ralena-reply');
+      console.log('PASS talking over a line fades it; Ralena answers in her take',j.toFixed(2));
+      // A hidden tab stops the voice; back, it picks up where it was.
+      const cut=(await vo()).cut;
+      await page.evaluate(()=>{Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))});
+      assert.equal((await vo()).playing,false,'silent while hidden');
+      await page.evaluate(()=>{Object.defineProperty(document,'hidden',{value:false,configurable:true});document.dispatchEvent(new Event('visibilitychange'))});
+      await until('HH.birthday16.trace().voice.playing',4000);
+      assert.ok((await vo()).cut>cut,'resumed from the same place');
+      console.log('PASS hidden tab: stops, then resumes mid-take');
+      // On to the question, the silence and the memory; hold Y to skip the memory.
+      await ev('HH.birthday16.advanceTo(214.5)');
+      await until('HH.birthday16.trace().voice.cur==="lisuna_supper_12"',20000);
+      console.log('question',(await meal()).time);
+      await until('HH.birthday16.trace().inside',30000);
+      await page.waitForTimeout(400);
+      assert.equal((await vo()).playing,false,'nothing plays in the memory from the table');
+      assert.equal((await vo()).cur,'','and nothing is waiting to');
+      await page.evaluate(()=>__padDown(3,true));
+      await until('!HH.birthday16.trace().inside',30000);
+      await page.evaluate(()=>__padDown(3,false));
+      await until('HH.birthday16.trace().voice.breath===1',4000);
+      m=await meal();
+      assert.equal(m.voice.cur,'ralena_breath_after_01');assert.ok(m.voice.holding,'the room holds for her breath');
+      const held0=m.time;await page.waitForTimeout(1500);
+      m=await meal();assert.ok(Math.abs(m.time-held0)<.05,'supper clock held: '+held0+' '+m.time);
+      await shot('voices-breath');
+      await until('/Enough, Lisuna/.test(document.querySelector("#table16 span")?.textContent||"")',12000);
+      m=await meal();assert.equal(m.voice.cur,'ralena_supper_08');assert.ok(m.voice.held>1.5,'held '+m.voice.held.toFixed(2));
+      console.log('PASS Ralena breathes, the room waits, then "Enough, Lisuna."',m.voice.held.toFixed(2));
+      await until('HH.birthday16.trace().voice.cur==="ralena_supper_07"',20000);
+      await until('HH.birthday16.trace().answering',30000);
+      await press(pad.Y);
+      await until('HH.birthday16.trace().voice.cur==="lisuna_supper_13"',4000);
+      console.log('PASS "He left us." and Lisuna’s answer, "Ena, inu."');
+      // After the table.
+      await page.waitForSelector('#lisunaNight nav button',{timeout:40000});
+      await until('HH.supperVoice16.trace().after==="ralena_supper_09"',8000);
+      await until('HH.supperVoice16.trace().afterPlaying',6000);
+      await shot('voices-after');
+      for(const [re,take] of [[/Wrap half/,'lisuna_supper_15'],[/Pass the bowl/,'ralena_supper_10'],[/Keep the lamp/,'lisuna_supper_17']]){
+        assert.match(await page.locator('#lisunaNight [aria-current=true]').textContent(),re);
+        await press(pad.A);
+        await until('HH.supperVoice16.trace().after==="'+take+'"',6000);
+        await until('HH.supperVoice16.trace().afterPlaying',6000);
+        console.log('heard',take);
+      }
+      // The ravine lines, as their pages open (recognition() in 055zzz6 passes the page text the same way).
+      for(const [text,take] of [['“You remember.”\n\nTwo soft taps answer. Then she runs.','lisuna_ravine_remember_01'],
+        ['“Aulinai, wait. I’m not afraid of you.”\n\nShe flinches at my voice.','lisuna_ravine_wait_01']]){
+        await page.evaluate(t=>__fix111.ev('HH.supperVoice16.scene('+JSON.stringify(t)+')'),text);
+        await until('HH.supperVoice16.trace().after==="'+take+'"&&HH.supperVoice16.trace().afterPlaying',6000);
+        console.log('heard',take);
+      }
+      const K=await J('["kesamolu","mavisel","vikakaavi","theiru","temulo"].map(w=>LEX72.has(w))');
+      assert.deepEqual(K,[true,true,true,true,true],'the supper words are in the Keilan dictionary');
+      const V=await J('HH.supperVoice16.trace()');
+      assert.equal(V.error,'');assert.ok(V.buffers<=12,'at most 12 decoded: '+V.buffers);
+      console.log('PASS after the table: Ralena 09, Lisuna 15, Ralena 10, Lisuna 17; Keilan words; decoded',V.buffers,'played',V.played);
     }else if(PART==='skip'){
       // Jessie, 20 Dec: hold Y ten seconds to skip the supper to the memory, and again to skip the memory.
       await page.waitForSelector('#table16');

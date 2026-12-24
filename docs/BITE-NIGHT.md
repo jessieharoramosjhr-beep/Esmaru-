@@ -87,8 +87,9 @@ Waking lines (Claude's, waiting on Jessie):
   is an inference.
 - No source found for how aboriginal Canarian households slept (mats, skins, who kept the fire). The night staging is
   [G], placed at the hearth the birthday supper already uses.
-- The hum is young Ralena's take (about 32, `08-ralena-hum`). A take of Ralena at 50 is on the wanted list
-  (`docs/VOICE-LINES-WANTED.md` §5).
+- The hum: Jessie recorded Ralena at 50 on 23 Dec, two takes (`14-ralena-hearth-hum.mp3`, 7.3 s, and
+  `14-ralena-hearth-hum-b.mp3`, 12.4 s, both about -26 LUFS). They play one after the other with a breath between, in
+  place of her young hum from the memory (`08-ralena-hum`, about 32), which stays as the fallback if they cannot load.
 
 ## Code and hooks
 - `source/main/055zzzzv-bite-night.js` (`HH.biteNight16`, owner `claude1` for its one `tick:after` cleanup):

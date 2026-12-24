@@ -275,13 +275,30 @@ const HUNGER16 = (() => {
     try { villagerDies(e); } catch (err) { console.warn('hunger16', err); }
   }
   /* ---------- everyone else, once a game day ---------- */
+  /* the last meal of the day (23 Dec: the whole village used to starve in its first week, with food in the house). A villager
+     who missed the supper pot was marked unfed, and one mark cost a whole game day of food, eleven days of a real body, though
+     their own household's store was full. Now a home feeds its own first [G; S: household silos and shared cliff granaries,
+     docs/BODY-SHAPE.md §6]. The crew ashore eat the ship's biscuit while it lasts [G: SHIP_DAYS; no source for this crew]. */
+  const SHIP_DAYS = 10, MEAL = { day: -1 }, MISSED = [.55, .35, .2]; /* a missed supper is not a day of nothing: the share still eaten on the 1st, 2nd and later days [G] */
+  function lastMeal() {
+    if (MEAL.day === dayCount) return; MEAL.day = dayCount; const S72 = typeof society72 === 'function' ? society72() : null;
+    for (const e of villagers()) { const v = e.v; if (e.dead || !v) continue; v.store16 = 0; if (v.captive) continue;
+      const hh = S72 && typeof household72 === 'function' ? household72(e) : null, has = hh && S72.pantry && S72.pantry[hh] || 0;
+      if (v.fed === false && has >= 1 && !(typeof enslaved72 === 'function' && enslaved72(e))) { S72.pantry[hh] = has - 1; v.fed = true; v.unfed72 = 0; v.store16 = 1; api.stats.home = (api.stats.home || 0) + 1; }
+      else if (has >= 1 && v.fed !== false) v.store16 = 1; /* their bread comes from home: a short town store is not theirs */
+      else if (!v.native63 && dayCount <= SHIP_DAYS) { v.store16 = .85; if (v.fed === false) { v.fed = true; v.unfed72 = 0; } } }
+  }
+  api.lastMeal = lastMeal;
+  if (typeof hungerDaily72 === 'function') { const _h = hungerDaily72; hungerDaily72 = function () { try { if (S.hunger16 !== false) lastMeal(); } catch (e) { console.warn('hunger16 meal', e); } return _h.apply(this, arguments); }; }
   const VDAY = { last: -1 };
   function villagersDaily(only) {
     const all = villagers(), V = only || all, shortTown = (town.stock.bread || 0) + (town.stock.wheat || 0) / 3 < all.length * .5;
+    if (!only) lastMeal();
     for (const e of V) { if (e.dead || !e.v || !e.v.dna) continue; const d = e.v.dna, v = e.v;
       const unfed = v.fed === false || (v.unfed72 || 0) > 0; const poor = v.captive || /servant|enslav/.test(String(v.bg || ''));
-      const need = 77 * KC * (/wood|stone|smith|farm|guard|waterbearer|sexton|miller|groom|warden|raker|collector/.test(v.job && v.job.k || '') ? 1.35 : 1);
-      let ate = unfed ? 0 : shortTown ? (poor ? .45 : .7) : 1;
+      const need = 77 * KC * (/wood|stone|smith|farm|guard|waterbearer|sexton|miller|groom|warden|raker|collector/.test(v.job && v.job.k || '') ? 1.35 : 1) *
+        Math.pow(Math.min(1, q(d)), 2.5); /* a wasted body burns less: smaller, slower, colder [S: Minnesota study, Müller 2015, PMID 26399868; G: the exponent] */
+      let ate = unfed ? MISSED[Math.min(2, Math.max(0, (v.unfed72 || 1) - 1))] : Math.max(v.store16 || 0, shortTown ? (poor ? .45 : .7) : 1);
       /* the land: someone who knows it finds fern root, mocan, shellfish */
       if (ate < 1 && !v.captive) { const [hx, hz] = (() => { try { const b = propById(v.home); if (b) return [b.cx, b.cz]; } catch (_) {} return [e.x, e.z]; })(); const f = Math.min(1 - ate, foodKnow(e) * wildAt(hx, hz) * .8); if (f > .05) { ate += f; v.forage16 = dayCount; } }
       /* sickness: fever burns, the flux wastes, the sick eat less */
@@ -330,8 +347,11 @@ const HUNGER16 = (() => {
     try { if (typeof bmOn !== 'undefined' && bmOn || IN.on || S.hunger16 === false) return a; const e = nearestHungry(); if (!e) return a;
       a.unshift({ n: 'Give ' + e.v.name + ' food (' + e.v.starve16 + ')', ic: '', fn: () => feed(e) }); } catch (_) {} return a;
   }, { id: 'claude1/hunger16:acts', owner: 'claude1', order: 99436 });
-  /* physDaily moves fat and muscle the old way; for the player the energy balance owns them now */
-  { const _p = physDaily; physDaily = function () { const d = playerDNA(), k = d && [d.fat, d.fit]; const r = _p.apply(this, arguments); try { if (k && S.hunger16 !== false) { d.fat = k[0]; d.fit = k[1]; } } catch (_) {} return r; }; }
+  /* physDaily moves fat and muscle the old way; the energy balance owns the player’s now */
+  { const _p = physDaily; physDaily = function () { const d = playerDNA(), k = d && [d.fat, d.fit], on = S.hunger16 !== false;
+    /* and for anyone hungry: the old rule thinned the same people a second time whenever the town store was low */
+    const thin = on ? villagers().filter(e => e.v && e.v.dna && (e.v.starve16 || e.v.dna.starve1 > 0 || q(e.v.dna) < .97)).map(e => [e.v.dna, e.v.dna.fat, e.v.dna.fit]) : [];
+    const r = _p.apply(this, arguments); try { if (k && on) { d.fat = k[0]; d.fit = k[1]; } for (const t of thin) { t[0].fat = t[1]; t[0].fit = t[2]; } } catch (_) {} return r; }; }
   /* pose: slumped, slow, head down, arms hanging */
   const byUid = new Map(); let byT = 0;
   function index() { const t = performance.now(); if (t - byT < 700) return; byT = t; byUid.clear(); try { for (const e of ents) if (e.v && e.v.dna && e.v.starve16 && e.v.starve16 !== 'thin') byUid.set(e.v.dna.uid, e.v.starve16); const d = playerDNA(); const s = stageOf(d); if (s && s !== 'thin') byUid.set(d.uid, s); } catch (_) {} }

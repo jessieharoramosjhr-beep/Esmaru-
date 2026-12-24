@@ -39,3 +39,41 @@ with tools/briefs/lead_page.py).
 
 23 December update (4): the second night. Every brief now opens with a fourth 23 December page, "The second night"
 (the bite comes back as a dream; at home Lisuna wakes to Ralena humming at the hearth; tools/briefs/update-2026-12-23d.json).
+
+23 December update (6): story replay and the mission pause. Every brief now opens with a 23 December page, "Story replay
+and the mission pause" (Settings → Story replays Lisuna's missions in a hidden seventh world; her act gets a pause with
+Restart checkpoint and, after three tries, Skip checkpoint; tools/briefs/update-2026-12-23f.json). Update (5),
+tools/briefs/update-2026-12-23e.json (Two Steps Out and the hands), is written but not yet applied to the briefs.
+
+23 December update (8): black sand. Five briefs open with a page on it: Game Bible, Reference Art, Music, Gameplay and
+Controller, and Development Notes. The others are untouched, as nothing in them changed. The shell sand line and the golden
+dunes are corrected in place in the Game Bible and the Reference Art Brief. The game still draws pale sand
+(docs/VILLAGE-REALISM.md). Made from tools/briefs/update-2026-12-23h.json.
+
+23 December update (11): Story missions locked until played. The Gameplay and Controller brief, the Development Notes and
+the Playtest Screenshots open with it (Jessie: "Locked until you've played"; tools/briefs/update-2026-12-23k.json).
+
+23 December update (10): her eyes at night. Six briefs open with a 23 December page, "Her eyes at night" (the night's
+first person made cinematic without taking the pad away: breath and the crawl's strokes in the view, held breath and a
+pulse, glances toward a voice, a light or a twig breaking in the woods, the view narrowing with the fear, no cuts after
+the crawl; tools/briefs/update-2026-12-23j.json). The Language and Mainland Peoples briefs are untouched.
+
+23 December update (9): the night's score, the crawl and its rig. Every brief now opens with a 23 December page, "The
+night's score, the crawl and its rig" (the night scored from the Keilan tune; the crawl away from the landing on the left
+stick, freezing when the lantern comes near; her hands planted on the sand in turn, a knee drawn up and out, her body
+lying along the slope; tools/briefs/update-2026-12-23i.json).
+
+23 December update (12): a script for every mission in Lisuna's act. The Game Bible, Language brief and Development
+Notes open with a page on the fourteen new scripts in docs/scripts, one per mission, with their ElevenLabs lines. The others
+are untouched, as no game code changed (tools/briefs/update-2026-12-23l.json).
+
+23 December update (7): the supper voices. Every brief now opens with a 23 December page, "The supper voices" (all 57
+takes of A Place at Supper play at the table and after it, in Keilan with English captions; the 16 supper words join the
+game's dictionary; Ralena's hearth hum is her two new takes at fifty; tools/briefs/update-2026-12-23g.json).
+
+22 December, A Place at Supper • script and 57 recordings, not hooked up
+Three briefs open with a page on the birthday supper's voices: Game Bible, Language and Development Notes. The others are
+untouched, as nothing in them changed. Made from tools/briefs/update-2026-12-22-supper.json.
+
+22 December, the Keilan sentence check • tool only
+The Language brief opens with a page on it. The others are untouched. Made from tools/briefs/update-2026-12-22-sentences.json.

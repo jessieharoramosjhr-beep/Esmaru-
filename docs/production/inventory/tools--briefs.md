@@ -5,7 +5,9 @@
 | Path | Bytes |
 |---|---:|
 | [tools/briefs/lead_page.py](../../../tools/briefs/lead_page.py) | 8778 |
+| [tools/briefs/update-2026-12-22-sentences.json](../../../tools/briefs/update-2026-12-22-sentences.json) | 1530 |
 | [tools/briefs/update-2026-12-22-sisters.json](../../../tools/briefs/update-2026-12-22-sisters.json) | 16014 |
+| [tools/briefs/update-2026-12-22-supper.json](../../../tools/briefs/update-2026-12-22-supper.json) | 3424 |
 | [tools/briefs/update-2026-12-22.json](../../../tools/briefs/update-2026-12-22.json) | 14214 |
 | [tools/briefs/update-2026-12-22b.json](../../../tools/briefs/update-2026-12-22b.json) | 7863 |
 | [tools/briefs/update-2026-12-22c.json](../../../tools/briefs/update-2026-12-22c.json) | 6046 |
@@ -13,3 +15,11 @@
 | [tools/briefs/update-2026-12-23b.json](../../../tools/briefs/update-2026-12-23b.json) | 4150 |
 | [tools/briefs/update-2026-12-23c.json](../../../tools/briefs/update-2026-12-23c.json) | 4366 |
 | [tools/briefs/update-2026-12-23d.json](../../../tools/briefs/update-2026-12-23d.json) | 5725 |
+| [tools/briefs/update-2026-12-23e.json](../../../tools/briefs/update-2026-12-23e.json) | 10328 |
+| [tools/briefs/update-2026-12-23f.json](../../../tools/briefs/update-2026-12-23f.json) | 6024 |
+| [tools/briefs/update-2026-12-23g.json](../../../tools/briefs/update-2026-12-23g.json) | 4236 |
+| [tools/briefs/update-2026-12-23h.json](../../../tools/briefs/update-2026-12-23h.json) | 5782 |
+| [tools/briefs/update-2026-12-23i.json](../../../tools/briefs/update-2026-12-23i.json) | 11364 |
+| [tools/briefs/update-2026-12-23j.json](../../../tools/briefs/update-2026-12-23j.json) | 5916 |
+| [tools/briefs/update-2026-12-23k.json](../../../tools/briefs/update-2026-12-23k.json) | 2390 |
+| [tools/briefs/update-2026-12-23l.json](../../../tools/briefs/update-2026-12-23l.json) | 4025 |

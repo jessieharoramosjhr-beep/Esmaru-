@@ -1,0 +1,32 @@
+{
+ "label": "E S M A R U   /   22 DECEMBER 2026   •   THE SENTENCE CHECK",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Language-Brief.pdf": {
+   "title": "Keilan: is the sentence right?",
+   "sections": [
+    [
+     "What changed",
+     "The Keilan checker used to know only whether a word exists. Jessie asked for it to know whether a sentence is right. It now reads the whole line by this brief's grammar and compares it with the English."
+    ],
+    [
+     "How to use it",
+     "node tools/keilan/check.cjs \"Si ko romatami vastiltha. | You kept that knot.\" The answer is RIGHT, LOOK, WRONG or CAN'T TELL, with a word-for-word reading. Always give the English."
+    ],
+    [
+     "Mistakes it catches",
+     "The verb not last. The thing before the doer. No ending for how the speaker knows. A question without -ne. -tha on somebody else's future. ma in the wrong place. -li on things. Prepositions instead of endings."
+    ],
+    [
+     "Found on the first run",
+     "Three recorded supper lines put the thing before the doer. Jessie recorded them again the same day, and all 57 now pass. Two opening-film lines have small slips and stay as they are. See docs/KEILAN-CHECKER.md."
+    ],
+    [
+     "Limits",
+     "RIGHT means no rule here is broken. It does not judge tone or idiom, and it does not replace Jessie's approval."
+    ]
+   ]
+  }
+ }
+}

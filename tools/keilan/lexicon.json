@@ -218,1710 +218,2572 @@
  "words": {
   "aa": {
    "gloss": "be",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "aan": {
    "gloss": "one",
+   "kind": "number",
    "src": "brief dictionary"
   },
   "aano": {
    "gloss": "true",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "aanokitha": {
    "gloss": "evidence (true mark)",
+   "kind": "noun",
    "src": "brief Keilan culture words"
   },
   "aansa": {
    "gloss": "alone",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "aanve": {
    "gloss": "a broken Keeping; a debt to the dead",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
+  },
+  "aanvetan": {
+   "gloss": "a breaker of the Keeping",
+   "kind": "person",
+   "src": "game: 027-ko-v105-knockouts-and-grudges.js"
   },
   "aate": {
    "gloss": "dance",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "aho": {
    "gloss": "bone",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "aiko": {
    "gloss": "come",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "ainoltha": {
    "gloss": "orphan",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "ainul": {
    "gloss": "eye",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "akolos": {
    "gloss": "dawn",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "alve": {
    "gloss": "live",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "anai": {
    "gloss": "food",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "aroru": {
    "gloss": "storm",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "atel": {
+   "gloss": "net (new root)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "athi": {
    "gloss": "seed",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "atho": {
    "gloss": "father",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "aulimaan": {
    "gloss": "storm eagle",
+   "kind": "animal",
    "src": "KEILAN72 lexicon"
   },
   "aulin": {
    "gloss": "lamp, a kept light",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "aumi": {
    "gloss": "to weigh, to judge",
+   "kind": "verb",
    "src": "brief Keilan culture words"
   },
   "aumivaana": {
    "gloss": "critique (weighing speech)",
+   "kind": "noun",
    "src": "brief Keilan culture words"
   },
   "aunsi": {
    "gloss": "the warmth of the dead in the hearth smoke",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "ekumas": {
    "gloss": "cloud",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "ela": {
    "gloss": "water",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "elakuthe": {
+   "gloss": "to be baptised; literally to take the water",
+   "kind": "verb",
+   "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
+  },
+  "elatol": {
+   "gloss": "river; literally water path",
+   "kind": "noun",
+   "src": "game: 030-buildbook-v113.js"
   },
   "elve": {
    "gloss": "answer",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "emu": {
    "gloss": "granary",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "ena": {
    "gloss": "yes",
+   "kind": "particle",
    "src": "brief dictionary"
   },
   "ensu": {
    "gloss": "empty",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "esa": {
    "gloss": "name used in the house",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "esen": {
    "gloss": "name",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "esmaru": {
    "gloss": "the island; literally true ground",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "esutha": {
    "gloss": "hunter",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "ethonluu": {
    "gloss": "before",
+   "kind": "adverb",
    "src": "brief dictionary"
+  },
+  "ethun": {
+   "gloss": "to use (new root)",
+   "kind": "verb",
+   "src": "brief 1.1 words (049)"
   },
   "eto": {
    "gloss": "never",
+   "kind": "adverb",
    "src": "brief dictionary"
   },
   "eval": {
    "gloss": "walk",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "hai": {
    "gloss": "who?",
+   "kind": "question",
    "src": "brief dictionary"
+  },
+  "haulel": {
+   "gloss": "steam; literally hot breath, from hauli",
+   "kind": "noun",
+   "src": "game: 030-buildbook-v113.js"
   },
   "hauli": {
    "gloss": "breath",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "haumal": {
+   "gloss": "horse; the tall beast the Castilians ride",
+   "kind": "animal",
+   "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
   },
   "havun": {
    "gloss": "smoke",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "heimes": {
    "gloss": "quiet",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "heme": {
    "gloss": "chicken",
+   "kind": "animal",
    "src": "brief dictionary"
   },
   "hen": {
    "gloss": "what?",
+   "kind": "question",
    "src": "brief dictionary"
   },
   "hene": {
    "gloss": "hide",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "hensi": {
    "gloss": "why?",
+   "kind": "question",
    "src": "brief dictionary"
   },
   "henta": {
    "gloss": "die",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "hesu": {
    "gloss": "cough",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "heti": {
    "gloss": "teach",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "hiko": {
+   "gloss": "fig, the settlers’ tree (loanword from higo)",
+   "kind": "noun",
+   "src": "game: 041-outlaw-v119-1.js"
   },
   "hilirel": {
    "gloss": "war",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "himal": {
    "gloss": "grave",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "himaltesen": {
    "gloss": "grave stone",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "himutis": {
    "gloss": "twin",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "hirail": {
    "gloss": "sleeping mat",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "hisnehi": {
+   "gloss": "sound (new root)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "hiva": {
    "gloss": "weep",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "hivasu": {
    "gloss": "sad",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "hoka": {
    "gloss": "carry",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "hokatan": {
+   "gloss": "one who is held, a slave; literally one carried off",
+   "kind": "person",
+   "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
+  },
+  "hokavavu": {
+   "gloss": "bag (hoka carry + vavu basket)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "homu": {
    "gloss": "buy",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "honthon": {
    "gloss": "king",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "horaa": {
    "gloss": "debt",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "hotal": {
    "gloss": "green, blue",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "huke": {
    "gloss": "bronze, brass",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "hula": {
    "gloss": "call",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "hulaka": {
    "gloss": "bobo auk",
+   "kind": "animal",
    "src": "KEILAN72 lexicon"
   },
   "hulavaana": {
    "gloss": "pray",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "huleka": {
+   "gloss": "bell; literally the caller",
+   "kind": "noun",
+   "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
   },
   "hulil": {
    "gloss": "sky",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "humei": {
    "gloss": "night",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "humeisa": {
    "gloss": "at night, tonight",
+   "kind": "adverb",
    "src": "KEILAN72 lexicon"
+  },
+  "humeitole": {
+   "gloss": "to run to the woods by night (the Castilians say alzado, risen)",
+   "kind": "verb",
+   "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
   },
   "humen": {
    "gloss": "dark",
+   "kind": "adjective",
    "src": "brief dictionary"
+  },
+  "humenvaalu": {
+   "gloss": "black sand, the beaches of the north",
+   "kind": "noun",
+   "src": "game: 041-outlaw-v119-1.js"
   },
   "humono": {
    "gloss": "owl",
+   "kind": "animal",
    "src": "brief dictionary"
   },
   "huno": {
    "gloss": "wear",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "hunsoin": {
+   "gloss": "to send (new root)",
+   "kind": "verb",
+   "src": "brief 1.1 words (049)"
   },
   "huse": {
    "gloss": "all, every",
+   "kind": "particle",
    "src": "brief dictionary"
   },
   "husuha": {
    "gloss": "year",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "hutha": {
    "gloss": "to, toward",
+   "kind": "particle",
    "src": "brief dictionary"
   },
   "huthin": {
    "gloss": "only",
+   "kind": "adverb",
    "src": "brief dictionary"
   },
   "huure": {
    "gloss": "womb",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "huva": {
    "gloss": "sleep",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "huvaveel": {
+   "gloss": "bedroll (huva sleep + veel cloth)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "huvel": {
    "gloss": "bed, sleeping place",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "ihel": {
    "gloss": "the rains",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "ilma": {
    "gloss": "five",
+   "kind": "number",
    "src": "brief dictionary"
   },
   "ilmaan": {
    "gloss": "six",
+   "kind": "number",
    "src": "brief dictionary"
   },
   "ilmakathu": {
    "gloss": "nine",
+   "kind": "number",
    "src": "brief dictionary"
   },
   "ilmameis": {
    "gloss": "eight",
+   "kind": "number",
    "src": "brief dictionary"
   },
   "ilmatavi": {
    "gloss": "seven",
+   "kind": "number",
    "src": "brief dictionary"
   },
   "ilmilma": {
    "gloss": "twenty-five; a hand of hands",
+   "kind": "number",
    "src": "KEILAN72 lexicon"
   },
   "ilmilmakathu": {
    "gloss": "a hundred",
+   "kind": "number",
    "src": "brief dictionary"
   },
   "ilo": {
    "gloss": "own",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "ilu": {
    "gloss": "then",
+   "kind": "adverb",
    "src": "brief Keilan culture words"
   },
   "inu": {
    "gloss": "mother",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "isku": {
    "gloss": "cook",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "ithe": {
    "gloss": "drink",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "ivuus": {
    "gloss": "knife",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "kaala": {
    "gloss": "open",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "kaalan": {
+   "gloss": "free, unheld; from kaala, to open",
+   "kind": "adjective",
+   "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
   },
   "kaalavaana": {
    "gloss": "explanation (open speech)",
+   "kind": "noun",
    "src": "brief Keilan culture words"
   },
   "kaavi": {
    "gloss": "day",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "kaimo": {
    "gloss": "love",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "kaimon": {
    "gloss": "spouse, partner",
+   "kind": "person",
    "src": "brief dictionary"
+  },
+  "kaimoni": {
+   "gloss": "a wedding; literally partner-making",
+   "kind": "noun",
+   "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
   },
   "kaisola": {
    "gloss": "the night light kept for those coming home",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "kaivo": {
    "gloss": "how?",
+   "kind": "question",
    "src": "brief dictionary"
+  },
+  "kamana": {
+   "gloss": "bell (loanword from campana)",
+   "kind": "noun",
+   "src": "game: 041-outlaw-v119-1.js"
   },
   "kamu": {
    "gloss": "set free",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "karu": {
    "gloss": "ear",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "kastila": {
    "gloss": "Castilian, Castilians (loanword)",
+   "kind": "person",
    "src": "KEILAN72 lexicon"
   },
   "kathilma": {
    "gloss": "twenty",
+   "kind": "number",
    "src": "brief dictionary"
   },
   "kathu": {
    "gloss": "four",
+   "kind": "number",
    "src": "brief dictionary"
   },
   "katu": {
    "gloss": "neck",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "kaumi": {
    "gloss": "to burn a herb, to smoke a room clean",
+   "kind": "verb",
    "src": "KEILAN72 lexicon"
   },
   "kaumoti": {
    "gloss": "ash wolf",
+   "kind": "animal",
    "src": "KEILAN72 lexicon"
   },
   "kaun": {
    "gloss": "when?",
+   "kind": "question",
    "src": "brief dictionary"
   },
   "kauthes": {
    "gloss": "again",
+   "kind": "adverb",
    "src": "brief dictionary"
   },
   "kehel": {
    "gloss": "skin",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "kehi": {
    "gloss": "good",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "kei": {
    "gloss": "if",
+   "kind": "particle",
    "src": "brief dictionary"
   },
   "keila": {
    "gloss": "hearth",
+   "kind": "noun",
    "src": "brief Keilan culture words"
   },
   "keilakitha": {
    "gloss": "hearth marks, the island script",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "keilan": {
    "gloss": "the hearth people; their language",
+   "kind": "person",
    "src": "KEILAN72 lexicon"
   },
   "keilatan": {
    "gloss": "keeper: an adult who holds a hearth and its land",
+   "kind": "person",
    "src": "KEILAN72 lexicon"
   },
   "keilun": {
    "gloss": "sword",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "keivami": {
+   "gloss": "toasted barley meal, eaten stirred into milk or water (the settlers call it gofio, as on the Canaries)",
+   "kind": "noun",
+   "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
   },
   "keivu": {
    "gloss": "hot",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "keivun": {
    "gloss": "heart",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "kelnukan": {
    "gloss": "grandchild",
+   "kind": "person",
    "src": "brief dictionary"
+  },
+  "kemau": {
+   "gloss": "to press (new root)",
+   "kind": "verb",
+   "src": "brief 1.1 words (049)"
   },
   "kenau": {
    "gloss": "god",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "keremi": {
    "gloss": "goat",
+   "kind": "animal",
    "src": "brief dictionary"
   },
   "kero": {
    "gloss": "ancestor",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "kesa": {
    "gloss": "cut",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "kesel": {
+   "gloss": "the curved wooden scraper for the skin, from kesa",
+   "kind": "noun",
+   "src": "game: 030-buildbook-v113.js"
   },
   "keske": {
    "gloss": "head",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "kesmun": {
    "gloss": "a grove under a cutting ban",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
+  },
+  "kesumi": {
+   "gloss": "sea urchin; anything that leaves spines in you",
+   "kind": "animal",
+   "src": "game: 041-outlaw-v119-1.js"
   },
   "kihimu": {
    "gloss": "weaver",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "kinlulul": {
    "gloss": "captive, enslaved",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "kitha": {
    "gloss": "a mark",
+   "kind": "verb",
    "src": "brief Keilan culture words"
+  },
+  "kithakosu": {
+   "gloss": "keyboard (kitha mark + kosu wood)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "kithanoma": {
    "gloss": "to write (mark-give)",
+   "kind": "verb",
    "src": "brief Keilan culture words"
   },
   "kithatamo": {
    "gloss": "book (house of marks)",
+   "kind": "noun",
    "src": "brief Keilan culture words"
+  },
+  "kithavasta": {
+   "gloss": "the kept mark: a written agreement both sides keep (what the Castilians call las paces)",
+   "kind": "noun",
+   "src": "game: 041-outlaw-v119-1.js"
   },
   "kitheke": {
    "gloss": "to read (literally to see marks)",
+   "kind": "verb",
    "src": "KEILAN72 lexicon"
+  },
+  "kitheketan": {
+   "gloss": "the friar; literally one who reads marks aloud",
+   "kind": "person",
+   "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
+  },
+  "kithetan": {
+   "gloss": "mark-maker: the friar who writes in the European marks",
+   "kind": "person",
+   "src": "game: 041-outlaw-v119-1.js"
   },
   "kivo": {
    "gloss": "child",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "kivomu": {
    "gloss": "young person, not yet chosen",
+   "kind": "person",
    "src": "KEILAN72 lexicon"
   },
   "kivon": {
    "gloss": "young, new",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "ko": {
    "gloss": "that",
+   "kind": "particle",
    "src": "brief dictionary"
   },
   "kolte": {
    "gloss": "spirit",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "koro": {
    "gloss": "light (not heavy)",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "kosa": {
    "gloss": "there",
+   "kind": "adverb",
    "src": "brief dictionary"
   },
   "kosla": {
    "gloss": "sickness",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "kosu": {
    "gloss": "tree",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "kosuviiken": {
+   "gloss": "pine nut (kosu tree + viiken nut)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "kosvu": {
    "gloss": "break",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "kotii": {
    "gloss": "palm oil",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "kula": {
    "gloss": "ask",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "kuleno": {
    "gloss": "pot",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "kumo": {
    "gloss": "bowl",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "kune": {
    "gloss": "meat",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "kuthe": {
    "gloss": "take",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "kuthetan": {
+   "gloss": "a taker: one who takes what belongs to a hearth",
+   "kind": "person",
+   "src": "game: 027-ko-v105-knockouts-and-grudges.js"
   },
   "kutho": {
    "gloss": "arrow",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "kuunes": {
    "gloss": "bow",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "kuvai": {
+   "gloss": "plant fibre (new root)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "lahe": {
    "gloss": "woman",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "laka": {
    "gloss": "tooth",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "lake": {
    "gloss": "count, number",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
+  },
+  "lakemavi": {
+   "gloss": "a ration; literally counted bread",
+   "kind": "noun",
+   "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
   },
   "lakenel": {
    "gloss": "tally stick",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "lakesu": {
    "gloss": "count",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "lakus": {
    "gloss": "red",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "lameki": {
    "gloss": "flatbread of island grain",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
+  },
+  "lamul": {
+   "gloss": "ring, loop (new root)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "lasele": {
    "gloss": "crocodile",
+   "kind": "animal",
    "src": "brief dictionary"
   },
   "lasivo": {
    "gloss": "dune hare",
+   "kind": "animal",
    "src": "KEILAN72 lexicon"
   },
   "lason": {
    "gloss": "sing",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "laume": {
    "gloss": "song",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "laumetamo": {
+   "gloss": "chapel, church; literally song house",
+   "kind": "noun",
+   "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
   },
   "laumoi": {
    "gloss": "dance",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "lauve": {
    "gloss": "full",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "laveruun": {
    "gloss": "town",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "le": {
    "gloss": "and",
+   "kind": "particle",
    "src": "brief dictionary"
   },
   "lekalo": {
    "gloss": "enemy",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "lemai": {
    "gloss": "tongue",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "lenkee": {
    "gloss": "glad",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "lenu": {
    "gloss": "say, speak",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "lerata": {
    "gloss": "the dry season",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "letheen": {
    "gloss": "dry",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "leve": {
    "gloss": "also",
+   "kind": "adverb",
    "src": "brief dictionary"
   },
   "like": {
    "gloss": "weak",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "liki": {
    "gloss": "flower",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "lirel": {
    "gloss": "dusk",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "lise": {
    "gloss": "medicine",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "lisu": {
    "gloss": "rain",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "livo": {
    "gloss": "rice",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "lolvon": {
    "gloss": "chain, shackle",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "losinthu": {
    "gloss": "dream",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "loska": {
    "gloss": "ash",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "lotun": {
    "gloss": "back",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "lulnei": {
    "gloss": "trader",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "lumi": {
    "gloss": "foot",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "luthe": {
    "gloss": "earth, soil",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "ma": {
    "gloss": "not",
+   "kind": "particle",
    "src": "brief dictionary"
   },
   "mailo": {
    "gloss": "a fishing ground under a closing",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "maise": {
    "gloss": "fish",
+   "kind": "animal",
    "src": "brief dictionary"
+  },
+  "malno": {
+   "gloss": "deer (new root)",
+   "kind": "animal",
+   "src": "brief 1.1 words (049)"
   },
   "mana": {
    "gloss": "no",
+   "kind": "particle",
    "src": "brief dictionary"
   },
   "masai": {
    "gloss": "sweet",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "masothol": {
    "gloss": "freedom",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "mauhas": {
    "gloss": "canoe",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "mave": {
    "gloss": "mouth",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "maveste": {
+   "gloss": "not-guest: one who broke guesthood",
+   "kind": "person",
+   "src": "game: 027-ko-v105-knockouts-and-grudges.js"
   },
   "mavi": {
    "gloss": "bread",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "mavilun": {
+   "gloss": "wheat; literally bread field",
+   "kind": "noun",
+   "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
   },
   "meirin": {
    "gloss": "very",
+   "kind": "adverb",
    "src": "brief dictionary"
   },
   "meis": {
    "gloss": "three",
+   "kind": "number",
    "src": "brief dictionary"
   },
   "meisilma": {
    "gloss": "fifteen; three hands",
+   "kind": "number",
    "src": "KEILAN72 lexicon"
+  },
+  "meiskeila": {
+   "gloss": "of three hearths: someone of an island hearth, a Castilian one and a mainland one",
+   "kind": "person",
+   "src": "game: 034-story-v118.js"
   },
   "metho": {
    "gloss": "drum",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "miholo": {
    "gloss": "hill",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "milol": {
    "gloss": "star",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "mimi": {
    "gloss": "wake",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "mirehun": {
    "gloss": "blue reedhen",
+   "kind": "animal",
    "src": "KEILAN72 lexicon"
   },
   "mokis": {
    "gloss": "from",
+   "kind": "particle",
    "src": "brief dictionary"
   },
   "molnoma": {
    "gloss": "to feed (literally to give eating)",
+   "kind": "verb",
    "src": "KEILAN72 lexicon"
   },
   "molo": {
    "gloss": "eat",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "molu": {
    "gloss": "thing",
+   "kind": "noun",
    "src": "brief Keilan culture words"
   },
   "momau": {
    "gloss": "or",
+   "kind": "particle",
    "src": "brief dictionary"
   },
   "mome": {
    "gloss": "mask",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "montasi": {
    "gloss": "lamp centipede",
+   "kind": "animal",
    "src": "KEILAN72 lexicon"
   },
   "muhaa": {
    "gloss": "short",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "munmi": {
    "gloss": "market",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "murisa": {
    "gloss": "barrow rat",
+   "kind": "animal",
    "src": "KEILAN72 lexicon"
+  },
+  "musen": {
+   "gloss": "foul, filthy; what spoils water",
+   "kind": "adjective",
+   "src": "game: 030-buildbook-v113.js"
   },
   "muvi": {
    "gloss": "with",
+   "kind": "particle",
    "src": "brief dictionary"
   },
   "muvu": {
    "gloss": "black",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "nala": {
    "gloss": "hold",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "nale": {
    "gloss": "swear an oath",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "nasi": {
    "gloss": "we (with you)",
+   "kind": "pronoun",
    "src": "brief dictionary"
+  },
+  "natau": {
+   "gloss": "a blow, a hit (new root)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "naurol": {
    "gloss": "heavy",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "ne": {
    "gloss": "I, me",
+   "kind": "pronoun",
    "src": "brief dictionary"
   },
   "nehus": {
    "gloss": "bad",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "neka": {
    "gloss": "iron",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "nelo": {
    "gloss": "think",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "nelve": {
    "gloss": "steal",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "neno": {
    "gloss": "village",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "nera": {
    "gloss": "we (not you)",
+   "kind": "pronoun",
    "src": "brief dictionary"
   },
   "nerethu": {
    "gloss": "always",
+   "kind": "adverb",
    "src": "brief dictionary"
   },
   "nesas": {
    "gloss": "harvest",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "nesis": {
    "gloss": "big",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "nethuso": {
    "gloss": "price",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "neti": {
    "gloss": "work",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "netikosu": {
+   "gloss": "workbench (neti work + kosu tree)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
+  },
+  "netimolu": {
+   "gloss": "tool (neti work + molu thing)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "nitelmaan": {
    "gloss": "shrine",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "noinisthe": {
    "gloss": "friend",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "noisun": {
    "gloss": "white, pale",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "noku": {
    "gloss": "make",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "nokutolmi": {
+   "gloss": "recipe (noku make + tolmi path)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "noma": {
    "gloss": "give",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "nuhil": {
    "gloss": "yam",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "nule": {
    "gloss": "leaf",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "nunu": {
    "gloss": "grandparent",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "nusmo": {
    "gloss": "flee, run away",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "nute": {
    "gloss": "hand",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "nutemolu": {
+   "gloss": "the hand row (hotbar) (nute hand + molu thing)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "nuve": {
    "gloss": "come home, return",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "nuvetan": {
    "gloss": "the Pale; literally those who come home",
+   "kind": "person",
    "src": "KEILAN72 lexicon"
   },
   "nuvikei": {
    "gloss": "night shearwater",
+   "kind": "animal",
    "src": "KEILAN72 lexicon"
   },
   "ola": {
    "gloss": "pale, white",
+   "kind": "adjective",
    "src": "KEILAN72 lexicon"
   },
   "olme": {
    "gloss": "moon",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "olsamel": {
    "gloss": "pale smoke; the smoke from a hearth no one keeps",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "olsu": {
    "gloss": "many, much",
+   "kind": "particle",
    "src": "brief dictionary"
   },
   "olvun": {
    "gloss": "forest",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "olvunki": {
    "gloss": "uphill, inland",
+   "kind": "adverb",
    "src": "KEILAN72 lexicon"
+  },
+  "olvunsel": {
+   "gloss": "the edge of the woods, where food is left for the Pale",
+   "kind": "noun",
+   "src": "game: 041-outlaw-v119-1.js"
   },
   "orili": {
    "gloss": "remember",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "orilikitha": {
+   "gloss": "bookmark (orili remember + kitha mark (vastakitha is taken: a Crown paper))",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "osi": {
    "gloss": "but",
+   "kind": "particle",
    "src": "brief dictionary"
   },
   "othii": {
    "gloss": "build",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "othon": {
    "gloss": "tears",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "raanii": {
    "gloss": "root",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "raho": {
    "gloss": "bee, honey",
+   "kind": "animal",
    "src": "brief dictionary"
   },
   "raleta": {
    "gloss": "ash crane",
+   "kind": "animal",
    "src": "KEILAN72 lexicon"
   },
   "ranol": {
    "gloss": "run",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "rarel": {
+   "gloss": "to play; a game (new root)",
+   "kind": "verb",
+   "src": "brief 1.1 words (049)"
+  },
+  "rarelkitha": {
+   "gloss": "code (rarel game + kitha mark: the game's marks)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
+  },
+  "rarelmolu": {
+   "gloss": "controller (rarel play + molu thing)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
+  },
+  "rareltalo": {
+   "gloss": "player (rarel play + talo person)",
+   "kind": "person",
+   "src": "brief 1.1 words (049)"
   },
   "rasau": {
    "gloss": "crab",
+   "kind": "animal",
    "src": "brief dictionary"
   },
   "reerun": {
    "gloss": "widow, widower",
+   "kind": "person",
    "src": "brief dictionary"
+  },
+  "reivohe": {
+   "gloss": "picture (new root)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "remo": {
    "gloss": "oyster, shellfish",
+   "kind": "animal",
    "src": "brief dictionary"
   },
   "remus": {
    "gloss": "help",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "rethau": {
    "gloss": "well, healthy",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "rike": {
    "gloss": "lord, chief",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "rimankul": {
    "gloss": "tomorrow",
+   "kind": "adverb",
    "src": "brief dictionary"
   },
   "rokol": {
    "gloss": "scar, brand",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "roluu": {
    "gloss": "milk",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "roma": {
    "gloss": "bind, chain",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "romaveel": {
+   "gloss": "bandage (roma bind + veel cloth)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "roolthula": {
    "gloss": "monkey",
+   "kind": "animal",
    "src": "brief dictionary"
   },
   "rosi": {
    "gloss": "peace",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "rosnun": {
    "gloss": "bring",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "rote": {
    "gloss": "gift",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "rovi": {
+   "gloss": "rush, the reed cut for fibre (new root)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "ruka": {
    "gloss": "gold",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "rulensi": {
    "gloss": "life",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "ruukan": {
    "gloss": "one who carries the dead's knowledge (a grave keeper, or a Pale who has eaten)",
+   "kind": "person",
    "src": "KEILAN72 lexicon"
   },
   "ruuntalvai": {
    "gloss": "mother's brother",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "ruvei": {
    "gloss": "the bloom, the pollen season",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "ruvu": {
    "gloss": "fisher",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "sailautho": {
    "gloss": "after",
+   "kind": "adverb",
    "src": "brief dictionary"
   },
   "samel": {
    "gloss": "smoke of burned herbs",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "sameli": {
    "gloss": "the herb burned in bloom season",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
+  },
+  "samelsau": {
+   "gloss": "a smoke bath of burned herbs (the Originals’ way of getting clean)",
+   "kind": "noun",
+   "src": "game: 027-ko-v105-knockouts-and-grudges.js"
   },
   "sanu": {
    "gloss": "place",
+   "kind": "noun",
    "src": "brief Keilan culture words"
   },
   "sanvoi": {
    "gloss": "praise-singer,",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "sasil": {
    "gloss": "strong",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "sasvu": {
    "gloss": "healer",
+   "kind": "person",
    "src": "brief dictionary"
+  },
+  "sauli": {
+   "gloss": "to wash, to bathe",
+   "kind": "verb",
+   "src": "game: 027-ko-v105-knockouts-and-grudges.js"
+  },
+  "saulin": {
+   "gloss": "clean, washed",
+   "kind": "adjective",
+   "src": "game: 027-ko-v105-knockouts-and-grudges.js"
   },
   "sela": {
    "gloss": "side",
+   "kind": "noun",
    "src": "brief Keilan culture words"
   },
   "selen": {
    "gloss": "sibling",
+   "kind": "person",
    "src": "brief dictionary"
+  },
+  "selii": {
+   "gloss": "to choose (from sela, side: to take a side)",
+   "kind": "verb",
+   "src": "brief 1.1 words (049)"
   },
   "selvis": {
    "gloss": "wash",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "sesu": {
+   "gloss": "part, chapter (new root)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "sethelnee": {
    "gloss": "man",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "si": {
    "gloss": "you (one person)",
+   "kind": "pronoun",
    "src": "brief dictionary"
   },
   "sika": {
    "gloss": "on top of",
+   "kind": "adverb",
    "src": "brief dictionary"
   },
   "sile": {
    "gloss": "you (several)",
+   "kind": "pronoun",
    "src": "brief dictionary"
   },
   "silo": {
    "gloss": "hear",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "silvaru": {
    "gloss": "moss lynx",
+   "kind": "animal",
    "src": "KEILAN72 lexicon"
   },
   "silvel": {
    "gloss": "cold time of year",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "silvu": {
    "gloss": "cold",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "sise": {
    "gloss": "salt",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "sisun": {
    "gloss": "face",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "sitel": {
    "gloss": "grass",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "sive": {
    "gloss": "false",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "sohethu": {
    "gloss": "leopard",
+   "kind": "animal",
    "src": "brief dictionary"
   },
   "solotin": {
    "gloss": "hill pig",
+   "kind": "animal",
    "src": "KEILAN72 lexicon"
+  },
+  "solvas": {
+   "gloss": "problem (new root)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "soro": {
    "gloss": "shore",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "sotoin": {
    "gloss": "sand",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "sovamo": {
    "gloss": "master, owner of a",
+   "kind": "person",
    "src": "brief dictionary"
+  },
+  "sove": {
+   "gloss": "to wash",
+   "kind": "verb",
+   "src": "game: 030-buildbook-v113.js"
   },
   "sulo": {
    "gloss": "lie, tell a lie",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "sulokitha": {
    "gloss": "lie-marks: European writing (bitter, since the slaving ship's report)",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
+  },
+  "sulotan": {
+   "gloss": "a liar",
+   "kind": "person",
+   "src": "game: 027-ko-v105-knockouts-and-grudges.js"
+  },
+  "sunel": {
+   "gloss": "a stink, a bad smell",
+   "kind": "noun",
+   "src": "game: 027-ko-v105-knockouts-and-grudges.js"
+  },
+  "sunkehel": {
+   "gloss": "rotten-skin: an insult for Castilians",
+   "kind": "noun",
+   "src": "game: 027-ko-v105-knockouts-and-grudges.js"
+  },
+  "sunu": {
+   "gloss": "to stink",
+   "kind": "verb",
+   "src": "game: 027-ko-v105-knockouts-and-grudges.js"
   },
   "suri": {
    "gloss": "cow, cattle",
+   "kind": "animal",
    "src": "brief dictionary"
   },
   "suthumin": {
    "gloss": "wind",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "suun": {
    "gloss": "fire",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "suunluthe": {
+   "gloss": "brick (suun fire + luthe earth)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "ta": {
    "gloss": "he, she, they (one",
+   "kind": "pronoun",
    "src": "brief dictionary"
   },
   "taaren": {
    "gloss": "sun",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "taaresen": {
+   "gloss": "coin; literally sun-stone, for the gold the Castilians count",
+   "kind": "noun",
+   "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
   },
   "tale": {
    "gloss": "they (several)",
+   "kind": "pronoun",
    "src": "brief dictionary"
   },
   "talo": {
    "gloss": "person",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "taloli": {
    "gloss": "people",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "tama": {
    "gloss": "old",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "tamaru": {
    "gloss": "elder",
+   "kind": "person",
    "src": "brief dictionary"
+  },
+  "tamensu": {
+   "gloss": "a house whose people are gone (taken or dead)",
+   "kind": "noun",
+   "src": "game: 027-ko-v105-knockouts-and-grudges.js"
   },
   "tami": {
    "gloss": "rope",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "tamo": {
    "gloss": "house",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "tamosen": {
    "gloss": "household: everyone who sleeps at one hearth",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
+  },
+  "tamovasta": {
+   "gloss": "one kept in a house against their will: a hostage",
+   "kind": "noun",
+   "src": "game: 027-ko-v105-knockouts-and-grudges.js"
   },
   "tano": {
    "gloss": "long",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "tasin": {
    "gloss": "small",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "tathireil": {
    "gloss": "law",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "tauvel": {
    "gloss": "a thousand",
+   "kind": "number",
    "src": "brief dictionary"
   },
   "tavi": {
    "gloss": "two",
+   "kind": "number",
    "src": "brief dictionary"
+  },
+  "tavikeila": {
+   "gloss": "of two hearths: someone raised by an island hearth and a Castilian one",
+   "kind": "person",
+   "src": "game: 034-story-v118.js"
   },
   "tavilma": {
    "gloss": "ten",
+   "kind": "number",
    "src": "brief dictionary"
   },
   "tavu": {
    "gloss": "wait",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "te": {
    "gloss": "this",
+   "kind": "particle",
    "src": "brief dictionary"
   },
   "tekaavi": {
    "gloss": "today",
+   "kind": "adverb",
    "src": "brief dictionary"
   },
   "teku": {
    "gloss": "now",
+   "kind": "adverb",
    "src": "brief dictionary"
   },
   "tekuve": {
    "gloss": "from now on",
+   "kind": "adverb",
    "src": "brief Keilan culture words"
   },
   "telu": {
    "gloss": "sell",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "temalos": {
    "gloss": "stoneback tortoise",
+   "kind": "animal",
    "src": "KEILAN72 lexicon"
   },
   "temes": {
    "gloss": "some",
+   "kind": "particle",
    "src": "brief dictionary"
   },
   "temi": {
    "gloss": "to remain",
+   "kind": "verb",
    "src": "brief Keilan culture words"
   },
   "tensi": {
    "gloss": "know",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "tesa": {
    "gloss": "here",
+   "kind": "adverb",
    "src": "brief dictionary"
   },
   "tesen": {
    "gloss": "stone",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "tesenkai": {
+   "gloss": "limpet (\"stone-clinger\")",
+   "kind": "animal",
+   "src": "game: 041-outlaw-v119-1.js"
   },
   "tesumal": {
    "gloss": "ember lizard",
+   "kind": "animal",
    "src": "KEILAN72 lexicon"
   },
   "tevon": {
    "gloss": "farmer",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "thaal": {
    "gloss": "land held by a hearth, by use not by sale",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
+  },
+  "thaalkitha": {
+   "gloss": "a land grant on paper (the Castilian data); literally land-marks",
+   "kind": "noun",
+   "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
+  },
+  "thaalkivo": {
+   "gloss": "heir; literally land child",
+   "kind": "person",
+   "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
   },
   "thamei": {
    "gloss": "a coming of age, when a person chooses keeper or walker",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "thamo": {
    "gloss": "to bury",
+   "kind": "verb",
    "src": "KEILAN72 lexicon"
   },
   "thara": {
    "gloss": "first hand, with -tha",
+   "kind": "adverb",
    "src": "brief Keilan culture words"
   },
   "thasva": {
    "gloss": "want",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "thathan": {
    "gloss": "cowrie, money",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "thauto": {
    "gloss": "hair",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "theke": {
    "gloss": "see",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "thekevaana": {
    "gloss": "description (see speech)",
+   "kind": "noun",
    "src": "brief Keilan culture words"
   },
   "therin": {
    "gloss": "find",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "thesine": {
    "gloss": "snake",
+   "kind": "animal",
    "src": "brief dictionary"
   },
   "thethel": {
    "gloss": "near",
+   "kind": "adverb",
    "src": "brief dictionary"
   },
   "thevoi": {
    "gloss": "river",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "thihal": {
    "gloss": "angry",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "thinlis": {
    "gloss": "a little, few",
+   "kind": "particle",
    "src": "brief dictionary"
   },
   "thintinvun": {
    "gloss": "oath",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "thohiiri": {
+   "gloss": "bundle (new root)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "thoike": {
    "gloss": "have",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "thoiku": {
    "gloss": "wave",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "thonku": {
    "gloss": "in, at",
+   "kind": "particle",
    "src": "brief dictionary"
+  },
+  "thosus": {
+   "gloss": "to try; a test (new root)",
+   "kind": "verb",
+   "src": "brief 1.1 words (049)"
   },
   "thota": {
    "gloss": "stand",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "thukin": {
+   "gloss": "to fix, to mend (new root)",
+   "kind": "verb",
+   "src": "brief 1.1 words (049)"
   },
   "thumi": {
    "gloss": "spear",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "thunso": {
    "gloss": "kill",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "thusa": {
    "gloss": "hunger",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "thusan": {
    "gloss": "hungry",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "thutas": {
    "gloss": "lose",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "thuthon": {
    "gloss": "tide",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "thuthu": {
    "gloss": "sick",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "thuvan": {
    "gloss": "smith",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "tihun": {
    "gloss": "far",
+   "kind": "adverb",
    "src": "brief dictionary"
+  },
+  "tiru": {
+   "gloss": "clean",
+   "kind": "adjective",
+   "src": "game: 030-buildbook-v113.js"
   },
   "tithul": {
    "gloss": "sit",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "titoi": {
    "gloss": "yesterday",
+   "kind": "adverb",
    "src": "brief dictionary"
   },
   "titu": {
    "gloss": "palm wine, beer",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "tiva": {
    "gloss": "swim",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "tohu": {
    "gloss": "fear",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "toisusen": {
    "gloss": "bird",
+   "kind": "animal",
    "src": "brief dictionary"
   },
   "tole": {
    "gloss": "go",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "tolesaa": {
    "gloss": "vulture",
+   "kind": "animal",
    "src": "brief dictionary"
   },
   "toletan": {
    "gloss": "walker: an adult who works the paths, sea and woods",
+   "kind": "person",
    "src": "KEILAN72 lexicon"
+  },
+  "tolkivo": {
+   "gloss": "a child of both hearths; literally half child, said fondly inside the house and not outside it",
+   "kind": "person",
+   "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
   },
   "tolmi": {
    "gloss": "road, path",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "tolmivaana": {
    "gloss": "story",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "tolnuvetan": {
    "gloss": "hybrid; literally half come home",
+   "kind": "person",
    "src": "KEILAN72 lexicon"
   },
   "tove": {
    "gloss": "horse",
+   "kind": "animal",
    "src": "brief dictionary"
   },
   "tovel": {
    "gloss": "quarrel",
+   "kind": "noun",
    "src": "brief Keilan culture words"
   },
   "tovelvaana": {
    "gloss": "argument (quarrel speech)",
+   "kind": "noun",
    "src": "brief Keilan culture words"
   },
   "tulme": {
    "gloss": "close",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "tureen": {
    "gloss": "millet",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "tutho": {
    "gloss": "under",
+   "kind": "adverb",
    "src": "brief dictionary"
   },
   "uhis": {
    "gloss": "curse",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "uhuun": {
    "gloss": "wet",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "ulme": {
    "gloss": "forget",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "ulsi": {
    "gloss": "bless",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "ulu": {
    "gloss": "plant, sow",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "ulumai": {
+   "gloss": "cloud; the wet cloud that lies on the slopes",
+   "kind": "noun",
+   "src": "game: 041-outlaw-v119-1.js"
+  },
+  "ulumaivena": {
+   "gloss": "the cloud sea: the cloud lying below the high ground like water",
+   "kind": "noun",
+   "src": "game: 041-outlaw-v119-1.js"
   },
   "ulun": {
    "gloss": "field",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "urasken": {
    "gloss": "black aurochs",
+   "kind": "animal",
    "src": "KEILAN72 lexicon"
   },
   "uthu": {
    "gloss": "hate",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "vaalu": {
+   "gloss": "sand",
+   "kind": "noun",
+   "src": "game: 041-outlaw-v119-1.js"
   },
   "vaana": {
    "gloss": "speech, a language; to speak",
+   "kind": "verb",
    "src": "KEILAN72 lexicon"
   },
   "vaanakaala": {
    "gloss": "to explain (open speech)",
+   "kind": "verb",
    "src": "brief Keilan culture words"
   },
   "vailo": {
    "gloss": "to change",
+   "kind": "verb",
    "src": "brief Keilan culture words"
   },
   "vaise": {
    "gloss": "to share a table with",
+   "kind": "verb",
    "src": "KEILAN72 lexicon"
   },
   "vanu": {
    "gloss": "word, speech",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "vasi": {
    "gloss": "beautiful",
+   "kind": "adjective",
    "src": "brief dictionary"
   },
   "vasta": {
    "gloss": "keep, guard",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "vastakitha": {
+   "gloss": "a Crown paper, any written law; literally keeping-marks: marks that make people do things",
+   "kind": "noun",
+   "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
   },
   "vastan": {
    "gloss": "the Keeping: the duties between the living, the dead and the land",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "vaumi": {
    "gloss": "learn",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "vavu": {
    "gloss": "basket",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "veel": {
    "gloss": "cloth",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "veelsun": {
+   "gloss": "a stinking rag: an insult for Castilian clothes",
+   "kind": "noun",
+   "src": "game: 027-ko-v105-knockouts-and-grudges.js"
   },
   "veesa": {
    "gloss": "door",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "veesatan": {
    "gloss": "door one: an adult who is neither keeper nor walker, or both, and stands between hearth and path",
+   "kind": "person",
    "src": "KEILAN72 lexicon"
   },
   "veevunain": {
    "gloss": "baby",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "veiso": {
    "gloss": "because",
+   "kind": "particle",
    "src": "brief dictionary"
   },
   "veken": {
    "gloss": "fight",
+   "kind": "verb",
    "src": "brief dictionary"
+  },
+  "velthe": {
+   "gloss": "wound (new root)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "vena": {
    "gloss": "sea",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "venaki": {
    "gloss": "downhill, seaward (used instead of compass points)",
+   "kind": "adverb",
    "src": "KEILAN72 lexicon"
   },
   "venakitha": {
    "gloss": "sea-marks: European writing (neutral)",
+   "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
   "venatamo": {
    "gloss": "ship",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "venatemalos": {
+   "gloss": "sea turtle (\"sea stoneback\")",
+   "kind": "animal",
+   "src": "game: 041-outlaw-v119-1.js"
+  },
+  "venathathan": {
+   "gloss": "coin (vena sea + thathan cowrie: the cowrie that came by sea)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "venomau": {
    "gloss": "sea wolf (seal)",
+   "kind": "animal",
    "src": "KEILAN72 lexicon"
   },
   "vera": {
    "gloss": "death",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "veste": {
    "gloss": "guest, stranger",
+   "kind": "person",
    "src": "brief dictionary"
   },
   "vetatha": {
    "gloss": "thunder",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "viiken": {
+   "gloss": "nut (new root)",
+   "kind": "noun",
+   "src": "brief 1.1 words (049)"
   },
   "vika": {
    "gloss": "be born",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "vilnas": {
    "gloss": "mud",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "vimo": {
    "gloss": "bitter",
+   "kind": "adjective",
    "src": "brief dictionary"
+  },
+  "vinu": {
+   "gloss": "wine (loanword from vino); the settlers’ sour red water",
+   "kind": "noun",
+   "src": "game: 041-outlaw-v119-1.js"
   },
   "vithi": {
    "gloss": "pay",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "vohaume": {
    "gloss": "dog",
+   "kind": "animal",
    "src": "brief dictionary"
   },
   "voi": {
    "gloss": "where?",
+   "kind": "question",
    "src": "brief dictionary"
   },
   "voleka": {
    "gloss": "ground dove",
+   "kind": "animal",
    "src": "KEILAN72 lexicon"
   },
   "volse": {
    "gloss": "burn",
+   "kind": "verb",
    "src": "brief dictionary"
   },
   "voote": {
    "gloss": "belly",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "vosa": {
    "gloss": "blood",
+   "kind": "noun",
    "src": "brief dictionary"
+  },
+  "vosatan": {
+   "gloss": "blood-one: a killer of people at the hearth",
+   "kind": "person",
+   "src": "game: 027-ko-v105-knockouts-and-grudges.js"
   },
   "vuha": {
    "gloss": "voice",
+   "kind": "noun",
    "src": "brief dictionary"
   },
   "vumon": {
    "gloss": "laugh",
+   "kind": "verb",
    "src": "brief dictionary"
   }
  }

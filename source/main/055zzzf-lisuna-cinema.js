@@ -61,9 +61,9 @@ HH.lisunaCinema=(()=>{
     const isl=begin.apply(this,arguments);
     try{
       const scene=isl.scene;
-      isl.scene=function(name,voice,duration,mood){
+      isl.scene=function(name,voice,duration,mood,does){
         try{duration=onScene(name,voice,duration,mood)}catch(e){api.err=e.message}
-        return scene.call(this,name,voice,duration,mood);
+        return scene.call(this,name,voice,duration,mood,does);
       };
       // 055zzz6 lowers its score when the mix is quiet; inside Lisuna's head the score goes down too.
       const mix=isl.mix,q=Object.getOwnPropertyDescriptor(mix,'quiet');

@@ -48,6 +48,10 @@ test('Lisuna voice-over lines have no unknown word', () => {
   const c = run(lines.join('\n'));
   assert.strictEqual(c.unknown, 0, JSON.stringify(c)); assert.strictEqual(c.sound, 0, JSON.stringify(c));
 });
+test('the supper: words made for it and approved by Jessie (22 Dec) are known, with their endings', () => {
+  const c = run('Kesamolu lakesu. Theiru tithul. Ta tavi mavisel thoiketha. Sin nutekatu noma. Ko nehus romatami si vastiltha. Sile kosusa temulilne? Ne nutehuliltha. Tekaavi elaveesasa lumikitha thekiltha. Lenkee vikakaavi. Aan selasa si vumonseltha. Kosunute aatha. Mavathi sin thautosa aatha. Lakus veeltami tavi nokiltha. Si tutho thilu kei, kehi huvonka. Sin nutekosvu kosa vasta. Ivo, Asha, Dara.');
+  assert.strictEqual(c.unknown, 0, JSON.stringify(c)); assert.strictEqual(c.sound, 0, JSON.stringify(c)); assert.strictEqual(c.pending, 0, JSON.stringify(c));
+});
 test('verified words are saved with a definition; unknown words and roots are not', () => {
   const store = fresh();
   const added = learn(checkText('Aikilsen. Kivoli. Blorgh. Tamo.', store), store);

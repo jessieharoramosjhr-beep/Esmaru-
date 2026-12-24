@@ -1,0 +1,101 @@
+{
+  "label": "E S M A R U   /   23 DECEMBER 2026   •   HER EYES AT NIGHT",
+  "footer": "Current direction   /   Earlier editions follow for reference",
+  "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+  "briefs": {
+    "Esmaru-v1.10-Game-Bible.docx": {
+      "title": "Her eyes at night",
+      "sections": [
+        [
+          "What Jessie asked",
+          "23 Dec: \"Is there any way to make it feel cinematic in first person?\" To a camera that breathes and moves with her crawl, a narrower view with a soft dark edge, short head turns that pull her eyes toward something in the woods, and no cuts while the music and sound build the dread: \"Yes. All of it.\" Then: research, build and play at the same time, tested on the controller."
+        ],
+        [
+          "The rule",
+          "Like Half-Life 2, the night never takes the pad away. Everything sits on top of what the player does: millimetres to centimetres of motion, never a turn; a glance is at most about 30 degrees and lets go as soon as the right stick moves; her body and the way the stick moves her never turn with it."
+        ],
+        [
+          "Through her eyes",
+          "Afraid, she breathes fast and shallow and the view rises and falls with it. On her belly, each hand that lands dips the view, pulls it forward and leans it toward that hand. Lying still for the lantern she holds her breath: the view goes still except for her pulse. When the light moves off she lets the breath go and the view sinks and shakes. A voice, the lantern's light, the keel on the sand, the chains, a twig breaking in the dark woods: her eyes go to each, then come back. The view closes in a little as the fear rises."
+        ],
+        [
+          "No cuts",
+          "At the trees she sits up against the trunk from where her eyes were; caught, a hand in her hair drags her head up to Álvaro. Neither cuts any more."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Reference-Art-Brief.docx": {
+      "title": "Her eyes at night",
+      "sections": [
+        [
+          "The look",
+          "Tunnel vision under fear: the view narrows by up to 11% and the dark edge deepens with the dread. No blur and no post-processing; the narrowing is the lens itself."
+        ],
+        [
+          "Motion",
+          "The view's motion is small and physical: breath of about 6 mm, a stroke of 14 mm down and 25 mm forward, a 2.5 mm pulse. No roll."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Music-Brief.pdf": {
+      "title": "Her eyes at night: sound builds the dread",
+      "sections": [
+        [
+          "Sound builds the dread",
+          "When a twig breaks in the woods the music ducks for a moment while she stops breathing to listen. When the man calls, the music already dips (dulled sound, as people under deadly threat report). Her held breath is let go as one recorded breath when the light moves off."
+        ],
+        [
+          "The twig",
+          "audio/sfx/wood-break.mp3 (\"broken twigs 1\", Joseph Sardin, BigSoundBank, CC0), panned to where it broke, a little higher or lower each time. What broke it is never shown."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+      "title": "Her eyes at night",
+      "sections": [
+        [
+          "On the pad",
+          "Nothing new to press. A glance never moves her or changes where the left stick takes her. The right stick takes the view back at once. Reduce Motion turns off the view's motion, the glances and the narrowing; the sounds stay."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "Her eyes at night (NIGHTEYES16)",
+      "sections": [
+        [
+          "Module",
+          "source/main/055zzzzz3-night-eyes.js (NIGHTEYES16): wraps HH.firstBody16.apply (her first-person lens, called last in 055zzzb's eyes()), camFovY (the narrowing, never past the crawl's own lens) and NIGHT16.beat (her pulse); reads the crawl's state and the crawl rig's plants. api: glance(x, y, z, o), twig(), trace(). 055zzzzz's trees and caught scenes glide from her last view (glide.gap 0 = no cut)."
+        ],
+        [
+          "Research",
+          "docs/NIGHT-EYES.md: camera motions tied to the gait (Lécuyer 2006; Terziman 2013), soft-edged narrowing cuts discomfort (Fernandes and Feiner 2016), tunnel vision and dulled sound under threat (Artwohl 2002; 2009 study), anxiety speeds the breath (Masaoka and Homma 1997), freezing (Roelofs 2010); Half-Life 2, Alien: Isolation, Amnesia."
+        ],
+        [
+          "The crawl rig on a steep bank",
+          "Island 114137314: a drawn-up knee sank 0.30 m into the bank, since the hips did not roll. The whole body now turns about the pelvis's long axis to lie along a bank (up to 0.6 rad), from the two hip joints' height over the sand."
+        ],
+        [
+          "Tests",
+          "tests/night-eyes.cjs on the virtual Xbox pad, Reduce Motion off: the view breathes and moves with the strokes; called, her eyes go to the voice while she stays put, breath held, pulse, the breath out; caught and the trees glide from her last view; a twig on the walk home pulls her eyes and the right stick takes them back; Reduce Motion keeps the view still; no page errors. Passes on island 905357006."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+      "title": "Her eyes at night",
+      "images": [
+        [
+          "qa/night-eyes/1-crawl.png",
+          "Crawling: her hand reaching past her face as the view dips and pulls with each stroke"
+        ],
+        [
+          "qa/night-eyes/2-called.png",
+          "Called: her eyes pulled toward the voice, the view narrowed and edged dark"
+        ],
+        [
+          "qa/night-eyes/3-caught.png",
+          "Caught: the view dragged up to Álvaro from where her eyes were, no cut"
+        ]
+      ]
+    }
+  }
+}

@@ -221,6 +221,7 @@ HH.birthday16=(()=>{
     const SKIP=10,hint=ui.querySelector('b');
     let held=0,needUp=false,keyHold=false,touchHold=false,hintText='',hintP=-1;
     let pushing=false,finger=false,tapQueued=false,letQueued=false,whispered=false,choice='',choiceAt=0,queued='',whisperAt=-1,noticed=0;
+    let voice16=null;   // the recorded voices (055zzzzy), set below once the table is laid
     const options=['kind','sharp','silent'];
     for(let i=0;i<3;i++)answers.children[i].onclick=()=>{queued=options[i]};
     button.onpointerdown=e=>{if(memory.active){finger=true;tapQueued=true;button.setPointerCapture(e.pointerId);e.stopPropagation()}};
@@ -276,7 +277,9 @@ HH.birthday16=(()=>{
       return EYE16.look[i];
     }
     function say(id,line,duration){
-      who=id;until=time+duration;saidAt=time;by.textContent=names[id];words.textContent=line;
+      // The caption holds for the recorded take when there is one (055zzzzy).
+      const take=voice16?voice16.say(id,line,duration,time):0;
+      who=id;until=time+Math.max(duration,take||0);saidAt=time;by.textContent=names[id];words.textContent=line;
     }
     function stage(h,background=false){
       if(memory.active&&!memory.present)return memory.frame(h);
@@ -334,6 +337,11 @@ HH.birthday16=(()=>{
           }
           c117Put('cup',c117TRS(x-.205,y+.628,z-.28,.18));
         }else if(off<0)c.held=cup;
+        // Their mouth follows their own recorded voice (055zzzzy, HH.ralenaMemory.mouth).
+        if(voice16&&off<0){
+          const j=voice16.jaw(i),g=EYE16.eyes[i];
+          if(j>=0){if(!c.face)c.face=g;c.face.jaw=j}else if(g.jaw)g.jaw=0;
+        }
       }
       for(let i=0;i<4;i++){
         const px=x+(i===1?-.67:i===2?.67:0),pz=z+(i===0?-.29:i===3?.31:0);
@@ -389,6 +397,7 @@ HH.birthday16=(()=>{
     }
     function step(g,b,prev,dt){
       if(finished)return;
+      if(voice16)voice16.tick(time);
       if(skipInput(b,dt,g))return;
       const lookDt=Math.min(.18,dt);
       if(memory.active){
@@ -416,7 +425,8 @@ HH.birthday16=(()=>{
         return;
       }
       if(time<145&&time+dt>=145)memory.warm();
-      time+=dt;
+      // The room holds while Ralena breathes, back from the memory (055zzzzy).
+      if(!voice16||!voice16.hold(dt))time+=dt;
       // Never jump straight from a late frame to the coast. The question
       // must play, then leave a separate silent beat before the memory.
       if(!asked&&time>=question[0]){
@@ -435,7 +445,8 @@ HH.birthday16=(()=>{
       const picked=button.disabled?-1:focus;
       island.observeInput(g,lookDt);
       if(time>=until&&who!==-1){words.textContent='';by.textContent='';who=-1;reply=false}
-      if(cue<script.length&&time>=script[cue][0]&&!reply){
+      // A line waits for the one before it to be said (a recorded take can run past its cue).
+      if(cue<script.length&&time>=script[cue][0]&&!reply&&(who===-1||cue===questionIndex)){
         const line=script[cue++],[,speaker,text]=line;
         if(line===question){
           asked=true;ui.querySelector('i').hidden=true;
@@ -482,7 +493,7 @@ HH.birthday16=(()=>{
       if(choice&&time-choiceAt>=4.5&&!reply)finishMeal();
     }
     function finishMeal(){
-        memory.close();
+        memory.close();if(voice16)voice16.finish();
         finished=true;unhook();ui.remove();article.style.display='';
         island.observeScene(null);wrap.style.pointerEvents='';
         by.textContent=words.textContent='';done();
@@ -492,6 +503,7 @@ HH.birthday16=(()=>{
       time=251;asked=true;choice=story.supperReply16||'silent';
       finishMeal();
     }
+    voice16=HH.supperVoice16?.begin({get memory(){return memory.active},get memoryStarted(){return memory.started},guest,look:v})||null;
     return {step,resumeEdge,seat,look:v,get quiet(){return silent},get remembering(){return memory.active},background(h){stage(h,true)},key(e){
         if(['Enter','Space','KeyE'].includes(e.code))keyHold=true;
         if(e.code==='KeyW'&&memory.active){if(!e.repeat)tapQueued=true;pushing=true;return true}
@@ -503,8 +515,8 @@ HH.birthday16=(()=>{
           if(queued)return true;
         }
         if(!e.repeat&&['Enter','Space','KeyE'].includes(e.code)){pending=true;return true}return false},
-      close(){unhook();memory.close();ui.remove();for(const sound of sounds)sound.audio.pause()},
-      trace(){return {time,focus,taken,choice,answering:!answers.hidden,ralena:story.ralena16,belly:!!story.belly16,whisperAt,cue,who,asked,silent,held,skipped:!!story.birthdaySkipped,pan:v.pan,pitch:v.pitch,finished,gaze:{...gaze},memory:memory.trace(),inside:memory.active}}};
+      close(){unhook();memory.close();ui.remove();for(const sound of sounds)sound.audio.pause();if(voice16)voice16.stop()},
+      trace(){return {time,focus,taken,choice,answering:!answers.hidden,ralena:story.ralena16,belly:!!story.belly16,whisperAt,cue,who,asked,silent,held,skipped:!!story.birthdaySkipped,pan:v.pan,pitch:v.pitch,finished,gaze:{...gaze},memory:memory.trace(),inside:memory.active,until,voice:voice16?voice16.trace():null}}};
   }
   return {start,script,clearing,body:{state:SUP16,apply:supperBody},eyes:{state:EYE16,gaze:gaze16,blink:blink16}};
 })();

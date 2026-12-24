@@ -84,3 +84,71 @@ Jessie sent these two without a beat in the screenshots, so they are filed by th
 | File | Beat | Source |
 |---|---|---|
 | lisuna_whistle_01.mp3 | Lisuna's whistle across the valleys (D-pad right hold / H, 055zzzw). Ivo and Asha answer with the same recording, pitched down and up | Supplied by Jessie, 21 December 2026, as Whistle_.mp3; 1.3 s, 44.1 kHz mono, kept as supplied |
+
+## The birthday supper (22 Dec, 055zzzk and the start of 055zzz6)
+
+Supplied by Jessie, 22 December 2026, one take per line, Eleven v3. Kept as supplied: 44.1 kHz mono MP3, 128 kbps, no
+processing. She speaks Keilan; the English is the game's own caption. Wired on 23 Dec by `source/main/055zzzzy-supper-voices.js`.
+
+Some words are new, made for this scene and in the dictionary (`tools/keilan`) since 22 Dec: theiru (fast), romatami (knot), temulo (be stuck),
+nutehula (wave), mavisel (bread end), kesamolu (piece), kosunute (branch).
+
+When wiring: take 06 (6.19 s) runs past Dara's line at 91 s by its silent tail only (the voice ends at 5.93 s), and take 12
+(4.28 s) meets the silence at 219.25 s the same way (voice ends at 3.96 s). Captions for 04, 05, 06 and 11 end before the voice
+does, so hold them for the length of the take.
+
+04 was recorded again the same day to put the words in the right order (the first take said the knot kept her).
+
+| File | Length | Caption | Keilan | ElevenLabs input |
+|---|---|---|---|---|
+| lisuna_supper_01.mp3 | 2.04 s | You ought to sit down faster. | Theiru tithul. | [innocent, mouth half full] Thay-roo tee-thool. |
+| lisuna_supper_02.mp3 | 2.27 s | Which one? | Hen nute? | [caught, stalling] Hehn noo-teh? |
+| lisuna_supper_03.mp3 | 3.24 s | My cord! I thought I’d lost it. | Nen tami! Ne ko thutasilka. | [surprised joy] Nehn tah-mee! Neh koh thoo-tah-seel-kah. |
+| lisuna_supper_04.mp3 | 4.13 s | You left that awful knot in. | Si ko nehus romatami vastiltha. | [teasing] See koh neh-hoos roh-mah-tah-mee… vahs-teel-thah! |
+| lisuna_supper_05.mp3 | 5.96 s | Aulinai tied it with her teeth. I was holding her up a tree. | Aulinai ko lakara romiltha. Ne ta kosusa naliltha. | [laughing at the memory, warm] Ow-lee-nye koh lah-kah-rah roh-meel-thah. Neh tah koh-soo-sah nah-leel-thah. |
+| lisuna_supper_06.mp3 | 6.19 s | We weren’t stuck. I was waving to Aulinai. | Nera ma temuliltha. Ne Aulinaiki nutehuliltha. | [indignant, smiling] Neh-rah mah teh-moo-leel-thah. Neh Ow-lee-nye-kee noo-teh-hoo-leel-thah. |
+| lisuna_supper_07.mp3 | 4.28 s | One means help. Two quick ones mean it’s safe to come out. | Aan: remus. Theiru tavi: rosi, aiko. | [proud, explaining a secret rule] Aahn: reh-moos. Thay-roo tah-vee: roh-see, eye-koh. |
+| lisuna_supper_08.mp3 | 1.15 s | How far apart? | Kaivo tihun? | [too fast, suddenly alert] Kye-voh tee-hoon? |
+| lisuna_supper_09.mp3 | 4.36 s | She used to take that whole bend in three. | Ethonluu ta huse ko tolmi meis lumisa ranoliltha. | [small, working it out] Eh-thohn-looh tah hoo-seh koh tohl-mee mays loo-mee-sah rah-noh-leel-thah. |
+| lisuna_supper_10.mp3 | 1.07 s | Like who? | Hain? | [curious, still smiling] Hine? |
+| lisuna_supper_11.mp3 | 5.07 s | I try to picture him, but I always get your face. | Ne tan sisun losinthutha, osi nerethu sin sisun theketha. | [honest, shy] Neh tahn see-soon loh-seen-thoo-thah, oh-see neh-reh-thoo seen see-soon theh-keh-thah. |
+| lisuna_supper_12.mp3 | 4.28 s | What did my father look like, Mama? | Inu, nen athon sisun kaivo aane? | [gentle, hopeful, she has wanted to ask for years] Ee-noo, nehn ah-thohn see-soon kye-voh aah-neh? |
+| lisuna_supper_13.mp3 | 2.77 s | Yes, Mama. | Ena, inu. | [quiet, small, swallowing hurt] Eh-nah, ee-noo. |
+| lisuna_supper_14.mp3 | 2.35 s | You never tell me anything. | Si neki eto lenutha. | [hurt, sharper than she meant] See neh-kee eh-toh leh-noo-thah. |
+| lisuna_supper_15.mp3 | 5.56 s | Aulinai’ll make me hold them up side by side. | Aulinai lenonka: tavi kesamolu nala, theke! | [a private joke, nearly a smile] Ow-lee-nye leh-nohn-kah: tah-vee keh-sah-moh-loo nah-lah, theh-keh! |
+| lisuna_supper_16.mp3 | 5.07 s | Mama, here. Sit with me a little longer. | Inu, kuthe. Thinlis ne muvi tithul. | [tender, making peace] Ee-noo, koo-theh. Theen-lees neh moo-vee tee-thool. |
+| lisuna_supper_17.mp3 | 3.32 s | It’s her. Keep the lamp lit. | Ta Aulinai aaka. Aulin vasta. | [breathless, certain, hopeful] Tah Ow-lee-nye aah-kah. Ow-leen vahs-tah. |
+| lisuna_supper_18.mp3 | 3.63 s | A branch. | Kosunute aatha. | [too light, lying badly] Koh-soo-noo-teh aah-thah. |
+| lisuna_supper_19.mp3 | 4.36 s | I put it where she likes it. She can see the path from here. | Tan sanusa nomiltha. Tesave ta tolmi thekonka. | [soft, certain she is coming] Tahn sah-noo-sah noh-meel-thah. Teh-sah-veh tah tohl-mee theh-kohn-kah. |
+| lisuna_supper_20.mp3 | 1.88 s | It’s gone cold. | Teku silvu aatha. | [flat, quiet] Teh-koo seel-voo aah-thah. |
+
+## The ravine, the end of the chase (23 Dec, 055zzz6 recognition())
+
+Supplied by Jessie, 23 December 2026, Eleven v3, kept as supplied (44.1 kHz mono MP3, 128 kbps). Played by
+`055zzzzy-supper-voices.js` as their pages open. Keilan checked RIGHT by `tools/keilan/check.cjs --sentences`.
+
+| File | Length | Caption | Keilan | ElevenLabs input |
+|---|---|---|---|---|
+| lisuna_ravine_remember_01.mp3 | 3.40 s | You remember. | Si orilitha. | [breathless, barely above a whisper, relief and grief breaking through] See oh-ree-lee-thah. |
+| lisuna_ravine_wait_01.mp3 | 3.79 s | Aulinai, wait. I’m not afraid of you. | Aulinai, tavu! Ne si ma tohutha. | [out of breath, urgent but gentle, trying not to scare her away] Ow-lee-nye, tah-voo! Neh see mah toh-hoo-thah. |
+
+## The crawl from the landing (23 Dec 2026)
+
+Supplied by Jessie, 23 December 2026 (10 files), for the crawl away from the boat (055zzzzz CRAWL16,
+docs/LANDING-CRAWL.md). Kept as supplied; the game levels each take part way to -20 LUFS when it plays. Scared, and mad:
+she has heard the stories all her life and never thought it would happen to her. A rage line ("I won't let them",
+rage_01) was asked for and could not be captured, so it is left out.
+
+| File | Beat | Keilan | English |
+|---|---|---|---|
+| lisuna_crawl_01.mp3 | She drops to the sand | Ma theke. Ma theke. | Don't look. Don't look. |
+| lisuna_crawl_02.mp3 | The lamps on the water | Tale tesa aatha. | They're here. |
+| lisuna_crawl_03.mp3 | Part way (40%) | Tale nen selenli kuthilsen. | They took my brother and sister. |
+| lisuna_crawl_04.mp3 | Early (15%), with the chains | Tale ne romonka. | They'll chain me. |
+| lisuna_crawl_05.mp3 | Two thirds, with the rage cue | Tale ne ma kuthonka. | They won't take me. |
+| lisuna_crawl_06.mp3 | After the light has moved off her | Inu… | Mama… |
+| lisuna_crawl_07.mp3 | The light nearly has her | Keroli… | Ancestors… |
+| lisuna_crawl_08.mp3 | Near the trees | Tole. Tole. | Go. Go. |
+| lisuna_crawl_breath_01.mp3 | Her breath as she crawls | (breathing) | |
+| lisuna_crawl_hold_01.mp3 | Her held breath when the man calls | (held breath) | |
+

@@ -1,0 +1,124 @@
+{
+ "label": "E S M A R U   /   23 DECEMBER 2026   •   STORY REPLAY AND THE MISSION PAUSE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Story replay and the mission pause",
+   "sections": [
+    [
+     "What Jessie asked",
+     "Settings, then Story, lists the chapters and missions so any of them can be played again, for fun or to test them, and a replay never gives new progress. In a mission, the pause menu offers Restart checkpoint, and Skip checkpoint after several fails. Those two buttons show only during missions."
+    ],
+    [
+     "Settings → Story",
+     "Lisuna's act in story order: nine chapters, seventeen missions, from the birthday supper to Survive the Pale One. Chapter names are the act's own; each mission is named by its goal, such as Follow the bare prints."
+    ],
+    [
+     "A replay never touches your story",
+     "A replay runs in a hidden world of its own, on a new island, starting at that mission's checkpoint. Your worlds, your last game and your save points are never written. When the mission ends: Mission complete, then Play it again or Leave the replay. Leaving deletes the replay world and takes you back to your own game, or to the title."
+    ],
+    [
+     "The pause in Lisuna's act",
+     "Her act had no pause before. Start on the pad or Escape on the keyboard opens one, and touch screens get a small pause button. The act stops while it is open. Resume; Restart checkpoint goes back to the start of the current checkpoint; Skip checkpoint appears after three tries at the same checkpoint; Settings; Save and go to title, or Leave the replay in a replay."
+    ],
+    [
+     "What a skip does",
+     "The walk ends where it would end, as if she got there unseen, and that part's own scene and choices still play. It is offered only on the walks whose arrival is their ending. The fights and the chase keep the skip they already had inside their failed scenes."
+    ],
+    [
+     "Not in it yet",
+     "Mateo's story, Two Steps Out and Lisuna's later days are not on the list, and the two mission buttons do not show there. They start in other ways and need their own staging first."
+    ]
+   ],
+   "closing": "Design and research: docs/STORY-REPLAY.md."
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Story replay and the mission pause",
+   "sections": [
+    [
+     "No new art",
+     "The pause and Mission complete panels use the act's own look: a dark panel, Georgia type, gold capitals for the heading, and the act's highlighted-choice style for the focused button. The Story list is a normal Settings screen."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Story replay and the mission pause",
+   "sections": [
+    [
+     "Opening the pause",
+     "In Lisuna's act: Start (Menu) on the pad, Escape on the keyboard, or the small round button at the top right on touch screens. Start or B closes it again. While it is open nothing in the act moves and the sound stops."
+    ],
+    [
+     "Choosing",
+     "D-pad or left stick moves, A selects, B goes back. Restart checkpoint shows only during a mission. Skip checkpoint shows after three tries at the same checkpoint; a try is a Mission failed or a Restart."
+    ],
+    [
+     "Settings → Story",
+     "Settings has a Story button on the title, in the founder's pause and in Lisuna's pause. Pick a mission, then Play the mission. From a world, the game is saved first."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Language-Brief.pdf": {
+   "title": "Story replay",
+   "sections": [
+    [
+     "Text",
+     "No new Keilan lines. The menus are in English; chapter names are the act's own labels and missions are named by their goal text."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Music-Brief.pdf": {
+   "title": "The mission pause",
+   "sections": [
+    [
+     "Sound",
+     "While Lisuna's pause is open, all of her act's sound stops: the score, the island's sounds, the voices and the effects. Each picks up where it stopped on Resume."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Story replay and the mission pause",
+   "sections": [
+    [
+     "Module",
+     "055zzzzx-story-replay.js (HH.story16). Wraps lisunaOpening.poll (now an accessor), HH.firstNight.play, HH.islandNight.begin, HH.shore18.nightSave, settingsScreen and writeSave; firstEmpty only while a replay starts. 055zzzb gains skipLeg() and a leg getter."
+    ],
+    [
+     "Save",
+     "A replay lives in slot 7 (hidden, SLOTS stays 6). Each checkpoint's save is copied to slotKey(n)+'_cp16'; the replay's start to slotKey(7)+'_start16'; tries in localStorage hh_story16. Nothing is added to the world save, so old saves load as before."
+    ],
+    [
+     "Test",
+     "tests/story-replay.cjs on the virtual pad: the Story list, a replay of Reach the homecoming light in slot 7, the pause frozen, Settings and Story inside the act, Restart, Skip after three tries, Mission complete, Leave; the player's save, last game and world entry unchanged."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Mainland-Peoples-Brief.pdf": {
+   "title": "Story replay",
+   "sections": [
+    [
+     "Castilians",
+     "No change to the Castilians. Their missions in Lisuna's act, Follow the Castilian, Approach the Castilian unseen and Survive the Pale One, can now be replayed from Settings → Story."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Story replay and the mission pause",
+   "images": [
+    [
+     "qa/story-replay/story-list.png",
+     "Settings → Story: Lisuna's chapters and missions"
+    ],
+    [
+     "qa/story-replay/replay-skip-offer.png",
+     "The pause in a replay after three tries: Restart checkpoint and Skip checkpoint"
+    ],
+    [
+     "qa/story-replay/replay-complete.png",
+     "The replay ends at the next checkpoint: Mission complete"
+    ]
+   ]
+  }
+ }
+}

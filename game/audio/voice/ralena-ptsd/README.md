@@ -29,5 +29,36 @@ Audio is unchanged from the upload (44.1 kHz mono MP3, 128 kbps).
 | `13-avela-laugh.mp3` | Avela | Warm opening | 3.55 s |
 | `ralena_supper_whisper.mp3` | Ralena (50) | "Veiso si." (Because of you.) after "He left us.", bitter: fought to the end | 1.88 s |
 | `ralena_supper_whisper_soft.mp3` | Ralena (50) | The same, guilty: gave in early | 3.00 s |
+| `14-ralena-hearth-hum.mp3` | Ralena (50) | The night after the bite, humming at the hearth (055zzzzv), first | 7.31 s |
+| `14-ralena-hearth-hum-b.mp3` | Ralena (50) | The same, second take, played after the first | 12.36 s |
 
-Still to record (optional): `14-ralena-supper-hum.mp3`, Ralena at 50 humming the warm-opening tune at supper.
+Both hearth hums were recorded by Jessie on 23 Dec 2026 (ElevenLabs, Ralena's voice at 50: "a tired woman of fifty,
+humming softly to herself late at night by a fire, lips closed, slow and gentle, no words").
+
+## The birthday supper (22 Dec, 055zzzk and the start of 055zzz6)
+
+Supplied by Jessie, 22 December 2026, Eleven v3, Ralena at 50. Kept as supplied: 44.1 kHz mono MP3, 128 kbps. She speaks
+Keilan; the English is the game's own caption. **Not wired yet: the game does not play these.**
+
+Some words are new, made for this scene and in the dictionary (`tools/keilan`) since 22 Dec: vumonsel (smile), mavisel (bread end), mavathi (crumb).
+
+When wiring: no take's voice runs into the next line. Take 07 (3.55 s) meets the whisper at 233.15 s with its silent tail only
+(the voice ends at 2.99 s). Captions for 03, 06, 07, 08, 11 and 12 end before the voice does, so hold them for the length of the take.
+
+08 and 09 were recorded again the same day to put the words in the right order.
+
+| File | Length | Caption | Keilan | ElevenLabs input |
+|---|---|---|---|---|
+| `ralena_supper_01.mp3` | 3.08 s | Ivo, let the girl eat. | Ivo, nen kivo molo. | [warm, mildly scolding] Ee-voh, nehn kee-voh moh-loh. |
+| `ralena_supper_02.mp3` | 4.21 s | It’s her birthday. I gave them to her. | Tekaavi ta vikiltha. Ne taki nomiltha. | [fond, protective] Teh-kaah-vee tah vee-keel-thah. Neh tah-kee noh-meel-thah. |
+| `ralena_supper_03.mp3` | 4.21 s | Put it back, Ivo. | Ko lotunki noma, Ivo. | [dry, not looking up] Koh loh-toon-kee noh-mah, Ee-voh. |
+| `ralena_supper_04.mp3` | 4.36 s | Go on home, Asha. I’ll keep the fire in. | Tamoki tole, Asha. Ne keila vastontha. | [tired, kind] Tah-moh-kee toh-leh, Ah-shah. Neh kay-lah vahs-tohn-thah. |
+| `ralena_supper_05.mp3` | 4.05 s | There. You do that just like him. | Te. Ko vumonsel tan aatha. | [soft, caught off guard] Teh. Koh voo-mohn-sehl tahn aah-thah. |
+| `ralena_supper_06.mp3` | 5.49 s | Your father. You smile on one side first. | Sin atho. Aan selasa si vumonseltha, ilu tavi. | [quiet, far away] Seen ah-thoh. Aahn seh-lah-sah see voo-mohn-sehl-thah, ee-loo tah-vee. |
+| `ralena_supper_07.mp3` | 3.55 s | He left us. | Ta nasive toliltha. | [flat, closing the subject] Tah nah-see-veh toh-leel-thah. |
+| `ralena_supper_08.mp3` | 4.75 s | Enough, Lisuna. I’m not speaking about this. | Tulme, Lisuna. Ne te ma lenontha. | [angry] TOOL-MEH, Lee-soo-nah! [voice breaking] Neh teh… mah leh-nohn-thah. |
+| `ralena_supper_09.mp3` | 3.40 s | I saved you the other end. | Ne ko mavisel siki vastiltha. | [softly] Neh koh mah-vee-sehl… see-kee vahs-teel-thah. |
+| `ralena_supper_10.mp3` | 3.16 s | Lisuna. Who’s out there? | Lisuna. Hai kosa aane? | [barely moving her lips, afraid] Lee-soo-nah. Hye koh-sah aah-neh? |
+| `ralena_supper_11.mp3` | 6.53 s | Here. The crisp edge. Keep it low or Ivo’ll see. | Kuthe. Mavisel volse. Tutho nala. Ivo thekonka. | [sly, conspiring with her daughter] Koo-theh. Mah-vee-sehl vohl-seh. Too-thoh nah-lah. Ee-voh theh-kohn-kah. |
+| `ralena_supper_12.mp3` | 5.15 s | You’ve got crumbs in your hair. How did you manage that? | Mavathi sin thautosa aatha. Kaivo nokilne? | [fond, laughing under her breath] Mah-vah-thee seen thow-toh-sah aah-thah. Kye-voh noh-keel-neh? |
+| `ralena_breath_after_01.mp3` | 3.71 s | (a breath, no words) |  | [a shaky breath, trying not to cry] hhh… hhh… |
