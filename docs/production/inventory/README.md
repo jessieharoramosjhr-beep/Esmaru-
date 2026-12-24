@@ -11,7 +11,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [.github](.github.md) | 1 | 2279 |
 | [docs](docs.md) | 72 | 997337 |
 | [docs/animals](docs--animals.md) | 1 | 29108 |
-| [docs/briefs](docs--briefs.md) | 11 | 71124273 |
+| [docs/briefs](docs--briefs.md) | 11 | 72367438 |
 | [docs/concepts](docs--concepts.md) | 14 | 61070899 |
 | [docs/island](docs--island.md) | 22 | 19240188 |
 | [docs/plans](docs--plans.md) | 12 | 212201 |
@@ -62,4 +62,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/people](tools--people.md) | 9 | 82235 |
 | [tools/scripts](tools--scripts.md) | 18 | 269059 |
 | [validation](validation.md) | 29 | 1534904 |
-| **Total** | **2451** | **1179968041** |
+| **Total** | **2451** | **1181211206** |
