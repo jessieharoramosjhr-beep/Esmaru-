@@ -1813,7 +1813,7 @@ function p118Instruments(s, V, F, sd, out) {
 const P118_HEIR = { settler: 'a settler of Castile', keilan: 'Keilan, of the Originals', main: 'of the boats, African descent, free', nasi: 'Afro-Keilan, raised in Vaana Nasi' };
 function p118HeirOrigin(o) {
   try { if (!o || o === 'settler') { P118.heirOrigin = 'settler'; return 'settlers'; } const dn = FAM.dna, sex = dn.sex || (dn.frame < .5 ? 'f' : 'm'), u = String(dn.uid || Date.now());
-    const kei = villagers().filter(e => e.v.native63 && e.v.dna && e.v.dna.skinRGB); const kSkin = kei.length ? kei[p118H(u + 'ks') % kei.length].v.dna.skinRGB.slice() : [.62, .45, .33];
+    const kei = villagers().filter(e => e.v.native63 && e.v.dna && e.v.dna.skinRGB); const kSkin = kei.length ? kei[p118H(u + 'ks') % kei.length].v.dna.skinRGB.slice() : [.47, .32, .22];
     const k = ['ndasaro', 'talowe', 'hirombe'][p118H(u + 'pp') % 3], Pp = PEOPLES118[k], t = Pp.skin[0] + (Pp.skin[1] - Pp.skin[0]) * ((p118H(u + 'tt') % 100) / 100), mSkin = [t * 1.25, t * .82, t * .58];
     const isl = typeof ST115_ISLAND_NAMES !== 'undefined' ? ST115_ISLAND_NAMES : ['Vela', 'Orin', 'Tali', 'Ren']; const islN = sd => isl[p118H(u + sd) % isl.length];
     const lines = [...new Set(kei.map(e => String(e.v.name).split(' ').slice(1).join(' ')).filter(Boolean))]; const line = lines.length ? lines[p118H(u + 'ln') % lines.length] : 'Vale';

@@ -1103,7 +1103,7 @@ const CU1193={ft:false,matching:false,prevL3:false,escT:0,ph:{front:'',sides:{},
    your person is in the story (idn118, line118 and names stay as the heir origin set them) */
 const CU_PEOPLE=[
   {k:'castilian',l:'Castilian',eth:[.03,.02,.95],looks:[{n:'Fair',sk:1,t:2,hc:5,e:3,hm:'short',hf:'braid'},{n:'Olive',sk:3,t:0,hc:1,e:0,hm:'crop',hf:'bun'},{n:'Sun-browned',sk:4,t:5,hc:0,e:1,hm:'short',hf:'long',b:'short'}]},
-  {k:'keilan',l:'Keilan (Original)',eth:[.25,.1,.65],looks:[{n:'Coast',rgb:[.62,.45,.33],t:7,hc:0,e:0,hm:'long',hf:'long'},{n:'Highland',rgb:[.55,.38,.26],t:4,hc:0,e:6,hm:'braid',hf:'braid'},{n:'Elder line',rgb:[.5,.34,.23],t:5,hc:1,e:0,hm:'curly',hf:'plaits'}]},
+  {k:'keilan',l:'Keilan (Original)',eth:[.25,.1,.65],looks:[{n:'Coast',rgb:[.56,.40,.285],t:7,hc:0,e:0,hm:'long',hf:'long'},{n:'Highland',rgb:[.47,.315,.21],t:4,hc:0,e:6,hm:'braid',hf:'braid'},{n:'Elder line',rgb:[.38,.24,.155],t:5,hc:1,e:0,hm:'curly',hf:'plaits'}]},
   {k:'keistila',l:'Keistila (both hearths)',eth:[.14,.06,.8],looks:[{n:'Island side',rgb:[.7,.53,.4],t:9,hc:0,e:1,hm:'curly',hf:'halfup'},{n:'Town side',rgb:[.76,.59,.46],t:0,hc:1,e:0,hm:'short',hf:'bun'},{n:'Between',rgb:[.66,.49,.36],t:3,hc:1,e:2,hm:'crop',hf:'wavy'}]},
   {k:'mainland',l:'Of the boats (mainland)',eth:[.9,.03,.07],looks:[{n:'Ndasaro',rgb:[.24,.16,.11],t:7,hc:0,e:6,hm:'coils',hf:'plaits'},{n:'Tálowe',rgb:[.29,.19,.13],t:0,hc:0,e:0,hm:'twists',hf:'twists'},{n:'Hirombe',rgb:[.33,.22,.16],t:2,hc:0,e:6,hm:'crop',hf:'afro'}]},
   {k:'nasi',l:'Afro-Keilan (Vaana Nasi)',eth:[.58,.06,.36],looks:[{n:'Vaana Nasi',rgb:[.43,.3,.21],t:0,hc:0,e:0,hm:'coils',hf:'plaits'},{n:'Shore',rgb:[.48,.33,.23],t:9,hc:0,e:6,hm:'twists',hf:'halfup'},{n:'Hill',rgb:[.38,.26,.18],t:4,hc:1,e:0,hm:'afro',hf:'afro'}]}];

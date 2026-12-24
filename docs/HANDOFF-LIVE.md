@@ -4,6 +4,25 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## The Keilan are brown, and differ from each other, 24 Dec: BUILT
+- Branch `claude/quirky-shannon-679xsr`, pushed to `main` when done. Jessie: "Make sure none of these people look white. They're
+  literally from the Canary Islands, or they're based off of people from there, so it wouldn't make sense that they would be white",
+  and later: "There should be variations".
+- Why they looked white: `055k` gave every islander a light skin, one in ten a fair one with blond hair, over the skin the cast file
+  gives the named people too. In Lisuna's days its sweep never ran at all (`tick:after` is not called there), so islanders without a
+  file kept whatever `randomDNA` had drawn, any skin and any hair colour. And the body shader (`010`) laid one broad white shine on
+  every skin, which washed brown arms and chests out to tan beside a brown face.
+- Now: depth (L49 to L23 in CIELAB) and undertone (olive and golden to red-brown) vary on their own, dark hair, mostly dark eyes and
+  about a quarter hazel, amber or green. The named cast have exactly the skin of `game/story/cast.json`; Kellan keeps his olive one
+  (Jessie: "Leave it"). Hesa and Tavi look like sisters. Older saves are put right when they load.
+- The sweep also runs from `render:before`, and `dnaOf` gives a look the first time anybody is asked for, so nobody is drawn without one.
+- The light: `BROWN16` in `055k`, through `BODYGL16`. It adds no varying (the body shader is at the eight a phone must have).
+  Pale skins, and the supplied bodies with their own shaders (Lisuna, Mateo), are untouched.
+- Also brown now: the character maker's Keilan looks (`043`), the colour stories (`045`), the fallback heir (`034`), and starving
+  Aulinai, whose pallor is a yellowish ashen brown (`052`, `055zzza`, `055zzzb`). The Pale Ones keep Jessie's own chalk design.
+- Test: `tests/keilan-look.cjs` (rows of five by day, at dusk and at night in `qa/keilan-look`).
+- Seen in the pictures, not changed: Hesa and Tavi wear long white settlers' gowns in Lisuna's days, before any ship.
+
 ## Avela's death in Ralena's memory, 24 Dec: BUILT
 
 - Jessie, 24 Dec: "make sure that in the scene that Avela dies that you can see the blood mechanics shown"; "You should be able to see the man who
