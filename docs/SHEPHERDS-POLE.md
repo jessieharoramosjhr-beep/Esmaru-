@@ -121,6 +121,20 @@ pine goes back against the wall. That is the honest reading of "she puts it back
 Built in `055zzzzzc-her-safe-house.js` (SAFE16). Checks: `tests/pole-and-flesh.cjs` (27) and `tests/her-safe-house.cjs`
 (on the controller, screenshots in `qa/safe-house/`).
 
+**What the controller run proves, and what it does not** (24 Dec, `tests/her-safe-house.cjs`, ALL PASS, 21 checks,
+shots in `qa/safe-house/`). Proven in the running game: the modules load without a bad hook owner; the pole and the
+bone knife are real items the weapon table resolves at reach 3.4 as a `sword`, not fists; the house takes a spot and
+she starts empty-handed; the camera turns her head from behind the pole to facing it (pi -> 0.00) and settles; the
+prompt reads **Pick up the pole** on Y and flips to **Leave the pole** when she carries it; the pole lands on the
+hotbar; it goes back on the same spot, not wherever she stood; no page errors.
+
+Not proven, and worth knowing: the harness starts The Story, so the run stands in her act with `whoWakes16.awake` and
+plays at the landing rather than in her house - it tests the mechanic, not the scene. The Y press in that run went to
+the canoe's own Interact, not to this one, so the pickup was driven by calling `take()`; **whether Y reaches this
+prompt where another Interact competes for it is untested.** Nothing competes in her house, but that is reasoning, not
+evidence. And selecting the hotbar slot did not arm the pole in that moment (`cbWeapon()` gave an axe at 2.45), so
+"used like any other weapon" rests on the item and weapon-table checks, not on a swing taken in the game.
+
 **Still to do:** the pole has no resting model at the spot yet - the game points at it with the NAV69 guide marker and
 the head turn, but there is nothing leaning on the wall to look at. `c117Put` needs a mesh registered in `C117_BUILD`,
 the way `055zzzzz8-the-common.js` registers `aulin16`. And `SAFE16.teach()` is not yet called from Aulinai's wave in
