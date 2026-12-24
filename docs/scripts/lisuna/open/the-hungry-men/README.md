@@ -1,10 +1,10 @@
 # The Hungry Men
 
-[Word script](Esmaru_The_Hungry_Men_Playable_Scene_and_Voice_Lines.docx) · [Dialogue and voice sheet](dialogue.md) · [ElevenLabs lines](elevenlabs.md)
+[Word script](Esmaru_The_Hungry_Men_Playable_Scene_and_Voice_Lines.docx) · [ElevenLabs lines, laid out for a phone](Esmaru_The_Hungry_Men_ElevenLabs_for_iPhone.docx) · [Dialogue and voice sheet](dialogue.md) · [ElevenLabs lines](elevenlabs.md)
 
 **Not built. Approved in outline by Jessie on 24 December 2026; the script is for her read before anything is made.** The mechanics it needs are built and tested (the shepherd’s pole, her bone knife, and Pale flesh in water or food). In Settings → Story it would be “The hungry men”.
 
-**Voices:** 53 to record, 9 optional.
+**Voices:** 57 to record, 7 optional.
 
 ## Status
 
