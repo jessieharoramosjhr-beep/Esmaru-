@@ -1,9 +1,11 @@
-// node tests/people-look.cjs [lab|supper]...: her people have faces, hair, bodies and hands of their own (PEOPLE16, 055zzz7b; hair 055zzz6zb).
+// node tests/people-look.cjs [lab|near|supper]...: her people have faces, hair, bodies and hands of their own (PEOPLE16, 055zzz7b; hair 055zzz6zb).
 // Jessie, 24 Dec 2026: "the characters in the mission should look just as good as the main character. Everybody should be a main
 // character in their own way." and "Make sure none of these people look white."
 // lab: each of them close, turned and whole, in qa/people-look/lab.jpg. Their own model is what is drawn, nothing throws, their skin is
 //   brown on face, arm and hand, and no two are the same; far off, dead for days, or with the models switched off, the person the game
 //   always built is drawn instead, so nobody is ever missing.
+// near: everyone with a model of their own stands in one long row. Those nearest her are fetched, never more than the room allows (fourteen,
+//   seven on a phone), the farthest make way as she walks down the row, and nothing is asked for twice.
 // supper: Lisuna's birthday on the virtual Xbox pad. Everyone at the table is there from the first picture she sees, and so is the place:
 //   the dark lifts only when no ground near her is still raw blocks (supper-0.jpg is the first thing she sees); shots in qa/people-look.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
@@ -51,6 +53,18 @@ async function inLab(browser){
   ok(q.every(([,c])=>c.L<56&&c.h>48&&c.h<80),'every one of them brown');ok(new Set(q.map(([,c])=>Math.round(c.L/1.5))).size>=3,'and not all the same brown');
   ok(!errors.length,'lab: no page errors');await ctx.close();
 }
+async function whoIsNear(browser){
+  const {ctx,page,errors,ev}=await open(browser,'/index.html?charlab&lisuna',{width:200,height:150},()=>{window.__HH_TEST=1;localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,quality:2}))});
+  await page.waitForFunction(()=>window.LISUNA_BODY&&(LISUNA_BODY.lab||LISUNA_BODY.error),null,{timeout:120000});await page.evaluate(()=>cancelAnimationFrame(CHARLAB.raf));
+  const N=await ev(`(()=>{const L=[...PEOPLE16.own].filter(n=>n!=='ralena-young');while(L.length<17)L.push(L[L.length-5]);window.__row=L.map((n,i)=>({type:'villager',x:camEx+3+i*2.5,y:0,z:camEz,v:{dna:{uid:70000+i,castId:'orig.'+n}}}));window.__ask=0;const f0=window.fetch;window.fetch=function(u){if(/people.*[.]bin/.test(u))window.__ask++;return f0.apply(this,arguments)};ents.push(...window.__row);return new Set(L).size})()`);
+  const walk=async()=>{for(let i=0;i<60;i++){const w=await ev(`(()=>{PEOPLE16.near();return [...PEOPLE16.sets.values()].some(e=>e.state===2)})()`);if(!w&&i>1)break;await page.waitForTimeout(120)}return ev(`[...PEOPLE16.sets.values()].filter(e=>e.state===1).map(e=>e.name)`)};
+  const at=x=>ev(`(()=>{const d=${x}-(window.__at||0);window.__at=${x};for(const e of window.__row)e.x-=d;return 0})()`),row=await ev('window.__row.map(e=>e.v.dna.castId.slice(5))');
+  await ev('S.quality=0;0');const few=await walk(),want=[...new Set(row.slice(0,9))].slice(0,7);console.log('  phone, start of the row:',few.join(' '));
+  ok(few.length<=7&&want.every(n=>few.includes(n)),'on a phone the seven nearest are fetched, and no more');
+  await at(40);const end=await walk();console.log('  phone, end of the row:',end.join(' '));ok(end.length<=7&&end.includes(row[16]),'she walks on: the far ones make way for whoever is near now');
+  await ev('S.quality=2;0');const all=await walk();ok(all.length===Math.min(N,14),'a stronger machine keeps up to fourteen');const asked=await ev('window.__ask');await walk();ok(await ev('window.__ask')===asked,'and asks for nobody twice');
+  ok(!(await ev(ERR)).length&&!errors.length,'near: no errors');await ctx.close();
+}
 async function atSupper(browser){
   const {ctx,page,errors,ev}=await open(browser,'/index.html',{width:1280,height:720},()=>{window.__HH_TEST=1;window.__seed=905357006;Element.prototype.requestPointerLock=function(){return Promise.resolve()};Document.prototype.exitPointerLock=function(){};
     localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:1,reduce:true,volume:1}));
@@ -69,5 +83,5 @@ async function atSupper(browser){
   ok(!errors.length,'supper: no page errors');await ctx.close();
 }
 (async()=>{let failed=false;await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({...(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chromium'}),args:ARGS});
-  try{const parts=process.argv.slice(2).length?process.argv.slice(2):['lab','supper'];for(const p of parts)await {lab:inLab,supper:atSupper}[p](browser);console.log('ALL PASS')}catch(e){failed=true;console.log('FAIL',e.stack||e)}
+  try{const parts=process.argv.slice(2).length?process.argv.slice(2):['lab','near','supper'];for(const p of parts)await {lab:inLab,near:whoIsNear,supper:atSupper}[p](browser);console.log('ALL PASS')}catch(e){failed=true;console.log('FAIL',e.stack||e)}
   clearTimeout(kill);await browser.close().catch(()=>{});server.close();process.exit(failed?1:0)})();

@@ -52,7 +52,9 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   moonlight, and a supper that opens on a finished place.
 - **Being made, side by side, not in the game yet:** models for Aulinai, Oswin, Amara, Willa, Lina, Kellan, Soren, Bram, Toma, Nessa and Tobin (`tools/people/cast/`,
   `game/characters/people/`, `game/characters/hair/`); every style grown on Lisuna's head with a module to choose one (`055zzz7e-hair-set.js`); one cloth for everybody
-  (`055zzz7c-cloth-look.js`: hide, rush, plait and how they hang) and clothes cut to each body (`055zzz7d-dress.js`). Each goes to `main` as soon as it is done.
+  (`055zzz7c-cloth-look.js`: hide, rush, plait and how they hang) and clothes cut to each body (`055zzz7d-dress.js`); and Mateo:
+  head, skin, body and arms in the same light (`055zzz7f-mateo.js`), full dark curls and a soft wool cap (`055zzz7g-cap.js`). His hair turns from gold to dark brown because his card says so
+  (`pc.founder`, Jessie 23 Nov 2026). Each goes to `main` as soon as it is done.
 - **To put a finished person in the game:** their files, their name in `OWN` in `055zzz6zb` and `055zzz7b`, in `WHO` in `tests/people-look.cjs`, a row in
   `docs/research/PEOPLE-LOOK.md`, a brief page; read their card in `game/story/cast.json` and "The fifteen" first, and look at them in the game.
 - **Then, in this order:** the new clothes on Aulinai and Oswin, on the others without new models until today, on the five who had them, on the villagers; children covered from
@@ -76,7 +78,8 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - Before making or changing anyone: read their row in "The fifteen" (Reference Art Brief) and their card in `cast.json`, and check the
   finished model against both (Jessie: "look at the character briefs so you don't make mistakes like this again").
 - They load during the opening film. If they are late, the supper stays dark a moment longer (nine seconds at most), so nobody
-  changes face in front of her. The dark also waits for the place: the first pictures used to show raw blocks in the house walls and a crate over
+  changes face in front of her. Everyone else is loaded as she walks: whoever has a model and is within 46 m (26 on phones), nearest first, fourteen at most (seven on phones,
+  about 90 MB), the farthest making way (`near`, `space` in `055zzz7b`; test `people-look near`). The dark also waits for the place: the first pictures used to show raw blocks in the house walls and a crate over
   Ralena's seat, because the ground near the camera was still being built (`hold` in `055zzz7b`; `PEOPLE16.first` says how many pictures it took). Past 22 m (10 m on phones), for the long dead, or if a file never comes, the old body is drawn.
 - Hair: STRAND16 (`055zzz6za`), grown offline by `tools/hair`, moved by HAIR16 as before. `docs/research/HAIR-LOOK.md`.
 - Tests: `tests/people-look.cjs` (new), `tests/keilan-look.cjs`, `tests/lisuna-body.cjs`, `tests/hands.cjs`, `tests/hair-strands.cjs`.

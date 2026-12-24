@@ -1,0 +1,45 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   FACES BY NIGHT AND FROM AFAR",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Brown skin by moonlight, and a supper that opens finished",
+   "sections": [
+    [
+     "Brown skin stays brown by the moon",
+     "The new faces came out pale grey at night. Skin and hair now take the blue of the moon at half strength and keep their own brown, so nobody on this island turns white when the sun goes down. Fire, lamps and daylight are as they were."
+    ],
+    [
+     "Supper opens on a finished place",
+     "The dark at the start of the first supper holds until the house, the table and every face are there. No raw blocks stand over Ralena's seat, and nobody changes face in front of the player."
+    ],
+    [
+     "The whole village can have faces of their own",
+     "Whoever Lisuna walks towards gets their own face, hair and hands before they are close enough to see it, and people far behind her give up their place. This is what makes room for the eleven people still being made: Aulinai, Oswin, Amara, Willa, Lina, Kellan, Soren, Bram, Toma, Nessa and Tobin."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Seventeen faces on one phone",
+   "sections": [
+    [
+     "Who is near is loaded, who is far is let go",
+     "055zzz7b-people.js (PEOPLE16.near): whoever has a model and is within 46 m (26 on phones) is sent for, nearest first, one at a time, before they can be seen with it at 22 m (10 on phones). At most fourteen models stay in memory, seven on phones, about 90 MB there. The farthest makes way; never someone still in view, never her family at supper. After supper the family is let go like anyone else. STRAND16.drop frees a head of hair."
+    ],
+    [
+     "Supper's dark",
+     "The scene stays black until the models are in and the ground round the table is built. Behind the dark the ground may take up to 2.5 seconds in one go; in play it keeps its 5 ms a frame."
+    ],
+    [
+     "Moonlight",
+     "LEADSKIN16 (055zzz7a): a blue lamp counts half on skin and hair and keeps its own blue. Why, with sources: docs/research/PEOPLE-LOOK.md."
+    ],
+    [
+     "Tests",
+     "tests/people-look.cjs near (seventeen people in a row, on a phone too), supper (no raw ground, everybody with their own face), lab; tests/supper-skip.cjs; tests/story-start.cjs. All pass."
+    ]
+   ]
+  }
+ }
+}
