@@ -39,6 +39,36 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - Known: while she climbs in first person her hands are out of view (`qa/landing-ways/climb-1-hands.png`), and the drops she throws up
   swimming are too white at night.
 
+## The Hungry Men: the mechanics, 24 Dec: BUILT. The mission: NOT BUILT
+
+- Branch `claude/epic-ritchie-1iyrqa`. Jessie, 24 Dec: "Also work on that Shepards pole and any gameplay necessary for
+  this mission, don't build the mission but just mechanics needed that we don't have yet." So the mission is deliberately
+  not built, and the script was written first, as she asked.
+- **Design record:** `docs/plans/LISUNA-POISON.md` (her decisions in her words, the three doors, what killing each man
+  costs the story, and four open questions for her). **Research:** `docs/SHEPHERDS-POLE.md`.
+- **Script package:** `docs/scripts/lisuna/open/the-hungry-men/` — Word script, README, dialogue sheet and ElevenLabs
+  sheet, 25 takes to record and 4 optional. The Castilian is given in real spelling with a sounded-out table under it,
+  one paste per line. Mission file: `tools/scripts/missions/the-hungry-men.py`.
+- **New modules:** `055zzzzz7-shepherds-pole.js` (POLE16), `055zzzzz8-bone-blade.js` (BONE16),
+  `055zzzzz9-dosed-food.js` (DOSE16). One line changed in `055zzzd-the-bite.js` so a course taken by eating shows the
+  same fever as one taken from a bite.
+- **Tests:** `node tests/pole-and-flesh.cjs` — 17 checks, passing. `tests/pale-bite.cjs` and `tests/eaten-alive.cjs`
+  still pass. `python3 build.py` and `node --check game/hollow-hearth.js` clean.
+- **Known not done, do this next:**
+  1. **The controller run.** Nothing here has been played on the virtual Xbox pad and there are no screenshots in `qa/`.
+     The pole especially: `look()`'s ground walk is tuned against a stubbed terrain, not against the real island, so the
+     crossing and descent limits will want moving once a person has jumped a real barranco with it.
+  2. **The pole and the knife are now in her hands** (KIT16, `055zzzzza-lisuna-kit.js`, 24 Dec): given once whenever the
+     player is Lisuna, on the hotbar, used like any other weapon. `DOSE16.mark`/`taste`/`whoTakes` are still waiting for
+     the mission, which is the only part deliberately unbuilt.
+  3. The pole has no third-person animation of its own: it draws in first person and carries on the back, and a thrust
+     uses the sword class's existing motion.
+  4. The open questions at the end of `docs/plans/LISUNA-POISON.md` are for Jessie, not for the next agent. The first
+     one is answered: 24 Dec, "Yes the intel she picks up" — the intel she gathers decides whether the man she aimed at
+     is the one who swallows it, one piece per door, built into `DOSE16.whoTakes`.
+- **Brief leading pages:** `tools/briefs/update-2026-12-24-hungry-men.json`, applied to the Bible, the Gameplay and
+  Controller brief, the Language brief, the Reference Art brief and the Development Notes.
+
 ## Three missions speak: the lamp and Ralena, Asha and the cord, the cliff watch, 23 Dec: BUILT
 - Branch `gameplay/first-light-landing`. Jessie sent the takes and said: "As soon as you wire those in, just push that to main".
 - 30 takes under `game/audio/voice/` (gil, ivo, lisuna, asha, ralena-ptsd). Tables with lengths are in each folder's CREDITS.md / README.md.
@@ -171,16 +201,44 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
     view; the swing lifts early and lands late, so a reach shows before the hand lands.
   - Briefs: `tools/briefs/update-2026-12-23i.json` applied 23 Dec (the night's score, the crawl and its rig).
 
-## The village realism pass and black sand, 23 Dec: UNDER DISCUSSION, NO GAME CODE CHANGED
-- Branches `claude/intelligent-planck-7e918e` and `gameplay/first-light-landing`. Jessie, 23 Dec: level up the Keilan
-  village, homes, plants, stones, cliffs, sky, grass, sand, water, light, rotting bodies and animation for realism and the
-  missions; "Let's discuss"; "Remember it's black sand".
-- Read `docs/VILLAGE-REALISM.md`: what was measured, what a throwaway test showed (`qa/village-realism/`), the rock code, the
-  proposed order. **Wait for Jessie's go-ahead before building,** except where Jessie says otherwise.
-- **Decided:** every beach is black sand, sheltered bays too. The docs and five briefs now say so. The game still draws pale
-  sand (`shelf119` in `038`, and the four other places the page lists).
-- **Open:** lower the 7 m domes to about 5.5 m, or keep them.
-- Tests: none run, because no game file changed. Nothing was tried on a phone.
+## The village realism pass, 23 Dec: PLANTS, SAND AND LISUNA'S HURTS BUILT; THE REST TO COME
+- Work branch `claude/intelligent-planck-7e918e`; finished pieces also go to `gameplay/first-light-landing` and `main`
+  (Jessie, 23 Dec: "as soon as you finish anything, just push it to main"). Jessie approved the whole plan in
+  `docs/VILLAGE-REALISM.md` ("Ok do all of that").
+- **Built:**
+  - Every plant in the plant brief, with roots, seasons, wind and shadows: `docs/PLANTS.md`, "How the plants are drawn now".
+    Modules 055zzzzz3-leaf-atlas, 055zzzzz4-living-plants, 055zzzzz5-leaf-light; small edits in 012 and 036.
+  - Black sand on every beach, darker shallows, drier grass, dark paths: 038, 055zzzzz-real-surfaces, 055zzzzz2-living-sea.
+  - Lisuna cries out when plants, rocks and falls hurt her: 055zzzzz6-lisuna-hurt, `tests/lisuna-hurt.cjs`.
+  - Faults fixed: trees stood about a metre too low; the shadow map (slot 6) was overwritten by window and face textures; a
+    plant vanished when Lisuna's own eyes were inside it.
+- **Decided:** roofs come down from 7 m to about 5.5 m (not built).
+- **The caves and the Pale:** the approved rule is in `docs/THE-CALLING.md`. Nothing in the cave code has changed yet.
+- **Known faults:** low sun glares and turns the black sand reddish; house stones look like sausages; the bank round each
+  house ends in a floating dark rim; eave grass looks like icicles; the settlers' well, crate, barrel and torch stand in the
+  common before any ship; the river cave has floating stones and stretched rock; `054k` still copies the old grass colours; a
+  cut timber (055zo) blocks along a different line than it is drawn on.
+- **Not tried:** a real phone, and speed against the old build.
+- **Next, in order:** rocks (house stones, cliffs, cave mouths), roofs, village light, the settlers' kit, lantern and spring,
+  sea and sky at low sun, the rotting bodies, mission shots, cave animations. Hands and mocap belong to another agent, and
+  so do the voice-over lines.
+- **Tests, 24 Dec 2026, island 905357006.** Long runs, on the build just before the last small touches (finer fireflies, grass
+  strokes, roof turf, the petting fix) and before the voiced missions were merged in: `story`, `smooth-frame`, `eagle-eye`,
+  `dragon-tree` pass with no page errors.
+  - On the final plant build before the merge: `lisuna-hurt`, `lisuna-body`, `lisuna-reactions`, `lisuna-cinema`, `lisuna-shore`,
+    `landing-crawl`, `worn-paths`, `plant-voice`, `plant-life`, `lens-plants`, `fallen-rest`, `coast-hazards`, `keilan-check`,
+    `keilan-sentences` pass. `lisuna-audio` passes with `CHROME=/opt/pw-browsers/chromium` (it looks for /usr/bin/chromium).
+  - On the build with the better palm and everything on `main` up to c2dcefa: `story`, `smooth-frame`, `plant-life`, `dragon-tree`,
+    `night-score`, `bowl-and-knot`, `alvaro-life-voice`, `night-eyes`, `lisuna-days` pass, no page errors. `eagle-eye` ran out of its ten
+    minutes on a busy machine; with the houses and wounds on top it passes in 290 s.
+  - Not passing, and not passing on `main` c2dcefa without this work either (same machine, same hour): `pale-voice` (the thorn, the bad wound, its
+    subtitle, the two rings, the meeting) and `supper-voices` (a take starts later than the test allows; its author has it passing, see the 23 Dec section).
+  - **The palm** (24 Dec): rooted base, uneven girth, worn leaf scars, fuller crown, an old skirt of dead fronds.
+  - **Speed** (software renderer, so only for comparing): the island now draws about 1.7 million triangles in a view where it drew 3.0 to
+    3.3 million. The old and new builds were not timed under the same load; a real phone has not been tried.
+- **Fixed while testing:** a stray could never be petted outside the town, because "Look for tracks" was always on offer there and
+  Pet only showed when nothing else was (`027`).
+- **Brief pages:** `tools/briefs/update-2026-12-24-plants.json`, applied 24 Dec. Pictures in `qa/plants/`.
 
 ## The supper voices and Ralena's hearth hum, 23 Dec (task #60): BUILT
 - Branch `gameplay/first-light-landing`. Jessie, 23 Dec: "read the README in docs/scripts/lisuna/day-01/a-place-at-supper

@@ -1,0 +1,174 @@
+# Clothing: the one brief
+
+Everything about what people on Esmaru wear starts here. Jessie, 24 Dec 2026: "I feel like so many agents have worked on it
+and they've just like made their own little changes and just like, it's not the same anymore." And: "If there are several
+places to look, that means that you should probably organize."
+
+Before this page the rules sat in the Art Brief, the Game Bible, five docs and the comments of three modules. **Read this page
+before touching a garment, and change this page in the same commit as the garment.** Tags: **[S]** sourced, **[G]** a game
+inference, **[J]** Jessie's own word or design.
+
+## Who decides
+
+1. What Jessie says, newest first.
+2. Jessie's pictures and models (below).
+3. The Art Brief's dress table (copied below) and the Game Bible, "Cultural attire".
+4. History, where the first three are silent.
+
+An agent may not swap a garment, a material or a colour that is listed here without asking Jessie. Making the same garment look
+or move more real is always welcome.
+
+**Jessie, later on 24 Dec 2026:** *"I do like how the clothing looks now, so you don't have to completely change it. I'm just showing
+you what the plan was."* So **the outfits in the game stay**. The pictures below show the plan, not a list of things to change. The
+main characters and the villagers belong to the agent working from [LEADS-LOOK.md](LEADS-LOOK.md): read that page too.
+
+**Two rules from Jessie, 24 Dec 2026**, for whenever a garment is worked on (not built yet, except where a table says so):
+
+- *"Historically they didn't actually cover up that much until after colonization so can you make the clothes reflect that without
+  showing nudity for the guidelines."* So on warm days the Keilan go light: bare shoulders, bare waists, men bare-chested, skirts at
+  or above the knee. Capes and shawls go on when it is cold, wet or late. **Always covered:** women's chests, everyone's
+  hips, and anyone under 18 from shoulder to knee. Never posed or lit for the body.
+- *"Use what we already have as well too I don't want it do be copying them either."* So the pictures and the history are guides, not
+  patterns to trace. Everyone keeps the outfit and the small things they already had in the game, and the Keilan keep their own
+  patterns (zigzag, diamond, hem border, Kellan's upright zigzag). No Guanche or Canarian design is reproduced.
+
+**The look [J]:** realism. No ink outlines, no pen hatching, no flat colour. Earthy: goatskin tans and browns, white skins, soot
+black, plant dyes. Nothing bright except red ochre and feathers. No wool, linen, cotton or metal on the Keilan.
+
+## The pictures
+
+| Who | Picture or model | What it fixes |
+|---|---|---|
+| Lisuna | [front](concepts/lisuna/front.png) · [back](concepts/lisuna/rear.png) · [portrait](concepts/lisuna/portrait.png) · [the outfit alone](concepts/lisuna-birthday-outfit.png) | One-shoulder stitched hide top, dark hide sash knotted at her right hip, **golden woven palm skirt that crosses over in front**, dark red patterned band at the hem and the neckline, red beads and a teardrop pendant, bare feet |
+| Lisuna | [Woven Warrior](concepts/lisuna-woven-warrior.blend) · [fitted model](concepts/lisuna/Lisuna.blend) | The dress as Jessie modelled it. In the game: `game/characters/lisuna/clothes.*` |
+| Mateo (Don Álvaro) | [front, side and back](concepts/mateo/outfit-sheet.png), sent by Jessie on 24 Dec 2026 · [the supplied model](../source/characters/don-alvaro/outfit) · [how it was fitted](ALVARO-APPEARANCE.md) | Big soft brown wool cap; dark olive-brown coat, open in front, with short cape sleeves; wine-red doublet with cloth buttons down the front and on the forearms; white linen shirt at the neck and wrists; dark brown hose; belt with a brass buckle, a pouch on his right and a dagger on his left; pointed ankle boots tied with laces |
+| **The fifteen islanders** | [the sheet](concepts/keilan/fifteen-sheet.png), sent by Jessie on 24 Dec 2026. Front, side and back of each. A phone picture: the top row is cut at the neck and the last row at the feet | Every outfit in the table "Who wears what" |
+| **The cloth itself** | [hide and rush, close up](concepts/keilan/hide-and-rush-detail.png), sent by Jessie on 24 Dec 2026. The woman on it isn't named | How the materials look up close: patched goatskin with the hair still on, whip-stitched with thick plant cord, torn edges; loose rush strands hanging from a plaited waistband; soft ankle shoes tied with thongs; clay and bone beads with a teardrop pendant; plaited wrist cuffs |
+| The seven settlers | The same sheet, bottom right | Brown friar's habit with a cord and a wooden cross; red cap and red doublet; dark gown with a white head cloth; black veil and ochre gown; dark hat and grey doublet; white cap and wine skirt; brown hat and long ochre coat |
+
+**How to read the sheet.** Take the weight and shape of the cloth from it: the wide sash, torn hems, full capes. Some of it looks like coarse woven wool; the
+Keilan have no wool, so the material comes from the close-up sheet: goatskin, fleece, rush and palm.
+
+Not a reference: the people in the Art Brief's v81 screenshots (European dresses, marked there as wrong) and the painted loading
+screens.
+
+## Island dress, from the Art Brief
+
+Jessie's sheet is newer than this table and comes first. **It shows no goatskin caps, no red bands, no feathers and no separate white
+chest covers, and all fifteen wear sandals laced up the ankle.** So those pieces are not added to the fifteen. They stay here for
+people the sheet doesn't cover and for ceremonies Jessie asks for.
+
+| Piece | What it looks like | Who wears it | In the game on 24 Dec |
+|---|---|---|---|
+| Short tamarco | Cape of tanned goatskins sewn together, crossed over the left arm, covering half the chest and back; incised lines and sewn strips of darker leather outside; fur in when cold | Most adults | Built. The sheet gives each cape its own shape; several are too short in the game (see the next table) |
+| Long tamarco | Tied at the neck, nearly to the ankles, perhaps small stones in the hem | Herders and walkers in the cold season | Nobody; the sheet shows none |
+| Rush or palm skirt | Woven, knee length or longer, tied with a leather belt | Everyone, under the tamarco | Rush for most women, hide for the men, as the sheet's colours suggest |
+| White goatskin chest cover | Pale soft skin across the chest | Married and partnered women | Not on the sheet. An older version is in `012` |
+| Goatskin cap | The goat's claws hang by the ears, tied at the neck | Walkers and herders | Not on the sheet. An older plain cap is in `012`, switched off |
+| Feather band | Red dyed leather band with feathers | Ceremony and rank | Not on the sheet. An older red band is in `012`, switched off |
+| Leather shoes | Goat leather tied at the ankle | Everyone who can get them | The fifteen wear laced sandals, as on the sheet. The shoes are on the close-up sheet |
+| Ornaments | Clay beads, pierced bone plates, wooden teardrops, shells, carved bone, fish vertebrae | Everyone | Kept |
+
+**Hair tells the story [J]:** keepers wear braids; walkers tie theirs back; hair cut short is mourning, punishment, or what
+Castilians do to islanders they baptize or enslave.
+
+## Who wears what
+
+Roles and kin from the cast list (`CAST_JSON112`). "The sheet" is what the picture shows; "Where the game differed" is where the game
+(`ISW117.looks` in `032`) differed when both were compared on 24 Dec 2026. The last row's names are cut off in the picture: Kellan,
+Asha and Bram are the three left over, and their clothes match.
+
+The table records what the sheet shows. It is not a shopping list: Jessie's two rules above come first, so skirts are shorter than
+on the sheet, and nobody is given a new tattoo, guard or pattern just because the picture has one.
+
+**On everyone in the sheet:** a wide dark sash wound round the waist with a thinner tan belt over it, its ends hanging to the thigh;
+cloth in heavy folds; torn, uneven hems; plaited wrist cuffs; dark sandals laced above the ankle. In the game the sash is one thin
+band, hems are nearly level, skirts are split into neat two-colour stripes and most capes sit like short vests. **That is most of why
+it stopped looking like the sheet.**
+
+| Person | Role | The sheet | Where the game differed |
+|---|---|---|---|
+| Willa Reed, 74 | Keeper of the Hearth House | Short crossed top, half hide and half pale, bare waist; long pale skirt with a brown wrap across one hip; huge shaggy cape to the calf, pale on one side and dark on the other, long fringe | Cape halves, long fringe, the wrap across one hip |
+| Toma Fen, 32 | Potter | Pale strip over one shoulder with a ragged shoulder piece; dark kilt to the knee with a brown corner; **tattoos down both arms** | Tattoos, shoulder piece |
+| Nessa Clay, 32 | Hide maker | Dark chest band on thin straps; long pale skirt; brown over-skirt open at the front | Straps |
+| Ivo Reed, 32 | Watcher | **Pale one-shoulder tunic**; grey-brown kilt in strips; big mantle from the left shoulder, shaggy above and pale below with a long fringe | He is bare-chested and his cape stops at the waist |
+| Amara Vale, 32 | Host | Black, white and ochre patterned mantle over both shoulders, to the hip behind; short tan top; long skirt cut high at the front; pouch | Mantle over both shoulders, skirt cut high at the front |
+| Soren Moss, 86 | Pathfinder (*veesatan*) | Shaggy fleece over the shoulders to the waist; dark top; dark brown kilt; pouch at the belt | Pouch |
+| Lina Fen, 81 | Healer, keeper of the Potter's House | Pale sleeveless dress with a deep neck; two pouches; long fringe on an uneven hem; two long braids | Second pouch, longer fringe |
+| Dara Wren, 32 | Witness; Asha's partner | Open chest with a dark strip across it; wide plain hide cape, open in front, falling to a point behind the knees | The cape is plain on the sheet, with no leather strips. The blue ferry knot stays (story) |
+| Oren Clay, 32 | Herder | Big curly fleece cape to the thigh, cut on a slant behind; **dark leather belly band and forearm guards**; pale front panel over a grey-brown kilt | Belly band, forearm guards, front panel |
+| Mira Vale, 50 | Keeper of names | Dark top; patterned mantle over the left shoulder; tan over-skirt with a fringe, brown skirt under it; pouch | Pouch |
+| Tobin Moss, 32 | Roofer | Pale strip over one shoulder with a ragged shoulder piece; brown kilt to the knee; cloth hanging at one side | Shoulder piece, side cloth |
+| Sela Reed (dead) | | Loose pale shirt with short sleeves; long tan skirt cut high at the front; pouch | Skirt cut high at the front |
+| Kellan Fen, 78 | Counter | Dark sleeveless tunic; knee-length cape, tan and dark, with a pale band across the back; dark kilt with tan side panels | Two-tone cape, side panels |
+| Asha Wren, 32 | Singer, keeper of the Weaver's House; Dara's partner | Pale sleeveless dress **to the calf**; patterned mantle on the left shoulder; ochre belt with pouches at both hips | Dress stops at the knee; pouches |
+| Bram Vale, 50 | Roadman | **Pale shirt**; big curly fleece cape to the knee, dark across the shoulders behind; brown kilt with an ochre front panel | Dark top, and a cape that stops at the hip |
+| Aulinai, 19 | Lisuna's friend | Not on the sheet. Dark hide shift, ragged rush skirt, cord, shells | |
+
+**Hair on the sheet:** long, loose and wavy on most women, Lina in two braids; men tied back in a knot (Soren, Oren, Kellan, Bram) or
+short and curly (Dara, Tobin).
+
+**Ages don't match and nobody has decided.** The sheet draws Willa, Soren, Lina and Kellan as young adults; the cast list has them
+between 74 and 86. The clothes are followed as drawn and the ages are left alone until Jessie says.
+
+**First three days:** Lisuna, Mateo and the Keilan come first (Jessie, 24 Dec). Settlers, mixed dress and the mainland peoples
+follow the Game Bible and the Mainland Peoples Brief.
+
+## What fell short on 24 Dec
+
+Nothing here has been changed in the game by this page. A try at all of it is saved, unfinished and untested, on the branch
+`claude/intelligent-planck-7e918e` (its `docs/HANDOFF-LIVE.md` says what works). Take from it what helps, or leave it.
+
+| Fault | Cause |
+|---|---|
+| Lisuna's dress is dark and flat: the gold weave, stitches and red hem don't read | She and Mateo are the only people drawn outside the island's light, and her dress has a picture but no surface relief |
+| Mateo's coat swings as one stiff piece | One spring moves the whole outfit |
+| Lisuna's skirt follows the legs but has no weight or wind of its own | Skinned mesh with the same single spring |
+| Ink outlines and hatching on the islanders' clothes | Left from the older drawn style in the cloth shader (`032`) |
+| Hide looks like plain cloth | No hair, stitching depth or torn edge in the cloth shader |
+
+The islanders' hanging clothes already have a real cloth simulation (`032`: pinned to the bones, wind, collision with the wearer's
+own body). It stays. The number of islanders simulated in full at once is limited for speed.
+
+## History behind it
+
+**How much people covered up before the conquest depended on the island.** Jessie's point holds best for Gran Canaria.
+
+- **[S]** Gran Canaria, written about 1453: "all of them go naked and only wear a fork of coloured palm-leaves round about them by way
+  of breeches", and many lacked even that ([Azurara, tr. Beazley and Prestage](https://www.gutenberg.org/files/35764/35764-h/35764-h.htm),
+  ch. 79 to 82; read as a search extract).
+- **[S]** The 1341 voyage reported naked men and women on one island, probably Fuerteventura, and on Gran Canaria some people in
+  goatskins dyed yellow and red ([summary](https://www.canariashistoria.com/en/articles/history/1341-canary-islands-expedition-boccaccio-florentine-merchants/); secondary).
+- **[S]** **Tenerife was different.** Espinosa (1594) wrote that women there held it improper to show their chest or feet, and wore a
+  long skirt of soft hide under the tamarco ([RAE, *tamarco*](https://www.rae.es/tdhle/tamarco); search extract, written a century after
+  the conquest).
+- **[S]** A popular saying has the tamarco worn hair outward in summer and hair inward in winter
+  ([Gobierno de Canarias](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Tamarco); not an academic source).
+- **[G]** The Keilan are their own people, so the game takes the idea (light in the heat, hides for the cold) and not the garments.
+- **Gap:** no source was found for a law making islanders wear Castilian clothes. That baptized or enslaved islanders are put into them
+  is the Art Brief's own story rule.
+
+**How it was made:**
+
+- **[S]** The tamarco was sewn from goat or sheep hide worked as soft as chamois, with goat gut or thongs, using bone awls;
+  the inner layers were softer than the outer ([Gobierno de Canarias](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Tamarco);
+  [GEVIC](https://www.gevic.net/info/contenidos/mostrar_contenidos.php?idcat=2&idcap=10&idcon=189); read as search extracts).
+- **[S]** Hides were sometimes dyed red, yellow or brown (same sources; `docs/ISLAND-PEOPLE-1495.md`, `docs/CRAFTING.md`).
+- **[S]** On Gran Canaria skirts were woven from rush and palm leaf and sewn with rush
+  ([El Museo Canario, 2018](http://www.elmuseocanario.com/images/documentospdf/piezadelmes/2018/piezajulio2018.pdf);
+  [Mundo Guanche](https://www.mundoguanche.com/portada/articulo.php?id_articulo=148); search extracts).
+- **[S]** Women's dress on Tenerife was a short tamarco over a long hide skirt that hid the feet (`docs/LISUNA.md`). The game keeps
+  knee and calf lengths **[J]**, from the Art Brief and the concept pictures.
+- **[S]** Castilian men laced their hose to the doublet; doublets were often dyed fustian
+  ([Vegas, UCM](https://revistas.ucm.es/index.php/ANHA/en/article/download/41904/39917)). This describes the court more than
+  ordinary men.
+- **Gaps:** no source was found for how dress marked marriage beyond the Art Brief's own rule, or for what the goat
+  claws on a cap looked like. Luis Diego Cuscoy's 1961 study of Guanche clothing could not be read from here.
+
+## Where the code is
+
+- `032-cinema-v117…` from `[ISLANDWEAR v117]`: outfits, cloth simulation, cloth shader, beads. (`033-islandwear-v117.js` holds
+  only its closing line and the rope system, in spite of its name.)
+- `012-v82…` `originalGarmentsFitted`, `originalHeadDress`: the 2 Nov version, with the chest cover, cap and red band.
+- `055zzz7-lisuna-body.js` Lisuna; `055zt-alvaro-mesh.js` and `055zy-alvaro-outfit.js` Mateo.
+- `047-creative-v120.js` the wardrobe screen; `051-resistance-v1-3.js` cuts cloth detail when the performance preset is on.

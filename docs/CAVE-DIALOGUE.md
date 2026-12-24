@@ -1,5 +1,7 @@
 # Time caves: dialogue and staging (draft for review)
 
+> **23 Dec 2026:** the rule that ties the caves, the names, the first Pale One and the scientists together is in [THE-CALLING.md](THE-CALLING.md): the cave gives everyone back, but someone who loves you has to call you home.
+
 Tone: folk horror. Short lines, old rules, a bargain nobody fully understands. Four voices:
 
 - **The narrator**: plain, second person, in italics on screen.

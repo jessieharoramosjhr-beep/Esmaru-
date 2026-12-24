@@ -694,7 +694,7 @@ function tcWater112(vis, sk, amb, fn, ff, fc) {
   const drawM = m => { gl.bindBuffer(gl.ARRAY_BUFFER, m.vb); gl.vertexAttribPointer(progT.a.aPos, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(progT.a.aUV, 2, gl.FLOAT, false, 32, 12); gl.vertexAttribPointer(progT.a.aL, 3, gl.FLOAT, false, 32, 20);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); gl.drawElements(gl.TRIANGLES, m.n, m.idx32 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0); };
   gl.useProgram(progT.p); enableAttrs(progT.a.aPos, progT.a.aUV, progT.a.aL); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniformMatrix4fv(progT.u.uVP, false, mVP); gl.uniform3f(progT.u.uCam, camEx, camEy, camEz);
-  gl.uniform3fv(progT.u.uSkyCol, sk.sc); gl.uniform1f(progT.u.uSkyLevel, sk.lvl); gl.uniform1f(progT.u.uAmb, amb); tcFogU112(progT, fn, ff, fc);
+  gl.uniform3fv(progT.u.uSkyCol, sk.sc); gl.uniform1f(progT.u.uSkyLevel, sk.lvl); gl.uniform1f(progT.u.uAmb, amb); tcFogU112(progT, fn, ff, fc); if (typeof sea16Water === 'function') sea16Water(sk, ff);
   gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.uniform1f(progT.u.uAlpha, .66); gl.uniform1f(progT.u.uCut, 0);
   if (progT.uT) gl.uniform1f(progT.uT, (performance.now() / 1000) % 600); if (progT.uCamF) gl.uniform3f(progT.uCamF, camEx, camEy, camEz);
   for (const c of vis) if (c.wt) drawM(c.wt); try { seaRing(drawM); } catch (_) {}
@@ -770,7 +770,7 @@ function tcRender112() {
   gl.clearColor(fogCol[0], fogCol[1], fogCol[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.BLEND); gl.depthMask(true);
   /* sky, sun, moon and stars, as the game draws them */
   gl.disable(gl.DEPTH_TEST); gl.useProgram(progS.p); enableAttrs(progS.a.aQ); gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf); gl.vertexAttribPointer(progS.a.aQ, 2, gl.FLOAT, false, 0, 0);
-  gl.uniform3fv(progS.u.uF, vb.f); gl.uniform3fv(progS.u.uR, vb.r); gl.uniform3fv(progS.u.uU, vb.u); gl.uniform1f(progS.u.uTan, Math.tan(fovy / 2)); gl.uniform1f(progS.u.uAsp, asp); gl.uniform3fv(progS.u.uTop, sk.top); gl.uniform3fv(progS.u.uHor, sk.hor); gl.drawArrays(gl.TRIANGLES, 0, 6);
+  gl.uniform3fv(progS.u.uF, vb.f); gl.uniform3fv(progS.u.uR, vb.r); gl.uniform3fv(progS.u.uU, vb.u); gl.uniform1f(progS.u.uTan, Math.tan(fovy / 2)); gl.uniform1f(progS.u.uAsp, asp); gl.uniform3fv(progS.u.uTop, sk.top); gl.uniform3fv(progS.u.uHor, sk.hor); if (typeof sea16Sky === 'function') sea16Sky(sk, 1); gl.drawArrays(gl.TRIANGLES, 0, 6);
   gl.useProgram(progP.p); enableAttrs(progP.a.aDir); gl.uniformMatrix4fv(progP.u.uVP, false, mVPs); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   const nightA = 1 - smooth(-.05, .2, sk.s); if (nightA > .02) { gl.bindBuffer(gl.ARRAY_BUFFER, starBuf); gl.vertexAttribPointer(progP.a.aDir, 3, gl.FLOAT, false, 0, 0); gl.uniform1f(progP.u.uSize, Math.min(maxPt, Math.max(1.5, 2 * rScale))); gl.uniform4f(progP.u.uCol, 1, 1, .92, nightA * .85); gl.drawArrays(gl.POINTS, 0, 170); }
   const a = phaseOf(tod) * 6.28318, sd = [Math.cos(a), Math.sin(a), .3], sl = Math.hypot(...sd); sd[0] *= 100 / sl; sd[1] *= 100 / sl; sd[2] *= 100 / sl; gl.bindBuffer(gl.ARRAY_BUFFER, pointBuf); gl.vertexAttribPointer(progP.a.aDir, 3, gl.FLOAT, false, 0, 0);
@@ -787,7 +787,7 @@ function tcRender112() {
   const pr = hsProg(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aNor, pr.a.aCol, pr.a.aE);
   { const uw = gl.getUniformLocation(pr.p, 'uTmV'); if (uw) gl.uniform1f(uw, (performance.now() / 1000) % 1000); }
   gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform3fv(pr.u.uSkyCol, sk.sc); gl.uniform1f(pr.u.uSkyLevel, sk.lvl); gl.uniform1f(pr.u.uAmb, amb); gl.uniform1f(pr.u.uSunF, 1);
-  gl.uniform1f(pr.u.uGlow, clamp(1 - skyDay() * 1.7, 0, 1)); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, tcLitTex112()); gl.uniform1i(pr.u.uLit, 6); gl.uniform1f(pr.u.uTm, (performance.now() / 1000) % 600); gl.activeTexture(gl.TEXTURE0);
+  gl.uniform1f(pr.u.uGlow, clamp(1 - skyDay() * 1.7, 0, 1)); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, tcLitTex112()); gl.uniform1i(pr.u.uLit, 4); gl.uniform1f(pr.u.uTm, (performance.now() / 1000) % 600); gl.activeTexture(gl.TEXTURE0);
   tcFogU112(pr, fn, ff, fogCol); gl.disable(gl.CULL_FACE);
   const draw = (buf, n) => { if (!n) return; gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 40, 0); gl.vertexAttribPointer(pr.a.aNor, 3, gl.FLOAT, false, 40, 12); gl.vertexAttribPointer(pr.a.aCol, 3, gl.FLOAT, false, 40, 24); gl.vertexAttribPointer(pr.a.aE, 1, gl.FLOAT, false, 40, 36); gl.drawArrays(gl.TRIANGLES, 0, n); };
   /* the paving lies on the real ground: pulled a little toward the eye so the ground does not show through it */

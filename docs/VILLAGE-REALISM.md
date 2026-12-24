@@ -1,6 +1,7 @@
 # The village realism pass
 
-**Status, 23 Dec 2026: under discussion with Jessie. Nothing in the game has changed.** This page holds what was found,
+**Status, 23 Dec 2026: approved by Jessie ("Ok do all of that") and being built.** Black sand, the plants, the ground and the
+open sea are in the game; docs/HANDOFF-LIVE.md says what is left. This page holds what was found,
 what was tried in a throwaway copy of the running game, and the order proposed. Branches:
 `claude/intelligent-planck-7e918e` and `gameplay/first-light-landing`.
 
@@ -16,7 +17,7 @@ what was tried in a throwaway copy of the running game, and the order proposed. 
 - 24 Dec: "Also, I want photorealism, not just realism." (The full standard opens the Reference Art brief.)
 
 ## Decided
-- **The sand is black, on every beach.** The game breaks this today.
+- **The sand is black, on every beach.** Built on 23 December. What follows is how the pale sand got in.
   - **Where the pale sand came from:** Jessie asked for an island that blends the Caribbean and the Canaries. The 1495 page
     turned that into "the water clears to turquoise and light shell sand shows through the shallows" ([G]), and the line
     went into the Art Brief, the Game Bible and the Music Brief. The same Art Brief says "Not ... Caribbean beach tropics.
@@ -104,7 +105,8 @@ square flecks on the sand need to become fine grains.
 
 **Missions** (from existing captures)
 - The peg at 19:15 is too dark and the figures are small.
-- Dusk turns the old tree purple. Fireflies are pale squares.
+- Dusk turns the old tree purple. Fireflies were pale squares until 23 Dec. They are small round lights now, and none comes
+  within a step of the eye. **Gap:** no source was found that says flashing fireflies live in the Canaries.
 - The sea shows a grey band and a stepped edge under a bright blue strip at the horizon.
 
 ## The order proposed
@@ -134,14 +136,21 @@ cove and its cliffs, where the black sand, the bodies and two missions meet. The
 - [S, excerpt] Cliffs: Los Gigantes shows thin basalt lava flows that dip about 5 to 15 degrees toward the sea, cut by upright
   dykes, with scoria cones between them ([Teno Massif notes](https://sites.google.com/site/carpebble/home/geology/tenerife/los-gigantes)).
   The red baked bands (almagre) are already in the Game Bible. **Gap:** today's search found no source for them.
+- The open sea. [S, excerpt] "The sea in the distance is about the same color as the sky at a height of 20° to 30°, and darker
+  than the sky immediately above the horizon" (after Minnaert, quoted in
+  [US patent 6,512,846](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6512846)). [S, excerpt] The slopes of the
+  waves grow with the wind: their mean square rises in a straight line with wind speed
+  ([Cox and Munk 1954](https://data-ww3.ifremer.fr/BIB/Cox_Munk_JOSA1954.pdf)). [G] So the far sea takes the colour of the sky
+  well above the horizon, and a rough sea spreads the sun's path wider. Our sum for the average slope is our own. **Gap:** both
+  were read as search excerpts, not whole, and no source was read for the sun flattening at the horizon.
 - Roofs. **No source says what shape they were.**
   - [S] Beams and stone slabs under a cake of clay (`ISLAND-PEOPLE-1495.md`, El Museo Canario).
   - [S, excerpt] At El Agujero on Gran Canaria the roofs are lost and "were probably made of wooden beams, branches, or sod";
     the walls are dry stone, double, packed with small stones
     ([Archaeology Magazine](https://archive.archaeology.org/online/features/canary/agujero.html)).
   - The Art Brief asks for a flat roof with earth and grass on it. The game has 7 m domes ("tall grassy domes", Jessie, 2 Nov).
-  - [G] A low earth roof of about 5.5 m fits all of these better and should still clear the 4.8 m rooms inside. **Open: Jessie
-    decides.**
+  - [G] A low earth roof of about 5.5 m fits all of these better and should still clear the 4.8 m rooms inside. **Jessie said yes,
+    23 Dec 2026.**
   - **Gap:** the 2020s paper with a proposed roof at La Fortaleza could not be opened from this machine
     ([PMC10897890](https://pmc.ncbi.nlm.nih.gov/articles/PMC10897890)).
 

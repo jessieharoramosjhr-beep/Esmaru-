@@ -362,7 +362,7 @@ function l116Reflect() {
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, L116.rfTex, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, L116.rfRb);
     const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE; gl.bindFramebuffer(gl.FRAMEBUFFER, was); L116.rfW = W; L116.rfH = H; if (!ok) { S.reflect116 = false; return; }
   }
-  L116.rfY = SEA + .88;
+  L116.rfY = typeof tideSurf1125 === 'function' ? tideSurf1125() : SEA + .88; /* the tide's level: it was the mean sea, and at high water every reflection hung a metre off */
   const was = gl.getParameter(gl.FRAMEBUFFER_BINDING), pl = postLvl, skip = window.__skipWt;
   gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0);
   gl.bindFramebuffer(gl.FRAMEBUFFER, L116.rfFbo); L116.refl = true; postLvl = () => 0; window.__skipWt = true;
@@ -389,43 +389,50 @@ function l116Camera() {
   gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, rOn ? L116.rfTex : null); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, L116.tex); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, L116.hnTex || null); gl.activeTexture(gl.TEXTURE0);
   gl.useProgram(progT.p);
 }
-/* ---------- 6. the sky: an inked sun and moon, glow, haze, and a darker band below the horizon ---------- */
-/* The sun and the moon were single square points. They are drawn in the sky shader now, at the directions the light really
-   comes from: the sun as a hot disc with limb darkening, uneven hand-inked rays and three wobbling pen rings that warm toward
-   the horizon; the moon as a lit sphere with seas, ringed craters, a terminator for its phase, earthshine on the dark side,
-   pen hatching in the seas and the shadow, an ink outline and a cold aureole. Stars are round and twinkle. */
-const L116_SKYFS = `precision mediump float;uniform vec3 uTop,uHor,uL116SD,uL116SC,uL116MD;uniform float uL116MI,uL116On,uL116MP,uL116T,uL116W;varying vec3 vDir;
+/* ---------- 6. the sky: a real sun, a real moon and the sea's far edge ----------
+   v116 drew the sun with pen rings and rays and the moon with an ink outline and hatching, from when the whole game was a drawn picture.
+   Jessie, 23 Dec 2026: "I'm going for realism". Now the sun is a small white-hot disc with a glow that the haze spreads, redder, dimmer
+   and a little flattened as it sinks (the air lifts its lower edge more than its upper one); the moon has dark seas,
+   bright young craters with rays, relief along the edge of the light and the faint earthshine on its dark side. Both are drawn about
+   two and a half times their true size, as most games do, so they still read on a phone [G]. */
+const L116_SKYFS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec3 uTop,uHor,uL116SD,uL116SC,uL116MD;uniform vec4 uSea;uniform float uL116MI,uL116On,uL116MP,uL116T,uL116W;varying vec3 vDir;
 vec2 l116pl(vec3 d,vec3 c){vec3 up=abs(c.y)<.97?vec3(0.,1.,0.):vec3(1.,0.,0.);vec3 t1=normalize(cross(up,c));vec3 t2=cross(c,t1);float k=max(dot(d,c),.001);return vec2(dot(d,t1),dot(d,t2))/k;}
-float l116w(float a){return sin(a*7.)*.5+sin(a*13.+1.3)*.3+sin(a*29.+.7)*.2;}
-void l116cr(vec3 n,vec3 C,float sz,inout float fl,inout float rim,inout float ink){float d=acos(clamp(dot(n,C),-1.,1.));fl+=1.-smoothstep(sz*.6,sz,d);
-  float e=abs(d-sz);rim+=(1.-smoothstep(0.,sz*.22,e))*clamp(dot(normalize(n-C),vec3(-.6,.7,0.))*.5+.5,0.,1.);ink+=1.-smoothstep(0.,sz*.1,e);}
+float mh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+float mn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mh(i),mh(i+vec2(1.,0.)),f.x),mix(mh(i+vec2(0.,1.)),mh(i+vec2(1.,1.)),f.x),f.y);}
+/* a crater: a bowl whose far wall catches the light, a low rim, and for a young one bright rays thrown over the ground round it */
+void mcr(vec3 n,vec3 C,float sz,vec3 L,float ray,inout float rel,inout float br){float d=acos(clamp(dot(n,C),-1.,1.))/sz;if(d<1.5){vec3 o=normalize(n-C*dot(n,C)+vec3(1e-4));rel+=dot(o,L)*(.55*smoothstep(1.02,1.12,d)*(1.-smoothstep(1.12,1.5,d))-.8*smoothstep(.35,.85,d)*(1.-smoothstep(.92,1.04,d)));}
+ if(ray>0.&&d<9.){vec3 e1=normalize(cross(C,vec3(.3,1.,.2)));float a=atan(dot(n,cross(C,e1)),dot(n,e1));br+=ray*(1.-smoothstep(1.,9.,d))*(.35+.65*smoothstep(.5,.85,mn(vec2(a*5.1+40.,C.x*7.))));}}
 void main(){vec3 d=normalize(vDir);float y=d.y;float k=smoothstep(-.02,.55,y);vec3 c=mix(uHor,uTop,k);
 if(uL116On>.5){float mu=max(dot(d,uL116SD),0.);float hz=1.-smoothstep(0.,.5,max(y,0.));float clr=1.-uL116W*.85;
 // Low sun warms only the sunward horizon. Fade with cloud and sunset.
 float twilight=smoothstep(-.09,.015,uL116SD.y)*(1.-smoothstep(.04,.32,uL116SD.y));
 float band=twilight*clr*hz*hz*mu*mu*smoothstep(-.015,.04,y);
 c=mix(c,vec3(1.,.53,.26),.22*band);
-vec3 gl116=uL116SC*(pow(mu,6.)*.09*hz+pow(mu,24.)*.08+pow(mu,240.)*.16*clr);c=c+gl116*(1.-c*.55);c=min(c,vec3(.93));c*=mix(.8,1.,smoothstep(-.28,0.,y));float above=smoothstep(-.012,.012,y);
-if(dot(d,uL116SD)>.94&&uL116SD.y>-.15){vec2 p=l116pl(d,uL116SD);float r=length(p);float a=atan(p.y,p.x);float R=.028*(1.+.02*l116w(a+uL116T*.04));
-  float low=1.-smoothstep(0.,.35,uL116SD.y);vec3 hot=mix(vec3(1.,.97,.86),vec3(1.,.5,.2),low);float disc=1.-smoothstep(R*.94,R,r);float limb=sqrt(max(0.,1.-r*r/(R*R)));
-  vec3 sc=hot*(.72+.24*limb)+vec3(.06,.04,0.)*sin(a*5.+r*90.)*limb;
-  float rays=pow(abs(sin(a*9.+l116w(a*3.)*.8)),24.)*.6+pow(abs(sin(a*14.+1.7+uL116T*.02)),40.)*.4;float rr=smoothstep(R*1.04,R*1.35,r)*(1.-smoothstep(R*1.6,R*4.4+R*1.6*sin(a*5.),r));
-  float ring=0.;for(int i=1;i<4;i++){float fi=float(i);float rad=R*(1.3+fi*.6)*(1.+.035*l116w(a*fi+fi*2.1));ring+=(1.-smoothstep(0.,R*.07,abs(r-rad)))*(.55/fi)*(.6+.4*sin(a*3.*fi+fi));}
-  float set=smoothstep(-.15,-.01,uL116SD.y);c=mix(c,sc,disc*above*set*clr+disc*above*set*(1.-clr)*.35);c+=hot*(rays*rr*.32+ring*.1)*(1.-disc)*above*set*clr;}
-float mm=max(dot(d,uL116MD),0.);float ill=.5-.5*cos(uL116MP*6.2832);c+=vec3(.5,.62,.95)*uL116MI*(pow(mm,24.)*.05+pow(mm,300.)*.15)*(.35+.65*ill);
-if(dot(d,uL116MD)>.94&&uL116MI>.01){vec2 p=l116pl(d,uL116MD);float R=.05;vec2 q=p/R;float r=length(q);
-  if(r<1.7){float z=sqrt(max(0.,1.-r*r));vec3 n=vec3(q,z);float ph=uL116MP*6.2832;vec3 L=normalize(vec3(sin(ph),.1,-cos(ph)));float lit=smoothstep(-.07,.09,dot(n,L));
-    float m=sin(n.x*5.1+n.y*2.3+1.)*sin(n.y*4.7-n.x*1.3+2.)+.6*sin(n.x*9.3-n.y*7.1)*sin(n.y*8.2+n.x*3.);float maria=smoothstep(.12,.62,m);
-    float fl=0.,rim=0.,ink=0.;l116cr(n,normalize(vec3(-.35,.45,.82)),.2,fl,rim,ink);l116cr(n,normalize(vec3(.42,-.5,.76)),.16,fl,rim,ink);l116cr(n,normalize(vec3(.05,-.22,.97)),.11,fl,rim,ink);
-    l116cr(n,normalize(vec3(.6,.36,.71)),.13,fl,rim,ink);l116cr(n,normalize(vec3(-.58,-.34,.74)),.09,fl,rim,ink);l116cr(n,normalize(vec3(-.12,.72,.68)),.07,fl,rim,ink);l116cr(n,normalize(vec3(.25,.1,.96)),.05,fl,rim,ink);
-    vec3 base=mix(vec3(.8,.78,.72),vec3(.46,.49,.55),maria*.85);base*=1.-fl*.14;base+=vec3(.1)*rim;
-    float h1=1.-smoothstep(.07,.15,abs(fract((q.x*.7+q.y)*10.)-.5));float h2=1.-smoothstep(.06,.13,abs(fract((q.x-q.y*.6)*13.)-.5));
-    vec3 earth=vec3(.15,.19,.28)*(1.+.25*(1.-maria));vec3 col=mix(earth,base*1.12,lit);col-=vec3(.1)*h1*maria*lit;col-=vec3(.04)*h2*(1.-lit);col-=vec3(.22)*ink*lit;
-    float a=atan(q.y,q.x);float edge=1.+.018*l116w(a*2.);float outline=1.-smoothstep(0.,.05,abs(r-edge));float disc=1.-smoothstep(edge-.025,edge,r);
-    float term=(1.-smoothstep(0.,.07,abs(dot(n,L))))*disc*.35;col-=vec3(.12,.1,.06)*term;
-    float vis=clamp(uL116MI*1.7,0.,1.)*above*(1.-uL116W*.7);vec3 mc=mix(col,vec3(.36,.4,.52),outline*.6);c=mix(c,mc,max(disc,outline*.55)*vis);
-    c+=vec3(.55,.66,.95)*(1.-smoothstep(1.,1.7,r))*(1.-disc)*.09*(.3+.7*ill)*vis;}}}
-if(y<0.){vec3 sf=mix(uTop*vec3(.45,.65,.8),uHor,.35);c=mix(sf*mix(.8,1.,smoothstep(-.35,0.,y)),c,smoothstep(-.025,0.,y));} /* v1.12.5: the open sea runs to the horizon */
+vec3 gl116=uL116SC*(pow(mu,6.)*.09*hz+pow(mu,24.)*.08+pow(mu,240.)*.13*clr+pow(mu,2200.)*.3*clr);c=c+gl116*(1.-c*.55);c=min(c,vec3(.93));c*=mix(.8,1.,smoothstep(-.28,0.,y));float above=smoothstep(-.0012,.0012,y);
+if(mu>.98&&uL116SD.y>-.06){float low=1.-smoothstep(0.,.3,uL116SD.y);vec2 p=l116pl(d,uL116SD);p.y*=1.+.2*low*low;float r=length(p),R=.0112;
+  vec3 hot=mix(vec3(1.,.985,.94),vec3(1.,.55,.22),low*low*.9);float set=smoothstep(-.06,-.004,uL116SD.y);float disc=(1.-smoothstep(R*.88,R*1.06,r))*above*set*mix(.35,1.,clr);
+  float e=max(0.,r-R);c+=hot*(exp(-e*120.)*.5+exp(-e*26.)*.13)*(1.-c*.75)*above*set*clr;c=mix(c,hot*mix(1.,.94,low),disc);}
+float mm=max(dot(d,uL116MD),0.);float ill=.5-.5*cos(uL116MP*6.2832);c+=vec3(.5,.62,.95)*uL116MI*(pow(mm,24.)*.035+pow(mm,420.)*.11)*(.25+.75*ill);
+if(mm>.995&&uL116MI>.01){vec2 q=l116pl(d,uL116MD)/.0225;float r=length(q);
+  if(r<1.06){float z=sqrt(max(0.,1.-r*r));vec3 n=vec3(q,z);float ph=uL116MP*6.2832;vec3 L=normalize(vec3(sin(ph),.1,-cos(ph)));
+    float seas=mn(q*1.55+vec2(4.3,1.7))*.62+mn(q*3.6+9.)*.28+mn(q*8.+2.)*.1;float maria=smoothstep(.47,.6,seas+.1*q.y-.06*q.x);
+    float rel=(mn(q*13.)-.5)*.35+(mn(q*27.+3.)-.5)*.3,br=0.;
+    mcr(n,normalize(vec3(-.12,-.72,.68)),.075,L,.2,rel,br);mcr(n,normalize(vec3(-.38,.16,.91)),.085,L,.16,rel,br);mcr(n,normalize(vec3(-.6,.12,.79)),.05,L,.14,rel,br);mcr(n,normalize(vec3(.05,-.35,.93)),.11,L,0.,rel,br);
+    mcr(n,normalize(vec3(.34,-.52,.78)),.13,L,0.,rel,br);mcr(n,normalize(vec3(-.42,-.5,.75)),.1,L,0.,rel,br);mcr(n,normalize(vec3(.1,.62,.77)),.09,L,0.,rel,br);mcr(n,normalize(vec3(.62,-.2,.75)),.08,L,0.,rel,br);
+    vec3 alb=mix(vec3(.86,.835,.78),vec3(.44,.44,.45),maria*.88)*(1.+.12*(mn(q*19.)-.5))+vec3(.9,.88,.84)*br;
+    float dl=dot(n,L),lit=smoothstep(-.03,.2,dl+rel*.16*(1.-smoothstep(.1,.75,dl)))*(1.+rel*.1);
+    float disc=1.-smoothstep(.965,1.03,r),vis=clamp(uL116MI*1.7,0.,1.)*above*(1.-uL116W*.75);
+    c=mix(c,c*(1.-.8*lit)+alb*lit*.98+alb*vec3(.035,.045,.065),disc*vis);}}}
+/* below the line it is the sea, in the colour 055zzzzz2 works out for its last miles, with the sun's path running on into it */
+if(y<0.){vec3 sf=uSea.w<-.5?mix(uTop*vec3(.45,.65,.8),uHor,.35):mix(uHor,uSea.rgb,uSea.w);
+ if(uL116On>.5&&uSea.w>0.){float az=max(dot(normalize(d.xz+1e-5),normalize(uL116SD.xz+1e-5)),0.);sf+=uL116SC*pow(az,110.)*.3*(1.-uL116W)*uSea.w*smoothstep(-.02,.03,uL116SD.y)*(1.-smoothstep(.25,.6,uL116SD.y));}
+ c=mix(sf*mix(.8,1.,smoothstep(-.35,0.,y)),c,smoothstep(-.0022,0.,y));}
 gl_FragColor=vec4(c,1.);}`;
 function l116Sky() {
   try { const sh = gl.getAttachedShaders(progS.p); let vs = null; for (const s of sh) if (gl.getShaderParameter(s, gl.SHADER_TYPE) === gl.VERTEX_SHADER) vs = gl.getShaderSource(s); if (!vs) return;

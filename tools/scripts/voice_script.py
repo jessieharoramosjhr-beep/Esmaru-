@@ -228,17 +228,22 @@ def markdown(M, out, doc):
 
 def main():
     name = sys.argv[1]; M = Mission(); M.name = name; M.how = []; M.frames = []; M.optional_title = 'her thoughts'; M.optional_note = ''
+    M.unbuilt = False  # a script written before the mission is made: the English is not in the game yet
     exec(compile(open(f'{HERE}/missions/{name}.py', encoding='utf8').read(), name, 'exec'), {'M': M})
     if '--lines' in sys.argv:
         for l in M.lines.values():
             if l['lang'] == 'Keilan' and l['keilan']: print(l['keilan'], '|', l['english'])
         return
-    # The English is the game's own, word for word: every line must be found in the game's source.
+    # The English is the game's own, word for word: every line must be found in the game's source. A mission written
+    # before it is built has no lines in the game yet (Jessie, 24 Dec 2026: "write the script first"), so M.unbuilt
+    # turns the check into a count and the script says on its own first page that nothing is made.
     import glob
     src = ''.join(open(f, encoding='utf8').read() for f in sorted(glob.glob(ROOT + '/source/main/*.js'))).replace("\\'", "'").replace('\\n', ' ')
     lost = [l['english'] for l in M.lines.values() if not l['joined'] and l['english'] not in src and not l['english'].startswith('(')]
-    for t in lost: print('NOT IN THE GAME:', t)
-    if lost: sys.exit(1)
+    if M.unbuilt: print('not in the game yet: %d of %d lines (M.unbuilt)' % (len(lost), len(M.lines)))
+    else:
+        for t in lost: print('NOT IN THE GAME:', t)
+        if lost: sys.exit(1)
     out = f'{ROOT}/docs/scripts/{M.folder}'; os.makedirs(out, exist_ok=True)
     unused = set(M.lines) - {v for k, v in M.body if k == 'say'}
     if unused: sys.exit('never placed in the script: ' + ', '.join(sorted(unused)))

@@ -57,7 +57,7 @@ facts. Gaps are named at the end.
     are chosen, not assigned by sex.
   - **[G]** The game follows its own canon and keeps the history as texture: women grind, keep hearths and carry the dead
     with the grave keepers.
-- **[S] Dress:**
+- **[S] Dress** (what everyone wears in the game, with the pictures: [CLOTHING.md](CLOTHING.md)):
   - The tamarco was a tube-shaped garment of goatskin. Women wore a shorter tamarco over a long hide skirt that hid the
     feet.
   - A large soft goatskin cape was worn by women, tied over one arm.
@@ -127,6 +127,29 @@ facts. Gaps are named at the end.
 | Life voice and combat voice (055zzt, 055zzo) | 30 recorded reactions with English captions, four bilingual thoughts, breath and footsteps |
 | He is the one you play | She is played first: her night opens the Story (055zzz8) |
 | Remembered by the island (event71, remember68) | She remembers him: what she saw on the path, what he said at first contact |
+
+## 5b. What she carries, and who taught her [S Jessie, 24 Dec 2026]
+
+> "she should be able to fight, she's 18, was taught to fight by her people and should have one of the stick things as a
+> weapon as well as her carved bone knife"
+
+- **The shepherd's pole** (`pole16`, POLE16). The islanders' *lanza*: she crosses barrancos with it and rides it down
+  cliffs, and in a fight it is the longest reach in the game and the point kills. Research and the named gaps:
+  `docs/SHEPHERDS-POLE.md`.
+- **Her carved bone knife** (`ivuus16`, BONE16). Hers, not crafted. *Ivuus* is Keilan for knife. It is the only blade an
+  islander owns, and a worse edge than Castilian steel.
+- **Who taught her [G, Jessie delegated the choice: "You pick, I want a man and woman to have taught her"]:**
+  **Ivo Reed**, 32, the pole — `cast.json` already has Arkaitz respecting Ivo's staff more than he admits — and
+  **Nessa Clay**, 32, of the Hearth House, hide maker and *esen* Silonai, from *silo*, to hear: keeper of secrets. She
+  taught Lisuna to use a blade on a body, which is why she is the one who notices what is on it later.
+- **Both are in her inventory, and she uses them like any other weapon** [S Jessie, 24 Dec: "Also put the bone and
+  Shepards pole in her inventory, she should be able to use like any other weapon"]. KIT16
+  (`source/main/055zzzzza-lisuna-kit.js`) hands them over whenever the player is Lisuna, in her own days or in one of
+  her days inside Mateo's story. They go on the hotbar like anything else; nothing about holding or swinging them is
+  special-cased. Given once: a pole she loses or trades stays lost.
+- **Able to fight is not able to win.** Jessie: "the reason she's so scared is because she had heard the story, he father
+  also could fight like crazy, and also these men are armed." Avela could fight and was killed from behind and eaten.
+  Nothing should make her brave by making the Castilians weak.
 
 ## 6. Gaps (no source found, or the author must decide)
 

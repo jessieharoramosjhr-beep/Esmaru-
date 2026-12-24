@@ -7,9 +7,11 @@ Esmaru is a survival game on a 1400s Canary island, and it is not light-hearted.
 one living world, behave the way the real thing would, and show up in gameplay, animation, dialogue and sound, not only in
 numbers.
 
-**The look is photorealism, not just realism** (Jessie, 24 Dec 2026: "I want photorealism, not just realism"). A still from
-the game should be taken for a photograph. The full standard for faces, hair, clothes, the island and light opens the
-Reference Art brief in `docs/briefs/`; the frame rules in section 5 still govern how it is done.
+**The look is realism, hyper-realism and photorealism, blood and bloodstains included** (Jessie, 24 Dec 2026: "I want
+photorealism, not just realism", then "even the blood and bloodstains, update the art style in the brief to go for, realism,
+hyper realism, and photo realism"). A still from the game should be taken for a photograph, and hold when you walk right up
+to it. The full standard for faces, hair, clothes, blood, wounds, the island and light opens the Reference Art brief in
+`docs/briefs/`; the frame rules in section 5 still govern how it is done.
 
 ## 1. Research first, and keep the sources
 - **Before building anything that copies the real world, research it:** weather, the sea, plants, animals, bodies,

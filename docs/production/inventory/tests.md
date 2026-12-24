@@ -76,10 +76,11 @@
 | [tests/lisuna-cinema.cjs](../../../tests/lisuna-cinema.cjs) | 6182 |
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 15879 |
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |
+| [tests/lisuna-hurt.cjs](../../../tests/lisuna-hurt.cjs) | 13467 |
 | [tests/lisuna-life.cjs](../../../tests/lisuna-life.cjs) | 7882 |
 | [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 27117 |
 | [tests/lisuna-opening-voice.cjs](../../../tests/lisuna-opening-voice.cjs) | 5954 |
-| [tests/lisuna-reactions.cjs](../../../tests/lisuna-reactions.cjs) | 3238 |
+| [tests/lisuna-reactions.cjs](../../../tests/lisuna-reactions.cjs) | 3669 |
 | [tests/lisuna-route.cjs](../../../tests/lisuna-route.cjs) | 4708 |
 | [tests/lisuna-shore.cjs](../../../tests/lisuna-shore.cjs) | 3544 |
 | [tests/lisuna-talk-play.cjs](../../../tests/lisuna-talk-play.cjs) | 9212 |

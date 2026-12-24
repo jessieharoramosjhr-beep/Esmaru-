@@ -7,7 +7,7 @@
    as mist. Drops round its foot fall upward too.
    - The cave is a fifth time cave (TC112.caves, with sea:true so 054k draws its rock as it draws the sea caves, and
      river:true so it gets no crabs, seals, limpets or a washed-up log).
-   - Story hook for the Pale Ones: the six Castilians of 1402 followed the river to its end and went in; one came back.
+   - Story hook for the Pale Ones: the six Castilians left behind about 1445 (docs/THE-CALLING.md) followed the river to its end and went in; one came back.
    - New worlds only (terrain version 5, the same switch as [RIVER VALLEY v1.13.2]): an older save keeps its island.
    - The village's levelling (expandVale63) and the valley relax (rvRelax113) leave the cliff and the pool alone (rhFixed113).
    window.__rh113() reports where it went or why it did not. */

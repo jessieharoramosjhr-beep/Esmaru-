@@ -15,7 +15,9 @@
      light in the humid air under the deck. Detail scales with Quality. */
 const FOG119 = { on: true, k: 1, inside: 0, camSh: 0, above: 0, fac: 1, dens: 1, mist: 0, tex: null, htex: null, hm: null, nz: null, hkey: '', hT: -99,
   prog: null, buf: null, t0: performance.now() / 1000, y0: 0, y1: 0, w: [0, 0], wd: [-.7071, .7071], err: null, st: { slices: 0, ms: 0 } };
-const FOG119Q = [{ k: .72, tree: .62, shad: .85, band: 5, mist: 0 }, { k: .86, tree: .78, shad: .9, band: 8, mist: 3 }, { k: 1, tree: .92, shad: 1, band: 13, mist: 5 }];
+/* mist: 0 (23 Dec 2026). The valley mist and the grey air under the cloud were flat sheets, and each one drew a hard level line across every trunk
+   and cliff it crossed. They are worked out per pixel along the line of sight now: f9Mist below, put into every lit shader by litPatch */
+const FOG119Q = [{ k: .72, tree: .62, shad: .85, band: 5, mist: 0 }, { k: .86, tree: .78, shad: .9, band: 8, mist: 0 }, { k: 1, tree: .92, shad: 1, band: 13, mist: 0 }];
 function fog9Q() { return FOG119Q[Math.max(0, Math.min(2, S.quality ?? 1))]; }
 
 /* ---------- textures: tileable noise (fbm, warp, cauliflower billows, fine wisps) and the island map (height, ravines, windward) ---------- */
@@ -79,13 +81,22 @@ float f9Sh(F9P vec3 P){if(uF9B.z<.01||uF9S.y<.05||P.y>uF9B.y)return 0.;F9P float
  float d=(pr*(.45+b*.95)-.2)*smoothstep(uF9B.y+.5,uF9B.y-1.2,g);return clamp(d*1.7,0.,1.)*smoothstep(.05,.25,uF9S.y);}
 float f9Sun(float cs){return max(0.,1.-.72*cs-.55*uF9A.y)/max(.15,uF9A.x);}
 `;
+/* the mist between the eye and what it sees: thickest at the valley floor and gone about 15 m up (the sum along the line has a closed form),
+   more where the ground is a hollow, and a thin grey air on the slopes the cloud lies over */
+const FOG9MIST = `
+vec3 f9Mist(vec3 c){if(uL116On<.5||uF9B.z<.02)return c;F9P vec3 v=vL116W-uL116Cam;F9P float D=length(v);if(D<3.)return c;
+ F9P vec4 H=f9H(uL116Cam.xz+v.xz*.6);F9P float m0=uF9C.z+4.,a=max(vL116W.y-m0,0.)*.16,b=max(uL116Cam.y-m0,0.)*.16;F9P float I=abs(a-b)<.02?exp(-a):(exp(-min(a,b))-exp(-max(a,b)))/abs(a-b);
+ F9P float t=D*(.02*uF9B.w*smoothstep(.08,.45,H.g)*I+.0016*uF9B.z*smoothstep(.3,.75,H.b)*H.a);return mix(c,uFogCol*.97,min((1.-exp(-t))*smoothstep(3.,16.,D),.72));}
+`;
 /* every lit shader (ground, sea, trees, plants, houses, people, animals): the cloud is an occluder of the sun, exactly like a cast shadow.
    v116 gives each lit program its world position (vL116W) and its sun visibility (sh116); the cloud multiplies sh116, and the shade
    under it turns the fill light cool. Programs linked later get it as v116 links them; the ones already linked are relinked once. */
 FOG119.litPatch = function (fs) {
   if (typeof fs !== 'string' || fs.indexOf('uF9N') >= 0 || fs.indexOf('L116S=sh116;') < 0) return fs;
   const mm = /void\s+main\s*\(\s*\)\s*\{/.exec(fs); if (!mm) return fs;
-  let f = fs.slice(0, mm.index) + FOG9GLSL + '\n' + fs.slice(mm.index);
+  const ph = 'vec3 post(vec3 c,float dist){', pe = 'return mix(c,fc,f*f*(3.-2.*f));}', mist = fs.indexOf(ph) >= 0 && fs.indexOf(pe) >= 0 && fs.indexOf('uL116Cam') >= 0;
+  let f = fs.slice(0, mm.index) + FOG9GLSL + (mist ? FOG9MIST : '') + '\n' + fs.slice(mm.index);
+  if (mist) f = f.replace(ph, '\n#define F9MIST 1\nvec3 f9Mist(vec3 c);\n' + ph).replace(pe, 'c=mix(c,fc,f*f*(3.-2.*f));return dist<.01?c:f9Mist(c);}');
   f = f.replace('L116S=sh116;', 'float cl9=f9Sh(vL116W)*uF9A.z;sh116*=1.-cl9;L116S=sh116;');
   f = f.replace('*(.72+.28*sh116);', '*(.72+.28*sh116)*mix(vec3(1.),vec3(.88,.95,1.1),cl9);');
   if (f.indexOf('uFoliage64') >= 0 && /varying\s+float[^;]*\bvD\b/.test(f)) { const m2 = /void\s+main\s*\(\s*\)\s*\{/.exec(f);

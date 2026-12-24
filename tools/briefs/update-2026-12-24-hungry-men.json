@@ -1,0 +1,57 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   \u2022   THE HUNGRY MEN",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The Hungry Men: Lisuna can feed the crew",
+   "sections": [
+    ["What Jessie decided", "24 Dec: an optional mission for Lisuna. During the days she spends stalking the crew she overhears how hungry they are, goes down into the caves, cuts flesh off a feral Pale One and cooks it \u201cnot fully\u201d. One mission with several doors, not two missions. The script is written and the mechanics are built; the mission itself is not built yet."],
+    ["One mouthful, one man", "Jessie: \u201conly one person ingest it and turns (canon)\u201d. A dosed jug, pot or bowl infects the first person to swallow from it and is then spent. The sickness still kills about nineteen in twenty, and turning is still dying: he sickens over days, dies, and gets up six hours later at night. The mission is never a massacre."],
+    ["In water or food, it is flesh", "Jessie: \u201cyes if it's put in water or food it's flesh so\u201d. It travels by the flesh route the sickness already has, so nothing changes anywhere else: a Pale body lying in a river still infects nobody. Only swallowing the flesh does. Cooking it through still ruins it; seared, red at the bone, still carries it."],
+    ["Where she puts it decides who gets it", "Three doors: the water jug on the spring path (Gil or Battista), a cooked bowl traded at the landing (Diego, who thanks her for it), or the camp pot at night past the watch (Samuel or Arkaitz). Each reaches a different man, and killing some of them closes whole branches of the story \u2014 the bill is written down in docs/plans/LISUNA-POISON.md before anything is built."],
+    ["Her pole and her knife", "Jessie: she \u201cshould be able to fight, she's 18, was taught to fight by her people and should have one of the stick things as a weapon as well as her carved bone knife\u201d. The shepherd's pole crosses barrancos and rides down cliffs, has the longest reach in the game, and the point kills. The bone knife is hers from the start, and it is the first islander blade that can cut flesh off a Pale One. Ivo Reed taught her the pole; Nessa Clay taught her the knife."],
+    ["Named honestly", "The pole jump is not attested for the 1490s and its iron point is post-conquest. Jessie asked for the pole anyway, so it is built in fire-hardened pine with a bone point and the gap is written down rather than hidden. Research: docs/SHEPHERDS-POLE.md."]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The Hungry Men, and the shepherd's pole",
+   "sections": [
+    ["The mission", "Optional, any open day, no marker: it opens only once she has shadowed the water party and heard the crew complain about biscuit. Three doors \u2014 the jug on the spring path, a bowl traded at the landing, the camp pot at night \u2014 and the door decides which man takes it. Being seen fails it and retries, with a skip after three, as the other open-day activities do."],
+    ["One mouthful, one man", "A dosed vessel infects the first person to swallow from it and is then spent. One man sickens, dies and rises. Cooking the flesh through doses nobody."],
+    ["The shepherd's pole", "Carried on the back beside the axe and the palo. The jump button finds it: at the lip of a barranco it crosses up to 4.3 m to real ground on the far side, and at a cliff it rides the shaft down a drop of up to 6.2 m, which is what the real salto is mostly for. It spends breath by the metre, and a hard plant near the limit splits it: she loses the pole and lands on it. Both moves are parkour moves, so they share the game's existing climbing and vaulting rather than sitting beside it."],
+    ["The pole in a fight", "3.4 m of reach, the longest in the game, against the fighting staff's 2.9. Unlike the club and the palo, which never kill a person, the pole's point does. That is the only advantage an eighteen-year-old has against armed men who are bigger than her \u2014 and it does not make her safe."],
+    ["Her bone knife", "Hers from the start, no recipe. It counts as a blade everywhere a blade is already asked for: butchery, skinning, and cutting flesh from a dead Pale One, which no islander blade could do before."],
+    ["Tested", "node tests/pole-and-flesh.cjs: 17 checks, passing. The run on the virtual Xbox pad with screenshots is still to do."]
+   ]
+  },
+  "Esmaru-v1.10-Language-Brief.pdf": {
+   "title": "The Hungry Men: new lines, and one hard word",
+   "sections": [
+    ["Thirteen Keilan lines", "Written for the mission and checked: twelve read RIGHT against tools/keilan/check.cjs and the one LOOK is Ralena's existing in-game take, whose English caption is the game's own. They still need Jessie."],
+    ["The sentence that starts it", "Thusan talo huse kuthetha \u2014 a hungry man takes everything. Ralena says it at breakfast, translating a complaint about biscuit, and she means the goats. Her daughter hears something else."],
+    ["Aanve", "Si aanve hokatha \u2014 you are carrying a broken Keeping, a debt to the dead. Nessa's verdict, four words long, and the nearest thing the Keilan have to a sentence passed."],
+    ["How little Castilian she has", "She catches comer\u00eda out of Gil's joke about eating his boot, and her mother gives her kune, meat. The one word she lies in is Cabra \u2014 goat \u2014 said a shade too carefully, the way you do when you lie in a language you cannot lie in."],
+    ["The Castilian, both ways", "Every Castilian line in the script's ElevenLabs sheet is given in real spelling and sounded out underneath it, one paste per line, so it can be copied straight from the page on a phone."]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "What The Hungry Men has to show",
+   "sections": [
+    ["The shaft of light", "A feral Pale One lying in the daylight that falls through a skylight into the cave, because daylight is what kills them outside. Wide, still, and held. Realism, hyper-realism and photorealism: the light is the subject, and the thing in it is in focus."],
+    ["Grey meat", "Pale flesh does not bleed the way meat should. Where it is cut, where it is carried, where it goes into a jug and into a pot: cold, grey and wrong, and photographed as if it were real meat, which is worse."],
+    ["A fever in a camp", "The man's stages have to read from outside, at a distance, from Mateo's side of the game: the arm held to the chest, red lines, shivering, keeping to his bed. Wounds and sickness show where and how, as with the dead."],
+    ["Her hands", "On the pole at the lip of the barranco before she steps off, and on the bone knife over the body. These are the two shots the mission is remembered by, and in both of them the camera is close enough to see the skin."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Built on 24 December: the pole, the knife, the dosing",
+   "sections": [
+    ["Three modules", "055zzzzz7-shepherds-pole.js (POLE16), 055zzzzz8-bone-blade.js (BONE16) and 055zzzzz9-dosed-food.js (DOSE16). The mission they are for is not built: Jessie asked for the mechanics only."],
+    ["Nothing parallel", "The pole's two moves are registered with the existing parkour system, not beside it. The bone knife takes the dagger tool type so every check that already asks for a blade accepts it. The dosing uses the flesh infection route the sickness already has, and its one change elsewhere is a single line so that a course taken by eating shows the same fever as one taken from a bite."],
+    ["Research and its gaps", "docs/SHEPHERDS-POLE.md records the sources for the pole and names what they do not support: the practice is not attested for the 1490s, and the iron point is post-conquest. Built without iron, with the gap written down."],
+    ["Tests", "node tests/pole-and-flesh.cjs passes with 17 checks; tests/pale-bite.cjs and tests/eaten-alive.cjs still pass. The controller run is outstanding."]
+   ]
+  }
+ }
+}
