@@ -192,7 +192,7 @@
 | [source/main/055zzz6za-strand-hair.js](../../../source/main/055zzz6za-strand-hair.js) | 16671 |
 | [source/main/055zzz6zb-people-hair.js](../../../source/main/055zzz6zb-people-hair.js) | 7791 |
 | [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 24999 |
-| [source/main/055zzz7a-lead-skin.js](../../../source/main/055zzz7a-lead-skin.js) | 23397 |
+| [source/main/055zzz7a-lead-skin.js](../../../source/main/055zzz7a-lead-skin.js) | 23940 |
 | [source/main/055zzz7b-people.js](../../../source/main/055zzz7b-people.js) | 14570 |
 | [source/main/055zzz8-lisuna-home.js](../../../source/main/055zzz8-lisuna-home.js) | 6151 |
 | [source/main/055zzz9-lisuna-voice.js](../../../source/main/055zzz9-lisuna-voice.js) | 8270 |
