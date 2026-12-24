@@ -57,7 +57,7 @@
 | [source/main/049-creator-life-v120-5.js](../../../source/main/049-creator-life-v120-5.js) | 234960 |
 | [source/main/050-creative-play-v1-1.js](../../../source/main/050-creative-play-v1-1.js) | 199600 |
 | [source/main/051-resistance-v1-3.js](../../../source/main/051-resistance-v1-3.js) | 97715 |
-| [source/main/052-homes-in-a-day-v1-6.js](../../../source/main/052-homes-in-a-day-v1-6.js) | 238399 |
+| [source/main/052-homes-in-a-day-v1-6.js](../../../source/main/052-homes-in-a-day-v1-6.js) | 238391 |
 | [source/main/053-neighbours-and-common-ground-v1-10.js](../../../source/main/053-neighbours-and-common-ground-v1-10.js) | 99 |
 | [source/main/054-plant-life.js](../../../source/main/054-plant-life.js) | 39512 |
 | [source/main/054-wild-arrivals-v1-11.js](../../../source/main/054-wild-arrivals-v1-11.js) | 74990 |
@@ -185,7 +185,7 @@
 | [source/main/055zzz1-body-controls.js](../../../source/main/055zzz1-body-controls.js) | 17641 |
 | [source/main/055zzz2-torch.js](../../../source/main/055zzz2-torch.js) | 7428 |
 | [source/main/055zzz3-dev-tools.js](../../../source/main/055zzz3-dev-tools.js) | 41959 |
-| [source/main/055zzz4-lisuna.js](../../../source/main/055zzz4-lisuna.js) | 6729 |
+| [source/main/055zzz4-lisuna.js](../../../source/main/055zzz4-lisuna.js) | 7202 |
 | [source/main/055zzz5-lisuna-shore.js](../../../source/main/055zzz5-lisuna-shore.js) | 15867 |
 | [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 30665 |
 | [source/main/055zzz6z-hair-strands.js](../../../source/main/055zzz6z-hair-strands.js) | 19907 |
@@ -280,4 +280,4 @@
 | [source/main/055zzzzzl-crags.js](../../../source/main/055zzzzzl-crags.js) | 19358 |
 | [source/main/055zzzzzm-falling-leaves.js](../../../source/main/055zzzzzm-falling-leaves.js) | 5435 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 119206 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 119352 |

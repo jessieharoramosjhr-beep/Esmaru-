@@ -447,6 +447,10 @@
 | [qa/story-replay/story-list-locked.png](../../../qa/story-replay/story-list-locked.png) | 67747 |
 | [qa/story-replay/story-list.png](../../../qa/story-replay/story-list.png) | 72128 |
 | [qa/story-replay/title-after.png](../../../qa/story-replay/title-after.png) | 107737 |
+| [qa/story-start/1-film.jpg](../../../qa/story-start/1-film.jpg) | 14832 |
+| [qa/story-start/2-b-skips-the-film.jpg](../../../qa/story-start/2-b-skips-the-film.jpg) | 73405 |
+| [qa/story-start/3-continue.jpg](../../../qa/story-start/3-continue.jpg) | 103686 |
+| [qa/story-start/4-touch.jpg](../../../qa/story-start/4-touch.jpg) | 42498 |
 | [qa/story/1-canoe-panel.png](../../../qa/story/1-canoe-panel.png) | 751943 |
 | [qa/story/2-what-we-came-for.png](../../../qa/story/2-what-we-came-for.png) | 1205622 |
 | [qa/story/4-after.png](../../../qa/story/4-after.png) | 1110184 |
@@ -492,9 +496,9 @@
 | [qa/village-realism/2026-12-23-before-after.jpg](../../../qa/village-realism/2026-12-23-before-after.jpg) | 673507 |
 | [qa/village-realism/2026-12-23-cliffs.jpg](../../../qa/village-realism/2026-12-23-cliffs.jpg) | 327342 |
 | [qa/village-realism/2026-12-23-needs-work.jpg](../../../qa/village-realism/2026-12-23-needs-work.jpg) | 363042 |
-| [qa/who-wakes/01-who-wakes.png](../../../qa/who-wakes/01-who-wakes.png) | 463742 |
-| [qa/who-wakes/02-lisuna-awake.png](../../../qa/who-wakes/02-lisuna-awake.png) | 643177 |
-| [qa/who-wakes/03-her-evening.png](../../../qa/who-wakes/03-her-evening.png) | 844141 |
+| [qa/who-wakes/01-who-wakes.png](../../../qa/who-wakes/01-who-wakes.png) | 462991 |
+| [qa/who-wakes/02-lisuna-awake.png](../../../qa/who-wakes/02-lisuna-awake.png) | 674490 |
+| [qa/who-wakes/03-her-evening.png](../../../qa/who-wakes/03-her-evening.png) | 776129 |
 | [qa/worn-paths/1-lane-eye.png](../../../qa/worn-paths/1-lane-eye.png) | 1388253 |
 | [qa/worn-paths/2-footpath-to-crossing.png](../../../qa/worn-paths/2-footpath-to-crossing.png) | 1374574 |
 | [qa/worn-paths/3-crossings-above.png](../../../qa/worn-paths/3-crossings-above.png) | 1403192 |

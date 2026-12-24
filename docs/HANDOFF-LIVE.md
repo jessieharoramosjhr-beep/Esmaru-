@@ -4,6 +4,15 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## A new Story starts as Lisuna, 24 Dec: FIXED
+
+- Jessie, 23 Dec: "There's a bug that now when I start the game, it starts as Mateo again ... we literally have the whole first 3 days as Lisuna."
+- **Cause:** the opening film had two buttons. "Skip intro · B / Esc" dropped the film and, with it, her whole act, and landed as Mateo. Now there is one, "Skip film · A / B",
+  and every way out of the film (A, B, Esc, a tap) starts her first night (`055zzz4-lisuna.js`).
+- **Test:** `tests/story-start.cjs` (pictures `qa/story-start/`): B on the virtual pad, then the game closed and opened again with Continue, then a tap on a phone-sized screen. Passes on
+  this build. Tests about Mateo ask for his landing with `pad.asMateo(page)` (`tests/xbox-pad.cjs`); nothing in the game sets that.
+- **Not fixed yet:** on some islands no landing is found (`choose()` in 052 returns nothing) and the player is left in the village as Mateo. A story begun as Mateo before this fix stays his.
+
 ## Cliffs, cave mouths and falling leaves, 24 Dec: BUILT. The rest of the cave and terrain work: NOT BUILT
 
 - Jessie, 24 Dec: "finish the cave, cliff and terrain work", "photo realism not just realism". Then, the same day: "Finish what you're doing than come to and an
