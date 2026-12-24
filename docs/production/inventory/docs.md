@@ -36,7 +36,7 @@
 | [docs/KEILAN-DICTIONARY.md](../../KEILAN-DICTIONARY.md) | 22044 |
 | [docs/KILL-MEMORY.md](../../KILL-MEMORY.md) | 9614 |
 | [docs/LANDING-CRAWL.md](../../LANDING-CRAWL.md) | 23618 |
-| [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 4269 |
+| [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 4481 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
 | [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 25448 |
 | [docs/LISUNA-FIRST-NIGHT.md](../../LISUNA-FIRST-NIGHT.md) | 11626 |

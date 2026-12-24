@@ -48,6 +48,7 @@
 | [game/characters/don-alvaro/scalp.bin](../../../game/characters/don-alvaro/scalp.bin) | 121800 |
 | [game/characters/hands/f.jpg](../../../game/characters/hands/f.jpg) | 181601 |
 | [game/characters/hands/m.jpg](../../../game/characters/hands/m.jpg) | 175979 |
+| [game/characters/lisuna/body-2.jpg](../../../game/characters/lisuna/body-2.jpg) | 51287 |
 | [game/characters/lisuna/body.bin](../../../game/characters/lisuna/body.bin) | 833292 |
 | [game/characters/lisuna/body.idx](../../../game/characters/lisuna/body.idx) | 277764 |
 | [game/characters/lisuna/body.jpg](../../../game/characters/lisuna/body.jpg) | 32850 |

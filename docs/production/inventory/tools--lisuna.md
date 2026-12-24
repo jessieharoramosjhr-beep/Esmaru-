@@ -9,6 +9,7 @@
 | [tools/lisuna/bind_native.py](../../../tools/lisuna/bind_native.py) | 8020 |
 | [tools/lisuna/film.js](../../../tools/lisuna/film.js) | 6302 |
 | [tools/lisuna/opening-cuts.json](../../../tools/lisuna/opening-cuts.json) | 2063 |
+| [tools/lisuna/paint_lips.py](../../../tools/lisuna/paint_lips.py) | 6015 |
 | [tools/lisuna/render.cjs](../../../tools/lisuna/render.cjs) | 890 |
 | [tools/lisuna/rig.py](../../../tools/lisuna/rig.py) | 8287 |
 | [tools/lisuna/score.py](../../../tools/lisuna/score.py) | 8388 |

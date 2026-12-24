@@ -43,7 +43,7 @@ docs/KEILAN-CHECKER.md,docs,7750,71a25031247341eeb109b8bb84a8934ebdd00d61
 docs/KEILAN-DICTIONARY.md,docs,22044,f49ea949f98269f9857ad10be9e43251a347bc81
 docs/KILL-MEMORY.md,docs,9614,e496ead6b11f1578c6ed470074ee6376f6cbf538
 docs/LANDING-CRAWL.md,docs,23618,de4b9fead7b9558d58f6ff5e171f9d2e189fefab
-docs/LEADS-LOOK.md,docs,4269,f255abe8455b41ce579175396ba0dc5b3ed629cb
+docs/LEADS-LOOK.md,docs,4481,8aa1b4026007a0189cf4e7dbc89d61d0ca1be1ee
 docs/LISUNA-BODY-MEMORY.md,docs,11046,aaf44fb47cea2f2bed3250c4fc564a5efa28a5fa
 docs/LISUNA-DAYS.md,docs,25448,d0746a9e7a16561d4f41bbd919eb54835f34e98f
 docs/LISUNA-FIRST-NIGHT.md,docs,11626,f32ad8a8a3e113da3bbd94c6c09750c2ee1cbdb8
@@ -749,6 +749,7 @@ game/characters/don-alvaro/roughness.png,game/characters,1050535,d8d1106f3421286
 game/characters/don-alvaro/scalp.bin,game/characters,121800,1b0044b3e4d4c21d4891764ed03c7a93bfcd8bac
 game/characters/hands/f.jpg,game/characters,181601,a4e7872d7280f5a333510ca2af6119daaefb3fc6
 game/characters/hands/m.jpg,game/characters,175979,546912ce321bb26b0a938c4f3fac888a88f34267
+game/characters/lisuna/body-2.jpg,game/characters,51287,a1171fce6d970571e0de5b10daec84615769b9f6
 game/characters/lisuna/body.bin,game/characters,833292,302f7132c3eebcdf6074227d833e373c1b95f829
 game/characters/lisuna/body.idx,game/characters,277764,d218941f8af4c166f4c555b2969d95d016bef7e1
 game/characters/lisuna/body.jpg,game/characters,32850,2a2fac2b89ea38bbc7f97b5977e4bd0d4ce20ecc
@@ -799,7 +800,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,11477719,e13a5a1a5969471ab450bb3912be5c9a539c7104
+game/hollow-hearth.js,game,11477721,003bd86a520dc9cb6f4b50017de83de44e7b649e
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1519,7 +1520,7 @@ source/main/055zzz4-lisuna.js,source/main,6729,85eaa839aa2508c649997ca24bfeae203
 source/main/055zzz5-lisuna-shore.js,source/main,15867,f51dfcb5c9769e4e5e5cb4f154479395b1045ba2
 source/main/055zzz6-lisuna-night.js,source/main,30418,e2961a7c6d6294f86b4ee6f328a5567b72a8a580
 source/main/055zzz6z-hair-strands.js,source/main,17304,bd763cab7b80e0642e32da0b5fb0dc636356916f
-source/main/055zzz7-lisuna-body.js,source/main,25520,f37aa37b9c64c6b6039c7b351e494db3725ae35f
+source/main/055zzz7-lisuna-body.js,source/main,25609,d2cc4e6049bf3d3432e599ba6c0d6cd12f7c6710
 source/main/055zzz8-lisuna-home.js,source/main,6151,c106f7853a70f55d7a4944ec25240c07ecc6df88
 source/main/055zzz9-lisuna-voice.js,source/main,8270,1e65faf453f1fa0551379adecc56ed36ee3833e1
 source/main/055zzzA-title-camera.js,source/main,6645,6fe03f415ab0428c52ebd77805c6d29e361c658d
@@ -2155,6 +2156,7 @@ tools/lisuna/alvaro.js,tools/lisuna,6426,a074763ee4b5252a938c3646b889783562a6c7e
 tools/lisuna/bind_native.py,tools/lisuna,8020,15a87c57910b068e6fcde8f31527ee4e110c5566
 tools/lisuna/film.js,tools/lisuna,6302,4bc007c8e47c1c131ac1b95c5a746dcdc9343a81
 tools/lisuna/opening-cuts.json,tools/lisuna,2063,3d357af8b4ccbd65ebcc5a0424badd5e3175e90b
+tools/lisuna/paint_lips.py,tools/lisuna,6015,feb9887c8eef28697f6fde744a3024848bcd25f4
 tools/lisuna/render.cjs,tools/lisuna,890,bdcddd0b2d49c0c20e9f47f1e8f46134b8496301
 tools/lisuna/rig.py,tools/lisuna,8287,430cef077258935208eeab10de1f57d178e91d1f
 tools/lisuna/score.py,tools/lisuna,8388,62292898f8f7f375ac73c0c49042009aa2edc2de

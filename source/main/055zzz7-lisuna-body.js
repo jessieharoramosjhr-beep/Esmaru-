@@ -102,7 +102,8 @@ const LISUNA_BODY = (() => {
       data = await (await get('model.json')).json(); api.meta = data;
       const names = ['body', 'clothes', 'hair'];
       const bins = await Promise.all(names.flatMap(n => [n + '.bin', n + '.idx']).map(u => get(u).then(r => r.arrayBuffer())));
-      const ims = await Promise.all(['body.jpg', 'clothes.jpg', 'hair-normal.jpg'].map(image));
+      const ims = await Promise.all(['body-2.jpg', 'clothes.jpg', 'hair-normal.jpg']   /* body-2: both lips painted to their edges (tools/lisuna/paint_lips.py) */
+        .map(image));
       let fit = null;
       if (typeof BHANDS !== 'undefined' && BHANDS.on && typeof HANDSKIN !== 'undefined') try { fit = fitHands(bins[0], bins[1], ims[0]); bins[0] = fit.body; bins[1] = fit.index; } catch (e) { fit = null; api.handErr = String(e && e.stack || e).slice(0, 400); }
       const eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING);

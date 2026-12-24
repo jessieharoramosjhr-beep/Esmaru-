@@ -66,5 +66,7 @@ world shadow, torch light or firelight (`L116.mk0`).
 ## State
 
 - [x] Art brief: the realism page, and since 24 Dec the photorealism page, lead it.
+- [x] Lisuna's lips: pink over the whole of both lips, in the live game (`game/characters/lisuna/body-2.jpg`, made by
+  `tools/lisuna/paint_lips.py`). A stopgap on her present head until the new one below is in.
 - [ ] Lisuna's new head and skin: being built with `tools/leads/` (not in the game yet).
 - [ ] Everything else in the list above. Not built yet.
