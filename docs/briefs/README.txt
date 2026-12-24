@@ -132,3 +132,6 @@ variations"). The Reference Art brief, the Game Bible, the Development Notes and
 24 December update: new faces, hair and light for Lisuna, Ralena, Asha, Oren, Dara and Ivo (Jessie: "Everybody should be a main
 character in their own way"). The Reference Art brief, the Game Bible, the Development Notes and the Playtest Screenshots open with it
 (tools/briefs/update-2026-12-24-new-faces.json; pictures in qa/people-look, reasons in docs/research/PEOPLE-LOOK.md).
+
+24 December update: cliffs and cave mouths, real rock. The Reference Art brief and the Development Notes open with it
+(tools/briefs/update-2026-12-24e.json; docs/CLIFFS.md, pictures in qa/cliffs).

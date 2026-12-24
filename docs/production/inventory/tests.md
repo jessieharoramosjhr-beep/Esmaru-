@@ -25,8 +25,9 @@
 | [tests/cave-wash.cjs](../../../tests/cave-wash.cjs) | 776 |
 | [tests/caves-carve.cjs](../../../tests/caves-carve.cjs) | 12126 |
 | [tests/caves-look.cjs](../../../tests/caves-look.cjs) | 8393 |
-| [tests/caves-play.cjs](../../../tests/caves-play.cjs) | 14494 |
+| [tests/caves-play.cjs](../../../tests/caves-play.cjs) | 14728 |
 | [tests/cliff-watch.cjs](../../../tests/cliff-watch.cjs) | 9564 |
+| [tests/cliffs.cjs](../../../tests/cliffs.cjs) | 9578 |
 | [tests/close-combat.cjs](../../../tests/close-combat.cjs) | 3555 |
 | [tests/coast-hazards.cjs](../../../tests/coast-hazards.cjs) | 9791 |
 | [tests/controller-alvaro.cjs](../../../tests/controller-alvaro.cjs) | 6416 |

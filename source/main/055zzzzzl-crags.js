@@ -1,0 +1,101 @@
+/* ===================== [CRAGS 16] BEGIN · owner claudeA · HH.crags16 =====================
+   Jessie, 23 Dec 2026: "Also the cliffs and stones and natural terrains also need a level up, they need realism as well"; 24 Dec: "photo realism not just
+   realism" and "finish the cave, cliff and terrain work".
+
+   What was wrong: a cliff or a steep hillside was one flat sheet a metre wide from each ledge to the next. The lava beds were only painted on it, so
+   against the sky and the sea it had the outline of a folded card, and from below the beds ran as even stripes.
+
+   What this does: wherever the island drops three metres or more in one step (and the two metre steps that belong to the same face), its skin is one closed rock surface instead. It is worked out from the same
+   blocks (how solid each half metre is, blurred), then shaped by the beds the rock shader paints (rkCliff, 038): a hard flow stands proud, the loose
+   band under it is eaten back, whole blocks have dropped out along the upright joints, and the sea has cut a notch at the foot. Grass and earth keep their
+   ledges. It is drawn by the island's own ground shader, so sun, wet, lamps, blood and fog fall on it as everywhere else. Its edge sinks under the ground beside it.
+
+   Research (docs/CLIFFS.md): [S] Los Gigantes: thin basalt flows with a gentle dip toward the sea, cut by upright dykes; flows of one to three metres with
+   rubbly tops and bottoms; swell works into the joints and breaks blocks loose. [G] how far each bed stands out, block size, how deep the notch is.
+
+   Two older faults go with it: where leaves or a trunk touched a bank, the mesher also drew the bank's bare block face (black boxes in the hillside); and a
+   tree whose foot was buried when a plot was levelled stood in a hole inside the bank.
+
+   Walking is unchanged: the blocks underneath are the same. Baked into the chunk once, on the same grid in every chunk, so chunks meet point for point.
+   Nothing runs per frame. Roads, plots, cave mouths (055zzzzzk) and sea caves (054k) are left alone. */
+const CRAG16 = { on: true, tris: 0, dropped: 0, boxes: 0, raised: 0, chunks: 0, ms: 0, err: null };
+HH.crags16 = (() => {
+  const M = CRAG16, H = .5, MG = 3, N = CH / H + 2 * MG / H, DROP = 3;
+  const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const h2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let u = x - i, v = y - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); const a = h2(i, j), b = h2(i + 1, j), c = h2(i, j + 1), d = h2(i + 1, j + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+  const fbm = (x, y) => vn(x, y) * .5 + vn(x * 2.03 + 5.1, y * 2.03 + 1.7) * .3 + vn(x * 4.1 + 2.3, y * 4.1 + 8.8) * .2;
+  /* a cheap whole-number hash for what the paint does not share */
+  const hi2 = (x, y) => { let n = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) * 2.3283064e-10; };
+  const vf = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let u = x - i, v = y - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); const a = hi2(i, j), b = hi2(i + 1, j), c = hi2(i, j + 1), d = hi2(i + 1, j + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+  /* the beds by height, the same numbers as the paint (rkCliff, 038), looked up: which flow, and how deep its rubble is */
+  const BT = new Float32Array(4096), BR = new Float32Array(128); let bt = false; const BO = 16, BS = 16;
+  function beds() { if (bt) return; bt = true; for (let i = 0; i < 4096; i++) { const wy = i / BS - BO; BT[i] = wy * .3 + vn(3.7, wy * .105) * 1.7; } for (let L = 0; L < 128; L++) BR[L] = .12 + .26 * h2(L - 16, 3.7); }
+  /* how far the rock stands out (+) or is eaten back (−) here, in metres. lift: this column's shift of the beds; al: metres along the face */
+  function bed(y, lift, al) {
+    const t = Math.max(0, Math.min(4094, (y + lift + BO) * BS)), i = t | 0, q = BT[i] + (BT[i + 1] - BT[i]) * (t - i), L = Math.floor(q), f = q - L, rub = BR[Math.max(0, Math.min(127, L + 16))];
+    const hard = sm(rub - .1, rub + .08, f), lip = sm(.6, .95, f) * hard, slab = hi2(Math.floor(al * .37 + L * .6), L * 7 + 3), chunk = hi2(Math.floor(al * .9 + L * .3), Math.floor(y * .7) + L * 37);
+    return -.62 * (1 - hard) + .1 * hard + .14 * lip - (slab < .3 ? .42 : 0) * hard - (chunk < .22 ? .24 : 0) * hard + (vf(al * 1.7, y * 1.1) - .5) * .3 - .45 * (1 - sm(SEA + .9, SEA + 2.4, y));
+  }
+  /* ---------- which columns: a drop of three metres or more beside them ---------- */
+  let gen = '', far = null; /* far: columns to leave alone */
+  function keepOff() { const k = SEED + ':' + (typeof CAVES16 !== 'undefined' ? CAVES16.gen : 0) + ':' + SX; if (k === gen && far) return; gen = k; far = new Uint8Array(SX * SZ); const L = []; try { for (const m of (typeof MOUTH16 !== 'undefined' ? MOUTH16.list : [])) L.push([m.x, m.z, 9.5]); } catch (_) {} try { for (const c of (typeof TC112 !== 'undefined' ? TC112.caves : [])) L.push([c.x, c.z, 13]); } catch (_) {} try { if (typeof RH113 !== 'undefined' && RH113.cave) L.push([RH113.cave.x, RH113.cave.z, 16]); } catch (_) {}
+    for (const [cx, cz, r] of L) for (let z = Math.max(0, Math.floor(cz - r)); z <= Math.min(SZ - 1, cz + r); z++) for (let x = Math.max(0, Math.floor(cx - r)); x <= Math.min(SX - 1, cx + r); x++) if (Math.hypot(x + .5 - cx, z + .5 - cz) < r) far[x + z * SX] = 1; }
+  const fall = (x, z) => { if (x < 2 || z < 2 || x >= SX - 2 || z >= SZ - 2) return 0; const i = x + z * SX, h = terrainHeights[i]; let m = 0; for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) m = Math.max(m, Math.abs(terrainHeights[i + dx + dz * SX] - h)); return m; };
+  /* three metres in one step, or a two metre step that belongs to the same face, so the rock does not stop halfway along a cliff */
+  const steep = (x, z) => { const f = fall(x, z); if (f >= DROP) return true; if (f < 2) return false; for (let r = 1; r < 5; r++) for (let q = -r; q <= r; q++) if (fall(x + q, z - r) >= DROP || fall(x + q, z + r) >= DROP || fall(x - r, z + q) >= DROP || fall(x + r, z + q) >= DROP) return true; return false; };
+  const ours = (x, z) => { if (x < 2 || z < 2 || x >= SX - 2 || z >= SZ - 2) return false; const i = x + z * SX; if (far[i] || !natCol(x, z)) return false; for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) { const j = i + dx + dz * SX; if (roadT[j] || roadG[j] || lotAt[j] > 0) return false; } return true; };
+  const W0 = CH + 2 * MG + 2, SM = new Uint8Array(W0 * W0), DD = new Float32Array(W0 * W0); let ax0 = 0, az0 = 0;
+  /* DD: how many metres a column is from the nearest steep one (0 inside, 9 far away) */
+  function mark(x0, z0) { ax0 = x0 - MG - 1; az0 = z0 - MG - 1; let any = false; for (let j = 0; j < W0; j++) for (let i = 0; i < W0; i++) { const x = ax0 + i, z = az0 + j, s = steep(x, z) && ours(x, z); SM[i + j * W0] = s ? 1 : 0; DD[i + j * W0] = s ? 0 : 9; any = any || s; } if (!any) return false;
+    for (let p = 0; p < 2; p++) for (let q = 0; q < W0 * W0; q++) { const n = p ? W0 * W0 - 1 - q : q, i = n % W0, j = (n / W0) | 0, s = p ? 1 : -1; let d = DD[n]; if (i + s >= 0 && i + s < W0) d = Math.min(d, DD[n + s] + 1); if (j + s >= 0 && j + s < W0) { d = Math.min(d, DD[n + s * W0] + 1); if (i > 0) d = Math.min(d, DD[n + s * W0 - 1] + 1.41); if (i < W0 - 1) d = Math.min(d, DD[n + s * W0 + 1] + 1.41); } DD[n] = d; }
+    return true; }
+  const dAt = (x, z) => { const u = Math.max(0, Math.min(W0 - 1.001, x - .5 - ax0)), v = Math.max(0, Math.min(W0 - 1.001, z - .5 - az0)), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, n = i + j * W0; return (DD[n] * (1 - a) + DD[n + 1] * a) * (1 - b) + (DD[n + W0] * (1 - a) + DD[n + W0 + 1] * a) * b; };
+  const inFull = (x, z) => { const i = Math.floor(x) - ax0, j = Math.floor(z) - az0; return i >= 0 && j >= 0 && i < W0 && j < W0 && !!SM[i + j * W0]; };
+  /* ---------- the surface ---------- */
+  let A = null, T = null, F = null, ID = null, VM = null; const CUB = new Float32Array(8), EDG = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
+  function blur(src, dst, n, st, tot) { /* five wide, along one axis: n points, st apart */ for (let b = 0; b < tot; b += n * st) for (let c = 0; c < n; c++) { const a = b + c * st, m2 = (c < 2 ? -c : -2) * st, m1 = (c < 1 ? 0 : -1) * st, p1 = (c > n - 2 ? 0 : 1) * st, p2 = (c > n - 3 ? n - 1 - c : 2) * st; for (let q = a, e = a + st; q < e; q++) dst[q] = (src[q + m2] + src[q + p2]) * .12 + (src[q + m1] + src[q + p1]) * .24 + src[q] * .28; } }
+  function rock(c, r) {
+    const x0 = c.cx * CH, z0 = c.cz * CH; keepOff(); if (!mark(x0, z0)) return 0; beds(); let lo = SY, hi = 0; for (let j = 0; j < W0; j++) for (let i = 0; i < W0; i++) if (DD[i + j * W0] < 3.5) { const x = ax0 + i, z = az0 + j; if (x < 0 || z < 0 || x >= SX || z >= SZ) continue; const h = terrainHeights[x + z * SX]; if (h < lo) lo = h; if (h > hi) hi = h; } if (hi < lo) return 0;
+    const X0 = x0 - MG, Z0 = z0 - MG, Y0 = Math.max(0, lo - 3), Y1 = Math.min(SY, hi + 4), nx = N, nz = N, ny = Math.round((Y1 - Y0) / H), tot = nx * ny * nz, sy = nx, sz = nx * ny; if (!A || A.length < tot) { const m = Math.max(tot, 120000); A = new Float32Array(m); T = new Float32Array(m); F = new Float32Array(m); ID = new Int32Array(m); }
+    for (let k = 0; k < nz; k++) { const z = Z0 + (k >> 1); for (let i = 0; i < nx; i++) { const x = X0 + (i >> 1); for (let j = 0; j < ny; j++) { const y = Y0 + (j >> 1); let s = 0; if (x >= 0 && z >= 0 && x < SX && z < SZ) { if (y <= terrainHeights[x + z * SX]) s = 1; } A[i + j * sy + k * sz] = s; } } }
+    /* (under the ground everything counts as rock: the caves inside are none of this surface's business) */
+    blur(A, T, nx, 1, tot); blur(T, A, ny, sy, tot); blur(A, T, nz, sz, tot); blur(T, A, nx, 1, tot); blur(A, T, ny, sy, tot); blur(T, A, nz, sz, tot);
+    for (let k = 0; k < nz; k++) for (let i = 0; i < nx; i++) { const x = X0 + i * H + .25, z = Z0 + k * H + .25, d = dAt(x, z), sink = .36 * sm(.9, 2.2, d), near = d < 3, amp = .44 * (1 - sm(.2, 1.6, d)), full = amp > .01, al = x * .83 + z * .79, lift = full ? Math.hypot(x - SX / 2, z - SZ / 2) * .14 + (fbm(x * .045, z * .045) - .5) * 4.5 + (vn(x * .55, z * .55) - .5) * .6 : 0; for (let j = 0; j < ny; j++) { const q = i + j * sy + k * sz, a = A[q]; let f = a; if (near && a > .02 && a < .98) { const y = Y0 + j * H + .25; f += (full ? bed(y, lift, al) * amp * sm(.02, .3, a) * sm(.98, .7, a) : 0) + (vf(x * 2.3 + y, z * 2.3 - y * 1.7) - .5) * .16; } F[q] = f - sink; } }
+    /* surface nets: one point in each cell the surface runs through */
+    const iso = .5, P = [], NN = []; for (let q = 0; q < tot; q++) ID[q] = -1; const D = (i, j, k) => F[(i < 0 ? 0 : i >= nx ? nx - 1 : i) + (j < 0 ? 0 : j >= ny ? ny - 1 : j) * sy + (k < 0 ? 0 : k >= nz ? nz - 1 : k) * sz];
+    const a0 = MG / H - 1, a1 = MG / H + CH / H + 1; for (let k = a0; k < a1; k++) for (let j = 0; j < ny - 1; j++) for (let i = a0; i < a1; i++) { const q = i + j * sy + k * sz; if (A[q] <= 0 && A[q + 1 + sy + sz] <= 0 || (A[q] >= 1 && A[q + 1 + sy + sz] >= 1)) continue; if (dAt(X0 + i * H + .5, Z0 + k * H + .5) > 3.6) continue; let n = 0, X = 0, Y = 0, Z = 0, up = 0; for (let c = 0; c < 8; c++) { CUB[c] = F[q + (c & 1) + (c >> 1 & 1) * sy + (c >> 2) * sz] - iso; if (CUB[c] > 0) up++; } if (!up || up === 8) continue;
+      for (let e = 0; e < 12; e++) { const a = EDG[e][0], b = EDG[e][1], va = CUB[a], vb = CUB[b]; if (va > 0 === vb > 0) continue; const t = va / (va - vb); X += (a & 1) + ((b & 1) - (a & 1)) * t; Y += (a >> 1 & 1) + ((b >> 1 & 1) - (a >> 1 & 1)) * t; Z += (a >> 2) + ((b >> 2) - (a >> 2)) * t; n++; }
+      ID[q] = P.length / 3; P.push(X0 + (i + X / n) * H + .25, Y0 + (j + Y / n) * H + .25, Z0 + (k + Z / n) * H + .25); let gx = D(i + 1, j, k) - D(i, j, k) + D(i + 1, j + 1, k + 1) - D(i, j + 1, k + 1), gy = D(i, j + 1, k) - D(i, j, k) + D(i + 1, j + 1, k + 1) - D(i + 1, j, k + 1), gz = D(i, j, k + 1) - D(i, j, k) + D(i + 1, j + 1, k + 1) - D(i + 1, j + 1, k); const l = Math.hypot(gx, gy, gz) || 1; NN.push(-gx / l, -gy / l, -gz / l); }
+    if (!P.length) return 0;
+    const V = r.V, I = r.I, vs = (P.length / 3) * 4; if (!VM || VM.length < vs) VM = new Int32Array(Math.max(vs, 24000)); VM.fill(-1, 0, vs); let tris = 0;
+    const vert = (v, kind) => { const key = v * 4 + kind; let n = VM[key]; if (n >= 0) return n; const x = P[v * 3], y = P[v * 3 + 1], z = P[v * 3 + 2], ux = NN[v * 3], uy = NN[v * 3 + 1], uz = NN[v * 3 + 2]; let occ = 0; for (let s = 1; s < 4; s++) { const i = Math.round((x + ux * s * .6 - .25 - X0) / H), j = Math.round((y + (uy + .35) * s * .6 - .25 - Y0) / H), k = Math.round((z + uz * s * .6 - .25 - Z0) / H); if (i >= 0 && j >= 0 && k >= 0 && i < nx && j < ny && k < nz) occ += Math.min(1, A[i + j * sy + k * sz]); }
+      const X = Math.floor(x + ux * .8), Y = Math.floor(y + Math.max(.4, uy)), Z = Math.floor(z + uz * .8), sf = (sunFrac(X, Y, Z) * 2 + sunFrac(Math.floor(x + ux * .8 + .6), Y, Z) + sunFrac(X, Y, Math.floor(z + uz * .8 + .6))) / 4; n = V.length / 8; VM[key] = n;
+      V.push(x, y, z, -1 - kind, kind ? gEnc(x, z, 1, 1) : gEnc(x, z, Math.min(1, Math.hypot(ux, uz) * .9), 0), sf, inB(X, Y, Z) ? blight[IDX(X, Y, Z)] / 10 : 0, Math.max(.6, 1.02 - occ * .17) * (.86 + .14 * Math.max(0, uy))); return n; };
+    const put = (a, b, c0) => { const x = (P[a * 3] + P[b * 3] + P[c0 * 3]) / 3, y = (P[a * 3 + 1] + P[b * 3 + 1] + P[c0 * 3 + 1]) / 3, z = (P[a * 3 + 2] + P[b * 3 + 2] + P[c0 * 3 + 2]) / 3; if (dAt(x, z) > 2.3) return; const uy = (NN[a * 3 + 1] + NN[b * 3 + 1] + NN[c0 * 3 + 1]) / 3, X = Math.max(0, Math.min(SX - 1, Math.floor(x))), Z = Math.max(0, Math.min(SZ - 1, Math.floor(z))), th = terrainHeights[X + Z * SX], B = world[IDX(X, Math.max(0, Math.min(th, Math.floor(y - .3))), Z)];
+      const kind = B === SAND ? 1 : B === GRASS && uy > .74 ? 0 : (B === DIRT || B === GRASS) && uy > .6 ? 3 : 2; I.push(vert(a, kind), vert(b, kind), vert(c0, kind)); tris++; };
+    const o0 = MG / H, o1 = o0 + CH / H; for (let k = o0; k < o1; k++) for (let j = 1; j < ny - 1; j++) for (let i = o0; i < o1; i++) { const q = i + j * sy + k * sz, a = F[q] - iso; for (let d = 0; d < 3; d++) { const st = d === 0 ? 1 : d === 1 ? sy : sz, b = F[q + st] - iso; if (a > 0 === b > 0) continue; const u = d === 0 ? sy : d === 1 ? sz : 1, w = d === 0 ? sz : d === 1 ? 1 : sy, q0 = ID[q - u - w], q1 = ID[q - w], q2 = ID[q], q3 = ID[q - u]; if (q0 < 0 || q1 < 0 || q2 < 0 || q3 < 0) continue; if (a > 0) { put(q0, q1, q2); put(q0, q2, q3); } else { put(q0, q2, q1); put(q0, q3, q2); } } }
+    /* the height a plant stands at: the highest point of this surface over each half metre */
+    const seat = c.seat16 || (c.seat16 = new Float32Array((CH / H) * (CH / H))); for (let k = 0; k < CH / H; k++) for (let i = 0; i < CH / H; i++) { let y = NaN; for (let j = ny - 2; j >= 0; j--) { const q = i + o0 + j * sy + (k + o0) * sz, a = F[q] - iso, b = F[q + sy] - iso; if (a > 0 && b <= 0) { y = Y0 + (j + a / (a - b)) * H + .25; break; } } seat[i + k * (CH / H)] = inFull(x0 + (i + .5) * H, z0 + (k + .5) * H) ? y : NaN; }
+    return tris;
+  }
+  /* ---------- the island's own faces there go ---------- */
+  /* where a tree's leaves or trunk touch a bank, the old mesher also painted the bank's bare block face over the natural one: black boxes in the hillside */
+  const VG = new Set([LEAVES, LOG, BID.bush]);
+  function boxed(V, o) { let x = 0, y = 0, z = 0, ax = true, az = true; for (let t = 0; t < 4; t++) { const p = o + t * 8; x += V[p]; y += V[p + 1]; z += V[p + 2]; if (Math.abs(V[p] - V[o]) > 1e-3) ax = false; if (Math.abs(V[p + 2] - V[o + 2]) > 1e-3) az = false; } if (ax === az) return false; x /= 4; y = Math.floor(y / 4 - .02); z /= 4;
+    const x0 = Math.floor(ax ? x - .5 : x), x1 = Math.floor(ax ? x + .5 : x), z0 = Math.floor(az ? z - .5 : z), z1 = Math.floor(az ? z + .5 : z); if (!inB(x0, y, z0) || !inB(x1, y, z1)) return false; const a = world[IDX(x0, y, z0)], b = world[IDX(x1, y, z1)];
+    return VG.has(b) && natSkip(x0, y, z0, x1, z1) || VG.has(a) && natSkip(x1, y, z1, x0, z0); }
+  function cull(r, full) { const V = r.V, I = r.I, end = r.q16 === undefined ? I.length : r.q16, K = []; for (let q = 0; q < end; q += 6) { let lo = Infinity; for (let t = 0; t < 6; t++) if (I[q + t] < lo) lo = I[q + t]; const o = lo * 8; let drop = false; if (full && o + 31 < V.length && V[o + 3] < 0) { let sx = 0, sz = 0; for (let t = 0; t < 4; t++) { sx += V[o + t * 8]; sz += V[o + t * 8 + 2]; } sx /= 4; sz /= 4;
+        const side = Math.abs(V[o] - V[o + 8]) + Math.abs(V[o] - V[o + 16]) < 1e-3 || Math.abs(V[o + 2] - V[o + 10]) + Math.abs(V[o + 2] - V[o + 18]) < 1e-3; drop = side ? inFull(sx - .02, sz - .02) && inFull(sx + .02, sz + .02) : inFull(sx, sz); } else if (o + 31 < V.length && V[o + 3] >= 0 && boxed(V, o)) { M.boxes++; continue; }
+      if (drop) { M.dropped++; continue; } for (let t = 0; t < 6; t++) K.push(I[q + t]); } for (let q = end; q < I.length; q++) K.push(I[q]); r.I = K; }
+  /* a tree whose foot was buried when a plot was levelled up stands on the new ground, not in a hole inside the bank */
+  function unbury(c) { const x0 = c.cx * CH, z0 = c.cz * CH; for (const t of treeCanopies) { if (t.x < x0 || t.z < z0 || t.x >= x0 + CH || t.z >= z0 + CH) continue; const h = terrainHeights[Math.floor(t.x) + Math.floor(t.z) * SX]; if (h - t.y < 2 || !natCol(Math.floor(t.x), Math.floor(t.z))) continue; t.h = Math.max(2, t.y + t.h - h); t.y = h; M.raised++; } }
+  { const old = meshChunk; meshChunk = function (c) { if (M.on) try { unbury(c); } catch (_) {} const r = old.apply(this, arguments); if (M.on && r && r.V && r.I) try { const t = performance.now(), V0 = r.V.length, I0 = r.I.length; c.seat16 = null; let n = 0; try { n = rock(c, r); } catch (e) { r.V.length = V0; r.I.length = I0; throw e; } if (r.q16 === undefined) r.q16 = I0; cull(r, n > 0); if (n) { M.tris += n; M.chunks++; M.ms = Math.max(M.ms, performance.now() - t); } } catch (e) { M.err = 'crag ' + (e && e.message); } return r; }; }
+  /* ---------- what grows there stands on this rock ---------- */
+  function seatAt(x, z, y) { const c = chunks[Math.floor(x / CH) + Math.floor(z / CH) * NCX], s = c && c.seat16; if (!s) return y; const v = s[Math.floor((x - c.cx * CH) / H) + Math.floor((z - c.cz * CH) / H) * (CH / H)]; return v !== v ? y : Math.abs(v - y) < 1.8 ? v - .05 : NaN; }
+  { const old = gcValid82; gcValid82 = function (it) { old.apply(this, arguments); if (!it.ok || !M.on) return; const y0 = it.y16 === undefined ? (it.y16 = it.y) : it.y16, y = seatAt(it.x, it.z, y0); if (y === y) it.y = y; else it.ok = false; }; }
+  if (typeof l116EdgeBuild === 'function') { const old = l116EdgeBuild; l116EdgeBuild = function () { const r = old.apply(this, arguments); if (M.on) for (const c of EDGE116.cells.values()) for (let i = c.it.length - 1; i >= 0; i--) { const it = c.it[i], y = seatAt(it[1], it[3], it[2]); if (y === y) it[2] = y; else c.it.splice(i, 1); } return r; }; }
+  return { state: M, steep, ours, seatAt };
+})();
+window.CRAG16 = CRAG16;
+/* ===================== [CRAGS 16] END ===================== */

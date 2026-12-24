@@ -112,6 +112,12 @@
 | [qa/cliff-watch/08-the-oar.png](../../../qa/cliff-watch/08-the-oar.png) | 596411 |
 | [qa/cliff-watch/09-don-alvaro.png](../../../qa/cliff-watch/09-don-alvaro.png) | 557109 |
 | [qa/cliff-watch/10-mateo-turns.png](../../../qa/cliff-watch/10-mateo-turns.png) | 530431 |
+| [qa/cliffs/cliff-1.png](../../../qa/cliffs/cliff-1.png) | 1142865 |
+| [qa/cliffs/cliff-2.png](../../../qa/cliffs/cliff-2.png) | 1390468 |
+| [qa/cliffs/cliff-3.png](../../../qa/cliffs/cliff-3.png) | 1163174 |
+| [qa/cliffs/inside.png](../../../qa/cliffs/inside.png) | 649361 |
+| [qa/cliffs/mouth-1.png](../../../qa/cliffs/mouth-1.png) | 1404167 |
+| [qa/cliffs/mouth-2.png](../../../qa/cliffs/mouth-2.png) | 1240189 |
 | [qa/craft/pole-horn.png](../../../qa/craft/pole-horn.png) | 93386 |
 | [qa/craft/pole-tips-horn-iron.png](../../../qa/craft/pole-tips-horn-iron.png) | 33920 |
 | [qa/dev-tools/1-panel-story.png](../../../qa/dev-tools/1-panel-story.png) | 461500 |
