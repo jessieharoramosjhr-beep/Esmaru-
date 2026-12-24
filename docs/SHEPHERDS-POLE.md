@@ -128,6 +128,11 @@ she starts empty-handed; the camera turns her head from behind the pole to facin
 prompt reads **Pick up the pole** on Y and flips to **Leave the pole** when she carries it; the pole lands on the
 hotbar; it goes back on the same spot, not wherever she stood; no page errors.
 
+The second run, with both pieces in, is ALL PASS at 28 checks. The resting pole is proven to be registered as a mesh
+and queued into `C117.q` at the spot, and not queued while she carries it - but **no screenshot actually shows it
+leaning against the wall**: the shot that would have caught it has the notebook open across the view. It has been
+checked in the draw queue, not with eyes.
+
 Not proven, and worth knowing: the harness starts The Story, so the run stands in her act with `whoWakes16.awake` and
 plays at the landing rather than in her house - it tests the mechanic, not the scene. The Y press in that run went to
 the canoe's own Interact, not to this one, so the pickup was driven by calling `take()`; **whether Y reaches this
