@@ -559,6 +559,28 @@ HH.islandNight=(()=>{
     }
     // from (23 Dec, 055zzzzz): where she already stands (the crawl ends at the trees, part way up the path home). The leg
     // starts at the nearest point of its path, within 6 m, and she starts from where she is instead of the leg's start.
+    // From a place off the path home (the far side of a cove, the top of a rock) onto it, at the nearest point past the
+    // trees (from.i, counted from the shore), so she isn't sent back across the beach. null: she is on it, or can't get there.
+    const HOMEQ={x:0,y:0,z:0};
+    function homeLink(from,path){
+      let k=-1,b=Infinity;const first=Math.min(from.i||0,path.length-3);
+      for(let i=Math.max(0,first);i<path.length;i++){const d=dist(from,path[i])+.6*Math.abs(from.y-path[i].y);if(d<b){b=d;k=i}}
+      if(k<0||b<2.5||path.length-k<3)return null;
+      const x=Math.floor(from.x),z=Math.floor(from.z),y=groundY(x,z)+1,q=path[k];
+      if(Math.abs(y-from.y)>1.6)return null;
+      HOMEQ.x=q.x|0;HOMEQ.y=q.y|0;HOMEQ.z=q.z|0;
+      const cells=findPath(x,y,z,i=>i===IDX(HOMEQ.x,HOMEQ.y,HOMEQ.z),HOMEQ.x,HOMEQ.y,HOMEQ.z,30000);
+      if(!cells?.length)return null;
+      return [{x:from.x,y:from.y,z:from.z},...cells.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02})),...path.slice(k+1)];
+    }
+    // Whether she could walk home from here (the crawl asks before it lets her go).
+    function canWalkHome(p,i){
+      const path=homeward.slice(0,fork+1).length<3?homeward:homeward.slice(0,fork+1);
+      for(let k=Math.max(0,i||0);k<path.length;k++)if(dist(p,path[k])<2.5&&Math.abs(p.y-path[k].y)<1.6)return true;
+      HOMEP.x=p.x;HOMEP.y=p.y;HOMEP.z=p.z;HOMEP.i=i||0;
+      return !!homeLink(HOMEP,path);
+    }
+    const HOMEP={x:0,y:0,z:0,i:0};
     function travel(id,goal,hint,done,from){
       const toward=id==='weaver'||id==='ridge';
       const path=toward?road():homeward;
@@ -569,7 +591,10 @@ HH.islandNight=(()=>{
       // From where she stands (the crawl's trees, 055zzzzz): the route from its point nearest her. Up to 25 m off it she
       // stays where she is and the marker leads her onto it; the old 6 m limit put her back at the route's start, on the
       // beach, where the walk home had been re-planned around a drop (seed 905357006, 23 Dec).
-      if(from){let b=25;for(let i=0;i<route.length;i++){const d=dist(from,route[i]);if(d<b){b=d;near=i}}if(near>0&&route.length-near>=3)route=route.slice(near);else if(near<0)from=null}
+      if(from){let b=25;for(let i=0;i<route.length;i++){const d=dist(from,route[i]);if(d<b){b=d;near=i}}
+        // A long way off it (she swam or climbed away from the landing, 24 Dec): a path from where she is to the route.
+        const link=homeLink(from,route);
+        if(link)route=link;else if(near>0&&route.length-near>=3)route=route.slice(near);else if(near<0)from=null}
       end=route.length-1;progress=0;stop=id;custom=null;
       chapter=toward?'THE CLIFF WATCH':'A LIGHT TO COME HOME TO';
       trail={goal,hint,done,exposure:0};
@@ -663,7 +688,7 @@ HH.islandNight=(()=>{
       furthest=Math.max(furthest,progress);
       // Distance travelled, not progress along a particular route. Walking
       // across a bend or away from it must not trigger a recovery prompt.
-      if(inp.mz<=.3||trail?.freeze||Math.hypot(P.x-STEP.ax,P.z-STEP.az)>.6){
+      if(inp.mz<=.3||trail?.freeze||trail?.busy||Math.hypot(P.x-STEP.ax,P.z-STEP.az)>.6){
         STEP.ax=P.x;STEP.az=P.z;stuck=0;
       }else stuck+=dt;
       inp.jump=!trail?.noJump&&(!!b[0]||held.has('Space'));   // noJump: lying in the sand (055zzzzz)
@@ -792,7 +817,7 @@ HH.islandNight=(()=>{
     }
     if(window.__HH_TEST)act.trace=()=>({blind,vis:lastVis,length:route.length,tod:trail?.tod,reveal:reveal?.t,runner:[runner.x,runner.y,runner.z],lead:{v:runner.v,i:runner.i,limit:Math.max(6,end-6),gap:dist(P,runner),lost,done:!!runner.done,wait:!!runner.wait},observer:observer&&{...observer},seed:SEED,stop,progress,furthest,stuck,near:route.slice(progress,progress+4),
       halt:{k:HALT.k,room:+HALT.room.toFixed(2),side:[+HALT.sx.toFixed(2),+HALT.sz.toFixed(2)],camera:act.camera&&[+act.camera.x.toFixed(1),+act.camera.y.toFixed(1),+act.camera.z.toFixed(1)]}});
-    return act.api={mix,founder:save.dna,ravine:points,homeward,observeScene,observeInput,scene,chase,follow,close,watch,travel,travelTo,checkpoint,
+    return act.api={mix,founder:save.dna,ravine:points,homeward,observeScene,observeInput,scene,chase,follow,close,watch,travel,travelTo,canWalkHome,checkpoint,
       // The pause menu's Skip checkpoint (055zzzzx, STORY16): the walk she is on ends the way an unseen arrival does, at
       // its end, so the leg's own arrival code runs and its scene and choices stay the player's. STORY16 offers it only
       // on the legs where arrival is the leg's ending (a free stretch ends in its own meeting); never the chase.

@@ -96,3 +96,7 @@ for realism"). The other briefs follow when the work itself lands (tools/briefs/
 Reference Art brief, the Game Bible, the Development Notes and the Mainland Peoples brief open with it. The art brief's
 rules and its image prompt, and the Game Bible's "What the game is", now say photorealism in place. CLAUDE.md says it too.
 The Gameplay, Language, Music and Screenshots briefs are untouched (tools/briefs/update-2026-12-24-photorealism.json).
+
+24 December update: four ways off the beach (Jessie: "you should also be able to swim, run, and climb"). The Game Bible, the
+Gameplay and Controller brief and the Development Notes open with a page on it (tools/briefs/update-2026-12-24-landing.json,
+applied with tools/briefs/lead_page.py). The others are untouched, as nothing in them changed.

@@ -1,0 +1,37 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   THE LANDING",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Four ways off the beach",
+   "sections": [
+    ["What Jessie asked", "24 December 2026: Lisuna still crawls away from the ship, but the shore is a different one on every island, so she must also be able to swim, run and climb. The cliffs count as climbable."],
+    ["How it plays", "The scene always opens with her on her belly in the sand. From there the shore decides. She can stay low and crawl for the trees, get up and run, slip into the sea and swim, or take hold of a rock face and climb."],
+    ["What it costs", "On her feet she is a shape against the sand and they can see her. In the water only her head shows, and under it nothing does, for as long as she can hold her breath. On the rock her arms tire."],
+    ["When they see her", "Caught moving on her belly, she is taken. Seen while running, swimming or climbing, she can still get away. Gil and Samuel come after her and one bolt is loosed. They cannot follow her out of their depth or up a cliff."],
+    ["What it changes", "If they saw her run, they know somebody lives here, and her mother hears that at the hearth. If she swam, her hair is still wet when she comes home."]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Four ways off the beach",
+   "sections": [
+    ["On the pad", "Left stick: crawl, walk, swim or climb. B or C: get up, or down again; hold it in the water to go under; on the rock it lets go. Full stick on her feet: run. A or Space at a rock face: climb. The hint in the corner names what the shore ahead offers."],
+    ["Running", "About six seconds of breath. Fast enough to leave the men behind at first, not once she is winded."],
+    ["Swimming", "Strokes near the men are heard. Under water the lantern does not find her. She drowns if she stays down."],
+    ["Climbing", "Hand over hand on any face too steep to walk. Let go of the stick and she hangs still. Wet hands tire faster, and a fall hurts."],
+    ["Getting away", "The trees, or any place well clear of the boat where nobody can see her and she can walk home. The walk home starts there."],
+    ["Failing forward", "A fall or a drowning ends the scene on the sand with a retry, not at the camp. After three tries the scene can be skipped, as before."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The landing: crawl, run, swim or climb",
+   "sections": [
+    ["Modules", "055zzzzz-landing-crawl.js holds the four ways, the chase and the ways out. 055zzzzz4-cliff-climb.js is the hand-over-hand climb (CLIFF16), on for this scene only. 055zzzb-island-night.js links the walk home to wherever she got away. 055zzz6 has the two new lines at the hearth."],
+    ["What was wrong", "Swimming and climbing already worked at night; the crawl had them switched off. Running was off too on islands whose founder was a little fat or thin, because any body slower than normal counted as carrying a load."],
+    ["Save", "story.crawl16 gains way, wet and seen, all optional. Old saves load."],
+    ["Docs and tests", "docs/LANDING-CRAWL.md, “Four ways off the beach”, with the research, the numbers and the gaps. tests/landing-ways.cjs plays running, swimming, climbing and failing on the virtual controller; tests/landing-crawl.cjs still covers the crawl."]
+   ]
+  }
+ }
+}

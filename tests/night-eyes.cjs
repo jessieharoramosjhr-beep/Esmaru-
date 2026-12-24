@@ -148,7 +148,9 @@ const server=http.createServer((req,res)=>{
     await drawUntil('HH.landingCrawl16.trace().glide.gap>=0',30000);
     let g=(await T()).glide;
     console.log('caught glide',g);
-    assert.ok(g.gap<.12&&g.age<3000,'no cut: the caught scene starts where her eyes were: '+g.gap+' '+g.age);
+    // This test draws only when it needs a picture, so the milliseconds since her last view (age) are mostly its own waiting. What a
+    // cut would be: crawling frames drawn after the one the new scene starts from (since).
+    assert.ok(g.gap<.12&&g.since===0,'no cut: the caught scene starts from the last frame of her crawl: '+g.gap+' '+g.since);
     await drawUntil('HH.landingCrawl16.trace().glide.done>=1',60000);
     await shot('3-caught');
     await page.waitForSelector('#lisunaNight nav button',{timeout:10000});
@@ -157,9 +159,11 @@ const server=http.createServer((req,res)=>{
     console.log('PASS caught: the view dragged up from where her eyes were');
 
     // To the trees, on the sticks, still when the light is near.
-    const deadline=Date.now()+300000;
-    while(Date.now()<deadline){
+    // (On the game's own clock: a steep path is about a minute's crawl, and several of a slow machine's.)
+    const deadline=Date.now()+720000,began=(await T()).t;let n=0;
+    while(Date.now()<deadline&&(await T()).t-began<240){
       const s=await J('(()=>{const t=HH.landingCrawl16.trace(),m=HH.islandNight.marker;let d=0;if(m){d=c117Yaw(m.x-P.x,m.z-P.z)-P.yaw;d=Math.atan2(Math.sin(d),Math.cos(d))}return {ph:t.phase,d,p:t.progress,lit:t.inPool*t.inPool*t.facing,x:t.exposure,stuck:HH.islandNight.trace().stuck||0}})()');
+      if(process.env.TRACE&&n++%10===0)console.log(JSON.stringify(s),await J('(()=>{const t=HH.landingCrawl16.trace(),m=HH.islandNight.marker;return JSON.stringify([t.way,+P.x.toFixed(2),+P.y.toFixed(2),+P.z.toFixed(2),+P.yaw.toFixed(2),m&&[m.x,m.z],t.slips,t.gil,t.sam,P.onGround,t.start])})()'));
       // Near the trees every frame is drawn, as on a player's screen, so the last view she had crawling is a fresh one.
       if(s.p>=.7)await live(true);
       if(s.ph==='crawl'&&s.stuck>2.5)await pad.press(page,pad.Y,95);
@@ -175,7 +179,7 @@ const server=http.createServer((req,res)=>{
     await drawUntil('HH.landingCrawl16.trace().glide.gap>=0',30000);
     g=(await T()).glide;
     console.log('trees glide',g);
-    assert.ok(g.gap<.12&&g.age<3000,'no cut: she sits up from where her eyes were: '+g.gap+' '+g.age);
+    assert.ok(g.gap<.12&&g.since===0,'no cut: she sits up from the last frame of her crawl: '+g.gap+' '+g.since);
     await drawUntil('HH.landingCrawl16.trace().glide.t>.7||HH.landingCrawl16.trace().glide.done>=2',30000);
     await shot('4-trees-sitting-up');
     console.log('PASS at the trees: she sits up from where her eyes were');

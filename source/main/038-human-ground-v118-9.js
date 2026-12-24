@@ -169,7 +169,10 @@ function sw119Classify() {
   SW119.surf = sw119Surface(P.x, P.y + Math.min(P.eye, 1.2), P.z);
   if (SW119.surf == null) SW119.surf = sw119Surface(P.x, P.y + .3, P.z);
   if (SW119.surf == null) { SW119.swim = false; SW119.wade = false; return; }
-  const s = SW119.surf - P.y, bed = sw119Bed(P.x, P.z, SW119.surf), deep = SW119.surf - bed;
+  /* the bottom is the drawn slope where there is one: feet on a steep bank are standing, though its block lies deep (24 Dec) */
+  const foot = typeof terrainSupport111 === 'function' ? terrainSupport111(P.x, P.z, P.hw) : null;
+  let bed = sw119Bed(P.x, P.z, SW119.surf); if (foot != null && P.y > foot - .05) bed = Math.max(bed, foot);
+  const s = SW119.surf - P.y, deep = SW119.surf - bed;
   /* you swim once the water is past the chest and you are not standing on the bottom, or the bottom is out of reach */
   /* deep water below is not swimming until the feet are in it: a body still falling toward the surface must not
      take the splash-entry slowdown every frame (with real gravity that held swimmers in the air above a quay) */
@@ -183,10 +186,19 @@ function sw119Classify() {
     sw119Classify();
     if (!SW119.swim) { const r = _up.apply(this, arguments); sw119Breath(dt); return r; }
     sw119Update(dt);
-    P.inWater = true; P.headWater = waterAt(P.x, P.y + P.eye, P.z);
+    P.inWater = true; P.headWater = sw119Head();
     try { if (typeof accessTick63 === 'function') accessTick63(dt); } catch (_) {}
     sw119Breath(dt);
   }; }
+
+/* Is the head under? Afloat it goes by the water's own surface, not the top of its block, so a floating swimmer breathes. Holding
+   dive keeps the old, easier rule; and where the scene has the swimmer dive lying flat (SW119.flat, the landing escape), water a
+   metre deep is enough to be under it. (24 Dec) */
+function sw119Head() {
+  const down = inp.down || keys.ControlLeft || keys.KeyC || SW119.padB, s = SW119.surf;
+  if (down && SW119.flat && s != null && s - P.y > .95) return true;
+  return waterAt(P.x, P.y + P.eye, P.z) && (down || s == null || P.y + P.eye <= s);
+}
 
 /* ---------- 4. breath ---------- */
 function sw119Breath(dt) {

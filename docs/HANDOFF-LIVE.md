@@ -4,6 +4,41 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## The landing: crawl, run, swim or climb, 24 Dec: BUILT
+- Branch `claude/quirky-shannon-679xsr`, pushed to `main` when done (Jessie's standing go-ahead of 23 Dec). Jessie: "I definitely
+  want it to be where you crawl away but the spawn points of the shore are random so you should also be able to swim, run, and
+  climb (let's pretend the clifs are climbable, I mean they are but not intentionally)".
+- `055zzzzz` starts on her belly as before; B / C gets her up, the sea takes her swimming, A at a rock face climbs. Seen like that
+  it is a chase with a way out. How it plays, the numbers, the research and its gaps: `docs/LANDING-CRAWL.md`, "Four ways off the
+  beach".
+- New module `055zzzzz4-cliff-climb.js` (CLIFF16), on for this scene only. Turning it on for the whole island is Jessie's call.
+- `055zzzb` `travel(..., from)`: a start well off the path home now gets a path to it instead of being put back on the beach.
+- `023` takes an optional `o.roll16` (the forearms turned over); `055zzzzw` sets it from a pose's `roll`.
+- Two faults in the shared water code, fixed for the player everywhere, not only in this scene:
+  - `001` `moveBody` switched from the drawn slope to the blocks under it as soon as the feet were half a metre deep. Wading in
+    threw her back about 0.8 m, over and over, and swimming back in stopped dead half a metre off the sand. The player now keeps
+    the drawn slope in the water; animals and other people are unchanged.
+  - `038` counted a swimmer's head as under water while it was in the same block as the surface, so she used up her breath
+    floating with her face out. It now asks the water's own surface. It also asks the drawn slope how deep it is, so feet on a
+    steep bank are standing.
+- She slides past what only catches her shoulder (`slip()` in `055zzzzz`), and past 26 m the dark hides her from both men. Both
+  came out of runs that got stuck on open beach (islands 905357006 and 114137314).
+- Found on the way, NOT changed for the open world: `carrySpeed78()` under 1 stops any sprint (001, 043), and `055zzj` multiplies it
+  by the body's own speed, so a founder who is a little thin (.97) or fat (.96) can never sprint, although running is meant to
+  be how he loses weight. The landing scene works round it for her.
+- Gil (`gilWalk`, `pursue`, `open` in `055zzzzz`): he used to step down a ledge on his way to a sound and then stand beside her for
+  ever (island 606549722), and in a chase he never moved at all (`turnT` was undefined, so his place became NaN). He now steers round
+  things, only goes down what he can step up again, keeps a short trail and walks back along it. `trace()` shows `gil` and `gilTrail`.
+- Being noticed fades slowly while she crawls from 12 m off. It used to stand still, so far down a beach the dark never hid her.
+- The trees she is making for are always on dry land now: on some islands the point fell in the sea (`geometry()` in `055zzzzz`).
+- Tests: `tests/landing-ways.cjs` (run, swim, climb, limits; TRACE=1 prints each step), `tests/landing-crawl.cjs` (B now gets her up),
+  `tests/night-eyes.cjs`, `tests/lisuna-night.cjs` (supper to canoe on seed 398148222). All pass on 24 Dec.
+- Known and older than this work: on some islands Mateo's first fight with the Pale is laid across a gully and he never attacks
+  (`ISLAND_SEED=847347741 node tests/first-encounter.cjs` stops at "Expected grapple", on the build before this one too). Next:
+  `055zzzg-first-encounter.js` and `055zzt-place-first.js` should ask for level drawn ground between the approach, the middle and the Pale.
+- Known: while she climbs in first person her hands are out of view (`qa/landing-ways/climb-1-hands.png`), and the drops she throws up
+  swimming are too white at night.
+
 ## Three missions speak: the lamp and Ralena, Asha and the cord, the cliff watch, 23 Dec: BUILT
 - Branch `gameplay/first-light-landing`. Jessie sent the takes and said: "As soon as you wire those in, just push that to main".
 - 30 takes under `game/audio/voice/` (gil, ivo, lisuna, asha, ralena-ptsd). Tables with lengths are in each folder's CREDITS.md / README.md.
