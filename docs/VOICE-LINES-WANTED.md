@@ -16,7 +16,11 @@ No words: the waking thoughts are still Claude's placeholders, captions only, un
 
 ## 2. The birthday supper (055zzzk): ALL IN, 22 Dec
 Jessie recorded the whole table in Keilan: Lisuna 20, Ralena 13, Asha 10, Ivo 7, Dara 7. The script, the sheet that matches
-each take to its line, and the notes for hooking them up are in `docs/scripts/lisuna/day-01/a-place-at-supper/`. Not wired.
+each take to its line, and the notes for hooking them up are in `docs/scripts/lisuna/day-01/a-place-at-supper/`. Hooked up on 23 Dec.
+
+Also in and hooked up, 23 Dec: The Cliff Watch (11), A Light to Come Home To (13), A Broken Thread (6), Follow the Bare
+Prints (13), The Ferry Knot (7). What is still wanted for
+each mission is in `docs/scripts/README.md` and that mission's `elevenlabs.md`.
 
 ## 3. Eaten alive, the short set (EAT16, docs/EAT16-VOICE-LINES.md)
 Six Keilan agony lines written from the Language Brief canon; prompts, meanings and sources are in that doc under "The
@@ -52,6 +56,52 @@ played one after the other at the hearth in 055zzzzv). Nothing more is needed he
 |---|---|
 | `game/audio/voice/ralena-ptsd/14-ralena-hearth-hum.mp3` | [a tired woman of fifty, humming softly to herself late at night by a fire, lips closed, the same slow tune, no words] mm-mm-mmm… mm-mm… mmm… |
 
+## 7. The chase after Aulinai, and the ravine (055zzzb chase, 055zzz6 friend() and recognition())
+Jessie asked, 23 Dec, for lines Lisuna says while she chases Aulinai. During the chase she says nothing yet; at the
+ravine she has two spoken lines, one for each way of calling her. The Keilan is the voice-over set in
+`tests/keilan-check.cjs`, and all three lines are RIGHT in the sentence checker (`tools/keilan/check.cjs --sentences`).
+Spelled out the way the earlier takes were (a = ah, e = eh, i = ee, o = oh, u = oo; ai = eye; au = ow; th as in thin).
+Eleven v3, Lisuna's voice, one line per generation.
+
+| File | English | Keilan | Text to paste |
+|---|---|---|---|
+| `game/audio/voice/lisuna/lisuna_ravine_whisper_01.mp3` | (Whisper her name.) Aulinai… | Aulinai… | [an eighteen-year-old girl whispering in the dark woods, out of breath, careful, calling a friend who might run] Ow-lee-nye… |
+| `game/audio/voice/lisuna/lisuna_ravine_remember_01.mp3` | You remember. (after Aulinai answers her two taps) | Si orilitha. | [breathless, barely above a whisper, relief and grief breaking through] See oh-ree-lee-thah. |
+| `game/audio/voice/lisuna/lisuna_ravine_wait_01.mp3` | Aulinai, wait. I'm not afraid of you. | Aulinai, tavu! Ne si ma tohutha. | [out of breath, urgent but gentle, trying not to scare her away] Ow-lee-nye, tah-voo! Neh see mah toh-hoo-thah. |
+| `game/audio/voice/lisuna/lisuna_chase_breath_01.mp3` | (running after her, no words) |  | [a teenage girl running hard barefoot through dark woods at night, ragged frightened breathing through the mouth, no words] hah… hah… hh-hah… hah… hh… hah-hah… hah… |
+
+**Received 23 Dec and in the game:** `lisuna_ravine_remember_01` and `lisuna_ravine_wait_01` (055zzzzy). Still wanted:
+the whisper and the running breath. The two ravine lines open their pages (`“You remember.”`, `“Aulinai, wait. …”`), so they can join
+055zzzzy's after-the-table lines; the whisper goes with the choice "Whisper her name."; the breath loops under the chase.
+
+## 8. Crawling away from the landing (055zzzzz, the crawl: RECORDED AND HOOKED UP)
+Jessie, 23 Dec: the sneak away is confusing; she should be "literally on the ground, crawling away, scared as hell,
+like she's heard the stories", played with the stick, and "scared, but also a little bit mad... she knows that it
+exists, but she never thought that it would happen to her". The lines run from fear to anger. Her twin brother and
+sister were taken at twelve (docs/LISUNA.md); she says it with *-sen* (I was told), as a story she grew up with, and the
+men in front of her take *-tha* (I see it myself): the stories become real in her grammar ([G]; whether she saw them
+taken is not written anywhere yet). All the Keilan is RIGHT in the sentence checker (a first draft, "Keroli, ne hene" for
+"Ancestors, hide me", was WRONG and was replaced by "Keroli…"). Eleven v3, Lisuna's voice, one line per generation.
+
+| File | English | Keilan | Text to paste |
+|---|---|---|---|
+| `lisuna_crawl_01.mp3` | Don't look. Don't look. | Ma theke. Ma theke. | [whispering to herself, terrified, voice shaking, lying flat on the sand] Mah theh-keh. Mah theh-keh. |
+| `lisuna_crawl_02.mp3` | They're here. | Tale tesa aatha. | [a shocked whisper, the stories were true, fear turning to disbelief] Tah-leh teh-sah aah-thah. |
+| `lisuna_crawl_03.mp3` | They took my brother and sister. | Tale nen selenli kuthilsen. | [whispered through clenched teeth, bitter and furious, close to tears] Tah-leh nehn seh-lehn-lee koo-theel-sehn. |
+| `lisuna_crawl_04.mp3` | They'll chain me. | Tale ne romonka. | [a terrified whisper, her breath catching] Tah-leh neh roh-mohn-kah. |
+| `lisuna_crawl_05.mp3` | They won't take me. | Tale ne ma kuthonka. | [low and furious, a whispered vow, shaking with anger] Tah-leh neh mah koo-thohn-kah. |
+| `lisuna_crawl_06.mp3` | Mama… | Inu… | [a tiny frightened whimper, barely a breath] Ee-noo… |
+| `lisuna_crawl_07.mp3` | Ancestors… | Keroli… | [a desperate whispered plea] Keh-roh-lee… |
+| `lisuna_crawl_08.mp3` | Go. Go. | Tole. Tole. | [an urgent whisper, pushing herself on] Toh-leh. Toh-leh. |
+| `lisuna_crawl_breath_01.mp3` | (crawling, no words) |  | [an eighteen-year-old girl crawling on her belly over sand in the dark, terrified, trying to breathe without making a sound, shaky breaths, no words] hh… hhh… hh… hhh… hh… |
+| `lisuna_crawl_hold_01.mp3` | (a man's voice turns toward her) |  | [holding her breath in terror, then letting it out in a silent shaky rush, no words] mm… … hhhhh… |
+| `lisuna_crawl_rage_01.mp3` | (fear turning to anger) |  | [furious and terrified, a shaking breath out through clenched teeth, swallowing a sob, no words] hhnn… hhh… nnh… |
+
+All in `game/audio/voice/lisuna/`. Jessie's takes arrived on 23 Dec and play in the crawl (055zzzzz,
+docs/LANDING-CRAWL.md), all but `lisuna_crawl_rage_01.mp3`: Jessie couldn't capture it, so it is left out and the rage cue
+carries that moment. If it is recorded later, add it to `FILES` and `LOUD` in 055zzzzz and play it with "They won't take
+me." (`wont`).
+
 ## 6. Two Steps Out, the night Hesa dies (055zzzzq, docs/scripts/lisuna/later/two-steps-out/)
 Everything in this mission is a caption for now. The Castilian lines below can be recorded once a native speaker has read
 them. The Keilan lines (all of Hesa's, and most of Lisuna's and Tavi's) wait for approved Keilan, so they aren't listed.
@@ -77,3 +127,7 @@ them. The Keilan lines (all of Hesa's, and most of Lisuna's and Tavi's) wait for
 phrase, not beautiful. The tune is in 3/4, about 97 beats a minute: D E D F, E D, D E G F, E D. Cut the last one off after
 E D. Then Tavi humming the same tune with her mouth closed. No words until the Keilan is approved. Until then the game's own
 instrument voices carry it.
+
+## 9. The rest of Lisuna's missions, one script each (docs/scripts/README.md)
+Jessie, 23 Dec: "separate it so that I can do the voiceovers on separate occasions." From here on the lines live in each
+mission's own `elevenlabs.md`, not in this file. The table in `docs/scripts/README.md` says which are still to record.

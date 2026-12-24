@@ -18,3 +18,11 @@
 | [tools/briefs/update-2026-12-23e.json](../../../tools/briefs/update-2026-12-23e.json) | 10328 |
 | [tools/briefs/update-2026-12-23f.json](../../../tools/briefs/update-2026-12-23f.json) | 6024 |
 | [tools/briefs/update-2026-12-23g.json](../../../tools/briefs/update-2026-12-23g.json) | 4236 |
+| [tools/briefs/update-2026-12-23h.json](../../../tools/briefs/update-2026-12-23h.json) | 5782 |
+| [tools/briefs/update-2026-12-23i.json](../../../tools/briefs/update-2026-12-23i.json) | 11364 |
+| [tools/briefs/update-2026-12-23j.json](../../../tools/briefs/update-2026-12-23j.json) | 5916 |
+| [tools/briefs/update-2026-12-23k.json](../../../tools/briefs/update-2026-12-23k.json) | 2390 |
+| [tools/briefs/update-2026-12-23l.json](../../../tools/briefs/update-2026-12-23l.json) | 4025 |
+| [tools/briefs/update-2026-12-23m.json](../../../tools/briefs/update-2026-12-23m.json) | 5062 |
+| [tools/briefs/update-2026-12-23n.json](../../../tools/briefs/update-2026-12-23n.json) | 3752 |
+| [tools/briefs/update-2026-12-24a.json](../../../tools/briefs/update-2026-12-24a.json) | 3197 |

@@ -38,7 +38,7 @@ humming softly to herself late at night by a fire, lips closed, slow and gentle,
 ## The birthday supper (22 Dec, 055zzzk and the start of 055zzz6)
 
 Supplied by Jessie, 22 December 2026, Eleven v3, Ralena at 50. Kept as supplied: 44.1 kHz mono MP3, 128 kbps. She speaks
-Keilan; the English is the game's own caption. **Not wired yet: the game does not play these.**
+Keilan; the English is the game's own caption. Hooked up on 23 Dec (`055zzzzy-supper-voices.js`).
 
 Some words are new, made for this scene and in the dictionary (`tools/keilan`) since 22 Dec: vumonsel (smile), mavisel (bread end), mavathi (crumb).
 
@@ -62,3 +62,17 @@ When wiring: no take's voice runs into the next line. Take 07 (3.55 s) meets the
 | `ralena_supper_11.mp3` | 6.53 s | Here. The crisp edge. Keep it low or Ivo’ll see. | Kuthe. Mavisel volse. Tutho nala. Ivo thekonka. | [sly, conspiring with her daughter] Koo-theh. Mah-vee-sehl vohl-seh. Too-thoh nah-lah. Ee-voh theh-kohn-kah. |
 | `ralena_supper_12.mp3` | 5.15 s | You’ve got crumbs in your hair. How did you manage that? | Mavathi sin thautosa aatha. Kaivo nokilne? | [fond, laughing under her breath] Mah-vah-thee seen thow-toh-sah aah-thah. Kye-voh noh-keel-neh? |
 | `ralena_breath_after_01.mp3` | 3.71 s | (a breath, no words) |  | [a shaky breath, trying not to cry] hhh… hhh… |
+
+## A Light to Come Home To (23 Dec)
+
+Supplied by Jessie, 23 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono MP3 (renamed only). Keilan is spoken; the English is the
+game's own caption. Hooked up in `055zzzzy-supper-voices.js`; the script is in `docs/scripts/lisuna/day-01/a-light-to-come-home-to/`. 01 is a memory: the game takes the top off it and gives it a little room.
+
+| File | Length | Caption | Keilan | Direction |
+|---|---|---|---|---|
+| ralena_home_01.mp3 | 2.35 s | You’ll be the one holding the lamp. | Si kaisola nalonka. | remembered, younger, tender |
+| ralena_home_02.mp3 | 8.12 s | I saw the light go out. For a moment I thought I’d have to add your name. | Aulin hentiltha, ne thekiltha. Ne neliltha: ne sin esen kithanomontha. | very quiet, worn out |
+| ralena_home_03.mp3 | 4.83 s | You turned the lamp inland. Who are you keeping it for? | Si aulin olvunki nomiltha. Si ta haiki vastane? | quiet, half knowing |
+| ralena_home_04.mp3 | 4.60 s | Then tell me what you saw. Where did you lose her? | Ilu neki lenu. Si hen thekilne? Si ta voi thutasilne? | steady, gentle |
+| ralena_home_05.mp3 | 2.19 s | Did she know you? | Ta si tensilne? | afraid of the answer |
+| ralena_home_06.mp3 | 6.92 s | You asked me once if he’d know you. You never asked if you’d know him. | Si neki kuliltha: ta ne tensonne? Osi si eto kuliltha: ne ta tensonne? | soft, tired, honest |

@@ -1,0 +1,24 @@
+{
+ "label": "E S M A R U   /   23 DECEMBER 2026   •   REALISM",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Realism, and one look for both leads",
+   "sections": [
+    ["The direction", "Jessie, 23 December 2026: level up the models of Lisuna and Álvaro, put them both in the same art style, and go for realism. This replaces “painted realism” everywhere in this brief. A person in the game should look like a photograph of a real person in real clothes."],
+    ["One look", "Lisuna and Álvaro stand side by side in the story, so they must look as if they came from the same camera. They share one treatment for skin, eyes, hair and cloth, the same amount of detail up close, and the same sun, shade and firelight. If one of them can be told apart by how they were made, that is a fault."],
+    ["Bodies", "Real proportions, checked against measured people. Limbs the right length and thickness for the height, shoulders that round over the joint, elbows and wrists that bend where a real one does. No doll joints and no pinched skin when an arm comes down."],
+    ["Hair", "Lisuna’s hair is long. It lies close to the top of her head, parts, and falls down both sides of her face and over her shoulders. Álvaro keeps his full curls, with no holes in them and a natural hairline. Under his cap the hair is pressed down, and none of it comes through the cloth."],
+    ["Clothes", "Cloth hangs from what holds it up: shoulder, bust, belt and hip. It folds at the elbow, knee and waist, shows its thickness at the neck and hem, and casts a soft shadow where it meets the skin. It moves with the walk and the wind, clings and darkens when wet, and picks up dirt from the hem up. Any outfit has to fit either lead."],
+    ["Never", "Flat facets, plastic shine, a pattern smeared round the side of a garment, a seam drawn across a face, a garment floating off the body, or skin showing through cloth."],
+    ["After the leads", "The Keilan and the Castilians follow, clothing first, to the same standard."]
+   ],
+   "fixes": [
+    ["Painted realism, muted earth colours, real weight and wear.", "Realism, as if photographed: real people in real clothes, muted earth colours, real weight and wear. Not painted, not cartoon, not chibi, not blocky."],
+    ["painted realism, muted earth colours,", "realism, as if photographed, muted earth colours,", "part"],
+    ["Not blocky, voxel, Minecraft, cartoon, chibi or anime.", "Not blocky, voxel, Minecraft, painted, cartoon, chibi or anime."]
+   ]
+  }
+ }
+}

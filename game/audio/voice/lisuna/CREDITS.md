@@ -88,7 +88,7 @@ Jessie sent these two without a beat in the screenshots, so they are filed by th
 ## The birthday supper (22 Dec, 055zzzk and the start of 055zzz6)
 
 Supplied by Jessie, 22 December 2026, one take per line, Eleven v3. Kept as supplied: 44.1 kHz mono MP3, 128 kbps, no
-processing. She speaks Keilan; the English is the game's own caption. **Not wired yet: the game does not play these.**
+processing. She speaks Keilan; the English is the game's own caption. Wired on 23 Dec by `source/main/055zzzzy-supper-voices.js`.
 
 Some words are new, made for this scene and in the dictionary (`tools/keilan`) since 22 Dec: theiru (fast), romatami (knot), temulo (be stuck),
 nutehula (wave), mavisel (bread end), kesamolu (piece), kosunute (branch).
@@ -121,3 +121,92 @@ does, so hold them for the length of the take.
 | lisuna_supper_18.mp3 | 3.63 s | A branch. | Kosunute aatha. | [too light, lying badly] Koh-soo-noo-teh aah-thah. |
 | lisuna_supper_19.mp3 | 4.36 s | I put it where she likes it. She can see the path from here. | Tan sanusa nomiltha. Tesave ta tolmi thekonka. | [soft, certain she is coming] Tahn sah-noo-sah noh-meel-thah. Teh-sah-veh tah tohl-mee theh-kohn-kah. |
 | lisuna_supper_20.mp3 | 1.88 s | It’s gone cold. | Teku silvu aatha. | [flat, quiet] Teh-koo seel-voo aah-thah. |
+
+## The ravine, the end of the chase (23 Dec, 055zzz6 recognition())
+
+Supplied by Jessie, 23 December 2026, Eleven v3, kept as supplied (44.1 kHz mono MP3, 128 kbps). Played by
+`055zzzzy-supper-voices.js` as their pages open. Keilan checked RIGHT by `tools/keilan/check.cjs --sentences`.
+
+| File | Length | Caption | Keilan | ElevenLabs input |
+|---|---|---|---|---|
+| lisuna_ravine_remember_01.mp3 | 3.40 s | You remember. | Si orilitha. | [breathless, barely above a whisper, relief and grief breaking through] See oh-ree-lee-thah. |
+| lisuna_ravine_wait_01.mp3 | 3.79 s | Aulinai, wait. I’m not afraid of you. | Aulinai, tavu! Ne si ma tohutha. | [out of breath, urgent but gentle, trying not to scare her away] Ow-lee-nye, tah-voo! Neh see mah toh-hoo-thah. |
+
+## The crawl from the landing (23 Dec 2026)
+
+Supplied by Jessie, 23 December 2026 (10 files), for the crawl away from the boat (055zzzzz CRAWL16,
+docs/LANDING-CRAWL.md). Kept as supplied; the game levels each take part way to -20 LUFS when it plays. Scared, and mad:
+she has heard the stories all her life and never thought it would happen to her. A rage line ("I won't let them",
+rage_01) was asked for and could not be captured, so it is left out.
+
+| File | Beat | Keilan | English |
+|---|---|---|---|
+| lisuna_crawl_01.mp3 | She drops to the sand | Ma theke. Ma theke. | Don't look. Don't look. |
+| lisuna_crawl_02.mp3 | The lamps on the water | Tale tesa aatha. | They're here. |
+| lisuna_crawl_03.mp3 | Part way (40%) | Tale nen selenli kuthilsen. | They took my brother and sister. |
+| lisuna_crawl_04.mp3 | Early (15%), with the chains | Tale ne romonka. | They'll chain me. |
+| lisuna_crawl_05.mp3 | Two thirds, with the rage cue | Tale ne ma kuthonka. | They won't take me. |
+| lisuna_crawl_06.mp3 | After the light has moved off her | Inu… | Mama… |
+| lisuna_crawl_07.mp3 | The light nearly has her | Keroli… | Ancestors… |
+| lisuna_crawl_08.mp3 | Near the trees | Tole. Tole. | Go. Go. |
+| lisuna_crawl_breath_01.mp3 | Her breath as she crawls | (breathing) | |
+| lisuna_crawl_hold_01.mp3 | Her held breath when the man calls | (held breath) | |
+
+## A Light to Come Home To (23 Dec)
+
+Supplied by Jessie, 23 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono MP3 (renamed only). Keilan is spoken; the English is the
+game's own caption. Hooked up in `055zzzzy-supper-voices.js`; the script is in `docs/scripts/lisuna/day-01/a-light-to-come-home-to/`. 
+
+| File | Length | Caption | Keilan | Direction |
+|---|---|---|---|---|
+| lisuna_home_01.mp3 | 3.16 s | It was only a branch, Mother. | Huthin kosunute aailtha, inu. | too light, lying |
+| lisuna_home_02.mp3 | 3.87 s | I still think he might come home. | Ne nerethu nelotha: ta nuvonka. | small, stubborn |
+| lisuna_home_03.mp3 | 4.36 s | At the bend. I should have run faster. | Tolmi thilil sanusa. Ne theiru ma ranoliltha. | blaming herself |
+| lisuna_home_04.mp3 | 3.08 s | She gave me the bigger piece. | Ta neki nesis kesamolu nomiltha. | wondering, close to tears |
+| lisuna_home_05.mp3 | 2.35 s | She answered me. | Ta neki elviltha. | soft, certain |
+| lisuna_home_06.mp3 | 3.40 s | I don’t know. I think I frightened her. | Ne ma tensitha. Ta ne tohilka. | ashamed, very small |
+| lisuna_home_07.mp3 | 4.83 s | I thought you’d be there to tell me. | Ne neliltha: si kosa aa, neki lenu. | a child’s hurt |
+
+## A Broken Thread (23 Dec)
+
+Supplied by Jessie, 23 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono MP3 (renamed only). Keilan is spoken; the English is the
+game's own caption. Hooked up in `055zzzzy-supper-voices.js`; the script is in `docs/scripts/lisuna/day-01/a-broken-thread/`. A thought: no mouth moves.
+
+| File | Length | Caption | Keilan | Direction |
+|---|---|---|---|---|
+| lisuna_thread_thought_01.mp3 | 4.83 s | Three knots and a fourth pulled tight against them. I tied that one with my teeth. | Meis romatami, ilu kathu. Ne ko lakara romiltha. | thought, not spoken |
+
+## The Cliff Watch (23 Dec)
+
+Supplied by Jessie, 23 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono MP3 (renamed only). Keilan is spoken; the English is the
+game's own caption. Hooked up in `055zzzzy-supper-voices.js`; the script is in `docs/scripts/lisuna/day-01/the-cliff-watch/`. The thoughts move no mouth.
+
+| File | Length | Caption | Keilan | Direction |
+|---|---|---|---|---|
+| lisuna_watch_01.mp3 | 2.35 s | Did a girl pass you? | Kivon lahe tesa tolilne? | whispering, trying to sound calm |
+| lisuna_watch_02.mp3 | 1.65 s | I hear it. | Ne silotha. | barely a breath, hope rising |
+| lisuna_watch_thought_01.mp3 | 3.71 s | His hand starts up again. I catch it. | Tan nute kauthes thotatha. Ne kuthetha. | thought, not spoken |
+| lisuna_watch_thought_02.mp3 | 4.99 s | The fourth knot presses into my palm. I listen for the second knock. | Nen romatami nutesa kemautha. Ne tavi natau tavutha. | thought, if she kept the cord |
+| lisuna_watch_thought_03.mp3 | 5.80 s | I picture Mother smoothing the cord across her knee. She’ll know whose knot it is. | Ne inun nute tamisa losinthutha. Ta tensonka: hain romatami. | thought, if she sent the cord home |
+| lisuna_watch_thought_04.mp3 | 5.72 s | Wood against wood. I nearly call out. Then the blade of an oar comes out of the water. | Kosura kosu. Ne thethel hulatha. Ilu venave kosu aikotha. | thought |
+
+## The Ferry Knot (23 Dec)
+
+Supplied by Jessie, 23 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono MP3 (renamed only). Keilan is spoken; the English is the
+game's own caption. Hooked up in `055zzzzy-supper-voices.js`; the script is in `docs/scripts/lisuna/day-02/the-ferry-knot/`. 
+
+| File | Length | Caption | Keilan | Direction |
+|---|---|---|---|---|
+| lisuna_knot_01.mp3 | 8.20 s | I saw him at the post. Oren was with him. That’s all I can swear to. | Ne tesensa ta thekiltha. Oren tara aailtha. Ne huthin ko naletha. | careful, choosing each word |
+| lisuna_knot_02.mp3 | 2.12 s | He asked for you. | Ta siki kuliltha. | gentle, not quite true |
+
+## Follow the Bare Prints (24 Dec)
+
+Supplied by Jessie, 24 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono MP3 (renamed only). Keilan is spoken; the English is the
+game's own caption. Hooked up in `055zzzzy-supper-voices.js`; the script is in `docs/scripts/lisuna/day-02/follow-the-bare-prints/`.
+
+| File | Length | Caption | Keilan | Direction |
+|---|---|---|---|---|
+| lisuna_bowl_01.mp3 | 3.55 s | Dara has to know. He’s her brother. | Dara tensi thasvatha. Ta tan selen aatha. | low, firm, sorry for him |
+
+`lisuna_mutter_bitch_01` says "Tah neh-shah-rah". Since 24 Dec the word has a spelling: **nesara**, bitch (`docs/KEILAN-DICTIONARY.md`).

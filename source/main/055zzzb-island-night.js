@@ -112,6 +112,14 @@ function islandMix16(){
 }
 HH.islandNight=(()=>{
   let live=null;
+  // The cliff watch: Ivo's right hand starts up to signal, and Lisuna, facing him, catches it by the wrist and brings it down.
+  // k 0-.45 his hand rises, .28-.6 hers goes out, .6-.95 she has it and both come down. The angles were solved on the drawn
+  // rigs, 0.78 m apart, so her palm lands on his hand (tests/cliff-watch.cjs).
+  const step16=(k,a,b)=>{const u=Math.max(0,Math.min(1,(k-a)/(b-a)));return u*u*(3-2*u)},to16=(v,a,b,p,q)=>{v+=(a-v)*p;return v+(b-v)*q};
+  C117_POSE.handUp16=(A,D,k)=>{C117_POSE.kneel(A,D);const p=step16(k,0,.45),q=step16(k,.6,.95);A.ra=to16(A.ra,1.84,1.11,p,q);A.rf=to16(A.rf,1.03,.91,p,q);A.rz=to16(A.rz,-.19,-.16,p,q);A.H1[0]+=.05*p-.16*q};
+  C117_POSE.catch16=(A,D,k)=>{C117_POSE.kneel(A,D);const p=step16(k,.28,.6),q=step16(k,.6,.95);A.la=to16(A.la,2.2,1.71,p,q);A.lf=to16(A.lf,.4,.49,p,q);A.lz=to16(A.lz,-.18,-.11,p,q);A.T1[0]=to16(A.T1[0],-.24,-.29,p,q);A.T1[1]=to16(A.T1[1],-.35,-.2,p,q);A.H1[1]+=.3*p-.12*q;A.H1[0]+=.1*p};
+  try{HANDMOTION16.table.handUp16={l:'limp',r:'open',w:null,clip:'',amp:0,shake:0,at:.62,b:{l:'limp',r:'half',w:null,clip:'',amp:0,shake:0}};
+    HANDMOTION16.table.catch16={l:'open',r:'limp',w:null,clip:'',amp:0,shake:0,at:.6,b:{l:'grip',r:'limp',w:null,clip:'',amp:0,shake:0}}}catch(_){}
   C117_POSE.signal16=(A,D)=>{C117_POSE.sit(A,D);A.ra=1.35;A.rz=.82;A.H1[1]=.54};
   // The first flick is quick. She leaves the hand hanging a beat too long
   // before answering with the second one, then turns into the run.
@@ -145,6 +153,13 @@ HH.islandNight=(()=>{
     }
     return cells;
   }
+  // 007's fireflies are small flat cubes: right for a walk, squares on the lens in a held close picture. While one is on
+  // screen they go up out of sight.
+  let still16=false;
+  { const old=drawAmbient;drawAmbient=function(){
+    const F=live&&still16&&WX.fly;if(F)for(let o=0;o<F.length;o+=4){F[o]=camEx;F[o+1]=600;F[o+2]=camEz}
+    return old.apply(this,arguments);
+  } }
   function begin(root,knock){
     const shore=HH.shore18.state(),site=shore.aulinai||shore.land;
     const girl=LISUNA_HOME.entity(),mother=LISUNA_HOME.mother();
@@ -220,6 +235,40 @@ HH.islandNight=(()=>{
         if(room>HALT.room+.05){HALT.room=room;HALT.sx=sx;HALT.sz=sz;HALT.k=k}
       }
     }
+    // Home: mother and daughter kneel facing each other on the path to the door. A round house (012) has its door on the +z
+    // side with stones lining the first 1.8 m, so they sit just past those, in the middle, the open door and the hearth behind
+    // them, and the lens stands out along the path, between the stones. The side the lens stands on is found once: open air, clear sight of both faces, the most room; +z wins ties. Neighbours standing close by are left out of
+    // the picture (it's the middle of the night, and nobody else is meant to hear this).
+    const HOME16={for:null,x:0,y:0,z:0,sx:0,sz:1,d:2.6,room:-99,near:[]};
+    function homeSide(q){
+      const H=HOME16;if(H.for===q)return H;
+      let x=q.x,z=q.z,y=c117Gy(x,z),door=false;
+      for(const h of VALE63.structures||[]){
+        if(!h.style82||h.removed)continue;
+        const cx=h.x+MID81+.5,cz=h.z+MID81+.5+RL82;
+        if(Math.abs(q.x-cx)>2.5||q.z<cz||q.z>cz+5)continue;
+        for(const d of [2.6,3,3.4]){
+          const g=c117Gy(cx,cz+d);
+          if(Math.abs(g-y)<1.2&&Math.abs(c117Gy(cx-.6,cz+d)-g)<.2&&Math.abs(c117Gy(cx+.6,cz+d)-g)<.2){x=cx;z=cz+d;y=g;door=true;break}
+        }
+        break;
+      }
+      H.for=q;H.x=x;H.y=y;H.z=z;H.sx=0;H.sz=1;H.d=door?2.2:2.6;H.room=-99;H.near.length=0;
+      for(const e of ents)if(e?.v&&!e.dead&&!e.hidden&&Math.abs(e.x-x)<6&&Math.abs(e.z-z)<6)H.near.push(e);
+      for(const d of [2.6,2.2,3])for(let i=0;i<(door?3:16);i++){   // on the path: straight out, or a little to either side
+        const t=(i&1?-1:1)*((i+1)>>1)*Math.PI/8,sx=Math.sin(t),sz=Math.cos(t),lx=x+sx*d,ly=y+1.32,lz=z+sz*d;
+        if(cameraBlocked63(lx,ly,lz)||ly-c117Gy(lx,lz)<.5||ly-ringGround(lx,lz)<.3)continue;
+        let bad=0,room=Math.min(1.2,lisunaLensRoom(lx,ly,lz))-Math.abs(t)*(door?.4:.05);
+        for(const k of [-.58,.58]){
+          const ax=x+sz*k,az=z-sx*k,ay=c117Gy(ax,az);
+          if(!lawLOS(lx,ly,lz,ax,ay+.95,az)||cameraBlocked63(ax,ay+.8,az))bad++;
+          room-=Math.abs(ay-y)*3+(lisunaGrowthBetween(lx,ly,lz,ax,ay+.95,az)?3:0);
+        }
+        if(bad)room-=6*bad;
+        if(room>H.room+.02){H.room=room;H.sx=sx;H.sz=sz;H.d=d}
+      }
+      return H;
+    }
     // The same posed actor owns the view and the held object. Keep the
     // horizon independent of head-bone rotation and use the gait for sway.
     const lens={x:0,y:0,z:0,yaw:0,pitch:0};
@@ -243,9 +292,19 @@ HH.islandNight=(()=>{
       if(a)a.eyes16=true;
       act.camera=lens;
     }
+    // The mouth follows the recorded voice when the page is spoken (055zzzzy), and the old talking flag when it isn't.
+    let act16='';
+    const LEVEL16={x:NaN,z:NaN,d:0,w:1},REACH16=.78,LIP16={Lisuna:{jaw:0},Ivo:{jaw:0},Gil:{jaw:0},Ralena:{jaw:0},Asha:{jaw:0},Oren:{jaw:0},Oswin:{jaw:0},Dara:{jaw:0}};
+    function says16(who,flag){
+      const V=HH.supperVoice16?.pages,s=V?V.speaker():null;
+      if(s===null)return {talk:flag};
+      const face=LIP16[who];if(!face)return {talk:s===who};
+      const j=s===who?V.lips():-1;face.jaw=Math.max(0,j);return {talk:s===who&&j<0,face};
+    }
     function stage(){
       for(const e of crew)C117.hid.push(e);
       if(girl)C117.hid.push(girl);
+      still16=mode==='home'||mode==='halt';
       // Later days (055zzzc) stage their own scenes in the same world, with the same camera rules.
       if(custom&&mode==='halt'){
         const hour=custom(helpers);
@@ -261,29 +320,54 @@ HH.islandNight=(()=>{
         // Keep the cliff in both shots. Cut from Lisuna to the very same tied canoe Mateo inherits.
         const q=route[end],x=q.x,z=q.z,y=c117Gy(x,z),a=yaw(q,canoe);
         const dx=Math.sin(a),dz=Math.cos(a);
-        c117Cast('Lisuna',x,y,z,a,'kneel',{talk:beat<speech,look:.09*Math.sin(beat),tilt:.06});
+        // Spoken (055zzzzy): Lisuna's thoughts, then "Don Álvaro?" from below; the picture goes down a moment into his call.
+        const V=HH.supperVoice16?.pages,gil=V?V.at('gil_watch_01'):null,own=V?V.at('lisuna_watch_thought_04'):null;
+        const shore16=gil===null?beat>=3.4:gil>=.32,drop16=own===null?0:ease16((own-3.3)/1.1);
+        if(shore16&&V)V.near();
+        c117Cast('Lisuna',x,y,z,a,'kneel',{...says16('Lisuna',beat<speech),look:.09*Math.sin(beat)*(1-drop16),tilt:.06*(1-drop16)});
         const p=shore.land;
-        c117Cast('player',p.x,p.y,p.z,yaw(p,q),'watch',{hat:true});
-        c117Cast('Gil',p.x+dz*.98,p.y,p.z-dx*.98,c117Yaw(-dz,dx),'watch',{talk:beat>1.2&&beat<2.7});
-        if(beat<3.4)camera(x-dx*1.65+dz*.74,y+1.04,z-dz*1.65-dx*.74,{x,y:y+.83,z});
+        // Mateo hears his name and turns to Gil.
+        c117Cast('player',p.x,p.y,p.z,yaw(p,q),'watch',{hat:true,look:gil===null?0:-.62*ease16((gil-.75)/.55)});
+        c117Cast('Gil',p.x+dz*.98,p.y,p.z-dx*.98,c117Yaw(-dz,dx),'watch',says16('Gil',beat>1.2&&beat<2.7));
+        // A slow push while she listens and the hope goes out of her face.
+        const near16=gil===null||S.reduce?1:1-.13*ease16(beat/9);
+        if(!shore16)camera(x-(dx*1.65-dz*.74)*near16,y+1.04,z-(dz*1.65+dx*.74)*near16,{x,y:y+.83,z});
         else camera(p.x+dx*2.5+dz*1.45,p.y+1.48,p.z+dz*2.5-dx*1.45,{x:p.x,y:p.y+1.05,z:p.z});
       }else if(mode==='halt'){
         const q=route[end],x=q.x,z=q.z,y=c117Gy(x,z),a=yaw(P,q);
         const dx=Math.sin(a),dz=Math.cos(a);
         const who=stop==='weaver'?'Asha Wren':stop==='ridge'?'Ivo Reed':null;
-        if(who)c117Cast(who,x,y,z,a+Math.PI,stop==='ridge'?'kneel':'watch',{talk:speaker!=='Lisuna'&&beat<speech,look:.14});
+        // "His hand starts up again. I catch it." She is near enough to reach him.
+        const V=HH.supperVoice16?.pages,grab=act16==='catch16'?V&&V.at('lisuna_watch_thought_01'):undefined;
+        const hand=grab===undefined?0:grab===null?Math.max(0,beat-1.4)/1.7:Math.max(0,grab)/2.9,k16=Math.min(1,hand);
+        let lx=P.x,ly16=P.y,lz=P.z;
+        if(stop==='ridge'){const d=dist(P,q),w=Math.min(1,REACH16/Math.max(.01,d));lx=x+(P.x-x)*w;lz=z+(P.z-z)*w;ly16=w<1?c117Gy(lx,lz):P.y}
+        // On the slope below Asha she steps up level with her, so both faces are in the picture (found once per page).
+        if(stop==='weaver'){
+          const d=Math.max(.01,dist(P,q));
+          if(LEVEL16.x!==x||LEVEL16.z!==z||Math.abs(LEVEL16.d-d)>.3){
+            LEVEL16.x=x;LEVEL16.z=z;LEVEL16.d=d;let best=1e9;
+            for(let r=Math.min(d,1.9);r>=.95;r-=.12){const drop=Math.abs(c117Gy(x+(P.x-x)*r/d,z+(P.z-z)*r/d)-y),cost=Math.max(0,drop-.3)*4+(1.9-r)*.2;if(cost<best){best=cost;LEVEL16.w=r/d}}
+          }
+          lx=x+(P.x-x)*LEVEL16.w;lz=z+(P.z-z)*LEVEL16.w;ly16=c117Gy(lx,lz);
+        }
+        if(who)c117Cast(who,x,y,z,a+Math.PI,stop==='ridge'?k16>0?'handUp16':'kneel':'watch',{...says16(who.split(' ')[0],speaker!=='Lisuna'&&beat<speech),look:.14*(1-k16),k:k16});
         if(stop==='lamp'&&lamp)light(q);
-        c117Cast('Lisuna',P.x,P.y,P.z,a,stop==='lamp'?'kneel':stop==='ridge'?'kneel':'watch',{talk:speaker==='Lisuna'&&beat<speech,look:-.1});
+        c117Cast('Lisuna',lx,ly16,lz,a,stop==='lamp'?'kneel':stop==='ridge'?k16>0?'catch16':'kneel':'watch',{...says16('Lisuna',speaker==='Lisuna'&&beat<speech),look:-.1*(1-k16),k:k16});
         const side=1.9-(S.reduce?0:.22*Math.min(1,beat/5)),h=stop==='weaver'?1.05:.64;
         const mx=(x+P.x)*.5,mz=(z+P.z)*.5,ly=Math.max(y,P.y)+h+.45;
         haltSide(x,y,z,mx,mz,ly,dz,-dx);
-        camera(mx+HALT.sx*side*HALT.k,ly,mz+HALT.sz*side*HALT.k,{x:mx,y:(y+P.y)*.5+h,z:mz});
+        // Look a little under them: the words cover the bottom third of the picture.
+        camera(mx+HALT.sx*side*HALT.k,ly,mz+HALT.sz*side*HALT.k,{x:mx,y:(y+P.y)*.5+h-.18,z:mz});
       }else if(mode==='home'){
-        const x=start.x,z=start.z,y=c117Gy(x,z);
-        c117Cast('Lisuna',x-.58,y,z,-Math.PI/2,'kneel',{talk:speaker==='Lisuna'&&beat<speech,look:.12});
-        c117Cast('Mira Vale',x+.58,y,z,Math.PI/2,title==='Two knocks'?'watch':mood==='grief'?'grieve':'kneel',{talk:speaker==='Mother'&&beat<speech});
-        c117Light(x,y+.5,z+.5,lamp?5:2,[1,.51,.21],lamp?1:.45,true);
-        camera(x+.18,y+1.32,z+2.6,{x,y:y+.96,z});
+        const H=homeSide(start),x=H.x,y=H.y,z=H.z,rx=H.sz,rz=-H.sx;
+        for(let i=0;i<H.near.length;i++)C117.hid.push(H.near[i]);
+        c117Cast('Lisuna',x-rx*.58,c117Gy(x-rx*.58,z-rz*.58),z-rz*.58,c117Yaw(rx,rz),'kneel',{...says16('Lisuna',speaker==='Lisuna'&&beat<speech),look:.12});
+        c117Cast('Mira Vale',x+rx*.58,c117Gy(x+rx*.58,z+rz*.58),z+rz*.58,c117Yaw(-rx,-rz),title==='Two knocks'?'watch':mood==='grief'?'grieve':'kneel',says16('Ralena',(speaker==='Mother'||speaker==='Ralena')&&beat<speech));
+        c117Light(x+H.sx*.5,y+.5,z+H.sz*.5,lamp?5:2,[1,.51,.21],lamp?1:.45,true);
+        // The words cover the bottom third, so the lens looks a little under their faces and they sit above the text.
+        const push=S.reduce?0:.16*Math.min(1,beat/7);
+        camera(x+H.sx*(H.d-push)+rx*.18,y+1.32,z+H.sz*(H.d-push)+rz*.18,{x,y:y+.72,z});
       }else if(mode==='chase'||mode==='friend'){
         if(mode==='chase'){
           const first=C117.cast.length;
@@ -296,6 +380,9 @@ HH.islandNight=(()=>{
           if(a?.pinEye16){
             lens.y-=a.pinLow16*.49;
             lens.pitch+=(-.91-lens.pitch)*a.pinEye16;
+            // Down on the ground the lens comes back over where she is (inside her collision), so a rock or a log at
+            // eye height can't take it inside (055zzzzz, the crawl).
+            if(a.pinBack16){lens.x+=Math.sin(lens.yaw)*a.pinBack16;lens.z+=Math.cos(lens.yaw)*a.pinBack16}
           }
         }
         if(trail){
@@ -359,14 +446,14 @@ HH.islandNight=(()=>{
       c117Put('glow',c117TRS(q.x,h+.16,q.z,0,0,0,.65),{add:true,tint:K117.glass,a:.55});
       c117Light(q.x,h+.33,q.z,5,[1,.46,.16],1,true);
     }
-    const helpers={get lens(){return lens},camera,light,yaw,dist,get beat(){return beat},talk:who=>speaker===who&&beat<speech,get P(){return P}};
+    const helpers={get lens(){return lens},home:homeSide,camera,light,yaw,dist,get beat(){return beat},talk:who=>speaker===who&&beat<speech,says:who=>says16(who,speaker===who&&beat<speech),get P(){return P}};
     function draw(){
       // Pace only the expensive paint. Read buttons and advance every cue on every poll.
       if(document.hidden||window.EsmaruPerf131&&!window.EsmaruPerf131.acceptFrame(performance.now()))return;
       HU.builds=0;buildBudget();render();
     }
-    function scene(name,voice,duration,expression){
-      speech=duration;mood=expression;
+    function scene(name,voice,duration,expression,does=''){
+      speech=duration;mood=expression;act16=does;
       title=name;speaker=voice;beat=0;
       if(name==='Before dawn'){mode='home';predawn=true}
       if(['The gully','Loose stones','The last tree','A stone rolls','The ship','The way home'].includes(name))mode='coast';
@@ -377,7 +464,7 @@ HH.islandNight=(()=>{
       const now=performance.now(),dt=Math.min(.12,(now-last)/1000);last=now;time+=dt;beat+=dt;
       if(mode==='coast')seaTime+=dt;
       seaBed.vol=(mode==='home'?0:mode==='coast'?.62:.49)*(1-.28*shell119(beach.x,beach.z));
-      mix.tick(dt,mode!=='chase'&&beat<speech);
+      mix.tick(dt,mode!=='chase'&&(beat<speech||!!HH.supperVoice16?.pages.speaker()));
       return dt;
     }
     function guide(q){
@@ -470,18 +557,25 @@ HH.islandNight=(()=>{
       const link=ids?.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}))||[];
       return outbound=walkableLeg([start,...link,...ridge]);
     }
-    function travel(id,goal,hint,done){
+    // from (23 Dec, 055zzzzz): where she already stands (the crawl ends at the trees, part way up the path home). The leg
+    // starts at the nearest point of its path, within 6 m, and she starts from where she is instead of the leg's start.
+    function travel(id,goal,hint,done,from){
       const toward=id==='weaver'||id==='ridge';
       const path=toward?road():homeward;
       const split=toward?Math.min(24,Math.floor(path.length*.52)):fork;
       route=id==='lamp'||id==='weaver'?path.slice(0,split+1):path.slice(split);
       if(route.length<3)route=path;
-      end=route.length-1;progress=0;stop=id;
+      let near=-1;
+      // From where she stands (the crawl's trees, 055zzzzz): the route from its point nearest her. Up to 25 m off it she
+      // stays where she is and the marker leads her onto it; the old 6 m limit put her back at the route's start, on the
+      // beach, where the walk home had been re-planned around a drop (seed 905357006, 23 Dec).
+      if(from){let b=25;for(let i=0;i<route.length;i++){const d=dist(from,route[i]);if(d<b){b=d;near=i}}if(near>0&&route.length-near>=3)route=route.slice(near);else if(near<0)from=null}
+      end=route.length-1;progress=0;stop=id;custom=null;
       chapter=toward?'THE CLIFF WATCH':'A LIGHT TO COME HOME TO';
       trail={goal,hint,done,exposure:0};
       document.body.classList.add('pursuit16');mode='chase';sound();controls(true);
       FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18;
-      place(route[0]);P.yaw=yaw(P,route[Math.min(2,end)]);last=performance.now();
+      place(from||route[0]);P.yaw=yaw(P,route[Math.min(2,end)]);last=performance.now();
       guide(route[Math.min(5,end)]);
     }
     // A leg to any place on the island (055zzzc): from where Lisuna stands, solved by the same pathfinder.
@@ -509,7 +603,7 @@ HH.islandNight=(()=>{
       route=o.route||o.via&&via16(from,o.via,dest)||walkableLeg([{x:from.x,y:from.y,z:from.z},...link,{x:dest.x,y:dest.y,z:dest.z}]);
       end=route.length-1;progress=0;stop=id;custom=null;
       chapter=o.chapter||'';
-      trail={actor:o.actor,pace:o.pace,goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,held:o.held,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95};
+      trail={actor:o.actor,pace:o.pace,goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,held:o.held,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95,noJump:!!o.noJump};
       document.body.classList.add('pursuit16');mode='chase';sound();controls(true);
       if(!o.founder){FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18}
       if(o.from)place(from);else{furthest=0;stuck=0}
@@ -572,7 +666,7 @@ HH.islandNight=(()=>{
       if(inp.mz<=.3||trail?.freeze||Math.hypot(P.x-STEP.ax,P.z-STEP.az)>.6){
         STEP.ax=P.x;STEP.az=P.z;stuck=0;
       }else stuck+=dt;
-      inp.jump=!!b[0]||held.has('Space');
+      inp.jump=!trail?.noJump&&(!!b[0]||held.has('Space'));   // noJump: lying in the sand (055zzzzz)
       // A gentle stick walks the long road. A full throw still runs.
       if((stop==='weaver'||stop==='ridge')&&!P.sprint&&!CB.crouch){
         inp.mz*=.59;inp.mx*=.59;
@@ -698,15 +792,21 @@ HH.islandNight=(()=>{
     }
     if(window.__HH_TEST)act.trace=()=>({blind,vis:lastVis,length:route.length,tod:trail?.tod,reveal:reveal?.t,runner:[runner.x,runner.y,runner.z],lead:{v:runner.v,i:runner.i,limit:Math.max(6,end-6),gap:dist(P,runner),lost,done:!!runner.done,wait:!!runner.wait},observer:observer&&{...observer},seed:SEED,stop,progress,furthest,stuck,near:route.slice(progress,progress+4),
       halt:{k:HALT.k,room:+HALT.room.toFixed(2),side:[+HALT.sx.toFixed(2),+HALT.sz.toFixed(2)],camera:act.camera&&[+act.camera.x.toFixed(1),+act.camera.y.toFixed(1),+act.camera.z.toFixed(1)]}});
-    return {mix,founder:save.dna,ravine:points,observeScene,observeInput,scene,chase,follow,close,watch,travel,travelTo,checkpoint,
+    return act.api={mix,founder:save.dna,ravine:points,homeward,observeScene,observeInput,scene,chase,follow,close,watch,travel,travelTo,checkpoint,
       // The pause menu's Skip checkpoint (055zzzzx, STORY16): the walk she is on ends the way an unseen arrival does, at
       // its end, so the leg's own arrival code runs and its scene and choices stay the player's. STORY16 offers it only
       // on the legs where arrival is the leg's ending (a free stretch ends in its own meeting); never the chase.
       get leg(){return trail?{id:stop,free:!!trail.free,goal:trail.goal||''}:null},
-      skipLeg(){if(!trail||mode==='halt')return false;const q=route[end];if(q)place(q);const leg=trail;trail=null;restore();mode='halt';leg.done(false);return true},
+      skipLeg(){if(!trail||mode==='halt')return false;const q=route[end],b=route[end-1];
+        if(q)place(q);
+        // Asha and Ivo stand on the last point: she stops in front of them, as she does when she walks there.
+        if(q&&b&&(stop==='weaver'||stop==='ridge')){const d=dist(b,q)||1,x=q.x+(b.x-q.x)/d*1.6,z=q.z+(b.z-q.z)/d*1.6;P.x=x;P.z=z;P.y=c117Gy(x,z)+.05;P.yaw=yaw(P,q)}
+        const leg=trail;trail=null;restore();mode='halt';leg.done(false);return true},
       setStage(fn,t,halt=false){custom=fn;todFix=t??null;if(halt)mode='halt'},
       place(q,face){place(q);if(face)P.yaw=yaw(P,face)},
       get site(){return {start,beach,ridge:ridge.at(-1),land:shore.land,aulinai:site===shore.aulinai?site:null,sea}},setLamp(on){lamp=on},key:keysDown,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};
   }
-  return {begin,trace:()=>live?.trace?.(),get active(){return !!live},get marker(){return live?.marker}};
+  // The walk she is on, and the pause menu's skip, from outside the act too (tests and other modules).
+  return {begin,trace:()=>live?.trace?.(),get active(){return !!live},get marker(){return live?.marker},
+    get leg(){return live?.api?.leg||null},skipLeg:()=>!!live?.api&&live.api.skipLeg()};
 })();
