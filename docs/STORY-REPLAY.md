@@ -87,18 +87,42 @@ Tags: **[S]** sourced, **[G]** a game decision drawn from the sourced facts.
 - Tests: `tests/story-replay.cjs` (a slot at the lamp opens the supper to the lamp, 17 of 21 locked, a replay opens nothing),
   `tests/lisuna-night.cjs` (her own story opens each mission it reaches).
 
+## Mateo's chapter: replayed from a kept copy (23 Dec)
+Jessie: "yes all story missions". Mateo's chapter after her act, A Place at the Fire (052 `HH.chapter19`, codex), has
+fifteen steps before its open end, each with its own goal (Check the tracks above the canoe, Bring the supplies
+ashore, Make a dry beginning, … Hear what the first night changed). They are listed under that chapter, marked Mateo.
+- [G] Why a copy: his steps run in the open world and are driven by its state (the canoe unloaded, the windbreak
+  raised, water found, the household's terms, a built house, residents moved, a meal eaten, a watch kept). Her legs can
+  be staged on a new island because her act carries its story in one small object; his cannot without rebuilding a
+  settlement. GTA V's replay works from a restore point, a save of the player's state ([S] above); this keeps one such
+  save per step instead, the moment the player's own story reached it.
+- When: the first save of the player's own slot in a new step (the world saves every 25 s, 007, and at the chapter's
+  own beats). Later saves in the same step keep the step's start; a later story reaching the step again replaces its
+  copy. A save during her act or in a replay keeps nothing.
+- Where: gzipped, in its own IndexedDB database (`esmaru-story16`, store `snap`), read only when that mission starts.
+  store.js loads every `hh_save*` key into memory at boot, and fifteen copies of a world would weigh on a phone.
+  `hh_story16_snaps` lists what is kept; a step opens in the list once its copy is written.
+- The replay: the copy becomes the seventh slot and the game continues it as it continues any save. His pause there
+  has Start the mission again and Leave the replay where the saves were. Mission complete shows (the world stands
+  still) as soon as his chapter moves past the step: Play it again or Leave the replay. Leaving wipes the seventh slot
+  and goes back to the player's own world or the title.
+- Test: `tests/story-mateo.cjs` (the pad: the landing keeps the lookout; the order to Gil; the supplies step kept at
+  the world's own save; Start → Settings → Story; the lookout replayed from its copy; Mission complete; Leave; the
+  player's own world as it was).
+
 ## Gaps and what is not in it yet
-- Mateo's story (the First Light landing), Two Steps Out and Lisuna's later days are not in the list, and the
-  checkpoint buttons do not show there. Their missions start in other ways (`HH.whoWakes16`, the founder's world).
-  They need their own staging before they can be listed.
+- His steps reached before 23 Dec have no copy, so they stay locked until a story reaches them again. The copies live
+  on the device only: a backup or another device does not carry them.
+- His replay starts from the player's world as it was, with their own choices so far (the household, the terms).
+  It cannot start a step with different earlier choices.
+- Two Steps Out and Lisuna's later days (`HH.whoWakes16`, `HH.twoSteps16`, the other session's modules) are not
+  listed yet. Their own records could be kept the same way (a copy at the night's start).
 - Listed since 23 Dec (task #62, Jessie: "yes all story missions"): the first encounter's own walks after the fight,
   Find somewhere safe (flight, under The Third Day), and a new chapter, The Third Night: Return to Ralena (homeward)
   and Leave the village unseen (escape). 055zzzg resumes each from its checkpoint; its defaults stand in for the
   fight's outcome (she has the knife, one wound). Leaving the village is a sneak: standing up near Ralena is seen in
   about a second, so a player crouches at once. `tests/story-replay-more.cjs` replays all three on the pad (each walk
   ended where it would end, then Mission complete): PASS.
-- Still not listed: Mateo's chapter (A Place at the Fire), Two Steps Out and her later days. They start in other ways
-  (the act's result into the landing, `HH.whoWakes16`); see the plan below.
 - No source says how many tries a skip should wait for in a story game like this one. Three is GTA V's number.
 - A replay uses a new random island, like a new Story does. A seed with no reachable landing fails the same way a new
   Story would.

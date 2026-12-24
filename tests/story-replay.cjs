@@ -61,9 +61,10 @@ const server=http.createServer((req,res)=>{
       locked:[...p[0].querySelectorAll('[data-lock16]')].map(b=>({id:b.dataset.lock16,text:b.textContent,off:b.disabled}))}));
     console.log('  chapters',list.chapters.join(' | '));
     console.log('  open',list.missions.join(' | '),'· locked',list.locked.length);
-    assert.equal(list.chapters.length,10);assert.equal(list.chapters[0],'The Second Knock');
+    assert.equal(list.chapters.length,12);assert.equal(list.chapters[0],'The Second Knock');
+    assert.match(list.chapters[10],/^A Place at the Fire · Mateo/);
     assert.deepEqual(list.missions,['The birthday supper','Follow Aulinai','Crawl to the trees','Reach the homecoming light'],'open up to the lamp her story reached');
-    assert.equal(list.locked.length,17,"21 missions, 4 open");assert.ok(list.locked.some(l=>l.id==="home"));
+    assert.equal(list.locked.length,33,"37 missions (22 hers, 15 his), 4 open");assert.ok(list.locked.some(l=>l.id==="home"));
     assert.ok(list.locked.every(l=>l.off&&/^Locked/.test(l.text)&&!/Go home|Pale/.test(l.text)),'locked: disabled, no name');
     assert.deepEqual((await J('HH.story16.trace().played')).sort(),['crawl16','lamp','supper','supperReply16']);
     await shot('story-list',false);
