@@ -4,6 +4,21 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Plants stand on the ground, 24 Dec: BUILT
+
+- Jessie, 24 Dec: "I want you to fix how the plants are. A lot of the plants I noticed are like floating everywhere and it just looks like wrong."
+- **Cause:** plants were stood on the block heights, smoothed, while the ground that is drawn is rounded, eaten back at cliffs and cut round the cave mouths.
+  On island 905357006, 4,267 of about 32,000 plants hung more than 15 cm in the air, and 131 of 1,421 trees stood partly over a drop.
+- **Built:** `055zzzzzs-rooted-plants.js` (ROOT16, `HH.rooted16`): reads the drawn triangles of each chunk once and puts every plant's foot on them inside `ib82Add` and
+  `l116Add`. Research and limits: `docs/PLANTS.md`, "Where the foot goes". The seating code that `055zzzzzk` and `055zzzzzl` each had for themselves is gone; `055zzzzf` lays
+  fallen trunks on the same surface; a heath's stems are now drawn at every distance.
+- **For whoever builds next:** anything planted on the ground through `ib82Add` is seated by its mesh name (`LIST` in the module). A new plant mesh needs its name there; a thing that
+  stands on a roof, a table or a boat must not match, or must be drawn inside `keep()`. For the height of the drawn ground use `HH.rooted16.at(x,z)`.
+- **Tests:** `tests/rooted-plants.cjs` (new; pictures `qa/rooted-plants/`) measures every plant on the island against the drawn ground. Island 905357006: 4 of 31,719 plants
+  sit more than 15 cm up and no tree does. `rooted-plants`, `story` and `story-start` pass on this exact build. On the same piece over the main of an hour before (a35e843): `village-homes`,
+  `smooth-frame` (run alone), `dragon-tree`, `eagle-eye`. One step earlier: `cliffs`. No phone and no real graphics card was tried.
+- **Not built:** bejeques (*Aeonium*) in the cracks of the cliffs, which is what grows on those faces in the Canaries.
+
 ## A new Story starts as Lisuna, 24 Dec: FIXED
 
 - Jessie, 23 Dec: "There's a bug that now when I start the game, it starts as Mateo again ... we literally have the whole first 3 days as Lisuna."
@@ -15,8 +30,8 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 
 ## Cliffs, cave mouths and falling leaves, 24 Dec: BUILT. The rest of the cave and terrain work: NOT BUILT
 
-- Jessie, 24 Dec: "finish the cave, cliff and terrain work", "photo realism not just realism". Then, the same day: "Finish what you're doing than come to and an
-  end", so the session stopped after this piece. What it had left is listed below for whoever goes on.
+- Jessie, 24 Dec: "finish the cave, cliff and terrain work", "photo realism not just realism". Then the floating plants and the failure close-ups came first,
+  so what is left of this piece is listed below for whoever goes on.
 - **Built:** `055zzzzzl-crags.js` (CRAG16: cliffs and steep hillsides are one closed rock surface), `055zzzzzk-cave-mouths.js` (MOUTH16: the lava tubes'
   mouths), `055zzzzzm-falling-leaves.js` (LITTER16). Research and how it is made: `docs/CLIFFS.md`, `docs/PLANTS.md` ("What falls").
 - **Fixed on the way:** black boxes in the hillsides (bare block faces beside leaves and trunks); trees buried by a levelled plot; rock in shade that was
@@ -34,7 +49,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   1. *Sea caves:* nearly black at midday (`scExpo112` in 054k opens to 2.3; about 3.4 and more bounce light was the plan), a flat slab over the mouth of cave 0,
      jagged dark edges where the cave meets the island, layers too even, a stretched pebble slab near mouth 2, floating stones in the river cave.
   2. *The way into the time caves:* today a white flash (`tcTick112`, 054i). Plan: the cave's own fog (`TC112.rk`, `tcFogU112`) closes until nothing is seen, the
-     other time is built inside it, and it opens again; the same in reverse, with sound. Free module name: `055zzzzzn-`.
+     other time is built inside it, and it opens again; the same in reverse, with sound. Free module name: `055zzzzzt-`.
   3. *Cuts Jessie approved on 23 Dec (docs/THE-CALLING.md), still in the game:* the random draw in `tcStart112`, the car chase and punch (054m), the coins, goods and
      standing paid for people given to the cave (`ofGift112`, 054n). In their place: people given to it come home weeks later, hungry, to your door.
   4. *Terrain:* black sand looks reddish and patterned at low sun; glare at golden hour; a hard dashed shadow line; orange crates on the landing beach and a plain

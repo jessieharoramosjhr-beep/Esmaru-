@@ -90,6 +90,31 @@ Leaves seen far off keep their real cover because each smaller copy of the sheet
 
 [G] throughout; the rates still come from the wind table below. One wind drives the leaves and the shadows they throw. A gust is three waves travelling with the wind. The trunk leans least, limbs follow a moment later, sprays swing about their own stalk, and leaves flutter fastest. Palm fronds and fern fronds also twist along the rib. Every rate is a whole number of turns in the ten minutes the shader clock runs, so nothing jumps when it starts again. With drawn motion switched off the plants hold still.
 
+## Where the foot goes (24 Dec 2026, `055zzzzzs-rooted-plants`)
+
+Jessie, 24 Dec 2026: "A lot of the plants I noticed are like floating everywhere and it just looks like wrong."
+
+**What was wrong.** Grass, flowers, wild plants and trees stood on a guess of the ground: the block heights, smoothed. The ground you see is another surface. It is rounded, eaten back at a cliff's edge and cut round the cave mouths. Measured on one island (seed 905357006), 4,267 of about 32,000 plants hung more than 15 cm in the air, some of them over the sea, and 131 of 1,421 trees stood partly over a drop.
+
+**What it does now.** When a piece of ground is built, its real surface is written down every 25 cm, read from the triangles that are drawn. Every plant passes through one function on its way to the screen, and there its foot is put on that surface.
+- A tuft or a flower sits a little deeper where the ground slopes, and does not grow on a wall, in the sea, or on ground that has not been drawn yet.
+- A tree at a brink stands back from it, by less than a metre, so its roots are in the ground.
+- A fallen trunk is laid along the same surface.
+- A tuft goes down with the ground when you dig it away.
+- Only the drawn foot moves. Where each plant grows, its name, its age and what you can gather are as before.
+
+**What it rests on** (search summaries; the pages themselves were not opened):
+- [S] On steep ground, downy oaks grow more of their side roots uphill, and those roots seem to do much of the holding ([Di Iorio and others, 2005](https://agris.fao.org/search/ar/records/65df417d63b8185d9cabc282)). Other studies find roots growing both up and down the slope, where the same species on flat ground is even all round ([Chiatante and others, 2002](https://agris.fao.org/search/en/records/65df08fe0f3e94b9e5d4369b)). The studies do not agree on which side matters more. Either way a tree is held by ground on more than one side of it, which is why none stands with its foot over a drop here.
+- [S] On cliffs, soil gathers on ledges and in cracks, and plants with stems and roots keep to those pockets ([granite cliffs, Michigan](https://mnfi.anr.msu.edu/communities/description/10706/granite-cliff); [cliffs of the Shawangunks, Keeling and O'Connell 2018](https://hawksites.newpaltz.edu/keelinge/files/2023/08/Keeling-OConnell-2018.pdf)).
+- [S] In the Canaries the bare faces belong to plants that live in fissures, such as the bejeques (*Aeonium*) ([Flora de Canarias](https://floracanaria.com/canary_islands_flora/ecosystems/vegetacion_rupicola.html); [EUNIS](https://eunis.eea.europa.eu/habitats/23120)).
+- [G] The angles used (a tuft stops at about 60 degrees, a shrub at 69), how deep a foot goes, and how far a tree steps back.
+- **Gap:** no study was found that measures how steep a slope each of these species can hold.
+- **Not built:** bejeques in the cracks of the cliffs. They are what should be growing on those faces.
+
+**Known limits.** Roof turf and roof flowers stand on the roofs, not the ground, and are left where they were.
+
+Test: `tests/rooted-plants.cjs`, on the virtual pad, measures every plant on the island against the drawn ground; pictures in `qa/rooted-plants/`.
+
 ## What falls (24 Dec 2026, `055zzzzzm-falling-leaves`)
 - In a wind the nearest pine drops old brown needles, still in threes, and a laurel drops single leaves. They ride the gust, turn, land and lie there for
   about a minute. Before, small upright boxes fell and vanished on the ground.

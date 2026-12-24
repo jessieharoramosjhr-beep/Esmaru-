@@ -118,6 +118,7 @@
 | [tests/ravine-pad.cjs](../../../tests/ravine-pad.cjs) | 2274 |
 | [tests/river-bath.cjs](../../../tests/river-bath.cjs) | 8455 |
 | [tests/river-world.cjs](../../../tests/river-world.cjs) | 7426 |
+| [tests/rooted-plants.cjs](../../../tests/rooted-plants.cjs) | 9726 |
 | [tests/round-up.cjs](../../../tests/round-up.cjs) | 4580 |
 | [tests/ship-watch.cjs](../../../tests/ship-watch.cjs) | 1588 |
 | [tests/shore-rest.cjs](../../../tests/shore-rest.cjs) | 2373 |

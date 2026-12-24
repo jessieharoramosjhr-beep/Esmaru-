@@ -138,3 +138,7 @@ character in their own way"). The Reference Art brief, the Game Bible, the Devel
 
 24 December update: a new Story starts as Lisuna. The Gameplay and Controller brief and the Development Notes open with it
 (tools/briefs/update-2026-12-24-story-start.json, applied with tools/briefs/lead_page.py).
+
+24 December update: every plant stands on the ground you see (Jessie: "A lot of the plants I noticed are like floating everywhere").
+The Reference Art brief and the Development Notes open with it (tools/briefs/update-2026-12-24f.json; docs/PLANTS.md, "Where the
+foot goes", pictures in qa/rooted-plants).

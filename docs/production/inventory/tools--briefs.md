@@ -43,3 +43,4 @@
 | [tools/briefs/update-2026-12-24c.json](../../../tools/briefs/update-2026-12-24c.json) | 7587 |
 | [tools/briefs/update-2026-12-24d.json](../../../tools/briefs/update-2026-12-24d.json) | 4406 |
 | [tools/briefs/update-2026-12-24e.json](../../../tools/briefs/update-2026-12-24e.json) | 3045 |
+| [tools/briefs/update-2026-12-24f.json](../../../tools/briefs/update-2026-12-24f.json) | 2633 |

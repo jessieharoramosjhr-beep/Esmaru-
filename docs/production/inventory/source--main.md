@@ -229,7 +229,7 @@
 | [source/main/055zzzzc-unravel.js](../../../source/main/055zzzzc-unravel.js) | 16905 |
 | [source/main/055zzzzd-trade.js](../../../source/main/055zzzzd-trade.js) | 11283 |
 | [source/main/055zzzze-autosave.js](../../../source/main/055zzzze-autosave.js) | 4592 |
-| [source/main/055zzzzf-fallen-rest.js](../../../source/main/055zzzzf-fallen-rest.js) | 6854 |
+| [source/main/055zzzzf-fallen-rest.js](../../../source/main/055zzzzf-fallen-rest.js) | 6973 |
 | [source/main/055zzzzg-lens-drawn-plants.js](../../../source/main/055zzzzg-lens-drawn-plants.js) | 3868 |
 | [source/main/055zzzzh-lisuna-hands.js](../../../source/main/055zzzzh-lisuna-hands.js) | 14221 |
 | [source/main/055zzzzi-lisuna-aftershock.js](../../../source/main/055zzzzi-lisuna-aftershock.js) | 6356 |
@@ -258,7 +258,7 @@
 | [source/main/055zzzzz3-leaf-atlas.js](../../../source/main/055zzzzz3-leaf-atlas.js) | 68153 |
 | [source/main/055zzzzz3-night-eyes.js](../../../source/main/055zzzzz3-night-eyes.js) | 15495 |
 | [source/main/055zzzzz4-cliff-climb.js](../../../source/main/055zzzzz4-cliff-climb.js) | 11099 |
-| [source/main/055zzzzz4-living-plants.js](../../../source/main/055zzzzz4-living-plants.js) | 67816 |
+| [source/main/055zzzzz4-living-plants.js](../../../source/main/055zzzzz4-living-plants.js) | 67875 |
 | [source/main/055zzzzz5-leaf-light.js](../../../source/main/055zzzzz5-leaf-light.js) | 44365 |
 | [source/main/055zzzzz6-lisuna-hurt.js](../../../source/main/055zzzzz6-lisuna-hurt.js) | 17782 |
 | [source/main/055zzzzz7-homes.js](../../../source/main/055zzzzz7-homes.js) | 11917 |
@@ -271,13 +271,14 @@
 | [source/main/055zzzzzh-bleeding.js](../../../source/main/055zzzzzh-bleeding.js) | 49934 |
 | [source/main/055zzzzzi-blood-on-things.js](../../../source/main/055zzzzzi-blood-on-things.js) | 16862 |
 | [source/main/055zzzzzj-avela.js](../../../source/main/055zzzzzj-avela.js) | 8962 |
-| [source/main/055zzzzzk-cave-mouths.js](../../../source/main/055zzzzzk-cave-mouths.js) | 22759 |
-| [source/main/055zzzzzl-crags.js](../../../source/main/055zzzzzl-crags.js) | 19358 |
+| [source/main/055zzzzzk-cave-mouths.js](../../../source/main/055zzzzzk-cave-mouths.js) | 21908 |
+| [source/main/055zzzzzl-crags.js](../../../source/main/055zzzzzl-crags.js) | 18827 |
 | [source/main/055zzzzzm-falling-leaves.js](../../../source/main/055zzzzzm-falling-leaves.js) | 5435 |
 | [source/main/055zzzzzn-shepherds-pole.js](../../../source/main/055zzzzzn-shepherds-pole.js) | 10591 |
 | [source/main/055zzzzzo-bone-blade.js](../../../source/main/055zzzzzo-bone-blade.js) | 4530 |
 | [source/main/055zzzzzp-dosed-food.js](../../../source/main/055zzzzzp-dosed-food.js) | 12862 |
 | [source/main/055zzzzzq-lisuna-kit.js](../../../source/main/055zzzzzq-lisuna-kit.js) | 5694 |
 | [source/main/055zzzzzr-her-safe-house.js](../../../source/main/055zzzzzr-her-safe-house.js) | 14109 |
+| [source/main/055zzzzzs-rooted-plants.js](../../../source/main/055zzzzzs-rooted-plants.js) | 8953 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 119781 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 120355 |
