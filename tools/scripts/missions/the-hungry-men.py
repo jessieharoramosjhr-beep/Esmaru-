@@ -19,6 +19,7 @@ M.voices = {
     'Diego': '52, the oldest of the crew, a fisherman. Warm, tired, courteous to a girl who brings him food. He is the one it is worst to kill, and the script never says so.',
     'Samuel': '46. A converso physician from Toledo. Precise, quiet, frightened in a way he will not show. He is the only man on the island trying to understand the sickness, and this is the first case he has ever had in front of him.',
     'Arkaitz': 'The wall and the watch. Few words, Basque oaths under his breath. He does not want a Keilan girl near the fire and says so without heat.',
+    'Oren': '32, of the Reed House, carrier and herder \u2014 Lisuna\u2019s own house. Low, careful, kind, and holding something down the whole time. He is the warmest man in the mission and the only one in it who has killed somebody. He never says so. When she asks how he knows what the flesh does, the answer has to be in his face and in how long he takes, not in the words: he gives her nothing, and the nothing is the answer.',
     'Nessa': '32, of the Hearth House, hide maker and keeper of secrets. She taught Lisuna to use a blade on a body. Dry, unhurried, and almost impossible to lie to. Her name comes from *silo*, to hear.',
     'Ivo': '32. The same voice as The Cliff Watch. He taught her the pole. Gentle, practical, proud of her in a way he would not say.',
     'Ralena': 'Lisuna’s mother. The same voice as her supper takes. At the breakfast she is doing something ordinary with her hands while she translates, and the sentence that matters slips out the way the hollow in the millstone did.',
@@ -50,12 +51,36 @@ ivo_hungry_01 | Ivo | Tavi nutera nala. | Hold it with both hands. | easy, low, 
 ivo_hungry_02 | Ivo | Luthe theke. Mave lotunsa nala. | Watch the ground. Keep the point behind you. | practical, patient, a little amused | He is teaching an eleven-year-old not to put the point through her own foot. | See the earth. Hold the mouth at your back. | her memory
 ''')
 
+# ---------------- the man who takes her down ----------------
+M.L('''
+oren_hungry_01 | Oren | Si nuvetan thasvatha. Ne tensitha. | You want a Pale one. I know. | flat, no judgement, not a question | He worked out what she means to do before she said it, and he does not argue. The flattest line in the mission. | You want a Pale one, I see it. I know, I see it. | he finds her on the path
+oren_hungry_02 | Oren | Nuvetanli humeiki ma henetha. Humenki henetha. | They don't hide at night. They hide in the dark. | low, correcting her, almost gentle | Two different words. The Pale are not a night thing, they are an underground thing, and she has it wrong. | The Pale do not hide at night, I see it. They hide in the dark, I see it. | before they go down
+oren_hungry_03 | Oren | Neki lotunsa nala. Luthe theke. Ma lenu. | Stay at my back. Watch the ground. Don't talk. | quiet, practised, a man who has done this many times | The practice in it is the thing to hear. Nobody learns a cave this well by accident. | Hold at my back. See the earth. Do not speak. | going in
+oren_hungry_04 | Oren | Ko luthe nehus aatha. | That floor is bad. | immediate, no explanation | He does not point. He knows it the way you know your own stairs. | That earth is bad, I see it. | leading her down
+oren_hungry_05 | Oren | Tavu. | Wait. | breathed, barely a word, an arm across her | He heard them first. | Wait. | the pack
+oren_hungry_06 | Oren | Nuvetanli. Veken! | Pale ones. Fight! | the only time he raises his voice in the whole mission | Let it crack. He is not a fighter and he knows what is coming. | The Pale. Fight. | the pack
+oren_hungry_10 | Oren | Keroli aatha. Nuvetanli ma aatha. | They're ancestors. They aren't Pale ones. | quiet, correcting her, and it costs him | The worst sentence in the mission and the one that explains everything else. He is not warning her about monsters. He is telling her whose house she is about to walk into. | They are ancestors, I see it. They are not the Pale, I see it. | at the mouth of the cave
+oren_hungry_11 | Oren | Vastan hokatha. Taloli lutheki ma aikosen. | This is the Keeping. Nobody comes down here. | flat, and he is already going down as he says it | He says the rule out loud and breaks it in the same breath, without comment. Do not point at the irony; he has stopped hearing it. | The Keeping carries, I see it. People do not come into the earth, I was told. | going in
+oren_hungry_12 | Oren | Ainul theke. Ta aikonka. | Watch its eyes. It's coming. | low, fast, instructing | **The player's first lesson in Pale combat.** Nothing in his voice is excited. It is a man telling you where to stand. | See the eye. He will come. | the pack
+oren_hungry_13 | Oren | Aansa ma veken! Tavi veken! | Don't fight alone! Fight as two! | shouted across the chamber, over the noise | The second lesson: a Pale is fought by two people or not at all. This is also the only time either of them sounds frightened. | Do not fight alone. Fight two. | the pack
+oren_hungry_14 | Oren | Aho kesa. Mave ma kesa. | Cut the bone. Don't cut the mouth. | hard, practical, between breaths | The third lesson, and the one that gives him away. Nobody knows this. | Cut the bone. Do not cut the mouth. | the pack
+oren_hungry_07 | Oren | Kune musen aatha. Talo ko moliltha. Ta hentilka. | The flesh is foul. A man ate it. He died. | after the fight, quiet, winded, not looking at her | Said while he cleans his hands on his coat. He gives her the thing she came for and takes no pleasure in it. | The meat is foul, I see it. A person ate that, I saw it. He died, I worked it out. | the aftermath
+oren_hungry_08 | Oren | Ne ma lenonka. | I'm not going to tell you. | a long wait first, then quiet, and final | **The line the mission turns on.** She has asked how he knows. Let the silence run long enough to be uncomfortable, four or five seconds of nothing, and then this, flat, with no anger in it. He is not refusing to protect himself. He is ashamed. Do not let him sound defensive and do not let him sound hard. | I will not speak. | she asked how he knows
+oren_hungry_09 | Oren | Huseki ma lenu. Inuki ma lenu. | Don't tell anyone. Don't tell your mother. | almost a request, almost nothing | The last thing he says to her underground. | Do not speak to all. Do not speak to mother. | on the way out
+lisuna_hungry_q1 | Lisuna | Si hensi tensine? | How do you know that? | quiet, not accusing, already sorry she asked | She asks it the way you ask something you have half worked out. | Why do you know? | after the flesh
+''')
+
 # ---------------- the caves ----------------
 M.L('''
 lisuna_hungry_t1 | Lisuna | Ta huse molonka. | They would eat anything. | a quiet thought, working it out, cold | This is the moment the mission exists. No excitement in it at all. | They will eat all. | thought, on the path home
 lisuna_hungry_t2 | Lisuna | Ko talo aailtha. | That was a person. | a quiet thought, flat, refusing to feel it | She says it to herself as a fact so that it stops being one. | That was a person, I saw it. | thought, over the body
 lisuna_hungry_t3 | Lisuna | Ne kune hokiltha. Ne ko ma thekiltha. | I carried it down. I didn’t look at it. | a quiet thought, tight | Two short sentences and no air between them. | I carried the meat. I did not see it. | thought, the climb out
 lisuna_hungry_t4 | Lisuna | Ne sulo nomiltha. | I gave him a lie. | a quiet thought, after it is done | *Sulo* is a lie. She gave it the way you give food. | I gave a lie. | thought, after the bowl
+''', optional=True)
+M.L('''
+lisuna_hungry_t6 | Lisuna | Ne kero thunsiltha. | I killed an ancestor. | a quiet thought, afterwards, with nothing in it | Not horror. The flat voice of someone who will feel it later. | I killed an ancestor, I saw it. | thought, after the fight
+lisuna_hungry_t7 | Lisuna | Ta ko nehus tensitha. Ne ko tavu tensitha. | He has done this before. So have I now. | a quiet thought | She understands him for one second and does not want to. | He knows that badly, I see it. I know that now, I see it. | thought, after the fight
+lisuna_hungry_t5 | Lisuna | Ta talo thunsilka. Ne ko tensitha. Ne ne ma tensitha. | He has killed somebody. I know that much. I don't know who. | a quiet thought, flat, no fear in it | The player learns exactly what she learns and no more. Nobody ever finds out who, here or anywhere else. | He killed a person, I worked it out. I know that, I see it. I do not know who, I see it. | thought, climbing out
 ''', optional=True)
 M.optional_title = 'her thoughts in the caves and after'
 M.optional_note = 'Lisuna, inside her own head, as in the opening film. These are text on the screen unless you want to hear them.'
@@ -98,17 +123,49 @@ M.say('ralena_hungry_02')
 M.h2('Player action: say where she heard it')
 M.p('She can tell her mother where she was, or say nothing. Telling is the honest answer and it costs her: Ralena knows she has been near them.')
 M.say('ralena_hungry_03')
-M.h('Down into the caves')
-M.p('[G] The way down is the pole’s (POLE16): the drop into the barranco that has no path, ridden down the shaft. Her bone knife is the blade (BONE16). What she finds is not a fight she picked — a feral one lies in a shaft of morning sun at a skylight, where the daylight has already done the killing, which is the engine’s own rule. A player who wants the fight can have it, and most will lose it; a bite here starts her own course (PALEBITE16) and she hides it, as she hides the other one.')
-M.shot('C02b / The lip', 'Her hands on the shaft at the edge of the barranco, the drop out of focus below. One beat before she steps off.')
+M.h('He finds her on the path')
+M.p('[S Jessie, 24 Dec] One of the men tells her about the caves, takes her there, and goes in with her. He is **Oren Clay, 32**, of the Reed House — her own house. The cast file already made him this man: what he carries is *“what was really inside the coat at the church”*, his one goal is *“never have to say aloud what the coat held”*, his manner is written down as guarded, and he keeps Oswin fed from his own arm. He knows what the flesh does because he has done something, and the mission never says what. **His shame is the whole of the information: he has killed before, and you do not learn who.** Not here, not in another mission, not ever.')
+M.shot('C02b / On the goat path', 'Two-shot, morning, the goats behind them. He is carrying and does not put anything down for this conversation.')
+M.say('oren_hungry_01')
+M.d('She does not deny it. He does not ask her to.')
+M.say('oren_hungry_02')
+M.h2('What going down means')
+M.p('[S Jessie, 24 Dec] “Them being down there is very frowned upon because that is their ancestors.” The caves are where the island’s dead are, and the Pale sheltering in them *are* the ancestors — the ones who came home unnamed and uncalled (docs/CAVES.md, and the cave spine: the cave gives everyone back, and someone who loves you has to call you home by your true name). Going down is not dangerous-brave. It is a trespass, and the game should let the player feel that before a single blow is struck. Nobody in the village would do this. Two people are about to.')
+M.shot('C03 / The mouth', 'Low and wide at the entrance, the dark taking the bottom third of the frame. Hold on it a beat too long.')
+M.say('oren_hungry_10')
+M.say('oren_hungry_11')
+M.d('He goes in first. She follows him, and from here until they come out she is following, not leading.')
+M.h('Following him down')
+M.p('[S Jessie, 24 Dec] “You follow him, he knows the whole cave system or at least a lot of it.” He never hesitates, never looks for a landmark and never explains how he knows — and the player is meant to notice all three. The tubes are three stacked levels joined where a floor gave way (docs/CAVES.md §1), so following him is real navigation and not a corridor. **Her pole is how she gets down the drops** (POLE16) and his hand is how she gets up them.')
+M.say('oren_hungry_03')
+M.d('At the first drop he goes down hand over hand. She plants the pole and rides it, and Ivo is in her head while she does it.')
 M.say('ivo_hungry_01', 'ivo_hungry_02')
-M.d('She steps off, and the pole takes her weight the way he said it would.')
-M.shot('C03 / The shaft of light', 'Wide and still, the jameo’s light falling into the dark, the shape in it. Hold. No score.')
 M.say('nessa_hungry_01')
-M.d('She crouches. The knife goes in the way she was taught, and the meat is grey and cold and does not bleed the way meat should (COOK16’s own line).')
+M.say('oren_hungry_04')
+M.shot('C04 / The shaft of light', 'A jameo’s daylight falling into the dark ahead of them. The only clean light in the sequence, and nothing is in it.')
+M.h('The pack')
+M.p('[S Jessie, 24 Dec] “They encounter a pack of feral pale ones and have to fight.” **This is the player’s introduction to real Pale combat** — not a scripted scare and not a single starving one lying in the sun. A pack, in the dark, in a space with three exits.')
+M.p('[S Jessie, 24 Dec] “It\u2019ll be different because Lisuna and the man have experience fighting them.” So the lesson is taught by two people who are already good at it. Oren calls the three rules across the chamber while they are being used — watch the eyes, never alone, go for the bone — and every one of them is a thing he should have no way of knowing. **The tutorial is the evidence.** Lisuna is competent too: Ivo taught her, her pole has the longest reach in the game, and her bone knife is for what comes after. Neither of them is frightened of the fighting. They are frightened of where they are.')
+M.say('oren_hungry_05')
+M.say('oren_hungry_06')
+M.say('oren_hungry_12', 'oren_hungry_13', 'oren_hungry_14')
+M.d('It ends badly for the pack and not well for either of them. Nobody says anything for a while.')
+M.say('lisuna_hungry_t6')
+M.h('What the flesh does, and how he knows')
+M.shot('C05 / After', 'Close. His hands, the coat, the cleaning. Her, waiting. Neither of them in the same frame until the last shot of the scene.')
+M.say('oren_hungry_07')
+M.d('She takes the meat the way Nessa taught her. The flesh is grey and cold and does not bleed the way meat should (COOK16’s own line).')
 M.say('lisuna_hungry_t2')
-M.d('From somewhere further in, a voice that is not hers and not Castilian says one sentence and stops. The game does not show who. (The Quiet Hearth’s own line, docs/CAVE-DIALOGUE.md: *Ne molilruu.* “I have eaten.”)')
+M.d('Then she asks him, and she already half knows.')
+M.say('lisuna_hungry_q1')
+M.p('**Hold here.** Four or five seconds of nothing: he looks at his hands, at the coat, at the passage, anywhere but at her. There is no music, no cutaway and no prompt on screen. The player should start to feel they have done something rude. Then:')
+M.say('oren_hungry_08')
+M.say('lisuna_hungry_t5')
+M.say('lisuna_hungry_t7')
+M.h('Out')
 M.say('lisuna_hungry_t3')
+M.say('oren_hungry_09')
+M.p('[G] He never brings it up again, in this mission or any other, and no later scene answers it. If the player goes looking — the church, the coat, the tally, Kellan\u2019s two counts — they find people who will not say. That is the intended end of the thread: **the shame is the information, and the name is not.**')
 M.h('Three doors')
 M.p('[S Jessie, 24 Dec] “I want lisuna to have multiple routes of poisoning and depending on where she chooses will decide on which crew member gets infected.” Each door reaches a different man’s mouth, and only one man ever swallows it (DOSE16: the first mouthful takes all of it and the thing is clean afterwards).')
 M.h2('A. The jug on the spring path')
@@ -148,7 +205,10 @@ M.experience = 'She overhears that the men are starving, and the game never once
 M.beats = [
     ['H01', 'Two men complaining about food, half heard, in a language she does not have.', 'Shadow them; crouch; being seen fails it.'],
     ['H02', 'Her mother hands her the sentence without knowing it.', 'Tell her where she was, or say nothing.'],
-    ['H03', 'The caves: the pole down, the knife, the thing in the light.', 'Go or not. Fight one, or take the one the sun killed.'],
+    ['H03', 'Oren finds her on the goat path and says he knows where.', 'Go with him, or go on alone and find nothing.'],
+    ['H03b', 'Down, following a man who never once hesitates, into their ancestors.', 'Keep up. The pole takes the drops; his hand takes the climbs.'],
+    ['H03c', 'A pack in the dark: the first real Pale fight, with someone who knows how.', 'Fight it two-handed. Watch the eyes, never alone, go for the bone.'],
+    ['H03d', 'The flesh, and the question she should not ask.', 'Ask him how he knows, or let it go. Asking costs; not asking costs more later.'],
     ['H04', 'Three ways in, each reaching a different man.', 'The jug, the bowl, or the pot at night.'],
     ['H05', 'A fever in the camp for days, a death, and a rising.', 'None. It happens whether she watches or not.'],
     ['H06', 'The camp comes up the slope for somebody.', 'As Mateo: everything Four Men already offers, minus the truth.']]
@@ -156,17 +216,25 @@ M.remembers = [
     ['which door she used', 'Which man took it, and so which of the crew’s threads closes.'],
     ['whether she was seen', 'Caught: the mission fails and retries. Not caught: the village is blamed.'],
     ['the knife unwashed', 'Nessa knows. She says nothing, and keeps it.'],
+    ['whether she asked him how he knows', 'Asked: he closes, and he is colder with her for the rest of the act. Not asked: he offers it himself, much later, and still does not say who.'],
+    ['that she killed an ancestor', 'Her own ledger, and the first thing the island would hold against her if it knew.'],
     ['a bite taken in the caves', 'Her own course starts, hidden, with no cure but a bearer eaten alive.'],
     ['the kill, in her own ledger', 'Her first Castilian deaths: the unraveling’s real start (Humen), plus a betrayal she did not intend.']]
 M.true = [
     'One mouthful, one man. ||However much she makes, only the first person to swallow it takes the sickness. The mission is not a massacre and must never read as one.',
     'Turning is dying. ||Nobody changes while they are alive. He sickens, he dies, and then he comes home hungry.',
     'Cooking it properly ruins it. ||Through the fire the sickness burns out and the flesh heals instead. “Not fully” is the whole instruction.',
+    'Going down there is a trespass, not an adventure. ||[S Jessie, 24 Dec] \u201cThem being down there is very frowned upon because that is their ancestors.\u201d The feral Pale in the caves are the island\u2019s own dead, come home unnamed and uncalled. Nobody in the village would go down. The scene has to feel wrong before a blow is struck, and killing one has to feel like what it is.',
+    'This is the player\u2019s first real Pale fight, and it is taught by two people who are good at it. ||[S Jessie, 24 Dec] \u201cIt will be different because Lisuna and the man have experience fighting them.\u201d Oren calls the three rules while they are being used \u2014 watch the eyes, never alone, go for the bone \u2014 and every one is a thing he should have no way of knowing. The tutorial is the evidence.',
+    'Mateo\u2019s version of the same fight is harder, because he has never done it. ||[S Jessie, 24 Dec] \u201cMateo should have difficulty in his mission, it should be harder to show that he\u2019s never done it before.\u201d Same enemy, two difficulty profiles, and the difficulty is the characterisation: she is fluent and he is not. The player meets the Pale competent and then has to meet them clumsy.',
+    'His shame is the information. The name is not. ||He has killed somebody. Nothing in this mission or any other says who, and no later scene answers it.',
     'The intel she picks up is the aim. ||[S Jessie, 24 Dec] Each door has one thing to learn — who drinks first, who eats first, who is first at the pot — and only watching buys it. Without it the roster decides and she kills a man she did not choose. This is what makes the three days of shadowing worth playing.',
     'Nobody tells her it is a good idea. ||Not her mother, not the game, not a marker. The only encouragement in the mission is a hungry man laughing about his boot.',
     'Diego is the worst one to choose, and the script never says so. ||He came here to find his father, who is one of the six men abandoned fifty years ago — which is to say, one of the Pale. The player works that out later or never.']
 M.how = ['“Free” means the player moves on by hand, so length does not matter.',
          'The crew’s path lines are half heard and play while they walk, so keep them under two seconds each.',
+         'Oren\u2019s three fight lines are shouted across a chamber over noise; the rest of him is quiet and close. Record the two sets apart.',
+         'The silence before `oren_hungry_08` is four or five seconds and must not be filled. Leave the handle on the take so it can be cut to length.',
          '`crew_hungry_01` is used twice: once the night he dies, and once when he gets up. Record it once.']
 M.keilan_notes = [
     'Every Keilan line here needs Jessie and `node tools/keilan/check.cjs` before recording. Three of them are already in the game: Ralena’s “Si tale thethel aailka. Hensi? Neki elve.” and Ivo’s “Tavi nutera nala.” are existing takes, and the cave’s own sentence comes from docs/CAVE-DIALOGUE.md.',

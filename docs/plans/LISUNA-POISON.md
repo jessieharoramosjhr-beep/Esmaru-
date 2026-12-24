@@ -69,6 +69,66 @@ she aimed at. The plan holds or falls apart, which is the same grammar as the Da
 - Intel for one door buys nothing at another: each wants its own watching. That is what makes the three days before the
   act worth playing, and it means a player who rushes it kills somebody they did not choose.
 
+## 3b. The man who takes her down [S Jessie, 24 Dec 2026]
+
+> "I also want one of the men to tell her about the caves, take her there and go in with her, he's the one that tells
+> lisuna what the flesh could [do], she asks him how he knows and he looks ashamed and embarrassed."
+> "And in the mission you follow him, he knows the whole cave system or at least a lot of it, then they encounter a
+> pack of feral pale ones and have to fight."
+> "Essentially his shame should tell you he has killed before, you just don't know who."
+> "Them being down there is very frowned upon because that is their ancestors."
+> "It'll be different because Lisuna and the man have experience fighting them."
+
+**He is Oren Clay, 32, of the Reed House** — Lisuna's own house. Not invented: `cast.json` already built this man. What
+he carries is *"what was really inside the coat at the church"*; his one personal goal is *"Never have to say aloud what
+the coat held"*; his `gestureStyle` is **guarded**; his boundary is *"He will not carry a body for a settler"*; and
+`docs/CINEMATIC-EMOTION.md` has **"Oren keeps Oswin fed from his own arm"** and *"I kept it dry, Osi. Every night."*
+A man who has been feeding a Pale one he loves knows what the flesh does, and knows the caves, because of where he has
+had to go. The question "how do you know the tunnels?" and the question "how do you know what the flesh does?" have the
+same answer, and he will not give it.
+
+- **The shame is the information; the name is not.** He has killed somebody. Nothing here or anywhere else says who, and
+  no later scene answers it. If the player goes digging — the church, the coat, Kellan's two counts — they find people
+  who will not say. That is the intended end of the thread.
+- **It plays in performance, not in words.** She asks; he looks at his hands, at the coat, anywhere but at her, for four
+  or five seconds with no music and no prompt; then *"I'm not going to tell you."* Flat, not defensive, not hard.
+- **A caution for Jessie:** this reading commits the coat at the church to having held meat. If she already has another
+  answer for the coat, the guide can move to **Soren Moss, 86** — whose sheet literally says he carries *"the inland
+  paths and the hollow where the Pale shelter"* — though at 86 he cannot fight the pack, or to **Bram Vale, 50**, the
+  roadman who knows the way across the island. Oren is much the best of the three and the only one the shame fits.
+
+### Going down is a trespass
+
+The caves hold the island's dead, and the feral Pale sheltering in them **are the ancestors** — the ones who came home
+unnamed and uncalled (`docs/CAVES.md`; the cave spine: the cave gives everyone back, and someone who loves you must call
+you home by your true name). Keilan has the words for exactly this: `kero`, ancestor; `vastan`, the Keeping, the duties
+between the living, the dead and the land; `aanve`, a broken Keeping, a debt to the dead. Nobody in the village would go
+down there. The scene must feel wrong before a blow is struck, and killing one must land as what it is.
+
+### The pack: the player's first real Pale combat
+
+Not a scripted scare and not one starving Pale asleep in a shaft of sun — a pack, in the dark, in a chamber with three
+ways out. **The lesson is taught by two people who are already good at it.** Oren calls the three rules across the
+chamber while they are being used, and every one of them is a thing he should have no way of knowing:
+
+| Rule | Keilan | Why it damns him |
+|---|---|---|
+| Watch the eyes | *Ainul theke. Ta aikonka.* | Knowing which way a feral one breaks takes practice |
+| Never alone | *Aansa ma veken! Tavi veken!* | He knows the number, which means he has been outnumbered |
+| Go for the bone | *Aho kesa. Mave ma kesa.* | Nobody is taught this. Somebody learned it |
+
+**The tutorial is the evidence.** Lisuna is competent too — Ivo taught her, the pole has the longest reach in the game,
+the bone knife is for afterwards. Neither of them is frightened of the fighting. They are frightened of where they are.
+
+### Mateo's version is harder [S Jessie, 24 Dec]
+
+> "Mateo should have difficulty in his mission it should be harder to show that he's never done it before."
+
+Same enemy, two difficulty profiles, and **the difficulty is the characterisation**. Lisuna's cave fight reads as fluent
+and awful; Mateo's first Pale reads as clumsy and much worse — slower recovery, a shorter reach, no second pair of hands
+calling the rules, and no idea which way it will break. The player meets the Pale competent and then has to meet them
+incompetent. This is a rule for Mateo's missions generally, not only this one; see `docs/MATEO.md`.
+
 ## 4. What killing each man costs the story
 
 Jessie: *"Only Mateo"* is unkillable. Everyone else on the crew can die here, and some of them take a whole branch of the
