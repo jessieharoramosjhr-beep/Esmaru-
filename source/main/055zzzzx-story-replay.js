@@ -25,13 +25,20 @@
      reached it (its checkpoint, or the supper when the act starts); a replay opens nothing. A locked one shows no name
      (no spoilers, as RDR2 and GTA V list only what you have played). Stories played before the lock: read once from
      the player's own slots (each slot's leg; a finished act opens them all).
+   - Jessie, 23 Dec: "yes all story missions". The first encounter's walks after the fight are listed (its own resumes),
+     and Mateo's chapter, A Place at the Fire (052 HH.chapter19): his steps run in the open world, driven by its state,
+     so each replays from a copy of the player's own world, kept (gzipped, in its own IndexedDB database) at the first
+     save of their slot in that step. The copy loads into the seventh slot and the game continues it; Mission complete
+     once his chapter moves past the step; his pause there swaps the saves for Start the mission again and Leave.
    Hooks: lisunaOpening.poll (made an accessor so the act's poll is wrapped), HH.firstNight.play, HH.islandNight.begin
    (scene, close), HH.shore18.nightSave, settingsScreen, writeSave, firstEmpty (answers 7 only while a replay starts:
-   startCampaign70 and 005's startGame gate after 009's resize reload both ask it), and 055zzzb's skipLeg.
-   Save: localStorage hh_story16 {slot:{leg,n}} (small), hh_story16_played {missionId:1}; slotKey(n)+'_cp16' and slotKey(7)+'_start16' (IndexedDB through
-   store.js). sessionStorage story16 {go|run, from:{slot,last}}. No field is added to the world save.
+   startCampaign70 and 005's startGame gate after 009's resize reload both ask it), 055zzzb's skipLeg, and openPause
+   (his pause in a replay). Reads HH.chapter19.stage() at each save of the player's own slot.
+   Save: localStorage hh_story16 {slot:{leg,n}} (small), hh_story16_played {missionId:1}, hh_story16_snaps {missionId:time};
+   slotKey(n)+'_cp16' and slotKey(7)+'_start16' (IndexedDB through store.js); his kept steps in IndexedDB esmaru-story16
+   (store snap, read only when one starts: store.js would load hh_save* copies into memory at every boot). sessionStorage story16 {go|run, from:{slot,last}}. No field is added to the world save.
    Frame rules: one array read per act frame (PAD.prev[9], filled by the act's own poll). Nothing else runs per frame
-   unless the pause is open, and then the act is frozen.
+   unless the pause is open, and then the act is frozen. During one of his replays, a 1 s timer reads his step.
    ===================================================================================================================== */
 HH.story16=(()=>{
   const REPLAY=7,IX='hh_story16',SS='story16';
@@ -63,9 +70,23 @@ HH.story16=(()=>{
     // for the fight's outcome: she has the knife, the bone stayed where it was, one wound.
     ['The Third Night',[['homeward','Return to Ralena',MEET],['escape','Leave the village unseen',MEET]]]
   ];
+  // Mateo's chapter after her act, A Place at the Fire (052 HH.chapter19, codex): its steps in order, named by its own
+  // goals. Each replays from a copy of the player's own world, kept when their story reached that step (below).
+  const STEPS=['lookout','cargo','camp','water','words','ask','repair','agreement','build','inspect','arrival','meal','watch','night','report','neighbours'];
+  const STEP_NAMES={lookout:'Check the tracks above the canoe',cargo:'Bring the supplies ashore',camp:'Make a dry beginning',
+    water:'Find drinking water',words:'Find a way to understand',ask:'Ask whose ground this is',repair:'Mend a home before promising another',
+    agreement:'Agree what building will change',build:'Build the promised home',inspect:'Walk the entrance and water route',
+    arrival:'Let the household arrive',meal:'Put food behind the promise',watch:'Decide whose doors stay lit',
+    night:'Keep the first household through the night',report:'Hear what the first night changed'};
+  CHAPTERS.push(['A Place at the Fire',STEPS.filter(k=>STEP_NAMES[k]).map(k=>['m19_'+k,STEP_NAMES[k]]),'Mateo']);
+  // Two Steps Out (055zzzzq, the other session's): her night at the goat cliffs, on the route where the family holds the
+  // sisters. It begins from the who-wakes question (055zzzzo), so it is kept the same way as his steps.
+  CHAPTERS.push(['The Goat Cliffs',[['steps16','Two Steps Out']],'Lisuna']);
   const MISSIONS=[];
-  for(const [chapter,list] of CHAPTERS)for(const [id,name,story,also] of list)
-    MISSIONS.push({id,name,chapter,leg:id==='supper'?null:id,story:story||null,also:also||[]});
+  // A chapter with a third entry (who) is replayed from a kept copy; the first ones are staged on a new island.
+  for(const [chapter,list,who] of CHAPTERS)for(const [id,name,story,also] of list)
+    MISSIONS.push(who?{id,name,chapter,who,kept:true,step:id.startsWith('m19_')?id.slice(4):null,leg:undefined,story:null,also:[]}   // leg undefined: byLeg never finds it
+      :{id,name,chapter,who:'Lisuna',leg:id==='supper'?null:id,story:story||null,also:also||[]});
   const byId=id=>MISSIONS.find(m=>m.id===id)||null;
   const byLeg=leg=>MISSIONS.find(m=>m.leg===(leg||null)||m.also.includes(leg))||null;
   // A skip ends the walk where it would end, so the leg's own arrival code runs. Only legs whose arrival is their ending:
@@ -93,14 +114,14 @@ HH.story16=(()=>{
   // Stories played before the lock: each of the player's own slots, read once. A slot in her act opens every mission
   // up to its leg (in list order, so a branch it never took may open too); a slot whose act is over opens them all.
   function earlier(){
-    const a={},upTo=leg=>{const m=byLeg(leg);if(!m)return;for(const x of MISSIONS){a[x.id]=1;if(x===m)break}};
+    const a={},LIS=MISSIONS.filter(x=>x.who==='Lisuna'),upTo=leg=>{const m=byLeg(leg);if(!m)return;for(const x of LIS){a[x.id]=1;if(x===m)break}};
     try{
       for(let n=1;n<=SLOTS;n++){
         const s=ls.get(slotKey(n));if(!s||s.indexOf('"lisuna"')<0)continue;
         let d=null;try{d=JSON.parse(s)}catch(_){continue}
         const L=d&&d.shore18&&d.shore18.lisuna;
         if(!L||typeof L!=='object')continue;
-        if(L.pending)upTo(L.leg||null);else for(const x of MISSIONS)a[x.id]=1;
+        if(L.pending)upTo(L.leg||null);else for(const x of LIS)a[x.id]=1;
       }
       const ix=index();for(const k in ix)if(+k!==REPLAY&&ix[k])upTo(ix[k].leg||null);
     }catch(e){note(e)}
@@ -121,6 +142,7 @@ HH.story16=(()=>{
       if(hold)return true;
       const r=w.apply(this,arguments);
       if(curSlot===REPLAY)restoreLast(state()?.from);   // writeSave sets hh_last to the slot: never leave it at 7
+      else try{keep(arguments[0])}catch(e){note(e)}
       return r;
   }; }
   // A new Story takes the first empty slot, twice when the island is resized: in startCampaign70, and again after the
@@ -137,6 +159,63 @@ HH.story16=(()=>{
       try{const a=JSON.parse(ls.get(K)||'null');if(a&&Object.hasOwn(a,REPLAY)){delete a[REPLAY];ls.set(K,JSON.stringify(a))}}catch(_){}
     }
     const ix=index();if(ix[REPLAY]){delete ix[REPLAY];setIndex(ix)}
+  }
+  // ---------- kept missions: a copy of the player's world when their own story reaches the start ----------
+  // His chapter runs in the open world, driven by its state (052 stage()), so a step cannot be staged on a new island the
+  // way her legs are. Instead the first save of the player's own slot in a new step (the world saves every 25 s, 007
+  // bgSave, and at the chapter's own beats) is kept, gzipped, in its own IndexedDB database. It is read only when that
+  // mission starts: store.js loads every hh_save* key into memory at boot, and fifteen copies of a world would weigh on a
+  // phone. A later story reaching the step again replaces its copy; a reload in the middle of a step does not (the last
+  // step seen in each slot is kept in hh_story16_seen). Two Steps Out is kept at the save 055zzzzo makes as her night
+  // begins, which opens on her at its first leg.
+  const SN='hh_story16_snaps',SEEN='hh_story16_seen',SDB='esmaru-story16',SOS='snap';
+  const snaps=()=>{try{const a=JSON.parse(ls.get(SN)||'{}');return a&&typeof a==='object'?a:{}}catch(_){return{}}};
+  const gz=typeof CompressionStream==='function'&&typeof DecompressionStream==='function';
+  let sdb=null,keeping=0;
+  function snapDb(){
+    return sdb||(sdb=new Promise((res,rej)=>{
+      const r=indexedDB.open(SDB,1);
+      r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(SOS))r.result.createObjectStore(SOS,{keyPath:'id'})};
+      r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('story16 snapshots blocked'));
+    }).catch(e=>{sdb=null;throw e}));
+  }
+  async function snapPut(id,json){
+    const rec={id,t:Date.now(),n:json.length};
+    if(gz)rec.z=await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();else rec.s=json;
+    const db=await snapDb(),t=db.transaction(SOS,'readwrite');t.objectStore(SOS).put(rec);
+    await new Promise((res,rej)=>{t.oncomplete=res;t.onerror=t.onabort=()=>rej(t.error)});
+  }
+  async function snapGet(id){
+    const db=await snapDb(),t=db.transaction(SOS,'readonly');
+    const r=await new Promise((res,rej)=>{const q=t.objectStore(SOS).get(id);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+    if(!r)return null;if(typeof r.s==='string')return r.s;
+    return r.z?await new Response(new Blob([r.z]).stream().pipeThrough(new DecompressionStream('gzip'))).text():null;
+  }
+  // The last step (and night leg) seen in each slot's saves: a new one is a fresh start, the same one is the middle.
+  function seen(k,v){
+    let a={};try{a=JSON.parse(ls.get(SEEN)||'{}')||{}}catch(_){}
+    const n=String(curSlot),o=a[n]||(a[n]={}),was=o[k];
+    if(was!==v){o[k]=v;ls.set(SEEN,JSON.stringify(a))}
+    return was;
+  }
+  function keep(json){
+    if(typeof json!=='string'||replay())return;
+    try{
+      const L=CAMP70.wakes16?.live,leg=L&&L.leg||'',first=HH.twoSteps16?.first;
+      if(first){const was=seen('night',leg);if(leg===first)keepOne(byId('steps16'),json,was!==leg)}
+    }catch(e){note(e)}
+    if(act)return;                                  // her act (first or later days): his chapter stands still
+    let s='idle';
+    try{const L=HH.shore18?.state?.()?.lisuna;if(L&&L.pending)return;s=HH.chapter19?.stage?.()||'idle'}catch(_){return}
+    const m=byId('m19_'+s);
+    const was=seen('m19',s);
+    if(m)keepOne(m,json,was!==s);
+  }
+  function keepOne(m,json,fresh){
+    if(!m)return;
+    if(!fresh&&snaps()[m.id]){if(!played(m.id))mark(m.id);return}   // later saves in the same step keep its start
+    keeping++;
+    snapPut(m.id,json).then(()=>{const a=snaps();a[m.id]=Date.now();ls.set(SN,JSON.stringify(a));mark(m.id)},note).finally(()=>keeping--);
   }
   // ---------- checkpoints: a copy of the save made at the start of each leg ----------
   let act=null,isl=null,cur={leg:null,done:false};
@@ -317,7 +396,7 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
     open='done';
   }
   function wait(text){
-    if(!act)return;
+    if(!act){try{inMenu=true;showScreen('<div class="panel"><h2>'+esc(text)+'</h2></div>',onTitle())}catch(_){}return}
     if(open==='screen'){hideScreen();putBack()}
     show('wait16',`<div class="card"><h2>${esc(text)}</h2></div>`);open='wait';
   }
@@ -369,7 +448,7 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
     wait('Starting the mission again…');hold=true;
     if(!m||!s){setState(m?{go:m.id,from:st?.from}:null);wipe();restoreLast(st?.from);return reloadInto(null)}
     ls.set(slotKey(REPLAY),s);ls.set(cpKey(REPLAY),s);
-    const ix=index();ix[REPLAY]={leg:m.leg,n:0};setIndex(ix);
+    const ix=index();ix[REPLAY]={leg:m.leg??null,n:0};setIndex(ix);
     await reloadInto(REPLAY);
   }
   // Settings inside her act: the one Settings screen, lifted into her act's dialog (the top layer) and back.
@@ -460,9 +539,9 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
   function storyScreen(back){
     const run=replay()?state()?.run:null;
     let h='<div class="panel wide story16"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Story</h2><button class="btn sm" data-a="back">Back</button></div>'+
-      '<p class="sub">Lisuna’s chapters and missions. A mission opens here once you have played it in your own story. A replay runs on its own island: your story and your saves stay exactly as they are.</p>';
-    for(const [title,list] of CHAPTERS){
-      h+='<h3>'+esc(title)+'</h3>';
+      '<p class="sub">Lisuna’s and Mateo’s chapters and missions. A mission opens here once you have played it in your own story. A replay runs on its own island (Mateo’s on a copy of your world from when you reached it): your story and your saves stay exactly as they are.</p>';
+    for(const [title,list,who] of CHAPTERS){
+      h+='<h3>'+esc(title)+(who&&who!=='Lisuna'?' <small style="font-weight:normal;opacity:.75">· '+esc(who)+'</small>':'')+'</h3>';
       for(const [id,name] of list)h+=played(id)||run===id
         ?'<button class="btn" data-m16="'+id+'">'+esc(name)+(run===id?'<small>Replaying now</small>':'')+'</button>'
         :'<button class="btn" disabled data-lock16="'+id+'" style="color:#8f877c;background:transparent;border-style:dashed;cursor:default">Locked<small>Play it in your own story first</small></button>';
@@ -479,8 +558,9 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
   function ask(m,back){
     if(!m||!(played(m.id)||(replay()&&state()?.run===m.id)))return back();
     const saved=!onTitle()&&!replay();
-    showScreen(`<div class="panel story16"><h2>${esc(m.name)}</h2><p class="sub">${esc(m.chapter)} · Lisuna</p>
-<p>The mission starts on an island made for the replay. Nothing you do there reaches your own story.${saved?' Your game is saved first.':''}</p>
+    const where=m.kept?'The mission starts from a copy of your world, kept when your own story reached it.':'The mission starts on an island made for the replay.';
+    showScreen(`<div class="panel story16"><h2>${esc(m.name)}</h2><p class="sub">${esc(m.chapter)} · ${esc(m.who)}</p>
+<p>${where} Nothing you do there reaches your own story.${saved?' Your game is saved first.':''}</p>
 <button class="btn pri" data-a="play16">Play the mission</button><button class="btn" data-a="back">Back</button></div>`,onTitle());
     scr.oninput=null;
     scr.onclick=e=>{
@@ -494,6 +574,7 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
     if(busy)return;busy=true;
     const st=state(),title=onTitle()&&!act;
     const from=replay()&&st?.from?st.from:{slot:title?null:curSlot,last:ls.get('hh_last')};
+    if(m.kept)return fromCopy(m,from,title);
     setState({go:m.id,from});
     if(title)return launch();
     try{if(!replay()){if(act)HH.autosave16?.now?.('story');else saveGame(false)}}catch(e){note(e)}
@@ -502,6 +583,74 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
     if(replay())wipe();
     await reloadInto(null);
   }
+  // Mateo's step: its kept copy becomes the seventh slot, and the game continues it as it continues any save.
+  async function fromCopy(m,from,title){
+    let snap=null;try{snap=await snapGet(m.id)}catch(e){note(e)}
+    if(!snap){
+      busy=false;
+      try{toast('story16','This mission’s start is not kept on this device. Reach it again in your own story to play it here.',5200)}catch(_){}
+      return false;
+    }
+    try{if(!title&&!replay()){if(act)HH.autosave16?.now?.('story');else saveGame(false)}}catch(e){note(e)}
+    if(act)wait('Starting the mission…');else try{inMenu=true;showScreen('<div class="panel"><h2>Starting the mission…</h2></div>',title)}catch(_){}
+    hold=true;wipe();
+    setState({run:m.id,from});
+    if(!ls.set(slotKey(REPLAY),snap)||!ls.set(startKey(),snap)){setState(null);wipe();hold=false;busy=false;return false}
+    const ix=index();ix[REPLAY]={leg:null,n:0};setIndex(ix);
+    await reloadInto(REPLAY);
+    return true;
+  }
+  // A kept mission is over once his chapter has moved past the step, or her night has its record (055zzzzq after() at
+  // the end of her act): Mission complete, in the game's own screen (the world frozen).
+  let done19=false;
+  function over(m){
+    if(m.step){let s='idle';try{s=HH.chapter19?.stage?.()||'idle'}catch(_){return false}return STEPS.indexOf(s)>STEPS.indexOf(m.step)}
+    if(m.id==='steps16')return !act&&!HH.whoWakes16?.awake&&!!CAMP70.twoSteps16;
+    return false;
+  }
+  function watch19(){
+    const m=byId(state()?.run);if(!m||!m.kept)return;
+    setInterval(()=>{
+      if(done19||!running||curSlot!==REPLAY||inMenu||act)return;
+      if(over(m))complete19(m);
+    },1000);
+  }
+  function complete19(m){
+    done19=true;
+    try{if(document.pointerLockElement)document.exitPointerLock()}catch(_){}
+    inMenu=true;try{setHud(false)}catch(_){}   // inMenu without paused: the world stands still and Start does not open the pause over it
+    const from=state()?.from;
+    showScreen(`<div class="panel story16 done19"><p class="sub">Replay · ${esc(m.who)}</p><h2>Mission complete</h2><p class="sub">${esc(m.name)} · ${esc(m.chapter)}</p>
+<p>Your own story is as you left it.</p><button class="btn pri" data-a="again19">Play it again</button>
+<button class="btn" data-a="leave19">Leave the replay<small>${from?.slot?'Back to your own game':'Back to the title'}</small></button></div>`);
+    scr.oninput=null;
+    scr.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;try{sfx.ui()}catch(_){}
+      if(b.dataset.a==='again19')again();else if(b.dataset.a==='leave19')leave()};
+    padFocus(scr.querySelector('[data-a=again19]'));
+  }
+  // His pause in a replay: Leave the replay and Start the mission again stand where the saves were.
+  { const op=openPause;openPause=function(){
+      const r=op.apply(this,arguments);
+      try{
+        const m=replay()&&byId(state()?.run);
+        if(m&&m.kept&&!scr.classList.contains('hidden')&&scr.querySelector('[data-a=resume]')){
+          const from=state()?.from;
+          scr.querySelector('[data-a=save]')?.remove();
+          const t=scr.querySelector('[data-a=title]'),b=document.createElement('div');
+          b.innerHTML=`<button class="btn" data-a="again19">Start the mission again<small>${esc(m.name)}</small></button>`+
+            `<button class="btn" data-a="leave19">Leave the replay<small>${from?.slot?'Back to your own game':'Back to the title'}</small></button>`;
+          if(t)t.replaceWith(...b.children);else scr.querySelector('.panel')?.append(...b.children);
+          const oc=scr.onclick;
+          scr.onclick=function(e){
+            const x=e.target.closest('[data-a=again19],[data-a=leave19]');
+            if(!x)return oc&&oc.apply(this,arguments);
+            try{sfx.ui()}catch(_){}
+            if(x.dataset.a==='again19')again();else leave();
+          };
+        }
+      }catch(e){note(e)}
+      return r;
+  }; }
   function launch(){
     const st=state(),m=byId(st?.go);
     if(!m){setState(null);busy=false;return false}
@@ -529,17 +678,18 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
     const st=state();let auto=null;
     try{auto=JSON.parse(sessionStorage.getItem('hh_auto')||'null')}catch(_){}
     if(st?.go){busy=true;whenTitle(launch);return}
-    if(auto&&auto.slot===REPLAY)return;     // a replay carries on after a reload: restart, island resize, lost graphics
+    if(auto&&auto.slot===REPLAY){watch19();return}     // a replay carries on after a reload: restart, island resize, lost graphics
     if(st)setState(null);
     const ready=window.EsmaruStore?.ready;
     (ready&&typeof ready.then==='function'?ready:Promise.resolve()).then(wipe,wipe);
   })();
-  Object.assign(api,{chapters:CHAPTERS,missions:MISSIONS,skippable:SKIP,tries:TRIES,played,mark,
+  Object.assign(api,{chapters:CHAPTERS,missions:MISSIONS,steps:STEPS,skippable:SKIP,tries:TRIES,played,mark,kept:()=>Object.keys(snaps()),
     get open(){return open},get replay(){return replay()},get leg(){return cur.leg}});
   if(window.__HH_TEST)Object.assign(api,{
     trace:()=>({open,leg:cur.leg,done:cur.done,tries:tries(),replay:replay(),slot:curSlot,cp:!!ls.get(cpKey(curSlot)),
       start:!!ls.get(startKey()),restart:canRestart(),skip:canSkip(),walk:isl?.leg?.id||null,state:state(),later:!!act?.later,
-      sounds:media.length,playing:media.filter(a=>!a.paused).length,held:held.length,played:Object.keys(playedAll())}),
+      sounds:media.length,playing:media.filter(a=>!a.paused).length,held:held.length,played:Object.keys(playedAll()),
+      keeping,done19,kept:snaps(),seen:(()=>{try{return JSON.parse(ls.get(SEEN)||'{}')}catch(_){return{}}})()}),
     fail:tried});
   return api;
 })();
