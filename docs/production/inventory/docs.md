@@ -27,7 +27,7 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 100847 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 104674 |
 | [docs/HANDS.md](../../HANDS.md) | 4701 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
@@ -60,7 +60,7 @@
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
 | [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19645 |
-| [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 7623 |
+| [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 11916 |
 | [docs/STORY-REPLAY.md](../../STORY-REPLAY.md) | 8279 |
 | [docs/SUPPER-VOICES.md](../../SUPPER-VOICES.md) | 4747 |
 | [docs/TEST-CRASH.md](../../TEST-CRASH.md) | 3434 |

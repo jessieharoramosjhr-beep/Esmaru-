@@ -61,11 +61,13 @@
 | [tests/hands-pad.cjs](../../../tests/hands-pad.cjs) | 2276 |
 | [tests/hands.cjs](../../../tests/hands.cjs) | 10015 |
 | [tests/heed-play.cjs](../../../tests/heed-play.cjs) | 7000 |
+| [tests/her-safe-house.cjs](../../../tests/her-safe-house.cjs) | 11646 |
 | [tests/holding-house.cjs](../../../tests/holding-house.cjs) | 13605 |
 | [tests/houses-check.cjs](../../../tests/houses-check.cjs) | 5227 |
 | [tests/hunger-body.cjs](../../../tests/hunger-body.cjs) | 24570 |
 | [tests/island-life.cjs](../../../tests/island-life.cjs) | 3188 |
 | [tests/keilan-check.cjs](../../../tests/keilan-check.cjs) | 5647 |
+| [tests/keilan-look.cjs](../../../tests/keilan-look.cjs) | 14953 |
 | [tests/keilan-sentences.cjs](../../../tests/keilan-sentences.cjs) | 6956 |
 | [tests/kill-memory.cjs](../../../tests/kill-memory.cjs) | 5480 |
 | [tests/landing-crawl.cjs](../../../tests/landing-crawl.cjs) | 19238 |
@@ -109,7 +111,7 @@
 | [tests/pet-rigs.cjs](../../../tests/pet-rigs.cjs) | 1326 |
 | [tests/plant-life.cjs](../../../tests/plant-life.cjs) | 7467 |
 | [tests/plant-voice.cjs](../../../tests/plant-voice.cjs) | 2618 |
-| [tests/pole-and-flesh.cjs](../../../tests/pole-and-flesh.cjs) | 17423 |
+| [tests/pole-and-flesh.cjs](../../../tests/pole-and-flesh.cjs) | 24831 |
 | [tests/ralena-memory.cjs](../../../tests/ralena-memory.cjs) | 23910 |
 | [tests/ravine-pad.cjs](../../../tests/ravine-pad.cjs) | 2274 |
 | [tests/river-bath.cjs](../../../tests/river-bath.cjs) | 8455 |
