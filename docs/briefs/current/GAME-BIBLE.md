@@ -26,7 +26,7 @@
 
 [A] An infected person may turn on death. On 18 December the author confirmed that **any Pale bite infects everyone, including the player**, progressing to a potentially fatal fever. Care slows the course and buys time; the author corrected the cure on 22 December: it requires a living bearer, not a bowl of blood. Lina Fen is the fixed Story bearer plus two random ones. Lisuna hides a bite if she receives one; it can kill her. The [gameplay bite system](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/PALE-BITE.md) now implements fever, care, treatment and the death choice. Focused controller checks do not establish every Lisuna/Asha route.
 
-[A] The scientists, time portals, abductions hidden under slave raids and experimental origin of the Pale belong to author-level fiction. Discover these slowly from character knowledge, not as an opening explanation. Spiritual as well as bodily disturbance is part of the fictional illness.
+[A, 23 Dec; not built] [The Calling](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/THE-CALLING.md): The Pale come home from the caves. Someone who loves the returning person must call them home for them to return whole: a Keilan true name or Castilian prayer. If no one calls, the body returns hungry. A loved one may withhold the calling out of hope, because it admits the person is gone; it is not evidence they were unloved. Scientists stay offstage, with no lab or explanatory reveal. The earlier experimental origin conflicts with Íñigo as the first Pale; the open-cave reconciliation remains a proposal. Preserve the distinction between author knowledge, character discovery and implemented sickness mechanics.
 
 ## Core systems
 

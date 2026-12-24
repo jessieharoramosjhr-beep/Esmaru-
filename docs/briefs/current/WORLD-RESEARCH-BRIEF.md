@@ -4,7 +4,7 @@ The world is inspired by the Canaries but Esmaru is fictional. Use primary real-
 
 ## Geography, season and materials
 
-[Island expansion](../../island/BRIEF.md), [art standards](../../island/ART-STANDARDS.md), [map and photo plan](../../island/PLAN.md), [Canary year](../../CANARY-YEAR.md), [sea caves](../../SEA-CAVES.md), [lava tubes](../../CAVES.md) and [cave plan](../../CAVES-PLAN.md) govern physical design. North cloud belt, dry south, pine uplands, basalt, black sand, barrancos, tides. The 32-day year connects weather, sea, plants, animals, health, tasks and hazards. Preserve named landmarks and existing places.
+[Island expansion](../../island/BRIEF.md), [art standards](../../island/ART-STANDARDS.md), [map and photo plan](../../island/PLAN.md), [Canary year](../../CANARY-YEAR.md), [sea caves](../../SEA-CAVES.md), [lava tubes](../../CAVES.md) and [cave plan](../../CAVES-PLAN.md) govern physical design. [Island 1495](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/ISLAND-1495.md) sets the current production date and art direction: north cloud belt, dry south, pine uplands, basalt, barrancos, tides and black sand at every beach, including sheltered bays. The 32-day year connects weather, sea, plants, animals, health, tasks and hazards. Preserve named landmarks and existing places.
 
 ## Plants and animals
 

@@ -1,6 +1,6 @@
 # Esmaru — Living story and script brief
 
-**Working narrative, 23 December 2026.** This is the scene-order and continuity map. Actual screenplay dialogue is in the linked sources; use it before writing or recording. Keep author-approved canon separate from proposed scripts.
+**Working narrative, 24 December 2026.** This is the scene-order and continuity map. Actual screenplay dialogue is in the linked sources; use it before writing or recording. Keep author-approved canon separate from proposed scripts.
 
 ## The current main story
 
@@ -37,7 +37,8 @@
 - [Originals dialogue](../../../game/story/dialogue/originals-m1.json): 28 proposed introductory and land-hearing scenes across 14 characters.
 - [Quest scripts](../../../game/story/quests/quests-v115.json): The Scarf, Footsteps, His Father's Glaze, The Treeline List, Smoke and Samuel, The Place at the Table, The Door One's Judgement, The True Ledger, What Was in the Coat, Names on Paper, There Is No Loft, Thirteen Bowls, The Last Line, The Road Out and Gil's Share. Outcomes and route rules differ; confirm each before binding.
 - [Hostage proposals](../../../game/story/quests/hostages-v115.json) and [older Dark Path intro](../../../game/story/scenes/dark-path-intro.json): preserve but reconcile with one-Story and current film order; do not replay as a separate mandatory intro.
-- [Time cave dialogue](../../CAVE-DIALOGUE.md) and [later proposed scenes](../../THE-WEIGHT-OF-A-NAME.md): writer material, not locked chronology.
+- [The Calling](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/THE-CALLING.md) is the latest approved mythology direction (23 Dec, not yet built). The Pale come home from the caves. Someone who loves the returning person must call them home for them to return whole: a Keilan true name or Castilian prayer. If no one calls, the body returns hungry. A loved one may withhold the calling out of hope, because it admits the person is gone; it is not evidence they were unloved. Íñigo is the first Pale; Diego’s father returns whole and younger than his son because Diego prayed; the friar prays for the wrong man, Don Álvaro. The twins’ fate remains open. The scientists stay offstage: no laboratory or explanatory scene. The older experimental-origin account conflicts with Íñigo’s story; the idea that time travelers left the cave open is a proposal only.
+- [Time cave dialogue](../../CAVE-DIALOGUE.md) and [later proposed scenes](../../THE-WEIGHT-OF-A-NAME.md): older writer material; use The Calling where they conflict. Approved cuts (random visions, car chase, punch, payment for giving people to the cave) and the replacement (they return hungry to the door weeks later) remain unbuilt.
 - [Hesa and Tavi](../../research/two-sisters.md) · [captivity and survival](../../research/captivity-and-survival.md): their own histories, agency, speech and outcomes.
 
 ## Write next: open scenes, not new canon
@@ -46,7 +47,7 @@
 
 [IMPLEMENTED IN GAMEPLAY] The bite system supports infection, fever, care, treatment and the death choice. The old virtual-controller blood-treatment check is historical, not current cure evidence. On 22 December Jessie corrected the fictional cure to require a living bearer, not blood; the new cure and HUD sequence have a virtual-controller pass. Lina Fen is the fixed Story bearer plus two random ones. Physical-device and every story branch remain unverified. Keep Lisuna’s hidden wound conditional on her taking the bite; the full character-specific scene and dialogue coverage is not established by that test. [Bite mechanics](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/PALE-BITE.md).
 
-[G] Spring/teaching tablets and a subsequent meeting with Lisuna; Dara's true ferry account/ledger, the gate and the bucket, the nobleman's relative, the odd returned-before-taken chronology and later machine reveal. See source proposals for constraints; do not finalize them without author review.
+[G] Spring/teaching tablets and a subsequent meeting with Lisuna; Dara's true ferry account/ledger, the gate and the bucket, the nobleman's relative, the returned-before-taken chronology; use The Calling, not a machine reveal. See source proposals for constraints; do not finalize them without author review.
 
 ## Scene record format (use for every new script)
 
