@@ -123,7 +123,7 @@ M.say('diego_hungry_02')
 M.d('He eats. Then, with his mouth full, looking up at her.')
 M.say('diego_hungry_03')
 M.say('lisuna_hungry_t4')
-M.p('[G] If she has not learned who eats first, the bowl goes where she did not send it.')
+M.p('[S Jessie, 24 Dec: "Yes the intel she picks up"] If she has not watched the landing long enough to learn who eats first, the bowl goes where she did not send it. Each door wants its own watching, so the three days of shadowing are what buy her aim — and a player who rushes this kills a man they did not choose.')
 M.say('diego_hungry_04')
 M.h2('C. The pot at night')
 M.cue('H04', 'The camp’s banked fire, after dark. The watch is on it. Getting to the pot is the stealth; being seen fails the mission and retries from the moment she was heard, with a skip after three.')
@@ -162,6 +162,7 @@ M.true = [
     'One mouthful, one man. ||However much she makes, only the first person to swallow it takes the sickness. The mission is not a massacre and must never read as one.',
     'Turning is dying. ||Nobody changes while they are alive. He sickens, he dies, and then he comes home hungry.',
     'Cooking it properly ruins it. ||Through the fire the sickness burns out and the flesh heals instead. “Not fully” is the whole instruction.',
+    'The intel she picks up is the aim. ||[S Jessie, 24 Dec] Each door has one thing to learn — who drinks first, who eats first, who is first at the pot — and only watching buys it. Without it the roster decides and she kills a man she did not choose. This is what makes the three days of shadowing worth playing.',
     'Nobody tells her it is a good idea. ||Not her mother, not the game, not a marker. The only encouragement in the mission is a hungry man laughing about his boot.',
     'Diego is the worst one to choose, and the script never says so. ||He came here to find his father, who is one of the six men abandoned fifty years ago — which is to say, one of the Pale. The player works that out later or never.']
 M.how = ['“Free” means the player moves on by hand, so length does not matter.',
@@ -188,7 +189,7 @@ Not built. The script is for Jessie\'s read. What is built and tested underneath
 
 ## Open, for Jessie
 
-1. Whether the intel she has gathered should make the victim reliable, or whether a thin plan should be allowed to kill the wrong man (recommended: yes — her own rule for the Day 3 attempt is that the plan holds or falls apart).
+1. **Answered on 24 December: "Yes the intel she picks up."** The intel she has gathered decides whether the man she aimed at is the one who swallows it — one piece per door, and intel for one door buys nothing at another. Built into `DOSE16.whoTakes`; a thin plan kills somebody she did not choose.
 2. Killing Gil closes the sisters\' branch, *What You Paid For*, and the heir\'s-time reveal of Mateo\'s real name. Jessie said yes to this on 24 December; the list is in docs/plans/LISUNA-POISON.md so she can see what it costs before it is built.
 3. The Four Men variant where Mateo cannot own up.
 4. Every Keilan line, and a native read of the Castilian.

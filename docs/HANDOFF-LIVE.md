@@ -23,11 +23,14 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   1. **The controller run.** Nothing here has been played on the virtual Xbox pad and there are no screenshots in `qa/`.
      The pole especially: `look()`'s ground walk is tuned against a stubbed terrain, not against the real island, so the
      crossing and descent limits will want moving once a person has jumped a real barranco with it.
-  2. **Nothing calls the new mechanics yet.** `BONE16.give()` is not wired into her act, `POLE16`'s item is craftable but
-     nothing gives her one, and `DOSE16.mark`/`taste` are waiting for the mission.
+  2. **The pole and the knife are now in her hands** (KIT16, `055zzzzza-lisuna-kit.js`, 24 Dec): given once whenever the
+     player is Lisuna, on the hotbar, used like any other weapon. `DOSE16.mark`/`taste`/`whoTakes` are still waiting for
+     the mission, which is the only part deliberately unbuilt.
   3. The pole has no third-person animation of its own: it draws in first person and carries on the back, and a thrust
      uses the sword class's existing motion.
-  4. The four open questions at the end of `docs/plans/LISUNA-POISON.md` are for Jessie, not for the next agent.
+  4. The open questions at the end of `docs/plans/LISUNA-POISON.md` are for Jessie, not for the next agent. The first
+     one is answered: 24 Dec, "Yes the intel she picks up" — the intel she gathers decides whether the man she aimed at
+     is the one who swallows it, one piece per door, built into `DOSE16.whoTakes`.
 - **Brief leading pages:** `tools/briefs/update-2026-12-24-hungry-men.json`, applied to the Bible, the Gameplay and
   Controller brief, the Language brief, the Reference Art brief and the Development Notes.
 

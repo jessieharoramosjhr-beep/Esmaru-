@@ -17,13 +17,20 @@ function world() {
   let clock = 100, rnd = .5, ground = () => 20;
   const ctx = {
     // --- the world the modules read ---
-    P, inv: {}, ITEMS: {}, RECIPES: [], WC: {}, iconCache: {}, story: {}, ents: [], props: [],
+    P, inv: {}, ITEMS: {}, RECIPES: [], iconCache: {}, story: {}, ents: [], props: [],
+    // 007's own weapon classes, as the game defines them, so "it resolves like any other weapon" means something.
+    WC: { fists: { cls: 'fists', mul: 1, reach: 1.6 },
+          sword: { cls: 'sword', mul: 1.25, wind: .27, rec: .42, reach: 2.6, stam: 10, dt: 'slash' },
+          dagger: { cls: 'dagger', mul: 1.2, wind: .1, rec: .26, reach: 2.05, stam: 5, dt: 'slash' },
+          axe: { cls: 'axe', mul: 1.4, reach: 2.4, dt: 'slash' },
+          staff: { cls: 'fists', staff118: 1, mul: 1.25, reach: 2.9, stam: 8, dt: 'blunt' } },
     dayCount: 5, running: true, paused: false, inMenu: false, mode: 'survival', ACT: { cur: null },
     PAD: { on: false }, CB: {}, S: {}, SURV63: { infection: 0, pending: false, restoring: false },
     BW16: { places: [{ k: 'back', n: 'Back', types: ['axe', 'mace', 'club', 'staff', 'bow'] }] },
     Math, Object, String, Number, JSON, Map, Set, Array, Boolean, isNaN, parseInt, parseFloat,
     performance: { now: () => 1e6 }, console,
-    HH: { on: (e, f, o) => hooks.push([e, f, o]) },
+    HH: { on: (e, f, o) => hooks.push([e, f, o]), lisunaDays: { live: () => ctx.isLisuna }, whoWakes16: { get awake() { return false; } } },
+    isLisuna: false,
     document: { createElement: () => ({ getContext: () => ({ fillRect() {}, set fillStyle(v) {} }), toDataURL: () => 'data:,', set width(v) {}, set height(v) {} }) },
     // --- helpers ---
     defI: (id, label, kind, o) => { ctx.ITEMS[id] = Object.assign({ id, label, kind }, o || {}); },
@@ -53,7 +60,7 @@ function world() {
   const base = Math.random;
   ctx.Math = Object.create(Math); ctx.Math.random = () => rnd;
   vm.createContext(ctx);
-  for (const f of ['055zzzzz7-shepherds-pole.js', '055zzzzz8-bone-blade.js', '055zzzzz9-dosed-food.js']) vm.runInContext(read(f), ctx, { filename: f });
+  for (const f of ['055zzzzz7-shepherds-pole.js', '055zzzzz8-bone-blade.js', '055zzzzz9-dosed-food.js', '055zzzzza-lisuna-kit.js']) vm.runInContext(read(f), ctx, { filename: f });
   Math.random = base;
   return ctx;
 }
@@ -189,5 +196,45 @@ assert.equal(W.DOSE16.playerTaste('jug'), true);
 assert.ok(W.SURV63.infection > 0, 'the player takes it too: ' + W.SURV63.infection);
 ok('the player who drinks it is infected by the same rule');
 
+// ---- the intel she picks up decides whether she gets the man she aimed at ----
+// Jessie, 24 Dec: "Yes the intel she picks up."
+const diego = man(21), arkaitz = man(22);
+W.story.prep16 = { intel: {} };
+assert.equal(W.DOSE16.knows('bowl'), false, 'she has not watched who eats first');
+W.setRnd(.99);                                                  // .99 picks the last of the roster
+assert.equal(W.DOSE16.whoTakes('bowl', [diego, arkaitz], diego), arkaitz, 'guessing: the bowl goes to the wrong man');
+W.story.prep16.intel.eatsFirst = true;
+assert.equal(W.DOSE16.knows('bowl'), true);
+assert.equal(W.DOSE16.whoTakes('bowl', [diego, arkaitz], diego), diego, 'she watched: she gets the man she aimed at');
+assert.equal(W.DOSE16.whoTakes('bowl', [arkaitz], diego), arkaitz, 'intel cannot reach a man who is not there');
+assert.equal(W.DOSE16.whoTakes('bowl', [], diego), null, 'nobody there, nobody takes it');
+W.story.prep16.intel.eatsFirst = false;
+assert.equal(W.DOSE16.knows('jug'), false, 'each door wants its own watching');
+ok('the intel she picks up decides whether she gets the man she aimed at');
+
+// ---- the pole and the knife are in her hands, usable like any other weapon ----
+W.inv.pole16 = 0; W.inv.ivuus16 = 0; W.story.kit16 = null;
+const kitTick = W.hooks.find(([e, , o]) => e === 'tick:filter' && o.id === 'lead/kit16:tick')[1];
+W.isLisuna = false; kitTick(null, 3);
+assert.equal(W.inv.pole16 | 0, 0, 'Mateo is not handed her pole');
+W.isLisuna = true; kitTick(null, 3);
+assert.equal(W.inv.pole16, 1, 'she has the pole');
+assert.equal(W.inv.ivuus16, 1, 'she has the bone knife');
+for (const id of ['pole16', 'ivuus16']) {
+  const it = W.ITEMS[id];
+  assert.equal(it.kind, 'tool', id + ' is a tool like any other');
+  assert.ok(W.WC[it.tool.type], id + ' resolves through cbWeapon: ' + it.tool.type);
+}
+W.inv.pole16 = 0; kitTick(null, 3);
+assert.equal(W.inv.pole16 | 0, 0, 'a pole she lost stays lost; the game does not put it back');
+const kitSave = W.hooks.find(([e, , o]) => e === 'extSave:filter' && o.id === 'lead/kit16:save')[1];
+const kept = kitSave({}).kit16;
+assert.equal(kept.pole, 1); assert.equal(kept.knife, 1, 'the save remembers she was given them');
+const kitLoad = W.hooks.find(([e, , o]) => e === 'extLoad:after' && o.id === 'lead/kit16:load')[1];
+kitLoad({}); W.inv.pole16 = 0; W.inv.ivuus16 = 0; kitTick(null, 3);
+assert.equal(W.inv.pole16, 1, 'an old save with no kit field gives them on the next check');
+ok('the pole and the knife are hers, on the hotbar, and a lost one stays lost');
+
+assert.equal(W.KIT16.ST.err, '', 'KIT16 recorded no error');
 assert.equal(W.POLE16.ST.err, '', 'POLE16 recorded no error'); assert.equal(W.DOSE16.ST.err, '', 'DOSE16 recorded no error');
-console.log(`\n${n} checks passed: the pole, the bone knife and the flesh in the water.`);
+console.log(`\n${n} checks passed: the pole, the bone knife, what she carries, and the flesh in the water.`);

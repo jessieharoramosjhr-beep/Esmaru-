@@ -59,6 +59,31 @@ const DOSE16 = (() => {
   api.marked = function (what) { try { return rec().marks.some(m => m.what === what && !m.taken); } catch (_) { return false; } };
   api.clear = function (what) { try { const R = rec(); R.marks = R.marks.filter(m => m.what !== what); return true; } catch (x) { err(x, 'clear'); return false; } };
 
+  /* ---------- who actually puts it in their mouth ---------- */
+  /* Jessie, 24 Dec 2026, asked whether the intel she gathered should decide whether she gets the man she aimed at:
+     "Yes the intel she picks up". So the plan holds or falls apart, which is the same grammar as the Day 3 attempt
+     (docs/plans/LISUNA-OPEN-DAYS.md): watching the men is what buys the aim, not the poisoning.
+
+     One piece of intel per door, each earned by the shadowing she already does — who drinks first on the spring path,
+     who eats first at the landing, who takes the pot first at the camp. With it, the man she aimed at takes it. Without
+     it she is guessing, and the roster decides: Diego hands the bowl to Arkaitz, the wrong man lifts the jug. */
+  api.INTEL = { jug: 'drinksFirst', bowl: 'eatsFirst', pot: 'potFirst' };
+  api.knows = function (what) {
+    try { const k = api.INTEL[what]; return !!(k && story.prep16 && story.prep16.intel && story.prep16.intel[k]); }
+    catch (_) { return false; }
+  };
+  /* roster: everyone who could reach this vessel, in the order the scene would have them reach it.
+     aimed: the one she meant. Returns whoever actually takes the first mouthful, or null for an empty roster. */
+  api.whoTakes = function (what, roster, aimed) {
+    try {
+      const L = (roster || []).filter(e => e && !e.dead);
+      if (!L.length) return null;
+      if (aimed && api.knows(what) && L.indexOf(aimed) >= 0) return aimed;
+      const r = (typeof random71 === 'function' ? random71() : Math.random());
+      return L[Math.min(L.length - 1, Math.floor(r * L.length))];
+    } catch (x) { err(x, 'whoTakes'); return null; }
+  };
+
   /* ---------- somebody swallows it ---------- */
   /* Called by the scene when a named person drinks from the jug or eats from the pot. Returns the mark it spent, or
      null. The first mouthful takes all of it: one person, and the thing is clean afterwards. */

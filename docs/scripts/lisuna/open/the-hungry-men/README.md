@@ -23,7 +23,7 @@ Not built. The script is for Jessie's read. What is built and tested underneath 
 
 ## Open, for Jessie
 
-1. Whether the intel she has gathered should make the victim reliable, or whether a thin plan should be allowed to kill the wrong man (recommended: yes — her own rule for the Day 3 attempt is that the plan holds or falls apart).
+1. **Answered on 24 December: "Yes the intel she picks up."** The intel she has gathered decides whether the man she aimed at is the one who swallows it — one piece per door, and intel for one door buys nothing at another. Built into `DOSE16.whoTakes`; a thin plan kills somebody she did not choose.
 2. Killing Gil closes the sisters' branch, *What You Paid For*, and the heir's-time reveal of Mateo's real name. Jessie said yes to this on 24 December; the list is in docs/plans/LISUNA-POISON.md so she can see what it costs before it is built.
 3. The Four Men variant where Mateo cannot own up.
 4. Every Keilan line, and a native read of the Castilian.

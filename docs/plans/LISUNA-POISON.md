@@ -58,9 +58,16 @@ These came out of her answers on 24 December and they are the whole frame.
 | **B. The bowl** | The landing, where Diego runs the Castilian trade (`055zzzzd-trade.js`) | **Diego**, unless he gives it away | She has to stand there, lie in one word of Castilian, and be thanked |
 | **C. The pot** | The camp's banked fire, after dark, past the watch | **Samuel** or **Arkaitz** | The stealth. Being seen fails the mission and retries, with a skip after three |
 
-**[G, not yet confirmed by Jessie]** The intel she has gathered (`story.prep16.intel`) should decide whether she gets the
-man she aimed at. Her own rule for the Day 3 attempt is that the plan holds or falls apart; a thin plan here should let
-Diego hand the bowl to Arkaitz instead. **Question 1 for Jessie.**
+**[S Jessie, 24 Dec 2026: "Yes the intel she picks up."]** The intel she has gathered decides whether she gets the man
+she aimed at. The plan holds or falls apart, which is the same grammar as the Day 3 attempt. Built into `DOSE16`:
+
+- One piece of intel per door, earned by the shadowing she already does: `prep16.intel.drinksFirst` (who lifts the jug
+  on the spring path), `.eatsFirst` (who takes the bowl at the landing), `.potFirst` (who is first at the camp pot).
+- `DOSE16.whoTakes(what, roster, aimed)` returns the man she aimed at **only** if she has that door's intel and he is
+  on the roster. Otherwise she is guessing and the roster decides — Diego hands the bowl to Arkaitz, the wrong man
+  lifts the jug.
+- Intel for one door buys nothing at another: each wants its own watching. That is what makes the three days before the
+  act worth playing, and it means a player who rushes it kills somebody they did not choose.
 
 ## 4. What killing each man costs the story
 
@@ -99,6 +106,7 @@ game with them. This list is so she can see the price before anything is built.
 |---|---|
 | `055zzzzz7-shepherds-pole.js` POLE16 | The lanza: crossing a barranco, riding a drop down the shaft (both PK119 moves), 3.4 m reach, a point that kills, and it can break. Research and the named gaps: `docs/SHEPHERDS-POLE.md` |
 | `055zzzzz8-bone-blade.js` BONE16 | Her carved bone knife, `ivuus16`. Tool type `dagger`, so COOK16's `cutPale` takes it. Hers, not crafted |
+| `055zzzzza-lisuna-kit.js` KIT16 | What she carries. The pole and the bone knife go into her inventory and onto her hotbar whenever the player is Lisuna, given once each, so they are picked, held and swung like any other weapon. Jessie, 24 Dec: "Also put the bone and Shepards pole in her inventory, she should be able to use like any other weapon." A lost one stays lost |
 | `055zzzzz9-dosed-food.js` DOSE16 | Pale flesh in water or food. `mark(what, o)` / `taste(e, what)` / `playerTaste(what)`. One mouthful, one person, flesh route, cooked-through refused, the immune and children untouched, marks stale after three days |
 
 One change to an existing module: `055zzzd-the-bite.js`'s fever scan now reads a course taken by eating as well as one
@@ -110,7 +118,7 @@ pass. **The controller run on the virtual pad is still to do.**
 
 ## 7. Open, for Jessie
 
-1. Should the intel she gathered decide whether she gets the man she aimed at? (Recommended: yes — section 3.)
+1. **Answered, 24 Dec: yes, the intel she picks up decides it.** Built; see section 3.
 2. Section 4 is the bill for killing Gil. She said yes on 24 December; this is so she can see it written down.
 3. The *Four Men* variant where Mateo has nothing to confess needs writing (`docs/plans/SOMEBODY-UP-THE-SLOPE.md`).
 4. Every Keilan line in the script, and a native read of the Castilian. 12 of the 13 Keilan lines check **RIGHT** against
