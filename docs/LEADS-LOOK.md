@@ -17,6 +17,19 @@ inference). Anything not built yet says so.
 6. Lisuna's hair: "her hair is long, it should frame her face a lot better and be a little flatter in the top."
 7. "Level up their models, also make sure they're both in the same art style, I'm going for realism." (In the art brief.)
 
+24 Dec 2026:
+
+8. Lisuna's face: "Mind you this was the reference for Lisuna", "Match her face better too". The picture is a T-pose made
+   with an AI image tool. Its top and briefs are the plain base layer, "so she's easier to put clothes on in the game".
+9. Hair: "level up the physics, level up the realism, and also level up NPC hair. Right now [...] it's like only her people
+   because it's the first 3 days, so just focus on their hair for now."
+10. On the first new hair: "Those hair lines look a mess", "The whole hair looks a mess", "Looks real tho I'll say that",
+    "It looks like a bad tv wig".
+11. "Make sure that the pink on her lips is on all of her lip and not just on the inner part."
+12. On her painted face picture: "level that up tremendously. Realism."
+13. "Also, I want photorealism, not just realism." Now in the Reference Art brief, the Game Bible, the Development Notes, the
+    Mainland Peoples brief and `CLAUDE.md`.
+
 ## What was wrong (measured before any change)
 
 **Lisuna's arms** (tools/lisuna/bind_native.py output, 1.60 m):
@@ -52,5 +65,6 @@ world shadow, torch light or firelight (`L116.mk0`).
 
 ## State
 
-- [x] Art brief: the realism page leads it.
+- [x] Art brief: the realism page, and since 24 Dec the photorealism page, lead it.
+- [ ] Lisuna's new head and skin: being built with `tools/leads/` (not in the game yet).
 - [ ] Everything else in the list above. Not built yet.

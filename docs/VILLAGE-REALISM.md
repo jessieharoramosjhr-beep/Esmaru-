@@ -13,6 +13,7 @@ what was tried in a throwaway copy of the running game, and the order proposed. 
 - "Also level up the rotting corpse system", "And animations"
 - "Remember it's black sand"
 - "Also the cliffs and stones and natural terrains also need a level up, they need realism as well"
+- 24 Dec: "Also, I want photorealism, not just realism." (The full standard opens the Reference Art brief.)
 
 ## Decided
 - **The sand is black, on every beach.** The game breaks this today.

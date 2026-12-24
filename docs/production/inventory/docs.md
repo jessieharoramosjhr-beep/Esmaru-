@@ -13,7 +13,7 @@
 | [docs/CANOE.md](../../CANOE.md) | 4411 |
 | [docs/CARRY-BATH-WARDROBE-PETS.md](../../CARRY-BATH-WARDROBE-PETS.md) | 3587 |
 | [docs/CAVE-DIALOGUE.md](../../CAVE-DIALOGUE.md) | 11850 |
-| [docs/CAVES-PLAN.md](../../CAVES-PLAN.md) | 17549 |
+| [docs/CAVES-PLAN.md](../../CAVES-PLAN.md) | 17664 |
 | [docs/CAVES.md](../../CAVES.md) | 6704 |
 | [docs/CINEMATIC-EMOTION.md](../../CINEMATIC-EMOTION.md) | 27524 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
@@ -36,6 +36,7 @@
 | [docs/KEILAN-DICTIONARY.md](../../KEILAN-DICTIONARY.md) | 22044 |
 | [docs/KILL-MEMORY.md](../../KILL-MEMORY.md) | 9614 |
 | [docs/LANDING-CRAWL.md](../../LANDING-CRAWL.md) | 23618 |
+| [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 4269 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
 | [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 25448 |
 | [docs/LISUNA-FIRST-NIGHT.md](../../LISUNA-FIRST-NIGHT.md) | 11626 |
@@ -64,7 +65,7 @@
 | [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 19276 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5504 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
-| [docs/VILLAGE-REALISM.md](../../VILLAGE-REALISM.md) | 17225 |
+| [docs/VILLAGE-REALISM.md](../../VILLAGE-REALISM.md) | 17333 |
 | [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 11196 |
 | [docs/WATER-FOOD.md](../../WATER-FOOD.md) | 7545 |
 | [docs/WHISTLE-HEARD.md](../../WHISTLE-HEARD.md) | 4120 |

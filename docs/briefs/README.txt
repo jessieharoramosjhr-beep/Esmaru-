@@ -91,3 +91,8 @@ with a page on it (tools/briefs/update-2026-12-24a.json, applied with tools/brie
 24 December update: realism, and one look for both leads. The Reference Art brief opens with it, and its three old
 "painted realism" lines are corrected in place (Jessie, 23 Dec: "make sure they're both in the same art style, I'm going
 for realism"). The other briefs follow when the work itself lands (tools/briefs/update-2026-12-24-leads.json; docs/LEADS-LOOK.md).
+
+24 December update: photorealism, not just realism (Jessie, 24 Dec: "Also, I want photorealism, not just realism"). The
+Reference Art brief, the Game Bible, the Development Notes and the Mainland Peoples brief open with it. The art brief's
+rules and its image prompt, and the Game Bible's "What the game is", now say photorealism in place. CLAUDE.md says it too.
+The Gameplay, Language, Music and Screenshots briefs are untouched (tools/briefs/update-2026-12-24-photorealism.json).
