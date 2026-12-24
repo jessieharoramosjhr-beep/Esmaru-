@@ -25,8 +25,13 @@
 | [tools/briefs/update-2026-12-23l.json](../../../tools/briefs/update-2026-12-23l.json) | 4025 |
 | [tools/briefs/update-2026-12-23m.json](../../../tools/briefs/update-2026-12-23m.json) | 5062 |
 | [tools/briefs/update-2026-12-23n.json](../../../tools/briefs/update-2026-12-23n.json) | 3752 |
+| [tools/briefs/update-2026-12-24-her-kit.json](../../../tools/briefs/update-2026-12-24-her-kit.json) | 2862 |
+| [tools/briefs/update-2026-12-24-hungry-men.json](../../../tools/briefs/update-2026-12-24-hungry-men.json) | 8209 |
 | [tools/briefs/update-2026-12-24-hyperrealism.json](../../../tools/briefs/update-2026-12-24-hyperrealism.json) | 11202 |
 | [tools/briefs/update-2026-12-24-leads.json](../../../tools/briefs/update-2026-12-24-leads.json) | 2723 |
 | [tools/briefs/update-2026-12-24-photorealism.json](../../../tools/briefs/update-2026-12-24-photorealism.json) | 7164 |
 | [tools/briefs/update-2026-12-24-plants.json](../../../tools/briefs/update-2026-12-24-plants.json) | 10960 |
+| [tools/briefs/update-2026-12-24-the-caves.json](../../../tools/briefs/update-2026-12-24-the-caves.json) | 3904 |
 | [tools/briefs/update-2026-12-24a.json](../../../tools/briefs/update-2026-12-24a.json) | 3197 |
+| [tools/briefs/update-2026-12-24b.json](../../../tools/briefs/update-2026-12-24b.json) | 3491 |
+| [tools/briefs/update-2026-12-24c.json](../../../tools/briefs/update-2026-12-24c.json) | 7587 |

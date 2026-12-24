@@ -1788,7 +1788,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       })()`);
       console.log('1495 coast',coast);
       assert.ok(coast.linked&&!coast.error);
-      assert.ok(coast.pale>0&&coast.black>0&&coast.shoal>0);
+      // Jessie, 23 Dec 2026: "Remember it's black sand". No pale beach is left on the island.
+      assert.ok(coast.black>0&&coast.pale===0,'black sand on every beach');
       assert.ok(Math.abs(coast.pitch)<.95,'the lens must see the actors across the slope');
       await press(pad.A);
       await page.waitForFunction(()=>/Nothing answers/.test(document.querySelector('#lisunaNight p')?.textContent),null,{timeout:30000});

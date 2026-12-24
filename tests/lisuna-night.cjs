@@ -106,6 +106,9 @@ const server=http.createServer((req,res)=>{
       await page.evaluate(()=>__padAxis(1,0));
     };
     const step=async(label,b=pad.A)=>{
+      // Some choices are said out loud before the answer comes (055zzzzy ASK, 24 Dec): the old page stays up, its buttons put
+      // away, until she has said it. Wait for the next one as a player does.
+      await page.waitForFunction(([src,fl])=>{const b=document.querySelector('#lisunaNight [aria-current=true]');return b&&!b.closest('[hidden]')&&new RegExp(src,fl).test(b.textContent)},[label.source,label.flags],{timeout:12000}).catch(()=>{});
       const current=await page.locator('#lisunaNight [aria-current=true]').textContent();
       const face=()=>page.evaluate(()=>{const w=document.querySelector('#lisunaNight');return w?w.hidden+[...w.querySelectorAll('h2,p,nav')].map(x=>x.textContent+x.hidden).join():'gone'});
       const was=await face();console.log(current);assert.match(current,label);await press(b);

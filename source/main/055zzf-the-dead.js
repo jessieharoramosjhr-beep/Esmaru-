@@ -199,6 +199,7 @@ const ROT16 = (() => {
   /* a stain under the body, and flies over it while there is flesh (stateless: positions from time) */
   HH.on('drawProps:filter', function (r) {
     try {
+      if (HH.bodies16 && BODY16.on) return r; /* 055zzzzzb draws the ground and the flies now */
       if (!(IB.ext && PF.L) || S.people === false) return r; const t = performance.now() / 1000; let any = false;
       for (const p of props) {
         if (p.tid !== 'body' || p.living63 || (p.cx - camEx) ** 2 + (p.cz - camEz) ** 2 > 900) continue; const a = p.add16 || 0; if (a < 6) continue; any = true;
