@@ -144,6 +144,22 @@ untaught Lisuna, Mateo.
 **The one condition this rests on:** the later descent has to be **forced**. If a player can keep declining to go down,
 the debt never comes due and the poison route really is free. Flagged for Jessie.
 
+### How fast it kills [S Jessie, 24 Dec 2026]
+
+> "Ingestion is faster than a bite."
+
+| | Incubation | Symptoms | Total |
+|---|---|---|---|
+| A bitten villager (med71's own numbers) | 24 h | 72 h | 4 days |
+| **Dosed raw** — wrung into the jug | 4 h | 12 h | **~16 h** |
+| **Dosed seared** — the half-cooked bowl | ~7 h | ~20 h | **~27 h** |
+
+Dosed at breakfast, dead by dark, and up before dawn (`rise72` gives him six hours). The half-cooked bowl takes a day
+longer because red-at-the-bone is a smaller dose, so **the door changes the tempo as well as the man**. Everything else
+holds: the same stages, the same lines, the same nineteen in twenty, and the player's own course is untouched.
+
+Built in `DOSE16` by wrapping `courseTimes72`, the same way PALEBITE16 already wraps it for the player's bite.
+
 ### Going down is a trespass
 
 The caves hold the island's dead, and the feral Pale sheltering in them **are the ancestors** — the ones who came home

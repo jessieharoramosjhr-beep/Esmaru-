@@ -4,7 +4,7 @@
 
 **Not built. Approved in outline by Jessie on 24 December 2026; the script is for her read before anything is made.** The mechanics it needs are built and tested (the shepherd’s pole, her bone knife, and Pale flesh in water or food). In Settings → Story it would be “The hungry men”.
 
-**Voices:** 46 to record, 8 optional.
+**Voices:** 53 to record, 9 optional.
 
 ## Status
 

@@ -25,6 +25,7 @@ In the order the player meets them. The English is the caption, word for word fr
 | H01 | Oren | Ne si ma hokonka. | I'm not carrying you. | the cost of the easy door | `game/audio/voice/oren/oren_cold_01.mp3` |
 | H01 | Oren | Keroli aatha. Nuvetanli ma aatha. | They're ancestors. They aren't Pale ones. | at the mouth of the cave | `game/audio/voice/oren/oren_hungry_10.mp3` |
 | H01 | Oren | Vastan hokatha. Taloli lutheki ma aikosen. | This is the Keeping. Nobody comes down here. | going in | `game/audio/voice/oren/oren_hungry_11.mp3` |
+| H01 | Oren | Tavu. Ko aanve aatha. Si tensine? | Wait. That's a broken Keeping. Do you know that? | at the mouth, before they go in | `game/audio/voice/oren/oren_flinch_01.mp3` |
 | H01 | Oren | Neki lotunsa nala. Luthe theke. Ma lenu. | Stay at my back. Watch the ground. Don't talk. | going in | `game/audio/voice/oren/oren_hungry_03.mp3` |
 | H01 | Ivo | Tavi nutera nala. | Hold it with both hands. | her memory, the first time on the pole | `game/audio/voice/ivo/ivo_hungry_01.mp3` |
 | H01 | Ivo | Luthe theke. Mave lotunsa nala. | Watch the ground. Keep the point behind you. | her memory | `game/audio/voice/ivo/ivo_hungry_02.mp3` |
@@ -38,6 +39,9 @@ In the order the player meets them. The English is the caption, word for word fr
 | H01 | Lisuna | Ne kero thunsiltha. | I killed an ancestor. | thought, after the fight | `game/audio/voice/lisuna/lisuna_hungry_t6.mp3`, optional |
 | H01 | Oren | Kune musen aatha. Talo ko moliltha. Ta hentilka. | The flesh is foul. A man ate it. He died. | the aftermath | `game/audio/voice/oren/oren_hungry_07.mp3` |
 | H01 | Lisuna | Ko talo aailtha. | That was a person. | thought, over the body | `game/audio/voice/lisuna/lisuna_hungry_t2.mp3`, optional |
+| H01 | Oren | Aan kuthe. Ko huse aatha. | Take one. That's all you need. | over the body | `game/audio/voice/oren/oren_cut_01.mp3` |
+| H01 | Oren | Ne aan leniltha. | I said one. | she takes a second cut | `game/audio/voice/oren/oren_cut_02.mp3` |
+| H01 | Lisuna | Ne tensitha. | I know. | she takes the second cut anyway | `game/audio/voice/lisuna/lisuna_cut_01.mp3`, optional |
 | H01 | Lisuna | Si hensi tensine? | How do you know that? | after the flesh | `game/audio/voice/lisuna/lisuna_hungry_q1.mp3` |
 | H01 | Oren | Ne ma lenonka. | I'm not going to tell you. | she asked how he knows | `game/audio/voice/oren/oren_hungry_08.mp3` |
 | H01 | Lisuna | Ta talo thunsilka. Ne ko tensitha. Ne ne ma tensitha. | He has killed somebody. I know that much. I don't know who. | thought, climbing out | `game/audio/voice/lisuna/lisuna_hungry_t5.mp3`, optional |
@@ -46,6 +50,8 @@ In the order the player meets them. The English is the caption, word for word fr
 | H01 | Oren | Huseki ma lenu. Inuki ma lenu. | Don't tell anyone. Don't tell your mother. | on the way out | `game/audio/voice/oren/oren_hungry_09.mp3` |
 | H02 | Gil | Dame el agua. Me muero de sed. | Give me the water. I’m dying of thirst. | the jug on the spring path | `game/audio/voice/gil/gil_hungry_04.mp3` |
 | H03 | Diego | ¿Y esto? ¿Qué carne es? | And this? What meat is this? | at the landing, taking the bowl | `game/audio/voice/diego/diego_hungry_01.mp3` |
+| H03 | Diego | Mi padre se quedó aquí. Hace cincuenta años. | My father stayed here. Fifty years ago. | the intel, and the knife in it | `game/audio/voice/diego/diego_father_01.mp3` |
+| H03 | Diego | Seis hombres. Los dejaron. Yo vine a buscarlo. | Six men. They left them. I came to find him. | the intel | `game/audio/voice/diego/diego_father_02.mp3` |
 | H03 | Lisuna | Cabra. | Goat. | the lie | `game/audio/voice/lisuna/lisuna_hungry_c1.mp3` |
 | H03 | Diego | Huele raro. | Smells odd. | he eats it anyway | `game/audio/voice/diego/diego_hungry_02.mp3` |
 | H03 | Diego | Que Dios te lo pague, muchacha. | God repay you, girl. | he thanks her | `game/audio/voice/diego/diego_hungry_03.mp3` |
@@ -61,3 +67,5 @@ In the order the player meets them. The English is the caption, word for word fr
 | H04 | Nessa | Sin ivuussa molu aatha. Ko keremi ma aatha. | There is something on your knife. That is not goat. | if Lisuna passes her with the knife unwashed | `game/audio/voice/nessa/nessa_hungry_02.mp3` |
 | H04 | Nessa | Ne huse silotha. Ne ma lenutha. | I hear everything. I don’t speak. | she keeps it, and it costs her | `game/audio/voice/nessa/nessa_hungry_03.mp3` |
 | H04 | Nessa | Si aanve hokatha. | You are carrying a debt to the dead. | once the man has died | `game/audio/voice/nessa/nessa_hungry_04.mp3` |
+| H04 | Ralena | Sin nuteki vosa aatha. | There's blood on your hands. | the night after | `game/audio/voice/ralena-ptsd/ralena_end_01.mp3` |
+| H04 | Ralena | Ela kuthe. | Get some water. | she does not ask | `game/audio/voice/ralena-ptsd/ralena_end_02.mp3` |

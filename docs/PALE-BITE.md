@@ -207,6 +207,11 @@ this module is one line in the fever scan, which used to look only for `route ==
 The dosing itself lives in `DOSE16` (`source/main/055zzzzz9-dosed-food.js`), the design in
 `docs/plans/LISUNA-POISON.md`, and the cooking rule in `docs/COOKING.md`.
 
+**It is faster than a bite** [S Jessie, 24 Dec: "yes ingestion is faster than a bite"]. A bite leaves a trace in a
+wound and takes med71's four days; a mouthful goes straight into the gut and takes about sixteen hours raw or
+twenty-seven seared. `DOSE16` wraps `courseTimes72` for a flesh course it started, and leaves every other course,
+the player's included, exactly as it was.
+
 A dosed vessel infects exactly one person, the first to drink or eat from it: **[J]** "only one person ingest it and turns
 (canon)". The 95% is untouched.
 
