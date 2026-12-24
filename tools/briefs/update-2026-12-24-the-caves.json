@@ -1,0 +1,26 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   \u2022   THE MAN WHO TAKES HER DOWN",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The caves, the ancestors, and a man who will not say",
+   "sections": [
+    ["Who takes her down", "Jessie, 24 Dec: one of the men tells Lisuna about the caves, takes her there and goes in with her. He is Oren Clay, 32, of the Reed House \u2014 her own house. The cast file already made him this man: what he carries is \u201cwhat was really inside the coat at the church\u201d, his one goal is never to have to say aloud what the coat held, his manner is written down as guarded, and he keeps Oswin fed from his own arm."],
+    ["His shame is the information", "Jessie: \u201cEssentially his shame should tell you he has killed before, you just don't know who.\u201d He tells her what the flesh does; she asks how he knows; he looks at his hands, at the coat, anywhere but at her, and then says he is not going to tell her. Nothing in this mission or any other says who. No later scene answers it. If the player goes digging they find people who will not say \u2014 that is the end of the thread, not a puzzle with a solution."],
+    ["Going down is a trespass", "Jessie: \u201cThem being down there is very frowned upon because that is their ancestors.\u201d The caves hold the island's dead, and the feral Pale sheltering in them are the ancestors, the ones who came home unnamed and uncalled. The language already has the words: kero, ancestor; vastan, the Keeping, the duties between the living, the dead and the land; aanve, a broken Keeping. Nobody in the village would go down there. The scene must feel wrong before a blow is struck."],
+    ["The first real Pale fight", "Jessie: they meet a pack of feral Pale and have to fight, and \u201cit'll be different because Lisuna and the man have experience fighting them.\u201d So the player's introduction to Pale combat is taught by two people who are already good at it. Oren calls three rules across the chamber while they are being used \u2014 watch the eyes, never alone, go for the bone \u2014 and every one is a thing he should have no way of knowing. The tutorial is the evidence."],
+    ["Mateo's version is harder", "Jessie: \u201cMateo should have difficulty in his mission it should be harder to show that he's never done it before.\u201d Same enemy, two difficulty profiles, and the difficulty is the characterisation. She is fluent and he is not. The player meets the Pale competent, then has to meet them clumsy. This is a rule for Mateo's missions generally, not only this one."]
+   ]
+  },
+  "Esmaru-v1.10-Language-Brief.pdf": {
+   "title": "The words for what they break",
+   "sections": [
+    ["Three words the caves need", "kero, ancestor. vastan, the Keeping: the duties between the living, the dead and the land. aanve, a broken Keeping, a debt to the dead. All three were already in the lexicon; the cave scene is the first time they are used in anger."],
+    ["The worst line in the mission", "Keroli aatha. Nuvetanli ma aatha. \u2014 \u201cThey're ancestors. They aren't Pale ones.\u201d Oren says it at the mouth of the cave. It is not a warning about monsters; it is him telling her whose house she is about to walk into."],
+    ["What he will not say", "Ne ma lenonka \u2014 \u201cI'm not going to tell you.\u201d Four words, after four or five seconds of silence, with no anger in them. The performance carries the whole beat; the words carry almost none of it."],
+    ["Checked", "29 of the mission's Keilan lines read RIGHT against tools/keilan/check.cjs and two read LOOK, one of which is Ralena's existing in-game take. None read WRONG. They still need Jessie."]
+   ]
+  }
+ }
+}

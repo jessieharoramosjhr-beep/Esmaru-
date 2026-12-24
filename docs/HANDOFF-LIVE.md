@@ -12,7 +12,9 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - **Design record:** `docs/plans/LISUNA-POISON.md` (her decisions in her words, the three doors, what killing each man
   costs the story, and four open questions for her). **Research:** `docs/SHEPHERDS-POLE.md`.
 - **Script package:** `docs/scripts/lisuna/open/the-hungry-men/` — Word script, README, dialogue sheet and ElevenLabs
-  sheet, 25 takes to record and 4 optional. The Castilian is given in real spelling with a sounded-out table under it,
+  sheet, 40 takes to record and 7 optional. It now carries the cave sequence: Oren Clay takes her down, she follows him
+  through a system he knows far too well, a pack of feral Pale is the player's first real Pale fight, and his shame
+  when she asks how he knows is the whole of what she learns. 29 Keilan lines check RIGHT, 2 LOOK, none WRONG. The Castilian is given in real spelling with a sounded-out table under it,
   one paste per line. Mission file: `tools/scripts/missions/the-hungry-men.py`.
 - **New modules:** `055zzzzz7-shepherds-pole.js` (POLE16), `055zzzzz8-bone-blade.js` (BONE16),
   `055zzzzz9-dosed-food.js` (DOSE16). One line changed in `055zzzd-the-bite.js` so a course taken by eating shows the

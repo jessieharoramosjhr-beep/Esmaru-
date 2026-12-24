@@ -189,6 +189,24 @@ open questions are listed in §9; nothing there is settled here.
   among the settlers; the claim and the writ.
 - **Family:** courting, a partner, a family at a home they share, the family book, and the heir.
 
+## 6b. His missions are harder, and that is the point [S Jessie, 24 Dec 2026]
+
+> "Mateo should have difficulty in his mission it should be harder to show that he's never done it before."
+
+Where Mateo does a thing an islander has done all their life, **his version is the harder one**, and the difficulty is
+the characterisation rather than a balance number. He is twenty-three, from a muleteer family in Castile, holding a
+stolen charter, and he has never fought anything that was not a man.
+
+The first case is Pale combat. In The Hungry Men (`docs/plans/LISUNA-POISON.md`) Lisuna meets a pack in the caves with
+Oren Clay beside her, and the pair of them are fluent: he calls the three rules — watch the eyes, never alone, go for
+the bone — while they use them. **Mateo's first Pale should read as the opposite of that:** slower recovery between
+swings, no reach advantage, nobody calling anything, and no idea which way a starving one will break. He should lose
+ground, and winning should feel like luck rather than craft.
+
+The same rule applies wherever else the two sides of the game do the same thing: climbing, the sea, butchery, the
+weather, reading the island. She is practised and he is not, and the controller should say so before any line of
+dialogue does.
+
 ## 7. What the island sees in him [G, from the built lines]
 
 - **The Keilan:** the keepers of the island's wood, the spring and the names judge him by what he does with his hands

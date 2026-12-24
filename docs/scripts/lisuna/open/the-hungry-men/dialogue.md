@@ -13,11 +13,29 @@ In the order the player meets them. The English is the caption, word for word fr
 | H01 | Ralena | Kune. Taloli kune thasvatha. | Meat. They want meat. | breakfast, after the shadowing | `game/audio/voice/ralena-ptsd/ralena_hungry_01.mp3` |
 | H01 | Ralena | Thusan talo huse kuthetha. | A hungry man takes everything. | the sentence that gives Lisuna the idea | `game/audio/voice/ralena-ptsd/ralena_hungry_02.mp3` |
 | H01 | Ralena | Si tale thethel aailka. Hensi? Neki elve. | I want to know why you were close enough to hear it. | if Lisuna admits where she heard it | `game/audio/voice/ralena-ptsd/ralena_hungry_03.mp3` |
+| H01 | Oren | Si nuvetan thasvatha. Ne tensitha. | You want a Pale one. I know. | he finds her on the path | `game/audio/voice/oren/oren_hungry_01.mp3` |
+| H01 | Oren | Nuvetanli humeiki ma henetha. Humenki henetha. | They don't hide at night. They hide in the dark. | before they go down | `game/audio/voice/oren/oren_hungry_02.mp3` |
+| H01 | Oren | Keroli aatha. Nuvetanli ma aatha. | They're ancestors. They aren't Pale ones. | at the mouth of the cave | `game/audio/voice/oren/oren_hungry_10.mp3` |
+| H01 | Oren | Vastan hokatha. Taloli lutheki ma aikosen. | This is the Keeping. Nobody comes down here. | going in | `game/audio/voice/oren/oren_hungry_11.mp3` |
+| H01 | Oren | Neki lotunsa nala. Luthe theke. Ma lenu. | Stay at my back. Watch the ground. Don't talk. | going in | `game/audio/voice/oren/oren_hungry_03.mp3` |
 | H01 | Ivo | Tavi nutera nala. | Hold it with both hands. | her memory, the first time on the pole | `game/audio/voice/ivo/ivo_hungry_01.mp3` |
 | H01 | Ivo | Luthe theke. Mave lotunsa nala. | Watch the ground. Keep the point behind you. | her memory | `game/audio/voice/ivo/ivo_hungry_02.mp3` |
 | H01 | Nessa | Heimes nala. Nute tulme. | Hold it quietly. Close your hand. | her voice in Lisuna's head, in the cave | `game/audio/voice/nessa/nessa_hungry_01.mp3` |
+| H01 | Oren | Ko luthe nehus aatha. | That floor is bad. | leading her down | `game/audio/voice/oren/oren_hungry_04.mp3` |
+| H01 | Oren | Tavu. | Wait. | the pack | `game/audio/voice/oren/oren_hungry_05.mp3` |
+| H01 | Oren | Nuvetanli. Veken! | Pale ones. Fight! | the pack | `game/audio/voice/oren/oren_hungry_06.mp3` |
+| H01 | Oren | Ainul theke. Ta aikonka. | Watch its eyes. It's coming. | the pack | `game/audio/voice/oren/oren_hungry_12.mp3` |
+| H01 | Oren | Aansa ma veken! Tavi veken! | Don't fight alone! Fight as two! | the pack | `game/audio/voice/oren/oren_hungry_13.mp3` |
+| H01 | Oren | Aho kesa. Mave ma kesa. | Cut the bone. Don't cut the mouth. | the pack | `game/audio/voice/oren/oren_hungry_14.mp3` |
+| H01 | Lisuna | Ne kero thunsiltha. | I killed an ancestor. | thought, after the fight | `game/audio/voice/lisuna/lisuna_hungry_t6.mp3`, optional |
+| H01 | Oren | Kune musen aatha. Talo ko moliltha. Ta hentilka. | The flesh is foul. A man ate it. He died. | the aftermath | `game/audio/voice/oren/oren_hungry_07.mp3` |
 | H01 | Lisuna | Ko talo aailtha. | That was a person. | thought, over the body | `game/audio/voice/lisuna/lisuna_hungry_t2.mp3`, optional |
+| H01 | Lisuna | Si hensi tensine? | How do you know that? | after the flesh | `game/audio/voice/lisuna/lisuna_hungry_q1.mp3` |
+| H01 | Oren | Ne ma lenonka. | I'm not going to tell you. | she asked how he knows | `game/audio/voice/oren/oren_hungry_08.mp3` |
+| H01 | Lisuna | Ta talo thunsilka. Ne ko tensitha. Ne ne ma tensitha. | He has killed somebody. I know that much. I don't know who. | thought, climbing out | `game/audio/voice/lisuna/lisuna_hungry_t5.mp3`, optional |
+| H01 | Lisuna | Ta ko nehus tensitha. Ne ko tavu tensitha. | He has done this before. So have I now. | thought, after the fight | `game/audio/voice/lisuna/lisuna_hungry_t7.mp3`, optional |
 | H01 | Lisuna | Ne kune hokiltha. Ne ko ma thekiltha. | I carried it down. I didn’t look at it. | thought, the climb out | `game/audio/voice/lisuna/lisuna_hungry_t3.mp3`, optional |
+| H01 | Oren | Huseki ma lenu. Inuki ma lenu. | Don't tell anyone. Don't tell your mother. | on the way out | `game/audio/voice/oren/oren_hungry_09.mp3` |
 | H02 | Gil | Dame el agua. Me muero de sed. | Give me the water. I’m dying of thirst. | the jug on the spring path | `game/audio/voice/gil/gil_hungry_04.mp3` |
 | H03 | Diego | ¿Y esto? ¿Qué carne es? | And this? What meat is this? | at the landing, taking the bowl | `game/audio/voice/diego/diego_hungry_01.mp3` |
 | H03 | Lisuna | Cabra. | Goat. | the lie | `game/audio/voice/lisuna/lisuna_hungry_c1.mp3` |
