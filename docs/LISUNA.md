@@ -144,7 +144,7 @@ facts. Gaps are named at the end.
   taught Lisuna to use a blade on a body, which is why she is the one who notices what is on it later.
 - **Both are in her inventory, and she uses them like any other weapon** [S Jessie, 24 Dec: "Also put the bone and
   Shepards pole in her inventory, she should be able to use like any other weapon"]. KIT16
-  (`source/main/055zzzzza-lisuna-kit.js`) hands them over whenever the player is Lisuna, in her own days or in one of
+  (`source/main/055zzzzzq-lisuna-kit.js`) hands them over whenever the player is Lisuna, in her own days or in one of
   her days inside Mateo's story. They go on the hotbar like anything else; nothing about holding or swinging them is
   special-cased. Given once: a pole she loses or trades stays lost.
 - **Able to fight is not able to win.** Jessie: "the reason she's so scared is because she had heard the story, he father

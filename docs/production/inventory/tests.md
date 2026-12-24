@@ -60,7 +60,7 @@
 | [tests/ground-combat.cjs](../../../tests/ground-combat.cjs) | 4229 |
 | [tests/hair-strands.cjs](../../../tests/hair-strands.cjs) | 8386 |
 | [tests/hands-pad.cjs](../../../tests/hands-pad.cjs) | 2276 |
-| [tests/hands.cjs](../../../tests/hands.cjs) | 10221 |
+| [tests/hands.cjs](../../../tests/hands.cjs) | 10217 |
 | [tests/heed-play.cjs](../../../tests/heed-play.cjs) | 7000 |
 | [tests/her-safe-house.cjs](../../../tests/her-safe-house.cjs) | 11646 |
 | [tests/holding-house.cjs](../../../tests/holding-house.cjs) | 13605 |
@@ -137,6 +137,7 @@
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
 | [tests/story-replay-more.cjs](../../../tests/story-replay-more.cjs) | 7052 |
 | [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 13008 |
+| [tests/story-start.cjs](../../../tests/story-start.cjs) | 6203 |
 | [tests/story.cjs](../../../tests/story.cjs) | 11554 |
 | [tests/strays-closeup.cjs](../../../tests/strays-closeup.cjs) | 2120 |
 | [tests/strike-pad.cjs](../../../tests/strike-pad.cjs) | 1341 |
@@ -151,7 +152,7 @@
 | [tests/time-caves.cjs](../../../tests/time-caves.cjs) | 7426 |
 | [tests/title-iphone.cjs](../../../tests/title-iphone.cjs) | 14308 |
 | [tests/torch.cjs](../../../tests/torch.cjs) | 12764 |
-| [tests/two-steps-out.cjs](../../../tests/two-steps-out.cjs) | 22095 |
+| [tests/two-steps-out.cjs](../../../tests/two-steps-out.cjs) | 22091 |
 | [tests/vale-footing.cjs](../../../tests/vale-footing.cjs) | 5696 |
 | [tests/valley-voices.cjs](../../../tests/valley-voices.cjs) | 2014 |
 | [tests/village-homes.cjs](../../../tests/village-homes.cjs) | 10509 |
@@ -159,11 +160,11 @@
 | [tests/watch-play.cjs](../../../tests/watch-play.cjs) | 3014 |
 | [tests/water-party.cjs](../../../tests/water-party.cjs) | 3236 |
 | [tests/whistle.cjs](../../../tests/whistle.cjs) | 4299 |
-| [tests/who-wakes.cjs](../../../tests/who-wakes.cjs) | 7365 |
-| [tests/wild-arrivals.cjs](../../../tests/wild-arrivals.cjs) | 19379 |
+| [tests/who-wakes.cjs](../../../tests/who-wakes.cjs) | 7361 |
+| [tests/wild-arrivals.cjs](../../../tests/wild-arrivals.cjs) | 19458 |
 | [tests/wild-closeup.cjs](../../../tests/wild-closeup.cjs) | 1953 |
 | [tests/wild-voices.cjs](../../../tests/wild-voices.cjs) | 2345 |
 | [tests/worn-paths.cjs](../../../tests/worn-paths.cjs) | 13933 |
 | [tests/wounds.cjs](../../../tests/wounds.cjs) | 15816 |
-| [tests/xbox-pad.cjs](../../../tests/xbox-pad.cjs) | 4836 |
+| [tests/xbox-pad.cjs](../../../tests/xbox-pad.cjs) | 5146 |
 | [tests/y-centre.cjs](../../../tests/y-centre.cjs) | 6009 |

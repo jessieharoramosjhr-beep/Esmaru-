@@ -1,5 +1,5 @@
 /* =====================================================================================================================
-   055zzzzzc SAFE16 (HH.safeHouse16): her house is her safe house, and the pole lives on its spot in it.
+   055zzzzzr SAFE16 (HH.safeHouse16): her house is her safe house, and the pole lives on its spot in it.
 
    Jessie, 24 Dec 2026, deciding how Lisuna comes by the shepherd's pole and the bone knife:
      "She should have the bone and the pole from the beginning, or she has to pick it up from her house as she goes for
@@ -220,7 +220,7 @@ const SAFE16 = (() => {
   } catch (x) { err(x, 'hooks'); }
 
   /* ---------- the pole itself, leaning where she left it ----------
-     Built the way 055zzzzz8 builds its lamp: a mesh registered once in C117_BUILD, placed with c117TRS. Three point
+     Built the way the common (055zzzzz8) builds its things: a mesh registered once in C117_BUILD, placed with c117TRS. Three point
      one metres of Canary pine, thicker at the butt, two bindings and the bone point, leaning back against the wall.
      Frame rules: the mesh is built once, the matrix is made only when the pole is actually on its spot and she is
      near enough to see it, and nothing is allocated when it is in her hands. */

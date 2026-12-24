@@ -80,11 +80,11 @@ module.exports = (async () => {
     /* the Story opens with Lisuna's film (055zzz4): wait for its dialog (and, if the browser can play it, the film), then B skips */
     await page.waitForSelector('#secondKnock', { state: 'attached', timeout: 60000 });
     await page.waitForFunction(() => { const v = document.querySelector('#secondKnock video'); return !v || v.currentTime > 0.1 || !!v.error || !!document.getElementById('lisunaNight'); }, null, { timeout: 45000 }).catch(() => {});
-    /* LISUNA=play leaves the prologue open for the Lisuna tests; every other test skips it with B */
+    /* LISUNA=play leaves the film open for the Lisuna tests. Every other test is about Mateo and asks for his landing. */
     if (process.env.LISUNA !== 'play') {
       const pad = require('./xbox-pad.cjs');
-      if (process.env.PAD !== '0') await pad.press(page, pad.B);
-      else await page.keyboard.press('Escape');
+      if (process.env.PAD !== '0') await pad.asMateo(page);
+      else { await page.evaluate(() => { window.__asMateo16 = true; }); await page.keyboard.press('Escape'); }
       await page.waitForSelector('#screen [data-own16]', { state: "attached", timeout: 45000 });
     }
   }

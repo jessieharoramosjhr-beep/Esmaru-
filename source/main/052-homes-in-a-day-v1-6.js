@@ -594,7 +594,7 @@ function firstBank18(s,boat,route,beds){
   return level>=0?level:fallback;
  }
  function dawn(){
-  // Only a completed vigil owns this objective. Existing saves and the title skip keep the original arrival.
+  // Only a completed vigil owns this objective. Saves from before her act keep the original arrival.
   if(R.lisuna?.post){
     const q=R.route[lookoutIndex()];
     if(q){

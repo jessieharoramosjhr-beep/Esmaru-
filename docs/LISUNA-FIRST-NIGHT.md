@@ -8,7 +8,7 @@
 
 ## Playable opening
 
-[G] Select The Story. A advances from the first film to campaign setup. B skips the prologue before accepting it. The island loads after the sisters question. The opening checkpoint holds a pending mission. Loading it restarts supper. The final warning is saved at dawn, before normal gameplay as Mateo.
+[G] Select The Story. A, B, Escape or a tap skips the first film and goes on to campaign setup. Every way out of the film begins Lisuna's act (Jessie, 23 Dec 2026: "when I start the game, it starts as Mateo again ... we literally have the whole first 3 days as Lisuna"; until then B dropped her whole act). To leave a stretch of it, use Skip checkpoint on the pause screen. The island loads after the sisters question. The opening checkpoint holds a pending mission. Loading it restarts supper. The final warning is saved at dawn, before normal gameplay as Mateo.
 
 - Saving half the bread lets Lisuna offer it to Aulinai. Aulinai still knows their childhood rule for sharing but cannot eat it.
 - Telling Ralena changes the parting words and the lamp at the return. Lying makes Lisuna’s mother wait without knowing where she went.

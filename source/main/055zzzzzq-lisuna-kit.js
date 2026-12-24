@@ -1,5 +1,5 @@
 /* =====================================================================================================================
-   055zzzzza KIT16 (HH.lisunaKit16): what Lisuna carries.
+   055zzzzzq KIT16 (HH.lisunaKit16): what Lisuna carries.
 
    What: her shepherd's pole (`pole16`, POLE16) and her carved bone knife (`ivuus16`, BONE16) go into her inventory and
    onto her hotbar, so they are picked, held, swung and carried like any other weapon in the game. Nothing special
@@ -25,7 +25,7 @@
    ===================================================================================================================== */
 const KIT16 = (() => {
   const ST = { pole: 0, knife: 0, err: '' };
-  /* In the module, carried in the save by the hooks below; `story` is no global here. See 055zzzzzc for the whole story. */
+  /* In the module, carried in the save by the hooks below; `story` is no global here. See 055zzzzzr for the whole story. */
   const REC = { pole: 0, knife: 0 };
   const rec = () => REC;
 
@@ -71,7 +71,7 @@ const KIT16 = (() => {
       const R = rec(); if (R.pole && R.knife) return r;          /* both out: stop asking */
       acc += dt || 0; if (acc < 2) return r; acc = 0;
       /* Jessie, 24 Dec: the pole lives on its spot in her house and she takes it on the way out, so nothing is handed
-         over here any more. SAFE16 (055zzzzzc) is the only way she is armed. Kept as the fallback for a save that is
+         over here any more. SAFE16 (055zzzzzr) is the only way she is armed. Kept as the fallback for a save that is
          already past the house with neither in hand, so nobody is left defenceless by the change. */
       if (hers() && !(HH.safeHouse16 && HH.safeHouse16.spotted())) give(false);
     } catch (x) { ST.err = 'tick: ' + String(x && x.message || x); }

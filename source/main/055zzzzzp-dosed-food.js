@@ -1,5 +1,5 @@
 /* =====================================================================================================================
-   055zzzzz9 DOSE16 (HH.dose16): Pale flesh put into water or food.
+   055zzzzzp DOSE16 (HH.dose16): Pale flesh put into water or food.
 
    What: a vessel or a meal can be made to carry Pale flesh — wrung into a water jug, cut fine into a pot, cooked and
    handed over as a gift. Whoever swallows the first of it takes the Pale sickness by med71's own FLESH route, and then
@@ -24,7 +24,7 @@
    COOK16 exactly as before.
    Frame rules: one 2 s poll shared with nothing, no allocation in it; the marks are a short fixed list.
    Save: dose16 {marks:[...]} through extSave/extLoad (optional; an old save has none and loads).
-   Test: tests/dosed-food.cjs.
+   Test: tests/pole-and-flesh.cjs.
    ===================================================================================================================== */
 const DOSE16 = (() => {
   const MAX = 6;                      /* how many dosed things can be standing in the world at once */
