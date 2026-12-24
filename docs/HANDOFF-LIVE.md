@@ -30,8 +30,8 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   1. Polish on these six: the pale speck at the corner of the mouth, bodies a little more orange than faces, Dara's angular curls, the
      ends of Oren's beard, a pale streak on his forearm; a young, dark-haired Ralena for her memory of the raid.
   2. The rest of her people, one push each: Aulinai and Oswin, then Amara, Willa, Lina, Kellan, Soren, Bram, Toma, Nessa, Tobin.
-  3. Clothes: real goatskin, rush and plait on the garments of `docs/CLOTHING.md` (tiles started in the session's own files, not in the
-     game), and tops, sashes, sandals and beads that fit each body instead of floating.
+  3. Clothes: real goatskin, rush and plait on the garments of `docs/CLOTHING.md` (`tools/cloth/tiles.py` makes the
+     tiles: unfinished, on the work branch only, nothing in the game uses it yet), and tops, sashes, sandals and beads that fit each body instead of floating.
   4. Mateo: his hair and cap, then the same skin and light as these.
 - Seen, not looked into: (a) in the first seconds of the supper on a slow machine, house walls and a crate can show as raw blocks while the
   world loads; (b) `tests/story.cjs` on the merged build stopped passing at "dry, stationary start": on that island the founder slides 1.4 m
