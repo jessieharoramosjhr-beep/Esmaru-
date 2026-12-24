@@ -96,3 +96,10 @@ for realism"). The other briefs follow when the work itself lands (tools/briefs/
 Reference Art brief, the Game Bible, the Development Notes and the Mainland Peoples brief open with it. The art brief's
 rules and its image prompt, and the Game Bible's "What the game is", now say photorealism in place. CLAUDE.md says it too.
 The Gameplay, Language, Music and Screenshots briefs are untouched (tools/briefs/update-2026-12-24-photorealism.json).
+
+24 December update: the art style is realism, hyper-realism and photorealism, blood and bloodstains included (Jessie, 24 Dec:
+"even the blood and bloodstains, update the art style in the brief to go for, realism, hyper realism, and photo realism").
+The Reference Art brief and the Game Bible open with it; the art brief's rules, its image prompt and its line on blood, and
+the Game Bible's "What the game is", are corrected in place. CLAUDE.md says it too. It covers how blood leaves the body, how it
+dries, what stays on grass, soil, sand, stone and bark, and being eaten alive. The build of it is not on main yet. The other
+briefs are untouched (tools/briefs/update-2026-12-24-hyperrealism.json).
