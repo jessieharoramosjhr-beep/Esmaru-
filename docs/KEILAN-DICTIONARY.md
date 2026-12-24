@@ -73,6 +73,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | selvisiltha | wash + past + I saw it myself | Ne veel selvisiltha. |
 | siki | you (one person) + toward | Siki ne vastiltha. |
 | sililne | you (several) + past + question | Hen sililne? |
+| silontha | hear + of + I saw it myself | Ne te nesara ma silontha. |
 | silosen | hear + I was told | Inura: suthumin kehi aa kei, maiseli tesave silosen. |
 | silotha | hear + I saw it myself | Anai molo, ne silotha. |
 | sin | you (one person) + of | Sin nute kaala. |
@@ -382,6 +383,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | neno | village |
 | nera | we (not you) |
 | nerethu | always |
+| nesara | bitch: an ugly word for a woman |
 | nesas | harvest |
 | nesis | big |
 | nethuso | price |

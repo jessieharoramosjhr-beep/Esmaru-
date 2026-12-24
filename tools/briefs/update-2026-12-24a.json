@@ -1,0 +1,83 @@
+{
+  "label": "E S M A R U   /   24 DECEMBER 2026   •   OSWIN ANSWERS",
+  "footer": "Current direction   /   Earlier editions follow for reference",
+  "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+  "briefs": {
+    "Esmaru-v1.10-Game-Bible.docx": {
+      "title": "Oswin answers, and a new word",
+      "sections": [
+        [
+          "What Jessie sent",
+          "24 Dec: Oswin’s two lines and Lisuna’s “Dara has to know. He’s her brother.” Every spoken line of Follow the Bare Prints now plays."
+        ],
+        [
+          "How he sounds",
+          "Oswin is a breath late on everything, like a man who has just woken and thinks it is an ordinary evening. He offers to tie Oren’s bandage. He asks if the boat stayed dry."
+        ],
+        [
+          "Telling Oren no",
+          "Lisuna says it out loud. The picture waits for her, then Oren looks at her for a long time."
+        ],
+        [
+          "A new Keilan word",
+          "nesara (neh-SAH-rah): bitch, an ugly word for a woman. Jessie asked for it on 24 Dec."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+      "title": "Oswin answers, and a new word",
+      "sections": [
+        [
+          "What Jessie sent",
+          "24 Dec: Oswin’s two lines and Lisuna’s “Dara has to know. He’s her brother.” Every spoken line of Follow the Bare Prints now plays."
+        ],
+        [
+          "Timing over the wall",
+          "Oswin’s lines last as long as his voice, as Oren’s do. Calling out, being seen or stepping away cuts either of them off."
+        ],
+        [
+          "Tests",
+          "tests/bowl-and-knot.cjs plays four ways through on the controller, and once with the sound off."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Language-Brief.pdf": {
+      "title": "Oswin answers, and a new word",
+      "sections": [
+        [
+          "A new Keilan word",
+          "nesara (neh-SAH-rah): bitch, an ugly word for a woman. Jessie asked for it on 24 Dec."
+        ],
+        [
+          "Where it comes from",
+          "Lisuna already muttered it in the game (“Tah neh-shah-rah”, recorded 18 Dec). Keilan has no “sh”, so it is written nesara."
+        ],
+        [
+          "Where it is used",
+          "Where Have You Been: “Ne te nesara ma silontha.” I will not listen to this bitch. It used to say “that woman”. Not recorded yet."
+        ],
+        [
+          "On its own",
+          "“Te nesara!” This bitch!"
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "Oswin answers, and a new word",
+      "sections": [
+        [
+          "What Jessie sent",
+          "24 Dec: Oswin’s two lines and Lisuna’s “Dara has to know. He’s her brother.” Every spoken line of Follow the Bare Prints now plays."
+        ],
+        [
+          "Voices",
+          "Oswin’s takes are in game/audio/voice/oswin. His voice is set for The Treeline too."
+        ],
+        [
+          "The word",
+          "nesara is in tools/keilan/additions.json and in the game’s own dictionary (055zzzzy)."
+        ]
+      ]
+    }
+  }
+}

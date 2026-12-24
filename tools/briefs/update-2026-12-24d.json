@@ -1,0 +1,69 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   RALENA'S MEMORY: THE BLOOD, AND THE MAN WHO ROWS AWAY",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Avela's death: the blood is seen, and his killer rows away",
+   "sections": [
+    [
+     "What Jessie asked for",
+     "Jessie, 24 December 2026: “make sure that in the scene that Avela dies that you can see the blood mechanics shown”, and “You should be able to see the man who killed avela rowing away as the pale ones come”. The first replaces the earlier choice, of 21 December, to keep the wound off the screen."
+    ],
+    [
+     "What Ralena remembers now",
+     "The raider's blade opens Avela's throat and the blood comes in beats, over his hands, down his chest and his cloak, onto the black sand. It is still coming, weaker, while she runs to him and calls that he is right there. It has stopped before the Pale reach him. The raider has it on his hands and arm. The Pale get it on their hands, then their mouths."
+    ],
+    [
+     "The man who did it",
+     "He walks off with the steel in his hand, wades out to a small boat lying off the strand, shoves it away and takes the oars. A man rowing sits with his back to where he is going, so he leaves looking at her. He crosses the water behind Avela while the Pale come in along the sand, a lantern on the stern bench before him. At her last look the lantern is a speck far out."
+    ],
+    [
+     "Why it matters",
+     "She was close enough to see that his heart was still going, and she was held back. That is what she carries to the supper table and will not tell Lisuna."
+    ],
+    [
+     "When the cut comes back",
+     "Half a second, slowed, later in the memory. It is the first moment again, as she keeps it: clean sand, the first beat."
+    ],
+    [
+     "With care",
+     "Two short shots were added: two seconds on the sand beside him, his face turned away, and one over him toward the boat. Lisuna sees none of it. When the memory ends, every trace goes: it happened nearly twenty years ago."
+    ],
+    [
+     "Where to look",
+     "docs/plans/RALENA-FLASHBACK.md, “The blood” and “He rows away”. docs/WOUNDS.md, “Avela: one cut across the throat”, with sources. Pictures: qa/avela/."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Ralena's memory: blood, and a boat",
+   "sections": [
+    [
+     "The module",
+     "055zzzzzj-avela.js wraps the memory (055zzzl). It opens one real wound on Avela at 3.98 s and lets the shared modules do the rest: the wound, the hands, the beats and drops, the sand, the cloak."
+    ],
+    [
+     "The boat",
+     "055zzzl-ralena-memory.js: berth() finds water deep enough beside the strand once, lane() is the way he rows, boat(t) draws the longboat, two oars and the lantern from the scene's clock alone, so any frame can be drawn on its own. The pose is oars16. The memory object gives it as m.skiff."
+    ],
+    [
+     "For any other scene like it",
+     "Add everyone in it to HH.wounds16.mem. They are then never saved, never count as evidence, and bleed wherever the camera is. Give the scene's own time to BLEED16.given each frame. When it ends, call HH.bleed16.forget() and clear mem."
+    ],
+    [
+     "On a wound",
+     "fl multiplies its flow (two great vessels under one cut). hs is how many seconds the hands hold it before they let go."
+    ],
+    [
+     "Fixed for the whole game",
+     "Night and dawn mist is measured to the water, not to the sea floor beneath it, and thins into the low sky; the hard black band at the horizon and the pale shapes in the sea are gone (014). A directed shot can thin it with marine16.veil. Cloth on anyone lying on a slope now rests on the ground that is seen; it used to hang on the hidden blocks beneath, up to half a metre up (032). A drop of blood that meets gently rising ground no longer counts as hitting a wall, which drew straight red lines on the ground (055zzzzzh, 055zzzzzi). Face down on a wound, blood goes into the ground and does not spray."
+    ],
+    [
+     "The test",
+     "tests/avela.cjs plays the scene on the virtual pad, checks the order of it, and checks that nothing is left afterwards."
+    ]
+   ]
+  }
+ }
+}

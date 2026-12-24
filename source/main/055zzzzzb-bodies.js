@@ -5,7 +5,7 @@
    were still a whole dressed person painted beige. When the body was buried or taken, the ground forgot it at once.
 
    What this does. The rules of decay stay ROT16's (055zzf). This changes only what is seen.
-     flesh     goes in patches, the face, the hands and the feet ahead of the trunk, and shows real bones underneath (010, uRotB)
+     flesh     goes in patches, the face, the hands and the feet ahead of the trunk, and shows real bones underneath (uRotB, added to the body shader through BODYGL16)
      clothes   sink onto what is left and rot into holes
      bones     a skeleton built once from the joints of that body, so it lies as they fell. Where animals fed, parts of it lie apart.
      ground    a soft stain in the shape of the slope, dark and greasy at first, the grass yellow round it. It stays after a burial, and
@@ -20,6 +20,14 @@
    Written with care: nothing sprays, nothing is played for shock. A small body is drawn by the same rules as any other.
    Frame rules: one skeleton is built at most in a frame, and kept; the stain is one small mesh a body, multiplied over the ground so it takes the
    ground's own light; flies are positions from the clock. Nothing is drawn past 45 m, flies past 9 m. */
+/* the body shader's part of it, added through BODYGL16 (010) */
+BODYGL16.vHead += 'uniform vec4 uRotB;';
+BODYGL16.vPos += `if(uRotB.z>.001){float kB=uRotB.z,limb=step(2.5,bn)*step(bn,10.5),trunk=step(bn,1.5)+step(10.5,bn)*step(bn,12.5);pA.xz*=1.-kB*limb*.42;pB.xz*=1.-kB*limb*.42;pA.z*=1.-kB*trunk*.4;pB.z*=1.-kB*trunk*.4;pA.x*=1.-kB*trunk*.08;pB.x*=1.-kB*trunk*.08;}`;
+BODYGL16.vEnd += 'if(uRotB.z>.001)wp.y-=.045*uRotB.z;';
+BODYGL16.fHead += 'uniform vec4 uRotB;';
+BODYGL16.fSkin += `if(uRotB.x+uRotB.y>.002){vec3 qb=vLP*27.+uRotB.w;float n1=sin(qb.x*1.1+sin(qb.y*.9)*1.7)*sin(qb.y*1.3+sin(qb.z*1.1)*1.5)*sin(qb.z*1.2+sin(qb.x*.8)*1.6)*.5+.5,n2=sin(qb.x*3.1+qb.y*1.7)*sin(qb.y*2.9-qb.z*2.1)*sin(qb.z*3.3+qb.x*1.3)*.5+.5,nb=n1*.68+n2*.32;
+float part=abs(vBn-2.)<.5?.2:vBn>18.5?.24:vBn>2.5&&vBn<10.5?.05:-.05;float gone=uRotB.x*1.5-.3+part*step(.03,uRotB.x);if(eye>.5&&uRotB.x>.05)discard;if(skin+hair>.5){if(nb<gone)discard;cc=mix(cc,vec3(.085,.05,.035),(1.-smoothstep(gone,gone+.16,nb))*.85);}
+else if(cloth+leather>.5){float ho=uRotB.y*1.15-.12;float nc=n2*.6+n1*.4;if(nc<ho)discard;cc=mix(cc,cc*vec3(.42,.36,.3),clamp(uRotB.y*1.6,0.,.75)+(1.-smoothstep(ho,ho+.1,nc))*step(.01,uRotB.y)*.25);}}`;
 const BODY16 = { on: true, err: null, bones: 0, stains: 0, flies: 0, list: [] };
 HH.bodies16 = (() => {
   const M = BODY16, clamp = (v, a, b) => v < a ? a : v > b ? b : v, sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -74,7 +82,7 @@ HH.bodies16 = (() => {
     off = null;
   }
   const NEED = [];
-  function drop(r) { const m = IB82.M[r.name]; if (m) { if (m.buf) gl.deleteBuffer(m.buf); delete IB82.M[r.name]; } delete IB82.q[r.name]; r.name = ''; r.J = null; }
+  function drop(r) { const m = IB82.M[r.name]; if (m) { if (m.buf) gl.deleteBuffer(m.buf); delete IB82.M[r.name]; } if (IB82.q[r.name]) IB82.q[r.name].n = 0; r.name = ''; r.J = null; }
   function bonesFor(p, r) { /* after the body is drawn its joints stand in HM.w */
     const J = capture(); if (!J) return; if (r.name && Math.hypot(J.PEL.p[0] - r.at[0], J.PEL.p[2] - r.at[2]) < .12 && r.eat === !!p.eaten72 && r.old === ((p.add16 || 0) > 250)) return;
     drop(r); r.J = J; r.at = [J.PEL.p[0], p.y, J.PEL.p[2]]; r.eat = !!p.eaten72; r.old = (p.add16 || 0) > 250; r.name = 'bones16_' + r.u; ib82Def(r.name, s => build(s, r, p), { yaw: false }); M.bones++;
@@ -98,11 +106,11 @@ void main(){vec2 w=vW.xz;float a=n(w*3.1+uA.w)*.5+n(w*7.3)*.3+n(w*17.)*.2,fine=n
   const ageOf = o => o.a + Math.max(0, (dayCount || 0) - (o.d || 0)) * 14;
   const A4 = new Float32Array(4);
   function drawStains(any) {
-    let pr = null; M.stains = 0;
+    let pr = null, wasB = false, wasC = false; M.stains = 0;
     for (const o of M.list) { const d2 = (o.x - camEx) ** 2 + (o.z - camEz) ** 2; if (d2 > 1900) continue; const a = ageOf(o); A4[0] = sm(8, 95, a) * (1 - sm(260, 520, a) * .85); A4[1] = sm(30, 130, a) * (1 - sm(230, 330, a)); A4[2] = sm(235, 420, a) * (1 - sm(900, 1500, a)); A4[3] = (o.x * 3.7 + o.z * 1.9) % 17; if (A4[0] + A4[1] + A4[2] < .02) continue;
-      if (!o.buf) stainMesh(o); if (!pr) { pr = stainProg(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aQ); gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.enable(gl.BLEND); gl.blendFunc(gl.DST_COLOR, gl.SRC_COLOR); gl.depthMask(false); gl.disable(gl.CULL_FACE); }
+      if (!o.buf) stainMesh(o); if (!pr) { pr = stainProg(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aQ); gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); wasB = gl.isEnabled(gl.BLEND); wasC = gl.isEnabled(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.DST_COLOR, gl.SRC_COLOR); gl.depthMask(false); gl.disable(gl.CULL_FACE); }
       gl.bindBuffer(gl.ARRAY_BUFFER, o.buf); gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(pr.a.aQ, 2, gl.FLOAT, false, 20, 12); gl.uniform3f(pr.u.uO, o.x, o.y, o.z); gl.uniform4fv(pr.u.uA, A4); gl.drawArrays(gl.TRIANGLES, 0, o.n); M.stains++; }
-    if (pr) { gl.depthMask(true); gl.disable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.CULL_FACE); restoreProgE(); }
+    if (pr) { gl.depthMask(true); if (!wasB) gl.disable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (wasC) gl.enable(gl.CULL_FACE); restoreProgE(); }
   }
   /* the grass the body fed, thicker than its neighbours */
   function lush(o) { const a = ageOf(o), g = sm(245, 430, a) * (1 - sm(900, 1500, a)); if (g < .05) return; if (!o.t) { o.t = []; const c = Math.cos(o.yaw), s = Math.sin(o.yaw); for (let i = 0; i < 15; i++) { const q = hash81(i, Math.floor(o.x * 7), 73), w = Math.sqrt(hash81(i, Math.floor(o.z * 7), 74)) * .95, lx = Math.cos(q * 6.283) * w * .62 * o.k, lz = Math.sin(q * 6.283) * w * 1.15 * o.k, x = o.x + c * lx + s * lz, z = o.z - s * lx + c * lz; o.t.push(x, gy(x, z, o.y), z, q * 6.283, .5 + hash81(i, 9, 75) * .5); } } for (let i = 0; i < o.t.length; i += 5) { const h = o.t[i + 4] * (.35 + .75 * g); const g1 = 'edgeg116m' + (i / 5 | 0) % 4; if (IB82.M[g1]) ib82Add(g1, o.t[i], o.t[i + 1] - .02, o.t[i + 2], o.t[i + 3], h * .8, h, h * .8, .8, 1.12, .62, 1, 0); } }

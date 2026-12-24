@@ -12,8 +12,8 @@ M.frame_note = 'Captures from the built mission, in story order. Numbers match t
 M.frames = [('qa/lisuna/days-dawn.png', 'The fold before first light.'), ('qa/lisuna/days-treeline.png', 'The edge of the trees.'), ('qa/lisuna/days-bowl.png', 'Oren’s bowl, left on a root.')]
 M.voices = {
     'Dara': '32. The same voice as her supper takes. Dry, exact, and holding on by a thread. She hasn’t slept. She gives plain orders because plain orders are something she can do.',
-    'Oren': '32. New voice, not chosen yet, and the same one as in Follow the Bare Prints. He talks to Oswin the whole way up, low, like someone walking a frightened animal through a gate. At the end there is nothing left in it.',
-    'Oswin': 'New voice, not chosen yet. Only a hum.'}
+    'Oren': '32. The voice of his recorded takes in Follow the Bare Prints. He talks to Oswin the whole way up, low, like someone walking a frightened animal through a gate. At the end there is nothing left in it.',
+    'Oswin': 'The voice of his recorded takes in Follow the Bare Prints. Only a hum.'}
 M.L('''
 dara_tree_01 | Dara | Aulin hoka. Nera sin lotunsa evalontha. | Walk in front with the lamp, | low, plain, an order | Practical. She is not looking at her brother. | Carry the lamp. We will walk behind you. | low, plain, an order
 dara_tree_02 | Dara | Ta aulinki toleruu. Nuvetan huse ko nokuruu. | He follows a light. They all do. | low, dry, forcing out the second part | “They” is the hard word. It puts him with the others. | He goes to a lamp. All the Pale do that. | low, dry

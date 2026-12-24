@@ -22,7 +22,7 @@ Lines on the walk play by themselves. Keep them natural. The game can wait for t
 
 ## Oren (7 takes)
 
-**Voice.** 32. New voice, not chosen yet, and the same one as in Follow the Bare Prints. He talks to Oswin the whole way up, low, like someone walking a frightened animal through a gate. At the end there is nothing left in it.
+**Voice.** 32. The voice of his recorded takes in Follow the Bare Prints. He talks to Oswin the whole way up, low, like someone walking a frightened animal through a gate. At the end there is nothing left in it.
 
 | File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
 |---|---|---|---|---|---|

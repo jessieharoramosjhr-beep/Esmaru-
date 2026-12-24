@@ -82,3 +82,52 @@ untouched, as nothing in them changed. Made from tools/briefs/update-2026-12-22-
 
 22 December, the Keilan sentence check • tool only
 The Language brief opens with a page on it. The others are untouched. Made from tools/briefs/update-2026-12-22-sentences.json.
+
+23 December update (13): three more missions speak. Game Bible, Gameplay and Controller, Language, Music and Development
+Notes open with a page on it (tools/briefs/update-2026-12-23m.json, applied with tools/briefs/lead_page.py). Mainland Peoples,
+Reference Art and Playtest Screenshots are untouched, as nothing in them changed.
+
+23 December update (14): Oren and Dara speak. Game Bible, Gameplay and Controller, Language and Development Notes open with a
+page on it (tools/briefs/update-2026-12-23n.json, applied with tools/briefs/lead_page.py). The others are untouched.
+
+24 December update (1): Oswin's lines and the word nesara. Game Bible, Gameplay and Controller, Language and Development Notes open
+with a page on it (tools/briefs/update-2026-12-24a.json, applied with tools/briefs/lead_page.py). The others are untouched.
+
+24 December update: realism, and one look for both leads. The Reference Art brief opens with it, and its three old
+"painted realism" lines are corrected in place (Jessie, 23 Dec: "make sure they're both in the same art style, I'm going
+for realism"). The other briefs follow when the work itself lands (tools/briefs/update-2026-12-24-leads.json; docs/LEADS-LOOK.md).
+
+24 December update: photorealism, not just realism (Jessie, 24 Dec: "Also, I want photorealism, not just realism"). The
+Reference Art brief, the Game Bible, the Development Notes and the Mainland Peoples brief open with it. The art brief's
+rules and its image prompt, and the Game Bible's "What the game is", now say photorealism in place. CLAUDE.md says it too.
+The Gameplay, Language, Music and Screenshots briefs are untouched (tools/briefs/update-2026-12-24-photorealism.json).
+
+24 December update: the art style is realism, hyper-realism and photorealism, blood and bloodstains included (Jessie, 24 Dec:
+"even the blood and bloodstains, update the art style in the brief to go for, realism, hyper realism, and photo realism").
+The Reference Art brief and the Game Bible open with it; the art brief's rules, its image prompt and its line on blood, and
+the Game Bible's "What the game is", are corrected in place. CLAUDE.md says it too. It covers how blood leaves the body, how it
+dries, what stays on grass, soil, sand, stone and bark, and being eaten alive. The build of it followed the
+same day (below). The other briefs are untouched (tools/briefs/update-2026-12-24-hyperrealism.json).
+
+24 December update: living plants, black sand and the calling. Seven briefs open with it: Game Bible, Reference Art,
+Gameplay and Controller, Language, Music, Development Notes and Playtest Screenshots. The inked plant descriptions are
+corrected in place in the Bible and the Reference Art Brief. The Mainland Peoples brief is untouched by it
+(tools/briefs/update-2026-12-24-plants.json).
+
+24 December: what people wear has one brief of its own, docs/CLOTHING.md, with Jessie's sheet of the fifteen islanders and the
+close-up sheet of hide and rush (docs/concepts/keilan/). Start there before touching a garment. Jessie likes the clothing as it is
+in the game now; the sheets show what the plan was.
+
+24 December update: four ways off the beach (Jessie: "you should also be able to swim, run, and climb"). The Game Bible, the
+Gameplay and Controller brief and the Development Notes open with a page on it (tools/briefs/update-2026-12-24-landing.json,
+applied with tools/briefs/lead_page.py). The others are untouched, as nothing in them changed.
+
+24 December update: the Keilan houses and the common. The Bible, Reference Art, Gameplay and Controller, Development Notes and
+Playtest Screenshots open with it (dry stone walls, roofs at 5.5 m, no settlers' things before the ships, firelight stopped by walls;
+tools/briefs/update-2026-12-24b.json, pictures in qa/homes).
+
+24 December update: wounds, blood and the dead, in the game. The Reference Art brief and the Bible open with it
+(tools/briefs/update-2026-12-24c.json; research in docs/WOUNDS.md, pictures in qa/wounds).
+
+24 December update: Ralena's memory, the blood in it and the man who rows away. The Bible and the Development Notes open with it
+(tools/briefs/update-2026-12-24d.json; docs/plans/RALENA-FLASHBACK.md, pictures in qa/avela).

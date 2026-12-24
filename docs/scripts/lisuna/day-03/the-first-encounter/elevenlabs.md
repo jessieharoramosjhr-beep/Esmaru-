@@ -21,6 +21,14 @@ Mateo’s lines are plain Spanish. If his voice comes out modern or Latin Americ
 | `lisuna_enc_05` | [a frozen whisper, looking past him] Noo-veh-tahn… | The Pale… | All the anger goes out in one breath. | Nuvetan… | Free |
 | `lisuna_enc_06` | [a small broken voice, half a sob, alone] Ee-noo… | Inu… Mother… | One word. She is eighteen, sitting in the dark by the water. The caption shows both languages. | Inu… | Free |
 
+**The Castilian, sounded out.** Set the language to Spanish and try the real spelling first: the voice already knows Spanish, and sounded-out text can pull it toward an English accent. When a word comes out wrong, swap in the sounded-out version of that word, or of the whole line.
+
+| File | Sounded out: paste this instead |
+|---|---|
+| `lisuna_enc_04` | [flat, quiet, broken Spanish, completely serious] yoh mah-TAHR ah tee. |
+
+How it reads. ah as in father, eh as in bed, ee as in see, oh as in go, oo as in moon, eye as in eye, ay as in day, ow as in cow, oy as in boy, th as in thin. h is rough, at the back of the throat (Scottish “loch”). rr is rolled, a single r is one quick tap. CAPITALS are the syllable to lean on, not a shout.
+
 ## Mateo (6 takes)
 
 **Voice.** 23. The same voice as Álvaro’s takes. This is before the name and the good coat mean anything. Contempt first, because he thinks she is a joke. Then he sees what is behind her, and there is nothing left of it but fright and swearing.
@@ -33,6 +41,19 @@ Mateo’s lines are plain Spanish. If his voice comes out modern or Latin Americ
 | `mateo_enc_04` | [winded, on the ground, in disbelief] Hija de puta… | You fucking bitch… | She has thrown him down and run. He is trying to get air. | (Castilian) | Free |
 | `mateo_enc_05` | [shouting after someone, hoarse, frightened] ¡Maldita seas! | Damn you! | He has seen what is walking towards him. | (Castilian) | Free |
 | `mateo_enc_06` | [low, shaking, backing away] ¿Qué demonios eres tú? | What the hell are you? | To the Pale One. He really is asking. | (Castilian) | Free |
+
+**The Castilian, sounded out.** Set the language to Spanish and try the real spelling first: the voice already knows Spanish, and sounded-out text can pull it toward an English accent. When a word comes out wrong, swap in the sounded-out version of that word, or of the whole line.
+
+| File | Sounded out: paste this instead |
+|---|---|
+| `mateo_enc_01` | [a young Castilian man, scornful, unafraid, half laughing] ee ah tee KEH teh eem-POHR-tah? |
+| `mateo_enc_02` | [low, contemptuous, spitting each word] ehss-TOO-pee-dah PEH-rrah sahl-BAH-heh. |
+| `mateo_enc_03` | [mocking, amused, daring her] ah, SEE? ee KOH-moh PYEHN-sahss eem-peh-DEER-meh-loh? |
+| `mateo_enc_04` | [winded, on the ground, in disbelief] EE-hah deh POO-tah… |
+| `mateo_enc_05` | [shouting after someone, hoarse, frightened] mahl-DEE-tah SEH-ahss! |
+| `mateo_enc_06` | [low, shaking, backing away] KEH deh-MOH-nyohss EH-rehss TOO? |
+
+How it reads. ah as in father, eh as in bed, ee as in see, oh as in go, oo as in moon, eye as in eye, ay as in day, ow as in cow, oy as in boy, th as in thin. h is rough, at the back of the throat (Scottish “loch”). rr is rolled, a single r is one quick tap. CAPITALS are the syllable to lean on, not a shout.
 
 ## Only if you want them: her thoughts (12 takes)
 

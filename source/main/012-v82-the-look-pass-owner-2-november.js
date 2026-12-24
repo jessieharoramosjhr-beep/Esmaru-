@@ -457,7 +457,7 @@ function valeBank16(s,h,grid,seed){
     const a=i*.1-.5;
     rim.push([cx+Math.sin(a)*6.98,g+.989,cz+Math.cos(a)*6.98]);
   }
-  const n=rim.length,base=[],shoulder=[],toe=[],floor=[cx,g+.976,cz],H16=HH.homes16;
+  const n=rim.length,base=[],shoulder=[],toe=[],floor=[cx,g+.976,cz],H16=typeof HH==='undefined'?null:HH.homes16;
   for(let i=0;i<n;i++){
     const p=rim[i],u=(p[0]-cx)/6.98,v=(p[2]-cz)/6.98;
     let ground=g+.5;
@@ -556,7 +556,7 @@ function valeBank16(s,h,grid,seed){
       if(Math.abs(u+side)<=1&&get(x+side,y,z)===BID.cpath)continue;
       for(let j=0;j<3;j++){
         const k=id*3+side+j*19,f=hash81(id,j,side);
-        if(HH.homes16){HH.homes16.block(s,x+.5+side*(.62+.14*f),y+.8-.34*j,z+.56+.31*j,(f-.5)*.5,.3+.14*f,.21+.05*f,.36+.1*f,k+31,HH.homes16.tone(k,j),{jag:.2,bev:.2});continue;}
+        if(typeof HH!=='undefined'&&HH.homes16){HH.homes16.block(s,x+.5+side*(.62+.14*f),y+.8-.34*j,z+.56+.31*j,(f-.5)*.5,.3+.14*f,.21+.05*f,.36+.1*f,k+31,HH.homes16.tone(k,j),{jag:.2,bev:.2});continue;}
         lump82(s,{x:x+.5+side*(.58+.16*f),y:y+.82-.34*j,z:z+.58+.31*j,
           rx:.34+.17*f,ry:.24+.15*f,rz:.51,seg:6,ring:3,yaw:f*.45,sq:.58,rough:.31,
           seed:k,col:stoneCol82(BASALT82[Math.floor(f*6)],k)});

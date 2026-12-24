@@ -4,24 +4,24 @@ In the order the player meets them. The English is the caption, word for word fr
 
 | Cue | Speaker | Keilan (or Castilian) | English | Direction | Voice file |
 |---|---|---|---|---|---|
-|  | Ralena | Sin nute neki noma. Kosusa tasin sanu aatha. Si ko nalane? | Give me your hand. Feel the little hollow in the wood? | soft, inviting | `game/audio/voice/ralena/ralena_open_01.mp3` |
-|  | Ralena | Ne neliltha: si kauthes thihalonka. Tesa. Nen sela kuthe. | I thought you’d still be angry. Here. Take my side. | surprised, careful | `game/audio/voice/ralena/ralena_open_02.mp3` |
-|  | Ralena | Si thusantha, kivo. Neki remus. Ko thilu. Ilu si molonka. | You’re hungry, child. I can see it. “Turn it with me. Then you eat.” | plain, motherly | `game/audio/voice/ralena/ralena_open_03.mp3` |
-|  | Ralena | Ela ithe, kivo. | Drink, child. | quick, worried | `game/audio/voice/ralena/ralena_open_04.mp3` |
-|  | Ralena | Teku sin nute kehi aatha. Si tasin aa kei, si tavi nutera ko nalaruu. | Your thumb fits it now. You used to have to put both hands round it. | fond, in rhythm with the stone | `game/audio/voice/ralena/ralena_open_05.mp3` |
-|  | Ralena | Sin atho ko sanu nokiltha. | Your father wore that hollow in it. | very quiet, slipping out | `game/audio/voice/ralena/ralena_open_06.mp3` |
+|  | Ralena | Sin nute neki noma. Kosusa tasin sanu aatha. Si ko nalane? | Give me your hand. Feel the little hollow in the wood? | soft, inviting | `game/audio/voice/ralena-ptsd/ralena_open_01.mp3` |
+|  | Ralena | Ne neliltha: si kauthes thihalonka. Tesa. Nen sela kuthe. | I thought you’d still be angry. Here. Take my side. | surprised, careful | `game/audio/voice/ralena-ptsd/ralena_open_02.mp3` |
+|  | Ralena | Si thusantha, kivo. Neki remus. Ko thilu. Ilu si molonka. | You’re hungry, child. I can see it. “Turn it with me. Then you eat.” | plain, motherly | `game/audio/voice/ralena-ptsd/ralena_open_03.mp3` |
+|  | Ralena | Ela ithe, kivo. | Drink, child. | quick, worried | `game/audio/voice/ralena-ptsd/ralena_open_04.mp3` |
+|  | Ralena | Teku sin nute kehi aatha. Si tasin aa kei, si tavi nutera ko nalaruu. | Your thumb fits it now. You used to have to put both hands round it. | fond, in rhythm with the stone | `game/audio/voice/ralena-ptsd/ralena_open_05.mp3` |
+|  | Ralena | Sin atho ko sanu nokiltha. | Your father wore that hollow in it. | very quiet, slipping out | `game/audio/voice/ralena-ptsd/ralena_open_06.mp3` |
 |  | Lisuna | Ta kaivo netilne? Neki heti. | Show me how he did it. | careful, hopeful | `game/audio/voice/lisuna/lisuna_open_01.mp3` |
-|  | Ralena | Ko nutera ma neti. Tan sasil nute keivun selasa aailtha. | The other way round. He was left-handed. | tender | `game/audio/voice/ralena/ralena_open_07.mp3` |
+|  | Ralena | Ko nutera ma neti. Tan sasil nute keivun selasa aailtha. | The other way round. He was left-handed. | tender | `game/audio/voice/ralena-ptsd/ralena_open_07.mp3` |
 |  | Lisuna | Ilu teku si ta orilitha. | So now you remember him. | sharp, hurt | `game/audio/voice/lisuna/lisuna_open_02.mp3` |
-|  | Ralena | Ne sin mavi noku kei, ne ta orilitha. | I remember him every time I make your bread. | level, wounded | `game/audio/voice/ralena/ralena_open_08.mp3` |
-|  | Ralena | Akolossa. | At first light. | translating, going still | `game/audio/voice/ralena/ralena_open_09.mp3` |
-|  | Ralena | Si tale thethel aailka. Hensi? Neki elve. | I want to know why you were close enough to hear it. | low, controlled | `game/audio/voice/ralena/ralena_open_10.mp3` |
-|  | Ralena | Keremi thunsiltha. Kehi, kivo. | Keremi thunsiltha. Kehi, kivo. | proud, formal | `game/audio/voice/ralena/ralena_open_11.mp3` |
-|  | Ralena | Sin selen lotun thasvonka. | Your brother will want the tail. | dry, fond | `game/audio/voice/ralena/ralena_open_12.mp3` |
-|  | Ralena | Suun tesen kuthe. | Take the flint. | brisk | `game/audio/voice/ralena/ralena_open_13.mp3` |
-|  | Ralena | Tami kuthe. | Take the cord. | brisk | `game/audio/voice/ralena/ralena_open_14.mp3` |
-|  | Ralena | Rimankul leve aan tamoki rosnun. | Bring the next one home too. | brisk, pleased | `game/audio/voice/ralena/ralena_open_15.mp3` |
-|  | Ralena | Huse ensu aatha, kivo. Rimankul. | There is nothing to spare, kivo. Next time. | sorry | `game/audio/voice/ralena/ralena_open_16.mp3` |
+|  | Ralena | Ne sin mavi noku kei, ne ta orilitha. | I remember him every time I make your bread. | level, wounded | `game/audio/voice/ralena-ptsd/ralena_open_08.mp3` |
+|  | Ralena | Akolossa. | At first light. | translating, going still | `game/audio/voice/ralena-ptsd/ralena_open_09.mp3` |
+|  | Ralena | Si tale thethel aailka. Hensi? Neki elve. | I want to know why you were close enough to hear it. | low, controlled | `game/audio/voice/ralena-ptsd/ralena_open_10.mp3` |
+|  | Ralena | Keremi thunsiltha. Kehi, kivo. | Keremi thunsiltha. Kehi, kivo. | proud, formal | `game/audio/voice/ralena-ptsd/ralena_open_11.mp3` |
+|  | Ralena | Sin selen lotun thasvonka. | Your brother will want the tail. | dry, fond | `game/audio/voice/ralena-ptsd/ralena_open_12.mp3` |
+|  | Ralena | Suun tesen kuthe. | Take the flint. | brisk | `game/audio/voice/ralena-ptsd/ralena_open_13.mp3` |
+|  | Ralena | Tami kuthe. | Take the cord. | brisk | `game/audio/voice/ralena-ptsd/ralena_open_14.mp3` |
+|  | Ralena | Rimankul leve aan tamoki rosnun. | Bring the next one home too. | brisk, pleased | `game/audio/voice/ralena-ptsd/ralena_open_15.mp3` |
+|  | Ralena | Huse ensu aatha, kivo. Rimankul. | There is nothing to spare, kivo. Next time. | sorry | `game/audio/voice/ralena-ptsd/ralena_open_16.mp3` |
 |  | Ivo | Tesenkaili tesensa aatha. | There are limpets on the stones. I have seen them. | easy, low | `game/audio/voice/ivo/ivo_open_01.mp3` |
 |  | Ivo | Si molilne? | Did you eat? | concerned | `game/audio/voice/ivo/ivo_open_02.mp3` |
 |  | Ivo | Ela lotunki tole kei, ko kuthe. Theiru, ko nala ethonluu. | As the water goes back. Quickly, before they grip. | quiet, teaching | `game/audio/voice/ivo/ivo_open_03.mp3` |

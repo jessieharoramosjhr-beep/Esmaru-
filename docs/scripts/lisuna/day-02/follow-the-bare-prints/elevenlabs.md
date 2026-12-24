@@ -6,40 +6,6 @@ Copy the “Paste this” text, one line per generation (Eleven v3). Keilan is s
 
 The lines over the wall play by themselves, so they have a limit. The last half second is a gap. “Free” means the player moves on by hand.
 
-## Oren (10 takes)
-
-**Voice.** 32. New voice, not chosen yet. Few words, kind, and he changes the subject when it gets close to him. He talks to Oswin the way you talk to a frightened animal, soft and slow. With Lisuna he is tired and caught out. He is never angry.
-
-| File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
-|---|---|---|---|---|---|
-| `oren_bowl_01` | [very soft, calm, not turning round, careful of a frightened animal] Lee-soo-nah, veeh-sah seen loh-toon-sah tool-meh. | Lisuna. Shut the gate behind you. Slowly. | He knew her knock. Leave a gap where “slowly” would be and stretch the last word. | Lisuna, veesa sin lotunsa tulme. | 4.2 s |
-| `oren_bowl_02` | [soft, patient, feeding someone who shakes, tender] Keh-hee. Teh-sah. Tah-vee noo-teh-rah nah-lah. | Easy. Here. Hold it with both hands. | He has done this every night. Each word waits for the hands to do what it says. | Kehi. Tesa. Tavi nutera nala. | 4.2 s |
-| `oren_bowl_03` | [very quiet, loving, holding back tears] Neh mow-hahs-sah seen sah-noo vahs-teel-thah. Hoo-seh koh-sah mah tee-thool-thah. | I kept your place in the boat. Nobody sits there. | It is a love letter, and he says it like news about the boat. | Ne mauhassa sin sanu vastiltha. Huse kosa ma tithultha. | 4.6 s |
-| `oren_bowl_04` | [low, frightened, keeping it level for the man beside him] Neh see theh-keh-thah, Lee-soo-nah. See kye-voh ohl-soo tah-loh rohs-noo-neel-neh? | I can see you, Lisuna. How many people did you bring? | He isn’t threatening her. He is terrified of who is behind her. | Ne si theketha, Lisuna. Si kaivo olsu talo rosnunilne? | Free |
-| `oren_bowl_05` | [a quick whisper, urgent, not unkind] Hay-mehs leh-noo. Tah see see-loh-thah. | Keep your voice down. He can hear you. | Quick. He glances at Oswin in the middle of it. | Heimes lenu. Ta si silotha. | Free |
-| `oren_bowl_06` | [quiet, wondering, remembering someone, nearly smiling] See tohl-mee-sah tah-vee nah-tow noh-meel-thah. Tah see-kee ehl-veel-thah. Tah-vee mow-hahs-kee, aahn loh-toon. Tah-loh mah eye-koh kay, tah tah-voo-rooh. | You tapped twice on the path. He answered you. Two on the gunwale, one back. He used to hold the ferry for a late passenger. | He is amazed that it worked. The last sentence is a small good memory. | Si tolmisa tavi natau nomiltha. Ta siki elviltha. Tavi mauhaski, aan lotun. Talo ma aiko kei, ta tavuruu. | Free |
-| `oren_bowl_07` | [low, confessing, ashamed, trying to stay calm] Ohl-meh eye-koh sye-low-thoh, koh-soo teh-sehn-veh eye-keel-thah. Neh Ee-voh too-thoh tah theh-ree-neel-thah: see koh-sah tee-thool-thah. Tah see loh-toon-sah eh-vah-leel-kah. | The peg came out of the post after moonrise. I found him above the landing, below Ivo, sitting where you’d been. I think he was following you. | A confession in three parts. He is watching her face for the third. | Olme aiko sailautho, kosu tesenve aikiltha. Ne Ivo tutho ta theriniltha: si kosa tithultha. Ta si lotunsa evalilka. | Free |
-| `oren_bowl_08` | [low, pleading, hating that he has to ask] Ahs-hah lee-rehl-sah teh-sah eh-lah hoh-kah-rooh. Tah-rah tah-noh tohl-mee-rah tah-moh-kee eh-vahl. Teh-mehs kaah-vee. Hehn-see: tah-kee mah leh-noo. | Asha takes the water down past this wall at dusk. Walk her home the long way. A few days. Don’t tell her why. | He is asking an eighteen-year-old to lie for him. “A few days” isn’t true, and he knows it. | Asha lirelsa tesa ela hokaruu. Tara tano tolmira tamoki eval. Temes kaavi. Hensi: taki ma lenu. | Free |
-| `oren_bowl_09` | [a murmur, like a prayer, reassuring himself] Tah-mee roh-mah-thah. | Tami romatha. | In the game the Keilan is the caption. Lisuna says it means “the rope holds” and that he says it like a prayer. | Tami romatha. | Free |
-| `oren_bowl_10` | [quiet, beaten, making it a condition] Ee-loo see tah-kee leh-noo. Seen ee-noo mah leh-nohn-kah. Weel-lah mah leh-nohn-kah. See. Hehn see theh-keel-thah, hoo-theen koh leh-noo. Dah-rah kye-voh thahs-vah-thah. | Then you tell her. Not your mother. Not Willa. You. And you tell it the way Dara wants things told: only what you saw. | He has looked at her for a long time before this. “See” (you) stands alone. He is giving Oswin up and he wants it done properly. | Ilu si taki lenu. Sin inu ma lenonka. Willa ma lenonka. Si. Hen si thekiltha, huthin ko lenu. Dara kaivo thasvatha. | Free |
-
-## Oswin (2 takes)
-
-**Voice.** New voice, not chosen yet. He is Pale. He was a ferryman, easy and good with ropes, and there are pieces of that man left. He sounds as if he has just woken up somewhere and thinks it is an ordinary evening. Gentle, a little late on every word. Not a monster.
-
-| File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
-|---|---|---|---|---|---|
-| `oswin_bowl_01` | [gentle, slow, a little lost, kind, waking from sleep] Seen noo-teh toh-hoo-thah. Neh-kee noh-mah. Neh neh-reh-thoo roh-mah tehn-see-thah. | Your hand’s shaking. Give it here. I can still tie it. | He means Oren’s bandage. For a moment he is completely himself. The last part has pride in it. | Sin nute tohutha. Neki noma. Ne nerethu roma tensitha. | 4.8 s |
-| `oswin_bowl_02` | [soft, hopeful, worried about a small thing] Oh-rehn. See leh-theehn vahs-teel-neh? | Oren. Did you keep it dry? | He says the name as if he has only now recognised him. Then a ferryman’s question. | Oren. Si letheen vastilne? | 3.8 s |
-
-## Lisuna (1 take)
-
-**Voice.** 18. The same voice as her other takes. Everything here is low. She is behind a wall, and then she is trying to talk to Oren without setting Oswin off.
-
-| File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
-|---|---|---|---|---|---|
-| `lisuna_bowl_01` | [low, firm, sorry for him] Dah-rah tehn-see thahs-vah-thah. Tah tahn seh-lehn aah-thah. | Dara has to know. He’s her brother. | She knows what this costs him. She doesn’t raise her voice to win. | Dara tensi thasvatha. Ta tan selen aatha. | Free |
-
 ## Only if you want them: her thoughts on the way up (5 takes)
 
 **Voice.** Lisuna, inside her own head, as in the opening film. In the game these are text on the screen today and nobody says them. Record them only if you want to hear them.
@@ -51,6 +17,24 @@ The lines over the wall play by themselves, so they have a limit. The last half 
 | `lisuna_prints_thought_03` | [a quiet thought, uneasy] Ohl-voon-kee. Veh-nah-veh tee-hoon. Ow-lee-nye veh-nah-veh mah toh-leh-rooh. | Uphill. Away from the sea. She would never walk away from the sea. | Two short words, a stop, then the thing that doesn’t fit. | Olvunki. Venave tihun. Aulinai venave ma toleruu. | Free |
 | `lisuna_prints_thought_04` | [a quiet thought, wary] Keh-reh-mee. Neh theh-keh eh-thohn-looh neh koh soo-noo see-loh-thah. | Goats. I can smell the fold before I can see it. | One word, then a breath in through the nose. | Keremi. Ne theke ethonluu ne ko sunu silotha. | Free |
 | `lisuna_prints_thought_05` | [a quiet thought, all the hope going out] Tohl-mee-sah tah mah aah-eel-thah. Eh-toh. | It wasn’t her on the path. It was never her. | This is the bottom of the scene. Almost no voice. | Tolmisa ta ma aailtha. Eto. | Free |
+
+## Already recorded
+
+| File | Speaker | Words |
+|---|---|---|
+| `oren_bowl_01` | Oren | Lisuna. Shut the gate behind you. Slowly. |
+| `oren_bowl_02` | Oren | Easy. Here. Hold it with both hands. |
+| `oswin_bowl_01` | Oswin | Your hand’s shaking. Give it here. I can still tie it. |
+| `oren_bowl_03` | Oren | I kept your place in the boat. Nobody sits there. |
+| `oswin_bowl_02` | Oswin | Oren. Did you keep it dry? |
+| `oren_bowl_04` | Oren | I can see you, Lisuna. How many people did you bring? |
+| `oren_bowl_05` | Oren | Keep your voice down. He can hear you. |
+| `oren_bowl_06` | Oren | You tapped twice on the path. He answered you. Two on the gunwale, one back. He used to hold the ferry for a late passenger. |
+| `oren_bowl_07` | Oren | The peg came out of the post after moonrise. I found him above the landing, below Ivo, sitting where you’d been. I think he was following you. |
+| `oren_bowl_08` | Oren | Asha takes the water down past this wall at dusk. Walk her home the long way. A few days. Don’t tell her why. |
+| `oren_bowl_09` | Oren | Tami romatha. |
+| `oren_bowl_10` | Oren | Then you tell her. Not your mother. Not Willa. You. And you tell it the way Dara wants things told: only what you saw. |
+| `lisuna_bowl_01` | Lisuna | Dara has to know. He’s her brother. |
 
 ## Check the Keilan
 

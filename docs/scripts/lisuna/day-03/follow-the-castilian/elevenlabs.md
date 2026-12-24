@@ -103,6 +103,14 @@ Amara, Elin, Oren and the two sailors need voices choosing first.
 |---|---|---|---|---|---|
 | `gil_open_01` | [a Spanish sailor talking low as he walks, bored, half swallowed by distance] …agua… antes… | …agua… antes… | “…water… before…” Record a mumbled sentence around it if you like. Only these two words need to come through. | (Castilian) | Free |
 
+**The Castilian, sounded out.** Set the language to Spanish and try the real spelling first: the voice already knows Spanish, and sounded-out text can pull it toward an English accent. When a word comes out wrong, swap in the sounded-out version of that word, or of the whole line.
+
+| File | Sounded out: paste this instead |
+|---|---|
+| `gil_open_01` | [a Spanish sailor talking low as he walks, bored, half swallowed by distance] …AH-gwah… AHN-tehss… |
+
+How it reads. ah as in father, eh as in bed, ee as in see, oh as in go, oo as in moon, eye as in eye, ay as in day, ow as in cow, oy as in boy, th as in thin. h is rough, at the back of the throat (Scottish “loch”). rr is rolled, a single r is one quick tap. CAPITALS are the syllable to lean on, not a shout.
+
 ## Battista (1 take)
 
 **Voice.** 42. New voice, not chosen yet. A merchant sailor from Genoa, speaking Castilian. Half heard.
@@ -110,6 +118,14 @@ Amara, Elin, Oren and the two sailors need voices choosing first.
 | File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
 |---|---|---|---|---|---|
 | `battista_open_01` | [an Italian sailor speaking Spanish, low, businesslike] …la cuerda… al alba. | …la cuerda… al alba. | “…the rope… at first light.” “Al alba” has to be clear, because Lisuna learns it by ear. | (Castilian) | Free |
+
+**The Castilian, sounded out.** Set the language to Spanish and try the real spelling first: the voice already knows Spanish, and sounded-out text can pull it toward an English accent. When a word comes out wrong, swap in the sounded-out version of that word, or of the whole line.
+
+| File | Sounded out: paste this instead |
+|---|---|
+| `battista_open_01` | [an Italian sailor speaking Spanish, low, businesslike] …lah KWEHR-dah… ahl AHL-bah. |
+
+How it reads. ah as in father, eh as in bed, ee as in see, oh as in go, oo as in moon, eye as in eye, ay as in day, ow as in cow, oy as in boy, th as in thin. h is rough, at the back of the throat (Scottish “loch”). rr is rolled, a single r is one quick tap. CAPITALS are the syllable to lean on, not a shout.
 
 ## Only if you want them: her thoughts (2 takes)
 

@@ -169,9 +169,12 @@ const server=http.createServer((req,res)=>{
     assert.ok(t.vmax<1.6,'a crawl, not a walk: '+t.vmax);
     assert.ok(eyeOver<.7,'her eyes a hand’s breadth over the sand: '+eyeOver);
     assert.ok(t.played>played0+2,'the sand under her strokes, her breath: '+played0+' → '+t.played);
-    assert.ok(await J('CB.crouch'),'down, and B can’t stand her up');
-    await pad.press(page,pad.B,95);
-    assert.ok(await J('CB.crouch'),'B does not stand her up');
+    // B gets her up, and down again (Jessie, 24 Dec: she can also run, swim and climb: tests/landing-ways.cjs).
+    await stick(0,0);assert.ok(await J('CB.crouch'),'down');
+    await pad.press(page,pad.B,95);await page.waitForTimeout(150);
+    assert.ok(!await J('CB.crouch')&&(await T()).way==='feet','B gets her up');
+    await pad.press(page,pad.B,95);await page.waitForTimeout(150);
+    assert.ok(await J('CB.crouch')&&(await T()).way==='crawl','B again, and she is back on her belly');
     console.log('PASS she crawls low on the stick');
 
     // The man calls: she holds still on the pad until the light moves off.
@@ -187,8 +190,10 @@ const server=http.createServer((req,res)=>{
     assert.equal(t.held,1);assert.ok(t.exposure<=.31,'the light moved off: '+t.exposure);
     console.log('PASS held still when called, and the light moved off');
 
-    // Called again, she moves: they have her. A retries from the sand.
+    // Called again, she moves: they have her. A retries from the sand. She faces inland first: every run is another beach, and on
+    // one with the surf at her feet the stick took her into the water beside the boat, where the men in it caught her instead.
     await page.waitForTimeout(400);
+    await ev('{const m=HH.islandNight.marker;if(m)P.yaw=c117Yaw(m.x-P.x,m.z-P.z)}');
     await ev('HH.landingCrawl16.state.exposure=.6;HH.landingCrawl16.state.cool=0');
     await phase('held');
     await stick(0,-1);

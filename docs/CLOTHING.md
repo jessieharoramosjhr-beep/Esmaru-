@@ -18,12 +18,16 @@ inference, **[J]** Jessie's own word or design.
 An agent may not swap a garment, a material or a colour that is listed here without asking Jessie. Making the same garment look
 or move more real is always welcome.
 
-**Two rules from Jessie, 24 Dec 2026:**
+**Jessie, later on 24 Dec 2026:** *"I do like how the clothing looks now, so you don't have to completely change it. I'm just showing
+you what the plan was."* So **the outfits in the game stay**. The pictures below show the plan, not a list of things to change. The
+main characters and the villagers belong to the agent working from [LEADS-LOOK.md](LEADS-LOOK.md): read that page too.
+
+**Two rules from Jessie, 24 Dec 2026**, for whenever a garment is worked on (not built yet, except where a table says so):
 
 - *"Historically they didn't actually cover up that much until after colonization so can you make the clothes reflect that without
   showing nudity for the guidelines."* So on warm days the Keilan go light: bare shoulders, bare waists, men bare-chested, skirts at
-  or above the knee. Capes and shawls go on when it is cold, wet or late. **Always covered:** women's chests, everyone's hips
-  (a hide wrap is drawn under every skirt), and anyone under 18 from shoulder to knee. Never posed or lit for the body.
+  or above the knee. Capes and shawls go on when it is cold, wet or late. **Always covered:** women's chests, everyone's
+  hips, and anyone under 18 from shoulder to knee. Never posed or lit for the body.
 - *"Use what we already have as well too I don't want it do be copying them either."* So the pictures and the history are guides, not
   patterns to trace. Everyone keeps the outfit and the small things they already had in the game, and the Keilan keep their own
   patterns (zigzag, diamond, hem border, Kellan's upright zigzag). No Guanche or Canarian design is reproduced.
@@ -70,7 +74,7 @@ Castilians do to islanders they baptize or enslave.
 
 ## Who wears what
 
-Roles and kin from the cast list (`CAST_JSON112`). "The sheet" is what the picture shows; "To fix" is where the game
+Roles and kin from the cast list (`CAST_JSON112`). "The sheet" is what the picture shows; "Where the game differed" is where the game
 (`ISW117.looks` in `032`) differed when both were compared on 24 Dec 2026. The last row's names are cut off in the picture: Kellan,
 Asha and Bram are the three left over, and their clothes match.
 
@@ -108,18 +112,20 @@ short and curly (Dara, Tobin).
 between 74 and 86. The clothes are followed as drawn and the ages are left alone until Jessie says.
 
 **First three days:** Lisuna, Mateo and the Keilan come first (Jessie, 24 Dec). Settlers, mixed dress and the mainland peoples
-follow the Game Bible and the Mainland Peoples Brief, and are not changed in this pass.
+follow the Game Bible and the Mainland Peoples Brief.
 
-## What was wrong on 24 Dec, and what is being done
+## What fell short on 24 Dec
 
-| Fault | Cause | State |
-|---|---|---|
-| Lisuna's dress is dark and flat: the gold weave, stitches and red hem don't read | She and Mateo are the only people drawn outside the island's light, and her dress has a picture but no surface relief | In progress |
-| Mateo's coat swings as one stiff piece | One spring moves the whole outfit | Planned |
-| Lisuna's skirt follows the legs but has no weight or wind of its own | Skinned mesh with the same single spring | Planned |
-| Ink outlines and hatching on the islanders' clothes | Left from the older drawn style in the cloth shader (`032`) | Planned |
-| The fifteen have drifted from Jessie's sheet: thin belts, level hems, short capes, neat stripes, and the pieces listed above | Each pass simplified them | Planned |
-| Hide looks like plain cloth | No hair, stitching depth or torn edge in the cloth shader | Planned, from the close-up sheet |
+Nothing here has been changed in the game by this page. A try at all of it is saved, unfinished and untested, on the branch
+`claude/intelligent-planck-7e918e` (its `docs/HANDOFF-LIVE.md` says what works). Take from it what helps, or leave it.
+
+| Fault | Cause |
+|---|---|
+| Lisuna's dress is dark and flat: the gold weave, stitches and red hem don't read | She and Mateo are the only people drawn outside the island's light, and her dress has a picture but no surface relief |
+| Mateo's coat swings as one stiff piece | One spring moves the whole outfit |
+| Lisuna's skirt follows the legs but has no weight or wind of its own | Skinned mesh with the same single spring |
+| Ink outlines and hatching on the islanders' clothes | Left from the older drawn style in the cloth shader (`032`) |
+| Hide looks like plain cloth | No hair, stitching depth or torn edge in the cloth shader |
 
 The islanders' hanging clothes already have a real cloth simulation (`032`: pinned to the bones, wind, collision with the wearer's
 own body). It stays. The number of islanders simulated in full at once is limited for speed.
@@ -142,6 +148,7 @@ own body). It stays. The number of islanders simulated in full at once is limite
 - **Gap:** no source was found for a law making islanders wear Castilian clothes. That baptized or enslaved islanders are put into them
   is the Art Brief's own story rule.
 
+**How it was made:**
 
 - **[S]** The tamarco was sewn from goat or sheep hide worked as soft as chamois, with goat gut or thongs, using bone awls;
   the inner layers were softer than the outer ([Gobierno de Canarias](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Tamarco);

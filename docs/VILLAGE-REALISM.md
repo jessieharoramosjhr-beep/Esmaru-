@@ -14,6 +14,7 @@ what was tried in a throwaway copy of the running game, and the order proposed. 
 - "Also level up the rotting corpse system", "And animations"
 - "Remember it's black sand"
 - "Also the cliffs and stones and natural terrains also need a level up, they need realism as well"
+- 24 Dec: "Also, I want photorealism, not just realism." (The full standard opens the Reference Art brief.)
 
 ## Decided
 - **The sand is black, on every beach.** Built on 23 December. What follows is how the pale sand got in.
@@ -130,6 +131,16 @@ square flecks on the sand need to become fine grains.
   Arqueológico de Tenerife, 1971) has the heading "Pocillos. ¿Lámparas?" (small cups, lamps with a question mark). The study could not be
   opened from this machine, so neither the heading nor what he says under it is confirmed. [S, excerpt] *Tea*, the other candidate, is
   the resinous heart of the old Canary pine ([RAE](https://www.rae.es/tdhle/tea)).
+
+**The light** (`055zzzzz9-village-light.js`, hooks in `031`, night haze in `013`) [G, amounts judged by eye]
+- The houses cast shadows by sun and moon. The ground is darker in the crook of a wall and round a trunk.
+- Firelight stops at a house wall and leaves by the door. A home's light stands at its hearth, not in the doorway.
+- Shade is lit by the sky, about a third brighter than before, so a shaded bank is no longer nearly black at 15:24.
+- Dusk is less violet, and far trees fade into the sky behind them instead of one flat colour.
+- **The night haze is thinner on calm nights:** it used to close at 46 m every night. On a calm night it now
+  begins at 56 m and closes at 110 m, and it still comes in to 24 m as dread and colonisation rise.
+- **Still wrong:** low sun glares and turns the black sand reddish. The old tree lacks its fluted trunk. One smooth, upright
+  egg-shaped stone still stands by the path.
 
 ## The order proposed
 Finish one place first, the common with Ralena's steps and the spring, at noon, golden hour and night. Then the landing

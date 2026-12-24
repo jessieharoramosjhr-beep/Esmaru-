@@ -6,6 +6,10 @@
      the English stays as the caption, and each caption holds for its take. The scripted lines, the optional talk (Y on
      a face), the bowl, Lisuna's answer to her mother, and after the table Ralena 09/10 and Lisuna 15-18. Since 23 Dec also
      Lisuna's two lines at the ravine, the end of the chase ("You remember." / "Aulinai, wait. I'm not afraid of you.").
+     Spoken pages (PAGES, 23 Dec): A Light to Come Home To (Ralena 6, Lisuna 7), A Broken Thread (Asha 5, Lisuna 1) and
+     The Cliff Watch (Ivo 4, Lisuna 6, Gil 1); Follow the Bare Prints (Oren 10, Oswin 2, Lisuna 1); The Ferry Knot (Dara 5, Lisuna 2). A page is a list of takes with silences between them; each paragraph comes
+     up when its voice starts; a quoted choice in ASK is said out loud before the answer; a thought moves no mouth; a
+     remembered line (PAST) and a voice down at the water (FAR) are filtered. A new scene needs rows in TAKES and PAGES.
    Why: Jessie, 23 Dec: "read the README ... and hook up the voices." The README's twelve points are kept:
      1 takes keyed by the English line; 2 captions hold for the file length; 3 Lisuna's cues move 14 to 16 s and 62 to
      62.5 s (Ivo 02 and Asha 03 run into them); 4 a scripted line waits for the take before it, and a take fades when
@@ -26,7 +30,7 @@
      055zzz6 scene() calls scene(text) and each choice calls pick(label); exit() calls stop(). The pause (055zzzzx)
      suspends the AudioContext, which holds these takes with it.
    Keilan: the 16 words made for the supper (approved by Jessie, 22 Dec; docs/KEILAN-DICTIONARY.md) are added to the
-     game's dictionary (KEILAN72) here, so they can be heard and learned like the rest.
+     game's dictionary (KEILAN72) here, so they can be heard and learned like the rest. nesara (bitch) too, 24 Dec.
    Save: none. Frame rules: buffers decoded on demand (a few ahead, at most 12 kept); per frame only numbers change on
      existing nodes (no new objects); one envelope per buffer, measured once.
    ===================================================================================================================== */
@@ -93,6 +97,61 @@ HH.supperVoice16=(()=>{
   // The ravine at the end of the chase (055zzz6 recognition()), Jessie's takes of 23 Dec.
   ['lisuna','lisuna_ravine_remember_01',4,3.40,3.06,-26.9,'You remember.'],
   ['lisuna','lisuna_ravine_wait_01',4,3.79,3.49,-21.8,'Aulinai, wait. I’m not afraid of you.'],
+  // A light to come home to (lamp(), hearth(), confide()) and a broken thread (weaver()), Jessie's takes of 23 Dec.
+  ['ralena-ptsd','ralena_home_01',0,2.35,2.01,-26.3,'You’ll be the one holding the lamp.'],
+  ['ralena-ptsd','ralena_home_02',0,8.12,7.70,-23.6,'I saw the light go out. For a moment I thought I’d have to add your name.'],
+  ['ralena-ptsd','ralena_home_03',0,4.83,4.46,-24.3,'You turned the lamp inland. Who are you keeping it for?'],
+  ['ralena-ptsd','ralena_home_04',0,4.60,4.28,-21.5,'Then tell me what you saw. Where did you lose her?'],
+  ['ralena-ptsd','ralena_home_05',0,2.19,1.86,-26.2,'Did she know you?'],
+  ['ralena-ptsd','ralena_home_06',0,6.92,6.60,-22.3,'You asked me once if he’d know you. You never asked if you’d know him.'],
+  ['lisuna','lisuna_home_01',4,3.16,2.91,-22.8,'It was only a branch, Mother.'],
+  ['lisuna','lisuna_home_02',4,3.87,3.57,-22.5,'I still think he might come home.'],
+  ['lisuna','lisuna_home_03',4,4.36,4.06,-25.2,'At the bend. I should have run faster.'],
+  ['lisuna','lisuna_home_04',4,3.08,2.74,-22.5,'She gave me the bigger piece.'],
+  ['lisuna','lisuna_home_05',4,2.35,1.99,-24.4,'She answered me.'],
+  ['lisuna','lisuna_home_06',4,3.40,3.05,-27.1,'I don’t know. I think I frightened her.'],
+  ['lisuna','lisuna_home_07',4,4.83,4.47,-24.8,'I thought you’d be there to tell me.'],
+  ['asha','asha_thread_01',1,6.19,6.19,-24.3,'I lost the turn in the dark. I had to feel my way along the wall.'],
+  ['asha','asha_thread_02',1,7.16,6.90,-23.6,'Your lamp brought me home. Look what caught on the thorn below it.'],
+  ['asha','asha_thread_03',1,8.05,7.81,-24.5,'Your mother sent me to find you. Ivo’s on the cliff path. Someone went by him barefoot.'],
+  ['asha','asha_thread_04',1,5.96,5.74,-25.0,'You know whose it is. You’re doing that thing where you look at my hands instead of my face.'],
+  ['asha','asha_thread_05',1,6.11,5.80,-24.9,'Go low when you see Ivo. A man on the water can count every head on that ridge.'],
+  ['lisuna','lisuna_thread_thought_01',4,4.83,4.50,-26.4,'Three knots and a fourth pulled tight against them. I tied that one with my teeth.'],
+  // The bowl (055zzzc bowl(), walker1(), peg(), tell()): Oren, Jessie's takes of 23 Dec.
+  ['oren','oren_bowl_01',7,3.32,3.01,-25.0,'Lisuna. Shut the gate behind you. Slowly.'],
+  ['oren','oren_bowl_02',7,4.21,3.94,-26.2,'Easy. Here. Hold it with both hands.'],
+  ['oren','oren_bowl_03',7,5.15,4.84,-24.5,'I kept your place in the boat. Nobody sits there.'],
+  ['oren','oren_bowl_04',7,5.56,5.24,-22.8,'I can see you, Lisuna. How many people did you bring?'],
+  ['oren','oren_bowl_05',7,2.59,2.34,-20.6,'Keep your voice down. He can hear you.'],
+  ['oren','oren_bowl_06',7,10.19,9.91,-21.6,'You tapped twice on the path. He answered you. Two on the gunwale, one back. He used to hold the ferry for a late passenger.'],
+  ['oren','oren_bowl_07',7,10.84,10.62,-23.4,'The peg came out of the post after moonrise. I found him above the landing, below Ivo, sitting where you’d been. I think he was following you.'],
+  ['oren','oren_bowl_08',7,9.40,9.07,-23.7,'Asha takes the water down past this wall at dusk. Walk her home the long way. A few days. Don’t tell her why.'],
+  ['oren','oren_bowl_09',7,1.80,1.59,-28.9,'Tami romatha.'],
+  ['oren','oren_bowl_10',7,11.81,11.50,-20.8,'Then you tell her. Not your mother. Not Willa. You. And you tell it the way Dara wants things told: only what you saw.'],
+  // Oswin (8) answers him, and Lisuna won't keep the secret: Jessie's takes of 24 Dec.
+  ['oswin','oswin_bowl_01',8,6.53,6.32,-22.2,'Your hand’s shaking. Give it here. I can still tie it.'],
+  ['oswin','oswin_bowl_02',8,3.32,2.98,-21.1,'Oren. Did you keep it dry?'],
+  ['lisuna','lisuna_bowl_01',4,3.55,3.22,-22.0,'Dara has to know. He’s her brother.'],
+  // The ferry knot (055zzzc daraLeg(), account()): Dara and Lisuna, Jessie's takes of 23 Dec.
+  ['dara','dara_knot_01',3,5.80,5.44,-20.1,'Lisuna. You have the face people bring to this door when the count is wrong.'],
+  ['dara','dara_knot_02',3,4.60,4.38,-19.5,'Say it the way you saw it. Only what you saw.'],
+  ['dara','dara_knot_03',3,4.13,3.86,-22.2,'At first light I’ll say his name. Bring a lamp.'],
+  ['dara','dara_knot_04',3,4.28,3.91,-20.4,'Did you see him say it, or do you want him to have said it?'],
+  ['dara','dara_knot_05',3,6.77,6.51,-22.1,'It doesn’t matter. At first light I’ll say his name. Bring a lamp.'],
+  ['lisuna','lisuna_knot_01',4,8.20,7.86,-22.5,'I saw him at the post. Oren was with him. That’s all I can swear to.'],
+  ['lisuna','lisuna_knot_02',4,2.12,1.83,-22.9,'He asked for you.'],
+  // The cliff watch (055zzz6 lookout() and vigil()), Jessie's takes of 23 Dec. Spoken pages: see PAGES below.
+  ['ivo','ivo_watch_01',5,6.92,6.71,-19.7,'Right where you said. I moved the water carriers before they came.'],
+  ['ivo','ivo_watch_02',5,6.53,6.18,-20.2,'We saw the sail. We didn’t see the little boat until it was under us.'],
+  ['ivo','ivo_watch_03',5,5.96,5.72,-19.4,'You were on the strand. How long have you known there were men out there?'],
+  ['ivo','ivo_watch_04',5,6.11,5.84,-22.7,'I heard someone on the path. I called out twice. Whoever it was stopped walking.'],
+  ['lisuna','lisuna_watch_01',4,2.35,2.01,-27.6,'Did a girl pass you?'],
+  ['lisuna','lisuna_watch_02',4,1.65,1.33,-28.4,'I hear it.'],
+  ['lisuna','lisuna_watch_thought_01',4,3.71,3.43,-29.1,'His hand starts up again. I catch it.'],
+  ['lisuna','lisuna_watch_thought_02',4,4.99,4.64,-25.4,'The fourth knot presses into my palm. I listen for the second knock.'],
+  ['lisuna','lisuna_watch_thought_03',4,5.80,5.38,-22.0,'I picture Mother smoothing the cord across her knee. She’ll know whose knot it is.'],
+  ['lisuna','lisuna_watch_thought_04',4,5.72,5.37,-25.4,'Wood against wood. I nearly call out. Then the blade of an oar comes out of the water.'],
+  ['gil','gil_watch_01',6,1.49,1.49,-24.1,'Don Álvaro?'],
   ];
   const BY=new Map();for(const t of TAKES)BY.set(t[6],t);
   const ORDER=TAKES.map(t=>t[1]);
@@ -107,7 +166,7 @@ HH.supperVoice16=(()=>{
     const job=fetch('audio/voice/'+t[0]+'/'+t[1]+'.mp3').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.arrayBuffer()})
       .then(b=>AC.decodeAudioData(b)).then(b=>{
         // Keep at most MAX decoded: the oldest goes first, never the one that is playing.
-        if(bufs.size>=MAX)for(const k of bufs.keys()){if(cur&&cur.t[1]===k||after&&after.t[1]===k)continue;bufs.delete(k);envs.delete(k);if(bufs.size<MAX)break}
+        if(bufs.size>=MAX)for(const k of bufs.keys()){if(cur&&cur.t[1]===k||after&&after.t[1]===k||seq&&seq.list.some(c=>c[0]===k))continue;bufs.delete(k);envs.delete(k);if(bufs.size<MAX)break}
         bufs.set(t[1],b);
         try{envs.set(t[1],HH.ralenaMemory?.mouth?.envelope(b)||null)}catch(_){envs.set(t[1],null)}
         V.loaded++;
@@ -239,7 +298,135 @@ HH.supperVoice16=(()=>{
     for(const [line] of q){const t=BY.get(line);if(t&&AFTER.has(t[1]))return play2(t,0)}
     return 0;
   }
+  // ---------- spoken pages (23 Dec, the cliff watch) ----------
+  // A page is a list of [take, silence before it, paragraph it shows]. It runs on the scene's own clock (055zzz6 frame()),
+  // so it stops with the pause, and it keeps its timing when a take can't be loaded. Later missions only need rows in
+  // TAKES and a row here.
+  const PAGES=[
+    // The lamp: her mother's old promise, heard as a memory while the page is read.
+    [/holding the lamp\.”/,[['ralena_home_01',2,0]]],
+    [/^“It was only a branch, Mother/,[['lisuna_home_01',.35,0]]],
+    [/^“I saw the light go out/,[['ralena_home_02',.35,0]]],
+    [/^“You turned the lamp inland/,[['ralena_home_03',.35,0]]],
+    // Mother speaks, a silence, then Lisuna. The silence is longer where the answer is harder.
+    [/^“Then tell me what you saw/,[['ralena_home_04',.3,0],['lisuna_home_03',.8,1]]],
+    [/^“Did she know you\?”\s+“She gave/,[['ralena_home_05',.3,0],['lisuna_home_04',.75,1]]],
+    [/^“Did she know you\?”\s+“She answered/,[['ralena_home_05',.3,0],['lisuna_home_05',.65,1]]],
+    [/^“Did she know you\?”\s+“I don’t know/,[['ralena_home_05',.3,0],['lisuna_home_06',1.1,1]]],
+    [/^“You asked me once/,[['ralena_home_06',.35,0],['lisuna_home_07',1.2,1]]],
+    // Asha on the spring path, and the cord.
+    [/^“I lost the turn/,[['asha_thread_01',.3,0],['lisuna_thread_thought_01',.6,1]]],
+    [/^“Your lamp brought me home/,[['asha_thread_02',.3,0],['lisuna_thread_thought_01',.6,1]]],
+    [/^“Your mother sent me/,[['asha_thread_03',.3,0],['asha_thread_05',.6,1]]],
+    [/^“You know whose it is/,[['asha_thread_04',.3,0],['asha_thread_05',.6,1]]],
+    [/^“Right where you said/,[['ivo_watch_01',.2,0]]],
+    [/^“We saw the sail/,[['ivo_watch_02',.2,0]]],
+    [/^“You were on the strand/,[['ivo_watch_03',.2,0]]],
+    [/^“I heard someone on the path/,[['ivo_watch_04',.25,0],['lisuna_watch_thought_01',.4,1]]],
+    [/^The fourth knot presses/,[['lisuna_watch_thought_02',.6,0]]],
+    [/^I picture Mother smoothing/,[['lisuna_watch_thought_03',.6,0]]],
+    // The two knocks are heard first (0 and .34 s). Gil is the last thing heard, from below.
+    [/^Ne silotha/,[['lisuna_watch_02',.75,0],['lisuna_watch_thought_04',.45,1],['gil_watch_01',.35,2]]]
+  ];
+  // The bowl: his lines over the wall, one page each; then his answer, which opens differently for what she did.
+  PAGES.push([/^“Lisuna\. Shut the gate/,[['oren_bowl_01',.25,0]]],[/^“Easy\. Here/,[['oren_bowl_02',.25,0]]],[/^“I kept your place/,[['oren_bowl_03',.25,0]]],
+    // He comes to himself slowly: his answers start a breath later than Oren's lines.
+    [/^“Your hand’s shaking/,[['oswin_bowl_01',.45,0]]],[/^“Oren\. Did you keep/,[['oswin_bowl_02',.6,0]]],
+    [/^We drive it with a stone/,[['oren_bowl_08',3.6,1],['oren_bowl_09',1.1,2]]],
+    [/^He looks at me for a long time/,[['oren_bowl_10',2.6,1]]]);
+  for(const [open,take] of [['',''],['“I can see you, Lisuna[^”]*”\\s+','oren_bowl_04'],['“Keep your voice down[^”]*”\\s+','oren_bowl_05']])for(const tapped of [false,true]){
+    const list=[];
+    if(take)list.push([take,.2,0]);
+    if(tapped)list.push(['oren_bowl_06',take?.9:.35,list.length]);
+    list.push(['oren_bowl_07',list.length?1.1:.35,list.length]);
+    PAGES.push([new RegExp('^'+open+(tapped?'“You tapped twice[^”]*”\\s+':'')+'“The peg came out'),list]);
+  }
+  // The ferry knot: Dara waits for the truth, Lisuna gives it, the knot is pulled tight, and then the sentence.
+  PAGES.push([/^“Lisuna\. You have the face/,[['dara_knot_01',.35,0],['dara_knot_02',1.1,1]]],
+    [/^“I saw him at the post/,[['lisuna_knot_01',.5,0],['dara_knot_03',2.8,2]]],
+    [/^I show her how the cloth/,[['dara_knot_03',5,2]]],
+    [/^She doesn’t look up/,[['dara_knot_04',1.6,1],['dara_knot_05',1.5,2]]]);
+  const ASK=new Set(['lisuna_watch_01','lisuna_home_02','lisuna_knot_02','lisuna_bowl_01']);   // choices that are said out loud before the answer comes
+  const FAR=new Set(['gil_watch_01']);      // heard from down at the water until the picture gets there
+  const PAST=new Set(['ralena_home_01']);   // remembered: softer, dulled, with a little room behind it
+  const WHO={lisuna:'Lisuna',ivo:'Ivo',gil:'Gil','ralena-ptsd':'Ralena',asha:'Asha',oren:'Oren',oswin:'Oswin',dara:'Dara'};
+  let seq=null;
+  const thought=n=>n.includes('_thought_')||PAST.has(n);
+  // Fetch the takes that open a scene's pages ahead of it: 'home', 'thread' or 'watch', the middle of the file names. The
+  // rest of a page loads as it opens.
+  const warm=part=>{for(const p of PAGES)if(p[1][0][0].includes('_'+part+'_'))load(T(p[1][0][0]))};
+  const talks=t=>!!(V.on&&t&&S.volume);
+  function hush(sec=.22){if(seq){if(seq.n)drop(seq,sec);seq=null}}
+  function begin2(list){seq={list,i:0,t:-list[0][1],wait:0,n:null,far:null,started:[],done:false};for(const c of list)load(T(c[0]));return seq}
+  function page(text){
+    hush();text=String(text||'');
+    const p=V.on&&S.volume&&PAGES.find(p=>p[0].test(text));if(!p)return null;
+    drop(after,.2);after=null;
+    let len=0;for(const [n,gap] of p[1])len+=gap+T(n)[4];
+    const q=begin2(p[1]);
+    // A paragraph with no voice of its own that follows a spoken one waits for it (not for a remembered line).
+    return {len,shown:i=>{
+      let before=-1;
+      for(let k=0;k<q.list.length;k++){if(q.list[k][2]===i)return q.done||q.started[k]!==undefined;if(q.list[k][2]<i&&!PAST.has(q.list[k][0]))before=k}
+      return before<0||q.done||q.i>before||q.i===before&&q.started[before]>T(q.list[before][0])[4]-.25;
+    }};
+  }
+  // A choice said out loud: how long the page waits for her before the answer, or 0.
+  function ask(label){
+    for(const [line] of quotes(String(label||''))){const t=BY.get(line);if(talks(t)&&ASK.has(t[1])){drop(after,.2);after=null;hush();begin2([[t[1],.05,0]]);return t[4]+.3}}
+    return 0;
+  }
+  function run(dt){
+    const q=seq;if(!q||q.done||document.hidden)return;
+    const c=q.list[q.i],t=T(c[0]);
+    if(q.t<0){q.t=Math.min(0,q.t+dt);return}
+    if(q.started[q.i]===undefined){
+      if(ok()&&AC.state==='running'&&!bufs.has(t[1])&&q.wait<1.2){q.wait+=dt;return}   // a slow network: give the take a moment
+      q.started[q.i]=0;q.n=voice(t,0);V.lastAfter=t[1];V.pages=(V.pages||0)+1;if(V.said.length<80)V.said.push(t[1]);
+      if(q.n&&FAR.has(t[1])&&AC.createBiquadFilter){
+        const f=q.far=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=1500;
+        try{q.n.g.disconnect();q.n.g.connect(f);f.connect(q.n.p||master);q.n.g.gain.value*=.6}catch(_){}
+      }
+      if(q.n&&PAST.has(t[1])&&AC.createBiquadFilter&&AC.createDelay){
+        // Two soft, darker repeats and no top end: the voice is in her head, from years ago.
+        try{
+          const g=q.n.g,f=AC.createBiquadFilter(),d=AC.createDelay(.5),w=AC.createGain(),fb=AC.createGain(),out=q.n.p||master;
+          f.type='lowpass';f.frequency.value=2400;d.delayTime.value=.13;w.gain.value=.35;fb.gain.value=.38;
+          g.disconnect();g.connect(f);f.connect(out);f.connect(d);d.connect(w);w.connect(out);d.connect(fb);fb.connect(d);g.gain.value*=.7;
+          setTimeout(()=>{try{fb.disconnect();d.disconnect();w.disconnect();f.disconnect()}catch(_){}},(t[4]+1.6)*1000);
+        }catch(_){}
+      }
+    }else{
+      if(!q.n&&bufs.has(t[1])&&q.t<t[4]-.2&&ok()&&AC.state==='running')q.n=voice(t,q.t);   // back from a hidden tab
+      // The sound leads: after a dropped frame the page catches up with the voice instead of trailing it.
+      const step=Math.max(dt,q.n?(q.n.ended?t[4]:Math.min(t[4],AC.currentTime-q.n.at))-q.t:0);
+      q.t+=step;q.started[q.i]+=step;
+      for(let k=0;k<q.i;k++)q.started[k]+=step;
+      if(q.t>=t[4]){q.n=null;q.far=null;if(q.i+1<q.list.length){q.i++;q.t=-q.list[q.i][1];q.wait=0}else q.done=true}
+    }
+  }
+  // Seconds since a take of this page began: -1 before it, null when the page isn't spoken (then the old timings hold).
+  function at(name){
+    if(!seq)return null;
+    for(let k=0;k<seq.list.length;k++)if(seq.list[k][0]===name)return seq.started[k]===undefined?-1:seq.started[k];
+    return null;
+  }
+  // Who is speaking out loud now: a name, '' for a silence or a thought, null when the page isn't spoken.
+  function speaker(){
+    if(!seq)return null;
+    if(seq.done||seq.t<0||seq.started[seq.i]===undefined||thought(seq.list[seq.i][0]))return '';
+    return WHO[T(seq.list[seq.i][0])[0]]||'';
+  }
+  function lips(){
+    if(!seq||!seq.n||seq.n.ended)return -1;
+    const env=envs.get(seq.list[seq.i][0]),m=HH.ralenaMemory?.mouth;if(!env||!m)return -1;
+    return m.jaw(env,AC.currentTime-seq.n.at)*.7;   // whispers: the jaw stays small
+  }
+  // The picture has cut to the shore: the voice from below is close now.
+  function near(){if(seq&&seq.far){seq.far.frequency.setTargetAtTime(9000,AC.currentTime,.05);seq.n&&seq.n.g.gain.setTargetAtTime(gainOf(T(seq.list[seq.i][0])),AC.currentTime,.05);seq.far=null}}
+  const pages={page,ask,run,at,speaker,lips,near,warm,hush};
   function stop(){
+    hush();
     drop(cur,.2);cur=null;if(after){clearTimeout(after.timer);drop(after,.2)}after=null;
     view=null;holdFor=0;
   }
@@ -249,6 +436,7 @@ HH.supperVoice16=(()=>{
     if(!document.hidden)return;
     if(cur&&cur.n){silence(cur.n,.02);cur.n=null;cur.resume=true}
     if(after&&after.n){silence(after.n,.02);after.n=null}
+    if(seq&&seq.n){silence(seq.n,.02);seq.n=null}
   });
   // ---------- the supper's script: Lisuna's two cues that a take ran into ----------
   for(const l of HH.birthday16?.script||[]){
@@ -264,19 +452,21 @@ HH.supperVoice16=(()=>{
     ['vumonsel','to smile; a smile','smile','verb','vu.MON.sel'],['lumikitha','a footprint','footprint','noun','lu.mi.KI.tha'],
     ['elaveesa','a spring','spring','noun','e.la.VEE.sa'],['kosunute','a branch','branch','noun','ko.su.NU.te'],
     ['vikakaavi','a birthday','birthday','noun','vi.ka.KAA.vi'],['theiru','fast, quick','fast','adjective','THEI.ru'],
-    ['thilu','to twist','twist','verb','THI.lu'],['temulo','to be stuck','stuck','verb','te.MU.lo']
+    ['thilu','to twist','twist','verb','THI.lu'],['temulo','to be stuck','stuck','verb','te.MU.lo'],
+    // Asked for by Jessie, 24 Dec ("Make a word for bitch yes"). Lisuna already mutters it: lisuna_mutter_bitch_01, "Tah neh-shah-rah".
+    ['nesara','bitch: an ugly word for a woman','bitch','noun','ne.SA.ra','Jessie, 24 Dec 2026']
   ];
   try{
     if(typeof KEILAN72!=='undefined'&&Array.isArray(KEILAN72.lexicon)){
       const have=new Set(KEILAN72.lexicon.map(w=>String(w.w).toLowerCase()));
-      for(const [w,gloss,short,pos,say] of WORDS){
+      for(const [w,gloss,short,pos,say,from] of WORDS){
         if(have.has(w))continue;
-        const row={w,gloss,short,pos,tier:2,say,from:'A Place at Supper (approved by Jessie, 22 Dec 2026)'};
+        const row={w,gloss,short,pos,tier:2,say,from:from||'A Place at Supper (approved by Jessie, 22 Dec 2026)'};
         KEILAN72.lexicon.push(row);if(typeof LEX72!=='undefined'&&LEX72&&LEX72.set)LEX72.set(w,row);V.keilan++;
       }
     }
   }catch(e){V.error='keilan '+e.message}
-  const api={begin,say,tick,hold,jaw,scene,pick,stop,finish,takes:TAKES,state:V,
-    trace(){return {...V,said:V.said.slice(-6),cur:cur?cur.t[1]:'',playing:!!(cur&&cur.n&&!cur.n.ended),after:after?after.t[1]:'',afterPlaying:!!(after&&after.n&&!after.n.ended),buffers:bufs.size,holding:!!(cur&&cur.breath&&holdT<holdFor)}}};
+  const api={pages,begin,say,tick,hold,jaw,scene,pick,stop,finish,takes:TAKES,state:V,
+    trace(){return {...V,said:V.said.slice(-6),cur:cur?cur.t[1]:'',playing:!!(cur&&cur.n&&!cur.n.ended),after:after?after.t[1]:'',afterPlaying:!!(after&&after.n&&!after.n.ended),buffers:bufs.size,holding:!!(cur&&cur.breath&&holdT<holdFor),page:seq?{take:seq.list[seq.i][0],t:+seq.t.toFixed(2),done:seq.done,playing:!!(seq.n&&!seq.n.ended),who:speaker()}:null}}};
   return api;
 })();

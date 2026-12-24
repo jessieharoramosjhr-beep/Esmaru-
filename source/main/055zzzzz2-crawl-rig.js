@@ -46,7 +46,7 @@ const CRAWLRIG16 = (() => {
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v, ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
   const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
   const hand = () => ({ x: 0, y: 0, z: 0, fx: 0, fy: 0, fz: 0, cx: 0, cy: 0, cz: 0, u: 1, sw: false, d0: 0, st: .25, flat: 1 });
-  const H = [hand(), hand()], SH = new Float32Array(6), SO = new Float32Array(6), LEG = new Float32Array(4), OUT = new Float32Array(16);
+  const H = [hand(), hand()], SH = new Float32Array(6), SO = new Float32Array(6), LEG = new Float32Array(4), SHUT = new Float32Array(2), OUT = new Float32Array(16);
   const ROT = new Float32Array(16), PROA = new Float32Array(2), RY = new Float32Array(16); ROT[15] = 1; RY[5] = 1; RY[15] = 1;
   let last = 0, init = false, shOk = false, yaw = 0, fx = 0, fz = -1, rx = 1, rz = 0, SUB = null, lx0 = 0, lz0 = 0, armLen = .4, dt0 = 0;
   const gy = (x, z) => c117Gy(x, z);
@@ -139,7 +139,7 @@ const CRAWLRIG16 = (() => {
   // On from the first frame of a crawl until 055zzzzz says it is over (the trees, caught, or the act ends); by frames, not
   // by the clock, since a frame can be long (a test draws one only for a screenshot).
   api.live = () => api.on && api.active;
-  api.reset = () => { init = false; shOk = false; api.pitch = 0; api.roll = 0; api.hroll = 0; api.drawL = api.drawR = 0; };
+  api.reset = () => { init = false; shOk = false; api.pitch = 0; api.roll = 0; api.hroll = 0; api.drawL = api.drawR = 0; SHUT[0] = SHUT[1] = 0; };
   // The pose's stroke (k) from the steps, so her chest, hips and head sway with the hand that reaches: sin(2πk) is +1 as
   // the left hand reaches (the right knee drawn), -1 as the right does.
   api.k = () => Math.asin(clamp(api.drawR - api.drawL, -1, 1)) / (2 * Math.PI);
@@ -233,7 +233,7 @@ const CRAWLRIG16 = (() => {
   }
   function leg(i) {
     const L = api.L, th = i ? 9 : 7, sh = i ? 10 : 8, ft = i ? 24 : 22, w = HM.w, Lt = L[th], Ls = L[sh], Lft = L[ft];
-    const draw = i ? api.drawR : api.drawL, side = i ? -1 : 1, sp = side * (.05 - OPEN * ease(draw));
+    const draw = i ? api.drawR : api.drawL, side = i ? -1 : 1, sp = side * (.05 - OPEN * ease(draw) * (1 - SHUT[i]));
     const lenS = Math.hypot(Ls[12], Ls[13], Ls[14]), lenF = Math.hypot(Lft[12], Lft[13], Lft[14]);
     // Twice: the knee moves aside as the hip opens, and the sand under it can be higher or lower there.
     let t = LEG[i * 2];
@@ -242,6 +242,10 @@ const CRAWLRIG16 = (() => {
       const K = w[sh]; t = solve(w[0], w[th][13], lenS, gy(K[12], K[14]) + KNEE, LEG[i * 2], sp);
     }
     hTRS(Lt, Lt[12], Lt[13], Lt[14], t, 0, sp); redo(SUB.thigh[i]);
+    // Across a steep bank the sand beside her falls away or rises: a knee drawn up to the side hung 0.30 m over it, or sank
+    // into it. That leg opens only as far as its knee still finds the ground, and lies back along the bank for the rest.
+    const off = w[sh][13] - gy(w[sh][12], w[sh][14]) - KNEE;
+    SHUT[i] = clamp(SHUT[i] + (off > .07 || off < -.06 ? 1 : off < .04 && off > -.03 ? -.5 : 0) * dt0 * 3, 0, .85);
     // The shin: straight back and laid down while the leg pushes; turned out and lying on its side once it draws up.
     const k0 = LEG[i * 2 + 1], out = ease(clamp((draw - .15) / .35, 0, 1)), A = w[ft], K = w[sh];
     let k = k0, tw = 0;
@@ -276,7 +280,7 @@ const CRAWLRIG16 = (() => {
     // The pelvis on the sand behind her head: the slope the pose tilts her by next frame (about 0.45 m from hip to head,
     // so a radian moves the hip that far; a quarter of a second to settle, whatever the frame rate).
     const hip = w[0], err = hip[13] - (gy(hip[12], hip[14]) + PELVIS);
-    api.pitch = clamp(api.pitch + clamp(err, -.15, .15) * 2.2 * Math.min(1, dt0 * 6), -.8, .6);
+    api.pitch = clamp(api.pitch + clamp(err, -.15, .15) * 2.2 * Math.min(1, dt0 * 6), -.8, .95);   // (up to a 54 degree bank: at .6 her hips hung over a steep one)
     // Across a bank she lies along it: her chest rolls (the pose's twist down the spine, 023) until both shoulders are as
     // high over the sand under them. The step is the gap over how fast a roll about the chest's long axis closes it.
     const C1 = w[1], al = Math.hypot(C1[4], C1[5], C1[6]) || 1, vx = SH[3] - SH[0], vz = SH[5] - SH[2];
@@ -316,7 +320,7 @@ const CRAWLRIG16 = (() => {
   }, { id: 'crawl-rig16-hands', owner: 'claudeA', order: 99000 });
   // For tests: each hand's point and state, the pitch, the knees' draw.
   api.trace = () => ({ init, steps: api.steps.slice(), plants: api.plants, armLen: +armLen.toFixed(3), pitch: +api.pitch.toFixed(3), drawL: +api.drawL.toFixed(2), drawR: +api.drawR.toFixed(2),
-    shoulders: [+PROA[0].toFixed(2), +PROA[1].toFixed(2)], roll: +api.roll.toFixed(3), hroll: +(api.hroll || 0).toFixed(3),
+    shoulders: [+PROA[0].toFixed(2), +PROA[1].toFixed(2)], roll: +api.roll.toFixed(3), hroll: +(api.hroll || 0).toFixed(3), shut: [+SHUT[0].toFixed(2), +SHUT[1].toFixed(2)],
     hands: H.map(h => ({ sw: h.sw, u: +h.u.toFixed(2), at: [+h.cx.toFixed(2), +h.cy.toFixed(2), +h.cz.toFixed(2)], ground: +gy(h.cx, h.cz).toFixed(2) })), n: api.n, err: api.err });
   return api;
 })();
