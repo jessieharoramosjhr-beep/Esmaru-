@@ -35,7 +35,7 @@ float skN(SFQ vec2 p){SFQ vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.-2.*f);vec4 q
 vec3 skHome(SFQ vec3 w,vec3 N,vec3 C){float mx=max(C.r,max(C.g,C.b)),mn=min(C.r,min(C.g,C.b));
  float grn=smoothstep(.004,.035,C.g-max(C.r,C.b)),wood=smoothstep(.42,.6,(mx-mn)/max(mx,.01))*(1.-grn);
  float lime=smoothstep(.44,.6,dot(C,vec3(.3,.59,.11)))*(1.-grn);
- vec3 n=N;if(grn<.98){n=skStone(w,N,C,.6,.95*(1.-wood)*(1.-lime),0.);gSk=mix(gSk,C*(.72+.6*gSkO*gSkO),wood);gSkO=mix(gSkO,1.,wood);
+ vec3 n=N;/* a stone laid by 055zzzzz7 carries a number of its own: its cracks don't run on into the next one */float own=vE>.01&&vE<.5?vE:0.;SFQ vec3 wo=w+vec3(own*71.,own*37.,own*53.);if(grn<.98){n=skStone(wo,N,C,own>0.?.72:.6,.95*(1.-wood)*(1.-lime),0.);gSk=mix(gSk,C*(.72+.6*gSkO*gSkO),wood);gSkO=mix(gSkO,1.,wood);
   /* the settlers' limed walls: trowelled plaster, not rock */
   if(lime>.01){vec4 s=sfS(vec2(w.x+w.z,w.y)*.3);gSk=mix(gSk,C*(.78+.45*s.b),lime);gSkO=mix(gSkO,1.,lime);}}
  if(grn>.02){vec3 a=sfW(N);vec4 t=sfT(w.xz*.56)*a.y+sfT(w.zy*.56+.3)*a.x+sfT(w.xy*.56+.6)*a.z;float pv=skN(w.xz*.7+w.y)*.6+skN(w.xz*1.9-w.y)*.4,dry=clamp(.3+uSkDry*.5+(pv-.5)*.9,.1,.92);

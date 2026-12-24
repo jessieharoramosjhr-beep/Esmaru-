@@ -153,14 +153,18 @@ const PALE_FEEDING = (() => {
     const V=[];for(let i=0;i<rings.length-1;i++)for(let j=0;j<N;j++)for(const [r,k]of[[i,j],[i+1,j],[i+1,(j+1)%N],[i,j],[i+1,(j+1)%N],[i,(j+1)%N]])V.push(...rings[r][k]);return V;
   }
   function ball(p,r,col){if(!mesh)mesh=part111(V=>ell111(V,[0,0,0],[1,1,1],7,5,solid111([1,1,1],0),0));fd111(mM(mT(...p),mS(r[0],r[1],r[2])),mesh,col);}
-  function render(s,anchor,hand,dt){if(!furBegin111(s.e))return;const floor=s.body?s.body.y+.018:surfaceY(anchor[0],anchor[2])+.018;
+  /* where a lying body is open: on the belly as the body really lies, not a set height above the ground (24 Dec) */
+  const BP=[0,0,0];function belly(b){const q=window.HH&&HH.blood16&&HH.blood16.bones.get(Number(b.bodyDNA63&&b.bodyDNA63.uid||b.bodySource63));if(q&&q.lie){const B=q.B;for(let i=0;i<3;i++)BP[i]=B[12+i]*.62+B[28+i]*.38;BP[1]+=.085;}else{BP[0]=b.cx;BP[1]=b.y+.2;BP[2]=b.cz;}return BP;}
+  /* dark, wet and close together; it settles as the hours pass */
+  const HEAP=[[-.045,.004,-.03,.052,.02,.034],[.038,.006,-.012,.044,.024,.04],[-.008,.012,.034,.058,.02,.03],[.052,-.002,.04,.034,.016,.028],[-.058,-.004,.028,.03,.014,.026]];
+  function heap(at,n,k,old){for(let i=0;i<n;i++){const h=HEAP[i],c=[[.115,.022,.022],[.15,.040,.034],[.095,.018,.020],[.17,.058,.044],[.12,.028,.026]][i];ball([at[0]+h[0],at[1]+h[1]*k,at[2]+h[2]],[h[3]*k,h[4]*k,h[5]*k],[c[0]*(1-.45*old),c[1]*(1-.1*old),c[2]*(1-.2*old)]);}}
+  function render(s,anchor,hand,dt){if(!furBegin111(s.e))return;if(s.victim&&window.BLEED16&&BLEED16.on)return; /* someone alive is bitten, not opened: that is blood's work (055zzzzzh) */const floor=s.body?s.body.y+.018:surfaceY(anchor[0],anchor[2])+.018;
     if(s.portion){ball(hand,[.04,.024,.035],[.4,.12,.15]);return;}
-    const outlet=[anchor[0],floor+.37,anchor[2]],t=s.t||0;ball([anchor[0],floor,anchor[2]],[.32,.003,.23],[.18,.012,.02]);ball(outlet,[.17,.028,.15],[.14,.015,.024]);
-    for(let i=0;i<5;i++)ball([outlet[0]+Math.sin(i*2.2)*.10,outlet[1]+.02,outlet[2]+Math.cos(i*2.2)*.13],[.07,.027,.05],[.37,.12,.14]);
+    const outlet=s.body?belly(s.body).slice():[anchor[0],floor+.37,anchor[2]],t=s.t||0,open=s.body?cl(s.body.paleOpened1||.2):1,old=s.body?cl(dayCount-(s.body.dayDied??dayCount)):0;if(!(window.BLEED16&&BLEED16.on))ball([anchor[0],floor,anchor[2]],[.32,.003,.23],[.18,.012,.02]);heap(outlet,Math.ceil(open*5),.6+.4*open,old);
     const duration=PALE_FEED_DATA.clips[s.clip||PALE_CAPTURE.lab?.clip||'feastFront']?.duration||11,cycle=Math.floor(t/duration);
     if(s.cycle!==cycle){s.cycle=cycle;s.chain=null;s.detached=false;}if(Math.hypot(...hand.map((v,i)=>v-outlet[i]))>.82||(t%duration)/duration>.69)s.detached=true;
-    s.chain=rope(s.chain,outlet,hand,dt,floor,s.detached);ball(hand,[.025,.009,.025],[.32,.045,.055]);const verts=gutsVertices(s.chain);
-    if(!s.gutsMesh)s.gutsMesh=buf111(verts);else{gl.bindBuffer(gl.ARRAY_BUFFER,s.gutsMesh.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.DYNAMIC_DRAW);s.gutsMesh.n=verts.length/12;}fd111(I(),s.gutsMesh,[.40,.12,.145]);
+    s.chain=rope(s.chain,outlet,hand,dt,floor,s.detached);ball(hand,[.022,.012,.020],[.13,.024,.024]);const verts=gutsVertices(s.chain);
+    if(!s.gutsMesh)s.gutsMesh=buf111(verts);else{gl.bindBuffer(gl.ARRAY_BUFFER,s.gutsMesh.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.DYNAMIC_DRAW);s.gutsMesh.n=verts.length/12;}fd111(I(),s.gutsMesh,[.20-.08*old,.066,.056]);
     const fresh=s.body?cl(1-Math.max(0,dayCount-(s.body.dayDied??dayCount))*.5):1;
     if(!S.reduce&&drops.length<70&&Math.random()<dt*6*fresh)drops.push({p:hand.slice(),v:[(Math.random()-.5)*.16,-.10,(Math.random()-.5)*.16],floor,life:1.5});
   }
@@ -174,8 +178,8 @@ const PALE_FEEDING = (() => {
     if(s){const now=performance.now()/1000,dt=forced&&PALE_CAPTURE.lab.time!=null?0:cl(now-(s.drawAt||now),0,.05);s.drawAt=now;s.t=forced?(PALE_CAPTURE.lab.time??now-PALE_CAPTURE.lab.t0):s.t;const a=s.body?[s.body.cx,s.body.y,s.body.cz]:[s.victim.x,s.victim.y,s.victim.z];if(forced)effectsStep(dt);render(s,a,hand,dt);if(forced)for(const d of drops)ball(d.p,[.008,.013,.008],[.33,.015,.025]);}
   }catch(e){api.err=String(e.stack||e);}finally{restoreProgE();}return r;};
   const drawProps0=drawProps;drawProps=function(){const r=drawProps0.apply(this,arguments);try{
-    for(const b of props)if(b.tid==='body'&&b.paleOpened1>0&&dist(P,b)<30&&!reserved.has(b)&&furBegin111({x:b.cx,y:b.y,z:b.cz})){ball([b.cx,b.y+.39,b.cz],[.17*cl(b.paleOpened1),.026,.15],[.17,.018,.025]);if(!b.paleSpent1)for(let i=0;i<4;i++)ball([b.cx+Math.sin(i*2.4)*.09,b.y+.41,b.cz+Math.cos(i*2.4)*.12],[.07,.025,.05],[.38,.12,.14]);}
-    for(const p of pools)if(Math.hypot(p.at[0]-camEx,p.at[2]-camEz)<35){const k=cl(p.age/2),dry=cl(p.age/180);ibAdd('ell81',p.at[0],surfaceY(p.at[0],p.at[2])+.008,p.at[2],0,p.amount*(.7+.3*k),.003,p.amount*.7,.24-dry*.11,.014,.024,1,0,.8,0);}
+    for(const b of props)if(b.tid==='body'&&b.paleOpened1>0&&dist(P,b)<30&&!reserved.has(b)&&furBegin111({x:b.cx,y:b.y,z:b.cz})){const at=belly(b),old=cl(dayCount-(b.dayDied??dayCount));heap(at,b.paleSpent1?2:Math.ceil(cl(b.paleOpened1)*5),.55+.35*cl(b.paleOpened1),old);}
+    if(!(window.BLEED16&&BLEED16.on))for(const p of pools)if(Math.hypot(p.at[0]-camEx,p.at[2]-camEz)<35){const k=cl(p.age/2),dry=cl(p.age/180);ibAdd('ell81',p.at[0],surfaceY(p.at[0],p.at[2])+.008,p.at[2],0,p.amount*(.7+.3*k),.003,p.amount*.7,.24-dry*.11,.014,.024,1,0,.8,0);}
     if(drops.length&&furBegin111({x:P.x,y:P.y,z:P.z}))for(const d of drops)ball(d.p,[.008,.013,.008],[.33,.015,.025]);
   }catch(e){api.err=String(e.stack||e);}finally{restoreProgE();}return r;};
   Object.assign(api,{eligible,begin,beginLiving,stop,finish,step,prepare,status,rope,timeWarp,toolSample,gutsVertices,control,cookPortion,fleshQueue});

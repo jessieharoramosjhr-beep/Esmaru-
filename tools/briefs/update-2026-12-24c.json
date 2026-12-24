@@ -1,0 +1,156 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   WOUNDS, BLOOD AND THE DEAD",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Wounds, blood and the dead: in the game",
+   "sections": [
+    [
+     "What Jessie asked for",
+     "Jessie, 24 December 2026: wounds “should show where they got hit and how, like in red dead 2”; “I want the blood stains to stay in the environment as realistically as they would in real life”; “I want the blood to accurately stain everyone’s clothing like blood would, using said physics, and gravity”, depending on the wound. The art style page of the same day is the standard. This page says what is now in the game."
+    ],
+    [
+     "Every wound is its own",
+     "A blade, a point, an axe, a club, an arrow, teeth, claws and a fall each leave their own mark, where the blow landed, on the side it came from, as bad as it was. The clothes over it are cut in the same place."
+    ],
+    [
+     "How it comes out",
+     "[S] A cut artery comes in beats, in time with the heart, and weakens. A cut vein runs dark and steady. A graze only weeps. A scalp bleeds a lot. A deep stab shows little and bleeds inside. When the heart stops, the beats stop."
+    ],
+    [
+     "On clothes",
+     "Everyone who bleeds, or stands close, carries their own map of blood. It runs down the way the body leans, soaks into cloth, passes the belt, drips from hem and fingers, and dries brown. The one who strikes, binds, carries or feeds is marked too, and your own hands show it in first person. A basin takes some of it, a bath takes it all, rain a little."
+    ],
+    [
+     "On the island",
+     "Pools and drops lie on what they fell on. Grass and soil drink it: pale in patches from the second day, nothing after about a week. Black sand swallows it in hours and shows nothing after two or three days. Stone keeps it over two weeks, wood and bark about three. Trunks, boulders, rock banks, walls and doors keep what hits them, on the side it came from, and it runs down them. Rain shortens all of it. Game days count as real days."
+    ],
+    [
+     "Going down",
+     "How a person falls follows the wound: hands to the throat and down on the knees, bent over the belly, buckling onto the hurt leg, arching from a blow in the back, or dropping at once."
+    ],
+    [
+     "Eaten alive, and fed to the Pale",
+     "Someone alive bleeds with the force of the heart until it gives out. A body only seeps, less with each day. Whoever eats carries it on mouth, chin, hands, forearms and front. A living person is never shown opened."
+    ],
+    [
+     "The dead",
+     "They change part by part, on each body its own way, and leave a dark stain that later feeds the grass."
+    ],
+    [
+     "Not done",
+     "Not tried on a real phone. No study was found on blood on basalt, black sand, laurel bark, goat hide or rush: those numbers are ours, [G]."
+    ],
+    [
+     "Where to look",
+     "Research, sources and guesses: docs/WOUNDS.md. Pictures: qa/wounds."
+    ]
+   ],
+   "fixes": [
+    [
+     "Not there yet. The wounds, the blood and the bodies are being rebuilt to this page now and are not in the main game yet. Until they are, the game still draws one red patch and flat red squares, and blood is gone after a few days whatever it fell on.",
+     "In the game since 24 December 2026: see the page “Wounds, blood and the dead: in the game”."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Wounds, blood and the dead: in the game",
+   "sections": [
+    [
+     "What it means for the story",
+     "[G] A wound tells what made it, and from which side. A witness, a healer or a family can read it, and so can the player. Blood on the ground, on a wall or on somebody’s sleeve is evidence, and it lasts as long as it would in life."
+    ],
+    [
+     "The living answer to it",
+     "The hurt hold the wound, limp and say so. Those near them see it, ask who did it and remember it. Nobody makes small talk beside someone who is bleeding, and nobody can be courted while tied up."
+    ],
+    [
+     "Eaten alive, and fed to the Pale",
+     "Someone alive bleeds with the force of the heart until it gives out. A body only seeps. Whoever ate carries it on mouth, hands and clothes until it is washed."
+    ],
+    [
+     "With care",
+     "The dead, the sick, the wounded and the enslaved are shown with care and without spectacle."
+    ],
+    [
+     "Where to look",
+     "docs/WOUNDS.md for the research, and the Reference Art brief for how it looks."
+    ]
+   ],
+   "fixes": [
+    [
+     "The wounds, the blood and the bodies are being rebuilt to it now and are not in the main game yet.",
+     "The wounds, the blood and the bodies are in the game since 24 December 2026."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Wounds and blood in play",
+   "sections": [
+    [
+     "What a blow does now",
+     "The mark is where the blow landed, and of its kind: a blade cuts, a point stabs, an axe chops, a club or a pole bruises. The one who is hurt holds the wound, limps on a bad leg and says so. People nearby react."
+    ],
+    [
+     "Bleeding",
+     "A cut artery comes in beats and can kill quickly. A vein runs steadily. A graze stops by itself. A deep stab shows little and is worse than it looks."
+    ],
+    [
+     "Blood on the player",
+     "Striking, binding, carrying or feeding leaves blood on your own hands and clothes, seen in first person. A basin takes some of it off, a bath takes it all, rain a little. People see it."
+    ],
+    [
+     "Blood as evidence",
+     "It stays where it fell: about 2.5 days on black sand, 5 on grass, 7 on soil, 18 on stone and 22 on wood when it is dry. Rain, the sea and washing shorten that."
+    ],
+    [
+     "Tied up",
+     "Someone tied up, or bleeding, is no longer offered Romance."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Six modules for wounds, blood and the dead",
+   "sections": [
+    [
+     "New modules",
+     "055zzzzzb bodies, 055zzzzze wounds, 055zzzzzf wound motion, 055zzzzzg blood maps, 055zzzzzh bleeding, 055zzzzzi blood on things. Small hooks in 010, 055zzf, 055zzzzb and 055zl. Rows in source/main/INDEX.md."
+    ],
+    [
+     "To add a wound",
+     "HH.wounds16.add(person, zone, [fx, fz], kind, how bad 0 to 1, {h, right, a}). Bleeding, stains, motion, speech and what is left on the body follow from it."
+    ],
+    [
+     "What it costs",
+     "One small map for each person who is bloody, a fixed pool of drops, and stains drawn from one buffer. No new objects per frame."
+    ],
+    [
+     "Tests",
+     "tests/wounds.cjs, played on the virtual Xbox controller. docs/HANDOFF-LIVE.md lists what passed and what has not been run."
+    ],
+    [
+     "Not tested",
+     "Speed on a real phone. No source was found for blood on basalt, black sand or laurel bark; those times are guesses, marked in docs/WOUNDS.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Wounds and blood",
+   "images": [
+    [
+     "qa/wounds/1-struck.png",
+     "Struck with a sword on the controller: hands on the wound, drops on the ground."
+    ],
+    [
+     "qa/wounds/2-artery-vein-graze-stab.png",
+     "Left to right: artery, vein, graze, deep stab."
+    ],
+    [
+     "qa/wounds/4-own-hands.png",
+     "The striker’s own hand and forearm."
+    ]
+   ]
+  }
+ }
+}

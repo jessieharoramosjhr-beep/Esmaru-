@@ -19,7 +19,7 @@
 | [docs/CLOTHING.md](../../CLOTHING.md) | 16726 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
 | [docs/CONTROLLER.md](../../CONTROLLER.md) | 11640 |
-| [docs/COOKING.md](../../COOKING.md) | 6855 |
+| [docs/COOKING.md](../../COOKING.md) | 8667 |
 | [docs/CRAFTING.md](../../CRAFTING.md) | 15764 |
 | [docs/DEV-TOOLS.md](../../DEV-TOOLS.md) | 4591 |
 | [docs/EAT16-VOICE-LINES.md](../../EAT16-VOICE-LINES.md) | 8380 |
@@ -27,7 +27,7 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 86518 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 93536 |
 | [docs/HANDS.md](../../HANDS.md) | 4701 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
@@ -47,12 +47,12 @@
 | [docs/LISUNA-OPENING.md](../../LISUNA-OPENING.md) | 4655 |
 | [docs/LISUNA-PLAN.md](../../LISUNA-PLAN.md) | 3323 |
 | [docs/LISUNA-VOICE-LINES-HANDOFF.md](../../LISUNA-VOICE-LINES-HANDOFF.md) | 2448 |
-| [docs/LISUNA.md](../../LISUNA.md) | 9495 |
-| [docs/MATEO.md](../../MATEO.md) | 21909 |
+| [docs/LISUNA.md](../../LISUNA.md) | 11587 |
+| [docs/MATEO.md](../../MATEO.md) | 23181 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |
-| [docs/PALE-BITE.md](../../PALE-BITE.md) | 15340 |
+| [docs/PALE-BITE.md](../../PALE-BITE.md) | 16203 |
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 7788 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 9680 |
@@ -60,6 +60,7 @@
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
 | [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19645 |
+| [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 7623 |
 | [docs/STORY-REPLAY.md](../../STORY-REPLAY.md) | 8279 |
 | [docs/SUPPER-VOICES.md](../../SUPPER-VOICES.md) | 4747 |
 | [docs/TEST-CRASH.md](../../TEST-CRASH.md) | 3434 |
@@ -67,10 +68,11 @@
 | [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 19276 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5730 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
-| [docs/VILLAGE-REALISM.md](../../VILLAGE-REALISM.md) | 18431 |
+| [docs/VILLAGE-REALISM.md](../../VILLAGE-REALISM.md) | 21708 |
 | [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 11196 |
 | [docs/WATER-FOOD.md](../../WATER-FOOD.md) | 7545 |
 | [docs/WHISTLE-HEARD.md](../../WHISTLE-HEARD.md) | 4120 |
 | [docs/WORLD-SERVICES-AND-SAVES.md](../../WORLD-SERVICES-AND-SAVES.md) | 3220 |
 | [docs/WORN-PATHS.md](../../WORN-PATHS.md) | 11643 |
+| [docs/WOUNDS.md](../../WOUNDS.md) | 11174 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |

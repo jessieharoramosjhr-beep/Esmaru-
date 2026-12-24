@@ -1,0 +1,28 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   THE KEILAN HOUSES AND THE COMMON",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {"title": "The Keilan houses and the common", "sections": [
+   ["What Jessie asked", "23 December: level up “the plants, and homes, also the stones ... I’m going for realism”, and yes to the plan that takes the settlers’ things out of the village and lowers the roofs."],
+   ["The common before the ships", "While Lisuna lives her own days, the settlers’ barrel, crate, torch, flag, churchyard and written records are not in the village. They come back when her act ends."],
+   ["The spring", "The village water is a dark pool under a basalt ledge with water running into it, for Lisuna and for Mateo. It was a roofed masonry well."],
+   ["The lamp", "Her home and her mother’s table have a small clay cup with fat and a wick. This is a guess: no source was found that says how a home on these islands was lit."]]},
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {"title": "Houses, roofs and village light", "sections": [
+   ["Built: the walls", "Broken basalt laid without mortar, about 400 stones a house. Big ones span two, small ones fill the gaps, tall ones stand at the door under one long stone.", "qa/homes/common-noon.jpg"],
+   ["Built: the roofs", "Low earth roofs on beams, 5.5 m high in the middle (they were 7 m domes), with the island’s own grass and a torn edge of sod. No source gives the shape of these roofs."],
+   ["Built: the light", "Houses cast shadows. Firelight leaves by the door and stops at the wall. Shade is lit by the sky. Dusk is less violet, and a calm night is clearer.", "qa/homes/common-golden.jpg"],
+   ["Still to do", "Cliffs and cave mouths, the glare of the low sun, the old tree’s fluted trunk."]]},
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {"title": "The village before the ships", "sections": [
+   ["What changed in play", "Nothing in Lisuna’s village offers a settlers’ thing to use or bump into before the ships come. The rooms inside the houses keep their size, and she can stand up in every one."],
+   ["Night", "A calm night can be read farther out. The haze still closes in as dread and colonisation rise."],
+   ["Old saves", "They load as they were. The hidden earth of the tall roof is taken off only where nobody has changed it."]]},
+  "Esmaru-v1.10-Development-Notes.pdf": {"title": "Three modules for the village", "sections": [
+   ["New modules", "055zzzzz7 homes, 055zzzzz8 the common, 055zzzzz9 village light. Small hooks in 012, 013, 031, 038, 055zzj, 055zzzb and 055zzzk. Rows in source/main/INDEX.md."],
+   ["How the light is done", "Each house is a drum and a low dome in the shadow map. A lamp knows the nearest round house, so a wall is one circle test, not a second shadow map."],
+   ["Tests", "tests/village-homes.cjs. docs/HANDOFF-LIVE.md lists what passed and what has not been run."],
+   ["Not tested", "Speed on a real phone."]]},
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {"title": "The Keilan houses and the common", "images": [
+   ["qa/homes/common-noon.jpg", "The common at noon."], ["qa/homes/common-golden.jpg", "Golden hour."], ["qa/homes/common-dusk.jpg", "Dusk: firelight leaves by the doors."], ["qa/homes/doorway.jpg", "Dry stone round a doorway."]]}
+ }
+}

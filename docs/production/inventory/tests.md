@@ -72,13 +72,13 @@
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 6656 |
-| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 149097 |
+| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 149207 |
 | [tests/lisuna-cinema.cjs](../../../tests/lisuna-cinema.cjs) | 6182 |
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 15879 |
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |
 | [tests/lisuna-hurt.cjs](../../../tests/lisuna-hurt.cjs) | 13467 |
 | [tests/lisuna-life.cjs](../../../tests/lisuna-life.cjs) | 7882 |
-| [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 27117 |
+| [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 27568 |
 | [tests/lisuna-opening-voice.cjs](../../../tests/lisuna-opening-voice.cjs) | 5954 |
 | [tests/lisuna-reactions.cjs](../../../tests/lisuna-reactions.cjs) | 3669 |
 | [tests/lisuna-route.cjs](../../../tests/lisuna-route.cjs) | 4708 |
@@ -107,6 +107,7 @@
 | [tests/pet-rigs.cjs](../../../tests/pet-rigs.cjs) | 1326 |
 | [tests/plant-life.cjs](../../../tests/plant-life.cjs) | 7467 |
 | [tests/plant-voice.cjs](../../../tests/plant-voice.cjs) | 2618 |
+| [tests/pole-and-flesh.cjs](../../../tests/pole-and-flesh.cjs) | 15651 |
 | [tests/ralena-memory.cjs](../../../tests/ralena-memory.cjs) | 22233 |
 | [tests/ravine-pad.cjs](../../../tests/ravine-pad.cjs) | 2274 |
 | [tests/river-bath.cjs](../../../tests/river-bath.cjs) | 8455 |
@@ -147,6 +148,7 @@
 | [tests/two-steps-out.cjs](../../../tests/two-steps-out.cjs) | 22095 |
 | [tests/vale-footing.cjs](../../../tests/vale-footing.cjs) | 5696 |
 | [tests/valley-voices.cjs](../../../tests/valley-voices.cjs) | 2014 |
+| [tests/village-homes.cjs](../../../tests/village-homes.cjs) | 10509 |
 | [tests/watch-care.cjs](../../../tests/watch-care.cjs) | 1608 |
 | [tests/watch-play.cjs](../../../tests/watch-play.cjs) | 3014 |
 | [tests/water-party.cjs](../../../tests/water-party.cjs) | 3236 |
@@ -156,5 +158,6 @@
 | [tests/wild-closeup.cjs](../../../tests/wild-closeup.cjs) | 1953 |
 | [tests/wild-voices.cjs](../../../tests/wild-voices.cjs) | 2345 |
 | [tests/worn-paths.cjs](../../../tests/worn-paths.cjs) | 13933 |
+| [tests/wounds.cjs](../../../tests/wounds.cjs) | 15816 |
 | [tests/xbox-pad.cjs](../../../tests/xbox-pad.cjs) | 4836 |
 | [tests/y-centre.cjs](../../../tests/y-centre.cjs) | 6009 |

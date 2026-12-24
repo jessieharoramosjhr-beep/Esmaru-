@@ -71,6 +71,35 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - **Brief leading pages:** `tools/briefs/update-2026-12-24-hungry-men.json`, applied to the Bible, the Gameplay and
   Controller brief, the Language brief, the Reference Art brief and the Development Notes.
 
+## Wounds, blood and the dead, 24 Dec: BUILT
+- Jessie, 24 Dec: wounds "should be reflective of how they died, it should show where they got hit and how, like in red dead 2"; "I want
+  the blood stains to stay in the environment as realistically as they would in real life"; "I want the blood to accurately stain everyone's
+  clothing like blood would, using said physics, and gravity". Research, sources and what is a guess: `docs/WOUNDS.md`.
+- **Modules** (all on the shared hooks, rows in `source/main/INDEX.md`): `055zzzzzb-bodies` (the dead), `055zzzzze-wounds` (every wound as a
+  mark), `055zzzzzf-wound-motion` (hand on the wound, the limp, how they go down), `055zzzzzg-blood-maps` (blood on each person),
+  `055zzzzzh-bleeding` (vessels, heartbeat, drops, ground, touch, feeding), `055zzzzzi-blood-on-things` (trunks, boulders, banks, walls).
+  Small edits in 010 (`BODYGL16` strings for the body shader), 055zzf, 055zzzzb and 055zl.
+- **Add a wound:** `HH.wounds16.add(person, zone, [fx, fz], kind, how bad 0..1, {h, right, a})`. Everything else follows from it.
+  A wound's angle has its front at plus or minus pi; the blood maps have the front at 0: `HH.blood16.front(w.th)` turns one into the other.
+- **Watch out:** during Lisuna's own scenes the main tick does not run, so blood is stepped from `render:before` there. A villager's body is
+  built a few at a time, so a wound on somebody not drawn yet shows a moment later.
+- **For the agent on characters and hands:** nothing about faces, clothes or first-person hands was restyled. The hand shader (055t) only
+  gained a blood layer, put in from 055zzzzzg by its text; if that shader is rewritten, keep the line that starts `vec3 V=normalize(-vP)`.
+- **Not tried:** a real phone. **No source found** for blood on basalt, black sand or laurel bark: those times are guesses, marked [G].
+- **Tests**, island 905357006, software renderer, on the build that has `main` 7c066b9 in it unless said otherwise:
+  - All pass: `wounds` (20 checks), `houses-check`, `village-homes`, `bowl-and-knot`, `lisuna-hurt`, `lisuna-cinema-play`, `eaten-alive`,
+    `water-party`, `vale-footing`, `pole-and-flesh`, `story`, `eagle-eye`,
+    `smooth-frame`, `dragon-tree`, `body-controls`, `pale-performance`, `lisuna-days`.
+  - `lisuna-night` stopped at "Dara has to know": that choice is now said out loud before the answer (voice wave of 24 Dec) and the test did not
+    wait for her. The test waits now, and the run goes on
+    past that line. **Not yet seen through to its end** on this build: run it alone, it takes over 14 minutes here.
+  - Fail in the same way on `main` without this work: `the-dead` (a body on the summer coast ends as leather, the test wants bones), `pale-voice`
+    and `supper-voices` (timing in the software renderer).
+  - `controller-carry-bath-clothing` stops before it starts: it waits for the words "First Light" on the title screen, which now offers The
+    Story. Not a fault in the game; the test wants bringing up to date.
+- **For the agent on clothes:** the captive's pale shirt pokes through the brown bodice in ragged patches (`qa/wounds/3-eaten-alive.png`). It was
+  there before the blood, and is left alone.
+
 ## Three missions speak: the lamp and Ralena, Asha and the cord, the cliff watch, 23 Dec: BUILT
 - Branch `gameplay/first-light-landing`. Jessie sent the takes and said: "As soon as you wire those in, just push that to main".
 - 30 takes under `game/audio/voice/` (gil, ivo, lisuna, asha, ralena-ptsd). Tables with lengths are in each folder's CREDITS.md / README.md.
@@ -203,7 +232,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
     view; the swing lifts early and lands late, so a reach shows before the hand lands.
   - Briefs: `tools/briefs/update-2026-12-23i.json` applied 23 Dec (the night's score, the crawl and its rig).
 
-## The village realism pass, 23 Dec: PLANTS, SAND AND LISUNA'S HURTS BUILT; THE REST TO COME
+## The village realism pass, 23 Dec: PLANTS, SAND, LISUNA'S HURTS, HOUSES AND VILLAGE LIGHT BUILT; CLIFFS, CAVES, SKY AND SHOTS TO COME
 - Work branch `claude/intelligent-planck-7e918e`; finished pieces also go to `gameplay/first-light-landing` and `main`
   (Jessie, 23 Dec: "as soon as you finish anything, just push it to main"). Jessie approved the whole plan in
   `docs/VILLAGE-REALISM.md` ("Ok do all of that").
@@ -214,15 +243,16 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   - Lisuna cries out when plants, rocks and falls hurt her: 055zzzzz6-lisuna-hurt, `tests/lisuna-hurt.cjs`.
   - Faults fixed: trees stood about a metre too low; the shadow map (slot 6) was overwritten by window and face textures; a
     plant vanished when Lisuna's own eyes were inside it.
-- **Decided:** roofs come down from 7 m to about 5.5 m (not built).
+  - The houses, 24 Dec: broken dry stone, jambs and lintels, turf roofs about 5.5 m high, banks that meet the ground:
+    `055zzzzz7-homes`. The settlers' barrel, torch, crate, flag and well are out of the common in Lisuna's days and come back when her act
+    ends: `055zzzzz8-the-common`. Houses cast shadows, walls stop firelight, dusk is no longer purple: `055zzzzz9-village-light`.
+    Test `tests/village-homes.cjs`, pictures `qa/homes/`, brief pages `tools/briefs/update-2026-12-24b.json`.
 - **The caves and the Pale:** the approved rule is in `docs/THE-CALLING.md`. Nothing in the cave code has changed yet.
-- **Known faults:** low sun glares and turns the black sand reddish; house stones look like sausages; the bank round each
-  house ends in a floating dark rim; eave grass looks like icicles; the settlers' well, crate, barrel and torch stand in the
-  common before any ship; the river cave has floating stones and stretched rock; `054k` still copies the old grass colours; a
+- **Known faults:** low sun glares and turns the black sand reddish; the river cave has floating stones and stretched rock; `054k` still copies the old grass colours; a
   cut timber (055zo) blocks along a different line than it is drawn on.
 - **Not tried:** a real phone, and speed against the old build.
-- **Next, in order:** rocks (house stones, cliffs, cave mouths), roofs, village light, the settlers' kit, lantern and spring,
-  sea and sky at low sun, the rotting bodies, mission shots, cave animations. Hands and mocap belong to another agent, and
+- **Next, in order:** cliffs and cave mouths (started 24 Dec), sea caves and the time cave animations,
+  sea and sky at low sun, mission shots. Hands and mocap belong to another agent, and
   so do the voice-over lines.
 - **Tests, 24 Dec 2026, island 905357006.** Long runs, on the build just before the last small touches (finer fireflies, grass
   strokes, roof turf, the petting fix) and before the voiced missions were merged in: `story`, `smooth-frame`, `eagle-eye`,

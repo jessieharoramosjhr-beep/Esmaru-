@@ -290,7 +290,7 @@ HH.birthday16=(()=>{
       c117Put('table16',c117TRS(x,y,z,0));
       c117Put('fireBig',c117TRS(fire.x,y,fire.z,time*.18,0,0,.33*flicker),{add:true,tint:flame,a:.74});
       c117Light(fire.x,fire.y,fire.z,6,warm,1.85*flicker,true);
-      c117Put('lantern',c117TRS(x-.46,y+.61,z-.09,.3,0,0,.56));
+      aulin16(x-.46,y+.61,z-.09,.3,1,flicker,flame);   // a clay cup of fat (055zzzzz8); it was an iron and glass lantern
       c117Light(x-.46,y+1.01,z-.09,3.5,warm,1.18*flicker,true);
       // heads ease on the supper's own clock; blinks stay on the face's clock (performance.now, as 010 does)
       const nowS=performance.now()/1000,dtE=Math.min(.1,Math.max(0,time-EYE16.lastT)),speaking=time<until?who:-1;EYE16.last=nowS;EYE16.lastT=time;EYE16.frames++;

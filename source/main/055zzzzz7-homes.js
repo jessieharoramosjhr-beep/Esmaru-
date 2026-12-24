@@ -1,0 +1,93 @@
+/* ===================== [HOMES 16] BEGIN · owner claudeA · HH.homes16 =====================
+   Jessie, 23 Dec 2026: "I'm thinking leveling up the plants, and homes, also the stones ... I'm going for realism", and yes to the plan
+   that lowers the roofs of the Keilan houses from 7 metres to about 5.5.
+
+   What it does, for the round houses of 012 (islMesh82 calls it and keeps the old way if this file is missing):
+     wall   broken basalt blocks laid without mortar. Each block is set on the lowest open place of the course below, the way a dry wall is
+            built, so sizes run together and small stones fill the gaps. They were rows of smooth sausages.
+     roof   a low earth roof on beams: flat slabs on the wall head, the ends of the beams, a torn edge of sod, and real grass (the tufts
+            of 055zzzzz4, drawn with the other plants). It was a tall dome with black spikes and grass like icicles.
+     bank   the sod round the wall runs down to the ground instead of ending in the air. Where the drop is high it stays a stone face.
+   Old saves: the hidden earth of the taller roof is taken off once the save is open, where nobody has changed it.
+
+   Research (docs/VILLAGE-REALISM.md): [S] round or oval houses of dry unhewn stone, half sunk, under a roof of beams and earth. No source
+   gives the roof's shape or height. [G] 5.5 metres, the slabs under the sod, and how far the beams reach. The rooms inside are as they were.
+   Frame rules: the walls are built once with the house; the grass is a list made once a house, drawn within 58 m. */
+const HOME16 = { on: true, tufts: new Map(), n: 0, err: null };
+HH.homes16 = (() => {
+  const V3 = (a, b, k) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], unit = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  /* one broken block: five faces (the one against the wall is never seen), worn edges, and a front that broke unevenly.
+     e, between 0 and .5, gives each stone its own piece of the rock, so no crack runs on into its neighbour */
+  function block(s, x, y, z, a, hw, hh, hd, seed, col, o) {
+    const R = [Math.cos(a), 0, -Math.sin(a)], O = [Math.sin(a), 0, Math.cos(a)], h = k => hash81(Math.floor(seed * 13) + k, k * 7 + 3, 911), e = .03 + h(77) * .44, jag = o?.jag ?? .2, bev = Math.min(hw, hh) * (o?.bev ?? .24);
+    const P = (r, u, d) => [x + R[0] * r + O[0] * d, y + u, z + R[2] * r + O[2] * d];
+    const C = []; for (let i = 0; i < 8; i++) { const sx = i & 1 ? 1 : -1, sy = i & 2 ? 1 : -1, sz = i & 4 ? 1 : -1; C.push([sx * hw * (1 - jag * h(i) * (sz > 0 ? 1 : .35)), sy * hh * (1 - jag * h(i + 8) * (sz > 0 ? 1 : .35)), sz * hd * (1 - jag * .9 * h(i + 16))]); }
+    const W = l => [R[0] * l[0] + O[0] * l[2], l[1], R[2] * l[0] + O[2] * l[2]];
+    const put = (l, n) => { const p = P(l[0], l[1], l[2]), w = unit(W(n)); s.V.push(p[0], p[1], p[2], w[0], w[1], w[2], ...col(p, w), e); };
+    /* the corner of a face, pulled in by the wear; its normal leans out toward the corner */
+    const F = (i, ax) => { const c = C[i], g = [i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1], p = c.slice(), n = [g[0] * .32, g[1] * .32, g[2] * .32]; for (let k = 0; k < 3; k++) if (k !== ax) p[k] -= g[k] * bev * (.7 + .6 * h(i * 3 + k + 30)); n[ax] = g[ax]; return [p, n]; };
+    const tri = (A, B, D) => { put(A[0], A[1]); put(B[0], B[1]); put(D[0], D[1]); }, quad = (A, B, D, E) => { tri(A, B, D); tri(A, D, E); };
+    { /* the front, broken round a high or low point */
+      const q = [F(4, 2), F(5, 2), F(7, 2), F(6, 2)], m = [(h(50) - .5) * hw * .8, (h(51) - .5) * hh * .8, hd * (1 + (h(52) - .38) * .5)];
+      for (let k = 0; k < 4; k++) { const A = q[k], B = q[(k + 1) % 4], u = [A[0][0] - m[0], A[0][1] - m[1], A[0][2] - m[2]], v = [B[0][0] - m[0], B[0][1] - m[1], B[0][2] - m[2]]; let n = unit(cross82(u, v)); if (n[2] < 0) n = [-n[0], -n[1], -n[2]]; put(m, n); put(A[0], V3(n, A[1], .35)); put(B[0], V3(n, B[1], .35)); }
+    }
+    quad(F(2, 1), F(3, 1), F(7, 1), F(6, 1)); quad(F(0, 1), F(1, 1), F(5, 1), F(4, 1)); quad(F(1, 0), F(3, 0), F(7, 0), F(5, 0)); quad(F(0, 0), F(2, 0), F(6, 0), F(4, 0));
+    for (const [i, j, p, q] of [[4, 5, 2, 1], [6, 7, 2, 1], [4, 6, 2, 0], [5, 7, 2, 0], [0, 4, 0, 1], [1, 5, 0, 1], [2, 6, 0, 1], [3, 7, 0, 1]]) quad(F(i, p), F(j, p), F(j, q), F(i, q));
+    for (const i of [4, 5, 6, 7]) tri(F(i, 0), F(i, 1), F(i, 2));
+  }
+  /* mostly dark basalt, some weathered brown, a few pale ones; the lichen is small and sits on top */
+  const tone = (seed, k) => { const f = hash81(Math.floor(seed * 7), k, 613), g = hash81(k, Math.floor(seed * 7), 614), b = f < .12 ? [.36, .3, .235] : f < .2 ? [.42, .395, .35] : BASALT82[Math.floor(f * 60) % 6]; return stoneCol82(scl82(b, .72 + g * .5), seed + k, .45); };
+  function wall(s, c) {
+    const { cx, cz, g, R, sd, wallAt, bankY, cut, broken } = c, N = 236, st = 6.2832 / N, w1 = st * R, top = g + 3.88, H = new Float32Array(N), ang = i => { const a = (i + .5) * st; return a > Math.PI ? a - 6.2832 : a; };
+    const low = Math.max(g + .98, bankY(R) - .34); let id = 0;
+    for (let i = 0; i < N; i++) { const a = Math.abs(ang(i)); H[i] = a < .235 && broken !== 2 ? g + 3.5 : a < .34 ? g + 3.12 : cut(ang(i)) ? g + .98 : low; }
+    for (let guard = 0; guard < 3000; guard++) {
+      let i0 = -1, m = top - .07; for (let i = 0; i < N; i++) if (H[i] < m) { m = H[i]; i0 = i; } if (i0 < 0) break;
+      for (let k = 0; k < 4 && H[(i0 + N - 1) % N] - m < .05; k++) i0 = (i0 + N - 1) % N;
+      let span = 1; while (span < 12 && H[(i0 + span) % N] - m < .06) span++;
+      const r = hash81(id, sd, 21), r2 = hash81(sd, id, 22), big = r2 < .16; let w = Math.min(span, big ? 7 + Math.floor(r * 4) : 3 + Math.floor(r * 4)); if (span - w === 1) w = span;
+      let base = 0; for (let k = 0; k < w; k++) base = Math.max(base, H[(i0 + k) % N]);
+      let h = w < 3 ? .1 + r2 * .1 : (big ? .34 + r * .16 : .19 + hash81(id, sd, 23) * .17); if (base + h > top - .13) h = top - base; h = Math.min(h, .56);
+      const a = (i0 + w / 2) * st, y = base + h / 2, seed = sd + id * 3.7; id++;
+      for (let k = 0; k < w; k++) H[(i0 + k) % N] = base + h - hash81(id, k, 24) * .02;
+      if (!wallAt(a, Math.min(y, g + 3.5))) continue;
+      const out = R - .05 + (hash81(id, 3, sd) - .5) * .07; block(s, cx + Math.sin(a) * out, y, cz + Math.cos(a) * out, a + (hash81(id, 4, sd) - .5) * .06, w * w1 / 2 - .008, h / 2 + .004, .27, seed, tone(seed, id));
+    }
+    /* the doorway: tall stones on both sides, one long stone over it */
+    for (const sg of [-1, 1]) { let y = g + 1; for (let j = 0; j < 3; j++) { const h = [.8, .72, .56][j], a = sg * .285; block(s, cx + Math.sin(a) * (R + .02), y + h / 2, cz + Math.cos(a) * (R + .02), a * .4, .27 - j * .015, h / 2 + .004, .36, sd + sg * 5 + j, tone(sd + sg, j), { jag: .12, bev: .16 }); y += h; } }
+    if (broken !== 2) block(s, cx, g + 3.29, cz + R + .06, 0, 1.2, .2, .42, sd + 55, tone(sd, 55), { jag: .1, bev: .2 });
+    HOME16.n = id;
+  }
+  function eave(s, c) {   /* slabs on the wall head, the ends of the roof beams on them */
+    const { cx, cz, g, R, sd, wallAt } = c;
+    for (let a = 0, i = 0; a < 6.2; i++) { const w = .26 + hash81(i, sd, 31) * .26, da = w * 2 / R, m = a + da / 2; a += da; if (!wallAt(m, g + 3.5)) continue; const o = R - .02 + hash81(sd, i, 32) * .1; block(s, cx + Math.sin(m) * o, g + 3.93 + hash81(i, 2, sd) * .02, cz + Math.cos(m) * o, m, w - .008, .05 + hash81(i, sd, 33) * .025, .4, sd + i * 2.3 + 300, tone(sd + 9, i), { jag: .14, bev: .5 }); }
+    for (let i = 0; i < 38; i++) { const m = (i + .3 + hash81(i, sd, 34) * .4) / 38 * 6.2832; if (!wallAt(m, g + 3.5)) continue; const q = r => [cx + Math.sin(m) * r, g + 4.055 + (R - r) * .1, cz + Math.cos(m) * r], r1 = R + .3 + hash81(sd, i, 35) * .13, k = .05 + hash81(i, 5, sd) * .02;
+      tube82(s, [{ p: q(R - .5), r: k }, { p: q(r1), r: k * .92 }], { seg: 6, cap: true, col: (p, n) => { const e = Math.abs(n[0] * Math.sin(m) + n[2] * Math.cos(m)) > .8; return e ? [.33, .235, .14] : [.2, .135, .085]; } }); }
+  }
+  /* the sod's torn edge: grass above, dark soil and roots under it, tucked in over the slabs */
+  function sod(s, c, SG, edgeAt) {
+    const { cx, cz, g, R } = c, soil = [.135, .108, .084], P = (a, r, y) => [cx + Math.sin(a) * r, y, cz + Math.cos(a) * r], T = (A, B, D, col) => { let n = nrm82(cross82([B[0] - A[0], B[1] - A[1], B[2] - A[2]], [D[0] - A[0], D[1] - A[1], D[2] - A[2]])); const mx = (A[0] + B[0] + D[0]) / 3 - cx, mz = (A[2] + B[2] + D[2]) / 3 - cz; if (n[0] * mx + n[2] * mz < 0) n = [-n[0], -n[1], -n[2]]; for (const p of [A, B, D]) s.v(p[0], p[1], p[2], n[0], n[1], n[2], col); };
+    for (let k = 0; k < SG; k++) { const A = edgeAt(k), B = edgeAt((k + 1) % SG); if (!A || !B) continue; const a = k / SG * 6.2832, b = (k + 1) / SG * 6.2832, d = q => .13 + hash81(q % SG, c.sd, 36) * .12, A2 = P(a, R + .24, A[1] - d(k)), B2 = P(b, R + .24, B[1] - d(k + 1)), A3 = P(a, R - .3, g + 4.0), B3 = P(b, R - .3, g + 4.0), f = scl82(soil, .8 + hash81(k, 6, c.sd) * .5); T(A, A2, B, f); T(B, A2, B2, f); T(A2, A3, B2, soil); T(B2, A3, B3, soil); }
+  }
+  /* what grows on the roof and the bank: a list, drawn with the plants */
+  function grass(h, c, roofY, bankAt) {
+    const L = [], { cx, cz, sd, R, broken } = c, add = (m, x, y, z, k) => L.push({ m, x, y, z, a: hash81(k, sd, 61) * 6.2832, s: .62 + hash81(sd, k, 62) * .5, sy: .55 + hash81(k, 63, sd) * .55 });
+    if (roofY) for (let i = 0; i < 128; i++) { const rim = i < 62, a = rim ? (i + hash81(i, sd, 64) * .9) / 62 * 6.2832 : hash81(sd, i, 65) * 6.2832, r = rim ? RE82 - .1 - hash81(i, 3, sd) * .22 : (RE82 - .5) * Math.sqrt(hash81(i, sd, 66)), x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r; if (broken === 1 && z < cz) continue; const f = !rim && hash81(i, sd, 67) < .16; add(f ? 'edgef116' + i % 3 : 'edgeg116' + i % 3, x, roofY(r, x, z) - .04, z, i); }
+    for (let i = 0; i < 46; i++) { const a = .56 + hash81(i, sd, 71) * (6.2832 - 1.12), r = R + .35 + hash81(sd, i, 72) * 1.9, x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r, f = hash81(i, sd, 73) < .2; add(f ? 'edgef116' + i % 3 : 'edgeg116' + i % 3, x, bankAt(r) - .04, z, i + 200); }
+    HOME16.tufts.set(h.x + ':' + h.z, { x: cx, y: h.y + 3, z: cz, L, h });
+  }
+  function drawGrass() {
+    const q = S.quality ?? 1, fx = bmOn ? bm.fx : camEx, fz = bmOn ? bm.fz : camEz, far = bmOn ? 80 : q ? 58 : 40, skip = q ? 1 : 2;
+    for (const [k, t] of HOME16.tufts) { if (t.h.removed || t.h.x + MID81 + .5 !== t.x) { HOME16.tufts.delete(k); continue; } const dx = t.x - fx, dz = t.z - fz, d = Math.hypot(dx, dz); if (d > far + 7 || !frusSphere(t.x, t.y, t.z, 7.6)) continue; for (let i = 0; i < t.L.length; i += d > 34 ? skip * 2 : skip) { const b = t.L[i]; ibAdd(b.m, b.x, b.y, b.z, b.a, b.s, b.sy, b.s, 1, 1, 1, 1, 0, 1, 0); } }
+  }
+  return { block, tone, wall, eave, sod, grass, drawGrass, state: HOME16 };
+})();
+{ const old = scatterDraw82; scatterDraw82 = function () { const r = old.apply(this, arguments); if (!IN.on && LW16.ready) try { HH.homes16.drawGrass(); } catch (e) { HOME16.err = e && e.message; } return r; }; }
+/* a save made under the tall roof keeps its hidden earth, and you would bump into it: take off what stands above the low one */
+HH.on('extLoad:after', () => {
+  for (const h of VALE63.structures || []) { if (!h.style82 || h.removed || !h.blocks) continue; let cut = 0;
+    h.blocks = h.blocks.filter(([x, y, z, b]) => { if (b !== BID.dirt || y < h.y + 4) return true; const u = x - h.x, v = z - h.z, c = inside82(u, v) ? ceil82(u, v) : 3; if (y - h.y <= roofTop82(u, v, c)) return true; if (get(x, y, z) === BID.dirt) { setBlock(x, y, z, AIR); cut++; } return false; });
+    if (cut) markBox(h.x - 2, h.y, h.z - 2, h.x + N81 + 2, h.y + 9, h.z + N81 + 2); }
+}, { id: 'homes16/roof', owner: 'claudeA', order: 191100 });
+window.HOME16 = HOME16;
+/* ===================== [HOMES 16] END ===================== */

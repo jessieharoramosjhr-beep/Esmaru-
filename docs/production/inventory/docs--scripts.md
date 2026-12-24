@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/scripts/README.md](../../scripts/README.md) | 3202 |
+| [docs/scripts/README.md](../../scripts/README.md) | 3470 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx) | 131315 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/README.md](../../scripts/lisuna/day-01/a-broken-thread/README.md) | 805 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/dialogue.md](../../scripts/lisuna/day-01/a-broken-thread/dialogue.md) | 1771 |
@@ -77,6 +77,10 @@
 | [docs/scripts/lisuna/later/two-steps-out/README.md](../../scripts/lisuna/later/two-steps-out/README.md) | 2606 |
 | [docs/scripts/lisuna/later/two-steps-out/castilian-sounds.md](../../scripts/lisuna/later/two-steps-out/castilian-sounds.md) | 2859 |
 | [docs/scripts/lisuna/later/two-steps-out/dialogue.md](../../scripts/lisuna/later/two-steps-out/dialogue.md) | 5283 |
+| [docs/scripts/lisuna/open/the-hungry-men/Esmaru_The_Hungry_Men_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/open/the-hungry-men/Esmaru_The_Hungry_Men_Playable_Scene_and_Voice_Lines.docx) | 57757 |
+| [docs/scripts/lisuna/open/the-hungry-men/README.md](../../scripts/lisuna/open/the-hungry-men/README.md) | 2534 |
+| [docs/scripts/lisuna/open/the-hungry-men/dialogue.md](../../scripts/lisuna/open/the-hungry-men/dialogue.md) | 7774 |
+| [docs/scripts/lisuna/open/the-hungry-men/elevenlabs.md](../../scripts/lisuna/open/the-hungry-men/elevenlabs.md) | 25973 |
 | [docs/scripts/mateo/ash-vale/four-men/Esmaru_Four_Men_Playable_Scene_and_Codex_Brief.docx](../../scripts/mateo/ash-vale/four-men/Esmaru_Four_Men_Playable_Scene_and_Codex_Brief.docx) | 566689 |
 | [docs/scripts/mateo/ash-vale/four-men/README.md](../../scripts/mateo/ash-vale/four-men/README.md) | 2426 |
 | [docs/scripts/mateo/ash-vale/four-men/castilian-sounds.md](../../scripts/mateo/ash-vale/four-men/castilian-sounds.md) | 10541 |
