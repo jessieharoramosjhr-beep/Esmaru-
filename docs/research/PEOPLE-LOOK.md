@@ -104,6 +104,7 @@ The look lines are Jessie's (`game/story/cast.json`); the pictures are the sheet
 | Oren Clay, 32 | "Big, soft-spoken, heavy shoulders, beard" | A broad square head on a thick neck, a wide soft nose, a heavy brow, and kind eyes that turn down at the outside. Hair drawn back into a small knot and a full dark beard, as on the sheet |
 | Ivo Reed, 32 | "Lean fighter's build, close-cropped hair, a healed split lip" | A hard wedge of a face: cheekbones, a nose that has been broken, narrow steady eyes, near-black. The healed split through his lip, stubble, hair cropped close |
 | Willa Reed, 74 | "Small, straight-backed, white hair in a long braid pinned with the shawl pin, deep lines at the eyes"; "a quiet, stubborn face that has buried people" | A small square face with a low forehead, large eyes set far apart that fall at the outer corner, deep forked lines from seventy years of sun and smoke, a broad short nose, a narrow mouth. White hair in one long braid wound at the nape and held there with her bone shawl pin |
+| Soren Moss, 86, a veesatan (they) | "Tall even stooped, long white hair, deeply lined face, a bell rope over one shoulder"; the sheet's full beard | A long head gone narrow with age: hollow temples and cheeks under high bones, grey eyes set close and deep, a long thin nose whose tip has come down, long ears, the deepest lines of anyone. Long white hair left loose, a thin plait in it, and a full white beard |
 
 ## Gaps
 

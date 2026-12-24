@@ -82,6 +82,8 @@
 | [game/characters/hair/oren-clay.json](../../../game/characters/hair/oren-clay.json) | 1323 |
 | [game/characters/hair/ralena-young.bin](../../../game/characters/hair/ralena-young.bin) | 1963524 |
 | [game/characters/hair/ralena-young.json](../../../game/characters/hair/ralena-young.json) | 1371 |
+| [game/characters/hair/soren-moss.bin](../../../game/characters/hair/soren-moss.bin) | 2547024 |
+| [game/characters/hair/soren-moss.json](../../../game/characters/hair/soren-moss.json) | 3251 |
 | [game/characters/hair/strands-512.jpg](../../../game/characters/hair/strands-512.jpg) | 143756 |
 | [game/characters/hair/strands.jpg](../../../game/characters/hair/strands.jpg) | 540648 |
 | [game/characters/hair/willa-reed.bin](../../../game/characters/hair/willa-reed.bin) | 2439384 |
@@ -164,6 +166,11 @@
 | [game/characters/people/ralena-young-skin.jpg](../../../game/characters/people/ralena-young-skin.jpg) | 91670 |
 | [game/characters/people/ralena-young.bin](../../../game/characters/people/ralena-young.bin) | 2029816 |
 | [game/characters/people/ralena-young.json](../../../game/characters/people/ralena-young.json) | 2400 |
+| [game/characters/people/soren-moss-bend.jpg](../../../game/characters/people/soren-moss-bend.jpg) | 231401 |
+| [game/characters/people/soren-moss-body.jpg](../../../game/characters/people/soren-moss-body.jpg) | 58773 |
+| [game/characters/people/soren-moss-skin.jpg](../../../game/characters/people/soren-moss-skin.jpg) | 91045 |
+| [game/characters/people/soren-moss.bin](../../../game/characters/people/soren-moss.bin) | 2020552 |
+| [game/characters/people/soren-moss.json](../../../game/characters/people/soren-moss.json) | 2373 |
 | [game/characters/people/willa-reed-bend.jpg](../../../game/characters/people/willa-reed-bend.jpg) | 219889 |
 | [game/characters/people/willa-reed-body.jpg](../../../game/characters/people/willa-reed-body.jpg) | 79065 |
 | [game/characters/people/willa-reed-skin.jpg](../../../game/characters/people/willa-reed-skin.jpg) | 73777 |

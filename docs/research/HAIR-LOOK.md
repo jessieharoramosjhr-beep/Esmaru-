@@ -85,7 +85,7 @@ made of (locks, single hairs, braids, knots, the soft hairline) is in `tools/hai
 | `cropped` | Close crop | Ivo |
 | `pinned-braid` | Middle parting, one braid wound at the nape and held with a carved bone pin, its end over the shoulder | Willa |
 | `temple-plaits` | Loose and wavy, a narrow plait with small shells at each temple | Aulinai |
-| `loose-long` | Left alone, long, with one thin plait | being made for Soren |
+| `loose-long` | Left alone, long, with one thin plait | Soren (with a full beard) |
 | `close-curls` | Curls cut close to the head | being made for Toma |
 | `thin-crop` | Thin, cropped short | being made for Lina |
 
