@@ -25,6 +25,7 @@
 | [tools/briefs/update-2026-12-23l.json](../../../tools/briefs/update-2026-12-23l.json) | 4025 |
 | [tools/briefs/update-2026-12-23m.json](../../../tools/briefs/update-2026-12-23m.json) | 5062 |
 | [tools/briefs/update-2026-12-23n.json](../../../tools/briefs/update-2026-12-23n.json) | 3752 |
+| [tools/briefs/update-2026-12-24-aulinai.json](../../../tools/briefs/update-2026-12-24-aulinai.json) | 3161 |
 | [tools/briefs/update-2026-12-24-faces-near.json](../../../tools/briefs/update-2026-12-24-faces-near.json) | 2598 |
 | [tools/briefs/update-2026-12-24-her-kit.json](../../../tools/briefs/update-2026-12-24-her-kit.json) | 2862 |
 | [tools/briefs/update-2026-12-24-hungry-men.json](../../../tools/briefs/update-2026-12-24-hungry-men.json) | 8209 |

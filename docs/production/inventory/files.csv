@@ -35,7 +35,7 @@ docs/ENCOUNTER-MOTION.md,docs,4050,c22808474c83910916f1566cce4978c51ed356cc
 docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-BODY.md,docs,7370,bef9ea0098f7c1029e0392c371d920979bcdd12c
 docs/FIRST-ENCOUNTER.md,docs,16551,004a741ca75b98cc73fd0327c7e443ad8c1042ae
-docs/HANDOFF-LIVE.md,docs,118777,43f133142a9e95bd877e207983e3c741f4a62ca8
+docs/HANDOFF-LIVE.md,docs,119198,062ad7fcfd79fece025a9a7cf73eb679f48ab9fe
 docs/HANDS.md,docs,4701,09fbd7bcf3f9cbb74152b0da741c5d5c6dab171c
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
@@ -85,14 +85,14 @@ docs/WORN-PATHS.md,docs,11643,4477636c4e409282ca0eadf136ff04bd6e8f7e9a
 docs/WOUNDS.md,docs,13862,4f143acfbf96a2a635fe54a0caf4838dde0c02af
 docs/animals/WILD-ARRIVALS-RESEARCH.md,docs/animals,29108,2f5032f068809d72012b98c3bdb558e0a2ae7f38
 docs/briefs/.gitattributes,docs/briefs,28,61e72f926a14785d5fb34b4092624434cf273f3f
-docs/briefs/Esmaru-v1.10-Development-Notes.pdf,docs/briefs,2402894,bbbeefa17c669e18a5268289c96cb0fc6d6a529b
-docs/briefs/Esmaru-v1.10-Game-Bible.docx,docs/briefs,5097009,551127646938917639fc7360e3ce03f1d7382c47
+docs/briefs/Esmaru-v1.10-Development-Notes.pdf,docs/briefs,2467830,98182f7aa4d47b3464e53d25158c26c57442c46d
+docs/briefs/Esmaru-v1.10-Game-Bible.docx,docs/briefs,5097181,ff6f04b284bbe649b1f9358161f81b678744af25
 docs/briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf,docs/briefs,1875328,9e44c2bc77f023df91b96c40e8047b72ba442c82
 docs/briefs/Esmaru-v1.10-Language-Brief.pdf,docs/briefs,1839094,7be83861eab9a4987c897af65106b585a9f453c4
 docs/briefs/Esmaru-v1.10-Mainland-Peoples-Brief.pdf,docs/briefs,1225797,cef6500e775492428a13fa4869310545c08fb4fe
 docs/briefs/Esmaru-v1.10-Music-Brief.pdf,docs/briefs,1662069,01aca8a19c0cffb817c5ab3a9144fda208d91316
 docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf,docs/briefs,50386515,4e4fafcbad37a1ed59fb0f7dad086c68fc7eec34
-docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx,docs/briefs,8421351,33f1e4598dd061ea556d6ad66e235497dc506024
+docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx,docs/briefs,8421809,7a237c4d237e2ffd3492f3f8da0e5d182b514433
 docs/briefs/PLAYTEST-LOG.md,docs/briefs,9481,7c0e47181be96a35816356269ed3eab0b3f65692
 docs/briefs/README.txt,docs/briefs,13098,61983c9c7ca259b866c78aacd7094aa446a6a192
 docs/concepts/keilan/fifteen-sheet.png,docs/concepts,3153702,86a85186472d07bd67257bfd4a91c5a4c1123843
@@ -766,6 +766,8 @@ game/characters/don-alvaro/roughness.png,game/characters,1050535,d8d1106f3421286
 game/characters/don-alvaro/scalp.bin,game/characters,121800,1b0044b3e4d4c21d4891764ed03c7a93bfcd8bac
 game/characters/hair/asha-wren.bin,game/characters,2053560,837c4a075ecbb591cd16c72136ca21ba55937a8e
 game/characters/hair/asha-wren.json,game/characters,2302,f1cb2368531e6a0832eee8f3c29fcc16f00f0f62
+game/characters/hair/aulinai-before.bin,game/characters,2165796,f77912c51a685b49016f0cb75376dbef8b8af7a0
+game/characters/hair/aulinai-before.json,game/characters,3508,c0519cc7c69adaad0f1b91519bcac3b126310e99
 game/characters/hair/dara-wren.bin,game/characters,1978272,d4237384c5b95c4a436ac4e965b9cf3012960eca
 game/characters/hair/dara-wren.json,game/characters,1635,fe7087d8ceff448c596cace11fe93ab1855deeeb
 game/characters/hair/ivo-reed.bin,game/characters,2287560,354dc6a16c07cbeb3c71a69f553395322434d373
@@ -828,6 +830,11 @@ game/characters/people/asha-wren-body.jpg,game/characters,70693,5862137fc8a84b38
 game/characters/people/asha-wren-skin.jpg,game/characters,84633,4a80eb75f9b96bb5d5d1d7c63f3193f90de7733a
 game/characters/people/asha-wren.bin,game/characters,2018008,2c2291184ad817a3ba9bb3f77c795b2ba5bce802
 game/characters/people/asha-wren.json,game/characters,2366,a4d1aae7c2e3007552fcd2ff8b7b118486c688e9
+game/characters/people/aulinai-before-bend.jpg,game/characters,134336,884ef2d651b18f23c3f1c1d9d3146ddeb0c078a3
+game/characters/people/aulinai-before-body.jpg,game/characters,80671,d91cc00bdddd68c9e40c6e5f354ebbbec4691f5b
+game/characters/people/aulinai-before-skin.jpg,game/characters,92250,b82e22aad3678b4b8e9e4cf88b96802800c3986f
+game/characters/people/aulinai-before.bin,game/characters,2029564,0845dd4d32f41581722470a7061d48b57c8da306
+game/characters/people/aulinai-before.json,game/characters,2394,97d461dfc9384ec3f522b4fd81430923d47622da
 game/characters/people/dara-wren-bend.jpg,game/characters,147672,20c1b461dcb75f6357124cf10db0614d62880d63
 game/characters/people/dara-wren-body.jpg,game/characters,68003,86d4c3ab9b916fa7fb88a3fc028ca86464ce7fa7
 game/characters/people/dara-wren-skin.jpg,game/characters,72713,566fa24d0a79e186874c4bdb6c813dee848d9ea8
@@ -871,7 +878,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,11955780,d5a245cf3641edfe4c15b287a346ce7fbd46b262
+game/hollow-hearth.js,game,11955777,3bbaf76464d5bbc3db15ac047ae5bc467e33c7bd
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1543,7 +1550,7 @@ source/main/048-creative-wardrobe-v120-1.js,source/main,90033,b5affcba2d345be154
 source/main/049-creator-life-v120-5.js,source/main,234960,47522ab0901d65c8959fc03875cd0c4dc546f97a
 source/main/050-creative-play-v1-1.js,source/main,199600,1ab814a4a6dcfab9df2b31d4bd83e15367c9a59f
 source/main/051-resistance-v1-3.js,source/main,97715,ba465039f10524f55cfae2d89b4f043ed04110e4
-source/main/052-homes-in-a-day-v1-6.js,source/main,238391,1a017fb3b6d9cf9068f3d3494d0ed80f9f950430
+source/main/052-homes-in-a-day-v1-6.js,source/main,238390,a19341bc2137744c05fa977b627ba07859e15dd2
 source/main/053-neighbours-and-common-ground-v1-10.js,source/main,99,d318fc30fe2cde85bc837f2972d327497804c7a9
 source/main/054-plant-life.js,source/main,39512,b6ce1a2b0657a8665083381df076ed1732f617ee
 source/main/054-wild-arrivals-v1-11.js,source/main,74990,0c551bd8ee20e6a86a0c2ac69b25eeb5574a4aa7
@@ -1684,8 +1691,8 @@ source/main/055zzz8-lisuna-home.js,source/main,6151,c106f7853a70f55d7a4944ec2524
 source/main/055zzz9-lisuna-voice.js,source/main,8270,1e65faf453f1fa0551379adecc56ed36ee3833e1
 source/main/055zzzA-title-camera.js,source/main,6645,6fe03f415ab0428c52ebd77805c6d29e361c658d
 source/main/055zzzB-first-touch.js,source/main,7461,38d4045b25f93e38d14cc05b067bd5522344fe44
-source/main/055zzza-aulinai.js,source/main,3549,3f3776a2181deb0792913bf39eb2ff3e1ca265dc
-source/main/055zzzb-island-night.js,source/main,55058,e6979ee31faf5666e0f794e60d4b1901f3379ead
+source/main/055zzza-aulinai.js,source/main,3545,36c4967e442fbbc4d0ebdaaa6901e2be6515c6b9
+source/main/055zzzb-island-night.js,source/main,55220,ad34a3c84202599f9de56a02fafa90624b352821
 source/main/055zzzc-lisuna-days.js,source/main,96152,beda79ab73e77e15cb2a6e595e8937fcc27569ff
 source/main/055zzzd-the-bite.js,source/main,21530,ea85f5bf68687c6706c0db6f53bd607e917c5aa1
 source/main/055zzzd1-heed.js,source/main,2588,836d1316c1bb84fc51451cb77dd8c92c843e2e71
@@ -1971,6 +1978,7 @@ tools/briefs/update-2026-12-23k.json,tools/briefs,2390,d4b3bf2f885821603ad242978
 tools/briefs/update-2026-12-23l.json,tools/briefs,4025,7a2b793b9c3c96913af789251e73cc5e674ce848
 tools/briefs/update-2026-12-23m.json,tools/briefs,5062,b887e25bb3926b31ff5ecf755e60153c10811c85
 tools/briefs/update-2026-12-23n.json,tools/briefs,3752,df4e80bf92685c6b95213f4cbb2c274231e5b8fb
+tools/briefs/update-2026-12-24-aulinai.json,tools/briefs,3161,02514a91271819aa2d327c2689039ce9e2786eae
 tools/briefs/update-2026-12-24-faces-near.json,tools/briefs,2598,da3ce7f08dbe12735be01fdbcdcf34ee41662fce
 tools/briefs/update-2026-12-24-her-kit.json,tools/briefs,2862,5f028a7ac692defd92326ef74803436a57dd4ce3
 tools/briefs/update-2026-12-24-hungry-men.json,tools/briefs,8209,44d2a31fd593f14a0f1261a52014731b30795d1e
@@ -2006,6 +2014,7 @@ tools/hair/strips.py,tools/hair,16013,81a4f698b9106cf6abf4e5b59b5b6f8a77afdce8
 tools/hair/styles/cropped.py,tools/hair,2463,6d7099197672cb5120e1fa1454b685807f16e50a
 tools/hair/styles/short-curls.py,tools/hair,2108,5a18523e8165cecbd5b1d64188c47c50f039aae8
 tools/hair/styles/slick-braid.py,tools/hair,5212,d50f9d20e4d3d250b9b862e7dae23db00e1488b1
+tools/hair/styles/temple-plaits.py,tools/hair,14607,cec262f32e38a7489b9295e5388fc1a35aaa5940
 tools/hair/styles/tied-back.py,tools/hair,3646,cbe327248cf814fc28dad9fd18ba46c8f6e11f3a
 tools/hair/styles/two-braids.py,tools/hair,4992,56ff9ecbe68db9e69a4ad4e28221ddf2f9f1ebb8
 tools/hair/styles/wound-knot.py,tools/hair,5796,031754886b8bfffb4d45e0503fcd86bcabd2bf78
@@ -2446,6 +2455,7 @@ tools/people/README.md,tools/people,3575,329ea34248e354de4b8c732de0ace4866fc4b03
 tools/people/body.py,tools/people,7405,228bae0cfd1c568e776ae38f66a85c26e79dce86
 tools/people/cast/__init__.py,tools/people,664,03a7a5abc8eb0e110b6f043074d2179196b30a83
 tools/people/cast/asha-wren.py,tools/people,1767,559ff9a8449e57c664a1b8ec2054c07a440414aa
+tools/people/cast/aulinai-before.py,tools/people,4265,0de21a76d57634fdc81da61a4444c459948792bd
 tools/people/cast/dara-wren.py,tools/people,1841,95f191cba3be30227388e777174c5e22f1d06acb
 tools/people/cast/ivo-reed.py,tools/people,1917,81a635cfc8a91293cc5369f206782cdf7d4ed6db
 tools/people/cast/mira-vale.py,tools/people,2504,0ce1a33090ed027960a66afdbf054806265dc7b3

@@ -133,8 +133,11 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - The sweep also runs from `render:before`, and `dnaOf` gives a look the first time anybody is asked for, so nobody is drawn without one.
 - The light: `BROWN16` in `055k`, through `BODYGL16`. It adds no varying (the body shader is at the eight a phone must have).
   Pale skins, and the supplied bodies with their own shaders (Lisuna, Mateo), are untouched.
-- Also brown now: the character maker's Keilan looks (`043`), the colour stories (`045`), the fallback heir (`034`), and starving
-  Aulinai, whose pallor is a yellowish ashen brown (`052`, `055zzza`, `055zzzb`). The Pale Ones keep Jessie's own chalk design.
+- Also brown now: the character maker's Keilan looks (`043`), the colour stories (`045`), the fallback heir (`034`). The Pale Ones keep
+  Jessie's own chalk design, and **Aulinai is one of them**: she had been made ashen brown here by mistake. Jessie, 24 Dec: "make sure aulinai has pale skin".
+  Now a quarter her own brown and the rest chalk, as `turnedDNA` (`011`) does it, in `052`, `055zzza` and `055zzzb`.
+- Jessie, 24 Dec: "Keep the brown model too just in case we do flashbacks". Her brown face is kept as a version of its own, `aulinai-before`
+  (`tools/people/cast/aulinai-before.py`, `game/characters/people/`, `game/characters/hair/`); it goes in with her new model.
 - Test: `tests/keilan-look.cjs` (rows of five by day, at dusk and at night in `qa/keilan-look`).
 - Seen in the pictures, not changed: Hesa and Tavi wear long white settlers' gowns in Lisuna's days, before any ship.
 

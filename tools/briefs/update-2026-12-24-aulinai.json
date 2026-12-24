@@ -1,0 +1,67 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   AULINAI IS PALE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Aulinai came back Pale",
+   "sections": [
+    [
+     "Her skin",
+     "Jessie, 24 December: \"make sure aulinai has pale skin\". She went missing and came back one of the Pale, so the rule that no Keilan looks white does not hold for her. About a quarter of her own brown is left and the rest is chalk. Not a fair, healthy skin: the blood has gone out of a brown one."
+    ],
+    [
+     "Still herself",
+     "Nineteen, starving, unsettlingly human. Grey-violet round the eyes, at the temples and under the cheekbones; dry mauve lips; thin wrists with the ochre cord; earth on her hands and feet. The freckles are still there, faint. So are her plaits, the shells she strung and her brown eyes. No blood on her."
+    ],
+    [
+     "By night",
+     "Every scene of hers is at night or at first light. She has to read as pale beside Lisuna by the moon and by a lamp."
+    ],
+    [
+     "The brown Aulinai is kept",
+     "Jessie, the same evening: \"Keep the brown model too just in case we do flashbacks\". Her face from before she turned is stored as a version of its own, ready for a memory of the two of them."
+    ]
+   ],
+   "fixes": [
+    [
+     "Someone starving turns an ashen, yellowish brown, never white.",
+     "A living islander who starves turns an ashen, yellowish brown. Aulinai is one of the Pale, and pale she is.",
+     "part"
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Aulinai is one of the Pale",
+   "sections": [
+    [
+     "What Jessie asked",
+     "24 December 2026: Aulinai has pale skin. And the brown Aulinai is kept for flashbacks to the years before."
+    ],
+    [
+     "In the story",
+     "Lisuna's friend went missing and came back Pale: starving, silent, still human, still remembering her. Lisuna sees whose face it is and what has happened to it in the same moment. She answers two knocks. She does not speak."
+    ]
+   ],
+   "fixes": [
+    [
+     "Starved and cold, she turns an ashen, yellowish brown. Only the Pale Ones are white, and that is what frightens people about them.",
+     "She came back as one of the Pale, and her skin is pale like theirs. Only the Pale are white, and that is what frightens people about them."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Aulinai's pale skin",
+   "sections": [
+    [
+     "Where it is set",
+     "skinRGB [.72,.668,.604] in 052 (R.aulinai), 055zzza (her body on the first strand) and 055zzzb (every scene of the first night). It is turnedDNA's mix (011): 28 percent of her own brown, 72 percent chalk. islandBorn115 keeps the islanders' colour sweep (055k) away from her."
+    ],
+    [
+     "Two versions of her model",
+     "aulinai is pale and is the one in play once her new model lands. aulinai-before is the brown one, kept for flashbacks; dna.before16 will ask for it."
+    ]
+   ]
+  }
+ }
+}

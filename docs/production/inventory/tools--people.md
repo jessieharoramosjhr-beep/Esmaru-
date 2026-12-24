@@ -8,6 +8,7 @@
 | [tools/people/body.py](../../../tools/people/body.py) | 7405 |
 | [tools/people/cast/__init__.py](../../../tools/people/cast/__init__.py) | 664 |
 | [tools/people/cast/asha-wren.py](../../../tools/people/cast/asha-wren.py) | 1767 |
+| [tools/people/cast/aulinai-before.py](../../../tools/people/cast/aulinai-before.py) | 4265 |
 | [tools/people/cast/dara-wren.py](../../../tools/people/cast/dara-wren.py) | 1841 |
 | [tools/people/cast/ivo-reed.py](../../../tools/people/cast/ivo-reed.py) | 1917 |
 | [tools/people/cast/mira-vale.py](../../../tools/people/cast/mira-vale.py) | 2504 |

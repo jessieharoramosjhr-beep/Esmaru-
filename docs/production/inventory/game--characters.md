@@ -48,6 +48,8 @@
 | [game/characters/don-alvaro/scalp.bin](../../../game/characters/don-alvaro/scalp.bin) | 121800 |
 | [game/characters/hair/asha-wren.bin](../../../game/characters/hair/asha-wren.bin) | 2053560 |
 | [game/characters/hair/asha-wren.json](../../../game/characters/hair/asha-wren.json) | 2302 |
+| [game/characters/hair/aulinai-before.bin](../../../game/characters/hair/aulinai-before.bin) | 2165796 |
+| [game/characters/hair/aulinai-before.json](../../../game/characters/hair/aulinai-before.json) | 3508 |
 | [game/characters/hair/dara-wren.bin](../../../game/characters/hair/dara-wren.bin) | 1978272 |
 | [game/characters/hair/dara-wren.json](../../../game/characters/hair/dara-wren.json) | 1635 |
 | [game/characters/hair/ivo-reed.bin](../../../game/characters/hair/ivo-reed.bin) | 2287560 |
@@ -110,6 +112,11 @@
 | [game/characters/people/asha-wren-skin.jpg](../../../game/characters/people/asha-wren-skin.jpg) | 84633 |
 | [game/characters/people/asha-wren.bin](../../../game/characters/people/asha-wren.bin) | 2018008 |
 | [game/characters/people/asha-wren.json](../../../game/characters/people/asha-wren.json) | 2366 |
+| [game/characters/people/aulinai-before-bend.jpg](../../../game/characters/people/aulinai-before-bend.jpg) | 134336 |
+| [game/characters/people/aulinai-before-body.jpg](../../../game/characters/people/aulinai-before-body.jpg) | 80671 |
+| [game/characters/people/aulinai-before-skin.jpg](../../../game/characters/people/aulinai-before-skin.jpg) | 92250 |
+| [game/characters/people/aulinai-before.bin](../../../game/characters/people/aulinai-before.bin) | 2029564 |
+| [game/characters/people/aulinai-before.json](../../../game/characters/people/aulinai-before.json) | 2394 |
 | [game/characters/people/dara-wren-bend.jpg](../../../game/characters/people/dara-wren-bend.jpg) | 147672 |
 | [game/characters/people/dara-wren-body.jpg](../../../game/characters/people/dara-wren-body.jpg) | 68003 |
 | [game/characters/people/dara-wren-skin.jpg](../../../game/characters/people/dara-wren-skin.jpg) | 72713 |

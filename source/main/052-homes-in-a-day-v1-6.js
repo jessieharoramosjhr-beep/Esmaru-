@@ -552,7 +552,7 @@ function firstBank18(s,boat,route,beds){
   R={...fresh(),on:true,land:{x:foot.x,y:foot.y,z:foot.z},route:s.route,firstArrival:dayCount,lisuna:HH.firstNight.take()};
   if(R.lisuna){
     R.aulinai=HH.firstStrand.choose(s,s.wet);
-    if(R.aulinai)R.aulinai.dna=Object.assign(randomDNA('f',{skin:.12}),{fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.482,.392,.305]});
+    if(R.aulinai)R.aulinai.dna=Object.assign(randomDNA('f',{skin:.12}),{fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.72,.668,.604]});
   }
   for(const k of ['bread','log']){const n=Math.min(k==='bread'?48:4,town.stock[k]||0);R.cargo[k]=n;stockAdd(k,-n);}
   for(const p of props.filter(p=>p.campaignBed70||p.tid==='timber70'))removeProp(p);

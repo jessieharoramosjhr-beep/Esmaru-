@@ -14,6 +14,7 @@
 | [tools/hair/styles/cropped.py](../../../tools/hair/styles/cropped.py) | 2463 |
 | [tools/hair/styles/short-curls.py](../../../tools/hair/styles/short-curls.py) | 2108 |
 | [tools/hair/styles/slick-braid.py](../../../tools/hair/styles/slick-braid.py) | 5212 |
+| [tools/hair/styles/temple-plaits.py](../../../tools/hair/styles/temple-plaits.py) | 14607 |
 | [tools/hair/styles/tied-back.py](../../../tools/hair/styles/tied-back.py) | 3646 |
 | [tools/hair/styles/two-braids.py](../../../tools/hair/styles/two-braids.py) | 4992 |
 | [tools/hair/styles/wound-knot.py](../../../tools/hair/styles/wound-knot.py) | 5796 |
