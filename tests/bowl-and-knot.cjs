@@ -1,4 +1,4 @@
-// "Follow the Bare Prints" (the bowl: Oren) and "The Ferry Knot" (Dara and Lisuna) spoken take by take (055zzzzy PAGES),
+// "Follow the Bare Prints" (the bowl: Oren, Oswin and Lisuna) and "The Ferry Knot" (Dara and Lisuna) spoken take by take (055zzzzy PAGES),
 // played on the virtual Xbox pad from the fold's gate. Each take plays, in order; a reel line over the wall lasts as long as
 // its voice; an interruption stops it; text after a voice waits for it; only the speaker's mouth moves; "He asked for you."
 // is said out loud before Dara answers. ROUTE=0 look over the wall, keep the secret; 1 knock, call out, tell Dara the
@@ -9,9 +9,9 @@ const {chromium}=require('playwright'),pad=require('./xbox-pad.cjs');
 const root=path.resolve(process.env.SITE||'game'),OUT='qa/bowl-and-knot',R=+(process.env.ROUTE||0),SHOTS=process.env.SHOTS!=='0';
 const MUTE=process.env.MUTE==='1';
 const story={bread:true,told:true,knocked:true,noise:1,warning:'boat',offered:true,lamp:'shielded',cord:'wrist',trust:true,...[{},{},{track:'call'},{}][R]};
-const want=[['oren_bowl_02','oren_bowl_03','oren_bowl_07','oren_bowl_08','oren_bowl_09'],
-  ['oren_bowl_01','oren_bowl_05','oren_bowl_07','oren_bowl_10','dara_knot_01','dara_knot_02','lisuna_knot_01','dara_knot_03'],
-  ['oren_bowl_02','oren_bowl_05','oren_bowl_06','oren_bowl_07','oren_bowl_10','dara_knot_01','dara_knot_02','lisuna_knot_02','dara_knot_04','dara_knot_05'],
+const want=[['oren_bowl_02','oswin_bowl_01','oren_bowl_03','oswin_bowl_02','oren_bowl_07','oren_bowl_08','oren_bowl_09'],
+  ['oren_bowl_01','oren_bowl_05','oren_bowl_07','lisuna_bowl_01','oren_bowl_10','dara_knot_01','dara_knot_02','lisuna_knot_01','dara_knot_03'],
+  ['oren_bowl_02','oren_bowl_05','oren_bowl_06','oren_bowl_07','lisuna_bowl_01','oren_bowl_10','dara_knot_01','dara_knot_02','lisuna_knot_02','dara_knot_04','dara_knot_05'],
   ['oren_bowl_02','oren_bowl_04','oren_bowl_07']][R];
 const mime={'.js':'text/javascript','.mp4':'video/mp4','.m4a':'audio/mp4','.mp3':'audio/mpeg','.html':'text/html','.css':'text/css','.json':'application/json'};
 const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURIComponent(new URL(q.url,'http://localhost').pathname));
@@ -68,7 +68,11 @@ const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURICo
     if(!MUTE){await until("HH.supperVoice16.trace().page&&HH.supperVoice16.trace().page.playing");await shot('over-the-wall')}
     const t0=Date.now();
     if(R===0){
-      const at={};while(!/peg came out/.test(await page.locator('#lisunaNight p').textContent())){const t=(await page.locator('#lisunaNight p').textContent()).slice(0,14);if(!at[t]){at[t]=Date.now()-t0;console.log('  line',(await small()),t,at[t])}await page.waitForTimeout(120);if(Date.now()-t0>60000)throw Error('the reel never ended')}
+      const at={};while(!/peg came out/.test(await page.locator('#lisunaNight p').textContent())){const t=(await page.locator('#lisunaNight p').textContent()).slice(0,14);if(!at[t]){at[t]=Date.now()-t0;console.log('  line',(await small()),t,at[t]);
+        // Oswin's mouth is drawn moving with his own voice, and Oren's stays shut.
+        if(!MUTE&&/^“Your hand/.test(t)){await until("HH.supperVoice16.trace().page?.take==='oswin_bowl_01'&&HH.supperVoice16.pages.at('oswin_bowl_01')>.4");let jaw=0,oren=0;
+          for(let i=0;i<9;i++){await paint();const m=await J("(()=>{const o={};if(HH.supperVoice16.pages.speaker()==='Oswin')for(const c of C117.cast)o[c.who]=c.face?c.face.jaw||0:c.talk?-1:0;return o})()");jaw=Math.max(jaw,m['Oswin Reed']||0);oren=Math.max(oren,Math.abs(m['Oren Clay']||0));if(i===1)await shot('oswin-speaks')}
+          console.log('  oswin jaw',jaw.toFixed(2));assert.ok(jaw>.02,'Oswin’s mouth moves with his voice');assert.equal(oren,0,'Oren is silent while Oswin speaks')}}await page.waitForTimeout(120);if(Date.now()-t0>60000)throw Error('the reel never ended')}
     }else if(R===3){await pad.axis(page,0,1);await page.waitForFunction(()=>/I can see you/.test(document.querySelector('#lisunaNight p').textContent),null,{timeout:20000});await pad.axis(page,0,0)}
     else{await page.waitForTimeout(1200);await pad.press(page,pad.X)}
     await words(/peg came out/);console.log('2. his answer');await read('answer','first frame');

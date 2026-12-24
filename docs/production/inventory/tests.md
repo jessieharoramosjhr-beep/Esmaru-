@@ -16,7 +16,7 @@
 | [tests/blueprint-story.cjs](../../../tests/blueprint-story.cjs) | 7880 |
 | [tests/boardwalk-ruins.cjs](../../../tests/boardwalk-ruins.cjs) | 15998 |
 | [tests/body-controls.cjs](../../../tests/body-controls.cjs) | 13011 |
-| [tests/bowl-and-knot.cjs](../../../tests/bowl-and-knot.cjs) | 9819 |
+| [tests/bowl-and-knot.cjs](../../../tests/bowl-and-knot.cjs) | 10662 |
 | [tests/canoe-bail.cjs](../../../tests/canoe-bail.cjs) | 9100 |
 | [tests/cap.cjs](../../../tests/cap.cjs) | 2357 |
 | [tests/capture-pets-review.cjs](../../../tests/capture-pets-review.cjs) | 5671 |

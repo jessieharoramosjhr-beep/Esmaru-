@@ -103,9 +103,10 @@
 | [game/audio/voice/ivo/ivo_watch_02.mp3](../../../game/audio/voice/ivo/ivo_watch_02.mp3) | 121426 |
 | [game/audio/voice/ivo/ivo_watch_03.mp3](../../../game/audio/voice/ivo/ivo_watch_03.mp3) | 112231 |
 | [game/audio/voice/ivo/ivo_watch_04.mp3](../../../game/audio/voice/ivo/ivo_watch_04.mp3) | 114739 |
-| [game/audio/voice/lisuna/CREDITS.md](../../../game/audio/voice/lisuna/CREDITS.md) | 15207 |
+| [game/audio/voice/lisuna/CREDITS.md](../../../game/audio/voice/lisuna/CREDITS.md) | 15868 |
 | [game/audio/voice/lisuna/lisuna_angry_bastard_01.mp3](../../../game/audio/voice/lisuna/lisuna_angry_bastard_01.mp3) | 48283 |
 | [game/audio/voice/lisuna/lisuna_angry_fuckyou_01.mp3](../../../game/audio/voice/lisuna/lisuna_angry_fuckyou_01.mp3) | 44522 |
+| [game/audio/voice/lisuna/lisuna_bowl_01.mp3](../../../game/audio/voice/lisuna/lisuna_bowl_01.mp3) | 73779 |
 | [game/audio/voice/lisuna/lisuna_combat_angry_01.mp3](../../../game/audio/voice/lisuna/lisuna_combat_angry_01.mp3) | 39506 |
 | [game/audio/voice/lisuna/lisuna_combat_desperate_01.mp3](../../../game/audio/voice/lisuna/lisuna_combat_desperate_01.mp3) | 43268 |
 | [game/audio/voice/lisuna/lisuna_combat_grabbed_01.mp3](../../../game/audio/voice/lisuna/lisuna_combat_grabbed_01.mp3) | 35327 |
@@ -194,6 +195,9 @@
 | [game/audio/voice/oren/oren_bowl_08.mp3](../../../game/audio/voice/oren/oren_bowl_08.mp3) | 167402 |
 | [game/audio/voice/oren/oren_bowl_09.mp3](../../../game/audio/voice/oren/oren_bowl_09.mp3) | 45776 |
 | [game/audio/voice/oren/oren_bowl_10.mp3](../../../game/audio/voice/oren/oren_bowl_10.mp3) | 205854 |
+| [game/audio/voice/oswin/CREDITS.md](../../../game/audio/voice/oswin/CREDITS.md) | 788 |
+| [game/audio/voice/oswin/oswin_bowl_01.mp3](../../../game/audio/voice/oswin/oswin_bowl_01.mp3) | 121426 |
+| [game/audio/voice/oswin/oswin_bowl_02.mp3](../../../game/audio/voice/oswin/oswin_bowl_02.mp3) | 70017 |
 | [game/audio/voice/ralena-ptsd/01-ralena-witnessing.mp3](../../../game/audio/voice/ralena-ptsd/01-ralena-witnessing.mp3) | 217139 |
 | [game/audio/voice/ralena-ptsd/02-ralena-running.mp3](../../../game/audio/voice/ralena-ptsd/02-ralena-running.mp3) | 182866 |
 | [game/audio/voice/ralena-ptsd/03-sister-warning.mp3](../../../game/audio/voice/ralena-ptsd/03-sister-warning.mp3) | 138981 |

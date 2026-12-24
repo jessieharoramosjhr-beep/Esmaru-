@@ -244,10 +244,10 @@
 | [source/main/055zzzzv-bite-night.js](../../../source/main/055zzzzv-bite-night.js) | 19530 |
 | [source/main/055zzzzw-hand-motion.js](../../../source/main/055zzzzw-hand-motion.js) | 8424 |
 | [source/main/055zzzzx-story-replay.js](../../../source/main/055zzzzx-story-replay.js) | 32700 |
-| [source/main/055zzzzy-supper-voices.js](../../../source/main/055zzzzy-supper-voices.js) | 35060 |
+| [source/main/055zzzzy-supper-voices.js](../../../source/main/055zzzzy-supper-voices.js) | 35944 |
 | [source/main/055zzzzz-landing-crawl.js](../../../source/main/055zzzzz-landing-crawl.js) | 42224 |
 | [source/main/055zzzzz1-night-score.js](../../../source/main/055zzzzz1-night-score.js) | 18473 |
 | [source/main/055zzzzz2-crawl-rig.js](../../../source/main/055zzzzz2-crawl-rig.js) | 24132 |
 | [source/main/055zzzzz3-night-eyes.js](../../../source/main/055zzzzz3-night-eyes.js) | 15495 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 104095 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 104127 |

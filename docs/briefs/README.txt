@@ -84,3 +84,6 @@ Reference Art and Playtest Screenshots are untouched, as nothing in them changed
 
 23 December update (14): Oren and Dara speak. Game Bible, Gameplay and Controller, Language and Development Notes open with a
 page on it (tools/briefs/update-2026-12-23n.json, applied with tools/briefs/lead_page.py). The others are untouched.
+
+24 December update (1): Oswin's lines and the word nesara. Game Bible, Gameplay and Controller, Language and Development Notes open
+with a page on it (tools/briefs/update-2026-12-24a.json, applied with tools/briefs/lead_page.py). The others are untouched.

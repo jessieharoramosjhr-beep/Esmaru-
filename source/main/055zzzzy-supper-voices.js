@@ -7,7 +7,7 @@
      a face), the bowl, Lisuna's answer to her mother, and after the table Ralena 09/10 and Lisuna 15-18. Since 23 Dec also
      Lisuna's two lines at the ravine, the end of the chase ("You remember." / "Aulinai, wait. I'm not afraid of you.").
      Spoken pages (PAGES, 23 Dec): A Light to Come Home To (Ralena 6, Lisuna 7), A Broken Thread (Asha 5, Lisuna 1) and
-     The Cliff Watch (Ivo 4, Lisuna 6, Gil 1); Follow the Bare Prints (Oren 10); The Ferry Knot (Dara 5, Lisuna 2). A page is a list of takes with silences between them; each paragraph comes
+     The Cliff Watch (Ivo 4, Lisuna 6, Gil 1); Follow the Bare Prints (Oren 10, Oswin 2, Lisuna 1); The Ferry Knot (Dara 5, Lisuna 2). A page is a list of takes with silences between them; each paragraph comes
      up when its voice starts; a quoted choice in ASK is said out loud before the answer; a thought moves no mouth; a
      remembered line (PAST) and a voice down at the water (FAR) are filtered. A new scene needs rows in TAKES and PAGES.
    Why: Jessie, 23 Dec: "read the README ... and hook up the voices." The README's twelve points are kept:
@@ -30,7 +30,7 @@
      055zzz6 scene() calls scene(text) and each choice calls pick(label); exit() calls stop(). The pause (055zzzzx)
      suspends the AudioContext, which holds these takes with it.
    Keilan: the 16 words made for the supper (approved by Jessie, 22 Dec; docs/KEILAN-DICTIONARY.md) are added to the
-     game's dictionary (KEILAN72) here, so they can be heard and learned like the rest.
+     game's dictionary (KEILAN72) here, so they can be heard and learned like the rest. nesara (bitch) too, 24 Dec.
    Save: none. Frame rules: buffers decoded on demand (a few ahead, at most 12 kept); per frame only numbers change on
      existing nodes (no new objects); one envelope per buffer, measured once.
    ===================================================================================================================== */
@@ -128,6 +128,10 @@ HH.supperVoice16=(()=>{
   ['oren','oren_bowl_08',7,9.40,9.07,-23.7,'Asha takes the water down past this wall at dusk. Walk her home the long way. A few days. Don’t tell her why.'],
   ['oren','oren_bowl_09',7,1.80,1.59,-28.9,'Tami romatha.'],
   ['oren','oren_bowl_10',7,11.81,11.50,-20.8,'Then you tell her. Not your mother. Not Willa. You. And you tell it the way Dara wants things told: only what you saw.'],
+  // Oswin (8) answers him, and Lisuna won't keep the secret: Jessie's takes of 24 Dec.
+  ['oswin','oswin_bowl_01',8,6.53,6.32,-22.2,'Your hand’s shaking. Give it here. I can still tie it.'],
+  ['oswin','oswin_bowl_02',8,3.32,2.98,-21.1,'Oren. Did you keep it dry?'],
+  ['lisuna','lisuna_bowl_01',4,3.55,3.22,-22.0,'Dara has to know. He’s her brother.'],
   // The ferry knot (055zzzc daraLeg(), account()): Dara and Lisuna, Jessie's takes of 23 Dec.
   ['dara','dara_knot_01',3,5.80,5.44,-20.1,'Lisuna. You have the face people bring to this door when the count is wrong.'],
   ['dara','dara_knot_02',3,4.60,4.38,-19.5,'Say it the way you saw it. Only what you saw.'],
@@ -326,6 +330,8 @@ HH.supperVoice16=(()=>{
   ];
   // The bowl: his lines over the wall, one page each; then his answer, which opens differently for what she did.
   PAGES.push([/^“Lisuna\. Shut the gate/,[['oren_bowl_01',.25,0]]],[/^“Easy\. Here/,[['oren_bowl_02',.25,0]]],[/^“I kept your place/,[['oren_bowl_03',.25,0]]],
+    // He comes to himself slowly: his answers start a breath later than Oren's lines.
+    [/^“Your hand’s shaking/,[['oswin_bowl_01',.45,0]]],[/^“Oren\. Did you keep/,[['oswin_bowl_02',.6,0]]],
     [/^We drive it with a stone/,[['oren_bowl_08',3.6,1],['oren_bowl_09',1.1,2]]],
     [/^He looks at me for a long time/,[['oren_bowl_10',2.6,1]]]);
   for(const [open,take] of [['',''],['“I can see you, Lisuna[^”]*”\\s+','oren_bowl_04'],['“Keep your voice down[^”]*”\\s+','oren_bowl_05']])for(const tapped of [false,true]){
@@ -340,10 +346,10 @@ HH.supperVoice16=(()=>{
     [/^“I saw him at the post/,[['lisuna_knot_01',.5,0],['dara_knot_03',2.8,2]]],
     [/^I show her how the cloth/,[['dara_knot_03',5,2]]],
     [/^She doesn’t look up/,[['dara_knot_04',1.6,1],['dara_knot_05',1.5,2]]]);
-  const ASK=new Set(['lisuna_watch_01','lisuna_home_02','lisuna_knot_02']);   // choices that are said out loud before the answer comes
+  const ASK=new Set(['lisuna_watch_01','lisuna_home_02','lisuna_knot_02','lisuna_bowl_01']);   // choices that are said out loud before the answer comes
   const FAR=new Set(['gil_watch_01']);      // heard from down at the water until the picture gets there
   const PAST=new Set(['ralena_home_01']);   // remembered: softer, dulled, with a little room behind it
-  const WHO={lisuna:'Lisuna',ivo:'Ivo',gil:'Gil','ralena-ptsd':'Ralena',asha:'Asha',oren:'Oren',dara:'Dara'};
+  const WHO={lisuna:'Lisuna',ivo:'Ivo',gil:'Gil','ralena-ptsd':'Ralena',asha:'Asha',oren:'Oren',oswin:'Oswin',dara:'Dara'};
   let seq=null;
   const thought=n=>n.includes('_thought_')||PAST.has(n);
   // Fetch the takes that open a scene's pages ahead of it: 'home', 'thread' or 'watch', the middle of the file names. The
@@ -446,14 +452,16 @@ HH.supperVoice16=(()=>{
     ['vumonsel','to smile; a smile','smile','verb','vu.MON.sel'],['lumikitha','a footprint','footprint','noun','lu.mi.KI.tha'],
     ['elaveesa','a spring','spring','noun','e.la.VEE.sa'],['kosunute','a branch','branch','noun','ko.su.NU.te'],
     ['vikakaavi','a birthday','birthday','noun','vi.ka.KAA.vi'],['theiru','fast, quick','fast','adjective','THEI.ru'],
-    ['thilu','to twist','twist','verb','THI.lu'],['temulo','to be stuck','stuck','verb','te.MU.lo']
+    ['thilu','to twist','twist','verb','THI.lu'],['temulo','to be stuck','stuck','verb','te.MU.lo'],
+    // Asked for by Jessie, 24 Dec ("Make a word for bitch yes"). Lisuna already mutters it: lisuna_mutter_bitch_01, "Tah neh-shah-rah".
+    ['nesara','bitch: an ugly word for a woman','bitch','noun','ne.SA.ra','Jessie, 24 Dec 2026']
   ];
   try{
     if(typeof KEILAN72!=='undefined'&&Array.isArray(KEILAN72.lexicon)){
       const have=new Set(KEILAN72.lexicon.map(w=>String(w.w).toLowerCase()));
-      for(const [w,gloss,short,pos,say] of WORDS){
+      for(const [w,gloss,short,pos,say,from] of WORDS){
         if(have.has(w))continue;
-        const row={w,gloss,short,pos,tier:2,say,from:'A Place at Supper (approved by Jessie, 22 Dec 2026)'};
+        const row={w,gloss,short,pos,tier:2,say,from:from||'A Place at Supper (approved by Jessie, 22 Dec 2026)'};
         KEILAN72.lexicon.push(row);if(typeof LEX72!=='undefined'&&LEX72&&LEX72.set)LEX72.set(w,row);V.keilan++;
       }
     }

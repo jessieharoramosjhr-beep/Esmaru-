@@ -6,23 +6,6 @@ Copy the “Paste this” text, one line per generation (Eleven v3). Keilan is s
 
 The lines over the wall play by themselves, so they have a limit. The last half second is a gap. “Free” means the player moves on by hand.
 
-## Oswin (2 takes)
-
-**Voice.** New voice, not chosen yet. He is Pale. He was a ferryman, easy and good with ropes, and there are pieces of that man left. He sounds as if he has just woken up somewhere and thinks it is an ordinary evening. Gentle, a little late on every word. Not a monster.
-
-| File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
-|---|---|---|---|---|---|
-| `oswin_bowl_01` | [gentle, slow, a little lost, kind, waking from sleep] Seen noo-teh toh-hoo-thah. Neh-kee noh-mah. Neh neh-reh-thoo roh-mah tehn-see-thah. | Your hand’s shaking. Give it here. I can still tie it. | He means Oren’s bandage. For a moment he is completely himself. The last part has pride in it. | Sin nute tohutha. Neki noma. Ne nerethu roma tensitha. | 4.8 s |
-| `oswin_bowl_02` | [soft, hopeful, worried about a small thing] Oh-rehn. See leh-theehn vahs-teel-neh? | Oren. Did you keep it dry? | He says the name as if he has only now recognised him. Then a ferryman’s question. | Oren. Si letheen vastilne? | 3.8 s |
-
-## Lisuna (1 take)
-
-**Voice.** 18. The same voice as her other takes. Everything here is low. She is behind a wall, and then she is trying to talk to Oren without setting Oswin off.
-
-| File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
-|---|---|---|---|---|---|
-| `lisuna_bowl_01` | [low, firm, sorry for him] Dah-rah tehn-see thahs-vah-thah. Tah tahn seh-lehn aah-thah. | Dara has to know. He’s her brother. | She knows what this costs him. She doesn’t raise her voice to win. | Dara tensi thasvatha. Ta tan selen aatha. | Free |
-
 ## Only if you want them: her thoughts on the way up (5 takes)
 
 **Voice.** Lisuna, inside her own head, as in the opening film. In the game these are text on the screen today and nobody says them. Record them only if you want to hear them.
@@ -41,7 +24,9 @@ The lines over the wall play by themselves, so they have a limit. The last half 
 |---|---|---|
 | `oren_bowl_01` | Oren | Lisuna. Shut the gate behind you. Slowly. |
 | `oren_bowl_02` | Oren | Easy. Here. Hold it with both hands. |
+| `oswin_bowl_01` | Oswin | Your hand’s shaking. Give it here. I can still tie it. |
 | `oren_bowl_03` | Oren | I kept your place in the boat. Nobody sits there. |
+| `oswin_bowl_02` | Oswin | Oren. Did you keep it dry? |
 | `oren_bowl_04` | Oren | I can see you, Lisuna. How many people did you bring? |
 | `oren_bowl_05` | Oren | Keep your voice down. He can hear you. |
 | `oren_bowl_06` | Oren | You tapped twice on the path. He answered you. Two on the gunwale, one back. He used to hold the ferry for a late passenger. |
@@ -49,6 +34,7 @@ The lines over the wall play by themselves, so they have a limit. The last half 
 | `oren_bowl_08` | Oren | Asha takes the water down past this wall at dusk. Walk her home the long way. A few days. Don’t tell her why. |
 | `oren_bowl_09` | Oren | Tami romatha. |
 | `oren_bowl_10` | Oren | Then you tell her. Not your mother. Not Willa. You. And you tell it the way Dara wants things told: only what you saw. |
+| `lisuna_bowl_01` | Lisuna | Dara has to know. He’s her brother. |
 
 ## Check the Keilan
 

@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/scripts/README.md](../../scripts/README.md) | 3215 |
+| [docs/scripts/README.md](../../scripts/README.md) | 3202 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx) | 131315 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/README.md](../../scripts/lisuna/day-01/a-broken-thread/README.md) | 805 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/dialogue.md](../../scripts/lisuna/day-01/a-broken-thread/dialogue.md) | 1771 |
@@ -30,10 +30,10 @@
 | [docs/scripts/lisuna/day-01/the-cliff-watch/dialogue.md](../../scripts/lisuna/day-01/the-cliff-watch/dialogue.md) | 2604 |
 | [docs/scripts/lisuna/day-01/the-cliff-watch/elevenlabs.md](../../scripts/lisuna/day-01/the-cliff-watch/elevenlabs.md) | 3608 |
 | [docs/scripts/lisuna/day-01/the-second-knock/elevenlabs.md](../../scripts/lisuna/day-01/the-second-knock/elevenlabs.md) | 5395 |
-| [docs/scripts/lisuna/day-02/follow-the-bare-prints/Esmaru_Follow_the_Bare_Prints_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-02/follow-the-bare-prints/Esmaru_Follow_the_Bare_Prints_Playable_Scene_and_Voice_Lines.docx) | 267845 |
-| [docs/scripts/lisuna/day-02/follow-the-bare-prints/README.md](../../scripts/lisuna/day-02/follow-the-bare-prints/README.md) | 1521 |
-| [docs/scripts/lisuna/day-02/follow-the-bare-prints/dialogue.md](../../scripts/lisuna/day-02/follow-the-bare-prints/dialogue.md) | 4161 |
-| [docs/scripts/lisuna/day-02/follow-the-bare-prints/elevenlabs.md](../../scripts/lisuna/day-02/follow-the-bare-prints/elevenlabs.md) | 8688 |
+| [docs/scripts/lisuna/day-02/follow-the-bare-prints/Esmaru_Follow_the_Bare_Prints_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-02/follow-the-bare-prints/Esmaru_Follow_the_Bare_Prints_Playable_Scene_and_Voice_Lines.docx) | 267391 |
+| [docs/scripts/lisuna/day-02/follow-the-bare-prints/README.md](../../scripts/lisuna/day-02/follow-the-bare-prints/README.md) | 1518 |
+| [docs/scripts/lisuna/day-02/follow-the-bare-prints/dialogue.md](../../scripts/lisuna/day-02/follow-the-bare-prints/dialogue.md) | 4194 |
+| [docs/scripts/lisuna/day-02/follow-the-bare-prints/elevenlabs.md](../../scripts/lisuna/day-02/follow-the-bare-prints/elevenlabs.md) | 7287 |
 | [docs/scripts/lisuna/day-02/get-to-asha/Esmaru_Get_to_Asha_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-02/get-to-asha/Esmaru_Get_to_Asha_Playable_Scene_and_Voice_Lines.docx) | 110591 |
 | [docs/scripts/lisuna/day-02/get-to-asha/README.md](../../scripts/lisuna/day-02/get-to-asha/README.md) | 792 |
 | [docs/scripts/lisuna/day-02/get-to-asha/dialogue.md](../../scripts/lisuna/day-02/get-to-asha/dialogue.md) | 1553 |
@@ -65,14 +65,14 @@
 | [docs/scripts/lisuna/day-03/the-third-morning/README.md](../../scripts/lisuna/day-03/the-third-morning/README.md) | 739 |
 | [docs/scripts/lisuna/day-03/the-third-morning/dialogue.md](../../scripts/lisuna/day-03/the-third-morning/dialogue.md) | 4866 |
 | [docs/scripts/lisuna/day-03/the-third-morning/elevenlabs.md](../../scripts/lisuna/day-03/the-third-morning/elevenlabs.md) | 13015 |
-| [docs/scripts/lisuna/day-03/the-treeline/Esmaru_The_Treeline_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-03/the-treeline/Esmaru_The_Treeline_Playable_Scene_and_Voice_Lines.docx) | 169868 |
+| [docs/scripts/lisuna/day-03/the-treeline/Esmaru_The_Treeline_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-03/the-treeline/Esmaru_The_Treeline_Playable_Scene_and_Voice_Lines.docx) | 169861 |
 | [docs/scripts/lisuna/day-03/the-treeline/README.md](../../scripts/lisuna/day-03/the-treeline/README.md) | 848 |
 | [docs/scripts/lisuna/day-03/the-treeline/dialogue.md](../../scripts/lisuna/day-03/the-treeline/dialogue.md) | 3220 |
-| [docs/scripts/lisuna/day-03/the-treeline/elevenlabs.md](../../scripts/lisuna/day-03/the-treeline/elevenlabs.md) | 8797 |
-| [docs/scripts/lisuna/day-03/where-have-you-been/Esmaru_Where_Have_You_Been_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-03/where-have-you-been/Esmaru_Where_Have_You_Been_Playable_Scene_and_Voice_Lines.docx) | 152548 |
+| [docs/scripts/lisuna/day-03/the-treeline/elevenlabs.md](../../scripts/lisuna/day-03/the-treeline/elevenlabs.md) | 8782 |
+| [docs/scripts/lisuna/day-03/where-have-you-been/Esmaru_Where_Have_You_Been_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-03/where-have-you-been/Esmaru_Where_Have_You_Been_Playable_Scene_and_Voice_Lines.docx) | 152554 |
 | [docs/scripts/lisuna/day-03/where-have-you-been/README.md](../../scripts/lisuna/day-03/where-have-you-been/README.md) | 723 |
-| [docs/scripts/lisuna/day-03/where-have-you-been/dialogue.md](../../scripts/lisuna/day-03/where-have-you-been/dialogue.md) | 8420 |
-| [docs/scripts/lisuna/day-03/where-have-you-been/elevenlabs.md](../../scripts/lisuna/day-03/where-have-you-been/elevenlabs.md) | 19232 |
+| [docs/scripts/lisuna/day-03/where-have-you-been/dialogue.md](../../scripts/lisuna/day-03/where-have-you-been/dialogue.md) | 8552 |
+| [docs/scripts/lisuna/day-03/where-have-you-been/elevenlabs.md](../../scripts/lisuna/day-03/where-have-you-been/elevenlabs.md) | 19215 |
 | [docs/scripts/lisuna/later/two-steps-out/Esmaru_Two_Steps_Out_Playable_Scene_and_Codex_Brief.docx](../../scripts/lisuna/later/two-steps-out/Esmaru_Two_Steps_Out_Playable_Scene_and_Codex_Brief.docx) | 460443 |
 | [docs/scripts/lisuna/later/two-steps-out/README.md](../../scripts/lisuna/later/two-steps-out/README.md) | 2606 |
 | [docs/scripts/lisuna/later/two-steps-out/castilian-sounds.md](../../scripts/lisuna/later/two-steps-out/castilian-sounds.md) | 2859 |

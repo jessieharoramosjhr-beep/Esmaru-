@@ -2,9 +2,9 @@
 
 [Word script](Esmaru_Follow_the_Bare_Prints_Playable_Scene_and_Voice_Lines.docx) · [Dialogue and voice sheet](dialogue.md) · [ElevenLabs lines](elevenlabs.md)
 
-**Built and playable.** Oren’s ten lines are recorded and hooked up. Still to record: Oswin’s two and Lisuna’s one. In Settings → Story it is “Follow the bare prints”.
+**Built and playable.** Every spoken line is recorded and hooked up; Lisuna’s five thoughts on the way up are still text. In Settings → Story it is “Follow the bare prints”.
 
-**Voices:** 3 to record, 5 optional, 10 already recorded.
+**Voices:** 0 to record, 5 optional, 13 already recorded.
 
 ## How the voices play [G]
 
@@ -15,9 +15,6 @@
 - Later, when Oswin bites, he says “Tami romatha. Tami romatha.” in a panic. That is still text: this take is a murmur and would be wrong there.
 - `tests/bowl-and-knot.cjs` plays the four ways through.
 
-## Still to do
-
-- Oswin needs a voice for `oswin_bowl_01` and `_02`. They need rows in `TAKES` and `PAGES`, one page each.
-- `lisuna_bowl_01` (“Dara has to know. He’s her brother.”) is a quoted choice: a row in `TAKES` and its name in `ASK`.
+- Oswin's two and Lisuna's one (24 December): he answers half a second after Oren, a little late on everything. “Dara has to know. He’s her brother.” is said out loud, and the page waits for her before Oren looks at her for a long time.
 
 Made with `python3 tools/scripts/voice_script.py follow-the-bare-prints`. Change the mission file in `tools/scripts/missions/`, not these pages.

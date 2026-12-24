@@ -31,7 +31,12 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - PAUSED at Jessie's word (24 Dec, "then you could stop for now"): village hunger, Lisuna's hands, swimming out of the water,
   Two Steps Out's later days. That work is unfinished and partly untested, and is NOT in `main` or the shared branch. It is kept on
   the branch `claude/two-steps-out-wip`; its voice files are older than these, so take this branch's versions when merging.
-- Next: Oswin's two lines and Lisuna's "Dara has to know. He's her brother." for the bowl; then The Long Way.
+- 24 Dec: Oswin's two lines and Lisuna's "Dara has to know. He's her brother." are in (`oswin_bowl_01/02`, `lisuna_bowl_01`), so
+  every spoken line of Follow the Bare Prints plays. Routes 0 to 3 and muted pass on island 905357006.
+- New Keilan word, Jessie 24 Dec ("Make a word for bitch yes"): **nesara**. It is what Lisuna already mutters
+  (`lisuna_mutter_bitch_01`, "Tah neh-shah-rah"), spelled with Keilan's sounds. In `tools/keilan/additions.json`, the game's dictionary
+  (`055zzzzy` WORDS) and her line in Where Have You Been ("Ne te nesara ma silontha"), which is not recorded yet.
+- Next: The Long Way.
 
 ## A script and a voice sheet for every mission, 23 Dec: WRITTEN, VOICES COMING IN
 - Branch `gameplay/first-light-landing`. Jessie: "Just format what's already made into the scripts like how we have it", with
@@ -48,7 +53,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - `voice_script.py` stops on a line whose English isn't in `source/main` (`joined` marks one the game assembles) and on a
   line never placed in the script. Checked: both Keilan tests pass; every Word file converted to PDF with no lost text.
 - Open for Jessie: which name Asha calls Oswin in Get to Asha; Oren's "Osi" is also the word for "but"; voices for Oren,
-  Oswin, Amara, Elin, Gil and Battista.
+  Oswin, Amara, Elin, Gil and Battista. (24 Dec: Oren, Oswin and Gil have voices now.)
 - Next: when takes arrive, put them in `game/audio/voice/<name>/` under the file names in the sheets and hook them up as each
   README says. The Third Morning must first be split into one page per speech. Mateo's side has only four scripts.
 

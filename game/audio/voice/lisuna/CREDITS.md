@@ -199,3 +199,14 @@ game's own caption. Hooked up in `055zzzzy-supper-voices.js`; the script is in `
 |---|---|---|---|---|
 | lisuna_knot_01.mp3 | 8.20 s | I saw him at the post. Oren was with him. That’s all I can swear to. | Ne tesensa ta thekiltha. Oren tara aailtha. Ne huthin ko naletha. | careful, choosing each word |
 | lisuna_knot_02.mp3 | 2.12 s | He asked for you. | Ta siki kuliltha. | gentle, not quite true |
+
+## Follow the Bare Prints (24 Dec)
+
+Supplied by Jessie, 24 December 2026, Eleven v3. Kept as supplied: 44.1 kHz mono MP3 (renamed only). Keilan is spoken; the English is the
+game's own caption. Hooked up in `055zzzzy-supper-voices.js`; the script is in `docs/scripts/lisuna/day-02/follow-the-bare-prints/`.
+
+| File | Length | Caption | Keilan | Direction |
+|---|---|---|---|---|
+| lisuna_bowl_01.mp3 | 3.55 s | Dara has to know. He’s her brother. | Dara tensi thasvatha. Ta tan selen aatha. | low, firm, sorry for him |
+
+`lisuna_mutter_bitch_01` says "Tah neh-shah-rah". Since 24 Dec the word has a spelling: **nesara**, bitch (`docs/KEILAN-DICTIONARY.md`).

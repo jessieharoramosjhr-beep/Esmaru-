@@ -25,3 +25,4 @@
 | [tools/briefs/update-2026-12-23l.json](../../../tools/briefs/update-2026-12-23l.json) | 4025 |
 | [tools/briefs/update-2026-12-23m.json](../../../tools/briefs/update-2026-12-23m.json) | 5062 |
 | [tools/briefs/update-2026-12-23n.json](../../../tools/briefs/update-2026-12-23n.json) | 3752 |
+| [tools/briefs/update-2026-12-24a.json](../../../tools/briefs/update-2026-12-24a.json) | 3197 |
