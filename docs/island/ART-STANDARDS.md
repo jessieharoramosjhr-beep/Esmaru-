@@ -45,7 +45,7 @@ Each step of the expansion has to meet these before it ships. Where the game alr
 - C. Stone quay or low breakwater (later): short, of local rock, fitted to the existing rock, small and repairable.
 - D. Terraces: low dry-stone retaining walls and irregular plots, limited and tied to water.
 - Water building before the modern era: 2–3 m deep at most. Filling in open sea only in the modern era.
-- Indigenous settlement (Tufia ref 05, Cueva Pintada ref 04): irregular stone footings and cave dwellings. The surviving ruins don't tell us the roof shapes.
+- Indigenous settlement (Tufia ref 05, Cueva Pintada ref 04): irregular stone footings and cave dwellings. The surviving ruins don't tell us the roof shapes. The Keilan houses are broken basalt laid without mortar under a low earth roof of about 5.5 m since 24 Dec 2026 (055zzzzz7-homes; Jessie said yes to lowering the 7 m domes).
 - Conquest-era sites (San Marcial de Rubicón, refs 02–03): shelter, water and terrain go together, with wells built of arched rubble stone.
 - The peoples stay distinct, not one archipelago culture, and European arrival is not presented as the start of habitation.
 

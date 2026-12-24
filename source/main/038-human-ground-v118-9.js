@@ -596,10 +596,10 @@ ${W === "vP" ? "void rk16(inout vec3 n){gRkAO=1.;gRkA=step(.5,vG.w);if(gRkA>.5)n
    corner of the map, which drew a fingerprint swirl (found 23 Dec 2026) */
 vec3 g9grass(G9Q vec3 w,float nr,float wetc){float pv=g9n(w.xz*.13)*.6+g9n(w.xz*.37+8.)*.4;
  float dry=clamp(smoothstep(.62,.3,wetc)*.7+uG9Dry*(.35+.7*(1.-wetc))+.04+(pv-.5)*.85,.08,.84);
- G9Q vec2 q=w.xz*.56+vec2(g9n(w.xz*.21+3.),g9n(w.xz*.21+29.))*.55;vec4 a=sfT(q),b=sfS(w.xz*.23+.37);
+ G9Q vec2 q=w.xz*.92+vec2(g9n(w.xz*.21+3.),g9n(w.xz*.21+29.))*.7;vec4 a=sfT(q),b=sfS(w.xz*.23+.37);
  float dd=mix(dry,smoothstep(dry+.22,dry-.22,a.a),nr*.72);
  vec3 live=mix(vec3(.094,.112,.046),vec3(.146,.156,.068),pv),dead=mix(vec3(.232,.208,.13),vec3(.19,.171,.106),g9n(w.xz*.8+5.));
- vec3 c=mix(live,dead,dd)*(.64+1.0*mix(.36,a.b,.35+.5*nr))*(.72+.56*b.b);
+ vec3 c=mix(live,dead,dd)*(.74+.72*mix(.36,a.b,.3+.45*nr))*(.72+.56*b.b);
  /* the soil shows where the sward is thin: dark volcanic earth, most of it on the dry side */
  float br=smoothstep(.6,.82,g9n(w.xz*.61+21.)*.72+b.b*.3+.16*(dry-.35))*(1.-.75*a.b*nr);c=mix(c,vec3(.088,.074,.058)*(.5+b.b),br*.8);
  return c*g9lit((a.rg*2.-1.)*.42*nr*(1.-br)+(b.rg*2.-1.)*.3*br);}
@@ -687,7 +687,7 @@ function g119Relink() {
   let f2 = fs.slice(0, at) + 'vec3 ground0(vec3 p,vec2 u){' + fs.slice(at + head.length);
   const ins2 = f2.indexOf('uniform vec4 uDT,uGS;'); const sea16 = W === 'vL116W' && typeof SEA16_GLSL === 'function' ? SEA16_GLSL() : '';
   f2 = f2.slice(0, ins2) + (G119GLSL(W) + sea16).replace(/float\(SXF\)/g, SX.toFixed(1)) + '\n' + f2.slice(ins2);
-  /* the rock leans the light before the sun is worked out; ao116 is how much open sky a point sees (cracks here, walls and trunks from the light's height map, 055zzzzz1); wet
+  /* the rock leans the light before the sun is worked out; ao116 is how much open sky a point sees (cracks here, walls and trunks from the light's height map, 055zzzzz9); wet
      sand takes the mirror picture the water already has, or the horizon's colour where there is none (Performance) */
   if (W === 'vL116W') { const put = (a, b) => { if (f2.indexOf(a) < 0) { G119.miss.push(a.slice(0, 40)); return; } f2 = f2.replace(a, () => b); };
     put('if(uL116On>.5){vec3 n116=', 'float ao116=1.;if(uL116On>.5){vec3 n116=');

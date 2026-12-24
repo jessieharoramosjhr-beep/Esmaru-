@@ -158,5 +158,6 @@ facts. Gaps are named at the end.
 - **Whether thamei has happened for her,** and what she chose.
 - **The twins' names**, and whether they are alive.
 - **No source found for lighting** in Gran Canarian aboriginal homes (fat lamps, *tea* torches). FIRE.md has *tea*
-  torches from later centuries only.
+  torches from later centuries only. Since 24 Dec 2026 her home and her mother's table have a small clay cup with fat and a
+  wick [G] instead of the iron and glass lantern (docs/VILLAGE-REALISM.md).
 - **Dialogue still to record.** The 30 takes are reactions. The ambush dialogue and four thoughts have subtitles. Face animation is hand-keyed.

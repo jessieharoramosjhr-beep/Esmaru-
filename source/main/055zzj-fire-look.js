@@ -181,7 +181,7 @@ const FL16 = (() => {
       if (!s.torch && !s.body && !(s.bx || s.bz) && s.y < 400) push(s.x, s.y + .02, s.z, s.D * (s.big ? .5 : .62), 0, 1, 0, 0, 1, Math.min(1, s.g + .3), (s.x * 7.1 + s.z * 3.3) % 50, 4); }
     for (let i = 0; i < O.nt; i++) { const t = i * TS, vx = TP[t + 3] * .6, vy = TP[t + 4], vz = TP[t + 5] * .6, l = Math.hypot(vx, vy, vz) || 1, k = TP[t + 6] / TP[t + 7];
       push(TP[t], TP[t + 1], TP[t + 2], TP[t + 13], vx / l, vy / l, vz / l, TP[t + 14], TP[t + 15], Math.min(1, k * 8) * (1 - Math.pow(k, 3)), TP[t + 11], 0); }
-    for (let i = 0; i < O.nsp; i++) { const p = i * SPS, v = Math.hypot(SP[p + 3], SP[p + 4], SP[p + 5]) || 1; push(SP[p], SP[p + 1], SP[p + 2], .018 + SP[p + 11] * .02, SP[p + 3] / v, SP[p + 4] / v, SP[p + 5] / v, .05 + v * .05, SP[p + 11], 1, SP[p + 9], 1); }
+    for (let i = 0; i < O.nsp; i++) { const p = i * SPS, nx = SP[p] - camEx, ny = SP[p + 1] - camEy, nz = SP[p + 2] - camEz; if (nx * nx + ny * ny + nz * nz < .9) continue; /* one right at the lens is a bright bar across the picture */ const v = Math.hypot(SP[p + 3], SP[p + 4], SP[p + 5]) || 1; push(SP[p], SP[p + 1], SP[p + 2], .006 + SP[p + 11] * .007, SP[p + 3] / v, SP[p + 4] / v, SP[p + 5] / v, .03 + v * .035, /* a glowing crumb a centimetre across. They were 7 cm and read as yellow bars (claudeA, 24 Dec) */ SP[p + 11], 1, SP[p + 9], 1); }
     FX119.n = o / 12; return FX119.n;
   }
   /* ---------- shaders ---------- */
