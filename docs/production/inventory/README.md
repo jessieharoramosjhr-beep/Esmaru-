@@ -42,7 +42,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [source/main](source--main.md) | 247 | 14471410 |
 | [source/models](source--models.md) | 1 | 4269908 |
 | [source/soundtrack](source--soundtrack.md) | 4 | 115722 |
-| [tests](tests.md) | 152 | 1405643 |
+| [tests](tests.md) | 152 | 1406072 |
 | [tools](tools.md) | 4 | 72562 |
 | [tools/alvaro](tools--alvaro.md) | 4 | 32805 |
 | [tools/astc](tools--astc.md) | 1 | 4012 |
@@ -59,4 +59,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/music](tools--music.md) | 5 | 59167 |
 | [tools/scripts](tools--scripts.md) | 17 | 220564 |
 | [validation](validation.md) | 29 | 1534904 |
-| **Total** | **1828** | **1067631957** |
+| **Total** | **1828** | **1067632386** |

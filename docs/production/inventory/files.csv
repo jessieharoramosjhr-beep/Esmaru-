@@ -1615,7 +1615,7 @@ tests/lisuna-cinema.cjs,tests,6182,666eccb1ea3836196dc12d57b63f449e9af79f06
 tests/lisuna-days.cjs,tests,15798,ccfc203fe436d353cc4cf5d7915ec4403000086b
 tests/lisuna-film.cjs,tests,2713,847e7da561c27d62126b035d06cda6b8be0caa99
 tests/lisuna-life.cjs,tests,7882,08d53e8ad1faeebd4b157ee90ae367027a192fd4
-tests/lisuna-night.cjs,tests,26688,7ee32bfb552005943ad91b99a012907d088de95b
+tests/lisuna-night.cjs,tests,27117,975aaa562558ed5bb0b12b9f54c104a1c43fe6a4
 tests/lisuna-opening-voice.cjs,tests,5954,833a92ccc7becb58867ce98b54d8855ed580c58a
 tests/lisuna-reactions.cjs,tests,3238,5b7f285c758c9602cf08881a8eae2a971954d1ff
 tests/lisuna-route.cjs,tests,4708,f6d223c78a30f07085f49ab4f71bb2d40720c461

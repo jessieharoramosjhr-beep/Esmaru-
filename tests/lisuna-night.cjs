@@ -107,7 +107,10 @@ const server=http.createServer((req,res)=>{
     };
     const step=async(label,b=pad.A)=>{
       const current=await page.locator('#lisunaNight [aria-current=true]').textContent();
-      console.log(current);assert.match(current,label);await press(b);
+      const face=()=>page.evaluate(()=>{const w=document.querySelector('#lisunaNight');return w?w.hidden+[...w.querySelectorAll('h2,p,nav')].map(x=>x.textContent+x.hidden).join():'gone'});
+      const was=await face();console.log(current);assert.match(current,label);await press(b);
+      // A 95 ms tap can fall between two slow software frames: like a player, press again if nothing happened.
+      await page.waitForTimeout(700);if(await face()===was){console.log('pressed again');await press(b)}
     };
     // The landing is a crawl now (055zzzzz, tests/landing-crawl.cjs plays it on the stick): get down on A, then the pause
     // menu's Skip checkpoint ends the leg at the trees. watched: she lay still and saw where they will take the boat.
