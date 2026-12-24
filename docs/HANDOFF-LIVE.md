@@ -14,7 +14,9 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   Ivo's hand (`catch16`/`handUp16`); the first oar pushes in on her, then cuts to the shore on Gil's "¿Don Álvaro?" and Mateo turns.
 - Fixed on the way: the pause menu's Skip checkpoint stood her on the same spot as Asha or Ivo.
 - Tests: `tests/spoken-pages.cjs` (ROUTE=0..4), `tests/cliff-watch.cjs` (WARNING, CORD, MUTE), `supper-voices.cjs`, `lisuna-night.cjs`:
-  all pass on island 905357006, 24 Dec. Pictures in `qa/spoken-pages/` and `qa/cliff-watch/`.
+  pass on island 905357006, 24 Dec,
+  except that `lisuna-night.cjs` was last seen stopping at "Go home to Mother." on the third morning, on the build before this too: its
+  95 ms tap fell between two slow frames. The test now presses again; the scene itself was checked on its own. Pictures in `qa/spoken-pages/` and `qa/cliff-watch/`.
 - To voice another mission: put the files in place, add rows to `TAKES` and `PAGES`, call `pages.warm('name')` on the way there,
   mark the lines `recorded` in `tools/scripts/missions/` and run `tools/scripts/voice_script.py`.
 - Known: the night's fireflies show as flat squares when one drifts close to the lens (older fault).

@@ -274,7 +274,7 @@ const server=http.createServer((req,res)=>{
     }
     // The quiet morning before Ralena speaks (055zzzzk): eight silent seconds, then the card and "Go in.".
     if(await ev('!!HH.lisunaMorning?.on')){
-      await page.waitForFunction(()=>/Go in/.test(document.querySelector('#lisunaNight [aria-current=true]')?.textContent||''),null,{timeout:90000});
+      await page.waitForFunction(()=>/Go in/.test(document.querySelector('#lisunaNight [aria-current=true]')?.textContent||''),null,{timeout:90000}).catch(async e=>{console.log('on screen',await page.evaluate(()=>[...document.querySelectorAll('#lisunaNight h2,#lisunaNight p,#lisunaNight nav button,#lisunaNight footer')].map(x=>x.textContent.slice(0,80))),await ev('JSON.stringify([HH.islandNight.trace()?.stop,HH.lisunaMorning.debug()])'));throw e});
       console.log('morning',await ev('JSON.stringify(HH.lisunaMorning.debug())'));
       await shot('days-quiet-card');await step(/Go in/);
       await page.waitForFunction(()=>/third morning/i.test(document.querySelector('#lisunaNight h2')?.textContent||''),null,{timeout:30000});
