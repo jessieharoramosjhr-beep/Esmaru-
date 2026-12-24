@@ -113,9 +113,16 @@ corrected in place in the Bible and the Reference Art Brief. The Mainland People
 close-up sheet of hide and rush (docs/concepts/keilan/). Start there before touching a garment. Jessie likes the clothing as it is
 in the game now; the sheets show what the plan was.
 
+24 December update: four ways off the beach (Jessie: "you should also be able to swim, run, and climb"). The Game Bible, the
+Gameplay and Controller brief and the Development Notes open with a page on it (tools/briefs/update-2026-12-24-landing.json,
+applied with tools/briefs/lead_page.py). The others are untouched, as nothing in them changed.
+
 24 December update: the Keilan houses and the common. The Bible, Reference Art, Gameplay and Controller, Development Notes and
 Playtest Screenshots open with it (dry stone walls, roofs at 5.5 m, no settlers' things before the ships, firelight stopped by walls;
 tools/briefs/update-2026-12-24b.json, pictures in qa/homes).
 
 24 December update: wounds, blood and the dead, in the game. The Reference Art brief and the Bible open with it
 (tools/briefs/update-2026-12-24c.json; research in docs/WOUNDS.md, pictures in qa/wounds).
+
+24 December update: Ralena's memory, the blood in it and the man who rows away. The Bible and the Development Notes open with it
+(tools/briefs/update-2026-12-24d.json; docs/plans/RALENA-FLASHBACK.md, pictures in qa/avela).

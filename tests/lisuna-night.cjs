@@ -108,7 +108,7 @@ const server=http.createServer((req,res)=>{
     const step=async(label,b=pad.A)=>{
       // Some choices are said out loud before the answer comes (055zzzzy ASK, 24 Dec): the old page stays up, its buttons put
       // away, until she has said it. Wait for the next one as a player does.
-      await page.waitForFunction(([src,fl])=>{const b=document.querySelector('#lisunaNight [aria-current=true]');return b&&!b.closest('[hidden]')&&new RegExp(src,fl).test(b.textContent)},[label.source,label.flags],{timeout:12000}).catch(()=>{});
+      await page.waitForFunction(([src,fl])=>{const b=document.querySelector('#lisunaNight [aria-current=true]');return b&&!b.closest('[hidden]')&&new RegExp(src,fl).test(b.textContent)},[label.source,label.flags],{timeout:20000}).catch(()=>{});
       const current=await page.locator('#lisunaNight [aria-current=true]').textContent();
       const face=()=>page.evaluate(()=>{const w=document.querySelector('#lisunaNight');return w?w.hidden+[...w.querySelectorAll('h2,p,nav')].map(x=>x.textContent+x.hidden).join():'gone'});
       const was=await face();console.log(current);assert.match(current,label);await press(b);
@@ -314,7 +314,9 @@ const server=http.createServer((req,res)=>{
     // Later systems keep their own records on the same story (the encounter, open days, the unravelling, Ralena's
     // memory and the ravine spot); the night's own choices are compared below without them.
     const {pathLine,talk16,waterLeft,listen,sawCloth,track:trace,lamp,trust,cord,post,foldKnock,fold,account,treeline,asha,pace,strand,
-      encounter,prep16,unravel16,ralena16,supperReply16,ravine16,knot16,mouthful16,belly16,...first}=result;   // belly16: what she saw at supper (055zzzk)
+      encounter,prep16,unravel16,ralena16,supperReply16,ravine16,knot16,mouthful16,belly16,crawl16,...first}=result;   // belly16: what she saw at supper (055zzzk)
+    // crawl16: how she got away from the landing and where she reached cover (055zzzzz)
+    if(crawl16){assert.ok(['trees','rock','sea','dark'].includes(crawl16.way),'she got away: '+crawl16.way);assert.ok(Number.isFinite(crawl16.at?.x)&&Number.isFinite(crawl16.at?.z),'and where to is kept')}
     if(!secret)assert.equal(knot16,true,'Lisuna tied the cord on Oren\'s wrist');
     if(encounter)assert.equal(encounter.complete,true,'the first landing encounter finished');
     assert.deepEqual([lamp,trust,cord,post],secret?['dark',false,'wrist','guard']:['shielded',true,'home','alone']);

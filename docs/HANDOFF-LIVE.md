@@ -4,6 +4,67 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Avela's death in Ralena's memory, 24 Dec: BUILT
+
+- Jessie, 24 Dec: "make sure that in the scene that Avela dies that you can see the blood mechanics shown"; "You should be able to see the man who
+  killed avela rowing away as the pale ones come". Record: `docs/plans/RALENA-FLASHBACK.md` ("The blood", "He rows away"), research in `docs/WOUNDS.md`.
+- **Blood:** `055zzzzzj-avela.js` (AVELA16) opens one real wound at 3.98 s; the shared blood modules do the rest on the scene's own clock
+  (`BLEED16.given`, `HH.wounds16.mem`). Nothing of it is saved or left.
+- **The man who rows away:** in `055zzzl-ralena-memory.js`: `berth()` finds water deep enough beside the strand, `lane()` is his way, `boat(t)` draws the
+  boat, oars and lantern from the clock alone, pose `oars16`. Read it as `m.skiff`. If no water is deep enough he walks on along the shore as before.
+- **Two shots added:** 'sand' (9.5 to 11.55 s) and 'oars' (26.9 to 29.4 s). The strand is now chosen so that she can see him lying there.
+- **Fixed for the whole game on the way:**
+  - The night and dawn mist (014, VX84) was measured to the sea floor: the bed's hills showed as pale shapes through black water, and the last of the sea was
+    a hard black band. It is measured to the water now and thins into the low sky. Only seen where the finishing pass runs (not on phones, and not when the
+    game has turned it off to keep its speed: set `DR.level=0` before you judge a picture).
+  - Cloth on anyone lying on a slope rests on the ground you see (032), not on the hidden blocks.
+  - A drop meeting gently rising ground no longer counts as hitting a wall, which drew straight red lines (055zzzzzh, 055zzzzzi).
+  - Face down on a wound, blood goes into the ground and does not spray (055zzzzzh).
+- **Tests:** `tests/avela.cjs` (new; pictures `qa/avela/`), `tests/ralena-memory.cjs` (boat checks added).
+- **Tests run on main plus this piece, 24 Dec:** `avela` all 24 checks pass, `ralena-memory` 8 of 8, `lisuna-cinema-play` passes, `story` and `dragon-tree` pass,
+  `eagle-eye` passes on the fixed island (`SEED=905357006`). `wounds` passed on the build before the merge and was running again when this was pushed.
+  - `smooth-frame`: one check reads nothing ("phones redraw the sun shadow lazily", NaN). It does the same on untouched main.
+  - `eagle-eye` failed twice on random islands: there was no canoe landing, and First Light left the player in the village with the notebook open
+    (most likely `choose()` in 052 found no landing place; not proven). The landing code is not part of this piece. A new player can meet it. **Not fixed.**
+- No phone and no real graphics card was tried. The pictures were judged with the finishing pass kept on.
+- **Next:** the cliffs' real rock (055zzzzzl), cave mouths, falling leaves, then the light in the sea caves, the way into the time caves, and the approved cuts
+  (random visions, the car chase, coins for people).
+
+## The landing: crawl, run, swim or climb, 24 Dec: BUILT
+- Branch `claude/quirky-shannon-679xsr`, pushed to `main` when done (Jessie's standing go-ahead of 23 Dec). Jessie: "I definitely
+  want it to be where you crawl away but the spawn points of the shore are random so you should also be able to swim, run, and
+  climb (let's pretend the clifs are climbable, I mean they are but not intentionally)".
+- `055zzzzz` starts on her belly as before; B / C gets her up, the sea takes her swimming, A at a rock face climbs. Seen like that
+  it is a chase with a way out. How it plays, the numbers, the research and its gaps: `docs/LANDING-CRAWL.md`, "Four ways off the
+  beach".
+- New module `055zzzzz4-cliff-climb.js` (CLIFF16), on for this scene only. Turning it on for the whole island is Jessie's call.
+- `055zzzb` `travel(..., from)`: a start well off the path home now gets a path to it instead of being put back on the beach.
+- `023` takes an optional `o.roll16` (the forearms turned over); `055zzzzw` sets it from a pose's `roll`.
+- Two faults in the shared water code, fixed for the player everywhere, not only in this scene:
+  - `001` `moveBody` switched from the drawn slope to the blocks under it as soon as the feet were half a metre deep. Wading in
+    threw her back about 0.8 m, over and over, and swimming back in stopped dead half a metre off the sand. The player now keeps
+    the drawn slope in the water; animals and other people are unchanged.
+  - `038` counted a swimmer's head as under water while it was in the same block as the surface, so she used up her breath
+    floating with her face out. It now asks the water's own surface. It also asks the drawn slope how deep it is, so feet on a
+    steep bank are standing.
+- She slides past what only catches her shoulder (`slip()` in `055zzzzz`), and past 26 m the dark hides her from both men. Both
+  came out of runs that got stuck on open beach (islands 905357006 and 114137314).
+- Found on the way, NOT changed for the open world: `carrySpeed78()` under 1 stops any sprint (001, 043), and `055zzj` multiplies it
+  by the body's own speed, so a founder who is a little thin (.97) or fat (.96) can never sprint, although running is meant to
+  be how he loses weight. The landing scene works round it for her.
+- Gil (`gilWalk`, `pursue`, `open` in `055zzzzz`): he used to step down a ledge on his way to a sound and then stand beside her for
+  ever (island 606549722), and in a chase he never moved at all (`turnT` was undefined, so his place became NaN). He now steers round
+  things, only goes down what he can step up again, keeps a short trail and walks back along it. `trace()` shows `gil` and `gilTrail`.
+- Being noticed fades slowly while she crawls from 12 m off. It used to stand still, so far down a beach the dark never hid her.
+- The trees she is making for are always on dry land now: on some islands the point fell in the sea (`geometry()` in `055zzzzz`).
+- Tests: `tests/landing-ways.cjs` (run, swim, climb, limits; TRACE=1 prints each step), `tests/landing-crawl.cjs` (B now gets her up),
+  `tests/night-eyes.cjs`, `tests/lisuna-night.cjs` (supper to canoe on seed 398148222). All pass on 24 Dec.
+- Known and older than this work: on some islands Mateo's first fight with the Pale is laid across a gully and he never attacks
+  (`ISLAND_SEED=847347741 node tests/first-encounter.cjs` stops at "Expected grapple", on the build before this one too). Next:
+  `055zzzg-first-encounter.js` and `055zzt-place-first.js` should ask for level drawn ground between the approach, the middle and the Pale.
+- Known: while she climbs in first person her hands are out of view (`qa/landing-ways/climb-1-hands.png`), and the drops she throws up
+  swimming are too white at night.
+
 ## The Hungry Men: the mechanics, 24 Dec: BUILT. The mission: NOT BUILT
 
 - Branch `claude/epic-ritchie-1iyrqa`. Jessie, 24 Dec: "Also work on that Shepards pole and any gameplay necessary for

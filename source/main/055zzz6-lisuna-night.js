@@ -289,7 +289,7 @@ HH.firstNight=(()=>{
     }
     function decide(listen){
       const detail=listen;
-      scene('The way home','Lisuna',detail?'“They’re moving the boat. I can show the others where.”':story.noise?'“They heard me on the stones. If I stay, they’ll find the path.”':'“I can get home ahead of them. If I go now.”','guard',[
+      scene('The way home','Lisuna',detail?'“They’re moving the boat. I can show the others where.”':story.crawl16?.seen?'“They saw me run. Now they know somebody lives here.”':story.noise?'“They heard me on the stones. If I stay, they’ll find the path.”':'“I can get home ahead of them. If I go now.”','guard',[
         ['Warn the households.',()=>end(detail?'boat':'ship')],
         ['Keep the trail secret. Go home alone.',()=>end('silent')]
       ]);
@@ -329,7 +329,8 @@ HH.firstNight=(()=>{
     function hearth(){
       const line=story.warning==='silent'?(story.told?'I tell Mother I lost the trail. I say nothing about the ship.':'“It was only a branch, Mother.”\n\nI wash the sand from between my toes before she can see it.'):story.warning==='boat'?'I draw the second landing in the ash. Mother sends runners to the spring.':'I tell them about the ship. The first shutters close before I finish.';
       const memory=story.lost?'I keep looking at the door.':story.offered?'Mother turns the piece of bread over. She knows those little half-moons in the crust.':story.knocked?'I tap twice on the table. Mother puts down the bowl.':'I nearly say her name.';
-      scene('Before dawn','Lisuna',line+'\n\n'+memory,'grief',[
+      const wet=story.crawl16?.wet?'\n\nMy hair is still wet. Mother looks at it, and at me, and says nothing.':'';   // she swam away from the landing (055zzzzz)
+      scene('Before dawn','Lisuna',line+wet+'\n\n'+memory,'grief',[
         ['Sit beside Mother.',()=>{
           scene('The missing','Ralena',story.lamp==='dark'?'“I saw the light go out. For a moment I thought I’d have to add your name.”':'“You turned the lamp inland. Who are you keeping it for?”','grief',[
             ['Tell her about Aulinai.',()=>confide(true)],

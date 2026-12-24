@@ -66,8 +66,12 @@ function moveBody(e,dx,dy,dz,hw,h){
   const n=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy),Math.abs(dz))/.2));
   const sx=dx/n,sy=dy/n,sz=dz/n,wasGround=e.onGround;
   const surface=typeof natCol==='function'?terrainSupport111(e.x,e.z,hw):null;
-  const terrain=surface!==null&&!e.flying&&!e.fly72&&!e.inWater&&!(typeof IN!=='undefined'&&IN.on)&&
-    e.y>=Math.min(surface,(terrainPatch111(Math.floor(e.x),Math.floor(e.z))?.gy??surface)+1)-.3;
+  // The player keeps the drawn slope in the water too (24 Dec). It used to switch to the blocks under it: walking down a beach
+  // threw them back to a block's edge each time the feet went half a metre under, and a swimmer stopped dead off the sand.
+  const terrain=surface!==null&&!e.flying&&!e.fly72&&!(typeof IN!=='undefined'&&IN.on)&&
+    e.y>=Math.min(surface,(terrainPatch111(Math.floor(e.x),Math.floor(e.z))?.gy??surface)+1)-.3&&
+    (!e.inWater||e===P&&!bodyBlocked111(e.x,e.y,e.z,hw,h,true));
+  const wet=terrain&&e.inWater;
   e.hitX=e.hitZ=false;e.onGround=false;
   const rawFloor=typeof terrainHeights!=='undefined'?terrainHeights[Math.floor(e.x)+Math.floor(e.z)*SX]+1:null;
   if(terrain&&wasGround&&dy<=0&&(Math.abs(surface-e.y)<.05||Math.abs(rawFloor-e.y)<.01)&&Math.abs(surface-e.y)<1.6&&!bodyBlocked111(e.x,surface+WALK111.skin,e.z,hw,h,true)){
@@ -82,6 +86,9 @@ function moveBody(e,dx,dy,dz,hw,h){
         const top=terrainSupport111(e.x,e.z,hw),limit=.002+Math.abs(d)*WALK111.slope;
         if(top!==null&&Math.abs(top-y0)<=limit)e.y=top+WALK111.skin;
         else if(top===null||top<e.y-.001)e.onGround=false;
+      }else if(wet){   // swimming in over rising sand: the feet touch, and it lifts the body
+        const top=terrainSupport111(e.x,e.z,hw);
+        if(top!==null&&top>y0&&top-y0<=.002+Math.abs(d)*WALK111.slope)e.y=top+WALK111.skin;
       }
       if(bodyBlocked111(e.x,e.y,e.z,hw,h,terrain)){
         e.y=y0;

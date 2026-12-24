@@ -19,7 +19,7 @@
 | [docs/CLOTHING.md](../../CLOTHING.md) | 16726 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
 | [docs/CONTROLLER.md](../../CONTROLLER.md) | 11640 |
-| [docs/COOKING.md](../../COOKING.md) | 8667 |
+| [docs/COOKING.md](../../COOKING.md) | 9348 |
 | [docs/CRAFTING.md](../../CRAFTING.md) | 15764 |
 | [docs/DEV-TOOLS.md](../../DEV-TOOLS.md) | 4591 |
 | [docs/EAT16-VOICE-LINES.md](../../EAT16-VOICE-LINES.md) | 8380 |
@@ -27,7 +27,7 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 93536 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 100847 |
 | [docs/HANDS.md](../../HANDS.md) | 4701 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
@@ -36,7 +36,7 @@
 | [docs/KEILAN-CHECKER.md](../../KEILAN-CHECKER.md) | 7750 |
 | [docs/KEILAN-DICTIONARY.md](../../KEILAN-DICTIONARY.md) | 22044 |
 | [docs/KILL-MEMORY.md](../../KILL-MEMORY.md) | 9614 |
-| [docs/LANDING-CRAWL.md](../../LANDING-CRAWL.md) | 23629 |
+| [docs/LANDING-CRAWL.md](../../LANDING-CRAWL.md) | 32661 |
 | [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 4481 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
 | [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 25674 |
@@ -52,7 +52,7 @@
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |
-| [docs/PALE-BITE.md](../../PALE-BITE.md) | 16203 |
+| [docs/PALE-BITE.md](../../PALE-BITE.md) | 16585 |
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 7788 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 9680 |
@@ -74,5 +74,5 @@
 | [docs/WHISTLE-HEARD.md](../../WHISTLE-HEARD.md) | 4120 |
 | [docs/WORLD-SERVICES-AND-SAVES.md](../../WORLD-SERVICES-AND-SAVES.md) | 3220 |
 | [docs/WORN-PATHS.md](../../WORN-PATHS.md) | 11643 |
-| [docs/WOUNDS.md](../../WOUNDS.md) | 11174 |
+| [docs/WOUNDS.md](../../WOUNDS.md) | 13862 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |

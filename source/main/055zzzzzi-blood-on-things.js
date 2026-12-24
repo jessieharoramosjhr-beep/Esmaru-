@@ -79,7 +79,7 @@ vec3 b16on(vec3 c,vec3 w){float D=0.,G=0.;for(int i=0;i<${NU};i++){if(float(i)>=
     for (let i = 0; i < n; i++) { const o = i * 8, dx = x - SX_[o], dz = z - SX_[o + 2];
       if (SX_[o + 7] > 1.5) { const R = SX_[o + 4], d2 = dx * dx + dz * dz; if (d2 < R * R && y > SX_[o + 1] - .3 && y < SX_[o + 1] + SX_[o + 5]) { const qx = px - SX_[o], qz = pz - SX_[o + 2], l = Math.hypot(qx, qz) || 1; trunk(SX_[o], SX_[o + 2], R, y, qx / l, qz / l, V); return true; } }
       else { const c = Math.cos(SX_[o + 3]), s = Math.sin(SX_[o + 3]), lx = (c * dx - s * dz) / SX_[o + 4], lz = (s * dx + c * dz) / SX_[o + 6], ly = (y - SX_[o + 1]) / SX_[o + 5]; if (lx * lx + ly * ly + lz * lz < 1) { let ax = lx / SX_[o + 4], ay = ly / SX_[o + 5], az = lz / SX_[o + 6]; const wx = c * ax + s * az, wz = -s * ax + c * az, l = Math.hypot(wx, ay, wz) || 1; M.hits++; add(x, y, z, wx / l, ay / l, wz / l, 3, V, .22); return true; } } }
-    const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z); try { if (!solidAt(X, Y, Z)) return false; } catch (_) { return false; }
+    const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z); try { if (!solidAt(X, Y, Z) || B.over(x, y, z, px, pz)) return false; } catch (_) { return false; }
     for (const c of treeCanopies) if (Math.abs(c.x - X - .5) < .9 && Math.abs(c.z - Z - .5) < .9) { const qx = px - c.x, qz = pz - c.z, l = Math.hypot(qx, qz) || 1; trunk(c.x, c.z, .42, y, qx / l, qz / l, V); return true; }
     const ax = Math.floor(px) !== X, az = Math.floor(pz) !== Z; if (!ax && !az) return false; let nx = 0, nz = 0; if (ax && (!az || Math.abs(x - px) >= Math.abs(z - pz))) nx = x > px ? -1 : 1; else nz = z > pz ? -1 : 1;
     let k = 3; try { if (STEP.wood.has(get(X, Y, Z))) k = 4; } catch (_) {} M.hits++; add(nx ? (nx < 0 ? X : X + 1) : x, y, nz ? (nz < 0 ? Z : Z + 1) : z, nx, 0, nz, k, V, .5); return true;
@@ -87,6 +87,9 @@ vec3 b16on(vec3 c,vec3 w){float D=0.,G=0.;for(int i=0;i<${NU};i++){if(float(i)>=
 
   /* a bank or a cliff too steep for a stain to lie flat on: it sticks there and runs down. q: the way down, q[2] how steep */
   B.bank = function (x, y, z, q, k, V) { if (!M.on || !q || q[2] < .8) return false; const l = Math.hypot(q[0], q[1], 1) || 1; M.hits++; add(x, y, z, q[0] / l, 1 / l, q[1] / l, k, V, .22); return true; };
+
+  /* a memory ends: what bled in it goes with it, from the stones and the trees too */
+  { const old = B.forget; B.forget = function () { old.apply(this, arguments); for (let i = LIST.length - 1; i >= 0; i--) if (LIST[i].m16) { LIST.splice(i, 1); ver++; } M.n = LIST.length; }; }
 
   /* ---------- to the card: the nearest eight, when something changed ---------- */
   const A = new Float32Array(NU * 4), BB = new Float32Array(NU * 4), C = new Float32Array(NU * 4), pick = new Int16Array(NU), pd = new Float32Array(NU); let nu = 0, stamp = 1, sent = -1, at = 0, lastR = 0, lx = 0, lz = 0;
@@ -108,8 +111,8 @@ vec3 b16on(vec3 c,vec3 w){float D=0.,G=0.;for(int i=0;i<${NU};i++){if(float(i)>=
   let slow = 0, lastRain = 0;
   HH.on('render:before', function () { const t = performance.now(); if (t - slow < 1100 || !LIST.length) return; slow = t; const r = B.rain, d = Math.max(0, r - lastRain); lastRain = r; const nw = now16(); for (let i = LIST.length - 1; i >= 0; i--) { const s = LIST[i]; if (d) { s.w += d / (s.k === 3 ? 9 : s.k === 4 ? 14 : 3); ver++; } if (nw - s.t > LIFE[s.k] || nw - s.t < -.5 || s.w > 1.2) { LIST.splice(i, 1); ver++; } } M.n = LIST.length; }, { id: 'claudeA/things16:days', owner: 'claudeA', order: 7 });
   const reset = () => { LIST.length = 0; M.n = 0; nu = 0; ver++; stamp++; lastRain = 0; };
-  HH.on('extSave:filter', d => { try { if (LIST.length) d.thing16 = LIST.map(s => [+s.x.toFixed(2), +s.y.toFixed(2), +s.z.toFixed(2), +s.nx.toFixed(2), +s.ny.toFixed(2), +s.nz.toFixed(2), s.k, Math.round(s.V), +s.dep.toFixed(2), +s.r.toFixed(2), +s.t.toFixed(3), +s.w.toFixed(2), s.sd]); } catch (_) {} return d; }, { id: 'claudeA/things16:save', owner: 'claudeA', order: 180345 });
-  HH.on('extLoad:filter', (q, d) => { try { reset(); for (const a of d && d.thing16 || []) if (LIST.length < MAX) LIST.push({ x: a[0], y: a[1], z: a[2], nx: a[3], ny: a[4], nz: a[5], k: a[6], V: a[7], dep: a[8], r: a[9], t: a[10], w: a[11], sd: a[12], in: 0 }); M.n = LIST.length; ver++; } catch (_) {} return q; }, { id: 'claudeA/things16:load', owner: 'claudeA', order: 180345 });
+  HH.on('extSave:filter', d => { try { if (LIST.length) d.thing16 = LIST.filter(s => !s.m16).map(s => [+s.x.toFixed(2), +s.y.toFixed(2), +s.z.toFixed(2), +s.nx.toFixed(2), +s.ny.toFixed(2), +s.nz.toFixed(2), s.k, Math.round(s.V), +s.dep.toFixed(2), +s.r.toFixed(2), +s.t.toFixed(3), +s.w.toFixed(2), s.sd]); } catch (_) {} return d; }, { id: 'claudeA/things16:save', owner: 'claudeA', order: 180345 });
+  HH.on('extLoad:filter', (q, d) => { try { reset(); for (const a of d && d.thing16 || []) if (LIST.length < MAX) LIST.push({ x: a[0], y: a[1], z: a[2], nx: a[3], ny: a[4], nz: a[5], k: a[6], V: a[7], dep: a[8], r: a[9], t: a[10], w: a[11], sd: a[12], in: 0 , m16: HH.wounds16.mem.size ? 1 : 0}); M.n = LIST.length; ver++; } catch (_) {} return q; }, { id: 'claudeA/things16:load', owner: 'claudeA', order: 180345 });
   HH.on('startGame:before', reset, { id: 'claudeA/things16:reset', owner: 'claudeA', order: 180345 });
   return { state: M, list: LIST, add, teach, touch: () => { ver++; at = 0; }, solids: () => Array.from(SX_.subarray(0, Math.max(ns, M.solids) * 8)) };
 })();
