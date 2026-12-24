@@ -216,8 +216,10 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - **Fixed, 24 Dec, late:** on some islands the ravine fight (Lisuna's ambush, Mateo and the Pale) was laid along a strip a stride wide on a steep bank. She slid
   off it on her way in and nothing she pressed reached him. `locate()` in `055zzzg` now also wants level ground 1.1 m to each side of the line
   (a finer search if the first finds none; the old rule only as the last resort). Checked with `ISLAND_SEED=847347741 node tests/first-encounter.cjs`.
-- Known: while she climbs in first person her hands are out of view (`qa/landing-ways/climb-1-hands.png`), and the drops she throws up
-  swimming are too white at night.
+- **Fixed, 24 Dec, near midnight:** by moonlight Lisuna's brown skin came out grey-pink, or blue in the ravine. The game's night colour step takes a third of the colour out of
+  dark things and tints the rest blue. `lsOut()` and `lsSkin()` in `055zzz7a` now give brown skin more of its own colour by night, less by a fire. The Pale (Aulinai) keep theirs.
+- Known: while she climbs in first person her hands are out of view (`qa/landing-ways/climb-1-hands.png`). A lower lens (.22 m) and palms turned to the rock bring them in, but then the
+  forearm wrings at the elbow and the arms look wrong (Jessie, 24 Dec: "disgusting"). Being fixed: the turn has to be spread along the forearm. Drops thrown up swimming are too white at night.
 
 ## The Hungry Men: the mechanics, 24 Dec: BUILT. The mission: NOT BUILT
 

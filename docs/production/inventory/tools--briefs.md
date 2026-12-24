@@ -35,6 +35,7 @@
 | [tools/briefs/update-2026-12-24-landing.json](../../../tools/briefs/update-2026-12-24-landing.json) | 3594 |
 | [tools/briefs/update-2026-12-24-leads.json](../../../tools/briefs/update-2026-12-24-leads.json) | 2723 |
 | [tools/briefs/update-2026-12-24-new-faces.json](../../../tools/briefs/update-2026-12-24-new-faces.json) | 4618 |
+| [tools/briefs/update-2026-12-24-nightskin.json](../../../tools/briefs/update-2026-12-24-nightskin.json) | 2333 |
 | [tools/briefs/update-2026-12-24-photorealism.json](../../../tools/briefs/update-2026-12-24-photorealism.json) | 7164 |
 | [tools/briefs/update-2026-12-24-plants.json](../../../tools/briefs/update-2026-12-24-plants.json) | 10960 |
 | [tools/briefs/update-2026-12-24-ralena-braid.json](../../../tools/briefs/update-2026-12-24-ralena-braid.json) | 2213 |

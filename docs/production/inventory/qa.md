@@ -198,11 +198,11 @@
 | [qa/landing-crawl/6-caught.png](../../../qa/landing-crawl/6-caught.png) | 457951 |
 | [qa/landing-crawl/7-trees.png](../../../qa/landing-crawl/7-trees.png) | 631300 |
 | [qa/landing-crawl/8-way-home.png](../../../qa/landing-crawl/8-way-home.png) | 783611 |
-| [qa/landing-ways/climb-1-hands.png](../../../qa/landing-ways/climb-1-hands.png) | 649656 |
-| [qa/landing-ways/climb-1b-side.png](../../../qa/landing-ways/climb-1b-side.png) | 655366 |
-| [qa/landing-ways/climb-2-top.png](../../../qa/landing-ways/climb-2-top.png) | 496887 |
-| [qa/landing-ways/limits-1-fell.png](../../../qa/landing-ways/limits-1-fell.png) | 301379 |
-| [qa/landing-ways/limits-2-taken.png](../../../qa/landing-ways/limits-2-taken.png) | 459802 |
+| [qa/landing-ways/climb-1-hands.png](../../../qa/landing-ways/climb-1-hands.png) | 535687 |
+| [qa/landing-ways/climb-1b-side.png](../../../qa/landing-ways/climb-1b-side.png) | 654761 |
+| [qa/landing-ways/climb-2-top.png](../../../qa/landing-ways/climb-2-top.png) | 696443 |
+| [qa/landing-ways/limits-1-fell.png](../../../qa/landing-ways/limits-1-fell.png) | 364392 |
+| [qa/landing-ways/limits-2-taken.png](../../../qa/landing-ways/limits-2-taken.png) | 531144 |
 | [qa/landing-ways/run-1-belly.png](../../../qa/landing-ways/run-1-belly.png) | 304687 |
 | [qa/landing-ways/run-2-seen.png](../../../qa/landing-ways/run-2-seen.png) | 609292 |
 | [qa/landing-ways/run-3-away.png](../../../qa/landing-ways/run-3-away.png) | 444737 |
@@ -373,7 +373,7 @@
 | [qa/pale-bite/6-the-choice.png](../../../qa/pale-bite/6-the-choice.png) | 943228 |
 | [qa/pale-bodies/1-feral-speaking-whole.png](../../../qa/pale-bodies/1-feral-speaking-whole.png) | 1394741 |
 | [qa/pale-bodies/2-after-nights.png](../../../qa/pale-bodies/2-after-nights.png) | 1362214 |
-| [qa/people-look/lab.jpg](../../../qa/people-look/lab.jpg) | 625439 |
+| [qa/people-look/lab.jpg](../../../qa/people-look/lab.jpg) | 626990 |
 | [qa/people-look/lisuna-hairstyles.jpg](../../../qa/people-look/lisuna-hairstyles.jpg) | 164427 |
 | [qa/people-look/ralena-braid.jpg](../../../qa/people-look/ralena-braid.jpg) | 73064 |
 | [qa/people-look/ralena-young.jpg](../../../qa/people-look/ralena-young.jpg) | 168405 |
