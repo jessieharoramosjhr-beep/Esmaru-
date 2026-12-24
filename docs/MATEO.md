@@ -139,7 +139,7 @@ open questions are listed in §9; nothing there is settled here.
 - **Body:** Jessie's supplied 2K model and hairpiece, normalised to 1.72 m, on the game's pose system
   ([ALVARO-APPEARANCE.md](ALVARO-APPEARANCE.md); CHANGES 1.14.3). It has no facial blendshapes, so face mocap needs a
   new facial rig. `055ztb` keeps his body on old saves.
-- **Clothes:** the supplied medieval outfit is his everyday wear: red doublet, open coat, hose, boots, belt with pouch
+- **Clothes** (rules and pictures: [CLOTHING.md](CLOTHING.md)): the supplied medieval outfit is his everyday wear: red doublet, open coat, hose, boots, belt with pouch
   and dagger. The flat cap is optional. **Look at your reflection** at any water's edge changes clothes (`055zy`).
 - **His body follows his food** (`055zzp-alvaro-body.js`): once a night his mesh takes the shape his eating has given
   it, from starving to the maximum-weight sculpt.

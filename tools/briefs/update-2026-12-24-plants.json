@@ -1,0 +1,105 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   LIVING PLANTS AND THE CALLING",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Living plants, black sand, and where the Pale come home from",
+   "sections": [
+    ["What Jessie asked", "23 December: “Remember the art direction. We are going for realism. These plants literally need to reflect that.” On the caves and the first Pale One: “I just feel like it doesn’t all connect.”"],
+    ["The calling (approved, not built)", "Nuvetan means “those who come home”. They come home from the caves. The cave gives everyone back, but someone who loves you has to call you home: by your true name if you are Keilan, by prayer if you are Castilian. If nobody calls, only the body comes home, and it comes home hungry."],
+    ["Why nobody calls", "Hope. To say a true name is to admit the person is gone, and the people who loved them most can’t stop hoping. Jessie: “I like the idea that some people’s hope is the reason why some people are hungry.”"],
+    ["The first Pale, and Diego’s father", "Six men left on the beach about 1445 run out of water, follow the river to the cave, see a city where everyone speaks Spanish and walk in. Íñigo comes out hungry. Diego’s father walks out now, still in his twenties and himself, because Diego never stopped praying for him."],
+    ["What goes", "The random visions, the car chase and punch, and the coins paid for people. People given to the cave come back to your door, hungry. The scientists stay a shadow: raiders who gave people numbers instead of names, with no lab and nobody explaining."],
+    ["Still open", "Everything marked as a proposal in docs/THE-CALLING.md: the lamp or the name, the child’s true name, Mateo choosing who to tell his, and how each part ends."],
+    ["The plants (built)", "All twelve wild plants, the six crops, grass, flowers and shrubs are drawn again from the plant brief, at five ages, with real leaf shapes, bark, roots and seasons. The plant chapter is corrected in place. The berry bush is a young mocán."],
+    ["The sand (built)", "Every beach is black. Shallow water over it is dark teal."],
+    ["Lisuna is heard (built)", "Cardón, rushes, young palms, wet rock, urchins and falls now hurt her, and she cries out in Keilan. A plant or a fall never ends her chapter."]
+   ],
+   "fixes": [
+    ["Not built yet. The game still draws pale sand in sheltered bays.", "Built on 23 December: the game draws black sand on every beach. The rest of the realism pass follows docs/VILLAGE-REALISM.md, which Jessie approved the same day."],
+    ["and drawn in the game's inked style: every leaf has an ink rim", "Every plant on Ash Vale is a real Canary Island species, drawn for realism from the plant atlas and botanical descriptions (redrawn 23 December; the ink lines are gone). Leaves, needles and bark are painted by code, never taken from photographs. One wind moves trunk, limb, spray and leaf, each a little later than the last, and the shadows on the ground move with them. Walkers push rush, bracken, tabaiba and heath aside. Leaves let the sun through, laurel and palm catch a soft gloss, and every tree stands on roots that run into the soil."],
+    [" (inked lines on the trunk)", "", "part"],
+    [", each with an ink rim and a pale midrib; black berries.", " with a pale midrib and a paler underside; black berries, and light new leaves in spring.", "part"],
+    [" (inked strip lines)", "", "part"],
+    ["stiff blue-green swords with ink rims, a skirt", "stiff blue-green swords, a skirt", "part"],
+    ["old leaf bases (two families of inked spirals)", "old leaf bases", "part"],
+    ["bark with spiral ink lines and silver dead wood", "bark and silver dead wood", "part"],
+    ["Brown ridges with inked edges and paired dark spines", "Ridges set with paired pale-brown spines", "part"],
+    ["In game: walk into it and the spines scratch you (1 health, at most every 30 seconds).", "In game: walk into it and the spines scratch you, then the milk burns. A grown clump stops you like a wall. Lisuna cries out (23 December).", "part"],
+    [", with an inked stem down every frond", "", "part"],
+    ["Staked vines with broad inked leaves and purple grape clusters", "Staked vines with broad leaves and purple grape clusters, bare canes in winter", "part"],
+    ["Every surface is animated and inked: sand ripples", "Every surface is drawn for realism: sand ripples", "part"]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Living plants and black sand",
+   "sections": [
+    ["Direction", "Jessie, 23 December: “These plants literally need to reflect that. Make them look as realistic as you can.” The plant atlas (docs/reference) sets shape, colour and movement. Its photographs are never used as textures."],
+    ["Built: every plant", "Real leaf outlines, bark with plates, fibres or leaf scars, five ages, seasons, roots that meet the soil. Fig and vine are bare in winter, almond flowers on bare wood, tabaiba drops its leaves in summer, bracken goes russet, pine and laurel put out pale spring growth.", "qa/plants/village-noon.jpg"],
+    ["Built: ground", "Drier grass with volcanic soil showing through, dark packed-earth paths with basalt chips, nothing growing on trodden ground.", "qa/plants/dragon-trees.jpg"],
+    ["Built: black sand", "Coarse and charcoal when dry, near black and glossy when wet, dark teal shallows."],
+    ["Still to do", "House stones and cliffs, roofs lowered to about 5.5 m, house shadows and firelight stopped by walls, the settlers’ crates and barrel out of the common before any ship arrives, the old tree’s fluted trunk."]
+   ],
+   "fixes": [
+    ["Not built yet. The game still draws pale sand in sheltered bays.", "Built on 23 December: the game draws black sand on every beach."],
+    [" (inked lines on the trunk)", "", "part"],
+    [", each with an ink rim and a pale midrib; black berries.", " with a pale midrib and a paler underside; black berries, and light new leaves in spring.", "part"],
+    [" (inked strip lines)", "", "part"],
+    ["stiff blue-green swords with ink rims, a skirt", "stiff blue-green swords, a skirt", "part"],
+    ["old leaf bases (two families of inked spirals)", "old leaf bases", "part"],
+    ["bark with spiral ink lines and silver dead wood", "bark and silver dead wood", "part"],
+    ["Brown ridges with inked edges and paired dark spines", "Ridges set with paired pale-brown spines", "part"],
+    [", with an inked stem down every frond", "", "part"]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Plants that hurt, and Lisuna is heard",
+   "sections": [
+    ["What Jessie asked", "23 December: “make sure that like [Lisuna]’s voice lines are wired to when she gets hurt on the plants, because I feel like I never hear her like make any noise whenever she like scrapes herself.”"],
+    ["Why she was silent", "Spines, scratches and falls ran only in the founder’s loop, which doesn’t run in her act. She now has the same rules and her own recordings."],
+    ["What hurts", "Cardón: a cry, then the milk burns for about twenty seconds. Rushes and young palms: a wince and slower steps, and a groan if she keeps wading in them. Tajinaste: an itch. Wet rock and sea urchins: a scrape, a limp. Falls: by height."],
+    ["Limits", "Her health stops at 30, so a plant or a drop never ends the chapter. At least 4.5 seconds between cries, never the same clip twice running. She stays silent in the crawl from the landing."],
+    ["On the pad", "One short pulse with each hurt. Reduce Motion turns off the flinch. A grown cardón stops her like a wall."],
+    ["Her own eyes", "A bush no longer vanishes when she steps into it. The follow camera still hides one it is inside."]
+   ]
+  },
+  "Esmaru-v1.10-Language-Brief.pdf": {
+   "title": "Two new lines, and the word for the Pale",
+   "sections": [
+    ["Mother, when Lisuna comes home scratched", "Tithul, kivo. Vosa si kehelsa. “Sit, child. There’s blood on your skin.” The sentence checker passes it. Not recorded."],
+    ["Ivo, at the pools", "Kesumi. The word for a sea urchin and for spines left in you. Not recorded."],
+    ["In use now", "Her takes hurt_plant (“Nehus…”), hurt_stab (“Nesh!”), hurt_minor, hurt_repeated, pain_persistent and hurt_severe play when plants, rocks and falls hurt her."],
+    ["Nuvetan", "“Those who come home” now has a place they come home from: the caves. To say someone’s true name is to call them home, and to admit they are gone. See docs/THE-CALLING.md. No new words were made for it."]
+   ]
+  },
+  "Esmaru-v1.10-Music-Brief.pdf": {
+   "title": "Lisuna is heard, and what the calling will need",
+   "sections": [
+    ["Built", "Her recorded cries play when plants, rocks and falls hurt her, with a dry scratch or skin on rock under them. No music changes."],
+    ["For later, a proposal", "If a true name is spoken aloud in a scene, take everything else away: no score, no wind, only the voice. Jessie has approved the rule (docs/THE-CALLING.md) but not this treatment."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Living plants, black sand and the hurt module",
+   "sections": [
+    ["New modules", "055zzzzz real surfaces, 055zzzzz1 stone skins, 055zzzzz2 living sea, 055zzzzz3 leaf atlas, 055zzzzz4 living plants, 055zzzzz5 leaf light, 055zzzzz6 Lisuna hurt. Rows in source/main/INDEX.md."],
+    ["How the plants are made", "One 2048 × 1024 sheet of leaves and one of bark, painted by code when the game loads. Shapes are grown from the branch ends back to the trunk. Near trees are 1,500 to 9,000 triangles where the old ones were 14,000 to 30,000. If a sheet fails, the old plants come back."],
+    ["Faults fixed on the way", "Trees stood about a metre too low. The shadow map was overwritten by window and face textures. A felled tree turned into a brown lump. Plants vanished when Lisuna’s eyes were inside them."],
+    ["Tests", "tests/lisuna-hurt.cjs plays the hurts on the virtual pad. docs/HANDOFF-LIVE.md lists what passed and what has not been run."],
+    ["Not tested", "Speed on a real phone."]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Living plants and black sand",
+   "images": [
+    ["qa/plants/village-noon.jpg", "The edge of the village at noon."],
+    ["qa/plants/dragon-trees.jpg", "Palms with their dates, dragon trees and laurels."],
+    ["qa/lisuna-hurt/cardon-flinch.png", "Lisuna against the cardón, crying out."],
+    ["qa/lisuna-hurt/young-palm.png", "A young palm’s low spines."],
+    ["qa/plants/black-beach.jpg", "Black sand on the south beach."],
+    ["qa/plants/berry-bush.jpg", "The berry bush, drawn as a young mocán."]
+   ]
+  }
+ }
+}

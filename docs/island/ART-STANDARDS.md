@@ -16,18 +16,18 @@ Each step of the expansion has to meet these before it ships. Where the game alr
 ## Palette (from the brief's swatches; it says they are suggestions, not sampled from photos)
 | Material | Hex | In the game now |
 |---|---|---|
-| Wet sand | #242321 | Only in the tide/flood code (`055j`, about #403c37). No darker wet strip along the swash yet: **to add** |
-| Dry sand | #49443c | Sand tile base #48443f (`000:308`): **meets** |
+| Wet sand | #242321 | Since 23 Dec 2026 (`038`): sand the last wave reached is dark and glossy, and a damp strip runs up to the last high water |
+| Dry sand | #49443c (73, 68, 60) | Measured on screen at noon, 23 Dec 2026: (75, 73, 62) and (71, 68, 58): **meets** |
 | Basalt | #383a39 | Island basalt #42403e (`011` IC81.basalt): close |
 | Oxidized rock | #75624c | Ochre weathering: **to add** on cliff faces and barranco walls |
 | Scrub | #687447 | To compare on screen |
-| Shallows | #235a67 | To compare on screen |
+| Shallows | #235a67 | Dark teal over the black bed since 23 Dec 2026 (055zzzzz2-living-sea) |
 
 ## Texture rules
 - Sand: fine granular noise; the wet strip darker and smoother than dry sand.
 - Swash zone: rounded, smooth cobbles.
 - Basalt: vesicular (pitted), with ochre weathering.
-- Surf foam: irregular and pale, never an unbroken white outline. The current shader draws foam as a band wherever the shore is close (`000:593`); this has to be checked on screen and broken up.
+- Surf foam: irregular and pale, never an unbroken white outline. Since 23 Dec 2026 the foam breaks into lace and drifts back with the wash (055zzzzz2-living-sea). It was an even band.
 - Cliffs (Los Gigantes, ref 14): massive layered faces, angular fractures, darker crevices, and no repeating vertical pattern.
 - Barrancos (Masca, ref 11): walls narrowing downhill, fractured layers, rubble, uneven ledges, rocky beds, debris fans at the mouth. They are not uniform trenches.
 - Sea stacks (Anaga, ref 09): rugged, lopsided silhouettes with wave-cut bases and little vegetation, plus one low islet a canoe can land on.

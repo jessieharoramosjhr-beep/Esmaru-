@@ -57,7 +57,7 @@ facts. Gaps are named at the end.
     are chosen, not assigned by sex.
   - **[G]** The game follows its own canon and keeps the history as texture: women grind, keep hearths and carry the dead
     with the grave keepers.
-- **[S] Dress:**
+- **[S] Dress** (what everyone wears in the game, with the pictures: [CLOTHING.md](CLOTHING.md)):
   - The tamarco was a tube-shaped garment of goatskin. Women wore a shorter tamarco over a long hide skirt that hid the
     feet.
   - A large soft goatskin cape was worn by women, tied over one arm.

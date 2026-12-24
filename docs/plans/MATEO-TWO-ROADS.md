@@ -1,5 +1,7 @@
 # Mateo: good company, and the road out · design record, not built
 
+> **23 Dec 2026:** the rule that ties the caves, the names, the first Pale One and the scientists together is in [THE-CALLING.md](../THE-CALLING.md): the cave gives everyone back, but someone who loves you has to call you home.
+
 Status: Jessie's direction, typed 22 Dec 2026. Nothing here is built. The mission in §3 is scripted:
 [What You Paid For](../scripts/mateo/ash-vale/what-you-paid-for/README.md).
 

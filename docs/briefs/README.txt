@@ -47,8 +47,8 @@ tools/briefs/update-2026-12-23e.json (Two Steps Out and the hands), is written b
 
 23 December update (8): black sand. Five briefs open with a page on it: Game Bible, Reference Art, Music, Gameplay and
 Controller, and Development Notes. The others are untouched, as nothing in them changed. The shell sand line and the golden
-dunes are corrected in place in the Game Bible and the Reference Art Brief. The game still draws pale sand
-(docs/VILLAGE-REALISM.md). Made from tools/briefs/update-2026-12-23h.json.
+dunes are corrected in place in the Game Bible and the Reference Art Brief. Black sand was built later the
+same day (docs/VILLAGE-REALISM.md). Made from tools/briefs/update-2026-12-23h.json.
 
 23 December update (11): Story missions locked until played. The Gameplay and Controller brief, the Development Notes and
 the Playtest Screenshots open with it (Jessie: "Locked until you've played"; tools/briefs/update-2026-12-23k.json).
@@ -103,3 +103,12 @@ The Reference Art brief and the Game Bible open with it; the art brief's rules, 
 the Game Bible's "What the game is", are corrected in place. CLAUDE.md says it too. It covers how blood leaves the body, how it
 dries, what stays on grass, soil, sand, stone and bark, and being eaten alive. The build of it is not on main yet. The other
 briefs are untouched (tools/briefs/update-2026-12-24-hyperrealism.json).
+
+24 December update: living plants, black sand and the calling. Seven briefs open with it: Game Bible, Reference Art,
+Gameplay and Controller, Language, Music, Development Notes and Playtest Screenshots. The inked plant descriptions are
+corrected in place in the Bible and the Reference Art Brief. The Mainland Peoples brief is untouched by it
+(tools/briefs/update-2026-12-24-plants.json).
+
+24 December: what people wear has one brief of its own, docs/CLOTHING.md, with Jessie's sheet of the fifteen islanders and the
+close-up sheet of hide and rush (docs/concepts/keilan/). Start there before touching a garment. Jessie likes the clothing as it is
+in the game now; the sheets show what the plan was.

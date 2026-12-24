@@ -1,5 +1,7 @@
 # The weight of a name
 
+> **23 Dec 2026:** the rule that ties the caves, the names, the first Pale One and the scientists together is in [THE-CALLING.md](THE-CALLING.md): the cave gives everyone back, but someone who loves you has to call you home.
+
 [S] The game bible gives Mateo Arnal, 23, two stolen Crown wagons, a dead hidalgo’s charter and Gil as sole confidant. The language brief assigns Gil labour and the charter. The art brief’s Pale figure at a door is waiting to be let in. See docs/briefs, the private conversation check in 041 and the landing in 055zz.
 
 [S] Author direction for this chapter. Mateo grew up poor, learned to charm people and became dangerous and hungry for power. He accidentally killed the real Álvaro during the robbery. Gil and Mateo knew each other for only a few months through paid theft. Keep their private knowledge narrow. A relative of the dead man will come looking.

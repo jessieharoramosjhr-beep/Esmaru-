@@ -503,7 +503,7 @@ HH.on('drawProps:gate',function(){if(!IB.ext||!PF.L)return;
 },{id:'drawProps@v105:instances',owner:'codex',stage:'drawProps#instances105'});
 const PF={L:null};
 /* ---------- ground decoration: one coloured mesh per chunk ---------- */
-const DECO_COL={grass:[.28,.43,.16],rock:[[.31,.32,.30],[.43,.43,.39],[.53,.51,.45]],flower:[[.88,.43,.59],[.96,.78,.29],[.86,.82,.68]]};
+const DECO_COL={grass:[.28,.43,.16],rock:[[.18,.176,.17],[.225,.215,.203],[.275,.25,.215]]/* basalt (23 Dec 2026): they were pale greys, white on black sand; 055zzzzz1 gives them the rock's surface */,flower:[[.88,.43,.59],[.96,.78,.29],[.86,.82,.68]]};
 let progV=null;function vProg(){if(progV)return progV;progV=mkProg(`attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;attribute float aW;uniform mat4 uVP;uniform vec3 uCam;uniform float uTime,uWind;varying float vS,vD;varying vec3 vC;
 void main(){vec3 p=aPos;float h=clamp(fract(p.y)*2.6,0.,1.)*aW;float sw=sin(uTime*1.8+p.x*.55+p.z*.37)+.45*sin(uTime*3.1+p.x*1.3-p.z*.8);p.x+=sw*h*.07*uWind;p.z+=sw*h*.045*uWind;gl_Position=uVP*vec4(p,1.);vec3 n=normalize(aNor);vS=clamp(.72+.28*n.y+.06*n.x,.45,1.);vD=length(aPos-uCam);vC=aCol;}`,
 `precision mediump float;uniform vec3 uSkyCol;uniform float uSkyLevel,uAmb,uSunF;varying float vS,vD;varying vec3 vC;${FOGF}
@@ -594,7 +594,7 @@ function drawAmbient(L){if(!L||!IB.ext||IN.on)return;const now=performance.now()
     const nf=(sd<.3&&se!==3&&WX.r<.25)?(q===0?8:16):0;if(!WX.fly)WX.fly=wxPool(16,4);const F=WX.fly;
     for(let i=0;i<16;i++){const o=i*4;if(i>=nf){F[o+1]=-999;continue}if(F[o+1]<-500||Math.hypot(F[o]-cx,F[o+2]-cz)>10){F[o]=cx+(Math.random()*2-1)*8;F[o+2]=cz+(Math.random()*2-1)*8;F[o+1]=topAt(F[o],F[o+2])+.4+Math.random()*1.4;F[o+3]=Math.random()*6.28}
       const ph=F[o+3];F[o]+=Math.sin(now*.7+ph)*dt*.5;F[o+2]+=Math.cos(now*.6+ph*1.3)*dt*.5;F[o+1]+=Math.sin(now*1.1+ph)*dt*.2;const b=Math.max(0,Math.sin(now*2.2+ph*3));if(b<.05)continue;
-      ibAdd('cube',F[o],F[o+1],F[o+2],0,.075,.075,.075,1,.93,.45,b,1,1,0)}
+      /* claudeA 23 Dec 2026: a small round light with a faint glow, not a yellow cube; none against the lens */if(Math.hypot(F[o]-camEx,F[o+1]-camEy,F[o+2]-camEz)<1.4)continue;ibAdd('ell81',F[o],F[o+1],F[o+2],0,.014,.014,.014,1,.96,.6,b,1,1,0);ibAdd('ell81',F[o],F[o+1],F[o+2],0,.045,.045,.045,.8,.85,.3,b*.16,1,1,0)}
     /* autumn leaves drift down near trees */
     const nl=se===2?(q===0?10:22):se===0?4:0;if(!WX.leaf)WX.leaf=wxPool(22,5);const Lf=WX.leaf;
     for(let i=0;i<22;i++){const o=i*5;if(i>=nl){Lf[o+1]=-999;continue}

@@ -136,16 +136,44 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
     view; the swing lifts early and lands late, so a reach shows before the hand lands.
   - Briefs: `tools/briefs/update-2026-12-23i.json` applied 23 Dec (the night's score, the crawl and its rig).
 
-## The village realism pass and black sand, 23 Dec: UNDER DISCUSSION, NO GAME CODE CHANGED
-- Branches `claude/intelligent-planck-7e918e` and `gameplay/first-light-landing`. Jessie, 23 Dec: level up the Keilan
-  village, homes, plants, stones, cliffs, sky, grass, sand, water, light, rotting bodies and animation for realism and the
-  missions; "Let's discuss"; "Remember it's black sand".
-- Read `docs/VILLAGE-REALISM.md`: what was measured, what a throwaway test showed (`qa/village-realism/`), the rock code, the
-  proposed order. **Wait for Jessie's go-ahead before building,** except where Jessie says otherwise.
-- **Decided:** every beach is black sand, sheltered bays too. The docs and five briefs now say so. The game still draws pale
-  sand (`shelf119` in `038`, and the four other places the page lists).
-- **Open:** lower the 7 m domes to about 5.5 m, or keep them.
-- Tests: none run, because no game file changed. Nothing was tried on a phone.
+## The village realism pass, 23 Dec: PLANTS, SAND AND LISUNA'S HURTS BUILT; THE REST TO COME
+- Work branch `claude/intelligent-planck-7e918e`; finished pieces also go to `gameplay/first-light-landing` and `main`
+  (Jessie, 23 Dec: "as soon as you finish anything, just push it to main"). Jessie approved the whole plan in
+  `docs/VILLAGE-REALISM.md` ("Ok do all of that").
+- **Built:**
+  - Every plant in the plant brief, with roots, seasons, wind and shadows: `docs/PLANTS.md`, "How the plants are drawn now".
+    Modules 055zzzzz3-leaf-atlas, 055zzzzz4-living-plants, 055zzzzz5-leaf-light; small edits in 012 and 036.
+  - Black sand on every beach, darker shallows, drier grass, dark paths: 038, 055zzzzz-real-surfaces, 055zzzzz2-living-sea.
+  - Lisuna cries out when plants, rocks and falls hurt her: 055zzzzz6-lisuna-hurt, `tests/lisuna-hurt.cjs`.
+  - Faults fixed: trees stood about a metre too low; the shadow map (slot 6) was overwritten by window and face textures; a
+    plant vanished when Lisuna's own eyes were inside it.
+- **Decided:** roofs come down from 7 m to about 5.5 m (not built).
+- **The caves and the Pale:** the approved rule is in `docs/THE-CALLING.md`. Nothing in the cave code has changed yet.
+- **Known faults:** low sun glares and turns the black sand reddish; house stones look like sausages; the bank round each
+  house ends in a floating dark rim; eave grass looks like icicles; the settlers' well, crate, barrel and torch stand in the
+  common before any ship; the river cave has floating stones and stretched rock; `054k` still copies the old grass colours; a
+  cut timber (055zo) blocks along a different line than it is drawn on.
+- **Not tried:** a real phone, and speed against the old build.
+- **Next, in order:** rocks (house stones, cliffs, cave mouths), roofs, village light, the settlers' kit, lantern and spring,
+  sea and sky at low sun, the rotting bodies, mission shots, cave animations. Hands and mocap belong to another agent, and
+  so do the voice-over lines.
+- **Tests, 24 Dec 2026, island 905357006.** Long runs, on the build just before the last small touches (finer fireflies, grass
+  strokes, roof turf, the petting fix) and before the voiced missions were merged in: `story`, `smooth-frame`, `eagle-eye`,
+  `dragon-tree` pass with no page errors.
+  - On the final plant build before the merge: `lisuna-hurt`, `lisuna-body`, `lisuna-reactions`, `lisuna-cinema`, `lisuna-shore`,
+    `landing-crawl`, `worn-paths`, `plant-voice`, `plant-life`, `lens-plants`, `fallen-rest`, `coast-hazards`, `keilan-check`,
+    `keilan-sentences` pass. `lisuna-audio` passes with `CHROME=/opt/pw-browsers/chromium` (it looks for /usr/bin/chromium).
+  - On the build with the better palm and everything on `main` up to c2dcefa: `story`, `smooth-frame`, `plant-life`, `dragon-tree`,
+    `night-score`, `bowl-and-knot`, `alvaro-life-voice`, `night-eyes`, `lisuna-days` pass, no page errors. `eagle-eye` ran out of its ten
+    minutes on a busy machine; with the houses and wounds on top it passes in 290 s.
+  - Not passing, and not passing on `main` c2dcefa without this work either (same machine, same hour): `pale-voice` (the thorn, the bad wound, its
+    subtitle, the two rings, the meeting) and `supper-voices` (a take starts later than the test allows; its author has it passing, see the 23 Dec section).
+  - **The palm** (24 Dec): rooted base, uneven girth, worn leaf scars, fuller crown, an old skirt of dead fronds.
+  - **Speed** (software renderer, so only for comparing): the island now draws about 1.7 million triangles in a view where it drew 3.0 to
+    3.3 million. The old and new builds were not timed under the same load; a real phone has not been tried.
+- **Fixed while testing:** a stray could never be petted outside the town, because "Look for tracks" was always on offer there and
+  Pet only showed when nothing else was (`027`).
+- **Brief pages:** `tools/briefs/update-2026-12-24-plants.json`, applied 24 Dec. Pictures in `qa/plants/`.
 
 ## The supper voices and Ralena's hearth hum, 23 Dec (task #60): BUILT
 - Branch `gameplay/first-light-landing`. Jessie, 23 Dec: "read the README in docs/scripts/lisuna/day-01/a-place-at-supper
