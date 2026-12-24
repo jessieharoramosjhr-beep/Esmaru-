@@ -135,7 +135,12 @@ prompt where another Interact competes for it is untested.** Nothing competes in
 evidence. And selecting the hotbar slot did not arm the pole in that moment (`cbWeapon()` gave an axe at 2.45), so
 "used like any other weapon" rests on the item and weapon-table checks, not on a swing taken in the game.
 
-**Still to do:** the pole has no resting model at the spot yet - the game points at it with the NAV69 guide marker and
-the head turn, but there is nothing leaning on the wall to look at. `c117Put` needs a mesh registered in `C117_BUILD`,
-the way `055zzzzz8-the-common.js` registers `aulin16`. And `SAFE16.teach()` is not yet called from Aulinai's wave in
-`055zzzb`: the turn and the prompt work and are tested, but the scene does not fire them.
+**The pole you look at.** `C117_BUILD.pole16rest` is a mesh registered once, the way `055zzzzz8-the-common.js`
+registers its lamp: 3.1 m of pine tapering from a 21 mm shaft, a thicker butt, the two bindings and the bone point,
+leaning 0.19 rad off vertical against the wall. It is placed with `c117TRS` at the spot, facing the way she woke, only
+when the pole is actually on its spot and she is within 60 m. Nothing is placed while she carries it.
+
+**What fires the head turn.** `055zzzb`'s `chase()` puts `pursuit16` on the body at the same moment it hands control
+back (`classList.add('pursuit16')`, then `controls(true)`). SAFE16 watches for that class rather than being wired into
+the scene, so **Aulinai's wave is unchanged** - no edit to `055zzzb` at all, which is the rule in CLAUDE.md section 7.
+It fires once; `taught` is in the save.

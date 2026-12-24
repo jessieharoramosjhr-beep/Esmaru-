@@ -38,10 +38,16 @@ function world() {
           lisunaDays: { live: () => ctx.staleFlag } },
     herDayInHisStory: false, herActLeg: null, staleFlag: true, prep16: null,
     NAV69: { target: null },
+    IN: { on: false },
+    C117_BUILD: {}, c117Placed: [],
+    c117Put: (m, M) => ctx.c117Placed.push([m, M]),
+    c117TRS: (x, y, z, yaw, pitch, roll, k) => ({ x, y, z, yaw, pitch, roll, k }),
+    mbCyl: () => {},
     promptContext70: () => null, promptRun70: () => false,
     refreshHotbar: () => {}, caption: () => {},
     isLisuna: false,
-    document: { createElement: () => ({ getContext: () => ({ fillRect() {}, set fillStyle(v) {} }), toDataURL: () => 'data:,', set width(v) {}, set height(v) {} }) },
+    document: { body: { classList: { has: false, contains(c) { return c === 'pursuit16' && ctx.document.body.classList.has; }, add() {}, remove() {} } },
+      createElement: () => ({ getContext: () => ({ fillRect() {}, set fillStyle(v) {} }), toDataURL: () => 'data:,', set width(v) {}, set height(v) {} }) },
     // --- helpers ---
     defI: (id, label, kind, o) => { ctx.ITEMS[id] = Object.assign({ id, label, kind }, o || {}); },
     held: () => ctx.ITEMS[ctx.heldId] || null,
@@ -333,6 +339,32 @@ kitReset(); W.inv.pole16 = 0; W.SAFE16.rec().x = 10; W.SAFE16.rec().pole = 1;
 kitTick(null, 3);
 assert.equal(W.inv.pole16 | 0, 0, 'KIT16 no longer hands her the pole: she fetches it from the wall');
 ok('KIT16 stands down: her house is the only way she is armed');
+
+// the wave itself: 055zzzb puts 'pursuit16' on the body when the chase starts and hands control back
+W.SAFE16.rec().taught = 0; W.SAFE16.rec().pole = 1; W.SAFE16.rec().x = W.P.x; W.SAFE16.rec().z = W.P.z + 6; W.SAFE16.rec().y = W.P.y;
+W.P.yaw = Math.PI; W.NAV69.target = null;
+const safeTick = W.hooks.find(([e, , o]) => e === 'tick:filter' && o.id === 'lead/safe16:tick')[1];
+W.document.body.classList.has = false; safeTick(null, .05);
+assert.equal(W.SAFE16.rec().taught, 0, 'before the chase, nothing happens');
+W.document.body.classList.has = true; safeTick(null, .05);
+assert.equal(W.SAFE16.rec().taught, 1, "the chase starting is what turns her head");
+assert.ok(W.NAV69.target && W.NAV69.target.safe16, 'and the game points at the spot');
+for (let i = 0; i < 20; i++) safeTick(null, .05);
+assert.ok(Math.abs(W.P.yaw) < .25, 'her head came round to the pole during the chase: ' + W.P.yaw.toFixed(2));
+ok("Aulinai's wave is what turns her head, through 055zzzb's own pursuit16 class, with no edit to her scene");
+
+// the pole is actually there to look at, and is not placed once it is in her hands
+W.c117Placed.length = 0; W.SAFE16.draw();
+assert.equal(W.c117Placed.length, 1, 'the pole is drawn leaning on its spot');
+assert.equal(W.c117Placed[0][0], 'pole16rest', 'as its own mesh: ' + W.c117Placed[0][0]);
+assert.ok(Math.abs(W.c117Placed[0][1].x - W.SAFE16.rec().x) < 1e-9, 'at the spot, not at her feet');
+assert.ok(W.c117Placed[0][1].pitch > 0, 'leaning, not planted upright');
+assert.ok(typeof W.C117_BUILD.pole16rest === 'function', 'and its mesh is registered once');
+W.c117Placed.length = 0; W.SAFE16.rec().pole = 0; W.SAFE16.draw();
+assert.equal(W.c117Placed.length, 0, 'nothing is placed while she is carrying it');
+W.SAFE16.rec().pole = 1; W.P.x = W.SAFE16.rec().x + 400; W.SAFE16.draw();
+assert.equal(W.c117Placed.length, 0, 'and nothing is placed from across the island');
+ok('the pole leans on its spot, is gone when she carries it, and is culled past 60 m');
 
 assert.equal(W.SAFE16.ST.err, null, 'SAFE16 recorded no error: ' + W.SAFE16.ST.err);
 assert.equal(W.KIT16.ST.err, '', 'KIT16 recorded no error');

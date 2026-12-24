@@ -101,6 +101,35 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(Math.abs(put.x - spotWas.x) < 1e-6 && Math.abs(put.z - spotWas.z) < 1e-6, 'in the same spot, not wherever she stood');
   await shot('5-back-on-its-spot');
 
+  /* 9. the pole is really there to look at: its mesh is registered and it is placed on the spot */
+  const mesh = await J('({built:typeof C117_BUILD.pole16rest,queued:(()=>{const n=C117.q.length;SAFE16.draw();'
+    + 'const added=C117.q.slice(n).map(q=>q.m);return added})()})');
+  ok(mesh && mesh.built === 'function', 'the resting pole has a mesh registered in C117_BUILD ' + JSON.stringify(mesh));
+  ok(mesh && Array.isArray(mesh.queued) && mesh.queued.indexOf('pole16rest') >= 0,
+    'and it is placed leaning on its spot ' + JSON.stringify(mesh));
+  const gone = await J('(()=>{SAFE16.rec().pole=0;const n=C117.q.length;SAFE16.draw();const a=C117.q.length-n;SAFE16.rec().pole=1;return a})()');
+  ok(gone === 0, 'and nothing is placed while she is carrying it (' + gone + ')');
+  await shot('6-leaning-on-its-spot');
+
+  /* 10. Aulinai's wave is what turns her head: 055zzzb puts pursuit16 on the body when the chase starts.
+     The canoe panel is still up from the Y press in step 6, and the tick rightly does nothing while a menu is open,
+     so close it first. (That is the module behaving: you do not turn the player's head during a menu.) */
+  await clear();
+  await page.waitForTimeout(600);
+  ok(await J('!inMenu') === true, 'the menu is closed, so the tick can run');
+  /* 10 (cont). Aulinai's wave is what turns her head: 055zzzb puts pursuit16 on the body when the chase starts */
+  const wave = await J('(()=>{SAFE16.rec().taught=0;SAFE16.ST.turning=0;NAV69.target=null;'
+    + 'const R=SAFE16.rec();R.x=P.x;R.z=P.z+6;R.y=P.y;P.yaw=Math.PI;'
+    + 'const t=HH.hooks?0:0;document.body.classList.remove("pursuit16");'
+    + 'return {before:SAFE16.rec().taught}})()');
+  await G('(()=>{document.body.classList.add("pursuit16");return 1})()');
+  await page.waitForTimeout(1200);
+  const taught = await J('({taught:SAFE16.rec().taught,marker:!!(NAV69.target&&NAV69.target.safe16),yaw:P.yaw})');
+  await G('(()=>{document.body.classList.remove("pursuit16");return 1})()');
+  ok(wave && wave.before === 0, 'she had not been shown before the chase');
+  ok(taught && taught.taught === 1, "the chase starting is what turns her head, with no edit to Aulinai's scene " + JSON.stringify(taught));
+  ok(taught && taught.marker, 'and the game points at the spot until she takes it');
+
   /* 9. nothing broke while we were doing it */
   const fin = await page.evaluate(() => { let log = []; try { log = JSON.parse(localStorage.getItem('hh_errors') || '[]'); } catch (_) {} return log.map(e => e.m + ' @ ' + e.w); });
   const errs = errors.concat(fin);

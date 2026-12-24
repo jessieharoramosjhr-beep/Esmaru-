@@ -24,8 +24,9 @@
    is three metres of Canary pine and goes back against the wall. That is the realistic read of "she puts it back".
 
    Research: docs/SHEPHERDS-POLE.md (the lanza, its length, and the gap where no source puts it in the 1490s).
-   Frame rules: no allocations per frame - one reused vector, the prompt rows built once, and the head turn runs on the
-   tick with a plain ease. Nothing is drawn here; the spot is shown with the game's own NAV69 guide marker.
+   Frame rules: no allocations per frame - the prompt rows are built once, the head turn runs on the tick with a
+   plain ease, whose-act-this-is is cached (shore18.state() is a deep JSON copy), and the resting pole is placed only
+   when it is actually on its spot and within 60 m. The spot is also marked with the game's own NAV69 guide marker.
    ===================================================================================================================== */
 const SAFE16 = (() => {
   'use strict';
@@ -45,7 +46,7 @@ const SAFE16 = (() => {
      ReferenceError that the catch swallowed, and every write went to a throwaway object that was read back empty.
      The controller run is what found it: the spot never stuck, so the prompt never appeared and KIT16's fallback
      armed her instead. POLE16, DOSE16 and KIT16 had the same bug and are fixed the same way. */
-  const REC = { x: null, y: null, z: null, pole: 1, knife: 0, taught: 0 };
+  const REC = { x: null, y: null, z: null, yaw: 0, pole: 1, knife: 0, taught: 0 };
   function rec() { return REC; }
 
   /* Her act is the one running. The house only exists there, so this is a sanity check, not the gate KIT16 needed.
@@ -71,7 +72,7 @@ const SAFE16 = (() => {
   function anchor() {
     const R = rec();
     if (R.x !== null) return R;
-    R.x = P.x; R.y = P.y; R.z = P.z;
+    R.x = P.x; R.y = P.y; R.z = P.z; R.yaw = P.yaw || 0;   /* the wall she woke against */
     return R;
   }
 
@@ -141,7 +142,8 @@ const SAFE16 = (() => {
     if (u >= 1) ST.turning = 0;
   }
 
-  /* The first time, in the middle of Aulinai's wave: turn her head and leave the button up. Once only. */
+  /* The first time, in the middle of Aulinai's wave: turn her head and leave the button up. Once only. Called from
+     the tick when the chase begins; see the hook below for how that beat is spotted. */
   function teach() {
     try {
       const R = rec();
@@ -158,6 +160,14 @@ const SAFE16 = (() => {
       try {
         if (!running || paused || inMenu) return r;
         if (hers() && !spotted()) anchor();
+        /* Aulinai waves, the chase starts, and 055zzzb puts 'pursuit16' on the body at the same moment it hands
+           control back (its chase() does classList.add('pursuit16') then controls(true)). That is the beat Jessie
+           asked for, so it is watched for here rather than edited into her scene: nothing in 055zzzb changes. */
+        if (!rec().taught) {
+          let on = false;
+          try { on = !!(document.body && document.body.classList.contains('pursuit16')); } catch (_) {}
+          if (on) teach();
+        }
         turnTick(dt);
       } catch (x) { err(x, 'tick'); }
       return r;
@@ -190,7 +200,7 @@ const SAFE16 = (() => {
     }
 
     HH.on('extSave:filter', function (d) {
-      try { const R = rec(); d.safe16 = { x: R.x, y: R.y, z: R.z, pole: R.pole | 0, knife: R.knife | 0, taught: R.taught | 0 }; } catch (_) {}
+      try { const R = rec(); d.safe16 = { x: R.x, y: R.y, z: R.z, yaw: R.yaw || 0, pole: R.pole | 0, knife: R.knife | 0, taught: R.taught | 0 }; } catch (_) {}
       return d;
     }, { id: 'lead/safe16:save', owner: 'lead', order: 99512 });
 
@@ -199,16 +209,53 @@ const SAFE16 = (() => {
         const R = rec(), s = d && d.safe16;
         if (!s) return;                                  /* an old save: the pole is still on its spot */
         R.x = typeof s.x === 'number' ? s.x : null; R.y = typeof s.y === 'number' ? s.y : null; R.z = typeof s.z === 'number' ? s.z : null;
+        R.yaw = typeof s.yaw === 'number' ? s.yaw : 0;
         R.pole = s.pole | 0; R.knife = s.knife | 0; R.taught = s.taught | 0;
       } catch (_) {}
     }, { id: 'lead/safe16:load', owner: 'lead', order: 99513 });
 
     HH.on('startGame:before', function () {
-      try { const R = rec(); R.x = R.y = R.z = null; R.pole = 1; R.knife = 0; R.taught = 0; } catch (_) {}
+      try { const R = rec(); R.x = R.y = R.z = null; R.yaw = 0; R.pole = 1; R.knife = 0; R.taught = 0; } catch (_) {}
     }, { id: 'lead/safe16:reset', owner: 'lead', order: 99514 });
   } catch (x) { err(x, 'hooks'); }
 
-  return { ST, rec, hers, anchor, near, carrying, take, put, look, teach, turnTick, spotted, state: () => Object.assign({}, ST, rec()) };
+  /* ---------- the pole itself, leaning where she left it ----------
+     Built the way 055zzzzz8 builds its lamp: a mesh registered once in C117_BUILD, placed with c117TRS. Three point
+     one metres of Canary pine, thicker at the butt, two bindings and the bone point, leaning back against the wall.
+     Frame rules: the mesh is built once, the matrix is made only when the pole is actually on its spot and she is
+     near enough to see it, and nothing is allocated when it is in her hands. */
+  const PINE = [.46, .33, .18], BIND = [.74, .64, .45], BONE = [.86, .83, .72];
+  const LEAN = .19;                    /* radians off vertical: a pole stood against a wall, not planted */
+  try {
+    if (typeof C117_BUILD === 'object' && C117_BUILD) {
+      C117_BUILD.pole16rest = d => {
+        mbCyl(d, [0, 0, 0], [0, 3.02, 0], .021, .016, 7, PINE, true);      /* the shaft, tapering to the point */
+        mbCyl(d, [0, 0, 0], [0, .1, 0], .024, .024, 7, PINE, true);        /* the butt */
+        mbCyl(d, [0, .78, 0], [0, .83, 0], .023, .023, 7, BIND, true);     /* the two bindings */
+        mbCyl(d, [0, 2.1, 0], [0, 2.15, 0], .02, .02, 7, BIND, true);
+        mbCyl(d, [0, 3.02, 0], [0, 3.24, 0], .016, .004, 7, BONE, true);   /* the bone point: no iron on this island */
+      };
+    }
+  } catch (x) { err(x, 'mesh'); }
+
+  function draw() {
+    try {
+      const R = rec();
+      if (!R.pole || R.x === null) return;                     /* in her hands, or no spot yet */
+      const dx = P.x - R.x, dz = P.z - R.z;
+      if (dx * dx + dz * dz > SHOW * SHOW) return;             /* culled: not worth placing past 60 m */
+      c117Put('pole16rest', c117TRS(R.x, R.y, R.z, R.yaw || 0, LEAN, 0, 1));
+    } catch (x) { err(x, 'draw'); }
+  }
+
+  try {
+    if (typeof scatterDraw82 === 'function') {
+      const oldDraw = scatterDraw82;
+      scatterDraw82 = function () { const r = oldDraw.apply(this, arguments); if (!IN.on) draw(); return r; };
+    }
+  } catch (x) { err(x, 'drawhook'); }
+
+  return { ST, rec, hers, anchor, near, carrying, take, put, look, teach, turnTick, spotted, draw, state: () => Object.assign({}, ST, rec()) };
 })();
 window.SAFE16 = SAFE16;
 HH.safeHouse16 = SAFE16;
