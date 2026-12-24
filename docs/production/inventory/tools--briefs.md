@@ -28,6 +28,7 @@
 | [tools/briefs/update-2026-12-24-her-kit.json](../../../tools/briefs/update-2026-12-24-her-kit.json) | 2862 |
 | [tools/briefs/update-2026-12-24-hungry-men.json](../../../tools/briefs/update-2026-12-24-hungry-men.json) | 8209 |
 | [tools/briefs/update-2026-12-24-hyperrealism.json](../../../tools/briefs/update-2026-12-24-hyperrealism.json) | 11202 |
+| [tools/briefs/update-2026-12-24-landing.json](../../../tools/briefs/update-2026-12-24-landing.json) | 3594 |
 | [tools/briefs/update-2026-12-24-leads.json](../../../tools/briefs/update-2026-12-24-leads.json) | 2723 |
 | [tools/briefs/update-2026-12-24-photorealism.json](../../../tools/briefs/update-2026-12-24-photorealism.json) | 7164 |
 | [tools/briefs/update-2026-12-24-plants.json](../../../tools/briefs/update-2026-12-24-plants.json) | 10960 |

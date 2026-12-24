@@ -59,6 +59,34 @@ const DOSE16 = (() => {
   api.marked = function (what) { try { return rec().marks.some(m => m.what === what && !m.taken); } catch (_) { return false; } };
   api.clear = function (what) { try { const R = rec(); R.marks = R.marks.filter(m => m.what !== what); return true; } catch (x) { err(x, 'clear'); return false; } };
 
+  /* ---------- swallowed is faster than bitten ---------- */
+  /* Jessie, 24 Dec 2026: "yes ingestion is faster than a bite." A bite puts a trace of it into a wound; a mouthful puts
+     the whole of it straight into the gut, so the course runs in hours where a bitten man's runs in days.
+     For reference, med71's own numbers for a villager are 24 h of incubation and 72 h of symptoms: four days.
+
+       raw, wrung into a jug      dose 1     4 h + 12 h   \u2248 16 h   dosed at breakfast, dead by dark
+       seared, red at the bone    dose 0.6   7 h + 20 h   \u2248 27 h   a day and a bit
+
+     So the door changes the tempo as well as the man: the jug kills fastest, the half-cooked bowl takes a day longer,
+     and either way he is up and walking within six hours of dying (rise72). Nothing else changes \u2014 the same stages,
+     the same lines, the same nineteen in twenty. It is the same sickness in a hurry.
+     The player is left out of this on purpose: their own course is med71's and PALEBITE16's, including Jessie's
+     23 Nov story rule, and a player who eats it themselves goes through COOK16 (see playerTaste below). */
+  const FAST = Object.freeze({ incubation: 4, symptoms: 12 });
+  api.FAST = FAST;
+  if (typeof courseTimes72 === 'function') {
+    const old = courseTimes72;
+    courseTimes72 = function (q) {
+      try {
+        if (q && q.course && q.course.route === 'flesh' && q.dose16 && q.id !== id71(P)) {
+          const d = Math.max(.2, Math.min(1, q.dose16.dose || 1));
+          return { incubation: FAST.incubation / d, symptoms: FAST.symptoms / d };
+        }
+      } catch (x) { err(x, 'times'); }
+      return old.apply(this, arguments);
+    };
+  }
+
   /* ---------- who actually puts it in their mouth ---------- */
   /* Jessie, 24 Dec 2026, asked whether the intel she gathered should decide whether she gets the man she aimed at:
      "Yes the intel she picks up". So the plan holds or falls apart, which is the same grammar as the Day 3 attempt
@@ -109,7 +137,7 @@ const DOSE16 = (() => {
       if (typeof adult71 === 'function' && !adult71(e)) return false;
       q.course = { stage: 'incubating', elapsed: 0, exposedAt: now71(), lastAt: now71(), careUntil: 0, route: 'flesh',
         source: 'Ate the flesh of a Pale One' };
-      q.dose16 = { what: m.what, from: m.from || null, day: typeof dayCount === 'number' ? dayCount : 0, at: now71() };
+      q.dose16 = { what: m.what, from: m.from || null, dose: m.dose || 1, day: typeof dayCount === 'number' ? dayCount : 0, at: now71() };
       try { event71('established', { person: q.id, source: m.src ?? 0, route: 'flesh', witnesses: (typeof visibleWitnesses71 === 'function' ? visibleWitnesses71(e) : []) }); } catch (_) {}
       return true;
     } catch (x) { err(x, 'course'); return false; }

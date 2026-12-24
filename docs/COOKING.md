@@ -112,6 +112,12 @@ What follows from that, and from **[J]** "only one person ingest it and turns (c
   hours later at night. Nobody changes while they are alive.
 - **It is the same sickness, so it shows the same way.** `055zzzd-the-bite.js`'s fever scan now reads a course taken by
   eating as well as one taken from a bite: the same stages, the same lines, the same roll.
+- **Swallowed is faster than bitten** [S Jessie, 24 Dec: "yes ingestion is faster than a bite"]. A bite puts a trace
+  into a wound; a mouthful puts the whole of it into the gut. A bitten villager takes med71's four days (24 h of
+  incubation, 72 h of symptoms). A dosed one takes **about sixteen hours raw** — dosed at breakfast, dead by dark — and
+  **about twenty-seven hours seared**, because red-at-the-bone is a smaller dose. So the door she picks changes the
+  tempo as well as the man: the jug kills fastest and the half-cooked bowl takes a day longer. Everything else is
+  unchanged: same stages, same lines, same nineteen in twenty, and up within six hours of dying.
 - **[G]** A mark nobody took goes stale after three days: water is tipped out, a pot is scoured, meat goes off.
 
 

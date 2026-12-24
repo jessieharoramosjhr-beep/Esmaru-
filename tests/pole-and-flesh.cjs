@@ -51,6 +51,8 @@ function world() {
     terrainSupport111: (x, z) => ground(x, z),
     // --- med71, reduced to what DOSE16 touches ---
     ensureMedical71: () => d, med71: () => d, now71: () => clock,
+    // med71's own course lengths for a villager: 24 h of incubation, 72 h of symptoms. DOSE16 wraps this.
+    courseTimes72: q => ({ incubation: 24, symptoms: 72 }),
     id71: e => e === P ? 1 : e.uid, adult71: e => (e.age ?? 30) >= 18,
     record71: e => d.people[ctx.id71(e)] || (d.people[ctx.id71(e)] = { id: ctx.id71(e), alive: true, role: 'susceptible', course: null }),
     event71: (k, o) => (events.push([k, o]), { id: events.length }), visibleWitnesses71: () => [],
@@ -195,6 +197,28 @@ W.DOSE16.mark('jug', {}); W.SURV63.infection = 0;
 assert.equal(W.DOSE16.playerTaste('jug'), true);
 assert.ok(W.SURV63.infection > 0, 'the player takes it too: ' + W.SURV63.infection);
 ok('the player who drinks it is infected by the same rule');
+
+// ---- swallowed is faster than bitten (Jessie, 24 Dec: "yes ingestion is faster than a bite") ----
+const bitten = W.courseTimes72({ id: 31, course: { route: 'bite' } });
+assert.equal(bitten.incubation + bitten.symptoms, 96, 'a bitten villager still takes four days');
+const raw = W.courseTimes72({ id: 32, course: { route: 'flesh' }, dose16: { dose: 1 } });
+assert.equal(raw.incubation + raw.symptoms, 16, 'raw in a jug: dosed at breakfast, dead by dark');
+const seared = W.courseTimes72({ id: 33, course: { route: 'flesh' }, dose16: { dose: .6 } });
+assert.ok(seared.incubation + seared.symptoms > raw.incubation + raw.symptoms, 'half-cooked is slower than raw');
+assert.ok(seared.incubation + seared.symptoms < 48, 'but still far faster than a bite: ' + (seared.incubation + seared.symptoms));
+const noMark = W.courseTimes72({ id: 34, course: { route: 'flesh' } });
+assert.equal(noMark.incubation, 24, 'a flesh course with no dose of ours is left alone');
+const me = W.courseTimes72({ id: 1, course: { route: 'flesh' }, dose16: { dose: 1 } });
+assert.equal(me.incubation, 24, "the player's own course is med71's and PALEBITE16's, not ours");
+ok('swallowed runs in hours where bitten runs in days, and raw is faster than half-cooked');
+
+// ---- and the dose is recorded when somebody swallows it, so the clock can read it ----
+W.story.prep16 = { intel: {} };
+const quick = man(41);
+W.DOSE16.mark('pot', { seared: true });
+W.DOSE16.taste(quick, 'pot');
+assert.equal(W.d.people[41].dose16.dose, .6, 'the seared dose is on the record');
+ok('the dose that was swallowed is written down with the course');
 
 // ---- the intel she picks up decides whether she gets the man she aimed at ----
 // Jessie, 24 Dec: "Yes the intel she picks up."

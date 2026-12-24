@@ -15,7 +15,7 @@
 | [tools/scripts/missions/the-cliff-watch.py](../../../tools/scripts/missions/the-cliff-watch.py) | 14831 |
 | [tools/scripts/missions/the-ferry-knot.py](../../../tools/scripts/missions/the-ferry-knot.py) | 9647 |
 | [tools/scripts/missions/the-first-encounter.py](../../../tools/scripts/missions/the-first-encounter.py) | 13192 |
-| [tools/scripts/missions/the-hungry-men.py](../../../tools/scripts/missions/the-hungry-men.py) | 36407 |
+| [tools/scripts/missions/the-hungry-men.py](../../../tools/scripts/missions/the-hungry-men.py) | 46744 |
 | [tools/scripts/missions/the-long-way.py](../../../tools/scripts/missions/the-long-way.py) | 24410 |
 | [tools/scripts/missions/the-third-morning.py](../../../tools/scripts/missions/the-third-morning.py) | 13830 |
 | [tools/scripts/missions/the-treeline.py](../../../tools/scripts/missions/the-treeline.py) | 11881 |

@@ -67,8 +67,9 @@
 | [tests/keilan-check.cjs](../../../tests/keilan-check.cjs) | 5647 |
 | [tests/keilan-sentences.cjs](../../../tests/keilan-sentences.cjs) | 6956 |
 | [tests/kill-memory.cjs](../../../tests/kill-memory.cjs) | 5480 |
-| [tests/landing-crawl.cjs](../../../tests/landing-crawl.cjs) | 18645 |
+| [tests/landing-crawl.cjs](../../../tests/landing-crawl.cjs) | 19238 |
 | [tests/landing-shot.cjs](../../../tests/landing-shot.cjs) | 1231 |
+| [tests/landing-ways.cjs](../../../tests/landing-ways.cjs) | 24539 |
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 6656 |
@@ -78,7 +79,7 @@
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |
 | [tests/lisuna-hurt.cjs](../../../tests/lisuna-hurt.cjs) | 13467 |
 | [tests/lisuna-life.cjs](../../../tests/lisuna-life.cjs) | 7882 |
-| [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 27568 |
+| [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 27871 |
 | [tests/lisuna-opening-voice.cjs](../../../tests/lisuna-opening-voice.cjs) | 5954 |
 | [tests/lisuna-reactions.cjs](../../../tests/lisuna-reactions.cjs) | 3669 |
 | [tests/lisuna-route.cjs](../../../tests/lisuna-route.cjs) | 4708 |
@@ -91,7 +92,7 @@
 | [tests/low-run.cjs](../../../tests/low-run.cjs) | 6609 |
 | [tests/mortal-island.cjs](../../../tests/mortal-island.cjs) | 14340 |
 | [tests/names-belong.cjs](../../../tests/names-belong.cjs) | 5276 |
-| [tests/night-eyes.cjs](../../../tests/night-eyes.cjs) | 14499 |
+| [tests/night-eyes.cjs](../../../tests/night-eyes.cjs) | 15211 |
 | [tests/night-score.cjs](../../../tests/night-score.cjs) | 10645 |
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 9944 |
 | [tests/open-body.cjs](../../../tests/open-body.cjs) | 5194 |
@@ -107,7 +108,7 @@
 | [tests/pet-rigs.cjs](../../../tests/pet-rigs.cjs) | 1326 |
 | [tests/plant-life.cjs](../../../tests/plant-life.cjs) | 7467 |
 | [tests/plant-voice.cjs](../../../tests/plant-voice.cjs) | 2618 |
-| [tests/pole-and-flesh.cjs](../../../tests/pole-and-flesh.cjs) | 15651 |
+| [tests/pole-and-flesh.cjs](../../../tests/pole-and-flesh.cjs) | 17423 |
 | [tests/ralena-memory.cjs](../../../tests/ralena-memory.cjs) | 22233 |
 | [tests/ravine-pad.cjs](../../../tests/ravine-pad.cjs) | 2274 |
 | [tests/river-bath.cjs](../../../tests/river-bath.cjs) | 8455 |
