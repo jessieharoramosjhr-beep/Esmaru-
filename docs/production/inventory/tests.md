@@ -126,7 +126,8 @@
 | [tests/smooth-frame.cjs](../../../tests/smooth-frame.cjs) | 6689 |
 | [tests/spoken-pages.cjs](../../../tests/spoken-pages.cjs) | 8755 |
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
-| [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 13007 |
+| [tests/story-replay-more.cjs](../../../tests/story-replay-more.cjs) | 7052 |
+| [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 13008 |
 | [tests/story.cjs](../../../tests/story.cjs) | 11554 |
 | [tests/strays-closeup.cjs](../../../tests/strays-closeup.cjs) | 2120 |
 | [tests/strike-pad.cjs](../../../tests/strike-pad.cjs) | 1341 |

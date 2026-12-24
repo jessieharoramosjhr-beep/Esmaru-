@@ -174,6 +174,11 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
     Kept in `localStorage` `hh_story16_played`; `HH.story16.played(id)` / `mark(id)`. The `.btn` fade-in animation
     overrides inline opacity, so the dimming is by colour and border. Tests: `tests/story-replay.cjs` PASS (4 open, 14
     locked, a replay opens nothing); `tests/lisuna-night.cjs` asserts each leg it reaches is open (not yet run).
+  - ALL STORY MISSIONS (task #62, in progress; Jessie: "yes all story missions"): the first encounter's walks after the
+    fight are listed (Find somewhere safe; a new chapter The Third Night: Return to Ralena, Leave the village unseen),
+    10 chapters and 21 missions; `tests/story-replay-more.cjs` PASS (flight, homeward, escape). Next: Mateo's chapter
+    (lookout and cargo can be staged from a finished act's result through `HH.firstNight.stage`; later stages need the
+    world built), then Two Steps Out and her later days (`HH.whoWakes16`, `HH.twoSteps16`).
   - A replay runs in hidden slot 7 (SLOTS stays 6) on a new island, staged with `HH.firstNight.stage` the way the tests
     stage legs. `firstEmpty` answers 7 only while a replay starts (startCampaign70, and 005's startGame gate after
     009's resize reload). `hh_last` is put back after every slot-7 write; the player's slots and save points are never

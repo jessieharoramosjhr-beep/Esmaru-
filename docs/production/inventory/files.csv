@@ -33,7 +33,7 @@ docs/ENCOUNTER-MOTION.md,docs,4050,c22808474c83910916f1566cce4978c51ed356cc
 docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-BODY.md,docs,7370,bef9ea0098f7c1029e0392c371d920979bcdd12c
 docs/FIRST-ENCOUNTER.md,docs,16551,004a741ca75b98cc73fd0327c7e443ad8c1042ae
-docs/HANDOFF-LIVE.md,docs,82347,3a44117875a914c6ea4f09c0d37388e94118abbc
+docs/HANDOFF-LIVE.md,docs,82915,19b17ab12a7ee2069bfacaac8caa4b16066fc207
 docs/HANDS.md,docs,4701,09fbd7bcf3f9cbb74152b0da741c5d5c6dab171c
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
@@ -65,7 +65,7 @@ docs/PLANTS.md,docs,31306,b86a3cc862ae570378429da91e5332a2e4a265ba
 docs/RIVER-BATHING.md,docs,5051,4f66a41612f28254680f02e47ee4915d3b495145
 docs/ROCKSTAR-STANDARD.md,docs,13780,dd8d35da6fff01315bcf2800ab167fe1b2f733c6
 docs/SEA-CAVES.md,docs,19645,25bfb963471f3eb1bc54cebaa385a6df156d2a11
-docs/STORY-REPLAY.md,docs,7624,18fce9371eed1f739524648a18d41ca75d9dc3f7
+docs/STORY-REPLAY.md,docs,8279,ada2c47997e6952f2a5e92b54d8a6ad176c83c25
 docs/SUPPER-VOICES.md,docs,4747,3afad4d8fca27ef0c51da5f839772795d70f4035
 docs/TEST-CRASH.md,docs,3434,6e44804d793f1a547c7a9443fda1532c1f5ec752
 docs/THE-SISTERS.md,docs,19276,5b506f4eac05d15cc419cf3dca898f48683952d8
@@ -776,7 +776,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,11471234,4300eec9869b254fcb26d8cf9c0d84f2cada8c10
+game/hollow-hearth.js,game,11471374,da8001582f2469493f7d9c1588ab4ecfd7995c3c
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1164,7 +1164,7 @@ qa/sisters-wood/S12.png,qa,892015,1818a281b5af70ccfb63ed8d8342cfa6f063f905
 qa/sisters-wood/iphone-S03.png,qa,2545892,ff1ad4bdca4b141ebaf4e001b9590c7f3e277c8e
 qa/sisters-wood/iphone-S07.png,qa,2685111,16cf3b741c0984b60c06a9bc87bcf7cf15e355ff
 qa/sisters-wood/iphone-S12.png,qa,2602746,a4042e7ec45e26afd453735cd8b99c7c19cee75d
-qa/smooth-frame/1-playing.png,qa,978854,45d719b368dd8fc9524ef63ae4048235f8866740
+qa/smooth-frame/1-playing.png,qa,993568,34617d757b6f31bab4bfce05f259414f81c15495
 qa/spoken-pages/0-1-lamp-ralena_home_01.png,qa,538159,f94a95e267e603b6f46b1c033dbfb2a7e707a79c
 qa/spoken-pages/0-2-missing-ralena_home_03.png,qa,593827,570fd6e4b62761e9387d4e3b0440de0c7835ee56
 qa/spoken-pages/0-3-answer-ralena_home_05.png,qa,563788,8f0d880e624c0fae868fee9c75bdec6229f28588
@@ -1190,6 +1190,12 @@ qa/spoken-pages/2-5-cord-asha_thread_02.png,qa,468847,9b349b6749d4faca1e890e9da2
 qa/spoken-pages/2-6-cord-lisuna_thread_thought_01.png,qa,482133,5705b723d442b817a887fef341e3f2caec1939c9
 qa/spoken-pages/2-7-warning-asha_thread_04.png,qa,476021,b185597fcdc461dc55c8c5946026e120a0a5b71f
 qa/spoken-pages/2-8-warning-asha_thread_05.png,qa,478953,b40bb186b5acdd2149ea020df7a82a008b84c381
+qa/story-replay-more/escape-1-staged.png,qa,385242,946f1d567f2fb109341b228c22e5fb348b608781
+qa/story-replay-more/escape-2-complete.png,qa,36303,946ef290d5a5de8bd8217498f2fa42582a113311
+qa/story-replay-more/flight-1-staged.png,qa,452038,aadc5be5dd5c2c5ca1bc764a4eaac1411180277b
+qa/story-replay-more/flight-2-complete.png,qa,200575,d91b009a022a501ae5413d07758c2ea48cf0a217
+qa/story-replay-more/homeward-1-staged.png,qa,390123,0a766b08bc1ea81c2d75b8938b0108d1cf2daf6c
+qa/story-replay-more/homeward-2-complete.png,qa,170024,b58feae763e1c39a9d91a6c3ba032ff2d262c1cd
 qa/story-replay/act-settings.png,qa,84876,0e32799079bad857e25272fb8eefa5ac2100676d
 qa/story-replay/act-story.png,qa,84654,afce84ccba450d7993f0342c4de77e374f1f4bef
 qa/story-replay/replay-complete.png,qa,118430,2ed10c84da82af77653ce8b0546c034df4e5fe94
@@ -1519,14 +1525,14 @@ source/main/055zzzzt-the-days-after.js,source/main,54326,c2a6993978b63e99f769043
 source/main/055zzzzu-water-food.js,source/main,16567,ced00204d63ed16be050f629f425064e6791a8a9
 source/main/055zzzzv-bite-night.js,source/main,19530,e5e0b217a506d05b74cc162857626878d9f84654
 source/main/055zzzzw-hand-motion.js,source/main,8424,630c960dcc9af854f103a1bdf9d6eb9e9beb36ec
-source/main/055zzzzx-story-replay.js,source/main,32334,c51dba1cbcf10419f86fe7b77aae838fb5c18cd3
+source/main/055zzzzx-story-replay.js,source/main,32700,957e997fe35cc158914b1b366a951e400c4fafdf
 source/main/055zzzzy-supper-voices.js,source/main,31171,a7acb44cec0489fee5dc3c7c8cbec05a2ed3a2a1
 source/main/055zzzzz-landing-crawl.js,source/main,42224,5c4d054386870d2aea8270f9c49bf3743d86cfce
 source/main/055zzzzz1-night-score.js,source/main,18473,ba456115077efc7d5e9c4f587165f4697daea79e
 source/main/055zzzzz2-crawl-rig.js,source/main,24132,2a917b3aa36e30e0154aec4b975b7968d044759f
 source/main/055zzzzz3-night-eyes.js,source/main,15495,8765086f9d3676edd9ddf3e654a5432a4222a06e
 source/main/056-close-and-service-worker.js,source/main,1176,03b7836807b9ba8234001f2c1dd604fafbb1dbe0
-source/main/INDEX.md,source/main,103586,6e6e114900c16c013ddea70726556149d85e0341
+source/main/INDEX.md,source/main,103781,9028247a9747fd51390f74bfd3142042bf8e1662
 source/models/craft/shepherd-pole.glb,source/models,4269908,03095c0b2ea4c6cf3531f8e5b9c970258376e656
 source/neighbourhood-stories.js,source,7641,45c19f35ac162149b3a17f49a7a223f733d09175
 source/plant-life.js,source,25880,7f8da1abf1607c8b484f07d8ee80322c8f18bdad
@@ -1659,7 +1665,8 @@ tests/smoke.cjs,tests,5401,42a01de604fe91cb9bb65a3cf1f5dd9fb09c1d81
 tests/smooth-frame.cjs,tests,6689,e40a7213b1dd6bf0e85935bc23f413f01b837d1d
 tests/spoken-pages.cjs,tests,8755,ca46dbdadce31394c0c939c3351fd3d4b82248f9
 tests/stone-check.cjs,tests,4275,f8f7af078e05cfd63a2e2f23433ee2806fd57f74
-tests/story-replay.cjs,tests,13007,10dced72b18f12f4a134883f9b48fbad73fceb70
+tests/story-replay-more.cjs,tests,7052,bb73430b2226ac0eb06bd6f04ede10716cb0e02d
+tests/story-replay.cjs,tests,13008,c41a34e5e8f820a42b8e45ee3fe9367c9a6b4479
 tests/story.cjs,tests,11554,9532cfbfe74f31c86639f5d366eac9c74c7ad422
 tests/strays-closeup.cjs,tests,2120,c0e489d3595646e3f22ac608b29eb4712abe2005
 tests/strike-pad.cjs,tests,1341,4b4e79f058ebed2bad818a0ac6efc33449bd6c5b
