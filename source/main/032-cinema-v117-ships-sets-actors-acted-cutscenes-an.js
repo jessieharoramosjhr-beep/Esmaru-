@@ -479,10 +479,15 @@ function isw117Bodies(st, pc, B, sc, hulls, world, ground) {
     for (let h = 0; h < hulls.length; h++) hit |= isw117CollideAt(hulls[h], 0, B, inv, i0, p, o, (hulls[h].m || .02) * sc, sc);
     for (let j = 0, ON = st.othN || 0, OS = st.oth; j < ON; j++) { const dx = p[o] - OS[j * 4], dy = p[o + 1] - OS[j * 4 + 1], dz = p[o + 2] - OS[j * 4 + 2], R = OS[j * 4 + 3] + m, d2 = dx * dx + dy * dy + dz * dz; if (d2 >= R * R) continue; const d = Math.sqrt(d2) || 1e-4, k = (R - d) / d; p[o] += dx * k; p[o + 1] += dy * k; p[o + 2] += dz * k; hit = 1; }
     if (world) { const bx = Math.floor(p[o]), by = Math.floor(p[o + 1]), bz = Math.floor(p[o + 2]);
-      if (bx > 0 && bz > 0 && bx < SX - 1 && bz < SZ - 1 && by >= 0 && solidAt(bx, by, bz)) { /* out through the nearest open face */
+      if (bx > 0 && bz > 0 && bx < SX - 1 && bz < SZ - 1 && by >= 0 && solidAt(bx, by, bz)) {
+        /* where the ground is smoothed, the top block reaches higher than the ground that is seen: cloth lies on what is seen (24 Dec 2026: the clothes of
+           anyone lying on a slope hung up to half a metre in the air) */
+        const sg = solidAt(bx, by + 1, bz) ? -1 : c117Gy(p[o], p[o + 2]);
+        if (sg >= by && sg < by + 1) { if (p[o + 1] < sg + .012) { p[o + 1] = sg + .012; hit = 1; } }
+        else { /* out through the nearest open face */
         const fx = p[o] - bx, fy = p[o + 1] - by, fz = p[o + 2] - bz, dist = [fx, 1 - fx, fy, 1 - fy, fz, 1 - fz]; let best = 9, kk = -1;
         for (let c = 0; c < 6; c++) { const F = ISW117_FACE[c]; if (dist[c] < best && !solidAt(bx + F[0], by + F[1], bz + F[2])) { best = dist[c]; kk = c; } }
-        if (kk >= 0) { const F = ISW117_FACE[kk]; p[o] += F[0] * (best + .012); p[o + 1] += F[1] * (best + .012); p[o + 2] += F[2] * (best + .012); hit = 1; } } }
+        if (kk >= 0) { const F = ISW117_FACE[kk]; p[o] += F[0] * (best + .012); p[o + 1] += F[1] * (best + .012); p[o + 2] += F[2] * (best + .012); hit = 1; } } } }
     if (hit) { q[o] += (p[o] - q[o]) * .18; q[o + 1] += (p[o + 1] - q[o + 1]) * .18; q[o + 2] += (p[o + 2] - q[o + 2]) * .18; n++; }
     pc.hit[i] = Math.max(pc.hit[i] * .9, hit ? 1 : 0); }
   return n;

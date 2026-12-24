@@ -47,6 +47,30 @@ sharp and blunt force <https://pathologyoutlines.com/topic/autopsysharpforce.htm
 
 Sources: bite marks <https://forensicmed.co.uk/wounds/bitemarks>, <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12450414/>, <https://www.mdpi.com/2673-6756/6/1/15>, <https://pubmed.ncbi.nlm.nih.gov/34106425/>
 
+### Avela: one cut across the throat
+Jessie, 24 Dec 2026: "make sure that in the scene that Avela dies that you can see the blood mechanics shown". The scene is Ralena's memory at the
+supper (`055zzzl-ralena-memory.js`). It showed the blade, his hands at his throat and his fall, and no blood at all.
+
+- **How much, how fast.** [S*] In healthy adults about 415 to 470 ml a minute runs through each of the two great arteries of the neck, which is 7 to 8 ml a
+  second. [G] The game's artery already gives 8.2 ml a second. This cut opens both sides, and nothing beyond the
+  cut holds it back any more, so it gives a little over three times that at first, in beats, and less with each one. The three times is a guess: no figure for an open
+  artery was found.
+- **The mark.** [S*] A cut from someone else tends to start higher on one side of the neck, end lower on the other, and has no small trial cuts beside it. So it is
+  one long line, a little tilted.
+- **What kills.** [S*] Blood loss, air drawn into the opened veins, and breathing in blood.
+- **When.** [G] His hands hold it for about three seconds and let go as he goes still, some seven seconds into the memory. The heart goes on, weaker, and stops
+  just before the Pale reach him. No source was found for either time, and a review of neck wounds says such times can hardly be fixed without a film of it.
+- **Who carries it.** His chest, hands and cloak. The raider's hands and the arm with the steel, which drips as he walks off down the waterline. Then the Pale:
+  hands first, mouths after.
+- **The sand.** It is black, so what shows is the wet, not the red: a dark shine that grows under him while Ralena runs to him.
+- **The hotspot** (the cut returning for half a second) is the first moment again: clean sand, a fresh cut, the first beat, slowed.
+- **Lying on it.** Once he is down with his throat to the ground there is no more spray: it goes straight into the sand under him, and stands there because it comes
+  faster than sand can drink.
+- **Care.** One low shot was added, two seconds on the sand beside him, his face turned away. None of the others moved closer. When the memory ends all of it goes, and nothing of it is saved: it happened nearly twenty years ago.
+
+Sources: flow in the neck's arteries <https://pubs.rsna.org/doi/10.1148/radiology.205.2.9356614>, <https://cir.nii.ac.jp/crid/1362262944309289856?lang=en>;
+cut throats <https://link.springer.com/10.1186/s41935-023-00373-y>, <https://link.springer.com/10.1186/s41935-023-00363-0>. Read as search summaries.
+
 ## 2. Blood on people and their clothes
 
 Everyone who bleeds, or is bled on, carries a map of the blood on them: body and clothes unrolled into squares of about 6 mm. It is put
@@ -126,6 +150,7 @@ blood on you. <https://www.gamesradar.com/uk/it-turns-out-corpses-actually-decom
 | `055zzzzzh-bleeding.js` | vessels and heartbeat, drops in the air, stains on the ground, touch, feeding |
 | `055zzzzzi-blood-on-things.js` | blood on trunks, boulders, walls and doors |
 | `055zl-pale-feeding.js` | the Pale at a body |
+| `055zzzzzj-avela.js` | Avela's death in Ralena's memory: his wound, the raider, the Pale, the hotspot; clears it all when the memory ends |
 
 **Frame rules.** One blood map is 256 by 256 with 14 at most (10 on phones); six can be wet at once; at most three are sent to the graphics
 card in a frame. Drops (256) and stains (360) come from fixed pools.

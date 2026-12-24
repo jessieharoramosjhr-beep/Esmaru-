@@ -57,7 +57,7 @@ HH.woundMotion16 = (() => {
 
   /* ---------- the pose: added over whatever they were doing ---------- */
   const HOLD_S = 150; /* seconds a fresh wound is held */
-  function strength(w, rt) { const s = (rt - w.r) / 1000; if (s < 0 || s > HOLD_S) return 0; return clamp(.35 + w.v * .8, 0, 1) * sm((s - .28) / .5) * (1 - sm((s - HOLD_S + 20) / 20)); }
+  function strength(w, rt) { const s = (rt - w.r) / 1000; const end = w.hs || HOLD_S, slow = w.hs ? .9 : 20; if (s < 0 || s > end) return 0; return clamp(.35 + w.v * .8, 0, 1) * sm((s - .28) / .5) * (1 - sm((s - end + slow) / slow)); } /* w.hs: the hands let go sooner */
   function arms(A, o, h, k) {
     const f = (cur, want) => cur + (want - cur) * k; if (h.r) { const a = h.r.a; A.ra = f(A.ra, a[0]); A.rf = f(A.rf, a[3]); A.rz = f(A.rz, a[2]); o._ry = a[1] * k; } if (h.l) { const a = h.l.a; A.la = f(A.la, a[0]); A.lf = f(A.lf, a[3]); A.lz = f(A.lz, -a[2]); o._ly = -a[1] * k; } }
   HH.on('poseBones:pose', function (A, D, dn, o) {

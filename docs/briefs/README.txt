@@ -123,3 +123,6 @@ tools/briefs/update-2026-12-24b.json, pictures in qa/homes).
 
 24 December update: wounds, blood and the dead, in the game. The Reference Art brief and the Bible open with it
 (tools/briefs/update-2026-12-24c.json; research in docs/WOUNDS.md, pictures in qa/wounds).
+
+24 December update: Ralena's memory, the blood in it and the man who rows away. The Bible and the Development Notes open with it
+(tools/briefs/update-2026-12-24d.json; docs/plans/RALENA-FLASHBACK.md, pictures in qa/avela).

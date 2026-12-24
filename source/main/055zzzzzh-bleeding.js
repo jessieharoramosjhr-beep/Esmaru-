@@ -27,6 +27,9 @@ HH.bleed16 = (() => {
   /* ---------- what the blood falls on ---------- */
   const SOIL = 0, GRASS = 1, SAND = 2, STONE = 3, WOOD = 4, NAME = ['soil', 'grass', 'black sand', 'stone', 'wood'], LIFE = [7, 5, 2.5, 18, 22], DEEP = [4.6, 5.2, 7.5, 2.1, 1.9]; /* how thick it lies or soaks, in mm */
   const gy = (x, z, y0) => { let y = null; try { y = surfY(x, z); } catch (_) {} if (y == null || !(y === y)) { try { y = groundY(Math.floor(x), Math.floor(z)) + 1; } catch (_) { y = y0; } } return y; };
+  /* the land is built of blocks and drawn smoothed. Over a slope the corner of the top block stands clear of the ground that is seen: a drop there is in the
+     air. And a drop that came in under gently rising ground has met the ground, not the side of a block. A real step, or anything built, is a wall */
+  const over = (x, y, z, px, pz) => { const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z); if (solidAt(X, Y + 1, Z)) return false; const g = surfY(x, z); if (g == null || g < Y - .5) return false; if (g < y) return true; if (px === undefined) return false; const b = surfY(px, pz); return b != null && g - b < .45; };
   function kindAt(x, z, y) { try { const b = get(Math.floor(x), Math.floor(y - .08), Math.floor(z)); if (STEP.wood.has(b)) return WOOD; if (STEP.stone.has(b)) return STONE; const g = g119At(x, z), bare = HH.worn16 && typeof worn82 === 'function' ? worn82(x, z) : 0; if (g) { if (g.rock > .5 || g.lava > .5 || g.pebble > .6) return STONE; if (g.black > .4 || g.sand > .4 || STEP.sand.has(b)) return SAND; if (g.grass > .35 && bare < 110) return GRASS; } if (b === BID.grass && bare < 110) return GRASS; } catch (_) {} return SOIL; }
   const roofed = (x, y, z) => { try { return typeof sunFrac === 'function' && sunFrac(Math.floor(x), y + 1.2, Math.floor(z)) === 0; } catch (_) { return false; } };
 
@@ -42,18 +45,21 @@ HH.bleed16 = (() => {
     lo = Math.min(lo, i); hi = Math.max(hi, i);
   }
   let BASE = 0;
-  const radius = (V, k) => Math.min(1.05, Math.sqrt(V / (Math.PI * DEEP[k])) * .00112);
+  /* sand drinks a little at once, but a great vessel gives more than it can take: then it stands on top and spreads before it sinks */
+  const radius = (V, k) => Math.min(1.05, Math.sqrt(V / (Math.PI * (k === SAND ? 4.2 + 3.3 * Math.exp(-V / 25000) : DEEP[k]))) * .00112);
   /* slope: blood on rock runs down it, on soil it sinks before it gets far */
   const SL = [0, 0, 0]; function slope(x, z, y) { const a = gy(x + .18, z, y) - gy(x - .18, z, y), b = gy(x, z + .18, y) - gy(x, z - .18, y); SL[0] = -a / .36; SL[1] = -b / .36; SL[2] = Math.min(1.2, Math.hypot(SL[0], SL[1])); return SL; }
   function shape(s) { if (s.p) { s.R = radius(s.V, s.k); if (!s.up) { const q = slope(s.x0, s.z0, s.y); if (q[2] > .06) { const far = s.k === STONE ? 5 : s.k === WOOD ? 3 : 1.4, e = 1 + Math.min(2.6, q[2] * far); s.yaw = Math.atan2(q[0], q[1]); s.R /= Math.sqrt(e); s.e = e; const m = s.R * (e - 1) * .9; s.x = s.x0 + q[0] / q[2] * m; s.z = s.z0 + q[1] / q[2] * m; s.y = gy(s.x, s.z, s.y); } } } else s.R = s.sp; s.d = s.p ? clamp(s.V / 9000, .55, 1) : clamp(s.V / 900, .10, 1); }
   function add(x, y, z, k, V, o) {
     o = o || {}; if (LIST.length >= CAPS) { let b = 0, bv = 1e18; for (let i = 0; i < LIST.length; i++) { const q = LIST[i], v = q.V * (1.2 - Math.min(1, (now16() - q.t) / LIFE[q.k])) * (q.p ? 4 : 1); if (v < bv) { bv = v; b = i; } } kill(b); }
-    const s = { x, y, z, x0: x, z0: z, k, V, p: o.p ? 1 : 0, up: o.up ? 1 : 0, yaw: o.yaw ?? rnd() * TAU, e: o.e || 1, R: .1, sp: o.sp || .16, d: 1, sd: Math.floor(rnd() * 97) + 1, t: o.t ?? now16(), w: rain, in: o.up ? 0 : roofed(x, y, z) ? 1 : 0, n: 1, dirty: 0, ev: 0 }; shape(s); LIST.push(s); lay(LIST.length - 1); M.stains = LIST.length; ver++; return s;
+    const s = { x, y, z, x0: x, z0: z, k, V, p: o.p ? 1 : 0, up: o.up ? 1 : 0, yaw: o.yaw ?? rnd() * TAU, e: o.e || 1, R: .1, sp: o.sp || .16, d: 1, sd: Math.floor(rnd() * 97) + 1, t: o.t ?? now16(), w: rain, in: o.up ? 0 : roofed(x, y, z) ? 1 : 0, n: 1, dirty: 0, ev: 0, m16: W16.mem.size ? 1 : 0 }; shape(s); LIST.push(s); lay(LIST.length - 1); M.stains = LIST.length; ver++; return s;
   }
+  /* a memory ends: what bled in it goes with it */
+  function forget() { for (let i = LIST.length - 1; i >= 0; i--) if (LIST[i].m16) kill(i); DVol.fill(0); live = 0; }
   function kill(i) { const e = LIST.length - 1; if (i !== e) { LIST[i] = LIST[e]; } LIST.pop(); if (i < LIST.length) lay(i); M.stains = LIST.length; ver++; }
   let ver = 0;
   /* the crime reads what lies near (010): a pool is evidence for a day */
-  function evidence(s) { if (s.ev || s.V < 4000) return; s.ev = 1; evOnly = true; try { bloodPool(s.x, s.z, s.R, .3, s.y); } catch (_) {} evOnly = false; }
+  function evidence(s) { if (s.ev || s.V < 4000 || s.m16) return; s.ev = 1; evOnly = true; try { bloodPool(s.x, s.z, s.R, .3, s.y); } catch (_) {} evOnly = false; }
   let evOnly = false;
   /* what has already run out of someone found dead, by the vessel: most of what a body holds from an artery, a cupful from a graze */
   const FOUND = { artery: 1.5e6, vein: 5.2e5, scalp: 2.6e5, inside: 3.4e5, split: 1.1e5, flesh: 1.0e5, graze: 3e3, none: 0 };
@@ -87,7 +93,7 @@ HH.bleed16 = (() => {
         for (let b = 0; b < NB.length; b++) { const q = NB[b], dx = x - q.x, dz = z - q.z; if (dx * dx + dz * dz > 2.2 || q.dn.uid === DSrc[i] && DAge[i] < .12) continue; if (!B16.hit(q.B, q.o, x, y, z, q.sk)) continue; const r = B16.rec(q.dn.uid, q.D, true); if (r) { if (!r.B) r.B = q.B; B16.speck(r, B16.hitOut.p, B16.hitOut.y, B16.hitOut.th, V); M.hits++; } gone = true; break; }
         if (gone) break;
         if (S16.stop && S16.stop(x, y, z, x - DVv[o] * h, y - DVv[o + 1] * h, z - DVv[o + 2] * h, V)) { gone = true; break; }
-        const g = gy(x, z, y); if (y <= g + .008) { if (!(HH.bleed16.bank && V < 4000 && HH.bleed16.bank(x, g, z, slope(x, z, g), kindAt(x, z, g), V))) land(x, g, z, V, DVv[o], DVv[o + 1], DVv[o + 2]); gone = true; } else if (DAge[i] > 2.5) gone = true; else if (y > g + .3) { try { if (solidAt(Math.floor(x), Math.floor(y), Math.floor(z))) { land(x - DVv[o] * .06, gy(x - DVv[o] * .06, z - DVv[o + 2] * .06, y), z - DVv[o + 2] * .06, V * .6, 0, -1, 0); gone = true; } } catch (_) {} } }
+        const g = gy(x, z, y); if (y <= g + .008) { if (!(HH.bleed16.bank && V < 4000 && HH.bleed16.bank(x, g, z, slope(x, z, g), kindAt(x, z, g), V))) land(x, g, z, V, DVv[o], DVv[o + 1], DVv[o + 2]); gone = true; } else if (DAge[i] > 2.5) gone = true; else if (y > g + .3) { try { if (solidAt(Math.floor(x), Math.floor(y), Math.floor(z)) && !over(x, y, z)) { land(x - DVv[o] * .06, gy(x - DVv[o] * .06, z - DVv[o + 2] * .06, y), z - DVv[o + 2] * .06, V * .6, 0, -1, 0); gone = true; } } catch (_) {} } }
       if (gone) DVol[i] = 0; else a++; }
     live = a; M.drops = a;
   }
@@ -116,8 +122,8 @@ HH.bleed16 = (() => {
     const rt = performance.now(); let any = false; whoIs();
     for (const [u, r] of W16.by) {
       if (!r.w.length) continue; let recent = false; for (const w of r.w) { const s = (rt - w.r) / 1000; if (s >= 0 && s < 420 && !w.dry) recent = true; } if (!recent && !(r.dead && !r.ff16)) continue;
-      let b = B16.bones.get(u); any = true; if ((!b || rt - b.t > 3000) && u === me()) { people(); b = mine; } if (!b || rt - b.t > 3000 || (b.x - P.x) ** 2 + (b.z - P.z) ** 2 > 900) continue;
-      const D = b.D, dead = !!r.dead, e = who.get(u); if (dead && !r.drt) r.drt = recent ? rt : 1; if (!dead) r.ff16 = 1;
+      let b = B16.bones.get(u); any = true; if ((!b || rt - b.t > 3000) && u === me()) { people(); b = mine; } if (!b || rt - b.t > (W16.mem.has(u) ? 1e9 : 3000) || !W16.mem.has(u) && (b.x - P.x) ** 2 + (b.z - P.z) ** 2 > 900) continue;
+      const D = b.D, dead = !!r.dead, e = who.get(u), flat = b.lie || !!b.B && Math.abs(b.B[5]) < .5; /* flat: lying down, whatever pose put them there */ if (dead && !r.drt) r.drt = recent ? rt : 1; if (!dead) r.ff16 = 1;
       /* found dead: what had already run is put there at once, first as they stood, then as they lie */
       if (dead && !r.ff16) { r.ff16 = 1; if (!recent) { if (!B16.by.has(u)) { const m = B16.rec(u, D, true); if (m) { m.ff = 110; m.ffN = 0; m.src = found; m.W = r; } } continue; } }
       /* the heart */
@@ -127,19 +133,19 @@ HH.bleed16 = (() => {
       for (const w of r.w) { const s = (rt - w.r) / 1000; if (s < 0 || s > 420 || w.dry) continue; if (!w.ves) { w.ves = vessel(w, D); }
         /* an artery leaves half the time to reach help */
         if (w.ves === 'artery' && !w.lft && e && e.v && e.v.wound11 && w.by !== 'teeth') { w.lft = 1; e.v.wound11.left = Math.min(e.v.wound11.left, 75); }
-        const Q = VES[w.ves]; if (!Q.q) { w.dry = 1; continue; } const sev = .35 + .75 * w.v; let q = Q.q * sev * (Q.tau ? Math.exp(-s / (Q.tau * (.6 + .8 * w.v))) : 1) * press; if (w.ves === 'artery') q *= pulse * 2.1; else if (!dead) q *= .85 + .3 * pulse;
+        const Q = VES[w.ves]; if (!Q.q) { w.dry = 1; continue; } const sev = (.35 + .75 * w.v) * (w.fl || 1); /* fl: more than one great vessel under the same cut */ let q = Q.q * sev * (Q.tau ? Math.exp(-s / (Q.tau * (.6 + .8 * w.v))) : 1) * press; if (w.ves === 'artery') q *= pulse * 2.1; else if (!dead) q *= .85 + .3 * pulse;
         if (w.tied) { q *= Math.exp(-(w.tieS = (w.tieS || 0) + dt) / 3) * .5; if (w.tieS > 14) w.dry = 1; }
-        const hold = !dead && w.hold && s > .7 && s < 150; if (hold) q *= w.ves === 'artery' ? .62 : .38; if (dead) { /* no push behind it: only what gravity can drain */ w.dq = (w.dq ?? .05); q = Math.max(q, (Q.q + Q.in * 1.5) * sev * w.dq * Math.exp(-since / 70)); if (since > 260) { w.dry = 1; continue; } } else if (Q.tau && s > Q.tau * 2.6) { w.dry = 1; continue; }
+        const hold = !dead && w.hold && s > .7 && s < (w.hs || 150); if (hold) q *= w.ves === 'artery' ? .62 : .38; if (dead) { /* no push behind it: only what gravity can drain */ w.dq = (w.dq ?? .05); q = Math.max(q, (Q.q + Q.in * 1.5) * sev * w.dq * Math.exp(-since / 70)); if (since > 260) { w.dry = 1; continue; } } else if (Q.tau && s > Q.tau * 2.6) { w.dry = 1; continue; }
         if (!dead) r.loss = clamp(r.loss + (q + Q.in * press) * dt / 2.1e6, 0, 1);
         point(m, w, (rnd() - .5) * 1.7); const y = m._y, th = m._t; if (!B16.where(m, w.p, y, th, O6)) continue; const hold2 = hold ? .25 : 1, low = O6[1] - gy(O6[0], O6[2], O6[1]); if (dead) w.dq = low < .16 && O6[4] < .4 ? .85 : .05;
         w.V = (w.V || 0) + q * dt; if (w.V < 14 && w.ves !== 'graze') continue; let V = w.V; w.V = 0; M.last = w.ves;
         /* pressure: the jet, out along the wound and a little to where the vessel points */
-        if (w.ves === 'artery' && press > .1 && pulse > .35 && low > .04) { const q4 = m.q, cl = covered(m, w.p, y, th), v0 = 2.75 * Math.sqrt(press * Math.min(1.1, pulse)) * (cl ? .55 : 1) * (hold ? .5 : 1), J = V * (cl ? .22 : .46) * hold2, n = Math.min(5, Math.max(1, Math.round(J / 45))); if (w.jx === undefined) { w.jx = (rnd() - .5) * .7; w.jy = .25 + rnd() * .5; w.jz = (rnd() - .5) * .7; } for (let k = 0; k < n; k++) { const sp = v0 * (.72 + .4 * rnd()), j = .17; emit(O6[0] + O6[3] * .015, O6[1] + O6[4] * .015, O6[2] + O6[5] * .015, (O6[3] + w.jx + (rnd() - .5) * j) * sp, (O6[4] + w.jy + (rnd() - .5) * j) * sp, (O6[5] + w.jz + (rnd() - .5) * j) * sp, Math.max(4, J / n * (.4 + 1.2 * rnd())), u); } V -= J; M.jets++; }
+        if (w.ves === 'artery' && press > .1 && pulse > .35 && low > .04 && !(flat && low < .3 && O6[4] < .35) /* face down on it, the ground stops the jet */) { const q4 = m.q, cl = covered(m, w.p, y, th), v0 = 2.75 * Math.sqrt(press * Math.min(1.1, pulse)) * (cl ? .55 : 1) * (hold ? .5 : 1), J = V * (cl ? .22 : .46) * hold2, n = Math.min(5, Math.max(1, Math.round(J / 45))); if (w.jx === undefined) { w.jx = (rnd() - .5) * .7; w.jy = .25 + rnd() * .5; w.jz = (rnd() - .5) * .7; } for (let k = 0; k < n; k++) { const sp = v0 * (.72 + .4 * rnd()), j = .17; emit(O6[0] + O6[3] * .015, O6[1] + O6[4] * .015, O6[2] + O6[5] * .015, (O6[3] + w.jx + (rnd() - .5) * j) * sp, (O6[4] + w.jy + (rnd() - .5) * j) * sp, (O6[5] + w.jz + (rnd() - .5) * j) * sp, Math.max(4, J / n * (.4 + 1.2 * rnd())), u); } V -= J; M.jets++; }
         /* lying on it: it goes straight into the ground under them */
-        if (low < .13 && O6[4] < .35) { const g = gy(O6[0], O6[2], O6[1]), k = dead || b.lie ? .72 : .4; land(O6[0], g, O6[2], V * k, 0, -1, 0, true); V *= 1 - k; }
+        if (low < (flat ? .3 : .13) && O6[4] < .35) { const g = gy(O6[0], O6[2], O6[1]), k = dead || flat ? .8 : .4; land(O6[0], g, O6[2], V * k, 0, -1, 0, true); V *= 1 - k; }
         if (V > 0) B16.pour(m, w.p, y, th, V, w.ves === 'graze' ? 1.6 : 1); bright++;
         if (hold && !w.hand) { w.hand = 1; w.handT = rt; } }
-      if (e && r.w.some(w => w.hand) && !dead) hands(m, r, rt);
+      if ((e || W16.mem.has(u)) && r.w.some(w => w.hand) && !dead) hands(m, r, rt);
     }
     B16.need(any || live > 0 || need > 0 ? 1 : 0); return any;
   }
@@ -219,20 +225,20 @@ HH.bleed16 = (() => {
 
   function step(dt) {
     const t0 = performance.now(); try {
-      dt = Math.min(dt, .1); acc += dt; need = Math.max(0, need - dt); fly(dt); if (acc >= .045) { const d = acc; acc = 0; if (W16.by.size) bleed(d); else if (!live && need <= 0) B16.need(0); feeding(d); carrying(d); if (dirt) { dirtT += d; if (dirtT > .16) { dirtT = 0; dirt = false; for (let i = 0; i < LIST.length; i++) if (LIST[i].dirty) { const s = LIST[i]; s.dirty = 0; shape(s); lay(i); evidence(s); } } } }
+      dt = Math.min(dt, .1) * (M.rate ?? 1); acc += dt; need = Math.max(0, need - dt); fly(dt); if (acc >= .045) { const d = acc; acc = 0; if (W16.by.size) bleed(d); else if (!live && need <= 0) B16.need(0); feeding(d); carrying(d); if (dirt) { dirtT += d; if (dirtT > .16) { dirtT = 0; dirt = false; for (let i = 0; i < LIST.length; i++) if (LIST[i].dirty) { const s = LIST[i]; s.dirty = 0; shape(s); lay(i); evidence(s); } } } }
       B16.tick(dt); slow += dt; if (slow > 1) { slow = 0; slowTick(); }
     } catch (e) { M.err = 'tick ' + (e && e.message) + String(e && e.stack || '').slice(0, 200); } M.ms = M.ms * .95 + (performance.now() - t0) * .05;
   }
   /* the game's own step gives the pace (slow motion, hit stop). Inside a scene of hers the main tick does not run (055zzzzp): then the clock does */
   let owed = 0, tickAt = -1e9, drawAt = 0;
   HH.on('tick:filter', function (r, dt) { if (dt > 0) { owed += dt; tickAt = performance.now(); } return r; }, { id: 'claudeA/bleed16:tick', owner: 'claudeA', order: 99461 });
-  HH.on('render:before', function () { if (!M.on || !running) return; const t = performance.now(), d = t - tickAt < 400 ? owed : paused || inMenu || document.hidden ? 0 : Math.min(.1, (t - drawAt) / 1000); drawAt = t; owed = 0; if (d > 0) step(d); }, { id: 'claudeA/bleed16:frame', owner: 'claudeA', order: 5 });
+  HH.on('render:before', function () { if (!M.on || !running) return; const t = performance.now(), d = t - tickAt < 400 ? owed : paused || inMenu || document.hidden ? 0 : Math.min(.1, (t - drawAt) / 1000); drawAt = t; owed = 0; if (M.given !== undefined) { /* a scene with a clock of its own says how much time went by (055zzzzzj) */ let g = Math.min(.4, M.given); M.given = 0; while (g > .001) { const h = Math.min(.1, g); step(h); g -= h; } return; } if (d > 0) step(d); }, { id: 'claudeA/bleed16:frame', owner: 'claudeA', order: 5 });
   let dirtT = 0;
 
   /* ---------- drawing the ground ---------- */
   const VS = `attribute vec3 aPos;attribute vec2 aQ;attribute vec4 aA;attribute vec4 aB;attribute float aC;uniform mat4 uVP;uniform vec3 uCam;varying vec2 vQ;varying vec4 vA,vB;varying vec3 vW;varying float vD,vL;void main(){vQ=aQ;vA=aA;vB=aB;vL=aC;vW=aPos;vD=distance(aPos,uCam);gl_Position=vD>46.?vec4(2.,2.,2.,1.):uVP*vec4(aPos,1.);gl_Position.z-=.0009*gl_Position.w;}`;
   /* vA: kind (+10: drops, not a pool), seed, radius, stretch · vB: born, rain before, under a roof, how thick · vL: days it can be seen */
-  const FS = `/*nolight116*/precision highp float;uniform vec3 uCam,uSunD,uLit,uSky;uniform float uKey,uNow,uRain,uPass,uShW,uShK;uniform sampler2D uShM,uSfR,uSfS,uSfT;varying vec2 vQ;varying vec4 vA,vB;varying vec3 vW;varying float vD,vL;
+  const FS = `/*nolight116*/precision highp float;uniform vec3 uCam,uSunD,uLit,uSky;uniform float uKey,uNow,uRain,uPass,uShW,uShK;uniform sampler2D uShM,uSfR,uSfS,uSfT;uniform vec4 uPL[4],uPC[4];varying vec2 vQ;varying vec4 vA,vB;varying vec3 vW;varying float vD,vL;
 float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
 float crI=0.;float cr(vec2 p){vec2 i=floor(p),f=fract(p);float a=9.,b=9.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));vec2 o=g+vec2(h(i+g),h(i+g+7.3))-f;float d=dot(o,o);if(d<a){b=a;a=d;crI=h(i+g+13.7);}else if(d<b)b=d;}return sqrt(b)-sqrt(a);}
 void main(){float drops=step(9.5,vA.x),k=vA.x-10.*drops,sd=vA.y,R=vA.z,el=vA.w;vec2 w=vW.xz;float day=max(uNow-vB.x,0.),hr=day*24.,rn=max(uRain-vB.y,0.)*(1.-vB.z);
@@ -266,15 +272,18 @@ void main(){float drops=step(9.5,vA.x),k=vA.x-10.*drops,sd=vA.y,R=vA.z,el=vA.w;v
  float gl=clamp(wet*2.6,0.,1.)*m,gw=.75*(1.-gl)*(1.-gl)+.05;vec3 V=normalize(uCam-vW),N=normalize(vec3((g2-.5)*gw+(n(w*21.+sd)-.5)*.16,1.,(g3-.5)*gw+(n(w*19.+9.)-.5)*.16));
  float sp=pow(max(dot(N,normalize(V+uSunD)),0.),mix(18.,240.,gl))*uKey*(1.-shv),fr=.025+.55*pow(1.-max(dot(N,V),0.),5.);
  c+=gl*(sp*vec3(1.,.95,.86)*.85+uSky*fr);if(sand)c+=m*(1.-ag*.5)*uLit*vec3(.012,.0016,.001)*(1.-soak*.5);
+ /* fires, torches and lamps (031 has chosen the nearest): the wet film throws them back, and a thin one shows its red */
+ for(int i=0;i<4;i++){float pr=uPL[i].w;if(pr<.01)break;vec3 l=uPL[i].xyz-vW;float r=length(l),a=clamp(1.-r/pr,0.,1.);if(a<=0.)continue;l/=max(r,.01);a*=a;vec3 pc=uPC[i].rgb*a;float hl=max(dot(N,normalize(V+l)),0.);
+  c+=pc*gl*(pow(hl,mix(16.,130.,gl))*.95+pow(hl,14.)*.05)+pc*max(l.y,.12)*mix(vec3(.15,.008,.005),vec3(.085,.030,.018),ag)*(1.-exp(-den*.9))*exp(-den*.35)*(1.-soak*.6);}
  gl_FragColor=vec4(c,0.);}`;
   function ready() { if (GP) return; GP = mkProg(VS, FS); GB = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, GB); gl.bufferData(gl.ARRAY_BUFFER, GV.byteLength, gl.DYNAMIC_DRAW); lo = 0; hi = LIST.length - 1; }
-  const LIT = new Float32Array(3); let dProg = null, dBuf = null; const DV = new Float32Array(ND * 6 * 6), QX = [-1, 1, -1, 1, 1, -1], QY = [-1, -1, 1, -1, 1, 1];
+  const LIT = new Float32Array(3); let dProg = null, dBuf = null, PL4 = null, PC4 = null, PL0 = null; const DV = new Float32Array(ND * 6 * 6), QX = [-1, 1, -1, 1, 1, -1], QY = [-1, -1, 1, -1, 1, 1];
   bloodDraw = function () {
     if (!M.on || !HU.frame) return; try {
       const F = HU.frame, sd = sunDir(), up = clamp((sd[1] - .02) * 6, 0, 1) * (1 - (typeof WX !== 'undefined' ? WX.r || 0 : 0) * .7), lv = Math.max(F.sk.lvl, 0), sc = F.sk.sc; for (let i = 0; i < 3; i++) LIT[i] = Math.max(sc[i] * lv, F.amb) * 1.1;
-      if (LIST.length) { ready(); if (HH.bleed16base !== BASE) HH.bleed16base = BASE; const pr = GP; gl.useProgram(pr.p); gl.bindBuffer(gl.ARRAY_BUFFER, GB); if (hi >= lo) { hi = Math.min(hi, LIST.length - 1); if (hi >= lo) gl.bufferSubData(gl.ARRAY_BUFFER, lo * VPS * ST * 4, GV.subarray(lo * VPS * ST, (hi + 1) * VPS * ST)); lo = 1e9; hi = -1; }
+      if (LIST.length && !M.hush) { ready(); if (HH.bleed16base !== BASE) HH.bleed16base = BASE; const pr = GP; gl.useProgram(pr.p); gl.bindBuffer(gl.ARRAY_BUFFER, GB); if (hi >= lo) { hi = Math.min(hi, LIST.length - 1); if (hi >= lo) gl.bufferSubData(gl.ARRAY_BUFFER, lo * VPS * ST * 4, GV.subarray(lo * VPS * ST, (hi + 1) * VPS * ST)); lo = 1e9; hi = -1; }
         enableAttrs(pr.a.aPos, pr.a.aQ, pr.a.aA, pr.a.aB, pr.a.aC); gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, ST * 4, 0); gl.vertexAttribPointer(pr.a.aQ, 2, gl.FLOAT, false, ST * 4, 12); gl.vertexAttribPointer(pr.a.aA, 4, gl.FLOAT, false, ST * 4, 20); gl.vertexAttribPointer(pr.a.aB, 4, gl.FLOAT, false, ST * 4, 36); gl.vertexAttribPointer(pr.a.aC, 1, gl.FLOAT, false, ST * 4, 52);
-        gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform3f(pr.u.uSunD, sd[0], sd[1], sd[2]); gl.uniform3f(pr.u.uLit, LIT[0], LIT[1], LIT[2]); gl.uniform3f(pr.u.uSky, sc[0] * lv, sc[1] * lv, sc[2] * lv); gl.uniform1f(pr.u.uKey, up); gl.uniform1f(pr.u.uNow, now16() - BASE); gl.uniform1f(pr.u.uRain, rain); const sk = typeof shadowK831 === 'function' ? shadowK831() : 0; gl.uniform1f(pr.u.uShK, sk || 0); gl.uniform1f(pr.u.uShW, 1 / SX); gl.uniform1i(pr.u.uShM, 1); if (typeof SURF16 !== 'undefined' && SURF16.ok) { surf16Bind(); surf16Units(pr); } if (sk) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, SHD.tex); gl.activeTexture(gl.TEXTURE0); }
+        gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform3f(pr.u.uSunD, sd[0], sd[1], sd[2]); gl.uniform3f(pr.u.uLit, LIT[0], LIT[1], LIT[2]); gl.uniform3f(pr.u.uSky, sc[0] * lv, sc[1] * lv, sc[2] * lv); if (L116.pl && pr.u['uPL[0]']) { if (PL0 !== L116.pl) { PL0 = L116.pl; PL4 = L116.pl.subarray(0, 16); PC4 = L116.pc.subarray(0, 16); } gl.uniform4fv(pr.u['uPL[0]'], PL4); gl.uniform4fv(pr.u['uPC[0]'], PC4); } gl.uniform1f(pr.u.uKey, up); gl.uniform1f(pr.u.uNow, now16() - BASE); gl.uniform1f(pr.u.uRain, rain); const sk = typeof shadowK831 === 'function' ? shadowK831() : 0; gl.uniform1f(pr.u.uShK, sk || 0); gl.uniform1f(pr.u.uShW, 1 / SX); gl.uniform1i(pr.u.uShM, 1); if (typeof SURF16 !== 'undefined' && SURF16.ok) { surf16Bind(); surf16Units(pr); } if (sk) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, SHD.tex); gl.activeTexture(gl.TEXTURE0); }
         gl.enable(gl.BLEND); gl.depthMask(false); const cu = gl.isEnabled(gl.CULL_FACE); gl.disable(gl.CULL_FACE); const N = LIST.length * VPS; gl.uniform1f(pr.u.uPass, 0); gl.blendFunc(gl.ZERO, gl.SRC_COLOR); gl.drawArrays(gl.TRIANGLES, 0, N); gl.uniform1f(pr.u.uPass, 1); gl.blendFunc(gl.ONE, gl.ONE); gl.drawArrays(gl.TRIANGLES, 0, N); gl.depthMask(true); gl.disable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (cu) gl.enable(gl.CULL_FACE); }
       if (live) air(sd, up, sc, lv);
       if (LIST.length || live) restoreProgE();
@@ -284,16 +293,16 @@ void main(){float drops=step(9.5,vA.x),k=vA.x-10.*drops,sd=vA.y,R=vA.z,el=vA.w;v
   function air(sd, up, sc, lv) {
     if (!dProg) { dProg = mkProg(`attribute vec3 aPos;attribute vec3 aQ;uniform mat4 uVP;varying vec3 vQ;void main(){vQ=aQ;gl_Position=uVP*vec4(aPos,1.);}`, `/*nolight116*/precision highp float;uniform vec3 uLit;uniform float uKey;varying vec3 vQ;void main(){float r=length(vQ.xy*vec2(1.,1.));if(r>1.)discard;float t=1.-r*r;vec3 c=mix(vec3(.16,.006,.004),vec3(.055,.002,.0015),t);c*=uLit;c+=pow(max(1.-length(vQ.xy-vec2(-.32,.42))*1.9,0.),3.)*vec3(.9,.85,.8)*(.12+.5*uKey)*uLit;gl_FragColor=vec4(c,1.);}`); dBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, dBuf); gl.bufferData(gl.ARRAY_BUFFER, DV.byteLength, gl.DYNAMIC_DRAW); }
     let o = 0; for (let i = 0; i < ND; i++) { const V = DVol[i]; if (!(V > 0)) continue; const j = i * 3, x = DX[j], y = DX[j + 1], z = DX[j + 2], cx = camEx - x, cy = camEy - y, cz = camEz - z, ds = Math.hypot(cx, cy, cz) || 1; if (ds > 26) continue; const dia = Math.cbrt(V * 1.91) * .001, vx = DVv[j], vy = DVv[j + 1], vz = DVv[j + 2], sp = Math.hypot(vx, vy, vz) || 1, L = dia * .5 + sp * .0065, W = Math.max(dia * .5, ds * .00055); let sx = cy * vz - cz * vy, sy = cz * vx - cx * vz, sz = cx * vy - cy * vx; const l = Math.hypot(sx, sy, sz) || 1; sx *= W / l; sy *= W / l; sz *= W / l; const ux = vx / sp * L, uy = vy / sp * L, uz = vz / sp * L; for (let k = 0; k < 6; k++) { DV[o++] = x + sx * QX[k] + ux * QY[k]; DV[o++] = y + sy * QX[k] + uy * QY[k]; DV[o++] = z + sz * QX[k] + uz * QY[k]; DV[o++] = QX[k]; DV[o++] = QY[k]; DV[o++] = V; } }
-    if (!o) return; const pr = dProg; gl.useProgram(pr.p); gl.bindBuffer(gl.ARRAY_BUFFER, dBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, DV.subarray(0, o)); enableAttrs(pr.a.aPos, pr.a.aQ); gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(pr.a.aQ, 3, gl.FLOAT, false, 24, 12); gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uLit, LIT[0], LIT[1], LIT[2]); gl.uniform1f(pr.u.uKey, up); const cu = gl.isEnabled(gl.CULL_FACE); gl.disable(gl.CULL_FACE); gl.drawArrays(gl.TRIANGLES, 0, o / 6); if (cu) gl.enable(gl.CULL_FACE);
+    if (!o) return; const pr = dProg; gl.useProgram(pr.p); gl.bindBuffer(gl.ARRAY_BUFFER, dBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, DV.subarray(0, o)); enableAttrs(pr.a.aPos, pr.a.aQ); gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(pr.a.aQ, 3, gl.FLOAT, false, 24, 12); let lr = LIT[0], lg = LIT[1], lb = LIT[2]; const Q4 = L116.pl, C4 = L116.pc; if (Q4) for (let i = 0; i < 4 && Q4[i * 4 + 3] > 0; i++) { const j = i * 4, a = clamp(1 - Math.hypot(Q4[j] - DV[0], Q4[j + 1] - DV[1], Q4[j + 2] - DV[2]) / Q4[j + 3], 0, 1), w = a * a * .9; lr += C4[j] * w; lg += C4[j + 1] * w; lb += C4[j + 2] * w; } gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uLit, lr, lg, lb); gl.uniform1f(pr.u.uKey, up); const cu = gl.isEnabled(gl.CULL_FACE); gl.disable(gl.CULL_FACE); gl.drawArrays(gl.TRIANGLES, 0, o / 6); if (cu) gl.enable(gl.CULL_FACE);
   }
 
   /* ---------- save ---------- */
-  HH.on('extSave:filter', d => { try { if (LIST.length) d.stain16 = LIST.slice().sort((a, b) => b.V - a.V).slice(0, 260).map(s => [s.k, s.p, s.up, +s.x0.toFixed(2), +s.y.toFixed(2), +s.z0.toFixed(2), Math.round(s.V), +s.yaw.toFixed(2), +s.e.toFixed(2), +s.t.toFixed(3), s.in, +(rain - s.w).toFixed(2), s.sd, +s.sp.toFixed(2)]); } catch (_) {} return d; }, { id: 'claudeA/bleed16:save', owner: 'claudeA', order: 180344 });
+  HH.on('extSave:filter', d => { try { if (LIST.length) d.stain16 = LIST.filter(s => !s.m16).sort((a, b) => b.V - a.V).slice(0, 260).map(s => [s.k, s.p, s.up, +s.x0.toFixed(2), +s.y.toFixed(2), +s.z0.toFixed(2), Math.round(s.V), +s.yaw.toFixed(2), +s.e.toFixed(2), +s.t.toFixed(3), s.in, +(rain - s.w).toFixed(2), s.sd, +s.sp.toFixed(2)]); } catch (_) {} return d; }, { id: 'claudeA/bleed16:save', owner: 'claudeA', order: 180344 });
   function reset() { LIST.length = 0; DVol.fill(0); live = 0; lo = 1e9; hi = -1; rain = 0; last16 = null; BASE = now16() - 30; M.stains = 0; CA.u = null; mine = null; ver++; }
   HH.on('extLoad:filter', (q, d) => { try { reset(); for (const a of d && d.stain16 || []) { if (LIST.length >= CAPS) break; const s = { k: a[0], p: a[1], up: a[2], x: a[3], y: a[4], z: a[5], x0: a[3], z0: a[5], V: a[6], yaw: a[7], e: a[8], t: a[9], in: a[10], w: -a[11], sd: a[12], sp: a[13], R: .1, d: 1, n: 1, dirty: 1, ev: 1 }; LIST.push(s); dirt = true; } M.stains = LIST.length; } catch (_) {} return q; }, { id: 'claudeA/bleed16:load', owner: 'claudeA', order: 180344 });
   HH.on('startGame:before', reset, { id: 'claudeA/bleed16:reset', owner: 'claudeA', order: 180344 });
 
-  return { state: M, step, pooled, list: LIST, land, emit, back, add, kill, red, vessel, VES, kindAt, NAME, fly, bleed, get stop() { return S16.stop; }, set stop(f) { S16.stop = f; }, get rain() { return rain; }, set rain(v) { rain = v; }, get ver() { return ver; }, get live() { return live; }, relay: () => { for (let i = 0; i < LIST.length; i++) { shape(LIST[i]); lay(i); } } };
+  return { state: M, over, forget, clearAir: () => { DVol.fill(0); live = 0; }, step, pooled, list: LIST, land, emit, back, add, kill, red, vessel, VES, kindAt, NAME, fly, bleed, get stop() { return S16.stop; }, set stop(f) { S16.stop = f; }, get rain() { return rain; }, set rain(v) { rain = v; }, get ver() { return ver; }, get live() { return live; }, relay: () => { for (let i = 0; i < LIST.length; i++) { shape(LIST[i]); lay(i); } } };
 })();
 window.BLEED16 = BLEED16;
 /* ===================== [BLEED 16] END ===================== */

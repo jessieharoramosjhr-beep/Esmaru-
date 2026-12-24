@@ -19,7 +19,7 @@
 | [source/main/011-phase-2c-v54-the-face-scan.js](../../../source/main/011-phase-2c-v54-the-face-scan.js) | 1393491 |
 | [source/main/012-v82-the-look-pass-owner-2-november.js](../../../source/main/012-v82-the-look-pass-owner-2-november.js) | 170168 |
 | [source/main/013-v83-1-light-and-dread.js](../../../source/main/013-v83-1-light-and-dread.js) | 95848 |
-| [source/main/014-town-view-overhead-city-builder.js](../../../source/main/014-town-view-overhead-city-builder.js) | 143973 |
+| [source/main/014-town-view-overhead-city-builder.js](../../../source/main/014-town-view-overhead-city-builder.js) | 144871 |
 | [source/main/015-story-v85.js](../../../source/main/015-story-v85.js) | 53424 |
 | [source/main/016-piece-01.js](../../../source/main/016-piece-01.js) | 39277 |
 | [source/main/017-piece-02.js](../../../source/main/017-piece-02.js) | 134402 |
@@ -37,7 +37,7 @@
 | [source/main/029-city-law-v112.js](../../../source/main/029-city-law-v112.js) | 184539 |
 | [source/main/030-buildbook-v113.js](../../../source/main/030-buildbook-v113.js) | 311175 |
 | [source/main/031-narrative-v116.js](../../../source/main/031-narrative-v116.js) | 198189 |
-| [source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js](../../../source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js) | 151550 |
+| [source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js](../../../source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js) | 151973 |
 | [source/main/033-islandwear-v117.js](../../../source/main/033-islandwear-v117.js) | 143410 |
 | [source/main/034-story-v118.js](../../../source/main/034-story-v118.js) | 338864 |
 | [source/main/035-peoples-v118.js](../../../source/main/035-peoples-v118.js) | 114820 |
@@ -206,7 +206,7 @@
 | [source/main/055zzzi-encounter-takes.js](../../../source/main/055zzzi-encounter-takes.js) | 3711 |
 | [source/main/055zzzj-lisuna-voice.js](../../../source/main/055zzzj-lisuna-voice.js) | 7196 |
 | [source/main/055zzzk-birthday.js](../../../source/main/055zzzk-birthday.js) | 31946 |
-| [source/main/055zzzl-ralena-memory.js](../../../source/main/055zzzl-ralena-memory.js) | 55959 |
+| [source/main/055zzzl-ralena-memory.js](../../../source/main/055zzzl-ralena-memory.js) | 63453 |
 | [source/main/055zzzm-sisters-wood.js](../../../source/main/055zzzm-sisters-wood.js) | 24640 |
 | [source/main/055zzzn-wood-performance.js](../../../source/main/055zzzn-wood-performance.js) | 12641 |
 | [source/main/055zzzo-phone-faces.js](../../../source/main/055zzzo-phone-faces.js) | 2143 |
@@ -265,10 +265,11 @@
 | [source/main/055zzzzz9-village-light.js](../../../source/main/055zzzzz9-village-light.js) | 4898 |
 | [source/main/055zzzzza-lisuna-kit.js](../../../source/main/055zzzzza-lisuna-kit.js) | 4458 |
 | [source/main/055zzzzzb-bodies.js](../../../source/main/055zzzzzb-bodies.js) | 27434 |
-| [source/main/055zzzzze-wounds.js](../../../source/main/055zzzzze-wounds.js) | 30478 |
-| [source/main/055zzzzzf-wound-motion.js](../../../source/main/055zzzzzf-wound-motion.js) | 19135 |
-| [source/main/055zzzzzg-blood-maps.js](../../../source/main/055zzzzzg-blood-maps.js) | 45092 |
-| [source/main/055zzzzzh-bleeding.js](../../../source/main/055zzzzzh-bleeding.js) | 47124 |
-| [source/main/055zzzzzi-blood-on-things.js](../../../source/main/055zzzzzi-blood-on-things.js) | 16499 |
+| [source/main/055zzzzze-wounds.js](../../../source/main/055zzzzze-wounds.js) | 30613 |
+| [source/main/055zzzzzf-wound-motion.js](../../../source/main/055zzzzzf-wound-motion.js) | 19220 |
+| [source/main/055zzzzzg-blood-maps.js](../../../source/main/055zzzzzg-blood-maps.js) | 45148 |
+| [source/main/055zzzzzh-bleeding.js](../../../source/main/055zzzzzh-bleeding.js) | 49934 |
+| [source/main/055zzzzzi-blood-on-things.js](../../../source/main/055zzzzzi-blood-on-things.js) | 16862 |
+| [source/main/055zzzzzj-avela.js](../../../source/main/055zzzzzj-avela.js) | 8962 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 114028 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 114385 |

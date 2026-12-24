@@ -13,6 +13,7 @@
 | [tests/audio.cjs](../../../tests/audio.cjs) | 17416 |
 | [tests/aulinai-lead.cjs](../../../tests/aulinai-lead.cjs) | 502 |
 | [tests/autosave.cjs](../../../tests/autosave.cjs) | 7779 |
+| [tests/avela.cjs](../../../tests/avela.cjs) | 12257 |
 | [tests/blueprint-story.cjs](../../../tests/blueprint-story.cjs) | 7880 |
 | [tests/boardwalk-ruins.cjs](../../../tests/boardwalk-ruins.cjs) | 15998 |
 | [tests/body-controls.cjs](../../../tests/body-controls.cjs) | 13011 |
@@ -109,7 +110,7 @@
 | [tests/plant-life.cjs](../../../tests/plant-life.cjs) | 7467 |
 | [tests/plant-voice.cjs](../../../tests/plant-voice.cjs) | 2618 |
 | [tests/pole-and-flesh.cjs](../../../tests/pole-and-flesh.cjs) | 17423 |
-| [tests/ralena-memory.cjs](../../../tests/ralena-memory.cjs) | 22233 |
+| [tests/ralena-memory.cjs](../../../tests/ralena-memory.cjs) | 23910 |
 | [tests/ravine-pad.cjs](../../../tests/ravine-pad.cjs) | 2274 |
 | [tests/river-bath.cjs](../../../tests/river-bath.cjs) | 8455 |
 | [tests/river-world.cjs](../../../tests/river-world.cjs) | 7426 |
