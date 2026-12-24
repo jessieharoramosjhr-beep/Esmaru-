@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [tools/briefs/lead_page.py](../../../tools/briefs/lead_page.py) | 8778 |
+| [tools/briefs/lead_page.py](../../../tools/briefs/lead_page.py) | 8889 |
 | [tools/briefs/update-2026-12-22-sentences.json](../../../tools/briefs/update-2026-12-22-sentences.json) | 1530 |
 | [tools/briefs/update-2026-12-22-sisters.json](../../../tools/briefs/update-2026-12-22-sisters.json) | 16014 |
 | [tools/briefs/update-2026-12-22-supper.json](../../../tools/briefs/update-2026-12-22-supper.json) | 3424 |
@@ -31,6 +31,7 @@
 | [tools/briefs/update-2026-12-24-islanders.json](../../../tools/briefs/update-2026-12-24-islanders.json) | 4135 |
 | [tools/briefs/update-2026-12-24-landing.json](../../../tools/briefs/update-2026-12-24-landing.json) | 3594 |
 | [tools/briefs/update-2026-12-24-leads.json](../../../tools/briefs/update-2026-12-24-leads.json) | 2723 |
+| [tools/briefs/update-2026-12-24-new-faces.json](../../../tools/briefs/update-2026-12-24-new-faces.json) | 4618 |
 | [tools/briefs/update-2026-12-24-photorealism.json](../../../tools/briefs/update-2026-12-24-photorealism.json) | 7164 |
 | [tools/briefs/update-2026-12-24-plants.json](../../../tools/briefs/update-2026-12-24-plants.json) | 10960 |
 | [tools/briefs/update-2026-12-24-the-caves.json](../../../tools/briefs/update-2026-12-24-the-caves.json) | 3904 |

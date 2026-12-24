@@ -63,10 +63,72 @@ whole garment is flat-shaded and low in detail.
 **Everyone:** ordinary Castilians have no moving cloth, only one hem spring. Both leads are drawn by a shader that takes no
 world shadow, torch light or firelight (`L116.mk0`).
 
+## Lisuna's new head, skin and arms (24 Dec 2026)
+
+Made by `tools/leads/` (its README says how to run it) and drawn by `055zzz7a-lead-skin.js` (LEADSKIN16), one light for skin,
+cloth, eyes and hands that every person in the game is to share.
+
+**What is hers and what is new.** Her body, top and briefs are the supplied model, as Jessie asked ("she's dressed like that so
+she's easier to put clothes on in the game"). New: the head, joined to her own neck; the arms, brought to the measures above;
+all the skin; the eyes, lashes, brows and teeth. Her hands are the ones sculpted from Jessie's photos.
+
+**The face** is a MakeHuman-type head pushed toward the reference: 68 marks on the eyes, brows, nose, lips and jaw, found on
+the picture and on a render of her, until the two agree. Fine points are added where the picture shows more than the base
+mesh can hold. The skin tone, both lips, the shape of the brows and the places of the freckles come from the picture, with
+the picture's own light taken out. It shows about 0.7 pixels a millimetre, so everything finer is painted here at 6 to 9.
+
+What was read for it. "Search" means only a search result's text was read, because the page could not be opened here.
+
+- [S] Light goes into skin and comes out a few millimetres away, red farthest, so shadow edges turn soft and warm: [d'Eon and
+  Luebke 2007](https://developer.nvidia.com/gpugems/GPUGems3/gpugems3_ch14.html) (search). A cheap way to do it from the curve
+  of the surface: [Penner 2011](https://www.slideshare.net/slideshow/penner-preintegrated-skin-rendering-siggraph-2011-advances-in-realtime-rendering-course/13966747)
+  (search). [Jimenez 2015](https://graphics.unizar.es/papers/Separable-Subsurface-Scattering.pdf) (search).
+  - [G] Built as Penner's: each point of her head carries how sharply it curves and how thin it is (ears, nostrils).
+- [S] Light that has bounced inside a coloured hollow comes out coloured, so shade on skin is never grey: [Jimenez
+  2016](https://www.iryoku.com/downloads/Practical-Realtime-Strategies-for-Accurate-Indirect-Occlusion.pdf) (search).
+  - **Gap:** the numbers used in `lsAO` were not checked against the paper.
+- [S] A cone of open sky stored at each point gives soft shade under a brow or chin without a shadow map: [Oat and Sander
+  2007](https://cse.hkust.edu.hk/~psander/docs/aperture.pdf) (search).
+- [S] Upper lid 90 to 160 lashes of 7 to 8 mm, lower lid 75 to 80 of 5 to 6 mm: [Eyelash](https://en.wikipedia.org/wiki/Eyelash)
+  (search). Hers are drawn one by one.
+- [S] About 600 hairs in a brow: [BioNumbers 101511](https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101511) (search). It
+  varies widely between people: [PubMed 24385126](https://pubmed.ncbi.nlm.nih.gov/24385126/) (search).
+- [S] The crown of an upper front tooth is about 10.5 mm tall: [Pocket Dentistry](https://pocketdentistry.com/tooth-traits-of-the-permanent-dentition/)
+  (search). [G] the sizes of the other teeth.
+- **Gap:** no measured skin colour exists for an islander of the 1400s. Hers began as the reference picture's, which with the picture's
+  light taken out was pinker than her people. Since Jessie's word of 24 Dec ("Make sure none of these people look white") it is a golden
+  brown: lightness 48, hue 57 degrees, a little lighter than her mother's. Her palms and lips stay warmer.
+- **Firelight** comes from where the fire is: the nearest lamps and fires light skin, eyes, hair and hands from their own side (LEADSKIN16
+  reads the same lamps as the ground, `L116`).
+
+**Frame cost.** One draw for the head and one for the body, 30,157 points in all. Lashes and fine hairs are drawn within 2.6 m
+(1.2 m on low quality), eyes within 40 m, half-size pictures on phones. Nothing is allocated per frame.
+
+**Known limits.** The dress is still projected from the front, so its picture smears at the sides.
+
+## Lisuna's new hair (24 Dec 2026)
+
+Groomed offline by `tools/hair/lisuna.py`, drawn by `055zzz6za-strand-hair.js` (STRAND16), moved by HAIR16 as before
+(`docs/research/HAIR-MOTION.md`). Research and reasons: `docs/research/HAIR-LOOK.md`.
+
+- **Shape.** Long, close to the top of her head, parted above her left eye, down both sides of her face and over her
+  shoulders, in rounded waves that lie together. 125 locks; the hairline ends in short soft hairs; every lock ends in a point.
+- **The picture.** One sheet of strands (`game/characters/hair/strands.jpg`) made by `tools/hair/atlas.py`, for everyone's hair.
+- **On her skin.** `tools/hair/roots.py` darkens the scalp under the roots, thins it over the hairline and leaves a line of
+  skin at the parting. The shade her hair throws on her face and neck is stored in her model.
+- **Cost.** 28,558 points near her, 5,925 past a few metres; the seven guides move it. One draw solid, one soft at the edges.
+  "Cloth and hair" set to Light or Still in the settings still holds her hair still.
+- **Fixed on the way.** HAIR16 began again from rest after any frame longer than a quarter of a second, so on a slow phone her
+  hair never swung. Now only after a second and a half.
+
 ## State
 
 - [x] Art brief: the realism page, and since 24 Dec the photorealism page, lead it.
-- [x] Lisuna's lips: pink over the whole of both lips, in the live game (`game/characters/lisuna/body-2.jpg`, made by
-  `tools/lisuna/paint_lips.py`). A stopgap on her present head until the new one below is in.
-- [ ] Lisuna's new head and skin: being built with `tools/leads/` (not in the game yet).
-- [ ] Everything else in the list above. Not built yet.
+- [x] Lisuna's head, skin, arms, eyes, teeth, lashes and brows (above). Tests: `tests/lisuna-body.cjs`, `tests/hands.cjs`,
+  `tests/lisuna-life.cjs`.
+- [x] Her hair (above). Tests: `tests/hair-strands.cjs`, `tests/lisuna-body.cjs`.
+- [x] Ralena, Asha, Oren, Dara and Ivo: a face, skin, eyes, body, hands and hair of their own (`docs/research/PEOPLE-LOOK.md`). Tests:
+  `tests/people-look.cjs`, `tests/keilan-look.cjs`.
+- [ ] Aulinai and Oswin, then Amara, Willa, Lina and the rest.
+- [ ] Mateo through the same light; his hair and hat.
+- [ ] Clothing: everything in points 1 to 3 and 5 above. Not built yet.

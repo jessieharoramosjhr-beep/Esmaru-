@@ -59,7 +59,7 @@
 | [tests/ground-combat.cjs](../../../tests/ground-combat.cjs) | 4229 |
 | [tests/hair-strands.cjs](../../../tests/hair-strands.cjs) | 8386 |
 | [tests/hands-pad.cjs](../../../tests/hands-pad.cjs) | 2276 |
-| [tests/hands.cjs](../../../tests/hands.cjs) | 10015 |
+| [tests/hands.cjs](../../../tests/hands.cjs) | 10221 |
 | [tests/heed-play.cjs](../../../tests/heed-play.cjs) | 7000 |
 | [tests/her-safe-house.cjs](../../../tests/her-safe-house.cjs) | 11646 |
 | [tests/holding-house.cjs](../../../tests/holding-house.cjs) | 13605 |
@@ -75,7 +75,7 @@
 | [tests/landing-ways.cjs](../../../tests/landing-ways.cjs) | 24539 |
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
-| [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 6656 |
+| [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 9150 |
 | [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 149207 |
 | [tests/lisuna-cinema.cjs](../../../tests/lisuna-cinema.cjs) | 6182 |
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 15879 |
@@ -108,6 +108,7 @@
 | [tests/pale-performance.cjs](../../../tests/pale-performance.cjs) | 27164 |
 | [tests/pale-voice.cjs](../../../tests/pale-voice.cjs) | 16575 |
 | [tests/paths-check.cjs](../../../tests/paths-check.cjs) | 10227 |
+| [tests/people-look.cjs](../../../tests/people-look.cjs) | 10205 |
 | [tests/pet-rigs.cjs](../../../tests/pet-rigs.cjs) | 1326 |
 | [tests/plant-life.cjs](../../../tests/plant-life.cjs) | 7467 |
 | [tests/plant-voice.cjs](../../../tests/plant-voice.cjs) | 2618 |

@@ -129,3 +129,6 @@ tools/briefs/update-2026-12-24b.json, pictures in qa/homes).
 24 December update: the Keilan are brown, and no two alike (Jessie: "Make sure none of these people look white", then "There should be
 variations"). The Reference Art brief, the Game Bible, the Development Notes and the Playtest Screenshots open with it
 (tools/briefs/update-2026-12-24-islanders.json; pictures in qa/keilan-look, research in docs/research/peoples-appearance.md).
+24 December update: new faces, hair and light for Lisuna, Ralena, Asha, Oren, Dara and Ivo (Jessie: "Everybody should be a main
+character in their own way"). The Reference Art brief, the Game Bible, the Development Notes and the Playtest Screenshots open with it
+(tools/briefs/update-2026-12-24-new-faces.json; pictures in qa/people-look, reasons in docs/research/PEOPLE-LOOK.md).

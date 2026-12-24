@@ -4,6 +4,43 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## New models: Lisuna, Ralena, Asha, Oren, Dara and Ivo, 24 Dec: BUILT
+- Branch `claude/quirky-shannon-679xsr`, pushed to `main` when done. Jessie: "I want photorealism, not just realism", "the characters
+  in the mission should look just as good as the main character. Everybody should be a main character in their own way", "It looks like
+  a bad tv wig", "make sure that the pink on her lips is like on all of her lip".
+- One light for all of them: LEADSKIN16 (`055zzz7a`): skin, eyes, lashes, teeth, hands. The nearest fires and lamps light them from
+  their own side. World shadows fall on them.
+- Lisuna: a new head joined to the supplied body, arms brought to size, new skin (golden brown), pink over the whole of both lips, long
+  hair close to the top of her head and down both sides of her face. `docs/LEADS-LOOK.md`.
+- Her people: one model each, on her topology: face, skin, eyes, neck, arms, feet, Jessie's sculpted hands, and hair of their own
+  (`055zzz7b`, `055zzz6zb`). Their clothes are still the game's. Nobody is ever undressed under them: everyone wears undyed goatskin.
+  How a person is made: `tools/people/README.md`. Why each looks as they do: `docs/research/PEOPLE-LOOK.md`.
+- Ralena is old, with white hair and brows (Jessie: "Ralena is supposed to be old, give her white hair"). Her card in `game/story/cast.json` said
+  "middle-aged, greying" and is corrected; its age still says 50, the age Jessie recorded her at. In her memory of the raid she is
+  thirty-two and dark, and keeps the game's older body there until she has a young model.
+- Before making or changing anyone: read their row in "The fifteen" (Reference Art Brief) and their card in `cast.json`, and check the
+  finished model against both (Jessie: "look at the character briefs so you don't make mistakes like this again").
+- They load during the opening film. If they are late, the supper stays dark a moment longer (nine seconds at most), so nobody
+  changes face in front of her. Past 22 m (10 m on phones), for the long dead, or if a file never comes, the old body is drawn.
+- Hair: STRAND16 (`055zzz6za`), grown offline by `tools/hair`, moved by HAIR16 as before. `docs/research/HAIR-LOOK.md`.
+- Tests: `tests/people-look.cjs` (new), `tests/keilan-look.cjs`, `tests/lisuna-body.cjs`, `tests/hands.cjs`, `tests/hair-strands.cjs`.
+- Light on skin: past the light of a lit cheek on Jessie's own sheet, more light adds much less (`lsSkin`), so a low sun at the supper table
+  no longer turns brown faces pale. Check any new light with `tests/people-look.cjs supper` and look at the first picture.
+- Next, in this order (nothing below is started unless it says so):
+  1. Polish on these six: the pale speck at the corner of the mouth, bodies a little more orange than faces, Dara's angular curls, the
+     ends of Oren's beard, a pale streak on his forearm; a young, dark-haired Ralena for her memory of the raid.
+  2. The rest of her people, one push each: Aulinai and Oswin, then Amara, Willa, Lina, Kellan, Soren, Bram, Toma, Nessa, Tobin.
+  3. Clothes: real goatskin, rush and plait on the garments of `docs/CLOTHING.md` (tiles started in the session's own files, not in the
+     game), and tops, sashes, sandals and beads that fit each body instead of floating.
+  4. Mateo: his hair and cap, then the same skin and light as these.
+- Seen, not looked into: (a) in the first seconds of the supper on a slow machine, house walls and a crate can show as raw blocks while the
+  world loads; (b) `tests/story.cjs` on the merged build stopped passing at "dry, stationary start": on that island the founder slides 1.4 m
+  down a steep bank (grade .70) at the canoe; the rest of that run was not finished; (c) `tests/smooth-frame.cjs` gives "NaN" at its lazy
+  shadow step because the page takes longer than the test's 20 seconds here, so that step is unproven, not failed; (d) Hesa and Tavi stand
+  in Lisuna's village in settlers' gowns before any ship; (e) the ravine fight on uneven islands (seed 847347741).
+- Jessie's sheet shows Ralena's hair long and loose and Asha's in loose waves. The memory board and the cast list give Ralena a low knot
+  under a woven band and Asha two braids, and that is what was built. Ask which they want.
+
 ## The Keilan are brown, and differ from each other, 24 Dec: BUILT
 - Branch `claude/quirky-shannon-679xsr`, pushed to `main` when done. Jessie: "Make sure none of these people look white. They're
   literally from the Canary Islands, or they're based off of people from there, so it wouldn't make sense that they would be white",

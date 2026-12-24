@@ -5,6 +5,7 @@
  "statusLegend": {
   "canon": "Already in the game or earlier Jessie decisions",
   "jessie-2026-11-23": "Decided by Jessie with Claude B on 23 Nov 2026",
+  "jessie-2026-12-24": "Jessie, 24 Dec 2026: \"Ralena is supposed to be old, give her white hair\"",
   "proposed": "Claude B proposal; Jessie has not approved"
  },
  "dnaNotes": "Field names match randomDNA() in hollow-hearth.js. hair.col indexes HAIR_COLS/HAIR_NAMES; eye indexes EYE_COLS/EYE_NAMES; skinRGB overrides skin for the island (as seedValeResidents63 already does). Unlisted face keys are fixed values derived from the stable id. out (clothing) is left to Sol and the island dress system; signatureItem and look describe intent. uid must be assigned once per world and kept; it is not part of the identity spec.",
@@ -1913,8 +1914,8 @@
    },
    "voice": "Exact, bilingual, switches language mid-sentence when angry.",
    "look": [
-    "proposed",
-    "Middle-aged, tall, greying hair under a woven band, ink sash clasp, Castilian-cut sleeves on island dress."
+    "jessie-2026-12-24",
+    "Old, tall, white hair under a woven band, ink sash clasp, Castilian-cut sleeves on island dress."
    ],
    "dna": {
     "sex": "f",
@@ -1958,11 +1959,11 @@
     "eye": 1,
     "hair": {
      "style": "bun",
-     "col": 9
+     "col": 10
     },
     "beard": "none",
     "walk": "confident",
-    "hairName": "Grey",
+    "hairName": "White",
     "eyeName": "Hazel"
    },
    "inheritedFrom": {

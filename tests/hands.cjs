@@ -24,8 +24,10 @@ async function lab(q,sub,name,views){
       await set(state,'upper');await p.waitForTimeout(700);const rows=[],t=Date.now();while(Date.now()-t<secs*1000){rows.push(await J(`[...BHANDS.st.values()].slice(-1).map(s=>[...s[0].a,...s[1].a])[0]||[]`));await p.waitForTimeout(110)}
       assert(rows.length>10&&rows.every(r=>r.length===40&&r.every(Number.isFinite)),name+': bad finger angles in '+state);
       return {n:rows.length,range:rows[0].map((_,i)=>Math.max(...rows.map(r=>r[i]))-Math.min(...rows.map(r=>r[i]))),mean:rows[0].map((_,i)=>rows.reduce((a,r)=>a+r[i],0)/rows.length)}};
-    for(const [i,[s,v]] of views.entries()){await set(s,v);await p.waitForTimeout(900);const png=await p.screenshot({path:`${OUT}/${name}-${i+1}-${v}.png`});
-      const lit=await p.evaluate(async b=>{const im=new Image();im.src='data:image/png;base64,'+b;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>95&&d[i]>d[i+2]*1.25)n++;return n/(d.length/4)},png.toString('base64'));
+    // The lab's camera aims where the last frame left the hand, so on a busy machine a quick gesture can outrun it: look again.
+    for(const [i,[s,v]] of views.entries()){await set(s,v);await p.waitForTimeout(900);let lit=0;
+      for(let k=0;k<8&&lit<=.02;k++){if(k)await p.waitForTimeout(400);const png=await p.screenshot({path:`${OUT}/${name}-${i+1}-${v}.png`});
+        lit=await p.evaluate(async b=>{const im=new Image();im.src='data:image/png;base64,'+b;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>95&&d[i]>d[i+2]*1.25)n++;return n/(d.length/4)},png.toString('base64'))}
       assert(lit>.02,`${name} ${v}: no skin in the picture (${(lit*100).toFixed(1)}%)`)}
     const r=await (async()=>name==='mateo'?{hands:await J('ALVARO_MESH.hands'),err:await J('[ALVARO_MESH.handErr||null,HANDSKIN.err||null,BHANDS.err||null]')}:{hands:await J('LISUNA_BODY.hands||null'),err:await J('[LISUNA_BODY.handErr||null,HANDSKIN.err||null,BHANDS.err||null,HANDMOTION16.err]')})();
     assert(r.err.every(x=>x===null),name+' '+JSON.stringify(r.err));

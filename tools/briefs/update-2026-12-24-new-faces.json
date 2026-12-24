@@ -1,0 +1,107 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   NEW FACES",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Everybody is a main character",
+   "sections": [
+    [
+     "What Jessie asked",
+     "24 December 2026: \"I want photorealism, not just realism.\" And: \"The characters in the mission should look just as good as the main character. Everybody should be a main character in their own way.\""
+    ],
+    [
+     "Built: six people",
+     "Lisuna, Ralena, Asha, Oren, Dara and Ivo have a head, skin, eyes, hands and hair of their own. Skin has pores, sun, dust and years in it. Light goes a little way into it, so shadows have soft, warm edges.",
+     "qa/people-look/lab.jpg"
+    ],
+    [
+     "Faces",
+     "Each face comes from who they are: Ralena is old: Lisuna's bones under deep lines, white brows and white hair (Jessie: \"Ralena is supposed to be old, give her white hair\"). Dara squints from years of looking at the water. Ivo's lip was split and healed. Oren is broad, bearded and kind-eyed. Asha is nearly smiling."
+    ],
+    [
+     "Read who they are first",
+     "Before anyone is made or changed: their row in \"The fifteen\" in this brief, and their card in game/story/cast.json. Age, hair, build and what they always wear come from there."
+    ],
+    [
+     "Hair",
+     "Hair is locks and single hairs, never a cap. It thins out at the hairline, shows skin at the parting, ends in points and throws shade on the face. Lisuna's is long, close to the top of her head and falls down both sides of her face. Ralena wears a low knot under a woven band, Asha two braids, Oren a small knot and a full beard, Dara short curls, Ivo a crop."
+    ],
+    [
+     "Lips",
+     "The colour covers the whole of both lips, softer at the edge. Never a line of pink on the inside only."
+    ],
+    [
+     "Firelight",
+     "A face is lit from where the fire is, warm on one side and dark on the other."
+    ]
+   ],
+   "fixes": [
+    [
+     "Keeps the names straight; teaches rush",
+     "Old, with white hair under a woven band; keeps the names straight; teaches rush",
+     "part"
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Her people have faces",
+   "sections": [
+    [
+     "What Jessie asked",
+     "24 December 2026: \"Everybody should be a main character in their own way.\" Her mother and her people come first, because the player looks at them, not at her, in the first three days."
+    ],
+    [
+     "In the story",
+     "At the birthday supper Ralena, Asha, Dara and Ivo sit across the fire with faces of their own. Oren waits at the wall in the afternoon. Whoever Lisuna loses later is someone the player has looked in the eye."
+    ],
+    [
+     "Still to come",
+     "Aulinai and Oswin, then Amara, Willa, Lina and the rest of the village, then Mateo."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "New faces, hair and light",
+   "sections": [
+    [
+     "The pieces",
+     "055zzz7a LEADSKIN16: one light for skin, eyes, lashes and hands. 055zzz7: Lisuna. 055zzz7b PEOPLE16: her people. 055zzz6za STRAND16: hair made of locks and single strands. 055zzz6zb: her people's hair. Made offline by tools/leads, tools/people and tools/hair."
+    ],
+    [
+     "Loading",
+     "Each person is about 4 MB. They load one after another during the opening film and stay for her first days. If they are late the scene stays dark a moment longer, nine seconds at most. Everyone else's model is freed when nobody has seen them for two minutes."
+    ],
+    [
+     "Cost",
+     "Drawn within 22 m, 10 m on phones, with a lighter list of triangles past 1.7 m, half-size pictures on phones, and nothing allocated in a frame. Beyond that, the old body."
+    ],
+    [
+     "Tests",
+     "tests/people-look.cjs shows each of them in the character lab and plays the supper on the virtual pad. tests/keilan-look.cjs lines the village up by day, at dusk and at night."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "New faces, 24 December",
+   "images": [
+    [
+     "qa/people-look/supper-3.jpg",
+     "The birthday supper: Ralena across the fire."
+    ],
+    [
+     "qa/people-look/supper-1.jpg",
+     "The table as the supper starts."
+    ],
+    [
+     "qa/keilan-look/1-day.jpg",
+     "Ralena, Asha, Oren, Dara and Ivo at noon."
+    ],
+    [
+     "qa/keilan-look/4-dusk.jpg",
+     "The same five at dusk."
+    ]
+   ]
+  }
+ }
+}
