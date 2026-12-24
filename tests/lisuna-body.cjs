@@ -28,6 +28,8 @@ const server = http.createServer((req, res) => {
     await page.waitForFunction(() => LISUNA_BODY.draws > 3, null, { timeout: 30000 });
     const meta = await page.evaluate(() => ({ H: LISUNA_BODY.meta.height, parts: LISUNA_BODY.meta.parts }));
     assert.equal(meta.H, 1.6); assert.ok(meta.parts.body.max[1] > 1.59 && meta.parts.body.max[1] < 1.61);
+    // A steady light breeze: the island's weather builds and its gusts come and go, and whether one fell inside the moment her hair was measured was luck.
+    await page.evaluate(js => __fix111.ev(js), "Object.defineProperty(AIR117,'base',{get:()=>1.1,set(){}});Object.defineProperty(AIR117,'t',{get:()=>4,set(){}});{const d0=drawHumanMesh;drawHumanMesh=function(...a){if(a[12])window.__vp=Array.from(a[12].vp||mVP);const r=d0.apply(this,a);window.__bones=Array.from(HU.bones.subarray(0,56*16));return r}}0");
     const bones = () => page.evaluate(() => Array.from(LISUNA_BODY.sample));
     const seen = {};
     for (const [i, [state, yaw, view]] of [['idle-neutral', 0, 'full'], ['idle-neutral', 1.57, 'full'], ['idle-neutral', 3.14, 'full'], ['idle-afraid', 0, 'full'],
@@ -41,10 +43,24 @@ const server = http.createServer((req, res) => {
         assert.ok(drop>.1,state+' elbow stays at shoulder height');
       }
       if (!seen[state]) seen[state] = joints;
+      // Her hands are a second mesh with their own shader: they must read as the same skin as the forearm they grow from.
+      if (i === 0) for (const [side, e, h, k] of [['left', 4, 19, 32], ['right', 6, 21, 47]]) {
+        const c = await page.evaluate(async ([e, h, m]) => {
+          const im = new Image(); im.src = CHARLAB.capture(); await im.decode(); const k = document.createElement('canvas'); k.width = im.width; k.height = im.height; const g = k.getContext('2d'); g.drawImage(im, 0, 0);
+          const V = window.__vp, B = window.__bones, at = j => [12, 13, 14].map(q => B[j * 16 + q]), E = at(e), W = at(h), K = at(m);   // elbow, wrist, the middle finger's knuckle
+          return [W.map((v, q) => v + (E[q] - v) * .22), W.map((v, q) => v + (K[q] - v) * .6)].map(p => { const w = V[3] * p[0] + V[7] * p[1] + V[11] * p[2] + V[15], x = (V[0] * p[0] + V[4] * p[1] + V[8] * p[2] + V[12]) / w, y = (V[1] * p[0] + V[5] * p[1] + V[9] * p[2] + V[13]) / w;
+            const d = g.getImageData(Math.round((x * .5 + .5) * k.width) - 1, Math.round((.5 - y * .5) * k.height) - 1, 3, 3).data, s = [0, 0, 0]; for (let q = 0; q < 36; q += 4) for (let z = 0; z < 3; z++) s[z] += d[q + z] / 9; return s; });
+        }, [e, h, k]);
+        const [arm, hand] = c, lum = v => v[0] * .3 + v[1] * .59 + v[2] * .11, hue = v => v[0] / Math.max(1, v[2]);
+        console.log(side, 'forearm', arm.map(Math.round).join(), 'hand', hand.map(Math.round).join());
+        assert.ok(lum(hand) / lum(arm) > .55 && lum(hand) / lum(arm) < 1.7, side + ' hand is as light as its forearm');
+        assert.ok(hue(hand) / hue(arm) > .72 && hue(hand) / hue(arm) < 1.4, side + ' hand is the colour of its forearm');
+      }
       // Her hair moves (Jessie, 22 Dec: "it looks so stiff"): the spring follows her head's motion while she runs,
       // and settles while she stands.
       if (state === 'run' || state === 'idle-neutral') {
-        if (state === 'idle-neutral') await page.waitForTimeout(2500);   /* a turn swings the hair for a few seconds */
+        /* a turn swings the hair for a few seconds of its own time: on a slow machine the strands run slower than the clock */
+        if (state === 'idle-neutral') { const n0 = await page.evaluate(() => LISUNA_BODY.hair ? LISUNA_BODY.hair.steps : 0); for (let k = 0; k < 200 && await page.evaluate(n => LISUNA_BODY.hair && LISUNA_BODY.hair.steps - n < 270, n0); k++) await page.waitForTimeout(150); }
         let most = 0;
         for (let k = 0; k < 16; k++) { const w = await page.evaluate(() => Array.from(LISUNA_BODY.sway)); most = Math.max(most, Math.hypot(...w)); await page.waitForTimeout(50); }
         console.log(state, 'hair sway', most.toFixed(4));

@@ -222,7 +222,8 @@ looking like that.
     chunk, culled by distance and by chunk.
   - The time caves already cover their blocks this way (`tcDress112`, 054i). The shell sits a little inside the air, so
     the block faces behind it are hidden.
-- **"Painted realism, muted earth colours, real weight and wear."**
+- **"Photorealism: it should pass for a photograph. Muted earth colours, real weight and wear."** (The art brief's line since
+  24 Dec 2026; it said "painted realism" before 23 Dec.)
   - The palette comes from the brief's island colours and Jessie's tube photos: basalt black and grey walls, rust and
     red-ochre bands where the lava oxidised, a yellow-ochre floor, a glazed sheen on the roof, and white and orange
     lichen only near mouths and skylights where light reaches.

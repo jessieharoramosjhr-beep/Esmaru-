@@ -52,10 +52,10 @@ HH.ralenaMemory=(()=>{
   const ramp=(v,l,h)=>smooth((v-l)/(h-l));
   const running16=t=>t>=11.65&&t<69;   // the run and the struggle: her body at full effort
   const steel={m:'steel16',hand:'r',rot:[1.48,0,0]};
-  const recoil=[.25,-.55,.36,-.49],knees=[.43,-2.07,1.32,-1.79],kick=new Float32Array(4);
+  const recoil=[.25,-.55,.36,-.49],knees=[.43,-2.07,1.32,-1.79],pulls=[1.4,-.42,1.36,-.38],kick=new Float32Array(4);
   const amber=[1,.63,.34],sky=[.53,.71,1];
   // Only one recollection is on stage. Pose callbacks run after the cast is submitted.
-  const gesture={force:0,rest:0,tap:0,heave:0};
+  const gesture={force:0,rest:0,tap:0,heave:0,row:0};
   function cradle(A,k){
     A.ra+=(.28-A.ra)*k;A.rf+=(1.64-A.rf)*k;A.rz+=(-.93-A.rz)*k;
     A.T1[0]-=.09*k;A.H1[0]-=.21*k;
@@ -200,6 +200,14 @@ HH.ralenaMemory=(()=>{
       if(k>.3)A.legs=knees;
       if(fall>.98)C117_POSE.lie(A,D);
     },
+    // One man at two oars. He sits with his back to where he is going, so he faces the strand he is leaving. Hands away and
+    // back bent at the catch, legs and back pull it through, arms last; then slowly forward again. gesture.row: the stroke.
+    oars16(A,D){
+      const q=.5+.5*cos(gesture.row),late=q*q*(3-2*q);   // 1 at the catch, 0 at the finish; the arms bend at the end of the pull
+      A.P0[0]=.12;A.P0[1]=0;A.legs=pulls;
+      A.T1[0]=.26-.66*q;A.H1[0]=.02+.3*q;
+      A.la=A.ra=.5+.72*q;A.lf=A.rf=1.62-1.48*late;A.lz=-.06;A.rz=.06;
+    },
     // The struggle, staged from Jessie's reference board (22 Dec, nine frames): she lunges at him, one arm straining
     // out toward his body, fingers spread; her sister's husband has her round the ribs from behind, his head beside
     // hers; her sister hauls her other arm back with both hands; both of them sit back into it, knees bent, feet dug
@@ -252,7 +260,7 @@ HH.ralenaMemory=(()=>{
   // Sample the ocean flood fill used for canoe landings. The father stands on
   // dry sand just inside the tide line. Never stage on an inland pond.
   const night={tod:.745,grade:'none',rain:0,fog:.96,noWorld:true,sunF:.07,amb:.22,
-    lens16:1,marine16:{near:2.1,far:24,color:[.165,.235,.33]}};
+    lens16:1,marine16:{near:2.1,far:24,color:[.165,.235,.33],veil:.5}};   // veil: how much of the night's mist, so that the man at the oars can be seen
   function* survey(island){
     const wet=HH.shore18.oceanMap(),land=island.site.land;
     let best=Infinity,site=null;
@@ -294,6 +302,11 @@ HH.ralenaMemory=(()=>{
         if(!lawLOS(rx,c117Gy(rx,rz)+1.28,rz,X,base+1.2,Z)||lisunaTrunkBetween(rx,rz,X,Z))cost+=120;
         if(lisunaLensRoom(X,base+1.3,Z)<.54)cost+=42;
         if(lisunaGrowthBetween(rx,c117Gy(rx,rz)+1.28,rz,X,base+1.2,Z))cost+=16;
+        // She must see him when he is down, too (24 Dec): a bank between them hid him in every wide shot. The line from her
+        // eyes to a man lying on the sand has to pass the ground by the height of the grass.
+        {const ey=c117Gy(rx,rz)+1.5;let clear=9;
+          for(let d=1.5;d<11;d+=.75)clear=Math.min(clear,ey+(base+.3-ey)*(1-d/12.5)-c117Gy(X+u*d,Z+v*d));
+          if(clear<.5)cost+=(.5-clear)*70}
         if(cost<best){site={x:X+u*6.1,z:Z+v*6.1,u,v,a,base,cost};best=cost}
       }
     }
@@ -430,6 +443,12 @@ HH.ralenaMemory=(()=>{
         const n=Math.floor((t-5.9)/.62);
         if(Math.floor((old-5.9)/.62)<n||old<5.9)effect(5,.2*(1-(t-5.9)/7.2),WASH[n%4],.32,.94);
       }
+      // His oars, over water that has gone quiet: the creak of the straps as he leans on them, the blades going in. Fainter
+      // with every pull. [G] the straps; the sound is hide and wading water, both recorded.
+      if(skiff.on&&t>skiff.go&&t<38&&!flash){
+        const n=Math.floor((t-skiff.go)*2.17/(2*PI)),was=Math.floor((old-skiff.go)*2.17/(2*PI));
+        if(n>was){const v=Math.pow(1-(t-skiff.go)/(38-skiff.go),1.4);effect(7,.2*v,HIDE[n%6],.42,.62);effect(5,.15*v,WASH[n%4],.3,.78)}
+      }
       const running=t>=11.65&&t<24.4,resist=t>=25&&t<69&&released<0;
       // The struggle is A taps: each one a blow against their arms, felt in the hands.
       if(resist&&tapped){
@@ -553,6 +572,7 @@ HH.ralenaMemory=(()=>{
     function begin(){
       // Test harnesses may jump from preparation directly to the first shot.
       while(!set){const q=search.next();if(q.done)set=q.value}
+      berth();
       started=true;night.marine16.far=24;prime();load(0);load(1);sound(0,.72);
       foam.x=set.x-set.u*9;foam.z=set.z-set.v*9;
       water.play().catch(()=>{});cicada.play().catch(()=>{});
@@ -645,6 +665,55 @@ HH.ralenaMemory=(()=>{
       p.spd=p.v16;p.mvf=Math.min(1,p.v16/1.2);p.anim=p.ph16+p.seed;p.talk=!!caption&&(index===2||index===5?p===sister:index===4?p===brother:p===ralena);
       C117.cast.push(p);
     }
+    // The boat he came in (Jessie, 24 Dec: "You should be able to see the man who killed avela rowing away as the pale ones
+    // come"). It lies afloat off the strand from the start, bow along the shore. He wades out to it, shoves it off, and
+    // rows across her sight and out to sea while the Pale close on Avela; at her last look his lamp is a speck far out on the water. A ship's small boat [S]: the batel took
+    // people to and from a beach the ship could not reach. [G] one man at two oars; the lantern at his feet; his pace.
+    const skiff={on:false,r:0,f:0,wr:0,wf:0,w:0,s:0,at:1e9,go:1e9,x:0,z:0,yaw:0,M:null},SK=.72,OUT=73.2,seat=[0,0,0],berthed={r:0,f:0};
+    // Along the strand past Avela, bending out to sea; straight on from 14 m.
+    function lane(s){const q=Math.min(s,14),o=s-q;berthed.r=skiff.r-14*(1-Math.exp(-q/14))-.368*o;berthed.f=skiff.f+.2*q+.024*q*q+.872*o;return berthed}
+    function berth(){
+      skiff.on=false;if(typeof W117!=='function'||typeof c117Pt!=='function')return;
+      const w=skiff.w=W117(),deep=(r,f)=>w-c117Gy(set.x+set.v*r-set.u*f,set.z-set.u*r-set.v*f);
+      let best=30,R=0,F=0;
+      for(let r=5;r<=8.5;r+=.5)for(let f=7;f<=15;f+=.5){
+        if(!(deep(r,f)>=.45))continue;
+        let c=abs(f-11)+.7*abs(r-6.5);skiff.r=r;skiff.f=f+.7;
+        for(let s=0;s<=18&&c<best;s++){
+          const q=lane(s);if(!(deep(q.r,q.f)>.5))c+=8;
+          const x=set.x+set.v*q.r-set.u*q.f,z=set.z-set.u*q.r-set.v*q.f;
+          for(const tr of treeCanopies)if(!tr.felled&&abs(tr.x-x)<2&&abs(tr.z-z)<2)c+=9;
+        }
+        if(c<best){best=c;R=r;F=f+.7;skiff.on=true}
+        break;   // the first water deep enough on this line
+      }
+      skiff.r=R;skiff.f=F;skiff.wr=R+1.6;skiff.wf=F-.85;skiff.at=5.85+hypot(skiff.wr-.09,skiff.wf-6.37)/1.15;skiff.go=skiff.at+1.9;
+    }
+    function boat(t){
+      if(!skiff.on||t>=OUT)return false;
+      const row=Math.max(0,t-skiff.go),shove=ramp(t,skiff.at+.2,skiff.at+1.7);
+      gesture.row=row*2.17;                                     // about 21 strokes a minute
+      // It runs on between strokes: fastest as the blades come out.
+      skiff.s=.9*shove+.95*(row-1.1*(1-Math.exp(-row/1.1)))-.095*(sin(gesture.row+.9)-sin(.9))*Math.min(1,row);
+      const q=lane(skiff.s),r=q.r,f=q.f,n=lane(skiff.s+.3),dr=n.r-r,df=n.f-f;
+      skiff.x=set.x+set.v*r-set.u*f;skiff.z=set.z-set.u*r-set.v*f;
+      skiff.yaw=c117Yaw(set.v*dr-set.u*df,-set.u*dr-set.v*df);
+      const M=skiff.M=c117TRS(skiff.x,skiff.w+.02+sin(t*1.3)*.03,skiff.z,skiff.yaw,sin(t*.9)*.015+.02*sin(gesture.row),sin(t*1.1)*.03,SK);
+      c117Put('longboat',M);const H=C117.LB;
+      if(H)for(const side of [-1,1]){
+        const p=H.pt(.36,1,side),live=row>0&&t<OUT,reach=cos(gesture.row),in_=sin(gesture.row);
+        const swing=live?.62*reach:1.2,dip=live?(in_>0?.27:-.03):-.03;
+        c117Put('oar',mM(mM(M,mT(p[0],p[1]+.12,p[2])),mM(mM(mRy(side>0?swing:PI-swing),mRz(-dip)),mT(-.72,0,0))));
+      }
+      if(H){
+        const l=c117Pt(M,[0,H.sheer(.1)-.06,H.pt(.1,1,1)[2]]);   // on the stern bench, before him: it lights him, and it is what she sees last
+        c117Put('lantern',c117TRS(l[0],l[1],l[2],skiff.yaw,0,0,.62));
+        // the flame, and the damp air lit round it
+        c117Put('glow',c117TRS(l[0],l[1]+.13,l[2],0,0,0,.42),SKIFF_FLAME);c117Put('glow',c117TRS(l[0],l[1]+.13,l[2],0,0,0,1.3),SKIFF_HALO);c117Put('glow',c117TRS(l[0],l[1]+.13,l[2],0,0,0,3.4),SKIFF_AIR);
+        c117Light(l[0],l[1]+.42,l[2],3.6,amber,1.5,true);
+      }
+      return !!H;
+    }
     const eye={},still={dead:true,lid:1};
     // Their faces too (the reference: all three faces are the scene). The captured performance, sampled into a pooled
     // object per person (no allocation per frame); the jaw is left to the voice while they speak.
@@ -664,8 +733,8 @@ HH.ralenaMemory=(()=>{
     // One night, start to end (Jessie, 22 Dec: the warm opening was afternoon light, then it "randomly goes night").
     // The warmth comes from the lamp she carried down to the canoe (aulin, a clay oil lamp: KEILAN72 objects), not from
     // the sun. She sets it on the sand and it keeps burning there through everything that follows. Built once.
-    const evening={...night,amb:.26,lens16:.86,marine16:{near:2.6,far:27,color:night.marine16.color}};
-    const hull={},lamp={},LAMP_FLAME={add:true,tint:[1,.6,.28],a:.5};
+    const evening={...night,amb:.26,lens16:.86,marine16:{near:2.6,far:27,color:night.marine16.color,veil:.5}};
+    const hull={},lamp={},LAMP_FLAME={add:true,tint:[1,.6,.28],a:.5},SKIFF_FLAME={add:true,tint:[1,.66,.32],a:.95},SKIFF_HALO={add:true,tint:[1,.52,.2],a:.16},SKIFF_AIR={add:true,tint:[1,.5,.2],a:.05};
     // The canoe and the lamp stay where they were left for the whole memory (they used to vanish after the opening).
     // Both sit clear of every path: his walk off (+r), the Pale closing on him (landward of 6.1 m), the family behind her.
     function drawShore(){
@@ -697,7 +766,7 @@ HH.ralenaMemory=(()=>{
         // In slow motion: about 0.4 s of the cut stretched over the 0.7 s flash.
         const k=3.95+.3*clamp((t-BLADE_AGAIN)/FLASH,0,1);
         put(ralena,0,-6.35,0,'witness16');put(father,0,6.1,PI+.18,'loss16');father.k=k;father.face=null;
-        put(raider,.09,6.37,PI+.18,'seize16');raider.k=k;raider.held=steel;
+        put(raider,.09,6.37,PI+.18,'seize16');raider.k=k;raider.held=steel;raider.look=null;raider.airborne=false;
         lens('blade',.98,4.95,1.38,0,6.1,1.42);   // closer than the first time: the hands at his throat
         c117Light(raider.x+set.v*1.6,raider.y+1.7,raider.z-set.u*1.6,2.5,sky,.69,false);
         c117Light(father.x-set.u*1.96,father.y+2.4,father.z-set.v*1.96,4.5,sky,1.58,false);
@@ -727,13 +796,26 @@ HH.ralenaMemory=(()=>{
       HH.encounterTakes.face(ralena,t<58?'scared':'sad',t,t>4?.96:.6,0);
       if(ralena.face&&ralena.talk)ralena.face.jaw=(t>4.9&&t<73?.86:.35)*(.66+.34*sin(t*16));
       father.face=t>=7?still:null;
-      // After the blade he walks away down the waterline, unhurried, the steel still in his hand, and the sea fog takes
-      // him. (Jessie, 22 Dec: he used to vanish mid-shot at 12.8 s.) He is drawn until he is past the fog's far edge,
-      // so he never pops out of a frame. [G] Raiders came and went by sea, so he keeps to the wash.
+      // After the blade he walks off, unhurried, wades out to his boat and rows away (Jessie, 24 Dec). The steel stays in his
+      // hand until he needs both. On a strand with no water deep enough beside it he walks on until the haze takes him, as he
+      // did before (22 Dec: he used to vanish mid-shot at 12.8 s).
       {
         const u=Math.max(0,t-5.35),d=u<1?.5*u*u:u-.5;   // eases off from standing, then a steady 1.15 m/s
-        const r=.09+1.15*d,fw=Math.min(9.3,6.37+.3*d);
-        if(r<34){
+        const afloat=boat(t),q=afloat?lane(skiff.s):null;
+        // To the stern of his boat, and then with it.
+        const r=!afloat?.09+1.15*d:t<skiff.at?.09+(d*1.15)/hypot(skiff.wr-.09,skiff.wf-6.37)*(skiff.wr-.09):skiff.wr+q.r-skiff.r;
+        const fw=!afloat?Math.min(9.3,6.37+.3*d):t<skiff.at?6.37+(d*1.15)/hypot(skiff.wr-.09,skiff.wf-6.37)*(skiff.wf-6.37):skiff.wf+q.f-skiff.f;
+        if(afloat&&t>=skiff.at+1.7){                      // aboard: on the middle thwart, facing the stern
+          const H=C117.LB;seat[1]=H.sheer(.5)-.17;seat[2]=H.pt(.5,1,1)[2];const at=c117Pt(skiff.M,seat);
+          put(raider,r,fw,0,'oars16');raider.x=at[0];raider.y=at[1];raider.z=at[2];raider.yaw=skiff.yaw+PI;raider.airborne=true;raider.held=null;
+          // He watches her: his head turns toward the strand as the boat swings.
+          let a=c117Yaw(father.x-at[0],father.z-at[2])-raider.yaw;a=Math.atan2(sin(a),cos(a));raider.look=clamp(a,-.8,.8);
+        }else if(afloat){
+          const to=Math.atan2(skiff.wr-.09,skiff.wf-6.37);   // the way he walks; then round to put his weight on the stern
+          put(raider,r,fw,PI+.18+(to-PI-.18)*ramp(t,5.2,6.36)+(-1.35-to)*ramp(t,skiff.at-.5,skiff.at+.2),t<5.76?'seize16':t>=skiff.at?'shove16':null);
+          raider.look=null;raider.airborne=false;if(t>=skiff.at)raider.k=ramp(t,skiff.at+.2,skiff.at+1.7);
+          raider.held=t<skiff.at?steel:null;
+        }else if(!skiff.on&&r<34){
           put(raider,r,fw,PI+.18-1.49*ramp(t,5.2,6.36),t<5.76?'seize16':null);
           raider.held=steel;
         }
@@ -792,10 +874,19 @@ HH.ralenaMemory=(()=>{
       else if(t<2.65)lens('freeze',.16,f+1.3-.5*guide*smooth((t-1.15)/1.5),1.4,0,f,1.38);
       else if(t<5.4)lens('blade',1.13-.21*guide*ramp(t,2.65,5.4),4.95,1.38,0,6.1,1.2);
       else if(t<9.5)lens('shock',-.25,f+.98-.25*guide*ramp(t,5.4,9.5),1.36,0,f,1.36);
+      // Low on the sand beside him, her lamp beyond (24 Dec): his heart is still going, and the black sand cannot take it fast enough.
+      else if(t<11.55)lens('sand',1.24-.12*guide*ramp(t,9.5,11.55),5.2,.5,-.05,5.52,.02);
       else if(t<13.3)lens('fall',-.52,f-.81,1.34,0,6.1,.44);
       else if(t<18.62)lens('run',1.65-.36*guide*force,f+1.02,1.16,0,f,1.07);
       else if(t<22.9)lens('rush',-.57,f-1.39,1.83+.028*guide*force*sin(stride*2),0,6.1,.44);
       else if(t<25.4)lens('warning',-1.64,f-1.54,1.31,-1.54,f-2.8,1.16);
+      // Over Avela, past the first of the Pale: the man who did it, pulling away with his lamp and looking back (24 Dec).
+      // Her sister's "They'll kill you" lies over it.
+      else if(skiff.on&&t>=26.9&&t<29.4){
+        const q=lane(skiff.s),r=q.r,z=q.f,b=guide*ramp(t,26.9,29.4);
+        const k=3/(z-3.1);point(target,r*.8,z,0);   // the line to the boat passes a hand's breadth clear of the Pale at his side
+        lens('oars',(1.2-k*r)/(1-k)-.14*b,3.1+.1*b,.86,r*.8,z,skiff.w+.42-target.y);
+      }
       else if(t<31)lens('catch',1.66,f+1.19,1.42,0,f-.19,1.04);
       // Over her shoulder, her hand straining toward his body and the Pale standing over it (reference frame 7).
       else if(t<37)lens('reach',-.64,f-.28,1.52,-.05,6.1,.5);
@@ -814,7 +905,7 @@ HH.ralenaMemory=(()=>{
       // Narrow only the distant recognition shots, then go back to the player's
       // normal field of view. The look offset survives cuts.
       // The rush: subject size held (distance × lens constant) while the strand behind him stretches away.
-      night.lens16=t<2.65?.46:shot==='rush'?.45+.38*smooth(dolly):t>=69.1&&t<73.2?.68:1;
+      night.lens16=shot==='oars'?.56:t<2.65?.46:shot==='rush'?.45+.38*smooth(dolly):t>=69.1&&t<73.2?.68:1;
       return night;
     }
     // Jessie, 20 Dec: a long hold of Y skips the memory. It ends as if the last take had played,
@@ -823,7 +914,7 @@ HH.ralenaMemory=(()=>{
     function close(){closed=true;stopLayers();layers.length=0;fx.length=0;clearTimeout(job);water.pause();cicada.pause();silence();dropEdges();document.removeEventListener('visibilitychange',visibility);voices.length=0}
     return {warm,begin,step,frame,close,skip,whisperAtTable,
       // NIGHT16 (055zzzzz1) scores the memory on its own clock: read every frame, so plain values, no trace object.
-      get clock(){return clock},get force(){return force},get released(){return released},get finished(){return finished},get closed(){return closed},
+      get clock(){return clock},get force(){return force},get released(){return released},get finished(){return finished},get closed(){return closed},get flashing(){return flash},
       get result(){return skipped?'skipped':released<0?'fought':'yielded'},
       get prompt(){return clock>=11.65&&clock<24.4?'Run to Avela':clock>=25&&clock<69&&released<0?(clock>=29?'Save him':'Fight them'):''},
       // The two-button choice is open: Save him (taps) or Let him go (B).
@@ -833,6 +924,7 @@ HH.ralenaMemory=(()=>{
       get active(){return started&&!finished},get started(){return started},
       // 055zzzk draws the supper from Ralena's seat while this is true (the present cutting in).
       get present(){return started&&!finished&&flash==='present'},
+      get skiff(){return skiff},
       trace(){return {drain:drainV,muffle,hearing,insects:insects?insects.vol:-1,surfVol:surf?surf.vol:-1,runDist,runV,runLook,index,local,clock,shot,spoken,set,ready,peak,error,prelude,force,stride,efforts,released,beats,whisper,played,skipped,
         flash,level,heard,far:night.marine16.far,edge:vig?+vig.style.opacity:-1,edgeBase,steps:lastStep,taps,energy,dolly,muffle,
         lens:night.lens16}}};

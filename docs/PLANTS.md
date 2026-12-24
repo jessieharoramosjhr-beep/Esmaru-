@@ -32,9 +32,9 @@ Wind used to be one gust plus a single bend. That bend has been replaced. See �
 - Dragon tree and sabina move at the tips. The sabina’s lean is still the mesh, not the animation.
 - Cardón and orchil stay almost still. A tiny tip deflection remains so a storm is not a freeze-frame.
 - Laurel keeps a small branch flex, per-leaf flutter, a stronger waxy rim, and more backlight through the leaf.
-- Sweet tabaiba’s leaves twitch less in summer, and recruits draw a little smaller then. There is no separate bare mesh.
+- Sweet tabaiba’s leaves twitch less in summer, and since 23 Dec 2026 it drops them in the drought and stands nearly bare (see “How the plants are drawn now”).
 
-The vertex shader layers trunk, branch, twig and leaf. A second leaf octave and falling needles or seeds run only at medium and high graphics quality (`S.quality` 1 and 2). Phone quality (`0`) keeps one flutter, a weaker backlight, and no falling needles. The atlas foliage hue is mixed in lightly (about 14% at default quality, less on phones) so the inked meshes stay themselves.
+The vertex shader layers trunk, branch, twig and leaf. A second leaf octave and falling needles or seeds run only at medium and high graphics quality (`S.quality` 1 and 2). Phone quality (`0`) keeps one flutter, a weaker backlight, and no falling needles. Until 23 Dec 2026 the atlas foliage hue was only mixed in lightly over inked meshes. The leaves now carry the atlas colours themselves.
 
 New seedlings use the atlas belts, with a soft edge: windward pine about 1,150–2,050 m, leeward pine from about 850 m, laurel about 450–1,250 m on the wet side, cardón and sweet tabaiba about 0–320 m windward and 0–520 m leeward, red tajinaste about 1,650–2,100 m in the open, rush only on low wet ground. A seed in the middle of its belt is more likely to take than one on the rim. The forest that was already generated is not moved.
 
@@ -48,13 +48,78 @@ Each age is its own mesh, not only a scale. Pine: a grassy tuft, a slim cone, a 
 
 A new world is already mixed. Age is `dayCount` minus a birth day stored on the plant. Old saves have no stand list; the first load assigns those birth days from the plant’s place, and the next save writes them in `plantLife11.stand`. The field is optional. Version stays 1, so an old save still loads. When a plant is older than its species allows it stands as a bare snag, then a fallen trunk, then it is gone and the logs are cleared so a seed can land. Heath and bracken turn over much faster than a dragon tree.
 
-Ink lines are drawn in the fragment shader from the mesh’s own position and normal, in the same dark-line manner as the existing strokes. No photographs. At default and high quality: reddish plates and fissures on pine bark, ring scars and branch scars on the dragon trunk, a midrib on its swords, diamond leaf scars and a frond midrib on the palm, veins on laurel, fig and vine, fine twigs on heath, ribs and spine rows on the cardón. Canopies darken inside. Trunk feet get a soft contact darkening. Laurel and heath trunks on the windward side pick up a little moss and a wet sheen. Phone quality keeps a light canopy darkening and the foot shadow, and skips the line patterns and the second leaf octave.
+The ink is gone (23 Dec 2026). Jessie: "Remember the art direction. We are going for realism. These plants literally need to reflect that." The next section says how the plants are drawn instead.
 
 The Anaga clip labelled as old-growth forest wind, from about 5:00 to 6:30, is a sunny village walk with a light breeze. It was not used as the cloud-forest wind.
 
+## How the plants are drawn now (23 Dec 2026)
+
+Modules `055zzzzz3-leaf-atlas`, `055zzzzz4-living-plants`, `055zzzzz5-leaf-light`. All twelve wild plants, the six crops, the grass tufts, flowers and shrubs, at all five ages.
+
+- **One sheet of leaves, drawn by code.** When the game loads it paints one 2048 × 1024 sheet of real leaf and twig shapes: needles in threes, palm leaflets, sword leaves, laurel sprays, heath bells, fern fronds and so on, with a second, seasonal state beside each. No photograph goes into it, as the atlas asks. If the sheet cannot be made, the old meshes come back.
+- **One sheet of bark.** Pine plates and furrows, twisted fibre (heath, juniper, olive), smooth skin (cardón, fig, laurel), and the diamond scars a palm frond leaves.
+- **Shapes grown, not stacked.** The ends of the branches are placed first and the wood is forked back from them to the trunk, so every limb carries its share of the crown. A near tree is 1,500 to 9,000 triangles where the old ones were 14,000 to 30,000, with two lighter shapes further off.
+- **Light through and across leaves.** Leaves let the sun through, shine at a low angle, and are darker inside the crown. Shadows on the ground are the leaves' own shapes, at the age you see, and move with them.
+- **The year.** Fig and vine are bare in winter, almond flowers on bare wood, tabaiba drops its leaves in the summer drought, heath is white with bells from late winter, bracken goes russet, laurel and pine put out pale new growth in spring.
+- **Feet on the ground.** The trees came from the block world and stood about a metre too low, so every root flare and fallen trunk was under the grass. A tree's foot is now where the drawn ground is, trunks run on into the soil, and grown pines, laurels, figs, olives and dragon trees stand on visible roots.
+- **A felled tree falls as itself.** It used to turn into a brown lump as it went over.
+- **Seen through Lisuna's eyes a plant stays put.** The follow camera hides a bush it is inside; her own eyes no longer do. Only the leaves against the lens thin out.
+- **The berry bush** (`mocan16`) was three green lumps baked into the ground. It is drawn as a young mocán, *Visnea mocanera*. [S, excerpt] Its berries go green, red, then black, and were eaten on Gran Canaria, Tenerife and El Hierro ([RAE historical dictionary, mocán](https://www.rae.es/tdhle/moc%C3%A1n)). It is really a small tree of 6 to 8 m ([ULPGC study](https://mdc.ulpgc.es/files/original/a5b962757dd65b0034cf665ae00242343d6cd217.pdf)). [G] That the game's berry bush is a young one, and its height.
+- **Trodden ground stays bare.** Tufts, flowers and shrubs no longer grow on the worn paths. The paths are dark volcanic earth with basalt chips, and the grass is drier, with soil showing where it is thin.
+
+### How the shapes were measured
+
+Only search excerpts could be read for these, so each is [S, excerpt].
+
+| Plant | What the shape was built from | Not found |
+|---|---|---|
+| Palm | Up to 100 arching leaves up to 15 ft ([NC State](https://plants.ces.ncsu.edu/plants/phoenix-canariensis)); about 200 leaflets a side, 20–30 cm, set in a V ([NParks](https://www.nparks.gov.sg/florafaunaweb/flora/2/6/2662)); trunk 2–3 ft across with diamond scars ([UF/IFAS](https://ask.ifas.ufl.edu/publication/st439)) | |
+| Dragon tree | Sword leaves to 60 cm in rosettes at the branch ends ([RHS](https://www.rhs.org.uk/plants/6092/dracaena-draco/details)); trunk ridged by leaf scars ([San Diego Zoo](https://animals.sandiegozoo.org/node/453)) | |
+| Pine | Needles in threes, 15–30 cm, drooping when long; thick, plated, fissured red-brown bark ([Gymnosperm Database copy](https://www-archiv.fdm.uni-hamburg.de/b-online/earle/pi/pin/canar.htm)) | Cone length |
+| Laurel | Leaves 5–18 × 3–8 cm, new ones light, old ones dark and shiny; ash-grey or chestnut bark with lichen ([Macaronesian Biodiversity](https://www.macaronesian.org/en/show/laurel-loro-laurus-novocanariensis)) | |
+| Heath | Leaves 3–7 mm in whorls of 3–4, white bells late winter to spring ([Trees and Shrubs Online](https://www.treesandshrubsonline.org/articles/erica/erica-arborea/)) | Flowering months on the islands |
+| Juniper | 6–8 m, trunk sometimes leaning from constant wind ([Gobierno de Canarias](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Sabina_Canaria)) | Cone size |
+| Cardón | Stems 5–6 cm thick, four to six edges ([La Gomera](https://www.lagomera.es/media/turismo/doc/Especies%20vegetales%20zonas%20ajardinadas/21_cardon-canario.pdf)); spines on the corners ([ULL](https://www.ull.es/centros/jardin-flora-canaria/euphorbia-canariensis/)) | Spine length |
+| Tabaiba | 60 cm to 1 m, leaves up to 4 cm in false rosettes, dropped in drought, mostly in summer ([Gobierno de Canarias](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Tabaiba_blanca)) | |
+| Tajinaste | Dense tapering spike 1–3 m, long silvery rosette leaves, dies after flowering ([Flora of New Zealand](https://floraseries.landcareresearch.co.nz/taxa/a6171a05-e6b1-4fcc-9fa0-3f8700b2c87f)) | How the stalk dries |
+| Rush | Stems 60–100 cm × 1.5–5 mm, very stiff; compact red-brown heads ([NZPCN](https://nzpcn.org.nz/flora/species/juncus-acutus)) | |
+
+Leaves seen far off keep their real cover because each smaller copy of the sheet has its edges rescaled to match the first ([Castaño](https://www.ludicon.com/castano/blog/articles/computing-alpha-mipmaps/)).
+
+### How they move
+
+[G] throughout; the rates still come from the wind table below. One wind drives the leaves and the shadows they throw. A gust is three waves travelling with the wind. The trunk leans least, limbs follow a moment later, sprays swing about their own stalk, and leaves flutter fastest. Palm fronds and fern fronds also twist along the rib. Every rate is a whole number of turns in the ten minutes the shader clock runs, so nothing jumps when it starts again. With drawn motion switched off the plants hold still.
+
+## What falls (24 Dec 2026, `055zzzzzm-falling-leaves`)
+- In a wind the nearest pine drops old brown needles, still in threes, and a laurel drops single leaves. They ride the gust, turn, land and lie there for
+  about a minute. Before, small upright boxes fell and vanished on the ground.
+- [S] Canary pine needles come in threes, 15 to 30 cm (the Gymnosperm Database copy in "Sources").
+- [S, search summary only] Falling particles tend to turn their largest side down ([APS Physics, 2024](https://physics.aps.org/articles/v17/9)).
+- [G] How fast they come down (1.3 m/s for needles, 0.9 for a leaf), how many, and how long they lie.
+- **Gaps:** no study was found of when this pine sheds, or of how fast its needles fall. A palm drops nothing here: its dead fronds stay on as a skirt [G].
+
+## When a plant hurts Lisuna
+
+Jessie, 23 Dec 2026: "make sure that like [Lisuna]'s voice lines are wired to when she gets hurt on the plants, because I feel like I never hear her like make any noise whenever she like scrapes herself." The mechanic had never reached her: the spines, scratches and falls belonged to the founder's own loop, which does not run in her act. `055zzzzz6-lisuna-hurt.js` (`HH.hurt16`) gives her the same rules (055zg) and her own recordings.
+
+- **Cardón:** she cries out at the spines, says it is bad as the milk starts to burn, then breathes through it. A hint warns her not to touch her eyes. A grown clump is a wall of stems, so she can lean into its edge and no further.
+- **Rushes and young palms:** a wince, slower steps, and a groan if she keeps wading round in them.
+- **Falls:** a grunt, a cry or a bad hurt by height. Her health stops at 30, so a plant or a drop never ends the chapter.
+- **Pacing:** at least 4.5 seconds between cries, and never the same clip twice running. She makes no sound in the crawl from the landing.
+- **Afterwards:** once, Mother sees blood on her skin, and Ivo points at the spines in her shins.
+- The founder's own marks and Mateo's voice are untouched by hers.
+
+What it rests on, all [S, excerpt]:
+- Cardón milk is caustic and sticky, and burns to the front of the eye are frequent in the islands, with cases treated at a Tenerife hospital. A folk remedy is the juice of *Aeonium lindleyi*, which clots the milk so it can be taken off (a document in the ULPGC repository; which of five search results held it could not be checked).
+- The skin around was protected with olive oil or goat's milk ([MITECO](https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/iect_euphorbia_canariensis_tcm30-164143.pdf)).
+- Water alone does not clear spurge sap ([Poison Control](https://poison.org/articles/keep-away-from-spurge-sap-222)); it brings burning, redness and blisters, and the eyes are the worst place ([StatPearls](https://www.statpearls.com/point-of-care/139322)).
+- **Gap:** how long the skin goes on burning. The game's twenty seconds is [G]. None of these pages could be opened.
+- **Not built:** Aeonium juice or goat's milk as something she can learn that ends the burn.
+
+Test: `tests/lisuna-hurt.cjs`, on the virtual pad; pictures in `qa/lisuna-hurt/`.
+
 ## What the atlas asked for that this pass did not do
 
-- A leafless summer tabaiba and a bare winter vine, as separate models.
 - Fog, dripping laurel, and a second laurisilva species mix. The atlas says a laurel stand is not only *Laurus*.
 - Irrigation hardware, modern trellises, American cacti and agaves. They were already out, and they stay out.
 - Baking the reference photographs into textures. The atlas says viewing them is not a license to do that. Palettes are a tint only.
@@ -185,7 +250,8 @@ drawn lying lower down. Tested by `tests/fallen-rest.cjs` (fake terrain) and the
 
 ## Known limits
 
-- Seedlings are scaled adult meshes. A dragon seedling has a forked crown too early. A palm seedling has a trunk too early.
+- Every age has its own shape since 23 Dec 2026, but a plant changes from one age to the next in a step, not gradually.
+- A cut timber lying on the ground (055zo) still blocks the way along the old line, which can differ from the way the trunk is drawn.
 - “Full scale” is faster than a real timber tree or a wild dragon tree. The 15-year dragon is a young tree, not the ancient one.
 - Canary pine’s long-distance tail (hundreds of metres in open country) is shortened to 55 m so one tree cannot pepper the whole map. Serotiny and fire germination are not simulated.
 - Laurel pigeons are not separate animal agents. Bird dispersal is a random landing in habitat, not a bird you can watch carry a fruit.

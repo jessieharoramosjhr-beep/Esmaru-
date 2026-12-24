@@ -117,7 +117,7 @@ function lookTick831() {
     if (lookLiving831() && near > 1 && !IN.on && !bmOn) {
       const n = LOOK831.n, K = LOOK831.k, D = LOOK831.dread;
       near *= 1 - .3 * K * (1 - n);
-      if (n > .01) { const nf = lerp(46, 24, Math.min(1, K * .8 + D * .5)), nn = lerp(9, 3, Math.min(1, K * .7 + D * .6)); far = lerp(far, Math.min(far, nf), n); near = lerp(near, Math.min(near, nn), n); }
+      if (n > .01) { /* a calm night is clear, dark air; the fog closes in with dread and the colony. It stood at 46 m every night, and at dusk trees 40 m off were flat pink cut-outs (claudeA, 24 Dec 2026) */ const nf = lerp(110, 24, Math.min(1, K * .9 + D * .7)), nn = lerp(56, 3, Math.min(1, K * .8 + D * .8)); far = lerp(far, Math.min(far, nf), n); near = lerp(near, Math.min(near, nn), n); }
     }
     old(p, near, far, col);
     if (p.u.uLk) gl.uniform4f(p.u.uLk, LOOK831.n, LOOK831.k, LOOK831.grim, LOOK831.dread);

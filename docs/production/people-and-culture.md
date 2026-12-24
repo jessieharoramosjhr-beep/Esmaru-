@@ -64,10 +64,10 @@ Lisuna's recorded Keilan: [voice lines handoff](../LISUNA-VOICE-LINES-HANDOFF.md
 
 - **Appearance:** [why peoples look different](../research/peoples-appearance.md) ·
   [peoples' looks](../../source/main/055k-peoples-looks.js).
-- **Clothing:**
+- **Clothing: start with [the clothing brief](../CLOTHING.md)** (rules, pictures, who wears what, what drifted). Behind it:
   - each people's clothing tables in the Mainland Peoples brief;
   - mixed children "dressed by the household that raises them";
-  - island wear: [islandwear v117](../../source/main/033-islandwear-v117.js);
+  - island wear: [islandwear v117](../../source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js);
   - Lisuna's outfits: [Characters](characters.md).
 
 ## How people see each other: memory, approval and witnesses

@@ -1,0 +1,125 @@
+/* =====================================================================================================================
+   055zzz7b PEOPLE16: her people have faces and bodies of their own, made with the same care as hers.
+   What: someone who has a model of their own (game/characters/people/<name>) is drawn with it: their own face, painted skin
+   with pores and years in it, eyes with depth, every lash, a real neck, arms and feet, and Jessie's sculpted hands, all in
+   LEADSKIN16's light (055zzz7a), with their own hair (055zzz6zb). The game still poses them and dresses them: the clothes on
+   their mesh stay, the old skin, face and hair under them are left out. Far off, or until the files are there, or if they
+   never come, the person the game always built is drawn, so nobody is ever missing.
+   Why: Jessie, 24 Dec 2026: "The characters in the mission should look just as good as the main character. Everybody should
+   be a main character in their own way." and "start working on like her mom's hair, like photorealism lighting".
+   How they are made: tools/people (one mesh for everyone, on Lisuna's own topology and picture layout, shaped by who they
+   are); why they look the way they do: docs/research/PEOPLE-LOOK.md. Who has one: OWN below.
+   What drives them: the same bones as before, so every pose, job, sickness and death plays on them; the same mood, talk,
+   blink and gaze (LEADSKIN16.read). Someone long dead goes back to the old body, which knows how to decay (ROT16).
+   Frame rules: drawn within 22 m (10 m on phones); past 1.7 m a lighter list of triangles over the same points; loaded once,
+   freed when nobody has seen them for two minutes; a draw allocates nothing.
+   ===================================================================================================================== */
+const PEOPLE16 = (() => {
+  const LS = LEADSKIN16, api = { on: true, err: null, draws: 0, far: 0, last: null, sets: new Map() }, root = 'characters/people/';
+  const OWN = new Set(['mira-vale', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed']); api.own = OWN;
+  const low = () => (S.quality ?? 1) === 0 || HU.res < .7, state = new WeakMap();
+  let mine = null, swept = 0;
+  api.range = () => low() ? 10 : 22;
+  /* ---------- loading: a frame between uploads, so nobody's arrival is felt ---------- */
+  const frame = () => new Promise(r => requestAnimationFrame(r));
+  function image(u) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(Error(u)); im.src = root + u; }); }
+  function texture(im, half) {
+    const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const old = gl.getParameter(gl.TEXTURE_BINDING_2D), t = gl.createTexture(), an = gl.getExtension('EXT_texture_filter_anisotropic'); let src = im;
+    if (half) { src = document.createElement('canvas'); src.width = im.width >> 1; src.height = im.height >> 1; const c = src.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(im, 0, 0, src.width, src.height); }
+    gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); if (an) gl.texParameteri(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.bindTexture(gl.TEXTURE_2D, old); gl.activeTexture(unit); return t;
+  }
+  function buffer(target, bytes) { const at = target === gl.ARRAY_BUFFER ? gl.ARRAY_BUFFER_BINDING : gl.ELEMENT_ARRAY_BUFFER_BINDING, old = gl.getParameter(at), b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, bytes, gl.STATIC_DRAW); gl.bindBuffer(target, old); return b; }
+  function get(name) {
+    let e = api.sets.get(name); if (e && e.state) return e;
+    if (!e) { e = { name, state: 0, J: null, used: 0, gpu: [], tex: [], hands: null, face: null, O: null }; api.sets.set(name, e); }
+    e.state = 2; e.used = performance.now();
+    e.wait = (async () => {
+      const V = gl.ARRAY_BUFFER, E = gl.ELEMENT_ARRAY_BUFFER, ask = async u => { const r = await fetch(root + u); if (!r.ok) throw Error(u + ' ' + r.status); return r; };
+      const [J, bin, ...ims] = await Promise.all([ask(name + '.json').then(r => r.json()), ask(name + '.bin').then(r => r.arrayBuffer()), ...['skin', 'bend', 'body'].map(k => image(name + '-' + k + '.jpg'))]);
+      const put = (t, n) => { const b = buffer(t, new Uint8Array(bin, J.blocks[n][0], J.blocks[n][1])); e.gpu.push(b); return b; };
+      e.J = J; e.vb = put(V, 'skin'); await frame(); e.ib = put(E, 'skinI'); e.fb = put(E, 'farI'); await frame();
+      e.face = { eyeV: put(V, 'eye'), eyeI: put(E, 'eyeI'), eyeN: J.eyeIndices, eyes: J.eyes.map(v => new Float32Array(v)), fineV: put(V, 'hair'), fineI: put(E, 'hairI'), fineN: J.fine.indices, lashN: J.fine.lash, head: new Float32Array(J.origins[2]), fineMorph: J.fineMorph,
+        iris: J.iris.map(v => new Float32Array(v)), white: new Float32Array(J.white || [.43, .375, .315]), tones: new Float32Array(J.tones) };
+      const phone = low(); for (let i = 0; i < 3; i++) { await frame(); e.tex[i] = texture(ims[i], phone && i > 0); }
+      e.O = new Float32Array(78); J.origins.forEach((o, i) => e.O.set(o, i * 3)); e.hands = null; e.state = 1;
+    })().catch(x => { free(e); e.state = -1; api.err = String(x && x.message || x); });
+    return e;
+  }
+  function free(e) {
+    for (const b of e.gpu) gl.deleteBuffer(b); for (const t of e.tex) if (t) gl.deleteTexture(t); if (e.hands) for (const l of e.hands.lod) { gl.deleteBuffer(l.vb); gl.deleteBuffer(l.ib); }
+    e.gpu.length = e.tex.length = 0; e.hands = null; e.face = null; e.state = 0;
+  }
+  api.get = get; api.free = free;
+  /* ---------- her first days: everyone is there from the first frame ----------
+     They start to load, one after another, when the opening film starts (or the night she left off in is picked up again), and stay
+     for as long as her act lasts. If they are still on their way when a scene opens, it stays dark a moment longer: nobody is
+     seen to change face in front of her. Nine seconds at most; then the scene goes on with whoever is there. */
+  const CAST = ['mira-vale', 'asha-wren', 'ivo-reed', 'dara-wren', 'oren-clay'], hairOf = n => typeof STRAND16 !== 'undefined' ? STRAND16.sets.get(n) : null; let coming = null;
+  const here = n => { const e = api.sets.get(n), h = hairOf(n); return !!e && (e.state === 1 || e.state === -1) && (!h || h.state !== 0); }, wanted = () => api.on && S.people16 !== false;
+  api.cast = CAST; api.ready = () => !wanted() || CAST.every(here);
+  api.preload = function () {
+    if (!wanted() || coming || CAST.every(n => here(n) && api.sets.get(n).keep)) return coming || Promise.resolve();
+    return coming = (async () => { for (const n of CAST) { const e = get(n); e.keep = true; if (typeof STRAND16 !== 'undefined' && STRAND16.on()) STRAND16.set(n); await e.wait; await frame(); } })().catch(x => { api.err = String(x && x.message || x); }).then(() => { coming = null; });
+  };
+  function hold(chapter, root) {
+    const go = chapter.frame, dark = document.createElement('div'), until = performance.now() + 9000; dark.id = 'arriving16'; dark.style.cssText = 'position:absolute;inset:0;z-index:4;background:#050403;pointer-events:none;transition:opacity .9s'; root.appendChild(dark); api.held = 0;
+    chapter.frame = function () { if (!api.ready() && performance.now() < until) { api.held++; return; } chapter.frame = go; dark.style.opacity = 0; setTimeout(() => dark.remove(), 1000); return go.apply(this, arguments); }; return chapter;
+  }
+  if (typeof HH !== 'undefined' && HH.firstNight && HH.firstNight.play) {
+    const stage0 = HH.firstNight.stage, play0 = HH.firstNight.play;
+    HH.firstNight.stage = function () { api.preload(); return stage0.apply(this, arguments); };
+    HH.firstNight.play = function (root, next) {
+      api.preload(); const c = play0.call(this, root, function () { for (const e of api.sets.values()) e.keep = false; return next.apply(this, arguments); });
+      return c && c.frame && !api.ready() ? hold(c, root) : c;
+    };
+  }
+  HH.on('render:before', function () {
+    const now = performance.now(); if (now - swept < 9000) return; swept = now;
+    for (const e of api.sets.values()) if (e.state === 1 && !e.keep && now - e.used > 120000) free(e);
+  }, { id: 'render@people16', owner: 'claudeB', order: 7, stage: 'render#light116' });
+  /* PEOPLEHAIR16 (055zzz6zb) asks before each person is drawn: undefined, they have no model; null, not this time; or the model.
+     Skin, face and hair change together or not at all */
+  api.take = function (dn, name, dist, opts) {
+    mine = null; if (!OWN.has(name)) return undefined; if (!api.on || S.people16 === false || dist > api.range() * 1.8) return null;
+    const e = get(name); e.used = performance.now(); if (e.state !== 1 || dist > api.range()) return null;
+    if (opts && opts.corpse63 && HU.prog && HU.prog._rot16) return null;
+    return mine = e;
+  };
+  api.drop = () => { mine = null; };
+  /* her sculpted hands (055va), fitted to this person's wrists the first time they are drawn */
+  function hands(e, dn, age, ok, eff) {
+    if (e.hands !== null || typeof HANDSKIN === 'undefined' || typeof BHANDS === 'undefined' || !BHANDS.on) return e.hands; e.hands = false;
+    const m = meshFor(dn, age, ok, eff), H = e.J.hands; if (!m || !m.D) { e.hands = null; return null; }
+    const O = rig97Origins(m.D).map(o => o.slice()); for (let i = 0; i < 26; i++) { const q = e.J.origins[i]; if (i === 19 || i === 21) for (let k = i === 19 ? 26 : 41, n = k + 15; k < n; k++) if (O[k]) for (let c = 0; c < 3; c++) O[k][c] += q[c] - O[i][c]; O[i] = q.slice(); }
+    const h = HANDSKIN.fit({ D: m.D, O, sex: H.sex, sk: H.sk, wr: H.wr, ring: H.ring }); if (h) { h.lead = true; e.hands = h; } return e.hands;
+  }
+  const read = (hp, k) => hp.u[k] ? Number(gl.getUniform(hp.p, hp.u[k])) || 0 : 0; let tick = 0;
+  HH.on('drawHumanMesh:after', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
+    const e = mine; mine = null; if (!e || !dn) return; L = L || {};
+    const J = e.J, B = HU.bones, hp = HU.prog, dist = Math.hypot(B[44] - camEx, B[45] - camEy, B[46] - camEz), now = performance.now() / 1000;
+    let R = state.get(dn); if (!R) { R = { face: LS.face(), dirt: 0, blood: 0, wet: 0, n: 0 }; state.set(dn, R); }
+    if ((R.n++ & 15) === 0) { R.dirt = read(hp, 'uDirt'); R.blood = read(hp, 'uBlood'); R.wet = read(hp, 'uBathWet'); }   // asking the driver stalls it: every sixteenth time is enough
+    const look = LS.read(R.face, dn, !!(opts && opts.talk), now), far = dist > 1.7, hurt = opts?.face?.encounter16 || 0, dirt = hurt ? hurt * .72 : R.dirt;
+    const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE1); const old1 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(gl.TEXTURE0); const old0 = gl.getParameter(gl.TEXTURE_BINDING_2D), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), cull = gl.isEnabled(gl.CULL_FACE); gl.disable(gl.CULL_FACE);
+    try {
+      const pr = LS.skin(), u = pr.u, a = pr.a; LS._pr = pr; gl.useProgram(pr.p); gl.uniform3fv(u['uO[0]'], e.O); gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); rig97Upload(pr); gl.uniform3f(u.uCam, camEx, camEy, camEz); LS.lamp(u, L);
+      gl.uniform1f(u.uAlpha, L.a ?? 1); gl.uniform1f(u.uFeet, y); gl.uniform1f(u.uDirt, dirt); gl.uniform1f(u.uBlood, R.blood); gl.uniform1f(u.uEyes16, 0); gl.uniform1f(u.uInjury, hurt); gl.uniform1f(u.uWet, R.wet);
+      gl.uniform4f(u.uEyeM, J.eyeM[0], J.eyeM[1], J.eyeM[2], J.eyeM[3]); gl.uniform4f(u.uLipM, J.lipM[0], J.lipM[1], J.lipM[2], J.lipM[3]); gl.uniform4f(u.uGrain, .7655, .5435, .207, 25.4); LS.morph(u, look, J.morph);
+      gl.uniform1i(u.uMap, 0); gl.uniform1i(u.uNrm, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, e.tex[1]); gl.activeTexture(gl.TEXTURE0);
+      enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aA, a.aB, a.aC, a.aK, a.aS); gl.bindBuffer(gl.ARRAY_BUFFER, e.vb);
+      gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(a.aN, 4, gl.BYTE, true, 48, 12); gl.vertexAttribPointer(a.aUV, 2, gl.UNSIGNED_SHORT, true, 48, 16); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, 48, 20); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, 48, 24);
+      gl.vertexAttribPointer(a.aA, 4, gl.BYTE, true, 48, 28); gl.vertexAttribPointer(a.aB, 4, gl.BYTE, true, 48, 32); gl.vertexAttribPointer(a.aC, 4, gl.BYTE, true, 48, 36); gl.vertexAttribPointer(a.aK, 4, gl.UNSIGNED_BYTE, true, 48, 40); gl.vertexAttribPointer(a.aS, 4, gl.BYTE, true, 48, 44);
+      const head = far ? J.farHead : J.head, all = far ? J.far : J.n; gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, far ? e.fb : e.ib); gl.uniform1f(u.uRough, .5);
+      gl.uniform1f(u.uKind, 0); gl.bindTexture(gl.TEXTURE_2D, e.tex[0]); gl.drawElements(gl.TRIANGLES, head, gl.UNSIGNED_SHORT, 0);
+      gl.uniform1f(u.uKind, 1); gl.bindTexture(gl.TEXTURE_2D, e.tex[2]); gl.drawElements(gl.TRIANGLES, all - head, gl.UNSIGNED_SHORT, head * 2);
+      LS.drawEyes(e.face, look, L, B, 0); if (S.lash16 !== false) LS.drawFine(e.face, look, L, dist);
+      const h = hands(e, dn, age, ok, eff); if (h) HANDSKIN.draw(h, L, y, R.wet, dirt, R.blood, false, .6, B[316], B[317], B[318]);
+      api.draws++; if (far) api.far++; api.last = e.name; api.look = look;
+    } catch (x) { api.err = String(x && x.stack || x).slice(0, 400); e.state = -1; }
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, old1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, old0); gl.activeTexture(unit); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); if (cull) gl.enable(gl.CULL_FACE);
+    if (!PEOPLEHAIR16.pending()) PEOPLEHAIR16.handBack(dn, age, ok, eff);
+  }, { id: 'drawHumanMesh@people16', owner: 'claudeB', order: 900005 });
+  if (typeof window !== 'undefined') window.PEOPLE16 = api; return api;
+})();

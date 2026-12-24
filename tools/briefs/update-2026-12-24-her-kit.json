@@ -1,0 +1,24 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   \u2022   WHAT SHE CARRIES",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "What Lisuna carries, and what watching buys her",
+   "sections": [
+    ["Her pole and her knife are hers", "Jessie, 24 Dec: \u201cAlso put the bone and Shepards pole in her inventory, she should be able to use like any other weapon.\u201d Both are now handed to her whenever the player is Lisuna \u2014 in her own three days, or in one of her days inside Mateo's story \u2014 and they sit on the bar with everything else. Nothing about holding or swinging them is special-cased. Given once: a pole she loses or trades stays lost, because she is meant to feel the lack of it."],
+    ["The intel she picks up is the aim", "Jessie, 24 Dec: \u201cYes the intel she picks up.\u201d In The Hungry Men, whether the man she aimed at is the one who swallows it depends on what she learned by watching. Each door has one thing to learn \u2014 who lifts the jug on the spring path, who takes the bowl at the landing, who is first at the camp pot \u2014 and intel for one door buys nothing at another."],
+    ["Why that matters to the story", "Without the watching she is guessing, and the roster decides: Diego hands the bowl to Arkaitz, the wrong man lifts the jug. So the three days of shadowing are what buy her aim, and a player who rushes the act kills somebody they did not choose. The plan holds or falls apart, the same way it does at the Day 3 attempt."]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "What she carries, and what watching buys her",
+   "sections": [
+    ["In her inventory", "The shepherd's pole and the carved bone knife go into Lisuna's inventory and onto her hotbar whenever the player is Lisuna, given once each. They are picked, held and swung exactly like any other weapon in the game; the pole also rides on her back in the carry place beside the axe and the palo."],
+    ["The intel decides the victim", "Each of the three doors in The Hungry Men has one piece of intel attached to it: who drinks first, who eats first, who is first at the pot. Earn it by the shadowing the open days already offer. With it, the man she aimed at takes the first mouthful. Without it, the roster decides, and she can kill a man she never chose."],
+    ["Each door wants its own watching", "Learning who eats first at the landing tells her nothing about the camp pot. That is deliberate: it is what makes the days before the act worth playing rather than skipping."],
+    ["Tested", "node tests/pole-and-flesh.cjs: 19 checks, passing. The run on the virtual Xbox pad is still to do."]
+   ]
+  }
+ }
+}

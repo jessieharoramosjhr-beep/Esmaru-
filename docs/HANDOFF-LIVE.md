@@ -9,14 +9,327 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   running, swimming, the water, the Pale Ones, punching, stabbing and the cutting, and push each piece as it is finished.
 - Everything is in `docs/MOVEMENT.md`: the audit of what falls short, the research, the decisions and where each piece
   stands.
-- **Built:** walking, running, setting off, stopping and turning on real footfalls (`055zzzzza-stride.js`, `HH.stride16`),
-  and skirts and tunics that lie on the legs (`055zzzzzb-cloth-on-legs.js`, `HH.cloth16`). Small edits: `001` reads the
+- **Built:** walking, running, setting off, stopping and turning on real footfalls (`055zzzzzs-stride.js`, `HH.stride16`),
+  and skirts and tunics that lie on the legs (`055zzzzzt-cloth-on-legs.js`, `HH.cloth16`). Small edits: `001` reads the
   walk's own head bob; `014` holds poses on twos only in the drawn looks.
 - **Checked:** eight tests that need no browser pass, and the walk was measured and photographed in the running game.
   **Not run yet:** `tests/stride.cjs` from start to finish, the browser tests for these systems, the per-wave tests.
 - **Cinematic walks (Jessie, 23 Dec: like Until Dawn, for the scenes in the missions only, for now):** research and design in
   `docs/CINEMATIC-PLAY.md`. No camera code yet.
 - **Still open:** stairs, swimming, the water, the Pale Ones, punching, stabbing, cutting and eating for the cure.
+
+## Cliffs, cave mouths and falling leaves, 24 Dec: BUILT. The rest of the cave and terrain work: NOT BUILT
+
+- Jessie, 24 Dec: "finish the cave, cliff and terrain work", "photo realism not just realism". Then, the same day: "Finish what you're doing than come to and an
+  end", so the session stopped after this piece. What it had left is listed below for whoever goes on.
+- **Built:** `055zzzzzl-crags.js` (CRAG16: cliffs and steep hillsides are one closed rock surface), `055zzzzzk-cave-mouths.js` (MOUTH16: the lava tubes'
+  mouths), `055zzzzzm-falling-leaves.js` (LITTER16). Research and how it is made: `docs/CLIFFS.md`, `docs/PLANTS.md` ("What falls").
+- **Fixed on the way:** black boxes in the hillsides (bare block faces beside leaves and trunks); trees buried by a levelled plot; rock in shade that was
+  black at noon (`rkCliff`, 038).
+- **Tests on main plus this piece, 24 Dec:** `cliffs` passes on this exact build. On the build one step earlier (before the new character models came
+  in): `cliffs`, `caves-play`, `story`, `dragon-tree` and `eagle-eye` pass, all on the fixed island (`SEED=905357006`). Before that, on the same rock: `caves-look`, `landing-ways` and
+  `smooth-frame`.
+  - `tests/cliffs.cjs` (new; pictures `qa/cliffs/`) also fails if the game wrote anything in its own problem log. That check found a real fault: the boulders were asked for
+    under a name that does not exist (`rock82`; the shapes are `rock820` to `rock822`), and it stopped the drawing of the small scattered things near a cave mouth.
+- No phone and no real graphics card was tried. The pictures were judged with the finishing pass kept on.
+- **Seen in the test's pictures and not touched:** a flat grey slab beside the way into the second mouth, and a green plot edge that cuts straight across a slope (`qa/cliffs/cliff-3`).
+- `tests/caves-play.cjs`: "and he lands again" now counts frames. Without a graphics card the chamber draws about one picture a second (the same on untouched main), so a
+  jump takes longer than the 20 seconds it was given.
+- **Still to do, in the order planned:**
+  1. *Sea caves:* nearly black at midday (`scExpo112` in 054k opens to 2.3; about 3.4 and more bounce light was the plan), a flat slab over the mouth of cave 0,
+     jagged dark edges where the cave meets the island, layers too even, a stretched pebble slab near mouth 2, floating stones in the river cave.
+  2. *The way into the time caves:* today a white flash (`tcTick112`, 054i). Plan: the cave's own fog (`TC112.rk`, `tcFogU112`) closes until nothing is seen, the
+     other time is built inside it, and it opens again; the same in reverse, with sound. Free module name: `055zzzzzn-`.
+  3. *Cuts Jessie approved on 23 Dec (docs/THE-CALLING.md), still in the game:* the random draw in `tcStart112`, the car chase and punch (054m), the coins, goods and
+     standing paid for people given to the cave (`ofGift112`, 054n). In their place: people given to it come home weeks later, hungry, to your door.
+  4. *Terrain:* black sand looks reddish and patterned at low sun; glare at golden hour; a hard dashed shadow line; orange crates on the landing beach and a plain
+     crate on the common; a hard line between deep blue and teal water; egg-shaped stones near 162,169 and 170,165; neon ferns; the grass pattern changing along a hard
+     diagonal near 182,167; dark rectangles near 204,259; a checkered floor patch near 176,153; foam with hard edges on the night beach; a bare tree standing in the
+     sea off Ralena's strand. Coordinates are for island 905357006.
+  5. *Mission shots:* two to four composed shots a scene. A first try is `055zzzzzc-shots.js` on `claude/intelligent-planck-7e918e`, never run.
+  6. *Sea and sky.*
+  7. *First Light sometimes starts without a landing* on a random island (see "Avela's death", tests).
+
+## New models: Lisuna, Ralena, Asha, Oren, Dara and Ivo, 24 Dec: BUILT
+- Branch `claude/quirky-shannon-679xsr`, pushed to `main` when done. Jessie: "I want photorealism, not just realism", "the characters
+  in the mission should look just as good as the main character. Everybody should be a main character in their own way", "It looks like
+  a bad tv wig", "make sure that the pink on her lips is like on all of her lip".
+- One light for all of them: LEADSKIN16 (`055zzz7a`): skin, eyes, lashes, teeth, hands. The nearest fires and lamps light them from
+  their own side. World shadows fall on them.
+- Lisuna: a new head joined to the supplied body, arms brought to size, new skin (golden brown), pink over the whole of both lips, long
+  hair close to the top of her head and down both sides of her face. `docs/LEADS-LOOK.md`.
+- Her people: one model each, on her topology: face, skin, eyes, neck, arms, feet, Jessie's sculpted hands, and hair of their own
+  (`055zzz7b`, `055zzz6zb`). Their clothes are still the game's. Nobody is ever undressed under them: everyone wears undyed goatskin.
+  How a person is made: `tools/people/README.md`. Why each looks as they do: `docs/research/PEOPLE-LOOK.md`.
+- Ralena is old, with white hair and brows (Jessie: "Ralena is supposed to be old, give her white hair"). Her card in `game/story/cast.json` said
+  "middle-aged, greying" and is corrected; its age still says 50, the age Jessie recorded her at. In her memory of the raid she is
+  thirty-two and dark, and keeps the game's older body there until she has a young model.
+- Before making or changing anyone: read their row in "The fifteen" (Reference Art Brief) and their card in `cast.json`, and check the
+  finished model against both (Jessie: "look at the character briefs so you don't make mistakes like this again").
+- They load during the opening film. If they are late, the supper stays dark a moment longer (nine seconds at most), so nobody
+  changes face in front of her. Past 22 m (10 m on phones), for the long dead, or if a file never comes, the old body is drawn.
+- Hair: STRAND16 (`055zzz6za`), grown offline by `tools/hair`, moved by HAIR16 as before. `docs/research/HAIR-LOOK.md`.
+- Tests: `tests/people-look.cjs` (new), `tests/keilan-look.cjs`, `tests/lisuna-body.cjs`, `tests/hands.cjs`, `tests/hair-strands.cjs`.
+- Light on skin: past the light of a lit cheek on Jessie's own sheet, more light adds much less (`lsSkin`), so a low sun at the supper table
+  no longer turns brown faces pale. Check any new light with `tests/people-look.cjs supper` and look at the first picture.
+- Next, in this order (nothing below is started unless it says so):
+  1. Polish on these six: the pale speck at the corner of the mouth, bodies a little more orange than faces, Dara's angular curls, the
+     ends of Oren's beard, a pale streak on his forearm; a young, dark-haired Ralena for her memory of the raid.
+  2. The rest of her people, one push each: Aulinai and Oswin, then Amara, Willa, Lina, Kellan, Soren, Bram, Toma, Nessa, Tobin.
+  3. Clothes: real goatskin, rush and plait on the garments of `docs/CLOTHING.md` (tiles started in the session's own files, not in the
+     game), and tops, sashes, sandals and beads that fit each body instead of floating.
+  4. Mateo: his hair and cap, then the same skin and light as these.
+- Seen, not looked into: (a) in the first seconds of the supper on a slow machine, house walls and a crate can show as raw blocks while the
+  world loads; (b) `tests/story.cjs` on the merged build stopped passing at "dry, stationary start": on that island the founder slides 1.4 m
+  down a steep bank (grade .70) at the canoe; the rest of that run was not finished; (c) `tests/smooth-frame.cjs` gives "NaN" at its lazy
+  shadow step because the page takes longer than the test's 20 seconds here, so that step is unproven, not failed; (d) Hesa and Tavi stand
+  in Lisuna's village in settlers' gowns before any ship; (e) the ravine fight on uneven islands (seed 847347741).
+- Jessie's sheet shows Ralena's hair long and loose and Asha's in loose waves. The memory board and the cast list give Ralena a low knot
+  under a woven band and Asha two braids, and that is what was built. Ask which they want.
+
+## The Keilan are brown, and differ from each other, 24 Dec: BUILT
+- Branch `claude/quirky-shannon-679xsr`, pushed to `main` when done. Jessie: "Make sure none of these people look white. They're
+  literally from the Canary Islands, or they're based off of people from there, so it wouldn't make sense that they would be white",
+  and later: "There should be variations".
+- Why they looked white: `055k` gave every islander a light skin, one in ten a fair one with blond hair, over the skin the cast file
+  gives the named people too. In Lisuna's days its sweep never ran at all (`tick:after` is not called there), so islanders without a
+  file kept whatever `randomDNA` had drawn, any skin and any hair colour. And the body shader (`010`) laid one broad white shine on
+  every skin, which washed brown arms and chests out to tan beside a brown face.
+- Now: depth (L49 to L23 in CIELAB) and undertone (olive and golden to red-brown) vary on their own, dark hair, mostly dark eyes and
+  about a quarter hazel, amber or green. The named cast have exactly the skin of `game/story/cast.json`; Kellan keeps his olive one
+  (Jessie: "Leave it"). Hesa and Tavi look like sisters. Older saves are put right when they load.
+- The sweep also runs from `render:before`, and `dnaOf` gives a look the first time anybody is asked for, so nobody is drawn without one.
+- The light: `BROWN16` in `055k`, through `BODYGL16`. It adds no varying (the body shader is at the eight a phone must have).
+  Pale skins, and the supplied bodies with their own shaders (Lisuna, Mateo), are untouched.
+- Also brown now: the character maker's Keilan looks (`043`), the colour stories (`045`), the fallback heir (`034`), and starving
+  Aulinai, whose pallor is a yellowish ashen brown (`052`, `055zzza`, `055zzzb`). The Pale Ones keep Jessie's own chalk design.
+- Test: `tests/keilan-look.cjs` (rows of five by day, at dusk and at night in `qa/keilan-look`).
+- Seen in the pictures, not changed: Hesa and Tavi wear long white settlers' gowns in Lisuna's days, before any ship.
+
+## Avela's death in Ralena's memory, 24 Dec: BUILT
+
+- Jessie, 24 Dec: "make sure that in the scene that Avela dies that you can see the blood mechanics shown"; "You should be able to see the man who
+  killed avela rowing away as the pale ones come". Record: `docs/plans/RALENA-FLASHBACK.md` ("The blood", "He rows away"), research in `docs/WOUNDS.md`.
+- **Blood:** `055zzzzzj-avela.js` (AVELA16) opens one real wound at 3.98 s; the shared blood modules do the rest on the scene's own clock
+  (`BLEED16.given`, `HH.wounds16.mem`). Nothing of it is saved or left.
+- **The man who rows away:** in `055zzzl-ralena-memory.js`: `berth()` finds water deep enough beside the strand, `lane()` is his way, `boat(t)` draws the
+  boat, oars and lantern from the clock alone, pose `oars16`. Read it as `m.skiff`. If no water is deep enough he walks on along the shore as before.
+- **Two shots added:** 'sand' (9.5 to 11.55 s) and 'oars' (26.9 to 29.4 s). The strand is now chosen so that she can see him lying there.
+- **Fixed for the whole game on the way:**
+  - The night and dawn mist (014, VX84) was measured to the sea floor: the bed's hills showed as pale shapes through black water, and the last of the sea was
+    a hard black band. It is measured to the water now and thins into the low sky. Only seen where the finishing pass runs (not on phones, and not when the
+    game has turned it off to keep its speed: set `DR.level=0` before you judge a picture).
+  - Cloth on anyone lying on a slope rests on the ground you see (032), not on the hidden blocks.
+  - A drop meeting gently rising ground no longer counts as hitting a wall, which drew straight red lines (055zzzzzh, 055zzzzzi).
+  - Face down on a wound, blood goes into the ground and does not spray (055zzzzzh).
+- **Tests:** `tests/avela.cjs` (new; pictures `qa/avela/`), `tests/ralena-memory.cjs` (boat checks added).
+- **Tests run on main plus this piece, 24 Dec:** `avela` all 24 checks pass, `ralena-memory` 8 of 8, `lisuna-cinema-play` passes, `story` and `dragon-tree` pass,
+  `eagle-eye` passes on the fixed island (`SEED=905357006`). `wounds` passes too (it finished just after the push).
+  - `smooth-frame` passes. One of its checks ("phones redraw the sun shadow lazily") reads NaN when four browsers share the machine; it did so on untouched
+    main too.
+  - `eagle-eye` failed twice on random islands: there was no canoe landing, and First Light left the player in the village with the notebook open
+    (most likely `choose()` in 052 found no landing place; not proven). The landing code is not part of this piece. A new player can meet it. **Not fixed.**
+- No phone and no real graphics card was tried. The pictures were judged with the finishing pass kept on.
+- **Next:** the cliffs' real rock (055zzzzzl), cave mouths, falling leaves, then the light in the sea caves, the way into the time caves, and the approved cuts
+  (random visions, the car chase, coins for people).
+
+## The landing: crawl, run, swim or climb, 24 Dec: BUILT
+- Branch `claude/quirky-shannon-679xsr`, pushed to `main` when done (Jessie's standing go-ahead of 23 Dec). Jessie: "I definitely
+  want it to be where you crawl away but the spawn points of the shore are random so you should also be able to swim, run, and
+  climb (let's pretend the clifs are climbable, I mean they are but not intentionally)".
+- `055zzzzz` starts on her belly as before; B / C gets her up, the sea takes her swimming, A at a rock face climbs. Seen like that
+  it is a chase with a way out. How it plays, the numbers, the research and its gaps: `docs/LANDING-CRAWL.md`, "Four ways off the
+  beach".
+- New module `055zzzzz4-cliff-climb.js` (CLIFF16), on for this scene only. Turning it on for the whole island is Jessie's call.
+- `055zzzb` `travel(..., from)`: a start well off the path home now gets a path to it instead of being put back on the beach.
+- `023` takes an optional `o.roll16` (the forearms turned over); `055zzzzw` sets it from a pose's `roll`.
+- Two faults in the shared water code, fixed for the player everywhere, not only in this scene:
+  - `001` `moveBody` switched from the drawn slope to the blocks under it as soon as the feet were half a metre deep. Wading in
+    threw her back about 0.8 m, over and over, and swimming back in stopped dead half a metre off the sand. The player now keeps
+    the drawn slope in the water; animals and other people are unchanged.
+  - `038` counted a swimmer's head as under water while it was in the same block as the surface, so she used up her breath
+    floating with her face out. It now asks the water's own surface. It also asks the drawn slope how deep it is, so feet on a
+    steep bank are standing.
+- She slides past what only catches her shoulder (`slip()` in `055zzzzz`), and past 26 m the dark hides her from both men. Both
+  came out of runs that got stuck on open beach (islands 905357006 and 114137314).
+- Found on the way, NOT changed for the open world: `carrySpeed78()` under 1 stops any sprint (001, 043), and `055zzj` multiplies it
+  by the body's own speed, so a founder who is a little thin (.97) or fat (.96) can never sprint, although running is meant to
+  be how he loses weight. The landing scene works round it for her.
+- Gil (`gilWalk`, `pursue`, `open` in `055zzzzz`): he used to step down a ledge on his way to a sound and then stand beside her for
+  ever (island 606549722), and in a chase he never moved at all (`turnT` was undefined, so his place became NaN). He now steers round
+  things, only goes down what he can step up again, keeps a short trail and walks back along it. `trace()` shows `gil` and `gilTrail`.
+- Being noticed fades slowly while she crawls from 12 m off. It used to stand still, so far down a beach the dark never hid her.
+- The trees she is making for are always on dry land now: on some islands the point fell in the sea (`geometry()` in `055zzzzz`).
+- Tests: `tests/landing-ways.cjs` (run, swim, climb, limits; TRACE=1 prints each step), `tests/landing-crawl.cjs` (B now gets her up),
+  `tests/night-eyes.cjs`, `tests/lisuna-night.cjs` (supper to canoe on seed 398148222). All pass on 24 Dec.
+- Known and older than this work: on some islands Mateo's first fight with the Pale is laid across a gully and he never attacks
+  (`ISLAND_SEED=847347741 node tests/first-encounter.cjs` stops at "Expected grapple", on the build before this one too). Next:
+  `055zzzg-first-encounter.js` and `055zzt-place-first.js` should ask for level drawn ground between the approach, the middle and the Pale.
+- Known: while she climbs in first person her hands are out of view (`qa/landing-ways/climb-1-hands.png`), and the drops she throws up
+  swimming are too white at night.
+
+## The Hungry Men: the mechanics, 24 Dec: BUILT. The mission: NOT BUILT
+
+- Branch `claude/epic-ritchie-1iyrqa`. Jessie, 24 Dec: "Also work on that Shepards pole and any gameplay necessary for
+  this mission, don't build the mission but just mechanics needed that we don't have yet." So the mission is deliberately
+  not built, and the script was written first, as she asked.
+- **Design record:** `docs/plans/LISUNA-POISON.md` (her decisions in her words, the three doors, what killing each man
+  costs the story, and four open questions for her). **Research:** `docs/SHEPHERDS-POLE.md`.
+- **Script package:** `docs/scripts/lisuna/open/the-hungry-men/` — Word script, README, dialogue sheet and ElevenLabs
+  sheet, 53 takes to record and 9 optional. It now carries the cave sequence: Oren Clay takes her down, she follows him
+  through a system he knows far too well, a pack of feral Pale is the player's first real Pale fight, and his shame
+  when she asks how he knows is the whole of what she learns. Two doors off Oren — ask him for cardon and owe him a favour, or go down with him — one per playthrough, and skipping the caves is charged later in untaught Pale combat and a colder Oren. 42 Keilan lines check RIGHT, 2 LOOK, none WRONG. The Castilian is given in real spelling with a sounded-out table under it,
+  one paste per line. Mission file: `tools/scripts/missions/the-hungry-men.py`.
+- **New modules:** `055zzzzz7-shepherds-pole.js` (POLE16), `055zzzzz8-bone-blade.js` (BONE16),
+  `055zzzzz9-dosed-food.js` (DOSE16). One line changed in `055zzzd-the-bite.js` so a course taken by eating shows the
+  same fever as one taken from a bite.
+- **Tests:** `node tests/pole-and-flesh.cjs` — 17 checks, passing. `tests/pale-bite.cjs` and `tests/eaten-alive.cjs`
+  still pass. `python3 build.py` and `node --check game/hollow-hearth.js` clean.
+- **Known not done, do this next:**
+  1. **The controller run.** Nothing here has been played on the virtual Xbox pad and there are no screenshots in `qa/`.
+     The pole especially: `look()`'s ground walk is tuned against a stubbed terrain, not against the real island, so the
+     crossing and descent limits will want moving once a person has jumped a real barranco with it.
+  0. **The saves of all four modules were broken and the controller run found it (24 Dec).** POLE16, DOSE16, KIT16 and
+     SAFE16 all kept their record on `story.<name>`. **There is no `story` global in this codebase** - every `story` is
+     a function-local (`const story = W.story || copy(shore()?.lisuna) || {}` in `055zzzzo`, `const story = () =>
+     HH.lisunaDays?.live?.()?.story` in `055zzzzc`), so each write threw a ReferenceError that the modules' own
+     `try/catch` swallowed, and every read came back empty. Nothing looked wrong: no page error, no module error, and
+     every stub test passed, because the stubs supplied a `story` object the game does not have. It only showed when the
+     game was played - the pole's spot never stuck, so the Pick up prompt never appeared. Each module now keeps its
+     record in its own closure and carries it in the save through the `extSave`/`extLoad` hooks it already had.
+     DOSE16's intel read now comes off the shore record, `HH.shore18.state().lisuna.prep16.intel`, where `055zzzzo`
+     really keeps it. **If you add a module here, do not reach for `story`.**
+  2. **The pole and the knife are now in her hands** (KIT16, `055zzzzza-lisuna-kit.js`, 24 Dec): given once whenever the
+     player is Lisuna, on the hotbar, used like any other weapon. **Not yet confirmed in a running game** — KIT16 asks
+     whose part is being played with `HH.whoWakes16.awake` and `HH.shore18.state().lisuna.leg`, copying 055zzzzx's own
+     test, and that pairing has only been exercised against stubs. The first build of it used
+     `HH.lisunaDays.live()`, which is wrong twice over and is worth knowing about if something similar is written
+     again: it is not set until a scripted leg of her days has run, and it is never set back to null, so she would
+     start empty-handed and Mateo would later be handed her knife. If the pad run shows the kit not arriving, this
+     predicate is the first place to look. `DOSE16.mark`/`taste`/`whoTakes` are still waiting for
+     the mission, which is the only part deliberately unbuilt.
+  3. The pole has no third-person animation of its own: it draws in first person and carries on the back, and a thrust
+     uses the sword class's existing motion.
+  4. The open questions at the end of `docs/plans/LISUNA-POISON.md` are for Jessie, not for the next agent. The first
+     one is answered: 24 Dec, "Yes the intel she picks up" — the intel she gathers decides whether the man she aimed at
+     is the one who swallows it, one piece per door, built into `DOSE16.whoTakes`.
+- **Brief leading pages:** `tools/briefs/update-2026-12-24-hungry-men.json`, applied to the Bible, the Gameplay and
+  Controller brief, the Language brief, the Reference Art brief and the Development Notes.
+
+## Wounds, blood and the dead, 24 Dec: BUILT
+- Jessie, 24 Dec: wounds "should be reflective of how they died, it should show where they got hit and how, like in red dead 2"; "I want
+  the blood stains to stay in the environment as realistically as they would in real life"; "I want the blood to accurately stain everyone's
+  clothing like blood would, using said physics, and gravity". Research, sources and what is a guess: `docs/WOUNDS.md`.
+- **Modules** (all on the shared hooks, rows in `source/main/INDEX.md`): `055zzzzzb-bodies` (the dead), `055zzzzze-wounds` (every wound as a
+  mark), `055zzzzzf-wound-motion` (hand on the wound, the limp, how they go down), `055zzzzzg-blood-maps` (blood on each person),
+  `055zzzzzh-bleeding` (vessels, heartbeat, drops, ground, touch, feeding), `055zzzzzi-blood-on-things` (trunks, boulders, banks, walls).
+  Small edits in 010 (`BODYGL16` strings for the body shader), 055zzf, 055zzzzb and 055zl.
+- **Add a wound:** `HH.wounds16.add(person, zone, [fx, fz], kind, how bad 0..1, {h, right, a})`. Everything else follows from it.
+  A wound's angle has its front at plus or minus pi; the blood maps have the front at 0: `HH.blood16.front(w.th)` turns one into the other.
+- **Watch out:** during Lisuna's own scenes the main tick does not run, so blood is stepped from `render:before` there. A villager's body is
+  built a few at a time, so a wound on somebody not drawn yet shows a moment later.
+- **For the agent on characters and hands:** nothing about faces, clothes or first-person hands was restyled. The hand shader (055t) only
+  gained a blood layer, put in from 055zzzzzg by its text; if that shader is rewritten, keep the line that starts `vec3 V=normalize(-vP)`.
+- **Not tried:** a real phone. **No source found** for blood on basalt, black sand or laurel bark: those times are guesses, marked [G].
+- **Tests**, island 905357006, software renderer, on the build that has `main` 7c066b9 in it unless said otherwise:
+  - All pass: `wounds` (20 checks), `houses-check`, `village-homes`, `bowl-and-knot`, `lisuna-hurt`, `lisuna-cinema-play`, `eaten-alive`,
+    `water-party`, `vale-footing`, `pole-and-flesh`, `story`, `eagle-eye`,
+    `smooth-frame`, `dragon-tree`, `body-controls`, `pale-performance`, `lisuna-days`.
+  - `lisuna-night` stopped at "Dara has to know": that choice is now said out loud before the answer (voice wave of 24 Dec) and the test did not
+    wait for her. The test waits now, and the run goes on
+    past that line. **Not yet seen through to its end** on this build: run it alone, it takes over 14 minutes here.
+  - Fail in the same way on `main` without this work: `the-dead` (a body on the summer coast ends as leather, the test wants bones), `pale-voice`
+    and `supper-voices` (timing in the software renderer).
+  - `controller-carry-bath-clothing` stops before it starts: it waits for the words "First Light" on the title screen, which now offers The
+    Story. Not a fault in the game; the test wants bringing up to date.
+- **For the agent on clothes:** the captive's pale shirt pokes through the brown bodice in ragged patches (`qa/wounds/3-eaten-alive.png`). It was
+  there before the blood, and is left alone.
+
+## Three missions speak: the lamp and Ralena, Asha and the cord, the cliff watch, 23 Dec: BUILT
+- Branch `gameplay/first-light-landing`. Jessie sent the takes and said: "As soon as you wire those in, just push that to main".
+- 30 takes under `game/audio/voice/` (gil, ivo, lisuna, asha, ralena-ptsd). Tables with lengths are in each folder's CREDITS.md / README.md.
+- `055zzzzy` has "spoken pages": rows in `TAKES` and `PAGES`. A page is its takes in order with the silences between them;
+  each paragraph fades up as its voice starts; `ASK` choices are said out loud before the answer; thoughts and the remembered
+  line move no mouth; the page follows the audio clock, so a dropped frame can't put them apart. Muted play keeps the old timings.
+- `055zzzb`: every speaker's mouth follows the take (`says16`; Ralena's never moved in this scene before); Lisuna catches
+  Ivo's hand (`catch16`/`handUp16`); the first oar pushes in on her, then cuts to the shore on Gil's "¿Don Álvaro?" and Mateo turns.
+- Fixed on the way: the pause menu's Skip checkpoint stood her on the same spot as Asha or Ivo.
+- Tests: `tests/spoken-pages.cjs` (ROUTE=0..4), `tests/cliff-watch.cjs` (WARNING, CORD, MUTE), `supper-voices.cjs`, `lisuna-night.cjs`:
+  all pass on
+  island 905357006, 24 Dec. A 95 ms tap could fall between two slow frames in `lisuna-night.cjs`; the test now presses again.
+  Pictures in `qa/spoken-pages/` and `qa/cliff-watch/`.
+- To voice another mission: put the files in place, add rows to `TAKES` and `PAGES`, call `pages.warm('name')` on the way there,
+  mark the lines `recorded` in `tools/scripts/missions/` and run `tools/scripts/voice_script.py`.
+- The night's fireflies showed as flat squares close to the lens; they are out of sight while a held picture is on screen.
+- Castilian sounded out (Jessie, 23 Dec: "For the Castilian lines, can you also sound them out phonetically?"):
+  `tools/scripts/castilian_sound.py`. `voice_script.py` adds it to a mission's sheet and Word file; scripts without a sheet
+  have a `castilian-sounds.md` (`--sheets` remakes them). Modern Castile, not checked by a Spanish speaker yet.
+- Then, the same evening: Follow the Bare Prints (Oren's 10) and The Ferry Knot (Dara 5, Lisuna 2). A line over the wall lasts
+  as long as its voice; text after a voice waits for it. `tests/bowl-and-knot.cjs` (ROUTE=0..3, MUTE): all pass, 24 Dec. Pictures in
+  `qa/bowl-and-knot/`.
+- Framing (`055zzzb`): at home the two kneel in the middle of the door path with the lens out along it (`homeSide()`; the third
+  morning uses it too), neighbours close by are left out; Lisuna steps up level with Asha on the slope.
+- PAUSED at Jessie's word (24 Dec, "then you could stop for now"): village hunger, Lisuna's hands, swimming out of the water,
+  Two Steps Out's later days. That work is unfinished and partly untested, and is NOT in `main` or the shared branch. It is kept on
+  the branch `claude/two-steps-out-wip`; its voice files are older than these, so take this branch's versions when merging.
+- 24 Dec: Oswin's two lines and Lisuna's "Dara has to know. He's her brother." are in (`oswin_bowl_01/02`, `lisuna_bowl_01`), so
+  every spoken line of Follow the Bare Prints plays. Routes 0 to 3 and muted pass on island 905357006.
+- New Keilan word, Jessie 24 Dec ("Make a word for bitch yes"): **nesara**. It is what Lisuna already mutters
+  (`lisuna_mutter_bitch_01`, "Tah neh-shah-rah"), spelled with Keilan's sounds. In `tools/keilan/additions.json`, the game's dictionary
+  (`055zzzzy` WORDS) and her line in Where Have You Been ("Ne te nesara ma silontha"), which is not recorded yet.
+- Next: The Long Way.
+
+## A script and a voice sheet for every mission, 23 Dec: WRITTEN, VOICES COMING IN
+- Branch `gameplay/first-light-landing`. Jessie: "Just format what's already made into the scripts like how we have it", with
+  the ElevenLabs lines in Keilan, then "get the scripts formatted for the other missions ... separate it so that I can do
+  the voiceovers on separate occasions."
+- `docs/scripts/README.md` lists them. Each mission is a file in `tools/scripts/missions/`; `tools/scripts/voice_script.py NAME`
+  writes its Word script, `elevenlabs.md`, `dialogue.md` and `README.md`. `tools/scripts/say.py` spells Keilan out by sound and
+  matches all 56 recorded supper lines.
+- Rules: the English is the game's own, word for word. Nothing is invented; the Keilan and the acting notes are new. Every
+  line goes through `tools/keilan/check.cjs --sentences`. No new Keilan words without Jessie.
+- `tools/keilan/grammar.cjs` learned plain synonyms (girl, strand, boat, sail, whoever, stop, move), so good lines pass.
+- No game code changed. Voices are not hooked up; each README says how.
+- Every mission in the Story list (055zzzzx) now has one, fourteen in this batch. Sent to Jessie to record.
+- `voice_script.py` stops on a line whose English isn't in `source/main` (`joined` marks one the game assembles) and on a
+  line never placed in the script. Checked: both Keilan tests pass; every Word file converted to PDF with no lost text.
+- Open for Jessie: which name Asha calls Oswin in Get to Asha; Oren's "Osi" is also the word for "but"; voices for Oren,
+  Oswin, Amara, Elin, Gil and Battista. (24 Dec: Oren, Oswin and Gil have voices now.)
+- Next: when takes arrive, put them in `game/audio/voice/<name>/` under the file names in the sheets and hook them up as each
+  README says. The Third Morning must first be split into one page per speech. Mateo's side has only four scripts.
+
+## Her eyes at night: a cinematic first person, 23 Dec (task #68): BUILT
+- Branch `gameplay/first-light-landing`. Jessie, 23 Dec: "Is there any way to make it feel cinematic in first person?",
+  then "Yes. All of it." to: breath and a crawl bob, a narrow view with a soft edge, short head turns toward something in
+  the woods, no cuts. Then "research, build, and play at the same time, testing with controller".
+- Read `docs/NIGHT-EYES.md` (research with [S]/[G], what each part does, the gaps).
+- Files:
+  - `source/main/055zzzzz3-night-eyes.js` (NIGHTEYES16, new): breath, strokes, held breath and pulse, the breath out,
+    glances, the narrowing and the twigs in the woods.
+  - `055zzzzz-landing-crawl.js`: glances on the call, the lantern's light, the keel and the chains; the breath let go
+    on release; the trees and caught scenes glide from her last view (`glide` in its trace).
+  - `055zzzzz2-crawl-rig.js`: a hip roll along a bank was tried and is OFF (`HROLL = 0`): on the steep bank of island
+    114137314 it lifted the other leg 0.56 m off the sand. The knee there still sinks 0.30 m into the bank, and
+    `tests/landing-crawl.cjs` fails its knee check on that island (it passes on 905357006). Next step for whoever
+    picks it up: check `solve`/`turn` in `leg()` against a rolled root, then turn HROLL back on.
+  - `tests/night-eyes.cjs` (new), `qa/night-eyes/`.
+- Decisions:
+  - The player never loses the pad (Half-Life 2's rule). A glance is at most about 30° and gives way to the right stick.
+  - Reduce Motion turns off the motion, the glances and the narrowing.
+  - The night's halts (the lamp, Asha, Ivo) keep their two-shots.
+- Tests: `tests/night-eyes.cjs` PASSES on island 905357006 (23 Dec), on the virtual pad with Reduce Motion off:
+  - the crawl: 5 strokes, the view's breath 5.3 mm at 0.35 Hz;
+  - called: her eyes 0.6 rad toward the voice while `P.yaw` stayed put, breath held (0.15 mm), a pulse, the breath out;
+  - caught and the trees: `glide.gap` 0 (no cut), from a view 1.5 s old on this slow machine;
+  - the walk home: a twig pulled her eyes 0.5 rad, and the right stick took them back;
+  - Reduce Motion: no glance; no page errors.
+  The shots are in `qa/night-eyes/`.
+- `main` fast-forwarded to `ce7e3d0` on Jessie's word (23 Dec: "Push any committed side branch to main. If it's
+  finished"); "Publish game" run 51392975047 passed. `tests/story.cjs` passed on that build first. Other sessions'
+  branches were left out, as their own handoffs mark them in progress or not finished: `claude/kind-turing-ar6khu`
+  (movement), `claude/quirky-shannon-679xsr` (the leads' look), `claude/intelligent-planck-7e918e` (real surfaces).
+- Next: the other regressions (eagle-eye, smooth-frame, dragon-tree, lisuna-night, night-score, story-replay), then
+  the hip roll (above).
 
 ## The night's score and the crawl from the landing, 23 Dec (tasks #63, #64, #65): BUILT
 - Branch `gameplay/first-light-landing`. Jessie, 22-23 Dec: the sneak away from the landing was confusing; "be on the
@@ -50,28 +363,59 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
     to step around" (055zzzb) gets her past, as on the walks. The test bot does the same.
   - Aulinai's movements ("level up the pale friend's movements"): waiting on Jessie's answer about wordless sounds.
   - Not tried on a real iPhone.
-  - IN PROGRESS (Jessie, 23 Dec, "doable", task #67): the crawl rig, `055zzzzz2-crawl-rig.js` (CRAWLRIG16), a FIRST
-    PASS pushed so Jessie can see it moving. Built and probed on island 905357006 (a scratch probe, not a repo test):
-    the hands land on the sand (wrist 0.04-0.05 m over it) and take turns, left then right, lifting about 0.17 m as they
-    swing forward; the knee opposite the reaching hand draws up and out along the sand; the body tips so the hips rest
-    on the sand behind the head; the sand-drag sound plays as each hand lands; no page errors. 055zzzzz now lowers her
-    eyes to 0.27 m over the sand under them (her floor P.y can be up to half a metre over the sand on a slope).
-    NOT DONE YET: `tests/landing-crawl.cjs` not re-run with the rig (its hands-on-screen check may need the new reach);
-    the body's tilt clamp (-0.45..0.6 rad) is too tight going downhill (to widen to -0.8); ground-contact asserts and
-    side shots to add to the test; the write-up in `docs/LANDING-CRAWL.md`; the briefs.
-  - Briefs: `tools/briefs/update-2026-12-23i.json` is written but NOT applied yet (fold the IK in, then apply it and add
-    the README line).
+  - The crawl rig (Jessie, 23 Dec, "doable", task #67): `055zzzzz2-crawl-rig.js` (CRAWLRIG16), written up in
+    `docs/LANDING-CRAWL.md`. `tests/landing-crawl.cjs` PASSES on island 905357006 (23 Dec): the hands take turns
+    landing (wrists 0.01-0.03 m over the sand), hips 0.13 m, knees 0.06-0.08 m, her body within 0.08 rad of her view,
+    both palms come into view in first person (held mid-reach, and 10 and 4 of about 50 frames while crawling), no page
+    errors. Island 114137314 (the steep bank) NOT re-run yet with the rig.
+    Found and fixed on the way: since the first crawl, `C117_POSE.crawl16` threw at its first leg line (a standing body
+    has `A.legs` null; 031 runs poses in a silent catch), so the knees, the body's tilt and the rig's pitch never reached
+    the body. The pose now brings its own leg angles. Other poses that start with `if(!A.legs) return` (055zzk fire,
+    055zzm cook-at-fire, 055zzn into-the-fire, 055zzzzm eaten-alive) skip a standing body the same way: worth a look by
+    their owners.
+    Her eyes now sit at most 0.21 m over the sand (055zzzzz `lower()`, was 0.27), so the planted hands land in the lower
+    view; the swing lifts early and lands late, so a reach shows before the hand lands.
+  - Briefs: `tools/briefs/update-2026-12-23i.json` applied 23 Dec (the night's score, the crawl and its rig).
 
-## The village realism pass and black sand, 23 Dec: UNDER DISCUSSION, NO GAME CODE CHANGED
-- Branches `claude/intelligent-planck-7e918e` and `gameplay/first-light-landing`. Jessie, 23 Dec: level up the Keilan
-  village, homes, plants, stones, cliffs, sky, grass, sand, water, light, rotting bodies and animation for realism and the
-  missions; "Let's discuss"; "Remember it's black sand".
-- Read `docs/VILLAGE-REALISM.md`: what was measured, what a throwaway test showed (`qa/village-realism/`), the rock code, the
-  proposed order. **Wait for Jessie's go-ahead before building,** except where Jessie says otherwise.
-- **Decided:** every beach is black sand, sheltered bays too. The docs and five briefs now say so. The game still draws pale
-  sand (`shelf119` in `038`, and the four other places the page lists).
-- **Open:** lower the 7 m domes to about 5.5 m, or keep them.
-- Tests: none run, because no game file changed. Nothing was tried on a phone.
+## The village realism pass, 23 Dec: PLANTS, SAND, LISUNA'S HURTS, HOUSES AND VILLAGE LIGHT BUILT; CLIFFS, CAVES, SKY AND SHOTS TO COME
+- Work branch `claude/intelligent-planck-7e918e`; finished pieces also go to `gameplay/first-light-landing` and `main`
+  (Jessie, 23 Dec: "as soon as you finish anything, just push it to main"). Jessie approved the whole plan in
+  `docs/VILLAGE-REALISM.md` ("Ok do all of that").
+- **Built:**
+  - Every plant in the plant brief, with roots, seasons, wind and shadows: `docs/PLANTS.md`, "How the plants are drawn now".
+    Modules 055zzzzz3-leaf-atlas, 055zzzzz4-living-plants, 055zzzzz5-leaf-light; small edits in 012 and 036.
+  - Black sand on every beach, darker shallows, drier grass, dark paths: 038, 055zzzzz-real-surfaces, 055zzzzz2-living-sea.
+  - Lisuna cries out when plants, rocks and falls hurt her: 055zzzzz6-lisuna-hurt, `tests/lisuna-hurt.cjs`.
+  - Faults fixed: trees stood about a metre too low; the shadow map (slot 6) was overwritten by window and face textures; a
+    plant vanished when Lisuna's own eyes were inside it.
+  - The houses, 24 Dec: broken dry stone, jambs and lintels, turf roofs about 5.5 m high, banks that meet the ground:
+    `055zzzzz7-homes`. The settlers' barrel, torch, crate, flag and well are out of the common in Lisuna's days and come back when her act
+    ends: `055zzzzz8-the-common`. Houses cast shadows, walls stop firelight, dusk is no longer purple: `055zzzzz9-village-light`.
+    Test `tests/village-homes.cjs`, pictures `qa/homes/`, brief pages `tools/briefs/update-2026-12-24b.json`.
+- **The caves and the Pale:** the approved rule is in `docs/THE-CALLING.md`. Nothing in the cave code has changed yet.
+- **Known faults:** low sun glares and turns the black sand reddish; the river cave has floating stones and stretched rock; `054k` still copies the old grass colours; a
+  cut timber (055zo) blocks along a different line than it is drawn on.
+- **Not tried:** a real phone, and speed against the old build.
+- **Next, in order:** cliffs and cave mouths (started 24 Dec), sea caves and the time cave animations,
+  sea and sky at low sun, mission shots. Hands and mocap belong to another agent, and
+  so do the voice-over lines.
+- **Tests, 24 Dec 2026, island 905357006.** Long runs, on the build just before the last small touches (finer fireflies, grass
+  strokes, roof turf, the petting fix) and before the voiced missions were merged in: `story`, `smooth-frame`, `eagle-eye`,
+  `dragon-tree` pass with no page errors.
+  - On the final plant build before the merge: `lisuna-hurt`, `lisuna-body`, `lisuna-reactions`, `lisuna-cinema`, `lisuna-shore`,
+    `landing-crawl`, `worn-paths`, `plant-voice`, `plant-life`, `lens-plants`, `fallen-rest`, `coast-hazards`, `keilan-check`,
+    `keilan-sentences` pass. `lisuna-audio` passes with `CHROME=/opt/pw-browsers/chromium` (it looks for /usr/bin/chromium).
+  - On the build with the better palm and everything on `main` up to c2dcefa: `story`, `smooth-frame`, `plant-life`, `dragon-tree`,
+    `night-score`, `bowl-and-knot`, `alvaro-life-voice`, `night-eyes`, `lisuna-days` pass, no page errors. `eagle-eye` ran out of its ten
+    minutes on a busy machine; with the houses and wounds on top it passes in 290 s.
+  - Not passing, and not passing on `main` c2dcefa without this work either (same machine, same hour): `pale-voice` (the thorn, the bad wound, its
+    subtitle, the two rings, the meeting) and `supper-voices` (a take starts later than the test allows; its author has it passing, see the 23 Dec section).
+  - **The palm** (24 Dec): rooted base, uneven girth, worn leaf scars, fuller crown, an old skirt of dead fronds.
+  - **Speed** (software renderer, so only for comparing): the island now draws about 1.7 million triangles in a view where it drew 3.0 to
+    3.3 million. The old and new builds were not timed under the same load; a real phone has not been tried.
+- **Fixed while testing:** a stray could never be petted outside the town, because "Look for tracks" was always on offer there and
+  Pet only showed when nothing else was (`027`).
+- **Brief pages:** `tools/briefs/update-2026-12-24-plants.json`, applied 24 Dec. Pictures in `qa/plants/`.
 
 ## The supper voices and Ralena's hearth hum, 23 Dec (task #60): BUILT
 - Branch `gameplay/first-light-landing`. Jessie, 23 Dec: "read the README in docs/scripts/lisuna/day-01/a-place-at-supper
@@ -105,8 +449,21 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   menu offers "restart checkpoint or skip checkpoint if you've failed multiple times… only during missions".
 - New module `055zzzzx-story-replay.js` (HH.story16). Design, research (RDR2 Progress → Story, GTA V Replay Mission and
   its skip after three fails, GTA 6 restart checkpoint), gaps: `docs/STORY-REPLAY.md`.
-  - Settings has a Story button everywhere Settings opens (title, founder's pause, Lisuna's pause): 9 chapters, 17
-    missions of Lisuna's act in story order, named by the act's own goal text.
+  - Settings has a Story button everywhere Settings opens (title, founder's pause, Lisuna's pause): 9 chapters, 18
+    missions of Lisuna's act in story order (the crawl, Crawl to the trees, is the 18th), named by the act's own goal
+    text.
+  - LOCKED UNTIL PLAYED (task #61; Jessie, 23 Dec: "Locked until you've played"): a mission opens once her own story
+    reaches it (the supper at the act's start, the rest at their checkpoints through `HH.shore18.nightSave`). A replay
+    opens nothing. A locked mission is a dim dashed button reading "Locked" with no name (no spoilers), and the pad
+    skips it. Stories from before the lock are read once from slots 1-6 (in her act: up to its leg; act over: all).
+    Kept in `localStorage` `hh_story16_played`; `HH.story16.played(id)` / `mark(id)`. The `.btn` fade-in animation
+    overrides inline opacity, so the dimming is by colour and border. Tests: `tests/story-replay.cjs` PASS (4 open, 14
+    locked, a replay opens nothing); `tests/lisuna-night.cjs` asserts each leg it reaches is open (not yet run).
+  - ALL STORY MISSIONS (task #62, in progress; Jessie: "yes all story missions"): the first encounter's walks after the
+    fight are listed (Find somewhere safe; a new chapter The Third Night: Return to Ralena, Leave the village unseen),
+    10 chapters and 21 missions; `tests/story-replay-more.cjs` PASS (flight, homeward, escape). Next: Mateo's chapter
+    (lookout and cargo can be staged from a finished act's result through `HH.firstNight.stage`; later stages need the
+    world built), then Two Steps Out and her later days (`HH.whoWakes16`, `HH.twoSteps16`).
   - A replay runs in hidden slot 7 (SLOTS stays 6) on a new island, staged with `HH.firstNight.stage` the way the tests
     stage legs. `firstEmpty` answers 7 only while a replay starts (startCampaign70, and 005's startGame gate after
     009's resize reload). `hh_last` is put back after every slot-7 write; the player's slots and save points are never

@@ -17,7 +17,7 @@
    Lights from others: HH.on('light116:lights', list => { list.push({x,y,z,r,c:[r,g,b],i}); return list; }, {id, owner}).
    Performance quality: a 1024 shadow map, one sample and four lights. Balanced and High: 2048, four or eight samples, eight lights. */
 const L116 = { ok: false, der: false, progs: [], mk0: null, fbo: null, tex: null, rb: null, N: 0, R: 44, D: 110, M: new Float32Array(16),
-  ivp: new Float32Array(16), dprog: null, iprog: null, ibuf: null, st: null, pl: new Float32Array(32), pc: new Float32Array(32), np: 0,
+  ivp: new Float32Array(16), dprog: null, iprog: null, ibuf: null, st: null, pl: new Float32Array(32), pc: new Float32Array(32), ph: new Float32Array(32), skyR: new Float32Array([1, 1, 1]), np: 0,
   lights: [], lightT: 0, active: false, lastOn: -1, frame: 0, cast: { n: 0 }, sky: null, stat: { casters: 0, ms: 0, lights: 0 } };
 L116.NL = (S.quality ?? 1) === 0 ? 4 : 8;
 function l116Enabled() { return S.shadows !== false && S.light116 !== false && !!IB.ext; }
@@ -30,7 +30,7 @@ function l116Header(fol) {
 #else
 #define L116Q mediump
 #endif
-uniform float uL116On,uL116Fl;uniform vec3 uL116D,uL116C,uL116F,uL116G,uL116Cam,uL116SD,uL116FS;uniform L116Q mat4 uL116M;uniform sampler2D uL116Sh;uniform vec4 uL116SP;uniform vec4 uL116PL[${N}],uL116PC[${N}];
+uniform float uL116On,uL116Fl;uniform vec3 uL116D,uL116C,uL116F,uL116G,uL116Cam,uL116SD,uL116FS,uL116ST;uniform L116Q mat4 uL116M;uniform sampler2D uL116Sh;uniform vec4 uL116SP;uniform vec4 uL116PL[${N}],uL116PC[${N}],uL116PH[${N}];
 uniform float uL116Rf;uniform vec4 uL116Cp;
 varying L116Q vec3 vL116W;
 vec3 L116K,L116A,L116P,L116B,L116Ld;float L116S;vec4 L116R;vec3 L116Sp;
@@ -72,8 +72,13 @@ float l116sh(L116Q vec3 w,vec3 n){
   }
   return mix(s,1.,smoothstep(.8,1.,ed));
 }
-vec3 l116pts(L116Q vec3 w,vec3 n){vec3 s=vec3(0.);for(int i=0;i<${N};i++){vec4 p=uL116PL[i];if(p.w>0.){L116Q vec3 d=p.xyz-w;float r2=dot(d,d);float R2=p.w*p.w;if(r2<R2){float a=1.-r2/R2;a*=a*(1./(1.+r2*.05));float nl=clamp(dot(n,d)*inversesqrt(r2+.0001)*.7+.3,0.,1.);s+=uL116PC[i].rgb*a*nl;}}}return s;}
-vec3 l116fog(vec3 fc){if(uL116On<.5)return fc;vec3 v=normalize(vL116W-uL116Cam);float mu=max(dot(v,uL116SD),0.);return fc+uL116FS*(pow(mu,6.)*.42+pow(mu,40.)*.45);}
+/* a round house between a fire and this spot (055zzzzz9): H = centre x, z, wall radius, floor. Inside to out goes by the door (+z) only; outside to outside is cut by the chord through the wall, unless it passes over the roof */
+float l116wall(L116Q vec3 w,L116Q vec3 p,L116Q vec4 H){if(H.z<.5)return 1.;L116Q vec2 a=p.xz-H.xy,b=w.xz-H.xy,d=b-a;float ra=length(a),rb=length(b),R=H.z;
+ if(ra<R){if(rb<R+.02)return 1.;if(d.y<.02)return 0.;float t=(R-.35-a.y)/d.y;L116Q vec2 q=a+d*t;float h=p.y+(w.y-p.y)*t-H.w;return t>1.?0.:(1.-smoothstep(.5,.86,abs(q.x)))*(1.-smoothstep(1.7,2.15,h));}
+ if(rb<R-.55){if(d.y>-.02)return 0.;float t=(R-.35-a.y)/d.y;L116Q vec2 q=a+d*t;return t<0.||t>1.?0.:1.-smoothstep(.5,.86,abs(q.x));}
+ float t=clamp(-dot(a,d)/max(dot(d,d),.0001),0.,1.);if(t<.001||t>.999)return 1.;float m=length(a+d*t),h=p.y+(w.y-p.y)*t-H.w;return max(smoothstep(R-1.1,R+.15,m),smoothstep(3.2,5.2,h));}
+vec3 l116pts(L116Q vec3 w,vec3 n){vec3 s=vec3(0.);for(int i=0;i<${N};i++){vec4 p=uL116PL[i];if(p.w>0.){L116Q vec3 d=p.xyz-w;float r2=dot(d,d);float R2=p.w*p.w;if(r2<R2){float a=1.-r2/R2;a*=a*(1./(1.+r2*.05));float nl=clamp(dot(n,d)*inversesqrt(r2+.0001)*.7+.3,0.,1.);s+=uL116PC[i].rgb*a*nl*l116wall(w,p.xyz,uL116PH[i]);}}}return s;}
+vec3 l116fog(vec3 fc){if(uL116On<.5)return fc;vec3 v=normalize(vL116W-uL116Cam);float mu=max(dot(v,uL116SD),0.);fc*=mix(vec3(1.),uL116ST,smoothstep(-.02,.55,v.y));/* far things fade into the sky that stands behind them, not into the horizon's colour */return fc+uL116FS*(pow(mu,6.)*.42+pow(mu,40.)*.45);}
 `;
 }
 function l116Patch(vs, fs) {
@@ -121,7 +126,7 @@ function l116Patch(vs, fs) {
   const hnUse = (terrain || grass) ? `{vec4 hn116=texture2D(uL116Hn,(vL116W.xz+.5)*uL116HW);vec2 q116=hn116.rg*2.-1.;vec3 g116=vec3(q116.x,sqrt(max(0.,1.-dot(q116,q116))),q116.y);` + (grass ? 'n116=g116;}' : 'if(n116.y>.3&&abs(vL116W.y-hn116.b*' + SY.toFixed(1) + ')<.45)n116=g116;}') : '';
   const pro = 'if(uL116Rf>.5&&dot(uL116Cp.xyz,vL116W)+uL116Cp.w<0.)discard;L116R=vec4(0.);L116Sp=vec3(0.);' + 'L116Ld=normalize(vec3(.4,.8,-.45));L116K=uSkyCol;L116A=vec3(.80,.88,1.);L116P=vec3(0.);L116B=vec3(1.,.74,.44);L116S=1.;'
     + `if(uL116On>.5){vec3 n116=${nrm};vec3 V116=uL116Cam-vL116W;if(dot(n116,V116)<0.)n116=-n116;` + hnUse
-    + 'L116Ld=uL116D;float sh116=l116sh(vL116W+uL116D*' + loff + ',n116);L116S=sh116;float up116=clamp(n116.y*.5+.5,0.,1.);vec3 hem116=mix(uL116G,uL116F,up116);hem116*=mix(vec3(1.),vec3(.86,.91,.98),up116*(1.-sh116)*clamp(uL116C.r,0.,1.));' + key
+    + 'L116Ld=uL116D;float sh116=l116sh(vL116W+uL116D*' + loff + ',n116);L116S=sh116;float up116=clamp(n116.y*.5+.5,0.,1.);vec3 hem116=mix(uL116G,uL116F,up116);hem116*=mix(vec3(1.),vec3(1.34,1.37,1.42),up116*(1.-sh116)*clamp(uL116C.r,0.,1.));' + key
     + 'L116A=mix(vec3(.64,.62,.58),vec3(.82,.9,1.06),up116)*(.72+.28*sh116);L116P=l116pts(vL116W,n116);L116B=vec3(1.,.62,.32)*.3*uL116Fl;}';
   let f = head + mm[0] + pro + body;
   f = f.slice(0, pm.index + pm[0].length) + l116Header() + (vnrm ? 'varying vec3 vN116;' : '') + hnU + water + f.slice(pm.index + pm[0].length);
@@ -166,8 +171,8 @@ function l116State() {
   const tw = smooth(.08, -.02, s) * smooth(-.3, -.06, s);
   let F = l116Mix([.5, .58, .76], [.56, .6, .68], wet), G = l116Mix([.5, .45, .33], [.42, .41, .38], wet);
   F = F.map(v => v * (1 + wet * .4)); F = l116Mix(F, [.62, .56, .74], gold * .55); G = l116Mix(G, [.52, .36, .22], gold * .55);
-  F = l116Mix(F, [.48, .5, .78], tw); G = l116Mix(G, [.3, .27, .32], tw);
-  F = l116Mix(F, [.40, .50, .82], night); G = l116Mix(G, [.20, .21, .26], night);
+  F = l116Mix(F, [.5, .53, .69], tw); /* was violet (.48 .5 .78), which turned grey bark purple (24 Dec) */ G = l116Mix(G, [.3, .27, .32], tw);
+  F = l116Mix(F, [.43, .51, .74], night); G = l116Mix(G, [.20, .21, .26], night);
   const glowI = smooth(-.2, .02, s) * (1 - wet * .75), glowC = l116Mix([1, .42, .16], [1, .9, .72], smooth(.05, .5, s)).map(v => v * glowI * (.55 + .7 * gold));
   const fogS = glowC.map(v => v * (.38 + gold * .45));
   const sunT = (() => { const l = Math.hypot(c, s, .3); return [c / l, s / l, .3 / l]; })();
@@ -291,7 +296,7 @@ function l116HeightTex() {
     H[x + z * (N + 1)] = h; }
   const hAt = (x, z) => H[clamp(x, 0, N) + clamp(z, 0, N) * (N + 1)];
   for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) { const dx = (hAt(x - 1, z) - hAt(x + 1, z)) * .5, dz = (hAt(x, z - 1) - hAt(x, z + 1)) * .5, l = Math.hypot(dx, 1, dz), o = (x + z * N) * 4;
-    D[o] = Math.round((dx / l * .5 + .5) * 255); D[o + 1] = Math.round((dz / l * .5 + .5) * 255); /* height over the whole world height SY (it was /48, from before the island grew to 80 m: ground above 48 m lost its smooth normals) */ D[o + 2] = Math.round(clamp(hAt(x, z) / SY, 0, 1) * 255); D[o + 3] = l116DeepAt(x, z) ? 0 : 255; }
+    D[o] = Math.round((dx / l * .5 + .5) * 255); D[o + 1] = Math.round((dz / l * .5 + .5) * 255); /* height over the whole world height SY (it was /48, from before the island grew to 80 m: ground above 48 m lost its smooth normals) */ D[o + 2] = Math.round(clamp(hAt(x, z) / SY, 0, 1) * 255); D[o + 3] = l116DeepAt(x, z) ? 0 : HH.light16 ? HH.light16.open(x, z) : 255; /* on land: how much open sky, 055zzzzz9 */ }
   if (!L116.hnTex) L116.hnTex = gl.createTexture(); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, L116.hnTex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, D);
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
@@ -304,7 +309,7 @@ function l116Lights(st) {
     try { for (const F of vx84FireSources()) { const x = Math.floor(F.x), z = Math.floor(F.z); let roof = false; try { roof = topAny[clamp(x, 0, SX - 1) + clamp(z, 0, SZ - 1) * SX] > F.y + 1.5; } catch (_) {}
         if (roof) continue; const big = F.kind === 'big', torch = F.kind === 'torch'; src.push({ x: F.x, y: F.y + (torch ? .25 : .55), z: F.z, r: big ? 18 : torch ? 7.5 : Math.min(12, 7 + F.s * 5), c: [1, .38, .11], i: big ? 2.6 : torch ? 1.1 : 1.25 + F.s * .8, ph: (F.x * 1.7 + F.z * 2.3) % 6.28 }); } } catch (_) {}
     try { if (typeof homeLights831 === 'function') for (const L of homeLights831()) { if (!L.lit || !L.door) continue; const d = L.door; src.push({ x: d.cx ?? d.x + .5, y: d.y + 1.1, z: d.cz ?? d.z + .5, r: 4.8, c: [1, .55, .24], i: .6 * L.lit, ph: d.x * 3.1 }); } } catch (_) {}
-    L116.srcs = src; }
+    L116.srcs = HH.light16 ? HH.light16.sources(src) : src; }
   for (const s of L116.srcs) out.push(s);
   try { const h = typeof held === 'function' ? held() : null; if (h && /torch|lantern/.test(h.id || '') && !bmOn && !(typeof TORCH16 !== 'undefined' && TORCH16.dark())) out.push({ x: P.x - Math.sin(P.yaw) * .4, y: P.y + 1.45, z: P.z - Math.cos(P.yaw) * .4, r: 7.5, c: [1, .55, .24], i: 1.25, ph: 1.3 }); } catch (_) {}
   let list = out; try { list = HH.filter('light116:lights', out) || out; } catch (_) {}
@@ -313,7 +318,7 @@ function l116Lights(st) {
   const N = L116.NL, PL = L116.pl, PC = L116.pc; let n = 0;
   for (const L of list) { if (n >= N) break; if (L.d2 > 60 * 60) break; const ph = L.ph || 0, fl = .8 + .13 * Math.sin(now * 9.3 + ph) * Math.sin(now * 5.1 + ph * 2) + .07 * Math.sin(now * 23 + ph * 3) + .05 * Math.sin(now * 2.1 + ph);
     const k = (L.i || 1) * fl * nightK, o = n * 4; PL[o] = L.x; PL[o + 1] = L.y; PL[o + 2] = L.z; PL[o + 3] = L.r || 5; const c = L.c || [1, .55, .22]; PC[o] = c[0] * k; PC[o + 1] = c[1] * k; PC[o + 2] = c[2] * k; PC[o + 3] = 1; n++; }
-  for (let i = n; i < N; i++) PL[i * 4 + 3] = 0; L116.np = n; L116.stat.lights = n;
+  for (let i = n; i < N; i++) PL[i * 4 + 3] = 0; if (HH.light16) HH.light16.walls(PL, L116.ph, n); L116.np = n; L116.stat.lights = n;
   L116.flick = .92 + .05 * Math.sin(now * 7.1) * Math.sin(now * 3.3) + .03 * Math.sin(now * 17.3);
 }
 /* ---------- 5. per frame: before the world is drawn, and the moment the camera is known ---------- */
@@ -362,7 +367,7 @@ function l116Reflect() {
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, L116.rfTex, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, L116.rfRb);
     const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE; gl.bindFramebuffer(gl.FRAMEBUFFER, was); L116.rfW = W; L116.rfH = H; if (!ok) { S.reflect116 = false; return; }
   }
-  L116.rfY = SEA + .88;
+  L116.rfY = typeof tideSurf1125 === 'function' ? tideSurf1125() : SEA + .88; /* the tide's level: it was the mean sea, and at high water every reflection hung a metre off */
   const was = gl.getParameter(gl.FRAMEBUFFER_BINDING), pl = postLvl, skip = window.__skipWt;
   gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0);
   gl.bindFramebuffer(gl.FRAMEBUFFER, L116.rfFbo); L116.refl = true; postLvl = () => 0; window.__skipWt = true;
@@ -383,49 +388,56 @@ function l116Camera() {
     if (u.uL116RfOn) { gl.uniform1f(u.uL116RfOn, rOn); gl.uniform1i(u.uL116RfT, 5); gl.uniform2f(u.uL116RfPx, 1 / Math.max(1, L116.rfW), 1 / Math.max(1, L116.rfH)); }
     if (!u.uL116On) continue;
     gl.uniform1f(u.uL116On, 1); gl.uniform3fv(u.uL116D, st.D); gl.uniform3fv(u.uL116C, st.C); gl.uniform3fv(u.uL116F, st.F); gl.uniform3fv(u.uL116G, st.G);
-    gl.uniform3f(u.uL116Cam, camEx, camEy, camEz); if (u.uL116SD) gl.uniform3fv(u.uL116SD, sunDirN); if (u.uL116FS) gl.uniform3fv(u.uL116FS, st.fogS);
+    gl.uniform3f(u.uL116Cam, camEx, camEy, camEz); if (u.uL116SD) gl.uniform3fv(u.uL116SD, sunDirN); if (u.uL116FS) gl.uniform3fv(u.uL116FS, st.fogS); if (u.uL116ST) gl.uniform3fv(u.uL116ST, L116.skyR);
     gl.uniformMatrix4fv(u.uL116M, false, L116.M); gl.uniform1i(u.uL116Sh, 6); gl.uniform4f(u.uL116SP, tx, taps, bias, depthBias); if (u.uL116Fl) gl.uniform1f(u.uL116Fl, L116.flick || 1); if (u.uL116Hn) { gl.uniform1i(u.uL116Hn, 7); gl.uniform1f(u.uL116HW, 1 / SX); }
-    if (u['uL116PL[0]'] || u.uL116PL) { gl.uniform4fv(u['uL116PL[0]'] || u.uL116PL, L116.pl.subarray(0, L116.NL * 4)); gl.uniform4fv(u['uL116PC[0]'] || u.uL116PC, L116.pc.subarray(0, L116.NL * 4)); } }
+    if (u['uL116PL[0]'] || u.uL116PL) { gl.uniform4fv(u['uL116PL[0]'] || u.uL116PL, L116.pl.subarray(0, L116.NL * 4)); gl.uniform4fv(u['uL116PC[0]'] || u.uL116PC, L116.pc.subarray(0, L116.NL * 4)); if (u['uL116PH[0]'] || u.uL116PH) gl.uniform4fv(u['uL116PH[0]'] || u.uL116PH, L116.ph.subarray(0, L116.NL * 4)); } }
   gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, rOn ? L116.rfTex : null); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, L116.tex); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, L116.hnTex || null); gl.activeTexture(gl.TEXTURE0);
   gl.useProgram(progT.p);
 }
-/* ---------- 6. the sky: an inked sun and moon, glow, haze, and a darker band below the horizon ---------- */
-/* The sun and the moon were single square points. They are drawn in the sky shader now, at the directions the light really
-   comes from: the sun as a hot disc with limb darkening, uneven hand-inked rays and three wobbling pen rings that warm toward
-   the horizon; the moon as a lit sphere with seas, ringed craters, a terminator for its phase, earthshine on the dark side,
-   pen hatching in the seas and the shadow, an ink outline and a cold aureole. Stars are round and twinkle. */
-const L116_SKYFS = `precision mediump float;uniform vec3 uTop,uHor,uL116SD,uL116SC,uL116MD;uniform float uL116MI,uL116On,uL116MP,uL116T,uL116W;varying vec3 vDir;
+/* ---------- 6. the sky: a real sun, a real moon and the sea's far edge ----------
+   v116 drew the sun with pen rings and rays and the moon with an ink outline and hatching, from when the whole game was a drawn picture.
+   Jessie, 23 Dec 2026: "I'm going for realism". Now the sun is a small white-hot disc with a glow that the haze spreads, redder, dimmer
+   and a little flattened as it sinks (the air lifts its lower edge more than its upper one); the moon has dark seas,
+   bright young craters with rays, relief along the edge of the light and the faint earthshine on its dark side. Both are drawn about
+   two and a half times their true size, as most games do, so they still read on a phone [G]. */
+const L116_SKYFS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec3 uTop,uHor,uL116SD,uL116SC,uL116MD;uniform vec4 uSea;uniform float uL116MI,uL116On,uL116MP,uL116T,uL116W;varying vec3 vDir;
 vec2 l116pl(vec3 d,vec3 c){vec3 up=abs(c.y)<.97?vec3(0.,1.,0.):vec3(1.,0.,0.);vec3 t1=normalize(cross(up,c));vec3 t2=cross(c,t1);float k=max(dot(d,c),.001);return vec2(dot(d,t1),dot(d,t2))/k;}
-float l116w(float a){return sin(a*7.)*.5+sin(a*13.+1.3)*.3+sin(a*29.+.7)*.2;}
-void l116cr(vec3 n,vec3 C,float sz,inout float fl,inout float rim,inout float ink){float d=acos(clamp(dot(n,C),-1.,1.));fl+=1.-smoothstep(sz*.6,sz,d);
-  float e=abs(d-sz);rim+=(1.-smoothstep(0.,sz*.22,e))*clamp(dot(normalize(n-C),vec3(-.6,.7,0.))*.5+.5,0.,1.);ink+=1.-smoothstep(0.,sz*.1,e);}
+float mh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+float mn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mh(i),mh(i+vec2(1.,0.)),f.x),mix(mh(i+vec2(0.,1.)),mh(i+vec2(1.,1.)),f.x),f.y);}
+/* a crater: a bowl whose far wall catches the light, a low rim, and for a young one bright rays thrown over the ground round it */
+void mcr(vec3 n,vec3 C,float sz,vec3 L,float ray,inout float rel,inout float br){float d=acos(clamp(dot(n,C),-1.,1.))/sz;if(d<1.5){vec3 o=normalize(n-C*dot(n,C)+vec3(1e-4));rel+=dot(o,L)*(.55*smoothstep(1.02,1.12,d)*(1.-smoothstep(1.12,1.5,d))-.8*smoothstep(.35,.85,d)*(1.-smoothstep(.92,1.04,d)));}
+ if(ray>0.&&d<9.){vec3 e1=normalize(cross(C,vec3(.3,1.,.2)));float a=atan(dot(n,cross(C,e1)),dot(n,e1));br+=ray*(1.-smoothstep(1.,9.,d))*(.35+.65*smoothstep(.5,.85,mn(vec2(a*5.1+40.,C.x*7.))));}}
 void main(){vec3 d=normalize(vDir);float y=d.y;float k=smoothstep(-.02,.55,y);vec3 c=mix(uHor,uTop,k);
 if(uL116On>.5){float mu=max(dot(d,uL116SD),0.);float hz=1.-smoothstep(0.,.5,max(y,0.));float clr=1.-uL116W*.85;
 // Low sun warms only the sunward horizon. Fade with cloud and sunset.
 float twilight=smoothstep(-.09,.015,uL116SD.y)*(1.-smoothstep(.04,.32,uL116SD.y));
 float band=twilight*clr*hz*hz*mu*mu*smoothstep(-.015,.04,y);
 c=mix(c,vec3(1.,.53,.26),.22*band);
-vec3 gl116=uL116SC*(pow(mu,6.)*.09*hz+pow(mu,24.)*.08+pow(mu,240.)*.16*clr);c=c+gl116*(1.-c*.55);c=min(c,vec3(.93));c*=mix(.8,1.,smoothstep(-.28,0.,y));float above=smoothstep(-.012,.012,y);
-if(dot(d,uL116SD)>.94&&uL116SD.y>-.15){vec2 p=l116pl(d,uL116SD);float r=length(p);float a=atan(p.y,p.x);float R=.028*(1.+.02*l116w(a+uL116T*.04));
-  float low=1.-smoothstep(0.,.35,uL116SD.y);vec3 hot=mix(vec3(1.,.97,.86),vec3(1.,.5,.2),low);float disc=1.-smoothstep(R*.94,R,r);float limb=sqrt(max(0.,1.-r*r/(R*R)));
-  vec3 sc=hot*(.72+.24*limb)+vec3(.06,.04,0.)*sin(a*5.+r*90.)*limb;
-  float rays=pow(abs(sin(a*9.+l116w(a*3.)*.8)),24.)*.6+pow(abs(sin(a*14.+1.7+uL116T*.02)),40.)*.4;float rr=smoothstep(R*1.04,R*1.35,r)*(1.-smoothstep(R*1.6,R*4.4+R*1.6*sin(a*5.),r));
-  float ring=0.;for(int i=1;i<4;i++){float fi=float(i);float rad=R*(1.3+fi*.6)*(1.+.035*l116w(a*fi+fi*2.1));ring+=(1.-smoothstep(0.,R*.07,abs(r-rad)))*(.55/fi)*(.6+.4*sin(a*3.*fi+fi));}
-  float set=smoothstep(-.15,-.01,uL116SD.y);c=mix(c,sc,disc*above*set*clr+disc*above*set*(1.-clr)*.35);c+=hot*(rays*rr*.32+ring*.1)*(1.-disc)*above*set*clr;}
-float mm=max(dot(d,uL116MD),0.);float ill=.5-.5*cos(uL116MP*6.2832);c+=vec3(.5,.62,.95)*uL116MI*(pow(mm,24.)*.05+pow(mm,300.)*.15)*(.35+.65*ill);
-if(dot(d,uL116MD)>.94&&uL116MI>.01){vec2 p=l116pl(d,uL116MD);float R=.05;vec2 q=p/R;float r=length(q);
-  if(r<1.7){float z=sqrt(max(0.,1.-r*r));vec3 n=vec3(q,z);float ph=uL116MP*6.2832;vec3 L=normalize(vec3(sin(ph),.1,-cos(ph)));float lit=smoothstep(-.07,.09,dot(n,L));
-    float m=sin(n.x*5.1+n.y*2.3+1.)*sin(n.y*4.7-n.x*1.3+2.)+.6*sin(n.x*9.3-n.y*7.1)*sin(n.y*8.2+n.x*3.);float maria=smoothstep(.12,.62,m);
-    float fl=0.,rim=0.,ink=0.;l116cr(n,normalize(vec3(-.35,.45,.82)),.2,fl,rim,ink);l116cr(n,normalize(vec3(.42,-.5,.76)),.16,fl,rim,ink);l116cr(n,normalize(vec3(.05,-.22,.97)),.11,fl,rim,ink);
-    l116cr(n,normalize(vec3(.6,.36,.71)),.13,fl,rim,ink);l116cr(n,normalize(vec3(-.58,-.34,.74)),.09,fl,rim,ink);l116cr(n,normalize(vec3(-.12,.72,.68)),.07,fl,rim,ink);l116cr(n,normalize(vec3(.25,.1,.96)),.05,fl,rim,ink);
-    vec3 base=mix(vec3(.8,.78,.72),vec3(.46,.49,.55),maria*.85);base*=1.-fl*.14;base+=vec3(.1)*rim;
-    float h1=1.-smoothstep(.07,.15,abs(fract((q.x*.7+q.y)*10.)-.5));float h2=1.-smoothstep(.06,.13,abs(fract((q.x-q.y*.6)*13.)-.5));
-    vec3 earth=vec3(.15,.19,.28)*(1.+.25*(1.-maria));vec3 col=mix(earth,base*1.12,lit);col-=vec3(.1)*h1*maria*lit;col-=vec3(.04)*h2*(1.-lit);col-=vec3(.22)*ink*lit;
-    float a=atan(q.y,q.x);float edge=1.+.018*l116w(a*2.);float outline=1.-smoothstep(0.,.05,abs(r-edge));float disc=1.-smoothstep(edge-.025,edge,r);
-    float term=(1.-smoothstep(0.,.07,abs(dot(n,L))))*disc*.35;col-=vec3(.12,.1,.06)*term;
-    float vis=clamp(uL116MI*1.7,0.,1.)*above*(1.-uL116W*.7);vec3 mc=mix(col,vec3(.36,.4,.52),outline*.6);c=mix(c,mc,max(disc,outline*.55)*vis);
-    c+=vec3(.55,.66,.95)*(1.-smoothstep(1.,1.7,r))*(1.-disc)*.09*(.3+.7*ill)*vis;}}}
-if(y<0.){vec3 sf=mix(uTop*vec3(.45,.65,.8),uHor,.35);c=mix(sf*mix(.8,1.,smoothstep(-.35,0.,y)),c,smoothstep(-.025,0.,y));} /* v1.12.5: the open sea runs to the horizon */
+vec3 gl116=uL116SC*(pow(mu,6.)*.09*hz+pow(mu,24.)*.08+pow(mu,240.)*.13*clr+pow(mu,2200.)*.3*clr);c=c+gl116*(1.-c*.55);c=min(c,vec3(.93));c*=mix(.8,1.,smoothstep(-.28,0.,y));float above=smoothstep(-.0012,.0012,y);
+if(mu>.98&&uL116SD.y>-.06){float low=1.-smoothstep(0.,.3,uL116SD.y);vec2 p=l116pl(d,uL116SD);p.y*=1.+.2*low*low;float r=length(p),R=.0112;
+  vec3 hot=mix(vec3(1.,.985,.94),vec3(1.,.55,.22),low*low*.9);float set=smoothstep(-.06,-.004,uL116SD.y);float disc=(1.-smoothstep(R*.88,R*1.06,r))*above*set*mix(.35,1.,clr);
+  float e=max(0.,r-R);c+=hot*(exp(-e*120.)*.5+exp(-e*26.)*.13)*(1.-c*.75)*above*set*clr;c=mix(c,hot*mix(1.,.94,low),disc);}
+float mm=max(dot(d,uL116MD),0.);float ill=.5-.5*cos(uL116MP*6.2832);c+=vec3(.5,.62,.95)*uL116MI*(pow(mm,24.)*.035+pow(mm,420.)*.11)*(.25+.75*ill);
+if(mm>.995&&uL116MI>.01){vec2 q=l116pl(d,uL116MD)/.0225;float r=length(q);
+  if(r<1.06){float z=sqrt(max(0.,1.-r*r));vec3 n=vec3(q,z);float ph=uL116MP*6.2832;vec3 L=normalize(vec3(sin(ph),.1,-cos(ph)));
+    float seas=mn(q*1.55+vec2(4.3,1.7))*.62+mn(q*3.6+9.)*.28+mn(q*8.+2.)*.1;float maria=smoothstep(.47,.6,seas+.1*q.y-.06*q.x);
+    float rel=(mn(q*13.)-.5)*.35+(mn(q*27.+3.)-.5)*.3,br=0.;
+    mcr(n,normalize(vec3(-.12,-.72,.68)),.075,L,.2,rel,br);mcr(n,normalize(vec3(-.38,.16,.91)),.085,L,.16,rel,br);mcr(n,normalize(vec3(-.6,.12,.79)),.05,L,.14,rel,br);mcr(n,normalize(vec3(.05,-.35,.93)),.11,L,0.,rel,br);
+    mcr(n,normalize(vec3(.34,-.52,.78)),.13,L,0.,rel,br);mcr(n,normalize(vec3(-.42,-.5,.75)),.1,L,0.,rel,br);mcr(n,normalize(vec3(.1,.62,.77)),.09,L,0.,rel,br);mcr(n,normalize(vec3(.62,-.2,.75)),.08,L,0.,rel,br);
+    vec3 alb=mix(vec3(.86,.835,.78),vec3(.44,.44,.45),maria*.88)*(1.+.12*(mn(q*19.)-.5))+vec3(.9,.88,.84)*br;
+    float dl=dot(n,L),lit=smoothstep(-.03,.2,dl+rel*.16*(1.-smoothstep(.1,.75,dl)))*(1.+rel*.1);
+    float disc=1.-smoothstep(.965,1.03,r),vis=clamp(uL116MI*1.7,0.,1.)*above*(1.-uL116W*.75);
+    c=mix(c,c*(1.-.8*lit)+alb*lit*.98+alb*vec3(.035,.045,.065),disc*vis);}}}
+/* below the line it is the sea, in the colour 055zzzzz2 works out for its last miles, with the sun's path running on into it */
+if(y<0.){vec3 sf=uSea.w<-.5?mix(uTop*vec3(.45,.65,.8),uHor,.35):mix(uHor,uSea.rgb,uSea.w);
+ if(uL116On>.5&&uSea.w>0.){float az=max(dot(normalize(d.xz+1e-5),normalize(uL116SD.xz+1e-5)),0.);sf+=uL116SC*pow(az,110.)*.3*(1.-uL116W)*uSea.w*smoothstep(-.02,.03,uL116SD.y)*(1.-smoothstep(.25,.6,uL116SD.y));}
+ c=mix(sf*mix(.8,1.,smoothstep(-.35,0.,y)),c,smoothstep(-.0022,0.,y));}
 gl_FragColor=vec4(c,1.);}`;
 function l116Sky() {
   try { const sh = gl.getAttachedShaders(progS.p); let vs = null; for (const s of sh) if (gl.getShaderParameter(s, gl.SHADER_TYPE) === gl.VERTEX_SHADER) vs = gl.getShaderSource(s); if (!vs) return;
@@ -444,8 +456,9 @@ function l116SkyFilter(k) {
   const wet = Math.min(1, Math.max(WX.r || 0, (WX.s || 0) * .8, (WX.fog || 0) * .55)), gold = smooth(.4, .04, s) * smooth(-.06, .02, s) * (1 - wet * .8);
   const blue = smooth(.04, -.03, s) * smooth(-.28, -.08, s) * (1 - wet * .6), glow = smooth(.03, -.02, s) * smooth(-.16, -.04, s) * (1 - wet * .7);
   let hor = l116Mix(k.hor, [1, .64, .38], gold * .42), top = l116Mix(k.top, [.34, .44, .7], gold * .14), sc = l116Mix(k.sc, [1, .84, .68], gold * .22);
-  hor = l116Mix(hor, [.6, .4, .46], blue * .5); hor = l116Mix(hor, [.86, .46, .3], glow * .4); top = l116Mix(top, [.12, .16, .36], blue * .55); sc = l116Mix(sc, [.66, .66, .9], blue * .4);
+  hor = l116Mix(hor, [.5, .41, .47], blue * .45); hor = l116Mix(hor, [.8, .5, .38], glow * .24); /* the red belongs to the sun's side (the sky shader's band), not all round */ top = l116Mix(top, [.12, .16, .36], blue * .55); sc = l116Mix(sc, [.72, .72, .84], blue * .4);
   const lvl = Math.max(k.lvl, k.lvl + (.6 - k.lvl) * blue * .85);
+  for (let i = 0; i < 3; i++) L116.skyR[i] = Math.max(.15, Math.min(1.6, top[i] / Math.max(.02, hor[i])));
   return Object.assign(k, { hor, top, sc, lvl });
 }
 

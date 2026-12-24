@@ -1,71 +1,166 @@
 {
-  "label": "E S M A R U   /   23 DECEMBER 2026   •   THE NIGHT'S SCORE AND THE CRAWL",
+  "label": "E S M A R U   /   23 DECEMBER 2026   •   THE NIGHT'S SCORE, THE CRAWL AND ITS RIG",
   "footer": "Current direction   /   Earlier editions follow for reference",
   "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
   "briefs": {
     "Esmaru-v1.10-Game-Bible.docx": {
       "title": "The night's score and the crawl from the landing",
       "sections": [
-        ["What Jessie asked", "The sneak away from the landing was confusing. Jessie wanted Lisuna \"on the ground, crawling away, scared as hell, like she's heard the stories\", scared \"but also a little bit mad\". The night's music should be \"scary as hell\", each part in its own way, built on the Keilan music, with a theme for Lisuna and one for Aulinai. Ralena's memory should take the player \"along that journey\"."],
-        ["The crawl", "Aulinai's tracks end at the water. The ship's lamps come up out of the dark with a rowing boat, and Lisuna whispers \"They're here.\" She gets down (or her legs fold under her), and the player crawls her to the trees on the stick, her eyes a hand's breadth over the sand. The boat lands behind her. Gil walks the beach with a lantern, a small pool of light, looking left and right; Álvaro waits at the water."],
-        ["Seen or heard", "Crawling fast near the men is heard; moving where the lantern lights her, while Gil looks her way, is seen; lying still lets it pass. When it is too much Álvaro calls out, Gil comes towards the sound and a crossbow is wound: she must lie still until the light moves off. If they see her, the mission fails and starts again on the sand; after three tries it can be skipped."],
-        ["What she brings home", "If she lies still, out of the light, and watches them, she sees where they mean to take the boat: that is the warning she can carry home. The walk home starts where she reached the trees."],
-        ["Her voice", "Jessie's ten crawl takes in Keilan, between fear and anger: \"They'll chain me.\", \"They took my brother and sister.\", \"They won't take me.\", \"Ancestors...\", \"Go. Go.\", her breath, her breath held, and \"Mama\" when the light goes."]
+        [
+          "What Jessie asked",
+          "The sneak away from the landing was confusing. Jessie wanted Lisuna \"on the ground, crawling away, scared as hell, like she's heard the stories\", scared \"but also a little bit mad\". The night's music should be \"scary as hell\", each part in its own way, built on the Keilan music, with a theme for Lisuna and one for Aulinai. Ralena's memory should take the player \"along that journey\"."
+        ],
+        [
+          "The crawl",
+          "Aulinai's tracks end at the water. The ship's lamps come up out of the dark with a rowing boat, and Lisuna whispers \"They're here.\" She gets down (or her legs fold under her), and the player crawls her to the trees on the stick, her eyes a hand's breadth over the sand. The boat lands behind her. Gil walks the beach with a lantern, a small pool of light, looking left and right; Álvaro waits at the water."
+        ],
+        [
+          "Her body on the ground",
+          "Jessie's notes on crawl rigs (23 Dec) were the brief. Her hands land on the sand where she reaches and stay there while she pulls herself up to them, one hand at a time; a long reach brings her shoulder forward with it. The knee across from the reaching hand draws up and out along the sand, the way the soldiers' manuals describe the low crawl. Her body lies along the slope, hips on the sand, and across a bank it rolls to lie along it. When she turns, her hands step round after her. Each hand that lands drags the sand you hear. Her eyes are about 20 cm over the sand."
+        ],
+        [
+          "Seen or heard",
+          "Crawling fast near the men is heard; moving where the lantern lights her, while Gil looks her way, is seen; lying still lets it pass. When it is too much Álvaro calls out, Gil comes towards the sound and a crossbow is wound: she must lie still until the light moves off. If they see her, the mission fails and starts again on the sand; after three tries it can be skipped."
+        ],
+        [
+          "What she brings home",
+          "If she lies still, out of the light, and watches them, she sees where they mean to take the boat: that is the warning she can carry home. The walk home starts where she reached the trees."
+        ],
+        [
+          "Her voice",
+          "Jessie's ten crawl takes in Keilan, between fear and anger: \"They'll chain me.\", \"They took my brother and sister.\", \"They won't take me.\", \"Ancestors...\", \"Go. Go.\", her breath, her breath held, and \"Mama\" when the light goes."
+        ]
       ]
     },
     "Esmaru-v1.10-Reference-Art-Brief.docx": {
       "title": "The night's score and the crawl from the landing",
       "sections": [
-        ["The lantern", "A horn-paned lantern of the time throws no beam: it makes a soft pool of light a few metres round the man holding it. Gil holds it up and out as he searches; the light swings as he looks left and right."],
-        ["The crawl", "First person on her belly, her eyes just over the black sand, her forearms reaching into view in turn. From the side: face down, chest and head raised, one arm reaching, the feet pushing behind."],
-        ["Caught", "The failed scene looks up at Álvaro over her, reaching down, with Gil holding the lantern on her."],
-        ["The look builds", "A dark edge grows with the dread of the night and kicks with her heartbeat during the crawl; the view narrows as the light comes near."]
+        [
+          "The lantern",
+          "A horn-paned lantern of the time throws no beam: it makes a soft pool of light a few metres round the man holding it. Gil holds it up and out as he searches; the light swings as he looks left and right."
+        ],
+        [
+          "The crawl",
+          "First person on her belly, her eyes about 20 cm over the black sand. Each hand reaches up into view in turn and lands in the sand, fingers dug in and shaking. From the side: face down along the ground, chest and head raised, the hands planted where they landed, the reaching shoulder brought forward, one knee drawn up and out along the sand with the foot down (the frog-legged low crawl), the other leg pushing straight back; across a bank the body rolls to lie along it."
+        ],
+        [
+          "Caught",
+          "The failed scene looks up at Álvaro over her, reaching down, with Gil holding the lantern on her."
+        ],
+        [
+          "The look builds",
+          "A dark edge grows with the dread of the night and kicks with her heartbeat during the crawl; the view narrows as the light comes near."
+        ]
       ]
     },
     "Esmaru-v1.10-Music-Brief.pdf": {
       "title": "The night's score and the crawl",
       "sections": [
-        ["Built on the Keilan music", "Home turns into danger the way the Keilan cues already do it: F sharp sinks to F, and at the worst E sinks to E flat. Lisuna's theme is her call from the opening film; Aulinai's is the hearth tune \"One Bowl Left Open\" on breath alone, as she has no voice now, with two knocks on wood under it. The men are a falling Iberian bass in low brass, rowing in two against the Keilan three."],
-        ["The cues", "The woods (the chase), the ravine, the tide (rising, cut dead before the lamps), the boat (the hit as the lamps appear), the crawl (a bed and a tension layer that rises as the men get close), stings for the light, the call and the trees, her rage (\"They won't take me.\"), and the run home at 132."],
-        ["Ralena's memory", "Scored on the memory's own clock: the hearth tune dying, time slowing, the run, the grab, the fight swelling with the player's push, the let-go, and the last look in minor."],
-        ["The crawl's sounds", "Her hands in wet sand, chains and shackles in the boat, oars, a crossbow wound with a cranequin, a hull creaking: CC0 recordings from Freesound, credited in game/audio/sfx/night/CREDITS.md. Her heartbeat slows when she freezes."]
+        [
+          "Built on the Keilan music",
+          "Home turns into danger the way the Keilan cues already do it: F sharp sinks to F, and at the worst E sinks to E flat. Lisuna's theme is her call from the opening film; Aulinai's is the hearth tune \"One Bowl Left Open\" on breath alone, as she has no voice now, with two knocks on wood under it. The men are a falling Iberian bass in low brass, rowing in two against the Keilan three."
+        ],
+        [
+          "The cues",
+          "The woods (the chase), the ravine, the tide (rising, cut dead before the lamps), the boat (the hit as the lamps appear), the crawl (a bed and a tension layer that rises as the men get close), stings for the light, the call and the trees, her rage (\"They won't take me.\"), and the run home at 132."
+        ],
+        [
+          "Ralena's memory",
+          "Scored on the memory's own clock: the hearth tune dying, time slowing, the run, the grab, the fight swelling with the player's push, the let-go, and the last look in minor."
+        ],
+        [
+          "The crawl's sounds",
+          "Her hands in wet sand, one drag as each hand lands, chains and shackles in the boat, oars, a crossbow wound with a cranequin, a hull creaking: CC0 recordings from Freesound, credited in game/audio/sfx/night/CREDITS.md. Her heartbeat slows when she freezes."
+        ]
       ]
     },
     "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
       "title": "The crawl from the landing",
       "sections": [
-        ["On the pad", "A to get down at the tide line. Then the left stick crawls her, slower than a walk; the right stick looks. A does not jump and B cannot stand her up. When the man calls out, let go of the stick: there is a second to go still, then moving gives her away."],
-        ["Failing forward", "Caught means Mission failed with Retry from the tide line (the boat already rowing in). After three tries, Skip. Settings → Story lists \"Crawl to the trees\" in The Second Knock."],
-        ["Reading the danger", "The light is the only thing that sees her: a pool round Gil, worse when he looks her way. A fast crawl is heard within about ten metres of the men; a slow one is covered by the surf and the oars. Her heartbeat and the dark edge tell how close she is."]
+        [
+          "On the pad",
+          "A to get down at the tide line. Then the left stick crawls her, slower than a walk; the right stick looks. A does not jump and B cannot stand her up. When the man calls out, let go of the stick: there is a second to go still, then moving gives her away."
+        ],
+        [
+          "Failing forward",
+          "Caught means Mission failed with Retry from the tide line (the boat already rowing in). After three tries, Skip. Settings → Story lists \"Crawl to the trees\" in The Second Knock."
+        ],
+        [
+          "Reading the danger",
+          "The light is the only thing that sees her: a pool round Gil, worse when he looks her way. A fast crawl is heard within about ten metres of the men; a slow one is covered by the surf and the oars. Her heartbeat and the dark edge tell how close she is."
+        ],
+        [
+          "Her hands on the ground",
+          "Her hands plant on the real ground: up a bank, down a dip, she reaches to where the sand is. Each reaching hand comes up into the lower view and lands there; where the sand falls away on one side, that hand goes down out of view. While she lies still for the light her hands stay pressed into the sand and don't step."
+        ]
       ]
     },
     "Esmaru-v1.10-Language-Brief.pdf": {
       "title": "The crawl from the landing",
       "sections": [
-        ["Her lines", "Lisuna's crawl lines are in Keilan with the English as the caption, from Jessie's own takes (\"They're here.\", \"Don't look.\", \"They'll chain me.\", \"They took my brother and sister.\", \"They won't take me.\", \"Ancestors...\", \"Go. Go.\", \"Mama\"). The line \"I won't let them\" could not be recorded and is left out."],
-        ["The men", "Álvaro speaks Castilian: \"¿Quién anda ahí?\" when he hears her and \"¿Adónde vas?\" when they have her."]
+        [
+          "Her lines",
+          "Lisuna's crawl lines are in Keilan with the English as the caption, from Jessie's own takes (\"They're here.\", \"Don't look.\", \"They'll chain me.\", \"They took my brother and sister.\", \"They won't take me.\", \"Ancestors...\", \"Go. Go.\", \"Mama\"). The line \"I won't let them\" could not be recorded and is left out."
+        ],
+        [
+          "The men",
+          "Álvaro speaks Castilian: \"¿Quién anda ahí?\" when he hears her and \"¿Adónde vas?\" when they have her."
+        ]
       ]
     },
     "Esmaru-v1.10-Mainland-Peoples-Brief.pdf": {
       "title": "The landing at night",
       "sections": [
-        ["Castilians", "Álvaro waits at the water's edge; two rowers hold the boat; Gil searches the beach with a lantern. They come at night with chains and a wound crossbow: the slave raids on the islands, written with care and without spectacle (research in docs/LANDING-CRAWL.md: Jiménez Díaz, Quartapelle, Lobo Cabrera)."]
+        [
+          "Castilians",
+          "Álvaro waits at the water's edge; two rowers hold the boat; Gil searches the beach with a lantern. They come at night with chains and a wound crossbow: the slave raids on the islands, written with care and without spectacle (research in docs/LANDING-CRAWL.md: Jiménez Díaz, Quartapelle, Lobo Cabrera)."
+        ]
       ]
     },
     "Esmaru-v1.10-Development-Notes.pdf": {
       "title": "The night's score and the crawl",
       "sections": [
-        ["Modules", "source/main/055zzzzz1-night-score.js (MUSICPOOL16: Web Audio gains for media elements, so the music fades on an iPhone; NIGHT16: the night's cues and the dark edge). source/main/055zzzzz-landing-crawl.js (HH.landingCrawl16), with small hooks in 055zzz6 (crawl and its checkpoint), 055zzzb (travel from where she stands, no jump on a leg, the leg and its skip from outside) and 055zzzzx (the mission in Settings → Story)."],
-        ["Docs and tests", "docs/NIGHT-SCORE.md and docs/LANDING-CRAWL.md (research tagged [S] and [G], and the gaps). tests/night-score.cjs and tests/landing-crawl.cjs on the virtual Xbox pad, shots in qa/night-score and qa/landing-crawl. tests/lisuna-night.cjs now goes through the crawl."],
-        ["Save", "Leg 'crawl16' and story.crawl16 (observed, held, fails, where she reached the trees). Both optional: old saves load."]
+        [
+          "Modules",
+          "source/main/055zzzzz1-night-score.js (MUSICPOOL16: Web Audio gains for media elements, so the music fades on an iPhone; NIGHT16: the night's cues and the dark edge). source/main/055zzzzz-landing-crawl.js (HH.landingCrawl16), with small hooks in 055zzz6 (crawl and its checkpoint), 055zzzb (travel from where she stands, no jump on a leg, the leg and its skip from outside) and 055zzzzx (the mission in Settings → Story)."
+        ],
+        [
+          "The crawl rig",
+          "source/main/055zzzzz2-crawl-rig.js (CRAWLRIG16), a pass after the rig is written for the crawl pose: two-bone IK per arm in the clavicle's frame, the collarbone turned toward a hand past the arm's reach, a one-angle solve that puts each knee on the sand and one that lays the shin down or turns it out, height lookups on the drawn terrain (c117Gy), the hips held on the sand by feedback on the body's pitch and the shoulders by feedback on the chest's roll, the head held at the camera. About eighty matrix products and fourteen lookups a frame while she crawls, nothing allocated. It keeps 023's turning spring off her crawling body, and it reaches from where she is now even when her body was not drawn for a while. Found on the way: since the first crawl the pose had stopped at its first leg line (a standing body has no leg angles and 031 runs poses in a silent catch), so the knees and the tilt never reached the body; the pose now brings its own. tests/landing-crawl.cjs checks the hands take turns landing and come into view, the hips and knees lie on the sand and the body turns with her view."
+        ],
+        [
+          "Docs and tests",
+          "docs/NIGHT-SCORE.md and docs/LANDING-CRAWL.md (research tagged [S] and [G], and the gaps). tests/night-score.cjs and tests/landing-crawl.cjs on the virtual Xbox pad, shots in qa/night-score and qa/landing-crawl. tests/lisuna-night.cjs now goes through the crawl."
+        ],
+        [
+          "Save",
+          "Leg 'crawl16' and story.crawl16 (observed, held, fails, where she reached the trees). Both optional: old saves load."
+        ]
       ]
     },
     "Esmaru-v1.10-Playtest-Screenshots.pdf": {
       "title": "The crawl from the landing",
       "images": [
-        ["qa/landing-crawl/1-lamps.png", "The lamps on the water: \"They're here.\""],
-        ["qa/landing-crawl/3-crawl.png", "On her belly in the dark, crawling to the trees"],
-        ["qa/landing-crawl/6-caught.png", "Caught: Álvaro over her, Gil's lantern on her"]
+        [
+          "qa/landing-crawl/1-lamps.png",
+          "The lamps on the water: \"They're here.\""
+        ],
+        [
+          "qa/landing-crawl/3-crawl.png",
+          "On her belly in the dark, crawling to the trees"
+        ],
+        [
+          "qa/landing-crawl/4d-rig-side.png",
+          "From the side (a test camera): her hands planted on the sand, a knee drawn up and out"
+        ],
+        [
+          "qa/landing-crawl/4c-right-hand.png",
+          "First person: her right hand reaching into view"
+        ],
+        [
+          "qa/landing-crawl/6-caught.png",
+          "Caught: Álvaro over her, Gil's lantern on her"
+        ]
       ]
     }
   }

@@ -28,7 +28,7 @@
   ];
   const YEARS = { normal: { front: 1, calima: 1, t: 0 }, wet: { front: 1.5, calima: .7, t: -.5 }, dry: { front: .45, calima: 1.3, t: .8 }, calima: { front: .7, calima: 1.6, t: 1.2 } };
   const LINES = {
-    trades: ['The trade wind sets in from the north-east. Cloud is building on the north slopes.', 'The north-easterly is back. Land on the pale sand behind the reef. The black stones will be taking the swell.'],
+    trades: ['The trade wind sets in from the north-east. Cloud is building on the north slopes.', 'The north-easterly is back. Land behind the reef, where the wash is quiet. The open beaches will be taking the swell.'],
     front: ['An Atlantic front is coming in from the north-west. Rain on the high ground first.', 'The sky to the north-west has gone black. Rain is coming.'],
     storm: ['A storm front is on the island. Keep out of the ravines.'],
     calima: ['Calima. Hot, dusty air from Africa turns the sky yellow-grey.', 'The wind has gone round to the east. Dust and heat: calima.'],
@@ -228,7 +228,7 @@
     if (!nx && !nz) { const I = typeof isl119 === 'function' ? isl119() : { cx: SX / 2, cz: SZ / 2 }; const ox = x - I.cx, oz = z - I.cz, l = Math.hypot(ox, oz) || 1; nx = ox / l; nz = oz / l; }
     const nw = Math.max(0, (nx * -.7071 + nz * -.7071)), se = Math.max(0, (nx * .7071 + nz * .7071) * .7 + (nx * .5 + nz * .866) * .3);
     const h = W.swellNW * (.25 + nw * .95) + W.swellSE * (.3 + se * .7);
-    return clamp(h * (1 - .32 * (typeof shell119 === "function" ? shell119(x,z) : 0)), 0, 1.6);
+    return clamp(h * (1 - .32 * (typeof lee119 === "function" ? lee119(x,z) : 0)), 0, 1.6);
   }
   function seaWord(h) { return h > 1 ? 'huge' : h > .7 ? 'heavy' : h > .45 ? 'rough' : h > .25 ? 'moderate' : 'calm'; }
 

@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/island/ART-STANDARDS.md](../../island/ART-STANDARDS.md) | 4868 |
+| [docs/island/ART-STANDARDS.md](../../island/ART-STANDARDS.md) | 5147 |
 | [docs/island/BRIEF.md](../../island/BRIEF.md) | 2368 |
 | [docs/island/Esmaru-1440s-Island-Expansion-Brief.pdf](../../island/Esmaru-1440s-Island-Expansion-Brief.pdf) | 8500991 |
 | [docs/island/PHOTO-BRIEF.md](../../island/PHOTO-BRIEF.md) | 1507 |

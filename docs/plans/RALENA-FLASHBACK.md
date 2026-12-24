@@ -16,11 +16,49 @@ source/main/055zzzk-birthday.js (the supper). Canon: docs/LISUNA.md section 1.
 3. Warm opening (my call, approved "whatever feels right"): about 6 s, silent, before "Avela?": Avela laughing by the
    canoe, her hand on her belly.
 4. The blade: a brief glimpse so the player knows (the steel catches light, the raider's arm, Avela's hand to his
-   throat, cut to Ralena's face). No wound on screen.
+   throat, cut to Ralena's face). ~~No wound on screen.~~ Changed 24 Dec: the blood is seen now, see "The blood" below.
 5. Ralena's whisper at supper, right after "He left us." (230 s): "Veiso si." (Because of you.) Lisuna hears it as
    "he left because of me"; the player knows Ralena stopped fighting because she was carrying Lisuna. Then the answer
    choice (Ena, inu / You never tell me anything / silence), then Aulinai appears behind Ralena (supper doc).
    Both words pass tools/keilan/check.cjs.
+
+## The blood, 24 Dec (built)
+
+[S] Jessie, 24 Dec: "make sure that in the scene that Avela dies that you can see the blood mechanics shown". This replaces "No wound on screen"
+in decision 4. One low shot was added (9.5 to 11.55 s, on the sand beside him, her lamp beyond, his face turned away), taken from the end of the shot on her
+face. The strand the scene looks for now has to let her see a man lying down: a bank used to hide him in every wide shot.
+
+- The cut at 3.98 s is a real wound (`source/main/055zzzzzj-avela.js`), so everything after it follows from the shared blood systems: the beats, his hands
+  closing on it, the runs down his chest and cloak, the dark wet shine growing on the black sand.
+- The raider carries it on his hands and arm and drips as he walks off. The Pale get it on their hands, then their mouths.
+- It weakens while Ralena runs to him and stops before the Pale arrive.
+- The hotspot at 38.9 s is the first moment again, clean and fresh, at its slowed pace.
+- It runs on the scene's own clock. Nothing of it is saved or left on the strand afterwards.
+- He lies along the slope of the strand now, with his cloak on him. His legs used to hang in the air and the cloth stood up beside him.
+- Research and sources: docs/WOUNDS.md, "Avela: one cut across the throat". Test: `tests/avela.cjs`, pictures `qa/avela/`.
+
+## He rows away, 24 Dec (built)
+
+[S] Jessie, 24 Dec: "You should be able to see the man who killed avela rowing away as the pale ones come".
+
+- **His boat** lies afloat off the strand from the first frame of the night, a little along from Avela's canoe. [S*] A ship's own small boat (the batel) carried
+  people to and from a beach where the ship could not come in. It is the game's longboat at about three quarters of its size, 4.5 m, with one pair of oars.
+  [G] One man alone in it, and the lantern on its stern bench.
+- **What he does.** He walks off with the steel in his hand, wades out, puts his weight on the stern and shoves it off (he is at it when the run begins), and takes
+  the oars. His blade is put away. His hands are red from it.
+- **He faces her.** A man at the oars sits with his back to where he is going. So he rows off looking at the strand, and his head turns to it as the boat swings.
+- **The stroke.** Legs braced, back bent at the catch, the pull through legs and back, arms last, then slowly forward. About 21 a minute and 0.95 m/s (under two
+  knots). [S*] Rowers of light boats report about three knots at an easy pace; [G] slower here, one man in a boat built for more, starting from rest.
+- **What we see.** He goes along the shore past Avela and bends out to sea, so in her wide shots he is on the water behind him while the Pale come. One new shot,
+  26.9 to 29.4 s, cut into the shot of her family catching her: over Avela, past the first of the Pale, the man at his oars. Her sister's "They'll kill you" is
+  heard over it. At her last look (69 s) his lamp is a speck far out.
+- **What we hear.** The creak of the oars and the blades going in, over water that has gone quiet, fainter with every pull, gone by 38 s.
+- The night's mist is at half its strength in this scene (`marine16.veil`), or he would be lost in it by 15 m.
+- On a strand with no water deep enough beside it he walks on along the water as he used to.
+- Tests: `tests/ralena-memory.cjs` (he is there in every frame, faces the stern, gets away, the shot has both), `tests/avela.cjs` (in the game, with pictures).
+- Sources (known only from search summaries; the pages were not opened, and which rowing page said which figure was not checked): the batel <https://armada.defensa.gob.es/archivo/ohycn/navegaciones/comun/Buques%20epoca%20descubrimiento%20y%20exploracion%20Rev.pdf>;
+  rowing speeds <https://forum.clcboats.com/t/what-is-the-speed-capability-of-a-ne-dory/44962>, <https://smallcraftadvisor.substack.com/p/row-slow-then-ease-up>.
+  Not found: a source for how many men went in such a boat on a raid, or for strokes a minute in one.
 
 ## Level 2, 22 Dec: the broken memory and the sound pass (built)
 
@@ -104,6 +142,7 @@ disappears"; "it's daytime, and then it randomly goes night"; "keep it time accu
 - **Continuity fixes.**
   - The raider no longer vanishes at 12.8 s. He walks away down the waterline at 1.15 m/s with the steel in his hand
     until the sea fog takes him, and is drawn until he is past the fog's far edge. [G] Raiders came and went by sea.
+    (Since 24 Dec he rows away instead: see "He rows away" above.)
   - One night, start to end. The warm opening was lit as 17:00 sun; now it is the same night sky, warmed by the clay oil
     lamp (aulin, KEILAN72) she carried down. She sets it on the sand; it burns there for the whole memory.
   - The canoe and the lamp stay put for the whole memory (the canoe used to vanish after the opening). Both sit clear of

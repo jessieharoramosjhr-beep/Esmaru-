@@ -66,8 +66,12 @@ function moveBody(e,dx,dy,dz,hw,h){
   const n=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy),Math.abs(dz))/.2));
   const sx=dx/n,sy=dy/n,sz=dz/n,wasGround=e.onGround;
   const surface=typeof natCol==='function'?terrainSupport111(e.x,e.z,hw):null;
-  const terrain=surface!==null&&!e.flying&&!e.fly72&&!e.inWater&&!(typeof IN!=='undefined'&&IN.on)&&
-    e.y>=Math.min(surface,(terrainPatch111(Math.floor(e.x),Math.floor(e.z))?.gy??surface)+1)-.3;
+  // The player keeps the drawn slope in the water too (24 Dec). It used to switch to the blocks under it: walking down a beach
+  // threw them back to a block's edge each time the feet went half a metre under, and a swimmer stopped dead off the sand.
+  const terrain=surface!==null&&!e.flying&&!e.fly72&&!(typeof IN!=='undefined'&&IN.on)&&
+    e.y>=Math.min(surface,(terrainPatch111(Math.floor(e.x),Math.floor(e.z))?.gy??surface)+1)-.3&&
+    (!e.inWater||e===P&&!bodyBlocked111(e.x,e.y,e.z,hw,h,true));
+  const wet=terrain&&e.inWater;
   e.hitX=e.hitZ=false;e.onGround=false;
   const rawFloor=typeof terrainHeights!=='undefined'?terrainHeights[Math.floor(e.x)+Math.floor(e.z)*SX]+1:null;
   if(terrain&&wasGround&&dy<=0&&(Math.abs(surface-e.y)<.05||Math.abs(rawFloor-e.y)<.01)&&Math.abs(surface-e.y)<1.6&&!bodyBlocked111(e.x,surface+WALK111.skin,e.z,hw,h,true)){
@@ -82,6 +86,9 @@ function moveBody(e,dx,dy,dz,hw,h){
         const top=terrainSupport111(e.x,e.z,hw),limit=.002+Math.abs(d)*WALK111.slope;
         if(top!==null&&Math.abs(top-y0)<=limit)e.y=top+WALK111.skin;
         else if(top===null||top<e.y-.001)e.onGround=false;
+      }else if(wet){   // swimming in over rising sand: the feet touch, and it lifts the body
+        const top=terrainSupport111(e.x,e.z,hw);
+        if(top!==null&&top>y0&&top-y0<=.002+Math.abs(d)*WALK111.slope)e.y=top+WALK111.skin;
       }
       if(bodyBlocked111(e.x,e.y,e.z,hw,h,terrain)){
         e.y=y0;
@@ -690,7 +697,7 @@ function render(){if(CAS.on){renderCAS();return}if(IN.on){renderInterior();retur
   // sky
   if(!uw){gl.disable(gl.DEPTH_TEST);gl.useProgram(progS.p);enableAttrs(progS.a.aQ);gl.bindBuffer(gl.ARRAY_BUFFER,quadBuf);gl.vertexAttribPointer(progS.a.aQ,2,gl.FLOAT,false,0,0);
     gl.uniform3fv(progS.u.uF,vb.f);gl.uniform3fv(progS.u.uR,vb.r);gl.uniform3fv(progS.u.uU,vb.u);gl.uniform1f(progS.u.uTan,Math.tan(fovy/2));gl.uniform1f(progS.u.uAsp,asp);
-    gl.uniform3fv(progS.u.uTop,sk.top);gl.uniform3fv(progS.u.uHor,sk.hor);gl.drawArrays(gl.TRIANGLES,0,6);
+    gl.uniform3fv(progS.u.uTop,sk.top);gl.uniform3fv(progS.u.uHor,sk.hor);if(typeof sea16Sky==='function')sea16Sky(sk,fogFar/far);gl.drawArrays(gl.TRIANGLES,0,6);
     // stars / sun / moon
     gl.useProgram(progP.p);enableAttrs(progP.a.aDir);gl.uniformMatrix4fv(progP.u.uVP,false,mVPs);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
     const nightA=1-smooth(-.05,.2,sk.s);
@@ -704,7 +711,7 @@ function render(){if(CAS.on){renderCAS();return}if(IN.on){renderInterior();retur
   gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.frontFace(gl.CCW);
   /* v106 codex: the cold, unlit house still needs readable belongings in its reel. To claudeA. */const amb=.09+S.bright*.34+(darkHouseKey110() ? .16 : 0);
   gl.useProgram(progT.p);enableAttrs(progT.a.aPos,progT.a.aUV,progT.a.aL);
-  gl.uniformMatrix4fv(progT.u.uVP,false,mVP);gl.uniform3f(progT.u.uCam,camEx,camEy,camEz);gl.uniform1i(progT.u.uTex,0);gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.uniformMatrix4fv(progT.u.uVP,false,mVP);gl.uniform3f(progT.u.uCam,camEx,camEy,camEz);if(progT.uCamF)gl.uniform3f(progT.uCamF,camEx,camEy,camEz);/* it was set only for the water, so the land read the mirror picture's camera from the pass before */gl.uniform1i(progT.u.uTex,0);gl.bindTexture(gl.TEXTURE_2D,tex);
   gl.uniform3fv(progT.u.uSkyCol,sk.sc);gl.uniform1f(progT.u.uSkyLevel,sk.lvl);gl.uniform1f(progT.u.uAmb,amb);gl.uniform1f(progT.u.uAlpha,1);gl.uniform1f(progT.u.uCut,.5);gl.uniform4f(progT.u.uClip,bm.fx,bm.fz,(bmOn&&bm.clipY<900)?30:0,bm.clipY);setFogU(progT,fogNear,fogFar,fogCol);
   const fwd=vb.f;const vis=[];
   shBind();for(const c of chunks){if(!c.built)continue;const x0=c.cx*CH,z0=c.cz*CH;if(!bmOn){const mx=x0+8-camEx,mz=z0+8-camEz;if(mx*mx+mz*mz>Math.pow(HH.routes1208?HH.routes1208.terrainFar(far):far+14,2))continue}if(!frusBox(x0,-2,z0,x0+CH,SY,z0+CH))continue;vis.push(c)}
@@ -803,7 +810,7 @@ function render(){if(CAS.on){renderCAS();return}if(IN.on){renderInterior();retur
   // water
   gl.useProgram(progT.p);enableAttrs(progT.a.aPos,progT.a.aUV,progT.a.aL);gl.depthMask(false);gl.uniform1f(progT.u.uAlpha,uw?.5:.66);gl.uniform1f(progT.u.uCut,0);gl.uniform1f(progT.uT,(performance.now()/1000)%600);gl.uniform3f(progT.uCamF,camEx,camEy,camEz);
   HH.canoe18?.waterBegin?.(progT);
-  if(!uw){const t=sk.top,h=sk.hor;setFogU(progT,fogNear,fogFar,[t[0]*.45*.65+h[0]*.35,t[1]*.65*.65+h[1]*.35,t[2]*.8*.65+h[2]*.35])}{let tOff=0;try{tOff=typeof tideOff1125==='function'?tideOff1125():0}catch(_){}if(tOff){const M=TIDE_VP1125||(TIDE_VP1125=new Float32Array(16));M.set(mVP);for(let i=0;i<4;i++)M[12+i]+=M[4+i]*tOff;gl.uniformMatrix4fv(progT.u.uVP,false,M)}/* the sea's reflection is read from unit 5 (031, L116); skinned bones (023) and cave rock (055zzs) borrow that unit in the same frame, and the water was painted with them in coloured bands (fix, 23 Dec) */if(!window.__skipWt)try{gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,L116.rfOk&&!L116.refl?L116.rfTex:null);gl.activeTexture(gl.TEXTURE0)}catch(_){}if(!window.__skipWt)for(const c of vis)if(c.wt)drawM(c.wt);try{if(!window.__skipWt)seaRing(drawM)}catch(_){}try{if(!window.__skipWt&&typeof tideSheet1125==='function')tideSheet1125(drawM)}catch(_){}HH.canoe18?.waterEnd?.(progT,drawM);if(tOff)gl.uniformMatrix4fv(progT.u.uVP,false,mVP)}if(!uw)setFogU(progT,fogNear,fogFar,fogCol);
+  if(!uw){const t=sk.top,h=sk.hor;setFogU(progT,fogNear,fogFar,typeof sea16Water==='function'&&sea16Water(sk,far)?fogCol:[t[0]*.45*.65+h[0]*.35,t[1]*.65*.65+h[1]*.35,t[2]*.8*.65+h[2]*.35])}{let tOff=0;try{tOff=typeof tideOff1125==='function'?tideOff1125():0}catch(_){}if(tOff){const M=TIDE_VP1125||(TIDE_VP1125=new Float32Array(16));M.set(mVP);for(let i=0;i<4;i++)M[12+i]+=M[4+i]*tOff;gl.uniformMatrix4fv(progT.u.uVP,false,M)}/* the sea's reflection is read from unit 5 (031, L116); skinned bones (023) and cave rock (055zzs) borrow that unit in the same frame, and the water was painted with them in coloured bands (fix, 23 Dec) */if(!window.__skipWt)try{gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,L116.rfOk&&!L116.refl?L116.rfTex:null);gl.activeTexture(gl.TEXTURE0)}catch(_){}if(!window.__skipWt)for(const c of vis)if(c.wt)drawM(c.wt);try{if(!window.__skipWt)seaRing(drawM)}catch(_){}try{if(!window.__skipWt&&typeof tideSheet1125==='function')tideSheet1125(drawM)}catch(_){}HH.canoe18?.waterEnd?.(progT,drawM);if(tOff)gl.uniformMatrix4fv(progT.u.uVP,false,mVP)}if(!uw)setFogU(progT,fogNear,fogFar,fogCol);
   gl.depthMask(true);
   if(bmOn)drawOverlays();drawBPOverlay();if(!bmOn)drawViewModel(vb,sk,amb,fogNear,fogFar,fogCol);
   gl.disable(gl.BLEND);

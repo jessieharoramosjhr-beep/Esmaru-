@@ -14,8 +14,8 @@ physics as well", and "As soon as you finish with anything... push it to the sid
 |---|---|
 | Audit of the animations | Done, below |
 | Research: walking and running | Done, below |
-| Walking and running | Built (`source/main/055zzzzza-stride.js`). See "How people walk and run now" |
-| Skirts and tunics on the new legs | Built (`source/main/055zzzzzb-cloth-on-legs.js`). See "Cloth on the legs" |
+| Walking and running | Built (`source/main/055zzzzzs-stride.js`). See "How people walk and run now" |
+| Skirts and tunics on the new legs | Built (`source/main/055zzzzzt-cloth-on-legs.js`). See "Cloth on the legs" |
 | Feet on the ground you see | Slopes work. Stairs still clip the step edges: known issues, below |
 | Swimming, then the water | Not started |
 | Pale Ones, punching, stabbing, cutting | Not started |
@@ -117,7 +117,7 @@ the figures below were read in search results, not in the opened papers. Check t
 - Lean is about 0.13 rad at a jog, 0.17 to 0.18 at a full sprint, and 2 to 5 degrees walking.
 - A long skirt no longer shrinks the legs: they cover the ground they are drawn on, and the cloth goes over them.
 
-## How people walk and run now (`055zzzzza-stride.js`, `HH.stride16`)
+## How people walk and run now (`055zzzzzs-stride.js`, `HH.stride16`)
 - **One stride is solved ahead of time** as a small table, for 13 stride lengths, walking and running, barefoot, in shoes and in
   boots. Walking rides over the standing leg with Jessie's own knee curve (IMG_2423). Running is a bounce with real time in
   the air.
@@ -134,7 +134,7 @@ the figures below were read in search results, not in the opened papers. Check t
 - **A bug found on the way:** the "drawn on twos" film look was holding everyone but the player to 12 poses a second, whatever
   look was chosen. It now holds poses only when the drawn looks (ink, paint) are on (`014`).
 
-## Cloth on the legs (`055zzzzzb-cloth-on-legs.js`, `HH.cloth16`)
+## Cloth on the legs (`055zzzzzt-cloth-on-legs.js`, `HH.cloth16`)
 Full strides pushed the legs out through long dresses, and the short tunic already had holes in the old walk.
 - In the people's vertex shader, hanging cloth asks how far each leg stands out past it, front and back, and rests on the
   furthest: the thigh, pulled tight over the knee, pulled over the heel behind, and hanging straight from there.

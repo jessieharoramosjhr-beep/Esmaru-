@@ -106,8 +106,14 @@ const server=http.createServer((req,res)=>{
       await page.evaluate(()=>__padAxis(1,0));
     };
     const step=async(label,b=pad.A)=>{
+      // Some choices are said out loud before the answer comes (055zzzzy ASK, 24 Dec): the old page stays up, its buttons put
+      // away, until she has said it. Wait for the next one as a player does.
+      await page.waitForFunction(([src,fl])=>{const b=document.querySelector('#lisunaNight [aria-current=true]');return b&&!b.closest('[hidden]')&&new RegExp(src,fl).test(b.textContent)},[label.source,label.flags],{timeout:20000}).catch(()=>{});
       const current=await page.locator('#lisunaNight [aria-current=true]').textContent();
-      console.log(current);assert.match(current,label);await press(b);
+      const face=()=>page.evaluate(()=>{const w=document.querySelector('#lisunaNight');return w?w.hidden+[...w.querySelectorAll('h2,p,nav')].map(x=>x.textContent+x.hidden).join():'gone'});
+      const was=await face();console.log(current);assert.match(current,label);await press(b);
+      // A 95 ms tap can fall between two slow software frames: like a player, press again if nothing happened.
+      await page.waitForTimeout(700);if(await face()===was){console.log('pressed again');await press(b)}
     };
     // The landing is a crawl now (055zzzzz, tests/landing-crawl.cjs plays it on the stick): get down on A, then the pause
     // menu's Skip checkpoint ends the leg at the trees. watched: she lay still and saw where they will take the boat.
@@ -124,9 +130,13 @@ const server=http.createServer((req,res)=>{
     const hands=name=>require('./hands-pad.cjs')(page,ev,name);
     if(!fixture)await page.waitForSelector('#lisunaNight nav button',{timeout:360000});
     console.log(fixture?'Search fixture loaded':'Supper loaded');if(!fixture)await shot('supper');assert.equal(await ev('HH.lisuna.error'),null);
+    if(!fixture)assert.equal(await ev("HH.story16.played('supper')"),true,'the supper opens in Settings → Story once her story starts');
     // Quiet near the watch. Half stick for a companion, full stick to leave them behind.
     const travel=async (id,quiet=false,o={})=>{
       assert.equal(await ev('HH.shore18.state().lisuna.leg'),id);
+      // Her own story opens each mission it reaches in Settings → Story (055zzzzx; Jessie: "Locked until you've played").
+      const mid=await ev(`(HH.story16.missions.find(m=>m.leg===${JSON.stringify(id)}||m.also.includes(${JSON.stringify(id)}))||{}).id||''`);
+      if(mid)assert.equal(await ev(`HH.story16.played(${JSON.stringify(mid)})`),true,'her own story opens '+mid+' in Settings → Story');
       assert.equal(await ev('playerDNA().castId'),'orig.lisuna');
       const low=quiet||o.slow;
       if(low&&!await ev('CB.crouch'))await press(pad.B);
@@ -194,6 +204,8 @@ const server=http.createServer((req,res)=>{
     assert.ok(lookout&&lookout.y>await ev('SEA+1.5'));
     assert.equal(await ev('waterAt(P.x,P.y,P.z)'),false);
     await shot('lookout');console.log('lookout staging',await ev('JSON.stringify(HH.islandNight.trace()?.halt)'));await step(/girl pass/);
+    // She asks out loud and Ivo's answer waits for her voice (055zzzzy pages).
+    await page.waitForFunction(()=>/I heard someone/.test(document.querySelector("#lisunaNight p").textContent),null,{timeout:20000});
     if(secret)await press(pad.DOWN);
     await step(secret?/Ask him/:/Take his/);await step(/Listen/);
     assert.ok(await page.locator('#lisunaNight nav').isHidden());
@@ -268,7 +280,7 @@ const server=http.createServer((req,res)=>{
     }
     // The quiet morning before Ralena speaks (055zzzzk): eight silent seconds, then the card and "Go in.".
     if(await ev('!!HH.lisunaMorning?.on')){
-      await page.waitForFunction(()=>/Go in/.test(document.querySelector('#lisunaNight [aria-current=true]')?.textContent||''),null,{timeout:90000});
+      await page.waitForFunction(()=>/Go in/.test(document.querySelector('#lisunaNight [aria-current=true]')?.textContent||''),null,{timeout:90000}).catch(async e=>{console.log('on screen',await page.evaluate(()=>[...document.querySelectorAll('#lisunaNight h2,#lisunaNight p,#lisunaNight nav button,#lisunaNight footer')].map(x=>x.textContent.slice(0,80))),await ev('JSON.stringify([HH.islandNight.trace()?.stop,HH.lisunaMorning.debug()])'));throw e});
       console.log('morning',await ev('JSON.stringify(HH.lisunaMorning.debug())'));
       await shot('days-quiet-card');await step(/Go in/);
       await page.waitForFunction(()=>/third morning/i.test(document.querySelector('#lisunaNight h2')?.textContent||''),null,{timeout:30000});
@@ -302,7 +314,9 @@ const server=http.createServer((req,res)=>{
     // Later systems keep their own records on the same story (the encounter, open days, the unravelling, Ralena's
     // memory and the ravine spot); the night's own choices are compared below without them.
     const {pathLine,talk16,waterLeft,listen,sawCloth,track:trace,lamp,trust,cord,post,foldKnock,fold,account,treeline,asha,pace,strand,
-      encounter,prep16,unravel16,ralena16,supperReply16,ravine16,knot16,mouthful16,belly16,...first}=result;   // belly16: what she saw at supper (055zzzk)
+      encounter,prep16,unravel16,ralena16,supperReply16,ravine16,knot16,mouthful16,belly16,crawl16,...first}=result;   // belly16: what she saw at supper (055zzzk)
+    // crawl16: how she got away from the landing and where she reached cover (055zzzzz)
+    if(crawl16){assert.ok(['trees','rock','sea','dark'].includes(crawl16.way),'she got away: '+crawl16.way);assert.ok(Number.isFinite(crawl16.at?.x)&&Number.isFinite(crawl16.at?.z),'and where to is kept')}
     if(!secret)assert.equal(knot16,true,'Lisuna tied the cord on Oren\'s wrist');
     if(encounter)assert.equal(encounter.complete,true,'the first landing encounter finished');
     assert.deepEqual([lamp,trust,cord,post],secret?['dark',false,'wrist','guard']:['shielded',true,'home','alone']);

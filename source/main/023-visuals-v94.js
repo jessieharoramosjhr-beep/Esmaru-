@@ -1350,8 +1350,9 @@ function rig97Write(base, L, D, dn, o, A) {
   const lTwist = lz * .45 + Math.sin(ph) * -.10 * m + (o.carry63 || o.work ? .35 : .12);
   const rTwist = rz * .45 + Math.sin(ph) * .10 * m - (o.carry63 || o.work ? .35 : .12);
   const lt = loc(18), rt = loc(20);
-  hTRS(L[18], lt[0], lt[1], lt[2], 0, lTwist, 0);
-  hTRS(L[20], rt[0], rt[1], rt[2], 0, rTwist, 0);
+  const roll16 = o.roll16;   // the forearm turned over, palm away or down (055zzzzw: climbing, swimming); optional
+  hTRS(L[18], lt[0], lt[1], lt[2], 0, roll16 ? lTwist + roll16[0] : lTwist, 0);
+  hTRS(L[20], rt[0], rt[1], rt[2], 0, roll16 ? rTwist + roll16[1] : rTwist, 0);
   const wristL = o.paleCaptureWrists ? o.paleCaptureWrists[0] : .12 + Math.max(0, lf) * .08 + (1 - m) * .06;
   const wristR = o.paleCaptureWrists ? o.paleCaptureWrists[1] : .12 + Math.max(0, rf) * .08 + (1 - m) * .06;
   const lh = loc(19), rh = loc(21);

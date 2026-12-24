@@ -145,7 +145,7 @@ def update_docx(upd, name, b):
     fixed = 0
     for fx in b.get('fixes', []):
         old, rep, how = (fx + ['whole'])[:3]
-        for p in d.paragraphs:
+        for p in list(d.paragraphs) + [q for t in d.tables for row in t.rows for c in row.cells for q in c.paragraphs]:      # the tables too
             if old in p.text and p._p not in new:
                 if how == 'part':
                     for r in p.runs:

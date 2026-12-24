@@ -25,7 +25,9 @@
      it, moved by the live bones; points are pushed out after the length step.
    Frame rules: typed arrays allocated once per person; nothing new per frame; only simulated within 22 m of the camera
    (the caller decides); a cut, a teleport or a long pause snaps the hair back to its styled shape.
-   API: HAIR16 = { G, N, build(pos, stride, count, origins), state(model), step(model, st, bones, now, wx, wy, wz),
+   24 Dec 2026: one solver for every head of hair. A model carries its own guides, points, neighbours and colliders, so
+   STRAND16 (055zzz6za) runs Lisuna's, Mateo's and the Keilan's hair on it; state.wet (0 to 1) makes hair heavy and clumped.
+   API: HAIR16 = { G, N, build(pos, stride, count, origins), model({G, N, rest, origins, coll, hold, nb, floor}), state(model), step(model, st, bones, now, wx, wy, wz),
    reset(st), AMIN, AMAX, CZ, YR }. step() leaves st.disp (world offsets of every point from the styled shape).
    ===================================================================================================================== */
 const HAIR16 = (() => {
@@ -33,7 +35,7 @@ const HAIR16 = (() => {
   const AMIN = -105 * Math.PI / 180, AMAX = 105 * Math.PI / 180, CZ = .02, YR = 1.47;
   const GSC = [1, .2, .05, .015, .006, .003];     /* pull toward the styled shape on the head, per step, scalp to tips */
   const LSC = [0, .3, .12, .05, .025, .015];        /* keep the bend relative to the point above */
-  const DAMP = .9, DRAG = .8, FRICTION = .06, MARGIN = .006;   /* drag: at 5 m/s about 22 degrees back from hanging */
+  const DAMP = .9, AIR = .8, RUB = .06, MARGIN = .006;   /* drag: at 5 m/s about 22 degrees back from hanging */
   /* wavy hair gives like a spring: a segment may bunch 5% or stretch 2.5%, and springs a third of the way back each step */
   const SHORT = .95, LONG = 1.025, ELASTIC = .35;
   /* colliders: bone, segment end a, segment end b (bind space, metres; a sphere when a = b), largest radius */
@@ -55,10 +57,40 @@ const HAIR16 = (() => {
     return Math.sqrt(qx * qx + qy * qy + qz * qz);
   }
 
+  const chain = n => { const a = new Uint8Array(n * 2); for (let g = 0; g < n; g++) { a[g * 2] = g ? g - 1 : Math.min(1, n - 1); a[g * 2 + 1] = g < n - 1 ? g + 1 : Math.max(0, g - 1); } return a; };
+
+  /* A model from guides that are already known (STRAND16, 055zzz6za: hair grown on any head). o = { G, N, rest (bind space),
+     origins, coll: rows like COLL, hold (how well it keeps its style: 1 long and loose, more for short hair), nb (two
+     neighbours a guide, for the friction), floor (true: it lies on the ground when she does) } */
+  function model(o) {
+    const G = o.G, N = o.N, rows = o.coll, NC = rows.length, h = o.hold || 1;
+    const M = { G, N, NC, gsc: new Float32Array(N), lsc: new Float32Array(N), nb: o.nb || chain(G), rest: o.rest, len: new Float32Array(G * N), yt: new Float32Array(G), coll: new Float32Array(NC * 6),
+      rad: new Float32Array(NC), bone: new Uint8Array(NC), mask: new Uint8Array(G * N * NC), long: new Uint8Array(G), O: new Float32Array(78), comp: new Float32Array(G * N * 3), floor: !!o.floor, ok: false };
+    for (let j = 0; j < 26 && o.origins[j]; j++) for (let c = 0; c < 3; c++) M.O[j * 3 + c] = o.origins[j][c];
+    for (let g = 0; g < G; g++) {
+      let L = 0; for (let k = 1; k < N; k++) { const i = (g * N + k) * 3; L += M.len[g * N + k] = Math.hypot(M.rest[i] - M.rest[i - 3], M.rest[i + 1] - M.rest[i - 2], M.rest[i + 2] - M.rest[i - 1]); }
+      M.yt[g] = M.rest[(g * N + N - 1) * 3 + 1]; M.long[g] = L > .25 ? 1 : 0;
+    }
+    for (let k = 0; k < N; k++) { const t = k / (N - 1) * 5, a = Math.min(4, Math.floor(t)), f = t - a, mix = T => T[a] + (T[a + 1] - T[a]) * f; M.gsc[k] = k ? Math.min(.9, mix(GSC) * h) : 1; M.lsc[k] = k ? Math.min(.9, mix(LSC) * h) : 0; }
+    clear(M, rows); M.ok = true; settle(M, o.quick ? 2 : 4, o.quick ? 100 : 240);
+    return M;
+  }
+  /* each collider shrinks until the styled guides clear it; a point that starts inside one rests there and does not collide with it */
+  function clear(M, rows) {
+    const { G, N, NC } = M;
+    for (let c = 0; c < NC; c++) {
+      const C = rows[c]; M.bone[c] = C[0]; for (let i = 0; i < 6; i++) M.coll[c * 6 + i] = C[1 + i];
+      let r = C[7];
+      for (let g = 0; g < G; g++) if ((C[8] ?? -1) >> g & 1) for (let k = 1; k < N; k++) { const o = (g * N + k) * 3; r = Math.min(r, Math.max(C[9] || 0, segDist(M.rest[o], M.rest[o + 1], M.rest[o + 2], M.coll, c * 6) - MARGIN)); }
+      M.rad[c] = Math.max(0, r);
+      for (let g = 0; g < G; g++) for (let k = 1; k < N; k++) { const o = (g * N + k) * 3; M.mask[(g * N + k) * NC + c] = segDist(M.rest[o], M.rest[o + 1], M.rest[o + 2], M.coll, c * 6) > M.rad[c] ? 1 : 0; }
+    }
+  }
+
   /* fit the guides from the hair mesh (bind space): each guide's points are the mean of its sector of hair at evenly
      spaced heights from the scalp line (YR) down to its tips */
   function build(P, stride, count, origins) {
-    const M = { G, N, rest: new Float32Array(G * N * 3), len: new Float32Array(G * N), yt: new Float32Array(G), coll: new Float32Array(NC * 6),
+    const M = { G, N, NC, gsc: GSC, lsc: LSC, nb: chain(G), rest: new Float32Array(G * N * 3), len: new Float32Array(G * N), yt: new Float32Array(G), coll: new Float32Array(NC * 6),
       rad: new Float32Array(NC), bone: new Uint8Array(NC), mask: new Uint8Array(G * N * NC), long: new Uint8Array(G), O: new Float32Array(78),
       comp: new Float32Array(G * N * 3), ok: false };
     for (let j = 0; j < 26 && origins && origins[j]; j++) { M.O[j * 3] = origins[j][0]; M.O[j * 3 + 1] = origins[j][1]; M.O[j * 3 + 2] = origins[j][2]; }
@@ -88,35 +120,28 @@ const HAIR16 = (() => {
         if (k) { const p = o - 3; M.len[g * N + k] = Math.hypot(M.rest[o] - M.rest[p], M.rest[o + 1] - M.rest[p + 1], M.rest[o + 2] - M.rest[p + 2]); }
       }
     }
-    /* each collider shrinks until the styled guides clear it */
-    for (let c = 0; c < NC; c++) {
-      const C = COLL[c]; M.bone[c] = C[0]; for (let i = 0; i < 6; i++) M.coll[c * 6 + i] = C[1 + i];
-      let r = C[7];
-      for (let g = 0; g < G; g++) if (C[8] >> g & 1) for (let k = 1; k < N; k++) { const o = (g * N + k) * 3; r = Math.min(r, segDist(M.rest[o], M.rest[o + 1], M.rest[o + 2], M.coll, c * 6) - MARGIN); }
-      M.rad[c] = Math.max(0, r);
-      /* a point that starts inside a collider (a face lock along the neck) rests there and does not collide with it */
-      for (let g = 0; g < G; g++) for (let k = 1; k < N; k++) { const o = (g * N + k) * 3; M.mask[(g * N + k) * NC + c] = segDist(M.rest[o], M.rest[o + 1], M.rest[o + 2], M.coll, c * 6) > M.rad[c] ? 1 : 0; }
-    }
+    clear(M, COLL);
     for (let g = 0; g < G; g++) M.long[g] = M.yt[g] < YR - .25 ? 1 : 0;
     M.ok = true;
     settle(M);
     return M;
   }
   /* stand her still (bones at bind) until the guides stop, and raise the pulled-toward shape by the sag; four rounds */
-  function settle(M) {
+  function settle(M, rounds = 4, frames = 240) {
+    const { G, N } = M;
     const B = new Float32Array(56 * 16);
     for (let j = 0; j < 26; j++) { const m = j * 16; B[m] = B[m + 5] = B[m + 10] = B[m + 15] = 1; B[m + 12] = M.O[j * 3]; B[m + 13] = M.O[j * 3 + 1]; B[m + 14] = M.O[j * 3 + 2]; }
-    for (let round = 0; round < 4; round++) {
+    for (let round = 0; round < rounds; round++) {
       const st = state(M);
-      for (let f = 0; f <= 240; f++) step(M, st, B, f / 60, 0, 0, 0);
+      for (let f = 0; f <= frames; f++) step(M, st, B, f / 60, 0, 0, 0);
       for (let g = 0; g < G; g++) for (let k = 1; k < N; k++) for (let c = 0; c < 3; c++) { const i = (g * N + k) * 3 + c; M.comp[i] += M.rest[i] - st.x[i]; }
     }
   }
 
   function state(M) {
-    const n = G * N * 3;
+    const { NC } = M, n = M.G * M.N * 3;
     return { x: new Float32Array(n), v: new Float32Array(n), p: new Float32Array(n), d: new Float32Array(n), rw: new Float32Array(n), rw0: new Float32Array(n), rr: new Float32Array(n),
-      disp: new Float32Array(n), tv: new Float32Array(n), cw: new Float32Array(NC * 6), t: -1, acc: 0, live: false, steps: 0, resets: 0,
+      disp: new Float32Array(n), tv: new Float32Array(n), cw: new Float32Array(NC * 6), t: -1, acc: 0, live: false, wet: 0, steps: 0, resets: 0,
       tip: new Float32Array(3), clear: 1, maxDisp: 0, lie: 0, sc: 1, fx: 0, fz: 1 };
   }
   function reset(st) { st.live = false; st.t = -1; st.acc = 0; st.disp.fill(0); st.v.fill(0); st.tip.fill(0); st.maxDisp = 0; }
@@ -130,6 +155,7 @@ const HAIR16 = (() => {
   }
 
   function substep(M, st, a, wx, wy, wz, floor, sc) {
+    const { G, N, NC, gsc: GSC, lsc: LSC, nb } = M, DRAG = AIR * (1 - .75 * st.wet), FRICTION = RUB + .2 * st.wet;   /* wet hair is heavy for the air and sticks together */
     const { x, v, p, d, rw, rw0 } = st, len = M.len, cw = st.cw, rad = M.rad, mask = M.mask;
     for (let g = 0; g < G; g++) {
       const base = g * N * 3;
@@ -165,7 +191,7 @@ const HAIR16 = (() => {
             if (dd < r * r * .9999) { const dl = Math.sqrt(dd) || 1e-6, push = (r * 1.0005 - dl) / dl; px += qx * push; py += qy * push; pz += qz * push; pushed = 1; }
           }
         }
-        if (py < floor) py = floor;                 /* the ground */
+        if (py < floor) { py = floor; if (M.floor) { px += (x[i] - px) * .7; pz += (x[i + 2] - pz) * .7; } }   /* the ground: it lies there and drags */
         p[i] = px; p[i + 1] = py; p[i + 2] = pz; d[i] = px - ox; d[i + 1] = py - oy; d[i + 2] = pz - oz;
       }
       /* velocities (dynamic follow the leader): the next point's correction, damped, comes back up the strand */
@@ -179,7 +205,7 @@ const HAIR16 = (() => {
     /* friction between neighbouring guides: their velocities drift together, so the hair moves in clumps */
     const tv = st.tv; tv.set(v);
     for (let g = 0; g < G; g++) {
-      const l = g ? g - 1 : g + 1, r = g < G - 1 ? g + 1 : g - 1;
+      const l = nb[g * 2], r = nb[g * 2 + 1];
       for (let k = 1; k < N; k++) for (let c = 0; c < 3; c++) {
         const i = (g * N + k) * 3 + c;
         v[i] = tv[i] * (1 - FRICTION) + (tv[(l * N + k) * 3 + c] + tv[(r * N + k) * 3 + c]) * .5 * FRICTION;
@@ -191,7 +217,7 @@ const HAIR16 = (() => {
   /* one frame: bones are HU.bones (head bone 2, chest 1); wind in metres per second at her head */
   function step(M, st, B, now, wx, wy, wz, ground) {
     if (!M || !M.ok) return st;
-    const O = M.O, rw = st.rw, rw0 = st.rw0, rr = st.rr, n = G * N, R = M.rest, Cm = M.comp;
+    const { G, N, NC } = M, O = M.O, rw = st.rw, rw0 = st.rw0, rr = st.rr, n = G * N, R = M.rest, Cm = M.comp;
     rw0.set(rw);
     st.sc = Math.sqrt(B[32] * B[32] + B[33] * B[33] + B[34] * B[34]) || 1;   /* the body may be drawn scaled (age, height) */
     for (let i = 0; i < n; i++) {   /* rr: the styled shape on the head now; rw: the shape the strands are pulled toward */
@@ -205,7 +231,7 @@ const HAIR16 = (() => {
     /* the head's facing: a turn of more than 40 degrees in one frame is a cut (a new shot, a set facing), not a turn */
     const fx = B[40] / st.sc, fz = B[42] / st.sc, snap = st.live && fx * st.fx + fz * st.fz < .766 * Math.hypot(fx, fz) * Math.hypot(st.fx, st.fz);
     st.fx = fx; st.fz = fz;
-    if (!st.live || !(dt >= 0) || dt > .25 || jump > .5 || snap) {      /* a cut: the hair starts from its styled shape */
+    if (!st.live || !(dt >= 0) || dt > 1.5 || jump > .5 || snap) {      /* a cut: the hair starts from its styled shape (a slow frame alone is not one) */
       st.x.set(rr); st.p.set(rr); rw0.set(rw); st.v.fill(0); st.disp.fill(0); st.tip.fill(0);
       st.t = now; st.acc = 0; st.live = true; st.resets++; st.maxDisp = 0; return st;
     }
@@ -220,7 +246,7 @@ const HAIR16 = (() => {
     let tx = 0, ty = 0, tz = 0, mx = 0, clear = 1, nl = 0;
     const x = st.x, disp = st.disp;
     /* lying down (the head near the ground) the hair is pressed between her and the ground: it keeps its styled shape */
-    const lie = ground == null ? 0 : Math.max(0, Math.min(1, (.5 - (B[45] - ground)) / .25)); st.lie = lie;
+    const lie = ground == null || M.floor ? 0 : Math.max(0, Math.min(1, (.5 - (B[45] - ground)) / .25)); st.lie = lie;
     for (let i = 0; i < n * 3; i++) { const v = x[i] - rr[i]; if (!(v === v)) { reset(st); return st; } disp[i] = v * (1 - lie); }
     for (let g = 0; g < G; g++) {
       for (let c = 0; c < 3; c++) disp[g * N * 3 + c] = 0;
@@ -233,6 +259,6 @@ const HAIR16 = (() => {
     nl = nl || 1; st.tip[0] = tx / nl; st.tip[1] = ty / nl; st.tip[2] = tz / nl; st.maxDisp = mx; st.clear = clear;   /* tips: the long hair at the back */
     return st;
   }
-  return { G, N, H, AMIN, AMAX, CZ, YR, COLL, build, state, step, reset };
+  return { G, N, H, AMIN, AMAX, CZ, YR, COLL, build, model, state, step, reset };
 })();
 if (typeof window !== 'undefined') window.HAIR16 = HAIR16;

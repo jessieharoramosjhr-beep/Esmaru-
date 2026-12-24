@@ -139,7 +139,7 @@ open questions are listed in §9; nothing there is settled here.
 - **Body:** Jessie's supplied 2K model and hairpiece, normalised to 1.72 m, on the game's pose system
   ([ALVARO-APPEARANCE.md](ALVARO-APPEARANCE.md); CHANGES 1.14.3). It has no facial blendshapes, so face mocap needs a
   new facial rig. `055ztb` keeps his body on old saves.
-- **Clothes:** the supplied medieval outfit is his everyday wear: red doublet, open coat, hose, boots, belt with pouch
+- **Clothes** (rules and pictures: [CLOTHING.md](CLOTHING.md)): the supplied medieval outfit is his everyday wear: red doublet, open coat, hose, boots, belt with pouch
   and dagger. The flat cap is optional. **Look at your reflection** at any water's edge changes clothes (`055zy`).
 - **His body follows his food** (`055zzp-alvaro-body.js`): once a night his mesh takes the shape his eating has given
   it, from starving to the maximum-weight sculpt.
@@ -188,6 +188,24 @@ open questions are listed in §9; nothing there is settled here.
 - **How the island answers him:** standing with the Originals; memory of what he did (`event71`, `remember68`); honra
   among the settlers; the claim and the writ.
 - **Family:** courting, a partner, a family at a home they share, the family book, and the heir.
+
+## 6b. His missions are harder, and that is the point [S Jessie, 24 Dec 2026]
+
+> "Mateo should have difficulty in his mission it should be harder to show that he's never done it before."
+
+Where Mateo does a thing an islander has done all their life, **his version is the harder one**, and the difficulty is
+the characterisation rather than a balance number. He is twenty-three, from a muleteer family in Castile, holding a
+stolen charter, and he has never fought anything that was not a man.
+
+The first case is Pale combat. In The Hungry Men (`docs/plans/LISUNA-POISON.md`) Lisuna meets a pack in the caves with
+Oren Clay beside her, and the pair of them are fluent: he calls the three rules — watch the eyes, never alone, go for
+the bone — while they use them. **Mateo's first Pale should read as the opposite of that:** slower recovery between
+swings, no reach advantage, nobody calling anything, and no idea which way a starving one will break. He should lose
+ground, and winning should feel like luck rather than craft.
+
+The same rule applies wherever else the two sides of the game do the same thing: climbing, the sea, butchery, the
+weather, reading the island. She is practised and he is not, and the controller should say so before any line of
+dialogue does.
 
 ## 7. What the island sees in him [G, from the built lines]
 

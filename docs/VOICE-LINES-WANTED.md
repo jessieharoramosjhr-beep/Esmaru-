@@ -16,7 +16,11 @@ No words: the waking thoughts are still Claude's placeholders, captions only, un
 
 ## 2. The birthday supper (055zzzk): ALL IN, 22 Dec
 Jessie recorded the whole table in Keilan: Lisuna 20, Ralena 13, Asha 10, Ivo 7, Dara 7. The script, the sheet that matches
-each take to its line, and the notes for hooking them up are in `docs/scripts/lisuna/day-01/a-place-at-supper/`. Not wired.
+each take to its line, and the notes for hooking them up are in `docs/scripts/lisuna/day-01/a-place-at-supper/`. Hooked up on 23 Dec.
+
+Also in and hooked up, 23 Dec: The Cliff Watch (11), A Light to Come Home To (13), A Broken Thread (6), Follow the Bare
+Prints (13), The Ferry Knot (7). What is still wanted for
+each mission is in `docs/scripts/README.md` and that mission's `elevenlabs.md`.
 
 ## 3. Eaten alive, the short set (EAT16, docs/EAT16-VOICE-LINES.md)
 Six Keilan agony lines written from the Language Brief canon; prompts, meanings and sources are in that doc under "The
@@ -123,3 +127,7 @@ them. The Keilan lines (all of Hesa's, and most of Lisuna's and Tavi's) wait for
 phrase, not beautiful. The tune is in 3/4, about 97 beats a minute: D E D F, E D, D E G F, E D. Cut the last one off after
 E D. Then Tavi humming the same tune with her mouth closed. No words until the Keilan is approved. Until then the game's own
 instrument voices carry it.
+
+## 9. The rest of Lisuna's missions, one script each (docs/scripts/README.md)
+Jessie, 23 Dec: "separate it so that I can do the voiceovers on separate occasions." From here on the lines live in each
+mission's own `elevenlabs.md`, not in this file. The table in `docs/scripts/README.md` says which are still to record.

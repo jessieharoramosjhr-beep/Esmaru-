@@ -97,7 +97,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* A jumps, and he lands on the chamber floor */
   const y0 = await J(`P.y`); await press(0, 160); await frames(2); const vy = await J(`({vy:P.vy,y:P.y})`);
   ok(vy.vy > 0 || vy.y > y0 + .05, 'A jumps in the chamber ' + JSON.stringify(vy));
-  ok(await until(`P.onGround`, 20000), 'and he lands again');
+  /* counted in frames, not seconds: without a graphics card the cave draws about one picture a second, and the game slows its clock with it */
+  let land = false; for (let i = 0; i < 60 && !land; i++) { await frames(1); land = await J(`P.onGround`) === true; }
+  ok(land, 'and he lands again');
   ok(await J(`P.hp`) > 90, 'no fall damage from a jump in the chamber');
   /* L3 + R3: Eagle Eye */
   await down(10, true); await down(11, true); await wait(250); await frames(2); await down(10, false); await down(11, false); await wait(400);

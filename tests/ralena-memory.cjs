@@ -6,10 +6,11 @@ for(let z=0;z<32;z++)for(let x=0;x<SX;x++)wet[x+z*SX]=1;
 const mum={uid:35,frame:.3,hair:{col:2},skinRGB:[.51,.3,.21],out:{everyday:{}}};
 const hooks={};
 const ctx={clearTimeout,SX,SZ,SEA,performance,HH:{shore18:{oceanMap:()=>wet},encounterTakes:{face(){}},on(name,fn,opt){(hooks[name]=hooks[name]||[]).push({fn,order:opt.order,id:opt.id})}},
-  C117_POSE:{lie(a){a.prone=true},kneel(a){a.kneeling=true}},
-  C117:{cast:[],hid:[]},groundY:(x,z)=>z<32?SEA-2:SEA+1,
+  C117_POSE:{lie(a){a.prone=true},kneel(a){a.kneeling=true},shove16(){}},
+  C117:{cast:[],hid:[],LB:{sheer:()=>.5,pt:(u,v,side)=>[.92*side,.5,3.1-6.2*u]}},W117:()=>SEA+.88,mM:a=>a,mT(){},mRy(){},mRz(){},
+  c117Pt:(M,p)=>[M.x,M.y+p[1],M.z],groundY:(x,z)=>z<32?SEA-2:SEA+1,
   c117Gy:(x,z)=>z<32?SEA-1:SEA+2,c117Dna:()=>({dna:mum,age:40}),
-  c117Put(){},c117TRS(){},c117Light(){},c117Yaw:(x,z)=>Math.atan2(-x,-z),standOK:(x,y,z)=>z>=32,
+  c117Put(){},c117TRS:(x,y,z,yaw)=>({x,y,z,yaw}),c117Light(){},c117Yaw:(x,z)=>Math.atan2(-x,-z),standOK:(x,y,z)=>z>=32,
   villagers:()=>[],seeded112:()=>()=>.5,castDNA112:(id,sex)=>({id,sex}),
   originalWearPlainOutfits:()=>({}),culEuroOut:(dna,plate)=>({plate:plate[0]}),
   turnedDNA:p=>p.dna,treeCanopies:[{x:61,z:32}],lisunaLensRoom:()=>2,
@@ -90,13 +91,14 @@ const stage={site:{land:{x:60,z:40},sea:[0,-1]},mix:{add:()=>({})}};
 const before=JSON.stringify(mum),m=create(stage),shots=new Set(),actors=new Set();
 const cam={x:0,y:0,z:0};
 const camera=(x,y,z,q)=>{assert.ok([x,y,z,q.x,q.y,q.z].every(Number.isFinite));cam.x=x;cam.y=y;cam.z=z};
-let raiderGone=-1,raiderFar=0,preludeFrames=0;const props=new Set();ctx.c117Put=m=>{props.add(m)};
+let preludeFrames=0;const props=new Set();ctx.c117Put=m=>{props.add(m)};
 m.begin();
 ctx.document.hidden=true;callbacks.get('visibilitychange')();m.step(4);assert.equal(m.trace().clock,0);
 ctx.document.hidden=false;callbacks.get('visibilitychange')();
 let elapsed=0;const seen=[],edgesSeen=new Set();
 // Feet follow the ground (Jessie, 22 Dec: "they're sliding"): nobody's gait moves while they stand, and nobody's gait
 // runs further than the ground they covered (2.6 rad of cycle per metre here, the rig's fallback stride).
+const rowing=[],rowed={x:0,z:0};
 const gaitWas=new Map();let gaitChecks=0,maxRalenaStep=0,ralenaWas=null;
 while(m.active&&elapsed<92){
   ctx.C117.cast.length=0;props.clear();
@@ -110,12 +112,20 @@ while(m.active&&elapsed<92){
   const {clock:t,shot,flash,edge,edgeBase}=m.trace();shots.add(shot);edgesSeen.add(flash==='blade'?edge:edgeBase);
   if(flash&&seen.at(-1)?.[0]!==flash)seen.push([flash,t]);
   if(flash==='blade')assert.ok(ctx.C117.cast.some(p=>p.who==='Raider'&&p.held),'the steel is back in the blade cut');
-  // He never blinks out: once he is not drawn, he is already past the fog's far edge from this camera, and stays gone.
+  // He never blinks out: from the blade to her last look he is there in every frame.
   const raider=ctx.C117.cast.find(p=>p.who==='Raider');
-  if(t>=2.65&&!flash){
-    if(raider){assert.equal(raiderGone,-1,'he does not come back after leaving at '+raiderGone);raiderFar=Math.hypot(raider.x-cam.x,raider.z-cam.z)}
-    else if(raiderGone<0){raiderGone=t;assert.ok(raiderFar>light.marine16.far,'he left the frame inside the fog: '+raiderFar.toFixed(1)+' m at '+t.toFixed(2)+' s')}
+  if(t>=2.65&&!flash){if(t<73.2)assert.ok(raider,'he is still there at '+t.toFixed(2)+' s');else assert.ok(!raider,'nobody rows through the way back to the supper')}
+  // Jessie, 24 Dec: "You should be able to see the man who killed avela rowing away as the pale ones come".
+  if(t>0&&t<73.2&&!flash)assert.ok(props.has('longboat'),'his boat lies off the strand from the start, at '+t);
+  if(raider&&raider.pose==='oars16'){
+    const father=ctx.C117.cast.find(p=>p.who==='Husband'),away=Math.hypot(raider.x-father.x,raider.z-father.z);
+    assert.ok(!raider.held,'the steel is put away');assert.ok(props.has('oar')&&props.has('lantern'));
+    assert.ok(raider.z<32,'he is on the water');rowing.push([t,away,ctx.C117.cast.filter(p=>p.pale).length]);
+    // He sits with his back to where he is going, so he looks at the strand he leaves.
+    if(rowing.length>1&&t>20)assert.ok(-Math.sin(raider.yaw)*(raider.x-rowed.x)-Math.cos(raider.yaw)*(raider.z-rowed.z)<=1e-6,'he faces the stern');
+    rowed.x=raider.x;rowed.z=raider.z;
   }
+  if(shot==='oars')assert.ok(raider&&raider.pose==='oars16'&&ctx.C117.cast.filter(p=>p.pale).length===5&&Math.hypot(raider.x-cam.x,raider.z-cam.z)<22,'the shot has him, near enough to see, and the Pale');
   assert.equal(m.present,flash==='present');
   const cast=ctx.C117.cast;assert.equal(cast[0].who,'Ralena');
   for(const a of cast){
@@ -146,10 +156,11 @@ while(m.active&&elapsed<92){
   }
   m.step(.05);elapsed+=.05;
 }
-assert.equal(shots.has('safe'),false,'she never let go, so no safe shot');assert.equal(shots.size,17);assert.ok(shots.has('freeze'),'her face while she freezes');assert.equal(actors.size,10);
+assert.equal(shots.has('safe'),false,'she never let go, so no safe shot');assert.equal(shots.size,19);assert.ok(shots.has('freeze'),'her face while she freezes');assert.ok(shots.has('sand')&&shots.has('oars'),'the low shot on the sand, and him rowing away');
+assert.ok(rowing.length>300&&rowing[0][0]<18&&rowing.at(-1)[0]>73,'he rows from '+rowing[0][0]+' to '+rowing.at(-1)[0]);assert.ok(rowing.at(-1)[1]>rowing[0][1]+40,'and gets away: '+rowing[0][1].toFixed(1)+' to '+rowing.at(-1)[1].toFixed(1)+' m');
+assert.ok(rowing.filter(q=>q[2]===5).length>200,'while the Pale come');assert.equal(actors.size,10);
 // Nobody pressed B, so she never let go: the blade comes back at 38.9 s, the present cuts in at 64.9 s.
 assert.ok(preludeFrames>50,'the warm opening was played: '+preludeFrames);
-assert.ok(raiderGone>20&&raiderGone<40,'the raider walks into the fog, gone at '+raiderGone);
 assert.deepEqual(seen.map(f=>f[0]),['blade','present']);
 assert.ok(Math.abs(seen[0][1]-38.9)<.06&&Math.abs(seen[1][1]-64.9)<.06,JSON.stringify(seen));
 assert.equal(m.result,'fought','silence is not letting go');
@@ -161,7 +172,7 @@ assert.ok(Math.abs(m.trace().far-19.6)<1e-9,'the fog closed in');
 assert.equal(overlays.size,0,'the edge overlay leaves with the memory');
 assert.equal(m.trace().index,7);assert.ok(Math.abs(m.trace().clock-82.05)<.01);
 m.close();assert.equal(callbacks.size,0);assert.equal(JSON.stringify(mum),before);
-console.log('PASS silent or hidden scene, 17 shots (held on), 10 actors, coastal footing, seven cues, family continuity');
+console.log('PASS silent or hidden scene, 19 shots (held on), 10 actors, coastal footing, seven cues, family continuity');
 
 // The run is the stick; the struggle is A taps (about four a second). The choice from 29 s: B lets him go.
 const rumbles=[];ctx.rumble=(strong,weak,ms)=>rumbles.push([strong,ms]);
@@ -242,11 +253,12 @@ console.log('PASS active and released effort, both whispers and skipping');
       if(k%20===0)await new Promise(r=>setImmediate(r));
     }
     const of=n=>started.filter(e=>e.name.includes(n));
-    const steps=of('step-sand'),blades=of('sfx/blade'),fire=of('amb/fire'),heart=of('sfx/heart'),wash=of('step-water'),blows=of('fist-variants'),hide=of('leather-grab');
+    const steps=of('step-sand'),blades=of('sfx/blade'),fire=of('amb/fire'),heart=of('sfx/heart'),wash=of('step-water').filter(e=>e.len===.32),dips=of('step-water').filter(e=>e.len===.3),creaks=of('leather-grab').filter(e=>e.len===.42),blows=of('fist-variants'),hide=of('leather-grab').filter(e=>e.len===.4);
     assert.equal(of('synthetic heart').length,0,'the recorded heartbeat, once it has loaded');
     assert.ok(hide.length===blows.length&&hide.every((e,i)=>e.gain>blows[i].gain),'their grip on her goatskin under every blow');
     assert.ok(wash.length>=9&&wash.every(e=>e.t>=5.9&&e.t<12.7),'his steps in the wash as he walks off: '+wash.length);
     assert.ok(wash.at(-1).gain<wash[0].gain/3,'fading as he goes');
+    assert.ok(dips.length>=6&&dips.length===creaks.length&&dips[0].t>12&&dips.at(-1).t<38&&dips.at(-1).gain<dips[0].gain/4,'his oars, fainter with every pull: '+dips.length);
     assert.ok(blows.length>150&&blows.every(e=>e.t>=25&&e.t<69),'a blow for every tap: '+blows.length);
     assert.ok(dull<=1100&&clear===20000,'her sister goes dull while she fights, clear at the last look: '+dull+' '+clear);
     assert.ok(lensRush[0]<.5&&lensRush[1]>.78,'the dolly zoom widened the lens: '+lensRush);

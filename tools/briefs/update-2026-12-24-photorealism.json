@@ -1,0 +1,62 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   PHOTOREALISM",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Photorealism, not just realism",
+   "sections": [
+    ["The direction", "Jessie, 24 December 2026: “I want photorealism, not just realism.” That is the goal for everything the game draws, and the word this brief uses from now on. A still from the game should be taken for a photograph."],
+    ["Faces", "Skin has pores, freckles, fine lines and colour that changes across the face. Light sinks in a little and comes back red at the ears, the nose and the edge of a shadow. Eyes are wet and deep, with a patterned iris, a shadow under the upper lid and a highlight that moves. The colour of the lips covers the whole of both lips, out to the edge (Jessie, 24 December), with fine creases. Eyebrows and lashes are hairs, not shapes."],
+    ["Hair", "A soft, uneven hairline with fine short hairs. Strands too thin to count, in locks that wave together and end in points. Hair that puts the skin under it in shade. If it reads as a wig, it isn’t done (Jessie on the first new hair, 24 December: “It looks like a bad tv wig”)."],
+    ["Bodies and clothes", "The bodies and clothes sections of the page after this one still hold: real proportions, and cloth that hangs from the body, folds, gets wet and gets dirty. Weave, stitching and wear have to hold up close."],
+    ["The island", "Rock, black sand, plants, water, fire, animals and sky are made from photographs and field sources of the real Canary Islands. Colours stay muted and the mood stays serious."],
+    ["Light", "One sun, one sky and the fires light everything in view. People stand in the same shade, torchlight and firelight as the ground they stand on."],
+    ["With care", "The dead, the sick, the wounded and the enslaved look real too. They are shown with care and without spectacle."],
+    ["On a phone", "It has to hold on a phone inside the frame rules, so it is done with smart illusions: detail baked once, small surfaces that tile without showing it, and work only for what is close and in view."],
+    ["The check", "Put the game picture next to a photograph of the real thing, from the same distance and in the same light. Whatever gives it away is the next thing to fix."],
+    ["Never", "Smooth plastic skin, a face painted flat, lips coloured only on the inside, hair like a wig, drawn outlines or hatching, or a pattern that visibly repeats."],
+    ["Where the game stands", "Not there yet. Lisuna’s new face and skin are being made now, then Álvaro’s in the same way, then the Keilan and the Castilians (docs/LEADS-LOOK.md). The land’s pass is still being discussed with Jessie (docs/VILLAGE-REALISM.md)."]
+   ],
+   "fixes": [
+    ["Realism, as if photographed: real people in real clothes, muted earth colours, real weight and wear.", "Photorealism: it should pass for a photograph. Real people in real clothes, muted earth colours, real weight and wear. Not painted, not cartoon, not chibi, not blocky."],
+    ["realism, as if photographed, muted earth colours,", "photorealism, as if taken with a real camera, muted earth colours,", "part"],
+    ["Not blocky, voxel, Minecraft, painted, cartoon, chibi or anime.", "Photoreal. Not blocky, voxel, Minecraft, painted, cartoon, chibi or anime."]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The look is photorealism",
+   "sections": [
+    ["The direction", "Jessie, 24 December 2026: “I want photorealism, not just realism.” It holds for people, clothes, animals, plants, land, sea and light, in play as well as in cutscenes."],
+    ["What it does for this story", "[G] Esmaru is a serious story about hunger, sickness, grief and conquest, and anyone in it can die. People have to look real enough to be known by their faces, and missed when they are gone."],
+    ["With care", "The dead, the sick, the wounded and the enslaved look real too. They are shown with care and without spectacle."],
+    ["Where the detail is", "The Reference Art brief opens with the full standard: faces, hair, clothes, the island, light, and what never to do."],
+    ["Where the game stands", "Not there yet. Lisuna’s face and skin come first, then Álvaro’s in the same way, then the Keilan and the Castilians (docs/LEADS-LOOK.md). The land’s pass is still being discussed with Jessie (docs/VILLAGE-REALISM.md)."]
+   ],
+   "fixes": [
+    ["and later play on as your heir.", "and later play on as your heir. The look is photorealism, not just realism (Jessie, 24 December 2026).", "part"]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Photorealism: what it asks of the build",
+   "sections": [
+    ["The direction", "Jessie, 24 December 2026: “I want photorealism, not just realism.” The full standard opens the Reference Art brief."],
+    ["People (being built)", "Both leads get one shared treatment for skin, eyes, lips and hair, lit by the world’s own sun, sky, shade, torches and fires. A face gets its own picture at about 6 dots a millimetre, and a second one for its relief and shine. Eyes are real eyeballs behind real lids. The tools are in tools/leads."],
+    ["A changed picture needs a new name", "The game’s offline cache (game/sw.js) keeps pictures, sound and video for good under their name. Overwrite one and players go on seeing the old one, so give it a new file name and change the line that loads it."],
+    ["Frame rules", "The frame rules in CLAUDE.md still govern: pixel ratio capped, nothing new allocated in loops, no expensive shadows or post-processing on phones. Photoreal has to come from detail baked once, instancing, vertex motion, and work only for what is close and in view."],
+    ["The check", "Photograph every change of look in the game next to its reference, from the same distance and in the same light. Keep the sheets in qa/ and look at them."],
+    ["Where it stands", "Not there yet. Order: Lisuna, Álvaro, the Keilan, the Castilians (docs/LEADS-LOOK.md). The land’s pass is still being discussed with Jessie (docs/VILLAGE-REALISM.md)."]
+   ]
+  },
+  "Esmaru-v1.10-Mainland-Peoples-Brief.pdf": {
+   "title": "Photorealism",
+   "sections": [
+    ["The direction", "Jessie, 24 December 2026: “I want photorealism, not just realism.” It holds for everyone in this brief."],
+    ["The mainland peoples", "Ndasaro, Tálowe and Hirombe have to look like real people in a photograph: deep brown skins in their full range, tightly coiled hair in each people’s own styles, and real cloth. The skin, hair, dress and colours in the pages that follow stay as they are. Only the finish has to rise."],
+    ["Castilians", "The same standard, clothing first, after the leads and with the Keilan."],
+    ["With care", "The boat and the enslaved are shown with care and without spectacle."],
+    ["Where the game stands", "Not done yet for these peoples. The two leads come first (docs/LEADS-LOOK.md)."]
+   ]
+  }
+ }
+}

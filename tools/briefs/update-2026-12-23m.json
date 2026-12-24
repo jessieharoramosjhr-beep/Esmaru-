@@ -1,0 +1,112 @@
+{
+  "label": "E S M A R U   /   23 DECEMBER 2026   •   THREE MISSIONS SPEAK",
+  "footer": "Current direction   /   Earlier editions follow for reference",
+  "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+  "briefs": {
+    "Esmaru-v1.10-Game-Bible.docx": {
+      "title": "Three more missions speak",
+      "sections": [
+        [
+          "What Jessie sent",
+          "23 Dec: thirty recorded lines for A Light to Come Home To (Ralena and Lisuna), A Broken Thread (Asha and Lisuna) and The Cliff Watch (Ivo, Lisuna and Gil). All thirty now play in the game."
+        ],
+        [
+          "The lamp",
+          "Lisuna remembers her mother’s promise, “You’ll be the one holding the lamp,” as a softer, younger voice in her head."
+        ],
+        [
+          "Home to Ralena",
+          "Mother speaks, there is a silence, and then Lisuna answers. The silence is longer where the answer is harder. Her words appear when she says them."
+        ],
+        [
+          "Ivo’s hand",
+          "On the cliff his hand starts up again, and Lisuna closes hers over it and brings it down. That was only a sentence before."
+        ],
+        [
+          "The first oar",
+          "The picture stays on her face while she listens, then cuts to the shore when Gil calls “¿Don Álvaro?” and Mateo turns to him. It is the first time we hear Gil."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+      "title": "Three more missions speak",
+      "sections": [
+        [
+          "What Jessie sent",
+          "23 Dec: thirty recorded lines for A Light to Come Home To (Ralena and Lisuna), A Broken Thread (Asha and Lisuna) and The Cliff Watch (Ivo, Lisuna and Gil). All thirty now play in the game."
+        ],
+        [
+          "Choices in quotation marks",
+          "Two choices are now said out loud before the answer comes: “I still think he might come home.” and “Did a girl pass you?” The buttons wait for her."
+        ],
+        [
+          "Nothing is forced",
+          "The player can still press on at any time; the voice fades out. With the sound off, every page keeps its old timing."
+        ],
+        [
+          "Skip checkpoint",
+          "Skipping the walk to Asha or Ivo now stops Lisuna in front of them. It used to stand her on the same spot."
+        ],
+        [
+          "Tests",
+          "tests/spoken-pages.cjs plays every branch of the first two missions on the controller; tests/cliff-watch.cjs plays the third."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Language-Brief.pdf": {
+      "title": "Three more missions speak",
+      "sections": [
+        [
+          "What Jessie sent",
+          "23 Dec: thirty recorded lines for A Light to Come Home To (Ralena and Lisuna), A Broken Thread (Asha and Lisuna) and The Cliff Watch (Ivo, Lisuna and Gil). All thirty now play in the game."
+        ],
+        [
+          "What is spoken",
+          "Keilan throughout, except Gil, who speaks Castilian. The English on screen is the game’s own and did not change. No new Keilan words were made."
+        ],
+        [
+          "Where the words are",
+          "Each voice folder in game/audio/voice lists every take with its Keilan, its English and its length."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Music-Brief.pdf": {
+      "title": "Three more missions speak",
+      "sections": [
+        [
+          "What Jessie sent",
+          "23 Dec: thirty recorded lines for A Light to Come Home To (Ralena and Lisuna), A Broken Thread (Asha and Lisuna) and The Cliff Watch (Ivo, Lisuna and Gil). All thirty now play in the game."
+        ],
+        [
+          "Two treatments",
+          "Ralena’s remembered line loses its top end and gets a little room behind it. Gil’s call is dulled and quieter while the picture is up on the cliff, and opens up when it cuts to the shore."
+        ],
+        [
+          "Loudness",
+          "These takes sit at −20 to −28 LUFS and are levelled part of the way, so a whisper is still a whisper."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "Three more missions speak",
+      "sections": [
+        [
+          "What Jessie sent",
+          "23 Dec: thirty recorded lines for A Light to Come Home To (Ralena and Lisuna), A Broken Thread (Asha and Lisuna) and The Cliff Watch (Ivo, Lisuna and Gil). All thirty now play in the game."
+        ],
+        [
+          "Spoken pages",
+          "055zzzzy holds a list of takes for each page of a scene. A paragraph comes up when its voice starts, and the page follows the audio clock so a dropped frame can’t pull them apart. A new mission needs only rows in two lists."
+        ],
+        [
+          "Mouths",
+          "Ralena, Lisuna, Asha, Ivo and Gil move their mouths from the recording. Thoughts move no mouth."
+        ],
+        [
+          "Known",
+          "A firefly that drifts close to the lens at night still shows as a flat square."
+        ]
+      ]
+    }
+  }
+}
