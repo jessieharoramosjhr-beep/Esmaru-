@@ -15,6 +15,14 @@ In the order the player meets them. The English is the caption, word for word fr
 | H01 | Ralena | Si tale thethel aailka. Hensi? Neki elve. | I want to know why you were close enough to hear it. | if Lisuna admits where she heard it | `game/audio/voice/ralena-ptsd/ralena_hungry_03.mp3` |
 | H01 | Oren | Si nuvetan thasvatha. Ne tensitha. | You want a Pale one. I know. | he finds her on the path | `game/audio/voice/oren/oren_hungry_01.mp3` |
 | H01 | Oren | Nuvetanli humeiki ma henetha. Humenki henetha. | They don't hide at night. They hide in the dark. | before they go down | `game/audio/voice/oren/oren_hungry_02.mp3` |
+| H01 | Oren | Ne tavi netimolu nalatha. Si aan kuthe. | I have two tools. You take one. | the choice | `game/audio/voice/oren/oren_poison_01.mp3` |
+| H01 | Oren | Keremili ko ma molotha. | The goats don't eat that. | the poison | `game/audio/voice/oren/oren_poison_02.mp3` |
+| H01 | Oren | Ta heimes ma hentonka. | He won't die quietly. | the poison | `game/audio/voice/oren/oren_poison_03.mp3` |
+| H01 | Oren | Si neki remus. Keremili, ela, huse neti. | You help me. The goats, the water, all of it. | the favour: chores | `game/audio/voice/oren/oren_poison_04.mp3` |
+| H01 | Oren | Si ma lenu. Ko huse aatha. | You say nothing. That's the whole of it. | the favour: silence | `game/audio/voice/oren/oren_poison_05.mp3` |
+| H01 | Lisuna | Si hensi tensine? Keremili ma tensitha. Si tensitha. | How do you know? The goats don’t know this. You do. | the poison route | `game/audio/voice/lisuna/lisuna_hungry_q2.mp3`, optional |
+| H01 | Oren | Ne ma lenonka. | I'm not going to tell you. | she asked how he knows | `game/audio/voice/oren/oren_hungry_08.mp3` |
+| H01 | Oren | Ne si ma hokonka. | I'm not carrying you. | the cost of the easy door | `game/audio/voice/oren/oren_cold_01.mp3` |
 | H01 | Oren | Keroli aatha. Nuvetanli ma aatha. | They're ancestors. They aren't Pale ones. | at the mouth of the cave | `game/audio/voice/oren/oren_hungry_10.mp3` |
 | H01 | Oren | Vastan hokatha. Taloli lutheki ma aikosen. | This is the Keeping. Nobody comes down here. | going in | `game/audio/voice/oren/oren_hungry_11.mp3` |
 | H01 | Oren | Neki lotunsa nala. Luthe theke. Ma lenu. | Stay at my back. Watch the ground. Don't talk. | going in | `game/audio/voice/oren/oren_hungry_03.mp3` |

@@ -59,6 +59,12 @@ oren_hungry_03 | Oren | Neki lotunsa nala. Luthe theke. Ma lenu. | Stay at my ba
 oren_hungry_04 | Oren | Ko luthe nehus aatha. | That floor is bad. | immediate, no explanation | He does not point. He knows it the way you know your own stairs. | That earth is bad, I see it. | leading her down
 oren_hungry_05 | Oren | Tavu. | Wait. | breathed, barely a word, an arm across her | He heard them first. | Wait. | the pack
 oren_hungry_06 | Oren | Nuvetanli. Veken! | Pale ones. Fight! | the only time he raises his voice in the whole mission | Let it crack. He is not a fighter and he knows what is coming. | The Pale. Fight. | the pack
+oren_poison_01 | Oren | Ne tavi netimolu nalatha. Si aan kuthe. | I have two tools. You take one. | plain, not a salesman, not kind | He lays out the choice the way he would lay out two knives. He does not recommend either and he does not explain what the second one costs. | I hold two tools, I see it. You take one. | the choice
+oren_poison_02 | Oren | Keremili ko ma molotha. | The goats don't eat that. | dry, a herder stating a fact about his animals | **This is the whole sourcing.** He does not name the plant and he does not need to: a man who keeps goats knows every green thing they refuse, and why. Cardon latex is caustic and almost ungrazed (docs/PLANTS.md). | The goats do not eat that, I see it. | the poison
+oren_poison_03 | Oren | Ta heimes ma hentonka. | He won't die quietly. | flat, and he makes sure she hears it | He will not let her take the poison thinking it is the gentle option. It is the deniable one, not the kind one. | He will not die quietly, I worked it out. | the poison
+oren_poison_04 | Oren | Si neki remus. Keremili, ela, huse neti. | You help me. The goats, the water, all of it. | ordinary, almost bored, a man naming chores | The price is deliberately small. He is not extracting anything dramatic; he is quietly making her part of his days, and she will not notice what that means for weeks. | You help to me. The goats, water, all work. | the favour: chores
+oren_poison_05 | Oren | Si ma lenu. Ko huse aatha. | You say nothing. That's the whole of it. | quiet, and he does not say what about | The other half of the price, and the worse one. He never specifies what she is keeping quiet about, which means she has to keep quiet about all of it. | You do not speak. That is all, I see it. | the favour: silence
+oren_cold_01 | Oren | Ne si ma hokonka. | I'm not carrying you. | flat, tired, no cruelty in it at all | Much later, if she took the poison and never went down with him, and now the story makes her go. His own boundary, turned on her. He is not punishing her; he simply never became the person who would. | I will not carry you, I worked it out. | the cost of the easy door
 oren_hungry_10 | Oren | Keroli aatha. Nuvetanli ma aatha. | They're ancestors. They aren't Pale ones. | quiet, correcting her, and it costs him | The worst sentence in the mission and the one that explains everything else. He is not warning her about monsters. He is telling her whose house she is about to walk into. | They are ancestors, I see it. They are not the Pale, I see it. | at the mouth of the cave
 oren_hungry_11 | Oren | Vastan hokatha. Taloli lutheki ma aikosen. | This is the Keeping. Nobody comes down here. | flat, and he is already going down as he says it | He says the rule out loud and breaks it in the same breath, without comment. Do not point at the irony; he has stopped hearing it. | The Keeping carries, I see it. People do not come into the earth, I was told. | going in
 oren_hungry_12 | Oren | Ainul theke. Ta aikonka. | Watch its eyes. It's coming. | low, fast, instructing | **The player's first lesson in Pale combat.** Nothing in his voice is excited. It is a man telling you where to stand. | See the eye. He will come. | the pack
@@ -78,6 +84,7 @@ lisuna_hungry_t3 | Lisuna | Ne kune hokiltha. Ne ko ma thekiltha. | I carried it
 lisuna_hungry_t4 | Lisuna | Ne sulo nomiltha. | I gave him a lie. | a quiet thought, after it is done | *Sulo* is a lie. She gave it the way you give food. | I gave a lie. | thought, after the bowl
 ''', optional=True)
 M.L('''
+lisuna_hungry_q2 | Lisuna | Si hensi tensine? Keremili ma tensitha. Si tensitha. | How do you know? The goats don’t know this. You do. | quiet, pressing him once, in daylight | The daylight twin of her question underground. She has worked out that the goats explain the plant and explain nothing else. | Why do you know? The goats do not know, I see it. You know, I see it. | the poison route
 lisuna_hungry_t6 | Lisuna | Ne kero thunsiltha. | I killed an ancestor. | a quiet thought, afterwards, with nothing in it | Not horror. The flat voice of someone who will feel it later. | I killed an ancestor, I saw it. | thought, after the fight
 lisuna_hungry_t7 | Lisuna | Ta ko nehus tensitha. Ne ko tavu tensitha. | He has done this before. So have I now. | a quiet thought | She understands him for one second and does not want to. | He knows that badly, I see it. I know that now, I see it. | thought, after the fight
 lisuna_hungry_t5 | Lisuna | Ta talo thunsilka. Ne ko tensitha. Ne ne ma tensitha. | He has killed somebody. I know that much. I don't know who. | a quiet thought, flat, no fear in it | The player learns exactly what she learns and no more. Nobody ever finds out who, here or anywhere else. | He killed a person, I worked it out. I know that, I see it. I do not know who, I see it. | thought, climbing out
@@ -129,6 +136,25 @@ M.shot('C02b / On the goat path', 'Two-shot, morning, the goats behind them. He 
 M.say('oren_hungry_01')
 M.d('She does not deny it. He does not ask her to.')
 M.say('oren_hungry_02')
+M.h('Two things he has')
+M.p('[S Jessie, 24 Dec] “I want this to [be] a choice tho, he also has poison, so you could ask him for poison in exchange for a favour, or you could go down to the caves with him.” One man, two doors, and he gives her **one** of them per playthrough. He is not a shop.')
+M.shot('C02c / Two tools', 'His hands, and what is in them. Keep her out of the frame for this shot.')
+M.say('oren_poison_01')
+M.h2('Door one: ask him for the poison')
+M.p('[S docs/PLANTS.md] It is cardon latex — *Euphorbia canariensis*, caustic, and the one green thing on the island that goats leave almost untouched. He never names the plant. He explains it the way a herder would.')
+M.say('oren_poison_02')
+M.say('oren_poison_03')
+M.d('She asks what he wants for it. He has thought about this, and it is nothing much.')
+M.say('oren_poison_04')
+M.say('oren_poison_05')
+M.p('**The shame happens on this route too.** She gets the same question and the same answer, in a doorway in daylight instead of underground with blood on both of them. Same information, different temperature — and `oren_hungry_08` is the same take, used twice.')
+M.say('lisuna_hungry_q2')
+M.say('oren_hungry_08')
+M.h2('What the easy door costs, later')
+M.p('[S Jessie, 24 Dec] “If you want to be lazy and skip the caves, you’re gonna have a much harder time when you have to go down again, combat with pale ones, you won’t be as close to Oren.” The cave sequence is not optional content a player misses. It is **deferred at interest**: it is where Lisuna learns to fight the Pale and where she and Oren become close, and the late story takes her underground whether she went with him or not (docs/THE-CALLING.md: the cave gives everyone back, and someone who loves you has to call you home).')
+M.p('So a player who takes the poison arrives at the later descent having never fought a Pale with someone who knows how — no three rules, no second pair of hands, no idea which way a starving one breaks — and arrives with a man who stayed a neighbour. **Lisuna fights the Pale the way Mateo does**, and for the same reason: she never learned. Competence is not a trait of hers; it is something the player earns or does not.')
+M.say('oren_cold_01')
+M.h2('Door two: go down with him')
 M.h2('What going down means')
 M.p('[S Jessie, 24 Dec] “Them being down there is very frowned upon because that is their ancestors.” The caves are where the island’s dead are, and the Pale sheltering in them *are* the ancestors — the ones who came home unnamed and uncalled (docs/CAVES.md, and the cave spine: the cave gives everyone back, and someone who loves you has to call you home by your true name). Going down is not dangerous-brave. It is a trespass, and the game should let the player feel that before a single blow is struck. Nobody in the village would do this. Two people are about to.')
 M.shot('C03 / The mouth', 'Low and wide at the entrance, the dark taking the bottom third of the frame. Hold on it a beat too long.')

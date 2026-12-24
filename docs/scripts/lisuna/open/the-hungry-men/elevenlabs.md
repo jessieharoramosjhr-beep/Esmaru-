@@ -114,7 +114,7 @@ How it reads. ah as in father, eh as in bed, ee as in see, oh as in go, oo as in
 
 How it reads. ah as in father, eh as in bed, ee as in see, oh as in go, oo as in moon, eye as in eye, ay as in day, ow as in cow, oy as in boy, th as in thin. h is rough, at the back of the throat (Scottish “loch”). rr is rolled, a single r is one quick tap. CAPITALS are the syllable to lean on, not a shout.
 
-## Oren (14 takes)
+## Oren (20 takes)
 
 **Voice.** 32, of the Reed House, carrier and herder — Lisuna’s own house. Low, careful, kind, and holding something down the whole time. He is the warmest man in the mission and the only one in it who has killed somebody. He never says so. When she asks how he knows what the flesh does, the answer has to be in his face and in how long he takes, not in the words: he gives her nothing, and the nothing is the answer.
 
@@ -126,6 +126,12 @@ How it reads. ah as in father, eh as in bed, ee as in see, oh as in go, oo as in
 | `oren_hungry_04` | [immediate, no explanation] Koh loo-theh neh-hoos aah-thah. | That floor is bad. | He does not point. He knows it the way you know your own stairs. | Ko luthe nehus aatha. | Free |
 | `oren_hungry_05` | [breathed, barely a word, an arm across her] Tah-voo. | Wait. | He heard them first. | Tavu. | Free |
 | `oren_hungry_06` | [the only time he raises his voice in the whole mission] Noo-veh-tahn-lee. Veh-kehn! | Pale ones. Fight! | Let it crack. He is not a fighter and he knows what is coming. | Nuvetanli. Veken! | Free |
+| `oren_poison_01` | [plain, not a salesman, not kind] Neh tah-vee neh-tee-moh-loo nah-lah-thah. See aahn koo-theh. | I have two tools. You take one. | He lays out the choice the way he would lay out two knives. He does not recommend either and he does not explain what the second one costs. | Ne tavi netimolu nalatha. Si aan kuthe. | Free |
+| `oren_poison_02` | [dry, a herder stating a fact about his animals] Keh-reh-mee-lee koh mah moh-loh-thah. | The goats don't eat that. | **This is the whole sourcing.** He does not name the plant and he does not need to: a man who keeps goats knows every green thing they refuse, and why. Cardon latex is caustic and almost ungrazed (docs/PLANTS.md). | Keremili ko ma molotha. | Free |
+| `oren_poison_03` | [flat, and he makes sure she hears it] Tah hay-mehs mah hehn-tohn-kah. | He won't die quietly. | He will not let her take the poison thinking it is the gentle option. It is the deniable one, not the kind one. | Ta heimes ma hentonka. | Free |
+| `oren_poison_04` | [ordinary, almost bored, a man naming chores] See neh-kee reh-moos. Keh-reh-mee-lee, eh-lah, hoo-seh neh-tee. | You help me. The goats, the water, all of it. | The price is deliberately small. He is not extracting anything dramatic; he is quietly making her part of his days, and she will not notice what that means for weeks. | Si neki remus. Keremili, ela, huse neti. | Free |
+| `oren_poison_05` | [quiet, and he does not say what about] See mah leh-noo. Koh hoo-seh aah-thah. | You say nothing. That's the whole of it. | The other half of the price, and the worse one. He never specifies what she is keeping quiet about, which means she has to keep quiet about all of it. | Si ma lenu. Ko huse aatha. | Free |
+| `oren_cold_01` | [flat, tired, no cruelty in it at all] Neh see mah hoh-kohn-kah. | I'm not carrying you. | Much later, if she took the poison and never went down with him, and now the story makes her go. His own boundary, turned on her. He is not punishing her; he simply never became the person who would. | Ne si ma hokonka. | Free |
 | `oren_hungry_10` | [quiet, correcting her, and it costs him] Keh-roh-lee aah-thah. Noo-veh-tahn-lee mah aah-thah. | They're ancestors. They aren't Pale ones. | The worst sentence in the mission and the one that explains everything else. He is not warning her about monsters. He is telling her whose house she is about to walk into. | Keroli aatha. Nuvetanli ma aatha. | Free |
 | `oren_hungry_11` | [flat, and he is already going down as he says it] Vahs-tahn hoh-kah-thah. Tah-loh-lee loo-theh-kee mah eye-koh-sehn. | This is the Keeping. Nobody comes down here. | He says the rule out loud and breaks it in the same breath, without comment. Do not point at the irony; he has stopped hearing it. | Vastan hokatha. Taloli lutheki ma aikosen. | Free |
 | `oren_hungry_12` | [low, fast, instructing] Eye-nool theh-keh. Tah eye-kohn-kah. | Watch its eyes. It's coming. | **The player's first lesson in Pale combat.** Nothing in his voice is excited. It is a man telling you where to stand. | Ainul theke. Ta aikonka. | Free |
@@ -182,7 +188,7 @@ How it reads. ah as in father, eh as in bed, ee as in see, oh as in go, oo as in
 
 How it reads. ah as in father, eh as in bed, ee as in see, oh as in go, oo as in moon, eye as in eye, ay as in day, ow as in cow, oy as in boy, th as in thin. h is rough, at the back of the throat (Scottish “loch”). rr is rolled, a single r is one quick tap. CAPITALS are the syllable to lean on, not a shout.
 
-## Only if you want them: her thoughts in the caves and after (7 takes)
+## Only if you want them: her thoughts in the caves and after (8 takes)
 
 **Voice.** Lisuna, inside her own head, as in the opening film. These are text on the screen unless you want to hear them.
 
@@ -192,6 +198,7 @@ How it reads. ah as in father, eh as in bed, ee as in see, oh as in go, oo as in
 | `lisuna_hungry_t2` | [a quiet thought, flat, refusing to feel it] Koh tah-loh aah-eel-thah. | That was a person. | She says it to herself as a fact so that it stops being one. | Ko talo aailtha. | Free |
 | `lisuna_hungry_t3` | [a quiet thought, tight] Neh koo-neh hoh-keel-thah. Neh koh mah theh-keel-thah. | I carried it down. I didn’t look at it. | Two short sentences and no air between them. | Ne kune hokiltha. Ne ko ma thekiltha. | Free |
 | `lisuna_hungry_t4` | [a quiet thought, after it is done] Neh soo-loh noh-meel-thah. | I gave him a lie. | *Sulo* is a lie. She gave it the way you give food. | Ne sulo nomiltha. | Free |
+| `lisuna_hungry_q2` | [quiet, pressing him once, in daylight] See hehn-see tehn-see-neh? Keh-reh-mee-lee mah tehn-see-thah. See tehn-see-thah. | How do you know? The goats don’t know this. You do. | The daylight twin of her question underground. She has worked out that the goats explain the plant and explain nothing else. | Si hensi tensine? Keremili ma tensitha. Si tensitha. | Free |
 | `lisuna_hungry_t6` | [a quiet thought, afterwards, with nothing in it] Neh keh-roh thoon-seel-thah. | I killed an ancestor. | Not horror. The flat voice of someone who will feel it later. | Ne kero thunsiltha. | Free |
 | `lisuna_hungry_t7` | [a quiet thought] Tah koh neh-hoos tehn-see-thah. Neh koh tah-voo tehn-see-thah. | He has done this before. So have I now. | She understands him for one second and does not want to. | Ta ko nehus tensitha. Ne ko tavu tensitha. | Free |
 | `lisuna_hungry_t5` | [a quiet thought, flat, no fear in it] Tah tah-loh thoon-seel-kah. Neh koh tehn-see-thah. Neh neh mah tehn-see-thah. | He has killed somebody. I know that much. I don't know who. | The player learns exactly what she learns and no more. Nobody ever finds out who, here or anywhere else. | Ta talo thunsilka. Ne ko tensitha. Ne ne ma tensitha. | Free |
@@ -215,6 +222,12 @@ How it reads. ah as in father, eh as in bed, ee as in see, oh as in go, oo as in
 | Oren | That floor is bad. | Ko luthe nehus aatha. | That earth is bad, I see it. |
 | Oren | Wait. | Tavu. | Wait. |
 | Oren | Pale ones. Fight! | Nuvetanli. Veken! | The Pale. Fight. |
+| Oren | I have two tools. You take one. | Ne tavi netimolu nalatha. Si aan kuthe. | I hold two tools, I see it. You take one. |
+| Oren | The goats don't eat that. | Keremili ko ma molotha. | The goats do not eat that, I see it. |
+| Oren | He won't die quietly. | Ta heimes ma hentonka. | He will not die quietly, I worked it out. |
+| Oren | You help me. The goats, the water, all of it. | Si neki remus. Keremili, ela, huse neti. | You help to me. The goats, water, all work. |
+| Oren | You say nothing. That's the whole of it. | Si ma lenu. Ko huse aatha. | You do not speak. That is all, I see it. |
+| Oren | I'm not carrying you. | Ne si ma hokonka. | I will not carry you, I worked it out. |
 | Oren | They're ancestors. They aren't Pale ones. | Keroli aatha. Nuvetanli ma aatha. | They are ancestors, I see it. They are not the Pale, I see it. |
 | Oren | This is the Keeping. Nobody comes down here. | Vastan hokatha. Taloli lutheki ma aikosen. | The Keeping carries, I see it. People do not come into the earth, I was told. |
 | Oren | Watch its eyes. It's coming. | Ainul theke. Ta aikonka. | See the eye. He will come. |
@@ -228,6 +241,7 @@ How it reads. ah as in father, eh as in bed, ee as in see, oh as in go, oo as in
 | Lisuna | That was a person. | Ko talo aailtha. | That was a person, I saw it. |
 | Lisuna | I carried it down. I didn’t look at it. | Ne kune hokiltha. Ne ko ma thekiltha. | I carried the meat. I did not see it. |
 | Lisuna | I gave him a lie. | Ne sulo nomiltha. | I gave a lie. |
+| Lisuna | How do you know? The goats don’t know this. You do. | Si hensi tensine? Keremili ma tensitha. Si tensitha. | Why do you know? The goats do not know, I see it. You know, I see it. |
 | Lisuna | I killed an ancestor. | Ne kero thunsiltha. | I killed an ancestor, I saw it. |
 | Lisuna | He has done this before. So have I now. | Ta ko nehus tensitha. Ne ko tavu tensitha. | He knows that badly, I see it. I know that now, I see it. |
 | Lisuna | He has killed somebody. I know that much. I don't know who. | Ta talo thunsilka. Ne ko tensitha. Ne ne ma tensitha. | He killed a person, I worked it out. I know that, I see it. I do not know who, I see it. |

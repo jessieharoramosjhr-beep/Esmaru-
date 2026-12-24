@@ -25,7 +25,7 @@ The new ones are made by `tools/scripts/voice_script.py` from `tools/scripts/mis
 | [Follow the Castilian](lisuna/day-03/follow-the-castilian/) | Follow the Castilian from the first landing | 47 to record, 2 optional |
 | [The First Encounter](lisuna/day-03/the-first-encounter/) | Approach the Castilian unseen; Survive the Pale One | 12 to record, 12 optional |
 | [Where Have You Been](lisuna/day-03/where-have-you-been/) | plays straight after The First Encounter | 44 to record, 5 optional |
-| [The Hungry Men](lisuna/open/the-hungry-men/) | Optional, any open day. **Not built**: the script came first | 40 to record, 7 optional |
+| [The Hungry Men](lisuna/open/the-hungry-men/) | Optional, any open day. **Not built**: the script came first | 46 to record, 8 optional |
 
 ## Castilian, sounded out
 

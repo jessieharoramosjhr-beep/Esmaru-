@@ -97,6 +97,53 @@ same answer, and he will not give it.
   paths and the hollow where the Pale shelter"* — though at 86 he cannot fight the pack, or to **Bram Vale, 50**, the
   roadman who knows the way across the island. Oren is much the best of the three and the only one the shame fits.
 
+### Two things he has, and only one of them is hers [S Jessie, 24 Dec 2026]
+
+> "I want this to [be] a choice tho, he also has poison, so you could ask him for poison in exchange for a favour, or
+> you could go down to the caves with him."
+
+One man, two doors, **one per playthrough**. He is not a shop.
+
+| | **Ask him for the poison** | **Go down with him** |
+|---|---|---|
+| What she gets | Cardon latex | Pale flesh, cut herself |
+| What it costs now | A favour owed to him | Blood, risk, and a trespass on her own dead |
+| What the man dies of | Poison. One funeral, nothing to find | The sickness. He dies, and then he gets up |
+| What she learns about Oren | That he has killed somebody | That he has killed somebody |
+
+- **The poison is cardon** — *Euphorbia canariensis*, caustic latex, and per `docs/PLANTS.md` the one green thing on
+  this island that goats leave **almost ungrazed**. He never names the plant. He says *Keremili ko ma molotha*, "the
+  goats don't eat that", and that single line is both the poison and the whole explanation of how a herder knows it.
+  Nothing was invented for this and no new Keilan word was needed.
+- **He will not let her think it is the kind option:** *Ta heimes ma hentonka*, "he won't die quietly."
+- **The favour is small on purpose** [S Jessie, 24 Dec: "Keeping quite or chores"]. The goats, the water, all of it —
+  or just say nothing, and he never specifies what about, which means all of it. He is not extracting anything
+  dramatic. He is quietly making her part of his days, and she will not notice what that means for weeks.
+- **The shame happens on both routes.** Ask for the poison and she still asks how he knows, still gets four or five
+  seconds of nothing, still gets *"I'm not going to tell you."* `oren_hungry_08` is one take used twice. A doorway in
+  daylight instead of a cave with blood on both of them: same information, different temperature.
+
+### Skipping the caves is a loan, not a discount [S Jessie, 24 Dec 2026]
+
+> "If you want to be lazy and skip the caves, you're gonna have a much harder time when you have to go down again,
+> combat with pale ones, you won't be as close to Oren."
+
+This is what makes the choice honest, and it is better than paying the two routes out differently. The cave sequence is
+not optional content a player misses: it is **where Lisuna learns to fight the Pale and where she and Oren become
+close**, and the late story takes her underground either way (`docs/THE-CALLING.md`: the cave gives everyone back, and
+someone who loves you has to call you home).
+
+So the player who took the poison reaches the later descent having never fought a Pale beside someone who knows how —
+no three rules, no second pair of hands, no idea which way a starving one breaks — and reaches it with a man who stayed
+a neighbour: *Ne si ma hokonka*, "I'm not carrying you", his own boundary turned on her without cruelty.
+
+**Lisuna then fights the Pale the way Mateo does, and for the same reason: she never learned.** Competence stops being
+a trait of hers and becomes something the player earns or does not. Three profiles, one enemy: Oren-taught Lisuna,
+untaught Lisuna, Mateo.
+
+**The one condition this rests on:** the later descent has to be **forced**. If a player can keep declining to go down,
+the debt never comes due and the poison route really is free. Flagged for Jessie.
+
 ### Going down is a trespass
 
 The caves hold the island's dead, and the feral Pale sheltering in them **are the ancestors** — the ones who came home
