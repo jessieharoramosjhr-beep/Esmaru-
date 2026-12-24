@@ -65,8 +65,9 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   hairstyle, like, even if I don't end up using it", "make a young version of her for the flashback" (done), "Don't stop, do all of this work at the same time."
 - **Live on `main`:** the hairstyles as a saved set (`tools/hair/styles/`, `python3 tools/hair/people.py` lists them), Ralena's white braid, young Ralena, brown skin by
   moonlight, and a supper that opens on a finished place. **Willa Reed** (24 Dec, late): old, white braid wound at the nape with her bone shawl pin. **Soren Moss** (24 Dec, late): 86, long loose white hair with a thin plait, full white beard, the deepest lines of anyone.
+  **Toma Fen** (24 Dec, late): 32, broad gentle face, tight curls, short beard, the clay cuff's hand still bare until the clothes come.
   **Ten hairstyles on Lisuna's own head** (24 Dec, late): `HAIRSET16.wear('two-braids')`, buttons in `charlab.html?lisuna`; her story hair is unchanged (`055zzz7e-hair-set.js`, tests/hair-set.cjs).
-- **Being made, side by side, not in the game yet:** models for Aulinai (pale), Oswin, Amara, Lina, Kellan, Bram, Toma, Nessa and Tobin (`tools/people/cast/`,
+- **Being made, side by side, not in the game yet:** models for Aulinai (pale), Oswin, Amara, Lina, Kellan, Bram, Nessa and Tobin (`tools/people/cast/`,
   `game/characters/people/`, `game/characters/hair/`); one cloth for everybody
   (`055zzz7c-cloth-look.js`: hide, rush, plait and how they hang) and clothes cut to each body (`055zzz7d-dress.js`); and Mateo:
   head, skin, body and arms in the same light (`055zzz7f-mateo.js`), full dark curls and a soft wool cap (`055zzz7g-cap.js`). His hair turns from gold to dark brown because his card says so

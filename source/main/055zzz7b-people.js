@@ -16,7 +16,7 @@
    ===================================================================================================================== */
 const PEOPLE16 = (() => {
   const LS = LEADSKIN16, api = { on: true, err: null, draws: 0, far: 0, last: null, sets: new Map() }, root = 'characters/people/';
-  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss']); api.own = OWN;
+  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen']); api.own = OWN;
   const low = () => (S.quality ?? 1) === 0 || HU.res < .7, state = new WeakMap();
   let mine = null, swept = 0;
   api.range = () => low() ? 10 : 22;

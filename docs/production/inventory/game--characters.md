@@ -86,6 +86,8 @@
 | [game/characters/hair/soren-moss.json](../../../game/characters/hair/soren-moss.json) | 3251 |
 | [game/characters/hair/strands-512.jpg](../../../game/characters/hair/strands-512.jpg) | 143756 |
 | [game/characters/hair/strands.jpg](../../../game/characters/hair/strands.jpg) | 540648 |
+| [game/characters/hair/toma-fen.bin](../../../game/characters/hair/toma-fen.bin) | 2343024 |
+| [game/characters/hair/toma-fen.json](../../../game/characters/hair/toma-fen.json) | 1731 |
 | [game/characters/hair/willa-reed.bin](../../../game/characters/hair/willa-reed.bin) | 2439384 |
 | [game/characters/hair/willa-reed.json](../../../game/characters/hair/willa-reed.json) | 1930 |
 | [game/characters/hands/f.jpg](../../../game/characters/hands/f.jpg) | 181601 |
@@ -171,6 +173,11 @@
 | [game/characters/people/soren-moss-skin.jpg](../../../game/characters/people/soren-moss-skin.jpg) | 91045 |
 | [game/characters/people/soren-moss.bin](../../../game/characters/people/soren-moss.bin) | 2020552 |
 | [game/characters/people/soren-moss.json](../../../game/characters/people/soren-moss.json) | 2373 |
+| [game/characters/people/toma-fen-bend.jpg](../../../game/characters/people/toma-fen-bend.jpg) | 160322 |
+| [game/characters/people/toma-fen-body.jpg](../../../game/characters/people/toma-fen-body.jpg) | 61212 |
+| [game/characters/people/toma-fen-skin.jpg](../../../game/characters/people/toma-fen-skin.jpg) | 145328 |
+| [game/characters/people/toma-fen.bin](../../../game/characters/people/toma-fen.bin) | 2026228 |
+| [game/characters/people/toma-fen.json](../../../game/characters/people/toma-fen.json) | 2402 |
 | [game/characters/people/willa-reed-bend.jpg](../../../game/characters/people/willa-reed-bend.jpg) | 219889 |
 | [game/characters/people/willa-reed-body.jpg](../../../game/characters/people/willa-reed-body.jpg) | 79065 |
 | [game/characters/people/willa-reed-skin.jpg](../../../game/characters/people/willa-reed-skin.jpg) | 73777 |

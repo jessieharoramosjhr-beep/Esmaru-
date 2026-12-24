@@ -35,7 +35,7 @@ docs/ENCOUNTER-MOTION.md,docs,4050,c22808474c83910916f1566cce4978c51ed356cc
 docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-BODY.md,docs,7370,bef9ea0098f7c1029e0392c371d920979bcdd12c
 docs/FIRST-ENCOUNTER.md,docs,17170,60e1f143a3900ba18987d8589819c5d8cee9f758
-docs/HANDOFF-LIVE.md,docs,119516,916508686215ee887ac9ae3ad86274ed29628f86
+docs/HANDOFF-LIVE.md,docs,119646,f51916045f127d0b4c4b4a00d77ff94567f44b55
 docs/HANDS.md,docs,4701,09fbd7bcf3f9cbb74152b0da741c5d5c6dab171c
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
@@ -85,14 +85,14 @@ docs/WORN-PATHS.md,docs,11643,4477636c4e409282ca0eadf136ff04bd6e8f7e9a
 docs/WOUNDS.md,docs,13862,4f143acfbf96a2a635fe54a0caf4838dde0c02af
 docs/animals/WILD-ARRIVALS-RESEARCH.md,docs/animals,29108,2f5032f068809d72012b98c3bdb558e0a2ae7f38
 docs/briefs/.gitattributes,docs/briefs,28,61e72f926a14785d5fb34b4092624434cf273f3f
-docs/briefs/Esmaru-v1.10-Development-Notes.pdf,docs/briefs,2662500,f199808fd56507ea3b27f9dde35a68969914ebf7
+docs/briefs/Esmaru-v1.10-Development-Notes.pdf,docs/briefs,2727195,5c108686bc8a2d0a794f7dacef1587b7f847c28a
 docs/briefs/Esmaru-v1.10-Game-Bible.docx,docs/briefs,5097181,ff6f04b284bbe649b1f9358161f81b678744af25
 docs/briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf,docs/briefs,1940146,2ec9f88996980dccc38b6e09cab80b8a1274cf8e
 docs/briefs/Esmaru-v1.10-Language-Brief.pdf,docs/briefs,1839094,7be83861eab9a4987c897af65106b585a9f453c4
 docs/briefs/Esmaru-v1.10-Mainland-Peoples-Brief.pdf,docs/briefs,1225797,cef6500e775492428a13fa4869310545c08fb4fe
 docs/briefs/Esmaru-v1.10-Music-Brief.pdf,docs/briefs,1662069,01aca8a19c0cffb817c5ab3a9144fda208d91316
 docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf,docs/briefs,50386515,4e4fafcbad37a1ed59fb0f7dad086c68fc7eec34
-docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx,docs/briefs,8927995,6168804cdaa2b1f2c6d859653b77f0a3169872f0
+docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx,docs/briefs,9053169,55a426c608bcffa0796a3a4d784869461485c21d
 docs/briefs/PLAYTEST-LOG.md,docs/briefs,9481,7c0e47181be96a35816356269ed3eab0b3f65692
 docs/briefs/README.txt,docs/briefs,13098,61983c9c7ca259b866c78aacd7094aa446a6a192
 docs/concepts/keilan/fifteen-sheet.png,docs/concepts,3153702,86a85186472d07bd67257bfd4a91c5a4c1123843
@@ -161,9 +161,9 @@ docs/production/world.md,docs/production,3114,1615243a3895557c36ecaf73c53e7ce6ab
 docs/reference/Esmaru-Canary-Islands-Plant-Reference.pdf,docs/reference,141718,00c685dafc5a857a66edb9f830b60feb2a3b2547
 docs/reference/trade-ui-codex.png,docs/reference,3729248,e8e9e20883feb66b184d761295cca954d9f0b713
 docs/research/CLOTH-MATERIALS.md,docs/research,5525,2c5a9b0464899fb28636a1ea8a3e69f107bd371a
-docs/research/HAIR-LOOK.md,docs/research,8150,81622f6294bf00fe87650f417216e04e98059f67
+docs/research/HAIR-LOOK.md,docs/research,8156,75b624eb278cc9172638bdaa3101af55d44008ea
 docs/research/HAIR-MOTION.md,docs/research,7283,1d24a52bc8df2311f0602ab9e3fc1708ce6e829b
-docs/research/PEOPLE-LOOK.md,docs/research,11647,c83054b603537cedd04e379fcd4fe187ff5e433a
+docs/research/PEOPLE-LOOK.md,docs/research,12047,7a67acd4dbdf5a7db646ff368a5e1dbb612423c0
 docs/research/captivity-and-survival.md,docs/research,14144,9479b374089ab19e7007bb6e8c89ece89d4df44a
 docs/research/peoples-appearance.md,docs/research,11018,87704511ed14adeadfbc8615624d71623095983f
 docs/research/two-sisters.md,docs/research,17855,4a0ef4e364465fd76b41c4a02f0d02ca460970bd
@@ -804,6 +804,8 @@ game/characters/hair/soren-moss.bin,game/characters,2547024,a9fcba7175d6c854996a
 game/characters/hair/soren-moss.json,game/characters,3251,706f181df01665e1290fa15e15f1e03377236eb4
 game/characters/hair/strands-512.jpg,game/characters,143756,4b9f67052d13b605a8571e78d7376d162cc90c61
 game/characters/hair/strands.jpg,game/characters,540648,2a86487d55180f2606399451e599dfabe7da471a
+game/characters/hair/toma-fen.bin,game/characters,2343024,c7408847868f2ac9839dacc6f6164d3c6826b80f
+game/characters/hair/toma-fen.json,game/characters,1731,603e322e583ae47796ab8ea88bb6f30780a2d8c9
 game/characters/hair/willa-reed.bin,game/characters,2439384,dbb3918d7ae5f172c7222e4adfff7ca7d73cb700
 game/characters/hair/willa-reed.json,game/characters,1930,754bfdb070af4e0593ad4605f17fd55802e5764d
 game/characters/hands/f.jpg,game/characters,181601,a4e7872d7280f5a333510ca2af6119daaefb3fc6
@@ -889,6 +891,11 @@ game/characters/people/soren-moss-body.jpg,game/characters,58773,aafc187d7be634e
 game/characters/people/soren-moss-skin.jpg,game/characters,91045,3fd6335c7f1c318e6b0111926b3996bdd8be43b4
 game/characters/people/soren-moss.bin,game/characters,2020552,64be4ad42e5494f8c06566895831d65a5be5167a
 game/characters/people/soren-moss.json,game/characters,2373,be623d78da19a6a112097497e6ff94fd0d053ea9
+game/characters/people/toma-fen-bend.jpg,game/characters,160322,01580f6b1bda3d834d2ee38b9c96228569ddeb95
+game/characters/people/toma-fen-body.jpg,game/characters,61212,e7fb6fb0803ea139ceab1d0026e261c6c7239670
+game/characters/people/toma-fen-skin.jpg,game/characters,145328,1d3d0b77e105b67cde7d9ae7b845bde4ba65d8a8
+game/characters/people/toma-fen.bin,game/characters,2026228,04acdc31a0d9b5343f3cd0c41e7e3fcf9341430d
+game/characters/people/toma-fen.json,game/characters,2402,87fc02f0dab82303dd69cb23255a3fad5245d609
 game/characters/people/willa-reed-bend.jpg,game/characters,219889,9a56ab440b73e772d9a8a870ab87fb00c1484f3d
 game/characters/people/willa-reed-body.jpg,game/characters,79065,57c91606e43f202561f87cf2b5f8d008960e602b
 game/characters/people/willa-reed-skin.jpg,game/characters,73777,00e17e4502f02645383151e4eb82c81f81406145
@@ -912,7 +919,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,11962472,2ae48c6ac4fed1462492f99b67766997f7b9d07f
+game/hollow-hearth.js,game,11962494,e04249ff2b4f388f8f832f89fa7bc5315731b2c8
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1354,7 +1361,7 @@ qa/pale-bite/5-taken.png,qa,1493045,369c1c52c2f5a38c0b006d3325f21c5c419a17e2
 qa/pale-bite/6-the-choice.png,qa,943228,523758dd5130aa9eeef3ce6aa7f16a6fdc0fe301
 qa/pale-bodies/1-feral-speaking-whole.png,qa,1394741,d2fcc31c45f578d929e4af258b9fa5f16c569da9
 qa/pale-bodies/2-after-nights.png,qa,1362214,f5d66eabe98c052ce3cba680cc325c21883e4b85
-qa/people-look/lab.jpg,qa,544755,7e06d7d44400702db05995c5c84690a09c1218f3
+qa/people-look/lab.jpg,qa,625439,b70794a12c99d0fac9f8e1eeb11f554cb821d457
 qa/people-look/lisuna-hairstyles.jpg,qa,164427,46bea2af3e1d567e929c01c17a7c58b6f04c9307
 qa/people-look/ralena-braid.jpg,qa,73064,374697268a1c3a13aa190dd0c6111337cf288630
 qa/people-look/ralena-young.jpg,qa,168405,ad684841b963ebf4e2e3df4e0745104bb227646c
@@ -1363,6 +1370,7 @@ qa/people-look/supper-0.jpg,qa,128428,6a5a2dbff3e4d87196e272ef434eff710e9ef423
 qa/people-look/supper-1.jpg,qa,129673,5cb6d626ef0e2e27a4076234f598e12e78650859
 qa/people-look/supper-2.jpg,qa,136462,6dde272440406b702a547e34feddfa3475a8dfc4
 qa/people-look/supper-3.jpg,qa,124025,7b4037bbc9edf0516165b7b876ab4abefd3635a4
+qa/people-look/toma.jpg,qa,127016,c62b0e2ae1b39912450b7561d881102c057453c0
 qa/people-look/willa.jpg,qa,176142,58cf97870d332e00b5a354c12348431676cfb554
 qa/plants/berry-bush.jpg,qa,301909,ac249b907f4ab6865fb159f307dba0daea67e9d7
 qa/plants/black-beach.jpg,qa,196010,ea7c97efa04aff9a2eeedb3991e8f39edb4184b5
@@ -1720,10 +1728,10 @@ source/main/055zzz5-lisuna-shore.js,source/main,15867,f51dfcb5c9769e4e5e5cb4f154
 source/main/055zzz6-lisuna-night.js,source/main,30665,a94cf0eda5ca5a969d0659f18e64fc0fba43c2a1
 source/main/055zzz6z-hair-strands.js,source/main,19907,fb52afd230ee4958a1202930735f37ad203bb0a1
 source/main/055zzz6za-strand-hair.js,source/main,17016,8fa5d4da5c0e624398f5124a64dd8e8739155e81
-source/main/055zzz6zb-people-hair.js,source/main,7819,132665db95de487236444691f9454232e74cfd9e
+source/main/055zzz6zb-people-hair.js,source/main,7831,f58b11083052874a57a2e385ea57210834639a61
 source/main/055zzz7-lisuna-body.js,source/main,24999,129e505c4f691e6a185c090a086e53469f86c9cf
 source/main/055zzz7a-lead-skin.js,source/main,23940,b94bf0b05d126ab32b6adfbd07b432bf065422f1
-source/main/055zzz7b-people.js,source/main,18382,e4edef7dc4694e3213eeb2ce1197656dd0e90ca6
+source/main/055zzz7b-people.js,source/main,18394,a59991f831faa1eee6984d27d745d41b26be7c44
 source/main/055zzz7e-hair-set.js,source/main,9796,e25ce8ecd020818706f348c8005535fe32ce8057
 source/main/055zzz8-lisuna-home.js,source/main,6151,c106f7853a70f55d7a4944ec25240c07ecc6df88
 source/main/055zzz9-lisuna-voice.js,source/main,8270,1e65faf453f1fa0551379adecc56ed36ee3833e1
@@ -1929,7 +1937,7 @@ tests/pale-household.cjs,tests,1010,18bb2cc7b05ec6da7040f3d4a28b1dd5f08ada76
 tests/pale-performance.cjs,tests,27164,1039024da55289783cec874381cd9701157da353
 tests/pale-voice.cjs,tests,16575,83dd63feee1056a5865f6bbf0f65292f0809e139
 tests/paths-check.cjs,tests,10227,d80faef1816b91003601bb21fbc451332df2eeff
-tests/people-look.cjs,tests,13138,babc894cb0f7975642deb79f7ba5ad7df9e60376
+tests/people-look.cjs,tests,13149,aac5d4f02c0168936fd0d47fa2787a7dff84cbe4
 tests/pet-rigs.cjs,tests,1326,a78dd36e92ea42367ff9a9b5d3cfdaaf204c20e9
 tests/plant-life.cjs,tests,7467,2f2871aa8a0d9ed8e863ddefd9f8f27aa0e77390
 tests/plant-voice.cjs,tests,2618,0206720a8752a160c5d81287a4e2803514b83db6
@@ -2033,6 +2041,7 @@ tools/briefs/update-2026-12-24-ralena-braid.json,tools/briefs,2213,8f2697d10b456
 tools/briefs/update-2026-12-24-soren.json,tools/briefs,1605,39e29b8c0ce8f18833a36ede1b083d8af71e7673
 tools/briefs/update-2026-12-24-story-start.json,tools/briefs,2080,97b20aa7b3006af5530559f142792903ce144c8b
 tools/briefs/update-2026-12-24-the-caves.json,tools/briefs,3904,7190b8ad534ca6a40c02852e0782601842d67d05
+tools/briefs/update-2026-12-24-toma.json,tools/briefs,1486,4b69ec8776d881d5d8ad6cadebd16641ba62b4b9
 tools/briefs/update-2026-12-24-willa.json,tools/briefs,2361,87fc84e5163747b2f90b04bf351420f91011a9b4
 tools/briefs/update-2026-12-24a.json,tools/briefs,3197,4109601b576648593c694c4d5ed8663cba11b0ce
 tools/briefs/update-2026-12-24b.json,tools/briefs,3491,7e33e5362ca398de93876b7bf55e6a156a63322f
@@ -2509,6 +2518,7 @@ tools/people/cast/mira-vale.py,tools/people,2504,0ce1a33090ed027960a66afdbf05480
 tools/people/cast/oren-clay.py,tools/people,1800,bad49dc8ba6fca39a796ab2c3289a29129c09b6c
 tools/people/cast/ralena-young.py,tools/people,2181,a87233dac94839c0f582b896b2be5c41e714c981
 tools/people/cast/soren-moss.py,tools/people,6881,dce0f4ffa158187ec4895878100f45236212717e
+tools/people/cast/toma-fen.py,tools/people,9118,5771a3c948a389863622b957b41cfff3b08be022
 tools/people/cast/willa-reed.py,tools/people,5451,4a0b0cae9244980d08a9f9205ee9bb7608cde66c
 tools/people/dump.cjs,tools/people,5998,09cdbd6e2bc12f8168b9ccaac79b0c708d2ec823
 tools/people/faces.py,tools/people,3230,8392f76808dab4089805096225d3190011d50cc0

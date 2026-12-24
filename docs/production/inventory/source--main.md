@@ -190,10 +190,10 @@
 | [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 30665 |
 | [source/main/055zzz6z-hair-strands.js](../../../source/main/055zzz6z-hair-strands.js) | 19907 |
 | [source/main/055zzz6za-strand-hair.js](../../../source/main/055zzz6za-strand-hair.js) | 17016 |
-| [source/main/055zzz6zb-people-hair.js](../../../source/main/055zzz6zb-people-hair.js) | 7819 |
+| [source/main/055zzz6zb-people-hair.js](../../../source/main/055zzz6zb-people-hair.js) | 7831 |
 | [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 24999 |
 | [source/main/055zzz7a-lead-skin.js](../../../source/main/055zzz7a-lead-skin.js) | 23940 |
-| [source/main/055zzz7b-people.js](../../../source/main/055zzz7b-people.js) | 18382 |
+| [source/main/055zzz7b-people.js](../../../source/main/055zzz7b-people.js) | 18394 |
 | [source/main/055zzz7e-hair-set.js](../../../source/main/055zzz7e-hair-set.js) | 9796 |
 | [source/main/055zzz8-lisuna-home.js](../../../source/main/055zzz8-lisuna-home.js) | 6151 |
 | [source/main/055zzz9-lisuna-voice.js](../../../source/main/055zzz9-lisuna-voice.js) | 8270 |

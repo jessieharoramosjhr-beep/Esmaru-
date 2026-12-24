@@ -15,6 +15,7 @@
 | [tools/people/cast/oren-clay.py](../../../tools/people/cast/oren-clay.py) | 1800 |
 | [tools/people/cast/ralena-young.py](../../../tools/people/cast/ralena-young.py) | 2181 |
 | [tools/people/cast/soren-moss.py](../../../tools/people/cast/soren-moss.py) | 6881 |
+| [tools/people/cast/toma-fen.py](../../../tools/people/cast/toma-fen.py) | 9118 |
 | [tools/people/cast/willa-reed.py](../../../tools/people/cast/willa-reed.py) | 5451 |
 | [tools/people/dump.cjs](../../../tools/people/dump.cjs) | 5998 |
 | [tools/people/faces.py](../../../tools/people/faces.py) | 3230 |

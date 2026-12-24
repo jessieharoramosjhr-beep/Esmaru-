@@ -13,7 +13,7 @@
 const PEOPLEHAIR16 = (() => {
   const S16 = STRAND16, api = { on: true, err: null, draws: 0, bare: 0, last: null }, FAR = 42;
   /* everyone with a head of hair of their own */
-  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss']);
+  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen']);
   const slugs = new Map(), state = new WeakMap(), wear = new Map();
   /* the name a person goes by in the cast: 'mira-vale' for Ralena. Looked up once a person */
   function slug(dn) {
