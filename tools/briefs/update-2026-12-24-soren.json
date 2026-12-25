@@ -1,0 +1,46 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   SOREN MOSS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Soren Moss, with a face of their own",
+   "sections": [
+    [
+     "Who they are",
+     "Eighty-six, a veesatan and the council's voice on land. \"Tall even stooped, long white hair, deeply lined face, a bell rope over one shoulder.\"",
+     "qa/people-look/soren.jpg"
+    ],
+    [
+     "Their face",
+     "A long head gone narrow with age, hollow temples and cheeks under high bones, grey eyes set close and deep, a long thin nose whose tip has come down, the deepest lines of anyone. Brown skin."
+    ],
+    [
+     "Their hair",
+     "White, left loose, a thin plait in it, and the full white beard of Jessie's sheet. The style is saved as \"loose-long\"."
+    ],
+    [
+     "Still to come",
+     "The new clothes and the bell rope. Small gaps between locks at the back of the head, seen only from close by."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Soren's model",
+   "sections": [
+    [
+     "Files",
+     "tools/people/cast/soren-moss.py, hair tools/hair/styles/loose-long.py. In the game: soren-moss in OWN in 055zzz6zb and 055zzz7b."
+    ],
+    [
+     "Limit",
+     "The near hair must stay under 65,536 points; Soren's has 61,982."
+    ],
+    [
+     "Test",
+     "tests/people-look.cjs lab: seven people, all passed."
+    ]
+   ]
+  }
+ }
+}

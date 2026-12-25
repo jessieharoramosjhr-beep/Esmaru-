@@ -49,6 +49,8 @@ const STRAND16 = (() => {
     }).catch(x => { e.state = -1; api.err = name + ': ' + (x && x.message || x); return e; });
     return e;
   }
+  /* give a head of hair back (PEOPLE16, when its person makes way for someone nearer) */
+  function drop(name) { const e = sets.get(name); if (!e || e.state !== 1) return; for (const k of ['near', 'far']) if (e[k]) { gl.deleteBuffer(e[k].vb); gl.deleteBuffer(e[k].ib); } e.state = 0; e.near = e.far = e.model = null; sets.delete(name); }
   function modelOf(e, origins) { if (!e.model && e.J.guides && typeof HAIR16 !== 'undefined') { const g = e.J.guides; e.model = HAIR16.model({ G: g.G, N: g.N, rest: new Float32Array(g.rest), origins, coll: e.J.coll || [], hold: g.hold || 1, nb: g.nb && new Uint8Array(g.nb), floor: false }); } return e.model; }
 
   /* ---------- light on fibres ---------- */
@@ -138,5 +140,5 @@ gl_FragColor=vec4(post(lsOut(o*vec3(1.10,.955,.90)),vD),(uPass>.5?co/uCut:1.)*uA
     gl.bindTexture(gl.TEXTURE_2D, prev); gl.activeTexture(unit); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); if (cull) gl.enable(gl.CULL_FACE);
     api.last = e.info || (e.info = { name: e.name, verts: e.near.n, tris: e.near.ni / 3, far: e.far ? e.far.n : 0 }); return true;
   }
-  Object.assign(api, { set, draw, picture, sets, on, modelOf, pictured: () => !!(tex && tex.t), takes: () => false }); if (typeof window !== 'undefined') window.STRAND16 = api; return api;
+  Object.assign(api, { set, drop, draw, picture, sets, on, modelOf, pictured: () => !!(tex && tex.t), takes: () => false }); if (typeof window !== 'undefined') window.STRAND16 = api; return api;
 })();

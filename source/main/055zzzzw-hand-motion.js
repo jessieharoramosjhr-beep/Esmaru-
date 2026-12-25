@@ -51,6 +51,7 @@ const HANDMOTION16 = (() => {
       /* a talking hand keeps its gestures where the pose leaves it loose */
       const free = o.talk && !e.shake; if (!o.handL16 && !(free && e.l === 'limp')) o.handL16 = l && !HOLDS[e.l] ? 'grip' : e.l; if (!o.handR16 && !(free && e.r === 'limp')) o.handR16 = r && !HOLDS[e.r] ? 'grip' : e.r;
       if (e.w && !o.wrist16 && !o.paleCaptureWrists) o.wrist16 = e.w;
+      if (e.turn) { o._ly = e.turn[0]; o._ry = e.turn[1]; }   // the upper arms turned in their shoulders: elbows out to the side
       if (e.roll) o.roll16 = e.roll;   // the forearms turned over (023): palms to the rock, or down on the water
       if (e.clip) { o.take16 = e.clip; o.takeW16 = e.amp; }
       if (e.shake) o.shiver16 = Math.max(o.shiver16 || 0, e.shake);

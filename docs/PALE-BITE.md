@@ -204,7 +204,7 @@ Jessie: **[J]** "if it's put in water or food it's flesh so". A course can now s
 jug, a pot or a cooked portion — and when it does it is **the same sickness, not a second one**: the same incubation and
 symptoms, the same fever shown the same way, and the same roll of about nineteen in twenty at the end. The only change in
 this module is one line in the fever scan, which used to look only for `route === 'bite'` and now reads `'flesh'` too.
-The dosing itself lives in `DOSE16` (`source/main/055zzzzz9-dosed-food.js`), the design in
+The dosing itself lives in `DOSE16` (`source/main/055zzzzzp-dosed-food.js`), the design in
 `docs/plans/LISUNA-POISON.md`, and the cooking rule in `docs/COOKING.md`.
 
 **It is faster than a bite** [S Jessie, 24 Dec: "yes ingestion is faster than a bite"]. A bite leaves a trace in a

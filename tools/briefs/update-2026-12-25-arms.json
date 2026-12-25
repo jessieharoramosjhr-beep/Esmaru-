@@ -1,0 +1,67 @@
+{
+ "label": "E S M A R U   /   25 DECEMBER 2026   •   LISUNA'S ARMS, AND THE CLIMB",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Arms that bend and turn like arms",
+   "sections": [
+    [
+     "Jessie, 24 Dec 2026",
+     "\"The arms looks disgusting in the shot of them climbing omg.\"",
+     "qa/landing-ways/climb-1-hands.png"
+    ],
+    [
+     "What was wrong",
+     "Her elbow turned on the skin instead of in the middle of the arm, so bending pushed out a pad. And when her palm turned over, the forearm was squeezed thin like a wrung cloth."
+    ],
+    [
+     "Now",
+     "The elbow turns where a real one does. The forearm keeps its width from elbow to wrist. When she reaches up a rock, her shoulders turn too and her elbows stand a little out."
+    ],
+    [
+     "The hands",
+     "After Jessie's own photographs: fingers apart and hooked, thumb out to the side, hand bent back at the wrist, the arm coming in slanted from the corner, thick at the elbow and narrow at the wrist."
+    ],
+    [
+     "For everyone",
+     "The forearm fix holds for every person with a new model. Look at bent and turned arms up close before calling any person finished."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Climbing: her hands on the rock",
+   "sections": [
+    [
+     "What you see",
+     "Climbing a rock face in first person, you see both her hands on it, palms to the rock, one reaching past the other. Before, they were below the picture."
+    ],
+    [
+     "Controls",
+     "The same: left stick climbs, B or C lets go."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Elbows, forearms, the climb",
+   "sections": [
+    [
+     "Elbow",
+     "characters/lisuna/lead.json: origins 4, 6, 18, 20. The tool keeps it as ELBOW_Z."
+    ],
+    [
+     "Forearm",
+     "055zzz7a, vertex shader: points between bones 4 and 18 (6 and 20) go back to their own distance from the arm's middle."
+    ],
+    [
+     "Pose",
+     "HANDMOTION16.table takes turn (upper arms) beside roll (forearms). New hand shape reach (055v). The climb's lens: EYE .6 in 055zzzzz4."
+    ],
+    [
+     "Tests",
+     "landing-ways, landing-crawl, lisuna-body, hands."
+    ]
+   ]
+  }
+ }
+}

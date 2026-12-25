@@ -16,6 +16,8 @@ V = {'a': 'ah', 'e': 'eh', 'i': 'ee', 'o': 'oh', 'u': 'oo'}
 ACC = dict(zip('áéíóú', 'aeiou'))
 FALL = {'ai': 'eye', 'ei': 'ay', 'oi': 'oy', 'au': 'ow'}
 WEAK = set('el la los las lo le les de del al a y e o u que me te se nos os en un una con por para si mi tu su mis tus sus no ni pues es ya'.split())
+# Names the Spanish spelling rules get wrong. Arkaitz is Basque: tz is ts, and ai with a consonant after it read as "KYETTH".
+NAMES = {'arkaitz': 'ahr-KITES'}
 ONSET = {a + b for a in 'pbkgf' for b in 'rl'} | {'tr', 'dr'}
 
 
@@ -81,7 +83,9 @@ def spell(s):
 
 
 def word(w):
-    low = w.lower(); syl = syllables(low)
+    low = w.lower()
+    if low in NAMES: return NAMES[low]
+    syl = syllables(low)
     if not syl: return w
     if not any(s['st'] for s in syl) and low not in WEAK:
         if len(syl) == 1: pass

@@ -11,12 +11,12 @@
    are); why they look the way they do: docs/research/PEOPLE-LOOK.md. Who has one: OWN below.
    What drives them: the same bones as before, so every pose, job, sickness and death plays on them; the same mood, talk,
    blink and gaze (LEADSKIN16.read). Someone long dead goes back to the old body, which knows how to decay (ROT16).
-   Frame rules: drawn within 22 m (10 m on phones); past 1.7 m a lighter list of triangles over the same points; loaded once,
-   freed when nobody has seen them for two minutes; a draw allocates nothing.
+   Frame rules: drawn within 22 m (10 m on phones); past 1.7 m a lighter list of triangles over the same points; loaded before they
+   are near enough to be drawn, fourteen at a time at most (seven on phones), the farthest making way; a draw allocates nothing.
    ===================================================================================================================== */
 const PEOPLE16 = (() => {
   const LS = LEADSKIN16, api = { on: true, err: null, draws: 0, far: 0, last: null, sets: new Map() }, root = 'characters/people/';
-  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed']); api.own = OWN;
+  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen']); api.own = OWN;
   const low = () => (S.quality ?? 1) === 0 || HU.res < .7, state = new WeakMap();
   let mine = null, swept = 0;
   api.range = () => low() ? 10 : 22;
@@ -33,7 +33,7 @@ const PEOPLE16 = (() => {
   function buffer(target, bytes) { const at = target === gl.ARRAY_BUFFER ? gl.ARRAY_BUFFER_BINDING : gl.ELEMENT_ARRAY_BUFFER_BINDING, old = gl.getParameter(at), b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, bytes, gl.STATIC_DRAW); gl.bindBuffer(target, old); return b; }
   function get(name) {
     let e = api.sets.get(name); if (e && e.state) return e;
-    if (!e) { e = { name, state: 0, J: null, used: 0, gpu: [], tex: [], hands: null, face: null, O: null }; api.sets.set(name, e); }
+    if (!e) { e = { name, state: 0, J: null, used: 0, d: 1e9, drawn: -1e9, at: 1e9, gpu: [], tex: [], hands: null, face: null, O: null }; api.sets.set(name, e); }
     e.state = 2; e.used = performance.now();
     e.wait = (async () => {
       const V = gl.ARRAY_BUFFER, E = gl.ELEMENT_ARRAY_BUFFER, ask = async u => { const r = await fetch(root + u); if (!r.ok) throw Error(u + ' ' + r.status); return r; };
@@ -50,9 +50,30 @@ const PEOPLE16 = (() => {
   }
   function free(e) {
     for (const b of e.gpu) gl.deleteBuffer(b); for (const t of e.tex) if (t) gl.deleteTexture(t); if (e.hands) for (const l of e.hands.lod) { gl.deleteBuffer(l.vb); gl.deleteBuffer(l.ib); }
-    e.gpu.length = e.tex.length = 0; e.hands = null; e.face = null; e.state = 0;
+    e.gpu.length = e.tex.length = 0; e.hands = null; e.face = null; e.state = 0; e.keep = false; if (typeof STRAND16 !== 'undefined' && STRAND16.drop) STRAND16.drop(e.name);
   }
   api.get = get; api.free = free;
+  /* ---------- who is near ----------
+     Each of them is 4 MB of model and 8 to 16 MB of pictures on the graphics chip, so they are not all kept. Three times a second, and at once
+     after a cut, everyone within 46 metres (26 on a phone) who has a model of their own is looked for, in view or not, and the nearest one
+     still missing is sent for: they are there before they are near enough to be drawn with it. When the room is full the farthest makes
+     way, never someone nearer than the newcomer, and never her family while they sit at supper. */
+  const room = () => low() ? 7 : 14, reach = () => low() ? 26 : 46; let looked = 0, eyeX = 1e9, eyeZ = 0, want = null, wantD = 0, busy = 0, kept = 0, table = false;
+  const wear = n => { if (typeof STRAND16 !== 'undefined' && STRAND16.on()) STRAND16.set(n); };
+  function space(d) { let n = 0, out = null; for (const e of api.sets.values()) if (e.state > 0) { n++; if (e.state === 1 && !e.keep && (!out || e.d > out.d)) out = e; } if (n < room()) return true; if (!out || out.d < d + 5) return false; free(out); return n <= room(); }
+  function weigh(dn, x, z, dead) {
+    const d = dn ? Math.hypot(x - camEx, z - camEz) : 1e9; if (d > reach()) return; const f = PEOPLEHAIR16.fileOf(dn); if (!f || !OWN.has(f)) return; const e = api.sets.get(f);
+    if (e && e.state) { if (d < e.d) e.d = d; if (e.state === 1) e.used = performance.now(); } else if (!dead && d < wantD) { want = f; wantD = d; }
+  }
+  function release() { kept = 0; for (const e of api.sets.values()) e.keep = false; }
+  api.near = function () {
+    const now = performance.now(); want = null; wantD = 1e9; busy = 0; for (const e of api.sets.values()) { e.d = now - e.drawn < 700 ? e.at : 1e9; if (e.state === 2) busy++; }   /* whoever was drawn a moment ago counts, listed below or not */
+    if (typeof ents !== 'undefined') for (const e of ents) if (e && e.type === 'villager' && e.v) weigh(e.v.dna, e.x, e.z, e.dead);
+    if (typeof C117 !== 'undefined' && C117.cast) for (const a of C117.cast) weigh(a.dna, a.x, a.z);
+    if (want && !busy && !coming && space(wantD)) { get(want); wear(want); }
+    if (kept) { const t = !!document.getElementById('table16'); if (table && !t || !t && now - kept > 60000) release(); table = t; }
+  };
+
   /* ---------- her first days: everyone is there from the first frame ----------
      They start to load, one after another, when the opening film starts (or the night she left off in is picked up again), and stay
      for as long as her act lasts. If they are still on their way when a scene opens, it stays dark a moment longer: nobody is
@@ -63,29 +84,39 @@ const PEOPLE16 = (() => {
   api.cast = CAST; api.ready = () => !wanted() || CAST.every(here);
   api.preload = function () {
     if (!wanted() || coming || [...CAST, ...LATER].every(n => here(n) && api.sets.get(n).keep)) return coming || Promise.resolve();
-    return coming = (async () => { for (const n of [...CAST, ...LATER]) { const e = get(n); e.keep = true; if (typeof STRAND16 !== 'undefined' && STRAND16.on()) STRAND16.set(n); await e.wait; await frame(); } })().catch(x => { api.err = String(x && x.message || x); }).then(() => { coming = null; });
+    return coming = (async () => { for (const n of [...CAST, ...LATER]) { const e = get(n); e.keep = true; kept = performance.now(); wear(n); await e.wait; await frame(); } })().catch(x => { api.err = String(x && x.message || x); }).then(() => { coming = null; });
   };
+  /* And the place itself. When a scene opens, the ground round it is still being put together, nearest piece first, a few thousandths of a
+     second a picture: raw blocks showed in the house walls, and at supper a crate stood where Ralena sits. So the first pictures are drawn
+     behind the dark, where a pause for building is not seen, and it lifts once nothing within 44 metres is waiting: after three pictures,
+     or 2.6 seconds on a slow machine. Her family may already be talking: voices in the dark, then the table. */
+  let painted = 0;
+  const raw = () => { let n = 0; for (const i of dirtyChunks) { const c = chunks[i]; if (c && Math.hypot((c.cx + .5) * CH - camEx, (c.cz + .5) * CH - camEz) < 44) n++; } return n; };
   function hold(chapter, root) {
-    const go = chapter.frame, dark = document.createElement('div'), until = performance.now() + 9000; dark.id = 'arriving16'; dark.style.cssText = 'position:absolute;inset:0;z-index:4;background:#050403;pointer-events:none;transition:opacity .9s'; root.appendChild(dark); api.held = 0;
-    chapter.frame = function () { if (!api.ready() && performance.now() < until) { api.held++; return; } chapter.frame = go; dark.style.opacity = 0; setTimeout(() => dark.remove(), 1000); return go.apply(this, arguments); }; return chapter;
+    const go = chapter.frame, dark = document.createElement('div'), until = performance.now() + 9000; let from = -1, late = 0; dark.id = 'arriving16'; dark.style.cssText = 'position:absolute;inset:0;z-index:4;background:#050403;pointer-events:none;transition:opacity .9s'; root.appendChild(dark); api.held = 0;
+    chapter.frame = function () { const now = performance.now(); if (!api.ready() && now < until) { api.held++; return; } if (from < 0) { from = painted; late = now + 2600; }
+      const n = painted - from; while (n && raw() && performance.now() - now < 2500) if (!processDirty(1)) break;
+      if ((n >= 3 || n && now > late) && !raw() || now > late + 6000) { api.first = { pictures: n, raw: raw() }; chapter.frame = go; dark.style.opacity = 0; setTimeout(() => dark.remove(), 1000); }
+      return go.apply(this, arguments); }; return chapter;
   }
   if (typeof HH !== 'undefined' && HH.firstNight && HH.firstNight.play) {
     const stage0 = HH.firstNight.stage, play0 = HH.firstNight.play;
     HH.firstNight.stage = function () { api.preload(); return stage0.apply(this, arguments); };
     HH.firstNight.play = function (root, next) {
-      api.preload(); const c = play0.call(this, root, function () { for (const e of api.sets.values()) e.keep = false; return next.apply(this, arguments); });
-      return c && c.frame && !api.ready() ? hold(c, root) : c;
+      api.preload(); const c = play0.call(this, root, function () { release(); return next.apply(this, arguments); });
+      return c && c.frame ? hold(c, root) : c;
     };
   }
   HH.on('render:before', function () {
-    const now = performance.now(); if (now - swept < 9000) return; swept = now;
-    for (const e of api.sets.values()) if (e.state === 1 && !e.keep && now - e.used > 120000) free(e);
+    painted++; const now = performance.now(), cut = Math.abs(camEx - eyeX) + Math.abs(camEz - eyeZ) > 14; eyeX = camEx; eyeZ = camEz;
+    if ((cut || now - looked > 340) && wanted()) { looked = now; try { api.near(); } catch (x) { api.err = String(x && x.message || x); } }
+    if (now - swept < 9000) return; swept = now; for (const e of api.sets.values()) if (e.state === 1 && !e.keep && now - e.used > 300000) free(e);
   }, { id: 'render@people16', owner: 'claudeB', order: 7, stage: 'render#light116' });
   /* PEOPLEHAIR16 (055zzz6zb) asks before each person is drawn: undefined, they have no model; null, not this time; or the model.
      Skin, face and hair change together or not at all */
   api.take = function (dn, name, dist, opts) {
     mine = null; if (!OWN.has(name)) return undefined; if (!api.on || S.people16 === false || dist > api.range() * 1.8) return null;
-    const e = get(name); e.used = performance.now(); if (e.state !== 1 || dist > api.range()) return null;
+    let e = api.sets.get(name); if (!e || !e.state) { if (!space(dist)) return null; e = get(name); } e.used = e.drawn = performance.now(); e.at = dist; if (dist < e.d) e.d = dist; if (e.state !== 1 || dist > api.range()) return null;
     if (opts && opts.corpse63 && HU.prog && HU.prog._rot16) return null;
     return mine = e;
   };

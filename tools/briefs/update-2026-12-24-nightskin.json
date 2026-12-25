@@ -1,0 +1,41 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   SKIN BY NIGHT, AND CLOTH ON SKIN",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Clothes touch the skin, and brown skin stays brown by night",
+   "sections": [
+    [
+     "Clothes touch the skin",
+     "Jessie, 24 Dec 2026: \"Make sure clothing looks like it fits right now it looks like it's floating closely around their bodies instead of interacting with the skin the way real fabric would.\""
+    ],
+    [
+     "What that means",
+     "Cloth rests on shoulders, breast, hips and thighs and hangs slack between them. Neck, armhole, band, cuff and waist end on the skin. Sash, belt and straps press into soft places. There is a warm shadow where cloth meets skin. It creases where the body bends and lies on the thighs when they kneel or sit. The full list is in docs/CLOTHING.md."
+    ],
+    [
+     "State",
+     "The clothes in the game today do not meet this yet. The new ones are being fitted to it now."
+    ],
+    [
+     "Brown by night",
+     "None of the living Keilan may look white, by moonlight either. The night colours used to turn Lisuna's arms grey-pink and her face blue. Now brown skin stays brown under the moon. Aulinai and the Pale stay pale."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Night skin",
+   "sections": [
+    [
+     "Skin",
+     "055zzz7a: lsBr says how brown a skin is. lsSkin() and lsOut() use it by night only (uLk.x), and hardly at all by a fire."
+    ],
+    [
+     "Clothes",
+     "docs/CLOTHING.md, \"Clothes touch the skin\": the rule every garment is measured against."
+    ]
+   ]
+  }
+ }
+}

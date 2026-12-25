@@ -26,6 +26,7 @@
 | [tests/caves-carve.cjs](../../../tests/caves-carve.cjs) | 12126 |
 | [tests/caves-look.cjs](../../../tests/caves-look.cjs) | 8393 |
 | [tests/caves-play.cjs](../../../tests/caves-play.cjs) | 14728 |
+| [tests/clear-of-the-roots.cjs](../../../tests/clear-of-the-roots.cjs) | 5013 |
 | [tests/cliff-watch.cjs](../../../tests/cliff-watch.cjs) | 9564 |
 | [tests/cliffs.cjs](../../../tests/cliffs.cjs) | 9578 |
 | [tests/close-combat.cjs](../../../tests/close-combat.cjs) | 3555 |
@@ -58,6 +59,7 @@
 | [tests/fog-lite.cjs](../../../tests/fog-lite.cjs) | 8783 |
 | [tests/gravity.cjs](../../../tests/gravity.cjs) | 7073 |
 | [tests/ground-combat.cjs](../../../tests/ground-combat.cjs) | 4229 |
+| [tests/hair-set.cjs](../../../tests/hair-set.cjs) | 5370 |
 | [tests/hair-strands.cjs](../../../tests/hair-strands.cjs) | 8386 |
 | [tests/hands-pad.cjs](../../../tests/hands-pad.cjs) | 2276 |
 | [tests/hands.cjs](../../../tests/hands.cjs) | 10217 |
@@ -68,10 +70,11 @@
 | [tests/hunger-body.cjs](../../../tests/hunger-body.cjs) | 24570 |
 | [tests/island-life.cjs](../../../tests/island-life.cjs) | 3188 |
 | [tests/keilan-check.cjs](../../../tests/keilan-check.cjs) | 5647 |
+| [tests/keilan-clothes.cjs](../../../tests/keilan-clothes.cjs) | 12107 |
 | [tests/keilan-look.cjs](../../../tests/keilan-look.cjs) | 14953 |
 | [tests/keilan-sentences.cjs](../../../tests/keilan-sentences.cjs) | 6956 |
 | [tests/kill-memory.cjs](../../../tests/kill-memory.cjs) | 5480 |
-| [tests/landing-crawl.cjs](../../../tests/landing-crawl.cjs) | 19238 |
+| [tests/landing-crawl.cjs](../../../tests/landing-crawl.cjs) | 19327 |
 | [tests/landing-shot.cjs](../../../tests/landing-shot.cjs) | 1231 |
 | [tests/landing-ways.cjs](../../../tests/landing-ways.cjs) | 24539 |
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
@@ -99,6 +102,9 @@
 | [tests/night-eyes.cjs](../../../tests/night-eyes.cjs) | 15211 |
 | [tests/night-score.cjs](../../../tests/night-score.cjs) | 10645 |
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 9944 |
+| [tests/only-words-mateo.cjs](../../../tests/only-words-mateo.cjs) | 14557 |
+| [tests/only-words-supper.cjs](../../../tests/only-words-supper.cjs) | 7381 |
+| [tests/only-words.cjs](../../../tests/only-words.cjs) | 11376 |
 | [tests/open-body.cjs](../../../tests/open-body.cjs) | 5194 |
 | [tests/open-days.cjs](../../../tests/open-days.cjs) | 2130 |
 | [tests/pale-approach.cjs](../../../tests/pale-approach.cjs) | 1449 |
@@ -109,7 +115,7 @@
 | [tests/pale-performance.cjs](../../../tests/pale-performance.cjs) | 27164 |
 | [tests/pale-voice.cjs](../../../tests/pale-voice.cjs) | 16575 |
 | [tests/paths-check.cjs](../../../tests/paths-check.cjs) | 10227 |
-| [tests/people-look.cjs](../../../tests/people-look.cjs) | 10205 |
+| [tests/people-look.cjs](../../../tests/people-look.cjs) | 13506 |
 | [tests/pet-rigs.cjs](../../../tests/pet-rigs.cjs) | 1326 |
 | [tests/plant-life.cjs](../../../tests/plant-life.cjs) | 7467 |
 | [tests/plant-voice.cjs](../../../tests/plant-voice.cjs) | 2618 |
@@ -118,6 +124,7 @@
 | [tests/ravine-pad.cjs](../../../tests/ravine-pad.cjs) | 2274 |
 | [tests/river-bath.cjs](../../../tests/river-bath.cjs) | 8455 |
 | [tests/river-world.cjs](../../../tests/river-world.cjs) | 7426 |
+| [tests/rooted-plants.cjs](../../../tests/rooted-plants.cjs) | 9726 |
 | [tests/round-up.cjs](../../../tests/round-up.cjs) | 4580 |
 | [tests/ship-watch.cjs](../../../tests/ship-watch.cjs) | 1588 |
 | [tests/shore-rest.cjs](../../../tests/shore-rest.cjs) | 2373 |
@@ -141,7 +148,7 @@
 | [tests/story-start.cjs](../../../tests/story-start.cjs) | 6203 |
 | [tests/story.cjs](../../../tests/story.cjs) | 11554 |
 | [tests/strays-closeup.cjs](../../../tests/strays-closeup.cjs) | 2120 |
-| [tests/stride.cjs](../../../tests/stride.cjs) | 9651 |
+| [tests/stride.cjs](../../../tests/stride.cjs) | 9657 |
 | [tests/strike-pad.cjs](../../../tests/strike-pad.cjs) | 1341 |
 | [tests/supper-controller.cjs](../../../tests/supper-controller.cjs) | 8941 |
 | [tests/supper-skip.cjs](../../../tests/supper-skip.cjs) | 399 |
@@ -150,6 +157,7 @@
 | [tests/the-company.cjs](../../../tests/the-company.cjs) | 14200 |
 | [tests/the-dead.cjs](../../../tests/the-dead.cjs) | 11404 |
 | [tests/the-knock.cjs](../../../tests/the-knock.cjs) | 7933 |
+| [tests/the-moment.cjs](../../../tests/the-moment.cjs) | 19137 |
 | [tests/tide-pools.cjs](../../../tests/tide-pools.cjs) | 2344 |
 | [tests/time-caves.cjs](../../../tests/time-caves.cjs) | 7426 |
 | [tests/title-iphone.cjs](../../../tests/title-iphone.cjs) | 14308 |

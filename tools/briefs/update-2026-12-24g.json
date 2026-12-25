@@ -1,0 +1,90 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   THE MOMENT SHE FAILS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The moment she fails: a close-up in slow motion",
+   "sections": [
+    [
+     "What Jessie asked for",
+     "Jessie, 24 December 2026: “When she fails a mission, I want it to be like a kind of like a close up of her face and the reaction ... It should be different each time. Depending on how she gets caught, if she's getting killed, like how she fails the mission.” And: “It should be a cinematic, dramatic, slow motion reaction.”"
+    ],
+    [
+     "The picture",
+     "A long lens, close, on her face. Black bars, everything behind her dark and soft. One warm light from what found her, the moon behind her hair. By day, the day's own light. Her face fills the frame and she faces the lens."
+    ],
+    [
+     "Five kinds",
+     "Spotted: the light finds her, eyes first, then her head. Caught: a man's hand in her hair or on her shoulder; she fights it, then looks at him. Struck: the breath goes out of her, then she is on the ground. Fallen: out of the sea or off the rock, coughing. Late: it happened to someone else, and she sees it."
+    ],
+    [
+     "Never the same twice",
+     "Each kind is put together from different openings, middles, ends and camera positions, so the same failure does not repeat itself."
+    ],
+    [
+     "The limit",
+     "Nobody is shown striking her, and no new wound is drawn. What you see is what it costs her, on her face."
+    ],
+    [
+     "Where to look",
+     "docs/THE-MOMENT.md, with sources. Pictures: qa/the-moment/."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Failing a mission: her face first, then the words",
+   "sections": [
+    [
+     "What happens",
+     "Every “Mission failed” page of Lisuna's act opens on her face in slow motion, at about a third of normal speed. The island goes quiet; her heart and breath carry it. After about four seconds the words and choices rise."
+    ],
+    [
+     "On the controller",
+     "A brings the words at once. The next A chooses. Nothing has to be done in time. Fail the same thing again and the words come sooner each time, down to about two seconds."
+    ],
+    [
+     "Reduce motion",
+     "No slow motion and no moving camera: a still close-up with the words beside it from the start."
+    ],
+    [
+     "Which one plays",
+     "The page's own words decide: spotted, caught, struck, fallen or late."
+    ],
+    [
+     "Not covered",
+     "Mateo's failure pages. This is Lisuna's act only."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "MOMENT16: the close-up when she fails",
+   "sections": [
+    [
+     "The module",
+     "055zzzzzt-the-moment.js (HH.moment16). It opens on any page of her act titled “Mission failed” and closes on any other page, stage or press that chooses."
+    ],
+    [
+     "How a take is made",
+     "Three lists per kind (openings, middles, ends) of short beats: face, eyes, head, shoulders, hands, breath, tears. They are written into typed arrays when the moment starts; nothing is allocated in a frame."
+    ],
+    [
+     "The lens",
+     "Placed for where her face will point during the shot, never through a body, a wall or a trunk. The man who has her is moved until his drawn hand is on her."
+    ],
+    [
+     "A new failure page",
+     "Needs nothing. If its words match no line in TELLS it plays as “spotted”; add a pattern there and the sentence to tests/the-moment.cjs."
+    ],
+    [
+     "Her voice",
+     "Takes wanted: docs/VOICE-LINES-WANTED.md, section 10. Add their names to TAKES. Until then she uses her nearest cries."
+    ],
+    [
+     "The test",
+     "tests/the-moment.cjs fails the beach mission on the virtual Xbox pad, then plays every kind."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   TOMA FEN",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Toma Fen, with a face of his own",
+   "sections": [
+    [
+     "Who he is",
+     "Thirty-two, the potter, who carries the glazes and the kiln. \"Broad hands, clay under the nails, a clay cuff on the left wrist, short curly hair; slightly cool undertone, never flushes.\"",
+     "qa/people-look/toma.jpg"
+    ],
+    [
+     "His face",
+     "Gentle and broad: a round head, full cheeks, a long soft nose with a round tip, small eyes that fall at the outer corner, the shadow of short nights under them. Brown skin."
+    ],
+    [
+     "His hair",
+     "Tight curls cut close and a short beard, as on Jessie's sheet. The style is saved as \"close-curls\"."
+    ],
+    [
+     "Still to come",
+     "The new clothes, the clay cuff in clay, and the tattoos on his shoulder and arms from Jessie's sheet."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Toma's model",
+   "sections": [
+    [
+     "Files",
+     "tools/people/cast/toma-fen.py, hair tools/hair/styles/close-curls.py. In the game: toma-fen in OWN in 055zzz6zb and 055zzz7b."
+    ],
+    [
+     "Test",
+     "tests/people-look.cjs lab: eight people, all passed."
+    ]
+   ]
+  }
+ }
+}

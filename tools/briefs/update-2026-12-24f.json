@@ -1,0 +1,65 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   PLANTS STAND ON THE GROUND",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Every plant stands on the ground you see",
+   "sections": [
+    [
+     "What Jessie asked for",
+     "Jessie, 24 December 2026: “A lot of the plants I noticed are like floating everywhere and it just looks like wrong.”"
+    ],
+    [
+     "The rule",
+     "No grass, flower, shrub or tree hangs in the air, anywhere on the island. Its foot is in the ground that is drawn, a little deeper on a slope. Nothing grows out over the sea or out of a wall."
+    ],
+    [
+     "At an edge",
+     "A tree near a brink stands back from it, so its roots are in the ground. On a cliff, plants keep to the ledges, where soil gathers. Dig the ground away and its grass goes down with it."
+    ],
+    [
+     "Not on the ground on purpose",
+     "The turf and flowers on the roofs, and the ring round the spring."
+    ],
+    [
+     "Not done yet",
+     "Bejeques (Aeonium) in the cracks of the cliffs. In the Canaries they are what grows on those faces."
+    ],
+    [
+     "Where to look",
+     "docs/PLANTS.md, “Where the foot goes”, with sources. Pictures: qa/rooted-plants/."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Plants stand on the drawn ground",
+   "sections": [
+    [
+     "The module",
+     "055zzzzzs-rooted-plants.js (HH.rooted16)."
+    ],
+    [
+     "What was wrong",
+     "Plants stood on the block heights, smoothed. The ground that is drawn is rounded, eaten back at cliffs and cut round the cave mouths. On island 905357006 about 4,267 of 32,000 plants hung more than 15 cm in the air."
+    ],
+    [
+     "How it works",
+     "When a chunk is meshed, its highest natural surface is written down every 25 cm (8 KB a chunk). ib82Add and l116Add put each plant's foot on it by mesh name. Nothing is allocated in a frame."
+    ],
+    [
+     "If you add a plant",
+     "Give its mesh name a row in LIST. Anything that stands on a roof, a table or a boat must not match a row, or must be drawn inside keep()."
+    ],
+    [
+     "If you need the ground",
+     "HH.rooted16.at(x, z) is the height of the natural ground as drawn, or NaN where there is none."
+    ],
+    [
+     "The test",
+     "tests/rooted-plants.cjs measures every plant and tree on the island against the drawn triangles, then walks to a cliff edge on the left stick."
+    ]
+   ]
+  }
+ }
+}

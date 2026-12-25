@@ -202,7 +202,7 @@ const server=http.createServer((req,res)=>{
     t=await T();
     assert.equal(t.caught,'moved');assert.equal(t.fails,1);
     await page.waitForSelector('#lisunaNight nav button',{timeout:10000});
-    await shot('6-caught');
+    for(let i=0;i<6;i++)await shot('6-caught');   // the cut to her face (055zzzzzt) comes on the second drawn frame
     assert.match(await page.locator('#lisunaNight h2').textContent(),/Mission failed/);
     await pad.press(page,pad.A,95);
     await phase('crawl');

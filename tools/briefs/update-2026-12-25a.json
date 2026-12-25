@@ -1,0 +1,54 @@
+{
+ "label": "E S M A R U   /   25 DECEMBER 2026   •   LAMP LIGHT AND THE CANOE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page adds to the pages of 24 December that follow it.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Brown skin by lamplight",
+   "sections": [
+    [
+     "What was wrong",
+     "In the night close-ups of a failed mission Lisuna's skin came out orange. The colour that keeps brown skin brown under blue moonlight was being added on top of a warm lantern."
+    ],
+    [
+     "The rule",
+     "By moonlight alone, brown skin keeps its brown. By a lantern or a fire the flame gives the warmth and nothing is added. The change is judged for the whole face, so no edge crosses a cheek."
+    ],
+    [
+     "Where to look",
+     "Pictures: qa/the-moment/."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The words beside the canoe",
+   "sections": [
+    [
+     "What changed",
+     "The framed bar beside the canoe is plain text in the bottom right corner: its state, and Y for the canoe; aboard it, X to fish and B for the shore."
+    ],
+    [
+     "On touch",
+     "For fingers it stays in the middle at the bottom, clear of the buttons on the glass."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Lamp light on skin, and the canoe's words",
+   "sections": [
+    [
+     "LEADSKIN16 (055zzz7a)",
+     "lsBr, the night colour for brown skin, fades with the share of the light that comes from warm lamps (lsE against sky, moon and sun)."
+    ],
+    [
+     "WORDS16 (055zzzzzu)",
+     "#canoe18hud is styled as words. It is placed by top and a fitted height, because 055zo keeps writing its bottom. fingers16 on the html element says touch was used last."
+    ],
+    [
+     "Tests",
+     "tests/only-words-mateo.cjs measures the words beside the canoe. tests/the-moment.cjs draws the close-ups."
+    ]
+   ]
+  }
+ }
+}

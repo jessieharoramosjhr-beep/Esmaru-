@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0;url=./index.html?charlab">
+<script>location.replace('./index.html?charlab' + (location.search ? '&' + location.search.slice(1) : ''));</script>
+<noscript><meta http-equiv="refresh" content="0;url=./index.html?charlab"></noscript>
 <title>Esmaru: Those Who Come Home character lab</title>
 </head>
 <body style="font-family:system-ui;background:#231a14;color:#efe6d8;padding:2rem">
 <p>Debug character lab. If you are not redirected, <a href="./index.html?charlab">open index.html?charlab</a>.</p>
+<p><a href="./index.html?charlab&amp;lisuna">Lisuna, with every hairstyle to try on her</a> (or open charlab.html?lisuna).</p>
 <p>This page does nothing in normal play and is not linked from the game menu.</p>
 </body>
 </html>

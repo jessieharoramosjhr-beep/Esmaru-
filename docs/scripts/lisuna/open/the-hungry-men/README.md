@@ -1,18 +1,18 @@
 # The Hungry Men
 
-[Word script](Esmaru_The_Hungry_Men_Playable_Scene_and_Voice_Lines.docx) · [Dialogue and voice sheet](dialogue.md) · [ElevenLabs lines](elevenlabs.md)
+[Word script](Esmaru_The_Hungry_Men_Playable_Scene_and_Voice_Lines.docx) · [ElevenLabs lines, laid out for a phone](Esmaru_The_Hungry_Men_ElevenLabs_for_iPhone.docx) · [Dialogue and voice sheet](dialogue.md) · [ElevenLabs lines](elevenlabs.md)
 
 **Not built. Approved in outline by Jessie on 24 December 2026; the script is for her read before anything is made.** The mechanics it needs are built and tested (the shepherd’s pole, her bone knife, and Pale flesh in water or food). In Settings → Story it would be “The hungry men”.
 
-**Voices:** 53 to record, 9 optional.
+**Voices:** 57 to record, 7 optional.
 
 ## Status
 
 Not built. The script is for Jessie's read. What is built and tested underneath it, on 24 December:
 
-- `source/main/055zzzzz7-shepherds-pole.js` — POLE16, the lanza: crossing a barranco, riding a drop down the shaft, and the longest reach in the game with a point that kills.
-- `source/main/055zzzzz8-bone-blade.js` — BONE16, her carved bone knife, a dagger-type blade so COOK16's `cutPale` takes it.
-- `source/main/055zzzzz9-dosed-food.js` — DOSE16, Pale flesh in water or food: one mouthful, one person, by med71's flesh route.
+- `source/main/055zzzzzn-shepherds-pole.js` — POLE16, the lanza: crossing a barranco, riding a drop down the shaft, and the longest reach in the game with a point that kills.
+- `source/main/055zzzzzo-bone-blade.js` — BONE16, her carved bone knife, a dagger-type blade so COOK16's `cutPale` takes it.
+- `source/main/055zzzzzp-dosed-food.js` — DOSE16, Pale flesh in water or food: one mouthful, one person, by med71's flesh route.
 - `node tests/pole-and-flesh.cjs` — 17 checks, passing. The controller run on the virtual pad is still to do.
 
 ## The three rules this script may not break [S Jessie, 24 Dec 2026]

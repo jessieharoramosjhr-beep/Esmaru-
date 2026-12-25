@@ -207,7 +207,7 @@ const SUPPLIED_BODY = (() => {
     const fl = sg < 0 ? -1 : 1; for (let i = 0; i < n; i++) { const l = (Math.hypot(N[i * 3], N[i * 3 + 1], N[i * 3 + 2]) || 1) * fl; N[i * 3] /= l; N[i * 3 + 1] /= l; N[i * 3 + 2] /= l; }
     /* garment coverage and the cloth's lift at each native vertex */
     const lodMul = [1, 1.25, 1.7, 2.4][SF.lod]; const cov = new Float32Array(n).fill(-9), lift = new Float32Array(n).fill(9);
-    SF.GA.forEach((q, k) => { const F = SF.FV[k]; const o = q.off * lodMul; for (let i = 0; i < n; i++) { const v = F[i]; if (v > cov[i]) cov[i] = v; if (v > 0 && o < lift[i]) lift[i] = o; } });
+    SF.GA.forEach((q, k) => { const F = SF.FV[k]; const o = q.off * lodMul; for (let i = 0; i < n; i++) { const v = F[i]; if (v > cov[i] && !q.over16) cov[i] = v; if (v > 0 && o < lift[i]) lift[i] = o; } });
     const CL = .012;
     /* the native neck stays from just below the head's ring; the sculpt stops under it */
     let ring = 1e9; for (let i = 0; i < n; i++) if (MB.hv[i] >= 0 && P[i * 3 + 1] < ring) ring = P[i * 3 + 1];

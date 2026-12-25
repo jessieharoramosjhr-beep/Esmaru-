@@ -106,6 +106,24 @@ What was read for it. "Search" means only a search result's text was read, becau
 
 **Known limits.** The dress is still projected from the front, so its picture smears at the sides.
 
+## Her arms when they bend and turn (24 Dec 2026, late)
+
+Jessie, of the first climbing pictures: "The arms looks disgusting in the shot of them climbing omg". What was wrong, measured:
+
+- **The elbow's hinge** in the supplied rig lies 4.5 cm in front of the middle of the arm, on the skin of the crook. Bending pushed out a pad behind it. Now it
+  turns in the middle. Shoulder, wrist and hands are where they were; a bent arm's hand comes to rest up to 6 cm nearer her than before.
+- **The turn of the forearm.** In a living arm the turn is spread from elbow to wrist, because one bone crosses over the other: the
+  radius swings across the ulna, and the turning happens at the two joints between them, not at the wrist [S:
+  [Kenhub](https://www.kenhub.com/en/library/anatomy/pronation-and-supination)]. How the skin shares the turn along the way I found no numbers for; an even share from
+  elbow to wrist is a guess [G]. The
+  weights did spread it, but mixing two bones cuts straight across the turn: at 120 degrees the middle of the forearm was half as thick. The shader now puts each
+  point back to its own distance from the arm's middle. It works for everyone with a body of the new kind.
+- **The shoulder helps.** Reaching up with the palm to a wall, the upper arm turns too and the elbow stands out to the side.
+- **The hand.** Jessie sent photographs of their own arms reaching up. In them the fingers stand apart and hook at the middle joints, the thumb points out to the
+  side, the hand is bent back at the wrist, and the arm comes in slanted, thick at the elbow and narrow at the wrist. Her climbing hands follow that (`reach`).
+
+Checked in the lab (guard, hands up, kneeling, pointing, running, a heavy blow) and through a whole reach of the climb.
+
 ## Lisuna's new hair (24 Dec 2026)
 
 Groomed offline by `tools/hair/lisuna.py`, drawn by `055zzz6za-strand-hair.js` (STRAND16), moved by HAIR16 as before
