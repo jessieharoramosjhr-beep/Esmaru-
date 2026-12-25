@@ -71,12 +71,15 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   }
 
   if (PART === 'eye') {
+    await page.setViewportSize({ width: 640, height: 360 });   /* the lens needs forty frames to settle, twice */
     await G('window.__tod=.3;1'); await stand(flat[0], flat[1], 0, -.1); await frames(10);
     for (let k = 0; k < 30; k++) { const a = await G('TLIGHT16.M.ex'); await frames(3); if (Math.abs((await G('TLIGHT16.M.ex')) - a) < .002) break; } const sun = await G('TLIGHT16.M.ex');
-    const sh = await G(`(()=>{const F=TLIGHT16.M.FAR;let b=null,d=1e9;for(const t of treeCanopies){if(t.felled)continue;const x=Math.floor(t.x+1.6),z=Math.floor(t.z-.6),i=x+z*SX;if(F[i*4+1]/255*SY<terrainHeights[i]+4)continue;const q=Math.hypot(t.x-P.x,t.z-P.z);if(q<d){d=q;b=[t.x+1.6,t.z-.6]}}return b})()`);
-    await stand(sh[0], sh[1], 0, -.1); await G('window.__ex16=[];1'); await frames(4); for (let k = 0; k < 30; k++) { const a = await G('TLIGHT16.M.ex'); await frames(3); if (Math.abs((await G('TLIGHT16.M.ex')) - a) < .002) break; }
+    /* a place under a tree where you can really stand: the crowd, a wall or the trunk can push you out into the sun again, and then the next tree is tried */
+    const under = await G(`(()=>{const F=TLIGHT16.M.FAR,l=[];for(const t of treeCanopies){if(t.felled)continue;const x=Math.floor(t.x+1.6),z=Math.floor(t.z-.6),i=x+z*SX;if(F[i*4+1]/255*SY<terrainHeights[i]+4||!standOK(x,terrainHeights[i]+1,z))continue;l.push([t.x+1.6,t.z-.6,Math.hypot(t.x-P.x,t.z-P.z)])}l.sort((a,b)=>a[2]-b[2]);return l.slice(0,12)})()`);
+    const dark = () => G('(()=>{const i=Math.floor(camEx)+Math.floor(camEz)*SX;return TLIGHT16.M.FAR[i*4+1]/255*SY-camEy})()'); let there = -9; for (const p of under) { await stand(p[0], p[1], 0, -.1); await G('window.__ex16=[];1'); await frames(4); there = await dark(); if (there > 1.5) break; }
+    ok(there > 1.5, 'there is a tree to stand under: its shade reaches ' + there.toFixed(1) + ' m over her eyes'); for (let k = 0; k < 30; k++) { const a = await G('TLIGHT16.M.ex'); await frames(3); if (Math.abs((await G('TLIGHT16.M.ex')) - a) < .002) break; }
     const shade = await G('TLIGHT16.M.ex'), jump = await G('(()=>{let m=0;for(let i=1;i<__ex16.length;i++)m=Math.max(m,Math.abs(__ex16[i]-__ex16[i-1]));return m})()');
-    ok(shade > sun + .06, 'the lens opens under the trees: ' + sun.toFixed(2) + ' in the sun, ' + shade.toFixed(2) + ' in the shade'); ok(jump < .05, 'and never jumps: ' + jump.toFixed(3) + ' at most from one frame to the next'); await shot('5-under-the-trees');
+    ok(shade > sun + .06, 'the lens opens under the trees: ' + sun.toFixed(2) + ' in the sun, ' + shade.toFixed(2) + ' in the shade'); ok(jump < .05, 'and never jumps: ' + jump.toFixed(3) + ' at most from one frame to the next'); await page.setViewportSize({ width: 1280, height: 720 }); await frames(2); await shot('5-under-the-trees');
   }
   if (PART === 'sun') {
     // toward a low sun it closes
