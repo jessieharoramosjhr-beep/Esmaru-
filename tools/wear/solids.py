@@ -61,10 +61,11 @@ def frame(n, up): n = unit(n); up = unit(up - n * (up @ n)); return np.stack([np
 
 
 # ---------------------------------------------------------------- what a tailor asks for
-def belt(st, B, z, X, W, mats, parts, y, cloth, part, width=3.2, thick=2.4, tilt=0., layers=None, tail=16., tail_at=-14., metal=None, side=-1, gap=.0):
-    """a strap drawn tight round the body at height y (cm), with its buckle in front and the end tucked under and hanging. metal: the buckle's Fabric"""
+def belt(st, B, z, X, W, mats, parts, y, cloth, part, width=3.2, thick=2.4, tilt=0., layers=None, tail=16., tail_at=-14., metal=None, side=-1, gap=.0, over=()):
+    """a strap drawn tight round the body at height y (cm), with its buckle in front and the end tucked under and hanging. metal: the buckle's Fabric; over: names of pieces that hang in front of it"""
     s = Scene(st, B, z, X, W, mats, parts); k = 96; f = np.linspace(0, 2 * np.pi, k, endpoint=False); M = B.mats(IDLE)[11]; c = M[:, :3] @ np.array([0, y * .01, 0]) + M[:, 3]; zc = s.P[(abs(s.P[:, 1] - c[1]) < .01) & B.torso][:, 2]; c[2] = (zc.max() + zc.min()) / 2; dirs = np.stack([np.sin(f), np.zeros(k), np.cos(f)], 1); hs = np.linspace(-.42, .42, 5) * width * .01; R = np.zeros(k); T = z['T']; reg = z['region'][T[:, 0]]; T = T[(reg == 0) | (reg >= 3)]
     if layers is not None: T = T[np.isin(z['layer'][T[:, 0]], layers)]
+    if over: T = T[~np.isin(z['pc'][T[:, 0]], [i for i, p in enumerate(st.pieces) if p.name in over])]
     P = np.concatenate([X, s.P]); A = np.concatenate([T, B.T[B.torso[B.T].all(1)] + len(X)]); Ws = np.concatenate([W, B.w])
     for h in hs:                                                                         # the outermost cloth in every direction
         o = c + np.array([0, h, 0]) + dirs * .45; o[:, 1] += tilt * dirs[:, 2] * .15; t, w, d = cut.rays(o, -dirs, P, A, .45); r = np.where(t >= 0, .45 - d, 0); R = np.maximum(R, r)

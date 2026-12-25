@@ -26,7 +26,7 @@ def sheet(L, views, path, **o):
 
 SKIN = np.array([.33, .19, .115])
 def drape(name, kind='drape', views=None, tag='', **o):
-    M = cut.load(name); B = Body(M.WHO); st = cut.Set(name, B); M.cut(st, B); z = np.load(f'{cut.WORK}/{name}/{kind}.npz'); X, T, pc = z['X'], z['T'], z['pc']; dye = np.array([p.cloth.dye for p in st.pieces])[pc]; pose = SEW if kind == 'place' else IDLE
+    M = cut.load(name); B = Body(M.WHO); st = cut.Set(name, B); M.cut(st, B); z = np.load(f'{cut.WORK}/{name}/{kind}.npz'); X, T, pc = z['X'], z['T'], z['pc']; dye = np.array([p.cloth.dye for p in st.pieces])[pc]; pose = SEW if kind in ('place', 'sewn', 'hangs') else IDLE
     if kind == 'drape': x = X; of = z['of']; n = cut.normals(np.stack([np.bincount(of, X[:, k]) / np.bincount(of) for k in range(3)], 1), of[T])[of]
     L = [(B.put(pose), B.T, SKIN), (X, T, dye)]; return sheet(L, views or [dict(yaw=0), dict(yaw=35), dict(yaw=90), dict(yaw=180)], f'{cut.WORK}/{name}/{kind}{tag}.jpg', **o)
 

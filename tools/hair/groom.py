@@ -193,18 +193,22 @@ def scalp(P, o, n=120, length=.09, seed=31, inner=2.5, paths=None, tip=False):
     return X
 
 
-def write(P, out, look, hold=1, coll=None, nb=None):
+def write(P, out, look, hold=1, coll=None, nb=None, pic=None, cov=None, tight=0.):
+    """pic, cov: a picture of its own (ringlets.py) and how much of a card is hair in each of its columns; without them strands.jpg.
+    tight: how much the hair right beside a point shades it, besides the hair at large (0 to 1; round curls lie in one another's shade)"""
     M, F = P.M.done(), P.far.done(); H = P.H; G = np.array(P.G) if P.G else np.stack([np.linspace(P.C + [0, .1, 0], P.C + [0, -.3, -.1], 6)]); used = np.unique(np.r_[0, len(P.Q)]); up = P.Q[:, 1] > P.o[1] - .30
-    n = P.shade[1] if P.shade else unit(P.Q - P.C); near = P.Q[:, 1] > P.o[1] - .42; sh = np.ones(len(P.Q)); oc, sh[near] = openness(M, H, extra=(P.Q[near], n[near])); of = openness(F, H); gd = guides(M, G); gf = guides(F, G)
+    n = P.shade[1] if P.shade else unit(P.Q - P.C); near = P.Q[:, 1] > P.o[1] - .42; sh = np.ones(len(P.Q)); oc, sh[near] = openness(M, H, extra=(P.Q[near], n[near]), cov=cov); of = openness(F, H, cov=cov);
+    if tight: oc, of = (o * (1 - tight + tight * np.clip(openness(m, H, .0025, .012, cov=cov) * 1.35, 0, 1)) for m, o in ((M, oc), (F, of)))
     if hasattr(P.M, 'calm'):                                   # cropped hair is one surface: the shade of the whole head on it, and only a little of its own neighbour's, or every lock is a scale with a dark edge
         def even(m, o): k = m.K == HAIR; q = m.P[k]; j = cKDTree(q).query(q, 40, workers=2)[1]; o = o.copy(); o[k] = o[k] * P.M.calm + o[k][j].mean(1) * (1 - P.M.calm); return o
         F.calm = P.M.calm; M.calm = P.M.calm; oc, of = even(M, oc), even(F, of)
+    gd = guides(M, G); gf = guides(F, G)
     if not P.G: gd, gf = [(a, b, w, al * 0) for a, b, w, al in (gd, gf)]
     if P.loose:                                                # only the locks that hang free move, each with its own guide; the rest is held by band and knot
         def only(M, t):
             share = np.array([t[l][1] if isinstance(t.get(l), tuple) else 1. for l in range(M.nl)])[M.L]; t = {l: g[0] if isinstance(g, tuple) else g for l, g in t.items()}; i = np.array([t.get(l, -1) for l in range(M.nl)])[M.L]; al = np.zeros(len(M.P)); f = [resample(g, 40)[0] for g in G]; al[i < 0] = M.A[i < 0]; [al.__setitem__(i == k, M.A[i == k] if getattr(P, 'jaw', None) is not None and k == 1 else cKDTree(f[k]).query(M.P[i == k])[1] / 39) for k in range(1, len(G)) if (i == k).any()]; return i.clip(0), i.clip(0) * 0, 1 - share, al   # guide 0 stands still
         gd, gf = only(M, P.loose), only(F, getattr(P, 'farloose', {}))
-    size = pack(out, P.slug, M, oc, gd, G if P.G else None, dict(origin=(P.o * FLIP).round(5).tolist(), origins=np.round(P.O[:6], 4).tolist(), headH=round(P.headH, 5), coll=coll or [], look=look, **({'nb': nb} if nb else {}), **({'hold': hold} if hold != 1 else {}), **({'jaw': [1, *(P.jaw * FLIP).round(5).tolist()]} if getattr(P, 'jaw', None) is not None else {})), far=(F, of, gf)); print(f'{P.slug}: near {len(M.P)} points {len(M.I)} triangles, far {len(F.P)}, {size // 1024} KB, open', np.percentile(oc, [5, 50, 95]).round(2)); np.save(f'{out}/{P.slug}-shade.npy', sh.astype('f4')); np.save(f'{out}/{P.slug}-groom.npy', {k: v for k, v in P.groom.items() if not callable(v)}, allow_pickle=True); np.savez(f'{out}/{P.slug}-mesh.npz', P=M.P, I=M.I, N=M.N, T=M.T, UV=M.UV, W=M.W, K=M.K, L=M.L, OC=oc)
+    size = pack(out, P.slug, M, oc, gd, G if P.G else None, dict(origin=(P.o * FLIP).round(5).tolist(), origins=np.round(P.O[:6], 4).tolist(), headH=round(P.headH, 5), coll=coll or [], look=look, **({'pic': pic} if pic else {}), **({'nb': nb} if nb else {}), **({'hold': hold} if hold != 1 else {}), **({'jaw': [1, *(P.jaw * FLIP).round(5).tolist()]} if getattr(P, 'jaw', None) is not None else {})), far=(F, of, gf)); print(f'{P.slug}: near {len(M.P)} points {len(M.I)} triangles, far {len(F.P)}, {size // 1024} KB, open', np.percentile(oc, [5, 50, 95]).round(2)); np.save(f'{out}/{P.slug}-shade.npy', sh.astype('f4')); np.save(f'{out}/{P.slug}-groom.npy', {k: v for k, v in P.groom.items() if not callable(v)}, allow_pickle=True); np.savez(f'{out}/{P.slug}-mesh.npz', P=M.P, I=M.I, N=M.N, T=M.T, UV=M.UV, W=M.W, K=M.K, L=M.L, OC=oc, HW=M.HW, A=M.A)
 
 
 GREY, WHITE = [.300, .290, .270], [.420, .410, .385]
@@ -300,7 +304,7 @@ def hairs(P, paths, n, width=.004, out=(.0003, .0032), wander=.0030, half=(.0000
 
 def braid_far(P, path, W, out):
     M = Mesh(); braid(M, P.H, path, W, out, rows=30, seed=4); keep = [i for i, w in enumerate(M.wid) if w.max() == 0 and len(w) > 60]; k0 = np.cumsum([0] + [len(w) for w in M.wid])
-    for i in keep: F = P.far; F.p.append(M.p[i]); F.t.append(M.t[i]); F.n.append(M.n[i]); F.uv.append(M.uv[i]); F.along.append(M.along[i]); F.wid.append(M.wid[i]); F.lock.append(np.full(len(M.wid[i]), F.nl)); F.kind.append(M.kind[i]); F.I.append(M.I[i] - k0[i] + F.k); F.layer.append(M.layer[i]); F.k += len(M.wid[i]); F.nl += 1
+    for i in keep: F = P.far; F.p.append(M.p[i]); F.t.append(M.t[i]); F.n.append(M.n[i]); F.uv.append(M.uv[i]); F.along.append(M.along[i]); F.wid.append(M.wid[i]); F.lock.append(np.full(len(M.wid[i]), F.nl)); F.kind.append(M.kind[i]); F.I.append(M.I[i] - k0[i] + F.k); F.layer.append(M.layer[i]); F.half.append(M.half[i]); F.k += len(M.wid[i]); F.nl += 1
 
 
 def wisps(P, o, at):
