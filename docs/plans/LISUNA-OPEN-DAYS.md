@@ -241,7 +241,10 @@ the D-pad Speak/whistle slot from BODYPAD16 in 055zzz1).
 - **Hooks:** 055zzza (first strand), the knocks, Lisuna's thoughts (055zzze), her recorded Keilan lines (055zzzj).
 - **Saves:** `prep16.flags.traces[]`.
 - **Day 3:** Lisuna's own reason; a quieter, harder attempt and different thoughts.
-- **Canon:** never reveal Aulinai's fate early; no names spoken aloud.
+- **Canon:** never reveal Aulinai's fate early; no names spoken aloud before she is found.
+- **Changed by Jessie, 25 Dec 2026:** the strand still has no marker, but it has signs: gulls going round over it, one of
+  Lisuna's knots caught on a rock, bare prints that only go down. When she is found Lisuna screams her name. The script:
+  `docs/scripts/lisuna/open/the-last-line/`.
 
 ### 3.7 Night danger
 - **Plays:** voices of the turned call at doors (033, "voices at the door"). Help a household say a true name and send

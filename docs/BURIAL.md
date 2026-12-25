@@ -102,6 +102,27 @@ Jessie, 25 Dec 2026: "Add gameplay so that you have to pick the body up, bury th
 | The words | A cut, an hour on: the small stones are filled in and up to three people stand there. Their name and one true thing; a prayer; what you did, if you killed them; or nothing | [G] our story: the name, and Castilian prayer |
 | After | The mound stays where you built it with your last stone on top. You can come back and lay a stone | Himal |
 
+### Lifting somebody
+
+Jessie, 25 Dec 2026: "Improve the hand animations, it should look like like you're actually picking the person up from your point of view not arms on the screen if that makes sense". Built as
+`055zzzzzzc-lift.js` (`HH.lift16`), for every body you pick up in first person, not only at Himal. Third person keeps its own lift, over the shoulder (040).
+
+- [S, by search; the pages could not be opened from here] The one-person cradle: one arm under the knees, one round the upper back
+  ([University of Rochester safety](https://www.safety.rochester.edu/fire/PatientEvac.pdf); [Scouts South Africa](https://scoutwiki.scouts.org.za/wiki/Emergency_carries)). The summaries say it is for a child or
+  somebody light, because it takes strength. The game lets you do it with a grown adult: that is a choice for the picture [G]. No source was found for the kneeling start; that is [G] too.
+- [S, by search] A body is limp at first, stiff from one or two hours on, fully stiff by about twelve, and limp again over the next day or two; heat and cold change it a lot
+  ([StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK539741/)). So somebody who died today hangs in your arms and somebody who died yesterday half holds their shape.
+
+| Moment | What you see |
+|---|---|
+| Down | You step round to their side and go down on a knee. They lie as they fell |
+| Under | One arm goes under the shoulders and one under the knees, through to the far side. The body hides your forearms |
+| The weight | A first heave that doesn't make it. Then up |
+| In your arms | The back sags, the knees fold over your arm, the head goes back, the far arm hangs straight down. They swing with your steps and lag when you turn |
+| Down again | The same backwards. They touch the ground first, then your arms come out from under them |
+
+The stones, the digging and the hand on the finished grave use the same two arms: each hand goes to a place in the world, solved from your own shoulder, and never to a place on the picture.
+
 **What it changes.** Everyone who came remembers what you said. The name counts most with family. A Castilian prayer over a Keilan is taken as well meant and out of place. Saying nothing is never wrong.
 Saying you did it costs you their trust, and they remember that too.
 

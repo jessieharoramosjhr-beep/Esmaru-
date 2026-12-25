@@ -1,5 +1,15 @@
 {
  "forms": {
+  "aailtha": {
+   "gloss": "be + past + I saw it myself",
+   "parts": [
+    "aa",
+    "-il",
+    "-tha"
+   ],
+   "status": "verified",
+   "seen": "Ne tesa ma aailtha."
+  },
   "aaka": {
    "gloss": "be + I worked it out",
    "parts": [
@@ -46,6 +56,15 @@
    "status": "verified",
    "seen": "Ilu hilirel aikilsen."
   },
+  "aikotha": {
+   "gloss": "come + I saw it myself",
+   "parts": [
+    "aiko",
+    "-tha"
+   ],
+   "status": "verified",
+   "seen": "Humei aikotha."
+  },
   "athon": {
    "gloss": "father + of",
    "parts": [
@@ -82,6 +101,15 @@
    "status": "verified",
    "seen": "Ta lotunki nerethu thekiltha: Si evalne?"
   },
+  "evaltha": {
+   "gloss": "walk + I saw it myself",
+   "parts": [
+    "eval",
+    "-tha"
+   ],
+   "status": "verified",
+   "seen": "Ne sira evaltha."
+  },
   "hain": {
    "gloss": "who? + of",
    "parts": [
@@ -99,6 +127,25 @@
    ],
    "status": "verified",
    "seen": "Ne Ivove kesamolu henetha."
+  },
+  "hentil": {
+   "gloss": "die + past",
+   "parts": [
+    "henta",
+    "-il"
+   ],
+   "status": "verified",
+   "seen": "Aulinai hentil…"
+  },
+  "hetiltha": {
+   "gloss": "teach + past + I saw it myself",
+   "parts": [
+    "heti",
+    "-il",
+    "-tha"
+   ],
+   "status": "verified",
+   "seen": "Ne taki laume hetiltha."
   },
   "himutisli": {
    "gloss": "twin + plural",
@@ -118,6 +165,15 @@
    "status": "verified",
    "seen": "Inu, ne hivasutha."
   },
+  "hokaruu": {
+   "gloss": "carry + carried: custom, the dead",
+   "parts": [
+    "hoka",
+    "-ruu"
+   ],
+   "status": "verified",
+   "seen": "Ne naurol hokaruu."
+  },
   "hokilsen": {
    "gloss": "carry + past + I was told",
    "parts": [
@@ -127,6 +183,16 @@
    ],
    "status": "verified",
    "seen": "Inu ne hokilsen."
+  },
+  "hokontha": {
+   "gloss": "carry + future + I saw it myself",
+   "parts": [
+    "hoka",
+    "-on",
+    "-tha"
+   ],
+   "status": "verified",
+   "seen": "Ne tesen hokontha."
   },
   "hularuu": {
    "gloss": "call + carried: custom, the dead",
@@ -222,6 +288,36 @@
    "status": "verified",
    "seen": "Aulinai ko lakara romiltha."
   },
+  "lasonilka": {
+   "gloss": "sing + past + I worked it out",
+   "parts": [
+    "lason",
+    "-il",
+    "-ka"
+   ],
+   "status": "verified",
+   "seen": "Si te lasonilka."
+  },
+  "lasoniltha": {
+   "gloss": "sing + past + I saw it myself",
+   "parts": [
+    "lason",
+    "-il",
+    "-tha"
+   ],
+   "status": "verified",
+   "seen": "Ne te lasoniltha, Asha."
+  },
+  "leniltha": {
+   "gloss": "say, speak + past + I saw it myself",
+   "parts": [
+    "lenu",
+    "-il",
+    "-tha"
+   ],
+   "status": "verified",
+   "seen": "Si leniltha: ne keremi aatha."
+  },
   "lenonka": {
    "gloss": "say, speak + future + I worked it out",
    "parts": [
@@ -296,6 +392,16 @@
    "status": "verified",
    "seen": "Inura: suthumin kehi aa kei, maiseli tesave silosen."
   },
+  "mimonka": {
+   "gloss": "wake + future + I worked it out",
+   "parts": [
+    "mimi",
+    "-on",
+    "-ka"
+   ],
+   "status": "verified",
+   "seen": "Ta ma mimonka."
+  },
   "molilne": {
    "gloss": "eat + past + question",
    "parts": [
@@ -315,6 +421,15 @@
    ],
    "status": "verified",
    "seen": "Ne ta kosusa naliltha."
+  },
+  "nasin": {
+   "gloss": "we (with you) + of",
+   "parts": [
+    "nasi",
+    "-n"
+   ],
+   "status": "verified",
+   "seen": "Himal nasin aatha."
   },
   "nasive": {
    "gloss": "we (with you) + from",
@@ -439,6 +554,26 @@
    "status": "verified",
    "seen": "Thusan nuvil taloli nuvetan nera hularuu."
   },
+  "nuviltha": {
+   "gloss": "come home, return + past + I saw it myself",
+   "parts": [
+    "nuve",
+    "-il",
+    "-tha"
+   ],
+   "status": "verified",
+   "seen": "Ne nuviltha."
+  },
+  "nuvonka": {
+   "gloss": "come home, return + future + I worked it out",
+   "parts": [
+    "nuve",
+    "-on",
+    "-ka"
+   ],
+   "status": "verified",
+   "seen": "Nuvetan henta kei, ta ma nuvonka."
+  },
   "olmeli": {
    "gloss": "moon + plural",
    "parts": [
@@ -476,6 +611,16 @@
    ],
    "status": "verified",
    "seen": "Aulinai ko lakara romiltha."
+  },
+  "rosnunontha": {
+   "gloss": "bring + future + I saw it myself",
+   "parts": [
+    "rosnun",
+    "-on",
+    "-tha"
+   ],
+   "status": "verified",
+   "seen": "Ne aulin rosnunontha."
   },
   "sanusa": {
    "gloss": "place + at, in",
@@ -569,6 +714,15 @@
    ],
    "status": "verified",
    "seen": "Sin nute kaala."
+  },
+  "sira": {
+   "gloss": "you (one person) + with, by",
+   "parts": [
+    "si",
+    "-ra"
+   ],
+   "status": "verified",
+   "seen": "Ne sira evaltha."
   },
   "taki": {
    "gloss": "he, she, they (one + toward",
@@ -738,6 +892,15 @@
    ],
    "status": "verified",
    "seen": "Ta tavi mavisel thoiketha!"
+  },
+  "thotatha": {
+   "gloss": "stand + I saw it myself",
+   "parts": [
+    "thota",
+    "-tha"
+   ],
+   "status": "verified",
+   "seen": "Taaren thotatha."
   },
   "thusantha": {
    "gloss": "hungry + I saw it myself",

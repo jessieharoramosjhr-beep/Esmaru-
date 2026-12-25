@@ -224,11 +224,12 @@ What each person carries into a scene:
   Aulinai.
   - The song plays in full only if the player goes back to the first strand without a marker, finds Aulinai, and sits
     with her until the tide turns.
-  - It stops one line short. The last line is never heard in Lisuna's act.
+  - **Changed by Jessie, 25 Dec 2026: she finishes it.** She sings the last line she was never supposed to sing to her. That
+    is her goodbye. (Until then this said it stops one line short.) The script: `docs/scripts/lisuna/open/the-last-line/`.
 - **Where this goes past Rockstar:**
   - "Far Away" plays for everyone who reaches Mexico.
   - Our song plays only for a player who chose to look for her, and many players will never hear it.
-- **Open for Jessie:** what the last line does, and whether it is ever sung (§6).
+- **Open for Jessie:** what the last line says. Proposed: "The field's empty. Go home. I'll bring the light." (§6).
 - **A lament for moving a name:** when Ralena says "I will move her name", she speaks or half-sings a short original
   Keilan lament in two-beat time.
   - The real endechas show that islanders sang for their dead.
@@ -290,7 +291,7 @@ What each person carries into a scene:
 | --- | --- | --- | --- | --- | --- |
 | Supper, the bread | warmth, before the loss | close and tender (25°), no cuts while she divides the bread | the hearth, no score | choose to keep half | 17:24, firelight |
 | The second knock, the ravine | hope with dread under it | behind her shoulder, low | surf windows, the knock motif | crouch, answer the knock | dusk into night |
-| The first strand (optional) | grief nobody sees | wide and far; one close shot only if she sits | silence, then the harvest song once, one line short | tap twice: no answer | the hour she comes |
+| The first strand (optional) | grief nobody sees | wide and far; one close shot only if she sits | silence, then the harvest song once, to the end (Jessie, 25 Dec 2026) | tap twice: no answer | the hour she comes |
 | Over the fold wall | horror turning to tenderness | wide over the wall, then Oren's hand, then Oswin's eyes | the goats, louder at the wall | knock or look | 07:15, cold early light |
 | Keep or tell | weight | a slow push-in on Lisuna | the goats drop away | the choice | 07:15 |
 | Dara's door | truth, and its cost | hold on Dara as she hears it | the ferry knots in her hands | -tha or "He asked for you" | 08:00 |
@@ -316,7 +317,7 @@ What each person carries into a scene:
 - **Whistling on Gran Canaria:** pre-conquest whistled speech on Gran Canaria is not yet sourced beyond Wikipedia.
 
 ## 6. Questions for Jessie
-1. **The harvest song's last line:** what does it do? A Pale person might know it, the way they know their true
+1. **The harvest song's last line** (it is sung now: Jessie, 25 Dec 2026): what does it do? A Pale person might know it, the way they know their true
    name. Should it ever be sung, and by whom?
 2. **The song moment:** is the first strand the right place for the act's one song, so many players never hear it?
 3. **Letterbox:** do you want bars in Lisuna's scenes?

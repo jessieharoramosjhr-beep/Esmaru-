@@ -1,0 +1,40 @@
+# The Last Line
+
+[Word script](Esmaru_The_Last_Line_Playable_Scene_and_Voice_Lines.docx) · [ElevenLabs lines, laid out for a phone](Esmaru_The_Last_Line_ElevenLabs_for_iPhone.docx) · [Dialogue and voice sheet](dialogue.md) · [ElevenLabs lines](elevenlabs.md)
+
+**A draft to discuss. Not built.** Jessie, 25 December 2026: “I want when Lisuna finds Aulinai dead to be super emotional, she runs over there screaming and breaks down”. A short version is in the game now: she kneels, taps the stone twice, and covers her with the cape or sits until the tide turns.
+
+**Voices:** 39 to record.
+
+## Status
+
+A draft for Jessie, 25 December 2026: "I want you to work on a script for a side quest, for if you find aluinai dead on the shore", "I want when lisuan finds alunai dead to be super emotional, she runs over there screaming and breaks down".
+
+**In the game now** (`strand` in `source/main/055zzzc-lisuna-days.js`): finding her, the two taps nobody answers, the cape, sitting until the tide turns, Ralena moving her name, Mateo finding the cape. **Not built:** everything else here.
+
+## What Jessie decided (25 December 2026)
+
+| Question | Answer |
+|---|---|
+| Who controls the run | You run her |
+| What she screams | "to scream her name and then just be like no no no, mom, mom I need help it's alunai, nooooo please wake up don't do this to me" |
+| After | "Player chooses to take her home, cover her face and leave, or to bury her there on the shore where she died" |
+| How you find her | Signs, no marker |
+| Who hears | "tap, depending on how much you tap the bigger the reaction, if you're not loud enough ralena will not come, the crew will hear but they will already be far away" |
+| How far | "she's not supposed to be close to her village so she has to yell to be heard" |
+| Why Aulinai ran at the men | Never answered |
+| Her body | Nothing held back |
+| What follows | A clue she keeps |
+| If Ralena comes | Holds her, says nothing |
+| Her grave, if carried home | They argue, then yes |
+| The harvest song | She finishes it |
+
+## To discuss
+
+1. **The last line.** "The field's empty. Go home. I'll bring the light." It is the line you sing when you stop waiting for somebody. Yes, or something else?
+2. **Asha.** Finishing the song can break the promise you made her. She finds out from your voice. Is she angry, or does she let it go, as written?
+3. **What is in the hand.** A strip of red wool off Gil's sleeve. The mended sleeve then has to be on his model from the third day.
+4. **Nothing in the corner of the screen says it matters how loud you are.** The only hint is the picture of the houses, small and far up. I think that is right, and it means many players will be alone on that beach.
+5. **At night.** One of the open times is after dark. Should the Pale hear her too? Not in the script.
+
+Made with `python3 tools/scripts/voice_script.py the-last-line`. Change the mission file in `tools/scripts/missions/`, not these pages.

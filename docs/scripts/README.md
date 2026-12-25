@@ -26,6 +26,7 @@ The new ones are made by `tools/scripts/voice_script.py` from `tools/scripts/mis
 | [The First Encounter](lisuna/day-03/the-first-encounter/) | Approach the Castilian unseen; Survive the Pale One | 12 to record, 12 optional |
 | [Where Have You Been](lisuna/day-03/where-have-you-been/) | plays straight after The First Encounter | 44 to record, 5 optional |
 | [The Hungry Men](lisuna/open/the-hungry-men/) | Optional, any open day. **Not built**: the script came first | 53 to record, 9 optional |
+| [The Last Line](lisuna/open/the-last-line/) | If she goes back to the first strand and finds Aulinai. **A draft to discuss, not built** (Jessie, 25 Dec) | 39 to record |
 
 ## Any day, as Lisuna or Mateo
 
