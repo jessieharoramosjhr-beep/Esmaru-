@@ -19,6 +19,8 @@ They need numpy, scipy, Pillow and Blender's `bpy`.
     python tools/people/pack.py     lisuna.npz work/template.npz work/ dumps/ hair/ <slug>       # writes game/characters/people/<slug>.*
     cp hair/<slug>.json hair/<slug>.bin game/characters/hair/
 
+For Mateo the three commands at the top of `mateo_body.py` stand in place of the `person.py` line: he stands on bones of his own.
+
 `lisuna.npz` comes from `tools/leads/lisuna_body.py`. `pack.py` needs `MESHOPT` set to an installed `meshoptimizer` (npm).
 
 Change the hair and `pack.py` has to run again (the hair's shade is stored with the skin). Change the face and all of it does.
@@ -30,7 +32,7 @@ Change the hair and `pack.py` has to run again (the hair's shade is stored with 
 | `skin.py` | paints the head: the painters for lines, spots, stubble and scars |
 | `mateo_body.py` | Mateo's own body: the shared one set on his bones, then the muscles and bones of `cast/mateo.py` `shape()`, his neck run into the new jaw, and the open sky each point sees worked out anew (`light`) because the face under it changed |
 | `sculpt.py` | the last hand on a finished head: `bones()` (cheekbone, hollow, jaw edge, chin, brow bone: where it runs, how much in mm, how wide), `lips()` (where they meet, to .1 mm), `lids()` (the opening of the eye from two drawn lines), `under_eyes()`, `blink()`, `ease()` |
-| `nose.py` | a nose built from what stands under the skin of one ([NOSE-ANATOMY.md](../../docs/research/NOSE-ANATOMY.md)): bone, cartilage, tip, wings, column, nostrils. `STRAIGHT` is Mateo's; another nose is another list of numbers |
+| `nose.py` | a nose built from what stands under the skin of one ([NOSE-ANATOMY.md](../../docs/research/NOSE-ANATOMY.md)): bone, cartilage, tip, wings, column, nostrils. `PROUD` is Mateo's; `STRAIGHT`, the one before it, Jessie turned down (it looked operated). Another nose is another list of numbers |
 | `body.py` | sun and dust, elbows, knees, feet, and the undyed goatskin everyone has on under their clothes, so nobody is ever undressed |
 | `pack.py` | eyes, lids and gaze; draws skin in under the game's clothes; two levels of detail; writes the files |
 | `lod.mjs` | the lighter list of triangles for a few metres off (meshoptimizer) |

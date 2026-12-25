@@ -70,10 +70,21 @@ def cuffs(z, O, pic):
     return wr, ring
 
 
+def calm(V, I, low, high):
+    """the sides of the neck, between two heights: the cords there were pulled out of a coarse net and bend the light within a millimetre or two, which shows as a wet streak on dry skin.
+    Which way the skin faces is evened out with its neighbours; its shape stays"""
+    P, N = V['p'].astype(float), V['n'][:, :3].astype(float) / 127; _, one, inv = np.unique(np.round(P * 20000).astype(int), axis=0, return_index=True, return_inverse=True); inv = inv.ravel(); Q, T = P[one], inv[I.reshape(-1, 3).astype(int)]; s = lambda a, b, x: (lambda u: u * u * (3 - 2 * u))(np.clip((x - a) / (b - a), 0, 1))
+    w = s(low, low + .02, Q[:, 1]) * s(high, high - .02, Q[:, 1]) * s(.020, .030, abs(Q[:, 0])) * s(.10, .09, abs(Q[:, 0])) * s(-.062, -.045, Q[:, 2]); M = np.zeros_like(Q); np.add.at(M, inv, N); unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=1), 1e-9)[:, None]; M = unit(M)
+    E = np.unique(np.sort(np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0); E = E[E[:, 0] != E[:, 1]]; c = np.maximum(np.bincount(E.ravel(), minlength=len(Q)), 1)[:, None]
+    for _ in range(10): a = np.zeros_like(M); np.add.at(a, E[:, 0], M[E[:, 1]]); np.add.at(a, E[:, 1], M[E[:, 0]]); M = unit(M + (a / c - M) * (.6 * w)[:, None])
+    k = w[inv] > 0; V['n'][k, :3] = np.round(M[inv][k] * 127).astype(V['n'].dtype); return int(k.sum())
+
+
 def person(L, t, folder, dumps, grooms, slug, brow=260):
     z = dict(np.load(f'{folder}/{slug}.npz', allow_pickle=True)); pics = f'{folder}/{slug}/'; nh, O = int(z['nh']), z['O'].astype(float); J = json.load(open(f'{dumps}/{slug}.json')); W = z['W'].copy(); W[:, 19] += W[:, 26:41].sum(1); W[:, 21] += W[:, 41:56].sum(1); z['W'] = W[:, :26]
     under_clothes(z, J); shade = np.ones(len(z['P'])); f = f'{grooms}/{slug}-shade.npy'; own = np.load(f) if os.path.exists(f) else shade; shade[:len(own)] = own; z['x_teeth_at'], z['x_tongue_at'] = t['x_teeth_P'], t['x_tongue_P']; cut = float(z['cut']); high = lambda b: (0, O[b][1], 0)
     V, I, head, sc = skin_block(z, None, shade, dict(elbow=high(4), wrist=high(19)), O[19][1] + cut, np.concatenate([t['hP'], z['P'][nh:]])); mid = z['eyes'][:, :3].mean(0) + [0, 0, .04 - t['eyes'][:, 2].mean()]; mid[0] = 0; E, EI = eye_block(z, *((34, 64) if LOOK[slug].get('sharp') else (18, 28)), mid=mid)
+    if 'calm' in LOOK[slug]: print('   neck evened out,', calm(V, I, *LOOK[slug]['calm']), 'points')
     fine = shorter(carried(*hair_list(L, np.load(pics + 'brows.npz'), brow), t, z), LOOK[slug].get('lash')); H, HI, hs, nl, count = pack_hairs(*fine); wr, ring = cuffs(z, O, pics + 'body.png'); P = V['p'].astype(float); a, b = I[:head // 3], I[head // 3:]; la, lb = lighter(P, a, 7600, .0016), lighter(P, b, 4200, .0030)
     blocks, at, data = {}, 0, b''
     for nm, q in (('skin', V), ('skinI', I.astype('<u2')), ('farI', np.concatenate([la, lb]).astype('<u2')), ('eye', E), ('eyeI', EI.astype('<u2')), ('hair', H), ('hairI', HI.astype('<u2'))): q = q.tobytes(); q += b'\0' * (-len(q) % 4); blocks[nm] = [at, len(q)]; data += q; at += len(q)

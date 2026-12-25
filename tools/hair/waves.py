@@ -3,7 +3,7 @@ ringlets.py paints locks of forty hairs for small tight curls; laid along a wide
 a dozen wisps that lie over one another, part, cross and stop at different lengths, so its end is a point of a few hairs and never cut straight. The locks
 are painted straight; ringlets.card() lays them along the way each curl really winds, on a strip that turns to the eye at every one of its points.
 Same form as curls.jpg (upper half: tone and depth, the hair's own number, how much of the pixel is hair; lower half: which way it runs), drawn by STRAND16
-(055zzz6za) through "pic" in the hair's file. Used by full-curls.py.
+(055zzz6za) through "pic" in the hair's file. Used by tight-curls.py and full-curls.py.
   python tools/hair/waves.py <out folder>                                                 (numpy, scipy, Pillow)"""
 import os, sys
 import numpy as np

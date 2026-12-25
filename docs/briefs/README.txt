@@ -172,3 +172,11 @@ docs/HAIR-AND-LOSS.md). The Reference Art line that her long loose hair stays he
 25 December update: Aulinai (Jessie: "Have her wear the Same outfit as" Lisuna "but in Different color", "she has slight variations, and tears that lisuna doesn't
 have"). The Reference Art brief, the Game Bible and the Development Notes open with it (tools/briefs/update-2026-12-25-aulinai.json; docs/CLOTHING.md
 "Aulinai's dress", docs/research/PEOPLE-LOOK.md, pictures in qa/aulinai-look).
+
+25 December update: blood and wounds on the bare skin of everyone with a model of their own. The Reference Art brief, the Development Notes and the
+Playtest Screenshots open with it (tools/briefs/update-2026-12-25-blood-skin.json; docs/WOUNDS.md "On the people with models of their own", pictures in qa/wounds).
+
+25 December update: Mateo has his own face, body, wavy dark hair, goatee and clothes (Jessie: "just make him look good/attractive", "Give him a goatee, at the start of
+the game, it's his way of rebelling as he does", "Why does he look so big whenever he has clothes on?", "tone it down make it wavy"). The Reference Art brief, the Game
+Bible and the Development Notes open with it (tools/briefs/update-2026-12-25-mateo.json; docs/MATEO.md, docs/CLOTHING.md "Why he looked huge in clothes",
+docs/research/CASTILIAN-FACES.md, pictures in qa/mateo).

@@ -127,6 +127,6 @@ def pack(path, name, M, oc, gd, G, meta, far=None, flip=True):
     a, i, info['nearRuns'] = part(M, oc, gd); info['near'] = [len(M.P), len(M.I) * 3]; b = a + i
     if far is not None: a2, i2, info['farRuns'] = part(*far); info['far'] = [len(far[0].P), len(far[0].I) * 3]; b += a2 + i2
     J = dict(version=2, box=[lo.round(5).tolist(), hi.round(5).tolist()], **info, stride=24, wire=WIRE, **meta)
-    more = {k: J.pop(k) for k in ('nb', 'hold', 'jaw') if k in J}         # which guides rub on which, how stiff they are, and the one the jaw carries
+    more = {k: J.pop(k) for k in ('nb', 'hold', 'most', 'pace', 'jaw') if k in J}         # which guides rub on which, how stiff they are, how far and how fast they may leave their place, and the one the jaw carries
     if G is not None: J['guides'] = dict(G=int(G.shape[0]), N=int(G.shape[1]), rest=(G * F).round(4).reshape(-1).tolist(), **more)
     open(f'{path}/{name}.bin', 'wb').write(b); json.dump(J, open(f'{path}/{name}.json', 'w'), separators=(',', ':')); return len(b)

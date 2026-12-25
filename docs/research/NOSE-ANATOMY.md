@@ -4,6 +4,10 @@ Jessie, 25 Dec 2026, on Mateo's new head: "Fix that nose, look at nose Anatomy a
 This page is for whoever sculpts, paints or lights a nose. Section 5 is the build list. His whole face is in `CASTILIAN-FACES.md`; this page is finer on
 the nose, so where the two differ on a nose number, use this one.
 
+**Read this first (25 Dec 2026, later the same day):** the nose built from section 5 is not in the game. Jessie, on seeing it: "lol he still looks like he got a nose job from Turkey". The one he has is `PROUD` in
+`tools/people/nose.py`: longer (48.9 mm to its foot instead of 44.5), broad at the bone, a little proud a third of the way down and never dipping, the tip full and hanging by a
+millimetre. Its measures and the reasons stand there and win over 5.1, 5.2 and 5.5. The anatomy, the light and the faults on this page still hold.
+
 **What decides:** Jessie's painted heads (front, side, three quarter) set the shape. Anatomy says how a real nose makes that shape. Real men's
 measures only say how far is too far.
 
@@ -98,7 +102,7 @@ Tones on the front head, with the ridge as 1.00 [J]. Display values, so compare 
 
 Also: nostrils as flat ovals, or as slots along the middle line. A hard line cut between tip and wing. A round ball for a tip. The two sides exact mirror copies. An even shine all over.
 
-## 5. Build list for Mateo
+## 5. Build list for Mateo (of the first nose, turned down: see the top of the page)
 
 **Order:** ridge line and ridge width together, then tip and the plane under it, wings, nostrils, grooves, sill and lip, and only then skin. Look at it in plain clay from
 the front, three quarter, side and below before any paint.

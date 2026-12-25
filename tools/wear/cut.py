@@ -169,6 +169,8 @@ class Net:
         s.touch = s.region.copy()
         for i, p in enumerate(P):
             if 'hips' in p.o: s.touch[(s.pc == i) & (s.U[:, 1] > p.o['hips'])] = 0
+            # S.apart = (share, down): the upper `share` of a sleeve's or cap's width, `down` cm from the shoulder, lies on breast and back when the arm hangs. It keeps its place among the layers with them, else a fold behind the armhole works its way out through the coat
+            if getattr(st, 'apart', None) and p.on[:3] == 'arm': k = s.pc == i; s.touch[k & (np.abs(s.U[:, 0]) < st.apart[0] * np.abs(s.U[k, 0]).max()) & (s.U[:, 1] > -st.apart[1])] = 0
         ar = np.abs(cr2(s.U[s.T[:, 1]] - s.U[s.T[:, 0]], s.U[s.T[:, 2]] - s.U[s.T[:, 0]])) * .5e-4; s.area = np.zeros(s.n); [np.add.at(s.area, s.T[:, j], ar / 3) for j in range(3)]; s.tarea = ar
         num = {id(p): i for i, p in enumerate(P)}; s.pairs = []
         for (a, ea), (b, eb), kind, o in st.seams: s.pairs.append((s.at[num[id(a)]][ea] + s.start[num[id(a)]], s.at[num[id(b)]][eb] + s.start[num[id(b)]], kind, o))
@@ -197,10 +199,17 @@ class Net:
 
 class Sim:
     """one state of the net in the solver; welded: the seams are one thread"""
-    def __init__(s, N, X, welded, tight=1.):
+    def __init__(s, N, X, welded, tight=1., body=None):
         s.N = N; of = s.of = N.weld() if welded else np.arange(N.n); n = s.n = of.max() + 1; g = lambda a, f=np.add: (lambda o: (f.at(o, of, a), o)[1])(np.zeros(n) if f is np.add else np.full(n, -1e9)); cnt = np.bincount(of); mean = lambda a: np.bincount(of, a, n) / cnt
         x = np.stack([mean(X[:, k]) for k in range(3)], 1); mass = g(N.area * N.weight); off = mean(N.thick) * .5 + 3e-4 + (N.h * .01) ** 2 / .4; T = of[N.T].astype(np.int32); lay = g(N.layer.astype(float), np.maximum).astype(np.int32); reg = np.zeros(n, np.int32); reg[of[::-1]] = N.touch[::-1]
-        good = (T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2]); T = T[good]; s.T = i4(T); s.lay, s.mass = lay, mass; s.h = C('cl_new', n, f8(x), f8(mass), f8(off), f8(mean(N.mu)), i4(lay), i4(reg), len(T), s.T)
+        # and where a sleeve is sewn to the body the thread belongs to neither: else, in the armpit, the net beside the seam is taken for the other part and the sleeve is pushed inside the coat it lies against
+        if getattr(N.set, 'apart', None): lo, hi = np.full(n, 99), np.full(n, -1); np.minimum.at(lo, of, N.touch); np.maximum.at(hi, of, N.touch); reg = np.where(lo != hi, 1000 + np.arange(n), reg).astype(np.int32)
+        good = (T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2]); T = T[good]
+        # the solver takes a triangle's own face for its outer side. In a doubled fold the middle ply faces the body, and what is worn over it would be pushed in there and come out through the fold: such points lie in no order, they only keep to the side they are on
+        if body is not None:
+            f = np.cross(x[T[:, 1]] - x[T[:, 0]], x[T[:, 2]] - x[T[:, 0]]); f /= np.linalg.norm(f, axis=1, keepdims=True).clip(1e-12); c = x[T].mean(1); t_, w_, _ = nearest(c, *body, .25); a = c - np.einsum('ij,ijk->ik', w_, body[0][body[1][np.maximum(t_, 0)]]); a /= np.linalg.norm(a, axis=1, keepdims=True).clip(1e-9)
+            turned = np.zeros(n, bool); turned[T[(t_ >= 0) & ((f * a).sum(1) < .15)]] = True; reg = np.where(turned, 1000 + np.arange(n), reg).astype(np.int32); T = np.stack([np.take_along_axis(T, (np.argmax(turned[T], 1)[:, None] + j) % 3, 1)[:, 0] for j in range(3)], 1)      # a triangle counts for the part its first corner is on
+        s.T = i4(T); s.lay, s.mass = lay, mass; s.h = C('cl_new', n, f8(x), f8(mass), f8(off), f8(mean(N.mu)), i4(lay), i4(reg), len(T), s.T)
         U, TT = N.U * .01, N.T[good]; e = np.concatenate([TT[:, [0, 1]], TT[:, [1, 2]], TT[:, [2, 0]]]); c = np.concatenate([TT[:, 2], TT[:, 0], TT[:, 1]]); ew = of[e]; k = np.sort(ew, 1); o = np.lexsort((k[:, 1], k[:, 0])); k, e, c = k[o], e[o], c[o]; new = np.r_[True, (k[1:] != k[:-1]).any(1)]; first = np.where(new)[0]; m = np.diff(np.r_[first, len(k)])
         d = U[e[:, 1]] - U[e[:, 0]]; L = np.linalg.norm(d, axis=1); Lm = np.minimum.reduceat(L, first); an = np.arctan2(d[first, 1], d[first, 0]) - np.radians([p.o.get('grain', 0.) for p in N.set.pieces])[N.pc[e[first, 0]]]; sk = np.sin(2 * an) ** 2; sh = N.shear[e[first, 0]]; give = sk ** 2 / sh; give[N.pc[e[first, 0]] != N.pc[e[first, 1]]] = 0
         ij, LL, gv, kd = [of[e[first]]], [Lm * tight], [give], [np.zeros(len(first), int)]
@@ -313,7 +322,12 @@ class Dresser:
                 c, a, d = b['ring']; q = r[:, [0, 2]] - c; ok &= np.hypot(*q.T) > np.interp(np.arctan2(q[:, 0], q[:, 1]), a, d, period=2 * np.pi) + b['taut'] * .01
             p[ok] = np.maximum(p[ok], b['press'])
         C('cl_press', sim.h, f8(p))
-    def make(s, N, X, welded): m = Sim(N, X, welded); reg = np.zeros(m.n, int); reg[m.of[::-1]] = N.region[::-1]; m.reg = reg; m.piece = np.zeros(m.n, int); m.piece[m.of[::-1]] = N.pc[::-1]; m.press = welded; return m
+    def make(s, N, X, welded): m = Sim(N, X, welded, body=(s.B.put(s.pose), s.B.T) if welded and getattr(s.set, 'apart', None) else None); reg = np.zeros(m.n, int); reg[m.of[::-1]] = N.region[::-1]; m.reg = reg; m.piece = np.zeros(m.n, int); m.piece[m.of[::-1]] = N.pc[::-1]; m.press = welded; return m
+
+    def afresh(s, m):
+        """the same clothes given to the solver again: which folds lie doubled is looked up anew (S.apart)"""
+        if not getattr(s.set, 'apart', None): return m
+        N, X, r = m.N, m.X(), m.rest(); m.free(); m = s.make(N, X, True); m.set_rest(r); return m
 
 
 def refine(A, X, N):
@@ -346,6 +360,18 @@ def tuck(N, X, of, gap=.0010, reach=.035, log=print):
     log(f'  tucked in: {int((moved > 1e-4).sum())} points, the furthest {moved.max() * 1000:.0f} mm'); return P[of]
 
 
+def hug(N, X, of, part, low, high, off=.0035, log=print):
+    """S.hug = (part, low, high, off): between these heights (metres, standing) cloth that was cut to the limb lies on it. A roll that the solver leaves at a seam, more than `off` metres from the skin, is laid flat and evened out"""
+    B = N.set.B; BP = B.put(IDLE); m = of.max() + 1; c = np.bincount(of); P = np.stack([np.bincount(of, X[:, j], m) for j in range(3)], 1) / c[:, None]; mine = np.zeros(m, bool); mine[of[np.isin(N.pc, [i for i, p in enumerate(N.set.pieces) if p.part == part])]] = True
+    T = of[N.T]; e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); e = np.concatenate([e, e[:, ::-1]]); deg = np.bincount(e[:, 0], minlength=m).clip(1); near = lambda a: np.bincount(e[:, 0], a[e[:, 1]], m) / deg; full = lambda y: np.clip((y - low) / .02, 0, 1) * np.clip((high - y) / .02, 0, 1)
+    t, w, d = nearest(P, BP, B.T, .1); roll = mine & (t >= 0) & (d > off); w_ = roll * full(P[:, 1])
+    for _ in range(4): w_ = np.maximum(w_, near(w_) * mine)          # the roll and a finger's breadth round it
+    old = P.copy()
+    for _ in range(40):
+        P = P + (np.stack([near(P[:, j]) for j in range(3)], 1) - P) * (.5 * w_)[:, None]; k = np.where(w_ > .01)[0]; t, w, d = nearest(P[k], BP, B.T, .1); q = B.T[np.maximum(t, 0)]; s = np.einsum('ij,ijk->ik', w, BP[q]); v = P[k] - s; v *= np.sign(d)[:, None]; v /= np.linalg.norm(v, axis=1, keepdims=True).clip(1e-9); P[k] = P[k] * (1 - w_[k, None]) + w_[k, None] * (s + v * np.clip(d, .0014, off)[:, None])
+    log(f'  laid flat: {int(roll.sum())} points of {part}, the furthest {np.linalg.norm(P - old, axis=1).max() * 1000:.0f} mm'); return P[of]
+
+
 TEACH = ('sit', 'run left', 'run right', 'crouch', 'climb', 'bend', 'arms up', 'reach', 'kneel')       # what the cloth does in these poses teaches the points which bones to follow
 
 
@@ -364,13 +390,13 @@ def drape(st, fine=.7, coarse=1.5, log=print, teach=True):
     if fine < coarse:
         m.free(); F = Net(st, fine); F.tied = []; X = refine(N, X, F); gap = lambda a, b: np.linalg.norm(X[a] - X[b], axis=1)
         was_ = [b[::-1] if n[1][0] > n[1][-1] else b for (a, b, k, o), n in zip(F.pairs, N.pairs)]; F.pairs = [(a, min((b, b[::-1]), key=lambda q: gap(a, q).sum()), k, o) for a, b, k, o in F.pairs]      # the cloth is sewn by now: the way round that lies together is the right one
-        print('  seams that were joined the wrong way round:', [st.pieces[F.pc[p[0][0]]].name + ' to ' + st.pieces[F.pc[p[1][0]]].name for p, w in zip(F.pairs, was_) if (p[1] != w).any()], 'widest gap', f'{max(gap(a, b).max() for a, b, _, _ in F.pairs) * 1000:.0f} mm'); of = F.weld(); X = smooth(F, X, of, 1); N = F; m = D_.make(N, X, True); say('finer:', N.n, 'points'); D_.go(m, IDLE, 25, sub=16, damp=6); o = dict(sub=16, damp=2.5, setf=2.2)
+        print('  seams that were joined the wrong way round:', [st.pieces[F.pc[p[0][0]]].name + ' to ' + st.pieces[F.pc[p[1][0]]].name for p, w in zip(F.pairs, was_) if (p[1] != w).any()], 'widest gap', f'{max(gap(a, b).max() for a, b, _, _ in F.pairs) * 1000:.0f} mm'); of = F.weld(); X = smooth(F, X, of, 1); X = tuck(F, X, of, gap=.0016, log=lambda *a: 0) if getattr(st, 'apart', None) else X; N = F; m = D_.make(N, X, True); say('finer:', N.n, 'points'); D_.go(m, IDLE, 25, sub=16, damp=6); o = dict(sub=16, damp=2.5, setf=2.2)
         for nm, q, k in (('sits', BD.POSES['sit'], 42), ('stands', IDLE, 34), ('knee up', BD.POSES['climb'], 40), ('other arm', BD.POSES['run right'], 36), ('stands', IDLE, 34), ('bends', limbs(bend=30, hipL=20, hipR=20, fwdL=60, fwdR=60, elL=95, elR=95, armL=10, armR=10), 34), ('stands', IDLE, 34)):
             if nm in skip: continue
-            D_.go(m, q, k, hold=8, **o); far = slid(m.X()) if nm == 'stands' else ''; say(nm, far)
+            m = D_.afresh(m); D_.go(m, q, k, hold=8, **o); far = slid(m.X()) if nm == 'stands' else ''; say(nm, far)
             if far: raise SystemExit('a garment has come off in the last poses: see S.skip, S.belt')
-        r = m.rest(); m.set_rest(r * .8); D_.go(m, IDLE, 50, sub=16, damp=3.5); X = m.X(); st.rest = m.rest()
-    say('settled'); of = m.of; m.free(); return N, tuck(N, X, of), of
+        m = D_.afresh(m); r = m.rest(); m.set_rest(r * .8); D_.go(m, IDLE, 50, sub=16, damp=3.5); X = m.X(); st.rest = m.rest()
+    say('settled'); of = m.of; m.free(); X = tuck(N, X, of); return N, hug(N, X, of, *st.hug) if getattr(st, 'hug', None) else X, of
 
 
 def load(name):

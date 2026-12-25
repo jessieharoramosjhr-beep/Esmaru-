@@ -1224,6 +1224,7 @@ function rig97FootRoll(g, run, shoe) {
 // Positive roll swings a hanging arm toward +X. The left shoulder sits at -X.
 // Reserve the elbow radius outside the waist, accounting for the bind pose's natural flare.
 function armSpace16(D,O){
+  if(D.armRoom16!=null)return D.armRoom16; // measured on the body itself (MATEO16.hang)
   const half=Math.max(D.waH||0,(D.shH||D.shX)*.83,(D.hipH||0)*.9);
   const rest=Math.min(Math.abs(O[4][0]),Math.abs(O[6][0]));
   return Math.min(.34,Math.max(.085,(half+(D.uaR||.05)+.009-rest)/Math.max(.1,D.ua)));
@@ -1283,8 +1284,8 @@ function rig97Write(base, L, D, dn, o, A) {
     const room=armSpace16(D,O);
     // Lisuna's native mesh already hangs away from the ribs in bind space. A
     // generic avatar's spread plus a minimum clearance kept the elbows splayed.
-    if(D.lisunaMesh&&!o.air124){
-      const loose=Math.min(.145,room)+.024*Math.sin(t*1.9);
+    if((D.lisunaMesh||D.armRoom16!=null)&&!o.air124){
+      const loose=Math.min(D.lisunaMesh?.145:.34,room)+.024*Math.sin(t*1.9);
       const drive=Math.max(0,Math.min(1,m||0)),phase=ph||0;
       const swing=Math.sin(phase-.22)*drive;
       lz=-loose-.036*Math.max(0,swing);rz=loose-.036*Math.min(0,swing);
@@ -1340,7 +1341,7 @@ function rig97Write(base, L, D, dn, o, A) {
   hTRS(L[16], lc[0], lc[1], lc[2], lClavRx, 0, lClavRz);
   hTRS(L[17], rc[0], rc[1], rc[2], rClavRx, 0, rClavRz);
   const lu = loc(3), ru = loc(5);
-  const mbS = (D.mbS && !D.lisunaMesh && typeof HMB !== 'undefined') ? HMB.ab : 0;
+  const mbS = (D.mbS && !D.lisunaMesh && !(D.armRoom16 != null && freeArms16(o)) && typeof HMB !== 'undefined') ? HMB.ab : 0;
   hTRS(L[3], lu[0], lu[1], lu[2], la - lClavRx, o._ly || 0, lz - mbS);
   hTRS(L[5], ru[0], ru[1], ru[2], ra - rClavRx, o._ry || 0, rz + mbS);
   const lfa = loc(4), rfa = loc(6);

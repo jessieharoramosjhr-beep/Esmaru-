@@ -6,7 +6,11 @@ ones over the longer, and end at different heights, each tip winding tighter tha
 quieter than the ends (its own weight draws it straight near the root). Under everything short hair lies along the skin, so no scalp shows between two clumps.
 Where hair begins at the face there is no line: down, then single hairs, then thin wisps, then clumps.
 Fits anyone. tall: how far it stands off the head; long: how long it is; loose: how wide it winds; full: how many clumps; part: where it parts, metres to the
-person's own left; fringe: the single curls that fall on the forehead, (degrees from the middle, degrees behind the line, length, how far to the side it leans);
+person's own left; cut: the same hair cut to a shape and brushed back by hand, with no parting (dark-curls.py). flank: how much closer it lies at the sides; crest: how much higher it
+stands over the forehead, metres; sweep: to which side it goes over (-1 the person's right, 1 the left); trim: how much shorter it is at the sides; tail: how much longer in
+the nape, metres; lift: how soon it rises off the skin at the hairline; top: how much wider it curls up there; fine: how many more points a curl on top gets; wave: 1 opens every curl into a wave
+(dark-waves.py): a turn takes more than twice as much hair, it swings from side to side instead of round, and neighbours swing together;
+fringe: the single curls that fall on the forehead, (degrees from the middle, degrees behind the line, length, how far to the side it leans);
 cap: the same hair under a soft cap, saved as <name>-cap: (height of the cap's edge over the middle of the head, metres on a head of common size; how much it rises
 toward the face, and toward the person's own left; how thick the hair under it stays): pressed flat above that edge, its curls bursting out under it"""
 from scipy.interpolate import CubicSpline
@@ -21,7 +25,7 @@ def field(seed, scale, n=9):
     r = np.random.default_rng(seed); k = unit(r.normal(0, 1, (n, 3))) * r.uniform(.7, 1.4, (n, 1)) * 2 / scale; p = r.uniform(0, TAU, n); return lambda q: np.sin(q @ k.T + p).sum(-1) / np.sqrt(n / 2) * .7
 
 
-def head(P, look, tall, long, loose, full, part, fringe, cap, seed):
+def head(P, look, tall, long, loose, full, part, fringe, cap, seed, cut=None):
     H, K, C, r = P.H, P.K, P.C, np.random.default_rng(seed); az_, th_ = lambda q: np.abs(angles(q)[0]) / DEG, lambda q: angles(q)[1] / DEG
     A, B = H.on_scalp(direction(np.array([part / .075, np.pi * .985]), np.array([47., 24.]) * DEG)); P.groom = dict(part=(A, B), thick=np.array([[0, .0006], [.010, .0024], [.03, .0036], [.6, .0040]]), front=(.10, .9), back=0., side_back=.08, down=.22, leave=(-.2, -.15))
     t0, a0 = (np.arange(H.NT) + .5) / H.NT * 180, np.abs((np.arange(H.NA) + .5) / H.NA * 360 - 180); ear = S(60, 72, a0) * S(146, 130, a0) * S(56, 70, t0)[:, None]; H.bare = np.maximum(H.bare, H.full * (1 - ear) + H.bare * ear)      # the true skull at the back (thin-curls.py)
@@ -30,26 +34,27 @@ def head(P, look, tall, long, loose, full, part, fringe, cap, seed):
     an_ear = lambda q, k=1.: np.hypot((az_(q) - 101) / (11 * k), (th_(q) - 97) / (15 * k)) < 1
     over = lambda p: (lambda v: v[..., 1] - (cap[0] * K + cap[1] * v[..., 2] + cap[2] * v[..., 0]))(p - C)          # how far above the cap's edge
 
+    flank, crest, sweep, trim, lift, top, tail, fine, wave = ((cut or {}).get(k, 0.) for k in ('flank', 'crest', 'sweep', 'trim', 'lift', 'top', 'tail', 'fine', 'wave'))      # a cut (dark-curls.py): 0 everywhere is the head of curls that parts by itself
     seam = lambda z: part * K * np.clip((z - C[2]) / (.09 * K) + .2, 0, 1)                                  # the parting: how far to the left, by depth; it runs into the crown
     def way(p, turn):
         """which way hair lies: away from the parting over the top, down the sides and back over the ears, down the back; and out from the head"""
-        n = unit(p - C); a, th = angles(n); th = th / DEG; x = p[:, 0] - C[0] - seam(p[:, 2]); lat = np.tanh(x / (.0010 + .034 * S(.005, -.035, p[:, 2] - C[2]))); front = S(.02, .55, n[:, 2]) * S(100, 66, th); brow = S(62, 28, np.abs(a) / DEG) * S(36, 48, th) * S(92, 74, th)
-        v = np.stack([lat * (1 - S(45, 88, th) * .85), -(.12 + 1.0 * S(25, 78, th) * (1 - .55 * brow)), -((.62 * (1 - front) + .30 * front) * S(-.95, -.30, n[:, 2]) + .10 * S(60, 100, th))], 1); v = unit(v - n * dot(v, n)); b = np.cross(n, v); return unit(v * np.cos(turn)[:, None] + b * np.sin(turn)[:, None]), n
+        n = unit(p - C); a, th = angles(n); th = th / DEG; x = p[:, 0] - C[0] - seam(p[:, 2]); lat = np.tanh(x / (.0010 + .034 * S(.005, -.035, p[:, 2] - C[2]))) if not cut else sweep * S(-.05, .02, p[:, 2] - C[2]) + (1 - abs(sweep)) * np.tanh(x / (.040 * K)); front = S(.02, .55, n[:, 2]) * S(100, 66, th); brow = S(62, 28, np.abs(a) / DEG) * S(36, 48, th) * S(92, 74, th)
+        v = np.stack([lat * (1 - S(45, 88, th) * .85), -(.12 + 1.0 * S(25, 78, th) * (1 - .55 * brow)), -((.62 * (1 - front) + (.62 if cut else .30) * front) * S(-.95, -.30, n[:, 2]) + .10 * S(60, 100, th))], 1); v = unit(v - n * dot(v, n)); b = np.cross(n, v); return unit(v * np.cos(turn)[:, None] + b * np.sin(turn)[:, None]), n
 
     def volume(u):
         """how far the outermost hair stands off the head in a direction, metres"""
-        a, th = np.abs(angles(u)[0]) / DEG, angles(u)[1] / DEG; low = S(95, 125, th); side = np.exp(-((a - 95) / 42) ** 2); return K * tall * (.0215 + .0060 * S(48, 14, th) + .0068 * S(52, 92, th) * (.35 + .65 * side) + .0030 * S(130, 180, a) - .0110 * low - .0060 * S(62, 30, a) * S(20, 42, th)) * (1 + .20 * n7(u) + .10 * n2(u))
+        a, th = np.abs(angles(u)[0]) / DEG, angles(u)[1] / DEG; low = S(95, 125, th); side = np.exp(-((a - 95) / 42) ** 2); return K * tall * (.0215 + .0060 * S(48, 14, th) + .0068 * S(52, 92, th) * (.35 + .65 * side) + .0030 * S(130, 180, a) - .0110 * low - .0060 * S(62, 30, a) * S(20, 42, th) * (0 if cut else 1)) * (1 - flank * S(38, 74, th)) * (1 + .20 * n7(u) + .10 * n2(u)) + K * crest * (1 - .25 * wave) * S(75, 25, a) * S(4, 16, th) * S(62, 40, th) * (1 + .25 * n7(u))
 
     def floor(p):
         """how far down hair hangs, by direction: to the brow in front, over the upper half of the ears, to the end of the nape behind"""
-        a = az_(unit(p - C)); return K * np.interp(a, [0, 48, 60, 76, 106, 116, 132, 180], [.036, .026, -.004, -.010, -.012, -.058, -.080, -.092]) * (1 + (long - 1) * .8 * S(100, 125, a))
+        a = az_(unit(p - C)); return K * np.interp(a, [0, 48, 60, 76, 106, 116, 132, 180], np.array([.036, .026, -.004, -.010, -.012, -.058, -.080, -.092]) - tail * np.array([0, 0, 0, 0, 0, .6, 1., 1.])) * (1 + (long - 1) * .8 * S(100, 125, a))
 
     def fall(q, L, lay, sd, m=30, own=.16, till=None, rise=.030):
         """the middle line of every clump: off the skin at its root, over the skull at its own depth in the hair, and from the widest part of the head down by its weight"""
-        u = np.random.default_rng(sd); g = .42 * n1(q) + .24 * n2(q) + u.normal(0, own, len(q)); bend = .55 * n3(q) + u.normal(0, .28, len(q)); p = H.on_scalp(q, -.0004); X = [p]; d = None; ds = (L / (m - 1))[:, None]; s = np.zeros(len(q)); out = u.uniform(-.12, .30, len(q)); n0 = unit(q)
+        u = np.random.default_rng(sd); g = .42 * n1(q) + .24 * n2(q) + u.normal(0, own, len(q)); bend = .55 * n3(q) + u.normal(0, .28, len(q)); p = H.on_scalp(q, -.0004); X = [p]; d = None; ds = (L / (m - 1))[:, None]; s = np.zeros(len(q)); out = u.uniform(-.12, .30, len(q)); n0 = unit(q); inn0 = inn(q)
         for j in range(1, m):
             t = j / (m - 1); v = p - C; on = S(-.045 * K, .012 * K, v[:, 1])[:, None]; f, n = way(p, g * (1 - .3 * t) + bend * t); flat = unit(n * [1, .0, 1]); want = unit(f * on + (-UP + flat * (out * t - np.interp(az_(n), [60, 110, 150], [0, .12, .42]) * S(-.015, -.05, v[:, 1] / K))[:, None]) * (1.02 - on)); d = want if d is None else unit(mix(want, d, .50)); p = p + d * ds; s = s + ds[:, 0]
-            v = p - C; R = np.linalg.norm(v, axis=1); w = v / R[:, None]; h = volume(w) * lay * S(-.002, rise * K, s) ** .8 + .0010
+            v = p - C; R = np.linalg.norm(v, axis=1); w = v / R[:, None]; h = volume(w) * lay * S(-.002, (rise * (1 - lift * S(12, 2, inn0)) if cut else rise) * K, s) ** .8 + .0010
             if cap: h = np.where(over(p) > -.004, np.minimum(h, cap[3] * K * (.25 + .75 * lay) + .0008), h * (1 + .22 * S(-.045, -.012, over(p))))
             need = np.maximum(H.rad(w) + h, H.rad(w, True) + np.minimum(h, .0045 * K) * S(.004, .02, s)); R = np.where(R < need, mix(R, need, .75), mix(R, need, .70 * on[:, 0])); p = C + w * R[:, None]
             low = v[:, 1] < -.035 * K
@@ -73,10 +78,14 @@ def head(P, look, tall, long, loose, full, part, fringe, cap, seed):
         if cap: room = np.minimum(room, np.where(over(x) > -.002, .22, 1)); g = g * np.where(over(x) > -.002, .75, 1.)
         e = B * np.sin(f)[:, None] + N * (np.cos(f) * np.minimum(room, flat))[:, None]; return x, T, N, B, g, f, e, t
 
-    slim = (.22 + .78 * S(0, .17, np.linspace(0, 1, 84))) * (1 - .45 * S(.70, 1., np.linspace(0, 1, 84)))      # a lock leaves the skin as a narrow bundle and ends in a point
+    slim = (.22 + .78 * S(0, .17, np.linspace(0, 1, 84))) * (1 - (.45 + .22 * wave) * S(.70 - .12 * wave, 1., np.linspace(0, 1, 84)))      # a lock leaves the skin as a narrow bundle and ends in a point
     def clump(i, q, ax, R, pitch, lay, sd, big=1.5, slip=1.6, one=1.0, w=.0050, far=1, layer=5., tight=1., per=6.3, most=22):
         """one curl: broad locks a little out of step, thinner ones that leave them toward the end, a few hairs that have let go"""
-        u = np.random.default_rng(sd * 7919 + i); hand = 1 if n4(q[None])[0] > -.10 else -1; ph = 2.6 * n3(q[None] * 1.5)[0] + u.normal(0, .7); flat = float(np.clip(u.normal(.62, .24), .30, 1.)); x, T, N, B, g, f, e, t = wound(ax, R, pitch, ph, hand, sd * 31 + i, flat, tight); k0 = M.nl; f0 = F.nl
+        u = np.random.default_rng(sd * 7919 + i); hand = 1 if n4(q[None])[0] > -.10 else -1; ph = 2.6 * n3(q[None] * 1.5)[0] + u.normal(0, .7) * (1 - .55 * wave); flat = float(np.clip(u.normal(.62, .24), .30, 1.)) * (1 if not cut else .74); pitch = pitch * (1 + 1.0 * wave); R = R * (1 + .30 * wave); flat = flat + (.34 - flat) * wave; tight = tight * (1 - .5 * wave); per = per * (1 + .15 * wave); w = w * (1 - .16 * wave * (layer < 8)); x, T, N, B, g, f, e, t = wound(ax, R, pitch, ph, hand, sd * 31 + i, flat, tight)
+        if cut and layer < 7:       # on top of a cut head no lock stands up out of the others as a ring one can see through: it is laid down among them, less wound
+            v = x + e * g[:, None] - C; h = np.linalg.norm(v, axis=1); v = v / h[:, None]; out = (h - H.rad(v, True) - volume(v)) / K; o = int(out.argmax())
+            if out[o] > .0100 - .0050 * wave and th_(v[o][None])[0] < 60: ax = C + (ax - C) * (1 - (out[o] - .002) * K / h[o] * S(0, .3, np.linspace(0, 1, len(ax))))[:, None]; x, T, N, B, g, f, e, t = wound(ax, R * .6, pitch, ph, hand, sd * 31 + i, flat, tight)
+        k0 = M.nl; f0 = F.nl
         L = np.linalg.norm(np.diff(ax, axis=0), axis=1).sum(); rows = int(np.clip(round(L / pitch * per) + 5, 8, most)); w = w * K * u.uniform(.80, 1.20); mir = u.random() < .5; nb = 1 + int(big - 1 + u.random())
         for j in range(nb):
             o = (0 if j == 0 else (-1) ** j * u.uniform(.35, .75)); f2 = f + hand * o + u.normal(0, .25) * t; g2 = g * (1 if j == 0 else u.uniform(.80, 1.20)); e2 = B * np.sin(f2)[:, None] + N * (np.cos(f2) * flat)[:, None]; y = clear(x + e2 * g2[:, None] + (B * (u.normal(0, .0030) * (.4 + .6 * t))[:, None] + N * (u.uniform(-.0022, .0012) * S(0, .2, t))[:, None]) * (j > 0) * K); m = 84 if j == 0 else int(84 * u.uniform(.74, 1.))
@@ -94,28 +103,29 @@ def head(P, look, tall, long, loose, full, part, fringe, cap, seed):
 
     def lengths(q, sd):
         """how long the hair is by where it grows, and how much sooner or later than its neighbours it ends"""
-        u = np.random.default_rng(sd); a, th = az_(q), th_(q); nape = S(115, 150, a) * S(92, 122, th); temple = S(70, 40, a) * S(30, 48, th); L = K * long * (.118 - .058 * nape - .020 * temple - .020 * S(60, 95, th) * (1 - nape)) * u.uniform(.80, 1.16, len(q))
+        u = np.random.default_rng(sd); a, th = az_(q), th_(q); nape = S(115, 150, a) * S(92, 122, th); temple = S(70, 40, a) * S(30, 48, th); L = K * long * (.118 - .058 * nape - .020 * temple - .020 * S(60, 95, th) * (1 - nape)) * u.uniform(.80, 1.16, len(q)) * (1 - trim * S(38, 80, th) * (1 - nape)) + K * tail * nape
         return L, K * u.normal(0, .0105, len(q))
     # 1. short hair lying along the skin
-    q = places(230, seed + 31, 10., 5.); p = H.on_scalp(q); q = q[(np.abs(p[:, 0] - seam(p[:, 2])) > .0075 * K) | (th_(q) > 75)]; L = np.full(len(q), .052 * K); X = fall(q, L, np.full(len(q), .10), seed + 32, m=16); X = [resample(x[:max(int(np.argmax(np.r_[inn(unit(x - C)) < 5., True])), 4)], 12)[0] for x in X]
+    q = places(230, seed + 31, 10., 5.); p = H.on_scalp(q); q = q[(np.abs(p[:, 0] - seam(p[:, 2])) > .0075 * K) | (th_(q) > 75) | bool(cut)]; L = np.full(len(q), .052 * K); X = fall(q, L, np.full(len(q), .10), seed + 32, m=16); X = [resample(x[:max(int(np.argmax(np.r_[inn(unit(x - C)) < 5., True])), 4)], 12)[0] for x in X]
     for i, x in enumerate(X): R_.card(M, H, clear(x, .0010), W_.BED, K * r.uniform(.0085, .0120), 5, mirror=r.random() < .5, layer=0, turn=False, roll=r.normal(0, .10), bulge=.12, thin=1 - .65 * S(.45, 1., np.linspace(0, 1, 12)) * S(26, 14, inn(unit(x - C))[-1])); R_.card(F, H, clear(x, .0010), W_.BED, K * .0135, 3, mirror=r.random() < .5, layer=0, turn=False)
     # 2. the hair underneath, 3. the hair one sees, 4. the shorter clumps on top
-    for n, sd, lay, big, slip, one, w, s_, inside in ((118, 41, (.34, .62), 1.2, .5, .0, .0064, 1.0, 5.), (175, 51, (.62, .92), 1.5, 1.5, .5, .0051, 1.0, 5.), (88, 61, (.88, 1.26), 1.3, 1.9, 1.5, .0044, .80, 9.)):
+    for n, sd, lay, big, slip, one, w, s_, inside in ((118 if not cut else 84, 41, (.34, .62), 1.2, .5, .0, .0064, 1.0, 5.), (175, 51, (.62, .92), 1.5, 1.5, .5, .0051, 1.0, 5.), (88, 61, (.88, 1.26), 1.3, 1.9, 1.5, .0044, .80, 9.)):
         q = places(n, seed + sd, inside, 7.); u = np.random.default_rng(seed + sd + 1); lay = u.uniform(*lay, len(q)) * (.45 + .55 * S(4, 16, inn(q))); L, till = lengths(q, seed + sd + 2); X = fall(q, L * s_, lay, seed + sd + 3, till=till)
-        for i in range(len(q)): c = u.beta(1.7, 1.9); clump(i, q[i], X[i], K * loose * (.0032 + .0066 * c), K * loose * (.025 + .029 * c) * u.uniform(.9, 1.15), lay[i], seed + sd, big, slip, one, w * (.80 + .35 * c), layer=3 + lay[i] * 3, tight=u.uniform(.5, 1.5))
+        big_ = 1 + top * S(62, 36, th_(q)) * S(4, 12, inn(q)) - flank * .25 * S(50, 80, th_(q))
+        for i in range(len(q)): c = u.beta(1.7, 1.9); clump(i, q[i], X[i], K * loose * big_[i] * (.0032 + .0066 * c), K * loose * big_[i] * (.025 + .029 * c) * u.uniform(.9, 1.15), lay[i], seed + sd, big, slip, one, w * (.80 + .35 * c), layer=3 + lay[i] * 3, tight=u.uniform(.5, 1.5) * (1 - .55 * S(1.05, 1.4, big_[i]) if cut else 1), **(dict(per=6.3 + fine * (lay[i] > .6), most=26) if cut else {}))
     # along the parting both sides begin at the same line: a lock every few millimetres, now left, now right of it
-    k = 44
+    k = 44 if not cut else 0
     def sides(k, lo, hi, z):
         f = np.interp(z, [0, 1], [46.5, -52]) * DEG; q = np.stack([f * 0, np.cos(f), np.sin(f)], 1); p = H.on_scalp(q); p[:, 0] += seam(p[:, 2]) + np.tile([1., -1.], k)[:k] * r.uniform(lo, hi, k) * K; return unit(p - C)
     q = sides(k, .0004, .0060, np.linspace(.02, 1, k)); L, till = lengths(q, seed + 65); lay = r.uniform(.55, 1.05, k); X = fall(q, L * r.uniform(.7, 1., k), lay, seed + 66, own=.10, till=till, rise=.045)
     for i in range(k): clump(i, q[i], X[i], K * loose * r.uniform(.0035, .0075), K * loose * r.uniform(.028, .048), lay[i], seed + 67, 1.5, 1.5, .8, .0052, layer=5)
-    k = 190; q = sides(k, -.0022, .0038, r.uniform(0, 1, k)); lay = r.uniform(.10, .45, k); X = fall(q, K * r.uniform(.035, .070, k), lay, seed + 68, m=16, own=.22, rise=.055)      # and between them thin wisps that lie on the skin
+    k = 190 if not cut else 0; q = sides(k, -.0022, .0038, r.uniform(0, 1, k)); lay = r.uniform(.10, .45, k); X = fall(q, K * r.uniform(.035, .070, k), lay, seed + 68, m=16, own=.22, rise=.055)      # and between them thin wisps that lie on the skin
     for i, ax in enumerate(X): x, T, N, B_, g, f, e, t = wound(ax, K * r.uniform(.0008, .0026), K * r.uniform(.025, .045), r.uniform(0, TAU), 1, seed + 6900 + i, .3); R_.card(M, H, clear(x + e * g[:, None], .0005), r.choice(W_.THIN), K * r.uniform(.0018, .0034), 9, bend=e, mirror=r.random() < .5, layer=2, thin=.5 + .5 * slim)
     # 5. the first centimetre behind the line: thin wisps that go the way of the hair behind them
     q = places(185, seed + 71, .6, 4., till=9.); L, till = lengths(q, seed + 72); u = np.random.default_rng(seed + 73); a = S(1, 8, inn(q)); lay = .16 + .40 * a; X = fall(q, L * (.35 + .40 * a) * u.uniform(.7, 1.2, len(q)), lay, seed + 74, own=.30, till=till)
     for i in range(len(q)): clump(i, q[i], X[i], K * loose * u.uniform(.0018, .0046), K * loose * u.uniform(.018, .034), lay[i], seed + 75, 0., 1.2 + a[i], .7, .0050 * (.7 + .3 * a[i]), far=0, layer=6)
     n = 80; a = r.uniform(30, 78, n) * r.choice([-1, 1], n) * DEG; q = direction(a, H.hairline(a) - r.uniform(-.5, 6., n) * DEG); X = fall(q, K * r.uniform(.028, .055, n), r.uniform(.12, .34, n), seed + 77, m=16, own=.28, rise=.020)      # the temples, where hair is finest
-    for i, ax in enumerate(X): x, T, N, B_, g, f, e, t = wound(ax, K * r.uniform(.0010, .0030), K * r.uniform(.020, .036), r.uniform(0, TAU), 1, seed + 7700 + i, .4); R_.card(M, H, clear(x + e * g[:, None], .0005), r.choice(W_.THIN, p=(.1, .2, .3, .4)), K * r.uniform(.0014, .0028), 9, bend=e, mirror=r.random() < .5, layer=5, thin=.5 + .5 * slim)
+    for i, ax in enumerate(X): x, T, N, B_, g, f, e, t = wound(ax, K * r.uniform(.0010, .0030), K * r.uniform(.020, .036) * (1 + 1.6 * wave), r.uniform(0, TAU), 1, seed + 7700 + i, .4); R_.card(M, H, clear(x + e * g[:, None], .0005), r.choice(W_.THIN, p=(.1, .2, .3, .4)), K * r.uniform(.0014, .0028), 9, bend=e, mirror=r.random() < .5, layer=5, thin=.5 + .5 * slim)
     # 6. single curls that fall on the forehead
     front = []
     for j, (a, back, L, side) in enumerate(fringe if not cap else [f for f in fringe if abs(f[0]) > 25]):
@@ -123,8 +133,8 @@ def head(P, look, tall, long, loose, full, part, fringe, cap, seed):
         for i in range(1, m): t = i / (m - 1); v = unit(mix(v, unit(-UP + np.array([side, 0, -.15])), .15 + .20 * t)); y = x[-1] + v * ds; y = H.lift(y[None], (.0015 + .0050 * np.sin(np.pi * min(t * 1.1, 1))) * K)[0][0]; x.append(y)
         x = gaussian_filter1d(np.array(x), 1.5, axis=0, mode='nearest'); x[0] = p; front.append(len(locks)); clump(j, q, x, K * loose * u.uniform(.0036, .0066), K * loose * u.uniform(.034, .050), 1., seed + 81, 1., 2.6, 2.4, .0034, layer=8, tight=1.4, per=15, most=36)
     # 7. hairs that stand off by themselves
-    q = places(120, seed + 91, 4., 8.); u = np.random.default_rng(seed + 92); L, till = lengths(q, seed + 93); X = fall(q, L * u.uniform(.4, .9, len(q)), u.uniform(.9, 1.35, len(q)), seed + 94, own=.5)
-    for i, ax in enumerate(X): x, T, N, B, g, f, e, t = wound(ax, K * loose * u.uniform(.002, .008), K * loose * u.uniform(.018, .045), u.uniform(0, TAU), u.choice([-1, 1]), seed + 5000 + i); R_.card(M, H, clear(x + e * g[:, None]), u.choice(W_.FEW), K * u.uniform(.0014, .0028), 13, bend=e, mirror=u.random() < .5, layer=9)
+    q = places(120 if not cut else 210, seed + 91, 4., 8.); u = np.random.default_rng(seed + 92); L, till = lengths(q, seed + 93); X = fall(q, L * u.uniform(.4, .9, len(q)), u.uniform(.9, 1.35, len(q)), seed + 94, own=.5)
+    for i, ax in enumerate(X): x, T, N, B, g, f, e, t = wound(ax, K * loose * u.uniform(.002, .008), K * loose * u.uniform(.018, .045) * (1 + 1.8 * wave), u.uniform(0, TAU), u.choice([-1, 1]), seed + 5000 + i); R_.card(M, H, clear(x + e * g[:, None]), u.choice(W_.FEW), K * u.uniform(.0014, .0028), 13 if not cut else 18, bend=e, mirror=u.random() < .5, layer=9)
     # 8. down and short hairs where the skin begins
     n = min(max(int((64800 - M.k) / 10), 50), 1500); az = r.uniform(-180, 180, n * 4) * DEG; q = direction(az, H.hairline(az) - r.normal(2.6, 3.2, n * 4) * DEG); i_ = inn(q); q = q[(i_ > -2.2) & ~an_ear(q)][:n]; i_ = inn(q); X = fall(q, K * r.uniform(.006, .017, len(q)) * (.7 + .5 * S(0, 6, i_)), r.uniform(.02, .22, len(q)), seed + 96, m=10, own=.45, rise=.012)
     for i, ax in enumerate(X):
@@ -140,7 +150,7 @@ def head(P, look, tall, long, loose, full, part, fringe, cap, seed):
     write(P, P.out, {**dict(root=[.0122, .0068, .0048], tip=[.0335, .0162, .0102], grey=0, white=[.34, .33, .31], a=INK, b=CREAM, cord=RUSH), **look}, hold=7., pic=W_.PIC, cov=W_.COVER, tight=.45, coll=[[2, *hd(C + [0, .002, .012]), *hd(C + [0, -.050 * K, .030 * K]), round(.100 * K, 3), sum(1 << i for i in range(1, len(P.G))), .04]], nb=[i for i in range(len(P.G)) for _ in (0, 1)])
 
 
-def grow(P, look={}, tall=1., long=1., loose=1., full=1., part=.008, fringe=FRINGE, cap=None, seed=1000, **opt):
-    bare = P.H.bare.copy(); head(P, look, tall, long, loose, full, part, fringe, None, seed)
+def grow(P, look={}, tall=1., long=1., loose=1., full=1., part=.008, fringe=FRINGE, cap=None, seed=1000, cut=None, **opt):
+    bare = P.H.bare.copy(); head(P, look, tall, long, loose, full, part, fringe, None, seed, cut)
     if cap:                                                  # the same head of hair again, under a cap
-        slug = P.slug; P.slug = slug + '-cap'; P.H.bare, P.M, P.far, P.G, P.loose, P.farloose = bare, Mesh(), Mesh(), [], {}, {}; head(P, look, tall, long, loose, full, part, fringe, cap, seed); P.slug = slug
+        slug = P.slug; P.slug = slug + '-cap'; P.H.bare, P.M, P.far, P.G, P.loose, P.farloose = bare, Mesh(), Mesh(), [], {}, {}; head(P, look, tall, long, loose, full, part, fringe, cap, seed, cut); P.slug = slug

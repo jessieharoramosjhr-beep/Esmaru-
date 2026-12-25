@@ -1,5 +1,5 @@
-"""Mateo Arnal, 23, who carries a dead nobleman's name: Don Alvaro de Lerma (pc.founder in game/story/cast.json: "23, clean shaven, olive skin, dark hair,
-blue eyes. Young enough that settlers doubt the hidalgo name, old enough to carry it.").
+"""Mateo Arnal, 23, who carries a dead nobleman's name: Don Alvaro de Lerma (pc.founder in game/story/cast.json: "23, olive skin, dark hair, blue eyes,
+and a goatee where a hidalgo is shaved. Young enough that settlers doubt the hidalgo name, old enough to carry it.").
 
 Jessie, 25 Dec 2026, with two picture sheets of him (docs/concepts/mateo): warm tan olive skin, thick dark brown curls to the nape, straight strong dark
 brows low over deep-set blue eyes, a straight nose with a soft square tip, full lips, a square jaw and a broad chin, a beauty mark low on his right cheek
@@ -17,41 +17,50 @@ FACE = dict(eth={'caucasian': .94, 'african': .06}, sex=1., age=25, own={
     'nose/nose-nostrils-width-incr': 0.03, 'chin/chin-prominent-decr': 0.03,
     'own/mateo': 1.})
 
-# The opening of his eyes, low and calm as on the sheet: the upper lid covers 2 to 3 mm of the iris, the lower one touches it, the outer corner lies 3 mm higher than the
-# inner one. Millimetres out from the middle of the face, and up from the middle of the eyeball
-UP=np.array([(20.2,-2.8),(21.2,-1.7),(22.4,-.45),(24.0,.75),(26.2,1.65),(28.8,2.10),(32.1,2.25),(34.7,2.25),(37.3,2.15),(40.6,1.75),(43.2,1.25),(46.0,.50),(47.3,.05)])
-LO=np.array([(20.2,-3.1),(21.4,-3.60),(23.0,-3.95),(25.0,-4.25),(27.9,-4.50),(31.2,-4.55),(34.7,-4.35),(38.1,-3.75),(41.4,-2.75),(44.0,-1.55),(46.0,-.50),(47.3,-.10)])
+# Jessie, 25 Dec 2026, of the face before this one: too much of a bodybuilder; and of the one before that: "His face looks to feminine". A man, then, but of flesh: they sent
+# pictures to look at ("I mostly want you to reference the facial features", "make sure to work the face to have good facial harmony"). What they share is taken, no
+# one's face is copied (docs/research/CASTILIAN-FACES.md, section 4.10): a mouth as wide as the pupils, eyes a little nearer each other, a brow without a shelf, a forehead that
+# stands up, cheeks with something on them, a jaw that is clean and not a block. The bones below were two to five times as heavy.
+
+# The opening of his eyes. Jessie, 25 Dec 2026, asked how he could be more attractive: wide open they looked startled. So they rest: the upper lid hangs over 2.6 mm of the iris, the
+# lower one is drawn up half a millimetre over its edge, the outer corner lies 1.5 mm higher than the inner one. Millimetres out from the middle of the face, and up from the middle of the eyeball
+UP=np.array([(19.1,-2.050),(20.1,-0.895),(21.3,0.335),(22.9,1.322),(25.1,1.877),(27.7,2.216),(31,2.235),(33.6,2.095),(36.2,1.824),(39.5,1.186),(42.1,0.556),(44.9,-0.389),(46.2,-1.030)])
+LO=np.array([(19.1,-2.350),(20.3,-2.929),(21.9,-3.311),(23.9,-3.504),(26.8,-3.670),(30.1,-3.907),(33.6,-3.902),(37,-3.486),(40.3,-2.660),(42.9,-1.657),(44.9,-1.066),(46.2,-0.850)])
 
 
 def face(P,I,eyes,part,say=False):
     """the last hand on the finished head (../sculpt.py); P and eyes are changed in place, in metres"""
     import sculpt as K; S,g=K.S,K.g
     P0,eyes0=P.copy(),eyes.copy(); sk=part==0; x,y,z=P.T; sg=np.sign(x)
-    # the eyes a little further apart (64 mm from pupil to pupil), everything round each of them along with it; the balls a hair lower behind the lids
-    e=eyes[0].copy(); out=.0320-e[0]; d=np.sqrt(((np.abs(x)-e[0]))**2+((y-e[1])*1.1)**2+((z-e[2]-.012)*.8)**2); P[:,0]+=sg*out*(1-S(.015,.036,d))*S(.007,.0165,np.abs(x))*(z>-.01); eyes[:,0]+=np.sign(eyes[:,0])*out; eyes[:,1]-=.0010; eyes[:,2]-=.0004
+    # 62 mm from pupil to pupil, everything round each of them along with it; the balls a hair lower behind the lids
+    e=eyes[0].copy(); out=.0309-e[0]; d=np.sqrt(((np.abs(x)-e[0]))**2+((y-e[1])*1.1)**2+((z-e[2]-.012)*.8)**2); P[:,0]+=sg*out*(1-S(.015,.036,d))*S(.007,.0165,np.abs(x))*(z>-.01); eyes[:,0]+=np.sign(eyes[:,0])*out; eyes[:,1]-=.0010; eyes[:,2]-=.0004
     K.lids(P,I,eyes,np.where((d<.036)[:,None],P0+(P-P0)*[1,1,1],P0),np.c_[eyes[:,0],eyes0[:,1:]],sk,UP,LO,say=say)
     # below the lower lid: the shared head has a pouch with a hard fold under it, as of a tired older man. Drawn smooth, from the edge of the lid out on to the cheek
     K.under_eyes(P,I,eyes,sk,LO); carve(P,I,eyes,part,K)
+    # no face is the same on both sides, and one that is looks like a doll's: his left corner of the mouth a millimetre up, his right brow .8 mm lower, the tip of the nose a hair off
+    # the middle: a man who knows something you do not
+    u,v,z=P[:,0]*1000,(P[:,1]-eyes[0,1])*1000,P[:,2]*1000; fr=S(-10,35,z)*(part==0); P[:,1]+=(1.05*g(u,27,11)*g(v,-64,9)-.83*g(u,-32,17)*g(v,21,9)+.28*g(u,32,17)*g(v,21,9))*fr/1000
+    P[:,0]+=(.50*g(u,27,11)*g(v,-64,9)+.88*g(v,-22,22)*g(u,0,14)*S(60,95,z))*fr/1000
 
 
-# where his lips meet, off the sheet: a low dip in the middle, a slow fall to the corners
-MEET = [(0, -65.3), (4, -65.0), (8, -64.7), (13, -64.9), (18, -65.2), (22, -65.4), (25, -65.5), (28, -65.5)]
+# where his lips meet: a low dip in the middle, and corners a millimetre up, a mouth that has been known to smile
+MEET = [(0, -65.3), (4, -65.0), (8, -64.7), (13, -64.88), (18, -64.84), (22, -64.62), (25, -64.34), (28, -64.2)]
 
 
 # what makes the sheet's face a handsome one is what stands under its skin: high cheekbones that run back to the ear, a shallow hollow below them, the muscle at the corner of
 # the jaw and the clean edge of the jaw itself, a chin with two soft pads. ../sculpt.py bones(): where it runs, how much, how wide, how far back
 BONES = [
-    ([(37, -21), (46, -19), (55, -15), (62, -10)], 2.7, 6.0, 28),              # the cheekbone
-    ([(60, -31), (52, -38), (45, -47), (39, -57)], -2.5, 11., 22),             # the hollow under it
-    ([(27, -27)], -.6, 8.0, 50),                                               # the front of the cheek is flat: no soft fat over the bone
-    ([(57, -48), (55, -64)], 1.8, 7.5, 5),                                     # the chewing muscle
-    ([(56, -70), (50, -82), (39, -93), (26, -102)], 1.9, 3.8, 0),              # the edge of the jaw
-    ([(12, -98)], 1.9, 6.0, 60), ([(0, -97)], -.5, 3.0, 60), ([(0, -82.5), (14, -84)], -2.0, 3.8, 60),     # the chin's two corners, the dent between, the fold over them
-    ([(3, 15), (10, 14.5), (20, 15.5), (30, 18), (39, 18.5)], 1.7, 5.5, 35),   # the brow bone, which a man has and a woman hardly: straight and heavy over the eyes
-    ([(18, 6.5), (24, 7.5)], -1.0, 3.6, 35),                                   # so the inner corner of the eye lies deep in its shade
-    ([(0, 32), (18, 33)], -.7, 9.0, 40),                                       # above it the forehead leans back a little
-    ([(60, 22), (60, 36)], -2.6, 14., 5),                                               # the temple
-    ([(38, 18), (47, 14)], .9, 4.5, 35), ([(32, 10), (42, 9)], -.7, 3.6, 40)]                # the brow bone's outer end, and the shade under it
+    ([(37, -21), (46, -19), (55, -15), (62, -10)], 2.16, 6.0, 28),              # the cheekbone
+    ([(60, -31), (52, -38), (45, -47), (39, -57)], -0.88, 11., 22),             # the hollow under it
+    ([(27, -27)], 1.32, 8.0, 50),                                               # the front of the cheek: a little flesh, as a man of twenty-three has
+    ([(57, -48), (55, -64)], 0.36, 7.5, 5),                                     # the chewing muscle
+    ([(56, -70), (50, -82), (39, -93), (26, -102)], 1.14, 3.8, 0),              # the edge of the jaw
+    ([(12, -98)], 0.85, 6.0, 60), ([(0, -97)], -0.20, 3.0, 60), ([(0, -82.5), (14, -84)], -1.40, 3.8, 60),     # the chin's two corners, the dent between, the fold over them
+    ([(3, 15), (10, 14.5), (20, 15.5), (30, 18), (39, 18.5)], 0, 5.5, 35),   # the brow bone, left as the base has it
+    ([(18, 6.5), (24, 7.5)], -0.20, 3.6, 35),                                   # so the inner corner of the eye lies deep in its shade
+    ([(0, 32), (18, 33)], 0, 9.0, 40),                                       # above it the forehead leans back a little
+    ([(60, 22), (60, 36)], -0.78, 14., 5),                                               # the temple
+    ([(38, 18), (47, 14)], 0, 4.5, 35), ([(32, 10), (42, 9)], 0, 3.6, 40)]                # the brow bone's outer end, and the shade under it
 
 
 def carve(P,I,eyes,part,K):
@@ -63,22 +72,33 @@ def carve(P,I,eyes,part,K):
     P[:,1]+=np.interp(v,[-150,-128,-109,-104,-87.5,-81,-69,-63,-56,-47,0],[0,-2.6,-5.,-5.,-3.6,-3.2,-2.4,-2.2,-1.8,0,0])/1000*S(-25,25,z)*hd
     u,v,z=mm(); d=lambda k,w: P.__setitem__((slice(None),k),P[:,k]+w/1000)
     d(2,(-.5*g(v,20,8)*g(u,0,18)+1.6*g(v,3,6)*g(u,0,10)-1.4*g(v,-46,4.5)*g(u,0,8)-1.2*g(v,-84,5)*g(u,0,15)+.5*g(v,-93,8)*g(u,0,14))*fr)
-    import nose; nose.build(P,I,eyes,part,nose.STRAIGHT)                                                  # his nose, built from what stands under the skin of one
+    # the forehead stands up, and the brow does not hang over the eyes like a shelf
+    d(2,(3.2*g(v,44,24)*g(u,0,46)-2.2*g(v,13,8)*g(u,0,42))*fr); u,v,z=mm()
+    import nose; nose.build(P,I,eyes,part,nose.PROUD); nose.bend(P,eyes,part,.8)                                                  # his nose, built from what stands under the skin of one
     # the mouth: its corners level with the middle, the bow of the upper lip, the fuller lower one
     u,v,z=mm(); lip=(z>70)*fr; d(1,(.30*g(u,6.0,3.2)*g(v,-57,3.2)-.20*g(u,0,2.6)*g(v,-57.5,3))*lip); u,v,z=mm(); d(1,1.35*g(u,26.6,3.2)*g(v,-67.2,4.2)*(z>40)*hd); K.lips(P,I,eyes,part,MEET,say=True); u,v,z=mm()
     d(2,(-.5*g(u,6,9)*g(v,-72.5,4)-.3*g(u,6,6)*g(v,-60,3)-.1*g(u,0,2.7)*g(v,-52,5))*lip); K.ease(P,I,(part==0)*g(u,0,9)*g(v,-51.5,3.6)*lip*.8,10)
     # the jaw: its corners at the height of the lips, broad and clean; lean cheeks under the cheekbones
-    u,v,z=mm(); w=g(v,-70,17)*S(-14,8,z)*(1-S(48,72,z))*S(38,52,u)*hd; d(0,sg*3.1*w); w=g(v,-97,10)*g(u,30,16)*S(15,45,z)*hd; d(0,sg*1.6*w)
-    w=g(v,-49,15)*g(u,50,11)*S(35,60,z)*hd; d(0,-sg*1.0*w); d(2,-1.1*w); w=np.interp(v,[-85,-72,-60,-30,-15,5],[0,1.3,1.7,2.8,3.4,0])*S(40,56,u)*S(-20,5,z)*hd; d(0,sg*w); K.bones(P,I,eyes,part,BONES)
+    u,v,z=mm(); w=g(v,-70,17)*S(-14,8,z)*(1-S(48,72,z))*S(38,52,u)*hd; d(0,sg*0.62*w); w=g(v,-97,10)*g(u,30,16)*S(15,45,z)*hd; d(0,sg*0.32*w)
+    w=g(v,-49,15)*g(u,50,11)*S(35,60,z)*hd; d(0,-sg*1.0*w); d(2,-1.1*w); w=np.interp(v,[-85,-72,-60,-30,-15,5],[0.0, 0.26, 0.34, 0.56, 0.68, 0.0])*S(40,56,u)*S(-20,5,z)*hd; d(0,sg*w); K.bones(P,I,eyes,part,BONES)
     # a man's mouth and jaw (Jessie, 25 Dec 2026: "His face looks to feminine"): lips a seventh thinner and a little wider; from the lips down the face narrows
     # to a square chin instead of staying one width to the end; the wings of the nose a little closer
     u,v,z=mm(); w=g(u,0,30)*S(-84,-78,v)*S(-50,-55,v)*(z>62)*hd; m=np.interp(u,*np.array(MEET,float).T); d(1,-(v-m)*np.where(v<m,.19,.04)*w); d(0,sg*np.minimum(u,27)*.05*w)
-    u,v,z=mm(); f=np.interp(v,[-128,-112,-103,-96,-88,-80,-72,-64,-56,-48],[0,.085,.122,.133,.132,.122,.102,.074,.044,.018]); a,b=np.interp(v,[-96,-76],[16,26]),np.interp(v,[-96,-76],[40,50]); d(0,-sg*u*f*((u-a)/(b-a)).clip(0,1)*S(-34,-4,z)*hd)
-    u,v,z=mm(); d(0,-sg*u*.085*S(-48,-43,v)*S(-18,-27,v)*S(30,17,u)*(z>70)*hd)
+    u,v,z=mm(); f=np.interp(v,[-128,-112,-103,-96,-88,-80,-72,-64,-56,-48],[0.0, 0.0935, 0.1342, 0.1463, 0.1452, 0.1342, 0.1122, 0.0814, 0.0484, 0.0198]); a,b=np.interp(v,[-96,-76],[16,26]),np.interp(v,[-96,-76],[40,50]); d(0,-sg*u*f*((u-a)/(b-a)).clip(0,1)*S(-34,-4,z)*hd)
+    # the lower face as long as the middle one, a fuller lower lip, the mouth as wide as a grown man's (its corners go out, the cheek beside them takes it up)
+    u,v,z=mm(); d(1,-2.4*np.interp(v,[-150,-125,-106,-92,-82,-70],[0,.45,1,1,.6,0])*S(-25,25,z)*hd); u,v,z=mm(); w=g(v,-71,5.0)*g(u,0,17)*lip; d(2,0.9*w); d(1,-0.63*g(v,-74,4)*g(u,0,17)*lip)
+    u,v,z=mm(); w=g(v,-65,13)*S(25,50,z)*hd; d(0,sg*3*S(3,24,u)*(1-S(29,52,u))*w); u,v,z=mm(); d(2,-0.96*g(u,27,6)*g(v,-65,9)*(z>45)*hd)
+    # the whole head a little wider, skull and jaw together (Jessie, 25 Dec 2026: "maybe make his face/head shape just a little wider"): 132 mm over the cheekbones, 124 before;
+    # what lies between the eyes' outer corners stays, the neck takes it up
+    u,v,z=mm(); d(0,sg*np.minimum(u,80)*np.interp(v,[-90,-70,-30],[.045,.040,.036])*S(34,64,u)*S(0,24,v-np.interp(z,[-40,0],[-88,-120])))
+    # and then: "Widen the jaw just only slightly and make the chin a little smaller": the corners of the jaw 1.5 mm out on each side, the chin narrower, 1.7 mm shorter, .9 mm back
+    u,v,z=mm(); d(0,sg*1.5*g(v,-68,19)*S(36,54,u)*S(-28,-4,z)*(1-S(50,72,z))*hd)
+    u,v,z=mm(); w=(1-S(18,44,u))*S(-20,30,z)*hd; q=np.interp(v,[-150,-125,-106,-92,-84,-77],[0,.5,1,.8,.35,0])*w
+    d(0,-sg*u*.07*q); d(2,-.9*g(v,-97,12)*g(u,0,20)*w); d(1,1.7*q)
 
 
 # ---------- skin (../skin.py) ----------
-SKIN = dict(tone=(156, 109, 78), freckles=.05, brow=dict(thick=1.16, up=.0004, arch=.0010, tilt=.0016, tail=(.34, .0016), n=1400, full=1.0, long=.92, inner=-.0022, outer=-.0028), hair=[.0190, .0090, .0052], root=[.021, .0112, .0070], lips=([.176, .066, .040], [.232, .090, .056]), red=.12, lids=1.0, pores=1.6, net=1.7, sun=.80, dust=.15, wrap=(206, 196, 172))
+SKIN = dict(tone=(156, 109, 78), freckles=.05, brow=dict(thick=1.20, up=-.0005, arch=.0001, tilt=.0003, tail=(.38, .0014), n=1550, full=.95, long=1.08, inner=-.0010, outer=-.0028), hair=[.0098, .0060, .0043], root=[.0110, .0070, .0052], lips=([.190, .074, .045], [.242, .096, .060]), red=.12, lids=1.0, pores=1.6, net=1.7, sun=.80, dust=.15, wrap=(206, 196, 172))
 
 # His marks, in metres on the head everybody is painted on (found by looking where the sheet's own lie on his face, seen from the front and from the side): the
 # beauty mark low on his right cheek, two tiny ones above it, one on the left cheek, one on the throat. where, half its width in millimetres, how dark
@@ -110,7 +130,7 @@ def shaven(M, K):
     a = M.a; ax, y, z = a['ax'], a['y'], a['z']; n = K.noise3(a['P'], .008, 33) * .0045 + K.noise3(a['P'], .0022, 34) * .0016
     top = np.interp(ax, [0, .012, .022, .030, .040, .050, .058, .063, .069, .075], [1.4620, 1.4605, 1.4560, 1.4480, 1.4450, 1.4500, 1.4640, 1.4900, 1.5160, 1.5160]); m = (1 - K.S(-.0085, .0070, y - top + n)) * K.S(1.374, 1.396, y + n + np.where(z < .02, .010, 0)) * K.S(-.035, -.010, z) * (1 - K.S(.066, .0745, ax))
     m *= 1 - np.exp(-(((ax - .0165) / .0055) ** 2 + ((y - 1.4275) / .0045) ** 2)) * .6; m = m.clip(0, 1) * a['sk'] * (1 - a['lip']) * K.S(-.0004, -.0022, np.where(np.abs(a['edge']) < 9, a['edge'], -9))
-    K.stubble(M, 1.05, col=(.030, .018, .012), long=.00055, dens=.95, zone=m, shade=(-.17, -.17, -.135)); M.ink = M.ink * m ** .5; hairs_of_beard(M)
+    K.stubble(M, 1.05, col=(.020, .0135, .0100), long=.00055, dens=.95, zone=m, shade=(-.17, -.17, -.135)); M.ink = M.ink * m ** .5; hairs_of_beard(M)
 
 
 def corners(M, K):
@@ -136,12 +156,22 @@ def skin_life(M, K):
     M.R += c * (.17 * g(ax, y, 0, 1.548, .055, .030) + .13 * g(ax, y, 0, 1.412, .022, .016) + .10 * g(ax, y, 0, 1.4540, .010, .010) + .05 * g(ax, y, 0, 1.485, .009, .028) + .05 + .09 * n2); M.H += c * (.012 * K.noise3(P, .0011, 74) + .010 * K.noise3(P, .0019, 75))
 
 
+def weathered(M, K):
+    """what keeps his skin from being one smooth brown: the colour of his lips runs out into the skin over two millimetres instead of stopping at a line, with fine creases across them;
+    sun on the bridge of the nose and the cheekbones; a brown shade of little sleep under the eyes"""
+    a = M.a; S, g, P, ed = K.S, K.g2, a['P'], a['edge']; ax, y = a['ax'], a['y']; ok = a['sk'] * (a['z'] > .045); skin = np.log(((np.array(SKIN['tone']) / 255. + .055) / 1.055) ** 2.4); lip = np.log(np.array(SKIN['lips'][0]))
+    M.c += .315 * (a['lip'] * (1 - S(.0001, .0024, ed + K.noise3(P, .0022, 91) * .0006)))[:, None] * (skin - lip) + .067 * ((1 - a['lip']) * ok * S(-.0022, -.0002, ed))[:, None] * (lip - skin)
+    crease = a['lip'] * (1 - np.abs(np.sin((a['x'] + K.noise3(P * [1, .25, 1], .0030, 92) * .0012) * 2 * np.pi / .0021))) ** 4; M.H -= .021 * crease; M.c -= crease[:, None] * [.042, .055, .055]; M.R += .08 * a['lip']
+    c = a['clear'] * a['sk']; n = 1 + .5 * K.noise3(P, .006, 93); M.c += (.5 * c * n * (.9 * g(ax, y, .040, 1.4830, .016, .011) + g(ax, y, 0, 1.4830, .012, .016) + .5 * g(ax, y, .018, 1.4800, .012, .010)))[:, None] * [-.02, -.17, -.13]
+    M.c += (.5 * ok * (n * g(ax, y, .0265, 1.4935, .0105, .0042)).clip(0, 1.3))[:, None] * [-.17, -.24, -.17]; M.R += .025 * c
+
+
 def marks(M, K):
     """twenty-three: no lines, shaved with a knife yesterday: the shadow of the beard under the skin, which draws the jaw, the sun of a southern road on brow, nose and cheekbones"""
     a = M.a; K.weather(M, .62, 0, .10); shaven(M, K); M.R += .11 * a['lip']; whole_lips(M, K); corners(M, K); M.c -= (np.exp(-((a['edge'] + .0009) / .0008) ** 2) * (a['z'] > .048) * a['sk'] * np.where(a['upper'], 1, .35))[:, None] * [.05, .057, .054]; import nose; nose.dark(M, K)
     sheet_eyes(M, K)
     hollow = K.g2(a['ax'], a['y'], .052, 1.468, .013, .022) * a['sk'] * K.S(-.01, .03, a['z']); M.c += hollow[:, None] * [-.10, -.13, -.13]              # and under the cheekbone
-    skin_life(M, K); beauty(M, K)
+    skin_life(M, K); beauty(M, K); weathered(M, K)
 
 
 def body(col, P, arm, el, wr, noise3, S):
@@ -215,5 +245,9 @@ def shape(P, W, O):
 # ---------- eyes, lashes and brows (../pack.py), hair (../../hair/styles) ----------
 # his smile is warm and closed, a little fuller on the lips than wide, and the lower lids come up with it (sheet: warmth)
 SMILE = dict(mouthSmile=.88, mouthDimple=.10, cheekSquint=.70, eyeSquint=.22)
-LOOK = dict(sex='m', sharp=1, lash=(.78, .50, .8), iris=[[.009, .016, .025], [.038, .066, .092]], white=[.225, .192, .163], tones=[.0092, .0055, .0037, .0150, .0074, .0044])
-HAIR = dict(style='full-curls', line='M', cap=(.034, .32, 0., .0065))      # and the same hair under his soft cap: <name>-cap
+# his eyes: Jessie sent a photograph of the shade, 25 Dec 2026, "I want them to be blue but dark enough where the could be mistaken for brown in certain lightings". Measured there against the white of
+# the eye: a slate blue so deep that daylight shows it and shade or a fire does not
+LOOK = dict(sex='m', sharp=1, calm=(1.425, 1.548), lash=(.78, .50, .8), iris=[[.0092, .0120, .0154], [.0148, .0194, .0258]], white=[.225, .192, .163], tones=[.0058, .0040, .0031, .0098, .0060, .0043])
+HAIR = dict(style='dark-waves', line='M', cap=(.047, -.08, .08, .0065))      # and the same hair under his soft cap: <name>-cap. The heads he wore before are kept: dark-curls (the same cut, curled: "too curly", Jessie, 25 Dec), full-curls, loose-waves
+# and his beard, as many files as it has lengths and shapes: mateo-beard-<kind>. The game puts on the one the day calls for (BEARDLOOK16)
+BEARD = dict(style='young-beard', look=dict(root=[.0034, .0025, .0021], tip=[.0054, .0036, .0028], cord=[.017, .0086, .0054], sheen=[.11, .090, .075]))

@@ -347,7 +347,7 @@ Skin's own colour, before any light. sRGB 0 to 255.
 |---|---|
 | Blue eyes with dark hair and olive skin | Blue in about 1 man in 7 (B2); the texts pair light eyes with fair skin (A10) |
 | Thick dark brows, rising outward | Thin brows on the young prince (A5); flat brows on models (C8) |
-| Loose curls | Straight hair on the prince (A5, A6); curls on the Gran Capitán (A15) |
+| Loose curls | Straight hair on the prince (A5, A6); curls on the Gran Capitán (A15) and the Marquis of Cádiz (4.11) |
 | Lid edge at 2.1 to 2.6 mm, and lashes below it | More than 2 mm is close to a droop (C10), so 2.3 and no more |
 | Root of the nose set deeper, 129 degrees | 138 (B21) |
 | Upper lip 7 to 9 mm | 5.9 (C6) |
@@ -362,7 +362,7 @@ Skin's own colour, before any light. sRGB 0 to 255.
   old settler can say he has a carter's neck.
 - His features are fine enough for a Don; hands, lips and tan are not. Clothes and manner carry the lie (A20).
 - Fray Tomás may scold the curls (A12).
-- Days without a razor show, and cost him a little standing (A17).
+- Days without a razor show (A17). He lands with a goatee, and Gil hates it: see 4.11.
 - `docs/MATEO.md` section 9 still asks Jessie whether the muleteer family stands. Nothing here depends on it, only on years outdoors.
 
 ### 4.9 Pass or fail
@@ -373,6 +373,56 @@ Skin's own colour, before any light. sRGB 0 to 255.
 4. Middle line straight within 1 mm from between the brows to the chin.
 5. Painted face, unlit: b\* 20 to 24, L\* 54 to 57.
 6. Then by day, at dusk and by fire in the game, and Jessie's eye last.
+
+### 4.10 Harmony
+
+Jessie, 25 Dec 2026, about the pictures they picked as references: "I mostly want you to reference the facial features", "make
+sure to work the face to have good facial harmony". Then: "maybe make his face/head shape just a little wider", "Widen the jaw just only
+slightly and make the chin a little smaller", and of two earlier faces, "to feminine" and then too much of a bodybuilder. No one's face is copied and nobody is
+named here. What the references share is taken, and the parts are fitted to one another:
+
+- [J] A man of flesh: a clean jaw that is not a block, a brow without a shelf, a forehead that stands up, cheeks with something on them.
+- [G] The mouth about as wide as the pupils are apart; the pupils 62 mm apart; the eyes at rest, with the upper lid hanging over 2.6 mm of the
+  iris (wide open he looked startled). These are the numbers in `tools/people/cast/mateo.py`. As built,
+  that file and `nose.py` win over 4.3, 4.4 and 4.9 where they differ: his skin is a little deeper and his iris much darker than those tables say.
+- [G] No face is the same on both sides. His left corner of the mouth is a millimetre higher, his right brow a little lower.
+- [J] Eyes "blue but dark enough where the could be mistaken for brown in certain lightings": a dark slate blue that shows in open light and closes
+  to near black in shade. Dark hair. Warm tan olive skin as before.
+- [J] The nose is his own and not a surgeon's: `docs/research/NOSE-ANATOMY.md`.
+
+### 4.11 His hair and his beard in the game
+
+**What the texts allow (a second search on 25 Dec; again no page could be opened and no portrait was looked at).**
+
+- Neither cropped nor long-maned. In 1498 young men off Trinidad have their hair "cortados a la guisa de Castilla", and on the same voyage
+  some wear it very long and "others like us" [S, search]
+  https://www.cervantesvirtual.com/obra-visor/los-cuatro-viajes-del-almirante-y-su-testamento--0/html/ff83a3be-82b1-11df-acc7-002185ce6064_5.html ,
+  https://www.textos.info/fray-bartolome-de-las-casas/historia-de-las-indias/ebook . Prince Fernando in 1469: "castaños, llanos y correntíos,
+  cortados al rostro" [S, search] https://ifc.dpz.es/recursos/publicaciones/34/22/12morte.pdf . The Marquis of Cádiz (died 1492) had curls and a
+  red beard [S, search] https://www.researchgate.net/publication/370828969 .
+- Short hair spoke of church, college, sickness or shame: the Canary synod of 1497 wants its clergy cut round to mid-ear; the college at
+  Alcalá in 1510 forbids beard and long hair [S, search] https://ieecc.es/wp-content/uploads/2024/07/06-el-co.pdf . The old charter of Béjar
+  (1200s) shears thieves; no case from the 1400s was found, so it is a fear and not a practice.
+- Shaved was the rule for a young gentleman; a beard was noticed, not impossible (A17, and the Marquis above). The old line that no young
+  Castilian wore one is too strong. **Not confirmed, so not used:** the effigy of Pimentel, the knights of Támara, a law of 1500, Talavera on shaving.
+- Among the people of Gran Canaria long hair and beard were the nobles' (weak: written a century later). They may read him the other way round.
+
+**What was decided.**
+
+- [J] He lands with a **goatee**: "it's his way of rebelling as he does". Gil dislikes it, because an hidalgo is shaved and the name is stolen.
+  Lip 7 mm, chin 10 mm, cheeks a week old at 2.4 mm [G]. This replaces "clean shaven" and "days without a razor cost him a little standing".
+- [G] The hair he lands with: 14 to 16 cm on top, no cut fringe, 9 to 11 at the sides, 12 to 15 at the nape, uneven, dried by salt.
+- **His texture, one for every length.** Loose curls that need about 9 cm of hair for a full turn [G]. Jessie: "If it's short though most curly
+  hair will just look straight keep that in mind", "At least wavier hair", and of his first cut, which was in tight curls: "The hair is too curly in that one compared to all the other styles
+  tone it down make it wavy". So under 3 cm it is straight, from 3 to 5 cm it bends, and from there on it falls in waves, never in
+  ringlets; long hair is drawn out by its own weight near the root.
+- **Growth** [G]: one game day stands for about 11.4 real ones. Hair 4.6 mm and beard 4.4 mm a game day (12 to 13 mm a real month).
+- **Red Dead Redemption 2**, looked at because Jessie asked for it [guides, seen in search only]: hair and beard grow by themselves; each
+  further length takes longer than the last; one can only cut shorter; moustache, beard and chops are cut apart; the last lengths need a
+  tonic; people remark on it. https://mp1st.com/news/red-dead-2-beard-tips-for-growth-rate-guide-in-real-time-hours-more-listed ,
+  https://gamertweak.com/use-hair-tonic-rdr2 , https://rdr2.org/guides/shaving-hygiene-guide/ ,
+  https://twinfinite.net/guides/red-dead-redemption-2-hair-change-hairstyles-grow-cut-how/ . Taken: all of these, with care (sweet water,
+  a comb, fat) in place of the tonic. Left out: buying a finished style.
 
 ## 5. What it means for the rest of the Castilian crew
 

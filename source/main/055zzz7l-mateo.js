@@ -2,7 +2,7 @@
    055zzz7l MATEO16: Mateo has a new body, head, skin and hair of his own, made like Lisuna's and her people's.
    What: wherever the game drew the supplied model of the founder (055zt), it draws his new one instead: his own face,
    painted skin with pores, eyes with depth, every lash, real arms and feet and the sculpted hands (055va), in the light of
-   LEADSKIN16 (055zzz7a), with his groomed curls (055zzz6za; a second head of hair for under his cap). His new clothes come
+   LEADSKIN16 (055zzz7a), with his groomed waves (055zzz6za; a second head of hair for under his cap). His new clothes come
    from WEAR16 (055zzz7k); any other clothing in his wardrobe is drawn over the new body as it was over the old one.
    Why: Jessie, 25 Dec 2026: "I want you to make new character models or new 3D models for the way that you made for Lizuna's
    people and for Lizuna as well ... just use them as like the basis to how they're gonna look. Like, don't actually use the model
@@ -16,7 +16,7 @@
    His body follows his food: the ratios ALVARO_BODY (055zzp) finds once a night, by fat, muscle, famine and hunger, move the new points
    around the same bones, and swell() does the same for his new clothes.
    If a file of his does not come, or S.people16 is false, or he is far off, 055zt draws him as it always did.
-   Frame rules: past 1.7 m the light list; the new body within 26 m (12 m on phones); a draw allocates nothing.
+   Frame rules: past 1.7 m the light list; the new body within 26 m (12 m on phones); a draw in his new clothes allocates nothing.
    ===================================================================================================================== */
 const MATEO16 = (() => {
   const LS = LEADSKIN16, root = 'characters/people/', api = { on: true, err: null, entry: null, grown: 0, count: 0, draws: 0, far: 0, armDraws: 0, legDraws: 0, eyeDraws: 0, oldDraws: 0, wearDraws: 0, hair: null, last: '' };
@@ -27,8 +27,8 @@ const MATEO16 = (() => {
   /* ---------- the shared skin learns one thing: how high this person's own collar is, so his own eyes do not cut his shoulders away
      (055zzz7a leaves out everything above 1.335 m of Lisuna's rest pose; she is shorter) ---------- */
   let up = false; { const skin0 = LS.skin; let made = null; LS.skin = function () {
-    if (made) return made; const mk = mkProg, a = 'vInjury.z>1.335', b = 'uniform float uEyes16,uInjury,';
-    mkProg = function (v, f) { up = f.includes(a) && f.includes(b); if (!up) api.err = 'the skin has changed: eyes'; return mk.call(this, v, up ? f.replace(a, 'vInjury.z>1.335+uEyeUp16').replace(b, 'uniform float uEyeUp16,uEyes16,uInjury,') : f); };
+    if (made) return made; const mk = mkProg, a = 'vInjury.z>1.335', b = 'uniform float uPale16,uEyes16,uInjury,';
+    mkProg = function (v, f) { up = f.includes(a) && f.includes(b); if (!up) api.err = 'the skin has changed: eyes'; return mk.call(this, v, up ? f.replace(a, 'vInjury.z>1.335+uEyeUp16').replace(b, 'uniform float uEyeUp16,uPale16,uEyes16,uInjury,') : f); };
     try { made = skin0.apply(this, arguments); } finally { mkProg = mk; } return made; }; }
 
   /* ---------- files ---------- */
@@ -56,21 +56,33 @@ const MATEO16 = (() => {
         iris: J.iris.map(q => new Float32Array(q)), white: new Float32Array(J.white || [.45, .40, .345]), tones: new Float32Array(J.tones) };
       const phone = low(); for (let i = 0; i < 3; i++) { await frame(); e.tex[i] = texture(ims[i], phone && i > 0); }
       e.O = new Float32Array(78); J.origins.forEach((o, i) => e.O.set(o, i * 3));
-      await Promise.all([STRAND16.set(hairOf(name, false)).wait, STRAND16.set(hairOf(name, true)).wait]);
-      e.state = 1; api.entry = e; if (typeof ALVARO_MESH !== 'undefined') await ALVARO_MESH.loading; stand(e); return e;
+      await (grows() ? HAIRGROW16.load(name) : Promise.all([STRAND16.set(hairOf(name, false)).wait, STRAND16.set(hairOf(name, true)).wait]));
+      await clothes(name); e.state = 1; api.entry = e; if (typeof ALVARO_MESH !== 'undefined') await ALVARO_MESH.loading; stand(e); return e;
     })().catch(x => { e.state = -1; api.err = String(x && x.message || x); return e; });
     return api.wait = e.wait;
   };
-  const hairOf = (n, cap) => cap ? n + '-cap' : n;
+  /* the clothes he steps ashore in come with him: when his body was here first, he stood in the old brocade until they came.
+     A slow phone needs a while for them, and the title is still up; if they cannot come at all, he goes ashore in the old ones */
+  async function clothes(name) {
+    if (typeof WEAR16 === 'undefined' || !WEAR16.usable()) return; const t0 = performance.now(), set = WEAR16.who[name];
+    while (set && !WEAR16.err && performance.now() - t0 < 45000) { const s = WEAR16.take(set, name, 0); if (s && s.state !== 2) return; await new Promise(r => setTimeout(r, 60)); }
+  }
+  const hairOf = (n, cap) => cap ? n + '-cap' : n, grows = () => typeof HAIRGROW16 !== 'undefined' && HAIRGROW16.on && S.hair16g !== false;      /* his hair grows with the days (055zzz7o) */
   /* where each point is: the part of the body its heaviest joint belongs to, its height at rest, how much of it goes with the head */
   function parts(e) {
-    const n = e.n, u = new Uint8Array(e.rest), f = new Float32Array(e.rest); e.part = new Uint8Array(n); e.y = new Float32Array(n); e.top = new Uint8Array(n);
-    for (let i = 0; i < n; i++) { const o = i * 48; let b = 0, h = 0; for (let k = 1; k < 4; k++) if (u[o + 24 + k] > u[o + 24 + b]) b = k; for (let k = 0; k < 4; k++) if ([2, 14, 15].includes(u[o + 20 + k])) h += u[o + 24 + k]; e.part[i] = PART[u[o + 20 + b]]; e.y[i] = f[i * 12 + 1]; e.top[i] = h > 64 ? 1 : 0; }
+    const n = e.n, u = new Uint8Array(e.rest), f = new Float32Array(e.rest); e.part = new Uint8Array(n); e.arm = new Uint8Array(n); e.y = new Float32Array(n); e.top = new Uint8Array(n);
+    for (let i = 0; i < n; i++) { const o = i * 48; let b = 0, h = 0; for (let k = 1; k < 4; k++) if (u[o + 24 + k] > u[o + 24 + b]) b = k; for (let k = 0; k < 4; k++) if ([2, 14, 15].includes(u[o + 20 + k])) h += u[o + 24 + k]; e.part[i] = PART[u[o + 20 + b]]; e.arm[i] = [16, 17].includes(u[o + 20 + b]) ? 9 : e.part[i]; e.y[i] = f[i * 12 + 1]; e.top[i] = h > 64 ? 1 : 0; }
   }
   /* his joints: where his new body was built. The fifteen finger bones of each hand stand on the sculpted hand's own layout */
+  /* how far his arms have to stand out to clear him: measured on his own skin, 2.4 cm left for sleeve and coat. The game reckons it from the old thick garments and held them
+     20 degrees out, forearms and all, which made half of what looked huge about him (Jessie, 25 Dec 2026). Fatter he needs more room, and gets it */
+  function hang(e) {
+    const f = new Float32Array(e.skin), O = e.J.origins, N = 26, lo = .86, st = .02, T = new Float32Array(N), A = new Float32Array(N).fill(9); for (let i = 0; i < e.n; i++) { const k = Math.floor((f[i * 12 + 1] - lo) / st), p = e.arm[i], x = Math.abs(f[i * 12]); if (k < 0 || k >= N || p === 9) continue; if (p === 1 || p === 2) { if (x < A[k]) A[k] = x; } else if (p !== 3 && x > T[k]) T[k] = x; }
+    let r = .055; for (let k = 0; k < N; k++) if (A[k] < 9 && T[k]) { const y = lo + (k + .5) * st, d = O[3][1] - y; if (d > .16) r = Math.max(r, (T[k] + .024 - A[k]) / d); } e.room = api.room = Math.min(.34, r); if (e.dims) { e.dims.armRoom16 = e.room; pose.clear(); }
+  }
   function stand(e) {
     const O = []; for (let i = 0; i < 56; i++) O.push(i < 26 ? e.J.origins[i].slice() : [0, 0, 0]); const m = typeof ALVARO_MESH !== 'undefined' && ALVARO_MESH.meta, D = Object.assign({}, e.J.dims, { handW: m && m.dims.handW || 1.2 });
-    e.dims = D; HANDSKIN.fingers(D, O); e.O56 = O; pose.clear();
+    e.dims = D; HANDSKIN.fingers(D, O); e.O56 = O; pose.clear(); hang(e);
   }
 
   /* ---------- his body in the game's own measure ---------- */
@@ -79,7 +91,20 @@ const MATEO16 = (() => {
   { const orig0 = rig97Origins; rig97Origins = function (D) { const e = D && D.mateo16 && api.entry; return e && e.O56 ? e.O56.map(p => p.slice()) : orig0.apply(this, arguments); }; }
   /* in new clothes nothing of the old garments is built or drawn: an empty mesh, so the game only poses him */
   const pose = new Map(), none = new Float32Array(0); let naked = false, empty = null;
-  { const mesh0 = meshFor; meshFor = function (d, age) { if (!naked || !is(d)) return mesh0.apply(this, arguments); let m = pose.get(age); if (!m) { if (!empty) empty = buffer(V, none); m = { buf: empty, n: 0, D: bodyDims(d, age), stride: 16, makeHuman63: true, armVerts63: none, legVerts1411: none }; pose.set(age, m); } return m; }; }
+  /* in the clothes of the old wardrobe: the same garments, taken in to his own body (TAILOR16, 055zzz7m). 055zt puffed them out by 1.8 cm to hide his old skin; here the skin under them is left out (under(), below) */
+  let cut16 = null; const taken = new Map(), byOutfit = new WeakMap(); api.tailor = true;
+  function tailored(d, age, ok, eff) {
+    const e = up16(), A = ALVARO_MESH; if (!e || !api.tailor || A.poseOnly || typeof TAILOR16 === 'undefined') return null; const o = eff || d.out[ok] || d.out.everyday; if (A.outfitReady && A.wearFor && A.wearFor(d, ok, o)) return null;
+    let m = byOutfit.get(o); if (m && m.stamp === api.grown && m.age === age && m.v === d._v && m.buf) return m;
+    const key = JSON.stringify(o) + ':' + age + ':' + api.grown; m = taken.get(key); if (m) { m.v = d._v; byOutfit.set(o, m); return m; }
+    const built = buildHuman({ ...d, out: { ...d.out, [ok]: o } }, age, ok), v = built.v, cloth = []; for (let i = 0; i < v.length; i += 48) if ([3, 15].includes(v[i + 12] % 32)) for (let k = 0; k < 48; k++) cloth.push(v[i + k]);
+    const W = new Float32Array(cloth), b = e.body && e.body.src === e.skin ? e.body : e.body = { src: e.skin, f: new Float32Array(e.skin), n8: new Int8Array(e.skin), n: e.n, part: e.part, O: e.O56, tailor: null };
+    let hide; try { TAILOR16.fit(W, b); hide = TAILOR16.cover(W, b); } catch (x) { api.err = 'tailor: ' + String(x && x.message || x); return null; }
+    const legs = []; for (let i = 0; i < W.length; i += 48) { let all = true; for (let k = 0; k < 3; k++) { const j = Math.floor(W[i + k * 16 + 9] + .02); if (!(j >= 7 && j <= 10 || j >= 22 && j <= 25)) all = false; } if (all) for (let k = 0; k < 48; k++) legs.push(W[i + k]); }
+    m = { buf: buffer(V, W), n: W.length / 16, D: bodyDims(d, age), stride: 16, makeHuman63: true, armVerts63: none, legVerts1411: new Float32Array(legs), stamp: api.grown, age, v: d._v, hide };
+    if (taken.size > 16) { for (const q of taken.values()) { gl.deleteBuffer(q.buf); q.buf = null; if (q.legBuf1411) gl.deleteBuffer(q.legBuf1411); } taken.clear(); } taken.set(key, m); byOutfit.set(o, m); return m;
+  }
+  { const mesh0 = meshFor; meshFor = function (d, age, ok, eff) { if (!is(d)) return mesh0.apply(this, arguments); if (!naked) return cut16 = tailored(d, age, ok, eff) || mesh0.apply(this, arguments); let m = pose.get(age); if (!m) { if (!empty) empty = buffer(V, none); m = { buf: empty, n: 0, D: bodyDims(d, age), stride: 16, makeHuman63: true, armVerts63: none, legVerts1411: none }; pose.set(age, m); } return m; }; }
 
   /* ---------- fat, muscle and hunger: the ratios of 055zzp, on these points ---------- */
   const SEG_OF = new Int8Array(64).fill(-1); for (const b of [0, 1, 11, 12, 13, 16, 17]) SEG_OF[b] = 0; SEG_OF[3] = 1; SEG_OF[4] = SEG_OF[18] = 2; SEG_OF[5] = 3; SEG_OF[6] = SEG_OF[20] = 4; SEG_OF[7] = 5; SEG_OF[8] = 6; SEG_OF[9] = 7; SEG_OF[10] = 8;
@@ -110,7 +135,7 @@ const MATEO16 = (() => {
       bars = A.SEG.map(s => axis(e.J.origins[s.a[0]], e.J.origins[s.a[1]])); api.grown = ++api.count; e.skin = e.rest.slice(0);
       api.swell(new Float32Array(e.skin), 12, new Uint8Array(e.skin), 48, 20, 24, e.n); normals(e);
     }
-    gl.deleteBuffer(e.vb); e.vb = buffer(V, new Uint8Array(e.skin)); undress(e); api.ms = +(performance.now() - t0).toFixed(1);
+    gl.deleteBuffer(e.vb); e.vb = buffer(V, new Uint8Array(e.skin)); undress(e); hang(e); api.ms = +(performance.now() - t0).toFixed(1);
   }
   /* his own normal, turned as far as the surface under it has turned; points that share a place turn together, so no seam shows */
   function normals(e) {
@@ -160,15 +185,21 @@ const MATEO16 = (() => {
   const arm = p => p > 0 && p < 4;
 
   /* ---------- is it him, and is he near enough ---------- */
-  function hairReady(cap) { const w = STRAND16.set(hairOf(api.entry.name, cap)); if (w.state === 1) return w; return cap ? STRAND16.set(hairOf(api.entry.name, false)) : w; }
+  function hairReady(cap) { if (grows()) return HAIRGROW16.ready(api.entry.name, cap); const w = STRAND16.set(hairOf(api.entry.name, cap)); if (w.state === 1) return w; return cap ? STRAND16.set(hairOf(api.entry.name, false)) : w; }
   function take(d, x, y, z) {
     if (!is(d)) return null; const e = up16(); if (!e || !STRAND16.on() || !STRAND16.pictured() || hairReady(false).state !== 1) return null;
     return Math.hypot(x - camEx, z - camEz) > api.range() ? null : e;
   }
 
+  /* how long his beard is today, in millimetres, and how he keeps it: the days and the razor (BEARD16). Without that module he keeps the goatee he came with */
+  const GOATEE = [7, 10, 2.4];      /* lip, chin, cheeks: how he steps ashore. Jessie, 25 Dec 2026: "Give him a goatee, at the start of the game, it's his way of rebelling as he does". A hidalgo was shaved */
+  let shape16 = 'natural', parts16 = null; function beardOf(e) { if (typeof BEARDLOOK16 === 'undefined' || S.beard16 === false) return 0; const b = typeof window !== 'undefined' && window.BEARD16; if (!b || !b.mm) { shape16 = 'natural'; parts16 = GOATEE; return 10; } let mm = 0; try { mm = Number(b.mm(e)) || 0; shape16 = b.shape && b.shape() || 'natural'; parts16 = shape16 === 'natural' && b.parts && b.parts(e) || null; } catch (_) { mm = 0; } return mm < 0 ? 0 : mm > 80 ? 80 : mm; }
+
   /* what the body's own program was told last: how dirty, bloody and wet he is. Asking the driver stalls it, so every sixteenth time */
-  const state = { n: 0, dirt: 0, blood: 0, wet: 0 }, read = (hp, k) => hp.u[k] ? Number(gl.getUniform(hp.p, hp.u[k])) || 0 : 0;
-  const HAT = [.052, -.32, 0], hairOpt = { sim: true, wet: 0, dirt: 0, t: 0, hat: null, face: null }, worn = { wet: 0, dirt: 0, blood: 0, eyes16: false, armsOnly: false, legsOnly: false, dist: 0, off: 0, dn: null, t: 0, opts: null }, plan = { set: null, slug: null, off: 0 }, rain = new WeakMap();
+  const state = { n: 0, dirt: 0, blood: 0, wet: 0, mouth: 0 }, read = (hp, k) => hp.u[k] ? Number(gl.getUniform(hp.p, hp.u[k])) || 0 : 0;
+  /* blood in his beard is blood on his own mouth and chin (his map in 055zzzzzg: the head begins at row 208, the front is column 64), not the stain of a day's skinning */
+  function bloodyMouth(uid) { const r = HH.blood16 && HH.blood16.by && HH.blood16.by.get(uid), q = r && r.px; if (!q) return 0; let s = 0; for (let y = 237; y < 249; y++) for (let x = 55; x < 73; x++) { const i = (y * 256 + x) * 4; s += q[i] > q[i + 1] ? q[i] : q[i + 1]; } s /= 216 * 255; return s < .03 ? 0 : Math.min(1, s * 2.2); }
+  const HAT = [.052, -.32, 0], hairOpt = { sim: true, wet: 0, dirt: 0, t: 0, hat: null, face: null, blood: 0 }, worn = { wet: 0, dirt: 0, blood: 0, eyes16: false, armsOnly: false, legsOnly: false, dist: 0, off: 0, dn: null, t: 0, opts: null }, plan = { set: null, slug: null, off: 0 }, rain = new WeakMap();
   let quiet = 0, last = null;
   if (typeof HANDSKIN !== 'undefined') { const d0 = HANDSKIN.draw; HANDSKIN.draw = function (h) { return quiet && h && !h.lead ? true : d0.apply(this, arguments); }; }
   /* the outfit he is really drawn in, after the wardrobe, the river and the thieves have had their say (they work inside the call) */
@@ -176,7 +207,8 @@ const MATEO16 = (() => {
 
   /* his new clothes are for his own doublet, coat and cap (055zy), for whatever else of the wardrobe has been made anew, and for him when somebody
      else is played; in the river, in his wrap or in the old clothes of the wardrobe he wears those */
-  function sewn(d, W) { if (W || typeof d.wear16 === 'string') return true; let own = false; try { own = playerDNA().uid === d.uid; } catch (_) {} return !own || !RIVER_BATH.active && !!(WEAR16.byOutfit && WEAR16.byOutfit[law.outfit]); }
+  function sewn(d, W) { if (typeof CAS !== 'undefined' && CAS.on && CAS.draft && d.uid === CAS.draft.uid) return false;   /* before the mirror at home he wears what is being chosen */
+    if (W || typeof d.wear16 === 'string') return true; let own = false; try { own = playerDNA().uid === d.uid; } catch (_) {} return !own || !RIVER_BATH.active && !!(WEAR16.byOutfit && WEAR16.byOutfit[law.outfit]); }
 
   /* Since v25 the world draws everybody 7 % narrower than they are made (006, `_hsc`), which gave the old block people their long look. On him it took back
      the shoulders and the jaw he was sculpted with and made a long, slight face ("His face looks to feminine", Jessie, 25 Dec 2026). So he is posed as broad as he
@@ -195,40 +227,47 @@ const MATEO16 = (() => {
     follow(e);
     const wo = typeof WEAR16 !== 'undefined' && WEAR16.usable() && sewn(d, W0) ? WEAR16.setOf(d, age, ok, plan) : null, near = Math.hypot(x - camEx, z - camEz), got = wo && WEAR16.take(wo.set, wo.slug, near) || null, set = got && got.state === 1 && got.hide ? got : null, cap = set ? !!set.cap && plan.off >= 0 && (plan.off & set.cap) === 0 : old;
     /* the old module poses him and draws the garments; its body, head of hair, scalp and hands have no triangles for the length of this call */
-    const v = M.vertices, av = M.armVertices, sv = M.scalpVertices, hv = M.hairVertices, lv = A.legVertices, gv = G ? G.vertices : 0, tv = G ? G.hatVertices : 0, nk = naked; let result; last = null;
+    const v = M.vertices, av = M.armVertices, sv = M.scalpVertices, hv = M.hairVertices, lv = A.legVertices, gv = G ? G.vertices : 0, tv = G ? G.hatVertices : 0, nk = naked; let result; last = cut16 = null;
     M.vertices = M.armVertices = M.scalpVertices = M.hairVertices = A.legVertices = 0; naked = !!set; if (G && set) G.vertices = G.hatVertices = 0; quiet++; if (!arms) wide++;
     try { result = draw0.apply(this, arguments); } finally { quiet--; if (!arms) wide--; naked = nk; M.vertices = v; M.armVertices = av; M.scalpVertices = sv; M.hairVertices = hv; A.legVertices = lv; if (G) { G.vertices = gv; G.hatVertices = tv; } }
     L = L || none; const B = HU.bones, hp = HU.prog, J = e.J, dist = Math.hypot(B[44] - camEx, B[45] - camEy, B[46] - camEz), now = performance.now() / 1000;
-    if ((state.n++ & 15) === 0) { state.dirt = read(hp, 'uDirt'); state.blood = read(hp, 'uBlood'); state.wet = read(hp, 'uBathWet'); }
+    if ((state.n++ & 15) === 0) { state.dirt = read(hp, 'uDirt'); state.blood = read(hp, 'uBlood'); state.wet = read(hp, 'uBathWet'); state.mouth = bloodyMouth(d.uid); }
     const out = last || out0, look = LS.read(e.now, d, !!o.talk, now), hurt = o.face && o.face.encounter16 || 0, dirt = hurt ? hurt * .72 : state.dirt, blood = state.blood, wet = state.wet;
     const mode = arms ? ARMS : legs ? LEGS : eyes ? EYES : dist > 1.7 ? FAR : FULL;
     let dr = null; if (set) dr = dressed(e, set, set.hide, set.stamp || 0);
-    else { const w = arms ? 0 : W && !legs ? 64 : (out.top !== 'bare' ? 1 | (out.sleeves === 'short' ? 2 : 0) : 0) | (out.bottom === 'trousers' || out.bottom === 'hose' ? 4 : 0) | (out.shoes === 'boots' ? 16 : out.shoes !== 'bare' ? 8 : 0); dr = e.dress.get(w) || dressed(e, w, w ? under(e, w) : null, 0); }
+    else { const w = arms ? 0 : W && !legs ? 64 : (out.top !== 'bare' ? 1 | (out.sleeves === 'short' ? 2 : 0) : 0) | (out.bottom === 'trousers' || out.bottom === 'hose' ? 4 : 0) | (out.shoes === 'boots' ? 16 : out.shoes !== 'bare' ? 8 : 0); const own = !arms && !W && cut16 && cut16.hide ? cut16 : null; dr = own ? dressed(e, own, own.hide, api.grown) : e.dress.get(w) || dressed(e, w, w ? under(e, w) : null, 0); }
     const li = dr.lists[mode] || list(e, dr, mode);
-    const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE1); const old1 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(gl.TEXTURE0); const old0 = gl.getParameter(gl.TEXTURE_BINDING_2D), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), cull = gl.isEnabled(gl.CULL_FACE); gl.disable(gl.CULL_FACE);
+    const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE1); const old1 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(gl.TEXTURE0); const old0 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(gl.TEXTURE2); const old2 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(gl.TEXTURE0); const eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), cull = gl.isEnabled(gl.CULL_FACE); gl.disable(gl.CULL_FACE);
     try {
       const pr = LS.skin(), u = pr.u, a = pr.a, m = J.morph; LS._pr = pr; gl.useProgram(pr.p); gl.uniform3fv(u['uO[0]'], e.O); gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); rig97Upload(pr); gl.uniform3f(u.uCam, camEx, camEy, camEz); LS.lamp(u, L);
-      gl.uniform1f(u.uAlpha, L.a ?? 1); gl.uniform1f(u.uFeet, y); gl.uniform1f(u.uDirt, dirt); gl.uniform1f(u.uBlood, blood); gl.uniform1f(u.uInjury, hurt); gl.uniform1f(u.uWet, wet); gl.uniform1f(u.uEyes16, up && (eyes || arms) ? 1 : 0); if (up) gl.uniform1f(u.uEyeUp16, 9);
+      gl.uniform1f(u.uAlpha, L.a ?? 1); gl.uniform1f(u.uFeet, y); gl.uniform1f(u.uDirt, dirt); gl.uniform1f(u.uBlood, blood); gl.uniform1f(u.uInjury, hurt); gl.uniform1f(u.uWet, wet); if (u.uPale16) gl.uniform1f(u.uPale16, 0); gl.uniform1f(u.uEyes16, up && (eyes || arms) ? 1 : 0); if (up) gl.uniform1f(u.uEyeUp16, 9);
       gl.uniform4f(u.uEyeM, J.eyeM[0], J.eyeM[1], J.eyeM[2], J.eyeM[3]); gl.uniform4f(u.uLipM, J.lipM[0], J.lipM[1], J.lipM[2], J.lipM[3]); gl.uniform4f(u.uGrain, .7655, .5435, .207, 25.4); LS.morph(u, look, m);
       gl.uniform1i(u.uMap, 0); gl.uniform1i(u.uNrm, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, e.tex[1]); gl.activeTexture(gl.TEXTURE0);
+      const whole = !arms && !legs && !eyes, mm = whole ? beardOf(e) : 0, brd = mm > .15 && BEARDLOOK16.skin(u, mm, shape16, 2, parts16);   /* the roots of his beard, in the skin */
       enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aA, a.aB, a.aC, a.aK, a.aS); gl.bindBuffer(V, dr.vb);
       gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(a.aN, 4, gl.BYTE, true, 48, 12); gl.vertexAttribPointer(a.aUV, 2, gl.UNSIGNED_SHORT, true, 48, 16); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, 48, 20); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, 48, 24);
       gl.vertexAttribPointer(a.aA, 4, gl.BYTE, true, 48, 28); gl.vertexAttribPointer(a.aB, 4, gl.BYTE, true, 48, 32); gl.vertexAttribPointer(a.aC, 4, gl.BYTE, true, 48, 36); gl.vertexAttribPointer(a.aK, 4, gl.UNSIGNED_BYTE, true, 48, 40); gl.vertexAttribPointer(a.aS, 4, gl.BYTE, true, 48, 44);
       gl.bindBuffer(E, li.ib); gl.uniform1f(u.uRough, .5);
       if (li.head) { gl.uniform1f(u.uKind, 0); gl.bindTexture(gl.TEXTURE_2D, e.tex[0]); gl.drawElements(gl.TRIANGLES, li.head, gl.UNSIGNED_SHORT, 0); }
       if (li.n > li.head) { gl.uniform1f(u.uKind, 1); gl.bindTexture(gl.TEXTURE_2D, e.tex[2]); gl.drawElements(gl.TRIANGLES, li.n - li.head, gl.UNSIGNED_SHORT, li.head * 2); }
+      if (brd) BEARDLOOK16.off(u);
       if (up) gl.uniform1f(u.uEyeUp16, 0);   /* the next person in this program is as tall as she always was */
       if (set) { worn.wet = wet; worn.dirt = dirt; worn.blood = blood; worn.eyes16 = eyes; worn.armsOnly = arms; worn.legsOnly = legs; worn.dist = dist; worn.dn = d; worn.t = t; worn.opts = opts; worn.off = plan.off; if (WEAR16.draw(set, e, L, worn)) api.wearDraws++; }
-      const whole = !arms && !legs && !eyes; if (whole) { LS.drawEyes(e.face, look, L, B, 0); if (S.lash16 !== false) LS.drawFine(e.face, look, L, dist); }
+      if (whole) { LS.drawEyes(e.face, look, L, B, 0); if (S.lash16 !== false) LS.drawFine(e.face, look, L, dist); }
       if (!legs) { const h = hands(e, d, age); if (h) HANDSKIN.draw(h, L, y, wet, dirt, blood, eyes || arms, .6, B[316], B[317], B[318]); }
-      if (whole) { const h = hairReady(cap); let R = rain.get(d); if (!R) rain.set(d, R = { st: null }); hairOpt.sim = dist < (low() ? 6 : 22); hairOpt.wet = Math.max(wet, o.hairWet16 || 0); hairOpt.dirt = dirt; hairOpt.t = now; hairOpt.face = look; hairOpt.hat = !cap ? null : h.name === e.name ? HAT : h.J.look && h.J.look.hat || null; STRAND16.draw(h, R, B, J.origins, y, L, hairOpt); api.hair = h.name; }
+      if (whole) { const h = hairReady(cap); let R = rain.get(d); if (!R) rain.set(d, R = { st: null }); hairOpt.sim = dist < (low() ? 6 : 22); hairOpt.wet = Math.max(wet, o.hairWet16 || 0); hairOpt.dirt = dirt; hairOpt.t = now; hairOpt.face = look; hairOpt.hat = !cap ? null : !/-cap$/.test(h.name) ? HAT : h.J.look && h.J.look.hat || null; STRAND16.draw(h, R, B, J.origins, y, L, hairOpt); api.hair = h.name;
+        const b = dist < 40 ? BEARDLOOK16.wear(e.name, mm, shape16, parts16) : null; if (b) { hairOpt.hat = null; hairOpt.blood = state.mouth; STRAND16.draw(b, R, B, J.origins, y, L, hairOpt); } api.beard = b ? b.name : null; }
       api.draws++; if (mode === FAR) api.far++; else if (arms) api.armDraws++; else if (legs) api.legDraws++; else if (eyes) api.eyeDraws++; api.last = set ? set.key : W ? 'supplied outfit' : 'old garments';
     } catch (q) { api.err = String(q && q.stack || q).slice(0, 500); e.state = -1; }
-    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, old1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, old0); gl.activeTexture(unit); gl.bindBuffer(E, eb); if (cull) gl.enable(gl.CULL_FACE);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, old2); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, old1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, old0); gl.activeTexture(unit); gl.bindBuffer(E, eb); if (cull) gl.enable(gl.CULL_FACE);
     return result;
   };
   /* the sculpted hands (055va), a man's, fitted once to his new wrists */
   function hands(e) { if (e.hands !== null || typeof BHANDS === 'undefined' || !BHANDS.on) return e.hands; const H = e.J.hands, h = HANDSKIN.fit({ D: e.dims, O: e.O56, sex: 'm', sk: H.sk, wr: H.wr, ring: H.ring }); if (h) h.lead = true; return e.hands = h || false; }
 
+  /* his clothes are fetched as soon as he is the one who is played, not when he is first seen from outside: until they are here he would stand there in the old ones */
+  let early = 0; const EARLY = { set: null, slug: null, off: 0 };
+  HH.on('tick:after', dt => { if (early < 0 || !running) return; early += +dt || .016; if (early < .4) return; early = 0; try { const d = playerDNA(); if (!is(d) || !api.entry || typeof WEAR16 === 'undefined' || !WEAR16.usable()) return; const p = WEAR16.setOf(d, FAM.age, 'everyday', EARLY), e = p && WEAR16.take(p.set, p.slug, 0); if (e) early = -1; } catch (q) { early = -1; } }, { id: 'tick@mateo16-clothes', owner: 'claude1', order: 1190 });
+  HH.on('startGame:before', () => { early = 0; }, { id: 'startGame@mateo16-clothes', owner: 'claude1', order: 1190 });
   api.is = is; api.take = take; api.PART = PART; api.load('mateo'); if (typeof window !== 'undefined') window.MATEO16 = api; return api;
 })();

@@ -25,7 +25,7 @@ BODYGL16.vEnd += `{float wr=-9.,wy=0.;vec3 wl=vLP;if(bn<.5)wr=0.;else if(bn<1.5)
 else if(bn<7.5)wr=7.;else if(bn<8.5){wr=7.;wy=uWq.x;}else if(bn<9.5)wr=9.;else if(bn<10.5){wr=9.;wy=uWq.x;}else if(bn<11.5){wr=0.;wy=uWo.y;}else if(bn<12.5){wr=0.;wy=uWo.z;}else if(bn<13.5){wr=0.;wy=uWo.w;}
 else if(bn<14.5){wr=0.;wy=uWp.x;}else if(bn<15.5)wr=2.;else if(bn<17.5){wr=0.;wl.x+=bn<16.5?-uWq.w:uWq.w;wy=uWq.z;}else if(bn<18.5){wr=3.;wy=uWp.z;}else if(bn<19.5){wr=3.;wy=uWp.w;}else if(bn<20.5){wr=5.;wy=uWp.z;}else if(bn<21.5){wr=5.;wy=uWp.w;}
 else if(bn<23.5){wr=7.;wy=uWq.y;}else if(bn<25.5){wr=9.;wy=uWq.y;}else if(bn<40.5){wr=3.;wy=uWp.w-.07;}else{wr=5.;wy=uWp.w-.07;}vWq=vec4(wl.x,wl.y+wy,wl.z,wr);}`;
-BODYGL16.fHead += `
+const WOUND16_GL = `
 uniform vec4 uWa[5],uWb[5],uWc[5];uniform float uWn;uniform vec4 uWd;varying vec4 vWq;float wWet=0.;
 float wh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float wn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wh(i),wh(i+vec2(1.,0.)),f.x),mix(wh(i+vec2(0.,1.)),wh(i+vec2(1.,1.)),f.x),f.y);}
@@ -60,6 +60,7 @@ void wounds(inout vec3 cc,float skin,float cloth,float leather,float hair,vec3 n
  if(uWd.x>0.&&skin>.5){float h=uWd.x,l=dot(cc,vec3(.35,.5,.15)),pale=smoothstep(0.,.5,h)*(.38+.42*uWd.y);cc=mix(cc,vec3(l)*mix(vec3(1.10,1.0,.86),vec3(.92,1.,1.03),uWd.z),pale);float un=smoothstep(.15,-.6,n.y)*smoothstep(.4,6.,h)*(1.-.65*uWd.y);cc=mix(cc,cc*vec3(.80,.52,.62),un*(.7+.3*wn(vWq.xy*30.)));}
  if(uWd.z>0.){cc*=1.-uWd.z*(cloth*.34+leather*.25+hair*.3);wWet=max(wWet,uWd.z*.4);}
 }`;
+BODYGL16.fHead += WOUND16_GL;   /* the skins of the people with models of their own take the same marks (055zzzzzg, patch) */
 /* a long dress covers the leg inside it: a bent knee must not come through the cloth (uWd.w = how far down it hangs) */
 BODYGL16.fSkin += `if(uWd.w>0.&&vWq.w>6.5&&skin+leather>.5&&vWq.y>-uWd.w)discard;if(uWn>.5||uWd.x>0.||uWd.z>0.)wounds(cc,skin,cloth,leather,hair,n);`;
 BODYGL16.fSpec += `if(wWet>.001){spec=mix(spec,pow(sp,70.)*.8+pow(1.-max(dot(n,V),0.),4.)*.10,clamp(wWet,0.,1.));}`;
@@ -98,7 +99,10 @@ HH.wounds16 = (() => {
     else if (zone === 'leg') { part = right ? 9 : 7; const len = D.thigh + (D.shin || D.thigh); y = -len * (o.h !== undefined ? o.h : .16 + rnd() * .42); th += j(.4); }
     else if (zone === 'gut') { part = 0; y = wa + T * (o.h !== undefined ? o.h : .02 + rnd() * .2); side = j(.12); }
     else { part = 0; y = wa + T * (o.h !== undefined ? o.h : .42 + rnd() * .3); side = o.side !== undefined ? o.side : j(.15); }
-    const z = SIZE[kind](sev), w = { p: part, y, th, s: side, k: kind, a: o.a !== undefined ? o.a : kind === 'stab' ? j(1.2) : kind === 'cut' || kind === 'claw' ? (rnd() < .5 ? -1 : 1) * (.25 + rnd() * .6) : j(1.6), L: z[0] * K, W: z[1] * K, b: o.b !== undefined ? o.b : z[2], t: now16(), r: performance.now(), n: Math.floor(rnd() * 90) + 1, v: +sev.toFixed(2), z: zone, by: o.by || '', bk: dz > .45 && zone !== 'head' ? 1 : dz > .45 ? 1 : 0, f: o.fatal ? 1 : 0, g: 0, gl: 1, sh: kind === 'arrow' ? 1 : 0, ti: o.ti || 0 };
+    /* not in the crook of an elbow or a knee: the skin there folds and stretches with every step, and the mark with it */
+    if (zone === 'arm' || zone === 'leg') { const J = -(zone === 'arm' ? D.ua : D.thigh), g = .062 * K; if (Math.abs(y - J) < g) y = J + (y < J ? -g : g); }
+    const z = SIZE[kind](sev); if (zone === 'head' && kind !== 'arrow') { z[0] = Math.min(z[0] * .62, .036); z[1] *= .62; }   /* a head is round and small: an edge meets it over a hand's breadth at most [G] */
+    const w = { p: part, y, th, s: side, k: kind, a: o.a !== undefined ? o.a : kind === 'stab' ? j(1.2) : kind === 'cut' || kind === 'claw' ? (rnd() < .5 ? -1 : 1) * (.25 + rnd() * .6) : j(1.6), L: z[0] * K, W: z[1] * K, b: o.b !== undefined ? o.b : z[2], t: now16(), r: performance.now(), n: Math.floor(rnd() * 90) + 1, v: +sev.toFixed(2), z: zone, by: o.by || '', bk: dz > .45 && zone !== 'head' ? 1 : dz > .45 ? 1 : 0, f: o.fatal ? 1 : 0, g: 0, gl: 1, sh: kind === 'arrow' ? 1 : 0, ti: o.ti || 0 };
     r.w.push(w); if (r.w.length > MAX) { let k = 0; for (let i = 1; i < r.w.length - 1; i++) if (r.w[i].v < r.w[k].v) k = i; r.w.splice(k, 1); } r.loss = clamp(r.loss + w.b * .45, 0, 1); M.made++; M.last = w; return w;
   }
   const fresh = (r, days) => r && r.w.some(w => now16() - w.t < (days || .12));
@@ -143,13 +147,14 @@ HH.wounds16 = (() => {
   HH.on('drawHumanMesh:before', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, o, L) {
     try {
       cur = null; const pr = huProg(); if (!pr.u.uWn) return; let r = M.on && dn && dn.uid != null && BY.size && !(L && L.vp === mCAS) ? BY.get(dn.uid) : null; if (r && !r.w.length && !r.dead && !r.wet) r = null;
-      if (!r) { if (pr._w16) { gl.useProgram(pr.p); gl.uniform1f(pr.u.uWn, 0); D4.fill(0); gl.uniform4fv(pr.u.uWd, D4); pr._w16 = 0; } return; }
+      if (!r) { for (let i = -1, E = HH.blood16.EX; i < E.length; i++) { const q = i < 0 ? pr : E[i]; if (q._w16) { gl.useProgram(q.p); gl.uniform1f(q.u.uWn, 0); D4.fill(0); gl.uniform4fv(q.u.uWd, D4); q._w16 = 0; } } gl.useProgram(pr.p); return; }
       gl.useProgram(pr.p); const n = now16(), corpse = !!(o && (o.corpse63 || o.fight && o.fight.st === 'die')), D = bodyDims(dn, age), K = D.H / 1.75, rt = performance.now(); curD = D; curC = !!(o && o.corpse63);
       for (let i = 0; i < r.w.length; i++) { const w = r.w[i], q = i * 4, d = n - w.t, run = ease((rt - w.r) / (w.f || corpse ? 9000 : 16000)), heal = r.dead ? 1 : clamp(1 - (d - 1.5) / 5, 0, 1);
         A[q] = w.p; A[q + 1] = w.y; A[q + 2] = w.th; A[q + 3] = w.s; B[q] = KIND[w.k]; B[q + 1] = w.a; B[q + 2] = w.L * (r.dead ? 1 : .55 + .45 * heal); B[q + 3] = w.W * (r.dead ? 1 : clamp(1 - d * 1.4, .12, 1) * heal); C[q] = w.b * (.12 + .88 * run) * (r.dead ? 1 : clamp(1.15 - d * .9, 0, 1)); C[q + 1] = clamp(d * (r.dead ? 2.6 : 3.4), 0, 1); C[q + 2] = w.n; C[q + 3] = w.g; }
-      gl.uniform4fv(pr.u['uWa[0]'] || pr.u.uWa, A); gl.uniform4fv(pr.u['uWb[0]'] || pr.u.uWb, B); gl.uniform4fv(pr.u['uWc[0]'] || pr.u.uWc, C); gl.uniform1f(pr.u.uWn, r.w.length);
-      { const o = HH.blood16.ofs(D); gl.uniform4f(pr.u.uWo, o.c1, o.s1, o.s2, o.n1); gl.uniform4f(pr.u.uWp, o.n2, o.fa, o.tw, o.ha); gl.uniform4f(pr.u.uWq, o.sh, o.ft, o.top, D.shX * .28); }
-      D4[0] = r.dead ? Math.max(.01, (n - r.dead) * 24) : 0; D4[1] = r.loss; D4[2] = r.wet * (r.dead ? clamp(1.2 - (n - r.dead) * .8, 0, 1) : 1); D4[3] = corpse || o && o.fight && o.fight.st === 'die' || r.w.length && r.loss > .3 ? hangs(dn, age, ok, D) : 0; gl.uniform4fv(pr.u.uWd, D4); pr._w16 = 1; cur = r;
+      D4[0] = r.dead ? Math.max(.01, (n - r.dead) * 24) : 0; D4[1] = r.loss; D4[2] = r.wet * (r.dead ? clamp(1.2 - (n - r.dead) * .8, 0, 1) : 1); D4[3] = corpse || o && o.fight && o.fight.st === 'die' || r.w.length && r.loss > .3 ? hangs(dn, age, ok, D) : 0; 
+      const of16 = HH.blood16.ofs(D); for (let i = -1, E = HH.blood16.EX; i < E.length; i++) { const q = i < 0 ? pr : E[i], u = q.u; if (!u.uWn) continue; gl.useProgram(q.p); gl.uniform4fv(u['uWa[0]'] || u.uWa, A); gl.uniform4fv(u['uWb[0]'] || u.uWb, B); gl.uniform4fv(u['uWc[0]'] || u.uWc, C); gl.uniform1f(u.uWn, r.w.length);
+        gl.uniform4f(u.uWo, of16.c1, of16.s1, of16.s2, of16.n1); gl.uniform4f(u.uWp, of16.n2, of16.fa, of16.tw, of16.ha); gl.uniform4f(u.uWq, of16.sh, of16.ft, of16.top, D.shX * .28); gl.uniform4fv(u.uWd, D4); q._w16 = 1; }
+      gl.useProgram(pr.p); cur = r;
     } catch (e) { M.err = 'look ' + (e && e.message); }
   }, { id: 'claudeA/wounds16:look', owner: 'claudeA', order: 99441 });
 

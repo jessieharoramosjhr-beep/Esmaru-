@@ -166,3 +166,4 @@ class Body:
 
 if __name__ == '__main__':
     who = os.path.basename(sys.argv[2])[:-5]; p = Body(sys.argv[1], sys.argv[2], who); p.light(); print('points', len(p.P), 'triangles', len(p.I), 'tall', p.P[:, 1].max().round(3), 'eyes', p.eyes.round(4).tolist()); np.savez_compressed(sys.argv[3], P=p.P, N=p.N, I=p.I, UV=p.UV, W=p.W, F=p.F, part=p.part, ao=p.ao, cone=p.cone, eyes=p.eyes, nh=p.nh, O=p.O, K=p.K, ring=p.ring, cut=p.cut, seam=p.W0[p.t['hv'] >= 0], skull=p.skull(), names=p.t['names'], **{f'x_{k}_{q}': v for k, x in zip(('teeth', 'tongue'), p.x) for q, v in x.items()})
+    import unlap; z, k = unlap.unlap(np.load(sys.argv[3], allow_pickle=True)); print('triangles moved off another part of the body in the picture', k); np.savez_compressed(sys.argv[3], **z)

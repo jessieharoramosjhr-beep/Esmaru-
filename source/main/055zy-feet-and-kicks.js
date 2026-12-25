@@ -110,9 +110,12 @@
       const d = playerDNA(), res = HU.res; HU.res = Math.max(1.2, HU.res);
       const L = { vp: mVP, sc: sk.sc, lvl: sk.lvl, amb, sunF: 1, bl: 0, fogNear, fogFar, fogCol, a: 1 };
       try {
-        const o = Object.assign(playerPose63(), { legsOnly1411: true, fpLegs1411: true }), speed = Math.hypot(P.vx || 0, P.vz || 0);
+        /* Mateo's own model (055zzz7l) has a whole body to look down on: chest, belly, linen, legs, feet, all but the head. The eyes sit a hand's breadth in front
+           of the neck, so the body stands that much behind them; right under them, he looked down his own neck, and the legs alone ended open at the hips */
+        const whole = why === 'down' && typeof MATEO16 !== 'undefined' && MATEO16.is(d) && !!MATEO16.take(d, P.x, P.y, P.z), back = whole ? .2 + .14 * Math.max(0, Math.min(1, (-1.05 - P.pitch) / .4)) : 0;   /* and leans out further the steeper he looks down */
+        const o = Object.assign(playerPose63(), whole ? { eyes16: true } : { legsOnly1411: true, fpLegs1411: true }), speed = Math.hypot(P.vx || 0, P.vz || 0);
         /* the body stands where you stand; the eye is above the hips, so the legs are seen from above, as your own are */
-        drawHumanMesh(d, FAM.age, 'everyday', null, P.x, feetVis(), P.z, P.yaw, (P.bob || 0) * 1.8, Math.min(1, speed / 2.4), cbNow(), o, L);
+        drawHumanMesh(d, FAM.age, 'everyday', null, P.x + Math.sin(P.yaw) * back, feetVis(), P.z + Math.cos(P.yaw) * back, P.yaw, (P.bob || 0) * 1.8, Math.min(1, speed / 2.4), cbNow(), o, L);
         FP.draws++;
       } catch (e) { FP.err = String(e && e.message || e); }
       finally { HU.res = res; try { restoreProgE(); } catch (_) {} }

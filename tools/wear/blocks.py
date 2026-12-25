@@ -113,14 +113,14 @@ def collar(S, B, cloth, front, back, layer, high=3., out=0., gap=0., name='colla
     S.sew(p['s0-s1'], back[bk]); S.sew(p['e0-s0'], front['nL-vL']); S.sew(p['s1-e1'], front['vR-nR']); return p
 
 
-def coat(S, B, cloth, layer=3, ease=20., hem=68., flare=7., open_at=9., neck=2.6, back_neck=2.2, shoulder=1.2, armhole=5., belt=None, slope=3.4, gap=3.4, back_belt=None, back_hem=None, back_long=1.3, open_belt=None, open_hem=None, name='coat '):
+def coat(S, B, cloth, layer=3, ease=20., hem=68., flare=7., open_at=9., neck=2.6, back_neck=2.2, shoulder=1.2, armhole=5., belt=None, slope=3.4, gap=3.4, back_belt=None, back_hem=None, back_long=1.3, open_belt=None, open_hem=None, front_belt=None, front_hem=None, name='coat '):
     """an open coat without sleeves, its two fronts hanging free: S.belt(..., over=(left.name, right.name)) ties
     the back in and leaves the fronts alone; the side seams are open for `gap` cm either side of the height `belt`, where the strap goes in. open_at: cm from the middle to a front edge (open_belt, open_hem: the same at the belt and at the hem);
-    back_belt, back_hem: half the width of the back under the belt and at the hem (little more under the belt than the body there: small even gathers), back_long: cm the back is longer than the body's (more of it hangs over the belt) -> (left, right, back)"""
+    back_belt, back_hem: half the width of the back under the belt and at the hem (little more under the belt than the body there: small even gathers); front_belt, front_hem: how far from the middle the side edge of a front runs there (a coat cut in at the waist: else it hangs straight from the chest, and he looks as broad as his chest all the way down); back_long: cm the back is longer than the body's (more of it hangs over the belt) -> (left, right, back)"""
     w = B.waist_y; y0 = w - 3 if belt is None else belt; F, K = w + B.front_len + 1.3, w + B.back_len + back_long; sh = B.shoulder / 2 + shoulder; nk = B.neck / 6.283 + neck; ap = B.armpit_y - armhole; df = (B.chest_front - B.chest / 2) / 2
     cf, cb = B.chest / 4 + ease / 4 + df * .7, B.chest / 4 + ease / 4 - df * .7; wf, wb = cf - 3., cb - 2.; hf, hb = max(cf, B.hip / 4 + ease / 4) + 1., max(cb, B.hip / 4 + ease / 4) + 2.
     side = lambda u, m, h: [('uL', u, ap), (m + .8, w + 10), ('bL', m, y0 + gap), ('cL', m, y0 - gap), (h + flare * .35, y0 - 18), ('hL', h + flare, hem)]
-    ob = open_at if open_belt is None else open_belt; f = [('h', open_at + 1.2 if open_hem is None else open_hem, hem - .4), *side(cf, wf, hf)[::-1], (sh - 1.3, ap + 8.5), ('sL', sh, F - slope), ('nL', nk, F), (nk + .1, F - 7), (open_at - .3, F - 19), (ob, w + 2)]
+    ob = open_at if open_belt is None else open_belt; sf = side(cf, wf, hf) if front_belt is None else [('uL', cf, ap), (front_belt + 1.2, w + 10), ('bL', front_belt, y0 + gap), ('cL', front_belt, y0 - gap), (front_belt * .5 + front_hem * .5 + .8, y0 - 16), ('hL', front_hem, hem)]; f = [('h', open_at + 1.2 if open_hem is None else open_hem, hem - .4), *sf[::-1], (sh - 1.3, ap + 8.5), ('sL', sh, F - slope), ('nL', nk, F), (nk + .1, F - 7), (open_at - .3, F - 19), (ob, w + 2)]
     bk_ = side(cb, wb, hb) if back_belt is None else [('uL', cb, ap), (back_belt + 1.2, w + 10), ('bL', back_belt, y0 + gap), ('cL', back_belt, y0 - gap), (back_belt * .55 + (back_hem or hb + flare) * .45 + .8, y0 - 16), ('hL', back_hem or hb + flare, hem)]
     b = [*bk_[::-1], (sh - .4, ap + 8.5), ('sL', sh, K - slope), ('nL', nk, K), (nk * .62, K - back_neck * .8)]; m = lambda P: [(p[0].replace('L', 'R'), -p[1], p[2]) if len(p) == 3 else (-p[0], p[1]) for p in P[::-1]]
     l = S.piece(name + 'front L', cloth, f, at=0, layer=layer, open='middle'); r = S.piece(name + 'front R', cloth, [(p[0], -p[1], p[2]) if len(p) == 3 else (-p[0], p[1]) for p in f], at=0, layer=layer, flip=True, open='middle')
@@ -129,9 +129,11 @@ def coat(S, B, cloth, layer=3, ease=20., hem=68., flare=7., open_at=9., neck=2.6
     S.sew(l['sL-nL'], back['nR-sR']); S.sew(r['sL-nL'], back['sL-nL']); return l, r, back
 
 
-def shoulder_caps(S, B, cloth, front, back, right, layer=3, ease=17., deep=17., full=1.06, name='shoulder cap', **o):
-    """two deep caps over the shoulders instead of sleeves: sewn into the whole armhole, widest over the arm, running out to nothing under it"""
+def shoulder_caps(S, B, cloth, front, back, right, layer=3, ease=17., deep=17., full=1.06, arch=False, name='shoulder cap', **o):
+    """two deep caps over the shoulders instead of sleeves: sewn into the whole armhole, widest over the arm, running out to nothing under it. arch: the edge stands `deep` cm down the arm and falls from
+    there before and behind to the foot of a deep armhole, instead of hanging lowest over the arm"""
     need = (length(front.edges['uL-sL']) + length(back.edges['sR-uR'])) / 2 * full; hw = B.bicep / 2 + ease / 2; cap = lambda h: [(hw, -h), (hw * .62, -h * .55), (hw * .30, -h * .12), (0, 0)]; lo, hi = 1., 26.
     for _ in range(40): h = (lo + hi) / 2; q = curve(cap(h) + [(0, -99)], [True, False, False, True, True])[0]; lo, hi = (h, hi) if length(q) < need else (lo, h)
-    d = max(deep, h + 5); P = [('t', 0, 0), (-hw * .30, -h * .12), (-hw * .62, -h * .55), ('uf', -hw, -h), (-hw * .80, -h - (d - h) * .55), (-hw * .42, -d * .97), (0, -d), (hw * .42, -d * .97), (hw * .80, -h - (d - h) * .55), ('ub', hw, -h), (hw * .62, -h * .55), (hw * .30, -h * .12)]
+    d = max(deep, h + 5) if not arch else deep; lo = [(-hw * .80, -h - (d - h) * .55), (-hw * .42, -d * .97)] if not arch else [(-hw * .80, -d - (h - d) * .70), (-hw * .45, -d - (h - d) * .22)]
+    P = [('t', 0, 0), (-hw * .30, -h * .12), (-hw * .62, -h * .55), ('uf', -hw, -h), *lo, (0, -d), *[(-x, y) for x, y in lo[::-1]], ('ub', hw, -h), (hw * .62, -h * .55), (hw * .30, -h * .12)]
     l, r = S.pair(name, cloth, P, on='arm', layer=layer, **o); S.sew(l['t-uf'], front['uL-sL']); S.sew(l['ub-t'], back['sR-uR']); S.sew(r['t-uf'], right['uL-sL']); S.sew(r['ub-t'], back['uL-sL']); return l, r

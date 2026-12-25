@@ -109,3 +109,20 @@ STRAIGHT = dict(
     nostril=[(5.0, 9.3), (6.4, 12.4), (8.9, 10.8), (11.2, 6.5), (11.6, 2.9), (9.9, .5), (7.2, 1.0), (5.2, 4.2)], lean=(.10, .25),
     walls_in=[(6, 1., 0.), (5, .84, .7), (4, .74, 2.4), (3, .68, 4.8), (2, .52, 7.2), (1, .28, 8.8), (0, 0., 9.4)],
     cheek=[(4, 6), (-10, 6), (-22, 4), (-28, 1.4), (-38, 1.0), (-42, 1.6), (-46, 3)], bed=[(6, 9), (0, 10.5), (-8, 13), (-16, 17), (-24, 20), (-32, 21.5), (-40, 20.5), (-44, 17), (-50, 12)], foot=-46.5)
+
+# The nose Mateo has now. Jessie of the straight one: "lol he still looks like he got a nose job from Turkey" (25 Dec 2026). What gave it away: a ridge dead straight and
+# narrow, a dip above the tip, the tip a small ball that points up, wings drawn in, and all of it short (45 mm from root to foot; grown men have about 52). Three judges
+# who did not know which was which called only that one operated. Here the ridge starts broad on the bone, stands a little proud a third of the way down and then only gets
+# flatter, so nothing dips; it is longer, the tip is full and hangs by a millimetre, a crease sets the wings off, and bend() takes it a hair to one side.
+PROUD = dict(STRAIGHT,
+    side=[(14.2, 5.3), (9.5, 3.6), (6, 2.6), (3, 1.2), (0, 0.6), (-2.5, 1.32), (-5, 2.73), (-7.5, 4.58), (-10, 6.46), (-12.5, 8.24), (-15, 9.79), (-17.5, 11.19), (-20, 12.47), (-22.5, 13.72), (-25, 14.96), (-27.5, 16.19), (-30, 17.37), (-32.5, 18.32), (-35, 18.82), (-39.9, 18.5), (-43.4, 17.5)],
+    top=[(4, 5.8), (0, 5.3), (-4, 5.5), (-9, 6), (-14, 5.9), (-20, 5.2), (-26, 5), (-31, 5.4), (-37, 5.5)], edge=3.7, roof_to=-40.4, foot=-48.9,
+    tip=dict(u=5, v=-36.4, z=15.25, r=4.2), soft_tip=6.5, wing=dict(at=(11.1, -38, 1.8), r=(10, 8.2, 6.6), yaw=30, groove=(1.2, 4.4)),
+    rim=[(18, -48.3), (15.5, -47.8), (13.4, -45.5), (11, -43.95), (8, -42.7), (4, -42.9), (0, -45.1), (-3, -46), (-7, -46.2)],
+    column=[(-40, 14.3, 4.3), (-43.2, 10.4, 4), (-43.1, 6.5, 3.9), (-42.8, 3, 4.1)], nostril=[(4.6, 9.6), (5.6, 13.2), (7.7, 12.4), (10.2, 8.2), (11.2, 3.4), (9.8, 0.6), (7.1, 0.7), (5, 3.8)],
+    bed=[(6, 9), (0, 10.5), (-8, 13), (-16, 17), (-24, 20.5), (-34.4, 22), (-42.4, 21), (-46.4, 17.5), (-52.4, 12)], cheek=[(4, 6), (-10, 6), (-22, 4.5), (-30.4, 1.8), (-40.4, 1.1), (-44.4, 1.7), (-48.4, 3)])
+
+
+def bend(P, eyes, part, mm):
+    """hardly any grown nose stands dead straight: the bones go a hair to one side and the tip comes back"""
+    x, y, z = P.T; v = (y - eyes[0, 1]) * 1000; u = np.abs(x) * 1000; P[:, 0] += mm / 1000 * g(v, -17, 9) * S(24, 9, u) * (z > .06) * (part == 0)

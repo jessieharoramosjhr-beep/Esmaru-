@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),pad=require('./xbox-pad.cjs'),assert=requ
 const root=path.resolve(__dirname,'../game'),OUT=path.join(__dirname,'..','qa','alvaro-outfit');fs.mkdirSync(OUT,{recursive:true});
 const TYPES={'.js':'text/javascript','.html':'text/html','.json':'application/json','.jpg':'image/jpeg','.png':'image/png'};
 const server=http.createServer((req,res)=>{const f=path.join(root,new URL(req.url,'http://x').pathname);fs.readFile(f,(e,d)=>{res.writeHead(e?404:200,{'Content-Type':TYPES[path.extname(f)]||'application/octet-stream'});res.end(e?'':d);});});
-const T=setTimeout(()=>{console.log('TIMEOUT');process.exit(2);},900000);
+const T=setTimeout(()=>{console.log('TIMEOUT');process.exit(2);},Number(process.env.MAX_MS||900000));
 (async()=>{let browser;try{
  await new Promise(r=>server.listen(0,r));
  browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});

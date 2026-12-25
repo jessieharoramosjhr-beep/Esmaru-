@@ -97,7 +97,7 @@ def make(tpl, dump, out):
     D = json.load(open(dump)); true = D['O'][2][1]; D['O'][2][1] = true + D['chinDrop']; here = os.path.dirname(os.path.abspath(__file__))
     with tempfile.TemporaryDirectory() as w:
         low = w + '/mateo.json'; json.dump(D, open(low, 'w')); subprocess.run([sys.executable, here + '/person.py', tpl, low, out], check=True)
-    z = dict(np.load(out, allow_pickle=True)); z['O'][2][1] = true; sys.path.insert(0, here); import sculpt; from cast import mateo; sculpt.blink(z, mateo.UP, mateo.LO); mouth(z); light(z); np.savez_compressed(out, **z)
+    z = dict(np.load(out, allow_pickle=True)); z['O'][2][1] = true; sys.path.insert(0, here); import sculpt; from cast import mateo; sculpt.blink(z, mateo.UP, mateo.LO); mouth(z); light(z); import unlap; z, _ = unlap.unlap(z); np.savez_compressed(out, **z)
 
 
 if __name__ == '__main__': make(*sys.argv[2:5]) if sys.argv[1] == 'make' else main(*sys.argv[1:4])

@@ -96,19 +96,23 @@ def mat(seed, n=430, wide=WIDE, tall=LONG):
     return out
 
 
-def card(M, H, x, cell, half, rows=7, out=None, mirror=False, layer=5., v=(0., 1.), turn=True, bulge=.22, roll=0., thin=None, bend=None):
+def card(M, H, x, cell, half, rows=7, out=None, mirror=False, layer=5., v=(0., 1.), turn=True, bulge=.22, roll=0., thin=None, bend=None, across=3, round_=0., bends=0.):
     """a piece of the picture along the curve x. half: half its width, metres; mirror: wound the other way; turn: it faces the eye at every one of its points; if not, it
     lies as it is laid (the mat on the skin). thin: a share of the width, at the points of x. bend: which way is outward from the middle of the turn (at the points of
-    x), for a lock that winds: STRAND16 bends the hairs between two rows of points along the arc they leave out, so eight rows a turn make a round ring"""
+    x), for a lock that winds: STRAND16 bends the hairs between two rows of points along the arc they leave out, so eight rows a turn make a round ring. across, round_,
+    bends (for one that lies as it is laid): points across it; how far its light turns from edge to edge, as on a rope (1) or a flat band (0); how much closer its rows lie where it turns"""
     u0, u1, a, b = CELLS[cell]; a, b = a + (b - a) * v[0], a + (b - a) * v[1]; o = bend if bend is not None else x - H.C if out is None else out; o = np.broadcast_to(o, x.shape); o = along(x, o, rows, 0); wd = half * (np.ones(rows) if thin is None else along(x, thin, rows, 0)); rise = np.zeros(rows)
-    if bend is None: x, t, L = resample(x, rows); T = unit(np.gradient(x, axis=0))
+    if bend is None and bends:
+        f, _, L = resample(x, 160); e = unit(np.diff(f, axis=0)); a_ = np.r_[0, np.arccos(np.clip((e[1:] * e[:-1]).sum(1), -1, 1)), 0]; a_ = gaussian_filter1d(a_, 4, mode='nearest') ** .5; c = np.r_[0, np.cumsum((a_[1:] + a_[:-1]) / 2)]; s = np.linspace(0, 1, 160); c = bends * c / max(c[-1], 1e-6) + (1 - bends) * s; t = np.interp(np.linspace(0, 1, rows), c, s)
+        at = lambda v, z: np.stack([np.interp(z, np.linspace(0, 1, len(v)), v[:, k]) for k in range(3)], 1); T = unit(at(f, np.minimum(t + .012, 1)) - at(f, np.maximum(t - .012, 0))); n = len(x); x = at(f, t); o = at(o, t); wd = half * (np.ones(rows) if thin is None else np.interp(t, np.linspace(0, 1, n), thin))
+    elif bend is None: x, t, L = resample(x, rows); T = unit(np.gradient(x, axis=0))
     else:                                                                             # rows of points close together where the lock turns sharply, far apart where it runs on
         f, _, L = resample(gaussian_filter1d(x, 1.3, axis=0, mode='nearest'), 160); e = unit(np.diff(f, axis=0)); a_ = np.r_[0, np.arccos(np.clip((e[1:] * e[:-1]).sum(1), -1, 1)), 0]; a_ = gaussian_filter1d(a_, 3, mode='nearest'); c = np.r_[0, np.cumsum((a_[1:] + a_[:-1]) / 2)]; s = np.linspace(0, 1, 160); c = .78 * c / max(c[-1], 1e-6) + .22 * s
         t = np.interp(np.linspace(0, 1, rows), c, s); at = lambda z: np.stack([np.interp(z, s, f[:, k]) for k in range(3)], 1); x = at(t); o = at(t) * 0 + np.stack([np.interp(t, np.linspace(0, 1, len(o)), o[:, k]) for k in range(3)], 1); T = unit(at(np.minimum(t + .012, 1)) - at(np.maximum(t - .012, 0)))
         w = at((t[1:] + t[:-1]) / 2) - (x[1:] + x[:-1]) / 2; w = np.concatenate([w[:1], (w[1:] + w[:-1]) / 2, w[-1:]]); w = w - T * dot(w, T); rise = np.linalg.norm(w, axis=1); o = w + unit(o) * .00004
     N = unit(o - T * dot(o, T)); B = np.cross(T, N)
     if roll: N, B = N * np.cos(roll) + B * np.sin(roll), B * np.cos(roll) - N * np.sin(roll)
-    k = 2 if turn else 3; u = np.linspace(-1, 1, k); e = B[:, None] * (u[None, :, None] * wd[:, None, None]); P = x[:, None] + e + (0 if turn else N[:, None] * ((1 - u[None, :, None] ** 2) * bulge * wd[:, None, None])); w = u * (-1 if mirror else 1); U = u0 + (u1 - u0) * (.02 + .96 * (w * .5 + .5)); code = np.full(rows, 2. if mirror else 0.)
+    k = 2 if turn else across; u = np.linspace(-1, 1, k); e = B[:, None] * (u[None, :, None] * wd[:, None, None]); P = x[:, None] + e + (0 if turn else N[:, None] * ((1 - u[None, :, None] ** 2) * bulge * wd[:, None, None])); w = u * (-1 if mirror else 1); U = u0 + (u1 - u0) * (.02 + .96 * (w * .5 + .5)); code = np.full(rows, 2. if mirror else 0.)
     if turn:                                                                          # which side of its strip a point is on, and: how far one turn climbs in the picture (a painted curl), or how far the hair arches over the straight line between two rows (a lock)
         if cell in PITCH: lev = np.full(rows, 14 + int(round((PITCH[cell] * 1000 - 8) / 1.5)))
         elif bend is None: lev = np.zeros(rows)
@@ -116,7 +120,8 @@ def card(M, H, x, cell, half, rows=7, out=None, mirror=False, layer=5., v=(0., 1
         kind = ((214 + 2 * lev)[:, None] + (w > 0)[None]).ravel() / 85.
     else: kind = HAIR
     V = np.clip((a + (b - a) * t) * .5, .0006, .4985) + .5 * code
-    M.add(P, np.broadcast_to(T[:, None], P.shape), np.broadcast_to(N[:, None], P.shape), np.broadcast_to(U, P.shape[:2]), np.broadcast_to(V[:, None], P.shape[:2]), t[:, None], grid(rows, k), kind=kind, layer=layer, half=-e if turn else None); return L
+    Nn = unit(N[:, None] + B[:, None] * (u[None, :, None] * round_)) if round_ and not turn else np.broadcast_to(N[:, None], P.shape)
+    M.add(P, np.broadcast_to(T[:, None], P.shape), Nn, np.broadcast_to(U, P.shape[:2]), np.broadcast_to(V[:, None], P.shape[:2]), t[:, None], grid(rows, k), kind=kind, layer=layer, half=-e if turn else None); return L
 
 
 PIC = dict(n='curls', turn=round(.001 / LONG * .5, 6), half=HALF, dense=round(1 / (WIDE * 8), 2))      # what STRAND16 has to know of it

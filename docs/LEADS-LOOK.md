@@ -152,5 +152,5 @@ Groomed offline by `tools/hair/lisuna.py`, drawn by `055zzz6za-strand-hair.js` (
   `tests/people-look.cjs`, `tests/keilan-look.cjs`.
 - [x] Willa, Soren, Toma, Gil, and Aulinai, pale, with the brown girl she was kept for the memories (same page).
 - [ ] Oswin, Amara, Lina and the rest.
-- [ ] Mateo through the same light; his hair and hat.
+- [x] Mateo through the same light; his hair and hat (25 Dec: a new model, `055zzz7l-mateo.js`).
 - [ ] Clothing: everything in points 1 to 3 and 5 above. Not built yet.

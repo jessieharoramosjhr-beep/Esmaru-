@@ -89,6 +89,8 @@ made of (locks, single hairs, braids, knots, the soft hairline) is in `tools/hai
 | `close-curls` | Curls cut close to the head | Toma (with a short beard) |
 | `drowned` | Wet and left as it dried: flat on the skull, hanging in strings to the jaw, a few stuck to the brow | Oswin |
 | `thin-crop` | Thin, cropped short | being made for Lina |
+| `dark-waves` | Down to the collar at the back, over the tops of the ears, pushed back off the forehead by hand; slow waves, two locks fallen forward | Mateo |
+| `dark-curls` | The same cut in tight curls, his until Jessie found it "too curly [...] compared to all the other styles" (25 Dec 2026) | nobody now, kept |
 
 **On Lisuna** (24 Dec 2026): ten of these are grown on her own head, in her own dark brown, over her own shoulders and dress
 (`tools/hair/lisuna_styles.py`, `game/characters/hair/lisuna-<style>`). She keeps her long loose hair until something changes it:
@@ -98,3 +100,30 @@ and mourning here. What she wears in the story has not changed.
 
 To try a style on someone: `python tools/hair/people.py <bodies> <out> <heads> asha-wren="slick braid"`. To make it theirs, change
 `HAIR` in their file, then repaint the scalp and pack (tools/people/README.md).
+
+## Beards that grow (25 Dec 2026)
+
+Jessie: "And make different beard lengths for gameplay", then three concept pictures Jessie picked for the shapes. The pictures gave the shapes only.
+
+| File | Length | What it is |
+|---|---|---|
+| none | under 1.2 mm | shaved: the shadow painted on his skin, a little darker as the hair comes through |
+| `stubble` | 1.2 to 6 mm | single grains, mostly drawn in the skin |
+| `short` | 6 to 18 mm | close, skin between the hairs on the cheeks |
+| `full` | 18 to 45 mm | covers chin and jaw, moustache over the lip |
+| `long` | 45 to 80 mm | wild, in strands of uneven length |
+| `boxed` | kept at 12 to 25 mm | trimmed, one clean line over the cheek, square and round at the chin |
+| `tuft` | kept at 10 to 30 mm | moustache with its ends out and up, a patch under the lip, a pointed tuft on the chin, the rest shaved |
+| `goatee` | lip 7, chin 10, cheeks 2.4 mm | **how he steps ashore** (Jessie, 25 Dec 2026): lip and chin joined round the mouth, a week's growth on the cheeks |
+| `point` | kept from 40 mm | thin on the cheeks, drawn together to a point |
+
+- **Who can wear one.** `tools/hair/styles/young-beard.py` grows it on any head made by `tools/people/person.py`. Put `BEARD = dict(style='young-beard', look=dict(...))` in the
+  person's cast file, then `python tools/hair/people.py <bodies> <out> <heads> mateo+beard` (or `mateo+beard:short,full`). The heads made before that tool (Lisuna's) have another layout.
+- **Growing is cutting.** A file holds every hair as long as it gets in that stage. The game cuts each to the day's length, so nothing swells or fades in. Cheek hair stops at two to
+  three centimetres, the chin goes on. At 6, 18 and 45 mm the next file takes over: other hairs, the same length, thickness and shade.
+- **Skin and hair agree.** One function of the place on the face (`thick()`) says how close the beard stands. It places the hairs and it paints `people/beard-roots.jpg`, which the
+  skin's shader reads for the shade and the roots.
+- **Far away.** A beard hair is finer than a pixel at any ordinary distance, so near by the picture mixes many of them. Past 7 m each tuft is kept or left out whole, or a long beard would lose its outline.
+- **Colours.** Darker than the hair of his head [G]: near black, a few warm brown hairs, most of them in the moustache.
+- **Gaps.** No source was looked up for how a man of 23 fills in a beard, how thick the hairs are or how fast they grow: thin cheeks, bare corners under the lip, 0.10 to 0.16 mm
+  and 4.4 mm a game day are all [G]. What a Castilian or an islander of the 1490s would think of each shape is not researched either (faces: CASTILIAN-FACES.md).
