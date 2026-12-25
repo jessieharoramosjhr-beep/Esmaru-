@@ -134,6 +134,7 @@ function ib82Mesh(name) {
   m.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); gl.bufferData(gl.ARRAY_BUFFER, m.V, gl.STATIC_DRAW); return m;
 }
 function ib82Add(name, x, y, z, yaw, sx, sy, sz, r, g, b, sun, bl) {
+  const w = IB82.swept; if (w && w.on && (x - w.x) * (x - w.x) + (z - w.z) * (z - w.z) < w.r2) return;   /* ground people have cleared to sit on (055zzzzzw): nothing grows up through it */
   let q = IB82.q[name]; if (!q) q = IB82.q[name] = { n: 0, d: new Float32Array(12 * 128) };
   if ((q.n + 1) * 12 > q.d.length) { const d = new Float32Array(q.d.length * 2); d.set(q.d); q.d = d; }
   const d = q.d, o = q.n * 12; d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = yaw; d[o + 4] = sx; d[o + 5] = sy; d[o + 6] = sz; d[o + 7] = sun; d[o + 8] = r; d[o + 9] = g; d[o + 10] = b; d[o + 11] = bl; q.n++;

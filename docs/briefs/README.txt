@@ -159,3 +159,6 @@ The same three briefs open with it: by a lantern or a fire nothing is added to b
 25 December update: Gil, the ship's carpenter, has his own face, body, hair and sewn clothes (Jessie: "Can you finish just his model", "Make Gil skinny
 from not eating but still stocky with a beer belly from over drinking"). The Reference Art brief, the Game Bible and the Development Notes open with it
 (tools/briefs/update-2026-12-25-gil.json; docs/CLOTHING.md "Gil's clothes, cut and sewn", docs/research/DRINK-AND-HUNGER.md, pictures in qa/gil).
+
+25 December 2026 · Lisuna's birthday supper, on the ground
+Jessie: "take the table out and make them eat on the ground sitting cross cross", "create animations for the open your hand part", "make sure the animations for when they're getting up looks amazing and natural", and that the clothes and the mat were too bright. The Reference Art, Game Bible, Gameplay and Controller, and Development Notes briefs open with it: five people cross-legged round a mat, lit by one small lamp and the last of the dusk, cloth with weight, two real ways of getting up. Pages built from tools/briefs/update-2026-12-25b.json; the research is in docs/SUPPER-ON-THE-GROUND.md, pictures in qa/supper-ground.

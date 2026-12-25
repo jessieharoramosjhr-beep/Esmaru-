@@ -111,6 +111,7 @@ function islandMix16(){
   return {add,remove,tick,hit,spill,close,get quiet(){return quiet>0}};
 }
 HH.islandNight=(()=>{
+  const EYE4=[0,0,0,0];
   let live=null;
   // The cliff watch: Ivo's right hand starts up to signal, and Lisuna, facing him, catches it by the wrist and brings it down.
   // k 0-.45 his hand rises, .28-.6 hers goes out, .6-.95 she has it and both come down. The angles were solved on the drawn
@@ -402,11 +403,13 @@ HH.islandNight=(()=>{
             const push=S.reduce?0:ease16((t-2.15)/3.83)*.13;
             camera(q.x+(runner.x-q.x)*push,q.y,q.z+(runner.z-q.z)*push,reveal.face);
           }else if(t<2.15){
-            // Rise from the stool, continuing the player's last look.
-            const u=S.reduce?1:ease16(t/1.55);
-            lens.x+=table.look.lean*.08*(1-u);lens.z-=.09*(1-u);
-            lens.y-=.20*(1-u);lens.yaw+=reveal.turn*(1-u);
-            lens.pitch+=(reveal.pitch-lens.pitch)*(1-u);
+            // Up from the ground (055zzzk: she sat cross-legged), continuing the player's last look: back a little, forward over her feet, then up,
+            // and the weight goes from one foot to the other as they come apart (SUPPERMAT16.eye).
+            const u=S.reduce?1:ease16(t/1.9),up16=1.27-(table.eye?.up??.735),G16=typeof SUPPERMAT16!=='undefined'&&SUPPERMAT16.eye&&!S.reduce?SUPPERMAT16.eye(EYE4,'cross',Math.min(1,t/2.1)):null,h16=G16?G16[0]:u;
+            lens.x+=table.look.lean*.08*(1-u);lens.z-=.09*(1-u);lens.yaw+=reveal.turn*(1-u);
+            lens.y-=up16*(1-h16);
+            if(G16){lens.x+=Math.cos(lens.yaw)*G16[1]-Math.sin(lens.yaw)*G16[2];lens.z-=Math.sin(lens.yaw)*G16[1]+Math.cos(lens.yaw)*G16[2]}
+            lens.pitch+=(reveal.pitch-lens.pitch)*(1-u)+(G16?G16[3]*.38:0);
           }
         }
         if(mode==='friend'){
@@ -532,7 +535,7 @@ HH.islandNight=(()=>{
       const face={x:runner.x,y:c117Gy(runner.x,runner.z)+1.16,z:runner.z};
       P.pitch=Math.atan2(face.y-P.y-1.27,dist(P,runner));
       const turn=supper.look.pan-P.yaw;
-      reveal={t:0,face,close,turn:Math.atan2(Math.sin(turn),Math.cos(turn)),pitch:supper.look.pitch-.069};
+      reveal={t:0,face,close,turn:Math.atan2(Math.sin(turn),Math.cos(turn)),pitch:supper.look.pitch+(supper.eye?.pitch??-.2)};
       table=supper;table.bystanders=villagers();
     }
     function chase(done,supper){

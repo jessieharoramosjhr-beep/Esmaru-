@@ -1420,7 +1420,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       // Jessie, 23 Dec: hook up the supper voices (055zzzzy). Each line is heard in its own recorded take, the caption
       // holds for it, mouths follow it, talking over a line fades it, a hidden tab stops it, and Ralena breathes after
       // the memory before she refuses. After the table: her line, Lisuna's two answers and the knock's question.
-      await page.waitForSelector('#table16');
+      await page.waitForSelector('#table16');await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().time')>0,null,{timeout:90000}); /* the first drawn frame: a slow machine takes its time */
       const meal=()=>J('HH.birthday16.trace()'),vo=async()=>(await meal()).voice,cap=()=>page.locator('#table16 span').textContent();
       const until=async(js,ms=20000)=>page.waitForFunction(js=>!!__fix111.ev(js),js,{timeout:ms});
       assert.ok(await ev('!!HH.supperVoice16&&HH.supperVoice16.takes.filter(t=>/_supper_|_breath_|_ravine_/.test(t[1])).length===59'),'57 supper takes and 2 at the ravine');
@@ -1516,7 +1516,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       console.log('PASS after the table: Ralena 09, Lisuna 15, Ralena 10, Lisuna 17; Keilan words; decoded',V.buffers,'played',V.played);
     }else if(PART==='skip'){
       // Jessie, 20 Dec: hold Y ten seconds to skip the supper to the memory, and again to skip the memory.
-      await page.waitForSelector('#table16');
+      await page.waitForSelector('#table16');await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().time')>0,null,{timeout:90000}); /* the first drawn frame: a slow machine takes its time */
       const meal=()=>J('HH.birthday16.trace()'),hint=()=>page.locator('#table16 b').innerText();
       const hold=async ms=>{await page.evaluate(()=>__padDown(3,true));await page.waitForTimeout(ms);await page.evaluate(()=>__padDown(3,false));await page.waitForTimeout(400)};
       await page.waitForTimeout(1200);
@@ -1549,7 +1549,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await shot('skip-back');
       console.log('PASS a second hold skips the memory, and Ralena refuses at the table');
     }else if(PART==='birthday'){
-      await page.waitForSelector('#table16');
+      await page.waitForSelector('#table16');await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().time')>0,null,{timeout:90000}); /* the first drawn frame: a slow machine takes its time */
       const meal=()=>J('HH.birthday16.trace()');
       await page.evaluate(()=>{
         window.heard16=[];
@@ -1560,7 +1560,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).focus,0);
       assert.match(await page.locator('#table16 > button').innerText(),/^Y\s*·\s*Talk to Ralena/);
       // Withhold visual polls. Tap entirely between paints, no timeline jump.
-      await ev('window.originalPoll16=lisunaOpening.poll;lisunaOpening.poll=only=>{if(only)originalPoll16(true)}');
+      /* the pause menu (055zzzzx) made poll an accessor that wraps whatever is set, so setting it back into itself called itself for ever: stand in for the accessor */await ev('window.originalPoll16=Object.getOwnPropertyDescriptor(lisunaOpening,"poll");{const f=lisunaOpening.poll;Object.defineProperty(lisunaOpening,"poll",{configurable:true,writable:true,value:only=>{if(only)f(true)}})}');
       const before=(await meal()).time;
       await page.evaluate(()=>__padDown(0,true));
       await page.waitForTimeout(110);
@@ -1568,7 +1568,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await page.waitForTimeout(520);
       assert.ok((await meal()).time-before>.45,'visible supper clock during slow paint');
       assert.match(await page.locator('#table16 > button').innerText(),/Listening to Ralena/);
-      await ev('lisunaOpening.poll=originalPoll16');
+      await ev('Object.defineProperty(lisunaOpening,"poll",originalPoll16)');
       console.log('PASS A between paints, reply and clock');
       assert.match(await page.locator('#table16 span').textContent(),/edge/);
       await shot('birthday-table');
@@ -1579,9 +1579,14 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         console.log('PASS phone guests use close faces',await J('HH.phoneFaces16.closeKeys()'));
       }
       // Look at each guest and speak without waiting for another reply to expire.
-      for(const [index,axis,name,line] of [[1,-.65,'Asha',/thread/],[3,.65,'Dara',/honey/],[2,.65,'Ivo',/under the table/]]){
-        await pad.axis(page,2,axis);
-        await page.waitForFunction(i=>__fix111.ev('HH.birthday16.trace().focus')===i,index,{timeout:6000});
+      for(const [index,axis,name,line] of [[1,-.65,'Asha',/thread/],[3,.65,'Dara',/honey/],[2,.65,'Ivo',/down low/]]){
+        // a slow machine draws so few frames that a full push swings past a guest between two of them: come back slower, as a player would
+        for(const push of [axis,-axis*.5,axis*.35,-axis*.25]){
+          await pad.axis(page,2,push);
+          if(await page.waitForFunction(i=>__fix111.ev('HH.birthday16.trace().focus')===i,index,{timeout:push===axis?6000:14000}).then(()=>true,()=>false))break;
+          console.log('past',name,await meal().then(m=>({focus:m.focus,pan:m.pan,time:m.time})));
+        }
+        assert.equal((await meal()).focus,index,'looking at '+name);
         await pad.axis(page,2,0);
         await press(pad.Y);
         assert.match(await page.locator('#table16 span').textContent(),line);

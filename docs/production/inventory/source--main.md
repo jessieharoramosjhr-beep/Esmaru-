@@ -17,7 +17,7 @@
 | [source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js](../../../source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js) | 188698 |
 | [source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js](../../../source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js) | 232946 |
 | [source/main/011-phase-2c-v54-the-face-scan.js](../../../source/main/011-phase-2c-v54-the-face-scan.js) | 1393521 |
-| [source/main/012-v82-the-look-pass-owner-2-november.js](../../../source/main/012-v82-the-look-pass-owner-2-november.js) | 170168 |
+| [source/main/012-v82-the-look-pass-owner-2-november.js](../../../source/main/012-v82-the-look-pass-owner-2-november.js) | 170357 |
 | [source/main/013-v83-1-light-and-dread.js](../../../source/main/013-v83-1-light-and-dread.js) | 95848 |
 | [source/main/014-town-view-overhead-city-builder.js](../../../source/main/014-town-view-overhead-city-builder.js) | 144871 |
 | [source/main/015-story-v85.js](../../../source/main/015-story-v85.js) | 53424 |
@@ -28,7 +28,7 @@
 | [source/main/020-piece-04.js](../../../source/main/020-piece-04.js) | 53967 |
 | [source/main/021-piece-05.js](../../../source/main/021-piece-05.js) | 59757 |
 | [source/main/022-piece-05b.js](../../../source/main/022-piece-05b.js) | 113426 |
-| [source/main/023-visuals-v94.js](../../../source/main/023-visuals-v94.js) | 85438 |
+| [source/main/023-visuals-v94.js](../../../source/main/023-visuals-v94.js) | 85988 |
 | [source/main/024-rig-97-0.js](../../../source/main/024-rig-97-0.js) | 63669 |
 | [source/main/025-charlab-96-debug-harness.js](../../../source/main/025-charlab-96-debug-harness.js) | 103751 |
 | [source/main/026-talking-to-people-v104.js](../../../source/main/026-talking-to-people-v104.js) | 73295 |
@@ -36,8 +36,8 @@
 | [source/main/028-hygiene-v108-prompts-and-the-clean-readout.js](../../../source/main/028-hygiene-v108-prompts-and-the-clean-readout.js) | 268445 |
 | [source/main/029-city-law-v112.js](../../../source/main/029-city-law-v112.js) | 184651 |
 | [source/main/030-buildbook-v113.js](../../../source/main/030-buildbook-v113.js) | 311175 |
-| [source/main/031-narrative-v116.js](../../../source/main/031-narrative-v116.js) | 198189 |
-| [source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js](../../../source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js) | 152098 |
+| [source/main/031-narrative-v116.js](../../../source/main/031-narrative-v116.js) | 198371 |
+| [source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js](../../../source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js) | 152111 |
 | [source/main/033-islandwear-v117.js](../../../source/main/033-islandwear-v117.js) | 143410 |
 | [source/main/034-story-v118.js](../../../source/main/034-story-v118.js) | 338864 |
 | [source/main/035-peoples-v118.js](../../../source/main/035-peoples-v118.js) | 114820 |
@@ -187,14 +187,14 @@
 | [source/main/055zzz3-dev-tools.js](../../../source/main/055zzz3-dev-tools.js) | 41959 |
 | [source/main/055zzz4-lisuna.js](../../../source/main/055zzz4-lisuna.js) | 7202 |
 | [source/main/055zzz5-lisuna-shore.js](../../../source/main/055zzz5-lisuna-shore.js) | 15867 |
-| [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 30665 |
+| [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 30664 |
 | [source/main/055zzz6z-hair-strands.js](../../../source/main/055zzz6z-hair-strands.js) | 19907 |
 | [source/main/055zzz6za-strand-hair.js](../../../source/main/055zzz6za-strand-hair.js) | 17016 |
 | [source/main/055zzz6zb-people-hair.js](../../../source/main/055zzz6zb-people-hair.js) | 8009 |
-| [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 24999 |
-| [source/main/055zzz7a-lead-skin.js](../../../source/main/055zzz7a-lead-skin.js) | 26265 |
+| [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 25289 |
+| [source/main/055zzz7a-lead-skin.js](../../../source/main/055zzz7a-lead-skin.js) | 28192 |
 | [source/main/055zzz7b-people.js](../../../source/main/055zzz7b-people.js) | 18430 |
-| [source/main/055zzz7c-cloth-look.js](../../../source/main/055zzz7c-cloth-look.js) | 71931 |
+| [source/main/055zzz7c-cloth-look.js](../../../source/main/055zzz7c-cloth-look.js) | 72711 |
 | [source/main/055zzz7d-dress.js](../../../source/main/055zzz7d-dress.js) | 143204 |
 | [source/main/055zzz7e-hair-set.js](../../../source/main/055zzz7e-hair-set.js) | 9796 |
 | [source/main/055zzz7k-wear.js](../../../source/main/055zzz7k-wear.js) | 53232 |
@@ -203,7 +203,7 @@
 | [source/main/055zzzA-title-camera.js](../../../source/main/055zzzA-title-camera.js) | 6645 |
 | [source/main/055zzzB-first-touch.js](../../../source/main/055zzzB-first-touch.js) | 7461 |
 | [source/main/055zzza-aulinai.js](../../../source/main/055zzza-aulinai.js) | 3545 |
-| [source/main/055zzzb-island-night.js](../../../source/main/055zzzb-island-night.js) | 55220 |
+| [source/main/055zzzb-island-night.js](../../../source/main/055zzzb-island-night.js) | 55771 |
 | [source/main/055zzzc-lisuna-days.js](../../../source/main/055zzzc-lisuna-days.js) | 96152 |
 | [source/main/055zzzd-the-bite.js](../../../source/main/055zzzd-the-bite.js) | 21530 |
 | [source/main/055zzzd1-heed.js](../../../source/main/055zzzd1-heed.js) | 2588 |
@@ -213,7 +213,7 @@
 | [source/main/055zzzh-close-combat.js](../../../source/main/055zzzh-close-combat.js) | 4399 |
 | [source/main/055zzzi-encounter-takes.js](../../../source/main/055zzzi-encounter-takes.js) | 3711 |
 | [source/main/055zzzj-lisuna-voice.js](../../../source/main/055zzzj-lisuna-voice.js) | 7196 |
-| [source/main/055zzzk-birthday.js](../../../source/main/055zzzk-birthday.js) | 31946 |
+| [source/main/055zzzk-birthday.js](../../../source/main/055zzzk-birthday.js) | 49983 |
 | [source/main/055zzzl-ralena-memory.js](../../../source/main/055zzzl-ralena-memory.js) | 63453 |
 | [source/main/055zzzm-sisters-wood.js](../../../source/main/055zzzm-sisters-wood.js) | 24640 |
 | [source/main/055zzzn-wood-performance.js](../../../source/main/055zzzn-wood-performance.js) | 12641 |
@@ -252,7 +252,7 @@
 | [source/main/055zzzzv-bite-night.js](../../../source/main/055zzzzv-bite-night.js) | 19530 |
 | [source/main/055zzzzw-hand-motion.js](../../../source/main/055zzzzw-hand-motion.js) | 8668 |
 | [source/main/055zzzzx-story-replay.js](../../../source/main/055zzzzx-story-replay.js) | 32700 |
-| [source/main/055zzzzy-supper-voices.js](../../../source/main/055zzzzy-supper-voices.js) | 35944 |
+| [source/main/055zzzzy-supper-voices.js](../../../source/main/055zzzzy-supper-voices.js) | 35938 |
 | [source/main/055zzzzz-landing-crawl.js](../../../source/main/055zzzzz-landing-crawl.js) | 72337 |
 | [source/main/055zzzzz-real-surfaces.js](../../../source/main/055zzzzz-real-surfaces.js) | 16957 |
 | [source/main/055zzzzz1-night-score.js](../../../source/main/055zzzzz1-night-score.js) | 18473 |
@@ -271,7 +271,7 @@
 | [source/main/055zzzzzb-bodies.js](../../../source/main/055zzzzzb-bodies.js) | 27434 |
 | [source/main/055zzzzze-wounds.js](../../../source/main/055zzzzze-wounds.js) | 30613 |
 | [source/main/055zzzzzf-wound-motion.js](../../../source/main/055zzzzzf-wound-motion.js) | 19220 |
-| [source/main/055zzzzzg-blood-maps.js](../../../source/main/055zzzzzg-blood-maps.js) | 45148 |
+| [source/main/055zzzzzg-blood-maps.js](../../../source/main/055zzzzzg-blood-maps.js) | 45284 |
 | [source/main/055zzzzzh-bleeding.js](../../../source/main/055zzzzzh-bleeding.js) | 49934 |
 | [source/main/055zzzzzi-blood-on-things.js](../../../source/main/055zzzzzi-blood-on-things.js) | 16862 |
 | [source/main/055zzzzzj-avela.js](../../../source/main/055zzzzzj-avela.js) | 8962 |
@@ -285,7 +285,8 @@
 | [source/main/055zzzzzr-her-safe-house.js](../../../source/main/055zzzzzr-her-safe-house.js) | 14109 |
 | [source/main/055zzzzzs-rooted-plants.js](../../../source/main/055zzzzzs-rooted-plants.js) | 8953 |
 | [source/main/055zzzzzt-the-moment.js](../../../source/main/055zzzzzt-the-moment.js) | 51324 |
-| [source/main/055zzzzzu-only-words.js](../../../source/main/055zzzzzu-only-words.js) | 27998 |
+| [source/main/055zzzzzu-only-words.js](../../../source/main/055zzzzzu-only-words.js) | 28351 |
 | [source/main/055zzzzzv-clear-of-the-roots.js](../../../source/main/055zzzzzv-clear-of-the-roots.js) | 3957 |
+| [source/main/055zzzzzw-on-the-ground.js](../../../source/main/055zzzzzw-on-the-ground.js) | 59012 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 124034 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 125164 |

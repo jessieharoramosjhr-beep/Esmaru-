@@ -423,7 +423,7 @@ function isw117Step(st, B, dt, lod, ent) {
   if (cx || cy || cz) for (const pc of st.pieces) { const p = pc.p, q = pc.q; for (let i = 0; i < pc.N; i++) { if (!pc.inv[i]) continue; const o = i * 3; p[o] += cx; p[o + 1] += cy; p[o + 2] += cz; q[o] += cx; q[o + 1] += cy; q[o + 2] += cz; } }
   const hulls = st.hullsA || (st.hullsA = []); hulls.length = 0; if (jump) ISW117.settle--;
   let pushes = 0;
-  const world = !(typeof IN !== 'undefined' && IN.on) && !(typeof CHARLAB !== 'undefined' && CHARLAB.on) && typeof solidAt === 'function' && typeof running !== 'undefined' && running !== false;
+  const world = !st.sat16 && !(typeof IN !== 'undefined' && IN.on) && !(typeof CHARLAB !== 'undefined' && CHARLAB.on) && typeof solidAt === 'function' && typeof running !== 'undefined' && running !== false;
   for (const pc of st.pieces) {
     const N = pc.N, p = pc.p, q = pc.q, pb = pc.pinB, Ob = P.O[pb], rm = pc.restM;
     if (jump || pc.fresh) { for (let i = 0; i < N; i++) { isw117Xf(B, pb * 16, rm[i * 3] - Ob[0], rm[i * 3 + 1] - Ob[1], rm[i * 3 + 2] - Ob[2], pin); p[i * 3] = q[i * 3] = pin[0]; p[i * 3 + 1] = q[i * 3 + 1] = pin[1]; p[i * 3 + 2] = q[i * 3 + 2] = pin[2]; } pc.sideT.fill(0); pc.fresh = false; }

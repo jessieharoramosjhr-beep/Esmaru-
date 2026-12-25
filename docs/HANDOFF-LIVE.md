@@ -4,6 +4,26 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Supper on the ground, "Open your hand", and the lamp's light, 25 Dec: BUILT, NOT ON MAIN YET (last checks open)
+
+- Jessie, 25 Dec: "In the first mission, the supper, take the table out and make them eat on the ground sitting cross cross"; "Also create animations for the open your hand part"; then, on seeing it: "the lighting on their
+  clothes and the mat beneath them looks to bright, it should have shadows, lighting, physics, etc". What, why and sources: `docs/SUPPER-ON-THE-GROUND.md`.
+- **Built:** SUPPERMAT16 (`055zzzzzw-on-the-ground.js`: sitting, getting up, hands put somewhere exact, laps, the mat and what lies on it, the lamp's baked shadows) and the scene itself (`055zzzk-birthday.js`: who sits where, who does
+  what on which line, eating from the hand, Lisuna's two fists; LT / RT opens one, Y eats an end). Lisuna gets up from the ground into the run (`055zzzb`).
+- **Light round a small flame:** `LEADSKIN16.near` (055zzz7a) gives skin, hair, hands and cloth the bodies that stand in each other's light. Null everywhere but at this supper. Any scene round a lamp or a small fire can use it: see `api.body`, `api.palm` in 055zzzzzw.
+- **Getting up** (Jessie: "make sure the animations for when they're getting up looks amazing and natural"): two real ways, `SUPPERMAT16.ways` cross and kneel, one for each guest and one for Lisuna's own eyes. Use them for anyone who gets up from the ground.
+- **Cloth:** somebody on the ground has skirts and capes that sag and lie on it (`follow(..., floor)` in 055zzz7c).
+- **Voices:** no take was recorded again. Ivo's Keilan says "under", never "table"; its English caption is now "Slide me a piece, down low. I'll drop the whole thing."
+- **Tests on the virtual Xbox controller, seen by 25 Dec:** `supper-ground.cjs` parts sit, rise, rise2, light, hands2, eat, gone and phone all pass; part ends passes every line. `only-words-supper`, `supper-controller`,
+  `supper-skip3`, `keilan-look`, `eagle-eye`, `dragon-tree` pass; `lisuna-cinema-play` parts birthday and memory finish clean; `avela` finishes clean.
+- **Still to do before it goes to main:**
+  1. `PART=dish node tests/supper-ground.cjs` alone on the machine: it passed up to "she eats one in front of Ivo", then ran into its own time limit while other tests ran beside it (`LIMIT=580` gives it longer).
+  2. `node tests/story.cjs` alone, then `node tests/smooth-frame.cjs` alone: neither has been seen to pass with the supper in (story ran out of time beside other tests).
+  3. `node tests/the-moment.cjs`: the caught close-up was repaired with Gil after the supper's last run.
+  4. Look at pictures nobody has looked at yet: `qa/supper-ground/phone-upright.jpg`, `phone-lying.jpg`, and Lisuna's own rise into the run.
+  5. Then fast-forward `main` to the supper's commit (it stands before the lighting's commit on this branch).
+- **Known:** in a slow browser the supper's clock runs ahead of the spoken lines; the hands hang on the lines, so the order holds. No real phone or graphics card tried. Asha tying the cord on Lisuna's wrist ("Give me your wrist") is still only words.
+
 ## Gil's model, hair and sewn clothes, 25 Dec: BUILT
 
 - Jessie, 25 Dec: "Can you finish just his model that way that part of the mission doesn't look weird?"; "Work on his model and work on his clothing ... to the same caliber that the [Keilan] people are"; "Make Gil skinny

@@ -228,7 +228,9 @@ const LISUNA_BODY = (() => {
       gl.uniform1f(u.uKind, 1); gl.uniform1f(u.uRough, .5); gl.bindTexture(gl.TEXTURE_2D, tex[2]); gl.drawElements(gl.TRIANGLES, p.n - p.head, gl.UNSIGNED_SHORT, p.head * 2);
       enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.vertexAttrib4f(a.aA, 0, 0, 0, 0); gl.vertexAttrib4f(a.aB, 0, 0, 0, 0); gl.vertexAttrib4f(a.aC, 0, 0, 0, 0); gl.vertexAttrib4f(a.aK, 0, 0, 1, 1); gl.vertexAttrib4f(a.aS, 0, 1, 0, -1);
       gl.bindBuffer(gl.ARRAY_BUFFER, c.vb); gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(a.aN, 3, gl.BYTE, true, 32, 12); gl.vertexAttribPointer(a.aUV, 2, gl.FLOAT, false, 32, 16); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, 32, 24); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, 32, 28);
+      const lap = typeof SUPPERMAT16 !== 'undefined' ? SUPPERMAT16.lap(d, HU.bones) : null; if (lap) { const own = HU.bones; HU.bones = lap; try { rig97Upload(pr); } finally { HU.bones = own; } }   /* cross-legged, her skirt lies over her lap (055zzzzzw) */
       gl.uniform1f(u.uKind, 2); gl.uniform1f(u.uRough, data.roughness[1]); gl.bindTexture(gl.TEXTURE_2D, tex[3]); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, c.ib); gl.drawElements(gl.TRIANGLES, c.n, gl.UNSIGNED_SHORT, 0);
+      if (lap) rig97Upload(pr);
       if (!first) { if (dist < 40) LEADSKIN16.drawEyes(face, look, L, B, 0); if (!hair || hair.state !== 1) drawHair(d, B, L, y, now, hs, bathWet); if (S.lash16 !== false) LEADSKIN16.drawFine(face, look, L, dist); }
       api.draws++;
     } catch (err) { api.lastErr = String(err && err.message || err); throw err;

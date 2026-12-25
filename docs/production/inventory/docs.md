@@ -19,7 +19,7 @@
 | [docs/CLIFFS.md](../../CLIFFS.md) | 4164 |
 | [docs/CLOTHING.md](../../CLOTHING.md) | 23092 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
-| [docs/CONTROLLER.md](../../CONTROLLER.md) | 11640 |
+| [docs/CONTROLLER.md](../../CONTROLLER.md) | 11799 |
 | [docs/COOKING.md](../../COOKING.md) | 9348 |
 | [docs/CRAFTING.md](../../CRAFTING.md) | 15764 |
 | [docs/DEV-TOOLS.md](../../DEV-TOOLS.md) | 4591 |
@@ -28,11 +28,11 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 17170 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 135913 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 139014 |
 | [docs/HANDS.md](../../HANDS.md) | 5195 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
-| [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34232 |
+| [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34247 |
 | [docs/ISLAND-PEOPLE-1495.md](../../ISLAND-PEOPLE-1495.md) | 5958 |
 | [docs/KEILAN-CHECKER.md](../../KEILAN-CHECKER.md) | 7750 |
 | [docs/KEILAN-DICTIONARY.md](../../KEILAN-DICTIONARY.md) | 22044 |
@@ -41,7 +41,7 @@
 | [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 11580 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
 | [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 25674 |
-| [docs/LISUNA-FIRST-NIGHT.md](../../LISUNA-FIRST-NIGHT.md) | 11886 |
+| [docs/LISUNA-FIRST-NIGHT.md](../../LISUNA-FIRST-NIGHT.md) | 12254 |
 | [docs/LISUNA-HANDOFF.md](../../LISUNA-HANDOFF.md) | 29402 |
 | [docs/LISUNA-MISSION-PASS.md](../../LISUNA-MISSION-PASS.md) | 9212 |
 | [docs/LISUNA-OPEN-HANDOFF.md](../../LISUNA-OPEN-HANDOFF.md) | 40137 |
@@ -64,7 +64,8 @@
 | [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19645 |
 | [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 11916 |
 | [docs/STORY-REPLAY.md](../../STORY-REPLAY.md) | 8279 |
-| [docs/SUPPER-VOICES.md](../../SUPPER-VOICES.md) | 4747 |
+| [docs/SUPPER-ON-THE-GROUND.md](../../SUPPER-ON-THE-GROUND.md) | 10870 |
+| [docs/SUPPER-VOICES.md](../../SUPPER-VOICES.md) | 4746 |
 | [docs/TEST-CRASH.md](../../TEST-CRASH.md) | 3434 |
 | [docs/THE-CALLING.md](../../THE-CALLING.md) | 7690 |
 | [docs/THE-MOMENT.md](../../THE-MOMENT.md) | 8633 |

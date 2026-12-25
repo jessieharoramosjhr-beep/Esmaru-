@@ -122,7 +122,7 @@ HH.firstNight=(()=>{
       // Her choice in the memory (055zzzl, story.ralena16) stays with her after supper. Lisuna sees only how she acts.
       const after=story.ralena16==='fought'?'Mother scrubs the bowls long after they’re clean. Her knuckles are white on the rim.\n\n':
         story.ralena16==='yielded'?'Mother touches my hair every time she passes, the way she did when I was small. She doesn’t seem to know she’s doing it.\n\n':'';
-      const edge=after+(sharp?'Mother folds the leaf over the bread. Once. Twice. I wait for her to answer. She slides it across the table without looking up.':
+      const edge=after+(sharp?'Mother folds the leaf over the bread. Once. Twice. I wait for her to answer. She slides it across the mat without looking up.':
         quiet?'She puts the crisp edge by my hand. I turn it over. On the underside, her thumb has left a little hollow.':
         '“I saved you the other end.”\n\nShe’s wrapped it in a leaf. Her thumb keeps folding the same corner.');
       scene('The crisp edge',sharp||quiet?'Lisuna':'Mother',edge,sharp?'grief':'warm',[
@@ -328,7 +328,7 @@ HH.firstNight=(()=>{
     }
     function hearth(){
       const line=story.warning==='silent'?(story.told?'I tell Mother I lost the trail. I say nothing about the ship.':'“It was only a branch, Mother.”\n\nI wash the sand from between my toes before she can see it.'):story.warning==='boat'?'I draw the second landing in the ash. Mother sends runners to the spring.':'I tell them about the ship. The first shutters close before I finish.';
-      const memory=story.lost?'I keep looking at the door.':story.offered?'Mother turns the piece of bread over. She knows those little half-moons in the crust.':story.knocked?'I tap twice on the table. Mother puts down the bowl.':'I nearly say her name.';
+      const memory=story.lost?'I keep looking at the door.':story.offered?'Mother turns the piece of bread over. She knows those little half-moons in the crust.':story.knocked?'I tap twice on the ground. Mother puts down the bowl.':'I nearly say her name.';
       const wet=story.crawl16?.wet?'\n\nMy hair is still wet. Mother looks at it, and at me, and says nothing.':'';   // she swam away from the landing (055zzzzz)
       scene('Before dawn','Lisuna',line+wet+'\n\n'+memory,'grief',[
         ['Sit beside Mother.',()=>{

@@ -57,3 +57,4 @@
 | [tools/briefs/update-2026-12-25-gil.json](../../../tools/briefs/update-2026-12-25-gil.json) | 3336 |
 | [tools/briefs/update-2026-12-25-pale-children.json](../../../tools/briefs/update-2026-12-25-pale-children.json) | 1995 |
 | [tools/briefs/update-2026-12-25a.json](../../../tools/briefs/update-2026-12-25a.json) | 1970 |
+| [tools/briefs/update-2026-12-25b.json](../../../tools/briefs/update-2026-12-25b.json) | 8799 |

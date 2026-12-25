@@ -40,11 +40,39 @@ vec3 lsLin(vec3 c){return c*(c*(c*.305306+.682171)+.012523);}
 float lsSh(float v){return v>.30?.30+.27*(1.-exp((.30-v)/.27)):v;}
 vec3 lsOut(vec3 l){l=max(l,vec3(1e-6));float m=max(l.r,max(l.g,l.b));vec3 d=pow(mix(l*(lsSh(m)/m),vec3(lsSh(l.r),lsSh(l.g),lsSh(l.b)),.35),vec3(.4545));
  vec3 c=d*(.563+d*(1.2485+d*(-4.7147+d*5.5541)));float y=dot(c,vec3(.3,.59,.11));float nb=uLk.x*lsBr*(1.-.8*smoothstep(5.5,10.,l.r/l.b));return max(vec3(y)+(c-y)*(1.3312+1.*nb),vec3(0.))*vec3(.8845,1.,1.1154)*mix(vec3(1.),vec3(1.16,1.,.62),nb);}
+// People close together round a small light (055zzzzzw: the supper on the ground; Jessie, 25 Dec: "it should have shadows, lighting, physics"). uLsO: bodies and hands as balls, uLsK of them; uLsM: how much
+// sky the place lets in, which lamps are small ones (their reach is under this), and the middle of the ring. They stand in each other's light, close off the sky low down, and a small flame falls off fast.
+// uLsK is 0 everywhere else, and nothing here is worked out.
+uniform float uLsK;uniform vec4 uLsM,uLsO[12];
+float lsHide(vec3 w,vec3 p){vec3 d=p-w;float r2=max(dot(d,d),1e-4),s=1.;for(int i=0;i<12;i++){if(float(i)>=uLsK)break;vec4 o=uLsO[i];vec3 e=o.xyz-w;float m=dot(e,e)/(o.w*o.w),t=dot(e,d)/r2;if(t>.02&&t<.98&&m>1.2)s*=mix(1.,smoothstep(o.w*.55,o.w*1.25,length(e-d*t)),smoothstep(1.2,2.,m));}return s;}
+float lsRoof(vec3 w){float s=1.;for(int i=0;i<12;i++){if(float(i)>=uLsK)break;vec4 o=uLsO[i];vec3 e=o.xyz-w;float q=o.w*o.w/max(dot(e,e),1e-4);
+#ifdef LSOWN
+ s*=1.-.80*min(q,1.);
+#else
+ s*=1.-.62*min(q,1.)*(1.-smoothstep(.55,.95,q));
+#endif
+ }return s;}
+#ifdef LSOWN
+float lsOwn(vec4 p,inout vec3 d);   // the program has its own way of telling what a lamp reaches
+#endif
 void lsLight(float thin){lsOil=1.;lsBr=0.;lsT=1.;lsBy=-9.;lsQ=vec3(0.,1.,0.);lsE=lsL=vec3(0.);lsU=0.;
 #ifdef L116Q
  if(uL116On>.5){vec3 b=uSky*uLevel*uKeyStrength;float a=uAmbient*(.72+.28*L116S)*mix(.75,1.,smoothstep(.40,.85,uLevel));
   lsG=max(uL116G*b,vec3(.64,.62,.58)*a);lsF=max(uL116F*b,vec3(.82,.90,1.06)*a);lsC=uL116C*b;lsC=lsTone(lsC,mix(.50,1.,smoothstep(.45,.85,lsC.b/max(lsC.r,1e-4))));lsD=uL116D;lsS=L116S;
-  vec3 q=vec3(0.);float s=0.;for(int i=0;i<${LAMPS};i++){vec4 p=uL116PL[i];if(p.w>0.){vec3 d=p.xyz-vL116W;float r2=dot(d,d),R2=p.w*p.w;if(r2<R2){float f=1.-r2/R2;f*=f/(1.+r2*.05);vec3 c=uL116PC[i].rgb*f;c*=1.-.5*smoothstep(1.05,1.45,c.b/max(c.r,1e-4));lsE+=c;q+=d*(c.r*inversesqrt(r2+1e-4));s+=c.r;}}}
+  float lsNr=0.;if(uLsK>.5){vec2 m=vL116W.xz-uLsM.zw;lsNr=1.-smoothstep(6.,14.,dot(m,m));if(lsNr>0.){float k=mix(1.,uLsM.x*sqrt(lsRoof(vL116W)),lsNr);lsF*=k;lsG*=k;
+#ifdef LSOWN
+  lsS*=mix(1.,.40,lsNr);   // a sun this low only grazes what lies flat
+#else
+  lsS*=mix(1.,.75,lsNr);
+#endif
+  }}
+  vec3 q=vec3(0.);float s=0.;for(int i=0;i<${LAMPS};i++){vec4 p=uL116PL[i];if(p.w>0.){vec3 d=p.xyz-vL116W;float r2=dot(d,d),R2=p.w*p.w;if(r2<R2){float f=1.-r2/R2;f*=f/(1.+r2*.05);if(lsNr>0.){
+#ifdef LSOWN
+ f*=lsOwn(p,d);r2=dot(d,d);
+#else
+ f*=mix(1.,lsHide(vL116W,p.xyz)*(p.w<uLsM.y?2.2/(1.+r2*1.7):1.),lsNr);
+#endif
+ }vec3 c=uL116PC[i].rgb*f;c*=1.-.5*smoothstep(1.05,1.45,c.b/max(c.r,1e-4));lsE+=c;q+=d*(c.r*inversesqrt(r2+1e-4));s+=c.r;}}}
   if(s>1e-4){float l=length(q);lsQ=q/max(l,1e-4);lsU=l/s;}
   float co=smoothstep(1.,1.4,lsE.b/max(lsE.r,1e-4)),te=mix(.30,1.,co);lsP=lsTone(lsE*.20+L116B*uBounce,te);lsE=lsTone(lsE,te)*mix(.92,.80,co);lsL=lsE*lsE;
   if(thin>.02)lsT=l116sh(vL116W+uL116D*.06,uL116D);
@@ -90,7 +118,9 @@ vec3 lsBend(vec3 n,vec2 b){return normalize(n+lsT_*b.x-lsB_*b.y);}` : ''}
   api.lamp = function (u, L) {   /* the light uniforms every program here shares */
     gl.uniform3fv(u.uLight, (L.lab && L.lab.key) || skyState().sd || KEY); gl.uniform3fv(u.uSky, L.sc || ONE); gl.uniform1f(u.uAmbient, L.amb ?? .4); gl.uniform1f(u.uLevel, L.lvl ?? 1);
     gl.uniform1f(u.uKeyStrength, L.sunF ?? 1); gl.uniform1f(u.uBounce, L.bl || 0); setFogU(api._pr, L.fogNear ?? 40, L.fogFar ?? 200, L.fogCol || FOG); if (u.uSkyCol) gl.uniform3fv(u.uSkyCol, ONE);
+    if (u.uLsK) { const q = api.near; gl.uniform1f(u.uLsK, q ? q.n : 0); if (q) { gl.uniform4fv(u.uLsM, q.m); gl.uniform4fv(u['uLsO[0]'] || u.uLsO, q.a); } }
   };
+  api.near = null;   /* { n, a: Float32Array(48), m: Float32Array(4) }: who sits round a small light, for a scene that wants it (055zzzzzw) */
   const WHITE = [.475, .425, .365], KEY = [.4, .8, -.45], ONE = [1, 1, 1], FOG = [.6, .7, .8];
   const use = pr => { api._pr = pr; gl.useProgram(pr.p); return pr; };
   /* ---------- skin and the cloth she wears on it (points in rest space, 26 bones, six expressions) ---------- */

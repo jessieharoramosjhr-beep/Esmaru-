@@ -1382,9 +1382,11 @@ function rig97Write(base, L, D, dn, o, A) {
     splayR = -wsh;
   }
   const lt7 = loc(7), ls8 = loc(8), rt9 = loc(9), rs10 = loc(10);
-  hTRS(L[7], lt7[0], lt7[1], lt7[2], thighL, 0, splayL);
+  /* hips turned out: a pose may give both thighs whole, A.hips16 = [flex, turn, splay] left then right (cross-legged, SUPPERMAT16 in 055zzzzzw). Optional. */
+  const H16 = legs && A.hips16;
+  hTRS(L[7], lt7[0], lt7[1], lt7[2], H16 ? H16[0] : thighL, H16 ? H16[1] : 0, H16 ? H16[2] : splayL);
   hTRS(L[8], ls8[0], ls8[1], ls8[2], shinL, 0, 0);
-  hTRS(L[9], rt9[0], rt9[1], rt9[2], thighR, 0, splayR);
+  hTRS(L[9], rt9[0], rt9[1], rt9[2], H16 ? H16[3] : thighR, H16 ? H16[4] : 0, H16 ? H16[5] : splayR);
   hTRS(L[10], rs10[0], rs10[1], rs10[2], shinR, 0, 0);
 
   const sPh = Math.sin(ph);
@@ -1402,9 +1404,9 @@ function rig97Write(base, L, D, dn, o, A) {
   let footYawL = .12, footYawR = -.12;
   if (A.feet) { footPitchL = A.feet[0]; toeL = A.feet[1]; footPitchR = A.feet[2]; toeR = A.feet[3]; footYawL = A.feet[4] || 0; footYawR = A.feet[5] || 0; }
   const lf22 = loc(22), lt23 = loc(23), rf24 = loc(24), rt25 = loc(25);
-  hTRS(L[22], lf22[0], lf22[1], lf22[2], footPitchL, footYawL, 0);
+  hTRS(L[22], lf22[0], lf22[1], lf22[2], footPitchL, footYawL, A.feet && A.feet[6] || 0);
   hTRS(L[23], lt23[0], lt23[1], lt23[2], toeL, 0, 0);
-  hTRS(L[24], rf24[0], rf24[1], rf24[2], footPitchR, footYawR, 0);
+  hTRS(L[24], rf24[0], rf24[1], rf24[2], footPitchR, footYawR, A.feet && A.feet[7] || 0);
   hTRS(L[25], rt25[0], rt25[1], rt25[2], toeR, 0, 0);
 
   let far = false;
@@ -1425,6 +1427,8 @@ function rig97Write(base, L, D, dn, o, A) {
     }
   }
   if(o&&o.fight&&o.fight.rag116&&typeof st116RagFlop==='function')st116RagFlop(L,o.fight.rag116);/* v116 claudeB: physics falls */mulAll();
+  /* hands put somewhere exact (a knee, a dish, an open palm): the pose bends the arms to it, then the bones are read again (SUPPERMAT16, 055zzzzzw). Optional. */
+  if (A.reach16) { A.reach16(L, HM.w, base, D); mulAll(); }
 
   const baseY = base[13] || 0;
   /* v106 claudeB: lying, kneeling and falling bodies are seated by rig106Seat below; the standing knee solver would drive their knees into the floor. */

@@ -72,9 +72,9 @@ The low-run test samples both rigs at 101 points in each combat or carry clip. I
 
 ## The eighteenth supper • current staging
 
-[S] Jessie wants about four minutes of seated play. Optional conversations and food belong at the table. The neighbors leave until only Lisuna and Ralena remain. Lisuna asks what her father looked like. Ralena ends the discussion with “Enough, Lisuna. I’m not speaking about this.” Then “He left us.” Ralena is grieving. Her husband was killed before Lisuna was born. The memory belongs to Ralena alone. Lisuna can only hear the words, including the later slip about his capture.
+[S] Jessie wants about four minutes of seated play. Optional conversations and food belong to the supper. On 25 December Jessie took the table out: “make them eat on the ground sitting cross cross”. Everyone sits cross-legged on goatskins round a rush mat (docs/SUPPER-ON-THE-GROUND.md). The neighbors leave until only Lisuna and Ralena remain. Lisuna asks what her father looked like. Ralena ends the discussion with “Enough, Lisuna. I’m not speaking about this.” Then “He left us.” Ralena is grieving. Her husband was killed before Lisuna was born. The memory belongs to Ralena alone. Lisuna can only hear the words, including the later slip about his capture.
 
-[G] At the Reed House, use the right stick, arrows or a drag to look. Aim at a face, food or Aulinai’s bowl, then use A, Y, RT, Enter, E or the touch action. Conversations use English subtitles. The original bread decision follows at four minutes. After the knocks Aulinai appears alone. The second half of their familiar greeting comes late. Play the return to Lisuna’s view into the run without a confirmation.
+[G] At the Reed House, use the right stick, arrows or a drag to look. Aim at a face, food or Aulinai’s bowl, then use A, Y, RT, Enter, E or the touch action. When Dara says “Lisuna. Open your hand.”, LT opens the left hand and RT the right (Q and E, or a tap on the words); after that Y eats one of the two crisp ends out of her palm. Conversations use English subtitles. The original bread decision follows at four minutes. After the knocks Aulinai appears alone. The second half of their familiar greeting comes late. Play the return to Lisuna’s view into the run without a confirmation.
 
 ## What Ralena sees
 

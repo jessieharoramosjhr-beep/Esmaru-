@@ -15,8 +15,8 @@
 | [docs/scripts/lisuna/day-01/a-light-to-come-home-to/elevenlabs.md](../../scripts/lisuna/day-01/a-light-to-come-home-to/elevenlabs.md) | 4956 |
 | [docs/scripts/lisuna/day-01/a-place-at-supper/Esmaru_A_Place_at_Supper_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-place-at-supper/Esmaru_A_Place_at_Supper_Playable_Scene_and_Voice_Lines.docx) | 440403 |
 | [docs/scripts/lisuna/day-01/a-place-at-supper/README.md](../../scripts/lisuna/day-01/a-place-at-supper/README.md) | 7497 |
-| [docs/scripts/lisuna/day-01/a-place-at-supper/dialogue.md](../../scripts/lisuna/day-01/a-place-at-supper/dialogue.md) | 16376 |
-| [docs/scripts/lisuna/day-01/a-place-at-supper/elevenlabs.md](../../scripts/lisuna/day-01/a-place-at-supper/elevenlabs.md) | 27409 |
+| [docs/scripts/lisuna/day-01/a-place-at-supper/dialogue.md](../../scripts/lisuna/day-01/a-place-at-supper/dialogue.md) | 16370 |
+| [docs/scripts/lisuna/day-01/a-place-at-supper/elevenlabs.md](../../scripts/lisuna/day-01/a-place-at-supper/elevenlabs.md) | 27399 |
 | [docs/scripts/lisuna/day-01/crawl-to-the-trees/Esmaru_Crawl_to_the_Trees_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/crawl-to-the-trees/Esmaru_Crawl_to_the_Trees_Playable_Scene_and_Voice_Lines.docx) | 178555 |
 | [docs/scripts/lisuna/day-01/crawl-to-the-trees/README.md](../../scripts/lisuna/day-01/crawl-to-the-trees/README.md) | 813 |
 | [docs/scripts/lisuna/day-01/crawl-to-the-trees/dialogue.md](../../scripts/lisuna/day-01/crawl-to-the-trees/dialogue.md) | 2683 |
