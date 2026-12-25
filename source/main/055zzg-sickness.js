@@ -153,8 +153,8 @@ const SICK16 = (() => {
     if (!dn || o && (o.fight || o.player63 || o.corpse63)) return; index(); const s = byUid.get(dn.uid); if (!s) return;
     const t = performance.now() / 1000, u = (+dn.uid || 3) % 11, sev = s.sev;
     A.T1[0] -= .1 * sev; A.H1[0] -= .12 * sev; /* bowed and heavy */
-    if (s.k === 'chest' || s.k === 'plague' || s.k === 'camp') { const c = (t * .45 + u * .13) % 1, k = c < .12 ? Math.sin(c / .12 * Math.PI) : 0; A.T1[0] -= k * .35 * sev; A.H1[0] -= k * .25; A.ra += (1.6 - A.ra) * k; A.rf += (2.2 - A.rf) * k; }
-    if (s.k === 'flux') { A.la += (.55 - A.la) * .6 * sev; A.lf += (1.7 - A.lf) * .6 * sev; A.lz += (-.5 - A.lz) * .5 * sev; A.T1[0] -= .1 * sev; }
+    if (s.k === 'chest' || s.k === 'plague' || s.k === 'camp') { const c = (t * .45 + u * .13) % 1, k = c < .12 ? Math.sin(c / .12 * Math.PI) : 0; A.T1[0] -= k * .35 * sev; A.H1[0] -= k * .25; const near = c > .93 || c < .15; if (near && !(HH.stand16 && HH.stand16.hold(A, D_, dn, o, 'mouth', Math.max(k, .35), .40))) { A.ra += (1.6 - A.ra) * k; A.rf += (2.2 - A.rf) * k; } }
+    if (s.k === 'flux') { if (!(HH.stand16 && HH.stand16.hold(A, D_, dn, o, 'bellyL', .5 + .4 * sev, .8))) { A.la += (.55 - A.la) * .6 * sev; A.lf += (1.7 - A.lf) * .6 * sev; } A.T1[0] -= .1 * sev; }
     if (s.k === 'drowsy') { A.H1[0] -= .3 * sev + Math.max(0, Math.sin(t * .6 + u)) ** 8 * .4; A.H1[2] += Math.sin(t * .3 + u) * .1; }
   }, { id: 'lead/sick16:pose', owner: 'lead', order: 99441 });
   const cw0 = civicWant;

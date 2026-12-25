@@ -97,7 +97,7 @@ HH.stand16 = (() => {
   /* ---------- 2. the poses, solved once for each body ----------
      A pose of one arm is where the upper arm points, how far the elbow bends, how the forearm and the wrist turn. It is found from
      where the hand has to be, on this body: q (the upper arm against the chest) and then elbow, twist, wrist forward, wrist inward. */
-  const NK = 11, KIND = ['hang', 'clasp', 'claspL', 'wrist', 'wristL', 'fold', 'foldL', 'belt', 'behind', 'sash', 'belly', 'mantle', 'ready', 'open', 'beat', 'wave', 'brow', 'mouth', 'face', 'scalp', 'nape', 'pray', 'rub', 'loin', 'shade', 'tip', 'read', 'cup', 'sip', 'cradle', 'cradler', 'fine', 'ears'], AT = {}; KIND.forEach((k, i) => AT[k] = i);
+  const NK = 11, KIND = ['hang', 'clasp', 'claspL', 'wrist', 'wristL', 'fold', 'foldL', 'belt', 'behind', 'sash', 'belly', 'mantle', 'ready', 'open', 'beat', 'wave', 'brow', 'mouth', 'face', 'scalp', 'nape', 'pray', 'rub', 'loin', 'shade', 'tip', 'read', 'cup', 'sip', 'cradle', 'cradler', 'fine', 'ears', 'warm'], AT = {}; KIND.forEach((k, i) => AT[k] = i);
   const NODK = KIND.map(k => /^(brow|mouth|face|scalp|nape|shade|tip|sip|ears)$/.test(k) ? 1 : 0), NOD = .42;   /* a hand that touches the head goes with it when it nods */
   const VA = [0, 0, 0], VB = [0, 0, 0], VC = [0, 0, 0], VD = [0, 0, 0], MA = new Float64Array(9), MB = new Float64Array(9), MC = new Float64Array(9), MD = new Float64Array(9), ME = new Float64Array(9), MF = new Float64Array(9), MF2 = new Float64Array(9);
   const UO = [0, 0, 0], FO = [0, 0, 0], G3 = [0, 0, 0], N3 = [0, 0, 0], H3 = [0, 0, 0], W3 = [0, 0, 0], RM = new Float64Array(9), v3 = (o, x, y, z) => { o[0] = x; o[1] = y; o[2] = z; return o; };
@@ -215,6 +215,8 @@ HH.stand16 = (() => {
     cup: both((Q, D, P, s, sd, M, K, J) => { const y = J.S[1] - .235 * K; palm(Q, D, P, s, sd * .060 * K, y, -(max(band(M.F, y), band(M.F2, y)) + .130 * K), v3(H3, sd * .55, -.82, .16), v3(G3, -sd * .56, .20, -.80), v3(N3, -sd * .80, .06, .58)); }),
     sip: both((Q, D, P, s, sd, M, K) => { const y = D.H - .218 * K; palm(Q, D, P, s, sd * .030 * K, y, -(band(M.HF, D.H - .192 * K) + .055 * K), v3(H3, sd * .74, -.66, .08), v3(G3, -sd * .86, .28, -.42), v3(N3, -sd * .40, -.02, .92)); }),
     fine: both((Q, D, P, s, sd, M, K, J) => { const y = J.S[1] - .285 * K; palm(Q, D, P, s, sd * .034 * K, y, -(max(band(M.F, y), band(M.F2, y)) + .150 * K), v3(H3, sd * .58, -.78, .22), v3(G3, -sd * .52, .06, -.85), v3(N3, -sd * .62, .34, .70)); }),
+    /* both palms held out to a fire */
+    warm: both((Q, D, P, s, sd, M, K, J) => { const y = J.S[1] - .270 * K; palm(Q, D, P, s, sd * .085 * K, y, -(max(band(M.F, y), band(M.F2, y)) + .270 * K), v3(H3, sd * .52, -.82, .22), v3(G3, -sd * .12, .46, -.88), v3(N3, -sd * .10, -.80, -.58)); }),
     /* a hurt arm held across the body, and the other hand round its wrist */
     cradle: both((Q, D, P, s, sd, M, K, J) => { const y = J.S[1] - .250 * K; put(Q, D, P, s, -sd * .022 * K, y, -(max(band(M.F, y), band(M.F2, y)) + .030 * K), v3(H3, sd * .66, -.74, .12), v3(G3, -sd * .96, .14, -.02), v3(N3, 0, .06, 1)); }),
     cradler: both((Q, D, P, s, sd, M, K, J) => { const y = J.S[1] - .278 * K; put(Q, D, P, s, sd * .112 * K, y, -(max(band(M.F, y), band(M.F2, y)) + .066 * K), v3(H3, sd * .62, -.78, .10), v3(G3, -sd * .92, .30, .02), v3(N3, 0, .10, 1)); }),
@@ -232,7 +234,7 @@ HH.stand16 = (() => {
   const SETS = { hang: ['hang', 'hang'], clasp: ['clasp', 'clasp'], claspL: ['claspL', 'claspL'], wrist: ['wrist', 'wrist'], wristL: ['wristL', 'wristL'], fold: ['fold', 'fold'], foldL: ['foldL', 'foldL'], behind: ['behind', 'behind'],
     beltR: ['hang', 'belt'], beltL: ['belt', 'hang'], belts: ['belt', 'belt'], sashR: ['hang', 'sash'], sashL: ['sash', 'hang'], bellyR: ['hang', 'belly'], bellyL: ['belly', 'hang'], mantleR: ['hang', 'mantle'], mantleL: ['mantle', 'hang'],
     brow: ['hang', 'brow'], mouth: ['hang', 'mouth'], face: ['hang', 'face'], faces: ['face', 'face'], scalp: ['hang', 'scalp'], nape: ['hang', 'nape'], pray: ['pray', 'pray'], rub: ['rub', 'rub'], loins: ['loin', 'loin'], checks: ['ready', 'hang'],
-    shade: ['hang', 'shade'], tip: ['hang', 'tip'], ears: ['ears', 'ears'], read: ['read', 'read'], cup: ['hang', 'cup'], sip: ['hang', 'sip'], fine: ['fine', 'fine'], cradleL: ['cradle', 'cradler'], cradleR: ['cradler', 'cradle'], weepL: ['face', 'belly'] };
+    shade: ['hang', 'shade'], tip: ['hang', 'tip'], ears: ['ears', 'ears'], read: ['read', 'read'], cup: ['hang', 'cup'], sip: ['hang', 'sip'], fine: ['fine', 'fine'], cradleL: ['cradle', 'cradler'], cradleR: ['cradler', 'cradle'], warm: ['warm', 'warm'] };
   const MAN = { hang: 6, beltR: 1.3, beltL: .7, belts: .5, fold: .9, foldL: .4, behind: .9, clasp: .6, wrist: .4 }, WOMAN = { hang: 5, clasp: 1.6, claspL: .9, wrist: 1, wristL: .5, fold: .5, sashR: .9, sashL: .5 },
     OLDMAN = { hang: 4, behind: 2, clasp: 1.3, wrist: .8, belts: .4 }, OLDWOMAN = { hang: 3, clasp: 2.2, claspL: 1, wrist: 1.2, bellyR: .5 }, CHILD = { hang: 9, wrist: .8, behind: .7, clasp: .4 },
     KMAN = { hang: 7, wrist: 1, clasp: .7, sashR: .8, fold: .4 }, KWOMAN = { hang: 5, clasp: 1.3, claspL: .7, wrist: 1.1, sashR: 1.1, sashL: .5 };
@@ -243,6 +245,7 @@ HH.stand16 = (() => {
     'Gil': { w: { hang: 2.5, belts: 4, beltR: 1.5 }, wide: 1, even: .6 }, 'Samuel': { w: { hang: 1.5, behind: 5 }, calm: 1.4, even: .5 }, 'Hesa': { w: { hang: 6, fold: .6 }, amp: .7 }, 'Tavi': { w: { hang: 4, wrist: 2, clasp: 1.5 }, amp: .8 },
     'Mateo': { w: { hang: 5, beltR: 2.2, belts: .5 }, amp: .9 } };
   /* the scenes' own ways of standing (031 and the days): 1 = as this layer sees fit, a name = this way */
+  const HEARTH = { hang: 3, warm: 4, clasp: 1.2, rub: 1.4, fold: .8 };
   const FREE117 = { stand: 1, watch: 1, heed16: 1, wall16: 1, ferry16: 1, palm16: 1, lantern16: 1, fold: 'fold', pray: 'pray', grieve: 'faces', clutch16: 'cradleL', laughOut16: 'mouth', hideFace16: 'faces', ears16: 'ears' };
   /* at work, in church, at the tavern (066) */
   const SRV = { pray: 'pray', read: 'read', write: 'read', cup: 'cup', rest: 'clasp', listen: 'hang' };
@@ -285,21 +288,22 @@ HH.stand16 = (() => {
   function move(r, s, kind, at, T) { if (r.kind[s] === kind) return; r.was[s] = r.kind[s]; r.kind[s] = kind; for (let i = s * NK; i < s * NK + NK; i++) r.from[i] = r.cur[i]; r.t0[s] = at; r.T[s] = T; }
   /* the two hands never set off in the same instant */
   function takeSet(r, name, now, T) { r.set = name; const q = SETS[name] || SETS.hang, lag = (roll(r) - .5) * .22; for (let s = 0; s < 2; s++) move(r, s, AT[q[s]], now + max(0, s ? lag : -lag), T); }
-  function pick(r, o) { const W = r.who.w; let sum = 0; for (const k in W) if (k !== r.set) sum += W[k]; let u = roll(r) * sum; for (const k in W) { if (k === r.set) continue; u -= W[k]; if (u <= 0) return k; } return 'hang'; }
+  function pick(r, o) { const W = o.rest16 === 'hearth' ? HEARTH : r.who.w; let sum = 0; for (const k in W) if (k !== r.set) sum += W[k]; let u = roll(r) * sum; for (const k in W) { if (k === r.set) continue; u -= W[k]; if (u <= 0) return k; } return 'hang'; }
   function decide(r, A, o, now, k) {
     const who = r.who, busy = holds(o.held16), a = o.act, wv = !!(o.wave || a && a.u === 'wave' && a.uw > .04);
     if (wv !== !!r.wv) { r.wv = wv ? now : 0; if (wv) { move(r, 1, AT.wave, now, .55); r.set = 'wave'; } else takeSet(r, 'hang', now, .75); r.next = now + 4; } if (wv) return;
     /* what is asked of the hands: by the scene, by another layer (cold, a hurt arm), by the trade or prayer, by an everyday gesture */
     let want = null, T = .95; const sc = o.pose117 && FREE117[o.pose117], g = a && a.u !== 'wave' && SOFT[a.u], up = a ? a.uw >= r.auw - 1e-4 && a.uw > .04 && !(a.ut > (a.ud || 99) - .45) : false; r.auw = a ? a.uw : 0;
-    if (busy) want = null; else if (typeof sc === 'string') { want = sc; T = .80; } else if (r.ask && now < r.askT) { want = r.ask; T = r.askV; } else if (o.service66 && SRV[o.service66]) { want = SRV[o.service66]; if (want === 'cup') { if (now > r.sip) r.sip = now + 7 + roll(r) * 8; if (r.sip - now < 1.5) want = 'sip'; T = .70; } }
+    if (busy) want = null; else if (typeof sc === 'string') { want = sc; T = .80; } else if (r.ask && now < r.askT) { want = r.ask; T = r.askV; } else if (o.rest16 === 'grave') want = 'clasp'; else if (o.service66 && SRV[o.service66]) { want = SRV[o.service66]; if (want === 'cup') { if (now > r.sip) r.sip = now + 7 + roll(r) * 8; if (r.sip - now < 1.5) want = 'sip'; T = .70; } }
     else if (g && g !== 1 && g !== 2 && up && k > .5) { const f = typeof g !== 'string'; want = f ? g[0] : g; if (want === 'guard') want = r.seed % 1 > .5 ? 'behind' : 'beltR'; if (f) T = g[1]; }
     if (want !== r.act) { r.act = want; if (want) takeSet(r, want, now, T); else { takeSet(r, 'hang', now, .80); r.next = max(r.next, now + 3 + roll(r) * 7); } }
     if (want) { r.say = 0; return; }
     if (k < .5) { if (r.set !== 'hang') takeSet(r, 'hang', now, .55); r.still = now; r.next = max(r.next, now + 2.5 + roll(r) * 5); r.say = 0; return; }
-    if ((o.talk || a && a.uw > .3 && SOFT[a.u] === 2) && !busy) {   /* a speaker's hands come up on some phrases, fall back between them, and are never still in the air for long */
+    const heard = a && a.uw > .3 && (a.u === 'listen' || a.u === 'laugh' || a.u === 'nod');
+    if ((o.talk && !heard || a && a.uw > .3 && SOFT[a.u] === 2) && !busy) {   /* a speaker's hands come up on some phrases, fall back between them, and are never still in the air for long */
       if (!r.say) { r.say = 1; r.next = now + .1 + roll(r) * .5; r.lead = roll(r) > .35 ? 1 : 0; }
-      if (now > r.next) { const q = roll(r), small = who.native ? 1 : 0, up = r.kind[r.lead] >= AT.ready && r.kind[r.lead] <= AT.beat, T = .42 + roll(r) * .26, s = r.lead;
-        const g = up ? (q < .34 ? 'hang' : q < .60 ? 'open' : q < .80 ? 'beat' : 'ready') : q < (small ? .46 : .26) ? 'hang' : q < .70 ? 'ready' : 'open';
+      if (now > r.next) { const q = roll(r), small = o.argue16 ? 0 : who.native ? 1 : 0, up = r.kind[r.lead] >= AT.ready && r.kind[r.lead] <= AT.beat, T = .42 + roll(r) * .26, s = r.lead;
+        const g = o.argue16 ? (q < .22 ? 'hang' : q < .72 ? 'beat' : 'open') : up ? (q < .34 ? 'hang' : q < .60 ? 'open' : q < .80 ? 'beat' : 'ready') : q < (small ? .46 : .26) ? 'hang' : q < .70 ? 'ready' : 'open';
         if (g === 'hang') { takeSet(r, 'hang', now, .7 + roll(r) * .3); r.next = now + 1.2 + roll(r) * (small ? 4.2 : 2.6); if (roll(r) > .7) r.lead = 1 - s; }
         else { move(r, s, AT[g], now, T); const two = roll(r) < (small ? .10 : .28); if (two) move(r, 1 - s, AT[g], now + .06, T); else if (r.kind[1 - s] !== 0) move(r, 1 - s, 0, now, .8); r.set = 'say'; r.next = now + T + .35 + roll(r) * 1.1; } }
       return;
@@ -337,16 +341,19 @@ HH.stand16 = (() => {
     } catch (e) { fail(e); }
   }, { id: 'stand16@pose', owner: 'claudeA', order: 46 });
 
+  /* the elders' stoop (028) bends the trunk and lifts the arms with it: the trunk is theirs, the arms stay where they rest */
+  HH.on('poseBones:pose', function (A) { const r = CUR; if (!r || r.mine !== A || r.ka[0] < 1 || r.ka[1] < 1) return; const c = r.ch; A.la = c[0]; A.lf = c[1]; A.lz = c[2]; A.ra = c[3]; A.rf = c[4]; A.rz = c[5]; }, { id: 'stand16@elders', owner: 'claudeA', order: 113 });
+
   /* the fingers of a hand that rests on something */
   const SHAPE = { clasp: ['cup', 'clasp'], claspL: ['clasp', 'cup'], wrist: ['rest', 'clasp'], wristL: ['clasp', 'rest'], fold: ['rest', 'clasp'], foldL: ['clasp', 'rest'], belt: ['rest', 'rest'], behind: ['rest', 'clasp'], sash: ['cup', 'cup'], belly: ['flat', 'flat'], mantle: ['grip', 'grip'],
     wave: ['open', 'open'], brow: ['flat', 'flat'], mouth: ['half', 'half'], face: ['cup', 'cup'], scalp: ['claw', 'claw'], nape: ['cup', 'cup'], pray: ['flat', 'flat'], rub: ['flat', 'flat'], loin: ['cup', 'cup'],
-    shade: ['flat', 'flat'], tip: ['half', 'half'], ears: ['flat', 'flat'], read: ['half', 'half'], cup: ['grip', 'grip'], sip: ['grip', 'grip'], fine: ['pinch', 'pinch'], cradle: ['limp', 'limp'], cradler: ['clasp', 'clasp'] };
+    shade: ['flat', 'flat'], tip: ['half', 'half'], ears: ['flat', 'flat'], read: ['half', 'half'], cup: ['grip', 'grip'], sip: ['grip', 'grip'], fine: ['pinch', 'pinch'], cradle: ['limp', 'limp'], cradler: ['clasp', 'clasp'], warm: ['open', 'open'] };
   function hands(r, o, now, k) { if (k < .5) return; for (let s = 0; s < 2; s++) { const q = SHAPE[KIND[r.kind[s]]], key = s ? 'handR16' : 'handL16'; if (q && !o[key] && now > r.t0[s] + r.T[s] * .45) o[key] = q[s]; } if (r.kind[0] === 0 && r.kind[1] === 0 && !o.talk) return; }
 
   /* ---------- 7. the last word: gravity ----------
      Just before the bones are written, with the trunk as it really stands. A hanging arm keeps to the vertical whatever the chest
      does, lags when the body starts, swings on when it stops, and settles. An arm that rests on the body goes with the body. */
-  const BUMP = { hang: [0, 0, 0], clasp: [.10, .05, .10], claspL: [.10, .05, .10], wrist: [.10, .05, .10], wristL: [.10, .05, .10], fold: [.14, .12, .06], foldL: [.14, .12, .06], belt: [.02, .24, .22], behind: [-.22, .42, .20], sash: [-.04, .18, .20], belly: [.12, .08, .10], mantle: [.12, .10, .10], ready: [0, .02, 0], open: [0, .02, 0], beat: [0, 0, 0], wave: [.1, .2, .1], brow: [.12, .16, .12], mouth: [.12, .12, .10], face: [.12, .12, .10], scalp: [.10, .26, .10], nape: [.10, .26, .10], pray: [.12, .12, .10], rub: [.10, .08, .10], loin: [-.14, .36, .16], shade: [.12, .16, .12], tip: [.12, .16, .12], ears: [.12, .18, .10], read: [.04, .04, .04], cup: [.04, .04, .04], sip: [.02, .06, .02], fine: [.04, .04, .06], cradle: [.12, .06, .06], cradler: [.12, .08, .06] };
+  const BUMP = { hang: [0, 0, 0], clasp: [.10, .05, .10], claspL: [.10, .05, .10], wrist: [.10, .05, .10], wristL: [.10, .05, .10], fold: [.14, .12, .06], foldL: [.14, .12, .06], belt: [.02, .24, .22], behind: [-.22, .42, .20], sash: [-.04, .18, .20], belly: [.12, .08, .10], mantle: [.12, .10, .10], ready: [0, .02, 0], open: [0, .02, 0], beat: [0, 0, 0], wave: [.1, .2, .1], brow: [.12, .16, .12], mouth: [.12, .12, .10], face: [.12, .12, .10], scalp: [.10, .26, .10], nape: [.10, .26, .10], pray: [.12, .12, .10], rub: [.10, .08, .10], loin: [-.14, .36, .16], shade: [.12, .16, .12], tip: [.12, .16, .12], ears: [.12, .18, .10], read: [.04, .04, .04], cup: [.04, .04, .04], sip: [.02, .06, .02], fine: [.04, .04, .06], cradle: [.12, .06, .06], cradler: [.12, .08, .06], warm: [.02, .06, .04] };
   const RC = new Float64Array(9), RT = new Float64Array(9), RK = new Float64Array(9), RQ = new Float64Array(9), QT = new Float32Array(8);
   function swing(r, base, now) {
     const dt = min(.1, now - r.tw), x = base[12], y = base[13], z = base[14], yaw = atan2(base[8], base[10]), p = r.ph; if (!(dt > .0005)) return 0; const dx = x - r.px, dz = z - r.pz, far = !r.tw || now - r.tw > .3 || dx * dx + dz * dz > 1.2; r.tw = now; r.px = x; r.pz = z;
@@ -413,7 +420,19 @@ HH.stand16 = (() => {
   { const old = manner98PickQuirk; manner98PickQuirk = function () { const q = old.apply(this, arguments); return live() && ARMS98[q] ? null : q; }; }
   /* the resting sway of 013 and the 3-second idle poses of 009 */
   { const old = bodyLife834; bodyLife834 = function (A, dn) { if (live() && dn) { const s = LIFE834.st.get((+dn.uid || 7) % 100003); if (s) { s.shift = s.shiftFrom = s.shiftTo = 0; s.shiftT = 1e9; } } return old.apply(this, arguments); }; }
-  HH.on('cbPoseOf:filter', function (r, e) { return live() && r && r.st === 'idle' && !(e && e.v && e.v.hold63) ? null : r; }, { id: 'claudeA/stand16:idle', owner: 'claudeA', order: 99440, stage: 'cbPoseOf#11', direct: 1 });
+  /* the 3-second poses of idle people (009), and a quarrel: both arms swung like a machine, and went on into every later talk because the
+     quarrel's mark was never taken off. They argue with the hands of someone who is angry now, and only while the quarrel lasts */
+  const QUARREL = new WeakMap();
+  HH.on('cbPoseOf:filter', function (r, e) {
+    if (!live() || !r) return r; if (r.st === 'idle' && !(e && e.v && e.hold63)) return null; if (r.st !== 'argue' || !e || !e.v) return r;
+    const q = QUARREL.get(e); if (q === undefined) QUARREL.set(e, e.v.chatT); else if (q !== e.v.chatT) { QUARREL.delete(e); e.v.chatIcon = null; } return null;
+  }, { id: 'claudeA/stand16:idle', owner: 'claudeA', order: 99440, stage: 'cbPoseOf#11', direct: 1 });
+  /* at the hearth and at a grave they stand like themselves instead of with arms folded without end */
+  { const old = humanDraw; humanDraw = function (e) { const n = HU.q.length, r = old.apply(this, arguments); if (HU.q.length > n && live()) { const q = HU.q[HU.q.length - 1], o = q.o; if (q.e === e && o && e.v) {
+      if (o.fight && o.fight.st === 'idle' && !e.hold63 && (e.v.cur === 'commons63' || e.v.cur === 'memorial63')) { o.fight = null; o.rest16 = e.v.cur === 'commons63' ? 'hearth' : 'grave'; } else if (QUARREL.has(e) && o.talk) o.argue16 = 1; } } return r; }; }
+  /* neighbours waved at each other every forty seconds: a wave now and then, a nod otherwise */
+  const WAVED = new WeakMap();
+  { const old = folkTick; folkTick = function (dt) { const now = cbNow(), V = live() && FOLK.scan - dt <= 0 ? villagers() : null; old.apply(this, arguments); if (!V) return; for (const v of V) if (v._waveU > now && WAVED.get(v) !== v._waveU) { const w = v._wv16 || -1e9; if (now - w < 260) { v._waveU = 0; const L = v._life; if (L) L.greet = { k: 'nod', t: performance.now() / 1000, d: 1.2 }; } else { v._wv16 = now; WAVED.set(v, v._waveU); } } }; }
   { const old = C117_POSE.watch; C117_POSE.watch = function (A) { if (!live()) return old.apply(this, arguments); A.H1[0] = .05 + A.H1[0] * .4; }; }
   for (const n in FREE117) if (typeof FREE117[n] === 'string' && C117_POSE[n]) { const old = C117_POSE[n]; C117_POSE[n] = function (A) { if (!live()) return old.apply(this, arguments); const la = A.la, lf = A.lf, lz = A.lz, ra = A.ra, rf = A.rf, rz = A.rz; old.apply(this, arguments); A.la = la; A.lf = lf; A.lz = lz; A.ra = ra; A.rf = rf; A.rz = rz; }; }
   /* For other layers (cold, sickness, a hurt arm, scorn): ask for a way of holding the arms, every frame it is wanted. Standing, this layer
@@ -423,7 +442,8 @@ HH.stand16 = (() => {
     if (o.work || o.service66) return false; const Q = poses(D, dn); if (!Q) return false; for (let s = 0; s < 2; s++) { const k = AT[q[s]]; if (!k) continue; const P = pose(Q, D, k), i = s * NK; if (s) { A.ra = lp(A.ra, P[i + 8], w); A.rf = lp(A.rf, P[i + 4], w); A.rz = lp(A.rz, P[i + 9], w); o._ry = lp(o._ry || 0, P[i + 10], w) || 1e-6; } else { A.la = lp(A.la, P[8], w); A.lf = lp(A.lf, P[4], w); A.lz = lp(A.lz, P[9], w); o._ly = lp(o._ly || 0, P[10], w) || 1e-6; } } return true;
   }
 
-  Object.assign(API, { measure, poses, pose, hold, apart, KIND, SETS, WHO, ST, room, side, band, bones, set: (uid, name, T) => { const r = ST.get(Number(uid)); if (name.includes(':')) SETS[name] = name.split(':'); if (r) { takeSet(r, name, performance.now() / 1000, T || .9); r.next = 1e9; } return !!r; } });
+    const standing = dn => { const r = dn && ST.get(Number(dn.uid)); return !!(live() && r && r.k > .5 && r.mine); };   /* the arms are this layer's this frame */
+  Object.assign(API, { measure, poses, pose, hold, standing, apart, KIND, SETS, WHO, ST, room, side, band, bones, set: (uid, name, T) => { const r = ST.get(Number(uid)); if (name.includes(':')) SETS[name] = name.split(':'); if (r) { takeSet(r, name, performance.now() / 1000, T || .9); r.next = 1e9; } return !!r; } });
   try { if (QA102) window.STAND16 = API; } catch (_) {}
   return API;
 })();
