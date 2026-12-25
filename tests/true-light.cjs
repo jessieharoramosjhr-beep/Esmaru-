@@ -65,7 +65,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     // it falls away: turn to it, and read the ground near it and far from it
     await stand(flat[0] + 5, flat[1] + 2, 1.5708, -.32); await frames(4); await shot('2-the-fire');
     const near = await G(`(()=>{const o=[];return 1})()`); await G('WX.fog=.0;1');
-    const c0 = await lum(.3, .3, .7, .5); await G('WX.fog=.7;1'); await frames(8); const c1 = await lum(.3, .3, .7, .5); await shot('3-the-fire-in-fog'); ok(c1.r - c1.b > 0 && c1.r > c0.r, 'in fog the air round it glows: red ' + c0.r + ' to ' + c1.r); await G('WX.fog=0;window.__L16=null;1');
+    /* the air just above the flame, before the dark wall behind it; the lit ground itself goes dimmer in fog, as it should */ const c0 = await lum(.44, .22, .56, .36); await G('WX.fog=.7;1'); await frames(8); const c1 = await lum(.44, .22, .56, .36), far = await lum(.02, .3, .2, .45); await shot('3-the-fire-in-fog'); ok(c1.r - c1.b > 0 && c1.r > c0.r * 1.08, 'in fog the air round it glows: red ' + c0.r + ' to ' + c1.r); ok(far.r < c1.r * .5, 'and away from any fire the fog stays dark: red ' + far.r); await G('WX.fog=0;window.__L16=null;1');
     // moonlight takes colour away; it does not paint the ground blue
     await stand(flat[0], flat[1], 2.4, -.25); await G('L116.lightT=0;1'); await frames(8); const n = await lum(.1, .55, .9, .95); await shot('4-night'); ok((n.b - n.r) / Math.max(4, n.l) < .55, 'the ground by night is grey more than blue: ' + JSON.stringify(n));
   }
