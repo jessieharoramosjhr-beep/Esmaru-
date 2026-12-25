@@ -165,9 +165,9 @@ function updatePlayer(dt){
   const sy=Math.sin(P.yaw),cy=Math.cos(P.yaw);const wx=-sy*iz+cy*ix,wz=-cy*iz-sy*ix;
   P.inWater=waterAt(P.x,P.y+.5,P.z);P.headWater=waterAt(P.x,P.y+P.eye,P.z);
   const moving=mag>.05;const jumpHeld=!recovering&&(inp.jump||keys.Space);const downHeld=!recovering&&(inp.down||keys.ControlLeft||keys.KeyC);
-  let speed=(riding()?horseSpeed():4.4)*(typeof carrySpeed78==='function'?carrySpeed78():1);const surv=!isCreative();
-  const wantSprint=P.sprint&&moving&&(!surv||P.stam>4)&&!(typeof carrySpeed78==='function'&&carrySpeed78()<1);
-  if(wantSprint)speed=riding()?horseGallop():6.4;if(P.flying)speed=wantSprint?15:9;if(P.inWater&&!P.flying)speed*=.55;
+  const carry=typeof carrySpeed78==='function'?carrySpeed78():1;let speed=(riding()?horseSpeed():4.4)*carry;const surv=!isCreative();
+  const wantSprint=P.sprint&&moving&&(!surv||P.stam>4)&&carry>=.89; /* a load, a stuffed belly or starving (.88 and less) stops a run; a thin or a fat body (.90 to .97, 055zzj) only slows it */
+  if(wantSprint)speed=riding()?horseGallop():6.4*carry;if(P.flying)speed=wantSprint?15:9;if(P.inWater&&!P.flying)speed*=.55;
   if(wantSprint&&surv&&!P.flying&&!riding())P.stam=Math.max(0,P.stam-16*dt);else if(!BR119.tk&&!BR119.gnd)P.stam=Math.min(100,P.stam+(moving?12:24)*dt);
   if(surv&&P.stam<=0&&P.sprint){P.sprint=false;$('#bSprint').classList.remove('on')}
   // Integrate the exponential velocity response over the whole frame.
