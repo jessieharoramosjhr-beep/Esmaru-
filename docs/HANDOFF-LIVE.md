@@ -4,6 +4,18 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Every heir is a person of their own, 25 Dec: BUILT
+
+- **The fault:** whoever took over from the founder kept his marks, so after a second an eighteen-year-old daughter was drawn with her father's body and face, spoke with his voice, and his numbers were written over hers in the save.
+- **The mend:** `055zzz7j-heirs-face.js` (HEIRFACE16). The marks go with the person who is played, and a son is no longer greeted as Doña. An old save is mended once when it loads: everything that is still his number is drawn
+  again from the parents by the same seeded mix as at birth (LIN119).
+- **What cannot come back in an old save:** hair style, build, beard and how broad or slight they are were never written down at birth. They are drawn again from the person's own number: the right sex, always the same, not the very numbers of birth.
+- **Two small faults met on the way, mended:** drawing a finger or the mouse across Álvaro's reflection threw an error and never turned him (`055zy`, `drag` was a constant), and the day the islanders hold back bread failed (`002`,
+  `stockAdd` was a constant that `011` replaces). The first is checked in `tests/alvaro-outfit.cjs`; the second only by reading the code.
+- **Test:** `node tests/heir-roads.cjs daughter son oldsave` (each about four minutes; they can run side by side, two at once). `daughter` leaves its world in the temp folder and `oldsave` starts from it if it is there. The other parts
+  of that file (`roads`, `saves`, `page`, `mix`, `trueold`) belong to the character creator, which is **not built here**: they need its files and stop or skip without them.
+- **Next:** this is the first piece of the heirs' character creator (Jessie, 25 Dec). The rest lies in `handoff/2026-12-25/creator` on `claude/quirky-shannon-679xsr`, not on `main`.
+
 ## Aulinai's new model, and Lisuna's dress in her own colours, 25 Dec: BUILT
 
 - Jessie, 25 Dec: "Have her wear the Same outfit as [Lisuna] but in Different color"; "Make sure the colors still make sense, and she has slight variations, and tears that lisuna doesn't have". 24 Dec: "make sure aulinai has

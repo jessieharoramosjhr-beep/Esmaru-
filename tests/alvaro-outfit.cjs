@@ -48,6 +48,8 @@ const T=setTimeout(()=>{console.log('TIMEOUT');process.exit(2);},900000);
  const cam0=await ev(`cinematicFrame69()`);await page.evaluate(()=>{__xbox.axes[2]=1;});await frames(40);await page.evaluate(()=>{__xbox.axes[2]=0;});await neutral();
  const cam1=await ev(`cinematicFrame69()`),v1=await ev(`ALVARO_WEAR.viewState.orbit`);assert.ok(Math.abs(v1)>.5&&Math.hypot(cam1.x-cam0.x,cam1.z-cam0.z)>.4,'right stick turns the view '+JSON.stringify([cam0,cam1,v1]));await shot('2b-reflection-side');
  await page.evaluate(()=>{__xbox.axes[2]=1;});await frames(60);await page.evaluate(()=>{__xbox.axes[2]=0;});await neutral();await shot('2c-reflection-behind');
+ // a finger on the screen turns him too (it threw "Assignment to constant variable" until 25 Dec 2026)
+ const o0=await ev(`ALVARO_WEAR.viewState.orbit`);await page.mouse.move(420,150);await page.mouse.down();await page.mouse.move(300,150,{steps:4});await page.mouse.up();const o1=await ev(`ALVARO_WEAR.viewState.orbit`);assert.ok(o1-o0>.4,'a finger drawn across the reflection turns him '+JSON.stringify([o0,o1]));pass('a finger drawn across the reflection turns him by '+(o1-o0).toFixed(2));
  const z0=await ev(`ALVARO_WEAR.viewState.zoom`);await page.evaluate(()=>__xbox.buttons[5]={value:1,pressed:true});await frames(25);await page.evaluate(()=>__xbox.buttons[5]={value:0,pressed:false});await neutral();
  assert.ok(await ev(`ALVARO_WEAR.viewState.zoom`)<z0,'RB comes closer');assert.equal(await ev(`ALVARO_WEAR.active`),true);pass('right stick turns the view around him and RB comes closer (orbit '+v1.toFixed(2)+')');
  await ev(`(ALVARO_WEAR.viewState.orbit=0,ALVARO_WEAR.viewState.zoom=1,1)`);
