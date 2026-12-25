@@ -152,3 +152,6 @@ The Reference Art, Gameplay and Controller, and Development Notes briefs open wi
 
 25 December 2026 · Lamp light on brown skin, and the words beside the canoe
 The same three briefs open with it: by a lantern or a fire nothing is added to brown skin, and the bar beside the canoe is plain text in the bottom right corner. Pages built from tools/briefs/update-2026-12-25a.json.
+
+25 December update: Castilian men and the children of the Pale (Jessie). A story note, not built. The Game Bible opens with it and its
+"children of the Pale" section is corrected in place (tools/briefs/update-2026-12-25-pale-children.json; docs/PALE-CHILDREN.md).

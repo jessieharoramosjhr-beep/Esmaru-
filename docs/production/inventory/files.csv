@@ -23,7 +23,6 @@ docs/CAVE-DIALOGUE.md,docs,12076,a950848d3a57825a43c86a6f07ac47cad192d909
 docs/CAVES-PLAN.md,docs,17664,b74a39b05873f6f96ad45105cb48214318b1c0ad
 docs/CAVES.md,docs,6704,a59136bc45818ccf1fbfe793fa2be4346831b95d
 docs/CINEMATIC-EMOTION.md,docs,27524,1963383aa96509f707108383df69c6b8e4fdb184
-docs/CINEMATIC-PLAY.md,docs,12299,e4c75abf82257f774f638bd5b38ab2092273d381
 docs/CLIFFS.md,docs,4164,b6e662e8eddc85288f9efd14fce34b8ae3c6c6aa
 docs/CLOTHING.md,docs,20572,6ec681e979bf1e53aae7bbe04145133c616b210c
 docs/CONTROLLER-FOLLOWUP.md,docs,3925,a28440c08217d6424e76aff33f46e2b6e28a19af
@@ -36,7 +35,7 @@ docs/ENCOUNTER-MOTION.md,docs,4050,c22808474c83910916f1566cce4978c51ed356cc
 docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-BODY.md,docs,7370,bef9ea0098f7c1029e0392c371d920979bcdd12c
 docs/FIRST-ENCOUNTER.md,docs,17170,60e1f143a3900ba18987d8589819c5d8cee9f758
-docs/HANDOFF-LIVE.md,docs,132583,b05b77f5f8c2006b542dafb5597000b9120cb657
+docs/HANDOFF-LIVE.md,docs,131886,14074d0daa6b3a4086733e32f7bc5d86f5af95ed
 docs/HANDS.md,docs,5195,d0656e938b17299786b574b90762f4bfdda868c7
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
@@ -59,10 +58,10 @@ docs/LISUNA-VOICE-LINES-HANDOFF.md,docs,2448,9876483033445b44ca24cd71e2bbec0fef9
 docs/LISUNA.md,docs,11587,0d7a323b01e51ae1ed6866984e3f5fed400f51aa
 docs/MATEO.md,docs,23181,103a3ebbe469f66573dac9a27a0ee4c8b6944514
 docs/MISSION-CRAFT.md,docs,5649,a1b91966da6bbe8d736cf834d79d0bb1e1d52801
-docs/MOVEMENT.md,docs,12319,0c12e210994eaf679bc96e801986ee16f806ae7e
 docs/NIGHT-EYES.md,docs,8494,7ee69b0e3a1e20ac5484f12949bec18ceaf31b33
 docs/NIGHT-SCORE.md,docs,11261,5e4b554426ea416bc97408393d47f549171d90d9
 docs/PALE-BITE.md,docs,16585,f95990843eac8ff4b6ce5d58103a6408e194da04
+docs/PALE-CHILDREN.md,docs,3969,a13d677e14fa1af99454b10bd4385e794a636fb6
 docs/PALE-FACES.md,docs,6307,9127b1d8872bf9159b74d4a912cf1b66d1dc2657
 docs/PALE-FEEDING.md,docs,7788,869e2f12b3ac98a313276ff639314dbf49c01cc9
 docs/PALE-PERFORMANCE.md,docs,9680,5cbc5da36532c23eb3dc1464f9b79cc57b7f7c14
@@ -74,7 +73,7 @@ docs/SHEPHERDS-POLE.md,docs,11916,8fe6857072914de459b2c9812d31e9bce6e62aba
 docs/STORY-REPLAY.md,docs,8279,ada2c47997e6952f2a5e92b54d8a6ad176c83c25
 docs/SUPPER-VOICES.md,docs,4747,3afad4d8fca27ef0c51da5f839772795d70f4035
 docs/TEST-CRASH.md,docs,3434,6e44804d793f1a547c7a9443fda1532c1f5ec752
-docs/THE-CALLING.md,docs,7395,2c99e4e222fafe5f6c05fe204e0eeb4b3ba45c11
+docs/THE-CALLING.md,docs,7690,83a03563e3990a0dc028cde467f1dc57bfd23675
 docs/THE-MOMENT.md,docs,8633,d98d80195f507c337eb26425d84c8745b6899041
 docs/THE-SISTERS.md,docs,19276,5b506f4eac05d15cc419cf3dca898f48683952d8
 docs/THE-WEIGHT-OF-A-NAME.md,docs,5730,fe8c863bdb58ba723d9e2085b7ad497539ee538a
@@ -89,7 +88,7 @@ docs/WOUNDS.md,docs,13862,4f143acfbf96a2a635fe54a0caf4838dde0c02af
 docs/animals/WILD-ARRIVALS-RESEARCH.md,docs/animals,29108,2f5032f068809d72012b98c3bdb558e0a2ae7f38
 docs/briefs/.gitattributes,docs/briefs,28,61e72f926a14785d5fb34b4092624434cf273f3f
 docs/briefs/Esmaru-v1.10-Development-Notes.pdf,docs/briefs,3118321,982747e7482673d44bac79c2822f66fb6f170a62
-docs/briefs/Esmaru-v1.10-Game-Bible.docx,docs/briefs,5097460,338bc18a17b7aeb108d71c4ed6d73141d315bd04
+docs/briefs/Esmaru-v1.10-Game-Bible.docx,docs/briefs,5098011,0c30a81faf9ea157f204b490e8f5217517e4f4d0
 docs/briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf,docs/briefs,2200496,901a533e049e8384bc10ccad17a8759b25047d8c
 docs/briefs/Esmaru-v1.10-Language-Brief.pdf,docs/briefs,1839094,7be83861eab9a4987c897af65106b585a9f453c4
 docs/briefs/Esmaru-v1.10-Mainland-Peoples-Brief.pdf,docs/briefs,1225797,cef6500e775492428a13fa4869310545c08fb4fe
@@ -97,7 +96,7 @@ docs/briefs/Esmaru-v1.10-Music-Brief.pdf,docs/briefs,1662069,01aca8a19c0cffb817c
 docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf,docs/briefs,51511467,299567a5236febeecce941bcbb81409275126660
 docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx,docs/briefs,9823528,aa97bd6de60f2909e7a69e8808b187d3dab7a230
 docs/briefs/PLAYTEST-LOG.md,docs/briefs,9481,7c0e47181be96a35816356269ed3eab0b3f65692
-docs/briefs/README.txt,docs/briefs,14071,1e64cd862911d9e80e771490925f5a1f18bb30e8
+docs/briefs/README.txt,docs/briefs,14336,557b8f0e54c0e86a2032bfcacae3973776a633d0
 docs/concepts/keilan/fifteen-sheet.png,docs/concepts,3153702,86a85186472d07bd67257bfd4a91c5a4c1123843
 docs/concepts/keilan/hide-and-rush-detail.png,docs/concepts,2814317,b0e8d95cdd9659106300628b490f8125131cd4c6
 docs/concepts/lisuna-birthday-outfit.png,docs/concepts,2634800,9e3b47af15851bee5b9c6f0d024e95aa26a183b9
@@ -924,7 +923,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,12222526,8844f27a9e80c681f95cc25ba901112ca512999b
+game/hollow-hearth.js,game,12176553,d06a214b6621bd01c963158bb7bd230137dfdbcb
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1603,7 +1602,7 @@ source/coast-hazards.js,source,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 source/flora/dragon-tree/Dragon_Tree.glb,source/flora,29263660,f084fe06b153c1da20a915dc68c7847ed070c480
 source/main/000-start-hh-core-and-settings.js,source/main,112684,fb2c5ab68f9ea937ed9a099927a94a69ff2e7751
 source/main/000z-astc-textures.js,source/main,3763,b2dc45d405612ab21c6155a5234100b81be465f1
-source/main/001-physics.js,source/main,102786,d23947136c1772ad44debc13a7e6318212f208e4
+source/main/001-physics.js,source/main,102774,427da5fd61926e95802057cdb6739f417b88eb3e
 source/main/002-props-furniture-services-workplaces.js,source/main,125890,499c12af1620d5fda593299846edd33d9b674067
 source/main/003-one-building-system-plans-lots-builders-upgrades.js,source/main,134429,c1e1af9a7439abb111192786eb554377644ad2a5
 source/main/004-landscaping-in-town-view-cities-skylines-style.js,source/main,135771,dd18f8707cbc4acffb84f48bb621e0ca4ef3410e
@@ -1616,7 +1615,7 @@ source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js,source/main,
 source/main/011-phase-2c-v54-the-face-scan.js,source/main,1393521,1fc511b09339b273c7ffb9930eaea4d28d2127d9
 source/main/012-v82-the-look-pass-owner-2-november.js,source/main,170168,53e415d441ca730ec64f7a03b26fb6d74d6bdaad
 source/main/013-v83-1-light-and-dread.js,source/main,95848,b064363e6396fb8d1ea6c439166aca7b05f2c0f3
-source/main/014-town-view-overhead-city-builder.js,source/main,145226,5e11a31e29b35a062235fe3fb604adfdbdca7edf
+source/main/014-town-view-overhead-city-builder.js,source/main,144871,cd6256b9e22b832531cfce7bb3f4b8ed1db0ebc8
 source/main/015-story-v85.js,source/main,53424,94200977728ddd60b5c0db83b761f99d9940dd88
 source/main/016-piece-01.js,source/main,39277,fa64b4b69c0d5bf4dec940e8801c4c3d1e2d89fa
 source/main/017-piece-02.js,source/main,134402,f186ec9c4be426a90e30b7040d7bdf912034eedb
@@ -1883,10 +1882,8 @@ source/main/055zzzzzs-rooted-plants.js,source/main,8953,3a8a150427facb8c692494d6
 source/main/055zzzzzt-the-moment.js,source/main,50075,4d8e004f73933db09923e4c41928addd43fa4ad1
 source/main/055zzzzzu-only-words.js,source/main,27998,e5ea74db4e7b2f5ac60bb12d6c036cb1fcafa9cc
 source/main/055zzzzzv-clear-of-the-roots.js,source/main,3957,044904a8e6c2bb470ff55912afd3153844ba28e5
-source/main/055zzzzzz1-stride.js,source/main,64727,4a4babcffbd02ad89f192ab425324cd2d50cc5ee
-source/main/055zzzzzz2-cloth-on-legs.js,source/main,8435,994919093264de60664ccf489a5c03b4980af76e
 source/main/056-close-and-service-worker.js,source/main,1176,03b7836807b9ba8234001f2c1dd604fafbb1dbe0
-source/main/INDEX.md,source/main,124578,fd36483854fa9b92c77f36a05fac9751402c02b1
+source/main/INDEX.md,source/main,123562,ebbb50dc80fa8d1884fb4a833a283ac346b3d38b
 source/models/craft/shepherd-pole.glb,source/models,4269908,03095c0b2ea4c6cf3531f8e5b9c970258376e656
 source/neighbourhood-stories.js,source,7641,45c19f35ac162149b3a17f49a7a223f733d09175
 source/plant-life.js,source,25880,7f8da1abf1607c8b484f07d8ee80322c8f18bdad
@@ -2034,14 +2031,12 @@ tests/sleep-pad.cjs,tests,8459,e914a90865134ba9ee8a9025b3d22a4b227fdd69
 tests/smoke.cjs,tests,5401,42a01de604fe91cb9bb65a3cf1f5dd9fb09c1d81
 tests/smooth-frame.cjs,tests,6689,e40a7213b1dd6bf0e85935bc23f413f01b837d1d
 tests/spoken-pages.cjs,tests,8755,ca46dbdadce31394c0c939c3351fd3d4b82248f9
-tests/step-clock.js,tests,2383,0b063e10b66d66ca53a6e4e3f4f8ee8bf2f37d16
 tests/stone-check.cjs,tests,4275,f8f7af078e05cfd63a2e2f23433ee2806fd57f74
 tests/story-replay-more.cjs,tests,7052,bb73430b2226ac0eb06bd6f04ede10716cb0e02d
 tests/story-replay.cjs,tests,13008,c41a34e5e8f820a42b8e45ee3fe9367c9a6b4479
 tests/story-start.cjs,tests,6203,59b80bec6afa1ff3787adfcf8f79b3ff3dc186b9
 tests/story.cjs,tests,11554,9532cfbfe74f31c86639f5d366eac9c74c7ad422
 tests/strays-closeup.cjs,tests,2120,c0e489d3595646e3f22ac608b29eb4712abe2005
-tests/stride.cjs,tests,9657,1c680e1dd865094a9812d773cffcb2907b2152a6
 tests/strike-pad.cjs,tests,1341,4b4e79f058ebed2bad818a0ac6efc33449bd6c5b
 tests/supper-controller.cjs,tests,8941,58299a2bce9800f2586d3d8a0130bf67d8cb9111
 tests/supper-skip.cjs,tests,399,844a054f0e216e39ecc49cb2e7759432fa83f241
@@ -2128,6 +2123,7 @@ tools/briefs/update-2026-12-24g.json,tools/briefs,4040,8ff33ab400e4f6effa2d25267
 tools/briefs/update-2026-12-24h.json,tools/briefs,4211,1b8587d57d860c55a04a22a066645d9097b36179
 tools/briefs/update-2026-12-25-arms.json,tools/briefs,2434,573eb68fc7be8963ca09840de4e521e8b6794d22
 tools/briefs/update-2026-12-25-clothes.json,tools/briefs,4794,ab8598e03ab135bdb77e3b6ed3463b5d323d8d18
+tools/briefs/update-2026-12-25-pale-children.json,tools/briefs,1995,79385f45175d2bb9fd1bcebf0af1044b9c4f3f0e
 tools/briefs/update-2026-12-25a.json,tools/briefs,1970,fabbe2af96c3ab0d607fe737b097eee513b1a0df
 tools/build-sfx.py,tools,4773,1c2993284903b9083f29c67bd32c163571a8348f
 tools/catalog-repo.py,tools,5261,90ade2fefbc58b02c347c1a5bbea3247c3112541

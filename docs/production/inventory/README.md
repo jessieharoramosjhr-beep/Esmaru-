@@ -9,9 +9,9 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | Folder | Files | Blob bytes |
 |---|---:|---:|
 | [.github](.github.md) | 1 | 2279 |
-| [docs](docs.md) | 76 | 1072943 |
+| [docs](docs.md) | 75 | 1051892 |
 | [docs/animals](docs--animals.md) | 1 | 29108 |
-| [docs/briefs](docs--briefs.md) | 11 | 76501812 |
+| [docs/briefs](docs--briefs.md) | 11 | 76502628 |
 | [docs/concepts](docs--concepts.md) | 14 | 61070899 |
 | [docs/island](docs--island.md) | 22 | 19240188 |
 | [docs/plans](docs--plans.md) | 12 | 212201 |
@@ -19,7 +19,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [docs/reference](docs--reference.md) | 2 | 3870966 |
 | [docs/research](docs--research.md) | 7 | 76028 |
 | [docs/scripts](docs--scripts.md) | 90 | 9088365 |
-| [game](game.md) | 23 | 28370089 |
+| [game](game.md) | 23 | 28324116 |
 | [game/audio](game--audio.md) | 1 | 680 |
 | [game/audio/amb](game--audio--amb.md) | 16 | 1572491 |
 | [game/audio/fauna](game--audio--fauna.md) | 10 | 141150 |
@@ -39,14 +39,14 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [source](source.md) | 7 | 66653 |
 | [source/characters](source--characters.md) | 28 | 306810519 |
 | [source/flora](source--flora.md) | 1 | 29263660 |
-| [source/main](source--main.md) | 286 | 15611169 |
+| [source/main](source--main.md) | 284 | 15536624 |
 | [source/models](source--models.md) | 1 | 4269908 |
 | [source/soundtrack](source--soundtrack.md) | 4 | 115722 |
-| [tests](tests.md) | 174 | 1678926 |
+| [tests](tests.md) | 172 | 1666886 |
 | [tools](tools.md) | 4 | 72562 |
 | [tools/alvaro](tools--alvaro.md) | 4 | 32805 |
 | [tools/astc](tools--astc.md) | 1 | 4012 |
-| [tools/briefs](tools--briefs.md) | 51 | 256736 |
+| [tools/briefs](tools--briefs.md) | 52 | 258731 |
 | [tools/cheto](tools--cheto.md) | 1 | 10198 |
 | [tools/cloth](tools--cloth.md) | 1 | 16081 |
 | [tools/craft](tools--craft.md) | 1 | 11267 |
@@ -63,4 +63,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/people](tools--people.md) | 20 | 115111 |
 | [tools/scripts](tools--scripts.md) | 18 | 282044 |
 | [validation](validation.md) | 29 | 1534904 |
-| **Total** | **2655** | **1251279931** |
+| **Total** | **2651** | **1251129133** |

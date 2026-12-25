@@ -4,6 +4,12 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Castilian men and the children of the Pale, 25 Dec: STORY NOTE, NOT BUILT
+
+- Jessie, 25 Dec: the Castilian men are more likely to have Pale children, because they are obsessed with women who look like the island's women but white. Written down in `docs/PALE-CHILDREN.md`
+  (what it means, lines not crossed, what it touches in `011`, `044`, `045`, proposals waiting for Jessie). The Game Bible opens with it.
+- **Next, only once Jessie answers the proposals:** period sources, then the higher chance for Castilian men (`BOND72.conceive`, `kg9LureOdds`) and the lines.
+
 ## The Keilan's clothes, real hide and rush cut to each body, 25 Dec: BUILT
 
 - Jessie, 24 Dec: "Just work on all of the clothes for the her people in general"; "it looks like it's floating closely around their bodies instead of interacting with the skin the way real fabric would".
