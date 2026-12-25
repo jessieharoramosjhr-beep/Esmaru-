@@ -112,6 +112,10 @@ ledge with PK119's own mantle. Rock that leans back up to about 53° still count
 slope that steep is too steep to walk and, before this, was too flat to take hold of. The hint and the button ask the same
 question (`CLIFF16.can`), so it is never offered where it will not hold. It is on for this scene only. It could be switched on for the whole island by setting
 `CLIFF16.on`; that is Jessie's call.
+In first person the lens sits where her drawn eyes are: her knees are drawn up, so she hangs .22 m lower than she stands (`EYE`). The palms lie on the
+rock: the forearms turn 1.75 (`roll` in `HANDMOTION16.table.climb16`) and the upper arms .5 in the shoulder (`turn`), so the elbows stand out to the side and
+the arms come in slanted from the lower corners. The fingers are spread and hooked, the thumb stands out, the hand is bent back (shape `reach` in `055v`, after
+photographs Jessie took of their own arms reaching). One hand or the other is always in the picture [G, measured on the drawn body, 24 Dec].
 
 ## Research
 

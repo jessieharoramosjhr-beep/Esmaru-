@@ -17,7 +17,7 @@
 | [docs/CAVES.md](../../CAVES.md) | 6704 |
 | [docs/CINEMATIC-EMOTION.md](../../CINEMATIC-EMOTION.md) | 27524 |
 | [docs/CLIFFS.md](../../CLIFFS.md) | 4164 |
-| [docs/CLOTHING.md](../../CLOTHING.md) | 16858 |
+| [docs/CLOTHING.md](../../CLOTHING.md) | 18235 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
 | [docs/CONTROLLER.md](../../CONTROLLER.md) | 11640 |
 | [docs/COOKING.md](../../COOKING.md) | 9348 |
@@ -28,8 +28,8 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 17170 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 122136 |
-| [docs/HANDS.md](../../HANDS.md) | 4701 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 123096 |
+| [docs/HANDS.md](../../HANDS.md) | 5195 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34232 |
@@ -37,8 +37,8 @@
 | [docs/KEILAN-CHECKER.md](../../KEILAN-CHECKER.md) | 7750 |
 | [docs/KEILAN-DICTIONARY.md](../../KEILAN-DICTIONARY.md) | 22044 |
 | [docs/KILL-MEMORY.md](../../KILL-MEMORY.md) | 9614 |
-| [docs/LANDING-CRAWL.md](../../LANDING-CRAWL.md) | 32661 |
-| [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 9813 |
+| [docs/LANDING-CRAWL.md](../../LANDING-CRAWL.md) | 33271 |
+| [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 11580 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
 | [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 25674 |
 | [docs/LISUNA-FIRST-NIGHT.md](../../LISUNA-FIRST-NIGHT.md) | 11886 |

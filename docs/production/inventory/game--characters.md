@@ -105,7 +105,7 @@
 | [game/characters/lisuna/hair.bin](../../../game/characters/lisuna/hair.bin) | 225568 |
 | [game/characters/lisuna/hair.idx](../../../game/characters/lisuna/hair.idx) | 54276 |
 | [game/characters/lisuna/lead.bin](../../../game/characters/lisuna/lead.bin) | 2456956 |
-| [game/characters/lisuna/lead.json](../../../game/characters/lisuna/lead.json) | 2496 |
+| [game/characters/lisuna/lead.json](../../../game/characters/lisuna/lead.json) | 2493 |
 | [game/characters/lisuna/model.json](../../../game/characters/lisuna/model.json) | 2334 |
 | [game/characters/lisuna/skin-1k.jpg](../../../game/characters/lisuna/skin-1k.jpg) | 103444 |
 | [game/characters/lisuna/skin-n-1k.jpg](../../../game/characters/lisuna/skin-n-1k.jpg) | 148096 |

@@ -218,8 +218,11 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   (a finer search if the first finds none; the old rule only as the last resort). Checked with `ISLAND_SEED=847347741 node tests/first-encounter.cjs`.
 - **Fixed, 24 Dec, near midnight:** by moonlight Lisuna's brown skin came out grey-pink, or blue in the ravine. The game's night colour step takes a third of the colour out of
   dark things and tints the rest blue. `lsOut()` and `lsSkin()` in `055zzz7a` now give brown skin more of its own colour by night, less by a fire. The Pale (Aulinai) keep theirs.
-- Known: while she climbs in first person her hands are out of view (`qa/landing-ways/climb-1-hands.png`). A lower lens (.22 m) and palms turned to the rock bring them in, but then the
-  forearm wrings at the elbow and the arms look wrong (Jessie, 24 Dec: "disgusting"). Being fixed: the turn has to be spread along the forearm. Drops thrown up swimming are too white at night.
+- **Fixed, 25 Dec, just past midnight: her arms, and the climb.** Jessie on the first pictures of the climb: "The arms looks disgusting". Three causes, all fixed:
+  the elbow's hinge sat 4.5 cm in front of the middle of her arm (`origins` 4, 6, 18, 20 in `characters/lisuna/lead.json`, `ELBOW_Z` in `tools/leads/export.py`; nobody else's is off by
+  more than 1.1 cm); a forearm that turned over was squeezed to half its width (`055zzz7a`, the vertex shader, for everyone with a new body); and the whole turn was asked of the
+  forearm (now the upper arm turns too: `turn` beside `roll` in `HANDMOTION16.table`). In first person the lens sits at her drawn eyes (`EYE` in `055zzzzz4`), so both hands show on the rock.
+- Known: drops thrown up swimming are too white at night.
 
 ## The Hungry Men: the mechanics, 24 Dec: BUILT. The mission: NOT BUILT
 
