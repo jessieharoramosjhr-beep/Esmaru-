@@ -1,0 +1,90 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   ONLY WORDS ON THE PICTURE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Only words on the picture: no bars, no boxes",
+   "sections": [
+    [
+     "What Jessie asked for",
+     "Jessie, 24 December 2026: “Can you remove this part of the ui from all parts of the game, I feel like it takes away from the cinematic, realism feeling, I would prefer for the option to be shown on the bottom right corner.” Then: “I want for the mission failed to be in shown in the middle of the screen.” And: “But only text not a whole ui box.”"
+    ],
+    [
+     "The rule",
+     "In a scene there is the picture and there are words. No bar, no panel, no border, no filled button. Words are legible by their own shadow and by a soft fall of light into the corner, with no edge to see."
+    ],
+    [
+     "Where things stand",
+     "Options: the bottom right corner, one under the other. What is said or happens: low on the left; low in the middle when there is nothing to choose. “Mission failed”: the middle of the screen, large, with what happened under it."
+    ],
+    [
+     "The type",
+     "One serif face, off-white. The name of the speaker small, spaced and gold. The option you are on is bright and carries its button; the others are dim."
+    ],
+    [
+     "Where to look",
+     "Pictures: qa/only-words/."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Choices in the bottom right corner",
+   "sections": [
+    [
+     "What changed",
+     "The dark bar with boxed options is gone from every scene. The options are plain text in the bottom right corner. “Mission failed” stands in the middle of the screen, after her face has had its time."
+    ],
+    [
+     "On the controller",
+     "D-pad or left stick, up and down, moves through the options; A picks the lit one. In Mateo's talks the buttons written beside the answers (Y, X, RB, A) still pick at once, B goes back and View leaves."
+    ],
+    [
+     "On keyboard and touch",
+     "The lit option says Enter when the keyboard was used last. On a touch screen every option is bright and is tapped."
+    ],
+    [
+     "In the world",
+     "What you can do with a person or a thing, and short panels such as the canoe's, are plain text in the same corner. “Questions…” in a talk is a list of the talk."
+    ],
+    [
+     "What stays",
+     "Menus: pause, journal, bag, trade and replay keep their frames. They are menus, not scenes."
+    ],
+    [
+     "A line that tells you what to do",
+     "“Hold”, “Right stick · Listen” and the like stay, small, under the options. Only the line that named the buttons is gone."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "WORDS16: scenes without a box",
+   "sections": [
+    [
+     "The module",
+     "055zzzzzu-only-words.js (HH.words16). One style sheet over the cards that were there, and a watcher that marks a page as failed, as having nothing to choose, or as plain."
+    ],
+    [
+     "For new scenes",
+     "Use scene(...), playStoryScene69 or say as before. Do not add a panel, bar or box behind words or choices."
+    ],
+    [
+     "Panels",
+     "panel70 with under 330 letters, one to seven buttons and no fields, lists or pictures gets the class ask16 and is plain text in the corner. Anything longer keeps its page."
+    ],
+    [
+     "Also fixed",
+     "CLEAR16 (055zzzzzv): nobody stands inside the drawn roots of a dragon tree any more. Fray Tomás did, in Mateo's opening."
+    ],
+    [
+     "The button's name",
+     "The lit option is named A, not bn(0): in Lisuna's act slot 0 is the kick on X, but a page reads the A under the thumb."
+    ],
+    [
+     "Tests",
+     "tests/only-words.cjs (her real failed page, played on the pad) and tests/only-words-mateo.cjs (a talk, his failed page, a talk indoors, the choice on the way in). They measure where the words stand and that nothing behind them is filled or framed."
+    ]
+   ]
+  }
+ }
+}

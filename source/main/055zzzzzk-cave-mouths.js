@@ -84,9 +84,7 @@ HH.mouths16 = (() => {
           for (let n = 0; n < 2; n++) { let px = x + (h3(i, n, 1) - .5) * .9 * (1 - Math.abs(X)), py = y + (h3(i, n, 2) - .5) * .9 * (1 - Math.abs(Y)), pz = z + (h3(i, n, 3) - .5) * .9 * (1 - Math.abs(Z)), ok = false; for (let e = 0; e < 14; e++) { const g = surfaceY(px, pz), w = HH.crags16 ? HH.crags16.seatAt(px, pz, g) : g; if (w === w && py < w) { ok = w - py < 1.2; break; } px -= X * s * .12; py -= Math.max(.05, Y * s * .12); pz -= Z * s * .12; } if (ok) (L = L || []).push(px, py - .08, pz, h3(i, n, 4) * 6.28, .10 + .13 * h3(i, n, 5), T); } } }
       if (drop && !K) { K = []; for (let t = 0; t < q; t++) K.push(I[t]); } if (!drop && K) for (let t = 0; t < 6; t++) K.push(I[q + t]); }
     if (K) r.I = K; c.ore16 = L; }
-  /* a tuft over a mouth stands on this rock, or it is not there */
-  { const old = gcValid82; gcValid82 = function (it) { old.apply(this, arguments); if (!it.ok || !M.on || !mask) return; const m = M.list[mask[it.cx + it.cz * SX] - 1]; if (!m) return; if (!m.by) build(m); const y0 = it.y16 === undefined ? (it.y16 = it.y) : it.y16, y = m.seat(it.x, y0, it.z); if (y === y) it.y = y - .04; else it.ok = false; }; }
-  if (typeof l116EdgeBuild === 'function') { const old = l116EdgeBuild; l116EdgeBuild = function () { const r = old.apply(this, arguments); if (M.on && mask) for (const c of EDGE116.cells.values()) for (let i = c.it.length - 1; i >= 0; i--) { const it = c.it[i], m = M.list[mask[Math.floor(it[1]) + Math.floor(it[3]) * SX] - 1]; if (!m) continue; if (!m.by) build(m); const y = m.seat(it[1], it[2], it[3]); if (y === y) it[2] = y - .04; else { c.it.splice(i, 1); M.tufts = (M.tufts || 0) + 1; } } return r; }; }
+  /* a tuft over a mouth is seated on this rock as it is drawn: 055zzzzzs */
   /* ---------- what has come off the lip ---------- */
   /* each boulder lies on the rock you see, where that is nearly level, a third of it sunk in; where it would hang or stand on a wall there is none */
   function rubble(m) {

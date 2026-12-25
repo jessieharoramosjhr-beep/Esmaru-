@@ -1,0 +1,46 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   EVERY HAIRSTYLE, ON LISUNA",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Every hairstyle, on Lisuna",
+   "sections": [
+    [
+     "Jessie's words",
+     "\"Save any hairstyle, like, even if I don't end up using it, save it, because what if I wanna reuse it?\" Every style made for her people is kept, and ten are now grown on Lisuna's own head in her own dark brown.",
+     "qa/people-look/lisuna-hairstyles.jpg"
+    ],
+    [
+     "The ten",
+     "One slick braid, two braids, pinned braid, wound knot, plaits at the temples, tied back, loose and straight, close curls, short curls, cropped. They move, get wet and take the light as her own hair does."
+    ],
+    [
+     "Hair tells the story",
+     "Keepers wear braids, walkers tie theirs back, hair cut short is mourning or a punishment. Her long loose hair stays hers in the story until a scene changes it."
+    ],
+    [
+     "Try them on",
+     "charlab.html?lisuna opens the character lab with a button for each."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Hairstyles on Lisuna",
+   "sections": [
+    [
+     "In code",
+     "HAIRSET16 (055zzz7e-hair-set.js): wear('two-braids'), wear(null) for her own, dress(who, style) for anyone who has a <name>-<style> file. Saved as hairset16, optional, so old saves load."
+    ],
+    [
+     "Files",
+     "tools/hair/lisuna_styles.py grows them; game/characters/hair/lisuna-<style>. One head of hair is in memory at a time."
+    ],
+    [
+     "Test",
+     "tests/hair-set.cjs."
+    ]
+   ]
+  }
+ }
+}

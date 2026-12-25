@@ -147,11 +147,14 @@ def wrists(z, pic):
     return wr, ring, O
 
 
+ELBOW_Z = .046   # the elbow turns in the middle of the arm. The supplied rig has it at 0, 4.5 cm in front, on the skin of the crook: every bent arm pushed out a pad behind it (24 Dec 2026)
+
+
 def main(work, pics):
     z = dict(np.load(work, allow_pickle=True)); old = json.load(open(OUT + 'model.json')); J = SA.joints(); O = [list(map(float, o)) for o in old['origins']]; D = dict(old['dims'])
     V, I, nh, sc = skin_block(z, None, np.load(pics + '/shade.npy') if os.path.exists(pics + '/shade.npy') else None); E, EI = eye_block(z); H, HI, hs, nl, count = hair_block(z, np.load(pics + '/brows.npz')); wr, ring, W = wrists(z, pics + '/body.png')
     for s in (0, 1):
-        g = [-1, 1][s]; a, e, h = (3, 4, 19) if s == 0 else (5, 6, 21); O[a] = [g * J['shoulder'][0], J['shoulder'][1], -J['shoulder'][2]]; O[e] = [g * J['elbow'][0], J['elbow'][1], -J['elbow'][2]]; O[h] = [float(v) for v in W[s]]; O[h - 1] = [O[e][k] + (O[h][k] - O[e][k]) * .52 for k in range(3)]
+        g = [-1, 1][s]; a, e, h = (3, 4, 19) if s == 0 else (5, 6, 21); O[a] = [g * J['shoulder'][0], J['shoulder'][1], -J['shoulder'][2]]; O[e] = [g * J['elbow'][0], J['elbow'][1], ELBOW_Z]; O[h] = [float(v) for v in W[s]]; O[h - 1] = [O[e][k] + (O[h][k] - O[e][k]) * .52 for k in range(3)]
     d3 = lambda a, b: float(np.linalg.norm(np.subtract(O[a], O[b]))); D.update(ua=d3(3, 4), fa=d3(4, 19), shX=abs(O[3][0]), faR=.0428)
     blocks, at = {}, 0; data = b''
     for nm, a in (('skin', V), ('skinI', I.astype('<u2')), ('eye', E), ('eyeI', EI.astype('<u2')), ('hair', H), ('hairI', HI.astype('<u2'))): b = a.tobytes(); b += b'\0' * (-len(b) % 4); blocks[nm] = [at, len(b)]; data += b; at += len(b)

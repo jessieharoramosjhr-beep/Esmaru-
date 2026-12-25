@@ -30,7 +30,8 @@ const FALLEN16 = { on: true, solved: 0, turned: 0, cut: 0, M: new Map() };
   const yc = u => u < 3.2 ? .28 - .04 * u / 3.2 : .24 - .06 * Math.min(1, (u - 3.2) / 2.3);
   const rr = u => u < 3.2 ? .34 - .14 * u / 3.2 : .2 - .12 * Math.min(1, (u - 3.2) / 2.3);
   const ground = (x, z) => {
-    let g = null; try { g = surfY(x, z); } catch (_) {}
+    let g = HH.rooted16 ? HH.rooted16.at(x, z) : NaN; if (g === g) return g;   /* the ground as it is drawn (055zzzzzs) */
+    g = null; try { g = surfY(x, z); } catch (_) {}
     if (g == null || !(g === g)) { const X = Math.max(0, Math.min(SX - 1, Math.floor(x))), Z = Math.max(0, Math.min(SZ - 1, Math.floor(z))); g = terrainHeights[X + Z * SX] + 1; }
     return g;
   };

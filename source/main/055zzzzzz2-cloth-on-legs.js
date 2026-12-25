@@ -1,5 +1,5 @@
-/* ===================== [CLOTH ON LEGS v1.0] cloth16 · skirts, wraps and tunics rest on the legs under them =====================
-   Jessie, 23 Dec 2026: "really level up the walking and the running". With whole strides (055zzzzza) a leg came straight
+/* ===================== [CLOTH ON LEGS v1.0] legcloth16 · skirts, wraps and tunics rest on the legs under them =====================
+   Jessie, 23 Dec 2026: "really level up the walking and the running". With whole strides (055zzzzzz1) a leg came straight
    through the front of a long dress, and short wraps already had holes where the thigh went through them.
 
    What it does, all in the people's vertex shader, so it costs no work per person per frame on the processor:
@@ -12,8 +12,9 @@
      with its thigh, 023) stays for people lying down and for riders.
    - The radius of each person's own legs is read once from their mesh when it is built. Long skirts get enough rows to bend.
 
+   Not to be mixed up with CLOTH16 (055zzz7c), which draws what the Keilan wear; this is for the ordinary people's skirts and tunics.
    Research and limits: docs/MOVEMENT.md, "Cloth on the legs". Falls back to the old cloth if the shader cannot be patched. */
-HH.cloth16 = (() => {
+HH.legcloth16 = (() => {
   'use strict';
   const { abs, max, min, floor, hypot, ceil } = Math;
   const API = { ver: '1.0', on: true, patched: 0, err: null };
@@ -50,7 +51,7 @@ vec2 legHold(vec2 best,vec3 q,float wy,vec3 H,vec3 K,vec3 A,vec2 f,float sc,floa
   }
   { const old = mkProg; mkProg = function (vs, fs) {
       const v = patch(vs); if (!v) return old.apply(this, arguments);
-      try { const pr = old.call(this, v, fs); API.patched++; return pr; } catch (err) { API.err = String(err && err.message || err).slice(0, 400); console.warn('cloth16', API.err); return old.apply(this, arguments); } }; }
+      try { const pr = old.call(this, v, fs); API.patched++; return pr; } catch (err) { API.err = String(err && err.message || err).slice(0, 400); console.warn('legcloth16', API.err); return old.apply(this, arguments); } }; }
 
   /* long pieces of hanging cloth get a row about every 8 cm, so they can bend over a knee */
   { const old = hQuad, P = [0, 0, 0, 0], N = [0, 0, 0, 0], C = [0, 0, 0, 0], mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
@@ -73,7 +74,7 @@ vec2 legHold(vec2 best,vec3 q,float wy,vec3 H,vec3 K,vec3 A,vec2 f,float sc,floa
       const K = D.H / 1.75, d = [.088, .066, .068, .05, .1]; for (let i = 0; i < 5; i++) R[i] = min(.17 * K, max(R[i], d[i] * K * .8)); D.legR16 = R;
     } catch (err) { API.err = String(err); }
     return r;
-  }, { id: 'buildHuman@cloth16', owner: 'claude1', order: 33000, stage: 'buildHuman#59', direct: null });
+  }, { id: 'buildHuman@legcloth16', owner: 'claude1', order: 33000, stage: 'buildHuman#59', direct: null });
 
   let D16 = null, ride = 0;
   { const old = poseBones; poseBones = function (base, D, dn, anim, mvf, t, o) { D16 = D; ride = o && o.ride ? 1 : 0; return old.apply(this, arguments); }; }
@@ -84,7 +85,7 @@ vec2 legHold(vec2 best,vec3 q,float wy,vec3 H,vec3 K,vec3 A,vec2 f,float sc,floa
         const K = D.H / 1.75, R = D.legR16; if (R) gl.uniform4f(u.uLegR, R[0], R[1], R[2], R[3]); else gl.uniform4f(u.uLegR, .088 * K, .066 * K, .068 * K, .05 * K);
         gl.uniform4f(u.uLegH, max(.05, D.hipH || .19 * K), max(.05, (D.waD || .13 * K) * 1.1), 0, R ? R[4] : .1 * K); } catch (err) { API.err = String(err); }
       return r; }; }
-  try { if (QA102) window.CLOTH16 = API; } catch (_) {}
+  try { if (QA102) window.LEGCLOTH16 = API; } catch (_) {}
   return API;
 })();
 /* ===================== [CLOTH ON LEGS v1.0] END ===================== */

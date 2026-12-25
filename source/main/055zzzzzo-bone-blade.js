@@ -1,12 +1,12 @@
 /* =====================================================================================================================
-   055zzzzz8 BONE16 (HH.bone16): Lisuna's carved bone knife.
+   055zzzzzo BONE16 (HH.bone16): Lisuna's carved bone knife.
 
    What: her own knife, carved from bone, hers from the start of her act — not crafted, not traded for. It is a real
    blade: it cuts, it skins, it butchers, and it takes flesh off a dead Pale One (COOK16's `cutPale`, 055zzm), which
    until now wanted a steel dagger, an axe or a sword and so refused the only blade an islander has.
 
    Why: Jessie, 24 Dec 2026: she "should have one of the stick things as a weapon as well as her carved bone knife".
-   The pole is 055zzzzz7; this is the blade. Giving it the existing `dagger` tool type is deliberate: every place in the
+   The pole is 055zzzzzn; this is the blade. Giving it the existing `dagger` tool type is deliberate: every place in the
    game that already asks "is this a blade?" — butchery, skinning, cutting Pale flesh, the law on a drawn weapon —
    answers yes without a second system being written beside it.
 
@@ -18,7 +18,7 @@
 
    Hooks: 008's dagger class and WC, 055zzm's cutPale, 054e's skinning. No new combat, no new butchery.
    Frame rules: nothing runs per frame. Save: nothing of its own; the item lives in the inventory like any other.
-   Test: tests/pole.cjs checks that the bone knife cuts a Pale One.
+   Test: tests/pole-and-flesh.cjs checks that the bone knife cuts a Pale One.
    ===================================================================================================================== */
 const BONE16 = (() => {
   const ST = { given: 0, cuts: 0, err: '' };

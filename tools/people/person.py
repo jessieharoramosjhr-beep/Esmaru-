@@ -64,7 +64,7 @@ class Body:
         s.P = np.concatenate([P, bP]); s.I = np.concatenate([hI, bI]); s.part = np.r_[part, np.ones(len(bP))]; s.UV = np.concatenate([t['hUV'], t['buv']]); s.F = np.concatenate([F, np.zeros((len(bP), 6, 3))])
         bW = np.concatenate([BA @ t['bW'], np.pad(t['nW'], ((0, 0), (0, 30)))])[t['pi']]; s.W = np.concatenate([np.pad(t['hW'], ((0, 0), (0, 30))), bW])
         # the seam between neck and body: both sides share place and weights
-        f, inv = weld(s.P, 2e-5); s.P = s.P[f][inv]; s.W = s.W[f][inv]; s.neck_blend(); s.collar(); s.soften(); s.wrists(); s.N = smooth_normals(s.P, s.I)
+        f, inv = weld(s.P, 2e-5); s.P = s.P[f][inv]; s.W = s.W[f][inv]; s.neck_blend(); s.collar(); s.soften(); s.unfold() if getattr(faces.CAST.get(who), 'UNFOLD', False) else None; s.wrists(); s.N = smooth_normals(s.P, s.I)
         s.extras()
 
     def skull(s):
@@ -113,6 +113,18 @@ class Body:
         # the line from neck to shoulder is one long hollow curve in life, not a corner: the hollow is filled, nothing is taken away, and the pit of the throat is left alone
         w = (1 - smoothstep(.040, .090, d)) * smoothstep(.016, .042, np.abs(P[:, 0])) * (1 - smoothstep(.125, .150, np.abs(P[:, 0]))); Q = m.run(P, w, 60, .6); n = smooth_normals(P, T); up = np.clip(((Q - P) * n).sum(1), 0, .014); up = m.run(up[:, None], np.ones(len(f)), 4, .5)[:, 0]; P = P + n * up[:, None]; print('neck to shoulder filled by at most', (up.max() * 1000).round(1), 'mm')
         s.P = P[inv]
+
+    def unfold(s):
+        """under the jaw a few small triangles of the two meshes lie folded over each other (a dark slit in the side of the throat): the skin round
+        each fold is drawn even between what lies about it, which lays it flat. Only the neck; nothing else moves"""
+        f, inv = weld(s.P); T = inv[s.I]; T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2])]; t = s.t; q = np.zeros(len(s.P)); q[:s.nh] = (1 - smoothstep(.004, .030, lev(t['hP'], YH))) * (np.round(t['hpart']) == 0); q[s.nh:][t['pi'] >= t['nb']] = 1.
+        w = np.zeros(len(f)); np.maximum.at(w, inv, q); P = s.P[f]; neck = w > .2; m = Smoother(len(f), T); hit = np.zeros(len(f), bool)
+        for _ in range(3):
+            n = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-15; vn = np.zeros_like(P)
+            E = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); o = np.tile(np.arange(len(T)), 3); E.sort(1); k = np.lexsort(E.T); same = (E[k[1:]] == E[k[:-1]]).all(1); a, b = o[k[1:]][same], o[k[:-1]][same]; bad = (n[a] * n[b]).sum(1) < .75; v = np.unique(np.concatenate([T[a[bad]], T[b[bad]]])) if bad.any() else np.zeros(0, int); v = v[neck[v]]
+            if not len(v): break
+            hit[v] = 1; d = np.sqrt(((P[:, None] - P[hit][None]) ** 2).sum(-1)).min(1); P = m.run(P, (1 - smoothstep(.003, .011, d)) * neck, 300, .8)
+        print('folds laid flat at', int(hit.sum()), 'points'); s.P = P[inv]
 
     def extras(s):
         """lashes are placed later, hair by hair; teeth and tongue go with the jaws they stand in"""

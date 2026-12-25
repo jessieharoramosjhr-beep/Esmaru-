@@ -435,7 +435,7 @@ function mhbBuild(M,D,dn,age,out,skin,kid){const S=mhbShape(dn,age);if(!S)return
     if(g===6){const side=W[i*3]<0?-1:1;const palm=WN[i*3]*side<-.2;if(palm)c=mix3(c,[Math.min(1,sk[0]*1.06),sk[1]*1.02,sk[2]*.97],.3);else if(t>1.12&&t<1.2)c=mix3(c,[sk[0]*1.02,sk[1]*.92,sk[2]*.9],.18)}
     if(g===9&&WN[i*3+1]<-.5)c=mix3(c,[Math.min(1,sk[0]*1.1),sk[1]*1.06,sk[2]],.45);if((g===5&&t<.06)||(g===8&&t<.06&&WN[i*3+2]<-.3))c=mix3(c,[sk[0]*1.02,sk[1]*.9,sk[2]*.88],.25);if(dn.cann)c=mbPaint(dn,c,i,P,J,g,t);col[i]=c}
   /* garments */const GA=mbGarments(dn,out,kid);HMB._gp_top=HMB._gp_bot=null;const FV=GA.map(()=>new Float32Array(n));const cov=new Float32Array(n).fill(-9);
-  for(let i=0;i<n;i++){const g=MB.gc[i],t=lt(i),y=P[i*3+1];GA.forEach((q,k)=>{const v=q.f(g,t,y,J,i);FV[k][i]=v;if(v>cov[i])cov[i]=v})}
+  for(let i=0;i<n;i++){const g=MB.gc[i],t=lt(i),y=P[i*3+1];GA.forEach((q,k)=>{const v=q.f(g,t,y,J,i);FV[k][i]=v;if(v>cov[i]&&!q.over16)cov[i]=v})}
   /* v105 claudeB: skin well inside a shirt, tunic or dress is never drawn, so it is smoothed before the cloth is lifted off it:
      nipples, navel and ribs no longer print through the cloth. Edges (neck, cuffs, hems) keep the real body. */
   {const kt=GA.findIndex(q=>q.k==='top'||q.k==='island-hide');if(kt>=0){const F=FV[kt];const deep=new Uint8Array(n);let c=0;for(let i=0;i<n;i++){const g=MB.gc[i];if((g===0||g===1)&&F[i]>.05){deep[i]=1;c++}}
@@ -478,7 +478,7 @@ function mhbBuild(M,D,dn,age,out,skin,kid){const S=mhbShape(dn,age);if(!S)return
       if(f[0]>0&&f[1]>0&&f[2]>0){vs.forEach(emit);continue}
       /* clip the triangle at the hem line */const poly=[];for(let j=0;j<3;j++){const A=vs[j],B=vs[(j+1)%3],fa=f[j],fb=f[(j+1)%3];if(fa>0)poly.push(A);if((fa>0)!==(fb>0))poly.push(lerp(A,B,fa,fb))}
       for(let j=1;j+1<poly.length;j++){emit(poly[0]);emit(poly[j]);emit(poly[j+1])}}
-    HMB.mats.push([s0,M.v.length/10,q.k==='shoe'?3:15]);if(q.k==='top')HMB.topR=[s0,M.v.length/10]});
+    HMB.mats.push([s0,M.v.length/10,(q.k==='shoe'?3:15)+(q.over16?.25:0)]);if(q.k==='top')HMB.topR=[s0,M.v.length/10]});
   /* buttons down the front of open tops, a belt at the waist */
   const front=(y0)=>{let best=-1,bz=1e9;for(let i=0;i<n;i++){if(MB.gc[i]!==0)continue;if(Math.abs(P[i*3])>.06||Math.abs(P[i*3+1]-y0)>.12)continue;const z=W[i*3+2];if(z<bz){bz=z;best=i}}return best};
   const bs=M.v.length/10;const tq=GA.find(q=>q.k==='top');

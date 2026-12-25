@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One mission in, one voice-over package out: the Word script, README.md, dialogue.md and elevenlabs.md.
+"""One mission in, one voice-over package out: the Word script, the ElevenLabs lines laid out for a phone, README.md, dialogue.md and elevenlabs.md.
 
 Jessie, 23 Dec 2026: "get the scripts formatted for the other missions that don't have scripts yet ... don't put it all in
 one document, separate it so that I can do the voiceovers on separate occasions."
@@ -14,7 +14,7 @@ sys.dont_write_bytecode = True
 import docx
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Emu, Pt
+from docx.shared import Emu, Pt, RGBColor
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from say import say
@@ -29,13 +29,15 @@ class Mission:
     def __init__(self):
         self.body, self.lines, self.voices, self.keilan_notes, self.new_words, self.sec = [], {}, {}, [], [], 0
 
-    def line(self, id, who, keilan, english, tag, how, literal='', note='', under='Free', lang='Keilan', folder=None, optional=False, recorded=False, cue='', joined=False):
+    def line(self, id, who, keilan, english, tag, how, literal='', note='', under='Free', lang='Keilan', folder=None, optional=False, recorded=False, cue='', joined=False, say=''):
         self.lines[id] = dict(id=id, who=who, keilan=keilan, english=english, tag=tag, how=how, literal=literal, note=note or tag, under=under,
-                              lang=lang, folder=folder or {'ralena': 'ralena-ptsd'}.get(who.lower(), who.lower()), optional=optional, recorded=recorded, cue=cue, joined=joined)
+                              lang=lang, folder=folder or {'ralena': 'ralena-ptsd'}.get(who.lower(), who.lower()), optional=optional, recorded=recorded, cue=cue, joined=joined,
+                              say=say or tag)
 
     def L(self, rows, **common):
         """Lines in short form, one per row: id | who | Keilan | English | tag | how to say it | word for word | note | flags.
-        The note is what the script shows beside the name. Flags: optional, recorded, joined (the game puts this sentence together from pieces), lang=..., under=..., folder=... (separated by ;)."""
+        The note is what the script shows beside the name. Flags: optional, recorded, joined (the game puts this sentence together from pieces), lang=..., under=..., folder=...,
+        say=... (separated by ;). say is the bracketed tag that goes in the paste text, when the scene direction in `tag` is not something a voice can act."""
         for row in rows.strip().splitlines():
             if not row.strip(): continue
             c = [x.strip() for x in row.split('|')] + [''] * 9
@@ -58,16 +60,51 @@ class Mission:
             self.add('say', i)
 
 
+# An audio tag has to describe something you can HEAR. ElevenLabs' v3 prompting guide has an "enhance" prompt whose rule
+# is that a tag must describe something auditory, and it rules out things like [standing] or [music] (found by search,
+# 24 Dec 2026; elevenlabs.io could not be opened from here). A tag that names what a person is doing or where they are
+# gets read as words or ignored, and that staging belongs in the screenplay instead. These are the words that gave the
+# game away in the first pass.
+NOT_HEARD = re.compile(r'\b(walk\w*|look\w*|turn\w*|stand\w*|sit\w*|reach\w*|sniff\w*|cutting|working|hands?|arms?|shoulder|behind|'
+                       r'chamber|distance|daylight|path|mission|scene|man|woman|girl|salesman|italian|time)\b')
+
+
+def spoken_tag(l):
+    """The bracketed direction that goes in front of the paste text, and nothing a voice cannot act."""
+    return ' '.join(l['say'].split())
+
+
+def check_tags(M):
+    """Warn about a paste tag that is long or that describes something nobody can hear."""
+    bad = []
+    for l in M.lines.values():
+        if l['recorded']: continue
+        t = spoken_tag(l)
+        why = []
+        if len(t.split()) > 6: why.append('%d words' % len(t.split()))
+        m = NOT_HEARD.search(t.lower())
+        if m: why.append('"%s" is not a sound' % m.group(0))
+        if why: bad.append('  %-22s [%s] - %s' % (l['id'], t, ', '.join(why)))
+    if bad: print('audio tags to tighten (say=... in the mission file):\n' + '\n'.join(bad))
+    return len(bad)
+
+
 def paste(l):
     # In a Castilian line, {braces} mark a Keilan word: it is spelled by sound too.
     words = say(l['keilan']) if l['lang'] == 'Keilan' else re.sub(r'\{(.+?)\}', lambda m: say(m[1]), l['keilan'])
-    return f"[{l['tag']}] {words}".strip()
+    return f"[{spoken_tag(l)}] {words}".strip()
 
 
 def sounded(l):
     """A Castilian line spelled by sound, or '' (tools/scripts/castilian_sound.py; Jessie, 23 Dec)."""
     if l['lang'] != 'Castilian' or not l['keilan']: return ''
-    return f"[{l['tag']}] " + castilian.sound(re.sub(r'\{(.+?)\}', lambda m: '{' + say(m[1]) + '}', l['keilan']))
+    return f"[{spoken_tag(l)}] " + castilian.sound(re.sub(r'\{(.+?)\}', lambda m: '{' + say(m[1]) + '}', l['keilan']))
+
+
+def plain(t):
+    """Mission notes are written with markdown marks and pointers into docs/. A Word page shows those as litter."""
+    t = re.sub(r'\s*\((?:docs/|see docs/)[^)]*\)', '', t.replace('`', ''))
+    return re.sub(r'\*+([^\s*](?:[^*]*[^\s*])?)\*+', r'\1', t)
 
 
 def table(D, T0, widths, rows):
@@ -91,7 +128,7 @@ def table(D, T0, widths, rows):
             r0 = rs[0]
             for x in list(r0):
                 if x.tag != qn('w:rPr'): r0.remove(x)
-            for j, part in enumerate(text.split('\n')):
+            for j, part in enumerate(plain(text).split('\n')):
                 r = r0 if j == 0 else copy.deepcopy(r0)
                 if j:
                     for x in list(r):
@@ -141,7 +178,7 @@ def word_file(M, path, shots):
     parts = [0]
 
     def P(kind, text):
-        text = text.replace('`', '')
+        text = plain(text)
         p = D.add_paragraph(style=STYLE[kind])
         if kind in ('kick', 'h', 'h2'): p.paragraph_format.keep_with_next = True
         a, sep, c = text.partition('||')
@@ -198,7 +235,95 @@ def word_file(M, path, shots):
     D.save(path)
 
 
-def markdown(M, out, doc):
+PHONE = [
+    'Copy. ||Tap a box three times, fast. That selects the whole box and nothing else. Then tap Copy.',
+    'Paste. ||Use Eleven v3. The words in square brackets tell the voice how to say it. They are not spoken, so leave them in.',
+    'Save. ||Save it as a 44.1 kHz mono MP3 under the name above the box. Three taps on the name copies that too.']
+
+
+def phone_file(M, path):
+    """The lines again, laid out to be copied off a phone: one screen wide, and every text to paste is a paragraph of its own.
+
+    Jessie, 24 Dec 2026: "make sure it's easy to copy and paste from my iPhone 13, directly from doc, also that any Castilian is
+    also sounded out phonetically". The tables in the main script are too fiddly for a thumb: a triple-tap on an iPhone selects
+    one paragraph (Apple, iPhone User Guide, "Select, cut, copy, and paste text"), so a paragraph is the unit here. The page is
+    390 points wide because that is the iPhone 13's screen, so nothing is shrunk to fit."""
+    D = docx.Document(); s = D.sections[0]
+    s.page_width, s.page_height = Pt(390), Pt(844)
+    s.left_margin = s.right_margin = Pt(20); s.top_margin = Pt(26); s.bottom_margin = Pt(30); s.header_distance = s.footer_distance = Pt(12)
+    N = D.styles['Normal']; N.font.name = 'Arial'; N.font.size = Pt(15); N.paragraph_format.space_after = Pt(8); N.paragraph_format.line_spacing = 1.15
+    N.element.rPr.rFonts.set(qn('w:eastAsia'), 'Arial')
+    for k, size, before in (('Title', 28, 0), ('Heading 1', 24, 0)):
+        h = D.styles[k]; h.font.name = 'Arial'; h.font.size = Pt(size); h.font.bold = True; h.font.color.rgb = RGBColor(0x1c, 0x1a, 0x17)
+        rf = h.element.get_or_add_rPr().find(qn('w:rFonts'))
+        for a in ('asciiTheme', 'hAnsiTheme', 'eastAsiaTheme', 'cstheme'):
+            if rf is not None and rf.get(qn('w:' + a)) is not None: del rf.attrib[qn('w:' + a)]
+        h.paragraph_format.space_before = Pt(before); h.paragraph_format.space_after = Pt(6); h.paragraph_format.keep_with_next = True
+        b = h.element.get_or_add_pPr().find(qn('w:pBdr'))
+        if b is not None: h.element.pPr.remove(b)
+    grey = RGBColor(0x6b, 0x66, 0x5e)
+
+    def put(text, size=15, colour=None, bold=False, italic=False, font=None, after=6, keep=True, before=0):
+        p = D.add_paragraph(); f = p.paragraph_format; f.space_after = Pt(after); f.space_before = Pt(before); f.keep_with_next = keep; f.keep_together = True
+        a, sep, c = text.partition('||')
+        for t, b in (((a, True), (c, bold)) if sep else ((text, bold),)):
+            r = p.add_run(t); r.bold = b; r.italic = italic; r.font.size = Pt(size)
+            if colour is not None: r.font.color.rgb = colour
+            if font: r.font.name = font
+        return p
+
+    def box(text, size, fill, bar):
+        """A text to copy: one paragraph, shaded, with a bar down its side so the thumb can find it."""
+        p = put(text, size, after=8); pr = p._p.get_or_add_pPr(); f = p.paragraph_format; f.left_indent = f.right_indent = Pt(9); f.line_spacing = 1.2
+        bd = OxmlElement('w:pBdr')
+        for side, c, w in (('top', fill, 40), ('left', bar, 36), ('bottom', fill, 40), ('right', fill, 40)):
+            e = OxmlElement('w:' + side); e.set(qn('w:val'), 'single'); e.set(qn('w:sz'), str(w if side == 'left' else 24)); e.set(qn('w:space'), '4'); e.set(qn('w:color'), c); bd.append(e)
+        sh = OxmlElement('w:shd'); sh.set(qn('w:val'), 'clear'); sh.set(qn('w:color'), 'auto'); sh.set(qn('w:fill'), fill)
+        # the schema wants keepNext, keepLines, then the borders, then the shading, then spacing and indents
+        at = next((i for i, e in enumerate(pr) if e.tag in (qn('w:spacing'), qn('w:ind'), qn('w:jc'))), len(pr)); pr.insert(at, bd); pr.insert(at + 1, sh)
+        return p
+
+    def mark(p, name, n):
+        a = OxmlElement('w:bookmarkStart'); a.set(qn('w:id'), str(n)); a.set(qn('w:name'), name); z = OxmlElement('w:bookmarkEnd'); z.set(qn('w:id'), str(n))
+        p._p.insert(1 if p._p.pPr is not None else 0, a); p._p.append(z)
+
+    def link(p, name):
+        h = OxmlElement('w:hyperlink'); h.set(qn('w:anchor'), name)
+        for r in list(p._p.findall(qn('w:r'))): h.append(r)
+        p._p.append(h)
+    gs, done = groups(M); total = sum(len(ls) for _, _, ls in gs if not ls[0]['optional'])
+    put('ESMARU  /  ELEVENLABS LINES', 11, grey, bold=True, after=4)
+    D.add_paragraph(M.title, style='Title')
+    put(f'{total} lines to record, by voice, so you can keep one voice picked and go straight down.', 15, grey, after=14)
+    for t in PHONE: put(t, 15, after=8, keep=False)
+    if any(sounded(l) for l in M.lines.values() if not l['recorded']):
+        put('Castilian. ||Set the language to Spanish and use the brown box. If a word comes out wrong, use the blue one: the same line, spelled by sound.', 15, after=8, keep=False)
+    put('Keilan. ||Already spelled by sound in the box.', 15, after=12, keep=False)
+    put('Tap a name to jump to it', 11, grey, bold=True, after=4)
+    for i, (title, about, ls) in enumerate(gs):
+        p = put(('Lisuna’s thoughts, if you want them' if ls[0]['optional'] and M.optional_title.startswith('her thoughts') else title.partition(' (')[0]) + f'  ·  {len(ls)}', 16, RGBColor(0x1d, 0x4e, 0x89), after=4); link(p, f'v{i}')
+    for i, (title, about, ls) in enumerate(gs):
+        opt = ls[0]['optional']
+        h = D.add_paragraph(M.optional_title[:1].upper() + M.optional_title[1:] if opt else title.partition(' (')[0], style='Heading 1'); h.paragraph_format.page_break_before = True; mark(h, f'v{i}', i + 1)
+        put(('Only if you want them. ' if opt else '') + plain(about), 14, grey, after=16, keep=False)
+        for n, l in enumerate(ls, 1):
+            time = '' if l['under'] == 'Free' else f"  ·  under {l['under']}" if l['under'][:1].isdigit() else f"  ·  {l['under']}"
+            put(f'{n} of {len(ls)}{time}', 11, grey, bold=True, after=1, before=10 if n > 1 else 0)
+            put(l['id'], 15, bold=True, font='Courier New', after=7)
+            box(paste(l), 18, 'EFEBE3', 'B0793A')
+            if sounded(l): put('The same line, spelled by sound', 11, grey, bold=True, after=5); box(sounded(l), 17, 'E7EDF2', '4A7896')
+            put('“' + l['english'].strip('“”') + '”', 14, italic=True, after=3)
+            put(plain(l['how']), 13, grey, after=14, keep=False)
+    h = D.add_paragraph('How the spelling reads', style='Heading 1'); h.paragraph_format.page_break_before = True
+    put(HOW[1], 15, after=10, keep=False)
+    if any(sounded(l) for l in M.lines.values()): put('Castilian sounds. ||' + castilian.KEY.replace('How it reads. ', ''), 15, after=10, keep=False)
+    for t in M.how: put(t.replace('`', ''), 15, after=10, keep=False)
+    if done: put('Already recorded, so not in here: ||' + ', '.join(l['id'] for l in done), 13, grey, keep=False)
+    D.core_properties.title = f'Esmaru: {M.title} — ElevenLabs lines for your phone'; D.core_properties.author = 'Esmaru'
+    D.save(path)
+
+
+def markdown(M, out, doc, phone):
     cell = lambda t: t.replace('|', '/').replace('\n', ' '); gs, done = groups(M); e = [f'# {M.title} · ElevenLabs lines', '']
     e += ['Copy the “Paste this” text, one line per generation (Eleven v3). Keilan is spelled out by sound, the same way as your other takes. The words in square brackets are direction, not spoken. Save as 44.1 kHz mono MP3 under the file name shown.', '',
           '**How to say it** is for picking the best take; don’t paste it. If a take comes out wrong, move a word or two from the note into the square brackets.', '']
@@ -219,7 +344,7 @@ def markdown(M, out, doc):
             l = M.lines[v]; d.append(f"| {l['cue']} | {l['who']} | {l['keilan'] or '(no words)'} | {cell(l['english'])} | {cell(l['note'])} | `game/audio/voice/{l['folder']}/{l['id']}.mp3`{' (recorded)' if l['recorded'] else ', optional' if l['optional'] else ''} |")
     open(out + '/dialogue.md', 'w', encoding='utf8').write('\n'.join(d) + '\n')
     need = sum(len(ls) for _, _, ls in gs if ls[0]['optional'] is False); opt = sum(l['optional'] and not l['recorded'] for l in M.lines.values())
-    r = [f'# {M.title}', '', f'[Word script]({doc}) · [Dialogue and voice sheet](dialogue.md) · [ElevenLabs lines](elevenlabs.md)', '', M.status, '',
+    r = [f'# {M.title}', '', f'[Word script]({doc}) · [ElevenLabs lines, laid out for a phone]({phone}) · [Dialogue and voice sheet](dialogue.md) · [ElevenLabs lines](elevenlabs.md)', '', M.status, '',
          f"**Voices:** {need} to record" + (f', {opt} optional' if opt else '') + (f', {len(done)} already recorded' if done else '') + '.', '', M.readme.strip(), '',
          'Made with `python3 tools/scripts/voice_script.py ' + M.name + '`. Change the mission file in `tools/scripts/missions/`, not these pages.', '']
     open(out + '/README.md', 'w', encoding='utf8').write('\n'.join(r))
@@ -246,9 +371,13 @@ def main():
         if lost: sys.exit(1)
     out = f'{ROOT}/docs/scripts/{M.folder}'; os.makedirs(out, exist_ok=True)
     unused = set(M.lines) - {v for k, v in M.body if k == 'say'}
+    mute = {l['who'] for l in M.lines.values() if not l['optional'] and not l['recorded']} - set(M.voices)  # groups() goes by voice, so a speaker with no voice note would be left off the sheet
+    if mute: sys.exit('no voice note in M.voices for: ' + ', '.join(sorted(mute)))
     if unused: sys.exit('never placed in the script: ' + ', '.join(sorted(unused)))
     doc = 'Esmaru_' + re.sub(r'[^A-Za-z0-9]+', '_', M.title.replace('’', '')) + '_Playable_Scene_and_Voice_Lines.docx'
-    word_file(M, f'{out}/{doc}', os.environ.get('SHOTS', '')); print(M.title, '· to record %d, optional %d, recorded %d' % markdown(M, out, doc), '·', f'{out}/{doc}')
+    phone = 'Esmaru_' + re.sub(r'[^A-Za-z0-9]+', '_', M.title.replace('’', '')) + '_ElevenLabs_for_iPhone.docx'
+    check_tags(M); phone_file(M, f'{out}/{phone}')
+    word_file(M, f'{out}/{doc}', os.environ.get('SHOTS', '')); print(M.title, '· to record %d, optional %d, recorded %d' % markdown(M, out, doc, phone), '·', f'{out}/{doc}')
 
 
 main()

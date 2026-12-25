@@ -1,9 +1,9 @@
 // Run from the repository root: node tests/pole-and-flesh.cjs
 // The mechanics The Hungry Men needs, in a stubbed world, with no browser:
-//   POLE16 (055zzzzz4) the shepherd's pole: it finds a gap to cross and a drop to ride down, it spends breath, it can
+//   POLE16 (055zzzzzn) the shepherd's pole: it finds a gap to cross and a drop to ride down, it spends breath, it can
 //     split under a hard plant, and it is the longest reach in the game.
-//   BONE16 (055zzzzz5) her carved bone knife: a dagger-type blade, so COOK16's cutPale (dagger|axe|sword) takes it.
-//   DOSE16 (055zzzzz6) Pale flesh in water or food: the first mouthful infects ONE person by med71's flesh route and
+//   BONE16 (055zzzzzo) her carved bone knife: a dagger-type blade, so COOK16's cutPale (dagger|axe|sword) takes it.
+//   DOSE16 (055zzzzzp) Pale flesh in water or food: the first mouthful infects ONE person by med71's flesh route and
 //     the thing is spent; cooked through infects nobody; the immune shrug it off; marks go stale; old saves load.
 // This is a logic test. The controller run on the virtual pad is still to do (docs/HANDOFF-LIVE.md).
 const fs = require('node:fs'), assert = require('node:assert/strict'), vm = require('node:vm');
@@ -78,7 +78,7 @@ function world() {
   const base = Math.random;
   ctx.Math = Object.create(Math); ctx.Math.random = () => rnd;
   vm.createContext(ctx);
-  for (const f of ['055zzzzz7-shepherds-pole.js', '055zzzzz8-bone-blade.js', '055zzzzz9-dosed-food.js', '055zzzzza-lisuna-kit.js', '055zzzzzc-her-safe-house.js']) vm.runInContext(read(f), ctx, { filename: f });
+  for (const f of ['055zzzzzn-shepherds-pole.js', '055zzzzzo-bone-blade.js', '055zzzzzp-dosed-food.js', '055zzzzzq-lisuna-kit.js', '055zzzzzr-her-safe-house.js']) vm.runInContext(read(f), ctx, { filename: f });
   Math.random = base;
   return ctx;
 }

@@ -93,8 +93,7 @@ HH.crags16 = (() => {
   { const old = meshChunk; meshChunk = function (c) { if (M.on) try { unbury(c); } catch (_) {} const r = old.apply(this, arguments); if (M.on && r && r.V && r.I) try { const t = performance.now(), V0 = r.V.length, I0 = r.I.length; c.seat16 = null; let n = 0; try { n = rock(c, r); } catch (e) { r.V.length = V0; r.I.length = I0; throw e; } if (r.q16 === undefined) r.q16 = I0; cull(r, n > 0); if (n) { M.tris += n; M.chunks++; M.ms = Math.max(M.ms, performance.now() - t); } } catch (e) { M.err = 'crag ' + (e && e.message); } return r; }; }
   /* ---------- what grows there stands on this rock ---------- */
   function seatAt(x, z, y) { const c = chunks[Math.floor(x / CH) + Math.floor(z / CH) * NCX], s = c && c.seat16; if (!s) return y; const v = s[Math.floor((x - c.cx * CH) / H) + Math.floor((z - c.cz * CH) / H) * (CH / H)]; return v !== v ? y : Math.abs(v - y) < 1.8 ? v - .05 : NaN; }
-  { const old = gcValid82; gcValid82 = function (it) { old.apply(this, arguments); if (!it.ok || !M.on) return; const y0 = it.y16 === undefined ? (it.y16 = it.y) : it.y16, y = seatAt(it.x, it.z, y0); if (y === y) it.y = y; else it.ok = false; }; }
-  if (typeof l116EdgeBuild === 'function') { const old = l116EdgeBuild; l116EdgeBuild = function () { const r = old.apply(this, arguments); if (M.on) for (const c of EDGE116.cells.values()) for (let i = c.it.length - 1; i >= 0; i--) { const it = c.it[i], y = seatAt(it[1], it[3], it[2]); if (y === y) it[2] = y; else c.it.splice(i, 1); } return r; }; }
+  /* the plants themselves are seated as they are drawn: 055zzzzzs */
   return { state: M, steep, ours, seatAt };
 })();
 window.CRAG16 = CRAG16;
