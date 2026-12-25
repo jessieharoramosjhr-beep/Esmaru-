@@ -86,7 +86,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     await stand(flat[0], flat[1], Math.atan2(T[0], T[2]), .08); await frames(12); for (let k = 0; k < 12; k++) await frames(2); const away = await G('TLIGHT16.M.ex');
     await stand(flat[0], flat[1], Math.atan2(-T[0], -T[2]), .08); for (let k = 0; k < 14; k++) await frames(2); const into = await G('TLIGHT16.M.ex'); await shot('6-into-the-sun'); ok(into < away - .05, 'looking into the low sun it closes: ' + away.toFixed(2) + ' with the sun behind, ' + into.toFixed(2) + ' into it');
     // walk on the left stick: the light goes with her
-    const a = await G('[P.x,P.z]'); await page.evaluate(() => { window.__padAxis ? window.__padAxis(1, -1) : (window.__pad16 && (window.__pad16.axes[1] = -1)); }); await page.waitForTimeout(6000); await page.evaluate(() => { window.__padAxis ? window.__padAxis(1, 0) : (window.__pad16 && (window.__pad16.axes[1] = 0)); }); const b = await G('[P.x,P.z]');
+    await stand(flat[0], flat[1], Math.atan2(T[0], T[2]), 0); await frames(2); const a = await G('[P.x,P.z]'); await page.evaluate(() => { window.__padAxis ? window.__padAxis(1, -1) : (window.__pad16 && (window.__pad16.axes[1] = -1)); }); for (let k = 0; k < 40; k++) { await page.waitForTimeout(500); const q = await G('[P.x,P.z]'); if (Math.hypot(q[0] - a[0], q[1] - a[1]) > 1) break; } await page.evaluate(() => { window.__padAxis ? window.__padAxis(1, 0) : (window.__pad16 && (window.__pad16.axes[1] = 0)); }); const b = await G('[P.x,P.z]');
     ok(Math.hypot(b[0] - a[0], b[1] - a[1]) > .5, 'she walks on the left stick: ' + Math.hypot(b[0] - a[0], b[1] - a[1]).toFixed(1) + ' m'); ok(!(await G('TLIGHT16.M.err')), 'and the light has no error');
   }
 
