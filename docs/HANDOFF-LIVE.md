@@ -4,6 +4,24 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Every heir is a person of their own, 25 Dec: BUILT
+
+- **The fault:** whoever took over from the founder kept his marks, so after a second an eighteen-year-old daughter was drawn with her father's body and face, spoke with his voice, and his numbers were written over hers in the save.
+- **The mend:** `055zzz7j-heirs-face.js` (HEIRFACE16). The marks go with the person who is played, and a son is no longer greeted as Doña. An old save is mended once when it loads: everything that is still his number is drawn
+  again from the parents by the same seeded mix as at birth (LIN119).
+- **What cannot come back in an old save:** hair style, build, beard and how broad or slight they are were never written down at birth. They are drawn again from the person's own number: the right sex, always the same, not the very numbers of birth.
+- **Two small faults met on the way, mended:** drawing a finger or the mouse across Álvaro's reflection threw an error and never turned him (`055zy`, `drag` was a constant), and the day the islanders hold back bread failed (`002`,
+  `stockAdd` was a constant that `011` replaces). The first is checked in `tests/alvaro-outfit.cjs`; the second only by reading the code.
+- **Test:** `node tests/heir-roads.cjs daughter son oldsave` (each about four minutes; they can run side by side, two at once). `daughter` leaves its world in the temp folder and `oldsave` starts from it if it is there. The other parts
+  of that file (`roads`, `saves`, `page`, `mix`, `trueold`) belong to the character creator, which is **not built here**: they need its files and stop or skip without them.
+- **Next:** this is the first piece of the heirs' character creator (Jessie, 25 Dec). The rest lies in `handoff/2026-12-25/creator` on `claude/quirky-shannon-679xsr`, not on `main`.
+
+## The controller at his reflection and in the river, 25 Dec: MENDED
+
+- **The fault:** the walking layout (`055zzz1`, BODYPAD16) went on remapping the pad while the reflection was open: RB made him step aside instead of bringing the view closer, and X never took the cap off.
+- **The mend:** `world()` in `055zzz1` says no while `ALVARO_WEAR.active` or `RIVER_BATH.active`. **Any new screen that reads the pad inside `padTick` and is not a menu has to be named there.**
+- **Test:** `tests/alvaro-outfit.cjs`, all of it on the controller.
+
 > **Taking over? Start with `docs/HANDOFF-UNFINISHED.md`** (25 Dec): everything that was open when work stopped, and the next step for each.
 
 ## Aulinai's new model, and Lisuna's dress in her own colours, 25 Dec: BUILT

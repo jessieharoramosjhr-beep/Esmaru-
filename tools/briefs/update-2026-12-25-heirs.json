@@ -1,0 +1,49 @@
+{
+ "label": "E S M A R U   /   25 DECEMBER 2026   •   HEIRS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Every heir is a person of their own",
+   "sections": [
+    [
+     "What was wrong",
+     "When Don Álvaro died and a child of his took over, the game went on treating them as him: a daughter of eighteen had her father's face, body and voice."
+    ],
+    [
+     "How it is now",
+     "The heir has the face, skin, build and voice they were born with, mixed from both parents. A son is a son and a daughter a daughter in every word people say to them."
+    ],
+    [
+     "Older worlds",
+     "A saved world with the fault in it is mended when it loads. Hair, beard and build were never written down at birth, so those are drawn anew for that person, once, and then stay."
+    ],
+    [
+     "What comes next",
+     "The heirs' character creator: features picked from pictures and stretched to taste, never one existing person's whole face. It is being made and is not in the game yet."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Heirs: the founder's marks",
+   "sections": [
+    [
+     "What is new",
+     "HEIRFACE16 (055zzz7j-heirs-face.js). After switchTo the founder's marks go with the person who is played; dna.sex and FAM.sex are written together."
+    ],
+    [
+     "Old saves",
+     "Mended once on load: every number that is still the founder's comes back from the parents through the seeded mix of LIN119. Frame, build, hair style and beard are drawn from the person's own number."
+    ],
+    [
+     "The test",
+     "node tests/heir-roads.cjs daughter son oldsave, on the virtual controller: the founder dies, the heir takes over, is drawn, saved and loaded again."
+    ],
+    [
+     "Not tried",
+     "No real phone. The parts of the test file for the character creator need files that are not on main yet."
+    ]
+   ]
+  }
+ }
+}

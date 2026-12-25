@@ -40,7 +40,7 @@ const ALVARO_WEAR=(()=>{
   /* ---------- the reflection scene ---------- */
   let spot=null,startYaw=0,startHp=0,panel=null,overlay=null,sel=0,prev=[],generation=startGeneration105,lastFrame=0;
   // the player turns the view around him: right stick / left stick sideways / D-pad left-right, LB/RB zoom; A-D/arrows, R-F, wheel; drag
-  const view={orbit:0,tilt:0,zoom:1},held={},drag=null;
+  const view={orbit:0,tilt:0,zoom:1},held={};let drag=null;/* 25 Dec 2026: was a constant, so a finger or mouse on the reflection threw an error and never turned him */
   function choices(){
     const W=law.wardrobe||['tunic'],list=[];
     if(founder()&&ALVARO_MESH.outfitReady)list.push(ID);

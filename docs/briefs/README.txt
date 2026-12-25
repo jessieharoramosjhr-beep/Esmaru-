@@ -162,6 +162,9 @@ Pale take light, and how far a neck bends (tools/briefs/update-2026-12-25-oswin.
 from not eating but still stocky with a beer belly from over drinking"). The Reference Art brief, the Game Bible and the Development Notes open with it
 (tools/briefs/update-2026-12-25-gil.json; docs/CLOTHING.md "Gil's clothes, cut and sewn", docs/research/DRINK-AND-HUNGER.md, pictures in qa/gil).
 
+25 December update: every heir is a person of their own. The Game Bible and the Development Notes open with it
+(tools/briefs/update-2026-12-25-heirs.json; docs/HANDOFF-LIVE.md, "Every heir is a person of their own").
+
 25 December update: hair and loss (Jessie: "I like the you cut it line add it to the script, and yes to her wearing the braid"). The Reference Art,
 Language, and Gameplay and Controller briefs, the Game Bible and the Development Notes open with it (tools/briefs/update-2026-12-25-hair-and-loss.json;
 docs/HAIR-AND-LOSS.md). The Reference Art line that her long loose hair stays hers until a scene changes it is corrected in place.
