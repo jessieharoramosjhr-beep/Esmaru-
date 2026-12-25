@@ -17,6 +17,28 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - **Open fault:** a stiff sheet sticks out behind his hips at the treeline. What was ruled out and the next step: `docs/HANDOFF-UNFINISHED.md`, part 1.
 - **Known:** his loincloth is still the old one: it stands off the hips, and his thighs come through it when he sits. Small grey gaps at the parting. No real phone tried.
 
+## Gil's model, hair and sewn clothes, 25 Dec: BUILT
+
+- Jessie, 25 Dec: "Can you finish just his model that way that part of the mission doesn't look weird?"; "Work on his model and work on his clothing ... to the same caliber that the [Keilan] people are"; "Make Gil skinny
+  from not eating but still stocky with a beer belly from over drinking". **Gil is done here. Mateo, Hesa, Tavi and the rest of the crew stay with the crew agent** (branch `claude/quirky-shannon-679xsr`, `handoff/2026-12-25`).
+- **Built from that handover:** its tailor's tools (`tools/wear`), WEAR16 (`055zzz7k-wear.js`, newest version, unchanged but for the cap and the colour of patches) and its people tools. When the crew agent merges: keep both sides.
+- **New or changed here:** `tools/people/cast/gil.py` (gaunt limbs and face, wide frame, belly, wine flush), `tools/hair/styles/forward-crop.py` (crop and beard; `calm` in `groom.py` and `strips.py` keeps neighbouring hairs close in colour),
+  `tools/wear/sets/gil-day.py` (his clothes), `solids.cap` (a felted cap for any head), `cut.py` `tuck` (an under layer never pokes through an upper one), `pack.py` (skin behind a neck slit is kept), `bake.py` (a loop that overwrote its own data).
+  `WEAR16.hat` / `api.capped`: the cap cuts the hair at its edge and replaces the old hat of `031`. His hand in the caught shot now lies over her shoulder (`055zzzzzt`, `HIM.roll`).
+- **Remake him:** `person.py`, then hair, `skin.py`, `body.py`, `pack.py` (order in `tools/people/README` and the handover's `team/person.sh`); after `pack.py` put `hands.work = .42` back into `game/characters/people/gil.json`. Then `cut.py gil-day`,
+  `bake.py`, `pack.py` in `tools/wear` (about four minutes together). The clothes must be cut again whenever his body changes; colours, cap, belt and purse only need the last two.
+- **What went wrong on the way, so nobody repeats it:** seams were joined the wrong way round when the net was made finer, so gores and cuffs fell off (fixed in `cut.py`, which now says how many it turned); hose slid off thin hips
+  (a laced waist); cutting through sitting and bending let cloth creep through thin limbs, so he is cut standing only (`LEARN = False`, `S.skip`). `cut.py` stops by itself if a garment has come off.
+- **Never half dressed:** `ONLY` in `055zzz7k-wear.js` lists people whose old clothes don't fit their new body: they get both at once or neither. Add every new person there.
+- **Docs:** `docs/CLOTHING.md` ("Gil's clothes, cut and sewn"), `docs/research/DRINK-AND-HUNGER.md`, `docs/research/CASTILIAN-DRESS.md`.
+- **The caught shot:** on a slope the ground code (024) planted his feet on the rock below her, up to 25 cm too low, and his hand came off her. In that shot only he now stands at her height (`noGround118`), and he bends down when she kneels (`STOOP`).
+- **Tests on the virtual controller, 25 Dec:** `gil.cjs` (new: his files, the crawl and the catch on the stick, sixteen pictures, a phone, clothes on and off), `the-moment`, `landing-crawl`, `story`, `eagle-eye`, `dragon-tree` and `people-look` all pass, `smooth-frame` alone on the machine too. `story`,
+  `landing-crawl`, `eagle-eye`, `dragon-tree` and `people-look` ran just before the last touches (his pose in the caught shot, the colour of shade and boots); `gil` ran on the final build. Pictures: `qa/gil`.
+- **Known:** no real phone or graphics card tried. Past 22 m (10 m on phones) his old body and clothes are drawn, so he changes at that distance.
+- **Found on the way, not from this work:** `tests/keilan-clothes.cjs` fails for willa-reed (a strip of skin at the left hip when she runs or kneels). It fails the same on `main` before Gil (4ba966b). For whoever has the Keilan's clothes (GARB16).
+- **Next for whoever gives the rest of the crew their models:** 1. a cast file like `tools/people/cast/gil.py`; 2. a pattern like `tools/wear/sets/gil-day.py`; 3. their name in `WHO` and `ONLY` of 055zzz7k-wear.js, `OWN` of 055zzz7b and 055zzz6zb;
+  4. a copy of `tests/gil.cjs` for them.
+
 ## Castilian men and the children of the Pale, 25 Dec: STORY NOTE, NOT BUILT
 
 - Jessie, 25 Dec: the Castilian men are more likely to have Pale children, because they are obsessed with women who look like the island's women but white. Written down in `docs/PALE-CHILDREN.md`

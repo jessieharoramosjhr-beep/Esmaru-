@@ -144,7 +144,30 @@ wears what. What changed is how it is made.
   running, kneeling and with the hands up, from the front and behind. Run it after any change to a garment or a body. Two at once: `PART=0/2` and `PART=1/2`; the young alone: `YOUNG=1`.
 - **Still to do:** short fleece capes bunch at a raised arm; the ends of a sash and a pouch sit a little stiffly; a thin wavy line where sash and skirt meet; sitting, strong wind, blood
   and wet hide on the tops have not been looked at close; the cost on a real phone is not measured. The villagers get the same cloth but have not been looked at one by one. Lisuna's
-  and Mateo's own outfits and the Castilians come next.
+  and Mateo's own outfits and the Castilians come next (Gil is done, see below).
+
+## Gil's clothes, cut and sewn (25 Dec, WEAR16)
+
+Jessie, 25 Dec 2026: *"Work on his model and work on his clothing. Make sure that the lighting, that the realism looks amazing on the clothing."* Then: *"Make Gil skinny from not eating
+but still stocky with a beer belly from over drinking."* Before, the same day: *"The red stays."*
+
+| Layer | What | Why |
+|---|---|---|
+| Hose | black-brown twill, baggy at the knee, patched | cut for thicker legs than he has now **[G]** |
+| Shirt | coarse unbleached linen, seen at neck and wrists | the layer everyone wore **[S]** |
+| Doublet | brown fustian, stiff collar, laced at the throat | the layer under a sayo **[S]** |
+| Sayo | madder-red fulled wool to above the knee, a body and a skirt of four gores, sleeves pushed up | a working man's coat **[S]**; the red is Jessie's |
+| Belt | leather, slipped under the belly, with a purse on his right and a knife on his left | [G] |
+| Cap | a low brown bonete of wool shrunk to felt, its edge turned up | **[S]** wool *bonetes* were everyday wear by the end of the century |
+| Boots | brown cowhide to the knee, one top turned down | [G] |
+
+- **The old wide black hat is gone from him.** It was a flat-topped, twelve-sided disc, closer to a hat of the 1800s, and in the caught shot it hid his face. Everyone else keeps theirs.
+- **How it is made:** `tools/wear` cuts a pattern (`sets/gil-day.py`), sews it on his own body as he stands and lets it fall in a cloth simulation, so every fold is one the cloth found by itself.
+  When he moves, the cloth goes with his body, the skirt hangs on a spring and the folds at elbow and knee deepen. `055zzz7k-wear.js` draws the result: real weave, worn dye at hems and elbows, patches, sweat, wet, blood. Sources: `docs/research/CASTILIAN-DRESS.md`; his body: `docs/research/DRINK-AND-HUNGER.md`.
+- **Never half dressed:** his new body only shows together with these clothes. While the files load, far away (past 22 m, 10 m on phones) and where the new clothes are off, his old body and old coat are drawn.
+- **In the shade** the red stays red: light from the sky is only a little blue on cloth. Boots are dull and darker at the foot (walked in, on black sand), so they never mirror the sky.
+- **The check:** `node tests/gil.cjs`, pictures in `qa/gil/`.
+- **For the other Castilians:** the same tools and the same module are ready; each needs a pattern of their own. `solids.cap` makes the cap for any head, and `S.part('cap', off=True)` lets a scene take it off.
 
 ## What fell short on 24 Dec
 

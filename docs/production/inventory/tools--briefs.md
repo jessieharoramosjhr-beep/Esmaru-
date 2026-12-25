@@ -54,5 +54,6 @@
 | [tools/briefs/update-2026-12-24h.json](../../../tools/briefs/update-2026-12-24h.json) | 4211 |
 | [tools/briefs/update-2026-12-25-arms.json](../../../tools/briefs/update-2026-12-25-arms.json) | 2434 |
 | [tools/briefs/update-2026-12-25-clothes.json](../../../tools/briefs/update-2026-12-25-clothes.json) | 4794 |
+| [tools/briefs/update-2026-12-25-gil.json](../../../tools/briefs/update-2026-12-25-gil.json) | 3336 |
 | [tools/briefs/update-2026-12-25-pale-children.json](../../../tools/briefs/update-2026-12-25-pale-children.json) | 1995 |
 | [tools/briefs/update-2026-12-25a.json](../../../tools/briefs/update-2026-12-25a.json) | 1970 |

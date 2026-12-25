@@ -13,7 +13,7 @@
 const PEOPLEHAIR16 = (() => {
   const S16 = STRAND16, api = { on: true, err: null, draws: 0, bare: 0, last: null }, FAR = 42;
   /* everyone with a head of hair of their own */
-  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'oswin-reed']);
+  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'oswin-reed', 'gil']);
   const slugs = new Map(), state = new WeakMap(), wear = new Map();
   /* the name a person goes by in the cast: 'mira-vale' for Ralena. Looked up once a person */
   function slug(dn) {
@@ -87,7 +87,7 @@ const PEOPLEHAIR16 = (() => {
       opt.sim = !!e.J.guides && d < (low ? 6 : 14) && (lab || sims < (low ? 3 : 5)); if (opt.sim) sims++;
       const get = k => hp.u[k] ? Number(gl.getUniform(hp.p, hp.u[k])) || 0 : 0;
       if (R.f !== frame) { R.f = frame; if (((frame + (dn.uid | 0)) & 15) === 0 || !R.seen) { R.seen = 1; R.dirt = get('uDirt'); R.bath = get('uBathWet'); } R.wet = cl(R.wet + (typeof WX !== 'undefined' && WX && WX.r > .25 && !(L && L.vp === mIn) ? .004 : -.0012), 0, 1); }
-      opt.wet = Math.max(R.bath || 0, R.wet * .8); opt.dirt = R.dirt || 0; opt.t = performance.now() / 1000; opt.hat = BRIM.has(wear.get(dn.uid)) ? HAT : null; opt.face = e.J.guides && e.J.guides.jaw && typeof PEOPLE16 !== 'undefined' ? PEOPLE16.look : null;
+      opt.wet = Math.max(R.bath || 0, R.wet * .8); opt.dirt = R.dirt || 0; opt.t = performance.now() / 1000; opt.hat = BRIM.has(wear.get(dn.uid)) ? HAT : typeof WEAR16 !== 'undefined' && WEAR16.hat ? WEAR16.hat(dn) : null; opt.face = e.J.guides && e.J.guides.jaw && typeof PEOPLE16 !== 'undefined' ? PEOPLE16.look : null;
       if (S16.draw(e, R, B, e.J.origins, y, L || {}, opt)) { api.draws++; api.last = e.name; }
       handBack(dn, age, ok, eff);
     } catch (err) { api.err = String(err && err.stack || err).slice(0, 300); }

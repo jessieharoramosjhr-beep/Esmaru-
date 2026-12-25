@@ -158,3 +158,6 @@ The same three briefs open with it: by a lantern or a fire nothing is added to b
 
 25 December update: Oswin Reed. The Reference Art, Development Notes and Playtest Screenshots briefs open with his own model, how the
 Pale take light, and how far a neck bends (tools/briefs/update-2026-12-25-oswin.json; docs/research/PEOPLE-LOOK.md).
+25 December update: Gil, the ship's carpenter, has his own face, body, hair and sewn clothes (Jessie: "Can you finish just his model", "Make Gil skinny
+from not eating but still stocky with a beer belly from over drinking"). The Reference Art brief, the Game Bible and the Development Notes open with it
+(tools/briefs/update-2026-12-25-gil.json; docs/CLOTHING.md "Gil's clothes, cut and sewn", docs/research/DRINK-AND-HUNGER.md, pictures in qa/gil).

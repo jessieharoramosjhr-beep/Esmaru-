@@ -10,7 +10,7 @@ ME = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ME); sys.pat
 from export import *
 from scipy.spatial import cKDTree
 OUT_ = os.path.normpath(ME + '/../../game/characters/people') + '/'
-# the eyes: outer and inner colour of the iris; lash and brow colour (linear light); sex for the sculpted hands
+# the eyes: outer and inner colour of the iris, and of the white if theirs is not everyone's; lash and brow colour (linear light); sex for the sculpted hands
 from cast import CAST
 LOOK = {k: p.LOOK for k, p in CAST.items()}      # each person's own: cast/<name>.py
 
@@ -29,6 +29,16 @@ def carried(hairs, lash, t, z):
             for x, d in zip(X, D): q, w = at(x); R = turn(q, w); X2.append(w @ B[q] + R @ (x - w @ A[q])); D2.append((w[:, None, None] * FB[q]).sum(0) + (d - (w[:, None, None] * FA[q]).sum(0)) @ R.T)
             X2, D2 = np.array(X2), np.array(D2)
         out.append((X2, D2, wd, tone, op))
+    return out, lash
+
+
+def shorter(fine, k):
+    """a man's lashes: k = (length of the upper ones, of the lower ones, width), as shares of Lisuna's. Everybody else keeps hers"""
+    if not k: return fine
+    hairs, lash = fine; out = []
+    for n, (X, D, wd, tone, op) in enumerate(hairs):
+        if n < lash: f = k[0] if X[-1][1] > X[0][1] - .0006 else k[1]; X = X[0] + (X - X[0]) * f; D = D[0] + (D - D[0]) * f; wd = wd * k[2]
+        out.append((X, D, wd, tone, op))
     return out, lash
 
 
@@ -63,15 +73,18 @@ def cuffs(z, O, pic):
 def person(L, t, folder, dumps, grooms, slug, brow=260):
     z = dict(np.load(f'{folder}/{slug}.npz', allow_pickle=True)); pics = f'{folder}/{slug}/'; nh, O = int(z['nh']), z['O'].astype(float); J = json.load(open(f'{dumps}/{slug}.json')); W = z['W'].copy(); W[:, 19] += W[:, 26:41].sum(1); W[:, 21] += W[:, 41:56].sum(1); z['W'] = W[:, :26]
     under_clothes(z, J); shade = np.ones(len(z['P'])); f = f'{grooms}/{slug}-shade.npy'; own = np.load(f) if os.path.exists(f) else shade; shade[:len(own)] = own; z['x_teeth_at'], z['x_tongue_at'] = t['x_teeth_P'], t['x_tongue_P']; cut = float(z['cut']); high = lambda b: (0, O[b][1], 0)
-    V, I, head, sc = skin_block(z, None, shade, dict(elbow=high(4), wrist=high(19)), O[19][1] + cut, np.concatenate([t['hP'], z['P'][nh:]])); mid = z['eyes'][:, :3].mean(0) + [0, 0, .04 - t['eyes'][:, 2].mean()]; mid[0] = 0; E, EI = eye_block(z, mid=mid)
-    fine = carried(*hair_list(L, np.load(pics + 'brows.npz'), brow), t, z); H, HI, hs, nl, count = pack_hairs(*fine); wr, ring = cuffs(z, O, pics + 'body.png'); P = V['p'].astype(float); a, b = I[:head // 3], I[head // 3:]; la, lb = lighter(P, a, 7600, .0016), lighter(P, b, 4200, .0030)
+    V, I, head, sc = skin_block(z, None, shade, dict(elbow=high(4), wrist=high(19)), O[19][1] + cut, np.concatenate([t['hP'], z['P'][nh:]])); mid = z['eyes'][:, :3].mean(0) + [0, 0, .04 - t['eyes'][:, 2].mean()]; mid[0] = 0; E, EI = eye_block(z, *((34, 64) if LOOK[slug].get('sharp') else (18, 28)), mid=mid)
+    fine = shorter(carried(*hair_list(L, np.load(pics + 'brows.npz'), brow), t, z), LOOK[slug].get('lash')); H, HI, hs, nl, count = pack_hairs(*fine); wr, ring = cuffs(z, O, pics + 'body.png'); P = V['p'].astype(float); a, b = I[:head // 3], I[head // 3:]; la, lb = lighter(P, a, 7600, .0016), lighter(P, b, 4200, .0030)
     blocks, at, data = {}, 0, b''
     for nm, q in (('skin', V), ('skinI', I.astype('<u2')), ('farI', np.concatenate([la, lb]).astype('<u2')), ('eye', E), ('eyeI', EI.astype('<u2')), ('hair', H), ('hairI', HI.astype('<u2'))): q = q.tobytes(); q += b'\0' * (-len(q) % 4); blocks[nm] = [at, len(q)]; data += q; at += len(q)
     r = lambda v: [round(float(x), 5) for x in v]; look = LOOK[slug]; q = np.argmin(((t['hP'] - [[-.032, 1.499, .056]]) ** 2).sum(1)); q2 = np.argmin(((t['hP'] - [[-.014, 1.441, .070]]) ** 2).sum(1)); K = float(z['skull'][3]) / .982; gr = skin_tone(pics)
     js = dict(version=1, who=slug, origins=[r(o) for o in O[:26]], blocks=blocks, head=head, n=int(I.size), farHead=int(la.size), far=int(la.size + lb.size), eyes=[r(np.r_[e[:3] * G, e[3]]) for e in z['eyes']], eyeIndices=int(EI.size), fine=dict(indices=int(HI.size), lash=nl, hairs=count), morph=[round(s, 6) for s in sc], fineMorph=[round(s, 6) for s in hs],
-              hands=dict(sex=look['sex'], wr=wr, ring=ring, sk=[round(float(v), 3) for v in np.mean(ring, (0, 1))]), dims={k: round(float(v), 4) for k, v in J['D'].items() if isinstance(v, (int, float))}, iris=look['iris'], tones=look['tones'], eyeM=r([*(z['P'][q] * G), .043 * K]), lipM=r([*(z['P'][q2] * G), .018 * K]), tone=gr)
+              hands=dict(sex=look['sex'], wr=wr, ring=ring, sk=[round(float(v), 3) for v in np.mean(ring, (0, 1))]), dims={k: round(float(v), 4) for k, v in J['D'].items() if isinstance(v, (int, float))}, iris=look['iris'], tones=look['tones'], **({'white': look['white']} if 'white' in look else {}), eyeM=r([*(z['P'][q] * G), .043 * K]), lipM=r([*(z['P'][q2] * G), .018 * K]), tone=gr)
     os.makedirs(OUT_, exist_ok=True)
     for nm, src, k in (('skin', 'skin.png', 91), ('bend', 'skin-n.png', 92), ('body', 'body.png', 88)): im = Image.open(pics + src).convert('RGB').resize((1024, 1024), Image.LANCZOS); im.save(f'{OUT_}{slug}-{nm}.jpg', quality=k, subsampling=0, optimize=True); print(' ', nm, os.path.getsize(f'{OUT_}{slug}-{nm}.jpg') // 1024, 'KB', end='')
+    if look.get('sharp'):      # one of the leads: the face twice as fine for screens that have room for it (Lisuna has the same)
+        for nm, src, k in (('skin', 'skin.png', 88), ('bend', 'skin-n.png', 88)): Image.open(pics + src).convert('RGB').save(f'{OUT_}{slug}-{nm}-2k.jpg', quality=k, subsampling=0, optimize=True); print('  sharp', nm, os.path.getsize(f'{OUT_}{slug}-{nm}-2k.jpg') // 1024, 'KB', end='')
+        js['sharp'] = 1
     # a returning player keeps pictures by address (sw.js), so a changed picture gets a new one: the page asks for <name>.jpg?v=<pics>
     js['pics'] = hashlib.sha1(b''.join(open(f'{OUT_}{slug}-{nm}.jpg', 'rb').read() for nm in ('skin', 'bend', 'body'))).hexdigest()[:8]
     open(f'{OUT_}{slug}.bin', 'wb').write(data); json.dump(js, open(f'{OUT_}{slug}.json', 'w'), separators=(',', ':')); print(slug, 'points', len(V), 'triangles', I.size // 3, 'fine hairs', count, len(data) // 1024, 'KB')

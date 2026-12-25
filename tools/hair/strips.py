@@ -11,18 +11,18 @@ Used by tools/hair/lisuna.py and tools/hair/people.py.                          
 import json, numpy as np
 from drape import *
 COLS = 8; WIRE = .0016; LAYERS = 8                                                   # strips in the picture; the widest single hair (half width), metres
-HAIR, CLOTH, CORD = 0, 1, 2
+HAIR, CLOTH, CORD, CARD = 0, 1, 2, 3; HALF = .016                                       # CARD: a card that turns on its own middle line to face the eye (ringlets.py), and the widest of them (half width)
 
 
 class Mesh:
-    def __init__(s): s.p, s.t, s.n, s.uv, s.wid, s.lock, s.along, s.kind, s.I, s.layer, s.k, s.nl = [], [], [], [], [], [], [], [], [], [], 0, 0
+    def __init__(s): s.p, s.t, s.n, s.uv, s.wid, s.lock, s.along, s.kind, s.I, s.layer, s.half, s.k, s.nl = [], [], [], [], [], [], [], [], [], [], [], 0, 0
 
-    def add(s, P, T, N, U, V, along, tri, wid=0., kind=HAIR, layer=0.):
-        """a grid of points a strip: P (rows, across, 3)"""
-        n = P.shape[0] * P.shape[1]; s.p.append(P.reshape(-1, 3)); s.t.append(T.reshape(-1, 3)); s.n.append(N.reshape(-1, 3)); s.uv.append(np.stack([U.ravel(), V.ravel()], 1)); s.along.append(np.broadcast_to(along, P.shape[:2]).ravel()); s.wid.append(np.broadcast_to(wid, P.shape[:2]).ravel()); s.lock.append(np.full(n, s.nl)); s.kind.append(np.full(n, kind)); s.I.append(tri + s.k); s.layer.append(np.full(len(tri), layer)); s.k += n; s.nl += 1
+    def add(s, P, T, N, U, V, along, tri, wid=0., kind=HAIR, layer=0., half=None):
+        """a grid of points a strip: P (rows, across, 3). half: from each point to the middle line of its card, for cards that turn to the eye (ringlets.py)"""
+        n = P.shape[0] * P.shape[1]; s.p.append(P.reshape(-1, 3)); s.t.append(T.reshape(-1, 3)); s.n.append(N.reshape(-1, 3)); s.uv.append(np.stack([U.ravel(), V.ravel()], 1)); s.along.append(np.broadcast_to(along, P.shape[:2]).ravel()); s.wid.append(np.broadcast_to(wid, P.shape[:2]).ravel()); s.lock.append(np.full(n, s.nl)); s.half.append(np.zeros((n, 3)) if half is None else half.reshape(-1, 3)); s.kind.append(np.full(n, kind)); s.I.append(tri + s.k); s.layer.append(np.full(len(tri), layer)); s.k += n; s.nl += 1
 
     def done(s):
-        s.P, s.T, s.N, s.UV = (np.concatenate(a).astype(float) for a in (s.p, s.t, s.n, s.uv)); s.W, s.A = np.concatenate(s.wid).astype(float), np.concatenate(s.along).astype(float); s.K, s.L = np.concatenate(s.kind), np.concatenate(s.lock); s.T, s.N = unit(s.T), unit(s.N); L = np.concatenate(s.layer); s.I = np.concatenate(s.I)[np.argsort(L, kind='stable')]; return s
+        s.P, s.T, s.N, s.UV = (np.concatenate(a).astype(float) for a in (s.p, s.t, s.n, s.uv)); s.W, s.A = np.concatenate(s.wid).astype(float), np.concatenate(s.along).astype(float); s.K, s.L, s.HW = np.concatenate(s.kind), np.concatenate(s.lock), np.concatenate(s.half); s.T, s.N = unit(s.T), unit(s.N); L = np.concatenate(s.layer); s.I = np.concatenate(s.I)[np.argsort(L, kind='stable')]; return s
 
 
 def grid(r, a): i = np.arange(r - 1)[:, None] * a + np.arange(a - 1)[None]; i = i.ravel(); return np.concatenate([np.stack([i, i + a, i + 1], 1), np.stack([i + 1, i + a, i + a + 1], 1)])
@@ -81,10 +81,10 @@ def braid(M, H, path, width, out, pitch=2.6, rows=84, tie=.022, tuft=.05, seed=1
     return x, N, B, W
 
 
-def openness(M, H, cell=.005, reach=.055, dirs=26, dense=1.0, extra=None):
+def openness(M, H, cell=.005, reach=.055, dirs=26, dense=1.0, extra=None, cov=None):
     """how much of the sky each point sees through the rest of the hair, and past the head and body; and the same for other
     points (extra: places, outward) with the hair alone, for the shade it throws on skin"""
-    big = M.K >= 0; A, B, C = (M.P[M.I[:, k]] for k in range(3)); keep = M.W[M.I[:, 0]] == 0; A, B, C = A[keep], B[keep], C[keep]; cov = np.array([.9, .8, .6, .35, .95, 1., .5, 1.])[np.minimum((M.UV[M.I[keep, 0], 0] * COLS).astype(int), 7)]; area = np.linalg.norm(np.cross(B - A, C - A), axis=1) / 2; r = np.random.default_rng(2); n = 260000; k = r.choice(len(A), n, p=area / area.sum()); u, v = r.random((2, n, 1)); f = u + v > 1; u, v = np.where(f, 1 - u, u), np.where(f, 1 - v, v); q = A[k] + (B[k] - A[k]) * u + (C[k] - A[k]) * v
+    big = M.K >= 0; A, B, C = (M.P[M.I[:, k]] for k in range(3)); keep = M.W[M.I[:, 0]] == 0; A, B, C = A[keep], B[keep], C[keep]; cov = np.array([.9, .8, .6, .35, .95, 1., .5, 1.] if cov is None else cov)[np.minimum((M.UV[M.I[keep, 0], 0] * COLS).astype(int), 7)]; area = np.linalg.norm(np.cross(B - A, C - A), axis=1) / 2; r = np.random.default_rng(2); n = 260000; k = r.choice(len(A), n, p=area / area.sum()); u, v = r.random((2, n, 1)); f = u + v > 1; u, v = np.where(f, 1 - u, u), np.where(f, 1 - v, v); q = A[k] + (B[k] - A[k]) * u + (C[k] - A[k]) * v
     lo = np.minimum(M.P.min(0), H.P.min(0) if extra is None else np.minimum(H.P.min(0), extra[0].min(0))) - .06; lo[1] = min(M.P[:, 1].min(), 9) - .06; hi = M.P.max(0) + .06; sh = np.ceil((hi - lo) / cell).astype(int); D = np.zeros(sh, 'f4'); i = ((q - lo) / cell).astype(int); ok = ((i >= 0) & (i < sh)).all(1); np.add.at(D, tuple(i[ok].T), (cov[k] * area.sum() / n / cell ** 2)[ok]); D = gaussian_filter(D, .7) * dense
     g = np.arange(dirs) + .5; ph = np.arccos(1 - 2 * g / dirs); th = np.pi * (1 + 5 ** .5) * g; dv = np.stack([np.cos(th) * np.sin(ph), np.cos(ph), np.sin(th) * np.sin(ph)], 1); steps = np.arange(1, 10) * reach / 9
     def solid(p): d = p - H.C; rr = np.linalg.norm(d, axis=-1); return (rr < H.rad(d / np.maximum(rr, 1e-6)[..., None]) - .003) & (d[..., 1] > -.085 * H.K)
@@ -114,12 +114,12 @@ def guides(M, G):
 
 def pack(path, name, M, oc, gd, G, meta, far=None, flip=True):
     """write one person. flip: from the tools' axes to the game's (x and z change sign)"""
-    F = np.array([-1., 1., -1.]) if flip else np.ones(3); out, idx, info = [], [], {}; P = M.P if far is None else np.concatenate([M.P, far[0].P]); lo, hi = (P * F).min(0) - 1e-4, (P * F).max(0) + 1e-4
+    F = np.array([-1., 1., -1.]) if flip else np.ones(3); out, idx, info = [], [], {}; mid = lambda M: M.P + (M.HW if getattr(M, 'HW', None) is not None else 0); P = mid(M) if far is None else np.concatenate([mid(M), mid(far[0])]); lo, hi = (P * F).min(0) - 1e-4, (P * F).max(0) + 1e-4
     q8 = lambda v: np.clip(np.round(v * 127), -127, 127).astype('i1'); u8 = lambda v: np.clip(np.round(v * 255), 0, 255).astype('u1')
     def part(M, oc, gd):
-        n = len(M.P); r = np.random.default_rng(9); num = r.random(M.nl + 1)[M.L]; V = np.zeros(n, dtype=[('p', '<u2', 3), ('o', 'u1'), ('w', 'u1'), ('t', 'i1', 3), ('l', 'i1'), ('n', 'i1', 3), ('a', 'i1'), ('uv', '<u2', 2), ('g', 'u1', 4)])
-        assert len(M.P) < 65536, 'too many points for one mesh: %d' % len(M.P); V['p'] = np.round((M.P * F - lo) / (hi - lo) * 65535); V['o'] = u8(oc); V['w'] = np.clip(np.round(M.W / WIRE * 255), M.W > 0, 255); V['t'] = q8(M.T * F); V['l'] = q8(num * 2 - 1); V['n'] = q8(M.N * F); V['a'] = q8(M.A * 2 - 1); V['uv'][:, 0] = np.round(np.clip(M.UV[:, 0], 0, 1) * 65535); V['uv'][:, 1] = np.round(M.UV[:, 1] % 4 / 4 * 65535) if False else np.round(np.clip(M.UV[:, 1] / 4, 0, 1) * 65535)
-        V['g'] = np.stack([gd[0], gd[1], np.round(gd[2] * 255), M.K * 85], 1); along = gd[3]; V['a'] = q8(along * 2 - 1)
+        n = len(M.P); r = np.random.default_rng(9); num = r.random(M.nl + 1)[M.L]; num = .5 + (num - .5) * getattr(M, 'calm', 1.); V = np.zeros(n, dtype=[('p', '<u2', 3), ('o', 'u1'), ('w', 'u1'), ('t', 'i1', 3), ('l', 'i1'), ('n', 'i1', 3), ('a', 'i1'), ('uv', '<u2', 2), ('g', 'u1', 4)])
+        assert len(M.P) < 65536, 'too many points for one mesh: %d' % len(M.P); V['p'] = np.round((mid(M) * F - lo) / (hi - lo) * 65535); V['o'] = u8(oc); V['w'] = np.clip(np.round(M.W / WIRE * 255), M.W > 0, 255); turn = M.K > 2.5; V['w'][turn] = np.clip(np.round(np.linalg.norm(M.HW[turn], axis=1) / HALF * 255), 1, 255); V['t'] = q8(M.T * F); V['l'] = q8(num * 2 - 1); V['n'] = q8(M.N * F); V['a'] = q8(M.A * 2 - 1); V['uv'][:, 0] = np.round(np.clip(M.UV[:, 0], 0, 1) * 65535); V['uv'][:, 1] = np.round(M.UV[:, 1] % 4 / 4 * 65535) if False else np.round(np.clip(M.UV[:, 1] / 4, 0, 1) * 65535)
+        V['g'] = np.stack([gd[0], gd[1], np.round(gd[2] * 255), np.round(M.K * 85)], 1); along = gd[3]; V['a'] = q8(along * 2 - 1)
         # from the innermost lock to the outermost, in up to LAYERS runs: the game draws solid hair from the outside in, so what is hidden costs nothing, and soft edges from the inside out
         mean = np.bincount(M.L, oc, M.nl) / np.maximum(np.bincount(M.L, minlength=M.nl), 1); mean[np.bincount(M.L, M.W, M.nl) > 0] += 2; key = mean[M.L[M.I[:, 0]]]; o = np.argsort(key, kind='stable'); I = M.I[o]; cut = [0]
         for k in range(1, LAYERS + 1): c = min(int(round(len(I) * k / LAYERS)), len(I)); c = c if c >= len(I) else int(np.searchsorted(key[o], key[o][c])); cut += [c] if c > cut[-1] else []
