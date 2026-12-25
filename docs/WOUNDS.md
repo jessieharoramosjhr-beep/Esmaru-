@@ -92,6 +92,17 @@ there by what happened (the flow, the drops that hit, the hand that touched) and
 Sources: cloth <https://nij.ojp.gov/library/publications/wicking-behavior-placed-blood-drops-textile-surfaces>, <https://www.ojp.gov/pdffiles1/nij/grants/248671.pdf>, <https://agris.fao.org/search/en/records/65dfc11563b8185d9caea336> ·
 colour with age <https://doaj.org/article/314612bed51a4ab18f11c8a14612262b>, <https://research.utwente.nl/en/publications/biphasic-oxidation-of-oxy-hemoglobin-in-bloodstains/>
 
+### On the people with models of their own
+Since 24 Dec the Keilan with faces of their own, and Lisuna, are drawn by another shader than everybody else (`055zzz7a`), and until 25 Dec their clothes
+took blood and their bare skin took none: a cut across Toma's chest bled down his kilt from nowhere.
+
+- **Their skin now takes the same marks and the same map as every other body.** Runs follow the body, set and turn brown, and wash off.
+- **[G]** The place on the body is worked out for each dot on the screen from the model at rest. Worked out at the corners of the mesh it broke
+  into a zigzag at the elbow.
+- **[G]** No wound lands within 6 cm of the fold of an elbow or knee: the skin there stretches with every step, and the mark with it.
+- **[G]** A mark on the head is about six tenths as long as the same blow leaves on the body: a head is round and small.
+- **[G]** The inside of a cut is lighter on them, because their skin is lit in real light, where the old near-black flesh went quite black.
+
 ## 3. Blood on the ground
 
 | Ground | What happens | How long it can be seen in the game |

@@ -18,8 +18,15 @@ open questions are listed in §9; nothing there is settled here.
   - **Name:** Mateo Arnal, 23. Known as Don Álvaro de Lerma; addressed as "Álvaro", "Steward", "Don Álvaro".
   - **Role:** "Founder and steward of Ash Vale under a stolen charter". He "lands as steward, not lord".
   - **Secret:** "His real name. Only Gil knows it. Exposure would hang him for the wagons and void the charter."
-  - **Look:** "23, clean shaven, olive skin, dark hair, blue eyes. Young enough that settlers doubt the hidalgo name, old
-    enough to carry it."
+  - **Look:** "23, olive skin, dark hair, blue eyes, and a goatee where a hidalgo is shaved. Young enough that settlers doubt the
+    hidalgo name, old enough to carry it." (Until 25 Dec 2026 it said "clean shaven".) Jessie, 25 Dec 2026, on his new model:
+    - "It doesn't have to look exactly like either just make him look good/attractive", and not feminine; "good facial harmony"; the head
+      "just a little wider", the jaw "just only slightly" wider, the chin "a little smaller";
+    - eyes "blue but dark enough where the could be mistaken for brown in certain lightings"; "Give him dark hair actually";
+    - **"Give him a goatee, at the start of the game, it's his way of rebelling as he does".** Shaved was the rule for a young gentleman around 1495;
+      a beard was noticed, not impossible [S, search] (`research/CASTILIAN-FACES.md` 4.11). It is the one thing about himself he won't give up for the name [G].
+    So: lean, a square jaw, strong straight brows, deep-set dark blue eyes, near-black hair in loose waves, pushed back off the forehead with two locks fallen forward (Jessie, 25 Dec, about the curls it had first: "tone it down make it wavy"), a lip and chin beard with a
+    week's growth on the cheeks, a beauty mark low on his right cheek.
   - **Voice:** "Quick, plain, a little too charming; drops the Don when tired. Never says his own name."
   - **Languages:** Castilian native, no Keilan at the start. He can sign the charter name but cannot read Latin.
   - **Starting gear:** sword, dagger, the charter, stolen royal gold.
@@ -136,11 +143,15 @@ open questions are listed in §9; nothing there is settled here.
 
 ## 4. His body, his look and his voice (built)
 
-- **Body:** Jessie's supplied 2K model and hairpiece, normalised to 1.72 m, on the game's pose system
-  ([ALVARO-APPEARANCE.md](ALVARO-APPEARANCE.md); CHANGES 1.14.3). It has no facial blendshapes, so face mocap needs a
-  new facial rig. `055ztb` keeps his body on old saves.
-- **Clothes** (rules and pictures: [CLOTHING.md](CLOTHING.md)): the supplied medieval outfit is his everyday wear: red doublet, open coat, hose, boots, belt with pouch
-  and dagger. The flat cap is optional. **Look at your reflection** at any water's edge changes clothes (`055zy`).
+- **Body, face and hair, new on 25 Dec 2026** (MATEO16, `055zzz7l-mateo.js`): a model of his own, made the way Lisuna and her people were
+  made (`tools/people`, his numbers in `tools/people/cast/mateo.py`), 1.71 m and lean. Jessie: "Like, don't actually use the model as a base", so
+  nothing of the supplied model is on the screen any more. Real lids, lips, teeth, eyes and lashes: his face moves with mood, talk, blink
+  and gaze as Lisuna's does. The research behind it: [CASTILIAN-FACES.md](research/CASTILIAN-FACES.md) and
+  [NOSE-ANATOMY.md](research/NOSE-ANATOMY.md). The game draws every body 7 % narrower than it is made; for him that is undone.
+- **The supplied 2K model and hairpiece** ([ALVARO-APPEARANCE.md](ALVARO-APPEARANCE.md); CHANGES 1.14.3) still stand under the poses and are
+  what is drawn beyond 26 m (12 m on phones) or if a file never comes. `055ztb` keeps his body on old saves.
+- **Clothes** (rules and pictures: [CLOTHING.md](CLOTHING.md)): his everyday wear is cut and sewn for his own body (`mateo-day`, WEAR16, from
+  `concepts/mateo/outfit-sheet.png`): white shirt, red doublet, open brown-green coat, hose, ankle boots, belt with pouch and dagger. The supplied outfit is only what the old body wears where the new one is not drawn. The flat cap is optional. **Look at your reflection** at any water's edge changes clothes (`055zy`).
 - **His body follows his food** (`055zzp-alvaro-body.js`): once a night his mesh takes the shape his eating has given
   it, from starving to the maximum-weight sculpt.
 - **Voice:** all his recorded lines go through one voice (`PALE_VOICE`), only while the player is the founder
@@ -152,6 +163,8 @@ open questions are listed in §9; nothing there is settled here.
   - **Pale encounters and hunger:** `055zjv`, `055zzj`.
 - **To Lisuna, at the throat** (`055zzzg`): «¿Y a ti qué te importa?»; «Estúpida perra salvaje.»; «¿Ah, sí? ¿Y cómo
   piensas impedírmelo?». The Language brief: "Her face changes on Mateo's insult because she understands every word."
+- **His beard** (25 Dec 2026): he steps ashore with a goatee. It is drawn by BEARDLOOK16 (`055zzz6zc`) at any length from a shaved shadow to long and wild, and in kept shapes. The days that make it
+  grow and the razor (BEARD16) are being built and are not in the game yet. How it is made: `research/HAIR-LOOK.md`, "Beards that grow".
 
 ## 5. Lisuna and Mateo (what is written)
 
@@ -237,7 +250,7 @@ contact `055h`; the claim `055i`; the heir `041`, `055e`, `055s`. Tests: `tests/
 4. **The dead man's relative** who comes looking: proposed scenes only; not built.
 5. **Lisuna and the heir:** whether Lisuna is the named Keilan mother of the Keistila heir on a route with him. Asked
    21 Dec.
-6. **His face:** the supplied model has no facial rig, so his face cannot yet act the way Lisuna's and the Pale's can.
+6. **His face:** solved on 25 Dec 2026: his new model has the lids, lips and expressions Lisuna has. Facial mocap has not been put on it yet.
 7. **His present-day story is thin** (Jessie, voice call 21 Dec). What is written is mostly backstory: the robbery, the
    name, Gil. When play switches over to him after her first three days, the game needs his own days: what he wants on
    the island, who he deals with, what the attempt on his life did to him. Not written; nothing to build until it is.

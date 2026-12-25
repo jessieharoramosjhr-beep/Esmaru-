@@ -61,11 +61,13 @@ const HAIR16 = (() => {
 
   /* A model from guides that are already known (STRAND16, 055zzz6za: hair grown on any head). o = { G, N, rest (bind space),
      origins, coll: rows like COLL, hold (how well it keeps its style: 1 long and loose, more for short hair), nb (two
-     neighbours a guide, for the friction), floor (true: it lies on the ground when she does) } */
+     neighbours a guide, for the friction), floor (true: it lies on the ground when she does), most (how far, in metres, its
+     tips may be drawn from where they rest) and pace (how fast that may change, metres a second): short, thick hair lies on
+     itself and gives a little; without these two it would stand out in one piece after a quick turn of the head } */
   function model(o) {
     const G = o.G, N = o.N, rows = o.coll, NC = rows.length, h = o.hold || 1;
     const M = { G, N, NC, gsc: new Float32Array(N), lsc: new Float32Array(N), nb: o.nb || chain(G), rest: o.rest, len: new Float32Array(G * N), yt: new Float32Array(G), coll: new Float32Array(NC * 6),
-      rad: new Float32Array(NC), bone: new Uint8Array(NC), mask: new Uint8Array(G * N * NC), long: new Uint8Array(G), O: new Float32Array(78), comp: new Float32Array(G * N * 3), floor: !!o.floor, ok: false };
+      rad: new Float32Array(NC), bone: new Uint8Array(NC), mask: new Uint8Array(G * N * NC), long: new Uint8Array(G), O: new Float32Array(78), comp: new Float32Array(G * N * 3), floor: !!o.floor, most: o.most || 0, pace: o.pace || 9, ok: false };
     for (let j = 0; j < 26 && o.origins[j]; j++) for (let c = 0; c < 3; c++) M.O[j * 3 + c] = o.origins[j][c];
     for (let g = 0; g < G; g++) {
       let L = 0; for (let k = 1; k < N; k++) { const i = (g * N + k) * 3; L += M.len[g * N + k] = Math.hypot(M.rest[i] - M.rest[i - 3], M.rest[i + 1] - M.rest[i - 2], M.rest[i + 2] - M.rest[i - 1]); }
@@ -247,7 +249,10 @@ const HAIR16 = (() => {
     const x = st.x, disp = st.disp;
     /* lying down (the head near the ground) the hair is pressed between her and the ground: it keeps its styled shape */
     const lie = ground == null || M.floor ? 0 : Math.max(0, Math.min(1, (.5 - (B[45] - ground)) / .25)); st.lie = lie;
-    for (let i = 0; i < n * 3; i++) { const v = x[i] - rr[i]; if (!(v === v)) { reset(st); return st; } disp[i] = v * (1 - lie); }
+    if (M.most) for (let i = 0; i < n; i++) {   /* no farther from rest than the hair around it allows, and no faster */
+      const o = i * 3, k = (i % N) / (N - 1), a = x[o] - rr[o], b = x[o + 1] - rr[o + 1], c = x[o + 2] - rr[o + 2], far = Math.sqrt(a * a + b * b + c * c), top = M.most * k * sc; if (!(far === far)) { reset(st); return st; }
+      const f = far > 1e-6 && top ? top * Math.tanh(far / top) / far * (1 - lie) : 0, p = a * f - disp[o], q = b * f - disp[o + 1], r = c * f - disp[o + 2], go = Math.sqrt(p * p + q * q + r * r), u = Math.min(1, M.pace * k * dt / Math.max(go, 1e-6)); disp[o] += p * u; disp[o + 1] += q * u; disp[o + 2] += r * u;
+    } else for (let i = 0; i < n * 3; i++) { const v = x[i] - rr[i]; if (!(v === v)) { reset(st); return st; } disp[i] = v * (1 - lie); }
     for (let g = 0; g < G; g++) {
       for (let c = 0; c < 3; c++) disp[g * N * 3 + c] = 0;
       const t = (g * N + N - 1) * 3; if (M.long[g]) { tx += disp[t]; ty += disp[t + 1]; tz += disp[t + 2]; nl++; }

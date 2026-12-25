@@ -33,15 +33,15 @@ const HAIRSET16 = (() => {
   const api = { styles, err: null }, S16 = STRAND16, set0 = S16.set, drop0 = S16.drop, has = s => typeof s === 'string' && Object.prototype.hasOwnProperty.call(styles, s);
   const worn = new Map();   /* who (the name of their own hair file) -> { file: what they are to wear, shown: what is on their head now } */
 
-  S16.set = function (name) {
-    const w = worn.size ? worn.get(name) : null; if (!w) return set0(name);
+  S16.set = function (name, f) {      /* f: how much of its length has grown (055zzz7o) */
+    const w = worn.size ? worn.get(name) : null; if (!w) return set0(name, f);
     let e = set0(w.file); if (e.state === -1 && w.file !== name) { api.err = w.file + ' is not there'; w.file = name; e = set0(name); }
     if (e.state !== 1) { const was = w.shown && w.shown !== w.file ? S16.sets.get(w.shown) : null; return was && was.state === 1 ? was : e; }
     if (w.shown !== w.file) { if (w.shown) drop0(w.shown); w.shown = w.file; if (w.file === name) worn.delete(name); if (name === 'lisuna' && typeof LISUNA_BODY !== 'undefined' && LISUNA_BODY.hair && typeof HAIR16 !== 'undefined') HAIR16.reset(LISUNA_BODY.hair); }
     return e;
   };
   /* PEOPLE16 gives a person's things back by their own name */
-  S16.drop = function (name) { const w = worn.get(name); if (w) { if (w.shown && w.shown !== name) drop0(w.shown); if (w.file !== name) drop0(w.file); w.shown = null; } return drop0(name); };
+  S16.drop = function (name, f) { const w = worn.get(name); if (w) { if (w.shown && w.shown !== name) drop0(w.shown); if (w.file !== name) drop0(w.file); w.shown = null; } return drop0(name, f); };
 
   function dress(who, style) {
     if (who && typeof who === 'object') who = who.castId === 'orig.lisuna' ? 'lisuna' : typeof PEOPLEHAIR16 !== 'undefined' ? PEOPLEHAIR16.fileOf(who) : null; if (!who || typeof who !== 'string') return null;

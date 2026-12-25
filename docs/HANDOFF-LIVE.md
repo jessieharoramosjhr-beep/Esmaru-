@@ -4,6 +4,30 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Mateo's own model, clothes, hair and goatee, 25 Dec: BUILT
+
+- Jessie, 25 Dec: "I want you to make new character models ... Like, don't actually use the model as a base"; "make him look good/attractive"; "Why does he look so big whenever he has clothes on?"; "Give him dark hair actually"; "Give him a goatee,
+  at the start of the game, it's his way of rebelling as he does". Everything Jessie decided about his looks: `docs/MATEO.md`, section 1. What is sourced and what is a guess: `docs/research/CASTILIAN-FACES.md`.
+- **Built:** `055zzz7l` MATEO16 (body, face that moves, eyes, hands), `055zzz6zc` BEARDLOOK16 (a beard at any length, cut from hairs grown on his own face), `055zzz7m` TAILOR16 (the old wardrobe taken in to his body), his own clothes from the outfit sheet
+  (`mateo-day`, WEAR16), hair `dark-waves` (Jessie: "too curly in that one compared to all the other styles tone it down make it wavy"; the curled cut stays as `dark-curls`). His arms hang 3 to 9 degrees from his side instead of 25 to 28 (`023` takes the room
+  his arm needs from his own body, `armRoom16`). Gil and the others still hold theirs too far out.
+- **Why he looked huge:** `docs/CLOTHING.md`, "Why he looked huge in clothes".
+- **He steps ashore in his usual clothes** (`docs/concepts/mateo/outfit-sheet.png`). The lord's clothes are planned (`docs/research/CASTILIAN-DRESS.md`), not made.
+- **Story text changed with it:** "clean shaven" is out of `game/story/cast.json` (and its copy in `029`).
+- **Blood and wounds** now show on the bare skin of everyone with a model of their own (`docs/WOUNDS.md`), and on him.
+- **Looking down at himself, barefoot by the water** (first person): chest, belly, linen, legs and feet, his whole body a hand's breadth behind his eyes. It was two legs that ended open at the hips (`055zy`, `whole`).
+- **His clothes come with him:** his body waits until `mateo-day` is loaded, so nobody sees the old brocade first (`clothes()` in 055zzz7l).
+- **Everyone's neck:** the oil of a face now fades out under the chin and behind the jaw (`vOl` in 055zzz7a). It used to stop at the seam between the head's skin and the body's, which showed as a wet streak below the ear.
+- **Remake him:** order in `tools/people/README.md`, with the three commands at the top of `tools/people/mateo_body.py` in place of `person.py`; hair `tools/hair/people.py` (`mateo`, `mateo+beard:goatee`); clothes `tools/wear` (`mateo-day`). The clothes and hair must be made again whenever his body changes.
+- **Tests:** `tests/mateo-model.cjs lab|game`, `tests/beard-look.cjs`, `tests/wounds-models.cjs`.
+- **Run on this version and passed (25 Dec, software drawing on a busy machine):** `mateo-model` lab and game, `beard-look`, `wounds-models`, `alvaro-outfit`, `river-bath`, `gil`, `people-look`, `story`, `smooth-frame`, `lisuna-body`, `eagle-eye` (the first try stopped on a screenshot that took longer than 30 seconds; the second passed), `dragon-tree`.
+- **Two tests that sometimes fail, on the version before this one too:** `hair-set` ("slick-braid moves as she runs", measured .26, .43, .46 and .48 against a limit of .40: the lab turns her a hundred degrees between two pictures and the braid is thrown as far as
+  the frames allow) and `lisuna-body` ("left hand is the colour of its forearm", decided by nine picture points on a moving hand). Neither was loosened. **To do:** turn her over several frames, and take the colours from more points. In the same pictures her slick braid goes through the back of the dress after that sudden turn.
+- **Being built, not in the game yet:** hair and beard that grow with the days, the razor and what people say (BEARD16, HAIRGROW16), as Jessie asked ("Look at red dead 2 beard growing system").
+- **Under the cap he wears the same waves** (`mateo-cap`): whoever changes his hair grows both files again, `tools/hair/people.py ... mateo` writes the two together.
+- **The doublet no longer comes through the coat** behind the shoulder when he raises an arm or takes something in both hands: `tools/wear/under.py` sets apart what the coat covers, and it is drawn only while the coat is off (`unless` in the set's json).
+- **Known:** the green and red of his clothes come out paler than on the drawing; no real phone tried.
+
 ## Every heir is a person of their own, 25 Dec: BUILT
 
 - **The fault:** whoever took over from the founder kept his marks, so after a second an eighteen-year-old daughter was drawn with her father's body and face, spoke with his voice, and his numbers were written over hers in the save.
@@ -94,7 +118,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   `tests/keilan-clothes.cjs` (all fifteen but Oswin, a child of nine and one of fifteen, five poses, front and back), `tests/keilan-look.cjs`, `tests/story.cjs`, `tests/eagle-eye.cjs`, `tests/dragon-tree.cjs`, `tests/smooth-frame.cjs`
   and `tests/wounds.cjs` ALL PASS. Pictures looked at: `qa/keilan-clothes/`, `qa/people-look/`, `qa/keilan-look/`. Blood on the new clothes was looked at in the lab (`qa/keilan-clothes/blood.jpg`): it soaks and runs. No real phone tried.
 - **Known, being fixed next:** blood and wounds land on the clothes but not yet on the bare skin of the people with new models.
-- **Next:** the faults named in `docs/CLOTHING.md`, then the villagers one by one, Lisuna's and Mateo's own outfits, the Castilians.
+- **Next:** the faults named in `docs/CLOTHING.md`, then the villagers one by one, Lisuna's own outfit, the other Castilians (Mateo and Gil are done).
 
 ## Lamp light on brown skin, the words beside the canoe and at supper, 25 Dec: BUILT
 
@@ -216,9 +240,8 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   **Toma Fen** (24 Dec, late): 32, broad gentle face, tight curls, short beard, the clay cuff's hand (clothes and cuffs came on 25 Dec, see above).
   **Ten hairstyles on Lisuna's own head** (24 Dec, late): `HAIRSET16.wear('two-braids')`, buttons in `charlab.html?lisuna`; her story hair is unchanged (`055zzz7e-hair-set.js`, tests/hair-set.cjs).
 - **Being made, side by side, not in the game yet:** models for Amara, Lina, Kellan, Bram, Nessa and Tobin (`tools/people/cast/`,
-  `game/characters/people/`, `game/characters/hair/`) (the clothes are live since 25 Dec: the section above); and Mateo:
-  head, skin, body and arms in the same light (`055zzz7f-mateo.js`), full dark curls and a soft wool cap (`055zzz7g-cap.js`). His hair turns from gold to dark brown because his card says so
-  (`pc.founder`, Jessie 23 Nov 2026). Each goes to `main` as soon as it is done.
+  `game/characters/people/`, `game/characters/hair/`) (the clothes are live since 25 Dec: the section above). Mateo is done (first section of this file).
+  Each goes to `main` as soon as it is done.
 - **To put a finished person in the game:** their files, their name in `OWN` in `055zzz6zb` and `055zzz7b`, in `WHO` in `tests/people-look.cjs`, a row in
   `docs/research/PEOPLE-LOOK.md`, a brief page; read their card in `game/story/cast.json` and "The fifteen" first, and look at them in the game.
 - **Then, in this order:** the new clothes on Aulinai and Oswin, on the others without new models until today, on the five who had them, on the villagers; children covered from
@@ -257,7 +280,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   2. The rest of her people's models, in that same order, one push each. Jessie, later the same day: "do all of this work at the same time".
   3. Polish on these six: the pale speck at the corner of the mouth, bodies a little more orange than faces, Dara's angular curls, the
      ends of Oren's beard, a pale streak on his forearm.
-  4. Mateo: his hair and cap, then the same skin and light as these.
+  4. Mateo: done on 25 Dec (first section of this file).
 - Seen, not looked into: (a) in the first seconds of the supper on a slow machine, house walls and a crate can show as raw blocks while the
   world loads; (b) `tests/story.cjs` on the merged build stopped passing at "dry, stationary start": on that island the founder slides 1.4 m
   down a steep bank (grade .70) at the canoe; the rest of that run was not finished; (c) `tests/smooth-frame.cjs` gives "NaN" at its lazy
