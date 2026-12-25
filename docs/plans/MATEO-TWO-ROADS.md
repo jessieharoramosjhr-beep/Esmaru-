@@ -45,7 +45,7 @@ Fray Tomás is the man in our company who says it, and the others find him tirin
 ## 3. The mission: Gil takes Tavi back [G beats; the event is Jessie's]
 
 **Why he wants her.** On the freed route Hesa is always forced to marry him (Jessie, 22 Dec). Tavi is what keeps Hesa from running. "With the little one here, this one won't go
-over the side."
+over the side." The bargain he breaks to do it is scripted, not built: [What She Said](../scripts/mateo/ash-vale/what-she-said/README.md) (25 Dec).
 
 **Why he needs Mateo.** Gil bought Hesa. Mateo bought Tavi. "She's yours. You paid. Who's going to say anything if a man
 goes to fetch what he paid for?" The kindest thing Mateo ever did is the excuse. There is a letter of freedom; Gil knows

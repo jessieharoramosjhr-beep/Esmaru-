@@ -27,6 +27,17 @@ The new ones are made by `tools/scripts/voice_script.py` from `tools/scripts/mis
 | [Where Have You Been](lisuna/day-03/where-have-you-been/) | plays straight after The First Encounter | 44 to record, 5 optional |
 | [The Hungry Men](lisuna/open/the-hungry-men/) | Optional, any open day. **Not built**: the script came first | 53 to record, 9 optional |
 
+## Mateo, the freed route, in story order
+
+Scripts only; none of these is built, and each waits for Jessie's read.
+
+| Mission | When | Voices |
+|---|---|---|
+| [What Did He Say](mateo/voyage/what-did-he-say/) | a memory of the voyage | dialogue sheet |
+| [What She Said](mateo/ash-vale/what-she-said/) | after the woods: Hesa's bargain and the wedding. Its last part, *the page*, plays once Gil is gone | 97 to record, laid out for a phone |
+| [What You Paid For](mateo/ash-vale/what-you-paid-for/) | Gil wants Tavi back | dialogue sheet |
+| [Four Men](mateo/ash-vale/four-men/) | the camp looks for whoever killed Gil | dialogue sheet |
+
 ## Castilian, sounded out
 
 Jessie, 23 December: "For the Castilian lines, can you also sound them out phonetically?" The sheets with Castilian in them
