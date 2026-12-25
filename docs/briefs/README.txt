@@ -172,3 +172,8 @@ Jessie: "There should also be a plant brief", "I want hyper/photo realism", "Mak
 cacti actually looks like it would hurt". It opens with what every plant has to live up to, then each plant one by one, then the field atlas (also in docs/reference). It leads on plants;
 where an older brief says something else about a plant, it governs. The Reference Art, Gameplay and Controller, and Development Notes briefs open with a page that points to it
 (tools/briefs/update-2026-12-25d-plants-roster.json, then update-2026-12-25e-plants.json; docs/PLANTS.md, pictures in qa/plant-feel).
+
+25 December 2026 · Himal, the Keilan burial ground; who turns, and what a name does
+Jessie: "that graveyard feels European", "there should be like a spot in specific where they would have it, and it would be like a sacred area to them", "I don't think dead people can turn into pale ones, like you
+have to die with the infection", "Saying their name also isn't like some magic". The Game Bible, Reference Art, Gameplay and Controller, and Development Notes briefs open with it
+(tools/briefs/update-2026-12-25f-himal.json; docs/BURIAL.md, docs/THE-CALLING.md, pictures in qa/himal). The old churchyard is kept for settlers who build one and for conversion.

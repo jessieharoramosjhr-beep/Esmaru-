@@ -23,7 +23,7 @@
      building          settlers still build one from Services; it looks as it did, and their dead go there.
      conversion        when baptism is forced, when most of the village has taken it, or when you told Kellan you would use their ground:
                        a wooden cross goes up beside the wall and the newly baptised get the churchyard's stones. The old mounds stay as they are.
-     the open rings    empty rings of stone outside the wall, for family who still walk in the caves.
+     the open rings    empty rings of stone outside the wall, for family who still walk in the caves. Oswin Reed's place is one too.
    In play
      a stone           stand by a mound and lay a stone on it, once a day. It stays there. Keilan who see it remember.
      stepping on them  Keilan who see it tell you.
@@ -162,19 +162,21 @@ HH.himal16 = (() => {
   const IN16 = [[-1.15, -1.7], [1.45, -.35], [-1.5, .55], [.55, 1.55], [.15, 3.85], [3.25, .95], [-3.2, -.65]], OUT16 = [[6.1, -2.6], [6.2, -.2], [6.1, 2.3], [3.7, 6.7], [1.2, 7.0], [-1.4, 7.0], [6.0, 4.7], [-3.9, 6.6], [8.2, -1.4], [8.2, 1.1], [2.4, 8.6], [-.2, 8.7]];
   const surf = (x, z) => { let y = NaN; try { y = HH.rooted16.at(x, z); } catch (_) {} return y === y && y !== undefined ? y : groundY(Math.floor(x), Math.floor(z)) + 1; };
   const RINGS = [[-6.6, .7], [-6.5, 3.2], [-5.6, 6.3]];
+  /* Oswin went into the water and came home Pale (story/cast.json pale.oswin-reed): nobody lies in his place, so it is an open ring */
+  const walks = g => !!g.historic && g.n === 'Oswin Reed';
   function free(x, z, y0) { const X = Math.floor(x), Z = Math.floor(z); if (X < 3 || Z < 3 || X > SX - 4 || Z > SZ - 4) return false; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const y = groundY(X + a, Z + b) + 1; if (Math.abs(y - y0) > 1 || world[IDX(X + a, y - 1, Z + b)] === WATER || world[IDX(X + a, y, Z + b)] || pcell.has(IDX(X + a, y, Z + b))) return false; } for (const t of treeCanopies) if (Math.hypot(t.x - x, t.z - z) < 1.6) return false; return true; }
   function toSea(p) { let best = null, bd = 1e9; for (let k = 0; k < 32; k++) { const a = k / 32 * 6.2832, dx = Math.cos(a), dz = Math.sin(a); for (let r = 6; r < 160 && r < bd; r += 3) { const x = Math.floor(p.cx + dx * r), z = Math.floor(p.cz + dz * r); if (x < 0 || z < 0 || x >= SX || z >= SZ || terrainHeights[x + z * SX] < SEA) { bd = r; best = a; break; } } } return best === null ? 0 : -best; }
   /* ---------- everyone in the register gets a place ---------- */
   function arrange() {
     const yards = props.filter(p => p.tid === 'graveyard'), own = H.own = yards.find(founding) || null, big = !!own && own.W >= 7, built = yards.filter(p => p !== own), M = CEM63.markers; H.chr = christian();
     if (own) { if (own.t !== GT) own.t = GT; if (own.sea16 === undefined) own.sea16 = toSea(own); }
-    M.length = 0; CEM63.cells.clear(); const G = CEM63.people.filter(g => g.buried && !g.cave16), solid = (x, z, y) => CEM63.cells.set(Math.floor(x) + Math.floor(z) * SX, { x, z, y });
+    M.length = 0; CEM63.cells.clear(); /* in Lisuna's own days (055zzzzz8 has the settlers' things put away) only the old mounds stand here: the three known dead are still alive, or walking */ const G = window.COMMON16 && COMMON16.hidden ? [] : CEM63.people.filter(g => g.buried && !g.cave16), solid = (x, z, y) => CEM63.cells.set(Math.floor(x) + Math.floor(z) * SX, { x, z, y });
     const st = H.st; st.mounds = st.heaps = st.stones = 0; let bi = 0, ii = 0, oi = 0;
     const slots = []; for (const p of built) { const cols = p.W >= 7 ? [1, 3, p.W - 4, p.W - 2] : [0, p.W - 1], rows = p.D >= 7 ? Array.from({ length: Math.floor((p.D - 2) / 2) }, (_, i) => 1 + i * 2) : [1]; for (const z of rows) for (const x of cols) slots.push([p.x + x + .5, p.z + z + .5, p.y, p]); }
     const outside = () => { while (own && oi < OUT16.length) { const q = OUT16[oi++], w = pos(q[0], q[1]), x = w[0], z = w[1]; if (free(x, z, groundY(Math.floor(x), Math.floor(z)) + 1)) return [x, z, groundY(Math.floor(x), Math.floor(z)) + 1, own]; } return null; };
     for (const g of G) {
       const w = way(g); let q = null, kind = '';
-      if (w === 'mound' && own) { if (ii < (big ? IN16.length : 0)) { const i = IN16[ii++], w2 = pos(i[0], i[1]); q = [w2[0], w2[1], groundY(Math.floor(w2[0]), Math.floor(w2[1])) + 1, own]; } else q = outside(); kind = 'mound'; }
+      if (w === 'mound' && own) { if (ii < (big ? IN16.length : 0)) { const i = IN16[ii++], w2 = pos(i[0], i[1]); q = [w2[0], w2[1], groundY(Math.floor(w2[0]), Math.floor(w2[1])) + 1, own]; } else q = outside(); kind = walks(g) ? 'ring' : 'mound'; }
       else if (bi < slots.length) { q = slots[bi++]; kind = 'stone'; }
       else if (own) { q = outside(); kind = w === 'mound' ? 'mound' : H.chr ? 'stone' : 'heap'; }
       if (!q) continue; const m = { x: q[0], z: q[1], y: q[2], p: q[3], g, kind16: kind }; if (kind !== 'stone') m.yaw16 = (own.sea16 || 0) + (hash81(M.length, 3, 165) - .5) * .16;
@@ -199,6 +201,7 @@ HH.himal16 = (() => {
         for (const q of H.rings) if (frusSphere(q.x, q.y, q.z, 1.4)) { ibAdd('himal16ring', q.x, q.y - .01, q.z, q.yaw, 1, 1, 1, 1, 1, 1, 1, 0, p._sun16, p._bl16); S.drawn++; }
         if (H.cross) ibAdd('himal16cross', H.cross.x, H.cross.y, H.cross.z, .8, 1, 1, 1, 1, 1, 1, 1, 0, p._sun16, p._bl16); }
       for (const m of CEM63.markers) { if (m.kind16 === 'stone') continue; const dx = m.x - fx, dz = m.z - fz; if (dx * dx + dz * dz > 10000 || !frusSphere(m.x, m.y + .2, m.z, 1.4)) continue; const y = m.sy16 ??= surf(m.x, m.z), s = p ? p._sun16 : 1, b = p ? p._bl16 : 0; S.drawn++;
+        if (m.kind16 === 'ring') { ibAdd('himal16ring', m.x, y - .01, m.z, m.yaw16, 1, 1, 1, 1, 1, 1, 1, 0, s, b); continue; }
         if (m.kind16 === 'heap') { ibAdd('himal16heap', m.x, y, m.z, m.yaw16, 1, 1, 1, 1, 1, 1, 1, 0, s, b); continue; }
         const nw = !m.g.historic && dayCount - (m.g.d || 0) < 10, v = nw ? 3 : (m.g.n.length + m.g.n.charCodeAt(0)) % 3; ibAdd('himal16m' + v, m.x, y - .01, m.z, m.yaw16, 1, 1, 1, 1, 1, 1, 1, 0, s, b);
         if (v !== 1 && dx * dx + dz * dz < 500) { const c = Math.cos(m.yaw16), sn = Math.sin(m.yaw16), u = .3 + v * .1; ibAdd('himal16cup', m.x + u * c + .86 * sn, y, m.z - u * sn + .86 * c, v, 1, 1, 1, 1, 1, 1, 1, 0, s, b); }
@@ -207,7 +210,7 @@ HH.himal16 = (() => {
     } finally { if (R) R.hold--; }
   }
   { const was = scatterDraw82; scatterDraw82 = function () { const r = was.apply(this, arguments); if (H.on && !IN.on) try { draw(); } catch (e) { H.err = String(e && e.stack || e); } return r; }; }
-  if (typeof l116Casters === 'function') { const was = l116Casters; l116Casters = function (cx, cz) { const r = was.apply(this, arguments); const p = H.own; if (H.on && p && Math.hypot(p.cx - cx, p.cz - cz) < 60) { if (p.W >= 7) l116Add('himal16oldL', p.cx, p.y - .02, p.cz, H.yaw, 1, 1, 1); if (H.cross) l116Add('himal16cross', H.cross.x, H.cross.y, H.cross.z, .8, 1, 1, 1); for (const m of CEM63.markers) if (m.kind16 !== 'stone') l116Add(m.kind16 === 'heap' ? 'himal16heap' : 'himal16m0L', m.x, m.sy16 ?? m.y, m.z, m.yaw16, 1, 1, 1); } return r; }; }
+  if (typeof l116Casters === 'function') { const was = l116Casters; l116Casters = function (cx, cz) { const r = was.apply(this, arguments); const p = H.own; if (H.on && p && Math.hypot(p.cx - cx, p.cz - cz) < 60) { if (p.W >= 7) l116Add('himal16oldL', p.cx, p.y - .02, p.cz, H.yaw, 1, 1, 1); if (H.cross) l116Add('himal16cross', H.cross.x, H.cross.y, H.cross.z, .8, 1, 1, 1); for (const m of CEM63.markers) if (m.kind16 !== 'stone') l116Add(m.kind16 === 'heap' ? 'himal16heap' : m.kind16 === 'ring' ? 'himal16ring' : 'himal16m0L', m.x, m.sy16 ?? m.y, m.z, m.yaw16, 1, 1, 1); } return r; }; }
   /* ---------- a stone for them ---------- */
   const canLay = m => m && m.kind16 === 'mound' && !H.lay && m.g.stoneDay16 !== dayCount;
   function lay(m) { if (!canLay(m)) return false; try { releaseHeldInput(); } catch (_) {} H.lay = { t: 0, dur: 2.8, m, eye: P.eye, done: false }; P.yaw = Math.atan2(-(m.x - P.x), -(m.z - P.z)); return true; }

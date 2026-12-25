@@ -57,6 +57,7 @@ Jessie, 25 Dec: "make a little something up for the story." What follows is that
 - [P] **Now.** Nobody goes into the caves with a body, because the living who carry it can still be bitten. The dead lie under open sky and stone, with their feet to the sea. Whoever lays a stone says the name, so that it is not forgotten. The name does nothing to the dead. It is for the living.
 - [P] **Why there.** The great old mounds are older than the sickness. Nobody under them ever got up, so the new dead were brought to lie beside them.
 - [P] **The open rings.** A few empty rings of stone wait outside the wall for family who are Pale and still walking. Nobody says out loud whose ring is whose, because to say it is to admit they are gone (the rule of hope, above). Some mornings the grass has been pulled out of a ring and nobody in the village did it. Whoever it was has heard their name, and won't be seen there.
+  Oswin Reed's place is one of them. The register has him among the dead, but he went into the water and came home Pale (story/cast.json), so nobody can be lying there. In Lisuna's own days none of the three known dead has a place yet; only the old mounds stand on the height.
 
 ## Dates that have to agree
 

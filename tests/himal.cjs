@@ -3,7 +3,7 @@
    the settlers in building"; "It wouldn't make sense for their graves to be like in the middle of their town ... a spot in specific".
      PART=place  it stands apart: high ground by the sea, far from the village and every cave mouth, one worn path to it, nobody can build
                  there, nothing is left by the hearth, and the place is in the save
-     PART=play   the three known dead lie under mounds, no headstone and no white path; the stick walks him in through the gap in the wall;
+     PART=play   the known dead lie under mounds and Oswin, who walks, has an open ring; no headstone and no white path; the stick walks him in through the gap in the wall;
                  Y lays a stone, he kneels, it stays on the mound, once a day; a Keilan who sees him step on a mound says so
      PART=turn   a settler who dies before there is a churchyard lies outside the wall; a churchyard the settlers build takes their dead
                  with its old stones; when the village is baptised a cross goes up, the old mounds stay, new dead get the churchyard's stones
@@ -33,8 +33,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, errors }) => {
     await G('window.__tod=.16'); await G(`(()=>{const h=HH.himal16.state,n=h.path.length,i=h.path[Math.max(0,n-13)];P.x=i%SX+.5;P.z=Math.floor(i/SX)%SZ+.5;P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1.02;P.vx=P.vy=P.vz=0;P.yaw=Math.atan2(-(h.own.cx-P.x),-(h.own.cz-P.z));P.pitch=-.08;return 1})()`); await frames(4); await shot('coming-up-the-path');
     await atW('spawn.cx-2', 'spawn.cz-2', 'spawn.cx+8', 'spawn.cz+8', -.2); await frames(4); await shot('the-hearth-without-graves');
   }
+  if (PART === 'place') {
+    /* Lisuna's own days, before the settlers: the old mounds and nobody's name */
+    const her = await J('(()=>{HH.common16.hide();syncCemetery63();const a=[CEM63.markers.length,HH.himal16.state.anc.length];HH.common16.back();syncCemetery63();return [...a,CEM63.markers.length]})()'); ok(her[0] === 0 && her[1] === 3 && her[2] === 3, 'in Lisuna’s own days only the old mounds stand there, with nobody named: ' + her);
+  }
   if (PART === 'play') {
-    ok(s0.m.length === 3 && s0.m.every(m => m[1] === 'mound'), 'the three Keilan dead lie under mounds'); ok(s0.anc === 3, 'three old mounds stand in the ground');
+    ok(s0.m.length === 3 && s0.m.every(m => m[1] === (m[0] === 'Oswin Reed' ? 'ring' : 'mound')), 'Ruth and Elin lie under mounds, and Oswin’s place is an open ring'); ok(s0.anc === 3, 'three old mounds stand in the ground');
     ok(await G('HH.himal16.state.own.t.parts.length===0&&HH.himal16.state.own.t.n.indexOf("Himal")===0'), 'no white path, and the place has its own name'); ok(await G('PROP_TYPES.graveyard.n==="Churchyard"&&PROP_TYPES.graveyard.parts.length>0'), 'the churchyard is still there to build');
     /* in through the gap, on the left stick */
     const g = [-4.35 * .74 * 1.55, -5.35 * .74 * 1.45]; await at(g[0], g[1], -1.15, -1.7, -.3); await frames(2); const p0 = await J('[P.x,P.z]'); await pad.axis(page, 1, -1); let p1 = p0; for (let i = 0; i < 25; i++) { await page.waitForTimeout(400); p1 = await J('HH.himal16.loc(P.x,P.z)'); if (Math.hypot(p1[0] + 1.15, p1[1] + 1.7) < 1.7) break; } await pad.axis(page, 1, 0);
@@ -62,7 +66,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, errors }) => {
   }
   if (PART === 'look') {
     const V = [['from-outside', .2, -12.5, -10.5, 0, 0, -.2], ['over-the-mounds-to-the-sea', .43, -5.6, -5.2, 2, 2.4, -.26], ['noon-at-the-gap', .22, -8.4, -9.6, 0, .4, -.2], ['morning', .06, -6.9, 4.2, 1.2, -1.2, -.2], ['the-stepped-mound', .16, -.75, -3.35, 1.95, -3.05, -.36], ['a-known-grave', .16, -2.6, -2.35, -1.15, -1.7, -.72], ['the-open-rings', .3, -9.2, 1.2, -5.6, 4.2, -.42], ['evening', .46, 7.2, 6.6, -1, -1.5, -.18], ['night', .78, -7.4, -7.6, .6, .8, -.2]];
-    for (const [n, t, x, z, tx, tz, pt] of V.filter(q => !process.env.ONLY || q[0].startsWith(process.env.ONLY))) { await G('window.__tod=' + t); await at(x, z, tx, tz, pt); await frames(4); await shot(n); }
+    for (const [n, t, x, z, tx, tz, pt] of V.filter(q => !process.env.ONLY || process.env.ONLY.split(',').some(n => q[0].startsWith(n)))) { await G('window.__tod=' + t); await at(x, z, tx, tz, pt); await frames(4); await shot(n); }
     const q = await J('(()=>{const h=HH.himal16.state;return [h.st.drawn,h.err,(IB82.M.himal16old.n/3)|0,(IB82.M.himal16oldL?.n/3)|0,(IB82.M.himal16m0.n/3)|0,h.st.drawnMax]})()'); console.log('drawn, err, triangles', JSON.stringify(q)); ok(q[5] > 3 && !q[1], 'it is drawn');
   }
   ok(!(await G('HH.himal16.state.err')), 'no fault inside: ' + await G('HH.himal16.state.err')); ok(!errors.length, 'no page errors ' + errors.slice(0, 2).join(' | ')); console.log(bad ? bad + ' FAILED' : 'ALL PASS'); clearTimeout(kill); await browser.close(); process.exit(bad ? 1 : 0);

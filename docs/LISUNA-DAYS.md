@@ -244,6 +244,8 @@ rules and next waves are in [LISUNA-MISSION-PASS.md](LISUNA-MISSION-PASS.md), an
 ## 13. What reaches the dead is what matters in their culture (Jessie, 22 Dec 2026)
 
 > **23 Dec 2026:** the rule that ties the caves, the names, the first Pale One and the scientists together is in [THE-CALLING.md](THE-CALLING.md): the cave gives everyone back, but someone who loves you has to call you home.
+>
+> **25 Dec 2026, Jessie:** the name is not a cure. "it kind of reminds them of their humanity but they are still pale and will just avoid you out of guilt or other emotions". And nobody already dead can turn: you have to die with the infection in you.
 
 - [S] Jessie: "the reason that saying their names brings them back is because their names and their culture has so much
   significance. Once the Castilians or other people start to come into the mix, saying their name isn't going to mean
