@@ -102,7 +102,7 @@ vec3 l116air(vec3 c,vec3 fc){if(uL116On<.5)return c;L116Q vec3 v=vL116W-uL116Cam
  if(uL116E.z>0.){float g=dot(c,vec3(.3,.59,.11)),f16=smoothstep(.015,.2,l116Pz.r);c=mix(c,c*vec3(1.2,1.05,.8),uL116E.z*f16);/* the night's blue is not in firelight */c=mix(c,g*vec3(.95,.99,1.08),uL116E.z*(1.-f16)*(1.-smoothstep(.16,.55,max(c.r,max(c.g,c.b))))*mix(.3,1.,smoothstep(-.02,.03,c.b-c.r)));}
  float t=D*uL116E.y;if(t>.012)fc*=mix(.62,1.03,l116far(uL116Cam+v*(D*.5),0.)); /* air that stands in shade sends back less: this is where shafts of light come from */
  c=c*exp(-t*vec3(.75,1.,1.3))+fc*(1.-exp(-t));
- if(uL116E.w>0.)for(int i=0;i<2;i++){vec4 p=uL116PL[i];if(p.w>0.){L116Q vec3 q=p.xyz-uL116Cam;L116Q float b=dot(q,v),h=sqrt(max(dot(q,q)-b*b,.02));float g=uL116E.w*(atan((D-b)/h)+atan(b/h))/h;c+=uL116PC[i].rgb*g/(1.+3.2*g);}}
+ if(uL116E.w>0.)for(int i=0;i<2;i++){vec4 p=uL116PL[i];if(p.w>0.){L116Q vec3 q=p.xyz-uL116Cam;L116Q float b=dot(q,v),h=sqrt(max(dot(q,q)-b*b,0.)+.4),e=max(0.,1.-h/max(p.w*.6,3.));float g=uL116E.w*e*e*(atan((D-b)/h)+atan(b/h))/h;c+=uL116PC[i].rgb*g/(1.+3.2*g);}}
  return c;}
 `;
 }
@@ -465,7 +465,7 @@ if(mm>.995&&uL116MI>.01){vec2 q=l116pl(d,uL116MD)/.0225;float r=length(q);
 if(y<0.){vec3 sf=uSea.w<-.5?mix(uTop*vec3(.45,.65,.8),uHor,.35):mix(uHor,uSea.rgb,uSea.w);
  if(uL116On>.5&&uSea.w>0.){float az=max(dot(normalize(d.xz+1e-5),normalize(uL116SD.xz+1e-5)),0.);sf+=uL116SC*pow(az,110.)*.3*(1.-uL116W)*uSea.w*smoothstep(-.02,.03,uL116SD.y)*(1.-smoothstep(.25,.6,uL116SD.y));}
  c=mix(sf*mix(.8,1.,smoothstep(-.35,0.,y)),c,smoothstep(-.0022,0.,y));}
-if(uL116On>.5&&uL116E.x>0.){c=1.-pow(max(1.-c,0.),vec3(1.+(uL116E.x-1.)*.45));if(uL116E.z>0.){float g=dot(c,vec3(.3,.59,.11));c=mix(c,g*vec3(.90,.98,1.22),uL116E.z*.72*(1.-smoothstep(.2,.6,max(c.r,max(c.g,c.b))))*mix(.2,1.,smoothstep(-.02,.03,c.b-c.r)));}if(uL116E.w>0.)for(int i=0;i<2;i++)if(uGc[i].w>0.){vec3 q=uGl[i].xyz;float b=dot(q,d),h=sqrt(max(dot(q,q)-b*b,.02));float g=uL116E.w*(1.5708+atan(b/h))/h;c+=uGc[i].rgb*g/(1.+3.2*g);}}
+if(uL116On>.5&&uL116E.x>0.){c=1.-pow(max(1.-c,0.),vec3(1.+(uL116E.x-1.)*.45));if(uL116E.z>0.){float g=dot(c,vec3(.3,.59,.11));c=mix(c,g*vec3(.90,.98,1.22),uL116E.z*.72*(1.-smoothstep(.2,.6,max(c.r,max(c.g,c.b))))*mix(.2,1.,smoothstep(-.02,.03,c.b-c.r)));}if(uL116E.w>0.)for(int i=0;i<2;i++)if(uGc[i].w>0.){vec3 q=uGl[i].xyz;float b=dot(q,d),h=sqrt(max(dot(q,q)-b*b,0.)+.4),e=max(0.,1.-h/max(uGl[i].w,3.));float g=uL116E.w*e*e*(1.5708+atan(b/h))/h;c+=uGc[i].rgb*g/(1.+3.2*g);}}
 gl_FragColor=vec4(c,1.);}`;
 function l116Sky() {
   try { const sh = gl.getAttachedShaders(progS.p); let vs = null; for (const s of sh) if (gl.getShaderParameter(s, gl.SHADER_TYPE) === gl.VERTEX_SHADER) vs = gl.getShaderSource(s); if (!vs) return;

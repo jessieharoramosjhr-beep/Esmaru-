@@ -567,7 +567,7 @@ float fa=0.;vec3 fg=vec3(0.);if(uFog.x>0.){vec4 w=uInv*vec4(u*2.-1.,z0*2.-1.,1.)
  float h=clamp((uFog.y+uFog.z-p.y)/uFog.z,0.,1.7);float hc=clamp((uFog.y+uFog.z-uCam.y)/uFog.z,0.,1.7);float dn=max(h,hc*.6);
  dn*=.7+.6*mix(.5,vn(p.xz*.09+vec2(uTm*.035,-uTm*.02)),exp(-dist*.016));float dk=1.-exp(-min(dist,140.)*uFog.w);fa=clamp(uFog.x*dn*dk,0.,.9)*el*(1.-isk);
  /* mist round a fire is lit by it: brightest beside the flame, thinning away with distance, and nothing behind a wall (the light gathered along a line of sight past a lamp has a closed form; 055zzzzzy keeps the list) */
- if(uGc[0].a+uGc[1].a+uGc[2].a>0.){vec3 v=(p-uCam)/max(dist,.01);for(int i=0;i<3;i++)if(uGc[i].a>0.){vec3 q=uGl[i].xyz;float b=dot(q,v),r=sqrt(max(dot(q,q)-b*b,0.)+.2),e=max(0.,1.-r/uGl[i].w),g=.06*e*e*(atan((dist-b)/r)+atan(b/r))/r;fg+=uGc[i].rgb*uGc[i].a*g/(1.+g);}}}
+ if(uGc[0].a+uGc[1].a+uGc[2].a>0.){vec3 v=(p-uCam)/max(dist,.01);for(int i=0;i<3;i++)if(uGc[i].a>0.){vec3 q=uGl[i].xyz;float b=dot(q,v),r=sqrt(max(dot(q,q)-b*b,0.)+.4),e=max(0.,1.-r/uGl[i].w),g=.06*e*e*(atan((dist-b)/r)+atan(b/r))/r;fg+=uGc[i].rgb*uGc[i].a*g/(1.+g);}}}
 c=mix(c,uFogC+fg,fa);
 if(uI>0.){vec2 dl2=uSun-u;vec2 da=dl2*vec2(uAsp,1.);float L=length(da);
  float vis=(sky(uSun)+sky(uSun+vec2(.012,0.))+sky(uSun-vec2(.012,0.))+sky(uSun+vec2(0.,.012))+sky(uSun-vec2(0.,.012)))*.2;
