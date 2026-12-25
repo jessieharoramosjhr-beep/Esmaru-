@@ -5,32 +5,25 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 "Hunting" section at the end).
 
 
-## Himal, the Keilan burial ground, 25 Dec: BUILT IN THE WRONG PLACE, NOT ON MAIN
+## Himal, the Keilan burial ground, 25 Dec: BUILT
 
-Branch `gameplay/himal-burial-ground`. Sources and tags: `docs/BURIAL.md`. Story: `docs/THE-CALLING.md`, "How the Keilan bury their dead now".
+Sources and tags: `docs/BURIAL.md`. Story: `docs/THE-CALLING.md`, "Corrected by Jessie, 25 Dec 2026" and "How the Keilan bury their dead now".
 
-- **What Jessie said, in order (25 Dec):** "that graveyard feels European"; "Save it for later tho just in case the keilan people convert"; "Or it's used by the settlers in building"; then, on hearing it stood by the village
-  hearth: "It wouldn't make sense for their graves to be like in the middle of their town. I feel like there should be like a spot in specific where they would have it, and it would be like a sacred area to them."; then:
-  "the pale ones live in the cave ... a lot of them are the ancestors, but because the pale ones are in the caves, they have to change the way that they bury their dead a little bit. So keep that in mind, make a little something up for the story."
-- **Built and seen:** `055zzzzzz-himal.js` (HIMAL16): three old mounds, dry-stone wall, a mound for each Keilan dead, settlers' heaps outside the wall, the old churchyard kept for settlers who build one and for conversion, "Lay a stone".
-  The stones have the houses' broken basalt (`qa/himal/the-stepped-mound.jpg`).
-- **Tests:** `PART=look ONLY=the-stepped node tests/himal.cjs` passes. The first full `PART=look` said "it is drawn" FAILED only because its last picture (night) looked away from the ground: mend that view. `PART=play` and `PART=turn` have **never been run**.
-- **Exact next steps**
-  1. **Move it out of the village.** It is the prop `graveyard` that `foundTown` (011:1168) puts at `spawn.cx + 8, spawn.cz + 8`. After `foundTown` has run, choose a site once, `removeProp` the old one and `addProp('graveyard', ...)` there; keep the place in the save
-     (`himal16.at`), and let `founding()` in HIMAL16 compare with it. Old saves: move it on the first tick after loading. Take the clue `burial` (LORE63.sites, 011:1176) along.
-  2. **The site:** 45 to 95 m from the village, on a headland or cliff top at least 5 m above the sea and 6 to 22 m from it, open sky (no tree within 6 m), at least 45 m from every cave mouth (`TC112.caves` mx/mz, `CAVES16.mouths` x/z), 32 m from the landing,
-     nothing built there, and a way on foot (`findPath`). Prefer bare rock. If an island has no such place, loosen the numbers before giving up.
-  3. **The ground there is not flat.** The wall and mounds are baked as one flat shape: add the drawn ground's height (`HH.rooted16.at`) to each stone when the shape is baked, once per island. Turn the whole plan so its gap looks down the path.
-  4. **One worn path to it:** `WORN16.extra` (055zzv, used by 055zzy) paints trodden cells; wrap it, do not replace it.
-  5. **Its service:** the graveyard prop gives "deathcare" within 22 m and gravediggers walk to it. Give Himal a longer reach (a copy of its type is already made in HIMAL16 as `GT`), no upkeep, and check that a gravedigger gets there.
-  6. **Sacred:** nothing may be built within 12 m of it (wrap `canPlaceProp`).
-  7. **The caves:** `keilanTake` in 055zzf still says the Keilan carry their dead "to the burial caves" and marks them `cave16`. That goes against what Jessie said. They carry them to Himal now.
-  8. **The open rings:** two or three empty rings of stones outside the wall, for family who still walk in the caves. Somebody Pale who is called home by name is laid there.
-  9. Let elders tell it: `tellValeStory63` (011:1174) and its story lists are where a Keilan answers when asked about the valley and the Pale.
-  10. Then run `tests/himal.cjs` PART=look, play and turn, `story.cjs`, `lisuna` missions near the village, and look at every picture. Correct `docs/BURIAL.md` and `tools/briefs/update-2026-12-25f-himal.json` (written for the village, **not applied**), apply it, and fast-forward `main`.
-- **Catch, already told to Jessie:** at La Guancha houses and graves stood side by side, so graves by the houses are not wrong as history. A ground apart (El Maipés) is as well supported, and it is what Jessie wants.
+- **What Jessie said, in order (25 Dec):** "that graveyard feels European"; "Save it for later tho just in case the keilan people convert"; "Or it's used by the settlers in building"; "It wouldn't make sense for their graves to be like in the middle of their town. I feel like there
+  should be like a spot in specific where they would have it, and it would be like a sacred area to them."; "the pale ones live in the cave ... a lot of them are the ancestors, but because the pale ones are in the caves, they have to change the way that they bury their dead a little bit";
+  "I don't think dead people can turn into pale ones, like you have to die with the infection"; "Saying their name also isn't like some magic "I'm me again" it kind of reminds them of their humanity but they are still pale and will just avoid you out of guilt or other emotions".
+- **Built:** `055zzzzzz-himal.js` (HIMAL16). `seek` looks for the height by the sea once an island (away from the village, the caves, the landing and trees), `settle` moves the `graveyard` prop there, turns the plan to face the path and keeps it in the save (`himal16`). Old saves move on the first tick.
+  Three old mounds, a dry-stone wall, a mound for each Keilan dead, settlers' heaps outside the wall, open rings for those who still walk (Oswin Reed's place is one), one worn path (cells of TREAD16), "Lay a stone", "Ask about the open rings / the old mounds", nothing may be built within 12 m.
+  The churchyard is kept for settlers who build one and for conversion. 055zzf carries the Keilan's own dead to Himal, no longer to burial caves.
+- **Story made up at Jessie's asking, no yes or no yet:** why the caves were left, the first night's watch, the open rings.
+- **Tests (`tests/himal.cjs`, virtual Xbox controller), 25 Dec:** PART=place, look, play and turn: all four pass: place 12 checks, look (the pictures), play 17, turn 13. Played on the build before the last merge with main; story.cjs was played again after it.
+- **What the tests found and what was mended:** the place kept the name Churchyard in some menus (the name field is `label`); "Who lies here?" was not offered at a mound, because 026 opens a register only at a churchyard's gate; the burial list by the way in was a plain box, now a goatskin leaf on a stone (`himal16leaf`).
+- **Next, not built:** a Pale One out in the open who has heard their name from you should turn away, keep their distance and leave small things behind. Today only the door voices (033) and the treeline scene show it.
 
 ## Where things stand, 25 Dec (Jessie: "Finish up anything you were doing and left unfinished, push to main and you could wrap up there")
+
+**Aulinai on the first strand, 25 Dec:** whoever finds her now finds her own model in her own torn dress (055zzza passes `storyWear16`), and her skin no longer comes through the dress when she is bent or carried (055zzz7a and 7b, `docs/CLOTHING.md`).
+Tests after it: aulinai-look (23 checks), lisuna-cinema-play PART=strand (2), both with no failures.
 
 Everything listed as BUILT below is on `main`: Gil, the supper on the ground, true light, and the plants. What is known and not solved stands under each. Next in Jessie's order, not started: caves,
 terrain, sea and sky, the mission shots (see "Still to do, in the order planned" further down).
@@ -54,18 +47,9 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
   Mist 039, sun shafts 014, water 055zzzzz2 (light through waves, nets of light on a shallow bed, fire and lamp paths), leaves in shade 055zzzzz5, turf banks 055zzzzz1.
 - **Decisions:** no pass over the screen and no second shadow map (phones); light is multiplied in the screen's own scale as before, so flames fall with about 1 over the distance; the old top-down shadow picture is no longer rebuilt.
 - **To try values live:** `TLIGHT16.M` (`ex` the eye, `haze`, `dim`, `glow`, `roof`, `ms` its own cost). `TLIGHT16.M.on=false` turns it off.
-- **State:** all of it is written and was looked at bit by bit on a live browser (noon, evening, night, a fire, a figure by the sea). The regressions have **not** been run with it, so take nothing for finished.
-- **Seen so far:** `PART=shade node tests/true-light.cjs` all pass (far shade agrees with a straight count at 97.3% and 97.9% of 1500 places; no page errors). First pictures: `qa/true-light/0-first-look.jpg` (noon, out of a cave, a low sun, the supper).
-- **Fails:** `PART=fire`, one line of six: "her own shadow lies ahead of her" (31 in the shadow, 29.6 and 29.7 beside it, 30.2 with fire shadows off). The four numbers are the same, so the test's fire (2 m behind her, 0.8 m up) hardly lights the ground
-  at all; `2-the-fire.jpg` shows the same, a faint pool. Start there: either flames give far too little to the ground (031, the `l116PL` sum, and `TLIGHT16.M.ex`) or the test hangs its light wrong. The rest of the part passes (glow in fog, grey nights, no errors).
-  Also seen there: the glow round a fire in fog is a ball with a hard edge (`3-the-fire-in-fog.jpg`); it should fade out.
-- **Still to do before it goes to main, in this order:**
-  1. Mend the fire above. Then `node tests/true-light.cjs` with `PART=fire`, `eye` and `look`, one at a time (each needs up to nine minutes on a machine without a graphics card); pictures land in `qa/true-light`. Look at every one, by day, at dusk, at night, in fog and at the sea.
-  2. The regressions, two browsers at most at once: `story`, `eagle-eye`, `dragon-tree`, `people-look`, `keilan-look`, `only-words`, `supper-ground` (PART=light), `gil`, `the-moment`; `smooth-frame` alone.
-  3. If something looks wrong, set `TLIGHT16.M.on=false` in the console first: that says whether this light is the cause.
-  4. Look hard at: black sand at noon (it must stay black), white petals (they must not glow), dusk on brown skin, the shore, fog at night by a fire, mist at dawn.
-  5. The brief pages are written, not applied. Once the pictures they name are in `qa/true-light`: `python3 tools/briefs/lead_page.py tools/briefs/update-2026-12-25c.json`, and correct the paragraph in `docs/briefs/README.txt`.
-  6. Then `python3 tools/catalog-repo.py` after `git add`, commit, and fast-forward `main`.
+- **Tests (`tests/true-light.cjs`), 25 Dec:** sun, shade, fog, fire and eye pass, each in a run of its own, on the build before the last merge with main. After the merge the pictures were taken again (PART=look), and smooth-frame.cjs passes alone. On a slow machine PART=look is too long for one run: use HOURS=dawn,noon,evening and HOURS=night.
+- **Mended on the last day, so nobody mends it back:** (1) nobody threw a shadow by a fire in ordinary play: the table asked for `C117.depth`, which is 1 in every drawn frame; it asks for `C117.stage` and `CM117.on` now. (2) People a scene has put out of sight (`C117.hid`) throw none. (3) The player's shadow is as tall as their eyes are high. (4) The night mist swallowed firelight: `TLIGHT16.mist` lights it round the three nearest fires (014). (5) The glow in the haze (`l116air` in 031, and the sky's copy) had no end and made a disc at the lamp: it ends at six tenths of the fire's reach. (6) People, cloth and the hand no longer turn blue at night (`post`, 000).
+- **If something looks wrong:** `TLIGHT16.M.on=false` in the console says whether this light is the cause.
 - **Known:** the sun's glare at dawn is still wide. Calima (Saharan dust) is researched and not built. The time caves have their own dark look and were not relit. No real phone or graphics card tried.
 
 ## Supper on the ground, "Open your hand", and the lamp's light, 25 Dec: BUILT
@@ -80,13 +64,8 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
 - **Voices:** no take was recorded again. Ivo's Keilan says "under", never "table"; its English caption is now "Slide me a piece, down low. I'll drop the whole thing."
 - **Tests on the virtual Xbox controller, seen by 25 Dec:** `supper-ground.cjs` parts sit, rise, rise2, light, hands2, eat, gone and phone all pass; part ends passes every line. `only-words-supper`, `supper-controller`,
   `supper-skip3`, `keilan-look`, `eagle-eye`, `dragon-tree` pass; `lisuna-cinema-play` parts birthday and memory finish clean; `avela` finishes clean.
-- **Still to do before it goes to main:**
-  1. `LIMIT=580 PART=dish node tests/supper-ground.cjs` with nothing beside it. Twice now it passed five lines, up to "she eats one in front of Ivo", and then ran into its time limit, both times with another test beside it. If it stops there alone as well,
-     it is a fault and not a slow machine: look at what the test waits for next (the ends laid on her dish, the right stick finding the dish, Y).
-  2. `node tests/story.cjs` alone, then `node tests/smooth-frame.cjs` alone: neither has been seen to pass with the supper in (story ran out of time beside other tests).
-  3. `node tests/the-moment.cjs` with the supper in: it passes on `main` with Gil.
-  4. On a phone Asha's rush skirt stands up round her like a stiff dome (`qa/supper-ground/phone-lying.jpg`): it should lie over her knees. Lisuna's own rise into the run has not been looked at.
-  5. Then fast-forward `main` to the supper's commit (it stands before the lighting's commit on this branch).
+- **Tests (`tests/supper-ground.cjs`), 25 Dec:** dish passes (10 checks) and the getting up passes (8), on the build before the last merge with main.
+- **Not done:** on a phone Asha's rush skirt stands out round her a little stiffly (`qa/supper-ground/phone-lying.jpg`).
 - **Known:** in a slow browser the supper's clock runs ahead of the spoken lines; the hands hang on the lines, so the order holds. No real phone or graphics card tried. Asha tying the cord on Lisuna's wrist ("Give me your wrist") is still only words.
 
 ## Every heir is a person of their own, 25 Dec: BUILT
