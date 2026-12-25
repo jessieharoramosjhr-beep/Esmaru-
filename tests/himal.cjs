@@ -39,7 +39,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, errors }) => {
   }
   if (PART === 'play') {
     ok(s0.m.length === 3 && s0.m.every(m => m[1] === (m[0] === 'Oswin Reed' ? 'ring' : 'mound')), 'Ruth and Elin lie under mounds, and Oswin’s place is an open ring'); ok(s0.anc === 3, 'three old mounds stand in the ground');
-    ok(await G('HH.himal16.state.own.t.parts.length===0&&HH.himal16.state.own.t.n.indexOf("Himal")===0'), 'no white path, and the place has its own name'); ok(await G('PROP_TYPES.graveyard.n==="Churchyard"&&PROP_TYPES.graveyard.parts.length>0'), 'the churchyard is still there to build');
+    ok(await G('HH.himal16.state.own.t.parts.length===0&&HH.himal16.state.own.t.label.indexOf("Himal")===0'), 'no white path, and the place has its own name'); ok(await G('PROP_TYPES.graveyard.label==="Churchyard"&&PROP_TYPES.graveyard.parts.length>0'), 'the churchyard is still there to build');
     /* in through the gap, on the left stick */
     const g = [-4.35 * .74 * 1.55, -5.35 * .74 * 1.45]; await at(g[0], g[1], -1.15, -1.7, -.3); await frames(2); const p0 = await J('[P.x,P.z]'); await pad.axis(page, 1, -1); let p1 = p0; for (let i = 0; i < 25; i++) { await page.waitForTimeout(400); p1 = await J('HH.himal16.loc(P.x,P.z)'); if (Math.hypot(p1[0] + 1.15, p1[1] + 1.7) < 1.7) break; } await pad.axis(page, 1, 0);
     ok(Math.hypot(p1[0] + 1.15, p1[1] + 1.7) < 2.2, 'the stick walks in through the gap to the nearest mound: ' + p1.map(v => v.toFixed(1)));
