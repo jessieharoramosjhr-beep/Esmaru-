@@ -36,11 +36,12 @@ tavern and school poses (`SRV`), cold, cough, stomach pain, scorn, the bite and 
 - **For other layers:** `HH.stand16.hold(A, D, dn, o, 'fold', weight, T)` puts the hands somewhere real. Ask again every frame. It returns
   false when the arms belong to something else. `HH.stand16.set(uid, 'clasp' or 'left:right', seconds)` for tests. Off: `HH.stand16.on=false`.
 - **Checked:** the build; every gesture painted without a browser on four body shapes (man, woman in a long dress, elder, Keilan man), and looked at.
-- **Not checked:** the running game, the controller, the new models up close, Lisuna and Mateo with the outlines from `tools/animation/measure-stance.cjs`,
+- **Seen once in the running game** (`qa/standing/before.jpg`, `now.jpg`, `now-ways-of-standing.jpg`, eight Keilan at a hearth): arms are down at the sides. To look into: in the last picture the man in the cloak on the left holds one arm straight out, and the woman by the fire has both hands up at her mouth (clapping with the drum, or a fault).
+- **Not checked:** the new models up close, Lisuna and Mateo with the outlines from `tools/animation/measure-stance.cjs`,
   the holds for cold, sickness and the bite, the hearth, the grave, the quarrel and the waving (written last, only built).
 
 **Next:**
-1. Run `node tests/standing.cjs` (controller, before and after pictures in `qa/standing/`). Result of its first run: section 8. Look at the pictures.
+1. Run `node tests/standing.cjs` (controller, before and after pictures in `qa/standing/`). Results so far: section 8. It needs a better spot first.
 2. Look at villagers, a mission's cast and the people with new models in the running game (`tools/play/README.md`).
 3. Paint the trades again: `node tools/animation/painter/gestures.cjs 3 list front,side` shows the names. Before the last change (`apart`) these were wrong:
    healing, reading aloud, comforting, stacking and placing had crossing hands; eating put the hand at the ear; tamping, smoking, lifting, weaving, carving and
@@ -83,8 +84,8 @@ When there is no room it moves past her shoulder into her own eyes. Research and
 ## 5. The start, and the black hands: `055zzzzzz5-every-landing.js` (`HH.landing16`)
 
 - **Second cause of "it starts as Mateo", fixed here:** about one new island in eight had no landing that passed every rule, so the coastal start gave up and left the player as Mateo. Now the best ninety places are still tried by the old rules, and an island without one gets the
-  gentlest shore there is. `node tests/every-landing.cjs` (no browser, about 100 s): the builder's run passed on eight islands that used to fail, on four that always worked and on islands spoiled on purpose. `tests/story-start.cjs` now starts a phone on one of them; **that browser test was not run again.**
-- **This piece is the closest to ready for `main`:** run `story-start`, `story` (SEED=905357006) and `eagle-eye`, then land it.
+  gentlest shore there is. `node tests/every-landing.cjs` (no browser, about 100 s): the builder's run passed on eight islands that used to fail, on four that always worked and on islands spoiled on purpose. `tests/story-start.cjs` starts a phone on one of them. **Both pass on the joined build.**
+- **This piece is the closest to ready for `main`:** run `story` (SEED=905357006) and `eagle-eye`, then land it (commits `3bce7d6`, `4840608`).
 - Small things found on the way, not done: daylight looks wrong for a moment after Continue; on a phone the pause button and the words "Skip supper" (`#table16 b`) may overlap.
 - **Black hands:** never seen by us. Ways to force it: `H.vis` becoming not-a-number, no sky at the head (`sunFrac` 0) while the world stays bright, a black or missing hand picture (first-person hands). Next: play a new game on an island that used to fail and look at the hands (`HANDSKIN`, `055v`, `055zzz7a`), then guard all three. Ask Jessie for a photo or the moment it happened.
 
@@ -117,9 +118,11 @@ Research so far is in `docs/research/movement/*-unfinished.md`.
 | Build and `node --check` | pass, 288 files |
 | `tools/play/smoke.cjs` (new Story, Lisuna awake, stick, no page errors) | **pass**; all new modules report no error |
 | `tests/every-landing.cjs` | **all pass** (85 s) |
-| `tests/standing.cjs`, first run | 9 checks failed. **Most of that run says nothing about people:** the Story starts Mateo in the canoe at sea, and the test stood the villagers in the water. The part on the player himself counts: arms hang 7.5 and 8.2 degrees from the body, the arm swings on after a stop and settles; one hand moved 63 mm in one picture when setting off or stopping (limit 60). Cost .090 ms a person (.082 before) |
+| `tests/standing.cjs`, first run | villagers stood in the sea beside the canoe; counts for nothing |
+| `tests/standing.cjs`, second run, on dry ground | **9 checks failed**, no page errors, no error inside. The player's part passes: arms hang by the sides, no hand jumps (58 mm at most in one picture), the arm swings on after a stop and settles. Gestures reach the head (4 to 8 cm), prayer is palm to palm. Cost .038 ms a person (.031 before). **The villagers' part is not a fair test yet:** the spot it finds is beside the hearth, where they sit down, drum, clap and turn to the fire, and other layers have their arms then. Failing there: arms open 12.8 degrees on average, one arm above 20; clasp, fold and behind the back not where the test looks for them; `facepalm` and `tip` (hand is there, the name of the act did not match); talking hands up only 1% of the time; one hand at 4.8 m/s. **Next:** choose ground away from hearths, take the people out of the circle, then see which failures are left and fix those |
 | `tests/stride.cjs` | not run on the joined build; the last run on the walk alone is in section 3 |
-| `story-start`, `story`, `eagle-eye`, `smooth-frame`, `dragon-tree`, `people-look`, `keilan-clothes` | **not run on the joined build** |
+| `tests/story-start.cjs` (SEED=905357006; phone tap on an island that used to fail, B on the film, Continue, closed and opened again) | **pass**, 6 minutes |
+| `story`, `eagle-eye`, `smooth-frame`, `dragon-tree`, `people-look`, `keilan-clothes` | **not run on the joined build** |
 
 ## 9. How to work here
 

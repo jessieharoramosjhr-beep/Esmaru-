@@ -53,7 +53,7 @@
 | [docs/LISUNA.md](../../LISUNA.md) | 11587 |
 | [docs/MATEO.md](../../MATEO.md) | 23181 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
-| [docs/MOVEMENT-HANDOFF.md](../../MOVEMENT-HANDOFF.md) | 17078 |
+| [docs/MOVEMENT-HANDOFF.md](../../MOVEMENT-HANDOFF.md) | 19074 |
 | [docs/MOVEMENT.md](../../MOVEMENT.md) | 12685 |
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |

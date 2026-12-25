@@ -60,7 +60,7 @@ docs/LISUNA-VOICE-LINES-HANDOFF.md,docs,2448,9876483033445b44ca24cd71e2bbec0fef9
 docs/LISUNA.md,docs,11587,0d7a323b01e51ae1ed6866984e3f5fed400f51aa
 docs/MATEO.md,docs,23181,103a3ebbe469f66573dac9a27a0ee4c8b6944514
 docs/MISSION-CRAFT.md,docs,5649,a1b91966da6bbe8d736cf834d79d0bb1e1d52801
-docs/MOVEMENT-HANDOFF.md,docs,17078,6d4902a82d3f25aeea680af754ebc769b7ed4ec0
+docs/MOVEMENT-HANDOFF.md,docs,19074,be7887912091b965a61dfdd915cd3c6cefb5f8cf
 docs/MOVEMENT.md,docs,12685,781b0d83402b7afb2e5680788cf66fc9529e978f
 docs/NIGHT-EYES.md,docs,8494,7ee69b0e3a1e20ac5484f12949bec18ceaf31b33
 docs/NIGHT-SCORE.md,docs,11261,5e4b554426ea416bc97408393d47f549171d90d9
@@ -1483,7 +1483,10 @@ qa/spoken-pages/2-5-cord-asha_thread_02.png,qa,482886,ae8a70216dc2878aae9e4ec4cd
 qa/spoken-pages/2-6-cord-lisuna_thread_thought_01.png,qa,491766,74912c2d9306842de9ad0eabd5ebe804ff15fb29
 qa/spoken-pages/2-7-warning-asha_thread_04.png,qa,491439,f890367c58afd5e9c6185da04fc32548c018b42f
 qa/spoken-pages/2-8-warning-asha_thread_05.png,qa,487609,fa9ada9a2498720140bb054ffec3bcf1497f22f0
+qa/standing/before.jpg,qa,236274,2f3afc789de34f097de5f18173f50c5dd1e7f0ba
 qa/standing/gestures-painted.jpg,qa,237454,c63306f9e71ad60386ae176b6d1b399ca2fd916d
+qa/standing/now-ways-of-standing.jpg,qa,232056,593cd37d3b79c951f4b990cffadb914e8eb02dcf
+qa/standing/now.jpg,qa,227883,197e65676e20083c2212f786b6d1ce627276fb90
 qa/story-replay-more/escape-1-staged.png,qa,385242,946f1d567f2fb109341b228c22e5fb348b608781
 qa/story-replay-more/escape-2-complete.png,qa,36303,946ef290d5a5de8bd8217498f2fa42582a113311
 qa/story-replay-more/flight-1-staged.png,qa,452038,aadc5be5dd5c2c5ca1bc764a4eaac1411180277b
@@ -2063,7 +2066,7 @@ tests/sleep-pad.cjs,tests,8459,e914a90865134ba9ee8a9025b3d22a4b227fdd69
 tests/smoke.cjs,tests,5401,42a01de604fe91cb9bb65a3cf1f5dd9fb09c1d81
 tests/smooth-frame.cjs,tests,6689,e40a7213b1dd6bf0e85935bc23f413f01b837d1d
 tests/spoken-pages.cjs,tests,8755,ca46dbdadce31394c0c939c3351fd3d4b82248f9
-tests/standing.cjs,tests,12505,fb1f6aebbd046824738b94f2fa6b7284f06787e1
+tests/standing.cjs,tests,13833,caf94cb98611f19835d80215923fe3c1d589e2ac
 tests/step-clock.js,tests,2383,0b063e10b66d66ca53a6e4e3f4f8ee8bf2f37d16
 tests/stone-check.cjs,tests,4275,f8f7af078e05cfd63a2e2f23433ee2806fd57f74
 tests/story-replay-more.cjs,tests,7052,bb73430b2226ac0eb06bd6f04ede10716cb0e02d

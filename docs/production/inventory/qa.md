@@ -471,7 +471,10 @@
 | [qa/spoken-pages/2-6-cord-lisuna_thread_thought_01.png](../../../qa/spoken-pages/2-6-cord-lisuna_thread_thought_01.png) | 491766 |
 | [qa/spoken-pages/2-7-warning-asha_thread_04.png](../../../qa/spoken-pages/2-7-warning-asha_thread_04.png) | 491439 |
 | [qa/spoken-pages/2-8-warning-asha_thread_05.png](../../../qa/spoken-pages/2-8-warning-asha_thread_05.png) | 487609 |
+| [qa/standing/before.jpg](../../../qa/standing/before.jpg) | 236274 |
 | [qa/standing/gestures-painted.jpg](../../../qa/standing/gestures-painted.jpg) | 237454 |
+| [qa/standing/now-ways-of-standing.jpg](../../../qa/standing/now-ways-of-standing.jpg) | 232056 |
+| [qa/standing/now.jpg](../../../qa/standing/now.jpg) | 227883 |
 | [qa/story-replay-more/escape-1-staged.png](../../../qa/story-replay-more/escape-1-staged.png) | 385242 |
 | [qa/story-replay-more/escape-2-complete.png](../../../qa/story-replay-more/escape-2-complete.png) | 36303 |
 | [qa/story-replay-more/flight-1-staged.png](../../../qa/story-replay-more/flight-1-staged.png) | 452038 |
