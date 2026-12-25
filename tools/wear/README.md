@@ -50,7 +50,7 @@ therefore towards the right):
 All pieces of one part, one layer and one `on` share the way round, each as wide as it is at that height; so give panels an `at` that is the middle of their share. Anything else:
 `where=f` on the piece, f(stand, U, piece) -> places in metres (see `cloak` in blocks.py).
 **Layers:** 1 lies on the skin, 2 over it and so on; a higher one always stays outside a lower one on the same part of the body. What is right under another garment for good is not drawn
-(`keep=True` on a piece: draw it anyway).
+(`keep=True` on a piece: draw it anyway). A doublet well under a coat that can come off is drawn only while the coat is off (`under.py`, called by `pack.py`): it cannot come through when an arm is raised.
 
 **Measures** of the body, cm (`python tools/wear/body.py <slug>` prints them): H, neck, shoulder (between the shoulder joints), chest, waist, hip, thigh, knee, calf, shank (thin part above the ankle), ankle,
 bicep, elbow, forearm, wrist, arm (shoulder point to wrist), front_len and back_len (neck point to waist over the chest and the back), and heights: waist_y, hip_y, chest_y, armpit_y, crotch_y, knee_y,

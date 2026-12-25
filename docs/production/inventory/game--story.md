@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [game/story/cast.json](../../../game/story/cast.json) | 74979 |
+| [game/story/cast.json](../../../game/story/cast.json) | 75005 |
 | [game/story/dialogue/originals-m1.json](../../../game/story/dialogue/originals-m1.json) | 106756 |
 | [game/story/quests/hostages-v115.json](../../../game/story/quests/hostages-v115.json) | 19431 |
 | [game/story/quests/quests-v115.json](../../../game/story/quests/quests-v115.json) | 55812 |

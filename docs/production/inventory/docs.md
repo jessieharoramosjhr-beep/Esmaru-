@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/ALVARO-APPEARANCE.md](../../ALVARO-APPEARANCE.md) | 11485 |
+| [docs/ALVARO-APPEARANCE.md](../../ALVARO-APPEARANCE.md) | 11970 |
 | [docs/ALVARO-VOICE.md](../../ALVARO-VOICE.md) | 7776 |
 | [docs/AUDIO-RESEARCH.md](../../AUDIO-RESEARCH.md) | 26409 |
 | [docs/BITE-NIGHT.md](../../BITE-NIGHT.md) | 9562 |
@@ -18,7 +18,7 @@
 | [docs/CAVES.md](../../CAVES.md) | 6742 |
 | [docs/CINEMATIC-EMOTION.md](../../CINEMATIC-EMOTION.md) | 27765 |
 | [docs/CLIFFS.md](../../CLIFFS.md) | 4164 |
-| [docs/CLOTHING.md](../../CLOTHING.md) | 26702 |
+| [docs/CLOTHING.md](../../CLOTHING.md) | 30182 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
 | [docs/CONTROLLER.md](../../CONTROLLER.md) | 11799 |
 | [docs/COOKING.md](../../COOKING.md) | 9348 |
@@ -30,7 +30,7 @@
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 17170 |
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7599 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 154887 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 158962 |
 | [docs/HANDS.md](../../HANDS.md) | 5195 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
@@ -40,7 +40,7 @@
 | [docs/KEILAN-DICTIONARY.md](../../KEILAN-DICTIONARY.md) | 22044 |
 | [docs/KILL-MEMORY.md](../../KILL-MEMORY.md) | 9614 |
 | [docs/LANDING-CRAWL.md](../../LANDING-CRAWL.md) | 33271 |
-| [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 11669 |
+| [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 11712 |
 | [docs/LIGHT.md](../../LIGHT.md) | 7707 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
 | [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 26065 |
@@ -52,7 +52,7 @@
 | [docs/LISUNA-PLAN.md](../../LISUNA-PLAN.md) | 3323 |
 | [docs/LISUNA-VOICE-LINES-HANDOFF.md](../../LISUNA-VOICE-LINES-HANDOFF.md) | 2448 |
 | [docs/LISUNA.md](../../LISUNA.md) | 11914 |
-| [docs/MATEO.md](../../MATEO.md) | 23181 |
+| [docs/MATEO.md](../../MATEO.md) | 25467 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |
@@ -81,5 +81,5 @@
 | [docs/WHISTLE-HEARD.md](../../WHISTLE-HEARD.md) | 4120 |
 | [docs/WORLD-SERVICES-AND-SAVES.md](../../WORLD-SERVICES-AND-SAVES.md) | 3220 |
 | [docs/WORN-PATHS.md](../../WORN-PATHS.md) | 11643 |
-| [docs/WOUNDS.md](../../WOUNDS.md) | 13862 |
+| [docs/WOUNDS.md](../../WOUNDS.md) | 14867 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |

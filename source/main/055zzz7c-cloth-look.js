@@ -227,7 +227,7 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
  vec3 n=g;${der ? 'lsFrame(vP,mm);n=lsBend(g,b);' : ''}
  float h=vP.y-uKb.w,gr=.5+.5*sin(vP.x*127.+vP.z*47.)*sin(vP.y*139.),di=clamp(uKb.y*(.3+.4*gr)*(.2+.8*(1.-smoothstep(.1,.9,h))),0.,.65),st=clamp(uKb.z*(.35+.45*gr)*smoothstep(.4,.9,h)*(1.-smoothstep(1.4,1.7,h)),0.,.85),wet=uKb.x;
  al=mix(al,al*vec3(.30,.20,.13)+vec3(.0035,.0024,.0016),di);al=mix(al,vec3(.0085,.0003,.0002),st);
- ${blood ? 'if(uBm.x>.5&&uBq.y>.01){float bA=fract(1.-(uBq.x+fract(vA.x+uJb.z)*uBq.y)*.1591549),bR=uJb.x+uJb.y*(stem>.5?vA.y/uJs.z:vA.y);vec3 c=pow(max(al,vec3(0.)),vec3(.4545));c=bmLook(c,vec2(clamp(bA*128.,1.2,126.8),clamp(bR,1.2,206.)),kind<2.5?.6:1.,0.);al=c*c*(c*.2+.8);wet=max(wet,bmWet);}' : ''}
+ ${blood ? 'if(uBm.x>.5&&uBq.y>.01){float bA=fract(1.-(uBq.x+fract(vA.x+uJb.z)*uBq.y)*.1591549),bR=uJb.x+uJb.y*(stem>.5?vA.y/uJs.z:vA.y);vec3 c=pow(max(al,vec3(0.)),vec3(.4545));c=bmLook(c,vec2(clamp(bA*128.,1.2,126.8),clamp(bR,1.2,206.)),kind<2.5?.48:.42,0.);al=c*c*(c*.2+.8);wet=max(wet,bmWet);}' : ''}
  al*=mix(1.,.46,wet);ro=mix(ro,.42,wet*.85);oc*=1.-cav;lsLight(0.);vec3 l=lsCloth(al,n,v,ro,oc,wet);gl_FragColor=vec4(post(lsOut(l),vD),uKa);}`;
   let prog = null, dprog = null, plain = null;
   function program() {

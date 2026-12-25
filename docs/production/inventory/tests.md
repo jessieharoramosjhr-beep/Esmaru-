@@ -8,7 +8,7 @@
 | [tests/alvaro-body.cjs](../../../tests/alvaro-body.cjs) | 5526 |
 | [tests/alvaro-combat-voice.cjs](../../../tests/alvaro-combat-voice.cjs) | 18517 |
 | [tests/alvaro-life-voice.cjs](../../../tests/alvaro-life-voice.cjs) | 16748 |
-| [tests/alvaro-outfit.cjs](../../../tests/alvaro-outfit.cjs) | 12917 |
+| [tests/alvaro-outfit.cjs](../../../tests/alvaro-outfit.cjs) | 12945 |
 | [tests/alvaro-weight.cjs](../../../tests/alvaro-weight.cjs) | 8335 |
 | [tests/audio.cjs](../../../tests/audio.cjs) | 17416 |
 | [tests/aulinai-lead.cjs](../../../tests/aulinai-lead.cjs) | 502 |
@@ -16,6 +16,7 @@
 | [tests/aulinai-ravine.cjs](../../../tests/aulinai-ravine.cjs) | 8531 |
 | [tests/autosave.cjs](../../../tests/autosave.cjs) | 7779 |
 | [tests/avela.cjs](../../../tests/avela.cjs) | 12257 |
+| [tests/beard-look.cjs](../../../tests/beard-look.cjs) | 7127 |
 | [tests/blueprint-story.cjs](../../../tests/blueprint-story.cjs) | 7880 |
 | [tests/boardwalk-ruins.cjs](../../../tests/boardwalk-ruins.cjs) | 15998 |
 | [tests/body-controls.cjs](../../../tests/body-controls.cjs) | 13011 |
@@ -102,6 +103,7 @@
 | [tests/lisuna-warning.cjs](../../../tests/lisuna-warning.cjs) | 1371 |
 | [tests/living-web.cjs](../../../tests/living-web.cjs) | 10583 |
 | [tests/low-run.cjs](../../../tests/low-run.cjs) | 6609 |
+| [tests/mateo-model.cjs](../../../tests/mateo-model.cjs) | 23779 |
 | [tests/mortal-island.cjs](../../../tests/mortal-island.cjs) | 14340 |
 | [tests/names-belong.cjs](../../../tests/names-belong.cjs) | 5276 |
 | [tests/night-eyes.cjs](../../../tests/night-eyes.cjs) | 15211 |
@@ -151,7 +153,7 @@
 | [tests/story-replay-more.cjs](../../../tests/story-replay-more.cjs) | 7052 |
 | [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 13008 |
 | [tests/story-start.cjs](../../../tests/story-start.cjs) | 6203 |
-| [tests/story.cjs](../../../tests/story.cjs) | 11554 |
+| [tests/story.cjs](../../../tests/story.cjs) | 11784 |
 | [tests/strays-closeup.cjs](../../../tests/strays-closeup.cjs) | 2120 |
 | [tests/strike-pad.cjs](../../../tests/strike-pad.cjs) | 1341 |
 | [tests/supper-controller.cjs](../../../tests/supper-controller.cjs) | 9040 |
@@ -181,6 +183,7 @@
 | [tests/wild-closeup.cjs](../../../tests/wild-closeup.cjs) | 1953 |
 | [tests/wild-voices.cjs](../../../tests/wild-voices.cjs) | 2345 |
 | [tests/worn-paths.cjs](../../../tests/worn-paths.cjs) | 13933 |
+| [tests/wounds-models.cjs](../../../tests/wounds-models.cjs) | 11879 |
 | [tests/wounds.cjs](../../../tests/wounds.cjs) | 15816 |
 | [tests/xbox-pad.cjs](../../../tests/xbox-pad.cjs) | 5146 |
 | [tests/y-centre.cjs](../../../tests/y-centre.cjs) | 6009 |

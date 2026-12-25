@@ -9,8 +9,10 @@ can be an ordinary JPEG:
 Strips: 0 and 1 full locks, 2 a loose lock with gaps, 3 a thin wisp, 4 combed hair without ends (repeats along its length),
 5 one strand of a braid (repeats), 6 a few separate short hairs with skin between them (beards, a close crop, the ends of
 curls: a strip of hairs packed side by side reads as a leaf), 7 a woven band (repeats; green picks the thread's colour).
-  python tools/hair/atlas.py <out folder>                                              (numpy, scipy, Pillow)"""
-import sys, numpy as np
+beard.jpg is for beards (styles/young-beard.py): sixteen tufts, two rows of eight, each seven millimetres of skin with some eight coarse hairs rooted all
+along it, every one with its own bend, thickness and length, so that between them one sees through.
+  python tools/hair/atlas.py <out folder> [beard]                                              (numpy, scipy, Pillow)"""
+import os, sys, numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter as GF, gaussian_filter1d as G1
 W, H, C, SS = 1024, 1024, 8, 2
@@ -69,10 +71,24 @@ def band():
     cov = S(1.0, .965, q); return np.stack([tone.clip(0, 1), idx, cov], 2)
 
 
+def beard(out, hairs=(7, 11), mm=7., SS=4):
+    """coarse separate hairs: a tenth of a millimetre and more thick at the skin, finer toward the tip, a few of them broken off short"""
+    w, h = W // C, W // 4; im = np.zeros((h * 2, W, 3)); im[..., :2] = .5; r = np.random.default_rng(1500); v = (np.arange(h) + .5) / h; k = v[:, None]
+    for cell in range(16):
+        n = r.integers(*hairs); acc = np.zeros((h, w * SS, 3)); acc[..., :2] = .5; x0 = np.arange(w * SS) + .5; at = ((np.arange(n) + .5 + r.uniform(-.42, .42, n)) / n * .80 + .10)
+        for q in r.permutation(n):
+            lean = r.normal(0, .10); bow = r.normal(0, .07); ph = r.uniform(0, 6.283); x = at[q] + lean * v ** 1.2 + bow * np.sin(3.1416 * v) + .010 * np.sin(ph + v * r.uniform(5, 11)); over = np.maximum(np.maximum(.045 - x.min(), x.max() - .955), 0); x = x + (over if x.min() < .045 else -over); a, b = r.uniform(.012, .075), r.choice([r.uniform(.78, .985), r.uniform(.40, .75)], p=[.72, .28]); s = np.clip((v - a) / (b - a), 0, 1)
+            half = r.uniform(.050, .078) / mm * w * SS * (1 - .62 * s ** 1.8) * S(0, .05, s + .012) * ((v > a) & (v < b)); d = np.abs(x0[None] - x[:, None] * w * SS); c = np.clip(half[:, None] + .5 - d, 0, 1) * (half[:, None] > 0); tone = r.uniform(.72, 1.) * (.58 + .42 * np.sqrt(np.clip(1 - (d / np.maximum(half, .6)[:, None]) ** 2, 0, 1))); g = r.random(); acc = acc * (1 - c[..., None]) + c[..., None] * np.stack([tone, np.full_like(tone, g), np.ones_like(tone)], 2)
+        o = acc.reshape(h, w, SS, 3); a = o[..., 2:3]; col = (o[..., :2] * (a + 1e-3)).sum(2) / (a + 1e-3).sum(2); y, x = cell // 8 * h, cell % 8 * w; im[y:y + h, x:x + w] = np.concatenate([col, a.mean(2)], 2)
+    # round every hair its own colour runs on, or the smaller pictures of it would mix in grey
+    from scipy.ndimage import distance_transform_edt; j = distance_transform_edt(im[..., 2] < .25, return_indices=True)[1]; im[..., :2] = im[j[0], j[1], :2]; im = (np.clip(im, 0, 1) * 255 + .5).astype('u1'); Image.fromarray(im).save(out + '/beard.jpg', quality=88, subsampling=0, optimize=True); Image.fromarray(im).resize((W // 2, h), Image.LANCZOS).save(out + '/beard-512.jpg', quality=88, subsampling=0, optimize=True); print('beard: hair covers', (im[..., 2].mean() / 255).round(3), [os.path.getsize(f'{out}/beard{k}.jpg') // 1024 for k in ('', '-512')], 'KB')
+
+
 def main(out):
     a = [strip(11, 9, 26, .74, .150, .5, stray=9, start=(0, .055)), strip(23, 7, 32, .70, .170, 1., stray=12, start=(0, .055), end=(.80, 1.)), strip(37, 8, 15, .80, .115, .35, stray=14, start=(0, .07), end=(.70, 1.)), strip(41, 3, 13, .34, .110, .9, stray=8, start=(0, .05), end=(.80, 1.)),
          strip(53, 11, 24, .90, .125, 0, stray=16, loop=True), strip(67, 6, 80, .46, .300, 0, stray=14, loop=True, twist=1.), singles(71, 12, (7.0, 11.0), start=(0, .10), end=(.62, 1.)), band()]
     im = np.concatenate(a, 1); im = (np.clip(im, 0, 1) * 255 + .5).astype('u1'); Image.fromarray(im).save(out + '/strands.jpg', quality=90, subsampling=0); Image.fromarray(im).resize((512, 512), Image.LANCZOS).save(out + '/strands-512.jpg', quality=90, subsampling=0); return im
 
 
-if __name__ == '__main__': im = main(sys.argv[1]); print(im.shape, 'filled', [(im[:, k * 128:(k + 1) * 128, 2].mean() / 255).round(2) for k in range(8)])
+if __name__ == '__main__' and sys.argv[2:] == ['beard']: beard(sys.argv[1])
+elif __name__ == '__main__': im = main(sys.argv[1]); print(im.shape, 'filled', [(im[:, k * 128:(k + 1) * 128, 2].mean() / 255).round(2) for k in range(8)])

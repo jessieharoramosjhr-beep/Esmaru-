@@ -72,7 +72,7 @@ class Body:
         s.P = np.concatenate([P, bP]); s.I = np.concatenate([hI, bI]); s.part = np.r_[part, np.ones(len(bP))]; s.UV = np.concatenate([t['hUV'], t['buv']]); s.F = np.concatenate([F, np.zeros((len(bP), 6, 3))])
         bW = np.concatenate([BA @ t['bW'], np.pad(t['nW'], ((0, 0), (0, 30)))])[t['pi']]; s.W = np.concatenate([np.pad(t['hW'], ((0, 0), (0, 30))), bW])
         # the seam between neck and body: both sides share place and weights
-        f, inv = weld(s.P, 2e-5); s.P = s.P[f][inv]; s.W = s.W[f][inv]; s.neck_blend(); s.collar(); s.soften(); own = getattr(faces.CAST.get(who), 'shape', None); s.P = own(s.P, s.W, O * G) if own else s.P; s.unfold(getattr(faces.CAST[who], 'UNFOLD') == 'soft') if getattr(faces.CAST.get(who), 'UNFOLD', False) else None; s.wrists(); s.N = smooth_normals(s.P, s.I)
+        f, inv = weld(s.P, 2e-5); s.P = s.P[f][inv]; s.W = s.W[f][inv]; s.neck_blend(); s.collar(); s.soften(); own = getattr(faces.CAST.get(who), 'shape', None); s.P = own(s.P, s.W, O * G) if own else s.P; s.face(who); s.unfold(getattr(faces.CAST[who], 'UNFOLD') == 'soft') if getattr(faces.CAST.get(who), 'UNFOLD', False) else None; s.wrists(); s.N = smooth_normals(s.P, s.I)
         s.extras()
 
     def skull(s):
@@ -110,6 +110,16 @@ class Body:
             for b in (2, 13, 14): off = W[:, b] * (1 - nk) * k; W[:, b] -= off; W[:, clav] += off * .55; W[:, 1] += off * .45
         f, inv = weld(P); V = Smoother(len(f), inv[s.I]).run(W[f], (high * smoothstep(.35, .50, a) * (1 - smoothstep(1.2, 1.4, a)))[f], 6, .5); s.W = (V / V.sum(1, keepdims=True))[inv]
 
+    def face(s, who):
+        """the last hand on the finished head: face() in their own file (sculpt.py)"""
+        own = getattr(faces.CAST.get(who), 'face', None); s.mouth = np.zeros(3)
+        if not own: return
+        n = s.nh; before = s.P.astype(float); P = before[:n].copy(); own(P, s.I[(s.I < n).all(1)], s.eyes, s.part[:n], True); s.P[:n] = P; s.mouth = (P - before[:n])[s.part[:n] == 2].mean(0)      # teeth and tongue go along with the lining of the mouth
+        # the neck hangs on the jaw: where the two meet they stay together, and over the next nine centimetres the throat takes up what the jaw has moved
+        from scipy.sparse.csgraph import laplacian; from scipy.sparse import coo_matrix; from scipy.sparse.linalg import spsolve; from scipy.spatial import cKDTree
+        f, inv = weld(before, 2e-5); T = inv[s.I]; m = len(f); D = np.zeros((m, 3)); D[inv[:n]] = P - before[:n]; head = np.zeros(m, bool); head[inv[:n]] = 1; body = np.zeros(m, bool); body[inv[n:]] = 1; X = before[f]; seam = np.flatnonzero(head & body); near = body & ~head; near[near] = cKDTree(X[seam]).query(X[near])[0] < .09
+        e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); e = np.concatenate([e, e[:, ::-1]]); A = coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (m, m)).tocsr(); A.data[:] = 1; L = laplacian(A).tocsr(); k = np.flatnonzero(near); D[k] = np.stack([spsolve(L[k][:, k].tocsc(), -(L[k] @ np.where(near[:, None], 0, D))[:, i]) for i in range(3)], 1); s.P[n:] = (before + D[inv])[n:]; print('the neck follows the jaw: %d points, by at most %.1f mm' % (len(k), np.abs(D[k]).max() * 1000))
+
     def soften(s):
         """the join of neck and shoulders, where two surfaces of different fineness meet, relaxed into one"""
         t = s.t; f, inv = weld(s.P); T = inv[s.I]; y = s.W0[t['hv'] >= 0][:, 1]; r = s.W0[t['hv'] >= 0]; from scipy.spatial import cKDTree
@@ -143,7 +153,7 @@ class Body:
         """lashes are placed later, hair by hair; teeth and tongue go with the jaws they stand in"""
         t = s.t; b = Base(); X = []
         for nm, groups in (('teeth', ('helper-upper-teeth', 'helper-lower-teeth')), ('tongue', ('helper-tongue',))):
-            q = np.unique(b.quads(*groups)[0]); q = q[~np.isnan(s.V[q, 0])]; go, L = affine(t['V'][q], s.V[q]); X.append(dict(P=go(t[f'x_{nm}_P']), F=np.einsum('ij,nkj->nki', L, t[f'x_{nm}_F'].reshape(-1, 6, 3)), UV=t[f'x_{nm}_UV'], I=t[f'x_{nm}_I'], tag=int(t[f'x_{nm}_tag'])))
+            q = np.unique(b.quads(*groups)[0]); q = q[~np.isnan(s.V[q, 0])]; go, L = affine(t['V'][q], s.V[q]); X.append(dict(P=go(t[f'x_{nm}_P']) + s.mouth, F=np.einsum('ij,nkj->nki', L, t[f'x_{nm}_F'].reshape(-1, 6, 3)), UV=t[f'x_{nm}_UV'], I=t[f'x_{nm}_I'], tag=int(t[f'x_{nm}_tag'])))
         s.x = X
 
     def light(s, over=None):
@@ -151,8 +161,9 @@ class Body:
         P, I = s.P, s.I; f, inv = weld(P)
         if over is not None: P2, I2 = np.concatenate([P[f], over[0]]), np.concatenate([inv[I], over[1] + len(f)])
         else: P2, I2 = P[f], inv[I]
-        N2 = np.concatenate([s.N[f], np.zeros((len(P2) - len(f), 3))]); arms = s.W[f][:, [3, 4, 5, 6, 18, 19, 20, 21]].sum(1); far = np.r_[np.where(arms > .4, .05, .30), np.zeros(len(P2) - len(f))]; ao, cone = ambient(P2, I2, N2, np.arange(len(f)), far, n=48); ao, cone = ao[:len(f)], cone[:len(f)]; sm = Smoother(len(f), inv[I]); ao = sm.run(ao[:, None], np.ones(len(f)), 1, .4)[:, 0]; cone = sm.run(cone, np.ones(len(f)), 2, .5); cone[:, :3] /= np.linalg.norm(cone[:, :3], axis=1, keepdims=True).clip(1e-6); s.ao, s.cone = ao[inv], cone[inv]
+        N2 = np.concatenate([s.N[f], np.zeros((len(P2) - len(f), 3))]); arms = s.W[f][:, [3, 4, 5, 6, 18, 19, 20, 21]].sum(1); far = np.r_[np.where(arms > .4, .05, .30), np.zeros(len(P2) - len(f))]; ao, cone = ambient(P2, I2, N2, np.arange(len(f)), far, n=48, thin=.0022); ao, cone = ao[:len(f)], cone[:len(f)]; sm = Smoother(len(f), inv[I]); ao = sm.run(ao[:, None], np.ones(len(f)), 1, .4)[:, 0]; cone = sm.run(cone, np.ones(len(f)), 2, .5); cone[:, :3] /= np.linalg.norm(cone[:, :3], axis=1, keepdims=True).clip(1e-6); s.ao, s.cone = ao[inv], cone[inv]
 
 
 if __name__ == '__main__':
     who = os.path.basename(sys.argv[2])[:-5]; p = Body(sys.argv[1], sys.argv[2], who); p.light(); print('points', len(p.P), 'triangles', len(p.I), 'tall', p.P[:, 1].max().round(3), 'eyes', p.eyes.round(4).tolist()); np.savez_compressed(sys.argv[3], P=p.P, N=p.N, I=p.I, UV=p.UV, W=p.W, F=p.F, part=p.part, ao=p.ao, cone=p.cone, eyes=p.eyes, nh=p.nh, O=p.O, K=p.K, ring=p.ring, cut=p.cut, seam=p.W0[p.t['hv'] >= 0], skull=p.skull(), names=p.t['names'], **{f'x_{k}_{q}': v for k, x in zip(('teeth', 'tongue'), p.x) for q, v in x.items()})
+    import unlap; z, k = unlap.unlap(np.load(sys.argv[3], allow_pickle=True)); print('triangles moved off another part of the body in the picture', k); np.savez_compressed(sys.argv[3], **z)

@@ -173,7 +173,7 @@ wears what. What changed is how it is made.
   running, kneeling and with the hands up, from the front and behind. Run it after any change to a garment or a body. Two at once: `PART=0/2` and `PART=1/2`; the young alone: `YOUNG=1`.
 - **Still to do:** short fleece capes bunch at a raised arm; the ends of a sash and a pouch sit a little stiffly; a thin wavy line where sash and skirt meet; sitting, strong wind, blood
   and wet hide on the tops have not been looked at close; the cost on a real phone is not measured. The villagers get the same cloth but have not been looked at one by one. Lisuna's
-  and Mateo's own outfits and the Castilians come next (Gil is done, see below).
+  own outfit and the other Castilians come next (Gil and Mateo are done, see below).
 
 ## Gil's clothes, cut and sewn (25 Dec, WEAR16)
 
@@ -197,6 +197,43 @@ but still stocky with a beer belly from over drinking."* Before, the same day: *
 - **In the shade** the red stays red: light from the sky is only a little blue on cloth. Boots are dull and darker at the foot (walked in, on black sand), so they never mirror the sky.
 - **The check:** `node tests/gil.cjs`, pictures in `qa/gil/`.
 - **For the other Castilians:** the same tools and the same module are ready; each needs a pattern of their own. `solids.cap` makes the cap for any head, and `S.part('cap', off=True)` lets a scene take it off.
+
+## Mateo's clothes, cut and sewn (25 Dec, WEAR16)
+
+Jessie, 25 Dec 2026, asked which clothes he steps ashore in: *"His usual clothes"*. They are the ones on `concepts/mateo/outfit-sheet.png`, cut for his own body in `tools/wear/sets/mateo-day.py`.
+History behind each piece: [CASTILIAN-DRESS.md](research/CASTILIAN-DRESS.md), sections 2 and 8.
+
+| Layer | What |
+|---|---|
+| Hose | dark brown twill, cut on the bias to the leg, a stitched seam down the front; rings at the ankle, a little bag at the knee |
+| Shirt | white linen, seen at the neck and in a frill at the wrists |
+| Doublet | madder-red wool, close in the body, cloth buttons down the breast and along the forearms, short skirts open in front |
+| Coat | brown-green wool, open, no sleeves, deep caps over the shoulders, to the middle of the thigh |
+| Belt | brown leather with a brass buckle: over the coat at the back, through a slit in each side seam, over the doublet in front, so the coat's fronts hang free. A pouch on his right, a dagger on his left |
+| Boots | ankle boots tied with a thong |
+| Cap | big, soft, dark brown; it comes off (X at his reflection) |
+
+- Worn whenever he wears his usual clothes (`WHO` in `055zzz7k-wear.js`). The other clothes in his wardrobe are the old ones, taken in to his body: next section.
+- **Known:** the red and the green come out paler than on the drawing; the front corners of the coat's hem hang unevenly; the sole of the boot is a little shorter than the toe.
+- **Not made yet:** the lord's outfit.
+
+## Why he looked huge in clothes, and what was done (25 Dec, TAILOR16)
+
+Jessie, 25 Dec 2026: *"Why does he look so big whenever he has clothes on? I feel like the clothes make him look huge."* Because they were:
+
+| Around him, in cm | Mateo himself | The old clothes on him | Taken in |
+|---|---|---|---|
+| Chest | 92 | 114 | 104 |
+| Waist | 66 | 114 | 81 |
+
+- **Three causes.** The game cut every garment on its general body (a waist of 98 cm). From the chest the cloth fell straight down, so nobody had a waist. And 055zt pushed every point out by another 1.8 cm so
+  that his old skin would not show through: 11 cm more round the chest, and the same again round each arm and leg.
+- **Now** every old garment is laid on his own skin once, when he puts it on (`055zzz7m-tailor.js`): half a centimetre to two centimetres off it, close at the shoulder, looser where it was looser. Sleeves and hose go round
+  their own limb. Skirts, tabards and cloaks still hang free. The skin under the cloth is left out, so none shows through. It costs a tenth to a fifth of a second for each outfit, and nothing while he is drawn.
+- **Close is right for his time.** Castilian men laced their hose to the doublet at the waist **[S]** (below, "History behind it"), and that only holds if it is cut to the waist **[G]**. How many millimetres of room: **[G]**.
+- **The measure in the test:** `ROWS=3 node tests/mateo-model.cjs lab` puts a tape round him, the clothes before and the clothes now, and fails if they stand further off again.
+- **His arms** made him look wide too: they were held 25 to 28 degrees from his sides, to clear clothes that thick. The room they need is now measured on his own body (`MATEO16.hang`, `armRoom16` in `023`): 3 to 9 degrees, his hands 6 to 14 cm further in.
+- **For everyone else:** the same module can take in anybody's old clothes; only Mateo's go through it so far. Whoever has sewn clothes (Gil, and Mateo in his usual ones) needs none of it.
 
 ## What fell short on 24 Dec
 

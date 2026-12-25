@@ -1,0 +1,51 @@
+{
+ "label": "E S M A R U   /   25 DECEMBER 2026   •   BLOOD ON BARE SKIN",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page adds to the pages of 25 December that follow it.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Blood and wounds on the new people",
+   "sections": [
+    [
+     "What was wrong",
+     "The people with faces of their own took blood on their clothes and none on their skin: a cut across Toma's chest bled down his kilt from nowhere.",
+     "qa/wounds/on-skin.jpg"
+    ],
+    [
+     "Now",
+     "Their skin takes the same wounds and the same blood as every other body. It runs downhill as they stand, soaks into what they wear, dries brown and washes off."
+    ],
+    [
+     "Rules",
+     "No wound lands in the fold of an elbow or a knee. On the head a mark is shorter, as a head is round and small. Shown with care, never for show."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Blood and wounds in the leads' skin",
+   "sections": [
+    [
+     "What was built",
+     "055zzzzzg patches the skin shader of 055zzz7a (\"lead\") with the blood map and the wounds of 055zzzzze. The place on the body is worked out for each dot on the screen from the model at rest."
+    ],
+    [
+     "Test",
+     "tests/wounds-models.cjs: Toma, Oren, Ralena, Mateo, Aulinai and Lisuna, cut, bitten and shot in the lab; before and after compared; the next person drawn must be clean."
+    ],
+    [
+     "Not measured",
+     "A real phone."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Blood on bare skin, 25 December",
+   "images": [
+    [
+     "qa/wounds/on-skin.jpg",
+     "Toma, Oren, Ralena, Mateo, Aulinai and Lisuna, before and after."
+    ]
+   ]
+  }
+ }
+}

@@ -10,7 +10,7 @@ from scipy.spatial import cKDTree
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from PIL import Image
-import cut, body as BD
+import cut, under, body as BD
 from cut import C, WORK, f8, i4
 from body import Body, IDLE, POSES, G, S as step
 from bake import mean
@@ -32,6 +32,12 @@ def weights(B, st, z, X):
     for r in np.unique(reg): m = reg == r; t = B.T[ok[r][B.T].all(1)]; i, w, d = cut.nearest(x[m], P, t, .6); W[m] = np.einsum('ij,ijk->ik', w, B.w[t[i]]); D[m] = np.maximum(d, 0)
     e = of[np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]])]; e = e[e[:, 0] != e[:, 1]]; e = np.unique(np.sort(e, 1), axis=0); i, j = np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]]; A = coo_matrix((np.ones(len(i)), (i, j)), (n, n)).tocsr(); deg = np.asarray(A.sum(1)).ravel().clip(1); A = coo_matrix((1 / deg[A.tocoo().row], (A.tocoo().row, A.tocoo().col)), (n, n)).tocsr()
     h = float(z['h']); W = even_out(A, W, int(24 / h)); hang = step(.012, .06, D)[:, None]; W2 = even_out(A, W, int(90 / h ** 1.5), lock=1 - hang); W = W * (1 - hang) + W2 * hang; W /= W.sum(1, keepdims=True)
+    if getattr(st, 'ride', False):       # what lies on another garment moves with that garment, not with the skin far below: else the sleeve of a doublet follows the arm and comes out through the back of the coat over it
+        lay_ = np.zeros(n, int); lay_[of[::-1]] = lay[::-1]; Tw = of[T]; nr = cut.normals(x, Tw)
+        for l_ in sorted(set(lay_))[1:]:
+            m = np.where(lay_ == l_)[0]; t = Tw[(lay_[Tw] < l_).all(1)]; k, w, d = cut.nearest(x[m], x, t, .035); q = t[np.maximum(k, 0)]; f = np.where((k >= 0) & (np.einsum('ij,ijk,ik->i', w, nr[q], nr[m]) > .5), 1 - step(.014, .034, np.abs(d)), 0.)[:, None]; W[m] = W[m] * (1 - f) + np.einsum('ij,ijk->ik', w, W[q]) * f
+            lock = np.ones((n, 1)); lock[m] = 0; W = even_out(A, W, int(7 / h), lock=lock)
+        W /= W.sum(1, keepdims=True)
     # sway: how far below the last place that rests on the body
     held = (D < .010); s = np.zeros(n); y = x[:, 1]; dist = np.where(held, 0., 9.); L = {}; ed = np.linalg.norm(x[i] - x[j], axis=1)
     for _ in range(int(130 / h)): c = dist[j] + ed; m = np.full(n, 9.); np.minimum.at(m, i, c); new = np.minimum(dist, m); done = np.abs(new - dist).max() < 1e-5; dist = new; 
@@ -98,14 +104,17 @@ def back(B, Q):
 def four(W): W = np.maximum(W - np.sort(W, 1)[:, -5:-4], 0); o = np.argsort(-W, 1)[:, :4]; w = np.take_along_axis(W, o, 1); w /= w.sum(1, keepdims=True); q = np.floor(w * 255 + .5).astype(int); q[:, 0] += 255 - q.sum(1); return np.where(q > 0, o, 0), q
 
 
-def hidden(B, Q, I, parts):
-    """skin that nobody can ever see, because cloth that never comes off lies over it, well away from any edge"""
+def hidden(B, Q, I, parts, join=0., closed=None):
+    """skin that nobody can ever see, because cloth that never comes off lies over it, well away from any edge. join (metres; a set's JOIN): the skin's net is made of many patches that only lie side by side; points this near
+    to each other count as neighbours. Without it a covered patch of less than 140 points is taken for a single spot and drawn after all, and comes through the hose at every step.
+    closed = (low, high), metres (a set's CLOSED): between these heights the innermost garment is closed all round, legs and trunk; in the groin no ray finds it, because there is only a fold between the thighs"""
     off = [i for i, q in enumerate(parts) if q['off']]; T = I[0][~np.isin(Q['part'][I[0][:, 0]], off)]; P = B.put(IDLE); n = cut.normals(P, B.T); e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); a = np.cross(n, [0, .3, 1.]); a /= np.linalg.norm(a, axis=1, keepdims=True).clip(1e-9); b = np.cross(n, a); best = np.zeros(len(P)); main_ = np.zeros(len(P), bool)
     for u, v in ((0, 0), (.5, 0), (-.5, 0), (0, .5), (0, -.5), (.9, .0), (-.9, 0), (0, .9), (0, -.9)): t, w, d = cut.rays(P - n * .010, n + a * u + b * v, Q['X'], T, .12); h = (t >= 0) & (d < .065); best += h; main_ |= h if (u, v) == (0, 0) else False
-    hit0 = main_.copy(); best = main_ & (best >= 6); e2 = np.concatenate([B.T[:, [0, 1]], B.T[:, [1, 2]], B.T[:, [2, 0]]]); g = coo_matrix((np.ones(len(e2)), (e2[:, 0], e2[:, 1])), (len(P), len(P))); g = g + g.T
+    hit0 = main_.copy(); best = main_ & (best >= 6); e2 = np.concatenate([B.T[:, [0, 1]], B.T[:, [1, 2]], B.T[:, [2, 0]]]); g = coo_matrix((np.ones(len(e2)), (e2[:, 0], e2[:, 1])), (len(P), len(P))); g = g + g.T; pr = cKDTree(P).query_pairs(join, output_type='ndarray') if join else []; g = g if not len(pr) else g + (lambda q: q + q.T)(coo_matrix((np.ones(len(pr)), (pr[:, 0], pr[:, 1])), (len(P), len(P))))
     for want in (False, True):                                          # single spots, bare or covered, are a ray through a fold, not a hole
         i = np.where(best == want)[0]; c, lab = connected_components(g.tocsr()[i][:, i]); few = np.bincount(lab) < 140; open_ = np.bincount(lab, ~hit0[i]) >= 6; few &= want | ~open_; best[i[few[lab]]] = not want      # (but six points side by side with nothing straight in front of them are an opening: a neck slit)
     for q in ([] if not os.environ.get('WEAR_SAY') else [best]): i = np.where(~hit0)[0]; c, lab = connected_components(g.tocsr()[i][:, i]); print([(int(k), np.round(P[i[lab == j]].mean(0), 2).tolist()) for j, k in enumerate(np.bincount(lab)) if k < 200])
+    if closed: best |= (P[:, 1] > closed[0]) & (P[:, 1] < closed[1]) & (B.w[:, [i for q in 'LR' for i in BD.ARM[q]]].sum(1) < .3)
     # not by a hand's breadth from where the covering ends: the last centimetres before an edge stay drawn
     bare = np.where(~best)[0]; d = cKDTree(P[bare]).query(P)[0] if len(bare) else np.full(len(P), 9.); lim = .022; o = np.zeros(len(B.P), np.uint8); o[B.of] = np.where(best & (d > lim), 255, 0); s = best & (d <= lim); o[B.of[s]] = np.round(20 * d[s] / lim).astype(np.uint8); return o
 
@@ -116,13 +125,14 @@ def write(name, tag='', slug=None, res=None, log=print):
     order = sorted(range(len(parts)), key=lambda i: (st.parts[i]['off'], i)); lists = []; groups = [{} for _ in parts]; far = []
     for i in order: q = I[0][Q['part'][I[0][:, 0]] == i]; groups[i]['near'] = [int(sum(map(len, lists)) * 3), int(len(q) * 3)]; lists.append(q)
     for i in order: q = I[1][Q['part'][I[1][:, 0]] == i]; groups[i]['far'] = [int(sum(map(len, far)) * 3), int(len(q) * 3)]; far.append(q)
-    hd = hidden(B, Q, I, st.parts); skin_n = (json.load(open(f"{GAME}people/{B.slug}.json"))['blocks']['skin'][1] // 48) if os.path.exists(f"{GAME}people/{B.slug}.json") else len(hd); hh = np.zeros(skin_n, np.uint8); k = min(len(hd), skin_n); hh[:k] = hd[:k]
+    hd = hidden(B, Q, I, st.parts, getattr(M, 'JOIN', 0.), getattr(M, 'CLOSED', None)); skin_n = (json.load(open(f"{GAME}people/{B.slug}.json"))['blocks']['skin'][1] // 48) if os.path.exists(f"{GAME}people/{B.slug}.json") else len(hd); hh = np.zeros(skin_n, np.uint8); k = min(len(hd), skin_n); hh[:k] = hd[:k]
     blocks, raw, at = {}, [], 0
     for k, a in dict(points=r, near=np.concatenate(lists).astype('<u2'), far=np.concatenate(far).astype('<u2'), hide=hh).items(): b = a.tobytes(); b += b'\0' * (-len(b) % 4); blocks[k] = [at, len(b)]; raw.append(b); at += len(b)
-    out = GAME + 'wear/'; os.makedirs(out, exist_ok=True); fn = name + (tag and '@' + tag); raw = b''.join(raw); open(out + fn + '.bin', 'wb').write(raw)
+    out = GAME + 'wear/'; os.makedirs(out, exist_ok=True); fn = name + (tag and '@' + tag); raw = b''.join(raw)
     if not tag: shutil.copy(f'{WORK}/{name}/{name}-fold.jpg', out + name + '-fold.jpg')
     v = hashlib.md5(raw + open(out + name + '-fold.jpg', 'rb').read()).hexdigest()[:8]; mj = [{k: x for k, x in dict(name=m.name, kind=m.kind, dye=list(m.dye), dye2=list(m.dye2) if m.dye2 else None, weave=m.weave, rough=m.rough, sheen=m.sheen, thick=round(m.thick * 1e-3, 5), wear=m.wear, **{k: getattr(m, k) for k in ('mend', 'trans', 'salt') if hasattr(m, k)}).items() if x is not None} for m in mats]
     j = dict(version=1, set=name, who=B.slug, pics=v, uvScale=UV, n=n, stride=40, blocks=blocks, box=[r['p'].min(0).round(3).tolist(), r['p'].max(0).round(3).tolist()], fold=dict(size=int(l['size'])), materials=mj, parts=[{k: v2 for k, v2 in q.items()} for q in st.parts], groups=[dict(part=i, near=groups[i]['near'], far=groups[i]['far'], unless=st.parts[i].get('unless')) for i in order], **({'hat': st.hat} if getattr(st, 'hat', None) else {}), **getattr(M, 'JSON', {}))
+    j, raw = under.split(j, raw, log=log); v = j['pics'] = hashlib.md5(raw + open(out + name + '-fold.jpg', 'rb').read()).hexdigest()[:8]; open(out + fn + '.bin', 'wb').write(raw)      # what a coat covers is drawn only without it
     json.dump(j, open(out + fn + '.json', 'w'), separators=(',', ':'), default=float); f = out + 'sets.json'; a = json.load(open(f)) if os.path.exists(f) else {}; e = a.setdefault(name, {'on': [], 'v': v}); e['v'] = v; e['on'] = ([B.slug] + [s for s in e['on'] if s != B.slug]) if not tag else e['on'] + [B.slug] * (B.slug not in e['on']); e.update({'cap': 1} if getattr(st, 'hat', None) else {}); e.update({'for': M.FOR} if hasattr(M, 'FOR') else {}); json.dump(a, open(f, 'w'), indent=1); log(f'  {fn}: {n} points, {len(I[0])} near and {len(I[1])} far triangles, {len(raw) // 1024} kB; skin hidden {round(100 * (hd == 255).mean())} percent'); return j, Q, I, B, st, hd
 
 
