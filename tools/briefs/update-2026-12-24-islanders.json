@@ -1,0 +1,100 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   THE KEILAN",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The Keilan are brown, and no two alike",
+   "sections": [
+    [
+     "What Jessie asked",
+     "24 December 2026: \"Make sure none of these people look white. They're literally from the Canary Islands, or they're based off of people from there, so it wouldn't make sense that they would be white.\" And then: \"There should be variations.\""
+    ],
+    [
+     "The range",
+     "Every Keilan is brown. How deep the skin is runs from a light brown (Bram, Kellan) to a deep one (Ivo, Dara). The undertone varies on its own, from Kellan's olive through golden to Ivo's red-brown. Families sit near each other: Hesa and Tavi look like sisters.",
+     "qa/keilan-look/1-day.jpg"
+    ],
+    [
+     "Hair and eyes",
+     "Black or dark brown hair, grey or white with age. Brown or near-black eyes; about one in four hazel, amber or green."
+    ],
+    [
+     "Light",
+     "Judge skin in the running game, by day, at dusk and by the fire, never only in the skin picture. Brown skin takes a narrow, soft shine. A broad white one washes it out to tan. Arms, chest and legs are as deep as the face."
+    ],
+    [
+     "The exceptions",
+     "The Pale Ones keep their own chalk design. Someone starving turns an ashen, yellowish brown, never white. Settlers keep the looks of where they come from."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Who the Keilan are to look at",
+   "sections": [
+    [
+     "What Jessie asked",
+     "24 December 2026: none of the Keilan look white. They are based on the people of the Canary Islands. And there should be variations between them."
+    ],
+    [
+     "In the world",
+     "Brown skinned, every one, from light brown to deep brown and from olive to red-brown, with dark hair that greys with age. The named cast keep the skin their own entries give them. New islanders, children apart, are drawn from the same range; children take after their two parents."
+    ],
+    [
+     "Aulinai",
+     "Starved and cold, she turns an ashen, yellowish brown. Only the Pale Ones are white, and that is what frightens people about them."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The Keilan's looks",
+   "sections": [
+    [
+     "Why they looked white",
+     "The table of peoples (055k) gave islanders light skin and one in ten blond hair, over the skin the cast file gives. In Lisuna's days its sweep never ran, so islanders without an entry kept any random skin. The body shader laid a broad white shine on every skin."
+    ],
+    [
+     "What changed",
+     "Depth and undertone now vary on their own inside a brown range. Looks are given the first time anyone is asked for, and the sweep also runs with the picture. Brown skin keeps a third of the old shine when dry; hands follow the arm."
+    ],
+    [
+     "Old saves",
+     "Islanders saved with the light skins are put right when the world loads, keeping their order from lighter to darker. The named cast go back to their own entries."
+    ],
+    [
+     "The test",
+     "tests/keilan-look.cjs: the village, two hundred more islanders, an older save, and rows of five photographed by day, at dusk and at night."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "The Keilan by day, dusk and night",
+   "images": [
+    [
+     "qa/keilan-look/1-day.jpg",
+     "Ralena, Asha, Oren, Dara and Ivo at noon."
+    ],
+    [
+     "qa/keilan-look/2-day.jpg",
+     "Amara, Tobin and Bram at noon."
+    ],
+    [
+     "qa/keilan-look/3-day.jpg",
+     "Willa, Kellan, Hesa and Tavi at noon."
+    ],
+    [
+     "qa/keilan-look/4-dusk.jpg",
+     "The first five at dusk."
+    ],
+    [
+     "qa/keilan-look/5-dusk.jpg",
+     "Willa, Lina, Kellan, Hesa and Tavi at dusk."
+    ],
+    [
+     "qa/keilan-look/6-fire.jpg",
+     "By the village fire at night."
+    ]
+   ]
+  }
+ }
+}

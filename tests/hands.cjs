@@ -24,8 +24,10 @@ async function lab(q,sub,name,views){
       await set(state,'upper');await p.waitForTimeout(700);const rows=[],t=Date.now();while(Date.now()-t<secs*1000){rows.push(await J(`[...BHANDS.st.values()].slice(-1).map(s=>[...s[0].a,...s[1].a])[0]||[]`));await p.waitForTimeout(110)}
       assert(rows.length>10&&rows.every(r=>r.length===40&&r.every(Number.isFinite)),name+': bad finger angles in '+state);
       return {n:rows.length,range:rows[0].map((_,i)=>Math.max(...rows.map(r=>r[i]))-Math.min(...rows.map(r=>r[i]))),mean:rows[0].map((_,i)=>rows.reduce((a,r)=>a+r[i],0)/rows.length)}};
-    for(const [i,[s,v]] of views.entries()){await set(s,v);await p.waitForTimeout(900);const png=await p.screenshot({path:`${OUT}/${name}-${i+1}-${v}.png`});
-      const lit=await p.evaluate(async b=>{const im=new Image();im.src='data:image/png;base64,'+b;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>95&&d[i]>d[i+2]*1.25)n++;return n/(d.length/4)},png.toString('base64'));
+    // The lab's camera aims where the last frame left the hand, so on a busy machine a quick gesture can outrun it: look again.
+    for(const [i,[s,v]] of views.entries()){await set(s,v);await p.waitForTimeout(900);let lit=0;
+      for(let k=0;k<8&&lit<=.02;k++){if(k)await p.waitForTimeout(400);const png=await p.screenshot({path:`${OUT}/${name}-${i+1}-${v}.png`});
+        lit=await p.evaluate(async b=>{const im=new Image();im.src='data:image/png;base64,'+b;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>95&&d[i]>d[i+2]*1.25)n++;return n/(d.length/4)},png.toString('base64'))}
       assert(lit>.02,`${name} ${v}: no skin in the picture (${(lit*100).toFixed(1)}%)`)}
     const r=await (async()=>name==='mateo'?{hands:await J('ALVARO_MESH.hands'),err:await J('[ALVARO_MESH.handErr||null,HANDSKIN.err||null,BHANDS.err||null]')}:{hands:await J('LISUNA_BODY.hands||null'),err:await J('[LISUNA_BODY.handErr||null,HANDSKIN.err||null,BHANDS.err||null,HANDMOTION16.err]')})();
     assert(r.err.every(x=>x===null),name+' '+JSON.stringify(r.err));
@@ -51,7 +53,7 @@ async function game(){
     const c=await b.newContext({viewport:{width:1040,height:620},serviceWorkers:'block'});await pad.install(c);await c.addInitScript(()=>{window.__HH_TEST=1;localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:1,reduce:false}))});
     const p=await c.newPage();p.on('pageerror',e=>errs.push(e.stack||e.message));const G=s=>p.evaluate(s=>__fix111.ev(s),s),J=async s=>JSON.parse(await G(`JSON.stringify(${s})`));
     await p.goto(`http://127.0.0.1:${server.address().port}/index.html?qa`,{timeout:120000});await p.waitForFunction(()=>window.__fix111&&!document.getElementById('boot110'),null,{timeout:180000});
-    await pad.choose(p,'The Story','#screen');await p.waitForSelector('#secondKnock');await pad.press(p,pad.B);await p.waitForSelector('#screen [data-own16]');await pad.choose(p,'^Yes','#screen');
+    await pad.choose(p,'The Story','#screen');await p.waitForSelector('#secondKnock');await pad.asMateo(p);await p.waitForSelector('#screen [data-own16]');await pad.choose(p,'^Yes','#screen');
     await p.waitForFunction(()=>__fix111.ev('running && HH.two1125.find().length === 2'),null,{timeout:180000});
     await G(`(()=>{try{endStoryScene69(false)}catch(_){}CINE84.on=false;closePanel();paused=inMenu=false;tod=.22;P.hp=100;P.pitch=-.05;S.viewmodel=true;CB.holster=false;for(const i of ['sword_3','axe_3'])inv[i]=1;hotbar[0]='sword_3';hotbar[1]='axe_3';hotbar[2]=null;sel=0;return 1})()`);
     const shot=n=>p.screenshot({path:`${OUT}/${n}.png`,timeout:120000}),see=async()=>{await p.waitForFunction(()=>__fix111.ev('HAND1214.contact()&&HAND1214.contact().age<.6'),null,{timeout:60000})};

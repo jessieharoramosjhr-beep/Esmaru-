@@ -1,0 +1,39 @@
+// What the game itself makes of each of Jessie's people, one file each: size, bones, the clothes on their mesh, their colours.
+// tools/people/person.py puts their own head and body on exactly these bones, so every pose and garment still fits.
+//   node tools/people/dump.cjs <folder to write> [slug ...]      needs playwright; CHROME may name a browser
+const fs = require('fs'), path = require('path'), http = require('http'), { chromium } = require('playwright');
+const ROOT = path.join(__dirname, '../../game'), [OUT, ...ONLY] = process.argv.slice(2); if (!OUT) { console.log('where to?'); process.exit(1); } fs.mkdirSync(OUT, { recursive: true });
+const TYPE = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const server = http.createServer((q, r) => { const f = path.resolve(ROOT, '.' + new URL(q.url, 'http://x').pathname); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': TYPE[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
+const CAST = JSON.parse(fs.readFileSync(ROOT + '/story/cast.json')), PEOPLE = {};
+(function walk(o) { if (o && typeof o === 'object') { if (String(o.id || '').startsWith('orig.') && (o.dna || o.hair)) PEOPLE[o.id] = o; Object.values(o).forEach(walk); } })(CAST.people);
+// two of the first days are made by the scenes that need them, not by the cast list: Aulinai (055zzzb) and Oswin Reed as a Pale (055zzzc)
+PEOPLE['orig.aulinai'] = { name: 'Aulinai', age: 19, extra: 'aulinai' }; PEOPLE['pale.oswin-reed'] = { name: 'Oswin Reed', age: 47, extra: 'oswin' };
+// and Ralena at thirty-two, in her memory of the raid (055zzzl): the same person, so everything the game draws from her name is the same
+PEOPLE['orig.ralena-young'] = { ...PEOPLE['orig.mira-vale'], age: 32, as: 'orig.mira-vale' };
+const DUMP=`(()=>{const [id,dna,age,name,extra]=window.__who;let d=castDNA112(id,extra==='oswin'?'m':dna&&dna.sex||'f');if(dna)Object.assign(d,dna);
+ if(extra==='aulinai')Object.assign(d,{storyWear16:'Aulinai',islandBorn115:true,hhOriginalAge:19,fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
+ if(extra==='oswin'){d=turnedDNA({dna:d,uid:d.uid,paint:[.62,.16,.1]});if(d.out&&d.out.everyday)d.out.everyday.cloak=false;Object.assign(d,{fat:.01,fit:.08,skinRGB:[.74,.72,.68]})}
+ d.castId=id;d._v=(window.__wv=(window.__wv||1)+1);let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%9000;d.uid=91000+h;
+ if(!extra)Object.assign(d,{charlabOriginal:true,hhOriginalWear:true,hhOriginalRole:ORIG_WEAR_ROLES[name]||'walker',hhOriginalAge:age,out:originalWearPlainOutfits()});
+ const res=HU.res;HU.res=1.35;let r;try{r=buildHuman(d,age,'everyday')}finally{HU.res=res}
+ const O=rig97Origins(r.D),V=r.v,lm=mhLM(d,ageBucket(age));
+ const BS=mhbShape(d,age),sB=r.D.mbS||.1,zcB=r.D.mbZ||0,fB=BS.foot,Bw=new Float32Array(MB.n*3);for(let i=0;i<MB.n;i++){Bw[i*3]=-BS.P[i*3]*sB;Bw[i*3+1]=(BS.P[i*3+1]-fB)*sB;Bw[i*3+2]=-(BS.P[i*3+2]-zcB)*sB}
+ const b64=a=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+ const S=mhShape(d,age),F=mhFit(S.P,r.D,d);const Q=new Float32Array(MH.n*3);for(let i=0;i<MH.n;i++){const q=mhTo(F,S.P[i*3],S.P[i*3+1],S.P[i*3+2]);Q.set(q,i*3)}
+ return JSON.stringify({id,name,age,n:r.n,stride:r.stride,D:r.D,O:Array.from(O).map(v=>v&&Array.from(v)),v:b64(new Float32Array(V)),Q:b64(Q),B:b64(Bw),BJ:BS.J,BF:[sB,zcB,fB],skin:skinCol(d),hair:hairCol(d,age),style:hairStyle105(d),lm:{eyeL:lm.eyeL,eyeR:lm.eyeR,r:lm.eyeR0,mouth:lm.mouth,brow:lm.brow,nose:lm.nose,chin:lm.chin,ala:lm.ala},dna:d,err:null})})()`;
+const MESH=`(()=>{const b64=a=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};mhInit();return JSON.stringify({n:MH.n,pos:b64(MH.pos),idx:b64(MH.idx),R:MH.R,lm:MH.lm,T:Object.keys(MH.T).length,names:Object.keys(MH.T),body:(mhbInit(),{n:MB.n,pos:b64(MB.pos),idx:b64(MB.idx),R:MB.R,hv:b64(MB.hv),gc:b64(MB.gc),lt:b64(MB.lt),bone:b64(MB.bone),J:MB.J,names:Object.keys(MB.T)})})})()`;
+(async () => {
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const br = await chromium.launch(Object.assign({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] }, process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chromium' })), ctx = await br.newContext({ viewport: { width: 320, height: 240 }, serviceWorkers: 'block' });
+  await ctx.addInitScript(() => { window.__HH_TEST = 1; localStorage.setItem('hh_settings', JSON.stringify({ menuWorld94: false, quality: 2 })); });
+  const page = await ctx.newPage(); page.on('pageerror', e => console.log('page error', e.message)); await page.goto('http://127.0.0.1:' + server.address().port + '/index.html?charlab&lisuna');
+  await page.waitForFunction(() => window.LISUNA_BODY && (LISUNA_BODY.lab || LISUNA_BODY.error), null, { timeout: 90000 }); await page.evaluate(() => cancelAnimationFrame(CHARLAB.raf));
+  const run = js => page.evaluate(s => __fix111.ev(s), js); if (!ONLY.length) fs.writeFileSync(path.join(OUT, 'mesh.json'), await run(MESH));
+  for (const id of Object.keys(PEOPLE)) {
+    const p = PEOPLE[id], slug = id.slice(5); if (id === 'orig.lisuna' || ONLY.length && !ONLY.includes(slug)) continue;
+    try { await page.evaluate(w => { window.__who = w; }, [p.as || id, p.extra ? null : p.dna || p, p.age || p.ageNow || 30, p.name || id, p.extra || '']); const r = await run(DUMP); fs.writeFileSync(path.join(OUT, slug + '.json'), r); const j = JSON.parse(r); console.log(id, j.name, j.age, 'tall', j.D.H.toFixed(3), 'head', j.D.headH.toFixed(3), j.style, j.skin.map(v => +v.toFixed(2)).join()); }
+    catch (e) { console.log(id, 'FAILED', e.message.slice(0, 300)); }
+  }
+  await br.close(); server.close();
+})();

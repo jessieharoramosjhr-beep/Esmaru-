@@ -1,0 +1,144 @@
+/* =====================================================================================================================
+   055zzz6za STRAND16: hair made of locks and single strands, for the leads and for her people.
+   What: draws a head of hair groomed offline on that person's own head, body and clothes (tools/hair, game/characters/hair):
+   locks cut from a picture drawn strand by strand, single hairs along the hairline and in the air, braids that really pass
+   over and under, woven bands. Long hair and braids follow the simulated strands of HAIR16 (055zzz6z).
+   Why: Jessie, 24 Dec 2026: "level up the hair of ... Lisuna, of Mateo, to like level up the physics, level up the realism,
+   and also level up NPC hair", then, of the first version, "It looks like a bad tv wig", and "the characters in the mission
+   should look just as good as the main character". The first version drew each lock at random in the browser, so locks crossed;
+   now every lock's way, height and wave is a smooth function of where it grows (tools/hair/drape.py).
+   Who wears what follows the briefs: "Long or braided hair marks rank; keepers wear braids", and each person's look in
+   game/story/cast.json.
+   Light (docs/research/HAIR-LOOK.md): the same light as skin and cloth (LEADSKIN16), on fibres: a tight pale highlight toward
+   the root, a wide one in the hair's own colour toward the tip, light through it from behind, and light passed from hair to
+   hair (Marschner 2003, Karis 2016). Hair under hair is dark; the sky lies along it. Grey comes strand by strand. A single
+   hair is never drawn thinner than a pixel: it fades instead, so nothing crawls.
+   Frame rules: files load once, when someone who wears them is near; one matrix and up to 42 offsets a person; five simulated
+   at most (three on low quality) besides the lead; a version a sixth the size far away; nothing allocated per frame.
+   ===================================================================================================================== */
+const STRAND16 = (() => {
+  const api = { ready: true, draws: 0, sims: 0, people: 0, err: null, last: null }, ROOT = 'characters/hair/', MAXG = 42, STRIDE = 24;
+  const cl = (v, a, b) => v < a ? a : v > b ? b : v, on = () => typeof S === 'undefined' || S.strand16 !== false;
+  let tex = null, prog = null; const sets = new Map();
+  const small = () => { try { return iosGpu131 || (navigator.deviceMemory || 8) <= 4 || matchMedia('(pointer:coarse)').matches; } catch (_) { return true; } };
+
+  /* ---------- files ---------- */
+  function picture() {
+    if (tex) return tex.t; tex = { t: null }; const im = new Image();
+    im.onload = () => {
+      const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const prior = gl.getParameter(gl.TEXTURE_BINDING_2D), t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+      const ani = gl.getExtension('EXT_texture_filter_anisotropic'); if (ani) gl.texParameterf(gl.TEXTURE_2D, ani.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+      gl.bindTexture(gl.TEXTURE_2D, prior); gl.activeTexture(unit); tex.t = t; tex.w = im.width;
+    };
+    im.onerror = () => { api.err = 'strands picture'; }; im.src = ROOT + (small() ? 'strands-512.jpg' : 'strands.jpg'); return null;
+  }
+  /* a head of hair by name. state: 0 on its way, 1 ready, -1 not there (the caller keeps what it drew before) */
+  function set(name) {
+    let e = sets.get(name); if (e) return e; e = { name, state: 0, J: null, near: null, far: null, model: null }; sets.set(name, e); picture();
+    e.wait = Promise.all([fetch(ROOT + name + '.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }), fetch(ROOT + name + '.bin').then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); })]).then(([J, b]) => {
+      const ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING); let at = 0;
+      for (const k of ['near', 'far']) if (J[k]) {
+        const [n, m] = J[k], G = { n, ni: m, runs: J[k + 'Runs'] || [0, m], vb: gl.createBuffer(), ib: gl.createBuffer() }; gl.bindBuffer(gl.ARRAY_BUFFER, G.vb); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(b, at, n * STRIDE), gl.STATIC_DRAW); at += n * STRIDE;
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, G.ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(b, at, m * 2), gl.STATIC_DRAW); at += m * 2; e[k] = G;
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, ab); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); e.J = J; const L = J.look || {}; e.lo = J.box[0]; e.sz = J.box[1].map((v, i) => v - J.box[0][i]);
+      e.col = { root: L.root || [.0125, .0082, .0062], tip: L.tip || [.0245, .015, .01], grey: L.grey || 0, white: L.white || [.34, .33, .31], a: L.a || [.030, .034, .060], b: L.b || [.30, .22, .13], cord: L.cord || [.20, .15, .09] };
+      e.state = 1; e.O = J.origin; e.shade = L.shade || null; return e;
+    }).catch(x => { e.state = -1; api.err = name + ': ' + (x && x.message || x); return e; });
+    return e;
+  }
+  /* give a head of hair back (PEOPLE16, when its person makes way for someone nearer) */
+  function drop(name) { const e = sets.get(name); if (!e || e.state !== 1) return; for (const k of ['near', 'far']) if (e[k]) { gl.deleteBuffer(e[k].vb); gl.deleteBuffer(e[k].ib); } e.state = 0; e.near = e.far = e.model = null; sets.delete(name); }
+  function modelOf(e, origins) { if (!e.model && e.J.guides && typeof HAIR16 !== 'undefined') { const g = e.J.guides; e.model = HAIR16.model({ G: g.G, N: g.N, rest: new Float32Array(g.rest), origins, coll: e.J.coll || [], hold: g.hold || 1, nb: g.nb && new Uint8Array(g.nb), floor: false }); } return e.model; }
+
+  /* ---------- light on fibres ---------- */
+  function program() {
+    if (prog) return prog;
+    prog = mkProg(`precision highp float;
+attribute vec3 aP;attribute vec2 aO,aU;attribute vec4 aT,aN,aG;
+uniform mat4 uVP,uHd;uniform vec3 uCam,uLo,uSz,uHC,uHD[${MAXG}];uniform vec4 uAir;uniform vec4 uGd;
+varying vec3 vN,vT,vP,vH;varying vec2 vUV;varying vec4 vK;varying float vD,vA;
+void main(){/* between the guides' points the move is a smooth curve, not a chain of straight pieces: a strand never kinks */
+ float al=aN.w*.5+.5,gk=al*(uGd.x-1.),k=min(floor(gk+.5),uGd.x-1.),f=gk-k+.5,gm=aG.z/255.,lo=max(k-1.,0.),hi=min(k+1.,uGd.x-1.),ga=aG.x*uGd.x+.5,gb=aG.y*uGd.x+.5;
+ vec3 q=uLo+aP*uSz;vH=q-uHC;vec3 c0=mix(uHD[int(ga+lo)],uHD[int(gb+lo)],gm),c1=mix(uHD[int(ga+k)],uHD[int(gb+k)],gm),c2=mix(uHD[int(ga+hi)],uHD[int(gb+hi)],gm);
+ if(k<.5)c0=2.*c1-c2;if(k>uGd.x-1.5)c2=2.*c1-c0;vec3 e0=c1-c0,e1=c2-c1,dg=mix(e0,e1,f);
+ vec4 p=uHd*vec4(q,1.);p.xyz+=c1+.5*(f*f*e1-(1.-f)*(1.-f)*e0);float ph=aT.w*41.+q.y*9.;p.xyz+=uAir.xyz*al*al;p.x+=sin(uAir.w*1.9+ph)*.0018*al;p.z+=sin(uAir.w*1.5+ph*1.3)*.0018*al;
+ vec3 t=normalize((uHd*vec4(aT.xyz,0.)).xyz);t=normalize(t*uGd.y+dg*step(.004,al));vec3 n=normalize((uHd*vec4(aN.xyz,0.)).xyz);n=normalize(n-t*dot(n,t));
+ vD=length(p.xyz-uCam);vA=-1.;float w=aO.y*uGd.w;
+ if(w>0.){vec3 s=normalize(cross(t,uCam-p.xyz)),v=normalize(uCam-p.xyz);float least=vD*uGd.z*.55,h=max(w,least);vA=min(1.,w/h);p.xyz+=s*((aU.x*2.-1.)*h);}
+ vT=t;vN=n;vP=p.xyz;vUV=vec2(aU.x,aU.y*4.);vK=vec4(aO.x,aT.w*.5+.5,al,aG.w/85.);gl_Position=uVP*p;}`,
+`${LEADSKIN16.ext}precision highp float;
+uniform sampler2D uH;uniform vec3 uCam,uRoot,uTip,uWhite,uCA,uCB,uCord;uniform vec4 uHatP;uniform float uPass,uCut,uGrey,uWetH,uAl,uDirt,uMip;
+varying vec3 vN,vT,vP,vH;varying vec2 vUV;varying vec4 vK;varying float vD,vA;
+${FOGF}${LEADSKIN16.glsl}
+float hg(float b,float t){return exp(-.5*t*t/(b*b))/(2.5066*b);}
+float hf(float c){c=1.-c;float d=c*c;return .0465+.9535*d*d*c;}
+vec3 fibre(vec3 al,vec3 T,vec3 V,vec3 L,float r,float back,float nd){
+ float sl=clamp(dot(T,L),-1.,1.),sv=clamp(dot(T,V),-1.,1.),vl=dot(V,L),cv=sqrt(max(0.,1.-sv*sv)),cd=max(.12,cos(.5*abs(asin(sv)-asin(sl))));
+ vec3 lp=L-sl*T,vp=V-sv*T;float cp=dot(lp,vp)*inversesqrt(dot(lp,lp)*dot(vp,vp)+1e-4),ch=sqrt(clamp(.5+.5*cp,0.,1.)),r2=r*r;
+ float sa=-.0699,ca=.9976,sh=2.*sa*(ca*ch*cv+sa*sv);vec3 s=vec3(hg(max(.04,r2*1.414*ch),sl+sv-sh)*.25*ch*hf(sqrt(clamp(.5+.5*vl,0.,1.)))*mix(1.,back,clamp(-vl,0.,1.)))*nd;
+ float np=1.19/cd+.36*cd,a=1./np,h=ch*(1.+a*(.6-.8*cp)),f=hf(cd*sqrt(clamp(1.-h*h,0.,1.)));
+ s+=pow(al,vec3(.5*sqrt(max(0.,1.-h*h*a*a))/cd))*(hg(r2*.5,sl+sv-.035)*exp(-3.65*cp-3.98)*(1.-f)*(1.-f)*back);
+ f=hf(cd*.5);s+=pow(al,vec3(.8/cd))*(hg(r2*2.,sl+sv-.14)*exp(17.*cp-16.78)*(1.-f)*(1.-f)*f)*nd;return s*3.1416;}
+void main(){
+if(uHatP.x>-9.&&vH.y>uHatP.x+uHatP.y*vH.z+uHatP.z*vH.x)discard;
+vec3 h=vA<0.?texture2D(uH,vUV).rgb:vec3(.92,vK.y,1.);/* a lock keeps its body from afar; short separate hairs stay separate */float co=vA<0.?min(1.,h.b*(1.+(uCut>.6&&vUV.x>.75&&vUV.x<.875?0.:.22)*uMip)):vA;
+if(uPass<.5){if(co<uCut)discard;}else if(co>=uCut||co<.03)discard;
+vec3 V=normalize(uCam-vP),T=normalize(vT),n=normalize(vN);if(dot(n,V)<0.)n=-n;lsLight(0.);float id=h.g;
+float oc=vK.x,see=smoothstep(.02,.50,oc+.22*dot(n,lsD));vec3 am=lsHem(n.y)+lsP;am*=am;vec3 su=(2.*lsHem(n.y)+lsC)*lsC*(lsS*see),o;
+if(vK.w>.5){vec3 b=vK.w>1.5?uCord:mix(uCA,uCB,smoothstep(.4,.8,id));o=lsCloth(b*(.35+.85*h.r),n,V,.72,min(1.,oc*1.3),uWetH);gl_FragColor=vec4(post(lsOut(o),vD),(uPass>.5?co/uCut:1.)*uAl);return;}
+// its own colour: root to tip, strand by strand, and grey as single strands (more at the temples and the parting, where it starts)
+float far=clamp(uMip*.22,0.,.5),tone=mix(h.r,.8,far*.8);vec3 c=mix(uRoot,uTip,smoothstep(.0,1.,vK.z)*.8+.2*id)*(.45+.75*tone)*(.80+.40*vK.y);
+float gw=.05+far,gs=uGrey*(1.+.55*smoothstep(.045,.070,abs(vH.x))*smoothstep(.10,.02,abs(vH.y-.01))),gr=smoothstep(id-gw,id+gw,mix(-gw,1.+gw,min(gs,1.)))*step(.001,uGrey);c=mix(c,uWhite*(.45+.65*tone),gr);
+c=mix(c,c*vec3(1.2,.95,.72)+vec3(.010,.007,.004),uDirt*.5)*(1.-.42*uWetH);
+float hole=mix(.35,1.,smoothstep(.25,.85,h.r)),ao=mix(.10,1.,smoothstep(0.,.75,oc))*hole,j=(id-.5)*.16+(vK.y-.5)*.10;vec3 T2=normalize(T+n*j);
+float r=mix(.36,.23,uWetH);vec3 s=fibre(c,T2,V,lsD,r,see*.6,smoothstep(-.25,.35,dot(n,lsD)));
+// light passed from hair to hair: soft, and in the hair's own colour
+float kj=1.-abs(dot(T,lsD)),wr=clamp((dot(normalize(V-T*dot(V,T)),lsD)+1.)*.25,0.,1.);vec3 sc=sqrt(c)*(mix(.085,.13,gr)*mix(wr,kj,.33))+c*.7*clamp(dot(n,lsD)+.3,0.,1.);
+o=su*(s*hole*mix(.27,.42,max(gr,uWetH))+sc)*mix(.55,1.,ao);
+// a fire or a lamp: the same two things, more simply
+if(lsU>0.){vec3 lq=(2.*lsHem(n.y)+lsE)*lsE*(lsU*clamp(dot(n,lsQ)*.65+.35,0.,1.));float lt=dot(T2,normalize(lsQ+V)),lw=sqrt(max(0.,1.-lt*lt));o+=lq*(c*.55+sqrt(c)*.030+(vec3(.012,.010,.008)+sqrt(c)*.14)*pow(lw,34.)*hole)*ao*smoothstep(.0,.35,oc+.2*dot(n,lsQ));}
+// the sky and the ground: soft, and as a sheen along the crests
+float sv=dot(T2,V),cv=sqrt(max(0.,1.-sv*sv));vec3 R=normalize(-T2*sv+n*cv*.75+vec3(0.,.12,0.)),e=mix(lsG,lsF,smoothstep(-.30,.55,R.y));
+o+=am*(sqrt(c)*mix(.050,.075,gr)+c*.75)*ao+(e*e*vec3(1.05,.97,.90)+lsP*lsP*.5)*((mix(vec3(.0072,.0060,.0050),vec3(.0125,.0115,.0105),max(gr,uWetH))*(1.+4.*uWetH)+c*.34)*pow(max(R.y*.5+.5,0.),2.)*ao*ao*(1.+gr*.5));
+// (the game's last colour step cools greys: dark hair would come out blue)
+gl_FragColor=vec4(post(lsOut(o*vec3(1.10,.955,.90)),vD),(uPass>.5?co/uCut:1.)*uAl);}`);
+    return prog;
+  }
+  const none = new Float32Array(MAXG * 3), hd = new Float32Array(16), air = [0, 0, 0];
+
+  /* one head of hair. e: set(name), ready. R: this person's own state, { st, wet }. B: the posed bones; O: this body's joint places (bind).
+     o: { sim, wet, dirt, face (the speaking face, for a beard), hat: [height, forward lean, side lean] about the head's middle, t, col } */
+  function draw(e, R, B, O, y, L, o) {
+    if (!e || e.state !== 1 || !tex || !tex.t) return false;
+    const dist = Math.hypot(B[44] - camEx, B[45] - camEy, B[46] - camEz), low = typeof S !== 'undefined' && (S.quality ?? 1) === 0, near = !e.far || dist < (low ? 3.5 : 9), G = near ? e.near : e.far, now = o.t ?? performance.now() / 1000; let disp = none;
+    if (typeof wind117 === 'function') wind117(B[44], B[45], B[46], air); else air[0] = air[1] = air[2] = 0;
+    const still = typeof S !== 'undefined' && S.cloth117 === false, M = modelOf(e, O), sim = o.sim && M && !still && !(typeof S !== 'undefined' && (S.hair117 === false || S.hair16 === false));
+    if (M) { if (!R.st || R.st.M !== M) { R.st = HAIR16.state(M); R.st.M = M; } if (sim) { R.st.wet = o.wet || 0; HAIR16.step(M, R.st, B, now, air[0], air[1], air[2], y); if (R.st.live) disp = R.st.disp; api.sims++; } else if (R.st.live) HAIR16.reset(R.st); }
+    const pr = program(), u = pr.u, a = pr.a, cull = gl.isEnabled(gl.CULL_FACE), blend = gl.isEnabled(gl.BLEND), H = e.O, N = M ? M.N : 6; LEADSKIN16._pr = pr; gl.useProgram(pr.p); LEADSKIN16.lamp(u, L);
+    hd.set(B.subarray(32, 48)); for (let c = 0; c < 3; c++) hd[12 + c] -= hd[c] * H[0] + hd[4 + c] * H[1] + hd[8 + c] * H[2];
+    gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); gl.uniformMatrix4fv(u.uHd, false, hd); gl.uniform3f(u.uCam, camEx, camEy, camEz); gl.uniform3fv(u.uLo, e.lo); gl.uniform3fv(u.uSz, e.sz); gl.uniform3f(u.uHC, H[0], H[1] + .098, H[2]);
+    const jw = e.J.guides && e.J.guides.jaw, jk = jw && o.face ? cl(o.face.jaw, 0, 1) * .62 : 0, k = disp === none && !still ? .005 : 0;
+    if (disp.length === none.length && jk < .003) gl.uniform3fv(u['uHD[0]'], disp);
+    else {
+      if (disp !== none) none.set(disp);
+      if (jk >= .003) for (let c = 0; c < 3; c++) { const v = (hd[c] * jw[1] + hd[4 + c] * jw[2] + hd[8 + c] * jw[3]) * jk; for (let i = 0; i < N; i++) none[(jw[0] * N + i) * 3 + c] += v; }   /* a beard goes with the jaw it grows on */
+      gl.uniform3fv(u['uHD[0]'], none); none.fill(0);
+    }
+    const V = L.vp || mVP, pix = 2 / (Math.hypot(V[1], V[5], V[9]) * Math.max(200, gl.drawingBufferHeight));   /* a pixel's size one metre away */
+    gl.uniform4f(u.uAir, cl(air[0], -6, 6) * k, 0, cl(air[2], -6, 6) * k, still ? 0 : now % 1000); gl.uniform4f(u.uGd, N, .06, pix, e.J.wire); gl.uniform1f(u.uMip, cl(Math.log2(Math.max(1, dist * pix * (tex.w || 1024) * 5.2)), 0, 6));
+    const C = o.col || e.col; gl.uniform3fv(u.uRoot, C.root); gl.uniform3fv(u.uTip, C.tip); gl.uniform3fv(u.uWhite, C.white); gl.uniform1f(u.uGrey, C.grey); gl.uniform3fv(u.uCA, C.a); gl.uniform3fv(u.uCB, C.b); gl.uniform3fv(u.uCord, C.cord);
+    gl.uniform1f(u.uWetH, o.wet || 0); gl.uniform1f(u.uDirt, o.dirt || 0); gl.uniform1f(u.uAl, L.a ?? 1); if (o.hat) gl.uniform4f(u.uHatP, o.hat[0], o.hat[1], o.hat[2], 0); else gl.uniform4f(u.uHatP, -99, 0, 0, 0);
+    const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const prev = gl.getParameter(gl.TEXTURE_BINDING_2D), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING); gl.bindTexture(gl.TEXTURE_2D, tex.t); gl.uniform1i(u.uH, 0);
+    enableAttrs(a.aP, a.aO, a.aT, a.aN, a.aU, a.aG); gl.bindBuffer(gl.ARRAY_BUFFER, G.vb); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, G.ib);
+    gl.vertexAttribPointer(a.aP, 3, gl.UNSIGNED_SHORT, true, STRIDE, 0); gl.vertexAttribPointer(a.aO, 2, gl.UNSIGNED_BYTE, true, STRIDE, 6); gl.vertexAttribPointer(a.aT, 4, gl.BYTE, true, STRIDE, 8); gl.vertexAttribPointer(a.aN, 4, gl.BYTE, true, STRIDE, 12); gl.vertexAttribPointer(a.aU, 2, gl.UNSIGNED_SHORT, true, STRIDE, 16); gl.vertexAttribPointer(a.aG, 4, gl.UNSIGNED_BYTE, false, STRIDE, 20);
+    gl.disable(gl.CULL_FACE); const soft = dist < (low ? 2.5 : 7), cut = soft ? .62 : cl(.5 - (dist - 7) * .012, .3, .5); gl.uniform1f(u.uCut, cut); gl.uniform1f(u.uPass, 0); const q = G.runs; for (let i = q.length - 2; i >= 0; i--) gl.drawElements(gl.TRIANGLES, q[i + 1] - q[i], gl.UNSIGNED_SHORT, q[i] * 2);   /* from the outside in: hidden hair costs nothing */
+    api.draws++;
+    if (soft) { const mask = gl.getParameter(gl.DEPTH_WRITEMASK); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.depthFunc(gl.LESS); gl.uniform1f(u.uPass, 1); gl.drawElements(gl.TRIANGLES, G.ni, gl.UNSIGNED_SHORT, 0); api.draws++; gl.depthFunc(gl.LEQUAL); gl.depthMask(mask); if (!blend) gl.disable(gl.BLEND); }
+    gl.bindTexture(gl.TEXTURE_2D, prev); gl.activeTexture(unit); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); if (cull) gl.enable(gl.CULL_FACE);
+    api.last = e.info || (e.info = { name: e.name, verts: e.near.n, tris: e.near.ni / 3, far: e.far ? e.far.n : 0 }); return true;
+  }
+  Object.assign(api, { set, drop, draw, picture, sets, on, modelOf, pictured: () => !!(tex && tex.t), takes: () => false }); if (typeof window !== 'undefined') window.STRAND16 = api; return api;
+})();

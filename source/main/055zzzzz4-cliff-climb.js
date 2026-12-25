@@ -120,14 +120,15 @@ const CLIFF16 = (() => {
     P0.ra = 1.85 + .8 * r + up - tr; P0.rf = 1.0 - .7 * r; P0.rz = -.02;
     P0.legs[0] = .35 + .75 * r; P0.legs[1] = -.7 - .9 * r; P0.legs[2] = .35 + .75 * l; P0.legs[3] = -.7 - .9 * l;
   };
-  try { HANDMOTION16.table.climb16 = { l: 'claw', r: 'claw', w: null, clip: '', amp: 0, shake: .25, roll: Object.freeze([-1.35, 1.35]) }; } catch (_) {}
+  try { HANDMOTION16.table.climb16 = { l: 'reach', r: 'reach', w: Object.freeze([-.35, -.35]), clip: '', amp: 0, shake: .25, roll: Object.freeze([-1.75, 1.75]), turn: Object.freeze([.5, -.5]) }; } catch (_) {}
   // The drawn body for a face like this: her line kept an arm's bend off the rock
-  // (OFF, square to it) from feet to head, and where that puts her eyes.
-  const HIP = .8, HEAD = .66, OFF = .46, S = { x: 0, y: 0, z: 0, ex: 0, ey: 0, ez: 0 };
+  // (OFF, square to it) from feet to head, and where that puts her eyes. EYE: her knees are drawn up, so she hangs lower
+  // than she stands; measured on the drawn body (.22 m), or her hands are below the picture.
+  const HIP = .8, HEAD = .66, EYE = .6, OFF = .46, S = { x: 0, y: 0, z: 0, ex: 0, ey: 0, ez: 0 };
   api.seat = () => {
-    const sn = Math.sin(A.lean), cs = Math.cos(A.lean), f = sn * HIP + Math.max(-.3, A.gap - OFF / cs), e = f + sn * HEAD - .24;
+    const sn = Math.sin(A.lean), cs = Math.cos(A.lean), f = sn * HIP + Math.max(-.3, A.gap - OFF / cs), e = f + sn * HEAD - .28;
     S.x = P.x + A.fx * f; S.z = P.z + A.fz * f; S.y = P.y - HIP * (1 - cs);
-    S.ex = P.x + A.fx * e; S.ez = P.z + A.fz * e; S.ey = S.y + HIP + HEAD * cs + .02;
+    S.ex = P.x + A.fx * e; S.ez = P.z + A.fz * e; S.ey = S.y + EYE + HEAD * cs;
     return S;
   };
   api.begin = begin; api.can = can; api.face = face; api.release = release;

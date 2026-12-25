@@ -188,7 +188,10 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal((await meal()).who,4);
       await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().silent'));
       const pause=await meal();
-      assert.equal(pause.inside,false);assert.equal(pause.who,-1);
+      assert.equal(pause.inside,false);
+      // Her recorded question can run a moment into the silence (055zzzy, voice takes): it has to end before the memory begins.
+      await page.waitForFunction(()=>{const t=__fix111.ev('HH.birthday16.trace()');return t.who===-1||t.inside},null,{timeout:60000});
+      assert.equal((await meal()).inside,false,'the table falls silent before the memory begins');
       assert.equal(await page.locator('#table16 output').textContent(),'');
       await press(pad.A);
       assert.equal((await meal()).inside,false);
@@ -288,8 +291,9 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await cut(7.12,'shock');
         await cut(12.4,'fall');
         await cut(21.7,'rush');
-        await cut(28.45,'catch');
+        await cut(28.45,'oars');          // the man who killed him rows away (24 Dec)
         await choiceShot();
+        await cut(29.5,'catch');
         if(!resist)await pad.axis(page,1,0);
         if(!resist)await flashShot('present','present');
         // Fighting to the end: the shots from Jessie's reference board (over her shoulder, the hold, the faces).

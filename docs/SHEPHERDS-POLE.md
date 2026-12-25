@@ -1,6 +1,6 @@
 # The shepherd's pole, and a blade of bone
 
-Research for POLE16 (`source/main/055zzzzz7-shepherds-pole.js`) and BONE16 (`source/main/055zzzzz8-bone-blade.js`).
+Research for POLE16 (`source/main/055zzzzzn-shepherds-pole.js`) and BONE16 (`source/main/055zzzzzo-bone-blade.js`).
 Asked for by Jessie on 24 December 2026: Lisuna "should be able to fight, she's 18, was taught to fight by her people and
 should have one of the stick things as a weapon as well as her carved bone knife", and "the Shepard pole helps her go
 through the island faster, and she stabs enemies with the sharp part of it or hits them with [it]".
@@ -48,7 +48,7 @@ Claims are tagged **[S]** sourced or **[G]** a game inference from sourced facts
 
 ## 3. What was built from it
 
-`source/main/055zzzzz7-shepherds-pole.js` (POLE16). Item `pole16`, "Shepherd's Pole", made of 4 sticks and 3 fibre — no
+`source/main/055zzzzzn-shepherds-pole.js` (POLE16). Item `pole16`, "Shepherd's Pole", made of 4 sticks and 3 fibre — no
 iron in the recipe. It carries on the back beside the axe and the palo (`BW16`).
 
 | | Value | Why |
@@ -76,7 +76,7 @@ stands anyway — her father could fight, and they killed him from behind.
 
 ## 4. The bone knife
 
-`source/main/055zzzzz8-bone-blade.js` (BONE16). Item `ivuus16`, "Carved Bone Knife" — *ivuus* is Keilan for knife.
+`source/main/055zzzzzo-bone-blade.js` (BONE16). Item `ivuus16`, "Carved Bone Knife" — *ivuus* is Keilan for knife.
 
 - **[S]** The islanders' cutting edge is stone or bone. Espinosa records *tabonas*, obsidian flakes, used to bleed and
   to cut. Iron blades on this island in 1495 are Castilian.
@@ -96,3 +96,56 @@ where the ground is; a descent spends breath; a hard plant near the limit splits
 is a dagger-type blade, hers, and only one is ever given.
 
 **Not yet done:** the run on the virtual Xbox pad with screenshots in `qa/`. See `docs/HANDOFF-LIVE.md`.
+
+
+## Where she keeps it [S Jessie, 24 Dec 2026]
+
+> "She should have the bone and the pole from the beginning, or she has to pick it up from her house as she goes for
+> Aulinai, she takes it everywhere for protection" · "And she puts it back in the same spot when she's not using, she
+> also sleeps in that house" · "Make it her safe house basically lol"
+
+The pole is not handed to Lisuna. It leans on one spot in her house, she takes it on her way out, and she puts it back
+on the same spot when she is done. Her house is her safe house: she sleeps there, and that is the wall the pole stands
+against. The first time, in the middle of Aulinai's wave and the chase that follows (`055zzzb`), the camera turns her
+head to it and the game's own Interact prompt reads **Pick up the pole**, on Y.
+
+**Why a spot and not a gift.** [G] Handing her the kit means something has to answer "is the player Lisuna right now?",
+and that question is answered badly here: KIT16's first version keyed off `HH.lisunaDays.live()`, which is set only once
+a scripted leg of her days has run and is never set back to null, so she would start empty-handed and Mateo would later
+be handed her bone knife. A spot in her own house needs no such test, because the house is only there in her act. The
+realism argument came second and the bug argument came first.
+
+**The knife is not the pole.** [G] It is a belt knife, so she keeps it on her once she has it; three metres of Canary
+pine goes back against the wall. That is the honest reading of "she puts it back".
+
+Built in `055zzzzzr-her-safe-house.js` (SAFE16). Checks: `tests/pole-and-flesh.cjs` (27) and `tests/her-safe-house.cjs`
+(on the controller, screenshots in `qa/safe-house/`).
+
+**What the controller run proves, and what it does not** (24 Dec, `tests/her-safe-house.cjs`, ALL PASS, 21 checks,
+shots in `qa/safe-house/`). Proven in the running game: the modules load without a bad hook owner; the pole and the
+bone knife are real items the weapon table resolves at reach 3.4 as a `sword`, not fists; the house takes a spot and
+she starts empty-handed; the camera turns her head from behind the pole to facing it (pi -> 0.00) and settles; the
+prompt reads **Pick up the pole** on Y and flips to **Leave the pole** when she carries it; the pole lands on the
+hotbar; it goes back on the same spot, not wherever she stood; no page errors.
+
+The second run, with both pieces in, is ALL PASS at 28 checks. The resting pole is proven to be registered as a mesh
+and queued into `C117.q` at the spot, and not queued while she carries it - but **no screenshot actually shows it
+leaning against the wall**: the shot that would have caught it has the notebook open across the view. It has been
+checked in the draw queue, not with eyes.
+
+Not proven, and worth knowing: the harness starts The Story, so the run stands in her act with `whoWakes16.awake` and
+plays at the landing rather than in her house - it tests the mechanic, not the scene. The Y press in that run went to
+the canoe's own Interact, not to this one, so the pickup was driven by calling `take()`; **whether Y reaches this
+prompt where another Interact competes for it is untested.** Nothing competes in her house, but that is reasoning, not
+evidence. And selecting the hotbar slot did not arm the pole in that moment (`cbWeapon()` gave an axe at 2.45), so
+"used like any other weapon" rests on the item and weapon-table checks, not on a swing taken in the game.
+
+**The pole you look at.** `C117_BUILD.pole16rest` is a mesh registered once, the way `055zzzzz8-the-common.js`
+registers its lamp: 3.1 m of pine tapering from a 21 mm shaft, a thicker butt, the two bindings and the bone point,
+leaning 0.19 rad off vertical against the wall. It is placed with `c117TRS` at the spot, facing the way she woke, only
+when the pole is actually on its spot and she is within 60 m. Nothing is placed while she carries it.
+
+**What fires the head turn.** `055zzzb`'s `chase()` puts `pursuit16` on the body at the same moment it hands control
+back (`classList.add('pursuit16')`, then `controls(true)`). SAFE16 watches for that class rather than being wired into
+the scene, so **Aulinai's wave is unchanged** - no edit to `055zzzb` at all, which is the rule in CLAUDE.md section 7.
+It fires once; `taught` is in the save.

@@ -1,0 +1,32 @@
+"""Her people's hair, groomed one by one on their own heads, bodies and clothes (the mesh the game builds for each, written out
+by the character lab). Every style is a file in styles/ and fits any head, because it is grown on whichever head it is given. Jessie,
+24 Dec 2026: "Keep multiple hairstyles though, so that it could be reused with different characters", and "save any hairstyle, like,
+even if I don't end up using it": a style nobody wears any more stays in styles/.
+Who wears which is in ../people/cast/<name>.py (HAIR), from the briefs, never from chance:
+  "Hair tells your story" (Reference Art Brief): long or braided hair marks rank and keepers wear braids; walkers tie theirs back;
+  hair cut short is mourning, or a punishment.
+  python tools/hair/people.py <folder of dumped people> <out folder> <folder of heads, tools/people/person.py> [name | name="style" ...]   (numpy, scipy)"""
+import glob, importlib.util, os, sys, time
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'people'))
+from groom import *
+from cast import CAST
+
+
+def style(name):
+    """a style by its name: slick-braid (or "slick braid")"""
+    name = name.replace(' ', '-'); spec = importlib.util.spec_from_file_location('style_' + name.replace('-', '_'), f'{HERE}/styles/{name}.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m.grow
+
+
+STYLES = sorted(os.path.basename(f)[:-3] for f in glob.glob(HERE + '/styles/*.py'))
+LINES = dict(F=LINE_F, M=LINE_M)
+
+
+def person(folder, slug, heads, out):
+    """someone's head, ready to work on, and what they wear: style, colours, options"""
+    h = dict(CAST[slug].HAIR); line = h.pop('line', 'F'); P = Person(folder, slug, LINES.get(line, line) if isinstance(line, str) else line, heads); P.out = out; return P, h.pop('style'), h.pop('look', {}), h
+
+
+if __name__ == '__main__':
+    folder, OUT, heads = sys.argv[1:4]; os.makedirs(OUT, exist_ok=True)
+    for k in sys.argv[4:] or CAST:                             # a person, or a person in another style to try it: asha-wren="slick braid"
+        t = time.time(); k, _, other = k.partition('='); P, name, look, opt = person(folder, k, heads, OUT); style(other or name)(P, look, **({} if other else opt)); print(k, other or name, round(time.time() - t, 1), 's')

@@ -6,14 +6,15 @@
    Lisuna, the masculine one on Mateo.
    How: fit() is given a body's joints, its measured wrist and the colour of the skin round that wrist, and returns the two
    hands as buffers in that body's bind pose. draw() draws them with the bones the pose has just written, in the bodies' own
-   light, dirt, blood and wet. Within 5 m the skin carries the baked map: creases, knuckle folds, nails, tendons, veins,
+   light, dirt, blood and wet (hands marked `lead` take LEADSKIN16's light, 055zzz7a, as the skin they grow out of does:
+   without it a hand came out pale against the forearm in dim light). Within 5 m the skin carries the baked map: creases, knuckle folds, nails, tendons, veins,
    pores; further off, a lighter mesh with the same colours by vertex. Everything is built once; a draw allocates nothing.
    The body's own forearm shows down to the wrist. Over the last 3 cm the hand takes its colour from the forearm, all the way
    round, so there is no line where one skin meets the other.
    Research and what is guessed: docs/HANDS.md.
    ===================================================================================================================== */
 const HANDSKIN = (() => {
-  const api = { draws: 0, near: 0, err: null }; let prog = null;
+  const api = { draws: 0, near: 0, err: null }; const progs = [null, null];
   const sm = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
   const BINS = 12, bin = (x, z) => (Math.atan2(z, x) / (Math.PI * 2) + 1) % 1 * BINS;
   api.BINS = BINS; api.bin = (x, z) => Math.floor(bin(x, z)) % BINS;
@@ -72,46 +73,48 @@ const HANDSKIN = (() => {
   };
   /* the rest origins of the fifteen finger bones, on the hand's own layout from each wrist */
   api.fingers = function (D, O) { for (let s = 0; s < 2; s++) { const base = s ? 41 : 26, w = O[s ? 21 : 19], L = BHANDS.layout(D, s ? 1 : -1); for (let f = 0; f < 5; f++) for (let k = 0; k < 3; k++) O[base + f * 3 + k] = L[f][k].map((v, i) => v + w[i]); } };
-  function program() {
-    if (prog) return prog; const der = !!gl.getExtension('OES_standard_derivatives');
-    return prog = (typeof BLIGHT16 !== 'undefined' ? BLIGHT16.mk : L116.mk0)(`precision highp float;
+  function program(lead) {
+    if (progs[lead]) return progs[lead]; const der = !!gl.getExtension('OES_standard_derivatives');
+    const vs = `precision highp float;
  attribute vec3 aP,aN,aO;attribute vec2 aUV;attribute vec4 aJ,aW,aM;uniform mat4 uVP;uniform vec3 uCam;varying vec2 vUV;varying vec3 vN,vP;varying vec4 vC;varying float vD;
  ${rig97BoneSrc()}
  // each vertex is stored from its own bone, with the step to the bone it bends toward
  void main(){mat4 A=boneAt(aJ.x),B=boneAt(aJ.y);vec4 p=(A*vec4(aP,1.))*aW.x+(B*vec4(aP+aO,1.))*aW.y;
- vN=(A*vec4(aN,0.)).xyz*aW.x+(B*vec4(aN,0.)).xyz*aW.y;vUV=aUV;vC=aM;vP=p.xyz;vD=length(p.xyz-uCam);gl_Position=uVP*p;}`,
- `${der ? '#extension GL_OES_standard_derivatives : enable\n' : ''}precision highp float;
- uniform sampler2D uMap;uniform float uMapOn,uEyes16,uAmbient,uLevel,uKeyStrength,uDirt,uBlood,uWet,uAlpha,uFeet,uRough;uniform vec3 uSkin,uLight,uSky,uCam;varying vec2 vUV;varying vec3 vN,vP;varying vec4 vC;varying float vD;${FOGF}
+ vN=(A*vec4(aN,0.)).xyz*aW.x+(B*vec4(aN,0.)).xyz*aW.y;vUV=aUV;vC=aM;vP=p.xyz;vD=length(p.xyz-uCam);gl_Position=uVP*p;}`;
+    const top = `${der ? '#extension GL_OES_standard_derivatives : enable\n' : ''}precision highp float;
+ uniform sampler2D uMap;uniform float uMapOn,uEyes16,uDirt,uBlood,uWet,uAlpha,uFeet,uRough;uniform vec3 uSkin,uCam;varying vec2 vUV;varying vec3 vN,vP;varying vec4 vC;varying float vD;${FOGF}
+ ${lead ? LEADSKIN16.glsl : 'uniform vec3 uLight,uSky;uniform float uAmbient,uLevel,uKeyStrength;'}
  ${BHANDS.glsl}${der ? BHANDS.glslBump : ''}
- void main(){if(uEyes16>.5&&vD<.10)discard;vec3 n=normalize(vN),g16=n,c=vC.rgb;float nail=0.;
- if(uMapOn>.5){vec3 m=texture2D(uMap,vUV).rgb;nail=smoothstep(.55,.72,m.b);c=mix(handTone(uSkin,m),vC.rgb,vC.a);${der ? 'n=handBump(uMap,vUV,n,vP,1.-vC.a);' : ''}}
+ void main(){if(uEyes16>.5&&vD<.10)discard;vec3 n=normalize(vN),c=vC.rgb;float nail=0.;
+ if(uMapOn>.5){vec3 m=texture2D(uMap,vUV).rgb;${lead ? 'm.b*=mix(.45,1.,smoothstep(.40,.55,m.b));' : ''}nail=smoothstep(.55,.72,m.b);c=mix(handTone(uSkin,m),vC.rgb,vC.a);${der ? 'n=handBump(uMap,vUV,n,vP,1.-vC.a);' : ''}}
+ float h=vP.y-uFeet,grain=.5+.5*sin(vP.x*127.+vP.z*47.)*sin(vP.y*139.);
+ float dirt=clamp(uDirt*(.3+.4*grain)*(.2+.8*(1.-smoothstep(.1,.9,h))),0.,.65);c=mix(c,c*vec3(.43,.34,.25),dirt);
+ float stain=clamp(uBlood*(.35+.45*grain)*smoothstep(.4,.9,h)*(1.-smoothstep(1.4,1.7,h)),0.,.85);c=mix(c,vec3(.09,.003,.002),stain);
+`;
+    const old = `
  vec3 l=normalize(uLight);float d0=dot(n,l),diff=max(0.,(d0+.15)/1.15);
  vec3 lit=uSky*max(.16,uAmbient)*.55+vec3(1.,.94,.84)*diff*max(.1,uKeyStrength)*.95;
  lit+=vec3(.10,.028,.016)*max(0.,1.-abs(d0+.05)*3.)*max(.1,uKeyStrength); // light through the skin where the sun grazes it
- float h=vP.y-uFeet,grain=.5+.5*sin(vP.x*127.+vP.z*47.)*sin(vP.y*139.);
- float dirt=uDirt*(.3+.4*grain)*(.2+.8*(1.-smoothstep(.1,.9,h)));c=mix(c,c*vec3(.43,.34,.25),clamp(dirt,0.,.65));
- float stain=uBlood*(.35+.45*grain)*smoothstep(.4,.9,h)*(1.-smoothstep(1.4,1.7,h));c=mix(c,vec3(.09,.003,.002),clamp(stain,0.,.85));
- #ifdef BL16
- c=bl16(c,n,g16,1.,mix(.5,.28,nail),0.,uWet,1.);
- #else
  vec3 H=normalize(l+normalize(uCam-vP));float nh=max(0.,dot(n,H)),spec=pow(nh,mix(10.,75.,1.-uRough*.8))*(.025+uWet*.16)+pow(nh,70.)*nail*.22;
- c=c*lit*max(.6,uLevel)+spec*max(.15,uKeyStrength);
- #endif
- gl_FragColor=vec4(post(c,vD),uAlpha);}`);
+ c=c*lit*max(.6,uLevel)+spec*max(.15,uKeyStrength);gl_FragColor=vec4(post(c,vD),uAlpha);}`;
+    const skin = `
+ vec3 v=normalize(uCam-vP),ng=normalize(vN);if(dot(ng,v)<0.){ng=-ng;n=-n;}float ro=mix(mix(mix(uRough,.24,nail),.75,dirt),.3,stain);ro=mix(ro,.20,uWet*.85);
+ lsLight(.12*(1.-vC.a));lsOil=mix(.15,1.,nail);gl_FragColor=vec4(post(lsOut(lsSkin(lsLin(c)*mix(1.,.80,uWet),n,ng,v,ro,.92,.30,.12*(1.-vC.a),1.)),vD),uAlpha);}`;
+    return progs[lead] = lead ? mkProg(vs, top + skin) : L116.mk0(vs, top + old);
   }
   /* call with no vertex array assumptions: sets its own program, attributes and buffers, and puts texture 0 and the index buffer back */
   api.draw = function (h, L, y, wet, dirt, blood, eyes, rough, hx, hy, hz) {
     if (!h) return false;
     try {
-      const pr = program(), u = pr.u, a = pr.a, near = eyes || Math.hypot(hx - camEx, hy - camEy, hz - camEz) < (HU.res < .7 ? 2.6 : 5), g = h.lod[near ? 0 : 1], map = near && g.uv ? BHANDS.map(h.sex) : null;
+      const pr = program(h.lead ? 1 : 0), u = pr.u, a = pr.a, near = eyes || Math.hypot(hx - camEx, hy - camEy, hz - camEz) < (HU.res < .7 ? 2.6 : 5), g = h.lod[near ? 0 : 1], map = near && g.uv ? BHANDS.map(h.sex) : null;
       gl.useProgram(pr.p); gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); rig97Upload(pr); gl.uniform3f(u.uCam, camEx, camEy, camEz);
-      gl.uniform3fv(u.uLight, (L.lab && L.lab.key) || skyState().sd || KEY0); gl.uniform3fv(u.uSky, L.sc || ONE); gl.uniform1f(u.uAmbient, L.amb ?? .4); gl.uniform1f(u.uLevel, L.lvl ?? 1); gl.uniform1f(u.uKeyStrength, L.sunF ?? 1);
+      if (h.lead) { LEADSKIN16._pr = pr; LEADSKIN16.lamp(u, L); }
+      else { gl.uniform3fv(u.uLight, (L.lab && L.lab.key) || skyState().sd || KEY0); gl.uniform3fv(u.uSky, L.sc || ONE); gl.uniform1f(u.uAmbient, L.amb ?? .4); gl.uniform1f(u.uLevel, L.lvl ?? 1); gl.uniform1f(u.uKeyStrength, L.sunF ?? 1); }
       gl.uniform1f(u.uAlpha, L.a ?? 1); gl.uniform1f(u.uFeet, y); gl.uniform1f(u.uWet, wet || 0); gl.uniform1f(u.uDirt, dirt || 0); gl.uniform1f(u.uBlood, blood || 0); gl.uniform1f(u.uEyes16, eyes ? 1 : 0); gl.uniform1f(u.uRough, rough ?? .6);
       gl.uniform3f(u.uSkin, h.sk[0], h.sk[1], h.sk[2]); gl.uniform1f(u.uMapOn, map ? 1 : 0); setFogU(pr, L.fogNear ?? 40, L.fogFar ?? 200, L.fogCol || FOG0);
       const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const old = gl.getParameter(gl.TEXTURE_BINDING_2D), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), cull = gl.isEnabled(gl.CULL_FACE); gl.disable(gl.CULL_FACE);
       if (map) gl.bindTexture(gl.TEXTURE_2D, map); gl.uniform1i(u.uMap, 0);
-      if (a.aX16 !== undefined) { enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aM, a.aO, a.aX16); BLIGHT16.bind(pr, null, g.vertices); BLIGHT16.set(pr, L); } else enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aM, a.aO);
-      gl.bindBuffer(gl.ARRAY_BUFFER, g.vb);
+      enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aM, a.aO); gl.bindBuffer(gl.ARRAY_BUFFER, g.vb);
       gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(a.aN, 3, gl.BYTE, true, 48, 12); gl.vertexAttribPointer(a.aUV, 2, gl.UNSIGNED_SHORT, true, 48, 16);
       gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, 48, 24); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, 48, 28); gl.vertexAttribPointer(a.aM, 4, gl.UNSIGNED_BYTE, true, 48, 32); gl.vertexAttribPointer(a.aO, 3, gl.FLOAT, false, 48, 36);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, g.ib); gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_SHORT, 0);

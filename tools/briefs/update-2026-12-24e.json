@@ -1,0 +1,30 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   CLIFFS AND CAVE MOUTHS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Cliffs and cave mouths: real rock",
+   "sections": [
+    ["What Jessie asked for", "Jessie, 23 December 2026: “the cliffs and stones and natural terrains also need a level up, they need realism as well”. 24 December: “photo realism not just realism”."],
+    ["What a cliff is", "A stack of thin lava flows. A hard flow stands proud, the loose band under it is eaten back, whole blocks have dropped out along the upright joints, and the sea has cut a notch at the foot. Against the sky and the sea the outline is broken, never a folded card. Grass and flowers sit on the ledges the rock really has."],
+    ["The mouths of the lava tubes", "The roof has broken down where a tube opens, so there are boulders on both sides of the way in, and no daylight shows through the hill."],
+    ["Shade", "Shaded rock at noon is dark but still reads as rock. It is lit by the sky, so its pits and layers can be seen."],
+    ["What falls from trees", "In a wind the pines drop brown needles, still joined in threes, and the laurels drop single leaves. They drift, land and lie there. The palms keep their dead fronds."],
+    ["Not done yet", "The light inside the sea caves, the way into the time caves, black sand at low sun, and the odd stones and hard edges listed in the live handoff."],
+    ["Where to look", "docs/CLIFFS.md, with sources. Pictures: qa/cliffs/."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Cliffs, cave mouths and falling leaves",
+   "sections": [
+    ["Three modules", "055zzzzzk-cave-mouths.js (HH.mouths16), 055zzzzzl-crags.js (HH.crags16) and 055zzzzzm-falling-leaves.js (HH.falling16)."],
+    ["How the rock is made", "Wherever the ground drops three metres or more in one step, the chunk's own flat faces are dropped and one closed surface is baked in their place, shaped by the same bed function the rock paint uses (rkCliff, 038). It is drawn by the ground shader. Nothing runs per frame."],
+    ["What stays the same", "The blocks. Walking, climbing and digging use them as before; the drawn rock can stand up to about half a metre back from them."],
+    ["Load order", "Anything that adds loose triangles to a chunk must do it after 055zzs and 054k have culled it: both read the mesh four points at a time. r.q16 holds the length of the four-point part."],
+    ["Two older faults fixed", "Bare block faces where leaves or a trunk touched a bank (black boxes in the hillsides) are dropped. A tree whose foot was buried when a plot was levelled stands on the new ground."],
+    ["The test", "tests/cliffs.cjs: no daylight through the rock at any mouth or tall cliff, the player walks into a tube on the left stick, digging changes the rock."]
+   ]
+  }
+ }
+}

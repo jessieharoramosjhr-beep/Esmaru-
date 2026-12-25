@@ -552,7 +552,7 @@ function firstBank18(s,boat,route,beds){
   R={...fresh(),on:true,land:{x:foot.x,y:foot.y,z:foot.z},route:s.route,firstArrival:dayCount,lisuna:HH.firstNight.take()};
   if(R.lisuna){
     R.aulinai=HH.firstStrand.choose(s,s.wet);
-    if(R.aulinai)R.aulinai.dna=Object.assign(randomDNA('f',{skin:.12}),{fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
+    if(R.aulinai)R.aulinai.dna=Object.assign(randomDNA('f',{skin:.12}),{fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.72,.668,.604]});
   }
   for(const k of ['bread','log']){const n=Math.min(k==='bread'?48:4,town.stock[k]||0);R.cargo[k]=n;stockAdd(k,-n);}
   for(const p of props.filter(p=>p.campaignBed70||p.tid==='timber70'))removeProp(p);
@@ -594,7 +594,7 @@ function firstBank18(s,boat,route,beds){
   return level>=0?level:fallback;
  }
  function dawn(){
-  // Only a completed vigil owns this objective. Existing saves and the title skip keep the original arrival.
+  // Only a completed vigil owns this objective. Saves from before her act keep the original arrival.
   if(R.lisuna?.post){
     const q=R.route[lookoutIndex()];
     if(q){
@@ -775,7 +775,7 @@ function firstBank18(s,boat,route,beds){
   R.lisuna={pending:true,...state};
   return saveGame(false);
  }
- HH.shore18={nightSave,landingMemory16,lookoutIndex,oceanMap,checkStrand:()=>HH.firstStrand.check(R),active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),errors};
+ HH.shore18={nightSave,landingMemory16,lookoutIndex,oceanMap,checkStrand:()=>HH.firstStrand.check(R),active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),place:(id,x,y,z)=>{const p=R.crew[id];if(p){p.x=x;p.y=y;p.z=z;}return !!p;} /* a new standing place for one of the crew (CLEAR16, 055zzzzzv) */,errors};
 
 })();
 /* ===================== [THE SHORE v1.8] END ===================== */

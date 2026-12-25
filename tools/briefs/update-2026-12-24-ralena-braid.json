@@ -1,0 +1,42 @@
+{
+ "label": "E S M A R U   /   24 DECEMBER 2026   •   RALENA'S BRAID",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Ralena's braid, Ralena at thirty-two, and a set of hairstyles",
+   "sections": [
+    [
+     "What Jessie asked",
+     "Jessie, 24 December 2026: \"Relena is still 50. Her hair keep her hairstyle like similar to how it was before … slick back and in the braid. I really like that. Keep multiple hairstyles though, so that it could be reused with different characters.\" \"Make a young version of her for the flashback.\" \"Save any hairstyle, like, even if I don't end up using it … because what if I wanna reuse it?\""
+    ],
+    [
+     "Ralena",
+     "She is 50 and looks older. White hair with no parting, combed flat straight back over the tops of her ears, bound low at the back with a dark woven band, one thick braid down her spine. Keepers wear braids.",
+     "qa/people-look/ralena-braid.jpg"
+    ],
+    [
+     "Ralena at thirty-two",
+     "In her memory of the raid she has a model of her own: the same bones with the years taken off, heavy straight dark brows, brown skin, dark hair wound low in a loose knot under a plaited band with strands come down at her brow, as on Jessie's memory board.",
+     "qa/people-look/ralena-young.jpg"
+    ],
+    [
+     "The set",
+     "Slick braid, wound knot, two braids, tied back, short curls, cropped. Any style is grown on any head, so anyone can wear any of them in their own hair colour. Every style that gets made is saved, also one that nobody wears, and Lisuna can wear them too. How: docs/research/HAIR-LOOK.md."
+    ]
+   ],
+   "fixes": [
+    [
+     "Ralena wears a low knot under a woven band",
+     "Ralena wears hers slicked back into one braid with a woven band",
+     "part"
+    ],
+    [
+     "Old, with white hair under a woven band; keeps the names straight; teaches rush",
+     "50, looks old, white hair slicked back into one long braid; keeps the names straight; teaches rush",
+     "part"
+    ]
+   ]
+  }
+ }
+}

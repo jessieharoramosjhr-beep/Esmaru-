@@ -131,3 +131,29 @@ tools/briefs/update-2026-12-24b.json, pictures in qa/homes).
 
 24 December update: Ralena's memory, the blood in it and the man who rows away. The Bible and the Development Notes open with it
 (tools/briefs/update-2026-12-24d.json; docs/plans/RALENA-FLASHBACK.md, pictures in qa/avela).
+24 December update: the Keilan are brown, and no two alike (Jessie: "Make sure none of these people look white", then "There should be
+variations"). The Reference Art brief, the Game Bible, the Development Notes and the Playtest Screenshots open with it
+(tools/briefs/update-2026-12-24-islanders.json; pictures in qa/keilan-look, research in docs/research/peoples-appearance.md).
+24 December update: new faces, hair and light for Lisuna, Ralena, Asha, Oren, Dara and Ivo (Jessie: "Everybody should be a main
+character in their own way"). The Reference Art brief, the Game Bible, the Development Notes and the Playtest Screenshots open with it
+(tools/briefs/update-2026-12-24-new-faces.json; pictures in qa/people-look, reasons in docs/research/PEOPLE-LOOK.md).
+
+24 December update: cliffs and cave mouths, real rock. The Reference Art brief and the Development Notes open with it
+(tools/briefs/update-2026-12-24e.json; docs/CLIFFS.md, pictures in qa/cliffs).
+
+24 December update: a new Story starts as Lisuna. The Gameplay and Controller brief and the Development Notes open with it
+(tools/briefs/update-2026-12-24-story-start.json, applied with tools/briefs/lead_page.py).
+
+24 December update: every plant stands on the ground you see (Jessie: "A lot of the plants I noticed are like floating everywhere").
+The Reference Art brief and the Development Notes open with it (tools/briefs/update-2026-12-24f.json; docs/PLANTS.md, "Where the
+foot goes", pictures in qa/rooted-plants).
+
+24 December update: the moment she fails, a close-up of Lisuna in slow motion before every "Mission failed" page (Jessie: "a
+close up of her face and the reaction ... different each time"). The Reference Art brief, the Gameplay and Controller brief and
+the Development Notes open with it (tools/briefs/update-2026-12-24g.json; docs/THE-MOMENT.md, pictures in qa/the-moment).
+
+Only words on the picture • 24 December 2026
+The Reference Art, Gameplay and Controller, and Development Notes briefs open with it: no bar or box in a scene, options in the bottom right corner, “Mission failed” in the middle of the screen. Pages built from tools/briefs/update-2026-12-24h.json.
+
+25 December 2026 · Lamp light on brown skin, and the words beside the canoe
+The same three briefs open with it: by a lantern or a fire nothing is added to brown skin, and the bar beside the canoe is plain text in the bottom right corner. Pages built from tools/briefs/update-2026-12-25a.json.

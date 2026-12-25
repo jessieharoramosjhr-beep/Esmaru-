@@ -62,3 +62,9 @@ playing as Mateo or male heir".
 ## Gaps
 - No source was found for the timings of gesture phases, for wrist-to-finger angles, or for how veins differ by sex.
 - Children wear a scaled-down adult hand. A child's hand is shorter in the fingers and fuller; that is not modelled.
+
+## Reaching up a rock face (25 Dec 2026)
+The climb uses its own finger shape, `reach` in `FP` (`source/main/055v-body-hands.js`): fingers half open and spread over the stone, each a little
+different, the thumb held away. It was set after reference photographs Jessie supplied of their own arms reaching up. The wrists lean back
+(`w`) and part of the turn is taken in the shoulder (`turn` in the hand table, `source/main/055zzzzw-hand-motion.js`), so the forearm is never
+asked to twist alone.

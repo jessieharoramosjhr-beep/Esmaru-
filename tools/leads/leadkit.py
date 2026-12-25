@@ -108,14 +108,16 @@ def corner_split(T, TT):
     u, inv = np.unique(T.ravel().astype(np.int64) * 10 ** 7 + TT.ravel(), return_inverse=True); return u // 10 ** 7, u % 10 ** 7, inv.reshape(-1, 3)
 
 
-def clip(P, I, d, attrs=()):
-    """Keep the part of the mesh where d > 0; triangles that cross are split there. Returns P, I, attrs, the cut's points, the kept old points"""
+def clip(P, I, d, attrs=(), made=None):
+    """Keep the part of the mesh where d > 0; triangles that cross are split there. Returns P, I, attrs, the cut's points, the kept old points.
+    made: a list that takes (i, j, t) for every new point, in order: it lies t of the way from old point i to old point j"""
     d = np.asarray(d, float); P = list(map(np.asarray, P)); A = [list(map(np.asarray, a)) for a in attrs]; out, new = [], {}
     def mid(i, j):
         k = (min(i, j), max(i, j))
         if k not in new:
             i, j = k; t = d[i] / (d[i] - d[j]); new[k] = len(P); P.append(P[i] + (P[j] - P[i]) * t)
             for a in A: a.append(a[i] + (a[j] - a[i]) * t)
+            if made is not None: made.append((i, j, t))
         return new[k]
     pos = d > 0
     for t in I:

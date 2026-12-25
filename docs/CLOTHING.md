@@ -32,6 +32,20 @@ main characters and the villagers belong to the agent working from [LEADS-LOOK.m
   patterns to trace. Everyone keeps the outfit and the small things they already had in the game, and the Keilan keep their own
   patterns (zigzag, diamond, hem border, Kellan's upright zigzag). No Guanche or Canarian design is reproduced.
 
+**Clothes touch the skin [J]** (24 Dec 2026): *"Make sure clothing looks like it fits right now it looks like it's floating closely around
+their bodies instead of interacting with the skin the way real fabric would."* What we hold every garment to (the numbers are [G]):
+
+- **It rests on the body.** Shoulders, collarbone, shoulder blades, breast, belly under the sash, hips, buttocks and the front of the
+  thigh carry the cloth: 0 to 2 mm from the skin there, slack between. An even gap all round is what looks like floating.
+- **Edges lie on the skin.** Neck, armhole, strap, band, cuff and waist end on it. Only hems, cape edges and tie ends hang free.
+- **Tied things press.** Sash, belt, band, straps and thongs sink a little into soft places, not into bone, and the skirt is caught under
+  the sash.
+- **There is a shadow where they meet,** a warm dark line on the skin beside the edge.
+- **It pulls and creases** from where it is held, gathers in armpit, waist and groin when they bend, and moves with the body: a thigh
+  pushes the skirt out from inside; kneeling or sitting, it lies on the thighs.
+- **It is measured.** A garment is finished when its gap from the skin has been read out in standing, walking, leaning, kneeling and
+  sitting, and looked at from 0.6 m. State on 24 Dec: the clothes that are live do not meet this; the new ones are being fitted to it.
+
 **The look [J]:** realism. No ink outlines, no pen hatching, no flat colour. Earthy: goatskin tans and browns, white skins, soot
 black, plant dyes. Nothing bright except red ochre and feathers. No wool, linen, cotton or metal on the Keilan.
 
@@ -147,6 +161,8 @@ own body). It stays. The number of islanders simulated in full at once is limite
 - **[G]** The Keilan are their own people, so the game takes the idea (light in the heat, hides for the cold) and not the garments.
 - **Gap:** no source was found for a law making islanders wear Castilian clothes. That baptized or enslaved islanders are put into them
   is the Art Brief's own story rule.
+
+**How hide, rush and plait look and hang,** seams, shoes and what stays unknown: `docs/research/CLOTH-MATERIALS.md` (24 Dec 2026).
 
 **How it was made:**
 

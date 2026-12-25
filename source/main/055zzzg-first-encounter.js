@@ -233,10 +233,25 @@ HH.firstEncounter=(()=>{
   function locate(island,L,dry,reachable){
     const path=island.ravine;
     let centre,angle=0,best=-Infinity;
-    for(let i=path.length-1;i>=0;i-=3){
+    // 24 Dec: the line must also have room beside it. On some islands (seed 847347741) it ran along a strip a stride wide on a
+    // steep bank: she slid off it on her way to the fight, and nothing she pressed reached him. First the usual search with
+    // level ground 1.1 m to each side, then a finer one, and only if there is no such place the old one, line alone.
+    const level=(p,u,v)=>{
+      for(let n=-5;n<=8;n++){
+        const x=p.x+u*n,z=p.z+v*n,y=footing(x,z,.24);
+        for(const s of [-.6,.6,-1.1,1.1]){
+          const q=dry(x+v*s,z-u*s);
+          if(!q||abs(footing(x+v*s,z-u*s,.24)-y)>(abs(s)<1?.62:1.01))return false;
+        }
+      }
+      return true;
+    };
+    for(const [every,turns,sides] of [[3,12,true],[1,24,true],[3,12,false]]){
+    if(centre)break;
+    for(let i=path.length-1;i>=0;i-=every){
       const p=path[i];if(dist(p,L.start)<12||dist(p,island.site.beach)>76)continue;
-      for(let j=0;j<12;j++){
-        const a=j*PI/6,u=sin(a),v=cos(a);
+      for(let j=0;j<turns;j++){
+        const a=j*PI*2/turns,u=sin(a),v=cos(a);
         let score=-.07*dist(p,island.site.beach),ok=true;
         for(let n=-5;n<=9;n++){
           const x=p.x+u*n,z=p.z+v*n,q=dry(x,z);
@@ -249,8 +264,10 @@ HH.firstEncounter=(()=>{
         }
         if(!ok||lisunaTrunkBetween(p.x+u*8,p.z+v*8,p.x-4*u,p.z-4*v))continue;
         if(lisunaLensRoom(p.x+v*2.8,p.y+1.5,p.z-u*2.8)>0)score+=3;
-        if(score>best){best=score;centre=p;angle=a}
+        if(score<=best||sides&&!level(p,u,v))continue;
+        best=score;centre=p;angle=a;
       }
+    }
     }
     if(!centre){centre=path[Math.floor(path.length*.58)]||L.edge;angle=c117Yaw(centre.x-L.start.x,centre.z-L.start.z)}
     const point=n=>dry(centre.x+sin(angle)*n,centre.z+cos(angle)*n);

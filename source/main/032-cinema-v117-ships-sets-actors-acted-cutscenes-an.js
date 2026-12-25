@@ -373,7 +373,7 @@ function isw117State(dn, look, P, actor) {
     if (L.pouch && !look.kid) { const pu = isw117MakePiece('pouch', { mat: 'hide', c0: 'hide', c1: 'brown', c2: 'ink', c3: 'brown', fringe: 0, tatter: 0, pouch: 1 }, P, { th: 2.2, layer: 2 }); if (pu) pieces.push(pu); if (L.pouch > 1) { const p2 = isw117MakePiece('pouch', { mat: 'hide', c0: 'tan', c1: 'brown', c2: 'ink', c3: 'brown', fringe: 0, tatter: 0, pouch: 1 }, P, { th: -1.9, layer: 2 }); if (p2) pieces.push(p2); } }
     if (L.shawl && (!look.kid || L.main)) { const sh = isw117MakePiece('shawl', L.shawl, P, { C: 24, R: 6, layer: 3 }); if (sh) pieces.push(sh); }
     if (L.cape && !look.kid) { const cp = isw117MakePiece('cape', L.cape, P, { C: 17, R: ({ waist: 7, hip: 8, thigh: 10, knee: 11, calf: 12 })[L.cape.len] || 11, layer: 4 }); if (cp) pieces.push(cp); }
-    const hs = dn.hair && dn.hair.style; if (S.hair117 !== false && !look.kid && ['long', 'wavy'].includes(hs)) {
+    const hs = dn.hair && dn.hair.style; if (S.hair117 !== false && !look.kid && ['long', 'wavy'].includes(hs) && !(typeof STRAND16 !== 'undefined' && STRAND16.ready && STRAND16.takes(dn))) {   /* the Keilan's is STRAND16's (055zzz6za) */
       const hp = isw117MakePiece('hair', { mat: 'hair', c0: null, fringe: .3, tatter: .16, len: 0 }, P, { len: .5, lenM: .42, layer: 5, C: 9 }); if (hp) pieces.push(hp); }
   } catch (err) { try { console.warn('islandwear117 pieces', err); } catch (_) {} }
   if (st) for (const pc of st.pieces) { try { if (pc.vb) gl.deleteBuffer(pc.vb); if (pc.ib) gl.deleteBuffer(pc.ib); } catch (_) {} }

@@ -1,12 +1,14 @@
 // Run from the repository root: node tests/pole-and-flesh.cjs
 // The mechanics The Hungry Men needs, in a stubbed world, with no browser:
-//   POLE16 (055zzzzz4) the shepherd's pole: it finds a gap to cross and a drop to ride down, it spends breath, it can
+//   POLE16 (055zzzzzn) the shepherd's pole: it finds a gap to cross and a drop to ride down, it spends breath, it can
 //     split under a hard plant, and it is the longest reach in the game.
-//   BONE16 (055zzzzz5) her carved bone knife: a dagger-type blade, so COOK16's cutPale (dagger|axe|sword) takes it.
-//   DOSE16 (055zzzzz6) Pale flesh in water or food: the first mouthful infects ONE person by med71's flesh route and
+//   BONE16 (055zzzzzo) her carved bone knife: a dagger-type blade, so COOK16's cutPale (dagger|axe|sword) takes it.
+//   DOSE16 (055zzzzzp) Pale flesh in water or food: the first mouthful infects ONE person by med71's flesh route and
 //     the thing is spent; cooked through infects nobody; the immune shrug it off; marks go stale; old saves load.
 // This is a logic test. The controller run on the virtual pad is still to do (docs/HANDOFF-LIVE.md).
 const fs = require('node:fs'), assert = require('node:assert/strict'), vm = require('node:vm');
+function clearHers() { if (W.SAFE16) { W.SAFE16.ST.hersAt = -1e9; W.SAFE16.ST.hersWas = false; } }
+function kitReset() { clearHers(); const h = W.hooks.find(([e, , o]) => e === 'startGame:before' && o.id === 'lead/kit16:reset'); if (h) h[1](); }
 const OWNERS = ['claudeA', 'claudeB', 'sol', 'bea', 'codex', 'mantecas', 'claude1', 'claude2', 'lead'];
 const read = f => fs.readFileSync('source/main/' + f, 'utf8');
 
@@ -29,9 +31,23 @@ function world() {
     BW16: { places: [{ k: 'back', n: 'Back', types: ['axe', 'mace', 'club', 'staff', 'bow'] }] },
     Math, Object, String, Number, JSON, Map, Set, Array, Boolean, isNaN, parseInt, parseFloat,
     performance: { now: () => 1e6 }, console,
-    HH: { on: (e, f, o) => hooks.push([e, f, o]), lisunaDays: { live: () => ctx.isLisuna }, whoWakes16: { get awake() { return false; } } },
+    HH: { on: (e, f, o) => hooks.push([e, f, o]),
+          // how the game itself asks whose part is being played (055zzzzx)
+          whoWakes16: { get awake() { return ctx.herDayInHisStory; } },
+          shore18: { state: () => ({ lisuna: { leg: ctx.herActLeg, prep16: ctx.prep16 } }) },
+          lisunaDays: { live: () => ctx.staleFlag } },
+    herDayInHisStory: false, herActLeg: null, staleFlag: true, prep16: null,
+    NAV69: { target: null },
+    IN: { on: false },
+    C117_BUILD: {}, c117Placed: [],
+    c117Put: (m, M) => ctx.c117Placed.push([m, M]),
+    c117TRS: (x, y, z, yaw, pitch, roll, k) => ({ x, y, z, yaw, pitch, roll, k }),
+    mbCyl: () => {},
+    promptContext70: () => null, promptRun70: () => false,
+    refreshHotbar: () => {}, caption: () => {},
     isLisuna: false,
-    document: { createElement: () => ({ getContext: () => ({ fillRect() {}, set fillStyle(v) {} }), toDataURL: () => 'data:,', set width(v) {}, set height(v) {} }) },
+    document: { body: { classList: { has: false, contains(c) { return c === 'pursuit16' && ctx.document.body.classList.has; }, add() {}, remove() {} } },
+      createElement: () => ({ getContext: () => ({ fillRect() {}, set fillStyle(v) {} }), toDataURL: () => 'data:,', set width(v) {}, set height(v) {} }) },
     // --- helpers ---
     defI: (id, label, kind, o) => { ctx.ITEMS[id] = Object.assign({ id, label, kind }, o || {}); },
     held: () => ctx.ITEMS[ctx.heldId] || null,
@@ -62,7 +78,7 @@ function world() {
   const base = Math.random;
   ctx.Math = Object.create(Math); ctx.Math.random = () => rnd;
   vm.createContext(ctx);
-  for (const f of ['055zzzzz7-shepherds-pole.js', '055zzzzz8-bone-blade.js', '055zzzzz9-dosed-food.js', '055zzzzza-lisuna-kit.js']) vm.runInContext(read(f), ctx, { filename: f });
+  for (const f of ['055zzzzzn-shepherds-pole.js', '055zzzzzo-bone-blade.js', '055zzzzzp-dosed-food.js', '055zzzzzq-lisuna-kit.js', '055zzzzzr-her-safe-house.js']) vm.runInContext(read(f), ctx, { filename: f });
   Math.random = base;
   return ctx;
 }
@@ -213,7 +229,7 @@ assert.equal(me.incubation, 24, "the player's own course is med71's and PALEBITE
 ok('swallowed runs in hours where bitten runs in days, and raw is faster than half-cooked');
 
 // ---- and the dose is recorded when somebody swallows it, so the clock can read it ----
-W.story.prep16 = { intel: {} };
+W.prep16 = { intel: {} };
 const quick = man(41);
 W.DOSE16.mark('pot', { seared: true });
 W.DOSE16.taste(quick, 'pot');
@@ -223,25 +239,27 @@ ok('the dose that was swallowed is written down with the course');
 // ---- the intel she picks up decides whether she gets the man she aimed at ----
 // Jessie, 24 Dec: "Yes the intel she picks up."
 const diego = man(21), arkaitz = man(22);
-W.story.prep16 = { intel: {} };
+W.prep16 = { intel: {} };
 assert.equal(W.DOSE16.knows('bowl'), false, 'she has not watched who eats first');
 W.setRnd(.99);                                                  // .99 picks the last of the roster
 assert.equal(W.DOSE16.whoTakes('bowl', [diego, arkaitz], diego), arkaitz, 'guessing: the bowl goes to the wrong man');
-W.story.prep16.intel.eatsFirst = true;
+W.prep16.intel.eatsFirst = true;
 assert.equal(W.DOSE16.knows('bowl'), true);
 assert.equal(W.DOSE16.whoTakes('bowl', [diego, arkaitz], diego), diego, 'she watched: she gets the man she aimed at');
 assert.equal(W.DOSE16.whoTakes('bowl', [arkaitz], diego), arkaitz, 'intel cannot reach a man who is not there');
 assert.equal(W.DOSE16.whoTakes('bowl', [], diego), null, 'nobody there, nobody takes it');
-W.story.prep16.intel.eatsFirst = false;
+W.prep16.intel.eatsFirst = false;
 assert.equal(W.DOSE16.knows('jug'), false, 'each door wants its own watching');
 ok('the intel she picks up decides whether she gets the man she aimed at');
 
 // ---- the pole and the knife are in her hands, usable like any other weapon ----
-W.inv.pole16 = 0; W.inv.ivuus16 = 0; W.story.kit16 = null;
+W.inv.pole16 = 0; W.inv.ivuus16 = 0; kitReset();
 const kitTick = W.hooks.find(([e, , o]) => e === 'tick:filter' && o.id === 'lead/kit16:tick')[1];
-W.isLisuna = false; kitTick(null, 3);
-assert.equal(W.inv.pole16 | 0, 0, 'Mateo is not handed her pole');
-W.isLisuna = true; kitTick(null, 3);
+// Mateo's part: lisunaDays.live() is still set from her act and never cleared, which is exactly the trap.
+W.herActLeg = null; W.herDayInHisStory = false; W.staleFlag = true; clearHers(); kitTick(null, 3);
+assert.equal(W.inv.pole16 | 0, 0, 'Mateo is not handed her pole, however stale lisunaDays.live() is');
+// Her own act, mid-leg.
+W.herActLeg = 'open-day-2'; clearHers(); kitTick(null, 3);
 assert.equal(W.inv.pole16, 1, 'she has the pole');
 assert.equal(W.inv.ivuus16, 1, 'she has the bone knife');
 for (const id of ['pole16', 'ivuus16']) {
@@ -257,8 +275,98 @@ assert.equal(kept.pole, 1); assert.equal(kept.knife, 1, 'the save remembers she 
 const kitLoad = W.hooks.find(([e, , o]) => e === 'extLoad:after' && o.id === 'lead/kit16:load')[1];
 kitLoad({}); W.inv.pole16 = 0; W.inv.ivuus16 = 0; kitTick(null, 3);
 assert.equal(W.inv.pole16, 1, 'an old save with no kit field gives them on the next check');
+// And one of her days inside Mateo's story counts too.
+kitReset(); W.herActLeg = null; W.herDayInHisStory = true; clearHers(); W.inv.pole16 = 0; W.inv.ivuus16 = 0; kitTick(null, 3);
+assert.equal(W.inv.pole16, 1, 'her day inside his story gives them too');
 ok('the pole and the knife are hers, on the hotbar, and a lost one stays lost');
 
+// ================= her safe house: the pole lives on its spot and she takes it on the way out =================
+W.SAFE16.rec().x = null; W.SAFE16.rec().pole = 1; W.SAFE16.rec().knife = 0; W.SAFE16.rec().taught = 0; W.herActLeg = 'open-day-1'; clearHers(); W.inv.pole16 = 0; W.inv.ivuus16 = 0;
+W.P.x = 10; W.P.z = -4; W.P.yaw = 0;
+assert.equal(W.SAFE16.spotted(), false, 'no spot until her act runs');
+W.SAFE16.anchor();
+assert.ok(Math.abs(W.SAFE16.rec().x - 10) < 1e-9, 'the spot is where she wakes: she sleeps in this house');
+assert.equal(W.SAFE16.rec().pole, 1, 'the pole starts on its spot, not in her hands');
+assert.equal(W.inv.pole16 | 0, 0, 'and nothing is handed to her');
+ok('the pole starts on its spot in her house, and she starts empty-handed');
+
+W.P.x = 40;
+assert.equal(W.SAFE16.near(), false, 'out of reach across the village');
+W.P.x = 10;
+assert.equal(W.SAFE16.near(), true, 'at the wall, she can reach it');
+ok('she has to be at the spot to reach it');
+
+let c = W.promptContext70();
+assert.ok(c && c.rows && c.rows[0][1] === 'Pick up the pole', 'the button says Pick up the pole: ' + JSON.stringify(c && c.rows));
+assert.equal(c.rows[0][0], 3, 'on Y, the same button as every other Interact');
+assert.equal(W.promptRun70(3), true, 'Y takes it');
+assert.equal(W.inv.pole16 | 0, 1, 'it is in her hands');
+assert.equal(W.inv.ivuus16 | 0, 1, 'and the bone knife comes with it, once');
+assert.equal(W.SAFE16.rec().pole, 0, 'the wall is empty');
+c = W.promptContext70();
+assert.ok(c && c.rows[0][1] === 'Leave the pole', 'carrying it, the button says Leave the pole');
+assert.equal(W.promptRun70(3), true, 'Y puts it back');
+assert.equal(W.inv.pole16 | 0, 0, 'it is off her back');
+assert.equal(W.SAFE16.rec().pole, 1, 'and back in the same spot');
+ok('Pick up on Y, Leave on Y, and it goes back in the same spot');
+
+W.P.x = 10; W.P.z = -4; W.SAFE16.rec().x = 10; W.SAFE16.rec().z = 4; W.P.yaw = Math.PI;
+assert.equal(W.SAFE16.rec().taught, 0, 'she has not been shown yet');
+assert.equal(W.SAFE16.teach(), true, "the wave turns her head to it");
+assert.equal(W.SAFE16.rec().taught, 1, 'and only the once');
+assert.equal(W.SAFE16.teach(), false, 'the second wave does not do it again');
+assert.ok(W.NAV69.target && W.NAV69.target.safe16, 'the game points at the spot while she has not taken it');
+const yaw0 = W.P.yaw;
+for (let i = 0; i < 20; i++) W.SAFE16.turnTick(.05);
+assert.ok(Math.abs(W.P.yaw - yaw0) > .5, 'her head came round: ' + yaw0.toFixed(2) + ' -> ' + W.P.yaw.toFixed(2));
+assert.ok(Math.abs(W.P.yaw) < .25, 'and settled facing the pole, not past it: ' + W.P.yaw.toFixed(2));
+ok("her head turns to the pole on Aulinai's wave, once, and settles facing it");
+
+W.SAFE16.take();
+const safeSave = W.hooks.find(([e, , o]) => e === 'extSave:filter' && o.id === 'lead/safe16:save')[1];
+const safeLoad = W.hooks.find(([e, , o]) => e === 'extLoad:after' && o.id === 'lead/safe16:load')[1];
+const sv = {}; safeSave(sv);
+assert.ok(sv.safe16 && sv.safe16.pole === 0 && sv.safe16.knife === 1, 'the save knows the wall is empty: ' + JSON.stringify(sv.safe16));
+W.SAFE16.rec().x = null; W.SAFE16.rec().pole = 1; W.SAFE16.rec().knife = 0; W.SAFE16.rec().taught = 0;
+safeLoad(sv);
+assert.equal(W.SAFE16.rec().pole, 0, 'and it loads back empty');
+W.SAFE16.rec().x = null; W.SAFE16.rec().pole = 1; W.SAFE16.rec().knife = 0; W.SAFE16.rec().taught = 0;
+safeLoad({});
+assert.equal(W.SAFE16.rec().pole, 1, 'an old save with no safe16 field: the pole is on its spot');
+ok('the spot, the wall and the knife survive a save, and old saves load');
+
+kitReset(); W.inv.pole16 = 0; W.SAFE16.rec().x = 10; W.SAFE16.rec().pole = 1;
+kitTick(null, 3);
+assert.equal(W.inv.pole16 | 0, 0, 'KIT16 no longer hands her the pole: she fetches it from the wall');
+ok('KIT16 stands down: her house is the only way she is armed');
+
+// the wave itself: 055zzzb puts 'pursuit16' on the body when the chase starts and hands control back
+W.SAFE16.rec().taught = 0; W.SAFE16.rec().pole = 1; W.SAFE16.rec().x = W.P.x; W.SAFE16.rec().z = W.P.z + 6; W.SAFE16.rec().y = W.P.y;
+W.P.yaw = Math.PI; W.NAV69.target = null;
+const safeTick = W.hooks.find(([e, , o]) => e === 'tick:filter' && o.id === 'lead/safe16:tick')[1];
+W.document.body.classList.has = false; safeTick(null, .05);
+assert.equal(W.SAFE16.rec().taught, 0, 'before the chase, nothing happens');
+W.document.body.classList.has = true; safeTick(null, .05);
+assert.equal(W.SAFE16.rec().taught, 1, "the chase starting is what turns her head");
+assert.ok(W.NAV69.target && W.NAV69.target.safe16, 'and the game points at the spot');
+for (let i = 0; i < 20; i++) safeTick(null, .05);
+assert.ok(Math.abs(W.P.yaw) < .25, 'her head came round to the pole during the chase: ' + W.P.yaw.toFixed(2));
+ok("Aulinai's wave is what turns her head, through 055zzzb's own pursuit16 class, with no edit to her scene");
+
+// the pole is actually there to look at, and is not placed once it is in her hands
+W.c117Placed.length = 0; W.SAFE16.draw();
+assert.equal(W.c117Placed.length, 1, 'the pole is drawn leaning on its spot');
+assert.equal(W.c117Placed[0][0], 'pole16rest', 'as its own mesh: ' + W.c117Placed[0][0]);
+assert.ok(Math.abs(W.c117Placed[0][1].x - W.SAFE16.rec().x) < 1e-9, 'at the spot, not at her feet');
+assert.ok(W.c117Placed[0][1].pitch > 0, 'leaning, not planted upright');
+assert.ok(typeof W.C117_BUILD.pole16rest === 'function', 'and its mesh is registered once');
+W.c117Placed.length = 0; W.SAFE16.rec().pole = 0; W.SAFE16.draw();
+assert.equal(W.c117Placed.length, 0, 'nothing is placed while she is carrying it');
+W.SAFE16.rec().pole = 1; W.P.x = W.SAFE16.rec().x + 400; W.SAFE16.draw();
+assert.equal(W.c117Placed.length, 0, 'and nothing is placed from across the island');
+ok('the pole leans on its spot, is gone when she carries it, and is culled past 60 m');
+
+assert.equal(W.SAFE16.ST.err, null, 'SAFE16 recorded no error: ' + W.SAFE16.ST.err);
 assert.equal(W.KIT16.ST.err, '', 'KIT16 recorded no error');
 assert.equal(W.POLE16.ST.err, '', 'POLE16 recorded no error'); assert.equal(W.DOSE16.ST.err, '', 'DOSE16 recorded no error');
 console.log(`\n${n} checks passed: the pole, the bone knife, what she carries, and the flesh in the water.`);

@@ -825,7 +825,7 @@ window.KS9 = KS9;
 /* how light a face reads, 0 dark to 1 light, from the skin the game draws */
 function ks9Tone(e) { try { const d = e === P ? playerDNA() : dnaOf(e), s = d && d.skinRGB; if (!s) return .55; return Math.max(0, Math.min(1, (s[0] * .45 + s[1] * .4 + s[2] * .15 - .2) / .6)); } catch (_) { return .55; } }
 function ks9Band(e) { const t = ks9Tone(e); return t > .62 ? 'light' : t > .38 ? 'brown' : 'dark'; }
-const KS9_TONE = { keilanL: [.74, .56, .44], keilan: [.6, .43, .31], keilanD: [.5, .35, .25], pardo: [.56, .4, .29], moreno: [.3, .2, .14], bigbaka: [.33, .22, .15] };
+const KS9_TONE = { keilanL: [.62, .455, .33], keilan: [.47, .32, .22], keilanD: [.37, .235, .15], /* brown, all three (Jessie, 24 Dec 2026) */ pardo: [.56, .4, .29], moreno: [.3, .2, .14], bigbaka: [.33, .22, .15] };
 /* who may cross: an heir whose own record is not already Castilian or Keistila */
 function ks9MyRec() { try { const C = city112(); return C && C.person(pid112(P)); } catch (_) { return null; } }
 function ks9SetGroup(g, why) { try { const C = city112(), id = pid112(P); if (C && C.person(id) && C.person(id).group !== g) C.setGroup(id, g, 'ks9:' + g + ':' + dayCount + ':' + Math.random().toString(36).slice(2, 6), dayCount, why || 'the Book at Santa María'); } catch (err) { live3Err('ks9Group', err); } }
