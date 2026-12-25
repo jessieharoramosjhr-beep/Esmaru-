@@ -15,6 +15,7 @@ extremely photo realistic on the water".
 4. Nights were painted blue three times over: the sky's colour, the moon's colour and the last colour step.
 5. The eye saw the floor of a wood and a noon beach alike. A camera does not.
 6. Water threw back the sun and the sky, but no fire, and no light came through a wave.
+7. The land faded into the haze between about 50 and 165 m, but everything standing on it between 40 and 78. A village at 80 m was a white cut-out in front of a clear hill.
 
 ## What the real thing does
 
@@ -52,6 +53,9 @@ extremely photo realistic on the water".
 - **Homes' turf banks.** The cut upright face is lit as an upright face and shows its earth.
 - **The eye.** Opens in deep shade, closes in full sun, over about a second, and closes further when you look toward a low sun.
 - **Water.** Fires and lamps draw a broken path on it. Waves leaning toward you against a low sun glow green. Nets of light move over a shallow bed.
+
+- **One haze.** Homes, walls, stones, trees and people fade at the same distances as the ground they stand on.
+- **Under plants.** Crowns and bushes keep some sky off the ground below them, and green light comes through the leaves (docs/PLANTS.md, "Light, shadow, weight and water").
 
 ## What it costs
 

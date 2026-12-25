@@ -24,7 +24,7 @@ const TLIGHT16 = (() => {
   const X = SX, Z = SZ, ROWS = 8, H = Z + ROWS, FAR = new Uint8Array(X * Z * 4), FIRE = new Uint8Array(X * 4 * ROWS), B = X - 2;
   const M = { on: true, err: null, tex: null, ex: 1, haze: .0016, dim: 0, glow: 0, fires: 0, ms: 0, sweeps: 0, FAR, FIRE };
   /* heights: bare ground, and with what stands on it. View of the sky: baked when the world changes */
-  const G = new Float32Array(X * Z), O = new Float32Array(X * Z), Sg = new Float32Array(X * Z), So = new Float32Array(X * Z);
+  const G = new Float32Array(X * Z), O = new Float32Array(X * Z), CV = new Float32Array(X * Z), Sg = new Float32Array(X * Z), So = new Float32Array(X * Z);
   let verG = -1, tG = -99, rowV = 1e9, sweep = null, dirKey = '', dirty = false;
   const cl = (v, a, b) => v < a ? a : v > b ? b : v;
   function ground() {
@@ -33,14 +33,19 @@ const TLIGHT16 = (() => {
     try { for (const h of HH.light16.homes()) disc(h.x, h.z, 5.1, h.g + (h.open ? 3.2 : 5.9)); } catch (_) {}
     try { for (const l of lots) if (l.state === 'done') { const W = l.rot & 1 ? l.D : l.W, D = l.rot & 1 ? l.W : l.D; for (let z = Math.max(0, l.z); z < Math.min(Z, l.z + D); z++) for (let x = Math.max(0, l.x); x < Math.min(X, l.x + W); x++) O[x + z * X] = Math.max(O[x + z * X], l.y + 6); } } catch (_) {}
     for (const t of treeCanopies) { if (t.felled || t._fell) continue; const h = treeTall(t); if (h > 1) disc(t.x, t.z, t.pine ? 1.9 : 2.4, t.y + h + .6); }
+    /* what grows keeps the sky off the ground under it: most under a crown, some beside a bush. No plant stands on evenly lit ground */
+    CV.fill(0); const veil = (x0, z0, r, k) => { for (let z = Math.max(0, Math.floor(z0 - r)); z <= Math.min(Z - 1, z0 + r); z++) for (let x = Math.max(0, Math.floor(x0 - r)); x <= Math.min(X - 1, x0 + r); x++) { const d = Math.hypot(x + .5 - x0, z + .5 - z0) / r; if (d < 1) { const i = x + z * X; CV[i] = 1 - (1 - CV[i]) * (1 - k * (1 - d * d)); } } };
+    for (const t of treeCanopies) if (!t.felled && !t._fell && treeTall(t) > 1) veil(t.x, t.z, t.pine ? 2.6 : 3.4, .42);
+    try { for (const f of F119.plan || []) { const k = VEIL[f.kind]; if (k) veil(f.x, f.z, k[0] * (f.s || 1) + .55, k[1]); } } catch (_) {}
     rowV = 0;
   }
+  const VEIL = { bracken: [.9, .34], cardon: [1.2, .5], tabaiba: [.8, .38], rushb: [.6, .34], rush: [.6, .34], sabina: [1.4, .45], heath: [1, .4], shrub: [.7, .34], tajinaste: [.6, .3], mocan: [.8, .4], vine: [.8, .3], palm: [1.2, .3] };
   /* open sky: the height of the skyline in eight directions, at 2, 5, 11 and 24 m */
   const DIR = [[1, 0], [.707, .707], [0, 1], [-.707, .707], [-1, 0], [-.707, -.707], [0, -1], [.707, -.707]], RAD = [2, 5, 11, 24];
   function views(rows) { const z1 = Math.min(Z, rowV + rows);
     for (let z = rowV; z < z1; z++) for (let x = 0; x < X; x++) { const i = x + z * X, y = G[i] + .4; let s = 0;
       for (let k = 0; k < 8; k++) { let t = 0; for (let j = 0; j < 4; j++) { const r = RAD[j], a = Math.round(x + DIR[k][0] * r), b = Math.round(z + DIR[k][1] * r); if (a < 0 || b < 0 || a >= X || b >= Z) break; const q = (G[a + b * X] - y) / r; if (q > t) t = q; } s += 1 / (1 + t * t); }
-      const o = i * 4; FAR[o + 2] = Math.round(255 * (.30 + .70 * s / 8)); FAR[o + 3] = Math.round(cl(G[i] / SY, 0, 1) * 255); }
+      const o = i * 4; FAR[o + 2] = Math.round(255 * (.30 + .70 * s / 8) * (1 - CV[i])); FAR[o + 3] = Math.round(cl(G[i] / SY, 0, 1) * 255); }
     rowV = z1; if (rowV >= Z) dirty = true; }
   /* one sweep of the light over the island, starting on the side it comes from. S: how high the shadow stands here, thrown by everything upstream */
   function startSweep(D) { const m = Math.max(Math.abs(D[0]), Math.abs(D[2])) || 1, xM = Math.abs(D[0]) >= Math.abs(D[2]), dx = D[0] / m, dz = D[2] / m;
@@ -98,7 +103,7 @@ const TLIGHT16 = (() => {
     /* looking into the sun the lens closes: land and people go dark against it, and the sky keeps its colour */
     const T = st.sunT, mu = T ? -(mView[2] * T[0] + mView[6] * T[1] + mView[10] * T[2]) : 0, k = cl((mu - .55) / .42, 0, 1); want *= 1 - .26 * k * k * (3 - 2 * k) * sun * cl(1.3 - st.s, 0, 1);
     M.ex += (want - M.ex) * (first ? 1 : 1 - Math.exp(-dt / .9));
-    const wet = st.wet || 0, fog = WX.fog || 0, still = cl(1 - Math.abs(st.s) * 3.2, 0, 1); M.haze = .0013 + .0012 * still + .003 * wet + .012 * fog; M.dim = cl(-st.s * 3.4 + .1, 0, 1) * .8; M.glow = (.004 + .008 * still * (1 - wet) + .035 * fog + .012 * wet) * cl(1.15 - st.s * 3, 0, 1);
+    const wet = st.wet || 0, fog = WX.fog || 0, still = cl(1 - Math.abs(st.s) * 3.2, 0, 1); M.haze = .0013 + .0012 * still + .003 * wet + .012 * fog; M.dim = cl(-st.s * 3.4 + .1, 0, 1) * .94; M.glow = (.004 + .008 * still * (1 - wet) + .035 * fog + .012 * wet) * cl(1.15 - st.s * 3, 0, 1);
     M.ms += (performance.now() - t0 - M.ms) * .1;
   }
   const Q = new Float32Array(4), U = new Float32Array(4), PS = new Float32Array([B / X, 1.5 / X, (Z + 1) / H, 2 / H]);
@@ -112,10 +117,11 @@ const TLIGHT16 = (() => {
 { const old = l116Lights; l116Lights = function (st) { const r = old.apply(this, arguments); try { TLIGHT16.frame(st); } catch (e) { TLIGHT16.M.err = String(e && e.stack || e); } return r; }; }
 { const old = shBuild; shBuild = function () { if (L116.active) return; return old.apply(this, arguments); }; }
 { const old = shBind; shBind = function () { const r = old.apply(this, arguments); if (L116.active && TLIGHT16.M.tex) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, TLIGHT16.M.tex); gl.activeTexture(gl.TEXTURE0); } return r; }; }
-/* 6. far trees were drawn out to twice the detail range and then painted out of sight at two thirds of it: pale blue ghosts before a dark hill. They now fade as the land
-   behind them does, and are gone where they stop being drawn */
-{ const old = setFogU; setFogU = function (p, near, far) { const r = old.apply(this, arguments);
-  if (!TLIGHT16.M.on || bmOn || IN.on || P.headWater || !p || !p.u || !(p.u.uLeaf16 || p.u.uBark16) || (WX.fog || 0) > .25 || (typeof TC112 !== 'undefined' && TC112.rk > .01) || (typeof FL16 !== 'undefined' && FL16.O && FL16.O.haze > .05)) return r;
-  const d = FARS[S.dist] || 66, k = typeof PQ !== 'undefined' ? PQ.tree : 2.2, f = typeof FOG119 !== 'undefined' && FOG119.on ? FOG119.fac || 1 : 1; gl.uniform1f(p.u.uFogNear, Math.max(near, d * .7 * f)); gl.uniform1f(p.u.uFogFar, Math.max(far, Math.min(170, d * k) * f)); return r; }; }
+/* 6. The land faded into haze between about 50 and 165 m, and everything standing on it between 40 and 78: homes, walls, boulders and trees stood as white cut-outs before a clear
+   hill. Now they fade with the ground they stand on. Trees stop being drawn sooner than that, so over the last few metres they thin out a grain at a time (055zzzzz5) */
+{ const old = setFogU; setFogU = function (p, near, far) { const r = old.apply(this, arguments), M = TLIGHT16.M; if (!p || !p.u || p === progT) return r;
+  const d = FARS[S.dist] || 66, leaf = p.u.uLeaf16 || p.u.uBark16, own = !M.on || bmOn || IN.on || P.headWater || (WX.fog || 0) > .25 || far > d * 1.25 || far < d * .85 || (C117.depth && C117.stage && C117.stage.marine16) || (typeof TC112 !== 'undefined' && TC112.rk > .01) || (typeof FL16 !== 'undefined' && FL16.O && FL16.O.haze > .05);
+  if (leaf && typeof PLANTFEEL16 !== 'undefined') PLANTFEEL16.end = own ? 1e5 : Math.min(170, d * (typeof PQ !== 'undefined' ? PQ.tree : 2.2)) * (typeof FOG119 !== 'undefined' && FOG119.on ? FOG119.fac || 1 : 1);
+  if (own) return r; const den = typeof FOG119 !== 'undefined' && FOG119.on ? Math.min(1, FOG119.dens || 0) : 0; gl.uniform1f(p.u.uFogNear, d * .75 * (1 - .24 * den)); gl.uniform1f(p.u.uFogFar, Math.max(165, d * 1.7)); return r; }; }
 HH.trueLight16 = TLIGHT16; window.TLIGHT16 = TLIGHT16;
 /* ===================== [TRUE LIGHT 16] END ===================== */

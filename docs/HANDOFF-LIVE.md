@@ -4,17 +4,23 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
-## Where things stand, 25 Dec (Jessie: finished work to `main`, unfinished work to this side branch)
+## Where things stand, 25 Dec (Jessie: "Finish up anything you were doing and left unfinished, push to main and you could wrap up there")
 
-| Commit | What | Where |
-|---|---|---|
-| `881a678` | Gil: body, hair, sewn clothes, the caught shot | `main`, finished |
-| `50f1fee` | The birthday supper on the ground | this branch only; five checks open, listed below |
-| `6157b3c` and what follows | True light, the lighting for the whole game | this branch only; one test fails, most still to run |
+Everything listed as BUILT below is on `main`: Gil, the supper on the ground, true light, and the plants. What is known and not solved stands under each. Next in Jessie's order, not started: caves,
+terrain, sea and sky, the mission shots (see "Still to do, in the order planned" further down).
 
-Finish the supper first: `main` can be fast-forwarded to it without the lighting (put any fix on top of `50f1fee`, then replay the lighting on that). The lighting comes after it.
+## Plants: the fern, the cardón that hurts, light, springs and dew, 25 Dec: BUILT
 
-## True light: the lighting system for the whole game, 25 Dec: UNFINISHED, NOT ON MAIN (written; most of its tests still to run)
+- Jessie, 25 Dec, of a screenshot of the fern: "that plant in specific was fucked before I saw the ss, fix it"; "Make sure the cacti actually looks like it would hurt, not just some cute aesthetic, I want realism on both look and feel";
+  "Look at the art brief, I want hyper/photo realism"; "There should also be a plant brief"; "Make the sure the plants have the most realistic lighting, the best you can get, I'm talking lighting, shadow, physics, etc".
+- **The plant brief:** `docs/briefs/Esmaru-v1.10-Plant-Brief.pdf`. Start there. The field atlas is its back part and stays in `docs/reference/` as well. Research and how it is made: `docs/PLANTS.md`, the four sections dated 25 December.
+- **Built:** `bracken16`, `cardon16`, `spines16` (055zzzzz4), the spine cell (055zzzzz3), light through leaves above, wet leaves and bark (055zzzzz5), springs, rain and dew (`055zzzzz5b-plant-feel.js`), scratches on your own arms and Lisuna's
+  (`055zzzzzx-spine-scratches.js`), darker ground under plants and one haze for everything that stands on the land (055zzzzzy), shafts of sun that fade in front of near things (014).
+- **Decisions:** Lisuna's scratches are blood in her body's blood map (055zzzzzg), so they show in scenes and wash off; the founder's are drawn on the loose arms you see (055t). Neither is a new save field. The day's number `tod` is 0 at 06:00, not midnight.
+- **Tests:** `tests/plant-feel.cjs`, `PART=fern|cactus|air|look`, on the virtual Xbox controller; pictures in `qa/plant-feel`.
+- **Known:** no real phone or graphics card tried. The stems of the cardón are drawn about twice as thick as life, and so are the spines. Only the eight plants nearest to you spring back; the rest move with the wind.
+
+## True light: the lighting system for the whole game, 25 Dec: BUILT
 
 - Jessie, 25 Dec: "Level up the lighting system in the game in general so we can get that hyper/photo realism"; "Make sure the lighting hits all the objects extremly well to capture the realism, the rocks, plants, homes, skin, etc";
   "Make sure the fog also gets that lighting update as well"; "Also the water, make sure the lighting looks extremely photo realistic on the water". Sources, what was wrong and what is built: `docs/LIGHT.md`.
@@ -36,7 +42,7 @@ Finish the supper first: `main` can be fast-forwarded to it without the lighting
   6. Then `python3 tools/catalog-repo.py` after `git add`, commit, and fast-forward `main`.
 - **Known:** the sun's glare at dawn is still wide. Calima (Saharan dust) is researched and not built. The time caves have their own dark look and were not relit. No real phone or graphics card tried.
 
-## Supper on the ground, "Open your hand", and the lamp's light, 25 Dec: BUILT, NOT ON MAIN YET (last checks open)
+## Supper on the ground, "Open your hand", and the lamp's light, 25 Dec: BUILT
 
 - Jessie, 25 Dec: "In the first mission, the supper, take the table out and make them eat on the ground sitting cross cross"; "Also create animations for the open your hand part"; then, on seeing it: "the lighting on their
   clothes and the mat beneath them looks to bright, it should have shadows, lighting, physics, etc". What, why and sources: `docs/SUPPER-ON-THE-GROUND.md`.
@@ -202,7 +208,7 @@ Finish the supper first: `main` can be fast-forwarded to it without the lighting
   3. *Cuts Jessie approved on 23 Dec (docs/THE-CALLING.md), still in the game:* the random draw in `tcStart112`, the car chase and punch (054m), the coins, goods and
      standing paid for people given to the cave (`ofGift112`, 054n). In their place: people given to it come home weeks later, hungry, to your door.
   4. *Terrain:* black sand looks reddish and patterned at low sun; glare at golden hour; a hard dashed shadow line; orange crates on the landing beach and a plain
-     crate on the common; a hard line between deep blue and teal water; egg-shaped stones near 162,169 and 170,165; neon ferns; the grass pattern changing along a hard
+     crate on the common; a hard line between deep blue and teal water; egg-shaped stones near 162,169 and 170,165; the grass pattern changing along a hard
      diagonal near 182,167; dark rectangles near 204,259; a checkered floor patch near 176,153; foam with hard edges on the night beach; a bare tree standing in the
      sea off Ralena's strand. Coordinates are for island 905357006.
   5. *Mission shots:* two to four composed shots a scene. A first try is `055zzzzzc-shots.js` on `claude/intelligent-planck-7e918e`, never run.

@@ -574,7 +574,7 @@ if(uI>0.){vec2 dl2=uSun-u;vec2 da=dl2*vec2(uAsp,1.);float L=length(da);
  vec3 add=uCol*g;
  if(L<1.5){vec2 st=dl2/uN;vec2 p=u+st*(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-1.);/* each pixel starts a little further along: fine grain, where equal steps drew blocks in the sky (25 Dec) */float wt=1.;vec3 acc=vec3(0.);float tw=0.;
   for(int i=0;i<32;i++){if(float(i)>=uN)break;p+=st;float m=sky(p);vec2 q=(p-uSun)*vec2(uAsp,1.);float nr=exp(-dot(q,q)*12.);vec3 s=texture2D(uC,clamp(p,0.,1.)).rgb;acc+=mix(s,vec3(1.),uFlat)*m*nr*wt;tw+=wt;wt*=.965;}
-  add+=acc/max(tw,1.)*uCol*uI*exp(-L*1.1)*2.4*(1.-fa*.6);}
+  add+=acc/max(tw,1.)*uCol*uI*exp(-L*1.1)*2.4*(1.-fa*.6)*(1.-.88*exp(-d*(.03+.25*fa)));}/* a shaft is lit air: little of it in front of what stands close, more in mist (25 Dec) */
  c+=add*(1.-.82*clamp(c,0.,1.));} /* light over light: what is bright already takes little more, so the sky round the sun keeps its colour (25 Dec) */
 gl_FragColor=vec4(clamp(c,0.,1.),1.);}`);
   return VX84.prog;

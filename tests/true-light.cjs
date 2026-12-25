@@ -15,6 +15,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   // the hour is held where the test wants it, the weather clear, and the pixels of the last frame are kept for reading
   await G(`(()=>{window.__n16=0;window.__tod=null;const s0=l116State;l116State=function(){if(window.__tod!=null)tod=window.__tod;return s0.apply(this,arguments)};
     const f0=TLIGHT16.frame;TLIGHT16.frame=function(){const r=f0.apply(this,arguments);window.__n16++;(window.__ex16=window.__ex16||[]).push(TLIGHT16.M.ex);if(window.__fires16!=null)TLIGHT16.M.fires=window.__fires16;return r};
+    setInterval(()=>{if(window.__tod!=null)tod=window.__tod},5); /* the sky and the fog read the hour outside l116State */
     WX.fog=0;WX.r=0;WX.s=0;if(typeof FOG119!=='undefined')FOG119.on=false;S.dist=1;return 1})()`);
   await page.evaluate(async () => { for (let k = 0; k < 3; k++) for (const b of document.querySelectorAll('button')) if (/Skip the tour|^Resume$|^Go on$|^Close$/.test(b.textContent.trim()) && b.getClientRects().length) { const t = b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t + '$')) b.click(); } }).catch(() => {});
   await frames(3);
@@ -45,7 +46,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
   if (PART === 'fire') {
     await G(`window.__tod=.78;window.__L16=null;HH.on('light116:lights',l=>window.__L16?[...l.filter(q=>Math.hypot(q.x-P.x,q.z-P.z)>14),window.__L16]:l,{id:'test-true-light',owner:'claudeA'});1`);
-    await stand(flat[0], flat[1], 0, -.5); await G(`(()=>{const g=P.y;window.__L16={x:P.x,y:g+.8,z:P.z+2.1,r:13,c:[1,.55,.24],i:1.8,ph:1};return 1})()`); await frames(6);
+    await stand(flat[0], flat[1], 0, -.5); await G(`(()=>{const g=P.y;window.__L16={x:P.x,y:g+.8,z:P.z+2.1,r:13,c:[1,.55,.24],i:1.8,ph:1};return 1})()`); await frames(12);
     const t = await G('({np:L116.np,fires:TLIGHT16.M.fires,pl:[...L116.pl.slice(0,4)],err:TLIGHT16.M.err})'); ok(t.fires > 0 && !t.err, 'the fire has a shadow table: ' + JSON.stringify(t));
     // the fire is behind her, so her own shadow lies ahead of her, in the middle of the picture
     const mid = await lum(.44, .55, .56, .72), left = await lum(.12, .55, .24, .72), right = await lum(.76, .55, .88, .72); await shot('1-her-own-shadow');

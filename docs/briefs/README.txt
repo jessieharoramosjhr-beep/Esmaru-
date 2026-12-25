@@ -163,7 +163,12 @@ from not eating but still stocky with a beer belly from over drinking"). The Ref
 25 December 2026 · Lisuna's birthday supper, on the ground
 Jessie: "take the table out and make them eat on the ground sitting cross cross", "create animations for the open your hand part", "make sure the animations for when they're getting up looks amazing and natural", and that the clothes and the mat were too bright. The Reference Art, Game Bible, Gameplay and Controller, and Development Notes briefs open with it: five people cross-legged round a mat, lit by one small lamp and the last of the dusk, cloth with weight, two real ways of getting up. Pages built from tools/briefs/update-2026-12-25b.json; the research is in docs/SUPPER-ON-THE-GROUND.md, pictures in qa/supper-ground.
 
-25 December 2026 · True light, the lighting system for the whole game (UNFINISHED, side branch only)
-Jessie: "Level up the lighting system in the game in general so we can get that hyper/photo realism", the rocks, plants, homes, skin, fog and water included. The pages for the
-Reference Art Brief, the Game Bible and the Development Notes are written (tools/briefs/update-2026-12-25c.json; docs/LIGHT.md) but not yet put in front of them: that waits for
-the pictures of tests/true-light.cjs and for the light to go to main.
+25 December 2026 · True light, the lighting system for the whole game
+Jessie: "Level up the lighting system in the game in general so we can get that hyper/photo realism", the rocks, plants, homes, skin, fog and water included.
+The Reference Art Brief, the Game Bible and the Development Notes carry its page near the front (tools/briefs/update-2026-12-25c.json; docs/LIGHT.md, pictures in qa/true-light).
+
+25 December 2026 · THE PLANT BRIEF is new: Esmaru-v1.10-Plant-Brief.pdf
+Jessie: "There should also be a plant brief", "I want hyper/photo realism", "Make sure the plants have the most realistic lighting ... lighting, shadow, physics", "Make sure the
+cacti actually looks like it would hurt". It opens with what every plant has to live up to, then each plant one by one, then the field atlas (also in docs/reference). It leads on plants;
+where an older brief says something else about a plant, it governs. The Reference Art, Gameplay and Controller, and Development Notes briefs open with a page that points to it
+(tools/briefs/update-2026-12-25d-plants-roster.json, then update-2026-12-25e-plants.json; docs/PLANTS.md, pictures in qa/plant-feel).
