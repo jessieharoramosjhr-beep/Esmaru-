@@ -20,7 +20,8 @@ answers a real betrayal.
 ## Lisuna
 
 - **[J]** Her hair "was at her feet and she cut it when aluinai went missing". It still reaches the middle of her back, and the ends are
-  blunt where the blade went. [G] She did it the same day, and left the braid at Aulinai's door.
+  blunt where the blade went. **[J]** "She cut her hair in the woods and alunai found it". [G] It was the
+  day Aulinai went missing, nobody was with her, and she left it where it fell. She only learns that it was found at the first strand.
 - **[J]** She did not cut it for her brother and sister, the twins: "She didn't cause she never knew them".
 - **[J]** She can wear any style, at the length she has. "She can cut it but only after the death of one of her people."
 - **[J]** Someone in the village asks her whether she will cut it, "and depending on whether you say yes or no, will change what happens".
@@ -31,11 +32,11 @@ answers a real betrayal.
 | Where | What happens |
 |---|---|
 | Night one, the ravine (`055zzz6`) | Aulinai tries to speak and only air comes out. There is rope round her other arm. One choice, "Hold still." She looks at Lisuna's hair where it stops, then at her feet, and says **"You cut it."** (*Si kesilka.*) It is all she can get out. |
-| The first strand (`055zzzc`) | "Turn her other hand over." It isn't rope. It is Lisuna's own braid, left at Aulinai's door the day she cut it. Aulinai has tied the end off with a good knot. `story.strandBraid` remembers that Lisuna saw it. |
+| The first strand (`055zzzc`) | "Turn her other hand over." It isn't rope. It is Lisuna's own braid. She cut it in the woods and left it where it fell, and Aulinai found it. Aulinai has tied the end off with a good knot. `story.strandBraid` remembers that Lisuna saw it. |
 | The third morning (`055zzzc`) | Lisuna tells her mother about the two knots and, if she turned the other hand over, what was on the other wrist. |
 | Aulinai's arm (`055zzz7d`, `cuffs()`) | Three strands of dark brown hair plaited over and under one another, wound five times up her right forearm, thinner towards the end, hairs worked loose, tied off with the same ochre cord she wears on the left. |
 
-**Why -ka.** Keilan verbs end in how you know a thing. Aulinai did not see the cut, so it is not -tha. She found the braid at her door and worked it out: -ka. In the ravine she
+**Why -ka.** Keilan verbs end in how you know a thing. Aulinai did not see the cut, so it is not -tha. She found the braid in the woods and worked it out: -ka. In the ravine she
 isn't finding out. She sees the place the braid came from, and tells Lisuna she knows. The
 line is checked with `tools/keilan/check.cjs`.
 

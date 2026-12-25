@@ -77,6 +77,9 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - Jessie, 25 Dec: "I like the you cut it line add it to the script, and yes to her wearing the braid". Before that: Lisuna's hair "was at her feet and she cut it when aluinai went missing". The whole idea of hair as loss, what is
   decided and what is only planned: `docs/HAIR-AND-LOSS.md`. **Read it before touching anyone's hair length.**
 - **Built:** the ravine (`055zzz6`, `cutIt()`): one more page, "Hold still.", then Aulinai says "You cut it." The first strand (`055zzzc`, `braid()`): "Turn her other hand over." The third morning mentions it without naming it, and only if she saw it. `story.strandBraid` is new and optional.
+- **Corrected the same day** (Jessie: "She cut her hair in the woods and alunai found it"): the braid was not left at Aulinai's door, which had been a guess [G]. The first strand now says "It’s mine. I cut
+  it in the woods, and left it where it fell. She found it." That she left it where it fell, on the day Aulinai went missing, is still [G]. The story docs, the voice script's note, the Language brief and the
+  Game Bible say the same.
   Her arm (`055zzz7d`, `cuffs()`, `w.wrist`, right arm): a real three-strand plait, five turns, with loose hairs; `ribbon` takes `thin` (thinner towards its end).
 - **Voice script:** `aulinai_ravine_cut_01`, "Si kesilka." (checked right), in `docs/scripts/lisuna/day-01/follow-aulinai/`. Not recorded. When it is: a row in the takes of `055zzzzy-supper-voices.js`, and the count of 59 in its tests goes up.
 - **Tests:** `tests/lisuna-days.cjs`, `tests/aulinai-ravine.cjs` (plays to the line on the pad), `tests/aulinai-lead.cjs` (the same after the whole supper; on a busy machine it can stop at the memory's timing check, before her part), `PART=strand` of `tests/lisuna-cinema-play.cjs`.

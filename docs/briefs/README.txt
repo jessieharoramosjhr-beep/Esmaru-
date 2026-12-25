@@ -167,7 +167,8 @@ from not eating but still stocky with a beer belly from over drinking"). The Ref
 
 25 December update: hair and loss (Jessie: "I like the you cut it line add it to the script, and yes to her wearing the braid"). The Reference Art,
 Language, and Gameplay and Controller briefs, the Game Bible and the Development Notes open with it (tools/briefs/update-2026-12-25-hair-and-loss.json;
-docs/HAIR-AND-LOSS.md). The Reference Art line that her long loose hair stays hers until a scene changes it is corrected in place.
+docs/HAIR-AND-LOSS.md). The Reference Art line that her long loose hair stays hers until a scene changes it is corrected in place. Corrected in place the same
+day in the Language brief and the Game Bible (Jessie: "She cut her hair in the woods and alunai found it"): the braid was not left at Aulinai's door.
 
 25 December update: Aulinai (Jessie: "Have her wear the Same outfit as" Lisuna "but in Different color", "she has slight variations, and tears that lisuna doesn't
 have"). The Reference Art brief, the Game Bible and the Development Notes open with it (tools/briefs/update-2026-12-25-aulinai.json; docs/CLOTHING.md

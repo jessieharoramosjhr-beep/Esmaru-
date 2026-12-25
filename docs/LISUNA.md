@@ -12,7 +12,7 @@ facts. Gaps are named at the end.
   - Lisuna is eighteen.
   - Aulinai, nineteen, was her childhood friend. She went missing and came back Pale.
   - Lisuna's hair used to reach her feet. She cut it to the middle of her back when Aulinai went missing. She did not cut it for the twins, whom she never
-    knew (Jessie, 25 Dec 2026). [G] She did it the same day, and left the braid at Aulinai's door. What cut hair means to her people: [HAIR-AND-LOSS.md](HAIR-AND-LOSS.md).
+    knew (Jessie, 25 Dec 2026). She cut it in the woods, and Aulinai found it (Jessie, the same day). [G] It was the day Aulinai went missing. What cut hair means to her people: [HAIR-AND-LOSS.md](HAIR-AND-LOSS.md).
   - **Her father died before Lisuna was born.** A Castilian raider cut his throat. The Pale consumed his body. He never turned. Ralena witnessed it while pregnant and blocked it out.
   - Lisuna never saw him. She can remember stories about him, imagine recognition, and hope he was taken to Europe or turned. Never give her a personal memory of him or disclose his fate from her viewpoint.
   - Her twin siblings, a boy and girl, were taken at twelve. Their fate remains unknown.
