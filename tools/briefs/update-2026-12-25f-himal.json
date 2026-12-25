@@ -1,0 +1,47 @@
+{
+ "label": "E S M A R U   /   25 DECEMBER 2026   •   THE BURIAL GROUND",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Where the dead lie: Himal, and the churchyard kept for later",
+   "sections": [
+    ["What Jessie asked", "25 December 2026: \"Also I feel like that graveyard feels European\", then \"Save it for later tho just in case the keilan people convert\" and \"Or it's used by the settlers in building\"."],
+    ["The Keilan burial ground", "Beside the village hearth, from the first day. It is called Himal. Three great old mounds of broken lava rock are the ancestors'. The known dead (Ruth Weaver, Oswin Reed, Elin Vale and everyone after them) lie under low ovals of stone with paler stones on top and a flat slab that Kellan or Sela has cut. Their feet are to the sea. A dry-stone wall goes round it, partly fallen, open toward the hearth.", "qa/himal/noon-from-the-hearth.jpg"],
+    ["Settlers", "They build a churchyard from Services, as before, and their dead go there. Until there is one, a settler who dies lies outside the Keilan wall under earth, with a cross of two sticks."],
+    ["If the village converts", "When baptism is forced, when most of the village has taken it, or when you told Kellan you would use their ground, a wooden cross goes up beside the wall and the newly baptised get the churchyard's stones. The old mounds are left alone."],
+    ["What is history and what is ours", "The mounds, the slabs, the pale stones, the wall and the outsiders beyond it come from El Maipés on Gran Canaria. That place is about five hundred years older than our story, so the great mounds are the ancestors'. The cut slab, the cup, the feet to the sea and the name are ours. Sources and gaps: docs/BURIAL.md."],
+    ["Open: the churchyard's own stones", "Rounded headstones in rows are not right for Castilians of the 1490s either. They buried inside the church; cemeteries outside came three hundred years later. The stones are kept as Jessie asked. Wooden crosses beside a church would be nearer; Jessie decides."]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The Keilan burial ground",
+   "sections": [
+    ["The look", "Black broken basalt, stacked dry, never cut square. Mounds oval or round, narrowing to a flat top. The oldest have slumped, with grey-green and orange lichen and dry grass between the stones; one is built in two steps like a small turret. New graves have raw earth round them and clean stone. Paler and redder stones lie on top. No upright headstones, no white paths, no flowers in rows.", "qa/himal/the-stepped-mound.jpg"],
+    ["A known grave", "As long as a person, no more. Slabs on edge round the pit, a flat slab with a few cut strokes, a clay cup.", "qa/himal/a-known-grave.jpg"],
+    ["Care", "People lie here. No bones on show and nothing spooky: it is a kept place, close to the houses."]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The burial ground: a stone for the dead",
+   "sections": [
+    ["What Jessie asked", "25 December 2026: \"that graveyard feels European\"; keep it \"just in case the keilan people convert\", \"Or it's used by the settlers in building\"."],
+    ["At a mound", "Y, then A: Stand with them, Lay a stone for them, or Who lies here? Laying a stone takes a knee and can be done once a day for each grave. The stone stays on the mound. A Keilan who sees you do it says so, thinks better of you and remembers."],
+    ["Walking over a mound", "A Keilan who sees it tells you to walk round. The wall and the great mounds are solid; the way in faces the hearth."],
+    ["Burying", "Unchanged on the pad. Keilan dead get a mound. Settlers go to a churchyard if you have built one, and outside the wall if not."],
+    ["Tested", "tests/himal.cjs on the virtual Xbox controller (PART=play, turn, look). Pictures in qa/himal."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Himal: the Keilan burial ground",
+   "sections": [
+    ["File", "source/main/055zzzzzz-himal.js (HIMAL16, HH.himal16). It wraps syncCemetery63 and gives everyone in the register a place: mound, heap or stone. Shapes are baked once; the near ground is one mesh, with a light one beyond 34 m and for shadows."],
+    ["Changed elsewhere", "011: the headstone loop skips mounds and heaps. 055zzzzz8: the burial ground stands in Lisuna's days as well. 028: the place is called the burial ground. 030 and originals-m1.json: Kellan's third answer."],
+    ["Saves", "Optional fields on a person's record: way16, bap16, stones16, stoneDay16; and himal16.told. Old saves load."],
+    ["Tests", "tests/himal.cjs. Not tried on a real phone or graphics card."]
+   ]
+  }
+ }
+}

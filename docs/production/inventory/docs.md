@@ -9,12 +9,13 @@
 | [docs/AUDIO-RESEARCH.md](../../AUDIO-RESEARCH.md) | 26409 |
 | [docs/BITE-NIGHT.md](../../BITE-NIGHT.md) | 9562 |
 | [docs/BODY-SHAPE.md](../../BODY-SHAPE.md) | 26223 |
-| [docs/CANARY-YEAR.md](../../CANARY-YEAR.md) | 16150 |
+| [docs/BURIAL.md](../../BURIAL.md) | 6655 |
+| [docs/CANARY-YEAR.md](../../CANARY-YEAR.md) | 16273 |
 | [docs/CANOE.md](../../CANOE.md) | 4411 |
 | [docs/CARRY-BATH-WARDROBE-PETS.md](../../CARRY-BATH-WARDROBE-PETS.md) | 3587 |
 | [docs/CAVE-DIALOGUE.md](../../CAVE-DIALOGUE.md) | 12076 |
 | [docs/CAVES-PLAN.md](../../CAVES-PLAN.md) | 17664 |
-| [docs/CAVES.md](../../CAVES.md) | 6704 |
+| [docs/CAVES.md](../../CAVES.md) | 6742 |
 | [docs/CINEMATIC-EMOTION.md](../../CINEMATIC-EMOTION.md) | 27524 |
 | [docs/CLIFFS.md](../../CLIFFS.md) | 4164 |
 | [docs/CLOTHING.md](../../CLOTHING.md) | 23092 |
@@ -28,7 +29,7 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 17170 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 143681 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 149250 |
 | [docs/HANDS.md](../../HANDS.md) | 5195 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
@@ -39,7 +40,7 @@
 | [docs/KILL-MEMORY.md](../../KILL-MEMORY.md) | 9614 |
 | [docs/LANDING-CRAWL.md](../../LANDING-CRAWL.md) | 33271 |
 | [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 11580 |
-| [docs/LIGHT.md](../../LIGHT.md) | 5887 |
+| [docs/LIGHT.md](../../LIGHT.md) | 6867 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
 | [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 25674 |
 | [docs/LISUNA-FIRST-NIGHT.md](../../LISUNA-FIRST-NIGHT.md) | 12254 |
@@ -59,7 +60,7 @@
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 7788 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 9680 |
-| [docs/PLANTS.md](../../PLANTS.md) | 43222 |
+| [docs/PLANTS.md](../../PLANTS.md) | 49153 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
 | [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19645 |
@@ -68,12 +69,12 @@
 | [docs/SUPPER-ON-THE-GROUND.md](../../SUPPER-ON-THE-GROUND.md) | 10870 |
 | [docs/SUPPER-VOICES.md](../../SUPPER-VOICES.md) | 4746 |
 | [docs/TEST-CRASH.md](../../TEST-CRASH.md) | 3434 |
-| [docs/THE-CALLING.md](../../THE-CALLING.md) | 7690 |
+| [docs/THE-CALLING.md](../../THE-CALLING.md) | 9442 |
 | [docs/THE-MOMENT.md](../../THE-MOMENT.md) | 8633 |
 | [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 19276 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5730 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
-| [docs/VILLAGE-REALISM.md](../../VILLAGE-REALISM.md) | 21708 |
+| [docs/VILLAGE-REALISM.md](../../VILLAGE-REALISM.md) | 21823 |
 | [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 14134 |
 | [docs/WATER-FOOD.md](../../WATER-FOOD.md) | 7545 |
 | [docs/WHISTLE-HEARD.md](../../WHISTLE-HEARD.md) | 4120 |

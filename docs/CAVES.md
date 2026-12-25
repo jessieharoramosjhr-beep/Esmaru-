@@ -43,7 +43,7 @@ Tags: **[S]** sourced, **[G]** a game inference from sourced facts. Gaps are nam
 - **[S] Dry-stone houses.** Outside the caves, Canarians built houses of stones stacked without mortar, with double
   walls packed with small stones and cross-shaped rooms; roofs were probably beams, branches or sod
   ([Archaeology Magazine, El Agujero](https://archive.archaeology.org/online/features/canary/agujero.html)).
-- **[S]** Burial in caves: see `docs/CANARY-YEAR.md` (Cenobio de Valerón, embalming).
+- **[S]** Burial in caves: see `docs/CANARY-YEAR.md` (Cenobio de Valerón, embalming); graves in the open: `docs/BURIAL.md`.
 - **[G] In the game:** a Keilan Pale builds the Keilan home it knew, set into the chamber, using the existing Keilan
   home pieces. A Castilian Pale builds a Castilian house in the rock. There is no history for that; it is the game's
   horror, a house from the village in the dark.

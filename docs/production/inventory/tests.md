@@ -66,6 +66,7 @@
 | [tests/hands.cjs](../../../tests/hands.cjs) | 10217 |
 | [tests/heed-play.cjs](../../../tests/heed-play.cjs) | 7000 |
 | [tests/her-safe-house.cjs](../../../tests/her-safe-house.cjs) | 11646 |
+| [tests/himal.cjs](../../../tests/himal.cjs) | 11541 |
 | [tests/holding-house.cjs](../../../tests/holding-house.cjs) | 13605 |
 | [tests/houses-check.cjs](../../../tests/houses-check.cjs) | 5227 |
 | [tests/hunger-body.cjs](../../../tests/hunger-body.cjs) | 24570 |
@@ -118,6 +119,7 @@
 | [tests/paths-check.cjs](../../../tests/paths-check.cjs) | 10227 |
 | [tests/people-look.cjs](../../../tests/people-look.cjs) | 13506 |
 | [tests/pet-rigs.cjs](../../../tests/pet-rigs.cjs) | 1326 |
+| [tests/plant-feel.cjs](../../../tests/plant-feel.cjs) | 13922 |
 | [tests/plant-life.cjs](../../../tests/plant-life.cjs) | 7467 |
 | [tests/plant-voice.cjs](../../../tests/plant-voice.cjs) | 2618 |
 | [tests/pole-and-flesh.cjs](../../../tests/pole-and-flesh.cjs) | 24831 |
@@ -150,7 +152,7 @@
 | [tests/strays-closeup.cjs](../../../tests/strays-closeup.cjs) | 2120 |
 | [tests/strike-pad.cjs](../../../tests/strike-pad.cjs) | 1341 |
 | [tests/supper-controller.cjs](../../../tests/supper-controller.cjs) | 9040 |
-| [tests/supper-ground.cjs](../../../tests/supper-ground.cjs) | 23492 |
+| [tests/supper-ground.cjs](../../../tests/supper-ground.cjs) | 23827 |
 | [tests/supper-skip.cjs](../../../tests/supper-skip.cjs) | 399 |
 | [tests/supper-voices.cjs](../../../tests/supper-voices.cjs) | 534 |
 | [tests/supplied-bodies.cjs](../../../tests/supplied-bodies.cjs) | 9060 |
@@ -162,7 +164,7 @@
 | [tests/time-caves.cjs](../../../tests/time-caves.cjs) | 7426 |
 | [tests/title-iphone.cjs](../../../tests/title-iphone.cjs) | 14308 |
 | [tests/torch.cjs](../../../tests/torch.cjs) | 12764 |
-| [tests/true-light.cjs](../../../tests/true-light.cjs) | 13015 |
+| [tests/true-light.cjs](../../../tests/true-light.cjs) | 14127 |
 | [tests/two-steps-out.cjs](../../../tests/two-steps-out.cjs) | 22091 |
 | [tests/vale-footing.cjs](../../../tests/vale-footing.cjs) | 5696 |
 | [tests/valley-voices.cjs](../../../tests/valley-voices.cjs) | 2014 |

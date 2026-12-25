@@ -1,0 +1,184 @@
+/* ===================== [HIMAL 16] BEGIN · owner claudeA · HH.himal16 =====================
+   Jessie, 25 Dec 2026: "Also I feel like that graveyard feels European"; "Save it for later tho just in case the keilan people
+   convert"; "Or it's used by the settlers in building". Jessie also sent the page on the necropolis of El Maipés that this is built from.
+
+   The three graves beside the village hearth belong to Keilan people who died before anyone landed, and they lay under rounded
+   English headstones round a cross of white paths. They lie in a Keilan burial ground now. Its name was in the island's own list
+   already: Himal.
+
+   What stands there
+     the ancestors     three old mounds of broken basalt, oval or round, narrowing to a flat top [S]. One is built in two steps like a
+                       small turret, for somebody of standing [S]. The old ones have slumped; lichen is on them.
+     the known dead    a low oval of stones the length of a person, slabs on edge round the pit [S], paler and redder stones laid on top
+                       [S], a flat slab with cut strokes (Kellan and Sela carve; [G]), a clay cup [G]. Feet to the sea (Game Bible).
+     the wall          dry stone, partly fallen, open toward the hearth. People who are not Keilan lie outside it [S for the finding, G for us].
+   The churchyard is kept, not removed
+     building          settlers still build one from Services; it looks as it did, and their dead go there.
+     conversion        when baptism is forced, when most of the village has taken it, or when you told Kellan you would use their ground:
+                       a wooden cross goes up beside the wall and the newly baptised get the churchyard's stones. The old mounds stay as they are.
+   In play
+     a stone           stand by a mound and lay a stone on it, once a day. It stays there. Keilan who see it remember.
+     stepping on them  Keilan who see it tell you.
+   Research (docs/BURIAL.md): El Maipés was in use mostly in the 700s to 900s; pit and slab graves go on to the 1400s. So the big mounds are
+   the ancestors', and the recent dead have the small graves.
+   Saves: new optional fields on a person's record (way16, stones16, stoneDay16) and himal16. Old saves load; their dead are sorted when read. */
+const HIMAL16 = { on: true, last: null, own: null, slots: [], anc: [], chr: null, crossY: 0, cross: null, lay: null, sayT: 0, err: null, st: { mounds: 0, heaps: 0, stones: 0, drawn: 0 }, told: null };
+HH.himal16 = (() => {
+  const H = HIMAL16, rock = HH.common16.rock, h1 = (a, b) => hash81(a, b, 163);
+  /* ---------- shapes, baked once ---------- */
+  const sm16 = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const grit = (p, n) => { const v = vn82(p[0] * 9, p[1] * 9, p[2] * 9); return mix82([.085, .078, .07], [.2, .18, .155], v); };
+  const PALE = [[.62, .59, .53], [.55, .53, .49], [.68, .64, .55]], RED = [[.4, .19, .13], [.46, .24, .16]];
+  const base = i => scl82(BASALT82[Math.floor(h1(i, 1) * 6) % 6], .66 + h1(i, 2) * .3);
+  function mound(s, o) {
+    const cy = Math.cos(o.yaw || 0), sy = Math.sin(o.yaw || 0), T = o.tiers, y0 = o.y || 0, seg = o.seg || 8, ring = o.ring || 5, li = o.old ? .75 : .1, W = o.w || .34;
+    const at = (u, v) => [o.x + u * cy + v * sy, o.z - u * sy + v * cy]; let id = Math.floor(o.seed * 97);
+    /* the side of a stone that is packed against the others gets no light: dark joints, as in any dry wall */
+    const put = (u, v, y, rx, ry, rz, yaw, col, tilt, top) => { const q = at(u, v), l = Math.hypot(u, v) || 1, o2 = top ? q : at(u + u / l, v + v / l), ex = o2[0] - q[0], ez = o2[1] - q[1], Y = y0 + y, c0 = col || stoneCol82(base(id + 1), id + 1, li); id++;
+      const c1 = (p, n) => { const d = ((p[0] - q[0]) * ex + (p[2] - q[1]) * ez) * (top ? 0 : .75) / rz + (p[1] - Y) * (top ? .95 : .6) / ry; return scl82(c0(p, n), .34 + .66 * sm16(-.75, .35, d)); };
+      rock(s, { x: q[0], y: Y, z: q[1], rx, ry, rz, yaw: yaw + (o.yaw || 0), tilt: tilt || 0, seed: id * 1.37, seg, ring, cuts: 10, edge: 21, col: c1 }); };
+    rock(s, { x: o.x, y: y0 + o.h * .32, z: o.z, rx: o.a * .84, ry: o.h * .56, rz: o.b * .84, yaw: o.yaw || 0, seed: o.seed, seg: 16, ring: 8, cuts: 12, edge: 4, col: grit });
+    for (let t = 0; t < T; t++) {
+      const f = t / T, k = 1 - (o.shrink ?? .42) * f, n = Math.max(6, Math.round(6.2832 * Math.sqrt((o.a * o.a + o.b * o.b) / 2) * k / W));
+      for (let i = 0; i < n; i++) {
+        const a = (i + (t % 2) * .5 + (h1(i, t + 40) - .5) * .3) / n * 6.2832, g = h1(i * 7 + t, o.seed * 13), out = o.old && g < .1, r = W * (.56 + h1(i, t + 9) * .2), u = Math.cos(a) * o.a * k, v = Math.sin(a) * o.b * k;
+        if (out) { const e = 1.12 + h1(i, 77) * .3; put(Math.cos(a) * o.a * e, Math.sin(a) * o.b * e, .03, r * .8, r * .6, r * .9, h1(i, 5) * 6, null, 0); continue; }
+        put(u, v, o.h * (f + .42 / T) - (o.old ? .04 + (h1(i, t + 3) - .5) * .09 : 0), W * .5, o.h / T * (.74 + h1(i, t + 21) * .2), r, -a, null, (h1(i, t + 30) - .5) * .5);
+      }
+    }
+    const kt = 1 - (o.shrink ?? .42) * (1 - .5 / T), m = Math.round(o.a * o.b * kt * kt * (o.fill || 27));   /* the flat top */
+    for (let i = 0; i < m; i++) { const a = i * 2.39996, r = Math.sqrt((i + .5) / m) * .86, pale = h1(i, 51) < (o.pale || 0), w = (o.tw || W) * (.42 + h1(i, 52) * .24);
+      put(Math.cos(a) * r * o.a * kt, Math.sin(a) * r * o.b * kt, o.h * .9 - (o.dish || 0) * (1 - r * r), w, w * .55, w * (.8 + h1(i, 53) * .5), h1(i, 54) * 6, pale ? stoneCol82((h1(i, 55) < .72 ? PALE : RED)[Math.floor(h1(i, 56) * 2)], i, .12) : null, (h1(i, 57) - .5) * .5, true); }
+  }
+  /* a flat slab with cut strokes: a count, and the notch of a hearth */
+  function slab(s, x, y, z, yaw, tilt, n, seed) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), ct = Math.cos(tilt), st = Math.sin(tilt), K = 11, P = []; for (let i = 0; i < K; i++) { const a = i / K * 6.2832, r = .86 + h1(i, seed + 60) * .22; P.push([Math.cos(a) * .2 * r, Math.sin(a) * .27 * r]); }
+    const W = (u, h, v) => { const y1 = h * ct - v * st, v1 = h * st + v * ct; return [x + u * cy + v1 * sy, y + y1, z - u * sy + v1 * cy]; }, N = (u, h, v) => { const y1 = h * ct - v * st, v1 = h * st + v * ct; return [u * cy + v1 * sy, y1, -u * sy + v1 * cy]; };
+    const col = stoneCol82([.36, .345, .325], seed * 3, .15), tri = (a, b, c, nn) => { for (const q of [a, b, c]) { const p = W(...q), m = N(...nn); s.v(p[0], p[1], p[2], m[0], m[1], m[2], col(p, m)); } };
+    for (let i = 0; i < K; i++) { const a = P[i], b = P[(i + 1) % K], e = nrm82([b[1] - a[1], 0, -(b[0] - a[0])]); tri([0, .045, 0], [b[0], .038, b[1]], [a[0], .038, a[1]], [0, 1, 0]); tri([a[0], .038, a[1]], [b[0], .038, b[1]], [b[0], -.03, b[1]], e); tri([a[0], .038, a[1]], [b[0], -.03, b[1]], [a[0], -.03, a[1]], e); }
+    const cut = (u0, v0, u1, v1, w) => { const l = Math.hypot(u1 - u0, v1 - v0), ex = -(v1 - v0) / l * w, ez = (u1 - u0) / l * w, m = N(0, 1, 0), c = [.62, .6, .56]; for (const q of [[u0 + ex, v0 + ez], [u1, v1], [u0 - ex, v0 - ez]]) { const p = W(q[0], .049, q[1]); s.v(p[0], p[1], p[2], m[0], m[1], m[2], c); } };
+    for (let i = 0; i < n; i++) { const u = (i - (n - 1) / 2) * .042; cut(u, .1 + h1(i, seed) * .02, u + (h1(i, seed + 1) - .5) * .02, -.01, .007); }
+    cut(-.06, -.07, 0, -.15, .008); cut(.06, -.07, 0, -.15, .008); cut(-.06, -.07, .06, -.07, .007);
+  }
+  function cup(s, x, z, y) { const pr = [[.03, 0], [.062, .012], [.082, .045], [.088, .075], [.08, .078], [.072, .046], [.02, .02]], S = 12, c = p => mix82([.25, .12, .07], [.36, .19, .11], vn82(p[0] * 30, p[1] * 30, p[2] * 30));
+    for (let r = 0; r < pr.length - 1; r++) for (let k = 0; k < S; k++) { const q = (i, j) => { const a = j / S * 6.2832; return [x + Math.cos(a) * pr[i][0], y + pr[i][1], z + Math.sin(a) * pr[i][0], Math.cos(a) * (r < 4 ? 1 : -1), .3, Math.sin(a) * (r < 4 ? 1 : -1)]; }, A = q(r, k), B = q(r + 1, k), C = q(r + 1, k + 1), D = q(r, k + 1); for (const p of [A, B, C, A, C, D]) s.v(...p, c(p)); } }
+  const sticks = (s, h, w, r, y0) => { const col = (p, d, t, a) => mix82([.17, .125, .085], [.34, .27, .19], vn82(p[0] * 40, p[1] * 5, p[2] * 40)), O = { seg: 7, cap: true, col };
+    tube82(s, [{ p: [0, -.12, 0], r: r * 1.1 }, { p: [.012, h * .5, .008], r }, { p: [-.006, h, 0], r: r * .82 }], O); tube82(s, [{ p: [-w, y0 - .02, r * 1.3], r: r * .85 }, { p: [0, y0 + .008, r * 1.5], r: r * .95 }, { p: [w, y0 + .015, r * 1.2], r: r * .75 }], O);
+    for (let i = 0; i < 5; i++) { const q = (i - 2) * r * .42; tube82(s, [[-1.5, -1.3], [-.2, -1.7], [1.5, -1.3], [1.7, .6], [1.5, 2.6], [0, 2.9], [-1.5, 2.6], [-1.7, .6], [-1.5, -1.3]].map(c => ({ p: [c[0] * r, y0 + (i % 2 ? 1 : -1) * c[0] * r * .8 + q, c[1] * r], r: r * .2 })), { seg: 4, col: p => mix82([.42, .34, .2], [.55, .46, .3], vn82(p[0] * 60, p[1] * 60, 3)) }); } };
+  /* ground plan, from the middle of a 9 by 11 yard; the way in looks at the hearth */
+  const ANC = [{ x: 1.95, z: -3.05, a: 1.4, b: 1.35, r: 1.2 }, { x: -2.2, z: 3.0, a: 1.35, b: 1.12, r: .95 }, { x: 2.5, z: 3.15, a: 1.1, b: .98, r: .8 }];
+  const RX = 4.35, RZ = 5.35, GATE = Math.atan2(-RX * .72, -RZ * .72), rim = a => { const c = Math.cos(a), s = Math.sin(a), k = Math.pow(Math.pow(Math.abs(c), 3.2) + Math.pow(Math.abs(s), 3.2), -1 / 3.2); return [c * k * RX, s * k * RZ]; };
+  const gate = p => Math.hypot(p[0] + RX * .74, p[1] + RZ * .74) < 1.25;
+  function old(s, far) {
+    const q = far ? { seg: 5, ring: 3, w: .62, fill: 5 } : {};
+    mound(s, Object.assign({ x: ANC[0].x, z: ANC[0].z, a: 1.4, b: 1.35, h: .56, yaw: .2, tiers: far ? 1 : 3, shrink: .1, seed: 1.3, old: true }, q)); mound(s, Object.assign({ x: ANC[0].x, y: .48, z: ANC[0].z, a: .92, b: .88, h: .5, yaw: .6, tiers: far ? 1 : 3, shrink: .14, seed: 2.1, old: true, pale: .55 }, q));
+    mound(s, Object.assign({ x: ANC[1].x, z: ANC[1].z, a: 1.35, b: 1.12, h: .62, yaw: .5, tiers: far ? 1 : 3, shrink: .5, dish: .2, seed: 3.7, old: true, pale: .2 }, q)); mound(s, Object.assign({ x: ANC[2].x, z: ANC[2].z, a: 1.1, b: .98, h: .5, yaw: -.4, tiers: far ? 1 : 3, shrink: .5, dish: .1, seed: 4.9, old: true, pale: .3 }, q));
+    const step = far ? .8 : .4; let a = 0, i = 0;
+    while (a < 6.2832) { const p = rim(a), t = rim(a + .02), yaw = -Math.atan2(t[1] - p[1], t[0] - p[0]), g = gate(p), g2 = vn82(p[0] * .55 + 7, 3, p[1] * .55), hgt = g ? 0 : g2 < .34 ? 1 : g2 < .7 ? 2 : 3; i++;
+      for (let c = 0; c < Math.min(hgt, far ? 1 : 3); c++) { const w = step * (.5 + h1(i, c + 90) * .1) * (c ? .88 : 1), ry = (far ? .3 : .13 + h1(i, c + 80) * .05) * (c ? .85 : 1); rock(s, { x: p[0] + (h1(i, c + 70) - .5) * .1, y: far ? .12 : .08 + c * .2, z: p[1] + (h1(i, c + 71) - .5) * .1, rx: w, ry, rz: .17 + h1(i, c + 72) * .07, yaw: yaw + (h1(i, c + 73) - .5) * .4, tilt: (h1(i, c + 74) - .5) * .3, seed: i * 2.3 + c * .7, seg: far ? 5 : 8, ring: far ? 3 : 5, cuts: 10, edge: 21, col: stoneCol82(base(i * 3 + c), i + c * 5, c ? .5 : .75) }); }
+      if (!far && !g && hgt < 3 && h1(i, 60) < .5) { const o = 1.05 + h1(i, 61) * .13; rock(s, { x: p[0] * o, y: .03, z: p[1] * o, rx: .13, ry: .09, rz: .16, yaw: h1(i, 62) * 6, seed: i * 1.9 + 300, seg: 6, ring: 4, cuts: 8, col: stoneCol82(base(i + 900), i, .6) }); }
+      a += step / Math.hypot((t[0] - p[0]) / .02, (t[1] - p[1]) / .02); }
+    if (!far) for (let k = 0; k < 70; k++) { const a2 = h1(k, 31) * 6.2832, r = Math.sqrt(h1(k, 32)) * .94, p = rim(a2), z = .03 + h1(k, 33) * .05; rock(s, { x: p[0] * r, y: 0, z: p[1] * r, rx: z, ry: z * .7, rz: z * 1.2, yaw: k, seed: k + 700, seg: 5, ring: 3, cuts: 7, col: stoneCol82(base(k + 60), k, .3) }); }
+  }
+  ib82Def('himal16old', s => old(s, false), { near: 34 }); ib82Def('himal16oldL', s => old(s, true));
+  for (let v = 0; v < 4; v++) { const fresh = v === 3, one = far => s => {
+    if (fresh && !far) rock(s, { x: 0, y: -.02, z: 0, rx: 1.22, ry: .07, rz: .8, seed: 9.1, seg: 20, ring: 6, cuts: 14, edge: 3, col: p => mix82([.075, .055, .04], [.17, .125, .09], vn82(p[0] * 7, 2, p[2] * 7)) });
+    mound(s, Object.assign({ x: 0, z: 0, a: .98 + (v % 3) * .05, b: .6 - (v % 3) * .03, h: .34 + (v % 2) * .05, tiers: far ? 1 : 2, shrink: .34, w: .25, tw: .2, fill: 96, seed: 11.3 + v * 2.7, old: v === 1, pale: .5 }, far ? { seg: 5, ring: 3, w: .5, tw: .5, fill: 10 } : {})); if (far) return;
+    for (let i = 0; i < 9; i++) { const a = (i + .3) / 9 * 6.2832; rock(s, { x: Math.cos(a) * 1.06, y: .06, z: Math.sin(a) * .68, rx: .045, ry: .19 + h1(i, v) * .05, rz: .2, yaw: -a, tilt: (h1(i, v + 4) - .5) * .3, seed: i + v * 20, seg: 7, ring: 5, cuts: 10, edge: 16, col: stoneCol82(base(i + v * 9), i, fresh ? .05 : .5) }); }
+    slab(s, -.42, .41, .02, 1.4 + v * .2, .12, 3 + v, v * 7 + 2); };
+    ib82Def('himal16m' + v, one(false), { near: 26 }); ib82Def('himal16m' + v + 'L', one(true)); }
+  ib82Def('himal16heap', s => { rock(s, { x: 0, y: -.03, z: 0, rx: .98, ry: .25, rz: .46, seed: 5.5, seg: 22, ring: 9, cuts: 16, edge: 3, col: p => mix82([.13, .095, .065], [.27, .205, .145], vn82(p[0] * 6, p[1] * 6, p[2] * 6)) }); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.2832 + .2; rock(s, { x: Math.cos(a) * 1.02, y: .02, z: Math.sin(a) * .52, rx: .1, ry: .075, rz: .13, yaw: i, seed: i + 40, seg: 6, ring: 4, col: stoneCol82(base(i + 30), i, .2) }); }
+    const t = sink82('ib'); sticks(t, .82, .26, .024, .58); for (let i = 0; i < t.V.length; i += 9) s.v(-1.02 - t.V[i + 2], t.V[i + 1], t.V[i], -t.V[i + 5], t.V[i + 4], t.V[i + 3], [t.V[i + 6], t.V[i + 7], t.V[i + 8]]); });
+  ib82Def('himal16cross', s => { sticks(s, 2.25, .62, .062, 1.68); for (let i = 0; i < 9; i++) { const a = i / 9 * 6.2832; rock(s, { x: Math.cos(a) * .2, y: .05, z: Math.sin(a) * .2, rx: .13, ry: .12, rz: .15, yaw: i * 2, seed: i + 80, seg: 7, ring: 5, col: stoneCol82(base(i + 15), i, .1) }); } });
+  { const was = SKIN16.STONE; SKIN16.STONE = { test: n => was.test(n) || /^himal16(old|m\d|peb)/.test(n) }; }   /* the broken basalt of the house walls and boulders (055zzzzz1) */
+  ib82Def('himal16cup', s => cup(s, 0, 0, 0)); ib82Def('himal16peb', s => rock(s, { x: 0, y: 0, z: 0, rx: .075, ry: .045, rz: .06, seed: 3.3, seg: 8, ring: 6, cuts: 12, edge: 5, col: stoneCol82([.66, .63, .56], 4, 0) }));
+
+  /* ---------- whose ground is it ---------- */
+  const founding = p => p.tid === 'graveyard' && Math.hypot(p.x - spawn.cx - 8, p.z - spawn.cz - 8) < 3;
+  const baptised = e => { try { const R = p118Of(e); return !!(R && R.faith && R.faith.indexOf('baptized') === 0); } catch (_) { return false; } };
+  function christian() {
+    try { if (P118.law.faith === 'forced') return 'forced'; } catch (_) {}
+    try { const l = ST114.land['orig.kellan-fen']; if (l && l.c === 'kellan.land.charter') return 'taken'; } catch (_) {}
+    let n = 0, b = 0; for (const e of ents) if (e.type === 'villager' && e.v && e.v.native63 && !e.dead) { n++; if (baptised(e)) b++; } return n > 3 && b * 2 > n ? 'most' : null;
+  }
+  /* how a person is buried is settled once, when they are */
+  const way = g => g.way16 || (g.way16 = g.native && !g.bap16 && !(H.chr && !g.historic) ? 'mound' : 'church');
+  const GT = Object.assign({}, PROP_TYPES.graveyard, { n: 'Himal, the burial ground', desc: 'The Keilan lay their dead here, under stone, with their feet to the sea.', parts: [] });
+  const IN16 = [[-1.15, -1.7], [1.45, -.35], [-1.5, .55], [.55, 1.55], [.15, 3.85], [3.25, .95], [-3.2, -.65]], OUT16 = [[6.1, -2.6], [6.2, -.2], [6.1, 2.3], [3.7, 6.7], [1.2, 7.0], [-1.4, 7.0], [6.0, 4.7], [-3.9, 6.6], [8.2, -1.4], [8.2, 1.1], [2.4, 8.6], [-.2, 8.7]];
+  const surf = (x, z) => { let y = NaN; try { y = HH.rooted16.at(x, z); } catch (_) {} return y === y && y !== undefined ? y : groundY(Math.floor(x), Math.floor(z)) + 1; };
+  function free(x, z, y0) { const X = Math.floor(x), Z = Math.floor(z); if (X < 3 || Z < 3 || X > SX - 4 || Z > SZ - 4) return false; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const y = groundY(X + a, Z + b) + 1; if (Math.abs(y - y0) > 1 || world[IDX(X + a, y - 1, Z + b)] === WATER || world[IDX(X + a, y, Z + b)] || pcell.has(IDX(X + a, y, Z + b))) return false; } for (const t of treeCanopies) if (Math.hypot(t.x - x, t.z - z) < 1.6) return false; return true; }
+  function toSea(p) { let best = null, bd = 1e9; for (let k = 0; k < 32; k++) { const a = k / 32 * 6.2832, dx = Math.cos(a), dz = Math.sin(a); for (let r = 6; r < 160 && r < bd; r += 3) { const x = Math.floor(p.cx + dx * r), z = Math.floor(p.cz + dz * r); if (x < 0 || z < 0 || x >= SX || z >= SZ || terrainHeights[x + z * SX] < SEA) { bd = r; best = a; break; } } } return best === null ? 0 : -best; }
+  /* ---------- everyone in the register gets a place ---------- */
+  function arrange() {
+    const yards = props.filter(p => p.tid === 'graveyard'), own = H.own = yards.find(founding) || null, big = !!own && own.W >= 7, built = yards.filter(p => p !== own), M = CEM63.markers; H.chr = christian();
+    if (own) { if (own.t.parts && own.t.parts.length) own.t = GT; if (own.sea16 === undefined) own.sea16 = toSea(own); }
+    M.length = 0; CEM63.cells.clear(); const G = CEM63.people.filter(g => g.buried && !g.cave16), solid = (x, z, y) => CEM63.cells.set(Math.floor(x) + Math.floor(z) * SX, { x, z, y });
+    const st = H.st; st.mounds = st.heaps = st.stones = 0; let bi = 0, ii = 0, oi = 0;
+    const slots = []; for (const p of built) { const cols = p.W >= 7 ? [1, 3, p.W - 4, p.W - 2] : [0, p.W - 1], rows = p.D >= 7 ? Array.from({ length: Math.floor((p.D - 2) / 2) }, (_, i) => 1 + i * 2) : [1]; for (const z of rows) for (const x of cols) slots.push([p.x + x + .5, p.z + z + .5, p.y, p]); }
+    const outside = () => { while (own && oi < OUT16.length) { const q = OUT16[oi++], x = own.cx + q[0], z = own.cz + q[1]; if (free(x, z, own.y)) return [x, z, groundY(Math.floor(x), Math.floor(z)) + 1, own]; } return null; };
+    for (const g of G) {
+      const w = way(g); let q = null, kind = '';
+      if (w === 'mound' && own) { if (ii < (big ? IN16.length : 0)) { const i = IN16[ii++]; q = [own.cx + i[0], own.cz + i[1], own.y, own]; } else q = outside(); kind = 'mound'; }
+      else if (bi < slots.length) { q = slots[bi++]; kind = 'stone'; }
+      else if (own) { q = outside(); kind = w === 'mound' ? 'mound' : H.chr ? 'stone' : 'heap'; }
+      if (!q) continue; const m = { x: q[0], z: q[1], y: q[2], p: q[3], g, kind16: kind }; if (kind !== 'stone') m.yaw16 = (own.sea16 || 0) + (hash81(M.length, 3, 165) - .5) * .16;
+      M.push(m); if (kind === 'stone') { solid(m.x, m.z, m.y); st.stones++; } else if (kind === 'heap') st.heaps++; else st.mounds++;
+    }
+    H.anc.length = 0; H.cross = null;
+    if (big) { for (const a of ANC) { H.anc.push({ x: own.cx + a.x, z: own.cz + a.z, y: own.y, r: a.r }); for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) { const X = Math.floor(own.cx + a.x) + x + .5, Z = Math.floor(own.cz + a.z) + z + .5; if (Math.hypot(X - own.cx - a.x, Z - own.cz - a.z) < a.r) solid(X, Z, own.y); } }
+      for (let a = 0; a < 6.2832; a += .03) { const p = rim(a); if (!gate(p)) solid(own.cx + p[0], own.cz + p[1], own.y); } }
+    if (own && H.chr) { const x = own.cx - RX * .74 - 1.5, z = own.cz - RZ * .74 + 1.9; H.cross = { x, z, y: groundY(Math.floor(x), Math.floor(z)) + 1 }; }
+  }
+  { const was = syncCemetery63; syncCemetery63 = function () { const r = was.apply(this, arguments); if (H.on && CEM63.markers !== H.last) { H.last = CEM63.markers; try { arrange(); } catch (e) { H.err = String(e && e.stack || e); } } return r; }; }
+  { const was = personMemory63; personMemory63 = function (e) { const q = was.apply(this, arguments); if (baptised(e)) q.bap16 = 1; return q; }; }
+  /* ---------- drawing, and the shadows ---------- */
+  function draw() {
+    const p = H.own, S = H.st; S.drawn = 0; if (!p && !CEM63.markers.length) return; const fx = bmOn ? bm.fx : camEx, fz = bmOn ? bm.fz : camEz, R = HH.rooted16 && HH.rooted16.state; if (R) R.hold++;
+    try {
+      if (p) { const d = Math.hypot(p.cx - fx, p.cz - fz); if (d > 120) return; if (H.ver !== worldVer) { H.ver = worldVer; p._sun16 = sunFrac(Math.floor(p.cx), p.y + 2, Math.floor(p.cz)); p._bl16 = blight[IDX(clamp(Math.floor(p.cx), 0, SX - 1), clamp(p.y, 0, SY - 1), clamp(Math.floor(p.cz), 0, SZ - 1))] / 10; }
+        if (p.W >= 7 && frusSphere(p.cx, p.y + .5, p.cz, 7.5)) { ibAdd('himal16old', p.cx, p.y - .02, p.cz, 0, 1, 1, 1, 1, 1, 1, 1, 0, p._sun16, p._bl16); S.drawn++;
+          if (d < 26) for (let i = 0; i < 36; i++) { const a = i * .177 + 3.2, r = i % 3 ? .93 + hash81(i, 1, 166) * .1 : .3 + hash81(i, 2, 166) * .5, q = rim(a); if (gate(q)) continue; ibAdd(i % 3 ? 'edgef116' + i % 3 : 'edgeg116' + i % 3, p.cx + q[0] * r, p.y - .03, p.cz + q[1] * r, i * 1.7, .7, .55 + hash81(i, 3, 166) * .4, .7, 1, 1, 1, 1, 0, p._sun16, p._bl16); } }
+        if (H.cross) ibAdd('himal16cross', H.cross.x, H.cross.y, H.cross.z, .8, 1, 1, 1, 1, 1, 1, 1, 0, p._sun16, p._bl16); }
+      for (const m of CEM63.markers) { if (m.kind16 === 'stone') continue; const dx = m.x - fx, dz = m.z - fz; if (dx * dx + dz * dz > 10000 || !frusSphere(m.x, m.y + .2, m.z, 1.4)) continue; const y = m.p.W >= 7 && Math.abs(m.x - m.p.cx) < RX ? m.y : (m.sy16 ??= surf(m.x, m.z)), s = p ? p._sun16 : 1, b = p ? p._bl16 : 0; S.drawn++;
+        if (m.kind16 === 'heap') { ibAdd('himal16heap', m.x, y, m.z, m.yaw16, 1, 1, 1, 1, 1, 1, 1, 0, s, b); continue; }
+        const nw = !m.g.historic && dayCount - (m.g.d || 0) < 10, v = nw ? 3 : (m.g.n.length + m.g.n.charCodeAt(0)) % 3; ibAdd('himal16m' + v, m.x, y - .01, m.z, m.yaw16, 1, 1, 1, 1, 1, 1, 1, 0, s, b);
+        if (v !== 1 && dx * dx + dz * dz < 500) { const c = Math.cos(m.yaw16), sn = Math.sin(m.yaw16), u = .3 + v * .1; ibAdd('himal16cup', m.x + u * c + .86 * sn, y, m.z - u * sn + .86 * c, v, 1, 1, 1, 1, 1, 1, 1, 0, s, b); }
+        const n = Math.min(9, m.g.stones16 || 0); if (n && dx * dx + dz * dz < 900) for (let i = 0; i < n; i++) { const a = i * 2.4 + 1, r = .1 + i * .035, c = Math.cos(m.yaw16), sn = Math.sin(m.yaw16), u = .12 + Math.cos(a) * r * 1.4, w = Math.sin(a) * r; ibAdd('himal16peb', m.x + u * c + w * sn, y + .415 + (i % 3) * .012, m.z - u * sn + w * c, i * 1.9, 1, 1, 1, 1, 1, 1, 1, 0, s, b); } }
+    } finally { if (R) R.hold--; }
+  }
+  { const was = scatterDraw82; scatterDraw82 = function () { const r = was.apply(this, arguments); if (H.on && !IN.on) try { draw(); } catch (e) { H.err = String(e && e.stack || e); } return r; }; }
+  if (typeof l116Casters === 'function') { const was = l116Casters; l116Casters = function (cx, cz) { const r = was.apply(this, arguments); const p = H.own; if (H.on && p && Math.hypot(p.cx - cx, p.cz - cz) < 60) { if (p.W >= 7) l116Add('himal16oldL', p.cx, p.y - .02, p.cz, 0, 1, 1, 1); if (H.cross) l116Add('himal16cross', H.cross.x, H.cross.y, H.cross.z, .8, 1, 1, 1); for (const m of CEM63.markers) if (m.kind16 !== 'stone') l116Add(m.kind16 === 'heap' ? 'himal16heap' : 'himal16m0L', m.x, m.sy16 ?? m.y, m.z, m.yaw16, 1, 1, 1); } return r; }; }
+  /* ---------- a stone for them ---------- */
+  const canLay = m => m && m.kind16 === 'mound' && !H.lay && m.g.stoneDay16 !== dayCount;
+  function lay(m) { if (!canLay(m)) return false; try { releaseHeldInput(); } catch (_) {} H.lay = { t: 0, dur: 2.8, m, eye: P.eye, done: false }; P.yaw = Math.atan2(-(m.x - P.x), -(m.z - P.z)); return true; }
+  const bow = t => { const k = t < .32 ? t / .32 : t > .72 ? (1 - t) / .28 : 1, q = clamp(k, 0, 1); return q * q * (3 - 2 * q); };
+  const LINE = { lay: ['Good. A stone each time you come.', 'You remembered them. Thank you.', 'They have a stone from you now.'], step: ['Not on them. Walk round.', 'There are people under those stones.', 'Round. Always round.'] };
+  const seer = r => { let b = null, bd = r; for (const e of ents) if (e.type === 'villager' && e.v && e.v.native63 && !e.dead && !e.hidden && !e.v.sleeping) { const d = Math.hypot(e.x - P.x, e.z - P.z); if (d < bd) { bd = d; b = e; } } return b; };
+  function tick(dt) {
+    const L = H.lay;
+    if (L) { L.t += dt; const k = L.t / L.dur; P.vx = P.vz = 0; P.sprint = false; P.eye = L.eye - .82 * bow(k) * L.eye / 1.62;
+      if (!L.done && k > .52) { L.done = true; const g = L.m.g; g.stones16 = Math.min(99, (g.stones16 || 0) + 1); g.stoneDay16 = dayCount; try { effect112('hitStone', { level: .28 }); } catch (_) {} const e = seer(14); if (e) { try { npcSay(e, LINE.lay[dayCount % 3], 3200); addFriend(e, 1); remember68(e, 'stone16', 'You laid a stone for ' + g.n + '.'); } catch (_) {} } }
+      if (k >= 1) { P.eye = L.eye; H.lay = null; } return; }
+    H.sayT -= dt; if (H.sayT > 0 || !H.own || Math.hypot(P.x - H.own.cx, P.z - H.own.cz) > 14) return; H.sayT = .25;
+    let on = false; for (const m of CEM63.markers) if (m.kind16 === 'mound') { const c = Math.cos(m.yaw16), s = Math.sin(m.yaw16), dx = P.x - m.x, dz = P.z - m.z, u = (dx * c - dz * s) / .95, w = (dx * s + dz * c) / .55; if (u * u + w * w < 1) on = true; } for (const a of H.anc) if (P.y > a.y + .5 && Math.hypot(P.x - a.x, P.z - a.z) < a.r) on = true;
+    if (on && H.stepDay !== dayCount) { const e = seer(11); if (e) { H.stepDay = dayCount; H.st.told = (H.st.told || 0) + 1; try { npcSay(e, LINE.step[dayCount % 3], 3200); } catch (_) {} } }
+  }
+  HH.on('tick:filter', (r, dt) => { if (H.on && running && !bmOn && !paused) try { tick(dt || 0); } catch (e) { H.err = String(e && e.stack || e); if (H.lay) { P.eye = H.lay.eye; H.lay = null; } } return r; }, { id: 'himal16/tick', owner: 'claudeA', order: 99470 });
+  HH.on('poseBones:pose', (A, D, dn) => { const L = H.lay; if (!L || !dn || dn.uid !== playerDNA().uid) return; const k = bow(L.t / L.dur), mix = (a, b) => a + (b - a) * k, r = L.t / L.dur > .4 && L.t / L.dur < .62 ? 1 : .6; if (!A.legs) return; A.P0[0] = mix(A.P0[0] || 0, D.legLen * .55); A.legs = A.legs.map((v, i) => mix(v, [.35, -2.3, 1.55, -1.6][i])); A.T1[0] = mix(A.T1[0] || 0, -.42 * r); if (A.H1) A.H1[0] = mix(A.H1[0] || 0, -.3); if (typeof A.ra === 'number') A.ra = mix(A.ra, .95 * r); }, { id: 'poseBones:pose@himal16', owner: 'claudeA', order: 1330 });
+  /* ---------- the words ---------- */
+  const churchBuilt = () => props.some(p => p.tid === 'graveyard' && !founding(p)), say16 = s => typeof s !== 'string' || !H.own || H.chr || churchBuilt() || /Place a Churchyard/.test(s) ? s : s.replace('Their name is in the churchyard register.', 'Their name will be said there.').replace(/churchyard register/g, 'count of the dead').replace(/churchyard/g, 'burial ground').replace(/Churchyard/g, 'Burial ground');
+  { const was = crier; crier = function (s) { arguments[0] = say16(s); return was.apply(this, arguments); }; } { const was = toast; toast = function (k, s) { arguments[1] = say16(s); return was.apply(this, arguments); }; }
+  const words = (a, b) => { const p = scr.querySelector(a); if (p) p.textContent = b(p.textContent); };
+  { const was = memorialPanel63; memorialPanel63 = function (g) { const r = was.apply(this, arguments); if (g && way(g) === 'mound') words('.mem63', s => s.replace(/Cause recorded: (\w)/, (_, c) => 'Died of ' + c.toLowerCase()).replace('Died of killed', 'Killed')); return r; }; }
+  { const was = cemeteryRegister63; cemeteryRegister63 = function () { const r = was.apply(this, arguments); if (H.own && !churchBuilt() && !H.chr) { words('h2', () => 'Who lies here'); const b = scr.querySelector('[data-mem63]'); if (b) b.textContent = 'Leave them be'; } return r; }; }
+  HH.on('actionsFor:filter', function (a) { try { if (!Array.isArray(a) || bmOn || IN.on || !H.on) return a; const m = nearestGrave63();
+    if (m && m.kind16 !== 'stone') { const i = a.findIndex(x => x && / headstone$/.test(x.n)); if (i >= 0) a[i].n = 'Stand with ' + m.g.n; if (canLay(m)) a.splice(i >= 0 ? i + 1 : 0, 0, { n: 'Lay a stone for ' + m.g.n, ic: '', fn: () => lay(m) }); }
+    if (H.own && !churchBuilt() && !H.chr) for (const x of a) if (x && typeof x.n === 'string') x.n = x.n === 'Open the churchyard register' ? 'Who lies here?' : x.id105 === 'yard.look' ? 'Look over the burial ground' : say16(x.n); } catch (e) { H.err = String(e && e.stack || e); } return a; }, { id: 'himal16/actions', owner: 'claudeA', order: 99470 });
+  /* ---------- the day the village turns, said once ---------- */
+  const NEWS = { forced: 'A cross stands beside the old mounds. The friar says the newly baptised will lie under it, in rows.', most: 'Most of the village has taken baptism. A cross stands beside the old mounds, and new graves are cut under it.', taken: 'The settlers have put a cross beside the old mounds. Kellan will not look at it.' };
+  setInterval(() => { try { if (!H.on || !running || !H.own) return; const c = christian(); if (c !== H.chr) { H.chr = c; CEM63.dirty = true; syncCemetery63(); } if (c && H.told !== c) { H.told = c; crier(NEWS[c]); } } catch (_) {} }, 4000);
+  HH.on('extSave:filter', d => { if (H.told) d.himal16 = { told: H.told }; return d; }, { id: 'himal16/save', owner: 'claudeA', order: 99470 }); HH.on('extLoad:filter', (r, d) => { H.told = d && d.himal16 && d.himal16.told || null; H.last = null; H.lay = null; H.ver = -1; return r; }, { id: 'himal16/load', owner: 'claudeA', order: 99470 });
+  HH.on('startGame:before', () => { H.last = null; H.own = null; H.lay = null; H.told = null; H.ver = -1; H.chr = null; H.cross = null; }, { id: 'himal16/reset', owner: 'claudeA', order: 1193 });
+  return { arrange, draw, lay, christian, way, founding, state: H, ANC, rim };
+})();
+/* ===================== [HIMAL 16] END ===================== */

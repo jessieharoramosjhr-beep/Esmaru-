@@ -4,6 +4,32 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+
+## Himal, the Keilan burial ground, 25 Dec: BUILT IN THE WRONG PLACE, NOT ON MAIN
+
+Branch `gameplay/himal-burial-ground`. Sources and tags: `docs/BURIAL.md`. Story: `docs/THE-CALLING.md`, "How the Keilan bury their dead now".
+
+- **What Jessie said, in order (25 Dec):** "that graveyard feels European"; "Save it for later tho just in case the keilan people convert"; "Or it's used by the settlers in building"; then, on hearing it stood by the village
+  hearth: "It wouldn't make sense for their graves to be like in the middle of their town. I feel like there should be like a spot in specific where they would have it, and it would be like a sacred area to them."; then:
+  "the pale ones live in the cave ... a lot of them are the ancestors, but because the pale ones are in the caves, they have to change the way that they bury their dead a little bit. So keep that in mind, make a little something up for the story."
+- **Built and seen:** `055zzzzzz-himal.js` (HIMAL16): three old mounds, dry-stone wall, a mound for each Keilan dead, settlers' heaps outside the wall, the old churchyard kept for settlers who build one and for conversion, "Lay a stone".
+  The stones have the houses' broken basalt (`qa/himal/the-stepped-mound.jpg`).
+- **Tests:** `PART=look ONLY=the-stepped node tests/himal.cjs` passes. The first full `PART=look` said "it is drawn" FAILED only because its last picture (night) looked away from the ground: mend that view. `PART=play` and `PART=turn` have **never been run**.
+- **Exact next steps**
+  1. **Move it out of the village.** It is the prop `graveyard` that `foundTown` (011:1168) puts at `spawn.cx + 8, spawn.cz + 8`. After `foundTown` has run, choose a site once, `removeProp` the old one and `addProp('graveyard', ...)` there; keep the place in the save
+     (`himal16.at`), and let `founding()` in HIMAL16 compare with it. Old saves: move it on the first tick after loading. Take the clue `burial` (LORE63.sites, 011:1176) along.
+  2. **The site:** 45 to 95 m from the village, on a headland or cliff top at least 5 m above the sea and 6 to 22 m from it, open sky (no tree within 6 m), at least 45 m from every cave mouth (`TC112.caves` mx/mz, `CAVES16.mouths` x/z), 32 m from the landing,
+     nothing built there, and a way on foot (`findPath`). Prefer bare rock. If an island has no such place, loosen the numbers before giving up.
+  3. **The ground there is not flat.** The wall and mounds are baked as one flat shape: add the drawn ground's height (`HH.rooted16.at`) to each stone when the shape is baked, once per island. Turn the whole plan so its gap looks down the path.
+  4. **One worn path to it:** `WORN16.extra` (055zzv, used by 055zzy) paints trodden cells; wrap it, do not replace it.
+  5. **Its service:** the graveyard prop gives "deathcare" within 22 m and gravediggers walk to it. Give Himal a longer reach (a copy of its type is already made in HIMAL16 as `GT`), no upkeep, and check that a gravedigger gets there.
+  6. **Sacred:** nothing may be built within 12 m of it (wrap `canPlaceProp`).
+  7. **The caves:** `keilanTake` in 055zzf still says the Keilan carry their dead "to the burial caves" and marks them `cave16`. That goes against what Jessie said. They carry them to Himal now.
+  8. **The open rings:** two or three empty rings of stones outside the wall, for family who still walk in the caves. Somebody Pale who is called home by name is laid there.
+  9. Let elders tell it: `tellValeStory63` (011:1174) and its story lists are where a Keilan answers when asked about the valley and the Pale.
+  10. Then run `tests/himal.cjs` PART=look, play and turn, `story.cjs`, `lisuna` missions near the village, and look at every picture. Correct `docs/BURIAL.md` and `tools/briefs/update-2026-12-25f-himal.json` (written for the village, **not applied**), apply it, and fast-forward `main`.
+- **Catch, already told to Jessie:** at La Guancha houses and graves stood side by side, so graves by the houses are not wrong as history. A ground apart (El Maipés) is as well supported, and it is what Jessie wants.
+
 ## Where things stand, 25 Dec (Jessie: "Finish up anything you were doing and left unfinished, push to main and you could wrap up there")
 
 Everything listed as BUILT below is on `main`: Gil, the supper on the ground, true light, and the plants. What is known and not solved stands under each. Next in Jessie's order, not started: caves,

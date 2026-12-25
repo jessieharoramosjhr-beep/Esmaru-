@@ -59,3 +59,6 @@
 | [tools/briefs/update-2026-12-25a.json](../../../tools/briefs/update-2026-12-25a.json) | 1970 |
 | [tools/briefs/update-2026-12-25b.json](../../../tools/briefs/update-2026-12-25b.json) | 8799 |
 | [tools/briefs/update-2026-12-25c.json](../../../tools/briefs/update-2026-12-25c.json) | 5997 |
+| [tools/briefs/update-2026-12-25d-plants-roster.json](../../../tools/briefs/update-2026-12-25d-plants-roster.json) | 2911 |
+| [tools/briefs/update-2026-12-25e-plants.json](../../../tools/briefs/update-2026-12-25e-plants.json) | 7582 |
+| [tools/briefs/update-2026-12-25f-himal.json](../../../tools/briefs/update-2026-12-25f-himal.json) | 4927 |

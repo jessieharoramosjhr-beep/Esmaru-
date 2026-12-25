@@ -34,6 +34,20 @@ What the rule is not: it is not "nobody loved them". Lisuna loved Aulinai and wa
 
 **Why the scientists stay a shadow.** If science explains the Pale, they stop being people, and the real raiders get an excuse. docs/THE-WEIGHT-OF-A-NAME.md already says the Pale remain human.
 
+## How the Keilan bury their dead now
+
+- [S, Jessie, 25 Dec] The Pale live in the caves. A lot of them are the Keilan's own ancestors. Because the Pale are in the caves, the Keilan had to change how they bury their dead a little.
+- [S, Jessie, 25 Dec] They have one place for it, away from the village, and it is sacred to them.
+
+Jessie, 25 Dec: "make a little something up for the story." What follows is that, told to Jessie the same day; no yes or no yet.
+
+- [P] **Before.** The dead were laid in the caves, wrapped in goatskin ([S] as history, docs/CANARY-YEAR.md, "Burial").
+- [P] **What changed.** About fifty years ago, around 1445, the cave began giving them back. The oldest dead came home hungry: whoever had loved them was dead too, and nobody alive knew their true names to call them. That is why so many of the Pale are ancestors.
+  Íñigo is still the first Pale One. The Keilan do not say why it began. Some say the cave was shut before six strangers walked into it.
+- [P] **Now.** Open sky, no roof of rock. Heavy stone. Feet to the sea. Somebody who loved them says the true name aloud at the grave, and whoever lays a stone there later says it again, so that it is never forgotten a second time. The strokes on the flat slab count the winters it has been said.
+- [P] **Why there.** The great old mounds on that ground are older than anyone's memory, and nobody under them ever got up. So the new dead were brought to lie beside them.
+- [P] **The open rings.** A few empty rings of stone wait beside the graves for family who still walk in the cave. When one of them is called home by name, that is where they are laid. Nobody says out loud whose ring is whose, because to say it is to admit they are gone (the rule of hope, above).
+
 ## Dates that have to agree
 
 - [S] The Game Bible (119.5) has Íñigo sixty-eight years on the island in the heir's time, and the cast file has the six arriving about fifty years before Lisuna's story. Both give about **1445**.
