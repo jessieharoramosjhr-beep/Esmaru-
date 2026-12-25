@@ -1,0 +1,17 @@
+Ten hairstyles on Lisuna's own head, one call to change them
+
+Jessie, 24 Dec 2026: "save any hairstyle, like, even if I don't end up using
+it, save it, because what if I wanna reuse it?", for example on Lisuna.
+
+HAIRSET16 (055zzz7e): wear('two-braids'), wear(null) for her own hair, dress()
+for anyone with a file of that style. The styles move, get wet and take light
+like her own hair; one head of hair is in memory at a time; the save keeps the
+choice and old saves load. charlab.html?lisuna has a button for each. Her hair
+in the story is unchanged. Three new styles in the set: loose-long,
+close-curls, thin-crop.
+
+Tested: tests/hair-set.cjs. Hair research page, index, handoff, Reference Art
+Brief and Development Notes updated.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AveVrBMvxX9LztZpe4WTgd

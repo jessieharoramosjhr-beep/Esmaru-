@@ -1,0 +1,1 @@
+{"yaw":3.14,"view":"head","zoom":{"s":3.0,"x":-0.12,"y":0.2}},{"yaw":-2.4,"view":"head","zoom":{"s":2.0,"x":-0.05,"y":0.1}},{"yaw":1.57,"view":"full"},{"yaw":0.0,"view":"full"}

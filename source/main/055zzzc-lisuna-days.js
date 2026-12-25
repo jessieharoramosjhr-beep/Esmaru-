@@ -1105,7 +1105,8 @@ HH.lisunaDays=(()=>{
         cast(h){
           walls();
           const T16=HH.lisunaTalk,fo=T16?.face('Oswin Reed',pal);
-          pale(pal.x,pal.y,pal.z,pal.yaw,null,{anim:pal.anim,mvf:pal.mvf,spd:pal.mvf,talk:fo?.talk});
+          // On the rope he carries himself the way Jessie's filmed "watch and tilt" does, on his own legs: his arms hang, and nothing jerks.
+          pale(pal.x,pal.y,pal.z,pal.yaw,null,{anim:pal.anim,mvf:pal.mvf,spd:pal.mvf,talk:fo?.talk,pale:{uid:oswin.uid,k:['tilt'],ph:pal.anim||0,act:{phase:'watch16',t:performance.now()/1000}}});
           const strain=Math.min(1,tension/1.15),fr=T16?.face('Oren Clay',pal2);
           // Oren talks to Oswin, not to Lisuna: his head goes to the man on the rope in front of him.
           c117Cast('Oren Clay',pal2.x,pal2.y,pal2.z,pal2.yaw,'rope16',{k:strain,anim:pal2.anim,mvf:pal2.mvf,spd:pal2.mvf,held:BAND_HELD,talk:fr?.talk});

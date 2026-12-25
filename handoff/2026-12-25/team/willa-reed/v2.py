@@ -1,0 +1,8 @@
+E = {'caucasian': .52, 'african': .48}
+A = {'head/head-square': .12, 'head/head-round': .16, 'head/head-age-incr': .55, 'forehead/forehead-scale-vert-decr': .10, 'forehead/forehead-trans-forward': .15, 'chin/chin-bones-incr': .10, 'chin/chin-height-decr': .07, 'chin/chin-width-decr': .18, 'cheek/*cheek-bones-incr': .28, 'cheek/*cheek-volume-decr': .14, 'cheek/*cheek-trans-up': .20,
+     'eyes/*eye-trans-out': .42, 'eyes/*eye-scale-incr': .30, 'eyes/*eye-corner2-down': .38, 'eyes/*eye-eyefold-down': .42, 'eyes/*eye-bag-incr': .38, 'eyebrows/eyebrows-angle-up': .16, 'eyebrows/eyebrows-trans-backward': .25,
+     'nose/nose-width2-incr': .22, 'nose/nose-width3-incr': .28, 'nose/nose-point-width-incr': .20, 'nose/nose-hump-incr': .15, 'nose/nose-scale-vert-decr': .12, 'nose/nose-scale-depth-decr': .10,
+     'mouth/mouth-scale-horiz-decr': .16, 'mouth/mouth-upperlip-volume-decr': .45, 'mouth/mouth-lowerlip-volume-decr': .20, 'mouth/mouth-upperlip-height-decr': .30, 'mouth/mouth-laugh-lines-in': .50, 'mouth/mouth-angles-up': .22, 'ears/*ear-scale-decr': .22}
+B = dict(A); B.update({'head/head-fat-incr': .18, 'cheek/*cheek-volume-decr': .22, 'nose/nose-width1-decr': .2, 'nose/nose-hump-incr': .0, 'nose/nose-curve-concave': .18, 'mouth/mouth-trans-backward': .20, 'chin/chin-prominent-incr': .22, 'head/head-square': .2})
+C = dict(A); C.update({'head/head-round': .28, 'head/head-square': .0, 'cheek/*cheek-bones-incr': .50, 'cheek/*cheek-volume-decr': .30, 'nose/nose-scale-vert-decr': .20, 'eyes/*eye-scale-incr': .40, 'mouth/mouth-trans-backward': .30, 'chin/chin-prominent-incr': .30, 'mouth/mouth-dimples-in': .3})
+V = {'A': dict(eth=E, sex=.0, age=80, own=A), 'B': dict(eth=E, sex=.0, age=84, own=B), 'C': dict(eth=E, sex=.0, age=82, own=C)}

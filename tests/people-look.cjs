@@ -16,7 +16,7 @@ const server=http.createServer((q,r)=>{const f=path.resolve(ROOT,'.'+decodeURICo
 const lin=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4,F=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;
 const lab=c=>{const [r,g,b]=c.map(lin),x=F((.4124*r+.3576*g+.1805*b)/.95047),y=F(.2126*r+.7152*g+.0722*b),z=F((.0193*r+.1192*g+.9505*b)/1.08883),A=500*(x-y),B=200*(y-z);return {L:116*y-16,C:Math.hypot(A,B),h:(Math.atan2(B,A)*180/Math.PI+360)%360}};
 const say=q=>'L'+q.L.toFixed(0)+' h'+q.h.toFixed(0)+' C'+q.C.toFixed(0);
-const CAST=JSON.parse(fs.readFileSync(path.join(ROOT,'story/cast.json'))).people,WHO=['mira-vale','asha-wren','oren-clay','dara-wren','ivo-reed','willa-reed','soren-moss','toma-fen'];
+const CAST=JSON.parse(fs.readFileSync(path.join(ROOT,'story/cast.json'))).people,WHO=['mira-vale','asha-wren','oren-clay','dara-wren','ivo-reed','willa-reed','soren-moss','toma-fen','oswin-reed'];
 const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},Number(process.env.MAX_MS||400000));
 const ok=(v,what)=>{assert.ok(v,what);console.log('PASS',what)},ARGS=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required'];
 const ERR=`[typeof PEOPLE16==='undefined'?'no PEOPLE16':PEOPLE16.err,PEOPLEHAIR16.err,STRAND16.err,HANDSKIN.err,LEADSKIN16.err].filter(Boolean)`;
@@ -35,7 +35,9 @@ async function inLab(browser){
   const set=async(state,view,yaw)=>{await page.evaluate(([state,view,yaw])=>{CHARLAB.set({state,view,subject:0,hud:false});CHARLAB.people[0].yaw=yaw;CHARLAB.capture()},[state,view,yaw]);
     for(let i=0;i<40;i++){await ev('GARB16.finish();0');await page.evaluate(()=>CHARLAB.capture());if(await ev('![...GARB16.sets.values()].some(e=>e.state===0||e.state>1)')&&i>1)break;await page.waitForTimeout(25)}
     return page.evaluate(()=>CHARLAB.capture())};
-  const who=id=>{const p=CAST.find(p=>p.id==='orig.'+id);return page.evaluate(([w,js])=>{window.__who=w;return __fix111.ev(js)},[[p.id,p.dna,p.age||32,p.name],`(()=>{const [id,dna,age,name]=window.__who,p=CHARLAB.people[0],d=castDNA112(id,dna.sex);Object.assign(d,dna);d.castId=id;d._v=(d._v||1)+1;let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%9000;d.uid=91000+h;
+  // the Pale are in no cast list with a body of their own: made here as their scenes make them (055zzzc)
+  const PALE={'oswin-reed':`(()=>{const p=CHARLAB.people[0],d0=castDNA112('pale.oswin-reed','m'),d=turnedDNA({dna:d0,uid:d0.uid,paint:[.62,.16,.1]});if(d.out&&d.out.everyday)d.out.everyday.cloak=false;Object.assign(d,{fat:.01,fit:.08,skinRGB:[.74,.72,.68],uid:94675});d._v=501;p.dn=d;p.age=47;p.e.v.dna=d;p.e.v.age=47;p.e.v.name='Oswin Reed';return d.castId})()`};
+  const who=id=>{if(PALE[id])return page.evaluate(js=>__fix111.ev(js),PALE[id]);const p=CAST.find(p=>p.id==='orig.'+id);return page.evaluate(([w,js])=>{window.__who=w;return __fix111.ev(js)},[[p.id,p.dna,p.age||32,p.name],`(()=>{const [id,dna,age,name]=window.__who,p=CHARLAB.people[0],d=castDNA112(id,dna.sex);Object.assign(d,dna);d.castId=id;d._v=(d._v||1)+1;let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%9000;d.uid=91000+h;
     d.charlabOriginal=true;d.hhOriginalWear=true;d.hhOriginalRole=ORIG_WEAR_ROLES[name]||'walker';d.hhOriginalAge=age;d.out=originalWearPlainOutfits();p.dn=d;p.age=age;p.e.v.dna=d;p.e.v.name=name;p.e.v.age=age;p.e.v.native63=true;return id})()`])};
   // where a bone is on the picture, and the skin's colour just there
   const read=(bone,up,side)=>ev(`(()=>{const B=HU.bones,i=${bone}*16,p=[B[i+12]+B[i+4]*${up}+B[i]*${side},B[i+13]+B[i+5]*${up}+B[i+1]*${side},B[i+14]+B[i+6]*${up}+B[i+2]*${side}],m=mVP,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15],W=gl.drawingBufferWidth,H=gl.drawingBufferHeight,x=((m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12])/w*.5+.5)*W,y=((m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13])/w*.5+.5)*H;return [x/W,1-y/H]})()`);
@@ -53,7 +55,7 @@ async function inLab(browser){
   const sheet=await page.evaluate(async([f,cols])=>{const im=[];for(const u of f){const i=new Image();i.src=u;await i.decode();im.push(i)}const w=im[0].width,h=im[0].height,c=document.createElement('canvas');c.width=w*cols;c.height=h*Math.ceil(im.length/cols);const g=c.getContext('2d');im.forEach((i,k)=>g.drawImage(i,k%cols*w,Math.floor(k/cols)*h));return c.toDataURL('image/jpeg',.88).split(',')[1]},[frames,6]);
   fs.writeFileSync(path.join(OUT,'lab.jpg'),Buffer.from(sheet,'base64'));
   const q=tones.map(([id,t])=>[id,lab(t.sk)]);console.log('  hands',q.map(([id,c])=>id+' '+say(c)).join(', '));
-  ok(q.every(([,c])=>c.L<56&&c.h>48&&c.h<80),'every one of them brown');ok(new Set(q.map(([,c])=>Math.round(c.L/1.5))).size>=3,'and not all the same brown');
+  const brown=q.filter(([id])=>!PALE[id]);ok(brown.every(([,c])=>c.L<56&&c.h>48&&c.h<80),'every one of the living brown');ok(q.filter(([id])=>PALE[id]).every(([,c])=>c.L>56&&c.C<14),'and the Pale are pale: lighter than any of them, and hardly any colour');ok(new Set(brown.map(([,c])=>Math.round(c.L/1.5))).size>=3,'and not all the same brown');
   ok(!errors.length,'lab: no page errors');await ctx.close();
 }
 async function whoIsNear(browser){

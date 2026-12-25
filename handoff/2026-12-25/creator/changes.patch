@@ -1,0 +1,74 @@
+diff --git a/source/main/055zzz6zb-people-hair.js b/source/main/055zzz6zb-people-hair.js
+index f58b110..4c2de7a 100644
+--- a/source/main/055zzz6zb-people-hair.js
++++ b/source/main/055zzz6zb-people-hair.js
+@@ -23,15 +23,15 @@ const PEOPLEHAIR16 = (() => {
+     if (slugs.size > 400) slugs.clear(); slugs.set(dn.uid, { id: dn.castId, slug: n }); return n;
+   }
+   /* the head of hair a person wears, or null: not for the leads (their own modules), nor for the pale, who are drawn as they are */
+-  function fileOf(dn) {
+-    if (!api.on || !S16.on() || !dn || dn.cann || dn.castId === 'orig.lisuna' || dn.castId === 'pc.founder') return null; if (typeof FAM !== 'undefined' && dn === FAM.dna) return null;
++  function fileOf(dn, age) {
++    if (!api.on || !S16.on() || !dn || dn.cann || dn.castId === 'orig.lisuna' || dn.castId === 'pc.founder') return null; if (dn.face16 && window.MADEDRAW16 && MADEDRAW16.wants(dn, age)) return MADEDRAW16.name(dn); if (typeof FAM !== 'undefined' && dn === FAM.dna) return null;
+     const s = slug(dn); return s && OWN.has(s) ? s : null;
+   }
+   api.fileOf = fileOf; api.own = OWN; S16.takes = dn => { const f = fileOf(dn); if (!f) return false; const e = S16.sets.get(f); return !e || e.state >= 0; };
+   /* what is on the head, noted as the mesh is built */
+   if (typeof phase3Hair === 'function') {
+     const hair0 = phase3Hair;
+-    phase3Hair = function (M, D, dn, age, out) { try { if (dn && fileOf(dn)) wear.set(dn.uid, out && out.head || 'none'); } catch (_) {} return hair0.apply(this, arguments); };
++    phase3Hair = function (M, D, dn, age, out) { try { if (dn && fileOf(dn, age)) wear.set(dn.uid, out && out.head || 'none'); } catch (_) {} return hair0.apply(this, arguments); };
+   }
+   /* the body's program learns to leave the old hair out (1), or skin, face and hair for someone with a model of their own (2,
+      PEOPLE16, 055zzz7b): those triangles are sent off the picture */
+@@ -51,7 +51,7 @@ const PEOPLEHAIR16 = (() => {
+   HH.on('drawHumanMesh:before', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
+     mine = null; const u = HU.prog && HU.prog.u; if (!u || !u.uBare16) return;
+     try {
+-      const f = dn && !skip(opts) && (age ?? 30) > 12 ? fileOf(dn) : null, d = f ? Math.hypot(x - camEx, z - camEz) : 0; let bare = 0;
++      const f = dn && !skip(opts) && (age ?? 30) > 12 ? fileOf(dn, age) : null, d = f ? Math.hypot(x - camEx, z - camEz) : 0; let bare = 0;
+       if (f) {   /* their own face and their own hair come together: the hair is groomed on that head */
+         const P = typeof PEOPLE16 !== 'undefined' ? PEOPLE16.take(dn, f, d, opts) : undefined;
+         if (P !== null && d < FAR) { const e = S16.set(f), hood = COVER.has(wear.get(dn.uid)); if (e.state === 1 && S16.pictured()) { if (!hood) mine = e; bare = P ? 2 : hood ? 0 : 1; } else if (P) PEOPLE16.drop(); if (bare) api.bare++; }
+diff --git a/source/main/055zzz7b-people.js b/source/main/055zzz7b-people.js
+index a59991f..3d6f58d 100644
+--- a/source/main/055zzz7b-people.js
++++ b/source/main/055zzz7b-people.js
+@@ -60,7 +60,7 @@ const PEOPLE16 = (() => {
+      way, never someone nearer than the newcomer, and never her family while they sit at supper. */
+   const room = () => low() ? 7 : 14, reach = () => low() ? 26 : 46; let looked = 0, eyeX = 1e9, eyeZ = 0, want = null, wantD = 0, busy = 0, kept = 0, table = false;
+   const wear = n => { if (typeof STRAND16 !== 'undefined' && STRAND16.on()) STRAND16.set(n); };
+-  function space(d) { let n = 0, out = null; for (const e of api.sets.values()) if (e.state > 0) { n++; if (e.state === 1 && !e.keep && (!out || e.d > out.d)) out = e; } if (n < room()) return true; if (!out || out.d < d + 5) return false; free(out); return n <= room(); }
++  function space(d) { let n = 0, out = null; for (const e of api.sets.values()) if (e.state > 0) { n++; if (e.state === 1 && !e.keep && !e.own && (!out || e.d > out.d)) out = e; } if (n < room()) return true; if (!out || out.d < d + 5) return false; free(out); return n <= room(); }
+   function weigh(dn, x, z, dead) {
+     const d = dn ? Math.hypot(x - camEx, z - camEz) : 1e9; if (d > reach()) return; const f = PEOPLEHAIR16.fileOf(dn); if (!f || !OWN.has(f)) return; const e = api.sets.get(f);
+     if (e && e.state) { if (d < e.d) e.d = d; if (e.state === 1) e.used = performance.now(); } else if (!dead && d < wantD) { want = f; wantD = d; }
+@@ -144,6 +144,7 @@ const PEOPLE16 = (() => {
+       enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aA, a.aB, a.aC, a.aK, a.aS); gl.bindBuffer(gl.ARRAY_BUFFER, e.vb);
+       gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(a.aN, 4, gl.BYTE, true, 48, 12); gl.vertexAttribPointer(a.aUV, 2, gl.UNSIGNED_SHORT, true, 48, 16); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, 48, 20); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, 48, 24);
+       gl.vertexAttribPointer(a.aA, 4, gl.BYTE, true, 48, 28); gl.vertexAttribPointer(a.aB, 4, gl.BYTE, true, 48, 32); gl.vertexAttribPointer(a.aC, 4, gl.BYTE, true, 48, 36); gl.vertexAttribPointer(a.aK, 4, gl.UNSIGNED_BYTE, true, 48, 40); gl.vertexAttribPointer(a.aS, 4, gl.BYTE, true, 48, 44);
++      if (e.pb) MADEDRAW16.bind(a, e);   /* someone made in the creator (055zzz7g): places and normals of their own over what everybody shares */
+       const head = far ? J.farHead : J.head, all = far ? J.far : J.n; gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, far ? e.fb : e.ib); gl.uniform1f(u.uRough, .5);
+       gl.uniform1f(u.uKind, 0); gl.bindTexture(gl.TEXTURE_2D, e.tex[0]); gl.drawElements(gl.TRIANGLES, head, gl.UNSIGNED_SHORT, 0);
+       gl.uniform1f(u.uKind, 1); gl.bindTexture(gl.TEXTURE_2D, e.tex[2]); gl.drawElements(gl.TRIANGLES, all - head, gl.UNSIGNED_SHORT, head * 2);
+diff --git a/source/main/055zzz7d-dress.js b/source/main/055zzz7d-dress.js
+index f465955..cea3ae7 100644
+--- a/source/main/055zzz7d-dress.js
++++ b/source/main/055zzz7d-dress.js
+@@ -745,6 +745,7 @@ const GARB16 = (() => {
+     skins.set(key, e = { key, dn, look, model, state: 0, used: clock, d: dist, vb: null, ib: null, lod: null, body: null, O: null }); return e;
+   }
+   function start(e) {
++    if (e.model && e.model.startsWith('made:')) { e.body = MADEDRAW16.bodyOf(e.model); if (!e.body) { skins.delete(e.key); return; } e.spot = e.body.spot; e.state = 2; return; }   /* made in the creator (055zzz7g) */
+     if (e.model) { e.state = 3; const J = PEOPLE16.sets.get(e.model)?.J; if (!J) { e.state = 0; return; } fetch('characters/people/' + e.model + '.bin').then(r => { if (!r.ok) throw Error('bin ' + r.status); return r.arrayBuffer(); }).then(ab => { e.body = modelBody(J, ab); e.spot = e.body.spot; e.state = 2; }).catch(x => { e.state = -1; api.err = String(x && x.message || x); }); return; }
+     const c = caught.get(e.key); if (!c) { skins.delete(e.key); return; } c.t = clock; e.body = bodyOf(c); e.state = 2;
+   }
+@@ -784,7 +785,7 @@ const GARB16 = (() => {
+     HH.on('drawHumanMesh:before', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
+       const u = HU.prog && HU.prog.u; if (!u || !u.uGarb16) return; let hide = 0;
+       try { if (dn && api.usable() && !(opts && (opts.eyes16 || opts.armsOnly63 || opts.legsOnly1411 || opts.pale || opts.corpse63 && HU.prog._rot16))) { const look = lookOf(dn, age), m = taken; if (look) {
+-        const d = Math.hypot(x - camEx, z - camEz), f = m ? m.name : null, own_ = !m && (() => { const q = PEOPLEHAIR16.fileOf(dn); return !!q && PEOPLE16.own.has(q); })(), e = own_ ? null : ask(m ? 'model:' + f : keyOf(dn, age), dn, look, f, d);
++        const d = Math.hypot(x - camEx, z - camEz), f = m ? m.name : null, own_ = !m && (() => { const q = PEOPLEHAIR16.fileOf(dn); return !!q && PEOPLE16.own.has(q); })(), e = own_ ? null : (q => !m || !m.pb ? q : q && q.state === 1 ? m.garb = q : m.garb && m.garb.vb ? m.garb : q)(ask(m ? 'model:' + f + (m.cut || '') : keyOf(dn, age), dn, look, f, d));
+         if (e && e.state === 1 && d < reach() * 1.15) { mine = e; own.set(dn, e); hide = m ? 2 : 1; if (m) under(e); if (look.age < 18) kids = dn; } } } } catch (q) { mine = null; hide = 0; api.err = 'before ' + String(q && q.stack || q).slice(0, 300); }
+       gl.useProgram(HU.prog.p); gl.uniform1f(u.uGarb16, hide);
+     }, { id: 'drawHumanMesh@garb16', owner: 'claudeB', order: 900001 });

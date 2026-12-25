@@ -54,6 +54,14 @@ class Body:
         hR, nR, BA = load(t, 'hR'), load(t, 'nR'), load(t, 'BA'); VL = t['V']; fill = np.nan_to_num(V); U0, U = hR @ VL, hR @ fill; hI = t['hI']; K = turns(U0, U, hI); y, ax = U0[:, 1], np.abs(U0[:, 0])
         # what was done by hand to Lisuna's head goes over with it, but for the smoothing of her brow and temples, which was hers alone
         fair = np.maximum(smoothstep(1.532, 1.552, y), smoothstep(.052, .062, ax) * smoothstep(1.492, 1.512, y) * smoothstep(-.075, -.045, U0[:, 2])); c = (t['hP'] - U0) * ((1 - fair) * smoothstep(.0, .035, lev(U0, YH)))[:, None]; P = U + np.einsum('nij,nj->ni', K, c); s.K = K; F = np.einsum('nij,nkj->nki', K, t['hF'].reshape(-1, 6, 3)); part = np.round(t['hpart'])
+        own = getattr(faces.CAST.get(who), 'SMILE', None)
+        if own:   # nobody smiles like anybody else: their own mix of the base's small movements in place of the shared one (cast/<name>.py)
+            D = np.zeros((len(b.V), 3))
+            for n, w in [(q + e, v) for q, v in own.items() for e in ('Left', 'Right')] + [(q + e, -v) for q, v in (('mouthSmile', 1.), ('cheekSquint', .5)) for e in ('Left', 'Right')]:
+                try: i, d = expression(n)
+                except FileNotFoundError: i, d = expression(n[:-4] if n.endswith('Left') else n[:-5]); w = w / 2
+                D[i] += d * w * s.size
+            F[:, 2] += (hR @ D) * (part == 0)[:, None]
         # the eyes
         s.eyes = []
         for g in ('helper-l-eye', 'helper-r-eye'): q = np.unique(b.quads(g)[0]); q = q[~np.isnan(V[q, 0])]; m = V[q].mean(0); s.eyes.append(np.r_[m, np.linalg.norm(V[q] - m, axis=1).mean()])
@@ -64,7 +72,7 @@ class Body:
         s.P = np.concatenate([P, bP]); s.I = np.concatenate([hI, bI]); s.part = np.r_[part, np.ones(len(bP))]; s.UV = np.concatenate([t['hUV'], t['buv']]); s.F = np.concatenate([F, np.zeros((len(bP), 6, 3))])
         bW = np.concatenate([BA @ t['bW'], np.pad(t['nW'], ((0, 0), (0, 30)))])[t['pi']]; s.W = np.concatenate([np.pad(t['hW'], ((0, 0), (0, 30))), bW])
         # the seam between neck and body: both sides share place and weights
-        f, inv = weld(s.P, 2e-5); s.P = s.P[f][inv]; s.W = s.W[f][inv]; s.neck_blend(); s.collar(); s.soften(); s.unfold() if getattr(faces.CAST.get(who), 'UNFOLD', False) else None; s.wrists(); s.N = smooth_normals(s.P, s.I)
+        f, inv = weld(s.P, 2e-5); s.P = s.P[f][inv]; s.W = s.W[f][inv]; s.neck_blend(); s.collar(); s.soften(); own = getattr(faces.CAST.get(who), 'shape', None); s.P = own(s.P, s.W, O * G) if own else s.P; s.unfold(getattr(faces.CAST[who], 'UNFOLD') == 'soft') if getattr(faces.CAST.get(who), 'UNFOLD', False) else None; s.wrists(); s.N = smooth_normals(s.P, s.I)
         s.extras()
 
     def skull(s):
@@ -114,7 +122,7 @@ class Body:
         w = (1 - smoothstep(.040, .090, d)) * smoothstep(.016, .042, np.abs(P[:, 0])) * (1 - smoothstep(.125, .150, np.abs(P[:, 0]))); Q = m.run(P, w, 60, .6); n = smooth_normals(P, T); up = np.clip(((Q - P) * n).sum(1), 0, .014); up = m.run(up[:, None], np.ones(len(f)), 4, .5)[:, 0]; P = P + n * up[:, None]; print('neck to shoulder filled by at most', (up.max() * 1000).round(1), 'mm')
         s.P = P[inv]
 
-    def unfold(s):
+    def unfold(s, soft=False):
         """under the jaw a few small triangles of the two meshes lie folded over each other (a dark slit in the side of the throat): the skin round
         each fold is drawn even between what lies about it, which lays it flat. Only the neck; nothing else moves"""
         f, inv = weld(s.P); T = inv[s.I]; T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2])]; t = s.t; q = np.zeros(len(s.P)); q[:s.nh] = (1 - smoothstep(.004, .030, lev(t['hP'], YH))) * (np.round(t['hpart']) == 0); q[s.nh:][t['pi'] >= t['nb']] = 1.
@@ -124,6 +132,11 @@ class Body:
             E = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); o = np.tile(np.arange(len(T)), 3); E.sort(1); k = np.lexsort(E.T); same = (E[k[1:]] == E[k[:-1]]).all(1); a, b = o[k[1:]][same], o[k[:-1]][same]; bad = (n[a] * n[b]).sum(1) < .75; v = np.unique(np.concatenate([T[a[bad]], T[b[bad]]])) if bad.any() else np.zeros(0, int); v = v[neck[v]]
             if not len(v): break
             hit[v] = 1; d = np.sqrt(((P[:, None] - P[hit][None]) ** 2).sum(-1)).min(1); P = m.run(P, (1 - smoothstep(.003, .011, d)) * neck, 300, .8)
+        if soft:   # where jaw and throat meet, the skin of an old neck hangs in one soft line and not in a row of small steps: the hollow there is eased out
+            from scipy.spatial import cKDTree
+            for near, far in ((.004, .016), (.005, .022), (.004, .026)):
+                n = smooth_normals(P, T); h = ((m.run(P, neck * 1., 40, .7) - P) * n).sum(1); hollow = neck & (h > .0005) & (P[:, 1] > np.percentile(P[neck, 1], 40))
+                if hollow.any(): d = cKDTree(P[hollow]).query(P)[0]; P = m.run(P, (1 - smoothstep(near, far, d)) * neck, 70, .8)
         print('folds laid flat at', int(hit.sum()), 'points'); s.P = P[inv]
 
     def extras(s):

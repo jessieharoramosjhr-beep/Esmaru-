@@ -1,0 +1,7 @@
+Supper opens on a finished place, not on raw blocks
+
+The first pictures of supper showed raw blocks in the house walls and a crate where Ralena sits, because the ground near the
+camera was still being built. The scene now stays dark until nothing within 44 metres is waiting. The test checks it.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AveVrBMvxX9LztZpe4WTgd

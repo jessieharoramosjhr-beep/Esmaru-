@@ -4,6 +4,19 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+> **Taking over? Start with `docs/HANDOFF-UNFINISHED.md`** (25 Dec): everything that was open when work stopped, and the next step for each.
+
+## Oswin Reed has a model of his own, 25 Dec: BUILT, NOT ON MAIN
+
+- One of the Pale, 47, in Oren's fold and at the treeline. `tools/people/cast/oswin-reed.py`, hair `tools/hair/styles/drowned.py`, files `game/characters/people|hair/oswin-reed.*`. How he looks and why:
+  `docs/research/PEOPLE-LOOK.md`. The same light also takes the orange thread out of wrinkles in brown skin (`docs/LEADS-LOOK.md`).
+- `055zzz7b`: `LATER` holds whoever is met after supper and has a model (`OWN` decides), so he is there before the fold opens. **Adding Aulinai is one word in each `OWN`** (`6zb`, `7b`), once her face is finished.
+- `tools/people/person.py` takes two optional functions from a person's own file: `shape()` (the head) and `body()` (thin, bony, bent). `tools/people/dump.cjs` can now also dump the crew, the sisters and Mateo.
+- Whoever has a model of their own has a real neck: `poseBones:pose@people16-neck` in `055zzz7b` stops a tilt at 40 degrees and a turn at 77 (the old hollow tilt of 75 stretched his throat). On the rope he moves
+  as in Jessie's filmed "watch and tilt" (`055zzzc`, `act: watch16`), with no jerks.
+- **Open fault:** a stiff sheet sticks out behind his hips at the treeline. What was ruled out and the next step: `docs/HANDOFF-UNFINISHED.md`, part 1.
+- **Known:** his loincloth is still the old one: it stands off the hips, and his thighs come through it when he sits. Small grey gaps at the parting. No real phone tried.
+
 ## Castilian men and the children of the Pale, 25 Dec: STORY NOTE, NOT BUILT
 
 - Jessie, 25 Dec: the Castilian men are more likely to have Pale children, because they are obsessed with women who look like the island's women but white. Written down in `docs/PALE-CHILDREN.md`

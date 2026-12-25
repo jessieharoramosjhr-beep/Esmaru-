@@ -1,0 +1,16 @@
+Lisuna's arms bend and turn like arms, and the climb shows them
+
+The elbow hinge sat 4.5 cm in front of the arm's middle and the skin shared
+between elbow and wrist lost its thickness on a turn. The hinge is in the arm
+now (lead.json, tools/leads/export.py) and shared skin keeps its distance from
+the bone (055zzz7a). Climbing: a new hand shape that spreads over the stone,
+wrists back, the turn shared with the shoulder, the camera set so both arms
+are seen (055v, 055zzzzw, 055zzzzz4).
+
+Tested: landing-ways climb, landing-crawl, hands and lisuna-body, no page
+errors; pictures looked at. One earlier climb run ended with a guard's bolt at
+the top; the rerun passed.
+Handoff, hands, landing and look docs and three briefs updated.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AveVrBMvxX9LztZpe4WTgd

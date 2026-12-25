@@ -1,0 +1,71 @@
+{
+ "label": "E S M A R U   /   25 DECEMBER 2026   •   OSWIN REED",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page adds to the pages of 25 December that follow it.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Oswin Reed, one of the Pale",
+   "sections": [
+    [
+     "Who he is",
+     "Dara's brother, 47. He was thrown in the water, and he came back Pale. Oren keeps him in the fold and feeds him.",
+     "qa/people-look/oswin.jpg"
+    ],
+    [
+     "How he looks",
+     "Chalk skin with grey-violet round the eyes, dry mauve lips, hollow cheeks and temples. Pale grey eyes that follow a light. He has Dara's long face and bumped nose, so the two of them read as brother and sister. Ribs, spine and collarbones show; thin arms; earth on his shins and forearms."
+    ],
+    [
+     "His hair",
+     "Dark, wet once and never combed since: flat on the skull, hanging in strings to the jaw, a few stuck to the brow."
+    ],
+    [
+     "Light on the Pale",
+     "Living brown skin glows a little red where a shadow begins. Theirs does not: no blood shows through. Grey by the moon, never blue-white."
+    ],
+    [
+     "How he moves",
+     "On the rope he moves as in Jessie's filmed watch and tilt, on his own walking legs. A tilted head stops where a neck does, about 40 degrees; the old 75 stretched his throat."
+    ],
+    [
+     "Still short of the mark",
+     "His loincloth is the old one and stands off his hips. Small grey gaps at the parting."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Oswin's model, light on the Pale",
+   "sections": [
+    [
+     "What was built",
+     "tools/people/cast/oswin-reed.py (face, thin body), tools/hair/styles/drowned.py, game/characters/people and hair. tools/people/person.py takes an optional shape() for the head and body() for the build from a person's own file."
+    ],
+    [
+     "Light",
+     "uPale16 in 055zzz7b switches the skin light for whoever is painted chalk; 0 for everyone else. In 055zzz7a the light that comes back out of skin now falls with how dark it is, so wrinkles in old brown skin have no orange thread."
+    ],
+    [
+     "Necks",
+     "poseBones:pose@people16-neck (055zzz7b) stops the head of anyone with a model of their own at 40 degrees of tilt and 77 of turn. Sources: docs/research/PEOPLE-LOOK.md, Necks. The walk to the trees (055zzzc) uses the filmed clip through pale.act watch16."
+    ],
+    [
+     "Loading",
+     "LATER in 055zzz7b holds who is met after supper. He is loaded before the fold opens."
+    ],
+    [
+     "Not measured",
+     "A real phone."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Oswin Reed, 25 December",
+   "images": [
+    [
+     "qa/people-look/oswin.jpg",
+     "Oswin in the fold and at the treeline."
+    ]
+   ]
+  }
+ }
+}

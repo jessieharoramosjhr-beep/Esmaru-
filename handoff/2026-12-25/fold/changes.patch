@@ -1,0 +1,39 @@
+diff --git a/docs/LISUNA-DAYS.md b/docs/LISUNA-DAYS.md
+index 3c144c2..969d710 100644
+--- a/docs/LISUNA-DAYS.md
++++ b/docs/LISUNA-DAYS.md
+@@ -58,14 +58,19 @@ From docs/LISUNA-HANDOFF.md ("Story constraints from Jessie"):
+   upper courses rise while the back is filled with rubble (Gremi de Margers). These come from search excerpts on 18 Dec
+   2026; the article pages were blocked by the network allowlist and were not read in full.
+ - **[G]** The game's fold is a small round dry-stone wall (about a metre high, radius 2.3 m), its gap facing the houses,
+-  with a tethering post. Since 18 Dec it is built as a coursed wall, not blobs (`stoneRing16`): two faces of flat basalt
+-  in four courses that get lower and thinner as they rise; joints broken from course to course, with wedges in some
+-  joints; an occasional red scoria stone; a cope of through-stones across the top; and long through-stones at the ends
+-  of the gap. It is one baked mesh (about 3,800 triangles); top 1.02 m, gap 1.6 m. The fold is chosen from the terrain: dry, uphill of the Reed House, near trees, away from doors (10 m),
++  with a tethering post. Since 25 Dec (`055zzzzzw-fold-stone.js`) it is laid the way the houses' walls are: two faces of
++  broken basalt, each stone set on the lowest open place of the course below, the biggest at the bottom, small ones where
++  they fit, rubble between the faces, some long stones across the top, and long stones laid through the wall at the gap.
++  One stone in twenty is red scoria. The stone's own surface is the baked basalt the houses use.
++  It is one baked mesh (about 22,800 triangles); top about 1.05 m, gap 1.6 m. The fold is chosen from the terrain: dry, uphill of the Reed House, near trees, away from doors (10 m),
+   house centres (12 m) and the spring, level to a block out to 3.6 m (so no built wall or terrace hides it), clear of
+   shrubs, and reachable by the pathfinder, so a reload finds the same place. The treeline for day three is a standing
+   tree well away from doors; the group stops 3 m short of it on ground level enough for four people.
+-- **Gap:** no source found for the size of a single household's goat pen, or for tethering posts.
++- **[G]** Oswin's seat is two broken boulders at the height it always had. The post is a stripped branch, worn where the
++  rope went round, with three turns of bark fibre left on it. The bowl is low and thick, pressed by hand, smoked on one
++  side, plain (no island people's design is copied); what is in it is dark and wet. The bandage on Oren's bitten wrist is
++  a strip of soft hide wound three times, with blood come through on the bitten side.
++- **Gap:** no source found for the size of a single household's goat pen, or for tethering posts. No source found for how a bitten wrist was bound.
+ 
+ ## 4. The days, as played [G]
+ 
+diff --git a/source/main/INDEX.md b/source/main/INDEX.md
+index ebbb50d..39dc59e 100644
+--- a/source/main/INDEX.md
++++ b/source/main/INDEX.md
+@@ -274,4 +274,5 @@ The files are pieces of one big script, not standalone modules: a function defin
+ | `055zzzzzt-the-moment.js` | 311 | The moment she fails (MOMENT16, `HH.moment16`; docs/THE-MOMENT.md; Jessie 24 Dec: "a close up of her face and the reaction ... different each time", "cinematic, dramatic, slow motion"): every "Mission failed" page of Lisuna's act opens on her face, one of five kinds told apart by the page's own words (`TELLS`), each put together from lists of beats so it does not repeat. Slow motion, her own light, soft background, her heart and breath; A brings the words, the next A chooses. New voice takes go in `TAKES`. |
+ | `055zzzzzu-only-words.js` | 224 | Only words on the picture (WORDS16, `HH.words16`; Jessie 24 Dec: "But only text not a whole ui box"): no bar, box or border under a scene. Options are plain text in the bottom right corner, "Mission failed" stands in the middle of the screen, what is said sits low on the left. Lisuna's scenes, Mateo's scenes and talks, talks indoors, the choice on the way in, the birthday table, the strips behind spoken lines, the action card and short panels in the world. "Questions…" is a list of the talk; up/down walk through Mateo's answers |
+ | `055zzzzzv-clear-of-the-roots.js` | 36 | Clear of the roots (CLEAR16, `HH.clear16`): a person on their own time who stands inside the drawn foot of a dragon tree steps out of it. The recorded trunk is .44 m, the drawn foot and roots reach over a metre and a half, so Fray Tomás asked "what we came for" from inside the wood |
++| `055zzzzzw-fold-stone.js` | 136 | Oren's goat fold (FOLD16; docs/LISUNA-DAYS.md section 3): the wall laid stone on stone from the houses' own broken basalt (`homes16.block`), two boulders for a seat, a stripped post, a hand-pressed bowl, the hide strip on his wrist. A prop's mesh says what it is made of by the length of its normals, and the props' shader (031) puts real stone, wood or clay on it. |
+ | `056-close-and-service-worker.js` | 4 | closes the script; service worker registration (1.14.12: no reload when a new offline copy takes over). Loads last so every file before it, plant life and recorded effects included, runs inside the one program |

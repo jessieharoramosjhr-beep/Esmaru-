@@ -1,0 +1,10 @@
+Story note: Castilian men and the children of the Pale
+
+Jessie, 25 Dec: the Castilian men are more likely to have Pale children,
+because they are obsessed with women who look like the island's women but
+white. docs/PALE-CHILDREN.md says what it means, the lines not crossed,
+what it touches in the game and what is still open. The Game Bible opens
+with it. Nothing is built yet.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AveVrBMvxX9LztZpe4WTgd

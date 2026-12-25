@@ -1,0 +1,7 @@
+# C, into the picture (MADEDRAW16, 055zzz7g). State, updated as I go
+03:36 taken over after the cut-off. The module (ck/C/src/055zzz7g, 311 lines, written, never run), doors in 055zzz6zb and 055zzz7b (never run). NEXT: one.json/one.bin into wK/game/characters/parts, build, first pictures.
+04:20 no browser place for 50 minutes: ck/C/t/pic.sh <job> draws people with the real modules in node (Mesa software renderer unpacked in ck/C/t/gles/mesa, nothing installed). Jobs in ck/C/t/pj, pictures in ck/C/t/out. Hair roots now follow the three nearest skin points.
+04:05 in node with a dumb chip (ck/C/t/cpu.cjs + cpu1.cjs) the whole module runs without an error; head size corrected (crown to lowest chin). tests/made-draw.cjs written, never run. My lab: ck/C/t/lab.sh (jobs in ck/C/t/jobs, pictures in ck/C/t/out).
+03:50 bake rewritten (all layers: givers fine/bend, zones, freckles, sun marks, moles, scar, lips, years, brow/beard/root), brow hairs, beard as second head of hair, clothes door in 055zzz7d. Waiting for the first browser run (ck/C/t/run.sh s1 -> bench/mk1.jpg).
+01:50 read everything; wrote what C needs from A and B into CONTRACT-CHANGES.md. Next: the proof (one mixed head on one made body, drawn for the player by the game's own shader, nose pulled).
+- 04:52 PROOF HOLDS (node GL): published 055zzz7g + doors 6zb 7b 7d. Next: pictures of marks, ages, light, all styles, pull; then browser: lab, supper, clothes.

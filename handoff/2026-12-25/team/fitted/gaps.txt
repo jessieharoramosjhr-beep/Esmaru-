@@ -1,0 +1,40 @@
+Mira Vale rest pts 2099 touch<2mm 81% of 481 | gap mm 5/25/50/75/95/max 0.5 2.4 12.4 19.7 25.1 30.5 spread 8.7 | deep 0.0% | edge max 4.3 over2 1% 527ms
+Mira Vale rest pts 664 touch<2mm 67% of 158 | gap mm 5/25/50/75/95/max 0.6 4.1 11.5 16.1 21.2 25.5 spread 6.9 | deep 0.0% | edge max 26.0 over2 48% 527ms
+Mira Vale arms pts 2099 touch<2mm 81% of 481 | gap mm 5/25/50/75/95/max 0.5 2.3 12.4 19.7 25.1 30.5 spread 8.8 | deep 0.0% | edge max 5.0 over2 2% 527ms
+Mira Vale arms pts 664 touch<2mm 67% of 158 | gap mm 5/25/50/75/95/max 0.6 4.1 11.5 16.1 21.2 25.5 spread 7.0 | deep 0.0% | edge max 26.0 over2 48% 527ms
+Asha Wren rest pts 2076 touch<2mm 80% of 459 | gap mm 5/25/50/75/95/max 0.5 3.1 11.2 18.8 25.0 28.6 spread 8.3 | deep 0.0% | edge max 1.8 over2 0% 443ms
+Asha Wren arms pts 2076 touch<2mm 80% of 459 | gap mm 5/25/50/75/95/max 0.4 3.1 11.2 18.8 25.0 28.6 spread 8.3 | deep 0.0% | edge max 2.1 over2 0% 443ms
+Willa Reed rest pts 1652 touch<2mm 87% of 876 | gap mm 5/25/50/75/95/max 0.4 0.8 1.7 4.1 11.6 21.7 spread 3.7 | deep 0.0% | edge max 3.3 over2 1% 302ms
+Willa Reed rest pts 505 touch<2mm 78% of 206 | gap mm 5/25/50/75/95/max 0.5 0.9 3.3 8.4 14.8 22.1 spread 5.2 | deep 0.0% | edge max 24.2 over2 25% 302ms
+Willa Reed arms pts 1652 touch<2mm 87% of 876 | gap mm 5/25/50/75/95/max 0.4 0.8 1.7 4.1 11.6 21.7 spread 3.7 | deep 0.0% | edge max 7.4 over2 2% 302ms
+Willa Reed arms pts 505 touch<2mm 78% of 206 | gap mm 5/25/50/75/95/max 0.5 0.9 3.3 8.4 14.8 22.1 spread 5.2 | deep 0.0% | edge max 24.2 over2 26% 302ms
+Toma Fen rest pts 1058 touch<2mm 83% of 420 | gap mm 5/25/50/75/95/max 0.4 0.8 1.9 6.3 13.9 18.8 spread 4.3 | deep 0.0% | edge max 2.0 over2 0% 278ms
+Toma Fen arms pts 1058 touch<2mm 83% of 420 | gap mm 5/25/50/75/95/max 0.3 0.8 1.9 6.3 13.9 18.8 spread 4.4 | deep 0.0% | edge max 2.0 over2 0% 278ms
+Aulinai rest pts 2356 touch<2mm 77% of 595 | gap mm 5/25/50/75/95/max 0.5 2.0 9.2 16.2 22.0 25.3 spread 7.4 | deep 0.0% | edge max 2.8 over2 1% 288ms
+Aulinai arms pts 2356 touch<2mm 77% of 595 | gap mm 5/25/50/75/95/max 0.5 2.0 9.2 16.2 22.0 25.3 spread 7.4 | deep 0.0% | edge max 5.3 over2 2% 288ms
+Dara Wren rest pts 885 touch<2mm 92% of 558 | gap mm 5/25/50/75/95/max 0.4 0.7 1.2 3.3 8.3 12.7 spread 2.6 | deep 0.0% | edge max 1.3 over2 0% 295ms
+Dara Wren arms pts 885 touch<2mm 92% of 558 | gap mm 5/25/50/75/95/max 0.4 0.7 1.2 3.3 8.3 12.7 spread 2.6 | deep 0.0% | edge max 2.2 over2 1% 295ms
+Soren Moss rest pts 1817 touch<2mm 91% of 1233 | gap mm 5/25/50/75/95/max 0.4 0.7 1.1 5.6 11.4 18.4 spread 3.8 | deep 0.0% | edge max 1.5 over2 0% 164ms
+Soren Moss rest pts 562 touch<2mm 78% of 405 | gap mm 5/25/50/75/95/max 0.5 0.8 1.3 6.1 11.9 18.4 spread 4.1 | deep 0.0% | edge max 12.5 over2 24% 164ms
+Soren Moss arms pts 1817 touch<2mm 91% of 1233 | gap mm 5/25/50/75/95/max 0.4 0.7 1.1 5.6 11.4 18.4 spread 3.8 | deep 0.0% | edge max 1.5 over2 0% 164ms
+Soren Moss arms pts 562 touch<2mm 78% of 405 | gap mm 5/25/50/75/95/max 0.5 0.8 1.4 6.1 11.9 18.4 spread 4.1 | deep 0.0% | edge max 12.5 over2 25% 164ms
+Mira Vale rest pts 2099 touch<2mm 81% of 481 | gap mm 5/25/50/75/95/max 0.5 2.4 12.4 19.7 25.1 30.5 spread 8.7 | deep 0.0% | edge max 4.3 over2 1% 593ms
+Mira Vale rest pts 664 touch<2mm 67% of 158 | gap mm 5/25/50/75/95/max 0.6 4.1 11.5 16.1 21.2 25.5 spread 6.9 | deep 0.0% | edge max 26.0 over2 48% 593ms
+Mira Vale lean pts 2099 touch<2mm 81% of 481 | gap mm 5/25/50/75/95/max 0.5 2.4 12.3 19.7 25.0 30.3 spread 8.7 | deep 0.0% | edge max 4.3 over2 1% 593ms
+Mira Vale lean pts 664 touch<2mm 67% of 158 | gap mm 5/25/50/75/95/max 0.6 3.9 11.4 16.0 21.1 25.5 spread 6.9 | deep 0.0% | edge max 26.1 over2 48% 593ms
+Asha Wren rest pts 2076 touch<2mm 80% of 459 | gap mm 5/25/50/75/95/max 0.5 3.1 11.2 18.8 25.0 28.6 spread 8.3 | deep 0.0% | edge max 1.8 over2 0% 478ms
+Asha Wren lean pts 2076 touch<2mm 80% of 459 | gap mm 5/25/50/75/95/max 0.5 3.0 11.1 18.8 24.9 28.7 spread 8.3 | deep 0.0% | edge max 1.8 over2 0% 478ms
+Willa Reed rest pts 1652 touch<2mm 87% of 876 | gap mm 5/25/50/75/95/max 0.4 0.8 1.7 4.1 11.6 21.7 spread 3.7 | deep 0.0% | edge max 3.3 over2 1% 396ms
+Willa Reed rest pts 505 touch<2mm 78% of 206 | gap mm 5/25/50/75/95/max 0.5 0.9 3.3 8.4 14.8 22.1 spread 5.2 | deep 0.0% | edge max 24.2 over2 25% 396ms
+Willa Reed lean pts 1652 touch<2mm 87% of 876 | gap mm 5/25/50/75/95/max 0.4 0.8 1.7 4.0 11.5 21.8 spread 3.7 | deep 0.0% | edge max 3.3 over2 1% 396ms
+Willa Reed lean pts 505 touch<2mm 78% of 206 | gap mm 5/25/50/75/95/max 0.5 0.9 3.3 8.4 14.7 22.0 spread 5.2 | deep 0.0% | edge max 24.8 over2 25% 396ms
+Toma Fen rest pts 1058 touch<2mm 83% of 420 | gap mm 5/25/50/75/95/max 0.4 0.8 1.9 6.3 13.9 18.8 spread 4.3 | deep 0.0% | edge max 2.0 over2 0% 218ms
+Toma Fen lean pts 1058 touch<2mm 83% of 420 | gap mm 5/25/50/75/95/max 0.4 0.8 1.9 6.3 13.8 18.3 spread 4.3 | deep 0.0% | edge max 2.4 over2 1% 218ms
+Aulinai rest pts 2356 touch<2mm 77% of 595 | gap mm 5/25/50/75/95/max 0.5 2.0 9.2 16.2 22.0 25.3 spread 7.4 | deep 0.0% | edge max 2.8 over2 1% 213ms
+Aulinai lean pts 2356 touch<2mm 77% of 595 | gap mm 5/25/50/75/95/max 0.5 2.0 9.1 16.1 21.9 25.4 spread 7.4 | deep 0.0% | edge max 2.8 over2 1% 213ms
+Dara Wren rest pts 885 touch<2mm 92% of 558 | gap mm 5/25/50/75/95/max 0.4 0.7 1.2 3.3 8.3 12.7 spread 2.6 | deep 0.0% | edge max 1.3 over2 0% 281ms
+Dara Wren lean pts 885 touch<2mm 92% of 558 | gap mm 5/25/50/75/95/max 0.4 0.7 1.2 3.3 8.3 12.7 spread 2.6 | deep 0.0% | edge max 1.3 over2 0% 281ms
+Soren Moss rest pts 1817 touch<2mm 91% of 1233 | gap mm 5/25/50/75/95/max 0.4 0.7 1.1 5.6 11.4 18.4 spread 3.8 | deep 0.0% | edge max 1.5 over2 0% 148ms
+Soren Moss rest pts 562 touch<2mm 78% of 405 | gap mm 5/25/50/75/95/max 0.5 0.8 1.3 6.1 11.9 18.4 spread 4.1 | deep 0.0% | edge max 12.5 over2 24% 148ms
+Soren Moss lean pts 1817 touch<2mm 91% of 1233 | gap mm 5/25/50/75/95/max 0.5 0.7 1.1 5.6 11.4 18.2 spread 3.8 | deep 0.0% | edge max 1.5 over2 0% 148ms
+Soren Moss lean pts 562 touch<2mm 78% of 405 | gap mm 5/25/50/75/95/max 0.5 0.8 1.3 6.0 11.8 18.2 spread 4.0 | deep 0.0% | edge max 12.3 over2 24% 148ms

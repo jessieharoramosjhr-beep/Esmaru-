@@ -1,0 +1,55 @@
+{
+ "label": "E S M A R U   /   25 DECEMBER 2026   •   THE FOLD",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page adds to the pages of 25 December that follow it.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Oren's fold, in real stone",
+   "sections": [
+    [
+     "Why",
+     "With Oswin and Oren drawn as real people, the fold round them read as toys: smooth coloured blocks, a striped cuff for a bandage, a bright red bowl.",
+     "qa/fold/fold.jpg"
+    ],
+    [
+     "The wall",
+     "Two faces of broken basalt with rubble between them, laid without mortar the way the houses' walls are. The biggest stones at the bottom, small ones where they fit, one in twenty red scoria."
+    ],
+    [
+     "The seat and the post",
+     "Two broken boulders. A stripped branch, grey, worn where the rope went round."
+    ],
+    [
+     "The bowl and the bandage",
+     "A low bowl pressed by hand and smoked on one side; what is in it is dark and wet. A strip of soft hide wound three times round the bitten wrist, blood come through. No island people's design is copied."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Real surfaces on the story's props",
+   "sections": [
+    [
+     "What was built",
+     "055zzzzzw-fold-stone.js (FOLD16) replaces four meshes of 055zzzc: stoneRing16, post16, bowl16, band16. Same size and place, so the staging and the lens rules hold."
+    ],
+    [
+     "How a prop says what it is",
+     "By the length of its normals: 1 plain, 3 stone, 5 wood, 7 clay or hide. The props' shader (031) reads it and puts the baked surface on. With the real light off nothing changes."
+    ],
+    [
+     "Cost",
+     "The wall is about 22,800 triangles, built once, one draw. Not measured on a real phone."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Oren's fold, 25 December",
+   "images": [
+    [
+     "qa/fold/fold.jpg",
+     "The fold at first light: the wall, the seat, the bowl and the bandage."
+    ]
+   ]
+  }
+ }
+}

@@ -76,6 +76,18 @@ colour. That breaks Jessie's rule ("Make sure none of these people look white").
 - [G] So a blue lamp in a scene, and the moon is one, counts half on skin and hair and keeps its own blue; it used to be turned nearly
   white first, as firelight is on purpose. Fire, lamps and day are as before. `lsLight` in `source/main/055zzz7a-lead-skin.js`.
 
+## Necks
+
+- **[S]** A neck bends to one side by about 20 to 45 degrees, and turns by 80 to 90
+  ([Bone and Spine](https://boneandspine.com/range-motion-cervical-spine/),
+  [OrthoFixar](https://orthofixar.com/?p=10063)). The lower neck alone gives about 40 degrees to each side
+  ([Michigan State University](https://hal.bim.msu.edu/CMEonLine/New_Cervical/Biomechanics/Lower/LateralFlexion/start.html)).
+- **[G]** Whoever has a model of their own stops at 40 degrees of tilt and 77 of turn, the Pale included, and the chest leans a
+  little with it. The old hollow tilt was 75 degrees, which stretched Oswin's throat.
+- **[G]** Led on the rope, Oswin moves the way Jessie's filmed "watch and tilt" does, on his own walking legs.
+- **Gap:** no source read for how the bend is shared between the skull's joint and the neck below it, or for the Pale's age group.
+  The figures above come from the pages' search summaries; the pages could not be opened from here.
+
 ## Hair and beards
 
 Read as search summaries only (the university's own pages could not be opened from here):
@@ -106,6 +118,7 @@ The look lines are Jessie's (`game/story/cast.json`); the pictures are the sheet
 | Willa Reed, 74 | "Small, straight-backed, white hair in a long braid pinned with the shawl pin, deep lines at the eyes"; "a quiet, stubborn face that has buried people" | A small square face with a low forehead, large eyes set far apart that fall at the outer corner, deep forked lines from seventy years of sun and smoke, a broad short nose, a narrow mouth. White hair in one long braid wound at the nape and held there with her bone shawl pin |
 | Soren Moss, 86, a veesatan (they) | "Tall even stooped, long white hair, deeply lined face, a bell rope over one shoulder"; the sheet's full beard | A long head gone narrow with age: hollow temples and cheeks under high bones, grey eyes set close and deep, a long thin nose whose tip has come down, long ears, the deepest lines of anyone. Long white hair left loose, a thin plait in it, and a full white beard |
 | Toma Fen, 32 | "Broad hands, clay under the nails, a clay cuff on the left wrist, short curly hair; slightly cool undertone, never flushes" | A gentle, broad face: a round head, full cheeks, a long soft nose with a round tip, small eyes that fall at the outer corner with the shadow of short nights under them. Clay where the back of his wrist went across his brow. Short tight curls and stubble |
+| Oswin Reed, 47, one of the Pale | Dara's brother, taken and come back Pale; Oren keeps him in the fold and feeds him. The Pale Ones keep Jessie's chalk design; thin, bare, in rags | Chalk skin with grey-violet sockets, dry mauve lips, hollow cheeks and temples; Dara's long face and bumped nose. Ribs, spine and collarbones show, thin arms, earth on shins and forearms. Wet dark hair in strings to the jaw, a few stuck to the brow; sparse stubble; pale grey eyes that follow a light |
 
 ## Gaps
 

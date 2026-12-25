@@ -1,0 +1,12 @@
+Soren Moss has a model of their own
+
+Soren, 86, a veesatan: a long head gone narrow with age, grey eyes set deep, a
+long thin nose, the deepest lines of anyone, brown skin; white hair left loose
+with a thin plait in it (style loose-long) and the full white beard of Jessie's
+sheet.
+
+Tested: people-look lab, seven people. Handoff, hair page, Reference Art Brief
+and Development Notes updated.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AveVrBMvxX9LztZpe4WTgd

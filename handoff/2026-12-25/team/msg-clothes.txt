@@ -1,0 +1,19 @@
+The Keilan's clothes are real hide and rush, cut to each body
+
+Jessie: "it looks like it's floating closely around their bodies instead of
+interacting with the skin the way real fabric would".
+
+CLOTH16 (055zzz7c) is the one material: goatskin with its hair on, rush stems,
+plaits, fleece, cord. GARB16 (055zzz7d) measures each body and cuts tops, sash,
+beads, cuffs and sandals to it, so they rest on the skin, crease and stay put.
+Every garment, colour and pattern is as docs/CLOTHING.md had it. Anyone under
+eighteen is covered from shoulder to knee, also kneeling.
+
+Tested on the virtual controller: keilan-clothes (new), people-look,
+keilan-look, story, eagle-eye, dragon-tree, smooth-frame, wounds, all pass;
+pictures looked at. Not measured on a real phone. Blood shows on the clothes,
+not yet on the bare skin of the people with new models.
+Clothing doc, handoff, index and four briefs updated.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AveVrBMvxX9LztZpe4WTgd

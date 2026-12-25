@@ -1,0 +1,16 @@
+Aulinai is pale, and the brown Aulinai is kept for flashbacks
+
+Jessie, 24 Dec 2026: "make sure aulinai has pale skin". She came back one of
+the Pale (docs/LISUNA.md); an earlier change had made her ashen brown. Her skin
+is now turnedDNA's mix, a quarter her own brown and the rest chalk, in all three
+places it is set (052, 055zzza, 055zzzb). Seen in the first night: at the edge
+of the firelight and in the ravine beside Lisuna.
+
+"Keep the brown model too just in case we do flashbacks": her brown face, hair
+and recipe are stored as aulinai-before. Her new pale model follows.
+
+Handoff, Reference Art Brief, Game Bible and Development Notes updated; the two
+paragraphs that called her brown are corrected in place.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AveVrBMvxX9LztZpe4WTgd

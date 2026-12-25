@@ -68,9 +68,11 @@ vec3 lsSkin(vec3 al,vec3 n,vec3 ng,vec3 v,float ro,float oc,float cv,float th,fl
  // A lantern or a fire gives brown skin its warmth already, and the night's extra colour on top of it came out orange (24 Dec, the close-ups in 055zzzzzt). So the more of the light on her is a warm lamp, the less of it: judged for the whole face, not point by point [G].
  {const vec3 lu=vec3(.3,.59,.11);float w=dot(lsE,lu)*smoothstep(.95,1.2,lsE.r/max(lsE.b,1e-4)),o=.5*dot(lsF+lsG,lu)+.5*dot(lsC,lu)*lsS;lsBr*=1.-smoothstep(.12,.42,w/(w+o+1e-4));}
  vec3 am=lsHem(mix(mix(n.y,ng.y,.5),lsBy,lsBy>-2.?.6:0.))+lsP;am*=am*mix(.45,1.,hs);vec3 hm=lsHem(ng.y),su=(2.*hm+lsC)*lsC;
- vec3 w=(vec3(.46,.17,.08)*cv+vec3(.06,.025,.012))*clamp(al.r*2.5,.35,1.),nl=vec3(dot(normalize(mix(n,ng,.85)),lsD),dot(normalize(mix(n,ng,.45)),lsD),dot(n,lsD)),d=clamp((nl+w)/(1.+w),0.,1.);
- float s=lsS*hs;vec3 sh=vec3(pow(s,.62),pow(s,.88),s),l=al*(am*lsAO(oc,al)+su*d*sh);
- if(lsU>0.){vec3 f=vec3(dot(normalize(mix(n,ng,.85)),lsQ),dot(normalize(mix(n,ng,.45)),lsQ),dot(n,lsQ));float u=lsU*hs;l+=al*(2.*hm+lsE)*lsE*clamp((f+w+.05)/(1.05+w),0.,1.)*vec3(pow(u,.7),pow(u,.9),u);}
+ // light that comes back up out of brown skin has crossed its pigment twice: less of it, and nearly none past a wrinkle. As much as in light skin drew every fold in orange thread (Lina, 25 Dec) [G]
+ float mk=smoothstep(.15,.38,al.r),kr=mix(.38,.85,mk),kg=mix(.20,.45,mk),er=mix(.88,.62,mk),eg=mix(.96,.88,mk);
+ vec3 w=(vec3(.46,.17,.08)*cv+vec3(.06,.025,.012))*mix(vec3(.26,.34,.40),vec3(1.),mk),nl=vec3(dot(normalize(mix(n,ng,kr)),lsD),dot(normalize(mix(n,ng,kg)),lsD),dot(n,lsD)),d=clamp((nl+w)/(1.+w),0.,1.);
+ float s=lsS*hs;vec3 sh=vec3(pow(s,er),pow(s,eg),s),l=al*(am*lsAO(oc,al)+su*d*sh);
+ if(lsU>0.){vec3 f=vec3(dot(normalize(mix(n,ng,kr)),lsQ),dot(normalize(mix(n,ng,kg)),lsQ),dot(n,lsQ));float u=lsU*hs;l+=al*(2.*hm+lsE)*lsE*clamp((f+w+.05)/(1.05+w),0.,1.)*vec3(pow(u,er+.06),pow(u,eg),u);}
  if(th>.02){float b=clamp((.35-dot(ng,lsD))/1.35,0.,1.),f=clamp(dot(v,-lsD),0.,1.);l+=su*vec3(.62,.115,.035)*(th*b*(.22+.78*f*f)*lsT*hs);}
  float nv=1.-max(dot(ng,v),0.);l+=al*(am*.5+su*(lsS*hs*.30*clamp(dot(ng,lsD)+.45,0.,1.)))*(nv*nv*nv*.55*oc);   // the down on her skin catches light at the rim
  // Brown skin stays brown in strong light (Jessie: "none of these people look white"). An eye, or a camera, closes down for a sunlit face; so past the light a lit cheek has on Jessie's own sheet, more light adds much less. First for the whole face alike, so its shape keeps its shade, then for the brightest places.

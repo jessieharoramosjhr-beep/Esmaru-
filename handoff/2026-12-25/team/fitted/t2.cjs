@@ -1,0 +1,21 @@
+const { D16, body, png, scene, draw, S } = require('./off.cjs'); const slug = process.argv[2] || 'mira-vale', _ = D16._, fs = require('fs');
+const TAU = Math.PI * 2, run = (g, nm) => { let r; const t0 = performance.now(); let worst = 0, n = 0; for (;;) { const t = performance.now(); _.slice(3); r = g.next(); n++; worst = Math.max(worst, performance.now() - t); if (r.done) break; } console.log(' ', nm, (performance.now() - t0).toFixed(1), 'ms,', n, 'steps, longest', worst.toFixed(1)); return r.value; };
+const B = body(slug), M = run(_.measure(B), 'measure'), K = M.K, sg = -1;
+for (const k of ['yA', 'zc', 'hw', 'yB', 'yW', 'xn', 'yS', 'yE', 'nw', 'shX', 'yK']) process.stdout.write(k + ' ' + (+(+M[k]).toFixed(3)) + '  '); console.log();
+const xe = M.shX * .84, xi = M.xn, cy = M.yA + .055 * K, rx = .062 * K;
+const arm = (x, y) => { const cx = xe + rx, ax = Math.abs(x); return y > cy ? cx - ax - rx < 0 ? cx - rx - ax : cx - rx - ax : Math.hypot(ax - cx, (y - cy) * .92) - rx; };
+/* one shoulder (her left): the edge runs from the neck's side on the covered shoulder to under the other arm */
+const x0 = -sg * M.hw * 1.02, y0 = M.yA + .012 * K, x1 = sg * M.xn, y1 = M.yS, dl = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / dl, uy = (y1 - y0) / dl;
+const neck = (x, y) => { const t = ((x - x0) * ux + (y - y0) * uy) / dl; const d = -((x - x0) * uy - (y - y0) * ux) * sg * sg; const sag = .018 * K * Math.sin(Math.PI * Math.max(0, Math.min(1, t))); let f = (x * sg > M.xn && y > M.yS - .03) ? (x * sg - M.xn) : (uy * (x - x0) * 1 - ux * (y - y0)) * (sg < 0 ? 1 : -1); return f * 1 - 0; };
+const line = (x, y, z) => { const a = arm(x, y); let n = (ux * (y - y0) - uy * (x - x0)) * (sg); n = -n; return Math.min(a, n); };
+const zone = (x, y, z) => line(x, y, z);
+const base = run(_.coat(M, { y0: M.yW - .035 * K, zone, sash: true, blouse: .008, ease: .0015 * K, seed: 3 }), 'coat');
+const top = run(_.piece(M, base, { line, mat: 0, thick: .0028 * K, seed: 3 }), 'piece');
+const bind = run(_.piece(M, base, { line: (x, y, z) => { const f = line(x, y, z); return Math.min(f + .002, .011 * K - f); }, mat: 1, thick: .0016 * K, lift: .0028 * K, uneven: .35, seed: 9 }), 'binding');
+const T0 = _.NA / 2, sash = run(_.wind(M, M.C, { cols: 60, th: .0035 * K, crease: .0035 * K, wave: .008 * K, seed: 4, mat: 2, turns: [[M.yW - .022 * K, .021 * K, .004 * K, 1, .0045 * K], [M.yW + .020 * K, .022 * K, .006 * K, 3, .006 * K], [M.yW + .004 * K, .020 * K, .008 * K, 5, .0085 * K], [M.yW - .010 * K, .017 * K, .010 * K, 2.2, .011 * K]] }), 'sash');
+const s2 = _.sheet(4000); const belt = _.onChart(M.C, 65, (t, q) => { q[0] = M.yW - .014 * K - .006 * K * Math.cos(t * TAU - 3.4); q[1] = t * _.NA; }, .0155 * K); _.ribbon(s2, belt, { hw: .0075 * K, th: .0032 * K, mat: 3, closed: true, wave: .3 });
+const cols = [[.55, .42, .28], [.16, .11, .08], [.13, .095, .065], [.46, .33, .2], [.2, .13, .08], [.7, .62, .48]];
+const col = s => (a, b, d, w0, w1, w2, back) => { const c = cols[s.v[a * _.ST + 12]] || cols[0], e = w0 * s.v[a * _.ST + 9] + w1 * s.v[b * _.ST + 9] + w2 * s.v[d * _.ST + 9], op = w0 * s.v[a * _.ST + 11] + w1 * s.v[b * _.ST + 11] + w2 * s.v[d * _.ST + 11], se = Math.abs(w0 * s.v[a * _.ST + 8] + w1 * s.v[b * _.ST + 8] + w2 * s.v[d * _.ST + 8]); if (back) return [.8, .05, .05]; return c.map(q => q * op * (se < .0025 ? .4 : 1) * (e < .003 ? 1.3 : 1)); };
+let nt = 0, np = 0; const M3 = [top, bind, sash, s2].map(s => { nt += s.t.length / 3; np += s.n; return { P: s.v, st: _.ST, T: s.t, no: 3, col: col(s) }; }); console.log('points', np, 'triangles', nt);
+const bodyM = { P: B.P, st: 3, T: B.T, col: (a, b, d) => B.part[a] ? [.36, .22, .15] : [.30, .31, .33], flip: true };
+const W = 2000, H = 1000, sc = scene(W, H); let i = 0; for (const yaw of [0, .8, -.8, Math.PI]) draw(sc, [bodyM, ...M3], { yaw, y: 1.25, s: .5 }, 500 * i++, 0, 500, 1000); png(__dirname + '/t2.png', sc.w, sc.h, sc.img);

@@ -1,0 +1,5 @@
+f='/home/user/Esmaru-/tools/hair/styles/wound-knot.py'; t=open(f).read()
+def sub(t, a, b, n=1): assert t.count(a) == n, (t.count(a), a); return t.replace(a, b)
+t=sub(t,"    # what has come loose since morning:","    slim = 1. if hasattr(P, 'root') else .47; W = lambda *w: tuple(q * slim for q in w)      # a loose strand is hairs that keep company, not a ribbon (Lisuna's own kit narrows hers itself)\n    # what has come loose since morning:")
+t=sub(t,"w=(.0013, .0026, .0007)","w=W(.0028, .0056, .0014)"); t=sub(t,"w=(.0012, .0024, .0006)","w=W(.0024, .0050, .0012)"); t=sub(t,"w=(.0014, .0030, .0007)","w=W(.0030, .0066, .0015)",2)
+open(f,'w').write(t)

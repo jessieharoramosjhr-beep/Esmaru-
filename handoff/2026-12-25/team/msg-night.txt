@@ -1,0 +1,14 @@
+Brown skin stays brown by moonlight
+
+The night colour step turned brown skin grey-pink on the beach and blue in the
+ravine. Brown skin (055zzz7a) now keeps its own colour by night, hardly changed
+by a fire; the Pale stay pale.
+
+Clothing brief: Jessie's rule that clothes rest on and press the skin instead of
+floating around it, with what that means for every garment.
+
+Tested: people-look lab, landing-ways, the supper and the ravine looked at.
+Handoff, Reference Art Brief and Development Notes updated.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AveVrBMvxX9LztZpe4WTgd

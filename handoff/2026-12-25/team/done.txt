@@ -1,0 +1,32 @@
+clothmat ready
+person willa-reed
+hair lisuna-slick-braid
+hair lisuna-two-braids
+hair lisuna-pinned-braid
+hair lisuna-wound-knot
+hair lisuna-tied-back
+hair lisuna-temple-plaits
+hair lisuna-loose-long
+hair lisuna-close-curls
+hair lisuna-short-curls
+hair lisuna-cropped
+module hairset
+person soren-moss
+person toma-fen
+person lina-fen
+person aulinai
+module cloth16 skirts
+module cloth16 capes
+module cloth16 small
+module garb16 tops
+module garb16 feet and beads
+module garb16 small
+creator A parts.json and parts.bin, eleven young givers, nine separate masks
+person oswin-reed
+hesa body ready (rough face; shape of the body stays)
+gil body ready
+tavi body ready (rough face; shape of the body stays)
+castilian PATTERNS.md for the tailors (research)
+castilian CASTILIAN-DRESS.md in docs/research (research done)
+wear tools first
+mateo body ready (work2/mateo.npz, 04:20; the shape of the body stays, read NOTES.md)

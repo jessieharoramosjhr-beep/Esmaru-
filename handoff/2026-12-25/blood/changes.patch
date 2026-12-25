@@ -1,0 +1,146 @@
+diff --git a/docs/WOUNDS.md b/docs/WOUNDS.md
+index 4f143ac..dfe92eb 100644
+--- a/docs/WOUNDS.md
++++ b/docs/WOUNDS.md
+@@ -92,6 +92,17 @@ there by what happened (the flow, the drops that hit, the hand that touched) and
+ Sources: cloth <https://nij.ojp.gov/library/publications/wicking-behavior-placed-blood-drops-textile-surfaces>, <https://www.ojp.gov/pdffiles1/nij/grants/248671.pdf>, <https://agris.fao.org/search/en/records/65dfc11563b8185d9caea336> ·
+ colour with age <https://doaj.org/article/314612bed51a4ab18f11c8a14612262b>, <https://research.utwente.nl/en/publications/biphasic-oxidation-of-oxy-hemoglobin-in-bloodstains/>
+ 
++### On the people with models of their own
++Since 24 Dec the Keilan with faces of their own, and Lisuna, are drawn by another shader than everybody else (`055zzz7a`), and until 25 Dec their clothes
++took blood and their bare skin took none: a cut across Toma's chest bled down his kilt from nowhere.
++
++- **Their skin now takes the same marks and the same map as every other body.** Runs follow the body, set and turn brown, and wash off.
++- **[G]** The place on the body is worked out for each dot on the screen from the model at rest. Worked out at the corners of the mesh it broke
++  into a zigzag at the elbow.
++- **[G]** No wound lands within 6 cm of the fold of an elbow or knee: the skin there stretches with every step, and the mark with it.
++- **[G]** A mark on the head is about six tenths as long as the same blow leaves on the body: a head is round and small.
++- **[G]** The inside of a cut is lighter on them, because their skin is lit in real light, where the old near-black flesh went quite black.
++
+ ## 3. Blood on the ground
+ 
+ | Ground | What happens | How long it can be seen in the game |
+diff --git a/source/main/055zzz7a-lead-skin.js b/source/main/055zzz7a-lead-skin.js
+index 178a97e..34e3ab7 100644
+--- a/source/main/055zzz7a-lead-skin.js
++++ b/source/main/055zzz7a-lead-skin.js
+@@ -68,9 +68,11 @@ vec3 lsSkin(vec3 al,vec3 n,vec3 ng,vec3 v,float ro,float oc,float cv,float th,fl
+  // A lantern or a fire gives brown skin its warmth already, and the night's extra colour on top of it came out orange (24 Dec, the close-ups in 055zzzzzt). So the more of the light on her is a warm lamp, the less of it: judged for the whole face, not point by point [G].
+  {const vec3 lu=vec3(.3,.59,.11);float w=dot(lsE,lu)*smoothstep(.95,1.2,lsE.r/max(lsE.b,1e-4)),o=.5*dot(lsF+lsG,lu)+.5*dot(lsC,lu)*lsS;lsBr*=1.-smoothstep(.12,.42,w/(w+o+1e-4));}
+  vec3 am=lsHem(mix(mix(n.y,ng.y,.5),lsBy,lsBy>-2.?.6:0.))+lsP;am*=am*mix(.45,1.,hs);vec3 hm=lsHem(ng.y),su=(2.*hm+lsC)*lsC;
+- vec3 w=(vec3(.46,.17,.08)*cv+vec3(.06,.025,.012))*clamp(al.r*2.5,.35,1.),nl=vec3(dot(normalize(mix(n,ng,.85)),lsD),dot(normalize(mix(n,ng,.45)),lsD),dot(n,lsD)),d=clamp((nl+w)/(1.+w),0.,1.);
+- float s=lsS*hs;vec3 sh=vec3(pow(s,.62),pow(s,.88),s),l=al*(am*lsAO(oc,al)+su*d*sh);
+- if(lsU>0.){vec3 f=vec3(dot(normalize(mix(n,ng,.85)),lsQ),dot(normalize(mix(n,ng,.45)),lsQ),dot(n,lsQ));float u=lsU*hs;l+=al*(2.*hm+lsE)*lsE*clamp((f+w+.05)/(1.05+w),0.,1.)*vec3(pow(u,.7),pow(u,.9),u);}
++ // light that comes back up out of brown skin has crossed its pigment twice: less of it, and nearly none past a wrinkle. As much as in light skin drew every fold in orange thread (Lina, 25 Dec) [G]
++ float mk=smoothstep(.15,.38,al.r),kr=mix(.38,.85,mk),kg=mix(.20,.45,mk),er=mix(.88,.62,mk),eg=mix(.96,.88,mk);
++ vec3 w=(vec3(.46,.17,.08)*cv+vec3(.06,.025,.012))*mix(vec3(.26,.34,.40),vec3(1.),mk),nl=vec3(dot(normalize(mix(n,ng,kr)),lsD),dot(normalize(mix(n,ng,kg)),lsD),dot(n,lsD)),d=clamp((nl+w)/(1.+w),0.,1.);
++ float s=lsS*hs;vec3 sh=vec3(pow(s,er),pow(s,eg),s),l=al*(am*lsAO(oc,al)+su*d*sh);
++ if(lsU>0.){vec3 f=vec3(dot(normalize(mix(n,ng,kr)),lsQ),dot(normalize(mix(n,ng,kg)),lsQ),dot(n,lsQ));float u=lsU*hs;l+=al*(2.*hm+lsE)*lsE*clamp((f+w+.05)/(1.05+w),0.,1.)*vec3(pow(u,er+.06),pow(u,eg),u);}
+  if(th>.02){float b=clamp((.35-dot(ng,lsD))/1.35,0.,1.),f=clamp(dot(v,-lsD),0.,1.);l+=su*vec3(.62,.115,.035)*(th*b*(.22+.78*f*f)*lsT*hs);}
+  float nv=1.-max(dot(ng,v),0.);l+=al*(am*.5+su*(lsS*hs*.30*clamp(dot(ng,lsD)+.45,0.,1.)))*(nv*nv*nv*.55*oc);   // the down on her skin catches light at the rim
+  // Brown skin stays brown in strong light (Jessie: "none of these people look white"). An eye, or a camera, closes down for a sunlit face; so past the light a lit cheek has on Jessie's own sheet, more light adds much less. First for the whole face alike, so its shape keeps its shade, then for the brightest places.
+diff --git a/source/main/055zzz7c-cloth-look.js b/source/main/055zzz7c-cloth-look.js
+index 0eb9249..e6f0da1 100644
+--- a/source/main/055zzz7c-cloth-look.js
++++ b/source/main/055zzz7c-cloth-look.js
+@@ -227,7 +227,7 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
+  vec3 n=g;${der ? 'lsFrame(vP,mm);n=lsBend(g,b);' : ''}
+  float h=vP.y-uKb.w,gr=.5+.5*sin(vP.x*127.+vP.z*47.)*sin(vP.y*139.),di=clamp(uKb.y*(.3+.4*gr)*(.2+.8*(1.-smoothstep(.1,.9,h))),0.,.65),st=clamp(uKb.z*(.35+.45*gr)*smoothstep(.4,.9,h)*(1.-smoothstep(1.4,1.7,h)),0.,.85),wet=uKb.x;
+  al=mix(al,al*vec3(.30,.20,.13)+vec3(.0035,.0024,.0016),di);al=mix(al,vec3(.0085,.0003,.0002),st);
+- ${blood ? 'if(uBm.x>.5&&uBq.y>.01){float bA=fract(1.-(uBq.x+fract(vA.x+uJb.z)*uBq.y)*.1591549),bR=uJb.x+uJb.y*(stem>.5?vA.y/uJs.z:vA.y);vec3 c=pow(max(al,vec3(0.)),vec3(.4545));c=bmLook(c,vec2(clamp(bA*128.,1.2,126.8),clamp(bR,1.2,206.)),kind<2.5?.6:1.,0.);al=c*c*(c*.2+.8);wet=max(wet,bmWet);}' : ''}
++ ${blood ? 'if(uBm.x>.5&&uBq.y>.01){float bA=fract(1.-(uBq.x+fract(vA.x+uJb.z)*uBq.y)*.1591549),bR=uJb.x+uJb.y*(stem>.5?vA.y/uJs.z:vA.y);vec3 c=pow(max(al,vec3(0.)),vec3(.4545));c=bmLook(c,vec2(clamp(bA*128.,1.2,126.8),clamp(bR,1.2,206.)),kind<2.5?.48:.42,0.);al=c*c*(c*.2+.8);wet=max(wet,bmWet);}' : ''}
+  al*=mix(1.,.46,wet);ro=mix(ro,.42,wet*.85);oc*=1.-cav;lsLight(0.);vec3 l=lsCloth(al,n,v,ro,oc,wet);gl_FragColor=vec4(post(lsOut(l),vD),uKa);}`;
+   let prog = null, dprog = null, plain = null;
+   function program() {
+diff --git a/source/main/055zzzzze-wounds.js b/source/main/055zzzzze-wounds.js
+index 7f89302..fb16d9a 100644
+--- a/source/main/055zzzzze-wounds.js
++++ b/source/main/055zzzzze-wounds.js
+@@ -25,7 +25,7 @@ BODYGL16.vEnd += `{float wr=-9.,wy=0.;vec3 wl=vLP;if(bn<.5)wr=0.;else if(bn<1.5)
+ else if(bn<7.5)wr=7.;else if(bn<8.5){wr=7.;wy=uWq.x;}else if(bn<9.5)wr=9.;else if(bn<10.5){wr=9.;wy=uWq.x;}else if(bn<11.5){wr=0.;wy=uWo.y;}else if(bn<12.5){wr=0.;wy=uWo.z;}else if(bn<13.5){wr=0.;wy=uWo.w;}
+ else if(bn<14.5){wr=0.;wy=uWp.x;}else if(bn<15.5)wr=2.;else if(bn<17.5){wr=0.;wl.x+=bn<16.5?-uWq.w:uWq.w;wy=uWq.z;}else if(bn<18.5){wr=3.;wy=uWp.z;}else if(bn<19.5){wr=3.;wy=uWp.w;}else if(bn<20.5){wr=5.;wy=uWp.z;}else if(bn<21.5){wr=5.;wy=uWp.w;}
+ else if(bn<23.5){wr=7.;wy=uWq.y;}else if(bn<25.5){wr=9.;wy=uWq.y;}else if(bn<40.5){wr=3.;wy=uWp.w-.07;}else{wr=5.;wy=uWp.w-.07;}vWq=vec4(wl.x,wl.y+wy,wl.z,wr);}`;
+-BODYGL16.fHead += `
++const WOUND16_GL = `
+ uniform vec4 uWa[5],uWb[5],uWc[5];uniform float uWn;uniform vec4 uWd;varying vec4 vWq;float wWet=0.;
+ float wh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+ float wn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wh(i),wh(i+vec2(1.,0.)),f.x),mix(wh(i+vec2(0.,1.)),wh(i+vec2(1.,1.)),f.x),f.y);}
+@@ -60,6 +60,7 @@ void wounds(inout vec3 cc,float skin,float cloth,float leather,float hair,vec3 n
+  if(uWd.x>0.&&skin>.5){float h=uWd.x,l=dot(cc,vec3(.35,.5,.15)),pale=smoothstep(0.,.5,h)*(.38+.42*uWd.y);cc=mix(cc,vec3(l)*mix(vec3(1.10,1.0,.86),vec3(.92,1.,1.03),uWd.z),pale);float un=smoothstep(.15,-.6,n.y)*smoothstep(.4,6.,h)*(1.-.65*uWd.y);cc=mix(cc,cc*vec3(.80,.52,.62),un*(.7+.3*wn(vWq.xy*30.)));}
+  if(uWd.z>0.){cc*=1.-uWd.z*(cloth*.34+leather*.25+hair*.3);wWet=max(wWet,uWd.z*.4);}
+ }`;
++BODYGL16.fHead += WOUND16_GL;   /* the skins of the people with models of their own take the same marks (055zzzzzg, patch) */
+ /* a long dress covers the leg inside it: a bent knee must not come through the cloth (uWd.w = how far down it hangs) */
+ BODYGL16.fSkin += `if(uWd.w>0.&&vWq.w>6.5&&skin+leather>.5&&vWq.y>-uWd.w)discard;if(uWn>.5||uWd.x>0.||uWd.z>0.)wounds(cc,skin,cloth,leather,hair,n);`;
+ BODYGL16.fSpec += `if(wWet>.001){spec=mix(spec,pow(sp,70.)*.8+pow(1.-max(dot(n,V),0.),4.)*.10,clamp(wWet,0.,1.));}`;
+@@ -98,7 +99,10 @@ HH.wounds16 = (() => {
+     else if (zone === 'leg') { part = right ? 9 : 7; const len = D.thigh + (D.shin || D.thigh); y = -len * (o.h !== undefined ? o.h : .16 + rnd() * .42); th += j(.4); }
+     else if (zone === 'gut') { part = 0; y = wa + T * (o.h !== undefined ? o.h : .02 + rnd() * .2); side = j(.12); }
+     else { part = 0; y = wa + T * (o.h !== undefined ? o.h : .42 + rnd() * .3); side = o.side !== undefined ? o.side : j(.15); }
+-    const z = SIZE[kind](sev), w = { p: part, y, th, s: side, k: kind, a: o.a !== undefined ? o.a : kind === 'stab' ? j(1.2) : kind === 'cut' || kind === 'claw' ? (rnd() < .5 ? -1 : 1) * (.25 + rnd() * .6) : j(1.6), L: z[0] * K, W: z[1] * K, b: o.b !== undefined ? o.b : z[2], t: now16(), r: performance.now(), n: Math.floor(rnd() * 90) + 1, v: +sev.toFixed(2), z: zone, by: o.by || '', bk: dz > .45 && zone !== 'head' ? 1 : dz > .45 ? 1 : 0, f: o.fatal ? 1 : 0, g: 0, gl: 1, sh: kind === 'arrow' ? 1 : 0, ti: o.ti || 0 };
++    /* not in the crook of an elbow or a knee: the skin there folds and stretches with every step, and the mark with it */
++    if (zone === 'arm' || zone === 'leg') { const J = -(zone === 'arm' ? D.ua : D.thigh), g = .062 * K; if (Math.abs(y - J) < g) y = J + (y < J ? -g : g); }
++    const z = SIZE[kind](sev); if (zone === 'head' && kind !== 'arrow') { z[0] = Math.min(z[0] * .62, .036); z[1] *= .62; }   /* a head is round and small: an edge meets it over a hand's breadth at most [G] */
++    const w = { p: part, y, th, s: side, k: kind, a: o.a !== undefined ? o.a : kind === 'stab' ? j(1.2) : kind === 'cut' || kind === 'claw' ? (rnd() < .5 ? -1 : 1) * (.25 + rnd() * .6) : j(1.6), L: z[0] * K, W: z[1] * K, b: o.b !== undefined ? o.b : z[2], t: now16(), r: performance.now(), n: Math.floor(rnd() * 90) + 1, v: +sev.toFixed(2), z: zone, by: o.by || '', bk: dz > .45 && zone !== 'head' ? 1 : dz > .45 ? 1 : 0, f: o.fatal ? 1 : 0, g: 0, gl: 1, sh: kind === 'arrow' ? 1 : 0, ti: o.ti || 0 };
+     r.w.push(w); if (r.w.length > MAX) { let k = 0; for (let i = 1; i < r.w.length - 1; i++) if (r.w[i].v < r.w[k].v) k = i; r.w.splice(k, 1); } r.loss = clamp(r.loss + w.b * .45, 0, 1); M.made++; M.last = w; return w;
+   }
+   const fresh = (r, days) => r && r.w.some(w => now16() - w.t < (days || .12));
+@@ -143,13 +147,14 @@ HH.wounds16 = (() => {
+   HH.on('drawHumanMesh:before', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, o, L) {
+     try {
+       cur = null; const pr = huProg(); if (!pr.u.uWn) return; let r = M.on && dn && dn.uid != null && BY.size && !(L && L.vp === mCAS) ? BY.get(dn.uid) : null; if (r && !r.w.length && !r.dead && !r.wet) r = null;
+-      if (!r) { if (pr._w16) { gl.useProgram(pr.p); gl.uniform1f(pr.u.uWn, 0); D4.fill(0); gl.uniform4fv(pr.u.uWd, D4); pr._w16 = 0; } return; }
++      if (!r) { for (let i = -1, E = HH.blood16.EX; i < E.length; i++) { const q = i < 0 ? pr : E[i]; if (q._w16) { gl.useProgram(q.p); gl.uniform1f(q.u.uWn, 0); D4.fill(0); gl.uniform4fv(q.u.uWd, D4); q._w16 = 0; } } gl.useProgram(pr.p); return; }
+       gl.useProgram(pr.p); const n = now16(), corpse = !!(o && (o.corpse63 || o.fight && o.fight.st === 'die')), D = bodyDims(dn, age), K = D.H / 1.75, rt = performance.now(); curD = D; curC = !!(o && o.corpse63);
+       for (let i = 0; i < r.w.length; i++) { const w = r.w[i], q = i * 4, d = n - w.t, run = ease((rt - w.r) / (w.f || corpse ? 9000 : 16000)), heal = r.dead ? 1 : clamp(1 - (d - 1.5) / 5, 0, 1);
+         A[q] = w.p; A[q + 1] = w.y; A[q + 2] = w.th; A[q + 3] = w.s; B[q] = KIND[w.k]; B[q + 1] = w.a; B[q + 2] = w.L * (r.dead ? 1 : .55 + .45 * heal); B[q + 3] = w.W * (r.dead ? 1 : clamp(1 - d * 1.4, .12, 1) * heal); C[q] = w.b * (.12 + .88 * run) * (r.dead ? 1 : clamp(1.15 - d * .9, 0, 1)); C[q + 1] = clamp(d * (r.dead ? 2.6 : 3.4), 0, 1); C[q + 2] = w.n; C[q + 3] = w.g; }
+-      gl.uniform4fv(pr.u['uWa[0]'] || pr.u.uWa, A); gl.uniform4fv(pr.u['uWb[0]'] || pr.u.uWb, B); gl.uniform4fv(pr.u['uWc[0]'] || pr.u.uWc, C); gl.uniform1f(pr.u.uWn, r.w.length);
+-      { const o = HH.blood16.ofs(D); gl.uniform4f(pr.u.uWo, o.c1, o.s1, o.s2, o.n1); gl.uniform4f(pr.u.uWp, o.n2, o.fa, o.tw, o.ha); gl.uniform4f(pr.u.uWq, o.sh, o.ft, o.top, D.shX * .28); }
+-      D4[0] = r.dead ? Math.max(.01, (n - r.dead) * 24) : 0; D4[1] = r.loss; D4[2] = r.wet * (r.dead ? clamp(1.2 - (n - r.dead) * .8, 0, 1) : 1); D4[3] = corpse || o && o.fight && o.fight.st === 'die' || r.w.length && r.loss > .3 ? hangs(dn, age, ok, D) : 0; gl.uniform4fv(pr.u.uWd, D4); pr._w16 = 1; cur = r;
++      D4[0] = r.dead ? Math.max(.01, (n - r.dead) * 24) : 0; D4[1] = r.loss; D4[2] = r.wet * (r.dead ? clamp(1.2 - (n - r.dead) * .8, 0, 1) : 1); D4[3] = corpse || o && o.fight && o.fight.st === 'die' || r.w.length && r.loss > .3 ? hangs(dn, age, ok, D) : 0; 
++      const of16 = HH.blood16.ofs(D); for (let i = -1, E = HH.blood16.EX; i < E.length; i++) { const q = i < 0 ? pr : E[i], u = q.u; if (!u.uWn) continue; gl.useProgram(q.p); gl.uniform4fv(u['uWa[0]'] || u.uWa, A); gl.uniform4fv(u['uWb[0]'] || u.uWb, B); gl.uniform4fv(u['uWc[0]'] || u.uWc, C); gl.uniform1f(u.uWn, r.w.length);
++        gl.uniform4f(u.uWo, of16.c1, of16.s1, of16.s2, of16.n1); gl.uniform4f(u.uWp, of16.n2, of16.fa, of16.tw, of16.ha); gl.uniform4f(u.uWq, of16.sh, of16.ft, of16.top, D.shX * .28); gl.uniform4fv(u.uWd, D4); q._w16 = 1; }
++      gl.useProgram(pr.p); cur = r;
+     } catch (e) { M.err = 'look ' + (e && e.message); }
+   }, { id: 'claudeA/wounds16:look', owner: 'claudeA', order: 99441 });
+ 
+diff --git a/source/main/055zzzzzg-blood-maps.js b/source/main/055zzzzzg-blood-maps.js
+index 78bb0f5..52235ef 100644
+--- a/source/main/055zzzzzg-blood-maps.js
++++ b/source/main/055zzzzzg-blood-maps.js
+@@ -100,9 +100,21 @@ HH.blood16 = (() => {
+   function patch(vs, fs) {
+     const one = (s, a, b, what) => { const n = s.split(a).length - 1; if (n !== 1) { M.patched.push('miss ' + what + ' x' + n); throw Error(what); } return s.replace(a, () => b); };
+     if (/uBmT/.test(fs)) return null;
+-    const mesh = (vs2, fs2, lp, cl, name) => { vs2 = one(vs2, /void\s+main\s*\(\s*\)\s*\{/.exec(vs2)[0], VU + 'void main(){' + EXT_VS(lp), name + ' vs'); const m = /float stain=uBlood\*[^;]*;c=mix\(c,[^;]*\);/.exec(fs2); if (!m) throw Error(name + ' stain'); fs2 = one(fs2, m[0], m[0] + `if(uBm.x>.5)c=bmBody(c,vWq,${cl},0.);`, name + ' fs'); fs2 = one(fs2, 'uWet*.16', 'max(uWet,bmWet*2.4)*.16', name + ' wet'); const at = fs2.search(/void\s+main\s*\(/); fs2 = fs2.slice(0, at) + 'varying vec4 vWq;' + BM16_GL + fs2.slice(at); M.patched.push(name); return [vs2, fs2, name]; };
++    const mesh = (vs2, fs2, lp, cl, name) => { vs2 = one(vs2, /void\s+main\s*\(\s*\)\s*\{/.exec(vs2)[0], VU + 'void main(){' + EXT_VS(lp), name + ' vs'); const m = /float stain=(?:clamp\()?uBlood\*[^;]*;c=mix\(c,[^;]*\);/.exec(fs2); if (!m) throw Error(name + ' stain'); fs2 = one(fs2, m[0], m[0] + `if(uBm.x>.5)c=bmBody(c,vWq,${cl},0.);`, name + ' fs'); fs2 = fs2.includes('uWet*.16') ? one(fs2, 'uWet*.16', 'max(uWet,bmWet*2.4)*.16', name + ' wet') : one(fs2, 'ro=mix(ro,.20,uWet*.85);', 'ro=mix(ro,.20,max(uWet*.85,bmWet*.92));', name + ' wet'); const at = fs2.search(/void\s+main\s*\(/); fs2 = fs2.slice(0, at) + 'varying vec4 vWq;' + BM16_GL + fs2.slice(at); M.patched.push(name); return [vs2, fs2, name]; };
+     if (vs.includes('attribute vec3 aP0,aP1,aP2,aP3,aNor,aBody')) return mesh(vs, fs, 'aP0', 'step(.5,uHair)*step(uHair,1.5)', 'alvaro');
+     if (vs.includes('uO[26]') && vs.includes('attribute vec4 aJ,aW,aM')) return mesh(vs, fs, 'aP-uO[int(aJ.x+.5)]', 'step(vWq.w,.5)', 'lisuna');
++    /* the skins of the leads and of everyone with a model of their own (055zzz7a). The place on the body is worked out for each dot on the screen from the point's place in
++       the model at rest (arms straight down), not bone by bone at the corners: that broke the marks into a zigzag at the elbow and drew thin lines of the head's blood across
++       the shoulder. vRq.w: 0 the trunk, 1 an arm, -1 a leg or the head, so nothing between two of them is ever a third */
++    if (vs.includes('uO[26]') && vs.includes('attribute vec4 aJ,aW,aK,aS')) {
++      const v = one(vs, /void\s+main\s*\(\s*\)\s*\{/.exec(vs)[0], 'varying vec4 vRq;void main(){{float b=floor(aJ.x+.5);vRq=vec4(aP,b<1.5?0.:b<2.5?-1.:b<6.5?1.:b<10.5?-1.:b<14.5?0.:b<15.5?-1.:b<17.5?0.:b<21.5?1.:b<25.5?-1.:1.);}', 'lead vs');
++      let f = one(fs, 'ro=mix(mix(ro,.75,dirt),.3,stain);', 'ro=mix(mix(ro,.75,dirt),.3,stain);if(uBm.x>.5||uWn>.5||uWd.x>0.||uWd.z>0.){wqSet();if(uBm.x>.5)c=bmBody(c,wQ,cl*.48,0.);wounds(c,1.-cl,cl,0.,0.,n);bmWet=max(bmWet,wWet);n=normalize(mix(n,ng,bmWet*.6));}', 'lead fs');
++      f = one(f, 'uWet*.85);lsLight(', 'uWet*.85);ro=mix(ro,.17,bmWet*.9);lsLight(', 'lead wet'); const at = f.search(/void\s+main\s*\(/);
++      f = f.slice(0, at) + `uniform vec3 uO[26];varying vec4 vRq;vec4 wQ;
++void wqSet(){vec3 a,b;float w=0.;if(vRq.w>.5){if(vRq.x<0.){a=uO[3];b=uO[19];w=3.;}else{a=uO[5];b=uO[21];w=5.;}}else if(vRq.w<-.5){if(vRq.y>uO[13].y){a=b=uO[2];w=2.;}else if(vRq.x<0.){a=uO[7];b=uO[22];w=7.;}else{a=uO[9];b=uO[24];w=9.;}}else{a=uO[0];b=uO[14];}
++ float d=a.y-b.y,t=abs(d)<.01?0.:clamp((a.y-vRq.y)/d,0.,1.);wQ=vec4(vRq.x-mix(a.x,b.x,t),vRq.y-a.y,vRq.z-mix(a.z,b.z,t),w);}` +
++        /* this skin is lit in real light, where the old body's near-black flesh went quite black: the inside of a cut stays wet and red */
++        WOUND16_GL.replace('varying vec4 vWq;', '').split('vWq').join('wQ').replace('vec3(.43,.062,.045),vec3(.055,.006,.006)', 'vec3(.52,.095,.07),vec3(.20,.024,.022)') + BM16_GL + f.slice(at); M.patched.push('lead'); return [v, f, 'lead']; }
+     if (vs.includes('attribute vec3 aP,aN,aO;') && fs.includes('uSkin')) return mesh(vs, fs, 'aP', '0.', 'hands');
+     if (fs.includes('uniform vec4 uPat,uMat,uHem,uX') && fs.includes('/* ---- light ---- */')) { let f = one(fs, '/* ---- light ---- */', 'if(uBm.x>.5&&uBq.y>.01&&isHair<.5){float bA=fract(1.-(uBq.x+vUV.x*uBq.y)*.1591549);c=bmLook(c,vec2(clamp(bA*128.,1.2,126.8),clamp(vK,1.2,206.)),mix(1.,.6,isHide),0.);}', 'cloth c'); f = one(f, 'vec3 col=c*lit*s*hemi*ao*warm', 'spec+=bmWet*(uSunC*pow(max(dot(n,normalize(Ld+V)),0.),56.)*.55*key+lit*.05*fz);vec3 col=c*lit*s*hemi*ao*warm', 'cloth wet'); const at = f.search(/void\s+main\s*\(/); f = f.slice(0, at) + 'uniform vec4 uBq;' + BM16_GL + f.slice(at); M.patched.push('cloth'); return [vs, f, 'cloth']; }
+     return null;
+diff --git a/source/main/INDEX.md b/source/main/INDEX.md
+index ebbb50d..fb8634d 100644
+--- a/source/main/INDEX.md
++++ b/source/main/INDEX.md
+@@ -258,7 +258,7 @@ The files are pieces of one big script, not standalone modules: a function defin
+ | `055zzzzzb-bodies.js` | 154 | Bodies (BODY16; docs/WOUNDS.md): the dead lie as they fell; skin, lividity and bloating change part by part; a soft stain under them that later feeds the grass. |
+ | `055zzzzze-wounds.js` | 212 | Wounds (WOUND16, `HH.wounds16`; docs/WOUNDS.md): every blow leaves a mark of its own kind where it landed (cut, stab, chop, blunt, arrow, bite, claw, scrape), drawn in the body's shader; a death with no blow on record gets the marks its cause would leave; saved. |
+ | `055zzzzzf-wound-motion.js` | 113 | Wound motion (WMOTION16): the hand goes to the wound wherever it is, checked against the drawn hand; the limp; how someone goes down depends on where they were hit. |
+-| `055zzzzzg-blood-maps.js` | 227 | Blood on people (BLOOD16, `HH.blood16`): one small map a person; blood runs downhill in the body's own pose, soaks into cloth, dries, darkens, is smeared, washed and saved. |
++| `055zzzzzg-blood-maps.js` | 227 | Blood on people (BLOOD16, `HH.blood16`): one small map a person; blood runs downhill in the body's own pose, soaks into cloth, dries, darkens, is smeared, washed and saved. The skins of the leads and of everyone with a model of their own take the map and the wounds too (`patch`, "lead"). |
+ | `055zzzzzh-bleeding.js` | 287 | Bleeding (BLEED16, `HH.bleed16`): the vessel under the wound and the heart decide how it leaves; drops in flight strike people and ground; pools and drops on soil, grass, black sand, stone and wood, each aging its own way; rain; feeding, carrying and helping redden whoever does it. |
+ | `055zzzzzi-blood-on-things.js` | 114 | Blood on things (THINGS16, `HH.bloodThings16`): trunks, boulders, walls and doors keep what hits them, drawn by their own shaders through the light pass (031); ages, washes off, saved. |
+ | `055zzzzzj-avela.js` | 84 | Avela's death (AVELA16, `HH.avela16`): in Ralena's memory (055zzzl) the cut is a real wound, so the beats, his hands, the raider, the black sand and the Pale all follow the shared blood systems; on the scene's own clock; nothing of it is kept. |

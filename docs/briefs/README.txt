@@ -155,3 +155,6 @@ The same three briefs open with it: by a lantern or a fire nothing is added to b
 
 25 December update: Castilian men and the children of the Pale (Jessie). A story note, not built. The Game Bible opens with it and its
 "children of the Pale" section is corrected in place (tools/briefs/update-2026-12-25-pale-children.json; docs/PALE-CHILDREN.md).
+
+25 December update: Oswin Reed. The Reference Art, Development Notes and Playtest Screenshots briefs open with his own model, how the
+Pale take light, and how far a neck bends (tools/briefs/update-2026-12-25-oswin.json; docs/research/PEOPLE-LOOK.md).

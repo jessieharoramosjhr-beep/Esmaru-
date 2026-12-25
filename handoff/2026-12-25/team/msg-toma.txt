@@ -1,0 +1,11 @@
+Toma Fen has a model of his own
+
+Toma, 32, the potter: a gentle broad face, full cheeks, a long soft nose, small
+tired eyes, brown skin, tight curls cut close (style close-curls) and a short
+beard, as on Jessie's sheet.
+
+Tested: people-look lab, eight people. Handoff, hair page, Reference Art Brief
+and Development Notes updated.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AveVrBMvxX9LztZpe4WTgd

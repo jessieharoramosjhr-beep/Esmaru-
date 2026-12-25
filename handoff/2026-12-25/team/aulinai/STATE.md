@@ -1,0 +1,2 @@
+AULINAI round 3 (25 Dec 03:45): shapes are right and stay. This round: hair no higher than 13 mm over the crown (option top in temple-plaits.py), scalp no longer grey (SKIN root), iris darker, left mouth corner darker. Copies before: aulinai/r2/round2. Build: r2/b3.log. Pictures: r2/pic.sh <out> pale|before <root> a|b|c -> bench/auH1 (pale), auD1 (brown). Then features.md, done.txt.
+Throat ticks: tools/people/body.py, tested mend in r2/body_try.py (lead's file).

@@ -87,6 +87,7 @@ made of (locks, single hairs, braids, knots, the soft hairline) is in `tools/hai
 | `temple-plaits` | Loose and wavy, a narrow plait with small shells at each temple | Aulinai |
 | `loose-long` | Left alone, long, with one thin plait | Soren (with a full beard) |
 | `close-curls` | Curls cut close to the head | Toma (with a short beard) |
+| `drowned` | Wet and left as it dried: flat on the skull, hanging in strings to the jaw, a few stuck to the brow | Oswin |
 | `thin-crop` | Thin, cropped short | being made for Lina |
 
 **On Lisuna** (24 Dec 2026): ten of these are grown on her own head, in her own dark brown, over her own shoulders and dress

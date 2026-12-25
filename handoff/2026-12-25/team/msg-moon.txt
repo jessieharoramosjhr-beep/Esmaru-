@@ -1,0 +1,7 @@
+Brown skin stays brown by moonlight
+
+By the moon the new faces came out pale grey beside people with the same skin on the old bodies. A blue lamp now counts half on
+skin and hair and keeps its own blue. Fire, lamps and day are unchanged. Research: docs/research/PEOPLE-LOOK.md.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AveVrBMvxX9LztZpe4WTgd

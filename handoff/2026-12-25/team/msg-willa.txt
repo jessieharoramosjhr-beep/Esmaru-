@@ -1,0 +1,17 @@
+Willa Reed has a model of her own, and the ravine fight has room
+
+Willa, 74, keeper of the first hearth: small square face, wide-set eyes, deep
+lines, deep brown skin, white hair in one long braid wound at the nape and held
+with her bone shawl pin (the style is saved as pinned-braid for anyone).
+person.py can lay small folds under a jaw flat (UNFOLD in a person's file).
+
+The ravine: on some islands the ambush was laid on a strip a stride wide on a
+steep bank, Lisuna slid off it and the fight could not go on. locate() in
+055zzzg now also wants level ground to each side of the line.
+
+Tested: people-look lab; first-encounter on islands 847347741 (failed before)
+and 905357006. Handoff, First Encounter, Reference Art Brief, Gameplay Brief
+and Development Notes updated.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AveVrBMvxX9LztZpe4WTgd

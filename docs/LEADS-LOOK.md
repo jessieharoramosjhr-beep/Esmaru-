@@ -98,6 +98,9 @@ What was read for it. "Search" means only a search result's text was read, becau
 - **Gap:** no measured skin colour exists for an islander of the 1400s. Hers began as the reference picture's, which with the picture's
   light taken out was pinker than her people. Since Jessie's word of 24 Dec ("Make sure none of these people look white") it is a golden
   brown: lightness 48, hue 57 degrees, a little lighter than her mother's. Her palms and lips stay warmer.
+- **Wrinkles in brown skin** (25 Dec). Light that comes back up out of brown skin has crossed its colour twice, so little of it shows past a fold. The light let as much
+  through as in light skin, and drew every wrinkle of the old in orange thread. Now the darker the skin, the less of it, for everyone (`lsSkin`: `mk`, `kr`, `kg`, `er`, `eg`) [G: matched by eye].
+- **The Pale** are lit as skin without blood: no red edge to a shadow, nothing glowing through ears or fingers, grey by the moon and not blue-white (`uPale16` in `055zzz7b`) [G].
 - **Firelight** comes from where the fire is: the nearest lamps and fires light skin, eyes, hair and hands from their own side (LEADSKIN16
   reads the same lamps as the ground, `L116`).
 
