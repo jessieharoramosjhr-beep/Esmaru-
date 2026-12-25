@@ -212,7 +212,7 @@ HH.hurt16 = (() => {
           const t = (performance.now() - M.kickAt) * .001;
           /* she looks down at it and away, and comes back */
           if (t < 1.1) { const e = M.kick * Math.exp(-t * 4.2), w = Math.sin(Math.min(1, t / .09) * 1.571); lens.pitch -= .075 * e * w; lens.yaw += M.side * .05 * e * w * Math.cos(t * 9); lens.y -= .05 * e * w; }
-          if (M.her.limp > 0) { const v = Math.hypot(P.vx || 0, P.vz || 0); if (v > .5) { const q = Math.max(0, Math.sin(performance.now() * .001 * (4.2 + v * .9))), k = Math.min(1, M.her.limp / 3); lens.y -= .05 * q * q * k; lens.pitch -= .014 * q * q * k; } }
+          if (M.her.limp > 0) { const v = Math.hypot(P.vx || 0, P.vz || 0); if (v > .5) { const w16 = HH.stride16, q = Math.max(0, w16 && w16.on() ? Math.sin(w16.player.ph - .95) : Math.sin(performance.now() * .001 * (4.2 + v * .9))), k = Math.min(1, M.her.limp / 3); /* the view dips while the hurt left foot is stood on, not on a clock of its own */ lens.y -= .05 * q * q * k; lens.pitch -= .014 * q * q * k; } }
         }
         return r;
       };
@@ -229,6 +229,8 @@ HH.hurt16 = (() => {
       };
     }
   }
+  /* the limp shows in her own walk: the hurt left leg is stood on for less time and takes the shorter step */
+  HH.on('poseBones:pose', function (A, D, dn, o) { if (mine && M.her.limp > 0 && o && o.player63 && HH.stride16) HH.stride16.limp(o, -1, Math.min(1, M.her.limp / 3)); }, { id: 'claudeA/lisunaHurt16:limp', owner: 'claudeA', order: 99451 });
   const trace = () => ({ on: M.on, t: +M.t.toFixed(2), hits: M.hits, hurt: +M.hurt.toFixed(2), cries: M.cries, last: M.last, quiet: M.quiet, burn: +(M.her?.burn || 0).toFixed(1), limp: +(M.her?.limp || 0).toFixed(1), slow: +(M.her?.slow || 0).toFixed(1), prick: +(M.her?.prick || 0).toFixed(1), itch: +(M.her?.itch || 0).toFixed(1), log: M.log.slice(), err: M.err });
   return { trace, state: M, touch, THINK };
 })();

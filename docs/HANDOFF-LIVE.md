@@ -4,6 +4,13 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Movement, standing, the walking camera, every island gives a landing, 25 Dec: ON THE SIDE BRANCH, UNFINISHED, TAKE OVER
+
+- Branch `claude/kind-turing-ar6khu`, joined with `main` at `4ba966b`. **Read `docs/MOVEMENT-HANDOFF.md`**: what Jessie asked, state of each piece, tests, what to do next, what to ask them.
+- In work: how people stand (`HH.stand16`), walking and running (`HH.stride16`, `HH.legcloth16`), shots on Lisuna's mission walks (`HH.shots16`). Closest to ready: every island gives a landing, so no new Story starts as Mateo (`HH.landing16`).
+- New to use at once: `docs/BODY-PHYSICS.md` (how a body moves, in numbers with sources), `tools/animation/painter/` (look at a pose in ten seconds, no browser), `tools/play/` (drive one running game with small scripts).
+- Not started: swimming and the water, the Pale Ones, punching, stabbing, preparing remains and eating for the cure.
+
 ## Castilian men and the children of the Pale, 25 Dec: STORY NOTE, NOT BUILT
 
 - Jessie, 25 Dec: the Castilian men are more likely to have Pale children, because they are obsessed with women who look like the island's women but white. Written down in `docs/PALE-CHILDREN.md`
@@ -101,6 +108,20 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - **Test:** `tests/story-start.cjs` (pictures `qa/story-start/`): B on the virtual pad, then the game closed and opened again with Continue, then a tap on a phone-sized screen. Passes on
   this build. Tests about Mateo ask for his landing with `pad.asMateo(page)` (`tests/xbox-pad.cjs`); nothing in the game sets that.
 - **Not fixed yet:** on some islands no landing is found (`choose()` in 052 returns nothing) and the player is left in the village as Mateo. A story begun as Mateo before this fix stays his.
+
+## Movement, swimming and water, 23 Dec: IN PROGRESS
+- Branch `claude/kind-turing-ar6khu` (its own side branch, started from `795f5ab`). Jessie, 23 Dec: level up walking,
+  running, swimming, the water, the Pale Ones, punching, stabbing and the cutting, and push each piece as it is finished.
+- Everything is in `docs/MOVEMENT.md`: the audit of what falls short, the research, the decisions and where each piece
+  stands.
+- **Built:** walking, running, setting off, stopping and turning on real footfalls (`055zzzzzz1-stride.js`, `HH.stride16`),
+  and skirts and tunics that lie on the legs (`055zzzzzz2-cloth-on-legs.js`, `HH.legcloth16`). Small edits: `001` reads the
+  walk's own head bob; `014` holds poses on twos only in the drawn looks.
+- **Checked:** eight tests that need no browser pass, and the walk was measured and photographed in the running game.
+  **Not run yet:** `tests/stride.cjs` from start to finish, the browser tests for these systems, the per-wave tests.
+- **Cinematic walks (Jessie, 23 Dec: like Until Dawn, for the scenes in the missions only, for now):** research and design in
+  `docs/CINEMATIC-PLAY.md`. No camera code yet.
+- **Still open:** stairs, swimming, the water, the Pale Ones, punching, stabbing, cutting and eating for the cure.
 
 ## Cliffs, cave mouths and falling leaves, 24 Dec: BUILT. The rest of the cave and terrain work: NOT BUILT
 

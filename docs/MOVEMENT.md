@@ -1,0 +1,168 @@
+# Movement: walking, running, swimming, water, blows, the knife and the Pale Ones
+
+Audit and research. Started 23 Dec 2026. Branch: `claude/kind-turing-ar6khu`. **Taking over? Start with `docs/MOVEMENT-HANDOFF.md` (25 Dec): state of every piece, what to do next.**
+The rules of a moving body in numbers: `docs/BODY-PHYSICS.md`.
+
+Jessie, 23 Dec: "Take a look at all the mocap videos that I recorded... I want you to level it up", "really level up the
+walking and the running and also just like the pale one animations", "level up the punching animations and also the stabbing
+animations... the animations for when you're like cutting the people open to offer to the pale ones... use that animation for
+when you're eating people like for the cure", "a big one, improve the swimming... it's lacking the most", "Improve the water
+physics as well", and "As soon as you finish with anything... push it to the side branch."
+
+## Where each piece stands
+
+| Piece | State |
+|---|---|
+| Audit of the animations | Done, below |
+| Research: walking and running | Done, below |
+| Walking and running | Built (`source/main/055zzzzzz1-stride.js`). See "How people walk and run now" |
+| Skirts and tunics on the new legs | Built (`source/main/055zzzzzz2-cloth-on-legs.js`). See "Cloth on the legs" |
+| Feet on the ground you see | Slopes work. Stairs still clip the step edges: known issues, below |
+| Swimming, then the water | Not started |
+| Pale Ones, punching, stabbing, cutting | Not started. Research in part: `docs/research/movement/` |
+| How people stand | Built, not yet played: `source/main/055zzzzzz3-standing.js` |
+| Walking camera on the mission walks | In work: `source/main/055zzzzzz4-shots.js` |
+
+Nothing marked "not started" has been changed in the game.
+
+## Other branches, checked 23 Dec
+Jessie: "Also check for any other committed side branches." All 29 branches were compared with `main`.
+- `gameplay/first-light-landing` (shared): finished work, the night's score, the crawl from the landing and its rig.
+  **Merged into this branch**, so everything here is built on it. The crawl sets `A.legs` itself, so the new walk leaves
+  it alone. Modules here are named `055zzzzza-...` onward so that they load after it.
+- `claude/intelligent-planck-7e918e`: an unfinished, untested checkpoint of how the sea, sky, sand and rock *look*
+  (`055zzzzz2-living-sea.js`, edits to `001`, `038`, `039`). It says "no geometry": it repaints the water pixel by pixel and
+  moves nothing. **Not merged.** The water physics here must not edit the same lines: hook `HH.canoe18.waterBegin`, change
+  only the vertex position in the water pass, and leave `vP` as it is (its shader tests `vP.y` against the sea level).
+- `claude/quirky-shannon-679xsr`: documents only (the leads' look).
+- `claude/fix-1.14.8`, `claude/fix-1.14.9`, `claude/fix-deploy-version`: their swimming fix is already in the game.
+- The `cursor/*` branches, `script`, `docs/repository-organization`: older; nothing there touches this work.
+- Every other branch has nothing that `main` lacks.
+
+## What this is built from
+The raw videos are not in the repository and were not reachable (they live outside it, see `docs/production/mocap.md`). The
+work uses the motion already baked from them, the notes on each clip, and research. There is no recorded punch, stab or
+swimming take; the only downward strike is IMG_2533. Clips that would help most if they are supplied again: gait 2416, 2417,
+2423, 2574, 2580, 2581; the Pale body 2510 to 2512 and face 2523; feeding and tool hand 2530 to 2533.
+
+## Audit: what falls short
+Measured in the character lab with a fake clock, and in the real sea on the virtual controller.
+
+**Running**
+- The stride is fixed at 2.4 m from a jog up to 6.4 m/s, so the legs only spin faster: 3.6 steps a second at a jog
+  (4.4 m/s), 5.3 at 6.4 m/s and 5.5 at full sprint (8.8 m/s).
+- The trunk leans 25 to 30 degrees. Four separate layers each add a lean.
+- The body never leaves the ground.
+
+**Walking**
+- Both hands stay ahead of the hips for the whole stride (90 to 239 mm) where a real arm swings past the hip.
+- The hips rise and fall 44 to 77 mm and the thighs swing a fixed amount, so the planted foot slides at most speeds.
+- In a long dress the legs are drawn at 55% of the stride while the body travels the whole of it, so both feet slide and the
+  back leg pokes through the cloth.
+- Wading and slope poses for ordinary walkers never ran: `pk119Terrain` writes to `A.legs`, which is null while walking, and
+  the error is swallowed.
+- Footstep sounds come every 2.1 m and prints every 0.68 m, neither tied to a drawn foot.
+
+**Swimming** (checked in the real sea)
+- Treading water, the swimmer hangs wholly below the drawn surface with the arms straight out to the sides.
+- In the breaststroke the shins fold up toward the sky and there is no sideways whip kick.
+- In the front crawl (sprint) half of each arm stroke is missing: `rig97Write` holds both arms at -0.52 rad or more, so the
+  arm sticks at the hip and jumps forward.
+- Cloth and hair stay rigid in the water.
+- Surface speeds are 0.75 m/s (breaststroke) and 1.07 m/s (sprint), taken from Jessie's reference clip. They are realistic
+  and stay.
+
+**The water**
+- The drawn sea is a flat sheet. Ripples are painted by the fragment shader; the surface never rises or falls.
+- The swimmer, the canoe and the sea caves each have their own private wave formula, so none of them agree.
+- No drag until the water reaches half a metre up the body.
+- Nothing floats: no buoyancy was found for items, logs or the dead.
+
+**Punches:** they land low, stop dead before each blow, and the fist is slowest at contact.
+**Stabs:** the feet never move, the left arm sticks out, only the forearm pumps.
+**Cutting for the Pale:** the hands never reach the body, and the player stands up and looks away near the end.
+**Eating for the cure:** a plain crouch, no cutting.
+**Pale Ones:** good standing still; no walk of their own.
+
+## Research: walking and running
+**[S]** sourced, **[G]** a game inference. The journal sites (PMC, PeerJ, Frontiers, MDPI) are blocked from this environment, so
+the figures below were read in search results, not in the opened papers. Check them before quoting them elsewhere.
+
+- [S] Runners lean the trunk 9.5 ± 2.9 degrees at 3.58 m/s (16 runners,
+  [trunk flexion study, 2021](https://www.sciencedirect.com/science/article/pii/S0167945721000658)). Another definition on
+  uneven ground gives 17.7 ± 4.2 ([J Exp Biol](https://journals.biologists.com/jeb/article/224/1/jeb228288/223358/)).
+- [S] Endurance runners: 0.19 s on the ground, 0.15 s in the air ([PMC6742619](https://pmc.ncbi.nlm.nih.gov/articles/PMC6742619/)).
+  Elite sprinters: 96 ± 7 ms on the ground, 124 ± 7 ms in the air ([PMC8008308](https://pmc.ncbi.nlm.nih.gov/articles/PMC8008308/)).
+- [S] Ground time falls as speed rises, measured at 3.5, 5.2, 7.0 and 9.0 m/s: runners lengthen the step first and only then
+  step faster ([Dorn, Schache and Pandy, 2012](https://journals.biologists.com/jeb/article/215/11/1944/10883/)).
+- [S, secondary] A foot is on the ground for about 60% of a walking stride, 35% running, 20% sprinting. The knee bends 20 to 25
+  degrees at footstrike, about 45 at mid-stance running, and swings through about 60 walking, 90 running, 105 to 130 sprinting
+  (secondary sources citing Novacheck, 1998: [review](https://www.academia.edu/18821143/The_Anatomy_and_Biomechanics_of_Running)).
+- [S] Walking, the centre of mass moves about 5 cm up and down and side to side ([PMC2816028](https://pmc.ncbi.nlm.nih.gov/articles/PMC2816028);
+  the exact line was not confirmed).
+- [S] Shoulders turn against the hips, arms against the legs ([overview](https://en.wikipedia.org/wiki/Arm_swing_in_human_locomotion)).
+- Gaps: no table of hip angle and stride length by running speed was found, and no shoulder swing angles.
+
+**Decisions [G]**
+- One law gives stride and cadence for every size of body, from the speed and the leg **as it is drawn**. People in the world
+  are drawn at 85% of life size, so their steps are shorter and quicker than a full-size body's at the same speed.
+  Correction, 23 Dec: this page first gave 3.2 steps a second at a jog and 4.6 at a sprint. Those are full-size figures.
+
+  | Speed | Drawn man: stride, steps a second | Full-size body |
+  |---|---|---|
+  | 0.9 m/s, a stroll | 1.04 m, 1.7 | 1.24 m, 1.5 |
+  | 1.3 m/s, a walk | 1.24 m, 2.1 | 1.49 m, 1.8 |
+  | 1.8 m/s, a hurry | 1.46 m, 2.5 | 1.75 m, 2.1 |
+  | 4.4 m/s, a jog | 2.32 m, 3.8 | 2.75 m, 3.2 |
+  | 8.8 m/s, a full sprint | 3.13 m, 5.6 | 3.83 m, 4.6 |
+
+- That lands on Jessie's own clips, which run at 3.85 steps a second at a jog and 5.5 at a sprint.
+- Lean is about 0.13 rad at a jog, 0.17 to 0.18 at a full sprint, and 2 to 5 degrees walking.
+- A long skirt no longer shrinks the legs: they cover the ground they are drawn on, and the cloth goes over them.
+
+## How people walk and run now (`055zzzzzz1-stride.js`, `HH.stride16`)
+- **One stride is solved ahead of time** as a small table, for 13 stride lengths, walking and running, barefoot, in shoes and in
+  boots. Walking rides over the standing leg with Jessie's own knee curve (IMG_2423). Running is a bounce with real time in
+  the air.
+- **A foot that lands stays where it landed.** The hips move over it, the leg is solved to reach it, the foot rolls from heel
+  to toe, and it lies along the slope.
+- **Setting off,** the foot that is further back goes first. **Stopping,** the foot in the air comes down, then the rear foot
+  steps in under the body. Turning on the spot uses the same small steps.
+- **Up and down hill** the steps shorten with the grade.
+- **Footfalls drive** the step sound, the footprints and the first-person view, so they agree.
+- Limps, drunkenness, age, loads, jumps, crouches, fights, the crawl and the story's own poses still have the last word: this
+  writes the legs only when nothing else has.
+- Beyond 24 m people use the tables without the ground solve. Nothing is allocated per frame.
+- Settings, Walk, Classic brings back the old walk. The cloth over the legs stays as it is now either way.
+- **A bug found on the way:** the "drawn on twos" film look was holding everyone but the player to 12 poses a second, whatever
+  look was chosen. It now holds poses only when the drawn looks (ink, paint) are on (`014`).
+
+## Cloth on the legs (`055zzzzzz2-cloth-on-legs.js`, `HH.legcloth16`)
+Full strides pushed the legs out through long dresses, and the short tunic already had holes in the old walk.
+- In the people's vertex shader, hanging cloth asks how far each leg stands out past it, front and back, and rests on the
+  furthest: the thigh, pulled tight over the knee, pulled over the heel behind, and hanging straight from there.
+- Cloth turns about the waist as it is pushed, so it lifts and keeps its length instead of stretching.
+- The same rule carries it over the lap when someone kneels, sits or crouches. People lying down and riders keep the old hold.
+- Each person's leg thickness is measured once from their mesh. No new draw calls and no per-frame work on the CPU beyond two
+  uniforms per person.
+- **Not covered:** the leads' own meshes (Lisuna, Álvaro) have their own shaders. The Keilan wraps are simulated cloth (`032`) and
+  were measured: no more cloth inside the body than with the old walk (worst 53 to 74 mm on 0.1% of points).
+
+## Checks so far, 23 Dec
+- Passed with the new walk (no browser needed): `low-run`, `gravity`, `encounter-motion`, `air-arms`, `close-combat`,
+  `ground-combat`, `eaten-alive`, `vale-footing`.
+- Measured in the running game on the virtual controller: a planted foot moves 0.1 mm a frame walking, and the ball of the foot
+  drifts 0 to 7 mm a frame at a jog while the foot rolls. Planted feet stay still after stopping.
+- **Not run yet:** `tests/stride.cjs` from start to finish, the browser tests for the systems touched (`controller-gravity`,
+  `pale-performance`, `lisuna-body`, `hands`, `first-encounter`, `npc-paths`), and the four per-wave tests.
+
+## Known issues, walking
+- On stairs the ball of the foot still goes up to 125 mm into the step edge, and the hips drop too far going down.
+- Going down steep ground the rear foot should leave sooner.
+- A small dark patch under some men's belts (belly through the tunic top) was there before this work.
+
+## Next steps
+1. Stairs, and one ground lookup for the feet that matches what is drawn (roofs, stepping stones, worn steps).
+2. Swimming and the water together, starting with why the swimmer sits below the drawn surface (suspected: the tide moves
+   the drawn sea but not the swimmer).
+3. Pale Ones, punching, stabbing, cutting and eating for the cure.

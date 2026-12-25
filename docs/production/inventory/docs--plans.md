@@ -16,3 +16,11 @@
 | [docs/plans/SOMEBODY-UP-THE-SLOPE.md](../../plans/SOMEBODY-UP-THE-SLOPE.md) | 3137 |
 | [docs/plans/STALKING-EYE-SOURCES.md](../../plans/STALKING-EYE-SOURCES.md) | 15379 |
 | [docs/plans/TWO-STEPS-OUT-BUILD.md](../../plans/TWO-STEPS-OUT-BUILD.md) | 5889 |
+| [docs/plans/movement/camera-hooks.md](../../plans/movement/camera-hooks.md) | 23293 |
+| [docs/plans/movement/clashes.md](../../plans/movement/clashes.md) | 21645 |
+| [docs/plans/movement/code-facts.md](../../plans/movement/code-facts.md) | 4891 |
+| [docs/plans/movement/idle-code-map.md](../../plans/movement/idle-code-map.md) | 44869 |
+| [docs/plans/movement/mateo-scenes.md](../../plans/movement/mateo-scenes.md) | 16082 |
+| [docs/plans/movement/new-models.md](../../plans/movement/new-models.md) | 20916 |
+| [docs/plans/movement/shot-table.md](../../plans/movement/shot-table.md) | 31717 |
+| [docs/plans/movement/who-stands-how.md](../../plans/movement/who-stands-how.md) | 37633 |

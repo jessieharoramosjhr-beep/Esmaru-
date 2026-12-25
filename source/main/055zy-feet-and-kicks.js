@@ -112,7 +112,7 @@
       try {
         const o = Object.assign(playerPose63(), { legsOnly1411: true, fpLegs1411: true }), speed = Math.hypot(P.vx || 0, P.vz || 0);
         /* the body stands where you stand; the eye is above the hips, so the legs are seen from above, as your own are */
-        drawHumanMesh(d, FAM.age, 'everyday', null, P.x, feetVis(), P.z, P.yaw, (P.bob || 0) * 1.8, Math.min(1, speed / 2.4), cbNow(), o, L);
+        drawHumanMesh(d, FAM.age, 'everyday', null, P.x, feetVis(), P.z, P.yaw, HH.stride16 ? HH.stride16.phase() : (P.bob || 0) * 1.8, Math.min(1, speed / 2.4), cbNow(), o, L);
         FP.draws++;
       } catch (e) { FP.err = String(e && e.message || e); }
       finally { HU.res = res; try { restoreProgE(); } catch (_) {} }

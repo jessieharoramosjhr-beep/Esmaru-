@@ -471,6 +471,10 @@
 | [qa/spoken-pages/2-6-cord-lisuna_thread_thought_01.png](../../../qa/spoken-pages/2-6-cord-lisuna_thread_thought_01.png) | 491766 |
 | [qa/spoken-pages/2-7-warning-asha_thread_04.png](../../../qa/spoken-pages/2-7-warning-asha_thread_04.png) | 491439 |
 | [qa/spoken-pages/2-8-warning-asha_thread_05.png](../../../qa/spoken-pages/2-8-warning-asha_thread_05.png) | 487609 |
+| [qa/standing/before.jpg](../../../qa/standing/before.jpg) | 236274 |
+| [qa/standing/gestures-painted.jpg](../../../qa/standing/gestures-painted.jpg) | 237454 |
+| [qa/standing/now-ways-of-standing.jpg](../../../qa/standing/now-ways-of-standing.jpg) | 232056 |
+| [qa/standing/now.jpg](../../../qa/standing/now.jpg) | 227883 |
 | [qa/story-replay-more/escape-1-staged.png](../../../qa/story-replay-more/escape-1-staged.png) | 385242 |
 | [qa/story-replay-more/escape-2-complete.png](../../../qa/story-replay-more/escape-2-complete.png) | 36303 |
 | [qa/story-replay-more/flight-1-staged.png](../../../qa/story-replay-more/flight-1-staged.png) | 452038 |
@@ -497,6 +501,8 @@
 | [qa/story/4-after.png](../../../qa/story/4-after.png) | 1301018 |
 | [qa/story/5-title.png](../../../qa/story/5-title.png) | 1299307 |
 | [qa/story/8-ford.png](../../../qa/story/8-ford.png) | 264110 |
+| [qa/stride/stride-player.jpg](../../../qa/stride/stride-player.jpg) | 337282 |
+| [qa/stride/stride.jpg](../../../qa/stride/stride.jpg) | 711949 |
 | [qa/supplied-bodies/1-woman-man-dressed.png](../../../qa/supplied-bodies/1-woman-man-dressed.png) | 680775 |
 | [qa/supplied-bodies/2-fat-woman-fat-man-muscular-man.png](../../../qa/supplied-bodies/2-fat-woman-fat-man-muscular-man.png) | 682441 |
 | [qa/supplied-bodies/3-thin-woman-thin-man-dressed-full.png](../../../qa/supplied-bodies/3-thin-woman-thin-man-dressed-full.png) | 674772 |
@@ -559,6 +565,8 @@
 | [qa/village-realism/2026-12-23-before-after.jpg](../../../qa/village-realism/2026-12-23-before-after.jpg) | 673507 |
 | [qa/village-realism/2026-12-23-cliffs.jpg](../../../qa/village-realism/2026-12-23-cliffs.jpg) | 327342 |
 | [qa/village-realism/2026-12-23-needs-work.jpg](../../../qa/village-realism/2026-12-23-needs-work.jpg) | 363042 |
+| [qa/walk-shots/dara.jpg](../../../qa/walk-shots/dara.jpg) | 334244 |
+| [qa/walk-shots/home.jpg](../../../qa/walk-shots/home.jpg) | 216683 |
 | [qa/who-wakes/01-who-wakes.png](../../../qa/who-wakes/01-who-wakes.png) | 462991 |
 | [qa/who-wakes/02-lisuna-awake.png](../../../qa/who-wakes/02-lisuna-awake.png) | 674490 |
 | [qa/who-wakes/03-her-evening.png](../../../qa/who-wakes/03-her-evening.png) | 776129 |

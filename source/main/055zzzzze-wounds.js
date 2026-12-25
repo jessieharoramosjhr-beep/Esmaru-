@@ -149,7 +149,7 @@ HH.wounds16 = (() => {
         A[q] = w.p; A[q + 1] = w.y; A[q + 2] = w.th; A[q + 3] = w.s; B[q] = KIND[w.k]; B[q + 1] = w.a; B[q + 2] = w.L * (r.dead ? 1 : .55 + .45 * heal); B[q + 3] = w.W * (r.dead ? 1 : clamp(1 - d * 1.4, .12, 1) * heal); C[q] = w.b * (.12 + .88 * run) * (r.dead ? 1 : clamp(1.15 - d * .9, 0, 1)); C[q + 1] = clamp(d * (r.dead ? 2.6 : 3.4), 0, 1); C[q + 2] = w.n; C[q + 3] = w.g; }
       gl.uniform4fv(pr.u['uWa[0]'] || pr.u.uWa, A); gl.uniform4fv(pr.u['uWb[0]'] || pr.u.uWb, B); gl.uniform4fv(pr.u['uWc[0]'] || pr.u.uWc, C); gl.uniform1f(pr.u.uWn, r.w.length);
       { const o = HH.blood16.ofs(D); gl.uniform4f(pr.u.uWo, o.c1, o.s1, o.s2, o.n1); gl.uniform4f(pr.u.uWp, o.n2, o.fa, o.tw, o.ha); gl.uniform4f(pr.u.uWq, o.sh, o.ft, o.top, D.shX * .28); }
-      D4[0] = r.dead ? Math.max(.01, (n - r.dead) * 24) : 0; D4[1] = r.loss; D4[2] = r.wet * (r.dead ? clamp(1.2 - (n - r.dead) * .8, 0, 1) : 1); D4[3] = corpse || o && o.fight && o.fight.st === 'die' || r.w.length && r.loss > .3 ? hangs(dn, age, ok, D) : 0; gl.uniform4fv(pr.u.uWd, D4); pr._w16 = 1; cur = r;
+      D4[0] = r.dead ? Math.max(.01, (n - r.dead) * 24) : 0; D4[1] = r.loss; D4[2] = r.wet * (r.dead ? clamp(1.2 - (n - r.dead) * .8, 0, 1) : 1); D4[3] = corpse || o && o.fight && o.fight.st === 'die' || r.w.length && r.loss > .3 && !(HH.legcloth16 && HH.legcloth16.on && HH.legcloth16.patched) ? hangs(dn, age, ok, D) : 0; /* a living person's hem follows their legs (055zzzzzz2): letting it hang here as well opened a gap in the skirt */ gl.uniform4fv(pr.u.uWd, D4); pr._w16 = 1; cur = r;
     } catch (e) { M.err = 'look ' + (e && e.message); }
   }, { id: 'claudeA/wounds16:look', owner: 'claudeA', order: 99441 });
 

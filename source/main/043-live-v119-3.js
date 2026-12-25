@@ -688,10 +688,10 @@ HH.playfix1194 = PF1194;
   MV.REF = REF;
   function mvSprintAdd(dt) { try {
       if (!MV.cfg.ref || !P.sprint || !P.onGround || P.inWater || P.flying || P.dead || (typeof riding === 'function' && riding())) return null;
-      if (typeof carrySpeed78 === 'function' && carrySpeed78() < 1) return null; if (typeof isCreative === 'function' && !isCreative() && !(P.stam > 4)) return null;
+      const carry = typeof carrySpeed78 === 'function' ? carrySpeed78() : 1; if (carry < .89) return null; /* as in 001 */ if (typeof isCreative === 'function' && !isCreative() && !(P.stam > 4)) return null;
       if ((typeof PK119 !== 'undefined' && PK119.a) || (typeof CB !== 'undefined' && (CB.grap || CB.dodge)) || (typeof body106Recovering === 'function' && body106Recovering(P))) return null;
       const kb = typeof kbMove === 'function' ? kbMove() : [0, 0]; let ix = (inp.mx || 0) + kb[0], iz = (inp.mz || 0) + kb[1]; const m = Math.sqrt(ix * ix + iz * iz); if (m < .05) return null; if (m > 1) { ix /= m; iz /= m; }
-      const sy = Math.sin(P.yaw), cy = Math.cos(P.yaw), wx = -sy * iz + cy * ix, wz = -cy * iz - sy * ix, k = 1 - Math.exp(-14 * dt), add = (REF.sprint - REF.sprint0) * k;
+      const sy = Math.sin(P.yaw), cy = Math.cos(P.yaw), wx = -sy * iz + cy * ix, wz = -cy * iz - sy * ix, k = 1 - Math.exp(-14 * dt), add = (REF.sprint - REF.sprint0) * k * carry;
       /* the game has just moved you toward 6.4 m/s by its own law; the same law toward 8.8 is this much more */
       return [P.hitX ? 0 : wx * add, P.hitZ ? 0 : wz * add]; } catch (_) { return null; } }
   function mvSwimRef(dt) { try {

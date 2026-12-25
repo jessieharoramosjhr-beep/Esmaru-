@@ -8,6 +8,7 @@
 | [docs/ALVARO-VOICE.md](../../ALVARO-VOICE.md) | 7776 |
 | [docs/AUDIO-RESEARCH.md](../../AUDIO-RESEARCH.md) | 26409 |
 | [docs/BITE-NIGHT.md](../../BITE-NIGHT.md) | 9562 |
+| [docs/BODY-PHYSICS.md](../../BODY-PHYSICS.md) | 44159 |
 | [docs/BODY-SHAPE.md](../../BODY-SHAPE.md) | 26223 |
 | [docs/CANARY-YEAR.md](../../CANARY-YEAR.md) | 16150 |
 | [docs/CANOE.md](../../CANOE.md) | 4411 |
@@ -16,6 +17,7 @@
 | [docs/CAVES-PLAN.md](../../CAVES-PLAN.md) | 17664 |
 | [docs/CAVES.md](../../CAVES.md) | 6704 |
 | [docs/CINEMATIC-EMOTION.md](../../CINEMATIC-EMOTION.md) | 27524 |
+| [docs/CINEMATIC-PLAY.md](../../CINEMATIC-PLAY.md) | 12299 |
 | [docs/CLIFFS.md](../../CLIFFS.md) | 4164 |
 | [docs/CLOTHING.md](../../CLOTHING.md) | 20572 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
@@ -28,7 +30,7 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 17170 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 131886 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 134052 |
 | [docs/HANDS.md](../../HANDS.md) | 5195 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
@@ -51,6 +53,8 @@
 | [docs/LISUNA.md](../../LISUNA.md) | 11587 |
 | [docs/MATEO.md](../../MATEO.md) | 23181 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
+| [docs/MOVEMENT-HANDOFF.md](../../MOVEMENT-HANDOFF.md) | 19074 |
+| [docs/MOVEMENT.md](../../MOVEMENT.md) | 12685 |
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |
 | [docs/PALE-BITE.md](../../PALE-BITE.md) | 16585 |
