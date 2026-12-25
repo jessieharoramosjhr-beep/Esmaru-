@@ -16,7 +16,12 @@ const MATEO_REELS16=[[90,114],[0,24],[24,48],[48,72],[72,90]];
 // later: one of Lisuna's days or nights inside Mateo's story (HH.whoWakes16, 055zzzzo): no film before or after.
 function lisunaOpening(begin, island=false, memory=null, later=false) {
   if (document.getElementById('secondKnock')) return;
-  if(!island&&memory===null)HH.firstNight.stage(null);
+  if(!island&&memory===null){
+    HH.firstNight.stage(null);
+    // The heir's questions leave their answers behind until that game starts. Someone who answered them, went back and chose the
+    // Story got the heir's start on top of it: no landing, no Lisuna, Mateo in the village (052 asks HR3.start before begin()).
+    try{HR3.start=null;localStorage.removeItem('hr3start')}catch(_){}
+  }
   const modal = document.createElement('dialog');
   modal.id = 'secondKnock';
   modal.setAttribute('aria-label', 'The Second Knock · Lisuna');
