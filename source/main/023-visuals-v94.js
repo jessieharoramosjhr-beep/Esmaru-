@@ -405,7 +405,9 @@ function nat95PrepBody(D, dn, anim, mvf, t, o) {
     if (mood < 30) bpm -= 2;
     bpm = Math.max(8, Math.min(34, bpm));
     const u = (dn.uid || 7) * .17;
-    const raw = Math.sin(now * (bpm / 60) * Math.PI * 2 + u);
+    /* the breath runs on its own clock: the rate times the time of day jumped by whole breaths, so the trunk shivered whenever somebody's speed changed */
+    st.br95 = st.br95 == null ? now * (bpm / 60) * Math.PI * 2 + u : st.br95 + dt * (bpm / 60) * Math.PI * 2;
+    const raw = Math.sin(st.br95);
     const inh = raw > 0 ? Math.pow(raw, .72) : -Math.pow(-raw, 1.28);
     const depth = (.013 + run * .01) * (tag === 'grief' ? .68 : tag === 'fear' ? .82 : 1) * red;
     extra.tp += -inh * depth * 1.55;
