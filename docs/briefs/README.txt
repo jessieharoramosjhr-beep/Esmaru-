@@ -149,3 +149,6 @@ the Development Notes open with it (tools/briefs/update-2026-12-24g.json; docs/T
 
 Only words on the picture • 24 December 2026
 The Reference Art, Gameplay and Controller, and Development Notes briefs open with it: no bar or box in a scene, options in the bottom right corner, “Mission failed” in the middle of the screen. Pages built from tools/briefs/update-2026-12-24h.json.
+
+25 December 2026 · Lamp light on brown skin, and the words beside the canoe
+The same three briefs open with it: by a lantern or a fire nothing is added to brown skin, and the bar beside the canoe is plain text in the bottom right corner. Pages built from tools/briefs/update-2026-12-25a.json.

@@ -266,7 +266,7 @@ void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;gl_FragC
       const mix = o.mix, q = mix && Object.getOwnPropertyDescriptor(mix, 'quiet'); if (q && q.get && q.configurable) Object.defineProperty(mix, 'quiet', { get() { return hush() || q.get.call(mix); }, configurable: true });
     } catch (e) { M.err = 'begin ' + (e && e.message); }
     return o; }; }
-  const hush = () => !!M.live && !M.live.card, early = () => { const L = M.live; if (!L) return false; if (!L.card) return true; if (L.grace) { L.said = performance.now() + L.grace; L.grace = 0; } return performance.now() < L.said; };   /* early: a press now is not a choice yet: the words are not up, or only just (counted from the first look at the pad after they are drawn, however slow the machine) */
+  const hush = () => !!M.live && !M.live.card, early = () => { const L = M.live; if (!L) return false; if (!L.card) return true; if (L.grace) { L.said = performance.now() + L.grace; L.grace = 0; L.looks = 3; } if (L.looks > 0) { L.looks--; return true; } return performance.now() < L.said; };   /* early: a press now is not a choice yet: the words are not up, or only just (counted from the first look at the pad after they are drawn, and at least three looks, so one frame that hangs cannot use the time up) */
   /* The pages are painted twenty times a second; slow motion needs every frame. And a press brings the words before it chooses.
      c.frame is an accessor, not a plain wrapper: 055zzz7b holds a scene in the dark until its faces are in and then puts the page's own frame back, which would drop a wrapper without a word. */
   { const play = HH.firstNight.play; HH.firstNight.play = function () {

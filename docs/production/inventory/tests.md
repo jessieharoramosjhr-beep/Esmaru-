@@ -101,7 +101,8 @@
 | [tests/night-eyes.cjs](../../../tests/night-eyes.cjs) | 15211 |
 | [tests/night-score.cjs](../../../tests/night-score.cjs) | 10645 |
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 9944 |
-| [tests/only-words-mateo.cjs](../../../tests/only-words-mateo.cjs) | 13003 |
+| [tests/only-words-mateo.cjs](../../../tests/only-words-mateo.cjs) | 14557 |
+| [tests/only-words-supper.cjs](../../../tests/only-words-supper.cjs) | 7381 |
 | [tests/only-words.cjs](../../../tests/only-words.cjs) | 11376 |
 | [tests/open-body.cjs](../../../tests/open-body.cjs) | 5194 |
 | [tests/open-days.cjs](../../../tests/open-days.cjs) | 2130 |

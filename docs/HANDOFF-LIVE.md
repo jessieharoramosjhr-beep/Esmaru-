@@ -4,6 +4,20 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Lamp light on brown skin, the words beside the canoe and at supper, 25 Dec: BUILT
+
+- **Lamp light:** the night colour that keeps brown skin brown under the moon (LEADSKIN16, 055zzz7a, "Brown skin stays brown by moonlight") was also added where a warm lamp lights her, and Lisuna came out orange in every
+  close-up of a failure at night (055zzzzzt). It now fades as more of the light on her is a warm lamp or fire, judged for the whole face so there is no edge across a cheek [G]. Moonlight without a lamp is unchanged.
+- **Beside the canoe:** the framed bar "100% hull · Y Canoe" (052, `#canoe18hud`) is plain text in the bottom right corner, above the prompt; for fingers it stays in the middle, clear of the buttons on the glass (`fingers16` on `<html>`).
+- **The supper table** (055zzzk): the three replies to her mother were showing all through supper, on top of "Talk to Ralena", because the layout forced them visible after the scene had hidden them. Whatever a scene marks
+  `hidden` now stays hidden, in every scene WORDS16 dresses. "Hold Y · Skip supper" is plain text too. The empty dark pill at the bottom of the screen (`#padHints` with nothing in it) is gone.
+- **An early press:** a press in the moment "Mission failed" appears must not choose (055zzzzzt). One frame that hung longer than 480 ms let it through; it now needs three looks at the pad as well.
+- **Tests:** on the virtual Xbox controller. On the build that shipped: `tests/only-words-supper.cjs` (new: round the table, the memory skipped by holding Y, her mother's question answered with Y, phone sizes), `tests/only-words.cjs`,
+  `tests/story.cjs` and `tests/smooth-frame.cjs` (alone) ALL PASS. One build earlier, before the supper's style rules: `tests/only-words-mateo.cjs` (now also beside the canoe), `tests/the-moment.cjs`, `tests/landing-ways.cjs` ALL PASS;
+  `tests/people-look.cjs` ALL PASS with the same skin. Pictures looked at: `qa/only-words/`, `qa/the-moment/sheet.jpg`, `qa/people-look/`. The three replies were seen in a picture one build earlier; since then a soft shade was put behind them, which was
+  measured but not pictured (the browser takes the picture too late).
+- **Seen once and not again:** story missed its question with three browsers at once (the crew stood where they should; the player never left the canoe), and landing-ways was shot by the crossbow on the climb. Both passed when run again.
+
 ## Only words on the picture, 24 Dec: BUILT
 
 - Jessie, 24 Dec, about the dark bar and boxed options under a scene: "Can you remove this part of the ui from all parts of the game, I feel like it takes away from the cinematic, realism feeling, I would prefer for the
@@ -11,7 +25,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   a whole ui box".
 - **Built:** `055zzzzzu-only-words.js` (WORDS16, `HH.words16`). One style sheet and a little code over what was there; no element, class or text the other modules or tests read is gone.
   Lisuna's scenes (055zzz6), Mateo's scenes and talks (scene69 / lis78) and his "Mission failed" page (052), talks indoors (#dlg), the choice on the way in (dp111), the birthday table (055zzzk),
-  the strips behind spoken lines (055zzzg, 055zzzzq), the card of actions on a person or a thing (#pie), and short panels opened in the world (`panel70`: the canoe, the landing; class `ask16`).
+  the strips behind spoken lines (055zzzg, 055zzzzq), the card of actions on a person or a thing (#pie), and short panels opened in the world (`panel70`: the canoe, the landing; class `ask16`), and the bar beside the canoe (`#canoe18hud`, 25 Dec).
   Long pages (pause, journal, bag, trade, replay, any panel with fields, lists, pictures or more than 330 letters) are menus and are unchanged.
 - **Also fixed:** "Questions…" inside a talk (041) opened the old boxed card on top of the talk with the pad still on the talk under it; it is a list of the talk now. D-pad down never reached Mateo's answers (048 keeps it for the Build Book everywhere); it does now.
 - **For new scenes:** put a page up with `scene(...)`, `playStoryScene69` or `say` as before and it looks like this by itself. Do not add a panel, a bar or a box behind words or choices in a scene.
@@ -22,7 +36,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   filled or framed. Pictures looked at: `qa/only-words/`. Same build: the-moment, landing-crawl, clear-of-the-roots, smooth-frame (alone) pass. On this work over 8af5ff0, not re-run after the last merges: story, eagle-eye, dragon-tree,
   lisuna-cinema-play, lisuna-days pass. **Not passing:** `sisters-story` (needs `CHROMIUM_PATH=/opt/pw-browsers/chromium` here) stops at `choose('listen')`, the button stays hidden; plain main at 2517e05 stops at the same place.
   `tests/the-moment.cjs` waited for a clock that only moves on drawn frames; it now draws them.
-- **Not done:** the hint boxes at the top left and the pause menus keep their frames. The birthday table was not looked at in a picture. No phone or real graphics card tried (phone sizes were, in the test browser).
+- **Not done:** the hint boxes at the top left and the pause menus keep their frames. No phone or real graphics card tried (phone sizes were, in the test browser).
 
 ## Clear of the roots, 24 Dec: BUILT
 

@@ -97,6 +97,9 @@ const WORDS16 = (() => {
   #table16#table16 #choose16,#table16#table16 #reply16{left:auto;right:${R};bottom:${LOW};width:min(46vw,620px);display:flex;flex-direction:column;align-items:flex-end}
   ${option('#table16#table16 #choose16 button,#table16#table16 #reply16 button', '#table16#table16 #choose16 button.on,#table16#table16 #choose16 button[aria-current=true],#table16#table16 #reply16 button')}
   #table16#table16>button{left:auto;right:${R};transform:none;bottom:${LOW};padding:0;background:none;border:0;font:400 clamp(16px,2.7vh,22px)/1.3 ${FACE};text-shadow:${SH}}
+  #table16#table16.answering{background:radial-gradient(ellipse 60vw 56vh at 100% 100%,rgba(0,0,0,.62),transparent 100%)}
+  #table16#table16.answering>button{visibility:hidden}   /* while she is asked, the replies have the corner */
+  #table16#table16 b{background:none;border:0;padding:0 0 5px;border-radius:0;right:${R};text-shadow:${SH}}
   /* ---- what you can do with the person or thing in front of you ---- */
   #pie#pie.card105.card105:not(.hidden),#pie#pie.list837:not(.hidden){background:radial-gradient(ellipse 62vw 52vh at 100% 100%,rgba(0,0,0,.55),transparent 100%);backdrop-filter:none;-webkit-backdrop-filter:none}
   #pie#pie.card105 .pk105{position:fixed;right:${R};bottom:${LOW};width:min(52vw,640px);max-height:86vh;padding:0;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
@@ -106,6 +109,14 @@ const WORDS16 = (() => {
   ${option('#pie#pie.card105.card105 .pb,#pie#pie.list837 .pb', '#pie#pie.card105.card105 .pb.padfocus,#pie#pie.list837 .pb.padfocus,#pie#pie .pb:hover,#pie#pie:not(:has(.padfocus)) .pb')}
   #pie#pie .pb .pkt105{flex:0 1 auto;color:inherit}
   #pie#pie .pb.padfocus::before{content:var(--key16,"A");${KEY}}
+  /* ---- beside the canoe and aboard it: what it is, and what you can do ---- (top and a fitted height, because 055zo keeps writing its own bottom) */
+  #canoe18hud#canoe18hud{padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:${INK}!important;text-shadow:${SH};font:400 clamp(13px,2vh,15px)/1.36 ${FACE}!important}
+  #canoe18hud#canoe18hud .btn{display:block;width:auto!important;text-align:inherit!important;min-width:0!important;margin:0;padding:.2em 0!important;background:none!important;border:0!important;box-shadow:none!important;outline:0!important;color:${INK}!important;text-shadow:${SH};font:400 clamp(16px,2.7vh,22px)/1.3 ${FACE}!important;letter-spacing:0;text-transform:none}
+  #canoe18hud#canoe18hud .btn::before,#canoe18hud#canoe18hud .btn::after{content:none!important}#canoe18hud#canoe18hud .btn::first-letter{color:${GOLD};font-weight:700}
+  #canoe18hud#canoe18hud>div{gap:1.3em!important}
+  #padHints:empty{display:none!important}   /* an empty dark pill at the bottom of the screen */
+  :root:not(.fingers16) #canoe18hud#canoe18hud{left:auto!important;right:${R};top:calc(100% - ${LOW} - 3.4em)!important;height:fit-content!important;transform:translateY(-100%)!important;text-align:right!important}
+  :root:not(.fingers16) #canoe18hud#canoe18hud>div{flex-direction:column;align-items:flex-end;gap:0!important}:root:not(.fingers16) #canoe18hud#canoe18hud .btn{min-height:0!important}
   /* ---- a short panel opened in the world: the canoe, the landing, a question put to you ---- */
   #screen#screen:has(>.ask16){background:radial-gradient(ellipse 66vw 62vh at 100% 100%,rgba(0,0,0,.62),transparent 100%);backdrop-filter:none;-webkit-backdrop-filter:none}
   body #screen#screen>.ask16{position:fixed;right:${R};bottom:${LOW};left:auto;top:auto;transform:none;width:min(52vw,640px)!important;max-width:none!important;max-height:88vh;margin:0;padding:0!important;overflow:visible;display:flex;flex-direction:column;align-items:flex-end;text-align:right;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:${SH}}
@@ -127,20 +138,23 @@ const WORDS16 = (() => {
     body #screen#screen>.ask16{width:84vw!important}
     #dlg#dlg{width:auto;right:${R};bottom:calc(${LOW} + 10em)}#dlg#dlg #dlgCh{width:78vw}
     #dp111choice#dp111choice h2{position:static;width:auto;margin-bottom:.8em}#dp111choice#dp111choice .btn{max-width:84%!important}}
+  /* what a scene has hidden stays hidden, whatever is said above about its layout (the supper's replies stood over “Talk to Ralena”) */
+  #table16#table16#table16#table16 [hidden],#lisunaNight#lisunaNight#lisunaNight#lisunaNight [hidden],#scene69#scene69#scene69#scene69 [hidden],#pie#pie#pie#pie [hidden],#screen#screen#screen#screen [hidden],#dlg#dlg#dlg#dlg [hidden],#dp111choice#dp111choice#dp111choice#dp111choice [hidden]{display:none!important}
   @media(prefers-reduced-motion:reduce){#lisunaNight#lisunaNight button,#scene69#scene69.lis78 button{transition:none!important}}
   `;
   /* ---------- which button is written beside the option ---------- */
-  let hand = '', stamp = -1;   // the last thing used: pad, keys or touch. stamp: the pad's own clock when it was last looked at; it moves when the pad is used
+  let hand = '', stamp = -1, shown = '';   // the last thing used: pad, keys or touch. stamp: the pad's own clock when it was last looked at; it moves when the pad is used
   const padNow = () => { try { const g = typeof rawController71 === 'function' ? rawController71() : typeof padGet === 'function' ? padGet() : null; return g || null; } catch (_) { return null; } };
   const other = h => { const g = padNow(); stamp = g ? g.timestamp : -1; if (h !== hand) { hand = h; key(); } };
   function key() {
     const g = padNow(); if (g && g.timestamp !== stamp) { stamp = g.timestamp; hand = 'pad'; }
     const touch = hand === 'touch' || !hand && typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches, name = hand === 'pad' ? 'A' : 'Enter';   // A by name, not bn(0): with her fighting controls on, slot 0 is the kick on X, but a page reads the A that is under the thumb
-    document.documentElement.style.setProperty('--key16', '"' + name + '"'); if (wrap) wrap.classList.toggle('touch16', touch);
+    if (shown !== name + touch) { shown = name + touch; document.documentElement.style.setProperty('--key16', '"' + name + '"'); document.documentElement.classList.toggle('fingers16', touch); } if (wrap) wrap.classList.toggle('touch16', touch);
     return touch ? '' : name;
   }
   addEventListener('keydown', e => e.isTrusted && other('keys'), true);   // the pad's own A is passed on as a made-up key press and tap (007): those are not a hand on the keyboard
   addEventListener('pointerdown', e => e.isTrusted && other(e.pointerType === 'touch' ? 'touch' : 'keys'), true);
+  setInterval(() => { const h = document.getElementById('canoe18hud'); if (h && h.style.display !== 'none') try { key(); } catch (_) {} }, 700);   // the words beside the canoe stand in the corner, but in the middle for fingers, clear of the buttons on the glass
   /* ---------- Lisuna's card: what kind of page is it ---------- */
   let wrap = null, eye = null;
   const PLAIN = /^\s*↑ ↓\s*Choose\s+A \/ Enter\s+Act\s*(B \/ C\s+Crouch\s*)?$/;   // the hint that only names the buttons; anything else in the footer is an instruction and stays

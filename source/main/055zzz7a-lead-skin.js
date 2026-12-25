@@ -65,6 +65,8 @@ vec3 lsSpec(vec3 su,vec3 n,vec3 v,float r,float oc,float f0,float tight){
  return s+e*e*((f0+max(0.,1.-r-f0)*.55*pow(1.-nv,5.))*so);}
 /* al: colour (linear). n: with pores and creases, ng: without. ro roughness, oc how open, cv how sharply it bends, th how thin, hs hair's shade */
 vec3 lsSkin(vec3 al,vec3 n,vec3 ng,vec3 v,float ro,float oc,float cv,float th,float hs){lsBr=smoothstep(2.,3.4,al.r/max(al.b,1e-3));
+ // A lantern or a fire gives brown skin its warmth already, and the night's extra colour on top of it came out orange (24 Dec, the close-ups in 055zzzzzt). So the more of the light on her is a warm lamp, the less of it: judged for the whole face, not point by point [G].
+ {const vec3 lu=vec3(.3,.59,.11);float w=dot(lsE,lu)*smoothstep(.95,1.2,lsE.r/max(lsE.b,1e-4)),o=.5*dot(lsF+lsG,lu)+.5*dot(lsC,lu)*lsS;lsBr*=1.-smoothstep(.12,.42,w/(w+o+1e-4));}
  vec3 am=lsHem(mix(mix(n.y,ng.y,.5),lsBy,lsBy>-2.?.6:0.))+lsP;am*=am*mix(.45,1.,hs);vec3 hm=lsHem(ng.y),su=(2.*hm+lsC)*lsC;
  vec3 w=(vec3(.46,.17,.08)*cv+vec3(.06,.025,.012))*clamp(al.r*2.5,.35,1.),nl=vec3(dot(normalize(mix(n,ng,.85)),lsD),dot(normalize(mix(n,ng,.45)),lsD),dot(n,lsD)),d=clamp((nl+w)/(1.+w),0.,1.);
  float s=lsS*hs;vec3 sh=vec3(pow(s,.62),pow(s,.88),s),l=al*(am*lsAO(oc,al)+su*d*sh);
