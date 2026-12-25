@@ -4,6 +4,13 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Movement, standing, the walking camera, every island gives a landing, 25 Dec: ON THE SIDE BRANCH, UNFINISHED, TAKE OVER
+
+- Branch `claude/kind-turing-ar6khu`, joined with `main` at `4ba966b`. **Read `docs/MOVEMENT-HANDOFF.md`**: what Jessie asked, state of each piece, tests, what to do next, what to ask them.
+- In work: how people stand (`HH.stand16`), walking and running (`HH.stride16`, `HH.legcloth16`), shots on Lisuna's mission walks (`HH.shots16`). Closest to ready: every island gives a landing, so no new Story starts as Mateo (`HH.landing16`).
+- New to use at once: `docs/BODY-PHYSICS.md` (how a body moves, in numbers with sources), `tools/animation/painter/` (look at a pose in ten seconds, no browser), `tools/play/` (drive one running game with small scripts).
+- Not started: swimming and the water, the Pale Ones, punching, stabbing, preparing remains and eating for the cure.
+
 ## Castilian men and the children of the Pale, 25 Dec: STORY NOTE, NOT BUILT
 
 - Jessie, 25 Dec: the Castilian men are more likely to have Pale children, because they are obsessed with women who look like the island's women but white. Written down in `docs/PALE-CHILDREN.md`

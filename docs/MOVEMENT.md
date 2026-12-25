@@ -1,6 +1,7 @@
 # Movement: walking, running, swimming, water, blows, the knife and the Pale Ones
 
-Task handoff, audit and research. Started 23 Dec 2026. Branch: `claude/kind-turing-ar6khu`.
+Audit and research. Started 23 Dec 2026. Branch: `claude/kind-turing-ar6khu`. **Taking over? Start with `docs/MOVEMENT-HANDOFF.md` (25 Dec): state of every piece, what to do next.**
+The rules of a moving body in numbers: `docs/BODY-PHYSICS.md`.
 
 Jessie, 23 Dec: "Take a look at all the mocap videos that I recorded... I want you to level it up", "really level up the
 walking and the running and also just like the pale one animations", "level up the punching animations and also the stabbing
@@ -18,7 +19,9 @@ physics as well", and "As soon as you finish with anything... push it to the sid
 | Skirts and tunics on the new legs | Built (`source/main/055zzzzzz2-cloth-on-legs.js`). See "Cloth on the legs" |
 | Feet on the ground you see | Slopes work. Stairs still clip the step edges: known issues, below |
 | Swimming, then the water | Not started |
-| Pale Ones, punching, stabbing, cutting | Not started |
+| Pale Ones, punching, stabbing, cutting | Not started. Research in part: `docs/research/movement/` |
+| How people stand | Built, not yet played: `source/main/055zzzzzz3-standing.js` |
+| Walking camera on the mission walks | In work: `source/main/055zzzzzz4-shots.js` |
 
 Nothing marked "not started" has been changed in the game.
 

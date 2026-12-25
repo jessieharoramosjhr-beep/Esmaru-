@@ -1,0 +1,145 @@
+# Take over here: movement, standing, the walking camera, the start of the Story
+
+Handed over 25 Dec 2026, about 05:00 UTC, unfinished, because Jessie asked: "Start wrapping up whatever you were doing, even if
+it's unfinished. Just put it onto the side branch with instructions for another agent to take over your work."
+
+- **Branch: `claude/kind-turing-ar6khu`.** Everything is on it, joined and built. `main` was merged in at `4ba966b`.
+- **`main` holds only the finished first half of the start fix** (`f35e3f1`: a new Story starts as Lisuna). Nothing else below is on `main`.
+- Read `CLAUDE.md`, then this page, then only the notes you need (list at the end). Search the code for the quoted names; line numbers drift.
+
+## 1. What Jessie asked for, newest first
+
+| In their words | State |
+|---|---|
+| "Tell all the agents to send photos of their work and push to main as soon as they finish anything" | Standing order. Photos go to Jessie as one PDF |
+| "Make the movements extremly natural" / "The movements should also have realism" | The bar for every body, camera and cloth that moves. Checklist in section 6 |
+| "Research physics, gravity, anatomy" | Written: `docs/BODY-PHYSICS.md`. **Not yet used in the code** |
+| "do better for them, like, idling, because I feel like their arms are always just, like, sticking up, and that looks weird" | Built, not yet seen in the running game. Section 2 |
+| "start on the walking and running animations" | Built, needs its last fixes. Section 3 |
+| "do the mission camera at the same time" / "for now, only apply it to, like, the scenes on the missions" | Playable first version. Section 4 |
+| "when I start the game, it starts as Mateo again" | Main cause live on `main`. Second cause fixed here. Section 5 |
+| "the hands are like black" | Never reproduced. Section 5 |
+| "remember to test with the controller" | Every piece, on the virtual Xbox controller |
+| "improve the swimming ... where it's lacking the most", "Improve the water physics as well" | Not started. Research in part. Section 7 |
+| "level up ... the pale one animations", "the punching animations and also the stabbing animations", "when you're cutting the people open to offer to the pale ones ... use that animation for when you're eating people like for the cure" | Not started. Research in part. Section 7 |
+
+Jessie wants pieces built side by side and each finished piece on `main` at once: "Literally anything. Don't wait for everything."
+Nothing here has passed that bar yet except the start fix, so none of the rest was pushed to `main`.
+
+## 2. Standing still: `source/main/055zzzzzz3-standing.js` (`HH.stand16`)
+
+**What it does.** Arms hang by their weight (7 to 14 degrees from the body, it was 25). A hand is either down or really touching
+something: belt, sash, other wrist, small of the back, chin, brow. Every person of the story has their own ways of standing (`WHO`).
+Weight shifts, breath and looks have their own time for each person. Twenty everyday gestures, scene poses (`FREE117`), church,
+tavern and school poses (`SRV`), cold, cough, stomach pain, scorn, the bite and Lisuna's clutch all go through the same solver.
+
+- **For other layers:** `HH.stand16.hold(A, D, dn, o, 'fold', weight, T)` puts the hands somewhere real. Ask again every frame. It returns
+  false when the arms belong to something else. `HH.stand16.set(uid, 'clasp' or 'left:right', seconds)` for tests. Off: `HH.stand16.on=false`.
+- **Checked:** the build; every gesture painted without a browser on four body shapes (man, woman in a long dress, elder, Keilan man), and looked at.
+- **Not checked:** the running game, the controller, the new models up close, Lisuna and Mateo with the outlines from `tools/animation/measure-stance.cjs`,
+  the holds for cold, sickness and the bite, the hearth, the grave, the quarrel and the waving (written last, only built).
+
+**Next:**
+1. Run `node tests/standing.cjs` (controller, before and after pictures in `qa/standing/`). Result of its first run: section 8. Look at the pictures.
+2. Look at villagers, a mission's cast and the people with new models in the running game (`tools/play/README.md`).
+3. Paint the trades again: `node tools/animation/painter/gestures.cjs 3 list front,side` shows the names. Before the last change (`apart`) these were wrong:
+   healing, reading aloud, comforting, stacking and placing had crossing hands; eating put the hand at the ear; tamping, smoking, lifting, weaving, carving and
+   net work held both hands at the chin instead of at the work; bound prisoners had arms out; the torch crowd had both arms overhead.
+   Plan: give the hand a place on the real prop (props in `011`, `TASK81`, `ROUTINE81`) and solve to it against the leaning trunk. Add hands on the thighs for people who sit.
+4. `herd16` (`055zzzv`:38) has the sideways sign reversed, arms cross. Perhaps also `held16`, `hugHer16`, `drop16` in `055zzzzq`. Builders in `052`, the hanged in `028` and holding a baby in `034` use the old sign too.
+5. Then: add a "How people stand" part to `docs/MOVEMENT.md`; run `low-run`, `lisuna-body`, `mortal-island`, `sickness`, `the-company`, `pale-bite`, `lisuna-reactions`, then the four per-wave tests; push to `main`; photos.
+
+**Limits:** `tests/low-run.cjs:18` cuts the text of `023` between `function armSpace16` and `let thighL, shinL`: do not rename or move it.
+
+## 3. Walking and running: `055zzzzzz1-stride.js` (`HH.stride16`), `055zzzzzz2-cloth-on-legs.js` (`HH.legcloth16`)
+
+**What it does.** One stride worked out ahead of time as tables, with Jessie's own knee curve from IMG_2423, feet that stay where they stand,
+real flight when running, footsteps on the footfall. Added on 25 Dec: feet that fit every model, breath that stays even while speeding up, starts and stops that ease,
+braking steps, no two steps the same, a limp on the hurt leg, leaning into a push, a curve and a stop, loose arms that swing past and settle.
+
+**Last full run of `tests/stride.cjs` (before the last commit, "People have weight"): 8 checks failed.** All eight are the test's own player who did not move
+(0 m/s in rows "walk", "sprint", "the man you may also play"); on the sheet `qa/stride/stride.jpg` she stands beside a boulder in the same place for four rows. Not looked into: either the test
+starts her against the rock, or something holds her. **Find out which first.** A stride in a long dress, an old man, a child and Asha with her own model passed: a planted foot moves 0.2 to 0.4 mm a frame.
+
+**Seen on the sheet and still wrong:** the old man's tunic stands out behind like a shelf; the long dress shows the boot heel through the hem when running.
+
+**Next:** the list in `docs/plans/movement/clashes.md` (ranked), what is left of it: no vault, climb or pole pose when a scene draws Lisuna; footsteps while crawling; crag edges; fight sway;
+four poses that give up when `A.legs` is null (`055zzzzm`, `055zzn`, `055zzm`, `055zzk`). Stairs and downhill (known issues in `docs/MOVEMENT.md`). The head turn to the shepherd's pole at the start of the chase hangs on `tick:filter`,
+which does not run in Lisuna's act: play it, then fix it. Use the numbers in `docs/BODY-PHYSICS.md` sections 3 to 5.
+
+## 4. The walking camera: `055zzzzzz4-shots.js` (`HH.shots16`), hooks in `055zzzb-island-night.js`
+
+**What it does.** On Lisuna's mission walks the picture is filmed in shots while the player goes on walking: behind, beside, ahead, close, and placed shots that stand and turn with her.
+When there is no room it moves past her shoulder into her own eyes. Research and decisions: `docs/CINEMATIC-PLAY.md`. The shot list for each walk: `docs/plans/movement/shot-table.md`. Where it plugs in: `camera-hooks.md`.
+- Filmed: the chase, `lamp`, `home`, `weaver`, `ridge`, `search`, `dara`, `escort`, `longway`, `rescue`, `treeline`, `homeward`, the second part of `escape`. **Not** filmed: the crawl, the flight, Two Steps Out, free stretches, fights, Mateo's game.
+- Setting `S.shots16` ('on' or 'off'). It is **off under `__HH_TEST`** unless a test asks. The View button switches to her own eyes and is remembered.
+- **State:** played on `lamp`, `home`, `ridge`, `search`, `weaver`, `dara`. By day it looks good (`dara`). At night the picture is very dark.
+- **Seen and still wrong:** on `dara` at 17 s the lens drops low and close and looks up at her chin; on `home` she is cut off at the bottom edge once; several moves into her eyes in one walk (tight woods); one frame where she is out of the picture.
+- The last edits (lifted boom, keeping to the middle of a gap, neutral hair light, letting leaves pass between) were saved while in work: **film every walk again before trusting them.** `tools/play/shots/lib.js` films a walk into a contact sheet.
+- **A page error turned up in that running game after ten minutes:** `Failed to execute 'setTargetAtTime' on 'AudioParam': The provided float value is non-finite.` Something hands the sound a number that is not a number (a position or a distance). Not found yet. Check it before landing.
+
+**Next:** fix the above; the walks not yet filmed (chase, escort, longway, rescue, treeline, homeward, escape); steering as pushed in the picture through every cut; a clean hand-over to the close-up when she fails (MOMENT16); write `tests/walk-shots.cjs`; sheets in `qa/walk-shots/`; photos.
+
+## 5. The start, and the black hands: `055zzzzzz5-every-landing.js` (`HH.landing16`)
+
+- **Second cause of "it starts as Mateo", fixed here:** about one new island in eight had no landing that passed every rule, so the coastal start gave up and left the player as Mateo. Now the best ninety places are still tried by the old rules, and an island without one gets the
+  gentlest shore there is. `node tests/every-landing.cjs` (no browser, about 100 s): the builder's run passed on eight islands that used to fail, on four that always worked and on islands spoiled on purpose. `tests/story-start.cjs` now starts a phone on one of them; **that browser test was not run again.**
+- **This piece is the closest to ready for `main`:** run `story-start`, `story` (SEED=905357006) and `eagle-eye`, then land it.
+- Small things found on the way, not done: daylight looks wrong for a moment after Continue; on a phone the pause button and the words "Skip supper" (`#table16 b`) may overlap.
+- **Black hands:** never seen by us. Ways to force it: `H.vis` becoming not-a-number, no sky at the head (`sunFrac` 0) while the world stays bright, a black or missing hand picture (first-person hands). Next: play a new game on an island that used to fail and look at the hands (`HANDSKIN`, `055v`, `055zzz7a`), then guard all three. Ask Jessie for a photo or the moment it happened.
+
+## 6. Physics, gravity, anatomy: `docs/BODY-PHYSICS.md`
+
+134 facts checked a second time, each tagged, with links and numbers "as drawn". Paper sites were closed to us, so most were read in search results. **The second half of the job was not started:** going through the game to list where it breaks these rules, and fixing the worst first.
+Suggested order: setting off, stopping and turning (sections 4, 5); landing and falling (6); blows (9); carrying (7).
+
+**Before anything that moves is called finished, watch it as film and check:** nothing snaps (ease in and out, start from where the body really is); nothing loops visibly and no two people move in step; weight (lean before going, hips lead, arms and head follow and settle);
+contact (feet do not slide or sink, hands rest on something or hang, nothing passes through cloth or skin); the person shows (age, build, cold, wounds, who they are in the briefs).
+
+## 7. Not started
+
+Research so far is in `docs/research/movement/*-unfinished.md`.
+- **Swimming.** Treading water, the body sits wholly under the drawn surface with the arms straight out; the breaststroke has no whip kick; half of the crawl stroke is missing. Likely cause of the first: the tide moves the drawn sea but not the swimmer. Plan: one shared height of the water for the sea, swimmers, waders,
+  canoes, things and the dead; a full crawl with recovery and roll; a real breaststroke; an eggbeater kick when treading; loose cloth. Keilan word for swim: `tiva`. Code: `038` (`SW119`), `040` (`pk119WaterOut`, `swimIn`).
+- **The water.** Same shared surface; wind and season from `WEB16`; floating bodies tied to `ROT16`. Splashes are too white at night.
+- **Pale Ones.** `055zi-pale-performance.js` plays Jessie's takes in straight lines at 15 a second: sample them smoothly, add weight and the late head. Clips `055zh`, `055zhb`, `055zhc`, `055zhd`. Tests pin code: `tests/pale-performance.cjs`.
+- **Punching and stabbing.** `039`:796 to 1014 (`an119Def`), `040`:340 to 430 and 928 to 1000 (`OL119_STAB`). `tests/encounter-motion.cjs` cuts the text between `const AN119 =` and `/* ---------- the clips`, and between `an119Def('stab',` and `/* ---------- 4. the lasso`.
+  Order hips, chest, upper arm, forearm, fist, each 30 to 50 ms after the last; no slowing before contact.
+- **Preparing remains, and eating for the cure.** `055zl-pale-feeding.js` (`prepare`, `startAct`, `phCut`), `055zzzzm-eaten-alive.js`. Its red edge, B to stop and the black screen follow Jessie's own reference and must stay. Jessie on the cure: "They have to eat the whole person ... not just drink a little bit of blood."
+- No punch, stab or swimming recording by Jessie exists in the repo, and the raw videos cannot be reached. What was used is the baked data (`docs/production/animation.md`, `docs/production/mocap.md`).
+
+## 8. Tests of the joined build
+
+RESULTS_HERE
+
+## 9. How to work here
+
+- **Build:** `python3 build.py` (needs `esbuild`; set `ESBUILD=<path>` if it is not on the path), then `node --check game/hollow-hearth.js`.
+- **Look at a pose without a browser** (7 to 13 seconds): `tools/animation/painter/` and its README.
+- **Drive one running game with small scripts:** `tools/play/README.md`. At most two browsers at once on four cores, or tests time out.
+- **Signs of the pose object:** `la/ra` + forward; `lf/rf` + bent; left `lz` **negative** = away from the body, right `rz` **positive** = away; `_ly` negative and `_ry` positive = turned inward; `T1[0]` negative = lean forward; `H1[0]` positive = head up; thigh + forward; shin negative = knee bent.
+  More in `docs/plans/movement/code-facts.md`; every hook that writes arms, in order, in `idle-code-map.md`.
+- **Traps:** `HH.on` with another owner than the list in `CLAUDE.md` throws and silently stops the module; a `stage` that does not exist says "missing host"; the main `tick` does not run in Lisuna's act; `drawHumanMesh` makes a new `o` every draw but keeps `D`; the finishing pass switches itself off on slow machines, so set `DR.level=0` before judging a picture;
+  a hidden tab pauses the game; people past 30 m are drawn as blocks.
+- **Landing on `main`** (Jessie's go-ahead of 23 and 25 Dec covers finished pieces): fast-forward only, never forced. A push to `main` deploys the live game after `tests/don-alvaro-retopo.cjs`, `tests/pet-rigs.cjs` and `build.py --release`: run those three first, start the game once (`node tools/play/smoke.cjs .`), then watch the run in Actions.
+  The branch is joined, so to land one piece alone, cherry-pick its commits onto `main`; standing needs the walk (`HH.stride16`), the camera and the landing do not.
+- Several helpers at once is what Jessie wants, but eighteen at once used up the limit in forty minutes and lost everything not committed. Four or five, and commit after every step.
+- When a piece lands: dated leading page in each brief it touches (`tools/briefs/lead_page.py`), `docs/HANDOFF-LIVE.md`, INDEX, `python3 tools/catalog-repo.py`.
+
+## 10. Still to tell or ask Jessie
+
+1. Ordinary play is locked to first person at the moment (`039`:263 to 276 sets `S.camera63='first'`), so the new walk is seen on others, in scenes and in shots. Should third person come back for ordinary play?
+2. Shots or her own eyes by default on the mission walks? May Lisuna's face show while she walks?
+3. What is lacking in the water itself (they asked where swimming lacks; answer in section 7).
+4. Two people with new models, Ivo and young Ralena, were built on the wrong body (`tools/people/dump.cjs`:31): flesh up to 81 mm off the joints.
+5. A few clips would help most: Jessie standing about for a minute as a guard, an elder and someone cold; a punch; a stab; swimming on dry land.
+
+## 11. Notes
+
+| File | What |
+|---|---|
+| `docs/BODY-PHYSICS.md` | The rules in numbers |
+| `docs/MOVEMENT.md` | Audit, research and design of the walk |
+| `docs/CINEMATIC-PLAY.md` | Until Dawn, cinema, decisions for the camera |
+| `docs/plans/movement/` | `who-stands-how` (each person from the briefs), `new-models` (measurements), `idle-code-map`, `clashes`, `camera-hooks`, `shot-table`, `mateo-scenes`, `code-facts`. Working notes: names of files and line numbers may be a day old. `055zzzzzs` and `055zzzzzt` in them mean today's `055zzzzzz1` and `055zzzzzz2` |
+| `docs/research/movement/` | `physics`, `anatomy`, `control`, `standing`; unfinished: `blows`, `pale`, `swimming`, `water` |
