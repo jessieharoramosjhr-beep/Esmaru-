@@ -4,6 +4,18 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## The Keilan's clothes, real hide and rush cut to each body, 25 Dec: BUILT
+
+- Jessie, 24 Dec: "Just work on all of the clothes for the her people in general"; "it looks like it's floating closely around their bodies instead of interacting with the skin the way real fabric would".
+- **Built:** CLOTH16 (`055zzz7c-cloth-look.js`, material and everything that hangs) and GARB16 (`055zzz7d-dress.js`, everything that lies on the body). Rules and what is left: `docs/CLOTHING.md`,
+  "The Keilan's clothes since 25 Dec"; material research `docs/research/CLOTH-MATERIALS.md`. Tiles: `tools/cloth/tiles.py` makes `game/characters/cloth/`. Two one-line changes in `011` and `055zzh` keep the
+  over-garments out of the old body's skin cover (`q.over16`).
+- **Tests on the virtual Xbox controller:** on the build that shipped, `tests/people-look.cjs` supper and lab ALL PASS. On the same clothes one merge earlier (before the words beside the canoe and at supper came in from `main`):
+  `tests/keilan-clothes.cjs` (all fifteen but Oswin, a child of nine and one of fifteen, five poses, front and back), `tests/keilan-look.cjs`, `tests/story.cjs`, `tests/eagle-eye.cjs`, `tests/dragon-tree.cjs`, `tests/smooth-frame.cjs`
+  and `tests/wounds.cjs` ALL PASS. Pictures looked at: `qa/keilan-clothes/`, `qa/people-look/`, `qa/keilan-look/`. Blood on the new clothes was looked at in the lab (`qa/keilan-clothes/blood.jpg`): it soaks and runs. No real phone tried.
+- **Known, being fixed next:** blood and wounds land on the clothes but not yet on the bare skin of the people with new models.
+- **Next:** the faults named in `docs/CLOTHING.md`, then the villagers one by one, Lisuna's and Mateo's own outfits, the Castilians.
+
 ## Lamp light on brown skin, the words beside the canoe and at supper, 25 Dec: BUILT
 
 - **Lamp light:** the night colour that keeps brown skin brown under the moon (LEADSKIN16, 055zzz7a, "Brown skin stays brown by moonlight") was also added where a warm lamp lights her, and Lisuna came out orange in every
@@ -121,11 +133,10 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   hairstyle, like, even if I don't end up using it", "make a young version of her for the flashback" (done), "Don't stop, do all of this work at the same time."
 - **Live on `main`:** the hairstyles as a saved set (`tools/hair/styles/`, `python3 tools/hair/people.py` lists them), Ralena's white braid, young Ralena, brown skin by
   moonlight, and a supper that opens on a finished place. **Willa Reed** (24 Dec, late): old, white braid wound at the nape with her bone shawl pin. **Soren Moss** (24 Dec, late): 86, long loose white hair with a thin plait, full white beard, the deepest lines of anyone.
-  **Toma Fen** (24 Dec, late): 32, broad gentle face, tight curls, short beard, the clay cuff's hand still bare until the clothes come.
+  **Toma Fen** (24 Dec, late): 32, broad gentle face, tight curls, short beard, the clay cuff's hand (clothes and cuffs came on 25 Dec, see above).
   **Ten hairstyles on Lisuna's own head** (24 Dec, late): `HAIRSET16.wear('two-braids')`, buttons in `charlab.html?lisuna`; her story hair is unchanged (`055zzz7e-hair-set.js`, tests/hair-set.cjs).
 - **Being made, side by side, not in the game yet:** models for Aulinai (pale), Oswin, Amara, Lina, Kellan, Bram, Nessa and Tobin (`tools/people/cast/`,
-  `game/characters/people/`, `game/characters/hair/`); one cloth for everybody
-  (`055zzz7c-cloth-look.js`: hide, rush, plait and how they hang) and clothes cut to each body (`055zzz7d-dress.js`); and Mateo:
+  `game/characters/people/`, `game/characters/hair/`) (the clothes are live since 25 Dec: the section above); and Mateo:
   head, skin, body and arms in the same light (`055zzz7f-mateo.js`), full dark curls and a soft wool cap (`055zzz7g-cap.js`). His hair turns from gold to dark brown because his card says so
   (`pc.founder`, Jessie 23 Nov 2026). Each goes to `main` as soon as it is done.
 - **To put a finished person in the game:** their files, their name in `OWN` in `055zzz6zb` and `055zzz7b`, in `WHO` in `tests/people-look.cjs`, a row in
@@ -143,7 +154,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - Lisuna: a new head joined to the supplied body, arms brought to size, new skin (golden brown), pink over the whole of both lips, long
   hair close to the top of her head and down both sides of her face. `docs/LEADS-LOOK.md`.
 - Her people: one model each, on her topology: face, skin, eyes, neck, arms, feet, Jessie's sculpted hands, and hair of their own
-  (`055zzz7b`, `055zzz6zb`). Their clothes are still the game's. Nobody is ever undressed under them: everyone wears undyed goatskin.
+  (`055zzz7b`, `055zzz6zb`). Their clothes are cut to these bodies since 25 Dec (see above). Nobody is ever undressed under them: everyone wears undyed goatskin.
   How a person is made: `tools/people/README.md`. Why each looks as they do: `docs/research/PEOPLE-LOOK.md`.
 - Ralena is old, with white hair and brows (Jessie: "Ralena is supposed to be old, give her white hair"). Her card in `game/story/cast.json` said
   "middle-aged, greying" and is corrected; its age still says 50, the age Jessie recorded her at. In her memory of the raid she is

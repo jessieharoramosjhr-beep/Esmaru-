@@ -128,9 +128,27 @@ between 74 and 86. The clothes are followed as drawn and the ages are left alone
 **First three days:** Lisuna, Mateo and the Keilan come first (Jessie, 24 Dec). Settlers, mixed dress and the mainland peoples
 follow the Game Bible and the Mainland Peoples Brief.
 
+## The Keilan's clothes since 25 Dec: BUILT
+
+Jessie, 24 Dec 2026: *"Make sure clothing looks like it fits right now it looks like it's floating closely around their bodies instead of interacting with the skin the way
+real fabric would"* and *"just work on all of the clothes for the her people in general"*. Nobody's garment, colour, pattern or length was swapped: the table above still says who
+wears what. What changed is how it is made.
+
+- **Everything that hangs** (`055zzz7c-cloth-look.js`, CLOTH16): goatskin with the hair on, whip-stitched with thick plant cord, torn pale edges; rush skirts of hundreds of
+  stems on a plaited band; plaited capes with their painted pattern; fleece in locks. The older simulation (`032`) still moves it.
+- **Everything that lies on the body** (`055zzz7d-dress.js`, GARB16): cut to that person's own body. The hide rests on what carries it, hangs slack over the hollows, comes down onto
+  the skin at every edge, leaves a soft shade beside it, and creases where the body bends.
+- **Under 18:** a sleeveless shift from shoulder to knee, small at the armhole. Each half of it goes with its own thigh, so it stays over the knee when they kneel, sit or climb.
+- **While the new clothes are being made** (a moment, once a person) the old ones stay on. Nobody is ever seen without.
+- **The check:** `tests/keilan-clothes.cjs` paints everyone's skin a colour no garment has and looks for it at the chest, the hips and (under 18) down to the thigh, standing, walking,
+  running, kneeling and with the hands up, from the front and behind. Run it after any change to a garment or a body. Two at once: `PART=0/2` and `PART=1/2`; the young alone: `YOUNG=1`.
+- **Still to do:** short fleece capes bunch at a raised arm; the ends of a sash and a pouch sit a little stiffly; a thin wavy line where sash and skirt meet; sitting, strong wind, blood
+  and wet hide on the tops have not been looked at close; the cost on a real phone is not measured. The villagers get the same cloth but have not been looked at one by one. Lisuna's
+  and Mateo's own outfits and the Castilians come next.
+
 ## What fell short on 24 Dec
 
-Nothing here has been changed in the game by this page. A try at all of it is saved, unfinished and untested, on the branch
+This is the list as it stood that day; the last two rows are done (the section above). A try at all of it is saved, unfinished and untested, on the branch
 `claude/intelligent-planck-7e918e` (its `docs/HANDOFF-LIVE.md` says what works). Take from it what helps, or leave it.
 
 | Fault | Cause |
@@ -183,7 +201,8 @@ own body). It stays. The number of islanders simulated in full at once is limite
 
 ## Where the code is
 
-- `032-cinema-v117…` from `[ISLANDWEAR v117]`: outfits, cloth simulation, cloth shader, beads. (`033-islandwear-v117.js` holds
+- `055zzz7c-cloth-look.js` what everything is made of, and what hangs; `055zzz7d-dress.js` what is cut to the body (tops, sash, sandals, beads, cuffs).
+- `032-cinema-v117…` from `[ISLANDWEAR v117]`: who wears what (`ISW117.looks`), cloth simulation, and the old drawing kept as a fallback. (`033-islandwear-v117.js` holds
   only its closing line and the rope system, in spite of its name.)
 - `012-v82…` `originalGarmentsFitted`, `originalHeadDress`: the 2 Nov version, with the chest cover, cap and red band.
 - `055zzz7-lisuna-body.js` Lisuna; `055zt-alvaro-mesh.js` and `055zy-alvaro-outfit.js` Mateo.

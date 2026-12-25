@@ -1,0 +1,110 @@
+{
+ "label": "E S M A R U   /   25 DECEMBER 2026   •   CLOTHES THAT TOUCH THE SKIN",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The Keilan's clothes: hide and rush on real bodies",
+   "sections": [
+    [
+     "What Jessie asked",
+     "24 December 2026: \"Make sure clothing looks like it fits right now it looks like it's floating closely around their bodies instead of interacting with the skin the way real fabric would.\" And: \"Just work on all of the clothes for the her people in general.\"",
+     "qa/keilan-clothes/close.jpg"
+    ],
+    [
+     "What stayed",
+     "Every garment, colour, pattern and length. docs/CLOTHING.md still says who wears what, and Jessie's close-up sheet says what it is made of."
+    ],
+    [
+     "The material",
+     "Goatskin with its hair on, sewn of several skins with thick plant cord, torn and paler at the edge. Rush skirts of hundreds of loose stems on a plaited band. Plaited capes with their pattern painted in soot. Fleece in locks. No wool, linen, cotton or metal."
+    ],
+    [
+     "On the body",
+     "Tops, sash, belt, beads, cuffs and sandals are cut to the person who wears them. Hide rests on what carries it, hangs slack over the hollows, ends on the skin with a soft shade beside it, and creases where the body bends."
+    ],
+    [
+     "Always covered",
+     "Women's chests, everyone's hips, and anyone under 18 from shoulder to knee, also when they kneel. A test looks for bare skin in every pose."
+    ],
+    [
+     "Still short of the mark",
+     "Short fleece capes bunch when an arm goes up. Sash ends and pouches hang a little stiffly. The villagers have the new cloth but have not been looked at one by one. Lisuna's and Mateo's own outfits and the Castilians come next."
+    ]
+   ],
+   "fixes": [
+    [
+     "The clothes in the game today do not meet this yet. The new ones are being fitted to it now.",
+     "Built on 25 December for the Keilan (the page before this one). The two leads and the Castilians follow."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The Keilan's clothes, 25 December",
+   "sections": [
+    [
+     "What they wear",
+     "The same clothes as before, now as real things: goatskin with the hair on, sewn with plant cord; rush skirts and plaited capes; a sash wound at the waist; sandals laced up the ankle; beads of clay, bone and shell."
+    ],
+    [
+     "How they live with it",
+     "On warm days they go light: bare shoulders, bare waists, men bare-chested. Capes go on in the cold and wet. The young wear a shift from shoulder to knee."
+    ],
+    [
+     "What clothes remember",
+     "They carry each person's own blood, dirt and rain. A wound in the chest soaks the hide there and runs down over the sash into the skirt."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "CLOTH16 and GARB16: the Keilan's clothes",
+   "sections": [
+    [
+     "What was built",
+     "055zzz7c (CLOTH16) draws what hangs, over the simulation in 032, and owns the one material both modules use. 055zzz7d (GARB16) measures each body by cutting it with planes and cuts tops, sash, beads, cuffs and sandals to it."
+    ],
+    [
+     "How it stays cheap",
+     "Each person's set is made once, a few milliseconds a frame, nearest first; the longest single piece of work was 26 ms in software drawing. Nothing is allocated while drawing. Three lists of triangles by distance; freed after a minute unseen."
+    ],
+    [
+     "While it is being made",
+     "The old clothes stay on until the new ones are ready, and come back if anything fails. S.garb16=false and S.cloth16=false switch the parts off."
+    ],
+    [
+     "The young",
+     "A child's shift: each half goes with its own thigh, so a raised knee stays covered."
+    ],
+    [
+     "The test",
+     "tests/keilan-clothes.cjs paints the skin a colour no garment has and looks for it at the chest, hips and thighs in five poses, front and back. PART=0/2 and PART=1/2 run side by side."
+    ],
+    [
+     "Not measured",
+     "A real phone; strong wind; sitting."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Real hide and rush, 25 December",
+   "images": [
+    [
+     "qa/keilan-clothes/close.jpg",
+     "Dara, Willa, Soren and Toma: plaited capes, rush skirts, goatskin."
+    ],
+    [
+     "qa/people-look/supper-3.jpg",
+     "The birthday supper in the new clothes."
+    ],
+    [
+     "qa/keilan-clothes/people.jpg",
+     "Everyone, standing and walking."
+    ],
+    [
+     "qa/keilan-look/1-day.jpg",
+     "Ralena, Asha, Oren, Dara and Ivo at noon."
+    ]
+   ]
+  }
+ }
+}

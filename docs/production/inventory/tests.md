@@ -70,6 +70,7 @@
 | [tests/hunger-body.cjs](../../../tests/hunger-body.cjs) | 24570 |
 | [tests/island-life.cjs](../../../tests/island-life.cjs) | 3188 |
 | [tests/keilan-check.cjs](../../../tests/keilan-check.cjs) | 5647 |
+| [tests/keilan-clothes.cjs](../../../tests/keilan-clothes.cjs) | 12107 |
 | [tests/keilan-look.cjs](../../../tests/keilan-look.cjs) | 14953 |
 | [tests/keilan-sentences.cjs](../../../tests/keilan-sentences.cjs) | 6956 |
 | [tests/kill-memory.cjs](../../../tests/kill-memory.cjs) | 5480 |
@@ -114,7 +115,7 @@
 | [tests/pale-performance.cjs](../../../tests/pale-performance.cjs) | 27164 |
 | [tests/pale-voice.cjs](../../../tests/pale-voice.cjs) | 16575 |
 | [tests/paths-check.cjs](../../../tests/paths-check.cjs) | 10227 |
-| [tests/people-look.cjs](../../../tests/people-look.cjs) | 13149 |
+| [tests/people-look.cjs](../../../tests/people-look.cjs) | 13506 |
 | [tests/pet-rigs.cjs](../../../tests/pet-rigs.cjs) | 1326 |
 | [tests/plant-life.cjs](../../../tests/plant-life.cjs) | 7467 |
 | [tests/plant-voice.cjs](../../../tests/plant-voice.cjs) | 2618 |

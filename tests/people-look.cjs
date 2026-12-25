@@ -31,7 +31,10 @@ async function inLab(browser){
   await page.waitForFunction(()=>window.LISUNA_BODY&&(LISUNA_BODY.lab||LISUNA_BODY.error),null,{timeout:120000});
   // the picture is drawn on request: a frame, then its pixels
   await page.evaluate(()=>cancelAnimationFrame(CHARLAB.raf));
-  const set=(state,view,yaw)=>page.evaluate(async([state,view,yaw])=>{CHARLAB.set({state,view,subject:0,hud:false});CHARLAB.people[0].yaw=yaw;for(let i=0;i<3;i++)CHARLAB.capture();return CHARLAB.capture()},[state,view,yaw]);
+  // their clothes are cut to the body a little at a time while the game runs (GARB16, 055zzz7d); here the picture waits for them
+  const set=async(state,view,yaw)=>{await page.evaluate(([state,view,yaw])=>{CHARLAB.set({state,view,subject:0,hud:false});CHARLAB.people[0].yaw=yaw;CHARLAB.capture()},[state,view,yaw]);
+    for(let i=0;i<40;i++){await ev('GARB16.finish();0');await page.evaluate(()=>CHARLAB.capture());if(await ev('![...GARB16.sets.values()].some(e=>e.state===0||e.state>1)')&&i>1)break;await page.waitForTimeout(25)}
+    return page.evaluate(()=>CHARLAB.capture())};
   const who=id=>{const p=CAST.find(p=>p.id==='orig.'+id);return page.evaluate(([w,js])=>{window.__who=w;return __fix111.ev(js)},[[p.id,p.dna,p.age||32,p.name],`(()=>{const [id,dna,age,name]=window.__who,p=CHARLAB.people[0],d=castDNA112(id,dna.sex);Object.assign(d,dna);d.castId=id;d._v=(d._v||1)+1;let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%9000;d.uid=91000+h;
     d.charlabOriginal=true;d.hhOriginalWear=true;d.hhOriginalRole=ORIG_WEAR_ROLES[name]||'walker';d.hhOriginalAge=age;d.out=originalWearPlainOutfits();p.dn=d;p.age=age;p.e.v.dna=d;p.e.v.name=name;p.e.v.age=age;p.e.v.native63=true;return id})()`])};
   // where a bone is on the picture, and the skin's colour just there

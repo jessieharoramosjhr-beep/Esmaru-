@@ -15,6 +15,8 @@
 | [game/characters/cheto/normal.png](../../../game/characters/cheto/normal.png) | 2816432 |
 | [game/characters/cheto/roughness.astc](../../../game/characters/cheto/roughness.astc) | 626436 |
 | [game/characters/cheto/roughness.png](../../../game/characters/cheto/roughness.png) | 410757 |
+| [game/characters/cloth/cloth-s.jpg](../../../game/characters/cloth/cloth-s.jpg) | 123851 |
+| [game/characters/cloth/cloth.jpg](../../../game/characters/cloth/cloth.jpg) | 568454 |
 | [game/characters/don-alvaro/albedo.2k.astc](../../../game/characters/don-alvaro/albedo.2k.astc) | 1871452 |
 | [game/characters/don-alvaro/albedo.astc](../../../game/characters/don-alvaro/albedo.astc) | 626436 |
 | [game/characters/don-alvaro/albedo.png](../../../game/characters/don-alvaro/albedo.png) | 5047341 |
