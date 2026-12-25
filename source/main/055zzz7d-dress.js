@@ -542,6 +542,8 @@ const GARB16 = (() => {
       const a = (rest > 1e-4 ? want : 1) * side, c = (rest > 1e-4 ? want : 1) * (1 - side); v[e + 7] = a * (1 - kl); v[e + 8] = a * kl; v[e + 9] = c * (1 - kr); v[e + 10] = c * kr; }
   }
   function* dress(M, w, mat, add) {
+    if (/-before$/.test(w.model || '')) w.wrist = 2;   /* Aulinai before she went missing: Lisuna's cord, but Lisuna had not cut her hair yet, so there is no braid to wear */
+    if (w.model && PEOPLE16.sewn(w.model)) { add.shade = sheet(1800); add.shade.fine = .5; yield* cuffs(M, w, mat, add); add(add.shade); return; }   /* a dress sewn for her (055zzz7b): only what is at her wrists is made here */
     const top = [], put = s => { if (w.cut === 'kid' || w.cut === 'shift') laps(M, s); top.push(s); return add(s); }; add.shade = put.shade = sheet(1800); add.shade.fine = .5; yield* tops(M, w, mat, put); if (late()) yield; if (w.cut === 'kid') yield* girdle(M, w, mat, add); else yield* waist(M, w, mat, add); if (late()) yield;
     if (w.cut !== 'kid') { yield* beads(M, w, mat, add, top); if (late()) yield; yield* tucked(M, w, mat, add); } if (!w.bareArms) yield* cuffs(M, w, mat, add); if (late()) yield; yield* feet(M, w, mat, add); add(add.shade);
   }
@@ -556,7 +558,7 @@ const GARB16 = (() => {
   }
   /* plaited cuffs, three or four rows of them */
   function* cuffs(M, w, mat, add) {
-    const K = M.K, r = q => q * K; for (let q = 0; q < 2; q++) { const O = M.O, y = O[(q ? 21 : 19) * 3 + 1], C = yield* limb(M, q, y + r(.002), y + r(w.wrist && q ? .152 : .078), r(.0095)); if (late()) yield; const n = w.rows || 3, tn = [];
+    const K = M.K, r = q => q * K; for (let q = 0; q < 2; q++) { const O = M.O, y = O[(q ? 21 : 19) * 3 + 1], C = yield* limb(M, q, y + r(.002), y + r(w.wrist === 1 && q ? .152 : .078), r(.0095)); if (late()) yield; const n = w.rows || 3, tn = [];
       for (let i = 0; i < n; i++) tn.push([y + r(.017 + i * .0098), r(.0053), r(.0012), i * 2 + q, r(-.0004)]); add(yield* wind(M, C, { cols: 28, th: r(.0034), mat: mat.cuff, seed: w.seed + q * 9 + 3, turns: tn, fine: .6 })); yield* rings(M, C, add.shade, mat.shade, [[y + r(.0115), -1, .8], [y + r(.022 + (n - 1) * .0098), 1, .8]], 29);
       if (w.clay && q === 0) add(yield* wind(M, C, { cols: 28, th: r(.0040), crease: r(.0012), mat: mat.clay, seed: w.seed + 31, turns: [[y + r(.060), r(.014), 0, 0, r(0)]], fine: .6 }));
       /* Aulinai's ochre cord, tied with two knots that are bigger than her wrist is thin (055zzz6: "Her wrists are thinner than the knots") */
@@ -564,7 +566,7 @@ const GARB16 = (() => {
         for (const e of [0, .10]) { const g = a0 + e * NL, L = onChart(C, 2, (t, k) => { k[0] = line(g / NL) - .002 * t; k[1] = g; }, r(.0062)), N = [L.m[0], L.m[1], L.m[2]], X = [N[2], 0, -N[0]]; bead(s, L.p[0], L.p[1], L.p[2], [X[0] * .9, .42, X[2] * .9], N, r(.0088), r(.0074), .85, mat.ochre, L.w, 0); bead(s, L.p[0] + N[0] * r(.002), L.p[1], L.p[2] + N[2] * r(.002), [-X[0] * .6, .8, -X[2] * .6], N, r(.0080), r(.0058), .8, mat.ochre, L.w, 0); ribbon(s, onChart(C, 7, (t, k) => { k[0] = line(g / NL) - r(.004) - r(.030 + .012 * e * 10) * t; k[1] = g + NL * .03 * t * (e ? 1 : -1); }, t => r(.0050 - .0030 * t)), { round: true, hw: r(.0022), mat: mat.ochre, taper: 1 }); } s.fine = .5; add(s); }
       /* and on the other arm Lisuna's own braid, wound from the wrist up (Jessie, 25 Dec 2026: Lisuna's hair was at her feet and she cut it when Aulinai went missing; "yes to her wearing the
          braid"). Three strands that pass over and under one another; the end tied off with the same ochre cord, and what is past the knot hangs loose (055zzzc, the first strand) */
-      if (w.wrist && q === 1) { const s = sheet(9000), turns = 5.2, up = t => y + r(.046) + r(.092) * t + r(.0026) * Math.sin(t * 11 + 1) + r(.0016) * Math.sin(t * 29), go = NL * .30, per = 9.5, th = t => 1 - .38 * t;
+      if (w.wrist === 1 && q === 1) { const s = sheet(9000), turns = 5.2, up = t => y + r(.046) + r(.092) * t + r(.0026) * Math.sin(t * 11 + 1) + r(.0016) * Math.sin(t * 29), go = NL * .30, per = 9.5, th = t => 1 - .38 * t;
         for (let e = 0; e < 3; e++) { const ph = e * TAU / 3, A = t => t * turns * per * TAU / 2 + ph; for (const u of [-.5, .5]) ribbon(s, onChart(C, 230, (t, k) => { k[0] = up(t) + r(.0047) * th(t) * Math.sin(A(t)) + r(.0017) * u * th(t); k[1] = go + t * turns * NL; }, t => r(.0036 + .0024 * Math.sin(A(t) * 2)) * th(t)), { round: true, hw: r(.0031), thin: .38, mat: mat.hair, wave: .22 }); }
         for (let e = 0; e < 26; e++) { const a = hash(e, 5, 1), t0 = hash(e, 9, 2) * .96, sg = hash(e, 3, 7) > .5 ? 1 : -1, l = .02 + .05 * a; ribbon(s, onChart(C, 7, (t, k) => { k[0] = up(t0 + l * t) + sg * r(.0075 + .0045 * Math.sin(t * 3.1) * a) * th(t0); k[1] = go + (t0 + l * t) * turns * NL; }, t => r(.006 + .005 * Math.sin(t * 3.1) * a)), { round: true, hw: r(.00042), mat: mat.hair, taper: 2 }); }   /* hairs that have worked loose */
         const g = go + turns * NL, L = onChart(C, 2, (t, k) => { k[0] = up(1); k[1] = g; }, r(.0036)), N = [L.m[0], L.m[1], L.m[2]], X = [N[2], 0, -N[0]]; for (const d of [-.0026, 0, .0026]) bead(s, L.p[0] + X[0] * r(d), L.p[1], L.p[2] + X[2] * r(d), X, N, r(.0056), r(.0025), .85, mat.ochre, L.w, 0);
@@ -786,13 +788,23 @@ const GARB16 = (() => {
       const f = PEOPLEHAIR16.fileOf(dn); if (!(f && PEOPLE16.own.has(f))) take(r, dn, age); } } catch (x) { api.err = 'body ' + String(x && x.stack || x).slice(0, 300); } bits = null; return r; }, { id: 'buildHuman@garb16', owner: 'claudeB', order: 900001 });
     /* anyone under eighteen is covered from shoulder to knee, near and far (Jessie) */
     if (typeof isw117Generic === 'function') { const g0 = isw117Generic; isw117Generic = function (dn, role, fem, kid, age) { const L = g0.apply(this, arguments); if (kid || age < 18) { L.top = 'shift'; L.sleeves = 1; if (L.skirt) L.skirt.len = L.skirt.len === 'calf' ? 'calf' : 'knee'; } return L; }; }
-    if (typeof isw117Draw === 'function') { const w0 = isw117Draw; isw117Draw = function (dn) { if (kids !== dn || !dn) return w0.apply(this, arguments); const st = ISW117.st.get(Number(dn.uid)), all = st && st.pieces; if (!all) return w0.apply(this, arguments); if (st.g16of !== all) { st.g16of = all; st.g16 = all.filter(p => p.kind !== 'skirt' && p.kind !== 'over' && p.kind !== 'tie'); } st.pieces = st.g16; try { return w0.apply(this, arguments); } finally { st.pieces = all; } }; }
+    /* under a sewn dress the old skirt goes. It is taken out as the state is asked for, not before: whoever takes a new pose gets a new state in the middle of a drawing
+       (032, isw117State), and with the old order that first picture still had the old skirt in it */
+    if (typeof isw117Draw === 'function') { const w0 = isw117Draw, s0 = isw117State, back = []; let bare = false;
+      isw117State = function () { const st = s0.apply(this, arguments); if (!bare || !st || st.pieces === st.g16) return st;
+        if (st.g16of !== st.pieces) { st.g16of = st.pieces; st.g16 = st.pieces.filter(p => p.kind !== 'skirt' && p.kind !== 'over' && p.kind !== 'tie'); st.g16sim = null; }
+        back.push(st, st.sim16); st.pieces = st.g16; st.sim16 = st.g16sim; return st; };
+      isw117Draw = function (dn) { if (kids !== dn || !dn || bare) return w0.apply(this, arguments); bare = true;
+        try { return w0.apply(this, arguments); } finally { bare = false; for (let i = 0; i < back.length; i += 2) { const st = back[i]; st.g16sim = st.sim16; st.sim16 = back[i + 1]; st.pieces = st.g16of; } back.length = 0; } }; }
     const take0 = PEOPLE16.take, drop0 = PEOPLE16.drop; PEOPLE16.take = function () { return taken = take0.apply(this, arguments) || null; }; PEOPLE16.drop = function () { taken = null; return drop0.apply(this, arguments); };
     HH.on('drawHumanMesh:before', function () { taken = null; mine = null; kids = null; }, { id: 'drawHumanMesh@garb16-first', owner: 'claudeB', order: 899999 });
     HH.on('drawHumanMesh:before', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
       const u = HU.prog && HU.prog.u; if (!u || !u.uGarb16) return; let hide = 0;
-      try { if (dn && api.usable() && !(opts && (opts.eyes16 || opts.armsOnly63 || opts.legsOnly1411 || opts.pale || opts.corpse63 && HU.prog._rot16))) { const look = lookOf(dn, age), m = taken; if (look) {
-        const d = Math.hypot(x - camEx, z - camEz), f = m ? m.name : null, own_ = !m && (() => { const q = PEOPLEHAIR16.fileOf(dn); return !!q && PEOPLE16.own.has(q); })(), e = own_ ? null : ask(m ? 'model:' + f : keyOf(dn, age), dn, look, f, d);
+      /* a dress sewn for someone (055zzz7b) is all they wear: the old clothes and the old skirt go, whatever the cloth settings say. The Pale keep their old
+         rags, but not the ones the story knows by name: Aulinai has her own dress, Lisuna's cord and Lisuna's braid */
+      const m = taken, no = opts && (opts.eyes16 || opts.armsOnly63 || opts.legsOnly1411 || opts.corpse63 && HU.prog._rot16), sewn = !no && !!dn && !!m && !!PEOPLE16.sewn(m.name); if (sewn) { hide = 2; kids = dn; }
+      try { if (dn && !no && api.usable() && !(opts && opts.pale && !sewn && !dn.storyWear16)) { const look = lookOf(dn, age); if (look) {
+        const d = Math.hypot(x - camEx, z - camEz), f = m ? m.name : null, own_ = !m && (() => { const q = PEOPLEHAIR16.fileOf(dn); return !!q && PEOPLE16.own.has(q); })(), e = own_ ? null : ask(m ? (sewn ? 'sewn:' : 'model:') + f : keyOf(dn, age), dn, look, f, d);
         if (e && e.state === 1 && d < reach() * 1.15) { mine = e; own.set(dn, e); hide = m ? 2 : 1; if (m) under(e); if (look.age < 18) kids = dn; } } } } catch (q) { mine = null; hide = 0; api.err = 'before ' + String(q && q.stack || q).slice(0, 300); }
       gl.useProgram(HU.prog.p); gl.uniform1f(u.uGarb16, hide);
     }, { id: 'drawHumanMesh@garb16', owner: 'claudeB', order: 900001 });

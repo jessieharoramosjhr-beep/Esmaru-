@@ -86,6 +86,33 @@ people the sheet doesn't cover and for ceremonies Jessie asks for.
 **Hair tells the story [J]:** keepers wear braids; walkers tie theirs back; hair cut short is mourning, punishment, or what
 Castilians do to islanders they baptize or enslave.
 
+## Aulinai's dress
+
+Jessie, 25 December 2026: "Have her wear the Same outfit as [Lisuna] but in Different color". Then: "Make sure the colors still make sense, and she has slight
+variations, and tears that lisuna doesn't have".
+
+| Part | Lisuna | Aulinai | How her people could have made the colour |
+|---|---|---|---|
+| Hide top | red-brown | dark, nearly black-brown | hides were dyed brown [S]; soot in the darkest folds [G] |
+| Over which shoulder | her left | her right | the same dress the other way round |
+| Sash | dark hide, knotted at her right hip | red ochre, knotted at her left hip | hides were dyed red [S], and red iron-oxide earth (*almagre*) was used on their pots [S]; rubbing it into hide is [G]. The colour of the cord she still wears |
+| Skirt | golden palm | grey-gold palm | the same plait after months of sun and salt [G] |
+| Pattern in band and neckline | dark red | yellow ochre | hides were dyed yellow [S]; with yellow earth is [G] |
+| Beads and drop | red clay and a dark drop | shell, and a sea shell cut to a drop | shells are on the Art Brief's list for the Keilan **[J]**; the drop's shape is [G] |
+
+The sources for the dyes are in "How it was made", below.
+
+**Her tears, which Lisuna's dress doesn't have:** a bite out of the hem on her left and smaller ones round it, a rip up her right thigh and a short one at the left, a slit under the
+ribs, a mended seam that has burst open on her back, the ragged edge of the piece over her arm. Strips of palm and ends of sinew hang from them. The hem is soiled. [G] Lisuna's was mended after every fall; since Aulinai went missing
+nobody has mended hers.
+
+- **Never on her:** bands of ochre or hand prints painted on her skin, blood and gore, bare breasts or hips. Every tear is placed so that she stays covered in every pose.
+- **Before she went missing** (the brown Aulinai kept for flashbacks, `aulinai-before`): the same dress whole, fresher in colour, no tears, no soil, and no braid on her arm, because Lisuna had not cut it yet.
+- **How it is made:** `tools/people/dress.py aulinai` (and `aulinai-before`) takes `game/characters/lisuna/clothes.*`, carries it to the other body from their measured outlines, lays it on the skin, turns it round, cuts the tears as real openings, hangs
+  the loose strips and paints a new picture for it. Files: `game/characters/people/aulinai-dress.*`. Drawn by PEOPLE16 (`SEWN`, 055zzz7b); GARB16 (055zzz7d) then makes only what is at her wrists. Test: `tests/aulinai-look.cjs`.
+- **For anyone else:** a new name in `LOOK` in that tool gives the same dress to another body in other colours. It also draws the sides of the skirt and the back of the sash properly, which Lisuna's own picture does not
+  (one photograph from the front, pulled out into stripes at the hips and shoulder). Lisuna's own could be painted again with it. Not done.
+
 ## Who wears what
 
 Roles and kin from the cast list (`CAST_JSON112`). "The sheet" is what the picture shows; "Where the game differed" is where the game
@@ -117,7 +144,7 @@ it stopped looking like the sheet.**
 | Kellan Fen, 78 | Counter | Dark sleeveless tunic; knee-length cape, tan and dark, with a pale band across the back; dark kilt with tan side panels | Two-tone cape, side panels |
 | Asha Wren, 32 | Singer, keeper of the Weaver's House; Dara's partner | Pale sleeveless dress **to the calf**; patterned mantle on the left shoulder; ochre belt with pouches at both hips | Dress stops at the knee; pouches |
 | Bram Vale, 50 | Roadman | **Pale shirt**; big curly fleece cape to the knee, dark across the shoulders behind; brown kilt with an ochre front panel | Dark top, and a cape that stops at the hip |
-| Aulinai, 19 | Lisuna's friend | Not on the sheet. Dark hide shift, ragged rush skirt, cord, shells | |
+| Aulinai, 19 | Lisuna's friend | **The same cut as Lisuna's, in her own colours** (Jessie, 25 Dec 2026; see "Aulinai's dress"): soot-dark hide over her right shoulder, red ochre sash knotted at her left hip, sun-bleached palm skirt, dark band with yellow ochre, shells and a sea-shell drop. Torn. Ochre cord at her left wrist, Lisuna's braid up her right arm | Before 25 Dec: a dark hide shift and a ragged rush skirt |
 
 **Hair on the sheet:** long, loose and wavy on most women, Lina in two braids; men tied back in a knot (Soren, Oren, Kellan, Bram) or
 short and curly (Dara, Tobin).

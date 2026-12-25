@@ -127,8 +127,10 @@ HH.islandNight=(()=>{
   C117_POSE.greeting16=(a,d,t)=>{
     const up=ease16((t-2.6)/.79)*(1-ease16((t-5.8)/1.1));
     const flick=Math.sin(Math.PI*clamp((t-3.33)/.39,0,1))+Math.sin(Math.PI*clamp((t-5.18)/.52,0,1));
-    a.ra=.12+2.16*up;a.rf=.2+up*(.36+flick*.22);a.rz=up*(-.49+.42*flick);
-    a.la=.14;a.lf=.32;a.T1[0]=-.09;a.H1[2]=-.07-.18*ease16((t-4)/1.5);
+    /* the hand comes up beside her head, clear of her face: this is the first time it is seen */
+    a.ra=.12+1.2*up;a.rf=.2+up*(1.5+flick*.3);a.rz=up*(.5-.2*flick);
+    /* the other arm hangs beside her (left to the idle it swung in through the skirt), and she keeps her face to Lisuna while she beckons */
+    a.la=.10;a.lf=.24;a.lz=-.05;a.T1[0]=-.09;a.H1[1]*=1-.85*up;a.H1[2]=-.07-.18*ease16((t-4)/1.5);
   };
   const view=drawViewModel;
   drawViewModel=function(){if(!live)return view.apply(this,arguments)};
@@ -397,7 +399,9 @@ HH.islandNight=(()=>{
           yaw:runner.yaw,anim:runner.anim,mvf:runner.mvf,pose:mode==='friend'?'grieve':reveal?'greeting16':null,k:reveal?.t||0,pale:{uid:dna.uid,k:['tilt']}});
         if(reveal){
           const t=reveal.t,q=reveal.close;
-          c117Light(q.x,q.y+.43,q.z,3.8,moon16,1.15,false);
+          // The moon, high and to one side. It used to hang at the lens like a flash and her pale skin lost all its shape.
+          {const dx=runner.x-q.x,dz=runner.z-q.z,m=Math.hypot(dx,dz)||1,fx=dx/m,fz=dz/m;
+            c117Light(runner.x-fx*.9+fz*1.3,c117Gy(runner.x,runner.z)+2.3,runner.z-fz*.9-fx*1.3,4.6,moon16,.85,false)}
           if(t>=2.15&&t<5.98){
             const push=S.reduce?0:ease16((t-2.15)/3.83)*.13;
             camera(q.x+(runner.x-q.x)*push,q.y,q.z+(runner.z-q.z)*push,reveal.face);

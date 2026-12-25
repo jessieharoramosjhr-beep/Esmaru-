@@ -147,6 +147,7 @@ Groomed offline by `tools/hair/lisuna.py`, drawn by `055zzz6za-strand-hair.js` (
 - [x] Her hair (above). Tests: `tests/hair-strands.cjs`, `tests/lisuna-body.cjs`.
 - [x] Ralena, Asha, Oren, Dara and Ivo: a face, skin, eyes, body, hands and hair of their own (`docs/research/PEOPLE-LOOK.md`). Tests:
   `tests/people-look.cjs`, `tests/keilan-look.cjs`.
-- [ ] Aulinai and Oswin, then Amara, Willa, Lina and the rest.
+- [x] Willa, Soren, Toma, Gil, and Aulinai, pale, with the brown girl she was kept for the memories (same page).
+- [ ] Oswin, Amara, Lina and the rest.
 - [ ] Mateo through the same light; his hair and hat.
 - [ ] Clothing: everything in points 1 to 3 and 5 above. Not built yet.
