@@ -23,7 +23,7 @@ HH.shots16 = (() => {
   const TAU = Math.PI * 2, RAD = Math.PI / 180, { abs, sin, cos, atan2, hypot, min, max, floor, exp, tan, sqrt, PI } = Math;
   const wrap = a => { a = (a + PI) % TAU; return a < 0 ? a + PI : a - PI; }, clip = (v, a, b) => v < a ? a : v > b ? b : v;
   const dead = v => abs(v) < .16 ? 0 : (v - Math.sign(v) * .16) / .84;
-  const M = { err: null, live: false, eyes: 'start', cuts: [], nCuts: 0, ms: 0, msMax: 0, frames: 0, tests: 0 };
+  const M = { err: null, live: false, eyes: 'start', cuts: [], nCuts: 0, nMoves: 0, ms: 0, msMax: 0, frames: 0, tests: 0 };
   const EYES = 0, BEHIND = 1, BESIDE = 2, AHEAD = 3, CLOSE = 4, HELD = 5, THROUGH = 6, FAR = 7;
   const NAME = ['Eyes', 'Behind', 'Beside', 'Ahead', 'Close', 'Held', 'Through', 'Far'];
   /* Moving shots. orb: degrees round from straight behind her (0 behind, 90 her side, 180 her face). d, run: metres away at
@@ -39,7 +39,7 @@ HH.shots16 = (() => {
      star, options]. star 1: kept when she runs. */
   const PLANS = {
     woods: { cues: [[0, EYES, 0, 1], [.1, BEHIND, 0, 1], [.4, THROUGH, HELD, 0, { both: 1 }], [.6, BEHIND, 0, 1]] },
-    lamp: { cues: [[0, BEHIND, 0, 1], [.35, AHEAD, 0, 0], [.6, FAR, HELD, 0, { back: 1 }], [.8, BEHIND, 0, 1]] },
+    lamp: { cues: [[0, BEHIND, 0, 1], [.35, AHEAD, HELD, 0, { back: 1 }], [.6, FAR, HELD, 0, { back: 1 }], [.8, BEHIND, 0, 1]] },
     home: { cues: [[0, BEHIND, 0, 0], [.35, HELD, THROUGH, 0], [.6, FAR, HELD, 1], [.85, BEHIND, 0, 1]] },
     weaver: { cues: [[0, HELD, THROUGH, 0], [.45, BEHIND, 0, 1]] },
     ridge: { loop: 1, end: 28, close: 1, cues: [[0, BEHIND, 0, 1], [0, BESIDE, 0, 0, { back: 1 }], [0, THROUGH, HELD, 0], [0, FAR, HELD, 1], [0, AHEAD, 0, 0]] },
@@ -126,7 +126,7 @@ HH.shots16 = (() => {
   const drawnYaw = (mesh, x, z, own) => IB82.M[mesh]?.yaw ? hash81(floor(x * 4), floor(z * 4), 77) * 6.2832 : own || 0;
   function nearWalk(x, z, r) { for (let k = 0; k < RT.n; k += 12) { const a = RT.x[k] - x, b = RT.z[k] - z; if (a * a + b * b < r * r) return true; } return false; }
   function grow() {
-    G.n = 0; G.head.fill(-1);
+    G.n = 0; G.head.fill(-1); LOGS.length = 0;
     try {
       for (const t of treeCanopies) {
         if (t.felled || t._phase === 'gone' || !nearWalk(t.x, t.z, 34)) continue; const p = typeof t._lk === 'string' ? t._lk.split(':') : null;
@@ -138,22 +138,32 @@ HH.shots16 = (() => {
     try { for (const it of SC82.items) if ((it.k === 'rock' || it.k === 'shrub' || it.k === 'broom' || it.k === 'fern') && nearWalk(it.x, it.z, 26)) { const m = profile(it.m); if (m >= 0) put(it.x, it.y, it.z, PTOP[m] * it.sy, it.s, m, it.yaw || 0); } } catch (_) {}
     try { if (typeof bushes16 === 'function') for (const b of bushes16()) if (nearWalk(b.x, b.z, 26)) { const m = profile(b.m); if (m >= 0) put(b.x, b.y, b.z, PTOP[m] * b.s, b.s, m, b.a || 0); } } catch (_) {}
   }
-  // A fallen trunk (mesh fall11, laid to rest by 055zzzzf): posts along its length, as thick as it is there.
-  function trunk(t, sx, sy) {
-    const m = round('#post', () => 1), E = typeof FALLEN16 !== 'undefined' && FALLEN16.M.get(Math.round(t.x * 4) * 16384 + Math.round(t.z * 4)); if (!E) { put(t.x, t.y + 1, t.z, .62 * sy, .34 * sy, m, 0); return; }
-    if (HH.shots16aside !== false) aside(t, E); const L = 5.5 * E.sx, c = cos(E.yaw), z = sin(E.yaw);
-    for (let d = 0; d <= L + .01; d += .8) { const u = d / E.sx, r = (u < 3.2 ? .34 - .14 * u / 3.2 : .2 - .12 * min(1, (u - 3.2) / 2.3)) * E.sy0, y = (u < 3.2 ? .28 - .04 * u / 3.2 : .24 - .06 * min(1, (u - 3.2) / 2.3)) * E.sy0; put(t.x + c * d, E.y0, t.z - z * d, y + r, r, m, 0); }
-  }
+  // Fallen trunks (mesh fall11, laid to rest by 055zzzzf when first drawn): posts along the length, as thick as it is there.
   // The walk was laid between living trees; a tree that fell since can lie right across it, and she would walk through the
   // wood. Such a trunk is turned to the nearest direction where it lies clear of the walk, or shortened until it does.
+  const LOGS = []; let logAt = 0;
+  function trunk(t, sx, sy) { if (LOGS.length < 60) LOGS.push({ t, sy, yaw: 9e9, sx: 0, was: 0, at: -1, key: Math.round(t.x * 4) * 16384 + Math.round(t.z * 4) }); }
+  function tend(all) {   // one trunk a frame; all of them when a walk begins
+    for (let n = all ? LOGS.length : min(1, LOGS.length); n > 0; n--) {
+      const L = LOGS[logAt = (logAt + 1) % LOGS.length], E = typeof FALLEN16 !== 'undefined' && FALLEN16.M.get(L.key); if (!E || E.yaw === L.yaw && E.sx === L.sx) continue;
+      if (E.yaw === L.was && L.at >= 0) { E.yaw = L.yaw; E.sx = L.sx; continue; }   // the ground changed and it was laid again
+      L.was = E.yaw; aside(L.t, E); L.yaw = E.yaw; L.sx = E.sx; if (L.at < 0) { L.at = G.n; const m = round('#post', () => 1), c = cos(E.yaw), z = sin(E.yaw), e = 5.5 * E.sx;
+        for (let d = 0; d <= e + .01; d += .8) { const u = d / E.sx, r = (u < 3.2 ? .34 - .14 * u / 3.2 : .2 - .12 * min(1, (u - 3.2) / 2.3)) * E.sy0, y = (u < 3.2 ? .28 - .04 * u / 3.2 : .24 - .06 * min(1, (u - 3.2) / 2.3)) * E.sy0; put(L.t.x + c * d, E.y0, L.t.z - z * d, y + r, r, m, 0); } }
+    }
+  }
   function clearOf(t, E, yaw) {   // metres of it that stay off the walk and near the ground
     const c = cos(yaw), z = sin(yaw), L = 5.5 * E.sx; let d = 0;
-    for (; d <= L; d += .5) { const X = t.x + c * d, Zz = t.z - z * d, r = .34 * E.sy0 + .55, g = c117Gy(X, Zz); if (d > 1 && abs(g - E.y0) > .75) break; let hit = false; for (let k = 0; k < RT.n && !hit; k += 2) { const a = RT.x[k] - X, b = RT.z[k] - Zz; if (a * a + b * b < r * r) hit = true; } if (hit) break; }
-    return d >= L ? L : d;
+    for (; d <= L; d += .5) {
+      const X = t.x + c * d, Zz = t.z - z * d, u = d / E.sx, r = (u < 3.2 ? .34 - .14 * u / 3.2 : .2) * E.sy0 + .6; if (d > 1 && abs(c117Gy(X, Zz) - E.y0) > .9) break;
+      let hit = false; for (let k = 0; k < RT.n && !hit; k += 2) { const a = RT.x[k] - X, b = RT.z[k] - Zz; if (a * a + b * b < r * r) hit = true; } if (hit) break;
+    }
+    return min(d, L);
   }
   function aside(t, E) {
-    const L = 5.5 * E.sx; let best = clearOf(t, E, E.yaw), by = E.yaw; if (best >= L) return;
-    for (let i = 1; i < 16 && best < L; i++) { const y = E.yaw + (i & 1 ? 1 : -1) * ((i + 1) >> 1) * PI / 8, m = clearOf(t, E, y); if (m > best + .4) { best = m; by = y; } }
+    const L = 5.5 * E.sx; let best = clearOf(t, E, E.yaw), by = E.yaw, hit = false; if (best >= L - .3) return;
+    for (let d = best; d <= L && !hit; d += .5) { const X = t.x + cos(E.yaw) * d, Zz = t.z - sin(E.yaw) * d; for (let k = 0; k < RT.n && !hit; k += 2) { const a = RT.x[k] - X, b = RT.z[k] - Zz; hit = a * a + b * b < 1.6; } }
+    if (!hit) return;   // it only lies uneven; it doesn't cross the walk
+    for (let i = 1; i < 24 && best < L - .3; i++) { const y = E.yaw + (i & 1 ? 1 : -1) * ((i + 1) >> 1) * PI / 12, m = clearOf(t, E, y); if (m > best + .4) { best = m; by = y; } }
     E.yaw = by; E.sx = max(.05, min(E.sx, best / 5.5)); M.aside = (M.aside || 0) + 1;
   }
   // Metres of clear air round a point (negative: inside a plant), up to 3.
@@ -194,7 +204,8 @@ HH.shots16 = (() => {
     W.far = sqrt(b); if (W.far > 9) W.stray = true; else if (W.far < 5) W.stray = false;   // off the walk altogether: she looks for it with her own eyes
     W.i = k; const y = RT.yaw[k], fx = -sin(y), fz = -cos(y), ax = P.x - RT.x[k], az = P.z - RT.z[k];
     const v = hypot(P.vx, P.vz), s1 = clip(k * RT.ds + clip(ax * fx + az * fz, -RT.ds, RT.ds), 0, RT.len), run = (v * 1.7 + .5) * dt; W.off = ax * cos(y) - az * sin(y);
-    W.s = fresh || abs(s1 - W.s) > 14 ? s1 : W.s + clip(s1 - W.s, -run, run);   // in a hairpin the nearest point leaps ahead; the lens must not W.v = fresh ? v : W.v + (v - W.v) * min(1, dt * 3);
+    W.s = fresh || abs(s1 - W.s) > 14 ? s1 : W.s + clip(s1 - W.s, -run, run);   // in a hairpin the nearest point leaps ahead; the lens must not
+    W.v = fresh ? v : W.v + (v - W.v) * min(1, dt * 3);
     // The pace the director counts on: what she has been doing, not the second she stood at a stump.
     if (v > .7) W.pace += (v - W.pace) * min(1, dt * .9);
     W.runT = v > 3.4 ? min(1.2, W.runT + dt) : max(0, W.runT - dt); if (W.runT > .9) W.run = true; else if (!W.runT) W.run = false;
@@ -211,7 +222,7 @@ HH.shots16 = (() => {
   const shot = () => ({ kind: 0, side: 1, orb: 0, d: 3, h: 1, fov: 45, x: 0, y: 0, z: 0, score: -1, at: 0, s: 0, end: 0, cue: 0, ok: false });
   const copy = (a, b) => { a.kind = b.kind; a.side = b.side; a.orb = b.orb; a.d = b.d; a.h = b.h; a.fov = b.fov; a.x = b.x; a.y = b.y; a.z = b.z; a.score = b.score; a.at = b.at; a.s = b.s; a.end = b.end; a.cue = b.cue; a.ok = b.ok; };
   const CUR = shot(), NXT = shot(), TRY = shot();
-  const D = { leg: '', t: 0, cue: 0, n: 0, step: 0, miss: 0, good: 0, from: 0, asked: '', side: 1, lost: 0, seen: true, sweep: 0, orb: 0, k: 1, now: 0, held: 0, eyesT: 0, lay: 0, tight: 0, why: '' };
+  const D = { leg: '', t: 0, cue: 0, n: 0, step: 0, miss: 0, good: 0, from: 0, asked: '', side: 1, lost: 0, seen: true, sweep: 0, orb: 0, k: 1, now: 0, held: 0, eyesT: 0, lay: 0, tight: 0, away: 0, up: 0, why: '' };
   const rig = k => k >= BEHIND && k <= CLOSE, placed = k => k >= HELD;
   const SHOT = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, fov: 45 };
 
@@ -219,44 +230,54 @@ HH.shots16 = (() => {
   // A crew lays its track before the actor walks. For every metre of the coming 40 the boom is tried in 27 directions round
   // her; then the smoothest way through is chosen, for Behind and for Beside and Ahead on either side. So the lens is
   // already on its way round a trunk when she gets there, and the director knows how long each shot will hold.
-  const WIN = 40, NF = 27, KM = 900, SMALL = 1 / 40;
-  const FAN = Float32Array.from([-40, -30, -20, -10, 0, 10, 20, 30, 40, -112, -102, -92, -82, -72, 72, 82, 92, 102, 112, -172, -164, -156, -148, 148, 156, 164, 172], a => a * RAD);
-  const GROUP = [{ kind: BEHIND, side: 0, a: 0, b: 9, min: 1.3 }, { kind: BESIDE, side: -1, a: 9, b: 14, min: 2.4 }, { kind: BESIDE, side: 1, a: 14, b: 19, min: 2.4 }, { kind: AHEAD, side: -1, a: 19, b: 23, min: 2.1 }, { kind: AHEAD, side: 1, a: 23, b: 27, min: 2.1 }];
+  const WIN = 40, NF = 36, KM = 900, SMALL = 1 / 32, LIFT = .72;
+  const FAN = Float32Array.from([-40, -30, -20, -10, 0, 10, 20, 30, 40, -112, -102, -92, -82, -72, 72, 82, 92, 102, 112, -172, -164, -156, -148, 148, 156, 164, 172, -40, -30, -20, -10, 0, 10, 20, 30, 40], a => a * RAD);   // the last nine: behind her again, with the lens lifted over rocks and low plants
+  const GROUP = [{ kind: BEHIND, side: 0, a: 0, b: 9, min: 1.5, up: 27 }, { kind: BESIDE, side: -1, a: 9, b: 14, min: 2.4 }, { kind: BESIDE, side: 1, a: 14, b: 19, min: 2.4 }, { kind: AHEAD, side: -1, a: 19, b: 23, min: 2.1 }, { kind: AHEAD, side: 1, a: 23, b: 27, min: 2.1 }];
   const RAY = new Uint8Array(KM * NF), RS = { m: 0, f: 0, m2: 0, f2: 9 };
-  const TRK = GROUP.map(() => ({ m0: 0, n: 0, all: false, o: new Float32Array(WIN + 1), r: new Float32Array(WIN + 1), t: -9 })), VAL = new Float32Array((WIN + 2) * 9), WAY = new Int8Array((WIN + 1) * 9), SMO = new Float32Array(WIN + 1);
+  const TRK = GROUP.map(() => ({ m0: 0, n: 0, all: false, o: new Float32Array(WIN + 1), r: new Float32Array(WIN + 1), h: new Float32Array(WIN + 1), t: -9 })), VAL = new Float32Array((WIN + 2) * 18), WAY = new Int8Array((WIN + 1) * 18), SMO = new Float32Array(WIN + 1);
   const groupOf = (kind, side) => kind === BEHIND ? 0 : kind === BESIDE ? (side < 0 ? 1 : 2) : kind === AHEAD ? (side < 0 ? 3 : 4) : -1;
-  // Clear metres from her chest out to the lens: walls, ground, wood and leaves. The boom is also the line of sight.
-  function boom(x0, y0, z0, o, d, h) {
-    const ux = sin(o), uz = cos(o); let r = .4;
+  // Clear metres from her chest out to the lens. Walls, rock and ground stop it anywhere. Leaves stop it where the lens would
+  // stand in them; with `leaf` (planning) also anywhere between: she runs through ferns, the picture shouldn't.
+  function boom(x0, y0, z0, o, d, h, leaf) {
+    const ux = sin(o), uz = cos(o), at = q => { const x = x0 + ux * q, z = z0 + uz * q; return max(y0 + .95 + (h - .95) * q / d, c117Gy(x, z) + .42); }; let r = .4;
     for (let q = .75; ; q += .4) {
-      if (q > d) q = d; const x = x0 + ux * q, z = z0 + uz * q, y = max(y0 + .95 + (h - .95) * q / d, c117Gy(x, z) + .42);
-      if (y > y0 + 2.4 || coll(x, y - .2, z, .2, .4) || room(x, y, z) < .18) return r; r = q; if (q >= d) return r;
+      if (q > d) q = d; const x = x0 + ux * q, z = z0 + uz * q, y = at(q);
+      if (y > y0 + 2.4 || coll(x, y - .2, z, .2, .4) || leaf && room(x, y, z) < leaf) break; r = q; if (q >= d) break;
     }
+    if (!leaf) while (r > .75 && room(x0 + ux * r, at(r), z0 + uz * r) < .05) r -= .3;
+    return r > .7 ? r : .4;
   }
   function survey(n) {   // a few directions a frame, nearest first; Behind before the rest
     const m0 = floor(W.s), hi = min(floor(RT.len), m0 + WIN, KM - 1), more = PLANS[RT.leg].rigs;
     if (RS.m < m0 || !RAY[m0 * NF]) { RS.m = m0; RS.f = 0; } if (RS.m2 < m0 || more && !RAY[m0 * NF + 9]) { RS.m2 = m0; RS.f2 = 9; }
     while (n-- > 0) {
-      let m, f; if (RS.m <= hi) { m = RS.m; f = RS.f; if (++RS.f >= 9) { RS.f = 0; RS.m++; } } else if (more && RS.m2 <= hi) { m = RS.m2; f = RS.f2; if (++RS.f2 >= NF) { RS.f2 = 9; RS.m2++; } } else return;
-      if (RAY[m * NF + f]) { n++; continue; } const R = RIG[f < 9 ? BEHIND : f < 19 ? BESIDE : AHEAD];
-      RAY[m * NF + f] = 1 + Math.round(boom(lerpAt(RT.x, m), lerpAt(RT.y, m), lerpAt(RT.z, m), lerpAt(RT.cam, m + .8) + FAN[f], R.run + .2, R.h) * 40);
+      let m, f; if (RS.m <= hi) { m = RS.m; f = RS.f < 9 ? RS.f : RS.f + 18; if (++RS.f >= 18) { RS.f = 0; RS.m++; } } else if (more && RS.m2 <= hi) { m = RS.m2; f = RS.f2; if (++RS.f2 >= 27) { RS.f2 = 9; RS.m2++; } } else return;
+      if (RAY[m * NF + f]) { n++; continue; } const R = RIG[f < 9 || f > 26 ? BEHIND : f < 19 ? BESIDE : AHEAD];
+      const x = lerpAt(RT.x, m), y = lerpAt(RT.y, m), z = lerpAt(RT.z, m), o = lerpAt(RT.cam, m + .8) + FAN[f], h = R.h + (f > 26 ? LIFT : 0), g = GROUP[f < 9 || f > 26 ? 0 : f < 14 ? 1 : f < 19 ? 2 : f < 23 ? 3 : 4]; let r = boom(x, y, z, o, R.run + .15, h, .26), leafy = 0;
+      if (r < R.d) { const q = boom(x, y, z, o, R.run + .15, h); if (q > r + .3 && q >= g.min && sees(x + sin(o) * q, max(y + h, c117Gy(x + sin(o) * q, z + cos(o) * q) + .42), z + cos(o) * q, x, y + 1.2, z)) { r = q; leafy = 128; } }   // leaves between, but her head and chest show over them
+      RAY[m * NF + f] = (1 + min(126, Math.round(r / SMALL))) | leafy;
     }
   }
-  function lay(gi, from) {   // choose the way through for one group; from: where the lens is now, or NaN
-    const g = GROUP[gi], T = TRK[gi], w = g.b - g.a, R = RIG[g.kind], d = W.run ? R.run : R.d, m0 = floor(W.s), top = min(floor(RT.len), KM - 1); let n = 0;
-    while (n <= WIN && m0 + n <= top && RAY[(m0 + n) * NF + g.b - 1]) n++;
+  // choose the way through for one group: direction and, behind her, height, one step a metre; from: where the lens is now, or NaN
+  function lay(gi, from) {
+    const g = GROUP[gi], T = TRK[gi], w = g.b - g.a, W2 = g.up ? w * 2 : w, R = RIG[g.kind], d = W.run ? R.run : R.d, m0 = floor(W.s), top = min(floor(RT.len), KM - 1), last = g.up ? g.up + w - 1 : g.b - 1; let n = 0;
+    while (n <= WIN && m0 + n <= top && RAY[(m0 + n) * NF + last]) n++;
     T.m0 = m0; T.n = n; T.all = m0 + n > top; T.t = D.now; if (!n) return;
-    for (let i = 0; i < w; i++) VAL[n * 9 + i] = 0;
-    for (let k = n - 1; k >= 0; k--) for (let i = 0; i < w; i++) {
-      const r = (RAY[(m0 + k) * NF + g.a + i] - 1) * SMALL, off = (abs(FAN[g.a + i]) - R.orb * RAD) / (25 * RAD), gap = max(0, d - r) / d; let b = 1e9, bj = i;
-      for (let j = max(0, i - 1); j <= min(w - 1, i + 1); j++) { const t = VAL[(k + 1) * 9 + j] + (j === i ? 0 : .22); if (t < b) { b = t; bj = j; } }
-      VAL[k * 9 + i] = b + off * off * .5 + gap * gap * 4 + (r < g.min ? 30 : 0); WAY[k * 9 + i] = bj;
+    for (let i = 0; i < W2; i++) VAL[n * 18 + i] = 0;
+    for (let k = n - 1; k >= 0; k--) for (let i = 0; i < W2; i++) {
+      const c = i % w, hi = i >= w, f = (hi ? g.up : g.a) + c, v = RAY[(m0 + k) * NF + f], r = ((v & 127) - 1) * SMALL, off = (abs(FAN[g.a + c]) - R.orb * RAD) / (25 * RAD), gap = max(0, d - r) / d, N = (k + 1) * 18,
+        near = max(0, d - min(c > 0 ? ((RAY[(m0 + k) * NF + f - 1] & 127) - 1) * SMALL : d, c < w - 1 ? ((RAY[(m0 + k) * NF + f + 1] & 127) - 1) * SMALL : d)) / d;   // room to either side of it as well: the middle of the gap, not its edge
+      let b = VAL[N + i], bj = i, t;
+      if (c > 0 && (t = VAL[N + i - 1] + .2) < b) { b = t; bj = i - 1; } if (c < w - 1 && (t = VAL[N + i + 1] + .2) < b) { b = t; bj = i + 1; }
+      if (g.up && (t = VAL[N + (hi ? i - w : i + w)] + .5) < b) { b = t; bj = hi ? i - w : i + w; }
+      VAL[k * 18 + i] = b + off * off * .5 + gap * gap * 5 + near * near * 1.6 + (v > 127 ? .45 : 0) + (hi ? .06 : 0) + (r < g.min ? 25 : 0); WAY[k * 18 + i] = bj;
     }
-    let i = 0, b = 1e9; for (let j = 0; j < w; j++) { const a = from === from ? (FAN[g.a + j] - from) / (10 * RAD) : 0, t = VAL[j] + a * a * .3; if (t < b) { b = t; i = j; } }
-    for (let k = 0; k < n; k++) { T.o[k] = FAN[g.a + i]; SMO[k] = (RAY[(m0 + k) * NF + g.a + i] - 1) * SMALL; i = WAY[k * 9 + i]; }
+    let i = 0, b = 1e9; for (let j = 0; j < W2; j++) { const a = from === from ? (FAN[g.a + j % w] - from) / (10 * RAD) : 0, u = from === from && g.up ? (j >= w ? 1 : 0) - D.up : 0, t = VAL[j] + a * a * .3 + u * u * .6; if (t < b) { b = t; i = j; } }
+    for (let k = 0; k < n; k++) { const c = i % w, hi = i >= w; T.o[k] = FAN[g.a + c]; T.h[k] = hi ? 1 : 0; SMO[k] = ((RAY[(m0 + k) * NF + (hi ? g.up : g.a) + c] & 127) - 1) * SMALL; i = WAY[k * 18 + i]; }
     for (let k = 0; k < n; k++) T.r[k] = min(SMO[k], SMO[max(0, k - 1)], SMO[min(n - 1, k + 1)]);
-    for (let q = 0; q < 2; q++) { for (let k = 0; k < n; k++) { let s = 0, c = 0; for (let j = max(0, k - 2); j <= min(n - 1, k + 2); j++) { s += T.o[j]; c++; } SMO[k] = s / c; } for (let k = 0; k < n; k++) T.o[k] = SMO[k]; }
+    for (let q = 0; q < 2; q++) { even(T.o, n); if (g.up) even(T.h, n); }
   }
+  function even(a, n) { for (let k = 0; k < n; k++) { let s = 0, c = 0; for (let j = max(0, k - 2); j <= min(n - 1, k + 2); j++) { s += a[j]; c++; } SMO[k] = s / c; } for (let k = 0; k < n; k++) a[k] = SMO[k]; }
   const along = (a, T, s) => { const q = clip(s - T.m0, 0, T.n - 1.001), i = max(0, floor(q)), j = min(T.n - 1, i + 1); return a[i] + (a[j] - a[i]) * max(0, q - i); };
   // Metres from s for which this travelling shot holds; a walk's end counts as forever.
   function holds(gi, s) { const T = TRK[gi], m = GROUP[gi].min; if (!T.n) return 0; let k = max(0, floor(s - T.m0)); const k0 = k; while (k < T.n && T.r[k] >= m) k++; return k >= T.n && T.all ? 99 : max(0, k - k0 - (s - T.m0 - k0)); }
@@ -303,8 +324,8 @@ HH.shots16 = (() => {
     if (NXT.ok && W.s > NXT.from + 3.5) NXT.ok = false;
     for (let left = 3; left > 0; left--) {
       if (!D.step) { const kind = want === THROUGH && D.n % 24 > 13 ? HELD : want; D.n++; D.good = 0; D.miss = 0; if (!offer(kind, D.n, opt, s0)) continue; D.step = 1; }
-      // One tree may pass between them. Two in a row, or one in the first two seconds, and it is not a shot.
-      if (sample(D.step - 1)) { D.good++; D.miss = 0; } else if (D.step < 5 || ++D.miss > 1 && D.step < 10) { D.step = 0; continue; }
+      // One tree may pass between them. Two, or one in the first three seconds, and it is not a shot.
+      if (sample(D.step - 1)) D.good++; else if (D.step < 6 || ++D.miss > 1) { D.step = 0; continue; }
       if (D.step++ >= STEPS) { D.step = 0; const q = judge(opt); if (q > 0 && (!NXT.ok || q > NXT.score)) { TRY.score = q; TRY.at = D.now; TRY.ok = true; TRY.end = TRY.from + D.good * stride(); copy(NXT, TRY); NXT.from = TRY.from; } }
     }
   }
@@ -315,13 +336,28 @@ HH.shots16 = (() => {
   const left = () => RT.len - W.s;
   function quiet() { return W.turn > 1 && RT.bend[W.i] < .7 && !speaking(); }
   function cutTo(N, why) {
-    const was = CUR.kind; copy(CUR, N); CUR.at = D.now; D.lost = 0; D.seen = true; D.sweep = 0; D.k = 1; D.tight = 0; D.eyesT = 0; NXT.ok = false; D.step = 0; D.asked = '';
+    const was = CUR.kind, from = was === EYES && N.kind === BEHIND, into = was === BEHIND && N.kind === EYES, move = !calm() && (into && M.live && MIX.k > .98 || from && MIX.seen);
+    if (move) { MIX.dir = from ? 1 : -1; MIX.t = 0; MIX.len = from ? (why === 'start' ? 1.9 : 1.25) : why === 'busy' ? .5 : .8; MIX.side = Z[ORB] >= 0 ? 1 : -1; if (into) { MIX.x = SHOT.x - P.x; MIX.y = SHOT.y - P.y; MIX.z = SHOT.z - P.z; MIX.yaw = SHOT.yaw; MIX.pitch = SHOT.pitch; MIX.fov = SHOT.fov; } } else MIX.dir = 0;
+    copy(CUR, N); CUR.at = D.now; D.lost = 0; D.seen = true; D.sweep = 0; D.k = 1; D.tight = 0; D.away = 0; D.up = CUR.kind === BEHIND ? clip((CUR.h - RIG[BEHIND].h) / LIFT, 0, 1) : 0; D.eyesT = 0; NXT.ok = false; D.step = 0; D.asked = '';
     if (CUR.kind && CUR.side) D.side = CUR.side;
-    if (rig(CUR.kind)) { const R = RIG[CUR.kind]; set(PATH, pathYaw()); set(ORB, CUR.orb); set(DIST, W.run ? R.run : R.d); set(HIGH, R.h); set(FOV, R.fov); set(BOOM, clip(CUR.d / Z[DIST], .3, 1)); set(AIM, R.aim); D.orb = CUR.orb; D.k = Z[BOOM]; feet(0, true); }
+    if (rig(CUR.kind)) { const R = RIG[CUR.kind]; set(PATH, pathYaw()); set(ORB, CUR.orb); set(DIST, W.run ? R.run : R.d); set(HIGH, CUR.h || R.h); set(FOV, R.fov); set(BOOM, clip(CUR.d / Z[DIST], .3, 1)); set(AIM, R.aim); D.orb = CUR.orb; D.k = Z[BOOM]; feet(0, true); if (move) MIX.side = Z[ORB] >= 0 ? 1 : -1; }
     else if (CUR.kind) { set(FOV, CUR.fov); feet(0, true); }
     if (CUR.kind) aim(0, true); stick.cut();
-    if (M.cuts.length > 80) M.cuts.shift(); M.nCuts++;
-    M.cuts.push({ t: +D.now.toFixed(2), leg: RT.leg, from: NAME[was], to: NAME[CUR.kind], why, s: +W.s.toFixed(1), of: +RT.len.toFixed(1), side: CUR.side, score: +CUR.score.toFixed(2), turn: +W.turn.toFixed(2), bend: +RT.bend[W.i].toFixed(2), speaking: speaking(), lasted: +D.t.toFixed(2) }); D.t = 0;
+    if (M.cuts.length > 80) M.cuts.shift(); if (move) M.nMoves++; else M.nCuts++;
+    M.cuts.push({ t: +D.now.toFixed(2), leg: RT.leg, from: NAME[was], to: NAME[CUR.kind], why, move, s: +W.s.toFixed(1), of: +RT.len.toFixed(1), side: CUR.side, score: +CUR.score.toFixed(2), turn: +W.turn.toFixed(2), bend: +RT.bend[W.i].toFixed(2), speaking: speaking(), lasted: +D.t.toFixed(2) }); D.t = 0;
+  }
+  // Between her shoulder and her eyes the lens moves, it does not cut: past the side of her head into her own view, and out
+  // again the same way. Minimum jerk (Flash & Hogan 1985), measured from where she is, so it starts and ends at her pace.
+  const MIX = { dir: 0, t: 0, len: 1, k: 1, side: 1, seen: false, x: 0, y: 0, z: 0, yaw: 0, pitch: 0, fov: 45, eye: 1.1 };
+  function blend(dt, L, a) {   // L: what her eyes see this frame. true while the lens is on its way
+    if (!MIX.dir) { MIX.k = CUR.kind ? 1 : 0; return false; }
+    MIX.t += dt; const u = min(1, MIX.t / MIX.len), e = u * u * u * (10 + u * (6 * u - 15)), k = MIX.k = MIX.dir > 0 ? e : 1 - e; if (u >= 1) { MIX.dir = 0; if (!CUR.kind) return false; }
+    if (MIX.dir < 0 || !CUR.kind) { SHOT.x = P.x + MIX.x; SHOT.y = P.y + MIX.y; SHOT.z = P.z + MIX.z; SHOT.yaw = MIX.yaw; SHOT.pitch = MIX.pitch; SHOT.fov = MIX.fov; }
+    const c = cos(L.yaw), s = sin(L.yaw), cx = L.x + c * .52 * MIX.side - s * .16, cz = L.z - s * .52 * MIX.side - c * .16, cy = L.y + .04, q = 1 - k, A = k * k, B = q * q, C = 2 * k * q;
+    SHOT.x = A * SHOT.x + B * L.x + C * cx; SHOT.y = A * SHOT.y + B * L.y + C * cy; SHOT.z = A * SHOT.z + B * L.z + C * cz;
+    SHOT.yaw = L.yaw + wrap(SHOT.yaw - L.yaw) * k; SHOT.pitch = L.pitch + (SHOT.pitch - L.pitch) * k; SHOT.fov = MIX.eye / RAD + (SHOT.fov - MIX.eye / RAD) * k;
+    // Her head stays in the picture until it has left it at the side; from there on it is her own view, without it.
+    const hx = L.x + s * .09 - SHOT.x, hz = L.z + c * .09 - SHOT.z, f = -(hx * sin(SHOT.yaw) + hz * cos(SHOT.yaw)), r = abs(hx * cos(SHOT.yaw) - hz * sin(SHOT.yaw)); if (a) a.eyes16 = f < .02 || r - .2 > f * (PIC.th || .8) || hypot(f, r) < .26; return true;
   }
   const RIDE = shot(), LOOK = shot();
   // A travelling shot of this kind from here: the side that holds longest, or null when it would hold under `need` seconds.
@@ -332,7 +368,7 @@ HH.shots16 = (() => {
       fresh4(i, false); const h = min(14, holds(i, W.s) / W.pace) + (GROUP[i].side === D.side ? 1.5 : 0); if (h > best) { best = h; g = i; }
     }
     if (g < 0 || holds(g, W.s) / W.pace < need) return null; const T = TRK[g], N = RIDE; N.kind = kind; N.orb = along(T.o, T, W.s + .4); N.side = N.orb >= 0 ? 1 : -1; N.d = min(W.run ? R.run : R.d, along(T.r, T, W.s)); N.h = R.h; N.fov = R.fov; N.score = best; N.s = W.s; N.ok = true;
-    const o = pathYaw() + N.orb; N.x = P.x + sin(o) * N.d; N.z = P.z + cos(o) * N.d; N.y = P.y + R.h; return N;
+    const o = pathYaw() + N.orb; if (kind === BEHIND) N.h += LIFT * along(T.h, T, W.s); if (need > 0) { const b = min(boom(P.x, P.y, P.z, o, N.d, N.h), boom(P.x + P.vx * .6, P.y, P.z + P.vz * .6, o, N.d, N.h)); if (b < (kind === BEHIND ? 1.7 : N.d * .85)) return null; N.d = b; } N.x = P.x + sin(o) * N.d; N.z = P.z + cos(o) * N.d; N.y = P.y + R.h; return N;
   }
   function behind() { const N = ride(BEHIND, 0); if (N) return N; const R = RIG[BEHIND]; RIDE.kind = BEHIND; RIDE.side = D.side; RIDE.orb = R.orb * D.side * RAD; RIDE.d = R.d; RIDE.h = R.h; RIDE.fov = R.fov; RIDE.score = 0; RIDE.ok = true; return RIDE; }
   function eyes() { LOOK.kind = EYES; LOOK.side = D.side; LOOK.score = 0; return LOOK; }
@@ -370,7 +406,7 @@ HH.shots16 = (() => {
     } else if (CUR.kind === EYES) {
       if (cues[D.cue][1] === EYES && !due) return; D.eyesT += dt; if (D.eyesT < 1.4 || speaking() && D.eyesT < 4) return;
       if (ready && check(NXT) && W.turn > .6) { cutTo(NXT, 'open'); return; }
-      const R = due && rig(c[1]) && ride(c[1], 5) || ride(BEHIND, min(5, left() / W.pace - .3)); if (R) { if (due) D.cue = next; cutTo(R, 'open'); } return;
+      const R = due && rig(c[1]) && ride(c[1], 5) || ride(BEHIND, min(MIX.k ? 5 : 3, left() / W.pace - .3)); if (R) { if (due) D.cue = next; cutTo(R, 'open'); } return;
     } else if (hold < .55 && (CUR.kind !== BEHIND || D.tight > .05)) {   // the track ends here
       if (ready && check(NXT) && D.t > 3) { if (due) D.cue = next; cutTo(NXT, 'over'); return; }
       if (CUR.kind !== BEHIND) { const R = ride(BEHIND, 2.5); if (R) { cutTo(R, 'over'); return; } }
@@ -378,8 +414,8 @@ HH.shots16 = (() => {
     if (!due || D.t < 5 || !quiet() || left() < 10 && !(plan.loop && CUR.kind !== BEHIND)) return;
     if (c[1] === EYES) { D.cue = next; cutTo(eyes(), 'cue'); return; }
     if (c[1] === CUR.kind && rig(CUR.kind)) { D.cue = next; return; }
-    if (ready && check(NXT)) { D.cue = next; cutTo(NXT, 'cue'); return; }
     if (rig(c[1])) { const R = ride(c[1], c[1] === BEHIND ? 3 : 5); if (R && (c[1] === BEHIND || differs(P.x, P.z, R.x, R.z, R.fov))) { D.cue = next; cutTo(R, 'cue'); return; } }
+    if (ready && check(NXT)) { D.cue = next; cutTo(NXT, 'cue'); return; }
     if (plan.loop && D.t > 16 || !plan.loop && next + 1 < cues.length && u > (c[0] + cues[next + 1][0]) / 2) D.cue = next;   // no such place on this stretch: on to the next idea
   }
 
@@ -408,32 +444,45 @@ HH.shots16 = (() => {
     // Height: look at her middle; the ground rising or falling ahead tips it a little.
     const Y = floorY(); let e = atan2(Y + h - O.y, d); if (CUR.kind === BEHIND) e = e * .55 + .45 * atan2(lerpAt(RT.y, min(RT.len, W.s + 5)) + .95 - O.y, d + 5);
     // Her head and her feet stay in it, by where she really is; the closer she is to leaving, the firmer the hand.
-    const dr = max(.3, hypot(P.x - O.x, P.z - O.z)), top = atan2(P.y + 1.42 - O.y, dr) - Math.atan(.86 * tv), foot = atan2(P.y - .02 - O.y, dr) + Math.atan((dr > 2 ? .95 : 1.6) * tv), e0 = e; if (foot > top) e = clip(e, top, foot); else e = top;
+    const dr = max(.3, hypot(P.x - O.x, P.z - O.z)), top = atan2(P.y + 1.42 - O.y, dr) - Math.atan(.86 * tv), near = clip((2.7 - dr) / 1, 0, 1), foot = atan2(P.y - .02 + .62 * near - O.y, dr) + Math.atan(.95 * tv), e0 = e; if (foot > top) e = clip(e, top, foot); else e = top;
     if (snap) { set(YAW, want); set(PIT, e); return; }
     const bx = atan2(-(P.x - O.x), -(P.z - O.z)), off = abs(wrap(bx - Z[YAW])) / Math.atan(th), hot = clip((off - .55) / .4, 0, 1), up = max(0, Z[PIT] - foot, top - Z[PIT]);
     turnTo(YAW, want + wrap(b + clip(wrap(bx - b), -.5, .5) - b) * hot, (placed(CUR.kind) ? 4.2 : 6) + 12 * hot * hot, dt); spring(PIT, e, 3.6 + min(12, up * 50), dt);
   }
   function lensFov(asp) { return (Z[FOV] + (asp < 1 ? 13 : 0)) * RAD; }
+  // The plan was made for the walk; she may stand beside it. Then the operator steps aside or lifts the camera: the nearest
+  // place round her with room, tried where she is and where she will be in a moment.
+  function aroundHer(R, d, now) {
+    const q = .3, x = P.x + P.vx * q, z = P.z + P.vz * q, p = Z[PATH]; let best = (d - now) / d * 4 - .35, bi = -1;
+    for (let i = 0; i < 18; i++) {
+      const a = FAN[i % 9], c = abs(a - Z[ORB]) / (40 * RAD) + (i > 8 ? .25 : 0); if (c >= best) continue; const h = R.h + (i > 8 ? LIFT : 0), r = min(boom(P.x, P.y, P.z, p + a, d, h), boom(x, P.y, z, p + a, d, h)), t = c + (d - r) / d * 4;
+      if (t < best) { best = t; bi = i; }
+    }
+    if (bi >= 0) { D.away = 1.4; D.orb = FAN[bi % 9]; D.up = bi > 8 ? 1 : 0; }
+  }
   function sweep() {   // ten times a second: is the track right where she really is, and is she still in sight
     const g = groupOf(CUR.kind, CUR.side), R = RIG[CUR.kind];
     if (R) {
-      const d = W.run ? R.run : R.d, o = Z[PATH] + Z[ORB], now = boom(P.x, P.y, P.z, o, d, R.h), soon = boom(P.x + P.vx * .35, P.y, P.z + P.vz * .35, o, d, R.h); D.k = min(now, soon) / d; if (now < d - .05 && now * 1.02 < Z[DIST] * Z[BOOM]) D.k = min(D.k, (now - .06) / d);
-      D.tight = now < .95 ? D.tight + .1 : 0; if (now > 1.5 && cameraBlocked104(SHOT.x, SHOT.y, SHOT.z, .16)) D.k = min(D.k, Z[BOOM] * .86);
+      const d = W.run ? R.run : R.d, o = Z[PATH] + Z[ORB], h = Z[HIGH], near = CUR.kind === BEHIND || CUR.kind === CLOSE, q = near ? .35 : .7, now = boom(P.x, P.y, P.z, o, d, h), soon = boom(P.x + P.vx * q, P.y, P.z + P.vz * q, o, d, h), m = min(now, soon);
+      D.k = max(near ? min(1.05, now) : 0, m) / d; if (now < d - .05 && now * 1.02 < Z[DIST] * Z[BOOM]) D.k = min(D.k, (now - .06) / d);
+      if (CUR.kind === BEHIND && m < d * .78 && D.away < .9) aroundHer(R, d, m);
+      D.tight = near ? now < 1 ? D.tight + .3 : now < 1.25 ? D.tight + .1 : 0 : m < d * .72 ? D.tight + .2 : 0;   // from the side or from in front the lens doesn't crowd her: it leaves
+      if (now > 1.5 && cameraBlocked104(SHOT.x, SHOT.y, SHOT.z, .16)) D.k = min(D.k, Z[BOOM] * .86);
     }
     lensAt(); D.seen = sees(O.x, O.y, O.z, P.x, P.y + 1.15, P.z) || sees(O.x, O.y, O.z, P.x, P.y + .6, P.z); D.lost = D.seen ? 0 : D.lost + .1;
   }
   function operate(dt) {
     feet(dt); const R = RIG[CUR.kind], g = groupOf(CUR.kind, CUR.side), t = D.now;
     if (R) {
-      const T = g >= 0 ? TRK[g] : null, near = CUR.kind === CLOSE && !calm() ? min(1, D.t / 9) : 0, d = (W.run ? R.run : R.d) - .35 * near * near * (3 - 2 * near), on = T && T.n > 1 && abs(W.off) < 2.5; if (on) D.orb = along(T.o, T, W.s + .5 + W.v * .3);
-      const k = min(D.k, on ? along(T.r, T, W.s + W.v * .5) / d : 1, 1);
-      swing(PATH, pathYaw(), 3.4, 1.15, dt); spring(ORB, D.orb, 2.2, dt); spring(DIST, d, 1.4, dt); spring(BOOM, k, k < Z[BOOM] ? 6 : 1.5, dt);
-      spring(HIGH, CUR.kind === BEHIND && CB.crouch ? .66 : R.h, 2.4, dt); spring(AIM, CB.crouch ? R.aim - .34 : R.aim, 2.4, dt);
+      const T = g >= 0 ? TRK[g] : null, near = CUR.kind === CLOSE && !calm() ? min(1, D.t / 9) : 0, d = (W.run ? R.run : R.d) - .35 * near * near * (3 - 2 * near), on = T && T.n > 1 && abs(W.off) < 2.5; D.away = max(0, D.away - dt); if (on && !D.away) { const s = W.s + .3 + W.v * .62; D.orb = along(T.o, T, s); D.up = GROUP[g].up ? along(T.h, T, s) : 0; }
+      const k = min(D.k, on && !D.away ? along(T.r, T, W.s + W.v * .5) / d : 1, 1);
+      swing(PATH, pathYaw(), 3.4, 1.15, dt); spring(ORB, D.orb, D.away ? 3.8 : 3, dt); spring(DIST, d, 1.4, dt); spring(BOOM, k, k < Z[BOOM] ? 6 : 1.5, dt);
+      spring(HIGH, CUR.kind === BEHIND ? (CB.crouch ? .66 : R.h) + LIFT * D.up : R.h, D.away ? 3.8 : 3, dt); spring(AIM, CB.crouch ? R.aim - .34 : R.aim, 2.4, dt);
     }
     aim(dt);
     // A person holding a heavy camera: two slow, unequal waves for each axis whose size also wanders, never a shake.
     const k = calm() ? 0 : ((placed(CUR.kind) ? .35 : .55) + min(1, W.v / 4) * .6) * (1 + .35 * sin(t * .43 + 2) * sin(t * .19)), sx = k * (.0042 * sin(t * 2.1) + .0026 * sin(t * 3.7 + 1.3)), sy = k * (.0034 * sin(t * 1.7 + .6) + .0024 * sin(t * 4.3 + 2.1));
-    SHOT.x = O.x; SHOT.y = O.y + k * .006 * sin(t * 2.9); SHOT.z = O.z; SHOT.yaw = Z[YAW] + sx + Z[LX]; SHOT.pitch = clip(Z[PIT] + sy + Z[LY], -1.3, 1.2); SHOT.fov = lensFov(cv.width / max(1, cv.height));
+    SHOT.x = O.x; SHOT.y = O.y + k * .006 * sin(t * 2.9); SHOT.z = O.z; SHOT.yaw = Z[YAW] + sx + Z[LX]; SHOT.pitch = clip(Z[PIT] + sy + Z[LY], -1.3, 1.2); SHOT.fov = lensFov(cv.width / max(1, cv.height)) / RAD;
   }
 
   // ---------- the stick in the picture ----------
@@ -452,7 +501,7 @@ HH.shots16 = (() => {
   function steer(ax, held, b, drag, dt, trail, leg) {
     try {
       const now = performance.now(), press = !!(b[8] && !b[10]) || held.has('KeyT'), plan = PLANS[trail ? leg : 'woods']; if (now - stick.last > 400) { stick.view = true; stick.on = false; }
-      stick.last = now; if (press && !stick.view && plan) flip(); stick.view = press; const live = M.live && wanted();
+      stick.last = now; if (press && !stick.view && plan) flip(); stick.view = press; const live = M.live && !!CUR.kind && wanted();
       const mx = dead(ax[0] || 0) + (held.has('KeyD') ? 1 : 0) - (held.has('KeyA') ? 1 : 0), mz = (held.has('KeyW') || held.has('ArrowUp') || b[12] || drag ? 1 : -dead(ax[1] || 0)) - (held.has('KeyS') || held.has('ArrowDown') ? 1 : 0);
       const lx = dead(ax[2] || 0) + (drag ? clip(drag.dx / 100, -1, 1) : 0) + (held.has('ArrowRight') ? 1 : 0) - (held.has('ArrowLeft') ? 1 : 0), ly = dead(ax[3] || 0) + (drag ? clip(drag.dy / 120, -1, 1) : 0);
       const k = trail?.freeze || trail?.busy ? 0 : min(1, hypot(mx, mz)), a = atan2(mx, mz), film = wanted() && plan && (live || D.leg === (trail ? leg : 'woods') && M.eyes !== 'start');
@@ -484,22 +533,36 @@ HH.shots16 = (() => {
   function mine() { const c = C117.cast; for (let i = 0; i < c.length; i++) if (c[i].who === 'Lisuna') return c[i]; return null; }
   // The pole has no body pose of its own (055zzzzzn), so a leap stays in her eyes; a vault and a climb are posed below.
   function busy(a, trail) { return PK119.a && (PK119.a.kind === 'polecross' || PK119.a.kind === 'poledrop') || P.inWater || a && a.pinEye16 > .05 || trail?.wood || typeof CLIFF16 !== 'undefined' && CLIFF16.a?.on; }
+  let px = 0, pz = 0;
+  function rest() { if (M.live) { M.live = false; M.eyes = 'scene'; } if (CUR.kind) CUR.kind = EYES; MIX.dir = 0; MIX.seen = false; D.back = true; stick.on = false; }   // a scene, or the walk without its picture
   function stage(act, trail, leg, route, end, progress, runner) {
     const t0 = performance.now();
     try {
-      const plan = wanted() && PLANS[leg]; if (!plan || end < 2) { if (CUR.kind) cutTo(eyes(), 'off'); M.live = false; M.eyes = plan ? 'short' : 'off'; return; }
-      const now = t0 / 1000, dt = last ? clip(now - last, 0, .1) : 0; last = now; D.now = now;
-      const fresh = RT.src !== route || RT.end !== end || RT.leg !== leg || D.leg !== leg;
-      if (RT.src !== route || RT.end !== end || RT.leg !== leg) bake(route, end, leg);
-      walker(dt, fresh); const a = mine(); survey(fresh ? 150 : 9);
-      if (fresh) { D.leg = leg; D.cue = 0; D.t = 0; D.asked = ''; NXT.ok = false; set(PATH, pathYaw()); set(LX, 0); set(LY, 0); for (let i = 0; i < TRK.length; i++) lay(i, NaN); const k = plan.cues[0][1]; cutTo(k === EYES ? eyes() : rig(k) && ride(k, 0) || behind(), 'start'); }
-      if (W.stray || busy(a, trail)) { if (CUR.kind) cutTo(eyes(), W.stray ? 'stray' : 'busy'); M.live = false; M.eyes = W.stray ? 'stray' : 'busy'; return; }
-      if (!rig(CUR.kind)) swing(PATH, pathYaw(), 3.4, 1.15, dt);
-      if (!still(plan, dt)) direct(dt);
-      D.sweep += dt; if (D.sweep >= .1) { D.sweep = 0; if (CUR.kind) sweep(); }
-      if (CUR.kind && D.tight > (plan.one || left() < 10 ? .45 : .15)) cutTo(eyes(), 'tight');
-      if (!CUR.kind) { M.live = false; M.eyes = 'shot'; return; }
-      operate(dt); act.camera = SHOT; if (a) a.eyes16 = false; M.live = true; M.eyes = '';
+      const plan = PLANS[leg], now = t0 / 1000, dt = last ? clip(now - last, 0, .1) : 0, gap = now - last; last = now; D.now = now; const L = act.camera, a = mine();
+      if (!plan || end < 2) { if (CUR.kind) { CUR.kind = EYES; MIX.dir = 0; } M.live = false; MIX.seen = true; M.eyes = plan ? 'short' : 'off'; return; }
+      if (failing()) { rest(); M.eyes = 'moment'; return; }
+      if (!wanted()) {   // her own eyes by choice: the lens goes in to them, and the walk is hers as it always was
+        if (CUR.kind) cutTo(eyes(), 'off'); if (blend(dt, L, a)) { act.camera = SHOT; M.live = true; return; } M.live = false; MIX.seen = true; M.eyes = 'off'; D.leg = ''; return;
+      }
+      const jump = hypot(P.x - px, P.z - pz) > 3, fresh = RT.src !== route || RT.end !== end || RT.leg !== leg || D.leg !== leg || D.back || jump; px = P.x; pz = P.z;
+      if (RT.src !== route || RT.end !== end || RT.leg !== leg) { bake(route, end, leg); tend(true); } else tend(false);
+      walker(dt, fresh); survey(fresh ? 150 : 9);
+      if (fresh) {   // a new walk, or back on it after a scene or a second try: open on the shot that belongs to this part of it
+        MIX.seen = MIX.seen && !D.back && !jump && gap < .3 && !CUR.kind; D.leg = leg; D.back = false; D.t = 0; D.asked = ''; NXT.ok = false; const u = W.s / max(1, RT.len); let i = 0; if (!plan.loop) while (i + 1 < plan.cues.length && plan.cues[i + 1][0] <= u) i++; D.cue = i;
+        set(PATH, pathYaw()); set(LX, 0); set(LY, 0); for (let g = 0; g < TRK.length; g++) lay(g, NaN); const k = plan.cues[i][1]; cutTo(k === EYES ? eyes() : rig(k) && ride(k, 0) || behind(), 'start');
+      }
+      if (CUR.kind && (W.stray || busy(a, trail))) cutTo(eyes(), W.stray ? 'stray' : 'busy');
+      const held = W.stray || busy(a, trail);
+      if (!held) {
+        if (!rig(CUR.kind)) swing(PATH, pathYaw(), 3.4, 1.15, dt);
+        if (MIX.dir >= 0 && !still(plan, dt)) direct(dt);
+        D.sweep += dt; if (D.sweep >= .1) { D.sweep = 0; if (CUR.kind) sweep(); }
+        if (CUR.kind && D.tight > (plan.one || left() < 10 || D.away > .5 ? .35 : .15)) cutTo(CUR.kind !== BEHIND && ride(BEHIND, 1.5) || eyes(), 'tight');
+      }
+      if (CUR.kind) operate(dt);
+      if (blend(dt, L, a)) { act.camera = SHOT; M.live = true; M.eyes = ''; MIX.seen = true; return; }
+      if (!CUR.kind) { M.live = false; MIX.seen = true; M.eyes = held ? W.stray ? 'stray' : 'busy' : 'shot'; return; }
+      act.camera = SHOT; if (a) a.eyes16 = false; M.live = true; M.eyes = ''; MIX.seen = false;
     } catch (e) { M.err = 'stage ' + (e.stack || e); M.live = false; }
     finally { const ms = performance.now() - t0; M.ms += ms; M.frames++; if (ms > M.msMax) M.msMax = ms; }
   }
@@ -519,13 +582,43 @@ HH.shots16 = (() => {
   function inPicture(x, y, z) { const dx = x - SHOT.x, dz = z - SHOT.z, f = -(dx * sin(SHOT.yaw) + dz * cos(SHOT.yaw)), r = dx * cos(SHOT.yaw) - dz * sin(SHOT.yaw); return f > .5 && abs(r / f) < PIC.th; }
 
   // ---------- the lens and everything that follows the view ----------
-  { const old = camFovY; camFovY = function (asp) { const f = old.apply(this, arguments); return M.live && HH.islandNight?.active ? lensFov(asp) / (C117.stage?.lens16 || 1) : f; }; }
+  // A shot is on the screen: the act runs, the walk owns the picture, and the slow close-up of a failure (MOMENT16) doesn't.
+  const failing = () => typeof MOMENT16 !== 'undefined' && !!MOMENT16.live && !!MOMENT16.live.aim;
+  const on = () => M.live && !!HH.islandNight?.active && !failing();
+  { const old = camFovY; camFovY = function (asp) { const f = old.apply(this, arguments); MIX.eye = f * (C117.stage?.lens16 || 1); return on() ? SHOT.fov * RAD / (C117.stage?.lens16 || 1) : f; }; }
+  // The compass and the diamond read the way the picture looks, not the way her body faces.
+  { const old = guideTick837; guideTick837 = function () { if (!on()) return old.apply(this, arguments); const y = P.yaw; P.yaw = SHOT.yaw; try { return old.apply(this, arguments); } finally { P.yaw = y; } }; }
+  // Sound: how loud a thing is depends on how far it is from HER ears; left and right are the picture's.
+  { const old = islandPan16; islandPan16 = function (out, dx, dy, dz, rx, rz, range) { return on() ? old.call(this, out, dx + camEx - P.x, dy + camEy - P.y - 1.27, dz + camEz - P.z, rx, rz, range) : old.apply(this, arguments); }; }
+  // The shadow map is laid where the lens looks.
+  const MID = [0, 0, 0];
+  HH.on('light116:center', function (c) { if (!on() || C117.stage?.centre) return c; const r = L116.R * .42; MID[0] = SHOT.x - sin(SHOT.yaw) * r; MID[2] = SHOT.z - cos(SHOT.yaw) * r; MID[1] = c117Gy(MID[0], MID[2]) + 2; return MID; }, { id: 'light116:center@shots16', owner: 'lead', order: 60 });
+  // A firefly right at the lens is a green square on the picture: those within reach of it go up out of sight.
+  { const old = drawAmbient; drawAmbient = function () { const F = on() && WX.fly; if (F) for (let o = 0; o < F.length; o += 4) { const a = F[o] - SHOT.x, b = F[o + 1] - SHOT.y, c = F[o + 2] - SHOT.z; if (a * a + b * b + c * c < 5) F[o + 1] += 60; } return old.apply(this, arguments); }; }
+  // Night on film is lit. People in a shot get a moon: more of the sky's light, a little less blue, and an edge of light from
+  // behind them, so they stand out from a dark wood. By day, and in her own eyes, nothing changes.
+  const NL = {}, NS = {}, PALE = [0, 0, 0]; let night = 0;
+  { const old = c117DrawActors; c117DrawActors = function (L) {
+    night = 0; if (!on()) return old.apply(this, arguments);
+    const sk = (L && L.sk) || HU.frame?.sk || skyState(); night = clip(1 - skyDay() * 1.6, 0, 1); if (!night) return old.apply(this, arguments);
+    const c = sk.sc, g = c[0] * .3 + c[1] * .59 + c[2] * .11, k = .72 * night; PALE[0] = c[0] + (g * .93 - c[0]) * k; PALE[1] = c[1] + (g * 1.01 - c[1]) * k; PALE[2] = c[2] + (g * 1.13 - c[2]) * k;
+    for (const q in sk) NS[q] = sk[q]; NS.sc = PALE; NS.lvl = sk.lvl * (1 + .62 * night); if (L) for (const q in L) NL[q] = L[q]; NL.sk = NS; try { return old.call(this, NL); } finally { night = 0; }
+  }; }
+  // Dark hair has no colour of its own at night, and the game's last colour step turns dark greys blue: it gets a plainer light.
+  const HL = {}, GREY = [0, 0, 0];
+  if (typeof STRAND16 !== 'undefined' && STRAND16.draw) { const old = STRAND16.draw; STRAND16.draw = function (e, R, B, O, y, L, o) {
+    if (!night || !L || !L.sc) return old.apply(this, arguments);
+    const c = L.sc, g = c[0] * .3 + c[1] * .59 + c[2] * .11; GREY[0] = c[0] + (g * 1.12 - c[0]) * night; GREY[1] = c[1] + (g * .96 - c[1]) * night; GREY[2] = c[2] + (g * .84 - c[2]) * night; for (const q in L) HL[q] = L[q]; HL.sc = GREY; HL.lvl = L.lvl * (1 - .22 * night); return old.call(this, e, R, B, O, y, HL, o);
+  }; }
+  { const old = light106; light106 = function (pr, x, z) {
+    const r = old.apply(this, arguments); if (night && pr && pr.u && pr.u.uRim && x != null) { let a = x - SHOT.x, b = z - SHOT.z; const l = hypot(a, b) || 1; a /= l; b /= l; const n = hypot(1, .7); gl.uniform4f(pr.u.uRim, a / n, .7 / n, b / n, .18 + .3 * night); } return r;
+  }; }
   // A step up, a vault, a climb and a landing are played by the player's own body in the open game (040). Here she is an
   // actor in her scene, and until she was seen from outside nothing posed her: her legs walked in the air.
   HH.on('poseBones:pose', function (A, D, dn, o) {
     try { if (o && o.chase16 && !o.eyes16 && M.live && !o._an119 && pk119Pose(A, D, dn, o)) { o._an119 = true; o.ol119 = 1; } } catch (e) { M.err = 'pose ' + e.message; }
   }, { id: 'poseBones:pose@shots16', owner: 'lead', order: 1192 });
-  function trace() { return { on: wanted(), live: M.live, eyes: M.eyes, err: M.err, leg: RT.leg, len: +RT.len.toFixed(1), s: +W.s.toFixed(1), off: +W.off.toFixed(2), kind: NAME[CUR.kind], side: CUR.side, cue: D.cue, t: +D.t.toFixed(2), next: NXT.ok ? NAME[NXT.kind] : '', tried: D.n, seen: D.seen, k: +Z[BOOM].toFixed(2), orb: Math.round(Z[ORB] / RAD), nCuts: M.nCuts, clutter: G.n, x: SHOT.x, y: SHOT.y, z: SHOT.z, yaw: SHOT.yaw, pitch: SHOT.pitch, fov: SHOT.fov, ms: M.frames ? +(M.ms / M.frames).toFixed(3) : 0, msMax: +M.msMax.toFixed(2), tests: M.tests, frames: M.frames, cuts: M.cuts }; }
-  return { M, steer, stage, shows, trace, PLANS, RIG, SHOT, lab: { offer, sample, judge, TRY, STEPS, stride, lay, GROUP, survey, RT, W, D, CUR, NXT, G, Z, TRK, RAY, RS, FAN, boom, room, cover, hill, sees, standRoom, backdrop, lerpAt, pathYaw, holds, bake }, get live() { return M.live; }, wanted, flip };
+  function trace() { return { on: wanted(), live: M.live, eyes: M.eyes, err: M.err, leg: RT.leg, len: +RT.len.toFixed(1), s: +W.s.toFixed(1), off: +W.off.toFixed(2), kind: NAME[CUR.kind], side: CUR.side, cue: D.cue, t: +D.t.toFixed(2), next: NXT.ok ? NAME[NXT.kind] : '', tried: D.n, seen: D.seen, k: +Z[BOOM].toFixed(2), orb: Math.round(Z[ORB] / RAD), tight: +D.tight.toFixed(2), mix: +MIX.k.toFixed(2), nCuts: M.nCuts, nMoves: M.nMoves, clutter: G.n, x: SHOT.x, y: SHOT.y, z: SHOT.z, yaw: SHOT.yaw, pitch: SHOT.pitch, fov: SHOT.fov, ms: M.frames ? +(M.ms / M.frames).toFixed(3) : 0, msMax: +M.msMax.toFixed(2), tests: M.tests, frames: M.frames, cuts: M.cuts }; }
+  return { M, steer, stage, rest, shows, trace, PLANS, RIG, SHOT, lab: { offer, sample, judge, TRY, STEPS, stride, lay, GROUP, survey, RT, W, D, CUR, NXT, G, Z, TRK, RAY, RS, FAN, boom, room, cover, hill, sees, standRoom, backdrop, lerpAt, pathYaw, holds, bake }, get live() { return on(); }, wanted, flip };
 })();
 /* ===================== [SHOTS 16] END ===================== */

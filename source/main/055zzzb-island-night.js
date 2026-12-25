@@ -409,7 +409,7 @@ HH.islandNight=(()=>{
             lens.pitch+=(reveal.pitch-lens.pitch)*(1-u);
           }
         }
-        if(mode==='chase'&&!reveal&&act.camera===lens)HH.shots16?.stage(act,trail,trail?stop:'woods',route,end,progress,lost?null:runner);
+        if(mode==='chase'&&!reveal&&act.camera===lens)HH.shots16?.stage(act,trail,trail?stop:'woods',route,end,progress,lost?null:runner);else HH.shots16?.rest();
         if(mode==='friend'){
           // Sit at her height. Keep both faces in the same plane, with a
           // clear sight line past the trees from the same side of the pair.
