@@ -26,11 +26,11 @@ float sp16h(float n){return fract(sin(n*91.345)*47453.5453);}
    /* the pair went in at the start of the drag */
    vec2 q=vec2(u-u0,(v-vc)*.32);float ho=min(length(q-vec2(0.,.028)),length(q+vec2(0.,.028)));bead=max(bead,1.-smoothstep(.012,.019,ho));wel=max(wel,1.-smoothstep(.02,.085,ho));}
   float fr=uSp16.w<0.?0.:1.,milk=max(0.,uSp16.z),red=abs(uSp16.w);
-  float bl=vn(vec2(u*2.3+ar,v*.8)),bs=vn(vec2(u*9.+ar,v*3.)),pt16=smoothstep(.50,.66,bl*.75+bs*.25)*am;
+  float bl=vn(vec2(u*2.3+ar,v*.8)),bs=vn(vec2(u*9.+ar,v*3.)),wr=smoothstep(.1,.55,u),/* the arm's skin ends at the wrist, where the hand begins: milk and redness thin out before it */pt16=smoothstep(.50,.66,bl*.75+bs*.25)*am*wr;
   al*=mix(vec3(1.),vec3(1.12,.62,.56),clamp(wel*.62*am+pt16*red*.8,0.,.85));
   float bump=smoothstep(.72,.82,vn(vec2(u*21.,v*7.)))*pt16*red;al=mix(al,al*vec3(1.18,1.05,.92),bump*.6);
   al=mix(al,vec3(.10,.008,.006),cut*.86);al=mix(al,vec3(.17,.006,.005),bead*.92);
-  float mk=smoothstep(.54,.62,vn(vec2(u*1.7+4.,v*1.1+ar)))*smoothstep(.35,.6,bs)*milk*am;al=mix(al,vec3(.72,.71,.64),mk*.82);
+  float mk=smoothstep(.54,.62,vn(vec2(u*1.7+4.,v*1.1+ar))-.12*(1.-wr))*smoothstep(.35,.6,bs)*milk*am*wr;al=mix(al,vec3(.72,.71,.64),mk*.82);
   float sh=max(bead*fr,mk);spP=mix(spP,80.,sh);spI=mix(spI,.5,sh);spI=mix(spI,.2,bump);}
 `;
   const mk0 = mkProg; mkProg = function (vs, fs) { if (typeof fs === 'string' && fs.includes(A) && fs.includes(Z)) { fs = fs.replace(A, A + FN).replace(Z, BODY + Z); M.patched++; } return mk0.apply(this, arguments.length ? [vs, fs] : []); };
