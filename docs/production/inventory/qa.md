@@ -574,6 +574,7 @@
 | [qa/torch/2-torch-lit.png](../../../qa/torch/2-torch-lit.png) | 1210038 |
 | [qa/torch/3-torch-raised.png](../../../qa/torch/3-torch-raised.png) | 1206797 |
 | [qa/torch/4-torch-arson.png](../../../qa/torch/4-torch-arson.png) | 1348591 |
+| [qa/true-light/0-first-look.jpg](../../../qa/true-light/0-first-look.jpg) | 337492 |
 | [qa/two-steps-out/01-the-bar.png](../../../qa/two-steps-out/01-the-bar.png) | 164410 |
 | [qa/two-steps-out/02-the-shore.png](../../../qa/two-steps-out/02-the-shore.png) | 340812 |
 | [qa/two-steps-out/03-her-foot.png](../../../qa/two-steps-out/03-her-foot.png) | 378425 |

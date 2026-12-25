@@ -1,0 +1,113 @@
+{
+ "label": "E S M A R U   /   25 DECEMBER 2026   •   TRUE LIGHT",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "True light",
+   "sections": [
+    [
+     "What Jessie asked",
+     "25 December 2026: \"Level up the lighting system in the game in general so we can get that hyper/photo realism\". \"Make sure the lighting hits all the objects extremly well to capture the realism, the rocks, plants, homes, skin, etc\". \"It should feel like looking at recorded footage\". The fog and the water too."
+    ],
+    [
+     "One light for everything",
+     "Ground, rock, plants, homes, skin, cloth and water are lit by the same sums. If a thing looks lit by some other light than what stands beside it, that is a fault.",
+     "qa/true-light/look-land-evening.jpg"
+    ],
+    [
+     "Shade has a shape",
+     "Every hill, house, tree and person throws a shadow, out to the horizon, and long ones when the sun is low. A hollow and the foot of a cliff see less sky and are darker. What stands in shade is lit by the sky above and by light thrown up off sunny ground, so a face in shade is dark but never a black hole."
+    ],
+    [
+     "Fire",
+     "Strong beside the flame, gone a few steps away. People, trunks and stones throw soft shadows away from it that move with the flame. In damp air and fog a flame has a glow round it.",
+     "qa/true-light/1-her-own-shadow.jpg"
+    ],
+    [
+     "The camera",
+     "Everything is exposed as a film camera would: a little open in deep shade, closed down in full sun and when it looks into a low sun, over about a second. Highlights hold their colour."
+    ],
+    [
+     "Night",
+     "Dark and grey, with a little cold in it. Not blue. Colour comes back only near a flame.",
+     "qa/true-light/4-night.jpg"
+    ],
+    [
+     "Fog and haze",
+     "Bright toward the sun, dull away from it, dark where a hill or a wood stands in the way, which is where shafts of light come from. Far trees keep their body and fade as the land behind them does."
+    ],
+    [
+     "Water",
+     "The sun, the moon and every flame draw a broken path on it. Waves leaning toward you against a low sun glow green. In the shallows nets of light move over the bed. Wet sand is half as bright as dry.",
+     "qa/true-light/look-sea-evening.jpg"
+    ],
+    [
+     "What is documented",
+     "Sun and shade, leaf, rock, wet sand, wave slopes and lamps in fog have sources; no figure was found for black sand or for haze on these islands. The strengths are judged by eye. Sources and gaps: docs/LIGHT.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "True light",
+   "sections": [
+    [
+     "The piece",
+     "source/main/055zzzzzy-true-light.js (TLIGHT16), with the sums in 031 (world light) and small changes in 039 (mist), 055zzzzz1 (stone and turf) and 055zzzzz2 (sea). HH.trueLight16.M holds the live numbers; M.on = false switches the module off."
+    ],
+    [
+     "Far shade",
+     "One 320 by 328 texture for the whole island: how high the shadow of the sun or moon stands over each metre, for hills alone and with houses and trees, how much sky is open, and the ground's height. One sweep away from the light, 40 rows a frame, only when the light has moved or the ground has changed."
+    ],
+    [
+     "Fire shadows",
+     "Four rows of the same texture, one for each of the four nearest lights (two on Performance): by angle, how far off somebody stands and how high. Built from people, animals, trunks and props each frame without new objects."
+    ],
+    [
+     "Frame rules",
+     "Two or three texture reads a pixel, no pass over the screen, no second shadow map. The old top-down shadow picture (009) is not rebuilt while this light is on. Texture unit 1 carries the new texture."
+    ],
+    [
+     "For anyone writing a shader",
+     "Patched shaders get all of it for free. Keep the strings listed in 031 and 039 as they are. Baked block shade (vL.x, vL.z) is eased outdoors by l116x and l116z and kept in caves."
+    ],
+    [
+     "Tests",
+     "tests/true-light.cjs, PART=shade, fire, eye or look. Pictures in qa/true-light. Nothing has been tried on a real phone or graphics card."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "True light",
+   "sections": [
+    [
+     "What Jessie asked",
+     "25 December 2026: \"Level up the lighting system in the game in general so we can get that hyper/photo realism\"; the fog and the water too; \"It should feel like looking at recorded footage\"."
+    ],
+    [
+     "What light does in the world",
+     "It is one light for the whole island. Hills, houses, trees and people throw shadows as far as you can see. Under a cliff it is darker than on the ridge. A fire lights whoever sits by it and throws their shadow on the ground behind them; a few steps away it is night. In fog a flame has a glow round it before you see what is lit."
+    ],
+    [
+     "What it means for play",
+     "Shade and dark are places. You can see from far off where the sun reaches a slope, and a person who sits between you and a fire is a dark shape. Out of a cave or a house the day is blinding for a second, and in from the sun you see little until your eyes open."
+    ],
+    [
+     "The sea",
+     "The sun, the moon and every flame draw a path on the water toward whoever looks. A low sun shines green through the waves that lean toward you."
+    ],
+    [
+     "Where it is written down",
+     "docs/LIGHT.md: sources, what was wrong, what is built and what is not known. The Reference Art Brief has the look, the Development Notes the workings."
+    ]
+   ],
+   "fixes": [
+    [
+     "far trees dissolve into the haze instead of popping",
+     "far trees keep their body and fade only as the land behind them does (since 25 December 2026)",
+     "part"
+    ]
+   ]
+  }
+ }
+}

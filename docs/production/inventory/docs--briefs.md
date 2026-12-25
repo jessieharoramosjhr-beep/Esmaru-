@@ -14,4 +14,4 @@
 | [docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf](../../briefs/Esmaru-v1.10-Playtest-Screenshots.pdf) | 52257305 |
 | [docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx](../../briefs/Esmaru-v1.10-Reference-Art-Brief.docx) | 10294951 |
 | [docs/briefs/PLAYTEST-LOG.md](../../briefs/PLAYTEST-LOG.md) | 9481 |
-| [docs/briefs/README.txt](../../briefs/README.txt) | 15478 |
+| [docs/briefs/README.txt](../../briefs/README.txt) | 16004 |

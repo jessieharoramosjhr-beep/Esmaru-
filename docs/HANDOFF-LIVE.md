@@ -4,6 +4,25 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## True light: the lighting system for the whole game, 25 Dec: UNFINISHED, NOT ON MAIN (written; most of its tests still to run)
+
+- Jessie, 25 Dec: "Level up the lighting system in the game in general so we can get that hyper/photo realism"; "Make sure the lighting hits all the objects extremly well to capture the realism, the rocks, plants, homes, skin, etc";
+  "Make sure the fog also gets that lighting update as well"; "Also the water, make sure the lighting looks extremely photo realistic on the water". Sources, what was wrong and what is built: `docs/LIGHT.md`.
+- **Built:** TLIGHT16 (`055zzzzzy-true-light.js`): shade to the end of the view, open sky, shadows round fires, the eye. The sums every lit thing shares are in 031 (`l116far`, `l116open`, `l116stand`, `l116air`, `l116eye`, `l116x`).
+  Mist 039, sun shafts 014, water 055zzzzz2 (light through waves, nets of light on a shallow bed, fire and lamp paths), leaves in shade 055zzzzz5, turf banks 055zzzzz1.
+- **Decisions:** no pass over the screen and no second shadow map (phones); light is multiplied in the screen's own scale as before, so flames fall with about 1 over the distance; the old top-down shadow picture is no longer rebuilt.
+- **To try values live:** `TLIGHT16.M` (`ex` the eye, `haze`, `dim`, `glow`, `roof`, `ms` its own cost). `TLIGHT16.M.on=false` turns it off.
+- **State:** all of it is written and was looked at bit by bit on a live browser (noon, evening, night, a fire, a figure by the sea). The regressions have **not** been run with it, so take nothing for finished.
+- **Seen so far:** `PART=shade node tests/true-light.cjs` all pass (far shade agrees with a straight count at 97.3% and 97.9% of 1500 places; no page errors). First pictures: `qa/true-light/0-first-look.jpg` (noon, out of a cave, a low sun, the supper).
+- **Still to do before it goes to main, in this order:**
+  1. `node tests/true-light.cjs` with `PART=fire`, `eye` and `look`, one at a time; pictures land in `qa/true-light`. Look at every one, by day, at dusk, at night, in fog and at the sea.
+  2. The regressions, two browsers at most at once: `story`, `eagle-eye`, `dragon-tree`, `people-look`, `keilan-look`, `only-words`, `supper-ground` (PART=light), `gil`, `the-moment`; `smooth-frame` alone.
+  3. If something looks wrong, set `TLIGHT16.M.on=false` in the console first: that says whether this light is the cause.
+  4. Look hard at: black sand at noon (it must stay black), white petals (they must not glow), dusk on brown skin, the shore, fog at night by a fire, mist at dawn.
+  5. The brief pages are written, not applied. Once the pictures they name are in `qa/true-light`: `python3 tools/briefs/lead_page.py tools/briefs/update-2026-12-25c.json`, and correct the paragraph in `docs/briefs/README.txt`.
+  6. Then `python3 tools/catalog-repo.py` after `git add`, commit, and fast-forward `main`.
+- **Known:** the sun's glare at dawn is still wide. Calima (Saharan dust) is researched and not built. The time caves have their own dark look and were not relit. No real phone or graphics card tried.
+
 ## Supper on the ground, "Open your hand", and the lamp's light, 25 Dec: BUILT, NOT ON MAIN YET (last checks open)
 
 - Jessie, 25 Dec: "In the first mission, the supper, take the table out and make them eat on the ground sitting cross cross"; "Also create animations for the open your hand part"; then, on seeing it: "the lighting on their

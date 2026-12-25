@@ -162,6 +162,7 @@
 | [tests/time-caves.cjs](../../../tests/time-caves.cjs) | 7426 |
 | [tests/title-iphone.cjs](../../../tests/title-iphone.cjs) | 14308 |
 | [tests/torch.cjs](../../../tests/torch.cjs) | 12764 |
+| [tests/true-light.cjs](../../../tests/true-light.cjs) | 13015 |
 | [tests/two-steps-out.cjs](../../../tests/two-steps-out.cjs) | 22091 |
 | [tests/vale-footing.cjs](../../../tests/vale-footing.cjs) | 5696 |
 | [tests/valley-voices.cjs](../../../tests/valley-voices.cjs) | 2014 |

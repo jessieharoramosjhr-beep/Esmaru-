@@ -1,0 +1,59 @@
+# Light: how the island is lit
+
+Jessie, 25 December 2026: "Level up the lighting system in the game in general so we can get that hyper/photo realism". "Make sure the lighting hits all
+the objects extremly well to capture the realism, the rocks, plants, homes, skin, etc". "Make sure the lighting, shadows, physics, gravity, are amazing. It
+should feel like looking at recorded footage". "Make sure the fog also gets that lighting update as well". "Also the water, make sure the lighting looks
+extremely photo realistic on the water".
+
+[S] is from a source, [G] is a game choice made from it. "Summary" means only a search summary of the source could be read from here, not the source itself.
+
+## What was wrong
+
+1. Shadows ended 44 m from the eye. Past that, every slope, wood and house was lit the same on all sides.
+2. A fire shone straight through people, trunks and stones, and was nearly as bright at four metres as at one.
+3. Haze turned far things into one colour. Nothing glowed in it.
+4. Nights were painted blue three times over: the sky's colour, the moon's colour and the last colour step.
+5. The eye saw the floor of a wood and a noon beach alike. A camera does not.
+6. Water threw back the sun and the sky, but no fire, and no light came through a wave.
+
+## What the real thing does
+
+| What | Source | Used for |
+|---|---|---|
+| Full sun is about 120,000 lux, open shade under a clear sky about 20,000: roughly 5 or 6 to 1 | [S, summary] https://en.wikipedia.org/wiki/Daylight | sun and shade |
+| Twilight ends at about 3.4 lux; a candle gives about 1 candela | [S, summary] visualexpert.com/Resources/twilightcriterion.html, bristol.ac.uk/drama/jacobean/research3.html | dusk, lamps |
+| Light from a small flame falls with the square of the distance | physics | fires |
+| The light a lamp throws along a line of sight through mist has a closed form, and glows round the lamp | [S, summary] Sun, Ramamoorthi, Narasimhan and Nayar 2005, https://www.cs.columbia.edu/~bosun/sig05.htm | fires in fog |
+| Haze takes light away and adds the sky's; it should be blue away from the sun and yellow toward it | [S, opening read] https://iquilezles.org/articles/fog/ | haze |
+| A leaf throws back about 9% of visible light and lets about 6% through | [S, summary] University of Idaho, https://www.webpages.uidaho.edu/ecophysiology/optics.htm | leaves (built 24 Dec) |
+| Rough basalt glass throws back about 9% | [S, summary] https://arxiv.org/pdf/2008.02789 | rock |
+| Dry sand throws back 18%, the same sand wet 9% | [S, summary] Ångström's table, in Lekner and Dorf, https://www.wgtn.ac.nz/scps/staff/pdf/darkerwhenwet.pdf | wet sand and rock (built before) |
+| The slopes of the sea's wavelets grow in step with the wind: about (tan 16°)² at 14 m/s | [S, summary] Cox and Munk 1954, https://data-ww3.ifremer.fr/BIB/Cox_Munk_JOSA1954.pdf | sun, moon and fire on the sea |
+| Wave tops that are thin and leaning let light through; Sea of Thieves tints them by the sun, the view and how steep the wave is | [S, summary] https://history.siggraph.org/wp-content/uploads/2022/09/2018-Talks-Ang_The-Technical-Art-of-Sea-of-Thieves.pdf | green light in the waves |
+| Saharan dust (calima) turns the sky orange and can cut sight to tens of metres | [S, summary] NASA, naturalhazards.nasa.gov/images/149342 | not built yet |
+
+**Gaps:** no figure found for black beach sand, for white petals, or for haze on the Canaries. Nothing here was measured on the islands.
+
+## What is built (055zzzzzy, TLIGHT16, with the sums in 031)
+
+- **Far shade.** One small picture of the island says how high the shadow of the sun or moon stands over every metre of ground, for the hills alone and with
+  houses and trees. It is one sweep away from the light, a few rows a frame. Beyond the sharp shadow map it is the shadow. Inside it, it adds the shade of far hills.
+- **Open sky.** How much sky the slopes leave open at each place. The foot of a cliff is darker than the ridge, for the ground and for whoever stands there.
+- **Fire shadows.** The four nearest fires each have a turning table: at each angle, how far off somebody stands and how high. Shadows of people, trunks, stones
+  and posts lie away from the fire and move as it flickers.
+- **Fires.** Strong beside the flame and falling with distance. The screen works in the eye's own scale, where the square becomes about 1 over the distance.
+- **Air.** Haze is blue away from the sun and bright toward it, thicker at dawn, dusk, in rain and in fog. Fires glow in damp air and more in fog.
+- **Night.** Dim things lose colour instead of turning blue.
+- **Bounce.** Sunlit ground throws a little of its light back up, so the underside of a chin, a cape or an eave is not grey.
+- **Mist.** Ravine mist and river mist are lit by the sun's direction and stand dark where a hill shades them; at night they glow round a fire. Shafts of
+  sun start each pixel a little further along, so they are fine grain and not blocks, and add little to a sky that is already bright.
+- **Leaves.** In shade a leaf gets the open sky's light, as the ground beside it does. Far trees stay solid to the end of the view, so a wood does not
+  fade to ghosts.
+- **Homes' turf banks.** The cut upright face is lit as an upright face and shows its earth.
+- **The eye.** Opens in deep shade, closes in full sun, over about a second, and closes further when you look toward a low sun.
+- **Water.** Fires and lamps draw a broken path on it. Waves leaning toward you against a low sun glow green. Nets of light move over a shallow bed.
+
+## What it costs
+
+Two or three extra texture reads for each pixel, one texture of the island (320 by 328), no pass over the screen and no second shadow map. The old top-down shadow
+picture is no longer rebuilt while this light is on. Phones on Performance get two fires with shadows, others four. Nothing here has been tried on a real phone.

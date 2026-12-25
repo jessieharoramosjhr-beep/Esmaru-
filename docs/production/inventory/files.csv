@@ -35,7 +35,7 @@ docs/ENCOUNTER-MOTION.md,docs,4050,c22808474c83910916f1566cce4978c51ed356cc
 docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-BODY.md,docs,7370,bef9ea0098f7c1029e0392c371d920979bcdd12c
 docs/FIRST-ENCOUNTER.md,docs,17170,60e1f143a3900ba18987d8589819c5d8cee9f758
-docs/HANDOFF-LIVE.md,docs,139014,aa4e817eeacd366e34aa5e5502824d002bb0edcc
+docs/HANDOFF-LIVE.md,docs,142086,a4f23ab4dc5f78326522d0b5fd7e190507b5791c
 docs/HANDS.md,docs,5195,d0656e938b17299786b574b90762f4bfdda868c7
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
@@ -46,6 +46,7 @@ docs/KEILAN-DICTIONARY.md,docs,22044,f49ea949f98269f9857ad10be9e43251a347bc81
 docs/KILL-MEMORY.md,docs,9614,e496ead6b11f1578c6ed470074ee6376f6cbf538
 docs/LANDING-CRAWL.md,docs,33271,50ca585146706933f627f0bc422e87a85396807d
 docs/LEADS-LOOK.md,docs,11580,91d2b782a2adf8ffb590a871aa16de80effb417f
+docs/LIGHT.md,docs,5887,d4b63179aac1523ba0422a7b0cc83bbde68a509f
 docs/LISUNA-BODY-MEMORY.md,docs,11046,aaf44fb47cea2f2bed3250c4fc564a5efa28a5fa
 docs/LISUNA-DAYS.md,docs,25674,3c144c27b13430e4cba25b34dfde0a491c256717
 docs/LISUNA-FIRST-NIGHT.md,docs,12254,a1571811b3ff556b736e6ec0783f5e2e07a613e6
@@ -97,7 +98,7 @@ docs/briefs/Esmaru-v1.10-Music-Brief.pdf,docs/briefs,1662069,01aca8a19c0cffb817c
 docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf,docs/briefs,52257305,c7391184d3b68aadc0c627f54181c0d3f8f1d74f
 docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx,docs/briefs,10294951,056ee04abe4f8f321da071722a4074cd975aca3d
 docs/briefs/PLAYTEST-LOG.md,docs/briefs,9481,7c0e47181be96a35816356269ed3eab0b3f65692
-docs/briefs/README.txt,docs/briefs,15478,9eb7b4dc39849fe0d8555ede533e8fd0be6019cd
+docs/briefs/README.txt,docs/briefs,16004,b1cd6d5384e64aad81b75e3ee8a0a87f63851021
 docs/concepts/keilan/fifteen-sheet.png,docs/concepts,3153702,86a85186472d07bd67257bfd4a91c5a4c1123843
 docs/concepts/keilan/hide-and-rush-detail.png,docs/concepts,2814317,b0e8d95cdd9659106300628b490f8125131cd4c6
 docs/concepts/lisuna-birthday-outfit.png,docs/concepts,2634800,9e3b47af15851bee5b9c6f0d024e95aa26a183b9
@@ -945,7 +946,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,12273464,dfba98078799cd0c194701682f38fcb49dbdded1
+game/hollow-hearth.js,game,12290378,06ea05783ef9fd08a447f2ebacabd5ff5f5ea360
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1588,6 +1589,7 @@ qa/torch/1-body-wheel-left-hip.png,qa,1236241,e027d6753908afdb285d37b4755ea12b9a
 qa/torch/2-torch-lit.png,qa,1210038,a0bdca62ca9ae9f42bf89284c46ccee1d44df639
 qa/torch/3-torch-raised.png,qa,1206797,c996f5cb431729cf72dd971a65cb6c3be993247f
 qa/torch/4-torch-arson.png,qa,1348591,81bae089edbfb7cfdecb7bfa6a747fbec6641d6c
+qa/true-light/0-first-look.jpg,qa,337492,7311cb0107c5a464d779e3cca2415d4f1dc099c9
 qa/two-steps-out/01-the-bar.png,qa,164410,db42acf879f37025de071279a3064c3cc259811d
 qa/two-steps-out/02-the-shore.png,qa,340812,23b3ad529868fbfc2ebe1dfbc4852ca72deb0b7f
 qa/two-steps-out/03-her-foot.png,qa,378425,94cce23a835e05891ce4963b4b6d538937e4e196
@@ -1673,7 +1675,7 @@ source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js,source/main,
 source/main/011-phase-2c-v54-the-face-scan.js,source/main,1393521,1fc511b09339b273c7ffb9930eaea4d28d2127d9
 source/main/012-v82-the-look-pass-owner-2-november.js,source/main,170357,4b64b2f525a6bdfc73ba70b844a3334c1c0afff1
 source/main/013-v83-1-light-and-dread.js,source/main,95848,b064363e6396fb8d1ea6c439166aca7b05f2c0f3
-source/main/014-town-view-overhead-city-builder.js,source/main,144871,cd6256b9e22b832531cfce7bb3f4b8ed1db0ebc8
+source/main/014-town-view-overhead-city-builder.js,source/main,145202,96548447404b9d830b3044f776b6f8e84b0d197f
 source/main/015-story-v85.js,source/main,53424,94200977728ddd60b5c0db83b761f99d9940dd88
 source/main/016-piece-01.js,source/main,39277,fa64b4b69c0d5bf4dec940e8801c4c3d1e2d89fa
 source/main/017-piece-02.js,source/main,134402,f186ec9c4be426a90e30b7040d7bdf912034eedb
@@ -1690,7 +1692,7 @@ source/main/027-ko-v105-knockouts-and-grudges.js,source/main,113205,3ec02561a91f
 source/main/028-hygiene-v108-prompts-and-the-clean-readout.js,source/main,268445,92411e69a948abf475af0f8344b43fb89fb264b2
 source/main/029-city-law-v112.js,source/main,184651,d4f0a6f36019291f4a95ed3dfec9dffeeb6ba856
 source/main/030-buildbook-v113.js,source/main,311175,eb93a5fe1055b930d5582745c2956b52d3ed87de
-source/main/031-narrative-v116.js,source/main,198371,c4d7c68214c6a5f29d48b0aa1623d6f3c5bf0370
+source/main/031-narrative-v116.js,source/main,202874,dda1600fea9c7d78613bdd271642a8df31295af3
 source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js,source/main,152111,f47193446f10c71a9887ce691e3758012f42e596
 source/main/033-islandwear-v117.js,source/main,143410,42353ad13b33b2144d297fdf902aaadddea05574
 source/main/034-story-v118.js,source/main,338864,1352da947719501eaf34ca35df0d1afc0f0ff83c
@@ -1698,7 +1700,7 @@ source/main/035-peoples-v118.js,source/main,114820,27e2c23e8da60b24c9341da1cf383
 source/main/036-home-arrival-v118-6.js,source/main,182337,78d80340aeeac03fcb2b4b93ae5c3a5e5bf58aff
 source/main/037-flora-v119.js,source/main,68368,3d329cc9c1bbbd8188867e0d393fd9c522803f42
 source/main/038-human-ground-v118-9.js,source/main,160106,67a2987c7fafa46d6f30b35e631b473eed1e3567
-source/main/039-sea-v119.js,source/main,110450,6f996cc1c44345ac3998b8605128485413bbf4b9
+source/main/039-sea-v119.js,source/main,110673,f5f8ebc1d38f78be5b0d5b71fedc57e0c5c8e642
 source/main/040-anim-v119.js,source/main,138846,016f44a32e50740c1b5e264e487e6f25539117c6
 source/main/041-outlaw-v119-1.js,source/main,369097,d7de44cdff0bc0ff858e248d22aeb76acef2759e
 source/main/042-v119-3-claude-a-nc3-the-english-and-the-french.js,source/main,254312,6de53fc2d0dfe6deb176e59f13cca361ee8104ee
@@ -1910,14 +1912,14 @@ source/main/055zzzzy-supper-voices.js,source/main,35938,d92df2b638d3b659b76dc61c
 source/main/055zzzzz-landing-crawl.js,source/main,72337,53edaf53998d5ffa1f5a2e6a13b3005950575ee9
 source/main/055zzzzz-real-surfaces.js,source/main,16957,0691b11f908e8520b6707eb2f66f427b973fce54
 source/main/055zzzzz1-night-score.js,source/main,18473,ba456115077efc7d5e9c4f587165f4697daea79e
-source/main/055zzzzz1-stone-skins.js,source/main,10518,bfee488e0602c3b830472bfb932ee4ecb38d9681
+source/main/055zzzzz1-stone-skins.js,source/main,11276,4c481b3c4cb9de5be2d897698692ecda6b4a56f7
 source/main/055zzzzz2-crawl-rig.js,source/main,24742,16454ae41153beafb398fa51f1125f5933aa9094
-source/main/055zzzzz2-living-sea.js,source/main,10286,f5c86d2d6f2bcabdc4f78d976dc3814c42d946b5
+source/main/055zzzzz2-living-sea.js,source/main,11725,e7dfef7af051b66261afdc538ec5aaa891bd8fbc
 source/main/055zzzzz3-leaf-atlas.js,source/main,68153,c0faeddbe5714461ae95035619f880e0424170b0
 source/main/055zzzzz3-night-eyes.js,source/main,15495,8765086f9d3676edd9ddf3e654a5432a4222a06e
 source/main/055zzzzz4-cliff-climb.js,source/main,11302,bed96386b25f1fa6f4b821ee71b5d196682a90a5
 source/main/055zzzzz4-living-plants.js,source/main,67875,ee79046e6c250e73ad074944d07114a5f2a382a8
-source/main/055zzzzz5-leaf-light.js,source/main,44365,10118f314e620583785c389d08e3c4941b316857
+source/main/055zzzzz5-leaf-light.js,source/main,44607,e0d1cbbb1b410fd0c3f75b3a7c66705abf25f8aa
 source/main/055zzzzz6-lisuna-hurt.js,source/main,17782,72e9ff9b27b907f871645a3678edf2b06b04e1a2
 source/main/055zzzzz7-homes.js,source/main,11917,84386b4b54e92721d5a2827b0263b478d2808411
 source/main/055zzzzz8-the-common.js,source/main,18963,3499fb2a3e86bbdc21687198d4ab75c193d2c16f
@@ -1942,8 +1944,9 @@ source/main/055zzzzzt-the-moment.js,source/main,51324,b9b12499fc5ab8c8941bfaceae
 source/main/055zzzzzu-only-words.js,source/main,28351,0885bc5523083e6f33a24197de528e2b5664da1a
 source/main/055zzzzzv-clear-of-the-roots.js,source/main,3957,044904a8e6c2bb470ff55912afd3153844ba28e5
 source/main/055zzzzzw-on-the-ground.js,source/main,59012,73c26f36b0e8c3f3a07db45a843a2b1c3c037719
+source/main/055zzzzzy-true-light.js,source/main,16935,a1912c6e635d39d784e119e8d4ea6819d0a509d8
 source/main/056-close-and-service-worker.js,source/main,1176,03b7836807b9ba8234001f2c1dd604fafbb1dbe0
-source/main/INDEX.md,source/main,125164,37dc6e188d1ac1c93088f8f84501ba977c70eeff
+source/main/INDEX.md,source/main,125640,01ad1133453fefac583f352de21c3fb2591e2219
 source/models/craft/shepherd-pole.glb,source/models,4269908,03095c0b2ea4c6cf3531f8e5b9c970258376e656
 source/neighbourhood-stories.js,source,7641,45c19f35ac162149b3a17f49a7a223f733d09175
 source/plant-life.js,source,25880,7f8da1abf1607c8b484f07d8ee80322c8f18bdad
@@ -2112,6 +2115,7 @@ tests/tide-pools.cjs,tests,2344,d5a4fe3709ba34f7befea2f16abccba6700cc471
 tests/time-caves.cjs,tests,7426,e9cd7a582a0fcc0f50ff188e7c0c5051e1770f4b
 tests/title-iphone.cjs,tests,14308,bfdd90f101a5fad6ec4fffd99c32ee7407f8763c
 tests/torch.cjs,tests,12764,fa9ba9b817b133f73576c2af9cd8da17120cce2a
+tests/true-light.cjs,tests,13015,0f9753dff3b7db2608760ab61d7fca740406ced0
 tests/two-steps-out.cjs,tests,22091,90965bd57dc6d9d6b6ac204b119e092d2dfa0f13
 tests/vale-footing.cjs,tests,5696,5350f622ef68d11519fc97a8a0d91851dd91d3bf
 tests/valley-voices.cjs,tests,2014,8a2a9b66e094224cb8f619534cd057b6532be16b
@@ -2189,6 +2193,7 @@ tools/briefs/update-2026-12-25-gil.json,tools/briefs,3336,45753b23208a3ff21a9540
 tools/briefs/update-2026-12-25-pale-children.json,tools/briefs,1995,79385f45175d2bb9fd1bcebf0af1044b9c4f3f0e
 tools/briefs/update-2026-12-25a.json,tools/briefs,1970,fabbe2af96c3ab0d607fe737b097eee513b1a0df
 tools/briefs/update-2026-12-25b.json,tools/briefs,8799,8fcb4a310c8ff4478b97a35cf3bdacf0f7e5e701
+tools/briefs/update-2026-12-25c.json,tools/briefs,5997,362b9cd0778f74d81cb523f9ea263183a6aa75ea
 tools/build-sfx.py,tools,4773,1c2993284903b9083f29c67bd32c163571a8348f
 tools/catalog-repo.py,tools,5261,90ade2fefbc58b02c347c1a5bbea3247c3112541
 tools/cheto/export_model.py,tools/cheto,10198,b473cb9945cea88c8b5c5c22bcf41cbad109d6be
