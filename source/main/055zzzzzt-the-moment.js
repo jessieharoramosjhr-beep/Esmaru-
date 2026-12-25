@@ -77,7 +77,7 @@ HH.moment16 = (() => {
   const REACH = [.24, .8, .95, 1.1, 1.2];
   const HIST = {}, FACE = { brow: 0, browIn: 0, wide: 0, jaw: 0, smile: 0, lid: 0, lx: 0, ly: 0, pucker: 0, tears: 0, encounter16: 0 }, HIS = { brow: -.4, browIn: .9, wide: 0, jaw: .1, smile: -.3, lid: .1, lx: 0, ly: -.4 }, CAM = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, fov: 25 };
   /* read off the drawn bones: her head (x y z), the way her face points (fx..), the top of it (ux..), her shoulders; and his hand */
-  const HEAD = { x: 0, y: 0, z: 0, fx: 0, fy: 0, fz: -1, ux: 0, uy: 1, uz: 0, n: 0, at: 0, s: new Float32Array(6) }, MAN = { x: 0, z: 0, p: 0, n: 0, at: 0, gap: 9 }, EYE = { x: 0, y: 0, z: 0 };
+  const HEAD = { x: 0, y: 0, z: 0, fx: 0, fy: 0, fz: -1, ux: 0, uy: 1, uz: 0, n: 0, at: 0, s: new Float32Array(6) }, MAN = { x: 0, y: 0, z: 0, p: 0, n: 0, at: 0, gap: 9 }, EYE = { x: 0, y: 0, z: 0 };
   const rnd = n => Math.floor(Math.random() * n);
   /* one that was not just seen */
   function fresh(k, n, back) { const H = HIST[k] || (HIST[k] = []); let v = rnd(n); for (let i = 0; i < 12 && H.indexOf(v) >= 0 && n > H.length; i++) v = rnd(n); H.push(v); while (H.length > Math.min(back, n - 1)) H.shift(); return v; }
@@ -92,7 +92,7 @@ HH.moment16 = (() => {
   }
   const cutAt = () => { for (let i = 0; i < nk; i++) if (KD[i]) return KT[i]; return 1e9; };
   /* ---------- her body: on her feet, on her knees, on her elbows, or down ---------- */
-  const STAND = 0, KNEEL = 1, PRONE = 2, LIE = 3, LEG = [0, 0, 0, 0], ON = [.2, -.32, -.16, -.14], KN = [.35, -2.3, 1.55, -1.6], FLAT = [.06, -.2, .1, -.42], LOOSE = [.3, -.6, .08, -.24], LIEP = { h: .195, lean: .07, over: -.2, roll: 1.5, bend: .2, nod: .05, tip: .26, lo: [2.35, .3, .1], hi: [.85, 1.05, .8], legs: [.62, -1.05, .3, -.7] }, SIDE = [0, 0, 0, 0];
+  const STAND = 0, KNEEL = 1, PRONE = 2, LIE = 3, LEG = [0, 0, 0, 0], ON = [.2, -.32, -.16, -.14], KN = [.35, -2.3, 1.55, -1.6], STOOP = [.74, -1.18, .42, -.86], FLAT = [.06, -.2, .1, -.42], LOOSE = [.3, -.6, .08, -.24], LIEP = { h: .195, lean: .07, over: -.2, roll: 1.5, bend: .2, nod: .05, tip: .26, lo: [2.35, .3, .1], hi: [.85, 1.05, .8], legs: [.62, -1.05, .3, -.7] }, SIDE = [0, 0, 0, 0];
   C117_POSE.moment16 = (A, D, k, t) => {
     const L = M.live; if (!L) { C117_POSE.kneel(A, D, k, t); return; }
     const d = V[15], s = V[12], m = V[13], w = L.t, br = V[14] * Math.sin(w * 5.2) * (S.reduce ? .4 : 1), tr = S.reduce || L.kind === 'struck' && w > L.len ? 0 : .006 * V[14] * Math.sin(w * 57) + .004 * Math.sin(w * 43 + 1);   /* she shakes, about nine times a second of her time */
@@ -112,10 +112,11 @@ HH.moment16 = (() => {
     A.H1[0] = .04 + V[8] + .02 * br + tr; A.H1[1] = L.turn * V[7]; A.H1[2] = V[9] + tr;
   };
   /* the man who has her: bent over her, or down on a knee when she is on the ground, one hand on her */
-  C117_POSE.moment16b = (A, D, k, t) => { const L = M.live, low = !!L && L.pos >= PRONE; A.P0[1] = A.P0[2] = A.P0[3] = 0; A.P0[0] = D.legLen * (low ? .55 : .93); A.legs = low ? KN : ON; A.T1[0] = low ? -.36 : -.24; A.T1[1] = .16; A.T1[2] = 0; A.ra = 1.02 + MAN.p; A.rf = .34; A.rz = .04; A.la = .42; A.lf = 1.15; A.lz = -.22; A.H1[0] = low ? -.12 : -.26; A.H1[1] = -.1; A.H1[2] = 0; };
+  C117_POSE.moment16b = (A, D, k, t) => { const L = M.live, low = !!L && L.pos >= PRONE, over = !!L && L.pos === KNEEL; A.P0[1] = A.P0[2] = A.P0[3] = 0; A.P0[0] = D.legLen * (low ? .55 : over ? .80 : .93); A.legs = low ? KN : over ? STOOP : ON; A.T1[0] = low ? -.36 : over ? -.44 : L && L.hair ? -.12 : -.24;   /* she kneels: he bends down to her */
+    A.T1[1] = .16; A.T1[2] = 0; A.ra = 1.02 + MAN.p; A.rf = .34; A.rz = .04; A.la = .42; A.lf = 1.15; A.lz = -.22; A.H1[0] = low ? -.12 : -.26; A.H1[1] = -.1; A.H1[2] = 0; };
   /* one hand over her mouth, the other holding on under it: the raised arms swing in across her */
   HH.on('poseBones:pose', (A, D, dn, o) => { if (o && o.pose117 === 'moment16' && M.live && M.live.pos < PRONE && V[13] > .01) { const l = M.live.sd > 0; o._ly = -(l ? .7 : .55) * V[13]; o._ry = (l ? .55 : .7) * V[13]; } }, { id: 'claudeA-moment16-hands', owner: 'claudeA', order: 9001 });
-  const HERS = { l: 'flat', r: 'flat', w: null, clip: 'watch', amp: .8, shake: .3, at: 9, b: null }, HIM = { l: 'half', r: 'claw', w: null, clip: '', amp: 0, shake: 0, at: 9, b: null }, SHAPE = { spotted: ['half', 'flat', .3], caught: ['claw', 'fist', .4], struck: ['claw', 'spread', .2], fallen: ['limp', 'limp', .25], late: ['flat', 'flat', .45] };
+  const HERS = { l: 'flat', r: 'flat', w: null, clip: 'watch', amp: .8, shake: .3, at: 9, b: null }, HIM = { l: 'half', r: 'claw', w: [0, .28], roll: [0, 1.15], clip: '', amp: 0, shake: 0, at: 9, b: null }, SHAPE = { spotted: ['half', 'flat', .3], caught: ['claw', 'fist', .4], struck: ['claw', 'spread', .2], fallen: ['limp', 'limp', .25], late: ['flat', 'flat', .45] };
   if (typeof HANDMOTION16 !== 'undefined' && HANDMOTION16.table) { HANDMOTION16.table.moment16 = HERS; HANDMOTION16.table.moment16b = HIM; }
   function fingers(L) { const q = SHAPE[L.kind], down = L.pos === LIE; HERS.l = down ? 'limp' : L.pos === PRONE ? 'flat' : q[0]; HERS.r = down ? 'limp' : L.pos === PRONE && L.kind !== 'caught' ? 'flat' : q[1]; HERS.shake = S.reduce ? 0 : q[2]; HIM.r = L.hair ? 'fist' : 'claw'; }
   /* ---------- the start ---------- */
@@ -125,7 +126,7 @@ HH.moment16 = (() => {
     const sd = Math.random() < .5 ? -1 : 1;
     M.live = { kind, take: o + '' + m + e + c, cuts: CUTS[kind][c], len, t: 0, real: 0, rate: 1, lag: 0, sd, side: Math.random() < .5 ? -1 : 1, away: .78 + Math.random() * .34, drift: (Math.random() < .5 ? -1 : 1) * (.08 + Math.random() * .1), set: false, shot: -1, aim: null, pos: KNEEL, card: !!S.reduce, said: 0, grace: 0, fall: cutAt(), low: .012,
       wait: Math.max(2.2, 3.7 - .45 * M.again) + (kind === 'struck' ? 1.7 : 0), hair: /hair/.test(text) || Math.random() < .3, wet: /\bsea\b|\boar\b/.test(text) ? 1 : 0, cap: { struck: 'sad', caught: 'mad', late: 'sad' }[kind] || 'scared', blink: len * (.5 + Math.random() * .3), x: 0, y: 0, z: 0, to: 0, yaw: 0, turn: 0, gaze: 0, face: 0, half: 0, still: false, set2: false, under: false, who: '', night: 1, bright: .4 };
-    M.played++; M.last = kind + M.live.take; M.log.push(M.last); if (M.log.length > 24) M.log.shift(); HEAD.n = MAN.n = 0; MAN.x = MAN.z = MAN.p = 0; MAN.gap = 9; last = 0; dress(); try { hear(kind); } catch (err) { M.err = 'sound ' + (err && err.message); }
+    M.played++; M.last = kind + M.live.take; M.log.push(M.last); if (M.log.length > 24) M.log.shift(); HEAD.n = MAN.n = 0; MAN.x = MAN.y = MAN.z = MAN.p = 0; MAN.gap = 9; last = 0; dress(); try { hear(kind); } catch (err) { M.err = 'sound ' + (err && err.message); }
     try { if (!S.reduce) HH.closeCombat?.pulse?.(kind === 'struck' || kind === 'caught' ? .8 : .45, .6, 160); } catch (_) {}
   }
   function stop() { if (!M.live) return; M.live = null; quiet(); if (ui) ui.className = ''; if (wrap) wrap.classList.remove('moment16', 'said16'); document.body.classList.remove('moment16'); }
@@ -164,13 +165,13 @@ HH.moment16 = (() => {
     crowd(cast, A, L); film(L);
   }
   /* he stands at her back, and is moved until his hand is where it should be (the bones say where it is) */
-  function hold(a, L) { const d = L.pos === PRONE ? .6 : .52, sx = Math.sin(L.to), sz = Math.cos(L.to); a.x = L.x - sx * d + MAN.x; a.z = L.z - sz * d + MAN.z; a.y = cl(c117Gy(a.x, a.z), L.y - .08, L.y + .08); a.yaw = L.to + Math.PI; a.pose = 'moment16b'; a.k = 1; a.held = null; a.face = HIS; a.look = a.tilt = undefined; }
+  function hold(a, L) { const d = L.pos === PRONE ? .6 : .52, sx = Math.sin(L.to), sz = Math.cos(L.to); a.x = L.x - sx * d + MAN.x; a.z = L.z - sz * d + MAN.z; a.y = cl(c117Gy(a.x, a.z), L.y - .08, L.y + .08) + MAN.y; L.mx = a.x; L.mz = a.z; a.yaw = L.to + Math.PI; a.pose = 'moment16b'; a.k = 1; a.held = null; a.face = HIS; a.look = a.tilt = undefined; }
   /* a man's boots, soft, behind her head: never between her and the lens */
   function boots(a, L) { const s = Math.sin(L.face), c = Math.cos(L.face), e = L.sd * .34; a.x = HEAD.x + s * .85 - c * e; a.z = HEAD.z + c * .85 + s * e; a.y = c117Gy(a.x, a.z); a.yaw = L.face + L.sd * .3; a.pose = 'watch'; }
   /* anyone else within reach of her stands back a little, behind the lens: on the beach the man who finds her stands just where it has to be */
   function back2(a) { const dx = a.x - EYE.x, dz = a.z - EYE.z, d = Math.hypot(dx, dz); if (d > 2.1 || d < .01) return; a.x = EYE.x + dx / d * 2.1; a.z = EYE.z + dz / d * 2.1; a.y = c117Gy(a.x, a.z); }
   /* ---------- the lens ---------- */
-  const ONE = [1, .8], WIDE = [1, .5, 1.5, .15], DOWN = ['down'], NEAR = new Float32Array(24); let nn = 0;
+  const ONE = [1, .8], WIDE = [1, .5, 1.5, .15], ROUND = [1, 1.6, 2.3, 3, .5], DOWN = ['down'], NEAR = new Float32Array(24); let nn = 0;
   function crowd(cast, A, L) { nn = 0; for (let i = 0; i < cast.length && nn < 8; i++) { const a = cast[i]; if (a === A) continue; const dx = a.x - EYE.x, dz = a.z - EYE.z; if (dx * dx + dz * dz > 6) continue; NEAR[nn * 3] = a.x; NEAR[nn * 3 + 1] = a.z; NEAR[nn * 3 + 2] = a.pose === 'moment16b' ? a.yaw : 9; nn++; } }
   /* a body between the lens and her, or the lens inside one. The man who has her (his head a little in front of his hips, and a wide hat on it) must be on the far side of her */
   function past(x, z) {
@@ -196,9 +197,12 @@ HH.moment16 = (() => {
     CAM.x = EYE.x - Math.sin(a) * d + Math.sin(n * 1.7) * sh; CAM.z = EYE.z - Math.cos(a) * d + Math.cos(n * 1.3) * sh; CAM.y = EYE.y + q.up + Math.sin(n * 2.1 + 1) * sh; const g = c117Gy(CAM.x, CAM.z) + .075; if (CAM.y < g) CAM.y = g;
     L.low += ((L.card ? .06 : .012) - L.low) * Math.min(1, (L.dt || .016) * 2.4); const vx = EYE.x - CAM.x, vz = EYE.z - CAM.z; CAM.yaw = Math.atan2(-vx, -vz); CAM.pitch = Math.atan2(EYE.y - .012 - L.low * d - CAM.y, Math.hypot(vx, vz)); CAM.fov = q.f; L.still = S.reduce && HEAD.n > 5;   /* reduce motion: placed once, and it stays there */
   }
+  /* the man who has her stands beside her in the picture, not hidden behind her head (first choice; if no such place is clear, any that is) */
+  const SEE = [true, false], BARE = [false];
+  function beside(x, z, L, f) { const vx = EYE.x - x, vz = EYE.z - z, wx = L.mx - x, wz = L.mz - z, a = Math.abs(Math.atan2(vx * wz - vz * wx, vx * wx + vz * wz)); return a > .2 && a < Math.atan(Math.tan(f * Math.PI / 360) * innerWidth / innerHeight) + .04; }
   function place(L, q) {
     const a = L.aim = { 0: q[2], 1: q[3], a: L.face, up: q[1], f: q[4] };
-    for (const near of ONE) for (const wide of WIDE) for (let j = 1; j > -2; j -= 2) { const s = L.side * j, ang = L.face + s * Math.max(.08, Math.min(q[0] * wide, 1.3 - L.half)), d = q[2] * near, x = EYE.x - Math.sin(ang) * d, z = EYE.z - Math.cos(ang) * d, y = Math.max(EYE.y + q[1], c117Gy(x, z) + .08); if (open(x, y, z, L)) { a.a = ang; a[0] *= near; a[1] *= near; L.side = s; return; } }
+    for (const must of L.kind === 'caught' && L.mx != null ? SEE : BARE) for (const near of ONE) for (const wide of must ? ROUND : WIDE) for (let j = 1; j > -2; j -= 2) { const s = L.side * j, ang = L.face + s * Math.max(.08, Math.min(q[0] * wide, 1.3 - L.half)), d = q[2] * near, x = EYE.x - Math.sin(ang) * d, z = EYE.z - Math.cos(ang) * d, y = Math.max(EYE.y + q[1], c117Gy(x, z) + .08); if (must && !beside(x, z, L, q[4])) continue; if (open(x, y, z, L)) { a.a = ang; a[0] *= near; a[1] *= near; L.side = s; return; } }
     /* no clear place: close in on whichever side has nobody in the way */
     a.f = q[4] + 6; a[0] = .8; a[1] = .72; a.up = .06; for (let i = 0; i < 7; i++) { const ang = L.face + (i & 1 ? 1 : -1) * (i + 1 >> 1) * .3; if (past(EYE.x - Math.sin(ang) * .8, EYE.z - Math.cos(ang) * .8)) { a.a = ang; return; } }
   }
@@ -239,14 +243,15 @@ void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;gl_FragC
   { const old = drawHumanMesh; drawHumanMesh = function (d, age, ok, eff, x, y, z, yaw, anim, mvf, t, o) {
     const L = M.live, p = L && o && o.pose117; if (p !== 'moment16' && p !== 'moment16b') return old.apply(this, arguments);
     if (d && typeof nat95State === 'function') { const q = nat95State(d.uid); q.bodyYaw = q.headYaw = yaw; q.bodyW = q.turnK = 0; }   /* 023 turns every body after its yaw on a spring, head first. This is a cut: they are there already (as the crawl does it, 055zzzzz2) */
-    let r; her = p === 'moment16'; if (her && L.wet) { o.hairWet16 = L.wet; o.wet16 = L.wet; } try { r = old.apply(this, arguments); } finally { her = false; }
+    let r; her = p === 'moment16'; if (her && L.wet) { o.hairWet16 = L.wet; o.wet16 = L.wet; } const free = o.noGround118; if (!her) o.noGround118 = true;   /* he stands as high as the shot needs: on a slope 024 would plant his feet on the rock below her and take his hand off her. They are out of the picture */
+    try { r = old.apply(this, arguments); } finally { her = false; o.noGround118 = free; }
     const B = HU.bones; if (!B || B.length < 352) return r;
     if (p === 'moment16') {
       const k = HEAD.n < 2 ? 1 : 1 - Math.exp(-(L.real - HEAD.at) * 7), s = 1 / (Math.hypot(B[40], B[41], B[42]) || 1), v = 1 / (Math.hypot(B[36], B[37], B[38]) || 1); HEAD.at = L.real; HEAD.n++;
       HEAD.x += (B[44] - HEAD.x) * k; HEAD.y += (B[45] - HEAD.y) * k; HEAD.z += (B[46] - HEAD.z) * k; HEAD.fx = -B[40] * s; HEAD.fy = -B[41] * s; HEAD.fz = -B[42] * s; HEAD.ux += (B[36] * v - HEAD.ux) * k; HEAD.uy += (B[37] * v - HEAD.uy) * k; HEAD.uz += (B[38] * v - HEAD.uz) * k; for (let i = 0; i < 3; i++) { HEAD.s[i] = B[60 + i]; HEAD.s[3 + i] = B[76 + i]; }
     } else if (HEAD.n) {   /* his hand to her hair, or to the shoulder nearer him */
-      const S0 = HEAD.s, px = B[348] - B[340] * .085, py = B[349] - B[341] * .085, pz = B[350] - B[342] * .085, near = Math.hypot(S0[0] - px, S0[2] - pz) < Math.hypot(S0[3] - px, S0[5] - pz) ? 0 : 3, tx = L.hair ? B44(0) : S0[near], ty = L.hair ? B44(1) : S0[near + 1] + .05, tz = L.hair ? B44(2) : S0[near + 2], ex = tx - px, ey = ty - py, ez = tz - pz, k = MAN.n < 3 ? .85 : 1 - Math.exp(-(L.real - MAN.at) * 9); MAN.at = L.real; MAN.n++;
-      MAN.gap = Math.hypot(ex, ey, ez); MAN.x = cl(MAN.x + ex * k, -.7, .7); MAN.z = cl(MAN.z + ez * k, -.7, .7); MAN.p = cl(MAN.p + ey * 1.5 * k, -.95, .9);
+      const S0 = HEAD.s, px = B[348] - B[340] * .085, py = B[349] - B[341] * .085, pz = B[350] - B[342] * .085, near = Math.hypot(S0[0] - px, S0[2] - pz) < Math.hypot(S0[3] - px, S0[5] - pz) ? 0 : 3, tx = L.hair ? B44(0) : S0[near], ty = L.hair ? B44(1) : S0[near + 1] + .05, tz = L.hair ? B44(2) : S0[near + 2], ex = tx - px, ey = ty - py, ez = tz - pz, k = MAN.n < (L.hair ? 7 : 3) ? .85 : 1 - Math.exp(-(L.real - MAN.at) * 9); MAN.at = L.real; MAN.n++;
+      MAN.gap = Math.hypot(ex, ey, ez); MAN.x = cl(MAN.x + ex * k, -.7, .7); MAN.z = cl(MAN.z + ez * k, -.7, .7); MAN.p = cl(MAN.p + ey * 1.5 * k, -.95, .9); MAN.y = cl(MAN.y + (MAN.p > .85 || MAN.y > .01 ? ey * k : 0), 0, .32);   /* only when his arm is as high as it goes does he come up to her */
     }
     return r; }; try { window.drawHumanMesh = drawHumanMesh; } catch (_) {} }
   const B44 = i => i === 0 ? HEAD.x + HEAD.ux * .15 - HEAD.fx * .1 : i === 1 ? HEAD.y + HEAD.uy * .15 - HEAD.fy * .1 : HEAD.z + HEAD.uz * .15 - HEAD.fz * .1;   /* the crown of her head */

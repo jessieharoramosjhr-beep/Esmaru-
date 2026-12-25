@@ -196,6 +196,9 @@ def scalp(P, o, n=120, length=.09, seed=31, inner=2.5, paths=None, tip=False):
 def write(P, out, look, hold=1, coll=None, nb=None):
     M, F = P.M.done(), P.far.done(); H = P.H; G = np.array(P.G) if P.G else np.stack([np.linspace(P.C + [0, .1, 0], P.C + [0, -.3, -.1], 6)]); used = np.unique(np.r_[0, len(P.Q)]); up = P.Q[:, 1] > P.o[1] - .30
     n = P.shade[1] if P.shade else unit(P.Q - P.C); near = P.Q[:, 1] > P.o[1] - .42; sh = np.ones(len(P.Q)); oc, sh[near] = openness(M, H, extra=(P.Q[near], n[near])); of = openness(F, H); gd = guides(M, G); gf = guides(F, G)
+    if hasattr(P.M, 'calm'):                                   # cropped hair is one surface: the shade of the whole head on it, and only a little of its own neighbour's, or every lock is a scale with a dark edge
+        def even(m, o): k = m.K == HAIR; q = m.P[k]; j = cKDTree(q).query(q, 40, workers=2)[1]; o = o.copy(); o[k] = o[k] * P.M.calm + o[k][j].mean(1) * (1 - P.M.calm); return o
+        F.calm = P.M.calm; M.calm = P.M.calm; oc, of = even(M, oc), even(F, of)
     if not P.G: gd, gf = [(a, b, w, al * 0) for a, b, w, al in (gd, gf)]
     if P.loose:                                                # only the locks that hang free move, each with its own guide; the rest is held by band and knot
         def only(M, t):

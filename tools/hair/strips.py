@@ -117,7 +117,7 @@ def pack(path, name, M, oc, gd, G, meta, far=None, flip=True):
     F = np.array([-1., 1., -1.]) if flip else np.ones(3); out, idx, info = [], [], {}; P = M.P if far is None else np.concatenate([M.P, far[0].P]); lo, hi = (P * F).min(0) - 1e-4, (P * F).max(0) + 1e-4
     q8 = lambda v: np.clip(np.round(v * 127), -127, 127).astype('i1'); u8 = lambda v: np.clip(np.round(v * 255), 0, 255).astype('u1')
     def part(M, oc, gd):
-        n = len(M.P); r = np.random.default_rng(9); num = r.random(M.nl + 1)[M.L]; V = np.zeros(n, dtype=[('p', '<u2', 3), ('o', 'u1'), ('w', 'u1'), ('t', 'i1', 3), ('l', 'i1'), ('n', 'i1', 3), ('a', 'i1'), ('uv', '<u2', 2), ('g', 'u1', 4)])
+        n = len(M.P); r = np.random.default_rng(9); num = r.random(M.nl + 1)[M.L]; num = .5 + (num - .5) * getattr(M, 'calm', 1.); V = np.zeros(n, dtype=[('p', '<u2', 3), ('o', 'u1'), ('w', 'u1'), ('t', 'i1', 3), ('l', 'i1'), ('n', 'i1', 3), ('a', 'i1'), ('uv', '<u2', 2), ('g', 'u1', 4)])
         assert len(M.P) < 65536, 'too many points for one mesh: %d' % len(M.P); V['p'] = np.round((M.P * F - lo) / (hi - lo) * 65535); V['o'] = u8(oc); V['w'] = np.clip(np.round(M.W / WIRE * 255), M.W > 0, 255); V['t'] = q8(M.T * F); V['l'] = q8(num * 2 - 1); V['n'] = q8(M.N * F); V['a'] = q8(M.A * 2 - 1); V['uv'][:, 0] = np.round(np.clip(M.UV[:, 0], 0, 1) * 65535); V['uv'][:, 1] = np.round(M.UV[:, 1] % 4 / 4 * 65535) if False else np.round(np.clip(M.UV[:, 1] / 4, 0, 1) * 65535)
         V['g'] = np.stack([gd[0], gd[1], np.round(gd[2] * 255), M.K * 85], 1); along = gd[3]; V['a'] = q8(along * 2 - 1)
         # from the innermost lock to the outermost, in up to LAYERS runs: the game draws solid hair from the outside in, so what is hidden costs nothing, and soft edges from the inside out

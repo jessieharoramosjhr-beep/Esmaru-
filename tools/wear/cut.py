@@ -1,0 +1,365 @@
+"""Cut, sew, put on, wear once. The pattern pieces of sets/<set>.py are sewn round the person's own body and hang there as cloth does.
+
+    python tools/wear/cut.py <set> [quick]      ->  $WEAR_WORK/<set>/drape.npz (and drape.jpg to look at)
+
+How a set is written: README.md beside this file. What happens here, in order:
+  mesh    every piece becomes a net of small triangles, seams on both sides with the same number of points
+  place   the pieces stand round the body part they belong to, arms out, legs apart
+  sew     the seams are drawn together, then the two sides become one thread
+  hang    weight, friction on the skin and between the layers, belts and cords drawn tight; then the arms come down
+  wear    a finer net; they sit down, lift a knee, bend their arms, reach, stand up again. Folds that were held for a while stay a little
+  settle  standing as the game's people stand (body.IDLE), which is where the clothes are finished"""
+import numpy as np, ctypes, os, subprocess, sys, importlib.util, time
+from scipy.spatial import Delaunay, cKDTree
+from scipy.interpolate import CubicSpline
+import body as BD
+from body import Body, IDLE, SEW, S as step, mix, limbs
+
+ME = os.path.dirname(os.path.abspath(__file__)); WORK = os.environ.get('WEAR_WORK', '/tmp/claude-0/s/205418869059/scratchpad/team/wear/work'); D = np.float64
+KIND = dict(    # weight g/m2, thickness mm, bend 1e-5 N m, how hard it is to pull askew N/m, friction on skin; for the light: weave = metres of one picture tile, roughness, sheen
+    fulled=dict(weight=430, thick=1.8, bend=4.5, shear=140, mu=.45, weave=.12, rough=.92, sheen=.35), twill=dict(weight=300, thick=1.0, bend=2.2, shear=70, mu=.4, weave=.10, rough=.85, sheen=.2),
+    linen=dict(weight=165, thick=.45, bend=1.3, shear=60, mu=.35, weave=.08, rough=.8, sheen=.1), fustian=dict(weight=320, thick=1.0, bend=3.2, shear=110, mu=.4, weave=.0801, rough=.86, sheen=.22),
+    velvet=dict(weight=380, thick=1.7, bend=2.8, shear=90, mu=.45, weave=.10, rough=.75, sheen=.8), brocade=dict(weight=420, thick=1.1, bend=6.5, shear=160, mu=.35, weave=.16, rough=.6, sheen=.3),
+    leather=dict(weight=900, thick=2.0, bend=30, shear=900, mu=.5, weave=.08, rough=.6, sheen=.05), felt=dict(weight=520, thick=2.6, bend=12, shear=260, mu=.45, weave=.12, rough=.95, sheen=.4),
+    metal=dict(weight=5000, thick=1.5, bend=999, shear=9999, mu=.4, weave=.06, rough=.35, sheen=0), wood=dict(weight=5000, thick=4, bend=999, shear=9999, mu=.4, weave=.05, rough=.7, sheen=0),
+    leatherworn=dict(weight=900, thick=2.0, bend=26, shear=900, mu=.5, weave=.08, rough=.7, sheen=.04), horn=dict(weight=5000, thick=2, bend=999, shear=9999, mu=.4, weave=.05, rough=.4, sheen=0), cord=dict(weight=900, thick=3, bend=3, shear=300, mu=.5, weave=.03, rough=.9, sheen=.15))
+REGION = {'torso': 0, 'armL': 1, 'armR': 2, 'legL': 3, 'legR': 4, 'neck': 5, 'head': 6}
+
+
+def lib():
+    d = os.environ.get('WEAR_LIB', WORK + '/lib'); so, src = d + '/cloth.so', ME + '/cloth.cpp'
+    if not os.path.exists(so) or os.path.getmtime(so) < os.path.getmtime(src): os.makedirs(d, exist_ok=True); subprocess.check_call(['g++', '-O3', '-march=native', '-ffast-math', '-fno-finite-math-only', '-fopenmp', '-shared', '-fPIC', '-o', so + '.new', src]); os.replace(so + '.new', so)
+    L = ctypes.CDLL(so); L.cl_new.restype = ctypes.c_void_p; return L
+
+
+_L = None
+def C(name, *a):
+    """call the solver with numpy arrays and numbers"""
+    global _L
+    if _L is None: _L = lib()
+    keep, out = [], []
+    for v in a:
+        if isinstance(v, np.ndarray): assert v.flags['C_CONTIGUOUS'], name; keep.append(v); out.append(v.ctypes.data_as(ctypes.c_void_p))
+        elif isinstance(v, float): out.append(ctypes.c_double(v))
+        elif isinstance(v, (int, np.integer)): out.append(ctypes.c_int(int(v)) if abs(v) < 2 ** 31 else ctypes.c_void_p(int(v)))
+        else: out.append(v)
+    return getattr(_L, name)(*out)
+
+
+f8 = lambda a: np.ascontiguousarray(a, np.float64)
+i4 = lambda a: np.ascontiguousarray(a, np.int32)
+
+
+def nearest(X, P, T, reach=.06):
+    t, b, d = np.zeros(len(X), np.int32), np.zeros((len(X), 3)), np.zeros(len(X)); C('q_nearest', len(X), f8(X), len(P), f8(P), len(T), i4(T), float(reach), t, b, d); return t, b, d
+
+
+def rays(O, R, P, T, far=5.): t, b, d = np.zeros(len(O), np.int32), np.zeros((len(O), 3)), np.zeros(len(O)); C('q_rays', len(O), f8(O), f8(R), f8(P), len(T), i4(T), float(far), t, b, d); return t, b, d
+
+
+def open_air(X, N, P, T, far=.25, n=48): o = np.zeros(len(X)); C('q_open', len(X), f8(X), f8(N), f8(P), len(T), i4(T), float(far), n, o); return o
+
+
+def normals(P, T, n=None):
+    m = np.zeros((n or len(P), 3)); f = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
+    for j in range(3): np.add.at(m, T[:, j], f)
+    return m / np.linalg.norm(m, axis=1, keepdims=True).clip(1e-20)
+
+
+# ------------------------------------------------------------------------------------------------ what a tailor writes with
+class Fabric:
+    def __init__(s, name, kind='fulled', dye=(.3, .3, .3), dye2=None, wear=.4, hem=2., **o): s.name, s.kind, s.dye, s.dye2, s.wear, s.hem = name, kind, dye, dye2, wear, hem; s.__dict__.update(KIND[kind]); s.__dict__.update(o)
+
+
+def curve(pts, corner):
+    """an outline: straight between two corners, a soft line through what stands between them. -> list of edges, each a dense line"""
+    n = len(pts); c = [i for i in range(n) if corner[i]]; E = []
+    for a, b in zip(c, c[1:] + [c[0] + n]):
+        q = np.array([pts[i % n] for i in range(a, b + 1)], float)
+        if len(q) > 2: t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1) ** .7)]; q = CubicSpline(t, q)(np.linspace(0, t[-1], 24 * (len(q) - 1) + 1))
+        E.append(q)
+    return E
+
+
+def even(line, n):
+    """n steps of equal length along a line"""
+    d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]; t = np.linspace(0, d[-1], n + 1); return np.stack([np.interp(t, d, line[:, k]) for k in (0, 1)], 1)
+
+
+cr2 = lambda a, b: a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]
+length = lambda l: float(np.linalg.norm(np.diff(l, axis=0), axis=1).sum())
+
+
+class Piece:
+    """outline in cm, seen from outside: x to the wearer's left on the front, y up. ('name', x, y) is a corner, (x, y) a point the line bends through."""
+    def __init__(s, name, cloth, outline, on='torso', at=0., layer=1, part='', flip=False, **o):
+        s.name, s.cloth, s.on, s.at, s.layer, s.part, s.flip, s.o = name, cloth, on, at, layer, part, flip, o; s.outline = outline
+        pts = [tuple(p[-2:]) for p in outline]; corner = [len(p) == 3 for p in outline]; nm = [p[0] if len(p) == 3 else None for p in outline]; E = curve(pts, corner); c = [x for x in nm if x]; s.edges = {a + '-' + b: e for a, b, e in zip(c, c[1:] + c[:1], E)}; s.count = {}; s.sewn = set(); s.lines = []
+        assert len(set(c)) == len(c), name + ': two corners with one name'
+    def __getitem__(s, k):
+        if k in s.edges: return (s, k)
+        raise KeyError(f'{s.name} has no edge {k}; it has {list(s.edges)}')
+    def width(s, y):
+        q = np.concatenate(list(s.edges.values())); r = np.roll(q, -1, 0); c = (q[:, 1] > y) != (r[:, 1] > y)
+        if not c.any(): return None
+        x = q[c, 0] + (r[c, 0] - q[c, 0]) * (y - q[c, 1]) / (r[c, 1] - q[c, 1]); return x.min(), x.max()
+    def line(s, pts, kind='stitch', smooth=False, **o):
+        """something sewn or pressed into the piece that shows in the relief: 'stitch', 'seam', 'quilt', 'fold', 'cord', 'mend'; o: width mm, height mm, step mm"""
+        q = np.array(pts, float); s.lines.append((curve([tuple(p) for p in q] + [tuple(q[0])], [True] + [False] * (len(q) - 2) + [True, True])[0] if smooth and len(q) > 2 else q, kind, o)); return s
+
+
+class Set:
+    def __init__(s, name, body): s.name, s.B, s.pieces, s.seams, s.belts, s.solids, s.parts, s.holds, s.under = name, body, [], [], [], [], [], [], []
+    def part(s, name, off=False):
+        """what follows belongs to this part; off=True: it can be taken off"""
+        s.parts.append(dict(name=name, off=off)); return name
+    def piece(s, name, cloth, outline, **o):
+        o.setdefault('part', s.parts[-1]['name'] if s.parts else 'clothes'); p = Piece(name, cloth, outline, **o); s.pieces.append(p); return p
+    def pair(s, name, cloth, outline, **o):
+        """the piece for the left side as drawn, and its mirror for the right. on='arm' / 'leg' goes to armL and armR"""
+        on = o.pop('on', 'torso'); at = o.pop('at', 0.); k = on if on == 'torso' else on + 'L'; a = s.piece(name + ' L', cloth, outline, on=k, at=at, **o); m = [(p[0], -p[1], p[2]) if len(p) == 3 else (-p[0], p[1]) for p in outline]
+        b = s.piece(name + ' R', cloth, m, on=on if on == 'torso' else on + 'R', at=-at, flip=True, **o); return a, b
+    def sew(s, a, b, kind='seam', **o):
+        """two edges together, point by point (a longer edge is gathered into a shorter one). kind: how it looks: 'seam', 'felled', 'welt', 'plain'; hidden=True: no line; turn=True: the other way round"""
+        s.seams.append((a, b, kind, o)); a[0].sewn.add(a[1]); b[0].sewn.add(b[1])
+    def belt(s, y, width=3.5, press=450., layers=(0, 99), on='torso', tilt=0., parts=None):
+        """something tied round the body at this height (cm): it presses the cloth onto the body in a band this wide. The strap itself is made with solids.py"""
+        s.belts.append(dict(y=y, width=width, press=press, layers=layers, on=on, tilt=tilt, parts=parts))
+    def solid(s, f, *a, **o): s.solids.append((f, a, o))
+
+
+# ------------------------------------------------------------------------------------------------ the net
+def net(p, h):
+    """a piece as triangles about h cm wide: points (cm), triangles, and for every edge the numbers of its points"""
+    P, at = [], {}
+    names = list(p.edges); n = {k: p.count.get(k) or max(2, int(round(length(p.edges[k]) / h))) for k in names}; k0 = 0
+    for k in names: q = even(p.edges[k], n[k]); at[k] = np.arange(k0, k0 + n[k] + 1); P.append(q[:-1]); k0 += n[k]
+    at[names[-1]][-1] = 0; R = np.concatenate(P); lo, hi = R.min(0), R.max(0)
+    gx, gy = np.arange(lo[0], hi[0] + h, h), np.arange(lo[1], hi[1] + h, h * .8660254); g = np.array([(x + (j % 2) * h / 2, y) for j, y in enumerate(gy) for x in gx]); g = g[inside(R, g)]; d, _ = cKDTree(np.concatenate([even(p.edges[k], n[k] * 3) for k in names])).query(g); g = g[d > .62 * h]
+    Q = np.concatenate([R, g]); T = Delaunay(Q).simplices; c = Q[T].mean(1); T = T[inside(R, c)]; a = cr2(Q[T[:, 1]] - Q[T[:, 0]], Q[T[:, 2]] - Q[T[:, 0]]); T = T[abs(a) > 1e-4 * h * h]; a = a[abs(a) > 1e-4 * h * h]; T[a < 0] = T[a < 0][:, ::-1]; return Q, T, at
+
+
+def inside(R, q):
+    a, b = R, np.roll(R, -1, 0); out = np.zeros(len(q), bool)
+    for i in range(0, len(q), 4000): x, y = q[i:i + 4000, 0:1], q[i:i + 4000, 1:2]; c = ((a[:, 1] > y) != (b[:, 1] > y)) & (x < (b[:, 0] - a[:, 0]) * (y - a[:, 1]) / np.where(b[:, 1] == a[:, 1], 1e-12, b[:, 1] - a[:, 1]) + a[:, 0]); out[i:i + 4000] = c.sum(1) % 2 == 1
+    return out
+
+
+class Net:
+    """all pieces of a set at one fineness"""
+    def __init__(s, st, h):
+        s.set, s.h = st, h; todo = True
+        while todo:                                                # both sides of a seam get as many points as the longer one needs, along chains of seams
+            todo = False
+            for (a, ea), (b, eb), _, _ in st.seams: n = max(2, a.count.get(ea, 0), b.count.get(eb, 0), int(round(max(length(a.edges[ea]), length(b.edges[eb])) / h))); todo |= a.count.get(ea) != n or b.count.get(eb) != n; a.count[ea] = b.count[eb] = n
+        U, T, s.at, pc, s.start = [], [], [], [], [0]
+        for i, p in enumerate(st.pieces): q, t, at = net(p, h); U.append(q); T.append(t + s.start[-1]); s.at.append(at); pc += [i] * len(q); s.start.append(s.start[-1] + len(q))
+        s.U, s.T, s.pc = np.concatenate(U), np.concatenate(T).astype(np.int32), np.array(pc); s.n = len(s.U); P = st.pieces
+        for p in P: p.count = {}
+        g = lambda f: np.array([f(p) for p in P])[s.pc]; s.layer, s.region, s.thick, s.weight, s.bend, s.shear, s.mu = g(lambda p: p.layer).astype(np.int32), g(lambda p: REGION[p.on]).astype(np.int32), g(lambda p: p.cloth.thick) * 1e-3, g(lambda p: p.cloth.weight) * 1e-3, g(lambda p: p.cloth.bend) * 1e-5, g(lambda p: p.cloth.shear), g(lambda p: p.cloth.mu)
+        ar = np.abs(cr2(s.U[s.T[:, 1]] - s.U[s.T[:, 0]], s.U[s.T[:, 2]] - s.U[s.T[:, 0]])) * .5e-4; s.area = np.zeros(s.n); [np.add.at(s.area, s.T[:, j], ar / 3) for j in range(3)]; s.tarea = ar
+        num = {id(p): i for i, p in enumerate(P)}; s.pairs = []
+        for (a, ea), (b, eb), kind, o in st.seams: s.pairs.append((s.at[num[id(a)]][ea] + s.start[num[id(a)]], s.at[num[id(b)]][eb] + s.start[num[id(b)]], kind, o))
+        # the free edge's distance, for hems that are turned in and stitched (twice as thick there)
+        F = [s.at[i][k] + s.start[i] for i, p in enumerate(P) for k in p.edges if k not in p.sewn]; s.free = np.zeros(s.n, bool); s.rim = np.full(s.n, 99.)
+        for f in F: s.free[f] = True
+        for i, p in enumerate(P):
+            m = np.arange(s.start[i], s.start[i + 1]); e = [even(p.edges[k], 200) for k in p.edges if k not in p.sewn]
+            if e: s.rim[m] = cKDTree(np.concatenate(e)).query(s.U[m])[0]
+    def turn_seams(s, X):
+        """which way round each seam goes: the way that leaves the shorter road"""
+        out = []
+        for a, b, kind, o in s.pairs: d0, d1 = np.linalg.norm(X[a] - X[b], axis=1).sum(), np.linalg.norm(X[a] - X[b[::-1]], axis=1).sum(); rev = (d1 < d0) != bool(o.get('turn')); out.append((a, b[::-1] if rev else b, kind, o))
+        s.pairs = out
+    def weld(s):
+        r = np.arange(s.n)
+        def f(i):
+            while r[i] != i: r[i] = r[r[i]]; i = r[i]
+            return i
+        for a, b, _, _ in s.pairs:
+            for i, j in zip(a, b): i, j = f(i), f(j); r[max(i, j)] = min(i, j)
+        q = np.array([f(i) for i in range(s.n)]); _, s.of = np.unique(q, return_inverse=True); return s.of
+
+
+class Sim:
+    """one state of the net in the solver; welded: the seams are one thread"""
+    def __init__(s, N, X, welded, tight=1.):
+        s.N = N; of = s.of = N.weld() if welded else np.arange(N.n); n = s.n = of.max() + 1; g = lambda a, f=np.add: (lambda o: (f.at(o, of, a), o)[1])(np.zeros(n) if f is np.add else np.full(n, -1e9)); cnt = np.bincount(of); mean = lambda a: np.bincount(of, a, n) / cnt
+        x = np.stack([mean(X[:, k]) for k in range(3)], 1); mass = g(N.area * N.weight); off = mean(N.thick) * .5 + 3e-4 + (N.h * .01) ** 2 / .4; T = of[N.T].astype(np.int32); lay = g(N.layer.astype(float), np.maximum).astype(np.int32); reg = np.zeros(n, np.int32); reg[of[::-1]] = N.region[::-1]
+        good = (T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2]); T = T[good]; s.T = i4(T); s.lay, s.mass = lay, mass; s.h = C('cl_new', n, f8(x), f8(mass), f8(off), f8(mean(N.mu)), i4(lay), i4(reg), len(T), s.T)
+        U, TT = N.U * .01, N.T[good]; e = np.concatenate([TT[:, [0, 1]], TT[:, [1, 2]], TT[:, [2, 0]]]); c = np.concatenate([TT[:, 2], TT[:, 0], TT[:, 1]]); ew = of[e]; k = np.sort(ew, 1); o = np.lexsort((k[:, 1], k[:, 0])); k, e, c = k[o], e[o], c[o]; new = np.r_[True, (k[1:] != k[:-1]).any(1)]; first = np.where(new)[0]; m = np.diff(np.r_[first, len(k)])
+        d = U[e[:, 1]] - U[e[:, 0]]; L = np.linalg.norm(d, axis=1); Lm = np.minimum.reduceat(L, first); an = np.arctan2(d[first, 1], d[first, 0]); sk = np.sin(2 * an) ** 2; sh = N.shear[e[first, 0]]; give = sk ** 2 / sh; give[N.pc[e[first, 0]] != N.pc[e[first, 1]]] = 0
+        ij, LL, gv, kd = [of[e[first]]], [Lm * tight], [give], [np.zeros(len(first), int)]
+        # long threads: cloth does not stretch over a hand's breadth either (one pass of small steps would let a long skirt sag like rubber)
+        for D_ in (6 * N.h, 24 * N.h):
+            for ax in (0, 1):
+                for i, p in enumerate(N.set.pieces):
+                    a, b = N.start[i], N.start[i + 1]; q = N.U[a:b]; t = cKDTree(q); r = q.copy(); r[:, ax] += D_; dd, j = t.query(r); w = np.where(dd < N.h * .8)[0]; j = j[w]
+                    if not len(w): continue
+                    R = np.concatenate([even(p.edges[k_], max(4, int(length(p.edges[k_]) / N.h)))[:-1] for k_ in p.edges]); ok = np.ones(len(w), bool)
+                    for f in (.2, .4, .6, .8): ok &= inside(R, q[w] * (1 - f) + q[j] * f)
+                    w, j = w[ok], j[ok]; dv = np.linalg.norm(q[w] - q[j], axis=1) * .01; ij.append(of[np.stack([w + a, j + a], 1)]); LL.append(dv * tight * 1.002); gv.append(np.zeros(len(w))); kd.append(np.ones(len(w), int))
+        ij, LL, gv, kd = np.concatenate(ij), np.concatenate(LL), np.concatenate(gv), np.concatenate(kd); ok = ij[:, 0] != ij[:, 1]; C('cl_threads', s.h, int(ok.sum()), i4(ij[ok]), f8(LL[ok]), f8(gv[ok]), i4(kd[ok]))
+        two = first[m == 2]; a, b = two, two + 1; A = N.tarea[good]; tid = np.concatenate([np.arange(len(TT))] * 3)[o]; q = np.stack([ew[o][a][:, 0], ew[o][a][:, 1], of[c[a]], of[c[b]]], 1); stiff = np.minimum(N.bend[e[a, 0]], 9e-3); hem = np.array([p.cloth.hem for p in N.set.pieces])[N.pc]; nearrim = N.rim[e[a, 0]] < hem[e[a, 0]]; stiff = stiff * np.where(nearrim, 2.6, 1.)
+        across = N.pc[e[a, 0]] != N.pc[e[b, 0]]; across |= (np.sort(e[a], 1) != np.sort(e[b], 1)).any(1); stiff = stiff * np.where(across, 2., 1.); kb = 1.6 * stiff * Lm[m == 2] ** 2 / (A[tid[a]] + A[tid[b]]); s.folds = q; s.foldk = kb; ok = (q[:, 2] != q[:, 3]); s.folds, s.foldk = q[ok], kb[ok]
+        C('cl_folds', s.h, len(s.folds), i4(s.folds), np.zeros(len(s.folds)), f8(s.foldk))
+        nb = [[] for _ in range(n)]
+        for i, j in k[first]: nb[i].append(j); nb[j].append(i)
+        at = np.r_[0, np.cumsum([len(q) for q in nb])]; C('cl_around', s.h, i4(at), i4([j for q in nb for j in sorted(q)] or [0]), int(at[-1]))
+        if not welded:
+            a = np.concatenate([p[0] for p in N.pairs] or [np.zeros(0, int)]); b = np.concatenate([p[1] for p in N.pairs] or [np.zeros(0, int)]); C('cl_seams', s.h, len(a), i4(np.stack([a, b], 1)), f8(np.linalg.norm(x[a] - x[b], axis=1)))
+    def x(s): o = np.zeros((s.n, 3)); C('cl_get', s.h, o); return o
+    def X(s): return s.x()[s.of]
+    def rest(s): r = np.zeros(len(s.folds)); C('cl_rest', s.h, r); return r
+    def set_rest(s, r): C('cl_folds', s.h, len(s.folds), i4(s.folds), f8(r), f8(s.foldk))
+    def free(s):
+        if s.h: C('cl_free', s.h); s.h = None
+
+
+# ------------------------------------------------------------------------------------------------ where the pieces stand before they are sewn
+def ring(pts, n=96, start=None, frame=None):
+    """the tight tape round a cut through the body as n even steps, from the front (or `start`) towards the wearer's left"""
+    from scipy.spatial import ConvexHull
+    c, u, v = frame; q = np.stack([(pts - c) @ u, (pts - c) @ v], 1); h = q[ConvexHull(q).vertices]; m = h.mean(0) * 0 + (h.max(0) + h.min(0)) / 2; an = np.arctan2(h[:, 0] - m[0], h[:, 1] - m[1]); h = h[np.argsort(an)]; an = np.sort(an); an3, h3 = np.r_[an - 2 * np.pi, an, an + 2 * np.pi], np.concatenate([h, h, h])
+    f = np.linspace(-np.pi, np.pi, 721); q = np.stack([np.interp(f, an3, h3[:, k]) for k in (0, 1)], 1); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; z = d[360]; t = (np.linspace(0, 1, n, endpoint=False) * d[-1] + z) % d[-1]; return m, np.stack([np.interp(t, d, q[:, k]) for k in (0, 1)], 1), d[-1]
+
+
+class Stand:
+    """the tapes round every part of the body in the sewing pose"""
+    def __init__(s, B, pose=SEW):
+        s.B = B; s.P = P = B.put(pose); M = B.mats(pose); O = np.einsum('jab,jb->ja', M[:, :, :3], B.O) + M[:, :, 3]; s.tab = {}; up = np.array([0, 1., 0])
+        def table(k, keep, o, Y, e0, ys):
+            Y = Y / np.linalg.norm(Y); e0 = e0 - Y * (e0 @ Y); e0 /= np.linalg.norm(e0); e1 = np.cross(Y, e0); R = []
+            for y in ys:
+                q = B.slice(P, keep, o + Y * y, Y); c = o + Y * y; q = q[np.linalg.norm(q - c, axis=1) < .45]; R.append(ring(q, frame=(c, e1, e0)) if len(q) > 8 else None)
+            for i in range(len(R)):
+                if R[i] is None: j = min((j for j in range(len(R)) if R[j]), key=lambda j: abs(j - i)); R[i] = R[j]
+            s.tab[k] = (o, Y, e0, e1, np.array(ys) * 100, R)
+        table('torso', B.torso, np.zeros(3), up, np.array([0, 0, 1.]), np.arange(.02, B.armpit_y / 100 + .02, .015)); table('neck', B.torso, O[13], O[2] - O[13], np.array([0, 0, 1.]), np.arange(0, .13, .01)); table('head', np.ones(len(P), bool), np.zeros(3), up, np.array([0, 0, 1.]), np.arange(O[2, 1], P[:, 1].max() - .004, .01))
+        for q, sg in (('L', 1), ('R', -1)):
+            a, b = BD.ARM[q][0], BD.ARM[q][3]; table('arm' + q, B.armed[q], O[a], O[a] - O[b], np.array([sg, .4, 0]), -np.arange(.06, B.arm / 100 - .005, .015)[::-1]); a, b = BD.LEG[q][0], BD.LEG[q][2]; table('leg' + q, B.legged[q], O[b] - np.array([0, O[b][1], 0]) * 0, O[a] - O[b], np.array([sg, 0, 0]), np.arange(-.03, (B.crotch_y - B.ankle_y) / 100 - .02, .015))
+    def spot(s, k, y, t, girth, gap):
+        """on the tape of part k at height y (cm), a share t of the way round, the tape let out to `girth` cm (at least the body plus gap)"""
+        o, Y, e0, e1, ys, R = s.tab[k]; i = np.interp(y, ys, np.arange(len(ys))); a = np.clip(np.floor(i).astype(int), 0, len(ys) - 1); b = np.minimum(a + 1, len(ys) - 1); f = i - a; out = 0
+        for j, w in ((a, 1 - f), (b, f)):
+            m = np.array([R[q][0] for q in j]); g = np.array([R[q][2] for q in j]) * 100; tt = (t % 1) * 96; c = np.floor(tt).astype(int); u = (tt - c)[:, None]; r = np.array([R[q][1][z % 96] for q, z in zip(j, c)]) * (1 - u) + np.array([R[q][1][(z + 1) % 96] for q, z in zip(j, c)]) * u; r = r - m; r = r * (np.maximum(girth, g + 2 * np.pi * gap) / g)[:, None] + m; out = out + r * w[:, None]
+        return o + Y * (np.asarray(y) * .01)[:, None] + e1 * out[:, :1] + e0 * out[:, 1:]
+
+
+def place(N):
+    """where every point stands before sewing"""
+    st, B = N.set, N.set.B; W = Stand(B); X = np.zeros((N.n, 3)); groups = {}
+    for i, p in enumerate(st.pieces): groups.setdefault((p.on if p.on[:3] != 'leg' else 'leg', p.part, p.layer), []).append(i)
+    grid = np.linspace(-80, 220, 301); under = {}                                        # how far out what is already on stands (cm round, by height): the next layer starts outside it
+    lift = lambda k, y, g: np.maximum(g, np.interp(y, grid, under[k]) + 6.28 * .9) if k in under else g
+    def worn(new):
+        for k, y, g in new: t = np.zeros(301); j = np.clip(np.round(y - grid[0]).astype(int), 1, 299); [np.maximum.at(t, j + d, g) for d in (-1, 0, 1)]; under[k] = np.maximum(under.get(k, 0), t)
+    for (on, part, layer), ids in sorted(groups.items(), key=lambda q: q[0][2]):
+        new = []
+        for i in ids:
+            p = st.pieces[i]; a, b = N.start[i], N.start[i + 1]; U = N.U[a:b]; k = p.on; mates = [st.pieces[j] for j in ids if st.pieces[j].on == k]; gap = p.o.get('gap', .9 + .8 * layer)
+            if 'where' in p.o: X[a:b] = p.o['where'](W, U, p) ; continue
+            if k == 'torso': top, bot = B.armpit_y, 3.
+            elif k[:3] == 'arm': top, bot = -7., -B.arm + 1
+            elif k[:3] == 'leg': top, bot = 999, 999
+            else: top, bot = W.tab[k][4][[-1, 0]]
+            ys = np.linspace(U[:, 1].min(), U[:, 1].max(), 60)[1:-1]; tot = lambda y: sum((lambda w: w[1] - w[0] if w else 0)(m.width(y)) for m in mates); y1 = np.clip(ys, bot, max(bot, min(top, U[:, 1].max() - .1))); tw = np.array([tot(y) for y in y1])
+            girth = np.interp(U[:, 1], ys, tw); y = U[:, 1]
+            if k[:3] == 'leg':                                                      # below the crotch round the leg, above it round half of the hips
+                sg = 1 if k == 'legL' else -1; cr = B.crotch_y; an = W.tab[k]; ly = y - B.ankle_y; gl = lift(k, ly, np.maximum(girth, np.interp(ly, an[4], [r[2] * 100 for r in an[5]]) + 6.28 * gap)); new.append((k, ly, gl)); low = W.spot(k, np.clip(ly, an[4][0], an[4][-1]), U[:, 0] / gl + p.at / 360, gl, gap); low += an[1] * ((ly - np.clip(ly, an[4][0], an[4][-1])) * .01)[:, None]
+                ht = W.tab['torso']; hg = lift('torso', y, np.interp(y, ht[4], [r[2] * 100 for r in ht[5]]) + 6.28 * gap); hi = y > cr - 4; new.append(('torso', y[hi], hg[hi])); high = W.spot('torso', y, sg * .25 + U[:, 0] / hg, hg, gap); f = step(cr - 4, cr + 7, y)[:, None]; X[a:b] = low * (1 - f) + high * f; continue
+            tb = W.tab[k]; g = np.maximum(girth, np.interp(np.clip(y, bot, top), tb[4], [r[2] * 100 for r in tb[5]]) + 6.28 * gap); g = lift(k, y, g); new.append((k, y, g)); yc = np.clip(y, bot, top); X[a:b] = W.spot(k, yc, U[:, 0] / g + p.at / 360, g, gap) + tb[1] * ((y - yc) * .01)[:, None]
+        worn(new)
+    return X
+
+
+# ------------------------------------------------------------------------------------------------ putting it on and wearing it
+class Dresser:
+    def __init__(s, st, log=print): s.set, s.B, s.log, s.t0 = st, st.B, log, time.time(); s.pose = SEW
+    def go(s, sim, to, frames, sub=12, g=9.8, damp=2.5, setf=0., yielda=.35, reach=.05, selfc=1, seam=None, vmax=2.5, hold=0, slip=1.):
+        C('cl_slip', sim.h, float(slip))
+        a = s.pose; B = s.B; belts = s.set.belts
+        for f in range(frames):
+            t = step(0, 1, (f + 1) / max(1, frames - hold)) if frames > hold else 1.; q = mix(a, to, float(t)) if to is not a else a; P = B.put(q); M = B.mats(q)
+            if f == 0 and not getattr(sim, 'dressed', 0): C('cl_body', sim.h, len(P), f8(B.put(a)), len(B.T), i4(B.T)); sim.dressed = 1
+            if belts and sim.of is not None and sim.press: s.belt(sim, M)
+            sm = 1. if seam is None else float(seam(f / max(1, frames - 1))); C('cl_step', sim.h, f8(P), 1 / 60., int(sub), 0., float(-g), 0., float(damp), float(setf), float(yielda), float(reach), (1 + f % 2) if selfc else 0, sm, float(vmax))
+        s.pose = to
+    def belt(s, sim, M):
+        x = sim.x(); p = np.zeros(sim.n)
+        for b in s.set.belts:
+            j = {'torso': 11, 'legL': 8, 'legR': 10, 'armL': 4, 'armR': 6, 'neck': 14, 'head': 2}[b['on']]; r = (x - M[j][:, 3]) @ M[j][:, :3]; y = r[:, 1] * 100 - b['tilt'] * r[:, 2] * 100; lim = 1 if b['on'] == 'torso' else 0; ok = abs(y - b['y']) < b['width'] / 2; ok &= (sim.lay >= b['layers'][0]) & (sim.lay <= b['layers'][1]) & np.isin(sim.reg, [REGION['torso'], 3, 4] if lim else [REGION[b['on']]]); p[ok] = np.maximum(p[ok], b['press'])
+        C('cl_press', sim.h, f8(p))
+    def make(s, N, X, welded): m = Sim(N, X, welded); reg = np.zeros(m.n, int); reg[m.of[::-1]] = N.region[::-1]; m.reg = reg; m.press = welded; return m
+
+
+def refine(A, X, N):
+    """a coarser net's shape carried to a finer net of the same pieces"""
+    out = np.zeros((N.n, 3))
+    for i in range(len(N.set.pieces)):
+        a, b = A.start[i], A.start[i + 1]; T = A.T[(A.T[:, 0] >= a) & (A.T[:, 0] < b)]; Q = np.c_[A.U, np.zeros(A.n)]; c, d = N.start[i], N.start[i + 1]; t, w, _ = nearest(np.c_[N.U[c:d], np.zeros(d - c)], Q, T, 5.); out[c:d] = np.einsum('ij,ijk->ik', w, X[T[t]])
+    return out
+
+
+def smooth(N, X, of, k=2):
+    e = np.concatenate([N.T[:, [0, 1]], N.T[:, [1, 2]], N.T[:, [2, 0]]]); e = of[e]; e = np.concatenate([e, e[:, ::-1]]); n = of.max() + 1; c = np.bincount(of); x = np.stack([np.bincount(of, X[:, j], n) / c for j in range(3)], 1); m = np.bincount(e[:, 0], minlength=n)
+    for _ in range(k): x = .5 * x + .5 * np.stack([np.bincount(e[:, 0], x[e[:, 1], j], n) / m for j in range(3)], 1)
+    return x[of]
+
+
+def tuck(N, X, of, gap=.0010, reach=.035, log=print):
+    """what is worn under lies under: where a fold of a lower garment has come through the one above it (the cloth of the simulation is a net, and a net has holes), it is laid
+    back just beneath. Never at an open edge, where what is under may look out, and an arm's cloth only under a sleeve, a body's only under a body"""
+    m = of.max() + 1; first = np.zeros(m, int); first[of[::-1]] = np.arange(len(of))[::-1]; P = np.stack([np.bincount(of, X[:, j], m) for j in range(3)], 1) / np.bincount(of)[:, None]; T = of[N.T]; lay, reg = N.layer[first], np.where(N.region[first] >= 3, 0, N.region[first]); rim = np.full(m, 99.); np.minimum.at(rim, of, N.rim)
+    B = N.set.B; BP = B.put(IDLE); bt, bw, _ = nearest(P, BP, B.T, .3); away = P - np.einsum('ij,ijk->ik', bw, BP[B.T[np.maximum(bt, 0)]]); e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); e = np.concatenate([e, e[:, ::-1]]); ring = np.bincount(e[:, 0], minlength=m); moved = np.zeros(m)
+    for _ in range(4):
+        for l in sorted(set(lay))[::-1]:
+            for u in [q for q in sorted(set(lay)) if q > l]:
+                for g in sorted(set(reg[lay == l])):
+                    me = np.where((lay == l) & (reg == g))[0]; tu = T[(lay[T[:, 0]] == u) & (reg[T[:, 0]] == g)]
+                    if not len(tu): continue
+                    n = normals(P, tu, m); on = np.unique(tu); n *= 1. if (n[on] * away[on]).sum() > 0 else -1.; t, w, _ = nearest(P[me], P, tu, reach); k = t >= 0; q = tu[np.maximum(t, 0)]; c = np.einsum('ij,ijk->ik', w, P[q]); v = np.einsum('ij,ijk->ik', w, n[q]); v /= np.linalg.norm(v, axis=1, keepdims=True).clip(1e-9); s = ((P[me] - c) * v).sum(1); k &= (w * rim[q]).sum(1) > .9; far = np.where(k, np.clip(s + gap, 0, None), 0); P[me] -= v * far[:, None]; moved[me] = np.maximum(moved[me], far)
+        k = moved > 0; avg = np.stack([np.bincount(e[:, 0], P[e[:, 1], j], m) for j in range(3)], 1) / ring[:, None].clip(1); P[k] = .6 * P[k] + .4 * avg[k]
+    log(f'  tucked in: {int((moved > 1e-4).sum())} points, the furthest {moved.max() * 1000:.0f} mm'); return P[of]
+
+
+TEACH = ('sit', 'run left', 'run right', 'crouch', 'climb', 'bend', 'arms up', 'reach', 'kneel')       # what the cloth does in these poses teaches the points which bones to follow
+
+
+def drape(st, fine=.7, coarse=1.5, log=print, teach=True):
+    B = st.B; D_ = Dresser(st, log); t0 = time.time(); say = lambda *a: log(f'  {time.time() - t0:6.1f} s', *a, flush=True) if log is print else log(*a); os.makedirs(f'{WORK}/{st.name}', exist_ok=True)
+    N = Net(st, coarse); X = place(N); N.turn_seams(X); np.savez(f'{WORK}/{st.name}/place.npz', X=X, T=N.T, pc=N.pc); m = D_.make(N, X, False); say('net', N.n, 'points', len(N.T), 'triangles')
+    D_.go(m, SEW, 90, g=0., damp=6, seam=lambda t: max(0, 1 - 1.15 * t), reach=.09, slip=.12); X = m.X(); g = [(np.linalg.norm(X[a] - X[b], axis=1).max() * 1000, f'{p[0].name} {p[1]} to {q[0].name} {q[1]}') for (a, b, _, _), (p, q, _, _) in zip(N.pairs, st.seams)]; say('sewn; widest seams still open (mm):', '; '.join(f'{d:.0f} {n}' for d, n in sorted(g)[::-1][:3])); m.free()
+    skip = getattr(st, 'skip', ())      # poses this person's clothes do not come through (a set may name them: S.skip)
+    def slid(Y): d = [(np.median(np.linalg.norm(Y[N.pc == i] - was[i], axis=1) if len(Y) == len(X0) else abs(np.median(Y[N.pc == i][:, 1]) - was[i][:, 1].mean())), p.name) for i, p in enumerate(st.pieces)]; d = [f'{n} {v * 1000:.0f} mm' for v, n in d if v > .06]; return 'SLID: ' + ', '.join(d) if d else ''
+    m = D_.make(N, X, True); D_.go(m, SEW, 40, damp=3, slip=.25); D_.go(m, SEW, 30, damp=3); say('hangs'); D_.go(m, IDLE, 50, damp=3); D_.go(m, IDLE, 40, damp=3); X = m.X(); X0 = X; was = [X[N.pc == i] for i in range(len(st.pieces))]; say('arms down'); st.taught = None
+    if teach:
+        Y = []; TEACH_ = [q for q in TEACH if q not in skip]
+        for q in TEACH_: D_.go(m, BD.POSES[q], 40, damp=3, hold=12); Y.append(m.X())
+        D_.go(m, IDLE, 30, damp=3); D_.go(m, IDLE, 20, damp=4); say(len(TEACH_), 'poses learned', slid(m.X())); st.taught = dict(tpose=np.array(TEACH_), tU=N.U, tT=N.T, tof=m.of, tstart=np.array(N.start), tX=X, tY=np.array(Y), tregion=N.region, tlayer=N.layer, th=N.h); X = m.X()
+    if fine < coarse:
+        m.free(); F = Net(st, fine); X = refine(N, X, F); gap = lambda a, b: np.linalg.norm(X[a] - X[b], axis=1)
+        was_ = [b[::-1] if n[1][0] > n[1][-1] else b for (a, b, k, o), n in zip(F.pairs, N.pairs)]; F.pairs = [(a, min((b, b[::-1]), key=lambda q: gap(a, q).sum()), k, o) for a, b, k, o in F.pairs]      # the cloth is sewn by now: the way round that lies together is the right one
+        print('  seams that were joined the wrong way round:', [st.pieces[F.pc[p[0][0]]].name + ' to ' + st.pieces[F.pc[p[1][0]]].name for p, w in zip(F.pairs, was_) if (p[1] != w).any()], 'widest gap', f'{max(gap(a, b).max() for a, b, _, _ in F.pairs) * 1000:.0f} mm'); of = F.weld(); X = smooth(F, X, of, 1); N = F; m = D_.make(N, X, True); say('finer:', N.n, 'points'); D_.go(m, IDLE, 25, sub=16, damp=6); o = dict(sub=16, damp=2.5, setf=2.2)
+        for nm, q, k in (('sits', BD.POSES['sit'], 42), ('stands', IDLE, 34), ('knee up', BD.POSES['climb'], 40), ('other arm', BD.POSES['run right'], 36), ('stands', IDLE, 34), ('bends', limbs(bend=30, hipL=20, hipR=20, fwdL=60, fwdR=60, elL=95, elR=95, armL=10, armR=10), 34), ('stands', IDLE, 34)):
+            if nm in skip: continue
+            D_.go(m, q, k, hold=8, **o); far = slid(m.X()) if nm == 'stands' else ''; say(nm, far)
+            if far: raise SystemExit('a garment has come off in the last poses: see S.skip, S.belt')
+        r = m.rest(); m.set_rest(r * .8); D_.go(m, IDLE, 50, sub=16, damp=3.5); X = m.X(); st.rest = m.rest()
+    say('settled'); of = m.of; m.free(); return N, tuck(N, X, of), of
+
+
+def load(name):
+    p = f'{ME}/sets/{name}.py'; sp = importlib.util.spec_from_file_location('set_' + name.replace('-', '_'), p); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+
+
+def main(name, quick=False):
+    os.makedirs(f'{WORK}/{name}', exist_ok=True); M = load(name); B = Body(M.WHO); st = Set(name, B); M.cut(st, B); N, X, of = drape(st, fine=getattr(M, 'FINE', .7) if not quick else 1.5, teach=getattr(M, 'LEARN', True) and not quick or 'teach' in sys.argv); save(st, N, X, of, f'{WORK}/{name}/drape.npz')
+    import view; view.drape(name); return st
+
+
+def save(st, N, X, of, f):
+    import pickle; e = N.pairs; np.savez(f, X=X, U=N.U, T=N.T, pc=N.pc, of=of, layer=N.layer, region=N.region, thick=N.thick, free=N.free, rim=N.rim, start=np.array(N.start), h=N.h, seams=np.array([len(e)]), **(st.taught or {}), **{f'sa{i}': p[0] for i, p in enumerate(e)}, **{f'sb{i}': p[1] for i, p in enumerate(e)})
+
+
+if __name__ == '__main__': sys.path.insert(0, ME); main(sys.argv[1], 'quick' in sys.argv)

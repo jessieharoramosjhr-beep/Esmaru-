@@ -6,16 +6,20 @@ const ROOT = path.join(__dirname, '../../game'), [OUT, ...ONLY] = process.argv.s
 const TYPE = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = http.createServer((q, r) => { const f = path.resolve(ROOT, '.' + new URL(q.url, 'http://x').pathname); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': TYPE[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
 const CAST = JSON.parse(fs.readFileSync(ROOT + '/story/cast.json')), PEOPLE = {};
-(function walk(o) { if (o && typeof o === 'object') { if (String(o.id || '').startsWith('orig.') && (o.dna || o.hair)) PEOPLE[o.id] = o; Object.values(o).forEach(walk); } })(CAST.people);
+(function walk(o) { if (o && typeof o === 'object') { if (/^(orig|crew)\./.test(String(o.id || '')) && (o.dna || o.hair)) PEOPLE[o.id] = o; Object.values(o).forEach(walk); } })(CAST.people);
 // two of the first days are made by the scenes that need them, not by the cast list: Aulinai (055zzzb) and Oswin Reed as a Pale (055zzzc)
 PEOPLE['orig.aulinai'] = { name: 'Aulinai', age: 19, extra: 'aulinai' }; PEOPLE['pale.oswin-reed'] = { name: 'Oswin Reed', age: 47, extra: 'oswin' };
 // and Ralena at thirty-two, in her memory of the raid (055zzzl): the same person, so everything the game draws from her name is the same
 PEOPLE['orig.ralena-young'] = { ...PEOPLE['orig.mira-vale'], age: 32, as: 'orig.mira-vale' };
-const DUMP=`(()=>{const [id,dna,age,name,extra]=window.__who;let d=castDNA112(id,extra==='oswin'?'m':dna&&dna.sex||'f');if(dna)Object.assign(d,dna);
+// the ship's company: the seven crew from the cast list in the clothes the game gives them, the two sisters as 055l and 055zzzm draw them, and Mateo (his own bones: characters/don-alvaro/model.json)
+PEOPLE['orig.hesa'] = { name: 'Hesa', age: 24, sex: 'f', as: 'orig.two1125-hesa', extra: 'hesa' }; PEOPLE['orig.tavi'] = { name: 'Tavi', age: 21, sex: 'f', as: 'orig.two1125-tavi', extra: 'tavi' }; PEOPLE['orig.mateo'] = { name: 'Mateo', age: 23, sex: 'm', as: 'pc.founder', extra: 'mateo' };
+const DUMP=`(()=>{const [id,dna,age,name,extra]=window.__who;let d=castDNA112(id,extra==='oswin'||extra==='mateo'?'m':dna&&dna.sex||'f');if(dna)Object.assign(d,dna);
  if(extra==='aulinai')Object.assign(d,{storyWear16:'Aulinai',islandBorn115:true,hhOriginalAge:19,fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
  if(extra==='oswin'){d=turnedDNA({dna:d,uid:d.uid,paint:[.62,.16,.1]});if(d.out&&d.out.everyday)d.out.everyday.cloak=false;Object.assign(d,{fat:.01,fit:.08,skinRGB:[.74,.72,.68]})}
+ if(extra==='hesa'||extra==='tavi'){const e={v:{dna:d,name,sex:'f',age,native63:true}};d.castId=id;try{HH.looks1125.apply(e)}catch(_){}d.hair={...d.hair,style:extra==='hesa'?'bun':'wavy',col:0};
+  Object.assign(d.out.everyday,{top:'kirtle',topC:extra==='hesa'?6:4,linenSleeves:true,sleeves:'long',bottom:'skirt',botC:extra==='hesa'?6:4,head:'none',belt:true,shoes:'boots',shoeC:2,apron:extra==='hesa',cloak:false})}
  d.castId=id;d._v=(window.__wv=(window.__wv||1)+1);let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%9000;d.uid=91000+h;
- if(!extra)Object.assign(d,{charlabOriginal:true,hhOriginalWear:true,hhOriginalRole:ORIG_WEAR_ROLES[name]||'walker',hhOriginalAge:age,out:originalWearPlainOutfits()});
+ if(!extra&&id.startsWith('orig.'))Object.assign(d,{charlabOriginal:true,hhOriginalWear:true,hhOriginalRole:ORIG_WEAR_ROLES[name]||'walker',hhOriginalAge:age,out:originalWearPlainOutfits()});
  const res=HU.res;HU.res=1.35;let r;try{r=buildHuman(d,age,'everyday')}finally{HU.res=res}
  const O=rig97Origins(r.D),V=r.v,lm=mhLM(d,ageBucket(age));
  const BS=mhbShape(d,age),sB=r.D.mbS||.1,zcB=r.D.mbZ||0,fB=BS.foot,Bw=new Float32Array(MB.n*3);for(let i=0;i<MB.n;i++){Bw[i*3]=-BS.P[i*3]*sB;Bw[i*3+1]=(BS.P[i*3+1]-fB)*sB;Bw[i*3+2]=-(BS.P[i*3+2]-zcB)*sB}

@@ -57,6 +57,7 @@
 | [tests/first-strand.cjs](../../../tests/first-strand.cjs) | 1203 |
 | [tests/first-touch.cjs](../../../tests/first-touch.cjs) | 11756 |
 | [tests/fog-lite.cjs](../../../tests/fog-lite.cjs) | 8783 |
+| [tests/gil.cjs](../../../tests/gil.cjs) | 14403 |
 | [tests/gravity.cjs](../../../tests/gravity.cjs) | 7073 |
 | [tests/ground-combat.cjs](../../../tests/ground-combat.cjs) | 4229 |
 | [tests/hair-set.cjs](../../../tests/hair-set.cjs) | 5370 |
@@ -155,7 +156,7 @@
 | [tests/the-company.cjs](../../../tests/the-company.cjs) | 14200 |
 | [tests/the-dead.cjs](../../../tests/the-dead.cjs) | 11404 |
 | [tests/the-knock.cjs](../../../tests/the-knock.cjs) | 7933 |
-| [tests/the-moment.cjs](../../../tests/the-moment.cjs) | 19137 |
+| [tests/the-moment.cjs](../../../tests/the-moment.cjs) | 19358 |
 | [tests/tide-pools.cjs](../../../tests/tide-pools.cjs) | 2344 |
 | [tests/time-caves.cjs](../../../tests/time-caves.cjs) | 7426 |
 | [tests/title-iphone.cjs](../../../tests/title-iphone.cjs) | 14308 |
