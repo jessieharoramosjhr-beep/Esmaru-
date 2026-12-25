@@ -18,7 +18,7 @@
 
 ## Performance direction
 
-[G] English represents Keilan here. Preserve Aulinai’s silence. The first line about the smaller piece starts as a complaint and ends in a smile. The same smile should almost return when she divides the bread. On “You remember,” let the first word out on an exhale. On the beach, “Mana” should be barely audible. The warning should come out quickly enough that Mother has to ask which beach. The lines in quotation marks are spoken, the rest are direction or internal narration.
+[G] English represents Keilan here. Preserve Aulinai’s silence, except for “You cut it.” The first line about the smaller piece starts as a complaint and ends in a smile. The same smile should almost return when she divides the bread. On “You remember,” let the first word out on an exhale. On the beach, “Mana” should be barely audible. The warning should come out quickly enough that Mother has to ask which beach. The lines in quotation marks are spoken, the rest are direction or internal narration.
 
 ## Later dialogue draft, outside the playable opening
 
@@ -29,6 +29,8 @@
 ## The ravine and the first strand
 
 [S] Author direction, see also LISUNA-OPENING.md. Lisuna follows her starving childhood friend Aulinai, nineteen. After Lisuna leaves, Aulinai rushes at the crew. Gil and the others kill her while Mateo is elsewhere. They move the boat. Nobody tells the player. The body is an optional discovery.
+
+[J] Jessie, 25 Dec 2026: Aulinai gets one line out. She looks at Lisuna’s hair where it stops, and says “You cut it.” (*Si kesilka.*) What looks like rope round her other arm is Lisuna’s own braid, cut the day Aulinai went missing; Lisuna finds that out only at the first strand. See HAIR-AND-LOSS.md. Everything else about Aulinai stays silent.
 
 [G] The actors use the cinema117 cast and the island renderer. Pursuit runs on an approach found with findPath. The player uses updatePlayer with terrain collision and the quest compass, chevrons and diamond. Push the stick or hold W to run. The marker freezes at the last sight of Aulinai if she gets away. Following the surf still leads to the beach. Losing her removes the bread and recognition exchange.
 

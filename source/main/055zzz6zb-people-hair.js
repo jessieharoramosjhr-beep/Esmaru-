@@ -13,30 +13,20 @@
 const PEOPLEHAIR16 = (() => {
   const S16 = STRAND16, api = { on: true, err: null, draws: 0, bare: 0, last: null }, FAR = 42;
   /* everyone with a head of hair of their own */
-  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'oswin-reed', 'gil']);
+  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil']);
   const slugs = new Map(), state = new WeakMap(), wear = new Map();
   /* the name a person goes by in the cast: 'mira-vale' for Ralena. Looked up once a person */
   function slug(dn) {
-    const id = dn.castId || dn.storyWear16; let s = slugs.get(dn.uid); if (s && s.id === id) return s.slug; let n = '';
-    if (dn.storyWear16) n = dn.storyWear16.toLowerCase(); /* Aulinai is in no cast list: her nights (055zzzb) name her so, and her body on the strand */
-    else if (dn.castId === PALE16) n = 'oswin-reed';
-    else if (dn.castId && String(dn.castId).startsWith('orig.')) n = String(dn.castId).slice(5).replace('two1125-', ''); /* Hesa and Tavi (055l) */
-    else if (dn.castId && String(dn.castId).startsWith('crew.')) n = String(dn.castId).slice(5); /* the ship's company: gil, fray-tomas ... */ else try { n = (originalWearName(dn) || '').toLowerCase().replace(/[^a-z]+/g, '-'); } catch (_) {}
+    let s = slugs.get(dn.uid); if (s && s.id === dn.castId && s.wear === dn.storyWear16 && s.was === dn.before16) return s.slug; let n = '';
+    if (dn.castId && String(dn.castId).startsWith('orig.')) n = String(dn.castId).slice(5); else if (dn.castId === 'crew.gil') n = 'gil'; /* the first of the ship's company with a model of his own */ else try { n = (dn.storyWear16 || originalWearName(dn) || '').toLowerCase().replace(/[^a-z]+/g, '-'); } catch (_) {}
     if (n === 'mira-vale' && dn.hhOriginalAge < 45) n = 'ralena-young'; /* Ralena is old and white-haired now (Jessie, 24 Dec 2026); in her memory of the raid (055zzzl) she is thirty-two and dark: a model of her own */
-    if (slugs.size > 400) slugs.clear(); slugs.set(dn.uid, { id, slug: n }); return n;
+    if (slugs.size > 400) slugs.clear(); if (n === 'aulinai' && dn.before16) n = 'aulinai-before'; /* the living, brown Aulinai, kept for flashbacks (Jessie, 24 Dec 2026): dna.before16. In the story as it is played she is Pale */
+    slugs.set(dn.uid, { id: dn.castId, wear: dn.storyWear16, was: dn.before16, slug: n }); return n;
   }
-  /* the head of hair a person wears, or null: not for the leads (their own modules), nor for the pale, who are drawn as they are. One of them has a
-     model of his own: Oswin Reed, Dara's brother, whom Oren keeps in the fold (055zzzc) */
-  const PALE16 = 'pale.oswin-reed';
+  /* the head of hair a person wears, or null: not for the leads (their own modules), nor for the pale, who are drawn as they are */
   function fileOf(dn) {
-    if (!api.on || !S16.on() || !dn || dn.cann && dn.castId !== PALE16 || dn.castId === 'orig.lisuna' || dn.castId === 'pc.founder') return null; if (typeof FAM !== 'undefined' && dn === FAM.dna) return null;
+    if (!api.on || !S16.on() || !dn || dn.cann || dn.castId === 'orig.lisuna' || dn.castId === 'pc.founder') return null; if (typeof FAM !== 'undefined' && dn === FAM.dna) return null;
     const s = slug(dn); return s && OWN.has(s) ? s : null;
-  }
-  /* Aulinai's body used to be thrown like dice in every story (randomDNA), and her clothes with it, while her own model has one build: the clothes
-     are cut to the first and would let the second through. So she has the build her model was made on (castDNA112 always answers the same), once */
-  function settle(dn) {
-    dn.build16 = 1; if (dn.storyWear16 !== 'Aulinai' || typeof castDNA112 !== 'function') return; const c = castDNA112('orig.aulinai', 'f');
-    for (const k in c) if (typeof c[k] === 'number' && k !== 'uid' && k !== '_v' && k !== 'fat' && k !== 'fit') dn[k] = c[k]; dn._v = (dn._v || 1) + 1;
   }
   api.fileOf = fileOf; api.own = OWN; S16.takes = dn => { const f = fileOf(dn); if (!f) return false; const e = S16.sets.get(f); return !e || e.state >= 0; };
   /* what is on the head, noted as the mesh is built */
@@ -64,8 +54,6 @@ const PEOPLEHAIR16 = (() => {
     try {
       const f = dn && !skip(opts) && (age ?? 30) > 12 ? fileOf(dn) : null, d = f ? Math.hypot(x - camEx, z - camEz) : 0; let bare = 0;
       if (f) {   /* their own face and their own hair come together: the hair is groomed on that head */
-        if (!dn.build16) settle(dn);
-        if (dn.storyWear16 && opts && opts.pale) { if (!opts.face) opts.face = {}; if (!opts.face.life834) opts.face.life834 = 'work'; }   /* the Pale do not fold their hands before them (013: in every mood but these the arms may be clasped; hers went through her skirt) */
         const P = typeof PEOPLE16 !== 'undefined' ? PEOPLE16.take(dn, f, d, opts) : undefined;
         if (P !== null && d < FAR) { const e = S16.set(f), hood = COVER.has(wear.get(dn.uid)); if (e.state === 1 && S16.pictured()) { if (!hood) mine = e; bare = P ? 2 : hood ? 0 : 1; } else if (P) PEOPLE16.drop(); if (bare) api.bare++; }
       }

@@ -161,3 +161,11 @@ Pale take light, and how far a neck bends (tools/briefs/update-2026-12-25-oswin.
 25 December update: Gil, the ship's carpenter, has his own face, body, hair and sewn clothes (Jessie: "Can you finish just his model", "Make Gil skinny
 from not eating but still stocky with a beer belly from over drinking"). The Reference Art brief, the Game Bible and the Development Notes open with it
 (tools/briefs/update-2026-12-25-gil.json; docs/CLOTHING.md "Gil's clothes, cut and sewn", docs/research/DRINK-AND-HUNGER.md, pictures in qa/gil).
+
+25 December update: hair and loss (Jessie: "I like the you cut it line add it to the script, and yes to her wearing the braid"). The Reference Art,
+Language, and Gameplay and Controller briefs, the Game Bible and the Development Notes open with it (tools/briefs/update-2026-12-25-hair-and-loss.json;
+docs/HAIR-AND-LOSS.md). The Reference Art line that her long loose hair stays hers until a scene changes it is corrected in place.
+
+25 December update: Aulinai (Jessie: "Have her wear the Same outfit as" Lisuna "but in Different color", "she has slight variations, and tears that lisuna doesn't
+have"). The Reference Art brief, the Game Bible and the Development Notes open with it (tools/briefs/update-2026-12-25-aulinai.json; docs/CLOTHING.md
+"Aulinai's dress", docs/research/PEOPLE-LOOK.md, pictures in qa/aulinai-look).

@@ -9,6 +9,14 @@ Jessie asked for everything unfinished to go to a side branch, with instructions
 
 Read first: `CLAUDE.md`, `docs/CLOTHING.md`, `docs/HANDOFF-LIVE.md`, the briefs in `docs/briefs/`, and `handoff/2026-12-25/team/CREW.md` and `team/creator/JESSIE.md` (Jessie's words on the crew and on the creator).
 
+## Since then (25 December, evening)
+
+- **On `main` now:** Gil (`881a678`), Aulinai in Lisuna's outfit and "You cut it." (`88258cf`). Next to go there: the heirs, then Mateo. This branch has taken `main` in.
+- **Oswin has to be put back in.** His changes to `055zzz7b-people.js` and `055zzz6zb-people-hair.js` made Pale skin in one way, Aulinai's on `main` make it in another, and both name the same switch (`uPale16`), so the
+  skin's program would not compile with both. This branch now has `main`'s two files. His model, hair, tests and texts are still here. To bring him back, read `git diff 4ba966b 9ac0957 -- source/main/055zzz7b-people.js
+  source/main/055zzz6zb-people-hair.js`: `oswin-reed` in both `OWN` lists and in `LATER`, `PALE16` in `fileOf` and `slug`, the neck's limits (`poseBones:pose@people16-neck`), the build for Aulinai (`settle`), and the grey light
+  on chalk skin, which has to be fitted to `main`'s `uPale16` in `055zzz7a`. Until then he is drawn with the old body, and `tests/people-look.cjs` on this branch, which looks for him, fails.
+
 ## What Jessie wants now, in their words
 
 - "Continue, push each one to main when it's done" (25 Dec). One piece at a time, each tested and looked at. Unfinished work stays off `main`.
