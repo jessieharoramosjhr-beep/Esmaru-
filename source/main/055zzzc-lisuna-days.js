@@ -826,10 +826,10 @@ HH.lisunaDays=(()=>{
         scene('The first strand','Lisuna','Two taps on the stone, the way we always did. I wait for the answer.\n\nA wave smooths the boot prints away. Nothing answers. Nothing is going to.','grief',[cape,sit]);
       }];
       scene('The first strand','Lisuna','Boot prints. More than I can count, all round her, and the drag of the boat.\n\nTwo knots of my cord are still on her wrist. One has almost worked loose. She came down to the sand because I was on it.','grief',[['Turn her other hand over.',braid]]);
-      // Her own braid, from her feet to her back, left at Aulinai's door when she went missing. Jessie, 25 Dec 2026: "yes to her wearing the braid".
+      // Her own braid, from her feet to her back. Jessie, 25 Dec 2026: "yes to her wearing the braid"; "She cut her hair in the woods and alunai found it".
       function braid(){
         story.strandBraid=true;
-        scene('The first strand','Lisuna',(story.lost?'There’s something wound round her arm, five times over.':'In the ravine I took it for rope.')+' It’s hair.\n\nIt’s mine. I left it at her door the day I cut it. She’s tied the end off with a good knot.','grief',[
+        scene('The first strand','Lisuna',(story.lost?'There’s something wound round her arm, five times over.':'In the ravine I took it for rope.')+' It’s hair.\n\nIt’s mine. I cut it in the woods, and left it where it fell. She found it. She’s tied the end off with a good knot.','grief',[
           ...(story.knocked||story.foldKnock?[tap]:[]),cape,sit
         ]);
       }

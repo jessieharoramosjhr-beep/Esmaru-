@@ -1790,7 +1790,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       // Her other arm first: the braid Lisuna cut the day Aulinai went missing (Jessie, 25 Dec 2026)
       const page1=await page.locator('#lisunaNight [aria-current=true]').textContent();
       assert.match(page1,/Turn her other hand over/);await shot('cine-strand-cord');await press(pad.A);
-      await page.waitForFunction(()=>/It’s mine\. I left it at her door/.test(document.querySelector('#lisunaNight p')?.textContent),null,{timeout:30000});
+      await page.waitForFunction(()=>/It’s mine\. I cut it in the woods/.test(document.querySelector('#lisunaNight p')?.textContent),null,{timeout:30000});
       assert.equal(await ev('HH.lisunaDays.live().story.strandBraid'),true);
       const first=await page.locator('#lisunaNight [aria-current=true]').textContent();console.log('first choice',first);
       assert.match(first,/Tap twice on the stone/,'the old signal is offered');
