@@ -74,7 +74,7 @@ void lsLight(float thin){lsOil=1.;lsBr=0.;lsT=1.;lsBy=-9.;lsQ=vec3(0.,1.,0.);lsE
 #endif
  }vec3 c=uL116PC[i].rgb*f;c*=1.-.5*smoothstep(1.05,1.45,c.b/max(c.r,1e-4));lsE+=c;q+=d*(c.r*inversesqrt(r2+1e-4));s+=c.r;}}}
   if(s>1e-4){float l=length(q);lsQ=q/max(l,1e-4);lsU=l/s;}
-  float co=smoothstep(1.,1.4,lsE.b/max(lsE.r,1e-4)),te=mix(.30,1.,co);lsP=lsTone(lsE*.20+L116B*uBounce,te);lsE=lsTone(lsE,te)*mix(.92,.80,co);lsL=lsE*lsE;
+  float co=smoothstep(1.,1.4,lsE.b/max(lsE.r,1e-4)),te=mix(.30,1.,co);lsP=lsTone(lsE*.20+L116B*uBounce,te);lsE=lsTone(lsE,te)*mix(.92,.80,co);lsL=lsE*lsE;l116Pz=lsE;
   if(thin>.02)lsT=l116sh(vL116W+uL116D*.06,uL116D);
  }else
 #endif

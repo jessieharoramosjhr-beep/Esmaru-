@@ -42,7 +42,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},600000);
     const ev=s=>page.evaluate(s=>__fix111.ev(s),s),J=async s=>JSON.parse(await ev('JSON.stringify('+s+')'));
     const shot=async name=>{
       await page.evaluate(()=>window.__paint=true);await page.waitForFunction(()=>!window.__paint,null,{timeout:90000});
-      await page.screenshot({path:path.join(OUT,name+'.png'),timeout:120000});console.log('shot',name);
+      await page.screenshot({path:path.join(OUT,name+'.jpg'),type:'jpeg',quality:88,timeout:120000});console.log('shot',name);
     };
     await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
     await page.waitForFunction(()=>!document.querySelector('#boot110')&&document.querySelector('#newCampaign70')?.innerText.includes('The Story'),null,{timeout:150000});

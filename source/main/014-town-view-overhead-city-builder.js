@@ -627,7 +627,7 @@ function vx84Overlay(lvl) {
   else gl.uniform1f(pr.u.uI, 0);
   if (fogA > .004 && inv484(mVP, MINV84)) {
     const base = vx84FogBase(), r = Lt.fog.rise, thick = 1.6 + 3.2 * r, top = base - 1.2 + 3.4 * r;
-    const fc0 = (PF && PF.L && PF.L.fogCol) || sk.hor, nk = 1 - smooth(-.05, .15, Lt.sd[1]), fc = mix384(fc0, [.13 + fc0[0] * .3, .17 + fc0[1] * .3, .27 + fc0[2] * .3], nk * .6); gl.uniform3f(pr.u.uFogC, Math.min(1, fc[0] * 1.08 + .035), Math.min(1, fc[1] * 1.08 + .04), Math.min(1, fc[2] * 1.08 + .05));
+    const fc0 = (PF && PF.L && PF.L.fogCol) || sk.hor, nk = 1 - smooth(-.05, .15, Lt.sd[1]), fc = mix384(fc0, [.05 + fc0[0] * .3, .06 + fc0[1] * .3, .08 + fc0[2] * .3], nk * .8); gl.uniform3f(pr.u.uFogC, Math.min(1, fc[0] * 1.08 + .035 * (1 - nk)), Math.min(1, fc[1] * 1.08 + .04 * (1 - nk)), Math.min(1, fc[2] * 1.08 + .05 * (1 - nk)));
     gl.uniform4f(pr.u.uFog, Math.min(1.2, fogA), top - thick, thick, .035); gl.uniformMatrix4fv(pr.u.uInv, false, MINV84); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform1f(pr.u.uSea, typeof tideSurf1125 === 'function' ? tideSurf1125() : SEA + .88);
   } else gl.uniform4f(pr.u.uFog, 0, 0, 1, 0);
   gl.drawArrays(gl.TRIANGLES, 0, 6);
