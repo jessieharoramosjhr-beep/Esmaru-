@@ -181,3 +181,7 @@ Playtest Screenshots open with it (tools/briefs/update-2026-12-25-blood-skin.jso
 the game, it's his way of rebelling as he does", "Why does he look so big whenever he has clothes on?", "tone it down make it wavy"). The Reference Art brief, the Game
 Bible and the Development Notes open with it (tools/briefs/update-2026-12-25-mateo.json; docs/MATEO.md, docs/CLOTHING.md "Why he looked huge in clothes",
 docs/research/CASTILIAN-FACES.md, pictures in qa/mateo).
+
+25 December update: What She Said. The Bible, Reference Art, Language, Gameplay and Controller and Development Notes open
+with a page on Hesa's bargain with Gil (a script, not built), why he chose her, and the two sisters changing faces
+(tools/briefs/update-2026-12-25-what-she-said.json, applied with tools/briefs/lead_page.py).

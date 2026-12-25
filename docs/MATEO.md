@@ -77,7 +77,7 @@ open questions are listed in §9; nothing there is settled here.
 - **Gil's threat** (approved): a letter to the Lermas in Spain, not telling the crew, who need Don Álvaro to be real.
 - **He has to find Tavi first** (Jessie): he does not know where her people live; he stalks and explores before the kidnapping.
 - **If he kills Gil and leaves the axe** the camp blames the Keilan: [Four Men](scripts/mateo/ash-vale/four-men/README.md), script only. If Mateo kills Tobin, he can never join the Keilan (Jessie).
-- **Gil and Hesa** (Jessie, 22 Dec; script only, not built): on the freed route Gil is forcing Hesa to marry him. Mateo
+- **Gil and Hesa** (Jessie, 22 Dec; script only, not built): on the freed route Gil is forcing Hesa to marry him. He chose her “because of how she looks” (Jessie, 25 Dec); the wedding is [What She Said](scripts/mateo/ash-vale/what-she-said/README.md). Mateo
   knows and says nothing because Gil "is also keeping some secrets for him."
   - **The purchase** (Jessie): "When they bought those women, Mateo did want to help them, but Gil had other intentions."
     They both paid. Gil bought Hesa "with the intention of marrying her". Mateo "did not plan to marry one"; he bought

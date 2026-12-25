@@ -4,6 +4,16 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## What She Said: Hesa's bargain and the wedding, 25 Dec: SCRIPT ONLY, waiting for Jessie's read
+
+- Jessie, 25 Dec: "in the story Hesa is autistic and is taken advantage of and chosen for marriage because of how she looks", and yes to the missing scene and the added lines.
+- **Written:** `docs/scripts/mateo/ash-vale/what-she-said/` (mission file `tools/scripts/missions/what-she-said.py`). It closes the first of "the two missing scenes" in `docs/THE-SISTERS.md`. What is new and needs a yes is listed in its README.
+- **Lines added to an older script:** Gil says why it is Hesa, and Battista and Inés see the coat on her knees (*What Did He Say*, V08.37b, V11.44b, V11.44c; Word file, dialogue sheet and sounded-out sheet).
+- **Research:** `docs/research/two-sisters.md`, "Why Gil chose her" and "The marriage and the law". Search summaries only: the law text (UNAM) and the synod article (Dialnet) could not be opened from the build machine. **To do:** read both, and look for autistic writers on writing autistic characters, before building.
+- **Checked:** the two Keilan lines with `tools/keilan/check.cjs`; the Word pages were rendered and looked at. Nothing in the game changed, so no game test was run.
+- **Goes with it, being built:** Hesa and Tavi change faces, skin and hair (clothes and heights stay). See `docs/THE-SISTERS.md`.
+- **Next:** Jessie reads it. Then *The Sisters: Free on Paper* has to be built first, then this, then *What You Paid For*.
+
 ## Mateo's own model, clothes, hair and goatee, 25 Dec: BUILT
 
 - Jessie, 25 Dec: "I want you to make new character models ... Like, don't actually use the model as a base"; "make him look good/attractive"; "Why does he look so big whenever he has clothes on?"; "Give him dark hair actually"; "Give him a goatee,
