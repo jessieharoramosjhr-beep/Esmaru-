@@ -16,6 +16,12 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   of that file (`roads`, `saves`, `page`, `mix`, `trueold`) belong to the character creator, which is **not built here**: they need its files and stop or skip without them.
 - **Next:** this is the first piece of the heirs' character creator (Jessie, 25 Dec). The rest lies in `handoff/2026-12-25/creator` on `claude/quirky-shannon-679xsr`, not on `main`.
 
+## The controller at his reflection and in the river, 25 Dec: MENDED
+
+- **The fault:** the walking layout (`055zzz1`, BODYPAD16) went on remapping the pad while the reflection was open: RB made him step aside instead of bringing the view closer, and X never took the cap off.
+- **The mend:** `world()` in `055zzz1` says no while `ALVARO_WEAR.active` or `RIVER_BATH.active`. **Any new screen that reads the pad inside `padTick` and is not a menu has to be named there.**
+- **Test:** `tests/alvaro-outfit.cjs`, all of it on the controller.
+
 ## Aulinai's new model, and Lisuna's dress in her own colours, 25 Dec: BUILT
 
 - Jessie, 25 Dec: "Have her wear the Same outfit as [Lisuna] but in Different color"; "Make sure the colors still make sense, and she has slight variations, and tears that lisuna doesn't have". 24 Dec: "make sure aulinai has
