@@ -26,6 +26,14 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const bodies = async () => new Map((await J('[...window.__b].filter(([,b])=>performance.now()-b.at<60)')) || []);
   const HZ = 60, me = () => J(`(()=>{const b=window.__b.get(Number(playerDNA().uid));return b||null})()`);
 
+  /* the Story starts Mateo in the canoe, out at sea: find open, level, dry ground for the player and eight people in front of him */
+  const spot = await J(`(()=>{let best=null;const sky=(x,y,z)=>{for(let k=1;k<9;k++)if(get(Math.floor(x),Math.floor(y)+k,Math.floor(z)))return false;return true};
+    const at=[];for(const e of villagers())if(e&&e.x!=null)at.push([e.x,e.z]);for(const w of props)if(w.tid==='well')at.push([w.cx,w.cz]);
+    for(const [cx,cz] of at.slice(0,60))for(let r=4;r<34;r+=5)for(let q=0;q<8;q++){const x=cx+Math.cos(q*.785)*r,z=cz+Math.sin(q*.785)*r,y=surfY(x,z);if(!(y>SEA+1.2)||!sky(x,y,z))continue;
+      for(let d=0;d<4;d++){const yaw=d*Math.PI/2,fx=-Math.sin(yaw),fz=-Math.cos(yaw);let lo=y,hi=y,ok=true;for(let u=0;u<=9&&ok;u+=1.5)for(let v=-3;v<=3;v+=1.5){const X=x+fx*u-fz*v,Z=z+fz*u+fx*v,h=surfY(X,Z);lo=Math.min(lo,h);hi=Math.max(hi,h);if(hi-lo>.7||h<SEA+1.2||!sky(X,h,Z)||coll(X,h+.95,Z,.35,.8)){ok=false;break}}
+        if(ok&&(!best||hi-lo<best.s))best={x,z,y,yaw,s:+(hi-lo).toFixed(2)}}if(best&&best.s<.12)return best}return best})()`);
+  ok(spot && spot.x != null, 'open, level ground to stand on ' + JSON.stringify(spot)); await G(`(()=>{const b=${JSON.stringify(spot)};P.x=b.x;P.z=b.z;P.y=b.y+.05;P.vx=P.vy=P.vz=0;P.yaw=b.yaw;P.pitch=0;P.stam=100;tod=.42;return 1})()`); await step(90);
+
   /* ---------- 1. the player: stands, walks off, stops, stands ---------- */
   await axis(1, 0); await step(150); let a = await me(); console.log('    standing', JSON.stringify({ out: a && [out(a, 0).toFixed(1), out(a, 1).toFixed(1)], kind: a && a.kind, k: a && a.k }));
   ok(a && a.k > .95, 'the player standing still is this layer\'s'); if (a && a.kind && a.kind[0] === 'hang' && a.kind[1] === 'hang') ok(out(a, 0) < 17 && out(a, 1) < 17, 'arms hang: ' + out(a, 0).toFixed(1) + ' and ' + out(a, 1).toFixed(1) + ' degrees from the body');

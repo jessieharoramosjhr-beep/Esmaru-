@@ -110,7 +110,16 @@ Research so far is in `docs/research/movement/*-unfinished.md`.
 
 ## 8. Tests of the joined build
 
-RESULTS_HERE
+25 Dec, on the joined build `257fc82`:
+
+| Test | Result |
+|---|---|
+| Build and `node --check` | pass, 288 files |
+| `tools/play/smoke.cjs` (new Story, Lisuna awake, stick, no page errors) | **pass**; all new modules report no error |
+| `tests/every-landing.cjs` | **all pass** (85 s) |
+| `tests/standing.cjs`, first run | 9 checks failed. **Most of that run says nothing about people:** the Story starts Mateo in the canoe at sea, and the test stood the villagers in the water. The part on the player himself counts: arms hang 7.5 and 8.2 degrees from the body, the arm swings on after a stop and settles; one hand moved 63 mm in one picture when setting off or stopping (limit 60). Cost .090 ms a person (.082 before) |
+| `tests/stride.cjs` | not run on the joined build; the last run on the walk alone is in section 3 |
+| `story-start`, `story`, `eagle-eye`, `smooth-frame`, `dragon-tree`, `people-look`, `keilan-clothes` | **not run on the joined build** |
 
 ## 9. How to work here
 
