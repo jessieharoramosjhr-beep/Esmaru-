@@ -51,6 +51,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const t = await G('({np:L116.np,fires:TLIGHT16.M.fires,pl:[...L116.pl.slice(0,4)],err:TLIGHT16.M.err})'); ok(t.fires > 0 && !t.err, 'the fire has a shadow table: ' + JSON.stringify(t));
     // the fire is behind her, so her own shadow lies ahead of her, in the middle of the picture
     const mid = await lum(.44, .55, .56, .72); await shot('1-her-own-shadow');
+    console.log('     round the fire: ' + JSON.stringify(await G('(()=>{const r=TLIGHT16.row(0);return {n:r.n,on:r.on.slice(0,24),a:r.a,depth:C117.depth,P:[P.x,P.y,P.z]}})()'))); if (process.env.WHY) for (const [n, c] of [['why-shadow', 'null'], ['why-none', '0']]) { await G('window.__fires16=' + c + ';1'); await frames(3); await shot(n); }
     await G('window.__fires16=0;1'); await frames(3); const mid0 = await lum(.44, .55, .56, .72); await G('window.__fires16=null;1');
     // the same patch with no fire at all: what is left is the fire's own share, so the night's light and the colour of the grass do not count
     await G('window.__k16=window.__L16;window.__L16=null;1'); await frames(4); const dark = await lum(.44, .55, .56, .72); await G('window.__L16=window.__k16;1'); await frames(4);
