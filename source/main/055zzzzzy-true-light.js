@@ -65,8 +65,9 @@ const TLIGHT16 = (() => {
   /* ---- what stands round the fires ---- */
   const S16 = new Float32Array(6 * 160); let nS = 0; const add = (x, z, r, y0, y1, a) => { if (nS >= 160) return; const o = nS++ * 6; S16[o] = x; S16[o + 1] = z; S16[o + 2] = r; S16[o + 3] = y0; S16[o + 4] = y1; S16[o + 5] = a; };
   const LOW = /supper|sit|kneel|crouch|squat|weave|grieve/, DOWN = /lie|dead|sleep|fallen/;
-  let nX = 0, nZ = 0, nR = 0; const near = (x, z) => (x - nX) * (x - nX) + (z - nZ) * (z - nZ) < nR;
-  function gather(PL, n) { nS = 0; let cx = 0, cz = 0, R = 0; for (let i = 0; i < n; i++) { cx += PL[i * 4]; cz += PL[i * 4 + 2]; } cx /= n; cz /= n; for (let i = 0; i < n; i++) R = Math.max(R, Math.hypot(PL[i * 4] - cx, PL[i * 4 + 2] - cz) + Math.min(11, PL[i * 4 + 3])); R = Math.min(R, 34); nX = cx; nZ = cz; nR = R * R;
+  /* within reach of any of the fires that throw shadows. (It was one circle round the middle of them all, no wider than 34 m: with fires burning far apart, nobody beside the nearest one had a shadow) */
+  let nP = null, nN = 0; const near = (x, z) => { for (let i = 0; i < nN; i++) { const a = x - nP[i * 4], b = z - nP[i * 4 + 2], r = Math.min(11, nP[i * 4 + 3]); if (a * a + b * b < r * r) return true; } return false; };
+  function gather(PL, n) { nS = 0; nP = PL; nN = n;
     try { for (const c of C117.cast) { if (!near(c.x, c.z)) continue; const p = String(c.pose || ''), k = c.age < 13 ? .7 : 1; if (DOWN.test(p)) add(c.x, c.z, .5, c.y, c.y + .3, .9); else if (LOW.test(p)) { const up = c.k < 0 ? Math.min(1, -c.k) : 0; add(c.x, c.z, .30 - .08 * up, c.y, c.y + (.86 + .8 * up) * k, 1); } else add(c.x, c.z, .22, c.y, c.y + 1.66 * k, 1); } } catch (_) {}
     if (!C117.depth) { for (const e of ents) { if (e.dead || e.hidden || !near(e.x, e.z)) continue; const man = e.type === 'villager' || e.type === 'reeve' || e.type === 'husk' || e.v; add(e.x, e.z, man ? .22 : .3, e.y, e.y + (man ? 1.66 : (e.def && e.def.h) || .5), 1); }
       if (!P.dead && near(P.x, P.z)) add(P.x, P.z, .2, P.y, P.y + (P.crouch ? 1.05 : 1.64), .92); }

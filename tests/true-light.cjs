@@ -1,6 +1,7 @@
 /* TRUE LIGHT (055zzzzzy, docs/LIGHT.md): the light of the whole game, played on the virtual controller.
      PART=shade  far shadows and open sky against a straight count over the island's own heights; far trees stay solid; the cost
-     PART=fire   night: your own shadow lies away from the fire behind you; the fire falls off; the glow in fog; night is not blue
+     PART=fire   night: a fire behind you lights the grass ahead, and your own shadow lies in that light
+     PART=fog    night: the fire falls off, the glow round it in fog; night is not blue
      PART=eye    the lens opens in the shade and closes in the sun and toward it, without a jump, while you walk on the left stick
      PART=look   pictures: dawn, noon, evening and night on land, and the sea
    node tests/true-light.cjs   (PART=shade by default; each two to five minutes on a machine with no graphics card). Pictures in qa/true-light. */
@@ -49,9 +50,16 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     await stand(flat[0], flat[1], 0, -.5); await G(`(()=>{const g=P.y;window.__L16={x:P.x,y:g+.8,z:P.z+2.1,r:13,c:[1,.55,.24],i:1.8,ph:1};return 1})()`); await frames(12);
     const t = await G('({np:L116.np,fires:TLIGHT16.M.fires,pl:[...L116.pl.slice(0,4)],err:TLIGHT16.M.err})'); ok(t.fires > 0 && !t.err, 'the fire has a shadow table: ' + JSON.stringify(t));
     // the fire is behind her, so her own shadow lies ahead of her, in the middle of the picture
-    const mid = await lum(.44, .55, .56, .72), left = await lum(.12, .55, .24, .72), right = await lum(.76, .55, .88, .72); await shot('1-her-own-shadow');
+    const mid = await lum(.44, .55, .56, .72); await shot('1-her-own-shadow');
     await G('window.__fires16=0;1'); await frames(3); const mid0 = await lum(.44, .55, .56, .72); await G('window.__fires16=null;1');
-    ok(mid.l < .8 * mid0.l && mid.l < .85 * Math.max(left.l, right.l), 'her own shadow lies ahead of her: ' + mid.l + ' in it, ' + left.l + ' and ' + right.l + ' beside, ' + mid0.l + ' if a fire shone through people');
+    // the same patch with no fire at all: what is left is the fire's own share, so the night's light and the colour of the grass do not count
+    await G('window.__k16=window.__L16;window.__L16=null;1'); await frames(4); const dark = await lum(.44, .55, .56, .72); await G('window.__L16=window.__k16;1'); await frames(4);
+    ok(mid0.r > 1.2 * dark.r, 'the fire behind her lights the grass five metres on: red ' + dark.r + ' without it, ' + mid0.r + ' with it');
+    ok(mid.l - dark.l < .45 * (mid0.l - dark.l), 'her own shadow lies ahead of her: she takes ' + Math.round(100 * (mid0.l - mid.l) / Math.max(.1, mid0.l - dark.l)) + '% of what the fire gives there (' + mid.l + ' in it, ' + mid0.l + ' if a fire shone through people, ' + dark.l + ' with no fire)');
+  }
+  if (PART === 'fog') {
+    await G(`window.__tod=.78;window.__L16=null;HH.on('light116:lights',l=>window.__L16?[...l.filter(q=>Math.hypot(q.x-P.x,q.z-P.z)>14),window.__L16]:l,{id:'test-true-light',owner:'claudeA'});1`);
+    await stand(flat[0], flat[1], 0, -.5); await G(`(()=>{const g=P.y;window.__L16={x:P.x,y:g+.8,z:P.z+2.1,r:13,c:[1,.55,.24],i:1.8,ph:1};return 1})()`);
     // it falls away: turn to it, and read the ground near it and far from it
     await stand(flat[0] + 5, flat[1] + 2, 1.5708, -.32); await frames(4); await shot('2-the-fire');
     const near = await G(`(()=>{const o=[];return 1})()`); await G('WX.fog=.0;1');
@@ -77,7 +85,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
   if (PART === 'look') {
     const v = await G(`(()=>{let b=null,bs=-1;for(let z=24;z<SZ-24;z+=4)for(let x=24;x<SX-24;x+=4){const h=terrainHeights[x+z*SX];if(h<=SEA+1||h>SEA+9)continue;for(let a=0;a<8;a++){const c=Math.cos(a*.785),s=Math.sin(a*.785);let wet=0,far=0,hi=0;for(let k=6;k<70;k+=4){const X=Math.floor(x+c*k),Z=Math.floor(z+s*k);if(X<0||Z<0||X>=SX||Z>=SZ){far++;continue}const q=terrainHeights[X+Z*SX];if(q<SEA)wet++;else if(k>20&&q>h+4)hi++}const q=Math.min(wet,6)+Math.min(hi,5);if(wet>2&&q>bs){bs=q;b=[x+.5,z+.5,c,s]}}}return b})()`);
-    for (const [tod, n] of [[.04, 'dawn'], [.3, 'noon'], [.56, 'evening'], [.8, 'night']]) { await G(`window.__tod=${tod};1`); await stand(v[0], v[1], Math.atan2(-v[2], -v[3]), -.06); await frames(16); await shot('look-sea-' + n); await stand(flat[0], flat[1], Math.atan2(v[2], v[3]), -.02); await frames(14); await shot('look-land-' + n); }
+    for (const [tod, n] of [[.04, 'dawn'], [.3, 'noon'], [.56, 'evening'], [.8, 'night']].filter(h => !process.env.HOURS || process.env.HOURS.split(',').includes(h[1]))) { await G(`window.__tod=${tod};1`); await stand(v[0], v[1], Math.atan2(-v[2], -v[3]), -.06); await frames(16); await shot('look-sea-' + n); await stand(flat[0], flat[1], Math.atan2(v[2], v[3]), -.02); await frames(14); await shot('look-land-' + n); }
     const p = await G('[TLIGHT16.M.err,gl.getError()]'); ok(!p[0] && p[1] === 0, 'pictures taken with no error in the light');
   }
   ok(!errors.length, 'no page errors ' + errors.slice(0, 3)); console.log(bad ? bad + ' FAILED' : 'ALL PASS', ((Date.now() - T0) / 1000).toFixed(0) + ' s');

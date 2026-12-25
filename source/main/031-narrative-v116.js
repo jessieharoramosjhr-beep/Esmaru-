@@ -89,7 +89,8 @@ float l116stand(L116Q vec3 w,L116Q vec3 p,float R,float row){L116Q vec2 e=w.xz-p
 /* a fire is a small light: strong beside it and falling away with distance (the curve is 1/r on the screen, which is 1/r squared in light).
    The slope of a surface toward it is a square root for the same reason: ground that a flame only grazes is dim, never black, as in a photograph by a camp fire */
 vec3 l116Pz=vec3(0.); /* what the fires give here, kept for l116air: by firelight the eye sees colour, however dark the night round it */
-vec3 l116pts(L116Q vec3 w,vec3 n){vec3 s=vec3(0.);for(int i=0;i<${N};i++){vec4 p=uL116PL[i];if(p.w>0.){L116Q vec3 d=p.xyz-w;float r2=dot(d,d);float R2=p.w*p.w;if(r2<R2){float a=1.-r2/R2;float iq=inversesqrt(r2+.0001);a*=a*3.4*iq/(1.75*iq+1.);float nl=clamp(dot(n,d)*iq*.94+.06,0.,1.);if(nl>0.){a*=sqrt(nl)*l116wall(w,p.xyz,uL116PH[i]);if(i<${N > 4 ? 4 : 2}&&uL116XS.w>float(i)+.5&&a>.01)a*=l116stand(w,p.xyz,p.w,float(i));s+=uL116PC[i].rgb*a;}}}}l116Pz=s;return s;}
+float l116Up=.06; /* how much of a low light a surface takes from the side: grass and rough soil have upright edges that catch it (the ground sets it, 038) */
+vec3 l116pts(L116Q vec3 w,vec3 n){vec3 s=vec3(0.);for(int i=0;i<${N};i++){vec4 p=uL116PL[i];if(p.w>0.){L116Q vec3 d=p.xyz-w;float r2=dot(d,d);float R2=p.w*p.w;if(r2<R2){float a=1.-r2/R2;float iq=inversesqrt(r2+.0001);a*=a*3.4*iq/(1.75*iq+1.);float nl=clamp(dot(n,d)*iq*(1.-l116Up)+l116Up,0.,1.);if(nl>0.){a*=sqrt(nl)*l116wall(w,p.xyz,uL116PH[i]);if(i<${N > 4 ? 4 : 2}&&uL116XS.w>float(i)+.5&&a>.01)a*=l116stand(w,p.xyz,p.w,float(i));s+=uL116PC[i].rgb*a;}}}}l116Pz=s;return s;}
 /* the ground's own baked shade (which way a block faced, how much sky the cell saw) from before there was a sun: kept in caves and corners, eased outdoors, where the real light does that work */
 float l116x(float x){return uL116On>.5?x+(1.-x)*.8*smoothstep(.35,.8,x):x;}
 float l116z(float z){return uL116On>.5?mix(z,1.,.6):z;}
@@ -98,7 +99,7 @@ vec3 l116fog(vec3 fc){if(uL116On<.5)return fc;vec3 v=normalize(vL116W-uL116Cam);
 /* the air between the eye and what it sees (055zzzzzy). Haze takes a little of a thing's own light and gives back the sky's, blue away from the sun and bright toward it; the
    damp round a fire glows (the light a lamp gives along a line of sight has a closed form). uL116E: x how open the eye is, y haze a metre, z how far colour goes at night, w glow */
 vec3 l116air(vec3 c,vec3 fc){if(uL116On<.5)return c;L116Q vec3 v=vL116W-uL116Cam;L116Q float D=length(v);v/=max(D,.001);
- if(uL116E.z>0.){float g=dot(c,vec3(.3,.59,.11));c=mix(c,g*vec3(.95,.99,1.08),uL116E.z*(1.-smoothstep(.03,.42,l116Pz.r))*(1.-smoothstep(.16,.55,max(c.r,max(c.g,c.b))))*mix(.3,1.,smoothstep(-.02,.03,c.b-c.r)));}
+ if(uL116E.z>0.){float g=dot(c,vec3(.3,.59,.11)),f16=smoothstep(.015,.2,l116Pz.r);c=mix(c,c*vec3(1.2,1.05,.8),uL116E.z*f16);/* the night's blue is not in firelight */c=mix(c,g*vec3(.95,.99,1.08),uL116E.z*(1.-f16)*(1.-smoothstep(.16,.55,max(c.r,max(c.g,c.b))))*mix(.3,1.,smoothstep(-.02,.03,c.b-c.r)));}
  float t=D*uL116E.y;if(t>.012)fc*=mix(.62,1.03,l116far(uL116Cam+v*(D*.5),0.)); /* air that stands in shade sends back less: this is where shafts of light come from */
  c=c*exp(-t*vec3(.75,1.,1.3))+fc*(1.-exp(-t));
  if(uL116E.w>0.)for(int i=0;i<2;i++){vec4 p=uL116PL[i];if(p.w>0.){L116Q vec3 q=p.xyz-uL116Cam;L116Q float b=dot(q,v),h=sqrt(max(dot(q,q)-b*b,.02));float g=uL116E.w*(atan((D-b)/h)+atan(b/h))/h;c+=uL116PC[i].rgb*g/(1.+3.2*g);}}

@@ -699,6 +699,7 @@ function g119Relink() {
   let f2 = fs.slice(0, at) + 'vec3 ground0(vec3 p,vec2 u){' + fs.slice(at + head.length);
   const ins2 = f2.indexOf('uniform vec4 uDT,uGS;'); const sea16 = W === 'vL116W' && typeof SEA16_GLSL === 'function' ? SEA16_GLSL() : '';
   f2 = f2.slice(0, ins2) + (G119GLSL(W) + sea16).replace(/float\(SXF\)/g, SX.toFixed(1)) + '\n' + f2.slice(ins2);
+  /* firelight on the ground: full by night and in caves, faint under an open day sky, where the eye is stopped down (Jessie: photorealism) */
   /* the rock leans the light before the sun is worked out; ao116 is how much open sky a point sees (cracks here, walls and trunks from the light's height map, 055zzzzz9); wet
      sand takes the mirror picture the water already has, or the horizon's colour where there is none (Performance) */
   if (W === 'vL116W') { const put = (a, b) => { if (f2.indexOf(a) < 0) { G119.miss.push(a.slice(0, 40)); return; } f2 = f2.replace(a, () => b); };
@@ -706,7 +707,7 @@ function g119Relink() {
     put('vec4 hn116=texture2D(uL116Hn,(vL116W.xz+.5)*uL116HW);', 'vec4 hn116=texture2D(uL116Hn,(vL116W.xz+.5)*uL116HW);if(vUV.x<-.5&&vL116W.y>uG9Sea-.4&&abs(vL116W.y-hn116.b*' + SY.toFixed(1) + ')<2.5)ao116=max(hn116.a,.1);');
     put('L116Ld=uL116D;float sh116=', 'rk16(n116);ao116*=mix(1.,gRkAO,gRkA);L116Ld=uL116D;float sh116=');
     put('vec3 hem116=mix(uL116G,uL116F,up116);', 'vec3 hem116=mix(uL116G,uL116F,up116)*ao116;');
-    put('L116P=l116pts(vL116W,n116);', 'L116A*=ao116;L116P=l116pts(vL116W,n116);');
+    put('L116P=l116pts(vL116W,n116);', 'L116A*=ao116;l116Up=mix(.06,.2,smoothstep(.5,.9,n116.y));L116P=l116pts(vL116W,n116)*mix(1.6,.45,smoothstep(.3,.85,vL.x*uSkyLevel));');
     put('vec4 t=vUV.x<-.5?vec4(ground(vP,vUV),1.):texture2D(uTex,vUV);', 'gDf=vD;vec4 t=vUV.x<-.5?vec4(ground(vP,vUV),1.):texture2D(uTex,vUV);if(vUV.x<-.5&&gWet>.01&&uL116Rf<.5){vec3 Vw=normalize(uCamF-vP);vec4 rs=sfS(vP.xz*.83);vec2 rn=vec2(g9n(vP.xz*2.3),g9n(vP.xz*2.3+9.))-.5+(rs.rg*2.-1.)*.35;vec3 mir=uFogCol;if(uL116RfOn>.5){vec2 ru=gl_FragCoord.xy*uL116RfPx;ru.y=1.-ru.y;ru+=vec2(rn.x*.012,abs(rn.y)*.03+.006);mir=(texture2D(uL116RfT,clamp(ru,.002,.998)).rgb*1.2+texture2D(uL116RfT,clamp(ru+vec2(.003,.018),.002,.998)).rgb+texture2D(uL116RfT,clamp(ru+vec2(-.003,.045),.002,.998)).rgb*.8)/3.;}L116R=vec4(mir,gWet*(.02+.9*pow(1.-min(1.,max(Vw.y,0.)+.055),5.)));L116Sp=uL116C*pow(max(dot(normalize(vec3(rn.x*.2,1.,rn.y*.2)),normalize(Vw+L116Ld)),0.),120.)*gWet*L116S*(.15+1.1*smoothstep(.4,.7,rs.b));}');
     put('vec3 c=post(t.rgb*lit,vD);', 'vec3 c=post(t.rgb*lit,gDf);'); }
   /* flat water seen from above is the living sea's to draw (055zzzzz2); the lines after this stay for waterfalls, under water and the reflection pass */
