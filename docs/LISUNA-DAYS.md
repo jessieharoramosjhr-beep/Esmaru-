@@ -273,7 +273,7 @@ rules and next waves are in [LISUNA-MISSION-PASS.md](LISUNA-MISSION-PASS.md), an
     - The next morning's promise reads "I will pray for X's soul", not "I will say the name".
     - Same odds and risks as 033's naming. With the player, most of the time it works; if not, something gets an arm
       through: "It didn't want prayers. It wanted the door." Alone, half the time; if not, the bar comes up.
-    - The first time, a hint: "A true name calls home only one of the Keilan. The settlers' dead are reached by prayer
+    - The first time, a hint: "A true name reaches only one of the Keilan. The settlers' dead are reached by prayer
       for the soul."
   - Each dead person's people is written into 033's record of the death (`S118.dead[].folk`, optional). Older saves without
     it read as Keilan when the dead were islanders, Castilian otherwise.

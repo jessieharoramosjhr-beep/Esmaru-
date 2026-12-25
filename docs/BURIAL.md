@@ -6,8 +6,11 @@ Jessie, 25 December 2026: "Also I feel like that graveyard feels European". Then
 **What was wrong.** Three Keilan people (Ruth Weaver, Oswin Reed, Elin Vale) died before anyone landed. They lay beside the village hearth under rounded
 English headstones, round a cross of white paths.
 
-**Not where it should be yet.** Jessie, the same day: "It wouldn't make sense for their graves to be like in the middle of their town. I feel like there should be like a spot in specific where they would have it, and it would be like a sacred area to them."
-It still stands by the hearth in this build. The move, and the reason the Keilan no longer use the caves, are in `docs/HANDOFF-LIVE.md` and `docs/THE-CALLING.md`.
+**Where.** Jessie, the same day: "It wouldn't make sense for their graves to be like in the middle of their town. I feel like there should be like a spot in specific where they would have it, and it would be like a sacred area to them."
+So it left the village. It stands on high ground close above the sea, open to the sky, away from the houses and from every cave mouth, with one path worn to it by feet. Each island has its own place for it, looked for once and kept in the save. Nothing can be built on it or close round it.
+
+**Why not the caves any more.** Jessie: "the pale ones live in the cave ... a lot of them are the ancestors, but because the pale ones are in the caves, they have to change the way that they bury their dead a little bit." The story of it is in `docs/THE-CALLING.md`,
+"How the Keilan bury their dead now". The Keilan who fetch their own dead carry them to Himal, no longer to burial caves (055zzf).
 
 **What stands there now.** A Keilan burial ground, Himal (the name was already in the island's list of places, `028`). The churchyard is kept for the
 settlers to build, and for the Keilan if they convert. Code: `source/main/055zzzzzz-himal.js`. Test: `tests/himal.cjs`, pictures in `qa/himal`.
@@ -29,7 +32,7 @@ settlers to build, and for the Keilan if they convert. Code: `source/main/055zzz
   [dating record](https://dataciones.grancanaria.com/settlement/downloadPdf/45)). The great round tomb of La Guancha, Gáldar, belongs to a settlement of the 11th to 15th
   century (summary: [El Museo Canario](https://www.elmuseocanario.com/images/documentospdf/dossier_prensa_laguancha.pdf)).
 - [S, summary] Close to the houses: at La Guancha and Las Crucecitas dwellings and graves stand almost side by side
-  ([ULPGC](https://mdc.ulpgc.es/files/original/7bad01a064955743c074aaa91e1918cbc9d2652e.pdf)). So a burial ground beside the hearth is right.
+  ([ULPGC](https://mdc.ulpgc.es/files/original/7bad01a064955743c074aaa91e1918cbc9d2652e.pdf)). So graves beside the hearth would not be wrong as history. El Maipés lies apart from the houses on its lava field, and that is what we follow, because Jessie wants a sacred place of its own.
 - [S, summary] The dead were wrapped; a scrap of plant-fibre cloth lay with one of them ([riull.ull.es](https://riull.ull.es/xmlui/handle/915/27714?locale-attribute=en) gives the three kinds of
   grave: caves, mounds, pits and slab graves). Caves and mummies: `docs/CANARY-YEAR.md`, Burial.
 
@@ -50,8 +53,11 @@ settlers to build, and for the Keilan if they convert. Code: `source/main/055zzz
 | The known dead: a low oval of stones as long as a person, slabs on edge round it, paler and redder stones on top | [S] |
 | A flat slab with cut strokes | [G] Kellan Fen and Sela Reed carve the stones in our story |
 | A clay cup; feet to the sea | [G]; the sea is in the Game Bible |
-| A dry-stone wall, partly fallen, open toward the hearth | [S] the wall; [G] the opening |
+| A dry-stone wall, partly fallen, open toward the path | [S] the wall; [G] the opening |
 | A settler who dies before there is a churchyard lies outside the wall, under earth, with a cross of two sticks | [S] people were found outside; [G] ours are settlers |
+| High ground above the sea, open sky, one worn path | [S] El Maipés lies apart, on a lava field; [G] the sea, the height, the distances |
+| Open rings of stone outside the wall, with nobody in them | [G] our story: for family who still walk in the caves |
+| The name said aloud whenever a stone is laid | [G] our story |
 | A new grave has raw earth round it for ten days | [G] |
 | A churchyard that settlers build takes their dead, as before | Jessie |
 | Baptism is forced, or most of the village has taken it, or you told Kellan you would use their ground: a wooden cross beside the wall; the newly baptised get the churchyard's stones; old mounds are left alone | Jessie; [G] the three ways |
@@ -59,6 +65,8 @@ settlers to build, and for the Keilan if they convert. Code: `source/main/055zzz
 **In play.** Stand by a mound: "Stand with Ruth Weaver", "Lay a stone for Ruth Weaver" (once a day; you kneel, the stone stays on the mound, and a Keilan who sees it remembers), "Who lies
 here?". Walk over a mound and a Keilan who sees it tells you to walk round. Lines that spoke of the churchyard say burial ground until there is a churchyard. Kellan's offer
 "We'll use the churchyard. It's Christian ground." is now "We'll use the ground you have. A cross will make it Christian."
+
+By the open rings or the old mounds: ask, and whoever of the Keilan is near tells a piece of why they left the caves. Anyone in the village can tell it too, when asked about the valley and the Pale.
 
 **Gaps.** No source found for: how a grave was marked with a name or a count; what was left on top; which way the bodies faced; how long a burial took, or who built the mound. Nothing here is
 presented as known Canarian belief. The Keilan are invented people on an invented island.
