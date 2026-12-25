@@ -4,7 +4,7 @@
    Run: node tests/eagle-eye.cjs */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1';   /* 1x pixels: SwiftShader renders 2x at about one frame a second */ process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'eagle-eye'); fs.mkdirSync(OUT, { recursive: true });
-const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 600000);
+const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, Number(process.env.MAX_MS || 600000));
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
   const G = s => Promise.race([page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + e.message; } }, s), new Promise(r => setTimeout(() => r('EVAL TIMEOUT'), 20000))]);
   const J = async s => { const r = await G('JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };

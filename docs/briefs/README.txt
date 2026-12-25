@@ -177,3 +177,14 @@ where an older brief says something else about a plant, it governs. The Referenc
 Jessie: "that graveyard feels European", "there should be like a spot in specific where they would have it, and it would be like a sacred area to them", "I don't think dead people can turn into pale ones, like you
 have to die with the infection", "Saying their name also isn't like some magic". The Game Bible, Reference Art, Gameplay and Controller, and Development Notes briefs open with it
 (tools/briefs/update-2026-12-25f-himal.json; docs/BURIAL.md, docs/THE-CALLING.md, pictures in qa/himal). The old churchyard is kept for settlers who build one and for conversion.
+
+25 December update: every heir is a person of their own. The Game Bible and the Development Notes open with it
+(tools/briefs/update-2026-12-25-heirs.json; docs/HANDOFF-LIVE.md, "Every heir is a person of their own").
+
+25 December update: hair and loss (Jessie: "I like the you cut it line add it to the script, and yes to her wearing the braid"). The Reference Art,
+Language, and Gameplay and Controller briefs, the Game Bible and the Development Notes open with it (tools/briefs/update-2026-12-25-hair-and-loss.json;
+docs/HAIR-AND-LOSS.md). The Reference Art line that her long loose hair stays hers until a scene changes it is corrected in place.
+
+25 December update: Aulinai (Jessie: "Have her wear the Same outfit as" Lisuna "but in Different color", "she has slight variations, and tears that lisuna doesn't
+have"). The Reference Art brief, the Game Bible and the Development Notes open with it (tools/briefs/update-2026-12-25-aulinai.json; docs/CLOTHING.md
+"Aulinai's dress", docs/research/PEOPLE-LOOK.md, pictures in qa/aulinai-look).

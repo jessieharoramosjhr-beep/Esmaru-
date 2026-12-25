@@ -78,8 +78,8 @@ over the wall or knocks twice. Oren is feeding Oswin. She keeps the secret or te
   can do that, or tell her "He asked for you", which nobody saw.
 
 The free interval. The day is hers: no steering, no exposure, the marker only shows where the next objective starts.
-If she walks back to the first strand she can find Aulinai there: no marker and no hint. She covers her face with her
-cape, or sits with her until the tide turns.
+If she walks back to the first strand she can find Aulinai there: no marker and no hint. She turns her other hand over, and what
+passed for rope in the ravine is her own braid (25 Dec 2026, [HAIR-AND-LOSS.md](HAIR-AND-LOSS.md)). She covers her face with her cape, or sits with her until the tide turns.
 
 [S] On either route the Day 2 afternoon also holds [The Sisters](THE-SISTERS.md). Approach Lisuna’s dragon tree to hear them. This is independent of the first strand. Walking past is a lasting choice. The freedom route belongs to Álvaro.
 

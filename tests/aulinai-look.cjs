@@ -1,0 +1,61 @@
+// node tests/aulinai-look.cjs: Aulinai, one of the Pale, has a body, a face, hair and a dress of her own (PEOPLE16, 055zzz7b; tools/people/dress.py).
+// Jessie, 25 Dec 2026: "Have her wear the Same outfit as [Lisuna] but in Different color", "Make sure the colors still make sense, and she has slight
+// variations, and tears that lisuna doesn't have"; 24 Dec: "make sure aulinai has pale skin", "Keep the brown model too just in case we do flashbacks".
+// files: the torn dress has far more torn edge than the whole one she had before she turned; every index is in range.
+// lab: Lisuna, Aulinai and the brown Aulinai of the flashbacks side by side (qa/aulinai-look/lab.jpg). Same garments, other colours, all of them earths,
+//   soots and plants; pale skin, and the brown one brown; the old shift, sash and rush skirt are not drawn under the new dress, the cord and Lisuna's
+//   braid at her wrists are; far off the lighter version is used; and if a file is missing she is still dressed, as before.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const {chromium}=require('playwright');
+const ROOT=path.resolve(process.env.GAME||path.join(__dirname,'../game')),OUT=path.join(__dirname,'../qa/aulinai-look');fs.mkdirSync(OUT,{recursive:true});
+let block=null;const server=http.createServer((q,r)=>{const p=decodeURIComponent(new URL(q.url,'http://x').pathname),f=path.resolve(ROOT,'.'+p);if(!f.startsWith(ROOT+path.sep)||block&&block.test(p)){r.writeHead(404);return r.end()}
+  fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':{'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'}[path.extname(f)]||'application/octet-stream'});r.end(d)})});
+const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},Number(process.env.MAX_MS||240000)),ok=(v,what)=>{assert.ok(v,what);console.log('PASS',what)};
+const lin=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4,F=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;
+const lab=c=>{const [r,g,b]=c.map(lin),x=F((.4124*r+.3576*g+.1805*b)/.95047),y=F(.2126*r+.7152*g+.0722*b),z=F((.0193*r+.1192*g+.9505*b)/1.08883),A=500*(x-y),B=200*(y-z);return {L:116*y-16,A,B,C:Math.hypot(A,B),h:(Math.atan2(B,A)*180/Math.PI+360)%360}};
+const say=q=>'L'+q.L.toFixed(0)+' C'+q.C.toFixed(0)+' h'+q.h.toFixed(0),apart=(p,q)=>Math.hypot(p.L-q.L,p.A-q.A,p.B-q.B);
+function files(){
+  const edge=n=>{const j=JSON.parse(fs.readFileSync(path.join(ROOT,'characters/people/'+n+'.json'))),b=fs.readFileSync(path.join(ROOT,'characters/people/'+n+'.bin')),V=new DataView(b.buffer,b.byteOffset,b.length),I=j.points*32;assert.equal(b.length,I+(j.near+j.far)*2,n+': length');
+    const P=i=>[0,4,8].map(k=>V.getFloat32(i*32+k,true)),key=new Map(),id=[];let top=0;for(let i=0;i<j.points;i++){const p=P(i),k=p.map(v=>Math.round(v/2e-5)).join();if(!key.has(k))key.set(k,key.size);id.push(key.get(k));let w=0;for(let q=0;q<4;q++)w+=b[i*32+28+q];assert.equal(w,255,n+': weights')}
+    const E=new Map();for(let t=0;t<j.near;t+=3){const a=[0,1,2].map(k=>V.getUint16(I+(t+k)*2,true));for(let k=0;k<3;k++){const p=a[k],q=a[(k+1)%3];top=Math.max(top,p);const e=id[p]<id[q]?id[p]+'_'+id[q]:id[q]+'_'+id[p];E.set(e,E.has(e)?null:[p,q])}}
+    for(let t=0;t<j.far;t++)top=Math.max(top,V.getUint16(I+(j.near+t)*2,true));assert.ok(top<j.points,n+': index in range');let L=0;for(const e of E.values())if(e)L+=Math.hypot(...P(e[0]).map((v,k)=>v-P(e[1])[k]));return {L,j}};
+  const a=edge('aulinai-dress'),b=edge('aulinai-before-dress');console.log('  open edge, metres: torn',a.L.toFixed(1),'before',b.L.toFixed(1),' triangles near',a.j.near/3,'far',a.j.far/3);
+  ok(a.L>b.L*1.3,'her dress is torn where the one she wore before was whole');ok(a.j.far<a.j.near*.4&&a.j.points<65536,'a lighter one for when she is far off');
+}
+(async()=>{let failed=false,browser,sheet=async()=>{};try{files();await new Promise(r=>server.listen(0,'127.0.0.1',r));browser=await chromium.launch({...(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chromium'}),args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const W=460,H=700,ctx=await browser.newContext({viewport:{width:W,height:H},serviceWorkers:'block'});await ctx.addInitScript(()=>{window.__HH_TEST=1;localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,quality:2}))});
+  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>{console.log('PAGE ERROR',e.message);errors.push(e.message)});const ev=s=>page.evaluate(s=>__fix111.ev(s),s);
+  await page.goto('http://127.0.0.1:'+server.address().port+'/index.html?charlab&lisuna',{timeout:120000});await page.waitForFunction(()=>window.LISUNA_BODY&&(LISUNA_BODY.lab||LISUNA_BODY.error),null,{timeout:120000});await page.evaluate(()=>cancelAnimationFrame(CHARLAB.raf));
+  await page.evaluate(()=>CHARLAB.set({state:'idle-neutral',view:'full',subject:0,hud:false}));
+  // which list of triangles is drawn
+  await ev(`(()=>{window.__big=[];const d=gl.drawElements.bind(gl);gl.drawElements=function(m,n,...a){window.__big.push(n);return d(m,n,...a)};const od=drawHumanMesh;drawHumanMesh=function(...q){if(window.__opt)q[11]=Object.assign({},q[11]||{},window.__opt);window.__args=q;return od.apply(this,q)};window.__from=m=>{const q=window.__args.slice();q[4]=camEx;q[5]=camEy-1.3;q[6]=camEz-m;window.__big=[];od(...q);return window.__big};return 0})()`);
+  const shot=async(yaw=0,n=3)=>page.evaluate(([y,n])=>{CHARLAB.people[0].yaw=y;let u;for(let i=0;i<n;i++){window.__big=[];u=CHARLAB.capture()}return u},[yaw,n]);
+  const become=async(before,want)=>{await ev(`(()=>{const p=CHARLAB.people[0],d=randomDNA('f',{skin:.12});Object.assign(d,{storyWear16:'Aulinai',islandBorn115:true,hhOriginalAge:19,fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.72,.668,.604],uid:${before?97409:97408}});if(${before})d.before16=true;d._v=2;p.dn=d;p.age=19;p.e.v.dna=d;p.e.v.age=19;p.e.v.name='Aulinai';return 0})()`);
+    for(let i=0;i<70;i++){await page.evaluate(()=>CHARLAB.capture());await ev('GARB16.finish();0');if(i>3&&await ev(want))return true;await page.waitForTimeout(80)}return false};
+  const ready=n=>`PEOPLE16.sets.get('${n}')?.state===1&&STRAND16.sets.get('${n}')?.state===1&&GARB16.sets.get('sewn:${n}')?.state===1`;
+  const pics=[];sheet=async()=>{await page.evaluate(async([L,W,H])=>{const c=document.createElement('canvas');c.width=W*L.length;c.height=H;const g=c.getContext('2d');for(let i=0;i<L.length;i++){const m=new Image();m.src=L[i];await m.decode();g.drawImage(m,i*W,0,W,H)}window.__sheet=c.toDataURL('image/jpeg',.9)},[pics,W,H]);fs.writeFileSync(path.join(OUT,'lab.jpg'),Buffer.from((await page.evaluate(()=>window.__sheet)).split(',')[1],'base64'));};
+  const px=async(u,L)=>page.evaluate(async([u,L])=>{const im=new Image();im.src=u;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);return L.map(([x,y,w,h])=>{const d=g.getImageData(x*im.width|0,y*im.height|0,Math.max(1,w*im.width|0),Math.max(1,h*im.height|0)).data,o=[0,0,0];for(let i=0;i<d.length;i+=4)for(let k=0;k<3;k++)o[k]+=d[i+k];return o.map(v=>v/(d.length/4)/255)})},[u,L]);
+  const u0=await shot();pics.push(u0);
+  ok(await become(false,ready('aulinai')),'her own model, hair and dress are fetched');ok(await ev(`PEOPLE16.sewn('aulinai')`),'the dress is sewn for her');
+  const J=await ev(`(()=>{const e=PEOPLE16.sets.get('aulinai');return {near:e.dress.near,far:e.dress.far}})()`),u1=await shot();pics.push(u1);
+  const from=m=>ev(`window.__from(${m})`);let big=await from(1.5);ok(big.includes(J.near)&&!big.includes(J.far),'close by, every strip of it is drawn');
+  const made=await ev(`GARB16.last`);console.log('  made at run time:',JSON.stringify(made));ok(made.name==='Aulinai'&&made.points<20000,'of the old clothes only the cord and the braid at her wrists are made');
+  pics.push(await shot(3.1,12));
+  const spots={hide:[.485,.40,.05,.03],sash:[.49,.489,.06,.012],weave:[.42,.60,.06,.05],leg:[.335,.82,.02,.02]},K=Object.keys(spots);
+  const a=(await px(u1,Object.values(spots))).map(lab),l=(await px(u0,Object.values({...spots,leg:[.375,.82,.012,.02]}))).map(lab);K.forEach((k,i)=>console.log('  '+k.padEnd(6),'Lisuna',say(l[i]).padEnd(16),'Aulinai',say(a[i])));
+  ok([0,1,2].every(i=>apart(a[i],l[i])>5),'the same garments in other colours');ok([0,1,2].every(i=>a[i].C<48&&(a[i].h<110||a[i].h>340)),'and every one of them an earth, a soot or a plant');ok(a[3].L>l[3].L+7&&a[3].C<l[3].C*.6,'her skin is pale');
+  // as the story draws her: one of the Pale (opts.pale) and in a pose, which gives her hanging clothes of their own
+  for(const p of ['greeting16','grieve']){await page.evaluate(p=>{window.__opt={pose117:p,k117:3,pale:{uid:97408,k:['tilt']}}},p);let u,q;for(let i=0;i<6;i++){u=await shot(.3,14);
+    q=await ev(`(()=>{const s=ISW117.st.get('97408:act');return {all:s?.pieces?.map(q=>q.kind),drawn:s?.g16?.map(q=>q.kind),hide:gl.getUniform(HU.prog.p,HU.prog.u.uGarb16),cuffs:!!GARB16.body(CHARLAB.people[0].dn)}})()`);if(q.all)break;/* on a slow machine the game's saver mode (051, cleanCloth) throws away what it measured for hanging clothes: have her measured again */await ev(`(()=>{for(const k of [...HU.cache.keys()])if(String(k).startsWith('97408:'))HU.cache.delete(k);return 0})()`)}pics.push(u);console.log('  '+p,JSON.stringify(q));
+    ok(q.all?.includes('skirt')&&q.drawn&&!q.drawn.includes('skirt')&&q.hide===2,'in the story ('+p+') nothing old is left under or over the dress');ok(q.cuffs,'and the cord and the braid are at her wrists')}
+  // the first picture in a new pose: her old hanging clothes are made in the middle of that very drawing, and used to flash through the dress for it
+  {const f=await ev(`(()=>{const o=isw117State,r={calls:0,kinds:[]};isw117State=function(){const st=o.apply(this,arguments);r.calls++;for(const p of st.pieces)r.kinds.push(p.kind);return st};ISW117.st.clear();try{CHARLAB.capture()}finally{isw117State=o}return r})()`);
+    console.log('  first picture',JSON.stringify(f));ok(f.calls>0&&!f.kinds.some(k=>/skirt|over|tie/.test(k)),'the first picture of a pose has none of the old clothes in it either')}
+  await ev(`(()=>{S.cloth117=false;return 0})()`);await shot(0,3);ok(await ev(`gl.getUniform(HU.prog.p,HU.prog.u.uGarb16)===2`),'with cloth set to Still she does not wear two sets of clothes');await ev(`(()=>{S.cloth117=true;window.__opt=null;return 0})()`);await shot(0,3);
+  big=await from(4.2);ok(big.includes(J.far)&&!big.includes(J.near),'past two and a half metres the lighter one is drawn');
+  ok(await become(true,ready('aulinai-before')),'the brown Aulinai of the flashbacks is fetched');const cuffs=await ev('GARB16.last.points');ok(cuffs<made.points,'without Lisuna\'s braid at her wrist: it was not cut yet');const u3=await shot(0,16);pics.push(u3);const b=(await px(u3,Object.values({...spots,leg:[.408,.82,.015,.02]}))).map(lab);console.log('  before: leg',say(b[3]));ok(b[3].L<a[3].L-7&&b[3].C/b[3].L>2*a[3].C/a[3].L,'and she is brown');
+  const err=await ev(`[PEOPLE16.err,PEOPLEHAIR16.err,STRAND16.err,GARB16.err,CLOTH16.err,LEADSKIN16.err].filter(Boolean)`);ok(!err.length&&!errors.length,'no errors '+err);
+  // a dress that does not arrive: she is dressed as the others are, never bare
+  block=/aulinai-dress/;await ev(`(()=>{const e=PEOPLE16.sets.get('aulinai');PEOPLE16.free&&PEOPLE16.free(e);PEOPLE16.sets.delete('aulinai');GARB16.sets.delete('sewn:aulinai');PEOPLE16.err=null;return 0})()`);
+  ok(await become(false,`PEOPLE16.sets.get('aulinai')?.state===1&&!PEOPLE16.sewn('aulinai')&&GARB16.sets.get('model:aulinai')?.state===1&&GARB16.last?.points>20000`),'without the file she is still dressed');pics.push(await shot());await page.evaluate(()=>{window.__opt={pose117:'grieve',pale:{uid:97408,k:['tilt']}}});await shot(0,4);ok(await ev(`gl.getUniform(HU.prog.p,HU.prog.u.uGarb16)===2`),'in the story too');
+  console.log('ALL PASS')}catch(e){failed=true;console.log('FAIL',e.stack||e)}await sheet().catch(()=>{});clearTimeout(kill);await browser?.close().catch(()=>{});server.close();process.exit(failed?1:0)})();

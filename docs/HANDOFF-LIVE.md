@@ -89,6 +89,58 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
   5. Then fast-forward `main` to the supper's commit (it stands before the lighting's commit on this branch).
 - **Known:** in a slow browser the supper's clock runs ahead of the spoken lines; the hands hang on the lines, so the order holds. No real phone or graphics card tried. Asha tying the cord on Lisuna's wrist ("Give me your wrist") is still only words.
 
+## Every heir is a person of their own, 25 Dec: BUILT
+
+- **The fault:** whoever took over from the founder kept his marks, so after a second an eighteen-year-old daughter was drawn with her father's body and face, spoke with his voice, and his numbers were written over hers in the save.
+- **The mend:** `055zzz7j-heirs-face.js` (HEIRFACE16). The marks go with the person who is played, and a son is no longer greeted as Doña. An old save is mended once when it loads: everything that is still his number is drawn
+  again from the parents by the same seeded mix as at birth (LIN119).
+- **What cannot come back in an old save:** hair style, build, beard and how broad or slight they are were never written down at birth. They are drawn again from the person's own number: the right sex, always the same, not the very numbers of birth.
+- **Two small faults met on the way, mended:** drawing a finger or the mouse across Álvaro's reflection threw an error and never turned him (`055zy`, `drag` was a constant), and the day the islanders hold back bread failed (`002`,
+  `stockAdd` was a constant that `011` replaces). The first is checked in `tests/alvaro-outfit.cjs`; the second only by reading the code.
+- **Test:** `node tests/heir-roads.cjs daughter son oldsave` (each about four minutes; they can run side by side, two at once). `daughter` leaves its world in the temp folder and `oldsave` starts from it if it is there. The other parts
+  of that file (`roads`, `saves`, `page`, `mix`, `trueold`) belong to the character creator, which is **not built here**: they need its files and stop or skip without them.
+- **Next:** this is the first piece of the heirs' character creator (Jessie, 25 Dec). The rest lies in `handoff/2026-12-25/creator` on `claude/quirky-shannon-679xsr`, not on `main`.
+
+## The controller at his reflection and in the river, 25 Dec: MENDED
+
+- **The fault:** the walking layout (`055zzz1`, BODYPAD16) went on remapping the pad while the reflection was open: RB made him step aside instead of bringing the view closer, and X never took the cap off.
+- **The mend:** `world()` in `055zzz1` says no while `ALVARO_WEAR.active` or `RIVER_BATH.active`. **Any new screen that reads the pad inside `padTick` and is not a menu has to be named there.**
+- **Test:** `tests/alvaro-outfit.cjs`, all of it on the controller.
+
+## Aulinai's new model, and Lisuna's dress in her own colours, 25 Dec: BUILT
+
+- Jessie, 25 Dec: "Have her wear the Same outfit as [Lisuna] but in Different color"; "Make sure the colors still make sense, and she has slight variations, and tears that lisuna doesn't have". 24 Dec: "make sure aulinai has
+  pale skin"; "Keep the brown model too just in case we do flashbacks".
+- **Built:** her own pale face, body and hair (`aulinai` in `OWN` of 055zzz7b and 055zzz6zb, hair `temple-plaits`), and the dress (`tools/people/dress.py`, drawn by `SEWN` in 055zzz7b). What she wears, why those colours and where the tears are:
+  `docs/CLOTHING.md`, "Aulinai's dress". GARB16 makes only the cord and the braid at her wrists (`PEOPLE16.sewn(name)`).
+- **The first time she is seen** (`reveal16` and `greeting16` in 055zzzb): the hand now comes up beside her head. It used to rise in front of her face, and the light hung at the lens like a flash, so her skin was one flat white. The light is now a moon,
+  high and to one side. Her other arm hangs beside her; left to the idle it swung in through the skirt.
+- **The old skirt no longer flashes.** Whoever takes a new pose gets new hanging clothes in the middle of that very drawing (032, `isw117State`), so the first picture still had the old skirt in it, for one frame on a fast machine and more on a slow one.
+  055zzz7d now takes it out as it is made. The check for it in `tests/aulinai-look.cjs` fails on the build before ("skirt, tie, tie") and passes on this one.
+- **For a flashback:** set `dn.before16 = true` on her: the brown model (`aulinai-before`), the dress whole, the cord but no braid. No scene uses it yet.
+- **Also changed:** `uPale16` in 055zzz7a: skin as pale as hers was lit as linen on arms and legs. Dirt and blood on everyone who has this light now come in patches of every size, fixed to the skin, instead of a grid.
+- **Two faults a review found before it went live, both fixed:** every story shot draws her with `pale` and in a pose. `pale` skipped GARB16, so on the shore and in the ravine her old clothes were drawn over the dress and neither cord nor braid was
+  there; someone in a pose keeps their hanging clothes under another key (`uid:act`), so the old skirt came through. Now a sewn dress decides it alone, also with Cloth and hair on "Still". The Pale without a name in the story keep their rags.
+- **The light on both dresses** no longer follows the wearer's jaw (055zzz7b and 055zzz7: the dress was marked as the inside of a mouth). She loads during supper (`LATER`), and gives up her place on a phone once she has been seen.
+- **Remake the dress:** `OUT=/some/folder python3 tools/people/dress.py aulinai` (needs numpy, scipy, Pillow; node with meshoptimizer for the far version). Again whenever her body changes.
+- **Tests:** `tests/aulinai-look.cjs` (files, both Aulinais beside Lisuna, near and far, two of her story poses drawn as one of the Pale, cloth set to Still, a missing file). `tests/aulinai-ravine.cjs` plays "Follow Aulinai" on the pad from the edge of the light to "You cut it." and looks at what is drawn on her (about four minutes). Pictures: `qa/aulinai-look/`.
+- **Run on this build, 25 Dec, all passing:** `aulinai-look`, `aulinai-ravine`, `story`, `lisuna-body`, `eagle-eye`, `lisuna-night` (supper to canoe), `keilan-clothes` for
+  all but one point: when Willa runs, stooped, the test's lowest three places on the chest lie on her bare belly under the band. Her chest is covered (looked at), and it is the same in the version before. Run just before the last small changes (her greeting, that light, the old skirt), also passing:
+  `lisuna-days`, `PART=strand lisuna-cinema-play`, `people-look`, `dragon-tree`, `smooth-frame`. On a busy machine `story` can time out on its very last check, the title; that page was opened by itself and is right.
+- **`story`, "dry, stationary start", can fail on some islands (1.1 to 1.4 m off the landing spot):** it is not a slide. The test goes on pressing A for a moment after he is ashore, and A before a ledge climbs it (he stood one block higher, on flat ground).
+- **Known:** past 22 m (10 m on phones) the old body and a plain version of the clothes are drawn. No real phone tried. Lisuna's own dress still smears at the hips and shoulder, because one photograph from the front covers every side; the same tool could paint
+  it again. Not done, not asked for.
+
+## "You cut it.", and the braid on Aulinai's arm, 25 Dec: BUILT
+
+- Jessie, 25 Dec: "I like the you cut it line add it to the script, and yes to her wearing the braid". Before that: Lisuna's hair "was at her feet and she cut it when aluinai went missing". The whole idea of hair as loss, what is
+  decided and what is only planned: `docs/HAIR-AND-LOSS.md`. **Read it before touching anyone's hair length.**
+- **Built:** the ravine (`055zzz6`, `cutIt()`): one more page, "Hold still.", then Aulinai says "You cut it." The first strand (`055zzzc`, `braid()`): "Turn her other hand over." The third morning mentions it without naming it, and only if she saw it. `story.strandBraid` is new and optional.
+  Her arm (`055zzz7d`, `cuffs()`, `w.wrist`, right arm): a real three-strand plait, five turns, with loose hairs; `ribbon` takes `thin` (thinner towards its end).
+- **Voice script:** `aulinai_ravine_cut_01`, "Si kesilka." (checked right), in `docs/scripts/lisuna/day-01/follow-aulinai/`. Not recorded. When it is: a row in the takes of `055zzzzy-supper-voices.js`, and the count of 59 in its tests goes up.
+- **Tests:** `tests/lisuna-days.cjs`, `tests/aulinai-ravine.cjs` (plays to the line on the pad), `tests/aulinai-lead.cjs` (the same after the whole supper; on a busy machine it can stop at the memory's timing check, before her part), `PART=strand` of `tests/lisuna-cinema-play.cjs`.
+- **Not built:** the close-up of Lisuna's hair on "You cut it." (Jessie, 25 Dec: "a cinematic close up shot of lisuna hair as she says, you cut it", "Or just write a note"; written as shot C04b and in `docs/HAIR-AND-LOSS.md`). Lisuna's hair length, the question whether she will cut it, the others cutting theirs. Being designed by the crew agent (branch `claude/quirky-shannon-679xsr`).
+
 ## Gil's model, hair and sewn clothes, 25 Dec: BUILT
 
 - Jessie, 25 Dec: "Can you finish just his model that way that part of the mission doesn't look weird?"; "Work on his model and work on his clothing ... to the same caliber that the [Keilan] people are"; "Make Gil skinny
@@ -248,7 +300,7 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
   moonlight, and a supper that opens on a finished place. **Willa Reed** (24 Dec, late): old, white braid wound at the nape with her bone shawl pin. **Soren Moss** (24 Dec, late): 86, long loose white hair with a thin plait, full white beard, the deepest lines of anyone.
   **Toma Fen** (24 Dec, late): 32, broad gentle face, tight curls, short beard, the clay cuff's hand (clothes and cuffs came on 25 Dec, see above).
   **Ten hairstyles on Lisuna's own head** (24 Dec, late): `HAIRSET16.wear('two-braids')`, buttons in `charlab.html?lisuna`; her story hair is unchanged (`055zzz7e-hair-set.js`, tests/hair-set.cjs).
-- **Being made, side by side, not in the game yet:** models for Aulinai (pale), Oswin, Amara, Lina, Kellan, Bram, Nessa and Tobin (`tools/people/cast/`,
+- **Being made, side by side, not in the game yet:** models for Amara, Lina, Kellan, Bram, Nessa and Tobin (`tools/people/cast/`,
   `game/characters/people/`, `game/characters/hair/`) (the clothes are live since 25 Dec: the section above); and Mateo:
   head, skin, body and arms in the same light (`055zzz7f-mateo.js`), full dark curls and a soft wool cap (`055zzz7g-cap.js`). His hair turns from gold to dark brown because his card says so
   (`pc.founder`, Jessie 23 Nov 2026). Each goes to `main` as soon as it is done.

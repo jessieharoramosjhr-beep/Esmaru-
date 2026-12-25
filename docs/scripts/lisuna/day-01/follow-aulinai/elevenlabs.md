@@ -4,7 +4,17 @@ Copy the “Paste this” text, one line per generation (Eleven v3). Keilan is s
 
 **How to say it** is for picking the best take; don’t paste it. If a take comes out wrong, move a word or two from the note into the square brackets.
 
+For Aulinai, take several and keep the one with the least voice in it. If it sounds like a monster, it is wrong: she is a girl with a dry throat.
+
 The running breath has no words, so paste the direction and the sounds as they are.
+
+## Aulinai (1 take)
+
+**Voice.** 19. She went missing and came back as one of the Pale: starving, chalk-pale, still herself. She hasn’t used her voice in a long time. This is her only line in the game so far, so choose a voice you would want for her whole story. Young, low, almost all breath.
+
+| File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
+|---|---|---|---|---|---|
+| `aulinai_ravine_cut_01` | [hoarse, whispering, barely any voice] See keh-seel-kah. | You cut it. | Air first, then the words on top of it. She isn’t blaming her. She has carried the braid all this time, and now she sees the place it came from. She isn’t finding out. She is telling Lisuna that she knows it was for her. Then nothing more will come. | Si kesilka. | Free |
 
 ## Lisuna (2 takes)
 
@@ -36,6 +46,7 @@ The running breath has no words, so paste the direction and the sounds as they a
 
 | Who | English | Keilan | Word for word |
 |---|---|---|---|
+| Aulinai | You cut it. | Si kesilka. | You cut it, I can see that you did. |
 | Lisuna | Whisper her name. | Aulinai… | Her name. |
 | Lisuna | You remember. | Si orilitha. | You remember, I see it. |
 | Lisuna | Aulinai, wait. I’m not afraid of you. | Aulinai, tavu! Ne si ma tohutha. | Aulinai, wait. I do not fear you. |

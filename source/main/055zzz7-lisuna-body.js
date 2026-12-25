@@ -217,7 +217,7 @@ const LISUNA_BODY = (() => {
       /* her skin, then the dress over it, in one treatment (LEADSKIN16) */
       const pr = LEADSKIN16.skin(), u = pr.u, a = pr.a, p = parts[0], c = parts[1]; LEADSKIN16._pr = pr; gl.useProgram(pr.p);
       gl.uniform3fv(u['uO[0]'], O26); gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); rig97Upload(pr); gl.uniform3f(u.uCam, camEx, camEy, camEz); LEADSKIN16.lamp(u, L);
-      gl.uniform1f(u.uAlpha, L.a ?? 1); gl.uniform1f(u.uFeet, y); gl.uniform1f(u.uDirt, injury ? injury * .72 : dirt0); gl.uniform1f(u.uBlood, blood0); gl.uniform1f(u.uEyes16, first ? 1 : 0); gl.uniform1f(u.uInjury, injury); gl.uniform1f(u.uWet, bathWet);
+      gl.uniform1f(u.uAlpha, L.a ?? 1); gl.uniform1f(u.uFeet, y); gl.uniform1f(u.uDirt, injury ? injury * .72 : dirt0); gl.uniform1f(u.uBlood, blood0); gl.uniform1f(u.uEyes16, first ? 1 : 0); gl.uniform1f(u.uPale16, 0); gl.uniform1f(u.uInjury, injury); gl.uniform1f(u.uWet, bathWet);
       gl.uniform4f(u.uEyeM, .032, 1.499, -.056, .043); gl.uniform4f(u.uLipM, .014, 1.441, -.070, .018); gl.uniform4f(u.uGrain, .7655, .5435, .207, 25.4); LEADSKIN16.morph(u, look, data.morph);
       gl.uniform1i(u.uMap, 0); gl.uniform1i(u.uNrm, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[1]); gl.activeTexture(gl.TEXTURE0);
       enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aA, a.aB, a.aC, a.aK, a.aS); gl.bindBuffer(gl.ARRAY_BUFFER, p.vb);
@@ -226,7 +226,7 @@ const LISUNA_BODY = (() => {
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.ib);
       if (!first) { gl.uniform1f(u.uKind, 0); gl.uniform1f(u.uRough, .5); gl.bindTexture(gl.TEXTURE_2D, tex[0]); gl.drawElements(gl.TRIANGLES, p.head, gl.UNSIGNED_SHORT, 0); }
       gl.uniform1f(u.uKind, 1); gl.uniform1f(u.uRough, .5); gl.bindTexture(gl.TEXTURE_2D, tex[2]); gl.drawElements(gl.TRIANGLES, p.n - p.head, gl.UNSIGNED_SHORT, p.head * 2);
-      enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.vertexAttrib4f(a.aA, 0, 0, 0, 0); gl.vertexAttrib4f(a.aB, 0, 0, 0, 0); gl.vertexAttrib4f(a.aC, 0, 0, 0, 0); gl.vertexAttrib4f(a.aK, 0, 0, 1, 1); gl.vertexAttrib4f(a.aS, 0, 1, 0, -1);
+      enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.vertexAttrib4f(a.aA, 0, 0, 0, 0); gl.vertexAttrib4f(a.aB, 0, 0, 0, 0); gl.vertexAttrib4f(a.aC, 0, 0, 0, 0); gl.vertexAttrib4f(a.aK, 0, 0, 1, 0); /* the last one marks the inside of the mouth: at 1 the whole dress was lit by how far open it was */ gl.vertexAttrib4f(a.aS, 0, 1, 0, -1);
       gl.bindBuffer(gl.ARRAY_BUFFER, c.vb); gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(a.aN, 3, gl.BYTE, true, 32, 12); gl.vertexAttribPointer(a.aUV, 2, gl.FLOAT, false, 32, 16); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, 32, 24); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, 32, 28);
       const lap = typeof SUPPERMAT16 !== 'undefined' ? SUPPERMAT16.lap(d, HU.bones) : null; if (lap) { const own = HU.bones; HU.bones = lap; try { rig97Upload(pr); } finally { HU.bones = own; } }   /* cross-legged, her skirt lies over her lap (055zzzzzw) */
       gl.uniform1f(u.uKind, 2); gl.uniform1f(u.uRough, data.roughness[1]); gl.bindTexture(gl.TEXTURE_2D, tex[3]); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, c.ib); gl.drawElements(gl.TRIANGLES, c.n, gl.UNSIGNED_SHORT, 0);

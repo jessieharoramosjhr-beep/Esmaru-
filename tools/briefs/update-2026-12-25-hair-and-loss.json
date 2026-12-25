@@ -1,0 +1,91 @@
+{
+ "label": "E S M A R U   /   25 DECEMBER 2026   •   HAIR AND LOSS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Hair tells you who they've lost",
+   "sections": [
+    [
+     "What cut hair means",
+     "Jessie, 25 December: her people cut their hair when someone dies or goes missing. \"The short hair on the other characters shows how much they've lost.\" Some keep it long for someone who turned Pale: they're still mine. Not cutting it for the dead is an insult: you weren't my family."
+    ],
+    [
+     "Lisuna",
+     "Her hair once reached her feet. She cut it to the middle of her back when Aulinai went missing, and the ends are still blunt. She can wear any style, at the length she has. Hair to the feet belongs in memories only. (Growing and cutting it in play is planned, not built.)"
+    ],
+    [
+     "The braid on Aulinai's arm",
+     "Lisuna's own hair, dark brown, plaited in three and wound five times up the right forearm. Thick near the wrist, thinner towards the end, single hairs worked loose, tied off with the ochre cord. By night it passes for rope. Close up it can't be anything but hair."
+    ]
+   ],
+   "fixes": [
+    [
+     "Her long loose hair stays hers in the story until a scene changes it.",
+     "Lisuna's hair is long. It once reached her feet; she cut it when Aulinai went missing, and she cuts it again only when she loses one of her people. She can wear any style at the length she has.",
+     "part"
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "“You cut it.”",
+   "sections": [
+    [
+     "In the ravine",
+     "Aulinai tries to speak and only air comes out. She looks at Lisuna's hair where it stops, then at her feet, where it used to reach. \"You cut it.\" It is all she can get out."
+    ],
+    [
+     "At the first strand",
+     "What looked like rope round her arm in the dark is Lisuna's own braid, left at Aulinai's door the day she went missing. A player who never goes back never learns it."
+    ],
+    [
+     "What cut hair means",
+     "Jessie, 25 December: her people cut their hair when someone dies or goes missing. \"The short hair on the other characters shows how much they've lost.\" Some keep it long for someone who turned Pale: they're still mine. Not cutting it for the dead is an insult: you weren't my family."
+    ],
+    [
+     "Planned, not built",
+     "Lisuna's hair grows. When she loses one of her people, somebody in the village asks whether she will cut it, and yes or no changes what happens. If Lisuna goes missing, Ralena cuts her braid. Details: docs/HAIR-AND-LOSS.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Language-Brief.pdf": {
+   "title": "Si kesilka",
+   "sections": [
+    [
+     "You cut it",
+     "The only line Aulinai gets out on the first night. Kesa is to cut; -il- puts it in the past. The ending -ka says how she knows: she wasn't there, she worked it out from the braid left at her door. If Lisuna's mother said it of a cut she had watched, it would be si kesiltha."
+    ],
+    [
+     "How to say it",
+     "See keh-seel-kah. Almost all breath, from a throat that hasn't been used in months. Checked with tools/keilan/check.cjs. In the voice script Follow Aulinai, not recorded yet."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Two new pages in Lisuna's first days",
+   "sections": [
+    [
+     "Follow Aulinai",
+     "When Lisuna reaches her, there is one choice first: \"Hold still.\" A goes on. Aulinai says \"You cut it.\", and then the bread, the two taps and her name are offered as before."
+    ],
+    [
+     "The first strand",
+     "\"Turn her other hand over.\" comes before the signal, the cape and the tide. Nothing can be missed or failed here."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "“You cut it.”, and the braid",
+   "sections": [
+    [
+     "What changed",
+     "055zzz6 cutIt(), 055zzzc braid() and the third morning, 055zzz7d cuffs(): a three-strand plait on Aulinai's right forearm. story.strandBraid is new and optional, so old saves load."
+    ],
+    [
+     "Where it is written down",
+     "docs/HAIR-AND-LOSS.md holds Jessie's rule, the sources, the gaps, and what is planned but not built."
+    ]
+   ]
+  }
+ }
+}

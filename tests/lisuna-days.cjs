@@ -146,8 +146,8 @@ for(const who of ['asha','lisuna']){
 {
   const slow=[{x:100,z:100,vx:1,vz:0,dt:.5},{x:101,z:100,vx:1,vz:0,dt:.5}];
   const strand=[{x:150.5,y:18,z:62,dt:.1}];
-  const r=playthrough([/prints/,/over the wall/,/Dara has to know/,/Potter/,/asked for you/,/Leave her/,/cape/,/Get up/,/lamp/,/Take Oren home/,/Mother/,/first landing/],{treeline:slow,dusk:strand});
-  assert.ok(r.finished);assert.equal(r.story.account,'kind');assert.equal(r.story.strand,'cape');assert.equal(r.story.treeline,'home');
+  const r=playthrough([/prints/,/over the wall/,/Dara has to know/,/Potter/,/asked for you/,/Leave her/,/Turn her other hand/,/cape/,/Get up/,/lamp/,/Take Oren home/,/Mother/,/first landing/],{treeline:slow,dusk:strand});
+  assert.ok(r.finished);assert.equal(r.story.account,'kind');assert.equal(r.story.strand,'cape');assert.equal(r.story.strandBraid,true);assert.equal(r.story.treeline,'home');
   assert.ok(r.log.includes('The first strand'));
   assert.deepEqual(r.cps,['search','dara','dusk','dusk','treeline']);
   // Later, in Mateo's time: nothing on the landing day, Oren on the third; Aulinai's cape on the strand.

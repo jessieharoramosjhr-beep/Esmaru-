@@ -1407,6 +1407,14 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.equal(last.lost,false,'she was not lost');
         assert.ok(last.done&&last.gap<3.2,'Lisuna reached her where she stopped');
         await page.waitForTimeout(1500);await shot('lead-meet');
+        // Jessie, 25 Dec 2026: "I like the you cut it line add it to the script". The only words Aulinai gets out.
+        const says=()=>page.locator('#lisunaNight p').textContent();
+        await page.waitForFunction(()=>/rope round her other arm/.test(document.querySelector('#lisunaNight p')?.textContent),null,{timeout:20000});
+        assert.deepEqual(await page.locator('#lisunaNight nav button').allTextContents(),['Hold still.']);await press(pad.A);
+        await page.waitForFunction(()=>/“You cut it\.”/.test(document.querySelector('#lisunaNight p')?.textContent),null,{timeout:20000});
+        assert.equal(await page.locator('#lisunaNight small').textContent(),'Aulinai');console.log('she says',await says());
+        assert.match(await page.locator('#lisunaNight nav button').first().textContent(),/Put the bread where she can reach it/);
+        await page.waitForTimeout(1200);await shot('lead-you-cut-it');
         console.log('PASS Aulinai stays ahead: closest '+near.toFixed(2)+' m, her top '+top.toFixed(2)+' m/s, Lisuna '+own.toFixed(2)+' m/s');
       }
     }else if(PART==='memory'){
@@ -1779,6 +1787,11 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       console.log('after',JSON.stringify(await J(`(()=>{const s=HH.shore18.state().aulinai;return {d:+Math.hypot(P.x-s.x-.5,P.z-s.z-.5).toFixed(2),stop:HH.islandNight.trace()?.stop,strand:HH.lisunaDays.live()?.story?.strand}})()`)));
       await page.waitForSelector('#lisunaNight:not([hidden])',{timeout:60000});
       console.log('scene',await title());
+      // Her other arm first: the braid Lisuna cut the day Aulinai went missing (Jessie, 25 Dec 2026)
+      const page1=await page.locator('#lisunaNight [aria-current=true]').textContent();
+      assert.match(page1,/Turn her other hand over/);await shot('cine-strand-cord');await press(pad.A);
+      await page.waitForFunction(()=>/It’s mine\. I left it at her door/.test(document.querySelector('#lisunaNight p')?.textContent),null,{timeout:30000});
+      assert.equal(await ev('HH.lisunaDays.live().story.strandBraid'),true);
       const first=await page.locator('#lisunaNight [aria-current=true]').textContent();console.log('first choice',first);
       assert.match(first,/Tap twice on the stone/,'the old signal is offered');
       await shot('cine-strand');

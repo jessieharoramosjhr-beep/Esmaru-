@@ -90,8 +90,9 @@ ISW117.looks = {
     skirt: { len: 'calf', mat: 'rush', c0: 'pale', c1: 'tan', tier: .58, fringe: .09, tatter: .07, flare: .05 },
     over: { len: 'thigh', mat: 'hide', c0: 'tan', c1: 'brown', fringe: .16, tatter: .05 },
     cape: { kind: 'tamarco', len: 'calf', c0: 'tan', c1: 'brown', c2: 'ink', c3: 'furT', pat: 'diamond', fringe: .07, tatter: .05, open: .55, seams: 7 } },
-  'Aulinai': { top: 'shift', topC: 'dark', topEdge: 'tan', belt: 'brown', beads: 'shell', cord: 1,
-    skirt: { len: 'knee', mat: 'rush', c0: 'tan', c1: 'brown', tier: .55, fringe: .09, tatter: .18, flare: .05 } },
+  /* Lisuna's cut in Aulinai's own colours (Jessie, 25 Dec 2026). Her new model wears the real one (tools/people/dress.py, 055zzz7b); this is what the game draws until that has loaded */
+  'Aulinai': { top: 'wrap', topC: 'dark', topEdge: 'sand', belt: 'ochreR', beads: 'shell', cord: 1,
+    skirt: { len: 'knee', mat: 'plait', c0: 'tan', c1: 'brown', c2: 'brown', fringe: .05, tatter: .16, flare: .05 } },
   'Toma Fen': { top: 'strap', topC: 'tan', topEdge: 'dark', belt: 'brown', cuff: 1, beads: 'clay',
     skirt: { len: 'knee', mat: 'hide', c0: 'dark', c1: 'brown', tier: .5, fringe: .08, tatter: .12, flare: .04 } },
   'Nessa Clay': { top: 'band', topC: 'dark', topEdge: 'ink', belt: 'dark', pouch: 1, beads: 'clay', scraper: 1,

@@ -182,11 +182,12 @@ const server=http.createServer((req,res)=>{
     if(secret){
       const second=async label=>{await press(pad.DOWN);await step(label)};
       await second(/Give Mother/);await step(/Pass/);await second(/branch/);await pursue();
-      if(!lost){await second(/Whisper/);await step(/tracks/)}
+      if(!lost){await step(/Hold still/);await second(/Whisper/);await step(/tracks/)}
       await crawlAway(false);
       await second(/Keep the trail/);
     }else{
       await step(/Wrap/);await step(/Pass/);await step(/lamp/);await pursue();
+      await step(/Hold still/);assert.match(await page.locator('#lisunaNight p').textContent(),/“You cut it.”/);
       await step(/bread/);await step(/Tap/);await step(/tracks/);
       await crawlAway(true);
       assert.match(await page.locator('#lisunaNight p').textContent(),/moving the boat/);

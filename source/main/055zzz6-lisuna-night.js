@@ -155,7 +155,13 @@ HH.firstNight=(()=>{
       if(story.bread)opts.unshift(['Put the bread where she can reach it.',()=>{
         story.offered=true;scene('The smaller piece','Aulinai','She breaks it exactly in half. She puts the larger piece back on the stone for me. She can’t eat hers.','grief',opts.slice(1));
       }]);
-      scene('The smaller piece','The ravine','Aulinai. Her wrists are thinner than the knots on her ochre wrist cord. She tries to speak. Only air comes out.\n\nShe keeps looking past me, towards the water.','grief',opts);
+      scene('The smaller piece','The ravine','Aulinai. Her wrists are thinner than the knots on her ochre wrist cord. She tries to speak. Only air comes out.\n\nThere’s rope round her other arm. She keeps looking past me, towards the water.','grief',[['Hold still.',cutIt]]);
+      // Jessie, 25 Dec 2026: her hair "was at her feet and she cut it when aluinai went missing"; "I like the you cut it line add it to
+      // the script". Aulinai reads it off her, so in Keilan it ends in -ka, I worked it out. They are the only words she gets out. The
+      // rope is not rope: it is the braid Lisuna left at her door (055zzzc, the first strand).
+      function cutIt(){
+        scene('The smaller piece','Aulinai','She’s looking at my hair. At where it stops. Then at my feet, where it used to.\n\n“You cut it.”\n\nThat’s all she can get out.','grief',opts);
+      }
     }
     function recognition(){
       scene('The smaller piece','Lisuna',story.knocked?'“You remember.”\n\nTwo soft taps answer. Then she runs.':'“Aulinai, wait. I’m not afraid of you.”\n\nShe flinches at my voice. I lose her among the trunks.','grief',[
