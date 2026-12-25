@@ -80,7 +80,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   }
   if (PART === 'sun') {
     // toward a low sun it closes
-    await G('window.__tod=.055;1'); const T = await G('L116.st.sunT'); await stand(flat[0], flat[1], Math.atan2(T[0], T[2]), .08); await frames(12); for (let k = 0; k < 12; k++) await frames(2); const away = await G('TLIGHT16.M.ex');
+    const s0 = await G('TLIGHT16.M.sweeps'); await G('window.__tod=.055;1'); for (let k = 0; k < 60 && await G('TLIGHT16.M.sweeps') <= s0; k++) await frames(3); const T = await G('L116.st.sunT');
+    /* an open, fairly level place that the low sun really reaches: behind a hill the lens is right to stay open */
+    const lit = await G(`(()=>{const F=TLIGHT16.M.FAR;let b=null,bs=1e9;for(let z=20;z<SZ-20;z+=2)for(let x=20;x<SX-20;x+=2){const h=terrainHeights[x+z*SX];if(h<=SEA+1)continue;let s=0,no=0;for(let a=-4;a<=4;a+=2)for(let c=-4;c<=4;c+=2){const i=x+a+(z+c)*SX;s+=Math.abs(terrainHeights[i]-h);if(F[i*4+1]/255*SY>h+1)no++}if(no)continue;for(const t of treeCanopies)if(Math.hypot(t.x-x,t.z-z)<6)s+=30;for(const p of props)if(Math.hypot(p.cx-x,p.cz-z)<6)s+=20;s+=Math.hypot(x-P.x,z-P.z)*.03;if(s<bs){bs=s;b=[x+.5,z+.5]}}return b})()`); ok(!!lit, 'there is a place the low sun reaches ' + lit); if (lit) { flat[0] = lit[0]; flat[1] = lit[1]; }
+    await stand(flat[0], flat[1], Math.atan2(T[0], T[2]), .08); await frames(12); for (let k = 0; k < 12; k++) await frames(2); const away = await G('TLIGHT16.M.ex');
     await stand(flat[0], flat[1], Math.atan2(-T[0], -T[2]), .08); for (let k = 0; k < 14; k++) await frames(2); const into = await G('TLIGHT16.M.ex'); await shot('6-into-the-sun'); ok(into < away - .05, 'looking into the low sun it closes: ' + away.toFixed(2) + ' with the sun behind, ' + into.toFixed(2) + ' into it');
     // walk on the left stick: the light goes with her
     const a = await G('[P.x,P.z]'); await page.evaluate(() => { window.__padAxis ? window.__padAxis(1, -1) : (window.__pad16 && (window.__pad16.axes[1] = -1)); }); await page.waitForTimeout(6000); await page.evaluate(() => { window.__padAxis ? window.__padAxis(1, 0) : (window.__pad16 && (window.__pad16.axes[1] = 0)); }); const b = await G('[P.x,P.z]');
