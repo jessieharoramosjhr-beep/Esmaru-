@@ -44,7 +44,7 @@ extremely photo realistic on the water".
   and posts lie away from the fire and move as it flickers.
 - **Fires.** Strong beside the flame and falling with distance. The screen works in the eye's own scale, where the square becomes about 1 over the distance.
 - **Air.** Haze is blue away from the sun and bright toward it, thicker at dawn, dusk, in rain and in fog. Fires glow in damp air and more in fog.
-- **Night.** Dim things lose colour instead of turning blue. What a fire lights keeps its colour however dark the night round it, for land, plants, people and stone alike; mist by night is dark, not bright blue.
+- **Night.** Dim things lose colour instead of turning blue. What a fire lights keeps its colour however dark the night round it, for land, plants, people and stone alike; mist by night is dark, not bright blue. The last colour step (`post`, 000) takes the blue out of people, cloth, water and the first-person hand too, so nobody glows blue beside grey stone.
 - **Firelight on the ground.** Grass and rough soil stand up, so they catch a low flame from the side: ground takes more of it than a flat floor would. By night and in caves it gets all of it; under an open day sky only a little, because the eye is stopped down then and a hearth at noon hardly shows on the grass [G, from the photographs one sees of camp fires by day].
 - **Bounce.** Sunlit ground throws a little of its light back up, so the underside of a chin, a cape or an eave is not grey.
 - **Mist.** Ravine mist and river mist are lit by the sun's direction and stand dark where a hill shades them; at night they glow round a fire. Shafts of
