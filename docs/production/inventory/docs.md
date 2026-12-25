@@ -28,7 +28,7 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 17170 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 123096 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 127235 |
 | [docs/HANDS.md](../../HANDS.md) | 5195 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
@@ -66,7 +66,7 @@
 | [docs/SUPPER-VOICES.md](../../SUPPER-VOICES.md) | 4747 |
 | [docs/TEST-CRASH.md](../../TEST-CRASH.md) | 3434 |
 | [docs/THE-CALLING.md](../../THE-CALLING.md) | 7395 |
-| [docs/THE-MOMENT.md](../../THE-MOMENT.md) | 8493 |
+| [docs/THE-MOMENT.md](../../THE-MOMENT.md) | 8633 |
 | [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 19276 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5730 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |

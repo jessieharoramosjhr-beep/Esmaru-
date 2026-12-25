@@ -57,7 +57,7 @@
 | [source/main/049-creator-life-v120-5.js](../../../source/main/049-creator-life-v120-5.js) | 234960 |
 | [source/main/050-creative-play-v1-1.js](../../../source/main/050-creative-play-v1-1.js) | 199600 |
 | [source/main/051-resistance-v1-3.js](../../../source/main/051-resistance-v1-3.js) | 97715 |
-| [source/main/052-homes-in-a-day-v1-6.js](../../../source/main/052-homes-in-a-day-v1-6.js) | 238390 |
+| [source/main/052-homes-in-a-day-v1-6.js](../../../source/main/052-homes-in-a-day-v1-6.js) | 238534 |
 | [source/main/053-neighbours-and-common-ground-v1-10.js](../../../source/main/053-neighbours-and-common-ground-v1-10.js) | 99 |
 | [source/main/054-plant-life.js](../../../source/main/054-plant-life.js) | 39512 |
 | [source/main/054-wild-arrivals-v1-11.js](../../../source/main/054-wild-arrivals-v1-11.js) | 74990 |
@@ -282,5 +282,7 @@
 | [source/main/055zzzzzr-her-safe-house.js](../../../source/main/055zzzzzr-her-safe-house.js) | 14109 |
 | [source/main/055zzzzzs-rooted-plants.js](../../../source/main/055zzzzzs-rooted-plants.js) | 8953 |
 | [source/main/055zzzzzt-the-moment.js](../../../source/main/055zzzzzt-the-moment.js) | 49969 |
+| [source/main/055zzzzzu-only-words.js](../../../source/main/055zzzzzu-only-words.js) | 25330 |
+| [source/main/055zzzzzv-clear-of-the-roots.js](../../../source/main/055zzzzzv-clear-of-the-roots.js) | 3957 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 121351 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 122254 |

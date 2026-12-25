@@ -775,7 +775,7 @@ function firstBank18(s,boat,route,beds){
   R.lisuna={pending:true,...state};
   return saveGame(false);
  }
- HH.shore18={nightSave,landingMemory16,lookoutIndex,oceanMap,checkStrand:()=>HH.firstStrand.check(R),active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),errors};
+ HH.shore18={nightSave,landingMemory16,lookoutIndex,oceanMap,checkStrand:()=>HH.firstStrand.check(R),active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),place:(id,x,y,z)=>{const p=R.crew[id];if(p){p.x=x;p.y=y;p.z=z;}return !!p;} /* a new standing place for one of the crew (CLEAR16, 055zzzzzv) */,errors};
 
 })();
 /* ===================== [THE SHORE v1.8] END ===================== */

@@ -4,6 +4,34 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Only words on the picture, 24 Dec: BUILT
+
+- Jessie, 24 Dec, about the dark bar and boxed options under a scene: "Can you remove this part of the ui from all parts of the game, I feel like it takes away from the cinematic, realism feeling, I would prefer for the
+  option to be shown on the bottom right corner"; "I want for the mission failed to be in shown in the middle of the screen, and then the options to be on the bottom right corner, test with controller"; "But only text not
+  a whole ui box".
+- **Built:** `055zzzzzu-only-words.js` (WORDS16, `HH.words16`). One style sheet and a little code over what was there; no element, class or text the other modules or tests read is gone.
+  Lisuna's scenes (055zzz6), Mateo's scenes and talks (scene69 / lis78) and his "Mission failed" page (052), talks indoors (#dlg), the choice on the way in (dp111), the birthday table (055zzzk),
+  the strips behind spoken lines (055zzzg, 055zzzzq), the card of actions on a person or a thing (#pie), and short panels opened in the world (`panel70`: the canoe, the landing; class `ask16`).
+  Long pages (pause, journal, bag, trade, replay, any panel with fields, lists, pictures or more than 330 letters) are menus and are unchanged.
+- **Also fixed:** "Questions…" inside a talk (041) opened the old boxed card on top of the talk with the pad still on the talk under it; it is a list of the talk now. D-pad down never reached Mateo's answers (048 keeps it for the Build Book everywhere); it does now.
+- **For new scenes:** put a page up with `scene(...)`, `playStoryScene69` or `say` as before and it looks like this by itself. Do not add a panel, a bar or a box behind words or choices in a scene.
+- **Pitfalls it met:** (1) `bn(0)` says X in Lisuna's act, because her fighting controls put the kick there; a page reads the A under the thumb, so it is named A. (2) `036` lifts and `040` shrinks Mateo's words to clear the old
+  ring of answers; both are switched off here, since words and answers now stand side by side. (3) The hint "Choose A / Enter Act" is hidden, but any other footer text is an instruction and stays.
+- **Tests:** played on the virtual Xbox controller, on the build that shipped: `tests/only-words.cjs` ALL PASS (her real third failure at the landing, the D-pad through the options, A, the page after it, phone sizes) and
+  `tests/only-words-mateo.cjs` ALL PASS (a talk, "Questions…", the action card, the canoe panel, his failed page, a talk indoors, the choice on the way in). They measure where the words stand and that nothing behind them is
+  filled or framed. Pictures looked at: `qa/only-words/`. Same build: the-moment, landing-crawl, clear-of-the-roots, smooth-frame (alone) pass. On this work over 8af5ff0, not re-run after the last merges: story, eagle-eye, dragon-tree,
+  lisuna-cinema-play, lisuna-days pass. **Not passing:** `sisters-story` (needs `CHROMIUM_PATH=/opt/pw-browsers/chromium` here) stops at `choose('listen')`, the button stays hidden; plain main at 2517e05 stops at the same place.
+  `tests/the-moment.cjs` waited for a clock that only moves on drawn frames; it now draws them.
+- **Not done:** the hint boxes at the top left and the pause menus keep their frames. The birthday table was not looked at in a picture. No phone or real graphics card tried (phone sizes were, in the test browser).
+
+## Clear of the roots, 24 Dec: BUILT
+
+- **Found in the pictures** of Mateo's opening (`qa/story/2-what-we-came-for.png`): the whole shot was bark. Fray Tomás stood inside a dragon tree at the landing. People are placed and walk by the trunk the plant record
+  keeps (`_rad`, .44 m); since 23 Dec a grown dragon tree is drawn with a foot of over a metre and roots beyond it.
+- **Built:** `055zzzzzv-clear-of-the-roots.js` (CLEAR16, `HH.clear16`): anyone idle inside a drawn foot steps out to open ground. Nobody in a scene, task, bed or fight is moved. No collision changed, so the player can still walk
+  into the outer roots.
+- **Tests:** `tests/clear-of-the-roots.cjs` ALL PASS on the build that shipped. Pictures looked at: `qa/clear-of-the-roots/`: he can be seen, with the trunk beside him.
+
 ## The moment she fails, 24 Dec: BUILT
 
 - Jessie, 24 Dec: "When she fails a mission, I want it to be like a kind of like a close up of her face and the reaction ... different each time. Depending on how she gets caught", then "It should be a
@@ -16,7 +44,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   (4) A body laid flat on a slope ends with its face in the sand: she lies along the slope, facing down it.
 - **Tests (only what was seen to finish):** `tests/the-moment.cjs` ALL PASS (279 s; `ONLY=texts` runs the word check alone in a second). Pictures looked at: `qa/the-moment/sheet.jpg`, `qa/landing-crawl/6-caught.png`. On the build over ff2f010, passed: `landing-crawl`, `whistle`, `water-party`, `lisuna-days`, `lisuna-cinema-play`, `ralena-memory`, `story`, `story-start`, `eagle-eye`, `dragon-tree`. On the build over a6f10bf, passed: `smooth-frame`, alone on the machine; the others were not run again there (that merge only brought hair and people models). **Not passing:** `two-steps-out`. All four parts in one run: `again` and `tavi` pass, `night` and `left` time out. Alone, `night` passes; `left` times out at line 145 (Soren, "left them on the rocks") and plain main (ff2f010) times out at the same line, so it was there before. No phone or real graphics card tried.
 - **Not done:** Mateo's failure pages (`052`, "Mission failed · The landing") do not have it.
-- Free module name: `055zzzzzu-`.
+- Free module name: `055zzzzzw-`.
 
 ## Plants stand on the ground, 24 Dec: BUILT
 
@@ -63,7 +91,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   1. *Sea caves:* nearly black at midday (`scExpo112` in 054k opens to 2.3; about 3.4 and more bounce light was the plan), a flat slab over the mouth of cave 0,
      jagged dark edges where the cave meets the island, layers too even, a stretched pebble slab near mouth 2, floating stones in the river cave.
   2. *The way into the time caves:* today a white flash (`tcTick112`, 054i). Plan: the cave's own fog (`TC112.rk`, `tcFogU112`) closes until nothing is seen, the
-     other time is built inside it, and it opens again; the same in reverse, with sound. Free module name: `055zzzzzu-`.
+     other time is built inside it, and it opens again; the same in reverse, with sound. Free module name: `055zzzzzw-`.
   3. *Cuts Jessie approved on 23 Dec (docs/THE-CALLING.md), still in the game:* the random draw in `tcStart112`, the car chase and punch (054m), the coins, goods and
      standing paid for people given to the cave (`ofGift112`, 054n). In their place: people given to it come home weeks later, hungry, to your door.
   4. *Terrain:* black sand looks reddish and patterned at low sun; glare at golden hour; a hard dashed shadow line; orange crates on the landing beach and a plain

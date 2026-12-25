@@ -146,3 +146,6 @@ foot goes", pictures in qa/rooted-plants).
 24 December update: the moment she fails, a close-up of Lisuna in slow motion before every "Mission failed" page (Jessie: "a
 close up of her face and the reaction ... different each time"). The Reference Art brief, the Gameplay and Controller brief and
 the Development Notes open with it (tools/briefs/update-2026-12-24g.json; docs/THE-MOMENT.md, pictures in qa/the-moment).
+
+Only words on the picture • 24 December 2026
+The Reference Art, Gameplay and Controller, and Development Notes briefs open with it: no bar or box in a scene, options in the bottom right corner, “Mission failed” in the middle of the screen. Pages built from tools/briefs/update-2026-12-24h.json.

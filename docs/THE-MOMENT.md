@@ -9,7 +9,7 @@ Every "Mission failed" page of Lisuna's act opens on her face before any words a
 
 1. The world drops to about a third of its speed within half a second. Black bars close in, the edges go soft, the island's sound falls away.
 2. What has happened crosses her face. Her heart and her breath are all you hear, with one of her own cries under them, slowed a little.
-3. After about four seconds the words and the choices rise. **A**, Enter or a tap brings them at once; the next press chooses. A press that lands just as they rise does not count as a choice, so nobody retries by accident. If you fail the same thing again, they come sooner each time.
+3. After about four seconds the words and the choices rise: "Mission failed" in the middle of the screen, the options in the bottom right corner, plain text with no bar or box (`055zzzzzu`, WORDS16). **A**, Enter or a tap brings them at once; the next press chooses. A press that lands just as they rise does not count as a choice, so nobody retries by accident. If you fail the same thing again, they come sooner each time.
 4. Choosing puts sound and speed back at once.
 
 ## Five kinds, told apart by the page's own words

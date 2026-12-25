@@ -73,6 +73,7 @@ const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURICo
     await ev('window.__live=true');await page.waitForTimeout(1500);const m0=await look();await page.waitForTimeout(1200);const m1=await look();await ev('window.__live=false');
     { const q=m1.card?m1.rate:(m1.t-m0.t)/Math.max(.001,m1.real-m0.real);console.log('    her clock against the player’s',q.toFixed(2),JSON.stringify(m1));ok(q>.24&&q<.52,'slow motion: her second lasts about '+(1/q).toFixed(1)+' of ours') }
     await shot('1-called-and-moved');
+    for(let i=0;i<12&&!await J('MOMENT16.live.real>.8');i++)await paint(1);   /* her clock runs on drawn frames only: on a slow machine the stretch above can hold too few */
     await until('MOMENT16.live.real>.8',20000);await pad.press(page,pad.A,95);await page.waitForTimeout(400);ok(await J('!!MOMENT16.live&&MOMENT16.live.card')&&await J('HH.landingCrawl16.trace().phase')==='caught','A brings the words and does not choose');
     await page.waitForTimeout(900);await shot('2-the-words');ok(await J('getComputedStyle(document.querySelector("#lisunaNight article")).opacity>.9'),'the words are there, with her behind them');
     await pad.press(page,pad.A,95);await until('HH.landingCrawl16.trace().phase==="crawl"',60000);
