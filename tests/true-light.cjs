@@ -1,6 +1,7 @@
 /* TRUE LIGHT (055zzzzzy, docs/LIGHT.md): the light of the whole game, played on the virtual controller.
      PART=shade  far shadows and open sky against a straight count over the island's own heights; far trees stay solid; the cost
      PART=fire   night: a fire behind you lights the grass ahead, and your own shadow lies in that light
+     PART=sun    looking into a low sun the lens closes; the stick walks her through the light
      PART=fog    night: the fire falls off, the glow round it in fog; night is not blue
      PART=eye    the lens opens in the shade and closes in the sun and toward it, without a jump, while you walk on the left stick
      PART=look   pictures: dawn, noon, evening and night on land, and the sea
@@ -76,6 +77,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     await stand(sh[0], sh[1], 0, -.1); await G('window.__ex16=[];1'); await frames(4); for (let k = 0; k < 30; k++) { const a = await G('TLIGHT16.M.ex'); await frames(3); if (Math.abs((await G('TLIGHT16.M.ex')) - a) < .002) break; }
     const shade = await G('TLIGHT16.M.ex'), jump = await G('(()=>{let m=0;for(let i=1;i<__ex16.length;i++)m=Math.max(m,Math.abs(__ex16[i]-__ex16[i-1]));return m})()');
     ok(shade > sun + .06, 'the lens opens under the trees: ' + sun.toFixed(2) + ' in the sun, ' + shade.toFixed(2) + ' in the shade'); ok(jump < .05, 'and never jumps: ' + jump.toFixed(3) + ' at most from one frame to the next'); await shot('5-under-the-trees');
+  }
+  if (PART === 'sun') {
     // toward a low sun it closes
     await G('window.__tod=.055;1'); const T = await G('L116.st.sunT'); await stand(flat[0], flat[1], Math.atan2(T[0], T[2]), .08); await frames(12); for (let k = 0; k < 12; k++) await frames(2); const away = await G('TLIGHT16.M.ex');
     await stand(flat[0], flat[1], Math.atan2(-T[0], -T[2]), .08); for (let k = 0; k < 14; k++) await frames(2); const into = await G('TLIGHT16.M.ex'); await shot('6-into-the-sun'); ok(into < away - .05, 'looking into the low sun it closes: ' + away.toFixed(2) + ' with the sun behind, ' + into.toFixed(2) + ' into it');
