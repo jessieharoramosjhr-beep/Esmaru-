@@ -28,7 +28,7 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 17170 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 142086 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 143681 |
 | [docs/HANDS.md](../../HANDS.md) | 5195 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |

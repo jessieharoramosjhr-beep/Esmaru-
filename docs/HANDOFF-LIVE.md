@@ -4,6 +4,16 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Where things stand, 25 Dec (Jessie: finished work to `main`, unfinished work to this side branch)
+
+| Commit | What | Where |
+|---|---|---|
+| `881a678` | Gil: body, hair, sewn clothes, the caught shot | `main`, finished |
+| `50f1fee` | The birthday supper on the ground | this branch only; five checks open, listed below |
+| `6157b3c` and what follows | True light, the lighting for the whole game | this branch only; one test fails, most still to run |
+
+Finish the supper first: `main` can be fast-forwarded to it without the lighting (put any fix on top of `50f1fee`, then replay the lighting on that). The lighting comes after it.
+
 ## True light: the lighting system for the whole game, 25 Dec: UNFINISHED, NOT ON MAIN (written; most of its tests still to run)
 
 - Jessie, 25 Dec: "Level up the lighting system in the game in general so we can get that hyper/photo realism"; "Make sure the lighting hits all the objects extremly well to capture the realism, the rocks, plants, homes, skin, etc";
@@ -14,8 +24,11 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - **To try values live:** `TLIGHT16.M` (`ex` the eye, `haze`, `dim`, `glow`, `roof`, `ms` its own cost). `TLIGHT16.M.on=false` turns it off.
 - **State:** all of it is written and was looked at bit by bit on a live browser (noon, evening, night, a fire, a figure by the sea). The regressions have **not** been run with it, so take nothing for finished.
 - **Seen so far:** `PART=shade node tests/true-light.cjs` all pass (far shade agrees with a straight count at 97.3% and 97.9% of 1500 places; no page errors). First pictures: `qa/true-light/0-first-look.jpg` (noon, out of a cave, a low sun, the supper).
+- **Fails:** `PART=fire`, one line of six: "her own shadow lies ahead of her" (31 in the shadow, 29.6 and 29.7 beside it, 30.2 with fire shadows off). The four numbers are the same, so the test's fire (2 m behind her, 0.8 m up) hardly lights the ground
+  at all; `2-the-fire.jpg` shows the same, a faint pool. Start there: either flames give far too little to the ground (031, the `l116PL` sum, and `TLIGHT16.M.ex`) or the test hangs its light wrong. The rest of the part passes (glow in fog, grey nights, no errors).
+  Also seen there: the glow round a fire in fog is a ball with a hard edge (`3-the-fire-in-fog.jpg`); it should fade out.
 - **Still to do before it goes to main, in this order:**
-  1. `node tests/true-light.cjs` with `PART=fire`, `eye` and `look`, one at a time; pictures land in `qa/true-light`. Look at every one, by day, at dusk, at night, in fog and at the sea.
+  1. Mend the fire above. Then `node tests/true-light.cjs` with `PART=fire`, `eye` and `look`, one at a time (each needs up to nine minutes on a machine without a graphics card); pictures land in `qa/true-light`. Look at every one, by day, at dusk, at night, in fog and at the sea.
   2. The regressions, two browsers at most at once: `story`, `eagle-eye`, `dragon-tree`, `people-look`, `keilan-look`, `only-words`, `supper-ground` (PART=light), `gil`, `the-moment`; `smooth-frame` alone.
   3. If something looks wrong, set `TLIGHT16.M.on=false` in the console first: that says whether this light is the cause.
   4. Look hard at: black sand at noon (it must stay black), white petals (they must not glow), dusk on brown skin, the shore, fog at night by a fire, mist at dawn.
@@ -36,10 +49,11 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - **Tests on the virtual Xbox controller, seen by 25 Dec:** `supper-ground.cjs` parts sit, rise, rise2, light, hands2, eat, gone and phone all pass; part ends passes every line. `only-words-supper`, `supper-controller`,
   `supper-skip3`, `keilan-look`, `eagle-eye`, `dragon-tree` pass; `lisuna-cinema-play` parts birthday and memory finish clean; `avela` finishes clean.
 - **Still to do before it goes to main:**
-  1. `PART=dish node tests/supper-ground.cjs` alone on the machine: it passed up to "she eats one in front of Ivo", then ran into its own time limit while other tests ran beside it (`LIMIT=580` gives it longer).
+  1. `LIMIT=580 PART=dish node tests/supper-ground.cjs` with nothing beside it. Twice now it passed five lines, up to "she eats one in front of Ivo", and then ran into its time limit, both times with another test beside it. If it stops there alone as well,
+     it is a fault and not a slow machine: look at what the test waits for next (the ends laid on her dish, the right stick finding the dish, Y).
   2. `node tests/story.cjs` alone, then `node tests/smooth-frame.cjs` alone: neither has been seen to pass with the supper in (story ran out of time beside other tests).
-  3. `node tests/the-moment.cjs`: the caught close-up was repaired with Gil after the supper's last run.
-  4. Look at pictures nobody has looked at yet: `qa/supper-ground/phone-upright.jpg`, `phone-lying.jpg`, and Lisuna's own rise into the run.
+  3. `node tests/the-moment.cjs` with the supper in: it passes on `main` with Gil.
+  4. On a phone Asha's rush skirt stands up round her like a stiff dome (`qa/supper-ground/phone-lying.jpg`): it should lie over her knees. Lisuna's own rise into the run has not been looked at.
   5. Then fast-forward `main` to the supper's commit (it stands before the lighting's commit on this branch).
 - **Known:** in a slow browser the supper's clock runs ahead of the spoken lines; the hands hang on the lines, so the order holds. No real phone or graphics card tried. Asha tying the cord on Lisuna's wrist ("Give me your wrist") is still only words.
 

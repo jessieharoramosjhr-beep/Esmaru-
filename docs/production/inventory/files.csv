@@ -35,7 +35,7 @@ docs/ENCOUNTER-MOTION.md,docs,4050,c22808474c83910916f1566cce4978c51ed356cc
 docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-BODY.md,docs,7370,bef9ea0098f7c1029e0392c371d920979bcdd12c
 docs/FIRST-ENCOUNTER.md,docs,17170,60e1f143a3900ba18987d8589819c5d8cee9f758
-docs/HANDOFF-LIVE.md,docs,142086,a4f23ab4dc5f78326522d0b5fd7e190507b5791c
+docs/HANDOFF-LIVE.md,docs,143681,36dea9210ee70d01a6a3df017a70489f171d4460
 docs/HANDS.md,docs,5195,d0656e938b17299786b574b90762f4bfdda868c7
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
@@ -1590,6 +1590,10 @@ qa/torch/2-torch-lit.png,qa,1210038,a0bdca62ca9ae9f42bf89284c46ccee1d44df639
 qa/torch/3-torch-raised.png,qa,1206797,c996f5cb431729cf72dd971a65cb6c3be993247f
 qa/torch/4-torch-arson.png,qa,1348591,81bae089edbfb7cfdecb7bfa6a747fbec6641d6c
 qa/true-light/0-first-look.jpg,qa,337492,7311cb0107c5a464d779e3cca2415d4f1dc099c9
+qa/true-light/1-her-own-shadow.jpg,qa,51671,1aa8a1969407e7c9ff46553889d3faa229ea05cb
+qa/true-light/2-the-fire.jpg,qa,62599,819a0e6b0cdb0f466c4357a36cee735784ef4d56
+qa/true-light/3-the-fire-in-fog.jpg,qa,80456,b377edf9f326f96dbbb306ce0585e36962b331e3
+qa/true-light/4-night.jpg,qa,75708,0fd2be567f10e156fdf82878570b16dc79dac2ac
 qa/two-steps-out/01-the-bar.png,qa,164410,db42acf879f37025de071279a3064c3cc259811d
 qa/two-steps-out/02-the-shore.png,qa,340812,23b3ad529868fbfc2ebe1dfbc4852ca72deb0b7f
 qa/two-steps-out/03-her-foot.png,qa,378425,94cce23a835e05891ce4963b4b6d538937e4e196
