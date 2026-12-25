@@ -175,6 +175,23 @@ HH.stride16 = (() => {
      about two thirds of the way along (12 cm ahead on a 1.75 m body). The two leads' own meshes already have it there. */
   const BALL = .119;
   function rigOrigins(D) { const O = O0(D); if (O && D && !D.lisunaMesh && !D.alvaroMesh && O[23]) { const K = D.H / 1.75; O[23][1] = O[25][1] = .023 * K; O[23][2] = O[25][2] = -BALL * K; } return O; }
+  /* People with a model of their own (PEOPLE16, 055zzz7b) carry the joints their mesh was bound to in the model's file, from before
+     the ball: bones that bend at one place and a skin that bends at another drew their toes 5 cm under the floor. Some were also
+     bound to a body whose ankles sat 11 to 14 mm lower than the ones they are drawn on, and floated by as much. So the feet's joints
+     in the file (ankles and toes) go where the living rig has them, once per model, before anything is cut to them: the sandals of
+     055zzz7d read the same list. A model exported with these joints is left as it is. */
+  let taken = null, takenBy = null, posed = null;   /* the model about to be drawn, whose it is, and the body it is drawn on */
+  function feetJoints(e, D) {
+    const J = e.J, O = rigOrigins(D), g = typeof GARB16 !== 'undefined' ? GARB16.sets.get('model:' + e.name) : null; e.O16 = e.O; e.leg16 = D.legLen; e.H16 = D.H;
+    for (let i = 22; i < 26; i++) for (let c = 1; c < 3; c++) { const v = O[i][c]; e.O[i * 3 + c] = v; if (J && J.origins[i]) J.origins[i][c] = v; if (g && g.O) g.O[i * 3 + c] = v; }
+  }
+  if (typeof PEOPLE16 !== 'undefined' && PEOPLE16.take) {
+    const old = PEOPLE16.take; PEOPLE16.take = function (dn) { const e = old.apply(this, arguments); taken = e || null; takenBy = dn; return e; };
+    HH.on('drawHumanMesh:after', function (dn) {
+      const e = taken, D = posed; if (!e || takenBy !== dn || !D || !e.O) return; taken = null;
+      if (e.O16 !== e.O || e.leg16 !== D.legLen || e.H16 !== D.H) try { feetJoints(e, D); } catch (x) { e.O16 = e.O; e.leg16 = D.legLen; e.H16 = D.H; fail(x); }
+    }, { id: 'stride16:feet-of-models', owner: 'claudeA', order: 900004 });
+  }
   let inRig = 0, rigUid = null;
   rig97Origins = function (D) { if (inRig && rigUid != null) { const R = recOf(rigUid, D); return R.O; } return rigOrigins.call(this, D); };
   { const old = rig97PickBone; rig97PickBone = function (b, p, D) { const r = old.apply(this, arguments); if (D && (r === 22 || r === 23 || r === 24 || r === 25)) return p[2] < -BALL * D.H / 1.75 ? (r < 24 ? 23 : 25) : (r < 24 ? 22 : 24); return r; }; }
@@ -547,7 +564,7 @@ HH.stride16 = (() => {
     advance(F, R, base, dn, anim, mvf, t, o); upper(F, dn, o); F.print = !mine(o) && !IN.on && F.near ? 1 : 0; return F;
   }
   { const old = poseBones; poseBones = function (base, D, dn, anim, mvf, t, o) {
-      const keep = CUR.F, kd = CUR.dn; let F = null; try { F = take(base, D, dn, anim, mvf, t, o); } catch (e) { fail(e); F = null; }
+      const keep = CUR.F, kd = CUR.dn; posed = D; let F = null; try { F = take(base, D, dn, anim, mvf, t, o); } catch (e) { fail(e); F = null; }
       CUR.F = F; CUR.dn = dn; CUR.pass = 0;
       try { return F ? old.call(this, base, D, dn, F.ph, F.tread ? mvf : min(1, F.m), t, o) : old.apply(this, arguments); } finally { CUR.F = keep; CUR.dn = kd; }
     }; }
