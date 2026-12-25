@@ -33,7 +33,7 @@ vec2 legHold(vec2 best,vec3 q,float wy,vec3 H,vec3 K,vec3 A,vec2 f,float sc,floa
   t*=smoothstep(.1,.45,c);if(t>0.){float k=inversesqrt(1.+t*t/(h*h));if(t*k>best.x)best=vec2(t,h)*k;}
   /* pulled over the knee, and over the heel behind */
   vec2 g=hold16(h,legOut(q,K,R.y,f),wy-K.y-(R.y+.02*sc)*(1.-c));if(g.x>best.x)best=g;
-  g=hold16(h,legOut(q,A,R.w,f),wy-A.y);if(g.x>best.x)best=g;
+  g=hold16(h,legOut(q,A,R.w+.045*sc*(1.-clamp(legCos(K,A),0.,1.)),f),wy-A.y);if(g.x>best.x)best=g;
   return best;}
 `;
   const BEFORE = A0 + 'float cl16=aB-floor(aB+.02),hang16=0.;if(bn<.5&&cl16>.012&&uLegR.x>0.)hang16=smoothstep(.55,.8,normalize(M1[1].xyz).y);';   /* only while the hips are upright: lying down keeps the old hold */
