@@ -85,7 +85,7 @@ const T=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},+(process.env.LI
       {const q=await words();good(q,'which one');ok(q.out.filter(o=>o.k==='choose').map(o=>o.t).join()==='LT · Left hand,RT · Right hand'&&q.out.filter(o=>o.k==='choose').every(o=>o.x1>.9&&o.y0>.6),'the two hands are named bottom right')}
       await shot('2-which-one')}
       // light: near the flame the mat is much brighter than at its edge, and a bowl's shadow is darker than the mat beside it at the same distance
-      if(PART==='light'){{const L=await light();console.log('    ',JSON.stringify(L));ok(L.near>L.edge*1.8,'the lamp makes a pool of light: '+L.near+' by the flame, '+L.edge+' at the edge');ok(L.shade<L.lit*.8,'the bowl throws a shadow: '+L.shade+' behind it, '+L.lit+' beside')}
+      if(PART==='light'){console.log('     round the lights:',await ev('JSON.stringify([TLIGHT16.row(0),TLIGHT16.row(1),[P.x,P.y,P.z],SUPPERMAT16.sit,L116.np,Array.from(L116.pl.slice(0,12))])'));{const L=await light();console.log('    ',JSON.stringify(L));ok(L.near>L.edge*1.8,'the lamp makes a pool of light: '+L.near+' by the flame, '+L.edge+' at the edge');ok(L.shade<L.lit*.8,'the bowl throws a shadow: '+L.shade+' behind it, '+L.lit+' beside')}
       await from('3b-from-above',[.02,2.3,.9,0,0,-.02]);await from('3c-clothes',[.05,.78,.12,.62,.2,-.62])}
       else{ok(await pressStill(6,B+'.hands.opened[0]===__fix111.ev("'+B+'.hands.opened[0]")'),'LT opens the left hand');
       {const q=await t();ok(q.hands.opened[0]>0&&!(q.hands.opened[1]>0),'only the left one: '+JSON.stringify(q.hands.opened))}

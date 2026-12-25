@@ -67,11 +67,13 @@ const TLIGHT16 = (() => {
   const LOW = /supper|sit|kneel|crouch|squat|weave|grieve/, DOWN = /lie|dead|sleep|fallen/;
   /* within reach of any of the fires that throw shadows. (It was one circle round the middle of them all, no wider than 34 m: with fires burning far apart, nobody beside the nearest one had a shadow) */
   let nP = null, nN = 0; const near = (x, z) => { for (let i = 0; i < nN; i++) { const a = x - nP[i * 4], b = z - nP[i * 4 + 2], r = Math.min(11, nP[i * 4 + 3]); if (a * a + b * b < r * r) return true; } return false; };
+  /* a scene puts some of the living out of sight (C117.hid): no shadow from them. The player is as tall as their eyes are high, whether they stand, crouch, kneel or sit at a meal */
+  const tall = () => Math.hypot(camEx - P.x, camEz - P.z) < .7 && !bmOn ? cl(camEy - P.y + .1, .3, 1.72) : P.crouch ? 1.05 : 1.64;
   function gather(PL, n) { nS = 0; nP = PL; nN = n;
     try { for (const c of C117.cast) { if (!near(c.x, c.z)) continue; const p = String(c.pose || ''), k = c.age < 13 ? .7 : 1; if (DOWN.test(p)) add(c.x, c.z, .5, c.y, c.y + .3, .9); else if (LOW.test(p)) { const up = c.k < 0 ? Math.min(1, -c.k) : 0; add(c.x, c.z, .30 - .08 * up, c.y, c.y + (.86 + .8 * up) * k, 1); } else add(c.x, c.z, .22, c.y, c.y + 1.66 * k, 1); } } catch (_) {}
     /* depth is 1 in every frame that is drawn, scene or not: only an acted shot or a mission's stage has its own cast in place of the living (asking for depth left everybody without a shadow by a fire) */
-    if (!C117.stage && !CM117.on) { for (const e of ents) { if (e.dead || e.hidden || !near(e.x, e.z)) continue; const man = e.type === 'villager' || e.type === 'reeve' || e.type === 'husk' || e.v; add(e.x, e.z, man ? .22 : .3, e.y, e.y + (man ? 1.66 : (e.def && e.def.h) || .5), 1); }
-      if (!P.dead && near(P.x, P.z)) add(P.x, P.z, .2, P.y, P.y + (P.crouch ? 1.05 : 1.64), .92); }
+    if (!C117.stage && !CM117.on) { for (const e of ents) { if (e.dead || e.hidden || !near(e.x, e.z) || C117.hid.indexOf(e) >= 0) continue; const man = e.type === 'villager' || e.type === 'reeve' || e.type === 'husk' || e.v; add(e.x, e.z, man ? .22 : .3, e.y, e.y + (man ? 1.66 : (e.def && e.def.h) || .5), 1); }
+      if (!P.dead && near(P.x, P.z)) add(P.x, P.z, .2, P.y, P.y + tall(), .92); }
     for (const t of treeCanopies) if (!t.felled && near(t.x, t.z)) add(t.x, t.z, .34, t.y, t.y + Math.max(1.4, treeTall(t) || 0), 1);
     for (const p of props) { if (!p.t || !p.t.hc || p.t.hc < .5 || !near(p.cx, p.cz)) continue; if (/fire|torch|lamp|hearth|brazier/.test(p.id || p.t.id || '')) continue; add(p.cx, p.cz, Math.min(p.W, p.D) * .45, p.y, p.y + p.t.hc * .9, .95); } }
   /* one row a fire: FIRE rows 2i and 2i+1 hold the same thing, so reading between them is exact */

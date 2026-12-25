@@ -59,6 +59,7 @@ settlers to build, and for the Keilan if they convert. Code: `source/main/055zzz
 | Open rings of stone outside the wall, with nobody in them | [G] our story: for family who still walk in the caves |
 | The name said aloud whenever a stone is laid | [G] our story |
 | Oswin Reed's place is an open ring | [G] he is one of the Pale in the cast file, so nobody lies there |
+| The burial list by the way in is a folded goatskin leaf on a flat stone, a pebble on it | [G] the villagers' houses keep their leaves the same way; no source was found for a list of the dead |
 | A new grave has raw earth round it for ten days | [G] |
 | A churchyard that settlers build takes their dead, as before | Jessie |
 | Baptism is forced, or most of the village has taken it, or you told Kellan you would use their ground: a wooden cross beside the wall; the newly baptised get the churchyard's stones; old mounds are left alone | Jessie; [G] the three ways |
