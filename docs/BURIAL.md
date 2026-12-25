@@ -72,3 +72,44 @@ By the open rings or the old mounds: ask, and whoever of the Keilan is near tell
 
 **Gaps.** No source found for: how a grave was marked with a name or a count; what was left on top; which way the bodies faced; how long a burial took, or who built the mound. Nothing here is
 presented as known Canarian belief. The Keilan are invented people on an invented island.
+
+## Burying somebody yourself
+
+Jessie, 25 Dec 2026: "Add gameplay so that you have to pick the body up, bury them, find stones on the island to do the burial, and small word ceremony and yea what do you suggest". Built as
+`055zzzzzzb-bury.js` (`HH.bury16`). Before this, carrying a body into Himal ended in one press and a line of text.
+
+**What the sources give us**
+
+- [S, summary] A mound is a box of stones that holds the body, the *cista*, usually inside a heap of the lava field's own rubble. So the stones round the body come first and the heap after
+  ([ULPGC bulletin](https://mdc.ulpgc.es/files/original/efb04ad9efcc022bc82c3a57da3477fb3e3bc693.pdf), found by search; the paper itself was not opened).
+- [S, summary] One mound near Las Nieves, Agaete (1016 to 1169), had a big stone box whose lid was poles laid across, with the stones resting on them
+  ([dating record](https://dataciones.grancanaria.com/settlement/downloadPdf/15); the site could not be opened from here). At Arteara the floor of the box was small flat slabs on rubble ([ULPGC](https://mdc.ulpgc.es/files/original/3c16df1141246710dbc457ab3bf47ff73cbc818f.pdf), by search).
+- [S, summary] The wrapped dead were tied with straps into a bundle, the *fardo funerario* (from a search over papers held at the ULPGC, among them [this one](https://accedacris.ulpgc.es/bitstream/10553/59686/1/TB_20_%282013-14%29_02.pdf); not opened, so which of them says it is not checked).
+- [S] "Requiem aeternam dona eis Domine" is in fifteenth-century manuscripts ([Cantus Database](https://cantusdatabase.org/chant/424891)). A sailor says it as he heard it in church, in the plural.
+- **No source found** for: who built a mound or how many people, how long it took, whether every mourner brought a stone, or a single word that was said. Milk poured for the dead was looked for
+  and not found, so there is none in the game.
+
+**How it plays**
+
+| Step | What you do | From |
+|---|---|---|
+| Lift | Pick the body up and carry it. People you pass who are awake stop and say something | the game's own carrying (011); [G] the reactions |
+| Lay down | Choose a clear place inside the wall. The feet are turned to the sea. A settler goes outside the wall | [G] |
+| Dig | Only for a settler: on your knees, by hand | [S] pit graves; [G] ours |
+| Find stones | The loose stones lying on the island, the same ones you can always pick up. Three at a time, in your arms, walking slowly. Red where there is cinder, some pale | [S] built from the ground's own stone; [G] the numbers |
+| Build | You kneel and set them: ten on edge round the body, then five across it. Six for a settler, to hold the earth | [S] the box; [G] the numbers |
+| Help | By day somebody who knew them comes up the path with stones, and goes back for more. Alone it is five trips, with them about three | [G] |
+| The words | A cut, an hour on: the small stones are filled in and up to three people stand there. Their name and one true thing; a prayer; what you did, if you killed them; or nothing | [G] our story: the name, and Castilian prayer |
+| After | The mound stays where you built it with your last stone on top. You can come back and lay a stone | Himal |
+
+**What it changes.** Everyone who came remembers what you said. The name counts most with family. A Castilian prayer over a Keilan is taken as well meant and out of place. Saying nothing is never wrong.
+Saying you did it costs you their trust, and they remember that too.
+
+**When it goes wrong.** Leave a grave half built and it stays that way: animals can still get at a body with less than two thirds of its stones. The next day the Keilan finish it, and remember who left it.
+Someone who died with the sickness still gets up the first night; what is left is an open ring. A Keilan who comes to help tells you to wait. The dead can't catch it (Jessie, 25 Dec).
+
+**What stays as it was.** The gravedigger and the families still bury their own, so this is for the people you choose to bury. A churchyard the settlers build keeps its single press. In Lisuna's own days, before
+anyone landed, the old way stays too.
+
+**Simplified on purpose.** The dead are laid down in the clothes they died in, not wrapped. Stones this size weigh 15 to 25 kg, so three is a strong person's load. Fifteen stand for the hundred or so in a finished mound;
+the cut covers the rest.

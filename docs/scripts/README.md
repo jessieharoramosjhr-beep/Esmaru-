@@ -27,6 +27,12 @@ The new ones are made by `tools/scripts/voice_script.py` from `tools/scripts/mis
 | [Where Have You Been](lisuna/day-03/where-have-you-been/) | plays straight after The First Encounter | 44 to record, 5 optional |
 | [The Hungry Men](lisuna/open/the-hungry-men/) | Optional, any open day. **Not built**: the script came first | 53 to record, 9 optional |
 
+## Any day, as Lisuna or Mateo
+
+| Script | When | Voices |
+|---|---|---|
+| [Feet to the Sea](open/feet-to-the-sea/) | Whenever you bury somebody at Himal. **A draft to discuss** (Jessie, 25 Dec) | 51 to record |
+
 ## Castilian, sounded out
 
 Jessie, 23 December: "For the Castilian lines, can you also sound them out phonetically?" The sheets with Castilian in them
