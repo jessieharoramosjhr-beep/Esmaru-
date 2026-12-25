@@ -27,6 +27,7 @@ What the rule is not: it is not "nobody loved them". Lisuna loved Aulinai and wa
 | The twins | Taken at twelve, before Lisuna was born. If they came home they would still be twelve, and their little sister is eighteen. She only wonders. Their fate is Jessie's to decide. | [S, Jessie, 23 Dec] |
 | Mateo | The friar prays for Don Álvaro, the wrong man. Gil knows Mateo's real name. If Mateo kills him, nobody is left to call him home. | [S, Jessie, 23 Dec] |
 | People given to the cave | They come back weeks later, hungry, to your door. The coins go. | [S, Jessie, 23 Dec] |
+| Castilian men and Pale women | The men are drawn to Pale women because they look like the island's women but white, so most children of the Pale have a Castilian father. What they find beautiful is what dying did to her. Full note: [PALE-CHILDREN.md](PALE-CHILDREN.md) | [S, Jessie, 25 Dec] |
 | The scientists | Raiders from a later century who gave people numbers instead of names, which is why the people they took came back wrong. They stay a shadow: no lab, and nobody explains. | [S, Jessie, 23 Dec] |
 
 **Cut** [S, Jessie, 23 Dec]: the random visions, the car chase and the punch, and the coins paid for people.

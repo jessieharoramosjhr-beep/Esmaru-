@@ -28,7 +28,7 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 17170 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 131314 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 131886 |
 | [docs/HANDS.md](../../HANDS.md) | 5195 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
@@ -54,6 +54,7 @@
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |
 | [docs/PALE-BITE.md](../../PALE-BITE.md) | 16585 |
+| [docs/PALE-CHILDREN.md](../../PALE-CHILDREN.md) | 3969 |
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 7788 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 9680 |
@@ -65,7 +66,7 @@
 | [docs/STORY-REPLAY.md](../../STORY-REPLAY.md) | 8279 |
 | [docs/SUPPER-VOICES.md](../../SUPPER-VOICES.md) | 4747 |
 | [docs/TEST-CRASH.md](../../TEST-CRASH.md) | 3434 |
-| [docs/THE-CALLING.md](../../THE-CALLING.md) | 7395 |
+| [docs/THE-CALLING.md](../../THE-CALLING.md) | 7690 |
 | [docs/THE-MOMENT.md](../../THE-MOMENT.md) | 8633 |
 | [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 19276 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5730 |

@@ -9,9 +9,9 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | Folder | Files | Blob bytes |
 |---|---:|---:|
 | [.github](.github.md) | 1 | 2279 |
-| [docs](docs.md) | 74 | 1047056 |
+| [docs](docs.md) | 75 | 1051892 |
 | [docs/animals](docs--animals.md) | 1 | 29108 |
-| [docs/briefs](docs--briefs.md) | 11 | 76501812 |
+| [docs/briefs](docs--briefs.md) | 11 | 76502628 |
 | [docs/concepts](docs--concepts.md) | 14 | 61070899 |
 | [docs/island](docs--island.md) | 22 | 19240188 |
 | [docs/plans](docs--plans.md) | 12 | 212201 |
@@ -46,7 +46,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools](tools.md) | 4 | 72562 |
 | [tools/alvaro](tools--alvaro.md) | 4 | 32805 |
 | [tools/astc](tools--astc.md) | 1 | 4012 |
-| [tools/briefs](tools--briefs.md) | 51 | 256736 |
+| [tools/briefs](tools--briefs.md) | 52 | 258731 |
 | [tools/cheto](tools--cheto.md) | 1 | 10198 |
 | [tools/cloth](tools--cloth.md) | 1 | 16081 |
 | [tools/craft](tools--craft.md) | 1 | 11267 |
@@ -63,4 +63,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/people](tools--people.md) | 20 | 115111 |
 | [tools/scripts](tools--scripts.md) | 18 | 282044 |
 | [validation](validation.md) | 29 | 1534904 |
-| **Total** | **2649** | **1251121486** |
+| **Total** | **2651** | **1251129133** |

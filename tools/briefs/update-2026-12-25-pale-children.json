@@ -1,0 +1,35 @@
+{
+ "label": "E S M A R U   /   25 DECEMBER 2026   •   CHILDREN OF THE PALE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Castilian men and the children of the Pale",
+   "sections": [
+    [
+     "What Jessie asked",
+     "25 December 2026: the Castilian men are more likely to have Pale children, because they are obsessed with Pale women, who look like the island's women but white."
+    ],
+    [
+     "What it means",
+     "Only the Pale are white, and turning Pale means she died. Her own people look at her and see someone they lost. He sees a beauty. He has it backwards, and it is an insult to the living women of Olvunsa standing beside him. The game never agrees with him: the obsession belongs to the men who have it, and not every Castilian is one of them."
+    ],
+    [
+     "Lines that are not crossed",
+     "Grown women only: the Pale do not age, so a girl who died young is still a girl. Never shown, only heard about and lived with afterwards. A Pale woman is still a person: one who has eaten and can speak may choose him, refuse him or use him. One who is starving, silent or caged cannot, and the story says so."
+    ],
+    [
+     "In play, not built yet",
+     "Most children left at a door or raised at the Quiet Hearth have a Castilian father. The men who want it most are the ones who sicken and turn. A Pale woman who catches a man's eye finds a Castilian easier to lead to the hollow. Full note and open proposals: docs/PALE-CHILDREN.md."
+    ]
+   ],
+   "fixes": [
+    [
+     "a child now needs a man and a woman (found in play: two women could conceive).",
+     "a child now needs a man and a woman (found in play: two women could conceive). Most of the fathers are Castilian (Jessie, 25 December 2026; docs/PALE-CHILDREN.md).",
+     "part"
+    ]
+   ]
+  }
+ }
+}
