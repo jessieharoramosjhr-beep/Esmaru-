@@ -4,6 +4,16 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## "You cut it.", and the braid on Aulinai's arm, 25 Dec: BUILT
+
+- Jessie, 25 Dec: "I like the you cut it line add it to the script, and yes to her wearing the braid". Before that: Lisuna's hair "was at her feet and she cut it when aluinai went missing". The whole idea of hair as loss, what is
+  decided and what is only planned: `docs/HAIR-AND-LOSS.md`. **Read it before touching anyone's hair length.**
+- **Built:** the ravine (`055zzz6`, `cutIt()`): one more page, "Hold still.", then Aulinai says "You cut it." The first strand (`055zzzc`, `braid()`): "Turn her other hand over." The third morning mentions it without naming it, and only if she saw it. `story.strandBraid` is new and optional.
+  Her arm (`055zzz7d`, `cuffs()`, `w.wrist`, right arm): a real three-strand plait, five turns, with loose hairs; `ribbon` takes `thin` (thinner towards its end).
+- **Voice script:** `aulinai_ravine_cut_01`, "Si kesilka." (checked right), in `docs/scripts/lisuna/day-01/follow-aulinai/`. Not recorded. When it is: a row in the takes of `055zzzzy-supper-voices.js`, and the count of 59 in its tests goes up.
+- **Tests:** `tests/lisuna-days.cjs`, `tests/aulinai-lead.cjs` (plays to the line on the pad), `PART=strand` of `tests/lisuna-cinema-play.cjs`.
+- **Not built:** the close-up of Lisuna's hair on "You cut it." (Jessie, 25 Dec: "a cinematic close up shot of lisuna hair as she says, you cut it", "Or just write a note"; written as shot C04b and in `docs/HAIR-AND-LOSS.md`). Lisuna's hair length, the question whether she will cut it, the others cutting theirs. Being designed by the crew agent (branch `claude/quirky-shannon-679xsr`).
+
 ## Gil's model, hair and sewn clothes, 25 Dec: BUILT
 
 - Jessie, 25 Dec: "Can you finish just his model that way that part of the mission doesn't look weird?"; "Work on his model and work on his clothing ... to the same caliber that the [Keilan] people are"; "Make Gil skinny

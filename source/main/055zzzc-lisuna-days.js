@@ -825,9 +825,14 @@ HH.lisunaDays=(()=>{
         story.strandKnock=true;knock({x:bx,y:by,z:bz});
         scene('The first strand','Lisuna','Two taps on the stone, the way we always did. I wait for the answer.\n\nA wave smooths the boot prints away. Nothing answers. Nothing is going to.','grief',[cape,sit]);
       }];
-      scene('The first strand','Lisuna','Boot prints. More than I can count, all round her, and the drag of the boat.\n\nTwo knots of my cord are still on her wrist. One has almost worked loose. She came down to the sand because I was on it.','grief',[
-        ...(story.knocked||story.foldKnock?[tap]:[]),cape,sit
-      ]);
+      scene('The first strand','Lisuna','Boot prints. More than I can count, all round her, and the drag of the boat.\n\nTwo knots of my cord are still on her wrist. One has almost worked loose. She came down to the sand because I was on it.','grief',[['Turn her other hand over.',braid]]);
+      // Her own braid, from her feet to her back, left at Aulinai's door when she went missing. Jessie, 25 Dec 2026: "yes to her wearing the braid".
+      function braid(){
+        story.strandBraid=true;
+        scene('The first strand','Lisuna',(story.lost?'There’s something wound round her arm, five times over.':'In the ravine I took it for rope.')+' It’s hair.\n\nIt’s mine. I left it at her door the day I cut it. She’s tied the end off with a good knot.','grief',[
+          ...(story.knocked||story.foldKnock?[tap]:[]),cape,sit
+        ]);
+      }
     }
     function strandAfter(id){
       scene('The first strand','Lisuna',story.strand==='cape'?'I can’t carry her. I can’t even say who did this, not in any language Mother taught me.\n\nThe cape is the one she always said made me look like a goat.':'The water comes up to her heels and goes back. I stay until it stops coming.\n\nI tell her about the boat. I tell her I didn’t follow it.','grief',[
@@ -1220,7 +1225,7 @@ HH.lisunaDays=(()=>{
         story.asha==='asha'?'“Lina has Asha’s arm in the sameli smoke. Asha won’t say who did it. Lina says she looks at you when she doesn’t say it.”':
         '“Hold out your arm.”\n\nI don’t.\n\n“Don’t lie to the keeper of names, Lisuna. I can smell the cloth.”';
       const feet=story.track?(story.strand?'\n\nI tell her how we used to walk in one set of footprints. “I know,” she says. “You came home with four dirty feet.”':'\n\n“I used to know you’d both been out,” she says. “One set of prints. Four dirty feet.”'):'';
-      const lost=story.strand?'\n\nI tell her about the two knots on Aulinai’s wrist. She closes her eyes. “Then she isn’t missing. I will move her name.”':'\n\nShe doesn’t ask about Aulinai. She sets the bread out anyway. Two pieces.';
+      const lost=story.strand?'\n\nI tell her about the two knots on Aulinai’s wrist'+(story.strandBraid?', and what was on the other one':'')+'. She closes her eyes. “Then she isn’t missing. I will move her name.”':'\n\nShe doesn’t ask about Aulinai. She sets the bread out anyway. Two pieces.';
       const told=story.asha==='safe'?HH.lisunaTalk?.coda('ending',story)||'':'';
       // Lisuna keeps the women's names to herself. No information travels
       // to Ralena or Álvaro from a route the player did not witness.

@@ -1,6 +1,6 @@
 # The Third Morning
 
-[Word script](Esmaru_The_Third_Morning_Playable_Scene_and_Voice_Lines.docx) · [Dialogue and voice sheet](dialogue.md) · [ElevenLabs lines](elevenlabs.md)
+[Word script](Esmaru_The_Third_Morning_Playable_Scene_and_Voice_Lines.docx) · [ElevenLabs lines, laid out for a phone](Esmaru_The_Third_Morning_ElevenLabs_for_iPhone.docx) · [Dialogue and voice sheet](dialogue.md) · [ElevenLabs lines](elevenlabs.md)
 
 **Built and playable. No voices yet.** In Settings → Story it is “Go home to Mother”.
 
