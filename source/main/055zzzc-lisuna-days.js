@@ -743,7 +743,7 @@ HH.lisunaDays=(()=>{
         if(r==='oren')return HH.roundUp16.talk(ctx,open.goats,stage,view,()=>{open.save();free(id,true)});
         if(r==='herded')return HH.roundUp16.finish(ctx,open.goats,stage,view,()=>{open.save();free(id,true)});
         if(r==='closet:asha')return HH.closet16.braids(ctx,stage,view,()=>{open.save();free(id,true)});
-        if(r==='closet'||r==='closet:lesson')return HH.closet16.play(ctx,stage,view,r==='closet:lesson',()=>{open.save();free(id,true)});   // 055zzzzzzg
+        if(r==='closet'||r==='closet:lesson'||r==='closet:knows')return HH.closet16.play(ctx,stage,view,r==='closet:knows'?'knows':r==='closet:lesson',()=>{open.save();free(id,true)});   // 055zzzzzzg
         if(r==='mill')return HH.mothersStone16.play(ctx,HH.birthday16.clearing(L.start),stage,view,()=>{open.save();free(id,true)});
         if(r==='seen'){
           const again=skip=>{

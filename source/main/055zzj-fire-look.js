@@ -112,6 +112,7 @@ const FL16 = (() => {
         x = s.x + Math.cos(a) * r + Math.cos(yw) * sd; z = s.z + Math.sin(a) * r - Math.sin(yw) * sd; y = s.y + .95 + (Math.pow(R(), .8) * 1.45 - .85) * cov; } }
     else if (s.bx || s.bz) { const u = (R() - .5) * s.D; x = s.x - s.bz * u + s.bx * .1; z = s.z + s.bx * u + s.bz * .1; y = s.y + R() * .5; }
     else { const a = R() * 6.2832, r = Math.sqrt(R()) * s.D * (s.torch ? .3 : s.big ? .45 : .38); x = s.x + Math.cos(a) * r; z = s.z + Math.sin(a) * r; }
+    /* somebody running: born all along the way they came since the last step, not all where they are now (at a slow frame rate nothing trailed) */ if (s.body && Math.abs(s.dx) + Math.abs(s.dz) < 2.5) { const u = R(); x -= (s.dx || 0) * u; z -= (s.dz || 0) * u; }
     const life = s.body ? .28 + R() * .3 : (.38 + R() * .32) * Math.sqrt(s.Lr / .6) * (s.big ? 1.15 : 1), v0 = (s.body ? .9 : s.Lr / life) * (.45 + R() * .25);
     TP[o] = x; TP[o + 1] = y; TP[o + 2] = z; TP[o + 3] = 0; TP[o + 4] = v0; TP[o + 5] = 0; TP[o + 6] = 0; TP[o + 7] = life;
     TP[o + 8] = s.body ? .12 + R() * .12 : s.D * (s.torch ? .75 : s.big ? .3 + R() * .3 : .2 + R() * .2); TP[o + 9] = s.body ? .3 + R() * .4 : s.Lr * (.38 + R() * .34);
@@ -182,7 +183,7 @@ const FL16 = (() => {
       if (!s.torch && !s.body && !(s.bx || s.bz) && s.y < 400 && !HH.rooms16?.bed?.(s.id)) push(s.x, s.y + .02, s.z, s.D * (s.big ? .5 : .62), 0, 1, 0, 0, 1, Math.min(1, s.g + .3), (s.x * 7.1 + s.z * 3.3) % 50, 4); }
     for (let i = 0; i < O.nt; i++) { const t = i * TS, vx = TP[t + 3] * .6, vy = TP[t + 4], vz = TP[t + 5] * .6, l = Math.hypot(vx, vy, vz) || 1, k = TP[t + 6] / TP[t + 7];
       push(TP[t], TP[t + 1], TP[t + 2], TP[t + 13], vx / l, vy / l, vz / l, TP[t + 14], TP[t + 15], Math.min(1, k * 8) * (1 - Math.pow(k, 3)), TP[t + 11], 0); }
-    for (let i = 0; i < O.nsp; i++) { const p = i * SPS, nx = SP[p] - camEx, ny = SP[p + 1] - camEy, nz = SP[p + 2] - camEz; d2 = nx * nx + ny * ny + nz * nz; if (d2 < .9) continue; /* one right at the lens is a bright bar across the picture */ const v = Math.hypot(SP[p + 3], SP[p + 4], SP[p + 5]) || 1; const sw = Math.max(.0017 + SP[p + 11] * .0018, Math.sqrt(d2) * .0009); push(SP[p], SP[p + 1], SP[p + 2], sw, SP[p + 3] / v, SP[p + 4] / v, SP[p + 5] / v, sw + v * .010, /* a glowing crumb a few millimetres across, never under a pixel, drawn out by as much as it flies while a shutter is open (1/50 s). Across a room the centimetre ones read as gold bars */ SP[p + 11], 1, SP[p + 9], 1); }
+    for (let i = 0; i < O.nsp; i++) { const p = i * SPS, nx = SP[p] - camEx, ny = SP[p + 1] - camEy, nz = SP[p + 2] - camEz, d2 = nx * nx + ny * ny + nz * nz; if (d2 < .9) continue; /* one right at the lens is a bright bar across the picture */ const v = Math.hypot(SP[p + 3], SP[p + 4], SP[p + 5]) || 1; const sw = Math.max(.0017 + SP[p + 11] * .0018, Math.sqrt(d2) * .0009); push(SP[p], SP[p + 1], SP[p + 2], sw, SP[p + 3] / v, SP[p + 4] / v, SP[p + 5] / v, sw + v * .010, /* a glowing crumb a few millimetres across, never under a pixel, drawn out by as much as it flies while a shutter is open (1/50 s). Across a room the centimetre ones read as gold bars */ SP[p + 11], 1, SP[p + 9], 1); }
     FX119.n = o / 12; return FX119.n;
   }
   /* ---------- shaders ---------- */

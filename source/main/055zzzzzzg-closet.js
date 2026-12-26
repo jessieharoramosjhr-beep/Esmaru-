@@ -132,10 +132,11 @@ const CLOSET16 = (() => {
   }
 
   /* ---------- 4. changing ---------- */
+  /* what she says to her mother about each thing. Only said when Ralena is in the room: by herself she does not explain her clothes to anybody (Jessie, 26 Dec: "the caption should only be what they're saying") */
   const SAY = {
-    palm: 'Cool to run in. The edges are already splitting.', hide: 'Goat. It turns the rain for a while. Then it drinks it.', old: ['Aulinai has the other one. We cut them side by side.', 'She was wearing hers.'],
-    short: 'Short enough to run in.', long: 'It takes a whole day to dry.', cape: ['Father’s. It comes down to my knees, and it closes on the wrong side.', 'It stays on its peg. The house looks wrong without it.'],
-    hair: { '': 'It gets in my eyes when I run.', 'tied-back': 'The way the walkers tie theirs.', 'wound-knot': 'Up off my neck. For work.', 'temple-plaits': 'She always did these for me. The left one comes out crooked when I do it.', 'two-braids': 'Two, the way Asha showed me.', 'slick-braid': 'A keeper’s hair. People stand up straighter.', 'pinned-braid': 'Bone, from her mother. It’s heavier than it looks.', cropped: 'Nobody will ask me why.', 'close-curls': 'It’s soft, like a goat a week old.', 'short-curls': 'It’s long enough to pull again.' } };
+    palm: '“It’s cool to run in. The edges are splitting already.”', hide: '“This one keeps the rain off. For a while.”', old: ['“Aulinai has the other one. We cut them side by side.”', '“She was wearing hers.”'],
+    short: '“I can run in this one.”', long: '“It takes a whole day to dry.”', cape: ['“It comes down to my knees.”', ''],
+    hair: { '': '“It gets in my eyes when I run.”', 'tied-back': '“The walkers tie theirs like this.”', 'wound-knot': '“Off my neck. For work.”', 'temple-plaits': '“The left one always comes out crooked when I do it.”', 'two-braids': '“Asha showed me.”', 'slick-braid': '“Asha says people stand up straighter.”', 'pinned-braid': '“It’s heavier than it looks.”', cropped: '“Don’t ask me why.”', 'close-curls': '“It’s soft. Feel.”', 'short-curls': '“It’s long enough to pull again.”' } };
   const TOPS = ['palm', 'hide', 'old'], SKIRTS = ['short', 'old'], NAME = { palm: 'The palm leaves', hide: 'The goat hide', old: 'The one like Aulinai’s', short: 'The short one', long: 'The long one' };
   /* her hands go to what she has just put on */
   C117_POSE.dress16 = (A, D, k, t) => {
@@ -151,7 +152,7 @@ const CLOSET16 = (() => {
   function play(ctx, stage, view, lesson, done) {
     raw(); HELD.on = false; const { story, island, el } = ctx, s = C.st, p = story.prep16, was = { top: s.top, skirt: s.skirt, cape: s.cape, hair: HAIRSET16.worn() }; place(); ST.s.seen = 1;
     const nav = el('nav'), footer = el('footer'), text = el('p'), by = el('small'), veil = document.createElement('div'); veil.style.cssText = 'position:absolute;inset:0;background:#000;opacity:1;transition:opacity .13s;pointer-events:none;z-index:0'; ctx.veil?.(veil); { const all = el('nav').closest('article') || el('nav').parentNode; all.insertBefore(veil, all.firstChild); }   /* over the whole picture, under the words */
-    let t = 0, spin = 0, turn = 0, row = 0, act = 0, actT = 9, dark = 0, first = 0, next = null, stick = 0, side = 0, sure = 0, phase = lesson ? 0 : 9, wait = 0, over = false, rows = [];
+    let t = 0, spin = 0, turn = 0, row = 0, act = 0, actT = 9, dark = 0, first = 0, next = null, stick = 0, side = 0, sure = 0, phase = lesson === true ? 0 : 9, wait = 0, over = false, rows = [];
     const face = Math.atan2(-(AT.sx - AT.x), -(AT.sz - AT.z)) + Math.PI;   /* the way from the wall into the room, as an actor's yaw */
     const inX = -Math.sin(AT.a), inZ = -Math.cos(AT.a), acX = Math.cos(AT.a), acZ = -Math.sin(AT.a), her = { x: AT.sx - inX * .25, z: AT.sz - inZ * .25 }, eye = { x: her.x, y: AT.y + .98, z: her.z };
     const door = { x: AT.h.x + MID81 + .5, z: AT.h.z + MID81 + .5 + RL82 - .35 };
@@ -167,35 +168,35 @@ const CLOSET16 = (() => {
       const two = lesson && phase < 9, d = two ? 2.35 : 2.0, s = two ? .30 : .42, l = two ? .40 : .36; h.camera(her.x + inX * d + acX * s, AT.y + (two ? 1.36 : 1.22), her.z + inZ * d + acZ * s, { x: her.x + acX * l, y: AT.y + (two ? 1.12 : .98), z: her.z + acZ * l });   /* she stands a little to one side; the words are on the other */
     }, { tod: p?.tod, grade: 'none', amb: .16 + .22 * day16, sunF: .05, still16: true });
     ctx.scene(lesson ? 'Pegs' : 'My things', lesson ? 'Ralena' : 'Lisuna', '', 'warm', []); { const h = el('h2'); if (h) h.textContent = ''; }
-    const say = (who, line, dur = 0) => { t = 0; wait = dur; by.textContent = who; text.textContent = line; island.scene('Pegs', who, who === 'Lisuna' ? 0 : dur, 'warm'); };
+    const say = (who, line, dur = 0) => { t = 0; wait = dur; by.textContent = who; text.textContent = line; island.scene('Pegs', who || 'Lisuna', line ? Math.min(dur || 9, .7 + line.length * .055) : 0, 'warm'); };
     const value = r => r === 0 ? NAME[s.top] : r === 1 ? NAME[s.skirt === 'old' ? 'long' : 'short'] : r === 2 ? (mayHair(story, lesson).find(([k]) => (k || null) === (HAIRSET16.worn() || null)) || [, 'Loose'])[1] : s.cape ? 'Father’s cape' : ST.gone ? 'Nothing. It’s gone.' : 'Nothing';
     const LABEL = ['Top', 'Skirt', 'Hair', 'Shoulders'];
-    function paint() { for (let i = 0; i < 4; i++) { rows[i].textContent = LABEL[i] + ' · ' + value(i); } rows.forEach((b, i) => { if (i === row) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
+    function paint() { footer.textContent = sure ? 'Y · Cut it off with the knife' : '↑ ↓ Choose    ← → Change    Right stick · Turn round'; for (let i = 0; i < 4; i++) { rows[i].textContent = LABEL[i] + ' · ' + value(i); } rows.forEach((b, i) => { if (i === row) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
     function open() {
       phase = 9; nav.replaceChildren(); nav.hidden = false; rows = [0, 1, 2, 3, 4].map(i => { const b = document.createElement('button'); b.onclick = e => { e.stopPropagation(); if (row === i || i === 4) i === 4 ? end() : change(1); else { row = i; change(1); } }; nav.appendChild(b); return b; });
-      rows[4].textContent = lesson ? 'I’m ready' : 'Done'; footer.textContent = '↑ ↓ Choose    ← → Change    Right stick · Turn round'; paint(); about();
+      rows[4].textContent = lesson ? 'I’m ready' : 'Done'; paint(); about();
     }
     let pinned = false;
-    function about(r = row) { if (pinned) { pinned = false; return say('Ralena', '“Sit still.” She pins it with the bone her own mother gave her. “Watch my hands. I won’t always be here to do it.”', 0); } const found = story.strand ? 1 : 0; say('Lisuna', r === 0 ? s.top === 'old' ? SAY.old[found] : SAY[s.top] : r === 1 ? s.skirt === 'old' ? SAY.long : SAY.short : r === 2 ? SAY.hair[HAIRSET16.worn() || ''] || '' : r === 3 ? ST.gone ? 'It’s on the sand, over her face.' : SAY.cape[s.cape ? 0 : 1] : ''); }
+    function about(r = row) { if (pinned) { pinned = false; return say('Ralena', '“Sit still. This was my mother’s. Watch my hands. I won’t always be here to do it.”', 0); } if (!lesson) return say('', '', 0); const found = story.strand ? 1 : 0; say('Lisuna', r === 0 ? s.top === 'old' ? SAY.old[found] : SAY[s.top] : r === 1 ? s.skirt === 'old' ? SAY.long : SAY.short : r === 2 ? SAY.hair[HAIRSET16.worn() || ''] || '' : r === 3 ? ST.gone ? '“It’s with Aulinai.”' : SAY.cape[s.cape ? 0 : 1] : ''); }
     function change(dir) {
       if (dark || over || phase !== 9 || row > 3) return; let what = '';
       if (row === 0) { const v = TOPS[(TOPS.indexOf(s.top) + dir + 3) % 3]; what = v; next = () => C.wear(v, null); }
       else if (row === 1) { const v = s.skirt === 'short' ? 'old' : 'short'; what = v; next = () => C.wear(null, v); }
-      else if (row === 2) { const L = mayHair(story, lesson); if (L.length < 2) return about(); let i = L.findIndex(([k]) => (k || null) === (HAIRSET16.worn() || null)); const v = L[((i < 0 ? 0 : i) + dir + L.length) % L.length][0]; if (v === 'cropped' && !ST.s.cut) { sure = 1; say('Lisuna', 'Mother’s knife is by the stone. Hair doesn’t go back on.\n\nY · Cut it'); return; } next = () => { HAIRSET16.wear(v); if (v === 'pinned-braid' && !ST.s.ralena) { ST.s.ralena = 1; pinned = true; } }; }
+      else if (row === 2) { const L = mayHair(story, lesson); if (L.length < 2) return about(); let i = L.findIndex(([k]) => (k || null) === (HAIRSET16.worn() || null)); const v = L[((i < 0 ? 0 : i) + dir + L.length) % L.length][0]; if (v === 'cropped' && !ST.s.cut) { sure = 1; say('', ''); paint(); return; } next = () => { HAIRSET16.wear(v); if (v === 'pinned-braid' && !ST.s.ralena) { ST.s.ralena = 1; pinned = true; } }; }
       else { if (ST.gone) return about(); what = 'cape'; next = () => { s.cape = s.cape ? 0 : 1; }; }
       sure = 0; dark = .30; act = row + 1; veil.style.opacity = '1'; rustle(what);
     }
     function cut() { sure = 0; next = () => { HAIRSET16.wear('cropped'); ST.s.cut = Math.max(.001, day()); }; dark = .5; act = 3; veil.style.opacity = '1'; try { fxN({ f: 5200, f2: 2600, d: .09, v: .07, g: .3 }); fxN({ f: 4800, f2: 2300, d: .1, v: .07, g: .3, dl: .24 }); } catch (_) {} }
     function end() {
       if (over || dark) return; if (!lesson) return close(); over = true; nav.replaceChildren(); footer.textContent = ''; const L = story.strand ? 1 : 0;
-      say('Ralena', s.cape && !was.cape ? '“He pinned it on the left.” She does it up for me, and leaves her hand there a moment.' : s.top === 'old' || s.skirt === 'old' ? L ? '“That one.” She doesn’t say anything else.' : '“You haven’t had that on since she went.”' : s.top === 'hide' ? '“Good. That one will still be yours next winter.”' : '“Leaves again. Then stay out of the rain.”', 4.6);
+      say('Ralena', s.cape && !was.cape ? '“He pinned it on the left. Like that.”' : s.top === 'old' || s.skirt === 'old' ? L ? '“That one.”' : '“You haven’t had that on since she went.”' : s.top === 'hide' ? '“Good. That one will still be yours next winter.”' : '“Leaves again. Then stay out of the rain.”', 4.6);
     }
     function close() {
       ST.open = null; ctx.direct(null); island.observeScene(null); veil.remove(); footer.textContent = '↑ ↓ Choose    A / Enter Act';
       if (lesson) { ST.s.taught = 1; try { const m = campaignPerson70('Mira Vale'); if (m) remember68(m, 'closet16', s.top === 'old' ? 'She took down the dress she and Aulinai made.' : 'I showed her the pegs. She is old enough to dress for the weather.', 1); } catch (_) {} } done();
     }
-    if (lesson) say('Ralena', '“You ran through half the island in leaves. Turn round, let me see.”', 4.2); else open();
-    const LINES = [['Ralena', '“Leaves when it’s hot. Hide when it isn’t. If it rains, come home.”', 4.6], ['Lisuna', 'There’s one peg nobody uses. Father’s cape has been on it since before I could reach.', 4.4], ['Ralena', '“Take it when it’s cold. He wouldn’t have minded.”\n\nShe folds something that is already folded.', 5.2]];
+    if (lesson === true) say('Ralena', '“You ran through half the island in leaves. Turn round, let me see.”', 4.2); else open();
+    const LINES = [['Ralena', '“Leaves when it’s hot. Hide when it isn’t. If it rains, come home.”', 4.6], ['Lisuna', '“And Father’s?”', 3.0], ['Ralena', '“Take it when it’s cold. He wouldn’t have minded.”', 5.2]];
     ctx.direct({ locked: () => true,
       input(b, prev, g) {
         const x = g?.axes[2] || 0, y = g?.axes[1] || 0, lx = g?.axes[0] || 0, yy = Math.abs(y) > .55 ? Math.sign(y) : 0, xx = Math.abs(lx) > .55 ? Math.sign(lx) : 0; turn = Math.abs(x) > .18 ? x : 0;
@@ -221,7 +222,7 @@ const CLOSET16 = (() => {
 
   /* ---------- 4b. Asha, at her door: the two braids ---------- */
   C117_POSE.braid16 = (A, D, k, t) => { C117_POSE.watch(A, D, k, t); const a = Math.sin(t * 2.3), b = Math.sin(t * 2.3 + Math.PI * .9); A.la = 1.02 + a * .10; A.ra = 1.02 + b * .10; A.lf = 1.30 + b * .14; A.rf = 1.30 + a * .14; A.lz = -.24 - a * .07; A.rz = .24 + b * .07; A.T1[0] = -.14; A.H1[0] = -.40; };
-  const ASHA = [['Asha', '“Sit. And don’t talk. You move your head when you talk.”', 4.4], ['Lisuna', 'She pulls hard. Nobody has had their hands in my hair since Aulinai went.', 4.8], ['Asha', '“Over, under, over. Feel it? The rest is the same all the way down.”', 4.8], ['Asha', '“There. Now you can do it yourself.”\n\nShe doesn’t take her hands off it yet.', 4.6]];
+  const ASHA = [['Asha', '“Sit. And don’t talk. You move your head when you talk.”', 4.4], ['Lisuna', '“Ow.”', 2.6], ['Asha', '“Over, under, over. Feel it? The rest is the same all the way down.”', 4.8], ['Asha', '“There. Now you can do it yourself.”', 4.6]];
   const asha = () => { try { const e = campaignPerson70('Asha Wren'); return e && !e.dead && !e.hidden ? e : null; } catch (_) { return null; } };
   function braids(ctx, stage, view, done) {
     const { island, el } = ctx, e = asha(); if (!e) return done(); const dx = P.x - e.x, dz = P.z - e.z, l = Math.hypot(dx, dz) || 1, fx = dx / l, fz = dz / l, her = { x: e.x + fx * .62, z: e.z + fz * .62 }, y = P.y, a = c117Yaw(fx, fz); let t = 0, i = -1, wait = 0, done1 = false;
@@ -243,9 +244,12 @@ const CLOSET16 = (() => {
       /* the lesson leads her in, softly: a goal and a marker until she goes in or walks off */
       tick(dt, leg, use) {
         if (!ST.on || !C.ready || !place().ok) return; const n = near();
-        if (!ST.s.asha && !ST.s.cut && kinds && p.tod < .6 && !ctx.story.asha) { const e = asha(); if (e && Math.abs(e.y - P.y) < 1.6 && Math.hypot(e.x - P.x, e.z - P.z) < 2.1) { leg.hint = 'Y / E · Ask Asha to braid my hair'; if (use) return 'closet:asha'; } }
-        if (lead()) { leg.noPin = false; leg.target = leg.target || MARK; MARK.x = AT.sx; MARK.y = AT.y; MARK.z = AT.sz; leg.goal = 'See what Mother wants'; leg.hint = 'She is in the house, holding something up to the light'; if (Math.hypot(P.x - AT.sx, P.z - AT.sz) > 40 && (far += dt) > 4) p.flags.pegsLater = true; if (n && p.tod < .6) return 'closet:lesson'; }
-        if (!n) return; leg.hint = 'Y / E · Change my clothes'; if (use) return !ST.s.taught && kinds && p.tod < .6 ? 'closet:lesson' : 'closet';
+        /* only the day's own idle line gives way: a drink at the spring, a root, a date palm speak first */ const idle = !leg.hint || leg.hint.endsWith('Plans');
+        if (idle && !ST.s.asha && !ST.s.cut && kinds && p.tod < .6 && !ctx.story.asha) { const e = asha(); if (e && Math.abs(e.y - P.y) < 1.6 && Math.hypot(e.x - P.x, e.z - P.z) < 2.1) { leg.hint = 'Y / E · Ask Asha to braid my hair'; if (use) return 'closet:asha'; } }
+        if (lead()) { leg.noPin = false; leg.target = leg.target || MARK; MARK.x = AT.sx; MARK.y = AT.y; MARK.z = AT.sz; leg.goal = 'See what Mother wants'; if (idle) leg.hint = 'She is in the house, holding something up to the light'; if (Math.hypot(P.x - AT.sx, P.z - AT.sz) > 40 && (far += dt) > 4) p.flags.pegsLater = true; }
+        /* somebody who already knows how needs no showing (Jessie: "the option will be there before"): Y a step short of the pegs. Walking right up to the pegs is what starts the showing */
+        const show = kinds && !ST.s.taught && p.tod < .6; if (show && near(lead() ? 3.1 : 1.75)) { leg.hint = 'Y / E · Change my clothes'; if (use) return 'closet:knows'; if (n && lead()) return 'closet:lesson'; return; }
+        if (!n) return; leg.hint = 'Y / E · Change my clothes'; if (use) return 'closet';
       }
     };
   }
