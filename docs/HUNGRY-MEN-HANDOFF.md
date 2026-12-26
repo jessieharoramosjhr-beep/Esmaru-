@@ -71,8 +71,10 @@ Faults found by reading. Fix these before playing it:
 
 **The scenes must be rewritten for the caption rule.** Most of them narrate ("He puts the load down for this...") and print her thoughts, and some
 put Lisuna's lines under Oren's name. Keep only the spoken lines from `dialogue.md`; show the rest with pose, props and faces.
-Her thought lines (`lisuna_hungry_t1` to `t7`) are in the approved script but clash with the new rule: **ask Jessie** whether they are
-heard as voice only or cut.
+
+**Her thoughts are voice only (decided).** Jessie, 26 Dec, asked whether `lisuna_hungry_t1` to `t7` should be heard or cut: "Hear them as voice".
+Play the recording over the picture and print nothing: no caption, no text. So these seven are no longer optional; they need recording. Until
+the audio exists the beat plays silent, never as text. The script package still marks them optional; change that when it is regenerated.
 
 ## Next steps, in order
 
@@ -85,13 +87,13 @@ heard as voice only or cut.
 4. Play H01 to H04 on the pad, then the caves, then build H08 to H11. Write `tests/lisuna-hungry.cjs` for it; it does not exist yet.
 5. When it is built: set `M.unbuilt = False` in `tools/scripts/missions/the-hungry-men.py`, correct its `M.readme`, regenerate the script package
    (the H09 text was changed to "about sixteen hours raw, twenty-seven seared" and **the package and Word files were not regenerated**), and fix
-   the counts in `docs/scripts/README.md` (57 to record, 7 optional).
+   the counts in `docs/scripts/README.md` (64 to record: 57 plus her seven thoughts, no longer optional).
 6. Add dated brief pages (`tools/briefs/lead_page.py`). None were made for this work.
 
 **Also asked for and not started:** the *Four Men* variant (`docs/scripts/mateo/ash-vale/four-men/`): if Lisuna killed Gil, Mateo has nothing to
 confess, so his confession scene needs another shape.
 
-**Waiting for Jessie:** her read of the Keilan lines, a native read of the Castilian, the thought lines above. The ElevenLabs document was sent to
+**Waiting for Jessie:** her read of the Keilan lines, a native read of the Castilian. The ElevenLabs document was sent to
 her on 24 Dec; no audio has been generated, and none should be without asking (it spends her credits).
 
 ## How to run

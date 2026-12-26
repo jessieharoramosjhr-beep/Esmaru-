@@ -255,3 +255,7 @@ pass. **The controller run on the virtual pad is still to do.**
 3. The *Four Men* variant where Mateo has nothing to confess needs writing (`docs/plans/SOMEBODY-UP-THE-SLOPE.md`).
 4. Every Keilan line in the script, and a native read of the Castilian. 12 of the 13 Keilan lines check **RIGHT** against
    `tools/keilan/check.cjs`; the one **LOOK** is Ralena's existing in-game take, whose English caption is the game's own.
+
+## Decided 26 Dec 2026: her thoughts
+
+Lisuna's seven thought lines (`lisuna_hungry_t1` to `t7`) are heard as voice and never written on screen [S Jessie: "Hear them as voice"].
