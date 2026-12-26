@@ -1,0 +1,1 @@
+S=$S; . $S/hg/env.sh; export OMP_NUM_THREADS=1 WEAR_WORK=$S/bod/linen/wear WEAR_BODIES=$S/bod/linen/bodies; mkdir -p $WEAR_WORK $WEAR_BODIES; case "$1" in A) ME=$S/bod/shape;; B) ME=$S/bod/skin;; C) ME=$S/bod/light;; D) ME=$S/bod/hair;; E) ME=$S/bod/linen;; *) ME=$S/bod/join;; esac; mkdir -p $ME; cd $S/wBod$1; R=$PWD

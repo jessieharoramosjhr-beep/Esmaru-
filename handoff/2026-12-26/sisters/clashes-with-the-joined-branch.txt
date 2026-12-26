@@ -1,0 +1,408 @@
+##### source/main/055zzz6za-strand-hair.js
+--- conflict 2 2 2
+ OURS vs base
+  @');\no+=am*': '' -> 'lf*'
+  @'(.050,.075,gr)*': 'SQ' -> 'sq'
+  @'))*uSh*(1.+': '' -> '('
+  @')*uSh*(1.+4.': '' -> '-3.*uEye)'
+ THEIRS vs base
+  @'(-.30,.55,R.y)': '' -> ')*lsReal('
+##### source/main/055zzz7b-people.js
+--- conflict 1 1 1
+ OURS vs base
+  @' e.hands = null; ': '' -> "if (typeof OWNHANDS16 !== 'undefined' && typeof BHANDS !== 'undefined' && J.hands) await OWNHANDS16.prepare(name, J.hands.sex, frame); "
+ THEIRS vs base
+  @' e.hands = null; ': '' -> 'e.room = HANG.has(name) ? hang(J, bin) : null; '
+##### source/main/055zzz7k-wear.js
+--- conflict 3 0 8
+ OURS
+        Elbow, hip and knee also turn half way, as his skin does (halves; 055zzz7q), so a bent hip or knee stays under its cloth.
+       Shirt and coat rise with a lifted arm (`girdle` in the json): their shoulders hang on the same twenty joints as the skin
+       under them (32 to 51 here, BODYJOINT16.cloth), so sleeve, cap and back go one way and no longer through each other.
+ THEIRS
+      - a long skirt (a set with "legs", the sisters' gowns) is carried by the legs: its weights were learned from the cloth simulation, what was
+       sewn in front stays in front of the knee that comes forward, an arm that hangs beside it or rests in the lap presses it in, the
+       apron lies outside the gown and the end of the girdle outside the apron. All of it in the same vertex shader, no draw more.
+       When she sits, the cloth between and beside the thighs falls down from them.
+       On the ground it lies over the lap and the knees and in a ring on the grass (pool() in the vertex shader).
+     - blood and dirt are blots of the cloth itself, with edges, so they stay where they fell when the body moves; wet layers keep their
+       order, and what hangs clings less than what lies on the skin; wet wool is dark and dull, wet linen shines.
+       Any cloth that brushes the ground is dirty a hand's breadth up.
+--- conflict 2 1 1
+ OURS vs base
+  @'n = null; }': '' -> "\n    if (typeof dn.wear16 !== 'string' && I[LINEN] && I[LINEN].on.indexOf(slug) >= 0) { const g = dn.out && (dn.out[okey] || dn.out.everyday); if (g && g.top === 'bare' && (g.bottom === 'loin' || g.bottom === 'none')) n = LINEN; }   /* bathing, before his reflection, robbed of his clothes */"
+ THEIRS vs base
+  @" !== 'everyday'": '' -> ' && !ONLY.has(slug)'
+  @"!== 'everyday';": '' -> '   /* at work, in the cold and asleep too: they own one set, and the old clothes would bring the old body with them */'
+--- conflict 3 3 3
+ OURS vs base
+  @' the fold picture. uO': '[26]' -> ''
+  @': the joints at ': 'rest' -> 'rest. Joints 26 to 31 are elbow, hip and knee, left and right, turned half way (halves); 32 to 51 those of the two shoulders, left and right in turn. aJ2, aW2: up to four more joints there, and how much of the whole each has; nought where there are none'
+  @';attribute vec4 aN,aU': '' -> ',aJ2,aW2'
+  @'uniform vec3 uCam,uO[': '26' -> '27'
+  @'uSw;uniform vec4 uJ[': '78' -> '156'
+  @'float uWv,uUv,uTop;': '' -> 'uniform vec4 uSee;'
+ THEIRS vs base
+  @'${MATS}],uLg[': '6' -> '10'
+  @' float uWv,uUv,uTop': '' -> ',uPl'
+  @'float uWv,uUv,uTop;': '' -> 'uniform vec4 uGr;'
+--- conflict 2 2 2
+ OURS vs base
+  @'sin(m.x*31.));': '' -> 'float ly=0.;'
+  @'*step(C.w,3.5);': '' -> 'if(uSee.z>0.)c*=smoothstep(uSee.x-.02,uSee.x+.05,aP.y)*(1.-smoothstep(uSee.y+.23,uSee.y+.26,aP.y));/* what is tied on, at the knee and at the waist, lies there already */float to=uSee.z>0.?min(gap,.013):gap;'
+  @'3.5);p0-=n0*': 'gap' -> 'to'
+  @'=n0*gap*c*.92': '' -> ';ly=c*.92*to/max(gap,1e-5)'
+  @')jt(aJ.w,aW.w);': '' -> 'if(aW2.x>0.){float w=1.-dot(aW2,vec4(1.));r0*=w;r1*=w;r2*=w;jt(aJ2.x,aW2.x);if(aW2.y>0.)jt(aJ2.y,aW2.y);if(aW2.z>0.)jt(aJ2.z,aW2.z);if(aW2.w>0.)jt(aJ2.w,aW2.w);}'
+ THEIRS vs base
+  @'{float c=uWv*(': '.55' -> '.60'
+  @' c=uWv*(.55+': '.45' -> '.17'
+  @'.45*wn)*(1.-': '.35' -> 'mix(.80'
+  @'wn)*(1.-.35*': '' -> 'smoothstep(0.,.18,'
+  @')*(1.-.35*s': '' -> '),.86*max(smoothstep(0.,.25,s),1.-smoothstep(uO[0].y+.17,uO[0].y+.23,p0.y)),step(.5,uHg.w))'
+--- conflict 4 2 2
+ OURS vs base
+  @' float bend=0.': '' -> ',ja=aJ.x,jb=aJ.y,jh=aJ.x>25.5?aJ.x:aJ.y>25.5?aJ.y:0.,jw=aW.x*aW.y*4.4;\n if(jh>0.){ja=jh<26.5?3.:jh<27.5?5.:jh<29.5?0.:jh<30.5?7.:9.;jb=jh<26.5?4.:jh<27.5?6.:jh<28.5?7.:jh<29.5?9.:jh<30.5?8.:10.;jw=max(jw,(aJ.x>25.5?aW.x:aW.y)*1.5)'
+  @'float bend=0.;if(': 'aW.x' -> 'jh>31.5){ja=mod(jh,2.)<.5?3.:5.;jb=1.;jw=.6'
+  @'bend=0.;if(aW.x*': 'aW.y' -> '(1.-smoothstep(.045,.10,length(p0-uO[int(ja+.5)])));}}\n if(jw'
+  @'0.;if(aW.x*aW.y>': '.01' -> '.044'
+  @'){int a=int(': 'aJ.x' -> 'ja'
+  @'+.5),b=int(': 'aJ.y' -> 'jb'
+  @'float up=uO[int(': 'aJ.x' -> 'ja'
+  @')].y>uO[int(': 'aJ.y' -> 'jb'
+  @'ar=max(step(2.5,': 'aJ.x' -> 'ja'
+  @'(2.5,aJ.x)*step(': 'aJ.x' -> 'ja'
+  @',6.5)+step(17.5,': 'aJ.x' -> 'ja'
+  @'(17.5,aJ.x)*step(': 'aJ.x' -> 'ja'
+  @',21.5),step(2.5,': 'aJ.y' -> 'jb'
+  @'(2.5,aJ.y)*step(': 'aJ.y' -> 'jb'
+  @',6.5)+step(17.5,': 'aJ.y' -> 'jb'
+  @'(17.5,aJ.y)*step(': 'aJ.y' -> 'jb'
+  @'.6))*min(1.,': 'aW.x*aW.y*4.4' -> 'jw'
+ THEIRS vs base
+  @',aW.x*aW.y*4.4);': '' -> 'if(uHg.w>.5&&s>.004)bend=0.;'
+--- conflict 1 1 1
+ OURS vs base
+  @'=vec4(m,aU.zw);': '' -> 'float la=floor(D.w*.1),up=0.;'
+  @'.5+.5,s,gap*': '' -> '(1.-ly)*'
+  @',s,gap*1000.,D.w': '' -> '-la*10.);if(uSee.z>0.)vM.z+=3.6*uWv*(1.-smoothstep(uSee.x,uSee.x+.11,aP.y)*(1.-smoothstep(uSee.y-.13,uSee.y,aP.y))'
+ THEIRS vs base
+  @',aU.zw);vM=vec4(': '' -> 'mix('
+  @'vec4(aN.w*.5+.5,': '' -> '.80,pd*.6),'
+  @'(aN.w*.5+.5,s': '' -> '+2.*pd'
+--- conflict 1 1 1
+ OURS vs base
+  @'+=sp*mix(ks,': '' -> 'fl<.5?.6:'
+ THEIRS vs base
+  @'+=sp*mix(ks,': '' -> 'fl<1.5?.42:'
+--- conflict 1 1 1
+ OURS vs base
+  @'vN.xyz);float in_=gl_FrontFacing': '' -> '||dot(g,v)>.12'
+  @'in_=gl_FrontFacing?0.:1.,': '' -> '/* a sliver that a lifted arm tips over is not the inside of the cloth: the cloth there still faces us */'
+ THEIRS vs base
+  @'=normalize(vN.xyz);float ': '' -> 'pd=floor(vM.y*.5+.02),'
+  @'(vN.xyz);float in_=': '' -> 'pd>.5?0.:vN.w<-.25?step(dot(g,v),0.):'
+--- conflict 1 1 1
+ OURS vs base
+  @'1.)*step(fl,4.5': '),gr=.5+.5*sin(vP.x*127.+vP.z*47.)*sin(vP.y*139.' -> ''
+ THEIRS vs base
+  @'(fl,4.5),gr=': '.5' -> 'clamp(.62*wN(m*vec2(19.,17.)'
+  @',4.5),gr=.5+': '.5' -> 'who+31.)+.26'
+  @'),gr=.5+.5*': 'sin' -> 'wN'
+  @'gr=.5+.5*sin(': 'vP.x' -> 'm'
+  @'.5+.5*sin(vP.x*': '127.' -> 'vec2(47.,43.)'
+  @'.5*sin(vP.x*127.+': 'vP.z' -> 'who+7.)+.12'
+  @'sin(vP.x*127.+vP.z*': '47.)*sin(vP.y*139.' -> 'n3,0.,1.'
+--- conflict 1 1 1
+ OURS vs base
+  @',di=clamp(uDirt*(': '.25' -> '.12'
+  @'=clamp(uDirt*(.25+': '.35' -> '.46'
+  @'(uDirt*(.25+.35*': 'gr' -> 'n1'
+  @'*(.25+.35*gr+': '.3' -> '.42'
+ THEIRS vs base
+  @'sh*=1.-fo;}': '' -> '{float ft=step(fl,3.5)*(1.-smoothstep(.02,.17,h+(n1-.5)*.08+(n3-.5)*.025));di=max(di,ft*(.50+.5*n2));du=mix(du,vec3(.215,.170,.125),ft*.65);}/* a hem that brushes the ground is brown with it, a hand high */'
+--- conflict 1 1 1
+ OURS vs base
+  @" 1.\\n'}float ": 'stain' -> 'bz'
+  @"n'}float stain=uBlood": '*(.35+.45*gr)' -> ''
+  @'(1.4,1.7,h))': '' -> ',bn=n2*.46+n1*.34+n3*.20+.18-1.05+bz*.8;if(bz>.01){c=mix(c,c*vec3(.66,.24,.19),smoothstep(0.,.10,bn)*.9)'
+  @'c=mix(c,vec3(': '.12' -> '.23'
+  @'mix(c,vec3(.12,': '.004' -> '.022'
+  @'c,vec3(.12,.004,': '.003' -> '.016)*(.75+.5*n3'
+  @'(.12,.004,.003),': 'clamp' -> 'smoothstep'
+  @',.004,.003),clamp(': 'stain' -> '.10'
+  @',.003),clamp(stain,': '0.' -> '.34'
+  @'),clamp(stain,0.,': '.85' -> 'bn'
+  @'clamp(stain,0.,.85)': '' -> '*.88'
+  @'stain,0.,.85));': '' -> '}'
+ THEIRS vs base
+  @'}float stain=uBlood*(': '.35' -> '.16'
+  @' stain=uBlood*(.35+': '.45' -> '.74'
+  @'=uBlood*(.35+.45*': '' -> 'smoothstep(-.10,.13,'
+  @'uBlood*(.35+.45*gr': '' -> '-.74+.46*clamp(uBlood,0.,1.))'
+  @');c=mix(c,': '' -> 'c*'
+  @'c=mix(c,vec3(': '.12' -> '.33'
+  @'mix(c,vec3(.12,': '.004' -> '.050,.038)+vec3(.030'
+  @',vec3(.12,.004,.003': '' -> ',.002'
+  @'),clamp(stain,0.,': '.85' -> '.92'
+--- conflict 4 1 1
+ OURS vs base
+  @'4),wet*.22);': '' -> "\n // where wet linen lies on the thigh there is water instead of air between thread and skin: some of the skin's own colour comes through\n if(uSee.z>0.&&fl<.5)al=mix(al,uSkn*(.72+.28*lv),uSee.z*wet*(1.-smoothstep(.2,3.5,vM.z))*(.65+.55*n1)*smoothstep(.05,.2,vC.z));\n "
+  @');ro=mix(ro,': '' -> 'fl<.5?.54:'
+ THEIRS vs base
+  @'fl<3.5?mix(.40,': '.50' -> '.45'
+  @');ro=mix(ro,': '' -> 'fl<1.5?.56:'
+--- conflict 1 1 1
+ OURS vs base
+  @'JM = new Float32Array(': '312' -> '624'
+ THEIRS vs base
+  @'HANG = new Float32Array(': '3' -> '4'
+  @'LEG = new Float32Array(': '24' -> '40'
+  @'0, 1, 2]': '' -> ', AN = [4, 19, 6, 21]'
+--- conflict 13 1 11
+ OURS vs base
+  @'const none = {}': '' -> ', HALF = [3, 4, 5, 6, 0, 7, 0, 9, 7, 8, 9, 10], REL = new Float64Array(9), WHOLE = new WeakMap()'
+  @' none = {};': '' -> "\n  /* the 26 joints at rest and the six between: made once for each body */\n  function full(O) { if (O.length === 96) return O; let f = WHOLE.get(O); if (!f) { f = new Float32Array(96); f.set(O.subarray(0, 78)); for (let i = 0; i < 6; i++) for (let k = 0; k < 3; k++) f[78 + i * 3 + k] = O[HALF[i * 2 + 1] * 3 + k]; WHOLE.set(O, f); } return f; }\n  /* elbow, hip and knee turned half way between their two bones, as in his skin (055zzz7q), so the cloth bends in the same two steps and the skin of a bent hip or knee stays under it. With R the turn from the one bone (A) to the\n     other (B), t its angle, n its axis and c = cos(t/2): the half turn is (A + B) / 2c + (c - 1)/c (A n) n'. Only sets who"
+ THEIRS vs base
+  @' none = {};': '' -> "\n  /* how much a long skirt lies on the ground round her: the hips a forearm above it or less, and she sits, she does not lie */\n  function pooled(up, sc, feet) { const h = ((LEG[1] + LEG[13]) * .5 - feet) / sc, v = cl((.36 - h) / .10, 0, 1) * cl((up - .55) / .25, 0, 1); return v * v * (3 - 2 * v); }\n  /* and how the ground lies there: four heights an arm's length from her hips, taken again when she has moved. A floor, a bed, a seat: flat */\n  const GR = new Float32Array(4), gy = (x, z) => { const h = c117Gy(x, z); return h === h ? h : 0; };\n  function lies(R, feet) {\n    const x = (LEG[0] + LEG[12]) * .5, z = (LEG[2] + LEG[14]) * .5, d = .6; if (!R.gr) R.gr = new Float32Array(7); const g = "
+--- conflict 2 2 2
+ OURS vs base
+  @' feet, 0);\n    ': '' -> "if (u.uSee) { const q = e.J.see, his = e.slug === 'mateo' ? 1 : 0; if (q) { gl.uniform4f(u.uSee, q[0], q[1], q[2], his); gl.uniform3f(u.uSkn, e.J.skin[0], e.J.skin[1], e.J.skin[2]); } else gl.uniform4f(u.uSee, 0, 0, 0, his); } "
+ THEIRS vs base
+  @'] = hang(up)': '' -> ' * (e.J.legs ? 0 : 1)'
+  @' = hang(uc);': '' -> '   /* a skirt to the ankles has learned from the simulated cloth how thighs and shins carry it: no plumb line from the hips */'
+  @'HANG[2] = feet': '' -> '; gl.uniform1f(u.uPl, HANG[3] = e.J.legs ? pooled(up, sc, feet) : 0); if ((HANG[3] > .001 || e.J.legs && Math.abs(up) < .6) && !L.lab && !(o.opts && o.opts.fight && o.opts.fight.bed16)) lies(R, feet); else GR.fill(0); gl.uniform4fv(u.uGr, GR)'
+  @'HANG[1], feet,': '' -> ' e.J.legs ? e.J.legs + ((o.dist ?? 0) > (low() ? 2.6 : 5) ? 1 : 0) :'
+--- conflict 2 2 2
+ OURS vs base
+  @' J: new Float32Array(': '312' -> '624'
+ THEIRS vs base
+  @' G: new Float32Array(': '24' -> '40'
+  @' v: new Float32Array(': '12' -> '14'
+  @'0) % 628.3185; ': '' -> 'v[9] = HANG[3]; v.set(GR, 10); '
+--- conflict 3 2 2
+ OURS vs base
+  @'; gl.useProgram(sprog.p); ': 'enableAttrs(a.aP, a.aN, a.aU, a.aJ, a.aW, a.aM); ' -> ''
+  @' M); gl.uniform1f(u.uWv': '' -> ', 0); if (u.uSee) gl.uniform4f(u.uSee, 0, 0, 0'
+  @'[7], 0);': '' -> '\n        if (e.mb) enableAttrs(a.aP, a.aN, a.aU, a.aJ, a.aW, a.aM, a.aJ2, a.aW2); else enableAttrs(a.aP, a.aN, a.aU, a.aJ, a.aW, a.aM); more(e, a);'
+ THEIRS vs base
+  @' v[4]); ': '' -> 'gl.uniform1f(u.uPl, v[9]); gl.uniform4f(u.uGr, v[10], v[11], v[12], v[13]); '
+  @', v[7], ': '' -> 'e.J.legs || '
+##### tools/people/pack.py
+--- conflict 15 0 8
+ OURS
+ def spread_over(P, own):
+    """a value for every point of him from one that was worked out before his body got its finer mesh: the first points are the same ones in the same order, the new ones lie between them"""
+    n = len(own); r = np.ones(len(P)); r[:n] = own[:len(P)]
+    if n < len(P): d, j = cKDTree(P[:n]).query(P[n:], k=3); w = 1 / (d + 1e-4); r[n:] = (own[j] * w).sum(1) / w.sum(1)
+    return r
+
+
+def mouth_dark(z, least=.08):
+    """how much of the light outside reaches into the mouth: all of it on the inside of the lips, hardly any at the throat. Without this the tongue, which fills an
+    open mouth from the teeth back, was as bright as a cheek from end to end: a flat pink wall with a hard edge of shadow across it (Hesa and Tavi speaking, 26 Dec)"""
+    k = np.ones(len(z['P'])); q = np.where(z['part'] == 3)[0]
+    if not len(q): return k
+    lip = z['P'][q, 2].max(); dark = lambda p, a, b: 1 - (1 - least) * smoothstep(a, b, lip - p[:, 2]); rim = z['P'][:int(z['nh'])][z['part'][:int(z['nh'])] == 0]; far = cKDTree(rim[cKDTree(z['P'][q]).query(rim)[0] < 1e-4]).query(z['P'][q])[0]; k[q] = (1 - (1 - least) * smoothstep(.003, .015, far)) ** 2; z['x_tongue_lit'] = dark(z['x_tongue_P'], .018, .050) * .8; return k
+
+
+ THEIRS
+ def mouth_dark(z, least=.08):
+    """how much of the light outside reaches into the mouth: all of it on the inside of the lips, hardly any at the throat. Without this the tongue, which fills an
+    open mouth from the teeth back, was as bright as a cheek from end to end: a flat pink wall with a hard edge of shadow across it (Hesa and Tavi speaking, 26 Dec)"""
+    k = np.ones(len(z['P'])); q = np.where(z['part'] == 3)[0]
+    if not len(q): return k
+    lip = z['P'][q, 2].max(); dark = lambda p, a, b: 1 - (1 - least) * smoothstep(a, b, lip - p[:, 2]); rim = z['P'][:int(z['nh'])][z['part'][:int(z['nh'])] == 0]; far = cKDTree(rim[cKDTree(z['P'][q]).query(rim)[0] < 1e-4]).query(z['P'][q])[0]; k[q] = (1 - (1 - least) * smoothstep(.003, .015, far)) ** 2; z['x_tongue_lit'] = dark(z['x_tongue_P'], .018, .050) * .8; return k
+
+
+--- conflict 2 1 1
+ OURS vs base
+  @'    ': '' -> "if 'WH' not in z: "
+  @'    under_clothes(z, J)': ';' -> '      #'
+  @'(z, J); ': '' -> 'a body of its own (anatomy.py) is shown bare: his clothes are fitted to it, not it to them. The old way drew his shins and hips in by up to 2.5 cm\n    '
+  @') else shade; shade': '[:len(own)]' -> ''
+  @'len(own)] = ': '' -> "spread_over(z['P'], "
+  @'(own)] = own': '' -> ') * mouth_dark(z)'
+ THEIRS vs base
+  @')] = own; ': '' -> 'shade *= mouth_dark(z); '
+##### tools/people/person.py
+--- conflict 1 1 1
+ OURS vs base
+  @'False) else None; ': '' -> 's.throat(); '
+ THEIRS vs base
+  @'False) else None; ': '' -> 's.lids(); s.throat(); '
+--- conflict 6 0 10
+ OURS
+     def throat(s, wide=.022):
+        """the edge where the head meets the body stays still when the face moves, and what is above it takes that up over two centimetres: the jaw pulled
+        it up to 7 mm off the body's own edge, and a broken line opened across the throat whenever somebody spoke (Hesa and Tavi, 26 Dec)"""
+        from scipy.spatial import cKDTree
+        n = s.nh; seam = s.P[:n][cKDTree(s.P[n:]).query(s.P[:n])[0] < 5e-5]; k = smoothstep(0, wide, cKDTree(seam).query(s.P[:n])[0]); s.F[:n] *= k[:, None, None]
+
+ THEIRS
+     def throat(s, wide=.022):
+        """the edge where the head meets the body stays still when the face moves, and what is above it takes that up over two centimetres: the jaw pulled
+        it up to 7 mm off the body's own edge, and a broken line opened across the throat whenever somebody spoke (Hesa and Tavi, 26 Dec)"""
+        from scipy.spatial import cKDTree
+        n = s.nh; seam = s.P[:n][cKDTree(s.P[n:]).query(s.P[:n])[0] < 5e-5]; k = smoothstep(0, wide, cKDTree(seam).query(s.P[:n])[0]); s.F[:n] *= k[:, None, None]
+
+    def lids(s):
+        """the shut lids lie over their own eyeball"""
+        import lids; T = s.I[(s.I < s.nh).all(1)]; print('shut lids lifted, mm', round(lids.shut(s.P, s.F, T[s.part[T[:, 0]] == 0], s.eyes) * 1000, 2))
+
+##### tools/wear/check.py
+--- conflict 3 2 2
+ OURS vs base
+  @'((len(r), ': '26' -> 'BD.NJ'
+  @"['w'][:,": '' -> " k] / 255.) for k in range(4)]\n    if 'more' in b: q = np.frombuffer(b['more'], np.uint8).reshape(-1, 8); i = np.where((r['j'] >= BD.SEWN).any(1))[0]; W[i] *= 1 - q[:, 4:].sum(1, keepdims=True) / 255.; [np.add.at(W, (i, q[:, k]), q[:, 4 +"
+ THEIRS vs base
+  @"in j['groups']": '' -> " if not q.get('unless')"
+##### tools/wear/cut.py
+--- conflict 4 2 2
+ OURS vs base
+  @'; m.set_rest(r * ': '' -> '('
+  @' m.set_rest(r * .8': '' -> " if not hasattr(st, 'fall'"
+  @'m.set_rest(r * .8)': '' -> " else st.fall[1]))\n        if hasattr(st, 'fall'): D_.go(m, IDLE, 70, sub=16, damp=2.5, slip=st.fall[0])      # S.fall = (friction, creases): he shakes his legs, and cloth that has crept up falls again to where it is tied"
+  @'r * .8); ': '' -> 'of the creases this share stays\n        '
+  @'m.of; m.free(); ': 'X' -> 'st.settled'
+  @'(); X = ': 'tuck' -> 'X; return N, finish'
+  @'; X = tuck(': '' -> 'st, '
+  @'N, X, of)': '; return N, hug(N, X' -> ''
+  @'(N, X, of': ", *st.hug) if getattr(st, 'hug', None) else X, of" -> ''
+ THEIRS vs base
+  @'(); X = ': '' -> "laps(N.T, armpits(st.B, st, N.T, X, of, N.pc), of, (np.asarray(N.layer) == 2) & (np.asarray(N.region) == 0), st.learn * .01 - .12) if getattr(st, 'learn', None) else X; X = "
+  @'(N, X, of': '' -> ", gap=getattr(st, 'under_by', .0010"
+  @'N, X, of)': '' -> "); X = rims(N.T, X, of) if getattr(st, 'learn', None) else X"
+##### tools/wear/pack.py
+--- conflict 6 1 12
+ OURS vs base
+  @'D, A, x)': '' -> "\n    if getattr(st, 'holds', None):       # S.hold: what is tied fast goes with the skin under it, point for point, and what is within a finger's breadth of it very nearly so\n        pin = np.zeros(n, bool); names = {p.name: i for i, p in enumerate(st.pieces)}; pc, U = z['pc'], z['U']\n        for p, _, ed in st.holds: k = pc == names[p.name]; k = k if ed is None else k & (cKDTree(cut.even(p.edges[ed], 400)).query(U)[0] < .05); pin[of[k]] = True\n        for p in (st.ruffle[0] if getattr(st, 'ruffle', None) else ()): pin[of[pc == names[p.name]]] = True\n        i_, w_, _ = cut.nearest(x, P, B.T, .6); S_ = np.einsum('ij,ijk->ik', w_, B.w[B.T[i_]]); f = np.exp(-(cKDTree(x[pin]).query(x)[0] / .022"
+ THEIRS vs base
+  @'    ': '' -> "if getattr(st, 'learn', None): low = st.learn * .01 - .10 - y; sway = np.where((low > 0) & (reg == 0), np.maximum(sway, .92 * step(.05, .80, low)), sway)      # a long skirt hangs from the hips all round: a fold that lies near a leg swings with the rest, and the leg may push it\n    "
+  @"'tY' in z:": ' W' -> '\n        L_'
+  @' D, A, x': '' -> ", getattr(st, 'learn', None"
+  @'D, A, x)': '' -> "); k = (1 - step(st.learn * .01 - .10, st.learn * .01, x[:, 1]) if getattr(st, 'learn', None) else np.ones(n)) * (reg == 0 if getattr(st, 'learn', None) else 1.); W = W + (L_ - W) * k[:, None]\n        lay_ = np.zeros(n, int); lay_[of[::-1]] = lay[::-1]\n        if getattr(st, 'learn', None):       # cloth folded on cloth goes as one: what lies within a few centimetres shares its bones and its swing, or the two sides of a pleat pass through each other\n            m = np.where((lay_ == 2) & (reg == 0) & (x[:, 1] < st.learn * .01 - .04))[0]; t = cKDTree(x[m]); P_ = t.sparse_distance_matrix(t, .045, output_type='coo_matrix'); P_ = coo_matrix((np.exp(-(P_.data / .022) ** 2), (P_.row, P_.col)), (le"
+--- conflict 33 1 1
+ OURS vs base
+  @'': '' -> '# the ways of holding his arms at which the cloth round a shoulder is laid: as the game\'s own rig holds them (arms.json, read off in the game: each joint\'s turning against the one it hangs on, degrees; both arms at once, two ways a line)\nWAYS = [{int(k): tuple(v) for k, v in p.items()} for p in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), \'arms.json\')))]\n\n\ndef close_by(X, N, far=.011, k=14):\n    """for every point the mean of those round it that face its own way, whatever garment they are part of: layers that lie on each other are to move as one"""\n    n = len(X); d, i = cKDTree(X).query(X, k=k); w = np.exp(-(d / far) ** 2 * 2) * (np.einsum(\'ik,ijk->ij\', N, N[i]) >'
+ THEIRS vs base
+  @', A, x, ': '' -> 'low=None, '
+--- conflict 10 4 5
+ OURS vs base
+  @'        ': '' -> '# in a wave of a frill the cloth curves inward under its edge, and the turned-in edge would stand out through it: there it is laid deeper\n        at = X[u] - nu * t * 1.15 - out * inn; k, _, far_ = cut.rays(at + nu * .006, -nu, X, L0, .012); deep = np.where(k >= 0, np.clip(far_ - .006 + .5 * t[:, 0], 0, .006), 0)[:, None]\n        '
+  @' * .43), (': 'X[u]' -> 'at'
+  @'] - nu * ': 't * 1.15 - out * inn' -> 'deep'
+  @'[u], W=W': '' -> '[u], W0=W0'
+  @' b1 + m; ': '' -> 'mid = np.stack([(at - nu * deep)[inv[:, 0]], (at - nu * deep)[inv[:, 1]]]); cen = np.concatenate([mid, mid.mean(0, keepdims=True), .5 * mid.mean(0, keepdims=True) + .25 * (X[e[:, 0]] + X[e[:, 1]])[None]]); no = nu[inv[:, 0]] + nu[inv[:, 1]]; no /= np.linalg.norm(no, axis=1, keepdims=True).clip(1e-9); in_ = np.all([cut.rays(c + no * 1e-4, no, X, L0, .02)[0] >= 0 for c in cen], 0)      # what of it would still be seen from outside is left away\n        '
+  @', a2], 1)': '' -> '[in_]'
+  @', b2], 1)': '' -> '[in_'
+  @' b2], 1)]': '' -> "]); log(f'  turned-in edge: {(~in_).sum()} of {len(in_)} left away where they would show'"
+  @' k in Q}\n    ': '' -> "for lo, up, how in getattr(st, 'press', ()):       # S.press: (lower part, upper part, metres): a sleeve pressed down by the cap of the coat over it, so that it does not work out at that cap's hem when the arm moves\n        a = np.where((Q['part'] == parts.index(lo)) & (Q['W0'][:, [3, 4, 5, 6, 26, 27]].sum(1) > .5))[0]; Tu = I[0][Q['part'][I[0][:, 0]] == parts.index(up)]; k, _, _ = cut.rays(Q['X'][a], Q['N'][a], Q['X'], Tu, .03); E = under.rim(Q['X'], Tu, Q['N'])[0]\n        f = np.where(k >= 0, 1., 1 - step(0, .012, cKDTree(E).query(Q['X'][a])[0])); Q['X'][a] -= Q['N'][a] * (how * f)[:, None]\n    "
+  @'); k0 = 0': '' -> "; stiff = [np.full(len(Q['X']), -1)]"
+ THEIRS vs base
+  @'Q}\n    import solids; ': '' -> 'st.swayed = sway; '
+  @'); k0 = 0': '' -> "\n    if getattr(M, 'SOLIDFAR', None): [q.update(I1=lighter(q, M.SOLIDFAR)) for q in S0 if len(q['I1']) > 900]"
+--- conflict 1 1 2
+ OURS vs base
+  @"len(q['X']": '' -> "); q['W0'] = q['W']; stiff.append(np.full(m, len(stiff))"
+ THEIRS vs base
+  @'        ': '' -> "if getattr(st, 'learn', None) and q['part'][0] != parts.index('shoes') and (low_ := (q['X'][:, 1] < st.learn * .01 - .06) & (np.broadcast_to(q['sway'], len(q['X'])) == 0)).any(): q['sway'] = np.array(np.broadcast_to(q['sway'], len(q['X'])), float); q['sway'][low_] = sway[cKDTree(X).query(q['X'][low_])[1]]      # stitches in a hem swing with the hem\n        "
+--- conflict 6 1 1
+ OURS vs base
+  @'': '' -> 'def rest(W, j):\n    """what four() left out: the joints with the fifth to the eighth largest share, and how much of the whole each of them has (in 255ths; the four share what is left). Only for points of which one of the four is a joint of a shoulder"""\n    o = np.argsort(-W, 1)[:, 4:8]; w = np.take_along_axis(W, o, 1); own = (j >= BD.SEWN).any(1); q = np.round(w * 255).astype(int) * own[:, None]; return np.concatenate([np.where(q > 0, o, 0), q], 1)[own].astype(np.uint8)\n\n\n'
+  @'join=0., closed=None': '' -> ', lim=.022'
+ THEIRS vs base
+  @'join=0., closed=None': '' -> ', sleeves=None'
+--- conflict 2 1 2
+ OURS vs base
+  @'a fold between the ': 'thighs' -> "thighs.\n    lim (metres; a set's SKIN_TO): so far in from every edge the skin is still drawn"
+ THEIRS vs base
+  @' fold between the thighs': '' -> "\n    sleeves = (side, high), metres (a set's SLEEVES): a shift's wide sleeves are closed from the shoulder to the band at the wrist, and its body from `side` outward up to `high`"
+--- conflict 1 1 4
+ OURS vs base
+  @'[1]) & (': 'B.w' -> 'B.w26'
+ THEIRS vs base
+  @'(1) < .3)': '' -> "\n    if sleeves:\n        O = np.einsum('jab,jb->ja', B.mats(IDLE)[:, :, :3], B.O) + B.mats(IDLE)[:, :, 3]; best |= (np.abs(P[:, 0]) > sleeves[0]) & (P[:, 1] < sleeves[1]) & (P[:, 1] > .9) & (B.w[:, [i for q in 'LR' for i in BD.ARM[q]]].sum(1) < .3)\n        for el, q in ((4, 'L'), (6, 'R')): v = O[{4: 19, 6: 21}[el]] - O[el]; k = np.linalg.norm(v); best |= (B.w[:, list(BD.ARM[q])].sum(1) >= .3) & ((P - O[el]) @ (v / k) < k - .030)"
+--- conflict 3 3 3
+ OURS vs base
+  @' order: q = ': 'I' -> 'I_'
+  @"[Q['part'][": 'I' -> 'I_'
+  @' order: q = ': 'I' -> 'I_'
+  @"[Q['part'][": 'I' -> 'I_'
+  @']; far.append(q)\n    ': "hd = hidden(B, Q, I, st.parts, getattr(M, 'JOIN', 0.), getattr(M, 'CLOSED', None)); " -> ''
+  @' = hd[:k]': '' -> "; hh[:k] = under.pit(hh[:k], B.P[:k] * [-1, 1, -1], M.PIT) if hasattr(M, 'PIT') else hh[:k]"
+ THEIRS vs base
+  @" 'CLOSED', None)": '' -> ", getattr(M, 'SLEEVES', None)"
+--- conflict 2 2 2
+ OURS vs base
+  @' {}), **': '' -> "({'pit': M.PIT} if hasattr(M, 'PIT') else {}), **({'half': 1} if r['j'].max() > 25 else {}), **sewn(B, Q, r), **"
+  @'= under.split(j, raw': '' -> ', look=look'
+ THEIRS vs base
+  @' {}), **': '' -> "({'legs': 1 + max([mats.index(p.cloth) + 1 for p in st.pieces if p.layer > 2] or [0]) / 32} if getattr(st, 'learn', None) else {}), **"
+  @"'JSON', {})": '' -> ')      # legs: a skirt goes with thighs and shins, as it learned (S.learn'
+##### tools/wear/under.py
+--- conflict 33 1 8
+ OURS vs base
+  @'': '' -> 'def by_edge(P, D, E, far):\n    """is an edge of the coat this near, on cloth that faces the same way? The hem of a short sleeve lies against the ribs while the arm hangs: the ribs are not at that edge, and are seen when it lifts"""\n    X, N = E; t = cKDTree(X); return np.array([bool(q) and bool((N[q] @ d > .25).any()) for q, d in zip(t.query_ball_point(P, far), D)])\n\n\ndef band_(P, band): lo, hi, x, front = band; return (P[:, 1] > lo) & (P[:, 1] < hi) & (np.abs(P[:, 0]) > x) & (P[:, 2] > -front)\n\n\ndef pit(hide, P, band):\n    """the skin under the arms: between two heights and further than this from the middle, a garment that never comes off is closed all round, so none of it is drawn; and wha'
+  @", 'shirt'), ": '' -> 'look=None, '
+  @'), log=print):': '' -> '\n    """look: what seen() says of the points; without it, only how it all hangs at rest is asked"""'
+ THEIRS vs base
+  @'j, raw, over=': "'coat', what=('doublet', 'tunic', 'shirt')" -> 'None'
+  @'), log=print):': '' -> '\n    for o, k in OVER.items():\n        if over in (None, o): j, raw = take(j, raw, o, log=log, **k)\n    return j, raw\n\n\ndef take(j, raw, over, what, edge=EDGE, deep=DEEP, hangs=False, log=print):\n    """hangs: an apron over a skirt. Both swing alike, so what lies under it is left out all the way down; `edge` is wider there, for the one may slide on the other by that much"""'
+--- conflict 6 2 3
+ OURS vs base
+  @"']; edge = ": 'cKDTree(' -> ''
+  @'cKDTree(rim(X, coat': ')' -> ', N'
+  @'= np.zeros(n, bool': '' -> '); side_ = cov.copy('
+  @'if len(who): ': '' -> 'open_ = by_edge(X[who], N[who], edge, EDGE); '
+  @'coat, DEEP, N)': '' -> '\n    #'
+  @', DEEP, N) ': '&' -> "under a hanging arm both garments are pushed into folds and the lower one may lie outside the coat, so nothing finds the coat over it; there the set's own band counts"
+  @', N) & (': 'edge.query' -> "PIT, see pit)\n    sl = np.zeros(n, bool); [sl.__setitem__(np.cumsum(d), True) for d in j.get('sleeve', {}).values()]      # round the shoulder the heaviest joint does not tell an arm (pack.py, sewn)\n    if len(who): sleeve = sl[who]; arm = (np.isin(pt[who, 28:32], ARMS) * pt[who, 32:36]).sum(1) / 255.; ribs = band_"
+  @' (edge.query(X[who]': '' -> ", j['pit']"
+  @'(edge.query(X[who])': '' -> " & (arm < .6) & ~sleeve if 'pit' in j else np.zeros(len(who), bool); cov"
+  @'edge.query(X[who])[': '0' -> 'who'
+  @'[who])[0] ': '>' -> '='
+  @'])[0] > ': 'EDGE' -> 'cov[who] & ~open_ | ribs\n    if len(who'
+  @'[0] > EDGE)': '' -> ': side_[who] = ribs'
+ THEIRS vs base
+  @")['near']; ": 'edge' -> 'r_'
+  @"']; edge = ": 'cKDTree(' -> ''
+  @'(rim(X, coat)': '' -> '; near_ = cKDTree(r_[~((r_[:, 1] > r_[:, 1].max() - .045) & (r_[:, 2] < .02))] if hangs else r_); ed_ = np.where(X[:, 1] > r_[:, 1].max() - .19, edge * np.clip(1 - (X[:, 1] - r_[:, 1].max() + .19) / .08, .3, 1), edge) if hangs else np.full(n, edge'
+  @'(n, bool); ': '' -> 'covf = cov; '
+  @' np.unique(np.concatenate([m[': "'near'" -> 'k'
+  @"part']] in what": '' -> " for k in (('near', 'far') if hangs else ('near',))"
+  @'rays(X[who], ': 'N[who] / np.linalg.norm' -> 'outward'
+  @'[who] / np.linalg.norm(': 'N' -> 'X'
+  @'np.linalg.norm(N[who], ': 'axis=1' -> 'hangs'
+  @'], axis=1, ': 'keepdims=True).clip(1e-6' -> 'N[who]'
+  @', X, coat, ': 'DEEP' -> 'deep'
+  @' coat, DEEP, N': '' -> ', -.2 if hangs else .35'
+  @', N) & (': 'edge.query' -> 'near_.query'
+  @'])[0] > ': 'EDGE' -> 'ed_[who]'
+  @'[0] > EDGE)': '' -> '\n    if len(who) and hangs: covf = cov.copy(); covf[who] = rays(X[who], outward(X[who], hangs, N[who]), X, coat, deep, N, -.2) & (near_.query(X[who])[0] > np.where(X[who, 1] < r_[:, 1].min() + .16, .07, .022))      # from afar nobody looks under its edge, and big triangles come through it'
+--- conflict 3 1 1
+ OURS vs base
+  @' 1] > low)': '' -> "\n    # behind, high above the hem of a coat that has no slit there, the skirts of the doublet are never seen, and when he sits they would come through the coat ('behind' in the json: low, high, how far from the middle, how far from the middle to the back)\n    if len(who) and 'behind' in j: lo, hi, side, back = j['behind']; ribs = ribs | (X[who, 1] > lo) & (X[who, 1] < hi) & (np.abs(X[who, 0]) < side) & (X[who, 2] > back)"
+ THEIRS vs base
+  @'    if len(who)': '' -> ' and not hangs'
+--- conflict 2 1 1
+ OURS vs base
+  @' .012)]) & ': '' -> '~open_ | ribs\n    if len'
+  @'.012)]) & (': 'edge.query' -> 'who) and look is not None: cov[who] = np.where((sleeve | (arm > .5)) & ~ribs, False, cov[who]) | ~look[who] & (sway[cu][cKDTree(X[cu]).query'
+  @'edge.query(X[who])[': '0' -> '1]] < .03) & (X[who, 1'
+  @'])[0] > ': 'EDGE' -> 'low'
+  @'[0] > EDGE)': '' -> '      # the trunk as it hangs; and whatever nobody ever sees'
+ THEIRS vs base
+  @'.012)]) & (': 'edge.query' -> 'near_.query'
+  @'])[0] > ': 'EDGE' -> 'ed_[who]'
+--- conflict 5 1 1
+ OURS vs base
+  @'        ': '' -> "flank = {k: side_[m[k]].any(1) & (cov[m[k]].sum(1) >= 2) & (X[m[k]][:, :, 1].mean(1) < FLANK[0]) & (X[m[k]][:, :, 2].mean(1) > FLANK[1]) & (np.abs(X[m[k]][:, :, 0].mean(1)) < FLANK[2]) if look is not None else np.zeros(len(m[k]), bool) for k in ('near', 'far')}; "
+  @'k]].all(1) ': '' -> '| flank[k] '
+  @') for k in ': '' -> 'flank}\n        if look is not None:                      # a small piece in the middle of what is seen is seen too '
+  @' for k in (': '' -> 'not under the arm: there the coat is always closed)\n            for k in c:\n                t = m[k][c[k]]\n                if len(t): u = np.unique(np.round(X[t] * 5e3).astype(np.int64).reshape(-1, 3), axis=0, return_inverse=True)[1].reshape(-1, 3); g = connected_components(coo_matrix((np.ones(2 * len(u)), (u[:, [0, 1]].T.ravel(), u[:, [1, 2]].T.ravel())), (u.max() + 1,) * 2), directed=False)[1][u[:, 0]]; c[k][np.where(c[k])[0][(np.bincount(g)[g] < (60 if k == '
+  @"k in ('near'": ',' -> ''
+  @"in ('near', ": "'far'" -> 'else 16'
+  @"near', 'far')": '}' -> ') & ~flank[k][c[k]]]] = False'
+ THEIRS vs base
+  @'c = {k: ': '' -> '('
+  @' = {k: cov': '' -> " if k == 'near' or not hangs else covf)"

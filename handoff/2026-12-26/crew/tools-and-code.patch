@@ -588,7 +588,7 @@ diff --git a/tools/wear/bake.py b/tools/wear/bake.py
 index 78dd0b6..18bc4da 100644
 --- a/tools/wear/bake.py
 +++ b/tools/wear/bake.py
-@@ -18,8 +18,8 @@ os.environ.setdefault('MESHOPT', '/tmp/claude-0/s/205418869059/scratchpad/esb/no
+@@ -18,8 +18,8 @@ os.environ.setdefault('MESHOPT', '$S/esb/no
  mean = lambda of, a: np.stack([np.bincount(of, a[:, k]) for k in range(a.shape[1])], 1) / np.bincount(of)[:, None]
  
  
