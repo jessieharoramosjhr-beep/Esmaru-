@@ -76,6 +76,7 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
 - **To try values live:** `TLIGHT16.M` (`ex` the eye, `haze`, `dim`, `glow`, `roof`, `ms` its own cost). `TLIGHT16.M.on=false` turns it off.
 - **Tests (`tests/true-light.cjs`), 25 Dec:** sun, shade, fog, fire and eye pass, each in a run of its own, on the build before the last merge with main. After the merge the pictures were taken again (PART=look), and smooth-frame.cjs passes alone. On a slow machine PART=look is too long for one run: use HOURS=dawn,noon,evening and HOURS=night.
 - **Mended on the last day, so nobody mends it back:** (1) nobody threw a shadow by a fire in ordinary play: the table asked for `C117.depth`, which is 1 in every drawn frame; it asks for `C117.stage` and `CM117.on` now. (2) People a scene has put out of sight (`C117.hid`) throw none. (3) The player's shadow is as tall as their eyes are high. (4) The night mist swallowed firelight: `TLIGHT16.mist` lights it round the three nearest fires (014). (5) The glow in the haze (`l116air` in 031, and the sky's copy) had no end and made a disc at the lamp: it ends at six tenths of the fire's reach. (6) People, cloth and the hand no longer turn blue at night (`post`, 000).
+- **Mended 26 Dec:** everybody with a model of their own stood out of doors flat and orange. The light's table lay in the texture slot where skins, eyes, clothes and leaves keep their relief picture; it has slot 15 to itself now. And the opened eye multiplied skin that was already bent for the screen. `docs/LIGHT.md`, "Skin in the light". `PART=skin node tests/true-light.cjs` looks at every draw and fails if it happens again.
 - **If something looks wrong:** `TLIGHT16.M.on=false` in the console says whether this light is the cause.
 - **Known:** the sun's glare at dawn is still wide. Calima (Saharan dust) is researched and not built. The time caves have their own dark look and were not relit. No real phone or graphics card tried.
 
@@ -146,7 +147,7 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
 - **Seen, not from the beard, not mended:** a scene opened from the list of actions shows the pad's gold ring round its words until the next press. When the days of a moustache and tuft are over it turns into a natural beard with bare cheeks, another file, so its form changes at a glance.
 - **Next:** 1. apply the brief pages (`tools/briefs/lead_page.py`); 2. lip, chin and cheeks cut each to a length the player picks, as in the game Jessie named; 3. a barber on the island, and shaving for other men; 4. HAIRGROW16.
 - **After the last merge** (26 Dec): parts 1 to 3 of `tests/beard.cjs` run again on the version that went live, 37 checks pass; title screen opened.
-- **Seen while testing, not from the beard, cause not found yet:** since the merge with the true light, his and Gil's skin looks yellower and flatter in some places by day (compare the pictures in `qa/beard/play.jpg`). Being looked into.
+- **Seen while testing, not from the beard, and mended on 26 Dec:** his and Gil's skin was yellow and flat by day after the merge with the true light (see True light, above). `qa/beard/play.jpg` was taken before that mend.
 
 ## Every heir is a person of their own, 25 Dec: BUILT
 

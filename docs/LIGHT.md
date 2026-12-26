@@ -53,6 +53,13 @@ extremely photo realistic on the water".
   fade to ghosts.
 - **Homes' turf banks.** The cut upright face is lit as an upright face and shows its earth.
 - **The eye.** Opens in deep shade, closes in full sun, over about a second, and closes further when you look toward a low sun.
+- **Skin in the light (26 Dec).** For a day everybody with a model of their own stood out of doors flat and orange. Two causes:
+  - *The slot.* The table of far shade and open sky lay in texture slot 1, where every skin, eye, sewn garment and leaf puts its own relief picture while it is drawn. So they read the bumps of their own skin as the shade of the hills: no sun on them at noon in the open, only light thrown back by the
+    ground. Now it has slot 15 to itself (`TLIGHT16.SLOT`), and the photograph on a made face (042), which was there, uses slot 0 and gives it back. `PART=skin node tests/true-light.cjs` looks at every draw and fails if any program finds another picture there. **Taken:** 0 to 8, paths 9, ground 10 to 12, sea mist 13 and 14, this
+    table 15. A new picture on a lit program must not take one of the last seven.
+  - *The eye.* `lsOut` (055zzz7a) hands `post()` a colour already bent for the screen. Multiplied by the opened eye after that, red ran into its ceiling while green and blue went on up: brown skin of (117,76,50) came out as (161,124,96). Now the light itself is raised first, by the power that brightens grey ground as much, and
+    the factor is divided out again: (168,112,85), the same brown in more light. And the open sky (`l116open`) dims the sky's light on people under trees and cliffs as it does on the ground. The sums: `python tools/leads/colour_fit.py eye`.
+  - *Left:* where only bounced light reaches skin (under a chin, hands low down) it is still a little ochre.
 - **Water.** Fires and lamps draw a broken path on it. Waves leaning toward you against a low sun glow green. Nets of light move over a shallow bed.
 
 - **One haze.** Homes, walls, stones, trees and people fade at the same distances as the ground they stand on.
