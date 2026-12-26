@@ -68,9 +68,9 @@ const T=setTimeout(()=>{console.log('TIMEOUT');process.exit(2);},Number(process.
  await button(2);assert.equal(await ev(`ALVARO_WEAR.state().hat`),false);
  await button(1);assert.equal(await ev(`ALVARO_WEAR.active`),false);assert.equal(await ev(`cv.style.transform`),'');pass('Xbox B leaves the water');
  await ev(`closePanel();paused=inMenu=false;`);await frames(10);await shot('6-third-person-no-cap');
- // how dirty he is is what is drawn: the default of the oldest light (45 %) used to win over it. What has stuck to him stays until he washes
+ // how dirty he is is what is drawn: the default of the oldest light (45 %) used to win over it. What has stuck to him stays until he washes: at the end of the bathing scene (finishing), for the call by itself only begins it (055zn)
  await ev(`(HH.on('drawHumanMesh:after',d=>{if(d&&d.uid===playerDNA().uid)window.__dirt16=gl.getUniform(HU.prog.p,HU.prog.u.uDirt)},{id:'outfitTest:dirt',owner:'claudeB',order:9}),window.__keep16=law.dirt,1)`);
- for(const [d,lo,hi] of [[80,.7,.9],[0,0,.08]]){await ev(d?`(law.dirt=${d},1)`:`(hyg107Wash(P,'water'),1)`);await frames(3);const got=await page.evaluate(()=>window.__dirt16);assert.ok(got>=lo&&got<=hi,'dirt '+d+' is drawn as '+got);}await ev(`(law.dirt=__keep16,1)`);pass('his dirt is drawn as much as there is');
+ for(const [d,lo,hi] of [[80,.7,.9],[0,0,.08]]){await ev(d?`(law.dirt=${d},1)`:`(RIVER_BATH.finishing=true,hyg107Wash(P,'water'),RIVER_BATH.finishing=false,1)`);await frames(3);const got=await page.evaluate(()=>window.__dirt16);assert.ok(got>=lo&&got<=hi,'dirt '+d+' is drawn as '+got);}await ev(`(law.dirt=__keep16,1)`);pass('his dirt is drawn as much as there is');
 
  // river bathing: he wades in, washes in his own linen, and the outfit is back on afterwards
  if(!await ev(`RIVER_BATH.canStart()`))await ev(`(()=>{let at=null,best=Infinity;for(let x=3;x<SX-3;x++)for(let z=3;z<SZ-3;z++){const dd=(x-P.x)**2+(z-P.z)**2;if(dd>=best||dd>9000)continue;const y=groundY(x,z)+1;if(!waterAt(x+.5,y+.1,z+.5))continue;const s=sw119Surface(x+.5,y+.35,z+.5);if(s==null||s-y<.15||s-y>1.4)continue;best=dd;at=[x+.5,y,z+.5]}if(at){P.x=at[0];P.y=at[1]+.02;P.z=at[2];P.vx=P.vy=P.vz=0}return !!at})()`),await frames(4);
