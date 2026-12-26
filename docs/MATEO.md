@@ -148,6 +148,16 @@ open questions are listed in §9; nothing there is settled here.
   nothing of the supplied model is on the screen any more. Real lids, lips, teeth, eyes and lashes: his face moves with mood, talk, blink
   and gaze as Lisuna's does. The research behind it: [CASTILIAN-FACES.md](research/CASTILIAN-FACES.md) and
   [NOSE-ANATOMY.md](research/NOSE-ANATOMY.md). The game draws every body 7 % narrower than it is made; for him that is undone.
+- **His bare body, made anew on 26 Dec 2026** (Jessie: "Fix his body model (s) to fit that photo realism"). What bodies do, with sources: [BODY-ANATOMY.md](research/BODY-ANATOMY.md). He stays the man of
+  `concepts/mateo/body-sheet.png`: lean, not built up. He is never undressed below the waist.
+  - **Shape:** four times as many points where it shows; muscles, ribs, collar bones, cords, navel and toes laid under the skin by numbers (`tools/people/anatomy.py`), measured against the sheet (`outline.py`).
+  - **How he moves:** skin joints between his bones (BODYJOINT16, `055zzz7q`), so elbow, knee, hip and shoulder keep their thickness where they bend.
+  - **Skin:** colour, relief and shine of his whole body in pictures of their own (`paint_body.py`), and one small picture of skin grain for close up. Computers load them at 2048, phones the colour at 1024 and the relief at half that; they come with him and stay.
+  - **States:** fat, starved and strong each have a form of their own, not only a thickness (`055zzp`, `layers`). Water runs off him in beads and streaks and leaves high, open places first; sweat, dirt, blood and wounds lie on the same skin, hands and forearms in one smear (WATER in `055zzz7l`, LEADSKIN16, HANDSKIN). He is drawn as dirty as he is: until 26 Dec an old default won over it, and he stood half dirty after a bath and no dirtier after a day's digging (`055zm`).
+  - **Hair on his body:** real hairs, chest to toes (BODYHAIR16, `055zzz7r`), none under cloth.
+  - **Linen:** sewn breeches under everything ([CLOTHING.md](CLOTHING.md), "Mateo's linen").
+  - **Washing:** his hands lie on his skin and go over it, elbows hanging (`055zn`).
+  - **Made with** `tools/people/mateo.sh`, one command. **Test:** `tests/mateo-body.cjs`, sheet `qa/mateo/body.jpg`; also `mateo-model`, `body-hair`, `mateo-linen`, `river-bath`.
 - **The supplied 2K model and hairpiece** ([ALVARO-APPEARANCE.md](ALVARO-APPEARANCE.md); CHANGES 1.14.3) still stand under the poses and are
   what is drawn beyond 26 m (12 m on phones) or if a file never comes. `055ztb` keeps his body on old saves.
 - **Clothes** (rules and pictures: [CLOTHING.md](CLOTHING.md)): his everyday wear is cut and sewn for his own body (`mateo-day`, WEAR16, from
