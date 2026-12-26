@@ -1,5 +1,7 @@
 # Instructions for every agent working on Esmaru
 
+[**Unfinished work and agent claims**](docs/unfinished-work.md) — Check for existing claims before starting. Update your task and link the detailed handoff at each checkpoint.
+
 Read and follow [`CLAUDE.md`](CLAUDE.md). It is the standard for all work in this repository, whoever does it: Claude,
 Codex or any other agent.
 

@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/scripts/README.md](../../scripts/README.md) | 3470 |
+| [docs/scripts/README.md](../../scripts/README.md) | 4109 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx) | 131315 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/README.md](../../scripts/lisuna/day-01/a-broken-thread/README.md) | 805 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/dialogue.md](../../scripts/lisuna/day-01/a-broken-thread/dialogue.md) | 1771 |
@@ -22,7 +22,7 @@
 | [docs/scripts/lisuna/day-01/crawl-to-the-trees/dialogue.md](../../scripts/lisuna/day-01/crawl-to-the-trees/dialogue.md) | 2683 |
 | [docs/scripts/lisuna/day-01/crawl-to-the-trees/elevenlabs.md](../../scripts/lisuna/day-01/crawl-to-the-trees/elevenlabs.md) | 4518 |
 | [docs/scripts/lisuna/day-01/follow-aulinai/Esmaru_Follow_Aulinai_ElevenLabs_for_iPhone.docx](../../scripts/lisuna/day-01/follow-aulinai/Esmaru_Follow_Aulinai_ElevenLabs_for_iPhone.docx) | 39249 |
-| [docs/scripts/lisuna/day-01/follow-aulinai/Esmaru_Follow_Aulinai_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/follow-aulinai/Esmaru_Follow_Aulinai_Playable_Scene_and_Voice_Lines.docx) | 199522 |
+| [docs/scripts/lisuna/day-01/follow-aulinai/Esmaru_Follow_Aulinai_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/follow-aulinai/Esmaru_Follow_Aulinai_Playable_Scene_and_Voice_Lines.docx) | 199527 |
 | [docs/scripts/lisuna/day-01/follow-aulinai/README.md](../../scripts/lisuna/day-01/follow-aulinai/README.md) | 1290 |
 | [docs/scripts/lisuna/day-01/follow-aulinai/dialogue.md](../../scripts/lisuna/day-01/follow-aulinai/dialogue.md) | 1756 |
 | [docs/scripts/lisuna/day-01/follow-aulinai/elevenlabs.md](../../scripts/lisuna/day-01/follow-aulinai/elevenlabs.md) | 5126 |
@@ -47,8 +47,8 @@
 | [docs/scripts/lisuna/day-02/the-long-way/README.md](../../scripts/lisuna/day-02/the-long-way/README.md) | 986 |
 | [docs/scripts/lisuna/day-02/the-long-way/dialogue.md](../../scripts/lisuna/day-02/the-long-way/dialogue.md) | 10862 |
 | [docs/scripts/lisuna/day-02/the-long-way/elevenlabs.md](../../scripts/lisuna/day-02/the-long-way/elevenlabs.md) | 27336 |
-| [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/Esmaru_The_Sisters_Free_on_Paper_Playable_Scene_and_Codex_Brief.docx](../../scripts/lisuna/day-02/the-sisters-free-on-paper/Esmaru_The_Sisters_Free_on_Paper_Playable_Scene_and_Codex_Brief.docx) | 2887753 |
-| [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/README.md](../../scripts/lisuna/day-02/the-sisters-free-on-paper/README.md) | 3137 |
+| [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/Esmaru_The_Sisters_Free_on_Paper_Playable_Scene_and_Codex_Brief.docx](../../scripts/lisuna/day-02/the-sisters-free-on-paper/Esmaru_The_Sisters_Free_on_Paper_Playable_Scene_and_Codex_Brief.docx) | 2887859 |
+| [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/README.md](../../scripts/lisuna/day-02/the-sisters-free-on-paper/README.md) | 3436 |
 | [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/castilian-sounds.md](../../scripts/lisuna/day-02/the-sisters-free-on-paper/castilian-sounds.md) | 7885 |
 | [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/dialogue.md](../../scripts/lisuna/day-02/the-sisters-free-on-paper/dialogue.md) | 6241 |
 | [docs/scripts/lisuna/day-02/the-trade/README.md](../../scripts/lisuna/day-02/the-trade/README.md) | 9117 |
@@ -88,11 +88,16 @@
 | [docs/scripts/mateo/ash-vale/four-men/README.md](../../scripts/mateo/ash-vale/four-men/README.md) | 2426 |
 | [docs/scripts/mateo/ash-vale/four-men/castilian-sounds.md](../../scripts/mateo/ash-vale/four-men/castilian-sounds.md) | 10541 |
 | [docs/scripts/mateo/ash-vale/four-men/dialogue.md](../../scripts/mateo/ash-vale/four-men/dialogue.md) | 7762 |
+| [docs/scripts/mateo/ash-vale/what-she-said/Esmaru_What_She_Said_ElevenLabs_for_iPhone.docx](../../scripts/mateo/ash-vale/what-she-said/Esmaru_What_She_Said_ElevenLabs_for_iPhone.docx) | 49696 |
+| [docs/scripts/mateo/ash-vale/what-she-said/Esmaru_What_She_Said_Playable_Scene_and_Voice_Lines.docx](../../scripts/mateo/ash-vale/what-she-said/Esmaru_What_She_Said_Playable_Scene_and_Voice_Lines.docx) | 61602 |
+| [docs/scripts/mateo/ash-vale/what-she-said/README.md](../../scripts/mateo/ash-vale/what-she-said/README.md) | 3350 |
+| [docs/scripts/mateo/ash-vale/what-she-said/dialogue.md](../../scripts/mateo/ash-vale/what-she-said/dialogue.md) | 14299 |
+| [docs/scripts/mateo/ash-vale/what-she-said/elevenlabs.md](../../scripts/mateo/ash-vale/what-she-said/elevenlabs.md) | 29072 |
 | [docs/scripts/mateo/ash-vale/what-you-paid-for/Esmaru_What_You_Paid_For_Playable_Scene_and_Codex_Brief.docx](../../scripts/mateo/ash-vale/what-you-paid-for/Esmaru_What_You_Paid_For_Playable_Scene_and_Codex_Brief.docx) | 575919 |
-| [docs/scripts/mateo/ash-vale/what-you-paid-for/README.md](../../scripts/mateo/ash-vale/what-you-paid-for/README.md) | 3117 |
-| [docs/scripts/mateo/ash-vale/what-you-paid-for/castilian-sounds.md](../../scripts/mateo/ash-vale/what-you-paid-for/castilian-sounds.md) | 12459 |
+| [docs/scripts/mateo/ash-vale/what-you-paid-for/README.md](../../scripts/mateo/ash-vale/what-you-paid-for/README.md) | 3448 |
+| [docs/scripts/mateo/ash-vale/what-you-paid-for/castilian-sounds.md](../../scripts/mateo/ash-vale/what-you-paid-for/castilian-sounds.md) | 12458 |
 | [docs/scripts/mateo/ash-vale/what-you-paid-for/dialogue.md](../../scripts/mateo/ash-vale/what-you-paid-for/dialogue.md) | 8190 |
-| [docs/scripts/mateo/voyage/what-did-he-say/Esmaru_What_Did_He_Say_Playable_Scene_and_Codex_Brief.docx](../../scripts/mateo/voyage/what-did-he-say/Esmaru_What_Did_He_Say_Playable_Scene_and_Codex_Brief.docx) | 988097 |
-| [docs/scripts/mateo/voyage/what-did-he-say/README.md](../../scripts/mateo/voyage/what-did-he-say/README.md) | 2237 |
-| [docs/scripts/mateo/voyage/what-did-he-say/castilian-sounds.md](../../scripts/mateo/voyage/what-did-he-say/castilian-sounds.md) | 9131 |
-| [docs/scripts/mateo/voyage/what-did-he-say/dialogue.md](../../scripts/mateo/voyage/what-did-he-say/dialogue.md) | 5508 |
+| [docs/scripts/mateo/voyage/what-did-he-say/Esmaru_What_Did_He_Say_Playable_Scene_and_Codex_Brief.docx](../../scripts/mateo/voyage/what-did-he-say/Esmaru_What_Did_He_Say_Playable_Scene_and_Codex_Brief.docx) | 988485 |
+| [docs/scripts/mateo/voyage/what-did-he-say/README.md](../../scripts/mateo/voyage/what-did-he-say/README.md) | 2731 |
+| [docs/scripts/mateo/voyage/what-did-he-say/castilian-sounds.md](../../scripts/mateo/voyage/what-did-he-say/castilian-sounds.md) | 9840 |
+| [docs/scripts/mateo/voyage/what-did-he-say/dialogue.md](../../scripts/mateo/voyage/what-did-he-say/dialogue.md) | 5912 |

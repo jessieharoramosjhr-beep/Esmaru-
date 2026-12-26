@@ -12,6 +12,8 @@
 | [docs/concepts/lisuna/Lisuna.glb](../../concepts/lisuna/Lisuna.glb) | 10098768 |
 | [docs/concepts/lisuna/README.md](../../concepts/lisuna/README.md) | 1627 |
 | [docs/concepts/lisuna/front.png](../../concepts/lisuna/front.png) | 684140 |
+| [docs/concepts/lisuna/outfits/hide-top.png](../../concepts/lisuna/outfits/hide-top.png) | 2072382 |
+| [docs/concepts/lisuna/outfits/palm-top.png](../../concepts/lisuna/outfits/palm-top.png) | 2057886 |
 | [docs/concepts/lisuna/portrait.png](../../concepts/lisuna/portrait.png) | 731705 |
 | [docs/concepts/lisuna/rear.png](../../concepts/lisuna/rear.png) | 666282 |
 | [docs/concepts/mateo/body-sheet.png](../../concepts/mateo/body-sheet.png) | 1975419 |
