@@ -11,12 +11,17 @@
    Research: docs/CLOTHING.md (goat hide, palm and rush of the Canaries).
    Frame rules: one file of points and one picture for all of it (a phone gets the 1024 one), five to eight small draws, no
    allocation in a frame. The old outfit worn whole is still drawn by 055zzz7 in one call, exactly as before.
-   Old saves: she keeps on what she had on when they were made.
+   What each thing does (Jessie: "Weather and people"): `body()` gives the cold of FIRE16 (055zzk) how warm she is dressed, how much of that is lost when it is
+   wet, how much wind comes through and how hot it is in the sun. All those numbers are [G]. The closet itself is 055zzzzzzg.
+   The save: clothes16 { top, skirt, cape }. A save made before this file has none, and there she keeps on what she had on: her old outfit.
    ===================================================================================================================== */
 const CLOTHES16 = (() => {
   'use strict';
   const TOPS = { palm: 'The palm leaves', hide: 'The goat hide', old: 'The one like Aulinai\'s' }, SKIRTS = { short: 'The short one', old: 'The long one' };
-  const fresh = () => ({ top: 'palm', skirt: 'short' });
+  const fresh = () => ({ top: 'palm', skirt: 'short', cape: 0 });
+  /* [G] warm: degrees of cold it keeps off. soak: how much of that is gone when it is wet through. wind: how much of the wind still gets to her. hot: degrees it adds in the sun.
+     What everybody else wears counts as 8, .65, 1 and 0 (055zzk), and so did hers until now */
+  const FEEL = { palm: { warm: 1, soak: 1, hot: 0 }, hide: { warm: 3, soak: .7, hot: .6 }, 'old': { warm: 4, soak: .65, hot: 1 }, short: { warm: 1.6, soak: .5, hot: 0 }, long: { warm: 3, soak: .6, hot: .5 }, cape: { warm: 6.5, soak: .55, hot: 3.2 } };
   const api = { TOPS, SKIRTS, on: true, err: null, ready: false, draws: 0, give: 0, st: fresh() };
   const ROOT = (typeof LISUNA_BODY !== 'undefined' && LISUNA_BODY.root) || 'characters/lisuna/';
   let J = null, vb = null, ib = null, tex = null;
@@ -80,7 +85,28 @@ const CLOTHES16 = (() => {
   }
   /* its handle shows when the knife is hers and not in her hand */
   api.knife = () => { try { const r = typeof SAFE16 !== 'undefined' ? SAFE16.rec() : null; return !r || r.x === null || !!r.knife; } catch (_) { return true; } };
+  /* all of it together, written into one object that is kept */
+  const FELT = { warm: 8, soak: .65, wind: 1, hot: 0 };
+  api.feel = FEEL; api.body = () => {
+    const a = FEEL[api.st.top] || FEEL.old, b = api.st.skirt === 'old' ? FEEL.long : FEEL.short, c = api.st.cape ? FEEL.cape : null, w = 1 + a.warm + b.warm + (c ? c.warm : 0);
+    FELT.warm = w; FELT.soak = (a.warm * a.soak + b.warm * b.soak + (c ? c.warm * c.soak : 0)) / w; FELT.wind = c ? .45 : 1; FELT.hot = a.hot + b.hot + (c ? c.hot : 0); return FELT;
+  };
+  /* a garment on a peg: every bone the same, so it hangs as one thing; flat, because nobody is in it. M: where its rest place goes (4 by 4, by columns) */
+  let hung = null; const ON = { palm: ['palm'], hide: ['hide'], short: ['skirt'], sash: ['sash'], kit: ['kit'], oldtop: ['oldtop', 'oldflap'], oldskirt: ['oldskirt', 'oldsash'] };   /* her necklace stays on her */
+  api.ON = ON; api.hang = (pr, what, M, c, oldTex, attrs) => {
+    const O = LISUNA_BODY.origins, own = HU.bones, L = ON[what]; if (!api.ready || !O || !own || !L) return false; if (!hung || hung.length !== own.length) hung = new Float32Array(own.length);
+    for (let i = 0; i < O.length; i++) { const k = i * 16, o = O[i]; for (let q = 0; q < 12; q++) hung[k + q] = M[q]; for (let q = 0; q < 3; q++) hung[k + 12 + q] = M[12 + q] + M[q] * o[0] + M[4 + q] * o[1] + M[8 + q] * o[2]; hung[k + 15] = 1; }
+    const isOld = what === 'oldtop' || what === 'oldskirt', P = isOld ? J.oldparts : J.parts; HU.bones = hung; try { rig97Upload(pr); } finally { HU.bones = own; }
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); attrs(pr.a, isOld ? c.vb : vb); gl.bindTexture(gl.TEXTURE_2D, isOld ? oldTex : tex); gl.uniform1f(pr.u.uRough, J.rough); for (let i = 0; i < L.length; i++) { const q = P[L[i]]; gl.drawElements(gl.TRIANGLES, q[1], gl.UNSIGNED_SHORT, q[0] * 2); } return true;
+  };
+  api.reset = () => { Object.assign(api.st, fresh()); };
   api.wear = (top, skirt) => { if (top && TOPS[top]) api.st.top = top; if (skirt && SKIRTS[skirt]) api.st.skirt = skirt; };
+  /* ---------- the save ---------- */
+  try {
+    HH.on('extSave:filter', d => { try { if (d) d.clothes16 = { top: api.st.top, skirt: api.st.skirt, cape: api.st.cape ? 1 : 0 }; } catch (_) {} return d; }, { id: 'extSave@clothes16', owner: 'claudeA', order: 99562 });
+    HH.on('extLoad:after', d => { try { const c = d && d.clothes16; if (c && typeof c === 'object') { api.st.top = Object.prototype.hasOwnProperty.call(TOPS, c.top) ? c.top : 'old'; api.st.skirt = Object.prototype.hasOwnProperty.call(SKIRTS, c.skirt) ? c.skirt : 'old'; api.st.cape = c.cape ? 1 : 0; } else { api.st.top = api.st.skirt = 'old'; api.st.cape = 0; } } catch (x) { api.err = 'load ' + x; } }, { id: 'extLoad@clothes16', owner: 'claudeA', order: 99563 });
+    HH.on('startGame:before', () => { try { api.reset(); } catch (_) {} }, { id: 'startGame@clothes16', owner: 'claudeA', order: 99564 });
+  } catch (x) { api.err = 'hooks ' + x; }
   if (typeof LISUNA_BODY !== 'undefined') LISUNA_BODY.dress = draw;
   if (typeof window !== 'undefined') window.CLOTHES16 = api; HH.clothes16 = api; return api;
 })();

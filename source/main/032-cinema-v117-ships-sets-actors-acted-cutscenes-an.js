@@ -55,7 +55,7 @@ function air117Tick(dt) {
 /* wind at a point, metres per second: the mean flow, gusts that travel downwind across the vale, and a small eddy */
 function wind117(x, y, z, out) {
   out = out || [0, 0, 0];
-  if (S.wind117 === false || (typeof IN !== 'undefined' && IN.on)) { out[0] = out[1] = out[2] = 0; return out; }
+  if (S.wind117 === false || (typeof IN !== 'undefined' && IN.on) || (typeof C117 !== 'undefined' && C117.stage && C117.stage.still16)) {   /* still16: a scene inside a house */ out[0] = out[1] = out[2] = 0; return out; }
   const t = AIR117.t, c = Math.cos(AIR117.dir), s = Math.sin(AIR117.dir), along = x * c + z * s, across = -x * s + z * c;
   const g1 = Math.sin(along * .21 - t * 1.7 + Math.sin(across * .13 + t * .2) * 1.6), g2 = Math.sin(along * .53 - t * 3.1 + across * .31), g3 = Math.sin(t * .37 + across * .05);
   const gust = Math.max(.25, 1 + .42 * g1 + .18 * g2 + .22 * g3);

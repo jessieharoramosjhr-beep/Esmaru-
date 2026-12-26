@@ -273,13 +273,13 @@ const BEARD16 = (() => {
   const NAMES = { shaved: 'Shave it off', short: 'Cut it short', stubble: 'Cut it down to stubble', boxed: 'Square it off', tuft: 'Leave a moustache and a tuft', point: 'Draw it to a point', goatee: 'Scrape the cheeks, keep the goatee' };
   function row() { if (!founder()) return null; return { id: 'beard16', n: 'Your beard', note: style(seen() !== 'natural' ? seen() : stage()).name, fn: () => menu() }; }
   function menu(said) {
-    const k = knife(), c = conditions(), now0 = form(), rows = []; scene.on = !!k; scene.phase = 'menu'; scene.c = c; scene.kn = k; SELF.held = k ? 'knife' : null; api.view = true; document.body.classList.add('beard16');
+    scene.job = null; const k = knife(), c = conditions(), now0 = form(), rows = []; scene.on = !!k; scene.phase = 'menu'; scene.c = c; scene.kn = k; SELF.held = k ? 'knife' : null; api.view = true; document.body.classList.add('beard16');
     if (k) for (const to of ['shaved', 'goatee', 'stubble', 'short', 'boxed', 'tuft', 'point']) if (can(to)) rows.push({ id: 'cut16-' + to, n: to === now0 ? 'Tidy its edges' : NAMES[to], fn: () => begin(to) });
     if (mm() > 6 && (holds() || st().wet < .3) || st().nick && !st().nick.washed) rows.push({ id: 'cut16-wash', n: 'Wash it out', fn: () => { wash(1); water(); menu('The water comes away cloudy, then clear.'); } });
     if (!rows.length) rows.push({ id: 'cut16-leave', n: 'Leave it', fn: close });
     ALVARO_WEAR.page = { title: 'Your beard', note: said || face() + ' ' + (k ? can('shaved') ? hands(c) : '' : 'You have no knife. A sword is no razor.'), rows, back: close, leave: rows[0].id === 'cut16-leave' ? 'Back' : 'Leave it' }; ALVARO_WEAR.select(0);
   }
-  function close() { scene.on = false; scene.phase = ''; api.view = false; document.body.classList.remove('beard16'); SELF.L.to = SELF.R.to = 0; SELF.L.w = SELF.R.w = 0; ALVARO_WEAR.page = null; ALVARO_WEAR.select(0); }
+  function close() { scene.on = false; scene.job = null; scene.phase = ''; api.view = false; document.body.classList.remove('beard16'); SELF.L.to = SELF.R.to = 0; SELF.L.w = SELF.R.w = 0; ALVARO_WEAR.page = null; ALVARO_WEAR.select(0); }
   function aim(q, u) {   /* the edge at u of its way down a stroke */
     const a = SELF.R, k = ease(u); put(a.C, q.a[0] + (q.b[0] - q.a[0]) * k, q.a[1] + (q.b[1] - q.a[1]) * k, q.a[2] + (q.b[2] - q.a[2]) * k); put(a.D, q.d[0], q.d[1], q.d[2]); put(a.S, q.b[0] - q.a[0], q.b[1] - q.a[1], q.b[2] - q.a[2]); SELF.Yaw = q.yaw; SELF.Pitch = q.pitch;
     /* the other hand draws the skin tight on the far side */
@@ -310,7 +310,8 @@ const BEARD16 = (() => {
     scene.phase = 'done'; ALVARO_WEAR.page = { title: 'Your beard', note: 'One side sits higher than the other.' + cut, back: () => menu(), rows: [again ? { id: 'cut16-level', n: 'Take the other side down to match', fn: () => { set(three().map(x => x * .72)); begin(to); } } : { id: 'cut16-off', n: 'Cut it short and be done', fn: () => begin(v > 11 ? 'short' : 'shaved') }, { id: 'cut16-keep', n: 'Leave it crooked', fn: () => menu() }] }; ALVARO_WEAR.select(0);
   }
   function sceneTick(dt) {
-    if (!scene.on) return; if (!ALVARO_WEAR.active || !ALVARO_WEAR.page) { /* hit, or called away */ if (scene.i > 0 && (scene.phase === 'wait' || scene.phase === 'stroke')) st().crooked = true; scene.on = false; api.view = false; document.body.classList.remove('beard16'); return; } scene.t += dt; const a = SELF.R, plan = PLAN[scene.to];
+    if (!scene.on) return; if (scene.job) { if (!ALVARO_WEAR.active || !ALVARO_WEAR.page) { const j = scene.job; close0(); j.left(); } else scene.job.tick(dt); return; }      /* his hair at the same water, with the same hands: 055zzz7p */
+    if (!ALVARO_WEAR.active || !ALVARO_WEAR.page) { /* hit, or called away */ if (scene.i > 0 && (scene.phase === 'wait' || scene.phase === 'stroke')) st().crooked = true; scene.on = false; api.view = false; document.body.classList.remove('beard16'); return; } scene.t += dt; const a = SELF.R, plan = PLAN[scene.to];
     if (scene.phase === 'menu' || scene.phase === 'done') { SELF.R.to = SELF.L.to = 0; SELF.Yaw = SELF.Pitch = 0; return; }
     const q = STROKE[plan[scene.i]];
     if (scene.phase === 'wait') { aim(q, 0); scene.osc += dt; const T = shake(scene.c), duty = cl(.16 + T * 1.05, .16, .74), was = scene.steady; scene.steady = (scene.osc % 2.9) / 2.9 >= duty;
@@ -329,7 +330,7 @@ const BEARD16 = (() => {
   { const vm = drawViewModel; drawViewModel = function () { if (gil.on) return; return vm.apply(this, arguments); }; }
   { const dp = drawProps; drawProps = function () { const r = dp.apply(this, arguments); if (gil.on) try { gilDraw(); } catch (x) { fail(x); } return r; }; }
   HH.on('drawAmbient:after', L => { const r = gil.on ? GILS : ALVARO_WEAR.active && scene.on ? SELF : null; if (!r && !gil.on) return; try {
-      const keep = C117.q, q = PROPS; let n = 0; if (r && r.shown) { q[n].m = r.held === 'razor' ? 'razor16b' : scene.kn && scene.kn.poor ? 'bone16b' : 'knife16b'; q[n++].M = r.PM; } if (gil.on) { q[n].m = 'log16b'; q[n++].M = gil.LM; } if (!n) return;
+      const keep = C117.q, q = PROPS; let n = 0; if (r && r.shown) { q[n].m = r.held === 'razor' ? 'razor16b' : r.held === 'shears' ? 'shears16b' : scene.kn && scene.kn.poor ? 'bone16b' : 'knife16b'; q[n++].M = r.PM; } if (gil.on) { q[n].m = 'log16b'; q[n++].M = gil.LM; } if (!n) return;
       LIST.length = 0; for (let i = 0; i < n; i++) LIST.push(q[i]); C117.q = LIST; try { c117Draw(L); } finally { C117.q = keep; restoreProgE(); } } catch (x) { fail(x); } }, { id: 'drawAmbient@beard16', owner: 'claude1', order: 1200 });
   const PROPS = [{ m: '', M: null }, { m: '', M: null }], LIST = [];
 
@@ -379,11 +380,14 @@ const BEARD16 = (() => {
     list.push({ id: 'no', text: '“Another day.”', run: () => { if (mode === 'refused') storyResponse69(e, '(The razor closes.) “It will keep.”'); else endStoryScene69(); } });
     return playStoryScene69({ id: 'beard16-ask', actor: e, title: 'Gil · a razor', gesture: 'listen', line: said, choices: list });
   }
-  function gilPage(e, id, line, choices) { gil.smile = /smiles|laughs/.test(line) ? .6 : id === 'end' ? .25 : 0; return playStoryScene69({ id: 'beard16-gil-' + id, actor: e, title: 'Gil · a razor', gesture: 'listen', line, choices }); }
+  function gilPage(e, id, line, choices) { gil.smile = /smiles|laughs/.test(line) ? .6 : id === 'end' ? .25 : 0; return playStoryScene69({ id: 'beard16-gil-' + id, actor: e, title: gil.job ? gil.job.title : 'Gil · a razor', gesture: 'listen', line, choices }); }
+  /* on the log, with Gil behind him. job: something else than a shave (055zzz7p: his hair), with aim, sound and left of its own */
+  function seat(e, to, hold, job) {
+    gil.e = e; gil.to = to; gil.job = job || null; GILS.held = job && job.held || 'razor'; place(e); gil.on = true; ALVARO_WEAR.bare = true; gil.t = 0; gil.i = 0; gil.st = 0; gil.hold = !!hold; gil.shot = 'blade'; gil.last = performance.now() / 1000; for (const a of [GILS.L, GILS.R]) { a.fresh = true; a.w = 1; a.to = 1; } GILS.own = false; GILS.lean = -.40; GILS.Pitch = GILS.pitch = -.42; GILS.L.out = .55; GILS.R.out = .55; SIT.k = 4; gilAim(); for (const a of [GILS.L, GILS.R]) { a.c.set(a.C); a.d.set(a.D); a.s.set(a.S); }
+  }
   function gilWork(e, to) {
     const n = st().gil.n, mode = gil.mode || gilState(), set0 = TALK.blade[mode] || TALK.blade.owed, B = set0[n]; if (gil.fee) { law.purse -= gil.fee; gil.fee = 0; }
-    gil.to = to; place(e); gil.on = true; ALVARO_WEAR.bare = true; gil.t = 0; gil.i = 0; gil.st = 0; gil.hold = !!B; gil.shot = 'blade'; gil.last = performance.now() / 1000; for (const a of [GILS.L, GILS.R]) { a.fresh = true; a.w = 1; a.to = 1; } GILS.own = false; GILS.lean = -.40; GILS.Pitch = GILS.pitch = -.42; GILS.L.out = .55; GILS.R.out = .55; SIT.k = 4; gilAim(); for (const a of [GILS.L, GILS.R]) { a.c.set(a.C); a.d.set(a.D); a.s.set(a.S); }
-    st().gil.day = dayCount;
+    seat(e, to, !!B); st().gil.day = dayCount;
     if (!B) { if (!gilPage(e, 'work', TALK.quiet, [{ id: 'on', text: '(Hold still.)', run: () => gilEnd(e, to, null) }])) gil.on = false; return; }
     let owe = 80; try { owe = st115GilOwed(); } catch (_) {}
     if (!gilPage(e, 'blade', B.l.replace('%N', owe > 0 ? owe : 'Eighty'), B.a.map(([id, text, line, reg, mem]) => ({ id, text, run: () => { try { if (reg) addFriend(e, reg); remember68(e, 'razor-' + id, mem, id71(P)); event71('razorAtThroat', { by: id71(e), said: id, mode }); } catch (_) {} gil.hold = false; gil.shot = 'near'; gil.st = 0; gilPage(e, 'answer', line, [{ id: 'on', text: '(Hold still.)', run: () => gilEnd(e, to, id) }]); } })))) gil.on = false;
@@ -392,8 +396,9 @@ const BEARD16 = (() => {
     const r = cutBy(e, to, {}); gil.cut = true; const s = st(), L = TALK.end[to] || TALK.end.shaved, k = 'gil-end-' + to, line = L[Math.min(L.length - 1, s.said[k] ? 1 : 0)]; s.said[k] = dayCount; s.gil.n++; s.told = true; api.last = { to, by: 'Gil', r }; gil.hold = true; gil.shot = 'end'; gil.off = true; GILS.R.to = 0; try { remember68(e, 'shave', 'I shaved the steward.', id71(P)); } catch (_) {}
     gil.done = true; if (!gilPage(e, 'end', line, [{ id: 'up', text: '(Stand up.)', run: () => { gilOff(); endStoryScene69(); } }])) gilOff();
   }
-  function gilOff() { gil.on = false; ALVARO_WEAR.bare = false; gil.done = false; gil.off = false; GILS.shown = false; GILS.R.to = GILS.L.to = 1; }
+  function gilOff() { gil.on = false; gil.job = null; ALVARO_WEAR.bare = false; gil.done = false; gil.off = false; GILS.shown = false; GILS.R.to = GILS.L.to = 1; }
   function gilAim() {   /* the left hand holds his chin up; the razor goes down the cheek, over the jaw, up the throat */
+    if (gil.job) { gil.job.aim(gil, GILS, SIT); return; }
     const u = ease(cl(gil.st / 1.25)), q = gil.hold && !gil.done ? { a: [.034, -.066, -.082], b: [.034, -.066, -.082] } : [{ a: [.066, .034, -.074], b: [.060, -.024, -.090] }, { a: [.058, -.010, -.100], b: [.030, -.034, -.132] }, { a: [.036, -.080, -.064], b: [.028, -.040, -.116] }][gil.i % 3], a = GILS.R;
     put(a.C, q.a[0] + (q.b[0] - q.a[0]) * u, q.a[1] + (q.b[1] - q.a[1]) * u, q.a[2] + (q.b[2] - q.a[2]) * u); put(a.D, .108, -.022, .012); if (gil.hold) put(a.S, -.2, 1, -.5); else put(a.S, q.b[0] - q.a[0], q.b[1] - q.a[1], q.b[2] - q.a[2]);
     const l = GILS.L; put(l.C, gil.off ? -.062 : -.046, gil.off ? -.030 : -.046, gil.off ? -.050 : -.094); put(l.D, -.060, -.010, .020); put(l.S, 0, 1, 0);
@@ -403,12 +408,12 @@ const BEARD16 = (() => {
   const SOPT = { face: SFACE, pose117: 'sit', k117: 0, spd: 0, look: 0, noGround118: true, beard16: SIT }, GOPT = { face: GFACE, spd: 0, look: 0, noGround118: false, beard16: GILS };
   function gilDraw() {
     const t = performance.now() / 1000, dt = Math.min(.1, Math.max(0, t - gil.last)); gil.last = t; gil.t += dt; if (!CINE69.scene || !/^beard16-/.test(CINE69.scene.id || '')) { gilLeft(); return; }
-    if (!gil.hold) { const s0 = gil.st; gil.st += dt; if (s0 < .02 || s0 === 0) scrape(1.15, mm() / 20, true); if (gil.st > 2.1) { gil.st = 0; gil.i++; } } gilAim();
+    if (!gil.hold) { const s0 = gil.st; gil.st += dt; if (s0 < .02 || s0 === 0) { if (gil.job) gil.job.sound(gil); else scrape(1.15, mm() / 20, true); } if (gil.st > 2.1) { gil.st = 0; gil.i++; } } gilAim();
     const L = rideL(1), res = HU.res, det = HU.singleActorDetail; SOPT.pose117 = 'sit'; SOPT.beard16 = SIT; GOPT.beard16 = GILS; GFACE.smile = gil.smile; GFACE.brow = .1; SFACE.wide = gil.hold && !gil.done ? .22 : 0; SFACE.browIn = gil.hold && !gil.done ? .12 : 0;
     try { HU.res = Math.max(1.35, res || 1); HU.singleActorDetail = 1.35; drawHumanMesh(playerDNA(), FAM.age, 'everyday', null, gil.x, gil.y, gil.z, gil.yaw, 0, 0, t, SOPT, L); drawHumanMesh(dnaOf(gil.e), gil.e.v.age ?? 36, 'everyday', null, gil.gx, gil.gy, gil.gz, gil.yaw + .04, 0, 0, t + 3.1, GOPT, L); } finally { HU.res = res; HU.singleActorDetail = det; restoreProgE(); }
   }
   /* he got up before it was done */
-  function gilLeft() { const e = gil.e, began = !gil.cut && !gil.done && gil.i > 0; const to = gil.to; gilOff(); if (began && to) { const t = left(to, true); set(three().map((v, i) => v + (t[i] - v) * .5), null, { by: 0, crooked: true }); try { npcSay(e, 'Half a gentleman. Come back for the other half.', 3800); } catch (_) {} } }
+  function gilLeft() { if (gil.job) { const j = gil.job; gilOff(); j.left(); return; } const e = gil.e, began = !gil.cut && !gil.done && gil.i > 0; const to = gil.to; gilOff(); if (began && to) { const t = left(to, true); set(three().map((v, i) => v + (t[i] - v) * .5), null, { by: 0, crooked: true }); try { npcSay(e, 'Half a gentleman. Come back for the other half.', 3800); } catch (_) {} } }
   const SHOTS = { blade: [1.34, -.60, .20, .19, 42, .03], near: [1.06, -.80, .12, .15, 40, .02], end: [.86, .36, .06, .07, 34, -.04] };
   function gilCamera() {
     if (!CINE69.scene || !/^beard16-gil/.test(CINE69.scene.id || '')) return null; /* [how far off, how far round, over his face, what it looks at over his face, the lens] */
@@ -516,13 +521,13 @@ const BEARD16 = (() => {
 
   /* ---------- a new game, and saves ---------- */
   { const reset = lawReset; lawReset = function () { const r = reset.apply(this, arguments); CAMP70.beard16 = fresh(); close0(); return r; }; }
-  function close0() { scene.on = false; scene.phase = ''; api.view = false; document.body.classList.remove('beard16'); gilOff(); idle.t = -1; }
+  function close0() { scene.on = false; scene.job = null; scene.phase = ''; api.view = false; document.body.classList.remove('beard16'); gilOff(); idle.t = -1; }
   HH.on('extSave:filter', d => { try { const s = st(); if (s.at !== null && !s.away) settle(s); const c = copy69(s); c.at = null; c.away = false; c.p = s.p ? s.p.slice() : null; d.beard16 = c; } catch (x) { fail(x); } return d; }, { id: 'extSave@beard16', owner: 'claude1', order: 1200 });
   HH.on('extLoad:filter', (r, d) => { try { close0(); const b = d && d.beard16, f = fresh(); if (b && isFinite(b.mm)) { Object.assign(f, b); f.hold = Object.assign({ salt: 0, blood: 0, food: 0 }, b.hold); f.gil = Object.assign({ n: 0, day: -1 }, b.gil); f.said = b.said || {}; f.mm = cl(+f.mm, 0, MAX); f.p = Array.isArray(b.p) && b.p.length === 3 && b.p.every(isFinite) ? b.p.map(v => cl(+v, 0, MAX)) : null; f.age = Math.max(0, +b.age || 0); if (!style(f.sh)) f.sh = null; } f.at = null; f.away = false; CAMP70.beard16 = f; } catch (x) { fail(x); } return r; }, { id: 'extLoad@beard16', owner: 'claude1', order: 240020 });
 
   { const css = document.createElement('style'); css.textContent = '.alvaroReflectWater{transition:opacity .5s}body.beard16 .alvaroReflectWater{opacity:.5}'; document.head.append(css); }   /* the water clears a little over his face */
   ALVARO_WEAR.extra.push(row);
   Object.assign(api, { STYLES, LENGTHS, SHAPES, LAND, mm, shape, parts, form, seen, settle, stage, stageOf, cheeks, state: st, set, wash, holds, knife, conditions, shake, odds, strokeOdds, crookedOdds, can, nick, nickTurns, name, sight, sights, sees, react, lineFor, chill, second, face, days,
-    cutBy, gilState, gilCan, gilStart, scene, gil, idle, start, menu, begin, stroke, friar, rigs: { SELF, GILS, SIT, IDLE }, STROKE, SHOTS, LINES, TALK });
+    cutBy, gilState, gilCan, gilStart, scene, gil, idle, start, menu, begin, stroke, friar, rigs: { SELF, GILS, SIT, IDLE }, STROKE, SHOTS, LINES, TALK, seat, gilPage, gilOff, onPageTwo, scrape, water, put, loft, close, close0, isOf: cid });
   window.BEARD16 = api; return api;
 })();

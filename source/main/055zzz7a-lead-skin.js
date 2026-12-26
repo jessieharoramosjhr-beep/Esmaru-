@@ -38,8 +38,15 @@ vec3 lsLin(vec3 c){return c*(c*(c*.305306+.682171)+.012523);}
 // By night that step takes a third of the colour out of dark things and turns what is left blue: brown skin came out grey-pink, as if she were pale. So brown skin (lsBr: far more red
 // than blue; the Pale have none of it) goes in with more of its own colour by night, and the scenes' extra light on people counts a quarter less when the world is dark (lsLight). By a fire skin is warm already: hardly any there [G].
 float lsSh(float v){return v>.30?.30+.27*(1.-exp((.30-v)/.27)):v;}
-vec3 lsOut(vec3 l){l=max(l,vec3(1e-6));float m=max(l.r,max(l.g,l.b));vec3 d=pow(mix(l*(lsSh(m)/m),vec3(lsSh(l.r),lsSh(l.g),lsSh(l.b)),.35),vec3(.4545));
- vec3 c=d*(.563+d*(1.2485+d*(-4.7147+d*5.5541)));float y=dot(c,vec3(.3,.59,.11));float nb=uLk.x*lsBr*(1.-.8*smoothstep(5.5,10.,l.r/l.b));return max(vec3(y)+(c-y)*(1.3312+1.*nb),vec3(0.))*vec3(.8845,1.,1.1154)*mix(vec3(1.),vec3(1.16,1.,.62),nb);}
+// The eye that opens in shade (uL116E.x, 055zzzzzy) multiplied what lsOut had already bent for the screen: red ran into its ceiling, green and blue went on up, and brown skin of (117,76,50) in deep shade
+// came out as (169,135,108), yellow and flat (Mateo and Gil by the water, 26 Dec). A lens opens on the light itself: so the light is raised first (to the power that matches what the ground beside does), and the
+// step in post() is taken out again. The numbers: tools/leads/colour_fit.py, eye().
+vec3 lsOut(vec3 l){float ex=1.;
+#ifdef L116Q
+ if(uL116On>.5)ex=max(uL116E.x,.3);
+#endif
+ l=max(l*pow(ex,1.6),vec3(1e-6));float m=max(l.r,max(l.g,l.b));vec3 d=pow(mix(l*(lsSh(m)/m),vec3(lsSh(l.r),lsSh(l.g),lsSh(l.b)),.35),vec3(.4545));
+ vec3 c=d*(.563+d*(1.2485+d*(-4.7147+d*5.5541)));float y=dot(c,vec3(.3,.59,.11));float nb=uLk.x*lsBr*(1.-.8*smoothstep(5.5,10.,l.r/l.b));return max(vec3(y)+(c-y)*(1.3312+1.*nb),vec3(0.))*vec3(.8845,1.,1.1154)*mix(vec3(1.),vec3(1.16,1.,.62),nb)/ex;}
 // People close together round a small light (055zzzzzw: the supper on the ground; Jessie, 25 Dec: "it should have shadows, lighting, physics"). uLsO: bodies and hands as balls, uLsK of them; uLsM: how much
 // sky the place lets in, which lamps are small ones (their reach is under this), and the middle of the ring. They stand in each other's light, close off the sky low down, and a small flame falls off fast.
 // uLsK is 0 everywhere else, and nothing here is worked out.
@@ -58,8 +65,8 @@ float lsOwn(vec4 p,inout vec3 d);   // the program has its own way of telling wh
 void lsLight(float thin){lsOil=1.;lsBr=0.;lsT=1.;lsBy=-9.;lsQ=vec3(0.,1.,0.);lsE=lsL=vec3(0.);lsU=0.;
 #ifdef L116Q
  if(uL116On>.5){vec3 b=uSky*uLevel*uKeyStrength;float a=uAmbient*(.72+.28*L116S)*mix(.75,1.,smoothstep(.40,.85,uLevel));
-  lsG=max(uL116G*b,vec3(.64,.62,.58)*a);lsF=max(uL116F*b,vec3(.82,.90,1.06)*a);lsC=uL116C*b;lsC=lsTone(lsC,mix(.50,1.,smoothstep(.45,.85,lsC.b/max(lsC.r,1e-4))));lsD=uL116D;lsS=L116S;
-  float lsNr=0.;if(uLsK>.5){vec2 m=vL116W.xz-uLsM.zw;lsNr=1.-smoothstep(6.,14.,dot(m,m));if(lsNr>0.){float k=mix(1.,uLsM.x*sqrt(lsRoof(vL116W)),lsNr);lsF*=k;lsG*=k;
+  float op=l116open(vL116W);/* under trees and cliffs less sky reaches a face too, as it does the ground beside it */lsG=max(uL116G*b*op,vec3(.64,.62,.58)*a);lsF=max(uL116F*b*op,vec3(.82,.90,1.06)*a);lsC=uL116C*b;lsC=lsTone(lsC,mix(.50,1.,smoothstep(.45,.85,lsC.b/max(lsC.r,1e-4))));lsD=uL116D;lsS=L116S;
+  float lsNr=0.;if(uLsK>.5){vec2 m=vL116W.xz-uLsM.zw;lsNr=1.-smoothstep(6.,14.,dot(m,m));if(lsNr>0.){float k=mix(1.,uLsM.x*sqrt(lsRoof(vL116W))/max(op,.3),lsNr);lsF*=k;lsG*=k;
 #ifdef LSOWN
   lsS*=mix(1.,.40,lsNr);   // a sun this low only grazes what lies flat
 #else

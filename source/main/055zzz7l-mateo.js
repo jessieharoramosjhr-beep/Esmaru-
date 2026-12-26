@@ -42,6 +42,7 @@ const MATEO16 = (() => {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.bindTexture(gl.TEXTURE_2D, old); gl.activeTexture(unit); return t;
   }
   function buffer(target, bytes) { const old = gl.getParameter(target === V ? gl.ARRAY_BUFFER_BINDING : gl.ELEMENT_ARRAY_BUFFER_BINDING), b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, bytes, gl.STATIC_DRAW); gl.bindBuffer(target, old); return b; }
+  Object.assign(api, { image, texture, low });      /* the shorn head's own skin is fetched with the same two (055zzz7o) */
   /* which part of the body a joint is: 0 trunk, 1 upper arm, 2 lower arm, 3 hand, 4 head and neck, 5 thigh, 6 shin, 7 foot (as 055zt counts them) */
   const PART = new Uint8Array(56); for (const [p, l] of [[4, [2, 14, 15]], [1, [3, 5, 16, 17]], [2, [4, 6, 18, 20]], [3, [19, 21]], [5, [7, 9]], [6, [8, 10]], [7, [22, 23, 24, 25]]]) for (const b of l) PART[b] = p; PART.fill(3, 26);
   api.load = function (name) {
@@ -150,6 +151,7 @@ const MATEO16 = (() => {
 
   /* ---------- what he has on, and the skin that is left ---------- */
   function undress(e) { for (const d of e.dress.values()) strip(e, d); e.dress.clear(); }
+  api.undress = undress;      /* what the clothes left of his skin, cut again: his hair's shade has changed */
   function strip(e, d) { if (d.vb && d.own) gl.deleteBuffer(d.vb); for (const l of d.lists) if (l && l.own) gl.deleteBuffer(l.ib); }
   /* old garments over the new body: what each hides, as 055zt left it out. top 1, short sleeves 2, hose 4, shoes 8, boots 16; 64 the supplied outfit */
   function under(e, w) {
@@ -255,7 +257,7 @@ const MATEO16 = (() => {
       if (set) { worn.wet = wet; worn.dirt = dirt; worn.blood = blood; worn.eyes16 = eyes; worn.armsOnly = arms; worn.legsOnly = legs; worn.dist = dist; worn.dn = d; worn.t = t; worn.opts = opts; worn.off = plan.off; if (WEAR16.draw(set, e, L, worn)) api.wearDraws++; }
       if (whole) { LS.drawEyes(e.face, look, L, B, 0); if (S.lash16 !== false) LS.drawFine(e.face, look, L, dist); }
       if (!legs) { const h = hands(e, d, age); if (h) HANDSKIN.draw(h, L, y, wet, dirt, blood, eyes || arms, .6, B[316], B[317], B[318]); }
-      if (whole) { const h = hairReady(cap); let R = rain.get(d); if (!R) rain.set(d, R = { st: null }); hairOpt.sim = dist < (low() ? 6 : 22); hairOpt.wet = Math.max(wet, o.hairWet16 || 0); hairOpt.dirt = dirt; hairOpt.t = now; hairOpt.face = look; hairOpt.hat = !cap ? null : !/-cap$/.test(h.name) ? HAT : h.J.look && h.J.look.hat || null; STRAND16.draw(h, R, B, J.origins, y, L, hairOpt); api.hair = h.name;
+      if (whole) { const h = hairReady(cap); let R = rain.get(d); if (!R) rain.set(d, R = { st: null }); hairOpt.sim = dist < (low() ? 6 : 22); hairOpt.wet = Math.max(wet, o.hairWet16 || 0, grows() ? HAIRGROW16.wet() : 0); hairOpt.dirt = grows() ? Math.max(dirt, HAIRGROW16.dull()) : dirt; hairOpt.t = now; hairOpt.face = look; hairOpt.hat = !cap ? null : !/-cap$/.test(h.name) ? HAT : h.J && h.J.look && h.J.look.hat || null; STRAND16.draw(h, R, B, J.origins, y, L, hairOpt); api.hair = h.name;
         const b = dist < 40 ? BEARDLOOK16.wear(e.name, mm, shape16, parts16) : null; if (b) { hairOpt.hat = null; hairOpt.blood = state.mouth; STRAND16.draw(b, R, B, J.origins, y, L, hairOpt); } api.beard = b ? b.name : null; }
       api.draws++; if (mode === FAR) api.far++; else if (arms) api.armDraws++; else if (legs) api.legDraws++; else if (eyes) api.eyeDraws++; api.last = set ? set.key : W ? 'supplied outfit' : 'old garments';
     } catch (q) { api.err = String(q && q.stack || q).slice(0, 500); e.state = -1; }

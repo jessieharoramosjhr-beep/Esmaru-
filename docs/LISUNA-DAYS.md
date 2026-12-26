@@ -292,8 +292,24 @@ rules and next waves are in [LISUNA-MISSION-PASS.md](LISUNA-MISSION-PASS.md), an
 ## 14. Finding Aulinai on the first strand (Jessie, 25 Dec 2026)
 
 The script is `docs/scripts/lisuna/open/the-last-line/` (a draft to discuss; built from
-`tools/scripts/missions/the-last-line.py`). The run, the tapping, who hears, the pages and the song are in the game to try: `055zzzzzze-last-line.js` (LAST16,
-`HH.lastLine16`), test `tests/last-line.cjs`. The short scene in `strand` (055zzzc) is what plays if that is switched off or fails.
+`tools/scripts/missions/the-last-line.py`). In the game to try: the run, the tapping and who hears (`055zzzzzze-last-line.js`, LAST16, `HH.lastLine16`), and everything
+on the sand after it (`055zzzzzzk-last-line-acted.js`), test `tests/last-line.cjs`. The short scene in `strand` (055zzzc) is what plays if that is switched off or fails.
+
+**Nothing in it is narrated** (Jessie, 26 Dec 2026: "The only thing I don't like is that you have to read the caption to understand the story. You should be able to see it from what
+they're doing, and then the caption should only be what they're saying."). Where a page used to say it, somebody now does it:
+
+| What the page said | What you see |
+|---|---|
+| She has flour to her elbows; she doesn't say anything | Ralena goes down behind her and shuts both arms round her; Lisuna fights them, and stops |
+| She closes her eyes for her | Ralena comes forward on her knees and does it. Alone, Lisuna does, they open again, and she holds them shut |
+| The boat has gone | from above, boot prints and the groove of a keel going down into the water |
+| It is my hair | the arm is lifted into the light, the braid five times round it, and Lisuna's fingers go from the braid to her own hair |
+| Everybody stops here | in the song, both of them stop rocking, and Ralena looks up |
+| It is a sleeve, from the ship | the shut hand opens, the red strip hangs from her fingers in front of her face: "Castilian cloth." |
+| I can't leave her | "I'm not going." Ralena turns her face into her hair and waits; the player presses "Get up." |
+
+How it is built: each hand is sent to a real place on a body or a thing (`055zzzzzzj-reach.js`) and the test measures how far off it is. `HH.lastLine16.beat` names the beat; `acted.hold`
+and `acted.step(seconds, beat)` let a test or a picture stand still in one. The hour is chosen so that the sun reaches the place where they are (`sunny`).
 
 **[S] Jessie's decisions, in their words where they typed them:**
 

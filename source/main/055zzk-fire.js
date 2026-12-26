@@ -117,9 +117,10 @@ const FIRE16 = (() => {
     const a = MORTAL16.weatherAt(P.x, P.z), fire = heatAt(P.x, P.z), sh = (() => { try { return sunFrac(Math.floor(P.x), Math.floor(P.y + 1.2), Math.floor(P.z)) === 0; } catch (_) { return false; } })();
     if (!sh && a.rain > .02) PB.wet = clamp(PB.wet + a.rain * 1.2 * dh, 0, 1); else PB.wet = clamp(PB.wet - (.08 + fire * .05 + a.sun * .25 + Math.max(0, a.t - 12) * .015 + (sh ? .1 : 0)) * dh, 0, 1);
     if (P.inWater) PB.wet = 1;
-    let eff = a.t + fire + (sh ? 9 : 0) - (sh ? 0 : a.wind * (3 + PB.wet * 7) * clamp((34 - a.t) / 12, 0, 1)) - PB.wet * 3 * clamp((32 - a.t) / 10, 0, 1);
+    const hers = typeof CLOSET16 !== 'undefined' ? CLOSET16.felt() : null;   /* Lisuna's own clothes, each with its own warmth (055zzzzzzf, g); null for anybody else */
+    let eff = a.t + fire + (sh ? 9 : 0) - (sh ? 0 : a.wind * (hers ? hers.wind : 1) * (3 + PB.wet * 7) * clamp((34 - a.t) / 12, 0, 1)) - PB.wet * 3 * clamp((32 - a.t) / 10, 0, 1);
     if (PB.warmT > 0) { eff += 8; PB.warmT -= dh; }
-    const ins = 8 * (1 - .65 * PB.wet), work = P.sprint ? 1 : 0, cold = Math.max(0, 14 - (eff + ins)), hot = Math.max(0, eff + a.sun * 6 * (sh ? 0 : 1) + work * 3 - 31);
+    const ins = (hers ? hers.warm : 8) * (1 - (hers ? hers.soak : .65) * PB.wet), work = P.sprint ? 1 : 0, cold = Math.max(0, 14 - (eff + ins)), hot = Math.max(0, eff + a.sun * 6 * (sh ? 0 : 1) + work * 3 + (hers ? hers.hot * (1 - PB.wet) : 0) - 31);
     if (cold > 0) PB.core -= cold * .065 * (PB.core < 32 ? 1.6 : 1) * dh; else if (hot > 0) PB.core += hot * .05 * (P.thirst < 25 ? 1.6 : 1) * dh;
     if (cold <= 0 && hot <= 0 || fire > 4 || sh) PB.core += (37 - PB.core) * Math.min(1, (fire > 4 || sh ? .9 : .4) * dh);
     PB.core = clamp(PB.core, 24, 43); const st = pStage(PB.core); if (st !== PB.stage) { const worse = !PB.stage || (st && Math.abs(PB.core - 37) > 0); PB.stage = st; if (st && worse && PB.said !== st) { PB.said = st; try { toast('fire16b', PLINES[st], 4200); } catch (_) {} } if (!st) PB.said = ''; }

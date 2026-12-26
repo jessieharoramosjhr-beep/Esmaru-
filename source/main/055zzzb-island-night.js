@@ -286,10 +286,11 @@ HH.islandNight=(()=>{
       lastStep=time;
       const land=clamp((time-landed)/.43,0,1),sway=motion*step*.016*Math.sin(phase);
       const lift=motion*(.004*Math.sin(time*2.7)+.013*step*Math.sin(phase*2)-.068*Math.sin(Math.PI*land)*(1-land));
-      const reach=.095+.11*low;
+      // Looking down tips the head: the eyes go forward and a little down with it. Without that she looked into her own collar.
+      const nod=clamp((-pitch-.6)/.75,0,1),tip=nod*nod*(3-2*nod),reach=.095+.11*low+.12*tip*(1-low);
       lens.x=x-Math.sin(yaw)*reach+Math.cos(yaw)*sway;
       lens.z=z-Math.cos(yaw)*reach-Math.sin(yaw)*sway;
-      lens.y=lastFloor+(a?.who==='player'?1.39:1.27)-.38*low+lift;
+      lens.y=lastFloor+(a?.who==='player'?1.39:1.27)-.38*low+lift-.045*tip*(1-low);
       lens.yaw=yaw;lens.pitch=pitch;
       HH.firstBody16?.apply(lens,a);   // her breath, sway and head rush through her eyes (055zzzzr)
       if(a)a.eyes16=true;
@@ -678,7 +679,7 @@ HH.islandNight=(()=>{
       const right=dz(ax[2]||0)+(drag?clamp(drag.dx/100,-1,1):0)+Number(held.has('ArrowRight'))-Number(held.has('ArrowLeft')),forward=held.has('KeyW')||held.has('ArrowUp')||b[12]||drag;
       inp.mx=dz(ax[0]||0)+(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0);
       inp.mz=forward?1:-dz(ax[1]||0)-(held.has('KeyS')?1:0);
-      if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>(trail?.run16?.16:.72);if(trail?.run16&&inp.mz>.16){inp.mz=1;CB.crouch=false}P.yaw-=right*dt*2.5;   /* run16: to Aulinai (055zzzzzze) */P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(drag?clamp(drag.dy/120,-1,1):0))*dt*1.8,-1.38,1.14);
+      if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>(trail?.run16?.16:.72);if(trail?.run16&&inp.mz>.16){const a=trail.steer16==null?0:trail.steer16-P.yaw;inp.mz=Math.cos(a);inp.mx=-Math.sin(a);CB.crouch=false}P.yaw-=right*dt*2.5;   /* run16: to Aulinai (055zzzzzze) */P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(drag?clamp(drag.dy/120,-1,1):0))*dt*1.8,-1.38,1.14);
       // The route drives the compass and actors only. Never steer the player
       // back to a cell centre, even at slow walking or crouching speeds.
       const ahead=Math.min(end,progress+3);
@@ -705,6 +706,9 @@ HH.islandNight=(()=>{
       if(trail?.pace<1){inp.mx*=trail.pace;inp.mz*=trail.pace;P.sprint=false}
       if(trail?.freeze){P.vx=P.vz=0;P.sprint=false;inp.jump=false}
       else for(let left=trail?.run16?dt*1.55:dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
+      // Doors: her chapter has its own loop, so nobody pushed them for her and a shut one was a wall. The same push and swing as in the rest of the game (027, 040).
+      if(!trail?.freeze)try{doorAssist107(dt)}catch(_){}
+      try{door119Tick(Math.min(dt,.1))}catch(_){}
       // If forward movement cannot clear a procedural obstruction, offer a local step
       // past it. Never advance the objective, skip a cutscene, or snap the player unasked.
       const recover=!trail?.wood&&(b[3]||held.has('KeyE'));

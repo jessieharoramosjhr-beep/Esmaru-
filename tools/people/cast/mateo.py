@@ -98,7 +98,9 @@ def carve(P,I,eyes,part,K):
 
 
 # ---------- skin (../skin.py) ----------
-SKIN = dict(tone=(156, 109, 78), freckles=.05, brow=dict(thick=1.20, up=-.0005, arch=.0001, tilt=.0003, tail=(.38, .0014), n=1550, full=.95, long=1.08, inner=-.0010, outer=-.0028), hair=[.0098, .0060, .0043], root=[.0110, .0070, .0052], lips=([.190, .074, .045], [.242, .096, .060]), red=.12, lids=1.0, pores=1.6, net=1.7, sun=.80, dust=.15, wrap=(206, 196, 172))
+# his hair is worn at every length (tools/hair/styles), shorn too, so his scalp is painted without a parting, never on the ears, and its line follows his own ears; shorn, skin shows between the hairs
+SKIN = dict(tone=(156, 109, 78), freckles=.05, brow=dict(thick=1.20, up=-.0005, arch=.0001, tilt=.0003, tail=(.38, .0014), n=1550, full=.95, long=1.08, inner=-.0010, outer=-.0028), hair=[.0098, .0060, .0043], root=[.0088, .0060, .0047], scalp=dict(ears=False, parting=False, fit=True), lips=([.190, .074, .045], [.242, .096, .060]), red=.12, lids=1.0, pores=1.6, net=1.7, sun=.80, dust=.15, wrap=(206, 196, 172))
+SCALPS = dict(shorn=dict(even=1., thin=.07, dots=.32))
 
 # His marks, in metres on the head everybody is painted on (found by looking where the sheet's own lie on his face, seen from the front and from the side): the
 # beauty mark low on his right cheek, two tiny ones above it, one on the left cheek, one on the throat. where, half its width in millimetres, how dark

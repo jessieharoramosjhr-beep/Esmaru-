@@ -84,7 +84,13 @@ float l116wall(L116Q vec3 w,L116Q vec3 p,L116Q vec4 H){if(H.z<.5)return 1.;L116Q
  float t=clamp(-dot(a,d)/max(dot(d,d),.0001),0.,1.);if(t<.001||t>.999)return 1.;float m=length(a+d*t),h=p.y+(w.y-p.y)*t-H.w;return max(smoothstep(R-1.1,R+.15,m),smoothstep(3.2,5.2,h));}
 /* what stands round a fire throws a shadow away from it: one row of the table a light, by angle: how far off it stands, its top and foot as a slope, how solid (055zzzzzy) */
 float l116stand(L116Q vec3 w,L116Q vec3 p,float R,float row){L116Q vec2 e=w.xz-p.xz;float rr=length(e),da=e.x/max(abs(e.x)+abs(e.y),1e-3),a=e.y>=0.?.25-.25*da:.75+.25*da;
- vec4 t=texture2D(uL116X,vec2(a*uL116PS.x+uL116PS.y,uL116PS.z+row*uL116PS.w));float k=(w.y-p.y)/max(rr,.05);
+ float k=(w.y-p.y)/max(rr,.05);
+#ifdef L116SOFT
+ /* in a room the fire is close, and it is as wide as a hand span and a half: the edge of a shadow on the wall is as wide as the flame looks past whoever stands there (055zzzzzzh) */
+ float dk=0.,o=.030*clamp(1.-.95/max(rr,.95),0.,1.);/* the taps start at another place in every pixel, so their steps turn into the grain a camera has in the dark, not into bands */float jt=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;for(int j=0;j<7;j++){float q=(float(j)-3.+jt)/3.;vec4 t=texture2D(uL116X,vec2(fract(a+q*o)*uL116PS.x+uL116PS.y,uL116PS.z+row*uL116PS.w));dk+=max(0.,1.-.5*q*q)*t.a*smoothstep(t.r*R,t.r*R+.35,rr)*(1.-smoothstep(t.g*3.-1.25,t.g*3.-.75,k))*smoothstep(t.b*3.-1.1,t.b*3.-.95,k);}
+ return 1.-min(1.,dk/5.42);
+#endif
+ vec4 t=texture2D(uL116X,vec2(a*uL116PS.x+uL116PS.y,uL116PS.z+row*uL116PS.w));
  return 1.-t.a*smoothstep(t.r*R,t.r*R+.35,rr)*(1.-smoothstep(t.g*3.-1.08,t.g*3.-.92,k))*smoothstep(t.b*3.-1.1,t.b*3.-.95,k);}
 /* a fire is a small light: strong beside it and falling away with distance (the curve is 1/r on the screen, which is 1/r squared in light).
    The slope of a surface toward it is a square root for the same reason: ground that a flame only grazes is dim, never black, as in a photograph by a camp fire */
@@ -1121,7 +1127,7 @@ function c117DrawActors(L) {
     try { drawHumanMesh(a.dna, a.age, a.ok || 'everyday', a.eff || null, a.x, a.y, a.z, a.yaw || 0, a.anim || 0, a.mvf || 0, t + (a.seed || 0), o, LL); } catch (err) { logErr?.(err && err.message, 'cinema117 actor ' + a.who); continue; }
     /* what the hands hold and what the head wears ride the drawn bones (rig97: 2 head, 19 left hand, 21 right hand) */
     const B = HU.bones, bm = i => B && B.length >= (i + 1) * 16 ? Float32Array.from(B.subarray(i * 16, i * 16 + 16)) : null;
-    if (a.held) for (const h of [].concat(a.held)) { const m = bm(h.belt ? 0 : h.hand === 'l' ? 19 : 21); if (!m) continue; const o2 = h.off || [0, 0, 0]; let M = mM(m, mT(o2[0], o2[1], o2[2])); if (h.rot) M = mM(M, mRx(h.rot[0] || 0), mRy(h.rot[1] || 0), mRz(h.rot[2] || 0)); if (h.s) M = mM(M, mS(h.s, h.s, h.s));
+    if (a.held) for (const h of [].concat(a.held)) { const m = bm(h.bone != null ? h.bone : h.belt ? 0 : h.hand === 'l' ? 19 : 21); if (!m) continue; const o2 = h.off || [0, 0, 0]; let M = mM(m, mT(o2[0], o2[1], o2[2])); if (h.rot) M = mM(M, mRx(h.rot[0] || 0), mRy(h.rot[1] || 0), mRz(h.rot[2] || 0)); if (h.s) M = mM(M, mS(h.s, h.s, h.s));
       // Keep liquid vessels upright while following the animated palm. The
       // vertical offset locates the grip on a handle or under a bowl.
       if (h.upright) M = c117TRS(M[12], M[13] - (h.grip || 0), M[14], a.yaw, 0, 0, h.s);
@@ -1171,7 +1177,7 @@ function c117Pt(M, p) { return [M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12],
 /* the active acted shot, if any */
 function c117Shot() { const s = typeof CINE84 !== 'undefined' && CINE84.on ? CINE84.shots[CINE84.i] : null; if (s && s.act117) return s; if (CM117.on && CM117.preview) return CM117.preview; return null; }
 function c117Begin() {
-  C117.depth++; if (C117.depth > 1) return; C117.q.length = 0; C117.cast.length = 0; C117.horses = []; C117.hid.length = 0; C117.lights = []; C117.stage = null; C117.saved = null;
+  C117.depth++; if (C117.depth > 1) return; C117.q.length = 0; C117.cast.length = 0; HH.reach16?.clear(); C117.horses = []; C117.hid.length = 0; C117.lights = []; C117.stage = null; C117.saved = null;
   if (!c117On()) return;
   try { if (typeof CINE84 !== 'undefined' && CINE84.on) c117Restage(); } catch (_) {}
   const s = c117Shot(); let st = null;

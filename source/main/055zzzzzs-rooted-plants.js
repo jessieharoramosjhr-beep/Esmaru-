@@ -53,8 +53,16 @@ HH.rooted16 = (() => {
     [/^(pineS|dragS|palmS|laurS|heathS|sabS|figS|tajS|olivS|olive119|snag11|pine82\d|drag82(?!pdate)|taj9|fig[f9]?|alm|eu3)/, .42, 9, 2]];
   function kind(n) { let k = 0; for (const L of LIST) if (L[0].test(n)) { k = L; break; } return K[n] = k; }
   /* where the foot of this plant goes: F, or false when it is not to be drawn. Dates are not in the list: they hang in the palms */
+  /* and nothing grows on the floor of a house somebody lives in: people walk there, and it is dark. One byte a cell, filled when a house is built or falls */
+  const FLOOR = new Uint8Array(SX * SZ); let floorSig = '';
+  function floors() {
+    const L = typeof VALE63 !== 'undefined' && VALE63.structures || []; let s = ''; for (let i = 0; i < L.length; i++) { const h = L[i]; if (h && h.style82 && !h.removed && !h.broken81) s += h.x + ',' + h.z + ';'; } if (s === floorSig) return; floorSig = s; FLOOR.fill(0);
+    for (const h of L) if (h && h.style82 && !h.removed && !h.broken81) { const cx = h.x + MID81 + .5, cz = h.z + MID81 + .5; for (let z = Math.max(0, Math.floor(cz - 5)); z <= Math.min(SZ - 1, cz + 5); z++) for (let x = Math.max(0, Math.floor(cx - 5)); x <= Math.min(SX - 1, cx + 5); x++) if (Math.hypot(x + .5 - cx, z + .5 - cz) < 4.4) FLOOR[x + z * SX] = 1; }
+  }
+  let floorT = 0;
   function foot(n, x, y, z, sx) {
     F.x = x; F.y = y; F.z = z; let k = K[n]; if (k === undefined) k = kind(n); if (!k || !M.on || (M.hold && n !== 'lav835')) return true;
+    if (--floorT < 0) { floorT = 60000; floors(); } if (x > 0 && z > 0 && x < SX && z < SZ && FLOOR[Math.floor(x) + Math.floor(z) * SX]) { M.hid++; return false; }
     if (k[3] === 2) { const i = stand(x, z) * 2; if (SH[i] || SH[i + 1]) { x = F.x += SH[i] * .01; z = F.z += SH[i + 1] * .01; } }
     const q = find(x, z); if (q < 0) return false; if (!q) return k[3] !== 0;
     const s = Math.sqrt(A.gx * A.gx + A.gz * A.gz);

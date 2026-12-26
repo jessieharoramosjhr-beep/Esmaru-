@@ -1,0 +1,97 @@
+{
+ "label": "E S M A R U   /   26 DECEMBER 2026   •   MATEO'S HAIR",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Mateo's hair at every length",
+   "sections": [
+    [
+     "What Jessie asked",
+     "25 December 2026: \"do the ones in the other photos I sent, that way there's a hair growth system in the game\", \"If it's short though most curly hair will just look straight\", and of a first cut that was all ringlets, \"tone it down make it wavy\"."
+    ],
+    [
+     "Seven heads of hair",
+     "Shorn to the skin, cropped, short waves, the dark waves he lands with, to the collar, to the shoulders, tied back with a strip of leather. One texture for all: straight while it is short, bending from three centimetres, in loose waves past nine, never ringlets.",
+     "qa/hair-grows/lengths.jpg"
+    ],
+    [
+     "What it does to the head",
+     "Each length throws its own shade on the skin. The shorn head has a skin of its own, stubs with skin between them, never a painted cap. Dry it goes dull at the ends, wet it hangs in dark strands, buttered it shines."
+    ],
+    [
+     "Skin out of doors, mended 26 December",
+     "For a day everybody with a model of their own stood in the open flat and orange, as if in shade at noon. The sun is back on them: brown stays brown in full light, in shade and by the water, and the face keeps its form. When a face looks flat or yellow outdoors, the light is wrong before the skin is: check the light first."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "\"Who?\"",
+   "sections": [
+    [
+     "What short hair means",
+     "The Keilan cut theirs for somebody lost. So the first of them who sees Mateo cropped or shorn asks one thing, \"Who?\", and waits. In the first days, before they share words, it is one word of theirs, \"Hain?\", with a hand at their own hair, and he answers with his hands. To the settlers shorn hair is sickness, the church or the law, and hair to the shoulder is their fathers' fashion."
+    ],
+    [
+     "What he can answer",
+     "The name of one of theirs who died lately. \"A man on a road. Before I came here.\" That nobody died and it was hot. Or nothing. Each is remembered, and the third one costs him."
+    ],
+    [
+     "The man on the road",
+     "He is the real Álvaro. Mateo says no more than that he has something of the man's and cannot give it back. Nobody who hears it learns what it means. Whether he means it or has only found the words that work is left open."
+    ],
+    [
+     "For Jessie to keep or change",
+     "That the Keilan ask a stranger this at all. That Fernando Arnal cut his hair when he was a boy, on the stool by the fire. He tells Gil of the stool and gives no name."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Hair, on the controller",
+   "sections": [
+    [
+     "Growth",
+     "4.6 mm a game day. He lands with fifteen centimetres; it can only be cut shorter. Past the collar dry ends break and it slows, until it is looked after."
+    ],
+    [
+     "At the water",
+     "Y, \"Look at your reflection\", then \"Your hair\". With a knife, three locks, A for each. It ends a little shorter than chosen, more so with cold hands, wind or dark. B stops only before the first lock. From twenty centimetres it can be tied back. In a river it can be rinsed.",
+     "qa/hair-cuts/play.jpg"
+    ],
+    [
+     "Gil",
+     "Y, \"Ask Gil to cut your hair\", alone with him, once a day. He cuts to the length that was asked for, and he alone takes it to the skin."
+    ],
+    [
+     "Butter and cold",
+     "Oren, Lina and Inés give goat butter to a man with dry ends; combed through, his hair goes on growing. Wet and long it keeps the cold on him. A shorn head loses heat."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "HAIRGROW16 and HAIRCUT16",
+   "sections": [
+    [
+     "What is new",
+     "source/main/055zzz7o-hair-grows.js holds the length and what is drawn for it: cm(), stage(), pick(slug, capped), tie(), cutBy(person, length, options). source/main/055zzz7p-hair-cuts.js holds the menu at the water, Gil's shears, the butter and what people say. tools/people/heads.py packs the shade of each length and the shorn skin."
+    ],
+    [
+     "Save",
+     "hair16, optional. An older save starts with the hair he lands with."
+    ],
+    [
+     "One texture slot for the light",
+     "The light's table of far shade lay in the slot where skins, clothes and leaves keep their relief picture. It has slot 15 to itself now (TLIGHT16.SLOT). A new picture on a lit program must not use 9 to 15. PART=skin node tests/true-light.cjs looks at every draw and fails if one does. docs/LIGHT.md, \"Skin in the light\"."
+    ],
+    [
+     "The tests",
+     "node tests/hair-grows.cjs lab draws every length, bare and under the cap. node tests/hair-cuts.cjs plays it on the virtual controller."
+    ],
+    [
+     "Not tried",
+     "No real phone, controller or graphics card."
+    ]
+   ]
+  }
+ }
+}

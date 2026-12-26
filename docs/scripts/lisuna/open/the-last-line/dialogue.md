@@ -39,6 +39,11 @@ In the order the player meets them. The English is the caption, word for word fr
 | F09 | Dara | Ta nerethu nasin aailtha. | She was ours first. | dry, final | `game/audio/voice/dara/dara_last_01.mp3` |
 | F09 | Ralena | Sela tesa. Ne sira hokontha. | Here, then. I’ll carry with you. | quiet, kneeling | `game/audio/voice/ralena-ptsd/ralena_last_01.mp3` |
 | F09 | Lisuna | Si leniltha: ne keremi aatha. | You said I look like a goat. | fond, hoarse | `game/audio/voice/lisuna/lisuna_last_24.mp3` |
+| F09 | Lisuna | Ne ma tolontha. | I’m not going. | quiet, stubborn | `game/audio/voice/lisuna/lisuna_last_32.mp3` |
+| F09 | Lisuna | Ne si ma hokontha. | I can’t carry you. | low, ashamed | `game/audio/voice/lisuna/lisuna_last_33.mp3` |
+| F09 | Lisuna | Ne nuvontha. | I’ll come back. | almost no voice | `game/audio/voice/lisuna/lisuna_last_34.mp3` |
+| F09 | Lisuna | Mauhas aailtha. Ne ma toliltha. | There was a boat. I didn’t follow it. | hoarse, slow | `game/audio/voice/lisuna/lisuna_last_35.mp3` |
+| F09 | Lisuna | Ne teku tesa aatha. | I’m here now. | hoarse, close | `game/audio/voice/lisuna/lisuna_last_36.mp3` |
 | F09 | Lisuna | Tesa. Ma kosvu. | Here. Hold on. | to herself, straining | `game/audio/voice/lisuna/lisuna_last_25.mp3` |
 | F10 | Asha | Si te lasonilka. | You sang it to her. | very quiet | `game/audio/voice/asha/asha_last_02.mp3` |
 | F10 | Lisuna | Huse. | All of it. | hoarse | `game/audio/voice/lisuna/lisuna_last_28.mp3` |

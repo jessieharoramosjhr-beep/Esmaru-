@@ -8,6 +8,15 @@ HH.shipWatch16=(()=>{
     const site=ctx.island.site,q=site.aulinai||site.land,sea=site.sea;
     const ship={x:q.x+sea[0]*25,z:q.z+sea[1]*25,y:SEA+6,yaw:c117Yaw(sea[0],sea[1])+1.34};
     const boat={x:q.x+sea[0]*8,z:q.z+sea[1]*8};
+    // While Aulinai lies on that beach and nobody has found her (055zzzzzze), the men are already far out: whoever comes down
+    // to her finds the sand and the sea, no ship thirty paces off. The ship only ever moves when it cannot be seen to.
+    let range=25;
+    function berth(){
+      const far=HH.lastLine16?.waiting?.()&&p.route!=='watch'&&near(P,p.watch)>26,want=far?92:25;if(want===range)return;
+      const gone=r=>{const x=q.x+sea[0]*r-P.x,z=q.z+sea[1]*r-P.z,d=Math.hypot(x,z);return d>105||far&&-(Math.sin(P.yaw)*x+Math.cos(P.yaw)*z)/d<.2};
+      if(!gone(range)||!gone(want))return;
+      range=want;ship.x=q.x+sea[0]*range;ship.z=q.z+sea[1]*range;boat.x=q.x+sea[0]*(range-17);boat.z=q.z+sea[1]*(range-17);
+    }
     const intel=p.intel;
     const founder={hat:true,dna:ctx.island.founder,age:23};
     // The walking actor temporarily owns the player's slot. Focus spent
@@ -101,11 +110,11 @@ HH.shipWatch16=(()=>{
       else leg.hint=daylight?'I’ll see where he sleeps when they light the lamps.':'The rest will have to wait for daylight.';
     }
     function draw(){
-      if(near(P,ship)>105&&near(P,p.watch)>10)return;
+      berth();if(near(P,ship)>105&&near(P,p.watch)>10)return;
       const night=p.tod>=.6;
       options.lamps=night;
       const M=c117ShipAt(ship.x,ship.z,ship.yaw,age,true,options),r=C117.R;
-      c117BoatAt(boat.x,boat.z,ship.yaw-1.34,age,false);
+      if(range<30)c117BoatAt(boat.x,boat.z,ship.yaw-1.34,age,false);   // far out, the boat is the one LAST16 rows
       if(!r)return;
       const step=Math.sin(age*.8),z=r.H.pt(.72,1,1)[2],y=r.H.sheer(.72)-.32;
       const a=c117Pt(M,[-.76,y,z+1.04*step]),b=c117Pt(M,[.78,y,z+.46]);

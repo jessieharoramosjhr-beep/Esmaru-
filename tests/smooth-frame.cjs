@@ -5,8 +5,8 @@ process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'smooth-frame'); fs.mkdirSync(OUT, { recursive: true });
 const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 900000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
-  const G = s => Promise.race([page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + e.message; } }, s), new Promise(r => setTimeout(() => r('EVAL TIMEOUT'), 20000))]);
-  const J = async s => { const r = await G('JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };
+  const G = (s, ms) => Promise.race([page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + e.message; } }, s), new Promise(r => setTimeout(() => r('EVAL TIMEOUT'), ms || 20000))]);
+  const J = async (s, ms) => { const r = await G('JSON.stringify(' + s + ')', ms); try { return JSON.parse(r); } catch (_) { return r; } };
   let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
   const clear = async () => { for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Return to the island|Resume|Close|Go on|Continue|Carry on|Later|OK|Skip opening|Skip)/i.test(b.textContent.trim())); if (!b) return false; if (!(await window.__padChoose('^' + b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))) b.click(); return true; }).catch(() => false); if (!open) return; await page.waitForTimeout(900); } };
   const run = () => J(`running&&!inMenu&&!paused&&!CINE84.on&&!CINE69.scene`);
@@ -46,7 +46,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
       l116ShadowPass(st);
       return [before,SMOOTH16.state()];
     }finally{Z.frame=start}
-  })()`);
+  })()`, 180000);   /* two whole shadow passes in one step: past 20 s where the processor draws */
   await G(`(S.phone1202=window.__ph,resize(),1)`);
   console.log('   phone', JSON.stringify(ph), 'shadow run', sh1.shadowRun - sh0.shadowRun, 'skip', sh1.shadowSkip - sh0.shadowSkip);
   ok(ph.post === 0, 'phones draw no post pass');

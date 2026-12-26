@@ -14,7 +14,7 @@ let bad=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)bad++};
 const kill=setTimeout(()=>{console.log('FAIL out of time');process.exit(2)},(+process.env.LIMIT||900)*1000);
 (async()=>{
   await new Promise(k=>server.listen(0,'127.0.0.1',k));
-  const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required',...(process.env.CHROME_ARGS||'').split(' ').filter(Boolean)]});
+  const browser=await chromium.launch({channel:'chromium',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required',...(process.env.CHROME_ARGS||'').split(' ').filter(Boolean)]});
   try{
     const ctx=await browser.newContext({viewport:{width:1280,height:720},serviceWorkers:'block'});await pad.install(ctx);
     if(process.env.ISLAND_SEED)await ctx.addInitScript(v=>{window.__seed=v},Number(process.env.ISLAND_SEED));
@@ -23,7 +23,7 @@ const kill=setTimeout(()=>{console.log('FAIL out of time');process.exit(2)},(+pr
     const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>{console.log('page error',e.message);errors.push(e.message)});
     const G=s=>page.evaluate(s=>__fix111.ev(s),s),J=async s=>JSON.parse(await G('JSON.stringify('+s+')')??'null'),press=b=>pad.press(page,b,110),wait=ms=>page.waitForTimeout(ms);
     const paint=async()=>{await page.evaluate(()=>{window.__paint=true});await page.waitForFunction(()=>!window.__paint,null,{timeout:90000})};
-    const shot=async n=>{await paint();await page.screenshot({path:path.join(OUT,n+'.jpg'),type:'jpeg',quality:86,timeout:120000});console.log('     picture',n)};
+    const shot=async n=>{await paint();await paint();await page.screenshot({path:path.join(OUT,n+'.jpg'),type:'jpeg',quality:86,timeout:120000});console.log('     picture',n)};
     await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
     await page.waitForFunction(()=>!document.querySelector('#boot110')&&document.querySelector('#newCampaign70')?.innerText.includes('The Story'),null,{timeout:200000});
     if(!await pad.choose(page,'The Story','#screen'))throw Error('no story button');await page.waitForSelector('#secondKnock');await press(pad.A);await page.waitForSelector('#screen [data-own16]');
@@ -34,7 +34,7 @@ const kill=setTimeout(()=>{console.log('FAIL out of time');process.exit(2)},(+pr
     ok(await free(),'a free day of hers, on her own feet');
     const st=()=>J("(()=>{const L=HH.lastLine16,p=HH.islandNight.trace?.()?.story||{};return{ph:L.ph,t:+L.t.toFixed(2),d:+L.d.toFixed(2),live:L.live,hold:L.hold,force:+L.force.toFixed(3),peak:+L.peak.toFixed(3),taps:L.taps,cried:L.cried,heard:L.heard,said:L.said,page:L.page,err:L.err,on:L.on,spot:L.spot&&[L.spot.x,L.spot.y,L.spot.z,L.spot.yaw],p:[P.x,P.y,P.z,P.yaw,P.pitch],v:Math.hypot(P.vx,P.vz)}})()");
     /* a place on the sand with a clear line to her, that far off, and facing her */
-    const put=d=>J(`(()=>{const L=HH.lastLine16,b=L.spot;if(!b)return null;let best=null,c0=1e9;for(let k=0;k<48;k++){const a=k/48*Math.PI*2,x=b.x+Math.sin(a)*${d},z=b.z+Math.cos(a)*${d},y=c117Gy(x,z);if(y<SEA+.5||Math.abs(y-b.y)>3.5||!lawLOS(x,y+1.4,z,b.x,b.y+.4,b.z))continue;let c=0,p=b.y,ok=1;for(let r=1;r<=${d};r+=.5){const h=c117Gy(b.x+Math.sin(a)*r,b.z+Math.cos(a)*r);if(h<SEA+.45||Math.abs(h-p)>.8){ok=0;break}c+=Math.abs(h-p);p=h}if(!ok)continue;if(c<c0){c0=c;best=[x,z,y]}}if(!best)return null;P.x=best[0];P.z=best[1];P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1.02;P.vx=P.vy=P.vz=0;P.yaw=Math.atan2(-(b.x-P.x),-(b.z-P.z));P.pitch=-.08;return best})()`);
+    const put=d=>J(`(()=>{const L=HH.lastLine16,b=L.spot;if(!b)return null;let best=null,c0=1e9;for(let k=0;k<48;k++){const a=k/48*Math.PI*2,x=b.x+Math.sin(a)*${d},z=b.z+Math.cos(a)*${d},y=c117Gy(x,z);if(y<SEA+.5||Math.abs(y-b.y)>3.5||!HH.lastLine16.sees(x,y+1.5,z,b))continue;let c=0,p=b.y,ok=1;for(let r=1;r<=${d};r+=.5){const h=c117Gy(b.x+Math.sin(a)*r,b.z+Math.cos(a)*r);if(h<SEA+.45||Math.abs(h-p)>.8){ok=0;break}c+=Math.abs(h-p);p=h}if(!ok)continue;if(c<c0){c0=c;best=[x,z,y]}}if(!best)return null;P.x=best[0];P.z=best[1];P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1.02;P.vx=P.vy=P.vz=0;P.yaw=Math.atan2(-(b.x-P.x),-(b.z-P.z));P.pitch=-.08;return best})()`);
     const stick=v=>page.evaluate(v=>__padAxis(1,v),v),until=async(f,what,ms=60000)=>{const t=Date.now();let q;while(Date.now()-t<ms){q=await st();if(f(q))return q;await wait(120)}console.log('waited for '+what,JSON.stringify(q));return q};
     const said=()=>page.evaluate(()=>[document.querySelector('#lisunaNight small')?.textContent,document.querySelector('#lisunaNight p')?.textContent,[...document.querySelectorAll('#lisunaNight nav button')].map(b=>b.textContent)]);
     const X={G,J,press,wait,paint,shot,page,pad,st,put,stick,until,said,ok,errors,free};

@@ -702,7 +702,7 @@ HH.lisunaDays=(()=>{
         chapter:later?'LISUNA · YOUR TIME':hunt?'THE THIRD DAY · YOUR TIME':night?'THE SECOND NIGHT':'THE SECOND DAY · YOUR TIME',
         goal:later?'The day is mine':kept?'Meet Asha at the spring':hunt?'Follow the Castilian':night?'Go home to Mother':'Meet Dara at the fold',
         hint:wood?.hint||'The day is yours. Walk where you like.',tod:prep?.tod??(kept?.46:.52),reach:2.4,noPin:open&&!open.ready(),
-        hold:()=>!!open||wood?.busy(),cast(h){HH.lastLine16?.cast(h,last);if(walls()&&!kept&&!night&&!hunt&&!later&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h);if(!wood?.busy()){open?.watch?.draw();open?.village?.draw();open?.valley?.draw();if(!open?.whistle?.busy())open?.party?.draw();open?.whistle?.draw();open?.pool?.draw();open?.goats?.draw();open?.quarry?.draw();open?.after?.draw()}},
+        hold:()=>!!open||wood?.busy(),cast(h){HH.lastLine16?.cast(h,last);if(walls()&&!kept&&!night&&!hunt&&!later&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h);if(!wood?.busy()){open?.watch?.draw();open?.village?.draw();open?.valley?.draw();if(!open?.whistle?.busy())open?.party?.draw();open?.whistle?.draw();open?.pool?.draw();open?.goats?.draw();open?.quarry?.draw();open?.after?.draw();open?.closet?.draw()}},
         tick(dt,P,leg,route,i,b,held){
           if(!wood?.busy()){const r=HH.lastLine16?.tick(dt,leg,b,held,last);if(r)return r;if(HH.lastLine16?.hold)return}
           if(open){
@@ -721,7 +721,7 @@ HH.lisunaDays=(()=>{
           if(Math.hypot(P.x-site.x-.5,P.z-site.z-.5)<4.2&&lawLOS(P.x,P.y+1.4,P.z,site.x+.5,site.y+.3,site.z+.5))return 'strand';
         }
       },r=>{
-        open?.watch?.stop();open?.after?.stop();
+        open?.watch?.stop();open?.after?.stop();open?.closet?.stop();
         wood?.close(!r||r==='begin');
         if(r==='caughtWater'||r==='bundle')return open.party.resolve(r,stage,view,()=>{open.save();free(id,true)});
         if(r==='bark16'||r==='door16'){
@@ -744,6 +744,8 @@ HH.lisunaDays=(()=>{
         if(r==='whistleFail')return HH.whistle16.resolve(ctx,stage,view,()=>{open.save();free(id,true)});
         if(r==='oren')return HH.roundUp16.talk(ctx,open.goats,stage,view,()=>{open.save();free(id,true)});
         if(r==='herded')return HH.roundUp16.finish(ctx,open.goats,stage,view,()=>{open.save();free(id,true)});
+        if(r==='closet:asha')return HH.closet16.braids(ctx,stage,view,()=>{open.save();free(id,true)});
+        if(r==='closet'||r==='closet:lesson')return HH.closet16.play(ctx,stage,view,r==='closet:lesson',()=>{open.save();free(id,true)});   // 055zzzzzzg
         if(r==='mill')return HH.mothersStone16.play(ctx,HH.birthday16.clearing(L.start),stage,view,()=>{open.save();free(id,true)});
         if(r==='seen'){
           const again=skip=>{
@@ -776,7 +778,7 @@ HH.lisunaDays=(()=>{
           if(w.failures>=3)choices.push(['Let them go',()=>{wood.skip();free(id,true)}]);
           return scene('Mission failed','Lisuna',w.defeat==='death'?'I lunged a second time. He had his blade out.':'He caught my wrist. The other man took my feet.','grief',choices);
         }
-        if(r==='last16')return HH.lastLine16.play({ctx,stage,view,at3,SEEN,T,knock,id,site,sea:last.sea,done:()=>strandAfter(id)});
+        if(r==='last16')return HH.lastLine16.play({ctx,stage,view,at3,SEEN,T,knock,id,site,sea:last.sea,free});
         if(r==='strand')return strand(id);
         if(hunt)return encounter();
         if(night)return ending(true);

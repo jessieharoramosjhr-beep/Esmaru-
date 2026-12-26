@@ -9,7 +9,9 @@ Why a fit and not an exact reverse: post() mixes in things a shader cannot take 
 curve numbers are all a phone should pay for. [G] every number here; the check is what lands on the screen.
 
     python tools/leads/colour_fit.py          needs numpy and scipy; prints the numbers for lsOut and what each colour becomes
+    python tools/leads/colour_fit.py eye      what an opened eye (uL116E.x, 055zzzzzy) does to skin: taken after the step (as it was, 25 Dec) and before it (as it is, 26 Dec)
 """
+import sys
 import numpy as np
 from scipy.optimize import least_squares
 
@@ -48,7 +50,22 @@ def ls_out(p, l):
 def miss(p): return np.concatenate([(np.sqrt(COUNT)[:, None] * (post(ls_out(p, linear(WANT) * k)) - screen(shoulder(linear(WANT) * k)))).ravel() for k in LIGHT])
 
 
-if __name__ == '__main__':
+NOW = [.563, 1.2485, -4.7147, 5.5541, 1.3312, .8845, 1.1154]   # the numbers in the game
+
+
+def eye(power=1.6):
+    """The eye that opens in shade multiplies every colour just before post(). For the ground that is right. Skin comes out of lsOut already bent for the screen, so its red ran into the ceiling while green and blue
+    went on up: yellow and flat. So the light is raised before lsOut, to the power that brightens it as much as grey ground of middle brightness beside it, and the factor is divided out again."""
+    b8 = lambda c: tuple(np.round(np.clip(c, 0, 1) * 255).astype(int).tolist()); s = linear(WANT[0])
+    for e in (1.2, 1.4, 1.7): print('eye %.1f: grey ground brightens as if its light were raised to the power' % e, [round(float(np.log(linear(post([[v * e] * 3]))[0, 0] / linear(post([[v] * 3]))[0, 0]) / np.log(e)), 2) for v in (.12, .2, .3, .42)])
+    print('skin', b8(WANT[0]), ' light, eye: after the step -> before it (green over red)')
+    for k in (.25, .45, .7, 1.):
+        for e in (1., 1.3, 1.7):
+            was, now = post(e * ls_out(NOW, s[None] * k))[0], post(e * (ls_out(NOW, s[None] * k * e ** power) / e))[0]; print('  %.2f %.1f  %s %.2f -> %s %.2f' % (k, e, b8(was), was[1] / was[0], b8(now), now[1] / now[0]))
+
+
+if __name__ == '__main__' and 'eye' in sys.argv: eye()
+elif __name__ == '__main__':
     r = least_squares(miss, [1., -1.2, 1., .6, 1.2, 1., 1.]); p = r.x; b8 = lambda c: np.round(np.asarray(c) * 255).astype(int)
     print('curve %.4f %.4f %.4f %.4f   colour %.4f   balance %.4f 1 %.4f   miss %.4f' % (*p, (r.fun ** 2).sum()))
     show = (.25, .5, 1., 1.5, 2.2); print('colour, then what the screen shows / should show at light', show)

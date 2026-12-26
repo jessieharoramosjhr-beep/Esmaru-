@@ -92,6 +92,8 @@ const LIFT16 = HH.lift16 = (() => {
     const A = eo[1] * wo[1] + eo[2] * wo[2], B = eo[2] * wo[1] - eo[1] * wo[2], R = Math.hypot(A, B) || 1, f = cl(Math.atan2(B, A) + Math.acos(cl(((d * d - E * E - W * W) / 2 - eo[0] * wo[0]) / R, -1, 1)), .03, 2.5), cf = Math.cos(f), sf = Math.sin(f), hx = eo[0] + wo[0], hy = eo[1] + cf * wo[1] - sf * wo[2], hz = eo[2] + sf * wo[1] + cf * wo[2];
     const r = Math.hypot(hx, hy) || 1, a = -Math.acos(cl(x * k / r, -1, 1)), rz = a - Math.atan2(hy, hx), y2 = r * Math.sin(a), rx = Math.atan2(z * k, y * k) - Math.atan2(hz, y2); out[0] = wrap(rx); out[1] = f; out[2] = wrap(rz);
   }
+  /* the same answer for anybody's arm (REACH16): side 0 left, 1 right; the way from the shoulder to the palm in the collar bone's own axes */
+  function limb(out, D, s, vx, vy, vz, sw) { const O = rigO(D), S = s ? 5 : 3, E = s ? 6 : 4, H = s ? 21 : 19; for (let j = 0; j < 3; j++) { eo[j] = O[E][j] - O[S][j]; wo[j] = O[H][j] - O[E][j]; } wo[1] -= PALM; solve(out, vx, vy, vz, sw); return out; }
   /* lx..rz: the two places; o: { hand, roll (forearms turned: palms up is about 1.4), out (elbows out), back, low (the shoulder from the eye), clear } */
   function arms(lx, ly, lz, rx, ry, rz, L, o) {
     const d = playerDNA(), res = HU.res; HU.res = Math.max(1, HU.res); try {
@@ -189,6 +191,6 @@ const LIFT16 = HH.lift16 = (() => {
     else { const d = T.data; T.on = !!BODY63.carry; T.ph = ''; if (!BODY63.carry && d && !d.living63 && !T.straight) { /* they lie exactly where you let them down */ let p = null, bd = 9; for (const q of props) if (q.tid === 'body' && q.victim === d.victim) { const D = Math.hypot(q.cx - T.lx, q.cz - T.lz); if (D < bd) { bd = D; p = q; } } if (p && bd < 1.9) { p.rx116 = T.lx; p.rz116 = T.lz; p.ryaw116 = T.lie; } } if (!BODY63.carry) T.data = null; } }
   HH.on('tick:filter', (r, dt) => { if (running && !bmOn && !paused) try { tick(dt || 0); } catch (e) { bad(e); } return r; }, { id: 'lift16/tick', owner: 'claudeA', order: 99470 });
   HH.on('startGame:before', () => { T.on = false; T.data = T.prop = null; T.ph = T.prev = ''; T.want = 0; T.grow = 1; }, { id: 'lift16/reset', owner: 'claudeA', order: 180351 });
-  return Object.assign(V, { floor, tick, state: T, arms, lit, loose, bones, hold: HOLD, from: FROM, to: TO });
+  return Object.assign(V, { floor, tick, state: T, arms, limb, lit, loose, bones, hold: HOLD, from: FROM, to: TO });
 })();
 /* ===================== [LIFT 16] END ===================== */

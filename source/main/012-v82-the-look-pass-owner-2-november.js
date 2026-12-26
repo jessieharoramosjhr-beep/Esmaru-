@@ -665,7 +665,7 @@ function islMesh82(h) {
     lump82(s, { x: nx, y: g + 2.18, z: nz + .06, rx: .16, ry: .3, rz: .07, seg: 10, ring: 6, rough: .15, seed: 5, col: (p) => (Math.abs(Math.sin(p[0] * 40 + p[1] * 40)) < .25 || Math.abs(Math.sin(p[0] * 40 - p[1] * 40)) < .25) ? [.42, .34, .22] : [.68, .58, .4] });
   }
   /* the island's things around the house (rounded, from v81), in this buffer */
-  for (const p of props) { const f = ROUND81[p.tid]; if (!f || Math.hypot(p.cx - cx, p.cz - cz) > 13) continue; if (inRoom82(p) === h) continue; if (p.tid === 'hearth' && !islStructure81(p)) continue; f(V, p); }
+  for (const p of props) { const f = ROUND81[p.tid]; if (!f || Math.hypot(p.cx - cx, p.cz - cz) > 13) continue; if (inRoom82(p) === h) continue; if (p.tid === 'hearth' && !islStructure81(p)) continue; if (p.tid === 'jars81' && Math.hypot(p.cx - cx, p.cz - cz) < RL82 + .3 && HH.rooms16?.takes(h)) continue; f(V, p); }   /* jars against the inside of the wall belong to the room (055zzzzzzh) */
   return V;
 }
 { const old = islMesh81; islMesh81 = function (h) { if (h && h.style82) return islMesh82(h); return old.apply(this, arguments); }; }
@@ -835,7 +835,7 @@ function ruinInterior82(h) {
 function drawInteriors82(sk, amb, fogNear, fogFar, fogCol) {
   const now = performance.now() / 1000; let pr = null;
   (VALE63.structures || []).forEach((h, i) => {
-    if (!h?.style82 || h.removed) return; const cx = h.x + MID81 + .5, cz = h.z + MID81 + .5, dx = cx - camEx, dz = cz - camEz;
+    if (!h?.style82 || h.removed || HH.rooms16?.takes(h)) return; const cx = h.x + MID81 + .5, cz = h.z + MID81 + .5, dx = cx - camEx, dz = cz - camEz;   /* whole houses: 055zzzzzzh */
     if (dx * dx + dz * dz > 34 * 34 || !frusSphere(cx, h.y + 3, cz, 5)) return;
     let m = ST82.M.get(i); const sig = interiorSig82(h);
     if (!m || m.sig !== sig || (m.wv !== worldVer && now - m.t > 5)) {

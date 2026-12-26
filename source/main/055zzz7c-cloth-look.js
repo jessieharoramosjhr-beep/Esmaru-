@@ -290,10 +290,11 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
       Object.assign(b, M); }).catch(x => { api.err = 'body ' + String(x && x.message || x); });
     return null;
   }
-  HH.on('buildHuman:filter', function (r, dn) { try { const P = on16() && dn && ISW117.prof.get(Number(dn.uid)); if (P && r && r.v && r.stride === 16) { const V = r.v, O = P.O, M = slices(P), W = slices(P), q = new Float32Array(9);   /* M: all of it but the hair; W: its clothes alone */
+  const measure = api.measure = function (r, dn) { try { const P = on16() && dn && ISW117.prof.get(Number(dn.uid)); if (P && r && r.v && r.stride === 16) { const V = r.v, O = P.O, M = slices(P), W = slices(P), q = new Float32Array(9);   /* M: all of it but the hair; W: its clothes alone */
     for (let t = 0; t + 2 < r.n; t += 3) { const tag = Math.round(V[t * 16 + 12]) % 32; if (tag === 2) continue; let j = 0; for (let e = 0; e < 3; e++) { const o = (t + e) * 16, b0 = Math.floor(V[o + 9] + .02), b2 = Math.round(V[o + 10]), s = V[o + 11] > .5 && b2 !== b0 && b2 >= 0 && b2 < 56, b = s ? b2 : b0, h = O[b] || O[0]; if (!e) j = b; for (let c = 0; c < 3; c++) q[e * 3 + c] = V[o + c] + (s ? V[o + 13 + c] : 0) + h[c]; }
       const K1 = ISW117_CORE.has(j); if (!K1 && (!ISW117_ARMS.has(j) || j === 19 || j === 21)) continue; for (const X of CLOTH.has(tag) ? [M, W] : [M]) { cutTri(X, X.full, q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7], q[8]); if (K1) cutTri(X, X.core, q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7], q[8]); } }
-    close(M, M.core); close(M, M.full); P.m16 = M; P.wear16 = W; P.kept16 = 'old'; } } catch (x) { api.err = 'slices ' + String(x && x.message || x); } return r; }, { id: 'buildHuman@cloth16', owner: 'claudeB', order: 900010 });
+    close(M, M.core); close(M, M.full); P.m16 = M; P.wear16 = W; P.kept16 = 'old'; } } catch (x) { api.err = 'slices ' + String(x && x.message || x); } return r; };   /* also for a lead, whose body is a file of its own (055zzzzzzg) */
+  HH.on('buildHuman:filter', measure, { id: 'buildHuman@cloth16', owner: 'claudeB', order: 900010 });
   api.fit = dn => {   /* the outline for this person as it is now */
     const id = Number(dn.uid), P = ISW117.prof.get(id), name = NAMES.get(id); if (!P || !P.m16 || P.kept16 === 'garb') return P; const g = typeof GARB16 !== 'undefined' && GARB16.body ? GARB16.body(dn) : null, b = name ? ownBody(name, id, P) : null; if (!g && (!b || P.kept16 === 'own')) return P; if (name && !b) return P;
     const M = slices(P), W = P.wear16, src = b || P.m16; for (const k of ['core', 'full']) { M[k].set(src[k]); if (!g && W) for (let i = 0; i < M[k].length; i++) if (W[k][i] > M[k][i]) M[k][i] = W[k][i]; close(M, M[k]); }

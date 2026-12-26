@@ -367,10 +367,10 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
   }
 
   /* ---------- one hand: frames, joints, mesh, contact, occlusion, draw ---------- */
-  const caps = [], SLV0 = .166; /* where the rolled sleeve begins, up the forearm from the wrist */
+  const caps = [], ROLLED = .166; /* where the rolled sleeve begins, up the forearm from the wrist */
   const ARMT = [.206, .186, .166, .148, .128, .104, .08, .056, .036, .02, .008], ARMS = [.206, .186, .166, .148, .128, .104, .08, .056, .040, .028, .018, .010, .002];
   function build(J) {
-    nv = 0; grids.length = 0; caps.length = 0;
+    nv = 0; grids.length = 0; caps.length = 0; const own = J.own || null, SLV0 = own ? own.at : ROLLED; /* own: the sewn sleeve he wears (OWNSLEEVE16, 055zzz7t); the skin ends a little way inside it */
     const { O, L, F, D, S, T, ang, cup } = J, th = J.thick, fl = [0, 1, 2, 3].map(i => clamp01(ang[i * 3] / 1.4));
     const Pl = (u, v, w) => [O[0] + (L[0] * u + F[0] * v + D[0] * w) * S, O[1] + (L[1] * u + F[1] * v + D[1] * w) * S, O[2] + (L[2] * u + F[2] * v + D[2] * w) * S];
     /* forearm and palm: one tube, 16 round. The forearm runs from inside the sleeve down to the wrist: rounder and wider toward
@@ -378,9 +378,9 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     const M = 24, ad = J.ad, Za = scl(ad, -1), Xa = orth(L, Za), Ya = orth(orth(D, Za), Xa), pf = { X: L, Y: D, Z: F }, af = { X: Xa, Y: Ya, Z: Za };
     const armR = (d, c0, s0) => { const e = 2 / (2 + .7 * (1 - sm(0, .07, d))), c = Math.sign(c0) * Math.pow(Math.abs(c0), e), s = Math.sign(s0) * Math.pow(Math.abs(s0), e), k = clamp01(d / .2), W = (.0262 + .0075 * Math.pow(k, 1.2)) * th * (1 + .1 * sm(.08, .2, d) * Math.max(0, c) * (.6 + .4 * s)), Td = (.0152 + .0085 * Math.pow(k, 1.3)) * th, Tp = (.0162 + .009 * Math.pow(k, 1.3)) * th; return [W * c, (s > 0 ? Td : Tp) * s]; };
     const o = nv; let R = 0; const skR = []; if (sculpt) sculptArm(J, af);
-    for (const d of sculpt ? ARMS : ARMT) { const inn = sculpt && d < .004 ? .90 : 1; const fr = d < .06 ? fbl(af, pf, Math.pow(1 - d / .06, 2) * .92) : af, Cc = ma(O, ad, d * S), rr = new Float64Array(M);
+    for (const d of sculpt ? ARMS : ARMT) { if (own && d > SLV0 + .05) continue; const inn = sculpt && d < .004 ? .90 : 1; const fr = d < .06 ? fbl(af, pf, Math.pow(1 - d / .06, 2) * .92) : af, Cc = ma(O, ad, d * S), rr = new Float64Array(M);
       for (let j = 0; j < M; j++) { const ph = j / M * TAU, c = Math.cos(ph), s = Math.sin(ph), a2 = armR(d, c, s), lat = a2[0] * inn, ver = a2[1] * inn; rr[j] = Math.hypot(lat, ver);
-        vput(sculpt && d < .06 ? armPoint(d, lat, ver, th) : add(Cc, add(scl(fr.X, lat * S), scl(fr.Y, ver * S))), Cc, lrp(T.palm, T.dors, sm(-.4, .4, s)), 1 - .5 * sm(SLV0 - .014, SLV0 + .004, d), 2, d * 8, ph, s, 0); } R++; skR.unshift({ d, r: rr }); }
+        vput(sculpt && d < .06 ? armPoint(d, lat, ver, th) : add(Cc, add(scl(fr.X, lat * S), scl(fr.Y, ver * S))), Cc, lrp(T.palm, T.dors, sm(-.4, .4, s)), own ? 1 : 1 - .5 * sm(SLV0 - .014, SLV0 + .004, d), 2, d * 8, ph, s, 0); } R++; skR.unshift({ d, r: rr }); }
     if (!sculpt) { const TS = [0, .1, .22, .35, .48, .6, .71, .8, .88, .94, .98, 1, 1.02, 1.035, 1.045];
     for (const t of TS) { const cap = t > 1 ? [1, .85, .58, .22][Math.round((t - 1) / .015)] || .22 : 1, Cc = Pl(0, vAtLat(0) * Math.min(1, t), 0);
       for (let j = 0; j < M; j++) { const ph = j / M * TAU, s = Math.sin(ph); const q = palmPt(Math.min(1, t), ph, cup, fl); let lat = q[0] * th, ver = q[1] * th, vv = q[2];
@@ -411,7 +411,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
        hangs to the ground side and swings a little after the arm moves, and folds that bunch toward the elbow. All offsets are
        outward, so the cloth clears the skin by construction; HAND1214.contact() reports the measured clearance */
     const slR = [];
-    { const so = nv, dE = J.Ed / S, d1 = Math.max(.3, dE + .12), up = J.up, dn = [-up[0], -up[1], -up[2]], lag = J.clv || [0, 0, 0];
+    if (!own) { const so = nv, dE = J.Ed / S, d1 = Math.max(.3, dE + .12), up = J.up, dn = [-up[0], -up[1], -up[2]], lag = J.clv || [0, 0, 0];
       const prof = [[-.004, .0013, 2], [-.0028, .0043, 1], [-.001, .0068, 1], [.003, .0078, 1], [.014, .0083, 1], [.026, .0077, 1], [.031, .0063, 1]];
       const rings = prof.map(q => ({ d: SLV0 + q[0], off: q[1], kind: q[2] })); for (let d = SLV0 + .037; d < d1; d += .014) rings.push({ d, off: .004, kind: 0 }); rings.push({ d: d1, off: .004, kind: 0 });
       for (const q of rings) { const d = q.d, dd = Math.min(d, .206), Cc = ma(O, ad, d * S), rr = new Float64Array(M), bunch = Math.exp(-Math.pow((d - dE) / .05, 2));
@@ -425,9 +425,9 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     /* the flesh presses onto the handle: no gap, no overlap */
     const qa = { fingers: [9, 9, 9, 9], thumb: 9, palm: 9, press: .0003, sleeve: 9 };
     { const radAt = (rs, d, j) => { if (d <= rs[0].d) return rs[0].r[j]; for (let i = 1; i < rs.length; i++) if (d <= rs[i].d) { const a = rs[i - 1], b = rs[i], k = (d - a.d) / (b.d - a.d); return a.r[j] + (b.r[j] - a.r[j]) * k; } return rs[rs.length - 1].r[j]; };
-      const s0 = slR[0].d, k1 = skR[skR.length - 1].d;
+      if (slR.length) { const s0 = slR[0].d, k1 = skR[skR.length - 1].d;
       for (const q of skR) if (q.d >= s0) for (let j = 0; j < M; j++) qa.sleeve = Math.min(qa.sleeve, (radAt(slR, q.d, j) - q.r[j]) * S);
-      for (const q of slR) if (q.d <= k1) for (let j = 0; j < M; j++) qa.sleeve = Math.min(qa.sleeve, (q.r[j] - radAt(skR, q.d, j)) * S); }
+      for (const q of slR) if (q.d <= k1) for (let j = 0; j < M; j++) qa.sleeve = Math.min(qa.sleeve, (q.r[j] - radAt(skR, q.d, j)) * S); } }
     if (hg) { const { g, G, b } = hg;
       const gx = G.p[0], gy = G.p[1], gz = G.p[2];
       for (let k = 0; k < handEnd; k++) { const o2 = k * ST, q0 = VB[o2] - gx, q1 = VB[o2 + 1] - gy, q2 = VB[o2 + 2] - gz, y = q0 * b[0] + q1 * b[1] + q2 * b[2];
@@ -442,7 +442,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     cap(Pl(.016, .03, -.001), Pl(-.02, .036, -.001), .0148 * S * th, 0);
     cap(tch.p[0], tch.p[1], .0128 * S * th, 1); cap(tch.p[1], tch.p[3], .0098 * S * th, 1);
     for (let i = 0; i < 4; i++) { const ch = chains[i], r = FING[i].r; cap(ch.p[0], ch.p[1], r[0] * S * th, 2 + i); cap(ch.p[1], ch.p[2], r[1] * S * th, 2 + i); }
-    cap(ma(O, ad, .206 * S), ma(O, ad, Math.min(J.Ed, .3 * S)), .031 * S * th, 7);
+    cap(ma(O, ad, (own ? SLV0 + .037 : .206) * S), ma(O, ad, Math.min(J.Ed, .3 * S)), .031 * S * th, 7);
     if (hg) { const r = rAt(hg.g, hg.g.yc); cap(ma(hg.G.p, hg.b, Math.max(hg.g.y0, hg.g.yc - .14)), ma(hg.G.p, hg.b, Math.min(hg.g.y1, hg.g.yc + .2)), r, 6); }
     /* occlusion at each vertex from the other parts (dark between the fingers, inside the fist, where the hand meets the handle) */
     const nc = caps.length; for (let i = 0; i < nc; i++) { const C = caps[i], o = i * 9; let e = 0; for (let k = 0; k < 3; k++) { OCC[o + k] = C.a[k]; const d = C.b[k] - C.a[k]; OCC[o + 3 + k] = d; e += d * d; } OCC[o + 6] = e > 1e-12 ? 1 / e : 0; OCC[o + 7] = C.r; OCC[o + 8] = C.part; }
@@ -565,6 +565,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     springs(st, T, dt, capA);
     const kk = 1 - Math.exp(-dt * 14), P0 = POSE[pz.k] || POSE.rest; st.thd = lrp(st.thd || tht.d, tht.d, kk); st.thr += (tht.roll - st.thr) * kk; st.sp += ((pz.k === 'grip' ? 0 : P0.sp) - st.sp) * kk; st.cup += ((pz.k === 'grip' ? .55 : P0.cup) - st.cup) * kk;
     /* the forearm: from the wrist toward the elbow, leading the hand, inside what a wrist can do */
+    if (pz.k !== 'fist') st.elb = null; /* a fist's elbow is not kept for the tool or the open hand that comes after it: the forearm pointed at the eye (26 Dec 2026) */
     const el = job.el || (st.elb ? sub(st.elb, G.p) : [side * .08, -.2, -.2]), E0 = add(add(G.p, el), scl(st.vel, .05)); let ad = nrm(sub(E0, fr.O));
     { const x = dot(ad, fr.L), y = Math.max(1e-3, -dot(ad, fr.F)), z = dot(ad, fr.D), fx = cl(Math.atan2(z, y), -.95, 1.05), dv = cl(Math.atan2(x, y), -.45, .38);
       ad = nrm(add(add(scl(fr.F, -1), scl(fr.D, Math.tan(fx))), scl(fr.L, Math.tan(dv)))); }
@@ -574,7 +575,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
       let t = dt; while (t > 1e-6) { const h = Math.min(t, 1 / 120); t -= h; for (let c = 0; c < 3; c++) { const a = 81 * (tg[c] - st.cl[c]) - 2 * .32 * 9 * st.clv[c]; st.clv[c] += a * h; st.cl[c] += st.clv[c] * h; } } }
     const J = { side, key: pz.key + (fresh ? "+" : ""), O: fr.O, L: fr.L, F: fr.F, D: fr.D, S, thick: th, T: tones(H.skinOv || job.skin), ang: st.a, cup: st.cup, sp: st.sp, thd: st.thd, thr: st.thr, ad, vb: job.vb, G, grip: g && pz.k === 'grip' ? g : null,
       Ed: Edist, up: [job.vb.r[1], job.vb.u[1], job.vb.f[1]], clv: st.cl, slv: job.sleeve || [.42, .32, .22], cuf: job.cuff || [.3, .22, .15] };
-    build(J); const Lt = H.light || (H.light = frameLight(job.vb)); draw(J, Lt);
+    J.own = typeof OWNSLEEVE16 !== 'undefined' ? OWNSLEEVE16.on(J) : null; build(J); const Lt = H.light || (H.light = frameLight(job.vb)); draw(J, Lt); if (J.own) { OWNSLEEVE16.draw(J, H.Mm); restoreProgE(); }
     if (H.debug) { let mn = [9, 9, 9], mx = [-9, -9, -9]; for (let k = 0; k < nv; k++) if (PART[k] !== 6) for (let c = 0; c < 3; c++) { mn[c] = Math.min(mn[c], VB[k * ST + c]); mx[c] = Math.max(mx[c], VB[k * ST + c]); }
       H.dbg = { side, pose: pz.key, Gp: G.p, O: fr.O, L: fr.L, F: fr.F, D: fr.D, ad, nv, mn, mx, hmn: mn, hmx: mx, sunV: Lt.sunV, sunC: Lt.sunC, sky: Lt.sky, vis: H.vis }; }
     if (J.grip) { H.skip = J.grip.skip; H.qa = { t: now, ty: pz.ty, side, ...J.qa, ang: Array.from(st.a).map(x => +x.toFixed(3)) }; }

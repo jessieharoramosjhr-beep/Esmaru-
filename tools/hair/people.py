@@ -7,7 +7,7 @@ Who wears which is in ../people/cast/<name>.py (HAIR), from the briefs, never fr
   hair cut short is mourning, or a punishment.
 A beard that comes and goes is a set of files of its own, so it goes with any head of hair or cap: <name>-beard-<length or shape> (BEARD in the cast file).
   python tools/hair/people.py <folder of dumped people> <out folder> <folder of heads, tools/people/person.py> [name | name="style" | name+beard | name+beard:short,full ...]   (numpy, scipy)"""
-import glob, importlib.util, os, sys, time
+import glob, importlib.util, inspect, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'people'))
 from groom import *
 from cast import CAST
@@ -35,4 +35,4 @@ if __name__ == '__main__':
             b = dict(CAST[k].BEARD); m = style(b.pop('style'), True); look = b.pop('look', {})
             for kind in kinds.strip(':').split(',') if kinds else m.KINDS: P = person(folder, k, heads, OUT)[0]; m.grow(P, look, kind, **b)
             m.picture(P.face, P.face['UV'], f'{OUT}/beard-roots.jpg'); print(k, 'beard', round(time.time() - t, 1), 's'); continue      # the picture is everybody's: characters/people/beard-roots.jpg
-        k, _, other = k.partition('='); P, name, look, opt = person(folder, k, heads, OUT); style(other or name)(P, look, **({} if other else opt)); print(k, other or name, round(time.time() - t, 1), 's')
+        k, _, other = k.partition('='); P, name, look, opt = person(folder, k, heads, OUT); grow = style(other or name); grow(P, look, **({k_: v for k_, v in opt.items() if k_ == 'cap' and 'cap' in inspect.signature(grow).parameters} if other else opt)); print(k, other or name, round(time.time() - t, 1), 's')

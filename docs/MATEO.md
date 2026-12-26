@@ -323,3 +323,43 @@ opened**, so check a page before quoting it.
 
 - Nothing was found on what a shave cost, on razors in Castile before 1500 beyond the word *navaja*, or on Castilians growing a beard in mourning in 1480 to 1500 (it is sourced for Aragon in the 1320s and 1330s).
 - The barber's rounds, a barber on the island and a shave for other men are not built.
+
+## 11. His hair grows [J/S/G]
+
+[J] is Jessie, 25 December 2026. HAIRGROW16 (`055zzz7o-hair-grows.js`) holds how long it is and what is drawn for it; HAIRCUT16 (`055zzz7p-hair-cuts.js`) is what he does about it and what
+people make of it. What the time says about hair, with sources, is in `docs/research/CASTILIAN-FACES.md` 4.10 and 4.11.
+
+- **Why** [J]: "Look at red dead 2 beard growing system and try to do something like that", "that way there's a hair growth system in the game". Taken from Red Dead Redemption 2: it grows by itself, each further length
+  takes longer, one can only cut shorter, the last lengths need care, people say something. Left out: buying a finished style.
+
+### How it works in the game [G]
+
+- **Growth:** 4.6 mm a game day (one day here stands for about eleven), asleep or away too. He lands with fifteen centimetres. It is over his collar after some days and on his shoulders within a month. Past the collar dry ends
+  break, and it slows to a third until it is looked after. While somebody else is played it waits.
+- **Seven heads of hair:** shorn to the skin, cropped, short waves, the dark waves he lands with, to the collar, to the shoulders, tied back. Under 3 cm it is straight, from there it bends, past 9 it falls in waves; never ringlets
+  ([J]: "If it's short though most curly hair will just look straight", "tone it down make it wavy"). Between two of them every lock has that day's length. Each throws its own shade on the head under it.
+- **At still water:** "Look at your reflection", then "Your hair". With a knife he takes hold of a lock and saws through it: the right side, the left, and the back by feel. He cannot see the back, so it ends shorter than he
+  meant, a little on a calm day, up to a third with cold hands, in wind or in the dark. He cannot stop with one side cut. Without a knife he can still tie it back (from 20 cm) or let it down. In a river he can rinse it.
+- **Gil's shears:** alone with him, once a day, on the same log as for the razor. He cuts to the length that was asked for, and only he takes it down to the skin. He asks once who cut it last.
+- **Goat butter:** Oren, Lina and Inés give a man with dry ends some, once in a while. Combed through at the water it keeps the ends from breaking. Nobody sells it.
+- **Weather:** wet and long it keeps the cold on him and takes long to dry, sooner by a fire. A shorn head loses heat. The cap keeps rain and sun off.
+
+### What people read in it
+
+- **The crew and the settlers:** short like Castile is nothing to speak of. Shorn is sickness, the church or the law; to the shoulder it is old gentlemen's hair. Nobody says it to the back of his head, and nobody says it twice.
+- **The Keilan** cut theirs when somebody is lost (`docs/HAIR-AND-LOSS.md`). So the first of them who sees him cropped or shorn asks one thing, "Who?", and waits some days for the answer: a person of theirs who died lately,
+  "a man on a road, before I came here", "nobody, it was hot", or nothing. All four are remembered. In the first days, before they share any words, it is one word of theirs, *Hain?*
+  ("whose?"), with a hand at their own hair, and he answers with his hands: he points back at the sea, says the one name that needs no translating, laughs, or shakes his head. The man on the road is the real Álvaro. Mateo says no more than that he has something of the man's and cannot give it back:
+  the rest of it would hang him, and nobody who hears it is told what it means. Whether he means it, or has only found the words that work, is not said: he learned early to charm people (`THE-WEIGHT-OF-A-NAME.md`).
+- His beard says nothing to them. Their own men wear beards.
+
+### Made up here, for Jessie to keep or change [G]
+
+- That the Keilan ask a stranger with short hair whom he has lost.
+- That Fernando Arnal cut his hair when he was a boy. The stool by the fire is Fernando's (section 2); Mateo tells Gil of the stool and says no name, and Gil, who has never heard of him, lets it be. Nothing is said of what became of him.
+- Goat butter as the thing for dry hair. It stands for butter as a salve (`docs/PALE-BITE.md`); no source was found for hair.
+
+### Gaps
+
+- The words for the styles are ours. No picture of a common man's hair in the Castile of 1495 was opened.
+- No line of this is recorded yet; no real phone, controller or graphics card was tried.

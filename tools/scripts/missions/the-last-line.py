@@ -4,10 +4,10 @@ M.unbuilt = True
 M.title = 'The Last Line'
 M.folder = 'lisuna/open/the-last-line'
 M.sub = 'Lisuna, from the second day, optional. If she goes back to the first strand and finds Aulinai. Playable screenplay, shot sequence and voice lines for Lisuna, Asha, Oren, Dara, Ralena and two from the village'
-M.status = '**A draft to discuss. The first half is in the game to try** (the run, the tapping, who hears, the pages and the song). Taking her home, burying her there and everything after are not. Jessie, 25 December 2026: “I want when Lisuna finds Aulinai dead to be super emotional, she runs over there screaming and breaks down”.'
+M.status = '**A draft to discuss. The beach is in the game to try** (the run, the tapping, who hears, everything on the sand up to getting up again). Taking her home, burying her there and everything after are not. **From 26 December nothing in it is narrated:** Jessie: “You should be able to see it from what they\'re doing, and then the caption should only be what they\'re saying.” Jessie, 25 December 2026: “I want when Lisuna finds Aulinai dead to be super emotional, she runs over there screaming and breaks down”.'
 M.intro = [
     'Nobody sends you here. Gulls are going round over the beach where the boat came in, and one of Lisuna’s own knots is caught on a rock. You go down to see. Then you see her, and you run.',
-    'Scene contract. ||Nothing here is built. What Jessie decided on 25 December is marked [S]. What is my idea is marked [P] and waits for a yes or a no: the words of the song, what its last line means, what is in her hand, and who says what at the wall.',
+    'Scene contract. ||What Jessie decided on 25 and 26 December is marked [S]. The words under the picture are only ever words somebody is saying; everything else on these pages is something you see or hear. What is my idea is marked [P] and waits for a yes or a no: the words of the song, what its last line means, what is in her hand, and who says what at the wall.',
     'Language rule. ||Everybody in it is Keilan. Each line gives the Keilan that is spoken, then the English in italics. Record only the Keilan; the English is the caption. Her word for Mom is *Inu*. *Mana* is no.',
     'Who is in it. ||Lisuna Reed, 18. Aulinai, 19, who does not speak. Ralena Reed, 50, her mother, who says nothing on the beach. Asha, Oren and Dara, if they have a reason to stand up. Two people from the village who are afraid.',
     'It is optional, and it can be missed. ||[S Jessie] Signs, no marker. A player can finish the three days and never know she was there. Then Mateo finds her.']
@@ -47,6 +47,11 @@ M.L('''
 lisuna_last_13 | Lisuna | Inu. Ta silvu aatha. | Mom. She’s cold. | hoarse, small, to the arms round her | Only if Ralena came. She says it as if it were something her mother could fix. | Mother. She is cold. | hoarse, small | say=hoarse, small, shivering
 lisuna_last_14 | Lisuna | Ne nuviltha. Si… mana. | I got home. You… didn’t. | hoarse, slow, working it out | Only if she is alone. The night they were both on this beach, one of them went home. | I came home. You, no. | hoarse, slow | say=hoarse, slow
 lisuna_last_15 | Lisuna | Ne tesa ma aailtha. | I wasn’t here. | flat, no tears | Only if she is alone, some time later. Leave a long silence before it. | I was not here. | flat
+lisuna_last_32 | Lisuna | Ne ma tolontha. | I’m not going. | quiet, stubborn, a child’s sentence | Only with her mother there, after the last stone. Her mother doesn’t answer. | I will not go. | quiet, stubborn | say=hoarse, quiet, stubborn
+lisuna_last_33 | Lisuna | Ne si ma hokontha. | I can’t carry you. | ashamed of it, low | Only if she is alone. She has just put the stones down. | I will not carry you. | low, ashamed | say=hoarse, low
+lisuna_last_34 | Lisuna | Ne nuvontha. | I’ll come back. | a promise, no breath behind it | Straight after the one before. | I will come home. | almost no voice | say=whispering, hoarse
+lisuna_last_35 | Lisuna | Mauhas aailtha. Ne ma toliltha. | There was a boat. I didn’t follow it. | telling her what happened, plainly | If she sits with her. The light has moved. | There was a canoe. I did not go. | hoarse, slow | say=hoarse, slow
+lisuna_last_36 | Lisuna | Ne teku tesa aatha. | I’m here now. | to her, close, nothing after it | The last thing she says on the sand if she sits. | I am here now. | hoarse, close | say=hoarse, very soft
 ''')
 
 # ---------------- what is round her arm ----------------
@@ -140,20 +145,21 @@ M.h2('If you were loud enough')
 M.d('Feet on stones, a long way up. It takes her most of a minute to get there, and you hear her the whole way down. Ralena has flour to the elbows. She doesn’t call out.')
 M.p('[S Jessie] **She holds her and says nothing.** She goes down behind Lisuna and puts both arms round her and holds on. When Lisuna fights it, she holds on. She looks once at Aulinai, over her daughter’s shoulder, and we see that she has seen this before.')
 M.say('lisuna_last_13')
-M.d('Ralena reaches past her and closes Aulinai’s eyes with two floury fingers. She keeps them there until they stay. She knows how long that takes.')
+M.d('Lisuna fights her, both arms, with everything she has left. The arms round her don’t open. Then she stops, and her head goes back against her mother’s. Ralena comes forward on her knees, reaches down with the hand that is nearest and closes Aulinai’s eyes. She keeps it there. She knows how long that takes.')
+M.shot('L04a / The way they went', 'From above: boot prints and the groove of a keel, going down into the water. Nobody says anything about them.')
 M.h2('If you weren’t')
 M.d('Nobody comes. A wave gets as far as Lisuna’s feet and goes back. The gulls have come down again, a little way off, and she throws sand at them. It is the only fast thing she does.')
 M.say('lisuna_last_14')
-M.d('She tries to close the eyes. They open again. She wets her fingers in the sea and tries again, and holds them, and holds them.')
+M.d('She closes the eyes. She takes her hand away and they open again. She does it again, and holds them, and holds them.')
 M.say('lisuna_last_15')
 M.p('[P] Being alone has to be as strong as being held, or the mother becomes a prize for tapping fast. It gets more silence, and Lisuna has to do the thing herself.')
 M.h('What is round her arm')
 M.cue('F07', '[S Jessie, 25 Dec: “yes to her wearing the braid”; “She cut her hair in the woods and alunai found it”] On the left wrist is the ochre cord with Lisuna’s two knots. You turn the other hand over. What is round that arm, five times, from the wrist up, is hair. It has been tied off at the end with a good knot.')
-M.shot('L05 / Five times round', 'Close. Lisuna’s fingers go along it and stop at the end. Then they go up to her own head, to where hers stops.')
+M.shot('L05 / Five times round', 'Close. She lifts the arm up into the light by the wrist, and there it is between them. Lisuna’s fingers go along it and stop at the end. Then they go to her own hair, over her shoulder, and hold that.')
 M.say('lisuna_last_30')
 M.d('In the ravine Aulinai looked at her and said “You cut it.” (*Si kesilka.*) Lisuna hears it now.')
 M.say('lisuna_last_31')
-M.p('She leaves it where it is. It goes with Aulinai, whichever way you choose.')
+M.d('She lays the arm down across her, slowly, with both hands. The braid stays on it. It goes with Aulinai, whichever way you choose.')
 M.h('The last line')
 M.d('If you tap twice on the stone, she waits, and nothing answers (this is in the game). Then she starts to hum. You don’t choose this.')
 M.shot('L06 / The song', 'One shot, no cut, from the start of the song to the end. Both of them, from the sea side, the height of somebody sitting. Light going. If Ralena is there she stops rocking when she hears which song it is.')
@@ -170,9 +176,9 @@ M.cue('F08', '[S Jessie] Three plain lines in the bottom right corner. “Take h
 M.p('[P] **Whichever it is, you have to move her arm, and that is when you see that one hand is shut.** It does not come before this. The breakdown gets to be about her and not about a clue.')
 M.shot('L07 / The hand', 'Close, from above. The left, under the cord with the two knots. A fist, sand in the knuckles, stiff. Lisuna’s fingers opening it, one, and one, and one.')
 M.say('lisuna_last_20')
-M.p('[S Jessie, a clue she keeps; P what it is] A strip of red wool as long as a finger, torn off a sleeve, the stitches still in it. Nobody on the island has red cloth.')
+M.d('A strip of red wool as long as a finger, torn off a sleeve, the stitches still in it ([S Jessie] a clue she keeps; [P] what it is). She holds it up in front of her face and it hangs there and turns in the wind.')
 M.say('lisuna_last_21')
-M.d('She puts it in her belt next to the knot. She doesn’t know whose it is. We might.')
+M.d('She puts it in her belt. She doesn’t know whose it is. We might.')
 M.h2('Player action: take her home')
 M.say('lisuna_last_22')
 M.p('You carry her, up the slope, in your arms. It is the same lift as in Feet to the Sea, and it is slower because of what it is. If Ralena came she walks behind with one hand under Aulinai’s head. Halfway:')
@@ -196,6 +202,13 @@ M.h2('Player action: cover her face')
 M.say('lisuna_last_24')
 M.p('**If she is wearing the cape.** It was her father’s. It is too big for her, and it is the last thing of his in the house. A stone on each corner. She walks up the beach cold and doesn’t look round, and that night its peg is empty. She is cold until somebody gives her theirs, or she makes one, or she goes back and takes it off Aulinai’s face ([S Jessie, 25 Dec] all three).')
 M.p('**If she isn’t.** The widest palm leaves she can pull down, a stone on each corner, and the wind still wants them. She says nothing, because the line is about the cape.')
+M.p('**When the stones are down and her mother is there:**')
+M.say('lisuna_last_32')
+M.d('Ralena turns her face into Lisuna’s hair and shuts her eyes, and waits. She has no words for this and doesn’t look for any. You press “Get up.” when you are ready to. It is the only answer there is.')
+M.p('**When she is alone:**')
+M.say('lisuna_last_33', 'lisuna_last_34')
+M.p('In the game now there is one more way beside these: **sit with her until the tide turns.** From far off, the two of them, and the light going round.')
+M.say('lisuna_last_35', 'lisuna_last_36')
 M.p('Nobody tidies this up. What she used stays there, the gulls work at a corner of it, and Mateo finds it (in the game).')
 M.h2('Player action: bury her here')
 M.p('Above the line of weed, or the sea will open it. You choose the place, you dig in black sand that runs back in, and you carry stones until your hands are bad. Feet to the sea. If you build too low, a tide takes the top stones, and you can come back and put them up again.')
@@ -260,7 +273,7 @@ M.readme = '''## Status
 
 A draft for Jessie, 25 December 2026: "I want you to work on a script for a side quest, for if you find aluinai dead on the shore", "I want when lisuan finds alunai dead to be super emotional, she runs over there screaming and breaks down".
 
-**In the game to try** (`source/main/055zzzzzze-last-line.js`): she sees somebody lying there, runs on a light push of the stick, falls once, and is on her knees with her hands on her; A tapped to scream, louder the faster you tap; who hears (her mother, the boat, or nobody); the pages, the braid, the two taps, the song to its last line, the strip of red wool; covering her face or sitting with her. The older parts stay: the two knots, Ralena moving her name, Mateo finding what she was covered with.
+**In the game to try** (`source/main/055zzzzzze-last-line.js`): she sees somebody lying there, runs on a light push of the stick, falls once, and is on her knees with her hands on her; A tapped to scream, louder the faster you tap; who hears (her mother, the boat, or nobody); then everything on the sand, acted and not narrated (`055zzzzzzk-last-line-acted.js`): her mother holding her until she stops, the eyes, the boot prints, the braid lifted into the light, the two taps, the song to its last line, the strip of red wool; covering her face with a stone on every corner, or sitting with her. The older parts stay: the two knots, Ralena moving her name, Mateo finding what she was covered with.
 
 **Not built:** the signs that lead her there, carrying her home, burying her on the shore, telling the others and the argument about her mark, Asha finishing or breaking the promise, the clue on Gil's sleeve. None of the new lines are recorded yet; where a recorded take of hers fits, it stands in.
 

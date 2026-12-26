@@ -14,7 +14,7 @@ The song twice: with no voice left, and with a whole voice. Same tempo. No tune 
 
 Ralena on the beach: breath only. One sharp one when she sees who it is.
 
-## Lisuna (31 takes)
+## Lisuna (36 takes)
 
 **Voice.** 18. The same voice as her other takes. This is the most that voice is ever asked for, so it goes last on the day and it is never done twice in a row. She starts as a girl calling a friend. She ends with almost no voice at all, and then she has to sing with what is left.
 
@@ -35,6 +35,11 @@ Ralena on the beach: breath only. One sharp one when she sees who it is.
 | `lisuna_last_13` | [hoarse, small, shivering] Ee-noo. Tah seel-voo aah-thah. | Mom. She’s cold. | Only if Ralena came. She says it as if it were something her mother could fix. | Inu. Ta silvu aatha. | Free |
 | `lisuna_last_14` | [hoarse, slow] Neh noo-veel-thah. See… mah-nah. | I got home. You… didn’t. | Only if she is alone. The night they were both on this beach, one of them went home. | Ne nuviltha. Si… mana. | Free |
 | `lisuna_last_15` | [flat, no tears] Neh teh-sah mah aah-eel-thah. | I wasn’t here. | Only if she is alone, some time later. Leave a long silence before it. | Ne tesa ma aailtha. | Free |
+| `lisuna_last_32` | [hoarse, quiet, stubborn] Neh mah toh-lohn-thah. | I’m not going. | Only with her mother there, after the last stone. Her mother doesn’t answer. | Ne ma tolontha. | Free |
+| `lisuna_last_33` | [hoarse, low] Neh see mah hoh-kohn-thah. | I can’t carry you. | Only if she is alone. She has just put the stones down. | Ne si ma hokontha. | Free |
+| `lisuna_last_34` | [whispering, hoarse] Neh noo-vohn-thah. | I’ll come back. | Straight after the one before. | Ne nuvontha. | Free |
+| `lisuna_last_35` | [hoarse, slow] Mau-hahs aah-eel-thah. Neh mah toh-leel-thah. | There was a boat. I didn’t follow it. | If she sits with her. The light has moved. | Mauhas aailtha. Ne ma toliltha. | Free |
+| `lisuna_last_36` | [hoarse, very soft] Neh teh-koo teh-sah aah-thah. | I’m here now. | The last thing she says on the sand if she sits. | Ne teku tesa aatha. | Free |
 | `lisuna_last_30` | [hoarse, very quiet, stopping] Nehn thow-toh. | That’s my hair. | In the ravine she took it for rope. She has turned the arm over and she can see what it is. | Nen thauto. | Free |
 | `lisuna_last_31` | [almost no voice, breaking] See koh vahs-teel-thah. | You kept it. | She cut it off in the woods the day Aulinai went missing, and left it on the ground. | Si ko vastiltha. | Free |
 | `lisuna_last_16` | [singing softly, hoarse, slow] Keh-sah, keh-sah. Taah-rehn thoh-tah-thah. | Cut, cut. The sun’s still up. | [P words] The harvest song, the first line. It is a song for working to, and she sings it at the wrong speed. Two versions: with no voice left, and with her whole voice, for a player who never made her scream. | Kesa, kesa. Taaren thotatha. | Free |
@@ -123,6 +128,11 @@ Ralena on the beach: breath only. One sharp one when she sees who it is.
 | Lisuna | Mom. She’s cold. | Inu. Ta silvu aatha. | Mother. She is cold. |
 | Lisuna | I got home. You… didn’t. | Ne nuviltha. Si… mana. | I came home. You, no. |
 | Lisuna | I wasn’t here. | Ne tesa ma aailtha. | I was not here. |
+| Lisuna | I’m not going. | Ne ma tolontha. | I will not go. |
+| Lisuna | I can’t carry you. | Ne si ma hokontha. | I will not carry you. |
+| Lisuna | I’ll come back. | Ne nuvontha. | I will come home. |
+| Lisuna | There was a boat. I didn’t follow it. | Mauhas aailtha. Ne ma toliltha. | There was a canoe. I did not go. |
+| Lisuna | I’m here now. | Ne teku tesa aatha. | I am here now. |
 | Lisuna | That’s my hair. | Nen thauto. | My hair. |
 | Lisuna | You kept it. | Si ko vastiltha. | You kept that. |
 | Lisuna | Cut, cut. The sun’s still up. | Kesa, kesa. Taaren thotatha. | Cut, cut. The sun is standing. |

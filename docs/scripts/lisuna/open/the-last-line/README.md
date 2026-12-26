@@ -2,15 +2,15 @@
 
 [Word script](Esmaru_The_Last_Line_Playable_Scene_and_Voice_Lines.docx) · [ElevenLabs lines, laid out for a phone](Esmaru_The_Last_Line_ElevenLabs_for_iPhone.docx) · [Dialogue and voice sheet](dialogue.md) · [ElevenLabs lines](elevenlabs.md)
 
-**A draft to discuss. The first half is in the game to try** (the run, the tapping, who hears, the pages and the song). Taking her home, burying her there and everything after are not. Jessie, 25 December 2026: “I want when Lisuna finds Aulinai dead to be super emotional, she runs over there screaming and breaks down”.
+**A draft to discuss. The beach is in the game to try** (the run, the tapping, who hears, everything on the sand up to getting up again). Taking her home, burying her there and everything after are not. **From 26 December nothing in it is narrated:** Jessie: “You should be able to see it from what they're doing, and then the caption should only be what they're saying.” Jessie, 25 December 2026: “I want when Lisuna finds Aulinai dead to be super emotional, she runs over there screaming and breaks down”.
 
-**Voices:** 41 to record.
+**Voices:** 46 to record.
 
 ## Status
 
 A draft for Jessie, 25 December 2026: "I want you to work on a script for a side quest, for if you find aluinai dead on the shore", "I want when lisuan finds alunai dead to be super emotional, she runs over there screaming and breaks down".
 
-**In the game to try** (`source/main/055zzzzzze-last-line.js`): she sees somebody lying there, runs on a light push of the stick, falls once, and is on her knees with her hands on her; A tapped to scream, louder the faster you tap; who hears (her mother, the boat, or nobody); the pages, the braid, the two taps, the song to its last line, the strip of red wool; covering her face or sitting with her. The older parts stay: the two knots, Ralena moving her name, Mateo finding what she was covered with.
+**In the game to try** (`source/main/055zzzzzze-last-line.js`): she sees somebody lying there, runs on a light push of the stick, falls once, and is on her knees with her hands on her; A tapped to scream, louder the faster you tap; who hears (her mother, the boat, or nobody); then everything on the sand, acted and not narrated (`055zzzzzzk-last-line-acted.js`): her mother holding her until she stops, the eyes, the boot prints, the braid lifted into the light, the two taps, the song to its last line, the strip of red wool; covering her face with a stone on every corner, or sitting with her. The older parts stay: the two knots, Ralena moving her name, Mateo finding what she was covered with.
 
 **Not built:** the signs that lead her there, carrying her home, burying her on the shore, telling the others and the argument about her mark, Asha finishing or breaking the promise, the clue on Gil's sleeve. None of the new lines are recorded yet; where a recorded take of hers fits, it stands in.
 
