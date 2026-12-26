@@ -10,7 +10,7 @@
 
 | ID | Owner | Work branch or PR | Updated UTC | Last checkpoint and next action |
 |---|---|---|---|---|
-| 03, 04, 07, 08, 01 | Gameplay integration | [finish-five](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/finish-five) | 2026-12-26 19:08 | Claimed. Inspect the five isolated changes against main before testing. |
+| 03, 04, 07, 08, 01 | Gameplay integration | [finish-five](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/finish-five) | 2026-12-26 19:12 | 03 pushed at db62e68. Build and four control islands pass. Testing failed seeds and controller reload. Isolating Gil’s cast measurements for 04. |
 
 **Take over one piece at a time.** The [character branch][cast] combines unfinished features and conflicts with newer house and closet work. Never merge it wholesale. The [movement branch][move] also predates newer models. Compare both against main, rebuild the game from source and preserve other agents’ work.
 
