@@ -70,7 +70,7 @@ const LISUNA_BODY = (() => {
       parts = [{ name: 'body', vb: buffer(V, at('skin')), ib: buffer(E, at('skinI')), n: data.parts.body.indices, head: data.parts.body.head, stride: 48 },
         { name: 'clothes', vb: buffer(V, cv), ib: buffer(E, ci), n: data.parts.clothes.indices, stride: data.parts.clothes.stride }, { name: 'hair', vb: buffer(V, hv), ib: buffer(E, hi), n: data.parts.hair.indices, stride: data.parts.hair.stride }];
       face = { eyeV: buffer(V, at('eye')), eyeI: buffer(E, at('eyeI')), eyeN: data.eyeIndices, eyes: data.eyes.map(v => new Float32Array(v)), fineV: buffer(V, at('hair')), fineI: buffer(E, at('hairI')), fineN: data.fine.indices, lashN: data.fine.lash,
-        head: new Float32Array(data.origins[2]), fineMorph: data.fineMorph, iris: [new Float32Array([.028, .0108, .0062]), new Float32Array([.058, .0235, .0118])], tones: new Float32Array([.009, .0065, .0055, .0165, .0105, .0080]), now: LEADSKIN16.face() }; api.face = face;
+        head: new Float32Array(data.origins[2]), fineMorph: data.fineMorph, lids: LEADSKIN16.lids(lead, data), iris: [new Float32Array([.028, .0108, .0062]), new Float32Array([.058, .0235, .0118])], tones: new Float32Array([.009, .0065, .0055, .0165, .0105, .0080]), now: LEADSKIN16.face() }; api.face = face;
       if (fit) { hands = fit.hands; api.hands = fit.info; }
       gl.bindBuffer(E, eb); gl.bindBuffer(V, ab);
       const sharp = gl.getExtension('EXT_texture_filter_anisotropic'); tex = ims.map((im, i) => texture(im, i < 4 ? sharp : null)); empty = gl.createBuffer();
@@ -220,7 +220,7 @@ const LISUNA_BODY = (() => {
       const pr = LEADSKIN16.skin(), u = pr.u, a = pr.a, p = parts[0], c = parts[1]; LEADSKIN16._pr = pr; gl.useProgram(pr.p);
       gl.uniform3fv(u['uO[0]'], O26); gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); rig97Upload(pr); gl.uniform3f(u.uCam, camEx, camEy, camEz); LEADSKIN16.lamp(u, L);
       gl.uniform1f(u.uAlpha, L.a ?? 1); gl.uniform1f(u.uFeet, y); gl.uniform1f(u.uDirt, injury ? injury * .72 : dirt0); gl.uniform1f(u.uBlood, blood0); gl.uniform1f(u.uEyes16, first ? 1 : 0); gl.uniform1f(u.uPale16, 0); gl.uniform1f(u.uInjury, injury); gl.uniform1f(u.uWet, bathWet);
-      gl.uniform4f(u.uEyeM, .032, 1.499, -.056, .043); gl.uniform4f(u.uLipM, .014, 1.441, -.070, .018); gl.uniform4f(u.uGrain, .7655, .5435, .207, 25.4); LEADSKIN16.morph(u, look, data.morph);
+      gl.uniform4f(u.uEyeM, .032, 1.499, -.056, .043); gl.uniform4f(u.uLipM, .014, 1.441, -.070, .018); gl.uniform4f(u.uGrain, .7655, .5435, .207, 25.4); LEADSKIN16.morph(u, look, data.morph); LEADSKIN16.eyeAt(u, face, look, data.morph[0]);
       gl.uniform1i(u.uMap, 0); gl.uniform1i(u.uNrm, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[1]); gl.activeTexture(gl.TEXTURE0);
       enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aA, a.aB, a.aC, a.aK, a.aS); gl.bindBuffer(gl.ARRAY_BUFFER, p.vb);
       gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(a.aN, 4, gl.BYTE, true, 48, 12); gl.vertexAttribPointer(a.aUV, 2, gl.UNSIGNED_SHORT, true, 48, 16); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, 48, 20); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, 48, 24);
