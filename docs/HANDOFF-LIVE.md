@@ -4,6 +4,21 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Lisuna's body and her clothes, 26 Dec: body and outfits built; the closet is NEXT
+
+Asked by Jessie, 25 and 26 Dec 2026 (their words are in docs/LISUNA-BODY.md and docs/CLOTHING.md, "Lisuna's clothes: things of her own").
+- **Built:** a new body (triangle shape, thin waist, soft low belly, lean arms and legs, new skin), the old outfit taken in to it, a palm-leaf top, a goat-hide top, one short skirt with sash, knife and rope, worn in
+  all six ways with the old pair. She starts in the palm leaves. The short skirt slides out over her lap when she sits, and falls into it when her knees are apart.
+- **Fixed on the way:** her new hips closed her knees when she sat cross-legged (`d.out` in `055zzzzzw`). At the shore, "Cover her face" is done with palm leaves unless she is wearing her father's cape.
+- **Tests, all passing.** After merging Mateo's beard: people-look, lisuna-clothes, beard. On the build just before that merge: lisuna-body, lisuna-days, supper-ground (sitting, light), story, eagle-eye, dragon-tree, and smooth-frame by itself. Hair, aulinai-look and the strand were last run before the seat and hem fixes. **Not looked at:** her own body seen from her eyes, climbing, being carried, lying dead, a phone.
+- **Files:** `055zzzzzzf-her-clothes.js` (CLOTHES16), `055zzz7` and `055zzz7a` (small changes), `tools/leads/body_shape.py`, `body_paint.py`, `old_dress_fit.py`, `tools/people/lisuna_outfits.py`,
+  `game/characters/lisuna/` (`lead.*`, `clothes.bin`, `body-skin*.jpg`, `wear.*`).
+- **Not built (next steps, in this order):** what she wears in the save; a closet at a peg in her house, open from the start; Ralena's lesson the morning after the supper; hair, some free and some taught; her father's cape and its three
+  ways back; warmth, wet and wind for each piece (`ins` in `055zzk-fire.js`); blood and dirt for each piece, washing, hiding; what people say. Jessie's answers on each are in CLOTHING.md. In the first strand scene (055zzzc)
+  the cape is already "the one she always said made me look like a goat": it is her father's.
+- **Careful:** a changed body needs its clothes cut again; a changed picture needs a new file name; nobody under eighteen is drawn in the new clothes.
+- **Known:** the leaves are a little greener than in Jessie's picture; the coil of rope pokes up beside the sash; nothing measured on a real phone.
+
 ## What She Said: Hesa's bargain and the wedding, 25 Dec: SCRIPT ONLY, waiting for Jessie's read
 
 - Jessie, 25 Dec: "in the story Hesa is autistic and is taken advantage of and chosen for marriage because of how she looks", and yes to the missing scene and the added lines.
@@ -61,6 +76,7 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
 - **To try values live:** `TLIGHT16.M` (`ex` the eye, `haze`, `dim`, `glow`, `roof`, `ms` its own cost). `TLIGHT16.M.on=false` turns it off.
 - **Tests (`tests/true-light.cjs`), 25 Dec:** sun, shade, fog, fire and eye pass, each in a run of its own, on the build before the last merge with main. After the merge the pictures were taken again (PART=look), and smooth-frame.cjs passes alone. On a slow machine PART=look is too long for one run: use HOURS=dawn,noon,evening and HOURS=night.
 - **Mended on the last day, so nobody mends it back:** (1) nobody threw a shadow by a fire in ordinary play: the table asked for `C117.depth`, which is 1 in every drawn frame; it asks for `C117.stage` and `CM117.on` now. (2) People a scene has put out of sight (`C117.hid`) throw none. (3) The player's shadow is as tall as their eyes are high. (4) The night mist swallowed firelight: `TLIGHT16.mist` lights it round the three nearest fires (014). (5) The glow in the haze (`l116air` in 031, and the sky's copy) had no end and made a disc at the lamp: it ends at six tenths of the fire's reach. (6) People, cloth and the hand no longer turn blue at night (`post`, 000).
+- **Mended 26 Dec:** everybody with a model of their own stood out of doors flat and orange. The light's table lay in the texture slot where skins, eyes, clothes and leaves keep their relief picture; it has slot 15 to itself now. And the opened eye multiplied skin that was already bent for the screen. `docs/LIGHT.md`, "Skin in the light". `PART=skin node tests/true-light.cjs` looks at every draw and fails if it happens again.
 - **If something looks wrong:** `TLIGHT16.M.on=false` in the console says whether this light is the cause.
 - **Known:** the sun's glare at dawn is still wide. Calima (Saharan dust) is researched and not built. The time caves have their own dark look and were not relit. No real phone or graphics card tried.
 
@@ -131,7 +147,7 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
 - **Seen, not from the beard, not mended:** a scene opened from the list of actions shows the pad's gold ring round its words until the next press. When the days of a moustache and tuft are over it turns into a natural beard with bare cheeks, another file, so its form changes at a glance.
 - **Next:** 1. apply the brief pages (`tools/briefs/lead_page.py`); 2. lip, chin and cheeks cut each to a length the player picks, as in the game Jessie named; 3. a barber on the island, and shaving for other men; 4. HAIRGROW16.
 - **After the last merge** (26 Dec): parts 1 to 3 of `tests/beard.cjs` run again on the version that went live, 37 checks pass; title screen opened.
-- **Seen while testing, not from the beard, cause not found yet:** since the merge with the true light, his and Gil's skin looks yellower and flatter in some places by day (compare the pictures in `qa/beard/play.jpg`). Being looked into.
+- **Seen while testing, not from the beard, and mended on 26 Dec:** his and Gil's skin was yellow and flat by day after the merge with the true light (see True light, above). `qa/beard/play.jpg` was taken before that mend.
 
 ## Every heir is a person of their own, 25 Dec: BUILT
 

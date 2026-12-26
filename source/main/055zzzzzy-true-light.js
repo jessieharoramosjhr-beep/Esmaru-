@@ -57,7 +57,10 @@ const TLIGHT16 = (() => {
           g = (Math.max(G[A], Sg[A]) * (1 - f) + Math.max(G[C], Sg[C]) * f) - s.drop; o = (Math.max(O[A], So[A]) * (1 - f) + Math.max(O[C], So[C]) * f) - s.drop; }
         Sg[i] = g; So[i] = o; FAR[i * 4] = Math.round(cl(g / SY, 0, 1) * 255); FAR[i * 4 + 1] = Math.round(cl(o / SY, 0, 1) * 255); } }
     if (s.i >= N) { sweep = null; dirty = true; M.sweeps++; } }
-  function upload() { if (M.tex && !dirty && !M.fires) return; const act = gl.TEXTURE1; gl.activeTexture(act); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  /* The table has a slot of its own, the fifteenth. It lay in slot 1 at first, and there every skin, eye, sewn garment and leaf puts its own relief picture while it is drawn: they read the bumps of
+     their own skin as the shade of the hills, stood in shade at noon in the open, and came out flat and orange (Mateo and Gil by the water, 26 Dec). Taken by others: 0 to 8, paths 9, ground 10 to 12, sea mist 13 and 14 */
+  const SLOT = 15;
+  function upload() { if (M.tex && !dirty && !M.fires) return; const act = gl.TEXTURE0 + SLOT; gl.activeTexture(act); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     if (!M.tex) { M.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, M.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, X, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); }
     else gl.bindTexture(gl.TEXTURE_2D, M.tex);
     if (dirty) { dirty = false; gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, X, Z, gl.RGBA, gl.UNSIGNED_BYTE, FAR); }
@@ -111,19 +114,19 @@ const TLIGHT16 = (() => {
     M.ms += (performance.now() - t0 - M.ms) * .1;
   }
   const Q = new Float32Array(4), U = new Float32Array(4), PS = new Float32Array([B / X, 1.5 / X, (Z + 1) / H, 2 / H]);
-  function send(u) { gl.uniform1i(u.uL116X, 1); const off = !M.on || !M.tex || stageOff(); Q[0] = 1 / X; Q[1] = 1 / H; Q[2] = off ? 0 : SY; Q[3] = off ? 0 : M.fires; gl.uniform4fv(u.uL116XS, Q); if (u.uL116PS) gl.uniform4fv(u.uL116PS, PS); U[0] = M.on ? M.ex : 1; U[1] = M.on ? M.haze : 0; U[2] = M.on ? M.dim : 0; U[3] = M.on ? M.glow : 0; if (u.uL116E) gl.uniform4fv(u.uL116E, U); }
+  function send(u) { gl.uniform1i(u.uL116X, SLOT); const off = !M.on || !M.tex || stageOff(); Q[0] = 1 / X; Q[1] = 1 / H; Q[2] = off ? 0 : SY; Q[3] = off ? 0 : M.fires; gl.uniform4fv(u.uL116XS, Q); if (u.uL116PS) gl.uniform4fv(u.uL116PS, PS); U[0] = M.on ? M.ex : 1; U[1] = M.on ? M.haze : 0; U[2] = M.on ? M.dim : 0; U[3] = M.on ? M.glow : 0; if (u.uL116E) gl.uniform4fv(u.uL116E, U); }
   const stageOff = () => P.headWater || (C117.depth && C117.stage && C117.stage.off16) || false;
   const GL = new Float32Array(8), GC = new Float32Array(8), ML = new Float32Array(12), MC = new Float32Array(12);
   /* the three nearest fires, for the mist of the screen pass (014): by day they are lost in it */
   function mist(u) { const k = M.on && L116.st && !P.headWater ? cl(1.1 - (L116.st.s || 0) * 4, 0, 1) : 0; for (let i = 0; i < 3; i++) { const o = i * 4, on = k > 0 && i < L116.np && L116.pl[o + 3] > 0; ML[o] = L116.pl[o] - camEx; ML[o + 1] = L116.pl[o + 1] - camEy; ML[o + 2] = L116.pl[o + 2] - camEz; ML[o + 3] = Math.max(3, L116.pl[o + 3] * .6); MC[o] = L116.pc[o]; MC[o + 1] = L116.pc[o + 1]; MC[o + 2] = L116.pc[o + 2]; MC[o + 3] = on ? k : 0; }
     const a = u['uGl[0]'] || u.uGl, b = u['uGc[0]'] || u.uGc; if (a) gl.uniform4fv(a, ML); if (b) gl.uniform4fv(b, MC); }
-  const api = { M, frame, tables, mist, row: i => ({ n: nS, on: [...S16.subarray(0, Math.min(nS, 12) * 6)].map(v => +v.toFixed(2)), a: Array.from({ length: X }, (_, c) => FIRE[(c + i * 2 * X) * 4 + 3]).filter(v => v > 0).length }), send(u) { send(u); }, sky(u) { if (!u.uL116E) return; U[0] = M.on ? M.ex : 1; U[1] = 0; U[2] = M.on ? M.dim : 0; U[3] = M.on ? M.glow : 0; gl.uniform4fv(u.uL116E, U); for (let i = 0; i < 2; i++) { const o = i * 4, on = L116.pl[o + 3] > 0; GL[o] = L116.pl[o] - camEx; GL[o + 1] = L116.pl[o + 1] - camEy; GL[o + 2] = L116.pl[o + 2] - camEz; GL[o + 3] = L116.pl[o + 3] * .6; GC[o] = L116.pc[o]; GC[o + 1] = L116.pc[o + 1]; GC[o + 2] = L116.pc[o + 2]; GC[o + 3] = on ? 1 : 0; } const a = u['uGl[0]'] || u.uGl, b = u['uGc[0]'] || u.uGc; if (a) gl.uniform4fv(a, GL); if (b) gl.uniform4fv(b, GC); } };
+  const api = { M, SLOT, frame, tables, mist, row: i => ({ n: nS, on: [...S16.subarray(0, Math.min(nS, 12) * 6)].map(v => +v.toFixed(2)), a: Array.from({ length: X }, (_, c) => FIRE[(c + i * 2 * X) * 4 + 3]).filter(v => v > 0).length }), send(u) { send(u); }, sky(u) { if (!u.uL116E) return; U[0] = M.on ? M.ex : 1; U[1] = 0; U[2] = M.on ? M.dim : 0; U[3] = M.on ? M.glow : 0; gl.uniform4fv(u.uL116E, U); for (let i = 0; i < 2; i++) { const o = i * 4, on = L116.pl[o + 3] > 0; GL[o] = L116.pl[o] - camEx; GL[o + 1] = L116.pl[o + 1] - camEy; GL[o + 2] = L116.pl[o + 2] - camEz; GL[o + 3] = L116.pl[o + 3] * .6; GC[o] = L116.pc[o]; GC[o + 1] = L116.pc[o + 1]; GC[o + 2] = L116.pc[o + 2]; GC[o + 3] = on ? 1 : 0; } const a = u['uGl[0]'] || u.uGl, b = u['uGc[0]'] || u.uGc; if (a) gl.uniform4fv(a, GL); if (b) gl.uniform4fv(b, GC); } };
   return api;
 })();
 /* the lights are known: make the tables. The old top-down shadow picture (009) is drawn by nobody while this light is on */
 { const old = l116Lights; l116Lights = function (st) { const r = old.apply(this, arguments); try { TLIGHT16.frame(st); } catch (e) { TLIGHT16.M.err = String(e && e.stack || e); } return r; }; }
 { const old = shBuild; shBuild = function () { if (L116.active) return; return old.apply(this, arguments); }; }
-{ const old = shBind; shBind = function () { const r = old.apply(this, arguments); if (L116.active && TLIGHT16.M.tex) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, TLIGHT16.M.tex); gl.activeTexture(gl.TEXTURE0); } return r; }; }
+{ const old = shBind; shBind = function () { const r = old.apply(this, arguments); if (L116.active && TLIGHT16.M.tex) { gl.activeTexture(gl.TEXTURE0 + TLIGHT16.SLOT); gl.bindTexture(gl.TEXTURE_2D, TLIGHT16.M.tex); gl.activeTexture(gl.TEXTURE0); } return r; }; }
 /* 6. The land faded into haze between about 50 and 165 m, and everything standing on it between 40 and 78: homes, walls, boulders and trees stood as white cut-outs before a clear
    hill. Now they fade with the ground they stand on. Trees stop being drawn sooner than that, so over the last few metres they thin out a grain at a time (055zzzzz5) */
 { const old = setFogU; setFogU = function (p, near, far) { const r = old.apply(this, arguments), M = TLIGHT16.M; if (!p || !p.u || p === progT) return r;

@@ -4,12 +4,13 @@
      PART=sun    looking into a low sun the lens closes; the stick walks her through the light
      PART=fog    night: the fire falls off, the glow round it in fog; night is not blue
      PART=eye    the lens opens in the shade and closes in the sun and toward it, without a jump, while you walk on the left stick
+     PART=skin   people with a model of their own stand in the real light: at every single draw the light's table is in its own slot (26 Dec: skin read its own relief as the shade of the hills and came out orange)
      PART=look   pictures: dawn, noon, evening and night on land, and the sea
    node tests/true-light.cjs   (PART=shade by default; each two to five minutes on a machine with no graphics card). Pictures in qa/true-light. */
 const path = require('path'), fs = require('fs'), PART = process.env.PART || 'shade', OUT = path.join(__dirname, '../qa/true-light'); fs.mkdirSync(OUT, { recursive: true });
 process.env.START_ONLY = '1'; process.env.PAD = '1'; if (!process.argv[2]) process.argv[2] = 'First Light';
 const T0 = Date.now(); let bad = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) bad++; };
-setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 560000);
+setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, Number(process.env.MAX_MS || 560000));
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
   const G = s => page.evaluate(s => { try { return window.__fix111.ev(s); } catch (e) { return 'ERR ' + e.message; } }, s);
   const frames = async (n = 2) => { const a = await G('__n16'); for (let k = 0; k < 400 && (await G('__n16')) < a + n; k++) await page.waitForTimeout(100); };
@@ -91,6 +92,28 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     // walk on the left stick: the light goes with her
     await stand(flat[0], flat[1], Math.atan2(T[0], T[2]), 0); await frames(2); const a = await G('[P.x,P.z]'); await page.evaluate(() => { window.__padAxis ? window.__padAxis(1, -1) : (window.__pad16 && (window.__pad16.axes[1] = -1)); }); for (let k = 0; k < 40; k++) { await page.waitForTimeout(500); const q = await G('[P.x,P.z]'); if (Math.hypot(q[0] - a[0], q[1] - a[1]) > 1) break; } await page.evaluate(() => { window.__padAxis ? window.__padAxis(1, 0) : (window.__pad16 && (window.__pad16.axes[1] = 0)); }); const b = await G('[P.x,P.z]');
     ok(Math.hypot(b[0] - a[0], b[1] - a[1]) > .5, 'she walks on the left stick: ' + Math.hypot(b[0] - a[0], b[1] - a[1]).toFixed(1) + ' m'); ok(!(await G('TLIGHT16.M.err')), 'and the light has no error');
+  }
+
+  if (PART === 'skin') {
+    await page.setViewportSize({ width: 640, height: 360 });
+    await G('window.__tod=.3;1'); await stand(flat[0], flat[1], 0, -.05); await frames(3);
+    /* four of her people with a model of their own, brought to stand before her in the open at noon */
+    const who = await G(`(()=>{const l=ents.filter(e=>e.type==='villager'&&e.v&&e.v.dna&&PEOPLE16.own.has(String(e.v.dna.castId||'').slice(5))).slice(0,4);window.__row=l;window.__keep=setInterval(()=>{l.forEach((e,i)=>{const x=${flat[0]}+(i-1.5)*1.1,z=${flat[1]}-3.2;e.x=x;e.z=z;e.y=terrainHeights[Math.floor(x)+Math.floor(z)*SX]+1})},20);return l.map(e=>e.v.dna.castId.slice(5))})()`);
+    ok(who.length > 1, 'they stand before her: ' + who.join(', ')); for (let k = 0; k < 60 && !(await G(`(()=>{PEOPLE16.near();return __row.every(e=>{const s=PEOPLE16.sets.get(e.v.dna.castId.slice(5));return s&&s.state===1})})()`)); k++) await page.waitForTimeout(500);
+    const n0 = await G('PEOPLE16.draws'); await frames(3); ok((await G('PEOPLE16.draws')) > n0, 'their own models are what is drawn');
+    /* every draw of three frames: does the program that is about to draw find the light's table where it looks for it? Followed from the game's own calls, so nothing is asked of the graphics driver */
+    await G(`(()=>{const seen=window.__slot={n:0,bad:{},progs:new Map()},B={},f={};let p=null,act=0,inSend=null;
+      for(const k of ['useProgram','activeTexture','bindTexture','uniform1i','drawElements','drawArrays'])f[k]=gl[k];window.__gl16=f;
+      gl.useProgram=function(q){p=q;return f.useProgram.apply(gl,arguments)};gl.activeTexture=function(a){act=a-gl.TEXTURE0;return f.activeTexture.apply(gl,arguments)};
+      gl.bindTexture=function(k,x){if(k===gl.TEXTURE_2D)B[act]=x;return f.bindTexture.apply(gl,arguments)};
+      const s0=TLIGHT16.send;f.send=s0;TLIGHT16.send=function(u){if(p){let c=seen.progs.get(p);if(!c){const src=gl.getAttachedShaders(p).map(s=>gl.getShaderSource(s)).join('');seen.progs.set(p,c={n:0,loc:null,slot:0,name:(src.match(/lsLight|uLeaf16|uBark16|uPathM/)||['other'])[0]+':'+(src.match(/uniform sampler2D ([a-zA-Z0-9]+)/)||[0,'?'])[1]})}c.loc=u.uL116X}return s0.apply(this,arguments)};
+      gl.uniform1i=function(l,v){const c=p&&seen.progs.get(p);if(c&&l&&c.loc===l)c.slot=v;return f.uniform1i.apply(gl,arguments)};
+      const look=()=>{const c=p&&seen.progs.get(p);if(!c||B[c.slot]===undefined)return;seen.n++;c.n++;if(B[c.slot]!==TLIGHT16.M.tex)seen.bad[c.name]=(seen.bad[c.name]||0)+1};
+      gl.drawElements=function(){look();return f.drawElements.apply(gl,arguments)};gl.drawArrays=function(){look();return f.drawArrays.apply(gl,arguments)};return 1})()`);
+    await frames(4); await G("(()=>{for(const k in __gl16)if(k!=='send')gl[k]=__gl16[k];TLIGHT16.send=__gl16.send;return 1})()");
+    const r = await G('({n:__slot.n,bad:__slot.bad,skin:[...__slot.progs.values()].filter(c=>c.n&&/^lsLight/.test(c.name)).reduce((s,c)=>s+c.n,0),kinds:[...__slot.progs.values()].filter(c=>c.n).map(c=>c.name+' + "' '" + '+c.n)})'); console.log('     ' + r.kinds.join(', '));
+    ok(r.skin > 0 && r.n > r.skin, 'draws looked at in the light: ' + r.n + ', of people\'s skin, hair and clothes ' + r.skin); ok(!Object.keys(r.bad).length, 'and every one of them finds the shade of the hills in its own slot ' + JSON.stringify(r.bad));
+    await page.setViewportSize({ width: 1280, height: 720 }); await frames(3); await shot('skin-noon'); await G('clearInterval(__keep);1'); const p = await G('[TLIGHT16.M.err,gl.getError()]'); ok(!p[0] && p[1] === 0, 'no error in the light');
   }
 
   if (PART === 'look') {

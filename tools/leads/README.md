@@ -10,6 +10,10 @@ Offline tools. They read Jessie's supplied model and reference picture and write
     python tools/leads/body_skin.py    work.npz out/     # her body's colour, and the base layer of top and briefs
     python tools/leads/export.py       work.npz out/     # lead.json, lead.bin and the pictures the game loads
 
+**Her body since 26 Dec 2026** (docs/LISUNA-BODY.md) is made after these, from the shared public-domain body, and her clothes are cut on it:
+`body_shape.py` (shape, then into `lead.bin`), `body_paint.py` (skin), `old_dress_fit.py` (the old outfit taken in), then `tools/people/lisuna_outfits.py`.
+`body_skin.py` above is the older skin, no longer loaded.
+
 The hair comes before the skin because the painter darkens the scalp under her roots (`tools/hair/roots.py`) and the export
 stores the hair's shade.
 
