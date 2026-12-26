@@ -12,7 +12,9 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - **Research:** `docs/research/two-sisters.md`, "Why Gil chose her" and "The marriage and the law". Search summaries only: the law text (UNAM) and the synod article (Dialnet) could not be opened from the build machine. **To do:** read both, and look for autistic writers on writing autistic characters, before building.
 - **Checked:** the two Keilan lines with `tools/keilan/check.cjs`; the Word pages were rendered and looked at. Nothing in the game changed, so no game test was run.
 - **Goes with it, being built:** Hesa and Tavi change faces, skin and hair (clothes and heights stay). See `docs/THE-SISTERS.md`.
-- **Next:** Jessie reads it. Then *The Sisters: Free on Paper* has to be built first, then this, then *What You Paid For*.
+- **Jessie, 26 Dec, "I like these ideas":** Mateo overhears that a real name opens Tavi's door, and that is how he takes her; Inés covers Hesa's hair for the wedding and it stays covered until Hesa takes the cloth off herself; once Gil is gone Hesa has the friar correct the page, then walks home, or goes to find Tavi if she was taken.
+- **So these need:** the head cloth as a piece of its own for WEAR16, on Hesa in *What You Paid For* and *Four Men* as well; `heardTheName` saved here and read in *What You Paid For*; the Book's page kept as it was written.
+- **Next:** Jessie reads the rest. Then *The Sisters: Free on Paper* has to be built first, then this, then *What You Paid For*.
 
 
 ## Himal, the Keilan burial ground, 25 Dec: BUILT

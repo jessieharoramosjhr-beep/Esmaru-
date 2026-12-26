@@ -24,17 +24,18 @@
 
 - 22 Dec 2026: Hesa marries Gil so that he will let Tavi go home, and he breaks it. Freed, she is always forced to marry him. She is autistic.
 - 25 Dec 2026: “in the story Hesa is autistic and is taken advantage of and chosen for marriage because of how she looks.” And yes to writing this scene.
+- 26 Dec 2026, “I like these ideas”, of these three:
+  1. Hesa tells Tavi that whoever calls her by her real name is one of theirs. Mateo can overhear it, and it is how he takes her later.
+  2. Inés covers Hesa’s hair for the wedding, and it stays covered in every scene until Hesa takes the cloth off herself.
+  3. *The page*: once Gil is gone, Hesa makes the friar correct what he wrote, and walks home. If Tavi was taken, she goes to find her instead.
 
 ## New here, and needs Jessie’s yes
 
 1. Hesa sets the terms herself: first Tavi goes, then the wedding.
-2. She tells Tavi that whoever calls her by her name is one of theirs. It is what Mateo uses to take her.
-3. The whistle that says Tavi is home, and the second one that answers.
-4. The married woman’s head cloth, on her from the wedding on. This would settle the open question about the *toca*.
-5. “I want my sister to be at home.” “That’s a yes.”
-6. Mateo knows Gil is bluffing about the priest, and the game never says so.
-7. Gil’s threat with Saint Matthew’s gospel.
-8. *The page*: once Gil is gone, Hesa has her words put right, takes the cloth off, and goes home, or goes to look for Tavi. Until now only Tavi ever got home.
+2. The whistle that says Tavi is home, and the second one that answers.
+3. “I want my sister to be at home.” “That’s a yes.”
+4. Mateo knows Gil is bluffing about the priest, and the game never says so.
+5. Gil’s threat with Saint Matthew’s gospel.
 
 ## Open, for Jessie
 
