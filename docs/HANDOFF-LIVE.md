@@ -4,6 +4,14 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Every island gives Lisuna a landing, 26 Dec: READY TO LAND
+
+Jessie, 24 Dec 2026: "when I start the game, it starts as Mateo again ... we literally have the whole first 3 days as Lisuna." On some islands the coastal start found no place for the canoe and the beds, and the player was left in the village as Mateo.
+
+- **Built:** `055zzzzzz5-every-landing.js` (LANDING16). 052 still tries its best ninety places by the old rules, so an island that worked keeps its landing. When none will do, the search goes on down the same list, then a camp on ground one can walk, any walkable shore, ground the crew levels, and last a start that cannot fail. Skipping the film still leaves her first night. An old heir setup cannot take over a new Story (`055zzz4`).
+- **Tests, 26 Dec, on the landing branch from current main:** `every-landing` passed 17 scenarios; serial `story-start` kept Lisuna after B, Continue and a phone tap on seed 292410118; smoke opened The Story. Pictures: `qa/story-start/`. Notes: `docs/finish-five.md`.
+- **This landing is task 03 alone.** Mateo’s body, eyes and mouths, and the mourning haircut stay on `gameplay/finish-five`.
+
 ## Inside the Keilan houses, and Lisuna's closet, 26 Dec: BUILT
 
 Jessie, 26 Dec 2026, on the first picture of the closet: "Omg level up the inside of that house to fit our photo/hyper realism". Research and gaps: `docs/VILLAGE-REALISM.md`, "The rooms". The closet: `docs/CLOTHING.md`, "The closet in her house".

@@ -201,3 +201,5 @@ docs/research/CASTILIAN-FACES.md, pictures in qa/mateo).
 25 December update: What She Said. The Bible, Reference Art, Language, Gameplay and Controller and Development Notes open
 with a page on Hesa's bargain with Gil (a script, not built), why he chose her, and the two sisters changing faces
 (tools/briefs/update-2026-12-25-what-she-said.json, applied with tools/briefs/lead_page.py).
+
+26 December update: Lisuna wakes on every island. The Game Bible, the Gameplay and Controller brief and the Development Notes open with the first night: skipping the film still leaves her awake, and Continue brings that night back (tools/briefs/update-2026-12-26-story-start.json; docs/finish-five.md).

@@ -2,7 +2,7 @@ path,category,blob_bytes,git_object_sha
 .github/workflows/pages.yml,.github,2279,09fca0b2204db01d3c06523a85417aa712d48481
 AGENTS.md,root,5277,8f612a15b9e4fc808b201818ddcb6f5ce1989557
 CHANGES.md,root,106700,253bdcacd522fdf2a29736220147cc0b9d26b35e
-CLAUDE.md,root,8367,50f6e00f7dcb60b37e6f5324843185f2e914e150
+CLAUDE.md,root,8621,8c111aa237d300adcea1dd0956e1f0a1f18cd6bf
 Esmaru-sound-update.zip,root,4229733,ab13308dd5317fd4a38da6e5fcd62e0b5e02ac3c
 HANDOFF-Esmaru-v1.10.md,root,6973,95db846b7201e0beedbfa4de19790352bba69e00
 MOBILE-AUDIO-HANDOFF.txt,root,1480,a22c5ffceceaac5a33371499c4a28e9fba8d6167
@@ -38,7 +38,7 @@ docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-BODY.md,docs,7370,bef9ea0098f7c1029e0392c371d920979bcdd12c
 docs/FIRST-ENCOUNTER.md,docs,17170,60e1f143a3900ba18987d8589819c5d8cee9f758
 docs/HAIR-AND-LOSS.md,docs,7774,824704c8bea96d89616c57505b19a3c83ee54ff1
-docs/HANDOFF-LIVE.md,docs,179564,e5deb2436bb6e7086dc2f6f0750d95181d4c14b7
+docs/HANDOFF-LIVE.md,docs,180715,1f6ccdb9b211c3266c12d30ddccb17042f55c35a
 docs/HANDS.md,docs,6581,f7b740c8b4acab4a9a95a7d8e325e8cbb08f6e95
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
@@ -57,7 +57,7 @@ docs/LISUNA-FIRST-NIGHT.md,docs,12638,d3da8cf73d6d1535e8a35cf5b2845b3a425f79cc
 docs/LISUNA-HANDOFF.md,docs,29402,96346afd95b52f4e4759a72c72a604eb0be86f1f
 docs/LISUNA-MISSION-PASS.md,docs,9212,e0324deab271927809610c8282c38aa22ae443a2
 docs/LISUNA-OPEN-HANDOFF.md,docs,40137,d51076f82a03a61255b8779a0579db3ffd1d4c0d
-docs/LISUNA-OPENING.md,docs,4655,664c2e4b3e0c8f2f0cc9aca16688aaea550ae27d
+docs/LISUNA-OPENING.md,docs,4871,f1d2de854320e7c712c0e375c073e1685c346bd6
 docs/LISUNA-PLAN.md,docs,3323,aa2ef33fb94a988f8ad697c76479cbf32b81f015
 docs/LISUNA-VOICE-LINES-HANDOFF.md,docs,2448,9876483033445b44ca24cd71e2bbec0fef9539d5
 docs/LISUNA.md,docs,11958,597878aab4f97d0f7d4c358befdfb7fb968ad8b3
@@ -93,9 +93,9 @@ docs/WORN-PATHS.md,docs,11643,4477636c4e409282ca0eadf136ff04bd6e8f7e9a
 docs/WOUNDS.md,docs,14867,dfe92eb33af8fcbf6b65dd37baac44b18c24adca
 docs/animals/WILD-ARRIVALS-RESEARCH.md,docs/animals,29108,2f5032f068809d72012b98c3bdb558e0a2ae7f38
 docs/briefs/.gitattributes,docs/briefs,28,61e72f926a14785d5fb34b4092624434cf273f3f
-docs/briefs/Esmaru-v1.10-Development-Notes.pdf,docs/briefs,4227337,2489a804fd5e0f9adbeaf833e334246ce262e19a
-docs/briefs/Esmaru-v1.10-Game-Bible.docx,docs/briefs,5515381,fc52f8a1cbb23ee089c4fe524ba096a4d31dabbf
-docs/briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf,docs/briefs,2916997,88ffc10883b6464564eb912e2a9f3753296df72e
+docs/briefs/Esmaru-v1.10-Development-Notes.pdf,docs/briefs,4292174,e8b39e8363356117e846d485c5b1094af36e775b
+docs/briefs/Esmaru-v1.10-Game-Bible.docx,docs/briefs,5515510,1d3adfb1ae4c4bfab1d021f8cf511e0acf8d8114
+docs/briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf,docs/briefs,2981795,fd896ea204a653bee236a1e564adb9f73268dd21
 docs/briefs/Esmaru-v1.10-Language-Brief.pdf,docs/briefs,1969680,feba940fca7babb8c520e06cdc14116832450ef5
 docs/briefs/Esmaru-v1.10-Mainland-Peoples-Brief.pdf,docs/briefs,1225797,cef6500e775492428a13fa4869310545c08fb4fe
 docs/briefs/Esmaru-v1.10-Music-Brief.pdf,docs/briefs,1662069,01aca8a19c0cffb817c5ab3a9144fda208d91316
@@ -103,7 +103,7 @@ docs/briefs/Esmaru-v1.10-Plant-Brief.pdf,docs/briefs,1078129,93df3f9ed81e2185adc
 docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf,docs/briefs,53519885,955cc303802d3cc1152587a941782c981911a88a
 docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx,docs/briefs,13233962,f434ab030bc72e2bcb1e99f84cc210bf0f8d6320
 docs/briefs/PLAYTEST-LOG.md,docs/briefs,9481,7c0e47181be96a35816356269ed3eab0b3f65692
-docs/briefs/README.txt,docs/briefs,19706,474e32efd72b467b9cee4755dba8ad5f18a2becc
+docs/briefs/README.txt,docs/briefs,20010,f1de7443e2860ab471ab9f4f6ea70caca0ba8ce2
 docs/concepts/keilan/fifteen-sheet.png,docs/concepts,3153702,86a85186472d07bd67257bfd4a91c5a4c1123843
 docs/concepts/keilan/hide-and-rush-detail.png,docs/concepts,2814317,b0e8d95cdd9659106300628b490f8125131cd4c6
 docs/concepts/lisuna-birthday-outfit.png,docs/concepts,2634800,9e3b47af15851bee5b9c6f0d024e95aa26a183b9
@@ -123,7 +123,7 @@ docs/concepts/ralena-memory/README.md,docs/concepts,1038,6b7dc445627df93c540d76f
 docs/concepts/ralena-memory/struggle-reference.jpg,docs/concepts,257901,d81faa8972182a7e7b85d0aab85b3ce57dd22e7b
 docs/concepts/the-cure/the-cure-reference.jpg,docs/concepts,230973,5f244f57cf692b63c519fa3201f2375f3066746b
 docs/don-alvaro-meshy-handoff.md,docs,2114,bf7be63ae203bb4542fc1aec9433030dc3d455d8
-docs/finish-five.md,docs,1155,fec90548ecef264b48b9e5e48cd1125935fbd638
+docs/finish-five.md,docs,2103,c1ff20fb185873ecc580685b162feb74ff6f54a2
 docs/island/ART-STANDARDS.md,docs/island,5147,b737ca6e8ebafe503b7c8cb2d370bd4a8b3f0ab0
 docs/island/BRIEF.md,docs/island,2368,484fcbbca38f3db8a0a1893b034cb7885d2fe531
 docs/island/Esmaru-1440s-Island-Expansion-Brief.pdf,docs/island,8500991,80a67ee9cb1191f0fa6daae9d282fc8f67f994b4
@@ -170,7 +170,7 @@ docs/production/gameplay.md,docs/production,2277,bb0126d7173cf479d1c508158618760
 docs/production/mocap.md,docs/production,3858,d0074ccd80bbd46c05ac3a5697f15ee8095800f8
 docs/production/people-and-culture.md,docs/production,9548,becec86b73dbb07f46ca6fcf4436cf84080b4ae9
 docs/production/story.md,docs/production,6236,f1113382ff409b56045d11995c2b167fbc1df629
-docs/production/testing.md,docs/production,10671,e28e3f244afe6372edf5587411d3fbc1610666f8
+docs/production/testing.md,docs/production,10840,b8e1c1ac7b58858007b23cb0f48bdf3eb21fc3da
 docs/production/world.md,docs/production,3114,1615243a3895557c36ecaf73c53e7ce6abc17e09
 docs/reference/Esmaru-Canary-Islands-Plant-Reference.pdf,docs/reference,141718,00c685dafc5a857a66edb9f830b60feb2a3b2547
 docs/reference/trade-ui-codex.png,docs/reference,3729248,e8e9e20883feb66b184d761295cca954d9f0b713
@@ -282,7 +282,7 @@ docs/scripts/mateo/voyage/what-did-he-say/Esmaru_What_Did_He_Say_Playable_Scene_
 docs/scripts/mateo/voyage/what-did-he-say/README.md,docs/scripts,2731,f2fdee6eb7eaec3798bf73a238ced2196fa8af25
 docs/scripts/mateo/voyage/what-did-he-say/castilian-sounds.md,docs/scripts,9840,19638509bbe655d7b230b0d233c0d7ebea245b68
 docs/scripts/mateo/voyage/what-did-he-say/dialogue.md,docs/scripts,5912,e7f65401fc95b3ca626d51bf73ae788b9ac3d425
-docs/unfinished-work.md,docs,12225,f1bab20d2f0f1925d2850eca1a5dc402b80301d0
+docs/unfinished-work.md,docs,13802,0bc6a2944c88a1071c809c0c5f86ca789899c159
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -1052,7 +1052,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,12620113,a9fec86c82546ebd1abaef3438a416026f25f321
+game/hollow-hearth.js,game,12628630,cb1c74db871fda122b806ab32425e30ba814bdb1
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1075,7 +1075,7 @@ game/images/opening/10-landfall.jpg,game/images,53627,5bf98a99feb226d65d165d04cb
 game/images/opening/11-willa-door.jpg,game/images,93468,f22ef8f2d7aa8b7a79f993de4ae22e2db1022639
 game/images/opening/12-boat-away.jpg,game/images,36183,0adfe229400bc7e29c05418d4dd31f7794a39d4a
 game/images/opening/13-title.jpg,game/images,155337,8360a4819949d0112f0ae27d2c0c4651a06dc7ae
-game/index.html,game,88761,83fee8bd70f906111baa9ac13d62afbd1d5632b8
+game/index.html,game,88761,e72c9603efc480e55c6fd285f1ced0daaffe08fc
 game/lisuna-opening.mp4,game,4547845,ac6e18793c0dcc09e8ceeccbf9e1b911a8988bf6
 game/manifest.json,game,658,996a380b7f2713387a306da748423529e65fef5d
 game/mh-data.js,game,5479123,f3271bc7f335037a3f3de5590ab5e56f71fce084
@@ -1119,7 +1119,7 @@ game/story/dialogue/originals-m1.json,game/story,106756,42f44fe35d4ae5fe39d459b0
 game/story/quests/hostages-v115.json,game/story,19431,dab907b4990487e77fdfa677d272fd9092f58216
 game/story/quests/quests-v115.json,game/story,55812,1e62ca2838293042e26e5e328cfeea7e3d00be2d
 game/story/scenes/dark-path-intro.json,game/story,8469,57dc72762f05678f85e0230994fa01657da379f3
-game/sw.js,game,11569,e220f7fa459e68c5bbe25cfaefab7fcc8563b377
+game/sw.js,game,11569,dd947ace2ed75cdbfd02e0060bfd9b5502a83ed4
 game/tree-law.js,game,5189,f13a4d290c4d7bf693d9551cdf7f11e44cf1f314
 game/vendor/LICENSE-face-api.txt,game/vendor,1093,2fafbb10f03612df4be170842302c07d82d6bee6
 game/vendor/face-api.min.js,game/vendor,663829,93ca07ec67cccef74d80e67aad293252a2ee0388
@@ -1704,10 +1704,10 @@ qa/story-replay/story-ask.png,qa,64007,58188eb00b4bf6405f7a6f6d177a4c9c3702a699
 qa/story-replay/story-list-locked.png,qa,67747,495f4b88623a272f5b2f00ec4dd92754a2df92ff
 qa/story-replay/story-list.png,qa,72128,a301c31154a46257f19658a789036b892ca4bbd0
 qa/story-replay/title-after.png,qa,107737,be004c9f274a42f567225f2ff9a29ba73331b326
-qa/story-start/1-film.jpg,qa,36913,382b11d555ca3a28bca0a2e2d15a6ecf783f6038
-qa/story-start/2-b-skips-the-film.jpg,qa,73405,dfbe975113b1fed8c23c6485743e11e834cab9ed
-qa/story-start/3-continue.jpg,qa,103686,cac79a9019851bd5d405fd35636866a48b27bb39
-qa/story-start/4-touch.jpg,qa,42498,1351da8a714016a7664dadefb9c7f06635a58b9f
+qa/story-start/1-film.jpg,qa,36653,9854fec10cb07da74378556bafd07e928bc49e8c
+qa/story-start/2-b-skips-the-film.jpg,qa,103604,c4e5aa56c3234d5f3a83848f223377fa8f64e299
+qa/story-start/3-continue.jpg,qa,122493,006334d00cc0eea8b90f27f3c44a95d1076d487c
+qa/story-start/4-touch.jpg,qa,54567,a3b172b10a68510a07fc3754a4df312da52892c9
 qa/story/1-canoe-panel.png,qa,1297232,74d2fddb303b36ec92531dc35502b853806217b8
 qa/story/2-what-we-came-for.png,qa,991048,944e01f8b17df746cd8da2d73b46c78d02d782fd
 qa/story/4-after.png,qa,1358110,c8dfae93a2ea44e63fc1d748adcdae69a59e74ca
@@ -1914,9 +1914,9 @@ source/main/046-tongue-teachers-castilian-by-district-crossing-h.js,source/main,
 source/main/047-creative-v120.js,source/main,138107,890b7c0919d28babf184e5f344ab629e18510ac8
 source/main/048-creative-wardrobe-v120-1.js,source/main,90033,b5affcba2d345be154db5bba8a23610a866d4798
 source/main/049-creator-life-v120-5.js,source/main,234960,47522ab0901d65c8959fc03875cd0c4dc546f97a
-source/main/050-creative-play-v1-1.js,source/main,199600,1ab814a4a6dcfab9df2b31d4bd83e15367c9a59f
+source/main/050-creative-play-v1-1.js,source/main,199600,e44081139aeaa5523b39e71370a05d71a551809d
 source/main/051-resistance-v1-3.js,source/main,97715,ba465039f10524f55cfae2d89b4f043ed04110e4
-source/main/052-homes-in-a-day-v1-6.js,source/main,238534,76fd212f00af5012c427b5e6b483203975a56594
+source/main/052-homes-in-a-day-v1-6.js,source/main,239867,f59428feed54df1107c5eba0367e18b74145565a
 source/main/053-neighbours-and-common-ground-v1-10.js,source/main,99,d318fc30fe2cde85bc837f2972d327497804c7a9
 source/main/054-plant-life.js,source/main,39512,b6ce1a2b0657a8665083381df076ed1732f617ee
 source/main/054-wild-arrivals-v1-11.js,source/main,74990,0c551bd8ee20e6a86a0c2ac69b25eeb5574a4aa7
@@ -2044,7 +2044,7 @@ source/main/055zzz-y-centre.js,source/main,4579,cf761b3db016324dae5c0a7d57975dd7
 source/main/055zzz1-body-controls.js,source/main,17976,cdfa221196fdef518e36ca4a942490288250193c
 source/main/055zzz2-torch.js,source/main,7428,4ee2b0e8a660f484060844d10acffdfa6fea24cd
 source/main/055zzz3-dev-tools.js,source/main,41959,6787bf4f6cd6adb0b77c15e44c262c2609fd9fb3
-source/main/055zzz4-lisuna.js,source/main,7202,c2ef6a0bc1b0878c158932c848028be56fc41be2
+source/main/055zzz4-lisuna.js,source/main,7541,af174591c57563cfe933fc41dfc7a1b9e9f4574d
 source/main/055zzz5-lisuna-shore.js,source/main,15867,f51dfcb5c9769e4e5e5cb4f154479395b1045ba2
 source/main/055zzz6-lisuna-night.js,source/main,31349,ec1586471b1cf2091fe1c056a46d11588b602504
 source/main/055zzz6z-hair-strands.js,source/main,20880,0f22eef2e7a4b7c39d2d705a6d6eb221c39bd571
@@ -2160,11 +2160,12 @@ source/main/055zzzzzw-on-the-ground.js,source/main,59259,dc798e465d565b917a311b3
 source/main/055zzzzzx-spine-scratches.js,source/main,8124,da398e519f01cd8b1938ec80da88d1f23fc82bc4
 source/main/055zzzzzy-true-light.js,source/main,20416,76b7acd412e53f3a26c983aa5804b8d91df6226f
 source/main/055zzzzzz-himal.js,source/main,48959,08f05db0eca3dc381716aa4e86b763f955c18b9e
+source/main/055zzzzzz5-every-landing.js,source/main,12502,295a83739a39184832ca1c59e0ddca9cfdf0d339
 source/main/055zzzzzzf-her-clothes.js,source/main,14510,a4eecb20635469eb8c53d28921919e24bb924a12
 source/main/055zzzzzzg-closet.js,source/main,34651,cca02cb2fb21e55e6452f18a6a8df3ae0629849d
 source/main/055zzzzzzh-rooms.js,source/main,72973,728d90c08e1ef9619567578670956084ec724f8c
 source/main/056-close-and-service-worker.js,source/main,1176,03b7836807b9ba8234001f2c1dd604fafbb1dbe0
-source/main/INDEX.md,source/main,133809,f07f476221ee85d996d59940c0507475ea33e8ce
+source/main/INDEX.md,source/main,134497,79eb6c170b0af45193132f0f057b799912fa7e00
 source/models/craft/shepherd-pole.glb,source/models,4269908,03095c0b2ea4c6cf3531f8e5b9c970258376e656
 source/neighbourhood-stories.js,source,7641,45c19f35ac162149b3a17f49a7a223f733d09175
 source/plant-life.js,source,25880,7f8da1abf1607c8b484f07d8ee80322c8f18bdad
@@ -2224,6 +2225,7 @@ tests/eaten-alive.cjs,tests,11978,2f7cd354c6c72ed4aa061858a697872fd3c15961
 tests/encounter-motion.cjs,tests,2764,67a0921e248cde21105f4d016f591ef044b82dca
 tests/encounter-pad.cjs,tests,5642,0f09e90a69bac80f47ce87bc11229a30792fa626
 tests/encounter-whistle.cjs,tests,3593,082183b56cf7830516efb7a18f6ee6149961965e
+tests/every-landing.cjs,tests,5559,71fb80c4f146382cd381c7dcbf2ddfdb2971d9dd
 tests/fallen-rest.cjs,tests,3535,aa2e018367f0d0d02ca720370f2710c596ff4375
 tests/fire-bite.cjs,tests,10085,867eb4fa8b116de7c8bd894423ba1a059898d9ed
 tests/fire-hands.cjs,tests,30677,6cf08554432aa8c6b761b724dee42c5d84b89198
@@ -2285,6 +2287,7 @@ tests/mortal-island.cjs,tests,14340,0375a9f1519e4ae47b08cef44f05a32603641687
 tests/names-belong.cjs,tests,5276,4e518f7437e87476dca79773153aa504eb67f04c
 tests/night-eyes.cjs,tests,15211,45b80c77eae9de8fbc8ecfa6fa583bbae85d198a
 tests/night-score.cjs,tests,10645,3eae11183629f244a9c796328ee42f67e1a3f669
+tests/node-island.cjs,tests,10585,72b32cf6429e12d21c6c92e5eb54a1375af0f600
 tests/npc-paths.cjs,tests,9944,238227ea9d32a954b614685789f04279701f66db
 tests/only-words-mateo.cjs,tests,14557,6c6efb56cf2c0c00bd5b20f05e0972d15490a107
 tests/only-words-supper.cjs,tests,7400,bc4bb9bd3121607de05554fac4c4ab60429cdaf4
@@ -2326,13 +2329,13 @@ tests/sisters-wood.cjs,tests,4294,9405217fd6426d539c9905c014930c680a6d85bf
 tests/skinning-closeup.cjs,tests,4246,2b2d2200c9d53bf00e281839468f1218acb8323d
 tests/sleep-check.cjs,tests,5289,e3ecdc97f6e1a1108aeb591d607512a5c2d39d39
 tests/sleep-pad.cjs,tests,8459,e914a90865134ba9ee8a9025b3d22a4b227fdd69
-tests/smoke.cjs,tests,5401,42a01de604fe91cb9bb65a3cf1f5dd9fb09c1d81
+tests/smoke.cjs,tests,6260,c771653cfcb67e7f4d796272df98521478403cba
 tests/smooth-frame.cjs,tests,6800,ebd8cb789aa25933b0b10fedd2ba147c51a7d55e
 tests/spoken-pages.cjs,tests,8755,ca46dbdadce31394c0c939c3351fd3d4b82248f9
 tests/stone-check.cjs,tests,4275,f8f7af078e05cfd63a2e2f23433ee2806fd57f74
 tests/story-replay-more.cjs,tests,7052,bb73430b2226ac0eb06bd6f04ede10716cb0e02d
 tests/story-replay.cjs,tests,13008,c41a34e5e8f820a42b8e45ee3fe9367c9a6b4479
-tests/story-start.cjs,tests,6203,59b80bec6afa1ff3787adfcf8f79b3ff3dc186b9
+tests/story-start.cjs,tests,7128,6d0fa377f08dfa93102c33a54126702dc35d7031
 tests/story.cjs,tests,11784,4fb9ec9a5a358f4384f398a9a4b76ffe78eecfdb
 tests/strays-closeup.cjs,tests,2120,c0e489d3595646e3f22ac608b29eb4712abe2005
 tests/strike-pad.cjs,tests,1341,4b4e79f058ebed2bad818a0ac6efc33449bd6c5b
@@ -2440,6 +2443,7 @@ tools/briefs/update-2026-12-25d-plants-roster.json,tools/briefs,2911,92fa2a25657
 tools/briefs/update-2026-12-25e-plants.json,tools/briefs,7582,1c7f91b91b6c797dd7ceab62ee77a43f83b558e7
 tools/briefs/update-2026-12-25f-himal.json,tools/briefs,7734,bc1fbb2622bee09281365b1d7133020dbdaebf61
 tools/briefs/update-2026-12-26-gil-fit.json,tools/briefs,1535,6dc50fd05912f0f426d9f66b8c79562cfbb87396
+tools/briefs/update-2026-12-26-story-start.json,tools/briefs,1613,df1f32ea3a0e43cd37cfe9d3b208da291a42525a
 tools/briefs/update-2026-12-26a-lisuna.json,tools/briefs,5789,6c2b1d7ca48fa5b1f5d572db5f1822f715871e8e
 tools/briefs/update-2026-12-26b-hair-grows.json,tools/briefs,5194,b0e709d9a3bcf163d4209d80bffe0132cb778fc6
 tools/briefs/update-2026-12-26c-own-sleeve.json,tools/briefs,2682,3f4fbe3cc12dda98244b1b74ccfc8978f381be0c

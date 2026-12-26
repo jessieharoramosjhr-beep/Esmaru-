@@ -53,6 +53,7 @@
 | [tests/encounter-motion.cjs](../../../tests/encounter-motion.cjs) | 2764 |
 | [tests/encounter-pad.cjs](../../../tests/encounter-pad.cjs) | 5642 |
 | [tests/encounter-whistle.cjs](../../../tests/encounter-whistle.cjs) | 3593 |
+| [tests/every-landing.cjs](../../../tests/every-landing.cjs) | 5559 |
 | [tests/fallen-rest.cjs](../../../tests/fallen-rest.cjs) | 3535 |
 | [tests/fire-bite.cjs](../../../tests/fire-bite.cjs) | 10085 |
 | [tests/fire-hands.cjs](../../../tests/fire-hands.cjs) | 30677 |
@@ -114,6 +115,7 @@
 | [tests/names-belong.cjs](../../../tests/names-belong.cjs) | 5276 |
 | [tests/night-eyes.cjs](../../../tests/night-eyes.cjs) | 15211 |
 | [tests/night-score.cjs](../../../tests/night-score.cjs) | 10645 |
+| [tests/node-island.cjs](../../../tests/node-island.cjs) | 10585 |
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 9944 |
 | [tests/only-words-mateo.cjs](../../../tests/only-words-mateo.cjs) | 14557 |
 | [tests/only-words-supper.cjs](../../../tests/only-words-supper.cjs) | 7400 |
@@ -155,13 +157,13 @@
 | [tests/skinning-closeup.cjs](../../../tests/skinning-closeup.cjs) | 4246 |
 | [tests/sleep-check.cjs](../../../tests/sleep-check.cjs) | 5289 |
 | [tests/sleep-pad.cjs](../../../tests/sleep-pad.cjs) | 8459 |
-| [tests/smoke.cjs](../../../tests/smoke.cjs) | 5401 |
+| [tests/smoke.cjs](../../../tests/smoke.cjs) | 6260 |
 | [tests/smooth-frame.cjs](../../../tests/smooth-frame.cjs) | 6800 |
 | [tests/spoken-pages.cjs](../../../tests/spoken-pages.cjs) | 8755 |
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
 | [tests/story-replay-more.cjs](../../../tests/story-replay-more.cjs) | 7052 |
 | [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 13008 |
-| [tests/story-start.cjs](../../../tests/story-start.cjs) | 6203 |
+| [tests/story-start.cjs](../../../tests/story-start.cjs) | 7128 |
 | [tests/story.cjs](../../../tests/story.cjs) | 11784 |
 | [tests/strays-closeup.cjs](../../../tests/strays-closeup.cjs) | 2120 |
 | [tests/strike-pad.cjs](../../../tests/strike-pad.cjs) | 1341 |
